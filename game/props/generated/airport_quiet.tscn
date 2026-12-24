@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0cfe1e64ca0180497aee19547e46e5fe as 22ebe75934b154af69f785fa38cabeca
+
+[ext_resource type="Script" path="res://game/props/airport/airport_quiet.gd" id="ext_1"]
+
+[node name="AirportQuiet" type="StaticBody3D" unique_id=804367357]
+script = ExtResource("ext_1")

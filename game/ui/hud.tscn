@@ -103,6 +103,12 @@ max_value = 1.0
 step = 0.05
 value = 0.8
 
+[node name="GraphicsLabel" type="Label" parent="Pause/Center/Menu"]
+text = "Graphics (Low runs smoothest)"
+
+[node name="Graphics" type="OptionButton" parent="Pause/Center/Menu"]
+unique_name_in_owner = true
+
 [node name="Bob" type="CheckButton" parent="Pause/Center/Menu"]
 unique_name_in_owner = true
 text = "Head bob"

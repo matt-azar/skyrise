@@ -8,6 +8,12 @@ const SOFT_FLOORS: Array[String] = [
 	"carpet", "arcade_carpet", "theater_carpet", "office80_carpet", "office80_loop",
 	"greenhouse_moss", "greenhouse_sand",
 	"bowling_carpet", "bowling_lounge_carpet", "hotel_carpet", "hotel_carpet_room", "radio_carpet",
+	"school_carpet",
+	"reststop_carpet", "reststop_grass",
+	"waiting_carpet",
+	"yellow_carpet",
+	"airport_carpet",
+	"suburb_carpet", "suburb_carpet_up",
 	"gym_rubber", "gym_track",
 ]
 const VENTILATION_DB := -10.0

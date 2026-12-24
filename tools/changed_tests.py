@@ -26,6 +26,7 @@ OTHER_NAMES = {
     "mall": ["food_court", "food"],
     "theater": ["kinema", "trick", "feature"],
     "tv_studio": ["tv"],
+    "yellow": ["liminal"], # The balloon on all six liminal floors.
 }
 # These run after any change, because every floor can break them.
 ALWAYS = ["test_data", "test_shared", "test_sound.", "test_storeys"]

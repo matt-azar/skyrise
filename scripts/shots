@@ -2,17 +2,23 @@
 # Saves pictures of the fixed views in data/views.json.
 #   scripts/shots [DIR]        DIR defaults to out/shots
 #   scripts/shots --only=TEXT  Only the views with TEXT in their name
+#   scripts/shots --graphics=low  As that choice in the pause menu looks (goes first)
 #   scripts/shots --note=ID    The view of one dev note, as the game is now
 # SKYRISE_GPU=0 picks a graphics card by number, such as the built-in one.
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 import_project
+look=()
 filter=()
+if [[ "${1:-}" == --graphics=* ]]; then
+	look=("$1")
+	shift
+fi
 if [[ "${1:-}" == --note=* || "${1:-}" == --only=* ]]; then
 	filter=("$1")
 	shift
 fi
 out="$(realpath -m "${1:-$root/out/shots}")"
 mkdir -p "$root/out" && touch "$root/out/.gdignore" # Keeps Godot from importing results.
-"$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --shots="$out" "${filter[@]}"
+"$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --shots="$out" "${look[@]}" "${filter[@]}"

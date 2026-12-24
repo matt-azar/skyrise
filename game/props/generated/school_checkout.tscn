@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5abea1114a2aa609a8ffba39a9dda665 as 94914a8b138a34d471240cf18dcecb99
+
+[ext_resource type="Script" path="res://game/props/school/checkout.gd" id="ext_1"]
+
+[node name="SchoolCheckout" type="StaticBody3D" unique_id=598954034]
+script = ExtResource("ext_1")

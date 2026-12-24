@@ -1,0 +1,120 @@
+{
+  "custodian": {
+    "name": "the custodian's note", "style": "note", "size": [0.16, 0.2],
+    "pages": [[
+      { "hand": "Night crew," },
+      { "hand": "All floors waxed. Give it an hour before anybody walks on it." },
+      { "hand": "I have been giving it an hour since Thursday." },
+      { "gap": 10 }, { "hand": "- Len" }
+    ]]
+  },
+  "sub_plans": {
+    "name": "the plans for the substitute", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Room 12: Substitute Plans" }, { "line": true },
+      { "text": "Take attendance first. There are 26 children. If you count 27, that is also fine." },
+      { "text": "Chairs go up at 3:00. They like to do it themselves." },
+      { "text": "Do not send more than one to the North Hall at a time. We only have the one pass." },
+      { "text": "They will tell you it is the last day of school. It is." },
+      { "gap": 16 }, { "hand": "They are good. Thank you for coming in!" }
+    ]]
+  },
+  "principal": {
+    "name": "the letter on the desk", "style": "letter", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Harrow Pond Elementary" }, { "line": true }, { "small": "Office of the Principal" }, { "gap": 14 },
+      { "text": "Dear Families," },
+      { "text": "Thank you for a wonderful year. Report cards went home today. If yours came home yesterday, please keep both." },
+      { "text": "The building will be closed from tomorrow. Someone will be here if you need anything." },
+      { "gap": 10 }, { "text": "Warmly," }, { "hand": "E. Marchbank, Principal" }
+    ]]
+  },
+  "sign_in": {
+    "name": "the visitor sign-in sheet", "style": "plain", "size": [0.21, 0.26],
+    "pages": [[
+      { "title": "Visitors" }, { "small": "All visitors must sign in and out." }, { "line": true },
+      { "columns": [["Name", "To see", "In", "Out"], ["R. Pell", "Room 12", "9:10", "9:40"], ["Bus office", "Office", "11:02", "11:05"], ["Mrs. Okun", "Nurse", "1:15", "1:30"], ["Photographer", "everyone", "2:00", "2:45"], ["you", "", "3:04", ""]] }
+    ]]
+  },
+  "nurse_card": {
+    "name": "the nurse's card", "style": "plain", "size": [0.15, 0.187],
+    "pages": [[
+      { "title": "Today" }, { "line": true },
+      { "columns": [["9:20", "Rudy", "tooth"], ["10:05", "Bea", "knee"], ["12:15", "Sam", "bee"], ["2:30", "Nell", "tired"], ["2:31", "class", "tired"]] },
+      { "gap": 10 }, { "hand": "Let them lie down. It passes." }
+    ]]
+  },
+  "habitat": {
+    "name": "the feeding chart", "style": "note", "size": [0.16, 0.213], "paper": "dfe9d6",
+    "pages": [[
+      { "title": "BISCUIT", "points": 74 },
+      { "hand": "Mon   fed    Nell" }, { "hand": "Tue   fed    Oscar" }, { "hand": "Wed   fed    Ira" }, { "hand": "Thu   fed" }, { "hand": "Fri   already fed" },
+      { "gap": 8 }, { "small": "He likes the wheel best when it is quiet." }
+    ]]
+  },
+  "volcano": {
+    "name": "the project card", "style": "typed", "size": [0.18, 0.225],
+    "pages": [[
+      { "title": "MT. HARROW" }, { "small": "by Wendell, Grade 4" }, { "line": true },
+      { "text": "Question: What if it goes off?" }, { "text": "1. Put in a spoon of soda." }, { "text": "2. Pour the vinegar." }, { "text": "Result: It went off." }, { "text": "Result, second time: It knew." },
+      { "gap": 8 }, { "hand": "A-  Watch your tenses!", "color": "b23a2c" }
+    ]]
+  },
+  "music": {
+    "name": "the song sheet", "style": "letter", "size": [0.21, 0.24],
+    "pages": [[
+      { "title": "Goodbye Song" }, { "line": true },
+      { "text": "Keys to press on the xylophone:" },
+      { "columns": [["5", "3", "5", "3"], ["6", "5", "3", ""], ["2", "3", "4", "2"], ["3", "1", "1", ""]] },
+      { "gap": 12 }, { "small": "Sing it until everyone has gone. Then once more, for the room." }
+    ]]
+  },
+  "lounge": {
+    "name": "the sign in the lounge", "style": "plain", "size": [0.21, 0.25], "paper": "efe7f0",
+    "pages": [[
+      { "title": "Teachers" }, { "line": true },
+      { "text": "Please label your lunch." }, { "text": "Please stop labeling other people's lunch." }, { "text": "The machine makes good copies if you count while you crank. It does its own count." },
+      { "gap": 10 }, { "hand": "Whose turn is it to be last out?" }, { "hand": "Not me", "color": "7a4a3a" }, { "hand": "Not me", "color": "3f6b5c" }, { "hand": "OK", "color": "8a3a6a" }
+    ]]
+  },
+  "ditto_1": {
+    "name": "the warm worksheet", "style": "typed", "size": [0.21, 0.27], "paper": "f4f1ea", "ink": "6a4a9c", "accent": "6a4a9c",
+    "pages": [[
+      { "title": "Summer Packet" }, { "small": "Name ______________   Date  June 19" }, { "line": true },
+      { "text": "1. A hall is 40 meters long. You walk 40 meters. How far is left?" }, { "gap": 24 },
+      { "text": "2. There are 26 chairs. Each child puts one up. One chair is down. Who is sitting in it?" }, { "gap": 24 },
+      { "text": "3. Draw what is behind you. Do not look." }
+    ]]
+  },
+  "ditto_2": {
+    "name": "the warm worksheet", "style": "typed", "size": [0.21, 0.27], "paper": "f4f1ea", "ink": "6a4a9c", "accent": "6a4a9c",
+    "pages": [[
+      { "title": "Reading Quiet" }, { "small": "Name ______________   Date  June 19" }, { "line": true },
+      { "text": "The school is empty. The clock is on the wall. Pat hears the clock." },
+      { "text": "1. Where is the clock?" }, { "text": "2. Who hears it?" }, { "text": "3. Then is the school empty?" }, { "gap": 14 }, { "small": "Use complete sentences." }
+    ]]
+  },
+  "ditto_3": {
+    "name": "the warm worksheet", "style": "typed", "size": [0.21, 0.27], "paper": "f4f1ea", "ink": "6a4a9c", "accent": "6a4a9c",
+    "pages": [[
+      { "title": "Permission Slip" }, { "small": "Please return by June 19" }, { "line": true },
+      { "text": "My child may go on the trip to THE SECOND FLOOR." }, { "text": "I understand they will be back in time for the bus, and that the bus will wait." }, { "gap": 20 },
+      { "text": "Signed ______________" }, { "hand": "I already said yes" }
+    ]]
+  },
+  "tape_locker": {
+    "name": "the slip of paper", "style": "note", "size": [0.12, 0.1], "pages": [[ { "hand": "Locker 114", "points": 80 }, { "hand": "12 - 26 - 3", "points": 110 } ]]
+  },
+  "note_shelf": {
+    "name": "the note", "style": "note", "size": [0.13, 0.13], "paper": "f0cfd2",
+    "pages": [[ { "hand": "Marisol, my locker is 215 now.", "points": 62 }, { "hand": "It opens with your birthday, the first bell, and how many of us there are.", "points": 50 }, { "hand": "4 - 8 - 27", "points": 90 } ]]
+  },
+  "note_last": {
+    "name": "the folded note", "style": "note", "size": [0.14, 0.15], "paper": "d6e2ee",
+    "pages": [[ { "hand": "You found it!!", "points": 76 }, { "hand": "We left you the good chair. Room 27, in the North Hall. Go backward or it takes all day.", "points": 50 }, { "hand": "- everybody", "points": 60 } ]]
+  },
+  "roll": {
+    "name": "the attendance book", "style": "typed", "size": [0.21, 0.29],
+    "pages": [[ { "title": "Room 12        June 19" }, { "line": true }, { "text": "Filled in by game/props/school/roll_book.gd." } ], [ { "text": "" } ]]
+  }
+}

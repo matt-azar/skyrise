@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/reststop/asphalt.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/reststop_asphalt/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/reststop_asphalt/normal.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/reststop_asphalt/roughness.jpg" id="4"]
+
+[resource]
+resource_name = "reststop_asphalt"
+shader = ExtResource("1")
+shader_parameter/color_map = ExtResource("2")
+shader_parameter/normal_map = ExtResource("3")
+shader_parameter/rough_map = ExtResource("4")

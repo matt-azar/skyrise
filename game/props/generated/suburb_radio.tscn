@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8c6b8ca2b882cfc97bc6fe022eadacfe as 45a1ed7be8f3234777b09a1f97cef973
+
+[ext_resource type="Script" path="res://game/props/suburb/radio.gd" id="ext_1"]
+
+[node name="SuburbRadio" type="StaticBody3D" unique_id=788065206]
+script = ExtResource("ext_1")

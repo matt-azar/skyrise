@@ -52,7 +52,10 @@ func _physics_process(_delta: float) -> void:
 	if player == null or global_position.distance_squared_to(player.global_position) > NEAR * NEAR:
 		_armed = false
 		return
-	_basement.prepare(leads_to)
+	# Without a window, Godot can't make meshes in two threads at once, and the
+	# floor around the stairs may still be building its own.
+	if DisplayServer.get_name() != "headless":
+		_basement.prepare(leads_to)
 	if not holds(player):
 		_armed = false
 		return

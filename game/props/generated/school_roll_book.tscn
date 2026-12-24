@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 55511b5c9896260dddec0402394081e4 as 50f6b4e5fec959398c1b0cfb3dfae606
+
+[ext_resource type="Script" path="res://game/props/school/roll_book.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_7c876cb54b"]
+resource_name = "#3a5a4e r0.7"
+albedo_color = Color(0.22745098, 0.3529412, 0.30588236, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(9, 9)
+material = SubResource("paint_7c876cb54b")
+add_uv2 = true
+size = Vector3(0.24, 0.01, 0.32)
+
+[node name="SchoolRollBook" type="StaticBody3D" unique_id=658960192]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+mesh = SubResource("box_1")

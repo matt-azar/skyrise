@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from de498272f389127d6aa8460c9427ba5b as d1b61a0ddd5a16ae8ff5abc87f7f7338
+
+[ext_resource type="Script" path="res://game/props/suburb/phone.gd" id="ext_1"]
+
+[node name="SuburbPhone" type="StaticBody3D" unique_id=785957057]
+script = ExtResource("ext_1")

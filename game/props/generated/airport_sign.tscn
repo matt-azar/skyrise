@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c61ec4c77a7f3b70a142a4fdcd3f5075 as 426e915026610925e358b1278a5297db
+
+[ext_resource type="Script" path="res://game/props/airport/airport_sign.gd" id="ext_1"]
+
+[node name="AirportSign" type="StaticBody3D" unique_id=154584038]
+script = ExtResource("ext_1")

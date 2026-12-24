@@ -1,0 +1,34 @@
+[gd_scene format=3]
+; built from 1dc1015828ebe8da69b5380e2719a7f0 as adad039e9001b55c3b800c5a90e4977f
+
+[sub_resource type="StandardMaterial3D" id="paint_28ecc65934"]
+resource_name = "#129490 r0.5"
+albedo_color = Color(0.07058824, 0.5803922, 0.5647059, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(14, 20)
+material = SubResource("paint_28ecc65934")
+add_uv2 = true
+size = Vector3(1, 0.22, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="paint_2b0676b6cf"]
+resource_name = "#c8561c r0.5"
+albedo_color = Color(0.78431374, 0.3372549, 0.10980392, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(14, 17)
+material = SubResource("paint_2b0676b6cf")
+add_uv2 = true
+size = Vector3(1, 0.06, 0.012999999)
+
+[node name="ReststopBand" type="StaticBody3D" unique_id=1913340109]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.049999997, 0)
+mesh = SubResource("box_2")
