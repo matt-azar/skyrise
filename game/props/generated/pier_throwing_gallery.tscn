@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/pier/throwing_gallery.gd" id="ext_1"]
+
+[node name="PierThrowingGallery" type="StaticBody3D" unique_id=692102758]
+script = ExtResource("ext_1")
