@@ -1255,3 +1255,17 @@ art/sounds/white_room_suite_breath.ogg,"One breath, made by tools/audio/white_ro
 art/sounds/loop_white_room_suite_supper.ogg,"Somebody eating alone, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
 art/sounds/white_room_suite_cane.ogg,"A cane on the floor, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_white_room_suite_clock.ogg,"A mantel clock, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_song_*.ogg,"Four parts of ""Daisy Bell"" (Harry Dacre, 1892, public domain), synthesized, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_air_*.ogg,"Air let in and out, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_hatch_*.ogg,"The capsule's hatch, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_ping.ogg,"A transponder, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_wind.ogg,"A battery being wound, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_lock.ogg,"A helmet ring, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_boot.ogg,"A boot falling over, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_clap.ogg,"Gloved hands, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_cloth.ogg,"Padded cloth, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_helmet.ogg,"Breathing in a helmet, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_carrier.ogg,"A carrier wave that breathes, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_table.ogg,"Dinner over a radio, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_static.ogg,"Radio static, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_hum.ogg,"The capsule's fan, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
