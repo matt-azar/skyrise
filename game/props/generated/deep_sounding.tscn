@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/deep/sounding.gd" id="ext_1"]
+
+[node name="DeepSounding" type="StaticBody3D" unique_id=1057369977]
+script = ExtResource("ext_1")

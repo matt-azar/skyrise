@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/deep/lantern.gd" id="ext_1"]
+
+[node name="DeepLantern" type="StaticBody3D" unique_id=1889031910]
+script = ExtResource("ext_1")

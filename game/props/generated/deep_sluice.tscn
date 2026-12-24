@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/deep/sluice.gd" id="ext_1"]
+
+[node name="DeepSluice" type="StaticBody3D" unique_id=474626295]
+script = ExtResource("ext_1")

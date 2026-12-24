@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_bucket_01/wooden_bucket_01.gltf" id="ext_1"]
+
+[node name="DeepBucket" type="StaticBody3D" unique_id=1966836944]
+
+[node name="WoodenBucket010" parent="." unique_id=1905504701 instance=ExtResource("ext_1")]

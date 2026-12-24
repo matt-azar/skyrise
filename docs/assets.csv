@@ -1284,3 +1284,53 @@ art/textures/basement_brick/,Bricks085,https://ambientcg.com/view?id=Bricks085,L
 art/textures/basement_rust/,Rust004,https://ambientcg.com/view?id=Rust004,Lennart Demes,CC0
 art/textures/basement_plate/,DiamondPlate008C,https://ambientcg.com/view?id=DiamondPlate008C,Lennart Demes,CC0
 art/textures/basement_rock/,Rock035,https://ambientcg.com/view?id=Rock035,Lennart Demes,CC0
+art/textures/deep_brick/,medieval_red_brick,https://polyhaven.com/a/medieval_red_brick,Rob Tuytel,CC0
+art/textures/deep_ashlar/,medieval_blocks_03,https://polyhaven.com/a/medieval_blocks_03,Rob Tuytel,CC0
+art/textures/deep_dry/,rustic_stone_wall_02,https://polyhaven.com/a/rustic_stone_wall_02,Amal Kumar,CC0
+art/textures/deep_flags/,monastery_stone_floor,https://polyhaven.com/a/monastery_stone_floor,Amal Kumar,CC0
+art/textures/deep_wood/,weathered_planks,https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
+art/models/barrel_stove/,barrel_stove,https://polyhaven.com/a/barrel_stove,MP,CC0
+art/models/wine_barrel_01/,wine_barrel_01,https://polyhaven.com/a/wine_barrel_01,James Ray Cock,CC0
+art/models/wooden_bookshelf_worn/,wooden_bookshelf_worn,https://polyhaven.com/a/wooden_bookshelf_worn,Ulan Cabanilla,CC0
+art/sounds/deep_splash.ogg,"A splash, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_wade.ogg,"Wading, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_climb.ogg,"Climbing out of water, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_rope.ogg,"A rope hauled, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_step_in.ogg,"Stepping into a boat, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_oar.ogg,"An oar stroke, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_creak.ogg,"Wood creaking, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_bump.ogg,"A boat bumping stone, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_chain.ogg,"A chain, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_gate.ogg,"A sluice gate, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_rush.ogg,"Water let through, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_bell.ogg,"A landing bell, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_match.ogg,"A match, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_puff.ogg,"A lamp blown out, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_coal.ogg,"Coal on a fire, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_squeak.ogg,"A valve wheel, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_steam.ogg,"Steam let off, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_pump.ogg,"A pump stroke, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_tap.ogg,"A small tap, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_throw.ogg,"A throw, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_skip.ogg,"A stone skipping, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_plop.ogg,"Something small dropped in water, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_call.ogg,"A call and its echo, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_bell_under.ogg,"A bell under water, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_ratchet.ogg,"A ratchet, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_chalk.ogg,"Chalk on brick, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_cork.ogg,"A cork, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_scrape.ogg,"A hull scraped, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_mallet.ogg,"A caulking mallet, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_brush.ogg,"A brush on stone, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_coin.ogg,"A coin into a well, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_dig.ogg,"A trowel in earth, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_slab.ogg,"A stone slab moving, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_knock.ogg,"Knocking from below, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_water.ogg,"Canal water, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_cistern.ogg,"A cistern's air and drips, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_hull.ogg,"Water along a hull, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_fill.ogg,"A lock filling, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_fall.ogg,"An overflow falling, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_engine.ogg,"A beam engine, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_pitch.ogg,"Pitch bubbling, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_chamber.ogg,"The air of the last chamber, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
