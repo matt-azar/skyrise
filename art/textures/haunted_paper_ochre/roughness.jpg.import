@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmhqqttajkcak"
-path="res://.godot/imported/roughness.jpg-d18f4362ec78c41df4385c730aa3a649.ctex"
+path.s3tc="res://.godot/imported/roughness.jpg-d18f4362ec78c41df4385c730aa3a649.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_paper_ochre/roughness.jpg"
-dest_files=["res://.godot/imported/roughness.jpg-d18f4362ec78c41df4385c730aa3a649.ctex"]
+dest_files=["res://.godot/imported/roughness.jpg-d18f4362ec78c41df4385c730aa3a649.s3tc.ctex"]
 
 [params]
 

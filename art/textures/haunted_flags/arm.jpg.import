@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpsewe6ji3b34"
-path="res://.godot/imported/arm.jpg-4d9808c72721d022ba11a6fbb83f602d.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-4d9808c72721d022ba11a6fbb83f602d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_flags/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-4d9808c72721d022ba11a6fbb83f602d.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-4d9808c72721d022ba11a6fbb83f602d.s3tc.ctex"]
 
 [params]
 
