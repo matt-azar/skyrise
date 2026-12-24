@@ -364,7 +364,7 @@ def booth():
     parts += [lathe([[0.085, 0], [0.07, 1.2], [0.075, 2.44]], -1.4 + i * 0.1474, 0.03, -1.12, dark if i % 4 else stripe, sides=7) for i in range(20)]
     for x in (-1.45, 1.45):
         parts += [lathe([[0.085, 0], [0.07, 1.2], [0.075, 2.44]], x, 0.03, -1.0 + i * 0.15, dark if i % 4 else stripe, sides=7) for i in range(9)]
-        parts += [hit(0.12, 2.4, 1.4, x, 0, -0.45), sph(0.24, 0.34, 0.24, x * 0.93, 1.0, 1.05, stripe, sides=10), *[lathe([[0.12, 0], [0.05, 1.1]], x * (0.955 + 0.02 * k), 1.25, 1.02 + 0.05 * k, dark, sides=8) for k in range(3)], *[lathe([[0.05, 1.05], [0.13, 0.0]], x * (0.955 + 0.02 * k), 0.02, 1.02 + 0.05 * k, dark, sides=8) for k in range(3)]]
+        parts += [hit(0.12, 2.4, 1.4, x, 0, -0.45), sph(0.24, 0.34, 0.24, x * 0.93, 1.0, 1.05, stripe, sides=10), *[lathe([[0.12, 0], [0.05, 1.1]], x * (0.955 + 0.02 * k), 1.25, 1.02 + 0.05 * k, dark, sides=8) for k in range(3)], *[lathe([[0.13, 0.0], [0.05, 1.05]], x * (0.955 + 0.02 * k), 0.02, 1.02 + 0.05 * k, dark, sides=8) for k in range(3)]]
     parts += [s(2.95, 2.44, 0.02, 0, 0, -1.17, dark), *[b(0.02, 2.44, 1.3, x, 0, -0.45, dark) for x in (-1.5, 1.5)]]
     # The roof is a hipped cloth with a valance
     parts += [b(3.1, 0.025, 1.3, 0, 2.68, 0.58, dark, turn=[20, 0, 0]), b(3.1, 0.025, 1.3, 0, 2.68, -0.58, dark, turn=[-20, 0, 0]), *[prism([[-0.155, 0.2], [0.155, 0.2], [0.155, 0.07], [0, 0], [-0.155, 0.07]], 0.012, -1.4 + 0.311 * i, 2.27, 1.18, stripe if i % 2 else "#8a6f35 r0.8") for i in range(10)]]

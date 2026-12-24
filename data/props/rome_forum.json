@@ -805,7 +805,7 @@
       {"size": [0.276, 0.024, 0.276], "at": [-0.12, 1.66, 0], "material": "#a37c46 r0.38 m0.45", "solid": false, "shape": "lathe", "points": [[0.132, 0], [0.138, 0.012], [0.132, 0.024]], "sides": 22},
       {"size": [0.76, 2.5, 0.32], "at": [0, 0, 0], "material": "#a37c46 r0.38 m0.45", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.38, 1.88, -0.16], [-0.38, 2.4, -0.16], [-0.3, 2.5, -0.1], [-0.2, 2.5, -0.06]], "sides": 8},
       {"size": [0.4, 2.5, 0.12], "at": [0, 0, 0], "material": "#a37c46 r0.38 m0.45", "radius": 0.004, "solid": false, "shape": "tube", "points": [[-0.2, 2.5, -0.06], [-0.2, 2.42, -0.06]], "sides": 8},
-      {"size": [0.2, 0.12, 0.2], "at": [-0.2, 2.31, -0.06], "material": "#a37c46 r0.38 m0.45", "solid": false, "shape": "lathe", "points": [[0, 0.12], [0.05, 0.11], [0.085, 0.06], [0.1, 0], [0.094, 0], [0.078, 0.055], [0, 0.1]], "sides": 20}
+      {"size": [0.2, 0.12, 0.2], "at": [-0.2, 2.31, -0.06], "material": "#a37c46 r0.38 m0.45", "solid": false, "shape": "lathe", "points": [[0, 0.1], [0.078, 0.055], [0.094, 0], [0.1, 0], [0.085, 0.06], [0.05, 0.11], [0, 0.12]], "sides": 20}
     ]},
     "rome_forum_sundial": {"merge": true, "script": "res://game/props/rome/forum_sundial.gd", "boxes": [
       {"size": [0.4, 0.82, 0.4], "at": [0, 0, 0], "material": "rome_marble_carved", "shape": "lathe", "points": [[0.2, 0], [0.2, 0.06], [0.1, 0.12], [0.09, 0.7], [0.13, 0.78], [0.13, 0.82]], "sides": 20},

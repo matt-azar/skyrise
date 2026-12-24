@@ -162,9 +162,9 @@
       {"size": [0.12, 0.605, 0.07], "at": [3, -0.5775, 0.04], "material": "rome_canvas", "radius": 0.03, "solid": false}
     ]},
     "rome_heavens_round": {"merge": true, "boxes": [
-      {"size": [6.6, 0.004, 6.6], "at": [0, 0, 0], "material": "#36435a r0.9", "solid": false, "shape": "lathe", "points": [[2.62, 0], [2.62, 0.004], [3.3, 0.004], [3.3, 0]], "sides": 64},
-      {"size": [5.3, 0.007, 5.3], "at": [0, 0, 0], "material": "#a89a78 r0.9", "solid": false, "shape": "lathe", "points": [[2.62, 0], [2.62, 0.007], [2.65, 0.007], [2.65, 0]], "sides": 64},
-      {"size": [6.6, 0.007, 6.6], "at": [0, 0, 0], "material": "#a89a78 r0.9", "solid": false, "shape": "lathe", "points": [[3.27, 0], [3.27, 0.007], [3.3, 0.007], [3.3, 0]], "sides": 64},
+      {"size": [6.6, 0.004, 6.6], "at": [0, 0, 0], "material": "#36435a r0.9", "solid": false, "shape": "lathe", "points": [[3.3, 0], [3.3, 0.004], [2.62, 0.004], [2.62, 0]], "sides": 64},
+      {"size": [5.3, 0.007, 5.3], "at": [0, 0, 0], "material": "#a89a78 r0.9", "solid": false, "shape": "lathe", "points": [[2.65, 0], [2.65, 0.007], [2.62, 0.007], [2.62, 0]], "sides": 64},
+      {"size": [6.6, 0.007, 6.6], "at": [0, 0, 0], "material": "#a89a78 r0.9", "solid": false, "shape": "lathe", "points": [[3.3, 0], [3.3, 0.007], [3.27, 0.007], [3.27, 0]], "sides": 64},
       {"size": [0.03, 0.003, 0.56], "at": [0, 0.004, 2.95], "material": "#a89a78 r0.9", "turn": [0, 0.0, 0], "solid": false},
       {"size": [0.03, 0.003, 0.14], "at": [0.7635, 0.004, 2.8495], "material": "#a89a78 r0.9", "turn": [0, 14.999999999999998, 0], "solid": false},
       {"size": [0.03, 0.003, 0.3], "at": [1.475, 0.004, 2.5548], "material": "#a89a78 r0.9", "turn": [0, 29.999999999999996, 0], "solid": false},
@@ -593,7 +593,7 @@
       {"size": [0.13, 0.05, 0.13], "at": [0.22, 2.5, -0.5], "material": "#34322f r0.6 m0.6", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
       {"size": [0.13, 0.05, 0.13], "at": [0.44, 2.5, -0.5], "material": "#34322f r0.6 m0.6", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
       {"size": [1.24, 1.42, 0.92], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.01, "solid": false, "shape": "tube", "points": [[0.62, 1.3, -0.46], [0.62, 1.42, -0.36], [0.62, 1.4, -0.34]], "sides": 8},
-      {"size": [0.11, 0.1, 0.11], "at": [0.62, 1.3, -0.34], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0.012, 0.1], [0.03, 0.08], [0.04, 0.03], [0.055, 0]], "sides": 14},
+      {"size": [0.11, 0.1, 0.11], "at": [0.62, 1.3, -0.34], "material": "#b8923f r0.35 m0.9", "solid": false, "shape": "lathe", "points": [[0.055, 0], [0.04, 0.03], [0.03, 0.08], [0.012, 0.1]], "sides": 14},
       {"size": [1.3, 1.1, 0.7], "at": [0, 0, 0], "material": "none"}
     ]},
     "rome_heavens_trap": {"merge": true, "script": "res://game/props/rome/heavens_trap.gd", "boxes": [

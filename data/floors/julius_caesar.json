@@ -2,6 +2,7 @@
   "$schema": "../schema/floor.schema.json",
   "id": "julius_caesar",
   "height": 3.75,
+  "light_detail": 0.6,
   "rooms": [
     {"id": "brutus_orchard", "rect": [-20, 0.4, -8, 15], "floor": "rome_grass", "ceiling": "rome_sky", "height": 3.75, "storey": 1},
     {"id": "brutus_study", "rect": [-20, -6.6, -14.4, 0.4], "floor": "rome_timber", "ceiling": "rome_timber", "height": 3.75, "storey": 1},

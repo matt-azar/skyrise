@@ -129,7 +129,7 @@ def build():
             parts[key] += items
     parts["props"] += signs()
     kits, shots, furnished = {"shell": SHELL}, [
-        {"name": f"rome_{31 + n}_{id}", "level": 31 + n, "at": [x, 1.67, z], "yaw": yaw, "pitch": pitch}
+        {"name": f"rome_{31 + n}_{id}", "level": 31 + n, "at": [-12.6 if n == 0 and id == "west" else x, 1.67, z], "yaw": 5 if n == 0 and id == "west" else yaw, "pitch": pitch}
         for n in range(4) for id, x, z, yaw, pitch in (("arrival", 0, 2.0, 180, 4), ("west", -9.2, 13.5, 30, 2), ("east", 13.6, 14, -20, 2))], set()
     for path in sorted(HERE.glob("rome_*.py")):
         area = path.stem.removeprefix("rome_")
@@ -152,7 +152,7 @@ def build():
         wprops(f"rome_{area}", props)
     for n, name in enumerate(NAMES):
         stop(31 + n, name, FLOOR, n)
-    wfloor(FLOOR, 3.75, parts.pop("rooms"), parts.pop("walls"), parts.pop("props"), parts.pop("lights"), wells=[well(id, *w) for id, w in WELLS.items()] + parts.pop("wells", []), **parts)
+    wfloor(FLOOR, 3.75, parts.pop("rooms"), parts.pop("walls"), parts.pop("props"), parts.pop("lights"), wells=[well(id, *w) for id, w in WELLS.items()] + parts.pop("wells", []), light_detail=0.6, **parts)
     views(shots, "rome_")
 
 

@@ -1552,7 +1552,7 @@
     { "name": "yellow_quiet", "level": 13, "at": [15.2, 1.67, -10.2], "yaw": -50, "pitch": -10 },
     { "name": "yellow_open_house", "level": 13, "at": [-1.4, 1.67, 6.6], "yaw": 155, "pitch": -24 },
     { "name": "rome_31_arrival", "level": 31, "at": [0, 1.67, 2.0], "yaw": 180, "pitch": 4 },
-    { "name": "rome_31_west", "level": 31, "at": [-9.2, 1.67, 13.5], "yaw": 30, "pitch": 2 },
+    { "name": "rome_31_west", "level": 31, "at": [-12.6, 1.67, 13.5], "yaw": 5, "pitch": 2 },
     { "name": "rome_31_east", "level": 31, "at": [13.6, 1.67, 14], "yaw": -20, "pitch": 2 },
     { "name": "rome_32_arrival", "level": 32, "at": [0, 1.67, 2.0], "yaw": 180, "pitch": 4 },
     { "name": "rome_32_west", "level": 32, "at": [-9.2, 1.67, 13.5], "yaw": 30, "pitch": 2 },

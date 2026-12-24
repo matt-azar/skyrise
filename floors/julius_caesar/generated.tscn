@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 157b47416b6de54b629603c5bd930078 as 3ba11c6e2cd8c60c70fa798ed597ac3c
+; built from d1803ec3508c2d5a9d16e5d01d15a579 as 3ba11c6e2cd8c60c70fa798ed597ac3c
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_blocks.tres" id="ext_2"]
