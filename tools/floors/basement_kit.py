@@ -11,7 +11,12 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
+from floor_kit import lathe as _lathe
 
+def lathe(pts,*args,**named):
+    """floor_kit's lathe. Its outside is drawn only if the outline runs upward there, so this turns the others round."""
+    up=sum((a[0]+c[0])*(c[1]-a[1]) for a,c in zip(pts,pts[1:]))
+    return _lathe(pts if up>=0 else pts[::-1],*args,**named)
 NORTH=-30.0
 # The lowest level of the section above, the top level of the one below, where the
 # stair beside the elevator is, and where the one in the north wall is.
