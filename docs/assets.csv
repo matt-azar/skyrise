@@ -74,7 +74,7 @@ art/sounds/loop_city_far.ogg,night-after-rain-s0621,https://bigsoundbank.com/nig
 art/sounds/loop_elevator.ogg,elevator-6-floors-s1712,https://bigsoundbank.com/elevator-6-floors-s1712.html,Joseph SARDIN,CC0
 art/sounds/loop_film_tail.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_pour.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_projector.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_ventilation.ogg,ventilation-2-s0174,https://bigsoundbank.com/ventilation-2-s0174.html,Joseph SARDIN,CC0
 art/sounds/loop_warmer.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/page.ogg,RPG sounds: bookFlip2,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
@@ -1530,3 +1530,10 @@ art/textures/reststop_concrete/,Concrete034,https://ambientcg.com/view?id=Concre
 art/textures/reststop_grass/,Ground037,https://ambientcg.com/view?id=Ground037,Lennart Demes,CC0
 art/textures/reststop/,Drawn by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
 art/sounds/*reststop_*.ogg,Made by tools/audio/reststop.py,Made for Skyrise,Skyrise,Own work
+art/textures/suburb_turf/,Grass001,https://ambientcg.com/view?id=Grass001,Lennart Demes,CC0
+art/textures/suburb_asphalt/,Asphalt026C,https://ambientcg.com/view?id=Asphalt026C,Lennart Demes,CC0
+art/textures/suburb_shingle/,"RoofingTiles014A, made grey",https://ambientcg.com/view?id=RoofingTiles014A,Lennart Demes,CC0
+art/textures/suburb_concrete/,Concrete034,https://ambientcg.com/view?id=Concrete034,Lennart Demes,CC0
+art/textures/suburb_sky/,"The painted sky and land of Evening Acres, made by tools/suburb/sky.py",Made for Skyrise,Skyrise,Own work
+art/textures/suburb_leaves/,"Leaves for the trees of Evening Acres, made by tools/suburb/leaves.py",Made for Skyrise,Skyrise,Own work
+art/sounds/suburb_*.ogg and loop_suburb_*.ogg,Made by tools/audio/suburb.py,Made for Skyrise,Skyrise,Own work

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/suburb/light.gd" id="ext_1"]
+
+[node name="SuburbLight" type="StaticBody3D" unique_id=781240415]
+script = ExtResource("ext_1")
