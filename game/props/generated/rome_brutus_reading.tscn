@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9a52e964005ce8d41efdbbf24cef7d91 as d6497d8fed2826d86413399449a582f8
+
+[ext_resource type="Script" path="res://game/props/rome/brutus_reading.gd" id="ext_1"]
+
+[node name="RomeBrutusReading" type="StaticBody3D" unique_id=1402811110]
+script = ExtResource("ext_1")

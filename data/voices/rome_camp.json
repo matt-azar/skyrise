@@ -1,0 +1,147 @@
+{
+	"lines": {
+		"gown": {
+			"voice": "bm_lewis",
+			"text": "Look, Lucius, here’s the book I sought for so;\nI put it in the pocket of my gown.",
+			"say": "Look, Lucius, here's the book I sought for so; I put it in the pocket of my gown."
+		},
+		"touch": {
+			"voice": "bm_lewis",
+			"text": "Canst thou hold up thy heavy eyes awhile,\nAnd touch thy instrument a strain or two?",
+			"say": "Canst thou hold up thy heavy eyes awhile, And touch thy instrument a strain or two?"
+		},
+		"ay": {
+			"voice": "am_liam",
+			"text": "Ay, my lord, an’t please you.",
+			"speed": 0.9,
+			"say": "Ay, my lord, an't please you."
+		},
+		"slept": {
+			"voice": "am_liam",
+			"text": "I have slept, my lord, already.",
+			"speed": 0.78,
+			"say": "I have slept, my lord, already."
+		},
+		"tune": {
+			"voice": "bm_lewis",
+			"text": "This is a sleepy tune.",
+			"speed": 0.85,
+			"say": "This is a sleepy tune."
+		},
+		"good_night": {
+			"voice": "bm_lewis",
+			"text": "Gentle knave, good night;\nI will not do thee so much wrong to wake thee.",
+			"speed": 0.85,
+			"say": "Gentle knave, good night; I will not do thee so much wrong to wake thee."
+		},
+		"leaf": {
+			"voice": "bm_lewis",
+			"text": "Let me see, let me see; is not the leaf turn’d down\nWhere I left reading?",
+			"speed": 0.88,
+			"say": "Let me see, let me see; is not the leaf turn'd down Where I left reading?"
+		},
+		"here": {
+			"voice": "bm_lewis",
+			"text": "Here it is, I think.",
+			"speed": 0.88,
+			"say": "Here it is, I think."
+		},
+		"taper": {
+			"voice": "bm_lewis",
+			"text": "How ill this taper burns!",
+			"speed": 0.85,
+			"say": "How ill this taper burns!"
+		},
+		"who": {
+			"voice": "bm_lewis",
+			"text": "Ha! who comes here?",
+			"speed": 0.85,
+			"say": "Ha! who comes here?"
+		},
+		"eyes": {
+			"voice": "bm_lewis",
+			"text": "I think it is the weakness of mine eyes\nThat shapes this monstrous apparition.",
+			"speed": 0.85,
+			"say": "I think it is the weakness of mine eyes That shapes this monstrous apparition."
+		},
+		"comes": {
+			"voice": "bm_lewis",
+			"text": "It comes upon me. Art thou anything?",
+			"speed": 0.85,
+			"say": "It comes upon me. Art thou anything?"
+		},
+		"speak": {
+			"voice": "bm_lewis",
+			"text": "Speak to me what thou art.",
+			"speed": 0.85,
+			"say": "Speak to me what thou art."
+		},
+		"spirit": {
+			"voice": "bm_george",
+			"text": "Thy evil spirit, Brutus.",
+			"speed": 0.8,
+			"effect": "slow",
+			"say": "Thy evil spirit, Brutus."
+		},
+		"why": {
+			"voice": "bm_lewis",
+			"text": "Why com’st thou?",
+			"speed": 0.85,
+			"say": "Why com'st thou?"
+		},
+		"tell": {
+			"voice": "bm_george",
+			"text": "To tell thee thou shalt see me at Philippi.",
+			"speed": 0.8,
+			"effect": "slow",
+			"say": "To tell thee thou shalt see me at Philippi."
+		},
+		"again": {
+			"voice": "bm_lewis",
+			"text": "Well; then I shall see thee again?",
+			"speed": 0.85,
+			"say": "Well; then I shall see thee again?"
+		},
+		"at_philippi": {
+			"voice": "bm_george",
+			"text": "Ay, at Philippi.",
+			"speed": 0.78,
+			"effect": "slow",
+			"say": "Ay, at Philippi."
+		},
+		"then": {
+			"voice": "bm_lewis",
+			"text": "Why, I will see thee at Philippi then.",
+			"speed": 0.85,
+			"say": "Why, I will see thee at Philippi then."
+		},
+		"vanished": {
+			"voice": "bm_lewis",
+			"text": "Now I have taken heart, thou vanishest.",
+			"say": "Now I have taken heart, thou vanishest."
+		},
+		"false": {
+			"voice": "am_liam",
+			"text": "The strings, my lord, are false.",
+			"speed": 0.78,
+			"say": "The strings, my lord, are false."
+		},
+		"thinks": {
+			"voice": "bm_lewis",
+			"text": "He thinks he still is at his instrument.",
+			"say": "He thinks he still is at his instrument."
+		},
+		"my_lord": {
+			"voice": "am_liam",
+			"text": "My lord?",
+			"speed": 0.85,
+			"say": "My lord?"
+		},
+		"nothing": {
+			"voice": "am_liam",
+			"text": "Nothing, my lord.",
+			"speed": 0.85,
+			"say": "Nothing, my lord."
+		}
+	}
+}

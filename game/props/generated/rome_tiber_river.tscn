@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d18b8a82b993e4e409d223771cd32a41 as e4794284d8c56fd6a62394d16493dbc1
+
+[ext_resource type="Script" path="res://game/props/rome/tiber_river.gd" id="ext_1"]
+
+[node name="RomeTiberRiver" type="StaticBody3D" unique_id=1738483973]
+script = ExtResource("ext_1")

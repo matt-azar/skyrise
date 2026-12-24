@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7b8e2dd8732b7da5c201265e97ba39ae as 501c245896a147898d035941dc0b8db9
+
+[ext_resource type="Script" path="res://game/props/rome/capitol_stain.gd" id="ext_1"]
+
+[node name="RomeCapitolStain" type="StaticBody3D" unique_id=15663058]
+script = ExtResource("ext_1")

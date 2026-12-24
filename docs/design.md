@@ -33,6 +33,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 21 | Exit 72, a rest stop (two stories) | A car and its radio, a store, laundry, motel rooms and keys, a phone booth, a road that comes back |
 | 22 | Bureau of Pending Matters | Take a number and see your matter through forms, stamps and windows; clerks' offices, an endless corridor |
 | 23 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
+| 24 | Julius Caesar (four stories) | All eighteen scenes of the play: speak at the Forum, mend shoes, swim the Tiber, unmask a forger, sit in Caesar's chair, dream Calpurnia's dream, play a lute until the ghost comes, fight Philippi on a table. In the loft above, work the storm, turn the stars and run a toy theater |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -54,6 +55,7 @@ Each floor has one look, and new things on it keep to that.
 | Lobby | A grand 1970s corporate lobby: grey stone, travertine, walnut, brass and cognac leather, with deep green as the accent |
 | Corporate office | Halvorsen Tate, a comfortable firm in decline: navy carpet, warm white walls, walnut slats, black leather, with amber as the accent |
 | Suite for One | An eighteenth-century bedroom from memory: a floor of light, pale green walls, white and gilt, one black slab. Behind the walls, charcoal, raw plaster and work lamps |
+| Julius Caesar | Shakespeare's Rome in a stormy dusk: weathered stone, red and lime plaster, bronze and linen, with crimson cloth as the accent. Every statue is veiled but Caesar's |
 | Haunted house | An undertaker's home of the 1880s that the tower was built around: moth wallpaper in jewel colors, dark wood, gaslight and clapboard under a painted moon. When its spirits rest, the house turns kind |
 | The thirteenth floor | Office space that never had a tenant: aged yellow striped wallpaper, damp tan carpet, stained drop ceiling, even humming light, one warm lamp |
 | Concourse D | Speckled terrazzo, dark green confetti carpet, black vinyl seats, off-white panels, yellow and black signs, dim cove light |
@@ -108,6 +110,8 @@ Each floor has one look, and new things on it keep to that.
 - **The Bureau of Pending Matters** (74) is a waiting room where nobody is ahead of you, with clerks who are only voices. Your matter can be stated, photographed, approved, denied and left pending, then kept in a small dry drawer until you want it.
 
 **The basement.** Nine levels below the street, in six floors that get older on the way down: a parking garage, a freight and lost property hall, machine halls, a bank with a fallout shelter built round its vault, a subway station that never opened, and flooded waterworks over the first foundations. The elevator stops at each, and two stairs join each section to the next, which are swapped while the player is in a closed stairwell. What happens in one reaches the others: `Basement` keeps the power that the machine halls make. The look, story and plan are in [basement.md](basement.md).
+
+**Julius Caesar.** Levels 31 to 34 hold the Rome of the play with nobody in it: the Forum, a street and the Tiber, then the houses and the Capitol, then Sardis and Philippi. The scenes go on in voices, in Shakespeare's exact words, and the player does what each one leaves to be done. `Rome` keeps the scenes played, the weather and the news between areas. The top level is the loft over a playhouse stage, where that weather is made by hand. Ivy was the Crowd, all of it. The look, plan and rules are in [julius_caesar.md](julius_caesar.md).
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

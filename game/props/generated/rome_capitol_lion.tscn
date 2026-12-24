@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a14ba4da84d14127dd7a2c860dc63043 as ee8312e0019c0dfbac7313efcb90625a
+
+[ext_resource type="Script" path="res://game/props/rome/capitol_lion.gd" id="ext_1"]
+
+[node name="RomeCapitolLion" type="StaticBody3D" unique_id=1301716805]
+script = ExtResource("ext_1")

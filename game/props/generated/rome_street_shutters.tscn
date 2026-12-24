@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 644d368150ad1509c2cc016a98436a78 as e19e99ec51ad3bd3abc9ed3d11ec67a7
+
+[ext_resource type="Script" path="res://game/props/rome/street_shutters.gd" id="ext_1"]
+
+[node name="RomeStreetShutters" type="StaticBody3D" unique_id=684671456]
+script = ExtResource("ext_1")

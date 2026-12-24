@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/rome/field_ground.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/rome_grass/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/rome_grass/normal.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/rome_earth/color.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://art/textures/rome_earth/normal.jpg" id="5"]
+[ext_resource type="Texture2D" path="res://art/textures/rome_field_ground/worn.png" id="6"]
+
+[resource]
+resource_name = "rome_field_ground"
+shader = ExtResource("1")
+shader_parameter/grass = ExtResource("2")
+shader_parameter/grass_bumps = ExtResource("3")
+shader_parameter/earth = ExtResource("4")
+shader_parameter/earth_bumps = ExtResource("5")
+shader_parameter/worn = ExtResource("6")

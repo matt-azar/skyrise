@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 56e0ddfee8a9627be4e295bae7b00aee as d45b7c72d77222567f2a0039f6ae4483
+
+[ext_resource type="Script" path="res://game/props/rome/brutus_fruit.gd" id="ext_1"]
+
+[node name="RomeBrutusWindfall" type="StaticBody3D" unique_id=919003101]
+script = ExtResource("ext_1")

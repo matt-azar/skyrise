@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from dad1b6bde181802f7f3117ffad064547 as 6c9195fbd8de1a59a17c05b7a622bd3a
+
+[ext_resource type="Script" path="res://game/props/rome/capitol_mantle.gd" id="ext_1"]
+
+[node name="RomeCapitolMantle" type="StaticBody3D" unique_id=260015252]
+script = ExtResource("ext_1")

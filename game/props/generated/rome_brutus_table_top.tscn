@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 365182996888e82a7518d83985ec7bb1 as c03e1a60fb086e477f4fb95ff81e6bba
+
+[ext_resource type="Script" path="res://game/props/rome/brutus_table_top.gd" id="ext_1"]
+
+[node name="RomeBrutusTableTop" type="StaticBody3D" unique_id=1858180199]
+script = ExtResource("ext_1")

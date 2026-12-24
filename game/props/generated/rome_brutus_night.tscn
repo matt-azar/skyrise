@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 48fc899a59fd011e83a0ffc94b8ebffe as f0ecbb91780f9329f635d45c1c22891b
+
+[ext_resource type="Script" path="res://game/props/rome/brutus_night.gd" id="ext_1"]
+
+[node name="RomeBrutusNight" type="StaticBody3D" unique_id=1315947942]
+script = ExtResource("ext_1")

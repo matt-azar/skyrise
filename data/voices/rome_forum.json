@@ -1,0 +1,132 @@
+{
+  "lines": {
+    "friends": {
+      "voice": "bm_fable",
+      "text": "Friends, Romans, countrymen, lend me your ears;\nI come to bury Caesar, not to praise him.",
+      "say": "Friends, Romans, countrymen, lend me your ears; I come to bury Caesar, not to praise him.",
+      "speed": 0.9
+    },
+    "honourable": {
+      "voice": "bm_fable",
+      "text": "He was my friend, faithful and just to me;\nBut Brutus says he was ambitious,\nAnd Brutus is an honourable man.",
+      "say": "He was my friend, faithful and just to me; But Brutus says he was ambitious, And Brutus is an honourable man."
+    },
+    "daggers": {
+      "voice": "bm_fable",
+      "text": "I fear I wrong the honourable men\nWhose daggers have stabb’d Caesar; I do fear it.",
+      "say": "I fear I wrong the honourable men Whose daggers have stabb'd Caesar; I do fear it."
+    },
+    "crown": {
+      "voice": "bm_fable",
+      "text": "I thrice presented him a kingly crown,\nWhich he did thrice refuse. Was this ambition?",
+      "say": "I thrice presented him a kingly crown, Which he did thrice refuse. Was this ambition?"
+    },
+    "wept": {
+      "voice": "bm_fable",
+      "text": "When that the poor have cried, Caesar hath wept;\nAmbition should be made of sterner stuff:",
+      "say": "When that the poor have cried, Caesar hath wept; Ambition should be made of sterner stuff:"
+    },
+    "coffin": {
+      "voice": "bm_fable",
+      "text": "My heart is in the coffin there with Caesar,\nAnd I must pause till it come back to me.",
+      "say": "My heart is in the coffin there with Caesar, And I must pause till it come back to me.",
+      "speed": 0.85
+    },
+    "testament": {
+      "voice": "bm_fable",
+      "text": "Let but the commons hear this testament,\nWhich, pardon me, I do not mean to read,",
+      "say": "Let but the commons hear this testament, Which, pardon me, I do not mean to read,"
+    },
+    "patience": {
+      "voice": "bm_fable",
+      "text": "Have patience, gentle friends, I must not read it.\nIt is not meet you know how Caesar loved you.",
+      "say": "Have patience, gentle friends, I must not read it. It is not meet you know how Caesar loved you."
+    },
+    "tears": {
+      "voice": "bm_fable",
+      "text": "If you have tears, prepare to shed them now.\nYou all do know this mantle.",
+      "say": "If you have tears, prepare to shed them now. You all do know this mantle.",
+      "speed": 0.9
+    },
+    "cassius": {
+      "voice": "bm_fable",
+      "text": "Look, in this place ran Cassius’ dagger through:",
+      "say": "Look, in this place ran Cassius' dagger through:"
+    },
+    "casca": {
+      "voice": "bm_fable",
+      "text": "See what a rent the envious Casca made:",
+      "say": "See what a rent the envious Casca made:"
+    },
+    "brutus": {
+      "voice": "bm_fable",
+      "text": "Through this the well-beloved Brutus stabb’d;",
+      "say": "Through this the well-beloved Brutus stabb'd;"
+    },
+    "unkindest": {
+      "voice": "bm_fable",
+      "text": "This was the most unkindest cut of all;",
+      "say": "This was the most unkindest cut of all;",
+      "speed": 0.85
+    },
+    "sweet": {
+      "voice": "bm_fable",
+      "text": "Good friends, sweet friends, let me not stir you up\nTo such a sudden flood of mutiny.",
+      "say": "Good friends, sweet friends, let me not stir you up To such a sudden flood of mutiny."
+    },
+    "drachmas": {
+      "voice": "bm_fable",
+      "text": "To every Roman citizen he gives,\nTo every several man, seventy-five drachmas.",
+      "say": "To every Roman citizen he gives, To every several man, seventy-five drachmas."
+    },
+    "walks": {
+      "voice": "bm_fable",
+      "text": "Moreover, he hath left you all his walks,\nHis private arbors, and new-planted orchards,\nOn this side Tiber;",
+      "say": "Moreover, he hath left you all his walks, His private arbors, and new-planted orchards, On this side Tiber;"
+    },
+    "another": {
+      "voice": "bm_fable",
+      "text": "Here was a Caesar! when comes such another?",
+      "say": "Here was a Caesar! when comes such another?",
+      "speed": 0.9
+    },
+    "work": {
+      "voice": "bm_fable",
+      "text": "Now let it work. Mischief, thou art afoot,\nTake thou what course thou wilt!",
+      "say": "Now let it work. Mischief, thou art afoot, Take thou what course thou wilt!",
+      "speed": 0.9
+    },
+    "lovers": {
+      "voice": "bm_lewis",
+      "text": "Romans, countrymen, and lovers, hear me for my cause; and be silent,\nthat you may hear.",
+      "say": "Romans, countrymen, and lovers, hear me for my cause; and be silent, that you may hear."
+    },
+    "rome_more": {
+      "voice": "bm_lewis",
+      "text": "Not that I loved Caesar less,\nbut that I loved Rome more.",
+      "say": "Not that I loved Caesar less, but that I loved Rome more."
+    },
+    "slaves": {
+      "voice": "bm_lewis",
+      "text": "Had you rather Caesar were living, and die\nall slaves, than that Caesar were dead, to live all free men?",
+      "say": "Had you rather Caesar were living, and die all slaves, than that Caesar were dead, to live all free men?"
+    },
+    "slew": {
+      "voice": "bm_lewis",
+      "text": "as he\nwas valiant, I honour him; but, as he was ambitious, I slew him.",
+      "say": "as he was valiant, I honour him; but, as he was ambitious, I slew him.",
+      "speed": 0.92
+    },
+    "reply": {
+      "voice": "bm_lewis",
+      "text": "Who is here so\nvile, that will not love his country? If any, speak; for him have I\noffended. I pause for a reply.",
+      "say": "Who is here so vile, that will not love his country? If any, speak; for him have I offended. I pause for a reply.",
+      "speed": 0.95
+    },
+    "dagger": {
+      "voice": "bm_lewis",
+      "text": "I have the same dagger for\nmyself, when it shall please my country to need my death.",
+      "say": "I have the same dagger for myself, when it shall please my country to need my death."
+    }
+  }
+}

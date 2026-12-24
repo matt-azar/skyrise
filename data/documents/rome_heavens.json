@@ -1,0 +1,328 @@
+{
+ "rules": {
+  "name": "rules of the house",
+  "style": "letter",
+  "size": [
+   0.36,
+   0.5
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE HEAVENS",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The weather below is made here. Please make it with care."
+    },
+    {
+     "text": "1. Thunder is iron. Mind your feet."
+    },
+    {
+     "text": "2. No whistling. The ropes think it is a cue."
+    },
+    {
+     "text": "3. Resin is for lightning, not for supper."
+    },
+    {
+     "text": "4. Leave the clouds at THREATENING. The house expects it."
+    },
+    {
+     "text": "5. One star does not move. Do not mend it."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "H. Garrow, machinist"
+    }
+   ]
+  ],
+  "paper": "e2d2ab"
+ },
+ "cue_sheet": {
+  "name": "cue sheet",
+  "style": "letter",
+  "size": [
+   0.4,
+   0.56
+  ],
+  "pages": [
+   [
+    {
+     "title": "STORMS AND STARS",
+     "center": true,
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "I. 2",
+       "Shouts, off",
+       "Ivy"
+      ],
+      [
+       "I. 3",
+       "The great storm",
+       "all ropes"
+      ],
+      [
+       "II. 1",
+       "A sun, in three places",
+       "1 stick"
+      ],
+      [
+       "II. 2",
+       "Thunder. Caesar in",
+       "ropes 3, 5"
+      ],
+      [
+       "",
+       "his nightgown",
+       ""
+      ],
+      [
+       "II. 4",
+       "Thunder",
+       "rope 3"
+      ],
+      [
+       "III. 1",
+       "One star, constant",
+       "do nothing"
+      ],
+      [
+       "III. 2",
+       "The People",
+       "Ivy"
+      ],
+      [
+       "IV. 3",
+       "A taper burns ill",
+       "blow gently"
+      ],
+      [
+       "V. 3",
+       "The sun of Rome sets",
+       "same stick"
+      ]
+     ]
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "II. 1: They will never agree about the east. Give each of them his own. H.G.",
+     "points": 42
+    }
+   ]
+  ],
+  "paper": "e2d2ab"
+ },
+ "weather_log": {
+  "name": "weather log",
+  "style": "letter",
+  "size": [
+   0.3,
+   0.42
+  ],
+  "pages": [
+   [
+    {
+     "title": "WEATHER, AS SENT DOWN",
+     "points": 44
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Lupercal. Fair, with shouting."
+    },
+    {
+     "text": "The night before. Prodigious. Three slates and a lion."
+    },
+    {
+     "text": "The Ides. Threatening. By order."
+    },
+    {
+     "text": "The funeral. Kept dry for the fire."
+    },
+    {
+     "text": "Philippi. Whatever was left."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Wound to CLEAR once, by myself, to see the stars. Nobody was asked. H.G.",
+     "points": 44
+    }
+   ]
+  ],
+  "paper": "e2d2ab"
+ },
+ "tenants": {
+  "name": "note on the truss",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "TRUSS 5 IS LET",
+     "points": 52
+    },
+    {
+     "text": "Do not oil it, move it or drop thunder by it before June."
+    },
+    {
+     "hand": "They pay in song. H.G."
+    }
+   ]
+  ],
+  "paper": "e2d2ab"
+ },
+ "supper": {
+  "name": "note",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Gone to see to the comet. This is MINE. Back by the fourth act.",
+     "points": 66
+    },
+    {
+     "hand": "H.G.",
+     "points": 60
+    }
+   ]
+  ],
+  "paper": "e2d2ab"
+ },
+ "crowd": {
+  "name": "tally",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "CROWD, TONIGHT",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "First Citizen",
+       "Ivy"
+      ],
+      [
+       "Second Citizen",
+       "Ivy"
+      ],
+      [
+       "Third Citizen",
+       "Ivy"
+      ],
+      [
+       "Fourth Citizen",
+       "Ivy"
+      ],
+      [
+       "All",
+       "Ivy"
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "text": "Total, all Rome: 1"
+    },
+    {
+     "hand": "Trumpet is for All.",
+     "points": 50
+    }
+   ]
+  ],
+  "paper": "e2d2ab"
+ },
+ "pole": {
+  "name": "note on the star machine",
+  "style": "letter",
+  "size": [
+   0.3,
+   0.36
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE CONSTANT ONE",
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "In Caesar’s day no star stood at the pole. The sky turned round a dark place, and the nearest bright one went about it like the rest."
+    },
+    {
+     "text": "The author did not know, or knew better. I built it his way."
+    },
+    {
+     "hand": "H. Garrow",
+     "points": 48
+    }
+   ]
+  ],
+  "paper": "e2d2ab"
+ },
+ "find": {
+  "name": "how to find it",
+  "style": "letter",
+  "size": [
+   0.3,
+   0.36
+  ],
+  "pages": [
+   [
+    {
+     "title": "TO FIND IT",
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Take the seven stars of the Bear. The two at the end of the pan point to it, five times as far off as they are apart."
+    },
+    {
+     "text": "Or turn the wheel, and look for the one that does not care."
+    },
+    {
+     "hand": "Then tell it so. H.G.",
+     "points": 48
+    }
+   ]
+  ],
+  "paper": "e2d2ab"
+ }
+}

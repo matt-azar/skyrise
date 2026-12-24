@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 82d20b735caa54c87c6b494187ad1d50 as c7f55927be7ab721af72a02e8d7f669e
+
+[ext_resource type="Script" path="res://game/props/rome/caesar_slip.gd" id="ext_1"]
+
+[node name="RomeCaesarSlip" type="StaticBody3D" unique_id=1410069006]
+script = ExtResource("ext_1")

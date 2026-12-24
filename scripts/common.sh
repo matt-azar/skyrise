@@ -28,7 +28,7 @@ on_one_core() {
 import_project() {
 	local stamp="$root/.godot/skyrise-imported"
 	if [[ ! -e "$stamp" || -n "$(find "$root" -path "$root/.godot" -prune -o -path "$root/.git" -prune -o \
-			-type f \( -name '*.gd' -o -name '*.png' -o -name '*.jpg' -o -name '*.gltf' -o -name '*.glb' -o -name '*.ogg' -o -name '*.hdr' \
+			-type f \( -name '*.gd' -o -name '*.png' -o -name '*.jpg' -o -name '*.gltf' -o -name '*.glb' -o -name '*.ogg' -o -name '*.hdr' -o -name '*.exr' -o -name '*.lmbake' \
 			-o -name '*.gdshader' -o -name project.godot \) -newer "$stamp" -print -quit)" ]]; then
 		local log
 		# Godot can leak a few things as it quits, which does no harm.
