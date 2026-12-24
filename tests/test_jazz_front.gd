@@ -109,7 +109,7 @@ func test_jazz_front_secret_door() -> void:
 func test_jazz_front_shop_sells_cloth() -> void:
 	var cutting := await enter("FrontCutting") as LullFrontCutting
 	var wrapping := await enter("FrontWrapping") as LullFrontWrapping
-	await stand(0.0, 3.4)
+	await stand(0.0, 3.1)
 	var station := await start(cutting)
 	await press(&"right")
 	equal(cutting.kind, 1, "cloth")
@@ -124,7 +124,7 @@ func test_jazz_front_shop_sells_cloth() -> void:
 	check(cutting.sold >= 6, "nothing was sold")
 	again(cutting)
 	equal(cutting.kind, 1, "cloth after a save")
-	await stand(-1.72, 3.4)
+	await stand(-1.72, 3.1)
 	await start(wrapping)
 	for i: int in 4:
 		await press(&"fire")

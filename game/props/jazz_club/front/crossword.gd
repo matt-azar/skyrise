@@ -115,7 +115,7 @@ func _redraw() -> void:
 func _draw_page() -> void:
 	var print_ink := Color("26231f")
 	_board.draw_rect(Rect2(Vector2.ZERO, PIXELS), Color("d9cfb6"))
-	_board.draw_string(Lettering.font("serif_bold"), Vector2(40, 74), "THE LATE EDITION CROSSWORD", HORIZONTAL_ALIGNMENT_CENTER, 640, 40, print_ink)
+	_board.draw_string(Lettering.font("serif_bold"), Vector2(40, 74), "THE LATE CROSSWORD", HORIZONTAL_ALIGNMENT_CENTER, 640, 40, print_ink)
 	_board.draw_line(Vector2(40, 92), Vector2(680, 92), print_ink, 3)
 	var corner := Vector2(60, 20)
 	var hand := Lettering.font("hand")

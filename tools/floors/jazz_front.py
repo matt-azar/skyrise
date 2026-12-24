@@ -157,7 +157,7 @@ def sewing():
     for k in range(3):
         parts.append(tube([[0.16 - k * 0.075, y + 0.2, 0.0], [0.13 - k * 0.075, y + 0.192, 0.012], [0.1 - k * 0.075, y + 0.2, 0.0]], 0.0018, BRASS_PAINT, sides=5))
     parts += [b(0.3, 0.0012, 0.002, 0.06, y + 0.013, 0.072, BRASS_PAINT), b(0.3, 0.0012, 0.002, 0.06, y + 0.013, -0.072, BRASS_PAINT), cyl(0.012, 0.05, 0.05, y + 0.2, -0.02, NICKEL)]
-    parts += [b(0.13, 0.004, 0.06, -0.34, top + 0.036, 0.1, "#efe8d8 r0.95"), b(0.05, 0.02, 0.05, 0.37, top + 0.035, 0.12, "#a8483a r0.9", r=0.01)]
+    parts += [b(0.05, 0.02, 0.05, 0.37, top + 0.035, 0.12, "#a8483a r0.9", r=0.01)]
     return prop(parts, script=S + "sewing_machine")
 
 
@@ -279,7 +279,7 @@ def hat_check():
         x = -1.43 + i * 0.715
         parts += [b(0.66, 0.46, 0.014, x, 0.06, d + 0.007, "#111a38 r0.25", r=0.004), b(0.56, 0.36, 0.006, x, 0.11, d + 0.017, "#18234a r0.25", r=0.002), b(0.02, 0.09, 0.02, x + 0.27, 0.25, d + 0.022, COPPER_PAINT)]
     z, y = 1.38, 1.02 # The counter.
-    for x, long in ((0.33, 2.9), (-2.08, 0.46)):
+    for x, long in ((0.43, 2.7), (-2.08, 0.46)):
         parts += [s(long, y - 0.08, 0.38, x, 0.08, z, "#0d1328 r0.22"), s(long, 0.08, 0.32, x, 0, z, BLACK), s(long + 0.03, 0.04, 0.47, x, y, z, DARK), b(long + 0.035, 0.016, 0.475, x, y + 0.006, z, COPPER_PAINT)]
         n = round(long / 0.48)
         for i in range(n):
@@ -397,14 +397,14 @@ PROPS["jazz_front_ledge"] = prop([s(0.5, 0.03, 0.34, 0, 0.98, 0.17, "#80684c r0.
 def place():
     w = 90 # What stands on a west wall faces east.
     props = [
-        P("front_shop_trim", "jazz_front_shop_trim", 0, 3.45), P("front_counter", "jazz_front_counter", 0, 4.22, 180),
+        P("front_shop_trim", "jazz_front_shop_trim", 0, 3.45), P("front_counter", "jazz_front_counter", 0, 3.92, 180),
         P("front_wall_unit", "jazz_front_wall_unit", 0, 5.5, 180), P("front_drawers", "jazz_front_drawers", 0, 5.5, 180),
         P("front_shelves_north", "jazz_front_shelves_north", -4.9, 2.24, w), P("front_shelves_south", "jazz_front_shelves_south", -4.9, 4.8, w), P("front_cornice", "jazz_front_cornice", -4.9, 3.45, w),
         P("front_secret_door", "jazz_front_secret_door", -5, 3.6, w), P("front_scrape", "jazz_front_scrape", -4.615, 4.12, w),
-        P("front_cutting", "jazz_front_cutting", 0, 4.22, 180, 0.94), P("front_wrapping", "jazz_front_wrapping", -1.72, 4.22, 180, 0.94), P("front_bell", "jazz_front_bell", 1.02, 4.08, 180, 0.94),
-        P("front_cash_carrier", "jazz_front_cash_carrier", 1.34, 4.2, 180, 0.94, far=[-3.52, 1.55, 0.05]), P("front_scale", "parcel_scale", 1.97, 4.25, 180, 0.94), P("front_spinner", "jazz_front_spinner", 2.38, 4.2, 180, 0.94),
-        paper("front_daybook", 1.64, 4.2, 176, 0.942, "jazz_front/daybook"), paper("front_counter_note", -1.05, 4.42, 8, 0.942, "jazz_front/counter_note"),
-        P("front_sewing", "jazz_front_sewing", 3.5, 1.72), P("front_sewing_stool", "jazz_front_stool", 3.41, 2.32, 180), P("front_customer_stool", "jazz_front_stool", 2.1, 3.5),
+        P("front_cutting", "jazz_front_cutting", 0, 3.92, 180, 0.94), P("front_wrapping", "jazz_front_wrapping", -1.72, 3.92, 180, 0.94), P("front_bell", "jazz_front_bell", 1.02, 3.78, 180, 0.94),
+        P("front_cash_carrier", "jazz_front_cash_carrier", 1.34, 3.90, 180, 0.94, far=[-3.52, 1.55, -0.3]), P("front_scale", "parcel_scale", 1.97, 3.95, 180, 0.94), P("front_spinner", "jazz_front_spinner", 2.38, 3.90, 180, 0.94),
+        paper("front_daybook", 1.64, 3.90, 176, 0.942, "jazz_front/daybook"), paper("front_counter_note", -1.05, 4.12, 8, 0.942, "jazz_front/counter_note"),
+        P("front_sewing", "jazz_front_sewing", 3.5, 1.72), P("front_sewing_stool", "jazz_front_stool", 3.41, 2.32, 180), P("front_customer_stool", "jazz_front_stool", 2.1, 3.20),
         P("front_dress_form", "jazz_front_dress_form", -3.35, 1.95, toward=-38.0), P("front_pattern_desk", "jazz_front_pattern_desk", -1.95, 1.72), P("front_pattern_book", "jazz_front_pattern_book", -1.95, 1.745, 0, 1.005),
         P("front_remnants", "jazz_front_remnants", 4.66, 4.8, -90), P("front_street_door", "jazz_front_street_door", 3.55, 5.5, 180),
         P("front_clock", "jazz_front_clock", 4.9, 3.6, -90, 2.62), P("front_calendar", "jazz_front_calendar", 2.25, 1.4, 0, 1.62), paper("front_specials", 1.5, 1.42, 0, 1.68, "jazz_front/specials", standing=True, fixed=True),
@@ -412,7 +412,7 @@ def place():
         P("front_poster_sewing", "jazz_front_picture", -1.95, 1.4, 0, 1.98, texture="poster_sewing", width=0.6, height=0.754, mat=0.0, caption="Sewing: a list of jobs. Nobody here has any of them."),
         P("front_plate", "jazz_front_picture", -3.3, 1.4, 0, 2.1, texture="pattern_3", width=0.5, height=0.595, caption="The spring styles for 1928. The stock has not turned over since."),
         P("front_sampler", "jazz_front_picture", 4.9, 2.35, -90, 1.72, texture="sampler", width=0.42, height=0.534, caption="A stitch in time is eight bars’ rest. D.P. counted."),
-        *[P(f"front_pendant_{i}", "jazz_front_pendant", x, 2.85, 0, 3.6) for i, x in enumerate((-2.6, 0, 2.6))],
+        *[P(f"front_pendant_{i}", "jazz_front_pendant", x, 2.6, 0, 3.6) for i, x in enumerate((-2.6, 0, 2.6))],
         letters("front_sign_name", 0, 5.5, 180, 3.0, "A. LULL & CO.", 0.3, IVORY, depth=0.03), letters("front_sign_goods", 0, 5.5, 180, 2.72, "DRY GOODS & NOTIONS", 0.12, IVORY, depth=0.02, spacing=0.12),
         letters("front_sign_shelves", -4.628, 3.45, 90, TALL + 0.125, "BY THE YARD", 0.06, BRASS_PAINT, depth=0.004, spacing=0.12),
         # The stock room.
@@ -423,9 +423,9 @@ def place():
         P("front_ledge", "jazz_front_ledge", 7.9, 4.62, -90), paper("front_deliveries", 7.72, 4.55, -90, 1.012, "jazz_front/deliveries"), paper("front_stock_note", 7.885, 2.7, -90, 1.55, "jazz_front/stock_note", standing=True),
         # The foyer.
         P("front_foyer_trim", "jazz_front_foyer_trim", -9.5, 3.45), P("front_runner", "jazz_front_runner", -8.75, 3.6),
-        P("front_hat_check", "jazz_front_hat_check", -13.9, 3.18, w), P("front_half_door", "jazz_front_half_door", -12.52, 4.68, -90), P("front_coats", "jazz_front_coats", -13.1, 5.22, 180),
+        P("front_hat_check", "jazz_front_hat_check", -13.9, 3.18, w), P("front_half_door", "jazz_front_half_door", -12.52, 4.565, -90, wide=0.9), P("front_coats", "jazz_front_coats", -13.1, 5.22, 180),
         P("front_dolly_stool", "jazz_front_tall_stool", -13.12, 1.78, 90), P("front_radio", "jazz_front_radio", -12.5, 1.62, -90, 1.06), P("front_crossword", "jazz_front_crossword", -12.52, 2.02, -90, 1.06),
-        paper("front_break_sign", -12.45, 2.34, 84, 1.063, "jazz_front/break_sign"), paper("front_dolly_book", -12.55, 4.02, -90, 1.063, "jazz_front/dolly_book"),
+        paper("front_break_sign", -12.45, 2.34, 84, 1.063, "jazz_front/break_sign"), paper("front_dolly_book", -12.55, 3.9, -90, 1.063, "jazz_front/dolly_book"),
         P("front_crest", "jazz_front_crest", -13.9, 3.18, w, 2.84, radius=0.42),
         *[P(f"front_word_{i}", "jazz_front_raid", x, z, yaw, y, while_hiding=hid, text=text, text_height=high, size=[0.4, 0.4, 0.1]) for i, (x, z, yaw, y, hid, text, high) in enumerate([
             (-13.9, 4.32, 90, 2.78, False, "HATS", 0.26), (-13.9, 2.04, 90, 2.78, False, "COATS", 0.26), (-13.9, 4.32, 90, 2.78, True, "YARN", 0.26), (-13.9, 2.04, 90, 2.78, True, "TEA", 0.26),
@@ -442,13 +442,13 @@ def place():
         P("front_poster_swing", "jazz_front_picture", -7.5, 5.5, 180, 2.35, texture="poster_swing", width=0.95, height=0.547, frame="#0e0d10 r0.2", mat=0.0, caption="Swing Parade, 1937. Positively last week. It has been ten years."),
         P("front_quilt_pole", "jazz_front_quilt_pole", -7.0, 5.4, 180, 3.0), P("front_quilt", "jazz_front_raid", -7.0, 5.42, 180, 2.4, picture="quilt", size=[1.9, 1.19, 0.1], note="The Society’s quilt. Seventy blocks, and one is a map of the exits."),
         P("front_banner", "jazz_front_banner", -13.48, 3.18, w, 2.36, text="THE SOCIETY'S BAZAAR, HATS 25¢", text_height=0.12, material="#18203f r0.6", size=[2.5, 0.26, 0.1]),
-        P("front_knitting_a", "jazz_front_knitting", -12.45, 3.9, 60, 1.06), P("front_knitting_b", "jazz_front_knitting", -7.02, 1.6, 0, 0.835), P("front_tea", "jazz_front_tea", -6.35, 1.6, 0, 0.835), paper("front_society_card", -6.6, 1.62, 0, 0.838, "jazz_front/society_card"),
+        P("front_knitting_a", "jazz_front_knitting", -12.52, 5.26, 60, 1.06), P("front_knitting_b", "jazz_front_knitting", -7.02, 1.6, 0, 0.835), P("front_tea", "jazz_front_tea", -6.35, 1.6, 0, 0.835), paper("front_society_card", -6.6, 1.62, 0, 0.838, "jazz_front/society_card"),
         P("front_umbrellas", "salon_umbrella_stand", -8.1, 1.66), P("front_fern", "jazz_front_fern", -11.75, 5.2),
         *[P(f"front_sconce_{i}", "jazz_front_sconce", x, z, yaw, 1.95) for i, (x, z, yaw) in enumerate([(-5.3, 1.42, 0), (-7.75, 1.42, 0), (-9.85, 1.4, 0), (-10.72, 5.5, 180), (-8.28, 5.5, 180), (-5.1, 4.8, -90)])],
         *[P(f"front_chandelier_{i}", "jazz_front_chandelier", x, 3.45, 0, 3.6) for i, x in enumerate((-7.2, -11.0))],
     ]
     lights = [
-        *[glow(f"front_shop_{i}", x, 2.85, 2.8, 1.0, 6, BULB) for i, x in enumerate((-2.6, 0, 2.6))], glow("front_shop_shelves", 0, 4.8, 3.0, 0.45, 4, BULB), glow("front_stock", 6.5, 3.4, 2.5, 0.35, 5, BULB),
+        *[glow(f"front_shop_{i}", x, 2.6, 2.8, 1.0, 6, BULB) for i, x in enumerate((-2.6, 0, 2.6))], glow("front_shop_shelves", 0, 4.8, 3.0, 0.45, 4, BULB), glow("front_stock", 6.5, 3.4, 2.5, 0.35, 5, BULB),
         *[glow(f"front_foyer_{i}", x, 3.45, 2.9, 0.75, 6) for i, x in enumerate((-7.2, -11.0))], *[glow(f"front_sconce_{i}", x, z, 2.0, 0.28, 2.4) for i, (x, z) in enumerate([(-5.3, 1.62), (-7.75, 1.62), (-9.85, 1.6), (-10.72, 5.3), (-8.28, 5.3), (-5.3, 4.8)])],
         glow("front_hats", -13.2, 3.1, 2.3, 0.55, 3.5, BULB),
     ]
