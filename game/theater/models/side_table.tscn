@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/side_table_tall_01/side_table_tall_01.gltf" id="model"]
+
+[sub_resource type="BoxShape3D" id="shape_1"]
+size = Vector3(0.38, 0.76, 0.38)
+
+[node name="SideTable" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("shape_1")

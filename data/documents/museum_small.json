@@ -1,0 +1,66 @@
+{
+  "beetle": {
+    "name": "beetle plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "Longhorn Beetle" }, { "line": true },
+      { "text": "Psalidognathus superbus, from the Andes. Shown twenty-five times life size." },
+      { "text": "One animal in every four known to science is a beetle." }
+    ]]
+  },
+  "butterflies": {
+    "name": "butterfly plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "Butterflies and Moths" }, { "line": true },
+      { "text": "Thirty-two kinds. Small ones are shown enlarged." },
+      { "text": "The color is a dust of scales, laid like shingles. The blues have no blue in them." }
+    ]]
+  },
+  "chorus": {
+    "name": "booth plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "The Night Chorus" }, { "line": true },
+      { "text": "Count the snowy tree cricket's chirps for 13 seconds. Add 40." },
+      { "text": "That is the temperature, in degrees Fahrenheit." }
+    ]]
+  },
+  "microscope": {
+    "name": "microscope plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "The Smallest Rooms" }, { "line": true },
+      { "text": "Seven slides from the museum's collection. Begin at low power, and focus slowly." },
+      { "small": "Slide 7 is swept from this floor and changed every Monday." }
+    ]]
+  },
+  "ants": {
+    "name": "ant plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "A Colony at Work" }, { "line": true },
+      { "text": "No ant here is in charge. Each follows the scent of the last." },
+      { "small": "Please do not tap the glass. They remember for about a minute." }
+    ]]
+  },
+  "jewels": {
+    "name": "jewel beetle plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "Living Jewels" }, { "line": true },
+      { "text": "Not pigment but structure: thin layers in the shell split the light. Walk past and the colors change." },
+      { "small": "Slide the glass along its rail to look closer." }
+    ]]
+  },
+  "radiolarian": {
+    "name": "radiolarian plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "Radiolarian" }, { "line": true },
+      { "text": "A single drifting cell builds this skeleton out of glass. The model is about two thousand times life size." },
+      { "small": "Whole hills are made of them." }
+    ]]
+  },
+  "incubator": {
+    "name": "keeper's card", "style": "note", "size": [0.15, 0.1],
+    "pages": [[
+      { "hand": "Number six is late.", "points": 74 },
+      { "hand": "It only wants warmth. Leave the lamp on a while.", "points": 58 },
+      { "hand": "- O. Pell", "points": 58 }
+    ]]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "geode": {
+    "name": "plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "Amethyst Geode" }, { "line": true },
+      { "text": "A gas bubble in lava, slowly lined with quartz. The purple comes from a trace of iron and a very long wait." },
+      { "small": "About 130 million years old. You may look inside." }
+    ]]
+  },
+  "ultraviolet": {
+    "name": "plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "Light You Cannot See" }, { "line": true },
+      { "text": "Ultraviolet light makes some stones give off light of their own. Turn the brass switch. Compare long and short." },
+      { "small": "The glass stops the harmful rays." }
+    ]]
+  },
+  "seismograph": {
+    "name": "plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "Seismograph" }, { "line": true },
+      { "text": "It writes on smoked paper. It feels earthquakes, trucks and elevators. It feels you." },
+      { "small": "Walk. Then stand still and watch." }
+    ]]
+  },
+  "meteorite": {
+    "name": "plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "Iron Meteorite" }, { "line": true },
+      { "text": "The crossed pattern forms only when iron cools a few degrees every thousand years or more, inside a small world that no longer exists." },
+      { "small": "4.5 billion years old. Please touch." }
+    ]]
+  },
+  "orrery": {
+    "name": "plaque", "style": "plaque", "size": [0.36, 0.24],
+    "pages": [[
+      { "title": "Orrery" }, { "line": true },
+      { "text": "Turn the crank and the planets keep time. Mercury goes around 684 times while Neptune goes around once." },
+      { "small": "Sizes and distances are not to scale." }
+    ]]
+  },
+  "key": {
+    "name": "mineral key", "style": "typed", "size": [0.17, 0.23],
+    "pages": [
+      [
+        { "title": "Key" }, { "line": true },
+        { "text": "1. Does acid make it fizz? Calcite." },
+        { "text": "2. Is it clear, and too hard for a nail? Quartz." },
+        { "text": "3. Clear, soft, no fizz? Fluorite." },
+        { "gap": 8 }, { "small": "Over: the black ones." }
+      ],
+      [
+        { "title": "Key, continued" }, { "line": true },
+        { "text": "4. Black, red streak? Hematite." },
+        { "text": "5. Black, black streak, and a magnet likes it? Magnetite." },
+        { "gap": 8 },
+        { "hand": "Don't go by looks. Looks are how I lost a week. M.W." }
+      ]
+    ]
+  },
+  "test_sign": {
+    "name": "sign", "style": "plaque", "size": [0.4, 0.24],
+    "pages": [[
+      { "title": "What Is It?" }, { "line": true },
+      { "text": "Five stones. Five tests. Write a name on each card." },
+      { "small": "The key is on the table." }
+    ]]
+  },
+  "jars": {
+    "name": "sign", "style": "plaque", "size": [0.4, 0.24],
+    "pages": [[
+      { "title": "Growing Now" }, { "line": true },
+      { "text": "A crystal is the same pattern, repeated. Give it something to start from and leave it alone." },
+      { "small": "The last jar needs a seed." }
+    ]]
+  },
+  "lithophone": {
+    "name": "sign", "style": "plaque", "size": [0.4, 0.24],
+    "pages": [[
+      { "title": "Ringing Stones" }, { "line": true },
+      { "text": "Hornfels: mudstone baked by magma until it rings. Shorter stones sound higher." },
+      { "small": "Please play." }
+    ]]
+  }
+}

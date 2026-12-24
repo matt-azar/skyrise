@@ -1,0 +1,51 @@
+{
+  "triceratops": {"name": "plaque", "style": "plaque", "size": [0.36, 0.26], "pages": [[
+    {"title": "Triceratops horridus"}, {"line": true},
+    {"text": "Late Cretaceous, 68 to 66 million years ago. Wyoming."},
+    {"small": "A plant eater the weight of an elephant. Shown lying down, as such animals are found. The skeleton holds bones from several individuals."}
+  ]]},
+  "pteranodon": {"name": "plaque", "style": "plaque", "size": [0.36, 0.26], "pages": [[
+    {"title": "Pteranodon"}, {"line": true},
+    {"text": "Late Cretaceous, about 85 million years ago. Kansas."},
+    {"small": "A flying reptile, not a dinosaur. Its wing was skin stretched from one enormous finger. It had no teeth. Cast, hung in 1934."}
+  ]]},
+  "history": {"name": "plaque", "style": "plaque", "size": [0.36, 0.3], "pages": [[
+    {"title": "The Wexcombe Museum"}, {"line": true},
+    {"text": "Founded 1911. Moved to this building in 1931 while permanent rooms were prepared."},
+    {"small": "The collection has been temporarily located here ever since. Everything That Was Here."}
+  ]]},
+  "funnel": {"name": "plaque", "style": "plaque", "size": [0.36, 0.24], "pages": [[
+    {"title": "One Cent"}, {"line": true},
+    {"text": "Let a coin go at the rim. Planets fall the same way, only slower."},
+    {"small": "All coins go to the roof fund."}
+  ]]},
+  "founder": {"name": "plaque", "style": "plaque", "size": [0.32, 0.24], "pages": [[
+    {"title": "Augustus Wexcombe", "points": 54}, {"line": true},
+    {"text": "Button maker, collector, founder."},
+    {"small": "He bought his first fossil at nine and did not stop. His daughter Maud became curator in 1931."}
+  ]]},
+  "stops": {"name": "list of audio stops", "style": "deco", "size": [0.2, 0.26], "pages": [[
+    {"title": "Audio Guide"}, {"small": "Wear it. Type two digits, anywhere."}, {"line": true},
+    {"columns": [["Great Hall", "10 - 13"], ["Dioramas", "20 - 26"], ["Hall of Ages", "30 - 37"], ["Fossil Lab", "40 - 43"], ["Small Things", "50 - 54"], ["Minerals", "60 - 64"], ["Globe Theater", "70 - 71"], ["Collections", "80"]]},
+    {"line": true}, {"small": "Please return your guide."}
+  ]]},
+  "plan": {"name": "floor plan", "style": "letter", "size": [0.2, 0.28], "pages": [
+    [{"title": "Level 6", "center": true}, {"line": true},
+     {"columns": [["North", ""], ["Small Things", "northwest"], ["Fossil Lab", "northeast"], ["", ""], ["Middle", ""], ["Dioramas", "west"], ["Great Hall", "center"], ["Hall of Ages", "east"]]},
+     {"gap": 8}, {"small": "Stairs rise from both sides of the Great Hall."}],
+    [{"title": "Level 7", "center": true}, {"line": true},
+     {"columns": [["North", ""], ["Globe Theater", "northwest"], ["Collections", "northeast"], ["", ""], ["Middle", ""], ["Minerals", "west"], ["Gallery", "center"], ["Ages balcony", "east"]]},
+     {"gap": 8}, {"small": "Staff are usually in Collections. Please knock."}]
+  ]},
+  "plan_wall": {"name": "floor plan", "style": "deco", "size": [0.62, 0.44], "pages": [[
+    {"title": "Your Visit", "points": 50, "center": true}, {"line": true},
+    {"columns": [["7", "Globe Theater", "Collections"], ["", "Minerals", "Gallery, Ages balcony"], ["6", "Small Things", "Fossil Lab"], ["", "Dioramas", "Hall of Ages"]]},
+    {"small": "West on the left, east on the right. Stairs here in the Great Hall.", "center": true}
+  ]]},
+  "coats": {"name": "coat check sign", "style": "deco", "size": [0.3, 0.22], "pages": [[
+    {"title": "Coats", "center": true}, {"text": "Choose a hook. Remember its number.", "center": true}, {"small": "Not after closing.", "center": true}
+  ]]},
+  "night_note": {"name": "note", "style": "note", "size": [0.13, 0.13], "pages": [[
+    {"hand": "Dr. W -", "points": 64}, {"hand": "Hung the coats back up again. Lights as you like them. Someone has been at the pennies.", "points": 58}, {"hand": "O. Pell, nights", "points": 58}
+  ]]}
+}

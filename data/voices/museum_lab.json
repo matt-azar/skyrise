@@ -1,0 +1,8 @@
+{
+  "lines": {
+    "lab": { "voice": "bm_george", "effect": "phone", "stop": 40, "text": "You are in the fossil laboratory. Every bone on display here passed across these benches first. A preparator may spend a whole year on a single skull. Please do not use the beakers." },
+    "bench": { "voice": "bm_george", "effect": "phone", "stop": 41, "text": "The rock around a fossil is called matrix. A preparator removes it grain by grain, with needles, brushes and air. The hard part is not finding the fossil. The hard part is knowing when to stop." },
+    "jacket": { "voice": "bm_george", "effect": "phone", "stop": 42, "text": "Fossil bone is cracked and brittle, so in the field it is wrapped in burlap soaked with plaster, exactly like a broken arm. This jacket holds the thigh bone of a duckbilled dinosaur. It has waited here since nineteen fifty-eight." },
+    "xray": { "voice": "bm_george", "effect": "phone", "stop": 43, "text": "X-rays pass easily through soft rock and less easily through bone. On a film, that difference becomes a picture. Look for the teeth still inside the jaw. The animal was growing them for later." }
+  }
+}

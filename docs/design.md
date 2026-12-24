@@ -13,9 +13,10 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 1 | Lobby | Directory, security desk CCTV |
 | 2 | Corporate office | SkyOS: mail, files, notes, calculator, photos |
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
-| 4 | Movie theater | Pick a reel and run the projector |
+| 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth |
 | 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
 | 6 | Penthouse | Piano, telescope, record player |
+| 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
 | 8, 9 | Bowling alley and lounge | Real bowling, pool, darts, a jukebox and a cocktail bar |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | 1980s office, mechanical floor, archive | Text adventure, breakers, microfilm |
@@ -47,6 +48,8 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 **Arcade.** `data/arcade.json` lists the machines. `ArcadeMachine` builds a cabinet or pinball table around an `ArcadeStation`, whose screen runs an `ArcadeGame`. The originals are Blackout (pinball), Moth Hour (shooter), Empty Avenue (racing), Night Watch (maze) and Dead Orbit (space debris). The other six are CC0 programs from the CHIP-8 Community Archive, run by `Chip8`. A stranger called IVY already holds the top scores on every original machine, which nothing explains.
 
 **Food court.** `data/food_court.json` lists the stalls, dishes, sodas and fortunes. A kiosk order goes to a `FoodShelf`, which sets the tray down while nobody is looking. Every dish is a `Held` tray built by `FoodCourt.build`. Table 57 clears itself, and the cake in the freezer belongs in the party room.
+
+**Movie theater.** The Halcyon is oxblood velvet, walnut and brass. The machine in the box office only ever prints Row F, seat 9, and a film can with no label lies on that seat. The projector works by hand: hang a reel, thread it, open the curtain, strike the lamp, start the motor, focus. A film left still in front of the lamp burns. Silent films are accompanied by the player piano. The cutting room makes a reel from pieces of the others, and the foley room makes a soundtrack for one. The film with no label shows the seats as they are now, except that every cushion is down.
 
 **The Eleventh Frame.** Levels 8 and 9 are one floor: six lanes and a billiard hall below, and a lounge on a balcony over the lanes. The balls and pins are real physics, stepped 240 times a second only while a ball rolls, and pool and shuffleboard share their own simulation in `table_sim.gd`. The score sheets are penciled in by nobody. IVY bowled on lane four every Tuesday and always stopped after nine frames. Lane six sends back a ball nobody threw. The owner, Mr. Pell, the counter's Dot, Sal at the bar and Walt in the workshop left the notes.
 

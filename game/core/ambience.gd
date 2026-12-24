@@ -4,7 +4,7 @@ extends Node
 ## through the windows, footsteps, and the echo of the room.
 
 ## Floors that sound soft underfoot. All others sound hard.
-const SOFT_FLOORS: Array[String] = ["carpet", "arcade_carpet", "bowling_carpet", "bowling_lounge_carpet"]
+const SOFT_FLOORS: Array[String] = ["carpet", "arcade_carpet", "theater_carpet", "bowling_carpet", "bowling_lounge_carpet"]
 const VENTILATION_DB := -10.0
 const CITY_DB := -2.0
 const HIGH_UP := 90.0 # Height in metres where only the distant city is left.
