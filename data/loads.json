@@ -509,9 +509,9 @@
     "res://art/sounds/loop_museum_off_clock.ogg",
     "res://art/models/museum_off_mandrill/museum_off_mandrill.gltf",
     "res://art/sounds/museum_tick.ogg",
+    "res://art/sounds/museum_small_rustle.ogg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg",
-    "res://art/sounds/museum_small_rustle.ogg"
+    "res://art/sounds/elevator_doors.ogg"
   ],
   "bowling": [
     "res://art/models/CashRegister_01/CashRegister_01.gltf",
@@ -956,7 +956,6 @@
     "res://art/sounds/loop_gym_ring_fountain.ogg",
     "res://art/textures/gym_ring/studio_bend.jpg",
     "res://game/props/gym/court_dust.gdshader",
-    "res://art/sounds/gym_hall_strap.ogg",
     "res://art/sounds/elevator_ding.ogg",
     "res://art/sounds/elevator_doors.ogg"
   ],
@@ -1898,6 +1897,7 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "moby_dick": [
+    "res://art/materials/moby_board_loose.tres",
     "res://art/materials/metal.tres",
     "res://game/props/moby/bower_leaf.gdshader",
     "res://game/props/moby/bower_green.glb",
@@ -2003,7 +2003,6 @@
     "res://art/textures/moby_inn/oil_normal.jpg",
     "res://art/textures/moby_inn/gale.jpg",
     "res://game/props/moby/inn_shutter.gdshader",
-    "res://art/materials/moby_board_loose.tres",
     "res://game/props/moby/inn_models.glb",
     "res://art/textures/moby_inn/sign.jpg",
     "res://art/sounds/loop_pour.ogg",
