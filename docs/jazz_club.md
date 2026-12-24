@@ -68,10 +68,25 @@ func next_solo(part: StringName) -> float # Beats until this part's next solo ch
 func scale_note(part: StringName, step: int) -> int # A MIDI note that fits the chord now. Higher steps are higher notes.
 func sit_in(part: StringName) -> void; func get_up() -> void # The band leaves that part to the player.
 func sound_note(part: StringName, note: int, force: float) -> void; func let_go(part: StringName, note: int) -> void
-func takes(tune_id: String) -> Dictionary # What the player has played, by part. Saved.
+func takes(tune_id: String) -> Dictionary # What the player has played, by part: [[from, to], [beat, note, force, beats], ...]. Saved.
 func set_level(part: StringName, volume_db: float) -> void # For the booth's mixing desk.
 func duck(by_db: float) -> void # Quieter, such as while the raid is on.
+# And these:
+signal sat(part: StringName) # "" when they get up.
+signal applauded(part: StringName) # After the player's solo.
+var sitting: StringName # The player's part, or "".
+var alone: bool # It plays quietly by itself, and nobody asked.
+func count_in(tune_id: String) -> void # Four on the sticks, then the tune.
+func section_now() -> Dictionary # id, name, bar, bars, lead and solos (each part, bar and bars)
+func leader_now() -> StringName; func chord_next() -> Dictionary # A chord, and beats until it.
+func wave() -> bool # The player asks for the next chorus.
+func is_free(part: StringName) -> bool # False for the player's part.
+func riff_now() -> Dictionary # The chorus of nobody_blues that the player's own riff belongs in: from, beats, solo.
 ```
+
+`sound_note` on a part that isn't the player's only sounds it: it isn't kept, and `struck` isn't sent. The band's horns lie out of the riff chorus while `memory.desk.current` is 0 or more. The first time the player is in the hall the band is already playing, quietly, and it goes on to the next tune by itself. A tune that was asked for ends with silence. Words, melody and beat times of each tune are in `data/jazz_club/tunes.json`.
+
+`LullBandPlaying` turns the keys of any station into one part (`LullBandChair`, `LullBandPiano`), and `LullBandSheet` shows the bar, the chord and the solos on a stand. The instruments are models from `tools/jazz_club/band_models.py`, and the crest is the material `jazz_band_crest`.
 
 `LullRecord` (`band/lull_record.gd`) is a node that plays a tune from anywhere, as a gramophone would: `setup(tune_id, takes, old)`, `play()`, `stop()`, `clock` and the signal `ended`.
 
