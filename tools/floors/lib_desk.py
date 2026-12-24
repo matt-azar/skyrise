@@ -187,7 +187,7 @@ def place():
         P("desk_stool_1", "lib_desk_stool", -.95, CZ - .75), P("desk_stool_2", "lib_desk_stool", 1.05, CZ + .75), P("desk_cart", "lib_desk_cart", 4.35, 9.0, 285),
         P("desk_catalog_author", "lib_desk_catalog", 2.9, WALL + .23, by="author"), P("desk_catalog_title", "lib_desk_catalog", -2.9, WALL + .23, by="title"), P("desk_catalog_subject", "lib_desk_catalog", -5.5, WALL + .23, by="subject"),
         P("desk_lost", "lib_desk_lost", -7.3, WALL + .23), P("desk_guide", "lib_desk_guide", 0, 3.4),
-        P("desk_board", "lib_desk_board", -4.2, WALL, y=1.98), d("rules", -5.05, 2.62, WALL + .04, .5), d("cases", -4.42, 2.62, WALL + .04, .4),
+        P("desk_board", "lib_desk_board", -4.2, WALL, y=1.7), d("rules", -5.05, 2.34, WALL + .04, .5), d("cases", -4.42, 2.34, WALL + .04, .42),
     ]
     prints = json.loads((R / "data/grand_library/desk_prints.json").read_text()) if (R / "data/grand_library/desk_prints.json").exists() else {}
     props += [P("desk_print_" + id, "lib_desk_print", p["at"][0], p["at"][2], y=p["at"][1], print=id) for id, p in prints.items()]

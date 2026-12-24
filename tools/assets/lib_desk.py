@@ -30,7 +30,7 @@ PLATES = { # What the museum calls it, and what to say when it is looked at
     "davidson": (100983, "Bookplate of Alice Reed Davidson, before 1920."),
     "marvin": (101032, "Bookplate of Dwight Edwards Marvin, before 1920."),
 }
-COLUMNS, X, STEP, ROWS, WIDE, TALL = 5, -4.03, .224, (2.86, 2.44), .2, .33
+COLUMNS, X, STEP, ROWS, WIDE, TALL = 5, -4.03, .224, (2.58, 2.16), .2, .33
 
 
 def get(url):
