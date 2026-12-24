@@ -85,7 +85,8 @@ func _why() -> String:
 	return found
 
 
-## Adds the kinds of materials that props made in code to FloorManager.LOOKS.
+## Adds the kinds of materials that props made in code, and the shaders in use, to
+## FloorManager.LOOKS.
 func _note_looks() -> void:
 	var looks := Resource.new()
 	if ResourceLoader.exists(FloorManager.LOOKS):
@@ -93,6 +94,7 @@ func _note_looks() -> void:
 	var known: Array = looks.get_meta(&"looks", [])
 	var kinds := known.map(func(look: StandardMaterial3D) -> String: return str(_kind_of(look)))
 	var needed: Array[int] = []
+	var shaders: Array[String] = []
 	for node: Node in _game.floors.floor_root.find_children("*", "GeometryInstance3D", true, false):
 		var found: Array[Material] = [(node as GeometryInstance3D).material_override]
 		var mesh: Mesh = null
@@ -110,6 +112,9 @@ func _note_looks() -> void:
 			found.append(mesh.surface_get_material(i))
 		for material: Material in found:
 			var kind := _kind_of(material as StandardMaterial3D)
+			var shader: Shader = (material as ShaderMaterial).shader if material is ShaderMaterial else null
+			if shader != null and shader.resource_path.get_extension() == "gdshader" and shader.resource_path not in shaders:
+				shaders.append(shader.resource_path)
 			if material is not StandardMaterial3D:
 				continue
 			if str(kind) not in kinds:
@@ -125,6 +130,10 @@ func _note_looks() -> void:
 	var needs: Dictionary = looks.get_meta(&"floors", {})
 	needs[Building.stop_at(_game.floors.level).floor] = needed
 	looks.set_meta(&"floors", needs)
+	var by_floor: Dictionary = looks.get_meta(&"shaders", {})
+	shaders.sort()
+	by_floor[Building.stop_at(_game.floors.level).floor] = shaders
+	looks.set_meta(&"shaders", by_floor)
 	ResourceSaver.save(looks, FloorManager.LOOKS)
 
 

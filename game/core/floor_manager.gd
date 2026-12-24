@@ -28,7 +28,8 @@ const LATE: Array[String] = ["Props", "Lights", "Reflections"]
 ## What each floor's props load as they come in. Written by scripts/bench --loads.
 const LOADS := "res://data/loads.json"
 ## Materials with every mix of features that props ask for in code, and which floors
-## need which. Godot compiles a shader for each mix. Also from scripts/bench --loads.
+## need which, with the shader files they use. Godot compiles a shader for each mix.
+## Also from scripts/bench --loads.
 const LOOKS := "res://data/looks.tres"
 const READERS := 4
 
@@ -371,10 +372,10 @@ static func _read(floor_id: String) -> Reading:
 ## one, for up to 0.1 s, so this takes them one by one and lets it draw in between.
 ## On several threads they take as long, and nothing is drawn until all are done.
 static func compile(floor_id: String) -> void:
-	for path: String in Building.read_json(LOADS).get(floor_id, []):
-		if path.get_extension() == "gdshader" and ResourceLoader.exists(path):
-			_compile(path, load(path))
 	var looks := load(LOOKS)
+	for path: String in looks.get_meta(&"shaders").get(floor_id, []):
+		if ResourceLoader.exists(path):
+			_compile(path, load(path))
 	var kinds: Array = looks.get_meta(&"looks")
 	for i: int in looks.get_meta(&"floors").get(floor_id, []):
 		_compile("look %d" % i, kinds[i])
