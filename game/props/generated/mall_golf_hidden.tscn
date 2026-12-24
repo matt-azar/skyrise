@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/golf/hidden.gd" id="ext_1"]
+
+[node name="MallGolfHidden" type="StaticBody3D" unique_id=173240014]
+script = ExtResource("ext_1")
