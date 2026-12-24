@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/vault/picture.gd" id="ext_1"]
+
+[node name="VaultPlotMap" type="StaticBody3D" unique_id=380782365]
+script = ExtResource("ext_1")

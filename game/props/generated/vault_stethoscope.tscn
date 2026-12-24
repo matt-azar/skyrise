@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/vault/stethoscope.gd" id="ext_1"]
+
+[node name="VaultStethoscope" type="StaticBody3D" unique_id=160688017]
+script = ExtResource("ext_1")

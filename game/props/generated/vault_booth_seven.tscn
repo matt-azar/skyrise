@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/vault/booth_seven.gd" id="ext_1"]
+
+[node name="VaultBoothSeven" type="StaticBody3D" unique_id=2068586077]
+script = ExtResource("ext_1")

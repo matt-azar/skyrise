@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/vault/phone.gd" id="ext_1"]
+
+[node name="VaultPhone" type="StaticBody3D" unique_id=1849920762]
+script = ExtResource("ext_1")
