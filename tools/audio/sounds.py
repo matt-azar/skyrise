@@ -998,8 +998,6 @@ def loop_aquarium_counting():
         breath = band(noise(long), max(high.max() * 0.7, 500), min(max(high.max() * 1.6, 900), 12000)) * hiss * 0.5
         placed.append((0.4 + number * 1.45, x[: len(t)] * loud + breath[: len(t)], 1))
     return band(_far(_wrap(9.5, *placed), 2.2, 1600, 0.45), 180, 2600)
-SHORT = 0.7
-QUIET = {"loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_muzak": 0.5, "loop_freezer": 0.4, "loop_greenhouse_whistle": 0.35, "greenhouse_phone": 0.5}
 
 
 def pop():
@@ -1102,7 +1100,8 @@ def aquarium_shutter():
 
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4, "aquarium_suckers": 0.35, "aquarium_jar_twist": 0.35,
-         "loop_aquarium_jelly": 0.5, "loop_aquarium_hum": 0.4, "loop_aquarium_squeak": 0.4}
+         "loop_aquarium_jelly": 0.5, "loop_aquarium_hum": 0.4, "loop_aquarium_squeak": 0.4,
+         "loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_greenhouse_whistle": 0.35, "greenhouse_phone": 0.5}
 
 
 def main():
