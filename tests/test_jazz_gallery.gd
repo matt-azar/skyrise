@@ -115,7 +115,7 @@ func test_jazz_gallery_telephone() -> void:
 	var booth := await _enter("BoothOne") as LullGalleryBooth
 	await _stand(booth, Vector3(-0.05, 0, 0.05))
 	check(not booth.is_lit(), "the light is on with the door open")
-	await use(_handle(booth, "Shut the door"), "the folding door")
+	await use((booth.get(&"_handles") as Array)[1] as Interactable, "the folding door")
 	await wait_until(booth.is_lit, 2.0, "the light")
 	var phone := booth.phone
 	await use(phone.get_node(^"Station") as Interactable, "the telephone")
@@ -229,7 +229,7 @@ func test_jazz_gallery_washrooms() -> void:
 	for id: String in ["LadiesRadiator", "LadiesVent", "GentsShade"]:
 		var prop := await _enter(id)
 		var before: Variant = prop.call(&"capture")
-		await _stand(prop, Vector3(0.0 if id != "LadiesRadiator" else -0.3, 0, 0.75))
+		await _stand(prop, Vector3(0.0 if id != "LadiesRadiator" else -0.6, 0, 0.75))
 		var handles := prop.find_children("*", "Interactable", true, false)
 		await use(handles[0] as Interactable, id)
 		check(prop.call(&"capture") != before, id + " did not change")

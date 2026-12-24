@@ -43,7 +43,7 @@ func _ready() -> void:
 	_lens.set_shader_parameter(&"power", POWER)
 	part(_disc(GLASS), Vector3(0, 0, 0.029), _loupe).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_station = station("Look at the contact prints", "[WASD] or [Mouse]  Move the loupe     [Esc]  Step away", Vector3(0.56, 0.2, 0.42), Vector3(0, 0.95, 0.02),
-			Vector3(0, 1.36, 0.14), Vector3(0, 0.93, 0.025))
+			Vector3(0, 1.27, 0.115), Vector3(0, 0.93, 0.025))
 	_station.began.connect(func() -> void:
 		_shown = -1
 		set_process(true))

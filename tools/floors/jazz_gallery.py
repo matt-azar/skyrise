@@ -16,6 +16,18 @@ LIT = "#ffb98a g1.7"
 OAK = WOOD
 
 
+# --- Here `y` is the middle of a box, a cylinder or a ball, as it is in the scripts
+
+_b, _cyl, _sph = b, cyl, sph
+
+
+def b(w, h, d, x, y, z, mat, **k): return _b(w, h, d, x, y - h / 2, z, mat, **k)
+def s(*a, **k): return b(*a, solid=True, **k)
+def hit(w, h, d, x, y, z): return b(w, h, d, x, y, z, "none", solid=True)
+def cyl(dia, h, x, y, z, mat, **k): return _cyl(dia, h, x, y - h / 2, z, mat, **k)
+def sph(w, h, d, x, y, z, mat, sides=20): return _sph(w, h, d, x, y - h / 2, z, mat, sides)
+
+
 # --- Trim, measured on the plan and placed at (0, 0)
 
 def along(x0, z0, x1, z1, y, h, d, mat, side, r=None):
@@ -36,7 +48,7 @@ def gallery_trim():
                   along(x0, z0, x1, z1, 2.52, 0.03, 0.02, COPPER, side), along(x0, z0, x1, z1, 2.55, 0.012, 0.03, COPPER, side)]
     # The middle wall's ends wear copper reeds, and it has a cornice where it meets the ceiling.
     for z, side in ((-4.9, -1), (-1.3, 1)):
-        boxes += [cyl(0.03, 3.5, MID + dx, 1.75, z + side * 0.008, COPPER) for dx in (-0.08, -0.04, 0, 0.04, 0.08)]
+        boxes += [cyl(0.03, 3.5, MID + dx, 1.75, z + side * 0.106, COPPER) for dx in (-0.08, -0.04, 0, 0.04, 0.08)]
     for d, y, h in ((0.12, 3.57, 0.06), (0.08, 3.5, 0.08), (0.04, 3.44, 0.04)):
         for x0, z0, x1, z1, side in ((W, N, W, S, 1), (E, N, E, S, -1), (W, N, E, N, 1), (W, S, E, S, -1)):
             boxes.append(along(x0, z0, x1, z1, y, h, d, CREAM, side))
@@ -47,14 +59,18 @@ def gallery_trim():
     return prop(boxes, merge=True)
 
 
-def tiles(n, s, dz):
+def tiles(n, s, dz, blue):
     """White tile to shoulder height under a black cap, black at the foot, around a washroom."""
     boxes = []
     for x0, z0, x1, z1, side in ((LW, n, LE, n, 1), (LW, s, LE, s, -1), (LE, n, LE, dz - .47, -1), (LE, dz + .47, LE, s, -1), (LW, n, LW, dz - .85, 1), (LW, dz + .85, LW, s, 1)):
         if abs(x1 - x0) + abs(z1 - z0) < 0.05:
             continue
-        boxes += [along(x0, z0, x1, z1, 0.75, 1.3, 0.014, TILE, side), along(x0, z0, x1, z1, 0.06, 0.12, 0.022, CAP, side), along(x0, z0, x1, z1, 1.3, 0.05, 0.018, CAP, side),
+        boxes += [along(x0, z0, x1, z1, 0.75, 1.3, 0.014, TILE, side), along(x0, z0, x1, z1, 0.06, 0.12, 0.022, CAP, side), along(x0, z0, x1, z1, 1.24, 0.045, 0.018, CAP, side),
                   along(x0, z0, x1, z1, 1.42, 0.045, 0.028, CAP, side, r=0.01)]
+    # The walls they share with the gallery are blue on the other side. In here they are cream.
+    boxes += [along(LE, n, LE, dz - .43, 2.52, 2.16, 0.008, CREAM, -1), along(LE, dz + .43, LE, s, 2.52, 2.16, 0.008, CREAM, -1), along(LE, dz - .43, LE, dz + .43, 2.86, 1.48, 0.008, CREAM, -1)]
+    if blue:
+        boxes.append(along(LW, n, LE, n, 2.52, 2.16, 0.008, CREAM, 1))
     return prop(boxes, merge=True)
 
 
@@ -65,7 +81,7 @@ def sconce():
     return prop([b(0.09, 0.3, 0.014, 0, -0.02, 0.007, COPPER_PAINT, r=0.005), b(0.05, 0.34, 0.02, 0, -0.02, 0.012, COPPER_PAINT, r=0.006), sph(0.05, 0.05, 0.05, 0, -0.2, 0.025, COPPER_PAINT, 12),
                  tube([[0, -0.08, 0.02], [0, -0.1, 0.06], [0, -0.05, 0.085], [0, 0.0, 0.085]], 0.008, COPPER_PAINT),
                  lathe([[0, 0], [0.05, 0], [0.056, 0.012], [0.05, 0.02], [0, 0.02]], 0, 0.0, 0.085, COPPER_PAINT, 18),
-                 lathe([[0.045, 0], [0.062, 0.05], [0.088, 0.17], [0.084, 0.17], [0.058, 0.05], [0.041, 0]], 0, 0.02, 0.085, "#ff9a78 g1.3", 20),
+                 lathe([[0.045, 0], [0.062, 0.05], [0.088, 0.17], [0.084, 0.17], [0.058, 0.05], [0.041, 0]], 0, 0.02, 0.085, "#ff7a55 g0.8", 20),
                  *[b(0.004, 0.17, 0.006, math.sin(math.radians(a)) * 0.078, 0.105, 0.085 + math.cos(math.radians(a)) * 0.078, COPPER_PAINT, turn=[10 * math.cos(math.radians(a)), 0, -10 * math.sin(math.radians(a))]) for a in range(-90, 91, 30)]], merge=True)
 
 
@@ -266,7 +282,7 @@ def shine():
 
 
 PROPS = {
-    "jazz_picture": prop([], script=G + "picture"), "jazz_gallery_trim": gallery_trim(), "jazz_gallery_tiles_ladies": tiles(LN, LS, -4.5), "jazz_gallery_tiles_gents": tiles(GN, GS, -7.5),
+    "jazz_picture": prop([], script=G + "picture"), "jazz_gallery_trim": gallery_trim(), "jazz_gallery_tiles_ladies": tiles(LN, LS, -4.5, False), "jazz_gallery_tiles_gents": tiles(GN, GS, -7.5, True),
     "jazz_gallery_sconce": sconce(), "jazz_gallery_fixture": fixture(), "jazz_gallery_globe": globe(), "jazz_gallery_bench": bench(), "jazz_gallery_stool": stool(), "jazz_gallery_ash_stand": ash_stand(),
     "jazz_gallery_guest_book": lectern(), "jazz_gallery_donation": donation(), "jazz_gallery_stereoscope": stereoscope(), "jazz_gallery_contacts": contacts(),
     "jazz_gallery_booth_one": booth(1), "jazz_gallery_booth_two": booth(2), "jazz_gallery_sink": sink(), "jazz_gallery_mirror": glass(), "jazz_gallery_stall": stall((-1, 1)), "jazz_gallery_stall_next": stall((1,)),
@@ -321,12 +337,12 @@ def place():
     props += [g("bench_west", "bench", -12.5, -2.6), g("bench_east", "bench", -9.5, -2.6), g("ash", "ash_stand", -12.5, -1.62), paper("gallery_hanging", -12.5, -2.6, 90, 0.472, "jazz_gallery/hanging"),
               g("guest_book", "guest_book", -9.1, .72, 180), g("donation", "donation", -8.4, .95, 180), g("stereoscope", "stereoscope", -9.62, -8.45), g("contacts", "contacts", -13.3, -8.45),
               g("booth_one", "booth_one", -8.635, -5.72, -90), g("booth_two", "booth_two", -8.635, -7.0, -90, second=True), paper("gallery_plate", -12.62, S - .005, 180, 1.5, "jazz_gallery/plate", standing=True)]
-    props += [letters(f"gallery_booth_word_{i}", -8.635 - .547, z, -90, 2.342, "Telephone", height=0.075, depth=0.006, spacing=0.012, material="#5a2a1a r0.5") for i, z in ((1, -5.72), (2, -7.0))]
+    props += [letters(f"gallery_booth_word_{i}", -8.635 - .547, z, -90, 2.375, "Telephone", height=0.075, depth=0.006, spacing=0.012, material="#5a2a1a r0.5") for i, z in ((1, -5.72), (2, -7.0))]
     props += [letters("gallery_word_ladies", W + .012, -4.5, 90, 2.3, "Ladies", height=0.09, depth=0.012, spacing=0.02), letters("gallery_word_gents", W + .012, -7.5, 90, 2.3, "Gentlemen", height=0.09, depth=0.012, spacing=0.02)]
     # The ladies'.
     props += [g("ladies_stall_1", "stall", -17.85, LN + .65, 0, written="chart"), g("ladies_stall_2", "stall_next", -16.8, LN + .65, 0, written="names"),
               g("ladies_sink_1", "sink", -19.2, LN + .285, 0), g("ladies_sink_2", "sink", -18.95, LS - .285, 180), g("ladies_mirror_1", "mirror", -19.2, LN + .014, 0, 1.72), g("ladies_mirror_2", "mirror", -18.95, LS - .014, 180, 1.72),
-              g("ladies_tray", "tray", -17.3, LS - .16, 180), paper("gallery_ladies_card", -17.3 + .4, LS - .03, 180, 1.1, "jazz_gallery/towels", standing=True), g("ladies_vanity", "vanity", -15.55, LS - .2, 180), g("ladies_stool", "stool", -15.55, LS - .68, 180),
+              g("ladies_tray", "tray", -17.3, LS - .16, 180), paper("gallery_ladies_card", -17.3 + .4, LS - .03, 180, 1.1, "jazz_gallery/towels", standing=True), g("ladies_vanity", "vanity", -15.2, LS - .2, 180), g("ladies_stool", "stool", -15.2, LS - .58, 180),
               g("ladies_radiator", "radiator", -15.2, LN + .16, 0), g("ladies_vent", "vent", -15.2, LN, 0, 1.95), g("ladies_shade", "shade", LW, -4.7, 90)]
     # The gents'.
     props += [g("gents_stall", "stall", -17.0, GN + .65, 0, written="names"), g("gents_urinal_1", "urinal", -19.35, GN + .015), g("gents_urinal_2", "urinal", -18.4, GN + .015), g("gents_screen", "screen", -18.875, GN + .015),
@@ -347,6 +363,6 @@ LOW_CEILING = 3.6
 VIEWS = [
     {"name": "arrival", "at": [-11.0, 1.67, 0.9], "yaw": 14, "pitch": -4}, {"name": "west", "at": [-11.6, 1.67, -0.2], "yaw": 52, "pitch": -5}, {"name": "booths", "at": [-10.6, 1.67, -4.9], "yaw": -52, "pitch": -6},
     {"name": "street", "at": [-10.6, 1.67, 0.3], "yaw": -48, "pitch": -5}, {"name": "ladies", "at": [-14.5, 1.67, -4.9], "yaw": 80, "pitch": -10}, {"name": "gents", "at": [-14.5, 1.67, -6.6], "yaw": 100, "pitch": -10},
-    {"name": "north", "at": [-11.2, 1.67, -5.6], "yaw": 14, "pitch": -12}, {"name": "vanity", "at": [-16.4, 1.67, -4.5], "yaw": -144, "pitch": -14}, {"name": "shine", "at": [-15.9, 1.67, -6.7], "yaw": -28, "pitch": -18},
+    {"name": "north", "at": [-11.2, 1.67, -5.6], "yaw": 14, "pitch": -12}, {"name": "vanity", "at": [-15.9, 1.67, -4.6], "yaw": -152, "pitch": -14}, {"name": "shine", "at": [-15.9, 1.67, -6.7], "yaw": -28, "pitch": -18},
     {"name": "phone", "at": [-8.95, 1.5, -5.72], "yaw": 180, "pitch": -4}, {"name": "stall", "at": [-17.7, 1.67, -4.0], "yaw": 6, "pitch": -14}, {"name": "back_way", "at": [-9.6, 1.6, -7.0], "yaw": -90, "pitch": -4},
 ]

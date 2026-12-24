@@ -16,7 +16,7 @@ func _ready() -> void:
 	for turn: float in [0.0, PI / 2.0]:
 		box(Vector3(0.012, 0.07, 0.012), Vector3.ZERO, "#0e0d10 r0.2", _wheel).rotation.x = turn
 	_steam = loop("loop_greenhouse_radiator", Vector3(0, 0.4, 0), -12.0, 7.0)
-	_valve = handle("", Vector3(0.18, 0.2, 0.2), Vector3(-0.47, 0.2, 0.02), func(_by: Player) -> void:
+	_valve = handle("", Vector3(0.2, 0.4, 0.24), Vector3(-0.55, 0.25, 0.02), func(_by: Player) -> void:
 		_put(not on)
 		sound("hotel_tap_squeak", _wheel.position, -12.0, 0.7)
 		if on:

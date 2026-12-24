@@ -113,7 +113,7 @@ func _build_door() -> void:
 	add_child(body)
 	_shape = CollisionShape3D.new()
 	var solid := BoxShape3D.new()
-	solid.size = Vector3(LEAF.x * 2.0, LEAF.y, 0.05)
+	solid.size = Vector3(LEAF.x * 2.0, LEAF.y, 0.02)
 	_shape.shape = solid
 	_shape.position = Vector3(0, LEAF.y / 2.0, FRONT)
 	_shape.disabled = true

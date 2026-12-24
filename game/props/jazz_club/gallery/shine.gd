@@ -34,7 +34,7 @@ func _ready() -> void:
 	var cloth := pivot(STEPS[3][2])
 	rounded(Vector3(0.14, 0.012, 0.09), 0.005, Vector3.ZERO, "#d9694f r0.95", cloth)
 	_tools = [brush, tin, brush, cloth]
-	_station = station("Shine your shoes", "", Vector3(0.44, 0.4, 0.44), Vector3(0, 0.4, 0.62), Vector3(0, 1.12, 1.1), Vector3(0, 0.44, 0.5))
+	_station = station("Shine your shoes", "", Vector3(0.44, 0.4, 0.44), Vector3(0, 0.4, 0.62), Vector3(0, 0.98, 0.98), Vector3(0, 0.42, 0.5))
 	_station.began.connect(func() -> void:
 		_step = 0
 		_strokes = 0

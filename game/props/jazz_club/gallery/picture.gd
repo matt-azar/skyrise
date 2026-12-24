@@ -258,7 +258,9 @@ func _add_lamp(tool: SurfaceTool, out: Vector2) -> void:
 		var half := Vector3(wide / 2.0, 0, 0)
 		_quad(tool, [p - half, p + half, q + half, q - half], [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 		for side: float in [-1.0, 1.0]:
-			_quad(tool, [middle + half * side, p + half * side, q + half * side, middle + half * side] if side > 0.0 else [middle - half, q - half, p - half, middle - half],
+			var one := q if side > 0.0 else p
+			var other := p if side > 0.0 else q
+			_quad(tool, [middle + half * side, one + half * side, other + half * side, other + half * side],
 					[Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 	box(Vector3(wide * 0.92, 0.004, 0.016), Vector3(0, out.y / 2.0 + 0.0255, 0.115), "#ffd9a0 g2.4", _hung)
 

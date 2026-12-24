@@ -72,8 +72,8 @@ func _open() -> void:
 	frame.add_child(screen)
 	_title = Label.new()
 	_title.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_title.offset_top = -92.0
-	_title.offset_bottom = -52.0
+	_title.offset_top = -134.0
+	_title.offset_bottom = -94.0
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Lettering.apply(_title, "typed", 24, Color("d8c298"))
 	_title.add_theme_color_override("font_outline_color", Color("080605"))

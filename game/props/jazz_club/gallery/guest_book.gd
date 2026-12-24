@@ -20,13 +20,13 @@ func _ready() -> void:
 	page.rotation.x = deg_to_rad(-68.0)
 	for side: float in [-1.0, 1.0]:
 		var lines := BEFORE.slice(0, 5) if side < 0.0 else BEFORE.slice(5)
-		var label := words("\n".join(lines), 0.021, Vector3(side * 0.146 - 0.12, 0.13, 0.026), Color("1f2c5a"), "hand", page)
+		var label := words("\n".join(lines), 0.021, Vector3(side * 0.146 - 0.12, 0.12, 0.026), Color("1f2c5a"), "hand", page)
 		_lay(label)
-	_ours = words("", 0.021, Vector3(0.146 - 0.12, 0.13 - LINE * 3.0, 0.026), Color("3a2018"), "hand", page)
+	_ours = words("", 0.021, Vector3(0.146 - 0.12, 0.12 - LINE * 3.0, 0.026), Color("3a2018"), "hand", page)
 	_lay(_ours)
-	words("Tonight", 0.024, Vector3(-0.146, 0.158, 0.026), Color("7a2a22"), "script", page)
+	words("Tonight", 0.024, Vector3(-0.146, 0.143, 0.026), Color("7a2a22"), "script", page)
 	_station = station("Read the guest book", "[Space]  Sign it     [Esc]  Step away", Vector3(0.6, 0.12, 0.4), Vector3(0, 1.03, 0.02),
-			Vector3(0, 1.46, 0.24), Vector3(0, 1.03, 0.03))
+			Vector3(0, 1.37, 0.2), Vector3(0, 1.03, 0.03))
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"fire") and _station.get(&"_armed"):
 			sign_it())

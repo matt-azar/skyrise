@@ -3616,3 +3616,14 @@ art/textures/jazz_gallery/stereo.webp (card 6),"The Metropolitan Tower at night,
 art/textures/jazz_gallery/stereo.webp (card 7),"The famous ""Flatiron"" Building - most remarkable commercial building in the world, New York, stereograph",https://www.loc.gov/item/2017649045/,"Underwood & Underwood, 1904",Public domain in the United States (published before 1931)
 art/textures/jazz_gallery/stereo.webp (card 8),"The Dogtown Dancing School, stereograph",https://www.loc.gov/item/2022653554/,"International Stereograph Co., 1906",Public domain in the United States (published before 1931)
 art/textures/jazz_gallery/contact.webp,"Contact prints of photographs listed above, laid out by tools/jazz_club/gallery_viewers.py",https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/,William P. Gottlieb,"Public domain (dedicated by the photographer, February 16, 2010)"
+art/sounds/jazz_gallery_atomizer.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_gallery_catch.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_gallery_fold.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_gallery_hum.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_gallery_knock.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_gallery_mint.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_gallery_shade.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_gallery_fan.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_gallery_tone.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_gallery_vent.ogg,Made by tools/audio/jazz_gallery.py,Made for Skyrise,Skyrise,Own work
+art/voices/jazz_gallery/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
