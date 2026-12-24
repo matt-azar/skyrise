@@ -104,6 +104,8 @@ func _physics_process(delta: float) -> void:
 		_press = -9.0
 		_now = player.global_position
 		set_process(true)
+		if at.y < 0.8 and _player.station == null:
+			player.hint_changed.emit("[Space]  Jump")
 	_clock += delta
 	_was = _now
 	_now = player.global_position

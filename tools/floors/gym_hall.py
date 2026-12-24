@@ -257,16 +257,18 @@ def first_aid():
 
 
 def notice_board():
-    parts = [b(1.3, 0.92, 0.02, 0, 1.14, 0.01, "#c9a877 r0.95")]
-    for y in (1.12, 2.05):
-        parts.append(b(1.36, 0.035, 0.035, 0, y, 0.0175, CHROME))
-    for x in (-0.665, 0.665):
-        parts.append(b(0.035, 0.93, 0.035, x, 1.12, 0.0175, CHROME))
+    parts = [b(1.0, 0.62, 0.02, 0, 1.25, 0.01, "#c9a877 r0.95"), b(1.0, 0.09, 0.024, 0, 1.87, 0.012, SKY)]
+    for y in (1.235, 1.95):
+        parts.append(b(1.05, 0.03, 0.034, 0, y, 0.017, "#f1ece0 r0.4", r=0.006))
+    for x in (-0.51, 0.51):
+        parts.append(b(0.03, 0.74, 0.034, x, 1.24, 0.017, "#f1ece0 r0.4", r=0.006))
+    for x, y in ((-0.3, 1.74), (0.05, 1.77), (0.36, 1.66)):
+        parts.append(sph(0.016, 0.016, 0.014, x, y, 0.028, ORANGE))
     return prop(parts, merge=True)
 
 
 def lamp():
-    parts = [cyl(0.02, 0.5, 0, 0.36, 0, CHROME), cyl(0.12, 0.03, 0, 0.84, 0, WHITE), cyl(0.94, 0.03, 0, 0.33, 0, CHROME), cyl(0.9, 0.3, 0, 0.03, 0, "#fff3dc r0.6 g1.3"), cyl(0.94, 0.03, 0, 0, 0, CHROME)]
+    parts = [cyl(0.02, 0.5, 0, 0.36, 0, CHROME), cyl(0.12, 0.03, 0, 0.84, 0, WHITE), cyl(0.94, 0.03, 0, 0.33, 0, CHROME), cyl(0.9, 0.3, 0, 0.03, 0, "#fff3dc r0.6 g1.6")] + [lathe([[0.45, 0], [0.475, 0], [0.475, 0.035], [0.45, 0.035], [0.45, 0]], 0, 0, 0, CHROME)]
     return prop(parts, merge=True)
 
 
@@ -338,12 +340,12 @@ PROPS = up(1,
     P("hall_first_aid", "gym_hall_first_aid", EAST, -5.95, -90),
     P("hall_tape_player", "gym_hall_tape_player", 7.66, -8.96, -90),
     P("hall_notice_board", "gym_hall_notice_board", EAST, -11.0, -90),
-    P("hall_note_class", "document", EAST - 0.026, -11.35, -90, 1.62, text="gym_hall/class_list", standing=True),
-    P("hall_note_climb", "document", EAST - 0.026, -10.98, -90, 1.66, text="gym_hall/wall_rules", standing=True),
-    P("hall_note_rings", "document", EAST - 0.026, -10.66, -90, 1.6, text="gym_hall/abel_rings", standing=True),
+    P("hall_note_class", "document", EAST - 0.026, -11.3, -90, 1.565, text="gym_hall/class_list", standing=True),
+    P("hall_note_climb", "document", EAST - 0.026, -10.95, -90, 1.585, text="gym_hall/wall_rules", standing=True),
+    P("hall_note_rings", "document", EAST - 0.026, -10.64, -90, 1.57, text="gym_hall/abel_rings", standing=True),
     P("hall_height_chart", "gym_hall_height_chart", WEST, -9.13, 90),
     P("hall_sheet", "document", 6.55, -13.86, 180, 0.792, text="gym_hall/score_sheet"),
-    P("hall_note_bounce", "document", -1.34, -9.76, 0, 0.3, text="gym_hall/bounce_rules", standing=True),
+    P("hall_note_bounce", "document", -3.48, -9.7, 0, 0.27, text="gym_hall/bounce_rules", standing=True),
     # Under the track, along the windows.
     P("hall_vault", "gym_hall_vault", -5.0, -13.98, 90),
     P("hall_landing_mat", "gym_hall_landing_mat", -6.85, -13.98, 0),
@@ -365,8 +367,8 @@ def view(name, x, z, yaw, pitch=-5, y=1.67, level=19):
 
 
 VIEWS = [
-    view("wide", -7.4, -7.5, -62, 4), view("back", 7.4, -7.5, 75, 4), view("wall", -2.6, -10.2, 180, 14, 2.4), view("trampoline", 0.3, -8.9, 62, -14),
-    view("bars", 1.2, -7.2, -48, 2), view("beam", 1.9, -11.9, -78, -14), view("vault", 4.2, -13.9, 90, -10), view("south", 4.6, -9.6, 178, -8),
-    view("judge", 6.4, -11.4, -5, -18), view("chart", -6.7, -8.4, 60, -12), view("holds", 0.0, -7.4, 160, 12), view("above", 3.0, -13.9, 200, -28, level=20),
-    view("tape", 6.3, -8.7, -95, -14), view("board", 7.0, -10.95, -90, -2), view("top", -5.9, -6.3, 180, 8, 6.2), view("rack", 3.0, -7.3, 188, -10),
+    view("c_wide", -7.4, -7.5, -62, 4), view("c_back", 7.4, -7.5, 75, 4), view("c_wall", -2.6, -10.2, 180, 14, 2.4), view("a_trampoline", 0.3, -8.9, 62, -14),
+    view("c_bars", 1.2, -7.2, -48, 2), view("c_beam", 1.9, -11.9, -78, -14), view("a_vault", 4.2, -13.9, 90, -10), view("a_south", 4.6, -9.6, 178, -8),
+    view("a_judge", 6.4, -11.4, -5, -18), view("d_chart", -6.9, -9.1, 90, -10), view("b_holds", 0.0, -7.4, 160, 12), view("d_above", 3.0, -13.9, 200, -28, level=20),
+    view("d_tape", 6.3, -8.7, -95, -14), view("d_board", 7.0, -10.95, -90, -2), view("d_top", -5.9, -7.2, 172, 24, 6.0), view("b_rack", 3.0, -7.3, 188, -10),
 ]

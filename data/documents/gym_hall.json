@@ -1,6 +1,6 @@
 {
   "class_list": {
-    "name": "the class list", "style": "typed", "size": [0.21, 0.29], "accent": "2f6f9f",
+    "name": "the class list", "style": "typed", "size": [0.27, 0.36], "accent": "2f6f9f",
     "pages": [[
       { "title": "Tumbling and Trampoline", "points": 38 }, { "small": "Instructor: Nadia Fenn        Saturdays, ten o'clock" }, { "line": true },
       { "columns": [["Peggy", "Fearless. Watch her."], ["Luis", "Points his toes now."], ["Bea T.", "Can do it. Says she can't."], ["Marcus", "Lands like a piano."], ["Ivy", "Present."]], "points": 27 },
@@ -12,7 +12,7 @@
     ]]
   },
   "wall_rules": {
-    "name": "the climbing rules", "style": "plain", "size": [0.24, 0.32], "paper": "f1ece0", "accent": "2f7fb8", "ink": "1c2b4a",
+    "name": "the climbing rules", "style": "plain", "size": [0.28, 0.37], "paper": "f1ece0", "accent": "2f7fb8", "ink": "1c2b4a",
     "pages": [[
       { "title": "The Wall", "points": 60 }, { "line": true },
       { "text": "Look where you are going. Then reach.", "points": 34 },
@@ -26,7 +26,7 @@
     ]]
   },
   "abel_rings": {
-    "name": "a note about the rings", "style": "note", "size": [0.13, 0.15],
+    "name": "a note about the rings", "style": "note", "size": [0.17, 0.2],
     "pages": [[
       { "hand": "Miss Fenn,", "points": 58 },
       { "hand": "The rings were going again when I came in. I held them till they stopped.", "points": 58 },

@@ -13,6 +13,7 @@ const AIM := 0.24 # How far from the middle of the view a hold may be.
 const EYE_OUT := 0.6
 const LOWERING := 1.9
 const TOP_Y := 7.55
+const OUT := 1.25 # Where the ropes hang, clear of the wall.
 const HINT := "Look at a hold and press [Space] to reach it     [Q]  Let go"
 
 ## How far the corners of the panels stand out from the wall, from the ground up.
@@ -30,7 +31,7 @@ const JUG := 0
 const PINCH := 1
 const SLOPER := 2
 const CRIMP := 3
-const SIZES: Array[Vector3] = [Vector3(0.2, 0.11, 0.11), Vector3(0.09, 0.17, 0.09), Vector3(0.24, 0.17, 0.09), Vector3(0.14, 0.05, 0.045)]
+const SIZES: Array[Vector3] = [Vector3(0.23, 0.14, 0.12), Vector3(0.11, 0.2, 0.1), Vector3(0.28, 0.2, 0.1), Vector3(0.17, 0.075, 0.055)]
 const TIRES: Array[float] = [-0.16, 0.05, 0.045, 0.085]
 ## Each route: name, grade, color, where it wanders, and the holds it uses in turn.
 const ROUTES: Array[Dictionary] = [
@@ -175,7 +176,7 @@ func _dismount() -> void:
 	phase = Phase.IDLE
 	_ring.hide()
 	_reel.stop()
-	_hang_rope(_rope, Vector3(_rope_x(_rope), 1.15, 0.62))
+	_hang_rope(_rope, Vector3(_rope_x(_rope), 1.15, OUT + 0.03))
 
 
 func _key(event: InputEvent) -> void:
@@ -201,7 +202,7 @@ func _ride(delta: float) -> void:
 		Phase.LOWER:
 			_lower(delta)
 	if phase != Phase.IDLE:
-		_hang_rope(_rope, _eye + Vector3(0, -0.62, -0.12))
+		_hang_rope(_rope, _eye + Vector3(0.24, -0.55, 0.14))
 
 
 func _climb(delta: float) -> void:
@@ -308,7 +309,7 @@ func _rope_x(route: int) -> float:
 
 
 func _hang_rope(route: int, end: Vector3) -> void:
-	var top := Vector3(_rope_x(route), TOP_Y - 0.1, 0.66)
+	var top := Vector3(_rope_x(route), TOP_Y - 0.1, OUT)
 	var along := end - top
 	var side := along.cross(Vector3.FORWARD).normalized()
 	_ropes[route].transform = Transform3D(Basis(side, -along, side.cross(-along.normalized())), (top + end) / 2.0)
@@ -370,6 +371,8 @@ func _make_panels() -> void:
 		if band < 1.15:
 			color = Color("7fb9e0")
 		elif band < 1.9:
+			color = Color("4a93cc")
+		if middle.y > 6.3 and middle.x > 2.0: # Chalk shows on this.
 			color = Color("4a93cc")
 		_add_facet(tool, facet, color)
 	# The sides, back to the wall behind.
@@ -466,7 +469,7 @@ func _make_holds() -> void:
 			var side := Vector3.UP.cross(out).normalized()
 			var tilt := dice.randf_range(-0.45, 0.45)
 			var stand := Basis(side, out.cross(side), out) * Basis(Vector3.BACK, tilt)
-			var big := dice.randf_range(0.88, 1.15) * (0.75 if hold.route < 0 else 1.0)
+			var big := dice.randf_range(0.88, 1.15) * (0.8 if hold.route < 0 else 1.0)
 			many.set_instance_transform(i, Transform3D(stand.scaled_local(Vector3.ONE * big), hold.at))
 			many.set_instance_color(i, hold.color)
 		_shapes.append(many)
@@ -539,12 +542,12 @@ func _make_tops() -> void:
 		_bells.append(bell)
 		# The belay: a drum that pays out rope by itself.
 		var top_x := _rope_x(id)
-		rounded(Vector3(0.24, 0.3, 0.2), 0.04, Vector3(top_x, TOP_Y - 0.02, 0.66), "#1c2b4a r0.5")
-		box(Vector3(0.08, 0.05, 0.66), Vector3(top_x, TOP_Y + 0.06, 0.33), "chrome")
-		cylinder(0.075, 0.012, Vector3(top_x, TOP_Y - 0.02, 0.765), "chrome").rotation.x = PI / 2.0
+		rounded(Vector3(0.24, 0.3, 0.2), 0.04, Vector3(top_x, TOP_Y - 0.02, OUT), "#1c2b4a r0.5")
+		box(Vector3(0.08, 0.05, OUT), Vector3(top_x, TOP_Y + 0.06, OUT / 2.0), "chrome")
+		cylinder(0.075, 0.012, Vector3(top_x, TOP_Y - 0.02, OUT + 0.105), "chrome").rotation.x = PI / 2.0
 		_ropes.append(cylinder(0.0075, 1.0, Vector3.ZERO, "#%s r0.8" % route.color))
 		_ropes[id].visibility_range_end = 0.0
-		_hang_rope(id, Vector3(top_x, 1.15, 0.62))
+		_hang_rope(id, Vector3(top_x, 1.15, OUT + 0.03))
 		# The name of the route, at the bottom.
 		var tag_x := _wander(route.path, 0.06)
 		var plate := pivot(Vector3(tag_x, 0.3, depth_at(tag_x, 0.3) + 0.012))
