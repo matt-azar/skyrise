@@ -130,8 +130,6 @@ static func _open_umbrella(held: Held, furled: Node3D, color: Color) -> void:
 		held.transform = held.pose
 		furled.scale = Vector3(0.55, 0.55, 1.0) if canopy.visible else Vector3.ONE
 		Sounds.play(player, "lib_desk_umbrella", Vector3(0, 1.4, 0), -6.0, 1.0 if canopy.visible else 0.85)
-		if canopy.visible:
-			Captions.say(player, "Indoors. Nothing happens, as far as you know.", 3.0)
 		Hands.of(player).describe()
 
 
@@ -147,6 +145,6 @@ static func _wear(held: Held, body: Node3D) -> void:
 		held.verb = "Take off" if worn else "Try them on"
 		Sounds.play(player, "lib_desk_cloth", Vector3(0, 1.4, 0), -14.0, 1.5)
 		if worn:
-			Captions.say(player, "Everything is a little clearer than you wanted.", 3.5)
+			Captions.say(player, "The lenses are weak reading lenses.", 3.5)
 		Hands.of(player).describe()
 	body.name = "Spectacles"

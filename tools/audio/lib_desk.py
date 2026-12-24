@@ -45,15 +45,6 @@ def main():
     squeal = sine(520 + 60 * np.sin(2 * np.pi * 2.7 * times(2.2)), 2.2) * np.abs(np.sin(2 * np.pi * 2.75 * times(2.2))) ** 6
     put("rope", 2.7, (0, shape(creak, .12, .3), 1), (0, shape(squeal, .2, .4), .06), *[(.18 * i + .1, knock(110, .06, 500), .22) for i in range(11)], (2.15, knock(70, .22, 400), 1.2), (2.17, ring(420, [(1, .4, .2), (2.7, .3, .1)], .3), .25), peak=.65)
     put("lift_door", .6, (0, tick(1800, 6000, .02), .5), (.02, hiss(900, 3000, .22, .08, .08), .15), (.26, ring(880, [(1, .5, .18), (2.4, .4, .12), (4.1, .25, .07)], .3), .8), (.26, knock(230, .06), .5), peak=.5)
-    # Somebody in the stacks: shoes on glass and iron, some way off, and a tune without words
-    steps = [(.05 + i * .56 + dice.uniform(-.03, .03), mix(.4, (0, knock(140, .1, 700), .8), (.01, ring(330, [(1, .5, .16), (2.6, .4, .1), (4.4, .2, .05)], .3), .5)), .5 + .3 * np.sin(i / 7 * np.pi)) for i in range(8)]
-    put("steps", 5.2, *steps, peak=.5, wet=.55, hall=1.8)
-    tune, at = [], .1
-    for note, beats in ((67, 1), (71, 1), (74, 1.5), (72, .5), (71, 1), (69, 1), (67, 2)):
-        long = beats * .42; f = 440 * 2 ** ((note - 69) / 12) / 2; t = times(long)
-        voice = sum(np.sin(2 * np.pi * f * k * t + .35 * k * np.sin(2 * np.pi * 5.1 * t) * np.minimum(t / .3, 1) * .2) * w for k, w in ((1, 1), (2, .28), (3, .07)))
-        tune.append((at, shape(voice + band(noise(long), 300, 900) * .03, .07, .1), .6)); at += long * .97
-    put("hum", at + .8, *tune, peak=.4, wet=.5, hall=1.8)
     # The till
     put("crank", .75, *[(.045 * i, tick(900, 4500, .02), .35 + .02 * i) for i in range(12)], (.08, hiss(300, 1200, .4, .1, .1), .15), (.55, knock(150, .1, 900), .8), (.56, ring(1250, [(1, .4, .1), (2.2, .3, .06)], .2), .3), peak=.5)
     put("till", 1.8, (0, knock(130, .1, 900), .6), (.01, bell(1760, 1.5), .7), (.03, run, .4), (.25, knock(110, .12, 700), .7), *[(.27 + .02 * i, ring(3800 + 330 * i, [(1, .3, .09), (1.6, .2, .05)], .15), .22) for i in range(4)], peak=.6)

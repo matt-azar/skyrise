@@ -5,8 +5,8 @@ extends LibDeskProp
 
 const PAGE := Vector2(0.27, 0.3564)
 const LEAN := 0.271 # The slope of the stand
-const HINT := "[A] [D]  Turn the leaves      [Esc]  Leave it open"
-const HINT_LOANS := "[W] [S]  Choose a loan      [E]  Call it back to its shelf      [A] [D]  Turn the leaves"
+const HINT := "[A] [D]  Turn the leaves      [Esc]  Leave"
+const HINT_LOANS := "[W] [S]  Choose a loan      [E]  Return it to its shelf      [A] [D]  Turn the leaves"
 const MOST := 11
 
 var spread := 0
@@ -82,7 +82,7 @@ func _now() -> Dictionary:
 	for id: String in ids.slice(maxi(0, ids.size() - MOST)):
 		var entry := LibBooks.entry(id, self)
 		var due: Variant = (LibDeskLoans.all(self)[id] as Dictionary).get("due", "") if LibDeskLoans.all(self)[id] is Dictionary else ""
-		rows.append(["", entry.get("title", id), reader if not reader.is_empty() else "whoever is awake", "", "due %s" % String(due).capitalize(), "pym"])
+		rows.append(["", entry.get("title", id), reader if not reader.is_empty() else "Night reader", "", "due %s" % String(due).capitalize(), "pym"])
 	rows.append(["", LibDeskWords.all().ivy_book, "Ivy", "", "due tomorrow", "sorrel"])
 	return {"head": "Out Now", "hand": "pym", "rows": rows}
 
@@ -100,7 +100,7 @@ func _with_overdue(page: Dictionary) -> Dictionary:
 	for row: Array in changed.get("rows", []):
 		if String(row[1]) == "The Lanthorn Book":
 			row[3] = ""
-			row[4] = "%s days at 2 cents, %s. Canceled." % ["34,699", LibDeskLoans.FINE]
+			row[4] = "34,699 days late. Fine of %s. Canceled." % LibDeskLoans.FINE
 			while row.size() < 6:
 				row.append("")
 			row.append(true)
@@ -145,6 +145,6 @@ func recall() -> void:
 	var title: String = LibBooks.entry(id, self).get("title", "It")
 	LibDeskLoans.recall(self, id)
 	sound("lib_desk_pen", Vector3(0, 0.15, 0), -6.0)
-	Captions.say(self, "%s is back on its shelf. Nobody carried it." % title, 3.5)
+	Captions.say(self, "%s is back on its shelf." % title, 3.5)
 	await get_tree().process_frame
 	show_spread()

@@ -63,7 +63,7 @@ func _book() -> void:
 			var typed := line.substr(0, at) + wrong[1] + line.substr(at + wrong[0].length())
 			LibDeskPaper.typed(self, typed, Vector2(MARGIN + 60, y), 48)
 			draw_line(Vector2(x - 4, y - 13), Vector2(x + wrong[0].length() * 28.8 + 4, y - 18), LibDeskPaper.INK, 4.0, true)
-			LibDeskPaper.ink(self, wrong[0] + ".  Really.", Vector2(x + 6, y - 34), 46, LibDeskPaper.INK, -0.03)
+			LibDeskPaper.ink(self, wrong[0], Vector2(x + 6, y - 34), 46, LibDeskPaper.INK, -0.03)
 			wrong = ["", ""]
 		else:
 			LibDeskPaper.typed(self, line, Vector2(MARGIN + 60, y), 48)

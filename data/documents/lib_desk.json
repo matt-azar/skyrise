@@ -20,50 +20,46 @@
      "line": true
     },
     {
-     "text": "1. The Library is open.",
-     "points": 30
+     "text": "1. The Library is open at all hours.",
+     "points": 32
     },
     {
-     "text": "2. Quiet is asked for in the Reading Room. It need not be total.",
-     "points": 30
+     "text": "2. Please be quiet in the Reading Room.",
+     "points": 32
     },
     {
-     "text": "3. Take any book down. Put it back where it lived. Its mark is on its spine.",
-     "points": 30
+     "text": "3. Return each book to its place on the shelf. The mark is on the spine.",
+     "points": 32
     },
     {
-     "text": "4. Books go out for one day. The day is tomorrow.",
-     "points": 30
+     "text": "4. Books are lent for one day.",
+     "points": 32
     },
     {
-     "text": "5. Lateness is two cents a day. See rule 9.",
-     "points": 30
+     "text": "5. The fine for a late book is two cents a day.",
+     "points": 32
     },
     {
-     "text": "6. No food, except in the Children’s Room, where it is unavoidable.",
-     "points": 30
+     "text": "6. Food is allowed only in the Children’s Room.",
+     "points": 32
     },
     {
-     "text": "7. Ladders are for going up. Please also come down.",
-     "points": 30
+     "text": "7. Children under ten may not use the ladders alone.",
+     "points": 32
     },
     {
-     "text": "8. Do not turn down the corners of pages. Mr. Pym can hear it.",
-     "points": 30
+     "text": "8. Do not fold the corners of pages.",
+     "points": 32
     },
     {
-     "text": "9. Nobody collects it.",
-     "points": 30
-    },
-    {
-     "text": "10. If you fall asleep, the lamp will be left on.",
-     "points": 30
+     "text": "9. Leave call slips in the book lift at the desk.",
+     "points": 32
     },
     {
      "gap": 8
     },
     {
-     "small": "By order of A. Lanthorn, 1911",
+     "small": "A. Lanthorn, 1911",
      "center": true
     }
    ]
@@ -134,18 +130,8 @@
      ]
     },
     {
-     "gap": 10
-    },
-    {
-     "text": "The cards are below, by author, title and subject. A call slip will bring any book to the lift in the desk.",
+     "text": "The card catalog is below. To have a book sent to the desk, fill in a call slip and put it in the book lift.",
      "points": 28
-    },
-    {
-     "gap": 4
-    },
-    {
-     "hand": "The letters are mine. So is the order. Kindly keep both.  P.",
-     "points": 42
     }
    ]
   ]
@@ -164,11 +150,7 @@
      "hand": "Mr. Pym,"
     },
     {
-     "hand": "A reader says the card for one of our books has the year wrong. The reader is wrong. I told them so, then checked.",
-     "points": 46
-    },
-    {
-     "hand": "You may sleep.",
+     "hand": "A reader reported a wrong year on a card. I checked it, and the card is right.",
      "points": 46
     },
     {
@@ -190,16 +172,11 @@
   "pages": [
    [
     {
-     "hand": "Mrs. A.,",
+     "hand": "Mrs. Adeyemi,",
      "color": "1d1a18"
     },
     {
-     "hand": "The boat is mended. Tell the crew it won’t hold nine.",
-     "points": 46,
-     "color": "1d1a18"
-    },
-    {
-     "hand": "They will say eight and a half. It won’t hold that either.",
+     "hand": "The boat in the Children’s Room is repaired. It holds eight children.",
      "points": 46,
      "color": "1d1a18"
     },
@@ -224,11 +201,7 @@
      "hand": "Mr. Wren,"
     },
     {
-     "hand": "You have bound the 1911 Rules with the pages upside down. I am told it is deliberate, so that they can be read by whoever is being shown them.",
-     "points": 44
-    },
-    {
-     "hand": "It is a good idea. Do not do it again.",
+     "hand": "The 1911 rules were bound with the pages upside down. Please bind them again.",
      "points": 44
     },
     {
@@ -250,17 +223,17 @@
   "pages": [
    [
     {
-     "hand": "dr. halloran,",
+     "hand": "Dr. Halloran,",
      "color": "4a4038"
     },
     {
-     "hand": "your window was open again and the river was on the floor. only the sound of it. i have shut the window.",
+     "hand": "Your window was open last night and rain came in. I shut it. The maps are dry.",
      "points": 46,
      "color": "4a4038"
     },
     {
-     "hand": "e. sorrel",
-     "points": 40,
+     "hand": "E. Sorrel",
+     "points": 46,
      "color": "4a4038"
     }
    ]
@@ -282,12 +255,7 @@
      "color": "2a4a3a"
     },
     {
-     "hand": "I have measured the wall between your room and the elevator. Twice. It is thicker than it has any right to be.",
-     "points": 46,
-     "color": "2a4a3a"
-    },
-    {
-     "hand": "I would not lean on it.",
+     "hand": "I measured the wall between your room and the elevator for the new plan. It is four feet thick.",
      "points": 46,
      "color": "2a4a3a"
     },
@@ -321,18 +289,18 @@
      "points": 30
     },
     {
-     "text": "Due: March 4, 1931",
+     "text": "Due March 4, 1931",
      "points": 30
     },
     {
-     "text": "Second notice. There was no first one. I could not send it.",
+     "text": "Second notice",
      "points": 30
     },
     {
      "gap": 10
     },
     {
-     "hand": "Whenever you are ready.  P.",
+     "hand": "C. Pym",
      "points": 48
     }
    ]
@@ -348,28 +316,21 @@
   "pages": [
    [
     {
-     "hand": "To the Night Desk,"
+     "hand": "Night desk,"
     },
     {
-     "hand": "In twenty years I have not met you. The lamps are filled, the ink is fresh and the returns are shelved, correctly.",
-     "points": 44
-    },
-    {
-     "hand": "I only wished to say so.",
+     "hand": "Thank you for shelving the returns.",
      "points": 44
     },
     {
      "hand": "C. Pym",
      "points": 44
-    },
-    {
-     "stamp": "NOTED"
     }
    ]
   ]
  },
  "to_you": {
-  "name": "note to whoever is awake",
+  "name": "note to the reader",
   "style": "typed",
   "size": [
    0.15,
@@ -382,19 +343,19 @@
      "points": 34
     },
     {
-     "text": "You have no ticket yet. The form is on the desk. Any name will do.",
+     "text": "You do not have a ticket yet. The form is on the desk.",
      "points": 34
     },
     {
-     "stamp": "NIGHT DESK",
-     "points": 56,
+     "stamp": "CIRCULATION DESK",
+     "points": 44,
      "color": "5a2a7a"
     }
    ]
   ]
  },
  "to_you_ticket": {
-  "name": "note to you",
+  "name": "note to the reader",
   "style": "typed",
   "size": [
    0.15,
@@ -407,19 +368,19 @@
      "points": 34
     },
     {
-     "text": "Your ticket has more spaces than you think you need. They are not duties.",
+     "text": "Your ticket is stamped as you use the library. You may borrow books for one day.",
      "points": 34
     },
     {
-     "stamp": "NIGHT DESK",
-     "points": 56,
+     "stamp": "CIRCULATION DESK",
+     "points": 44,
      "color": "5a2a7a"
     }
    ]
   ]
  },
  "to_you_borrowed": {
-  "name": "note to you",
+  "name": "note to the reader",
   "style": "typed",
   "size": [
    0.15,
@@ -432,23 +393,19 @@
      "points": 34
     },
     {
-     "text": "You brought it back. You would be surprised.",
+     "text": "Your book was returned on time. Nothing is owed.",
      "points": 34
     },
     {
-     "text": "Enclosed: two cents. We think you dropped them.",
-     "points": 34
-    },
-    {
-     "stamp": "NIGHT DESK",
-     "points": 56,
+     "stamp": "CIRCULATION DESK",
+     "points": 44,
      "color": "5a2a7a"
     }
    ]
   ]
  },
  "to_you_overdue": {
-  "name": "note to you",
+  "name": "note to the reader",
   "style": "typed",
   "size": [
    0.15,
@@ -461,16 +418,12 @@
      "points": 34
     },
     {
-     "text": "I had stopped looking at the door.",
+     "text": "The Lanthorn Book was received. The fine is canceled.",
      "points": 34
     },
     {
-     "text": "Thank you.",
-     "points": 34
-    },
-    {
-     "stamp": "NIGHT DESK",
-     "points": 56,
+     "stamp": "CIRCULATION DESK",
+     "points": 44,
      "color": "5a2a7a"
     }
    ]

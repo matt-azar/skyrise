@@ -14,7 +14,6 @@ var _chain: Node3D
 
 
 func _ready() -> void:
-	add_to_group(&"lib_desk_lamps")
 	remember()
 	_glass = part(_shade("#3f66c4 r0.2 g0.9"), Vector3(0, 0.36, 0.07))
 	_bulb = part(Shapes.sphere(Vector3(0.05, 0.07, 0.05), Blocks.material("#ffd9a0 g2.6"), 12), Vector3(0, 0.385, 0.07))
@@ -48,16 +47,6 @@ func show_as(now: bool, by_hand := false) -> void:
 func dim() -> void:
 	if _light != null:
 		_light.visible = false
-
-
-## Down, and up again, when the overdue book comes home.
-func bow() -> void:
-	if not on:
-		return
-	show_as(false)
-	await pause(1.6 + randf() * 0.5)
-	show_as(true)
-	sound("click", Vector3(0, 0.36, 0), -16.0, 1.2)
 
 
 func _exit_tree() -> void:

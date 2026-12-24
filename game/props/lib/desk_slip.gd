@@ -40,7 +40,7 @@ func _draw() -> void:
 	draw_string(Lettering.font("serif_bold"), Vector2(0, 58), "THE LANTHORN LIBRARY", HORIZONTAL_ALIGNMENT_CENTER, size.x, 34, green)
 	draw_string(Lettering.font("serif_italic"), Vector2(0, 98), "Please send up", HORIZONTAL_ALIGNMENT_CENTER, size.x, 30, green)
 	var y := 172.0
-	for row: Array in [["Mark", entry.get("mark", "")], ["Title", entry.get("title", "")], ["Author", LibBooks.author(entry)], ["Reader", reader if not reader.is_empty() else "waiting at the desk"]]:
+	for row: Array in [["Mark", entry.get("mark", "")], ["Title", entry.get("title", "")], ["Author", LibBooks.author(entry)], ["Reader", reader if not reader.is_empty() else "Night reader"]]:
 		draw_string(Lettering.font("serif"), Vector2(36, y), row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 26, green)
 		draw_line(Vector2(130, y + 8), Vector2(size.x - 36, y + 8), Color(green, 0.5), 1.5)
 		var points := 50

@@ -1,6 +1,6 @@
 class_name LibDeskTill
 extends LibDeskProp
-## The register for fines: two cents a day, and nobody collects. A crank rings up two cents,
+## The register for fines: two cents a day. A crank rings up two cents,
 ## the drawer opens, and whatever is paid in is given back.
 
 const FACE := Vector3(0, 0.455, -0.117)
@@ -15,7 +15,6 @@ var _coins: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
-	add_to_group(&"lib_desk_till")
 	_drawer = pivot(Vector3(0, 0.05, 0.19))
 	var brass := "#b8924a r0.35 m0.55"
 	part(Ironwork.join([[Ironwork.box(Vector3(0.4, 0.075, 0.02), 0.004, "#6b4a2c r0.5"), Vector3(0, 0, 0.012)], [Ironwork.box(Vector3(0.37, 0.008, 0.28), 0.0, "#5a3f28 r0.7"), Vector3(0, -0.03, -0.14)],
@@ -79,25 +78,3 @@ func _pay(_player: Player) -> void:
 	_show_coins()
 	sound("lib_desk_coin", Vector3(0, 0.05, 0.3), -5.0)
 	Captions.say(self, LibDeskWords.next_of("paid", int(kept().paid) - 1), 4.0)
-
-
-## Works out what the overdue book owes, by itself.
-func reckon() -> void:
-	is_busy = true
-	look_again()
-	if is_open:
-		_open(false)
-	for i: int in 7:
-		_turn(0.9 + i * 0.05)
-		_sum.text = "$%.2f" % ([0.02, 7.30, 73.04, 182.62, 365.24, 547.86, 693.98][i])
-		await pause(0.48)
-	_sum.text = LibDeskLoans.FINE
-
-
-func forgive() -> void:
-	_turn(0.8)
-	await pause(0.5)
-	_open(true)
-	_sum.text = "0 ¢"
-	is_busy = false
-	look_again()

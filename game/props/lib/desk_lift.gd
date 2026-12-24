@@ -2,7 +2,7 @@ class_name LibDeskLift
 extends LibDeskProp
 ## The desk's end of the book lift. A call slip goes in, the rope is pulled, and the lift
 ## goes down to the stacks. Whoever is there loads it: the player, which the stacks tell as
-## `sent`, or somebody who is heard and never seen.
+## `sent`, or the staff, after a while.
 ##
 ## In Lanthorn.memory.lift: "slip" the book asked for by a slip lying in the lift, "asked"
 ## those sent down and not answered yet, "book" the one that came up and has not been taken,
@@ -10,9 +10,7 @@ extends LibDeskProp
 
 const FLOOR := 0.075
 const DOWN := 0.75
-const SOMEBODY := 60.0 ## Seconds until somebody else sends a book up.
-const HEARD: Array[Array] = [[14.0, "lib_desk_steps", -4.0], [31.0, "lib_desk_hum", -8.0], [47.0, "lib_desk_steps", -2.0]]
-const STACKS := Vector3(-14, 1, -6) # From the elevator, on the lower storey.
+const SOMEBODY := 60.0 ## Seconds until the staff send a book up.
 const HALF := 0.3
 
 enum {UP, TRAVELING, BELOW}
@@ -26,7 +24,6 @@ var _thing: Held # In the cab.
 var _wheel: Node3D
 var _rope: Node3D
 var _waited := 0.0
-var _heard := 0
 var _door: Interactable
 
 
@@ -123,7 +120,7 @@ func _use_doors(_player: Player) -> void:
 	if is_at == UP:
 		show_open(true)
 	else:
-		Captions.say(self, "The shaft is dark. The rope is still moving a little.", 3.0)
+		Captions.say(self, "The lift is at the stacks.", 3.0)
 
 
 func _inside_prompt() -> String:
@@ -159,7 +156,7 @@ func _use_inside(player: Player) -> void:
 		if bool(state().get("told", false)):
 			return
 		state()["told"] = true
-		Captions.say(self, "Now the rope.", 2.0)
+		Captions.say(self, "Pull the rope to send the lift down.", 2.0)
 
 
 func show_open(now: bool) -> void:
@@ -190,7 +187,7 @@ func pull() -> void:
 		await get_tree().process_frame
 		if not LibDeskLoans.end(self, id):
 			LibDeskLoans.refresh(self)
-		Captions.say(self, "%s has gone down. It will be put away." % LibBooks.entry(id, self).get("title", "The book"), 3.5)
+		Captions.say(self, "%s was sent down to be shelved." % LibBooks.entry(id, self).get("title", "The book"), 3.5)
 		await _come_back()
 	elif thing != null and not String(state().get("slip", "")).is_empty():
 		var id := String(state().slip)
@@ -200,8 +197,7 @@ func pull() -> void:
 			asked().append(id)
 		is_at = BELOW
 		_waited = 0.0
-		_heard = 0
-		Captions.say(self, "The slip has gone down to the stacks. Fetch the book there, or wait.", 5.0)
+		Captions.say(self, "The slip was sent to the stacks. The book will come up in the lift.", 5.0)
 		Lanthorn.of(self).tell(&"slip", {"id": id})
 	else:
 		if thing != null:
@@ -239,7 +235,7 @@ func _hear(what: StringName, about: Dictionary) -> void:
 		arrive(String(about.get("id", "")))
 
 
-## Counts the time until somebody else answers a slip. Not while the player is in the stacks.
+## Counts the time until the staff answer a slip. Not while the player is in the stacks.
 func _tick() -> void:
 	if _thing != null and (not is_instance_valid(_thing) or _thing.is_queued_for_deletion()): # Called back to its shelf.
 		_thing = null
@@ -253,16 +249,12 @@ func _tick() -> void:
 		_travel(false)
 		is_at = BELOW
 		_waited = SOMEBODY / 2.0
-		_heard = HEARD.size()
 	if FloorManager.is_coming(self):
 		return
 	var player := the_player()
 	if player == null or is_in_stacks(player.global_position):
 		return
 	_waited += 1.0
-	if _heard < HEARD.size() and _waited >= float(HEARD[_heard][0]):
-		Sounds.play(self, HEARD[_heard][1], to_local(Vector3(0, global_position.y, 0) + STACKS), HEARD[_heard][2])
-		_heard += 1
 	if _waited >= SOMEBODY:
 		Lanthorn.of(self).tell(&"sent", {"id": String(asked()[0])})
 
@@ -296,7 +288,6 @@ func arrive(id: String) -> void:
 	await pause(2.3)
 	is_at = UP
 	_waited = 0.0
-	_heard = 0
 	sound("lib_desk_lift_bell", Vector3(0, 0.9, 0), 2.0)
-	Captions.say(self, "The lift’s bell rings at the desk." if not is_refused else "The lift’s bell rings. The slip has come back.", 3.5)
+	Captions.say(self, "The book lift has arrived at the desk." if not is_refused else "The call slip was returned. The book is not on its shelf.", 3.5)
 	look_again()

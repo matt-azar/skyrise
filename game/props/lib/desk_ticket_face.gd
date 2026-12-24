@@ -12,7 +12,7 @@ const WHERE: Dictionary[String, String] = {
 	"ticket": "Desk", "catalog": "Card catalog", "reading": "Anywhere", "borrowed": "Desk", "ladder": "Any ladder", "night": "Seat 29",
 	"slip": "Book lift", "shelving": "Stacks", "presses": "Stacks", "story": "Children’s room", "popup": "Children’s room", "printed": "Bindery",
 	"bound": "Bindery", "listened": "Stair hall", "posters": "Stair hall", "map": "Map room", "stereo": "Map room", "gilded": "Rare books",
-	"scraped": "Rare books", "passage": "Not on the plan", "overdue": "Not on the plan",
+	"scraped": "Rare books", "passage": "Elsewhere", "overdue": "Elsewhere",
 }
 
 var reader := ""
@@ -26,12 +26,12 @@ func _draw() -> void:
 	draw_rect(Rect2(36, 36, size.x - 72, size.y - 72), blue, false, 1.5)
 	var bold := Lettering.font("serif_bold")
 	draw_string(bold, Vector2(0, 112), "THE LANTHORN LIBRARY", HORIZONTAL_ALIGNMENT_CENTER, size.x, 62, blue)
-	draw_string(Lettering.font("serif_italic"), Vector2(0, 168), "Reader’s ticket. Good at any hour.", HORIZONTAL_ALIGNMENT_CENTER, size.x, 38, blue)
+	draw_string(Lettering.font("serif_italic"), Vector2(0, 168), "Reader’s ticket", HORIZONTAL_ALIGNMENT_CENTER, size.x, 38, blue)
 	draw_string(Lettering.font("serif"), Vector2(70, 268), "Name", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, blue)
 	draw_line(Vector2(168, 274), Vector2(size.x - 70, 274), blue, 2.0)
 	if not reader.is_empty():
 		LibDeskPaper.ink(self, reader, Vector2(190, 262), 74, Color("26304a"), -0.012)
-	draw_string(Lettering.font("serif_italic"), Vector2(0, 326), "Not transferable, except to someone who needs it.", HORIZONTAL_ALIGNMENT_CENTER, size.x, 28, Color(blue, 0.8))
+	draw_string(Lettering.font("serif_italic"), Vector2(0, 326), "Not transferable", HORIZONTAL_ALIGNMENT_CENTER, size.x, 28, Color(blue, 0.8))
 	var ids := Lanthorn.TICKET.keys()
 	for i: int in ids.size():
 		var id: String = ids[i]

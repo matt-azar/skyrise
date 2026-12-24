@@ -57,7 +57,7 @@ func ring() -> void:
 	_slip.show()
 	await create_tween().tween_property(_slip, "position", SLOT, 0.35).set_trans(Tween.TRANS_SINE).finished
 	_is_coming = false
-	Captions.say(self, "A slip comes out of the slot, stamped “%s”" % _answer, 3.6)
+	Captions.say(self, "The slip says: %s." % _answer.capitalize(), 3.6)
 	look_again()
 
 
@@ -75,4 +75,4 @@ func _draw_slip() -> void:
 func _read(_player: Player) -> void:
 	_slip.hide()
 	sound("page", SLOT, -12.0, 1.4)
-	Captions.say(self, "“%s” The ink is still wet." % _answer, 3.0)
+	Captions.say(self, "The slip says: %s." % _answer.capitalize(), 3.0)

@@ -19,14 +19,14 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/grand_library/desk"
 API = "https://openaccess-api.clevelandart.org/api/artworks/%d"
 PLATES = { # What the museum calls it, and what to say when it is looked at
-    "eisendrath": (100990, "Bookplate of Joseph and Rose Eisendrath, before 1920. She has stopped at a good part."),
-    "hinkley": (101009, "Bookplate of Charles W. Hinkley. A fire, a shelf, and nobody in the chair."),
-    "hermits": (101008, "Bookplate of The Hermits, after 1904. A club, which is odd for hermits."),
+    "eisendrath": (100990, "Bookplate of Joseph and Rose Eisendrath, before 1920."),
+    "hinkley": (101009, "Bookplate of Charles W. Hinkley."),
+    "hermits": (101008, "Bookplate of The Hermits, after 1904. The Hermits were a club in Cleveland."),
     "truesdell": (101077, "Bookplate of Amy Ivers Truesdell, 1901."),
-    "deane": (100986, "Bookplate of Ruthven Deane, 1901. He kept birds and books, and mostly books about birds."),
-    "anderle": (100969, "Bookplate of Anna Anderle, by Alfred Roller, Vienna. She has put the house in, so that a book can find it."),
+    "deane": (100986, "Bookplate of Ruthven Deane, 1901. He collected books about birds."),
+    "anderle": (100969, "Bookplate of Anna Anderle, by Alfred Roller, Vienna."),
     "gillette": (100998, "Bookplate of Lucia Sill Gillette, before 1920."),
-    "brooks": (100977, "Bookplate of Arthur DeWitt Brooks, before 1920. In full sail for the shelf."),
+    "brooks": (100977, "Bookplate of Arthur DeWitt Brooks, before 1920."),
     "davidson": (100983, "Bookplate of Alice Reed Davidson, before 1920."),
     "marvin": (101032, "Bookplate of Dwight Edwards Marvin, before 1920."),
 }

@@ -114,7 +114,7 @@ func _use(player: Player) -> void:
 		_end()
 		return
 	_face = LibDeskBookCard.new()
-	_face.entry = book.entry if book != null else {"id": "scrap", "title": "Scrap, for practice"}
+	_face.entry = book.entry if book != null else {"id": "scrap", "title": "Test card"}
 	var library := Lanthorn.of(self)
 	_face.reader = String(library.memory.get("reader", "")) if library != null else ""
 	_sheet = drawing(_face, LibDeskBookCard.DOTS, _card)
@@ -174,7 +174,7 @@ func stamp() -> void:
 	if volume != null:
 		LibDeskLoans.lend(self, volume.book_id)
 		var wanted := LibDeskLoans.due()
-		var says := "%s is due tomorrow. It may leave the floor with you." % volume.title
+		var says := "%s is due tomorrow." % volume.title
 		if date() != wanted:
 			says = LibDeskWords.next_of("wrong_date", int(kept().get("wrong", 0))) % date()
 			kept()["wrong"] = int(kept().get("wrong", 0)) + 1
@@ -213,21 +213,16 @@ func welcome_back(player: Player) -> void:
 	var book := LibDeskEasel.make_book()
 	_book.add_child(book)
 	Blocks.light_from_probes(book)
-	get_tree().call_group(&"lib_desk_lamps", &"bow")
-	Captions.say(self, "Every lamp on the desk goes down, and comes up again.", 3.0)
-	await pause(3.4)
-	get_tree().call_group(&"lib_desk_till", &"reckon")
-	Captions.say(self, "34,699 days late, at two cents a day.", 3.4)
-	await pause(4.2)
-	Captions.say(self, "Fine: %s." % LibDeskLoans.FINE, 2.6)
-	await pause(2.8)
+	Captions.say(self, "The Lanthorn Book was due on March 4, 1931. It is 34,699 days late.", 4.5)
+	await pause(4.8)
+	Captions.say(self, "At two cents a day, the fine is %s." % LibDeskLoans.FINE, 3.6)
+	await pause(3.6)
 	var move := create_tween().set_trans(Tween.TRANS_SINE)
 	move.tween_property(_dater, "position", BOOK + Vector3(0, 0.16, 0), 0.4)
 	move.tween_property(_dater, "position", BOOK + Vector3(0, 0.035, 0), 0.08)
 	await move.finished
 	sound("lib_desk_stamp", BOOK, 1.0, 0.9)
-	get_tree().call_group(&"lib_desk_till", &"forgive")
-	Captions.say(self, "CANCELED. The stamp is still wet. Nobody is holding it.", 4.5)
+	Captions.say(self, "The fine is canceled.", 4.5)
 	if library != null:
 		Lanthorn.stamp(self, "overdue")
 		library.tell(&"returned", {"id": String(LibDeskLoans.OVERDUE)})

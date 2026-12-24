@@ -12,8 +12,8 @@ static func all() -> Dictionary:
 	return _data
 
 
-## The rows on a book's own card, [due, reader], always the same for one book. One reader
-## has had a great many of them, and is always the last.
+## The rows on a book's own card, [due, reader], always the same for one book. A few
+## have the same last reader.
 static func card_rows(entry: Dictionary) -> Array[Array]:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = hash(String(entry.get("id", "")))
@@ -23,7 +23,7 @@ static func card_rows(entry: Dictionary) -> Array[Array]:
 	for i: int in dice.randi_range(3, 7):
 		rows.append(["%s %d %d" % [LibDeskLoans.MONTHS[dice.randi() % 12], dice.randi_range(1, 28), year], names[dice.randi() % names.size()]])
 		year += dice.randi_range(1, 7)
-	if hash(String(entry.get("id", ""))) % 3 == 0:
+	if LibFront.has_ivy(String(entry.get("id", ""))): # As on the slip pasted inside.
 		rows.append([LibDeskLoans.due(), "Ivy"])
 	return rows
 

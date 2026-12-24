@@ -32,9 +32,9 @@ func refresh() -> void:
 
 func _look(_player: Player) -> void:
 	if _book != null:
-		Captions.say(self, "The Lanthorn Book. Back since you brought it. Due: never again.", 4.0)
+		Captions.say(self, "The Lanthorn Book. Reference only.", 4.0)
 	else:
-		Captions.say(self, "An easel for one book. The brass is worn to the shape of it.", 3.5)
+		Captions.say(self, "The label says: The Lanthorn Book. On loan.", 3.5)
 
 
 static func make_book() -> Node3D:

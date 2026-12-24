@@ -3,7 +3,7 @@ extends LibDeskProp
 ## Where readers' tickets are issued. The player signs, the ticket is stamped, and it can be
 ## carried and looked at. A ticket that is lost is on the desk again.
 
-const HINT := "Type your name      [Enter]  Sign      [Esc]  Not now"
+const HINT := "Type your name      [Enter]  Sign      [Esc]  Cancel"
 const HELD := &"reader_ticket"
 const LONGEST := 22
 const LYING := Vector3(0.0, 0.0185, 0.06)
@@ -105,7 +105,7 @@ func sign_as(name_given: String) -> void:
 	if library == null:
 		return
 	var plain := name_given.strip_edges()
-	library.memory["reader"] = plain if not plain.is_empty() else "Whoever is awake"
+	library.memory["reader"] = plain if not plain.is_empty() else "Night reader"
 	sound("lib_desk_stamp", LYING, -3.0)
 	Lanthorn.stamp(self, "ticket")
 	redraw()
@@ -114,7 +114,7 @@ func sign_as(name_given: String) -> void:
 	_station.leave()
 	if player != null and is_inside_tree():
 		give(player)
-		Captions.say(self, "The ticket is yours. It has room for twenty more stamps.", 4.0)
+		Captions.say(self, "Your ticket is ready. It gets a stamp for each thing you do here.", 4.0)
 
 
 func give(player: Player) -> void:

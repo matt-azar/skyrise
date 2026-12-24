@@ -97,7 +97,7 @@ func file() -> void:
 	cards.deal(COLUMNS * ROWS)
 	for i: int in COLUMNS * ROWS:
 		var label := cards.label(i)
-		_handles[i].prompt = "Open %s" % label if not label.is_empty() else "Open an unmarked drawer"
+		_handles[i].prompt = "Open %s" % label if not label.is_empty() else "Open an empty drawer"
 	_label_face.queue_redraw()
 	_label_sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
 
@@ -383,12 +383,12 @@ func ask_where() -> void:
 		return
 	var book := book_now()
 	if book.is_empty():
-		Captions.say(self, "Nowhere yet.", 2.0)
+		Captions.say(self, "This drawer has no book cards.", 2.0)
 		return
 	_note_looked()
 	_point_at = String(book.id)
 	var out := LibVolume.is_out(_point_at, self)
-	Captions.say(self, "%s. %s%s" % [book.mark, LibDeskWords.place_of(book), ". It is out." if out else ". Close the drawer, and look for the flag."], 5.0)
+	Captions.say(self, "%s. %s%s" % [book.mark, LibDeskWords.place_of(book), ". It is out." if out else ". A blue flag marks its place."], 5.0)
 
 
 ## Writes a call slip for the card's book and puts it in the player's hand.
@@ -401,13 +401,13 @@ func write_slip() -> void:
 	_station.leave()
 	Hands.of(player).take(LibDeskSlip.make(book))
 	sound("lib_desk_pen", home(0), -7.0)
-	Captions.say(self, "A call slip for %s. The book lift is in the desk, on the staff’s side." % book.title, 5.0)
+	Captions.say(self, "You fill in a call slip for %s. The book lift is inside the desk." % book.title, 5.0)
 
 
 func _say_keys() -> void:
 	if _searching or _station.player == null:
 		return
-	var more := "      [E]  Follow it" if card_now().has("see") else "      [E]  Where is it      [Q]  Call slip" if not book_now().is_empty() else ""
+	var more := "      [E]  Go to that card" if card_now().has("see") else "      [E]  Where is it      [Q]  Call slip" if not book_now().is_empty() else ""
 	_station.say_hint("[A] [D]  Cards      [W] [S]  Drawers      [Tab]  Look for a name" + more)
 
 

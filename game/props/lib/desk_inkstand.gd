@@ -3,7 +3,6 @@ extends LibDeskProp
 
 var _pen: Node3D
 var _rocker: Node3D
-var _blots := 0
 
 
 func _ready() -> void:
@@ -31,9 +30,6 @@ func _dip(_player: Player) -> void:
 	move.tween_callback(sound.bind("lib_desk_dip", well, -10.0))
 	move.tween_property(_pen, "position", well + Vector3(-0.03, 0.07, 0), 0.2)
 	move.tween_property(_pen, "transform", Transform3D(Basis.IDENTITY, Vector3(0, 0.027, 0.045)), 0.35)
-	_blots += 1
-	if _blots % 3 == 1:
-		Captions.say(self, "The ink is fresh. Somebody fills it.", 3.0)
 
 
 func _rock(_player: Player) -> void:
