@@ -154,7 +154,7 @@ static func loaf(outline: PackedVector2Array, length: float, from: float, to: fl
 		for j: int in outline.size():
 			var next := (j + 1) % outline.size()
 			var corners: Array[Vector3] = [rings[i][j], rings[i + 1][j], rings[i + 1][next], rings[i][j], rings[i + 1][next], rings[i][next]]
-			if turn < 0.0:
+			if turn > 0.0: # Front faces wind clockwise.
 				corners.reverse()
 			for corner: Vector3 in corners:
 				side.add_vertex(corner)
@@ -175,7 +175,7 @@ static func loaf(outline: PackedVector2Array, length: float, from: float, to: fl
 		for i: int in range(0, triangles.size(), 3):
 			var corners: Array[Vector3] = [ring[triangles[i]], ring[triangles[i + 1]], ring[triangles[i + 2]]]
 			var way := (corners[1] - corners[0]).cross(corners[2] - corners[0]).x
-			if (way > 0.0) == (end == 1): # Front faces wind clockwise.
+			if (way > 0.0) == (end == 1):
 				corners.reverse()
 			for corner: Vector3 in corners:
 				cap.add_vertex(corner)

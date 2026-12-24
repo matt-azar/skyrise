@@ -211,11 +211,12 @@ static func _build(to: float, squirts: Array, dropped: Array, into: BowlingAssem
 	if with_dog:
 		var end := to if to < LENGTH / 2.0 - 0.001 else LENGTH / 2.0 + 0.005
 		PierFood.loaf(_circle(0.0135, Vector2(0, 0.035)), LENGTH + 0.01, -LENGTH / 2.0 - 0.005, end, 0.014, "#9c4a2c r0.35", "#c98a6a r0.35", into)
-	for line: Dictionary in squirts:
+	for i: int in squirts.size():
+		var line: Dictionary = squirts[i]
 		var path: Array[Vector3] = []
 		for point: Vector2 in line.path:
 			if point.x < to - 0.002:
-				path.append(Vector3(point.x, 0.0495, point.y))
+				path.append(Vector3(point.x, 0.0495 + 0.0014 * mini(i, 6), point.y))
 		if path.size() == 1: # A dot
 			into.ball(Vector3.ONE * 0.011, path[0], String(TOPS[line.kind][1]) + " r0.35", Vector3.ZERO, 8)
 		elif path.size() > 1:

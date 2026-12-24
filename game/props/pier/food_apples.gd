@@ -72,7 +72,7 @@ static func _make_apple(paint: ShaderMaterial) -> Node3D:
 static func _make_nuts() -> Node3D:
 	var made := BowlingAssembly.new()
 	for i: int in 60:
-		var t := 0.42 * sqrt(fposmod(i * 0.618, 1.0))
+		var t := 0.42 * sqrt(fposmod(i * 0.7548777, 1.0))
 		var way := Vector3(sin(i * 2.4), 0, cos(i * 2.4))
 		made.box(Vector3(0.006, 0.004, 0.005), way * 0.0415 * sin(PI * t) + Vector3.UP * (0.0355 - 0.0365 * cos(PI * t)), ["#b98a4e r0.9", "#a0723a r0.9", "#cda568 r0.9"][i % 3], Vector3(i * 40.0, i * 70.0, i * 25.0))
 	var node := MeshInstance3D.new()

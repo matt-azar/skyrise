@@ -23,7 +23,7 @@ void vertex() {
 	gone = lost;
 	vec3 round_ = surface(UV.x + 0.01, UV.y, none) - surface(UV.x - 0.01, UV.y, none);
 	vec3 rise = surface(UV.x, min(UV.y + 0.02, 0.99), none) - surface(UV.x, max(UV.y - 0.02, 0.01), none);
-	vec3 out_ = cross(rise, round_);
+	vec3 out_ = cross(round_, rise);
 	NORMAL = length(out_) > 1e-9 ? normalize(out_) : vec3(0.0, UV.y > 0.5 ? 1.0 : -1.0, 0.0);
 	up = UV.y;
 }

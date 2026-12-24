@@ -104,7 +104,7 @@
     {"id": "food_apples", "kind": "pier_food_apples", "at": [12.05, 5.75], "storey": 3},
     {"id": "food_taffy", "kind": "pier_food_taffy", "at": [13.75, 5.75], "storey": 3},
     {"id": "food_band", "kind": "pier_food_band", "at": [13.15, 9.75], "y": 0.12, "storey": 3},
-    {"id": "food_fireflies", "kind": "pier_food_fireflies", "at": [7.9, 9.9], "y": 0.74, "storey": 3},
+    {"id": "food_fireflies", "kind": "pier_food_fireflies", "at": [8.1, 10.06], "y": 0.74, "storey": 3},
     {"id": "food_fresh", "kind": "pier_food_fresh", "at": [7.6, 12.9], "y": 0.74, "storey": 3},
     {"id": "food_barrel_38", "kind": "pier_food_barrel", "at": [10.75, 5.1], "yaw": 20, "storey": 3},
     {"id": "food_saved_card", "kind": "document", "at": [7.84, 12.8], "y": 0.742, "yaw": 100, "set": {"text": "pier_food/saved"}, "storey": 3},

@@ -29,6 +29,6 @@ void fragment() {
 	vec3 bump = normalize(side - near.xyz * 1.1);
 	NORMAL = normalize((VIEW_MATRIX * vec4(bump, 0.0)).xyz);
 	float gold = chance(floor(spot * 40.0)).x;
-	ALBEDO = mix(vec3(0.88, 0.78, 0.55), vec3(0.8, 0.58, 0.2), gold * 0.45) * mix(1.0, 0.28, smoothstep(0.35, 0.85, far));
+	ALBEDO = mix(vec3(0.96, 0.88, 0.66), vec3(0.8, 0.58, 0.2), gold * 0.45) * mix(1.0, 0.28, smoothstep(0.35, 0.85, far));
 	ROUGHNESS = 0.9;
 }

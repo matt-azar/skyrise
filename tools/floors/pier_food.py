@@ -323,12 +323,12 @@ def dead_palm(seed, tall=1.5, shoots=1):
     parts += [cyl(0.125 - 0.01 * (i % 2), 0.015, 0, 0.45 + i * 0.09, 0, straw) for i in range(int((tall - 0.5) / 0.09))]
 
     def leaf(long, wide): # Leaflets along both sides of a rib, many gone
-        left, right, n = [], [], 9
+        left, right, n = [], [], 12
         for i in range(n):
             t = (i + 0.5) / n
             w = wide * math.sin(math.pi * (0.2 + 0.75 * t)) * (0.35 if (i * 5 + seed) % 4 == 0 else 1)
             for side, row in ((-1, left), (1, right)):
-                row += [[side * 0.006, long * (t - 0.03)], [side * w, long * (t + 0.02 - 0.09)], [side * 0.006, long * (t + 0.035)]]
+                row += [[side * 0.006, long * (t - 0.03)], [side * w, long * (t - 0.09)], [side * w * 0.55, long * (t - 0.035)], [side * 0.006, long * (t + 0.012)]]
         return [[0, 0]] + right + [[0.002, long]] + left[::-1]
     for i in range(9):
         a = i * 40 + seed * 17
@@ -566,7 +566,7 @@ def place():
     high = [
         put("garden", "garden", A38, strings=[[a[0] - A38[0], a[1], a[2] - A38[1], c[0] - A38[0], c[1], c[2] - A38[1]] for a, c in STRINGS]),
         put("apples", "apples", on_counter(SWEETS, -0.85)), put("taffy", "taffy", on_counter(SWEETS, 0.85)), put("band", "band", (*BAND, 0), 0.12),
-        put("fireflies", "fireflies", (*TABLES[1][:2], 0), 0.74), put("fresh", "fresh", (*FRESH, 0), 0.74), put("barrel_38", "barrel", (10.75, 5.1, 20)),
+        put("fireflies", "fireflies", (TABLES[1][0] + 0.2, TABLES[1][1] + 0.16, 0), 0.74), put("fresh", "fresh", (*FRESH, 0), 0.74), put("barrel_38", "barrel", (10.75, 5.1, 20)),
         P("food_saved_card", "document", FRESH[0] + 0.24, FRESH[1] - 0.1, 100, 0.742, text="pier_food/saved"),
         P("food_puller_note", "document", *on_counter(SWEETS, 0.85 + 0.72, -0.075)[:2], 0, 1.62, text="pier_food/puller", standing=True, fixed=True),
         P("food_daisy", "document", x - 0.2 - 0.02, z + 0.94, -160, 0.12 + 1.15, text="pier_food/daisy", standing=True),

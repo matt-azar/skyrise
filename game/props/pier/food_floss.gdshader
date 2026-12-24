@@ -25,10 +25,10 @@ vec3 surface(float a, float t) {
 	int from = int(place);
 	float lump = mix(lumps[from % 16], lumps[(from + 1) % 16], smoothstep(0.0, 1.0, fract(place)));
 	float soft = 1.0 + 0.06 * sin(angle * 3.0 + t * 5.0) + 0.05 * sin(angle * 5.0 - t * 9.0 + 1.3) + 0.035 * sin(angle * 8.0 + t * 17.0);
-	float far = 0.004 + size * pow(max(sin(PI * pow(t, 0.8)), 0.0), 0.62) * soft * (1.0 + lump);
+	float far = 0.004 + size * pow(max(sin(PI * pow(t, 0.9)), 0.0), 0.52) * soft * (1.0 + lump);
 	float y = mix(low, high, t);
 	vec2 way = vec2(sin(angle), cos(angle));
-	far = bitten(far, y, way);
+	far = max(bitten(far, y, way), far * 0.3);
 	return vec3(way.x * far, y, way.y * far);
 }
 
@@ -37,7 +37,7 @@ void vertex() {
 	vec3 here = surface(UV.x, UV.y);
 	vec3 round_ = surface(UV.x + 0.01, UV.y) - surface(UV.x - 0.01, UV.y);
 	vec3 up = surface(UV.x, min(UV.y + 0.02, 0.995)) - surface(UV.x, max(UV.y - 0.02, 0.005));
-	vec3 out_ = cross(up, round_);
+	vec3 out_ = cross(round_, up);
 	NORMAL = length(out_) > 1e-9 ? normalize(out_) : vec3(0.0, UV.y > 0.5 ? 1.0 : -1.0, 0.0);
 	VERTEX = here + NORMAL * layer * fuzz;
 	spot = VERTEX;
@@ -47,16 +47,16 @@ void fragment() {
 	// Fibers wind around the cone at two slants.
 	float turn = atan(spot.x, spot.z);
 	float drift = 0.007 * sin(turn * 2.0 + spot.y * 20.0) + 0.004 * sin(turn * 5.0);
-	float wound = cloud(vec3(spot.x * 45.0, (spot.y + drift) * 520.0, spot.z * 45.0));
-	float across = cloud(vec3(spot.x * 60.0, (spot.y - drift * 2.5) * 330.0 + 40.0, spot.z * 60.0));
-	float tuft = cloud(spot * 75.0);
+	float wound = cloud(vec3(spot.x * 45.0, (spot.y + drift) * 300.0, spot.z * 45.0));
+	float across = cloud(vec3(spot.x * 60.0, (spot.y - drift * 2.5) * 190.0 + 40.0, spot.z * 60.0));
+	float tuft = cloud(spot * 55.0);
 	float fiber = max(wound, across) * 0.75 + tuft * 0.35;
-	if (layer > 0.01 && fiber < mix(0.45, 0.95, layer)) {
+	if (layer > 0.01 && fiber < mix(0.4, 0.92, layer)) {
 		discard;
 	}
 	float deep = 1.0 - layer;
 	vec3 base = mix(color, vec3(1.0, 0.97, 0.94), 0.2 + 0.4 * layer);
-	ALBEDO = base * mix(0.72 + 0.34 * fiber, 1.0, layer);
+	ALBEDO = base * mix(0.42 + 0.5 * fiber, 1.0, layer);
 	EMISSION = color * 0.05 * (0.4 + layer);
 	ROUGHNESS = 1.0;
 	BACKLIGHT = color * 0.35;

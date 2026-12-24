@@ -59,8 +59,11 @@ func _ready() -> void:
 		part((piece[0] as BowlingAssembly).build(), Vector3.ZERO, holder)
 		_tools.append(holder)
 		_homes.append(holder.position)
-	for i: int in 9: # Ice in the bucket
-		rounded(Vector3.ONE * 0.034, 0.005, Vector3(0.48 + 0.06 * sin(i * 2.4) * (0.3 + i % 3 * 0.4), 1.07 + 0.008 * (i % 3), -0.42 + 0.06 * cos(i * 2.4) * (0.3 + i % 3 * 0.4)), "#dfeaea r0.1 a0.6").rotation = Vector3(i, i * 2.0, i)
+	var bucket := BowlingAssembly.new() # Ice
+	for i: int in 9:
+		var out := 0.06 * (0.3 + i % 3 * 0.4)
+		bucket.rounded(Vector3.ONE * 0.034, 0.005, Vector3(0.48 + out * sin(i * 2.4), 1.07 + 0.008 * (i % 3), -0.42 + out * cos(i * 2.4)), "#dfeaea r0.1 a0.6", Vector3(i * 57.0, i * 114.0, i * 57.0))
+	part(bucket.build(), Vector3.ZERO)
 	_stream = cylinder(0.004, 1.0, Vector3.ZERO, "#e6d27a r0.15")
 	_stream.hide()
 	_running = loop("loop_pour", CUP, -12.0, 8.0)

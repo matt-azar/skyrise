@@ -220,7 +220,7 @@ static func serve(which: int, ready: bool) -> Held:
 	var paper := BowlingAssembly.new()
 	paper.cylinder(0.0128, 0.048, Vector3(0, 0.013, 0), "#efe8d8 r0.4 a0.45", Vector3(0, 0, 90), 14)
 	for side: float in [-1.0, 1.0]:
-		paper.lathe([Vector2(0.003, 0), Vector2(0.008, 0.008), Vector2(0.017, 0.022), Vector2(0.016, 0.022), Vector2(0.006, 0.008)], Vector3(side * 0.024 + side * 0.011, 0.002, 0), "#efe8d8 r0.4 a0.45", Vector3(0, 0, -90.0 * side), 9)
+		paper.lathe([Vector2(0.003, 0), Vector2(0.008, 0.008), Vector2(0.017, 0.022), Vector2(0.016, 0.022), Vector2(0.006, 0.008)], Vector3(side * 0.023, 0.013, 0), "#efe8d8 r0.4 a0.45", Vector3(0, 0, -90.0 * side), 9)
 	var wrap := MeshInstance3D.new()
 	wrap.mesh = paper.build()
 	held.add_child(wrap)

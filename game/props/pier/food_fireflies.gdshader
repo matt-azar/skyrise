@@ -17,7 +17,7 @@ void vertex() {
 	place.y += sin(gone * PI) * 0.4;
 	float beat = sin(TIME * (1.4 + luck.x) + luck.y * 80.0);
 	shine = smoothstep(0.1, 0.9, beat) + 0.06;
-	float size = mix(0.012, 0.03, gone) * (0.6 + 0.6 * shine);
+	float size = mix(0.012, 0.045, gone) * (0.6 + 0.6 * shine);
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX * vec4(place, 1.0));
 	VERTEX *= size;
 }

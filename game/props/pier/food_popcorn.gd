@@ -109,7 +109,7 @@ static func _heap_paint() -> ShaderMaterial:
 
 
 func _make_kettle() -> void:
-	_flame = part(Shapes.lathe(PackedVector2Array([Vector2(0.075, 0), Vector2(0.06, 0.03), Vector2(0.03, 0.022), Vector2(0, 0.03)]), Blocks.material("#4f8cff g1.6 a0.5")), Vector3(-0.36, 1.075, 0))
+	_flame = part(Shapes.lathe(PackedVector2Array([Vector2(0.05, 0), Vector2(0.062, 0.018), Vector2(0.05, 0.045), Vector2(0.044, 0.016), Vector2(0, 0.004)]), Blocks.material("#3f74e0 g0.7 a0.4")), Vector3(-0.36, 1.075, 0))
 	_flame.hide()
 	_kettle = pivot(KETTLE)
 	var pot := BowlingAssembly.new()
