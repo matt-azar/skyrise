@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/west16/register.gd" id="ext_1"]
+
+[node name="MallWest16Register" type="StaticBody3D" unique_id=807235849]
+script = ExtResource("ext_1")
+totals = PackedStringArray("$0.00")

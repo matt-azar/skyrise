@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/west16/prints.gd" id="ext_1"]
+
+[node name="MallWest16Prints" type="StaticBody3D" unique_id=70087300]
+script = ExtResource("ext_1")
