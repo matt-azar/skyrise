@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/airport/airport_smoking.gd" id="ext_1"]
+
+[node name="AirportSmoking" type="StaticBody3D" unique_id=2059899085]
+script = ExtResource("ext_1")

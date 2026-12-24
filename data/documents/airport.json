@@ -1,0 +1,64 @@
+{
+  "roster": {
+    "name": "the duty roster", "style": "typed", "size": [0.3, 0.37],
+    "pages": [[
+      { "title": "Duty Roster" }, { "small": "Concourse D. All shifts." }, { "line": true },
+      { "columns": [["Post", "On duty", "Relief"], ["Check-in", "Vacant", "Vacant"], ["Security", "Vacant", "Vacant"], ["Gate D1", "Vacant", "Vacant"], ["Gate D2", "Vacant", "Vacant"], ["Gate D3", "Vacant", "Vacant"], ["Gate D4", "Vacant", "See Gate D4"], ["Baggage", "Vacant", "Vacant"], ["Voice", "On duty", "None requested"]] },
+      { "gap": 12 }, { "text": "All posts are fully staffed." },
+      { "hand": "Then who is taking the good chair?" }
+    ]]
+  },
+  "ledger": {
+    "name": "the Lost and Found ledger", "style": "letter", "size": [0.26, 0.34],
+    "pages": [[
+      { "title": "Found" }, { "line": true },
+      { "columns": [["Item", "Where", "Claimed"], ["Umbrella, wet", "D1", "No"], ["Umbrella, wet", "D1", "No"], ["A set of teeth", "Row 9", "Yes"], ["Tuba", "Restrooms", "No"], ["Restrooms", "", "No"], ["One hour", "Walkway", "Returned"], ["Child's shoe", "D3", "Grown out of"]] },
+      { "gap": 10 }, { "hand": "Whoever found the restrooms: please say where." }
+    ], [
+      { "title": "Lost" }, { "line": true },
+      { "columns": [["Item", "Where", "Found"], ["Passport", "Pocket", "Pocket"], ["Voice", "D2", "On the tape"], ["Way", "Here", "No"], ["Concourse C", "Overnight", "No"], ["Interest", "Gate D3", "No"], ["This ledger", "This desk", "Yes"]] },
+      { "gap": 10 }, { "hand": "Concourse C is not to be entered twice.   - Mgmt." }
+    ], [
+      { "title": "Today" }, { "line": true },
+      { "columns": [["Item", "Where", "Claimed"], ["One passenger", "At this desk", "Pending"]] },
+      { "gap": 20 }, { "hand": "Reading over my shoulder does not count as a claim." }
+    ]]
+  },
+  "visitors": {
+    "name": "the quiet room's book", "style": "note", "size": [0.2, 0.26], "paper": "efe8d6",
+    "pages": [[
+      { "hand": "Thank you for the silence. I took some with me." },
+      { "gap": 14 }, { "hand": "Missed my flight. Best nap of my life.", "color": "7a2f2a" },
+      { "gap": 14 }, { "hand": "Is the window real?", "color": "3f6b5c" },
+      { "hand": "It is a real window. It is not a real outside.", "color": "26282b" }
+    ], [
+      { "hand": "Third visit. The chair had been moved a little closer." },
+      { "gap": 14 }, { "hand": "I can hear the board from here, but only when I hold my breath.", "color": "3f6b5c" },
+      { "gap": 14 }, { "hand": "Please write quietly.", "color": "7a2f2a" }
+    ]]
+  },
+  "carry_on": {
+    "name": "the carry-on rules", "style": "plain", "size": [0.42, 0.56], "paper": "f4b80c", "ink": "121212", "accent": "121212",
+    "pages": [[
+      { "title": "You May Not Bring" }, { "line": true },
+      { "text": "Liquids that remember being ice." },
+      { "text": "More than one self." },
+      { "text": "Any bag you did not pack, or do not remember packing." },
+      { "text": "Weather." },
+      { "text": "Concourse C, in whole or in part." },
+      { "line": true },
+      { "text": "If you have already brought it, act naturally." },
+      { "small": "Your cooperation has been noted." }
+    ]]
+  },
+  "claim": {
+    "name": "the notice about baggage", "style": "plain", "size": [0.42, 0.5], "paper": "efeadb", "accent": "7a2f2a",
+    "pages": [[
+      { "title": "Many Bags Look Alike" }, { "line": true },
+      { "text": "Please check the tag. If the bag has your name but is not yours, it may be a different you." },
+      { "text": "Bags not claimed after thirty days will go round again." },
+      { "text": "Carousel 2 has been removed. Please do not stand where it was." },
+      { "line": true }, { "small": "Lost and Found is at the east end, where you left it." }
+    ]]
+  }
+}

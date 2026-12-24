@@ -23,6 +23,8 @@
     { "level": 26, "label": "26", "name": "Vesper Mutual, 1986", "floor": "office80", "storey": 0 },
     { "level": 27, "label": "27", "name": "Records Archive", "floor": "office80", "storey": 1 },
     { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" },
+    { "level": 40, "label": "40", "name": "Baggage Claim", "floor": "airport" },
+    { "level": 41, "label": "41", "name": "Concourse D", "floor": "airport", "storey": 1 },
     { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
     { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
     { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },
