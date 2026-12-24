@@ -16,11 +16,19 @@ A Cold War laboratory in November 1962: **sand and ivory enamel, brushed aluminu
 
 ## Tone and story
 
-The mood is Skyrise's: quiet, a little uneasy, dry and funny. No people, no enemies, no gore, no way to fail. Nothing alive is hurt or kept against its will.
+The mood is Skyrise's: quiet, and a little uneasy underneath. No people, no enemies, no gore, no way to fail. Nothing alive is hurt or kept against its will.
 
-The craft (always "the Article" on paper) came down in 1947, undamaged, with its hatch open and nobody in it. **Project Porchlight** is named for what the Annex decided to do: leave the light on. For fifteen years the staff have prepared for whoever owns it to come back.
+The craft (always "the Article" on paper) came down in 1947, undamaged, with its hatch open and nobody in it. **Project Porchlight** is the fifteen-year plan to be ready for whoever owns it to come back.
 
-**The Visitor.** They worked out that the Visitor would come alone, by elevator, would not speak, and would pick things up, sit in every chair and press every button. So they built the rooms for that, and on a day in November 1962 they all went home to leave the Visitor in peace. The player is the Visitor. Never say so outright anywhere: let reports, signs and voices describe exactly what the player does ("It sat in the chair. It sat in the other chair."). Everything on the floor that can be used was put there to be used, and the staff were polite about it.
+**The Visitor.** The staff concluded that whoever comes back will arrive alone, by elevator, will not speak and will pick things up. So the rooms were left lit, stocked and unlocked, and on November 15, 1962, everyone went home. The player is the Visitor. The game never says so and never hints at it: nothing addresses the player as the Visitor, and nobody remarks on what the player does. A plain sheet that lists what was used and when is as far as it goes.
+
+**Writing.** Matt wants all writing direct and minimalist, in full sentences, and eeriness kept subtle.
+
+- Papers are what a careful government laboratory would really write: dates, readings, procedures, requisitions. Say one plain thing and stop.
+- No fragments that imitate casual talk, no punch lines, no aphorisms, no repeated-sentence jokes, no wry asides, no objects described as if they had feelings, no remarks to the reader. Lists, labels and table cells may be fragments, as in any real form.
+- Intrigue comes from a fact that doesn't fit, stated without comment, such as a weight that differs between two readings. At most one such fact in a paper, and none in most.
+- Voices sound like professionals reading a procedure or a dictated note. They don't react knowingly to the player.
+- If a paper or line has nothing to say, remove it.
 
 - People, only ever in paper and voices: **Col. Amos Tull**, in command, stiff and secretly sentimental. **Dr. Lenore Vail**, physics, impatient and brilliant. **Dr. Iwo Halasz**, signals, a listener. **Dr. June Okafor**, life sciences, kind to everything. **Pete Rourke**, hangar crew chief. **Edith Crane**, front office, who truly loves weights and measures. **Sgt. Dell**, the guard, and cook.
 - **Ivy** turns up on other floors and is never explained. Only the `files` area may have one trace of her here.

@@ -16,14 +16,14 @@ signal stamped(id: String)
 const GROUP := &"secret_lab"
 ## Every stamp on the card, in order, with what the staff's report says of it.
 const STAMPS: Dictionary[String, String] = {
-	"weights": "Weighed something. Wrote the number down.",
-	"field": "Switched on the field. Watched what rose.",
-	"flight": "Took the Article out. Brought it back.",
-	"spin": "Rode the centrifuge. Rode it again.",
-	"signal": "Answered the signal.",
-	"life": "Fed Specimen 9. It seemed glad.",
-	"film": "Watched the film to the end.",
-	"interview": "Sat for the interview. Declined to name itself.",
+	"weights": "Weighed an object at the front office.",
+	"field": "Operated the lifting field.",
+	"flight": "Flew the Article and returned it.",
+	"spin": "Rode the centrifuge.",
+	"signal": "Answered a signal.",
+	"life": "Fed Specimen 9.",
+	"film": "Watched the briefing film.",
+	"interview": "Completed the interview.",
 }
 
 var memory: Dictionary = {}
