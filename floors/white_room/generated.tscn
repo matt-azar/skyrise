@@ -8,12 +8,42 @@
 [ext_resource type="Material" path="res://art/materials/white_room_floor.tres" id="ext_6"]
 [ext_resource type="Material" path="res://art/materials/window_frame.tres" id="ext_7"]
 [ext_resource type="PackedScene" path="res://game/core/door.tscn" id="ext_8"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_bed.tscn" id="ext_9"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_ceiling.tscn" id="ext_10"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_east.tscn" id="ext_11"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_west.tscn" id="ext_12"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_passage.tscn" id="ext_13"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_slab.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/document.tscn" id="ext_9"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_armseat.tscn" id="ext_10"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_bed.tscn" id="ext_11"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_console.tscn" id="ext_12"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_dark.tscn" id="ext_13"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_door.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_feet.tscn" id="ext_15"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_food.tscn" id="ext_16"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_giants.tscn" id="ext_17"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_lampblock.tscn" id="ext_18"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_lights.tscn" id="ext_19"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_lining_dark.tscn" id="ext_20"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_lining_one_east.tscn" id="ext_21"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_lining_one_south.tscn" id="ext_22"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_lining_one_west.tscn" id="ext_23"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_lining_three_north.tscn" id="ext_24"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_lining_three_side.tscn" id="ext_25"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_lining_two_west.tscn" id="ext_26"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_maker.tscn" id="ext_27"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_person.tscn" id="ext_28"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_phone.tscn" id="ext_29"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_picture.tscn" id="ext_30"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_seat.tscn" id="ext_31"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_small.tscn" id="ext_32"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_sofa.tscn" id="ext_33"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_stand.tscn" id="ext_34"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_table.tscn" id="ext_35"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_tall.tscn" id="ext_36"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_turned.tscn" id="ext_37"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_attempts_vase.tscn" id="ext_38"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_bed.tscn" id="ext_39"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_ceiling.tscn" id="ext_40"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_east.tscn" id="ext_41"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_west.tscn" id="ext_42"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_passage.tscn" id="ext_43"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_slab.tscn" id="ext_44"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(277, 165)
@@ -1549,28 +1579,232 @@ shape = SubResource("box_121")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="LightWest" parent="Props" unique_id=1827835651 instance=ExtResource("ext_12")]
+[node name="LightWest" parent="Props" unique_id=1827835651 instance=ExtResource("ext_42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 0, 0)
 
-[node name="LightEast" parent="Props" unique_id=1827184429 instance=ExtResource("ext_11")]
+[node name="LightEast" parent="Props" unique_id=1827184429 instance=ExtResource("ext_41")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.62, 0, 0)
 
-[node name="LightCeiling" parent="Props" unique_id=1775864379 instance=ExtResource("ext_10")]
+[node name="LightCeiling" parent="Props" unique_id=1775864379 instance=ExtResource("ext_40")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 8.2)
 
-[node name="Passage" parent="Props" unique_id=1270214188 instance=ExtResource("ext_13")]
+[node name="Passage" parent="Props" unique_id=1270214188 instance=ExtResource("ext_43")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 14.8)
 
-[node name="Bed" parent="Props" unique_id=2085532467 instance=ExtResource("ext_9")]
+[node name="Bed" parent="Props" unique_id=2085532467 instance=ExtResource("ext_39")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.6, 0, 13.55)
 
-[node name="Slab" parent="Props" unique_id=103713226 instance=ExtResource("ext_14")]
+[node name="Slab" parent="Props" unique_id=103713226 instance=ExtResource("ext_44")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 9.7)
 first = 3
 
-[node name="DarkSlab" parent="Props" unique_id=745550924 instance=ExtResource("ext_14")]
+[node name="DarkSlab" parent="Props" unique_id=745550924 instance=ExtResource("ext_44")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -14)
 waits = true
+
+[node name="AttemptsLiningOneSouth" parent="Props" unique_id=1832223376 instance=ExtResource("ext_22")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.35, 0, 14.85)
+
+[node name="AttemptsLiningOneEast" parent="Props" unique_id=770831370 instance=ExtResource("ext_21")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.8, 0, 9.475)
+
+[node name="AttemptsLiningOneWest" parent="Props" unique_id=771482592 instance=ExtResource("ext_23")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.9, 0, 8.475)
+
+[node name="AttemptsLiningTwoWest" parent="Props" unique_id=1150449240 instance=ExtResource("ext_26")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 0, 8.475)
+
+[node name="AttemptsLiningThreeWest" parent="Props" unique_id=1656051478 instance=ExtResource("ext_25")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 0, -4)
+
+[node name="AttemptsLiningThreeEast" parent="Props" unique_id=1655400256 instance=ExtResource("ext_25")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 0, -4)
+
+[node name="AttemptsLiningThreeNorth" parent="Props" unique_id=952292670 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.975, 0, -9.9)
+
+[node name="AttemptsLiningDark" parent="Props" unique_id=499658173 instance=ExtResource("ext_20")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.975, 0, -10.1)
+
+[node name="AttemptsStandOne" parent="Props" unique_id=142537462 instance=ExtResource("ext_34")]
+transform = Transform3D(-0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, -0.81915206, -3.1, 0, 8.5)
+
+[node name="AttemptsLabelOne" parent="Props" unique_id=1574325660 instance=ExtResource("ext_9")]
+transform = Transform3D(-0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, -0.81915206, -3.1, 1.22, 8.5)
+text = "white_room_attempts/one"
+standing = true
+
+[node name="AttemptsBed" parent="Props" unique_id=727647109 instance=ExtResource("ext_11")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.4, 0, 13.68)
+tag = "BED?
+For being
+put down on."
+say = "It holds you up. That is all it does."
+tag_at = Vector3(0.75, 0.62, 1.07)
+acts = "lie"
+
+[node name="AttemptsTable" parent="Props" unique_id=7439906 instance=ExtResource("ext_35")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 6.3)
+tag = "TABLE?
+Flat, held up."
+say = "Solid all the way through."
+tag_at = Vector3(0.4, 0.62, 0.63)
+
+[node name="AttemptsChair" parent="Props" unique_id=2135013281 instance=ExtResource("ext_31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 5.3)
+tag = "CHAIR?
+A table with
+one wall."
+tag_at = Vector3(0.27, 0.7, -0.2)
+tag_yaw = 90.0
+
+[node name="AttemptsPlate" parent="Props" unique_id=3090704 instance=ExtResource("ext_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.74, 5.92)
+
+[node name="AttemptsFlowersBlock" parent="Props" unique_id=1772335591 instance=ExtResource("ext_38")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.98, 0.74, 6.55)
+tag = "PLANT?
+Already dead
+when placed.
+This is correct."
+say = "Four of its corners are petals."
+tag_at = Vector3(0.09, 0.21, 0.085)
+tag_yaw = 15.0
+
+[node name="AttemptsArmchair" parent="Props" unique_id=1831000353 instance=ExtResource("ext_10")]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, -3, 0, 11.6)
+tag = "CHAIR, AGAIN?
+Has arms. Does
+not use them."
+tag_at = Vector3(0.3, 0.7, 0.34)
+
+[node name="AttemptsSofa" parent="Props" unique_id=390656451 instance=ExtResource("ext_33")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9, 0, 14.4)
+tag = "LONG CHAIR?
+For one very
+long guest."
+tag_at = Vector3(-0.92, 0.7, 0.34)
+
+[node name="AttemptsSideWest" parent="Props" unique_id=1075065186 instance=ExtResource("ext_32")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.95, 0, 14.62)
+tag = "BOX?
+Kept near the
+head. For fear?"
+say = "It does not open. It does not know it should."
+tag_at = Vector3(0.1, 0.5, 0.21)
+
+[node name="AttemptsSideEast" parent="Props" unique_id=1074413964 instance=ExtResource("ext_32")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.85, 0, 14.62)
+tag = "BOX?
+There are
+always two."
+say = "It does not open either."
+tag_at = Vector3(0.1, 0.5, 0.21)
+
+[node name="AttemptsLampWest" parent="Props" unique_id=2017129575 instance=ExtResource("ext_18")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.95, 0.64, 14.68)
+
+[node name="AttemptsLampEast" parent="Props" unique_id=2016478353 instance=ExtResource("ext_18")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.85, 0.64, 14.68)
+
+[node name="AttemptsConsole" parent="Props" unique_id=1741880365 instance=ExtResource("ext_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 4.32)
+tag = "TABLE?
+This one is
+for walls."
+say = "A table that needs a wall."
+tag_at = Vector3(-0.3, 0.72, 0.21)
+
+[node name="AttemptsPhone" parent="Props" unique_id=2962004 instance=ExtResource("ext_29")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.88, 4.34)
+tag = "RINGS.
+Then someone
+talks. We found
+no someone."
+say = "There is nobody in it. You can tell by the weight."
+prompt = "Pick up the telephone"
+tag_at = Vector3(0.17, 0.02, 0.2)
+acts = "ring"
+
+[node name="AttemptsWardrobe" parent="Props" unique_id=703509936 instance=ExtResource("ext_36")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.55, 0, 12)
+tag = "ROOM?
+Too small.
+Clothes live in it."
+say = "Knock, knock. It gives the matter some thought."
+prompt = "Knock"
+tag_at = Vector3(0.45, 1.45, 0.31)
+
+[node name="AttemptsPicture" parent="Props" unique_id=1103279958 instance=ExtResource("ext_30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 1.2, 4.1)
+tag = "WINDOW?
+Shows one place.
+Never the weather."
+say = "It is a picture of gray, and very like."
+prompt = "Look closely"
+tag_at = Vector3(0.4, -0.05, 0.05)
+
+[node name="AttemptsPerson" parent="Props" unique_id=94302065 instance=ExtResource("ext_28")]
+transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, -10.4, 0, 5.4)
+tag = "PERSON?
+Holds still.
+This was easy."
+say = "It has nothing to add."
+prompt = "Say hello"
+tag_at = Vector3(0.19, 1.25, 0.12)
+
+[node name="AttemptsChandelierBlock" parent="Props" unique_id=608705620 instance=ExtResource("ext_19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 3.75, 9.6)
+tag = "SUN?
+They asked for
+twenty small ones."
+tag_at = Vector3(0.1, -0.95, 0.38)
+tag_yaw = 60.0
+
+[node name="AttemptsFeet" parent="Props" unique_id=390178366 instance=ExtResource("ext_15")]
+transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -4.05, 0, 13.3)
+tag = "FEET?
+Spare."
+say = "They are about your size."
+prompt = "Try them on"
+tag_at = Vector3(0.02, 0.1, 0.17)
+
+[node name="AttemptsDoorBlock" parent="Props" unique_id=1685465497 instance=ExtResource("ext_14")]
+transform = Transform3D(0.81915206, 0, -0.57357645, 0, 1, 0, 0.57357645, 0, 0.81915206, -2.2, 0, 4.62)
+tag = "DOOR?
+Works better
+in a wall."
+say = "It opens onto the same room."
+prompt = "Open the door"
+tag_at = Vector3(0.3, 1.5, 0.07)
+
+[node name="AttemptsMaker" parent="Props" unique_id=2146631690 instance=ExtResource("ext_27")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -8.9, 0, 10.55)
+
+[node name="AttemptsStandTwo" parent="Props" unique_id=142543214 instance=ExtResource("ext_34")]
+transform = Transform3D(-0.69465846, 0, 0.7193397, 0, 1, 0, -0.7193397, 0, -0.69465846, -12.45, 0, 10.35)
+
+[node name="AttemptsLabelTwo" parent="Props" unique_id=1574331412 instance=ExtResource("ext_9")]
+transform = Transform3D(-0.69465846, 0, 0.7193397, 0, 1, 0, -0.7193397, 0, -0.69465846, -12.45, 1.22, 10.35)
+text = "white_room_attempts/two"
+standing = true
+
+[node name="AttemptsGiants" parent="Props" unique_id=1893694656 instance=ExtResource("ext_17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 8.5)
+
+[node name="AttemptsStandThree" parent="Props" unique_id=610205036 instance=ExtResource("ext_34")]
+transform = Transform3D(0.6156615, 0, 0.7880107, 0, 1, 0, -0.7880107, 0, 0.6156615, -16.45, 0, 0.85)
+
+[node name="AttemptsLabelThree" parent="Props" unique_id=754424210 instance=ExtResource("ext_9")]
+transform = Transform3D(0.6156615, 0, 0.7880107, 0, 1, 0, -0.7880107, 0, 0.6156615, -16.45, 1.22, 0.85)
+text = "white_room_attempts/three"
+standing = true
+
+[node name="AttemptsTurned" parent="Props" unique_id=269812588 instance=ExtResource("ext_37")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -4)
+
+[node name="AttemptsDark" parent="Props" unique_id=390102556 instance=ExtResource("ext_13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -12.5)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
@@ -1711,6 +1945,166 @@ light_energy = 1.04
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="AttemptsOne_1_1" type="OmniLight3D" parent="Lights" unique_id=37384307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 3.2, 6.8)
+light_color = Color(0.93333334, 0.9411765, 0.9490196, 1)
+light_energy = 1.3
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsOne_1_2" type="OmniLight3D" parent="Lights" unique_id=37384308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 3.2, 12.200001)
+light_color = Color(0.93333334, 0.9411765, 0.9490196, 1)
+light_energy = 1.3
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsOne_2_1" type="OmniLight3D" parent="Lights" unique_id=37385396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 3.2, 6.8)
+light_color = Color(0.93333334, 0.9411765, 0.9490196, 1)
+light_energy = 1.3
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsOne_2_2" type="OmniLight3D" parent="Lights" unique_id=37385397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 3.2, 12.200001)
+light_color = Color(0.93333334, 0.9411765, 0.9490196, 1)
+light_energy = 1.3
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsOneLow" type="OmniLight3D" parent="Lights" unique_id=1823221573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0.7, 9.5)
+light_color = Color(0.93333334, 0.9411765, 0.9490196, 1)
+light_energy = 0.312
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 9.0
+omni_attenuation = 0.8
+
+[node name="AttemptsTwoFloor_1_1" type="OmniLight3D" parent="Lights" unique_id=226170349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 0.35, 4.6)
+light_color = Color(0.9098039, 0.95686275, 1, 1)
+light_energy = 1.092
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsTwoFloor_1_2" type="OmniLight3D" parent="Lights" unique_id=226170350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 0.35, 8.799999)
+light_color = Color(0.9098039, 0.95686275, 1, 1)
+light_energy = 1.092
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsTwoFloor_2_1" type="OmniLight3D" parent="Lights" unique_id=226171438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.200001, 0.35, 4.6)
+light_color = Color(0.9098039, 0.95686275, 1, 1)
+light_energy = 1.092
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsTwoFloor_2_2" type="OmniLight3D" parent="Lights" unique_id=226171439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.200001, 0.35, 8.799999)
+light_color = Color(0.9098039, 0.95686275, 1, 1)
+light_energy = 1.092
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsTwoCeiling_1_1" type="OmniLight3D" parent="Lights" unique_id=512392998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 3.3, 6.2)
+light_color = Color(0.93333334, 0.95686275, 1, 1)
+light_energy = 0.78
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsTwoCeiling_1_2" type="OmniLight3D" parent="Lights" unique_id=512392999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 3.3, 11)
+light_color = Color(0.93333334, 0.95686275, 1, 1)
+light_energy = 0.78
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsThreeFloor_1_1" type="OmniLight3D" parent="Lights" unique_id=622414571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.4, -7)
+light_color = Color(0.9098039, 0.95686275, 1, 1)
+light_energy = 1.092
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsThreeFloor_1_2" type="OmniLight3D" parent="Lights" unique_id=622414572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.4, -1)
+light_color = Color(0.9098039, 0.95686275, 1, 1)
+light_energy = 1.092
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsThreeFloor_2_1" type="OmniLight3D" parent="Lights" unique_id=622415660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3.4, -7)
+light_color = Color(0.9098039, 0.95686275, 1, 1)
+light_energy = 1.092
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsThreeFloor_2_2" type="OmniLight3D" parent="Lights" unique_id=622415661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3.4, -1)
+light_color = Color(0.9098039, 0.95686275, 1, 1)
+light_energy = 1.092
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
+omni_attenuation = 0.8
+
+[node name="AttemptsThreeLow" type="OmniLight3D" parent="Lights" unique_id=936384827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.6, -4)
+light_color = Color(0.93333334, 0.95686275, 1, 1)
+light_energy = 0.78
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 8.0
 omni_attenuation = 0.8
 
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]

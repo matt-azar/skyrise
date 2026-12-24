@@ -1,0 +1,40 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://game/props/white_room/attempts_block.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_a432d9ad56"]
+resource_name = "#8f9295 r0.95"
+albedo_color = Color(0.56078434, 0.57254905, 0.58431375, 1)
+roughness = 0.95
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(30, 22)
+_surfaces = [{
+"aabb": AABB(-0.125, 0, -0.125, 0.25, 0.07, 0.25),
+"attribute_data": PackedByteArray("vLt7P4wuej8REVE/jC56P7y7ez8AAEA/ERFRPwAAQD9mZuY+AABAP2Zm5j6MLno/ERGRPgAAQD8REZE+jC56P4mIiDyMLno/iYiIPAAAQD+8uzs+jC56P7y7Oz4AAEA/vLt7P4wuujy8u3s/AACAPhERUT+MLro8ERFRPwAAgD68u3s/RhcdPxERUT9GFx0/vLt7P3TRxT4REVE/dNHFPnd3Nz+MLno/zcwMP4wuej93dzc/AABAP83MDD8AAEA/d3c3P0YXHT/NzAw/RhcdP3d3Nz900cU+zcwMP3TRxT5mZuY+jC66PGZm5j4AAIA+ERGRPowuujwREZE+AACAPomIiDwAAIA+iYiIPIwuujy8uzs+AACAPry7Oz6MLro8ZmbmPnTRxT5mZuY+RhcdPxERkT500cU+ERGRPkYXHT93dzc/AACAPs3MDD8AAIA+d3c3P4wuujzNzAw/jC66PLy7Oz5GFx0/iYiIPEYXHT+8uzs+dNHFPomIiDx00cU+"),
+"format": 34359742503,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
+"material": SubResource("paint_a432d9ad56"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("AAAAvilcjz0AAAA+KVwPvSlcjz0AAAA+AAAAvgAAAAAAAAA+KVwPvQAAAAAAAAA+KVwPvSlcjz0AAAC+AAAAvilcjz0AAAC+KVwPvQAAAAAAAAC+AAAAvgAAAAAAAAC+KVwPvSlcjz0AAAA+KVwPvSlcjz0AAAC+KVwPvQAAAAAAAAA+KVwPvQAAAAAAAAC+AAAAvilcjz0AAAC+AAAAvilcjz0AAAA+AAAAvgAAAAAAAAC+AAAAvgAAAAAAAAA+KVwPvSlcjz0AAAA+AAAAvilcjz0AAAA+KVwPvSlcjz0AAAC+AAAAvilcjz0AAAC+AAAAvgAAAAAAAAA+KVwPvQAAAAAAAAA+AAAAvgAAAAAAAAC+KVwPvQAAAAAAAAC+KVwPPSlcjz0AAAA+AAAAPilcjz0AAAA+KVwPPQAAAAAAAAA+AAAAPgAAAAAAAAA+AAAAPilcjz0AAAC+KVwPPSlcjz0AAAC+AAAAPgAAAAAAAAC+KVwPPQAAAAAAAAC+AAAAPilcjz0AAAA+AAAAPilcjz0AAAC+AAAAPgAAAAAAAAA+AAAAPgAAAAAAAAC+KVwPPSlcjz0AAAC+KVwPPSlcjz0AAAA+KVwPPQAAAAAAAAC+KVwPPQAAAAAAAAA+AAAAPilcjz0AAAA+KVwPPSlcjz0AAAA+AAAAPilcjz0AAAC+KVwPPSlcjz0AAAC+KVwPPQAAAAAAAAA+AAAAPgAAAAAAAAA+KVwPPQAAAAAAAAC+AAAAPgAAAAAAAAC+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.089999996, 0.07, 0.25)
+
+[node name="WrAttemptsFeet" type="StaticBody3D" unique_id=276372019]
+script = ExtResource("ext_1")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.035, 0)
+shape = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.035, 0)
+shape = SubResource("box_2")

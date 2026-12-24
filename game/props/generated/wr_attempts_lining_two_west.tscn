@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_9516d5d52a"]
+resource_name = "#c4ccc0 r0.7"
+albedo_color = Color(0.76862746, 0.8, 0.7529412, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(131, 208)
+material = SubResource("paint_9516d5d52a")
+add_uv2 = true
+size = Vector3(12.75, 3.75, 0.007999999)
+
+[node name="WrAttemptsLiningTwoWest" type="StaticBody3D" unique_id=687353325]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 0.004)
+mesh = SubResource("box_1")
