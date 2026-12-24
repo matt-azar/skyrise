@@ -191,3 +191,25 @@ func test_white_room_behind_copies_anything() -> void:
 		add_child(copy)
 		await get_tree().process_frame
 		copy.free()
+
+
+## No page of the log runs off its paper, even when everything was seen.
+func test_white_room_behind_pages_fit() -> void:
+	await _enter(Vector3(18.0, 0, 10.4))
+	var book := _thing("BehindLog").get_node(^"Log") as WhiteRoomLog
+	for id: String in WhiteRoomLog.SEEN:
+		book.note(id)
+	book.note("carried:thing", WhiteRoomLog.CARRIED % "a tin of peaches")
+	book.refresh()
+	var papers: Array[Dictionary] = [book.data]
+	for id: String in ["schedule", "program", "stores", "notice", "window"]:
+		papers.append(Document.find("white_room_behind/" + id))
+	for paper: Dictionary in papers:
+		for number: int in (paper.pages as Array).size():
+			var page := DocumentPage.new(paper, number)
+			add_child(page)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var tall := page.column.get_combined_minimum_size().y + 2 * DocumentPage.MARGIN
+			check(tall <= page.size.y + 40.0, "%s, page %d is %d tall on %d" % [paper.name, number + 1, tall, page.size.y])
+			page.queue_free()
