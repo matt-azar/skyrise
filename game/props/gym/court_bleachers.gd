@@ -43,15 +43,6 @@ func _ready() -> void:
 		(solid.shape as BoxShape3D).size = Vector3(LONG, top, DEEP)
 		add_child(solid)
 		_solids.append(solid)
-		for place: int in PLACES:
-			var seat := Seat.new()
-			seat.size = Vector3(LONG / PLACES - 0.02, 0.5, 0.42)
-			seat.position = Vector3((place - (PLACES - 1) / 2.0) * LONG / PLACES, top, 0.08)
-			node.add_child(seat)
-			seat.position.y = top
-			for shape: Node in seat.get_children(): # Up from the plank, not from the floor.
-				(shape as Node3D).position.y = 0.2
-			_seats.append(seat)
 	_use = handle("Pull out the bleachers", Vector3(LONG, 0.36, 0.1), Vector3(0, 0.2, FOLDED), _roll)
 	_place(out)
 
@@ -65,12 +56,34 @@ func _place(amount: float) -> void:
 		_solids[row].position = Vector3(0, (LOWEST + row * RISE) / 2.0, z)
 	_use.position.z = _rows[0].position.z + 0.24
 	_use.prompt = "Push in the bleachers" if amount > 0.5 else "Pull out the bleachers"
-	for seat: Seat in _seats:
-		seat.enabled = amount > 0.99
+	_fit_seats(amount > 0.99)
+
+
+## The seats are there only while the rows are out, since folded rows leave no room for a head.
+func _fit_seats(wanted: bool) -> void:
+	if wanted != _seats.is_empty():
+		return
+	if not wanted:
+		for seat: Seat in _seats:
+			seat.queue_free()
+		_seats.clear()
+		return
+	for row: int in ROWS:
+		for place: int in PLACES:
+			var seat := Seat.new()
+			seat.size = Vector3(LONG / PLACES - 0.02, 0.5, 0.42)
+			seat.position = Vector3((place - (PLACES - 1) / 2.0) * LONG / PLACES, LOWEST + row * RISE, 0.08)
+			_rows[row].add_child(seat)
+			for shape: Node in seat.get_children(): # Up from the plank, not from the floor.
+				(shape as Node3D).position.y = 0.2
+			_seats.append(seat)
 
 
 func _roll(player: Player) -> void:
 	if _moving:
+		return
+	if _seats.any(func(seat: Seat) -> bool: return seat.sitter != null):
+		Captions.say(self, "Stand up first.", 2.0)
 		return
 	var goal := 0.0 if out > 0.5 else 1.0
 	if goal > 0.5 and _in_the_way(player):
