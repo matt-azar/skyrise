@@ -1645,3 +1645,72 @@ art/sounds/vault_chime.ogg,vault chime,tools/audio/basement_vault.py,Skyrise,Own
 art/sounds/vault_dog.ogg,The lever of a blast door going home,tools/audio/basement_vault.py,Skyrise,Own work
 art/sounds/vault_tin.ogg,vault tin,tools/audio/basement_vault.py,Skyrise,Own work
 art/sounds/vault_knock.ogg,vault knock,tools/audio/basement_vault.py,Skyrise,Own work
+art/textures/subway_cobble/,cobblestone_floor_08,https://polyhaven.com/a/cobblestone_floor_08,Rob Tuytel,CC0
+art/textures/subway_planks/,weathered_brown_planks,https://polyhaven.com/a/weathered_brown_planks,Dimitrios Savva and Rico Cilliers,CC0
+art/sounds/loop_subway_chain.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_clock.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_drips.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_handcar.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_line.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_motor.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_mutoscope.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_pump.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_roll.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_shriek.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_squeal.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_water.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_air.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_brougham.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_brush.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_carriage_bell.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_chew.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_chop.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_climb.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_coin.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_cord.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_crank.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_door_shut.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_door_slide.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_far_train.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_far_whistle.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_flap.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_gong.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_hair_tonic.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_horse.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_joint.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_lever.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_lever_stuck.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_match.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_megaphone.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_notch.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_paper.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_plunger.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_points.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_pour.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_pump_stroke.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_ratchet.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_receiver.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_relay.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_ring.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_roll_sign.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_scale.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_sip.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_snap.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_sounder_down.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_sounder_up.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_spark.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_strop.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_ticket.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_tile_set.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_till.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_trip.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_wheel_bad.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_wheel_good.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_whistle.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_wind.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_tile/,Drawn by tools/subway/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_vault/,Drawn by tools/subway/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_hex/,Drawn by tools/subway/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_rattan/,Drawn by tools/subway/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_prints/,Signs and advertisements drawn by tools/subway/prints.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_mutoscope.webp,Picture cards drawn by tools/subway/mutoscope.py,Made for Skyrise,Skyrise,Own work

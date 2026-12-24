@@ -1,0 +1,26 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="paint_edf03efc90"]
+resource_name = "#a99c80 r0.9"
+albedo_color = Color(0.6627451, 0.6117647, 0.5019608, 1)
+roughness = 0.9
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(274, 278)
+_surfaces = [{
+"aabb": AABB(-5.8999996, 0.35, -3.3999999, 11.799999, 0.07999998, 6.7999997),
+"attribute_data": PackedByteArray("fZVwP2sSYj99lXA/jnn6PJTpaz9rEmI/lOlrP455+jwHHGk/dGNePwccaT+0moQ8HnBkP3RjXj8ecGQ/tJqEPAljcz9R/AU/CWNzP455+jzzDng/UfwFP/MOeD+Oefo8aYh/P455+jxpiH8/UfwFP3/cej+Oefo8f9x6P1H8BT+SomE/IYp/P0eKhjwhin8/kqJhP51hAT9HioY8nWEBP9flXT/HPP0+ty7vOsc8/T7X5V0/s73rOrcu7zqzves6"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_edf03efc90"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("zMy8wPUo3D6ZmVlAzMy8QPUo3D6ZmVlAzMy8wDMzsz6ZmVlAzMy8QDMzsz6ZmVlAzMy8QPUo3D6ZmVnAzMy8wPUo3D6ZmVnAzMy8QDMzsz6ZmVnAzMy8wDMzsz6ZmVnAzMy8QPUo3D6ZmVlAzMy8QPUo3D6ZmVnAzMy8QDMzsz6ZmVlAzMy8QDMzsz6ZmVnAzMy8wPUo3D6ZmVnAzMy8wPUo3D6ZmVlAzMy8wDMzsz6ZmVnAzMy8wDMzsz6ZmVlAzMy8QPUo3D6ZmVlAzMy8wPUo3D6ZmVlAzMy8QPUo3D6ZmVnAzMy8wPUo3D6ZmVnAzMy8wDMzsz6ZmVlAzMy8QDMzsz6ZmVlAzMy8wDMzsz6ZmVnAzMy8QDMzsz6ZmVnA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="SubwaySetCeilingBarber" type="StaticBody3D" unique_id=1137407396]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

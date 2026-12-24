@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/subway/lantern.gd" id="ext_1"]
+
+[node name="SubwayLantern" type="StaticBody3D" unique_id=159115235]
+script = ExtResource("ext_1")
