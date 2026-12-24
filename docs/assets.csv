@@ -1792,7 +1792,64 @@ art/textures/moby_brick/,brick_wall_04,https://polyhaven.com/a/brick_wall_04,Dar
 art/textures/moby_sand/,coast_sand_05,https://polyhaven.com/a/coast_sand_05,Rob Tuytel and Dario Barresi,CC0
 art/textures/moby_rock/,seaside_rock,https://polyhaven.com/a/seaside_rock,Dimitrios Savva,CC0
 art/textures/moby_canvas/,rough_linen,https://polyhaven.com/a/rough_linen,colormass and Rico Cilliers,CC0
-art/textures/moby_hold/,"The carved lid of Queequeg's coffin and the lids of the sea chests, drawn by tools/assets/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_hold/,"The carved lid of Queequeg's coffin and the lids of the sea chests, and the marks on the casks, drawn by tools/assets/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_drip.ogg,"A slow drip of oil, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_inside.ogg,"Breath and creaking inside a shut coffin, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_pitch.ogg,"Hot pitch poured, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_rub.ogg,"A rag on ivory, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_scratch.ogg,"A needle on ivory, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_timbers.ogg,"A ship's timbers working at a quay, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_bead.ogg,"Bead in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_biscuit.ogg,"Biscuit in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_block.ogg,"Block in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_bung.ogg,"Bung in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_buoy_down.ogg,"Buoy down in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_buoy_up.ogg,"Buoy up in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_canvas.ogg,"Canvas in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_cask_down.ogg,"Cask down in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_cask_full.ogg,"Cask full in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_cask_hollow.ogg,"Cask hollow in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_caulk.ogg,"Caulk in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_chalk.ogg,"Chalk in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_chest_close.ogg,"Chest close in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_chest_open.ogg,"Chest open in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_clink.ogg,"Clink in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_cork.ogg,"Cork in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_curtain.ogg,"Curtain in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_dice_roll.ogg,"Dice roll in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_dice_shake.ogg,"Dice shake in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_ear.ogg,"Ear in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_haul.ogg,"Haul in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_hook.ogg,"Hook in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_ivory.ogg,"A whalebone leg on deck, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_jingle.ogg,"Jingle in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_lid.ogg,"Lid in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_line.ogg,"Line in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_match.ogg,"Match in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_mew.ogg,"A cat, some way off, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_nail.ogg,"Nail in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_paper.ogg,"Paper in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_puff.ogg,"Puff in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_0.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_1.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_2.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_3.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_4.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_5.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_6.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_7.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_rustle.ogg,"Rustle in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_scrape.ogg,"Scrape in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_slosh.ogg,"Slosh in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_snuff.ogg,"Snuff in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_spanish_ladies.ogg,"Spanish Ladies, a traditional song of the 1790s, on a concertina, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_step.ogg,"A step on the deck overhead, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_strings.ogg,"Strings in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_sway.ogg,"Sway in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_tin.ogg,"Tin in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_tool.ogg,"Tool in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_tooth_set.ogg,"Tooth set in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_wood.ogg,"Wood in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
 art/models/wooden_barrels_01/,wooden_barrels_01,https://polyhaven.com/a/wooden_barrels_01,James Ray Cock,CC0
 art/models/barrel_03/,barrel_03,https://polyhaven.com/a/barrel_03,Serhii Khromov,CC0
 art/models/vintage_oil_lamp/,vintage_oil_lamp,https://polyhaven.com/a/vintage_oil_lamp,Monsta3D,CC0
