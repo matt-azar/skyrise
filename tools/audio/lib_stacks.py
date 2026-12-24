@@ -43,22 +43,10 @@ def lift():
     pulley = sine(1160 + 60 * np.sin(2 * np.pi * 2 * t), n) * np.clip(np.sin(2 * np.pi * 1 * t), 0, 1) ** 8
     save("loop_lib_stacks_lift", seamless(mix(n, (0, rub, 0.5), *knocks, (0, pulley, 0.035)), 1.0), 0.45)
     save("lib_stacks_rope", mix(0.9, (0, shape(band(noise(0.5), 300, 2600), 0.03, 0.2), 0.6), (0.3, decay(ring(480, IRON, 0.4), 0.15), 0.3), (0.42, decay(ring(130, WOOD, 0.4), 0.18), 0.7)), 0.45)
-    save("lib_stacks_stamp", mix(0.45, (0, click(700), 0.35), (0.05, decay(ring(92, WOOD, 0.35), 0.2), 1), (0.05, decay(band(noise(0.12), 120, 1600), 0.05), 0.8), (0.17, click(900), 0.2)), 0.6)
-
-
-def steps():
-    for i in range(4): # Hard soles on glass and iron, one floor up
-        pitch = (152, 146, 158, 149)[i]
-        heel = decay(ring(pitch, IRON, 0.7), 0.35) * 0.7 + decay(band(noise(0.7), 60, 420), 0.09) * 1.2
-        toe = decay(ring(pitch * 1.5, IRON, 0.4), 0.16) * 0.3 + decay(band(noise(0.4), 80, 600), 0.05) * 0.5
-        x = mix(1.0, (0, heel, 1), (0.13 + 0.01 * i, toe, 0.8), (0.03, ring(1900 + 60 * i, GLASS, 0.3), 0.03))
-        save(f"lib_stacks_step_{i}", room(band(x, None, 1500), 1.3, 0.5, 1200), 0.6)
 
 
 def corner():
     save("lib_stacks_tube", shape(band(noise(0.7), 700, 1800) * np.sin(np.linspace(0, np.pi, int(0.7 * RATE))) + 0.25 * sine(1180, 0.7) * np.sin(np.linspace(0, np.pi, int(0.7 * RATE))) ** 3, 0.03, 0.2), 0.35)
-    breath = band(noise(2.4), 350, 1500) * np.sin(np.linspace(0, np.pi, int(2.4 * RATE))) ** 2
-    save("lib_stacks_breath", room(breath * (1 + 0.3 * np.sin(2 * np.pi * 0.9 * times(2.4))), 0.3, 0.3, 1500), 0.3)
     hiss = band(noise(5.0), 500, 3500) * (1 + 0.08 * np.sin(2 * np.pi * 11 * times(5.0)))
     save("loop_lib_stacks_gas", seamless(hiss, 1.0), 0.3)
     t = times(5.0)
@@ -72,16 +60,6 @@ def corner():
     save("loop_lib_stacks_finger", seamless(rub, 0.8), 0.25)
 
 
-def long_range():
-    """The hum of a great many bulbs, and a room much larger than the room."""
-    n = 16.0
-    t = times(n)
-    hum = sum(sine(120 * k, n, k) / k ** 1.6 for k in range(1, 7)) * (1 + 0.1 * np.sin(2 * np.pi * t / 8))
-    air = band(noise(n), 60, 340)
-    far = mix(n, (3.0, decay(ring(148, IRON, 1.2), 0.5), 0.1), (11.0, decay(ring(131, IRON, 1.2), 0.6), 0.07))
-    save("loop_lib_stacks_long", seamless(hum * 0.12 + air / np.max(np.abs(air)) * 0.35 + room(far, 3.5, 1.2, 900, tail=False), 2.0), 0.35)
-
-
 if __name__ == "__main__":
-    for make in (timers, presses, lift, steps, corner, long_range):
+    for make in (timers, presses, lift, corner):
         make()

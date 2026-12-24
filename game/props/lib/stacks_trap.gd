@@ -28,15 +28,14 @@ func _ready() -> void:
 			_show(false)
 		else:
 			sound("lib_stacks_snap", Vector3.ZERO, -4.0)
-			_show(true)
-			Captions.say(self, "It bites the air. The book is about cheese, and somebody has eaten chapter two."))
+			_show(true))
 	_show(sprung)
 
 
 func _show(now: bool) -> void:
 	sprung = now
 	_bail.rotation.x = -PI + 0.1 if now else 0.0
-	_hold.prompt = "Set the trap again" if now else "Touch the tiny book"
+	_hold.prompt = "Set the trap" if now else "Spring the trap"
 
 
 func capture() -> Variant:

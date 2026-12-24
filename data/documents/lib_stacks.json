@@ -1,73 +1,174 @@
 {
- "marks": {"name": "note on marks", "style": "typed", "size": [0.21, 0.28], "pages": [[
-  {"title": "How to Read a Mark"},
-  {"line": true},
-  {"text": "A mark is a letter and a number. D is history, travel and lives, on the lower floor. E is science and useful arts, on the upper."},
-  {"text": "The number counts up from the left. The label at the end of a row gives the first mark in it and the last."},
-  {"text": "D 9 therefore stands before D 14, and not after it, whatever the evening staff may feel."},
-  {"text": "There is no mark beyond H. Anyone who finds one is asked to put it down."},
-  {"gap": 8},
-  {"hand": "A. Pym, Cataloguer"}
- ]]},
- "corrections": {"name": "corrections", "style": "typed", "paper": "e0d2ac", "size": [0.2, 0.26], "pages": [[
-  {"title": "Corrections to Cards"},
-  {"text": "\"Voyage, The\" is filed under V. It is not the definite article’s fault that it comes first."},
-  {"text": "\"Titantic.\" No."},
-  {"text": "\"Anon.\" is not one very busy person."},
-  {"text": "\"Damaged by tea.\" By whom?"},
-  {"text": "\"Out since 1931.\" Correct."},
-  {"gap": 10},
-  {"hand": "It was me. Sorry about the tea. T. Wren", "color": "7a2a22", "points": 44}
- ], [
-  {"title": "Continued"},
-  {"text": "\"Ivy, no surname, no address.\" Every slip, every book, always due tomorrow. This is not a borrower. This is an error."},
-  {"text": "I have asked the desk. The desk stamped once."},
-  {"gap": 10},
-  {"hand": "A. P."}
- ]]},
- "cart": {"name": "note about the cart", "style": "typed", "size": [0.18, 0.2], "pages": [[
-  {"title": "Shelving"},
-  {"text": "Ten books. Each has a place and only one."},
-  {"text": "Read the mark. Find the label that holds it. The gap has a card under it with the same mark."},
-  {"text": "A book in the wrong place is lost. A book on the cart is only late."},
-  {"hand": "A. Pym"}
- ]]},
- "lift": {"name": "notice", "style": "plaque", "size": [0.26, 0.34], "paper": "e4d8b8", "ink": "2a2018", "accent": "24406e", "pages": [[
-  {"title": "Book Lift", "center": true},
-  {"line": true},
-  {"text": "When the bell rings, read the slip."},
-  {"text": "Find the book. Put it in. Pull the rope."},
-  {"text": "The lift goes down, under the passage and up again to the desk. The architect was paid by the yard."},
-  {"small": "No tea. No cats. No Mr. Wren.", "center": true}
- ]]},
- "presses": {"name": "notice", "style": "plaque", "size": [0.26, 0.34], "paper": "e4d8b8", "ink": "2a2018", "accent": "24406e", "pages": [[
-  {"title": "Sliding Presses", "center": true},
-  {"line": true},
-  {"text": "There is room for one aisle at a time."},
-  {"text": "Turn a wheel, and that press crosses the gap. The aisle comes out on its other side."},
-  {"text": "Look before turning. Call out. Wait for an answer, and be glad if there is none."}
- ]]},
- "timers": {"name": "notice", "style": "plaque", "size": [0.24, 0.26], "paper": "e4d8b8", "ink": "2a2018", "accent": "24406e", "pages": [[
-  {"title": "Lights", "center": true},
-  {"line": true},
-  {"text": "Wind the timer at the end of the row. It runs for less time than you think."},
-  {"small": "Light is hard on books. Dark is only hard on us.", "center": true}
- ]]},
- "trap": {"name": "tag", "style": "note", "size": [0.09, 0.07], "pages": [[
-  {"hand": "Bait: 1 book, very small. It likes a plot.", "points": 72}
- ]]},
- "long": {"name": "notice", "style": "typed", "size": [0.22, 0.28], "pages": [[
-  {"title": "Range 29"},
-  {"line": true},
-  {"text": "This range is longer than the plan allows. I have measured the room and I have measured the range."},
-  {"text": "The way out is always just behind you. I found that a comfort at first."},
-  {"text": "Do not catalog anything in it."},
-  {"gap": 8},
-  {"hand": "A. Pym"}
- ]]},
- "carrel": {"name": "scrap of paper", "style": "note", "size": [0.12, 0.15], "pages": [[
-  {"hand": "Third time tonight I have heard you walking about down there.", "points": 58},
-  {"gap": 12},
-  {"hand": "Please sit down. I can’t concentrate.", "points": 58}
- ]]}
+ "marks": {
+  "name": "note on marks",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "How to Read a Mark"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "A mark is a letter and a number. D is history, travel and biography, on the lower floor. E is science and reference, on the upper floor."
+    },
+    {
+     "text": "Books stand in number order from the left. The label at the end of each row gives its first and last marks."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "A. Pym, Cataloger"
+    }
+   ]
+  ]
+ },
+ "corrections": {
+  "name": "corrections",
+  "style": "typed",
+  "paper": "e0d2ac",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "Corrections to Cards"
+    },
+    {
+     "text": "\"Voyage, The\" is filed under T. Move it to V."
+    },
+    {
+     "text": "\"Titantic\" should read \"Titanic\" on two cards."
+    },
+    {
+     "text": "The card for Ivy has no surname or address. Ask her for both."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "A. Pym"
+    }
+   ]
+  ]
+ },
+ "cart": {
+  "name": "note about the cart",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "Shelving"
+    },
+    {
+     "text": "Shelve these ten books by their marks."
+    },
+    {
+     "text": "A card with the same mark is under each empty place."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "A. Pym"
+    }
+   ]
+  ]
+ },
+ "lift": {
+  "name": "notice",
+  "style": "plaque",
+  "size": [
+   0.26,
+   0.34
+  ],
+  "paper": "e4d8b8",
+  "ink": "2a2018",
+  "accent": "24406e",
+  "pages": [
+   [
+    {
+     "title": "Book Lift",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Read the slip when the bell rings."
+    },
+    {
+     "text": "Put the book in the lift and pull the rope. It goes to the desk."
+    },
+    {
+     "text": "The lift is for books only."
+    }
+   ]
+  ]
+ },
+ "presses": {
+  "name": "notice",
+  "style": "plaque",
+  "size": [
+   0.26,
+   0.34
+  ],
+  "paper": "e4d8b8",
+  "ink": "2a2018",
+  "accent": "24406e",
+  "pages": [
+   [
+    {
+     "title": "Sliding Presses",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Turn a wheel to move a press and open the aisle beside it."
+    },
+    {
+     "text": "Check that the open aisle is empty before you turn a wheel."
+    }
+   ]
+  ]
+ },
+ "timers": {
+  "name": "notice",
+  "style": "plaque",
+  "size": [
+   0.24,
+   0.26
+  ],
+  "paper": "e4d8b8",
+  "ink": "2a2018",
+  "accent": "24406e",
+  "pages": [
+   [
+    {
+     "title": "Lights",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Each row has a timer. Wind it to light the aisle."
+    }
+   ]
+  ]
+ }
 }

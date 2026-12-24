@@ -158,6 +158,6 @@ func _on_news(what: StringName, about: Dictionary) -> void:
 	if left.is_empty():
 		Lanthorn.stamp(self, "shelving")
 		await get_tree().create_timer(3.0, false).timeout
-		Captions.say(self, "The cart is empty. It won't last.")
+		Captions.say(self, "The cart is empty.")
 	elif what == &"shelved":
-		Captions.say(self, "In its place. %d to go." % left.size(), 2.0)
+		Captions.say(self, "%d %s left on the cart." % [left.size(), "book is" if left.size() == 1 else "books are"], 2.0)

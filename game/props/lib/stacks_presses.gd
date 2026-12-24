@@ -14,7 +14,7 @@ const REAL := 2 ## Which case has the real books.
 const SEAT := 3 ## Which aisle somebody sits in.
 const SPEED := 0.42 ## Meters a second.
 const REACH := Vector2(2.1, 1.95) ## Half the space that must be empty to move them.
-const SAYS: Array[String] = ["Minutes of the trustees", "Letters to the editor", "", "Weather, daily"]
+const SAYS: Array[String] = ["Minutes of the trustees", "Letters to the editor", "", "Weather records"]
 
 var open := 0 ## The aisle that is open lies south of this case.
 var sittings := 0
@@ -106,7 +106,7 @@ func turn(_player: Player, i: int) -> void:
 		return
 	if _is_occupied():
 		sound("lib_stacks_clank", Vector3(1.9, 1.0, _cases[i].position.z), -10.0, 1.2)
-		Captions.say(self, "It won't turn. There is somebody in there. It is you." if _holds_player() else "It won't turn. Something is lying in there.")
+		Captions.say(self, "The wheel is locked while somebody is in the aisle." if _holds_player() else "Something in the aisle is blocking the press.")
 		return
 	open = i + 1 if open <= i else i
 	_moving = true
@@ -182,10 +182,10 @@ func _show_handles() -> void:
 	for i: int in COUNT:
 		_handles[i].enabled = not _moving
 	for hold: Node in _place.find_children("*", "Interactable", true, false):
-		(hold as Interactable).collision_layer = Interactable.LAYER if open == SEAT and not _moving else 0
+		(hold as Interactable).collision_layer = Interactable.LAYER if open == SEAT and not _moving and (maxi(sittings, 1) - 1) % 3 < 2 else 0
 
 
-## A milking stool with somebody's tea on it, a bit further along each time.
+## A milking stool with tea on it, a bit further along each time.
 func _set_place() -> void:
 	_place = pivot(Vector3.ZERO)
 	var wood := "#8a6238 r0.65"
@@ -201,14 +201,12 @@ func _set_place() -> void:
 		tube([Vector3(0.037, 0.05, 0), Vector3(0.056, 0.047, 0), Vector3(0.055, 0.03, 0), Vector3(0.034, 0.025, 0)], 0.0035, "#e8e2d0 r0.25", set_out)
 		if state < 2:
 			cylinder(0.036 - 0.004 * state, 0.002, Vector3(0, 0.053 - 0.02 * state, 0), "#5a2f14 r0.1", set_out)
-		if state == 0:
-			var steam := Ironwork.puffs(set_out, Vector3(0, 0.07, 0), 7, 2.2, 0.05, Color(1, 1, 1, 0.1))
-			steam.emitting = true
-			steam.visibility_range_end = 6.0
 		var cookie := cylinder(0.024, 0.008, Vector3(0.05, 0.02, 0.04), "#b98a4e r0.9", set_out)
 		cookie.visible = state == 0
 		for crumb: int in 4 * state:
 			ball(0.0022, Vector3(0.05 + 0.012 * sin(crumb * 2.0), 0.016, 0.035 + 0.012 * cos(crumb * 3.1)), "#b98a4e r0.9", set_out)
 		_things.append(set_out)
-	handle("Feel the cup", Vector3(0.3, 0.5, 0.3), Vector3(0, 0.25, 0), func(_player: Player) -> void:
-		Captions.say(self, (["Hot. It was poured a minute ago, in a space two inches wide.", "Half gone, and still warm.", "Empty. A few crumbs. Whoever it was has finished their chapter."] as Array[String])[(maxi(sittings, 1) - 1) % 3]), _place)
+	handle("Drink the tea", Vector3(0.3, 0.5, 0.3), Vector3(0, 0.25, 0), func(player: Player) -> void:
+		Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.2), -14.0)
+		sittings = 3 # The empty cup.
+		_show(), _place)

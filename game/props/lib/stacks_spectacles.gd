@@ -2,18 +2,13 @@ class_name LibStacksSpectacles
 extends Prop
 ## Mr. Pym's spectacles, folded on his desk. They can be borrowed.
 
-const LOOKS: Array[String] = ["Every spine is a little crooked. You can't stop seeing it.", "The label at the end of the row is a quarter inch too low.",
-	"There is a comma missing somewhere on this floor.", "Everything is smaller, sharper and slightly wrong."]
-
 var is_here := true
 
 var _shown: Node3D
 var _hold: Interactable
-var _next := 0
 
 
 func _ready() -> void:
-	remember()
 	_shown = pivot(Vector3.ZERO)
 	_draw(_shown)
 	_hold = handle("Borrow the spectacles", Vector3(0.18, 0.06, 0.14), Vector3(0, 0.03, 0), _use)
@@ -41,27 +36,18 @@ func _use(player: Player) -> void:
 		_draw(pair)
 		pair.verb = "Look through them"
 		pair.on_use = func(by: Player) -> void:
-			Captions.say(by, LOOKS[_next % LOOKS.size()])
-			_next += 1
+			Captions.say(by, "The lenses are for close reading.")
 		_show(false)
 		Hands.of(player).take(pair)
 	elif held != null and held.id == &"pym_spectacles":
 		Hands.of(player).discard()
 		_show(true)
 	else:
-		Captions.say(self, "A clean shape in the dust, the size of a pair of spectacles.")
+		Captions.say(self, "Mr. Pym's spectacles belong here.")
 
 
 func _show(here: bool) -> void:
 	is_here = here
 	_shown.visible = here
-	_hold.prompt = "Borrow the spectacles" if here else "Mr. Pym's spectacles go here"
+	_hold.prompt = "Borrow the spectacles" if here else "Put the spectacles back"
 
-
-## They are always back in the morning.
-func capture() -> Variant:
-	return _next
-
-
-func restore(state: Variant) -> void:
-	_next = int(state)

@@ -2,13 +2,6 @@ class_name LibStacksDesk
 extends Prop
 ## Mr. Pym's desk, with four drawers and what he keeps in them.
 
-const FINDS: Array[String] = [
-	"Date stamps, each set to a different day, and none of them wrong yet.",
-	"Eleven letters of resignation. Every one says \"unless the comma is restored.\"",
-	"Left-hand gloves found between shelves, 1911 to date. No right ones.",
-	"A tin of ginger cookies, a spare collar and a very small atlas of Wales.",
-]
-
 var _drawers: Array[Node3D] = []
 var _open: Array[bool] = [false, false, false, false]
 var _holds: Array[Interactable] = []
@@ -62,8 +55,6 @@ func _fill(which: int, pieces: Array[Array]) -> void:
 func _use(_player: Player, which: int) -> void:
 	_slide(which, not _open[which], false)
 	sound("moby_library_drawer", _drawers[which].position, -8.0, 0.85 if _open[which] else 0.95)
-	if _open[which]:
-		Captions.say(self, FINDS[which], 4.5)
 
 
 func _slide(which: int, now: bool, at_once: bool) -> void:

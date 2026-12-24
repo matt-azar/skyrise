@@ -18,7 +18,7 @@ void fragment() {
 	vec3 color = COLOR.rgb;
 	if (COLOR.a < 0.2) {
 		float along = floor((-at.z) / 2.4) * 2.4 + 1.2;
-		ALBEDO = mix(vec3(0.05, 0.045, 0.035), vec3(2.6, 2.0, 1.25), burning(along));
+		ALBEDO = mix(vec3(0.05, 0.045, 0.035), vec3(2.6, 2.0, 1.25), burning(along) * lit);
 	} else {
 		if (COLOR.a < 0.6) {
 			vec2 q = abs(fract(at.xz / 0.1) - 0.5);

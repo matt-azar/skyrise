@@ -6,7 +6,7 @@ extends Prop
 ## Walk backward and nothing is moved: the real end is there.
 ##
 ## The origin is on the floor at the mouth, and the range runs toward -Z. All of
-## it has its own light, from stacks_long.gdshaderinc.
+## it has its own light, from stacks_long.gdshaderinc, and a timer like the others.
 
 const BAY := 1.2
 const ROUND := 2.4
@@ -16,6 +16,7 @@ const LINE := 6.6
 const INNER := 0.555 ## From the middle to the shelves' front.
 const DEPTH := 0.31
 const SHELVES := 7
+const TIMER := Vector3(0.71, 1.17, 0.032)
 const FAR_BAY := 29 ## Where the book lies, counted from 1.
 const HOLE := Vector3(1, 1, 3) ## Side, bay of the round and row that have a gap for it.
 const CANDIDATES: Array[String] = ["how_to_live", "sailing_alone", "popular_delusions", "pleasures_of_the_telescope", "first_summer_sierra", "enemies_of_books"]
@@ -32,8 +33,10 @@ var _was := 0.0
 var _book: LibVolume
 var _rest: Node3D
 var _hold: Interactable
-var _hum: AudioStreamPlayer3D
-var _inside := false
+var _left := 0.0 ## Seconds the timer has to run.
+var _lit := 0.0
+var _knob: Node3D
+var _tick: AudioStreamPlayer3D
 
 
 ## Everything that needs no scene tree.
@@ -119,7 +122,7 @@ func _ready() -> void:
 			label.rotation.y = PI / 2.0 if side == 0 else -PI / 2.0
 			label.visibility_range_end = 5.5
 			_labels.append(label)
-	var over := words("Range 29", 0.075, Vector3(0, 2.78, 0.066), Color("2a2622"), "serif_bold")
+	var over := words("J 3 –", 0.075, Vector3(0, 2.78, 0.066), Color("2a2622"), "serif_bold")
 	over.visibility_range_end = 14.0
 	# From outside, whatever is behind it is hidden.
 	var sheet := QuadOccluder3D.new()
@@ -131,7 +134,10 @@ func _ready() -> void:
 	_rest = pivot(Vector3.ZERO)
 	_hold = handle("", Vector3(0.3, 0.2, 0.34), Vector3(0, 0.07, 0), _take, _rest)
 	_hold.collision_layer = 0
-	_hum = loop("loop_lib_stacks_long", Vector3(0, 1.6, -6.0), -14.0, 9.0)
+	part(LibStacksLights.timer_mesh(), TIMER)
+	_knob = part(LibStacksLights.knob_mesh(), TIMER)
+	handle("Wind the timer", Vector3(0.16, 0.2, 0.16), TIMER + Vector3(0, 0, 0.02), wind)
+	_tick = loop("loop_lib_stacks_tick", TIMER, -13.0, 9.0)
 	_number()
 
 
@@ -242,7 +248,35 @@ func depth(player: Player) -> float:
 	return -to_local(player.global_position).z
 
 
-func _process(_delta: float) -> void:
+## Lights the bulbs, as the other aisles' timers do.
+func wind(_player: Player = null) -> void:
+	sound("lib_stacks_wind", TIMER, -8.0, randf_range(0.95, 1.05))
+	sound("lib_stacks_bulb_on", Vector3(0, 2.4, -1.2), -14.0)
+	_left = LibStacksLights.BURNS
+	_tick.play()
+
+
+func lit() -> float:
+	return _lit
+
+
+func _run_down(delta: float) -> void:
+	if _left > 0.0:
+		_left = maxf(_left - delta, 0.0)
+		_knob.transform = Transform3D(Basis.IDENTITY, TIMER + Vector3(0, 0.01, 0)) * Transform3D(Basis(Vector3.BACK, -TAU * 0.8 * _left / LibStacksLights.BURNS), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(0, -0.01, 0))
+		if _left == 0.0:
+			_tick.stop()
+			sound("lib_stacks_ding", TIMER, -12.0)
+			sound("lib_stacks_bulb_off", Vector3(0, 2.4, -1.2), -14.0)
+	var goal := 1.0 if _left > 0.0 else 0.0
+	if _lit != goal:
+		_lit = move_toward(_lit, goal, delta * 6.0)
+		_paint.set_shader_parameter(&"lit", _lit)
+		_books.set_shader_parameter(&"lit", _lit)
+
+
+func _process(delta: float) -> void:
+	_run_down(delta)
 	var eye := get_viewport().get_camera_3d()
 	if eye != null: # The bulbs burn around whoever is looking.
 		var from := to_local(eye.global_position)
@@ -255,12 +289,6 @@ func _process(_delta: float) -> void:
 	var deep := -at.z
 	var near := absf(at.y) < 1.0 and absf(at.x) < 5.0 and at.z < 6.0
 	var inside := near and absf(at.x) < INNER + 0.1 and deep > 0.0 and deep < LONG
-	if inside != _inside:
-		_inside = inside
-		if inside:
-			_hum.play()
-		else:
-			_hum.stop()
 	if not inside:
 		_was = deep
 		if rounds > 0 and (not near or deep < -1.2 or absf(at.x) > INNER + 0.3):
@@ -273,7 +301,6 @@ func _process(_delta: float) -> void:
 		_carry(player)
 		deep -= ROUND
 	_was = deep
-	_hum.position.z = -deep
 	_shine(deep)
 
 
@@ -349,4 +376,3 @@ func _take(player: Player) -> void:
 	found += 1
 	Hands.of(player).take(book)
 	sound("moby_library_shelve", _rest.position, -9.0, 1.05)
-	Captions.say(self, "%s. This one is ours. It is a long way from home." % book.entry.get("mark", ""), 4.0)

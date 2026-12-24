@@ -24,17 +24,14 @@ func test_lib_stacks_labels_tell_the_truth() -> void:
 	equal(found, 8, "cases with real books")
 
 
-func test_lib_stacks_lights_go_out_behind_the_player() -> void:
+func test_lib_stacks_lights_run_down() -> void:
 	var lights := await enter("StacksLightsLow") as LibStacksLights
 	await stand_on(0, -14.2, -2.6)
 	await look_at_point(lights.timer_of(0).global_position)
 	equal(game.player.target, lights.timer_of(0), "looking at the timer")
 	await press(&"interact")
 	await wait_until(func() -> bool: return lights.burning(0) == 3, 3.0, "three bulbs")
-	# In the middle, looking at the wall, none is in sight.
-	await stand_on(0, -16.6, -2.24)
-	await look_at_point(lights.to_global(Vector3(-16.6, 0.6, -3.1)))
-	await wait_until(func() -> bool: return lights.burning(0) == 0, 75.0, "the lights to go out")
+	await wait_until(func() -> bool: return lights.burning(0) == 0, 50.0, "the lights to go out")
 	await wait_until(func() -> bool: return not lights.is_processing(), 5.0, "rest")
 
 
@@ -68,7 +65,8 @@ func test_lib_stacks_presses_open_one_aisle_and_never_close_on_anybody() -> void
 	equal(presses.open, 3, "the open aisle")
 	equal(presses.sittings, 1, "teas")
 	await stand(presses, presses.aisle() + Vector3(0.0, 0, 0.1))
-	await use(prompted(presses, "Feel the cup"), "the cup")
+	await use(prompted(presses, "Drink the tea"), "the cup")
+	equal(presses.sittings, 3, "the cup is empty")
 	var state: Variant = _saved(presses)
 	presses.restore({})
 	equal(presses.open, 0, "after nothing was saved")
@@ -139,6 +137,11 @@ func _case_of(id: String) -> LibCase:
 func test_lib_stacks_long_range_goes_on_and_lets_go() -> void:
 	var long := await enter("StacksLong") as LibStacksLong
 	equal(LibStacksLong.mark(8, 1).get_slice(" ", 0), "AA", "the mark after Z")
+	var timer := prompted(long, "Wind the timer")
+	await stand(long, Vector3(0.6, 0, 0.8))
+	await use(timer, "the timer")
+	await physics_frames(30)
+	equal(long.lit(), 1.0, "the bulbs")
 	await stand(long, Vector3(0, 0, -0.6))
 	game.player.yaw = 0.0
 	game.player.pitch = 0.0
@@ -163,23 +166,12 @@ func test_lib_stacks_long_range_goes_on_and_lets_go() -> void:
 	equal(long.rounds, 0, "rounds outside")
 
 
-func test_lib_stacks_somebody_walks_overhead() -> void:
-	var ceiling := await enter("StacksCeiling") as LibStacksCeiling
-	await stand_on(0, -14, -5)
-	await wait_until(func() -> bool: return ceiling.steps > 5, 45.0, "footsteps")
-	await stand_on(0, -14, -4)
-	await physics_frames(3)
-	var many := ceiling.steps
-	await wait_until(func() -> bool: return not ceiling.walking, 6.0, "quiet")
-	check(ceiling.steps <= many + 1, "they went on walking")
-
-
 func test_lib_stacks_small_things_work() -> void:
 	var trap := await enter("StacksTrap") as LibStacksTrap
 	await stand_on(0, -9.75, -1.15)
 	Input.action_press(&"crouch")
 	await physics_frames(30)
-	(prompted(trap, "Touch the tiny book")).use(game.player)
+	(prompted(trap, "Spring the trap")).use(game.player)
 	check(trap.sprung, "the trap did not go off")
 	Input.action_release(&"crouch")
 	var blind := game.floors.floor_root.get_node(^"Generated/Props/StacksBlind5") as LibStacksBlind
@@ -212,7 +204,7 @@ func test_lib_stacks_small_things_work() -> void:
 	var glasses := game.floors.floor_root.get_node(^"Generated/Props/StacksSpectacles") as LibStacksSpectacles
 	prompted(glasses, "Borrow").use(game.player)
 	check(Hands.has(glasses, "pym_spectacles"), "no spectacles")
-	prompted(glasses, "Mr. Pym").use(game.player)
+	prompted(glasses, "Put the spectacles").use(game.player)
 	check(glasses.is_here, "the spectacles did not go back")
 
 
@@ -234,13 +226,7 @@ func test_lib_stacks_dust_keeps_what_is_written() -> void:
 	check(absf(dust.written() - written) < 0.001, "the writing changed")
 
 
-func test_lib_stacks_tube_answers_in_stamps() -> void:
+func test_lib_stacks_tube_whistles() -> void:
 	var tube := await enter("StacksTube") as LibStacksTube
 	await stand_on(0, -16.0, 0.4)
-	await use(prompted(tube, "Speak"), "the tube")
-	await key(KEY_1)
-	await wait_until(func() -> bool: return Captions.showing(tube) == "Yes.", 5.0, "an answer")
-	await key(KEY_3)
-	await wait_until(func() -> bool: return "That is" in Captions.showing(tube), 25.0, "a mark")
-	await press(&"leave")
-	check(game.player.station == null, "still at the tube")
+	await use(prompted(tube, "Blow"), "the tube")

@@ -96,15 +96,15 @@ func _on_news(what: StringName, about: Dictionary) -> void:
 func where(id: String) -> String:
 	var book := LibBooks.entry(id, self)
 	var case := String(book.get("case", ""))
-	var place := "Look for its mark."
+	var place := "Look for its mark on the shelves."
 	if case == "stacks_low_4":
-		place = "In the sliding presses, on this floor."
+		place = "It is in the sliding presses on this floor."
 	elif case == "stacks_low_3":
-		place = "Lower stacks, on the wall with the ladder."
+		place = "It is on this floor, in the case with the ladder."
 	elif case.begins_with("stacks_low"):
-		place = "Lower stacks, on this floor."
+		place = "It is on this floor."
 	elif case.begins_with("stacks_high"):
-		place = "Upper stacks, up the iron stair."
+		place = "It is on the upper floor."
 	return "%s. %s. %s" % [book.get("mark", ""), book.get("title", ""), place]
 
 
@@ -129,9 +129,9 @@ func _use_car(player: Player) -> void:
 		_lay(hands.give() as LibVolume)
 		sound("moby_library_shelve", Vector3(0, SHELF, 0), -8.0, 0.9)
 	elif hands.item != null:
-		Captions.say(self, "Books only. The desk is firm about it.")
+		Captions.say(self, "The lift is for books only.")
 	else:
-		Captions.say(self, "Empty. It smells of rope and other people's reading.")
+		Captions.say(self, "The lift is empty.")
 	_show()
 
 
@@ -177,17 +177,13 @@ func send() -> void:
 		inside.queue_free()
 		inside = null
 		await get_tree().process_frame
-	var wanted := id in slips
 	slips.erase(id)
 	_rumble.stop()
 	if not id.is_empty():
 		var library := Lanthorn.of(self)
 		if library != null:
 			library.tell(&"sent", {"id": id})
-		await get_tree().create_timer(0.7, false).timeout
-		sound("lib_stacks_stamp", Vector3(0.2, 0.4, -2.0), -7.0)
-		Captions.say(self, "Beyond the wall, a stamp comes down. Received." if wanted else "Beyond the wall, a stamp comes down twice. Nobody asked for it, but thank you.")
-		await get_tree().create_timer(0.6, false).timeout
+		await get_tree().create_timer(1.3, false).timeout
 	_rumble.play()
 	var back := create_tween().set_trans(Tween.TRANS_SINE)
 	back.tween_property(_car, "position:y", SHELF, TRIP * 0.7)

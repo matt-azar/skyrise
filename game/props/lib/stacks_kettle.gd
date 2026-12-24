@@ -51,8 +51,6 @@ func _swing(_player: Player) -> void:
 	_latch.prompt = "Close the cupboard" if now else "Open the cupboard"
 	sound("moby_library_drawer", _door.position, -12.0, 1.2)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_door, "rotation:y", -1.75 if now else 0.0, 0.5)
-	if now:
-		Captions.say(self, "Tea, and two novels in plain wrappers.")
 
 
 func _turn_tap(_player: Player) -> void:
@@ -86,7 +84,7 @@ func _process(delta: float) -> void:
 
 func _pour(player: Player) -> void:
 	if heat < BOIL * 0.9:
-		Captions.say(self, "Half full, and cold." if heat < 2.0 else "Not yet. It is only thinking about it.")
+		Captions.say(self, "The water is cold." if heat < 2.0 else "The water is not boiling yet.")
 		return
 	if lit:
 		_turn_tap(null)
@@ -99,6 +97,5 @@ func _pour(player: Player) -> void:
 	cup.verb = "Drink"
 	cup.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "slurp", Vector3(0, -0.1, -0.2), -14.0)
-		Captions.say(by, "Strong, with no sugar. Mr. Pym does not hold with sugar near books.")
 		Hands.of(by).discard()
 	Hands.of(player).take(cup)

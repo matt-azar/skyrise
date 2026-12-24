@@ -1,15 +1,12 @@
 class_name LibStacksLights
 extends Prop
 ## The bulbs over every aisle of one storey, and the clockwork timers that burn
-## them. Wind one and its aisle lights up. When it has run down the bulbs go out
-## one at a time, always one the player isn't looking at or the farthest away.
+## them. Wind one and its aisle lights up. They go out when it has run down.
 ##
 ## The bulbs are paint. Two real lamps go to whichever lit aisle the player is in.
 
 const BURNS := 45.0
-const PAUSE := 1.7 ## Seconds between one bulb and the next going out, at least.
 const HANG := 2.95
-const FAR := 3.6 ## A bulb this far off may go out while it is watched.
 const TIMER := Vector3(0.0, 1.17, -0.66) ## From the aisle's middle, on the end of the row north of it.
 
 ## Each is [x and z of the middle, bays, which end the timer is on: 1 east, -1 west].
@@ -32,7 +29,7 @@ func _ready() -> void:
 		var middle := Vector3(aisle[0], 0, aisle[1])
 		var bays := int(aisle[2])
 		var end := float(aisle[3])
-		var run := {"at": middle, "wide": bays * LibCase.BAY, "left": 0.0, "next": 0.0, "bulbs": []}
+		var run := {"at": middle, "wide": bays * LibCase.BAY, "left": 0.0, "bulbs": []}
 		for i: int in bays:
 			(run.bulbs as Array).append(_places.size())
 			_places.append(middle + Vector3((i - (bays - 1) / 2.0) * LibCase.BAY, HANG, 0))
@@ -40,7 +37,7 @@ func _ready() -> void:
 		timers.append(Transform3D(Basis(Vector3.UP, end * PI / 2.0), at))
 		run["timer_at"] = at
 		run["facing"] = Basis(Vector3.UP, end * PI / 2.0)
-		run["timer"] = handle("Wind the lights", Vector3(0.16, 0.2, 0.16), at + Vector3(end * 0.02, 0, 0), _wind.bind(_runs.size()))
+		run["timer"] = handle("Wind the timer", Vector3(0.16, 0.2, 0.16), at + Vector3(end * 0.02, 0, 0), _wind.bind(_runs.size()))
 		_runs.append(run)
 	_lit.resize(_places.size())
 	var cords: Array[Transform3D] = []
@@ -48,8 +45,8 @@ func _ready() -> void:
 		cords.append(Transform3D(Basis.IDENTITY, at))
 	_many(_fitting(), cords, 16.0)
 	_bulbs = _many(_glass(), cords, 0.0, true).multimesh
-	_many(_timer(), timers, 12.0)
-	_knobs = _many(_knob(), timers, 12.0).multimesh
+	_many(timer_mesh(), timers, 12.0)
+	_knobs = _many(knob_mesh(), timers, 12.0).multimesh
 	for i: int in _places.size():
 		_bulbs.set_instance_color(i, Color.BLACK)
 	for i: int in 2:
@@ -92,7 +89,7 @@ func _glass() -> Mesh:
 	return Shapes.lathe(PackedVector2Array([Vector2(0, -0.045), Vector2(0.02, -0.04), Vector2(0.036, -0.018), Vector2(0.038, 0.002), Vector2(0.028, 0.028), Vector2(0.016, 0.05)]), look, 12)
 
 
-func _timer() -> Mesh:
+static func timer_mesh() -> Mesh:
 	var brass := "lib_brass_loose"
 	var flat := Basis(Vector3.RIGHT, PI / 2.0)
 	return Ironwork.join([
@@ -103,7 +100,7 @@ func _timer() -> Mesh:
 	])
 
 
-func _knob() -> Mesh:
+static func knob_mesh() -> Mesh:
 	return Ironwork.join([
 		[Ironwork.box(Vector3(0.011, 0.056, 0.012), 0.004, "lib_brass_loose"), Vector3(0, 0.01, 0.052)],
 		[Ironwork.box(Vector3(0.004, 0.012, 0.003), 0.0, "#7a2a22 r0.4"), Vector3(0, 0.03, 0.059)],
@@ -137,7 +134,6 @@ func _wind(_player: Player, which: int) -> void:
 	var run := _runs[which]
 	sound("lib_stacks_wind", run.timer_at, -8.0, randf_range(0.95, 1.05))
 	run.left = BURNS
-	run.next = 0.0
 	set_process(true)
 	var late := 0.15
 	var order: Array = (run.bulbs as Array).duplicate()
@@ -174,12 +170,9 @@ func _process(delta: float) -> void:
 				loudest = i
 			if run.left == 0.0:
 				sound("lib_stacks_ding", run.timer_at, -12.0)
+				for bulb: int in run.bulbs as Array:
+					_set_bulb(bulb, false)
 			_knobs.set_instance_transform(i, Transform3D((run.facing as Basis) * Basis(Vector3.BACK, -TAU * 0.8 * float(run.left) / BURNS), (run.timer_at as Vector3) + (run.facing as Basis) * (Vector3(0, 0.01, 0) - Basis(Vector3.BACK, -TAU * 0.8 * float(run.left) / BURNS) * Vector3(0, 0.01, 0))))
-		elif is_lit(i):
-			busy = true
-			run.next = float(run.next) - delta
-			if run.next <= 0.0 and _put_one_out(run, player):
-				run.next = PAUSE + randf() * 1.6
 		if is_lit(i) and (nearest < 0 or _off(run, here) < _off(_runs[nearest], here)):
 			nearest = i
 	if loudest != _ticking:
@@ -196,26 +189,6 @@ func _process(delta: float) -> void:
 
 func _off(run: Dictionary, here: Vector3) -> float:
 	return absf(here.z - (run.at as Vector3).z) * 2.0 + absf(here.x - (run.at as Vector3).x) + absf(here.y)
-
-
-## Puts out the farthest bulb that nobody would see go. False if there is none yet.
-func _put_one_out(run: Dictionary, player: Player) -> bool:
-	var library := Lanthorn.of(self)
-	var found := -1
-	var most := 0.0
-	for i: int in run.bulbs as Array:
-		if _lit[i] < 0.5:
-			continue
-		var at := to_global(_places[i])
-		var away := at.distance_to(player.global_position + Vector3.UP * 1.6)
-		var unseen := library == null or not library.is_watched(at)
-		if (unseen or away > FAR) and away > most:
-			found = i
-			most = away
-	if found < 0:
-		return false
-	_set_bulb(found, false)
-	return true
 
 
 ## One lamp for each half of the aisle, as bright as the bulbs there.

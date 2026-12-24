@@ -18,12 +18,6 @@ func _ready() -> void:
 	var wide := bays * BAY
 	(get_node(^"Books") as GeometryInstance3D).visibility_range_end = wide / 2.0 + HIDES
 	(get_node(^"BooksFar") as GeometryInstance3D).visibility_range_begin = wide / 2.0 + HIDES
-	# The flat picture's cloths as the shader wants them, or it is paler than the books.
-	var cloths: PackedVector3Array = []
-	for cloth: String in CLOTHS:
-		var color := Color(cloth).srgb_to_linear()
-		cloths.append(Vector3(color.r, color.g, color.b))
-	((get_node(^"BooksFar") as MeshInstance3D).mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter(&"cloths", cloths)
 	var hidden := OccluderInstance3D.new()
 	var sheet := QuadOccluder3D.new()
 	sheet.size = Vector2(wide, shelves * STEP + FIRST - 0.1)
@@ -31,7 +25,7 @@ func _ready() -> void:
 	hidden.position.y = sheet.size.y / 2.0 + 0.05
 	add_child(hidden)
 	for side: float in [-1.0, 1.0]:
-		var label := words(told(), 0.062 if says.is_empty() else 0.036, Vector3(side * (wide / 2.0 + 0.012 + 0.038), 1.595, 0), INK, "serif_bold")
+		var label := words(told(), 0.052 if says.is_empty() else 0.036, Vector3(side * (wide / 2.0 + 0.012 + 0.038), 1.595, 0), INK, "serif_bold")
 		label.rotation.y = side * PI / 2.0
 		label.width = 0.25 / label.pixel_size
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -54,5 +48,5 @@ func told() -> String:
 		return says
 	var books := LibBooks.in_case(case_id)
 	if books.is_empty():
-		return "Room for more"
+		return "Empty"
 	return "%s – %s" % [books[0].mark, String(books[-1].mark).get_slice(" ", 1)]

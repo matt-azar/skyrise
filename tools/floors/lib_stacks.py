@@ -158,8 +158,7 @@ ROWS_EAST = [-1.5, -3.22, -4.94, -9.98, -11.7]
 ROWS_HIGH_WEST = [-1.5 - STEP * i for i in range(7)]
 ROWS_HIGH_EAST = [z for i, z in enumerate(ROWS_HIGH_WEST) if i != 4]
 PRESSES_Z = -13.06
-SAYS = ["Annual reports, bound", "Proceedings, 1871–1888", "Duplicates", "Reports of committees", "Sermons, unopened", "Almanacs", "Gifts. Not yet looked at", "Catalogs of other libraries", "Bound newspapers", "Withdrawn. Not forgotten",
-    "City directories", "Folios, laid flat", "Transactions, incomplete", "Transactions, the rest", "Grammars", "Timetables, expired", "Seed catalogs", "Railway surveys", "Tide tables", "Tables of interest", "Telephone books", "Books about books", "Unsigned", "Not lent"]
+SAYS = ["Annual reports", "Proceedings, 1871–1888", "Duplicates", "Committee reports", "Sermons", "Almanacs", "Gifts, uncataloged", "Library catalogs", "Bound newspapers", "Withdrawn books", "City directories", "Folios", "Transactions, 1840–1869", "Transactions, 1870–1902", "Grammars", "Timetables", "Seed catalogs", "Railway surveys", "Tide tables", "Interest tables", "Telephone books", "Bibliographies", "Pamphlets", "Reference copies"]
 REAL_LOW = {("w", 1): 1, ("e", 2): 2}
 REAL_HIGH = {("w", 1): 1, ("e", 2): 2, ("w", 4): 3, ("e", 4): 4}
 
@@ -192,16 +191,14 @@ def place():
         P("stacks_marks", "document", -17.62, .5, 184, y=.779, text="lib_stacks/marks"), P("stacks_corrections", "document", -17.02, .62, 172, y=.778, text="lib_stacks/corrections"),
         P("stacks_sort_note", "document", -11.5, -7.6, 80, y=.781, text="lib_stacks/cart"),
         P("stacks_lift_note", "document", -10.2, 1.185, 180, y=1.5, standing=True, fixed=True, text="lib_stacks/lift"), P("stacks_press_note", "document", -14.87, -10.9, 90, y=1.5, standing=True, fixed=True, text="lib_stacks/presses"),
-        P("stacks_trap_note", "document", -9.08, -1.4, 95, y=.003, text="lib_stacks/trap"),
         P("stacks_timer_note", "document", -15.2, 1.185, 180, y=1.45, standing=True, fixed=True, text="lib_stacks/timers"),
     ]
     high += [
         P("stacks_lights_high", "lib_stacks_lights", 0, 0, ceiling=HIGH_TOP, aisles=[[WEST_HIGH, z + STEP / 2, 2, 1] for z in ROWS_HIGH_WEST[1:]] + [[EAST_HIGH, z + STEP / 2, 2, -1] for z in ROWS_HIGH_EAST[1:]]),
-        P("stacks_long", "lib_stacks_long", -18.93, -1.0), P("stacks_long_note", "document", -17.62, 1.185, 180, y=1.5, standing=True, fixed=True, text="lib_stacks/long"),
+        P("stacks_long", "lib_stacks_long", -18.93, -1.0),
         P("stacks_dust", "lib_stacks_dust", -12.0, -8.4, 0), P("stacks_stool_high", "lib_stacks_stool", -11.0, -7.7), P("stacks_stool_far", "lib_stacks_stool", -13.9, -13.4),
         *[P(f"stacks_carrel_{i + 1}", "lib_stacks_carrel", -16.9 + i * 1.6, -14.54) for i in range(5)], *[P(f"stacks_carrel_chair_{i + 1}", "lib_stacks_chair", -16.9 + i * 1.6 + (.05, -.08, .02, .1, -.04)[i], -13.98, 180 + (6, -9, 3, 24, -4)[i]) for i in range(5)],
         *[P(f"stacks_carrel_lamp_{i + 1}", "lib_stacks_lamp", -16.6 + i * 1.6, -14.6, y=.763, on=i in (1, 3)) for i in range(5)],
-        P("stacks_carrel_note", "document", -12.15, -14.42, 8, y=.766, text="lib_stacks/carrel"),
     ]
     return {"props": on(LOW, *low) + on(HIGH, *high), "lights": on(LOW, glow("stacks_sorting", -11.55, -7.9, 2.2, .8, 4), glow("stacks_pym", -17.0, .4, 1.9, .6, 3.5), glow("stacks_lift_light", -11.6, .1, 3.2, .5, 3.5), glow("stacks_low_main", -14.0, -4.2, 3.3, .35, 4.5, COLD, rep=(1, 2, 1, -4.2)))
         + on(HIGH, glow("stacks_carrels", -15.2, -13.9, 1.9, .4, 3.5, rep=(2, 1, 3.2, 1)), glow("stacks_high_main", -13.85, -4.2, 3.5, .35, 4.5, COLD, rep=(1, 2, 1, -4.2)), glow("stacks_stair", -10.2, -7.2, 3.4, .5, 4))}
