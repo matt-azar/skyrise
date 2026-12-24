@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://devq3gqm6wfox"
-path="res://.godot/imported/normal.jpg-a928e51860abf1cf02016b28d8676c95.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-a928e51860abf1cf02016b28d8676c95.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_flags/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-a928e51860abf1cf02016b28d8676c95.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-a928e51860abf1cf02016b28d8676c95.s3tc.ctex"]
 
 [params]
 

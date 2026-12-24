@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dear8aauw6bai"
-path="res://.godot/imported/ClassicNightstand_01_nor_gl_1k.jpg-77c36383bd26b08b8fd508280344f2bf.ctex"
+path.s3tc="res://.godot/imported/ClassicNightstand_01_nor_gl_1k.jpg-77c36383bd26b08b8fd508280344f2bf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/ClassicNightstand_01/textures/ClassicNightstand_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/ClassicNightstand_01_nor_gl_1k.jpg-77c36383bd26b08b8fd508280344f2bf.ctex"]
+dest_files=["res://.godot/imported/ClassicNightstand_01_nor_gl_1k.jpg-77c36383bd26b08b8fd508280344f2bf.s3tc.ctex"]
 
 [params]
 
