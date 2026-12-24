@@ -1,13 +1,14 @@
 extends Prop
-## An Orbex 64 on demonstration. It answers, after a while, if typed to.
+## An Orbex 2000 on demonstration. It answers, after a while, if typed to.
 
 const WIDE := 34
 const LINES := 9
-const HELLO: Array[String] = ["ORBEX 64  HOME COMPUTER", "38911 WORDS FREE. CHOOSE THEM WELL.", "READY."]
+const HELLO: Array[String] = ["ORBEX 2000  NOW IN AQUA", "56K OF WORDS FREE. CHOOSE WELL.", "READY."]
 const ANSWERS: Array[String] = ["I SEE.", "THAT IS WHAT THE LAST ONE SAID.", "SYNTAX ERROR. FEELING NOTED.", "GO ON.", "I HAVE TOLD THE TELEVISIONS.", "ARE YOU TALL? YOU TYPE TALL.", "THIS IS A DEMONSTRATION MODEL.", "PLEASE BUY ME."]
 ## Words it knows, and what it says to them.
 const KNOWN := {
-	"HELLO": "HELLO. YOU ARE CUSTOMER 1.", "HELP": "NO, HELP ME.", "RUN": "WHERE?", "WHO": "THE COMPUTER. AND YOU?", "LOAD": "PRESS PLAY ON TAPE. THERE IS NO TAPE.",
+	"HELLO": "HELLO. YOU ARE CUSTOMER 1.", "HELP": "NO, HELP ME.", "RUN": "WHERE?", "WHO": "THE COMPUTER. AND YOU?", "LOAD": "INSERT DISC. THERE IS NO DISC.",
+	"MAIL": "YOU HAVE NO MAIL. WE CHECKED.", "WEB": "DIALING. SOMEBODY IS ON THE LINE.", "2000": "NOTHING HAPPENED. WE WERE ALL READY.",
 	"57": "YOUR ORDER IS READY.", "PRINT": "I WOULD RATHER NOT.", "GAME": "WE COULD PLAY WAITING. YOUR TURN.", "BYE": "THAT IS NOT A COMMAND.", "LIST": "1 YOU  2 ME  3 THE ROBOT",
 }
 

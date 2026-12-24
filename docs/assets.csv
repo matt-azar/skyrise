@@ -1489,6 +1489,7 @@ art/textures/mall_west15/*.webp,"Posters, window backdrops and wrapping paper, m
 art/sounds/*mall_w15_*.ogg,Made by tools/audio/mall/west15.py,Made for Skyrise,Skyrise,Own work
 art/materials/mall_west16_checker.tres,Material for the shops on the west side of level 16,Made for Skyrise,Skyrise,Own work
 art/materials/mall_west16_photo_floor.tres,Material for the shops on the west side of level 16,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_pop.ogg,Made by tools/audio/mall/halls.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_mall_beat_1.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_mall_beat_2.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_mall_beat_3.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
