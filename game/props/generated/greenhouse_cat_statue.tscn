@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/concrete_cat_statue/concrete_cat_statue.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/greenhouse/cat_statue.gd" id="ext_2"]
+
+[node name="GreenhouseCatStatue" type="StaticBody3D" unique_id=642772311]
+script = ExtResource("ext_2")
+
+[node name="ConcreteCatStatue0" parent="." unique_id=1982904499 instance=ExtResource("ext_1")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)

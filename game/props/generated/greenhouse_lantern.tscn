@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/greenhouse/lantern.gd" id="ext_1"]
+
+[node name="GreenhouseLantern" type="StaticBody3D" unique_id=42347837]
+script = ExtResource("ext_1")
