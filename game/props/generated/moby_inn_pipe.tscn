@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 710c9811067f8cf079809ebccbf88911 as 923f9eb48081cc925ca1449cd8129b76
+
+[ext_resource type="Script" path="res://game/props/moby/inn_pipe.gd" id="ext_1"]
+
+[node name="MobyInnPipe" type="StaticBody3D" unique_id=1903179614]
+script = ExtResource("ext_1")

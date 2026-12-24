@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4a1f601bd492e2d5445bdc163d13c618 as 4a82ef9f88375c7ecaef4e411d9729fb
+
+[ext_resource type="Script" path="res://game/props/moby/craft_lamps.gd" id="ext_1"]
+
+[node name="MobyCraftLamps" type="StaticBody3D" unique_id=1220879064]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 01f94aabab9cc41306c1859c43b85206 as c42fe25a36909f39259b850b383d2aad
+
+[ext_resource type="Script" path="res://game/props/moby/ship_lamp.gd" id="ext_1"]
+
+[node name="MobyShipLamp" type="StaticBody3D" unique_id=45426441]
+script = ExtResource("ext_1")

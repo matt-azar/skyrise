@@ -1,0 +1,186 @@
+{
+ "$comment": "Quotations from Moby-Dick, chapters 36 and 99, word for word, except the last three lines.",
+ "effects": {},
+ "lines": {
+  "ahab_0": {
+   "voice": "bm_george",
+   "text": "There’s something ever egotistical in mountain-tops and towers, and all other grand and lofty things; look here,—three peaks as proud as Lucifer.",
+   "speed": 0.82
+  },
+  "ahab_1": {
+   "voice": "bm_george",
+   "text": "The firm tower, that is Ahab; the volcano, that is Ahab; the courageous, the undaunted, and victorious fowl, that, too, is Ahab; all are Ahab;",
+   "speed": 0.82
+  },
+  "ahab_2": {
+   "voice": "bm_george",
+   "text": "and this round gold is but the image of the rounder globe, which, like a magician’s glass, to each and every man in turn but mirrors back his own mysterious self.",
+   "speed": 0.82
+  },
+  "ahab_3": {
+   "voice": "bm_george",
+   "text": "Great pains, small gains for those who ask the world to solve them; it cannot solve itself.",
+   "speed": 0.82
+  },
+  "starbuck_0": {
+   "voice": "bm_daniel",
+   "text": "A dark valley between three mighty, heaven-abiding peaks, that almost seem the Trinity, in some faint earthly symbol.",
+   "speed": 0.86
+  },
+  "starbuck_1": {
+   "voice": "bm_daniel",
+   "text": "So in this vale of Death, God girds us round; and over all our gloom, the sun of Righteousness still shines a beacon and a hope.",
+   "speed": 0.86
+  },
+  "starbuck_2": {
+   "voice": "bm_daniel",
+   "text": "Yet, oh, the great sun is no fixture; and if, at midnight, we would fain snatch some sweet solace from him, we gaze for him in vain!",
+   "speed": 0.86
+  },
+  "starbuck_3": {
+   "voice": "bm_daniel",
+   "text": "This coin speaks wisely, mildly, truly, but still sadly to me. I will quit it, lest Truth shake me falsely.",
+   "speed": 0.86
+  },
+  "stubb_0": {
+   "voice": "am_puck",
+   "text": "I have seen doubloons before now in my voyagings; your doubloons of old Spain, your doubloons of Peru, your doubloons of Chili, your doubloons of Bolivia, your doubloons of Popayan;",
+   "speed": 1.0
+  },
+  "stubb_1": {
+   "voice": "am_puck",
+   "text": "Look you, Doubloon, your zodiac here is the life of man in one round chapter; and now I’ll read it off, straight out of the book.",
+   "speed": 1.0
+  },
+  "stubb_2": {
+   "voice": "am_puck",
+   "text": "then, Taurus, or the Bull—he bumps us the first thing; then Gemini, or the Twins—that is, Virtue and Vice; we try to reach Virtue, when lo! comes Cancer the Crab, and drags us back;",
+   "speed": 1.0
+  },
+  "stubb_3": {
+   "voice": "am_puck",
+   "text": "and here, going from Virtue, Leo, a roaring Lion, lies in the path—he gives a few fierce bites and surly dabs with his paw;",
+   "speed": 1.0
+  },
+  "stubb_4": {
+   "voice": "am_puck",
+   "text": "we marry and think to be happy for aye, when pop comes Libra, or the Scales—happiness weighed and found wanting;",
+   "speed": 1.0
+  },
+  "stubb_5": {
+   "voice": "am_puck",
+   "text": "and while we are very sad about that, Lord! how we suddenly jump, as Scorpio, or the Scorpion, stings us in the rear;",
+   "speed": 1.0
+  },
+  "stubb_6": {
+   "voice": "am_puck",
+   "text": "we are curing the wound, when whang come the arrows all round; Sagittarius, or the Archer, is amusing himself.",
+   "speed": 1.0
+  },
+  "stubb_7": {
+   "voice": "am_puck",
+   "text": "There’s a sermon now, writ in high heaven, and the sun goes through it every year, and yet comes out of it all alive and hearty.",
+   "speed": 1.0
+  },
+  "flask_0": {
+   "voice": "am_adam",
+   "text": "I see nothing here, but a round thing made of gold, and whoever raises a certain whale, this round thing belongs to him. So, what’s all this staring been about?",
+   "speed": 1.05
+  },
+  "flask_1": {
+   "voice": "am_adam",
+   "text": "It is worth sixteen dollars, that’s true; and at two cents the cigar, that’s nine hundred and sixty cigars.",
+   "speed": 1.05
+  },
+  "flask_2": {
+   "voice": "am_adam",
+   "text": "I won’t smoke dirty pipes like Stubb, but I like cigars, and here’s nine hundred and sixty of them; so here goes Flask aloft to spy ’em out.",
+   "speed": 1.05
+  },
+  "manxman_0": {
+   "voice": "bm_lewis",
+   "text": "If the White Whale be raised, it must be in a month and a day, when the sun stands in some one of these signs.",
+   "speed": 0.76
+  },
+  "manxman_1": {
+   "voice": "bm_lewis",
+   "text": "I’ve studied signs, and know their marks; they were taught me two score years ago, by the old witch in Copenhagen.",
+   "speed": 0.76
+  },
+  "manxman_2": {
+   "voice": "bm_lewis",
+   "text": "Now, in what sign will the sun then be? The horse-shoe sign; for there it is, right opposite the gold.",
+   "speed": 0.76
+  },
+  "manxman_3": {
+   "voice": "bm_lewis",
+   "text": "And what’s the horse-shoe sign? The lion is the horse-shoe sign—the roaring and devouring lion. Ship, old ship! my old head shakes to think of thee.",
+   "speed": 0.76
+  },
+  "queequeg_0": {
+   "voice": "am_puck",
+   "text": "here comes Queequeg—all tattooing—looks like the signs of the Zodiac himself.",
+   "speed": 1.0
+  },
+  "queequeg_1": {
+   "voice": "am_puck",
+   "text": "As I live he’s comparing notes; looking at his thigh bone; thinks the sun is in the thigh, or in the calf, or in the bowels, I suppose, as the old women talk Surgeon’s Astronomy in the back country.",
+   "speed": 1.0
+  },
+  "queequeg_2": {
+   "voice": "am_puck",
+   "text": "And by Jove, he’s found something there in the vicinity of his thigh—I guess it’s Sagittarius, or the Archer.",
+   "speed": 1.0
+  },
+  "fedallah_0": {
+   "voice": "am_puck",
+   "text": "What does he say, with that look of his? Ah, only makes a sign to the sign and bows himself; there is a sun on the coin",
+   "speed": 1.0
+  },
+  "pip_0": {
+   "voice": "am_echo",
+   "text": "I look, you look, he looks; we look, ye look, they look.",
+   "speed": 0.95
+  },
+  "pip_1": {
+   "voice": "am_echo",
+   "text": "And I, you, and he; and we, ye, and they, are all bats; and I’m a crow, especially when I stand a’top of this pine tree here. Caw! caw! caw! caw! caw! caw! Ain’t I a crow?",
+   "speed": 0.95
+  },
+  "pip_2": {
+   "voice": "am_echo",
+   "text": "Here’s the ship’s navel, this doubloon here, and they are all on fire to unscrew it. But, unscrew your navel, and what’s the consequence?",
+   "speed": 0.95
+  },
+  "pip_3": {
+   "voice": "am_echo",
+   "text": "Then again, if it stays here, that is ugly, too, for when aught’s nailed to the mast it’s a sign that things grow desperate.",
+   "speed": 0.95
+  },
+  "pip_4": {
+   "voice": "am_echo",
+   "text": "Oh, the gold! the precious, precious, gold! the green miser’ll hoard ye soon!",
+   "speed": 0.95
+  },
+  "nail": {
+   "voice": "bm_george",
+   "text": "Whosoever of ye raises me a white-headed whale with a wrinkled brow and a crooked jaw;",
+   "speed": 0.82
+  },
+  "chorus_done": {
+   "voice": "bm_lewis",
+   "text": "Avast heaving! Anchor’s up.",
+   "speed": 0.95
+  },
+  "heave": {
+   "voice": "bm_lewis",
+   "text": "Heave, and she must go!",
+   "speed": 1.0
+  },
+  "slip": {
+   "voice": "bm_lewis",
+   "text": "Together! Heave on the word.",
+   "speed": 1.05
+  }
+ }
+}

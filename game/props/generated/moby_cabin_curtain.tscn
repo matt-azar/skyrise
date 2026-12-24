@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5d8ca7387a62ca14d0aafe63d8450e5f as 090ae2daa2198d1a1553bf2d8e34ab19
+
+[ext_resource type="Script" path="res://game/props/moby/cabin_curtain.gd" id="ext_1"]
+
+[node name="MobyCabinCurtain" type="StaticBody3D" unique_id=94211486]
+script = ExtResource("ext_1")

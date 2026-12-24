@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ed04326bf254278f9ef256b4763375c6 as f98d0a3c94a36fb2c727606d682fc193
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_lean.gd" id="ext_1"]
+
+[node name="MobyMastheadLean" type="StaticBody3D" unique_id=891446066]
+script = ExtResource("ext_1")

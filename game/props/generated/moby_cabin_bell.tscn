@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8b83c6a401450b0232fb494205f09abe as 7e2570f8621888166c42d2a8d5d42b44
+
+[ext_resource type="Script" path="res://game/props/moby/cabin_bell.gd" id="ext_1"]
+
+[node name="MobyCabinBell" type="StaticBody3D" unique_id=1928363911]
+script = ExtResource("ext_1")

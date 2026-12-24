@@ -1,0 +1,21 @@
+[gd_scene format=3]
+; built from 361b557de4b37bada79a3ae16e9655a6 as 16ea287af2e1c119b338bdd04282a054
+
+[ext_resource type="Script" path="res://game/props/moby/bower_easel.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.9, 1.9, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.24, 1.3, 0.24)
+
+[node name="MobyBowerEasel" type="StaticBody3D" unique_id=1657432212]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.2)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.65, 0.25)
+shape = SubResource("box_2")

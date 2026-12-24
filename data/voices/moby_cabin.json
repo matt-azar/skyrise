@@ -1,0 +1,22 @@
+{
+  "lines": {
+    "hail_1": { "voice": "am_onyx", "effect": "speaker", "speed": 0.85, "text": "Ship ahoy!" },
+    "hail_2": { "voice": "am_onyx", "effect": "speaker", "speed": 0.85, "text": "Hast seen the White Whale?" },
+    "hail_3": { "voice": "am_onyx", "effect": "speaker", "speed": 0.85, "text": "What ship is that?" },
+    "answer": { "voice": "bm_lewis", "effect": "far", "speed": 0.8, "text": "Aye, yesterday." },
+    "call_starbuck": { "voice": "am_onyx", "effect": "far", "speed": 0.8, "text": "Dinner, Mr. Starbuck." },
+    "call_stubb": { "voice": "am_michael", "effect": "far", "speed": 0.95, "text": "Dinner, Mr. Stubb." },
+    "call_flask": { "voice": "am_fenrir", "effect": "far", "speed": 1.15, "text": "Dinner, Mr. Flask." },
+    "call_harpooneers": { "voice": "am_puck", "speed": 1.12, "text": "Oh, mercy, that will be them. Gentlemen? It is on the table! I am not in the pantry!" },
+    "seat_ahab": { "voice": "am_puck", "speed": 1.05, "text": "That is the Captain's place. He may sit as long as he likes. He never likes." },
+    "seat_starbuck": { "voice": "am_puck", "speed": 1.05, "text": "Mr. Starbuck, on his right hand. First called and last but one to go. Five and twenty minutes, and he chews without a sound." },
+    "seat_stubb": { "voice": "am_puck", "speed": 1.05, "text": "Mr. Stubb. Twenty minutes, if his appetite is good. If it is small, heaven help Mr. Flask." },
+    "seat_flask": { "voice": "am_puck", "speed": 1.12, "text": "Mr. Flask is last down and first up. Three mouthfuls, on a good day. Begin, sir, begin!" },
+    "seat_tashtego": { "voice": "am_puck", "speed": 1.05, "text": "Mr. Tashtego's, at the second table. When I am slow he throws a fork. He never hits me. He says that is the skill of it." },
+    "seat_queequeg": { "voice": "am_puck", "speed": 1.05, "text": "Mr. Queequeg's, across from Mr. Tashtego. He sharpens his knife and asks after my health. I never know how to take it." },
+    "seat_daggoo": { "voice": "am_puck", "speed": 1.05, "text": "Mr. Daggoo has the floor. The ceiling is too low for him. He eats least of anyone, and has the best manners on the ship." },
+    "dream_1": { "voice": "am_fenrir", "speed": 1.0, "text": "You know the old man’s ivory leg, well I dreamed he kicked me with it; and when I tried to kick back, upon my soul, my little man, I kicked my leg right off!" },
+    "dream_2": { "voice": "am_fenrir", "speed": 1.0, "text": "And then, presto! Ahab seemed a pyramid, and I, like a blazing fool, kept kicking at it." },
+    "dream_3": { "voice": "bm_lewis", "effect": "slow", "speed": 0.95, "text": "Remember what I say; be kicked by him; account his kicks honors; and on no account kick back; for you can’t help yourself, wise Stubb. Don’t you see that pyramid?" }
+  }
+}

@@ -1846,10 +1846,7 @@ art/models/garage_cars/wagon.glb,Made by tools/garage/cars.py,Made for Skyrise,S
 art/textures/freight_lino/,linoleum_brown,https://polyhaven.com/a/linoleum_brown,Rob Tuytel,CC0
 art/textures/freight_planks/,raw_plank_wall,https://polyhaven.com/a/raw_plank_wall,Dimitrios Savva,CC0
 art/textures/freight_canvas/,hessian_230,https://polyhaven.com/a/hessian_230,colormass and Rico Cilliers,CC0
-art/models/hand_truck/,hand_truck,https://polyhaven.com/a/hand_truck,Mutanzom3D,CC0
-art/models/wheelchair_01/,wheelchair_01,https://polyhaven.com/a/wheelchair_01,Garreth Dean,CC0
 art/models/crowbar_01/,crowbar_01,https://polyhaven.com/a/crowbar_01,Alexander Otterbeck,CC0
-art/models/old_tyre/,old_tyre,https://polyhaven.com/a/old_tyre,MP,CC0
 art/models/industrial_storage_cart/,industrial_storage_cart,https://polyhaven.com/a/industrial_storage_cart,Jule Bielitz,CC0
 art/sounds/freight_accordion.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
 art/sounds/freight_alarm.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
@@ -2085,8 +2082,6 @@ art/textures/deep_ashlar/,medieval_blocks_03,https://polyhaven.com/a/medieval_bl
 art/textures/deep_dry/,rustic_stone_wall_02,https://polyhaven.com/a/rustic_stone_wall_02,Amal Kumar,CC0
 art/textures/deep_flags/,monastery_stone_floor,https://polyhaven.com/a/monastery_stone_floor,Amal Kumar,CC0
 art/textures/deep_wood/,weathered_planks,https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
-art/models/barrel_stove/,barrel_stove,https://polyhaven.com/a/barrel_stove,MP,CC0
-art/models/wine_barrel_01/,wine_barrel_01,https://polyhaven.com/a/wine_barrel_01,James Ray Cock,CC0
 art/models/wooden_bookshelf_worn/,wooden_bookshelf_worn,https://polyhaven.com/a/wooden_bookshelf_worn,Ulan Cabanilla,CC0
 art/sounds/deep_splash.ogg,"A splash, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
 art/sounds/deep_wade.ogg,"Wading, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
@@ -2982,6 +2977,416 @@ art/sounds/white_room_suite_cane.ogg,"A cane on the floor, made by tools/audio/w
 art/sounds/white_room_suite_tip.ogg,"A wine glass rocking and rolling, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
 art/textures/white_room_attempts/dust.png,Footprints in dust drawn by tools/white_room/attempts_dust.py,Made for Skyrise,Skyrise,Own work
 art/white_room_behind/*.jpg,"The makers' plans, questions and labels, drawn by tools/assets/white_room_behind.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_deck/,brown_planks_09,https://polyhaven.com/a/brown_planks_09,Rob Tuytel,CC0
+art/textures/moby_timber/,dark_wooden_planks,https://polyhaven.com/a/dark_wooden_planks,Amal Kumar,CC0
+art/textures/moby_board/,weathered_planks,https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
+art/textures/moby_siding/,weathered_plank_siding,https://polyhaven.com/a/weathered_plank_siding,Dimitrios Savva,CC0
+art/textures/moby_white/,white_planks_clean,https://polyhaven.com/a/white_planks_clean,Rob Tuytel,CC0
+art/textures/moby_cobble/,cobblestone_floor_08,https://polyhaven.com/a/cobblestone_floor_08,Rob Tuytel,CC0
+art/textures/moby_snow/,snow_02,https://polyhaven.com/a/snow_02,Rob Tuytel,CC0
+art/textures/moby_plaster/,white_rough_plaster,https://polyhaven.com/a/white_rough_plaster,Rob Tuytel,CC0
+art/textures/moby_sand/,coast_sand_05,https://polyhaven.com/a/coast_sand_05,Rob Tuytel and Dario Barresi,CC0
+art/textures/moby_rock/,seaside_rock,https://polyhaven.com/a/seaside_rock,Dimitrios Savva,CC0
+art/textures/moby_canvas/,rough_linen,https://polyhaven.com/a/rough_linen,colormass and Rico Cilliers,CC0
+art/textures/moby_hold/,"The carved lid of Queequeg's coffin and the lids of the sea chests, and the marks on the casks, drawn by tools/assets/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_drip.ogg,"A slow drip of oil, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_inside.ogg,"Breath and creaking inside a shut coffin, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_pitch.ogg,"Hot pitch poured, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_rub.ogg,"A rag on ivory, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_scratch.ogg,"A needle on ivory, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_hold_timbers.ogg,"A ship's timbers working at a quay, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_bead.ogg,"Bead in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_biscuit.ogg,"Biscuit in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_block.ogg,"Block in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_bung.ogg,"Bung in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_buoy_down.ogg,"Buoy down in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_buoy_up.ogg,"Buoy up in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_canvas.ogg,"Canvas in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_cask_down.ogg,"Cask down in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_cask_full.ogg,"Cask full in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_cask_hollow.ogg,"Cask hollow in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_caulk.ogg,"Caulk in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_chalk.ogg,"Chalk in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_chest_close.ogg,"Chest close in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_chest_open.ogg,"Chest open in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_clink.ogg,"Clink in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_cork.ogg,"Cork in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_curtain.ogg,"Curtain in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_dice_roll.ogg,"Dice roll in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_dice_shake.ogg,"Dice shake in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_ear.ogg,"Ear in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_haul.ogg,"Haul in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_hook.ogg,"Hook in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_ivory.ogg,"A whalebone leg on deck, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_jingle.ogg,"Jingle in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_lid.ogg,"Lid in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_line.ogg,"Line in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_match.ogg,"Match in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_mew.ogg,"A cat, some way off, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_nail.ogg,"Nail in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_paper.ogg,"Paper in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_puff.ogg,"Puff in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_0.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_1.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_2.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_3.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_4.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_5.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_6.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_reed_7.ogg,"A concertina's reed, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_rustle.ogg,"Rustle in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_scrape.ogg,"Scrape in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_slosh.ogg,"Slosh in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_snuff.ogg,"Snuff in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_spanish_ladies.ogg,"Spanish Ladies, a traditional song of the 1790s, on a concertina, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_step.ogg,"A step on the deck overhead, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_strings.ogg,"Strings in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_sway.ogg,"Sway in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_tin.ogg,"Tin in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_tool.ogg,"Tool in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_tooth_set.ogg,"Tooth set in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_hold_wood.ogg,"Wood in the hold, made by tools/audio/moby_hold.py",Made for Skyrise,Skyrise,Own work
+art/models/wooden_barrels_01/,wooden_barrels_01,https://polyhaven.com/a/wooden_barrels_01,James Ray Cock,CC0
+art/models/barrel_03/,barrel_03,https://polyhaven.com/a/barrel_03,Serhii Khromov,CC0
+art/models/jug_01/,jug_01,https://polyhaven.com/a/jug_01,Kuutti Siitonen,CC0
+art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
+data/moby_dick/book.json,"Moby-Dick; or, The Whale, complete, converted by tools/moby/book.py",https://www.gutenberg.org/ebooks/2701,Herman Melville,Public domain (published 1851)
+art/models/moby_chase/,The white whale and what the chase needs: tools/moby/chase_whale.py and chase_models.py,Made for Skyrise,Skyrise,Own work
+art/pictures/moby_masthead/papers.jpg#eight_bells,"Eight Bells, 1887",https://www.artic.edu/artworks/14294,Winslow Homer,CC0
+art/pictures/moby_masthead/papers.jpg#three_master,"Three-Masted Ship Steering to the Right, c. 1467",https://www.artic.edu/artworks/84759,Master W with the Key,CC0
+art/pictures/moby_masthead/papers.jpg#stowing,"Stowing Sail, 1903",https://www.artic.edu/artworks/16831,Winslow Homer,CC0
+art/pictures/moby_masthead/papers.jpg#shipyard,"Shipyard with Two Sailors, n.d.",https://www.artic.edu/artworks/20705,Stefano della Bella,CC0
+art/pictures/moby_masthead/papers.jpg#breeze,"Liber Studiorum:  Ships in a Breeze, 1808",https://clevelandart.org/art/1917.364,"Joseph Mallord William Turner (British, 1775–1851)",CC0
+art/pictures/moby_masthead/,"Flags, spouts, sail plan and flag board made by tools/assets/moby_masthead.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_masthead_*.ogg,"Mastheads and sail loft, made by tools/audio/moby_masthead.py. The shanty is Haul on the Bowline, traditional",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_masthead_*.ogg,"Mastheads and sail loft, made by tools/audio/moby_masthead.py",Made for Skyrise,Skyrise,Own work
+art/voices/moby_masthead/,"Mastheads and sail loft, recorded by tools/audio/voices.py with the Kokoro voice",https://github.com/thewh1teagle/kokoro-onnx,Skyrise,Own work
+art/textures/moby_ship/,"The Pequod's planks, rope, sailcloth and painted sky, by tools/assets/moby_ship.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_ship/,"The Pequod and her whaleboats, by tools/assets/moby_ship_meshes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_chase_gale.ogg,Big seas,Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/loop_moby_chase_line.ogg,A line humming round a post,Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/loop_moby_chase_rush.ogg,Water rushing by,Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/loop_moby_chase_sea.ogg,Open sea along a boat's planks,Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/loop_moby_chase_vortex.ogg,A whirlpool,Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/loop_moby_chase_wind.ogg,Wind,Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_bail.ogg,"Bail, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_bell_far.ogg,"Bell far, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_biscuit.ogg,"Biscuit, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_bite.ogg,"Bite, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_breach_fall.ogg,"Breach fall, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_breach_out.ogg,"Breach out, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_bubble.ogg,"Bubble, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_chalk.ogg,"Chalk, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_clicks.ogg,"Clicks, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_clicks_deep.ogg,"Clicks deep, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_climb.ogg,"Climb, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_clink.ogg,"Clink, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_crab.ogg,"Crab, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_cut.ogg,"Cut, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_dart.ogg,"Dart, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_dip.ogg,"Dip, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_drink.ogg,"Drink, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_falls.ogg,"Falls, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_flag.ogg,"Flag, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_gulls.ogg,"Gulls, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_hawk.ogg,"Hawk, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_heave.ogg,"Heave, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_hiss.ogg,"Hiss, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_line_out.ogg,"Line out, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_paddle.ogg,"Paddle, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_plunge.ogg,"Plunge, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_rumble.ogg,"Rumble, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_rush_down.ogg,"Rush down, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_ship_struck.ogg,"Ship struck, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_slap.ogg,"Slap, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_snap.ogg,"Snap, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_snarl.ogg,"Snarl, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_splash.ogg,"Splash, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_spout.ogg,"Spout, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_stroke.ogg,"Stroke, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_tap.ogg,"Tap, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_thud.ogg,"Thud, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_touch.ogg,"Touch, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_wood_break.ogg,"Wood break, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/sounds/moby_chase_wood_creak.ogg,"Wood creak, for the chase",Made by tools/audio/moby_chase.py,Skyrise,Own work
+art/voices/moby_chase/,"Lines from Moby-Dick, whispered in part by tools/audio/moby_chase_whisper.py",Recorded by tools/audio/voices.py with Kokoro (Apache 2.0),Skyrise,Own work
+art/textures/moby_works_coin/,"The doubloon of chapter 99, drawn by tools/assets/moby_works_coin.py. The zodiac signs are from DejaVu Sans",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_works_boil.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_works_fire.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_works_grind.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_works_stone.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_anchor_down.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_anchor_up.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_answer.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_cask_fill.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_chain.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_clink.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_coin.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_dip.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_door.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_drink.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_drop.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_file.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_hatch.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_heel.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_hen_0.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_hen_1.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_hoops.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_kink.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_ladle.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_lay.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_light.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_lock.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_luff.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_pawl_0.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_pawl_1.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_pawl_2.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_shanty.ogg,"""Sally Brown"", arranged and sung by tools/audio/moby_works.py. The tune is traditional and the words are from Frederick Marryat's Diary in America (1839), both public domain. The singers are Kokoro voices (Apache 2.0)",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_skim.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_slice.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_slip.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_spit.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_stoke.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_swab.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_take.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_tambourine.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_tambourine_shake.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_vice.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_water.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_wedge.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/voices/moby_works/,"Lines from Moby-Dick (public domain), read by Kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_ship_*.ogg,"The Pequod at her wharf, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_ship_*.ogg,"Her timber, water, wind and wake, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_deep_brit.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_deep_day.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_deep_sea.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_deep_whale.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_bell.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_breath.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_chain.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_clicks.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_coins.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_crab.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_draw.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_gas.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_hull.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_let_go.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_lid.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_pens.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_plant.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_rib.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_rope.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_shell.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_squid.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_treadle.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_tug.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_weave.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_wick.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_windlass.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_deep_grain.png,"Clouds, ripples and a net of light, made by tools/moby/deep_models.py",Made for Skyrise,Skyrise,Own work
+game/props/moby/deep_models.glb,"The sea floor and what lies on it, made by tools/moby/deep_models.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/carving.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/carving_normal.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/elements.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/fireboard.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/gale.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/heath.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/oil.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/oil_normal.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/quilt.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/quilt_normal.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/scrimshaw.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/sign.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/soot.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/stream.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/winter.jpg,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_inn_roll.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_inn_wind.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_blaze.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_carve.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_chew.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_coins.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_creak_0.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_creak_1.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_creak_2.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_knot.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_latch.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_log.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_pins_0.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_pins_1.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_pins_2.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_plane.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_plate.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_puff.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_rattle.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_scrape.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_shutter.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_snore.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_splash.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_strike.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_tags.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_tick.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_whale.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_whistle.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_inn_wipe.ogg,Made by tools/audio/moby_inn.py,Made for Skyrise,Skyrise,Own work
+game/props/moby/inn_models.glb,Made by tools/assets/moby_inn_models.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_inn/sand.png,Painted by tools/assets/moby_inn.py,Made for Skyrise,Skyrise,Own work
+art/pictures/moby_chapel/storm.jpg,"Ships in Distress off a Rocky Coast, 1667, with an angel of our own painted in by tools/assets/moby_chapel.py",https://www.nga.gov/artworks/65898-ships-distress-rocky-coast,Ludolf Backhuysen; National Gallery of Art,CC0 (NGA Open Access)
+art/pictures/moby_chapel/*.jpg and *.png,"Marble tablets, wet boot print and something white, drawn by tools/assets/moby_chapel.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_chapel/,"Pulpit, hanging model ship, coat, hat, overshoes and mitten, shaped by tools/assets/moby_chapel_models.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*moby_chapel_*.ogg,"Chapel sounds, reeds and wind made by tools/audio/moby_chapel.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_chapel_windham.ogg,"The tune Windham, 1785, set and played by tools/audio/moby_chapel.py",Made for Skyrise,Daniel Read (tune); Skyrise,Public domain tune; own work
+art/sounds/moby_chapel_hundredth.ogg,"The tune Old Hundredth, 1551, set and played by tools/audio/moby_chapel.py",Made for Skyrise,Loys Bourgeois (tune); Skyrise,Public domain tune; own work
+art/voices/moby_chapel/,"Father Mapple's sermon from chapter 9, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+data/documents/moby_chapel.json,"The Book of Jonah, King James Version, in the pulpit's Bible; the other papers are our own",https://www.gutenberg.org/ebooks/8032,King James Version,Public domain
+art/sounds/loop_moby_town_boil.ogg,"Pots boiling, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_fire.ogg,"A fire, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_globe.ogg,"A globe spinning, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_jolly.ogg,"A tavern behind a door, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_organ.ogg,"The College Hornpipe (traditional) on a barrel organ, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_ratchet.ogg,"A crane's ratchet, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_scratch.ogg,"A quill writing, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_water.ogg,"A pump running, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_town_wheel.ogg,"A barrow wheel, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_beads.ogg,"Bone beads, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_board.ogg,"A snowball on a board, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_bowl.ogg,"Bowls clinking, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_chalk.ogg,"Chalk on a tarred board, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_chop.ogg,"A knife on a board, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_coins.ogg,"Eleven dollars, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_flourish.ogg,"A signature, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_heave.ogg,"A barrow being shouldered, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_hiss.ogg,"Steam, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_ice_knock.ogg,"Knuckles on thick ice, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_iron.ogg,"A harpoon in a rack, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_knock.ogg,"A knock at a door, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_ladle.ogg,"Chowder ladled into a bowl, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_letter.ogg,"A letter going into a bag, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_nib.ogg,"A nib on paper, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_nut.ogg,"A chestnut cracking, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_pack.ogg,"Snow being packed, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_paper.ogg,"A paper twist, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_pestle.ogg,"Ship biscuit being pounded, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_plunge.ogg,"Something large going into the water, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_pot.ogg,"A snowball on an iron pot, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_pump.ogg,"A pump handle, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_rattle.ogg,"A lantern rattling, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_rub.ogg,"Hands being rubbed, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_safe_open.ogg,"A safe opening, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_safe_shut.ogg,"A safe closing, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_screw.ogg,"A letter press, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_shake.ogg,"A pepper pot, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_sign_0.ogg,"A sign creaking, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_sign_1.ogg,"A sign creaking slowly, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_sip.ogg,"A sip, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_snap.ogg,"An icicle breaking, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_splat.ogg,"A snowball bursting, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_spoon.ogg,"A spoonful of chowder, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_stir.ogg,"A ladle stirring, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_throw.ogg,"A throw, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_thump.ogg,"A heavy thump on wood, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_town_tip.ogg,"Things tipped into a crock, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_town/,"Signs, charts and pictures of the Moby Dick floor's wharf, painted by tools/assets/moby_town.py",Made for Skyrise,Skyrise,Own work
+art/voices/moby_town/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/moby_cabin/chart.jpg,"A world chart of currents and whale grounds, drawn by tools/assets/moby_cabin_chart.py from Natural Earth's coasts",Made for Skyrise from https://www.naturalearthdata.com/ (public domain),Skyrise,Own work
+art/textures/moby_cabin/chart_wrinkles.png,"The chart's folds, made by tools/assets/moby_cabin_chart.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_cabin/,"Whale stamps, tooled leather and floorcloth, drawn by tools/assets/moby_cabin.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_cabin_*.ogg,"The cabin's, mess's and mates' rooms' sounds, made by tools/audio/moby_cabin.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_cabin_window.ogg,"Wind at an open stern window, made by tools/audio/moby_cabin.py",Made for Skyrise,Skyrise,Own work
+art/voices/moby_cabin/,Synthetic speech by tools/audio/voices.py,Made for Skyrise with Kokoro-82M (Apache 2.0),Skyrise,Own work
+art/sounds/*moby_craft_*.ogg,Made by tools/audio/moby_craft.py,Made for Skyrise,Skyrise,Own work
+art/voices/moby_craft/,"The cook's sermon, retold in standard English, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/fonts/serif_italic.ttf,Old Standard TT Italic,https://fonts.google.com/specimen/Old+Standard+TT,Alexey Kryukov,SIL OFL 1.1
+art/fonts/serif_greek.ttf,"Six Greek letters from GFS Didot, renamed",https://fonts.google.com/specimen/GFS+Didot,Greek Font Society,SIL OFL 1.1
+art/fonts/serif_hebrew.ttf,Two Hebrew letters from Frank Ruhl Libre,https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
+data/moby_dick/hyphens.json,"Where the novel's words may be parted, by the TeX patterns for American English (tools/moby/book.py)",https://github.com/hyphenation/tex-hyphen,Gerard D.C. Kuiken,"Copying permitted with this notice: Copyright (C) 1990, 2004, 2005 Gerard D.C. Kuiken"
+art/textures/moby_library/paper.jpg,Old paper (tools/assets/moby_library_paper.py),Made for Skyrise,Skyrise,Own work
+art/pictures/moby_library/angel.jpg,"""Jonah and the Whale"", Folio Probably from a Jami al-Tavarikh (Compendium of Chronicles)",https://www.metmuseum.org/art/collection/search/453683,Unknown,CC0
+art/pictures/moby_library/initial.jpg,Single Leaf from a Bible: Initial E[t factum est] with Jonah Swallowed by the Whale,https://clevelandart.org/art/1959.271,Unknown,CC0
+art/pictures/moby_library/storm.jpg,Landscape with a Ship and Jonah and the Whale,https://www.metmuseum.org/art/collection/search/349348,Lucas Gassel,CC0
+art/pictures/moby_library/zandvoort.jpg,"A beached pilot whale near Zandvoort on 21 November, 1594",https://www.metmuseum.org/art/collection/search/343569,Hendrick Goltzius,CC0
+art/pictures/moby_library/wijk.jpg,Beached Whale at Wijk aan Zee,https://www.metmuseum.org/art/collection/search/857626,Jan (Pietersz.) Saenredam,CC0
+art/pictures/moby_library/berkhey.jpg,"Sperm whale beached near Berkhey on 3 February, 1598",https://www.metmuseum.org/art/collection/search/349137,Jacob Matham,CC0
+art/pictures/moby_library/leviathan.jpg,"Behemoth and Leviathan, from Illustrations of the Book of Job",https://www.metmuseum.org/art/collection/search/383509,William Blake,CC0
+art/pictures/moby_library/greenland.jpg,"Greenland: above, indigenous fish including seals; centre, three different whales; below, whale fisher in their attire. Coloured engraving.",https://wellcomecollection.org/works/qxrs79nu,Unknown,Public domain
+art/pictures/moby_library/common.jpg,"A common whale, a dolphin and a porpoise. Coloured engraving by P Dixon, ca 1824.",https://wellcomecollection.org/works/adg22vre,"Dixon, P., active 1824.",Public domain
+art/pictures/moby_library/large.jpg,A narwhal and large sperm whale. Engraving.,https://wellcomecollection.org/works/butfpab8,Unknown,Public domain
+art/pictures/moby_library/flat.jpg,"The top side of a large, flat whale coloured black with a white snout. Coloured engraving.",https://wellcomecollection.org/works/gvcfjbup,Unknown,Public domain
+art/pictures/moby_library/fountain.jpg,"A beaked whale blowing a fountain of water through its snout. Coloured engraving, ca 1815.",https://wellcomecollection.org/works/j5qjyv3x,Unknown,Public domain
+art/pictures/moby_library/blunt.jpg,A blunt headed cachalot. Coloured engraving.,https://wellcomecollection.org/works/zdn33wgy,Unknown,Public domain
+art/pictures/moby_library/huggins.jpg,Fishermen in boats have been attacking a whale but one boat is upset and a man is falling out. Coloured aquatint by E. Duncan after W.J. Huggins.,https://wellcomecollection.org/works/pg2sz6w9,"William John Huggins, Edward Duncan",Public domain
+art/pictures/moby_library/turner.jpg,Whalers,https://www.metmuseum.org/art/collection/search/437854,Joseph Mallord William Turner,CC0
+art/pictures/moby_library/attack.jpg,"The Whale Fishery: Attacking a ""Right Whale"" --and ""Cutting In""",https://www.metmuseum.org/art/collection/search/769243,Currier & Ives,CC0
+art/pictures/moby_library/greenlanders.jpg,"Whaling: sailors arriving at Greenland to kill whales, their ships being out at sea. Aquatint by R. Dodd, 1789.",https://wellcomecollection.org/works/ft3y9ujt,Robert Dodd,Public domain
+art/pictures/moby_library/ice.jpg,An Incident of Whaling,https://www.metmuseum.org/art/collection/search/13452,William Bradford,CC0
+art/pictures/moby_library/nets.jpg,Whale Fishing,https://www.metmuseum.org/art/collection/search/56412,Unidentified artist,CC0
+art/pictures/moby_library/rorqual.jpg,A stranded whale is examined by two fishermen. Engraving by A. M. Fournier after E. Traviès.,https://wellcomecollection.org/works/xaf5ke9n,"Édouard Traviès, Fournier, Amable-Nicolas, 1789-1854.",Public domain
+art/textures/moby_library/plates.jpg,"The fourteen whales of chapter 32, engraved (tools/assets/moby_library.py)",Made for Skyrise,Skyrise,Own work
+art/textures/moby_library/globe.jpg,A globe of whale roads. Land from Natural Earth (tools/assets/moby_library.py),Made for Skyrise,Skyrise,Own work
+art/textures/moby_library/chart.jpg,A whale chart in districts of five degrees. Land from Natural Earth (tools/assets/moby_library.py),Made for Skyrise,Skyrise,Own work
+art/textures/moby_library/spines.png,The backs of thirty-two books (tools/assets/moby_library.py),Made for Skyrise,Skyrise,Own work
+art/textures/moby_library/flags.jpg,A handkerchief of flags (tools/assets/moby_library.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_library_*.ogg,"Whales and the hull, heard through a horn (tools/audio/moby_library.py)",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_library_*.ogg,Sounds of the ship's library (tools/audio/moby_library.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_bower_armada.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_bower_hum.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_bower_lap.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_bower_scratch.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_bower_white.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_answer.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_blow.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_brush.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_click.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_cut.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_dip.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_globe.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_halyard.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_hooves.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_hum.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_jaw.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_knock.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_ladder.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_lamp.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_leaves.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_marble.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_milk.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_music_1.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_music_2.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_pat.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_pebble.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_rattle.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_rise.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_robe.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_rod.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_salt.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_scrape.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_shuttle.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_snort.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_spout.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_sword.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_tap.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_veil.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_voices.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_whisper.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_wind.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_wing.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_yardsticks.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_yarn.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/annals.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/armada.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/band.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/carpet.jpg,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/dapple.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/roof.jpg,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/shadows.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/thicket.jpg,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/materials/moby_bower_carpet.tres,Material,Made for Skyrise,Skyrise,Own work
+art/materials/moby_bower_shore.tres,Material,Made for Skyrise,Skyrise,Own work
+game/props/moby/bower_skeleton.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
+game/props/moby/bower_green.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
+game/props/moby/bower_whales.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
+game/props/moby/bower_white.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
+art/voices/moby_bower/,"Priests and the voice in the spine, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
 art/textures/rome_paving/,cobblestone_floor_08,https://polyhaven.com/a/cobblestone_floor_08,Rob Tuytel,CC0
 art/textures/rome_plaster/,red_plaster_weathered,https://polyhaven.com/a/red_plaster_weathered,Amal Kumar,CC0
 art/textures/rome_mosaic/,marble_mosaic_tiles,https://polyhaven.com/a/marble_mosaic_tiles,Amal Kumar,CC0

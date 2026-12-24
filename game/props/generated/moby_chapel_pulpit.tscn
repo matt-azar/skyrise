@@ -1,0 +1,62 @@
+[gd_scene format=3]
+; built from 5d9ee2d704186de6fefbd4f8ae69cd7e as 2e7705fad7ac2f8ecfca9aeb0d74ee4d
+
+[ext_resource type="PackedScene" path="res://art/models/moby_chapel/pulpit.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moby/chapel_pulpit.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.9, 2.3, 1.5)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.5, 2.3, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(2.1, 0.2, 2.3)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.1, 1.1, 1.75)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(0.1, 1.1, 0.95)
+
+[sub_resource type="BoxShape3D" id="box_6"]
+size = Vector3(1.1, 1.1, 0.12)
+
+[node name="MobyChapelPulpit" type="StaticBody3D" unique_id=103386710]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.75)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 1.75)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1999998, 1.15)
+shape = SubResource("box_3")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 2.85, 0.87)
+shape = SubResource("box_4")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 2.85, 0.87)
+shape = SubResource("box_4")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(0.6156615, 0, 0.7880107, 0, 1, 0, -0.7880107, 0, 0.6156615, -0.8, 2.85, 1.98)
+shape = SubResource("box_5")
+
+[node name="Box7Shape" type="CollisionShape3D" parent="." unique_id=877938739]
+transform = Transform3D(0.6156615, 0, -0.7880107, 0, 1, 0, 0.7880107, 0, 0.6156615, 0.8, 2.85, 1.98)
+shape = SubResource("box_5")
+
+[node name="Box8Shape" type="CollisionShape3D" parent="." unique_id=917074132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 2.32)
+shape = SubResource("box_6")
+
+[node name="Pulpit8" parent="." unique_id=1737427640 instance=ExtResource("ext_1")]
+
+[editable path="Pulpit8"]

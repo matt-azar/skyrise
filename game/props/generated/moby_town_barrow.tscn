@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8a432d717ade95079c492e65bf370dcd as ab217ff4d6feb12e525f5605e27bee52
+
+[ext_resource type="Script" path="res://game/props/moby/town_barrow.gd" id="ext_1"]
+
+[node name="MobyTownBarrow" type="StaticBody3D" unique_id=1918967584]
+script = ExtResource("ext_1")

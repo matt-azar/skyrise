@@ -1,0 +1,70 @@
+{
+  "chart": {
+    "name": "chart",
+    "style": "letter",
+    "paper": "c9bd98",
+    "size": [0.42, 0.3],
+    "glow": 0.3,
+    "pages": [
+      [
+        { "title": "A CHART OF THE BOTTOM", "center": true, "points": 40 },
+        { "small": "Soundings by lead and line. Depths in fathoms, where there were any.", "center": true },
+        { "line": true },
+        { "text": "Two paces off the stairs: no bottom.\nUnder the bell: no bottom.\nHere: sand.", "points": 26 },
+        { "hand": "He was here.", "points": 38 },
+        { "hand": "And here.", "points": 38 },
+        { "hand": "I turned to dip the pen.  And here.", "points": 38 }
+      ]
+    ]
+  },
+  "bottle_albatross": {
+    "name": "letter",
+    "style": "letter",
+    "size": [0.15, 0.19],
+    "glow": 0.3,
+    "pages": [
+      [
+        { "small": "Aboard the Albatross, lat. unknown" },
+        { "gap": 8 },
+        { "hand": "To the finder,", "points": 44 },
+        { "hand": "All well here. The captain is well, or says so.", "points": 44 },
+        { "hand": "Kindly tell my sister the key is under the third flowerpot, and that she was right about the flowerpots.", "points": 44 },
+        { "hand": "We are four years out. It may be the second pot by now.", "points": 44 }
+      ]
+    ]
+  },
+  "bottle_round": {
+    "name": "letter",
+    "style": "letter",
+    "size": [0.15, 0.19],
+    "glow": 0.3,
+    "pages": [
+      [
+        { "text": "Whoever finds this bottle, please read the letter, sign it, and put it back in the sea.", "points": 32 },
+        { "line": true },
+        { "hand": "Read. Off Java.", "points": 42 },
+        { "hand": "Read. The Azores. Very good.", "points": 42, "color": "3a3a2a" },
+        { "hand": "Read. Off Java again.", "points": 42 },
+        { "hand": "Read, by a Nantucketer, who thought it would be longer.", "points": 42, "color": "4a2a22" },
+        { "hand": "Read. Level 53.  Ivy", "points": 42, "color": "2a4a3a" }
+      ]
+    ]
+  },
+  "bottle_sir": {
+    "name": "letter",
+    "style": "letter",
+    "size": [0.15, 0.19],
+    "glow": 0.3,
+    "pages": [
+      [
+        { "small": "To be left where he will see it" },
+        { "gap": 8 },
+        { "hand": "Sir,", "points": 46 },
+        { "hand": "I have nothing against you. I was only rowing.", "points": 46 },
+        { "hand": "We sit with our backs to it, you know. I never saw a thing till you were past.", "points": 46 },
+        { "gap": 8 },
+        { "hand": "After-oarsman, second boat", "points": 40 }
+      ]
+    ]
+  }
+}

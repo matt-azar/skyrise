@@ -1,0 +1,27 @@
+[gd_scene format=3]
+; built from 8682479f92f33266cf0f255e96a6f61a as 31be4bf94a553b20957c7b0f15ff6ebd
+
+[ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/moby_board.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(14, 44)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(1, 1.42, 0.049999997)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(14, 18)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1, 0.12, 0.089999996)
+
+[node name="MobyInnFascia" type="StaticBody3D" unique_id=1987630871]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.19, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("box_2")

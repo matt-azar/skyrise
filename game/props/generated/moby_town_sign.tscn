@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 119c5c976218a70f4a155aad0a46385a as 8d169f6c0816d5c28a4fbf4d208c6f42
+
+[ext_resource type="Script" path="res://game/props/moby/town_sign.gd" id="ext_1"]
+
+[node name="MobyTownSign" type="StaticBody3D" unique_id=710321380]
+script = ExtResource("ext_1")

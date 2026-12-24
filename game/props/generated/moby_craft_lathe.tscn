@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 53aa9cdf461c33484ef2a23c34b605ee as 73163f20739279425ee3077ed3087255
+
+[ext_resource type="Script" path="res://game/props/moby/craft_lathe.gd" id="ext_1"]
+
+[node name="MobyCraftLathe" type="StaticBody3D" unique_id=1220886409]
+script = ExtResource("ext_1")

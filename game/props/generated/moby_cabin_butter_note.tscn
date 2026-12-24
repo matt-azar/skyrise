@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from 9f117f6a8d9a2a2afae91ba7223c2e70 as 62fff13ee5ce2650be35768de248395e
+
+[ext_resource type="Script" path="res://game/props/moby/cabin_look.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_ffdcc92b0a"]
+resource_name = "#d8caa6 r0.9"
+albedo_color = Color(0.84705883, 0.7921569, 0.6509804, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 8)
+material = SubResource("paint_ffdcc92b0a")
+add_uv2 = true
+size = Vector3(0.099999994, 0.07, 0.0019999999)
+
+[node name="MobyCabinButterNote" type="StaticBody3D" unique_id=679871476]
+script = ExtResource("ext_1")
+lines = PackedStringArray()
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.035, 0.325)
+mesh = SubResource("box_1")

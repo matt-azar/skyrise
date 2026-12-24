@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 79749cd8d23d8df47dd532600999a3d4 as 8d4c51fba8af4a3e73f678ed2e23e116
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_stove.gd" id="ext_1"]
+
+[node name="MobyMastheadStove" type="StaticBody3D" unique_id=1509288867]
+script = ExtResource("ext_1")

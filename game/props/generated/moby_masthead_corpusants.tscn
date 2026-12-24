@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c7076509121ada229a5c1d5a92d4c34a as 4bc0fa491abdd34f7396eb74e3e38c4f
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_corpusants.gd" id="ext_1"]
+
+[node name="MobyMastheadCorpusants" type="StaticBody3D" unique_id=555029668]
+script = ExtResource("ext_1")

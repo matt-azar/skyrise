@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 135a36903927eaa3bfaadd9fb7ec7388 as adb1134a597bf27eaf91f950132ff03c
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_locker.gd" id="ext_1"]
+
+[node name="MobyMastheadLocker" type="StaticBody3D" unique_id=134088242]
+script = ExtResource("ext_1")

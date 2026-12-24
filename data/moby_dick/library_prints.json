@@ -1,0 +1,122 @@
+{
+ "angel": {
+  "shape": 1.4651,
+  "title": "Jonah and the Whale",
+  "by": "Painted about 1400",
+  "caption": "Scales, gills and a worried look. An angel has brought Jonah something to wear."
+ },
+ "initial": {
+  "shape": 1.7097,
+  "title": "Jonah in a Bible",
+  "by": "Paris, about 1290",
+  "caption": "The letter E. He is halfway out, and still has the whale on like a blanket."
+ },
+ "storm": {
+  "shape": 1.3375,
+  "title": "A Ship, with Jonah and the Whale",
+  "by": "Lucas Gassel, about 1565",
+  "caption": "Look below the ship. The painter was fonder of ships."
+ },
+ "zandvoort": {
+  "shape": 1.3543,
+  "title": "A Pilot Whale at Zandvoort",
+  "by": "Hendrick Goltzius, 1594",
+  "caption": "It has a flipper where one expects an ear, and he has drawn it as one would an ear."
+ },
+ "wijk": {
+  "shape": 1.4552,
+  "title": "Beached Whale at Wijk aan Zee",
+  "by": "Jan Saenredam, 1602",
+  "caption": "Everybody came. Hardly anybody is looking."
+ },
+ "berkhey": {
+  "shape": 1.3782,
+  "title": "A Sperm Whale near Berkhey",
+  "by": "Jacob Matham, 1598",
+  "caption": "Nearly right, lying down. No whale ever chose to be drawn lying down."
+ },
+ "leviathan": {
+  "shape": 0.7453,
+  "title": "Behemoth and Leviathan",
+  "by": "William Blake, 1826",
+  "caption": "Leviathan is the lower one. Blake never saw him. Neither did Job."
+ },
+ "greenland": {
+  "shape": 1.1637,
+  "title": "Three Whales of Greenland",
+  "by": "London, 1705",
+  "caption": "The tails stand upright. “The prodigious blunder,” says the fifty-fifth chapter. A whale’s lies flat."
+ },
+ "common": {
+  "shape": 1.4905,
+  "title": "The Common Whale",
+  "by": "P. Dixon, about 1824",
+  "caption": "Two spouts, and out for a walk."
+ },
+ "large": {
+  "shape": 1.651,
+  "title": "Large Spermaceti Whale",
+  "by": "Engraver unknown",
+  "caption": "The teeth are right. The rest is an opinion."
+ },
+ "flat": {
+  "shape": 1.8534,
+  "title": "A Whale from Above",
+  "by": "Engraver unknown",
+  "caption": "Drawn from a skin, perhaps, or from under a heavy book."
+ },
+ "fountain": {
+  "shape": 1.6998,
+  "title": "A Beaked Whale",
+  "by": "London, 1815",
+  "caption": "The fountain cost extra."
+ },
+ "blunt": {
+  "shape": 1.886,
+  "title": "A Blunt-Headed Cachalot",
+  "by": "Engraver unknown",
+  "caption": "“About as correct as a drawing of a wrecked ship, with broken back.”"
+ },
+ "huggins": {
+  "shape": 1.4626,
+  "title": "South Sea Whale Fishery",
+  "by": "E. Duncan after W. J. Huggins, 1834",
+  "caption": "“Huggins’s is far better than theirs.” Here is why. He had been to sea."
+ },
+ "turner": {
+  "shape": 1.3354,
+  "title": "Whalers",
+  "by": "J. M. W. Turner, about 1845",
+  "caption": "You can’t make out the whale. That is what it is like."
+ },
+ "attack": {
+  "shape": 1.3716,
+  "title": "Attacking a Right Whale",
+  "by": "Currier & Ives, about 1860",
+  "caption": "“His jets are erect, full, and black like soot.” So is the ship’s chimney."
+ },
+ "greenlanders": {
+  "shape": 1.7339,
+  "title": "The Greenland Whale Fishery",
+  "by": "Robert Dodd, 1789",
+  "caption": "No whale in it. Weeks could go by like that."
+ },
+ "ice": {
+  "shape": 1.6165,
+  "title": "An Incident of Whaling",
+  "by": "William Bradford, 1880s",
+  "caption": "He went north with a camera to get the ice right."
+ },
+ "nets": {
+  "shape": 1.5035,
+  "title": "Whale Fishing",
+  "by": "Japan, 1800s",
+  "caption": "Many boats and one net. The sea is most of the picture, which is correct."
+ },
+ "rorqual": {
+  "shape": 1.7091,
+  "title": "A Fin Whale Ashore",
+  "by": "A. M. Fournier after E. Traviès",
+  "caption": "Long, plain and dignified. Two men are looking, as men should."
+ }
+}

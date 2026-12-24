@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cf2de8f5dfe5e04c9193277f24f8d101 as 2dd93a5af6b35bc4d5bd2a4a859dc5e6
+
+[ext_resource type="Script" path="res://game/props/moby/craft_stove.gd" id="ext_1"]
+
+[node name="MobyCraftStove" type="StaticBody3D" unique_id=1229865676]
+script = ExtResource("ext_1")

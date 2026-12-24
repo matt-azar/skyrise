@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0f7f76e06312e19be0f7a48da904b034 as 4e725329f884b18cae9540d957b665af
+
+[ext_resource type="Script" path="res://game/props/moby/works_tambourine.gd" id="ext_1"]
+
+[node name="MobyWorksTambourine" type="StaticBody3D" unique_id=25323159]
+script = ExtResource("ext_1")

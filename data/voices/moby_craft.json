@@ -1,0 +1,44 @@
+{
+ "lines": {
+  "sermon_1": {
+   "voice": "am_onyx",
+   "speed": 0.82,
+   "text": "Fellow creatures. I have been sent to say you must stop that noise. Fill yourselves right up to the hatches, if you like. But stop smacking your lips."
+  },
+  "sermon_2": {
+   "voice": "am_onyx",
+   "speed": 0.82,
+   "text": "Now, you are sharks, and by nature you are very greedy. I don't blame you so much for that. That is nature, and it can't be helped."
+  },
+  "sermon_3": {
+   "voice": "am_onyx",
+   "speed": 0.82,
+   "text": "But to govern that nature, that is the point. You are sharks, certainly. But govern the shark in you, why, then you are an angel. For an angel is nothing more than a shark well governed."
+  },
+  "sermon_4": {
+   "voice": "am_onyx",
+   "speed": 0.82,
+   "text": "So try, just once, to be civil. Don't tear the supper out of your neighbor's mouth. One shark has as good a right to that whale as another. And none of you has any right to it. That whale belongs to someone else."
+  },
+  "sermon_5": {
+   "voice": "am_onyx",
+   "speed": 0.82,
+   "text": "I know some of you have very big mouths. But a big mouth is not to swallow with. It is to bite off a share for the small fry, who can't get into the crowd to help themselves."
+  },
+  "sermon_6": {
+   "voice": "am_onyx",
+   "speed": 0.82,
+   "text": "No use going on. They don't hear one word. They won't hear till their bellies are full, and their bellies are bottomless."
+  },
+  "sermon_7": {
+   "voice": "am_onyx",
+   "speed": 0.82,
+   "text": "And when they do get them full, they sink down in the sea, and go fast to sleep on the coral, and can't hear anything at all. No more, forever and ever."
+  },
+  "angel": {
+   "voice": "am_onyx",
+   "speed": 0.82,
+   "text": "When this old man dies, he won't go anywhere himself. Some blessed angel will come and fetch him. Up there."
+  }
+ }
+}
