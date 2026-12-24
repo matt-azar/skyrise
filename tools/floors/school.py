@@ -476,7 +476,7 @@ for storey, grids, sun in (
 lights.append(Lt("stair_sun", -6.3, -3.4, 3.7, (0.3, 0.3), 1.1, 6.5, SUN, panel=False))
 lights += on(1, Lt("stair_top", -6.3, 0.2, 3.5, (1.2, 0.3), 0.8, 6.0, TUBE))
 
-props.append({"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-19.3, 4.3, 0], [6.7, -14.3, 0], [19.2, 14.2, 0], [-8.4, 0.9, 1], [-19.3, -14.3, 1]]}})
+props.append({"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-19.3, 2.9, 0], [6.7, -14.3, 0], [19.2, 14.2, 0], [-8.4, 0.9, 1], [-19.3, -14.3, 1]]}})
 wfloor("school", 3.5, rooms, walls, props, lights, "#2b2f2c r0.6",
        wells=[well("stairwell", [-9, -4.6, -3.6, 0.6], 0, 1, CREAM)],
        stairs=[stairs("stairs_lower", -7.62, 0.6, 0, 2.5, 2.0, 3.2, "#7c857e r0.42", rail=OAK), stairs("stairs_upper", -4.98, -2.6, 180, 2.5, 2.0, 3.2, "#7c857e r0.42", y=2.0, rail=OAK)],

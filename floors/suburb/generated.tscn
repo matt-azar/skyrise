@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 3c4a057e8c61d194260053d2a48e8011 as f46755995c7f308d32e9295977c8ea2b
+; built from b96cc53337ea89a09e9a203edc7e49d2 as 8b8b24c4387119ecbdb2142211b8eaa5
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -8216,7 +8216,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 13.67)
 lines = [["SKY 1 OF 9", 0.22, -15.5, 1.7, 0.004, "#1d1d1f"], ["SKY 5 OF 9", 0.22, 2.2, 1.7, 0.004, "#1d1d1f"], ["SKY 9 OF 9", 0.22, 15.6, 1.7, 0.004, "#1d1d1f"], ["EVENING SIDE", 0.14, -10.5, 1.8, 0.004, "#1d1d1f"], ["THIS WAY UP", 0.14, 10.6, 1.8, 0.004, "#1d1d1f"], ["DO NOT KNOCK", 0.09, 4.4, 1.35, 0.004, "#1d1d1f"]]
 
 [node name="LiminalBalloon" parent="Props" unique_id=570815797 instance=ExtResource("ext_26")]
-spots = [[4.9, -2.0, 0.0], [-14.4, 6.2, 0.0], [6.2, 2.1, 0.0], [12.2, 12.6, 1.0], [10.0, 14.3, 1.0]]
+spots = [[4.9, -2.0, 0.0], [-11.6, 4.1, 0.0], [6.2, 2.1, 0.0], [12.2, 12.6, 1.0], [10.0, 14.3, 1.0]]
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

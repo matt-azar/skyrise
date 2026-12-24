@@ -15,6 +15,7 @@ func test_liminal_balloon_has_places(part: String) -> void:
 	check(balloon.place >= 0, "the balloon is nowhere")
 	for i: int in balloon.spots.size():
 		check(balloon.rest(i) != Vector3.INF, "no room for the balloon at %s" % [balloon.spots[i]])
+		check(_in_the_way(balloon, balloon.rest(i)).is_empty(), "at %s the balloon hides %s" % [balloon.spots[i], _in_the_way(balloon, balloon.rest(i))])
 
 
 func test_liminal_balloon_comes_along() -> void:
@@ -36,6 +37,21 @@ func test_liminal_balloon_comes_along() -> void:
 	var from := (loose[0] as Node3D).global_position.y
 	await physics_frames(120)
 	check((loose[0] as Node3D).global_position.y > from + 0.1, "the balloon does not rise")
+
+
+## What can be used where the balloon and its string would hang.
+func _in_the_way(balloon: LiminalBalloon, at: Vector3) -> String:
+	var query := PhysicsShapeQueryParameters3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(0.35, LiminalBalloon.TETHER + LiminalBalloon.SKIN, 0.35)
+	query.shape = shape
+	query.transform.origin = at + Vector3.UP * (LiminalBalloon.SKIN - LiminalBalloon.TETHER) / 2.0
+	query.collision_mask = Interactable.LAYER
+	query.collide_with_areas = true
+	for hit: Dictionary in balloon.get_world_3d().direct_space_state.intersect_shape(query):
+		if not balloon.is_ancestor_of(hit.collider as Node):
+			return String((hit.collider as Node).get_path())
+	return ""
 
 
 func _arrive(id: String, fresh := true) -> LiminalBalloon:

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from daaedaab5831bfdab8417dadf8b08346 as fb8523c266602a5dcddf8e217c2e3ee5
+; built from 1d6dbb7b462f72aaa9d82468835d83dd as 2f3f83c4fa74d34562055736568989ce
 
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_2"]
@@ -4299,7 +4299,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, 7.5, 7.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, 7.5, 11.8)
 
 [node name="LiminalBalloon" parent="Props" unique_id=570815797 instance=ExtResource("ext_17")]
-spots = [[-19.3, 4.3, 0.0], [6.7, -14.3, 0.0], [19.2, 14.2, 0.0], [-8.4, 0.9, 1.0], [-19.3, -14.3, 1.0]]
+spots = [[-19.3, 2.9, 0.0], [6.7, -14.3, 0.0], [19.2, 14.2, 0.0], [-8.4, 0.9, 1.0], [-19.3, -14.3, 1.0]]
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

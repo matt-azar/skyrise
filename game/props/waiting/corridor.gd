@@ -50,6 +50,7 @@ func _ready() -> void:
 	_build_cells()
 	for n: int in ROOMS:
 		var room := WaitingRoom.make(ROOMS[n])
+		room.position = Vector3(0, -30, 0) # Out of the way until its door is near.
 		add_child(room)
 		_rooms[n] = room
 		_is_open[n] = false
