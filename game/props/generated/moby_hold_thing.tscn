@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fbf9f4c8874dca0d895ac1f1f171b8c4 as 318737fdcaa8c1fe432601accf1f7a9f
+
+[ext_resource type="Script" path="res://game/props/moby/hold_thing.gd" id="ext_1"]
+
+[node name="MobyHoldThing" type="StaticBody3D" unique_id=424892364]
+script = ExtResource("ext_1")

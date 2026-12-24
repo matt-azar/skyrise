@@ -38,7 +38,7 @@ static func make(finished := true) -> MobyHoldCoffin:
 
 ## How much is done: oakum and pitch count to SEAMS * PIECES, lines to LINES.
 func show_work(oakum: int, pitch: int, lines: int) -> void:
-	_oakum.visible_instance_count = oakum * 2
+	_oakum.visible_instance_count = 0 if pitch >= SEAMS * PIECES else oakum * 2 # It ends up under the pitch.
 	_pitch.visible_instance_count = pitch * 2
 	_lines.visible_instance_count = lines
 

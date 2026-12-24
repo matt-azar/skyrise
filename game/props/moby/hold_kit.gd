@@ -106,7 +106,8 @@ func add(mesh_to_add: Mesh, look: String, at := Transform3D.IDENTITY, grain := 0
 		points = flat
 		normals = flat_normals
 	var place := _place * at
-	var tint: Array = LOOKS[look]
+	# Any other color can be written out, such as "#7a2c22", and comes out like cloth.
+	var tint: Array = LOOKS[look] if not look.begins_with("#") else [look, 0.9, 0.0, 0.0, 0.0]
 	var color := Color(String(tint[0])).srgb_to_linear()
 	color.a = float(tint[3])
 	_points.append_array(place * points)
@@ -122,11 +123,51 @@ func add(mesh_to_add: Mesh, look: String, at := Transform3D.IDENTITY, grain := 0
 func box(size: Vector3, at: Vector3, look: String, radius := 0.0, turn := Vector3.ZERO) -> void:
 	var made: Mesh
 	if radius > 0.0:
-		made = Blocks.rounded_mesh(size, radius, "#ffffff")
+		made = _soft_box(size, minf(radius, size[size.min_axis_index()] * 0.499))
 	else:
 		made = BoxMesh.new()
 		(made as BoxMesh).size = size
 	add(made, look, Transform3D(Basis.from_euler(turn * PI / 180.0), at), size.max_axis_index())
+
+
+## A box with soft edges, with a third of the triangles of Blocks.rounded_mesh.
+static func _soft_box(size: Vector3, radius: float) -> ArrayMesh:
+	var half := size / 2.0
+	var inner := half - Vector3.ONE * radius
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for face: int in 6:
+		var axis := face / 2
+		var side := 1.0 if face % 2 == 0 else -1.0
+		var a := (axis + 1) % 3
+		var b := (axis + 2) % 3
+		var first := points.size()
+		for i: int in 4:
+			for j: int in 4:
+				var on := Vector3.ZERO
+				on[axis] = side * half[axis]
+				on[a] = [-half[a], -inner[a], inner[a], half[a]][i]
+				on[b] = [-half[b], -inner[b], inner[b], half[b]][j]
+				var core := on.clamp(-inner, inner)
+				var way := (on - core).normalized()
+				points.append(core + way * radius)
+				normals.append(way)
+		for i: int in 3:
+			for j: int in 3:
+				var at := first + i * 4 + j
+				if side > 0.0:
+					indices.append_array(PackedInt32Array([at, at + 5, at + 4, at, at + 1, at + 5]))
+				else:
+					indices.append_array(PackedInt32Array([at, at + 4, at + 5, at, at + 5, at + 1]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var made := ArrayMesh.new()
+	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return made
 
 
 func ball(size: Vector3, at: Vector3, look: String, sides := 14) -> void:
@@ -135,7 +176,7 @@ func ball(size: Vector3, at: Vector3, look: String, sides := 14) -> void:
 
 ## A turned shape standing on `at`. `axis` is where its top points.
 func turned(outline: Array[Vector2], at: Vector3, look: String, axis := Vector3.UP, sides := 16) -> void:
-	add(Shapes.lathe(PackedVector2Array(outline), null, sides), look, Transform3D(Basis(Quaternion(Vector3.UP, axis.normalized())), at), 1)
+	add(Shapes.lathe(PackedVector2Array(outline), null, sides), look, Transform3D(Basis(Quaternion(Vector3.UP, axis.normalized())), at), axis.abs().max_axis_index())
 
 
 func rod(path: Array[Vector3], radius: float, look: String, sides := 8) -> void:

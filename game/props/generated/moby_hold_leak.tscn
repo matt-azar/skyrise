@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5348ec2cf127b97ee3e0252b4f8101e9 as 7a445d7a6288086690dd79d9bd1e2b72
+
+[ext_resource type="Script" path="res://game/props/moby/hold_leak.gd" id="ext_1"]
+
+[node name="MobyHoldLeak" type="StaticBody3D" unique_id=2094992879]
+script = ExtResource("ext_1")

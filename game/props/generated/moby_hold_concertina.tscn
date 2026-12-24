@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0b5e765716d2c82db36f38e2c0ccb059 as dee8bfbae22beecc3c50cb37730cc72b
+
+[ext_resource type="Script" path="res://game/props/moby/hold_concertina.gd" id="ext_1"]
+
+[node name="MobyHoldConcertina" type="StaticBody3D" unique_id=1858082968]
+script = ExtResource("ext_1")

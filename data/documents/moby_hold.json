@@ -1,0 +1,1190 @@
+{
+ "tashtego": {
+  "name": "letter from home",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Brother,",
+     "points": 46
+    },
+    {
+     "hand": "The cranberries were good this fall and the whole town turned out for them. Mother has put clay from the cliffs in the jar, so you will not forget what color home is.",
+     "points": 46
+    },
+    {
+     "hand": "The boys ask if you truly see whales before anyone. I said you once saw the last piece of pie from the road.",
+     "points": 46
+    },
+    {
+     "hand": "Come back.",
+     "points": 46
+    },
+    {
+     "hand": "Your sister",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "daggoo": {
+  "name": "tailor's bill",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "E. Swain, Tailor",
+     "points": 44,
+     "center": true
+    },
+    {
+     "small": "Nantucket",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Mr. Daggoo. One coat, to order.",
+     "points": 36
+    },
+    {
+     "text": "Chest: ran out of tape.",
+     "points": 36
+    },
+    {
+     "text": "Arm: see chest.",
+     "points": 36
+    },
+    {
+     "text": "Height: I stood on a stool. Mr. Daggoo held the stool.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Paid in full. He also carried my stove upstairs, and would take nothing for it but a cup of coffee. He had to come in sideways.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "queequeg": {
+  "name": "list",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.19
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Things my friend keeps in his coffin, now that he is not using it:",
+     "points": 46
+    },
+    {
+     "hand": "1 pair of boots, put on under the bed. 1 beaver hat. 2 shirts. 1 small god. Biscuit.",
+     "points": 46
+    },
+    {
+     "hand": "He says it is a good box. It wants only a hinge that does not squeak, and a long time before it is needed.",
+     "points": 46
+    },
+    {
+     "hand": "Ishmael",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "ishmael": {
+  "name": "notebook page",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To look up when I am ashore:",
+     "points": 46
+    },
+    {
+     "hand": "1. The right name for a whale's forehead.",
+     "points": 46
+    },
+    {
+     "hand": "2. If Jonah had a lamp.",
+     "points": 46
+    },
+    {
+     "hand": "3. Why it is always November.",
+     "points": 46
+    },
+    {
+     "hand": "4. What my friend's tattoos say. He does not know either. We looked together, with a glass, for an hour.",
+     "points": 46
+    },
+    {
+     "hand": "5. How to end a book.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "pip": {
+  "name": "letter",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Dear all in Tolland County,",
+     "points": 46
+    },
+    {
+     "hand": "Mr. Ishmael writes this for me and I have checked it.",
+     "points": 46
+    },
+    {
+     "hand": "I am ship-keeper, which is to stay with the ship. I am the only one who does as he is told. I have seen a whale. It was closer than I like.",
+     "points": 46
+    },
+    {
+     "hand": "Keep my place at the fiddlers' frolic on the green. I can still do it.",
+     "points": 46
+    },
+    {
+     "hand": "Pip",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "ivy": {
+  "name": "page from a copybook",
+  "style": "letter",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "I said I would be the last to sign, and I was.",
+     "points": 46
+    },
+    {
+     "hand": "The 777th lay is one part in seven hundred and seventy-seven. I have worked it out. It comes to one lamp, for one evening.",
+     "points": 46
+    },
+    {
+     "hand": "I would like the one by the ladder, please.",
+     "points": 46
+    },
+    {
+     "hand": "Ivy, ship's boy",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "manx": {
+  "name": "signs, in an old hand",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Signs",
+     "points": 44,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Red sky at night: weather.",
+     "points": 36
+    },
+    {
+     "text": "Red sky at morning: weather, sooner.",
+     "points": 36
+    },
+    {
+     "text": "Three pines that shake: no good.",
+     "points": 36
+    },
+    {
+     "text": "An old man with a mark on him: no good.",
+     "points": 36
+    },
+    {
+     "text": "Young men dancing: let them.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Kept by me these fifty years, and never wrong, except about my wife, who was lucky."
+    }
+   ]
+  ]
+ },
+ "nantucket": {
+  "name": "letter from a wife",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Dear Husband,",
+     "points": 46
+    },
+    {
+     "hand": "You have been home eleven weeks in nine years, and I have enjoyed them all.",
+     "points": 46
+    },
+    {
+     "hand": "The baby you have not met is four. He asked what you do. I showed him the lamp.",
+     "points": 46
+    },
+    {
+     "hand": "Mind your digestion.",
+     "points": 46
+    },
+    {
+     "hand": "H.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "dutch": {
+  "name": "advice",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "How to Sleep at Sea",
+     "points": 42,
+     "center": true
+    },
+    {
+     "small": "By one who can",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Go down. Lie down.",
+     "points": 36
+    },
+    {
+     "text": "Do not think about the water. It is not thinking about you.",
+     "points": 36
+    },
+    {
+     "text": "If they call the watch, it is the other watch.",
+     "points": 36
+    },
+    {
+     "text": "If the lamp swings, it is the ship that swings.",
+     "points": 36
+    },
+    {
+     "text": "If somebody hails you through the copper pump, die for a minute. They go away.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "french": {
+  "name": "instructions for a dance",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Double-Shuffle",
+     "points": 42,
+     "center": true
+    },
+    {
+     "small": "For nine sailors",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "One. Stand up.",
+     "points": 36
+    },
+    {
+     "text": "Two. Legs.",
+     "points": 36
+    },
+    {
+     "text": "Three. More legs.",
+     "points": 36
+    },
+    {
+     "text": "Four. Turn your partner.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The partner is whoever has the cleanest collar. This has not yet been settled, and is the reason for the bruises.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "iceland": {
+  "name": "letter from Iceland",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Dear boy,",
+     "points": 46
+    },
+    {
+     "hand": "The sun came back over the ridge on Tuesday. We all went out and stood in it. It lasted as long as the coffee did.",
+     "points": 46
+    },
+    {
+     "hand": "Your uncle says a ship is only a farm that goes somewhere. I have told him to come in out of the wind.",
+     "points": 46
+    },
+    {
+     "hand": "The floor here does not move at all. We think of you on it.",
+     "points": 46
+    },
+    {
+     "hand": "Grandmother",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "maltese": {
+  "name": "letter, not sent",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To the lady at the window with the green shutters:",
+     "points": 46
+    },
+    {
+     "hand": "I have passed under it twice. Both times you were watering the flowers, and the second time, me.",
+     "points": 46
+    },
+    {
+     "hand": "I did not mind. I am a sailor. I looked up to say so, and forgot the words, and was hit by a mule.",
+     "points": 46
+    },
+    {
+     "hand": "I will be back in three years and will use the other side of the street.",
+     "points": 46
+    },
+    {
+     "hand": "Respectfully",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "sicilian": {
+  "name": "remedies",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Remedies",
+     "points": 44,
+     "center": true
+    },
+    {
+     "small": "From my mother",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For the sickness of the sea: one lemon.",
+     "points": 36
+    },
+    {
+     "text": "For the sickness of home: two lemons.",
+     "points": 36
+    },
+    {
+     "text": "For love: lemons will not help. Eat them anyway.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "There were forty lemons when I left. There are two. Draw your own conclusions about the forecastle."
+    }
+   ]
+  ]
+ },
+ "long_island": {
+  "name": "letter from a brother",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Brother,",
+     "points": 46
+    },
+    {
+     "hand": "The corn is in. Thy hoe is where thee left it, and there it will stay until thee moves it. We plow around it.",
+     "points": 46
+    },
+    {
+     "hand": "Mother has begun to hang washing on it.",
+     "points": 46
+    },
+    {
+     "hand": "The far field is thine whenever thee is done with the sea. It is flat and does not go anywhere. I think thee would find it restful.",
+     "points": 46
+    },
+    {
+     "hand": "Eli",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "azore": {
+  "name": "letter from Pico",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "My dear,",
+     "points": 46
+    },
+    {
+     "hand": "When a whale goes by, the lookout on the hill sends up smoke, and all the men run down to the boats.",
+     "points": 46
+    },
+    {
+     "hand": "When a ship goes by, I light a lamp, and nobody runs anywhere. But I like to have done it.",
+     "points": 46
+    },
+    {
+     "hand": "The vines are pruned. The wine is what it always is. Come and complain of it.",
+     "points": 46
+    },
+    {
+     "hand": "Maria",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "china": {
+  "name": "account of the tea",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Tea",
+     "points": 44,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Men in this forecastle who do not drink tea: nine.",
+     "points": 36
+    },
+    {
+     "text": "Cups drunk this week by the nine: thirty-one.",
+     "points": 36
+    },
+    {
+     "text": "The tea is kept behind the sea boots, where nobody would look.",
+     "points": 36
+    },
+    {
+     "text": "They have all looked.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "I now make it stronger, and earlier, and leave out ten cups. We do not speak of it.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "lascar": {
+  "name": "letter from Calcutta",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "text": "Written for your mother by R. Dutt, public letter-writer.",
+     "points": 32
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Your mother says you are thin. I have told her she cannot know this. She says, put down what I say. You are thin. Eat.",
+     "points": 34
+    },
+    {
+     "text": "Your niece can write her name, and has written it on the wall, the goat and this letter.",
+     "points": 34
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "At my own expense I add that she is well, and laughed twice while telling me this. R. D."
+    }
+   ]
+  ]
+ },
+ "tahitian": {
+  "name": "lesson",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.19
+  ],
+  "pages": [
+   [
+    {
+     "hand": "My friend from Tahiti is teaching me his words for rain. There is one for when it is coming, and one for when it is here, and one for when you are glad.",
+     "points": 46
+    },
+    {
+     "hand": "I had written down the first when the hatch blew open.",
+     "points": 46
+    },
+    {
+     "hand": "He laughed until he had to sit down. I believe that is the fourth word.",
+     "points": 46
+    },
+    {
+     "hand": "Kept for him by the Long-Islander",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "portuguese": {
+  "name": "letter from Setubal",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.19
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Son,",
+     "points": 46
+    },
+    {
+     "hand": "If the winds want to cross swords, let them. You come inside.",
+     "points": 46
+    },
+    {
+     "hand": "The square over the stove looks at me every morning. I have told people it is for the draft.",
+     "points": 46
+    },
+    {
+     "hand": "We have put your chair by the window so the cat has the use of it.",
+     "points": 46
+    },
+    {
+     "hand": "Your father",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "danish": {
+  "name": "list of noises",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Noises This Ship Makes",
+     "points": 38,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Crack. Good.",
+     "points": 36
+    },
+    {
+     "text": "Crack, crack. Very good.",
+     "points": 36
+    },
+    {
+     "text": "Long groan. She is turning over in bed.",
+     "points": 36
+    },
+    {
+     "text": "Knock, below. Cargo.",
+     "points": 36
+    },
+    {
+     "text": "Knock, outside. I have not decided.",
+     "points": 36
+    },
+    {
+     "text": "A step, then a tock. The captain.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Nothing. Get up.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "english": {
+  "name": "betting book",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Wagers",
+     "points": 44,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1s., with Belfast, that he cannot be quiet from noon to one bell. Won it in twelve seconds.",
+     "points": 36
+    },
+    {
+     "text": "2s., with the Dane, that the mast will hold. We both hope he wins.",
+     "points": 36
+    },
+    {
+     "text": "6d., with the cook, that sharks do not listen. Lost. They do.",
+     "points": 36
+    },
+    {
+     "text": "A guinea, with nobody, on how it ends. Can't find a man to take it.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "spanish": {
+  "name": "four tries at a letter",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Sir, I was drunk.",
+     "points": 46
+    },
+    {
+     "hand": "Sir, I was not drunk. It was the wind.",
+     "points": 46
+    },
+    {
+     "hand": "Sir, it was not the wind. My grandfather had an old quarrel, and I had been carrying it for him.",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Mr. Daggoo. What I said on deck was false and small, and you are neither. I have put it down. I should like to stand my watch with you, if you can bear it.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "st_jago": {
+  "name": "things seen",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Seen, and Not Mentioned",
+     "points": 38,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The cook talks to the sharks.",
+     "points": 36
+    },
+    {
+     "text": "The captain does not sleep. He only stops.",
+     "points": 36
+    },
+    {
+     "text": "The carpenter argues with his thumb.",
+     "points": 36
+    },
+    {
+     "text": "Mr. Stubb's pipe was lit before he was.",
+     "points": 36
+    },
+    {
+     "text": "The ship's boy, Ivy, knows the songs before we sing them.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Nobody asked, so nobody has been told."
+    }
+   ]
+  ]
+ },
+ "belfast": {
+  "name": "rules for a row",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Rules for a Row",
+     "points": 42,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Nobody is to be hit who is eating.",
+     "points": 36
+    },
+    {
+     "text": "2. Or asleep, or on a ladder.",
+     "points": 36
+    },
+    {
+     "text": "3. Anyone may join. No one need wait to be asked.",
+     "points": 36
+    },
+    {
+     "text": "4. It is over when somebody laughs.",
+     "points": 36
+    },
+    {
+     "text": "5. Whoever broke it, mends it.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Adopted by the watch. Two in favor, and the rest too busy to vote."
+    }
+   ]
+  ]
+ },
+ "bulkington": {
+  "name": "slip of paper, six inches high",
+  "style": "letter",
+  "size": [
+   0.1,
+   0.1524
+  ],
+  "pages": [
+   [
+    {
+     "gap": 120
+    },
+    {
+     "title": "Bulkington",
+     "points": 50,
+     "center": true
+    },
+    {
+     "gap": 30
+    },
+    {
+     "text": "“The land seemed scorching to his feet.”",
+     "points": 40,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "steelkilt": {
+  "name": "note about a chest",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.19
+  ],
+  "pages": [
+   [
+    {
+     "text": "This came across in the last gam. He is not aboard. He never was.",
+     "points": 36
+    },
+    {
+     "text": "He is a Lakeman, late of the Town-Ho, with a gold beard and a quiet way of speaking.",
+     "points": 36
+    },
+    {
+     "text": "Two captains have been asked about him. One changed the subject. The other changed course.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "If he calls for it, be polite, and give it to him. Do not ask how he got here.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "songs": {
+  "name": "song sheet",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Forecastle Songster",
+     "points": 40,
+     "center": true
+    },
+    {
+     "small": "Copied fair, and sung otherwise",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Farewell and adieu to you, Spanish ladies! Farewell and adieu to you, ladies of Spain! Our captain’s commanded.—",
+     "points": 34
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Our captain stood upon the deck, A spy-glass in his hand, A viewing of those gallant whales That blew at every strand.",
+     "points": 34
+    }
+   ],
+   [
+    {
+     "text": "Oh, your tubs in your boats, my boys, And by your braces stand, And we’ll have one of those fine whales, Hand, boys, over hand!",
+     "points": 34
+    },
+    {
+     "text": "So, be cheery, my lads! may your hearts never fail! While the bold harpooner is striking the whale!",
+     "points": 34
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Third verse is missing. It was on the back of a bill of lading, and we needed to know what was in the barrels."
+    }
+   ]
+  ]
+ },
+ "songs_2": {
+  "name": "ballad sheet",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Songs Lost or Lent",
+     "points": 40,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Spanish Ladies: lent to the other watch, who sing it worse.",
+     "points": 36
+    },
+    {
+     "text": "The Jolly Whaler: used to light a pipe.",
+     "points": 36
+    },
+    {
+     "text": "A Hymn for Those in Peril: wanted by the mate, returned damp.",
+     "points": 36
+    },
+    {
+     "text": "The One About the Bishop: never written down. Ask Stubb. Do not ask Stubb.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "All sheets to be put back before the ship goes down for the night."
+    }
+   ]
+  ]
+ },
+ "dice_rules": {
+  "name": "rules of the game",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.19
+  ],
+  "pages": [
+   [
+    {
+     "title": "Ship, Captain, Crew",
+     "points": 40,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Five dice, three throws.",
+     "points": 36
+    },
+    {
+     "text": "First a six: that is your ship.",
+     "points": 36
+    },
+    {
+     "text": "Then a five for a captain, and a four for a crew. You may not have a captain without a ship, though it has been tried.",
+     "points": 36
+    },
+    {
+     "text": "The last two dice are cargo. Most cargo wins.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "No cargo counts without a crew. Owners take note."
+    }
+   ]
+  ]
+ },
+ "coffin_work": {
+  "name": "carpenter's order",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "Carpenter",
+     "points": 44,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Nail down the lid.",
+     "points": 36
+    },
+    {
+     "text": "Caulk the seams.",
+     "points": 36
+    },
+    {
+     "text": "Pay over the same with pitch.",
+     "points": 36
+    },
+    {
+     "text": "Life-lines, thirty, three feet each. Turk's heads.",
+     "points": 36
+    },
+    {
+     "text": "Hang it.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Not a word to me about it, please, until it is done. Then not a word.",
+     "points": 46
+    },
+    {
+     "hand": "Starbuck",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "stowage": {
+  "name": "stowage list",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "In the Hold",
+     "points": 44,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Sperm oil",
+       "1,300 bbls, room for more"
+      ],
+      [
+       "Water",
+       "enough"
+      ],
+      [
+       "Beef",
+       "old"
+      ],
+      [
+       "Bread",
+       "older"
+      ],
+      [
+       "Staves, hoops",
+       "many"
+      ],
+      [
+       "Coffins",
+       "1, spoken for"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Casks are stowed bung up and bilge free. If you smell oil, somebody has not listened to me.",
+     "points": 34
+    }
+   ]
+  ]
+ }
+}
