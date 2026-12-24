@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 76339e1a7ea0a54ebfc6846bbd3cf9e9 as 9c925a02f27932421e475e7d4baa80ba
 
 [ext_resource type="Material" path="res://art/materials/lamp_glow.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from bb526a20fe9777304e603ee3069d581d as 29abf1b04df6aa7e556ce7019cae9ec1
 
 [ext_resource type="Material" path="res://art/materials/office80_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/wall_safe.gd" id="ext_2"]

@@ -1,0 +1,105 @@
+{
+  "halfmoon": {
+    "name": "Halfmoon label", "style": "plaque", "size": [0.2, 0.108],
+    "pages": [[
+      { "title": "Halfmoon Home System", "points": 52 }, { "line": true },
+      { "text": "Halfmoon Amusements, 1981. Real wood at the ends, painted wood everywhere else. The levers were taken from an elevator.", "points": 32 }
+    ]]
+  },
+  "tr8": {
+    "name": "TR-8 label", "style": "plaque", "size": [0.2, 0.108],
+    "pages": [[
+      { "title": "Tin Robot TR-8", "points": 52 }, { "line": true },
+      { "text": "Tin Robot, 1982. The left eye is the power light. Children were told the right one opens at night.", "points": 32 }
+    ]]
+  },
+  "kestrel": {
+    "name": "Kestrel label", "style": "plaque", "size": [0.2, 0.108],
+    "pages": [[
+      { "title": "Kestrel 16", "points": 52 }, { "line": true },
+      { "text": "Kestrel, 1984. Sixteen bits, years before anyone had a use for them. Tested in a wind tunnel, for the photographs.", "points": 32 }
+    ]]
+  },
+  "controls": {
+    "name": "controller label", "style": "plaque", "size": [0.2, 0.108],
+    "pages": [[
+      { "title": "Sticks, Dials and Pads", "points": 52 }, { "line": true },
+      { "text": "1981 to 1993. The worn one is the Halfmoon stick. It pulls a little to the left, as its owner did.", "points": 32 }
+    ]]
+  },
+  "light_guns": {
+    "name": "light gun label", "style": "plaque", "size": [0.2, 0.108],
+    "pages": [[
+      { "title": "Light Guns", "points": 52 }, { "line": true },
+      { "text": "Nothing comes out of the barrel. It only looks at the screen, and tells the game what it saw.", "points": 32 }
+    ]]
+  },
+  "scores": {
+    "name": "high scores", "style": "terminal", "size": [1.04, 1.36], "glow": 0.9, "ink": "ffd27a", "accent": "ff6fd0", "paper": "0b0914",
+    "pages": [[
+      { "title": "HOUSE RECORDS", "center": true, "points": 76 }, { "line": true }, { "gap": 6 },
+      { "points": 54, "columns": [
+        ["BLACKOUT", "150,000", "IVY"], ["EMPTY AVENUE", "90,000", "IVY"], ["VENDING ZERO", "64,500", "IVY"],
+        ["HIGH IRON", "51,200", "IVY"], ["ROOFTOP KINGS", "48,750", "IVY"], ["PRETZEL PANIC", "33,300", "IVY"],
+        ["MOTH HOUR", "24,000", "IVY"], ["PIGEON POST", "22,800", "IVY"], ["NIGHT WATCH", "21,000", "IVY"],
+        ["DEAD ORBIT", "18,000", "IVY"], ["LAUNDROMAT", "9,999", "IVY"]
+      ] },
+      { "gap": 6 }, { "line": true },
+      { "small": "BEAT ONE AND WE CHANGE THE SIGN. NOBODY HAS ASKED FOR THE LADDER.", "center": true }
+    ]]
+  },
+  "trophies": {
+    "name": "trophy plate", "style": "deco", "size": [0.3, 0.16],
+    "pages": [[
+      { "title": "City Finals", "points": 54, "center": true }, { "line": true },
+      { "text": "1983 Ivy    1984 Ivy    1985 Ivy    1986 Ivy", "center": true, "points": 32 },
+      { "small": "The cups were mailed. No one ever came to the stage.", "center": true }
+    ]]
+  },
+  "clipping": {
+    "name": "newspaper clipping", "style": "newspaper", "size": [0.3, 0.42],
+    "pages": [[
+      { "small": "THE EVENING BOROUGH    Sunday, November 9, 1986    City, page 14", "center": true }, { "line": true },
+      { "title": "Champion Wins Again, Unseen", "points": 58, "center": true }, { "line": true },
+      { "points": 30, "text": "Four hundred people filled a Midtown arcade on Saturday to watch the city finals. They saw a very good game of Dead Orbit. They did not see who was playing it." },
+      { "points": 30, "text": "The machine stands in a corner, and the crowd was kept behind a rope. When the last satellite burned up, the screen asked for three letters and was given I, V and Y. The stool was empty and still turning." },
+      { "points": 30, "text": "\"Fourth year in a row,\" said the manager, holding the cup. \"I have an address for it. It is this building.\"" },
+      { "points": 30, "text": "The runner-up, age eleven, was gracious. \"She waits for you to make a mistake,\" he said. Asked how he knew it was a she, he said he had not thought about it." },
+      { "line": true },
+      { "small": "Also today: pigeons returned, page 15. Elevator service, page 22." }
+    ]]
+  },
+  "guide": {
+    "name": "strategy guide", "style": "plain", "size": [0.2, 0.27], "paper": "e9e4f2", "accent": "4a2f86",
+    "pages": [[
+      { "gap": 60 }, { "title": "NIGHT WATCH", "points": 92, "center": true }, { "line": true },
+      { "text": "The Complete Player's Guide", "center": true, "points": 40 }, { "gap": 80 },
+      { "text": "All four shades explained. Battery tables. How to clear a floor with every lamp lit.", "center": true },
+      { "gap": 100 }, { "small": "Halfmoon Pocket Library, number 6", "center": true }
+    ], [
+      { "title": "Know your shades" }, { "line": true },
+      { "text": "RED hunts. It takes the shortest way to you, always.", "points": 34 },
+      { "text": "VIOLET puts out lamps. It is slow. Leave it for last.", "points": 34 },
+      { "text": "PALE waits ahead of you. Turn back and it is lost.", "points": 34 },
+      { "text": "GREEN wanders. It has no plan, so do not make one for it.", "points": 34 },
+      { "small": "No shade turns around in a hall unless the hall ends." },
+      { "gap": 10 }, { "hand": "true for people too", "points": 54 }
+    ], [
+      { "title": "The flashlight" }, { "line": true },
+      { "text": "A beam reaches five steps past you and holds a shade for four seconds. Walk into it then and it goes home.", "points": 34 },
+      { "text": "Each one you send home in a row is worth double: 200, 400, 800.", "points": 34 },
+      { "text": "A full battery lasts under four seconds. Tap, do not hold. Spare cells are worth 250.", "points": 34 },
+      { "gap": 10 }, { "hand": "I never needed the spares. - I.", "points": 54 }
+    ]]
+  },
+  "repair_slip": {
+    "name": "repair slip", "style": "typed", "size": [0.13, 0.17],
+    "pages": [[
+      { "title": "REPAIR SLIP 0413", "points": 48 }, { "line": true },
+      { "text": "ITEM: Halfmoon Home System" },
+      { "text": "FAULT: Plays by itself after closing." },
+      { "text": "FOUND: Nothing wrong. Cleaned contacts. Game was going well, so left it on until the end." },
+      { "stamp": "NO CHARGE" }
+    ]]
+  }
+}

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0c35c32096f6b584d6dbcff62fb97c44 as 995e9768f849e0cf9248a111880c9e87
 
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/theater/trick_clapper.gd" id="ext_2"]

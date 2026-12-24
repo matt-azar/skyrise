@@ -1,0 +1,316 @@
+{
+ "shelf": [
+  {
+   "title": "Music for Tall Rooms",
+   "artist": "The Otis Penn Orchestra",
+   "year": 1964,
+   "label": "Reference copy",
+   "colors": [
+    "#1f4a4c",
+    "#e8dcc0",
+    "#e08a3c"
+   ],
+   "art": "shelf_0",
+   "remark": "Checked out once. By Ivy."
+  },
+  {
+   "title": "Polka Until Morning",
+   "artist": "Stan Wozny's Brass Eight",
+   "year": 1961,
+   "label": "Reference copy",
+   "colors": [
+    "#c8391f",
+    "#fff1cf",
+    "#f4c430"
+   ],
+   "art": "shelf_1",
+   "remark": "It has not been morning yet."
+  },
+  {
+   "title": "Songs My Dentist Sang",
+   "artist": "Dr. Neil Aldous",
+   "year": 1967,
+   "label": "Reference copy",
+   "colors": [
+    "#dfe8e0",
+    "#24504e",
+    "#c8391f"
+   ],
+   "art": "shelf_2",
+   "remark": "Nobody has heard side two and said so."
+  },
+  {
+   "title": "Organ for Elevators",
+   "artist": "Hollis Gray",
+   "year": 1973,
+   "label": "Reference copy",
+   "colors": [
+    "#40304e",
+    "#e9dfc8",
+    "#d9a441"
+   ],
+   "art": "shelf_3",
+   "remark": "Fifty-two short pieces."
+  },
+  {
+   "title": "The Quiet Drummer",
+   "artist": "Buddy Thrane Trio",
+   "year": 1962,
+   "label": "Reference copy",
+   "colors": [
+    "#e8dcc0",
+    "#1d1d1b",
+    "#b8532a"
+   ],
+   "art": "shelf_0",
+   "remark": "The sleeve says: very quiet."
+  },
+  {
+   "title": "Hits of the Coming Year",
+   "artist": "Various",
+   "year": 1970,
+   "label": "Reference copy",
+   "colors": [
+    "#e9a23b",
+    "#40201a",
+    "#1f4a4c"
+   ],
+   "art": "shelf_1",
+   "remark": "The year is not given."
+  },
+  {
+   "title": "Whale, With Strings",
+   "artist": "The Harbor Sinfonia",
+   "year": 1978,
+   "label": "Reference copy",
+   "colors": [
+    "#16324a",
+    "#cfe0e0",
+    "#e08a3c"
+   ],
+   "art": "shelf_2",
+   "remark": "The whale is credited first."
+  },
+  {
+   "title": "Accordion Weather",
+   "artist": "Mina Sorrel",
+   "year": 1965,
+   "label": "Reference copy",
+   "colors": [
+    "#6d1f2f",
+    "#f2dfc2",
+    "#d9a441"
+   ],
+   "art": "shelf_3",
+   "remark": "Cloudy, later clearing."
+  },
+  {
+   "title": "Do Not Dance",
+   "artist": "The Regulation Four",
+   "year": 1969,
+   "label": "Reference copy",
+   "colors": [
+    "#1d1d1b",
+    "#f4c430",
+    "#e8dcc0"
+   ],
+   "art": "shelf_0",
+   "remark": "The feet on the cover are sitting down."
+  },
+  {
+   "title": "A Child's First Foghorn",
+   "artist": "Uncle Ray Tolliver",
+   "year": 1959,
+   "label": "Reference copy",
+   "colors": [
+    "#3fa7a0",
+    "#fff1cf",
+    "#ef5b3c"
+   ],
+   "art": "shelf_1",
+   "remark": "Loud. Someone has written LOUD on it."
+  },
+  {
+   "title": "Hold Music, Complete",
+   "artist": "Bell & Ansley Players",
+   "year": 1976,
+   "label": "Reference copy",
+   "colors": [
+    "#c9b48a",
+    "#4c3a28",
+    "#1f4a4c"
+   ],
+   "art": "shelf_2",
+   "remark": "Disc four of thirty."
+  },
+  {
+   "title": "Late Trains",
+   "artist": "Corinne Hale",
+   "year": 1963,
+   "label": "Reference copy",
+   "colors": [
+    "#23343a",
+    "#f1efe6",
+    "#e4572e"
+   ],
+   "art": "shelf_3",
+   "remark": "The back lists stations that closed."
+  },
+  {
+   "title": "Bongos at the Bank",
+   "artist": "Lou Ferrant",
+   "year": 1960,
+   "label": "Reference copy",
+   "colors": [
+    "#ef5b3c",
+    "#1d1d1b",
+    "#fff1cf"
+   ],
+   "art": "shelf_0",
+   "remark": "Recorded during business hours."
+  },
+  {
+   "title": "Two Pianos, One Player",
+   "artist": "Greta Vohl",
+   "year": 1968,
+   "label": "Reference copy",
+   "colors": [
+    "#f0ead8",
+    "#2b2350",
+    "#c8963e"
+   ],
+   "art": "shelf_1",
+   "remark": "There are two people in the photograph. It is the same person."
+  },
+  {
+   "title": "The Night Clerk Sings",
+   "artist": "Anonymous",
+   "year": 1972,
+   "label": "Reference copy",
+   "colors": [
+    "#2b2350",
+    "#e9dfc8",
+    "#d6336c"
+   ],
+   "art": "shelf_2",
+   "remark": "The clerk is thanked. The clerk is not named."
+  },
+  {
+   "title": "Marches for Small Rooms",
+   "artist": "Third Floor Band",
+   "year": 1966,
+   "label": "Reference copy",
+   "colors": [
+    "#c8391f",
+    "#f0ead8",
+    "#16324a"
+   ],
+   "art": "shelf_3",
+   "remark": "Turn left at the end of side one."
+  },
+  {
+   "title": "Relax, Mr. Dunn",
+   "artist": "Studio Orchestra",
+   "year": 1974,
+   "label": "Reference copy",
+   "colors": [
+    "#7d8c5c",
+    "#f6ead0",
+    "#40304e"
+   ],
+   "art": "shelf_0",
+   "remark": "Mr. Dunn asked for his copy back twice."
+  },
+  {
+   "title": "Typing in Stereo",
+   "artist": "The Pool",
+   "year": 1971,
+   "label": "Reference copy",
+   "colors": [
+    "#5d6f75",
+    "#f1efe6",
+    "#f4c430"
+   ],
+   "art": "shelf_1",
+   "remark": "Eighty words a minute, left channel."
+  },
+  {
+   "title": "The Weather, Vol. 9",
+   "artist": "National Tone Service",
+   "year": 1977,
+   "label": "Reference copy",
+   "colors": [
+    "#cfe0e0",
+    "#23343a",
+    "#d9502e"
+   ],
+   "art": "shelf_2",
+   "remark": "Vol. 10 was never needed."
+  },
+  {
+   "title": "Mandolins in Space",
+   "artist": "Orbit Serenaders",
+   "year": 1963,
+   "label": "Reference copy",
+   "colors": [
+    "#0f1430",
+    "#f0e2c0",
+    "#e4572e"
+   ],
+   "art": "shelf_3",
+   "remark": "It sounds like a kitchen."
+  },
+  {
+   "title": "Goodbye, Songs",
+   "artist": "Lyle Mercer",
+   "year": 1980,
+   "label": "Reference copy",
+   "colors": [
+    "#8c5a3c",
+    "#f6ead0",
+    "#1f4a4c"
+   ],
+   "art": "shelf_0",
+   "remark": "The comma is on every copy."
+  },
+  {
+   "title": "Dance Steps Explained",
+   "artist": "Miss Paulette",
+   "year": 1958,
+   "label": "Reference copy",
+   "colors": [
+    "#e8b7b0",
+    "#6d1f2f",
+    "#1f4a4c"
+   ],
+   "art": "shelf_1",
+   "remark": "Step six is missing from the chart."
+  },
+  {
+   "title": "Harp Emergency",
+   "artist": "Lenora Fitch",
+   "year": 1975,
+   "label": "Reference copy",
+   "colors": [
+    "#d9a441",
+    "#1d1d1b",
+    "#c8391f"
+   ],
+   "art": "shelf_2",
+   "remark": "Break glass, it says, and there is glass."
+  },
+  {
+   "title": "Requests",
+   "artist": "Halflight 108.3",
+   "year": 1979,
+   "label": "Reference copy",
+   "colors": [
+    "#b8532a",
+    "#e8dcc0",
+    "#1f4a4c"
+   ],
+   "art": "shelf_3",
+   "remark": "All the requests on it are from the same person."
+  }
+ ]
+}

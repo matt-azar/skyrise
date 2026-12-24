@@ -22,6 +22,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 10 | Bowling alley and lounge | Real bowling, pool, darts, a jukebox and a cocktail bar |
 | 11 | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
 | 12 | Grand hotel, The Evenholm (four stories) | Check in, keys, room service cooked and delivered, a switchboard shift, chess, cocktails, blackjack and roulette, a waltz, thirteen guests' rooms |
+| 13 | TV studio, two storeys | Read the news, work cameras, switch the show, light the set, win a quiz, puppets, sound effects, tapes, a satellite dish |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 
@@ -68,7 +69,11 @@ Each floor has one look, and new things on it keep to that.
 
 **The Eleventh Frame.** Levels 8 and 9 are one floor: six lanes and a billiard hall below, and a lounge on a balcony over the lanes. The balls and pins are real physics, stepped 240 times a second only while a ball rolls, and pool and shuffleboard share their own simulation in `table_sim.gd`. The score sheets are penciled in by nobody. IVY bowled on lane four every Tuesday and always stopped after nine frames. Lane six sends back a ball nobody threw. The owner, Mr. Pell, the counter's Dot, Sal at the bar and Walt in the workshop left the notes.
 
+**The TV studio.** Levels 45 and 46 are Vesper Television, Channel 45, whose slogan is "Stay with us." Two studios open through both storeys, with the control room and a lighting catwalk above. Its live feeds share one wiring, `TvNet`, so what the player films, lights and switches is what every set shows. Every clock reads 5:59, a minute before Evening Edition. Cameras and mirrors never show the player, and Ivy is a very good quiz contestant.
+
 **The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
+
+**The radio station.** Halflight 108.3 (level 52) sits just past the end of the dial: walnut, burnt orange, cream and teal, about 1975. `RadioAir` is the station's one signal, with five channels, a desk, a carrier and a monitor in every room, so a record, a caller, a radio play or a theremin all go out the same way. The host, Del Marrow, is only ever a recorded voice, and fills any silence longer than 50 seconds. IVY turns up in the logs and requests, and line 4 was never connected.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

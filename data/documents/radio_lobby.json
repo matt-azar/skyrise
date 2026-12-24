@@ -1,0 +1,793 @@
+{
+ "chart_vibes": {
+  "name": "vibraphone chart",
+  "style": "plain",
+  "size": [
+   0.23,
+   0.3
+  ],
+  "paper": "efe4c8",
+  "ink": "3a2418",
+  "accent": "b8532a",
+  "pages": [
+   [
+    {
+     "title": "Past the End of the Dial"
+    },
+    {
+     "small": "Vibraphone. Slowly, motor on, pedal down."
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "columns": [
+      [
+       "Bar",
+       "Note",
+       "Key"
+      ],
+      [
+       "1",
+       "E  G  A",
+       "E  T  Y"
+      ],
+      [
+       "2",
+       "C  B",
+       "I  U"
+      ],
+      [
+       "3",
+       "A  G",
+       "Y  T"
+      ],
+      [
+       "4",
+       "leave it",
+       "-"
+      ]
+     ]
+    },
+    {
+     "gap": 16
+    },
+    {
+     "hand": "Let the last one ring. Somebody else has bar 4."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "small": "Then again, up an octave if you feel like it."
+    }
+   ]
+  ]
+ },
+ "chart_bass": {
+  "name": "bass chart",
+  "style": "plain",
+  "size": [
+   0.23,
+   0.3
+  ],
+  "paper": "efe4c8",
+  "ink": "3a2418",
+  "accent": "b8532a",
+  "pages": [
+   [
+    {
+     "title": "Past the End of the Dial"
+    },
+    {
+     "small": "Bass. Two to a bar. 96."
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "columns": [
+      [
+       "Bar",
+       "Chord",
+       "Key"
+      ],
+      [
+       "1",
+       "A minor",
+       "A  A"
+      ],
+      [
+       "2",
+       "F",
+       "X  X"
+      ],
+      [
+       "3",
+       "C",
+       "F  F"
+      ],
+      [
+       "4",
+       "G",
+       "V  V"
+      ]
+     ]
+    },
+    {
+     "gap": 16
+    },
+    {
+     "hand": "If you get lost, play A and look calm."
+    },
+    {
+     "hand": "That is what I do.  - bass",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "chart_theremin": {
+  "name": "theremin part",
+  "style": "plain",
+  "size": [
+   0.23,
+   0.3
+  ],
+  "paper": "efe4c8",
+  "ink": "3a2418",
+  "accent": "b8532a",
+  "pages": [
+   [
+    {
+     "title": "Past the End of the Dial"
+    },
+    {
+     "small": "Theremin. Do not touch the instrument."
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Come in on the second time around, from nowhere."
+    },
+    {
+     "text": "Hold E. Lean up to A. Fall off it slowly, the way you would leave a party."
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "Too much hand. Think of your hand and then don't move it.",
+     "points": 46
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "It hears people walking by. This is normal. It has also done it with the room empty."
+    }
+   ]
+  ]
+ },
+ "chart_drums": {
+  "name": "drum part",
+  "style": "plain",
+  "size": [
+   0.23,
+   0.3
+  ],
+  "paper": "efe4c8",
+  "ink": "3a2418",
+  "accent": "b8532a",
+  "pages": [
+   [
+    {
+     "title": "Past the End of the Dial"
+    },
+    {
+     "small": "Drums. Brushes only. 96."
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Bars 1 to 4: time."
+    },
+    {
+     "text": "Bars 5 to 8: time."
+    },
+    {
+     "text": "Bars 9 to 200: time."
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "Who wrote this part?",
+     "points": 48
+    },
+    {
+     "hand": "Time.",
+     "points": 48,
+     "color": "a03028"
+    }
+   ]
+  ]
+ },
+ "set_list": {
+  "name": "set list",
+  "style": "note",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "paper": "efe4c8",
+  "pages": [
+   [
+    {
+     "title": "Tonight"
+    },
+    {
+     "text": "1. Past the End of the Dial"
+    },
+    {
+     "text": "2. Small Hours, Big Coat"
+    },
+    {
+     "text": "3. (the slow one)"
+    },
+    {
+     "text": "4. Request from line 4"
+    },
+    {
+     "text": "5. Past the End, again, but as if we had never played it"
+    }
+   ]
+  ]
+ },
+ "session": {
+  "name": "session sheet",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Live Room Session"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Program",
+       "Overnight with Del Marrow"
+      ],
+      [
+       "Players",
+       "4"
+      ],
+      [
+       "Stools",
+       "4"
+      ],
+      [
+       "Start",
+       "7:30 PM"
+      ],
+      [
+       "End",
+       ""
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "text": "Take 1. Good. Bass early."
+    },
+    {
+     "text": "Take 2. Good. Phone rang."
+    },
+    {
+     "text": "Take 3. Very good. Four players on stage, five on the tape."
+    },
+    {
+     "text": "Take 4. Asked everyone to stay exactly where they are."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Coffee, back in 5",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "guide": {
+  "name": "program guide",
+  "style": "plain",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "paper": "efe4c8",
+  "ink": "3a2418",
+  "accent": "b8532a",
+  "pages": [
+   [
+    {
+     "gap": 60
+    },
+    {
+     "title": "HALFLIGHT 108.3",
+     "center": true,
+     "points": 76
+    },
+    {
+     "small": "Program Guide",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "text": "Just past the end of the dial",
+     "center": true
+    },
+    {
+     "gap": 30
+    },
+    {
+     "text": "If you can hear us, you have gone a little too far. Stay there.",
+     "center": true
+    },
+    {
+     "gap": 40
+    },
+    {
+     "small": "Free. Take one. Someone has been refilling them.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Weeknights"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "6 PM",
+       "The News, Mostly"
+      ],
+      [
+       "7 PM",
+       "Supper for One"
+      ],
+      [
+       "8 PM",
+       "Dream Traffic"
+      ],
+      [
+       "9 PM",
+       "The Quartet, Live"
+      ],
+      [
+       "10 PM",
+       "Rooms I Have Been In"
+      ],
+      [
+       "11 PM",
+       "Slow Weather"
+      ],
+      [
+       "Midnight",
+       "Overnight with Del Marrow"
+      ],
+      [
+       "3:08",
+       "(hold for Ivy)"
+      ],
+      [
+       "3:09",
+       "Overnight, continued"
+      ],
+      [
+       "5 AM",
+       "The Late Late Breakfast"
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Times are approximate. So are weeknights."
+    }
+   ],
+   [
+    {
+     "title": "Weekends"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Saturday, 8 PM. The Hollow Hour."
+    },
+    {
+     "small": "Radio drama with doors, gravel and one coconut."
+    },
+    {
+     "text": "Saturday, 10 PM. Hold the Dial."
+    },
+    {
+     "small": "The contest. We are looking for the next caller."
+    },
+    {
+     "text": "Sunday, 7 AM. Birds, Identified."
+    },
+    {
+     "small": "They are all the same bird."
+    },
+    {
+     "text": "Sunday, 9 PM. Nothing."
+    },
+    {
+     "small": "One hour of it, carefully recorded. Our most requested program."
+    }
+   ],
+   [
+    {
+     "title": "New This Season"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Letters to the Building"
+    },
+    {
+     "small": "You write to a floor. Sometimes it writes back."
+    },
+    {
+     "text": "The Other Weather"
+    },
+    {
+     "small": "Conditions indoors, by room."
+    },
+    {
+     "text": "Ask Ivy"
+    },
+    {
+     "small": "Schedule to be announced. Host to be announced. Has been running for years."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Del says the 3:08 thing is not a typo. Leave it.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "contest rules",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Hold the Dial: Rules"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Press the button to become a caller."
+    },
+    {
+     "text": "2. The winner is the caller after you."
+    },
+    {
+     "text": "3. Employees may not enter. There are no employees, so everybody may."
+    },
+    {
+     "text": "4. The wheel is fair. We have asked it."
+    },
+    {
+     "text": "5. Prizes must be collected in person, by the person, as a person."
+    },
+    {
+     "text": "6. Ivy may not win again."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "7. Ivy may win again.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "mail_1": {
+  "name": "letter from Ruth",
+  "style": "letter",
+  "size": [
+   0.19,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Halflight,"
+    },
+    {
+     "text": "I drive nights. Last winter your signal faded on the bridge and Del said, \"Hang on, we'll wait for you,\" and played nothing at all until I came out the other side."
+    },
+    {
+     "text": "I have told people this and they say it was a coincidence. I have told them the exact length of the bridge."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "text": "Thank you for waiting."
+    },
+    {
+     "hand": "Ruth",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_2": {
+  "name": "letter from a listener, age 7",
+  "style": "note",
+  "size": [
+   0.19,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Radio,"
+    },
+    {
+     "text": "How do you fit the band in"
+    },
+    {
+     "text": "My dad says they are small"
+    },
+    {
+     "text": "I think they are normal and far away"
+    },
+    {
+     "text": "Please play the frog song"
+    },
+    {
+     "text": "From Oscar, 7"
+    },
+    {
+     "text": "PS there is no frog song you have to make it"
+    }
+   ]
+  ]
+ },
+ "mail_3": {
+  "name": "complaint",
+  "style": "typed",
+  "size": [
+   0.19,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "text": "To whom it may concern:"
+    },
+    {
+     "text": "I wish to complain about the gap at 3:08 each morning. For one minute your station plays the sound of my own kitchen."
+    },
+    {
+     "text": "I have checked. The clock in it is my clock. It is four minutes fast."
+    },
+    {
+     "text": "Please either stop, or tell me who is washing the cup."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "Yours, H. Pell"
+    }
+   ]
+  ]
+ },
+ "mail_4": {
+  "name": "letter in pencil",
+  "style": "letter",
+  "size": [
+   0.19,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Miss Crane,"
+    },
+    {
+     "text": "My wife liked your weather. She said nobody else gave the rain credit for trying."
+    },
+    {
+     "text": "She passed in March. I leave you on in the kitchen while I do the dishes. Last Tuesday you said, \"Clearing by evening, Walter,\" and it did."
+    },
+    {
+     "text": "I expect there are a lot of Walters."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Walter",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_5": {
+  "name": "letter from an inventor",
+  "style": "typed",
+  "size": [
+   0.19,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "text": "Sirs,"
+    },
+    {
+     "text": "Enclosed find plans for a radio that receives only programs you have not thought of yet."
+    },
+    {
+     "text": "It is an ordinary radio. I have simply glued the knob."
+    },
+    {
+     "text": "I ask ten percent."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "Dr. L. Amberley (self-awarded)"
+    },
+    {
+     "small": "Enclosure missing. So is the envelope's stamp. It was never mailed."
+    }
+   ]
+  ]
+ },
+ "mail_6": {
+  "name": "song request",
+  "style": "note",
+  "size": [
+   0.19,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "text": "Del -"
+    },
+    {
+     "text": "Please play the one that goes up at the end."
+    },
+    {
+     "text": "You played it the night we met and the night we moved and I never caught the name."
+    },
+    {
+     "text": "If you say the name please say it slowly. I have a pen this time."
+    },
+    {
+     "text": "- J., 4th floor, across the street, lamp in window"
+    }
+   ]
+  ]
+ },
+ "mail_7": {
+  "name": "letter from lighthouse",
+  "style": "letter",
+  "size": [
+   0.19,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "text": "Halflight,"
+    },
+    {
+     "text": "Keeper, North Sill Light. You are the only station out here after midnight. I flash the lamp on the beat. It is against regulations."
+    },
+    {
+     "text": "Two ships have asked what I am signaling. I said jazz."
+    },
+    {
+     "text": "Neither has left."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "The Keeper",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "mail_8": {
+  "name": "unopened letter",
+  "style": "letter",
+  "size": [
+   0.19,
+   0.25
+  ],
+  "paper": "f0dcb8",
+  "pages": [
+   [
+    {
+     "text": "You,"
+    },
+    {
+     "text": "Yes. Reading the mail at the front desk with your coat still on."
+    },
+    {
+     "text": "The others write to Del. I thought somebody should write to you. You have been walking around up there a long time, and you always put things back."
+    },
+    {
+     "text": "Stay for a song. The orange sofa is the good one."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Ivy",
+     "points": 60
+    }
+   ]
+  ]
+ }
+}

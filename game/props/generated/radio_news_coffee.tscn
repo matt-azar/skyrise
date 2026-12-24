@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ef4f05f7c0194f55897979945aa591b7 as 471b128b3fe63ab7126b0c0a4db82a5e
+
+[ext_resource type="Script" path="res://game/props/radio/news_cup.gd" id="ext_1"]
+
+[node name="RadioNewsCoffee" type="StaticBody3D" unique_id=1603799112]
+script = ExtResource("ext_1")

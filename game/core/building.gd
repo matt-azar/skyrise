@@ -2,6 +2,8 @@ class_name Building
 ## Read-only facts about the tower, from data/building.json.
 
 const PATH := "res://data/building.json"
+## How the second line of a generated scene starts. See SceneStamp.
+const STAMP := "; built from "
 
 static var _data: Dictionary = {}
 
@@ -86,13 +88,21 @@ static func lit_path(floor_id: String) -> String:
 	return "res://floors/%s/lit.tscn" % floor_id
 
 
+## A generated scene's text without the line that says what it was built from.
+static func without_stamp(text: String) -> String:
+	var start := text.find("\n") + 1
+	if text.substr(start, STAMP.length()) != STAMP:
+		return text
+	return text.left(start) + text.substr(text.find("\n", start) + 1)
+
+
 ## Changes whenever something a bake depends on does. Only the editor build has
 ## these files as text.
 static func bake_key(floor_id: String) -> String:
 	var text := ""
 	for file: String in ["generated.tscn", "floor.tscn"]:
-		text += FileAccess.get_file_as_string("res://floors/%s/%s" % [floor_id, file])
+		text += without_stamp(FileAccess.get_file_as_string("res://floors/%s/%s" % [floor_id, file]))
 	var scenes := RegEx.create_from_string("type=\"PackedScene\".* path=\"(res://game/[^\"]+)\"")
 	for found: RegExMatch in scenes.search_all(text):
-		text += FileAccess.get_file_as_string(found.get_string(1))
+		text += without_stamp(FileAccess.get_file_as_string(found.get_string(1)))
 	return text.md5_text()

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f226eeed6cdb0d275603e0b4027389f5 as 8d1bb1929f3a6655336e3eacacb58422
 
 [ext_resource type="Script" path="res://game/props/bowling/bar_table_lamp.gd" id="ext_1"]
 

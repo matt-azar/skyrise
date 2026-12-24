@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6dd4be782cb3e8963966cd174519985e as d43631ec7fcecba03db36ddebc7d6e64
 
 [ext_resource type="Material" path="res://art/materials/steel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/food_court/food_shelf.gd" id="ext_2"]

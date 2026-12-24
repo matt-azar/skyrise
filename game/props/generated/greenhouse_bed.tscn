@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 7a41cd532e653110a77d3f75becae71d as 4e62b39fd9850775c554017e9c12a53e
 
 [ext_resource type="Script" path="res://game/props/greenhouse/planting.gd" id="ext_1"]
 

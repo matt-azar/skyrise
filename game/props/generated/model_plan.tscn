@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0267a80e181ac9660f72beb1ca49471d as 9a481085d99167e2c97f007cda5a5685
 
 [ext_resource type="Material" path="res://art/materials/pent_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/model_plans.gd" id="ext_2"]

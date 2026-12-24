@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7b140d9bb893384feb4116c102c9ae7b as 0bb88654236a5bedad47ca7060fab381
 
 [ext_resource type="Material" path="res://art/materials/office80_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/trophy_shelf.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c2edc3f44dd70bc04398abcf493c6dae as 1d601273cca18409d17310671bde720b
 
 [ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_walnut.tres" id="ext_2"]

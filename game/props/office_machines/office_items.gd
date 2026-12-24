@@ -44,9 +44,10 @@ static func watch_hands(node: Node, changed: Callable) -> void:
 		changed.call(null)
 		return
 	var hands := Hands.of(player)
-	hands.child_order_changed.connect(func() -> void:
-		if is_instance_valid(node) and node.is_inside_tree():
-			changed.call(hands.item))
+	var look := func() -> void: changed.call(hands.item)
+	hands.child_order_changed.connect(look)
+	# The hands outlive the floor, so stop calling back once the prop is gone.
+	node.tree_exiting.connect(func() -> void: hands.child_order_changed.disconnect(look), CONNECT_ONE_SHOT)
 	changed.call(hands.item)
 
 

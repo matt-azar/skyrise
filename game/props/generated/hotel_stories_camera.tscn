@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2bcfa352619f5c823d15cc7ad806468b as 0e6213ffa5a27f7a7831dd5be3e85a26
 
 [ext_resource type="Script" path="res://game/props/hotel/vance_camera.gd" id="ext_1"]
 

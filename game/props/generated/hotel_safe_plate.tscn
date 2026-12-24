@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 0d671e0c14a0aae50be560520969cfef as 21d88429ef48c55db5ace30e5e14aea0
 
 [ext_resource type="Script" path="res://game/props/hotel/plaque.gd" id="ext_1"]
 

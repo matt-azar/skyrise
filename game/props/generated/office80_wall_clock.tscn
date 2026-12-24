@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3adce412de55f85029199a6000d8b5b4 as 4cfaf4048805b8b25874e11af0cf5795
 
 [ext_resource type="Script" path="res://game/props/office80/office80_wall_clock.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 90fc8cc7ee1ce0fc08164e10b37f6537 as 468bff09192c5caf697e6786c6a88a77
 
 [ext_resource type="Script" path="res://game/props/hotel/kitchen_peek.gd" id="ext_1"]
 

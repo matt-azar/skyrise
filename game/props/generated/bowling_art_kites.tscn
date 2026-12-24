@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 10cf1998db6d8cca2dd9d52b6b003b54 as 736a2871ce031bc73adc15180dfcbd86
 
 [ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/bowling/decor_art_kites.tscn" id="ext_2"]

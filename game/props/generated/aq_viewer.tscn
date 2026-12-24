@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 439b22f4fcd2ef996b80457f2ce38657 as 7d7becf68a5aa897eb6d43f0d540a691
 
 [ext_resource type="Material" path="res://art/materials/aq_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/aq_shop_leather.tres" id="ext_2"]

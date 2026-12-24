@@ -1,0 +1,95 @@
+{
+  "directory": {
+    "name": "directory", "style": "plain", "size": [0.86, 1.2], "paper": "14213d", "ink": "f3ead3", "accent": "e07a2c", "glow": 0.3,
+    "pages": [[
+      { "title": "45", "points": 76 }, { "line": true },
+      { "columns": [["Studio A", "Straight ahead"], ["Studio B", "Right, by the case"], ["Studio C, Green Room", "Right"], ["Newsroom", "Left, or right"], ["Makeup, Dressing Room", "Left"], ["Scene Dock", "Left"]] },
+      { "gap": 12 }, { "title": "46", "points": 76 }, { "line": true },
+      { "columns": [["Control Room", "By the stairs"], ["Tape Library", "Past the stairs"], ["Master Control", "Past the tapes"], ["Balcony, Catwalk", "Off the hall"], ["Foley, Producer", "Far end"]] },
+      { "gap": 24 }, { "text": "For 46, take the stairs behind you, on the left." },
+      { "small": "If the light is on, wait. If it is off, wait a moment longer." }
+    ]]
+  },
+  "guide_week": {
+    "name": "program guide", "style": "letter", "size": [0.17, 0.24], "accent": "c9652a",
+    "pages": [
+      [{ "title": "VESPER WEEK", "center": true, "points": 82 }, { "line": true }, { "text": "Channel 45, New York", "center": true }, { "gap": 60 }, { "text": "Your guide to staying in.", "center": true }, { "gap": 200 }, { "title": "Stay with us.", "center": true, "points": 60 }, { "small": "Free. Please take one and put it back.", "center": true }],
+      [{ "title": "Weekdays" }, { "line": true }, { "columns": [["6:00 am", "First Cup"], ["9:00", "The Good Chair"], ["12:00", "Soup With Marian"], ["2:00", "Harbor Lights"], ["4:00", "Captain Tugboat"], ["5:00", "Quiz Tower"], ["5:59", "Please Stand By"], ["6:00", "EVENING EDITION"], ["7:00", "Two on the Aisle"], ["8:00", "Feature Film"], ["11:00", "Good Night, City"]] }],
+      [{ "title": "Tonight's Film" }, { "line": true }, { "text": "THE LONG ELEVATOR (1961). A man goes up to return an umbrella. 94 minutes, or a little more." }, { "gap": 24 }, { "title": "Saturday" }, { "line": true }, { "columns": [["10:00", "Cartoon Attic"], ["1:00", "Bowling"], ["3:00", "More Bowling"], ["6:00", "EVENING EDITION"], ["9:00", "Dance at the Vesper"]] }]
+    ]
+  },
+  "guide_next": {
+    "name": "next week's guide", "style": "letter", "size": [0.17, 0.24], "accent": "2f6f73",
+    "pages": [
+      [{ "title": "NEXT WEEK", "center": true, "points": 82 }, { "line": true }, { "text": "Channel 45, New York", "center": true }, { "gap": 280 }, { "title": "Stay with us.", "center": true, "points": 60 }],
+      [{ "title": "Weekdays" }, { "line": true }, { "columns": [["6:00 am", "Please Stand By"], ["9:00", "Please Stand By"], ["12:00", "Soup With Marian"], ["2:00", "Please Stand By"], ["5:59", "Please Stand By"], ["6:00", "EVENING EDITION"], ["6:30", "See above"]] }, { "gap": 30 }, { "hand": "Printer says this is what we sent.  - T." }]
+    ]
+  },
+  "guide_new": {
+    "name": "new season guide", "style": "letter", "size": [0.17, 0.24], "accent": "14213d", "paper": "e2d0a0",
+    "pages": [
+      [{ "title": "NEW THIS SEASON", "center": true, "points": 70 }, { "line": true }, { "gap": 20 }, { "title": "Lamplighter" }, { "text": "She keeps the lights on. He keeps count." }, { "title": "Doorman and Son" }, { "text": "They have never seen the 13th floor." }, { "title": "Quiz Tower" }, { "text": "Answer up. The tower goes higher every week." }],
+      [{ "title": "Returning" }, { "line": true }, { "title": "Captain Tugboat" }, { "text": "The Captain is back. The boat is on its way." }, { "title": "Two on the Aisle" }, { "text": "Critics who agree about nothing except the popcorn." }, { "title": "Evening Edition" }, { "text": "At six. It has always been at six." }]
+    ]
+  },
+  "guest_rules": {
+    "name": "visitor notice", "style": "plain", "size": [0.2, 0.15], "accent": "c9652a",
+    "pages": [[{ "title": "Welcome" }, { "text": "1. Sign the book.  2. Pin on a badge.  3. Press the buzzer and go in." }, { "small": "Badges need not be returned. They come back." }]]
+  },
+  "rundown": {
+    "name": "tonight's rundown", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "EVENING EDITION" }, { "line": true },
+      { "columns": [["6:00", "Open. Star sinks."], ["6:01", "WINDOW (see board)"], ["6:07", "Parade, film"], ["6:11", "Ferry"], ["6:14", "Weather: dusk"], ["6:19", "Whale"], ["6:24", "Sport: called"], ["6:28", "Kicker: bakery"], ["6:29", "\"Stay with us.\""]] },
+      { "gap": 10 }, { "hand": "Lead with the window. Don't explain it. Just say it's on." }
+    ]]
+  },
+  "style": {
+    "name": "style sheet", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "HOW WE WRITE IT" }, { "line": true },
+      { "text": "Short words. Then stop." }, { "text": "Say what was seen. Do not say what it was." }, { "text": "It is always 5:59 in the first draft." },
+      { "text": "No ghosts. Write \"tenants.\"" }, { "text": "Never write \"nobody.\" Write \"no one yet.\"" },
+      { "gap": 14 }, { "hand": "Type first. The machines will catch up." }
+    ]]
+  },
+  "ivy_note": {
+    "name": "yellow note", "style": "note", "size": [0.1, 0.1],
+    "pages": [[{ "text": "Read your last line. I'd cut the second half." }, { "text": "- Ivy", "points": 60 }]]
+  },
+  "call_log": {
+    "name": "call log", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "CALLS, TODAY" }, { "line": true },
+      { "columns": [["5:59", "Window. Tenth Ave."], ["5:59", "Window. E. 40th"], ["5:59", "Wrong number (bakery)"], ["5:59", "Window. Would not say where"], ["5:59", "Weather, to confirm dusk"], ["5:59", "Breathing. Polite."], ["5:59", "Window. Asked us to wave"]] },
+      { "gap": 14 }, { "hand": "Did anyone wave?" }
+    ]]
+  },
+  "file_1961": {
+    "name": "1961 clipping", "style": "newspaper", "size": [0.2, 0.26],
+    "pages": [[{ "title": "A LIGHT LEFT ON", "center": true }, { "line": true }, { "text": "Residents of the West Forties report a lamp burning in a window high above the street, where last month there was only scaffolding." }, { "text": "The builders say no lamp has been fitted. The tower is to have forty-four floors, or thereabouts." }, { "gap": 12 }, { "small": "Filed: WINDOW. See also 1934, 1948, next year." }]]
+  },
+  "file_plans": {
+    "name": "floor list", "style": "blueprint", "size": [0.26, 0.2],
+    "pages": [[{ "title": "SCHEDULE OF FLOORS" }, { "columns": [["43", "Offices"], ["44", "Mechanical"], ["45", ""], ["46", ""], ["47", "Mechanical"]] }, { "small": "Drawn blank at the owner's request." }]]
+  },
+  "file_expenses": {
+    "name": "expense form", "style": "typed", "size": [0.21, 0.2],
+    "pages": [[{ "title": "EXPENSES" }, { "line": true }, { "columns": [["Taxi, to the window", "$4.10"], ["Taxi, back", "none found"], ["Rolls", "$1.20"], ["Lamp bulb", "$0.45"]] }, { "stamp": "APPROVED" }]]
+  },
+  "file_staff": {
+    "name": "night list", "style": "typed", "size": [0.21, 0.24],
+    "pages": [[{ "title": "NIGHT DESK" }, { "line": true }, { "columns": [["Mon", "Ivy"], ["Tue", "Ivy"], ["Wed", "Ivy"], ["Thu", "Ivy"], ["Fri", "You"]] }, { "gap": 16 }, { "small": "Swaps must be agreed by both parties." }]]
+  },
+  "evening_paper": {
+    "name": "evening paper", "style": "newspaper", "size": [0.3, 0.4],
+    "pages": [[
+      { "title": "The Evening Lamp", "center": true, "points": 74 }, { "line": true }, { "small": "FINAL EDITION. ONE PENNY LESS THAN YOU THINK.", "center": true }, { "line": true },
+      { "title": "WINDOW LIT", "center": true, "points": 66 },
+      { "text": "A window high in the West Forties was lit again last night. Neighbors have grown fond of it. The landlord has asked that nobody count the floors." },
+      { "text": "Asked how long it had been on, one resident said, \"Since we moved in.\" Asked when that was, he said, \"Dusk.\"" },
+      { "gap": 10 }, { "line": true }, { "title": "Also Inside", "points": 40 },
+      { "text": "Weather: dusk. Tides: in. Tuba found, page 5. Crossword: 45 across is still open." }
+    ]]
+  }
+}

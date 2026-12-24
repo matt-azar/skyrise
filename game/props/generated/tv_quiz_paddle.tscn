@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d9def1f725ea588768716b3324679d60 as 6a9d2948a85684e310eeb41d453a1c91
+
+[ext_resource type="Script" path="res://game/props/tv_studio/quiz/quiz_paddle.gd" id="ext_1"]
+
+[node name="TvQuizPaddle" type="StaticBody3D" unique_id=1680712081]
+script = ExtResource("ext_1")
