@@ -4369,22 +4369,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 0, -3.75)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.4, 0, -3.75)
 
 [node name="BooksCounter_1_1" parent="Props" unique_id=369075654 instance=ExtResource("ext_146")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -27.2, 0, 0.8)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -27.95, 0, 0.8)
 
 [node name="BooksCounter_2_1" parent="Props" unique_id=369076743 instance=ExtResource("ext_146")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.25, 0, 0.8)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -26, 0, 0.8)
 
 [node name="BooksPaper0" parent="Props" unique_id=1635984238 instance=ExtResource("ext_113")]
-transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -27.7, 0.97, 0.8)
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -28.4, 0.97, 0.8)
 
 [node name="BooksPaper1" parent="Props" unique_id=1635984239 instance=ExtResource("ext_113")]
-transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -26.8, 0.97, 0.75)
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -27.5, 0.97, 0.75)
 
 [node name="BooksPaper2" parent="Props" unique_id=1635984240 instance=ExtResource("ext_113")]
-transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -25.3, 0.97, 0.85)
+transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -26, 0.97, 0.85)
 
 [node name="BooksPaper3" parent="Props" unique_id=1635984241 instance=ExtResource("ext_113")]
-transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, -24.8, 0.97, 0.8)
+transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, -25.5, 0.97, 0.8)
 
 [node name="BooksPaper4" parent="Props" unique_id=1635984242 instance=ExtResource("ext_113")]
 transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, -20.9, 0.97, 0.85)

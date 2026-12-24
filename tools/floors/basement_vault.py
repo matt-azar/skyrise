@@ -431,7 +431,7 @@ surface=[
 more=[
     # Bookkeeping, the president and the guard
     P("books_desk_4","vault_high_desk",-24.5,-3.0,180),P("books_desk_5","vault_high_desk",-21.4,-3.0,180),P("books_stool_4","vault_stool",-24.5,-3.75),P("books_stool_5","vault_stool",-21.4,-3.75),
-    P("books_counter","vault_teller_desk",-27.2,.8,180,rep=(2,1,1.95,0)),*[P(f"books_paper_{i}","vault_paper_stack",x,z,yaw,y) for i,(x,z,yaw,y) in enumerate([(-27.7,.8,10,.97),(-26.8,.75,80,.97),(-25.3,.85,170,.97),(-24.8,.8,95,.97),(-20.9,.85,5,.97),(-27.6,-1.9,30,0),(-29.4,-2.4,0,0),(-29.35,-2.75,70,0)])],
+    P("books_counter","vault_teller_desk",-27.95,.8,180,rep=(2,1,1.95,0)),*[P(f"books_paper_{i}","vault_paper_stack",x,z,yaw,y) for i,(x,z,yaw,y) in enumerate([(-28.4,.8,10,.97),(-27.5,.75,80,.97),(-26.0,.85,170,.97),(-25.5,.8,95,.97),(-20.9,.85,5,.97),(-27.6,-1.9,30,0),(-29.4,-2.4,0,0),(-29.35,-2.75,70,0)])],
     P("books_rack","hotel_coat_stand",-19.6,-.4,120),P("books_clock","wall_clock",-24.5,-8.45,0,3.05,scale=.9),
     P("manager_table","vault_checkers_table",-10,-2.6,15),P("manager_chair_c","hotel_armchair",-10.9,-2.1,120),P("manager_chair_d","hotel_armchair",-9.1,-3.2,300),P("manager_table_lamp","hotel_bankers_lamp",-10,-2.6,40,.74),
     P("manager_stove","vault_stove",-18.4,-7.9,60,prompt="Open the stove",noise="greenhouse_creak",size=[.7,.9,.7],at=[0,.45,0],says=["One drawer's worth of ash, and a corner that says ...DO NOT WORRY."]),
