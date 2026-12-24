@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/east16/ladder.gd" id="ext_1"]
+
+[node name="MallE16Ladder" type="StaticBody3D" unique_id=1675061170]
+script = ExtResource("ext_1")
