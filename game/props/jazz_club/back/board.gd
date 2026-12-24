@@ -72,7 +72,7 @@ func _line(text: String, at: Vector3, who: String, i: int) -> Label3D:
 func _show(id: String) -> void:
 	var done := id in written
 	var color := Color(String(HANDS[BY.get(id, "dolly")][2]))
-	color.a = 0.92 if done else 0.11
+	color.a = 0.92 if done else 0.075
 	_lines[id].modulate = color
 
 

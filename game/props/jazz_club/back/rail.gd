@@ -133,10 +133,9 @@ func _jacket(on: Node3D, whose: String) -> void:
 	for side: float in [-1.0, 1.0]:
 		made.lathe([Vector2(0.044, -0.6), Vector2(0.05, -0.32), Vector2(0.058, -0.06), Vector2(0.05, 0.0), Vector2(0.02, 0.028), Vector2(0, 0.03)], Vector3(side * 0.205, -0.12, 0), navy, Vector3(0, 0, side * 5), 14)
 		made.cylinder(0.046, 0.035, Vector3(side * 0.252, -0.655, 0), "#e8e4da r0.8", Vector3(0, 0, side * 5), 14)
-		# Shawl lapels in coral, down to one button.
-		made.prism(PackedVector2Array([Vector2(side * 0.004, -0.46), Vector2(side * 0.07, -0.24), Vector2(side * 0.075, -0.14), Vector2(side * 0.045, -0.06), Vector2(side * 0.028, -0.08)]), 0.008, Vector3(0, 0, 0.094), "#d9694f r0.45", Vector3(3, 0, 0))
+		# A shawl collar in coral, down to one button.
+		made.tube([Vector3(side * 0.045, -0.045, -0.02), Vector3(side * 0.06, -0.06, 0.03), Vector3(side * 0.085, -0.14, 0.082), Vector3(side * 0.075, -0.26, 0.099), Vector3(side * 0.035, -0.39, 0.104), Vector3(side * 0.003, -0.48, 0.1)], 0.019, "#d9694f r0.45", 8)
 	made.ball(Vector3(0.018, 0.018, 0.01), Vector3(0.006, -0.49, 0.103), "#b8924e r0.32 m0.9", Vector3.ZERO, 10)
-	made.prism(PackedVector2Array([Vector2(-0.035, -0.08), Vector2(0.035, -0.08), Vector2(0.004, -0.43)]), 0.004, Vector3(0, 0, 0.09), "#e8e4da r0.8", Vector3(3, 0, 0))
 	made.box(Vector3(0.05, 0.02, 0.005), Vector3(-0.1, -0.3, 0.098), "#e8e4da r0.8", Vector3(4, -14, 0))
 	put(made, cloth)
 	part(LullBackCloth.skirt([Vector2(0.225, -0.78), Vector2(0.212, -0.5), Vector2(0.21, -0.28), Vector2(0.215, -0.16), Vector2(0.17, -0.09), Vector2(0.07, -0.05), Vector2(0.05, -0.04)], Vector2(1, 0.44), 6, 0.04, Blocks.material(navy)), Vector3.ZERO, cloth)

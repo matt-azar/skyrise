@@ -19,8 +19,9 @@ const BARS: Array[Array] = [
 ## His next four bars. With an answer to work from, he says it back first, then bends it.
 static func phrase(level: int, answer: Array, dice: RandomNumberGenerator) -> Array:
 	var bars: Array = BARS[clampi(level, 0, BARS.size() - 1)]
-	var a: Array = bars[dice.randi() % bars.size()]
-	var b: Array = bars[dice.randi() % bars.size()]
+	var pick := dice.randi() % bars.size()
+	var a: Array = bars[pick]
+	var b: Array = bars[(pick + 1 + dice.randi() % (bars.size() - 1)) % bars.size()]
 	var made: Array = []
 	if answer.size() < 3:
 		for bar: int in 4:

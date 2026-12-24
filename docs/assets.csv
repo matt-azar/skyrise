@@ -3506,3 +3506,51 @@ art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Ma
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
 art/textures/jazz_carpet/color.jpg,"The club's carpet, drawn by tools/jazz_club/carpet.py",Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_box.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_hat.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_horn_1.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_horn_2.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_horn_3.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_horn_open.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_horn_phrase.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_horn_stuck.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_pad_0.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_pad_1.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_pad_2.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_pad_buzz.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_pad_rim.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_pad_soft.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_pipe.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_polish.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_press.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_reed_good.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_reed_hard.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_reed_thin.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_sax_good.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_sax_leak.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_shave.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_brush_0.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_brush_1.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_brush_2.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_heel_0.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_heel_1.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_heel_2.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_heel_3.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_slide.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_stamp_0.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_stamp_1.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_toe_0.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_toe_1.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_toe_2.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_tap_toe_3.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_thread.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_back_valve.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_back_hiss.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_back_surface.ogg,Made by tools/audio/jazz_back.py,Made for Skyrise,Skyrise,Own work
+art/music/jazz_back/down_home.ogg,"Down Home Blues, Okeh, 1921, trimmed and made mono",https://archive.org/details/78_down-home-blues_mamie-smith-and-her-jazz-band-tom-delaney_gbia0295930a,Mamie Smith and Her Jazz Band,"Public domain in the US (recording published 1921, before 1926)"
+art/music/jazz_back/ny_glide.ogg,"The New York Glide, Cardinal, 1921, trimmed and made mono",https://archive.org/details/78_the-new-york-glide_ethel-waters-alburys-blue-and-jazz-seven-tom-delaney_gbia0275389b,Ethel Waters with Albury's Blue and Jazz Seven,"Public domain in the US (recording published 1921, before 1926)"
+art/music/jazz_back/chirping.ogg,"Chirping the Blues, Paramount, 1923, trimmed and made mono",https://archive.org/details/78_chirping-the-blues_alberta-hunter-fletcher-henderson_gbia0418706a,Alberta Hunter with Fletcher Henderson,"Public domain in the US (recording published 1923, before 1926)"
+art/music/jazz_back/stomp.ogg,"New Orleans Stomp, Columbia 13003-D, 1923, trimmed and made mono",https://archive.org/details/king-olivers-jazz-band-new-orleans-stomp-shimmy-one-step-columbia-13003-d-81304-,King Oliver's Jazz Band,"Public domain in the US (recording published by 1925)"
+art/music/jazz_back/careless.ogg,"Careless Love Blues, Columbia, 1925, trimmed and made mono",https://archive.org/details/bessie-smith-careless-love-blues,Bessie Smith,"Public domain in the US (recording published 1925, before 1926)"
+art/voices/jazz_back/,"Little Hatch and the band room's telephone, made by tools/audio/voices.py with Kokoro-82M (Apache 2.0)",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/jazz_back/slate.jpg,"The band room's blackboard, drawn by tools/jazz_club/back.py",Made for Skyrise,Skyrise,Own work

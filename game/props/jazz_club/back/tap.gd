@@ -72,8 +72,8 @@ func _ready() -> void:
 		shoe.scale.x = side
 		shoe.rotation.y = -side * 0.16
 		var leg := BowlingAssembly.new()
-		leg.lathe([Vector2(0.07, 0.07), Vector2(0.068, 0.2), Vector2(0.078, 0.5), Vector2(0.085, 0.62)], Vector3(0, 0, 0.055), "#1b1d2a r0.9", Vector3(6, 0, 0), 16)
-		leg.lathe([Vector2(0.071, 0.068), Vector2(0.073, 0.07), Vector2(0.072, 0.105), Vector2(0.069, 0.106)], Vector3(0, 0, 0.055), "#141622 r0.9", Vector3(6, 0, 0), 16)
+		leg.tube([Vector3(0, 0.1, 0.055), Vector3(0, 0.3, 0.09), Vector3(0, 0.62, 0.25), Vector3(-side * 0.02, 0.95, 0.52), Vector3(-side * 0.03, 1.0, 0.75)], 0.072, "#2c3049 r0.9", 16)
+		leg.lathe([Vector2(0.071, 0.068), Vector2(0.073, 0.07), Vector2(0.072, 0.105), Vector2(0.069, 0.106)], Vector3(0, 0, 0.055), "#232740 r0.9", Vector3(8, 0, 0), 16)
 		put(leg, foot)
 		foot.hide()
 		_feet.append(foot)
