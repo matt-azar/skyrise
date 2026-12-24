@@ -18,9 +18,9 @@
     {"id":"porthole","name":"The Porthole","storey":2,"at":[8.45,3.75,14.55],"aim":[14.0,1.1,5.0]},
     {"id":"chapel","name":"Chapel","storey":2,"at":[19.55,3.75,-5.45],"aim":[14.0,1.1,-10.0]},
     {"id":"balcony","name":"Balcony","storey":3,"look":"wall","yaw":-90.0,"at":[-8.14,3.1,14.55],"aim":[-14.0,1.1,0.0]},
-    {"id":"deck","name":"Oasis deck","storey":3,"look":"wall","yaw":90.0,"at":[-7.9,3.1,14.55],"aim":[0.0,1.1,8.15]},
+    {"id":"deck","name":"Oasis deck","storey":3,"look":"wall","yaw":0.0,"at":[6.5,3.1,1.42],"aim":[-2.0,1.0,9.0]},
     {"id":"pool","name":"Pool","storey":3,"look":"wall","yaw":180.0,"at":[8.45,3.1,14.85],"aim":[14.0,1.1,5.0]},
-    {"id":"boneyard","name":"Sign yard","storey":3,"look":"wall","yaw":90.0,"at":[-7.9,3.1,-5.45],"aim":[0.0,1.1,-10.0]},
-    {"id":"signs","name":"Sign lane","storey":3,"look":"wall","yaw":90.0,"at":[8.1,3.1,-5.45],"aim":[14.0,1.1,-10.0]}
+    {"id":"workshop","name":"Sign workshop","storey":3,"look":"wall","yaw":90.0,"at":[-7.9,3.1,-5.45],"aim":[0.0,1.1,-10.0]},
+    {"id":"sign_yard","name":"Sign yard","storey":3,"look":"wall","yaw":90.0,"at":[8.1,3.1,-5.45],"aim":[14.0,1.1,-10.0]}
   ]
 }
