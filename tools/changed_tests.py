@@ -17,6 +17,7 @@ OTHER_NAMES = {
     "lobby": ["mezzanine"],
     "office": ["kitchen", "computers", "office_machines"],
     "mall": ["food_court", "food"],
+    "moby_dick": ["moby"],
     "theater": ["kinema", "trick", "feature"],
     "tv_studio": ["tv"],
 }
