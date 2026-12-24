@@ -1,0 +1,138 @@
+{
+	"lines": {
+		"c1_hot": {
+			"voice": "bm_daniel",
+			"text": "That you have wrong’d me doth appear in this:\nYou have condemn’d and noted Lucius Pella\nFor taking bribes here of the Sardians;",
+			"speed": 1.05,
+			"say": "That you have wrong'd me doth appear in this: You have condemn'd and noted Lucius Pella For taking bribes here of the Sardians;"
+		},
+		"c1_cool": {
+			"voice": "bm_daniel",
+			"text": "Most noble brother, you have done me wrong.",
+			"say": "Most noble brother, you have done me wrong."
+		},
+		"b1_hot": {
+			"voice": "bm_lewis",
+			"text": "Let me tell you, Cassius, you yourself\nAre much condemn’d to have an itching palm,",
+			"speed": 1.05,
+			"say": "Let me tell you, Cassius, you yourself Are much condemn'd to have an itching palm,"
+		},
+		"b1_cool": {
+			"voice": "bm_lewis",
+			"text": "You wrong’d yourself to write in such a case.",
+			"say": "You wrong'd yourself to write in such a case."
+		},
+		"c2_hot": {
+			"voice": "bm_daniel",
+			"text": "I an itching palm!\nYou know that you are Brutus that speak this,\nOr, by the gods, this speech were else your last.",
+			"speed": 1.1,
+			"say": "I an itching palm! You know that you are Brutus that speak this, Or, by the gods, this speech were else your last."
+		},
+		"c2_cool": {
+			"voice": "bm_daniel",
+			"text": "In such a time as this it is not meet\nThat every nice offence should bear his comment.",
+			"say": "In such a time as this it is not meet That every nice offence should bear his comment."
+		},
+		"b2_hot": {
+			"voice": "bm_lewis",
+			"text": "I had rather be a dog, and bay the moon,\nThan such a Roman.",
+			"speed": 1.05,
+			"say": "I had rather be a dog, and bay the moon, Than such a Roman."
+		},
+		"b2_cool": {
+			"voice": "bm_lewis",
+			"text": "Remember March, the Ides of March remember:\nDid not great Julius bleed for justice’ sake?",
+			"say": "Remember March, the Ides of March remember: Did not great Julius bleed for justice' sake?"
+		},
+		"c3_hot": {
+			"voice": "bm_daniel",
+			"text": "I am a soldier, I,\nOlder in practice, abler than yourself\nTo make conditions.",
+			"speed": 1.1,
+			"say": "I am a soldier, I, Older in practice, abler than yourself To make conditions."
+		},
+		"c3_cool": {
+			"voice": "bm_daniel",
+			"text": "Urge me no more, I shall forget myself;",
+			"say": "Urge me no more, I shall forget myself;"
+		},
+		"b3_hot": {
+			"voice": "bm_lewis",
+			"text": "Away, slight man!",
+			"speed": 1.05,
+			"say": "Away, slight man!"
+		},
+		"b3_cool": {
+			"voice": "bm_lewis",
+			"text": "Must I give way and room to your rash choler?\nShall I be frighted when a madman stares?",
+			"say": "Must I give way and room to your rash choler? Shall I be frighted when a madman stares?"
+		},
+		"c4_hot": {
+			"voice": "bm_daniel",
+			"text": "When Caesar liv’d, he durst not thus have mov’d me.",
+			"speed": 1.1,
+			"say": "When Caesar liv'd, he durst not thus have mov'd me."
+		},
+		"c4_cool": {
+			"voice": "bm_daniel",
+			"text": "I said, an elder soldier, not a better:\nDid I say better?",
+			"say": "I said, an elder soldier, not a better: Did I say better?"
+		},
+		"b4_hot": {
+			"voice": "bm_lewis",
+			"text": "There is no terror, Cassius, in your threats,\nFor I am arm’d so strong in honesty,\nThat they pass by me as the idle wind,",
+			"speed": 1.05,
+			"say": "There is no terror, Cassius, in your threats, For I am arm'd so strong in honesty, That they pass by me as the idle wind,"
+		},
+		"b4_cool": {
+			"voice": "bm_lewis",
+			"text": "I did send to you\nFor certain sums of gold, which you denied me;",
+			"say": "I did send to you For certain sums of gold, which you denied me;"
+		},
+		"c5_hot": {
+			"voice": "bm_daniel",
+			"text": "There is my dagger,\nAnd here my naked breast;",
+			"speed": 1.05,
+			"say": "There is my dagger, And here my naked breast;"
+		},
+		"c5_cool": {
+			"voice": "bm_daniel",
+			"text": "A friend should bear his friend’s infirmities;\nBut Brutus makes mine greater than they are.",
+			"say": "A friend should bear his friend's infirmities; But Brutus makes mine greater than they are."
+		},
+		"b5_hot": {
+			"voice": "bm_lewis",
+			"text": "A flatterer’s would not, though they do appear\nAs huge as high Olympus.",
+			"say": "A flatterer's would not, though they do appear As huge as high Olympus."
+		},
+		"b5_cool": {
+			"voice": "bm_lewis",
+			"text": "Sheathe your dagger.\nBe angry when you will, it shall have scope;",
+			"speed": 0.92,
+			"say": "Sheathe your dagger. Be angry when you will, it shall have scope;"
+		},
+		"c6": {
+			"voice": "bm_daniel",
+			"text": "Do you confess so much? Give me your hand.",
+			"speed": 0.92,
+			"say": "Do you confess so much? Give me your hand."
+		},
+		"b6": {
+			"voice": "bm_lewis",
+			"text": "When I spoke that, I was ill-temper’d too.",
+			"speed": 0.9,
+			"say": "When I spoke that, I was ill-temper'd too."
+		},
+		"b7": {
+			"voice": "bm_lewis",
+			"text": "And my heart too.",
+			"speed": 0.88,
+			"say": "And my heart too."
+		},
+		"c7": {
+			"voice": "bm_daniel",
+			"text": "O Brutus!",
+			"speed": 0.88,
+			"say": "O Brutus!"
+		}
+	}
+}
