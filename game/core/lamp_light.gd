@@ -14,6 +14,7 @@ const POINTS := 20000 ## At most. A floor with a long tunnel gets a wider grid.
 const THIN := 1.0 ## Narrower things never count as long: nobody sees that a rope is lit evenly.
 const OUTSIDE := 60.0 ## Nor do longer ones, which are painted views larger than the tower.
 const NEAREST := 0.5 # A lamp is no brighter than at this distance.
+const CAMERAS := (1 << RoomReflections.FIRST_BIT) - 1
 const LIVE_LAYER := 1 << 14 ## Things on this render layer still get the lamps near them.
 ## These floors switch or replace their baked lamps while the player is there.
 const SWITCHED: Array[String] = ["yellow", "basement_plant", "basement_deep"]
@@ -26,7 +27,8 @@ static var _unshaded := RegEx.create_from_string("render_mode[^;]*\\bunshaded\\b
 
 var _lightmap: LightmapGI
 var _lamps: Array[Light3D] = []
-var _layers: Dictionary[Light3D, int] = {} # What each lamp was on, with its storey from RoomReflections.
+var _layers: Dictionary[Light3D, int] = {} # What each lamp was on.
+var _copies: Dictionary[Light3D, Light3D] = {} # Of lamps near something long, which only it gets.
 var _baked: Dictionary[Node, bool] = {}
 var _big: Dictionary[GeometryInstance3D, Vector3] = {} # And where each was.
 var _new: Array[Node] = []
@@ -63,9 +65,13 @@ static func start(root: Node3D, lightmap: LightmapGI, found: Dictionary) -> Lamp
 
 ## Gives the lamps back.
 func stop() -> void:
+	# First, while the long things are still on their layer. Godot crashes if a light
+	# leaves after what it was lighting has gone off the layers it lights.
+	for lamp: Light3D in _copies:
+		remove_child(_copies[lamp])
+		_copies[lamp].free()
 	for lamp: Light3D in _layers:
 		lamp.layers = _layers[lamp]
-		lamp.light_cull_mask = 0xFFFFFFFF
 	for thing: Variant in _big:
 		if is_instance_valid(thing):
 			(thing as GeometryInstance3D).layers &= ~LIVE_LAYER
@@ -132,11 +138,13 @@ func take_in(thing: GeometryInstance3D) -> void:
 
 
 ## Call after take_in() has had everything.
+##
+## Godot draws reflections without the baked light, so they need the lamps. They alone
+## see the layers above a camera's 20, where RoomReflections puts each storey.
 func take_lamps() -> void:
 	for lamp: Light3D in _lamps:
 		_layers[lamp] = lamp.layers
-		lamp.light_cull_mask = LIVE_LAYER
-		lamp.layers = 0 # No camera draws it.
+		lamp.layers &= ~CAMERAS
 	for thing: GeometryInstance3D in _big:
 		_add_big(thing)
 
@@ -144,10 +152,18 @@ func take_lamps() -> void:
 func _add_big(thing: GeometryInstance3D) -> void:
 	_big[thing] = thing.global_position
 	var box := thing.global_transform * thing.get_aabb()
-	for lamp: Light3D in _lamps:
+	for lamp: Light3D in _layers:
 		var at := lamp.global_position
-		if lamp.layers == 0 and at.distance_to(at.clamp(box.position, box.end)) < lamp.get_param(Light3D.PARAM_RANGE):
-			lamp.layers = _layers[lamp]
+		if not _copies.has(lamp) and at.distance_to(at.clamp(box.position, box.end)) < lamp.get_param(Light3D.PARAM_RANGE):
+			var copy := lamp.duplicate(0) as Light3D
+			for child: Node in copy.get_children(): # Its panel.
+				copy.remove_child(child)
+				child.free()
+			copy.layers = 1
+			copy.light_cull_mask = LIVE_LAYER
+			add_child(copy)
+			copy.global_transform = lamp.global_transform
+			_copies[lamp] = copy
 
 
 static func _is_shaded(thing: GeometryInstance3D) -> bool:

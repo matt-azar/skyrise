@@ -54,7 +54,7 @@ func test_lamps_come_and_go_with_the_graphics() -> void:
 	var layers := lamps.map(func(lamp: Light3D) -> int: return lamp.layers)
 	var before := Settings.graphics
 	Settings.set_graphics(2)
-	check(lamps.any(func(lamp: Light3D) -> bool: return lamp.layers == 0), "every lamp is still drawn on Low")
+	check(lamps.any(func(lamp: Light3D) -> bool: return lamp.layers & 1 == 0 and lamp.layers != 0), "lamps on Low are not for reflections only")
 	var made := MeshInstance3D.new()
 	made.mesh = BoxMesh.new()
 	game.floors.floor_root.add_child(made)
@@ -68,7 +68,6 @@ func test_lamps_come_and_go_with_the_graphics() -> void:
 	await get_tree().process_frame
 	check(not game.floors.floor_root.has_node(^"LampLight"), "the grid stays on High")
 	equal(lamps.map(func(lamp: Light3D) -> int: return lamp.layers), layers, "the lamps' layers on High again")
-	check(lamps.all(func(lamp: Light3D) -> bool: return lamp.light_cull_mask & 1), "a lamp lights nothing on High")
 	Settings.set_graphics(before)
 
 
