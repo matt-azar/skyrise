@@ -14,7 +14,8 @@ signal tier_switched(tier: int, on: bool)
 const GROUP := &"security_net"
 const TIERS := 4
 const SIDES := 24
-const SCREENS := 9 # In each cell.
+const SCREENS := 12 # In each cell.
+const ROOMY := 9 # As many cameras as a cell gets while there are cells to spare.
 const THUMB := Vector2i(320, 200)
 
 ## Every camera in the building, as `Cctv.all` gives them. The elevator's comes last.
@@ -64,15 +65,14 @@ func _exit_tree() -> void:
 
 
 ## Divides cameras among cells, as the first of each and how many. Each floor has
-## its own cells while there are enough. Then the neighbors with the fewest cameras
-## move in together.
+## its own cells while there are enough, with more cameras in each as they run out.
+## Then the neighbors with the fewest cameras move in together.
 static func share(all: Array[Dictionary], slots: int) -> Array[Vector2i]:
 	var groups: Array[Vector2i] = []
-	for i: int in all.size():
-		if groups.is_empty() or groups[-1].y == SCREENS or all[i].floor != all[i - 1].floor:
-			groups.append(Vector2i(i, 1))
-		else:
-			groups[-1].y += 1
+	for most: int in range(ROOMY, SCREENS + 1):
+		groups = _by_floor(all, most)
+		if groups.size() <= slots:
+			break
 	while groups.size() > slots:
 		var best := -1
 		for i: int in groups.size() - 1:
@@ -86,6 +86,22 @@ static func share(all: Array[Dictionary], slots: int) -> Array[Vector2i]:
 			break
 		groups[best].y += groups[best + 1].y
 		groups.remove_at(best + 1)
+	return groups
+
+
+## Each floor's cameras in as few cells as `most` in each allows, evenly.
+static func _by_floor(all: Array[Dictionary], most: int) -> Array[Vector2i]:
+	var groups: Array[Vector2i] = []
+	var first := 0
+	for i: int in all.size():
+		if i + 1 < all.size() and all[i + 1].floor == all[i].floor:
+			continue
+		var count := i + 1 - first
+		var parts := ceili(count / float(most))
+		for part: int in parts:
+			var from := count * part / parts
+			groups.append(Vector2i(first + from, count * (part + 1) / parts - from))
+		first = i + 1
 	return groups
 
 
