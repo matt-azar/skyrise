@@ -19,11 +19,11 @@ const BOLT := Vector3(0.118, 0.64, 0.2)
 ## The bolts that move: row, place, name and cloth. The first one opens the shelves.
 const PULLS: Array[Array] = [
 	[1, 5, "midnight velvet", "#1c2c74 r0.6", ""],
-	[1, 2, "calico", "jazz_front_calico", "Calico. It coughs."],
-	[1, 7, "tweed", "jazz_front_tweed", "Tweed. Nobody has pulled this since the war."],
-	[2, 3, "dotted Swiss", "jazz_front_dots", "Dotted Swiss. The dust has dots of its own."],
-	[2, 6, "ticking", "jazz_front_ticking", "Mattress ticking. It isn’t."],
-	[0, 4, "gingham", "jazz_front_gingham", "Gingham. The dust is deeper than the check."],
+	[1, 2, "calico", "jazz_front_calico", "Calico. It is dusty."],
+	[1, 7, "tweed", "jazz_front_tweed", "Tweed. It is dusty."],
+	[2, 3, "dotted Swiss", "jazz_front_dots", "Dotted Swiss. It is dusty."],
+	[2, 6, "ticking", "jazz_front_ticking", "Mattress ticking. It is dusty."],
+	[0, 4, "gingham", "jazz_front_gingham", "Gingham. It is dusty."],
 ]
 const WORDS: Dictionary[String, String] = {
 	"monday": "“Nine patch.”", "tuesday": "“Cut on the bias.”", "wednesday": "“Blind hem.”",
@@ -277,9 +277,9 @@ func _on_knock() -> void:
 		_let_in("raid", "")
 		return
 	if let_in > 0 and club != null and club.has_marked("password") and let_in % 3 != 0:
-		_let_in("again_%d" % (let_in % 2 + 1), "")
+		_let_in("again", "")
 		return
-	_voice.speak("jazz_front/ask_%d" % (let_in % 3 + 1))
+	_voice.speak("jazz_front/ask")
 	var others: Array[String] = ["monday", "wednesday", "friday", "saturday"]
 	others.shuffle()
 	_answers = [RIGHT, "thursday", others[0]]
@@ -296,7 +296,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if picked < 0 or picked >= _answers.size() or not asking:
 		return
 	get_viewport().set_input_as_handled()
-	_let_in(_answers[picked], _answers[picked])
+	var said: String = _answers[picked]
+	_let_in("right" if said == RIGHT else "looking" if said == "looking" else "wrong", said)
 
 
 func _process(delta: float) -> void:

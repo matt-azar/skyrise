@@ -6,8 +6,8 @@ extends Prop
 const PAGE := Vector2(0.27, 0.322)
 const LEAVES := 4 # Spreads of two pages.
 const NOTES: Array[String] = [
-	"Butterick Fashions, March 1928. The month the shop opened.",
-	"Somebody has penciled hems on half of these.",
+	"Butterick Fashions, March 1928.",
+	"Hem lengths are penciled in the margin.",
 	"A ticket stub marks the place.",
 	"“Are you still sixteen? In figure, if not in fact?”",
 ]

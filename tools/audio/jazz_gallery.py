@@ -31,25 +31,6 @@ def tune(up=0):
     return notes
 
 
-def hum(note, seconds, loud):
-    """Somebody humming with their mouth shut."""
-    t = times(seconds + 0.12)
-    drift = np.cumsum(dice.normal(0, 1, len(t)))
-    drift = band(drift, 0.5, 6, 1) if len(t) > RATE // 2 else drift * 0
-    drift /= np.max(np.abs(drift)) + 1e-9
-    f = hertz(note) * (1 + 0.007 * np.sin(2 * np.pi * 5.1 * t) * np.minimum(t / 0.5, 1) + 0.004 * drift - 0.05 * np.exp(-t * 16))
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    x = sum(np.sin(k * phase) * w for k, w in ((1, 1), (2, 0.42), (3, 0.16), (4, 0.09), (5, 0.03)))
-    breath = band(noise(len(t) / RATE + 0.01)[: len(t)], 400, 1800) * 0.03
-    return shape((x + breath) * loud, 0.07, 0.11)
-
-
-def jazz_gallery_hum():
-    x = play(hum, tune(-5), 76, 32)
-    x = band(np.tanh(x * 1.4), 320, 2900, 3) + band(noise(len(x) / RATE), 500, 3000)[: len(x)] * 0.012
-    return shape(np.concatenate([x, silence(0.4)]), 0.3, 0.6)
-
-
 def loop_jazz_gallery_vent():
     beats, tempo = 32, 84
     comp = [(i * 2 + 0.5 * (i % 3 == 1), midi(n), 1.5, 0.3) for i, (_, chord) in enumerate(CHORDS) for n in chord.split()]

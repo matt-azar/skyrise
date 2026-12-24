@@ -153,7 +153,7 @@ func next_slip() -> void:
 func _read() -> void:
 	sound("jazz_bar_slip", Vector3(0, 0.1, 0), -10.0)
 	if top_slip().is_empty():
-		Captions.say(self, "Nobody is asking for anything.")
+		Captions.say(self, "There are no orders.")
 		return
 	var after := top_slip()
 	Captions.say(self, "%s: \"%s\"" % [after.place, after.says], 6.0)

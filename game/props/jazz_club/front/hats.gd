@@ -170,20 +170,4 @@ static func held(id: String) -> Held:
 		item.verb = "Take off" if on else "Put on"
 		Hands.of(player).describe()
 		Sounds.play(player.camera, "jazz_front_fold", Vector3(0, 0, -0.2), -16.0, 1.5)
-		if on:
-			Captions.say(player, _fit(id))
 	return item
-
-
-static func _fit(id: String) -> String:
-	match id.get_slice("/", 0):
-		"fedora": return "It fits. You feel owed an explanation."
-		"homburg": return "It fits. You feel like a bank."
-		"porkpie": return "It fits. You feel like taking a solo."
-		"bowler": return "It fits. You feel punctual."
-		"boater": return "It fits. You feel like a quartet."
-		"topper": return "It fits. You feel slightly overdressed for the time."
-		"cloche": return "It fits. It is 1928 again, from the ears up."
-		"pillbox": return "It fits, at an angle. It is meant to."
-		"beret": return "It fits. You have opinions about tempo."
-	return "It fits. Nobody will see past you."

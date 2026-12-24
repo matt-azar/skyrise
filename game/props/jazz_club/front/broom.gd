@@ -1,6 +1,6 @@
 class_name LullFrontBroom
 extends Prop
-## A broom on a hook. It can be taken down and pushed about. The dust does not mind.
+## A broom on a hook. It can be taken down and pushed about.
 ## The origin is on the floor, by the wall, and it faces +Z.
 
 var swept := 0
@@ -22,7 +22,7 @@ func _ready() -> void:
 			Hands.of(player).discard()
 			_broom.show()
 		else:
-			Captions.say(self, "A clean outline of a broom.")
+			Captions.say(self, "The broom is out.")
 		_handle.prompt = "Take the broom" if _broom.visible else "Put back the broom")
 
 
@@ -49,8 +49,6 @@ func _held() -> Held:
 		for x: float in [0.28, -0.3, 0.0]:
 			tween.tween_property(body, "position:x", x, 0.26)
 		LullFront.puff(self, to_local(player.global_position - player.camera.global_basis.z * Vector3(1, 0, 1) * 0.9 + Vector3.UP * 0.08))
-		if swept % 6 == 5:
-			Captions.say(player, "It is the same dust. It has moved to the left.")
 	return held
 
 

@@ -4,8 +4,8 @@ extends Prop
 ## calls a tune, and the sign about ten minutes.
 
 const HIDDEN: Dictionary[String, String] = {
-	"st_louis_blues": "Andante, by a Mr. Handy", "after_youve_gone": "Reflections on a Departure", "royal_garden_blues": "Pastoral: A Royal Garden",
-	"saints": "Processional", "the_lull": "Nocturne in E Flat", "nobody_blues": "Study for No One",
+	"st_louis_blues": "Andante, by W. C. Handy", "after_youve_gone": "A Song of Parting", "royal_garden_blues": "Garden Pastoral",
+	"saints": "Processional", "the_lull": "Nocturne in E Flat", "nobody_blues": "Study in F",
 }
 const TILT := -0.2
 const LINE := 0.062
@@ -35,7 +35,7 @@ func _ready() -> void:
 	words("C. Vane", 0.036, Vector3(0.13, -0.265, 0.002), Color("5d6a86"), "hand", card)
 	_stop = handle("Stop the band", Vector3(0.2, 0.05, 0.03), Vector3(-0.12, -0.262, 0.012), func(_by: Player) -> void: LullBand.of(self).stop(), card)
 	rounded(Vector3(0.19, 0.036, 0.006), 0.002, Vector3(-0.12, -0.262, 0.003), "#a8402c r0.6", card)
-	words("ENOUGH", 0.022, Vector3(-0.12, -0.262, 0.0068), Color("efe4cc"), "deco", card)
+	words("STOP", 0.022, Vector3(-0.12, -0.262, 0.0068), Color("efe4cc"), "deco", card)
 	# The sign, hung over the front on a string.
 	var sign_ := pivot(Vector3(0, 0.52, 0.075))
 	rounded(Vector3(0.42, 0.2, 0.012), 0.004, Vector3.ZERO, "#e6dabd r0.7", sign_)

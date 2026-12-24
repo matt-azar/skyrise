@@ -2,9 +2,9 @@ extends Prop
 ## The powder table: bulbs around the glass, three scents to try, and a puff.
 
 const SCENTS: Array[Array] = [
-	["Blue Hour", "Blue Hour. Violets, and somebody's good coat.", "#3a4f9a r0.05 a0.75", 0.0],
-	["After Rain", "After Rain. Wet pavement and lilac.", "#7fb0a0 r0.05 a0.75", 0.12],
-	["Second Encore", "Second Encore. Amber. It stays all night.", "#c98a3a r0.05 a0.75", 0.24],
+	["Blue Hour", "Blue Hour. Violet and cedar.", "#3a4f9a r0.05 a0.75", 0.0],
+	["After Rain", "After Rain. Lilac.", "#7fb0a0 r0.05 a0.75", 0.12],
+	["Second Encore", "Second Encore. Amber.", "#c98a3a r0.05 a0.75", 0.24],
 ]
 const BULB_ON := "#ffd9a0 g2.4"
 const BULB_OFF := "#d8d0c0 r0.2"

@@ -1,5 +1,5 @@
 extends Prop
-## A lady's evening glove, dropped at the edge of the dance floor. It is still warm.
+## A lady's evening glove, dropped at the edge of the dance floor.
 
 var taken := false
 
@@ -15,15 +15,11 @@ func _ready() -> void:
 		Blocks.add_mesh(held, "Glove", BarMesh.shared("jazz_hall_glove", _make), Vector3.ZERO)
 		held.pose = Transform3D(Basis.from_euler(Vector3(0.9, 1.2, 0)), Vector3(0.18, -0.2, -0.42))
 		held.verb = "Look for a name"
-		held.on_use = func(by: Player) -> void: Captions.say(by, "Orange blossom. No name. It is still warm.", 4.0)
+		held.on_use = func(by: Player) -> void: Captions.say(by, "There is no name in it.", 4.0)
 		Hands.of(player).take(held)
 		sound("bowling_bar_cloth", Vector3.ZERO, -16.0)
 		_show(true)
-		_handle.collision_layer = 0
-		# There were always two.
-		var club := Lull.of(self)
-		if club != null:
-			club.when_unseen(self, Vector3.ZERO, func() -> void: _show(false)))
+		_handle.collision_layer = 0)
 
 
 func capture() -> Variant:

@@ -6,7 +6,7 @@ extends Prop
 const SIZE := Vector3(0.6, 0.38, 0.4)
 
 @export var stencil := "THREAD"
-@export var contents := "Thread, ninety proof."
+@export var contents := "Rye whiskey, packed under spools of thread."
 
 var stage := 0 # Shut, lid off, tray out.
 
@@ -70,7 +70,7 @@ func _show(now: int, instant: bool) -> void:
 	match now:
 		1:
 			sound("jazz_front_clink", Vector3(0, 0.3, 0), -4.0)
-			Captions.say(self, "For thread, it clinks.")
+			Captions.say(self, "It clinks.")
 			var tween := create_tween().set_trans(Tween.TRANS_SINE)
 			for turn: float in [0.05, -0.04, 0.0]:
 				tween.tween_property(self, "rotation:y", rotation.y + turn, 0.09)

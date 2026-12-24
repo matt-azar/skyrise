@@ -39,8 +39,7 @@ func _ready() -> void:
 		sound("jazz_front_wind", Vector3.ZERO, -6.0)
 		if not going:
 			going = true
-			set_process(true)
-			Captions.say(self, "It goes. It won’t keep it up."))
+			set_process(true))
 	set_process(false)
 	_show()
 

@@ -119,7 +119,7 @@ func _stock() -> void:
 func _set_handle_on_reserve() -> void:
 	var look := handle("Look at the private stock", Vector3(0.12, 0.28, 0.12), Vector3(BAYS[1], SHELVES[2] + 0.13, BACK + 0.12), func(_player: Player) -> void:
 		sound("bowling_bar_clink", Vector3(0, 2.2, 0.2), -16.0, 0.7)
-		Captions.say(self, "A pencil line marks the level. Below it, another. Then another."), _club)
+		Captions.say(self, "Mr. Lull’s own cognac. The level is marked in pencil."), _club)
 	look.name = "Reserve"
 
 
@@ -235,7 +235,7 @@ func _build_fountain() -> void:
 	handle("Choose a book", Vector3(WIDE - 0.1, 0.3, 0.24), Vector3(1.7, 2.07, 0.19), func(_player: Player) -> void: _open_book(), _fountain)
 	handle("Look at the cake", Vector3(0.28, 0.28, 0.26), Vector3(0, 1.57, 0.2), func(_player: Player) -> void:
 		sound("bowling_bar_clink", Vector3(0, 1.6, 0.2), -14.0, 1.2)
-		Captions.say(self, "Plaster, painted pink. It has survived nine raids."), _fountain)
+		Captions.say(self, "The cake is made of plaster."), _fountain)
 
 
 func _many(mesh: Mesh, spots: Array[Transform3D], colors: Array[Color], looks: Array[Color], paint: Material) -> void:
@@ -314,8 +314,8 @@ var _book := 0
 
 func _open_book() -> void:
 	sound("page", Vector3(0, 2.1, 0.2), -8.0)
-	Captions.say(self, ["\"A Girl's Guide to Ferns.\" Hollow. It holds a corkscrew.", "\"Sermons for the Drowsy.\" The pages are uncut.", "\"Etiquette at Sea.\" Someone has underlined one word: dance.",
-			"\"Household Accounts, 1928.\" Every column adds up to fun.", "\"The Quiet Hour, and Other Hours.\" A very long book."][_book % 5])
+	Captions.say(self, ["\"A Guide to Ferns.\" It is hollow, and holds a corkscrew.", "\"Sermons for the Young.\" The pages are uncut.", "\"Etiquette at Sea.\"",
+			"\"Household Accounts, 1928.\"", "\"The Quiet Hour, and Other Stories.\""][_book % 5])
 	_book += 1
 
 

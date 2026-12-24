@@ -9,7 +9,6 @@ const YARD := 0.914
 const SNIPS := 5
 const LONGEST := 20 # Quarters of a yard.
 const PULL := 3.2 # Quarters a second.
-const REMARKS: Array[String] = ["He would have cut it a thumb short.", "Straight as a hymn.", "Selvage to selvage.", "The bolt looks no smaller."]
 
 var kind := 0
 var drawn := 0.0 # Quarters of a yard.
@@ -79,7 +78,7 @@ func quarters() -> int:
 func _snip() -> void:
 	if quarters() < 1:
 		sound("jazz_front_snip", Vector3(EDGE, 0, 0), -10.0, 1.2)
-		Captions.say(self, "Nothing between the blades but afternoon.")
+		Captions.say(self, "There is no cloth to cut yet.")
 		return
 	snips += 1
 	sound("jazz_front_snip", Vector3(EDGE, 0, 0), -3.0, randf_range(0.95, 1.05))
@@ -113,7 +112,7 @@ func _finish_piece() -> void:
 	_rest()
 	if player != null:
 		Hands.of(player).take(piece)
-		Captions.say(self, "%s, %d cents. %s" % [piece.title, ceili(length * int(LullFront.CLOTHS[kind][2]) / 4.0), REMARKS[sold % REMARKS.size()]], 5.0)
+		Captions.say(self, "%s, %d cents." % [piece.title, ceili(length * int(LullFront.CLOTHS[kind][2]) / 4.0)], 5.0)
 	fact("jazz_front_cloth")
 
 

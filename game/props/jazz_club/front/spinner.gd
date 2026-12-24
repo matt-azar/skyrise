@@ -3,7 +3,7 @@ extends Prop
 ## A wire rack of button cards that spins on the counter. The cards can be taken.
 
 const TINTS: Array[String] = ["#d9694f r0.35", "#3b4d86 r0.35", "#c9a24a r0.3 m0.6", "#20201f r0.3", "#e9dfc6 r0.35", "#6f8a6a r0.35", "#8a4330 r0.4", "#a5b4c4 r0.25"]
-const SAYINGS: Array[String] = ["Six for ten cents. One is already missing.", "Mother of pearl. Mother is not saying.", "Coat buttons. The coat is sold separately, and gone.", "Brass, from a uniform nobody can place."]
+const SAYINGS: Array[String] = ["Six shirt buttons, ten cents.", "Six mother-of-pearl buttons, twenty cents.", "Four coat buttons, fifteen cents.", "Four brass buttons, fifteen cents."]
 
 var taken: Array[int] = []
 
@@ -69,7 +69,7 @@ func _use(player: Player) -> void:
 		if not taken.has(i) and (best < 0 or _facing(i, player) > _facing(best, player)):
 			best = i
 	if best < 0:
-		Captions.say(self, "That is all of them. He will notice.")
+		Captions.say(self, "The rack is empty.")
 		return
 	taken.append(best)
 	_cards[best].hide()

@@ -12,7 +12,6 @@ var _glow: MeshInstance3D
 var _needle: Node3D
 var _voice: Voice
 var _handle: Interactable
-var _line := 0
 
 
 func _ready() -> void:
@@ -36,7 +35,7 @@ func _ready() -> void:
 	_voice.earshot = 5.0
 	_voice.said.connect(func(_id: String) -> void:
 		if station_on == 2:
-			await get_tree().create_timer(6.0, false).timeout
+			await get_tree().create_timer(20.0, false).timeout
 			_tell())
 	_handle = handle("", Vector3(0.32, 0.24, 0.16), Vector3(0, 0.11, 0), func(_player: Player) -> void:
 		sound("click", DIAL, -10.0, 1.1)
@@ -58,8 +57,7 @@ func _show(now: int) -> void:
 
 func _tell() -> void:
 	if is_inside_tree() and station_on == 2 and not _voice.is_speaking():
-		_line += 1
-		_voice.speak("jazz_front/radio_%d" % (_line % 3 + 1))
+		_voice.speak("jazz_front/radio")
 
 
 func capture() -> int:

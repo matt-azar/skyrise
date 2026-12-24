@@ -61,7 +61,7 @@ func refresh(band: LullBand, theirs: bool, free: bool) -> void:
 	if about.is_empty():
 		_write(["", "", "", "", "", "", -1, false])
 		_put(_title, name_.capitalize())
-		_put(_who, "Counting in..." if band != null and band.counting else "[Enter] counts the band in" if theirs else "Sit in. The chair is free.", INK)
+		_put(_who, "Counting in..." if band != null and band.counting else "[Enter] counts the band in" if theirs else "This chair is free.", INK)
 		_put(_keys, _guide(free))
 		return
 	var chord: String = band.chord_now().name
@@ -73,7 +73,7 @@ func refresh(band: LullBand, theirs: bool, free: bool) -> void:
 	var hot := theirs and wait == 0.0
 	if hot:
 		var left := ceili(band.solo_left())
-		who = "Your solo!" if left > 8 else "Your solo. %d more" % left
+		who = "Your solo" if left > 8 else "Your solo. %d more" % left
 		color = RED
 	elif theirs and wait > 0.0 and wait <= 8.0:
 		who = "Your solo in %d..." % ceili(wait)
@@ -97,7 +97,7 @@ func refresh(band: LullBand, theirs: bool, free: bool) -> void:
 func _guide(free: bool) -> String:
 	if part == &"drums":
 		return "Z X C V drums   A S D F cymbals   Q W E toms"
-	return "Z to / and Q to P: every note there is" if free else "Z low   A   Q   1 high   all of it fits"
+	return "Z to / and Q to P: all notes" if free else "Z low   A   Q   1 high   every key fits"
 
 
 func _write(_all: Array) -> void:

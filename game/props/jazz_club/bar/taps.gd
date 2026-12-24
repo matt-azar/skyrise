@@ -2,14 +2,14 @@ extends "res://game/props/bowling/bar_taps.gd"
 ## Three beers on draft, or in a raid three things that only look like beer. The plates under the pulls turn over.
 
 const BEER: Array[Dictionary] = [
-	{"name": "Midnight Porter", "tint": "#26120b", "stops": 2.0, "taste": "Coffee, coal and a slow left hand."},
-	{"name": "Lull Lager", "tint": "#dda12c", "stops": 0.32, "taste": "Cold and plain. It keeps time."},
-	{"name": "Copper Ale", "tint": "#a8481c", "stops": 0.55, "taste": "Bread and pennies, in the best way."},
+	{"name": "Midnight Porter", "tint": "#26120b", "stops": 2.0, "taste": "Dark, and tastes of coffee."},
+	{"name": "Lull Lager", "tint": "#dda12c", "stops": 0.32, "taste": "Cold and light."},
+	{"name": "Copper Ale", "tint": "#a8481c", "stops": 0.55, "taste": "Malty and a little bitter."},
 ]
 const SOFT: Array[Dictionary] = [
-	{"name": "Root Beer", "tint": "#2e140a", "stops": 1.9, "taste": "It is only root beer. You look around anyway."},
-	{"name": "Ginger Beer", "tint": "#e6cf94", "stops": 0.4, "taste": "Hot at the back. The ladies approve."},
-	{"name": "Birch Beer", "tint": "#a04a2c", "stops": 0.5, "taste": "A walk in the woods, with bubbles."},
+	{"name": "Root Beer", "tint": "#2e140a", "stops": 1.9, "taste": "Sweet, with wintergreen."},
+	{"name": "Ginger Beer", "tint": "#e6cf94", "stops": 0.4, "taste": "Sharp and hot."},
+	{"name": "Birch Beer", "tint": "#a04a2c", "stops": 0.5, "taste": "Sweet, with birch."},
 ]
 
 var _plates: Array[Label3D] = []

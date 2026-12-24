@@ -2,6 +2,7 @@
 """Prepares the jazz club's photographs, posters and sheet music.
 
   tools/jazz_club/gallery_pictures.py CACHE_FOLDER [CONTACT_SHEET.jpg LIST.txt]
+  tools/jazz_club/gallery_pictures.py --cards deuces_door mister    Types only these cards again
 
 Fetches each picture, trims it, types a caption card for the photographs, and packs them into
 art/textures/jazz_gallery/*.webp. Where each one landed goes in data/jazz_club/pictures.json, for
@@ -29,27 +30,27 @@ AUTO, EDGE = None, (.006, .006, .994, .994)
 # Trim is left, top, right and bottom as parts of the scan. AUTO finds the black edge of the negative.
 PHOTOS = {
  "apollo": (7408, AUTO, "Apollo Theatre", "Harlem, 1946-48", "Arnett Cobb and Sid Catlett on the marquee."),
- "street_neon": (7693, AUTO, "52nd Street", "New York, July 1948", "It had rained."),
+ "street_neon": (7693, AUTO, "52nd Street", "New York, July 1948", ""),
  "street_deuces": (7697, AUTO, "52nd Street", "New York, about 1948", "The Three Deuces and the Carousel."),
- "street_singer": (8620, AUTO, "52nd Street", "New York, about 1948", "A song between the tables."),
+ "street_singer": (8620, AUTO, "52nd Street", "New York, about 1948", ""),
  "street_lamp": (7734, (.05, .045, .95, .915), "Dizzy Gillespie", "52nd Street, 1946-48", "Under the sign for West 52nd."),
- "deuces_door": (8147, AUTO, "Gilbert J. Pinkus", "Three Deuces, August 1947", "The man at the door. The bill is behind him."),
- "nicks": (8115, AUTO, "Russell, Spanier, Mole, Grauso", "Nick's Tavern, June 1946", "Out for air between sets."),
+ "deuces_door": (8147, AUTO, "Gilbert J. Pinkus", "Three Deuces, August 1947", "Doorman at the Three Deuces."),
+ "nicks": (8115, AUTO, "Russell, Spanier, Mole, Grauso", "Nick's Tavern, June 1946", ""),
  "mintons": (8074, AUTO, "Monk, McGhee, Eldridge, Hill", "Minton's Playhouse, September 1947", "Left to right, by the awning."),
  "wagon": (8133, AUTO, "The Jazz Wagon", "Times Square, July 1947", "Marshall, Hodes, Williams, Scott and Goodwin."),
- "wagon_horse": (8135, AUTO, "The Jazz Wagon", "Times Square, July 1947", "The horse knows the tune."),
+ "wagon_horse": (8135, AUTO, "The Jazz Wagon", "Times Square, July 1947", ""),
  "record_shop": (7571, AUTO, "Commodore Record Shop", "New York, August 1947", "Milt Gabler, Herbie Hill, Lou Blum, Jack Crystal."),
- "delaunay": (7608, AUTO, "Charles Delaunay, Walter Schaap", "52nd Street, October 1946", "Hawkins and Eldridge are inside."),
+ "delaunay": (7608, AUTO, "Charles Delaunay, Walter Schaap", "52nd Street, October 1946", ""),
  "condons": (7574, AUTO, "Eddie Condon's", "New York, 1946-48", "Russell, Kaminsky, Davison, Brunis, Freeman."),
  "holiday": (7855, (.158, .135, .895, .88), "Billie Holiday", "Downbeat, February 1947", ""),
- "holiday_microphone": (7859, AUTO, "Billie Holiday", "Downbeat, February 1947", "The same night."),
+ "holiday_microphone": (7859, AUTO, "Billie Holiday", "Downbeat, February 1947", ""),
  "holiday_mister": (7861, AUTO, "Billie Holiday and Mister", "Dressing room, June 1946", "Mister is the dog."),
- "mister": (8743, AUTO, "Mister", "New York, 1946-48", "Billie Holiday's dog. He sat still."),
+ "mister": (8743, AUTO, "Mister", "New York, 1946-48", "Billie Holiday's dog."),
  "fitzgerald": (7705, AUTO, "Ella Fitzgerald", "Downbeat, September 1947", "Ray Brown, Milt Jackson, Timmie Rosenkrantz."),
  "vaughan": (8362, AUTO, "Sarah Vaughan", "Cafe Society Downtown, August 1946", ""),
  "horne": (7863, AUTO, "Lena Horne", "New York, 1946-48", ""),
  "rushing": (8222, AUTO, "Jimmy Rushing", "Aquarium, October 1946", "He sang with Count Basie."),
- "ellington": (7643, AUTO, "Duke Ellington", "Paramount Theater, September 1946", "Twenty suits, fifteen shirts, one piano."),
+ "ellington": (7643, AUTO, "Duke Ellington", "Paramount Theater, September 1946", "In his dressing room."),
  "basie": (7444, AUTO, "Count Basie", "Aquarium, 1946-48", ""),
  "monk": (8072, AUTO, "Thelonious Monk", "Minton's Playhouse, September 1947", ""),
  "cole": (7558, AUTO, "Nat King Cole", "New York, June 1947", ""),
@@ -57,7 +58,7 @@ PHOTOS = {
  "williams": (8407, AUTO, "Mary Lou Williams", "New York, about 1946", ""),
  "williams_home": (8411, AUTO, "Mary Lou Williams at Home", "New York, August 1947", "Teagarden, Bailey, Dameron, Jones and Orent came by."),
  "carroll": (7516, AUTO, "Barbara Carroll", "Downbeat, September 1947", "Clyde Lombardi, bass. Chuck Wayne, guitar."),
- "dardanelle": (7588, AUTO, "Dardanelle", "Hickory House, July 1947", "Between a drum and a bass."),
+ "dardanelle": (7588, AUTO, "Dardanelle", "Hickory House, July 1947", ""),
  "armstrong": (7409, AUTO, "Louis Armstrong", "Carnegie Hall, April 1947", "The horn is borrowed. His had been stolen."),
  "parker": (8145, AUTO, "Charlie Parker", "Three Deuces, August 1947", "Potter, Davis, Jordan and Roach behind him."),
  "eldridge": (7640, AUTO, "Roy Eldridge", "Spotlite, November 1946", ""),
@@ -65,10 +66,10 @@ PHOTOS = {
  "goodman": (7767, AUTO, "Benny Goodman", "400 Restaurant, July 1946", ""),
  "pee_wee": (8225, AUTO, "Pee Wee Russell", "Eddie Condon's, 1946-48", ""),
  "hawkins": (7832, AUTO, "Coleman Hawkins, Miles Davis", "Three Deuces, July 1947", ""),
- "young": (8430, AUTO, "Lester Young", "Spotlite, September 1946", "Known from any side."),
+ "young": (8430, AUTO, "Lester Young", "Spotlite, September 1946", ""),
  "cobb": (7549, AUTO, "Arnett Cobb", "Downbeat, 1946-48", ""),
  "brown": (7483, AUTO, "Lawrence Brown", "Aquarium, November 1946", "He played with Duke Ellington."),
- "wells": (8382, AUTO, "Dicky Wells", "Eddie Condon's, January 1947", "That is his mute."),
+ "wells": (8382, AUTO, "Dicky Wells", "Eddie Condon's, January 1947", ""),
  "reinhardt": (8195, AUTO, "Django Reinhardt", "Aquarium, November 1946", "On tour with Duke Ellington."),
  "harp": (8056, AUTO, "Adele Girard and Joe Marsala", "Hickory House, 1946-48", ""),
  "pettiford": (7660, AUTO, "Oscar Pettiford, Junior Raglin", "Aquarium, November 1946", "Two basses."),
@@ -77,12 +78,12 @@ PHOTOS = {
  "stuff_smith": (8258, AUTO, "Stuff Smith", "Kelly's Stable, September 1946", ""),
  "hampton": (7811, AUTO, "Lionel Hampton", "Aquarium, June 1946", ""),
  "norvo": (8119, AUTO, "Red Norvo", "New York, February 1947", ""),
- "catlett": (7522, AUTO, "Sid Catlett", "New York, March 1947", "He had just caught the stick."),
+ "catlett": (7522, AUTO, "Sid Catlett", "New York, March 1947", ""),
  "greer": (7779, AUTO, "Sonny Greer", "Aquarium, November 1946", ""),
  "roach": (8211, AUTO, "Max Roach", "Three Deuces, October 1947", ""),
  "dodds": (7617, AUTO, "Baby Dodds", "Ole South, December 1946", ""),
  "tough": (8349, AUTO, "Dave Tough", "Eddie Condon's, September 1946", ""),
- "tuesdays": (None, AUTO, "Tuesdays", "", "Back soon."),
+ "tuesdays": (None, AUTO, "Reserved", "", ""),
  "dancers": (9031, AUTO, "Rehearsal", "Radio City Music Hall, June 1947", ""),
 }
 # name: (number at the Library of Congress, trim, title, what it was for)
@@ -293,6 +294,16 @@ def main():
     if len(sys.argv) > 3: contact(things, known)
 
 
+def retype(names):
+    """Types caption cards again on the sheets as they are, after their words changed here and in pictures.json."""
+    known = json.loads((ROOT / "data/jazz_club/pictures.json").read_text()); sheets = {}
+    for n in names:
+        k = known[n]; path = ROOT / f"art/textures/jazz_gallery/{k['sheet']}.webp"
+        if path not in sheets: sheets[path] = Image.open(path).convert("RGB")
+        sheets[path].paste(card(k["title"], k["place"], k["line"]), tuple(k["card"][:2]))
+    for path, im in sheets.items(): im.save(path, quality=92, method=6)
+
+
 def contact(things, known):
     side, cols = 210, 11; names = list(known); im = Image.new("RGB", (cols * side, -(-len(names) // cols) * (side + 22)), "#f4efe2"); d = ImageDraw.Draw(im)
     for i, n in enumerate(names):
@@ -302,4 +313,4 @@ def contact(things, known):
         + "".join(f"{n:20} {k['size'][0]:.2f} x {k['size'][1]:.2f}  {k['title']}. {k['place']}. {k.get('line', '')}\n" for n, k in known.items()))
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": retype(sys.argv[2:]) if sys.argv[1] == "--cards" else main()

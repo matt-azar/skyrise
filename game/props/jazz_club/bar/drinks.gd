@@ -73,10 +73,10 @@ static func judge(mix: Dictionary, fountain := false) -> Dictionary:
 	if fewest.is_empty():
 		var taste: String = best.taste
 		if (mix.parts as Dictionary).has("own"):
-			taste += " And it was made downstairs."
+			taste += " It is made with your own gin."
 		return {"id": best.id, "name": best.name, "taste": taste, "note": ""}
 	if fewest.size() == 1 and parts.size() > 1:
-		return {"id": "", "near": best.id, "name": "Almost " + _with_article(best.name), "taste": "Close. " + String(fewest[0]), "note": "Almost. " + String(fewest[0])}
+		return {"id": "", "near": best.id, "name": "Almost " + _with_article(best.name), "taste": "Almost right. " + String(fewest[0]), "note": "Almost. " + String(fewest[0])}
 	return {"id": "", "name": _invent(mix, parts), "taste": _describe(mix), "note": ""}
 
 
@@ -90,28 +90,28 @@ static func _faults(entry: Dictionary, parts: Dictionary, mix: Dictionary, fount
 		if has < 0.1:
 			off.append("There is no %s in it." % plain)
 		elif has < float(wanted[id]) - (NEAR if float(wanted[id]) >= 1.0 else 0.3):
-			off.append("It wants more %s." % plain)
+			off.append("It needs more %s." % plain)
 		elif has > float(wanted[id]) + (NEAR if float(wanted[id]) >= 1.0 else 0.35):
 			off.append("Too much %s." % plain)
 	for id: String in parts:
 		if not wanted.has(id) and float(parts[id]) > 0.15:
-			off.append("The %s has no business in there." % String(bottle(id).plain))
+			off.append("It should not have %s in it." % String(bottle(id).plain))
 	if off.size() > 1: # A different drink. The rest hardly matters.
 		return off
 	if bool(entry.ice) and not bool(mix.ice):
-		off.append("It is as warm as the room.")
+		off.append("It needs ice.")
 	elif String(entry.method) != String(mix.method):
-		off.append({"stir": "It should be stirred.", "shake": "It should be shaken.", "build": "It should be left alone in its glass."}[entry.method])
+		off.append({"stir": "It should be stirred.", "shake": "It should be shaken.", "build": "It should be mixed in its glass."}[entry.method])
 	elif String(entry.glass) != String(mix.glass):
-		off.append("It belongs in a %s." % String(data()["fountain_glasses" if fountain else "glasses"][entry.glass]))
+		off.append("It should be in a %s." % String(data()["fountain_glasses" if fountain else "glasses"][entry.glass]))
 	var names: Dictionary = data()["toppings" if fountain else "garnishes"]
 	for what: String in names:
 		var need := int((entry.garnish as Dictionary).get(what, 0))
 		var there := int((mix.garnish as Dictionary).get(what, 0))
 		if need > there:
-			off.append("All it wants is a %s." % String(names[what]) if what != "whip" else "All it wants is whipped cream.")
+			off.append("It needs a %s." % String(names[what]) if what != "whip" else "It needs whipped cream.")
 		elif there > need:
-			off.append("The %s is a bit much." % String(names[what]))
+			off.append("There is too much %s." % String(names[what]))
 	return off
 
 

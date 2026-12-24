@@ -85,7 +85,7 @@ static func give(player: Player) -> Held:
 	held.verb = "Read the inside"
 	held.data = {"read": 0}
 	held.on_use = func(by: Player) -> void:
-		var said: Array[String] = ["In pencil: “Table 7. Tuesday.”", "Twenty matches. One is bent.", "“Learn the trombone at home!” The coupon is gone."]
+		var said: Array[String] = ["BRyant 4-0147.", "Twenty matches."]
 		Captions.say(by, said[int(held.data.read) % said.size()], 4.0)
 		held.data.read = int(held.data.read) + 1
 	Hands.of(player).take(held)

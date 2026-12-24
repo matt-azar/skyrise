@@ -3,7 +3,6 @@ extends Prop
 ## The attendant's table: towels, combs and mints, and a dish for luck.
 
 const TOP := 0.86
-const COMBED: Array[String] = ["Better.", "A good part.", "No change, but it felt nice."]
 
 var tips := 0
 var towels := 6
@@ -56,7 +55,7 @@ func restore(state: Variant) -> void:
 func take_towel(by: Player) -> void:
 	if Hands.has(self, "towel"):
 		Hands.of(by).discard()
-		Captions.say(self, "Into the hamper.")
+		Captions.say(self, "The towel is in the hamper.")
 		return
 	towels = towels - 1 if towels > 1 else 6 # Somebody keeps up with it.
 	sound("bowling_paper", Vector3(-0.29, TOP, 0), -14.0, 0.7)
@@ -74,7 +73,7 @@ func take_towel(by: Player) -> void:
 		held.add_child(stripe)
 	held.on_use = func(_by: Player) -> void:
 		Sounds.play(held, "bowling_paper", Vector3.ZERO, -14.0, 0.6)
-		Captions.say(held, "Dry. The hamper is under the table.")
+		Captions.say(held, "Your hands are dry. The hamper is under the table.")
 	Hands.of(by).take(held)
 
 
@@ -98,7 +97,7 @@ func take_comb(by: Player) -> void:
 	held.add_child(teeth)
 	held.on_use = func(_by: Player) -> void:
 		Sounds.play(held, "subway_brush", Vector3.ZERO, -16.0, 1.8)
-		Captions.say(held, COMBED.pick_random())
+		Captions.say(held, "Your hair is combed.")
 	held.pose = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(50)), Vector3(0.18, -0.24, -0.45))
 	Hands.of(by).take(held)
 
@@ -106,7 +105,7 @@ func take_comb(by: Player) -> void:
 func eat() -> void:
 	mints = mints - 1 if mints > 0 else 14
 	sound("jazz_gallery_mint", Vector3(0.11, TOP + 0.3, 0.2), -12.0)
-	Captions.say(self, "Peppermint." if mints % 3 else "Two, if we're honest.")
+	Captions.say(self, "Peppermint.")
 	_show()
 
 
@@ -115,7 +114,6 @@ func tip(by: Player) -> void:
 		Hands.of(by).discard()
 	tips += 1
 	sound("hotel_coin", Vector3(0.3, TOP, 0), -8.0, 1.05)
-	Captions.say(self, "Thank you, says nobody." if tips == 1 else "Much obliged.")
 	_show()
 
 

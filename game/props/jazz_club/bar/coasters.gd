@@ -3,8 +3,9 @@ extends Prop
 ## A stack of coasters. Turn one over: people write on the backs.
 
 const BACKS: PackedStringArray = [
-	"\"Your left foot is a drummer. Tell the right one.\"", "\"BRyant 4-0147. Ask for the Ladies' Reading Room.\"", "\"Not A. Anything but A. C.V.\"", "\"Dm7, G7, and then you're on your own.\"",
-	"\"He proposed during the drum solo. I said WHAT. He took it as a yes.\"", "\"Owe Sal one Manhattan. Owe Sal two Manhattans.\"", "\"The violet one, table nine.\"", "A drawing of a cat asleep on a bass."]
+	"\"BRyant 4-0147. Ask for the Ladies' Reading Room.\"", "\"Dm7, G7, C.\"", "\"I owe Sal for two Manhattans.\"",
+	"\"Slow, slow, quick, quick.\"", "a drawing of a sleeping cat."]
+
 
 var _next := 0
 

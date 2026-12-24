@@ -52,7 +52,7 @@ func _ready() -> void:
 
 func _try(step: int) -> void:
 	if away.size() == HATS.size():
-		Captions.say(self, "The hats are all out. The mirror waits.")
+		Captions.say(self, "The hats are all out.")
 		return
 	trying = wrapi(trying + step, 0, HATS.size())
 	while away.has(trying):
@@ -81,7 +81,7 @@ func _use(player: Player, i: int) -> void:
 			away.erase(i)
 			sound("jazz_front_fold", _pegs[i].position, -14.0, 1.2)
 		else:
-			Captions.say(self, "An empty peg.")
+			Captions.say(self, "The peg is empty.")
 	else:
 		away.append(i)
 		Hands.of(player).take(LullFrontHats.held(HATS[i]))

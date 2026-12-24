@@ -65,7 +65,7 @@ func test_jazz_gallery_pictures() -> void:
 	crooked.restore({"straight": false})
 	check(not crooked.straight, "restore did not hang it crooked")
 	crooked.restore({"straight": true})
-	var changing := await _enter("Rhythm1") as LullGalleryPicture
+	var changing := await _enter("Street5") as LullGalleryPicture
 	var station := changing.get_node(^"Station") as PropStation
 	await _stand(changing, Vector3(0, 0, 0.9))
 	await use(station, "a photograph")
@@ -73,7 +73,7 @@ func test_jazz_gallery_pictures() -> void:
 	await _stand(await _enter("Stand0"), Vector3(0, 0, 0.8)) # Behind the middle wall.
 	changing.set(&"_away", LullGalleryPicture.AWAY)
 	await wait_until(func() -> bool: return changing.changed, 3.0, "the photograph to become another")
-	equal(changing.shown(), "greer", "the picture there")
+	equal(changing.shown(), "wagon_horse", "the picture there")
 	equal((changing.capture() as Dictionary).changed, true, "saved")
 	for id: String in ["Empty", "PosterDance", "Music1", "LadiesMusic", "GentsMusic", "PosterNorth"]:
 		var picture := await _enter(id) as LullGalleryPicture
@@ -148,7 +148,7 @@ func test_jazz_gallery_every_number() -> void:
 		phone.pay()
 		await _dial(phone, number)
 		equal(phone.reached, number, "the number reached")
-		await wait_until(func() -> bool: return (phone.get(&"_voice") as Voice).is_speaking() or (phone.get(&"_hum") as AudioStreamPlayer3D).playing, 6.0, "somebody at " + number)
+		await wait_until(func() -> bool: return (phone.get(&"_voice") as Voice).is_speaking(), 6.0, "somebody at " + number)
 		(phone.get_node(^"Station") as PropStation).leave()
 
 

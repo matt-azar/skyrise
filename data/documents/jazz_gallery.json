@@ -13,7 +13,7 @@
      "center": true
     },
     {
-     "small": "One nickel. Dial four numbers, or the letters.",
+     "small": "One nickel. Dial four numbers or letters.",
      "center": true
     },
     {
@@ -35,7 +35,7 @@
      "line": true
     },
     {
-     "small": "Kindly keep it short. Others are waiting, or will be."
+     "small": "Please keep calls short."
     }
    ],
    [
@@ -66,9 +66,6 @@
     },
     {
      "hand": "horses:  L-U-C-K"
-    },
-    {
-     "hand": "rainy Tuesdays:  T-U-E-S"
     }
    ]
   ]
@@ -88,14 +85,14 @@
      "center": true
     },
     {
-     "text": "Fifty-second Street and thereabouts. Photographs by William P. Gottlieb.",
+     "text": "Photographs of Fifty-second Street by William P. Gottlieb.",
      "center": true
     },
     {
      "line": true
     },
     {
-     "small": "Straighten what is crooked. Leave a nickel if you like.",
+     "small": "Donations pay for film.",
      "center": true
     }
    ]
@@ -117,13 +114,10 @@
      "line": true
     },
     {
-     "text": "20 photographs and one frame, hung by B. Kane. Checked nightly."
+     "text": "20 photographs, hung by B. Kane."
     },
     {
-     "text": "The frame by the ladies' room is spoken for. Hang nothing in it. She sings Tuesdays and will bring a picture when she has one she likes."
-    },
-    {
-     "text": "One of these changes. I have stopped asking which."
+     "text": "The empty frame by the ladies' room is reserved for the Tuesday singer. She will bring her own photograph."
     },
     {
      "hand": "A. Lull"
@@ -146,7 +140,7 @@
      "points": 50
     },
     {
-     "text": "Towels, combs and mints. The dish is for luck.",
+     "text": "Towels, combs and mints. Tips go in the dish.",
      "center": true
     }
    ]

@@ -5,11 +5,11 @@ extends Prop
 
 const KINDS: Array[String] = ["BUTTONS", "RIBBON", "SPOOLS", "HOOKS", "LACE", "BUCKLES", "THIMBLES"]
 const FINDS: Dictionary[int, String] = {
-	1: "Ribbon. One end is tied in a bow around nothing.",
-	4: "Lace. And one opera glove, left hand.",
-	6: "Thimbles. They have been used as shot glasses.",
-	9: "Spools. Most of them are corks.",
-	13: "A trumpet mute, filed under Thimbles.",
+	1: "Ribbon.",
+	4: "Lace, and one evening glove.",
+	6: "Thimbles.",
+	9: "Corks.",
+	13: "A trumpet mute.",
 }
 
 @export var columns := 7

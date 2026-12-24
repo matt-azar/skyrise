@@ -19,7 +19,7 @@ const FRAMES: Dictionary[String, Array] = {
 	"oak": [Color("5a3a22"), 0.026, 0.0],
 	"none": [CREAM, 0.0, 0.0], # Tacked straight to the wall.
 }
-const AWAY := 40.0 # Seconds before a picture may have changed.
+const AWAY := 900.0 # Seconds before a picture may have changed.
 
 @export var picture := "monk"
 ## The longer side in meters, or 0 for its own size.

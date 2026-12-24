@@ -6,7 +6,7 @@ const TABLE := Vector2(0.4, 0.3125)
 const GLASS := 0.052
 const POWER := 1.5
 const NAMES: Array[String] = ["Dizzy Gillespie, West 52nd", "The door at the Three Deuces", "Outside Nick's", "Outside Minton's", "Baby Dodds", "Sid Catlett", "Max Roach", "Sonny Greer",
-	"Nothing. The film was wound past it.", "Sarah Vaughan", "Lena Horne", "Mister, Billie Holiday's dog"]
+	"Blank frame", "Sarah Vaughan", "Lena Horne", "Mister, Billie Holiday's dog"]
 
 var spot := Vector2(-0.05, 0.11)
 

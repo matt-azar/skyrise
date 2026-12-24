@@ -74,7 +74,7 @@ func stroke() -> void:
 		if _step == STEPS.size():
 			shined = true
 			fact("jazz_shine")
-			Captions.say(self, "You could read the time in them. One forty-seven.")
+			Captions.say(self, "Your shoes are clean.")
 	_say()
 
 

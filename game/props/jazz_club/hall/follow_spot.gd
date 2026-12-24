@@ -128,7 +128,7 @@ func _process(delta: float) -> void:
 	_watch(delta)
 
 
-# --- What answers
+# --- What answers, faintly
 
 
 ## The microphone the beam is for, a little below head height.
@@ -192,9 +192,7 @@ func _answer(what: String) -> void:
 			_sequins.color = (GELS[gel][1] as Color).lerp(Color.WHITE, 0.5)
 			_sequins.restart()
 			_sequins.emitting = true
-			Sounds.play(_sequins, "jazz_hall_shimmer", Vector3.ZERO, -4.0)
-			get_tree().create_timer(0.9, false).timeout.connect(func() -> void:
-				Sounds.play(_sequins, "radio_applause_polite", Vector3(-4, 0, 0), -9.0))
+			Sounds.play(_sequins, "jazz_hall_shimmer", Vector3.ZERO, -26.0)
 		"floor":
 			var spot := _landing()
 			at = _plan().global_transform * Vector3(spot.x, 0.022, spot.y)
@@ -203,12 +201,12 @@ func _answer(what: String) -> void:
 			_shadow.global_transform = Transform3D(Basis(Vector3.UP, atan2(away.x, away.z) + PI), at)
 			_shadow_paint.uv1_offset.x = _pose / 3.0
 			_pose = (_pose + 1) % 3 # Somebody else, next time.
-			create_tween().tween_property(_shadow_paint, "albedo_color:a", 0.75, 1.1)
+			create_tween().tween_property(_shadow_paint, "albedo_color:a", 0.2, 2.5)
 			for i: int in 2:
-				Sounds.play(_shadow, "step_hard_%d" % i, Vector3.ZERO, -14.0 - i * 3.0, 1.15)
+				Sounds.play(_shadow, "step_hard_%d" % i, Vector3.ZERO, -30.0 - i * 3.0, 1.15)
 				await get_tree().create_timer(0.34, false).timeout
 		"ball":
-			sound("jazz_hall_shimmer", TRUNNION, -14.0, 0.8)
+			sound("jazz_hall_shimmer", TRUNNION, -24.0, 0.8)
 	Lull.mark(self, "spot")
 	fact("jazz_hall_spot")
 	if club != null:
@@ -355,7 +353,7 @@ func _build() -> void:
 	_sequins.top_level = true
 	_sequins.emitting = false
 	_sequins.one_shot = true
-	_sequins.amount = 60
+	_sequins.amount = 7
 	_sequins.lifetime = 0.45
 	_sequins.explosiveness = 0.0
 	_sequins.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE_SURFACE

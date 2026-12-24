@@ -311,8 +311,8 @@ def exhibition():
     out += [pic(f"stand_{i}", W, -2.45 + i * .72, 90, n, **k) for i, (n, k) in enumerate([("ellington", {}), ("basie", {}), ("monk", {}), ("armstrong", {}), ("hawkins", {})])]
     out += [pic("between", W, -6.0, 90, "dancers")]
     out += [pic(f"song_{i}", MID - .1, -4.45 + i * .9, -90, n, **k) for i, (n, k) in enumerate([("holiday", {}), ("fitzgerald", {}), ("vaughan", {}), ("horne", {})])]
-    out += [pic(f"rhythm_{i}", MID + .1, -4.45 + i * .9, 90, n, **k) for i, (n, k) in enumerate([("pettiford", {}), ("catlett", {"becomes": "greer"}), ("roach", {}), ("dodds", {})])]
-    out += [pic(f"street_{i}", E, -4.6 + i * .8, -90, n, **k) for i, (n, k) in enumerate([("apollo", {}), ("street_neon", {}), ("street_deuces", {"tilt": 5.5}), ("street_lamp", {}), ("nicks", {}), ("mintons", {})])]
+    out += [pic(f"rhythm_{i}", MID + .1, -4.45 + i * .9, 90, n, **k) for i, (n, k) in enumerate([("pettiford", {}), ("catlett", {}), ("roach", {}), ("dodds", {})])]
+    out += [pic(f"street_{i}", E, -4.6 + i * .8, -90, n, **k) for i, (n, k) in enumerate([("apollo", {}), ("street_neon", {}), ("street_deuces", {"tilt": 5.5}), ("street_lamp", {}), ("nicks", {}), ("wagon", {"becomes": "wagon_horse"})])]
     out += [pic("poster_swing", -12.42, N, 0, "wpa_vaudeville", y=1.62), pic("poster_dance", -9.02, S, 180, "wpa_dance", y=1.7, across=0.55), pic("poster_ball", -13.35, S, 180, "wpa_ball", y=1.6), pic("poster_north", -8.65, N, 0, "wpa_bass", y=1.7, across=0.0)]
     out += [pic("music_1", -13.3, N, 0, "music_moonlight", y=1.72, across=0.5)]
     return out
