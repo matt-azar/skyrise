@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b41053c060cde26d7e7866e4c6891429 as c6a6e42a1139ba4479c7189497f39967
+
+[ext_resource type="Script" path="res://game/props/moby/works_doubloon.gd" id="ext_1"]
+
+[node name="MobyWorksDoubloon" type="StaticBody3D" unique_id=1652429187]
+script = ExtResource("ext_1")

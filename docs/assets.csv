@@ -1801,3 +1801,48 @@ art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01
 data/moby_dick/book.json,"Moby-Dick; or, The Whale, complete, converted by tools/moby/book.py",https://www.gutenberg.org/ebooks/2701,Herman Melville,Public domain (published 1851)
 art/textures/moby_ship/,"The Pequod's planks, rope, sailcloth and painted sky, by tools/assets/moby_ship.py",Made for Skyrise,Skyrise,Own work
 art/models/moby_ship/,"The Pequod and her whaleboats, by tools/assets/moby_ship_meshes.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_works_coin/,"The doubloon of chapter 99, drawn by tools/assets/moby_works_coin.py. The zodiac signs are from DejaVu Sans",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_works_boil.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_works_fire.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_works_grind.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_works_stone.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_anchor_down.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_anchor_up.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_answer.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_cask_fill.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_chain.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_clink.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_coin.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_dip.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_door.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_drink.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_drop.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_file.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_hatch.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_heel.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_hen_0.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_hen_1.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_hoops.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_kink.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_ladle.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_lay.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_light.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_lock.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_luff.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_pawl_0.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_pawl_1.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_pawl_2.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_shanty.ogg,"""Sally Brown"", arranged and sung by tools/audio/moby_works.py. The tune is traditional and the words are from Frederick Marryat's Diary in America (1839), both public domain. The singers are Kokoro voices (Apache 2.0)",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_skim.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_slice.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_slip.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_spit.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_stoke.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_swab.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_take.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_tambourine.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_tambourine_shake.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_vice.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_water.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_works_wedge.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
+art/voices/moby_works/,"Lines from Moby-Dick (public domain), read by Kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
