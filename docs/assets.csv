@@ -1294,3 +1294,38 @@ art/sounds/haunted_shutter.ogg,Made by tools/audio/haunted_house.py,Made for Sky
 art/sounds/haunted_gas_on.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_gas_off.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_rested.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/pictures/haunted/corridor_waugh.jpg,"Mary Walker Waugh (1868), cropped",https://clevelandart.org/art/1984.41,"William Holman Hunt (British, 1827–1910)",CC0
+art/pictures/haunted/corridor_stefanina.jpg,"Stefanina Primicile Carafa, Marchioness of Cicerale and Duchess of Montejasi (c. 1875), cropped",https://clevelandart.org/art/1958.28,"Edgar Degas (French, 1834–1917)",CC0
+art/pictures/haunted/corridor_beard.jpg,"Self-Portrait (c. 1872–74), cropped",https://clevelandart.org/art/1980.266,"Armand Guillaumin (French, 1841–1927)",CC0
+art/pictures/haunted/corridor_draftsman.jpg,"Self-Portrait (1824), cropped",https://clevelandart.org/art/2004.17,"François LePage (French, 1796–1871)",CC0
+art/pictures/haunted/corridor_count.jpg,"Portrait of Count Jean-Antoine Chaptal (1824), cropped",https://clevelandart.org/art/1964.54,"Antoine-Jean Gros (French, 1771–1835)",CC0
+art/pictures/haunted/corridor_sheet.jpg,"Self-Portrait (c. 1812), cropped",https://clevelandart.org/art/1937.575,"Joseph Paelinck (Belgian, 1781–1839)",CC0
+art/pictures/haunted/corridor_window.jpg,"Portrait of a Man (1880), cropped",https://clevelandart.org/art/2009.157,"Gustave Caillebotte (French, 1848–1894)",CC0
+art/pictures/haunted/corridor_thinking.jpg,"Woman Meditating (after 1868), cropped",https://clevelandart.org/art/1949.189,"Jean Baptiste Camille Corot (French, 1796–1875)",CC0
+art/pictures/haunted/corridor_mandolin.jpg,"Young Woman with a Mandolin, Portrait of Louison Köhler (c. 1873–1874), cropped",https://clevelandart.org/art/1977.124,"François Bonvin (French, 1817–1887)",CC0
+art/textures/haunted_corridor/walk_0.jpg,"Made by tools/assets/haunted_corridor.py: the corridor, painted",Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/walk_1.jpg,"Made by tools/assets/haunted_corridor.py: the corridor, painted",Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/walk_2.jpg,"Made by tools/assets/haunted_corridor.py: the corridor, painted",Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/walk_3.jpg,"Made by tools/assets/haunted_corridor.py: the corridor, painted",Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/walk_4.jpg,"Made by tools/assets/haunted_corridor.py: the corridor, painted",Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/walk_5.jpg,"Made by tools/assets/haunted_corridor.py: the corridor, painted",Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/walk_6.jpg,"Made by tools/assets/haunted_corridor.py: the corridor, painted",Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/walk_7.jpg,"Made by tools/assets/haunted_corridor.py: the corridor, painted",Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/walk_8.jpg,"Made by tools/assets/haunted_corridor.py: the corridor, painted",Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/faces.webp,Made by tools/assets/haunted_corridor.py: clock faces,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/moth.webp,Made by tools/assets/haunted_corridor.py: a moth,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/runner.jpg,Made by tools/assets/haunted_corridor.py: carpet,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/tallies.webp,Made by tools/assets/haunted_corridor.py: pencil on a wall,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/more_tallies.webp,Made by tools/assets/haunted_corridor.py: tally marks,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/chalk_door.webp,Made by tools/assets/haunted_corridor.py: a chalk drawing,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/chalk_window.webp,Made by tools/assets/haunted_corridor.py: a chalk drawing,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/chalk_chair.webp,Made by tools/assets/haunted_corridor.py: a chalk drawing,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/chalk_cat.webp,Made by tools/assets/haunted_corridor.py: a chalk drawing,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/crayon.jpg,Made by tools/assets/haunted_corridor.py: a child's drawing,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/stars.jpg,Made by tools/assets/haunted_corridor.py: wallpaper,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/far_window.webp,Made by tools/assets/haunted_corridor.py: a window at dusk,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_corridor/someone.webp,Made by tools/assets/haunted_corridor.py: a figure,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_corridor_bell.ogg,Made by tools/audio/haunted_corridor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_corridor_backward.ogg,Made by tools/audio/haunted_corridor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_corridor_turn.ogg,Made by tools/audio/haunted_corridor.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_corridor_hush.ogg,Made by tools/audio/haunted_corridor.py,Made for Skyrise,Skyrise,Own work
