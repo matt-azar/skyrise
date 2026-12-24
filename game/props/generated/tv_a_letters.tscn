@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1fb88e63e39c1db99af0f23f7bc78bbe as e9fc2eb3dcb1a94f5935a2ca7ede78c3
 
 [ext_resource type="Script" path="res://game/props/tv_studio/studio_a/letters.gd" id="ext_1"]
 

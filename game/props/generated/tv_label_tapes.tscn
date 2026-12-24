@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 20b5700dcd6d3ba82580697ec9967097 as 6e3e710c528b891c813e129c29056579
 
 [ext_resource type="Script" path="res://game/props/tv_studio/control/small_things.gd" id="ext_1"]
 

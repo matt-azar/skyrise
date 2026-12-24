@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7a3bf400544f6d7a514b417dbf69b75d as 63a77ffbc60e5b9b4582afa7d0a5f428
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/arcade/decor/marquee_wall.gd" id="ext_2"]

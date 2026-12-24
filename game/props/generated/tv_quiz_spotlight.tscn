@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a260dee7fa671ca398a5d4a48ce27ef6 as 973b72f11459853dcf4a26ab8cae0119
 
 [ext_resource type="Script" path="res://game/props/tv_studio/quiz/quiz_spotlight.gd" id="ext_1"]
 

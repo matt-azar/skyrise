@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0d41add22563ef87467e277dadf190fb as 30bd4c2d359ab32dbaae621b2179b48d
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/turret.gd" id="ext_1"]
 

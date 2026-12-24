@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from a7db35cad76cb47b2ac47750db9ff9be as 48f1bcc27968880c7ef5fb2c6f96f8a3
 
 [ext_resource type="Script" path="res://game/props/hotel/room_bath.gd" id="ext_1"]
 

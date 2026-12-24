@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e1c8844c5eac21489c6169b59a859790 as 95dd28f57a038fe21c7cb6d76ca871fc
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/dock/costume_rail.gd" id="ext_2"]

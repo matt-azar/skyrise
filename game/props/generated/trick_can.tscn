@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 5f95313b199707d72c67807613c4bd6a as 798c2e5995dbacb6ddc7ae6215901fe6
 
 [ext_resource type="Script" path="res://game/theater/trick_can.gd" id="ext_1"]
 

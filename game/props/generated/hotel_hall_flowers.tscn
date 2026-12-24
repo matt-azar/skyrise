@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 023d4f830164e87bef06e858e56941cb as 813f4ed7028e4b631ce411ab9470e061
 
 [ext_resource type="Material" path="res://art/materials/hotel_china.tres" id="ext_1"]
 

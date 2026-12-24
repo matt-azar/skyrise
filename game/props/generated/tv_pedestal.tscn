@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 52f77d85d767c84530be05c2b3c59cd1 as 27126b02ab1df2ca840f8ccafabdbb1c
 
 [ext_resource type="Script" path="res://game/props/tv_studio/cameras/pedestal_camera.gd" id="ext_1"]
 

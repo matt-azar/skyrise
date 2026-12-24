@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 778356b4af7c1af13921ee2ae11dffb0 as d8274ab8e01b438e2a397afde42a3a38
 
 [ext_resource type="Script" path="res://game/props/tv_studio/cameras/light_rig.gd" id="ext_1"]
 

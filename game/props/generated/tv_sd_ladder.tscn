@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6247e88633232eef23f9c4bb548485e2 as 7c6fd13ebc5e23bc1b40a85371e1655f
 
 [ext_resource type="Script" path="res://game/props/tv_studio/dock/stock_ladder.gd" id="ext_1"]
 

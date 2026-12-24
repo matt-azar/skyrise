@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4f38bc6d73488e795352ce4b5b46491b as 46ea620e3d59db438671702d240865ed
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/velvet_red.tres" id="ext_2"]

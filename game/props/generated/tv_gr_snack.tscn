@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 88e6788de8b0193a5bc5049fe148b210 as 9ee12c535965fdb371959f8464dd291f
 
 [ext_resource type="Script" path="res://game/props/tv_studio/green/snack.gd" id="ext_1"]
 

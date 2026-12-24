@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3fd774a4df5d97a3073bbc2c771aff87 as fb083014be428dd212fe329b3d317492
 
 [ext_resource type="Script" path="res://game/props/tv_studio/quiz/quiz_applause.gd" id="ext_1"]
 

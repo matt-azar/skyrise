@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 93f77238c9186cb11c503691109189a0 as d86664b440748fe0aa8463ed11642fca
 
 [ext_resource type="Script" path="res://game/props/hotel/shoes.gd" id="ext_1"]
 

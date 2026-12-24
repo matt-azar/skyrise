@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 10f46f317c77b0c6991a0496da310031 as deed4018a09efaf5b4604e7bc3208732
 
 [sub_resource type="StandardMaterial3D" id="paint_18043fab01"]
 resource_name = "#e2d8c2 r0.3"

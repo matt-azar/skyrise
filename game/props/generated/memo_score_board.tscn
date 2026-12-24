@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e1a8000d0b0f8b170bf52b07bb6bff5c as 87927f274575d24d2cc23408105d5368
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/neon_pink.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 27ac59db378d7255425f44b579b7c4ac as eec0acc7f820f8ca669d2f3b6dfe6d6b
 
 [ext_resource type="Script" path="res://game/props/tv_studio/studio_a/prompter.gd" id="ext_1"]
 

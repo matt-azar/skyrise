@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 624c0c9bb0f5cf5afa7114ef58132773 as 7a3169352b37488b229e77a2d07d1b73
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hotel/band_instrument.gd" id="ext_2"]

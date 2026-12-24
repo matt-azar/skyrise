@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from f0ac81100d8c3bc545bf14349e44e42d as 09a29c005638f0163d720d73146793b7
 
 [ext_resource type="PackedScene" path="res://art/models/vintage_suitcase/vintage_suitcase.gltf" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f7a91cd5e2da33243414cace97f08d4c as 86943a7d600ce4b95b04d68074d9ed44
 
 [ext_resource type="Script" path="res://game/props/tv_studio/dock/star_sign.gd" id="ext_1"]
 

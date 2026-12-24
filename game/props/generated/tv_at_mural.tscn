@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b787b2c2a7152150905d1baa639b2b99 as 6ab2deada3eafc5ba1b7191529b63aca
 
 [ext_resource type="Script" path="res://game/props/tv_studio/attic/title_wall.gd" id="ext_1"]
 

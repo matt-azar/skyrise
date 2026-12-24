@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c83e6cb71337b324c98d8e716c19fe2c as ac7bc244ef75bc6f5bcbc21b295ae74d
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/studio_a/news_desk.gd" id="ext_2"]

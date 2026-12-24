@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d5860cabc0fe4937651d580a202a6a11 as 173c06acc2c9f98720de644c225baa40
 
 [ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/cameras/aim_lamp.gd" id="ext_2"]

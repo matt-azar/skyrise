@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 259148c35816fc76f9c013bf077aa043 as bb738269f26e7d41fb3fedf8513e5b4a
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/telescope.gd" id="ext_1"]
 

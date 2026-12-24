@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 05d479c460004964c99e8b7f81e91152 as f1c7396d70932d335651f587a73dc885
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/dish.gd" id="ext_1"]
 
