@@ -1,0 +1,316 @@
+{
+ "overdue_1": {
+  "name": "a notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "f1e9d0",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "The dog ate it.",
+     "color": "25356b",
+     "points": 54
+    },
+    {
+     "hand": "Not the book. The other dog.",
+     "color": "25356b",
+     "points": 54
+    },
+    {
+     "hand": "Walter",
+     "color": "7a2a22",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "overdue_2": {
+  "name": "a notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "e9e3d2",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "I am not finished. I am a slow reader and it is a fast book.",
+     "color": "3f3a2a",
+     "points": 54
+    },
+    {
+     "hand": "Ruth, 7",
+     "color": "3f3a2a",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "overdue_3": {
+  "name": "a notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "f1e9d0",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "I gave it back. You were asleep. I put it under your hat.",
+     "color": "a03028",
+     "points": 54
+    },
+    {
+     "hand": "Sal",
+     "color": "a03028",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "overdue_4": {
+  "name": "a notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "efe2c4",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "My brother is sitting on it so he can reach the soup. He is nearly tall enough.",
+     "color": "25356b",
+     "points": 48
+    },
+    {
+     "hand": "June",
+     "color": "25356b",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "overdue_5": {
+  "name": "a notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "f1e9d0",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "It is about a whale and it will not fit through the door again.",
+     "color": "2f5a38",
+     "points": 54
+    },
+    {
+     "hand": "Ned",
+     "color": "2f5a38",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "overdue_6": {
+  "name": "a notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "f3ecd8",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE · Return this half with your reason",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "How do I know it isn’t you who are early?",
+     "color": "5a3a6a",
+     "points": 54
+    },
+    {
+     "hand": "Priya",
+     "color": "5a3a6a",
+     "points": 54
+    },
+    {
+     "small": "Fine waived. – Mrs. A.",
+     "points": 26
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "the house rules",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "House Rules",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Read lying down if you like."
+    },
+    {
+     "text": "2. Wet boots stay out of the boat."
+    },
+    {
+     "text": "3. The small person in the dollhouse is not to be moved. It has its reasons."
+    },
+    {
+     "text": "4. If a page tears, tell me. Paper forgives."
+    },
+    {
+     "text": "5. Grown-ups may stay if they are quiet."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Mrs. Adeyemi"
+    }
+   ]
+  ]
+ },
+ "birthdays": {
+  "name": "the birthday chart",
+  "style": "letter",
+  "size": [
+   0.62,
+   0.84
+  ],
+  "pages": [
+   [
+    {
+     "title": "Birthdays",
+     "center": true,
+     "points": 62
+    },
+    {
+     "small": "Cake is in the bindery. Do not tell Mr. Pym.",
+     "center": true,
+     "points": 25
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "January",
+       "4 Jacob Grimm · 27 Lewis Carroll"
+      ],
+      [
+       "February",
+       "24 Wilhelm Grimm · 28 John Tenniel"
+      ],
+      [
+       "March",
+       "17 Kate Greenaway · 22 Randolph Caldecott"
+      ],
+      [
+       "April",
+       "2 Hans Christian Andersen"
+      ],
+      [
+       "May",
+       "5 W. W. Denslow · 15 L. Frank Baum"
+      ],
+      [
+       "June",
+       "9 Ruth (the year does not matter)"
+      ],
+      [
+       "July",
+       "22 Margery Williams · 28 Beatrix Potter"
+      ],
+      [
+       "August",
+       "15 Walter Crane"
+      ],
+      [
+       "September",
+       "6 Jessie Willcox Smith · 19 Arthur Rackham"
+      ],
+      [
+       "October",
+       "22 Edmund Dulac · 31 the cat, probably"
+      ],
+      [
+       "November",
+       "3 Priya · 12 Ned"
+      ],
+      [
+       "December",
+       "Edwin says he has none"
+      ]
+     ],
+     "points": 27
+    },
+    {
+     "gap": 4
+    },
+    {
+     "hand": "Mine is a secret, but I like lemon.",
+     "points": 40
+    }
+   ]
+  ]
+ }
+}

@@ -3513,3 +3513,31 @@ art/textures/lib_floor/,Cream and slate marble floor (tools/assets/grand_library
 art/textures/lib_stone/,Limestone courses (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
 art/textures/lib_carpet/,Lapis carpet with gold stars (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
 art/textures/lib_glass/,Glass lenses in an iron floor (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/grand_library/children/popup_wood.webp,Pop-up wood cut from Little Red Riding Hood 1875,https://archive.org/details/LittleRedRiding00Cran,Walter Crane,Public domain
+art/grand_library/children/popup_court.webp,Pop-up court cut from The Nursery Alice 1890,https://archive.org/details/the-nursery-alice,John Tenniel,Public domain
+art/grand_library/children/popup_briar.webp,Pop-up castle cut from The Sleeping Beauty 1920,https://www.gutenberg.org/ebooks/25451,Arthur Rackham,Public domain
+art/grand_library/children/popup_sea.webp,Pop-up sea cut from Sindbad the Sailor 1914,https://www.gutenberg.org/ebooks/47285,Edmund Dulac,Public domain
+art/grand_library/children/popup_city.webp,Pop-up city cut from the etchings New York from Brooklyn Bridge and Hail America 1908 with a tower of our own,https://www.artic.edu/artworks/35477 and https://www.artic.edu/artworks/104168,Joseph Pennell,CC0
+art/grand_library/children/popup_*_page.webp,The pop-up book's pages with words from the same books and from Gutenberg 11 and 19068 and 27000,Made for Skyrise,Skyrise,Own work; words public domain
+art/grand_library/children/story_peter_*.webp,Slides from The Tale of Peter Rabbit 1902,https://www.gutenberg.org/ebooks/14838,Beatrix Potter,Public domain
+art/grand_library/children/story_jack_*.webp,Slides from The House that Jack Built 1878,https://www.gutenberg.org/ebooks/20777,Randolph Caldecott,Public domain
+art/grand_library/children/story_princess_*.webp,Slides from Stories from Hans Andersen 1911,https://www.gutenberg.org/ebooks/17860,Edmund Dulac,Public domain
+art/grand_library/children/story_velveteen_*.webp,Slides from The Velveteen Rabbit 1922,https://www.gutenberg.org/ebooks/11757,William Nicholson,Public domain
+art/grand_library/children/wall_book_week.webp,Children's Book Week poster 1920,"https://commons.wikimedia.org/wiki/File:Children%27s_book_week,_November_15th_to_20th_1920._More_books_in_the_home!_-_DPLA_-_48cd3747e3dc7047bcc70d271e164c18.jpg",Jessie Willcox Smith,Public domain
+art/grand_library/children/wall_fairy_tales.webp,Fairy Tales print about 1908 from the Boston Public Library,https://commons.wikimedia.org/wiki/File:Fairy_Tales_(Boston_Public_Library).jpg,Jessie Willcox Smith,Public domain
+art/grand_library/children/wall_aesop_*.webp,Two pages of The Baby's Own Aesop 1887,https://www.gutenberg.org/ebooks/25433,Walter Crane,Public domain
+art/grand_library/children/wall_farmers_boy.webp,Plate from The Farmer's Boy 1881,https://www.gutenberg.org/ebooks/20777,Randolph Caldecott,Public domain
+art/grand_library/children/wall_queen_of_hearts.webp,Plate from The Queen of Hearts 1881,https://www.gutenberg.org/ebooks/20777,Randolph Caldecott,Public domain
+art/grand_library/children/wall_apple_tree.webp,Picture from The Pied Piper of Hamelin 1888,https://www.gutenberg.org/ebooks/18343,Kate Greenaway,Public domain
+art/grand_library/children/wall_steps.webp,Picture from The Pied Piper of Hamelin 1888,https://www.gutenberg.org/ebooks/18343,Kate Greenaway,Public domain
+art/grand_library/children/frieze_*.webp,Frieze of children after The Pied Piper of Hamelin 1888,https://www.gutenberg.org/ebooks/18343,Kate Greenaway,Public domain
+art/grand_library/children/wall_lion_in_wood.webp,Plate from The Wonderful Wizard of Oz 1900,https://www.gutenberg.org/ebooks/43936,W. W. Denslow,Public domain
+art/grand_library/children/wall_snow_queen.webp,Plate from Stories from Hans Andersen 1911,https://www.gutenberg.org/ebooks/17860,Edmund Dulac,Public domain
+art/grand_library/children/wall_night.webp,Plate from The Sleeping Beauty and Other Fairy Tales 1910,https://www.gutenberg.org/ebooks/51275,Edmund Dulac,Public domain
+art/grand_library/children/wall_fir_tree.webp,Plate from The Sleeping Beauty and Other Fairy Tales 1910,https://www.gutenberg.org/ebooks/51275,Edmund Dulac,Public domain
+art/grand_library/children/hands_*.webp,Hand shadows from Hand Shadows to Be Thrown Upon the Wall 1859,https://www.gutenberg.org/ebooks/12962,Henry Bursill,Public domain
+art/grand_library/children/stamps.webp,Rubber stamps after silhouettes in The Sleeping Beauty 1920 and four of our own,https://www.gutenberg.org/ebooks/25451,Arthur Rackham,Public domain
+art/grand_library/children/quilt.webp,Crazy Quilt,https://www.clevelandart.org/art/161699,Cleveland Museum of Art,CC0
+art/grand_library/children/flip.webp,Ned's flip-book,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_children_*.ogg,Sounds of the children's room,Made for Skyrise,Skyrise,Own work
+art/voices/lib_children/*.ogg,Four tales read aloud with Kokoro 82M (Apache 2.0),Made for Skyrise,Skyrise,Own work; words public domain
