@@ -77,7 +77,7 @@ func _tie_tag() -> void:
 	box(Vector3(SIZE.x, SIZE.y, 0.002), Vector3(0, -SIZE.y / 2.0 - 0.04, 0.004), PAPER, hung)
 	tube([Vector3(0, 0, -0.02), Vector3(0.004, -0.012, 0.005), Vector3(0, -0.05, 0.008)], 0.0018, STRING, hung)
 	var lines := tag.split("\n")
-	var height := minf(0.052, 0.19 / lines.size())
+	var height := minf(0.045, 0.16 / lines.size())
 	var ink := words(tag, height * 0.78, Vector3(0, -SIZE.y / 2.0 - 0.043, 0.0065), Color("26304a"), "hand", hung)
 	ink.line_spacing = -14.0
 	ink.shaded = true

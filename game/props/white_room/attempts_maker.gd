@@ -77,7 +77,7 @@ func _make_judge() -> void:
 	_bulb = ball(0.05, Vector3(0, 1.15, 0), GRAY, post)
 	_light = lamp(Vector3(0, 1.2, 0.12), Color.WHITE, 0.45, 2.2, post)
 	box(Vector3(0.26, 0.17, 0.002), Vector3(0, 0.93, 0.066), "#ece6d6 r0.9", post)
-	_label = words("", 0.05, Vector3(0, 0.93, 0.068), Color("26304a"), "hand", post)
+	_label = words("", 0.043, Vector3(0, 0.93, 0.068), Color("26304a"), "hand", post)
 	_label.line_spacing = -14.0
 	_label.shaded = true
 
