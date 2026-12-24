@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://cra83fnqfwe7v"]
 
 [ext_resource type="PackedScene" path="res://floors/moby_dick/floor.tscn" id="1_m2mx2"]
-[ext_resource type="LightmapGIData" uid="uid://djp7b3qxbt8xb" path="res://floors/moby_dick/light.lmbake" id="2_58pdq"]
+[ext_resource type="LightmapGIData" uid="uid://bf8b3pwyfr78" path="res://floors/moby_dick/light.lmbake" id="2_58pdq"]
 
-[node name="MobyDick" type="Node3D" unique_id=1220512424]
-metadata/bake_key = "ab0ad4dd98fc99390bc00b0c48bb67c5"
+[node name="MobyDick" type="Node3D" unique_id=2005800043]
+metadata/bake_key = "d7b4e508a98b637d44895c737c43732d"
 
-[node name="Floor" parent="." unique_id=974089674 instance=ExtResource("1_m2mx2")]
+[node name="Floor" parent="." unique_id=733174968 instance=ExtResource("1_m2mx2")]
 
-[node name="Lightmap" type="LightmapGI" parent="." unique_id=277742391]
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1425491308]
 quality = 2
 texel_scale = 0.6
 light_data = ExtResource("2_58pdq")
