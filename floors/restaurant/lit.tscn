@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c58dl8y64afa4"]
+
+[ext_resource type="PackedScene" path="res://floors/restaurant/floor.tscn" id="1_re8tp"]
+[ext_resource type="LightmapGIData" uid="uid://mpsgv6wnapm7" path="res://floors/restaurant/light.lmbake" id="2_4xrjl"]
+
+[node name="Restaurant" type="Node3D" unique_id=103470840]
+metadata/bake_key = "a33c1224714b4d6bc0ac32da50d1f49d"
+
+[node name="Floor" parent="." unique_id=525089372 instance=ExtResource("1_re8tp")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1784049688]
+quality = 2
+light_data = ExtResource("2_4xrjl")

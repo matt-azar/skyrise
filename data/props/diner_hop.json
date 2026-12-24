@@ -102,7 +102,7 @@
     "diner_hop_skates": {"merge": true, "script": "res://game/props/diner/hop_skates.gd", "seats": [{"at": [-0.62, 0.45, 0.24], "size": [0.6, 0.9, 0.5]}, {"at": [0.0, 0.45, 0.24], "size": [0.6, 0.9, 0.5]}, {"at": [0.62, 0.45, 0.24], "size": [0.6, 0.9, 0.5]}], "boxes": [
       {"size": [2.1, 0.035, 0.36], "at": [0, 0.5, -0.19], "material": "wood", "radius": 0.01},
       {"size": [2.1, 0.5, 0.03], "at": [0, 0.02, -0.03], "material": "#3fb5ac r0.35"},
-      {"size": [2.1, 0.42, 0.02], "at": [0, 0.5, -0.36], "material": "#3fb5ac r0.35", "radius": 0.008},
+      {"size": [2.1, 0.42, 0.02], "at": [0, 0.5, -0.3615], "material": "#3fb5ac r0.35", "radius": 0.008},
       {"size": [2.12, 0.02, 0.05], "at": [0, 0.91, -0.355], "material": "chrome", "radius": 0.008, "solid": false},
       {"size": [2.1, 0.035, 0.012], "at": [0, 0.482, -0.008], "material": "#c4202b r0.3", "radius": 0.004, "solid": false},
       {"size": [2, 0.07, 0.36], "at": [0, 0.38, 0.23], "material": "#b81f2b r0.32", "radius": 0.028},
@@ -211,11 +211,11 @@
       {"size": [0.05, 0.12, 0.04], "at": [0, -0.25, 0.01], "material": "chrome", "radius": 0.012, "solid": false}
     ]},
     "diner_hop_locker": {"merge": true, "script": "res://game/props/diner/hop_locker.gd", "boxes": [
-      {"size": [0.46, 1.66, 0.02], "at": [0, 0.02, -0.2], "material": "#349a92 r0.45"},
+      {"size": [0.46, 1.66, 0.02], "at": [0.0015, 0.02, -0.2045], "material": "#349a92 r0.45"},
       {"size": [0.02, 1.66, 0.42], "at": [-0.22, 0.02, 0], "material": "#3fb5ac r0.35"},
       {"size": [0.02, 1.66, 0.42], "at": [0.22, 0.02, 0], "material": "#3fb5ac r0.35"},
       {"size": [0.46, 0.03, 0.42], "at": [0, 1.67, 0], "material": "#3fb5ac r0.35", "radius": 0.01},
-      {"size": [0.46, 0.03, 0.42], "at": [0, 0, 0], "material": "#23262b r0.7"},
+      {"size": [0.46, 0.03, 0.42], "at": [0.0015, 0, 0], "material": "#23262b r0.7"},
       {"size": [0.42, 0.015, 0.36], "at": [0, 1.5, -0.01], "material": "#349a92 r0.45", "solid": false},
       {"size": [0.02, 0.02, 0.09], "at": [0, 1.4, -0.14], "material": "chrome", "radius": 0.007, "solid": false},
       {"size": [0.3, 0.55, 0.09], "at": [0, 0.62, -0.12], "material": "#e8a8b0 r0.95", "radius": 0.04, "solid": false},
@@ -409,7 +409,7 @@
       {"size": [1.16, 0.012, 0.42], "at": [0, 0.605, 0], "material": "#f4f1e8 r0.5", "solid": false},
       {"size": [0.025, 0.5, 0.46], "at": [-0.59, 0.6, 0], "material": "chrome", "radius": 0.008},
       {"size": [0.025, 0.5, 0.46], "at": [0.59, 0.6, 0], "material": "chrome", "radius": 0.008},
-      {"size": [1.2, 0.5, 0.02], "at": [0, 0.6, -0.22], "material": "#f1e7d0 r0.45"},
+      {"size": [1.2, 0.5, 0.02], "at": [0, 0.6, -0.2215], "material": "#f1e7d0 r0.45"},
       {"size": [1.16, 0.49, 0.008], "at": [0, 0.605, 0.21], "material": "glass"},
       {"size": [1.16, 0.01, 0.3], "at": [0, 0.873, -0.04], "material": "glass", "solid": false},
       {"size": [1.14, 0.045, 0.3], "at": [0, 0.615, -0.02], "material": "#c4202b r0.8", "solid": false},
@@ -445,7 +445,7 @@
       {"size": [3.7, 3.08, 0.03], "at": [0, 0, 0], "material": "#f1e7d0 r0.45"},
       {"size": [3.7, 0.95, 0.012], "at": [0, 0, -0.02], "material": "#3fb5ac r0.35", "solid": false},
       {"size": [3.7, 0.03, 0.02], "at": [0, 0.95, -0.022], "material": "chrome", "solid": false},
-      {"size": [3.7, 0.1, 0.02], "at": [0, 0, -0.024], "material": "#23262b r0.7", "solid": false}
+      {"size": [3.7, 0.1, 0.02], "at": [0.0015, 0, -0.024], "material": "#23262b r0.7", "solid": false}
     ]},
     "diner_hop_bin": {"merge": true, "script": "res://game/props/waste_bin.gd", "boxes": [
       {"size": [0.36, 0.92, 0.36], "at": [0, 0.03, 0], "material": "#3fb5ac r0.35", "radius": 0.05},

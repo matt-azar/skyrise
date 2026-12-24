@@ -238,7 +238,7 @@ def high_chair():
     return parts
 
 
-wprops("diner_counter", {
+wprops(apart=True, name="diner_counter", props={
     "diner_counter_counter": prop(counter()),
     "diner_counter_stool": prop(stool(), script=SCRIPT + "stool", lods=True, merge=True),
     "diner_counter_booth_end": prop(booth_back(False) + bench(1), seats=seats(1), lods=True),

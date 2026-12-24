@@ -108,8 +108,8 @@
       {"size": [0.01, 0.412, 1.04], "at": [0.68, 0, 0], "material": "#b81f2b r0.32", "radius": 0.060066666666666664, "solid": false, "shape": "tube", "points": [[0, 0.408, 0.1], [0, 0.412, 0.45], [0, 0.4, 0.5], [0, 0.36, 0.52]], "sides": 8},
       {"size": [0.01, 1.115, 0.23], "at": [0.7933, 0, 0], "material": "#b81f2b r0.32", "radius": 0.060066666666666664, "solid": false, "shape": "tube", "points": [[0, 0.44, 0.115], [0, 0.72, 0.088], [0, 0.98, 0.07], [0, 1.08, 0.045], [0, 1.115, 0.01]], "sides": 8},
       {"size": [0.01, 0.412, 1.04], "at": [0.7933, 0, 0], "material": "#b81f2b r0.32", "radius": 0.060066666666666664, "solid": false, "shape": "tube", "points": [[0, 0.408, 0.1], [0, 0.412, 0.45], [0, 0.4, 0.5], [0, 0.36, 0.52]], "sides": 8},
-      {"size": [1.68, 0.24, 0.4], "at": [0, 0.1, 0.27], "material": "#3fb5ac r0.35", "radius": 0.01},
-      {"size": [1.68, 0.03, 0.404], "at": [0, 0.32, 0.272], "material": "chrome", "solid": false},
+      {"size": [1.68, 0.24, 0.4], "at": [0.0015, 0.1, 0.27], "material": "#3fb5ac r0.35", "radius": 0.01},
+      {"size": [1.68, 0.03, 0.404], "at": [0, 0.32, 0.2705], "material": "chrome", "solid": false},
       {"size": [1.64, 0.1, 0.36], "at": [0, 0, 0.26], "material": "#17191d r0.6", "solid": false},
       {"size": [1.7, 0.355, 1.13], "at": [0, 0, 0], "material": "#efe4cb r0.36", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.85, 0.355, 0.565], [0.85, 0.355, 0.565]], "sides": 6},
       {"size": [1.7, 0.012, 0.02], "at": [0, 0.462, 0.17], "material": "#efe4cb r0.36", "radius": 0.005, "solid": false},
@@ -158,8 +158,8 @@
       {"size": [0.01, 0.412, 1.04], "at": [0.68, 0, 0], "material": "#b81f2b r0.32", "radius": 0.060066666666666664, "solid": false, "shape": "tube", "points": [[0, 0.408, 0.1], [0, 0.412, 0.45], [0, 0.4, 0.5], [0, 0.36, 0.52]], "sides": 8},
       {"size": [0.01, 1.115, 0.23], "at": [0.7933, 0, 0], "material": "#b81f2b r0.32", "radius": 0.060066666666666664, "solid": false, "shape": "tube", "points": [[0, 0.44, 0.115], [0, 0.72, 0.088], [0, 0.98, 0.07], [0, 1.08, 0.045], [0, 1.115, 0.01]], "sides": 8},
       {"size": [0.01, 0.412, 1.04], "at": [0.7933, 0, 0], "material": "#b81f2b r0.32", "radius": 0.060066666666666664, "solid": false, "shape": "tube", "points": [[0, 0.408, 0.1], [0, 0.412, 0.45], [0, 0.4, 0.5], [0, 0.36, 0.52]], "sides": 8},
-      {"size": [1.68, 0.24, 0.4], "at": [0, 0.1, 0.27], "material": "#3fb5ac r0.35", "radius": 0.01},
-      {"size": [1.68, 0.03, 0.404], "at": [0, 0.32, 0.272], "material": "chrome", "solid": false},
+      {"size": [1.68, 0.24, 0.4], "at": [0.0015, 0.1, 0.27], "material": "#3fb5ac r0.35", "radius": 0.01},
+      {"size": [1.68, 0.03, 0.404], "at": [0, 0.32, 0.2705], "material": "chrome", "solid": false},
       {"size": [1.64, 0.1, 0.36], "at": [0, 0, 0.26], "material": "#17191d r0.6", "solid": false},
       {"size": [1.7, 0.355, 1.13], "at": [0, 0, 0], "material": "#efe4cb r0.36", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.85, 0.355, 0.565], [0.85, 0.355, 0.565]], "sides": 6},
       {"size": [1.7, 0.012, 0.02], "at": [0, 0.462, 0.17], "material": "#efe4cb r0.36", "radius": 0.005, "solid": false},
@@ -194,8 +194,8 @@
       {"size": [0.01, 0.412, 1.04], "at": [0.68, 0, 0], "material": "#b81f2b r0.32", "radius": 0.060066666666666664, "solid": false, "shape": "tube", "points": [[0, 0.408, -0.1], [0, 0.412, -0.45], [0, 0.4, -0.5], [0, 0.36, -0.52]], "sides": 8},
       {"size": [0.01, 1.115, 0.23], "at": [0.7933, 0, 0], "material": "#b81f2b r0.32", "radius": 0.060066666666666664, "solid": false, "shape": "tube", "points": [[0, 0.44, -0.115], [0, 0.72, -0.088], [0, 0.98, -0.07], [0, 1.08, -0.045], [0, 1.115, -0.01]], "sides": 8},
       {"size": [0.01, 0.412, 1.04], "at": [0.7933, 0, 0], "material": "#b81f2b r0.32", "radius": 0.060066666666666664, "solid": false, "shape": "tube", "points": [[0, 0.408, -0.1], [0, 0.412, -0.45], [0, 0.4, -0.5], [0, 0.36, -0.52]], "sides": 8},
-      {"size": [1.68, 0.24, 0.4], "at": [0, 0.1, -0.27], "material": "#3fb5ac r0.35", "radius": 0.01},
-      {"size": [1.68, 0.03, 0.404], "at": [0, 0.32, -0.272], "material": "chrome", "solid": false},
+      {"size": [1.68, 0.24, 0.4], "at": [0.0015, 0.1, -0.27], "material": "#3fb5ac r0.35", "radius": 0.01},
+      {"size": [1.68, 0.03, 0.404], "at": [0, 0.32, -0.2705], "material": "chrome", "solid": false},
       {"size": [1.64, 0.1, 0.36], "at": [0, 0, -0.26], "material": "#17191d r0.6", "solid": false},
       {"size": [1.7, 0.355, 1.13], "at": [0, 0, 0], "material": "#efe4cb r0.36", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.85, 0.355, -0.565], [0.85, 0.355, -0.565]], "sides": 6},
       {"size": [1.7, 0.012, 0.02], "at": [0, 0.462, -0.17], "material": "#efe4cb r0.36", "radius": 0.005, "solid": false},
@@ -223,7 +223,7 @@
     "diner_counter_back_bar": {"merge": true, "lods": true, "boxes": [
       {"size": [3.76, 0.1, 0.72], "at": [0, 0, -0.12], "material": "#17191d r0.6", "solid": false},
       {"size": [3.8, 0.77, 0.86], "at": [0, 0.1, -0.12], "material": "#3fb5ac r0.35", "radius": 0.02},
-      {"size": [3.8, 0.03, 0.88], "at": [0, 0.13, -0.12], "material": "chrome", "radius": 0.008, "solid": false},
+      {"size": [3.8, 0.03, 0.88], "at": [0.0015, 0.13, -0.12], "material": "chrome", "radius": 0.008, "solid": false},
       {"size": [3.84, 0.05, 1], "at": [0, 0.87, -0.08], "material": "#c3c8cb r0.28 m0.9", "radius": 0.018},
       {"size": [3.85, 0.012, 1.01], "at": [0, 0.885, -0.08], "material": "chrome", "solid": false},
       {"size": [3.3, 1.12, 0.03], "at": [0.25, 0.92, -0.555], "material": "diner_stainless", "solid": false},
@@ -311,7 +311,7 @@
       {"size": [0.3, 0.004, 0.006], "at": [0, 0.018, 0.3], "material": "chrome", "solid": false},
       {"size": [0.3, 0.004, 0.006], "at": [0, 0.018, 0.32], "material": "chrome", "solid": false},
       {"size": [0.8, 0.14, 0.17], "at": [-0.6, 0.01, -0.02], "material": "#c3c8cb r0.28 m0.9", "radius": 0.02},
-      {"size": [0.8, 0.012, 0.172], "at": [-0.6, 0.118, -0.02], "material": "#c4202b r0.3", "solid": false},
+      {"size": [0.8, 0.012, 0.172], "at": [-0.5985, 0.118, -0.02], "material": "#c4202b r0.3", "solid": false},
       {"size": [0.8, 0.2, 0.2], "at": [-0.6, 0.01, -0.22], "material": "#c3c8cb r0.28 m0.9", "radius": 0.02},
       {"size": [0.8, 0.012, 0.2], "at": [-0.6, 0.205, -0.22], "material": "chrome", "radius": 0.004, "solid": false},
       {"size": [0.18, 0.46, 0.18], "at": [0, 0.012, -0.03], "material": "chrome", "solid": false, "shape": "lathe", "points": [[0, 0], [0.085, 0], [0.09, 0.01], [0.08, 0.025], [0.05, 0.05], [0.042, 0.1], [0.042, 0.3], [0.055, 0.32], [0.075, 0.35], [0.08, 0.39], [0.065, 0.43], [0.03, 0.455], [0, 0.46]], "sides": 28},
@@ -362,7 +362,7 @@
       {"size": [0.026, 0.72, 0.026], "at": [0.356, 0.08, -0.264], "material": "chrome", "radius": 0.01, "solid": false},
       {"size": [0.026, 0.72, 0.026], "at": [0.356, 0.08, 0.264], "material": "chrome", "radius": 0.01, "solid": false},
       {"size": [0.71, 0.012, 0.034], "at": [0, 0.088, 0.26], "material": "chrome", "solid": false},
-      {"size": [0.71, 0.012, 0.034], "at": [0, 0.776, 0.26], "material": "chrome", "solid": false}
+      {"size": [0.71, 0.012, 0.034], "at": [0, 0.7775, 0.26], "material": "chrome", "solid": false}
     ]},
     "diner_counter_coffee": {"merge": true, "script": "res://game/props/diner/counter_coffee.gd", "lods": true, "boxes": [
       {"size": [0.1247, 0.1, 0.2282], "at": [0, 0, -0.1], "material": "chrome", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.0575, 0, 0.1053], [0.0623, 0.05, 0.1141], [0.0527, 0.1, 0.0965]], "sides": 6},
@@ -402,7 +402,7 @@
       {"size": [0.08, 0.068, 0.08], "at": [-0.12, 0.14, -0.33], "material": "#f4eddb r0.2", "solid": false, "shape": "lathe", "points": [[0.04, 0], [0.0395, 0.03], [0.035, 0.05], [0.027, 0.062], [0.0225, 0.068], [0, 0.068]], "sides": 16}
     ]},
     "diner_counter_place": {"merge": true, "script": "res://game/props/diner/counter_place.gd", "boxes": [
-      {"size": [0.4, 0.0012, 0.28], "at": [0, 0, 0], "material": "#e7dfc8 r0.9", "solid": false},
+      {"size": [0.4, 0.0012, 0.28], "at": [0, 0.0015, 0], "material": "#e7dfc8 r0.9", "solid": false},
       {"size": [0.37, 0.0015, 0.004], "at": [0, 0, 0.125], "material": "#3fb5ac r0.35", "solid": false},
       {"size": [0.37, 0.0015, 0.004], "at": [0, 0, -0.125], "material": "#3fb5ac r0.35", "solid": false},
       {"size": [0.004, 0.0015, 0.25], "at": [0.185, 0, 0], "material": "#3fb5ac r0.35", "solid": false},

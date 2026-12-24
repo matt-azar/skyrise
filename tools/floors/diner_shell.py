@@ -2,7 +2,7 @@
 """The bones of the Comet Diner: sky over the roofs, roofs, and lights to see by. See diner.py."""
 from diner_kit import *
 
-wprops("diner_shell", {
+wprops(apart=True, name="diner_shell", props={
     "diner_sky_over_front": prop([b(.1, 4.02, 30, 0, 0, 0, SKY)]),
     "diner_roof_edge": prop([b(.5, .22, 30, 0, 0, 0, STEEL), b(.52, .05, 30, 0, .06, 0, CHERRY)]),
     "diner_sky_over_block": prop([b(8.1, .05, 3.7, 0, 0, 0, SKY)]),
