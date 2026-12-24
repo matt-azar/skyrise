@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be6i6giw7cd8a"
-path="res://.godot/imported/normal.jpg-82c8e180576631d3d2cc12ba99103d83.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-82c8e180576631d3d2cc12ba99103d83.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_slates/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-82c8e180576631d3d2cc12ba99103d83.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-82c8e180576631d3d2cc12ba99103d83.s3tc.ctex"]
 
 [params]
 

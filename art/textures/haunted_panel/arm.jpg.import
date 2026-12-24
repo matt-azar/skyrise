@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dobhcnrhtcgdk"
-path="res://.godot/imported/arm.jpg-1e7aa75f04961e7fd4191d7d23a10a1b.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-1e7aa75f04961e7fd4191d7d23a10a1b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_panel/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-1e7aa75f04961e7fd4191d7d23a10a1b.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-1e7aa75f04961e7fd4191d7d23a10a1b.s3tc.ctex"]
 
 [params]
 

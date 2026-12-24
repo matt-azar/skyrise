@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djpyylymq8x1h"
-path="res://.godot/imported/chemistry_set_diff_1k.jpg-cca91ccc2d30b2c38a69f5e73864bf32.ctex"
+path.s3tc="res://.godot/imported/chemistry_set_diff_1k.jpg-cca91ccc2d30b2c38a69f5e73864bf32.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/chemistry_set/textures/chemistry_set_diff_1k.jpg"
-dest_files=["res://.godot/imported/chemistry_set_diff_1k.jpg-cca91ccc2d30b2c38a69f5e73864bf32.ctex"]
+dest_files=["res://.godot/imported/chemistry_set_diff_1k.jpg-cca91ccc2d30b2c38a69f5e73864bf32.s3tc.ctex"]
 
 [params]
 

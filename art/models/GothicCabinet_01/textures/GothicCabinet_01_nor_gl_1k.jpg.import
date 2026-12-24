@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cudiy16ny4un6"
-path="res://.godot/imported/GothicCabinet_01_nor_gl_1k.jpg-2c107c81ba680a777aa2b9fb8adae2cf.ctex"
+path.s3tc="res://.godot/imported/GothicCabinet_01_nor_gl_1k.jpg-2c107c81ba680a777aa2b9fb8adae2cf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/GothicCabinet_01/textures/GothicCabinet_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/GothicCabinet_01_nor_gl_1k.jpg-2c107c81ba680a777aa2b9fb8adae2cf.ctex"]
+dest_files=["res://.godot/imported/GothicCabinet_01_nor_gl_1k.jpg-2c107c81ba680a777aa2b9fb8adae2cf.s3tc.ctex"]
 
 [params]
 
