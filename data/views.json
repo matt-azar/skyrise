@@ -555,7 +555,20 @@
     { "name": "pier_38_arrival", "level": 38, "at": [0, 1.67, 2.0], "yaw": 180, "pitch": 4 },
     { "name": "pier_38_west", "level": 38, "at": [-9.2, 1.67, 13.5], "yaw": 30, "pitch": 2 },
     { "name": "pier_38_east", "level": 38, "at": [13.6, 1.67, 14], "yaw": -20, "pitch": 2 },
-    { "name": "pier_38_north", "level": 38, "at": [12.6, 1.67, -5.6], "yaw": 10, "pitch": 2 }
+    { "name": "pier_38_north", "level": 38, "at": [12.6, 1.67, -5.6], "yaw": 10, "pitch": 2 },
+    { "name": "pier_wheel_gate", "level": 35, "at": [12.2, 1.67, 7.6], "yaw": -72, "pitch": 8 },
+    { "name": "pier_wheel_side", "level": 37, "at": [13.9, 1.67, 12.4], "yaw": -40, "pitch": -6 },
+    { "name": "pier_wheel_under", "level": 35, "at": [14.4, 1.67, 11.5], "yaw": -40, "pitch": 32 },
+    { "name": "pier_wheel_board", "level": 35, "at": [13.9, 1.67, 6.2], "yaw": -90, "pitch": 0 },
+    { "name": "pier_wheel_deck", "level": 38, "at": [12.6, 1.67, 3.2], "yaw": -115, "pitch": 0 },
+    { "name": "pier_wheel_ride", "level": 35, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelRide/Seat", "use": true },
+    { "name": "pier_wheel_lighthouse", "level": 38, "at": [13.6, 1.67, -5.3], "yaw": 14, "pitch": 6 },
+    { "name": "pier_wheel_slide_mid", "level": 37, "at": [9.0, 1.67, -7.2], "yaw": -40, "pitch": -4 },
+    { "name": "pier_wheel_slide_foot", "level": 35, "at": [10.6, 1.67, -5.4], "yaw": -22, "pitch": 4 },
+    { "name": "pier_wheel_lantern", "level": 38, "at": [9.0, 1.67, -7.4], "yaw": -45, "pitch": 6 },
+    { "name": "pier_wheel_slide_ride", "level": 38, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelSlide/Seat", "use": true },
+    { "name": "pier_wheel_climb", "level": 35, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/WheelSlide/Ladder", "use": true },
+    { "name": "pier_wheel_ladder", "level": 35, "at": [12.7, 1.67, -10.4], "yaw": 0, "pitch": 30 }
   ],
   "routes": [
     {"name": "hotel", "level": 22, "seconds": 16, "path": [[0, 1.67, 2.4, 180], [-5, 1.67, 7, 150], [-12, 1.67, 5.2, 120], [-13, 1.67, 9, 330], [-5, 1.67, 5.2, 270], [12, 1.67, 5.2, 230], [8.5, 1.67, 13, 60], [-8.5, 5.67, 12, 320], [-9, 5.67, -6, 300], [7, 5.67, -8, 80]]},
