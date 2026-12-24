@@ -38,7 +38,7 @@ void fragment() {
 	}
 	vec3 base = vec3(0.0, ground, 0.0);
 	float water = min(length(seen - world), 14.0);
-	vec3 behind = textureLod(picture, uv, 0.0).rgb * exp(-LOSS * water * 1.25 * murk);
+	vec3 behind = textureLod(picture, uv, 0.0).rgb * exp(-LOSS * water * 1.25 * tint());
 	vec3 glow;
 	float hidden = haze(world - base, seen - base, water, glow);
 	float facing = clamp(dot(normalize(CAMERA_POSITION_WORLD - world), up), 0.0, 1.0);

@@ -24,6 +24,11 @@ const vec3 LAMPS[8] = vec3[](
 	vec3(18.04, 2.5, -10.0), vec3(18.04, 2.5, -5.0), vec3(18.04, 2.7, 0.0), vec3(18.04, 3.25, 5.0),
 	vec3(18.04, 3.25, 9.5), vec3(10.66, 3.25, 4.0), vec3(10.66, 3.25, 8.5), vec3(14.35, 1.9, -12.44));
 
+// Clear water still has its color.
+float tint() {
+	return 0.55 + 0.45 * murk;
+}
+
 float bottom_at(float z) {
 	return mix(0.28, 2.68, clamp((z + 3.0) / 6.0, 0.0, 1.0));
 }

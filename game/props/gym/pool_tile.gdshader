@@ -28,7 +28,7 @@ void fragment() {
 	SPECULAR = 0.4;
 	if (at.y < TOP) {
 		vec3 eye = CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0);
-		vec3 kept = eye.y < TOP ? exp(-LOSS * water_between(eye, at) * murk) : vec3(1.0);
+		vec3 kept = eye.y < TOP ? exp(-LOSS * water_between(eye, at) * tint()) : vec3(1.0);
 		ALBEDO = color * 0.35 * kept;
 		SPECULAR = 0.05;
 		ROUGHNESS = 0.6;

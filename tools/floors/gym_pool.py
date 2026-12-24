@@ -109,6 +109,7 @@ def basin():
     q += basin_wall("x", N, W, E, 0, NORTH_HOLES, -1, "gym_tile_cobalt")
     q += basin_wall("x", S, W, E, 2.4, [], 1, CONCRETE)
     q += [hit(t, 4, 25.4, W - t / 2, 0, 0), hit(t, 4, 25.4, E + t / 2, 0, 0), hit(7.5, 4, t, 14.35, 0, N - t / 2), hit(7.5, 1.6, t, 14.35, 2.4, S + t / 2)]
+    q += [b(0.2, 4 - 0.06, 0.012, x, 0, -12.706, "gym_tile_cobalt") for x in (W - 0.1, E + 0.1)] # The corners seen from the gallery
     # The bottom: shallow, falling, deep.
     long, tilt = math.hypot(6, 2.4), math.degrees(math.atan2(2.4, 6))
     q += [b(7.5, 0.08, 9.5, 14.35, 2.6, 7.75, POOL_TILE), b(7.9, 0.2, 8.5, 14.35, 2.4, 8.45, CONCRETE), hit(7.9, 0.28, 9.6, 14.35, 2.4, 7.8)]
@@ -118,10 +119,10 @@ def basin():
     down = 0.15
     q += [{**hit(7.9, 0.3, long + 0.1, 14.35, 1.48 - down * math.cos(math.radians(tilt)) - 0.15, down * math.sin(math.radians(tilt))), "turn": [rn(-tilt), 0, 0]}]
     # Coping, with a rounded nose, and the gutter behind it.
-    for x in (W - 0.09, E + 0.09):
-        q += [b(0.24, 0.07, 25.42, x, 3.932, 0, "gym_tile", r=0.03), b(0.18, 0.004, 25.9, x + (-0.22 if x < 14 else 0.22), 4.0, 0, "gym_pool_grate")]
-    for z in (N - 0.09, S + 0.09):
-        q += [b(7.6, 0.07, 0.24, 14.35, 3.932, z, "gym_tile", r=0.03), b(8.3, 0.004, 0.18, 14.35, 4.0, z + (-0.22 if z < 0 else 0.22), "gym_pool_grate")]
+    for x in (W - 0.12, E + 0.12):
+        q += [b(0.30, 0.07, 25.42, x, 3.934, 0, "gym_tile", r=0.03), b(0.18, 0.004, 25.9, x + (-0.25 if x < 14 else 0.25), 4.0, 0, "gym_pool_grate")]
+    for z in (N - 0.12, S + 0.12):
+        q += [b(7.6, 0.07, 0.30, 14.35, 3.934, z, "gym_tile", r=0.03), b(8.42, 0.004, 0.18, 14.35, 4.0, z + (-0.25 if z < 0 else 0.25), "gym_pool_grate")]
     # Broad steps in the south-west corner, 1.5 m wide.
     for i in range(6):
         top = 3.78 - 0.2 * i
@@ -392,6 +393,55 @@ def filters():
 add("filters", filters(), script="gym/pool_filters")
 
 
+def lining():
+    """Dark tile on the dry side of the gallery, in the floor's own coordinates. Doors stay clear."""
+    q = []
+    for a, c in ((-14.85, -7.93), (-6.87, 4.1)):
+        q += [b(0.02, 3.72, c - a, 8.11, 0.02, (a + c) / 2, "gym_tile_cobalt")]
+    q += [b(0.02, 1.57, 1.06, 8.11, 2.17, -7.4, "gym_tile_cobalt")]
+    q += [b(0.55, 3.72, 0.02, 8.39, 0.02, 4.09, "gym_tile_cobalt"), b(0.65, 3.72, 0.02, 10.06, 0.02, 4.09, "gym_tile_cobalt"), b(1.07, 1.57, 0.02, 9.2, 2.17, 4.09, "gym_tile_cobalt")]
+    for a, c in ((-14.8, -8.1), (-6.7, 4.0)): # A white line to walk along in the dark
+        q += [b(0.012, 0.07, c - a, 8.125, 1.0, (a + c) / 2, WHITE_PAINT)]
+    return q
+
+
+add("lining", lining())
+
+
+def spares():
+    """Coils of lane rope on hooks, and a crate of old kickboards. Leans on a wall, faces +Z."""
+    q = [b(1.7, 0.08, 0.02, 0, 1.82, 0.01, WHITE_PAINT)]
+    for k, x in enumerate((-0.6, 0.0, 0.6)):
+        q += [tube([[0, 0.05, 0.02], [0, 0, 0.12], [0, 0.05, 0.15]], 0.01, CHROME, x, 1.8)]
+        for loop in range(2):
+            for i in range(22):
+                a = math.tau * i / 22
+                r = 0.19 + 0.02 * loop
+                q += [cyl(0.085, 0.052, x + math.sin(a) * r, 1.58 + math.cos(a) * r * 1.45 - 0.026, 0.05 + loop * 0.075, COBALT if (i // 3 + k) % 2 else WHITE_PAINT, turn=[0, 0, math.degrees(math.atan2(-math.cos(a), -1.45 * math.sin(a)))])]
+    q += [b(0.62, 0.03, 0.34, 0.5, 0, 0.2, OAK), hit(0.62, 0.4, 0.34, 0.5, 0, 0.2)] + [b(0.62, 0.09, 0.015, 0.5, y, z, OAK) for y in (0.04, 0.18) for z in (0.035, 0.365)] + [b(0.015, 0.09, 0.34, x, y, 0.2, OAK) for y in (0.04, 0.18) for x in (0.195, 0.805)]
+    for i in range(7):
+        q += [b(0.035, 0.42, 0.27, 0.26 + i * 0.075, 0.03, 0.2, (COBALT, WHITE_PAINT, SKY)[i % 3], r=0.015, turn=[0, 0, (i % 3 - 1) * 3])]
+    q += [b(0.5, 0.75, 0.03, -0.45, 0.0, 0.09, YELLOW, r=0.012, turn=[-7, 0, 0]), b(0.42, 0.3, 0.008, -0.45, 0.34, 0.112, INK, turn=[-7, 0, 0])]
+    return q
+
+
+add("spares", spares())
+
+
+def diagram():
+    """How the water goes round, painted on a board. Faces +Z."""
+    q = [slab(2.7, 1.3, 0.1, 0.03, 0, 0, 0.015, WHITE_PAINT), slab(2.78, 1.38, 0.13, 0.02, 0, -0.04, 0.01, COBALT)]
+    q += [prism([[-1.15, 0.55], [-0.35, 0.55], [0.1, 0.33], [0.1, 0.32]][:3] + [[0.1, 0.0], [0.1, 0.55]], 0.004, 0, 0.6, 0.032, SKY)]
+    q[-1] = prism([[-1.15, 0.56], [-1.15, 0.0], [-0.55, 0.0], [-0.05, 0.36], [0.75, 0.36], [0.75, 0.56]], 0.006, 0, 0.56, 0.031, SKY)
+    for w, h, x, y, c in ((0.5, 0.02, 0.98, 0.94, GREEN), (0.02, 0.62, 1.22, 0.34, GREEN), (0.5, 0.02, 0.98, 0.34, GREEN), (0.92, 0.02, 0.26, 0.24, WHITE_PAINT.replace("f1ece0", "8a8f94")), (0.3, 0.02, -0.64, 0.24, "#c96a3a r0.4"), (0.02, 0.33, -0.79, 0.24, "#c96a3a r0.4")):
+        q += [b(w, h, 0.005, x, y, 0.031, c)]
+    q += [cyl(0.17, 0.02, 0.76, 0.265, 0.04, GREEN, turn=[90, 0, 0])] + [slab(0.13, 0.24, 0.06, 0.02, x, 0.17, 0.04, COBALT) for x in (0.12, 0.29, 0.46)] + [b(0.3, 0.17, 0.02, -0.34, 0.165, 0.04, GREEN, r=0.008)]
+    return q
+
+
+add("diagram", diagram(), script="gym/pool_diagram")
+
+
 def pump():
     q = [b(0.75, 0.14, 1.35, 0, 0, 0, CONCRETE, solid=True), hit(0.6, 0.75, 1.2, 0, 0, 0), b(0.5, 0.05, 1.15, 0, 0.14, 0, DARK, r=0.01)]
     q += [cyl(0.40, 0.55, 0, 0.17, -0.22, GREEN, turn=[90, 0, 0]), cyl(0.42, 0.05, 0, 0.42, 0.06, STEEL, turn=[90, 0, 0]), cyl(0.36, 0.1, 0, 0.395, -0.55, DARK, turn=[90, 0, 0]), b(0.2, 0.13, 0.22, 0, 0.62, -0.2, DARK, r=0.02)]
@@ -447,6 +497,8 @@ def pipes():
     for x in (12.2, 14.9):
         q += [tube([[x, 1.05, 10.82], [x, 1.55, 10.82], [x, 1.65, 10.72], [x, 1.65, 8.6], [x, 1.6, 8.5], [x, 0.2, 8.42]], 0.055, WHITE_PAINT), cyl(0.17, 0.03, x, 1.3, 10.82, STEEL)]
         q += [tube([[x, 0.42, 11.05], [x, 0.42, 11.6], [x, 0.5, 11.68], [x, 2.4, 11.68]], 0.055, GREEN), cyl(0.2, 0.02, x, 2.38, 11.68, STEEL)]
+    q += [b(0.012, 0.22, 10.6, 8.106, 1.32, 9.5, COBALT), b(0.012, 0.07, 10.6, 8.106, 1.6, 9.5, SKY), b(0.012, 0.22, 10.6, 19.844, 1.32, 9.5, COBALT), b(0.012, 0.07, 10.6, 19.844, 1.6, 9.5, SKY)]
+    q += [b(0.012, h, 16.6, x, y, -4.25, c) for x in (18.306, 19.844) for h, y, c in ((0.22, 1.12, COBALT), (0.07, 1.4, SKY))]
     q += [tube([[10.6, 2.2, 5.0], [18.1, 2.2, 5.0]], 0.05, SKY)] + [tube([[x, 2.2, 5.0], [x, 2.41, 5.0]], 0.03, SKY) for x in (11.4, 13.0, 14.6, 16.2, 17.6)]
     return q
 
@@ -480,8 +532,8 @@ PROPS = [P("pool_basin", "gym_pool_basin", 0, 0)] + up(1,
     P("pool_lounger", "gym_pool_lounger", 12.9, 14.0, 180, rep=(4, 1, 1.35, 0)),
     P("pool_bench_core", "gym_pool_bench_long", 8.42, -2.2, 90), P("pool_bench_front", "gym_pool_bench", 8.42, 9.7, 90), P("pool_bench_east", "gym_pool_bench", 19.55, 4.0, 270),
     P("pool_rack", "gym_pool_rack", 19.5, 9.6, 270), P("pool_reel", "gym_pool_reel", 19.35, 12.3, 270), P("pool_pace_clock", "gym_pool_pace_clock", 18.95, 14.2, 218),
-    P("pool_caps", "gym_pool_caps", 8.09, -5.85, 90, 1.02), P("pool_towels", "gym_pool_towels", 8.32, -10.0, 90), P("pool_log", "gym_pool_log", 8.45, -11.3, 90),
-    P("pool_rescue", "gym_pool_ring_buoy", 8.09, -12.6, 90, 1.05), P("pool_switches", "gym_pool_switches", 8.09, -9.05, 90, 1.25),
+    P("pool_caps", "gym_pool_caps", 8.105, -5.76, 90, 1.02), P("pool_towels", "gym_pool_towels", 8.32, -10.0, 90), P("pool_log", "gym_pool_log", 8.45, -11.3, 90),
+    P("pool_rescue", "gym_pool_ring_buoy", 8.105, -12.6, 90, 1.05), P("pool_switches", "gym_pool_switches", 8.105, -9.05, 90, 1.25),
     P("pool_board", "gym_pool_board", 10.6, -13.38, 0, 2.12), P("pool_marks", "gym_pool_marks", 0, 0), P("pool_bucket", "gym_pool_bucket", 8.45, 1.0, 20),
     P("pool_ladder_west", "gym_pool_ladder", 10.6, 2.35, 90), P("pool_ladder_east", "gym_pool_ladder", 18.1, -7.4, 270), P("pool_ladder_east_shallow", "gym_pool_ladder", 18.1, 7.2, 270),
     P("pool_gift", "gym_pool_gift", 14.35, -12.92, 180),
@@ -489,12 +541,13 @@ PROPS = [P("pool_basin", "gym_pool_basin", 0, 0)] + up(1,
     paper("pool_note_nadia", "nadia", 19.0, -9.85, 262, 0.75),
 ) + up(2, P("pool_platform", "gym_pool_platform", 14.35, -13.2, 180)) + [
     P("pool_gallery_bench_north", "gym_pool_gallery_bench", 8.45, -10.0, 90), P("pool_gallery_bench_south", "gym_pool_gallery_bench", 8.45, -4.0, 90), P("pool_gallery_bench_end", "gym_pool_gallery_bench", 14.35, -14.55, 0),
-    P("pool_hydrophone", "gym_pool_hydrophone", 10.4, -5.5, 270, 1.15), P("pool_shimmer", "gym_pool_shimmer", 0, 0), P("pool_pipes", "gym_pool_pipes", 0, 0),
+    P("pool_hydrophone", "gym_pool_hydrophone", 10.4, -5.5, 270, 1.15), P("pool_shimmer", "gym_pool_shimmer", 0, 0), P("pool_pipes", "gym_pool_pipes", 0, 0), P("pool_lining", "gym_pool_lining", 0, 0),
+    P("pool_spares_north", "gym_pool_spares", 19.85, -8.2, 270), P("pool_spares_south", "gym_pool_spares", 19.85, 0.9, 270), P("pool_diagram", "gym_pool_diagram", 13.4, 14.85, 180, 1.0),
     P("pool_filters", "gym_pool_filters", 13.5, 7.0, 180), P("pool_pump_1", "gym_pool_pump", 12.2, 10.4), P("pool_pump_2", "gym_pool_pump", 14.9, 10.4, on=False),
-    P("pool_boiler", "gym_pool_boiler", 16.4, 14.35, 180), P("pool_waves", "gym_pool_waves", 8.09, 6.6, 90, 0.95), P("pool_air", "gym_pool_air", 8.12, 8.1, 90),
+    P("pool_boiler", "gym_pool_boiler", 16.4, 14.35, 180), P("pool_waves", "gym_pool_waves", 8.105, 6.6, 90, 0.95), P("pool_air", "gym_pool_air", 8.12, 8.1, 90),
     P("pool_test_bench", "gym_pool_test_bench", 8.42, 10.9, 90), P("pool_stool", "gym_pool_stool", 9.25, 10.9), P("pool_salt", "gym_pool_salt", 8.5, 12.6, rep=(1, 2, 0.0, 0.66)), P("pool_salt_low", "gym_pool_salt", 9.15, 14.3),
     P("pool_cleaning", "gym_pool_cleaning", 19.5, 14.72, 180), P("pool_chair_pump", "gym_pool_chair", 11.6, 14.4, 180),
-    paper("pool_note_abel", "abel", 11.0, 14.55, 185, 1.5, standing=True), paper("pool_note_pumps", "pumps", 8.09, 5.55, 90, 1.5, standing=True),
+    paper("pool_note_abel", "abel", 11.0, 14.55, 185, 1.5, standing=True), paper("pool_note_pumps", "pumps", 8.105, 5.55, 90, 1.5, standing=True),
 ]
 LIGHTS = up(2,
     Lt("pool_long", 10.6, -11.0, 3.72, (0.3, 3.1), 1.15, 11.5, rep=(3, 6, 2.5, 4.4)),
@@ -519,11 +572,10 @@ def look(name, level, x, z, yaw, pitch=-5, y=1.67, **more):
 
 VIEWS = [
     look("deck", 19, 9.0, 13.4, -22, -12), look("over", 20, 16, 13.9, 12, -30), look("under", 19, 14.8, -9.5, 200, 3, -1.6),
-    look("under_deep", 19, 12.0, 2.0, 20, -8, -0.9), look("up", 19, 14, -7, 90, 65, -2.4), look("glass", 18, 9.0, -8.6, -75, 2),
+    look("up", 19, 14, -7, 90, 65, -2.4), look("board", 19, 11.5, -10.2, 20, 10), look("lane_two", 18, 9.3, -4.2, -62, 14), look("glass", 18, 9.0, -8.6, -75, 2),
     look("north", 19, 10.6, -9.6, 25, 0), look("boards", 19, 17.3, -6.5, 38, 6), look("south", 19, 13.0, 4.0, 205, -8, 1.9), look("west_wall", 19, 13.2, -7.5, 78, 0), look("east_wall", 19, 12.6, -4.0, 262, 0),
-    look("platform", 20, 14.35, -14.6, 180, -18), look("lifeguard_eye", 19, 19.3, -1.0, 100, -14, 2.5), look("gallery", 18, 9.4, 2.6, 8, 2), look("filters", 18, 13.6, 13.2, 10, 3, 1.6), look("boiler", 18, 14.0, 12.7, 215, -5), look("bench", 18, 10.2, 12.6, 65, -10),
-    look("north_glass", 18, 14.3, -14.4, 200, 6), look("passage", 18, 19.2, 3.4, 5), look("pumps", 18, 9.0, 5.0, 215),
+    look("platform", 20, 14.35, -14.6, 180, -18), look("gallery", 18, 9.4, 2.6, 8, 2), look("filters", 18, 13.6, 13.2, 10, 3, 1.6), look("boiler", 18, 14.0, 12.7, 215, -5), look("bench", 18, 10.2, 12.6, 65, -10),
+    look("passage", 18, 19.2, 3.4, 5),
 ]
 
-if True:
-    wprops("gym_pool", kinds)
+wprops("gym_pool", kinds)

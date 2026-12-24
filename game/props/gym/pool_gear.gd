@@ -142,7 +142,7 @@ static func towel() -> Held:
 ## A long pole with a crook. It fetches whatever lies in the water ahead.
 static func hook() -> Held:
 	var item := Held.new(&"rescue_hook", "Rescue hook", Vector3(0.3, 0.05, 2.2))
-	_add(item, Shapes.tube(PackedVector3Array([Vector3(0, 0.02, 1.1), Vector3(0, 0.02, -1.1)]), 0.015, Blocks.material(GymClub.WHITE)))
+	_add(item, Shapes.tube(PackedVector3Array([Vector3(0, 0.02, 1.1), Vector3(0, 0.02, -1.1)]), 0.016, Blocks.material(GymClub.YELLOW)))
 	var crook := PackedVector3Array()
 	for i: int in 13:
 		var angle := PI * 1.35 * i / 12.0

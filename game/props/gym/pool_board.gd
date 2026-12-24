@@ -14,14 +14,14 @@ func _ready() -> void:
 	_bulbs.shader = load(GymPool.FOLDER + "pool_board.gdshader") as Shader
 	var quad := QuadMesh.new()
 	quad.size = Vector2(2.36, 1.104)
-	var face := part(quad, Vector3(0.42, 0.66, 0.0815))
+	var face := part(quad, Vector3(0.6, 0.66, 0.0815))
 	face.material_override = _bulbs
 	face.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	var pale := Color("f1ece0")
 	for lane: int in 3:
-		words("LANE %d" % (lane + 1), 0.14, Vector3(-1.32, 1.02 - lane * 0.375, 0.082), pale, "round")
-	words("LENGTHS", 0.052, Vector3(-0.53, 1.268, 0.082), Color("7fb9e0"), "round")
-	words("TIME, 25 M", 0.052, Vector3(0.9, 1.268, 0.082), Color("7fb9e0"), "round")
+		words("LANE %d" % (lane + 1), 0.17, Vector3(-1.23, 1.02 - lane * 0.375, 0.082), pale, "round")
+	words("LENGTHS", 0.052, Vector3(-0.35, 1.268, 0.082), Color("7fb9e0"), "round")
+	words("TIME, 25 M", 0.052, Vector3(1.08, 1.268, 0.082), Color("7fb9e0"), "round")
 	_pool = GymPool.of(self)
 	var timer := Timer.new() # Ten times a second is as fine as the bulbs can show.
 	timer.wait_time = 0.1

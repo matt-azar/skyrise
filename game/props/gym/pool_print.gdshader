@@ -26,5 +26,5 @@ void fragment() {
 	float left = 1.0 - smoothstep(8.0, 30.0, age + (1.0 - foot) * 6.0);
 	ALBEDO = vec3(0.02, 0.05, 0.07);
 	ROUGHNESS = 0.05;
-	ALPHA = foot * left * 0.42;
+	ALPHA = foot * left * 0.55;
 }

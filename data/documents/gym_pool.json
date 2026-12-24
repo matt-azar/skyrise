@@ -37,7 +37,7 @@
     ]]
   },
   "thanks": {
-    "name": "card", "style": "note", "size": [0.11, 0.07], "paper": "f6f1e2",
+    "name": "card", "style": "note", "size": [0.11, 0.07], "paper": "f1e9a8",
     "pages": [[
       { "hand": "That was the long one.", "points": 82, "color": "1f6b4a" },
       { "hand": "The towel is for you.", "points": 82, "color": "1f6b4a" }

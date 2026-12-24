@@ -58,12 +58,12 @@ void fragment() {
 	vec3 normal = t < side ? vec3(0.0, 1.0, 0.0) : reach.x < reach.z ? vec3(-sign(back.x), 0.0, 0.0) : vec3(0.0, 0.0, -sign(back.z));
 	float width = (away + t) * 0.0025;
 	vec3 mirrored = tile_color(there, normal, width) * light_under(there, normal, log2(max(width * 140.0, 1.0)));
-	mirrored *= exp(-LOSS * (t + away) * murk);
+	mirrored *= exp(-LOSS * (t + away) * tint());
 	vec3 glow;
 	mirrored = mirrored * (1.0 - haze(at, there, t, glow)) + glow;
 	float through = dot(out_way, out_way) < 0.01 ? 0.0 : 1.0;
 	float facing = clamp(-dot(way, down), 0.0, 1.0);
 	through *= smoothstep(0.66, 0.80, facing);
-	vec3 seen = through > 0.0 ? hall(at, normalize(out_way)) * exp(-LOSS * away * murk) : vec3(0.0);
+	vec3 seen = through > 0.0 ? hall(at, normalize(out_way)) * exp(-LOSS * away * tint()) : vec3(0.0);
 	ALBEDO = mix(mirrored, seen, through);
 }
