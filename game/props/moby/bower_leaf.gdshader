@@ -16,6 +16,10 @@ void vertex() {
 	vec3 move = vec3(sin(TIME * 1.1 + at.x * 1.7 + at.y), 0.4 * sin(TIME * 1.7 + at.z * 3.1), sin(TIME * 0.9 + at.z * 1.9 + at.y * 1.3));
 	move += 0.35 * vec3(sin(TIME * 3.3 + at.z * 9.0), sin(TIME * 2.9 + at.x * 11.0), 0.0);
 	VERTEX += move * stir * 0.022;
+	// Nothing grows through the walls at x = 8 and -8 into the rooms beside.
+	float past = abs(at.x) < 9.5 ? at.x - clamp(at.x, -7.86, 7.86) : 0.0;
+	VERTEX -= inverse(mat3(MODEL_MATRIX)) * vec3(past, 0.0, 0.0);
+	at.x -= past;
 	world = at;
 	facing = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
