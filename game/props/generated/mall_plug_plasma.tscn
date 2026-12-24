@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 63915b6634da7309b395d3fd34394869 as 8de85202b510d8b229e547bf92ac0a8d
+
+[ext_resource type="Script" path="res://game/props/mall/west16/plasma.gd" id="ext_1"]
+
+[node name="MallPlugPlasma" type="StaticBody3D" unique_id=2137397456]
+script = ExtResource("ext_1")

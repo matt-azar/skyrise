@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 354b170b2b6d479020f0597f5d393beb as e6e2bfab8e8ee109ffed2d79eb5e9d70
+
+[ext_resource type="Script" path="res://game/props/mall/west16/calculator.gd" id="ext_1"]
+
+[node name="MallPlugCalculator" type="StaticBody3D" unique_id=945528892]
+script = ExtResource("ext_1")

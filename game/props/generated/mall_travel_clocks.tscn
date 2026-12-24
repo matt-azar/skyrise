@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bd5ce9e64bf3d179a36ee60429d9a74c as 00d344ea5572ac2676a31057542f4819
+
+[ext_resource type="Script" path="res://game/props/mall/video/travel/clocks.gd" id="ext_1"]
+
+[node name="MallTravelClocks" type="StaticBody3D" unique_id=1924055527]
+script = ExtResource("ext_1")

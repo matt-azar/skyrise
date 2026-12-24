@@ -1,0 +1,21 @@
+{
+  "lines": {
+    "perhaps_0": {"voice": "bm_george", "effect": "tape", "text": "Hm. Yes. No. Perhaps.", "speed": 0.9},
+    "perhaps_1": {"voice": "bm_george", "effect": "tape", "text": "I see a journey. It is mostly vertical.", "speed": 0.9},
+    "perhaps_2": {"voice": "bm_george", "effect": "tape", "text": "The answer is on the card. I would not trust the card.", "speed": 0.9},
+    "perhaps_3": {"voice": "bm_george", "effect": "tape", "text": "You again. Or for the first time.", "speed": 0.9},
+    "perhaps_4": {"voice": "bm_george", "effect": "tape", "text": "Something wonderful is about to happen. It may already have.", "speed": 0.9},
+    "found": {"voice": "af_heart", "effect": "speaker", "text": "Attention, shoppers. We have found something of yours. Please come to level seventeen and describe it. Take your time."},
+    "santa": {"voice": "af_heart", "effect": "speaker", "text": "Attention, shoppers. Santa is in the building. We are not sure where. If you see him, please be good."},
+    "report": {"voice": "af_heart", "effect": "speaker", "text": "Will the person holding the microphone please report to the person holding the microphone. Thank you."},
+    "closing": {"voice": "af_heart", "effect": "speaker", "text": "Attention, shoppers. The Galleria is closing. The doors will lock behind you. Those of you who live here, good night."},
+    "phone_report": {"voice": "af_heart", "effect": "phone", "text": "Hello. You asked for me. I'm holding the microphone too. ... Isn't it quiet tonight?"},
+    "phone_0": {"voice": "am_michael", "effect": "phone", "text": "You have reached Mall Management. We are in the office. If you are also in the office, look behind you and wave."},
+    "phone_1": {"voice": "am_michael", "effect": "phone", "text": "You have no new messages. You have one old message. It is a recording of this message."},
+    "phone_2": {"voice": "am_michael", "effect": "phone", "text": "The time at the tone will be later."},
+    "radio_0": {"voice": "am_michael", "effect": "radio", "text": "Unit two, this is unit one. All quiet on four. How's five?"},
+    "radio_1": {"voice": "af_nicole", "effect": "radio", "text": "Unit one, unit two. Five's lovely. They've got the tree up."},
+    "radio_2": {"voice": "am_michael", "effect": "radio", "text": "Unit two, there isn't a unit two."},
+    "radio_3": {"voice": "af_nicole", "effect": "radio", "text": "Copy that. Merry Christmas, unit one."}
+  }
+}

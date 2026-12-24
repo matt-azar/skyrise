@@ -1,7 +1,11 @@
 """A capsule for one person that stands indoors, its copy in the stores, and a space suit."""
+import math
+
 from floor_kit import *
 
-BLOCK = [b(1.62, 2.3, 0.74, 0, 0.1, 0, "none", solid=True, turn=[0, turn, 0]) for turn in (0, 60, 120)]
+# Solid walls and a roof, hollow inside for the head of whoever sits there.
+BLOCK = [b(0.14, 2.3, 0.74, 0.74 * math.cos(math.radians(turn)), 0.1, -0.74 * math.sin(math.radians(turn)), "none", solid=True, turn=[0, turn, 0]) for turn in range(0, 360, 60)]
+BLOCK.append(b(1.2, 0.1, 1.2, 0, 2.3, 0, "none", solid=True))
 KINDS = {
     "wr_capsule": prop(BLOCK + [hit(2.02, 0.1, 0.2, 0, 0, 0)], script="white_room/capsule", merge=False),
     "wr_capsule_suit": prop([hit(0.5, 1.7, 0.36, 0, 0, -0.02)], script="white_room/capsule_suit", merge=False),

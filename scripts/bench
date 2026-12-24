@@ -2,10 +2,17 @@
 # Flies the fixed routes in data/views.json and records frame times and
 # graphics memory. Close other heavy programs first.
 #   scripts/bench [FILE]    FILE defaults to out/bench.json
+#   scripts/bench --route=hotel [FILE]    Only the routes with that in their name
+#   scripts/bench --route=hotel --scripts Also lists the props whose scripts take longest
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 import_project
+route=()
+while [[ "${1:-}" == --route=* || "${1:-}" == --scripts ]]; do
+	route+=("$1")
+	shift
+done
 out="$(realpath -m "${1:-$root/out/bench.json}")"
 mkdir -p "$root/out" && touch "$root/out/.gdignore" # Keeps Godot from importing results.
-"$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --bench="$out"
+"$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --bench="$out" "${route[@]}"

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b9dfbdbd77e677a11525084d17b078f1 as 16d1bf3d29338a0fa1a0d5c2cfb6b230
+
+[ext_resource type="Script" path="res://game/props/mall/east15/answer_ball.gd" id="ext_1"]
+
+[node name="MallToysAnswers" type="StaticBody3D" unique_id=1980499692]
+script = ExtResource("ext_1")

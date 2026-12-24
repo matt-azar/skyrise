@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4bbaa9c2777b8fb8d932ba11d97eed5c as 847f75d07334c4c19abf2b9da736d9a1
+
+[ext_resource type="Script" path="res://game/props/mall/east15/hanging.gd" id="ext_1"]
+
+[node name="MallToysHanging" type="StaticBody3D" unique_id=1915580389]
+script = ExtResource("ext_1")

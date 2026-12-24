@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 891684ae2e093c4b714c94924e3cb274 as 0fcdf91ec03114ab69a63dd50e3c4b8e
+
+[ext_resource type="Script" path="res://game/props/mall/east15/horse.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.4, 1, 0.9)
+
+[node name="MallToysHorse" type="StaticBody3D" unique_id=1842122026]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("box_1")

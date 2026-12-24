@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 15c57d9e754357a973e46ce391adec71 as ef72e8efdde7918ee4ae6b48f05bf543
+
+[ext_resource type="Script" path="res://game/props/mall/magic/microphone.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.2, 0.05, 0.18)
+
+[node name="MallMagicMic" type="StaticBody3D" unique_id=1278988148]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("box_1")

@@ -1,5 +1,5 @@
 extends TestSuite
-## Everything on level 3 that can be used.
+## Everything on level 14 that can be used.
 
 
 func test_ordering_brings_food_to_the_shelf() -> void:
@@ -88,7 +88,7 @@ func test_table_57_eats() -> void:
 
 func _arrive() -> void:
 	await start_game()
-	await ride_to(3)
+	await ride_to(14)
 
 
 func _prop(id: String) -> Prop:
