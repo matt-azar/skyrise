@@ -9,7 +9,7 @@ const NAME_LENGTH := 18
 ## Name and color of each ink.
 const INKS: Array[Array] = [["Midnight", "#18203f"], ["Coral", "#b8432c"], ["Copper", "#96502c"], ["Bottle green", "#23523a"], ["Violet", "#54316b"], ["Lampblack", "#1c1a1a"]]
 const PICTURES: Array[String] = ["The moon", "A cat", "A top hat", "A trumpet", "A key", "A sprig", "A telephone", "An elevator"]
-const NAMES: Array[String] = ["Plain Thread", "Old Forty-Four", "Back in Ten", "Nobody’s Own", "The Last Number"]
+const NAMES: Array[String] = ["White Thread", "Old Forty-Four", "Coral Lamp", "Dry Goods", "The Last Set"]
 const PRESS := Vector3(-0.42, 0.86, 0.0)
 const BED := Vector3(-0.42, 1.075, 0.04)
 const CARD := Vector3(0.18, 1.12, -0.06)
@@ -89,7 +89,7 @@ func _use_place(player: Player) -> void:
 		Hands.of(player).discard()
 		_show()
 	else:
-		Captions.say(self, "A clean square of bench, a bottle wide.")
+		Captions.say(self, "Bring a bottle of gin here to label it.")
 
 
 func _press(event: InputEvent) -> void:
@@ -198,7 +198,7 @@ func stick() -> void:
 		club.tell(&"bottle", bottle.duplicate(true))
 	step = Step.SET
 	_show()
-	_station.say_hint("%s. The bar has a place for it.      [Esc]  Take the bottle" % title)
+	_station.say_hint("There is room for it on the bar’s shelf.      [Esc]  Take the bottle")
 
 
 func _tell() -> void:
@@ -209,7 +209,7 @@ func _tell() -> void:
 			_station.say_hint("[Space]  Pull the lever      [Backspace]  Change it")
 		Step.PRINTED:
 			_station.say_hint("[Space]  Stick it on the bottle" if not bottle.is_empty() and String(bottle.get("name", "")).is_empty()
-					else "A fine label, and no bare bottle to put it on.      [Space]  Set another      [Esc]  Step back")
+					else "There is no bottle here that needs a label.      [Space]  Print another      [Esc]  Step back")
 
 
 ## What the label says now.
@@ -256,7 +256,7 @@ func _make_press() -> void:
 	body.tube([PRESS + Vector3(-0.17, 0.085, 0.09), PRESS + Vector3(0.21, 0.085, 0.09)], 0.011, steel)
 	for i: int in 4:
 		body.cylinder(0.011, 0.012, PRESS + Vector3(-0.14 + (i % 2) * 0.28, 0.042, -0.12 + (i / 2) * 0.28), steel, Vector3.ZERO, 6)
-	body.text("LITTLE GIANT", 0.02, PRESS + Vector3(0, 0.034, 0.2015), brass, "deco")
+	body.text("BARROW NO. 2", 0.02, PRESS + Vector3(0, 0.034, 0.2015), brass, "deco")
 	part(body.build(), Vector3.ZERO)
 	var disc := CylinderMesh.new()
 	disc.top_radius = 0.115

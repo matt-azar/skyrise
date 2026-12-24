@@ -69,7 +69,7 @@ func add(player: Player, id: String) -> void:
 	var item := Hands.of(player).item
 	var into: Array = item.data.botanicals if item != null and item.id == PAN else scoops
 	if into.size() >= LullCellarGin.FULL_PAN:
-		Captions.say(self, "The pan is full. The still is only so big.")
+		Captions.say(self, "The pan is full.")
 		return
 	into.append(id)
 	sound("jazz_cellar_scoop", REST, -7.0, randf_range(0.92, 1.08))
@@ -78,7 +78,7 @@ func add(player: Player, id: String) -> void:
 	else:
 		_show(true)
 	if id == "unlabeled" and into.count(id) == 1:
-		Captions.say(self, "It is dry, and pale, and smells of a street after rain.")
+		Captions.say(self, "It is dry and pale, and smells like rain.")
 
 
 func _use_pan(player: Player) -> void:
@@ -88,7 +88,7 @@ func _use_pan(player: Player) -> void:
 		Hands.of(player).discard()
 		sound("hotel_clink", REST, -14.0, 0.7)
 	elif scoops.is_empty():
-		Captions.say(self, "An empty pan, and the balance knows it. Pick something from the drawers and the jars.")
+		Captions.say(self, "The pan is empty. Add something from the drawers or the jars.")
 	else:
 		take(player)
 	_show(true)
@@ -103,7 +103,7 @@ func take(player: Player) -> void:
 	pile.name = "Heap"
 	item.add_child(pile)
 	item.pose = Transform3D(Basis.from_euler(Vector3(0.25, 0, 0)), Vector3(0.12, -0.3, -0.5))
-	item.verb = "Tip it back"
+	item.verb = "Empty the pan"
 	item.on_use = func(_by: Player) -> void:
 		sound("jazz_cellar_scoop", REST, -7.0, 0.8)
 		scoops = []

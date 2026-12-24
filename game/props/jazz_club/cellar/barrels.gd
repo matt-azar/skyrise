@@ -9,7 +9,7 @@ const LONG := 0.82
 const HIGH := 0.13 + RADIUS
 const SHOVE := 1.9
 const DRAG := 0.42
-const FILLED: Array[String] = ["Full, by the sound.", "Half full. It thinks for a moment and rolls back on itself.", "Empty. It rings like a bell with a cold."]
+const FILLED: Array[String] = ["This barrel is full.", "This barrel is half full.", "This barrel is empty."]
 
 var places: Array[float] = [-1.55, -0.2, 1.3]
 
@@ -30,7 +30,7 @@ func _ready() -> void:
 		part(barrel_mesh(i), Vector3.ZERO, barrel)
 		_bodies.append(body)
 		_turning.append(barrel)
-		handle("Roll the barrel", Vector3(RADIUS * 1.9, RADIUS * 2.0, LONG + 0.06), Vector3.ZERO, _push.bind(i), body)
+		handle("Roll the barrel", Vector3(RADIUS * 1.9, RADIUS * 2.0 + 0.06, LONG + 0.06), Vector3.ZERO, _push.bind(i), body)
 	_rumble = loop("loop_jazz_cellar_roll", Vector3(0, 0.3, 0), -8.0, 12.0)
 	set_physics_process(false)
 	_place()

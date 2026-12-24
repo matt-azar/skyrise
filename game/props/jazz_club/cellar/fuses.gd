@@ -1,17 +1,15 @@
 class_name LullCellarFuses
 extends Prop
-## The fuse box. Three knife switches work the cellar's bulbs, and a fourth says DO NOT.
+## The fuse box. Four knife switches work the cellar's bulbs.
 
 const GROUP := &"jazz_cellar_fuses"
-const NAMES: Array[String] = ["STILL", "BARRELS", "WINE", "DO NOT"]
-const CIRCUITS: Array[String] = ["still", "barrels", "wine", ""]
-const DARED: Array[String] = ["Nothing happens, in a pointed way.", "Upstairs, the piano plays one note.", "A light goes off somewhere. Not here."]
+const NAMES: Array[String] = ["STILL", "BARRELS", "WINE", "LABELS"]
+const CIRCUITS: Array[String] = ["still", "barrels", "wine", "labels"]
 
-var on: Array[bool] = [true, true, true, false]
+var on: Array[bool] = [true, true, true, true]
 
 var _blades: Array[Node3D] = []
 var _handles: Array[Interactable] = []
-var _dared := 0
 
 
 func _ready() -> void:
@@ -24,7 +22,7 @@ func _ready() -> void:
 		for x: float in [-0.022, 0.022]:
 			weld.box(Vector3(0.007, 0.13, 0.016), Vector3(x, 0.065, 0), "#c77a55 r0.25 m0.95")
 		weld.box(Vector3(0.062, 0.014, 0.018), Vector3(0, 0.13, 0), "#1c1a1a r0.3")
-		weld.lathe([Vector2(0, 0), Vector2(0.009, 0.004), Vector2(0.0125, 0.04), Vector2(0, 0.052)], Vector3(0, 0.133, 0), "#1c1a1a r0.25" if i < 3 else "#8a2f24 r0.3", Vector3.ZERO, 12)
+		weld.lathe([Vector2(0, 0), Vector2(0.009, 0.004), Vector2(0.0125, 0.04), Vector2(0, 0.052)], Vector3(0, 0.133, 0), "#1c1a1a r0.25", Vector3.ZERO, 12)
 		part(weld.build(), Vector3.ZERO, blade)
 		_blades.append(blade)
 		RomeStreet.paint(words(NAMES[i], 0.03, at + Vector3(0, -0.17, -0.012), Color("2a2520"), "typed"))
@@ -38,13 +36,6 @@ func throw(which: int) -> void:
 	on[which] = not on[which]
 	sound("jazz_cellar_switch", _blades[which].position, -4.0, randf_range(0.95, 1.05))
 	_set_blade(which)
-	if which == 3 and on[3]:
-		Captions.say(self, DARED[_dared % DARED.size()])
-		if _dared % DARED.size() == 1:
-			var band := LullBand.of(self)
-			if band != null:
-				band.sound_note(&"piano", 60, 0.5)
-		_dared += 1
 	_tell()
 
 

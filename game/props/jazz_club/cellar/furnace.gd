@@ -1,12 +1,12 @@
 class_name LullCellarFurnace
 extends Prop
-## The coal furnace that heats the club, with a gauge that has opinions, a bin of coal and
-## a shovel. Fed, it warms up over a minute and is content for ten.
+## The coal furnace that heats the club, with a gauge, a bin of coal and
+## a shovel. Fed, it warms up over a minute and lasts for ten.
 
 const SHOVEL := &"jazz_cellar_shovel"
 const MOUTH := Vector3(0, 0.78, 0.43)
 const GAUGE := Vector3(0, 1.55, 0.44)
-const BIN := Vector3(-1.42, 0.0, 0.0)
+const BIN := Vector3(-1.08, 0.0, 0.0)
 const FULL := 5.0
 const BURN := 110.0 # Seconds for one shovelful.
 
@@ -60,13 +60,13 @@ func _ready() -> void:
 	part(face.build(), Vector3.ZERO, dial)
 	for i: int in 5:
 		var a := lerpf(2.1, -2.1, i / 4.0)
-		RomeStreet.paint(words(["ASLEEP", "COOL", "FAIR", "WARM", "PROUD"][i], 0.015, Vector3(-sin(a) * 0.066, cos(a) * 0.07, 0.029), Color("2a2018"), "serif_bold", dial))
+		RomeStreet.paint(words(["COLD", "LOW", "FAIR", "WARM", "HOT"][i], 0.015, Vector3(-sin(a) * 0.066, cos(a) * 0.07, 0.029), Color("2a2018"), "serif_bold", dial))
 	_needle = pivot(Vector3(0, 0, 0.032), dial)
 	box(Vector3(0.005, 0.07, 0.002), Vector3(0, 0.026, 0), "#8a1f16 r0.5", _needle)
 	cylinder(0.01, 0.008, Vector3.ZERO, "#b8924e r0.32 m0.9", _needle).rotation.x = PI / 2.0
 	handle("Read the gauge", Vector3(0.26, 0.26, 0.1), GAUGE, func(_by: Player) -> void:
 		sound("jazz_cellar_tick", GAUGE, -8.0)
-		Captions.say(self, "You tap the glass. %s" % ("Proud. Upstairs, somebody would be fanning herself with a menu." if heat > 0.8 else "Warm enough for bare shoulders." if heat > 0.5 else "Fair. It would not say no to some coal." if heat > 0.25 else "Asleep.")))
+		Captions.say(self, "The gauge reads %s" % ("hot. It needs no more coal." if heat > 0.8 else "warm." if heat > 0.5 else "fair. It could use some coal." if heat > 0.25 else "low. It needs coal.")))
 	_bin_handle = handle("Shovel up some coal", Vector3(0.9, 0.6, 0.8), BIN + Vector3(0, 0.42, 0.05), _use_bin)
 	_shovel = pivot(BIN + Vector3(0.3, 0.52, 0.3))
 	_shovel.rotation = Vector3(-0.95, 0.35, 0)
@@ -88,7 +88,7 @@ func stoke() -> void:
 	coal = minf(coal + 1.0, FULL)
 	sound("jazz_cellar_coal", MOUTH, -4.0)
 	if coal >= FULL:
-		Captions.say(self, "It is full, and hums about it.")
+		Captions.say(self, "The furnace is full.")
 	_show()
 
 

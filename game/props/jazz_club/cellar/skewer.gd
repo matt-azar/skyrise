@@ -62,6 +62,6 @@ func _held() -> Held:
 	item.add_child(lying)
 	Blocks.add_mesh(lying, "Skewer", mesh(), Vector3.ZERO)
 	item.pose = Transform3D(Basis.from_euler(Vector3(0.25, 0.15, 0)), Vector3(0.17, -0.2, -0.42))
-	item.verb = "Consider it"
-	item.on_use = func(player: Player) -> void: Captions.say(player, "Eighteen inches of steel, for hams. One end is worn bright, and not by ham.")
+	item.verb = "Look at it"
+	item.on_use = func(player: Player) -> void: Captions.say(player, "It is a steel meat skewer. There is whitewash on the tip.")
 	return item

@@ -2,7 +2,7 @@ class_name LullCellarTypeCase
 extends Prop
 ## A cabinet of type. Each drawer slides out and is full of letters.
 
-const FACES: Array[Array] = [["DECO, 24 POINT", "deco", "For labels that intend to be drunk."], ["OLD FACE", "serif", "For labels that intend to be believed."], ["SCRIPT", "script", "For Château. The little hats are in the corner."], ["TYPEWRITER", "typed", "For letters from lawyers, should one be needed."], ["ORNAMENTS", "bold", "Bells, lions, grapes, and one very small elevator."]]
+const FACES: Array[Array] = [["DECO, 24 POINT", "deco", "This is the type for gin labels."], ["OLD FACE", "serif", "This is the type for the French labels."], ["SCRIPT", "script", "The accents are kept in the corner."], ["TYPEWRITER", "typed", "This is the type for letters and invoices."], ["ORNAMENTS", "bold", "The drawer holds borders and small pictures."]]
 const FIRST := 1.0
 const EACH := 0.17
 

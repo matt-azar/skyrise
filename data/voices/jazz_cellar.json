@@ -1,13 +1,49 @@
 {
   "lines": {
-    "talk_1": { "voice": "bf_emma", "effect": "radio", "text": "Good evening. This is The Dry Hour, a talk for the improvement of the public. It is one forty-seven." },
-    "talk_2": { "voice": "bf_emma", "effect": "radio", "text": "Tonight, the evils of gin. I have a glass of it here, so that we may all be sure of our ground." },
-    "talk_3": { "voice": "bf_emma", "effect": "radio", "text": "Firstly, it has no color. An honest drink has nothing to hide, and shows you what it is." },
-    "talk_4": { "voice": "bf_emma", "effect": "radio", "text": "Secondly, the taste. One moment. Pine. Lemon. A very little coriander. Shocking." },
-    "talk_5": { "voice": "bf_emma", "effect": "radio", "text": "Thirdly. I had a thirdly. It was a good one." },
-    "talk_6": { "voice": "bf_emma", "effect": "radio", "text": "A listener writes that one can taste where the heads end and the heart begins. I have looked into this. One can.", "speed": 0.95 },
-    "talk_7": { "voice": "bf_emma", "effect": "radio", "text": "I should like to say something kind about my sister, who is not a listener.", "speed": 0.92 },
-    "talk_8": { "voice": "bf_emma", "effect": "radio", "text": "In conclusion, the glass is empty, which is the outcome this program has always worked for.", "speed": 0.92 },
-    "talk_9": { "voice": "bf_emma", "effect": "radio", "text": "We go now to dance music. Or it comes to us. Good evening.", "speed": 0.92 }
+    "talk_1": {
+      "voice": "bf_emma",
+      "effect": "radio",
+      "text": "Good evening. This is The City Hour. Tonight’s talk is about the gin that was made in New York during Prohibition."
+    },
+    "talk_2": {
+      "voice": "bf_emma",
+      "effect": "radio",
+      "text": "Most of it was never distilled. People mixed alcohol with water and oil of juniper, and sold it the same day."
+    },
+    "talk_3": {
+      "voice": "bf_emma",
+      "effect": "radio",
+      "text": "The jugs were too tall to fill at the kitchen sink. They were filled at the bathtub, and that is how bathtub gin got its name."
+    },
+    "talk_4": {
+      "voice": "bf_emma",
+      "effect": "radio",
+      "text": "A pot still makes better gin. The first spirit to come over is called the heads. It is harsh, and it is thrown away."
+    },
+    "talk_5": {
+      "voice": "bf_emma",
+      "effect": "radio",
+      "text": "The middle of the run is called the hearts. This is the part to keep, and it should come over slowly."
+    },
+    "talk_6": {
+      "voice": "bf_emma",
+      "effect": "radio",
+      "text": "The last part is called the tails. It smells of wet cardboard, and it is thrown away too."
+    },
+    "talk_7": {
+      "voice": "bf_emma",
+      "effect": "radio",
+      "text": "The hearts are too strong to drink. Water is added, a little at a time, until the gin is about ninety proof."
+    },
+    "talk_8": {
+      "voice": "bf_emma",
+      "effect": "radio",
+      "text": "It is still against the law to distill spirits at home, and it can cause a fire."
+    },
+    "talk_9": {
+      "voice": "bf_emma",
+      "effect": "radio",
+      "text": "That is the end of tonight’s talk. Dance music follows. Good evening."
+    }
   }
 }

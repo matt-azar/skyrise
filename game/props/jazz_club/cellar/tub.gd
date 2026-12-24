@@ -1,13 +1,11 @@
 class_name LullCellarTub
 extends Prop
-## The bathtub from 1931, still full. There is a ladle, and a rule about it.
+## The bathtub from 1931, still full. There is a ladle to drink from.
 
 const LADLE := &"jazz_cellar_ladle"
 const TASTES: Array[String] = [
-	"Bathtub gin. It tastes of juniper, and of enamel, and of the year it was made.",
-	"The second is smoother, or you are.",
-	"There is a ring around the tub. There may be one around you.",
-	"You understand the wallpaper now.",
+	"It is strong and oily, and tastes of juniper and lemon.",
+	"It burns less the second time.",
 ]
 
 var ladles := 0
@@ -20,7 +18,12 @@ var _handle: Interactable
 
 func _ready() -> void:
 	remember()
-	_surface = part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.5, 0), Vector2(0, 0.0005)]), Blocks.material("#b9cfc6 r0.03 a0.55"), 32, Vector2(1.36, 0.58)), Vector3(0, 0.46, 0))
+	var oval := Vector2(0.775, 0.35)
+	var outside := PackedVector2Array([Vector2(0, 0.16), Vector2(0.6, 0.17), Vector2(0.72, 0.2), Vector2(0.82, 0.26), Vector2(0.89, 0.35), Vector2(0.94, 0.45), Vector2(0.98, 0.55), Vector2(1.01, 0.62)])
+	var inside := PackedVector2Array([Vector2(0.98, 0.62), Vector2(0.95, 0.55), Vector2(0.91, 0.45), Vector2(0.86, 0.35), Vector2(0.79, 0.27), Vector2(0.69, 0.215), Vector2(0.58, 0.19), Vector2(0, 0.18)])
+	part(Shapes.lathe(outside, Blocks.material("#e2dccb r0.35"), 40, oval), Vector3.ZERO)
+	part(Shapes.lathe(inside, Blocks.material("#efe9da r0.22"), 40, oval), Vector3.ZERO)
+	_surface = part(Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.5, 0), Vector2(0, 0.0005)]), Blocks.material("#b9cfc6 r0.03 a0.55"), 32, Vector2(1.4, 0.635)), Vector3(0, 0.46, 0))
 	_berries = pivot(Vector3(0, 0.464, 0))
 	var weld := BowlingAssembly.new()
 	var dice := RandomNumberGenerator.new()

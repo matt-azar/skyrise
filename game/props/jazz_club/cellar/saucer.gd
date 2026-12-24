@@ -41,10 +41,8 @@ func _ready() -> void:
 
 func pour() -> void:
 	if full:
-		Captions.say(self, "Full to the line. Nobody drinks while they are watched.")
+		Captions.say(self, "The saucer is full.")
 		return
-	if licked > 0:
-		Captions.say(self, "Clean as a plate. Same again, then." if licked == 1 else "She has never once said thank you.")
 	full = true
 	sound("hotel_pour", Vector3(0, 0.1, 0), -12.0, 1.2)
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
@@ -67,7 +65,6 @@ func _lick() -> void:
 		return
 	full = false
 	licked += 1
-	sound("jazz_cellar_lap", Vector3.ZERO, -16.0)
 	Lull.of(self).tell(&"milk", {"times": licked})
 	_show()
 

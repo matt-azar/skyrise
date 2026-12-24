@@ -113,29 +113,29 @@ func _use_hatch(player: Player) -> void:
 	var item := Hands.of(player).item
 	if item != null and item.id == LullCellarBotanicals.PAN:
 		if run > 0.0 and filled:
-			Captions.say(self, "Not in the middle of a run.")
+			Captions.say(self, "The still is running. Wait for the next batch.")
 			return
 		charge(item.data.botanicals)
 		Hands.of(player).discard()
-		Captions.say(self, "In they go." if filled else "In they go. The pot could do with something to steep them in: the wheel on the left.")
+		Captions.say(self, "You tip them into the pot." if filled else "You tip them into the pot. It still has to be filled. The wheel is on the left.")
 	elif botanicals.is_empty():
-		Captions.say(self, "Grain spirit and water, thinking of nothing." if filled else "Copper, clean enough to shave in. Nothing in it yet.")
+		Captions.say(self, "The pot is full of grain spirit and water." if filled else "The pot is clean and empty.")
 	else:
 		var names := LullCellarGin.kinds(botanicals).map(func(id: String) -> String: return LullCellarGin.title(id).to_lower())
-		Captions.say(self, "Steeping: %s." % LullCellarGin.listed(names))
+		Captions.say(self, "The pot holds %s." % LullCellarGin.listed(names))
 
 
 func use_gas() -> void:
 	if gas > 0.0:
 		set_gas(0.0)
 	elif not filled:
-		Captions.say(self, "Not under an empty pot. The wheel on the left fills it.")
+		Captions.say(self, "The pot is empty. The wheel on the left fills it.")
 	else:
 		sound("hotel_match", POT + Vector3(0, -0.2, 0.5), -8.0)
 		sound("jazz_cellar_gas_on", POT + Vector3(0, -0.2, 0.3), -6.0)
 		set_gas(1.0)
 		if botanicals.is_empty():
-			Captions.say(self, "There is nothing in it but spirit. That is allowed.")
+			Captions.say(self, "There are no botanicals in the pot, so this will be plain spirit.")
 
 
 func set_gas(now: float) -> void:
@@ -158,7 +158,7 @@ func drain() -> void:
 		Captions.say(self, "The pot is empty already.")
 	else:
 		sound("jazz_cellar_fill", POT, -9.0, 0.8)
-		Captions.say(self, "Down the drain. The drain has never complained.")
+		Captions.say(self, "You empty the pot into the drain.")
 		_empty()
 		create_tween().tween_method(_set_level, _level.scale.y, 0.0, 1.5)
 
@@ -181,7 +181,7 @@ func take_demijohn(player: Player) -> void:
 	item.add_child(demijohn(clampf(float(batch.get("hearts", 0.5)) + 0.1, 0.1, 1.0)))
 	item.pose = Transform3D(Basis.from_euler(Vector3(0.1, 0.4, 0)), Vector3(0.16, -0.62, -0.6))
 	Hands.of(player).take(item)
-	Captions.say(self, "Raw, and very strong. It wants water: the table on the right.")
+	Captions.say(self, "The gin is too strong to drink. Add water to it at the table on the right.")
 	_show()
 
 
@@ -276,7 +276,7 @@ func _run_off(now: float, delta: float) -> void:
 		sound("jazz_cellar_valve", POT, -8.0, 0.8)
 		var kept := caught[0] + caught[1] + caught[2] >= 0.03
 		finish()
-		Captions.say(self, "The pot is spent, and the gas has the sense to go out. " + ("The demijohn lifts off." if kept else "There is nothing in the demijohn. The drain had a lovely time."), 5.0)
+		Captions.say(self, "The run is over. " + ("The demijohn is ready to take." if kept else "The demijohn is empty."), 5.0)
 		if _station.in_use():
 			_station.say_hint("[Esc]  Step back")
 
@@ -290,12 +290,12 @@ func _smell(kind: int, now: float) -> void:
 		return
 	_said = what
 	var words_: String = {
-		"hot": "It spits and hurries. Less gas.",
-		"heads": "It comes over. Nail polish and a headache: these are the heads.",
-		"early": "The nail polish has gone. Here is the heart of it.",
-		"hearts": "A clean, steady thread. This is what the demijohn is for.",
-		"soon": "Softer now, and a little flat. The tails are close.",
-		"tails": "Wet cardboard. The tails.",
+		"hot": "It is coming over too fast. Turn the gas down.",
+		"heads": "The spirit is coming over. It smells of nail polish. These are the heads.",
+		"early": "The smell of nail polish is gone. The hearts have started.",
+		"hearts": "It smells clean. This belongs in the demijohn.",
+		"soon": "The smell is getting weaker. The tails will start soon.",
+		"tails": "It smells of wet cardboard. These are the tails.",
 	}[what]
 	Captions.say(self, words_, 4.0)
 
@@ -369,7 +369,7 @@ func _make_pot() -> void:
 		var a := deg_to_rad(lerpf(135.0, -135.0, (f - 60.0) / 180.0))
 		var long := 0.016 if i % 2 == 0 else 0.009
 		face.box(Vector3(0.0022, long, 0.001), Vector3(-sin(a), cos(a), 0) * (0.107 - long / 2.0) + Vector3(0, 0, 0.012), "#26221e r0.7", Vector3(0, 0, rad_to_deg(a)))
-	for i: int in 9: # Somebody painted the good part by hand.
+	for i: int in 9: # The good part is painted green.
 		var a := deg_to_rad(lerpf(135.0, -135.0, (178.0 + i * 3.7 - 60.0) / 180.0))
 		face.box(Vector3(0.0085, 0.009, 0.001), Vector3(-sin(a), cos(a), 0) * 0.082 + Vector3(0, 0, 0.0122), "#5f8a5a r0.7", Vector3(0, 0, rad_to_deg(a)))
 	part(face.build(), Vector3.ZERO, dial)
@@ -381,7 +381,7 @@ func _make_pot() -> void:
 	box(Vector3(0.004, 0.09, 0.0015), Vector3(0, 0.032, 0), "#a5281f r0.5", _needle)
 	cylinder(0.009, 0.006, Vector3.ZERO, brass, _needle).rotation.x = PI / 2.0
 	handle("Read the thermometer", Vector3(0.26, 0.26, 0.08), DIAL, func(_by: Player) -> void:
-		Captions.say(self, "%d degrees. %s" % [roundi(temp), "It comes over at 173, and wants a little more as it goes." if flow() <= 0.0 else "A thread, as it should be." if flow() < 1.2 else "Too hot by half."]))
+		Captions.say(self, "It reads %d degrees. %s" % [roundi(temp), "The spirit starts to come over at 173." if flow() <= 0.0 else "The spirit is running well." if flow() < 1.2 else "That is too hot."]))
 	# The hatch on the shoulder.
 	var shoulder := pivot(POT + Vector3(0, 0.665, 0.39))
 	shoulder.rotation.x = 0.9

@@ -3,7 +3,7 @@ extends Prop
 ## A cask with a tap, and a cup on a chain. The spigot drips for a while afterward.
 
 const TAP := Vector3(0, 0.62, 0.52)
-const SAID: Array[String] = ["Port, or something that has been standing next to port.", "It is better at the second asking.", "Warm, dark, and in no hurry.", "The cask gives a small sigh. So do you."]
+const SAID: Array[String] = ["It is a sweet, dark port.", "The port tastes of raisins and oak."]
 
 var cups := 0
 

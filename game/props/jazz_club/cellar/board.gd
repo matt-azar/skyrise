@@ -25,4 +25,4 @@ func _ready() -> void:
 	part(tool.commit(), Vector3.ZERO)
 	part(pins.build(), Vector3.ZERO)
 	handle("Look at the labels", Vector3(0.95, 0.6, 0.06), Vector3(0, 0, 0.02), func(_by: Player) -> void:
-		Captions.say(self, ["Eight wines, seven of them invented on this bench. One is real, and nobody remembers which.", "The ink on 1893 is still tacky.", "Somebody has corrected the French in pencil."].pick_random()))
+		Captions.say(self, "These are labels for eight wines, printed here. The ink on one is still wet."))

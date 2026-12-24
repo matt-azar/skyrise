@@ -3,17 +3,7 @@ extends Prop
 ## The forger's bench. A new label goes in the tea and comes out older. Each dip is some
 ## years, until there is not much label left, and then there is a fresh one.
 
-const YEARS: Array[int] = [1931, 1924, 1911, 1898, 1874, 1840, 1789, 1066]
-const SAID: Array[String] = [
-	"A fresh one. The ink is still wet.",
-	"1924. It has been in somebody’s attic.",
-	"1911. A very good year, they tell you.",
-	"1898. The corners go first.",
-	"1874. It smells of trunk.",
-	"1840. The spelling has begun to go.",
-	"1789. Nobody will ask. Nobody should.",
-	"1066. You have gone too far.",
-]
+const YEARS: Array[int] = [1931, 1924, 1911, 1904, 1898, 1893, 1880, 1874]
 const TRAY := Vector3(0.12, 0.895, 0.02)
 const BOARD := Vector3(-0.3, 0.9, 0.06)
 
@@ -35,7 +25,7 @@ func _ready() -> void:
 	_label = pivot(BOARD + Vector3(0, 0.0135, 0))
 	_paper = box(Vector3(0.12, 0.0012, 0.16), Vector3.ZERO, "#f0e8d2 r0.85", _label)
 	var ink := Color("2a1c18")
-	for line: Array in [["Château", "script", 0.024, -0.055], ["DE QUARANTE-QUATRE", "serif_bold", 0.0085, -0.03], ["GRAND CRU · BOTTLED WHERE GROWN", "serif", 0.0052, 0.052], ["FORTY-FOURTH ARRONDISSEMENT", "serif", 0.0052, 0.062]]:
+	for line: Array in [["Château", "script", 0.024, -0.055], ["DE LA TOUR-GRISE", "serif_bold", 0.0085, -0.03], ["GRAND CRU · BOTTLED WHERE GROWN", "serif", 0.0052, 0.052], ["PRODUCT OF FRANCE", "serif", 0.0052, 0.062]]:
 		_flat(words(line[0], line[2], Vector3(0, 0.001, line[3]), ink, line[1], _label))
 	_year = words("1931", 0.036, Vector3(0, 0.001, 0.014), Color("7a2418"), "serif_bold", _label)
 	_flat(_year)
@@ -66,7 +56,7 @@ func dip() -> void:
 	tween.tween_property(_label, ^"position", home, 0.35)
 	await tween.finished
 	_busy = false
-	Captions.say(self, SAID[dips])
+	Captions.say(self, "You start on a new label." if dips == 0 else "The label looks old enough for %d now." % YEARS[dips])
 
 
 func _show() -> void:

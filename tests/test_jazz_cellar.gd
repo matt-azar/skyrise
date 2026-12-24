@@ -51,6 +51,16 @@ func _type(words: String) -> void:
 		await get_tree().process_frame
 
 
+## Runs the still until so much has come over, with a little more gas as it goes.
+func _run_to(still: LullCellarStill, share: float) -> void:
+	for i: int in 3000:
+		if still.run >= share:
+			return
+		still.set_gas(0.74 + still.run * 0.15)
+		still.step(0.1)
+	check(false, "the still stopped at %.2f, %d degrees" % [still.run, still.temp])
+
+
 func test_gin() -> void:
 	await _enter()
 	var hands := Hands.of(game.player)
@@ -66,6 +76,7 @@ func test_gin() -> void:
 
 	var still := _prop("CellarStill") as LullCellarStill
 	await _stand(still, Vector3(-0.8, 0, 1.45))
+	await _use(still, "Read the thermometer")
 	await _use(still, "Fill the pot")
 	await wait_until(func() -> bool: return still.filled, 6.0, "the pot to fill")
 	await _use(still, "Open the hatch")
@@ -77,16 +88,11 @@ func test_gin() -> void:
 	await _use(still, "Run the still")
 	var station := still.get_node(^"Station") as PropStation
 	check(station.in_use(), "at the still")
-	while still.flow() <= 0.0 and still.gas > 0.0:
-		still.step(0.25)
-	still.set_gas(0.72)
-	while still.run < LullCellarStill.HEADS_END:
-		still.step(0.1)
+	_run_to(still, LullCellarStill.HEADS_END)
 	check(still.caught[0] < 0.01 and still.caught[2] < 0.01, "the heads are not in the demijohn")
 	await press(&"fire")
 	equal(still.spout, LullCellarStill.To.HEARTS, "the spout over the hearts")
-	while still.run < LullCellarStill.TAILS_FROM - 0.01:
-		still.step(0.1)
+	_run_to(still, LullCellarStill.TAILS_FROM - 0.01)
 	await press(&"fire")
 	still.step(0.5)
 	await press(&"leave")
@@ -108,12 +114,13 @@ func test_gin() -> void:
 	Input.action_release(&"fire")
 	await press(&"right")
 	var words := table.words_now()
-	check(words.contains("Juniper") and words.contains("lemon") and words.contains("Clean"), "a good run is described as one: " + words)
+	check(words.contains("juniper") and words.contains("lemon") and words.contains("clean"), "a good run is described as one: " + words)
 	await press(&"left")
 	equal(table.bottles, 1, "a bottle")
 	await press(&"leave")
 	await settle()
 	table.restore(JSON.parse_string(JSON.stringify(table.capture())))
+	await physics_frames(60) # The view comes back from the table first.
 	await _use(table, "Take the bottle")
 	check(Hands.has(table, "jazz_gin"), "the bottle is in hand")
 
@@ -150,7 +157,7 @@ func test_gin() -> void:
 
 
 func test_gin_words() -> void:
-	equal(LullCellarGin.describe({"botanicals": [], "hearts": 1.0, "proof": 90}).split(".")[0], "It tastes of nothing, at length", "no botanicals")
+	equal(LullCellarGin.describe({"botanicals": [], "hearts": 1.0, "proof": 90}).split(".")[0], "It has almost no taste", "no botanicals")
 	var bad := LullCellarGin.describe({"botanicals": ["lavender"], "heads": 1.0, "tails": 1.0, "proof": 150})
 	check(bad.contains("nail polish") and bad.contains("cardboard") and bad.contains("juniper"), "bad gin is described: " + bad)
 	for id: String in LullCellarGin.BOTANICALS:
@@ -230,9 +237,9 @@ func test_wine() -> void:
 	var bins := _prop("CellarBins") as LullCellarBins
 	await _stand(bins, Vector3(0.3, 0, 1.05))
 	await use(bins._handles[1], "a bin")
-	equal(bins.opened.size(), 1, "an open bin")
+	equal(bins.opened.count(true), 1, "an open bin")
 	bins.restore(JSON.parse_string(JSON.stringify(bins.capture())))
-	equal(bins.opened.size(), 1, "it stays open")
+	equal(bins.opened.count(true), 1, "it stays open")
 	var cask := _prop("CellarCask") as LullCellarCask
 	await _stand(cask, Vector3(0, 0, 1.2))
 	await _use(cask, "Fill the cup")
@@ -281,8 +288,7 @@ func test_small_things() -> void:
 	for i: int in 4:
 		var was := fuses.on[i]
 		await use(fuses._handles[i], "switch %d" % i)
-		if i < 3:
-			check(fuses.on[i] != was, "switch %d works" % i)
+		check(fuses.on[i] != was, "switch %d works" % i)
 	check(not fuses.is_live("still"), "the still's lights are out")
 	fuses.restore(JSON.parse_string(JSON.stringify(fuses.capture())))
 	check(not fuses.is_live("still"), "they stay out")

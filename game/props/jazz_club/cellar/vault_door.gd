@@ -1,8 +1,8 @@
 class_name LullCellarVaultDoor
 extends Door
 ## Two tons of whitewashed brick on a hinge, and no handle. A meat skewer pushed into the
-## one right crack lifts the latch. Anybody who leans on it for a while gets in too, since
-## it was only ever meant to stop men in a hurry. Inside there is a bar to push.
+## one right crack lifts the latch. Leaning on it for a while opens it too.
+## Inside there is a bar to push.
 ##
 ## Its origin is the middle of the opening. The cellar is at +Z and it swings to -Z.
 
@@ -12,7 +12,7 @@ const SWING := 3.4 # Seconds. It weighs two tons.
 const LEAN := 3.0
 ## Cracks in the wall to try, from the middle of the opening. The first is the right one.
 const CRACKS: Array[Vector2] = [Vector2(0.98, 1.27), Vector2(-1.45, 1.55), Vector2(-1.12, 0.94), Vector2(-0.42, 1.68), Vector2(0.21, 1.13), Vector2(0.4, 1.58), Vector2(1.32, 1.62), Vector2(1.5, 1.05), Vector2(1.14, 0.8), Vector2(-0.95, 1.36), Vector2(-0.2, 0.86)]
-const WRONG: Array[String] = ["Brick.", "Mortar, and more brick.", "The skewer goes in an inch and stops.", "A spider, inconvenienced.", "Brick, all the way."]
+const WRONG: Array[String] = ["The skewer hits brick.", "The skewer goes in an inch and stops.", "There is only mortar in this one."]
 
 var _front: Interactable
 var _bar: Interactable
@@ -73,10 +73,10 @@ func _use_spot(on: Node3D, prompt: String, size: Vector3, at: Vector3, action: C
 func _try(_player: Player, which: int) -> void:
 	var at := Vector3(CRACKS[which].x, CRACKS[which].y, DEEP / 2.0)
 	if is_open:
-		Captions.say(self, "It has done its work." if which == 0 else "Only a crack.")
+		Captions.say(self, "The latch is behind this crack." if which == 0 else "It is a crack in the whitewash.")
 		return
 	if not Hands.has(self, String(LullCellarSkewer.ID)):
-		Captions.say(self, "A crack in the whitewash, with a draft in it, and a shine on its edge." if which == 0 else "A crack in the whitewash. Old walls have them.")
+		Captions.say(self, "Air is coming through this crack. Its edge is worn." if which == 0 else "It is a crack in the whitewash.")
 		return
 	var item := Hands.carried(self)
 	var tween := item.create_tween()
@@ -84,7 +84,7 @@ func _try(_player: Player, which: int) -> void:
 	tween.tween_property(item, ^"rotation:x", item.pose.basis.get_euler().x, 0.25)
 	if which == 0:
 		Sounds.play(self, "jazz_cellar_latch", at, -2.0)
-		Captions.say(self, "It goes in to the ring. Something heavy lifts.")
+		Captions.say(self, "The skewer goes all the way in and lifts a latch.")
 		await get_tree().create_timer(0.7).timeout
 		if is_inside_tree() and not is_open:
 			open()
@@ -94,15 +94,15 @@ func _try(_player: Player, which: int) -> void:
 	var away := CRACKS[0] - CRACKS[which]
 	var hint := WRONG[_tries % WRONG.size()]
 	if _tries % 2 == 0:
-		hint += " There is a draft from the %s." % ("right" if away.x > 0.5 else "left" if away.x < -0.2 else "one above" if away.y > 0.0 else "one below")
+		hint += " You can feel a draft from the %s." % ("right" if away.x > 0.5 else "left" if away.x < -0.2 else "one above" if away.y > 0.0 else "one below")
 	Captions.say(self, hint)
 
 
-## Leaning needs a moment. The wall complains twice first.
+## Leaning needs a moment. The wall grinds twice first.
 func _lean(_player: Player) -> void:
 	if is_open or _leaning > 0.0:
 		return
-	Captions.say(self, "You lean on the wall. The wall considers it.")
+	Captions.say(self, "You lean on the wall, and it starts to give.")
 	for i: int in 2:
 		_leaning = 1.0
 		Sounds.play(self, "jazz_cellar_stone", Vector3(0, 0.2, 0.1), -14.0, 1.3 - i * 0.2)

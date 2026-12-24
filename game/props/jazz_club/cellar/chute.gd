@@ -15,7 +15,6 @@ var _hiding := false
 var _shards: Array[MultiMeshInstance3D] = []
 var _handle: Interactable
 var _flap: Node3D
-var _next := 0
 
 
 func _ready() -> void:
@@ -39,8 +38,7 @@ func _ready() -> void:
 	part(weld.build(), Vector3.ZERO, _flap)
 	handle("Look up the chute", Vector3(0.62, 0.5, 0.14), Vector3(0, 1.37, 0.4), func(_by: Player) -> void:
 		_swing_flap()
-		Captions.say(self, ["It comes down from under the bar. Somebody up there owes somebody down here a broom.", "Dark, and it smells like every drink at once.", "A cork goes by."][_next % 3])
-		_next += 1)
+		Captions.say(self, "The chute goes up to the shelf behind the bar."))
 	var club := Lull.of(self)
 	if club != null:
 		club.raided.connect(_raid)
@@ -72,12 +70,12 @@ func fall() -> void:
 	_swing_flap()
 	var club := Lull.of(self)
 	if club != null and club.player_place() == "cellar":
-		Captions.say(self, "Twenty years of good intentions, all at once.")
+		Captions.say(self, "The bottles from the bar have come down the chute.")
 
 
 func _sweep(_player: Player) -> void:
 	if not Hands.has(self, "broom"):
-		Captions.say(self, "Broken glass, green and brown. The broom is against the wall.")
+		Captions.say(self, "It is broken glass. There is a broom against the wall.")
 		return
 	left -= 1
 	sound("jazz_cellar_sweep", PILE, -3.0, randf_range(0.92, 1.08))
@@ -88,7 +86,7 @@ func _sweep(_player: Player) -> void:
 	tween.tween_property(broom, ^"rotation:z", 0.0, 0.16)
 	_show()
 	if left == 0:
-		Captions.say(self, "All swept up. The drain takes the rest, and says nothing.")
+		Captions.say(self, "The floor is clean.")
 
 
 func _scatter() -> void:

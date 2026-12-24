@@ -207,11 +207,6 @@ def jazz_cellar_slosh():
     return band(noise(1.4), 200, 1600) * swell * 0.4 + bubbles(1.4, 50, 240, 800) * 0.6
 
 
-def jazz_cellar_lap():
-    lap = lambda: mix(0.2, (0, burst(0.05, 700, 3000, 0.02), 0.5), (0.02, bubbles(0.12, 3, 500, 1100), 0.8))
-    return mix(2.4, *[(i * 0.26 + dice.uniform(0, 0.03), lap(), dice.uniform(0.6, 1)) for i in range(8)])
-
-
 def jazz_cellar_lid():
     creak = np.sign(sine(slide(170, 260, 0.35), 0.35))
     return mix(0.8, (0, shape(band(creak, 600, 2800), 0.05, 0.1), 0.2), (0.36, ring(140, WOOD, 0.3), 1), (0.36, burst(0.12, 90, 900, 0.05), 0.7))

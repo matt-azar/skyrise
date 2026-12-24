@@ -1,6 +1,6 @@
 class_name LullCellarCrate
 extends Prop
-## A crate marked THREAD. Under the lid there is thread. Under the thread there isn't.
+## A crate marked THREAD. Under the lid is a tray of thread, and under that are bottles.
 
 const SIZE := Vector3(0.78, 0.42, 0.52)
 
@@ -61,10 +61,10 @@ func _use() -> void:
 	stage = (stage + 1) % 3
 	sound("jazz_cellar_lid", Vector3(0, top + SIZE.y, 0), -8.0, [0.85, 1.0, 1.15][stage])
 	if stage == 1:
-		Captions.say(self, "Thread. White, mostly. Exactly what it says.")
+		Captions.say(self, "It is a tray of thread.")
 	elif stage == 2:
 		sound("hotel_clink", Vector3(0, top + 0.3, 0), -12.0)
-		Captions.say(self, "Twelve bottles, packed in straw. Also forty count, in a way.")
+		Captions.say(self, "There are twelve bottles under the thread, packed in straw.")
 	_show()
 
 

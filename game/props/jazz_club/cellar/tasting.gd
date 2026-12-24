@@ -4,7 +4,7 @@ extends Prop
 ## glass can be tasted sitting or standing.
 
 const GLASSES: Array[Vector3] = [Vector3(0.2, 0.75, 0.16), Vector3(-0.22, 0.75, -0.14)]
-const BOTTLE := Vector3(0.0, 0.75, -0.2)
+const BOTTLE := Vector3(-0.03, 0.75, 0.0)
 
 var open_wine := -1
 var level := 0
@@ -29,7 +29,7 @@ func _use_place(player: Player) -> void:
 	var item := Hands.of(player).item
 	if open_wine < 0:
 		if item == null or not String(item.id).begins_with(String(LullCellarWine.ID)):
-			Captions.say(self, "A corkscrew and two clean glasses. It wants a bottle from the racks.")
+			Captions.say(self, "There is a corkscrew here. Bring a bottle from the racks.")
 			return
 		open_wine = int(item.data.wine)
 		Hands.of(player).discard()
@@ -52,7 +52,7 @@ func pour() -> void:
 
 func taste() -> void:
 	if open_wine < 0 or level == 0:
-		Captions.say(self, "An empty glass, polished by somebody who cared.")
+		Captions.say(self, "The glass is clean and empty.")
 		return
 	level -= 1
 	sound("bowling_bar_sip", GLASSES[0], -9.0)

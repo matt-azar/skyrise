@@ -71,6 +71,8 @@ def building():
     for x, y in ((-5.9, 2.6), (1.3, 2.52), (4.35, 2.6)):
         pipes += [tube([[0, 0, 0], [0, -2.5 + 0.4, 0]], 0.016, COPPER, x, y, 0.02, sides=8), sph(0.055, 0.055, 0.055, x, y - 0.028, 0.02, BRASS_PAINT, sides=8)]
     PROPS["jazz_cellar_pipes"] = prop(pipes, merge=True)
+    # Brick over the end of the corridor's painted wall. The origin is at x 8, z -5.5.
+    PROPS["jazz_cellar_corner"] = prop([s(0.03, LOW, 1.0, -0.115, 0, 0, BRICK)])
     grate = [b(0.44, 0.012, 0.44, 0, 0.001, 0, "#0c0b0c r1")] + [b(0.024, 0.016, 0.4, -0.18 + i * 0.045, 0.004, 0, IRON) for i in range(9)] + [b(0.46, 0.02, 0.05, 0, 0.002, k * 0.215, "#77736a r0.95") for k in (-1, 1)] + [b(0.05, 0.02, 0.46, k * 0.215, 0.002, 0, "#77736a r0.95") for k in (-1, 1)]
     PROPS["jazz_cellar_drain"] = prop(grate, script=S + "drain", merge=True)
     # Damp: thin dark stains with a shine, and a puddle.
@@ -150,12 +152,12 @@ def still():
     # The sight glass.
     gx, gz = px + 0.33, 0.47
     parts += [cyl(0.026, 0.44, gx, py + 0.1, gz, "#c8dcd8 r0.03 a0.3"), *[b(0.04, 0.03, 0.06, gx, py + y, gz - 0.015, BRASS_PAINT, r=0.008) for y in (0.08, 0.535)], *[b(0.003, 0.5, 0.004, gx + k * 0.022, py + 0.08, gz, BRASS_PAINT) for k in (-1, 1)]]
-    parts += [hit(1.0, 2.2, 1.0, px, 0.1, 0), hit(1.04, 0.62, 0.42, sx, 0, -0.02)]
+    parts += [hit(1.0, 1.3, 1.0, px, 0.1, 0), hit(0.56, 0.9, 0.5, px, 1.4, 0), hit(1.04, 0.62, 0.42, sx, 0, -0.02)]
     PROPS["jazz_cellar_still"] = prop(parts, script=S + "still", merge=True)
     cab = [s(1.6, 0.06, 0.46, 0, 0, 0, WOOD), s(0.05, 1.95, 0.44, -0.775, 0, 0, WOOD), s(0.05, 1.95, 0.44, 0.775, 0, 0, WOOD), s(1.5, 1.95, 0.02, 0, 0, -0.21, WOOD), b(1.55, 0.03, 0.42, 0, 0.64, 0, WOOD), s(1.62, 0.04, 0.5, 0, 0.875, 0.02, WOOD),
            s(1.55, 0.035, 0.26, 0, 1.55, 0.0, WOOD), b(1.55, 0.03, 0.4, 0, 1.92, 0, WOOD), b(1.7, 0.07, 0.5, 0, 1.95, 0.0, WOOD, r=0.02), b(1.55, 0.035, 0.42, 0, 0.32, 0, WOOD), hit(1.5, 0.3, 0.4, 0, 0.6, 0)]
     cab += [b(0.02, 0.2, 0.42, -0.725 + i * 0.29, 0.66, 0, WOOD) for i in range(6)]
-    for i in range(3): # Sacks of grain, and crocks of nothing in particular.
+    for i in range(3): # Sacks of grain, and crocks.
         cab += [b(0.36, 0.26, 0.32, -0.5 + i * 0.42, 0.06, 0.02, "#b49a6a r0.98", r=0.09), b(0.1, 0.07, 0.1, -0.5 + i * 0.42, 0.29, 0.04, "#a68c5c r0.98", r=0.04)]
     for i in range(5):
         x = -0.58 + i * 0.29
@@ -211,8 +213,8 @@ def hall():
              b(0.7, 0.02, 1.0, 0, 0.72, -0.02, "#5c5a56 r0.45 m0.7", turn=[52, 0, 0]), b(0.7, 0.6, 0.02, 0, 0.0, 0.2, "#3a3836 r0.7 m0.4"), s(0.7, 0.34, 0.6, 0, 0, -0.04, "deep_ashlar"), hit(0.7, 1.3, 0.3, 0, 0.34, -0.15),
              b(0.8, 0.06, 0.05, 0, 1.64, 0.36, IRON)]
     PROPS["jazz_cellar_chute"] = prop(chute, script=S + "chute", merge=True)
-    # The tub: iron, on claw feet, with its taps.
-    PROPS["jazz_cellar_tub"] = prop([*tub_shell(), *[lathe([[0, 0], [0.035, 0], [0.045, 0.03], [0.025, 0.08], [0.045, 0.16], [0.06, 0.2], [0, 0.21]], i * 0.48, 0, j * 0.19, IRON, sides=12) for i in (-1, 1) for j in (-1, 1)],
+    # The tub: iron, on claw feet, with its taps. Its shell is in the script.
+    PROPS["jazz_cellar_tub"] = prop([tube([[math.cos(2 * math.pi * i / 40) * 0.775, 0.62, math.sin(2 * math.pi * i / 40) * 0.35] for i in range(41)], 0.026, "#efe9da r0.25", sides=10), *[lathe([[0, 0], [0.035, 0], [0.045, 0.03], [0.025, 0.08], [0.045, 0.16], [0.06, 0.2], [0, 0.21]], i * 0.48, 0, j * 0.19, IRON, sides=12) for i in (-1, 1) for j in (-1, 1)],
                                      tube([[-0.86, 0, 0.0], [-0.86, 0.78, 0.0], [-0.8, 0.86, 0.0], [-0.7, 0.86, 0.0], [-0.68, 0.8, 0.0]], 0.018, BRASS_PAINT), b(0.05, 0.05, 0.24, -0.86, 0.7, 0, BRASS_PAINT, r=0.015), *[lathe([[0, 0], [0.01, 0], [0.028, 0.03], [0.02, 0.045], [0, 0.045]], -0.86, 0.75, k * 0.1, "#efe9da r0.2", sides=12) for k in (-1, 1)],
                                      hit(1.5, 0.6, 0.66, 0, 0, 0)], script=S + "tub", merge=True)
     PROPS["jazz_cellar_crate"] = prop([], script=S + "crate")
@@ -234,7 +236,7 @@ def hall():
         a = 2 * math.pi * i / 8 + 0.2
         fur.append(b(0.03, 0.34, 0.03, math.sin(a) * 0.475, 0.34, -0.05 + math.cos(a) * 0.475, F2, turn=[0, math.degrees(a), 0]))
     fur += [tube([[0.4, 1.35, -0.1], [0.62, 1.5, -0.2], [0.62, 2.7, -0.38]], 0.045, "#cfc7b2 r0.95", sides=10), tube([[-0.4, 1.35, -0.1], [-0.62, 1.5, -0.2], [-0.62, 2.7, -0.38]], 0.045, "#cfc7b2 r0.95", sides=10)]
-    bx = -1.42
+    bx = -1.08
     fur += [s(0.04, 0.62, 0.86, bx - 0.45, 0, 0, OAK), s(0.04, 0.62, 0.86, bx + 0.45, 0, 0, OAK), s(0.9, 0.62, 0.04, bx, 0, -0.42, OAK), s(0.9, 0.34, 0.04, bx, 0, 0.42, OAK), hit(0.86, 0.4, 0.8, bx, 0, 0)]
     for i in range(130): # Coal, higher at the back.
         x, z = dice.uniform(-0.4, 0.4), dice.uniform(-0.37, 0.37)
@@ -261,16 +263,6 @@ def hall():
     PROPS["jazz_cellar_vault_door"] = prop([], script=S + "vault_door")
     PROPS["jazz_cellar_iron_door"] = prop([], script=S + "iron_door")
     PROPS["jazz_cellar_iron_frame"] = prop([s(0.05, 2.14, 0.3, -0.53, 0, 0, IRON), s(0.05, 2.14, 0.3, 0.53, 0, 0, IRON), b(1.11, 0.05, 0.3, 0, 2.1, 0, IRON), b(1.0, 0.012, 0.3, 0, 0, 0, IRON)], merge=True)
-
-
-def tub_shell():
-    """An oval tub, made of rounded bars laid in rings: outside, inside and the rolled rim."""
-    def ring(a, c, y, n=30):
-        return [[math.cos(2 * math.pi * i / n) * a, y, math.sin(2 * math.pi * i / n) * c] for i in range(n + 1)]
-    rows = [(0.52, 0.22, 0.2), (0.6, 0.26, 0.24), (0.655, 0.29, 0.3), (0.69, 0.305, 0.37), (0.712, 0.315, 0.44), (0.732, 0.325, 0.51), (0.75, 0.334, 0.58)]
-    parts = [tube(ring(a, c, y), 0.046, IVORY, sides=8) for a, c, y in rows]
-    parts += [tube(ring(0.775, 0.35, 0.62), 0.028, "#efe9da r0.25", sides=8), b(1.0, 0.06, 0.4, 0, 0.17, 0, IVORY, r=0.025)]
-    return parts
 
 
 # --- The vault
@@ -325,12 +317,12 @@ def bulb(id, x, z, circuit, shines=False, energy=0.45, reach=6, **k):
 def place():
     walls = [{**wall("cellar_vault_south", [-8, -10.5], [-2.2, -10.5], WHITE, [gap("cellar_vault_way", 3.4, 1.3, 2.05)], thickness=0.26), "height": LOW}, {**wall("cellar_vault_east", [-2.2, -15], [-2.2, -10.5], BRICK, thickness=0.26), "height": LOW},
              {**wall("cellar_shop_west", [3.6, -15], [3.6, -10.5], BRICK, [gap("cellar_shop_way", 3.1, 1.3, 2.3)], thickness=0.26), "height": LOW}]
-    bulbs = [bulb("still", 0.3, -12.1, "still", True), bulb("shop", 5.7, -13.0, "still", energy=0.9), bulb("booth", -5.0, -8.0, "barrels", energy=0.7), bulb("hall", 0.9, -7.9, "barrels", True), bulb("furnace", 6.0, -7.9, "barrels", energy=0.7), bulb("vault", -5.0, -12.2, "wine", True, reach=5)]
+    bulbs = [bulb("still", 0.3, -12.1, "still", True), bulb("shop", 5.7, -13.0, "labels", energy=0.9), bulb("booth", -5.0, -8.0, "barrels", energy=0.7), bulb("hall", 0.9, -7.9, "barrels", True), bulb("furnace", 6.0, -7.9, "barrels", energy=0.7), bulb("vault", -5.0, -12.2, "wine", True, reach=5)]
     props = [q[0] for q in bulbs]
-    lights = [q[1] for q in bulbs] + [glow("cellar_glow_fire", 6.3, -6.6, 0.8, 0.35, 3, "#ff8a45"), glow("cellar_glow_lamp", 7.45, -12.9, 1.3, 0.35, 2.5, BULB), glow("cellar_glow_candle", -5.0, -13.1, 1.1, 0.2, 2.5, LAMP)]
+    lights = [q[1] for q in bulbs] + [glow("cellar_glow_fire", 6.3, -6.6, 0.8, 0.35, 3, "#ff8a45"), glow("cellar_glow_lamp", 7.45, -12.9, 1.3, 0.35, 2.5, BULB), glow("cellar_glow_candle", -4.9, -13.36, 1.1, 0.2, 2.5, LAMP)]
     props += [
         P("cellar_vaults", "jazz_cellar_vaults", 0, -10), P("cellar_arches", "jazz_cellar_arches", 0, -10.5), P("cellar_arch_shop", "jazz_cellar_arch_shop", 5.79, -11.05), P("cellar_arch_west", "jazz_cellar_arch_hall", -2.2, -7.7, 90), P("cellar_arch_east", "jazz_cellar_arch_hall", 3.6, -7.7, 90),
-        P("cellar_pipes", "jazz_cellar_pipes", 0, -5.2, 180), P("cellar_drain", "jazz_cellar_drain", 0.6, -9.3), P("cellar_puddle", "jazz_cellar_puddle", 0.9, -9.0), P("cellar_puddle_vault", "jazz_cellar_puddle", -1.0, -6.75, 200, scale=0.7),
+        P("cellar_corner", "jazz_cellar_corner", 8, -5.5), P("cellar_pipes", "jazz_cellar_pipes", 0, -5.2, 180), P("cellar_drain", "jazz_cellar_drain", 0.6, -9.3), P("cellar_puddle", "jazz_cellar_puddle", 0.9, -9.0), P("cellar_puddle_vault", "jazz_cellar_puddle", -1.0, -6.75, 200, scale=0.7),
         P("cellar_still", "jazz_cellar_still", 0.25, -14.0), P("cellar_botanicals", "jazz_cellar_botanicals", -1.82, -12.2, 90), P("cellar_cutting", "jazz_cellar_cutting", 3.12, -13.75, -90), paper("cellar_method", 2.45, -14.84, 0, 1.62, "jazz_cellar/method", standing=True, fixed=True),
         P("cellar_press", "jazz_cellar_press", 5.2, -14.45), P("cellar_typecase", "jazz_cellar_typecase", 6.95, -14.55), P("cellar_aging", "jazz_cellar_aging", 7.5, -12.75, -90), P("cellar_board", "jazz_cellar_board", 7.835, -12.9, -90, 1.85), P("cellar_stool", "jazz_cellar_stool", 6.85, -12.75, 90),
         paper("cellar_prices", 7.84, -12.0, -90, 1.55, "jazz_cellar/forger", standing=True), P("cellar_shop_stack", "jazz_cellar_stack", 4.25, -11.75, 90, scale=0.85),
@@ -339,10 +331,10 @@ def place():
         P("cellar_chute", "jazz_cellar_chute", -7.35, -5.48, 180), paper("cellar_raid_note", -6.72, -5.11, 180, 1.6, "jazz_cellar/chute", standing=True), P("cellar_broom", "hotel_barber_broom", -6.45, -5.22, 180),
         P("cellar_tub", "jazz_cellar_tub", -4.75, -5.62, 180), paper("cellar_tub_sign", -4.75, -5.11, 180, 1.45, "jazz_cellar/tub", standing=True, fixed=True), P("cellar_crate", "jazz_cellar_crate", -3.1, -5.55, 180), P("cellar_barrels", "jazz_cellar_barrels", 0.7, -5.68, 180),
         P("cellar_barrel_pier", "jazz_cellar_barrel", 1.9, -9.85, 40), P("cellar_barrel_end", "jazz_cellar_barrel", 3.62, -9.8, 10), P("cellar_barrel_wall", "jazz_cellar_barrel", -2.15, -9.95, 70),
-        P("cellar_furnace", "jazz_cellar_furnace", 6.35, -5.72, 180), P("cellar_saucer", "jazz_cellar_saucer", 7.35, -6.5, 180), paper("cellar_furnace_note", 5.55, -5.11, 180, 1.7, "jazz_cellar/furnace", standing=True),
+        P("cellar_furnace", "jazz_cellar_furnace", 6.3, -5.72, 180), P("cellar_saucer", "jazz_cellar_saucer", 7.35, -6.5, 180), paper("cellar_furnace_note", 5.55, -5.11, 180, 1.7, "jazz_cellar/furnace", standing=True),
         P("cellar_fuses", "jazz_cellar_fuses", 7.86, -7.35, -90), P("cellar_table", "jazz_cellar_table", 7.52, -8.5, -90), P("cellar_radio", "jazz_cellar_radio", 7.62, -8.68, -90, 0.76), paper("cellar_ledger", 7.42, -8.33, -90, 0.763, "jazz_cellar/ledger"), P("cellar_chair", "jazz_cellar_chair", 6.85, -8.5, 90),
         P("cellar_rack_a", "jazz_cellar_rack_a", -6.95, -14.62, wines=RACKS["a"]), P("cellar_rack_b", "jazz_cellar_rack_b", -5.1, -14.62, wines=RACKS["b"]), P("cellar_rack_c", "jazz_cellar_rack_c", -3.25, -14.62, wines=RACKS["c"]),
-        P("cellar_bins", "jazz_cellar_bins", -7.62, -12.75, 90), P("cellar_tasting", "jazz_cellar_tasting", -5.0, -13.1), P("cellar_candle", "hotel_candle", -5.0, -13.1, 0, 0.75, lit=True, tall=True), P("cellar_chair_west", "jazz_cellar_chair", -5.75, -13.1, 90), P("cellar_chair_east", "jazz_cellar_chair", -4.25, -13.1, -90),
+        P("cellar_bins", "jazz_cellar_bins", -7.62, -12.75, 90), P("cellar_tasting", "jazz_cellar_tasting", -5.0, -13.1), P("cellar_candle", "hotel_candle", -4.9, -13.36, 0, 0.75, lit=True, tall=True), P("cellar_chair_west", "jazz_cellar_chair", -5.75, -13.1, 90), P("cellar_chair_east", "jazz_cellar_chair", -4.25, -13.1, -90),
         P("cellar_cask", "jazz_cellar_cask", -2.8, -12.75, -90), P("cellar_niche", "jazz_cellar_niche", -2.33, -11.35, -90), paper("cellar_tag", -2.44, -11.52, -90, 1.139, "jazz_cellar/laid_down"),
     ]
     return {"walls": walls, "props": props, "lights": lights}

@@ -1,7 +1,7 @@
 class_name LullCellarRadio
 extends Prop
-## The workman's radio: a dance band, a talk for the improvement of the public, or nothing.
-## The talk is given by a lady who is testing her subject as she goes.
+## The workman's radio: a dance band, a talk about how gin was made, or nothing.
+## After the talk it goes back to the band.
 
 enum {OFF, MUSIC, TALK}
 
@@ -39,7 +39,7 @@ func _ready() -> void:
 	_voice.earshot = 6.5
 	_voice.said.connect(func(_id: String) -> void:
 		if mode == TALK:
-			get_tree().create_timer(1.6, false).timeout.connect(_talk))
+			get_tree().create_timer(1.6, false).timeout.connect(_talk if _next > 0 else _to_music))
 	FloorManager.when_complete(func() -> void:
 		if is_inside_tree():
 			tune(mode))
@@ -61,6 +61,11 @@ func tune(to: int) -> void:
 	elif mode == TALK:
 		_hiss.play()
 		_talk()
+
+
+func _to_music() -> void:
+	if mode == TALK:
+		tune(MUSIC)
 
 
 ## The next line, if somebody is near enough to hear it.

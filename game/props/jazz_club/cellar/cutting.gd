@@ -1,7 +1,7 @@
 class_name LullCellarCutting
 extends Prop
 ## The table where raw spirit is let down with water until the hydrometer says it is gin,
-## then tasted and bottled. Water cannot be taken out again, and nobody minds.
+## then tasted and bottled. Water cannot be taken out again.
 
 const MARKS: Array[int] = [160, 140, 120, 100, 90, 80, 60, 40]
 const STEP := 0.00165 # Meters of stem for one degree of proof.
@@ -53,7 +53,7 @@ func _ready() -> void:
 	part(jug.build(), Vector3.ZERO, _jug)
 	_pour = cylinder(0.003, 0.1, GLASS + Vector3(0, 0.4, 0), "#dbe8ee r0.02 a0.7 g0.2")
 	_pour.hide()
-	_station = station("Cut the gin with water", HINT, Vector3(0.52, 0.45, 0.4), Vector3(0.1, 1.1, 0.1), Vector3(0.05, 1.42, 0.78), Vector3(0.05, 1.17, 0.0))
+	_station = station("Cut the gin with water", HINT, Vector3(0.4, 0.45, 0.4), Vector3(0.04, 1.1, 0.1), Vector3(0.05, 1.42, 0.78), Vector3(0.05, 1.17, 0.0))
 	_station.field_of_view = 42.0
 	_station.pressed.connect(_press)
 	_station.began.connect(_begin)
@@ -86,16 +86,16 @@ func _use_demijohn(player: Player) -> void:
 			still._amounts = [0.0, 0.0, 0.0]
 			still._show()
 		set_down(run)
-		Captions.say(self, "%d proof. Let it down with water." % roundi(proof))
+		Captions.say(self, "The gin is %d proof. Add water to bring it down." % roundi(proof))
 	elif batch.is_empty():
-		Captions.say(self, "A ring on the wood where a demijohn stands. It is still at the still.")
+		Captions.say(self, "The demijohn from the still goes here.")
 	else:
-		Captions.say(self, "%d proof, and patient." % roundi(proof))
+		Captions.say(self, "The gin is %d proof." % roundi(proof))
 
 
 func _begin() -> void:
 	if batch.is_empty():
-		_station.say_hint("Nothing to cut. It comes from the still.      [Esc]  Step back")
+		_station.say_hint("Bring a demijohn from the still first.      [Esc]  Step back")
 	else:
 		_station.say_hint(HINT)
 	set_process(true)
@@ -161,7 +161,7 @@ func bottle_it() -> void:
 	Lull.mark(self, "gin")
 	fact("jazz_cellar_gin")
 	_show()
-	_station.say_hint("Bottled. It wants a label: the press is next door.      [Esc]  Take the bottle")
+	_station.say_hint("The bottle can have a label from the press next door.      [Esc]  Step back")
 	Captions.say(self, words_now(), 6.0)
 
 
@@ -172,7 +172,7 @@ func about() -> Dictionary:
 
 func _take_bottle(player: Player) -> void:
 	if bottles == 0:
-		Captions.say(self, "Six clean bottles, waiting." if batch.is_empty() else "Six clean bottles. Cut the gin first.")
+		Captions.say(self, "These bottles are clean and empty." if batch.is_empty() else "These bottles are empty. Cut the gin and bottle it first.")
 		return
 	sound("hotel_clink", READY, -10.0)
 	Hands.of(player).take(LullCellarBottle.held(about()))

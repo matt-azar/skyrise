@@ -1,81 +1,309 @@
 {
-  "method": {
-    "name": "instructions", "style": "typed", "size": [0.42, 0.56], "paper": "e0d6bb",
-    "pages": [[
-      { "title": "HOW WE DO IT", "center": true, "points": 62 }, { "line": true },
-      { "text": "1. Drawers and jars. A scoop at a time into the pan. Juniper, or it isn’t gin." },
-      { "text": "2. Red wheel: fill the pot. Pan goes in at the hatch." },
-      { "text": "3. Light the gas. When she comes over, turn it DOWN. A thread, not a rope. Then up a little, as she tires." },
-      { "text": "4. HEADS in the jar. HEART in the demijohn. TAILS in the bucket. Your nose will tell you when." },
-      { "text": "5. Water, slowly. 90 is gin. 100 is an argument." },
-      { "text": "6. Next door for a label." }, { "gap": 8 },
-      { "hand": "It has never once blown up. Please stop asking.", "color": "7a2418", "points": 44 }, { "small": "A. Lull" }
-    ]]
-  },
-  "ledger": {
-    "name": "thread ledger", "style": "letter", "size": [0.24, 0.32], "paper": "ddd2b0",
-    "pages": [
+ "method": {
+  "name": "instructions",
+  "style": "typed",
+  "size": [
+   0.42,
+   0.56
+  ],
+  "paper": "e0d6bb",
+  "pages": [
+   [
+    {
+     "title": "HOW TO RUN THE STILL",
+     "center": true,
+     "points": 56
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Weigh out the botanicals, one scoop at a time. Gin needs juniper."
+    },
+    {
+     "text": "2. Fill the pot with the red wheel. Tip the pan in at the hatch."
+    },
+    {
+     "text": "3. Light the gas. Turn it down when the spirit starts to run, then raise it a little at a time to keep it running."
+    },
+    {
+     "text": "4. Send the first of it to the jar. When it stops smelling of nail polish, move the spout to the demijohn. When it smells of cardboard, move the spout to the bucket."
+    },
+    {
+     "text": "5. Add water until the hydrometer reads 90."
+    },
+    {
+     "text": "6. Bottle it and print a label next door."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "A. Lull"
+    }
+   ]
+  ]
+ },
+ "ledger": {
+  "name": "thread ledger",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "paper": "ddd2b0",
+  "pages": [
+   [
+    {
+     "title": "Thread, 1931",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Mon. 12 spools of white to the Commodore. Paid."
+    },
+    {
+     "gap": 4
+    },
+    {
+     "hand": "Tues. 6 spools of white to Mrs. Abernathy. Her husband is not to be told."
+    },
+    {
+     "gap": 4
+    },
+    {
+     "hand": "Wed. 24 spools of red came from the boat. 3 were broken."
+    },
+    {
+     "gap": 4
+    },
+    {
+     "hand": "Thurs. 1 case of buttons for the Van Loon wedding."
+    },
+    {
+     "gap": 4
+    },
+    {
+     "hand": "Fri. Two policemen asked to see the stock. I showed them the thread."
+    }
+   ],
+   [
+    {
+     "title": "Notions",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Sat. 212 thimbles of white sold."
+    },
+    {
+     "gap": 4
+    },
+    {
+     "hand": "Sun. Closed."
+    },
+    {
+     "gap": 14
+    },
+    {
+     "small": "Penciled inside the back cover:"
+    },
+    {
+     "hand": "White is gin. Red is claret. Buttons are champagne. Needles are rye. A thimble is one drink.",
+     "color": "7a2418"
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Do not keep the key in this book. G. L."
+    }
+   ]
+  ]
+ },
+ "wall": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.16,
+   0.2
+  ],
+  "paper": "e4d8b4",
+  "pages": [
+   [
+    {
+     "hand": "The skewer for the wine door goes back on the rail when you are done.",
+     "points": 62
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "The crack is to the right of the door, at chest height. Push until the latch lifts.",
+     "points": 62
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Sal",
+     "points": 62
+    }
+   ]
+  ]
+ },
+ "tub": {
+  "name": "sign",
+  "style": "plain",
+  "size": [
+   0.3,
+   0.2
+  ],
+  "paper": "e8e2d2",
+  "ink": "2a2520",
+  "accent": "8a2f24",
+  "pages": [
+   [
+    {
+     "title": "GIN",
+     "center": true,
+     "points": 150
+    },
+    {
+     "text": "DO NOT WASH IN THIS TUB",
+     "center": true,
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "laid_down": {
+  "name": "tag",
+  "style": "note",
+  "size": [
+   0.12,
+   0.075
+  ],
+  "paper": "dcc892",
+  "pages": [
+   [
+    {
+     "hand": "This one is Ivy’s. Keep it on its side.",
+     "points": 82
+    }
+   ]
+  ]
+ },
+ "chute": {
+  "name": "notice",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.26
+  ],
+  "paper": "e6dcc4",
+  "pages": [
+   [
+    {
+     "title": "IN A RAID",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The shelf behind the bar tips, and the bottles come down this chute. Stand clear of it."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Sweep up the glass afterward and wash the floor. The inspectors look down here too."
+    },
+    {
+     "gap": 14
+    },
+    {
+     "small": "A. Lull"
+    }
+   ]
+  ]
+ },
+ "forger": {
+  "name": "price list",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "paper": "e8ddc0",
+  "pages": [
+   [
+    {
+     "title": "Labels Aged to Order",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
       [
-        { "title": "Thread, 1931", "center": true }, { "line": true },
-        { "hand": "Mon. White thread, 40 count, 12 spools, to the Commodore." }, { "gap": 4 },
-        { "hand": "Tues. White thread, 6 spools. One lemon." }, { "gap": 4 },
-        { "hand": "Wed. Red thread, 24 spools, from the boat. Three spools broken. A shame. We mourned until two." }, { "gap": 4 },
-        { "hand": "Thurs. Buttons, 1 case, extra dry." }, { "gap": 4 },
-        { "hand": "Fri. Two gentlemen asked to see the thread. Showed them thread." }
+       "1924",
+       "1 dip"
       ],
       [
-        { "title": "Notions", "center": true }, { "line": true },
-        { "hand": "Sat. 212 yards of white sold by the glass. By the YARD. By the yard." }, { "gap": 4 },
-        { "hand": "Sun. Closed for mending." }, { "gap": 14 },
-        { "small": "Penciled inside the back cover:" },
-        { "hand": "White = gin. Red = claret. Buttons = champagne. Needles = rye. Thimble = one drink. Thread = thread (rare).", "color": "7a2418" }, { "gap": 6 },
-        { "hand": "Whoever wrote the key in the same book as the code: see me. G. L." }
+       "1911",
+       "2 dips"
+      ],
+      [
+       "1904",
+       "3 dips"
+      ],
+      [
+       "1898",
+       "4 dips"
+      ],
+      [
+       "1880",
+       "6 dips"
       ]
-    ]
-  },
-  "wall": {
-    "name": "note", "style": "note", "size": [0.16, 0.2], "paper": "e4d8b4",
-    "pages": [[
-      { "hand": "New boys: it is a WALL. If anyone asks, it has always been a wall.", "points": 62 }, { "gap": 10 },
-      { "hand": "The skewer is for the hams.", "points": 62 }, { "gap": 10 },
-      { "hand": "It is also not for the hams. Right of center, about where I keep my watch. Sal", "points": 62 }
-    ]]
-  },
-  "tub": {
-    "name": "sign", "style": "plain", "size": [0.3, 0.2], "paper": "e8e2d2", "ink": "2a2520", "accent": "8a2f24",
-    "pages": [[
-      { "title": "GIN", "center": true, "points": 150 }, { "text": "NOT FOR BATHING", "center": true, "points": 58 }, { "small": "Again.", "center": true }
-    ]]
-  },
-  "laid_down": {
-    "name": "tag", "style": "note", "size": [0.12, 0.075], "paper": "dcc892",
-    "pages": [[
-      { "hand": "Ivy’s. Keep on its side until she asks.", "points": 82 }, { "hand": "Tuesday, she said.", "points": 82 }
-    ]]
-  },
-  "chute": {
-    "name": "notice", "style": "typed", "size": [0.21, 0.26], "paper": "e6dcc4",
-    "pages": [[
-      { "title": "IN A RAID", "center": true }, { "line": true },
-      { "text": "The shelf tips. The bottles come down here. The evidence goes in the drain." }, { "gap": 10 },
-      { "text": "Stand clear." }, { "gap": 10 },
-      { "text": "Then sweep. An inspector looks at the bar. A cat looks at the floor." }, { "gap": 14 },
-      { "small": "Nobody has fallen asleep in the chute since March." }
-    ]]
-  },
-  "forger": {
-    "name": "price list", "style": "letter", "size": [0.21, 0.28], "paper": "e8ddc0",
-    "pages": [[
-      { "title": "Provenance", "center": true }, { "small": "while you wait", "center": true }, { "line": true },
-      { "columns": [["1924", "one dip"], ["1911", "two dips"], ["1898", "three, and a sigh"], ["1874", "ask first"], ["Anything royal", "no"]] }, { "gap": 14 },
-      { "text": "Tea, not coffee. Coffee is for maps." }, { "gap": 8 },
-      { "hand": "Château is spelled with a little hat. I have told everyone about the little hat." }
-    ]]
-  },
-  "furnace": {
-    "name": "card", "style": "note", "size": [0.15, 0.13], "paper": "e6dabd",
-    "pages": [[
-      { "hand": "Two shovels at eight o’clock. If the band says it is cold, one more. If Mr. Vane says it is cold, no.", "points": 66 }
-    ]]
-  }
+     ]
+    },
+    {
+     "gap": 14
+    },
+    {
+     "text": "Use tea. Coffee makes the paper too dark."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Château has an accent on the first a. Check it before you print."
+    }
+   ]
+  ]
+ },
+ "furnace": {
+  "name": "card",
+  "style": "note",
+  "size": [
+   0.15,
+   0.13
+  ],
+  "paper": "e6dabd",
+  "pages": [
+   [
+    {
+     "hand": "Put on two shovels of coal at eight o’clock. Read the gauge again at midnight and add one more if it is low.",
+     "points": 66
+    }
+   ]
+  ]
+ }
 }
