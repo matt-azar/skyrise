@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from a958e343a727801c95d3affbf3e91d4c as 6845a3a0a73c778f41b7bb5bf160f5f4
+
+[ext_resource type="Script" path="res://game/props/moby/cabin_opens.gd" id="ext_1"]
+
+[node name="MobyCabinTransomLocker" type="StaticBody3D" unique_id=1123837420]
+script = ExtResource("ext_1")
+lines = PackedStringArray()

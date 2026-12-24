@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ec99805d276de121dd9d6fba4c360221 as f7751fba55b776d82f3a6101e8f0f95c
+
+[ext_resource type="Script" path="res://game/props/moby/cabin_lamp.gd" id="ext_1"]
+
+[node name="MobyCabinLamp" type="StaticBody3D" unique_id=1928718962]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from db6db7aad6a8827f80a91962c11ca323 as 56b241124e2f98ca5ed9918c4b5a2fe7
+
+[ext_resource type="Script" path="res://game/props/moby/cabin_telltale.gd" id="ext_1"]
+
+[node name="MobyCabinTelltale" type="StaticBody3D" unique_id=193276351]
+script = ExtResource("ext_1")
