@@ -50,9 +50,9 @@ func _ready() -> void:
 	_station.began.connect(_say_keys)
 	_station.finished.connect(func() -> void:
 		_typing = false
-		_asking = false
 		_typed = ""
-		Captions.offer(self, [])
+		if _asking and is_inside_tree() and not is_queued_for_deletion():
+			_stop_asking.call_deferred()
 		_draw())
 	var house := HauntedHouse.of(self)
 	if house != null:
@@ -67,7 +67,7 @@ func spreads() -> int:
 
 
 ## Signs the book, as typing a name and Enter does.
-func sign(name_: String) -> void:
+func sign_in(name_: String) -> void:
 	_typing = false
 	_typed = ""
 	guest = name_.strip_edges()
@@ -105,6 +105,14 @@ func _ask() -> void:
 	_say_keys()
 
 
+## Takes the question away when the visitor leaves without answering.
+func _stop_asking() -> void:
+	_asking = false
+	if is_inside_tree():
+		Captions.offer(self, [])
+		Captions.say(self, "As it comes, then.", 2.5)
+
+
 func _on_pressed(event: InputEvent) -> void:
 	if _typing:
 		_type(event)
@@ -133,14 +141,14 @@ func _on_pressed(event: InputEvent) -> void:
 
 func _type(event: InputEvent) -> void:
 	if event is InputEventJoypadButton and event.is_action_pressed(&"interact"):
-		sign(_typed)
+		sign_in(_typed)
 		return
 	var key := event as InputEventKey
 	if key == null or not key.pressed:
 		return
 	get_viewport().set_input_as_handled()
 	if key.keycode in [KEY_ENTER, KEY_KP_ENTER]:
-		sign(_typed)
+		sign_in(_typed)
 		return
 	if key.keycode == KEY_BACKSPACE:
 		_typed = _typed.left(-1)

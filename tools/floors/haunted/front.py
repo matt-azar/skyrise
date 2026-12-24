@@ -207,7 +207,7 @@ PLACED = on(1,
     P("front_sign_words", "haunted_front_words", 0, OUT - 0.05, 180, y=2.59, lines=["MERROW & DAUGHTER", "UNDERTAKERS   EST. 1871"], heights=[0.17, 0.095], color="d8b266"),
     P("front_lantern", "haunted_front_lantern", 0, FACE - 0.72, y=2.27),
     P("front_door", "haunted_front_door", 0, 7.3, 180),
-    P("front_pull", "haunted_front_pull", 0.86, FACE - 0.02, 180, y=1.25),
+    P("front_pull", "haunted_front_pull", 0.86, FACE - 0.05, 180, y=1.25),
     P("front_hours", "haunted_front_words", -0.98, FACE - 0.035, 180, y=1.72, lines=["Hours", "Always"], heights=[0.06, 0.075], color="e2d8bc", font="script"),
 )
 # Shutters hang on both sides of the ground windows. Two of them never shut properly.

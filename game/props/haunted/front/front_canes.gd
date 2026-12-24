@@ -31,7 +31,7 @@ func _use(by: Player, i: int) -> void:
 	cane.pose = Transform3D(Basis.from_euler(Vector3(PI / 2.0 - 0.3, 0.2, 0)), Vector3(0.34, -0.55, -0.6))
 	cane.verb = "Tap"
 	cane.on_use = func(player: Player) -> void:
-		HauntedFrontCanes.tap(player, cane)
+		tap(player, cane)
 	_show(i, false)
 	Hands.of(by).take(cane)
 

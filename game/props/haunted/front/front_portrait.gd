@@ -12,6 +12,8 @@ const REACH := 11.0
 @export var dark := false
 ## Degrees it hangs crooked, until somebody straightens it.
 @export var tilt := 0.0
+## Hangs where nobody can stand in front of it, so it is only named, not studied.
+@export var aloof := false
 
 var gaze := Vector2.ZERO
 
@@ -29,9 +31,15 @@ func _ready() -> void:
 	quad.size = size
 	quad.material = _paint(facts)
 	_canvas = part(quad, Vector3(0, 0, 0.012), _hung)
-	var look := station("Look at the portrait", String(facts.title), Vector3(size.x + 0.15, size.y + 0.15, 0.06), Vector3(0, 0, 0.03),
-			Vector3(0, 0.05, maxf(0.7, tall * 0.95)), Vector3.ZERO)
-	look.used.connect(func(_by: Player) -> void: _level())
+	var reach := Vector3(size.x + 0.15, size.y + 0.15, 0.06)
+	if aloof:
+		handle("Look at the portrait", reach, Vector3(0, 0, 0.03), func(_by: Player) -> void:
+			Captions.say(self, String(facts.title))
+			_level())
+	else:
+		var look := station("Look at the portrait", String(facts.title), reach, Vector3(0, 0, 0.03),
+				Vector3(0, 0.05, maxf(0.7, tall * 0.95)), Vector3.ZERO)
+		look.used.connect(func(_by: Player) -> void: _level())
 	if tilt != 0.0:
 		_straight = false
 		_hung.rotation_degrees.z = tilt

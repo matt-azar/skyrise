@@ -27,7 +27,7 @@ func _ready() -> void:
 		words(_short(ids[i]), 0.026, Vector3(0, 0, 0.0035), Color("17100a"), "serif_bold", plate).shaded = true
 	_light = lamp(Vector3(0, 2.25, 0.35), HauntedFlame.WARM, 0.0, 6.5)
 	_light.hide()
-	_use = handle("Look at the candles", Vector3(1.7, 1.5, 0.3), Vector3(0, 1.45, 0), _on_used)
+	_use = handle("Look at the candles", Vector3(1.7, 1.5, 0.5), Vector3(0, 1.45, 0), _on_used)
 	var house := HauntedHouse.of(self)
 	if house == null:
 		return

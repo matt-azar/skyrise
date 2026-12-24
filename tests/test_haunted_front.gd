@@ -179,7 +179,7 @@ func _go_to(id: String, spot: Vector3, level := 66) -> Node3D:
 
 
 func _prop(id: String) -> Node3D:
-	var found := game.floors.floor_root.find_child(id, true, false) as Node3D
+	var found := game.floors.floor_root.get_node_or_null("Generated/Props/" + id) as Node3D
 	check(found != null, "no prop called " + id)
 	return found
 

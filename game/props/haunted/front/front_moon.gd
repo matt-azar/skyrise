@@ -60,7 +60,7 @@ func restore(state: Variant) -> void:
 
 
 func _shine(amount: float) -> void:
-	_paint.emission_energy_multiplier = 1.5 * amount + 0.03
+	_paint.emission_energy_multiplier = 0.85 * amount + 0.03
 	_paint.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
 	_paint.emission = Color(1.0, 0.98, 0.92)
 	_light.light_energy = 1.5 * amount

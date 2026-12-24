@@ -101,8 +101,8 @@ func _hang_wreath() -> void:
 		lump.scale = Vector3(1.0, 0.55, 0.8)
 		lump.rotation.z = turn + 0.6
 	for side: float in [-1.0, 1.0]:
-		var tail := part(Shapes.prism(PackedVector2Array([Vector2(-0.03, 0), Vector2(0.03, 0), Vector2(0.045, -0.3), Vector2(0.0, -0.26), Vector2(-0.045, -0.3)]), 0.006, Blocks.material("haunted_velvet_black")), Vector3(side * 0.02, 1.68, 0.09), _set)
-		tail.rotation.z = side * 0.22
+		var tail := part(Shapes.prism(PackedVector2Array([Vector2(-0.03, 0), Vector2(0.03, 0), Vector2(0.04, -0.13), Vector2(0.0, -0.1), Vector2(-0.04, -0.13)]), 0.006, Blocks.material("haunted_velvet_black")), Vector3(side * 0.02, 1.68, 0.09), _set)
+		tail.rotation.z = side * 0.55
 	for i: int in 3: # Dried lilies.
 		for petal: int in 5:
 			var leaf := part(Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.014, 0.03), Vector2(0, 0.075), Vector2(-0.014, 0.03)]), 0.002, Blocks.material("#b8a888 r0.9")), Vector3((i - 1) * 0.06, 1.69 + absf(i - 1) * 0.02, 0.105), _set)
@@ -112,7 +112,7 @@ func _hang_wreath() -> void:
 func _hang_moth() -> void:
 	var brass := "haunted_brass"
 	lathe([Vector2(0, 0), Vector2(0.05, 0), Vector2(0.05, 0.005), Vector2(0.03, 0.012), Vector2(0, 0.014)], Vector3(0, 1.42, 0), brass, _set).rotation.x = PI / 2.0
-	_moth = pivot(Vector3(0, 1.45, 0.022), _set)
+	_moth = pivot(Vector3(0, 1.4, 0.022), _set)
 	for side: float in [-1.0, 1.0]:
 		var upper: Array[Vector2] = [Vector2(0.004, 0.0), Vector2(0.05, 0.035), Vector2(0.105, 0.045), Vector2(0.115, 0.02), Vector2(0.085, -0.03), Vector2(0.03, -0.045), Vector2(0.004, -0.04)]
 		var lower: Array[Vector2] = [Vector2(0.004, -0.035), Vector2(0.05, -0.04), Vector2(0.07, -0.075), Vector2(0.045, -0.115), Vector2(0.015, -0.09)]

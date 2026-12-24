@@ -92,7 +92,6 @@ func _plan(half: int) -> Control:
 	var sheet := _paper("A Plan of the House")
 	var plan := Plan.new()
 	plan.size = PIXELS
-	plan.first = 1 + half * 1 if half == 0 else 0
 	plan.storeys = [1, 2] if half == 0 else [3, 0]
 	plan.rested = func(id: String) -> bool:
 		var house := HauntedHouse.of(self)
@@ -117,7 +116,6 @@ func _paper(title: String) -> ColorRect:
 class Plan extends Control:
 	const DOT := 25.0 # For each meter.
 
-	var first := 0
 	var storeys: Array = []
 	var rested: Callable
 
@@ -127,14 +125,14 @@ class Plan extends Control:
 		var plain := Lettering.font("serif")
 		var bold := Lettering.font("serif_bold")
 		for i: int in storeys.size():
-			var middle := Vector2(555, 520 + i * 650)
+			var middle := Vector2(555, 455 + i * 635)
 			var storey: int = storeys[i]
-			draw_string(bold, Vector2(60, middle.y - 330), known.storeys[storey], HORIZONTAL_ALIGNMENT_CENTER, 990, 38, INK)
+			draw_string(bold, Vector2(60, middle.y - 284), known.storeys[storey], HORIZONTAL_ALIGNMENT_CENTER, 990, 38, INK)
 			for room: Dictionary in rooms:
 				if int(room.get("storey", 0)) != storey:
 					continue
 				var rect: Array = room.rect
-				var at := Rect2(middle + Vector2(rect[0], (float(rect[1]))) * DOT * Vector2(1, 0.78), Vector2(rect[2] - rect[0], (rect[3] - rect[1]) * 0.78) * DOT)
+				var at := Rect2(middle + Vector2(rect[0], (float(rect[1]))) * DOT * Vector2(1, 0.72), Vector2(rect[2] - rect[0], (rect[3] - rect[1]) * 0.72) * DOT)
 				draw_rect(at, Color("d6caa8"))
 				draw_rect(at, INK, false, 4.0)
 				var name_ := String(known.rooms.get(room.id, ""))
@@ -145,10 +143,10 @@ class Plan extends Control:
 				for id: String in known.where:
 					if known.where[id] == room.id:
 						_candle(Vector2(at.get_center().x, at.get_center().y + 22.0), rested.call(id))
-			var lift := Rect2(middle + Vector2(-8, -5 * 0.78) * DOT, Vector2(16, 6.3 * 0.78) * DOT)
+			var lift := Rect2(middle + Vector2(-8, -5 * 0.72) * DOT, Vector2(16, 6.3 * 0.72) * DOT)
 			draw_rect(lift, Color("8a8070"))
 			draw_string(plain, Vector2(lift.position.x, lift.get_center().y + 8.0), "Elevator", HORIZONTAL_ALIGNMENT_CENTER, lift.size.x, 24, Color("e6dcc2"))
-		draw_string(plain, Vector2(60, 1440), "A candle marks each spirit. The front is at the elevator.", HORIZONTAL_ALIGNMENT_CENTER, 990, 28, INK)
+		draw_string(plain, Vector2(60, 1428), "A candle marks each spirit. The front is at the elevator.", HORIZONTAL_ALIGNMENT_CENTER, 990, 28, INK)
 
 	func _candle(at: Vector2, lit: bool) -> void:
 		draw_rect(Rect2(at + Vector2(-4, 6), Vector2(8, 20)), RED)
