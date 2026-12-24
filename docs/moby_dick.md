@@ -53,6 +53,10 @@ The public stairs climb north at x 8.15..10.05, z 1.3 to -4.9, on every storey (
 
 On deck, fixed places: **mizzenmast x -11.2, mainmast x 0.6, foremast x 7.6**, all at z 9.4. Helm and binnacle x -15.5. Companion hatch x -5.8..-1, z 8.9..9.9. Try-works x 3.2..5.6, z 8.2..10.6. Main hatch x 1.4..2.8. Windlass x 9.6..10.6. Whaleboats hang outside the south bulwark at x -10, -2 and 6, and one on the north side at x 4. The one to lower for the chase is the south boat at x -2. Keep a clear way 1.2 m wide down both sides of the deck.
 
+**Aloft, shared by `ship` and `masthead`.** Heights from the deck: a round wooden top, 1.0 m in radius, at 4.6 on each mast. Main masthead: two iron hoops at chest height over small crosstrees at 6.9. The ceiling (sky) is at 9.2, and the masts end just under it in mist. Shrouds with ratlines run from both bulwarks (z 5.7 and 13.1) at x mast - 0.2 to mast - 1.6 up to the tops. A plank with rope rails runs from the gallery (z 3.55) at x 0.6 to the main top. `ship` builds masts, tops, hoops, shrouds, plank and sails. `masthead` makes the climbing, the watch and everything usable up there.
+
+**Whaleboats.** `MobyShipBoat.make()` in `game/props/moby/ship_boat.gd` gives the boat's mesh, 7.2 m long, bow toward -Z, origin on the waterline, with its thwarts, tubs and gear as named parts. The `ship` area owns it and `chase` uses it.
+
 ## Areas
 
 Each has one owner file, `tools/floors/moby_<area>.py`. An area may add walls, doors and rails of its own inside its rooms.
