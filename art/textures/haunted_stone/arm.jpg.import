@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2yhhudsqd4qk"
-path="res://.godot/imported/arm.jpg-8f18044e17017a021cf2628a10d72e67.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-8f18044e17017a021cf2628a10d72e67.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_stone/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-8f18044e17017a021cf2628a10d72e67.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-8f18044e17017a021cf2628a10d72e67.s3tc.ctex"]
 
 [params]
 

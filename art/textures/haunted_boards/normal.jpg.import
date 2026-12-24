@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbc5hksojipmg"
-path="res://.godot/imported/normal.jpg-fa4db1273a243c8c9023e56c046884bd.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-fa4db1273a243c8c9023e56c046884bd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_boards/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-fa4db1273a243c8c9023e56c046884bd.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-fa4db1273a243c8c9023e56c046884bd.s3tc.ctex"]
 
 [params]
 

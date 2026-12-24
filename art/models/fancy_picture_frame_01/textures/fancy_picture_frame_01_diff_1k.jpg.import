@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ct7cw8in7f3mk"
-path="res://.godot/imported/fancy_picture_frame_01_diff_1k.jpg-68b86e0cd4614bc5f9de9b9835624788.ctex"
+path.s3tc="res://.godot/imported/fancy_picture_frame_01_diff_1k.jpg-68b86e0cd4614bc5f9de9b9835624788.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/fancy_picture_frame_01/textures/fancy_picture_frame_01_diff_1k.jpg"
-dest_files=["res://.godot/imported/fancy_picture_frame_01_diff_1k.jpg-68b86e0cd4614bc5f9de9b9835624788.ctex"]
+dest_files=["res://.godot/imported/fancy_picture_frame_01_diff_1k.jpg-68b86e0cd4614bc5f9de9b9835624788.s3tc.ctex"]
 
 [params]
 

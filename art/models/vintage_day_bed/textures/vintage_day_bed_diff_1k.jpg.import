@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://br0tfyguclct6"
-path="res://.godot/imported/vintage_day_bed_diff_1k.jpg-e95f7860a861b975e124e7cfb4c87eb3.ctex"
+path.s3tc="res://.godot/imported/vintage_day_bed_diff_1k.jpg-e95f7860a861b975e124e7cfb4c87eb3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/vintage_day_bed/textures/vintage_day_bed_diff_1k.jpg"
-dest_files=["res://.godot/imported/vintage_day_bed_diff_1k.jpg-e95f7860a861b975e124e7cfb4c87eb3.ctex"]
+dest_files=["res://.godot/imported/vintage_day_bed_diff_1k.jpg-e95f7860a861b975e124e7cfb4c87eb3.s3tc.ctex"]
 
 [params]
 
