@@ -7,6 +7,8 @@ render_mode unshaded;
 
 uniform float ground = 132.0;
 
+const float CEILING = 3.75;
+
 varying vec3 world;
 
 void vertex() {
@@ -23,7 +25,13 @@ void fragment() {
 	float height = max(up - 1.0, 0.02);
 	vec3 color = sky(vec2(along * 0.6, 9.0 / height)) * smoothstep(0.2, 2.2, height);
 	color += mix(vec3(0.20, 0.13, 0.12), vec3(0.05, 0.06, 0.10), smoothstep(0.0, 1.5, height)) * (1.0 - storm * 0.4);
-	color = mix(color, HAZE * (1.0 + flash), smoothstep(2.4, 3.7, up));
+	// Above the hills the wall shows the ceiling's sky, as if it went on behind the wall.
+	vec3 ray = world - CAMERA_POSITION_WORLD;
+	float reach = (ground + CEILING - CAMERA_POSITION_WORLD.y) / max(ray.y, 0.001);
+	vec3 beyond = ceiling(CAMERA_POSITION_WORLD.xz + ray.xz * clamp(reach, 1.0, 1000.0));
+	vec2 edge = vec2(19.6, 14.6) - abs(world.xz);
+	bool inside_building = min(edge.x, edge.y) > 0.0;
+	color = mix(color, beyond, inside_building ? smoothstep(1.0, 2.4, up) : smoothstep(2.4, 3.7, up));
 	float far = 1.05 + ridge(along, 1.1);
 	float near = 0.75 + ridge(along + 40.0, 0.75);
 	color = mix(color, vec3(0.055, 0.062, 0.085), smoothstep(far + 0.015, far - 0.015, up));

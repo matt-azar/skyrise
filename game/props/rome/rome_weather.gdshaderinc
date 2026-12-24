@@ -40,3 +40,9 @@ vec3 sky(vec2 at) {
 	vec3 lit = vec3(0.75, 0.82, 1.0) * flash * exp(-distance(at, flash_at) * 0.16) * (0.35 + cover);
 	return mix(clear, cloud, thick) + lit;
 }
+
+// The painted ceiling at a point, hazy toward the building's outside walls.
+vec3 ceiling(vec2 at) {
+	vec2 edge = vec2(19.8, 14.8) - abs(at);
+	return mix(HAZE * (1.0 + flash), sky(at), smoothstep(0.0, 3.2, min(edge.x, edge.y)));
+}
