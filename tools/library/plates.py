@@ -4,6 +4,8 @@
   tools/library/plates.py            Every book whose pictures are missing.
   tools/library/plates.py ID ...     Only these, again.
   tools/library/plates.py --sheet ID A picture of all its plates, in /tmp.
+  tools/library/plates.py --imports  How Godot reads them, after it met new ones: small files,
+                                     sharp when read flat. Then let it import again.
 
 Each plate is (where it is, its caption, quarter turns to the left). The place is
 "ARCHIVE_ITEM/leaf12" or "/n12" for a page of a scan on archive.org, the number of a
@@ -12,6 +14,7 @@ print in the Metropolitan Museum's open collection, or an address.
 
 import io
 import json
+import re
 import subprocess
 import sys
 import time
@@ -126,17 +129,17 @@ AUDUBON = [
     (5, 81, "Common American Partridge", 3),
     (5, 103, "Ruffed Grouse", 3),
     (5, 258, "Whooping Crane"),
-    (6, 23, "American Woodcock", 1),
-    (6, 49, "Long-billed Curlew", 1),
-    (6, 70, "Glossy Ibis", 3),
-    (6, 102, "Roseate Spoonbill", 3),
-    (6, 114, "Black-crowned Night Heron, or Qua Bird", 3),
+    (6, 23, "American Woodcock", 3),
+    (6, 49, "Long-billed Curlew", 3),
+    (6, 70, "Glossy Ibis", 1),
+    (6, 102, "Roseate Spoonbill", 1),
+    (6, 114, "Black-crowned Night Heron, or Qua Bird", 1),
     (6, 225, "American Flamingo"),
     (6, 236, "Canada Goose"),
-    (6, 288, "Trumpeter Swan", 3),
+    (6, 288, "Trumpeter Swan", 1),
     (7, 18, "Frigate Pelican, or Man-of-war Bird"),
-    (7, 328, "Tufted Puffin", 3),
-    (7, 345, "Great Auk", 1),
+    (7, 328, "Tufted Puffin", 1),
+    (7, 345, "Great Auk", 3),
 ]
 
 MERIAN = [(12 + (number - 1) * 3, f"Plate {number}. {name}") for number, name in {
@@ -223,7 +226,7 @@ ATLAS = [
     (101, "Ground Plan of a Monastery (St. Gall, Switzerland)"), (103, "Mediaeval Commerce (Asia)"),
     (111, "Europe about 1560"), (120, "The Spread of Colonization, 1600-1700"), (123, "Europe about 1740"),
     (131, "The Growth of Russia in Europe, 1300-1796"), (141, "Plans of Versailles and Paris in 1789"),
-    (147, "Central Europe in 1812"), (148, "The Waterloo Campaign"), (154, "Industrial England since 1750"),
+    (147, "Central Europe in 1812"), (154, "Industrial England since 1750"),
     (159, "Europe at the Present Time"), (164, "Australia and New Zealand since 1788"),
     (175, "European Exploration and Settlement in the United States, 1513-1776"),
     (176, "Reference Map of the Middle Colonies, 1607-1760"), (179, "Campaigns of the American Revolution, 1775-1781"),
@@ -330,10 +333,12 @@ KING = [
     (113, "Parks of the Bronx"), (114, "Prospect Park. New York Zoological Park. Botanical Garden"),
 ]
 
+# By the page before each, where its name is printed.
 ALPHABETS = {
+    5: "8th century. Vatican",
     7: "8th century. British Museum", 9: "8th and 9th centuries. Anglo-Saxon", 11: "9th century. From an Anglo-Saxon manuscript, Battel Abbey",
     13: "From a manuscript, Library of Minerva, Rome", 15: "10th century. British Museum", 17: "11th century, and numerals",
-    19: "12th century. From the Mazarin Bible", 21: "12th century. British Museum", 23: "12th century. British Museum",
+    19: "12th century. From the Mazarin Bible", 21: "12th century. British Museum",
     25: "12th century. Bodleian Library", 27: "13th century. Henry the Third. Westminster Abbey", 29: "13th century. From a Latin manuscript",
     31: "13th century. Manuscript", 33: "14th century. About 1340", 35: "14th century. British Museum", 37: "14th century. Illuminated manuscript",
     39: "14th century. Richard the Second. Westminster Abbey", 43: "14th century. British Museum", 45: "14th century. From a manuscript, Munich",
@@ -362,9 +367,10 @@ MET = [
     ("10353", "Wall Street, Half Past Two, October 13, 1857"),
     ("390117", "Skating on the Ladies' Skating Pond in Central Park, 1860"), ("349271", "Skating in Central Park, New York, 1861"),
     ("341751", "Bird's-Eye View of the Great New York and Brooklyn Bridge, and Fireworks on Opening Night, 1883"),
-    ("341752", "Fireworks and Illuminations at the Opening of the Great Suspension Bridge, May 24, 1883"),
     ("270042", "Winter, Fifth Avenue, 1893"),
 ]
+
+PINK = ("371042", "381068", "366863", "381177", "390117") # Photographed through a colored film.
 
 ARCHIVE = "https://archive.org/details/"
 # Each book: its plates, and the facts of the copy that go in the catalog.
@@ -384,7 +390,7 @@ BOOKS = {
     "historical_atlas": (scan("historicalatlas00shep_0", ATLAS), {"source": ARCHIVE + "historicalatlas00shep_0"}),
     "birds_of_america": (audubon(), {"year": 1840, "source": ARCHIVE + "birdsofamericafr01audu"}),
     "euclid": (scan("firstsixbooksofe00eucl", BYRNE), {"source": ARCHIVE + "firstsixbooksofe00eucl"}),
-    "ornamental_alphabets": ([(f"https://www.gutenberg.org/files/23450/23450-h/images/illo{number:03}.jpg", caption)
+    "ornamental_alphabets": ([(f"https://www.gutenberg.org/files/23450/23450-h/images/illo{number + 2:03}.jpg", caption)
         for number, caption in ALPHABETS.items()], {}),
     "art_forms_in_nature": (haeckel(), {"source": ARCHIVE + "kunstformenderna01haec"}),
     "micrographia": ([(f"https://www.gutenberg.org/files/15491/15491-h/images/scheme-{number:02}.png", f"Scheme {number}. {caption}")
@@ -452,6 +458,8 @@ def write(name: str) -> None:
             picture = trimmed(picture)
         if name in ("historical_atlas", "old_manhattan"):
             picture = ImageOps.autocontrast(picture, cutoff=0.5, preserve_tone=True)
+        if place in PINK:
+            picture = ImageOps.autocontrast(picture.convert("L"), cutoff=0.5).convert("RGB")
         if turn:
             picture = picture.rotate(90 * turn[0], expand=True)
         for longest, quality in ((1600, 82), (1600, 72), (1500, 65), (1400, 60), (1250, 55), (1100, 50)):
@@ -484,9 +492,23 @@ def sheet(name: str) -> None:
     print(out)
 
 
+def imports() -> None:
+    settings = {"compress/mode": "1", "compress/lossy_quality": "0.9", "mipmaps/generate": "true", "detect_3d/compress_to": "0"}
+    for path in (ROOT / "art/grand_library/plates").glob("*/*.import"):
+        if not path.with_suffix("").exists():
+            path.unlink()
+            continue
+        old = path.read_text()
+        new = re.sub(r"^([\w/]+)=.*$", lambda m: f"{m[1]}={settings[m[1]]}" if m[1] in settings else m[0], old, flags=re.M)
+        if new != old:
+            path.write_text(new)
+
+
 if __name__ == "__main__":
     asked = [word for word in sys.argv[1:] if not word.startswith("--")]
-    if "--sheet" in sys.argv:
+    if "--imports" in sys.argv:
+        imports()
+    elif "--sheet" in sys.argv:
         for each in asked:
             sheet(each)
     else:
