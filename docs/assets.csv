@@ -1294,3 +1294,29 @@ art/sounds/haunted_shutter.ogg,Made by tools/audio/haunted_house.py,Made for Sky
 art/sounds/haunted_gas_on.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_gas_off.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_rested.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/pictures/haunted/front_josiah.jpg,"Portrait of an ""Old Sea Captain"", early 1900s",https://clevelandart.org/art/1915.87,"Samuel Isham (American, 1855–1914)",CC0
+art/pictures/haunted/front_cordelia.jpg,"Mary Walker Waugh, 1868",https://clevelandart.org/art/1984.41,"William Holman Hunt (British, 1827–1910)",CC0
+art/pictures/haunted/front_adelaide.jpg,"Portrait of a Woman, c. 1875–80",https://clevelandart.org/art/1980.267,"Jean-Jacques Henner (French, 1829–1905)",CC0
+art/pictures/haunted/front_ambrose.jpg,"Nathaniel Olds, 1837",https://clevelandart.org/art/1991.134.2,"Jeptha Homer Wade (American, 1811–1890)",CC0
+art/pictures/haunted/front_pip.jpg,"Romaine Lacaux, 1864",https://clevelandart.org/art/1942.1065,"Pierre-Auguste Renoir (French, 1841–1919)",CC0
+art/pictures/haunted/front_prudence.jpg,"Sally Avery Olds, 1837",https://clevelandart.org/art/1991.134.1,"Jeptha Homer Wade (American, 1811–1890)",CC0
+art/pictures/haunted/front_nobody.jpg,"Head of a Girl, before 1929",https://clevelandart.org/art/1928.579,Unknown,CC0
+art/pictures/haunted/front_lemuel.jpg,"Portrait of Jean Léglise, Merchant, Mayor of Saint-Martin-de-Seignanx, 1868",https://clevelandart.org/art/1980.232,"Léon Bonnat (French, 1833–1922)",CC0
+art/pictures/haunted/front_hester.jpg,"Mrs. Goss (The Woman in Fur), c. 1850s",https://clevelandart.org/art/1917.279,"Caroline L. Ransom (American, 1838–1910)",CC0
+art/pictures/haunted/front_client.jpg,"""Old Pat,"" The Independent Beggar, c. 1819",https://clevelandart.org/art/1916.998,"Samuel Lovett Waldo (American, 1783–1861)",CC0
+art/sounds/haunted_front_answer.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_bell.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_cloth.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_creak.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_flap.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_gate.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_knock.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_little_bell.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_pop.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_rivet.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_shutter.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_spade.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_thirteen.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_front_windlass.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_front_moon.ogg,Made by tools/audio/haunted_front.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_front/,Drawn by tools/assets/haunted_front_rug.py,Made for Skyrise,Skyrise,Own work
