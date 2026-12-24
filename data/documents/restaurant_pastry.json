@@ -1,0 +1,84 @@
+{
+  "oven": {
+    "name": "sign on the oven", "style": "deco", "size": [0.3, 0.2],
+    "pages": [[
+      { "title": "Do not open this door", "center": true, "points": 54 }, { "line": true },
+      { "text": "A soufflé sinks when the oven is opened early. Use the window to check it.", "center": true, "points": 32 }
+    ]]
+  },
+  "whisk": {
+    "name": "recipe card", "style": "letter", "size": [0.17, 0.15],
+    "pages": [[
+      { "title": "Soufflé", "points": 54 },
+      { "text": "Whisk the egg whites in the copper bowl until they form stiff peaks. Then stop.", "points": 36 },
+      { "text": "Fold in the yellow base slowly. Fill the dish and run a thumb around the rim.", "points": 36 },
+      { "text": "Bake for 45 seconds, and not more than 80. Keep the door shut.", "points": 36 }
+    ]]
+  },
+  "sugar": {
+    "name": "note by the lamp", "style": "note", "size": [0.14, 0.15],
+    "pages": [[
+      { "hand": "Pull the sugar and fold it until it shines.", "points": 56 }, { "hand": "If it gets stiff, leave it under the lamp for a moment.", "points": 56 },
+      { "hand": "Bettine", "points": 56 }
+    ]]
+  },
+  "chocolate": {
+    "name": "card on the marble", "style": "letter", "size": [0.17, 0.14],
+    "pages": [[
+      { "title": "Chocolate", "points": 54 },
+      { "text": "Spread it on the marble and scrape it together until it cools to 27 degrees.", "points": 36 },
+      { "text": "Warm it to 31 or 32 degrees and fill the mold at once.", "points": 36 },
+      { "text": "If it is warmer or cooler than that, it sets dull.", "points": 36 }
+    ]]
+  },
+  "tower": {
+    "name": "order slip", "style": "typed", "size": [0.15, 0.13],
+    "pages": [[
+      { "title": "One croquembouche", "points": 46 },
+      { "text": "Eight rings, 36 puffs, with spun sugar." },
+      { "text": "For the Lemoine wedding, Saturday at noon." },
+      { "hand": "Anselme" }
+    ]]
+  },
+  "plates": {
+    "name": "note on the dresser", "style": "note", "size": [0.15, 0.16],
+    "pages": [[
+      { "hand": "Soufflés for tonight:", "points": 54 }, { "hand": "Table 4, two, cherry.", "points": 54 },
+      { "hand": "Table 7, one, orange. M. Personne.", "points": 54 }, { "hand": "Table 11, three, orange.", "points": 54 }
+    ]]
+  },
+  "seven": {
+    "name": "card by the cake", "style": "letter", "size": [0.15, 0.13],
+    "pages": [[
+      { "title": "Table 7", "points": 60 },
+      { "text": "Birthday cake with seven candles, to be served after the cheese.", "points": 40 },
+      { "text": "Ask Anselme for the name.", "points": 40 }
+    ]]
+  },
+  "book": {
+    "name": "Bettine's recipe book", "style": "letter", "size": [0.18, 0.24],
+    "pages": [[
+      { "title": "Bettine", "center": true, "points": 80 }, { "line": true },
+      { "text": "Pastry recipes", "center": true }
+    ], [
+      { "title": "Pulled sugar" },
+      { "text": "Rose: eight petals and a leaf. Pull each petal for about one second." },
+      { "text": "Swan: one neck and six feathers. Pull the neck first." },
+      { "text": "Bubble: one breath. Stop before the sugar gets thin." }
+    ], [
+      { "title": "Croquembouche" },
+      { "text": "Bake 36 puffs and fill them with vanilla cream." },
+      { "text": "Dip each puff in caramel for half a second and set it on the cone. Aim for the middle, or the tower will lean." },
+      { "text": "Finish with spun sugar." }
+    ], [
+      { "title": "Butter cookies" },
+      { "text": "Rub 200 g of butter into 300 g of flour. Add 100 g of sugar and one egg, and chill the dough." },
+      { "text": "Flour the marble and roll the dough five times. Flour it again if it sticks." },
+      { "text": "The cutters are in the left drawer of the big table." }
+    ], [
+      { "title": "Soufflé flavors" },
+      { "text": "Orange from October to April. Cherry from May to September." },
+      { "text": "Table 4 cannot have nuts." }
+    ]]
+  }
+}

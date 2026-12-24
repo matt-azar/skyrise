@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f8e5797c75b9dedca587c78baf32097f as 973597b947b314d00d211cdc4d410164
+
+[ext_resource type="Script" path="res://game/props/restaurant/foyer/bell.gd" id="ext_1"]
+
+[node name="RestFoyerBell" type="StaticBody3D" unique_id=129722646]
+script = ExtResource("ext_1")

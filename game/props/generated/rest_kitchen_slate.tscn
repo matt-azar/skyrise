@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1be94721ce7589920ff84055dca1ef80 as fe1cde94f55ecf2bf05c83a708993d1c
+
+[ext_resource type="Script" path="res://game/props/restaurant/kitchen/slate.gd" id="ext_1"]
+
+[node name="RestKitchenSlate" type="StaticBody3D" unique_id=566323121]
+script = ExtResource("ext_1")

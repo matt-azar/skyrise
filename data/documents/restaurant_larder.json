@@ -1,0 +1,56 @@
+{
+  "opening": {
+    "name": "how to open an oyster", "style": "note", "paper": "e9e4d2", "ink": "23404a", "size": [0.16, 0.2],
+    "pages": [[
+      { "hand": "Opening an oyster", "points": 70, "color": "8c1f1c" },
+      { "hand": "1. Hold it flat side up, with the hinge toward the knife." }, { "hand": "2. Move the point along the hinge until it catches." }, { "hand": "3. Press gently and rock the knife." },
+      { "hand": "4. Slide the knife left to cut the muscle." }, { "hand": "5. Lift the lid slowly, so that the water stays in." }, { "hand": "Put any pearls in the dish.   Gaspard" }
+    ]]
+  },
+  "carving": {
+    "name": "Gaspard's card on ice", "style": "note", "paper": "dfe8ea", "ink": "23404a", "size": [0.2, 0.17],
+    "pages": [[
+      { "hand": "Ice for the sorbet", "points": 66, "color": "14565c" },
+      { "hand": "Use the saw first and then the chisel. Melt the cup with the hot ball." },
+      { "hand": "Fill the cup with one scoop from the churn." },
+      { "hand": "Gaspard" }
+    ]]
+  },
+  "churn": {
+    "name": "card on the churn", "style": "plain", "size": [0.2, 0.15],
+    "pages": [[
+      { "title": "Sorbet", "points": 52 }, { "text": "Pour the flavor into the can. Pack ice around it and put salt on the ice." },
+      { "text": "Turn the crank steadily until it will not turn any more." }
+    ]]
+  },
+  "tides": {
+    "name": "tide table", "style": "letter", "size": [0.24, 0.32],
+    "pages": [[
+      { "title": "Tides", "center": true }, { "small": "For the oyster deliveries, this week", "center": true }, { "line": true },
+      { "columns": [["", "High", "Low", "Feet"], ["Mon", "7:10", "1:22", "4.6"], ["Tue", "7:58", "2:11", "4.8"], ["Wed", "8:46", "2:59", "5.1"], ["Thu", "9:34", "3:48", "5.2"], ["Fri", "10:23", "4:36", "5.1"], ["Sat", "11:12", "5:25", "4.9"]] },
+      { "line": true }, { "text": "The oyster boat lands at high tide. Allow two hours for the cart." }
+    ]]
+  },
+  "notice": {
+    "name": "notice on the tank", "style": "plaque", "size": [0.3, 0.16],
+    "pages": [[
+      { "title": "Not on the menu", "center": true, "points": 56 }, { "line": true },
+      { "text": "These lobsters are not for cooking. Please feed them one mussel at a time.", "center": true }, { "small": "By order of O. Marchand, chef", "center": true }
+    ]]
+  },
+  "log": {
+    "name": "Gaspard's log", "style": "letter", "size": [0.2, 0.27],
+    "pages": [
+      [
+        { "title": "Larder log", "points": 50 }, { "line": true },
+        { "hand": "Monday. Forty dozen oysters came from Cancale. We used six dozen." }, { "hand": "Tuesday. Two hams and a crate of lemons came." },
+        { "hand": "Wednesday. The felt under the ice door is worn. I ordered more." }
+      ],
+      [
+        { "hand": "Thursday. I put new felt on the ice door." },
+        { "hand": "Friday. Eight blocks of ice came. Table 4 sent back a sorbet because salt had got into the can." },
+        { "hand": "Saturday. I cleaned the lobster tank. We need fresh mussels for Monday." }
+      ]
+    ]
+  }
+}

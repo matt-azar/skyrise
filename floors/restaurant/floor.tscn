@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://floors/restaurant/generated.tscn" id="1"]
+[ext_resource type="Script" path="res://game/props/restaurant/personne.gd" id="2"]
+
+[node name="Restaurant" type="Node3D"]
+
+[node name="Generated" parent="." instance=ExtResource("1")]
+
+[node name="Personne" type="Node" parent="."]
+script = ExtResource("2")

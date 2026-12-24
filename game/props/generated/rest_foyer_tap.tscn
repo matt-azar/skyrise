@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2501e3e28cc1bec9348a81e2bf87dc00 as 8f993e0fcbf2ec64c11acb7a2f4ef023
+
+[ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
+
+[node name="RestFoyerTap" type="StaticBody3D" unique_id=3950460]
+script = ExtResource("ext_1")

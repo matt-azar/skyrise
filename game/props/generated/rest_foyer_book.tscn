@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 97aea9b0dce5f36a7c0cc55a1bcf08d3 as 1771c46a236e820ab9784fc0c992fdbd
+
+[ext_resource type="Script" path="res://game/props/restaurant/foyer/book.gd" id="ext_1"]
+
+[node name="RestFoyerBook" type="StaticBody3D" unique_id=129733634]
+script = ExtResource("ext_1")

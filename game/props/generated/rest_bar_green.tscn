@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ea400f72ee067c17f8358ff83b25bacf as 900fcf079ee8b6ca8f961dc1961fb5b7
+
+[ext_resource type="Script" path="res://game/props/restaurant/bar/green_hour.gd" id="ext_1"]
+
+[node name="RestBarGreen" type="StaticBody3D" unique_id=118681272]
+script = ExtResource("ext_1")

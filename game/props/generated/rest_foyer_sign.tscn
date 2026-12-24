@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2ceaaee8a7a4643d6d17b5b1dbf6d937 as f1b201aed1ba29fa3ccc2b92d9f1ce3c
+
+[ext_resource type="Script" path="res://game/props/restaurant/foyer/sign.gd" id="ext_1"]
+
+[node name="RestFoyerSign" type="StaticBody3D" unique_id=130337768]
+script = ExtResource("ext_1")
