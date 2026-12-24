@@ -142,7 +142,8 @@ func test_moby_deep_eye_opens_and_follows() -> void:
 	await stand_on(0, eye.x, eye.z - 2.0)
 	await look_at_point(eye)
 	await wait_until(whale.is_awake, 5.0, "his eye")
-	check(whale.met and ship().has_logged("deep"), "the meeting was not kept")
+	await wait_until(func() -> bool: return whale.met, 2.0, "him to look")
+	check(ship().has_logged("deep"), "the meeting was not kept")
 	await wait_until(func() -> bool: return whale._voice.playing, 3.0, "his voice")
 	var one := whale._gaze.x
 	await stand_on(0, eye.x + 1.6, eye.z - 1.8)

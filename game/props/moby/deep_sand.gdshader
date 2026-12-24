@@ -33,7 +33,7 @@ void fragment() {
 		glow += steps[i].w * exp(-dot(off, off) * 26.0);
 	}
 	if (glow > 0.003) {
-		float bits = texture(grain, world.xz * 3.1).a + 0.6 * step(0.62, texture(grain, world.xz * 9.0).r);
+		float bits = 0.3 + 1.1 * smoothstep(0.5, 0.75, texture(grain, world.xz * 2.7).r) + 1.4 * smoothstep(0.6, 0.72, texture(grain, world.xz * 7.3).r);
 		color += vec3(0.03, 0.30, 0.33) * glow * bits;
 	}
 	ALBEDO = dither(color * kept(far) + haze, FRAGCOORD.xy);

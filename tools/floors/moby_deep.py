@@ -66,7 +66,7 @@ def place():
             P("deep_irons", D + "irons", 0.7, 8.7),
             P("deep_anchor", D + "anchor", 12.6, 9.0, 10),
             P("deep_fall", D + "fall", -12.8, 9.9),
-            P("deep_castaway", D + "castaway", 16.6, 11.2), P("deep_chest", D + "chest", 14.6, 11.0, 20),
+            P("deep_castaway", D + "castaway", 16.6, 11.2), P("deep_chest", D + "chest", 14.6, 11.0, 200),
             P("deep_adrift", D + "adrift", 15.7, 7.6, 180),
             P("deep_shell", D + "shell", 13.2, 3.0, 200),
             P("deep_hat", D + "hat", 3.0, 9.1),
