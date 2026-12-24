@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ab53e40c8f9e8c4456edf06e2e9936f0 as e4b0d80a75f1899bec83988bdc6c1305
+
+[ext_resource type="Script" path="res://game/props/moby/chapel_snow.gd" id="ext_1"]
+
+[node name="MobyChapelSnow" type="StaticBody3D" unique_id=485301727]
+script = ExtResource("ext_1")

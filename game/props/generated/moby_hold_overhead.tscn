@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8f2ce38e43739cbb53f2503f8cc365d6 as 1a9eeb884b10318b9d36c71b21f48b94
+
+[ext_resource type="Script" path="res://game/props/moby/hold_overhead.gd" id="ext_1"]
+
+[node name="MobyHoldOverhead" type="StaticBody3D" unique_id=1005847776]
+script = ExtResource("ext_1")

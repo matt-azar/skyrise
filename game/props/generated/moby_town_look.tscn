@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 62d08fb46ad807101718255881faf900 as f4c70b760abe67639aca5db91862ca35
+
+[ext_resource type="Script" path="res://game/props/moby/town_look.gd" id="ext_1"]
+
+[node name="MobyTownLook" type="StaticBody3D" unique_id=710076616]
+script = ExtResource("ext_1")

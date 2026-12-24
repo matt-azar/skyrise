@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 378fb78a9cedcee2328548c96858f83a as 1667be27431a6a75da2cccf37dd27faf
+
+[ext_resource type="Script" path="res://game/props/moby/bower_white_thing.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.1, 1.3, 0.36)
+
+[node name="MobyBowerColt" type="StaticBody3D" unique_id=831071516]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("box_1")

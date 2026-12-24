@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a51c912c1d7f7078ecb1a93967c48da0 as b14ddfc49a30a5afee2d4256695864e1
+
+[ext_resource type="Script" path="res://game/props/moby/library_sherry.gd" id="ext_1"]
+
+[node name="MobyLibrarySherry" type="StaticBody3D" unique_id=271003293]
+script = ExtResource("ext_1")

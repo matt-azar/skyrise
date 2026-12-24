@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7cfe2dc9add94b7e1d85c8c1af46f9ac as a0dcd0645fbc1dabbfff31b0e8e302ac
+
+[ext_resource type="Script" path="res://game/props/moby/hold_casks.gd" id="ext_1"]
+
+[node name="MobyHoldCasks" type="StaticBody3D" unique_id=404490951]
+script = ExtResource("ext_1")

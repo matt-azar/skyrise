@@ -35,6 +35,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 23 | Building security (four stories) | A round tower of screens that shows every camera in the building, a watch desk, a great searchlight, visitor registration with a badge and an X-ray, a tape library, switchboard, repair workshop, watcher's exam and the warden's rooms |
 | 24 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
 | 25 | Julius Caesar (four stories) | All eighteen scenes of the play: speak at the Forum, mend shoes, swim the Tiber, unmask a forger, sit in Caesar's chair, dream Calpurnia's dream, play a lute until the ghost comes, fight Philippi on a table. In the loft above, work the storm, turn the stars and run a toy theater |
+| 26 | Moby-Dick, The Pequod (four stories) | Row out of the tower after the whale for three days, climb to the masthead, light the try-works, hammer a harpoon, stop a leak, hear the sermon, sleep at the Spouter-Inn, read the whole novel, and walk the sea floor under the white whale |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -58,6 +59,7 @@ Each floor has one look, and new things on it keep to that.
 | Suite for One | An eighteenth-century bedroom from memory: a floor of light, pale green walls, white and gilt, one black slab. Behind the walls, charcoal, raw plaster and work lamps |
 | Julius Caesar | Shakespeare's Rome in a stormy dusk: weathered stone, red and lime plaster, bronze and linen, with crimson cloth as the accent. Every statue is veiled but Caesar's |
 | Haunted house | An undertaker's home of the 1880s that the tower was built around: moth wallpaper in jewel colors, dark wood, gaslight and clapboard under a painted moon. When its spirits rest, the house turns kind |
+| The *Pequod* | New Bedford in snow, built inside the tower around a whole ship: tarred timber, bone, worn deck and whale-oil lamps against blue dusk. Under her, black-green water and one great white shape |
 | The thirteenth floor | Office space that never had a tenant: aged yellow striped wallpaper, damp tan carpet, stained drop ceiling, even humming light, one warm lamp |
 | Concourse D | Speckled terrazzo, dark green confetti carpet, black vinyl seats, off-white panels, yellow and black signs, dim cove light |
 | Harrow Pond Elementary | Cream over seafoam block, green and cream checked vinyl, ochre lockers, maple, every other tube lit, amber frosted windows |

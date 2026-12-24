@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from f02322c6d2ba267d1b224a514d6636be as 8fe117e9c5e00d99609d9f44202d788c
+
+[ext_resource type="Script" path="res://game/props/moby/deep_things.gd" id="ext_1"]
+
+[node name="MobyDeepThings" type="StaticBody3D" unique_id=1285925398]
+script = ExtResource("ext_1")
+ids = PackedStringArray()

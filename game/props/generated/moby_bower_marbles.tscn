@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6b198d322f98b17972e4019f6e21f0d8 as b6ba78e373a53b365642289180425131
+
+[ext_resource type="Script" path="res://game/props/moby/bower_marbles.gd" id="ext_1"]
+
+[node name="MobyBowerMarbles" type="StaticBody3D" unique_id=650449776]
+script = ExtResource("ext_1")

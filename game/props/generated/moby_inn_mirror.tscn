@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7752c887739ae594bb2c94d38509a9c1 as 532854ab4c4c18e852328d572f4f6bad
+
+[ext_resource type="Script" path="res://game/props/moby/inn_shave.gd" id="ext_1"]
+
+[node name="MobyInnMirror" type="StaticBody3D" unique_id=123562955]
+script = ExtResource("ext_1")

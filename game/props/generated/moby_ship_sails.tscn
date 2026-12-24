@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 91a4d4142319d2f2ee6487f93c2107a3 as 7997bf7ac0454d0711bf151bf1d876ed
+
+[ext_resource type="Script" path="res://game/props/moby/ship_sails.gd" id="ext_1"]
+
+[node name="MobyShipSails" type="StaticBody3D" unique_id=1507369627]
+script = ExtResource("ext_1")

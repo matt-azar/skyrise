@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d2a244cc446aacc53808070ceddca60d as c92f90adbd341f1aa4030b259e19caa6
+
+[ext_resource type="Script" path="res://game/props/moby/chapel_pews.gd" id="ext_1"]
+
+[node name="MobyChapelPews" type="StaticBody3D" unique_id=485184375]
+script = ExtResource("ext_1")

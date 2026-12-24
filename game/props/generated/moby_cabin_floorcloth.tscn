@@ -1,0 +1,31 @@
+[gd_scene format=3]
+; built from f681d73048aedc29efc416c3fdc6e2d3 as ed184d122c057d824b1968d554747502
+
+[ext_resource type="Material" path="res://art/materials/moby_cabin_floorcloth.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(96, 56)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(4.2999997, 0.007999999, 5)
+
+[sub_resource type="StandardMaterial3D" id="paint_32df97c68f"]
+resource_name = "#7a6a4c r0.95"
+albedo_color = Color(0.47843137, 0.41568628, 0.29803923, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(99, 57)
+material = SubResource("paint_32df97c68f")
+add_uv2 = true
+size = Vector3(4.42, 0.006, 5.12)
+
+[node name="MobyCabinFloorcloth" type="StaticBody3D" unique_id=527960900]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("box_2")

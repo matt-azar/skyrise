@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 874a6eeda12adc2efd6daaa4562e5e39 as fd6297aeb14048d989423c22339fb6c3
+
+[ext_resource type="Script" path="res://game/props/moby/bower_sights.gd" id="ext_1"]
+
+[node name="MobyBowerSights" type="StaticBody3D" unique_id=1565127068]
+script = ExtResource("ext_1")

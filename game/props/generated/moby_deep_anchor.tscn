@@ -1,0 +1,28 @@
+[gd_scene format=3]
+; built from 6ebb5a448bdef56d4cff388a64b9a877 as 8f1329422aca162d25037022f6916453
+
+[ext_resource type="Script" path="res://game/props/moby/deep_anchor.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.9, 0.42, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.3, 0.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.7, 0.8, 0.9)
+
+[node name="MobyDeepAnchor" type="StaticBody3D" unique_id=549246564]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.21, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.25, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.4, 0)
+shape = SubResource("box_3")

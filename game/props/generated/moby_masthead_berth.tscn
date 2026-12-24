@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 79b88a204d89cb6ca59d652ba7c9235e as fd65f9e524b2e54367c1948b56ef9465
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_berth.gd" id="ext_1"]
+
+[node name="MobyMastheadBerth" type="StaticBody3D" unique_id=1488592359]
+script = ExtResource("ext_1")

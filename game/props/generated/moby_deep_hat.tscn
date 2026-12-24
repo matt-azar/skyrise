@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 371aad7d8dc1e7b9a60c2428e95ec619 as 3bfe96637a14fccbbfb2d7c471b2c4ea
+
+[ext_resource type="Script" path="res://game/props/moby/deep_hat.gd" id="ext_1"]
+
+[node name="MobyDeepHat" type="StaticBody3D" unique_id=1526512454]
+script = ExtResource("ext_1")

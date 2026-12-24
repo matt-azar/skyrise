@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6f72aa37ab1ce8f96c118e23432ac274 as 76674d3bf21e79912418103589a03c51
+
+[ext_resource type="Script" path="res://game/props/moby/craft_candles.gd" id="ext_1"]
+
+[node name="MobyCraftCandles" type="StaticBody3D" unique_id=1507363253]
+script = ExtResource("ext_1")

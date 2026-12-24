@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bf8b56bfc65b55c9f709802531075367 as 650ead4a803127916ad92729c8162654
+
+[ext_resource type="Script" path="res://game/props/moby/craft_holder.gd" id="ext_1"]
+
+[node name="MobyCraftHolder" type="StaticBody3D" unique_id=1494315417]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 103a7e70f7608b99e74a9907d4848f68 as 4f193b8d2ef9c10869ce37d6d48c8bfa
+
+[ext_resource type="Script" path="res://game/props/moby/inn_wallet.gd" id="ext_1"]
+
+[node name="MobyInnWallet" type="StaticBody3D" unique_id=505207033]
+script = ExtResource("ext_1")

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/moby/bower_carpet.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/moby_bower/carpet.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/moby_bower/dapple.png" id="3"]
+
+[resource]
+resource_name = "moby_bower_carpet"
+shader = ExtResource("1")
+shader_parameter/carpet = ExtResource("2")
+shader_parameter/dapple = ExtResource("3")

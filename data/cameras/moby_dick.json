@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#4a3524 r0.6",
+  "cameras": [
+    {"id": "deep", "name": "Sea floor", "look": "wall", "yaw": 0, "at": [-1.5, 4.6, 1.55], "aim": [2, 1.2, 9]},
+    {"id": "whale_fall", "name": "Whale fall", "at": [19.6, 4.6, 14.6], "aim": [8, 0.8, 6]},
+    {"id": "nursery", "name": "Still pool", "look": "wall", "yaw": 180, "at": [-14.6, 3.4, 0.6], "aim": [-14, 0.4, -7]},
+    {"id": "bower", "name": "Bower", "look": "wall", "yaw": -90, "at": [7.4, 2.9, -7.6], "aim": [-2, 1, -10]},
+    {"id": "whiteness", "name": "White room", "look": "wall", "yaw": 0, "at": [14, 3.9, -14.7], "aim": [14.3, 0.7, -9.5]},
+    {"id": "hold", "name": "Hold", "storey": 1, "at": [-5.6, 2.7, 1.8], "aim": [3, 0.8, 8]},
+    {"id": "hold_south", "name": "Coffin", "storey": 1, "at": [11.6, 2.7, 14.6], "aim": [2, 0.8, 6]},
+    {"id": "forecastle", "name": "Forecastle", "storey": 1, "look": "wall", "yaw": 90, "at": [12.25, 2.4, 8.6], "aim": [17, 0.8, 9.2]},
+    {"id": "cabin", "name": "Captain's cabin", "storey": 1, "at": [-12.9, 2.7, 5.5], "aim": [-17, 0.8, 11]},
+    {"id": "mess", "name": "Mess", "storey": 1, "look": "wall", "yaw": 180, "at": [-9.2, 2.35, 14.7], "aim": [-9.2, 0.6, 9]},
+    {"id": "forge", "name": "Forge", "storey": 1, "look": "wall", "yaw": 180, "at": [14.6, 3.1, 1.0], "aim": [16.5, 0.7, -3]},
+    {"id": "blubber_room", "name": "Blubber room", "storey": 1, "at": [19.5, 3.85, -5.5], "aim": [13, 0.8, -11]},
+    {"id": "library", "name": "Library", "storey": 1, "at": [7.5, 3.85, -5.5], "aim": [-1, 0.9, -11]},
+    {"id": "stacks", "name": "Stacks", "storey": 1, "look": "wall", "yaw": -90, "at": [-8.3, 3.0, -0.8], "aim": [-14, 0.8, -6]},
+    {"id": "wharf_west", "name": "Wharf, west", "storey": 2, "look": "wall", "yaw": 0, "at": [-1.4, 3.3, 1.55], "aim": [-9, 0.8, 3.2]},
+    {"id": "wharf_east", "name": "Wharf, east", "storey": 2, "look": "wall", "yaw": 0, "at": [1.6, 3.3, 1.55], "aim": [10, 0.8, 3.6]},
+    {"id": "deck", "name": "Deck", "storey": 2, "look": "wall", "yaw": 90, "at": [-19.7, 3.4, 14.6], "aim": [-3, 0.6, 9]},
+    {"id": "deck_bow", "name": "Deck, forward", "storey": 2, "look": "wall", "yaw": -90, "at": [19.7, 3.4, 14.6], "aim": [5, 0.6, 9]},
+    {"id": "lane", "name": "Lane", "storey": 2, "look": "wall", "yaw": 0, "at": [11.8, 3.2, -14.7], "aim": [9.6, 0.8, -5]},
+    {"id": "inn", "name": "Spouter-Inn", "storey": 2, "at": [-19.5, 3.85, -14.5], "aim": [-13, 0.8, -8]},
+    {"id": "inn_supper", "name": "Supper room", "storey": 2, "look": "wall", "yaw": 90, "at": [-19.7, 2.25, 0.4], "aim": [-15, 0.8, -2]},
+    {"id": "chapel", "name": "Chapel", "storey": 2, "look": "wall", "yaw": 0, "at": [-7.8, 3.6, -14.7], "aim": [2, 0.9, -9]},
+    {"id": "chowder", "name": "Try Pots", "storey": 2, "at": [12.5, 3.85, -3.5], "aim": [16, 0.9, -11]},
+    {"id": "counting_house", "name": "Counting house", "storey": 2, "at": [19.5, 3.85, -2.5], "aim": [15, 0.8, 0]},
+    {"id": "aloft", "name": "Rigging", "storey": 3, "look": "wall", "yaw": 90, "at": [-19.7, 3.6, 1.6], "aim": [4, 0, 9]},
+    {"id": "chapel_gallery", "name": "Chapel gallery", "storey": 3, "at": [7.5, 4.4, -5.3], "aim": [-3, 0.4, -10]},
+    {"id": "sail_loft", "name": "Sail loft", "storey": 3, "at": [19.5, 4.9, -14.5], "aim": [13, 0.8, -5]}
+  ]
+}

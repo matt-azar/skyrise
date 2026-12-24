@@ -1,0 +1,49 @@
+extends Prop
+## Now and then the window beside the bed is full of something white. It is only there
+## before anyone looks, and only gone after they have looked away.
+
+const FIRST_NIGHT := 1
+
+var is_here := false
+
+var _white: MeshInstance3D
+var _clock := 0.0
+var _seen := false
+
+
+func _ready() -> void:
+	add_to_group(MobyInnParts.NIGHT)
+	_white = MobyInnParts.add(self, "white", Vector3(-0.35, 1.9, 0), null, "#c9d4da", 0.55)
+	_white.hide()
+
+
+func in_the_night() -> void:
+	_clock = 0.0
+	_come(true)
+
+
+func _come(now: bool) -> void:
+	is_here = now
+	_seen = false
+	_white.visible = now
+
+
+func _process(delta: float) -> void:
+	_clock -= delta
+	if _clock > 0.0:
+		return
+	_clock = 0.5
+	var ship := Pequod.of(self)
+	if ship == null or int(ship.memory.get("inn_nights", 0)) < FIRST_NIGHT:
+		return
+	var is_near := MobyInnParts.player_near(self, 6.0)
+	# A window can't hide what is right behind it, so being in view is enough.
+	var camera := get_viewport().get_camera_3d()
+	var is_seen := is_near and camera != null and camera.is_position_in_frustum(_white.global_position)
+	if is_here:
+		_seen = _seen or is_seen
+		if _seen and not is_seen:
+			_come(false)
+			_clock = 90.0
+	elif not is_seen and is_near and randf() < 0.01:
+		_come(true)

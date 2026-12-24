@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 924b618e60c93a66a1ab1be19107c96a as 6916f8e01b9153f0e3f3c9f79469836f
+
+[ext_resource type="Script" path="res://game/props/moby/deep_pens.gd" id="ext_1"]
+
+[node name="MobyDeepPens" type="StaticBody3D" unique_id=983078847]
+script = ExtResource("ext_1")

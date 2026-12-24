@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from add987aa7a35abddcc52adcd21cd6835 as 1a301c1413fe69472efc98c02f694b5e
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_crate_02/wooden_crate_02.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.9, 0.45, 0.55)
+
+[node name="MobyMastheadCrate" type="StaticBody3D" unique_id=1490226945]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("box_1")
+
+[node name="WoodenCrate021" parent="." unique_id=1966587088 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)

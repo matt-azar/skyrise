@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a0e26a4f52977e802edc34f013d818a3 as 22f51feb029a8df6de958cb3109fc86d
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_bolts.gd" id="ext_1"]
+
+[node name="MobyMastheadBolts" type="StaticBody3D" unique_id=1488945206]
+script = ExtResource("ext_1")

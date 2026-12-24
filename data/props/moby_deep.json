@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "moby_deep_sea": {"script": "res://game/props/moby/deep_sea.gd", "boxes": [
+      {"size": [1.395, 0.78, 1.1625], "at": [-19.2, 0, 11.9], "material": "none", "turn": [0, 20, 0]},
+      {"size": [1.1067, 1.224, 1.1858], "at": [-18.6, 0, 13.7], "material": "none", "turn": [0, 70, 0]},
+      {"size": [1.395, 0.48, 1.023], "at": [-17, 0, 14.3], "material": "none", "turn": [0, 10, 0]},
+      {"size": [1.116, 0.624, 0.93], "at": [-18.9, 0, 2.3], "material": "none", "turn": [0, 100, 0]},
+      {"size": [1.0463, 0.36, 0.7673], "at": [-11.9, 0, 2], "material": "none", "turn": [0, 40, 0]},
+      {"size": [0.651, 0.72, 0.6975], "at": [-8.6, 0, 2.1], "material": "none", "turn": [0, 150, 0]},
+      {"size": [0.744, 0.416, 0.62], "at": [5.4, 0, 1.95], "material": "none", "turn": [0, 220, 0]},
+      {"size": [1.302, 0.728, 1.085], "at": [19.1, 0, 13.9], "material": "none", "turn": [0, 130, 0]},
+      {"size": [1.2788, 0.44, 0.9378], "at": [19.2, 0, 12.2], "material": "none", "turn": [0, 60, 0]},
+      {"size": [1.1625, 0.4, 0.8525], "at": [13.9, 0, 14.5], "material": "none", "turn": [0, 5, 0]},
+      {"size": [1.023, 0.572, 0.8525], "at": [10.4, 0, 14.3], "material": "none", "turn": [0, 260, 0]},
+      {"size": [0.651, 0.72, 0.6975], "at": [19.4, 0, 9.6], "material": "none", "turn": [0, 33, 0]},
+      {"size": [1.1625, 0.4, 0.8525], "at": [19.3, 0, 5.9], "material": "none", "turn": [0, 95, 0]},
+      {"size": [1.023, 0.572, 0.8525], "at": [19.2, 0, -1.1], "material": "none", "turn": [0, 170, 0]},
+      {"size": [0.8463, 0.936, 0.9068], "at": [18.9, 0, -3.9], "material": "none", "turn": [0, 45, 0]},
+      {"size": [1.1625, 0.4, 0.8525], "at": [12.7, 0, -4.2], "material": "none", "turn": [0, 0, 0]}
+    ]},
+    "moby_deep_whale": {"script": "res://game/props/moby/deep_whale.gd", "boxes": [
+    ]},
+    "moby_deep_pens": {"script": "res://game/props/moby/deep_pens.gd", "boxes": [
+    ]},
+    "moby_deep_line": {"script": "res://game/props/moby/deep_line.gd", "boxes": [
+      {"size": [0.7, 0.42, 0.7], "at": [-1.25, 0, 6.35], "material": "none"}
+    ]},
+    "moby_deep_bell": {"script": "res://game/props/moby/deep_bell.gd", "boxes": [
+      {"size": [0.16, 1.95, 0.16], "at": [-0.4, 0, 0], "material": "none"},
+      {"size": [0.16, 1.95, 0.16], "at": [0.4, 0, 0], "material": "none"}
+    ]},
+    "moby_deep_table": {"script": "res://game/props/moby/deep_table.gd", "seats": [{"at": [0, 0.45, -0.78], "yaw": 0, "size": [0.56, 1.0, 0.5]}], "boxes": [
+      {"size": [1.35, 0.74, 0.78], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.52, 0.45, 0.48], "at": [0, 0, -0.78], "material": "none"},
+      {"size": [0.56, 0.42, 0.08], "at": [0, 0.45, -1.01], "material": "none"}
+    ]},
+    "moby_deep_anchor": {"script": "res://game/props/moby/deep_anchor.gd", "boxes": [
+      {"size": [2.9, 0.42, 0.3], "at": [1.25, 0, 0], "material": "none"},
+      {"size": [0.3, 0.5, 2.2], "at": [0.28, 0, 0], "material": "none"},
+      {"size": [0.7, 0.8, 0.9], "at": [2.3, 0, 0], "material": "none"}
+    ]},
+    "moby_deep_boat": {"script": "res://game/props/moby/deep_boat.gd", "seats": [{"at": [-1.98, 0.47, -0.05], "yaw": 180, "size": [0.6, 1.0, 0.5]}, {"at": [-0.97, 0.47, -0.05], "yaw": 180, "size": [0.6, 1.0, 0.5]}, {"at": [0.07, 0.47, -0.05], "yaw": 180, "size": [0.6, 1.0, 0.5]}], "boxes": [
+      {"size": [5.4, 0.62, 1.35], "at": [0, 0, 0.05], "material": "none"},
+      {"size": [6.9, 0.5, 0.45], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "moby_deep_fall": {"script": "res://game/props/moby/deep_fall.gd", "boxes": [
+      {"size": [0.15, 2.2, 0.18], "at": [-3.05, 0, -1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [-3.05, 0, 1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [-2.27, 0, -1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [-2.27, 0, 1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [-1.49, 0, -1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [-1.49, 0, 1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [-0.71, 0, -1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [-0.71, 0, 1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [0.07, 0, -1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [0.07, 0, 1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [0.85, 0, -1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [0.85, 0, 1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [1.63, 0, -1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [1.63, 0, 1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [2.41, 0, -1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [2.41, 0, 1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [3.19, 0, -1.33], "material": "none"},
+      {"size": [0.15, 2.2, 0.18], "at": [3.19, 0, 1.33], "material": "none"},
+      {"size": [1.6, 1.3, 1.9], "at": [-4.95, 0, -0.2], "material": "none"},
+      {"size": [1.9, 0.45, 0.8], "at": [-6.3, 0, 0.35], "material": "none"},
+      {"size": [3.1, 0.24, 0.5], "at": [0.75, 0, 3.05], "material": "none"}
+    ]},
+    "moby_deep_chest": {"script": "res://game/props/moby/deep_chest.gd", "boxes": [
+      {"size": [1, 0.44, 0.52], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "moby_deep_castaway": {"script": "res://game/props/moby/deep_castaway.gd", "boxes": [
+      {"size": [1.4, 1.35, 0.95], "at": [0, 0, 0.4], "material": "none"}
+    ]},
+    "moby_deep_adrift": {"script": "res://game/props/moby/deep_adrift.gd", "boxes": [
+      {"size": [0.18, 1, 0.25], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "moby_deep_shell": {"script": "res://game/props/moby/deep_shell.gd", "boxes": [
+      {"size": [0.6, 0.66, 0.6], "at": [0, 0, 0], "material": "none"}
+    ]},
+    "moby_deep_hat": {"script": "res://game/props/moby/deep_hat.gd", "boxes": [
+    ]},
+    "moby_deep_street_lamp": {"script": "res://game/props/moby/deep_street_lamp.gd", "boxes": [
+      {"size": [0.32, 2.4, 0.32], "at": [0.06, 0, 0], "material": "none"}
+    ]},
+    "moby_deep_bottle": {"script": "res://game/props/moby/deep_bottle.gd", "boxes": [
+    ]},
+    "moby_deep_figurehead": {"script": "res://game/props/moby/deep_figurehead.gd", "boxes": [
+      {"size": [0.6, 1.3, 0.7], "at": [0, 0, -0.2], "material": "none"}
+    ]},
+    "moby_deep_irons": {"script": "res://game/props/moby/deep_irons.gd", "boxes": [
+    ]},
+    "moby_deep_board": {"script": "res://game/props/moby/deep_board.gd", "boxes": [
+      {"size": [1.1, 0.72, 0.14], "at": [0, 0, -0.03], "material": "none"}
+    ]},
+    "moby_deep_things": {"script": "res://game/props/moby/deep_things.gd", "boxes": [
+    ]}
+  }
+}

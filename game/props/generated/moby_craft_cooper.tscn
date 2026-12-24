@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7d9091c40125d092992678196c5d13f4 as 9eed5e411f11e5a2814bcf346e246ac8
+
+[ext_resource type="Script" path="res://game/props/moby/craft_cooper.gd" id="ext_1"]
+
+[node name="MobyCraftCooper" type="StaticBody3D" unique_id=1298759331]
+script = ExtResource("ext_1")

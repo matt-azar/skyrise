@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Takes pictures without a graphics card, by software rendering.
 #   .claude/skills/cloud/picture.sh TEXT [DIR]   Views in data/views.json with TEXT in their name
+# TEXT may be several with commas between, which starts the game only once.
 # DIR defaults to out/shots. SKYRISE_SIZE sets the size (default 960x540).
 set -euo pipefail
 root="$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)"
@@ -13,7 +14,7 @@ mkdir -p "$root/out" && touch "$root/out/.gdignore"
 size="${SKYRISE_SIZE:-960x540}"
 # Starting on the views' own floor saves rendering the lobby first.
 level="$(python3 -c 'import json, sys
-views = [view for view in json.load(open(sys.argv[1]))["shots"] if sys.argv[2] in view["name"]]
+views = [view for view in json.load(open(sys.argv[1]))["shots"] if any(part in view["name"] for part in sys.argv[2].split(","))]
 print(views[0]["level"] if views else 1)' "$root/data/views.json" "$1")"
 status=0
 log="$(xvfb-run -a -s "-screen 0 ${size}x24" "$godot" --path "$root" --audio-driver Dummy --resolution "$size" \

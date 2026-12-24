@@ -1,0 +1,23 @@
+{
+  "lines": {
+    "gale": {"voice": "am_fenrir", "speed": 0.92, "text": "It’s the Black Sea in a midnight gale."},
+    "elements": {"voice": "am_fenrir", "speed": 0.92, "text": "It’s the unnatural combat of the four primal elements."},
+    "heath": {"voice": "am_fenrir", "speed": 0.92, "text": "It’s a blasted heath."},
+    "winter": {"voice": "am_fenrir", "speed": 0.92, "text": "It’s a Hyperborean winter scene."},
+    "stream": {"voice": "am_fenrir", "speed": 0.92, "text": "It’s the breaking-up of the icebound stream of Time."},
+    "leviathan": {"voice": "am_fenrir", "speed": 0.92, "text": "But stop; does it not bear a faint resemblance to a gigantic fish? even the great leviathan himself?"},
+    "whale": {"voice": "am_fenrir", "speed": 0.92, "text": "An exasperated whale, purposing to spring clean over the craft, is in the enormous act of impaling himself upon the three mast-heads."},
+    "sunday": {"voice": "am_fenrir", "speed": 0.92, "text": "Looking at a clock in the corner, he exclaimed “I vum it’s Sunday—you won’t see that harpooneer to-night.”", "say": "Looking at a clock in the corner, he exclaimed “I vumm it’s Sunday—you won’t see that harpooneer to-night.”"},
+    "woke": {"voice": "am_fenrir", "speed": 0.9, "text": "I found Queequeg’s arm thrown over me in the most loving and affectionate manner.", "say": "I found Kwee-kweg’s arm thrown over me in the most loving and affectionate manner."},
+    "twain": {"voice": "am_fenrir", "speed": 0.9, "text": "Sleeping as he was, he still hugged me tightly, as though naught but death should part us twain."},
+    "story_1": {"voice": "am_fenrir", "speed": 0.88, "text": "Queequeg was a native of Rokovoko, an island far away to the West and South. It is not down in any map; true places never are.", "say": "Kwee-kweg was a native of Roko-voko, an island far away to the West and South. It is not down in any map; true places never are."},
+    "story_2": {"voice": "am_fenrir", "speed": 0.88, "text": "His father was a High Chief, a King; his uncle a High Priest; and on the maternal side he boasted aunts who were the wives of unconquerable warriors."},
+    "story_3": {"voice": "am_fenrir", "speed": 0.88, "text": "A Sag Harbor ship visited his father’s bay, and Queequeg sought a passage to Christian lands.", "say": "A Sag Harbor ship visited his father’s bay, and Kwee-kweg sought a passage to Christian lands."},
+    "story_4": {"voice": "am_fenrir", "speed": 0.88, "text": "Alone in his canoe, he paddled off to a distant strait, which he knew the ship must pass through when she quitted the island."},
+    "story_5": {"voice": "am_fenrir", "speed": 0.88, "text": "When the ship was gliding by, like a flash he darted out; gained her side; with one backward dash of his foot capsized and sank his canoe; climbed up the chains;"},
+    "story_6": {"voice": "am_fenrir", "speed": 0.88, "text": "and throwing himself at full length upon the deck, grappled a ring-bolt there, and swore not to let it go, though hacked in pieces."},
+    "story_7": {"voice": "am_fenrir", "speed": 0.88, "text": "In vain the captain threatened to throw him overboard; suspended a cutlass over his naked wrists; Queequeg was the son of a King, and Queequeg budged not.", "say": "In vain the captain threatened to throw him overboard; suspended a cutlass over his naked wrists; Kwee-kweg was the son of a King, and Kwee-kweg budged not."},
+    "story_8": {"voice": "am_fenrir", "speed": 0.88, "text": "They put him down among the sailors, and made a whaleman of him. That barbed iron was in lieu of a sceptre now."},
+    "story_9": {"voice": "am_fenrir", "speed": 0.88, "text": "But by and by, he said, he would return,—as soon as he felt himself baptized again.", "say": "But by and by, he said, he would return, as soon as he felt himself baptized again."}
+  }
+}

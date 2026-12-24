@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 159d2a4708e2ebe1701f3ef8d87e84ea as 22e8f8941963afc2735346afa3f2a999
+
+[ext_resource type="Script" path="res://game/props/moby/craft_bench.gd" id="ext_1"]
+
+[node name="MobyCraftBench" type="StaticBody3D" unique_id=1209164251]
+script = ExtResource("ext_1")
