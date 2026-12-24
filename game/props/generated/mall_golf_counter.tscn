@@ -1,0 +1,21 @@
+[gd_scene format=3]
+; built from 9e0e3ca2111a99aa554d767e3819d354 as 2fc85c6bf1982fe72ecbb912970308bd
+
+[ext_resource type="Script" path="res://game/props/mall/golf/counter.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.6, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.72, 0.9, 0.36)
+
+[node name="MallGolfCounter" type="StaticBody3D" unique_id=1662412802]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0.45, 0.02)
+shape = SubResource("box_2")

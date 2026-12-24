@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b1eaf55a8717885456b7353069d68f91 as 99db5e1b15992ed62da563137f8a0250
+
+[ext_resource type="Script" path="res://game/props/mall/magic/novelty.gd" id="ext_1"]
+
+[node name="MallMagicNovelty" type="StaticBody3D" unique_id=2018027692]
+script = ExtResource("ext_1")

@@ -173,6 +173,14 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A camera draws the scene again, so only cameras on a screen in view are drawn, one in each frame. Don't add another 3D `SubViewport`: the makeup mirrors are the one exception.
 - Studio A's show lights are script lamps worked by the lighting desk. Keep the baked ones there low, or the desk can't darken the set.
 
+## Mall
+
+- Levels 14 to 17, one floor with four storeys. The food court is the bottom one. Scripts are in `game/props/mall/<area>/`, with `mall_<area>.json` in `data/props`, `data/documents` and `data/voices`. The food court keeps its own names (`food_*`, `game/props/food_court/`).
+- The areas are `west15`, `east15` and `beds` on 15, `west16`, `east16` and `magic` on 16 and `golf` and `video` on 17.
+- An `escalator` carries whoever stands on it. Footsteps leave out the speed of whatever the player stands on.
+- The food court was on level 3. `"moved"` in `data/building.json` sends old saves and dev notes to its new place. Add a line there whenever a floor changes level or name.
+- `tools/mall/` draws the posters and pictures, and `tools/audio/mall/` makes the sounds.
+
 ## Radio station
 
 - Level 52. `python3 tools/floors/radio/build.py` writes the floor, its props and its views, then runs `scripts/generate`. Edit the parts beside it, one file for each room, not the JSON. Scripts are in `game/props/radio/`.

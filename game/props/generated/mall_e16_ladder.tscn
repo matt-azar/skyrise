@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4b5855c2d78f56979253f32da2fc2fd1 as fc7a8484b29d722d4f25cd8a36fabce0
+
+[ext_resource type="Script" path="res://game/props/mall/east16/ladder.gd" id="ext_1"]
+
+[node name="MallE16Ladder" type="StaticBody3D" unique_id=1675061170]
+script = ExtResource("ext_1")

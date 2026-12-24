@@ -1,0 +1,65 @@
+[gd_scene format=3]
+; built from 102bbb875efc45303706c6dedf68bcde as 298db9103aa7f107831ba7c2f5032fa8
+
+[sub_resource type="StandardMaterial3D" id="paint_8b29eb4407"]
+resource_name = "#1d1f24 r0.4"
+albedo_color = Color(0.11372549, 0.12156863, 0.14117648, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(10, 6)
+material = SubResource("paint_8b29eb4407")
+add_uv2 = true
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.02
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="paint_933d7846d1"]
+resource_name = "#8a8c94 r0.35 m0.6"
+albedo_color = Color(0.5411765, 0.54901963, 0.5803922, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(4, 14)
+material = SubResource("paint_933d7846d1")
+add_uv2 = true
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.97
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.03, 0.97, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="paint_82d116b4ea"]
+resource_name = "#f2e6d6 r0.4"
+albedo_color = Color(0.9490196, 0.9019608, 0.8392157, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(7, 8)
+material = SubResource("paint_82d116b4ea")
+add_uv2 = true
+size = Vector3(0.19999999, 0.012, 0.19999999)
+
+[node name="MallPlugNotePost" type="StaticBody3D" unique_id=721398286]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.505, 0)
+mesh = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.505, 0)
+shape = SubResource("box_4")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.991, 0)
+mesh = SubResource("box_3")

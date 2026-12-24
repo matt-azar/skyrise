@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c1f835e9ec2aad8122c87af055991901 as 9754e5f6e755c64b41dcd0a64f53fb22
+
+[ext_resource type="Script" path="res://game/props/mall/east16/shelf.gd" id="ext_1"]
+
+[node name="MallE16Shelf" type="StaticBody3D" unique_id=124389048]
+script = ExtResource("ext_1")

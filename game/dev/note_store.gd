@@ -29,9 +29,18 @@ func all() -> Array[Dictionary]:
 		if FileAccess.file_exists(path):
 			var note := Building.read_json(path)
 			if note.has("id"):
+				_follow_moves(note)
 				notes.append(note)
 	notes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.written < b.written)
 	return notes
+
+
+## A note about a floor that has changed place goes with it.
+static func _follow_moves(note: Dictionary) -> void:
+	for move: Dictionary in Building.moved():
+		if note.get("floor") == move.floor and int(note.level) == int(move.from):
+			note["floor"] = move.now
+			note["level"] = move.to
 
 
 func open_on(level: int) -> Array[Dictionary]:
