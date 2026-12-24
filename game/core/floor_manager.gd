@@ -38,10 +38,6 @@ const READERS := 4
 const SHOWN := Vector2i(16, 128)
 const LONG_FRAME := 25000
 
-## How far a room's reflection sees past the room, in meters, and how plain things are in it.
-const REFLECTION_REACH := 14.0
-const REFLECTION_PLAINNESS := 6.0
-
 const NEAR := 0.4 # Metres from a storey's floor that count as being on it.
 
 ## The loaded level, or 0 while there is none.
@@ -68,6 +64,7 @@ static var _compiled: Dictionary[String, Resource] = {}
 var _holder: Node3D
 var _reader: Thread
 var _to_come: Array[Piece] = []
+var _storeys: PackedFloat32Array # How high each of the floor's storeys starts.
 var _lightmap: Node
 var _clearing := false
 var _old: Node3D # Out of the tree, and being freed.
@@ -319,6 +316,7 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	_holder = found.holder
 	floor_root = found.root
 	_holder.position.y = Building.elevation(base)
+	_storeys = RoomReflections.heights(String(stop.floor), _holder.position.y)
 	_holder.process_mode = Node.PROCESS_MODE_DISABLED # Nothing runs until all is there.
 	_to_come = found.pieces
 	_lightmap = found.lightmap
@@ -424,20 +422,15 @@ func _add(piece: Piece) -> void:
 	_came[piece.node] = true
 	_longest_step = 0
 	_step_began = Time.get_ticks_usec()
-	if piece.node is ReflectionProbe:
-		_lighten(piece.node as ReflectionProbe)
 	piece.parent.add_child(piece.node)
 	piece.node.owner = piece.owner
 	while _waiting > 0:
 		await _frame
+	if piece.node is ReflectionProbe:
+		RoomReflections.lighten(piece.node as ReflectionProbe, _storeys)
+	else:
+		RoomReflections.mark(piece.node, _storeys)
 	added.emit(piece.node, maxi(_longest_step, Time.get_ticks_usec() - _step_began))
-
-
-## Each reflection is drawn once, all six sides in one frame, when its room first comes
-## into view. Seeing the whole floor, each one held up that frame for tens of milliseconds.
-func _lighten(reflection: ReflectionProbe) -> void:
-	reflection.max_distance = minf(reflection.max_distance, maxf(reflection.size.length() * 0.5 + 1.0, REFLECTION_REACH))
-	reflection.mesh_lod_threshold = REFLECTION_PLAINNESS
 
 
 ## Everything that needs no scene tree, on a thread of its own. That includes the
