@@ -27,9 +27,8 @@ const LATE: Array[String] = ["Props", "Lights", "Reflections"]
 
 ## What each floor's props load as they come in. Written by scripts/bench --loads.
 const LOADS := "res://data/loads.json"
-## Materials with every mix of features that props ask for in code. Godot compiles a
-## shader for each mix, which takes long, so this does it while the floor is read.
-## Also written by scripts/bench --loads.
+## Materials with every mix of features that props ask for in code, and which floors
+## need which. Godot compiles a shader for each mix. Also from scripts/bench --loads.
 const LOOKS := "res://data/looks.tres"
 const READERS := 4
 
@@ -52,7 +51,8 @@ static var _when_complete: Array[Callable] = []
 ## gave the odd "Parameter "t" is null" in tests, so there it all happens in turn.
 static var reads_ahead := DisplayServer.get_name() != "headless"
 
-static var _shaders: Dictionary[String, Resource] = {} # Kept, so that none is compiled twice.
+## Compiled already. Kept, so that none is compiled twice.
+static var _compiled: Dictionary[String, Resource] = {}
 
 ## What is added to the tree: the floor, or the lit scene holding it.
 var _holder: Node3D
@@ -322,8 +322,9 @@ func load_floor(new_level: int, riding := false) -> bool:
 static func _read(floor_id: String) -> Reading:
 	var found := Reading.new()
 	if reads_ahead:
+		compile(floor_id)
 		# A floor's many props are read side by side, and the floor then finds them.
-		var paths: Array[String] = [LOOKS]
+		var paths: Array[String] = []
 		for entry: String in ResourceLoader.get_dependencies("res://floors/%s/generated.tscn" % floor_id):
 			paths.append(entry.get_slice("::", 2) if "::" in entry else entry)
 		for path: String in Building.read_json(LOADS).get(floor_id, []):
@@ -359,6 +360,26 @@ static func _read(floor_id: String) -> Reading:
 	return found
 
 
+## Compiles the shaders a floor will ask for. Godot does not draw while it compiles
+## one, for up to 0.1 s, so this takes them one by one and lets it draw in between.
+## On several threads they take as long, and nothing is drawn until all are done.
+static func compile(floor_id: String) -> void:
+	for path: String in Building.read_json(LOADS).get(floor_id, []):
+		if path.get_extension() == "gdshader" and ResourceLoader.exists(path):
+			_compile(path, load(path))
+	var looks := load(LOOKS)
+	var kinds: Array = looks.get_meta(&"looks")
+	for i: int in looks.get_meta(&"floors").get(floor_id, []):
+		_compile("look %d" % i, kinds[i])
+
+
+static func _compile(id: String, what: Resource) -> void:
+	if not _compiled.has(id):
+		what.get_rid()
+		_compiled[id] = what
+		OS.delay_msec(10)
+
+
 ## Reads a few files at a time. Asking for all at once would fill Godot's queue, and
 ## whatever the main thread asks of the same threads would wait behind them.
 static func _read_together(paths: Array[String]) -> Array[Resource]:
@@ -368,12 +389,7 @@ static func _read_together(paths: Array[String]) -> Array[Resource]:
 		if i < paths.size() and ResourceLoader.load_threaded_request(paths[i]) == OK:
 			asked.append(paths[i])
 		if asked.size() >= READERS or (i >= paths.size() and not asked.is_empty()):
-			var resource := ResourceLoader.load_threaded_get(asked.pop_front())
-			if resource is Shader:
-				resource.get_rid() # Compiles it here. Otherwise its first material would, in turn.
-			if resource is Shader or (resource != null and resource.resource_path == LOOKS):
-				_shaders[resource.resource_path] = resource
-			result.append(resource)
+			result.append(ResourceLoader.load_threaded_get(asked.pop_front()))
 	return result
 
 

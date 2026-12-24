@@ -54,7 +54,7 @@ if [[ "${1:-}" == --rides ]]; then
 			run=("$root/scripts/offscreen" "${run[@]}")
 		fi
 		echo "load average $(cut -d' ' -f1 /proc/loadavg)"
-		"${run[@]}" -- --new --rides="$levels" ${SKYRISE_PIECES:+--pieces} | grep -E '^ride|ERROR|WARNING|^   ' || true
+		"${run[@]}" -- --new --rides="$levels" ${SKYRISE_PIECES:+--pieces} ${SKYRISE_WARM:+--warm} | grep -E '^ride|ERROR|WARNING|^   ' || true
 	done
 	exit
 fi

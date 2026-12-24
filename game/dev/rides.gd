@@ -92,6 +92,7 @@ func _note_looks() -> void:
 		looks = load(FloorManager.LOOKS)
 	var known: Array = looks.get_meta(&"looks", [])
 	var kinds := known.map(func(look: StandardMaterial3D) -> String: return str(_kind_of(look)))
+	var needed: Array[int] = []
 	for node: Node in _game.floors.floor_root.find_children("*", "GeometryInstance3D", true, false):
 		var found: Array[Material] = [(node as GeometryInstance3D).material_override]
 		var mesh: Mesh = null
@@ -109,13 +110,21 @@ func _note_looks() -> void:
 			found.append(mesh.surface_get_material(i))
 		for material: Material in found:
 			var kind := _kind_of(material as StandardMaterial3D)
-			if material is StandardMaterial3D and material.resource_path.is_empty() and str(kind) not in kinds:
+			if material is not StandardMaterial3D:
+				continue
+			if str(kind) not in kinds:
 				var look := StandardMaterial3D.new()
 				for id: String in kind:
 					look.set(id, kind[id])
 				kinds.append(str(kind))
 				known.append(look)
+			var number := kinds.find(str(kind))
+			if number not in needed:
+				needed.append(number)
 	looks.set_meta(&"looks", known)
+	var needs: Dictionary = looks.get_meta(&"floors", {})
+	needs[Building.stop_at(_game.floors.level).floor] = needed
+	looks.set_meta(&"floors", needs)
 	ResourceSaver.save(looks, FloorManager.LOOKS)
 
 

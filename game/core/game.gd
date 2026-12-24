@@ -109,6 +109,9 @@ func _start() -> void:
 	var level := int(Args.value("level", str(int(saved.get("level", start.level)))))
 	if Building.stop_at(level).is_empty():
 		level = int(start.level)
+	if Args.has("warm"):
+		for stop: Dictionary in Building.stops():
+			FloorManager.compile(stop.floor)
 	var resumed := int(saved.get("level", 0)) == level
 	if not await floors.load_floor(level):
 		push_error("Cannot load level %d" % level)
