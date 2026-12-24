@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 57c659fb7d86c5349215bce72ea434bd as c74e922d3ba28fc5295d771fd650e892
+
+[ext_resource type="PackedScene" path="res://art/models/industrial_storage_cart/industrial_storage_cart.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.5, 1.2, 1)
+
+[node name="FreightPartsCart" type="StaticBody3D" unique_id=1717866161]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("box_1")
+
+[node name="IndustrialStorageCart1" parent="." unique_id=370002833 instance=ExtResource("ext_1")]

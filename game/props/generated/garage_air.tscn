@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ca87a0a096d372099855ccba727fdf5e as fd50c6fc4053e92fa4374cedd1465609
+
+[ext_resource type="Script" path="res://game/props/basement/garage/air.gd" id="ext_1"]
+
+[node name="GarageAir" type="StaticBody3D" unique_id=2017941623]
+script = ExtResource("ext_1")

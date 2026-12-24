@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 88422fff3329e55574d55a51ac85c502 as ff9715a3b68499d0b0d2e67f28e50737
+
+[ext_resource type="Script" path="res://game/props/basement/garage/ticket_machine.gd" id="ext_1"]
+
+[node name="GarageTicketMachine" type="StaticBody3D" unique_id=1898405044]
+script = ExtResource("ext_1")

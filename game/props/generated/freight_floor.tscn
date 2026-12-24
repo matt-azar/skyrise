@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bb077be5098a7fdaabd3a09bcc51469d as 40ddf5f26a121706dbf0db51270eb4f0
+
+[ext_resource type="Script" path="res://game/props/basement/freight/floor.gd" id="ext_1"]
+
+[node name="FreightFloor" type="StaticBody3D" unique_id=207847359]
+script = ExtResource("ext_1")

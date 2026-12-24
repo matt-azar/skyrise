@@ -106,7 +106,6 @@ art/textures/office80_archive/,Boxes and ledgers drawn by tools/office80/archive
 art/textures/office80_posters/,"Posters, a wall calendar and desk photos drawn by tools/assets/office80_posters.py",Made for Skyrise,Skyrise,Own work
 art/sounds/switch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/tile.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
-art/textures/arcade_art/,"Posters, box art, cartridge labels and marquees for invented games, painted by tools/arcade/art.py",Made for Skyrise,Skyrise,Own work
 art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
 art/textures/carpet/,Carpet012,https://ambientcg.com/view?id=Carpet012,Lennart Demes,CC0
 art/textures/ceiling/,OfficeCeiling001,https://ambientcg.com/view?id=OfficeCeiling001,Lennart Demes,CC0
@@ -780,37 +779,6 @@ art/textures/bowling/,"Bowling posters, photographs and labels made by tools/flo
 art/textures/bowling_carpet/,Bowling alley carpets drawn by tools/floors/bowling_carpet.py,Made for Skyrise,Skyrise,Own work
 art/sounds/bowling_*.ogg,All other bowling sounds made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_bowling_*.ogg,All other bowling loops made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
-art/textures/museum_prints/hall.webp (elephant),"An Elephant with Howdah (c. 1485), Cleveland Museum of Art",https://clevelandart.org/art/1927.199,"Martin Schongauer (German, c. 1450–1491)",CC0
-art/textures/museum_prints/hall.webp (rhinoceros),"The Rhinoceros (1515), Cleveland Museum of Art",https://clevelandart.org/art/1993.9,"Albrecht Dürer (German, 1471–1528)",CC0
-art/textures/museum_prints/hall.webp (deer),"Cervus Virginianus (1848), Art Institute of Chicago",https://www.artic.edu/artworks/104328,"John Woodhouse Audubon, American, 1812-1862",CC0 (public domain)
-art/textures/museum_prints/hall.webp (north_sky),"Celestial Map of the Northern Sky with the Twelve Zodiac Signs (1515), Art Institute of Chicago",https://www.artic.edu/artworks/106550,"Albrecht Dürer, German, 1471-1528",CC0 (public domain)
-art/textures/museum_prints/hall.webp (south_sky),"Celestial Map of the Southern Sky (Imagines coeli meridionales) (1515), Art Institute of Chicago",https://www.artic.edu/artworks/106549,"Albrecht Dürer, German, 1471-1528",CC0 (public domain)
-art/textures/museum_prints/hall.webp (world),"Map of the World (1889), Art Institute of Chicago",https://www.artic.edu/artworks/152509,"Unknown Artist (English, 19th century), after John Paul Cimerlin (Italian, active c. 1566)",CC0 (public domain)
-art/textures/museum_prints/hall.webp (winds),"Map of the World: Tradewinds (1511, reprinted 1889), Art Institute of Chicago",https://www.artic.edu/artworks/31867,"Unknown Artist (English, 19th century), published by Bernardi Sylvani (Italian, active 1511)",CC0 (public domain)
-art/textures/museum_prints/hall.webp (rose),"The Roses: China or Bengal Rose (1817–24), Cleveland Museum of Art",https://clevelandart.org/art/1943.138,"Henri Joseph Redouté (French, 1766–1853); Bessin (French); Pierre-Joseph Redouté",CC0
-art/textures/museum_prints/wildlife.webp (antelopes),"Kunstformen der Natur (1904), page image 494",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
-art/textures/museum_prints/wildlife.webp (bats),"Kunstformen der Natur (1904), page image 330",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
-art/textures/museum_prints/wildlife.webp (duck),"Harlequin Duck (1826/39), Art Institute of Chicago",https://www.artic.edu/artworks/183041,"Robert Havell (English, 1793-1878), after John James Audubon (American, 1785-1851)",CC0 (public domain)
-art/textures/museum_prints/wildlife.webp (hummingbirds),"Kunstformen der Natur (1904), page image 490",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
-art/textures/museum_prints/wildlife.webp (jay),"Florida Jay (1830), Art Institute of Chicago",https://www.artic.edu/artworks/18878,"Robert Havell (English, 1793-1878), after John James Laforest Audubon (American, 1785-1851)",CC0 (public domain)
-art/textures/museum_prints/wildlife.webp (pepper),"Histoire générale des insects de Suriname et de toute l'Europe:  Vol I, No. 55 - Poivre d'inde (1771), Cleveland Museum of Art",https://clevelandart.org/art/1955.320,"Maria Sibylla Merian (German, active Netherlands, 1647–1717)",CC0
-art/textures/museum_prints/wildlife.webp (insects),"Muscarum Scarabeorum, vermiumque Variae Figure & Formae: A Moth, Three Butterflies and Two Beetles (1646), Cleveland Museum of Art",https://clevelandart.org/art/2006.120,"Wenceslaus Hollar (Bohemian, 1607–1677)",CC0
-art/textures/museum_prints/wildlife.webp (bindweed),"Convolvulus and Metamorphosis of the Convolvulus Hawk Moth (c. 1670–90), Cleveland Museum of Art",https://clevelandart.org/art/2019.9,"Maria Sibylla Merian (German, active Netherlands, 1647–1717)",CC0
-art/textures/museum_prints/wildlife.webp (radiolaria),"Kunstformen der Natur (1904), page image 14",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
-art/textures/museum_prints/earth.webp (crystal),"British Mineralogy, volume 2 (1806), page image 81",https://archive.org/details/britishmineralog02sowe,James Sowerby,"Public domain (published about 1806, author died 1822)"
-art/textures/museum_prints/earth.webp (coal),"Geology and Mineralogy, volume 2 (1837), page image 288",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
-art/textures/museum_prints/earth.webp (calcite),"British Mineralogy, volume 2 (1806), page image 195",https://archive.org/details/britishmineralog02sowe,James Sowerby,"Public domain (published about 1806, author died 1822)"
-art/textures/museum_prints/earth.webp (vesuvius),"Eruption of Mount Vesuvius in 1769 (1808), Cleveland Museum of Art",https://clevelandart.org/art/1959.294,"Thomas Sutherland (British, 1785–1838); Berardo Galiani (Italian, 1724–1774); Robert John Thornton (British, 1768–1837)",CC0
-art/textures/museum_prints/earth.webp (ammonites),"Kunstformen der Natur (1904), page image 212",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
-art/textures/museum_prints/earth.webp (trilobites),"Kunstformen der Natur (1904), page image 226",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
-art/textures/museum_prints/earth.webp (plesiosaur),"Geology and Mineralogy, volume 2 (1837), page image 162",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
-art/textures/museum_prints/earth.webp (sea_lily),"Geology and Mineralogy, volume 2 (1837), page image 258",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
-art/textures/museum_prints/earth.webp (shell),"Shells:  Mitra papalis L (c. 1640s), Cleveland Museum of Art",https://clevelandart.org/art/1991.219,"Wenceslaus Hollar (Bohemian, 1607–1677)",CC0
-art/textures/museum_prints/posters.webp (whales),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
-art/textures/museum_prints/posters.webp (ferns),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
-art/textures/museum_prints/posters.webp (ice),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
-art/textures/museum_prints/posters.webp (beetles),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
-art/textures/museum_prints/posters.webp (comet),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
 art/theater_decor/house.jpg,"Photograph of a theater interior, c1909; cropped and resized by tools/theater/decor.py",https://www.loc.gov/item/2002711649/,"Decorators' Supply Co., Chicago",No known restrictions on publication (Library of Congress)
 art/theater_decor/canton.jpg,"Photograph of a movie house, 1921; cropped and resized by tools/theater/decor.py",https://www.loc.gov/item/2005676198/,Wittemann Collection,No known restrictions on publication (Library of Congress)
 art/theater_decor/patent.jpg,"Drawing from US patent 707,934, Projecting-Kinetoscope, 1902; cropped and resized by tools/theater/decor.py",https://patents.google.com/patent/US707934A/en,Woodville Latham,Public domain (US patent drawing granted 1902)
@@ -1615,6 +1583,45 @@ art/artwork/hour_*.jpg,Screenprints drawn by game/props/artwork/make_art.py,Made
 art/artwork/thirtieth_floor.jpg,Screenprint drawn by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
 art/artwork/city_*.jpg,Relief map drawn from data/city by game/props/artwork/make_art.py,https://data.cityofnewyork.us/d/5zhs-2jue,City of New York; drawn for Skyrise,Public domain
 art/artwork/staff_board.jpg,Made from a view of the game by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/basement_paint/,PaintedPlaster017,https://ambientcg.com/view?id=PaintedPlaster017,Lennart Demes,CC0
+art/textures/basement_concrete/,Concrete034,https://ambientcg.com/view?id=Concrete034,Lennart Demes,CC0
+art/textures/basement_asphalt/,Asphalt026C,https://ambientcg.com/view?id=Asphalt026C,Lennart Demes,CC0
+art/textures/basement_brick/,Bricks085,https://ambientcg.com/view?id=Bricks085,Lennart Demes,CC0
+art/textures/basement_rust/,Rust004,https://ambientcg.com/view?id=Rust004,Lennart Demes,CC0
+art/textures/basement_plate/,DiamondPlate008C,https://ambientcg.com/view?id=DiamondPlate008C,Lennart Demes,CC0
+art/textures/basement_rock/,Rock035,https://ambientcg.com/view?id=Rock035,Lennart Demes,CC0
+art/textures/arcade_art/,"Posters, box art, cartridge labels and marquees for invented games, painted by tools/arcade/art.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/hall.webp (elephant),"An Elephant with Howdah (c. 1485), Cleveland Museum of Art",https://clevelandart.org/art/1927.199,"Martin Schongauer (German, c. 1450–1491)",CC0
+art/textures/museum_prints/hall.webp (rhinoceros),"The Rhinoceros (1515), Cleveland Museum of Art",https://clevelandart.org/art/1993.9,"Albrecht Dürer (German, 1471–1528)",CC0
+art/textures/museum_prints/hall.webp (deer),"Cervus Virginianus (1848), Art Institute of Chicago",https://www.artic.edu/artworks/104328,"John Woodhouse Audubon, American, 1812-1862",CC0 (public domain)
+art/textures/museum_prints/hall.webp (north_sky),"Celestial Map of the Northern Sky with the Twelve Zodiac Signs (1515), Art Institute of Chicago",https://www.artic.edu/artworks/106550,"Albrecht Dürer, German, 1471-1528",CC0 (public domain)
+art/textures/museum_prints/hall.webp (south_sky),"Celestial Map of the Southern Sky (Imagines coeli meridionales) (1515), Art Institute of Chicago",https://www.artic.edu/artworks/106549,"Albrecht Dürer, German, 1471-1528",CC0 (public domain)
+art/textures/museum_prints/hall.webp (world),"Map of the World (1889), Art Institute of Chicago",https://www.artic.edu/artworks/152509,"Unknown Artist (English, 19th century), after John Paul Cimerlin (Italian, active c. 1566)",CC0 (public domain)
+art/textures/museum_prints/hall.webp (winds),"Map of the World: Tradewinds (1511, reprinted 1889), Art Institute of Chicago",https://www.artic.edu/artworks/31867,"Unknown Artist (English, 19th century), published by Bernardi Sylvani (Italian, active 1511)",CC0 (public domain)
+art/textures/museum_prints/hall.webp (rose),"The Roses: China or Bengal Rose (1817–24), Cleveland Museum of Art",https://clevelandart.org/art/1943.138,"Henri Joseph Redouté (French, 1766–1853); Bessin (French); Pierre-Joseph Redouté",CC0
+art/textures/museum_prints/wildlife.webp (antelopes),"Kunstformen der Natur (1904), page image 494",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/wildlife.webp (bats),"Kunstformen der Natur (1904), page image 330",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/wildlife.webp (duck),"Harlequin Duck (1826/39), Art Institute of Chicago",https://www.artic.edu/artworks/183041,"Robert Havell (English, 1793-1878), after John James Audubon (American, 1785-1851)",CC0 (public domain)
+art/textures/museum_prints/wildlife.webp (hummingbirds),"Kunstformen der Natur (1904), page image 490",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/wildlife.webp (jay),"Florida Jay (1830), Art Institute of Chicago",https://www.artic.edu/artworks/18878,"Robert Havell (English, 1793-1878), after John James Laforest Audubon (American, 1785-1851)",CC0 (public domain)
+art/textures/museum_prints/wildlife.webp (pepper),"Histoire générale des insects de Suriname et de toute l'Europe:  Vol I, No. 55 - Poivre d'inde (1771), Cleveland Museum of Art",https://clevelandart.org/art/1955.320,"Maria Sibylla Merian (German, active Netherlands, 1647–1717)",CC0
+art/textures/museum_prints/wildlife.webp (insects),"Muscarum Scarabeorum, vermiumque Variae Figure & Formae: A Moth, Three Butterflies and Two Beetles (1646), Cleveland Museum of Art",https://clevelandart.org/art/2006.120,"Wenceslaus Hollar (Bohemian, 1607–1677)",CC0
+art/textures/museum_prints/wildlife.webp (bindweed),"Convolvulus and Metamorphosis of the Convolvulus Hawk Moth (c. 1670–90), Cleveland Museum of Art",https://clevelandart.org/art/2019.9,"Maria Sibylla Merian (German, active Netherlands, 1647–1717)",CC0
+art/textures/museum_prints/wildlife.webp (radiolaria),"Kunstformen der Natur (1904), page image 14",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/earth.webp (crystal),"British Mineralogy, volume 2 (1806), page image 81",https://archive.org/details/britishmineralog02sowe,James Sowerby,"Public domain (published about 1806, author died 1822)"
+art/textures/museum_prints/earth.webp (coal),"Geology and Mineralogy, volume 2 (1837), page image 288",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
+art/textures/museum_prints/earth.webp (calcite),"British Mineralogy, volume 2 (1806), page image 195",https://archive.org/details/britishmineralog02sowe,James Sowerby,"Public domain (published about 1806, author died 1822)"
+art/textures/museum_prints/earth.webp (vesuvius),"Eruption of Mount Vesuvius in 1769 (1808), Cleveland Museum of Art",https://clevelandart.org/art/1959.294,"Thomas Sutherland (British, 1785–1838); Berardo Galiani (Italian, 1724–1774); Robert John Thornton (British, 1768–1837)",CC0
+art/textures/museum_prints/earth.webp (ammonites),"Kunstformen der Natur (1904), page image 212",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/earth.webp (trilobites),"Kunstformen der Natur (1904), page image 226",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/earth.webp (plesiosaur),"Geology and Mineralogy, volume 2 (1837), page image 162",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
+art/textures/museum_prints/earth.webp (sea_lily),"Geology and Mineralogy, volume 2 (1837), page image 258",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
+art/textures/museum_prints/earth.webp (shell),"Shells:  Mitra papalis L (c. 1640s), Cleveland Museum of Art",https://clevelandart.org/art/1991.219,"Wenceslaus Hollar (Bohemian, 1607–1677)",CC0
+art/textures/museum_prints/posters.webp (whales),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (ferns),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (ice),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (beetles),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (comet),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
 art/textures/haunted_floor/,old_wooden_floor_02,https://polyhaven.com/a/old_wooden_floor_02,Charlotte Baglioni and Jenelle van Heerden,CC0
 art/textures/haunted_boards/,weathered_brown_planks,https://polyhaven.com/a/weathered_brown_planks,Dimitrios Savva and Rico Cilliers,CC0
 art/textures/haunted_siding/,wood_peeling_paint_weathered,https://polyhaven.com/a/wood_peeling_paint_weathered,Rob Tuytel and Dimitrios Savva,CC0
@@ -1722,18 +1729,18 @@ art/film/tv_earth.ogv,"27 s cut from Air Force Global Weather Central (1971, TF 
 art/film/tv_airmail.ogv,"23 s cut from Watching the Weather Above (1925, National Archives 33-262), silent",https://archive.org/details/33-262-r1,U.S. Department of Agriculture,Public domain (work of the U.S. government; published before 1931)
 art/textures/tv_tape_labels.png,"Spine labels for the tape library, drawn by tools/assets/tv_tape_labels.py",Made for Skyrise,Skyrise,Own work
 art/voices/tv_tapes/,"Tape, note and console lines, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_tv_roll.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_tv_servo.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_tv_snow.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_tv_tape.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_anthem.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_clunk.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_cup.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_knife.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_plug.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_putt.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_thread.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_wind.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_roll.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_servo.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_snow.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_tape.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_anthem.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_clunk.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_cup.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_knife.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_plug.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_putt.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_thread.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_wind.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
 art/textures/tv_posters.png,"Posters for Vesper shows, drawn by tools/assets/tv_posters.py",Made for Skyrise,Skyrise,Own work
 art/sounds/tv_attic_*.ogg,Made by tools/audio/tv_attic.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_tv_attic_*.ogg,Made by tools/audio/tv_attic.py,Made for Skyrise,Skyrise,Own work
@@ -1769,6 +1776,361 @@ art/music/radio/play_me_slow_1925.ogg,"Play Me Slow, a real record: Fletcher Hen
 art/sounds/radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
 art/textures/radio_prints.webp,"The radio station's posters and stickers, drawn by tools/floors/radio/prints.py",Made for Skyrise,Skyrise,Own work
+art/models/covered_car/,covered_car,https://polyhaven.com/a/covered_car,MP,CC0
+art/models/old_tyre/,old_tyre,https://polyhaven.com/a/old_tyre,MP,CC0
+art/models/metal_tool_chest/,metal_tool_chest,https://polyhaven.com/a/metal_tool_chest,Yann Kervran and John Hutcheson,CC0
+art/models/tool_cart/,tool_cart,https://polyhaven.com/a/tool_cart,Savva Zakharov,CC0
+art/models/korean_fire_extinguisher_01/,korean_fire_extinguisher_01,https://polyhaven.com/a/korean_fire_extinguisher_01,UM JOORIN,CC0
+art/models/metal_trash_can/,metal_trash_can,https://polyhaven.com/a/metal_trash_can,GurJas Studios,CC0
+art/models/portable_welding_cart/,portable_welding_cart,https://polyhaven.com/a/portable_welding_cart,Georgii Gorbunov,CC0
+art/models/Barrel_01/,Barrel_01,https://polyhaven.com/a/Barrel_01,Jorge Camacho,CC0
+art/models/metal_jerrycan/,metal_jerrycan,https://polyhaven.com/a/metal_jerrycan,Sean Buckley,CC0
+art/models/utility_box_01/,utility_box_01,https://polyhaven.com/a/utility_box_01,James Ray Cock,CC0
+art/sounds/garage_arm.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_bell.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_can.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_click.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_coins.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_cone.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_crank.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_crank_weak.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_door.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_drawer.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_drink.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_drip.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_glove.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_hiss.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_horn.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_horn_small.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_key.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_ratchet.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_shutter.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_stop.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_thud.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/garage_ticket.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_air.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_ballad.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_drive.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_fan.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_groove.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_idle.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_lift.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_roll.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_scrape.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_small.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_squeal.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_talk.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_tick.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_garage_wash.ogg,Made by tools/audio/basement_garage.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/beam.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/calendar.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/chainlink.png,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/cluster.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/grain.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/laps.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/marks.png,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/poster_tires.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/poster_van.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/radio.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/raffle.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/rates.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/garage/soda.webp,Made by tools/garage/textures.py,Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/boxy.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/coupe.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/fins.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/pickup.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/pico.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/taxi.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/van.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
+art/models/garage_cars/wagon.glb,Made by tools/garage/cars.py,Made for Skyrise,Skyrise,Own work
+art/textures/freight_lino/,linoleum_brown,https://polyhaven.com/a/linoleum_brown,Rob Tuytel,CC0
+art/textures/freight_planks/,raw_plank_wall,https://polyhaven.com/a/raw_plank_wall,Dimitrios Savva,CC0
+art/textures/freight_canvas/,hessian_230,https://polyhaven.com/a/hessian_230,colormass and Rico Cilliers,CC0
+art/models/hand_truck/,hand_truck,https://polyhaven.com/a/hand_truck,Mutanzom3D,CC0
+art/models/wheelchair_01/,wheelchair_01,https://polyhaven.com/a/wheelchair_01,Garreth Dean,CC0
+art/models/crowbar_01/,crowbar_01,https://polyhaven.com/a/crowbar_01,Alexander Otterbeck,CC0
+art/models/old_tyre/,old_tyre,https://polyhaven.com/a/old_tyre,MP,CC0
+art/models/industrial_storage_cart/,industrial_storage_cart,https://polyhaven.com/a/industrial_storage_cart,Jule Bielitz,CC0
+art/sounds/freight_accordion.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_alarm.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_arm.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_ball.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_bump.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_buzz.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_carrier.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_carton.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_chute.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_creak.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_dial.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_door_roll.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_door_slam.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_drum.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_flap.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_forklift_start.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_forklift_stop.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_frank.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_gate.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_glass.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_hand_bell.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_hoist_stop.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_hop.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_horn.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_iron.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_key.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_knock_wood.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_letter.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_letter_fall.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_lever.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_music_box.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pallet_down.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pallet_up.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pencil.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_ping.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pour.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pry.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_pry_off.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_punch.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_receiver.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_relay.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_rummage.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_scale.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_shelf_put.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_shelf_take.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_shell.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_shutter.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_sip.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_squeak.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_stamp.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_static.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_string.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_tear.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_thud.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_trumpet.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_tube.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_tube_in.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_type.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_wind_under.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/freight_write.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_aisle.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_belt.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_cart.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_forklift.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_hoist.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_pump.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_freight_tape.ogg,Made by tools/audio/basement_freight.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_generator.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_engine.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_whine.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_fire.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_steam.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_pipe.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_squeak.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_unknown.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_crane.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_shaft.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_grind.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_drill.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_hoist.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_pump.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_chiller.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_knife.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_spark.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_breaker.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_trip.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_bank.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_relay.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_detent.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_valve.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_hiss.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_whistle.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_whistle_end.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_whistle_far.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_shovel.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_throw.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_door_open.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_door_close.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_hammer.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_clang.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_land.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_chain.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_oil.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_vise.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_gauge_tap.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_knock.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_punch.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_crank.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_receiver.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_murmur.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_blow.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_tube.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_plant_breath.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_chess.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_bubble.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/sounds/plant_tick.ogg,Made by tools/audio/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/textures/plant_wall/,Drawn by tools/assets/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/textures/plant_checker/,Drawn by tools/assets/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/textures/plant_quarry/,Drawn by tools/assets/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/textures/plant_rivet/,Drawn by tools/assets/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/textures/plant_coal/,Drawn by tools/assets/basement_plant.py,Made for Skyrise,Skyrise,Own work
+art/textures/basement_vault/,The vault and shelter's floors and pictures. The marble is made from hotel_marble_cream and marble_black,tools/assets/basement_vault_pictures.py,Skyrise,Own work
+art/sounds/vault_tick.ogg,vault tick,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_gate.ogg,A wheel's gate passing the fence: a soft drop with weight in it,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_false.ogg,vault false,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_fence.ogg,vault fence,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_ratchet.ogg,vault ratchet,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_bolts.ogg,vault bolts,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_hinge.ogg,loop vault hinge,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_thud.ogg,vault thud,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_key.ogg,vault key,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_box_open.ogg,vault box open,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_box_shut.ogg,vault box shut,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_adding_key.ogg,vault adding key,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_adding_pull.ogg,vault adding pull,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_coins.ogg,vault coins,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_coins.ogg,loop vault coins,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_check.ogg,vault check,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_tube_send.ogg,vault tube send,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_tube_arrive.ogg,vault tube arrive,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_shutter.ogg,vault shutter,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_chute.ogg,vault chute,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_alarm.ogg,loop vault alarm,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_snip.ogg,vault snip,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_shower.ogg,loop vault shower,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_blower.ogg,loop vault blower,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_generator.ogg,loop vault generator,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_starter.ogg,vault starter,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_click.ogg,One count in a Geiger counter's speaker,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_ring.ogg,loop vault ring,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_static.ogg,loop vault static,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_band.ogg,A slow foxtrot by nobody in particular,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_pips.ogg,What a numbers station sends between numbers,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/loop_vault_carrier.ogg,An open line with somebody's room at the other end,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_beep.ogg,vault beep,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_flap.ogg,vault flap,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_chime.ogg,vault chime,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_dog.ogg,The lever of a blast door going home,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_tin.ogg,vault tin,tools/audio/basement_vault.py,Skyrise,Own work
+art/sounds/vault_knock.ogg,vault knock,tools/audio/basement_vault.py,Skyrise,Own work
+art/textures/subway_cobble/,cobblestone_floor_08,https://polyhaven.com/a/cobblestone_floor_08,Rob Tuytel,CC0
+art/textures/subway_planks/,weathered_brown_planks,https://polyhaven.com/a/weathered_brown_planks,Dimitrios Savva and Rico Cilliers,CC0
+art/sounds/loop_subway_chain.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_clock.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_drips.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_handcar.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_line.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_motor.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_mutoscope.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_pump.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_roll.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_shriek.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_squeal.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_subway_water.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_air.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_brougham.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_brush.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_carriage_bell.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_chew.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_chop.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_climb.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_coin.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_cord.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_crank.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_door_shut.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_door_slide.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_far_train.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_far_whistle.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_flap.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_gong.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_hair_tonic.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_horse.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_joint.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_lever.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_lever_stuck.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_match.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_megaphone.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_notch.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_paper.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_plunger.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_points.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_pour.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_pump_stroke.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_ratchet.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_receiver.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_relay.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_ring.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_roll_sign.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_scale.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_sip.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_snap.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_sounder_down.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_sounder_up.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_spark.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_strop.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_ticket.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_tile_set.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_till.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_trip.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_wheel_bad.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_wheel_good.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_whistle.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/sounds/subway_wind.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_tile/,Drawn by tools/subway/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_vault/,Drawn by tools/subway/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_hex/,Drawn by tools/subway/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_rattan/,Drawn by tools/subway/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_prints/,Signs and advertisements drawn by tools/subway/prints.py,Made for Skyrise,Skyrise,Own work
+art/textures/subway_mutoscope.webp,Picture cards drawn by tools/subway/mutoscope.py,Made for Skyrise,Skyrise,Own work
+art/textures/deep_brick/,medieval_red_brick,https://polyhaven.com/a/medieval_red_brick,Rob Tuytel,CC0
+art/textures/deep_ashlar/,medieval_blocks_03,https://polyhaven.com/a/medieval_blocks_03,Rob Tuytel,CC0
+art/textures/deep_dry/,rustic_stone_wall_02,https://polyhaven.com/a/rustic_stone_wall_02,Amal Kumar,CC0
+art/textures/deep_flags/,monastery_stone_floor,https://polyhaven.com/a/monastery_stone_floor,Amal Kumar,CC0
+art/textures/deep_wood/,weathered_planks,https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
+art/models/barrel_stove/,barrel_stove,https://polyhaven.com/a/barrel_stove,MP,CC0
+art/models/wine_barrel_01/,wine_barrel_01,https://polyhaven.com/a/wine_barrel_01,James Ray Cock,CC0
+art/models/wooden_bookshelf_worn/,wooden_bookshelf_worn,https://polyhaven.com/a/wooden_bookshelf_worn,Ulan Cabanilla,CC0
+art/sounds/deep_splash.ogg,"A splash, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_wade.ogg,"Wading, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_climb.ogg,"Climbing out of water, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_rope.ogg,"A rope hauled, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_step_in.ogg,"Stepping into a boat, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_oar.ogg,"An oar stroke, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_creak.ogg,"Wood creaking, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_bump.ogg,"A boat bumping stone, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_chain.ogg,"A chain, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_gate.ogg,"A sluice gate, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_rush.ogg,"Water let through, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_bell.ogg,"A landing bell, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_match.ogg,"A match, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_puff.ogg,"A lamp blown out, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_coal.ogg,"Coal on a fire, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_squeak.ogg,"A valve wheel, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_steam.ogg,"Steam let off, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_pump.ogg,"A pump stroke, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_tap.ogg,"A small tap, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_throw.ogg,"A throw, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_skip.ogg,"A stone skipping, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_plop.ogg,"Something small dropped in water, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_call.ogg,"A call and its echo, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_bell_under.ogg,"A bell under water, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_ratchet.ogg,"A ratchet, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_chalk.ogg,"Chalk on brick, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_cork.ogg,"A cork, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_scrape.ogg,"A hull scraped, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_mallet.ogg,"A caulking mallet, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_brush.ogg,"A brush on stone, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_coin.ogg,"A coin into a well, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_dig.ogg,"A trowel in earth, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_slab.ogg,"A stone slab moving, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/deep_knock.ogg,"Knocking from below, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_water.ogg,"Canal water, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_cistern.ogg,"A cistern's air and drips, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_hull.ogg,"Water along a hull, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_fill.ogg,"A lock filling, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_fall.ogg,"An overflow falling, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_engine.ogg,"A beam engine, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_pitch.ogg,"Pitch bubbling, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_deep_chamber.ogg,"The air of the last chamber, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
+art/textures/deep_rock/,rock_face,https://polyhaven.com/a/rock_face,Greg Zaal and Dario Barresi,CC0
 art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling and stains drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
 art/sounds/yellow_*.ogg and loop_yellow_*.ogg,Sounds of the thirteenth floor made by tools/audio/yellow.py,Made for Skyrise,Skyrise,Own work
 art/textures/airport/,"Carpet, terrazzo, wall panels, board letters, signs and posters, drawn by tools/airport/art.py",Made for Skyrise,Skyrise,Own work

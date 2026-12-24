@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 35f1ce9b72c48c2a32abb1395b6ab06f as 7d958aacc620a3ee251a98b599acc509
+
+[ext_resource type="Script" path="res://game/props/basement/freight/sign.gd" id="ext_1"]
+
+[node name="FreightSign" type="StaticBody3D" unique_id=1763794126]
+script = ExtResource("ext_1")

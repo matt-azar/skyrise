@@ -1,0 +1,28 @@
+[gd_scene format=3]
+; built from b1933a377e125fcf83ec664cd7dc1372 as 08ac280c6dc81569e344a496ed7a9a50
+
+[ext_resource type="PackedScene" path="res://art/models/old_tyre/old_tyre.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 0.8, 0.6)
+
+[node name="FreightTyres" type="StaticBody3D" unique_id=224920372]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("box_1")
+
+[node name="OldTyre1" parent="." unique_id=600259190 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.09, 0)
+
+[node name="OldTyre2" parent="." unique_id=600259191 instance=ExtResource("ext_1")]
+transform = Transform3D(0.76604444, 0.6427876, -2.8097137e-08, 0, -4.371139e-08, -1, -0.6427876, 0.76604444, -3.3484866e-08, 0.03, 0.255, 0.02)
+
+[node name="OldTyre3" parent="." unique_id=600259192 instance=ExtResource("ext_1")]
+transform = Transform3D(0.17364822, 0.9848077, -4.304731e-08, 0, -4.371139e-08, -1, -0.9848077, 0.17364822, -7.590405e-09, 0, 0.42, 0.04)
+
+[node name="OldTyre4" parent="." unique_id=600259193 instance=ExtResource("ext_1")]
+transform = Transform3D(-0.50000006, 0.8660254, -3.7855173e-08, 0, -4.371139e-08, -1, -0.8660254, -0.50000006, 2.1855696e-08, 0.03, 0.585, 0)
+
+[node name="OldTyre5" parent="." unique_id=600259194 instance=ExtResource("ext_1")]
+transform = Transform3D(-0.9396926, 0.3420202, -1.4950178e-08, 0, -4.371139e-08, -1, -0.3420202, -0.9396926, 4.1075268e-08, 0, 0.75, 0.02)

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e1ce17855e8b768a7779fbfff8003991 as c0f112a2b5ba9605fd387802d4b4f7cd
+
+[ext_resource type="Script" path="res://game/props/basement/deep/boat.gd" id="ext_1"]
+
+[node name="DeepBoat" type="StaticBody3D" unique_id=1758831576]
+script = ExtResource("ext_1")

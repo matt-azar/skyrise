@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c79e7efb181e30bf937a6bc99c9ec7c7 as edd8330de3a2a53af3ff3fdac0aa56d8
+
+[ext_resource type="Script" path="res://game/props/basement/freight/rocker.gd" id="ext_1"]
+
+[node name="FreightRockingHorse" type="StaticBody3D" unique_id=1620643819]
+script = ExtResource("ext_1")

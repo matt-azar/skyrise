@@ -56,6 +56,11 @@ func _process(delta: float) -> void:
 	var heard := elevator.openness() if elevator.passenger_in_cab() else 1.0
 	if floors.level == 0:
 		heard = 0.0
+	if floors.level < 0:
+		_fade("loop_city", 0.0, delta)
+		_fade("loop_city_far", 0.0, delta)
+		_fade("loop_ventilation", 0.35 * heard * db_to_linear(VENTILATION_DB), delta)
+		return
 	var city := heard * _nearness_to_windows(Vector2(at.x, at.z)) * db_to_linear(CITY_DB)
 	var height := clampf(at.y / HIGH_UP, 0.0, 1.0)
 	_fade("loop_city", city * (1.0 - height), delta)

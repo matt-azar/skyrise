@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d0709fd9117c3dc0226494330e662d05 as e5850c64e11a9d38872745ee2ace6916
+
+[ext_resource type="Script" path="res://game/props/basement/vault/lecture.gd" id="ext_1"]
+
+[node name="VaultLecture" type="StaticBody3D" unique_id=1369226740]
+script = ExtResource("ext_1")

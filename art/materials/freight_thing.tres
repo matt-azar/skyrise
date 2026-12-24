@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/materials/freight_thing.gdshader" id="1"]
+
+[resource]
+resource_name = "freight_thing"
+shader = ExtResource("1")

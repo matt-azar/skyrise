@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 348a5f0117f51d963d039b5c3809a985 as 0b71b1f783ac336397be3b8d28017d1d
+
+[ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
+
+[node name="PlantTap" type="StaticBody3D" unique_id=224750648]
+script = ExtResource("ext_1")

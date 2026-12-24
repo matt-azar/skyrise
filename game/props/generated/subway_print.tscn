@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 40ccba1ca9ba352151d7f9367c14f836 as 3d31d0009ad2ddc3d7a13c33d2c27bdf
+
+[ext_resource type="Script" path="res://game/props/basement/subway/print.gd" id="ext_1"]
+
+[node name="SubwayPrint" type="StaticBody3D" unique_id=543844988]
+script = ExtResource("ext_1")

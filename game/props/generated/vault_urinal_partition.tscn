@@ -1,0 +1,26 @@
+[gd_scene format=3]
+; built from 4d4513a6677a075ac4229a8d53dc9da8 as badf23e0bcc719b5c71b3dc24b93681e
+
+[sub_resource type="StandardMaterial3D" id="paint_31295fff92"]
+resource_name = "#a9b09c r0.4"
+albedo_color = Color(0.6627451, 0.6901961, 0.6117647, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(18, 53)
+material = SubResource("paint_31295fff92")
+add_uv2 = true
+size = Vector3(0.04, 1.6999999, 1.4)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.04, 1.6999999, 1.4)
+
+[node name="VaultUrinalPartition" type="StaticBody3D" unique_id=1524827429]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0500001, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0500001, 0)
+shape = SubResource("box_2")

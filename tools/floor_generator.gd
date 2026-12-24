@@ -265,6 +265,8 @@ func _check_wall(where: String, wall: Dictionary, default_height: float) -> void
 			problems.append("%s: opening %s overlaps or leaves the wall" % [where, opening.id])
 		if opening.get("sill", 0.0) + opening.height > height + 0.001:
 			problems.append("%s: opening %s is taller than the wall" % [where, opening.id])
+		if opening.has("material"):
+			_check_material(where, opening.material)
 		end = start + opening.width
 
 
@@ -666,6 +668,8 @@ func _build_slope(body: StaticBody3D, room: Dictionary) -> void:
 			_box(body, part[0], Vector3(length, SLAB, wide) if across else Vector3(wide, SLAB, length),
 					Vector3(center, part[3] - SLAB / 2.0, 0) if across else Vector3(0, part[3] - SLAB / 2.0, center), room.floor)
 	var run := absf(foot - top)
+	if run < 0.001: # A step, for a room that is lower all over.
+		return
 	var angle := atan2(drop, run)
 	var long := Vector2(run, drop).length()
 	var basis := Basis(Vector3.BACK, -down * angle) if across else Basis(Vector3.RIGHT, down * angle)
@@ -737,6 +741,8 @@ func _build_wall(parent: Node3D, wall: Dictionary, default_height: float, basebo
 			door.name = id
 			door.set(&"width", width)
 			door.set(&"height", float(opening.height))
+			if opening.has("material"):
+				door.set(&"material", opening.material)
 			door.position = Vector3(middle, 0, 0)
 			body.add_child(door)
 		elif opening.kind == "window":

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c28c0fc9c56381e0382f61ce481b79c6 as 810db4e1428665aba49dd815b7c96ee6
+
+[ext_resource type="Script" path="res://game/props/hinged.gd" id="ext_1"]
+
+[node name="VaultLockerDoor" type="StaticBody3D" unique_id=1458763028]
+script = ExtResource("ext_1")

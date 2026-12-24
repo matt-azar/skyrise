@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 49a91b86d46e907d9d728cfb97720085 as 2a720aba9a16795c5440a160e00963e0
+
+[ext_resource type="Script" path="res://game/props/basement/garage/cone_sign.gd" id="ext_1"]
+
+[node name="GarageConeSign" type="StaticBody3D" unique_id=1016310097]
+script = ExtResource("ext_1")

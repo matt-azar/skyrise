@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 86e8c7a259842641e6592d860ec793df as 28c9e210c66c259a54fdb316fe2340ed
+
+[ext_resource type="Script" path="res://game/props/basement/garage/lift.gd" id="ext_1"]
+
+[node name="GarageLift" type="StaticBody3D" unique_id=20475498]
+script = ExtResource("ext_1")

@@ -1,0 +1,443 @@
+{
+	"tower": [
+		{
+			"to": "Mr. A. Voss\nThe Penthouse",
+			"level": 80
+		},
+		{
+			"to": "The Model Room\nbehind the bookcase, Penthouse",
+			"level": 81
+		},
+		{
+			"to": "Front Desk\nThe Evenholm",
+			"level": 22
+		},
+		{
+			"to": "Mrs. Lindqvist, Room 2413\nThe Evenholm",
+			"level": 24
+		},
+		{
+			"to": "The guest in 2508\nThe Evenholm",
+			"level": 25
+		},
+		{
+			"to": "Mezzanine Bar\nThe Evenholm",
+			"level": 23
+		},
+		{
+			"to": "Vesper Mutual Assurance\nTyping Pool",
+			"level": 26
+		},
+		{
+			"to": "Records Archive\nVesper Mutual",
+			"level": 27
+		},
+		{
+			"to": "Halvorsen Tate\nReception",
+			"level": 30
+		},
+		{
+			"to": "Head Gardener\nConservatory",
+			"level": 58
+		},
+		{
+			"to": "Canopy Walk, second bench\nConservatory",
+			"level": 59
+		},
+		{
+			"to": "The Moon Garden",
+			"level": 60
+		},
+		{
+			"to": "Mr. Pell, The Eleventh Frame",
+			"level": 8
+		},
+		{
+			"to": "Sal, The Lounge Bar",
+			"level": 9
+		},
+		{
+			"to": "Box Office\nThe Halcyon",
+			"level": 10
+		},
+		{
+			"to": "The Balcony, Row F\nThe Halcyon",
+			"level": 11
+		},
+		{
+			"to": "Arcade, attn: high scores",
+			"level": 12
+		},
+		{
+			"to": "Diving Bell Operator\nFull Fathom Aquarium",
+			"level": 4
+		},
+		{
+			"to": "Keeper of Exhibit 9\nAquarium, upper level",
+			"level": 5
+		},
+		{
+			"to": "Dinosaur Hall\nNatural History Museum",
+			"level": 6
+		},
+		{
+			"to": "Curator of Small Things\nMuseum, second gallery",
+			"level": 7
+		},
+		{
+			"to": "Table 57\nFood Court",
+			"level": 14
+		},
+		{
+			"to": "Security Desk\nLobby",
+			"level": 1
+		},
+		{
+			"to": "Mezzanine, first chair",
+			"level": 2
+		},
+		{
+			"to": "Attendant, upper deck\nParking",
+			"level": -1
+		},
+		{
+			"to": "Space 114, lower deck\nParking",
+			"level": -2
+		},
+		{
+			"to": "Mail Room\nThis building",
+			"level": -3
+		},
+		{
+			"to": "Gallery Foreman\nMachine Halls",
+			"level": -4
+		},
+		{
+			"to": "Chief Engineer\nMachine Halls",
+			"level": -5
+		},
+		{
+			"to": "Safe Deposit, Vault",
+			"level": -6
+		},
+		{
+			"to": "Station Master\nSubway platform",
+			"level": -7
+		},
+		{
+			"to": "Sluice Keeper\nWaterworks",
+			"level": -8
+		},
+		{
+			"to": "Whoever is at the footings",
+			"level": -9
+		},
+		{
+			"to": "Dr. Hale, 13th Floor",
+			"level": 0
+		},
+		{
+			"to": "Ivy\nFloor to be confirmed",
+			"level": 0
+		},
+		{
+			"to": "Accounts, Level 14½",
+			"level": 0
+		},
+		{
+			"to": "The Tenant\nBelow B9",
+			"level": 0
+		},
+		{
+			"to": "Observation Deck\nLevel 104",
+			"level": 0
+		}
+	],
+	"six": [
+		"Received.\nPlease send the other glove.",
+		"We are fine down here.\nStop sending the bear.",
+		"Count the aisles again.\n\n- 6",
+		"Is it still raining\nin 1961?",
+		"Thank you for the light.\nYou can turn it off now.",
+		"The temp says to use the stairs."
+	],
+	"chute": [
+		"To the mail room:\n\nPlease stop reading these.",
+		"Mother,\nThe view is lovely. I can see our house, and you in it, waving.\nPlease go inside.",
+		"Postmaster,\nYou have the box marked OUT on the wrong side of the glass.",
+		"To whoever is standing at the chute:\n\nThis took longer to fall than it should have.",
+		"Dear Miss P.,\nYour shelf is ready.\nLost and Found",
+		"Gas and Electric:\nWe have no meter on that floor. We have no such floor. Your bill is enclosed.",
+		"(The page is blank, but the envelope was sealed today.)"
+	],
+	"crates": {
+		"hand": {
+			"say": "A doll, packed like a statue.",
+			"find": {
+				"kind": "doll",
+				"tint": "#cfc2a4",
+				"tag": {
+					"title": "Doll",
+					"number": "0088",
+					"place": "Museum, on loan",
+					"date": "May 2, 1951",
+					"note": "Face down. Always."
+				}
+			}
+		},
+		"bones": {
+			"say": "Bones, and a bill of lading for one whole animal.",
+			"find": {
+				"kind": "skull",
+				"tint": "#cfc2a4",
+				"tag": {
+					"title": "Skull, small animal",
+					"number": "0231",
+					"place": "Museum, crate 9 of 8",
+					"date": "April 11, 1960",
+					"note": "Museum ordered eight."
+				}
+			}
+		},
+		"brick": {
+			"say": "One brick, in a great deal of straw.",
+			"find": {
+				"kind": "brick",
+				"tint": "#a63a2c",
+				"tag": {
+					"title": "Brick",
+					"number": "0001",
+					"place": "The first building",
+					"date": "No date",
+					"note": "Goes back in the wall."
+				}
+			}
+		},
+		"clock": {
+			"say": "It was ticking the whole time.",
+			"find": {
+				"kind": "mantel_clock",
+				"tint": "#a63a2c",
+				"tag": {
+					"title": "Mantel clock",
+					"number": "1940",
+					"place": "Penthouse",
+					"date": "1931",
+					"note": "Stopped 9:40. Ticks anyway."
+				}
+			}
+		},
+		"slip": {
+			"say": "Straw. Somebody left a note.",
+			"slip": "This crate was empty when it was nailed shut. We checked.\n\n- Lou"
+		},
+		"trumpet": {
+			"say": "A trumpet, for the ballroom.",
+			"find": {
+				"kind": "trumpet",
+				"tint": "#b08a3c",
+				"tag": {
+					"title": "Trumpet",
+					"number": "0722",
+					"place": "The Evenholm, bandstand",
+					"date": "New Year's, 1932",
+					"note": "Last note still in it."
+				}
+			}
+		}
+	},
+	"loose": {
+		"voss": {
+			"is": "freight_parcel",
+			"to": "Mr. A. Voss\nPenthouse",
+			"size": [
+				0.36,
+				0.2,
+				0.26
+			],
+			"look": 0,
+			"pounds": 11,
+			"tape": true,
+			"string": true,
+			"stamps": [
+				"FRAGILE"
+			],
+			"inside": {
+				"is": "freight_find",
+				"kind": "candlestick",
+				"tint": "#b08a3c",
+				"tag": {
+					"title": "Candlesticks",
+					"number": "0080",
+					"place": "Bought, not lost",
+					"date": "1931",
+					"note": "Third pair."
+				}
+			}
+		},
+		"pell": {
+			"is": "freight_parcel",
+			"to": "Mr. Pell\nLevel 8",
+			"size": [
+				0.3,
+				0.3,
+				0.3
+			],
+			"look": 1,
+			"pounds": 16,
+			"tape": true,
+			"string": false,
+			"stamps": [],
+			"inside": {
+				"is": "freight_find",
+				"kind": "bowling_ball",
+				"tint": "#2f5d7c",
+				"tag": {
+					"title": "Bowling ball, blue",
+					"number": "0008",
+					"place": "Lane 6",
+					"date": "A Tuesday",
+					"note": "Nobody threw it."
+				}
+			}
+		},
+		"evenholm": {
+			"is": "freight_parcel",
+			"to": "Front Desk\nThe Evenholm, 22",
+			"size": [
+				0.42,
+				0.16,
+				0.3
+			],
+			"look": 2,
+			"pounds": 6,
+			"tape": true,
+			"string": true,
+			"stamps": [
+				"RUSH"
+			],
+			"inside": {
+				"is": "freight_find",
+				"kind": "teapot",
+				"tint": "#d8d0bc",
+				"tag": {
+					"title": "Teapot, white",
+					"number": "2508",
+					"place": "Room 2508",
+					"date": "July 9, 1938",
+					"note": "Tea still in it."
+				}
+			}
+		},
+		"museum": {
+			"is": "freight_parcel",
+			"to": "Museum, bones dept.\nLevel 6",
+			"size": [
+				0.5,
+				0.15,
+				0.22
+			],
+			"look": 1,
+			"pounds": 9,
+			"tape": true,
+			"string": false,
+			"stamps": [
+				"DO NOT BEND"
+			],
+			"inside": {
+				"is": "freight_find",
+				"kind": "bone",
+				"tint": "#cfc2a4",
+				"tag": {
+					"title": "Bone, large",
+					"number": "0600",
+					"place": "Subway, platform 2",
+					"date": "March 3, 1949",
+					"note": "Museum says all present."
+				}
+			}
+		},
+		"theater": {
+			"is": "freight_parcel",
+			"to": "The Halcyon\nLevel 10",
+			"size": [
+				0.34,
+				0.14,
+				0.34
+			],
+			"look": 2,
+			"pounds": 13,
+			"tape": true,
+			"string": true,
+			"stamps": [],
+			"inside": {
+				"is": "freight_find",
+				"kind": "film_can",
+				"tint": "#cfc2a4",
+				"tag": {
+					"title": "Film cans",
+					"number": "0010",
+					"place": "Row F, seat 9",
+					"date": "No date",
+					"note": "No label. Do not run."
+				}
+			}
+		},
+		"garden": {
+			"is": "freight_parcel",
+			"to": "Conservatory\nLevel 58",
+			"size": [
+				0.26,
+				0.32,
+				0.26
+			],
+			"look": 0,
+			"pounds": 8,
+			"tape": true,
+			"string": true,
+			"stamps": [
+				"FRAGILE"
+			],
+			"inside": {
+				"is": "freight_find",
+				"kind": "plant",
+				"tint": "#cfc2a4",
+				"tag": {
+					"title": "Fern, dry",
+					"number": "0058",
+					"place": "Elevator, going up",
+					"date": "June 1, 1955",
+					"note": "Was green this morning."
+				}
+			}
+		},
+		"temp": {
+			"is": "freight_parcel",
+			"to": "The temp\nFloor to be confirmed",
+			"size": [
+				0.24,
+				0.14,
+				0.18
+			],
+			"look": 0,
+			"pounds": 2,
+			"tape": true,
+			"string": true,
+			"stamps": [
+				"RETURN TO SENDER"
+			],
+			"inside": {
+				"is": "freight_find",
+				"kind": "spool",
+				"tint": "#cfc2a4",
+				"tag": {
+					"title": "Spool of red thread",
+					"number": "1961",
+					"place": "Aisle 12",
+					"date": "Not yet",
+					"note": "Other end not found."
+				}
+			}
+		}
+	}
+}

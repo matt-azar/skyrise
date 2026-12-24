@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1d5b4d4b4119947fdb8f2be40c3f0662 as 9d5471cd475be00044153aabf91ed29a
+
+[ext_resource type="Script" path="res://game/props/basement/deep/sign.gd" id="ext_1"]
+
+[node name="DeepSign" type="StaticBody3D" unique_id=1759436163]
+script = ExtResource("ext_1")

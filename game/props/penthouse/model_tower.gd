@@ -161,7 +161,7 @@ func _turn_needle(instant := false) -> void:
 func _on_pressed(event: InputEvent) -> void:
 	var step := int(event.is_action_pressed(&"right") or event.is_action_pressed(&"interact")) - int(event.is_action_pressed(&"left"))
 	if step != 0:
-		var stops := Building.stops().map(func(stop: Dictionary) -> int: return int(stop.level))
+		var stops := Building.stops_above_ground().map(func(stop: Dictionary) -> int: return int(stop.level))
 		if step < 0:
 			stops.reverse()
 		var next: int = stops[0]

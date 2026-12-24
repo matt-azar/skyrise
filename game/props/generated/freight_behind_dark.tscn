@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from df8f8ff56c1f2174c9615f610b4e5c39 as 254c7a474ec5e853acb8078153f4ba8d
+
+[sub_resource type="StandardMaterial3D" id="paint_2f54d01362"]
+resource_name = "#0b0d0e r1"
+albedo_color = Color(0.043137256, 0.050980393, 0.05490196, 1)
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(30, 87)
+material = SubResource("paint_2f54d01362")
+add_uv2 = true
+size = Vector3(2.62, 2.75, 0.02)
+
+[node name="FreightBehindDark" type="StaticBody3D" unique_id=966556233]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.375, 0)
+mesh = SubResource("box_1")

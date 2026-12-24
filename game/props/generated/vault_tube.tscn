@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f2b0dc1a4c693afde39184c02ab625a9 as 5b009270d5fcde2842e8eae08cdd3f81
+
+[ext_resource type="Script" path="res://game/props/basement/vault/tube.gd" id="ext_1"]
+
+[node name="VaultTube" type="StaticBody3D" unique_id=1292645648]
+script = ExtResource("ext_1")
