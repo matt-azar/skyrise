@@ -14,8 +14,8 @@ const FINDS: Array[Array] = [
 	[0, Vector2(0.19, 0.17), 0.05, "The gold and the blue were put in by hand. The press left a hole for them."],
 	[0, Vector2(0.32, 0.45), 0.09, "The ink stands up from the page. It is more varnish than ink, and as black as the day it dried, in 1455."],
 	[0, Vector2(0.52, 0.56), 0.05, "One red letter, by somebody paid by the hundred."],
-	[1, Vector2(0.45, 0.38), 0.07, "Two left sides to one coat. His friend wrote, on the page across from it: look not on his picture, but his book."],
-	[1, Vector2(0.2, 0.86), 0.05, "London, 1623. About 750 were printed, and about 235 are left."],
+	[1, Vector2(0.5, 0.72), 0.1, "Two left sides to one coat. His friend wrote, on the page across from it: look not on his picture, but his book."],
+	[1, Vector2(0.5, 0.92), 0.08, "London, 1623. About 750 were printed, and about 235 are left."],
 ]
 const POEM: Array[String] = ["There is no frigate like a book", "To take us lands away,", "Nor any coursers like a page", "Of prancing poetry.", "This traverse may the poorest take", "Without oppress of toll;", "How frugal is the chariot", "That bears a human soul!"]
 
