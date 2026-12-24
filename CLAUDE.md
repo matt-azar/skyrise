@@ -125,7 +125,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 ## Bowling
 
-- `tools/floors/bowling_floor.py` lays out levels 8 and 9, and `bowling_lanes.py`, `_tables.py`, `_bar.py`, `_music.py` and `_concourse.py` write the props. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/bowling/`.
+- `tools/floors/bowling_floor.py` lays out levels 8 and 9, and `bowling_lanes.py`, `_tables.py`, `_bar.py`, `_music.py`, `_concourse.py` and `_decor.py` write the props. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/bowling/`.
 - The lane hall's floor drops 0.16 m past the foul line to make room for the gutters. Lanes stand at the foul line, 1.75 m apart, lane 1 to the west.
 - Lights that follow the shoe counter's switches join `bowling_cosmic`, `bowling_mirror_ball` or `bowling_sign`.
 - Jukebox records are in `data/bowling_records.json`. Both the tune and the recording must be public domain or CC0.

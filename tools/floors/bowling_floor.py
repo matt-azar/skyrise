@@ -193,6 +193,42 @@ props = [
     P("workshop_stool", "bowling_bar_stool", 2.8, -11.3),
 ]
 
+FELT = {"Pin Pals": "#d4622a", "Third Shift": "#1d6b6e", "Late Elevator": "#5c1a1c", "Gutter Balls": "#4a4a2c", "Eleventh Frame": "#23211f"}
+
+
+def pennant(name, team, x, z, yaw, y, says):
+    return P("pennant_" + name, "bowling_pennant", x, z, yaw, y, scale=1.25, team=team, felt=FELT[team], says=says)
+
+
+# On the walls of level 8
+props += [
+    P("neon_billiards", "bowling_neon_billiards", -7.88, 3.7, 90, 2.88),
+    P("neon_cocktails", "bowling_neon_cocktails", -7.88, 13.6, 90, 2.84, sign_id="cocktails", size=[1.7, 0.72], light="#ff8a4c"),
+    P("stair_1962", "bowling_photo_night_1962", -7.88, 11.3, 90, 1.75),
+    P("stair_1969", "bowling_photo_night_1969", -7.88, 10.1, 90, 2.45),
+    P("stair_1976", "bowling_photo_night_1976", -7.88, 8.95, 90, 3.14),
+    P("poster_pell", "bowling_poster_pell", 2.5, 1.42, 0, 1.15),
+    P("poster_perfect", "bowling_poster_perfect", -6.7, 1.42, 0, 1.15),
+    P("poster_dance", "bowling_poster_dance", 7.88, 7.4, -90, 1.15),
+    pennant("house", "Eleventh Frame", 7.88, 3.2, -90, 1.95, "Sold at the counter, a dollar ten. They ordered eleven."),
+    pennant("shift", "Third Shift", 7.88, 5.0, -90, 1.95, "Third Shift. We came from work."),
+    *[P(f"banner_{year}", "bowling_banner", 8.12, z, 90, 2.6, scale=1.45, year=year, team=team, felt=felt) for year, team, felt, z in (
+        ("1963", "Third Shift", "#1d6b6e", 0.3), ("1965", "Pin Pals", "#5c1a1c", -1.75), ("1968", "Third Shift", "#1d6b6e", -3.8), ("1971", "Pin Pals", "#5c1a1c", -6.1), ("1979", "", "#23211f", -8.15))],
+    P("poster_eight", "bowling_poster_eight", -8.12, 0.4, -90, 1.15),
+    pennant("pals", "Pin Pals", -8.12, 6.3, -90, 1.9, "Pin Pals. First place, and they never stop saying so."),
+    pennant("balls", "Gutter Balls", -8.12, 8.5, -90, 1.9, "The Gutter Balls. Somebody hung it upside down first."),
+    P("poster_highball", "bowling_poster_highball", -8.12, 11.3, -90, 1.15),
+    P("burst_billiards", "bowling_burst_small", -19.84, 9.2, 90, 1.5),
+    # League room
+    P("shirt_pals", "bowling_shirt_pin_pals", -8.7, -5.12, 180, 1.25),
+    P("shirt_elevator", "bowling_shirt_late_elevator", -7.4, -5.12, 180, 1.25),
+    P("signed_pins", "bowling_signed_pins", -2.12, -7.4, -90, 1.2),
+    pennant("league_pals", "Pin Pals", -14.38, -13.6, 90, 1.8, "Pin Pals, 1971. The tip has been mended."),
+    pennant("league_elevator", "Late Elevator", -14.38, -11.3, 90, 1.8, "Late Elevator. Always one short."),
+    pennant("league_shift", "Third Shift", -2.12, -13.2, -90, 1.8, "Third Shift, 1968. Machine oil on one corner."),
+    P("office_perfect", "bowling_poster_perfect", -14.62, -9.6, -90, 1.2),
+]
+
 
 def upper(*items):
     return on(1, *items)
@@ -258,6 +294,25 @@ up = [
     P("card_plant", "tall_plant", -1.2, -14.1),
     P("card_lamp", "bowling_sputnik_lamp", 3, -9.6, 0, 3.4),
     P("card_ashtray", "bowling_ashtray", 3.1, -7.2, 0, 0.74),
+    # On the walls of level 9
+    P("stair_1983", "bowling_photo_night_1983", -7.88, 7.0, 90, 0.75),
+    P("neon_dancing", "bowling_neon_dancing", -13.5, -4.88, 0, 2.94, sign_id="dancing", size=[1.7, 0.42], light="#ffb469"),
+    P("foyer_kites", "bowling_art_kites", -4.9, 1.42, 0, 1.4),
+    P("bar_moons", "bowling_art_moons", -8.12, 8.4, -90, 1.6),
+    P("bar_kites", "bowling_art_kites", -8.12, -2.6, -90, 1.6),
+    P("bar_highball", "bowling_poster_highball", -8.12, 11.2, -90, 1.2),
+    P("bar_perfect", "bowling_poster_perfect", -8.7, -4.88, 0, 1.2),
+    P("ballroom_burst", "bowling_burst", -19.84, -8.75, 90, 1.2),
+    P("ballroom_dance", "bowling_poster_dance", -2.12, -7.3, -90, 1.2),
+    P("ballroom_moons", "bowling_art_moons", -2.12, -12.7, -90, 1.5),
+    P("ballroom_skyline", "bowling_art_skyline", -5.1, -5.12, 180, 1.4),
+    P("ballroom_burst_west", "bowling_burst_small", -6.6, -5.12, 180, 1.25),
+    P("ballroom_burst_east", "bowling_burst_small", -3.6, -5.12, 180, 1.25),
+    P("card_skyline", "bowling_art_skyline", 3, -5.12, 180, 1.45),
+    P("card_burst_west", "bowling_burst_small", 1.5, -5.12, 180, 1.3),
+    P("card_burst_east", "bowling_burst_small", 4.5, -5.12, 180, 1.3),
+    P("card_kites", "bowling_art_kites", -1.88, -7.3, 90, 1.45),
+    P("card_pell", "bowling_poster_pell", -1.88, -12.6, 90, 1.2),
 ]
 props += upstairs(*up)
 
@@ -324,5 +379,8 @@ views([
     view("workshop", 8, -1.2, -6, -42, -10), view("machines", 8, 8.8, -14.2, -82, -6),
     view("balcony", 9, 6.6, 3.0, -128, -16), view("foyer", 9, 0, 2.2, 180), view("over_lanes", 9, 7.6, 6.6, -52, -22),
     view("bar", 9, -10.4, 6.8, 62, -6), view("bar_close", 9, -14.9, 1.6, 100, -8), view("ballroom", 9, -9.6, -5.6, 38, -8),
-    view("card_room", 9, -1.2, -6, -40, -10), view("booths", 9, -10.4, 9.8, 128, -12),
+    view("card_room", 9, -1.2, -6, -40, -10), view("card_wall", 9, 6.2, -13.2, 150, -4),
+    view("stair_wall", 8, -4.2, 12.6, 75, 12), view("banners", 8, 18.6, 6.5, 55, 12), view("league_wall", 8, -11.2, -12.6, -128, -2), view("ballroom_wall", 9, -10, -13.6, -138, -4),
+    view("billiards_wall", 8, -14.5, 11.2, -62, 0), view("concourse_wall", 8, 3.2, 12.2, 32, 4), view("lanes_door", 8, -2.5, 6, -92, 4),
+    view("booths", 9, -10.4, 9.8, 128, -12),
 ], "bowling_")
