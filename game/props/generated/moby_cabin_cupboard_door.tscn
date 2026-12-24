@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 3bb568566d650e13efbae31c23df6697 as 9a9668c33fa7fceccb20d605189ae7bc
+
+[ext_resource type="Script" path="res://game/props/moby/cabin_opens.gd" id="ext_1"]
+
+[node name="MobyCabinCupboardDoor" type="StaticBody3D" unique_id=1127010284]
+script = ExtResource("ext_1")
+lines = PackedStringArray()

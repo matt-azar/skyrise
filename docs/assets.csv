@@ -2036,3 +2036,9 @@ art/sounds/moby_town_thump.ogg,"A heavy thump on wood, made by tools/audio/moby_
 art/sounds/moby_town_tip.ogg,"Things tipped into a crock, made by tools/audio/moby_town.py",Made for Skyrise,Skyrise,Own work
 art/textures/moby_town/,"Signs, charts and pictures of the Moby Dick floor's wharf, painted by tools/assets/moby_town.py",Made for Skyrise,Skyrise,Own work
 art/voices/moby_town/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/moby_cabin/chart.jpg,"A world chart of currents and whale grounds, drawn by tools/assets/moby_cabin_chart.py from Natural Earth's coasts",Made for Skyrise from https://www.naturalearthdata.com/ (public domain),Skyrise,Own work
+art/textures/moby_cabin/chart_wrinkles.png,"The chart's folds, made by tools/assets/moby_cabin_chart.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_cabin/,"Whale stamps, tooled leather and floorcloth, drawn by tools/assets/moby_cabin.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_cabin_*.ogg,"The cabin's, mess's and mates' rooms' sounds, made by tools/audio/moby_cabin.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_cabin_window.ogg,"Wind at an open stern window, made by tools/audio/moby_cabin.py",Made for Skyrise,Skyrise,Own work
+art/voices/moby_cabin/,Synthetic speech by tools/audio/voices.py,Made for Skyrise with Kokoro-82M (Apache 2.0),Skyrise,Own work

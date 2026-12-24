@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 6d9860f1f6aa1380369fd7286992d6ca as 0f32765227b61f6d7e3e8f84c0179640
+
+[ext_resource type="Material" path="res://art/materials/moby_beam_loose.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moby/cabin_crockery.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(16, 19)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.24, 0.049999997, 0.024999999)
+
+[node name="MobyCabinCrockery" type="StaticBody3D" unique_id=1244847210]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.965, 0.012)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.665, 0.012)
+mesh = SubResource("box_1")
