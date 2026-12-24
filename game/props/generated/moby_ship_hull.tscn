@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 1fb69303f7b37f1746a66afb85a8197c as d608d16a88e7bbdbd739794cccbcd702
+; built from e1cecba59bdb19bb2f0cdc9f0881979d as d608d16a88e7bbdbd739794cccbcd702
 
 [ext_resource type="PackedScene" path="res://art/models/moby_ship/beard.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/moby_ship/deck.glb" id="ext_2"]
