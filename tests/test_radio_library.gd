@@ -54,6 +54,7 @@ func test_a_lost_record_finds_its_way_back() -> void:
 	equal(_prop("LibraryBinLp1").get(&"slugs"), before, "records after a new visit")
 
 
+# At real speed: records keep the time of the sound.
 func test_the_hi_fi_plays_both_ways() -> void:
 	await start_game()
 	await _arrive()

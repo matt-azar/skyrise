@@ -9,11 +9,19 @@ description: Test and look at a change before calling it done. Use after any cha
 
 ```bash
 scripts/test                 # everything
-scripts/test bowling_lanes   # names containing "bowling_lanes"
+scripts/test bowling_lanes tv   # names containing either
 scripts/test every_seat      # one test over all floors
+scripts/test --changed       # what your changes since origin/master can break
 ```
 
-Run the tests of what you changed while you work, and everything once before landing. In the cloud the whole suite is slow, so see the `cloud` skill.
+Run the tests of what you changed while you work, and `scripts/test --changed` before landing. It chooses a floor's own tests when only that floor's files changed, and everything when something shared did.
+
+Several copies of the game each run many tests, with floors kept in memory and the clock going as fast as the computer can. A test that fails there runs again in a game of its own at normal speed, and only that result counts. If yours is listed under "Again" but then passes, find out why, because it wastes a minute of every run:
+
+- It depends on real time: a sound's position, `Time.get_ticks_msec()`, another thread, or something loading in the background. Prefer `get_tree().create_timer()` and `delta` in the game. If it has to be real, put `# At real speed: why.` on the line above the test's `func`.
+- An earlier test left something behind, such as a `static var`.
+
+`SKYRISE_TEST_LOGS=/tmp/logs scripts/test` keeps the logs when a test had to run again.
 
 A test also fails if Godot prints an error while it runs, even when every check passed. Read the log above the summary for the first `ERROR` line.
 
@@ -32,7 +40,7 @@ Fix the cause. Never loosen or skip a test to make it pass.
 
 ## Writing a test
 
-Files are `tests/test_<floor>_<area>.gd`. They extend `TestSuite` (`tests/test_suite.gd`), and every `test_` method runs in a game of its own.
+Files are `tests/test_<floor>_<area>.gd`. If a floor's files and tests go by another name than its id, add that name to `OTHER_NAMES` in `tools/changed_tests.py`, or `--changed` can miss them. They extend `TestSuite` (`tests/test_suite.gd`), and every `test_` method runs in a game of its own.
 
 ```gdscript
 extends TestSuite
@@ -48,8 +56,9 @@ func test_gym_scoreboard_counts_and_remembers() -> void:
 ```
 
 - Ids become node names in PascalCase: `hall_scoreboard` is `HallScoreboard`.
-- Loading a floor directly is much faster than `ride_to`.
-- Wait with `wait_until(condition, seconds, what)`, not a fixed time.
+- Loading a floor directly is faster than `ride_to`.
+- Wait with `wait_until(condition, seconds, what)`, not a fixed time. The seconds are on the game's clock, not the wall's. Never compare against real time.
+- A test over every floor needs `parts()`, so that the floors run side by side.
 - Use things through `use(thing, what)`, which looks at them and presses the key, at least once for each new kind of thing. That catches handles a player can't reach.
 
 ## Pictures

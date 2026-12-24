@@ -41,6 +41,7 @@ At a computer, press **F1** instead and point with the mouse. Notes are saved in
 |---|---|
 | `scripts/generate` | Rebuilds floors and props from `data/` |
 | `scripts/test` | Runs the tests without a window |
+| `scripts/test --changed` | Runs only the tests that your changes can break |
 | `scripts/notes` | Lists open dev notes, and closes them |
 | `scripts/shots` | Saves pictures of fixed views to `out/shots` |
 | `scripts/bench` | Measures speed and graphics memory on fixed routes |

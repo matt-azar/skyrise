@@ -36,25 +36,35 @@ func test_sit_read_and_stand() -> void:
 	check(player.global_position.distance_to(stood) < 0.6, "standing up moved the player")
 
 
-func test_every_seat_has_room() -> void:
+## One part for each floor, named by its lowest level and its id: "04_aquarium".
+func parts(test: String) -> Array[String]:
+	var made: Array[String] = []
+	if test == "test_every_seat_has_room":
+		for stop: Dictionary in Building.stops():
+			if int(stop.get("storey", 0)) == 0:
+				made.append("%02d_%s" % [stop.level, stop.floor])
+	return made
+
+
+func test_every_seat_has_room(part: String) -> void:
 	await start_game()
 	var head := SphereShape3D.new()
 	head.radius = 0.12
 	var total := 0
-	for stop: Dictionary in Building.stops():
-		await game.floors.load_floor(int(stop.level))
-		await physics_frames(2)
-		for node: Node in game.floors.floor_root.find_children("*", "Seat", true, false):
-			var seat := node as Seat
-			total += 1
-			var query := PhysicsShapeQueryParameters3D.new()
-			query.shape = head
-			query.transform = Transform3D(Basis.IDENTITY, seat.eye())
-			query.collision_mask = 1
-			var hits := game.get_world_3d().direct_space_state.intersect_shape(query)
-			check(hits.is_empty(), "%s: %s has its head in %s" % [stop.name, seat.get_path(),
-					"" if hits.is_empty() else str(hits[0].collider)])
-			check(not seat.is_processing() and not seat.is_physics_processing(), "an empty seat is doing work")
-	check(total > 60, "only %d seats in the building" % total)
+	var level := part.get_slice("_", 0).to_int()
+	await game.floors.load_floor(level)
+	await physics_frames(2)
+	for node: Node in game.floors.floor_root.find_children("*", "Seat", true, false):
+		var seat := node as Seat
+		total += 1
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = head
+		query.transform = Transform3D(Basis.IDENTITY, seat.eye())
+		query.collision_mask = 1
+		var hits := game.get_world_3d().direct_space_state.intersect_shape(query)
+		check(hits.is_empty(), "%s: %s has its head in %s" % [part, seat.get_path(),
+				"" if hits.is_empty() else str(hits[0].collider)])
+		check(not seat.is_processing() and not seat.is_physics_processing(), "an empty seat is doing work")
+	check(total > 0, "nowhere to sit")
 	game.elevator.place_at(1)
 	await game.floors.load_floor(1)

@@ -2,6 +2,7 @@ extends TestSuite
 ## Plays the real game with real input.
 
 
+# At real speed: the floor loads in the background, as it does for a player.
 func test_walk_call_and_ride() -> void:
 	await start_game()
 	var player := game.player

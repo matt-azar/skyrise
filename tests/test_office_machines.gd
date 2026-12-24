@@ -4,6 +4,7 @@ extends TestSuite
 const LEVEL := 30
 
 
+# At real speed: a sound that ends leaves the desk on its own time.
 func test_drawers_open_with_contents_and_are_remembered() -> void:
 	await _enter()
 	var desk := _prop("Cubicles_1_1") as DrawerUnit

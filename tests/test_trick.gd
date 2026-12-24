@@ -40,6 +40,7 @@ func _key(code: Key) -> void:
 	player.station._station_input(event)
 
 
+# At real speed: the camera counts real milliseconds.
 func test_a_trick_film_is_made_and_shown() -> void:
 	await _set_up()
 	check(not stage.film.has_film(), "there is film before anyone made it")
