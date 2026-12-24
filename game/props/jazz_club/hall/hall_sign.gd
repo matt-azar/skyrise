@@ -16,8 +16,8 @@ func _ready() -> void:
 	box(Vector3(4.44, 0.5, 0.004), Vector3(0, 0, -0.027), "#dcd2b6 r0.8", _board)
 	BarMesh.merge(_board)
 	# Copper channels with a lit face.
-	_letters("THE LULL", 0.5, 0.05, "#c77a55 r0.25 m0.9", Vector3(0, 0, 0.055))
-	_letters("THE LULL", 0.5, 0.004, "#ff5528 g1.1", Vector3(0, 0, 0.083))
+	_letters("THE LULL", 0.5, 0.05, "#c77a55 r0.25 m0.9", Vector3(0, -0.04, 0.055))
+	_letters("THE LULL", 0.5, 0.004, "#ff5528 g1.1", Vector3(0, -0.04, 0.083))
 	var back := _letters("READING CIRCLE", 0.4, 0.012, "#46604c r0.6", Vector3(0, 0.05, -0.034))
 	back.rotation = Vector3(PI, 0, 0) # Upright once the board has turned over.
 	var under := _letters("AND LADIES’ IMPROVEMENT SOCIETY", 0.12, 0.01, "#46604c r0.6", Vector3(0, -0.02, -0.034))

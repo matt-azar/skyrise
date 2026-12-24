@@ -233,4 +233,3 @@ func test_jazz_hall_is_cheap_to_draw() -> void:
 		each[kind] = int(each.get(kind, 0)) + count - before
 	check(count < 200000, "%d triangles: %s" % [count, each])
 	check(lamps <= 3, "%d live lamps" % lamps)
-	print("hall triangles ", count, " ", each)
