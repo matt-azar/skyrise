@@ -33,12 +33,12 @@ func _ready() -> void:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_normal(Vector3.BACK)
 	for i: int in 48:
-		for corner: Vector2 in [Vector2.ZERO, Vector2.from_angle(-TAU * (i + 1) / 48.0), Vector2.from_angle(-TAU * i / 48.0)]:
+		for corner: Vector2 in [Vector2.ZERO, Vector2.from_angle(-TAU * i / 48.0), Vector2.from_angle(-TAU * (i + 1) / 48.0)]:
 			tool.set_uv(Vector2(corner.x, -corner.y) * 0.5 + Vector2(0.5, 0.5))
 			tool.add_vertex(Vector3(corner.x, corner.y, 0) * 0.36)
 	tool.set_material(_bright)
 	part(tool.commit(), Vector3(0, 1.45, 0.042))
-	_name = words(secret, 0.13, Vector3(0, 1.45, 0.046), Color("ffdc9a"), "serif_bold")
+	_name = words(secret, 0.13, Vector3(0, 1.45, 0.046), Color("3a1e08"), "serif_bold")
 	_name.shaded = false
 	_voice = Voice.add_to(self, Vector3(0, 1.5, 0.3))
 	_handle = handle("Rub the bronze with your sleeve", Vector3(0.75, 0.8, 0.25), Vector3(0, 1.45, 0.08), _rub)
