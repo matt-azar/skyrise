@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 70074f6499338cfb89049c984ef67d46 as c410269e000be6412993702adc11c329
+
+[ext_resource type="Script" path="res://game/props/moby/deep_chest.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1, 0.44, 0.52)
+
+[node name="MobyDeepChest" type="StaticBody3D" unique_id=214028384]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("box_1")

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from d4c6fdecac2be4339e6835c55b95ae9c as 858279021508a70bd5d18d00a843546c
+
+[ext_resource type="Script" path="res://game/props/moby/deep_adrift.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.18, 1, 0.25)
+
+[node name="MobyDeepAdrift" type="StaticBody3D" unique_id=537927203]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("box_1")

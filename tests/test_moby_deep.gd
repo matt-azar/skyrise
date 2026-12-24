@@ -1,0 +1,305 @@
+extends MobySuite
+## The sea floor under the Pequod, and the white whale over it.
+
+
+## Runs something's clock on, without waiting for it.
+func _run(thing: Node, seconds: float) -> void:
+	for i: int in ceili(seconds * 30.0):
+		thing._process(1.0 / 30.0)
+
+
+func _whale() -> MobyDeepWhale:
+	return await enter("DeepWhale") as MobyDeepWhale
+
+
+func _sea() -> MobyDeepSea:
+	return await enter("DeepSea") as MobyDeepSea
+
+
+## The things to use in a prop whose prompt starts like this.
+func _handles(prop: Node, prompt: String) -> Array[Interactable]:
+	var found: Array[Interactable] = []
+	for node: Node in prop.find_children("*", "Area3D", true, false):
+		if node is Interactable and (node as Interactable).prompt.begins_with(prompt):
+			found.append(node as Interactable)
+	return found
+
+
+func _handle(prop: Node, prompt: String) -> Interactable:
+	var found := _handles(prop, prompt)
+	check(not found.is_empty(), "nothing says " + prompt)
+	return found[0]
+
+
+func test_moby_deep_water_comes_and_goes() -> void:
+	var sea := await _sea()
+	var world := game.get_viewport().find_world_3d().environment
+	var before := world.fog_density
+	var effects := AudioServer.get_bus_effect_count(AudioServer.get_bus_index(Sounds.ROOM_BUS))
+	await stand_on(0, 0, 5)
+	await wait_until(func() -> bool: return sea.wet >= 1.0, 3.0, "the water")
+	var camera := game.player.camera
+	check(camera.environment != null and camera.environment != world, "the camera has no air of its own")
+	check(absf(camera.environment.fog_density - MobyDeepSea.THICK) < 0.001, "the water is thin")
+	equal(world.fog_density, before, "the building's own fog")
+	await stand_on(0, 15.5, -8) # The white room
+	await wait_until(func() -> bool: return sea.wet <= 0.0 and camera.environment == null, 3.0, "dry air in the white room")
+	await stand_on(0, 0, 5)
+	await wait_until(func() -> bool: return sea.wet >= 1.0, 3.0, "the water again")
+	await stand_on(1, 0, 5)
+	await wait_until(func() -> bool: return camera.environment == null, 3.0, "dry air upstairs")
+	await stand_on(0, 0, 5)
+	await wait_until(func() -> bool: return camera.environment != null, 3.0, "the water a third time")
+	await game.floors.load_floor(1)
+	check(camera.environment == null, "the water followed the player to the lobby")
+	equal(AudioServer.get_bus_effect_count(AudioServer.get_bus_index(Sounds.ROOM_BUS)), effects, "effects left on the bus")
+
+
+func test_moby_deep_stairs_come_out_of_the_water() -> void:
+	var sea := await _sea()
+	equal(sea.depth_at(sea.to_global(Vector3(9.1, 1.6, 3.5))), 1.0, "at the foot of the stairs")
+	equal(sea.depth_at(sea.to_global(Vector3(9.1, 7.4, -4.0))), 0.0, "at the head of the stairs")
+	var last := 1.0
+	for y: float in [2.0, 3.0, 4.0, 4.5, 5.0, 6.0]:
+		var now := sea.depth_at(sea.to_global(Vector3(9.1, y, -1.0)))
+		check(now <= last, "the water got deeper on the way up")
+		last = now
+
+
+func test_moby_deep_keel_is_logged() -> void:
+	await _sea()
+	await stand_on(0, -8.5, 9.4)
+	await wait_until(func() -> bool: return ship().has_logged("deep"), 2.0, "the log")
+
+
+func test_moby_deep_feet_and_bell_light_the_bed() -> void:
+	var sea := await _sea()
+	await stand_on(0, 1, 5)
+	await wait_until(func() -> bool:
+		return Array(sea._steps).any(func(one: Vector4) -> bool: return one.w > 0.0), 2.0, "a footprint")
+	var bell := await enter("DeepBell")
+	var rung: Array = []
+	ship().news.connect(func(what: StringName, about: Dictionary) -> void:
+		if what == &"rang":
+			rung.append(about.bell))
+	await stand(bell, Vector3(0, 0, 1.2))
+	await use(_handle(bell, "Ring"), "the bell")
+	equal(rung, ["deep"], "news of the bell")
+	check(sea._ring_age >= 0.0, "no ring of light")
+	_run(sea, 8.0)
+	check(sea._ring_age < 0.0, "the ring never ended")
+
+
+func test_moby_deep_whale_moves_only_unwatched() -> void:
+	var whale := await _whale()
+	whale._next = ""
+	whale.set_process(false)
+	await stand_on(0, 0, 5)
+	game.player.yaw = PI
+	game.player.pitch = 0.0
+	await settle()
+	equal(whale.pose, "west", "his first place")
+	for to: String in MobyDeepWhale.POSES:
+		check(to == whale.pose or not whale.slip(to), "he was seen to go to " + to)
+	game.player.yaw = 0.0 # Toward the elevator
+	await settle()
+	var heard: Array = []
+	ship().news.connect(func(what: StringName, about: Dictionary) -> void:
+		if what == &"whale_moved":
+			heard.append(about.to))
+	for to: String in MobyDeepWhale.POSES:
+		if to != whale.pose:
+			check(whale.slip(to), "he would not go to " + to)
+			equal(whale.him.visible, to != "gone", "whether he shows")
+			await physics_frames(2)
+	check(heard.size() >= 5, "nobody was told that he moved")
+	var state := whale.capture()
+	whale._go("west")
+	whale.restore(JSON.parse_string(JSON.stringify(state)))
+	equal(whale.pose, heard.back(), "where he is after loading")
+
+
+func test_moby_deep_whale_never_lands_on_anyone() -> void:
+	var whale := await _whale()
+	whale.set_process(false)
+	whale._go("gone")
+	await stand_on(0, 1.2, 12.7)
+	game.player.yaw = 0.0
+	await settle()
+	check(not whale.slip("west"), "he came down on the player")
+	check(not whale.slip("near"), "he came down beside the player")
+	# The ways through the room stay open wherever he is.
+	for to: String in MobyDeepWhale.POSES:
+		if to != "gone":
+			for spot: Vector3 in [Vector3(0, 0, 2.5), Vector3(-14, 0, 2.5), Vector3(9.1, 0, 4.0), Vector3(-9.0, 0, 5.0), Vector3(12, 0, 6.5), Vector3(3, 0, 5)]:
+				check(whale._is_clear(to, spot), "%s blocks %s" % [to, spot])
+
+
+func test_moby_deep_eye_opens_and_follows() -> void:
+	var whale := await _whale()
+	check(not whale.is_awake(), "he was already awake")
+	var eye := whale.him.to_global(MobyChaseWhale.EYE * MobyDeepWhale.SIZE)
+	await stand_on(0, eye.x, eye.z - 2.0)
+	await look_at_point(eye)
+	await wait_until(whale.is_awake, 5.0, "his eye")
+	check(whale.met and ship().has_logged("deep"), "the meeting was not kept")
+	await wait_until(func() -> bool: return whale._voice.playing, 3.0, "his voice")
+	var one := whale._gaze.x
+	await stand_on(0, eye.x + 1.6, eye.z - 1.8)
+	await wait_until(func() -> bool: return absf(whale._gaze.x - one) > 0.2, 3.0, "his eye to follow")
+	await stand_on(0, eye.x, eye.z - 1.5)
+	var palm := whale._palms[1]
+	await use(palm, "his side")
+	check(whale.touched and whale._next == "leaving", "he did not notice")
+	await stand_on(0, -14, 3)
+	await wait_until(func() -> bool: return game.player.rumble == 0.0 and not whale._voice.playing, 8.0, "quiet")
+
+
+func test_moby_deep_line_brings_him() -> void:
+	var whale := await _whale()
+	whale._go("gone")
+	var line := await enter("DeepLine") as MobyDeepLine
+	await stand_on(0, 6.6, 13.2)
+	await use(_handle(line, "Haul"), "the line")
+	await wait_until(func() -> bool: return whale._next == "facing" or whale.pose == "facing", 3.0, "him to hear of it")
+	equal(line.times, 1, "times hauled")
+	await stand(line, MobyDeepLine.TUB + Vector3(1.0, 0, -0.4))
+	await use(_handle(line, "Feel"), "the tub")
+
+
+func test_moby_deep_chain_is_heard_above() -> void:
+	var anchor := await enter("DeepAnchor") as MobyDeepAnchor
+	var heard: Array = []
+	ship().news.connect(func(what: StringName, about: Dictionary) -> void:
+		if what == &"chain":
+			heard.append(about.hauls))
+	await stand(anchor, Vector3(-1.2, 0, -1.2))
+	for i: int in 3:
+		await use(_handle(anchor, "Haul"), "the chain")
+	equal(heard, [1, 2, 3], "hauls heard aboard")
+	await wait_until(func() -> bool: return anchor._links.position.y < -0.001, 3.0, "an answer from above")
+
+
+func test_moby_deep_chest_gives_and_takes() -> void:
+	var chest := await enter("DeepChest") as MobyDeepChest
+	await stand(chest, Vector3(0, 0, 1.1))
+	await use(_handle(chest, "Open"), "the chest")
+	check(chest.is_open, "it stayed shut")
+	await wait_until(func() -> bool: return chest._lid.rotation.x < -1.8, 3.0, "the lid")
+	await use(chest._heap, "the hoard")
+	check(Hands.has(chest, "moby_deep_find"), "nothing was taken")
+	equal(chest.taken.size(), 1, "things taken")
+	await use(chest._heap, "the hoard again")
+	check(not Hands.has(chest, "moby_deep_find") and chest.taken.is_empty(), "it was not put back")
+	for thing: Dictionary in MobyDeepChest.THINGS:
+		var held := MobyDeepChest.find(thing)
+		check(held.get_child_count() > 0, thing.id + " has no shape")
+		held.free()
+	var state := chest.capture()
+	chest._turn(false)
+	chest.restore(JSON.parse_string(JSON.stringify(state)))
+	check(chest.is_open, "it forgot that it was open")
+
+
+func test_moby_deep_irons() -> void:
+	var irons := await enter("DeepIrons") as MobyDeepIrons
+	await stand(irons, Vector3(0.2, 0, -1.3))
+	await use(_handle(irons, "Take"), "a harpoon")
+	check(Hands.has(irons, "moby_deep_iron"), "no harpoon in hand")
+	equal(irons.left, 1, "harpoons left")
+	await use(_handle(irons, "Take"), "the sand")
+	equal(irons.left, 2, "harpoons after planting it again")
+
+
+func test_moby_deep_orb_is_woven() -> void:
+	var orb := await enter("DeepCastaway") as MobyDeepCastaway
+	await stand(orb, Vector3(0, 0, -1.4))
+	await use(_handle(orb, "Set"), "the treadle")
+	equal(orb.rows, 1, "rows laid")
+	check(orb._row >= 0.0, "no row is being laid")
+	orb._row = -1.0
+	_run(orb, MobyDeepCastaway.BY_ITSELF + 1.0)
+	check(orb._row >= 0.0, "it never goes by itself")
+	equal(orb.rows, 1, "rows laid by the player")
+
+
+func test_moby_deep_adrift() -> void:
+	var post := await enter("DeepAdrift") as MobyDeepAdrift
+	var sea := await _sea()
+	await stand(post, Vector3(0, 0, 1.2))
+	await use(post._station, "the boat's stem")
+	check(post.is_adrift(), "still holding on")
+	_run(post, 12.0)
+	check(post._dome.visible, "no day")
+	check(post._station.view.position.y > 3.0, "did not rise")
+	equal(sea.above, 1.0, "what is heard up there")
+	_run(post, 31.0)
+	check(not post.is_adrift(), "the sea never took them down")
+	check(not post._dome.visible and sea.above == 0.0, "the day stayed")
+	await wait_until(func() -> bool: return game.player.station == null, 2.0, "the ground")
+	await settle()
+	await use(post._station, "the stem again")
+	_run(post, 9.0)
+	await press(&"leave")
+	check(not post.is_adrift() and not post._dome.visible, "could not leave")
+
+
+func test_moby_deep_pens_answer() -> void:
+	var pens := await enter("DeepPens") as MobyDeepPens
+	await stand_on(0, -10.2, 3.9)
+	await use(_handles(pens, "Touch")[0], "the sea pens")
+	await wait_until(func() -> bool: return pens.awake[0] > 0.9, 2.0, "the first bed")
+	await wait_until(func() -> bool: return pens.awake[1] > 0.4 and pens.awake[2] > 0.4 and pens.awake[3] > 0.3, 7.0, "the others to answer")
+
+
+func test_moby_deep_hat_and_lamps() -> void:
+	var hat := await enter("DeepHat") as MobyDeepHat
+	await stand(hat, Vector3(0, 0, -1.2))
+	await use(_handle(hat, "Lift"), "the hat")
+	check(hat._crab.visible, "nobody under the hat")
+	check(not hat.wander(), "it went while it was watched")
+	await wait_until(func() -> bool: return not hat._busy, 5.0, "the hat to come down")
+	await stand_on(0, 0, 2.5)
+	game.player.yaw = 0.0
+	await settle()
+	var was := hat.spot
+	check(hat.wander() and hat.spot != was, "it will not wander")
+	for name_: String in ["DeepTable", "DeepStreetLamp"]:
+		var one := await enter(name_)
+		await stand(one, Vector3(0.7, 0, 1.0))
+		await use(_handle(one, "Turn"), name_)
+		check(not one.get(&"lit"), name_ + " still burns")
+		one.call(&"restore", {"lit": true})
+		check(one.get(&"lit"), name_ + " did not come back")
+
+
+func test_moby_deep_small_things() -> void:
+	var fall := await enter("DeepFall")
+	equal(_handles(fall, "Rap").size(), 9, "ribs to rap on")
+	await stand(fall, Vector3(-0.7, 0, -0.2))
+	await use(_handles(fall, "Rap")[3], "a rib")
+	var shell := await enter("DeepShell")
+	await stand(shell, Vector3(0, 0, 1.1))
+	await use(_handle(shell, "Listen"), "the shell")
+	equal(Captions.showing(shell), "You can hear the street.", "what the shell says")
+	for id: String in ["DeepBottleNursery", "DeepBottleStairs", "DeepBottleSand"]:
+		var bottle := await enter(id)
+		await stand(bottle, Vector3(0, 0, 0.9))
+		await use(bottle.get_node(^"Document") as Interactable, id)
+		check(game.player.station != null, "could not read " + id)
+		await press(&"leave")
+		await wait_until(func() -> bool: return game.player.station == null, 2.0, "the letter put down")
+
+
+func test_moby_deep_squid_is_seen_once() -> void:
+	var sea := await _sea()
+	await stand_on(0, 0, 5)
+	game.player.yaw = -PI / 2.0 # East
+	await settle()
+	sea._down_for = MobyDeepSea.SQUID_AFTER + 1.0
+	await wait_until(sea.is_squid_up, 2.0, "the squid")
+	_run(sea, MobyDeepSea.SQUID_SECONDS + 1.0)
+	check(not sea.is_squid_up(), "it never went down")
+	_run(sea, 5.0)
+	check(not sea.is_squid_up(), "it came back")
+	equal(sea.capture(), {"squid": true}, "what is remembered")

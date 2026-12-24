@@ -1,0 +1,38 @@
+[gd_scene format=3]
+; built from 4ff584d0ac2766c24c8337b79d09cba4 as 2b91983887b80c406543b8832416345d
+
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moby/deep_table.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.35, 0.74, 0.78)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.52, 0.45, 0.48)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.56, 0.42, 0.08)
+
+[node name="MobyDeepTable" type="StaticBody3D" unique_id=233933969]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, -0.78)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65999997, -1.01)
+shape = SubResource("box_3")
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.78)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_1")
+size = Vector3(0.56, 1, 0.5)
+prompt = "Sit down"
