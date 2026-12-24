@@ -62,14 +62,14 @@ void fragment() {
 	inside *= step(abs(from.y), clamp(power * 3.0 - 0.6, 0.01, 1.0)) * step(abs(from.x), clamp(power * 6.0, 0.0, 1.0));
 	vec2 at = vec2(from.x, -from.y) * 0.5 + 0.5;
 	float tick = floor(TIME * 24.0);
-	at.x += (hash(vec2(floor(at.y * 90.0), tick)) - 0.5) * 0.05 * snow;
+	at.x += (hash(vec2(floor(at.y * 90.0), tick)) - 0.5) * 0.035 * snow;
 	at.x += sin(at.y * 9.0 + TIME * 2.0) * 0.02 * snow;
 	float slip = snow > 0.5 ? fract(TIME * 0.09) : 0.0; // The picture will not hold.
 	at.y = fract(at.y + slip);
 	float light = scene(at, TIME);
 	light = mix(light, scene(at - vec2(0.04, 0.0), TIME), 0.4); // A ghost beside everything.
 	float speck = hash(floor(at * vec2(190.0, 140.0)) + tick * 0.37);
-	light = mix(light, speck, 0.12 + snow * 0.7);
+	light = mix(light, speck, 0.04 + snow * 0.75);
 	light *= 0.8 + 0.2 * sin(from.y * 330.0);
 	light *= 0.9 + 0.2 * smoothstep(0.15, 0.0, abs(fract(at.y - TIME * 0.13) - 0.5));
 	vec3 glass = vec3(0.02, 0.026, 0.028);

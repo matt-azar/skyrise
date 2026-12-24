@@ -16,7 +16,7 @@ var _speaker: AudioStreamPlayer3D
 var _glow: OmniLight3D
 var _switch: Interactable
 var _aerial: Node3D
-var _tuned := 0.35
+var _tuned := 0.15
 var _power := 0.0
 var _said := 0
 

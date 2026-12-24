@@ -121,7 +121,7 @@ func _build_shutter() -> void:
 		rounded(Vector3(0.06, 2.1, 0.07), 0.012, Vector3(side * 1.77, 1.72, GLASS), WhiteRoomKit.DARK)
 	for i: int in SLATS:
 		var slat := pivot(Vector3(0, TOP, GLASS))
-		rounded(Vector3(3.5, SLAT - 0.008, 0.014), 0.006, Vector3.ZERO, "#6d7b83 r0.4 m0.4", slat)
+		rounded(Vector3(3.5, SLAT + 0.006, 0.014), 0.006, Vector3.ZERO, "#6d7b83 r0.4 m0.4", slat)
 		_slats.append(slat)
 	rounded(Vector3(0.5, 0.02, 0.03), 0.008, Vector3(0, -0.07, 0.02), WhiteRoomKit.GOLD, _slats[0])
 	_blocker = StaticBody3D.new()
