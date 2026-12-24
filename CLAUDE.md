@@ -138,6 +138,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.
+- A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.
 - `scripts/test`, `shots`, `bench`, `bake` and `generate` use their own data folder and never touch Matt's save. `./play` uses the real one.
 - dellpc's card is shared with other projects. Run anything that uses it under `flock ~/.cache/dinopark-agents/gpu.lock`. `SKYRISE_GPU=0` uses the built-in Intel graphics instead, which is fine for pictures but not for speed.

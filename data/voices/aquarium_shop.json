@@ -1,14 +1,14 @@
 {
 	"lines": {
-		"closing": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "The aquarium closes in fifteen minutes. Please make your way up."},
-		"closing_again": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "The aquarium closes in fifteen minutes."},
-		"feeding": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "It is nearly time to feed the reef. Visitors are welcome to help."},
-		"coat": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Would the owner of a yellow coat please come to the cloakroom. It is still raining."},
-		"party": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "If you have lost the rest of your party, please wait by the turtle. She will know."},
-		"lights": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Lights in the lower rooms are off for the comfort of the animals. They can see you perfectly well."},
-		"well": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "The Well is open. Please keep one hand on the rail."},
-		"count": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Keepers, the count is twenty-five. Please count again."},
-		"thanks": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Thank you for being so quiet today."},
-		"up": {"silent": true, "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Remember to come up slowly."}
+		"closing": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "The aquarium closes in fifteen minutes. Please make your way up."},
+		"closing_again": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "The aquarium closes in fifteen minutes."},
+		"feeding": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "It is nearly time to feed the reef. Visitors are welcome to help."},
+		"coat": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Would the owner of a yellow coat please come to the cloakroom. It is still raining."},
+		"party": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "If you have lost the rest of your party, please wait by the turtle. She will know."},
+		"lights": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Lights in the lower rooms are off for the comfort of the animals. They can see you perfectly well."},
+		"well": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "The Well is open. Please keep one hand on the rail."},
+		"count": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Keepers, the count is twenty-five. Please count again."},
+		"thanks": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Thank you for being so quiet today."},
+		"up": {"voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Remember to come up slowly."}
 	}
 }

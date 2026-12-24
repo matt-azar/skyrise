@@ -2,12 +2,12 @@
   "lines": {
     "ring_out": { "silent": true, "voice": "am_michael", "effect": "phone", "text": "It rings for a long time. It sounds like it is ringing in this building." },
     "busy": { "silent": true, "voice": "am_michael", "effect": "phone", "text": "Busy. That is this phone." },
-    "keepers": { "silent": true, "voice": "af_heart", "effect": "phone", "text": "Keepers' room. We're all out on the floor. Try us by hand." },
+    "keepers": { "voice": "af_heart", "effect": "phone", "text": "Keepers' room. We're all out on the floor. Try us by hand." },
     "keepers_2": { "silent": true, "voice": "af_heart", "effect": "phone", "text": "Somebody lifts it. Water runs in a sink. They put it down again, gently." },
-    "pumps": { "silent": true, "voice": "am_michael", "effect": "phone", "text": "Pump room. All three steady. You can stop calling, we'd ring if they weren't." },
-    "pumps_2": { "silent": true, "voice": "am_michael", "effect": "phone", "text": "Pump room. Is that the one upstairs? Tell the others the coat's nearly dry." },
-    "tickets": { "silent": true, "voice": "af_bella", "effect": "phone", "text": "Full Fathom, open every day. The next tour goes down when you do." },
-    "tickets_2": { "silent": true, "voice": "af_bella", "effect": "phone", "text": "Yes, one ticket. It's already under your name." },
+    "pumps": { "voice": "am_michael", "effect": "phone", "text": "Pump room. All three steady. You can stop calling, we'd ring if they weren't." },
+    "pumps_2": { "voice": "am_michael", "effect": "phone", "text": "Pump room. Is that the one upstairs? Tell the others the coat's nearly dry." },
+    "tickets": { "voice": "af_bella", "effect": "phone", "text": "Full Fathom, open every day. The next tour goes down when you do." },
+    "tickets_2": { "voice": "af_bella", "effect": "phone", "text": "Yes, one ticket. It's already under your name." },
     "well": { "silent": true, "voice": "am_michael", "effect": "phone", "text": "It is picked up at once. A long way down, water moves." },
     "well_2": { "silent": true, "voice": "am_michael", "effect": "phone", "text": "The line is open before you finish dialing." },
     "ten": { "silent": true, "voice": "af_heart", "effect": "phone", "text": "You hear a phone ring, and a room with this same hum in it." }

@@ -5,10 +5,22 @@ const CELL := 0.25
 const STEPS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
 
-func test_every_stop_loads_and_is_reachable() -> void:
-	await start_game()
-	var walked := 0 # The lowest level of the floor walked last.
+## One part for each floor, named by its lowest level and its id: "04_aquarium".
+func parts(_test: String) -> Array[String]:
+	var made: Array[String] = []
 	for stop: Dictionary in Building.stops():
+		if int(stop.get("storey", 0)) == 0:
+			made.append("%02d_%s" % [stop.level, stop.floor])
+	return made
+
+
+func test_every_stop_is_reachable(part: String) -> void:
+	await start_game()
+	var lowest := part.get_slice("_", 0).to_int()
+	var stops := Building.stops().filter(func(stop: Dictionary) -> bool:
+		return int(stop.level) - int(stop.get("storey", 0)) == lowest)
+	check(not stops.is_empty(), "no stops for %s" % part)
+	for stop: Dictionary in stops:
 		var level := int(stop.level)
 		if level != game.floors.level:
 			await ride_to(level)
@@ -18,8 +30,7 @@ func test_every_stop_loads_and_is_reachable() -> void:
 		check(Facts.has("floor_entered:%d" % level), "no floor_entered for level %d" % level)
 		equal(game.floors.get_child_count(), 1, "floors loaded at once")
 		check(_doorway_is_clear(level), "nobody can leave the elevator on level %d" % level)
-		if game.floors.base != walked:
-			walked = game.floors.base
+		if level == lowest:
 			await _check_reachable(stop)
 
 
