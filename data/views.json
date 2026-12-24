@@ -551,7 +551,19 @@
     { "name": "white_room_dark", "level": 21, "at": [-12.5, 1.67, -11], "yaw": 60, "pitch": -2 },
     { "name": "white_room_attempt_three", "level": 21, "at": [-18.8, 1.67, -9], "yaw": 215, "pitch": 5 },
     { "name": "white_room_attempt_two", "level": 21, "at": [-12, 1.67, 14], "yaw": 30, "pitch": 0 },
-    { "name": "white_room_attempt_one", "level": 21, "at": [-2.4, 1.67, 14], "yaw": 40, "pitch": -6 }
+    { "name": "white_room_attempt_one", "level": 21, "at": [-2.4, 1.67, 14], "yaw": 40, "pitch": -6 },
+    { "name": "white_room_capsule_door", "level": 21, "at": [2.6, 1.67, 9.2], "yaw": 222, "pitch": -6 },
+    { "name": "white_room_capsule_window", "level": 21, "at": [7.9, 1.67, 10.2], "yaw": 126, "pitch": -8 },
+    { "name": "white_room_capsule_near", "level": 21, "at": [5.6, 1.5, 10.5], "yaw": 174, "pitch": -4 },
+    { "name": "white_room_capsule_back", "level": 21, "at": [3.3, 1.6, 13.9], "yaw": 310, "pitch": -8 },
+    { "name": "white_room_capsule_feet", "level": 21, "at": [6.9, 0.7, 10.4], "yaw": 137, "pitch": -14 },
+    { "name": "white_room_capsule_inside", "level": 21, "at": [5.236, 1.54, 12.115], "yaw": 305, "pitch": -14 },
+    { "name": "white_room_capsule_inside_left", "level": 21, "at": [5.236, 1.54, 12.115], "yaw": 0, "pitch": -8 },
+    { "name": "white_room_capsule_inside_right", "level": 21, "at": [5.236, 1.54, 12.115], "yaw": 248, "pitch": -14 },
+    { "name": "white_room_capsule_store", "level": 21, "at": [18.6, 1.67, -5.6], "yaw": 28, "pitch": -6 },
+    { "name": "white_room_capsule_suit", "level": 21, "at": [6.4, 1.5, 11.0], "yaw": 246, "pitch": -12 },
+    { "name": "white_room_capsule_helmet", "level": 21, "at": [7.35, 1.62, 11.4], "yaw": 246, "pitch": -4 },
+    { "name": "white_room_capsule_boot", "level": 21, "at": [7.0, 1.0, 11.3], "yaw": 246, "pitch": -42 }
   ],
   "routes": [
     {"name": "hotel", "level": 22, "seconds": 16, "path": [[0, 1.67, 2.4, 180], [-5, 1.67, 7, 150], [-12, 1.67, 5.2, 120], [-13, 1.67, 9, 330], [-5, 1.67, 5.2, 270], [12, 1.67, 5.2, 230], [8.5, 1.67, 13, 60], [-8.5, 5.67, 12, 320], [-9, 5.67, -6, 300], [7, 5.67, -8, 80]]},

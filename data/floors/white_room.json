@@ -44,7 +44,11 @@
     {"id": "passage", "kind": "wr_passage", "at": [0, 14.8], "yaw": 180},
     {"id": "bed", "kind": "wr_bed", "at": [12.6, 13.55], "yaw": 180},
     {"id": "slab", "kind": "wr_slab", "at": [12.6, 9.7], "set": {"first": 3}},
-    {"id": "dark_slab", "kind": "wr_slab", "at": [-14, -14], "set": {"waits": true}}
+    {"id": "dark_slab", "kind": "wr_slab", "at": [-14, -14], "set": {"waits": true}},
+    {"id": "capsule", "kind": "wr_capsule", "at": [5.4, 12], "yaw": 125, "set": {"last": 1}},
+    {"id": "capsule_copy", "kind": "wr_capsule", "at": [17, -8.5], "yaw": 280, "set": {"first": 2, "tagged": true}},
+    {"id": "capsule_suit", "kind": "wr_capsule_suit", "at": [8, 11.7], "yaw": 246, "set": {"last": 0}},
+    {"id": "capsule_suit_hung", "kind": "wr_capsule_suit_hung", "at": [6.98, 1.62], "set": {"first": 1, "hanging": true}}
   ],
   "lights": [
     {"id": "suite_floor", "at": [4.3, 6.2], "y": 0.35, "size": [1.2, 0.3], "energy": 0.42, "range": 9, "color": "#e8f4ff", "panel": false, "repeat": {"count": [4, 2], "step": [3.45, 5.8]}},

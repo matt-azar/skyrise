@@ -9,11 +9,14 @@
 [ext_resource type="Material" path="res://art/materials/window_frame.tres" id="ext_7"]
 [ext_resource type="PackedScene" path="res://game/core/door.tscn" id="ext_8"]
 [ext_resource type="PackedScene" path="res://game/props/generated/wr_bed.tscn" id="ext_9"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_ceiling.tscn" id="ext_10"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_east.tscn" id="ext_11"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_west.tscn" id="ext_12"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_passage.tscn" id="ext_13"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_slab.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_capsule.tscn" id="ext_10"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_capsule_suit.tscn" id="ext_11"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_capsule_suit_hung.tscn" id="ext_12"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_ceiling.tscn" id="ext_13"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_east.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_west.tscn" id="ext_15"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_passage.tscn" id="ext_16"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_slab.tscn" id="ext_17"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(277, 165)
@@ -1549,28 +1552,46 @@ shape = SubResource("box_121")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="LightWest" parent="Props" unique_id=1827835651 instance=ExtResource("ext_12")]
+[node name="LightWest" parent="Props" unique_id=1827835651 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 0, 0)
 
-[node name="LightEast" parent="Props" unique_id=1827184429 instance=ExtResource("ext_11")]
+[node name="LightEast" parent="Props" unique_id=1827184429 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.62, 0, 0)
 
-[node name="LightCeiling" parent="Props" unique_id=1775864379 instance=ExtResource("ext_10")]
+[node name="LightCeiling" parent="Props" unique_id=1775864379 instance=ExtResource("ext_13")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 8.2)
 
-[node name="Passage" parent="Props" unique_id=1270214188 instance=ExtResource("ext_13")]
+[node name="Passage" parent="Props" unique_id=1270214188 instance=ExtResource("ext_16")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 14.8)
 
 [node name="Bed" parent="Props" unique_id=2085532467 instance=ExtResource("ext_9")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.6, 0, 13.55)
 
-[node name="Slab" parent="Props" unique_id=103713226 instance=ExtResource("ext_14")]
+[node name="Slab" parent="Props" unique_id=103713226 instance=ExtResource("ext_17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 9.7)
 first = 3
 
-[node name="DarkSlab" parent="Props" unique_id=745550924 instance=ExtResource("ext_14")]
+[node name="DarkSlab" parent="Props" unique_id=745550924 instance=ExtResource("ext_17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -14)
 waits = true
+
+[node name="Capsule" parent="Props" unique_id=1657463957 instance=ExtResource("ext_10")]
+transform = Transform3D(-0.57357645, 0, 0.819152, 0, 1, 0, -0.819152, 0, -0.57357645, 5.4, 0, 12)
+last = 1
+
+[node name="CapsuleCopy" parent="Props" unique_id=1615580048 instance=ExtResource("ext_10")]
+transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, 17, 0, -8.5)
+tagged = true
+first = 2
+
+[node name="CapsuleSuit" parent="Props" unique_id=1616161338 instance=ExtResource("ext_11")]
+transform = Transform3D(-0.40673664, 0, -0.9135454, 0, 1, 0, 0.9135454, 0, -0.40673664, 8, 0, 11.7)
+last = 0
+
+[node name="CapsuleSuitHung" parent="Props" unique_id=1927066316 instance=ExtResource("ext_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.98, 0, 1.62)
+hanging = true
+first = 1
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
