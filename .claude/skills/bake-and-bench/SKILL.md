@@ -19,6 +19,9 @@ Both need dellpc's graphics card. In the cloud, don't try: list the floor as sti
 3. **It worked only if the output says `baked FLOOR` and then `packed FLOOR`.** Packing compresses the light once, so nobody has to import it, and takes up to a few minutes. Check that `floors/FLOOR/light.res` isn't nearly empty.
 4. Take pictures and look at them: `scripts/shots --only=FLOOR`. Look for black patches, light leaking under walls, blotches, and seams between pieces of wall.
 5. Commit all three together: `lit.tscn`, `light.lmbake` and `light.res`. Never commit a `light.exr`. A floor merged from an older branch may still have one: run `scripts/pack_light`.
+6. Baking makes Godot rewrite some `.import` files under `art/`. Undo those with `git checkout -- "art/*.import"` before you commit.
+
+Don't bake a floor again without a reason. Baking the same data gives slightly different files, and every version stays in the repository for good.
 
 A floor needs baking again after a change to its data, to `floor.tscn`, or to any prop scene it uses. The game warns "Floor X changed since it was baked" and shows it without baked light. After changing only a material's color there is no warning, but bake it anyway.
 

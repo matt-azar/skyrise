@@ -45,6 +45,9 @@ func _pack(folder: String) -> String:
 	var size := Vector2i(picture.get_width(), picture.get_height() / count)
 	if users == 0 or size != Vector2i(data.lightmap_textures[0].get_width(), data.lightmap_textures[0].get_height()):
 		return "light.exr and light.lmbake do not fit together"
+	var mended := _mend(picture)
+	if mended > 0:
+		print("mended %d broken pixels" % mended)
 	var layers: Array[Image] = []
 	for i: int in count:
 		var layer := picture.get_region(Rect2i(Vector2i(0, i * size.y), size))
@@ -64,3 +67,42 @@ func _pack(folder: String) -> String:
 	DirAccess.remove_absolute(source)
 	DirAccess.remove_absolute(source + ".import")
 	return ""
+
+
+## A bake now and then leaves pixels that are not numbers. They show as black or
+## glaring patches, so this fills them in from the good ones around them.
+func _mend(image: Image) -> int:
+	var found := false
+	for word: int in image.get_data().to_int32_array(): # Two half floats in each.
+		if (word & 0x7c00) == 0x7c00 or (word & 0x7c000000) == 0x7c000000:
+			found = true
+			break
+	if not found:
+		return 0
+	var broken: Dictionary[Vector2i, bool] = {}
+	for y: int in image.get_height():
+		for x: int in image.get_width():
+			var color := image.get_pixel(x, y)
+			if not (is_finite(color.r) and is_finite(color.g) and is_finite(color.b)):
+				broken[Vector2i(x, y)] = true
+	var count := broken.size()
+	var whole := Rect2i(Vector2i.ZERO, image.get_size())
+	while not broken.is_empty():
+		var filled: Dictionary[Vector2i, Color] = {}
+		for at: Vector2i in broken:
+			var sum := Color(0, 0, 0, 0)
+			var near := 0
+			for dy: int in [-1, 0, 1]:
+				for dx: int in [-1, 0, 1]:
+					var beside := at + Vector2i(dx, dy)
+					if whole.has_point(beside) and not broken.has(beside):
+						sum += image.get_pixelv(beside)
+						near += 1
+			if near > 0:
+				filled[at] = sum / near
+		if filled.is_empty():
+			break
+		for at: Vector2i in filled:
+			image.set_pixelv(at, filled[at])
+			broken.erase(at)
+	return count
