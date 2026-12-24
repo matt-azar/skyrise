@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 481bb0dd18ca0ec882685c4cd51033bb as b115694ce8873d8d01918f7e444649ad
+
+[ext_resource type="Script" path="res://game/props/diner/counter_hook.gd" id="ext_1"]
+
+[node name="DinerCounterHook" type="StaticBody3D" unique_id=1951621143]
+script = ExtResource("ext_1")

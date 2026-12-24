@@ -68,7 +68,9 @@ var _holder: Node3D
 var _reader: Thread
 var _to_come: Array[Piece] = []
 var _storeys: PackedFloat32Array # How high each of the floor's storeys starts.
-var _lightmap: Node
+var _lightmap: LightmapGI
+var _grid: Dictionary # For LampLight, or empty.
+var _lamp_light: LampLight
 var _clearing := false
 var _old: Node3D # Out of the tree, and being freed.
 var _is_reading := false
@@ -94,7 +96,8 @@ class Piece:
 class Reading:
 	var holder: Node3D
 	var root: Node3D
-	var lightmap: Node
+	var lightmap: LightmapGI
+	var grid: Dictionary
 	var is_stale := false
 	var pieces: Array[Piece] = []
 	var kept: Array[Resource] = [] # Read ahead for the props to find as they come in.
@@ -136,6 +139,7 @@ static func containing(node: Node) -> FloorManager:
 
 func _ready() -> void:
 	get_tree().process_frame.connect(_frame.emit)
+	Settings.graphics_changed.connect(_on_graphics_changed)
 
 
 ## Leaves the floor that is coming as it is, because the game is closing.
@@ -324,6 +328,7 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	_begin_slice(RIDE_BUDGET if riding or _is_swap else BUDGET)
 	level = new_level
 	base = Building.base_of(new_level)
+	Visited.here = new_level
 	coming.emit()
 	_holder = found.holder
 	floor_root = found.root
@@ -332,6 +337,7 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	_holder.process_mode = Node.PROCESS_MODE_DISABLED # Nothing runs until all is there.
 	_to_come = found.pieces
 	_lightmap = found.lightmap
+	_grid = found.grid
 	add_child(_holder)
 	var awake: Array[Node] = []
 	if _is_swap:
@@ -369,10 +375,14 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 		hidden = _hide_pieces(awake)
 		await _breathe(true)
 	if _lightmap != null: # It looks for its meshes once, as it comes in.
-		_holder.add_child(_lightmap)
-		_lightmap.owner = _holder
+		var lightmap := _lightmap
 		_lightmap = null
+		_holder.add_child(lightmap)
+		lightmap.owner = _holder
 		await _breathe(true)
+		if not _grid.is_empty():
+			await _spare_lamps(lightmap)
+			await _breathe(true)
 	if _is_swap:
 		_doing = "showing"
 		await _show_pieces(hidden)
@@ -400,6 +410,29 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	return true
+
+
+func _spare_lamps(lightmap: LightmapGI) -> void:
+	_lamp_light = LampLight.start(floor_root, lightmap, _grid)
+	_grid = {}
+	for thing: Node in get_tree().root.find_children("*", "GeometryInstance3D", true, false):
+		if is_instance_valid(thing) and thing.is_inside_tree():
+			_lamp_light.take_in(thing as GeometryInstance3D)
+			await _breathe()
+	_lamp_light.take_lamps()
+
+
+func _on_graphics_changed() -> void:
+	if not is_complete: # The next floor asks for itself.
+		return
+	var lightmap := floor_root.get_node_or_null(^"../Lightmap") as LightmapGI
+	if is_instance_valid(_lamp_light): # Afresh, as each choice has its own idea of long.
+		_lamp_light.stop()
+	_lamp_light = null
+	if LampLight.wanted(String(Building.stop_at(level).floor)) and lightmap != null and lightmap.light_data != null:
+		_grid = LampLight.grid(LampLight.lamps_of(floor_root), lightmap.light_data.get(&"probe_data"))
+		_begin_slice(1 << 40) # All at once: the player is looking at a menu.
+		_spare_lamps(lightmap)
 
 
 ## Baked light makes the card prepare everything in view once more, which is a long
@@ -476,10 +509,13 @@ static func _read(floor_id: String) -> Reading:
 				found.holder = null
 	if found.holder != null:
 		found.root = found.holder.get_node(^"Floor") as Node3D
-		found.lightmap = found.holder.get_node_or_null(^"Lightmap")
+		found.lightmap = found.holder.get_node_or_null(^"Lightmap") as LightmapGI
 		if found.lightmap != null:
 			found.lightmap.owner = null
 			found.holder.remove_child(found.lightmap)
+			var light := found.lightmap.light_data
+			if light != null and LampLight.wanted(floor_id):
+				found.grid = LampLight.grid(LampLight.lamps_of(found.root), light.get(&"probe_data"))
 	else:
 		var scene := load(Building.scene_path(floor_id)) as PackedScene
 		if scene == null:
@@ -560,6 +596,7 @@ func follow(player: Player) -> void:
 
 ## Call when the player can see the floor.
 func announce() -> void:
+	Visited.here = level
 	Facts.announce(&"floor_entered", str(level), {"floor": Building.stop_at(level).floor})
 	floor_entered.emit(level)
 

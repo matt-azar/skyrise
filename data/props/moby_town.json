@@ -145,7 +145,7 @@
       {"size": [0.0319, 0.0806, 0.0319], "at": [3.7402, 2.3294, 0.4995], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0072, 0.0363], [0.0159, 0.0806], [0, 0.0806]], "sides": 5},
       {"size": [0.0259, 0.0656, 0.0259], "at": [3.8368, 2.3444, 0.5101], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0058, 0.0295], [0.013, 0.0656], [0, 0.0656]], "sides": 5},
       {"size": [0.0247, 0.1565, 0.0247], "at": [4.0875, 2.2535, 0.4878], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0056, 0.0704], [0.0124, 0.1565], [0, 0.1565]], "sides": 5},
-      {"size": [1.15, 0.02, 0.2], "at": [3.4, 0, 0.18], "material": "#5c6062 r0.9", "solid": false},
+      {"size": [1.15, 0.02, 0.2], "at": [3.4, 0, 0.1785], "material": "#5c6062 r0.9", "solid": false},
       {"size": [0.05, 3.1, 0.06], "at": [5.2, 0.2, 0.14], "material": "#4b4f52 r0.55 m0.3", "solid": false},
       {"size": [0.12, 0.05, 0.02], "at": [5.2, 1.6, 0.11], "material": "#4b4f52 r0.55 m0.3", "solid": false},
       {"size": [10.4, 0.24, 0.6], "at": [0, 0, 0], "material": "#4b4f52 r0.55 m0.3", "radius": 0.03, "solid": false, "shape": "tube", "points": [[5.2, 0.24, 0.14], [5.2, 0.1, 0.18], [5.2, 0.04, 0.3]], "sides": 8},
@@ -403,7 +403,7 @@
       {"size": [0.02, 0.0654, 0.02], "at": [1.2499, 2.3446, 0.5132], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0045, 0.0294], [0.01, 0.0654], [0, 0.0654]], "sides": 5},
       {"size": [0.0187, 0.0683, 0.0187], "at": [1.4684, 2.3417, 0.4909], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0042, 0.0307], [0.0094, 0.0683], [0, 0.0683]], "sides": 5},
       {"size": [0.0202, 0.0793, 0.0202], "at": [1.5309, 2.3307, 0.4924], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0045, 0.0357], [0.0101, 0.0793], [0, 0.0793]], "sides": 5},
-      {"size": [1.05, 0.02, 0.2], "at": [1, 0, 0.18], "material": "#5c6062 r0.9", "solid": false},
+      {"size": [1.05, 0.02, 0.2], "at": [1, 0, 0.1785], "material": "#5c6062 r0.9", "solid": false},
       {"size": [0.09, 1.38, 0.05], "at": [-3.845, 0.88, 0.105], "material": "#24292b r0.75", "solid": false},
       {"size": [0.09, 1.38, 0.05], "at": [-2.155, 0.88, 0.105], "material": "#24292b r0.75", "solid": false},
       {"size": [1.86, 0.11, 0.07], "at": [-3, 2.2, 0.115], "material": "#24292b r0.75", "solid": false},
@@ -505,7 +505,7 @@
       {"size": [0.0306, 0.1068, 0.0306], "at": [0.3468, 2.3032, 0.5074], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0069, 0.048], [0.0153, 0.1068], [0, 0.1068]], "sides": 5},
       {"size": [0.0317, 0.1873, 0.0317], "at": [0.5272, 2.2227, 0.4887], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0071, 0.0843], [0.0159, 0.1873], [0, 0.1873]], "sides": 5},
       {"size": [0.032, 0.1851, 0.032], "at": [0.5856, 2.2249, 0.5083], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0072, 0.0833], [0.016, 0.1851], [0, 0.1851]], "sides": 5},
-      {"size": [1.05, 0.02, 0.2], "at": [0.05, 0, 0.18], "material": "#5c6062 r0.9", "solid": false},
+      {"size": [1.05, 0.02, 0.2], "at": [0.05, 0, 0.1785], "material": "#5c6062 r0.9", "solid": false},
       {"size": [0.32, 0.22, 0.012], "at": [0.95, 1.45, 0.086], "material": "#9a7a3e r0.4 m0.85", "solid": false},
       {"size": [0.03, 0.14, 0.26], "at": [0.75, 0, 0.24], "material": "#26282a r0.6 m0.6", "solid": false},
       {"size": [0.24, 0.012, 0.02], "at": [0.75, 0.13, 0.24], "material": "#26282a r0.6 m0.6", "solid": false}
@@ -1182,7 +1182,7 @@
       {"size": [0.022, 0.0691, 0.022], "at": [0.5215, 0.4309, 0.2923], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0049, 0.0311], [0.011, 0.0691], [0, 0.0691]], "sides": 5}
     ]},
     "moby_town_elijah": {"merge": true, "script": "res://game/props/moby/town_elijah.gd", "boxes": [
-      {"size": [1.36, 0.72, 0.03], "at": [0, 1.12, 0], "material": "#15130f r0.55", "solid": false},
+      {"size": [1.36, 0.72, 0.03], "at": [0, 1.12, -0.0015], "material": "#15130f r0.55", "solid": false},
       {"size": [1.44, 0.05, 0.05], "at": [0, 1.82, 0.01], "material": "moby_beam", "solid": false},
       {"size": [1.44, 0.05, 0.05], "at": [0, 1.09, 0.01], "material": "moby_beam", "solid": false},
       {"size": [0.05, 0.75, 0.05], "at": [-0.7, 1.1, 0.01], "material": "moby_beam", "solid": false},
@@ -1354,7 +1354,7 @@
       {"size": [0.45, 2, 0.85], "at": [1.53, 0, 0], "material": "moby_brick"},
       {"size": [3.5, 1.95, 0.85], "at": [0, 1.95, 0], "material": "moby_brick", "solid": false},
       {"size": [2.62, 1.95, 0.12], "at": [0, 0, -0.36], "material": "#17120f r1", "solid": false},
-      {"size": [3.5, 0.06, 1.25], "at": [0, 0, 0.2], "material": "#5c6062 r0.9", "solid": false},
+      {"size": [3.5, 0.06, 1.25], "at": [0, 0, 0.1985], "material": "#5c6062 r0.9", "solid": false},
       {"size": [3.7, 0.14, 1.05], "at": [0, 1.84, 0.08], "material": "moby_beam", "solid": false},
       {"size": [3.5, 0.5, 0.5], "at": [0, 0, -0.17], "material": "none"},
       {"size": [2.5, 0.04, 0.04], "at": [0, 1.52, 0.1], "material": "#26282a r0.6 m0.6", "solid": false},
@@ -1374,7 +1374,7 @@
     ]},
     "moby_town_counter": {"merge": true, "boxes": [
       {"size": [6.2, 0.06, 0.66], "at": [0, 0.94, 0], "material": "moby_beam"},
-      {"size": [6.1, 0.94, 0.05], "at": [0, 0, -0.26], "material": "moby_board"},
+      {"size": [6.1, 0.94, 0.05], "at": [0.0015, 0, -0.26], "material": "moby_board"},
       {"size": [0.06, 0.94, 0.5], "at": [-3.02, 0, 0], "material": "moby_beam", "solid": false},
       {"size": [0.06, 0.94, 0.5], "at": [-1.5, 0, 0], "material": "moby_beam", "solid": false},
       {"size": [0.06, 0.94, 0.5], "at": [0, 0, 0], "material": "moby_beam", "solid": false},
@@ -1466,7 +1466,7 @@
     ]},
     "moby_town_settle": {"merge": true, "seats": [{"at": [-0.42, 0.47, 0.05], "size": [0.75, 0.7, 0.5]}, {"at": [0.42, 0.47, 0.05], "size": [0.75, 0.7, 0.5]}], "boxes": [
       {"size": [1.7, 0.05, 0.45], "at": [0, 0.42, 0.03], "material": "moby_beam"},
-      {"size": [1.7, 1.3, 0.04], "at": [0, 0, -0.2], "material": "moby_board"},
+      {"size": [1.7, 1.3, 0.04], "at": [0.0015, 0, -0.2], "material": "moby_board"},
       {"size": [1.7, 0.4, 0.03], "at": [0, 0, 0.22], "material": "moby_board", "solid": false},
       {"size": [0.48, 1.3, 0.05], "at": [-0.86, 0, 0], "material": "moby_beam", "turn": [0, -90, 0], "shape": "prism", "points": [[-0.24, 0], [0.24, 0], [0.24, 0.62], [0.06, 0.74], [0, 1.3], [-0.24, 1.3]]},
       {"size": [0.48, 1.3, 0.05], "at": [0.86, 0, 0], "material": "moby_beam", "turn": [0, -90, 0], "shape": "prism", "points": [[-0.24, 0], [0.24, 0], [0.24, 0.62], [0.06, 0.74], [0, 1.3], [-0.24, 1.3]]}
@@ -1493,7 +1493,7 @@
       {"size": [1.2, 0.03, 0.24], "at": [0, 1.64, -0.08], "material": "moby_beam", "solid": false},
       {"size": [1.2, 0.03, 0.24], "at": [0, 2, -0.08], "material": "moby_beam", "solid": false},
       {"size": [1.35, 0.06, 0.32], "at": [0, 2.2, -0.06], "material": "moby_beam", "solid": false},
-      {"size": [1.24, 1.3, 0.02], "at": [0, 0.9, -0.2], "material": "moby_board", "solid": false},
+      {"size": [1.24, 1.3, 0.02], "at": [0, 0.9, -0.2015], "material": "moby_board", "solid": false},
       {"size": [0.55, 0.62, 0.02], "at": [-0.3, 0.12, 0.215], "material": "moby_beam", "solid": false},
       {"size": [0.03, 0.03, 0.03], "at": [-0.06, 0.45, 0.235], "material": "#26282a r0.6 m0.6", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.55, 0.62, 0.02], "at": [0.3, 0.12, 0.215], "material": "moby_beam", "solid": false},
@@ -1814,7 +1814,7 @@
       {"size": [0.36, 1.9, 0.1], "at": [-0.5323, 0, 0.514], "material": "none", "turn": [0, 314, 0]}
     ]},
     "moby_town_mail": {"merge": true, "script": "res://game/props/moby/town_mail.gd", "boxes": [
-      {"size": [1.9, 1.3, 0.03], "at": [0, 0.75, -0.14], "material": "moby_board", "solid": false},
+      {"size": [1.9, 1.3, 0.03], "at": [0.0015, 0.75, -0.14], "material": "moby_board", "solid": false},
       {"size": [1.9, 0.035, 0.3], "at": [0, 0.75, 0], "material": "moby_beam", "solid": false},
       {"size": [1.9, 0.035, 0.3], "at": [0, 1.38, 0], "material": "moby_beam", "solid": false},
       {"size": [1.9, 0.035, 0.3], "at": [0, 2.02, 0], "material": "moby_beam", "solid": false},

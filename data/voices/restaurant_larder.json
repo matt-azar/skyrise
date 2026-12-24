@@ -1,0 +1,13 @@
+{
+  "lines": {
+    "oyster": { "voice": "bm_daniel", "effect": "tape", "text": "Put the point of the knife in at the hinge and press gently. If you have to push hard, try another place." },
+    "ice": { "voice": "bm_daniel", "effect": "tape", "text": "Take the big slabs off the block with the saw first. Use the chisel for the rest." },
+    "lobsters": { "voice": "bm_daniel", "effect": "tape", "text": "The lobsters are not for the kitchen. Give them one mussel at a time." },
+    "sea": { "voice": "bm_daniel", "effect": "tape", "text": "I was a ship's cook for forty years before I came here. I still like a cold room." },
+    "guest": { "voice": "bm_daniel", "effect": "tape", "text": "Table seven has ordered oysters again tonight. Please open six." },
+    "tube_first": { "voice": "bm_daniel", "effect": "speaker", "text": "This is Gaspard. The oysters are in the crate, and the knife is on the bench." },
+    "tube_oysters": { "voice": "bm_daniel", "effect": "speaker", "text": "The oysters have gone up. Now the ice for the sorbet can be carved." },
+    "tube_both": { "voice": "bm_daniel", "effect": "speaker", "text": "The oysters and the sorbet have both gone up. Please shut the ice chest when you leave." },
+    "tube_star": { "voice": "bm_daniel", "effect": "speaker", "text": "I heard about the third star. Well done." }
+  }
+}

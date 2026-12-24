@@ -1,0 +1,63 @@
+{
+  "tables": {
+    "1": { "at": [-9.5, 7.6], "seats": 2, "is": ["wall", "music"] },
+    "2": { "at": [-5.0, 7.6], "seats": 4, "is": ["wall"] },
+    "3": { "at": [5.0, 7.6], "seats": 2, "is": ["wall", "kitchen"] },
+    "4": { "at": [9.5, 7.6], "seats": 4, "is": ["wall", "kitchen"] },
+    "5": { "at": [-9.5, 12.8], "seats": 2, "is": ["window", "music"] },
+    "6": { "at": [-4.8, 12.8], "seats": 4, "is": ["window"] },
+    "7": { "at": [0, 12.8], "seats": 1, "is": ["window"] },
+    "8": { "at": [4.8, 12.8], "seats": 2, "is": ["window"] },
+    "9": { "at": [9.5, 12.8], "seats": 6, "is": ["window"] },
+    "10": { "at": [0, 9.6], "seats": 6, "is": [] }
+  },
+  "beside": [[1, 2], [1, 5], [2, 6], [2, 10], [3, 10], [3, 4], [3, 8], [4, 9], [5, 6], [6, 7], [6, 10], [7, 8], [7, 10], [8, 9], [8, 10]],
+  "parties": [
+    {
+      "id": "wedding", "name": "Wedding party", "guests": 6, "course": "souffle",
+      "ask": "We are a wedding party of six.",
+      "wishes": [{ "seats": 6, "or": "This table is too small for six." }]
+    },
+    {
+      "id": "brothers", "name": "Brothers Lenz", "guests": 2, "course": "duck",
+      "ask": "My brother and I are not on speaking terms. Please give us a table for four, so that we can sit at opposite corners.",
+      "wishes": [{ "seats": 4, "exactly": true, "or": "They asked for a table for four." }]
+    },
+    {
+      "id": "professor", "name": "Professor Ohm", "guests": 1, "course": "consomme",
+      "ask": "I am expecting a comet at half past nine and should like a table by the window.",
+      "wishes": [{ "is": "window", "or": "This table is not by a window." }]
+    },
+    {
+      "id": "contessa", "name": "The Contessa", "guests": 2, "course": "cheese",
+      "ask": "I dine with my parrot. Please seat us away from the music, which makes him sing, and from the windows, which frighten him.",
+      "wishes": [
+        { "not": "music", "or": "This table is too near the violin." },
+        { "not": "window", "or": "This table is by a window." }
+      ]
+    },
+    {
+      "id": "thrales", "name": "The Thrales", "guests": 2, "course": "sole",
+      "ask": "My husband likes his soup very hot. Please seat us near the kitchen.",
+      "wishes": [{ "is": "kitchen", "or": "This table is too far from the kitchen." }]
+    },
+    {
+      "id": "colonel", "name": "Colonel Poole", "guests": 1, "course": "oysters", "telephone": true,
+      "ask": "I should like to sit with a wall behind me.",
+      "wishes": [{ "is": "wall", "or": "There is no wall behind this table." }]
+    },
+    {
+      "id": "blanc", "name": "Madame Blanc", "guests": 1, "course": "sorbet", "telephone": true,
+      "ask": "Please leave one of the tables beside mine empty.",
+      "wishes": [{ "beside": "nobody", "or": "All the tables beside this one are taken." }]
+    },
+    {
+      "id": "finch", "name": "Miss Finch", "guests": 1, "course": "oysters", "telephone": true,
+      "ask": "I should like to have neighbors, but not Colonel Poole.",
+      "wishes": [
+        { "beside": "somebody", "or": "The tables beside this one are all empty." },
+        { "apart": "colonel", "or": "Colonel Poole is at the next table." }
+      ]
+    }
+  ]
+}

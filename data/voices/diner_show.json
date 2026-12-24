@@ -1,0 +1,40 @@
+{
+  "lines": {
+    "beside_1": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Do you want the other fork?"
+    },
+    "beside_2": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "I've seen this one."
+    },
+    "beside_3": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Look, up there."
+    },
+    "beside_4": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Are you cold? There's a blanket in the back."
+    },
+    "beside_5": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Eat your half. I had mine."
+    },
+    "beside_6": {
+      "voice": "am_michael",
+      "effect": "speaker",
+      "speed": 0.85,
+      "text": "Next Friday, then."
+    }
+  }
+}

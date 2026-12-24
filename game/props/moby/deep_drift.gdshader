@@ -11,9 +11,16 @@ uniform vec3 room = vec3(10.0, 5.0, 10.0);
 uniform bool stays = false;
 uniform float size = 0.0035;
 
+uniform vec4 dry[3]; // Rooms with no water in them: the middle, x and z, and half their size
+
 varying vec3 shown;
 
 bool in_sea(vec3 at) {
+	for (int i = 0; i < 3; i++) {
+		if (abs(at.x - dry[i].x) < dry[i].z + 0.02 && abs(at.z - dry[i].y) < dry[i].w + 0.02 && at.y < bed + 2.95) {
+			return false;
+		}
+	}
 	bool south = abs(at.x) < 19.8 && at.z > 1.55 && at.z < 14.8;
 	bool stairs = at.x > 10.2 && at.x < 19.8 && at.z > -4.8 && at.z < 1.6;
 	return (south || stairs) && at.y > bed + 0.05 && at.y < bed + 5.5;

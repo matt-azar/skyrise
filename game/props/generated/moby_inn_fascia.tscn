@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8682479f92f33266cf0f255e96a6f61a as 31be4bf94a553b20957c7b0f15ff6ebd
+; built from e9dab68ffe589507cc7b0599dfeebfda as db86036ad54e62517f364da2d0d47f9f
 
 [ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/moby_board.tres" id="ext_2"]
@@ -23,5 +23,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.19, 0)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 2.5, 0)
 mesh = SubResource("box_2")

@@ -14,7 +14,7 @@ var _lower: Node3D
 var _falls: Node3D
 var _hand: Node3D
 var _next := 0.0
-var _load := AnimatableBody3D.new()
+var _load: AnimatableBody3D
 var _told := false
 
 
@@ -52,6 +52,7 @@ func _ready() -> void:
 	tube([Vector3(0.06, 4.5, 0), Vector3(0.42, 2.9, 0.12), Vector3(0.72, 1.1, 0.06)], 0.009, "#a08a62 r0.95")
 	_hand = pivot(Vector3(0.62, 1.6, 0.09))
 	_station = station("Haul on the tackle", "[Space]  Hold to haul      [Esc]  Leave it", Vector3(0.4, 1.1, 0.4), Vector3(0.72, 1.15, 0.05), Vector3(0.95, 1.6, 1.35), Vector3(0.05, 1.35, 0))
+	_load = AnimatableBody3D.new()
 	add_child(_load)
 	_load.sync_to_physics = false
 	Blocks.add_shape(_load, "Shape", Vector3(0.74, 0.5, 0.5), Vector3(0, 0.25, 0))

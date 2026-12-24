@@ -16,7 +16,6 @@ const PLATES: Array[Vector3] = [Vector3(0, TOP, -0.98), Vector3(-0.36, TOP, -0.6
 const MOUTHFULS: Array[int] = [6, 5, 5, 3, 7, 7, 2]
 const PANTRY := Vector3(-1.7, 1.45, -2.7) ## The blinds he whispers through.
 const SUSAN_STOPS := 6
-const BEEF := "#5a2c20 r0.75"
 
 @export var bell_after := 1.2
 
@@ -40,13 +39,20 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, PANTRY, -2.0)
 	_voice.earshot = 7.0
 	for i: int in PLATES.size():
-		var helping := pivot(PLATES[i] + Vector3(0, 0.014, 0))
+		var helping := pivot(PLATES[i] + Vector3(0, 0.006, 0))
 		helping.rotation.y = i * 1.1
-		part(HotelParts.shared("moby_helping", _helping), Vector3.ZERO, helping)
+		part(MobyMess.thing("helping"), Vector3.ZERO, helping)
 		_food.append(helping)
 		_bites.append(handle("Take a mouthful", Vector3(0.24, 0.09, 0.24), PLATES[i] + Vector3(0, 0.04, 0), _eat.bind(i)))
-	for mesh: ArrayMesh in [HotelParts.shared("moby_joint", _joint), HotelParts.shared("moby_baron", _baron)]:
-		_joints.append(part(mesh, Vector3(0.04, TOP, -0.44) if _joints.is_empty() else Vector3(0.0, TOP, -0.46)))
+	for big: bool in [false, true]:
+		var dish := pivot(Vector3(0.0 if big else 0.04, TOP, -0.45))
+		part(HotelParts.shared("moby_dish %s" % big, _dish.bind(big)), Vector3.ZERO, dish)
+		var meat := part(MobyMess.thing("baron" if big else "joint"), Vector3(0, 0.016 if big else 0.011, 0), dish)
+		meat.rotation.y = -0.5 # The cut end is toward the foot of the table.
+		_joints.append(dish)
+	MobyMess.lay(self, [Vector4(-0.36, TOP, -0.62, -90), Vector4(0.36, TOP, -0.62, 90), Vector4(0, TOP, 0.98, 0), Vector4(-0.36, TOP, 0.5, -90), Vector4(0.36, TOP, 0.5, 90)])
+	MobyMess.lay(self, [Vector4(0, TOP, -0.98, 180)], 0.165, true) # Ahab's are ivory.
+	part(MobyMess.thing("carver"), Vector3(0.02, TOP, -0.755)).rotation.y = 1.5
 	_make_susan()
 	FloorManager.when_complete(_find_seats)
 	FloorManager.when_complete(_listen)
@@ -88,23 +94,11 @@ func _sat_down(index: int) -> void:
 		_voice.speak("moby_cabin/seat_" + PLACES[index])
 
 
-static func _helping() -> Array:
-	return [HotelParts.turned(HotelParts.box(0.1, 0.018, 0.06, -0.015, 0, 0, BEEF, 0.008), Vector3(0, 14, 0)), HotelParts.turned(HotelParts.box(0.09, 0.016, 0.055, 0.0, 0.014, 0.015, "#6b372a r0.75", 0.007), Vector3(4, -18, 0)),
-		HotelParts.box(0.1, 0.006, 0.012, -0.015, 0.012, -0.027, "#d8c9a4 r0.6", 0.003), [Shapes.sphere(Vector3(0.05, 0.04, 0.045), Blocks.material("#b99b62 r0.8"), 10), Transform3D(Basis.IDENTITY, Vector3(0.05, 0.02, -0.04))],
-		[Shapes.sphere(Vector3(0.045, 0.036, 0.04), Blocks.material("#b99b62 r0.8"), 10), Transform3D(Basis.IDENTITY, Vector3(0.015, 0.018, -0.056))]]
-
-
-static func _joint() -> Array:
-	return [HotelParts.lathe([Vector2(0.02, 0.0), Vector2(0.15, 0.004), Vector2(0.19, 0.02), Vector2(0.185, 0.024), Vector2(0.14, 0.01), Vector2(0, 0.01)], 0, 0, 0, "#7d7f80 r0.45 m0.8", Vector2(1.0, 0.72)),
-		HotelParts.box(0.2, 0.09, 0.13, 0, 0.012, 0, BEEF, 0.04), HotelParts.box(0.205, 0.02, 0.1, 0, 0.086, 0, "#cdb98a r0.55", 0.009), HotelParts.turned(HotelParts.cylinder(0.026, 0.3, 0.03, -0.09, 0, "#ddd2b8 r0.5"), Vector3(0, 0, 84))]
-
-
-## “A great baron of salt-junk, seemingly quarried out of the solid ox.”
-static func _baron() -> Array:
-	return [HotelParts.lathe([Vector2(0, 0), Vector2(0.2, 0.002), Vector2(0.235, 0.04), Vector2(0.222, 0.042), Vector2(0.19, 0.016), Vector2(0, 0.016)], 0, 0, 0, "moby_timber_loose"),
-		HotelParts.turned(HotelParts.box(0.31, 0.19, 0.21, 0, 0.02, 0, BEEF, 0.06), Vector3(0, 12, 0)), HotelParts.turned(HotelParts.box(0.3, 0.05, 0.19, 0, 0.18, 0, "#cdb98a r0.55", 0.022), Vector3(0, 12, 0)),
-		HotelParts.turned(HotelParts.box(0.018, 0.018, 0.2, 0.1, 0.24, 0.05, "#54585b r0.35 m0.85", 0.004), Vector3(-38, 30, 0)),
-		HotelParts.turned(HotelParts.cylinder(0.045, 0.44, -0.02, -0.12, 0.01, "#ddd2b8 r0.5"), Vector3(0, 12, 82))]
+## A pewter platter, or a wooden one for “a great baron of salt-junk, seemingly quarried out of the solid ox.”
+static func _dish(big: bool) -> Array:
+	if big:
+		return [HotelParts.lathe([Vector2(0, 0), Vector2(0.2, 0.002), Vector2(0.235, 0.04), Vector2(0.222, 0.042), Vector2(0.19, 0.016), Vector2(0, 0.016)], 0, 0, 0, "moby_timber_loose")]
+	return [HotelParts.lathe([Vector2(0.02, 0.0), Vector2(0.14, 0.003), Vector2(0.155, 0.012), Vector2(0.192, 0.02), Vector2(0.194, 0.0235), Vector2(0.188, 0.0245), Vector2(0.153, 0.017), Vector2(0.138, 0.01), Vector2(0, 0.01)], 0, 0, 0, "#7d7f80 r0.45 m0.8", Vector2(1.0, 0.74))]
 
 
 func _make_susan() -> void:
@@ -121,18 +115,20 @@ func _make_susan() -> void:
 			parts.append(HotelParts.lathe([Vector2(0, 0), Vector2(0.019, 0.001), Vector2(0.021, 0.05), Vector2(0.009, 0.075), Vector2(0.008, 0.095), Vector2(0.012, 0.1), Vector2(0.008, 0.115), Vector2(0, 0.118)], cos(a) * 0.042, 0.078, sin(a) * 0.042, ["#4a2418 r0.15", "#8a7a52 r0.2", "#a8842e r0.25", "#2c3a34 r0.15"][i]))
 		# Butter at +Z, then around: molasses, salt, biscuit, pickles, cheese
 		parts.append(HotelParts.lathe([Vector2(0, 0), Vector2(0.045, 0), Vector2(0.055, 0.02), Vector2(0.05, 0.022), Vector2(0, 0.012)], 0, 0.066, 0.165, "#cfc7b2 r0.3"))
-		parts.append(HotelParts.box(0.06, 0.032, 0.045, 0, 0.08, 0.165, "#e0b84c r0.5", 0.008))
 		var ring: Array[Vector3] = []
 		for i: int in 6:
 			var a := TAU * i / 6.0
 			ring.append(Vector3(sin(a) * 0.165, 0.066, cos(a) * 0.165))
 		parts.append(HotelParts.lathe([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.036, 0.03), Vector2(0.02, 0.06), Vector2(0.024, 0.066), Vector2(0, 0.06)], ring[1].x, ring[1].y, ring[1].z, "#5b3a26 r0.35"))
 		parts.append(HotelParts.lathe([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.014, 0.012), Vector2(0.036, 0.03), Vector2(0.032, 0.032), Vector2(0, 0.022)], ring[2].x, ring[2].y, ring[2].z, PEWTER))
-		for k: int in 4:
-			parts.append(HotelParts.cylinder(0.075, 0.011, ring[3].x + 0.004 * (k % 2), ring[3].y + k * 0.0115, ring[3].z, "#b99a68 r0.95"))
 		parts.append(HotelParts.lathe([Vector2(0, 0), Vector2(0.036, 0.002), Vector2(0.04, 0.05), Vector2(0.034, 0.06), Vector2(0.03, 0.05), Vector2(0, 0.045)], ring[4].x, ring[4].y, ring[4].z, "#6b7466 r0.35"))
-		parts.append(HotelParts.turned(HotelParts.box(0.08, 0.035, 0.05, ring[5].x, ring[5].y, ring[5].z, "#c2974a r0.6", 0.006), Vector3(0, 30, 0)))
 		return parts), Vector3.ZERO, _susan)
+	part(MobyMess.thing("butter"), Vector3(-0.006, 0.079, 0.163), _susan).scale = Vector3.ONE * 0.9
+	for food: Array in [["biscuits", 3, 0.8, 0.4], ["cheese", 5, 0.75, 2.2]]:
+		var turn := TAU * float(food[1]) / 6.0
+		var stands := part(MobyMess.thing(String(food[0])), Vector3(sin(turn) * 0.165, 0.066, cos(turn) * 0.165), _susan)
+		stands.scale = Vector3.ONE * float(food[2])
+		stands.rotation.y = float(food[3])
 	handle("Turn the lazy Susan", Vector3(0.36, 0.2, 0.36), Vector3(0, TOP + 0.18, 0), func(_player: Player) -> void: spin())
 	_butter = handle("Take some butter", Vector3(0.12, 0.08, 0.1), Vector3(0, 0.1, 0.2), func(_player: Player) -> void: reach(), _susan)
 
@@ -202,7 +198,7 @@ func _show() -> void:
 		var laid := (i <= FLASK) == (sitting == OFFICERS)
 		var left := 1.0 - eaten[i] / float(MOUTHFULS[i])
 		_food[i].visible = laid and left > 0.0
-		_food[i].scale = Vector3.ONE * (0.55 + 0.45 * left) * (1.35 if i > FLASK and i != 6 else 1.0)
+		_food[i].scale = Vector3.ONE * (0.55 + 0.45 * left) * (1.2 if i > FLASK and i != 6 else 1.0)
 		MobyCabinKit.enable(_bites[i], _food[i].visible)
 	_joints[0].visible = sitting == OFFICERS
 	_joints[1].visible = sitting == HARPOONEERS
