@@ -41,7 +41,10 @@ func _ready() -> void:
 	_biscuit = lathe([Vector2(0, 0), Vector2(0.042, 0), Vector2(0.045, 0.006), Vector2(0.042, 0.013), Vector2(0, 0.013)], BISCUIT, "#c9a870 r0.95")
 	_ash = lathe([Vector2(0, 0), Vector2(0.10, 0), Vector2(0.07, 0.008), Vector2(0, 0.014)], Vector3(0, 0.0, 0.29), "#3b3632 r1")
 	_blaze = pivot(Vector3(0, 0.01, 0.29))
-	HotelFlames.lay(_blaze, Vector3.ZERO, Vector2(0.22, 0.30))
+	for look: ShaderMaterial in HotelFlames.lay(_blaze, Vector3.ZERO, Vector2(0.34, 0.42)):
+		look.set_shader_parameter(&"strength", 1.5)
+		look.set_shader_parameter(&"tongues", 3.0)
+	_blaze.rotation.x = -0.3 # Toward whoever kneels there.
 	_blaze.hide()
 	_glow = lamp(Vector3(0, 0.3, 0.55), Color(1.0, 0.55, 0.24), 0.0, 2.6)
 	_glow.hide()

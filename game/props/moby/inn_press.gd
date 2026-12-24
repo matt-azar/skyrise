@@ -13,7 +13,7 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		var hinge := pivot(Vector3(side * 0.545, 0.1, 0.262))
 		part(HotelParts.shared("moby_inn_press_door", func() -> Array:
-			return [HotelParts.box(0.54, 1.88, 0.022, 0, 0, 0, "#6b4c32 r0.65"), HotelParts.box(0.36, 0.72, 0.012, 0, 0.12, 0.014, "#7a5838 r0.6", 0.005), HotelParts.box(0.36, 0.78, 0.012, 0, 0.98, 0.014, "#7a5838 r0.6", 0.005)]), Vector3(-side * 0.271, 0, 0), hinge)
+			return [HotelParts.box(0.54, 1.88, 0.022, 0, 0, 0, "moby_beam_loose"), HotelParts.box(0.36, 0.72, 0.012, 0, 0.12, 0.014, "#5a402a r0.6", 0.005), HotelParts.box(0.36, 0.78, 0.012, 0, 0.98, 0.014, "#5a402a r0.6", 0.005)]), Vector3(-side * 0.271, 0, 0), hinge)
 		ball(0.017, Vector3(-side * 0.50, 0.95, 0.028), MobyInnParts.BRASS, hinge)
 		_doors.append(hinge)
 	_handle = handle("", Vector3(1.1, 1.9, 0.08), Vector3(0, 1.05, 0.29), func(_player: Player) -> void:

@@ -1,12 +1,12 @@
 [gd_scene format=4]
-; built from 942c75d4aca9d6b9450450da338828c3 as 22182769af8bd7268cc7960835bde2b9
+; built from 8416d01b0d333a8f0511ed1e1069f7a9 as ad3bf41aa060c33651fa481b93b9caf6
 
 [ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moby/inn_locked.gd" id="ext_2"]
 
-[sub_resource type="StandardMaterial3D" id="paint_b501cb8336"]
-resource_name = "#6b4c32 r0.65"
-albedo_color = Color(0.41960785, 0.29803923, 0.19607843, 1)
+[sub_resource type="StandardMaterial3D" id="paint_6479fb87ca"]
+resource_name = "#5a402a r0.65"
+albedo_color = Color(0.3529412, 0.2509804, 0.16470589, 1)
 roughness = 0.65
 
 [sub_resource type="StandardMaterial3D" id="paint_9ad90b03b4"]
@@ -28,7 +28,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_b501cb8336"),
+"material": SubResource("paint_6479fb87ca"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

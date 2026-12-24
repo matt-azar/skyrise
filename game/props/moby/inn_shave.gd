@@ -38,7 +38,8 @@ func _ready() -> void:
 	sheath.rotation = Vector3(0, 0, PI / 2.0)
 	for i: int in BLOBS:
 		var a := PI + PI * (i + 0.5) / BLOBS
-		var blob := part(HotelParts.shared("moby_inn_lather", func() -> Array: return [HotelParts.box(0.036, 0.046, 0.010, 0, -0.023, 0, "#ece9df r1", 0.005)]), AT + Vector3(cos(a) * 0.105, 0.02 + sin(a) * 0.105, 0.008))
+		var blob := part(HotelParts.shared("moby_inn_lather", func() -> Array: return [HotelParts.turned(HotelParts.lathe([Vector2(0.5, 0), Vector2(0.46, 0.2), Vector2(0.35, 0.36), Vector2(0.19, 0.46), Vector2(0, 0.5)] as Array[Vector2], 0, 0, 0, "#ece9df r1"), Vector3(90, 0, 0))]), AT + Vector3(cos(a) * 0.105, 0.012 + sin(a) * 0.100, 0.006 + 0.002 * (i % 2)))
+		blob.scale = Vector3(0.052 + 0.010 * (i % 3), 0.044 + 0.012 * (i % 2), 0.018)
 		blob.rotation.z = a
 		_lather.append(blob)
 	_blade = pivot(Vector3(0.0, 1.228, 0.09))

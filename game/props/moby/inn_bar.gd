@@ -10,9 +10,9 @@ const TALL := 0.135
 const MARKS := 6
 const SECONDS := 4.2 # To pour a glass full.
 const BOTTLES: Array[Dictionary] = [
-	{"name": "Rum", "color": "#5a2a10 r0.1 a0.88", "glass": "#3d2514 r0.2", "taste": "Rum. It goes down like a lit match."},
-	{"name": "Gin and molasses", "color": "#160c06 r0.1 a0.96", "glass": "#2c3a2a r0.2", "taste": "Gin and molasses. “A sovereign cure for all colds and catarrhs whatsoever.” It looks like pitch, and it is trying."},
-	{"name": "Peppermint", "color": "#a9c4a0 r0.1 a0.6", "glass": "#54585a r0.25", "taste": "Peppermint. Nobody at the bar says a word about it."},
+	{"name": "Rum", "color": "#7a3210 r0.1", "glass": "#3d2514 r0.2", "taste": "Rum. It goes down like a lit match."},
+	{"name": "Gin and molasses", "color": "#160c06 r0.1", "glass": "#2c3a2a r0.2", "taste": "Gin and molasses. “A sovereign cure for all colds and catarrhs whatsoever.” It looks like pitch, and it is trying."},
+	{"name": "Peppermint", "color": "#a9c4a0 r0.1", "glass": "#54585a r0.25", "taste": "Peppermint. Nobody at the bar says a word about it."},
 ]
 
 var bottle := 0
@@ -47,7 +47,7 @@ func _ready() -> void:
 			var out: Array = [HotelParts.lathe([Vector2(0, 0), Vector2(0.042, 0), Vector2(0.045, 0.012), Vector2(0.043, 0.13), Vector2(0.016, 0.18), Vector2(0.0145, 0.245), Vector2(0.019, 0.247), Vector2(0.019, 0.262), Vector2(0, 0.262)] as Array[Vector2], 0, 0, 0, String(BOTTLES[i].glass))]
 			out.append(HotelParts.cylinder(0.093, 0.055, 0, 0.05, 0, "#cfc4a4 r0.9"))
 			return out), Vector3.ZERO, stands)
-		words(String(BOTTLES[i].name).to_upper().replace(" ", "\n"), 0.013, Vector3(0, 0.078, 0.0475), Color("2a2018"), "serif_bold", stands)
+		words(String(BOTTLES[i].name).to_upper().replace(" ", "\n"), 0.0095, Vector3(0, 0.078, 0.0475), Color("2a2018"), "serif_bold", stands)
 		_bottles.append(stands)
 	_pouring = loop("loop_pour", PLACE, -10.0, 8.0)
 	_station = station("Take a tumbler", "[A] [D]  Bottle      Hold [Space]  Pour      [F]  Drink", Vector3(0.75, 0.42, 0.55), Vector3(-0.22, TOP + 0.18, 0.05), Vector3(-0.28, 1.50, 0.72), Vector3(-0.25, 1.17, 0.02))
@@ -192,7 +192,7 @@ static func _inside(part_up: float) -> float:
 
 
 static func _tumbler() -> Array:
-	const GREEN := "#5f8f5a r0.08 a0.42"
+	const GREEN := "#7fa27a r0.08 a0.2"
 	var parts: Array = [HotelParts.lathe([Vector2(0, 0), Vector2(0.038, 0), Vector2(0.038, TALL), Vector2(0.0345, TALL + 0.001), Vector2(_inside(0), 0.012), Vector2(0, 0.012)] as Array[Vector2], 0, 0, 0, GREEN)]
 	for i: int in range(1, MARKS + 1):
 		var y := 0.012 + float(i) / MARKS * TALL * 0.92 - (0.006 if i == MARKS else 0.0)

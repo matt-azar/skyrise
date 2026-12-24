@@ -1,12 +1,12 @@
 [gd_scene format=4]
-; built from a75113c8318a7be292fb7d23928b890b as 3e221fa8fa845a297dbcc9a7ec2993d8
+; built from d930d4b0e59e88110f73b04c063c095b as bd8c2f8f6e8d7ff940a82c65e834c069
 
 [ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moby/inn_wash.gd" id="ext_2"]
 
-[sub_resource type="StandardMaterial3D" id="paint_b501cb8336"]
-resource_name = "#6b4c32 r0.65"
-albedo_color = Color(0.41960785, 0.29803923, 0.19607843, 1)
+[sub_resource type="StandardMaterial3D" id="paint_6479fb87ca"]
+resource_name = "#5a402a r0.65"
+albedo_color = Color(0.3529412, 0.2509804, 0.16470589, 1)
 roughness = 0.65
 
 [sub_resource type="StandardMaterial3D" id="paint_7e362cbd92"]
@@ -22,7 +22,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYA"),
-"material": SubResource("paint_b501cb8336"),
+"material": SubResource("paint_6479fb87ca"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
