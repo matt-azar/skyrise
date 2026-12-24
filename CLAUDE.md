@@ -25,6 +25,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 ## Floors
 
 - Edit `data/floors/*.json`, `data/props.json` or `data/building.json`, then run `scripts/generate`. Commit the data and the generated scenes together.
+- `scripts/generate` builds only what changed, which takes a few seconds. `--floor=lobby` looks at one floor and its props, but run it without that before committing. Everything is built again (about a minute) on a fresh clone and after a change to the generator or to a script that every prop uses, such as `game/core/prop.gd`. `--fresh` ignores what it remembers in `.godot/`.
 - Never edit `generated.tscn` or anything in `game/props/generated/`. Hand edits go in `floors/<id>/floor.tscn`, which the generator creates once and never writes again.
 - Ids become node names. Hand edits and saves refer to them, so renaming one breaks both.
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.

@@ -3,20 +3,19 @@
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://bfljnelkflwei"
-path.bptc="res://.godot/imported/light.exr-062cc7eed4ae3e09383ce2366092415b.bptc.ctexarray"
+path="res://.godot/imported/light.exr-062cc7eed4ae3e09383ce2366092415b.ctexarray"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://floors/food_court/light.exr"
-dest_files=["res://.godot/imported/light.exr-062cc7eed4ae3e09383ce2366092415b.bptc.ctexarray"]
+dest_files=["res://.godot/imported/light.exr-062cc7eed4ae3e09383ce2366092415b.ctexarray"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -6,6 +6,7 @@
   "elevator": { "door_width": 1.2, "door_height": 2.2, "wall_z": 1.3 },
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
+    { "level": 2, "label": "2", "name": "Mezzanine", "floor": "lobby", "storey": 1, "lift": 3.6 },
     { "level": 3, "label": "3", "name": "Food Court", "floor": "food_court" },
     { "level": 4, "label": "4", "name": "Full Fathom Aquarium", "floor": "aquarium" },
     { "level": 5, "label": "5", "name": "Full Fathom Aquarium", "floor": "aquarium", "storey": 1 },

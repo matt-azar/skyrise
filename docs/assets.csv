@@ -788,6 +788,11 @@ art/textures/museum_prints/posters.webp (ferns),"Poster for an invented exhibiti
 art/textures/museum_prints/posters.webp (ice),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
 art/textures/museum_prints/posters.webp (beetles),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
 art/textures/museum_prints/posters.webp (comet),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/mezzanine/globe.jpg,Globe map drawn from Natural Earth 1:110m land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
+art/mezzanine/,Slides made from views of the game itself by game/props/mezzanine/make_slides.gd and make_art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mezzanine/,Made in code; the jukebox tunes are public domain works,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_fire.ogg,Made in code,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
 art/sounds/hotel_curtain.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
 art/sounds/hotel_drawer.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
 art/sounds/hotel_flap.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
@@ -1237,3 +1242,38 @@ art/textures/pent_collection/nocturne.jpg,Nocturne: Blue and Gold—Southampton 
 art/textures/pent_collection/bedroom.jpg,The Bedroom (1889),https://www.artic.edu/artworks/28560,Vincent van Gogh,CC0 1.0
 art/textures/pent_collection/closed_eyes.jpg,Closed Eyes (1890),https://clevelandart.org/art/1927.306,"Odilon Redon (French, 1840–1916)",CC0 1.0
 art/textures/pent_collection/flower_clouds.jpg,Flower Clouds (c. 1903),https://www.artic.edu/artworks/76395,Odilon Redon,CC0 1.0
+art/artwork/blue_morning.jpg,Blue Morning (1909),https://www.nga.gov/artworks/46557,George Bellows,"CC0 (National Gallery of Art, open access)"
+art/artwork/lone_tenement.jpg,The Lone Tenement (1909),https://www.nga.gov/artworks/46558,George Bellows,"CC0 (National Gallery of Art, open access)"
+art/artwork/rio_de_luz.jpg,El Rio de Luz (The River of Light) (1877),https://www.nga.gov/artworks/50299,Frederic Edwin Church,"CC0 (National Gallery of Art, open access)"
+art/artwork/sunset_woods.jpg,Sunset in the Woods (1891),https://www.nga.gov/artworks/166496,George Inness,"CC0 (National Gallery of Art, open access)"
+art/artwork/snow_new_york.jpg,Snow in New York (1902),https://www.nga.gov/artworks/42929,Robert Henri,"CC0 (National Gallery of Art, open access)"
+art/artwork/in_an_elevator.jpg,In an Elevator (1916),https://www.nga.gov/artworks/41290,George Bellows,"CC0 (National Gallery of Art, open access)"
+art/artwork/flat_iron.jpg,The Flat Iron New York (1908),https://www.nga.gov/artworks/147457,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/statue.jpg,"The Statue, New York Bay (1910)",https://www.nga.gov/artworks/9759,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/from_brooklyn.jpg,New York from Brooklyn (1910),https://www.nga.gov/artworks/9695,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/concourse.jpg,"Concourse, Grand Central, New York (1919)",https://www.nga.gov/artworks/32911,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/marble_hall.jpg,"The Marble Hall, Pennsylvania Station (1919)",https://www.nga.gov/artworks/32913,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/sky_north.jpg,The Northern Celestial Hemisphere (1515),https://www.nga.gov/artworks/43181,Albrecht Dürer,"CC0 (National Gallery of Art, open access)"
+art/artwork/sky_south.jpg,The Southern Celestial Hemisphere (1515),https://www.nga.gov/artworks/43182,Albrecht Dürer,"CC0 (National Gallery of Art, open access)"
+art/artwork/gladiolus.jpg,Gladiolus ringens (1802/1816),https://www.nga.gov/artworks/205896,Pierre Joseph Redouté,"CC0 (National Gallery of Art, open access)"
+art/artwork/iris_swertii.jpg,Iris Swertii (1802/1816),https://www.nga.gov/artworks/205898,Pierre Joseph Redouté,"CC0 (National Gallery of Art, open access)"
+art/artwork/tradescantia.jpg,Tradescantia virginica (1802/1816),https://www.nga.gov/artworks/205902,Pierre Joseph Redouté,"CC0 (National Gallery of Art, open access)"
+art/artwork/iris_ochroleuca.jpg,Iris ochroleuca (1802/1816),https://www.nga.gov/artworks/227489,Pierre Joseph Redouté,"CC0 (National Gallery of Art, open access)"
+art/artwork/breezing_up.jpg,Breezing Up (A Fair Wind) (1873-1876),https://www.nga.gov/artworks/30228,Winslow Homer,"CC0 (National Gallery of Art, open access)"
+art/artwork/tightrope.jpg,The Tight Rope Walker (1923),https://www.nga.gov/artworks/8106,Paul Klee,"CC0 (National Gallery of Art, open access)"
+art/artwork/take_your_choice.jpg,Take Your Choice (1885),https://www.nga.gov/artworks/126162,John Frederick Peto,"CC0 (National Gallery of Art, open access)"
+art/artwork/street.jpg,Perspective View of a Street (1560),https://www.nga.gov/artworks/205782,Lucas and Johannes van Doetechum,"CC0 (National Gallery of Art, open access)"
+art/artwork/town_square.jpg,Town Square with a Colonnade at Left (1560),https://www.nga.gov/artworks/205790,Lucas and Johannes van Doetechum,"CC0 (National Gallery of Art, open access)"
+art/artwork/improvisation_30.jpg,Improvisation No. 30 (Cannons) (1913),https://www.artic.edu/artworks/8991,Vasily Kandinsky,"CC0 (Art Institute of Chicago, public domain)"
+art/artwork/green_center.jpg,Painting with Green Center (1913),https://www.artic.edu/artworks/8987,Vasily Kandinsky,"CC0 (Art Institute of Chicago, public domain)"
+art/artwork/pins.jpg#bridge,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147753,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#arch,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147970,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#hudson,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147963,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#elevated,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147972,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#library,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147962,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#liberty,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147922,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg,"The rest of that sheet, drawn by game/props/artwork/make_art.py",Made for Skyrise,Skyrise,Own work
+art/artwork/hour_*.jpg,Screenprints drawn by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
+art/artwork/thirtieth_floor.jpg,Screenprint drawn by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
+art/artwork/city_*.jpg,Relief map drawn from data/city by game/props/artwork/make_art.py,https://data.cityofnewyork.us/d/5zhs-2jue,City of New York; drawn for Skyrise,Public domain
+art/artwork/staff_board.jpg,Made from a view of the game by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
