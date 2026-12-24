@@ -2,8 +2,7 @@ class_name LullBackTap
 extends LullBackProp
 ## A hoofers' board: a small maple floor laid over the big one. Step up and dance, and
 ## Little Hatch, who is somewhere on the other side of the wall with a practice pad, plays
-## four bars and leaves four. What the player dances comes back in his next four. Nobody
-## counts anything. It runs on the band's beat when the band plays, and on its own when not.
+## four bars and leaves four. What the player dances comes back in his next four. It runs on the band's beat when the band plays, and on its own when not.
 
 const GROUP := &"lull_back_tap"
 const HINT := "[A] Heel   [D] Toe   [W] Shuffle   [S] Stamp   [Space] Flap   [Q] Slide   [F] Break      [Esc]  Step off"
@@ -90,6 +89,11 @@ func dancing() -> bool:
 	return _station.in_use()
 
 
+## Beats danced so far. A bar starts at every fourth.
+func beat() -> float:
+	return _beat
+
+
 func speed() -> float:
 	var band := LullBand.of(self)
 	if _with_band and band != null:
@@ -101,7 +105,7 @@ func _begin() -> void:
 	var shoes := LullBackShoes.near(self)
 	if shoes != null and not shoes.worn:
 		shoes.wear(true, _station.player)
-		say("You borrow the tap shoes.")
+		say("You put on the tap shoes.")
 	for foot: Node3D in _feet:
 		foot.show()
 	_queue.clear()
@@ -201,10 +205,7 @@ func _listen() -> void:
 		level = mini(level + 1, SPEEDS.size() - 1)
 		if level == SPEEDS.size() - 1:
 			line = "daring"
-	var jackets := LullBackRail.worn_near(self)
-	if _rounds == 2 and jackets != "":
-		line = "jacket"
-	elif _rounds == 3 and _with_band:
+	if _rounds == 3 and _with_band:
 		line = "band"
 	if line != _said or _rounds % 2 == 0:
 		_speak(line)

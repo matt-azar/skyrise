@@ -2,7 +2,7 @@ class_name LullBackBoard
 extends LullBackProp
 ## The blackboard headed TONIGHT. Whatever the player has done in the club gets chalked up,
 ## by whoever saw it, and only when nobody is looking. The rest are ghosts of old chalk.
-## When the list is full, somebody adds a line.
+## When the list is full, a last line thanks the player.
 
 const SLATE := preload("res://art/materials/jazz_back_slate.tres")
 const WIDE := 2.9
@@ -41,7 +41,7 @@ func _ready() -> void:
 	var ids := Lull.NIGHT.keys()
 	for i: int in ids.size():
 		_lines[ids[i]] = _line(Lull.NIGHT[ids[i]], _spot(i), BY.get(ids[i], "dolly"), i)
-	_thanks = _line("That’s everybody. Same time tomorrow?", Vector3(-0.72, LOW + 0.05, 0.034), "dolly", 3)
+	_thanks = _line("That’s everything. Thank you.", Vector3(-0.72, LOW + 0.05, 0.034), "dolly", 3)
 	_thanks.hide()
 	handle("Look at the board", Vector3(WIDE, HIGH, 0.05), Vector3(0, LOW + HIGH / 2.0, 0.02), func(_player: Player) -> void: _read())
 	for one: String in _lines:
@@ -117,11 +117,11 @@ func _thank() -> void:
 
 func _read() -> void:
 	if thanked:
-		say("“That’s everybody. Same time tomorrow?” Under it, in six kinds of chalk, six initials.")
+		say("Everything on the list is done.")
 	elif written.is_empty():
-		say("TONIGHT. Whatever was on it has been wiped, but not well.")
+		say("Nothing is written up yet.")
 	else:
-		say("%d things tonight, in %s." % [written.size(), "one hand" if written.size() == 1 else "different hands"] if written.size() > 1 else "“%s.” The chalk is still soft." % Lull.NIGHT[written[0]])
+		say("%d of %d done tonight." % [written.size(), _lines.size()])
 
 
 func capture() -> Dictionary:

@@ -9,15 +9,16 @@ const SKIN := "#6a3f28 r0.55"
 const TRIM := "#b8924e r0.32 m0.9"
 const LINING := "#c98f78 r0.95"
 const FINDS: Array[String] = [
-	"Hats, for a head that never kept one on.",
-	"Road maps. The route home is worn right through at the fold.",
-	"Forty-one hotel keys. She meant to mail them back.",
-	"Letters, all answered. The answers are here too.",
+	"Two hats.",
+	"Road maps of the Middle West.",
+	"Sixteen hotel keys.",
+	"Bundles of letters from home.",
 ]
-const LABELS: Array[Array] = [["HOTEL EVENHOLM", "#d9694f r0.7"], ["KANSAS CITY", "#2f5a6e r0.7"], ["ST. LOUIS", "#e6dabd r0.8"], ["CHICAGO", "#c9a24a r0.7"], ["DETROIT", "#3f5a48 r0.7"], ["OMAHA", "#e6dabd r0.8"], ["PIER 9", "#18203f r0.7"], ["TUES.", "#e9dfc4 r0.9"]]
+const LABELS: Array[Array] = [["HOTEL EVENHOLM", "#d9694f r0.7"], ["KANSAS CITY", "#2f5a6e r0.7"], ["ST. LOUIS", "#e6dabd r0.8"], ["CHICAGO", "#c9a24a r0.7"], ["DETROIT", "#3f5a48 r0.7"], ["OMAHA", "#e6dabd r0.8"], ["PIER 9", "#18203f r0.7"], ["TULSA", "#e9dfc4 r0.9"]]
 
 var _halves: Array[Node3D] = []
 var _open: Array[LullBackOpener] = []
+var _inside: Array[Node3D] = [] # Not drawn while it is shut.
 
 
 func _ready() -> void:
@@ -41,8 +42,16 @@ func _ready() -> void:
 	_reach(false)
 
 
+func _draw_inside(open: bool) -> void:
+	if not open:
+		await after(1.0)
+	for thing: Node3D in _inside:
+		thing.visible = _open[0].is_open
+
+
 ## Shut, only the lid is in reach. Open, the handle moves to a side and the drawers count.
 func _reach(open: bool) -> void:
+	_draw_inside(open)
 	var shape := _open[0].get_child(0) as CollisionShape3D
 	(shape.shape as BoxShape3D).size = Vector3(0.62, HALF.y, 0.12) if not open else Vector3(0.7, 0.1, 0.26)
 	shape.position = Vector3.ZERO if not open else Vector3(0, HALF.y / 2.0 + 0.05, -HALF.x - 0.16)
@@ -76,7 +85,7 @@ func _shell(on: Node3D, side: float) -> void:
 		var label: Array = LABELS[i + (4 if side > 0 else 0)]
 		var at := Vector3([0.03, -0.03, 0.02, -0.01][i], [0.2, 0.43, 0.68, 1.02][i], wide / 2.0 + 0.0025)
 		made.box(Vector3([0.15, 0.12, 0.13, 0.11][i], [0.07, 0.09, 0.06, 0.08][i], 0.0015), at, label[1], Vector3(0, 0, [8, -11, 4, -6][i]))
-		var mark := words(String(label[0]), 0.02, at + Vector3(0, 0, 0.0014), Color("17151a") if String(label[1]) in ["#e6dabd r0.8", "#c9a24a r0.7", "#e9dfc4 r0.9"] else Color("f0e8d0"), "deco" if String(label[0]) != "TUES." else "hand", on)
+		var mark := words(String(label[0]), 0.02, at + Vector3(0, 0, 0.0014), Color("17151a") if String(label[1]) in ["#e6dabd r0.8", "#c9a24a r0.7", "#e9dfc4 r0.9"] else Color("f0e8d0"), "deco", on)
 		mark.rotation.z = deg_to_rad([8, -11, 4, -6][i])
 	if side < 0: # Dresses, on short hangers.
 		made.tube([Vector3(0.02, HALF.y - 0.1, -0.23), Vector3(0.02, HALF.y - 0.1, 0.23)], 0.008, TRIM, 8)
@@ -87,8 +96,8 @@ func _shell(on: Node3D, side: float) -> void:
 	if side < 0:
 		var paints: Array[String] = ["#b56a42 r0.4 m0.4", "#3f5a48 r0.85", "#e6c9c0 r0.8", "#18203f r0.8", "#7a2430 r0.8"]
 		for i: int in paints.size():
-			part(LullBackCloth.skirt([Vector2(0.105, -0.92), Vector2(0.095, -0.6), Vector2(0.08, -0.4), Vector2(0.1, -0.16), Vector2(0.03, -0.02)], Vector2(1.05, 0.42), 6, 0.2, Blocks.material(paints[i])), Vector3(0.02, HALF.y - 0.1, -0.18 + i * 0.09), on)
-		look("Look through the dresses", Vector3(0.24, 0.9, 0.46), Vector3(0.02, 0.62, 0), ["Five dresses that don’t crease. She folded everything else.", "Every hem has a road’s worth of dust in it."], on, "tv_makeup_hanger")
+			_inside.append(part(LullBackCloth.skirt([Vector2(0.105, -0.92), Vector2(0.095, -0.6), Vector2(0.08, -0.4), Vector2(0.1, -0.16), Vector2(0.03, -0.02)], Vector2(1.05, 0.42), 6, 0.2, Blocks.material(paints[i])), Vector3(0.02, HALF.y - 0.1, -0.18 + i * 0.09), on))
+		look("Look through the dresses", Vector3(0.24, 0.9, 0.46), Vector3(0.02, 0.62, 0), ["Five dresses for the road."], on, "tv_makeup_hanger")
 
 
 func _drawer(i: int) -> void:
@@ -116,7 +125,7 @@ func _drawer(i: int) -> void:
 		3:
 			for n: int in 6:
 				made.box(Vector3(0.11, 0.01, 0.15), Vector3(0, -0.1 + n * 0.0102, -0.1 + 0.2 * (n % 2)), "#e9dfc4 r0.9", Vector3(0, n * 5 - 12, 0))
-	put(made, slide)
+	_inside.append(put(made, slide))
 	var pull := opener("Open the drawer", "Close the drawer", Vector3(0.06, 0.24, 0.48), Vector3(-0.12, 0, 0), slide, func(t: float) -> void: slide.position.x = home.x - t * 0.19, ["hotel_slide", "hotel_slide"])
 	pull.used.connect(func(_player: Player) -> void:
 		if pull.is_open:

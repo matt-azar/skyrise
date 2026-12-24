@@ -1,36 +1,35 @@
 {
 	"rota": {"name": "rota", "style": "typed", "size": [0.26, 0.34], "pages": [[
-		{"title": "THE ROTA", "center": true, "points": 60}, {"small": "THE LULL     WEEK OF NOW", "center": true}, {"line": true},
-		{"columns": [["Mon", "The band. No singer."], ["Tue", "Ivy."], ["Wed", "Miss Vale, if well"], ["Thu", "The band. Miss Vale, better"], ["Fri", "Everybody"], ["Sat", "Everybody, twice"], ["Sun", "Church, then everybody"]]}, {"gap": 10},
-		{"text": "Downbeat 9:00. Breaks are TEN minutes."}, {"small": "C. Vane, for the management"}, {"gap": 12},
-		{"hand": "whose ten minutes? L.H.", "color": "8a3a2c", "points": 46}, {"hand": "Mine.  C.V.", "points": 46}
+		{"title": "THE ROTA", "center": true, "points": 60}, {"small": "THE LULL     THIS WEEK", "center": true}, {"line": true},
+		{"columns": [["Mon", "The band"], ["Tue", "The band and Ivy"], ["Wed", "The band and Miss Vale"], ["Thu", "The band and Miss Vale"], ["Fri", "The band and Miss Vale, two shows"], ["Sat", "The band and Miss Vale, two shows"], ["Sun", "Closed"]]}, {"gap": 10},
+		{"text": "The first set starts at 9:00. Breaks are ten minutes."}, {"small": "C. Vane"}
 	]]},
 	"rules": {"name": "house rules", "style": "typed", "size": [0.24, 0.34], "paper": "e3d8ba", "pages": [[
 		{"title": "BROTHERHOOD OF WORKING PLAYERS", "center": true, "points": 38}, {"small": "Hall No. 44     HOUSE RULES", "center": true}, {"line": true},
-		{"text": "1. You are paid for the night, not the notes.", "points": 28}, {"text": "2. A break is ten minutes. A minute is a minute.", "points": 28}, {"text": "3. A guest who sits in is a guest. A guest who sits in twice is a member, and owes a dollar.", "points": 28},
-		{"text": "4. No man plays another man’s solo. No woman either.", "points": 28}, {"text": "5. Everybody goes in by the front door here. Everybody.", "points": 28}, {"text": "6. If the lights go, keep playing.", "points": 28}, {"line": true},
-		{"hand": "Rule 5 is why I took the job.  Pearl", "points": 44}
+		{"text": "1. The house pays each player at the end of the week.", "points": 28}, {"text": "2. Players get a ten-minute break in every hour.", "points": 28}, {"text": "3. A guest may sit in for one night. After that the guest must join the hall. Dues are one dollar a month.", "points": 28},
+		{"text": "4. Do not take another player’s solo without asking.", "points": 28}, {"text": "5. Every member uses the front door and is served at the bar.", "points": 28}, {"text": "6. Report late pay to the steward.", "points": 28}, {"line": true},
+		{"hand": "Steward: Pearl Odom", "points": 44}
 	]]},
 	"key_of_a": {"name": "notice", "style": "typed", "size": [0.18, 0.18], "paper": "ece4cc", "pages": [[
-		{"title": "NOTHING IN A", "points": 76, "center": true}, {"line": true}, {"text": "Not even as a joke.", "points": 44, "center": true}, {"gap": 10}, {"text": "C. Vane", "points": 44, "center": true}, {"gap": 16}, {"hand": "A what?", "points": 76, "color": "8a3a2c"}
+		{"title": "NOTHING IN A", "points": 76, "center": true}, {"line": true}, {"text": "Please do not call a tune in A while I am at the piano.", "points": 40, "center": true}, {"gap": 10}, {"text": "C. Vane", "points": 44, "center": true}
 	]]},
 	"wanted": {"name": "card on the board", "style": "note", "size": [0.17, 0.2], "paper": "d9e0d0", "pages": [[
-		{"hand": "FOR SALE: one trumpet case, no trumpet.", "points": 62}, {"gap": 14}, {"hand": "WANTED: one trumpet, no case.", "points": 62}, {"gap": 14}, {"hand": "See T. Marsh about either. He’ll be right in.", "points": 56, "color": "7a2430"}
+		{"hand": "For sale: a trumpet case in good condition, $6.", "points": 62}, {"gap": 14}, {"hand": "Wanted: a cup mute.", "points": 62}, {"gap": 14}, {"hand": "See Teddy Marsh about either.", "points": 56}
 	]]},
 	"telegram_1": {"name": "telegram", "style": "typed", "size": [0.2, 0.14], "paper": "e3c98a", "pages": [[
-		{"title": "TRANSCITY WIRE", "points": 40, "center": true}, {"line": true}, {"text": "BREAK A LEG TONIGHT STOP HEARD YOU ON THE RADIO THROUGH A WALL STOP MOVED MY BED TO THAT WALL STOP", "points": 32}, {"text": "MOTHER", "points": 32}
+		{"title": "TRANSCITY WIRE", "points": 40, "center": true}, {"line": true}, {"text": "GOOD LUCK TONIGHT STOP WE WILL LISTEN ON THE RADIO STOP PLEASE CALL SUNDAY STOP", "points": 32}, {"text": "MOTHER", "points": 32}
 	]]},
 	"telegram_2": {"name": "telegram", "style": "typed", "size": [0.2, 0.14], "paper": "e3c98a", "pages": [[
-		{"title": "TRANSCITY WIRE", "points": 40, "center": true}, {"line": true}, {"text": "TRAIN LATE STOP START WITHOUT ME STOP IF ALREADY STARTED PLAY SLOWER STOP", "points": 32}, {"text": "TEDDY", "points": 32}
+		{"title": "TRANSCITY WIRE", "points": 40, "center": true}, {"line": true}, {"text": "OMAHA CONFIRMED FOR TWO WEEKS FROM APRIL 14 STOP TRAIN TICKET FOLLOWS BY MAIL STOP", "points": 32}, {"text": "PELL BOOKING OFFICE", "points": 32}
 	]]},
 	"fan_1": {"name": "letter", "style": "letter", "size": [0.16, 0.21], "pages": [[
-		{"hand": "Dear Miss Vale,", "points": 54}, {"gap": 6}, {"hand": "I washed glasses at your show for six weeks before I knew the words had words. Now I sing them to the glasses. They come out cleaner.", "points": 54}, {"gap": 6}, {"hand": "Yours truly, the kitchen, left-hand sink", "points": 54}
+		{"hand": "Dear Miss Vale,", "points": 54}, {"gap": 6}, {"hand": "I wash glasses here on weekends and I can hear your show from the kitchen. I like the second song best. Could you tell me its name, so I can buy the record?", "points": 54}, {"gap": 6}, {"hand": "Yours truly, Walter", "points": 54}
 	]]},
 	"fan_2": {"name": "letter", "style": "letter", "size": [0.16, 0.21], "paper": "dfe6ea", "pages": [[
-		{"hand": "To whoever sings on Tuesdays,", "points": 54}, {"gap": 6}, {"hand": "Nobody at my table could agree what you looked like. We all agreed on the third verse.", "points": 54}, {"gap": 6}, {"hand": "We come every week. Is it always the same week?", "points": 54}, {"gap": 6}, {"hand": "Table 9", "points": 54}
+		{"hand": "Dear Miss Vale,", "points": 54}, {"gap": 6}, {"hand": "My wife and I heard you on Saturday, on our anniversary. Thank you for singing “After You’ve Gone” when we asked for it. We are coming again in June.", "points": 54}, {"gap": 6}, {"hand": "Sincerely, Harold Pike", "points": 54}
 	]]},
 	"call_sheet": {"name": "call sheet", "style": "typed", "size": [0.22, 0.3], "pages": [[
-		{"title": "TONIGHT", "center": true, "points": 60}, {"line": true}, {"columns": [["8:30", "Half hour"], ["9:00", "The band"], ["9:40", "Star, two numbers"], ["10:30", "Star, blue gown"], ["12:00", "Whoever sits in"], ["1:47", "Break"], ["1:57", "Star. Closing song"]]}, {"gap": 14},
-		{"text": "The closing song is “The Lull.” Take your time."}, {"gap": 14}, {"hand": "You’ll hear us.  Dolly", "points": 56}
+		{"title": "TONIGHT", "center": true, "points": 60}, {"line": true}, {"columns": [["8:30", "Half hour"], ["9:00", "Band, first set"], ["9:40", "Miss Vale, two songs"], ["10:30", "Band, second set"], ["12:00", "Miss Vale, blue gown"], ["1:45", "Break"], ["1:55", "Miss Vale, “The Lull”"]]}, {"gap": 14},
+		{"text": "Dolly knocks five minutes before each call."}
 	]]}
 }

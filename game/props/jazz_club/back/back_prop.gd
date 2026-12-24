@@ -20,13 +20,14 @@ func put(made: BowlingAssembly, parent: Node3D = self, at := Vector3.ZERO) -> Me
 	return part(made.build(), at, parent)
 
 
-## Something to look at that has a few things to say, one after another.
+## Something to look at, with a few things to say about it, one after another, or none.
 func look(prompt: String, size: Vector3, at: Vector3, lines: Array, parent: Node3D = self, noise := "", loud := -12.0) -> Interactable:
 	var told: Array[int] = [0]
 	return handle(prompt, size, at, func(_player: Player) -> void:
 		if not noise.is_empty():
 			sound(noise, to_local(parent.to_global(at)), loud, randf_range(0.95, 1.05))
-		say(String(lines[told[0] % lines.size()]))
+		if not lines.is_empty():
+			say(String(lines[told[0] % lines.size()]))
 		told[0] += 1, parent)
 
 

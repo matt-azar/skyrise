@@ -1,6 +1,6 @@
 extends LullBackProp
-## The star on the dressing room door, and the card in its brass frame. The names under the
-## top card can be lifted, one by one. The last is in pencil.
+## The star on the dressing room door, and the card in its brass frame. The cards can be
+## lifted, one by one, to see who had the room before.
 
 const NAMES: Array[Array] = [
 	["TONIGHT’S STAR", "hand", "5a5a60"],
@@ -9,7 +9,6 @@ const NAMES: Array[Array] = [
 	["Mme. Aurelie", "script", "7a2430"],
 	["Opal Teague", "typed", "17151a"],
 	["PLEASE KNOCK", "typed", "7a2430"],
-	["Tues.", "serif_italic", "2a2f4a"],
 ]
 
 var top := 0
@@ -53,7 +52,6 @@ func _lift() -> void:
 	sound("page", _leaf.position + Vector3(0, 1.35, 0), -14.0, 1.2)
 	if top >= NAMES.size() - 1: # They fall back, all together.
 		top = 0
-		say("They all fall shut again. On top, in pencil: “Tonight’s star.” No name yet.")
 		for i: int in NAMES.size():
 			_cards[i].rotation.x = 0.0
 			_cards[i].visible = i == 0
@@ -65,7 +63,7 @@ func _lift() -> void:
 		tween.tween_property(gone, "rotation:x", -2.4, 0.3)
 		tween.tween_callback(gone.hide)
 		await tween.finished
-		say("“%s.”" % NAMES[top][0] if top < NAMES.size() - 1 else "The oldest card, and the cleanest: “Tues.”")
+		say("“%s.”" % NAMES[top][0])
 	_busy = false
 
 

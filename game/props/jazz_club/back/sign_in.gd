@@ -1,8 +1,8 @@
 class_name LullBackSignIn
 extends LullBackProp
-## The sign-in sheet by the stage door. Everybody is in. Nobody has signed out.
+## The sign-in sheet by the stage door. There is a line for the player.
 
-const IN: Array[Array] = [["G. Lull", "4:00", "typed"], ["Mrs. Tibbs", "4:30", "serif_italic"], ["C. Vane", "7:15", "script"], ["Pearl O.", "7:30", "hand"], ["Dolly", "7:45", "hand"], ["S. Ellery", "8:20", "script"], ["hatch", "8:59", "hand"], ["Birdie K.", "9:00", "hand"], ["Ivy", "Tues.", "serif_italic"], ["T. Marsh", "", "hand"]]
+const IN: Array[Array] = [["G. Lull", "4:00", "typed"], ["Mrs. Tibbs", "4:30", "serif_italic"], ["C. Vane", "7:15", "script"], ["Pearl O.", "7:30", "hand"], ["Dolly", "7:45", "hand"], ["S. Ellery", "8:20", "script"], ["hatch", "8:59", "hand"], ["Birdie K.", "9:00", "hand"], ["T. Marsh", "", "hand"]]
 
 var signed := false
 
@@ -31,7 +31,7 @@ func _ready() -> void:
 	put(stub, _pencil)
 	handle("Sign in", Vector3(0.38, 0.46, 0.08), Vector3(0, 0, 0.03), func(_player: Player) -> void:
 		if signed:
-			say("You’re in. The OUT column is empty, all the way back to 1928.")
+			say("You have already signed in.")
 			return
 		signed = true
 		sound("penthouse_chalk", Vector3.ZERO, -22.0, 1.6)
@@ -39,8 +39,7 @@ func _ready() -> void:
 		tween.tween_property(_pencil, "position", Vector3(-0.1, -0.08, 0.03), 0.3)
 		tween.tween_property(_pencil, "position", Vector3(0.05, -0.08, 0.03), 0.6)
 		tween.tween_callback(_show)
-		tween.tween_property(_pencil, "position", Vector3(0.16, 0.05, 0.02), 0.4)
-		say("You sign in. Under IN, you put what every clock says."))
+		tween.tween_property(_pencil, "position", Vector3(0.16, 0.05, 0.02), 0.4))
 	_show()
 
 

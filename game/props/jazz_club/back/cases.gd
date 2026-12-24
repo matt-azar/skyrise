@@ -1,6 +1,5 @@
 extends LullBackProp
-## Instrument cases on the floor by the wall. The lids open. Not all of them hold what they
-## are shaped like.
+## Instrument cases on the floor by the wall. The lids open.
 
 ## Each: center on the floor, size, paint, lining, title.
 const CASES: Array[Array] = [
@@ -56,8 +55,8 @@ func _build(i: int) -> void:
 			mark.rotation = Vector3(-PI / 2.0, deg_to_rad(float(label[2])), 0)
 	_lids.append(opener("Open the " + String(CASES[i][4]), "Close the " + String(CASES[i][4]), Vector3(size.x, high + 0.06, size.z), Vector3(0, high / 2.0, size.z / 2.0), hinge,
 			func(t: float) -> void: hinge.rotation.x = -t * 1.8, ["office80_cabinet_latch", "office80_cabinet_latch"], 0.5))
-	var inside := look(["Look at the trumpet’s bed", "Look at the tenor", "Look inside"][i], Vector3(size.x - 0.06, 0.05, size.z - 0.06), at + Vector3(0, low - 0.02, 0),
-			[["The shape of a trumpet, in plum velvet. The trumpet is on the bench."], ["A tenor saxophone in three pieces, like a man asleep on a train.", "The mouthpiece is warm."], ["No clarinet. Postcards, all from here, all to here.", "“Wish you were in the next room. —I.”"]][i])
+	var inside := look(["Look at the empty case", "Look at the tenor", "Look inside"][i], Vector3(size.x - 0.06, 0.05, size.z - 0.06), at + Vector3(0, low - 0.02, 0),
+			[["The case is empty. The trumpet is on the bench."], ["A tenor saxophone, taken apart to travel."], ["Postcards from other clubs. The clarinet is out."]][i])
 	inside.collision_layer = 0
 	_lids[i].moved.connect(func(open: bool) -> void: inside.collision_layer = Interactable.LAYER if open else 0)
 

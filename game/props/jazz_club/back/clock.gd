@@ -1,6 +1,5 @@
 extends LullBackProp
-## The tall clock everybody in the building set their watches by. It says 1:47. Wound, it
-## runs, thinks better of it, and says 1:47.
+## The tall clock the band sets its watches by. Wound, it ticks a few times and stops.
 
 const HOUR_REST := deg_to_rad(311) # Where the model's hands point when not turned.
 const MINUTE_REST := deg_to_rad(222)
@@ -9,7 +8,6 @@ const TIME := 6420.0 # 1:47
 var _hour: Node3D
 var _minute: Node3D
 var _busy := false
-var _said := 0
 
 
 func _ready() -> void:
@@ -17,7 +15,7 @@ func _ready() -> void:
 	_minute = find_child("*MinuteHand*", true, false) as Node3D
 	_show(TIME)
 	handle("Wind the clock", Vector3(0.44, 0.56, 0.1), Vector3(0, 1.75, 0.3), func(_player: Player) -> void: _wind())
-	look("Look in the case", Vector3(0.4, 0.8, 0.1), Vector3(0, 0.95, 0.27), ["The pendulum hangs straight down. A card: “EVERYBODY SETS BY THIS ONE. —G. L.”", "There’s a dime on the weight. Teddy’s, to slow it down. It worked."])
+	look("Look in the case", Vector3(0.4, 0.8, 0.1), Vector3(0, 0.95, 0.27), ["A card inside says, “Please set your watch by this clock. G. Lull.”"])
 
 
 func _wind() -> void:
@@ -29,13 +27,8 @@ func _wind() -> void:
 	var tween := create_tween()
 	for i: int in 6:
 		tween.tween_callback(func() -> void: sound("clock_tick", Vector3(0, 1.7, 0.1), 0.0, 0.8))
-		tween.tween_method(_show, TIME + i * 10.0, TIME + (i + 1) * 10.0, 0.12)
-		tween.tween_interval(0.88)
-	tween.tween_method(_show, TIME + 60.0, TIME, 0.5).set_trans(Tween.TRANS_BACK)
+		tween.tween_interval(1.0)
 	await tween.finished
-	sound("jazz_back_valve", Vector3(0, 1.7, 0.1), -12.0, 0.7)
-	say(["1:48, for a second. Then it goes back for the others.", "It’s right twice a day, and you’re in the building for one of them."][_said % 2])
-	_said += 1
 	_busy = false
 
 

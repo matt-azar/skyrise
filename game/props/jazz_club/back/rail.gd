@@ -1,23 +1,22 @@
 class_name LullBackRail
 extends LullBackProp
 ## A rail of clothes: the band's jackets, which can be worn, or the star's gowns, which
-## can be held up. One gown is not anybody's to touch, and is always pressed.
+## can be held up.
 
-const GROUP := &"lull_back_rail"
 const JACKETS: Array[Dictionary] = [
-	{"name": "Vane’s", "said": "Cornelius Vane’s. The shoulders make you stand up straight."},
-	{"name": "Smoke’s", "said": "Smoke’s. Two sizes up. It hangs like good news."},
-	{"name": "Hatch’s", "said": "Little Hatch’s. The left cuff is worn through. There’s gravy on the right."},
-	{"name": "Teddy’s", "said": "Teddy’s. Never been worn before midnight."},
-	{"name": "Pearl’s", "said": "Pearl’s. Three pencils, a rosin rag, and pockets that hold."},
-	{"name": "", "said": "No name in the collar. It fits."},
+	{"name": "Vane’s", "said": "There is a folded set list in the pocket."},
+	{"name": "Smoke’s", "said": "It is two sizes too big for you."},
+	{"name": "Hatch’s", "said": "The left cuff is worn through."},
+	{"name": "Teddy’s", "said": "It is nearly new."},
+	{"name": "Pearl’s", "said": "There are three pencils in the pocket."},
+	{"name": "", "said": "There is no name in the collar. It fits you."},
 ]
 const GOWNS: Array[Dictionary] = [
-	{"name": "the copper lamé", "paint": "#b56a42 r0.3 m0.7", "said": "Copper lamé. It weighs what a small dog weighs."},
-	{"name": "the coral silk", "paint": "#d9694f r0.45", "said": "Coral silk, cut on the bias. A safety pin holds up the whole left side of 1941."},
-	{"name": "the ivory satin", "paint": "#e6dabd r0.3", "said": "Ivory satin. Somebody has written “DON’T SIT” inside the zipper."},
-	{"name": "the black crepe", "paint": "#131117 r0.8", "said": "Black crepe, for ballads. It has cried on more people than have cried on it."},
-	{"name": "the blue velvet", "paint": "jazz_velvet_loose", "said": "Midnight blue velvet. A tag: “Tues.” It has just been pressed. It’s cool to the touch, and so is the hanger."},
+	{"name": "the copper lamé", "paint": "#b56a42 r0.3 m0.7", "said": "Copper lamé. It is heavy."},
+	{"name": "the coral silk", "paint": "#d9694f r0.45", "said": "Coral silk. A safety pin holds the left strap."},
+	{"name": "the ivory satin", "paint": "#e6dabd r0.3", "said": "Ivory satin with glass beads."},
+	{"name": "the black crepe", "paint": "#131117 r0.8", "said": "Black crepe with wide straps."},
+	{"name": "the blue velvet", "paint": "jazz_velvet_loose", "said": "Blue velvet. The cleaner’s ticket is still on it."},
 ]
 
 @export_enum("jackets", "gowns") var style := "jackets"
@@ -31,17 +30,8 @@ var _handles: Array[Interactable] = []
 var _out := -1
 
 
-static func worn_near(node: Node) -> String:
-	for rail: Node in node.get_tree().get_nodes_in_group(GROUP):
-		if (rail as LullBackRail).worn >= 0:
-			return "jacket"
-	return ""
-
-
 func _ready() -> void:
 	remember()
-	if style == "jackets":
-		add_to_group(GROUP)
 	var frame := BowlingAssembly.new()
 	frame.tube([Vector3(-length / 2.0, high, 0), Vector3(length / 2.0, high, 0)], 0.013, "#c9c8c4 r0.25 m1", 10)
 	for side: float in [-1.0, 1.0]:
@@ -77,8 +67,6 @@ func _use(player: Player, i: int) -> void:
 		wear(-1 if worn == i else i)
 		if worn >= 0:
 			say(String(JACKETS[i].said))
-		else:
-			say("Back on the rail.")
 		return
 	sound("tv_makeup_hanger", Vector3(_home(i), high, 0), -8.0)
 	_out = -1 if _out == i else i
@@ -162,7 +150,7 @@ func _gown(on: Node3D, paint: String, i: int) -> void:
 	put(made, cloth)
 	part(LullBackCloth.skirt([Vector2(0.24, -1.42), Vector2(0.21, -1.1), Vector2(0.185, -0.82), Vector2(0.17, -0.66), Vector2(0.122, -0.5), Vector2(0.15, -0.34), Vector2(0.158, -0.24), Vector2(0.14, -0.21)], Vector2(1, 0.5), 9, 0.2, Blocks.material(paint)), Vector3.ZERO, cloth)
 	if i == 4:
-		words("Tues.", 0.022, Vector3(0.08, -0.03, 0.032), Color("2a2f4a"), "hand", cloth).rotation.z = deg_to_rad(-14)
+		words("No. 212", 0.016, Vector3(0.08, -0.03, 0.032), Color("2a2f4a"), "hand", cloth).rotation.z = deg_to_rad(-14)
 
 
 func capture() -> Variant:

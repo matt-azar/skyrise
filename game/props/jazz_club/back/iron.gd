@@ -6,7 +6,7 @@ extends LullBackProp
 const TOP := 0.875
 const HALF := Vector2(0.3, 0.13)
 const CREASES := 8
-const SAID: Array[String] = ["Flat as a held note. It’s on the rail with the others.", "Another one done. Whoever wore this one plays sitting down.", "Pressed. You could cut a cake with that sleeve."]
+const SAID: Array[String] = ["The jacket is pressed."]
 
 var creases: Array[float] = []
 var pressed_ := 0

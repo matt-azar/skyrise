@@ -69,7 +69,7 @@ func _build(i: int) -> void:
 		_label(NAMES[i], hinge, Vector3(mid, HIGH - 0.42, 0.0135), i)
 	else:
 		_tape_back = box(Vector3(0.19, 0.042, 0.001), Vector3(mid, HIGH - 0.42, 0.0135), "#e6dabd r0.9", hinge)
-		_tape = words("YOU", 0.036, Vector3(mid, HIGH - 0.421, 0.0146), Color("2a2f4a"), "hand", hinge)
+		_tape = words("GUEST", 0.036, Vector3(mid, HIGH - 0.421, 0.0146), Color("2a2f4a"), "hand", hinge)
 	_doors.append(opener("Open the locker", "Close the locker", Vector3(WIDE - 0.03, HIGH - 0.06, 0.05), Vector3(mid, HIGH / 2.0, 0.01), hinge,
 			func(t: float) -> void: hinge.rotation.y = -t * 1.95, ["school_locker_open", "school_locker_close"], 0.55))
 	var inside := pivot(at + Vector3(0, 0.1, 0))
@@ -113,8 +113,8 @@ func _fill_0(on: Node3D) -> void:
 	cylinder(0.0025, 0.16, Vector3(0, 0.08, 0), "#b8924e r0.32 m0.9", _arm)
 	box(Vector3(0.022, 0.018, 0.008), Vector3(0, 0.11, 0), "#b8924e r0.32 m0.9", _arm)
 	handle("Start the metronome", Vector3(0.12, 0.22, 0.12), Vector3(-0.07, 1.58, 0.02), func(_player: Player) -> void: _tick(), on)
-	look("Look through the arrangements", Vector3(0.14, 0.08, 0.18), Vector3(0.09, 1.5, 0.03), ["Every tune the band plays, in every key but A. There are eleven folders.", "In the margin of “The Lull”: “Leave a bar for them to breathe.”"], on, "page")
-	look("Straighten a bow tie", Vector3(0.24, 0.06, 0.06), Vector3(0, 1.32, 0.05), ["It was already straight."], on, "hotel_coat")
+	look("Look through the arrangements", Vector3(0.14, 0.08, 0.18), Vector3(0.09, 1.5, 0.03), ["The band’s arrangements, filed by key. There are none in A."], on, "page")
+	look("Straighten the bow ties", Vector3(0.24, 0.06, 0.06), Vector3(0, 1.32, 0.05), [], on, "hotel_coat")
 
 
 func _tick() -> void:
@@ -127,7 +127,6 @@ func _tick() -> void:
 		await tween.finished
 		sound("clock_tick", Vector3(_x(0).x, 1.6, 0), -4.0, 1.25)
 	create_tween().tween_property(_arm, "rotation:z", 0.0, 0.3)
-	say("Four, and four more, and it stops. It always stops there.")
 	_swinging = false
 
 
@@ -142,9 +141,9 @@ func _fill_1(on: Node3D) -> void:
 	made.lathe([Vector2(0.093, 0), Vector2(0.092, 0.022)], Vector3(0, 0.015, 0.03), "#d9694f r0.6", Vector3(-8, 0, 0), 24)
 	put(made, on)
 	_hang(on, "#4a4038 r0.95", 1.02)
-	look("Open the thermos", Vector3(0.1, 0.28, 0.1), Vector3(-0.09, 1.6, 0.0), ["Coffee, black, and still too hot.", "Still too hot. It’s a very good thermos."], on, "hotel_pour", -18.0)
-	look("Count the reeds", Vector3(0.12, 0.1, 0.1), Vector3(0.08, 1.52, 0.03), ["Four boxes. On each: “GOOD ONES,” crossed out."], on, "page")
-	look("Try on the hat", Vector3(0.3, 0.14, 0.3), Vector3(0, 0.06, 0.03), ["Too big, and worn at just the angle you’d expect."], on, "hotel_coat")
+	look("Open the thermos", Vector3(0.1, 0.28, 0.1), Vector3(-0.09, 1.6, 0.0), ["Black coffee."], on, "hotel_pour", -18.0)
+	look("Count the reeds", Vector3(0.12, 0.1, 0.1), Vector3(0.08, 1.52, 0.03), ["Four boxes of tenor reeds."], on, "page")
+	look("Try on the hat", Vector3(0.3, 0.14, 0.3), Vector3(0, 0.06, 0.03), ["It is too big for you."], on, "hotel_coat")
 
 
 ## Little Hatch, drums.
@@ -162,9 +161,9 @@ func _fill_2(on: Node3D) -> void:
 	made.cylinder(0.1, 0.02, Vector3(0, 0.065, 0.02), "#3c3a38 r0.95")
 	put(made, on)
 	_hang(on, "#5e2e34 r0.9", 0.9)
-	look("Count the drumsticks", Vector3(0.12, 0.42, 0.12), Vector3(-0.1, 1.68, 0.02), ["Eleven. All left ones.", "Eleven again. Somebody has the other eleven."], on, "jazz_back_pad_rim", -12.0)
-	look("Unwrap the sandwich", Vector3(0.16, 0.08, 0.14), Vector3(0.08, 1.5, 0.05), ["Chicken. A note in Mrs. Tibbs’s hand: “NOT YOURS.” It isn’t yours either."], on, "page")
-	look("Tap the practice pad", Vector3(0.24, 0.12, 0.24), Vector3(0, 0.07, 0.03), ["It’s warm in the middle.", "Somewhere past the wall, another pad answers it."], on, "jazz_back_pad_0", -2.0)
+	look("Count the drumsticks", Vector3(0.12, 0.42, 0.12), Vector3(-0.1, 1.68, 0.02), ["Eleven sticks."], on, "jazz_back_pad_rim", -12.0)
+	look("Unwrap the sandwich", Vector3(0.16, 0.08, 0.14), Vector3(0.08, 1.5, 0.05), ["A chicken sandwich with Hatch’s name on it."], on, "page")
+	look("Tap the practice pad", Vector3(0.24, 0.12, 0.24), Vector3(0, 0.07, 0.03), [], on, "jazz_back_pad_0", -2.0)
 
 
 ## Teddy Marsh, trumpet, late.
@@ -180,9 +179,9 @@ func _fill_3(on: Node3D) -> void:
 	made.box(Vector3(0.1, 0.002, 0.18), Vector3(0.09, 1.475, 0.02), "#d9cda0 r0.9", Vector3(0, -8, 0))
 	made.lathe([Vector2(0.018, 0), Vector2(0.018, 0.06), Vector2(0.01, 0.075), Vector2(0.01, 0.09), Vector2(0, 0.092)], Vector3(0.15, 1.47, -0.05), "#e8e2d2 r0.2")
 	put(made, on)
-	look("Wind the alarm clock", Vector3(0.13, 0.18, 0.1), Vector3(-0.07, 1.55, 0.02), ["Set for one. It must have gone off. It says 1:47.", "Set for one. He’d want ten more minutes."], on, "hotel_crank", -14.0)
-	look("Read the timetable", Vector3(0.12, 0.05, 0.2), Vector3(0.09, 1.49, 0.04), ["Trains uptown. The 1:05 is circled. So is the 1:15. So is the 1:25."], on, "page")
-	look("Look for his coat", Vector3(0.3, 0.9, 0.2), Vector3(0, 0.95, 0), ["An empty hanger. He isn’t in yet."], on, "mall_w15_hangers")
+	look("Wind the alarm clock", Vector3(0.13, 0.18, 0.1), Vector3(-0.07, 1.55, 0.02), ["The alarm is set for five in the afternoon."], on, "hotel_crank", -14.0)
+	look("Read the timetable", Vector3(0.12, 0.05, 0.2), Vector3(0.09, 1.49, 0.04), ["Trains downtown. The 8:25 is circled."], on, "page")
+	look("Look for his coat", Vector3(0.3, 0.9, 0.2), Vector3(0, 0.95, 0), ["The hanger is empty."], on, "mall_w15_hangers")
 	var bare := pivot(Vector3(0, 1.4, 0), on)
 	tube([Vector3(-0.15, -0.06, 0), Vector3(0, 0, 0), Vector3(0.15, -0.06, 0)], 0.006, "#8a5f3a r0.6", bare)
 
@@ -201,9 +200,9 @@ func _fill_4(on: Node3D) -> void:
 		made.ball(Vector3(0.075, 0.06, 0.22), Vector3(0.04 + side * 0.045, 0.03, 0.04), "#4a2f24 r0.5", Vector3.ZERO, 12)
 	put(made, on)
 	_hang(on, "#2f4a48 r0.95", 1.05)
-	look("Look at the knitting", Vector3(0.24, 0.2, 0.18), Vector3(-0.03, 1.55, 0.04), ["A scarf, midnight blue. The tag says “Teddy, so he’ll have no excuse.”", "It’s eleven feet long. He’s been late a good while."], on, "hotel_coat")
-	look("Smell the rosin", Vector3(0.09, 0.07, 0.09), Vector3(0.1, 1.49, -0.07), ["Pine, and a little honey."], on)
-	look("Look at her shoes", Vector3(0.2, 0.12, 0.24), Vector3(0.04, 0.05, 0.04), ["For after. She stands on a box to play, and never mentions it."], on)
+	look("Look at the knitting", Vector3(0.24, 0.2, 0.18), Vector3(-0.03, 1.55, 0.04), ["A blue scarf, nearly finished."], on, "hotel_coat")
+	look("Smell the rosin", Vector3(0.09, 0.07, 0.09), Vector3(0.1, 1.49, -0.07), ["Rosin for a bow. It smells of pine."], on)
+	look("Look at her shoes", Vector3(0.2, 0.12, 0.24), Vector3(0.04, 0.05, 0.04), ["Flat shoes for the walk home."], on)
 
 
 ## Nobody's. Clean, with one hanger.
@@ -219,7 +218,7 @@ func _fill_5(on: Node3D) -> void:
 	put(cup, _coat)
 	handle("Look inside", Vector3(0.34, 1.5, 0.3), Vector3(0, 0.85, 0), func(_player: Player) -> void:
 		sound("mall_w15_hangers", _x(5) + Vector3(0, 1.4, 0), -12.0)
-		say("A band jacket in your size, a brass pin, and a cup of coffee, still hot. Nobody saw who." if yours else "Empty, and wiped clean. There’s one hanger in it, and a strip of tape on the door with nothing written on it."), on)
+		say("A band jacket in your size, and a cup of coffee." if yours else "The locker is empty."), on)
 	_yours(false)
 
 

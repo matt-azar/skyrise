@@ -194,15 +194,18 @@ urn = [lathe([[0.1, 0], [0.12, 0.012], [0.12, 0.03], [0.135, 0.05], [0.14, 0.34]
        tube([[0, 0.23, 0.08], [0, 0.23, 0.13], [0, 0.2, 0.135]], 0.01, BRASS_PAINT), b(0.012, 0.045, 0.012, 0, 0.235, 0.1, "#17151a r0.4", r=0.004), cyl(0.013, 0.2, 0.09, 0.17, 0.07, "#6a3a1c r0.08"), b(0.2, 0.012, 0.16, 0, 0, 0.13, NICKEL, r=0.004), *[tube([[s_ * 0.14, 0.36, 0], [s_ * 0.18, 0.35, 0], [s_ * 0.18, 0.28, 0], [s_ * 0.14, 0.27, 0]], 0.008, "#17151a r0.4", 0, 0, -0.05) for s_ in (-1, 1)]]
 PROPS["jazz_back_urn"] = prop(urn, script="tv_studio/green/pourer")
 ice = [b(0.76, 0.12, 0.5, 0, 0, 0, "#5a3a22 r0.6"), b(0.76, 0.03, 0.56, 0, 1.3, 0, "#8a5f3a r0.5", r=0.008), b(0.74, 0.03, 0.5, 0, 0.78, 0.0, "#8a5f3a r0.5"), b(0.76, 1.18, 0.02, 0, 0.12, -0.27, "#d8dcd8 r0.4"), *[b(0.03, 1.2, 0.54, x, 0.1, 0, "#8a5f3a r0.5") for x in (-0.365, 0.365)], hit(0.76, 1.33, 0.56, 0, 0, 0), b(0.2, 0.05, 0.004, 0, 1.315, 0.281, BRASS_PAINT)]
+ice += [*[b(0.05, 1.2, 0.02, x, 0.1, 0.268, "#8a5f3a r0.5") for x in (-0.355, 0.355)], *[b(0.7, h, 0.02, 0, y, 0.268, "#8a5f3a r0.5") for y, h in ((0.1, 0.06), (0.745, 0.13), (1.255, 0.05))]] # The frame round the doors.
 PROPS["jazz_back_icebox"] = prop(ice, script=B + "icebox")
 PROPS["jazz_back_piano"] = prop([], scene="res://game/music/upright_piano.tscn")
 
 # Seats: nothing matches.
 PROPS["jazz_back_sofa"] = prop([hit(1.5, 0.42, 0.6, 0, 0, 0), b(0.7, 0.02, 0.5, 0.36, 0.42, 0.0, "#d9694f r1", r=0.008, turn=[0, 5, 0]), b(0.36, 0.3, 0.1, -0.5, 0.43, -0.12, "#c9b98f r1", r=0.045, turn=[-18, 12, 0])], [model("Sofa_01")], seats=[{"at": [-0.36, 0.42, 0.05], "size": [0.72, 0.85, 0.65]}, {"at": [0.36, 0.42, 0.05], "size": [0.72, 0.85, 0.65]}])
 PROPS["jazz_back_armchair"] = prop([hit(0.78, 0.5, 0.74, 0, 0, 0)], [model("ArmChair_01")], seats=[{"at": [0, 0.46, 0.06], "size": [0.8, 1.05, 0.76]}])
-PROPS["jazz_back_chair_school"] = prop([hit(0.46, 0.45, 0.46, 0, 0, 0)], [model("SchoolChair_01")], seats=[{"at": [0, 0.46, 0.02], "size": [0.5, 1.0, 0.56]}])
 PROPS["jazz_back_chair_green"] = prop([hit(0.6, 0.45, 0.56, 0, 0, -0.03)], [model("GreenChair_01")], seats=[{"at": [0, 0.47, 0.02], "size": [0.66, 1.05, 0.64]}])
-PROPS["jazz_back_stool"] = prop([hit(0.38, 0.43, 0.38, 0, 0, 0)], [model("wooden_stool_01")], seats=[{"at": [0, 0.45, 0], "size": [0.42, 0.5, 0.42]}])
+stool = [lathe([[0.15, 0], [0.165, 0.008], [0.165, 0.024], [0.15, 0.032], [0, 0.028]], 0, 0.42, 0, "#8a5f3a r0.6", sides=24), hit(0.34, 0.43, 0.34, 0, 0, 0)]
+stool += [tube([[x, 0, z], [x * 0.72, 0.43, z * 0.72]], 0.015, "#7a5330 r0.6", sides=8) for x in (-0.15, 0.15) for z in (-0.15, 0.15)]
+stool += [tube([[-0.13, 0.16 + h, z], [0.13, 0.16 + h, z]] if h else [[z, 0.16, -0.13], [z, 0.16, 0.13]], 0.009, "#7a5330 r0.6", sides=6) for h in (0, 0.06) for z in (-0.13, 0.13)]
+PROPS["jazz_back_stool"] = prop(stool, seats=[{"at": [0, 0.45, 0], "size": [0.42, 0.5, 0.42]}])
 bent = "#3a2018 r0.35" # A bentwood chair from the hall.
 PROPS["jazz_back_chair_bent"] = prop([cyl(0.4, 0.03, 0, 0.44, 0, bent, solid=True), cyl(0.35, 0.012, 0, 0.468, 0, "#c9a26a r0.8"), tube([[-0.17, 0.46, -0.13], [-0.19, 0.8, -0.2], [-0.12, 0.95, -0.23], [0, 0.985, -0.24], [0.12, 0.95, -0.23], [0.19, 0.8, -0.2], [0.17, 0.46, -0.13]], 0.013, bent, sides=10),
     tube([[-0.09, 0.46, -0.17], [-0.1, 0.72, -0.2], [0, 0.82, -0.215], [0.1, 0.72, -0.2], [0.09, 0.46, -0.17]], 0.009, bent), *[tube([[x, 0, z], [x * 0.78, 0.45, z * 0.78]], 0.015, bent) for x in (-0.18, 0.18) for z in (-0.18, 0.18)], lathe([[0.145, 0], [0.155, 0.006], [0.145, 0.012]], 0, 0.2, 0, bent, sides=20)], seats=[{"at": [0, 0.48, 0.02], "size": [0.44, 0.98, 0.46]}])
@@ -218,7 +221,7 @@ stand = [*[tube([[0, 0.34, 0], [0.27 * math.cos(a), 0.01, 0.27 * math.sin(a)]], 
 stand += [b(0.2, 0.27, 0.003, x, 1.075, 0.032, "#ece4cc r0.9", turn=[-20, 0, r]) for x, r in ((-0.1, 1), (0.1, -2))] + [b(0.16, 0.0012, 0.002, x, 1.11 + 0.045 * k + 0.0045 * n, 0.058 - 0.364 * (0.035 + 0.045 * k + 0.0045 * n), "#4a4238 r1", turn=[-20, 0, 0]) for x in (-0.1, 0.1) for k in range(5) for n in range(3)]
 PROPS["jazz_back_stand"] = prop(stand)
 PROPS["jazz_back_lamp"] = prop([cyl(0.3, 0.025, 0, 0, 0, BRASS_PAINT, solid=True), cyl(0.022, 1.42, 0, 0.02, 0, BRASS_PAINT), lathe([[0.215, 0], [0.13, 0.24], [0.125, 0.238], [0.205, 0.002]], 0, 1.36, 0, SHADE, sides=28), lathe([[0.217, 0], [0.221, 0.006], [0.215, 0.014]], 0, 1.357, 0, CORAL, sides=28), sph(0.06, 0.08, 0.06, 0, 1.42, 0, GLASS_BULB, sides=12), tube([[0.07, 1.36, 0], [0.07, 1.24, 0]], 0.0025, BRASS_PAINT, sides=5), hit(0.12, 1.3, 0.12, 0, 0, 0)])
-# A clothesline over the ironing board: socks for four, and nobody's undershirt.
+# A clothesline over the ironing board: socks and an undershirt.
 LINE = [[-1.0, 0, 0], [-0.5, -0.05, 0], [0, -0.07, 0], [0.5, -0.05, 0], [1.0, 0, 0]]
 wash = [tube(LINE, 0.003, "#d9cfb4 r0.9", sides=5)]
 for i, (x, c) in enumerate([(-0.8, "#18203f r0.95"), (-0.68, "#18203f r0.95"), (0.52, "#7a2430 r0.95"), (0.64, "#7a2430 r0.95"), (0.76, "#4f6a58 r0.95")]):
@@ -242,7 +245,7 @@ IV, GOLD = "#dccfae r0.35", BRASS_PAINT
 van = [s(1.5, 0.035, 0.5, 0, 0.725, 0, "#e9dfc6 r0.25", r=0.012), b(1.5, 0.03, 0.03, 0, 0.69, 0.235, GOLD, r=0.006)]
 for sx in (-1, 1):
     x = sx * 0.52
-    van += [b(0.02, 0.64, 0.44, x + d, 0.06, 0, IV) for d in (-0.185, 0.185)] + [b(0.38, 0.62, 0.015, x, 0.07, -0.22, IV), b(0.39, 0.02, 0.45, x, 0.06, 0, IV), b(0.36, 0.06, 0.4, x, 0, 0, "#8f7f60 r0.5"), hit(0.38, 0.7, 0.42, x, 0, -0.01)]
+    van += [b(0.02, 0.64, 0.44, x + d, 0.06, 0, IV) for d in (-0.185, 0.185)] + [b(0.38, 0.62, 0.015, x, 0.07, -0.22, IV), b(0.39, 0.02, 0.45, x, 0.06, 0, IV), b(0.36, 0.06, 0.4, x, 0, 0, "#8f7f60 r0.5"), hit(0.38, 0.7, 0.42, x, 0, -0.01), b(0.35, 0.075, 0.02, x, 0.65, 0.222, IV)]
 van += [b(1.2, 1.06, 0.03, 0, 0.83, -0.23, IV, r=0.012), b(1.3, 0.04, 0.05, 0, 1.87, -0.225, GOLD, r=0.012), b(0.4, 0.1, 0.02, 0, 1.9, -0.225, GOLD, r=0.009), hit(1.3, 1.1, 0.05, 0, 0.8, -0.23)]
 van += [b(0.085, 0.13, 0.004, -0.34, 1.7, -0.19, "#d9cfb4 r0.8", turn=[-6, 0, 7]), b(0.07, 0.1, 0.005, -0.34, 1.716, -0.187, "#5b4a3a r0.8", turn=[-6, 0, 7]), b(0.2, 0.004, 0.13, -0.05, 0.762, 0.12, "#f0ece0 r1", turn=[0, 9, 0]), b(0.02, 0.018, 0.17, -0.18, 0.763, 0.14, "#b56a42 r0.4 m0.5", r=0.007), sph(0.07, 0.02, 0.09, -0.18, 0.763, 0.03, "#d9a08c r0.4", sides=14)]
 PROPS["jazz_back_vanity"] = prop(van, script=B + "vanity")
@@ -317,34 +320,34 @@ def place():
         P("back_cork", "jazz_back_cork", WE, 4.84, 90, 1.08), P("back_speaker", "jazz_back_speaker", WE, 5.67, 90, 1.7), P("back_rail", "jazz_back_rail", 8.42, 7.86, 90, length=1.5),
         # The middle
         P("back_table_rug", "jazz_back_rug", 11.0, 6.0), P("back_card_table", "jazz_back_card_table", 11.0, 6.0), P("back_checkers", "jazz_back_checkers", 11.0, 6.0, 0, 0.734),
-        P("back_chair_1", "jazz_back_chair_school", 11.05, 6.75, 174), P("back_chair_2", "jazz_back_chair_bent", 10.98, 5.28, 6), P("back_chair_3", "jazz_back_chair_green", 11.86, 5.95, -84), P("back_chair_4", "jazz_back_chair_bent", 10.24, 6.1, 97),
+        P("back_chair_1", "jazz_back_chair_bent", 11.05, 6.75, 174), P("back_chair_2", "jazz_back_chair_bent", 10.98, 5.28, 6), P("back_chair_3", "jazz_back_chair_green", 11.86, 5.95, -84), P("back_chair_4", "jazz_back_chair_bent", 10.24, 6.1, 97),
         P("back_low_table", "jazz_back_low_table", 18.2, 4.62, 90), things("dominoes", "dominoes", 18.2, 4.62, 90, 0.435, scale=1.4), P("back_armchair", "jazz_back_armchair", 17.05, 5.25, 118),
         P("back_pad", "jazz_back_pad", 13.55, 6.55, -20), P("back_pad_stool", "jazz_back_stool", 13.75, 7.1, 170),
         # Papers
         pinned("rota", WE + 0.032, 4.98, 90, 1.5, "rota"), pinned("rules", WE + 0.032, 4.52, 90, 1.52, "rules"), pinned("key_of_a", WE + 0.032, 5.33, 90, 1.66, "key_of_a"), pinned("wanted", WE + 0.032, 5.32, 90, 1.3, "wanted"),
-        note("late", WE + 0.029, 4.45, 90, 1.2, "Teddy: SEVEN means seven.  C.V.", font="typed", letter=0.013),
-        note("late_2", WE + 0.029, 4.66, 90, 1.19, "seven what?\nT.", width=0.11, height=0.09, paint="#d9e0d0", tilt=-7),
-        letters("back_call_board", WE + 0.028, 4.84, 90, 1.0 + 0.94, "CALL BOARD", 0.032, "#2a2f4a r0.8", "typed", 0.002), note("late_3", WE + 0.029, 5.02, 90, 1.8, "Lost: one downbeat. Reward.", font="serif_italic", letter=0.018, tilt=4), note("late_4", WE + 0.029, 4.5, 90, 1.83, "Room to let near the river. Must like trombone.", width=0.15, height=0.11, letter=0.016, tilt=-2),
-        note("iron", 18.3, N, 0, 1.42, "Iron OFF. This means you. (It’s off.)  Dolly", tilt=3), note("coffee", 12.6, S, 180, 1.66, "Last cup makes the next pot. Pearl keeps a list.", tilt=-3), note("spoon", 13.35, S, 180, 1.66, "Whoever has my good spoon: I know. Mrs. T.", font="serif_italic", ink="7a2430", letter=0.018, tilt=2),
-        note("quiet", 11.86, N, 0, 1.6, "KNOCK.\nHe’s arranging.", tilt=-4, width=0.13), note("office", 16.8, N + 0.0, 0, 1.88, "Gus is IN.\nGus is always in.", tilt=2, width=0.13, paint="#d9e0d0"), note("bench", E - 0.0, 6.12, -90, 1.5, "If you broke it, say so. If you fixed it, say so louder.", width=0.15, height=0.13),
-        note("sofa", E, 5.5, -90, 1.42, "This sofa has heard everything. Don’t ask it.  Smoke", width=0.15, height=0.12, tilt=-3), note("tap", 13.28, N, 0, 1.62, "Hoofers: mind the clock, it’s asleep.  L.H.", tilt=5), note("red", 11.62, S, 180, 1.92, "HOT is cold. COLD is cold.", width=0.12, height=0.08, font="typed", letter=0.013),
-        note("piano", 15.0, S, 180, 1.62, "Tuned for the club by ear. By somebody’s ear.", tilt=2), note("dressing", 16.3, S, 180, 1.66, "Knock TWICE. Then wait to be somebody.  D.", tilt=-2),
+        note("late", WE + 0.029, 4.45, 90, 1.2, "Teddy, the first set starts at nine. Please be here by 8:30.  C.V.", font="typed", letter=0.013),
+        note("late_2", WE + 0.029, 4.66, 90, 1.19, "I will be.\nTeddy", width=0.11, height=0.09, paint="#d9e0d0", tilt=-7),
+        note("call_board", WE + 0.027, 4.84, 90, 1.955, "CALL BOARD", width=0.42, height=0.06, letter=0.032, font="typed"), note("late_3", WE + 0.029, 5.02, 90, 1.8, "Lost: one silver cuff link. Please return it to Smoke.", font="serif_italic", letter=0.018, tilt=4), note("late_4", WE + 0.029, 4.5, 90, 1.83, "Room to let near the river, $7 a week. See Dolly.", width=0.15, height=0.11, letter=0.016, tilt=-2),
+        note("iron", 18.3, N, 0, 1.42, "Please turn off the iron when you finish.  Dolly", tilt=3), note("coffee", 12.6, S, 180, 1.66, "If you take the last cup, please make a new pot.", tilt=-3), note("spoon", 13.35, S, 180, 1.66, "Please return my long wooden spoon. Mrs. Tibbs", font="serif_italic", ink="7a2430", letter=0.018, tilt=2),
+        note("quiet", 11.86, N, 0, 1.6, "Please knock.\nC.V. is writing.", tilt=-4, width=0.13), note("office", 16.8, N + 0.0, 0, 1.88, "Pay is on Friday.\nSee Mr. Lull.", tilt=2, width=0.13, paint="#d9e0d0"), note("bench", E - 0.0, 6.12, -90, 1.5, "Please tag what needs mending and leave it on this bench.", width=0.15, height=0.13),
+        note("tap", 13.28, N, 0, 1.62, "Please sweep the tap floor after you use it.  L.H.", tilt=5), note("red", 11.62, S, 180, 1.92, "No hot water until Thursday.", width=0.12, height=0.08, font="typed", letter=0.013),
+        note("piano", 15.0, S, 180, 1.62, "Tuned March 3. Please keep drinks off the lid.", tilt=2), note("dressing", 16.3, S, 180, 1.66, "Please knock.  D.", tilt=-2),
         # The corridor
-        P("back_sign_in", "jazz_back_sign_in", WE + 0.012, -4.5, 90, 1.49), note("back_ten", WE, -3.7, 90, 1.6, "Back in ten.\nThe band", width=0.17, height=0.11, letter=0.026, tilt=-2), P("back_hall_bench", "jazz_back_hall_bench", 9.9 - 0.17, -1.5, -90), things("lost", "lost", 9.892, -3.5, -90, 1.56),
-        P("back_buckets", "jazz_back_buckets", WE, -1.4, 90), note("door", 9.892, -5.1, -90, 1.6, "Stage door sticks. So do we.  Sal", tilt=3), note("whistle", WE, -2.6, 90, 1.62, "NO WHISTLING\nIN THE HALL", font="typed", letter=0.02, width=0.2, height=0.1), note("whistle_2", WE, -2.38, 90, 1.5, "in ANY key", width=0.1, height=0.06, tilt=-9), note("feed", 9.892, -0.3, -90, 1.58, "Do NOT feed the cat. She has eaten. She has eaten twice.", width=0.17, height=0.13, tilt=-2),
+        P("back_sign_in", "jazz_back_sign_in", WE + 0.012, -4.5, 90, 1.49), P("back_hall_bench", "jazz_back_hall_bench", 9.9 - 0.17, -1.5, -90), things("lost", "lost", 9.892, -3.5, -90, 1.56),
+        P("back_buckets", "jazz_back_buckets", WE, -1.4, 90), note("door", 9.892, -5.1, -90, 1.6, "The stage door sticks. Push hard.  Sal", tilt=3), note("whistle", WE, -2.6, 90, 1.62, "NO WHISTLING\nIN THE HALL", font="typed", letter=0.02, width=0.2, height=0.1), note("feed", 9.892, -0.3, -90, 1.58, "The cat has been fed. Please do not give her more.  Mrs. Tibbs", width=0.17, height=0.13, tilt=-2),
         P("back_star", "jazz_back_star", 17.0, 9.5 - 0.0225, 180),
         # The dressing room
         P("back_vanity", "jazz_back_vanity", 14.1 + 0.28, 11.5, 90), P("back_lipsticks", "jazz_back_lipsticks", 14.42, 11.62, 90, 0.76), P("back_vanity_stool", "jazz_back_vanity_stool", 15.0, 11.5, 90), P("back_trunk", "jazz_back_trunk", 15.35, 10.32),
         P("back_gramophone", "jazz_back_gramophone", 18.02, 9.92), P("back_shelf", "jazz_back_shelf", 19.0, 9.8), things("hats", "hats", 19.22, 9.81, 0, 0.83), things("gloves", "gloves", 18.73, 9.8, 0, 0.83), things("stage_shoes", "shoes", 19.0, 9.82, 0, 0.075),
         P("back_chaise", "jazz_back_chaise", 19.28, 12.3, -90), P("back_side_table", "jazz_back_side_table", 19.45, 13.72), things("throat", "throat", 19.45, 13.72, -60, 0.765),
-        P("back_gift_table", "jazz_back_gift_table", 17.95, 14.58, 180), things("flowers_1", "flowers", 18.38, 14.62, 180, 0.75, paint="#b3303a r0.7", card="“To the only voice that ever made me put my hat down. Table 9.”"), things("flowers_2", "flowers", 17.55, 14.62, 170, 0.75, paint="#f0e0c8 r0.7", card="“Every Tuesday, until you say stop. You never say stop.” It isn’t signed. The ink is wet."),
+        P("back_gift_table", "jazz_back_gift_table", 17.95, 14.58, 180), things("flowers_1", "flowers", 18.38, 14.62, 180, 0.75, paint="#b3303a r0.7", card="“Thank you for Saturday night. The Pikes, table 9.”"), things("flowers_2", "flowers", 17.55, 14.62, 170, 0.75, paint="#f0e0c8 r0.7", card="“Good luck tonight. From everyone in the kitchen.”"),
         paper("back_telegram_1", 17.9, 14.5, 170, 0.756, "jazz_back/telegram_1"), paper("back_telegram_2", 18.05, 14.62, 195, 0.754, "jazz_back/telegram_2"), paper("back_fan_1", 14.62, 11.02, 80, 0.763, "jazz_back/fan_1"), paper("back_fan_2", 14.38, 11.98, 100, 0.763, "jazz_back/fan_2"),
-        P("back_nightstand", "jazz_back_nightstand", 16.62, 14.6, 180), things("tuesday", "tuesday", 16.62, 14.58, 180, 0.703),
+        P("back_nightstand", "jazz_back_nightstand", 16.62, 14.6, 180), things("set_out", "set_out", 16.62, 14.58, 180, 0.703),
         P("back_screen", "jazz_back_screen", 15.12, 13.05), P("back_gown_rail", "jazz_back_rail", 15.1, 14.42, 180, length=1.6, style="gowns"), P("back_dress_rug", "jazz_back_dress_rug", 17.2, 12.1), P("back_dressing_lamp", "jazz_back_dressing_lamp", 17.2, 12.1),
         with_set(P("back_curtain_1", "jazz_back_shade", E, 12.3, -90, width=1.8, shut=False), kind="curtains", cloth="#74352c r0.95"), with_set(P("back_curtain_2", "jazz_back_shade", 17.9, 14.842, 180, width=1.8, shut=True), kind="curtains", cloth="#74352c r0.95"), with_set(P("back_curtain_3", "jazz_back_shade", 15.3, 14.842, 180, width=1.7, shut=True), kind="curtains", cloth="#74352c r0.95"),
-        note("call", 16.3, 9.608, 0, 1.6, "Miss V., you’re on after the clarinet falls over.  D.", tilt=2), note("steps", 17.72, 9.608, 0, 1.72, "Eleven steps to the stage. Breathe on nine.", width=0.14, font="serif_italic", ink="2a2f4a", letter=0.018), pinned("call_sheet", 14.108, 12.75, 90, 1.5, "call_sheet"),
+        note("call", 16.3, 9.608, 0, 1.6, "Miss Vale, your blue gown is back from the cleaner.  D.", tilt=2), pinned("call_sheet", 14.108, 12.75, 90, 1.5, "call_sheet"),
     ]
-    props += [P("back_stand_1", "jazz_back_stand", 15.0, 6.95, 180), P("back_stand_2", "jazz_back_stand", 16.0, 6.8, 195), P("back_player_1", "jazz_back_chair_bent", 15.0, 6.25, 4), P("back_player_2", "jazz_back_chair_school", 16.15, 6.12, 15),
+    props += [P("back_stand_1", "jazz_back_stand", 15.0, 6.95, 180), P("back_stand_2", "jazz_back_stand", 16.0, 6.8, 195), P("back_player_1", "jazz_back_chair_bent", 15.0, 6.25, 4), P("back_player_2", "jazz_back_chair_green", 16.15, 6.12, 15),
               P("back_lamp", "jazz_back_lamp", 19.55, 5.72), P("back_sofa_rug", "jazz_back_rug", 18.3, 4.7, 90), P("back_clothesline", "jazz_back_clothesline", 18.95, 2.18, 40, 2.55)]
     if HAS_PICTURES:
         props += [P("back_picture_" + id, "jazz_picture", x, z, yaw, y, picture=picture) for id, picture, x, z, yaw, y in PICTURES]
@@ -358,6 +361,5 @@ VIEWS = [
     {"name": "bench", "at": [18.1, 1.67, 7.3], "yaw": -90, "pitch": -28}, {"name": "south", "at": [12.8, 1.67, 6.9], "yaw": 180, "pitch": -12}, {"name": "west", "at": [10.6, 1.67, 7.6], "yaw": 60, "pitch": -6}, {"name": "corridor", "at": [9.0, 1.67, 0.8], "yaw": 0, "pitch": -6},
     {"name": "tap", "at": [14.7, 1.67, 5.2], "yaw": 0, "pitch": -20, "station": "Generated/Props/BackTapFloor/Station", "use": True},
     {"name": "dressing", "at": [17.0, 1.67, 10.0], "yaw": 158, "pitch": -8}, {"name": "dressing_back", "at": [18.4, 1.67, 13.6], "yaw": 40, "pitch": -8}, {"name": "vanity", "at": [15.6, 1.5, 11.6], "yaw": 90, "pitch": -12},
-    {"name": "x1", "at": [9.5, 1.6, 5.0], "yaw": 90, "pitch": -3}, {"name": "x2", "at": [10.4, 1.6, 2.5], "yaw": 5, "pitch": -5}, {"name": "x3", "at": [17.6, 1.7, 3.4], "yaw": -65, "pitch": 0}, {"name": "x4", "at": [9.6, 1.6, 0.6], "yaw": 25, "pitch": 0},
     {"name": "trumpet", "at": [18.1, 1.67, 7.3], "yaw": -90, "pitch": -20, "station": "Generated/Props/BackBench/Station", "use": True},
 ]

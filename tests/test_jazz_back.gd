@@ -96,6 +96,34 @@ func test_jazz_back_trading_fours() -> void:
 	LullBackShoes.near(tap).wear(false)
 
 
+## With the band playing, the fours fall on its bars, and the speaker keeps up with the stage.
+# At real speed: it compares two recordings that are playing.
+func test_jazz_back_keeps_time_with_the_band() -> void:
+	var tap := await back("TapFloor") as LullBackTap
+	var speaker := await back("Speaker") as LullBackSpeaker
+	var band := LullBand.of(tap)
+	speaker.restore(2)
+	band.play("after_youve_gone")
+	await wait_until(func() -> bool: return band.beat_now() > 6.0, 12.0, "the band to start")
+	await stand(tap, Vector3(0, 0.05, 1.2), Vector3(0, 0, 0))
+	await use(find(tap, "Dance"), "the tap floor")
+	await wait_until(func() -> bool: return tap.turn == LullBackTap.Turn.HIS, 16.0, "Hatch's four")
+	var apart := fposmod(tap.beat() - band.beat_now(), 4.0)
+	check(minf(apart, 4.0 - apart) < 0.15, "Hatch is %.2f beats off the band" % apart)
+	check(absf(tap.speed() - float(band.about(band.tune).tempo)) < 0.1, "Hatch has another tempo than the band")
+	await seconds(1.5)
+	var heard: Array[Node] = speaker.find_children("*", "", true, false).filter(func(node: Node) -> bool: return node is LullRecord)
+	check(heard.size() == 1 and (heard[0] as LullRecord).playing, "the speaker is silent")
+	if heard.size() == 1:
+		check(absf((heard[0] as LullRecord).clock - band.clock) < 0.3, "the speaker is behind the stage")
+	speaker.restore(0)
+	check(heard.is_empty() or not (heard[0] as LullRecord).playing, "the speaker plays while off")
+	speaker.restore(2)
+	await press(&"leave")
+	band.stop()
+	LullBackShoes.near(tap).wear(false)
+
+
 func test_jazz_back_hatch_always_has_something_to_say() -> void:
 	var dice := RandomNumberGenerator.new()
 	for level: int in 6:
@@ -106,7 +134,7 @@ func test_jazz_back_hatch_always_has_something_to_say() -> void:
 				check(phrase.size() >= 4, "an empty phrase at level %d" % level)
 				check(phrase.all(func(hit: Array) -> bool: return float(hit[0]) >= 0.0 and float(hit[0]) < 15.6), "a hit outside his four")
 	var lines: Dictionary = Building.read_json("res://data/voices/jazz_back.json").lines
-	for id: String in ["hello", "again", "bye", "rest_1", "rest_2", "good_1", "good_2", "break", "few", "same", "busy", "steady", "around", "daring", "jacket", "band"]:
+	for id: String in ["hello", "again", "bye", "rest_1", "rest_2", "good_1", "good_2", "break", "few", "same", "busy", "steady", "around", "daring", "band"]:
 		check(lines.has("hatch_" + id), "no line hatch_" + id)
 
 
@@ -230,10 +258,9 @@ func test_jazz_back_telephone_and_jackets() -> void:
 	equal(phone.calls.size(), 1, "calls remembered")
 	var rail := await back("Rail") as LullBackRail
 	rail.wear(2)
-	equal(LullBackRail.worn_near(phone), "jacket", "what the player wears")
+	equal(rail.worn, 2, "the jacket worn")
 	var state: Variant = saved(rail)
 	rail.wear(-1)
-	equal(LullBackRail.worn_near(phone), "", "after hanging it up")
 	rail.restore(state)
 	equal(rail.worn, 2, "the jacket remembered")
 	rail.wear(-1)

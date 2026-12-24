@@ -3,11 +3,14 @@ extends LullBackProp
 ## The speaker on the band room wall. It brings in whatever the stage is playing, so
 ## nobody misses their entrance. The knob goes from off to too loud.
 
+const NEAR := 16.0
 const LEVELS: Array[float] = [-80.0, -22.0, -14.0, -7.0]
-const NAMES: Array[String] = ["Off.", "Low: enough to know where they are in the tune.", "Up: you can hear who’s flat.", "All the way. The cloth on the front jumps."]
+const NAMES: Array[String] = ["The speaker is off.", "Low.", "Medium.", "Loud."]
 
 var setting := 2
+var playing_tune := ""
 
+var _stage := false # The band is playing.
 var _hiss: AudioStreamPlayer3D
 var _record: LullRecord
 var _knob: Node3D
@@ -42,27 +45,43 @@ func _listen() -> void:
 		return
 	band.started.connect(_on_started)
 	band.ended.connect(_on_ended)
+	var check_ := Timer.new()
+	check_.wait_time = 1.0
+	check_.autostart = true
+	check_.timeout.connect(_match)
+	add_child(check_)
 	if band.playing:
 		_on_started(band.tune)
 
 
-func _on_started(tune: String) -> void:
+func _on_started(_tune: String) -> void:
+	_stage = true
+	_match()
+
+
+func _on_ended(_tune: String) -> void:
+	_stage = false
+	_match()
+
+
+## Brings in the stage, in time with it, while somebody is near enough to hear.
+func _match() -> void:
+	var band := LullBand.of(self)
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	var near := player != null and player.global_position.distance_to(global_position) < NEAR
+	if not _stage or setting == 0 or not near or band == null or not band.playing or band.clock <= 0.0:
+		if _record != null:
+			_record.stop()
+		return
 	if _record == null:
 		_record = LullRecord.new()
 		_record.position = Vector3(0, 0.2, 0.15)
 		add_child(_record)
-	var band := LullBand.of(self)
-	_record.setup(tune, band.takes(tune), true)
-	_record.clock = band.clock
-	if setting > 0:
-		_record.play()
-		_record.clock = band.clock
-	_show()
-
-
-func _on_ended(_tune: String) -> void:
-	if _record != null:
-		_record.stop()
+	if not _record.playing or playing_tune != band.tune or absf(_record.clock - band.clock) > 0.15:
+		playing_tune = band.tune
+		_record.setup(band.tune, band.takes(band.tune), true)
+		_record.set_volume(LEVELS[setting] + 4.0)
+		_record.play(band.clock)
 
 
 func _show() -> void:
@@ -73,15 +92,9 @@ func _show() -> void:
 	elif not _hiss.playing:
 		_hiss.play()
 	_hiss.volume_db = LEVELS[setting] - 10.0
-	if _record == null:
-		return
-	for each: Node in _record.find_children("*", "AudioStreamPlayer3D", true, false):
-		(each as AudioStreamPlayer3D).volume_db = LEVELS[setting] + 4.0
-	var band := LullBand.of(self)
-	if setting == 0:
-		_record.stop()
-	elif band != null and band.playing and absf(_record.clock - band.clock) > 0.5:
-		_on_started(band.tune)
+	if _record != null:
+		_record.set_volume(LEVELS[setting] + 4.0)
+	_match()
 
 
 func capture() -> Variant:

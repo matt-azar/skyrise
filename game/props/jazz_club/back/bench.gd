@@ -16,11 +16,11 @@ const SLOT := 2.2 # Where the piston's guide sits, in radians.
 enum Step { CAP, LIFT, WIPE, OIL, SEAT, CLOSE, DONE }
 
 const HINTS: Array[String] = [
-	"The second valve sticks.      [A] [D]  Unscrew the cap, one hand and then the other      [Space]  Try it anyway",
-	"Hold [W]  Draw the piston, straight up",
-	"[A] [D]  Wipe it down",
-	"[Space]  Oil it. Three drops",
-	"[A] [D]  Turn it until the guide finds its slot      [S]  Let it down",
+	"The second valve sticks.      [A] [D]  Unscrew the cap      [Space]  Try it anyway",
+	"Hold [W]  Lift out the valve",
+	"[A] [D]  Wipe it clean",
+	"[Space]  Add oil, three drops",
+	"[A] [D]  Turn it until the guide meets the slot      [S]  Lower it",
 	"[D]  Screw the cap down",
 	"[1] [2] [3]  Valves      [Space]  Blow      [W]  Play something",
 ]
@@ -121,7 +121,7 @@ func _build_horn() -> void:
 	_drop.hide()
 	var tag := box(Vector3(0.07, 0.001, 0.036), Vector3(0.24, TOP + 0.003, 0.17), "#e9dfc4 r0.9")
 	tag.rotation.y = 0.2
-	_tag = words("Marsh. No. 2 sticks", 0.0105, Vector3(0.24, TOP + 0.0045, 0.17), Color("2a2f4a"), "hand")
+	_tag = words("T. Marsh. Valve 2 sticks", 0.0105, Vector3(0.24, TOP + 0.0045, 0.17), Color("2a2f4a"), "hand")
 	_tag.rotation = Vector3(-PI / 2.0, 0.2, 0)
 	_horn = station("Mend the trumpet", "", Vector3(0.62, 0.22, 0.2), HORN + Vector3(0, -0.01, 0), HORN + Vector3(0.0, 0.25, 0.34), HORN + Vector3(0, 0.03, 0))
 	_horn.field_of_view = 44.0
@@ -175,7 +175,7 @@ func _pose() -> void:
 	_valve.rotation.y = angle if step == Step.SEAT else (0.0 if step in [Step.CAP, Step.CLOSE, Step.DONE] else 0.5)
 	((_dirt.mesh as CylinderMesh).material as StandardMaterial3D).albedo_color.a = clampf(0.75 - wiped * 0.19, 0.0, 0.75)
 	_dirt.visible = wiped < 4 and step != Step.DONE
-	_tag.text = "Marsh. No. 2 sticks" if step != Step.DONE else "Marsh. FIXED. Be on time"
+	_tag.text = "T. Marsh. Valve 2 sticks" if step != Step.DONE else "T. Marsh. Fixed"
 	_horn.prompt = "Mend the trumpet" if step != Step.DONE else "Play the trumpet"
 
 
@@ -218,7 +218,7 @@ func _on_horn(event: InputEvent) -> void:
 					_go(Step.CLOSE)
 				else:
 					sound("click", HORN, -14.0, 0.7)
-					say("It won’t go. The guide isn’t over the slot yet.")
+					say("The guide is not over the slot yet.")
 		Step.CLOSE:
 			if way == 1:
 				turns += 1
@@ -227,7 +227,7 @@ func _on_horn(event: InputEvent) -> void:
 				if turns >= 4:
 					turns = 0
 					_go(Step.DONE)
-					say("There. All three move like they were poured.")
+					say("The trumpet is mended.")
 		Step.DONE:
 			var valve := Captions.picked(event)
 			if valve >= 0 and valve < 3:
@@ -262,7 +262,6 @@ func _blow(which: String) -> void:
 	sound("jazz_back_horn_" + which, HORN, -2.0)
 	if which == "stuck":
 		_finger(0)
-		say("Two notes at once, and neither of them wants to be there.")
 
 
 func _wave(way: int) -> void:
@@ -378,16 +377,16 @@ func _try_reed() -> void:
 	_busy = true
 	if thick > 0.55:
 		sound("jazz_back_reed_hard", REED, -4.0)
-		say("Mostly breath. It’s still a plank.")
+		say("Too thick. Shave off a little more.")
 	elif thick > 0.22:
 		sound("jazz_back_reed_good", REED, -3.0)
 		reeds += 1
-		say("That one speaks. You put it in the box marked GOOD ONES." if reeds == 1 else "Good ones: %d." % reeds)
+		say("That reed plays well." if reeds == 1 else "Good reeds: %d." % reeds)
 		await after(1.6)
 		_new_reed()
 	else:
 		sound("jazz_back_reed_thin", REED, -6.0)
-		say("Too thin, and it’s telling everyone. It goes in the box for practice.")
+		say("Too thin. Start another one.")
 		await after(1.0)
 		_new_reed()
 	await after(0.5)
@@ -453,7 +452,7 @@ func _do_pad() -> void:
 			tween.tween_property(_old_pad, "position", PAD + Vector3(-0.02, 0.05, 0.05), 0.25)
 			tween.tween_property(_old_pad, "position", PAD + Vector3(-0.03, -0.028, 0.12), 0.25)
 			await tween.finished
-			say("Hard as a biscuit. It’s been leaking since the war.")
+			say("The old pad has gone hard.")
 			pad_step = 1
 			_warm = 0.0
 			_busy = false
@@ -470,7 +469,7 @@ func _do_pad() -> void:
 			pad_step = 4
 			pads += 1
 			sound("jazz_back_sax_good", PAD, -3.0)
-			say("Low, round, and no draft. Smoke will think he’s improved." if pads == 1 else "Another one that holds its breath.")
+			say("The key seals now. It no longer leaks.")
 	_pad_hint()
 
 

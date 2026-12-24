@@ -41,7 +41,7 @@ func _ice(on: Node3D) -> void:
 	made.box(Vector3(0.64, 0.01, 0.46), Vector3(0, 0.01, 0.0), "#aab0ae r0.3 m0.8")
 	made.rounded(Vector3(0.42, 0.24, 0.3), 0.02, Vector3(-0.02, 0.14, 0.0), "#cfe6ee r0.05 a0.7")
 	put(made, on)
-	look("Touch the ice", Vector3(0.5, 0.3, 0.36), Vector3(0, 0.16, 0.02), ["A whole block, square at the corners. It hasn’t started to melt."], on)
+	look("Touch the ice", Vector3(0.5, 0.3, 0.36), Vector3(0, 0.16, 0.02), ["A fresh block of ice."], on)
 
 
 func _supper(on: Node3D) -> void:
@@ -58,7 +58,7 @@ func _supper(on: Node3D) -> void:
 	made.lathe([Vector2(0.1, 0), Vector2(0.13, 0.03), Vector2(0.125, 0.034), Vector2(0, 0.03)], Vector3(0.14, 0.305, 0.05), "#e6dabd r0.3", Vector3.ZERO, 26)
 	made.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.12, 0), Vector2(0.1, 0.05), Vector2(0.03, 0.105)]), 0.05, Vector3(0.1, 0.365, 0.05), "#d9b06a r0.8", Vector3(-90, 0, 0))
 	put(made, on)
-	look("Read the names on the food", Vector3(0.62, 0.52, 0.4), Vector3(0, 0.28, 0.02), ["VANE: one apple. SMOKE: three sodas. PEARL: potato salad, “ASK FIRST.”", "HATCH: a wrapped bone, “for the cat, honest.”", "A slice of lemon pie, no name. The fork is on the plate, ready."], on)
+	look("Read the names on the food", Vector3(0.62, 0.52, 0.4), Vector3(0, 0.28, 0.02), ["Vane has an apple. Smoke has three sodas. Pearl has potato salad.", "Hatch has a chicken bone, wrapped up for the cat."], on)
 
 
 func capture() -> Variant:

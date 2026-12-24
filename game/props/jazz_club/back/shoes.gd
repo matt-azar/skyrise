@@ -6,7 +6,7 @@ extends LullBackProp
 const GROUP := &"lull_back_shoes"
 const LOUD: Dictionary[String, float] = {"board": 1.0, "wood": -3.0, "stone": -5.0, "carpet": -19.0}
 const STONE: Array[String] = ["plant_checker", "deep_flags", "haunted_cobbles"]
-const SHINES: Array[String] = ["Brush, brush, cloth.", "You can make out the bulb in the left toe.", "You can read the bulb in the left toe. It says 60 watts.", "Any more and people will see them before they see you."]
+const SHINES: Array[String] = ["Your shoes are shined."]
 const PAIR := Vector3(-0.36, 0.45, 0.02)
 
 var worn := false
@@ -80,7 +80,8 @@ func wear(now: bool, player: Player = null) -> void:
 		player = get_tree().get_first_node_in_group(&"player") as Player
 	_player = player
 	sound("jazz_back_tap_heel_1", PAIR, -10.0)
-	say("They fit. They fit everybody." if now else "Quiet again. It takes a moment to trust it.")
+	if now:
+		say("Your steps tap until you take these off.")
 	_show()
 
 

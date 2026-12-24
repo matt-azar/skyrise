@@ -5,7 +5,7 @@ extends LullBackProp
 const BRASS := "#c79a4a r0.25 m0.95"
 const NICKEL := "#c9c8c4 r0.25 m1"
 
-@export_enum("mutes", "hot_plate", "dominoes", "lost", "throat", "flowers", "hats", "shoes", "tuesday", "gloves") var kind := "mutes"
+@export_enum("mutes", "hot_plate", "dominoes", "lost", "throat", "flowers", "hats", "shoes", "set_out", "gloves") var kind := "mutes"
 @export var paint := "#b3303a r0.7" ## For flowers.
 @export var card := ""
 
@@ -38,8 +38,8 @@ func _mutes() -> void:
 	made.lathe([Vector2(0.066, 0), Vector2(0.068, 0.008), Vector2(0.056, 0.05), Vector2(0.02, 0.066), Vector2(0, 0.067)], Vector3(0.08, 0.011, 0.09), "#3a201c r0.8", Vector3.ZERO, 22)
 	made.lathe([Vector2(0.11, 0), Vector2(0.113, 0.006), Vector2(0.075, 0.01), Vector2(0.074, 0.07), Vector2(0.05, 0.1), Vector2(0, 0.105)], Vector3(0.3, 0.011, 0.1), "#17151a r0.9", Vector3.ZERO, 26)
 	put(made)
-	var each: Array = [["Look at the straight mute", -0.42, 0.15, "The straight mute. Sounds like bad news over a good telephone."], ["Look at the cup mute", -0.25, 0.14, "The cup mute. For talking about someone who’s in the room."], ["Look at the stem mute", -0.09, 0.12, "The stem’s gone. Teddy says it’s better without. Vane says nothing, loudly."],
-		["Look at the plunger", 0.08, 0.07, "A sink plunger, without the stick. Mrs. Tibbs has been told it’s an instrument."], ["Look at the derby", 0.3, 0.11, "A derby with a hole worn in the crown by eighteen years of trumpet."]]
+	var each: Array = [["Look at the straight mute", -0.42, 0.15, "A straight mute. It makes a trumpet thin and sharp."], ["Look at the cup mute", -0.25, 0.14, "A cup mute. It makes a trumpet soft and round."], ["Look at the stem mute", -0.09, 0.12, "A stem mute with the stem taken out."],
+		["Look at the plunger", 0.08, 0.07, "The rubber end of a sink plunger. It works as a mute."], ["Look at the derby", 0.3, 0.11, "A derby hat, held over the bell as a mute."]]
 	for one: Array in each:
 		look(one[0], Vector3(0.14, float(one[2]) + 0.03, 0.16), Vector3(float(one[1]), 0.011 + float(one[2]) / 2.0, 0.09), [one[3]], self, "jazz_back_box", -10.0)
 
@@ -67,7 +67,7 @@ func _hot_plate() -> void:
 		_heat())
 	handle("Stir the pot", Vector3(0.26, 0.16, 0.2), Vector3(0, 0.18, -0.03), func(_player: Player) -> void:
 		sound("hotel_wipe", Vector3(0, 0.15, 0), -22.0, 0.7)
-		say("Red beans. Mrs. Tibbs’s note on the lid: “STIR, DON’T TASTE.” You taste. Oh, that’s good." if on else "Red beans, still warm. They want the plate on."))
+		say("Red beans. They are nearly done." if on else "Red beans. The hot plate is off."))
 	_heat()
 
 
@@ -102,9 +102,7 @@ func _dominoes() -> void:
 		sound("click", Vector3.ZERO, -8.0, 0.8)
 		_lay()
 		if played + 4 >= _parts.size():
-			say("Blocked, both ends. Nobody wins. Nobody ever has.")
-		elif played == 1:
-			say("Your tile. Somebody will want a minute to think.")
+			say("Neither end can be played. The game is over.")
 		var home := club()
 		if home == null:
 			_busy = false
@@ -161,9 +159,9 @@ func _lost() -> void:
 	made.lathe([Vector2(0.09, 0), Vector2(0.092, 0.004), Vector2(0.055, 0.01), Vector2(0.05, 0.05), Vector2(0.03, 0.06), Vector2(0, 0.055)], Vector3(0.32, -0.12, 0.02), "#3f5a48 r0.95", Vector3(90, 0, 0), 22)
 	put(made)
 	words("LEFT BEHIND", 0.036, Vector3(0, 0.25, 0.0175), Color("2a2620"), "typed")
-	words("ADMIT ONE\nTUESDAY", 0.013, Vector3(0.12, -0.13, 0.0183), Color("2a1a14"), "deco").rotation.z = deg_to_rad(6)
-	for one: Array in [["Look at the glove", Vector3(-0.32, 0.05, 0.03), "One ivory glove, left hand. “Back stairs, March.” It still holds its fingers up."], ["Look at the earring", Vector3(-0.13, 0.085, 0.03), "One earring. “Piano, inside.”"], ["Look at the key", Vector3(0.05, 0.07, 0.03), "A room key, no number. “Owner knows which.”"],
-			["Look at the harmonica", Vector3(0.25, 0.09, 0.03), "A harmonica. “Key of A. Don’t tell Vane.”"], ["Look at the feather", Vector3(-0.09, -0.15, 0.03), "A blue feather. “From the ceiling. How?”"], ["Look at the ticket", Vector3(0.12, -0.13, 0.03), "Admit one, Tuesday. It hasn’t been torn."], ["Look at the hat", Vector3(0.32, -0.12, 0.05), "A green felt hat. “Hers. She’ll be back for it.” The pin is newer than the note."]]:
+	words("ADMIT ONE\nMARCH 1", 0.013, Vector3(0.12, -0.13, 0.0183), Color("2a1a14"), "deco").rotation.z = deg_to_rad(6)
+	for one: Array in [["Look at the glove", Vector3(-0.32, 0.05, 0.03), "A left glove, found on the back stairs."], ["Look at the earring", Vector3(-0.13, 0.085, 0.03), "An earring, found inside the piano."], ["Look at the key", Vector3(0.05, 0.07, 0.03), "A room key with no number."],
+			["Look at the harmonica", Vector3(0.25, 0.09, 0.03), "A harmonica in the key of A."], ["Look at the feather", Vector3(-0.09, -0.15, 0.03), "A blue feather from a hat."], ["Look at the ticket", Vector3(0.12, -0.13, 0.03), "A ticket for March 1. It was never used."], ["Look at the hat", Vector3(0.32, -0.12, 0.05), "A green felt hat, found in booth 4."]]:
 		look(one[0], Vector3(0.13, 0.13, 0.06), one[1], [one[2]])
 
 
@@ -184,11 +182,9 @@ func _throat() -> void:
 	_use = handle("", Vector3(0.14, 0.32, 0.16), Vector3(-0.08, 0.16, -0.02), func(_player: Player) -> void:
 		on = not on
 		sound("switch", Vector3(-0.08, 0.05, 0), -10.0)
-		_warm()
-		if on:
-			say("You hold your throat up to it. Warm as a hand. Mee, may, mah, mo, moo."))
-	look("Spray your throat", Vector3(0.12, 0.13, 0.12), Vector3(0.1, 0.05, 0.02), ["Menthol, glycerin, and something that isn’t on the label.", "Your next word comes out an octave lower."], self, "tv_makeup_spray")
-	look("Sip the tea", Vector3(0.09, 0.09, 0.08), Vector3(0.0, 0.04, 0.095), ["Honey and lemon, still hot.", "The cup is as full as it was."], self, "hotel_pour", -24.0)
+		_warm())
+	look("Spray your throat", Vector3(0.12, 0.13, 0.12), Vector3(0.1, 0.05, 0.02), ["It tastes of menthol."], self, "tv_makeup_spray")
+	look("Sip the tea", Vector3(0.09, 0.09, 0.08), Vector3(0.0, 0.04, 0.095), ["Tea with honey and lemon."], self, "hotel_pour", -24.0)
 	_lamp = lamp(Vector3(-0.03, 0.26, 0.09), Color("#ff9a5a"), 0.5, 1.5)
 	_warm()
 
@@ -217,7 +213,7 @@ func _flowers() -> void:
 	made.box(Vector3(0.09, 0.055, 0.0012), Vector3(0.05, 0.24, 0.085), "#efe7d0 r0.9", Vector3(-14, 18, 5))
 	put(made)
 	look("Read the card", Vector3(0.14, 0.09, 0.08), Vector3(0.05, 0.24, 0.09), [card])
-	look("Smell the flowers", Vector3(0.28, 0.2, 0.2), Vector3(0, 0.39, 0), ["Cut this evening. There’s still water on them.", "Roses, and under them the smell of rain somewhere it’s raining."])
+	look("Smell the flowers", Vector3(0.28, 0.2, 0.2), Vector3(0, 0.39, 0), ["Roses."])
 
 
 func _hats() -> void:
@@ -238,13 +234,10 @@ func _hats() -> void:
 	top.cylinder(0.197, 0.045, Vector3(0, 0.022, 0), "#d9694f r0.75", Vector3.ZERO, 32)
 	top.tube([Vector3(-0.1, 0.045, 0), Vector3(-0.05, 0.09, 0), Vector3(0.05, 0.09, 0), Vector3(0.1, 0.045, 0)], 0.004, "#e9dfc4 r0.9", 6)
 	put(top, lid)
-	var box_ := opener("Open the hatbox", "Close the hatbox", Vector3(0.4, 0.1, 0.4), Vector3(0, 0.03, 0), lid, func(t: float) -> void:
+	opener("Open the hatbox", "Close the hatbox", Vector3(0.4, 0.1, 0.4), Vector3(0, 0.03, 0), lid, func(t: float) -> void:
 		lid.position = Vector3(0.12 * t, 0.16 + 0.03 * t, 0.17 * t)
 		lid.rotation.x = 1.15 * t
 		hat.position.y = 0.02 + 0.06 * t, ["hotel_coat", "hotel_coat"])
-	box_.used.connect(func(_player: Player) -> void:
-		if box_.is_open:
-			say("A blue hat with one feather. Inside the crown, a paper: “Not yet.”"))
 
 
 func _shoes() -> void:
@@ -261,7 +254,7 @@ func _shoes() -> void:
 			made.tube([Vector3(-0.026, 0.05, 0.04), Vector3(0, 0.085, 0.025), Vector3(0.026, 0.05, 0.04)], 0.003, p, 6)
 			var shoe := put(made, self, Vector3(-0.26 + i * 0.26 + side * 0.045, 0, 0))
 			shoe.rotation.y = PI + side * 0.1
-	look("Look at the stage shoes", Vector3(0.78, 0.16, 0.26), Vector3(0, 0.08, 0), ["Gold, for up-tempo. Red, for trouble. Ivory, for the last number.", "Scuffed underneath, spotless on top. Like everything here."])
+	look("Look at the stage shoes", Vector3(0.78, 0.16, 0.26), Vector3(0, 0.08, 0), ["Evening shoes in gold, red and ivory. The soles are worn."])
 
 
 func _gloves() -> void:
@@ -274,11 +267,11 @@ func _gloves() -> void:
 			made.tube([Vector3(x - 0.02 + n * 0.0135, 0.262, 0), Vector3(x - 0.025 + n * 0.017, 0.335 - 0.006 * absf(n - 1.5) * 2.0, 0.006)], 0.0068, "#e6dabd r0.35", 8)
 		made.tube([Vector3(x + side * -0.024, 0.225, 0.006), Vector3(x + side * -0.044, 0.265, 0.02)], 0.0072, "#e6dabd r0.35", 8)
 	put(made)
-	look("Try on the gloves", Vector3(0.24, 0.36, 0.12), Vector3(0, 0.18, 0), ["Satin, to the elbow. Your hands look like somebody else’s, telling a story.", "You put them back on the wooden hands, which seem relieved."], self, "hotel_coat", -14.0)
+	look("Try on the gloves", Vector3(0.24, 0.36, 0.12), Vector3(0, 0.18, 0), ["Long satin gloves. They are too small for you."], self, "hotel_coat", -14.0)
 
 
-## Tuesday's. All of it clean, and set out in a row.
-func _tuesday() -> void:
+## A towel and what goes with it, on the nightstand.
+func _set_out() -> void:
 	var made := BowlingAssembly.new()
 	made.rounded(Vector3(0.46, 0.006, 0.28), 0.002, Vector3(0, 0.003, 0), "#f2eee4 r1")
 	for i: int in 3:
@@ -288,10 +281,8 @@ func _tuesday() -> void:
 	made.lathe([Vector2(0.026, 0), Vector2(0.031, 0.1), Vector2(0.029, 0.1), Vector2(0.024, 0.005), Vector2(0, 0.005)], Vector3(0.12, 0.006, -0.05), "#dfeaea r0.05 a0.35", Vector3.ZERO, 20)
 	made.cylinder(0.027, 0.07, Vector3(0.12, 0.046, -0.05), "#cfe4ea r0.02 a0.4", Vector3.ZERO, 18)
 	made.tube([Vector3(0.11, 0.012, 0.08), Vector3(0.18, 0.012, 0.075)], 0.003, "#2a2f4a r0.5", 6)
-	made.box(Vector3(0.1, 0.06, 0.001), Vector3(0.155, 0.032, 0.12), "#efe7d0 r0.9", Vector3(-20, 0, 0))
 	put(made)
-	words("Tuesday", 0.026, Vector3(0.155, 0.033, 0.1212), Color("2a2f4a"), "serif_italic").rotation.x = deg_to_rad(-20)
-	look("Look at what’s set out", Vector3(0.48, 0.14, 0.3), Vector3(0, 0.07, 0), ["A folded towel, a hairbrush with no hair in it, a pencil, a glass of water. The card says “Tuesday.”", "There’s ice in the water.", "You straighten the pencil. It was already straight."])
+	look("Look at the nightstand", Vector3(0.48, 0.14, 0.3), Vector3(0, 0.07, 0), ["Towels, a hairbrush, a pencil and a glass of water."])
 
 
 func capture() -> Dictionary:

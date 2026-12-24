@@ -1,7 +1,6 @@
 class_name LullBackPhone
 extends LullBackProp
-## The pay telephone. A nickel, which comes back, and whichever of the numbers scratched
-## into the wall round it looks best.
+## The pay telephone. A nickel, which comes back, and the numbers written on the wall round it.
 
 const NUMBERS: Array[Dictionary] = [
 	{"name": "OPERATOR", "lines": ["operator_1", "operator_2"]},
@@ -9,7 +8,6 @@ const NUMBERS: Array[Dictionary] = [
 	{"name": "BAR (Sal)", "lines": ["sal_1", "sal_2"]},
 	{"name": "KITCHEN", "lines": ["tibbs_1", "tibbs_2"]},
 	{"name": "TEDDY, home", "lines": ["landlady_1", "landlady_2"]},
-	{"name": "TUES.", "lines": []},
 ]
 const EAR := Transform3D(Basis(Vector3(0.2, 0.95, 0.2), Vector3(-0.95, 0.24, -0.2), Vector3(-0.24, -0.15, 0.96)), Vector3(0.25, 1.47, 0.36))
 const HOOK := Transform3D(Basis.IDENTITY, Vector3(-0.135, 1.42, 0.13))
@@ -42,10 +40,10 @@ func _ready() -> void:
 		var a := deg_to_rad(60.0 - i * 30.0)
 		dial.cylinder(0.0085, 0.0015, Vector3(cos(a) * 0.036, sin(a) * 0.036, 0.0034), "#111013 r0.3", Vector3(90, 0, 0), 12)
 	put(dial, _wheel)
-	for i: int in NUMBERS.size(): # Scratched into the paint, by people with one hand free.
-		var spot: Vector3 = [Vector3(-0.3, 1.86, 0), Vector3(0.28, 1.8, 0), Vector3(-0.32, 1.62, 0), Vector3(0.31, 1.55, 0), Vector3(-0.31, 1.2, 0), Vector3(0.3, 1.24, 0)][i]
-		var mark := words("%d  %s" % [i + 1, NUMBERS[i].name], [0.034, 0.03, 0.036, 0.031, 0.033, 0.04][i], spot + Vector3(0, 0, 0.019), Color("e9e2c8"), ["typed", "hand", "hand", "typed", "hand", "hand"][i])
-		mark.rotation.z = deg_to_rad([2.0, -5.0, -3.0, 4.0, 6.0, -4.0][i])
+	for i: int in NUMBERS.size(): # Written on the wall.
+		var spot: Vector3 = [Vector3(-0.3, 1.86, 0), Vector3(0.28, 1.8, 0), Vector3(-0.32, 1.62, 0), Vector3(0.31, 1.55, 0), Vector3(-0.31, 1.2, 0)][i]
+		var mark := words("%d  %s" % [i + 1, NUMBERS[i].name], [0.034, 0.03, 0.036, 0.031, 0.033][i], spot + Vector3(0, 0, 0.019), Color("e9e2c8"), ["typed", "hand", "hand", "typed", "hand"][i])
+		mark.rotation.z = deg_to_rad([2.0, -5.0, -3.0, 4.0, 6.0][i])
 		mark.visibility_range_end = 6.0
 	_line = loop("loop_phone_ringback", WHEEL, -10.0, 4.0)
 	_voice = Voice.add_to(self, WHEEL, -4.0)
@@ -63,7 +61,7 @@ func _lift() -> void:
 	_visit += 1
 	sound("hotel_receiver_up", HOOK.origin, -8.0)
 	create_tween().tween_property(_handset, "transform", EAR, 0.4).set_trans(Tween.TRANS_SINE)
-	_station.say_hint("[1]-[6]  Dial a number off the wall      [Esc]  Hang up")
+	_station.say_hint("[1]-[5]  Dial a number      [Esc]  Hang up")
 
 
 func _hang_up() -> void:
@@ -111,12 +109,6 @@ func call_number(i: int) -> void:
 	if visit != _visit:
 		return
 	var lines: Array = about.lines
-	if lines.is_empty():
-		say("Somebody picks up, and listens. A room, a chair, a coat being taken off. They hum four bars of “The Lull,” and set the receiver down very gently.", 8.0)
-		await after(5.0)
-		if visit == _visit:
-			sound("hotel_receiver_down", WHEEL, -18.0)
-		return
 	_voice.speak("jazz_back/phone_" + String(lines[many % lines.size()]))
 
 

@@ -2,7 +2,7 @@ extends LullBackProp
 ## The band's kitchen counter: three cupboards, and mugs with names on them.
 
 const FACES := Vector3(0.52, 0.66, 0.02)
-const INSIDE: Array[String] = ["Cups for forty. There were never forty.", "Coffee, sugar, coffee, and a sack marked “CHICORY (GUS ONLY).”", "A mop, a bucket, and somebody’s other trumpet."]
+const INSIDE: Array[String] = ["Forty coffee cups.", "Coffee, sugar and a sack of chicory.", "A mop and a bucket."]
 
 var _doors: Array[LullBackOpener] = []
 

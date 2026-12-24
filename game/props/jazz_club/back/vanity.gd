@@ -4,12 +4,12 @@ extends "res://game/props/tv_studio/dressing/mirror_desk.gd"
 ## scent and false lashes.
 
 const FINDS: Array[String] = [
-	"Hairpins, a hundred at least, and one brass key that fits nothing in this room.",
-	"Gloves, in pairs, and one that isn’t.",
-	"Telegrams, tied with a garter: BREAK A LEG. BREAK THE OTHER.",
-	"Sheet music. “The Lull,” with a fourth verse in pencil. It’s only one word, and it’s been rubbed out.",
-	"A sewing kit, a corn plaster and a bus schedule. This is what glamour is made of.",
-	"Tuesday’s drawer. A folded towel, a new cake of soap, a clean glass. It’s all set out for somebody.",
+	"Hairpins and a tin of face cream.",
+	"Three pairs of gloves.",
+	"Old telegrams, tied with a ribbon.",
+	"Sheet music for “The Lull,” with the breaths marked in pencil.",
+	"A sewing kit and a bus schedule.",
+	"Clean towels, soap and a glass.",
 ]
 const DRAWERS: Array[Vector3] = [Vector3(-0.52, 0.56, 0.0), Vector3(-0.52, 0.37, 0.0), Vector3(-0.52, 0.18, 0.0), Vector3(0.52, 0.56, 0.0), Vector3(0.52, 0.37, 0.0), Vector3(0.52, 0.18, 0.0)]
 const FACE := 0.235
@@ -18,7 +18,6 @@ var _pulls: Array[LullBackOpener] = []
 var _puff: Node3D
 var _cloud: CPUParticles3D
 var _mist: CPUParticles3D
-var _powdered := 0
 
 
 func _init() -> void:
@@ -113,8 +112,7 @@ func _powder() -> void:
 			tween.tween_property(_puff, "position", at + Vector3(0, 0.032, 0), 0.12)
 		_cloud.restart()
 		sound("tv_makeup_puff", at, -10.0)
-		_powdered += 1
-		Captions.say(self, ["It smells of violets and other people’s birthdays.", "Now you look like someone about to be announced.", "That’s plenty."][mini(_powdered - 1, 2)]))
+		Captions.say(self, "It smells of violets."))
 
 
 func _scent() -> void:
@@ -138,7 +136,7 @@ func _scent() -> void:
 		tween.tween_property(bulb, "scale", Vector3.ONE, 0.2)
 		_mist.restart()
 		sound("tv_makeup_spray", at, -10.0)
-		Captions.say(self, "Orange flower, then smoke, then somebody just leaving the room."))
+		Captions.say(self, "It smells of orange flower."))
 
 
 func _lashes() -> void:
@@ -157,8 +155,7 @@ func _lashes() -> void:
 		for i: int in 2:
 			var tween := create_tween()
 			tween.tween_property(strips[i], "rotation:x", -0.7, 0.09)
-			tween.tween_property(strips[i], "rotation:x", 0.0, 0.16)
-		Captions.say(self, "One each side. You bat them. Something in the case bats back."))
+			tween.tween_property(strips[i], "rotation:x", 0.0, 0.16))
 
 
 func _spray(many: int, life: float, paint: String, size: float, spread: float) -> CPUParticles3D:
