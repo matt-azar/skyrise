@@ -12,8 +12,58 @@
 [ext_resource type="Material" path="res://art/materials/sill.tres" id="ext_10"]
 [ext_resource type="Material" path="res://art/materials/window_frame.tres" id="ext_11"]
 [ext_resource type="PackedScene" path="res://game/core/door.tscn" id="ext_12"]
-[ext_resource type="PackedScene" path="res://game/props/generated/pier_lantern.tscn" id="ext_13"]
-[ext_resource type="PackedScene" path="res://game/props/generated/pier_sign.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/document.tscn" id="ext_13"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_lantern.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_sign.tscn" id="ext_15"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_air.tscn" id="ext_16"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_bench.tscn" id="ext_17"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_blocks.tscn" id="ext_18"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_blue_lamp.tscn" id="ext_19"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_board.tscn" id="ext_20"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_boarded.tscn" id="ext_21"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_booth.tscn" id="ext_22"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_bulbs.tscn" id="ext_23"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_chairs.tscn" id="ext_24"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_cot.tscn" id="ext_25"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_desk_chair.tscn" id="ext_26"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_drip.tscn" id="ext_27"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_easel.tscn" id="ext_28"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_fallen_sign.tscn" id="ext_29"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_grip.tscn" id="ext_30"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_height_chart.tscn" id="ext_31"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_horse.tscn" id="ext_32"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_jack.tscn" id="ext_33"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_litter.tscn" id="ext_34"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_lost_desk.tscn" id="ext_35"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_model.tscn" id="ext_36"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_mutoscope.tscn" id="ext_37"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_office_desk.tscn" id="ext_38"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_office_rug.tscn" id="ext_39"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_oil.tscn" id="ext_40"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_paint.tscn" id="ext_41"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_phone.tscn" id="ext_42"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_press.tscn" id="ext_43"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_prints.tscn" id="ext_44"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_puddle.tscn" id="ext_45"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_rug.tscn" id="ext_46"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_safe.tscn" id="ext_47"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_sapling.tscn" id="ext_48"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_scale.tscn" id="ext_49"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_shelf.tscn" id="ext_50"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_small_chair.tscn" id="ext_51"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_stool.tscn" id="ext_52"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_string.tscn" id="ext_53"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_taped.tscn" id="ext_54"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_tarp.tscn" id="ext_55"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_telescope.tscn" id="ext_56"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_teller.tscn" id="ext_57"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_top.tscn" id="ext_58"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_toy_table.tscn" id="ext_59"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_turnstile.tscn" id="ext_60"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_turnstile_end.tscn" id="ext_61"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_view_stand.tscn" id="ext_62"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_web.tscn" id="ext_63"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_story_workbench.tscn" id="ext_64"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(424, 310)
@@ -9639,51 +9689,822 @@ shape = SubResource("box_182")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="ArrivalSign" parent="Props" unique_id=2089118250 instance=ExtResource("ext_14")]
+[node name="ArrivalSign" parent="Props" unique_id=2089118250 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 1.42)
 small = "AMUSEMENTS THIRTY-FIVE FLOORS ABOVE THE SEA"
 width = 3.6
 height = 0.95
 chase = 3.0
 
-[node name="Sconces0_1_1" parent="Props" unique_id=554281190 instance=ExtResource("ext_13")]
+[node name="Sconces0_1_1" parent="Props" unique_id=554281190 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.7, 1.42)
 
-[node name="Sconces0_2_1" parent="Props" unique_id=554282279 instance=ExtResource("ext_13")]
+[node name="Sconces0_2_1" parent="Props" unique_id=554282279 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.7, 1.42)
 
-[node name="DeckSign1" parent="Props" unique_id=1758656545 instance=ExtResource("ext_14")]
+[node name="DeckSign1" parent="Props" unique_id=1758656545 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 1.42)
 text = "THE MIDWAY"
 width = 2.8
 
-[node name="Sconces1_1_1" parent="Props" unique_id=555467111 instance=ExtResource("ext_13")]
+[node name="Sconces1_1_1" parent="Props" unique_id=555467111 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 5.7, 1.42)
 
-[node name="Sconces1_2_1" parent="Props" unique_id=555468200 instance=ExtResource("ext_13")]
+[node name="Sconces1_2_1" parent="Props" unique_id=555468200 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 5.7, 1.42)
 
-[node name="DeckSign2" parent="Props" unique_id=1758656546 instance=ExtResource("ext_14")]
+[node name="DeckSign2" parent="Props" unique_id=1758656546 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.6, 1.42)
 text = "TOPSY-TURVY DECK"
 width = 2.8
 
-[node name="Sconces2_1_1" parent="Props" unique_id=556653032 instance=ExtResource("ext_13")]
+[node name="Sconces2_1_1" parent="Props" unique_id=556653032 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 9.7, 1.42)
 
-[node name="Sconces2_2_1" parent="Props" unique_id=556654121 instance=ExtResource("ext_13")]
+[node name="Sconces2_2_1" parent="Props" unique_id=556654121 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 9.7, 1.42)
 
-[node name="DeckSign3" parent="Props" unique_id=1758656547 instance=ExtResource("ext_14")]
+[node name="DeckSign3" parent="Props" unique_id=1758656547 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.6, 1.42)
 text = "STARLIGHT DECK"
 width = 2.8
 
-[node name="Sconces3_1_1" parent="Props" unique_id=557838953 instance=ExtResource("ext_13")]
+[node name="Sconces3_1_1" parent="Props" unique_id=557838953 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 13.7, 1.42)
 
-[node name="Sconces3_2_1" parent="Props" unique_id=557840042 instance=ExtResource("ext_13")]
+[node name="Sconces3_2_1" parent="Props" unique_id=557840042 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 13.7, 1.42)
+
+[node name="StoryBooth" parent="Props" unique_id=384793765 instance=ExtResource("ext_22")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.85, 0, 5.55)
+
+[node name="StoryNotice" parent="Props" unique_id=283084715 instance=ExtResource("ext_13")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.66, 1.62, 4.697)
+text = "pier_story/notice"
+standing = true
+fixed = true
+
+[node name="StoryTurnstileIn" parent="Props" unique_id=1385439754 instance=ExtResource("ext_60")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.27, 0, 8.3)
+count = 2214
+
+[node name="StoryTurnstileOut" parent="Props" unique_id=622362155 instance=ExtResource("ext_60")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.33, 0, 8.3)
+count = 2213
+label = "OUT"
+
+[node name="StoryTurnstileEnd" parent="Props" unique_id=622351018 instance=ExtResource("ext_61")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.86, 0, 8.3)
+
+[node name="StoryEasel" parent="Props" unique_id=387852275 instance=ExtResource("ext_28")]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -6.5, 0, 12.55)
+
+[node name="StoryRules" parent="Props" unique_id=403980372 instance=ExtResource("ext_13")]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -6.545, 1.26, 12.43)
+text = "pier_story/rider_rules"
+standing = true
+fixed = true
+
+[node name="StoryBenchGate" parent="Props" unique_id=384541130 instance=ExtResource("ext_17")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.1, 0, 10.4)
+
+[node name="StoryBlueLamp" parent="Props" unique_id=1323013371 instance=ExtResource("ext_19")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.08, 1.85, -7.2)
+
+[node name="StoryLostDesk" parent="Props" unique_id=1824352530 instance=ExtResource("ext_35")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.42, 0, -7.7)
+
+[node name="StoryLostChair" parent="Props" unique_id=72993682 instance=ExtResource("ext_26")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.72, 0, -7.62)
+
+[node name="StoryLostBook" parent="Props" unique_id=1824291414 instance=ExtResource("ext_13")]
+transform = Transform3D(0.10452842, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, 0.10452842, 19.37, 0.765, -7.62)
+text = "pier_story/lost_book"
+
+[node name="StoryAbernathy" parent="Props" unique_id=1280709895 instance=ExtResource("ext_13")]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 19.5, 0.763, -7.98)
+text = "pier_story/abernathy"
+
+[node name="StoryHeightChart" parent="Props" unique_id=1911769364 instance=ExtResource("ext_31")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.32, 0, -8)
+
+[node name="StoryShelf" parent="Props" unique_id=404691707 instance=ExtResource("ext_50")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.32, 0, -10.3)
+
+[node name="StoryUnclaimed" parent="Props" unique_id=1347058843 instance=ExtResource("ext_13")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.33, 1.5, -9.2)
+text = "pier_story/unclaimed"
+standing = true
+fixed = true
+
+[node name="StoryRug" parent="Props" unique_id=879872983 instance=ExtResource("ext_46")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.55, 0, -11)
+
+[node name="StoryToyTable" parent="Props" unique_id=1519897869 instance=ExtResource("ext_59")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, -11)
+
+[node name="StorySmallChair1" parent="Props" unique_id=182402618 instance=ExtResource("ext_51")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.98, 0, -10.95)
+
+[node name="StorySmallChair2" parent="Props" unique_id=182402619 instance=ExtResource("ext_51")]
+transform = Transform3D(-0.9848077, 0, -0.17364822, 0, 1, 0, 0.17364822, 0, -0.9848077, 18.75, 0, -10.38)
+
+[node name="StorySmallChair3" parent="Props" unique_id=182402620 instance=ExtResource("ext_51")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 18.5, 0, -11.68)
+
+[node name="StorySmallChair4" parent="Props" unique_id=182402621 instance=ExtResource("ext_51")]
+transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, 17.5, 0, -14.3)
+
+[node name="StoryJack" parent="Props" unique_id=1118211714 instance=ExtResource("ext_33")]
+transform = Transform3D(0.34202015, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, 0.34202015, 18.42, 0.485, -10.86)
+
+[node name="StoryTop" parent="Props" unique_id=879874972 instance=ExtResource("ext_58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.86, 0.485, -10.92)
+
+[node name="StoryBlocks" parent="Props" unique_id=1957199943 instance=ExtResource("ext_18")]
+transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 18.62, 0.485, -11.24)
+
+[node name="StoryCot" parent="Props" unique_id=879856463 instance=ExtResource("ext_25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.42, 0, -13.9)
+
+[node name="StoryWallLost" parent="Props" unique_id=1291970907 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.32, 0, -12.7)
+prints = [["lost", 0.0, 1.0, 0.72, -1.0]]
+
+[node name="StoryDoorLost" parent="Props" unique_id=20610079 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.08, 0, -6.4)
+prints = [["door_lost", 0.0, 2.3, 1.5, 0.0]]
+
+[node name="StoryBench1" parent="Props" unique_id=1948862394 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.6, 0, 14.6)
+
+[node name="StoryBench2" parent="Props" unique_id=1948862395 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 14.6)
+
+[node name="StoryBench3" parent="Props" unique_id=1948862396 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.6, 0, 14.6)
+
+[node name="StoryWorkbench" parent="Props" unique_id=636060972 instance=ExtResource("ext_64")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.64, 4, -12.2)
+
+[node name="StoryBulbs" parent="Props" unique_id=385005537 instance=ExtResource("ext_23")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.6, 4.9, -13)
+
+[node name="StoryPaint" parent="Props" unique_id=400886821 instance=ExtResource("ext_41")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.72, 4.9, -11.1)
+
+[node name="StoryOil" parent="Props" unique_id=879869325 instance=ExtResource("ext_40")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.55, 4.9, -11.95)
+
+[node name="StoryWendell" parent="Props" unique_id=1239007860 instance=ExtResource("ext_13")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.36, 5.5, -11)
+text = "pier_story/wendell"
+standing = true
+fixed = true
+
+[node name="StoryBulbNote" parent="Props" unique_id=1853117892 instance=ExtResource("ext_13")]
+transform = Transform3D(0.20791166, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, 0.20791166, 16.9, 4.905, -12.55)
+text = "pier_story/bulbs"
+
+[node name="StoryHorse" parent="Props" unique_id=391912522 instance=ExtResource("ext_32")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.75, 4, -12.1)
+
+[node name="StoryBoard" parent="Props" unique_id=384778449 instance=ExtResource("ext_20")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.3, 4.95, -5.13)
+
+[node name="StorySwitches" parent="Props" unique_id=857314739 instance=ExtResource("ext_13")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.25, 5.55, -5.12)
+text = "pier_story/switches"
+standing = true
+fixed = true
+
+[node name="StoryStool" parent="Props" unique_id=405133946 instance=ExtResource("ext_52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.45, 4, -13.55)
+
+[node name="StoryDoorWorkshop" parent="Props" unique_id=2019978458 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.08, 4, -6.4)
+prints = [["door_workshop", 0.0, 2.3, 1.5, 0.0]]
+
+[node name="StoryWallWorkshop" parent="Props" unique_id=140122134 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.32, 4, -8.6)
+prints = [["striker", 0.0, 0.95, 0.72, 2.0]]
+
+[node name="StoryBench4" parent="Props" unique_id=1948862397 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.6, 4, 14.6)
+
+[node name="StoryBench5" parent="Props" unique_id=1948862398 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 4, 14.6)
+
+[node name="StoryBench6" parent="Props" unique_id=1948862399 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.6, 4, 14.6)
+
+[node name="StoryOfficeRug" parent="Props" unique_id=325188259 instance=ExtResource("ext_39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 8, -11.6)
+
+[node name="StoryOfficeDesk" parent="Props" unique_id=2140757916 instance=ExtResource("ext_38")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 8, -12.3)
+
+[node name="StoryOfficeChair" parent="Props" unique_id=1924436828 instance=ExtResource("ext_26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 8, -13.15)
+
+[node name="StoryVisitorChair" parent="Props" unique_id=29109312 instance=ExtResource("ext_26")]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, 17.6, 8, -10.9)
+
+[node name="StoryPhone" parent="Props" unique_id=401144899 instance=ExtResource("ext_42")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.82, 8.787, -12.2)
+
+[node name="StoryTurnstileReport" parent="Props" unique_id=2032466415 instance=ExtResource("ext_13")]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 18.15, 8.79, -12.12)
+text = "pier_story/turnstile"
+
+[node name="StoryLedger" parent="Props" unique_id=192377628 instance=ExtResource("ext_13")]
+transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 18.46, 8.79, -12.3)
+text = "pier_story/ledger"
+
+[node name="StoryPhones" parent="Props" unique_id=352879894 instance=ExtResource("ext_13")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 17.68, 8.79, -12.47)
+text = "pier_story/phones"
+
+[node name="StoryModel" parent="Props" unique_id=397826426 instance=ExtResource("ext_36")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.4, 8, -8.7)
+
+[node name="StorySafe" parent="Props" unique_id=1118535240 instance=ExtResource("ext_47")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.62, 8, -9)
+
+[node name="StoryPlan60" parent="Props" unique_id=357118842 instance=ExtResource("ext_13")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.325, 9.6, -12.4)
+text = "pier_story/plan60"
+standing = true
+fixed = true
+
+[node name="StoryDoorOffice" parent="Props" unique_id=1075796649 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.08, 8, -6.4)
+prints = [["door_office", 0.0, 2.3, 1.5, 0.0]]
+
+[node name="StoryWallOffice" parent="Props" unique_id=460785381 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.32, 8, -10.7)
+prints = [["opening", 0.0, 0.95, 0.72, 0.0]]
+
+[node name="StoryTelescopeNorth" parent="Props" unique_id=40149144 instance=ExtResource("ext_56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, 12, -14.1)
+
+[node name="StoryTelescopeEast" parent="Props" unique_id=456404826 instance=ExtResource("ext_56")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.1, 12, -11.4)
+
+[node name="StoryViewStand" parent="Props" unique_id=1512275166 instance=ExtResource("ext_62")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 19.15, 12, -14.1)
+
+[node name="StoryView" parent="Props" unique_id=1118651748 instance=ExtResource("ext_13")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 19.105, 12.985, -14.055)
+text = "pier_story/view"
+
+[node name="StoryBenchView" parent="Props" unique_id=385088420 instance=ExtResource("ext_17")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17, 12, -10.9)
+
+[node name="StoryTeller" parent="Props" unique_id=505753713 instance=ExtResource("ext_57")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.22, 12, 4.7)
+
+[node name="StoryGrip" parent="Props" unique_id=1118122619 instance=ExtResource("ext_30")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.15, 12, 6.6)
+
+[node name="StoryMutoscope" parent="Props" unique_id=1192477224 instance=ExtResource("ext_37")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.15, 12, 8.3)
+reel = "pier"
+title = "A Day at Cloud Pier"
+
+[node name="StoryPress" parent="Props" unique_id=401493558 instance=ExtResource("ext_43")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.15, 12, 10)
+
+[node name="StoryScale" parent="Props" unique_id=404507665 instance=ExtResource("ext_49")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.2, 12, 11.8)
+
+[node name="StoryBench7" parent="Props" unique_id=1948862400 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.6, 12, 14.6)
+
+[node name="StoryBench8" parent="Props" unique_id=1948862401 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.6, 12, 14.6)
+
+[node name="StoryPrintsSouth0" parent="Props" unique_id=420189196 instance=ExtResource("ext_44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.42)
+prints = [["map_35", -1.86, 1.12, 1.06, 0.0], ["carousel", -3.65, 0.9633, 0.74, 0.7914], ["moon", -4.75, 1.0171, 0.78, -0.2185], ["opening", -5.95, 0.9129, 0.74, 0.7916], ["babies", -7.1, 0.9983, 0.78, 0.4893], ["wheel", 3.65, 1.0069, 0.82, 1.3784], ["mermaids", 4.8, 0.8864, 0.74, 1.4568], ["last_day", 5.95, 0.8719, 0.82, -0.0151], ["coaster", 7.1, 0.9943, 0.78, 0.5603], ["to_coaster", -5.2, 2.42, 1.75, -0.8968], ["to_moon", -5.0, 2.74, 1.75, -0.5307], ["to_wheel", 5.2, 2.42, 1.75, -0.35], ["to_lost", 5.1, 2.74, 1.75, -0.6859], ["to_food", 5.3, 3.06, 1.75, -0.6717]]
+
+[node name="StoryPrintsWest0" parent="Props" unique_id=1643996636 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 0, -1.85)
+prints = [["coaster", 1.1, 0.95, 0.8, -1.3644], ["dancing", -1.1999999999999995, 0.95, 0.8, 1.1075], ["no_diving", -0.05, 2.35, 1.6, -1.3342]]
+
+[node name="StoryPrintsNorthwest0" parent="Props" unique_id=1238535207 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 0, -10)
+prints = [["slide", -2.1, 0.95, 0.8, -1.0854], ["lost", -3.6, 1.0, 0.76, -1.3536]]
+
+[node name="StoryPrintsNortheast0" parent="Props" unique_id=1217044881 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.12, 0, -10)
+prints = [["striker", 2.1, 0.95, 0.8, 1.3101], ["wheel", 3.6, 1.0, 0.76, 0.1468]]
+
+[node name="StoryPrintsStairs0" parent="Props" unique_id=1152917967 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.12, 0, 0.35)
+prints = [["bumpers", 0.0, 1.75, 0.74, 1.0319]]
+
+[node name="StoryPrintsSouth1" parent="Props" unique_id=420189197 instance=ExtResource("ext_44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 1.42)
+prints = [["map_36", -1.86, 1.12, 1.06, 0.0], ["bumpers", -3.65, 1.0353, 0.78, -0.5665], ["striker", -4.8, 0.9752, 0.74, -0.7531], ["dancing", -5.95, 0.9711, 0.78, 0.0109], ["lost", -7.1, 0.9986, 0.74, 0.5462], ["coaster", 3.65, 0.9632, 0.74, -1.3651], ["teacups", 4.75, 0.939, 0.74, -0.185], ["carousel", 5.95, 0.9857, 0.78, 1.3126], ["fun_house", 7.1, 0.9928, 0.74, 0.9148], ["to_bumpers", -5.2, 2.42, 1.75, 0.6269], ["to_games", 5.2, 2.42, 1.75, -0.9639], ["to_stairs", 5.05, 2.74, 1.75, 0.3305]]
+
+[node name="StoryPrintsWest1" parent="Props" unique_id=1643996637 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 4, -1.85)
+prints = [["opening", 1.1, 0.95, 0.8, -1.2974], ["moon", -1.1999999999999995, 0.95, 0.8, 1.4372], ["gulls", -0.05, 2.35, 1.6, -1.0383]]
+
+[node name="StoryPrintsNorthwest1" parent="Props" unique_id=1238535208 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 4, -10)
+prints = [["mermaids", -2.1, 0.95, 0.8, -1.1876], ["wheel", -3.6, 1.0, 0.76, 1.2563]]
+
+[node name="StoryPrintsNortheast1" parent="Props" unique_id=1217044882 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.12, 4, -10)
+prints = [["slide", 2.1, 0.95, 0.8, 0.367], ["babies", 3.6, 1.0, 0.76, -1.5653]]
+
+[node name="StoryPrintsStairs1" parent="Props" unique_id=1152917968 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.12, 4, 0.35)
+prints = [["airships", 0.0, 1.75, 0.74, -0.1091]]
+
+[node name="StoryPrintsSouth2" parent="Props" unique_id=420189198 instance=ExtResource("ext_44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 1.42)
+prints = [["map_37", -1.86, 1.12, 1.06, 0.0], ["fun_house", -3.65, 1.0109, 0.74, 1.0597], ["airships", -4.75, 0.9603, 0.82, -0.1857], ["last_day", -5.95, 0.9373, 0.74, 0.6309], ["wheel", -7.1, 1.0104, 0.82, 0.3801], ["babies", 3.65, 0.9618, 0.74, -0.5018], ["striker", 4.8, 0.9522, 0.78, 1.2802], ["opening", 5.95, 0.8867, 0.82, -1.3267], ["slide", 7.1, 0.9657, 0.78, 0.7408], ["to_house", -5.2, 2.42, 1.75, 0.9637], ["to_airships", 5.2, 2.42, 1.75, 0.9071], ["to_stairs", 5.05, 2.74, 1.75, -0.2399]]
+
+[node name="StoryPrintsWest2" parent="Props" unique_id=1643996638 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 8, -1.85)
+prints = [["mermaids", 1.1, 0.95, 0.8, -0.1549], ["carousel", -1.1999999999999995, 0.95, 0.8, 0.3594], ["no_fishing", -0.05, 2.35, 1.6, -0.1297]]
+
+[node name="StoryPrintsNorthwest2" parent="Props" unique_id=1238535209 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 8, -10)
+prints = [["coaster", -2.1, 0.95, 0.8, -0.851], ["bumpers", -3.6, 1.0, 0.76, 1.4466]]
+
+[node name="StoryPrintsNortheast2" parent="Props" unique_id=1217044883 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.12, 8, -10)
+prints = [["dancing", 2.1, 0.95, 0.8, 1.0456], ["moon", 3.6, 1.0, 0.76, 0.5525]]
+
+[node name="StoryPrintsStairs2" parent="Props" unique_id=1152917969 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.12, 8, 0.35)
+prints = [["teacups", 0.0, 1.75, 0.74, 0.1198]]
+
+[node name="StoryPrintsSouth3" parent="Props" unique_id=420189199 instance=ExtResource("ext_44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 1.42)
+prints = [["map_38", -1.86, 1.12, 1.06, 0.0], ["teacups", -3.65, 1.0325, 0.74, -0.8219], ["slide", -4.75, 1.01, 0.78, -1.2152], ["mermaids", -5.95, 0.9421, 0.74, -0.281], ["coaster", -7.1, 0.9489, 0.82, -1.5148], ["moon", 3.65, 0.9733, 0.82, -1.2695], ["dancing", 4.8, 0.9247, 0.82, -1.2857], ["airships", 5.95, 1.0333, 0.82, -0.8122], ["last_day", 7.1, 0.9943, 0.82, 1.4809], ["to_arcade", -5.2, 2.42, 1.75, 0.5298], ["to_tea", -5.05, 2.74, 1.75, -0.5136], ["to_overlook", 5.2, 2.42, 1.75, -0.7101], ["to_slide", 5.1, 2.74, 1.75, -0.2015]]
+
+[node name="StoryPrintsWest3" parent="Props" unique_id=1643996639 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 12, -1.85)
+prints = [["babies", 1.1, 0.95, 0.8, -0.7741], ["fun_house", -1.1999999999999995, 0.95, 0.8, -0.8659], ["thanks", -0.05, 2.35, 1.6, 0.1403]]
+
+[node name="StoryPrintsNorthwest3" parent="Props" unique_id=1238535210 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.12, 12, -10)
+prints = [["carousel", -2.1, 0.95, 0.8, 0.0076], ["opening", -3.6, 1.0, 0.76, -0.3279]]
+
+[node name="StoryPrintsNortheast3" parent="Props" unique_id=1217044884 instance=ExtResource("ext_44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.12, 12, -10)
+prints = [["lost", 2.1, 0.95, 0.8, 0.8293], ["striker", 3.6, 1.0, 0.76, -1.1274]]
+
+[node name="StoryLampsWest0A" parent="Props" unique_id=621194490 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 3.42, 1.5)
+to = Vector3(2.6, 0, 2.2)
+circuit = "carousel"
+
+[node name="StoryLampsWest0B" parent="Props" unique_id=621194491 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 3.42, 3.7)
+to = Vector3(2.7, 0, -2.2)
+circuit = "carousel"
+
+[node name="StoryLampsEast0A" parent="Props" unique_id=2059497380 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 3.42, 1.5)
+to = Vector3(-2.6, 0, 2.2)
+circuit = "wheel"
+
+[node name="StoryLampsEast0B" parent="Props" unique_id=2059497381 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 3.42, 3.7)
+to = Vector3(-2.7, 0, -2.2)
+circuit = "wheel"
+
+[node name="StoryLampsSouth0A" parent="Props" unique_id=694947018 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 3.42, 14.7)
+to = Vector3(5, 0, -1.2)
+sag = 0.36
+circuit = "moon"
+
+[node name="StoryLampsSouth0B" parent="Props" unique_id=694947019 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.42, 13.5)
+to = Vector3(5.2, 0, 1.2)
+sag = 0.36
+circuit = "moon"
+
+[node name="StoryLampsSouth0C" parent="Props" unique_id=694947020 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 3.42, 14.7)
+to = Vector3(5, 0, -1.2)
+sag = 0.36
+circuit = "moon"
+
+[node name="StoryLampsWest1A" parent="Props" unique_id=621194523 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 7.42, 1.5)
+to = Vector3(2.6, 0, 2.2)
+circuit = "bumpers"
+
+[node name="StoryLampsWest1B" parent="Props" unique_id=621194524 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 7.42, 3.7)
+to = Vector3(2.7, 0, -2.2)
+circuit = "bumpers"
+
+[node name="StoryLampsEast1A" parent="Props" unique_id=2059497413 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 7.42, 1.5)
+to = Vector3(-2.6, 0, 2.2)
+circuit = "striker"
+
+[node name="StoryLampsEast1B" parent="Props" unique_id=2059497414 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 7.42, 3.7)
+to = Vector3(-2.7, 0, -2.2)
+circuit = "striker"
+
+[node name="StoryLampsSouth1A" parent="Props" unique_id=694947051 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 7.42, 14.7)
+to = Vector3(5, 0, -1.2)
+sag = 0.36
+circuit = "coaster"
+
+[node name="StoryLampsSouth1B" parent="Props" unique_id=694947052 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 7.42, 13.5)
+to = Vector3(5.2, 0, 1.2)
+sag = 0.36
+circuit = "coaster"
+
+[node name="StoryLampsSouth1C" parent="Props" unique_id=694947053 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 7.42, 14.7)
+to = Vector3(5, 0, -1.2)
+sag = 0.36
+circuit = "coaster"
+
+[node name="StoryLampsWest2A" parent="Props" unique_id=621194556 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 11.42, 1.5)
+to = Vector3(2.6, 0, 2.2)
+circuit = "airships"
+
+[node name="StoryLampsWest2B" parent="Props" unique_id=621194557 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 11.42, 3.7)
+to = Vector3(2.7, 0, -2.2)
+circuit = "airships"
+
+[node name="StoryLampsEast2A" parent="Props" unique_id=2059497446 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 11.42, 1.5)
+to = Vector3(-2.6, 0, 2.2)
+circuit = "fun_house"
+
+[node name="StoryLampsEast2B" parent="Props" unique_id=2059497447 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 11.42, 3.7)
+to = Vector3(-2.7, 0, -2.2)
+circuit = "fun_house"
+
+[node name="StoryLampsWest3A" parent="Props" unique_id=621194589 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 16.3, 1.5)
+to = Vector3(2.6, 0, 2.2)
+circuit = "teacups"
+
+[node name="StoryLampsWest3B" parent="Props" unique_id=621194590 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 16.3, 3.7)
+to = Vector3(2.7, 0, -2.2)
+circuit = "teacups"
+
+[node name="StoryLampsEast3A" parent="Props" unique_id=2059497479 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 16.3, 1.5)
+to = Vector3(-2.6, 0, 2.2)
+circuit = "slide"
+
+[node name="StoryLampsEast3B" parent="Props" unique_id=2059497480 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 16.3, 3.7)
+to = Vector3(-2.7, 0, -2.2)
+circuit = "slide"
+
+[node name="StoryLampsSouth3A" parent="Props" unique_id=694947117 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 16.3, 14.7)
+to = Vector3(5, 0, -1.2)
+sag = 0.36
+circuit = "teacups"
+
+[node name="StoryLampsSouth3B" parent="Props" unique_id=694947118 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 16.3, 13.5)
+to = Vector3(5.2, 0, 1.2)
+sag = 0.36
+circuit = "teacups"
+
+[node name="StoryLampsSouth3C" parent="Props" unique_id=694947119 instance=ExtResource("ext_53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 16.3, 14.7)
+to = Vector3(5, 0, -1.2)
+sag = 0.36
+circuit = "teacups"
+
+[node name="StoryAir0" parent="Props" unique_id=1117897429 instance=ExtResource("ext_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 6)
+
+[node name="StoryLitterSouth0" parent="Props" unique_id=1736764352 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, 14.3)
+wide = 2.2
+deep = 0.8
+count = 34
+
+[node name="StoryLitterCore0" parent="Props" unique_id=749478550 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, 1.75)
+wide = 2.6
+deep = 0.5
+count = 26
+scatter = 2
+
+[node name="StoryLitterNorth0" parent="Props" unique_id=1540979576 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -14.35)
+wide = 1.2
+deep = 0.7
+count = 30
+scatter = 3
+
+[node name="StoryLitterWest0" parent="Props" unique_id=772839184 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.45, 0, -13)
+wide = 0.6
+deep = 2.6
+count = 28
+scatter = 4
+
+[node name="StoryLitterEast0" parent="Props" unique_id=751348858 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 1.75)
+wide = 1.2
+deep = 0.5
+count = 18
+scatter = 5
+
+[node name="StoryWebCore0" parent="Props" unique_id=1724159328 instance=ExtResource("ext_63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.97, 3.72, 1.43)
+across = 0.9
+
+[node name="StoryWebWay0" parent="Props" unique_id=1224305640 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.13, 3.72, -14.82)
+across = 0.8
+flip = true
+
+[node name="StoryWebWest0" parent="Props" unique_id=1747519962 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 3.72, -14.82)
+across = 0.8
+
+[node name="StoryAir1" parent="Props" unique_id=1117897430 instance=ExtResource("ext_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 6)
+
+[node name="StoryLitterSouth1" parent="Props" unique_id=1736764353 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 4, 14.3)
+wide = 2.2
+deep = 0.8
+count = 34
+scatter = 8
+
+[node name="StoryLitterCore1" parent="Props" unique_id=749478551 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 4, 1.75)
+wide = 2.6
+deep = 0.5
+count = 26
+scatter = 9
+
+[node name="StoryLitterNorth1" parent="Props" unique_id=1540979577 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, -14.35)
+wide = 1.2
+deep = 0.7
+count = 30
+scatter = 10
+
+[node name="StoryLitterWest1" parent="Props" unique_id=772839185 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.45, 4, -13)
+wide = 0.6
+deep = 2.6
+count = 28
+scatter = 11
+
+[node name="StoryLitterEast1" parent="Props" unique_id=751348859 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 4, 1.75)
+wide = 1.2
+deep = 0.5
+count = 18
+scatter = 12
+
+[node name="StoryWebCore1" parent="Props" unique_id=1724159329 instance=ExtResource("ext_63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.97, 7.72, 1.43)
+across = 0.9
+
+[node name="StoryWebWay1" parent="Props" unique_id=1224305641 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.13, 7.72, -14.82)
+across = 0.8
+flip = true
+
+[node name="StoryWebWest1" parent="Props" unique_id=1747519963 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 7.72, -14.82)
+across = 0.8
+
+[node name="StoryAir2" parent="Props" unique_id=1117897431 instance=ExtResource("ext_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 6)
+
+[node name="StoryLitterSouth2" parent="Props" unique_id=1736764354 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 8, 14.3)
+wide = 2.2
+deep = 0.8
+count = 34
+scatter = 15
+
+[node name="StoryLitterCore2" parent="Props" unique_id=749478552 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 8, 1.75)
+wide = 2.6
+deep = 0.5
+count = 26
+scatter = 16
+
+[node name="StoryLitterNorth2" parent="Props" unique_id=1540979578 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 8, -14.35)
+wide = 1.2
+deep = 0.7
+count = 30
+scatter = 17
+
+[node name="StoryLitterWest2" parent="Props" unique_id=772839186 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.45, 8, -13)
+wide = 0.6
+deep = 2.6
+count = 28
+scatter = 18
+
+[node name="StoryLitterEast2" parent="Props" unique_id=751348860 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 8, 1.75)
+wide = 1.2
+deep = 0.5
+count = 18
+scatter = 19
+
+[node name="StoryWebCore2" parent="Props" unique_id=1724159330 instance=ExtResource("ext_63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.97, 11.72, 1.43)
+across = 0.9
+
+[node name="StoryWebWay2" parent="Props" unique_id=1224305642 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.13, 11.72, -14.82)
+across = 0.8
+flip = true
+
+[node name="StoryWebWest2" parent="Props" unique_id=1747519964 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 11.72, -14.82)
+across = 0.8
+
+[node name="StoryAir3" parent="Props" unique_id=1117897432 instance=ExtResource("ext_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.5, 6)
+
+[node name="StoryLitterSouth3" parent="Props" unique_id=1736764355 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 12, 14.3)
+wide = 2.2
+deep = 0.8
+count = 34
+scatter = 22
+
+[node name="StoryLitterCore3" parent="Props" unique_id=749478553 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 12, 1.75)
+wide = 2.6
+deep = 0.5
+count = 26
+scatter = 23
+
+[node name="StoryLitterNorth3" parent="Props" unique_id=1540979579 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 12, -14.35)
+wide = 1.2
+deep = 0.7
+count = 30
+scatter = 24
+
+[node name="StoryLitterWest3" parent="Props" unique_id=772839187 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.45, 12, -13)
+wide = 0.6
+deep = 2.6
+count = 28
+scatter = 25
+
+[node name="StoryLitterEast3" parent="Props" unique_id=751348861 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 12, 1.75)
+wide = 1.2
+deep = 0.5
+count = 18
+scatter = 26
+
+[node name="StoryWebCore3" parent="Props" unique_id=1724159331 instance=ExtResource("ext_63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.97, 17.15, 1.43)
+across = 0.9
+
+[node name="StoryWebWay3" parent="Props" unique_id=1224305643 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.13, 17.15, -14.82)
+across = 0.8
+flip = true
+
+[node name="StoryWebWest3" parent="Props" unique_id=1747519965 instance=ExtResource("ext_63")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.13, 17.15, -14.82)
+across = 0.8
+
+[node name="StoryDrip0" parent="Props" unique_id=387266696 instance=ExtResource("ext_27")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -7.45, 0, 1.95)
+
+[node name="StoryPuddle0" parent="Props" unique_id=1402981079 instance=ExtResource("ext_45")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -7.1, 0, 2.3)
+across = 1.3
+
+[node name="StoryPuddle1" parent="Props" unique_id=1402981080 instance=ExtResource("ext_45")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 6.9, 0, 14)
+across = 1.5
+
+[node name="StoryChairs0" parent="Props" unique_id=1281635475 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 0, 1.98)
+
+[node name="StoryBoarded0" parent="Props" unique_id=136025578 instance=ExtResource("ext_21")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9, 0, 14.84)
+
+[node name="StoryTaped0" parent="Props" unique_id=501146055 instance=ExtResource("ext_54")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, 14.84)
+
+[node name="StorySapling0" parent="Props" unique_id=626989383 instance=ExtResource("ext_48")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.45, 0, -10.4)
+
+[node name="StoryLitterBooth" parent="Props" unique_id=748289913 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 6.75)
+wide = 0.7
+deep = 0.5
+count = 22
+scatter = 60
+
+[node name="StoryLitterLost" parent="Props" unique_id=283335999 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.4, 0, -5.6)
+wide = 0.5
+deep = 0.6
+count = 10
+scatter = 61
+
+[node name="StoryWebLost" parent="Props" unique_id=1223925449 instance=ExtResource("ext_63")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 19.8, 3.72, -14.82)
+
+[node name="StoryDrip1" parent="Props" unique_id=387266697 instance=ExtResource("ext_27")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 7.45, 4, 1.95)
+
+[node name="StoryPuddle2" parent="Props" unique_id=1402981081 instance=ExtResource("ext_45")]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 7, 4, 2.35)
+
+[node name="StoryFallenSign" parent="Props" unique_id=177945324 instance=ExtResource("ext_29")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.36, 4, -2)
+
+[node name="StoryBoarded1" parent="Props" unique_id=136025579 instance=ExtResource("ext_21")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 4, 14.84)
+
+[node name="StoryChairs1" parent="Props" unique_id=1281635476 instance=ExtResource("ext_24")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.4, 4, 14.55)
+
+[node name="StoryTarp1" parent="Props" unique_id=405640305 instance=ExtResource("ext_55")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 4, -7.9)
+size = [0.7, 0.85, 0.7]
+cloth = "#5f6350 r1"
+finding = "Nothing under it but the shape of something."
+lands = [0.2, 0.0, 0.2]
+
+[node name="StoryLitterWorkshop" parent="Props" unique_id=98229754 instance=ExtResource("ext_34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.3, 4, -14.3)
+wide = 0.8
+deep = 0.7
+count = 14
+scatter = 62
+
+[node name="StoryDrip2" parent="Props" unique_id=387266698 instance=ExtResource("ext_27")]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -7.45, 8, 1.95)
+
+[node name="StoryPuddle3" parent="Props" unique_id=1402981082 instance=ExtResource("ext_45")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -7.2, 8, 2.4)
+across = 1.1
+
+[node name="StoryDrip3" parent="Props" unique_id=387266699 instance=ExtResource("ext_27")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 16.75, 8, -14.45)
+
+[node name="StoryBoarded2" parent="Props" unique_id=136025580 instance=ExtResource("ext_21")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9, 8, 14.84)
+
+[node name="StoryTaped1" parent="Props" unique_id=501146056 instance=ExtResource("ext_54")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 8, -14.84)
+
+[node name="StorySapling1" parent="Props" unique_id=626989384 instance=ExtResource("ext_48")]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 8.45, 8, -10.3)
+
+[node name="StoryDrip4" parent="Props" unique_id=387266700 instance=ExtResource("ext_27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 12, 1.95)
+height = 5.0
+
+[node name="StoryPuddle4" parent="Props" unique_id=1402981083 instance=ExtResource("ext_45")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 12, 2.5)
+across = 1.4
+
+[node name="StoryPuddle5" parent="Props" unique_id=1402981084 instance=ExtResource("ext_45")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 12, 12.8)
+across = 1.4
+
+[node name="StoryTaped2" parent="Props" unique_id=501146057 instance=ExtResource("ext_54")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9, 12, 14.84)
+
+[node name="StorySapling2" parent="Props" unique_id=626989385 instance=ExtResource("ext_48")]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, -8.4, 12, 2.1)
+
+[node name="StoryChairs2" parent="Props" unique_id=1281635477 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 12, 1.98)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
@@ -10085,6 +10906,115 @@ light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
 omni_range = 6.0
+omni_attenuation = 0.8
+
+[node name="StoryBoothLight" type="OmniLight3D" parent="Lights" unique_id=204172148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.85, 1.85, 5.65)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 2.6
+omni_attenuation = 0.8
+
+[node name="StoryLostLight" type="OmniLight3D" parent="Lights" unique_id=1841600666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 2.9, -11.4)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="StoryBlueLight" type="OmniLight3D" parent="Lights" unique_id=320456704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 1.95, -7.2)
+light_color = Color(0.43529412, 0.69803923, 0.93333334, 1)
+light_energy = 1.3
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 2.4
+omni_attenuation = 0.8
+
+[node name="StoryWorkshopLight" type="OmniLight3D" parent="Lights" unique_id=52625333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, 6.9, -12.2)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.34
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="StoryBoardLight" type="OmniLight3D" parent="Lights" unique_id=2101914400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 6.7, -6.2)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.3
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.0
+omni_attenuation = 0.8
+
+[node name="StoryOfficeLight" type="OmniLight3D" parent="Lights" unique_id=723315236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 10.9, -12)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="StoryOfficeLight2" type="OmniLight3D" parent="Lights" unique_id=247082710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 10.9, -8)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.3
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.5
+omni_attenuation = 0.8
+
+[node name="StoryOverlookLight" type="OmniLight3D" parent="Lights" unique_id=1881339113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 15.8, -11.6)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.17
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="StoryArcadeLight_1_1" type="OmniLight3D" parent="Lights" unique_id=1325511096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 15.6, 5.4)
+light_color = Color(1, 0.6039216, 0.4862745, 1)
+light_energy = 2.34
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="StoryArcadeLight_1_2" type="OmniLight3D" parent="Lights" unique_id=1325511097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 15.6, 8.6)
+light_color = Color(1, 0.6039216, 0.4862745, 1)
+light_energy = 2.34
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="StoryArcadeLight_1_3" type="OmniLight3D" parent="Lights" unique_id=1325511098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 15.6, 11.8)
+light_color = Color(1, 0.6039216, 0.4862745, 1)
+light_energy = 2.34
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
 omni_attenuation = 0.8
 
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]

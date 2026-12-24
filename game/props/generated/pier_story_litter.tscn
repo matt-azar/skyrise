@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/pier/story_litter.gd" id="ext_1"]
+
+[node name="PierStoryLitter" type="StaticBody3D" unique_id=1349547321]
+script = ExtResource("ext_1")
