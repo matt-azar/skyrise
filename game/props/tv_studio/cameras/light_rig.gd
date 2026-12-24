@@ -27,10 +27,10 @@ const PIPE := 7.0 # Metres above the studio floor.
 ## The real lights: energy at full, half-angle, range, and where each hangs and
 ## points. Key and fill can also be patched to the interview corner.
 const BEAMS: Dictionary[StringName, Dictionary] = {
-	&"key": {"energy": 80.0, "angle": 21.0, "reach": 14.0, "from": Vector3(10.2, 6.5, 6.6), "to": Vector3(17.4, 1.2, 10.0), "corner_from": Vector3(4.2, 6.5, 7.2), "corner_to": Vector3(0.0, 0.8, 9.5)},
-	&"fill": {"energy": 34.0, "angle": 26.0, "reach": 14.0, "from": Vector3(10.8, 6.5, 13.0), "to": Vector3(17.4, 1.2, 10.0), "corner_from": Vector3(4.2, 6.5, 12.0), "corner_to": Vector3(0.0, 0.8, 9.5)},
-	&"back": {"energy": 45.0, "angle": 24.0, "reach": 9.0, "from": Vector3(19.3, 6.6, 11.6), "to": Vector3(17.2, 1.0, 9.9)},
-	&"set": {"energy": 42.0, "angle": 48.0, "reach": 10.0, "from": Vector3(15.2, 6.7, 10.0), "to": Vector3(19.4, 1.7, 10.0)},
+	&"key": {"energy": 40.0, "angle": 21.0, "reach": 14.0, "from": Vector3(10.2, 6.5, 6.6), "to": Vector3(17.4, 1.2, 10.0), "corner_from": Vector3(4.2, 6.5, 7.2), "corner_to": Vector3(0.0, 0.8, 9.5)},
+	&"fill": {"energy": 17.0, "angle": 26.0, "reach": 14.0, "from": Vector3(10.8, 6.5, 13.0), "to": Vector3(17.4, 1.2, 10.0), "corner_from": Vector3(4.2, 6.5, 12.0), "corner_to": Vector3(0.0, 0.8, 9.5)},
+	&"back": {"energy": 22.0, "angle": 24.0, "reach": 9.0, "from": Vector3(19.3, 6.6, 11.6), "to": Vector3(17.2, 1.0, 9.9)},
+	&"set": {"energy": 34.0, "angle": 48.0, "reach": 10.0, "from": Vector3(15.2, 6.7, 10.0), "to": Vector3(19.4, 1.7, 10.0)},
 	&"weather": {"energy": 60.0, "angle": 27.0, "reach": 10.0, "from": Vector3(2.0, 6.5, 9.9), "to": Vector3(2.8, 1.5, 14.8)},
 	&"house": {"energy": 22.0, "angle": 58.0, "reach": 13.0, "from": Vector3(2.0, 6.7, 9.4), "to": Vector3(0.6, 0.0, 9.7)},
 }

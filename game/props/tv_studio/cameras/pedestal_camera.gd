@@ -19,6 +19,7 @@ const HOLD := 5.0 # Seconds a shot must be held before the director likes it.
 ## The framing it starts with, in degrees.
 @export var home_pitch := 0.0
 @export var home_fov := 24.0
+@export var home_focus := 8.0
 @export var shot := ""
 @export var sees_city := true
 
@@ -67,6 +68,7 @@ func _ready() -> void:
 	_home = position
 	pitch = deg_to_rad(home_pitch)
 	zoom = home_fov
+	focus = home_focus
 	_column = pivot(Vector3(0, TILT_HEIGHT, 0))
 	TvParts.add(self, "tv_camera_lift", _column)
 	_pan = pivot(Vector3.ZERO, _column)
@@ -150,7 +152,7 @@ func _build_finder() -> void:
 	var ink := StandardMaterial3D.new()
 	ink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	ink.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	ink.albedo_color = Color(0.95, 0.92, 0.82, 0.5)
+	ink.albedo_color = Color(0.95, 0.92, 0.82, 0.85)
 	var lines := SurfaceTool.new()
 	lines.begin(Mesh.PRIMITIVE_TRIANGLES)
 	lines.set_material(ink)
@@ -169,6 +171,7 @@ func _build_finder() -> void:
 		quad.size = stroke.size
 		lines.append_from(quad, 0, Transform3D(Basis.IDENTITY, Vector3(stroke.get_center().x, stroke.get_center().y, 0)))
 	part(lines.commit(), Vector3.ZERO, _finder)
+	box(Vector3(0.128, 0.0085, 0.0001), Vector3(0, -0.0703, -0.0005), "#121316 a0.7", _finder).sorting_offset = -0.05
 	_bar = pivot(Vector3(0, -0.0703, 0.0004), _finder)
 	box(Vector3(0.002, 0.005, 0.0002), Vector3.ZERO, "#e07a2c g2", _bar)
 	words("W", 0.0055, Vector3(-0.056, -0.0703, 0), Color("#d9cfb8"), "bold", _finder)
@@ -263,12 +266,18 @@ func _operate(delta: float) -> void:
 		_headset.praise()
 
 
-## How far away the thing in the middle of the picture is.
+## How far away the nearest thing around the middle of the picture is.
 func _distance() -> float:
 	var from := _mount.global_position
-	var query := PhysicsRayQueryParameters3D.create(from, from - _mount.global_basis.z * 60.0, 1, [get_rid()])
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	return clampf(from.distance_to(hit.position), 0.8, 60.0) if not hit.is_empty() else 60.0
+	var nearest := 60.0
+	for spot: Vector2 in [Vector2.ZERO, Vector2(0, -0.22), Vector2(-0.24, -0.08), Vector2(0.24, -0.08)]:
+		var way := _mount.global_basis * Vector3(spot.x, spot.y, -0.5 / tan(deg_to_rad(_zoom) / 2.0)).normalized()
+		# It starts past the prompter, which stands right in front of the lens.
+		var query := PhysicsRayQueryParameters3D.create(from + way * 1.5, from + way * 60.0, 1, [get_rid()])
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty():
+			nearest = minf(nearest, from.distance_to(hit.position))
+	return nearest
 
 
 func _hum(speaker: AudioStreamPlayer3D, amount: float, loudest: float) -> void:
@@ -300,8 +309,9 @@ func _pose() -> void:
 	if not is_instance_valid(_camera): # The network went first.
 		return
 	_camera.fov = _zoom
-	# Only a long lens throws the background out.
-	var long := _zoom < 34.0
+	# On autofocus the whole picture is sharp. By hand, a long lens throws the
+	# rest out.
+	var long := _zoom < 34.0 and not auto_focus
 	_blur.dof_blur_far_enabled = long and _focus < 40.0
 	_blur.dof_blur_near_enabled = long and _focus > 1.5
 	var depth := _focus * _focus * _zoom * 0.0016

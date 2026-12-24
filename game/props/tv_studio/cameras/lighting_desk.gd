@@ -247,6 +247,6 @@ func _follow() -> void:
 		var lit := i == _rig.preset if i < scenes else (i - scenes == _rig.tint if i < scenes + tints else (i - scenes - tints == 1) == _rig.corner)
 		(_buttons[i].glow as StandardMaterial3D).emission_enabled = lit
 	# The monitor looks where the light is meant to go.
-	var wanted := &"cam3" if _rig.preset == 1 else (&"cam4" if _rig.corner else &"cam1")
+	var wanted := &"cam3" if _rig.preset == 1 else &"cam1"
 	if _screen.source != wanted:
 		_screen.source = wanted
