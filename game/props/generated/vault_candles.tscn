@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/vault/candle.gd" id="ext_1"]
+
+[node name="VaultCandles" type="StaticBody3D" unique_id=339351610]
+script = ExtResource("ext_1")
