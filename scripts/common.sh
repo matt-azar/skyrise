@@ -25,18 +25,35 @@ on_one_core() {
 }
 
 # Registers classes and imports assets when a script, scene or asset is new.
+# Godot reports a faulty model or picture once, imports the rest and still ends
+# well. So errors that are gone when it looks again don't count.
+# Returns 1 if Godot failed, and 2 if it finished but its errors stay.
 import_project() {
-	local stamp="$root/.godot/skyrise-imported"
-	if [[ ! -e "$stamp" || -n "$(find "$root" -path "$root/.godot" -prune -o -path "$root/.git" -prune -o \
+	local stamp="$root/.godot/skyrise-imported" log="$root/.godot/skyrise-import.log"
+	[[ ! -e "$stamp" || -n "$(find "$root" -path "$root/.godot" -prune -o -path "$root/.git" -prune -o \
 			-type f \( -name '*.gd' -o -name '*.png' -o -name '*.jpg' -o -name '*.gltf' -o -name '*.glb' -o -name '*.ogg' -o -name '*.hdr' -o -name '*.exr' -o -name '*.lmbake' \
-			-o -name '*.gdshader' -o -name project.godot \) -newer "$stamp" -print -quit)" ]]; then
-		local log
-		# Godot can leak a few things as it quits, which does no harm.
-		local errors='^(SCRIPT )?ERROR(?!: (\d+ resources still in use|Pages in use exist|\d+ RID allocations of type .* leaked)( at exit)?)'
-		if ! log="$("$godot" --headless --path "$root" --import 2>&1)" || grep -qP "$errors" <<<"$log"; then
-			grep -P -A2 "$errors" <<<"$log" >&2 || echo "$log" >&2
-			return 1
+			-o -name '*.gdshader' -o -name project.godot \) -newer "$stamp" -print -quit)" ]] || return 0
+	# Godot can leak a few things as it quits, which does no harm.
+	local errors='^(SCRIPT )?ERROR(?!: (\d+ resources still in use|Pages in use exist|\d+ RID allocations of type .* leaked)( at exit)?)'
+	local code try
+	mkdir -p "$root/.godot"
+	: >"$log"
+	for try in 1 2; do
+		code=0
+		"$godot" --headless --path "$root" --import >"$log.part" 2>&1 || code=$?
+		cat "$log.part" >>"$log"
+		if ((code == 0)) && ! grep -qP "$errors" "$log.part"; then
+			rm -f "$log.part"
+			touch "$stamp"
+			return 0
 		fi
-		touch "$stamp"
+	done
+	grep -P -A1 "$errors" "$log.part" >&2 || tail -n 20 "$log.part" >&2
+	rm -f "$log.part"
+	if ((code != 0)); then
+		echo "Importing the game's files failed: Godot stopped with exit code $code. Everything it said is in $log" >&2
+		return 1
 	fi
+	echo "Godot imported the game's files, but with the errors above. Everything it said is in $log" >&2
+	return 2
 }
