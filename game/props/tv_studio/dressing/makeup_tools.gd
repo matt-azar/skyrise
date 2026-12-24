@@ -31,6 +31,9 @@ func _ready() -> void:
 			_sheet(_part)
 			handle("Take a tissue", Vector3(0.24, 0.14, 0.13), Vector3(0, 0.06, 0), _take_tissue)
 
+	if _part != null:
+		TvWeld.all(_part)
+
 
 func _part_for(at: Vector3) -> Node3D:
 	_part = pivot(at)

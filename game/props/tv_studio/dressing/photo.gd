@@ -22,6 +22,7 @@ func _ready() -> void:
 	box(Vector3(0.13, 0.004, 0.001), Vector3(0, 0.072, 0.0108), "#d9cfb8 r0.6", _frame)
 	var leg := rounded(Vector3(0.05, 0.15, 0.005), 0.002, Vector3(0, 0.075, -0.035), "#14213d r0.8", _frame)
 	leg.rotation.x = 0.35
+	TvWeld.all(self)
 	_handle = handle("", Vector3(0.26, 0.2, 0.22), Vector3(0, 0.09, 0), func(_player: Player) -> void:
 		_stand(not standing)
 		sound("tv_star_card", Vector3.ZERO, -10.0, 0.7))

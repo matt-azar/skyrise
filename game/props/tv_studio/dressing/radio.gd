@@ -36,6 +36,7 @@ func _ready() -> void:
 	box(Vector3(0.003, 0.016, 0.002), Vector3(0, 0.009, 0.0135), "#14213d r0.3", _knob)
 	for side: float in [-1.0, 1.0]:
 		cylinder(0.012, 0.012, Vector3(side * 0.16, 0.006, 0), "#121316 r0.6")
+	TvWeld.all(self)
 	_music = loop("loop_tv_star_radio", Vector3(0, 0.13, 0.1), -16.0, 13.0)
 	_hiss = loop("loop_tv_foley_rain", Vector3(0, 0.13, 0.1), -34.0, 8.0)
 	_voice = Voice.add_to(self, Vector3(0, 0.13, 0.1), -6.0)

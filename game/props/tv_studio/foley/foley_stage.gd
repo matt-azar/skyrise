@@ -41,8 +41,8 @@ func _ready() -> void:
 		add_child(thing)
 		_props.append(thing)
 		var tag := NightPorter.tint_of(i + 1)
-		cylinder(0.034, 0.006, Vector3(x, 0.838, 0.29), "#" + tag.to_html(false) + " r0.4")
-		var number := words(str(i + 1), 0.05, Vector3(x, 0.8425, 0.29), NightPorter.CREAM, "round")
+		cylinder(0.034, 0.006, Vector3(x, 0.838, 0.25), "#" + tag.to_html(false) + " r0.4")
+		var number := words(str(i + 1), 0.05, Vector3(x, 0.8425, 0.25), NightPorter.CREAM, "round")
 		number.rotation = Vector3(-PI / 2.0, 0, 0)
 	_red.albedo_color = Color("#4a1410")
 	_red.emission = Color("#ff3a24")
@@ -56,7 +56,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 2.6, -3.0), -4.0)
 	_voice.earshot = 12.0
 	_motor = loop("loop_tv_foley_projector", Vector3(0, 1.1, 2.6), -20.0, 12.0)
-	_station = station("Make the sounds for the cartoon", "", Vector3(2.5, 0.12, 0.3), Vector3(0, 0.82, 0.32), Vector3(0, 1.66, 0.82), Vector3(0, 1.17, -2.0))
+	_station = station("Make the sounds for the cartoon", "", Vector3(2.5, 0.12, 0.3), Vector3(0, 0.82, 0.32), Vector3(0, 1.6, 1.02), Vector3(0, 1.02, -2.0))
 	_station.field_of_view = 78.0
 	_station.began.connect(_describe)
 	_station.finished.connect(func() -> void:

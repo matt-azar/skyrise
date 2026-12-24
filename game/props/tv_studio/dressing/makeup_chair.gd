@@ -27,6 +27,7 @@ func _ready() -> void:
 		tube([Vector3(side * 0.24, high - 0.1, 0.12), Vector3(side * 0.31, high - 0.02, 0.12), Vector3(side * 0.31, high + 0.17, 0.1), Vector3(side * 0.31, high + 0.19, -0.1), Vector3(side * 0.24, high + 0.18, -0.24)], 0.012, "chrome", _top)
 		rounded(Vector3(0.05, 0.035, 0.28), 0.015, Vector3(side * 0.31, high + 0.205, 0.0), color, _top)
 	tube([Vector3(-0.17, high - 0.14, 0.2), Vector3(-0.17, 0.2, 0.36), Vector3(0.17, 0.2, 0.36), Vector3(0.17, high - 0.14, 0.2)], 0.011, "chrome", _top)
+	TvWeld.all(_top)
 	_seat = Seat.new()
 	_seat.position = Vector3(0, high, 0.02)
 	_seat.size = Vector3(0.56, 1.1, 0.56)

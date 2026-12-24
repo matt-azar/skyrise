@@ -42,6 +42,7 @@ func _ready() -> void:
 		_tops.append(top)
 		worn.append({})
 		_handles.append(handle("", Vector3(0.3, 0.5, 0.3), stand.position + Vector3(0, 0.27, 0), _on_used.bind(i)))
+	TvWeld.all(self)
 	for id: String in THINGS:
 		worn[THINGS[id].home][THINGS[id].slot] = id
 	_show()
@@ -109,13 +110,17 @@ func _show() -> void:
 		for old: Node in _tops[i].get_children():
 			old.queue_free()
 		for slot: String in worn[i]:
-			build(worn[i][slot], _tops[i])
+			build(worn[i][slot], pivot(Vector3.ZERO, _tops[i]))
+		for look: Node in _tops[i].get_children():
+			if not look.is_queued_for_deletion():
+				TvWeld.all(look as Node3D)
 
 
 func _give(player: Player, id: String) -> void:
 	var held := Held.new(StringName(WORN + id), THINGS[id].title, Vector3(0.24, 0.16, 0.24) if THINGS[id].slot != "eyes" else Vector3(0.15, 0.05, 0.14))
 	var shape := pivot(Vector3(0, 0.0 if THINGS[id].slot == "eyes" else 0.06, 0), held)
 	build(id, shape)
+	TvWeld.all(shape)
 	var carried := Transform3D(Basis.from_euler(Vector3(0.15, PI + 0.4, 0)), Vector3(0.2, -0.32, -0.55))
 	held.pose = carried
 	held.verb = "Try on"

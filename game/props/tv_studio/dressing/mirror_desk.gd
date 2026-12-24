@@ -79,7 +79,7 @@ func _place_bulbs() -> void:
 		for i: int in 9:
 			var angle := PI * i / 8.0
 			spots.append(Vector3(cos(angle) * out.x, top + sin(angle) * out.x, 0))
-		for i: int in range(1, 5):
+		for i: int in range(1, 4):
 			for side: float in [-1.0, 1.0]:
 				spots.append(Vector3(side * out.x, top - i * 0.19, 0))
 	else:

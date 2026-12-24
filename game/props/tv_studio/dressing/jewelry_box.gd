@@ -43,6 +43,7 @@ func _ready() -> void:
 		box(Vector3(0.018, 0.034, 0.194), Vector3(side * 0.09, 0.015, 0.09), "#b08a45 r0.3 m1", _lid)
 	rounded(Vector3(0.05, 0.056, 0.014), 0.006, Vector3(0, -0.012, 0.19), "#b08a45 r0.3 m1", _lid)
 	cylinder(0.006, 0.004, Vector3(0, -0.014, 0.198), "#121316 r0.5", _lid).rotation.x = PI / 2.0
+	TvWeld.all(self)
 	_tune = AudioStreamPlayer3D.new()
 	Sounds.set_up()
 	_tune.stream = Sounds.stream("tv_star_music_box")

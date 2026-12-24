@@ -37,6 +37,7 @@ func _ready() -> void:
 			var blade := pivot(Vector3(0, -0.02, 0), _heads)
 			blade.rotation = Vector3(0.5, angle + 0.8, 0)
 			part(Shapes.sphere(Vector3(0.026, 0.2, 0.005), Blocks.material("#557a44 r0.7"), 10), Vector3(0, 0.1, 0.02), blade)
+	TvWeld.all(_heads)
 	handle("Smell the flowers", Vector3(0.26, 0.5, 0.26), Vector3(0, 0.3, 0), func(player: Player) -> void:
 		blow(global_position, Vector3.ZERO)
 		Captions.say(player, card if not card.is_empty() else "Cut this morning."))

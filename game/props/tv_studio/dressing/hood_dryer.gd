@@ -31,6 +31,7 @@ func _ready() -> void:
 	ring.material = _coil
 	part(ring, Vector3(0, 0.235, 0), _hood)
 	tube([Vector3(0, 0.3, 0), Vector3(0, 0.36, -0.06), Vector3(0, 0.33, -0.2), Vector3(0, 0.2, -0.36), Vector3(0, -0.2, -0.38)], 0.018, "chrome", _hood)
+	TvWeld.all(_hood)
 	_glow = lamp(Vector3(0, -0.05, 0), Color("#ff9a50"), 0.5, 1.1, _hood)
 	_hum = loop("loop_tv_makeup_hood", Vector3.ZERO, -13.0, 10.0, _hood)
 	_lift = handle("", Vector3(0.5, 0.36, 0.5), Vector3(0, 0.17, 0), func(_player: Player) -> void: _lower(not lowered), _hood)

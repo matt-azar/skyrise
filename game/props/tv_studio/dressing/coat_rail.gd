@@ -44,6 +44,7 @@ func _ready() -> void:
 	for i: int in clothes.size():
 		var coat := pivot(Vector3(0, high, 0))
 		_make(coat, clothes[i])
+		TvWeld.all(coat)
 		_hung.append(coat)
 		_handles.append(handle("", Vector3(0.14, 1.0, 0.44), Vector3(0, -0.5, 0), _slide.bind(i), coat))
 	if not card.is_empty():

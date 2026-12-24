@@ -19,6 +19,7 @@ func _ready() -> void:
 		box(Vector3(0.005, 0.02, 0.002), Vector3(0, 0.125, 0.0265), "#14213d r0.5", ray)
 	for ring: Array in [[0.155, 0.03, "wood"], [0.142, 0.036, "#e2d8c2 r0.5"]]:
 		cylinder(ring[0], ring[1], Vector3(0, 0, 0.008), ring[2]).rotation.x = PI / 2.0
+	TvWeld.all(self)
 	_hour = _hand(0.075, 0.009, 0.029, "#14213d r0.4")
 	_minute = _hand(0.112, 0.006, 0.032, "#14213d r0.4")
 	_second = _hand(0.118, 0.002, 0.035, "#c9652a r0.4")

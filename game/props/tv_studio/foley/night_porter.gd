@@ -17,7 +17,7 @@ const FLOOR := 214.0
 const STRIP := 34.0
 ## Pixels a mark moves in a second.
 const PACE := 84.0
-const HIT_AT := 92.0
+const HIT_AT := 104.0
 
 const NAMES: Array[String] = ["Shoes", "Door", "Bell", "Keys", "Water", "Thunder"]
 ## Each cue is [seconds, prop from 1 to 6].
@@ -80,7 +80,8 @@ func _draw() -> void:
 	if guided and time >= 0.0:
 		_draw_marks()
 	if not label.is_empty():
-		draw_circle(Vector2(20, 20), 5, ORANGE if label != "TAKE" or _wobble % 8 < 5 else NAVY)
+		draw_rect(Rect2(8, 9, 32 + label.length() * 8.5, 23), Color(NAVY, 0.85))
+		draw_circle(Vector2(20, 20), 5, ORANGE if label != "TAKE" or _wobble % 8 < 5 else Color("#5a2c1c"))
 		draw_string(_small, Vector2(31, 26), label, HORIZONTAL_ALIGNMENT_LEFT, 200, 15, CREAM)
 
 
@@ -124,7 +125,7 @@ func _draw_marks() -> void:
 	draw_arc(Vector2(HIT_AT, y), 15, 0, TAU, 32, CREAM, 2.0, true)
 	for cue: Array in REELS[reel].cues:
 		var x: float = HIT_AT + (float(cue[0]) - time) * PACE
-		if x < -20.0 or x > 500.0:
+		if x < HIT_AT - 26.0 or x > 500.0:
 			continue
 		var past := x < HIT_AT - 14.0
 		draw_circle(Vector2(x, y), 11, Color(tint_of(cue[1]), 0.35 if past else 1.0))
@@ -135,7 +136,7 @@ func _draw_marks() -> void:
 			draw_arc(Vector2(HIT_AT, y), 15 + age * 26.0, 0, TAU, 32, Color(MUSTARD if hit[2] else CREAM, 1.0 - age * 2.0), 3.0 if hit[2] else 1.0, true)
 	for cue: Array in REELS[reel].cues: # What the next one is called.
 		if float(cue[0]) > time - 0.1:
-			draw_string(_small, Vector2(4, y + 5), NAMES[int(cue[1]) - 1], HORIZONTAL_ALIGNMENT_LEFT, 74, 14, CREAM)
+			draw_string(_small, Vector2(8, y + 5), NAMES[int(cue[1]) - 1], HORIZONTAL_ALIGNMENT_LEFT, 74, 14, CREAM)
 			break
 
 
@@ -261,9 +262,9 @@ func _room_door(x: float, number: String, open: float, inside: Color) -> void:
 		draw_string(_font, Vector2(x - 24, 138), number, HORIZONTAL_ALIGNMENT_CENTER, leaf, 14, CREAM)
 
 
-func _bubble(at: Vector2, text: String, strength: float) -> void:
+func _bubble(at: Vector2, text: String, strength: float, ink := Color("#7a3a16")) -> void:
 	if strength > 0.0:
-		draw_string(_font, at + Vector2(-60, -8.0 * (1.0 - strength)), text, HORIZONTAL_ALIGNMENT_CENTER, 120, 19, Color(CREAM, strength))
+		draw_string(_font, at + Vector2(-60, -8.0 * (1.0 - strength)), text, HORIZONTAL_ALIGNMENT_CENTER, 120, 19, Color(ink, strength))
 
 
 func _keys(at: Vector2, shake: float) -> void:
@@ -303,7 +304,7 @@ func _draw_first_round() -> void:
 		_porter(Vector2(238, 194), 1.0, 0.0, 1.0, 0.0, 0.0)
 		if flash > 0.0:
 			draw_polyline(PackedVector2Array([Vector2(60, 0), Vector2(80, 40), Vector2(62, 52), Vector2(92, 110)]), CREAM, 3.0)
-		_bubble(Vector2(240, 70), "ding", _since(16.0, 0.8))
+		_bubble(Vector2(240, 70), "ding", _since(16.0, 0.8), CREAM)
 	elif time < 23.4:
 		_hall(Color("#c8c4ac"))
 		_elevator(70, _opening(17.2, 18.6))
@@ -402,7 +403,8 @@ func _draw_leak() -> void:
 	if carries:
 		_umbrella(Vector2(x + (27.0 if time < 19.2 else -27.0), 150.0) if time < 22.8 else Vector2(283, 154), time > 22.8)
 	if time > 25.6:
-		_keys(Vector2(186, 112), _since(26.2, 1.0))
+		draw_circle(Vector2(154, 104), 3.0, MUSTARD) # A hook behind the desk.
+		_keys(Vector2(154, 111), _since(26.2, 1.0))
 	if not lamp_on:
 		draw_rect(Rect2(0, 0, 480, 270), Color(NAVY, 0.45))
 
@@ -465,5 +467,5 @@ func _draw_room() -> void:
 		if drop > 0.0:
 			draw_circle(Vector2(292 + side * 10.0 * (1.3 - drop), 152 - sin((1.0 - drop) * PI) * 18.0), 2.5, Color("#3f7fa0"))
 	draw_rect(Rect2(310, 136, 14, 22), Color("#8a929a").lerp(CREAM, _since(11.0, 0.6)))
-	_bubble(Vector2(246, 128), "ding", _since(13.2, 0.8))
+	_bubble(Vector2(246, 128), "ding", _since(13.2, 0.8), NAVY)
 	_porter(Vector2(_along([[9.0, 20.0], [10.4, 84.0]]), 250), 1.25, time * 7.0 if time < 10.4 else 0.0, 1.0, _since(20.0, 0.9), _since(20.6, 0.5))

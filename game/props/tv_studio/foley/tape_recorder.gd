@@ -53,6 +53,7 @@ func _ready() -> void:
 	_red.emission = Color("#ff3a24")
 	_red.emission_energy_multiplier = 3.0
 	part(Shapes.sphere(Vector3.ONE * 0.016, _red, 10), Vector3(0, -0.17, 0.07), deck)
+	TvWeld.all(self)
 	_button = handle("Play back the last take", Vector3(0.74, 0.62, 0.2), Vector3(0, 0, 0.03), _on_used, deck)
 	_hiss = loop("loop_tv_foley_reel", Vector3(0, 1.2, 0), -22.0, 8.0)
 	for i: int in 6: # Faders on the desk in front.

@@ -47,6 +47,8 @@ func _ready() -> void:
 			_line("Tomorrow: Dusk", 0.1, 0.27)
 			_line("Weather, after the news", 0.05, 0.16)
 
+	TvWeld.all(self)
+
 
 func _line(text: String, height: float, at: float, ink := INK) -> void:
 	words(text, height, Vector3(0, at, 0.034), ink, "round")

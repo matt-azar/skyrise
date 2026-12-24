@@ -49,6 +49,7 @@ static func make(new_piece: String) -> FoleyProp:
 func _ready() -> void:
 	_move = pivot(Vector3.ZERO)
 	_build()
+	TvWeld.all(self, [_water])
 	var about := PIECES[piece]
 	if _middle == Vector3.ZERO:
 		_middle = Vector3(0, (about.size as Vector3).y / 2.0, 0)

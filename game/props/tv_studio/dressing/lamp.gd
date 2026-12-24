@@ -51,6 +51,7 @@ func _ready() -> void:
 	_chain = pivot(Vector3(0.05, top - 0.02, 0.05))
 	tube([Vector3.ZERO, Vector3(0, -0.12, 0)], 0.0015, "#b08a45 r0.3 m1", _chain)
 	ball(0.006, Vector3(0, -0.125, 0), "#b08a45 r0.3 m1", _chain)
+	TvWeld.all(self)
 	_light = lamp(Vector3(0, top + 0.02, 0), Color("#ffc888"), strength, 4.6 if style == "floor" else 3.4)
 	_handle = handle("", Vector3(wide * 2.1, 0.44, wide * 2.1), Vector3(0, top - 0.02, 0), func(_player: Player) -> void:
 		lit = not lit

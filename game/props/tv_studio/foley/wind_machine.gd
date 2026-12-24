@@ -36,6 +36,7 @@ func _ready() -> void:
 	for i: int in range(sheet.size() - 1, -1, -1):
 		outer.append(sheet[i] * 0.985)
 	part(Shapes.prism(outer, 0.62, Blocks.material("#d9cfb8 r0.95")), Vector3(0, 0.92, 0)).rotation.y = PI / 2.0
+	TvWeld.all(self)
 	Blocks.add_shape(self, "Solid", Vector3(0.95, 1.25, 0.72), Vector3(0, 0.625, 0))
 	_wind = loop("loop_tv_foley_wind", Vector3(0, 1, 0), -60.0, 20.0)
 	_station = station("Crank the wind machine", "[Space]  Hold to turn      [Esc]  Step away", Vector3(1.1, 0.8, 0.8), Vector3(0, 0.95, 0.02),

@@ -9,6 +9,7 @@ func _ready() -> void:
 		var at := Vector3((i - 2) * 0.042, 0.03, 0)
 		var stick := pivot(at)
 		_build(stick, i)
+		TvWeld.all(stick)
 		var place := handle("Take the " + TITLES[i].to_lower(), Vector3(0.04, 0.12, 0.08), at + Vector3(0, 0.05, 0), func(player: Player) -> void:
 			var held := Hands.of(player).item
 			if held != null and held.id == StringName("lipstick:%d" % i):

@@ -36,6 +36,7 @@ func _ready() -> void:
 	_light_behind()
 	for gadget: Array in GADGETS:
 		_place_gadget(gadget)
+	TvWeld.all(self)
 	_show()
 
 

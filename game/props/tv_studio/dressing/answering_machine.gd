@@ -39,6 +39,7 @@ func _ready() -> void:
 	rounded(Vector3(0.036, 0.004, 0.026), 0.001, Vector3(0.095, 0.067, 0.06), "#1a0808 r0.2")
 	_count = words("5", 0.02, Vector3(0.095, 0.0695, 0.06), Color("#ff5a3a"), "terminal")
 	_count.rotation.x = -PI / 2.0
+	TvWeld.all(self)
 	_voice = Voice.add_to(self, Vector3(0, 0.1, 0), -2.0)
 	_play = handle("Play the messages", Vector3(0.3, 0.12, 0.24), Vector3(0, 0.05, 0), func(_player: Player) -> void:
 		if playing:
