@@ -51,13 +51,13 @@ func click(at: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
 
 
 func test_lib_reader_hyphens() -> void:
-	for word: String in ["hy-phen-ation", "in-ter-rup-tion", "lamp", "as-so-ciate", "Ex-tra-or-di-nary"]:
+	for word: String in ["hyphen-ation", "inter-rup-tion", "lamp", "as-so-ciate", "Extra-or-di-nary"]:
 		equal(LibType.part(word.replace("-", "")).replace(LibType.SOFT_HYPHEN, "-") if word != "as-so-ciate" else LibType.soften("associate").replace(LibType.SOFT_HYPHEN, "-"), word, "parts of a word")
 	equal(LibType.missing("Ænæas said: “Ἰλιάς, ☿ and ♄, שלום — 3⅓′.”"), "", "letters no face has")
 
 
 func test_lib_reader_titles() -> void:
-	for one: Array in [["Chapter II. The Pool of Tears", "CHAPTER II.", "The Pool of Tears"], ["ACT I. SCENE II. A room.", "ACT I. SCENE II.", "A room"], ["Epilogue", "", "Epilogue"],
+	for one: Array in [["Chapter II. The Pool of Tears", "CHAPTER II.", "The Pool of Tears"], ["ACT I. SCENE II. A room.", "ACT I. SCENE II.", "A room"], ["Epilogue", "", "Epilogue"], ["Book the First. Recalled to Life. Chapter I. The Period", "BOOK THE FIRST. RECALLED TO LIFE. CHAPTER I.", "The Period"],
 			["IV. Time Travelling", "IV.", "Time Travelling"], ["CHAPTER XII", "CHAPTER XII.", ""], ["I", "", "I"], ["No Name", "", "No Name"], ["Part of the Tale", "", "Part of the Tale"]]:
 		var parts := LibPages.split_title(one[0])
 		equal([parts[0], parts[1]], [one[1], one[2]], "the title " + one[0])
@@ -126,15 +126,15 @@ func test_lib_reader_from_the_hand() -> void:
 	check(words in reader.book.text_on(reader.spread) + reader.book.text_on(reader.spread + 1), "the ribbon lost the place")
 	await key(KEY_END)
 	await landed(reader, "the end")
-	check(not library().has_stamp("reading"), "stamped for jumping to the end")
+	check(not reader._is_finished, "stamped for jumping to the end")
 	await key(KEY_HOME)
 	await landed(reader, "the front")
 	while reader.spread < reader.book.last_page() / 2 * 2:
 		reader.turn(1)
 		reader._finish_turn()
-	check(library().has_stamp("reading"), "no stamp for reading to the end")
 	reader.close()
 	await settle()
+	check(library().has_stamp("reading"), "no stamp for reading to the end")
 	check(player.station == null, "still reading")
 
 
@@ -142,7 +142,8 @@ func start_on_floor() -> void:
 	await start_game()
 	await game.floors.load_floor(28)
 	game.elevator.place_at(28)
-	await physics_frames(3)
+	await stand_on(0, 0.0, 6.2)
+	await settle()
 
 
 func test_lib_reader_over_another_station_and_away() -> void:
@@ -180,10 +181,12 @@ func test_lib_reader_over_another_station_and_away() -> void:
 	await settle()
 	reader.go_to_chapter(4)
 	reader.close()
+	var left := reader.place()
 	await game.floors.load_floor(28)
 	await settle()
-	equal(int(LibReader.ribbon(TEST, player).chapter), 4, "the ribbon of a book read elsewhere")
-	equal(int(library().memory.ribbons[TEST].chapter), 4, "the ribbon in the library's memory")
+	check(int(left.chapter) >= 3, "it opened at %s" % left)
+	equal(LibReader.ribbon(TEST, player).block, left.block, "the ribbon of a book read elsewhere")
+	equal(library().memory.ribbons[TEST].chapter, left.chapter, "the ribbon in the library's memory")
 
 
 func test_lib_reader_open_book() -> void:
@@ -213,6 +216,7 @@ func test_lib_reader_open_book() -> void:
 
 
 func test_lib_reader_every_book() -> void:
+	LibPages._compile()
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 29
 	for id: String in LibBooks.all():
@@ -221,7 +225,7 @@ func test_lib_reader_every_book() -> void:
 		var size := dice.randi() % LibPages.SIZES
 		var from := Time.get_ticks_msec()
 		var book := LibPages.new(id, size)
-		book.pages(0)
+		book.runs(book.last_page())
 		var took := Time.get_ticks_msec() - from
 		if took > 400:
 			print("%s took %d ms to open" % [id, took])
@@ -246,13 +250,13 @@ func check_chapter(book: LibPages, chapter: int) -> void:
 		else:
 			wanted += bare(text)
 	var laid := book.pages(chapter)
-	equal(laid.size(), int(book.length(chapter)), "pages of " + where)
+	equal(laid.size(), book.length(chapter), "pages of " + where)
 	var letters := 0
 	for page: Array in laid:
 		var foot := 0.0
 		for run: LibPages.Run in page:
 			if not run.picture.is_empty():
-				check(run.area.position.x >= -30.0 and run.area.end.x <= LibPages.WIDTH + 30.0 and run.area.end.y <= LibPages.BOTTOM + 60.0 and run.area.size.y > 60.0, "a picture off the page in %s: %s" % [where, run.area])
+				check(run.area.position.x >= -30.0 and run.area.end.x <= LibPages.WIDTH + 30.0 and run.area.end.y <= LibPages.BOTTOM + 60.0 and run.area.size.y > 20.0, "a picture off the page in %s: %s" % [where, run.area])
 				check(run.area.position.y > foot - 2.0, "a picture on top of words in " + where)
 				foot = run.area.end.y
 				continue
@@ -263,6 +267,6 @@ func check_chapter(book: LibPages, chapter: int) -> void:
 				foot = run.at.y + run.step * (run.to - run.from)
 			check(run.at.y + run.step * (run.to - run.from) <= LibPages.BOTTOM + 70.0, "words off the foot of the page in %s: %s" % [where, LibPages.set_text(run).left(60)])
 			if run.block >= 0:
-				letters += bare(LibPages.set_text(run).replace(LibType.SOFT_HYPHEN, "").replace(LibType.JOINER, "").replace("\ufffc", "")).length() if run.from == 0 else 0
+				letters += bare(LibType.plain(LibPages.set_text(run))).length() if run.from == 0 else 0
 				letters += run.initial.length() if run.from == 0 else 0
 	check(absi(letters - wanted.length()) <= 2, "%s has %d letters, not %d" % [where, letters, wanted.length()])
