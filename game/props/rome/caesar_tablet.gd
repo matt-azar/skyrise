@@ -34,7 +34,7 @@ var _busy := false
 
 func _ready() -> void:
 	_station = station("Piece the dream together", "", Vector3(1.2, 0.5, 0.7), Vector3(0, 1.05, 0.02), Vector3(0, 1.72, 0.56), Vector3(0, 1.04, -0.03))
-	_station.field_of_view = 66.0
+	_station.field_of_view = 52.0
 	_station.pressed.connect(_press)
 	_station.began.connect(_start)
 	_station.finished.connect(_leave)

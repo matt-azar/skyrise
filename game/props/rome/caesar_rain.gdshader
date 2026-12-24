@@ -20,11 +20,11 @@ void vertex() {
 	vec3 side = normalize(vec3(look.z, 0.0, -look.x));
 	float y = drop * (1.0 - fract(beat)) + VERTEX.y * 0.34;
 	loud = step(hash(n + 3.0), rain) * smoothstep(0.0, 0.1, y) * smoothstep(drop, drop - 0.2, y);
-	vec3 world = middle + side * VERTEX.x * 0.0055 + vec3(0.0, y, 0.0);
+	vec3 world = middle + side * VERTEX.x * 0.008 + vec3(0.0, y, 0.0);
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(world, 1.0)).xyz;
 }
 
 void fragment() {
-	ALBEDO = vec3(0.16, 0.19, 0.24) + vec3(0.6, 0.65, 0.8) * flash;
+	ALBEDO = vec3(0.26, 0.3, 0.37) + vec3(0.6, 0.65, 0.8) * flash;
 	ALPHA = loud * (1.0 - abs(UV.y - 0.5) * 2.0) * 0.8;
 }

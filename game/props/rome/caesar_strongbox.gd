@@ -24,7 +24,7 @@ var _beat := 0.0
 
 func _ready() -> void:
 	_station = station("Turn the letters on the strongbox", "[A] [D]  Choose a wheel      [W] [S]  Turn it      [Esc]  Leave", Vector3(0.8, 0.36, 0.12), Vector3(0, 0.45, 0.4), Vector3(0, 0.86, 1.05), Vector3(0, 0.45, 0.3))
-	_station.field_of_view = 50.0
+	_station.field_of_view = 36.0
 	_station.pressed.connect(_press)
 	_station.began.connect(_place_mark)
 	_station.finished.connect(func() -> void: _mark.visible = false)
@@ -52,7 +52,8 @@ func _ready() -> void:
 	for z: float in studs:
 		for x: float in [-0.4, 0.0, 0.4]:
 			ball(0.017, Vector3(x, 0.094, z), "#7a5a30 r0.42 m0.85", _lid)
-	_heart = pivot(Vector3(0, 0.62, 0.02))
+	_heart = pivot(Vector3(0, 0.757, 0.06))
+	_heart.rotation = Vector3(-PI / 2.0, 0.3, 0)
 	RomeCaesarBeast._heart_shape(_heart, 1.7)
 	_take = handle("Take the clay heart", Vector3(0.7, 0.4, 0.5), Vector3(0, 0.78, 0.02), func(player: Player) -> void: take(player))
 	remember()

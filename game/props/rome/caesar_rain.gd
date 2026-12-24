@@ -38,6 +38,8 @@ func _ready() -> void:
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.mesh = streak
 	many.instance_count = DROPS
+	for i: int in DROPS:
+		many.set_instance_transform(i, Transform3D.IDENTITY)
 	_fall = MultiMeshInstance3D.new()
 	_fall.multimesh = many
 	_fall.material_override = _drops

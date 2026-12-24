@@ -26,7 +26,7 @@ func _ready() -> void:
 	_paint = StandardMaterial3D.new()
 	_paint.roughness = 0.06
 	_paint.metallic_specular = 0.8
-	_liquid = part(Shapes.lathe(PackedVector2Array([Vector2(0, 0.001), Vector2(1, 0), Vector2(1, -0.01)]), _paint, 32), Vector3.ZERO)
+	_liquid = part(Shapes.lathe(PackedVector2Array([Vector2(1, -0.01), Vector2(1, 0), Vector2(0, 0.001)]), _paint, 32), Vector3.ZERO)
 	_stream_paint = StandardMaterial3D.new()
 	_stream_paint.roughness = 0.1
 	_stream = cylinder(0.009, 0.36, Vector3(0, 1.28, 0), "#4a0c14 r0.1")
@@ -122,13 +122,15 @@ func _fill() -> void:
 
 
 static func make_jug(of_wine: int, of_water: int, of_honey: int) -> Held:
-	var held := Held.new(&"wine_jug", "Jug of wine", Vector3(0.14, 0.24, 0.14))
+	var held := Held.new(&"wine_jug", "Jug of wine", Vector3(0.11, 0.18, 0.11))
 	var pot := MeshInstance3D.new()
 	pot.mesh = Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.07, 0.07), Vector2(0.066, 0.12), Vector2(0.028, 0.18), Vector2(0.03, 0.22), Vector2(0.04, 0.235), Vector2(0.03, 0.235), Vector2(0, 0.17)]), Blocks.material("#a5613c r0.85"), 20)
 	held.add_child(pot)
 	var grip := MeshInstance3D.new()
 	grip.mesh = Shapes.tube(PackedVector3Array([Vector3(0.03, 0.21, 0), Vector3(0.085, 0.2, 0), Vector3(0.095, 0.13, 0), Vector3(0.066, 0.1, 0)]), 0.007, Blocks.material("#a5613c r0.85"))
 	held.add_child(grip)
+	for piece: MeshInstance3D in [pot, grip] as Array[MeshInstance3D]:
+		piece.scale = Vector3.ONE * 0.75
 	held.data = {"kind": kind(of_wine, of_water, of_honey), "wine": of_wine, "water": of_water, "cups": 4}
 	held.title = "Jug of wine, 4 cups"
 	return held

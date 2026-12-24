@@ -54,7 +54,6 @@ var _struck := false
 
 
 func _ready() -> void:
-	name = "CaesarFountain" if name.is_empty() else name
 	add_to_group(&"caesar_fountain")
 	_make_water()
 	_make_robes()
@@ -102,7 +101,8 @@ func stop() -> void:
 	if not dreaming:
 		return
 	dreaming = false
-	_voice.quiet()
+	if _voice.is_inside_tree(): # Not when the floor itself is going.
+		_voice.quiet()
 	_rest()
 
 

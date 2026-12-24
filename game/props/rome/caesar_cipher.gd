@@ -47,7 +47,7 @@ func _ready() -> void:
 	_station.field_of_view = 58.0
 	_station.pressed.connect(_press)
 	_station.began.connect(_start)
-	var base := pivot(Vector3(0, 0.80, 0.1))
+	var base := pivot(Vector3(0, 0.836, 0.1))
 	base.rotation.x = deg_to_rad(-74)
 	var disc := cylinder(RADIUS + 0.05, 0.02, Vector3.ZERO, "#3b271a r0.7", base)
 	disc.rotation.x = PI / 2.0

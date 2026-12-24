@@ -10,8 +10,8 @@ const SAID: Array[String] = [
 	"The stomach. Hay.",
 	"The gut. As long as a speech.",
 ]
-const PLACES: Array[Vector3] = [Vector3(-0.045, 0.94, 0.12), Vector3(-0.145, 0.99, 0.12), Vector3(0.075, 0.96, 0.12), Vector3(0.02, 0.885, 0.12)]
-const HOLLOW := Vector3(-0.055, 1.015, 0.118)
+const PLACES: Array[Vector3] = [Vector3(-0.045, 0.94, 0.174), Vector3(-0.145, 0.99, 0.174), Vector3(0.075, 0.96, 0.174), Vector3(0.02, 0.885, 0.174)]
+const HOLLOW := Vector3(-0.055, 1.015, 0.172)
 
 var open := false
 var taken: Array[bool] = [false, false, false, false]
@@ -32,7 +32,7 @@ func _ready() -> void:
 	_station.pressed.connect(_press)
 	_station.began.connect(_start)
 	_station.finished.connect(_close)
-	_lid = pivot(Vector3(0, 0.845, 0.165))
+	_lid = pivot(Vector3(0, 0.845, 0.206))
 	rounded(Vector3(0.36, 0.23, 0.016), 0.006, Vector3(0, 0.115, 0), "#a5613c r0.85", _lid)
 	tube([Vector3(-0.03, 0.19, 0.01), Vector3(-0.02, 0.19, 0.03), Vector3(0.02, 0.19, 0.03), Vector3(0.03, 0.19, 0.01)] as Array[Vector3], 0.005, "#6b3a20 r0.8", _lid)
 	for i: int in PARTS.size():
@@ -157,7 +157,7 @@ func _return_heart() -> void:
 ## Organs that have been lifted out lie in the dish in front.
 func _show(smoothly := false) -> void:
 	for i: int in _organs.size():
-		var to := Vector3(-0.12 + i * 0.08, 0.815, 0.25) if taken[i] else PLACES[i]
+		var to := Vector3(-0.12 + i * 0.08, 0.815, 0.32) if taken[i] else PLACES[i]
 		if smoothly:
 			create_tween().set_trans(Tween.TRANS_SINE).tween_property(_organs[i], "position", to, 0.35)
 		else:

@@ -51,7 +51,7 @@ func _ready() -> void:
 	_outside.visible = false
 	_pipe = loop("loop_rome_caesar_pipe", Vector3(3.5, 1.4, 1.5), -9.0, 20.0)
 	remember()
-	_set(0.0)
+	_leaves_at(0.0)
 
 
 ## The Senate's summons, nailed up beside the door.
@@ -90,7 +90,7 @@ func _planks(to: Node3D, side: float) -> void:
 
 
 ## 0 is wide open and 1 shut.
-func _set(amount: float) -> void:
+func _leaves_at(amount: float) -> void:
 	for i: int in 2:
 		var side := -1.0 if i == 0 else 1.0
 		_leaves[i].rotation.y = side * deg_to_rad(lerpf(176.0, 0.0, amount))
@@ -109,7 +109,7 @@ func _swing(shut: bool) -> void:
 	for body: AnimatableBody3D in _bodies:
 		body.collision_layer = 0
 	var swinging := create_tween().set_trans(Tween.TRANS_SINE)
-	swinging.tween_method(_set, 0.0 if shut else 1.0, 1.0 if shut else 0.0, 2.2)
+	swinging.tween_method(_leaves_at, 0.0 if shut else 1.0, 1.0 if shut else 0.0, 2.2)
 	await swinging.finished
 	for body: AnimatableBody3D in _bodies:
 		body.collision_layer = 1

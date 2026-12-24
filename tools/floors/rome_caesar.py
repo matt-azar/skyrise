@@ -211,9 +211,8 @@ def ox():
              b(0.21, 0.14, 0.13, -0.38, 0.98, 0, c, turn=[0, 0, 28], r=0.055), sph(0.09, 0.09, 0.1, -0.47, 0.94, 0, c, sides=12), sph(0.13, 0.13, 0.14, -0.31, 1.04, 0, c, sides=14),
              *[tube([[0, 0, 0], [-0.01, 0.03, m * 0.07], [-0.03, 0.09, m * 0.1]], 0.012, "#e6dcc4 r0.5", -0.33, 1.14, m * 0.03) for m in (-1, 1)], *[sph(0.05, 0.03, 0.09, -0.29, 1.12, m * 0.1, c, sides=8) for m in (-1, 1)],
              *[lathe([[0.05, 0], [0.04, 0.02], [0.034, 0.08], [0.055, 0.16]], x, 0.8, z, c, sides=12) for x in (-0.19, 0.19) for z in (-0.075, 0.075)], tube([[0, 0.13, 0], [0.05, 0.1, 0], [0.055, 0.0, 0]], 0.009, c, 0.29, 0.92, 0),
-             b(0.4, 0.27, 0.07, 0, 0.83, 0.115, c, r=0.02), b(0.35, 0.22, 0.012, 0, 0.85, 0.146, "#3a1d12 r0.95"),
-             lathe([[0, 0], [0.1, 0], [0.15, 0.02], [0.145, 0.026], [0.09, 0.01], [0, 0.008]], 0, 0.8, 0.25, BRONZE, sides=20), hit(1.0, 0.8, 0.62, 0, 0, 0), hit(0.7, 0.35, 0.24, 0, 0.8, -0.02)]
-    parts[-3]["size"][0] = parts[-3]["size"][0] # The dish.
+             b(0.4, 0.27, 0.06, 0, 0.83, 0.11, c, r=0.02), *[b(0.4, 0.03, 0.09, 0, y, 0.153, c, r=0.008) for y in (0.823, 1.068)], *[b(0.026, 0.27, 0.09, x, 0.825, 0.153, c, r=0.008) for x in (-0.187, 0.187)], b(0.35, 0.22, 0.012, 0, 0.85, 0.146, "#3a1d12 r0.95"),
+             lathe([[0, 0], [0.1, 0], [0.15, 0.02], [0.145, 0.026], [0.09, 0.01], [0, 0.008]], 0, 0.8, 0.32, BRONZE, sides=20), hit(1.0, 0.8, 0.62, 0, 0, 0), hit(0.7, 0.35, 0.24, 0, 0.8, -0.02)]
     return prop(parts, script=S + "beast", merge=True)
 
 
@@ -401,7 +400,6 @@ def place():
     put("study_stand", "rome_lamp_stand", 14.45, -0.85)
     put("study_stool", "rome_stool", 18.6, 2.9, 30)
     put("study_amphora", "rome_amphora", 13.0, 3.45)
-    trim("map", 16.4, -1.2, 0, 4.4)
     light("study", 15.4, 1.0, 2.3, 1.0)
     light("study_east", 18.6, 0.8, 2.2, 0.8, 5)
 
@@ -419,13 +417,13 @@ def place():
             px, pz = at(x - 0.02, 0.1)
             put("pillow_" + who.lower(), "pillow", px, pz, yaw, 0.555)
             if who == "Ligarius":
-                sx, sz = at(x - 0.22, 0.6)
-                put("slip_3", "slip", sx, sz, yaw + 8, 0.572, number=3)
+                sx, sz = at(x - 0.38, 0.58)
+                put("slip_3", "slip", sx, sz, yaw + 84, 0.572, number=3)
     put("supper", "supper", 17.1, -3.9, -90)
     picture("sea", "sea", 14.5, -3.9, -90, 2.2, 2.2, lying=True)
     put("krater", "krater", 14.0, -5.98)
     put("sideboard", "sideboard", 14.1, -1.62, 180)
-    put("guest_list", "document", 14.1, -1.41, 180, 1.55, text="rome_caesar/guests", lying=False, fixed=True)
+    put("guest_list", "document", 14.1, -1.41, 180, 1.55, text="rome_caesar/guests", standing=True, fixed=True)
     for i, (x, z, yaw, name) in enumerate(((13.55, -6.4, 0, "panel_black"), (15.05, -6.4, 0, "panel_red"), (16.55, -6.4, 0, "panel_black"), (18.05, -6.4, 0, "panel_red"), (15.6, -1.4, 180, "panel_red"), (17.1, -1.4, 180, "panel_black"), (18.6, -1.4, 180, "panel_red"))):
         picture(f"dining_{i}", name, x, z, yaw, 1.5)
     trim("dining_north", 16.25, -6.4, 0, 7.0)
@@ -442,10 +440,10 @@ def place():
     put("robe", "robe", 14.75, -6.82, 180)
     picture("garden_west", "garden", 13.5, -11.85, 90, 6.0, dreams=True)
     picture("garden_north", "garden", 16.68, -14.85, 0, 6.34, dreams=True, across=1.057)
-    picture("garden_south", "garden", 17.6, -6.4, 180, 4.5, dreams=True, **{"from": 0.3}, across=0.75)
+    picture("garden_south", "garden", 17.6, -6.6, 180, 4.5, dreams=True, **{"from": 0.3}, across=0.75)
     trim("garden_west", 13.5, -11.85, 90, 6.0)
     trim("garden_north", 16.68, -14.85, 0, 6.34)
-    trim("garden_south", 17.6, -6.4, 180, 4.5)
+    trim("garden_south", 17.6, -6.6, 180, 4.5)
     put("nightstand_1", "nightstand", 16.2, -6.72, 180)
     put("nightstand_2", "nightstand", 18.4, -6.72, 180)
     put("bed_lamp", "rome_oil_lamp", 18.42, -6.7, 150, 0.56)
@@ -466,8 +464,8 @@ def place():
     put("ox", "ox", 8.5, -13.3, 90)
     put("staff", "staff", 12.55, -10.1)
     put("omens", "omens", 13.29, -11.9, -90)
-    put("augurs", "document", 13.29, -10.75, -90, 1.5, text="rome_caesar/augurs", lying=False, fixed=True)
-    put("kitchen_rules", "document", 13.29, -13.2, -90, 1.55, text="rome_caesar/kitchen", lying=False, fixed=True)
+    put("augurs", "document", 13.29, -10.75, -90, 1.5, text="rome_caesar/augurs", standing=True, fixed=True)
+    put("kitchen_rules", "document", 13.29, -13.2, -90, 1.55, text="rome_caesar/kitchen", standing=True, fixed=True)
     put("slip_2", "slip", 10.68, -14.69, 80, 1.232, number=2)
     put("sacks", "sacks", 8.6, -14.45, 90)
     put("court_amphora", "rome_amphora", 9.3, -14.5)

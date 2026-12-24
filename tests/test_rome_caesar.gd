@@ -57,6 +57,7 @@ func test_rome_caesar_dream_runs_and_can_be_left() -> void:
 	bed._bed._look(Vector2.ZERO)
 	await wait_until(func() -> bool: return fountain.seen.has(true), 8.0, "something to be noticed")
 	await press(&"leave")
+	await _wait(0.8)
 	await _wait(0.3)
 	check(not bed.asleep and not fountain.dreaming and not fountain._flood.visible, "the dream went on without its sleeper")
 	await _wait(0.8)
@@ -68,6 +69,7 @@ func test_rome_caesar_dream_runs_and_can_be_left() -> void:
 	equal(int(RomeCaesarHouse.memory(bed).dreams), 1, "dreams dreamt")
 	check(game.player.station != null, "the sleeper should wake up in bed")
 	await press(&"leave")
+	await _wait(0.8)
 
 
 func test_rome_caesar_tablet_is_read_twice() -> void:
@@ -101,6 +103,7 @@ func test_rome_caesar_tablet_is_read_twice() -> void:
 	tablet.restore(saved)
 	check(tablet.finished[0] and tablet.finished[1], "the readings were forgotten")
 	await press(&"leave")
+	await _wait(0.8)
 
 
 func test_rome_caesar_omens() -> void:
@@ -121,6 +124,7 @@ func test_rome_caesar_omens() -> void:
 	check(not ox.taken.has(false), "organs still inside: %s" % [ox.taken])
 	await press(&"fire")
 	await press(&"leave")
+	await _wait(0.8)
 	_stand(11.4, -10.1)
 	var birds := _thing("Staff") as RomeCaesarBirds
 	await use(_find(birds, "Read the flight"), "the staff")
@@ -134,6 +138,7 @@ func test_rome_caesar_omens() -> void:
 		await _wait(0.1)
 	equal(birds.right, 3, "flights counted right")
 	await press(&"leave")
+	await _wait(0.8)
 	equal(board.count(), 5, "answers on the board")
 	check(board._answers[4].text.contains("No heart"), "the board says %s" % board._answers[4].text)
 	altar.restore(altar.capture())
@@ -150,11 +155,12 @@ func test_rome_caesar_hunt_ends_with_a_heart() -> void:
 	check(desk.solved[0], "the first slip should be read")
 	equal(desk._words.text, RomeCaesarCipher.PLAIN[0], "the words on the wax")
 	await press(&"leave")
+	await _wait(0.8)
 	for spot: Array in [[1, 10.9, 12.9], [2, 10.5, -13.7], [3, 17.4, -2.2], [4, 16.9, 9.6]]:
 		var slip := _thing("Slip%d" % spot[0]) as RomeCaesarSlip
 		_stand(spot[1], spot[2])
 		if int(spot[0]) == 3: # Reached across the couch, from the table.
-			_stand(18.1, -3.4 + 0.25)
+			_stand(18.3, -3.15)
 		await physics_frames(4)
 		await use(slip._handle, "slip %d" % spot[0])
 	equal(desk.found(), [0, 1, 2, 3, 4] as Array[int], "slips on the desk")
@@ -170,6 +176,7 @@ func test_rome_caesar_hunt_ends_with_a_heart() -> void:
 			await press(&"right")
 	check(not desk.solved.has(false), "slips unread: %s" % [desk.solved])
 	await press(&"leave")
+	await _wait(0.8)
 	_stand(13.42, 5.6)
 	await _wait(0.5)
 	var box := _thing("Strongbox") as RomeCaesarStrongbox
@@ -193,6 +200,7 @@ func test_rome_caesar_hunt_ends_with_a_heart() -> void:
 	await press(&"fire")
 	check(ox.whole and RomeCaesarHouse.has_heart(ox) and not Hands.has(ox, "clay_heart"), "the heart is not in the ox")
 	await press(&"leave")
+	await _wait(0.8)
 	var saved: Variant = JSON.parse_string(JSON.stringify([desk.capture(), box.capture(), ox.capture()]))
 	desk.restore(saved[0])
 	box.restore(saved[1])
@@ -275,6 +283,7 @@ func test_rome_caesar_small_things() -> void:
 	calendar.restore(calendar.capture())
 	equal(calendar.day, 15, "the peg")
 	await press(&"leave")
+	await _wait(0.8)
 	_stand(15.72, 0.1)
 	await _wait(0.5)
 	var seal := _thing("Seal") as RomeCaesarSeal
@@ -286,6 +295,7 @@ func test_rome_caesar_small_things() -> void:
 	await use(_find(_thing("Map"), "Study"), "the map")
 	await press(&"right")
 	await press(&"leave")
+	await _wait(0.8)
 	_stand(18.7, 14.3)
 	await _wait(0.5)
 	await use(_find(_thing("Bust"), "Speak into his right"), "his right ear")
