@@ -33,6 +33,10 @@ const LOADS := "res://data/loads.json"
 ## Also from scripts/bench --loads.
 const LOOKS := "res://data/looks.tres"
 const READERS := 4
+## Pieces shown in each frame after a swap, fewest and most, and the microseconds a
+## frame may take before the next one shows fewer.
+const SHOWN := Vector2i(16, 128)
+const LONG_FRAME := 25000
 
 const NEAR := 0.4 # Metres from a storey's floor that count as being on it.
 
@@ -323,7 +327,8 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 			awake.append(piece.node)
 			await _add(piece)
 		await _breathe(true)
-	while not _to_come.is_empty():
+	# After a swap, reflections wait until there is something to mirror.
+	while not _to_come.is_empty() and not (_is_swap and _to_come[0].parent.name == &"Reflections"):
 		await _breathe()
 		await _add(_to_come.pop_front())
 	while _waiting > 0:
@@ -343,10 +348,22 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 			action.call()
 	await _breathe(true)
 	_doing = "lighting"
+	var hidden: Array[Node3D] = []
+	if _is_swap:
+		hidden = _hide_pieces(awake)
+		await _breathe(true)
 	if _lightmap != null: # It looks for its meshes once, as it comes in.
 		_holder.add_child(_lightmap)
 		_lightmap.owner = _holder
 		_lightmap = null
+		await _breathe(true)
+	if _is_swap:
+		_doing = "showing"
+		await _show_pieces(hidden)
+		_begin_slice(RIDE_BUDGET)
+		while not _to_come.is_empty():
+			await _breathe()
+			await _add(_to_come.pop_front())
 		await _breathe(true)
 	Shapes.forget()
 	_came.clear()
@@ -367,6 +384,36 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	return true
+
+
+## Baked light makes the card prepare everything in view once more, which is a long
+## frame if it all happens in one. So a swap hides what is there but the stairs,
+## and shows it again a little at a time.
+func _hide_pieces(awake: Array[Node]) -> Array[Node3D]:
+	var hidden: Array[Node3D] = []
+	for group: Node in _groups_of(floor_root):
+		for node: Node in group.get_children():
+			var piece := node as Node3D
+			# What hides other things is slow to put back, and draws nothing itself.
+			if piece != null and piece.visible and piece not in awake and piece is not OccluderInstance3D:
+				piece.hide()
+				hidden.append(piece)
+	return hidden
+
+
+func _show_pieces(hidden: Array[Node3D]) -> void:
+	var share := SHOWN.x
+	var left := share
+	for piece: Node3D in hidden:
+		if not is_instance_valid(piece):
+			continue
+		piece.show()
+		left -= 1
+		if left == 0:
+			var began := Time.get_ticks_usec()
+			await _frame
+			share = clampi(share / 2 if Time.get_ticks_usec() - began > LONG_FRAME else share * 2, SHOWN.x, SHOWN.y)
+			left = share
 
 
 func _add(piece: Piece) -> void:
