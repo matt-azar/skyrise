@@ -17,13 +17,14 @@ A Beaux-Arts reading room at blue hour. **Cream limestone, honey oak, verdigris 
 
 ## Tone and story
 
-- Quiet, a little uneasy, dry and kind. The library is open, the lamps are lit and nobody is here. No people, no enemies, no way to fail, no fines that matter.
-- Augusta Lanthorn (1858 to 1931) left her fortune on one condition: that the library never close, "since nobody can say when they will need it". The sign says **Open to whoever is awake.**
-- The staff wrote the notes: **Mr. Pym**, cataloguer, exact and wounded by errors. **Mrs. Adeyemi**, children's librarian, warm, runs the best room. **Tobias Wren**, binder and printer, inky and droll. **Dr. Halloran**, keeper of maps, who does not trust the island's edge. **Miss Sorrel**, keeper of rare books, whispers in writing. **Night desk**, who is never named and only stamps.
-- **The night reader.** Somebody reads at seat 29 in the Reading Room. The lamp is on, the chair is warm, and the book lying open there is always the last one the player read, a few pages further on. Nothing explains it, and it changes only while unwatched.
-- **One book is overdue.** The register shows a single loan never returned: *The Lanthorn Book*, borrowed by Augusta herself the night she died. It is in her hidden study. It is blank but for its first line, and what the player writes in the bindery is part of it if they wish.
-- **Ivy.** She turns up on other floors and is never explained. Here she is only a borrower: her name is on the date slips of a great many books, always the line above the next free one, and always due tomorrow. Two or three traces, no more.
-- **Shh.** Running in the Reading Room brings a very quiet "shh" from somewhere behind.
+- The library is open, the lamps are lit and nobody is here. No people, no enemies, no way to fail.
+- Writing is plain, short and in full sentences, as CLAUDE.md asks. A document says what a real library would print. It never remarks on how a place feels or hints that something is strange.
+- Augusta Lanthorn (1858 to 1931) left her fortune on the condition that the library never close.
+- The staff wrote the notes, in ordinary working English: Mr. Pym (cataloguer), Mrs. Adeyemi (children's librarian), Tobias Wren (binder and printer), Dr. Halloran (keeper of maps) and Miss Sorrel (keeper of rare books).
+- The odd things are few, easy to miss and never announced. At most one or two in an area.
+- **Seat 29.** The book lying open there is the last one the player read, a few pages further on. It changes only while unwatched, and nothing mentions it.
+- **One book is overdue.** The register shows a single loan never returned: *The Lanthorn Book*, borrowed by Augusta in 1931. It is in her hidden study.
+- **Ivy** is a borrower. Her name is on a few date slips.
 - Quotations from books must be exact: copy them from the texts in `data/grand_library/books/`, never from memory. Nothing from any film or from anything still in copyright. New writing is short, plain American English.
 - Leave out books, passages and pictures built on slurs or on contempt for a people.
 
