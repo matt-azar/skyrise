@@ -1,0 +1,11 @@
+{
+  "lines": {
+    "bedtime_1": { "voice": "af_heart", "effect": "tape", "speed": 0.88, "text": "Hello, you. It's June. Lights are going down now, but the lamp stays on. The lake is still there. The boat is still tied up. Nobody needs you for anything. Good night, nine." },
+    "bedtime_2": { "voice": "af_heart", "effect": "tape", "speed": 0.88, "text": "Tonight's story is about a porch. Somebody left the light on, so that somebody else could find the step. That's all that happens. It's a long story, though. It has taken fifteen years so far." },
+    "bedtime_3": { "voice": "af_heart", "effect": "tape", "speed": 0.88, "text": "You did a brave thing today. You came out from under the blanket, and it was only the sergeant. Tomorrow it may be somebody new. Go slowly. They'll be shy, too." },
+    "letter_1": { "voice": "af_heart", "effect": "radio", "speed": 1.0, "text": "Monday. It sat in my lap for an hour and hummed. I'm told that isn't data. I've written it down anyway." },
+    "letter_2": { "voice": "af_heart", "effect": "radio", "speed": 1.0, "text": "Wednesday. The colonel came by to ask whether it was dangerous. It gave him a button. He stayed until six." },
+    "letter_3": { "voice": "af_heart", "effect": "radio", "speed": 1.0, "text": "Friday. It keeps looking at the elevator. Not the way it looks at us. The way you look at a clock." },
+    "letter_4": { "voice": "af_heart", "effect": "radio", "speed": 1.0, "text": "To whoever comes. I've gone home early, and I didn't want to. Please have a look at everything. And please feed nine. It will tell you it has eaten. It has not." }
+  }
+}
