@@ -1,7 +1,10 @@
 [gd_scene format=4]
-; built from 67970cac1eb8437ab4ce126191c76c13 as b85b9018f4bc804411cae4d47c895e08
+; built from be8573e79ed858f109bda83df0f23a7b as 59b2ac76422de666d411274a476527c4
 
-[ext_resource type="Material" path="res://art/materials/cathedral_cobalt.tres" id="ext_1"]
+[sub_resource type="StandardMaterial3D" id="paint_ae440650b1"]
+resource_name = "#2b4a96 r0.95"
+albedo_color = Color(0.16862746, 0.2901961, 0.5882353, 1)
+roughness = 0.95
 
 [sub_resource type="StandardMaterial3D" id="paint_d9f59ba7cd"]
 resource_name = "#c79a45 r0.95"
@@ -15,8 +18,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": ExtResource("ext_1"),
-"name": "cathedral_cobalt",
+"material": SubResource("paint_ae440650b1"),
+"name": "#2b4a96 r0.95",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

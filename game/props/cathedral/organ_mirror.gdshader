@@ -2,7 +2,7 @@ shader_type spatial;
 // The organist's mirror. It shows a picture of the nave taken from here, moved about by where the eye is, so
 // that no second drawing of the church is needed.
 uniform sampler2D nave : source_color, filter_linear_mipmap, repeat_disable;
-uniform vec2 half_angle = vec2(1.36, 0.767); // Tangents of half the picture's angles.
+uniform vec2 half_angle = vec2(1.026, 0.577); // Tangents of half the picture's angles.
 uniform float pitch = -0.0698;
 
 varying vec3 at;

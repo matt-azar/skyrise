@@ -87,15 +87,15 @@ func _ready() -> void:
 		_place(note)
 	for note: int in range(55, 77): # Somebody once inked their names on, for a beginner.
 		if not PianoKeys.is_black(note):
-			var ink := words(NAMES[note % 12], 0.0115, KEYS_AT + _places[note - LOW] + Vector3(0, 0.0006, -0.022), Color("55606e"), "hand")
+			var ink := words(NAMES[note % 12], 0.0135, KEYS_AT + Vector3(_places[note - LOW].x, 0.0015, -0.024), Color("2a3352"), "hand")
 			ink.rotation.x = -PI / 2.0
 			ink.visibility_range_end = 2.5
 	for i: int in STOPS.size():
 		var knob := pivot(_knob_place(i))
 		var arm := box(Vector3(0.014, 0.05, 0.014), Vector3(0, -0.02, 0), "#33231a r0.6", knob)
 		arm.visibility_range_end = 9.0
-		ball(0.013, Vector3(0, 0.012, 0), "#33231a r0.45", knob)
-		words(STOPS[i][0], 0.0095, _knob_place(i) + Vector3(0, 0.042, -0.018), Color("d9cfb6"), "serif_italic").visibility_range_end = 4.0
+		ball(0.015, Vector3(0, 0.012, 0), "#d9cfb6 r0.4", knob)
+		words(STOPS[i][0], 0.017, Vector3(_knob_place(i).x + 0.008, 0.852, 0.3425), Color("d9cfb6"), "serif_italic").visibility_range_end = 4.0
 		_knobs.append(knob)
 	_lever = pivot(LEVER)
 	cylinder(0.014, 0.52, Vector3(0, 0, 0.2), "cathedral_oak_loose", _lever).rotation.x = PI / 2.0
@@ -121,7 +121,7 @@ func _ready() -> void:
 	handle("Pump the bellows", Vector3(0.14, 0.2, 0.3), LEVER + Vector3(0.02, 0.02, 0.38), func(_player: Player) -> void: pump())
 	handle("Look at the scratches", Vector3(0.05, 0.4, 0.34), Vector3(-0.60, 0.42, 0.22), func(_player: Player) -> void:
 		Captions.say(self, "The boys and girls who pumped it cut their marks here. T.H. 1802. J.R. 1841. M.B., a year too worn to read. And Ivy, every time."))
-	_slip = words("", 0.021, Vector3(0.12, 1.085, 0.248), Color("2a3352"), "hand")
+	_slip = words("", 0.021, Vector3(0.12, 1.085, 0.338), Color("2a3352"), "hand")
 	_slip.rotation.x = -0.2
 	_slip.visibility_range_end = 4.0
 	_slip.width = 700
@@ -165,7 +165,7 @@ func _place(note: int) -> void:
 
 
 func _knob_place(i: int) -> Vector3:
-	return Vector3(-0.32 + 0.09 * i, 0.90, 0.31)
+	return Vector3(-0.33 + 0.1 * i, 0.93, 0.315)
 
 
 # --- Wind and pipes ----------------------------------------------------------------------------------

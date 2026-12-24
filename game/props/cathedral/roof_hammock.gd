@@ -50,7 +50,7 @@ func _ready() -> void:
 			var s := j / 2.0 - 1.0
 			bits.tube([Vector3(side * LONG * 0.42, -0.08, s * 0.03), Vector3(side * LONG * 0.5, 0.0, 0)], 0.004, CathedralRoof.ROPE, 4)
 		bits.tube([Vector3(side * LONG * 0.5, 0, 0), Vector3(side * LONG * 0.56, 0.02, 0)], 0.012, CathedralRoof.ROPE, 6)
-	bits.rounded(Vector3(0.24, 0.1, 0.42), 0.045, Vector3(-0.72, -0.34, 0), "cathedral_cobalt_loose", Vector3(0, 0, -24))
+	bits.rounded(Vector3(0.24, 0.1, 0.42), 0.045, Vector3(-0.72, -0.34, 0), "#2b4a96 r0.95", Vector3(0, 0, -24))
 	bits.rounded(Vector3(0.8, 0.03, 0.5), 0.012, Vector3(0.35, -0.6, 0), "#7d1d2a r0.95", Vector3(0, 0, 10))
 	part(bits.build(), Vector3.ZERO, _swing)
 	_creak = loop("loop_cathedral_roof_hammock", Vector3(0, HIGH, 0), -14.0, 8.0)

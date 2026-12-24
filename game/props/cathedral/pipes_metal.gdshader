@@ -49,7 +49,7 @@ void fragment() {
 	vec3 way = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
 	float round_about = atan(way.x, way.z);
 	float level = 1.0 - smoothstep(0.05, 0.75, abs(way.y - 0.08));
-	float arches = smoothstep(0.42, 0.62, 0.5 + 0.5 * sin(round_about * 11.0 + own)) * level;
+	float arches = smoothstep(0.35, 0.8, 0.5 + 0.5 * sin(round_about * 5.0 + 0.6 * own)) * level;
 	vec3 room = mix(vec3(0.3, 0.14, 0.05), vec3(0.05, 0.08, 0.24), smoothstep(-0.45, 0.5, way.y));
 	room += vec3(0.62, 0.53, 0.44) * arches;
 	ALBEDO = metal * diffuse;

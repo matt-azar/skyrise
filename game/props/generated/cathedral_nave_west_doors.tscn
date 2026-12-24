@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 018dd399156fb699e7d3384d930b99a1 as af7ded0270313581de16f475eb6bcbe4
+; built from ee194766c4eab7af03a95d3f46966018 as 7a2de68db22c63088bbb8e69f6cd9083
 
 [ext_resource type="Material" path="res://art/materials/cathedral_carved.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_2"]
@@ -156,7 +156,19 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(2.7, 3.2, 0.17)
+size = Vector3(2.7, 0.95, 0.17)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(1.63, 2.25, 0.17)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.32, 2.25, 0.17)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(0.75, 1.32, 0.17)
+
+[sub_resource type="BoxShape3D" id="box_6"]
+size = Vector3(0.75, 0.93, 0.02)
 
 [node name="CathedralNaveWestDoors" type="StaticBody3D" unique_id=1605559888]
 script = ExtResource("ext_3")
@@ -165,5 +177,21 @@ script = ExtResource("ext_3")
 mesh = SubResource("box_1")
 
 [node name="Box155Shape" type="CollisionShape3D" parent="." unique_id=330313911]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0.06)
 shape = SubResource("box_2")
+
+[node name="Box156Shape" type="CollisionShape3D" parent="." unique_id=369449304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.535, 2.075, 0.06)
+shape = SubResource("box_3")
+
+[node name="Box157Shape" type="CollisionShape3D" parent="." unique_id=408584697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.19, 2.075, 0.06)
+shape = SubResource("box_4")
+
+[node name="Box158Shape" type="CollisionShape3D" parent="." unique_id=447720090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.655, 2.54, 0.06)
+shape = SubResource("box_5")
+
+[node name="Box159Shape" type="CollisionShape3D" parent="." unique_id=486855483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.655, 1.415, -0.015)
+shape = SubResource("box_6")

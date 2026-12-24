@@ -59,8 +59,8 @@ def console():
     for side in (-1, 1): # Brackets that carry the keys
         q += [prism([[0, 0], [0.30, 0], [0.30, -0.05], [0.10, -0.16], [0.03, -0.32], [0, -0.32]], 0.05, side * 0.47, 0.692, 0.0, OAK_LOOSE, turn=[0, -90, 0])]
     # The ledge with the pushes, and the board that the book leans on
-    q += [b(0.93, 0.045, 0.024, 0, 1.045, -0.066, "#241811 r0.45"), b(0.98, 0.016, 0.13, 0, 1.076, -0.10, DARKOAK, r=0.005), b(0.50, 0.012, 0.012, 0, 1.092, -0.082, BRASS, r=0.004)]
-    q += [b(0.86, 0.31, 0.02, 0, 1.092, -0.19, OAK_LOOSE, turn=[-19.5, 0, 0]), b(0.86, 0.30, 0.02, 0, 1.09, -0.285, OAK_LOOSE)]
+    q += [b(0.93, 0.050, 0.05, 0, 1.0455, -0.037, "#241811 r0.45", r=0.003), b(0.94, 0.016, 0.115, 0, 1.094, -0.075, DARKOAK, r=0.005), b(0.50, 0.012, 0.012, 0, 1.108, -0.082, BRASS, r=0.004), b(0.86, 0.05, 0.10, 0, 1.045, -0.11, OAK_LOOSE)]
+    q += [b(0.86, 0.31, 0.02, 0, 1.092, -0.195, OAK_LOOSE, turn=[-19.5, 0, 0]), b(0.86, 0.30, 0.02, 0, 1.09, -0.285, OAK_LOOSE)]
     for side in (-1, 1):
         q += [cyl(0.012, 0.115, side * 0.325, 1.092, -0.10, BRASS)]
     # The kneeboard, and the frame of the pedals
@@ -71,7 +71,7 @@ def console():
     for side in (-1, 1):
         q += [prism([[-0.15, 0], [0.15, 0], [0.15, 0.04], [0.09, 0.09], [0.075, 0.30], [0.13, 0.44], [-0.13, 0.44], [-0.075, 0.30], [-0.09, 0.09], [-0.15, 0.04]], 0.04, side * 0.68, 0, 0.77, OAK_LOOSE, turn=[0, 90, 0])]
     q += [b(1.46, 0.035, 0.32, 0, 0.44, 0.77, OAK_LOOSE, r=0.01), b(1.26, 0.035, 0.28, 0, 0.475, 0.77, LEATHER, r=0.014), b(1.36, 0.06, 0.02, 0, 0.27, 0.86, OAK_LOOSE, r=0.005)]
-    q += [b(0.93, 0.004, 0.012, 0, 1.040, -0.05, GILT)]
+    q += [b(0.94, 0.003, 0.004, 0, 1.0905, -0.0155, GILT)]
     # What the walker meets
     q += [hit(1.80, 1.45, 0.62, 0, 0, -0.33), hit(1.0, 0.36, 0.33, 0, 0.69, 0.12), hit(0.12, 1.4, 0.30, -0.87, 0, 0.06), hit(0.12, 1.4, 0.30, 0.87, 0, 0.06), hit(1.27, 0.12, 0.64, 0, 0, 0.36), hit(1.46, 0.51, 0.32, 0, 0, 0.77)]
     return prop(q, script=S + "console")
@@ -156,5 +156,9 @@ VIEWS = [
     {"name": "loft", "level": 77, "at": [-13.75, 1.67, 5.6], "yaw": 135, "pitch": -10},
     {"name": "left", "level": 77, "at": [-15.25, 1.35, 8.2], "yaw": 60, "pitch": -14, "fov": 45},
     {"name": "cabinet", "level": 77, "at": [-15.5, 1.5, 6.6], "yaw": 65, "pitch": -28},
-    {"name": "mirror", "level": 77, "at": [-15.7, 1.75, 8.15], "yaw": 270, "pitch": -4, "fov": 75},
+    {"name": "playing", "level": 77, "at": [-14.9, 1.31, 8.15], "yaw": 90, "pitch": -19, "fov": 60, "station": "Generated/Props/OrganConsole/Station", "use": True, "call": ["play_piece", "hundredth"]},
+    {"name": "lesson", "level": 77, "at": [-14.9, 1.31, 8.15], "yaw": 90, "pitch": -19, "fov": 32, "station": "Generated/Props/OrganConsole/Station", "use": True, "call": ["learn_piece", "greensleeves"], "look": [4, -10]},
+    {"name": "feet", "level": 77, "at": [-14.9, 1.31, 8.15], "yaw": 90, "pitch": -19, "fov": 60, "station": "Generated/Props/OrganConsole/Station", "use": True, "call": ["learn_piece", "passacaglia"], "look": [0, -36]},
+    {"name": "glass", "level": 77, "at": [-14.9, 1.38, 8.25], "yaw": 111, "pitch": 13, "fov": 40},
+    {"name": "mirror", "level": 77, "at": [-15.7, 1.75, 8.15], "yaw": 270, "pitch": -4, "fov": 60},
 ]

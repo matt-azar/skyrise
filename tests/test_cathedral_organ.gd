@@ -116,14 +116,15 @@ func test_cathedral_organ_stops_and_pistons() -> void:
 func test_cathedral_organ_mouse() -> void:
 	var console := await _console()
 	await _sit(console)
-	await frames(20)
+	await get_tree().create_timer(1.5).timeout
 	var camera := get_viewport().get_camera_3d()
+	var window := get_viewport().get_visible_rect().size # Square in tests, but on a screen at least 16 to 10.
 	for spot: Dictionary in console._controls:
 		var node: Node3D = spot.node
 		if String(spot.what).begins_with("shoe"):
 			continue
 		var at := camera.unproject_position(node.global_position)
-		check(get_viewport().get_visible_rect().has_point(at), "%s is out of the picture" % spot.what)
+		check(absf(at.x - window.x / 2.0) < window.y * 0.8 and absf(at.y - window.y / 2.0) < window.y / 2.0, "%s is out of the picture" % spot.what)
 		equal(String(console._control_under(at).get("what", "")), String(spot.what), "what the mouse finds")
 		if String(spot.what).begins_with("stop:") and spot.what != "stop:nameless":
 			check(not console._describe(spot).is_empty(), "%s says nothing" % spot.what)
@@ -169,6 +170,13 @@ func test_cathedral_organ_lesson() -> void:
 	var console := await _console()
 	cathedral().kept().erase("organ")
 	await _sit(console)
+	var lessons := 0
+	for id: String in CathedralOrganConsole.OPENINGS:
+		if CathedralOrganRoll.piece(id).has("learn"):
+			lessons += 1
+			check(console.learn_piece(id) and console.roll.wanted_note() >= 0, "the lesson %s does not begin" % id)
+	equal(lessons, 8, "lessons")
+	console.stop_roll()
 	console.turn_to(CathedralOrganConsole.OPENINGS.find("toccata"))
 	console.push("learn")
 	check(console.roll.mode == CathedralOrganRoll.Mode.LEARN, "there is no lesson")

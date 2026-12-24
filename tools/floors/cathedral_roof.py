@@ -82,12 +82,12 @@ def eye():
 
 def bosses():
     """Five bosses on two baulks, tipped toward whoever comes from the stairs, and a tag on each."""
-    q = [s(4.0, .14, .14, 0, 0, z, OLD) for z in (-.2, .24)] + [b(4.0, .3, .07, 0, .12, -.27, OLD)]
+    q = [s(4.0, .14, .14, 0, 0, z, OLD) for z in (-.2, .24)] + [b(4.0, .42, .07, 0, .12, -.27, OLD)]
     names = ["leaf", "wave", "boat", "bird", "blank"]
     for i in range(5):
         x = -1.56+.78*i
         q += [b(.08, .05, .001, x+.2, .2, .37, PAPER, turn=[-12, 0, 4]), tube([[x+.2, .245, .368], [x+.19, .3, .33]], .0015, IRON, sides=4)]
-    return prop(q+[hit(4.0, .6, .5, 0, 0, 0)], models=[cut(f"roof_boss_{n}", rn(-1.56+.78*i), .17, -.03, turn=[42, 0, [6, -4, 2, -8, 0][i]]) for i, n in enumerate(names)], merge=True)
+    return prop(q+[hit(4.0, .6, .5, 0, 0, 0)], models=[cut(f"roof_boss_{n}", rn(-1.56+.78*i), .37, -.0, turn=[42, 0, [6, -4, 2, -8, 0][i]]) for i, n in enumerate(names)], merge=True)
 
 
 def tie_bars():
@@ -292,7 +292,33 @@ def horse():
 
 
 def lodge_beams():
-    q = [b(.3, .34, 9.7, 0, 4.96, 0, OAK)] + [b(.2, 1.5, .2, 0, 4.0, z*4.36, OAK, turn=[z*45, 0, 0]) for z in (-1, 1)] + [b(.2, 1.1, .2, 0, 3.5, z*4.76, OAK) for z in (-1, 1)] + [b(.3, .22, .26, 0, 3.3, z*4.74, CARVED) for z in (-1, 1)]
+    q = [b(.3, .34, 9.7, 0, 4.96, 0, OAK)] + [b(.2, 1.5, .18, 0, 3.72, z*4.24, OAK, turn=[-z*45, 0, 0]) for z in (-1, 1)] + [b(.2, 1.46, .2, 0, 3.5, z*4.76, OAK) for z in (-1, 1)] + [b(.3, .22, .26, 0, 3.3, z*4.74, CARVED) for z in (-1, 1)]
+    return prop(q, merge=True)
+
+
+def works():
+    """A pinnacle on its sledge, waiting for a dry week, and dressed stones on battens."""
+    q = [s(2.1, .1, .1, 0, .06, z, OLD, r=.02) for z in (-.24, .24)] + [b(.12, .06, .62, x, .16, 0, OLD) for x in (-.8, -.2, .5)] + [cyl(.05, .66, x, .0, 0, PALEOAK, turn=[90, 0, 0]) for x in (-.9, .1, .9)]
+    q += [b(.8, .4, .4, -.6, .22, 0, CARVED_LOOSE, r=.012), b(.07, .5, .5, -.18, .17, 0, CARVED_LOOSE, r=.012), b(.05, .46, .46, -1.0, .19, 0, CARVED_LOOSE, r=.012)]
+    q += [lathe([[.23, 0], [.2, .1], [.03, 1.05], [.05, 1.07], [.075, 1.12], [.05, 1.17], [0, 1.19]], .42, -.175, 0, CARVED_LOOSE, 4, turn=[0, 45, -90])]
+    q += [tube([[x, .14, -.29], [x, .5, -.24], [x, .66, 0], [x, .5, .24], [x, .14, .29]], .012, ROPEY, sides=6) for x in (-.75, -.42)]
+    for i in range(7): # The pile of dressed stones
+        row, k = divmod(i, 3) if i < 6 else (2, 0)
+        q.append(b(.52, .28, .36, 1.75+.58*k+(.29 if row == 2 else 0)+.03*row, .07+.31*row, .02*((i*3) % 4), CARVED_LOOSE, r=.01, turn=[0, (i*5) % 7-3, 0]))
+    q += [b(1.8, .06, .07, 2.33, 0, z, OLD) for z in (-.12, .14)] + [b(1.7, .03, .05, 2.33, .345+.31*j, z, PLANK) for j in range(2) for z in (-.1, .12)]
+    return prop(q+[hit(2.0, .62, .6, 0, 0, 0), hit(1.75, .66, .4, 2.33, 0, .02)], merge=True)
+
+
+def ribs():
+    """Boards sawn to the curve of ribs, leaning on a wall."""
+    def bow(r, sweep, wide):
+        n = 9
+        outer = [[r*math.sin(sweep*(i/n-.5)), r*math.cos(sweep*(i/n-.5))] for i in range(n+1)]
+        inner = [[(r-wide)*math.sin(sweep*(i/n-.5)), (r-wide)*math.cos(sweep*(i/n-.5))] for i in range(n, -1, -1)]
+        low = min(p[1] for p in inner)
+        return [[rn(x), rn(y-low)] for x, y in outer+inner]
+    q = [prism(bow(rr, a, w), .018, x, .01, .05+.022*i, m, turn=[-5, 0, 0]) for i, (x, rr, a, w, m) in enumerate(((-1.05, .95, 2.0, .2, PLANK), (.25, 1.3, 1.5, .16, PALEOAK), (1.35, .8, 2.1, .18, OLD)))]
+    q += [prism([[-.34, 0], [.34, 0], [0, 1.28]], .016, .72, .01, .14, PALEOAK, turn=[-6, 0, 0])]
     return prop(q, merge=True)
 
 
@@ -311,10 +337,10 @@ PROPS = {
     "cathedral_roof_tie_bars": tie_bars(), "cathedral_roof_crane": crane(), "cathedral_roof_eye": eye(), "cathedral_roof_bosses": bosses(), "cathedral_roof_bats": scripted("bats"), "cathedral_roof_peg": scripted("peg"), "cathedral_roof_marks": scripted("marks"),
     "cathedral_roof_lantern": hung_lantern(.8), "cathedral_roof_lantern_long": hung_lantern(2.5), "cathedral_roof_hammock": scripted("hammock", [cyl(.022, .22, x, 1.36, 0, ROPEY, turn=[0, 0, 80]) for x in (-1.46, 1.46)]),
     "cathedral_roof_trunk": trunk(), "cathedral_roof_chess": chess_table(), "cathedral_roof_stool": stool(), "cathedral_roof_shelf": shelf(), "cathedral_roof_tea": tea_table(), "cathedral_roof_horse": horse(), "cathedral_roof_chair": chair(),
-    "cathedral_roof_rug": prop([b(2.6, .012, 1.8, 0, 0, 0, COBALT), *[b(2.4-.0, .002, .05, 0, .012, z, "#c79a45 r0.95") for z in (-.78, .78)], *[b(.05, .002, 1.6, x, .012, 0, "#c79a45 r0.95") for x in (-1.18, 1.18)]], merge=True),
+    "cathedral_roof_rug": prop([b(2.6, .012, 1.8, 0, 0, 0, "#2b4a96 r0.95"), *[b(2.4-.0, .002, .05, 0, .012, z, "#c79a45 r0.95") for z in (-.78, .78)], *[b(.05, .002, 1.6, x, .012, 0, "#c79a45 r0.95") for x in (-1.18, 1.18)]], merge=True),
     "cathedral_roof_scaffold": scaffold(), "cathedral_roof_ladder": ladder(), "cathedral_roof_owl": owl_box(), "cathedral_roof_hoist": scripted("hoist"), "cathedral_roof_crates": crates(), "cathedral_roof_crate": open_crate(), "cathedral_roof_nowhere": nowhere(),
     "cathedral_roof_centering": centering(), "cathedral_roof_planks": planks(), "cathedral_roof_yard": yard(),
-    "cathedral_roof_banker": banker(), "cathedral_roof_old_banker": old_banker(), "cathedral_roof_rack": rack(), "cathedral_roof_grindstone": grindstone(), "cathedral_roof_tracing": tracing(), "cathedral_roof_profiles": profiles(), "cathedral_roof_desk": desk(), "cathedral_roof_beam": lodge_beams(),
+    "cathedral_roof_banker": banker(), "cathedral_roof_old_banker": old_banker(), "cathedral_roof_rack": rack(), "cathedral_roof_grindstone": grindstone(), "cathedral_roof_tracing": tracing(), "cathedral_roof_profiles": profiles(), "cathedral_roof_desk": desk(), "cathedral_roof_beam": lodge_beams(), "cathedral_roof_works": works(), "cathedral_roof_ribs": ribs(),
 }
 
 
@@ -357,7 +383,7 @@ def transept_attic():
 def lodge():
     a = [K(f"beam_{i}", "beam", x, -10) for i, x in enumerate((-6, -2, 2, 6))]
     a += [K("banker", "banker", -1.6, -14.2), K("old_banker", "old_banker", -4.4, -14.2), K("rack", "rack", 1.7, -14.83), K("grindstone", "grindstone", 4.3, -13.7), K("tracing", "tracing", 0, -6.8, 180), K("profiles", "profiles", -7.88, -13.0, 90)]
-    a += [K("desk", "desk", -5.8, -5.55, 180), K("desk_chair", "chair", -5.8, -6.3, 0), K("lodge_tea", "tea", 5.9, -5.45, 180), K("lodge_stool_1", "stool", 5.0, -5.7), K("lodge_stool_2", "stool", 6.8, -5.75), K("lodge_yard", "yard", 6.6, -14.4)]
+    a += [K("desk", "desk", -5.8, -5.55, 180), K("desk_chair", "chair", -5.8, -6.3, 0), K("lodge_tea", "tea", 5.9, -5.45, 180), K("lodge_stool_1", "stool", 5.0, -5.7), K("lodge_stool_2", "stool", 6.8, -5.75), K("lodge_yard", "yard", 6.1, -14.4), K("works", "works", 1.6, -10.4, -12), K("ribs", "ribs", 7.88, -12.3, -90)]
     a += [K("lodge_lantern", "lantern_long", -2, -12.9, 0, 2.45, real=True), K("lodge_lantern_2", "lantern_long", 6, -6.6, 0, 2.45)]
     a += [paper("roof_osric_1", -5.45, -5.7, 170, .765, "cathedral_roof/osric_1", ROOF), paper("roof_osric_2", -6.42, -5.75, 200, .765, "cathedral_roof/osric_2", ROOF), paper("roof_osric_3", -.86, -14.03, 12, .626, "cathedral_roof/osric_3", ROOF) , paper("roof_tracing_card", 2.35, -5.13, 180, 1.45, "cathedral_roof/tracing", ROOF, standing=True)]
     return a
@@ -372,6 +398,6 @@ def place():
 
 view = lambda name, level, x, z, yaw, pitch=0, y=1.67, **k: {"name": name, "level": level, "at": [x, y, z], "yaw": yaw, "pitch": pitch, **k}
 station = lambda name, level, x, z, node: view(name, level, x, z, 0, station=f"Generated/Props/{node}/Station", use=True)
-VIEWS = [view("walk", 78, -18.9, 12.6, 262, 2), view("beasts", 78, -9.6, 12.9, 160, -14), view("niche", 78, -2.6, 13.9, 14, 0), view("spout", 78, -11.9, 13.3, 40, -4), view("kite", 78, 3.6, 12.6, 222, 24), view("shoes", 78, -9.5, 14.4, 0, -48),
-    view("attic", 79, 0, 2.3, 118, 6), view("crane", 79, 6.4, 9.9, 312, 6), view("bosses", 79, -3.9, 2.6, 176, -20), view("den", 79, -14.4, 7.2, 118, -6), view("store", 79, 10.4, .6, 330, 6), view("lodge", 79, 7.2, -8.0, 62, -6), view("lodge_desk", 79, 3.6, -12.4, 130, -8),
+VIEWS = [view("walk", 78, -18.9, 12.6, 262, 2), view("beasts", 78, -12.6, 13.2, 215, -6), view("gull", 78, -7.2, 13.6, 165, -8), view("niche", 78, -2.6, 13.9, 14, 0), view("spout", 78, -11.9, 13.3, 40, -4), view("kite", 78, 3.6, 12.6, 222, 24), view("shoes", 78, -9.5, 14.4, 0, -48),
+    view("attic", 79, 0, 2.3, 118, 6), view("crane", 79, 6.4, 9.9, 312, 6), view("bosses", 79, -3.9, 2.6, 176, -20), view("den", 79, -12.0, 9.6, 72, -8), view("store", 79, 10.4, .6, 330, 6), view("lodge", 79, 7.2, -8.0, 62, -6), view("lodge_desk", 79, 3.6, -12.4, 130, -8),
     station("carving", 79, -1.6, -13, "RoofBanker"), station("tracing", 79, 0, -8, "RoofTracing"), station("wheel", 79, 12.4, 7.2, "RoofCrane"), station("peephole", 79, -3.8, 8.6, "RoofEye"), station("chess", 79, -17.6, 9.3, "RoofChess")]

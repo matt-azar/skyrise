@@ -203,7 +203,8 @@ def west_doors():
                 q.append(b(c - a, .076, .05, (a + c) / 2, y, .005 + (dice % 7) * .001, BRICK[dice % 3]))
             x += .22
     q += [b(.82, 1.86, .02, .655, .08, -.005, "#9a9384 r1")]
-    q += [hit(2.7, 3.2, .17, 0, 0, .06)]
+    # Solid round the wicket's upper part, so that what is behind it can be reached.
+    q += [hit(2.7, .95, .17, 0, 0, .06), hit(1.63, 2.25, .17, -.535, .95, .06), hit(.32, 2.25, .17, 1.19, .95, .06), hit(.75, 1.32, .17, .655, 1.88, .06), hit(.75, .93, .02, .655, .95, -.015)]
     return prop(q, script=SCRIPTS + "west_doors")
 
 
@@ -268,18 +269,6 @@ def pulpit():
     return prop(q, script=SCRIPTS + "pulpit", merge=True)
 
 
-def lectern():
-    """A gull in brass with its wings spread to hold the book. It looks at the pews, -Z, and the reader stands at +Z."""
-    q = [octagon(.30, .05, 0, BRASS), octagon(.24, .05, .05, BRASS), lathe([[0, 0], [.15, 0], [.15, .04], [.07, .10], [.045, .16], [.045, .38], [.09, .44], [.09, .48], [.045, .54], [.04, .80], [.08, .86], [.11, .90], [.11, .93], [0, .95]], 0, .10, 0, BRASS, 16)]
-    q += [sph(.17, .17, .17, 0, 1.03, 0, BRASS, 16), sph(.16, .20, .34, 0, 1.14, .0, BRONZE, 16), sph(.11, .11, .15, 0, 1.29, -.17, BRONZE, 14), lathe([[0, 0], [.022, 0], [.014, .06], [0, .10]], 0, 1.27, -.28, GILT, 8, turn=[-100, 0, 0]), b(.10, .02, .16, 0, 1.15, .20, BRONZE, turn=[14, 0, 0])]
-    for side in (-1, 1):
-        for i in range(6): # Feathers
-            q.append(b(.085, .014, .30 - i * .022, side * (.09 + i * .058), 1.235 + i * .012, -.02 - i * .006, BRONZE if i % 2 else BRASS, turn=[22, side * (4 + i * 7), side * 8]))
-        q.append(sph(.018, .018, .012, side * .035, 1.355, -.225, "#1d1712 r0.3", 8))
-    q += [b(.58, .014, .38, 0, 1.285, .01, BRASS, turn=[24, 0, 0]), b(.58, .035, .015, 0, 1.20, .185, BRASS, turn=[24, 0, 0]), hit(.42, 1.2, .40, 0, 0, 0)]
-    return prop(q)
-
-
 def hymn_board():
     q = [b(.42, .74, .025, 0, 0, .0125, OAK), prism([[-.25, 0], [.25, 0], [.25, .03], [.10, .09], [0, .17], [-.10, .09], [-.25, .03]], .05, 0, .74, .025, OLDOAK), b(.48, .045, .06, 0, -.045, .03, OLDOAK), prism([[-.02, 0], [.02, 0], [.012, .02], [.03, .045], [0, .09], [-.03, .045], [-.012, .02]], .012, 0, .765, .054, GILT)]
     q += [b(.03, .74, .045, side * .215, 0, .0225, OLDOAK) for side in (-1, 1)] + [b(.40, .014, .022, 0, y, .034, OLDOAK) for y in (.045, .255, .275, .465, .485, .675)]
@@ -306,7 +295,7 @@ PROPS = {
     C + "prie_dieu": prop([b(.56, .05, .52, 0, .14, .0, OAK), b(.50, .055, .24, 0, .19, .10, COBALT_CLOTH, r=.02), b(.56, .14, .04, 0, 0, .24, DARKOAK), s(.56, .88, .05, 0, 0, -.24, OAK), b(.60, .03, .26, 0, .86, -.18, OAK, turn=[12, 0, 0]), b(.56, .03, .02, 0, .85, -.06, OLDOAK), prism(pointed_outline(.14, .34, .20, 0, 5), .014, 0, .24, -.208, DARKOAK)] + [b(.04, .86, .20, side * .26, 0, -.16, DARKOAK) for side in (-1, 1)] + [hit(.54, .2, .5, 0, 0, 0)],
         seats=[{"at": [0, .30, .10], "yaw": 180, "size": [.55, .9, .5]}]),
     C + "font": font(), C + "font_book": prop(book_stand() , script=SCRIPTS + "font_book"),
-    C + "west_doors": west_doors(), C + "pulpit": pulpit(), C + "lectern": {**lectern(), "script": f"res://game/props/{SCRIPTS}lectern.gd"},
+    C + "west_doors": west_doors(), C + "pulpit": pulpit(),
     C + "hymn_board": hymn_board(),
     C + "round_desk": prop([b(.92, .06, .50, 0, 0, 0, DARKOAK), s(.84, .92, .40, 0, .06, 0, OAK), b(.90, .035, .48, 0, 1.06, .0, OAK, turn=[20, 0, 0]), b(.90, .04, .025, 0, .985, .225, OLDOAK, turn=[20, 0, 0]), prism([[-.20, 0], [.20, 0], [.20, .15], [-.20, .02]], .80, 0, .97, 0, DARKOAK, turn=[0, 90, 0]), b(.94, .04, .13, 0, 1.145, -.20, OLDOAK)]
         + [prism(pointed_outline(.15, .42, .22, 0, 5), .014, x, .16, .204, DARKOAK) for x in (-.20, .20)] + [b(.40, .004, .49, 0, 1.095, .0, COBALT_CLOTH, turn=[20, 0, 0])]
@@ -361,11 +350,10 @@ def place():
     put("round_desk", "round_desk", -1.95, 4.02, 180)
     flames.append((-1.95 - .37, 1.35, 4.02 + .20, .06))
     put("guide", "guide", 1.62, 4.02, 180)
-    # The pulpit, lectern and hymn boards
+    # The pulpit and hymn boards. The great Bible at 0.58, 6.35 is the `bible` area's.
     put("pulpit", "pulpit", *PULPIT)
-    put("lectern", "lectern", .58, 6.35, 90)
-    put("hymn_board_north", "hymn_board", -5.7 + .0, 5.28, 0, 1.62, rows=[222, 27, 277])
-    put("hymn_board_south", "hymn_board", -5.7, 11.02, 180, 1.62, rows=[222, 27, 277])
+    put("hymn_board_north", "hymn_board", -5.7, 5.325, 0, 1.62, rows=[222, 27, 277])
+    put("hymn_board_south", "hymn_board", -5.7, 10.975, 180, 1.62, rows=[222, 27, 277])
     # The labyrinth
     put("labyrinth", "labyrinth", *LABYRINTH)
     doc("labyrinth_card", "labyrinth", -14.02, 5.32, 1.25, 0, lying=False, fixed=True)
@@ -410,7 +398,7 @@ VIEWS = [
     {"name": "narthex", "level": 76, "at": [-14.6, 1.67, 9.6], "yaw": 100, "pitch": 2},
     {"name": "font", "level": 76, "at": [-15.6, 1.67, 12.3], "yaw": 118, "pitch": -2},
     {"name": "pulpit", "level": 76, "at": [-5.2, 1.67, 8.15], "yaw": 235, "pitch": 4},
-    {"name": "labyrinth", "level": 77, "at": [-12.2, 1.67, 4.75], "yaw": 190, "pitch": -50},
+    {"name": "labyrinth", "level": 76, "at": [-7.4, 3.5, 8.15], "yaw": 90, "pitch": -38},
     {"name": "pews", "level": 76, "at": [-6.6, 1.67, 8.15], "yaw": 325, "pitch": -20},
     {"name": "hymns", "level": 76, "at": [-5.7, 1.67, 6.7], "yaw": 0, "pitch": 4},
     {"name": "guide", "level": 76, "at": [1.62, 1.75, 3.3], "yaw": 180, "pitch": -48},

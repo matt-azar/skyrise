@@ -1,15 +1,19 @@
 [gd_scene format=4]
-; built from 5bb41fde536b0221891399322283aa7d as 0b83ab39111860068857edc91beab89f
+; built from 594355c1653cc47b1cdd0298e8949fcd as 529d724d8fcb7c6b9f48f6c9dc6fe3dd
 
 [ext_resource type="Material" path="res://art/materials/cathedral_carved_loose.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/cathedral_cobalt_loose.tres" id="ext_2"]
-[ext_resource type="Material" path="res://art/materials/cathedral_transept_gilt.tres" id="ext_3"]
-[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_altar.glb" id="ext_4"]
-[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_maren.glb" id="ext_5"]
+[ext_resource type="Material" path="res://art/materials/cathedral_transept_gilt.tres" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_altar.glb" id="ext_3"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_maren.glb" id="ext_4"]
 
 [sub_resource type="StandardMaterial3D" id="paint_9aca50c7bd"]
 resource_name = "#d9d3c4 r0.95"
 albedo_color = Color(0.8509804, 0.827451, 0.76862746, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="paint_5020fb3e46"]
+resource_name = "#2f4a96 r0.95"
+albedo_color = Color(0.18431373, 0.2901961, 0.5882353, 1)
 roughness = 0.95
 
 [sub_resource type="ArrayMesh" id="box_1"]
@@ -32,8 +36,8 @@ _surfaces = [{
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
 "lods": [0.28180847, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA")],
-"material": ExtResource("ext_2"),
-"name": "cathedral_cobalt_loose",
+"material": SubResource("paint_5020fb3e46"),
+"name": "#2f4a96 r0.95",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -44,7 +48,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": ExtResource("ext_3"),
+"material": ExtResource("ext_2"),
 "name": "cathedral_transept_gilt",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -78,9 +82,9 @@ mesh = SubResource("box_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
 shape = SubResource("box_2")
 
-[node name="TranseptAltar2" parent="." unique_id=812792761 instance=ExtResource("ext_4")]
+[node name="TranseptAltar2" parent="." unique_id=812792761 instance=ExtResource("ext_3")]
 
-[node name="TranseptMaren3" parent="." unique_id=1269304697 instance=ExtResource("ext_5")]
+[node name="TranseptMaren3" parent="." unique_id=1269304697 instance=ExtResource("ext_4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.05)
 
 [node name="maren_small" parent="TranseptMaren3" index="1" unique_id=121551990]

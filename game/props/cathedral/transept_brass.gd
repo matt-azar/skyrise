@@ -135,6 +135,16 @@ func rub(by: Vector2) -> void:
 	_ball.position = Vector3(_at.x, 0, _at.y)
 
 
+## Rubs the top of the paper, for pictures and to try the look.
+func rub_top(share: float) -> void:
+	_at = -SIZE / 2.0
+	var side := 1.0
+	while _at.y < SIZE.y * (share - 0.5):
+		rub(Vector2(SIZE.x * side, 0))
+		rub(Vector2(0, 0.045))
+		side = -side
+
+
 func _press(amount: int) -> void:
 	var middle := (_at / SIZE + Vector2.ONE * 0.5) * Vector2(PIXELS)
 	for y: int in range(maxi(floori(middle.y - BRUSH), 0), mini(ceili(middle.y + BRUSH), PIXELS.y)):

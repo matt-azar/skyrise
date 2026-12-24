@@ -124,6 +124,7 @@ func test_cathedral_nave_pews() -> void:
 	check(things.down.has(0) and things._knees[0].enabled, "no hassock to kneel on")
 	things.restore(things.capture())
 	check(things.down.has(0), "not remembered")
+	game.player.stand()
 
 
 func test_cathedral_nave_pulpit_can_be_climbed() -> void:
@@ -195,12 +196,6 @@ func test_cathedral_nave_small_things() -> void:
 	await stand(alms, Vector3(0, 0, 0.9))
 	await use(_handle(alms, "Put in"), "the alms box")
 	equal(alms.call(&"capture"), 1, "coins given")
-	var lectern := await enter("NaveLectern") as CathedralNaveLectern
-	await stand(lectern, Vector3(0, 0, 0.85))
-	await use(lectern._station, "the Bible")
-	await press(&"right")
-	equal(lectern.lesson, 1, "the next marker")
-	await press(&"leave")
 
 
 ## Everything here is in one view of the nave, so it is kept light.

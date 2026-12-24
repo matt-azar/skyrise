@@ -32,13 +32,14 @@ def scripted(boxes, script, **k): return prop(boxes, script=SCRIPTS + script, **
 
 def lantern():
     """A four-sided paper lantern on the spider's iron, over the middle of the ring."""
-    q = []
+    q, H, LO, UP = [], .56, 1.86, 2.72
     for s1 in (-1, 1):
         for s2 in (-1, 1):
-            q += [b(.035, .74, .035, s1 * .45, 1.95, s2 * .45, OAK_LOOSE)]
-        q += [b(.93, .035, .035, 0, 1.95, s1 * .45, OAK_LOOSE), b(.93, .035, .035, 0, 2.655, s1 * .45, OAK_LOOSE), b(.035, .035, .87, s1 * .45, 1.95, 0, OAK_LOOSE), b(.035, .035, .87, s1 * .45, 2.655, 0, OAK_LOOSE)]
-    q += [prism([[-.5, 0], [.5, 0], [.06, .30], [-.06, .30]], .1, 0, 2.69, 0, IRON), prism([[-.5, 0], [.5, 0], [.06, .30], [-.06, .30]], .1, 0, 2.69, 0, IRON, turn=[0, 90, 0])]
-    q += [cyl(.024, 1.8, 0, 2.95, 0, IRON), lathe([[0, 0], [.03, 0], [.09, .03], [.09, .05], [.03, .08], [0, .08]], 0, 4.6, 0, IRON), cyl(.1, .03, 0, 1.93, 0, BRASS), cyl(.05, .09, 0, 1.96, 0, WAX), sph(.022, .05, .022, 0, 2.06, 0, FLAME)]
+            q += [b(.04, UP - LO, .04, s1 * H, LO, s2 * H, OAK_LOOSE)]
+        q += [b(2 * H + .04, .04, .04, 0, y, s1 * H, OAK_LOOSE) for y in (LO, UP - .02)] + [b(.04, .04, 2 * H - .04, s1 * H, y, 0, OAK_LOOSE) for y in (LO, UP - .02)]
+    q += [prism([[-.62, 0], [.62, 0], [.06, .26], [-.06, .26]], .1, 0, UP + .02, 0, IRON, turn=[0, yaw, 0]) for yaw in (0, 90)]
+    q += [cyl(.024, 1.7, 0, 2.98, 0, IRON), lathe([[0, 0], [.03, 0], [.09, .03], [.09, .05], [.03, .08], [0, .08]], 0, 4.6, 0, IRON), cyl(.1, .03, 0, 1.87, 0, BRASS), cyl(.05, .09, 0, 1.90, 0, WAX), sph(.022, .05, .022, 0, 2.0, 0, FLAME)]
+    q += [b(1.1, .02, .03, 0, 1.86, 0, IRON), b(.03, .02, 1.1, 0, 1.86, 0, IRON)]
     # The spider's arms, where ropes are hung up out of the way
     for i in range(8):
         a = math.radians(202.5 + 45 * i)
@@ -69,10 +70,10 @@ def table(w, d):
 
 
 def board(w, h):
-    q = [b(w, h, .025, 0, -h / 2, .0125, BLACK), b(w + .12, .06, .05, 0, h / 2, .025, OAK, r=.01), b(w + .12, .06, .05, 0, -h / 2 - .06, .025, OAK, r=.01)]
-    q += [b(.06, h, .05, x * (w / 2 + .03), -h / 2, .025, OAK, r=.01) for x in (-1, 1)]
+    q = [b(w, h, .025, 0, -h / 2, .0125, BLACK), b(w + .12, .06, .05, 0, h / 2, .025, "#6b452a r0.5", r=.01), b(w + .12, .06, .05, 0, -h / 2 - .06, .025, "#6b452a r0.5", r=.01)]
+    q += [b(.06, h, .05, x * (w / 2 + .03), -h / 2, .025, "#6b452a r0.5", r=.01) for x in (-1, 1)]
     q += [b(w - .06, .004, .003, 0, y, .026, GILT) for y in (h / 2 - .034, -h / 2 + .03)] + [b(.004, h - .06, .003, x * (w / 2 - .032), -h / 2 + .03, .026, GILT) for x in (-1, 1)]
-    q += [prism([[-w * .32, 0], [w * .32, 0], [w * .2, .09], [.05, .13], [0, .2], [-.05, .13], [-w * .2, .09]], .035, 0, h / 2 + .05, .022, OAK)]
+    q += [prism([[-w * .32, 0], [w * .32, 0], [w * .2, .09], [.05, .13], [0, .2], [-.05, .13], [-w * .2, .09]], .035, 0, h / 2 + .05, .022, "#6b452a r0.5")]
     q += [lathe([[.032, 0], [.036, .008], [.02, .03], [.014, .055], [0, .062]], 0, h / 2 + .09, .05, GILT, 12)] # A little gilt bell
     return scripted(q, "board")
 
@@ -84,6 +85,15 @@ def chimes():
         q += [cyl(.006, 2.92, x, 1.78, .1, "#8f7a55 r0.95"), cyl(.03, .02, x, 1.78, .12, BRASS)]
     q += [b(1.0, .05, .05, 0, 4.6, .1, IRON), hit(1.05, .95, .18, 0, .86, .09)]
     return scripted(q, "chimes")
+
+
+def dado(long):
+    """Oak panels along the foot of a wall."""
+    n = max(1, round(long / .72))
+    w = long / n
+    q = [b(long, .93, .015, 0, 0, .0075, OAK), b(long, .13, .034, 0, 0, .017, OAK), b(long, .09, .03, 0, .84, .015, OAK), b(long, .035, .06, 0, .93, .03, OAK, r=.008)]
+    q += [b(.08, .74, .028, rn(-long / 2 + min(max(i * w, .04), long - .04)), .12, .014, OAK) for i in range(n + 1)] + [b(w - .2, .56, .008, -long / 2 + (i + .5) * w, .21, .017, OAK, r=.003) for i in range(n)]
+    return prop(q)
 
 
 def spare_ropes():
@@ -186,7 +196,7 @@ def carillon():
     for x in (-.56, .56):
         q += [b(.07, 1.66, .5, x, 0, 0, OAK), b(.09, .07, .62, x, 0, .03, OAK), b(.09, .05, .54, x, 1.66, 0, OAK, r=.01)]
     q += [hit(1.2, 1.7, .5, 0, 0, 0), b(1.05, .1, .09, 0, .90, -.02, OAK), b(1.05, .06, .09, 0, 1.18, -.05, OAK), b(1.05, .05, .05, 0, .86, .17, OAK), b(1.05, .014, .035, 0, .912, .17, "#7a1f22 r1"), b(1.05, .012, .03, 0, 1.055, .12, "#7a1f22 r1"), b(1.05, .03, .03, 0, 1.025, .12, OAK)]
-    q += [b(.9, .42, .02, 0, 1.33, -.09, OAK, turn=[-11, 0, 0]), b(.72, .36, .003, 0, 1.36, -.078, PAPER, turn=[-11, 0, 0]), b(.9, .03, .07, 0, 1.31, -.04, OAK)]
+    q += [b(.9, .42, .02, 0, 1.33, -.09, OAK, turn=[-11, 0, 0]), b(.6, .36, .003, 0, 1.36, -.078, PAPER, turn=[-11, 0, 0]), b(.9, .03, .07, 0, 1.31, -.04, OAK)]
     q += [b(1.05, .06, .06, 0, .22, -.1, OAK)] + [b(.05, .022, .42, (i - 6.5) * .072, .13, .16, PALEOAK, turn=[9, 0, 0]) for i in range(14)]
     # A wire from every baton to its bell
     bells = [list(range(72, 80)), list(range(80, 88)), list(range(88, 97))]
@@ -201,7 +211,7 @@ def carillon():
             to, z = x + wide / 2, rows[r][1]
             x += wide
             foot = 1.13 if black else .99
-            q.append(b(.004, 2.62 - foot, .004, key, foot, -.02 if black else .03, "#77797c r0.4 m0.8"))
+            q.append(b(.0028, 2.62 - foot, .0028, key, foot, -.02 if black else .03, "#77797c r0.4 m0.8"))
             q.append(b(max(abs(to - key), .02), .006, .006, (to + key) / 2, 2.66 + .012 * (n % 3), -.24 + .02 * (n % 5), IRON)) # Its roller
             q.append(b(.004, rows[r][0] - .72 * mouth(n) - 2.66, .004, to, 2.66, z + .02, "#77797c r0.4 m0.8"))
     q += [b(1.3, .012, .8, 0, 0, .78, "#4a3f30 r1")]
@@ -222,6 +232,7 @@ BELFRY, PLACES = belfry()
 PROPS = {
     "cathedral_bells_ring": lantern(), "cathedral_bells_bench": bench(2.3, 3), "cathedral_bells_bench_short": bench(1.3, 2), "cathedral_bells_board_big": board(1.16, 1.12), "cathedral_bells_board_small": board(.92, .74),
     "cathedral_bells_table": prop(table(1.15, .6)), "cathedral_bells_workbench": prop(table(1.5, .62)), "cathedral_bells_chimes": chimes(), "cathedral_bells_spare_ropes": spare_ropes(),
+    "cathedral_bells_dado_north": dado(7.42), "cathedral_bells_dado_west": dado(9.74), "cathedral_bells_dado_east": dado(4.7), "cathedral_bells_dado_short": dado(3.55),
     "cathedral_bells_box": prop([s(.46, .15, .36, 0, 0, 0, OAK_LOOSE, r=.008), b(.42, .02, .32, 0, .148, 0, "#6d5a3c r1")]),
     "cathedral_bells_tin": scripted([b(.24, .11, .17, 0, .004, 0, "#1f3f94 r0.4 m0.3", r=.008), b(.22, .005, .15, 0, .112, 0, "#cfc8b8 r0.4 m0.6")], "tin"),
     "cathedral_bells_clock": clock(), "cathedral_bells_oil": oil_can(), "cathedral_bells_tools": tools(), "cathedral_bells_stool": stool(),
@@ -230,7 +241,7 @@ PROPS = {
 
 SHORT = [["One Short", .085, .03], ["On the longest night there was rung in this tower", .03, .012], ["5,039 changes of Plain Bob Triples", .052, .014], ["in three hours and one minute", .03, .035],
          ["1  Ivy", .04, .008], ["2  Ines Sorrel", .04, .008], ["3  Anselm Fay", .04, .008], ["4  Fenwick Hale", .04, .008], ["5  Ambrose Quill", .04, .008], ["6  Tolliver", .04, .008], ["7  Hester Vane, conductor", .04, .008], ["8  Osric Lund", .04, .02]]
-FIRST = [["The First Night", .062, .02], ["In 1912 these bells were rung for the first time", .029, .01], ["in this city:", .029, .014], ["1,260 changes of Plain Bob Triples", .044, .02], ["Three hundred people wrote to complain.", .029, .01], ["In the spring, when the bells were being oiled,", .029, .01], ["four hundred wrote to ask where they had gone.", .029, .01]]
+FIRST = [["The First Night", .062, .02], ["In 1912 these bells were rung for the first time", .029, .01], ["in this city:", .029, .014], ["1,260 changes of Plain Bob Triples", .037, .02], ["Three hundred people wrote to complain.", .029, .01], ["In the spring, when the bells were being oiled,", .029, .01], ["four hundred wrote to ask where they had gone.", .029, .01]]
 HALF = [["For the Twelfth Boat", .062, .024], ["Every year on the night of December 12", .029, .012], ["one hour of rounds, half muffled", .044, .02], ["handstroke clear, backstroke like an answer", .029, .012], ["from a long way off.", .029, .03], ["Nobody speaks until it is morning.", .029, .01]]
 
 
@@ -240,13 +251,17 @@ def place():
     # Ringing room
     put(C, "ring", "ring", *RING)
     put(C, "box", "box", rn(RING[0] + 2.5 * math.cos(math.radians(202.5))), rn(RING[1] + 2.5 * math.sin(math.radians(202.5))), 68)
-    put(C, "bench_north", "bench", -16.1, N, 0)
-    put(C, "bench_west", "bench_short", W, -8.2, 90)
+    put(C, "dado_north", "dado_north", -16.13, N, 0)
+    put(C, "dado_west", "dado_west", W, -9.97, 90)
+    put(C, "dado_east", "dado_east", E, -12.49, -90)
+    put(C, "dado_door", "dado_short", E, -6.88, -90)
+    put(C, "bench_north", "bench", -16.1, N + .03, 0)
+    put(C, "bench_west", "bench_short", W + .03, -8.2, 90)
     put(C, "table", "table", -12.76, -6.45, -90)
     put(C, "tin", "tin", -12.72, -6.12, -84, .77)
-    put(C, "short", "board_big", -15.35, -5.11, 180, 1.78, lines=SHORT, wide=1.16, tall=1.12, one_short=True)
-    put(C, "first", "board_small", E, -11.75, -90, 1.8, lines=FIRST, wide=.92, tall=.74)
-    put(C, "half", "board_small", E, -13.2, -90, 1.8, lines=HALF, wide=.92, tall=.74)
+    put(C, "short", "board_big", -15.35, -5.11, 180, 1.78, lines=_larger(SHORT, 1.25), wide=1.16, tall=1.12, one_short=True)
+    put(C, "first", "board_small", E, -11.75, -90, 1.8, lines=_larger(FIRST, 1.35), wide=.92, tall=.74)
+    put(C, "half", "board_small", E, -13.2, -90, 1.8, lines=_larger(HALF, 1.35), wide=.92, tall=.74)
     put(C, "chimes", "chimes", -18.6, -5.11, 180)
     put(C, "spare", "spare_ropes", -17.15, -5.11, 180)
     a.append(paper("bells_rules", E - .012, -7.65, -90, 1.62, "cathedral_bells/rules", C, standing=True, fixed=True))
@@ -266,7 +281,7 @@ def place():
         put(B, f"louver_{i + 1}", "louver", x, z, yaw, 1.2)
     put(B, "beams", "beams", -16.15, 0)
     put(B, "carillon", "carillon", *CARILLON)
-    a.append(paper("bells_carillon_note", CARILLON[0] + .32, CARILLON[1] - .048, 0, 1.47, "cathedral_bells/carillon", B, standing=True))
+    a.append(paper("bells_carillon_note", CARILLON[0] + .385, CARILLON[1] - .048, 0, 1.47, "cathedral_bells/carillon", B, standing=True))
     put(B, "tube", "tube", -13.0, -6.6, 0)
     nx, nz = -19.52, -14.5
     at = lambda x, y, z, yaw: [rn(x - nx), y, rn(z - nz), yaw]
@@ -280,13 +295,19 @@ def place():
     return {"props": a, "lights": lights}
 
 
+def _larger(lines, by): return [[q[0], rn(q[1] * by), rn(q[2] * by)] for q in lines]
+
+
 VIEWS = [
     {"name": "ringing_room", "level": 78, "at": [-12.9, 1.67, -7.0], "yaw": 50, "pitch": 5},
     {"name": "boards", "level": 78, "at": [-17.6, 1.67, -8.0], "yaw": 215, "pitch": 2},
-    {"name": "rope", "level": 78, "at": [-16.2, 1.67, -7.6], "yaw": 0, "pitch": 4, "station": "Generated/Props/BellsRing/Rope4", "use": True},
     {"name": "clock_room", "level": 78, "at": [-13.2, 1.67, -1.6], "yaw": 92, "pitch": 4},
     {"name": "clock_close", "level": 78, "at": [-15.7, 1.67, -1.4], "yaw": 85, "pitch": -4},
     {"name": "belfry", "level": 79, "at": [-13.0, 1.67, -7.2], "yaw": 48, "pitch": 6},
     {"name": "carillon", "level": 79, "at": [-14.4, 1.67, -.4], "yaw": 28, "pitch": 14},
     {"name": "nest", "level": 79, "at": [-18.7, 1.67, -13.9], "yaw": 50, "pitch": -24},
+    {"name": "one_short", "level": 78, "at": [-15.35, 1.67, -6.5], "yaw": 180, "pitch": 2},
+    {"name": "keyboard", "level": 79, "at": [-16.1, 1.67, -2.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/BellsCarillon/Station", "use": True},
+    {"name": "rope", "level": 78, "at": [-16.2, 1.67, -7.6], "yaw": 0, "pitch": 4, "station": "Generated/Props/BellsRing/Rope4", "use": True, "call": ["skip_to", "hunt", 32.0]},
+    {"name": "bells_swinging", "level": 79, "at": [-13.2, 1.67, -7.0], "yaw": 48, "pitch": 6},
 ]

@@ -125,7 +125,7 @@
     ]},
     "cathedral_transept_kneeler": {"merge": true, "lods": true, "script": "res://game/props/cathedral/transept_kneeler.gd", "seats": [{"at": [0, 0.3, 0.2], "size": [0.55, 0.5, 0.36], "yaw": 180}], "boxes": [
       {"size": [0.6, 0.05, 0.5], "at": [0, 0, 0.1], "material": "cathedral_oak_loose", "radius": 0.01, "solid": false},
-      {"size": [0.5, 0.11, 0.3], "at": [0, 0.05, 0.16], "material": "cathedral_cobalt_loose", "radius": 0.04, "solid": false},
+      {"size": [0.5, 0.11, 0.3], "at": [0, 0.05, 0.16], "material": "#2f4a96 r0.95", "radius": 0.04, "solid": false},
       {"size": [0.4, 0.78, 0.03], "at": [-0.28, 0.05, -0.05], "material": "cathedral_oak_loose", "turn": [0, -90, 0], "solid": false, "shape": "prism", "points": [[-0.2, 0], [0.14, 0], [0.02, 0.3], [0.06, 0.78], [-0.2, 0.78], [-0.17, 0.4]]},
       {"size": [0.4, 0.78, 0.03], "at": [0.28, 0.05, -0.05], "material": "cathedral_oak_loose", "turn": [0, -90, 0], "solid": false, "shape": "prism", "points": [[-0.2, 0], [0.14, 0], [0.02, 0.3], [0.06, 0.78], [-0.2, 0.78], [-0.17, 0.4]]},
       {"size": [0.62, 0.025, 0.27], "at": [0, 0.82, -0.07], "material": "cathedral_oak_loose", "turn": [14, 0, 0], "solid": false},
@@ -147,7 +147,7 @@
       {"size": [0.36, 0.41, 0.045], "at": [-0.78, 0, 0], "material": "cathedral_oak_loose", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.18, 0], [0.18, 0], [0.15, 0.2], [0.18, 0.41], [-0.18, 0.41], [-0.15, 0.2]]},
       {"size": [0.36, 0.41, 0.045], "at": [0.78, 0, 0], "material": "cathedral_oak_loose", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.18, 0], [0.18, 0], [0.15, 0.2], [0.18, 0.41], [-0.18, 0.41], [-0.15, 0.2]]},
       {"size": [1.56, 0.07, 0.03], "at": [0, 0.33, 0], "material": "cathedral_oak_loose", "solid": false},
-      {"size": [1.74, 0.045, 0.36], "at": [0, 0.46, 0], "material": "cathedral_cobalt_loose", "radius": 0.02, "solid": false},
+      {"size": [1.74, 0.045, 0.36], "at": [0, 0.46, 0], "material": "#2f4a96 r0.95", "radius": 0.02, "solid": false},
       {"size": [1.8, 0.46, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
     "cathedral_transept_ledge": {"merge": true, "lods": true, "seats": [{"at": [-0.2875, 0.46, 0], "size": [0.555, 0.7, 0.36]}, {"at": [0.2875, 0.46, 0], "size": [0.555, 0.7, 0.36]}], "boxes": [
@@ -163,8 +163,8 @@
     "cathedral_transept_altar_lamp": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/cathedral/transept_altar.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral/transept_maren.glb", "at": [0, 1.05, -0.05], "only": ["maren"]}], "boxes": [
       {"size": [1.6, 0.95, 0.55], "at": [0, 0, 0], "material": "none"},
       {"size": [1.36, 0.006, 0.5], "at": [0, 0.951, 0], "material": "#d9d3c4 r0.95", "solid": false},
-      {"size": [0.5, 0.008, 0.52], "at": [0, 0.952, 0.005], "material": "cathedral_cobalt_loose", "solid": false},
-      {"size": [0.5, 0.26, 0.008], "at": [0, 0.69, 0.272], "material": "cathedral_cobalt_loose", "solid": false},
+      {"size": [0.5, 0.008, 0.52], "at": [0, 0.952, 0.005], "material": "#2f4a96 r0.95", "solid": false},
+      {"size": [0.5, 0.26, 0.008], "at": [0, 0.69, 0.272], "material": "#2f4a96 r0.95", "solid": false},
       {"size": [0.5, 0.02, 0.01], "at": [0, 0.672, 0.272], "material": "cathedral_transept_gilt", "solid": false},
       {"size": [0.5, 0.012, 0.01], "at": [0, 0.72, 0.273], "material": "cathedral_transept_gilt", "solid": false},
       {"size": [1.36, 0.1, 0.006], "at": [0, 0.852, 0.262], "material": "#d9d3c4 r0.95", "solid": false},
@@ -173,8 +173,8 @@
     "cathedral_transept_altar_quiet": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/cathedral/transept_altar.glb", "at": [0, 0, 0]}], "boxes": [
       {"size": [1.6, 0.95, 0.55], "at": [0, 0, 0], "material": "none"},
       {"size": [1.36, 0.006, 0.5], "at": [0, 0.951, 0], "material": "#d9d3c4 r0.95", "solid": false},
-      {"size": [0.5, 0.008, 0.52], "at": [0, 0.952, 0.005], "material": "cathedral_cobalt_loose", "solid": false},
-      {"size": [0.5, 0.26, 0.008], "at": [0, 0.69, 0.272], "material": "cathedral_cobalt_loose", "solid": false},
+      {"size": [0.5, 0.008, 0.52], "at": [0, 0.952, 0.005], "material": "#2f4a96 r0.95", "solid": false},
+      {"size": [0.5, 0.26, 0.008], "at": [0, 0.69, 0.272], "material": "#2f4a96 r0.95", "solid": false},
       {"size": [0.5, 0.02, 0.01], "at": [0, 0.672, 0.272], "material": "cathedral_transept_gilt", "solid": false},
       {"size": [0.5, 0.012, 0.01], "at": [0, 0.72, 0.273], "material": "cathedral_transept_gilt", "solid": false},
       {"size": [1.36, 0.1, 0.006], "at": [0, 0.852, 0.262], "material": "#d9d3c4 r0.95", "solid": false}
@@ -182,8 +182,8 @@
     "cathedral_transept_altar_guild": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/cathedral/transept_altar.glb", "at": [0, 0, 0]}], "boxes": [
       {"size": [1.6, 0.95, 0.55], "at": [0, 0, 0], "material": "none"},
       {"size": [1.36, 0.006, 0.5], "at": [0, 0.951, 0], "material": "#d9d3c4 r0.95", "solid": false},
-      {"size": [0.5, 0.008, 0.52], "at": [0, 0.952, 0.005], "material": "cathedral_cobalt_loose", "solid": false},
-      {"size": [0.5, 0.26, 0.008], "at": [0, 0.69, 0.272], "material": "cathedral_cobalt_loose", "solid": false},
+      {"size": [0.5, 0.008, 0.52], "at": [0, 0.952, 0.005], "material": "#2f4a96 r0.95", "solid": false},
+      {"size": [0.5, 0.26, 0.008], "at": [0, 0.69, 0.272], "material": "#2f4a96 r0.95", "solid": false},
       {"size": [0.5, 0.02, 0.01], "at": [0, 0.672, 0.272], "material": "cathedral_transept_gilt", "solid": false},
       {"size": [0.5, 0.012, 0.01], "at": [0, 0.72, 0.273], "material": "cathedral_transept_gilt", "solid": false},
       {"size": [1.36, 0.1, 0.006], "at": [0, 0.852, 0.262], "material": "#d9d3c4 r0.95", "solid": false},
@@ -347,8 +347,8 @@
       {"size": [0.06, 2.35, 0.95], "at": [1.22, 0, 0.475], "material": "none"},
       {"size": [1.15, 0.36, 0.42], "at": [-0.625, 0.08, 0.25], "material": "none"},
       {"size": [1.15, 0.36, 0.42], "at": [0.625, 0.08, 0.25], "material": "none"},
-      {"size": [1.08, 0.045, 0.38], "at": [-0.625, 0.44, 0.25], "material": "cathedral_cobalt_loose", "radius": 0.02, "solid": false},
-      {"size": [1.08, 0.045, 0.38], "at": [0.625, 0.44, 0.25], "material": "cathedral_cobalt_loose", "radius": 0.02, "solid": false}
+      {"size": [1.08, 0.045, 0.38], "at": [-0.625, 0.44, 0.25], "material": "#2f4a96 r0.95", "radius": 0.02, "solid": false},
+      {"size": [1.08, 0.045, 0.38], "at": [0.625, 0.44, 0.25], "material": "#2f4a96 r0.95", "radius": 0.02, "solid": false}
     ]},
     "cathedral_transept_dole": {"merge": true, "lods": true, "script": "res://game/props/cathedral/transept_dole.gd", "models": [{"scene": "res://art/models/cathedral/transept_emblems.glb", "at": [0, 2, 0.37], "scale": 0.055, "only": ["eleven"]}], "boxes": [
       {"size": [1, 0.08, 0.36], "at": [0, 0, 0.18], "material": "cathedral_oak_loose", "solid": false},

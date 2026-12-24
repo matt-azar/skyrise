@@ -12,9 +12,11 @@ const BUS := &"CathedralOrgan"
 const BOX_BUS := &"CathedralOrganBox" # The swell's, which muffles it when the shutters close.
 const MOST := 104 # Voices in one division.
 const POLYPHONY := 128
-const LEVEL := -4.0 # Decibels for everything.
-const EASE := 0.42 # How far the organ is turned down as more is drawn, so that loud and soft are both heard.
-const CEILING := -5.0 # Leaves room for the echo, which is added after.
+const LEVEL := -5.5 # Decibels for everything.
+const EASE := 0.6 # How far the organ is turned down as more is drawn, so that loud and soft are both heard.
+const SOFT := 0.3 # One soft stop alone gets this much more, or the church's own murmur covers it.
+const MIDDLING := 4.0 # Decibels: a few stops together.
+const CEILING := -5.5 # Leaves room for the echo, which is added after.
 const SWELL := 3
 const ECHO := 4
 const FRONT := 5 # The chamade, out over the nave.
@@ -58,7 +60,7 @@ func _ready() -> void:
 		speaker.unit_size = 11.0
 		speaker.max_db = 0.0
 		speaker.max_distance = 95.0
-		speaker.panning_strength = 0.7
+		speaker.panning_strength = 0.45
 		speaker.attenuation_filter_db = 0.0
 		speaker.position = places[place]
 		add_child(speaker)
@@ -76,6 +78,17 @@ func _set_up_buses() -> void:
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, id)
 		AudioServer.set_bus_send(AudioServer.get_bus_index(BUS), Sounds.ROOM_BUS)
 		AudioServer.set_bus_send(AudioServer.get_bus_index(BOX_BUS), BUS)
+		# An organ fills the whole church, so it rings longer than a footstep in the loft does.
+		var nave := AudioEffectReverb.new()
+		nave.room_size = 0.93
+		nave.damping = 0.42
+		nave.spread = 1.0
+		nave.predelay_msec = 45.0
+		nave.predelay_feedback = 0.15
+		nave.hipass = 0.05
+		nave.dry = 0.9
+		nave.wet = 0.24
+		AudioServer.add_bus_effect(AudioServer.get_bus_index(BUS), nave)
 		var limiter := AudioEffectHardLimiter.new()
 		limiter.ceiling_db = CEILING
 		limiter.release = 0.35
@@ -191,7 +204,8 @@ func plan() -> void:
 			if int(coupler.from) == d and int(coupler.to) != d and drawn.has(String(coupler.id)):
 				sum += power[int(coupler.to)]
 		most = maxf(most, sum)
-	_registration_db = -EASE * clampf(10.0 * log(maxf(most, 0.05)) / log(10.0), -10.0, 14.0)
+	var sum_db := clampf(10.0 * log(maxf(most, 0.05)) / log(10.0), -11.0, 14.0)
+	_registration_db = -EASE * sum_db + SOFT * maxf(MIDDLING - sum_db, 0.0)
 	_level()
 
 

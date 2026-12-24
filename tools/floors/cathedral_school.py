@@ -81,7 +81,7 @@ add("partbooks", [s(shelf_w + .1, .1, .36, 0, 0, .18, OLDOAK), *[s(.045, 2.15, .
 
 add("pegs", [b(2.7, .11, .025, 0, 1.72, .013, OAK), b(2.8, .03, .2, 0, 1.92, .1, OAK, r=.008), *[b(.03, .12, .14, x, 1.8, .07, OLDOAK) for x in (-1.3, 0, 1.3)], *[tube([[x, 1.77, .02], [x, 1.765, .07], [x, 1.80, .09]], .008, IRON, sides=6) for x in (-1.13, -.68, -.23, .23, .68, 1.13)]], script="robes")
 
-add("marks", [b(.16, 1.5, .03, 0, .42, .015, "#b59f78 r0.7"), b(.02, 1.5, .036, -.09, .42, .018, OAK), b(.02, 1.5, .036, .09, .42, .018, OAK)], script="marks")
+add("marks", [b(.74, 1.5, .03, .29, .42, .015, "#b59f78 r0.7"), b(.02, 1.5, .036, -.09, .42, .018, OAK), b(.02, 1.5, .036, .67, .42, .018, OAK), b(.8, .03, .045, .29, 1.92, .02, OAK), b(.8, .03, .045, .29, .4, .02, OAK), b(.7, 1.4, .04, .29, .47, -.02, OLDOAK)], script="marks")
 
 add("ring", [ # A hanging ring of candles
     tube([[.55 * math.cos(math.radians(a)), 0, .55 * math.sin(math.radians(a))] for a in range(0, 361, 15)], .018, IRON_MAT, y=0, sides=8), *[tube([[.55 * math.cos(a), .01, .55 * math.sin(a)], [0, .62, 0]], .006, IRON, sides=5) for a in (0, math.pi / 2, math.pi, math.pi * 1.5)], cyl(.02, .9, 0, .6, 0, IRON),
@@ -134,7 +134,7 @@ add("ladder_body", [q for sx in (-1, 1) for q in (b(.034, 2.5, .07, sx * .21, .0
 add("ladder", script="ladder")
 
 add("scribe", [s(1.25, .05, .5, 0, .74, .3, OAK), *[turned(x, z, .74, .07) for x in (-.55, .55) for z in (.12, .5)], b(1.1, .05, .04, 0, .14, .5, OLDOAK), b(1.25, .1, .03, 0, .65, .54, OAK), hit(1.2, .95, .55, 0, 0, .3),
-    b(1.0, .025, .62, 0, .90, .38, OAK, turn=[28, 0, 0]), b(1.0, .035, .02, 0, .785, .64, OLDOAK, turn=[28, 0, 0]), *[prism([[-.27, 0], [.27, 0], [-.27, .27]], .03, x, .79, .36, OLDOAK, turn=[0, -90, 0]) for x in (-.46, .46)], b(1.25, .035, .2, 0, 1.06, .1, OAK), *[b(.03, .3, .03, x, .78, .06, OAK) for x in (-.58, .58)],
+    b(1.0, .025, .62, 0, .90, .38, OAK, turn=[28, 0, 0]), b(1.0, .035, .02, 0, .785, .64, OLDOAK, turn=[28, 0, 0]), *[prism([[-.27, 0], [.27, 0], [-.27, .27]], .03, x, .79, .36, OLDOAK, turn=[0, -90, 0]) for x in (-.46, .46)], b(1.25, .035, .16, 0, 1.06, .08, OAK), *[b(.03, .3, .03, x, .78, .06, OAK) for x in (-.58, .58)],
     # Horns of ink, a knife, a candle
     *[lathe([[0, 0], [.012, 0], [.026, .07], [.024, .07], [.01, .02], [0, .02]], x, 1.095, .1, m, 12) for x, m in ((-.42, "#5a4630 r0.4"), (-.34, "#6b5236 r0.4"))], b(.012, .006, .13, .2, 1.097, .1, "#9a9a98 r0.3 m0.9", turn=[0, 70, 0]), b(.014, .012, .07, .29, 1.096, .07, OLDOAK, turn=[0, 70, 0]),
     lathe([[0, 0], [.055, 0], [.06, .012], [.02, .02], [.016, .05], [.024, .06], [.02, .06], [0, .05]], .46, 1.095, .1, BRASS, 16), cyl(.026, .13, .46, 1.15, .1, WAX)], script="scribe")
@@ -261,7 +261,7 @@ def place():
     put(G, "piano", "piano", -3.3, S - .38, 180, rolls=["prelude_in_c"], player_piano=False, finish="walnut", maker="Practice only. F.H.")
     put(G, "stove", "stove", -6.7, S, 180); put(G, "stove_chair", "chair", -5.55, -6.95, 125)
     put(G, "desk", "desk", -4.6, -12.9); put(G, "desk_chair", "chair", -4.6, -13.75)
-    put(G, "robes", "pegs", WE + .03, -12.75, 90); put(G, "marks", "marks", EA, -6.3, -90)
+    put(G, "robes", "pegs", WE + .03, -12.75, 90); put(G, "marks", "marks", EA - .045, -6.3, -90)
     put(G, "bells", "bell_table", 1.0, -12.9)
     put(G, "partbooks", "partbooks", EA, -12.6, -90, plan="partbooks")
     for i, (x, z, yaw) in enumerate(((5.7, -6.9, 215), (6.1, -7.8, 235), (-1.6, -7.2, 200))):
@@ -316,8 +316,9 @@ def place():
 
 
 def _view(name, level, x, z, yaw, pitch=-4, **k): return {"name": name, "level": level, "at": [x, 1.67, z], "yaw": yaw, "pitch": pitch, **k}
-def _using(name, level, node): return {"name": name, "level": level, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": f"Generated/Props/{node}/Station", "use": True}
+def _using(name, level, node, fov): return {"name": name, "fov": fov, "level": level, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": f"Generated/Props/{node}/Station", "use": True}
 VIEWS = [_view("room", 77, -7.3, -10.0, -72), _view("room_back", 77, 7.2, -9.4, 108), _view("bells", 77, 1.0, -11.4, 0, -18), _view("desk", 77, -4.6, -11.9, 0, -24), _view("board", 77, 2.2, -9.4, 180, 0),
     _view("library", 78, -7.3, -9.6, -62), _view("library_back", 78, 7.0, -9.2, 100), _view("presses", 78, -3.7, -10.4, 20, -14), _view("cases", 78, .5, -9.4, 170, 4), _view("scribe", 78, 5.0, -12.7, 0, -20),
     _view("gallery", 77, -8.0, 3.6, 290, -4), _view("model", 77, -5.95, 3.5, 0, -10), _view("birds", 77, -3.2, 3.2, 0, -2), _view("instruments", 77, 6.25, 3.4, 0, -6), _view("passage", 78, -7.6, 3.2, 270, -4), _view("perch", 78, -4.6, 2.2, 205, -14), _view("ear", 78, 6.2, 3.2, 338, -4), _view("petrel", 78, 8.7, -12.4, 0, -6),
-    _using("writing", 78, "SchoolScribe"), _using("reading", 78, "SchoolBookCreatures"), _using("model_near", 77, "SchoolModel"), _using("chalk", 77, "SchoolBoard")]
+    _view("stove", 77, -5.0, -7.4, 142, -14), _view("robes", 77, -5.6, -12.75, 90, -4), _view("pigment", 78, 5.9, -11.6, 302, -16), _view("table", 78, .7, -10.6, 180, -22), _view("marks", 77, 6.6, -6.3, 270, -16),
+    _using("writing", 78, "SchoolScribe", 46), _using("reading", 78, "SchoolBookCreatures", 43), _using("model_near", 77, "SchoolModel", 62), _using("chalk", 77, "SchoolBoard", 58)]

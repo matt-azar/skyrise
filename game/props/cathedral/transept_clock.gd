@@ -6,6 +6,7 @@ extends Prop
 const FACE := Vector3(0, 2.27, 0.384)
 const CORNER := 0.9
 const BALCONY := 3.665
+const SEA := BALCONY + 0.2 ## The waves stand high, or the cornice hides them from the floor.
 const EDGE := 1.13 ## Beyond this a boat is inside its tower.
 const APART := 0.3
 const BOATS := 12
@@ -61,9 +62,9 @@ func _ready() -> void:
 			_seconds.stop()
 			_tick.stop())
 	_turning = station("Turn the crank", "Hold [Space], or move the mouse  Turn      [Esc]  Step away",
-			Vector3(0.45, 0.6, 0.3), Vector3(1.2, 0.62, 0.72), Vector3(0.25, 1.95, 3.35), Vector3(0, 3.25, 0.3))
+			Vector3(0.45, 0.6, 0.3), Vector3(1.2, 0.62, 0.72), Vector3(0.2, 2.5, 4.5), Vector3(0, 3.72, 0.3))
 	_turning.name = "Crank"
-	_turning.field_of_view = 52.0
+	_turning.field_of_view = 34.0
 	_turning.began.connect(func() -> void: set_process(true))
 	_turning.pressed.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:
@@ -168,7 +169,7 @@ func _build_show() -> void:
 	_people = CathedralTransept.many(CathedralTransept.model("boat", "fisher"), BOATS - 1, self)
 	_lamps = CathedralTransept.many(Shapes.sphere(Vector3.ONE * 0.016, Blocks.material(CathedralTransept.FLAME), 8), BOATS - 1, self)
 	for row: int in 3: # The sea is three boards cut in waves, which slide.
-		var crest := PackedVector2Array([Vector2(-1.0, 0)])
+		var crest := PackedVector2Array([Vector2(-1.0, BALCONY - SEA + 0.065 * row)])
 		var count := 13
 		for i: int in count:
 			var left := -1.0 + 2.0 * i / count
@@ -176,19 +177,19 @@ func _build_show() -> void:
 			for p: Vector2 in [Vector2(0.0, 0.03), Vector2(0.3, 0.038), Vector2(0.6, 0.062), Vector2(0.8, 0.066), Vector2(0.74, 0.05), Vector2(0.86, 0.034)]:
 				crest.append(Vector2(left + wide * p.x, p.y))
 		crest.append(Vector2(1.0, 0.03))
-		crest.append(Vector2(1.0, 0))
+		crest.append(Vector2(1.0, BALCONY - SEA + 0.065 * row))
 		var tint: String = ["#16305e r0.6", "#1f4684 r0.6", "#2c5c9c r0.6"][row]
-		_waves.append(part(Shapes.prism(crest, 0.012, Blocks.material(tint)), Vector3(0, BALCONY, 0.24 + 0.14 * row)))
-	_maren = pivot(Vector3(0, BALCONY, 0.15))
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.17, 0), Vector2(0.15, 0.05), Vector2(0.1, 0.09), Vector2(0, 0.095)]), Blocks.material("#23262c r0.9"), 7), Vector3.ZERO, _maren)
-	part(CathedralTransept.model("maren", "maren_small"), Vector3(0, 0.09, 0), _maren)
+		_waves.append(part(Shapes.prism(crest, 0.012, Blocks.material(tint)), Vector3(0, SEA - 0.065 * row, 0.24 + 0.14 * row)))
+	_maren = pivot(Vector3(0, BALCONY + 0.13, 0.17))
+	part(Shapes.lathe(PackedVector2Array([Vector2(0.17, 0), Vector2(0.15, 0.05), Vector2(0.1, 0.09), Vector2(0, 0.095)]), Blocks.material("#3a4048 r0.9"), 7), Vector3.ZERO, _maren)
+	part(CathedralTransept.model("maren", "maren_small"), Vector3(0, 0.09, 0), _maren).material_override = Blocks.material(CathedralTransept.GILT) # Blue would be lost against the night
 	for side: float in [-1.0, 1.0]:
 		var arm := pivot(Vector3(side * 0.045, 0.365, 0.005), _maren)
-		tube([Vector3.ZERO, Vector3(side * 0.02, 0.06, 0.03), Vector3(-side * 0.04, 0.115, 0.055)], 0.016, "cathedral_transept_blue", arm)
+		tube([Vector3.ZERO, Vector3(side * 0.02, 0.06, 0.03), Vector3(-side * 0.04, 0.115, 0.055)], 0.016, CathedralTransept.GILT, arm)
 		ball(0.013, Vector3(-side * 0.043, 0.125, 0.058), "#c9a98a r0.8", arm)
 		_arms.append(arm)
-	_rope = pivot(Vector3(0, BALCONY + 0.09, 0.212))
-	tube([Vector3(0, 0.16, 0), Vector3(0, 0.6, 0)], 0.004, "#c9b98f r1", _rope)
+	_rope = pivot(Vector3(0, BALCONY + 0.22, 0.232))
+	tube([Vector3(0, 0.16, 0), Vector3(0, 0.47, 0)], 0.004, "#c9b98f r1", _rope)
 	cylinder(0.009, 0.09, Vector3(0, 0.4, 0), "cathedral_transept_blue", _rope)
 	_bell = pivot(Vector3(0, BALCONY + 0.72, 0.3))
 	lathe([Vector2(0.066, -0.1), Vector2(0.06, -0.09), Vector2(0.045, -0.055), Vector2(0.036, -0.02), Vector2(0.02, -0.003), Vector2(0, 0)], Vector3.ZERO, "#8a6a34 r0.4 m0.85", _bell)
@@ -258,7 +259,7 @@ func _show_boats() -> void:
 		var at := CathedralTransept.gone()
 		if absf(x) < EDGE and passed > 0.0:
 			var roll := sin(_swell * 2.1 + i * 1.7)
-			at = Transform3D(Basis.from_euler(Vector3(0.05 * roll, 0, 0.07 * cos(_swell * 2.1 + i * 1.7))), Vector3(x, BALCONY + 0.022 + 0.008 * roll, 0.31))
+			at = Transform3D(Basis.from_euler(Vector3(0.05 * roll, 0, 0.07 * cos(_swell * 2.1 + i * 1.7))), Vector3(x, SEA + 0.008 * roll, 0.34))
 		_boats.set_instance_transform(i, at)
 		if i < BOATS - 1:
 			var here := at.basis.get_scale().x > 0.5
@@ -268,7 +269,7 @@ func _show_boats() -> void:
 		_waves[row].position.x = 0.025 * sin(_swell * (1.3 + 0.35 * row) + row * 2.0)
 	var pull := fposmod(passed * PULLS, 1.0) if passed > 0.0 else 0.5
 	var down := smoothstep(0.75, 1.0, pull) + 1.0 - smoothstep(0.0, 0.45, pull)
-	_rope.position.y = BALCONY + 0.09 - 0.05 * down
+	_rope.position.y = BALCONY + 0.22 - 0.05 * down
 	for arm: Node3D in _arms:
 		arm.rotation.x = 0.75 * down
 	_maren.rotation.x = 0.1 * down

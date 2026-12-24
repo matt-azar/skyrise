@@ -38,9 +38,10 @@ func _ready() -> void:
 	_hand = pivot(Vector3.ZERO)
 	for kind: int in 3:
 		var chisel := part(CathedralRoof.chisel(kind), Vector3.ZERO, _hand)
-		chisel.rotation = Vector3(-0.5 if kind < 2 else -0.12, 0.5, 0)
+		chisel.rotation = Vector3(-0.42 if kind < 2 else -0.12, 0.95, 0) # Out to the side, so that the stone shows
 		_chisels.append(chisel)
-	_mallet = pivot(Vector3(0.1, 0.1, 0.17), _hand)
+	_mallet = pivot(Vector3(0.17, 0.05, 0.13), _hand)
+	_mallet.scale = Vector3.ONE * 0.78
 	var mallet := part(CathedralRoof.mallet(), Vector3(0.11, -0.06, 0.05), _mallet)
 	mallet.rotation = Vector3(0.5, 0.0, 1.0)
 	_chips = CathedralRoof.chips(self, Vector3.ZERO, Vector3(0, 0.5, 1))
@@ -167,7 +168,7 @@ func _process(delta: float) -> void:
 		if striking and _wait <= 0.0:
 			_wait = 0.13
 			strike()
-		_mallet.rotation.z = -0.75 * clampf(_wait / 0.13, 0.0, 1.0) if striking else -0.5
+		_mallet.rotation.z = -0.75 * clampf(_wait / 0.13, 0.0, 1.0) if striking else -0.9
 	else:
 		if striking and _wait <= 0.0:
 			_wait = 0.03

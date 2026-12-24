@@ -114,6 +114,8 @@ func _ready() -> void:
 	_build_setting()
 	handle("Let it strike", Vector3(0.14, 0.4, 0.2), Vector3(0.34, 1.82, 0.12), func(_player: Player) -> void: _trip())
 	_build_lever()
+	for id: String in _wheels:
+		(_wheels[id] as MeshInstance3D).visibility_range_end = 14.0
 	var timer := Timer.new()
 	timer.wait_time = 0.5
 	timer.autostart = true

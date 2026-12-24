@@ -20,7 +20,7 @@ func _ready() -> void:
 	_flap = pivot(Vector3(0, 0.5, 0.2))
 	var door := BowlingAssembly.new()
 	door.box(Vector3(0.46, 0.42, 0.018), Vector3(0, -0.22, 0), "#7a5d3c r0.85")
-	door.text("PLEASE KNOCK", 0.04, Vector3(0, -0.12, 0.0095), "#231c17 r0.9", "hand")
+	door.text("PLEASE KNOCK", 0.04, Vector3(0, -0.12, 0.0095), "#231c17 r0.9", "round")
 	door.cylinder(0.014, 0.03, Vector3(0, -0.38, 0.02), CathedralRoof.BRASS, Vector3(90, 0, 0), 10)
 	part(door.build(), Vector3.ZERO, _flap)
 	handle("Knock, and look in", Vector3(0.5, 0.5, 0.12), Vector3(0, 0.28, 0.24), func(_player: Player) -> void: _knock())

@@ -39,6 +39,8 @@ func _ready() -> void:
 		var rope: Array[Vector3] = [_place(i) + Vector3(MOUTHS[i] * 0.8, 0, -0.53 * MOUTHS[i]), Vector3(_place(i).x + MOUTHS[i] * 0.8, -0.02, _place(i).z - 0.53 * MOUTHS[i])]
 		tube(rope, 0.011, "#8f7a55 r0.95")
 		_name(i)
+	for piece: Node in find_children("*", "MeshInstance3D", true, false):
+		(piece as MeshInstance3D).visibility_range_end = maxf((piece as MeshInstance3D).visibility_range_end, 20.0)
 
 
 ## A brass plate for each bell, on the side of the frame nearest it.

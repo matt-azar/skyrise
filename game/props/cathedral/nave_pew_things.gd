@@ -48,6 +48,7 @@ func _ready() -> void:
 	_station.name = "Hymnal"
 	_station.hint = "[A] [D]  Turn to another hymn      [Esc]  Put it back"
 	_station.collision_layer = 0
+	_station.position = _pews[0] + LEDGE + Vector3(pitch, 0, 0.8) # Until a hymnal is opened somewhere else.
 	add_child(_station)
 	_station.pressed.connect(_on_pressed)
 	_station.finished.connect(_put_back)

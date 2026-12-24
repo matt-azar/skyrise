@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Copies the nave's hymns and lessons, word for word, out of old books in the public domain.
+"""Copies the nave's hymns, word for word, out of old books in the public domain.
 
   python3 -I tools/cathedral/nave_words.py FOLDER
 
 FOLDER holds these, downloaded beforehand:
   otterbein.txt  gutenberg.org/ebooks/16455, The Otterbein Hymnal, 1890
-  kjv.txt        gutenberg.org/ebooks/10, the King James Bible
   bcp.txt        gutenberg.org/ebooks/29622, The Book of Common Prayer
   ef.txt         en.wikisource.org, Eternal Father, Strong to Save (Hymns Ancient and Modern, 1861), as wikitext
   over.txt       en.wikisource.org, Now the Day Is Over (The Lutheran Hymnal), as wikitext
   day.html       en.wikisource.org, The Canadian Soldiers' Song Book/The Day Thou Gavest
   bleak.html     en.wikisource.org, Our American Holidays - Christmas/A Christmas Carol (Rossetti)
-It writes data/cathedral/nave_hymns.json and nave_lessons.json. The numbers are our own hymnal's.
+It writes data/cathedral/nave_hymns.json, and prints the prayer that is in
+data/documents/cathedral_nave.json. The numbers are our own hymnal's.
 """
 import html
 import json
@@ -22,7 +22,7 @@ from pathlib import Path
 SOURCE, OUT = Path(sys.argv[1]), Path(__file__).resolve().parents[2] / "data/cathedral"
 read = lambda name: (SOURCE / name).read_text(encoding="utf-8-sig", errors="replace").replace("\r", "")
 curly = lambda text: re.sub(r"(?<=\w)'|'(?=(?:Twixt|neath|tis))", "’", re.sub(r'"([^"]*)"', "“\\1”", text))
-otterbein, bible = read("otterbein.txt"), read("kjv.txt")
+otterbein = read("otterbein.txt")
 
 
 def from_otterbein(first):
@@ -66,32 +66,10 @@ HYMNS = [
 ]
 
 
-def verses(first, count):
-    """Whole verses, starting at one like "107:23"."""
-    chapter, verse = map(int, first[1].split(":"))
-    start = bible.index(first[2]) - len(first[1]) - 1
-    found = []
-    for n in range(verse, verse + count):
-        at = bible.index(f"{chapter}:{n} ", start)
-        text = bible[at:bible.index("\n\n", at)]
-        found.append([n, " ".join(text.split(" ", 1)[1].split())])
-    return {"book": first[0], "chapter": chapter, "verses": found}
-
-
-LESSONS = [
-    verses(("Psalm", "107:23", "They that go down to the sea in ships"), 8),
-    verses(("Isaiah", "60:1", "Arise, shine; for thy light is come"), 3),
-    verses(("Song of Solomon", "8:6", "Set me as a seal upon thine heart"), 2),
-    verses(("Matthew", "5:14", "Ye are the light of the world"), 3),
-    verses(("Psalm", "42:7", "Deep calleth unto deep"), 2),
-]
 prayers = read("bcp.txt")
 collect = prayers[prayers.index("Lighten our darkness, we beseech"):]
 collect = " ".join(collect[:collect.index("_Amen_")].split())
 (OUT / "nave_hymns.json").write_text(json.dumps({"hymns": [{"number": n, "title": t, "by": b, "verses": v} for n, t, b, v in HYMNS]}, indent=1, ensure_ascii=False) + "\n")
-(OUT / "nave_lessons.json").write_text(json.dumps({"lessons": LESSONS, "collect": collect}, indent=1, ensure_ascii=False) + "\n")
 for n, t, _, v in HYMNS:
     print(n, t, [len(q) for q in v], v[0][0], "|", v[-1][-1])
-for q in LESSONS:
-    print(q["book"], q["chapter"], q["verses"][0], len(q["verses"]))
 print(collect)

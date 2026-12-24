@@ -39,15 +39,15 @@ void fragment() {
 	if (at.x > poured + 0.006 * sin(at.y * 40.0)) {
 		discard;
 	}
-	vec3 plain = mix(vec3(0.27, 0.29, 0.33), vec3(0.62, 0.65, 0.7), smoothstep(0.1, 0.95, tin));
+	vec3 plain = mix(vec3(0.27, 0.29, 0.33), vec3(0.46, 0.5, 0.57), smoothstep(0.1, 0.95, tin));
 	float spotty = smoothstep(0.28, 0.42, tin) * (1.0 - smoothstep(0.6, 0.75, tin));
 	// The front end was poured last, so it sets last.
 	float cold = clamp(set_ * 1.7 - at.x * 0.7, 0.0, 1.0);
-	float edge = cells(at * vec2(length_, 0.62) * 27.0);
+	float edge = cells(at * vec2(length_, 0.62) * 44.0);
 	float grown = smoothstep(1.0 - cold, 1.12 - cold, 1.0 - edge * 0.75) * cold;
 	vec3 sheet = plain * mix(1.0, mix(1.14, 0.72, smoothstep(0.45, 0.0, edge) * grown), spotty * grown * (1.0 - worked * 0.55));
 	ALBEDO = mix(vec3(0.75, 0.76, 0.78), sheet, cold);
-	METALLIC = mix(0.7, 0.35, cold);
+	METALLIC = mix(0.7, 0.5, cold);
 	ROUGHNESS = mix(0.05, mix(0.5, 0.2, worked), cold);
 	vec3 way = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
 	EMISSION = mix(vec3(0.2, 0.2, 0.22) * smoothstep(-0.2, 0.9, sin(way.x * 9.0) * 0.5 + way.z), sheet * vec3(0.1, 0.12, 0.16) * (1.0 + worked), cold);

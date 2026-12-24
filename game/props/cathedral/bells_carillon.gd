@@ -74,10 +74,10 @@ func _ready() -> void:
 	_speaker.max_distance = 45.0
 	_speaker.position = Vector3(0, 3.4, -0.3)
 	add_child(_speaker)
-	_card = words("", 0.026, Vector3(0, 1.53, -0.075), Color("2a241c"), "serif")
+	_card = words("", 0.034, Vector3(0, 1.54, -0.068), Color("2a241c"), "serif")
 	_card.width = 1100.0
 	_card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_card.rotation.x = -0.2
+	_card.rotation.x = deg_to_rad(-11.0)
 	_card.visibility_range_end = 7.0
 	_station = station("Play the carillon", "", Vector3(1.05, 0.5, 0.42), Vector3(0, 1.06, 0.24), Vector3(0, 1.72, 1.02), Vector3(0, 1.2, 0.0))
 	_station.wants_mouse = true
@@ -125,6 +125,7 @@ func _many(mesh: Mesh) -> MultiMesh:
 	many.custom_aabb = AABB(Vector3(-2.8, 2.6, -1.1), Vector3(5.6, 2.2, 1.5))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
+	node.visibility_range_end = 20.0
 	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	add_child(node)
 	return many

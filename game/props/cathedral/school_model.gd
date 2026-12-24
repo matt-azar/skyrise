@@ -45,7 +45,7 @@ func _ready() -> void:
 	for i: int in FLOORS.size():
 		words(str(75 + i), 0.03, Vector3(1.088, height(i) + 0.05, 0.502), Color("c79a45"), "serif_bold")
 	_station = station("Look into the model", HINT, Vector3(2.1, 1.2, 0.1), Vector3(0, BASE + 0.6, 0.5), _view(), _view() - Vector3(0, 0.03, 1))
-	_station.field_of_view = 48.0
+	_station.field_of_view = 62.0
 	_station.began.connect(func() -> void:
 		_eye = _view()
 		_tell()

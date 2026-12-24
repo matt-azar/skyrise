@@ -156,10 +156,10 @@
       {"size": [0.03, 0.003, 0.045], "at": [0.765, 0.046, 0.4789], "material": "#5f78d8 r0.8", "turn": [24, 700, 18], "solid": false},
       {"size": [0.03, 0.003, 0.045], "at": [0.72, 0.03, 0.493], "material": "#5f78d8 r0.8", "turn": [0, 750, 27], "solid": false}
     ]},
-    "cathedral_roof_bosses": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/cathedral/roof_boss_leaf.glb", "at": [-1.56, 0.17, -0.03], "turn": [42, 0, 6]}, {"scene": "res://art/models/cathedral/roof_boss_wave.glb", "at": [-0.78, 0.17, -0.03], "turn": [42, 0, -4]}, {"scene": "res://art/models/cathedral/roof_boss_boat.glb", "at": [0, 0.17, -0.03], "turn": [42, 0, 2]}, {"scene": "res://art/models/cathedral/roof_boss_bird.glb", "at": [0.78, 0.17, -0.03], "turn": [42, 0, -8]}, {"scene": "res://art/models/cathedral/roof_boss_blank.glb", "at": [1.56, 0.17, -0.03], "turn": [42, 0, 0]}], "boxes": [
+    "cathedral_roof_bosses": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/cathedral/roof_boss_leaf.glb", "at": [-1.56, 0.37, 0], "turn": [42, 0, 6]}, {"scene": "res://art/models/cathedral/roof_boss_wave.glb", "at": [-0.78, 0.37, 0], "turn": [42, 0, -4]}, {"scene": "res://art/models/cathedral/roof_boss_boat.glb", "at": [0, 0.37, 0], "turn": [42, 0, 2]}, {"scene": "res://art/models/cathedral/roof_boss_bird.glb", "at": [0.78, 0.37, 0], "turn": [42, 0, -8]}, {"scene": "res://art/models/cathedral/roof_boss_blank.glb", "at": [1.56, 0.37, 0], "turn": [42, 0, 0]}], "boxes": [
       {"size": [4, 0.14, 0.14], "at": [0, 0, -0.2], "material": "#7a5d3c r0.85"},
       {"size": [4, 0.14, 0.14], "at": [0, 0, 0.24], "material": "#7a5d3c r0.85"},
-      {"size": [4, 0.3, 0.07], "at": [0, 0.12, -0.27], "material": "#7a5d3c r0.85", "solid": false},
+      {"size": [4, 0.42, 0.07], "at": [0, 0.12, -0.27], "material": "#7a5d3c r0.85", "solid": false},
       {"size": [0.08, 0.05, 0.001], "at": [-1.36, 0.2, 0.37], "material": "#dccfae r0.9", "turn": [-12, 0, 4], "solid": false},
       {"size": [2.74, 0.3, 0.736], "at": [0, 0, 0], "material": "#25272a r0.55 m0.7", "radius": 0.0015, "solid": false, "shape": "tube", "points": [[-1.36, 0.245, 0.368], [-1.37, 0.3, 0.33]], "sides": 4},
       {"size": [0.08, 0.05, 0.001], "at": [-0.58, 0.2, 0.37], "material": "#dccfae r0.9", "turn": [-12, 0, 4], "solid": false},
@@ -347,7 +347,7 @@
       {"size": [0.36, 0.03, 0.03], "at": [0, 0.2, 0.17], "material": "cathedral_oak_loose", "solid": false}
     ]},
     "cathedral_roof_rug": {"merge": true, "lods": true, "boxes": [
-      {"size": [2.6, 0.012, 1.8], "at": [0, 0, 0], "material": "cathedral_cobalt", "solid": false},
+      {"size": [2.6, 0.012, 1.8], "at": [0, 0, 0], "material": "#2b4a96 r0.95", "solid": false},
       {"size": [2.4, 0.002, 0.05], "at": [0, 0.012, -0.78], "material": "#c79a45 r0.95", "solid": false},
       {"size": [2.4, 0.002, 0.05], "at": [0, 0.012, 0.78], "material": "#c79a45 r0.95", "solid": false},
       {"size": [0.05, 0.002, 1.6], "at": [-1.18, 0.012, 0], "material": "#c79a45 r0.95", "solid": false},
@@ -811,12 +811,49 @@
     ]},
     "cathedral_roof_beam": {"merge": true, "lods": true, "boxes": [
       {"size": [0.3, 0.34, 9.7], "at": [0, 4.96, 0], "material": "cathedral_oak", "solid": false},
-      {"size": [0.2, 1.5, 0.2], "at": [0, 4, -4.36], "material": "cathedral_oak", "turn": [-45, 0, 0], "solid": false},
-      {"size": [0.2, 1.5, 0.2], "at": [0, 4, 4.36], "material": "cathedral_oak", "turn": [45, 0, 0], "solid": false},
-      {"size": [0.2, 1.1, 0.2], "at": [0, 3.5, -4.76], "material": "cathedral_oak", "solid": false},
-      {"size": [0.2, 1.1, 0.2], "at": [0, 3.5, 4.76], "material": "cathedral_oak", "solid": false},
+      {"size": [0.2, 1.5, 0.18], "at": [0, 3.72, -4.24], "material": "cathedral_oak", "turn": [45, 0, 0], "solid": false},
+      {"size": [0.2, 1.5, 0.18], "at": [0, 3.72, 4.24], "material": "cathedral_oak", "turn": [-45, 0, 0], "solid": false},
+      {"size": [0.2, 1.46, 0.2], "at": [0, 3.5, -4.76], "material": "cathedral_oak", "solid": false},
+      {"size": [0.2, 1.46, 0.2], "at": [0, 3.5, 4.76], "material": "cathedral_oak", "solid": false},
       {"size": [0.3, 0.22, 0.26], "at": [0, 3.3, -4.74], "material": "cathedral_carved", "solid": false},
       {"size": [0.3, 0.22, 0.26], "at": [0, 3.3, 4.74], "material": "cathedral_carved", "solid": false}
+    ]},
+    "cathedral_roof_works": {"merge": true, "lods": true, "boxes": [
+      {"size": [2.1, 0.1, 0.1], "at": [0, 0.06, -0.24], "material": "#7a5d3c r0.85", "radius": 0.02},
+      {"size": [2.1, 0.1, 0.1], "at": [0, 0.06, 0.24], "material": "#7a5d3c r0.85", "radius": 0.02},
+      {"size": [0.12, 0.06, 0.62], "at": [-0.8, 0.16, 0], "material": "#7a5d3c r0.85", "solid": false},
+      {"size": [0.12, 0.06, 0.62], "at": [-0.2, 0.16, 0], "material": "#7a5d3c r0.85", "solid": false},
+      {"size": [0.12, 0.06, 0.62], "at": [0.5, 0.16, 0], "material": "#7a5d3c r0.85", "solid": false},
+      {"size": [0.05, 0.66, 0.05], "at": [-0.9, 0, 0], "material": "#8a6a45 r0.7", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.66], [0, 0.66]], "sides": 12},
+      {"size": [0.05, 0.66, 0.05], "at": [0.1, 0, 0], "material": "#8a6a45 r0.7", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.66], [0, 0.66]], "sides": 12},
+      {"size": [0.05, 0.66, 0.05], "at": [0.9, 0, 0], "material": "#8a6a45 r0.7", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.025, 0], [0.025, 0.66], [0, 0.66]], "sides": 12},
+      {"size": [0.8, 0.4, 0.4], "at": [-0.6, 0.22, 0], "material": "cathedral_carved_loose", "radius": 0.012, "solid": false},
+      {"size": [0.07, 0.5, 0.5], "at": [-0.18, 0.17, 0], "material": "cathedral_carved_loose", "radius": 0.012, "solid": false},
+      {"size": [0.05, 0.46, 0.46], "at": [-1, 0.19, 0], "material": "cathedral_carved_loose", "radius": 0.012, "solid": false},
+      {"size": [0.46, 1.19, 0.46], "at": [0.42, -0.175, 0], "material": "cathedral_carved_loose", "turn": [0, 45, -90], "solid": false, "shape": "lathe", "points": [[0.23, 0], [0.2, 0.1], [0.03, 1.05], [0.05, 1.07], [0.075, 1.12], [0.05, 1.17], [0, 1.19]], "sides": 4},
+      {"size": [1.5, 0.66, 0.58], "at": [0, 0, 0], "material": "#8f7a55 r0.95", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.75, 0.14, -0.29], [-0.75, 0.5, -0.24], [-0.75, 0.66, 0], [-0.75, 0.5, 0.24], [-0.75, 0.14, 0.29]], "sides": 6},
+      {"size": [0.84, 0.66, 0.58], "at": [0, 0, 0], "material": "#8f7a55 r0.95", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.42, 0.14, -0.29], [-0.42, 0.5, -0.24], [-0.42, 0.66, 0], [-0.42, 0.5, 0.24], [-0.42, 0.14, 0.29]], "sides": 6},
+      {"size": [0.52, 0.28, 0.36], "at": [1.75, 0.07, 0], "material": "cathedral_carved_loose", "radius": 0.01, "turn": [0, -3, 0], "solid": false},
+      {"size": [0.52, 0.28, 0.36], "at": [2.33, 0.07, 0.06], "material": "cathedral_carved_loose", "radius": 0.01, "turn": [0, 2, 0], "solid": false},
+      {"size": [0.52, 0.28, 0.36], "at": [2.91, 0.07, 0.04], "material": "cathedral_carved_loose", "radius": 0.01, "turn": [0, 0, 0], "solid": false},
+      {"size": [0.52, 0.28, 0.36], "at": [1.78, 0.38, 0.02], "material": "cathedral_carved_loose", "radius": 0.01, "turn": [0, -2, 0], "solid": false},
+      {"size": [0.52, 0.28, 0.36], "at": [2.36, 0.38, 0], "material": "cathedral_carved_loose", "radius": 0.01, "turn": [0, 3, 0], "solid": false},
+      {"size": [0.52, 0.28, 0.36], "at": [2.94, 0.38, 0.06], "material": "cathedral_carved_loose", "radius": 0.01, "turn": [0, 1, 0], "solid": false},
+      {"size": [0.52, 0.28, 0.36], "at": [2.1, 0.69, 0.04], "material": "cathedral_carved_loose", "radius": 0.01, "turn": [0, -1, 0], "solid": false},
+      {"size": [1.8, 0.06, 0.07], "at": [2.33, 0, -0.12], "material": "#7a5d3c r0.85", "solid": false},
+      {"size": [1.8, 0.06, 0.07], "at": [2.33, 0, 0.14], "material": "#7a5d3c r0.85", "solid": false},
+      {"size": [1.7, 0.03, 0.05], "at": [2.33, 0.345, -0.1], "material": "#8d6f4a r0.85", "solid": false},
+      {"size": [1.7, 0.03, 0.05], "at": [2.33, 0.345, 0.12], "material": "#8d6f4a r0.85", "solid": false},
+      {"size": [1.7, 0.03, 0.05], "at": [2.33, 0.655, -0.1], "material": "#8d6f4a r0.85", "solid": false},
+      {"size": [1.7, 0.03, 0.05], "at": [2.33, 0.655, 0.12], "material": "#8d6f4a r0.85", "solid": false},
+      {"size": [2, 0.62, 0.6], "at": [0, 0, 0], "material": "none"},
+      {"size": [1.75, 0.66, 0.4], "at": [2.33, 0, 0.02], "material": "none"}
+    ]},
+    "cathedral_roof_ribs": {"merge": true, "lods": true, "boxes": [
+      {"size": [1.5988, 0.5389, 0.018], "at": [-1.05, 0.01, 0.05], "material": "#8d6f4a r0.85", "turn": [-5, 0, 0], "solid": false, "shape": "prism", "points": [[-0.7994, 0.1081], [-0.6666, 0.2716], [-0.501, 0.4019], [-0.3108, 0.4925], [-0.1053, 0.5389], [0.1053, 0.5389], [0.3108, 0.4925], [0.501, 0.4019], [0.6666, 0.2716], [0.7994, 0.1081], [0.6311, 0], [0.5263, 0.1291], [0.3956, 0.232], [0.2454, 0.3035], [0.0832, 0.3401], [-0.0832, 0.3401], [-0.2454, 0.3035], [-0.3956, 0.232], [-0.5263, 0.1291], [-0.6311, 0]]},
+      {"size": [1.7722, 0.4614, 0.018], "at": [0.25, 0.01, 0.072], "material": "#8a6a45 r0.7", "turn": [-5, 0, 0], "solid": false, "shape": "prism", "points": [[-0.8861, 0.1171], [-0.7161, 0.2509], [-0.5261, 0.3547], [-0.3216, 0.4255], [-0.1082, 0.4614], [0.1082, 0.4614], [0.3216, 0.4255], [0.5261, 0.3547], [0.7161, 0.2509], [0.8861, 0.1171], [0.7771, 0], [0.6279, 0.1174], [0.4614, 0.2083], [0.282, 0.2704], [0.0949, 0.3019], [-0.0949, 0.3019], [-0.282, 0.2704], [-0.4614, 0.2083], [-0.6279, 0.1174], [-0.7771, 0]]},
+      {"size": [1.3878, 0.4861, 0.018], "at": [1.35, 0.01, 0.094], "material": "#7a5d3c r0.85", "turn": [-5, 0, 0], "solid": false, "shape": "prism", "points": [[-0.6939, 0.0896], [-0.5831, 0.2392], [-0.4406, 0.3592], [-0.2743, 0.443], [-0.0931, 0.4861], [0.0931, 0.4861], [0.2743, 0.443], [0.4406, 0.3592], [0.5831, 0.2392], [0.6939, 0.0896], [0.5378, 0], [0.4519, 0.116], [0.3415, 0.209], [0.2126, 0.2739], [0.0722, 0.3073], [-0.0722, 0.3073], [-0.2126, 0.2739], [-0.3415, 0.209], [-0.4519, 0.116], [-0.5378, 0]]},
+      {"size": [0.68, 1.28, 0.016], "at": [0.72, 0.01, 0.14], "material": "#8a6a45 r0.7", "turn": [-6, 0, 0], "solid": false, "shape": "prism", "points": [[-0.34, 0], [0.34, 0], [0, 1.28]]}
     ]}
   }
 }

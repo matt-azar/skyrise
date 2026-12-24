@@ -29,11 +29,11 @@ const ROWS: Array[float] = [0.212, 0.150, 0.088, 0.026, -0.044, -0.106, -0.168]
 const JAMB := Vector3(0.665, 1.055, -0.02)
 const JAMB_TURN := 0.39
 const PANEL := Vector2(0.36, 0.53)
-const OUT := 0.028 # How far a drawn knob stands out.
+const OUT := 0.036 # How far a drawn knob stands out.
 const RAIL := Vector3(0, 1.0, -0.012) # Coupler tabs.
 const SLIP := Vector3(0, 0.800, 0.210) # Pistons, under the great's keys.
-const LEDGE := Vector3(0, 1.068, -0.052) # Pushes, under the book.
-const BOOK := Vector3(0, 1.092, -0.115)
+const LEDGE := Vector3(0, 1.076, -0.010) # Pushes, under the book.
+const BOOK := Vector3(0, 1.110, -0.108)
 const BOOK_LEAN := -0.34
 const PAGE := Vector2(0.215, 0.2795)
 const SHOES := Vector3(0, 0.27, 0.015)
@@ -133,7 +133,7 @@ func _ready() -> void:
 	_build_shoes()
 	_build_book()
 	for i: int in 2:
-		_lights.append(part(Blocks.rounded_mesh(Vector3(0.0092, 0.0012, 0.05), 0.0005, "#ffb347 g%s" % ("5" if i == 0 else "1.2")), Vector3.ZERO))
+		_lights.append(part(Blocks.rounded_mesh(Vector3(0.0106, 0.0012, 0.052), 0.0005, "#c03000 r0.6" if i == 0 else "#b87430 r0.6"), Vector3.ZERO))
 		_lights[i].visible = false
 	station_here = station("Play the great organ", HINT, Vector3(0.95, 0.34, 0.40), Vector3(0, 0.88, 0.16), EYE, LOOK)
 	station_here.wants_mouse = true
@@ -179,7 +179,11 @@ func _build_knobs() -> void:
 		(sides[pair[0]] as Array).append_array(ids)
 	_knobs = MultiMesh.new()
 	_knobs.transform_format = MultiMesh.TRANSFORM_3D
-	var wood := Blocks.material("#1f1410 r0.3")
+	_knobs.use_colors = true
+	var wood := StandardMaterial3D.new() # Each knob has its own color, so that a drawn one is seen from the front.
+	wood.vertex_color_use_as_albedo = true
+	wood.vertex_color_is_srgb = true
+	wood.roughness = 0.28
 	# One spun piece: the shaft, the turned head, and a shallow face.
 	var turned := Shapes.lathe(PackedVector2Array([Vector2(0, -0.045), Vector2(0.0065, -0.045), Vector2(0.0065, 0.004), Vector2(0.0125, 0.007), Vector2(0.0168, 0.013),
 			Vector2(0.0168, 0.019), Vector2(0.0125, 0.0245), Vector2(0, 0.0258)]), wood, 14)
@@ -213,6 +217,7 @@ func _on_jamb(i: int) -> Vector3:
 func _place_knob(i: int) -> void:
 	var frame := _jamb(-1.0 if i < 21 else 1.0)
 	var at := frame * (_on_jamb(i % 21) + Vector3(-0.034, 0, _knob_out[i]))
+	_knobs.set_instance_color(i, Color("5c3420").lerp(Color("f0dcae"), _knob_out[i] / OUT))
 	_knobs.set_instance_transform(i, Transform3D(frame.basis * Basis(Vector3.RIGHT, PI / 2.0), at))
 
 
@@ -256,7 +261,7 @@ func _build_tabs() -> void:
 
 func _build_buttons() -> void:
 	_strip(1, SLIP + Vector3(0, -0.019, 0.002))
-	_strip(2, LEDGE + Vector3(0, -0.019, 0.008))
+	_strip(2, LEDGE + Vector3(0, -0.019, 0.0015))
 	for i: int in 10:
 		var what := "piston:%d" % i if i < 8 else "set" if i == 8 else "cancel"
 		var button := pivot(SLIP + Vector3((i - 3.5) * 0.06 if i < 8 else -0.33 if i == 8 else 0.33, 0.002, 0.0))
@@ -264,7 +269,7 @@ func _build_buttons() -> void:
 		_buttons[what] = button
 		_controls.append({"node": button, "half": Vector2(0.024, 0.016), "what": what})
 	for i: int in PUSHES.size():
-		var button := pivot(LEDGE + Vector3((i - 1.5) * 0.15, 0.002, 0.008))
+		var button := pivot(LEDGE + Vector3((i - 1.5) * 0.15, 0.003, 0.002))
 		rounded(Vector3(0.05, 0.016, 0.014), 0.004, Vector3(0, 0, 0.002), "#ece2c9 r0.3" if i != 2 else "#9c3a30 r0.35", button)
 		_buttons[PUSHES[i]] = button
 		_controls.append({"node": button, "half": Vector2(0.045, 0.022), "what": "push:" + PUSHES[i]})
@@ -399,8 +404,13 @@ func _show_lights() -> void:
 		var d := roll.learning_division() if note >= 0 else 0
 		_lights[i].visible = note >= CathedralOrganKeys.LOW and note <= keys[d].high
 		if _lights[i].visible:
-			_lights[i].position = keys[d].position + keys[d].top(note, 0.05)
+			_lights[i].position = keys[d].position + keys[d].top(note, _reach(d, note, 0.05))
 			_lights[i].scale = Vector3.ONE * (2.2 if d == PEDAL else 1.0)
+
+
+## How far behind a key's front its light or letter lies. The bench hides the front of the long pedals.
+func _reach(d: int, note: int, on_manual: float) -> float:
+	return on_manual if d != PEDAL else 0.05 if PianoKeys.is_black(note) else 0.27
 
 
 ## Keys go down where they are pressed, and where a coupler pulls them.
@@ -772,6 +782,8 @@ func _stand() -> void:
 func _seat_gaze() -> Transform3D:
 	var from := BOOK_EYE if _reading else EYE
 	var to := BOOK_LOOK if _reading else LOOK
+	if feet and not _reading: # Leaning forward, or the bench is in the way.
+		from.z -= 0.18
 	var gaze := Transform3D(Basis.IDENTITY, from).looking_at(to)
 	var down := 0.42 if feet and not _reading else 0.0 # With the feet on, look down past the choir's keys.
 	gaze.basis = Basis(Vector3.UP, _look.x) * gaze.basis * Basis(Vector3.RIGHT, _look.y - down)
@@ -990,9 +1002,9 @@ func _show_letters() -> void:
 		var board := keys[at[0]]
 		var black := PianoKeys.is_black(at[1])
 		letter.text = letter_of(code)
-		letter.pixel_size = (0.03 if at[0] == PEDAL else 0.0095 if not black else 0.0082) / 64.0
-		letter.modulate = Color("d8c8a8") if black else Color("6a5846") if at[0] != PEDAL else Color("2a1c12")
-		letter.position = board.position + board.top(at[1], 0.012 if at[0] != PEDAL else 0.05) + Vector3(0, 0.0004, 0)
+		letter.pixel_size = (0.03 if at[0] == PEDAL else 0.016 if not black else 0.0115) / 64.0
+		letter.modulate = Color("d8c8a8") if black else Color("4a3a2c") if at[0] != PEDAL else Color("2a1c12")
+		letter.position = board.position + board.top(at[1], _reach(at[0], at[1], 0.015 if not black else 0.018)) + Vector3(0, 0.0004, 0)
 		letter.visible = true
 
 

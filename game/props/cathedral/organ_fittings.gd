@@ -30,7 +30,7 @@ func _ready() -> void:
 	tube([Vector3(-0.56, 1.47, -0.36), Vector3(-0.56, 1.60, -0.35), Vector3(-0.53, 1.66, -0.31)], 0.007, brass)
 	cylinder(0.026, 0.012, Vector3(-0.56, 1.476, -0.36), brass)
 	var mirror := pivot(Vector3(-0.50, 1.66, -0.29))
-	mirror.rotation = Vector3(0.10, 0.20, 0.0)
+	mirror.rotation = Vector3(0.15, 0.185, 0.0)
 	rounded(Vector3(0.33, 0.215, 0.016), 0.006, Vector3(0, 0, -0.009), "#33231a r0.5", mirror)
 	rounded(Vector3(0.306, 0.191, 0.004), 0.0015, Vector3(0, 0, 0.0005), brass, mirror)
 	var glass := QuadMesh.new()

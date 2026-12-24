@@ -87,8 +87,9 @@ func _ready() -> void:
 		node.rotation.y = atan2(way.x, way.z)
 		node.set_instance_shader_parameter(&"loop_side", -1.0)
 		node.custom_aabb = AABB(Vector3(-0.2, 0.0, -0.1), Vector3(0.4, 4.75, 0.2))
+		node.visibility_range_end = 16.0
 		_ropes.append(node)
-		var hold := station(_prompt(i + 1), "", Vector3(0.3, 1.7, 0.3), way * RADIUS + Vector3.UP * 1.35, way * RADIUS + Vector3(0.2, 1.68, 0.72), way * RADIUS + Vector3(0.1, 1.86, -1.4))
+		var hold := station(_prompt(i + 1), "", Vector3(0.3, 1.7, 0.3), way * RADIUS + Vector3.UP * 1.35, way * RADIUS + Vector3(0.36, 1.68, 0.7), way * RADIUS + Vector3(0.0, 2.02, -1.9))
 		hold.name = "Rope%d" % (i + 1)
 		hold.rotation.y = atan2(way.x, way.z)
 		hold.field_of_view = 66.0
@@ -106,7 +107,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 1.6, 0))
 	_voice.earshot = 7.0
 	_build_lantern()
-	_ask = handle("Let them ring", Vector3(0.62, 0.72, 0.62), Vector3(0, 2.3, 0), func(_player: Player) -> void: ask())
+	_ask = handle("Let them ring", Vector3(0.9, 0.84, 0.9), Vector3(0, 2.29, 0), func(_player: Player) -> void: ask())
 	_place_ropes()
 	set_process(false)
 
@@ -286,6 +287,15 @@ func begin(id: String) -> bool:
 	clean = 0
 	_offer()
 	return true
+
+
+## Goes straight to a moment in a touch, with the player's rope pulled for them. For pictures.
+func skip_to(id: String, seconds: float) -> void:
+	begin(id)
+	for i: int in int(seconds * 20.0):
+		if is_due() and _beat >= _due(_my_row):
+			pull_mine()
+		_process(0.05)
 
 
 func _add_row(order: Array, size: float, seconds: float) -> void:
@@ -647,17 +657,17 @@ func _build_lantern() -> void:
 	paper.albedo_texture = _page.get_texture()
 	paper.emission_enabled = true
 	paper.emission_texture = _page.get_texture()
-	paper.emission_energy_multiplier = 0.55
+	paper.emission_energy_multiplier = 0.32
 	paper.roughness = 0.9
 	paper.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	var face := QuadMesh.new()
-	face.size = Vector2(0.88, 0.66)
+	face.size = Vector2(1.08, 0.81)
 	face.material = paper
 	for i: int in 4:
-		var side := pivot(Vector3(0, 2.32, 0))
+		var side := pivot(Vector3(0, 2.29, 0))
 		side.rotation.y = PI / 2.0 * i
-		part(face, Vector3(0, 0, 0.447), side)
-	lamp(Vector3(0, 1.88, 0), Color("ffb56b"), 1.1, 6.0)
+		part(face, Vector3(0, 0, 0.557), side)
+	lamp(Vector3(0, 1.78, 0), Color("ffb56b"), 1.1, 6.0)
 
 
 func capture() -> Variant:

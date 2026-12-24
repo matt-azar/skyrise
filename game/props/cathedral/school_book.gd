@@ -55,8 +55,8 @@ func _ready() -> void:
 		[Blocks.box_mesh(Vector3(0.05, 0.007, 0.05), brass), Transform3D(Basis(Vector3.UP, PI / 4.0), Vector3(_page.x / 2.0, 0.006, 0))],
 	] as Array[Array])), Vector3.ZERO, _cover)
 	_left = part(_sheet(-1.0), Vector3(0, 0.0, 0), _body)
-	_right = part(_sheet(1.0), Vector3(0, 0.007 + _thick, 0), _body)
-	_leaf = pivot(Vector3(0, 0.009 + _thick, 0), _body)
+	_right = part(_sheet(1.0), Vector3(0, 0.0175 + _thick, 0), _body) # Its edge at the spine dips by 0.011.
+	_leaf = pivot(Vector3(0, 0.0195 + _thick, 0), _body)
 	_leaf.visible = false
 	var normal := desk.basis * Vector3.UP
 	var down := desk.basis * Vector3.BACK

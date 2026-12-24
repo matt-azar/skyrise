@@ -55,7 +55,7 @@ func learn(wanted: String) -> bool:
 		return false
 	_melody = found.learn.melody
 	_start(Mode.LEARN, wanted, found, found.learn.rest, float(found.learn.melody[0][0]) - 0.01)
-	if float(_notes[0][0]) < clock: # The bass goes first.
+	if not _notes.is_empty() and float(_notes[0][0]) < clock: # The bass goes first.
 		clock = float(_notes[0][0]) - 0.8
 	return true
 

@@ -4,7 +4,7 @@ extends Prop
 ## the quill and rubs gold on the great letter, and the page stays finished.
 
 const LEAN := 28.0
-const SPOT := Vector3(-0.02, 0.945, 0.375)
+const SPOT := Vector3(-0.02, 0.9356, 0.3927)
 const PAGE := Vector2(0.355, 0.48)
 const HINT := "Hold [Click] to write or to rub on gold.      Trace the dots, then the red letter.      [Esc]  Step away"
 const STICK_SPEED := 190.0

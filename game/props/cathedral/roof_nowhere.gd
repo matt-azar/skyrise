@@ -30,7 +30,7 @@ func _ready() -> void:
 			var wide := 0.6 if (row + k) % 2 == 0 else 0.36
 			var x := -0.49 + (0.3 if (row % 2 == 0) == (k == 0) and k == 0 else 0.18 if k == 0 else 0.78 if wide < 0.5 else 0.66)
 			wall_.rounded(Vector3(wide - 0.008, 0.282, 0.06), 0.008, Vector3(x, 0.17 + row * 0.29, 0.04), CathedralRoof.STONE)
-			wall_.text(str(8801 + row * 2 + k), 0.055, Vector3(x, 0.17 + row * 0.29, 0.0706), "#5a2620 r0.95", "hand", Vector3(0, 0, 180 if row == 3 and k == 1 else 0))
+			wall_.text(str(8801 + row * 2 + k), 0.055, Vector3(x, 0.17 + row * 0.29, 0.0706), "#5a2620 r0.95", "round", Vector3(0, 0, 180 if row == 3 and k == 1 else 0))
 	wall_.box(Vector3(0.98, 2.06, 0.02), Vector3(0, 1.03, 0.004), "#14110f r1")
 	part(wall_.build(), Vector3.ZERO)
 	_sea = loop("loop_cathedral_roof_sea", Vector3(0, 1.3, 0), -7.0, 7.0)

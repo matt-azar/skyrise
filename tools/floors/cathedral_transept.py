@@ -12,6 +12,7 @@ K = "cathedral_transept_"
 SCRIPT = "cathedral/transept_"
 GILT_MAT, BRASS_MAT, BLUE_MAT, VOID = K + "gilt", K + "brass", K + "blue", K + "void"
 OAKL, STONE = OAK_LOOSE, CARVED_LOOSE
+CLOTH = "#2f4a96 r0.95" # Lighter than the shared cobalt, which looks black where no lamp reaches
 MID = 12.4 # The transept's middle line
 PENDULUM = -7.04
 LAMP, MARINERS, QUIET, GUILD = -1.07, -5.05, -9.03, -13.01 # The chapels' middles
@@ -50,7 +51,7 @@ def chair():
 
 
 def kneeler():
-    q = [b(.6, .05, .5, 0, 0, .1, OAKL, r=.01), b(.5, .11, .3, 0, .05, .16, COBALT_LOOSE, r=.04)]
+    q = [b(.6, .05, .5, 0, 0, .1, OAKL, r=.01), b(.5, .11, .3, 0, .05, .16, CLOTH, r=.04)]
     for side in (-1, 1):
         q.append(prism([[-.2, 0], [.14, 0], [.02, .3], [.06, .78], [-.2, .78], [-.17, .4]], .03, side * .28, .05, -.05, OAKL, turn=[0, -90, 0]))
     q += [b(.62, .025, .27, 0, .82, -.12 + .05, OAKL, turn=[14, 0, 0]), b(.56, .62, .018, 0, .1, -.2, OAKL), b(.6, .02, .02, 0, .79, .05, OAKL), b(.11, .025, .16, .12, .845, -.08, "#1d2f66 r0.8", turn=[14, 8, 0])]
@@ -61,7 +62,7 @@ def bench(long=1.15, deep=.36, blue=False):
     q = [b(long, .05, deep, 0, .41, 0, OAKL, r=.012)] + [prism([[-deep / 2 + .02, 0], [deep / 2 - .02, 0], [deep / 2 - .05, .2], [deep / 2 - .02, .41], [-deep / 2 + .02, .41], [-deep / 2 + .05, .2]], .045, s_ * (long / 2 - .12), 0, 0, OAKL, turn=[0, 90, 0]) for s_ in (-1, 1)]
     q += [b(long - .24, .07, .03, 0, .33, 0, OAKL)]
     if blue:
-        q.append(b(long - .06, .045, deep - .04, 0, .46, 0, COBALT_LOOSE, r=.02))
+        q.append(b(long - .06, .045, deep - .04, 0, .46, 0, CLOTH, r=.02))
     n, top = max(1, round(long / .6)), .5 if blue else .46
     return prop(q + [hit(long, .46, deep, 0, 0, 0)], seats=[{"at": [rn((i - (n - 1) / 2) * long / n), top, 0], "size": [rn(long / n - .02), .7, deep + .06]} for i in range(n)])
 
@@ -69,7 +70,7 @@ def bench(long=1.15, deep=.36, blue=False):
 def altar(extra=(), models=(), script=None, cloth=True, **k):
     q = [hit(1.6, .95, .55, 0, 0, 0)]
     if cloth:
-        q += [b(1.36, .006, .5, 0, .951, 0, LINEN), b(.5, .008, .52, 0, .952, .005, COBALT_LOOSE), b(.5, .26, .008, 0, .69, .272, COBALT_LOOSE), b(.5, .02, .01, 0, .672, .272, GILT_MAT), b(.5, .012, .01, 0, .72, .273, GILT_MAT)]
+        q += [b(1.36, .006, .5, 0, .951, 0, LINEN), b(.5, .008, .52, 0, .952, .005, CLOTH), b(.5, .26, .008, 0, .69, .272, CLOTH), b(.5, .02, .01, 0, .672, .272, GILT_MAT), b(.5, .012, .01, 0, .72, .273, GILT_MAT)]
         q += [b(1.36, .1, .006, 0, .852, .262, LINEN)]
     return prop(q + list(extra), models=[glb("altar")] + list(models), merge=True, script=script, **k)
 
@@ -209,7 +210,7 @@ PROPS = {
     K + "lamps": lamp_tree(), K + "harbor": harbor(), K + "ship": prop([], script=SCRIPT + "ship"), K + "boat_board": boat_board(),
     K + "lectern": lectern(), K + "book": prop([], script=SCRIPT + "book"), K + "sandglass": prop([], script=SCRIPT + "glass"), K + "flowers": flowers(),
     K + "booth": prop([hit(2.5, 2.35, .06, 0, 0, .03), hit(2.5, .08, .95, 0, 0, .475)] + [hit(.06, 2.35, .95, x, 0, .475) for x in (-1.22, 0, 1.22)] + [hit(1.15, .36, .42, s_ * .625, .08, .25) for s_ in (-1, 1)]
-        + [b(1.08, .045, .38, s_ * .625, .44, .25, COBALT_LOOSE, r=.02) for s_ in (-1, 1)], models=[glb("booth")], script=SCRIPT + "booth", merge=True,
+        + [b(1.08, .045, .38, s_ * .625, .44, .25, CLOTH, r=.02) for s_ in (-1, 1)], models=[glb("booth")], script=SCRIPT + "booth", merge=True,
         seats=[{"at": [s_ * .625, .485, .27], "size": [1.0, 1.2, .5]} for s_ in (-1, 1)]),
     K + "dole": cupboard(), K + "dough": dough_table(), K + "scales": scales_table(), K + "tools": tool_board(), K + "level": prop([], script=SCRIPT + "level"),
     K + "plan": plan_frame(), K + "scope": scope(), K + "card": card_stand(),
@@ -271,7 +272,7 @@ def place():
     put("lectern", "lectern", 18.45, QUIET - .3, -90)
     put("book", "book", 18.45, QUIET - .3, -90, 1.045)
     put("quiet_kneeler", "kneeler", 18.2, -10.55, -90)
-    for i, (x, z) in enumerate(((16.75, -8.95), (16.75, -9.6), (16.75, -10.25), (17.5, -10.45))):
+    for i, (x, z) in enumerate(((16.75, -9.35), (16.75, -9.98), (16.75, -10.6), (17.45, -10.6))):
         put(f"quiet_chair_{i + 1}", "chair", x, z, 90)
     # The guilds
     put("guild_altar", "altar_guild", 19.5, GUILD, -90)
@@ -308,5 +309,8 @@ def view(name, level, x, z, yaw, pitch, y=1.67, **k):
 
 
 VIEWS = [view("nave", 76, 12.4, 3.0, 0, 6), view("pendulum", 76, 13.9, -3.4, 25, -14), view("clock", 76, 12.0, -10.2, -5, 8), view("clock_reading", 76, 12.4, -11, 0, 5, station="Generated/Props/TranseptClock/Station", use=True),
-    view("lamps", 76, 16.2, -2.4, 300, -4), view("mariners", 76, 16.0, -6.3, 296, 4), view("quiet", 76, 16.2, -9.6, 285, -6), view("booth", 76, 17.9, -9.9, 190, -4), view("guild", 76, 16.1, -12.2, 305, -8),
+    view("procession", 76, 12.4, -11, 0, 5, station="Generated/Props/TranseptClock/Crank", use=True, call=["advance", .4], fov=34),
+    view("rubbing", 76, 12.4, -1.2, 0, -42, station="Generated/Props/TranseptBrassMaren/Station", use=True, call=["rub_top", .62]),
+    view("book", 76, 17.4, -9.3, 270, -20, station="Generated/Props/TranseptBook/Station", use=True),
+    view("lamps", 76, 16.0, -1.9, 285, -4), view("mariners", 76, 15.9, -5.9, 282, 6), view("quiet", 76, 16.2, -9.6, 285, -6), view("booth", 76, 17.9, -9.9, 190, -4), view("guild", 76, 16.1, -12.2, 305, -8),
     view("brass", 76, 12.4, -1.2, 0, -42), view("rail", 76, 9.35, -12.0, 60, -8), view("bridge", 77, 11.2, -14.3, 192, -12), view("gallery", 77, 8.9, -10.4, 30, -2), view("scope", 77, 12.6, -14.1, 215, 24)]
