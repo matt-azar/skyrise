@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/white_room/bath_shoes.gd" id="ext_1"]
+
+[node name="WrBathShoes" type="StaticBody3D" unique_id=1537398366]
+script = ExtResource("ext_1")

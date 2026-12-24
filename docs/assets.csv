@@ -1269,3 +1269,12 @@ art/sounds/loop_white_room_capsule_carrier.ogg,"A carrier wave that breathes, ma
 art/sounds/loop_white_room_capsule_table.ogg,"Dinner over a radio, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_white_room_capsule_static.ogg,"Radio static, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_white_room_capsule_hum.ogg,"The capsule's fan, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_cutlery.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_drawer.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_knock.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_lather.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_lid.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_razor.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_robe.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_splash.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_teeth.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
