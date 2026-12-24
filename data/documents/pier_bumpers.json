@@ -1,0 +1,14 @@
+{
+  "cars": {"name": "the mechanic's card", "style": "typed", "size": [0.15, 0.205], "paper": "dccfa8", "pages": [[
+    {"title": "CARS 3 to 58", "center": true}, {"small": "Grease weekly. Net current OFF first.", "center": true}, {"line": true},
+    {"columns": [["7", "Pulls left"], ["19", "New rubber '58"], ["31", "Horn never fitted"], ["44", "Not on my list"]]}, {"gap": 6},
+    {"hand": "44 keeps away from people. Can't catch it to grease it. Runs fine.  W.O. 1961"},
+    {"hand": "Greased all. 44 was done already.  W.O. 1987", "color": "3a3a3a"}]]},
+  "cups": {"name": "the mechanic's card", "style": "typed", "size": [0.15, 0.2], "paper": "dccfa8", "pages": [[
+    {"title": "TEA PARTY", "center": true}, {"small": "Staple cracked cups. Do not replace.", "center": true}, {"line": true},
+    {"columns": [["Staples used", "214"], ["Cups lost", "0"], ["Pot", "Leans. Let it."]]}, {"gap": 6},
+    {"hand": "Small table laid again this morning. Washed the cup, put it back.  W.O. 1974"},
+    {"hand": "Laid again. Left it.  W.O. 1975", "color": "3a3a3a"}]]},
+  "place": {"name": "the place card", "style": "note", "size": [0.11, 0.068], "paper": "e6dcc4", "pages": [[
+    {"gap": 60}, {"hand": "Ivy", "points": 230, "center": true}]]}
+}
