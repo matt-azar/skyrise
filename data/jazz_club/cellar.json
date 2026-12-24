@@ -1,0 +1,158 @@
+{
+ "wines": [
+  {
+   "name": "Clos du Monte-Charge",
+   "year": "1911",
+   "place": "Bourgogne",
+   "glass": "#1c3022",
+   "seal": "#7a2018",
+   "wine": "#5a1420",
+   "style": "tower",
+   "ink": "#4a1c18",
+   "paper": "#e2d5b2",
+   "label": "This label says Clos du Monte-Charge, Burgundy, 1911.",
+   "taste": "It tastes of cherries and iron."
+  },
+  {
+   "name": "Vieux Parapluie",
+   "year": "1921",
+   "place": "Bordeaux Supérieur",
+   "glass": "#20342a",
+   "seal": "#18203f",
+   "wine": "#641826",
+   "style": "umbrella",
+   "ink": "#1c2440",
+   "paper": "#ddd3ba",
+   "label": "This label says Vieux Parapluie, Bordeaux, 1921.",
+   "taste": "It tastes of black currants and wet slate."
+  },
+  {
+   "name": "Château Presque",
+   "year": "1904",
+   "place": "Premier Cru Médoc",
+   "glass": "#2c2414",
+   "seal": "#96802c",
+   "wine": "#4a1018",
+   "style": "chateau",
+   "ink": "#30261c",
+   "paper": "#e6dab6",
+   "label": "This label says Château Presque, Médoc, 1904.",
+   "taste": "It is smooth and dry, and the taste fades quickly."
+  },
+  {
+   "name": "Moselmond",
+   "year": "1893",
+   "place": "Spätlese",
+   "glass": "#4a3a16",
+   "seal": "#c8c4b4",
+   "wine": "#d9b648",
+   "style": "moon",
+   "ink": "#2a3a30",
+   "paper": "#e4dcc0",
+   "label": "This label says Moselmond, Spätlese, 1893.",
+   "taste": "It is sweet, and tastes of honey."
+  },
+  {
+   "name": "The Widow Lark",
+   "year": "1919",
+   "place": "Champagne Brut",
+   "glass": "#16261c",
+   "seal": "#b08a30",
+   "wine": "#e6cf86",
+   "style": "lark",
+   "ink": "#6a2c1c",
+   "paper": "#ece2c4",
+   "label": "This label says The Widow Lark, champagne, 1919.",
+   "taste": "It is dry, and tastes of toast and apples."
+  },
+  {
+   "name": "Rosso di Mezzanotte",
+   "year": "1926",
+   "place": "Vino da Tavola",
+   "glass": "#1e1a22",
+   "seal": "#8a2f24",
+   "wine": "#3e0c16",
+   "style": "clock",
+   "ink": "#5a1a1a",
+   "paper": "#d8ccac",
+   "label": "This label says Rosso di Mezzanotte, Italy, 1926.",
+   "taste": "It tastes of plums and tobacco."
+  },
+  {
+   "name": "Quinta da Tia Zulmira",
+   "year": "1880",
+   "place": "Porto",
+   "glass": "#14181a",
+   "seal": "#2a2a2c",
+   "wine": "#5a1c10",
+   "style": "fan",
+   "ink": "#3a2a4a",
+   "paper": "#dccfaa",
+   "label": "This label says Quinta da Tia Zulmira, port, 1880.",
+   "taste": "It is sweet, and tastes of figs and walnuts."
+  },
+  {
+   "name": "Hudson Sherry Style",
+   "year": "1932",
+   "place": "For Church Use Only",
+   "glass": "#3a3a2a",
+   "seal": "#5a5a54",
+   "wine": "#a8662a",
+   "style": "bell",
+   "ink": "#1a1a1c",
+   "paper": "#d9d2c0",
+   "label": "This label says Hudson Sherry Style, 1932. It was sold for church use.",
+   "taste": "It is sweet and thin, and tastes of raisins."
+  }
+ ],
+ "bins": [
+  {
+   "name": "The Commodore",
+   "bottles": 9,
+   "thing": "",
+   "inside": "There are nine bottles of claret, and a card that says, “One bottle a night.”"
+  },
+  {
+   "name": "Mrs. Abernathy",
+   "bottles": 3,
+   "thing": "tins",
+   "inside": "There are three bottles of port behind six tins of soup."
+  },
+  {
+   "name": "Judge Tate",
+   "bottles": 5,
+   "thing": "cards",
+   "inside": "There are five bottles and a stack of other members’ calling cards."
+  },
+  {
+   "name": "The Misses Quill",
+   "bottles": 7,
+   "thing": "",
+   "inside": "There are seven bottles of homemade elderberry wine."
+  },
+  {
+   "name": "Dr. Penhallow",
+   "bottles": 2,
+   "thing": "mug",
+   "inside": "There are two bottles and a shaving mug."
+  },
+  {
+   "name": "J. Ostrander",
+   "bottles": 0,
+   "thing": "bowler",
+   "inside": "There is no wine here. There is a bowler hat, with a card dated 1934."
+  },
+  {
+   "name": "Miss Van Loon",
+   "bottles": 4,
+   "thing": "shoes",
+   "inside": "There are four bottles of champagne and a pair of dancing shoes."
+  },
+  {
+   "name": "Vacant",
+   "bottles": 0,
+   "thing": "",
+   "inside": "This bin is empty."
+  }
+ ]
+}
