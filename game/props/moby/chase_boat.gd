@@ -44,7 +44,7 @@ func _ready() -> void:
 	process_priority = -2 # Before the seat, which is before the player's camera.
 	_view_home = pivot(BOAT)
 	_view_home.rotation.y = -PI / 2.0 # Her bow is to the east.
-	seat = PierSeat.add(self, "Lower for the white whale", "", Vector3(2.3, 1.9, 0.55), Vector3(0, 0.95, -0.13), _view_home, MobyChaseRig.STERN_EYE)
+	seat = PierSeat.add(self, "Lower for the white whale", "", Vector3(2.3, 1.9, 0.55), Vector3(0, 0.95, -0.13), _view_home, MobyChaseRig.STERN_EYE, 180.0)
 	seat.name = "Station"
 	seat.began.connect(_lower)
 	seat.finished.connect(_come_back)
@@ -65,7 +65,13 @@ static func is_done(from: Node, day: int) -> bool:
 
 ## Goes straight to a moment of a day, with the boat already on the open sea. The
 ## station must be in use. Pictures and tests call it, and it needs no dev mode.
-func jump(day: int, beat: StringName, after := 0.0) -> bool:
+## `still` stops the clock there. The beat "lowering" is the way down.
+func jump(day: int, beat: StringName, after := 0.0, still := false) -> bool:
+	set_process(not still)
+	if beat == &"lowering":
+		_since = after
+		_process(0.0)
+		return _state == LOWERING
 	if _state == LOWERING:
 		_put_out(day)
 	if hunt == null:
@@ -232,7 +238,8 @@ func _come_back() -> void:
 	_falls.clear()
 	if not is_inside_tree() or is_queued_for_deletion():
 		return
-	Captions.hush(self)
+	if is_instance_valid(Captions._shown) and Captions._shown.is_inside_tree(): # Not made anew while the game closes
+		Captions.hush(self)
 	var ship := Pequod.of(self)
 	if ship != null:
 		ship.tell(&"returned")

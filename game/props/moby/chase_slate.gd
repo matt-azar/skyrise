@@ -15,11 +15,11 @@ var _choice: Interactable
 
 
 func _ready() -> void:
-	words("Lowering for him", 0.040, Vector3(0, 0.485, FACE), CHALK, "hand")
+	words("Lowering for him", 0.046, Vector3(0, 0.485, FACE), CHALK, "hand")
 	box(Vector3(0.36, 0.0025, 0.001), Vector3(0, 0.452, FACE), "#a9aaa4 r0.95")
 	for day: int in [1, 2, 3]:
 		var y := 0.505 - 0.105 * day
-		var label := words(NAMES[day], 0.050, Vector3(-0.135, y, FACE), CHALK, "hand")
+		var label := words(NAMES[day], 0.060, Vector3(-0.135, y, FACE), CHALK, "hand")
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_names.append(label)
 		var whale := part(_chalk_whale(), Vector3(0.150, y - 0.004, FACE))

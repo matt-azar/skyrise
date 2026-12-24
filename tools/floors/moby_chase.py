@@ -29,13 +29,13 @@ def place():
 def moment(name, day, beat, after, look=0, tip=0):
     """A picture out on the open sea, taken `after` seconds into a beat. +look is to the right."""
     return {"name": name, "level": 55, "at": [-2, 1.67, 12.4], "yaw": 180, "pitch": 0, "station": "Generated/Props/ChaseBoat/Station",
-            "use": True, "call": ["jump", day, beat, after], "look": [look, tip]}
+            "use": True, "call": ["jump", day, beat, after, True], "look": [look, tip]}
 
 
 VIEWS = [
     {"name": "deck", "level": 55, "at": [-2.6, 1.67, 11.0], "yaw": 190, "pitch": -12},
     {"name": "slate", "level": 55, "at": [-4.3, 1.62, 12.1], "yaw": 188, "pitch": -8},
-    moment("first_row", 1, "row", 12), moment("first_beside", 1, "beside", 28, 60), moment("first_flukes", 1, "sounds", 7, 30),
+    moment("lowering", 1, "lowering", 2.4), moment("first_row", 1, "row", 12), moment("first_beside", 1, "beside", 28, 60), moment("first_flukes", 1, "sounds", 7, 30),
     moment("first_jaw", 1, "jaw", 6, 0, 15), moment("first_night", 1, "night", 24, -40),
     moment("second_breach", 2, "breaches", 8.5), moment("second_ride", 2, "ride", 9), moment("second_swim", 2, "swim", 6),
     moment("third_row", 3, "row", 20, -30), moment("third_rises", 3, "rises", 3), moment("third_vortex", 3, "vortex", 14),
