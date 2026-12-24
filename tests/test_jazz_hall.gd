@@ -112,12 +112,15 @@ func test_jazz_hall_spot_finds_somebody() -> void:
 	check(is_equal_approx(spot.pan, way) and spot.gel == 1 and spot.is_open, "the spot forgot how it stood")
 
 
+# At real speed: the band keeps the time of its recordings.
 func test_jazz_hall_dancing_on_the_beat() -> void:
 	var lesson := await _enter("HallLesson") as LullHallDance
 	for which: int in 2:
 		var station := await _start(lesson, -4.7, 7.2)
 		await _key(KEY_1 if which == 0 else KEY_2)
 		equal(lesson.dance, which, "dance")
+		var band := LullBand.of(lesson)
+		check(band != null and band.playing, "the band sat this one out")
 		var steps: Array = LullHallDance.DANCES[which].steps
 		var total: int = steps.size() * int(LullHallDance.DANCES[which].figures)
 		var done := 0
@@ -128,6 +131,9 @@ func test_jazz_hall_dancing_on_the_beat() -> void:
 			await press(LullHallDance.KEYS[int(steps[done % steps.size()][1])])
 			done += 1
 		await wait_until(func() -> bool: return not station.in_use(), 6.0, "the end of the dance")
+		if band != null:
+			equal(band.tune, LullHallDance.DANCES[which].tune, "the band's tune")
+			band.stop()
 		var id: String = LullHallDance.DANCES[which].id
 		check(int(lesson.best.get(id, 0)) > total * 0.8, "%s: only %s of %d in time" % [id, lesson.best.get(id, 0), total])
 	var saved: Dictionary = JSON.parse_string(JSON.stringify(lesson.capture()))

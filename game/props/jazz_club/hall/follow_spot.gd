@@ -15,14 +15,14 @@ const IRIS := Vector2(1.5, 7.0)
 const MOUSE := 0.0011
 const DWELL := 1.3
 const HINT := "[Mouse]  Aim      [W] [S]  Iris      [Q]  Gel      [E]  Shutter      [Esc]  Climb down"
-## Anything in this group is taken for a microphone. Without one, the middle of the stage is.
+## Anything in this group is taken for a microphone. Without one, where the singer stands is.
 const MICROPHONES := &"jazz_club_microphone"
 const DANCING := Rect2(-3.1, 7.7, 5.6, 4.4)
 
 var is_open := false
 var gel := 0
 var iris := 3.6
-var pan := 1.292
+var pan := 1.362
 var tilt := 0.055
 ## What it last got an answer from: "microphone", "floor", "ball" or "".
 var answered := ""
@@ -136,7 +136,7 @@ func microphone() -> Vector3:
 	var found := get_tree().get_first_node_in_group(MICROPHONES) as Node3D
 	if found != null:
 		return found.global_position + Vector3.UP * 1.3
-	return _plan().global_transform * Vector3(4.0, 1.9, 11.0)
+	return _plan().global_transform * Vector3(3.62, 1.9, 9.75)
 
 
 func _watch(delta: float) -> void:

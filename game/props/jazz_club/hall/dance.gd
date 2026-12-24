@@ -12,13 +12,13 @@ extends Prop
 const DANCES: Array[Dictionary] = [
 	{
 		"id": "foxtrot", "name": "The foxtrot", "health": "The brisk walk", "tempo": 112.0, "length": 6, "figures": 8, "turn": 90.0, "turning": [3.5, 6.0], "bounce": 0.012, "sway": 0.022,
-		"loop": "loop_jazz_hall_foxtrot", "tune": "after_youve_gone",
+		"loop": "loop_jazz_hall_foxtrot", "tune": "st_louis_blues",
 		"steps": [[0, 0, [0, -0.62]], [2, 0, [0, -0.62]], [4, 1, [-0.32, 0]], [5, 2, [0.32, 0]]],
 		"say": "Slow, slow, quick quick. Forward, forward, left, right.",
 	},
 	{
 		"id": "lindy", "name": "The Lindy hop", "health": "Vigorous turning", "tempo": 168.0, "length": 8, "figures": 9, "turn": 180.0, "turning": [4.0, 6.5], "bounce": 0.045, "sway": 0.04,
-		"loop": "loop_jazz_hall_lindy", "tune": "nobody_blues",
+		"loop": "loop_jazz_hall_lindy", "tune": "after_youve_gone",
 		"steps": [[0, 3, [0, 0.34]], [1, 0, [0, -0.34]], [2, 1, [-0.26, 0]], [3, 1, [-0.26, 0]], [4, 0, [0, -0.4]], [5, 3, [0, 0.4]], [6, 2, [0.26, 0]], [7, 2, [0.26, 0]]],
 		"say": "Rock back, step up. Left, left. In, out, and around. Right, right.",
 	},
