@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 7b172741e338967ec8f1cdca35406725 as bb49857c6a3246d6a40090973e58d690
+
+[ext_resource type="PackedScene" path="res://art/models/rome_tiber_garland_long/rome_tiber_garland_long.glb" id="ext_1"]
+
+[node name="RomeTiberSwag" type="StaticBody3D" unique_id=2135140207]
+
+[node name="RomeTiberGarlandLong0" parent="." unique_id=1860932260 instance=ExtResource("ext_1")]

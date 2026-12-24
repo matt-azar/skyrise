@@ -1,0 +1,108 @@
+{
+  "lines": {
+    "trade": {
+      "voice": "bm_daniel",
+      "text": "But what trade art thou? Answer me directly.",
+      "speed": 1.05
+    },
+    "knave": {
+      "voice": "bm_daniel",
+      "text": "What trade, thou knave? Thou naughty knave, what trade?",
+      "speed": 1.05
+    },
+    "cobbler": {
+      "voice": "am_eric",
+      "text": "Thou art a cobbler, art thou?",
+      "speed": 1.05
+    },
+    "shop": {
+      "voice": "am_eric",
+      "text": "But wherefore art not in thy shop today? Why dost thou lead these men about the streets?",
+      "speed": 1.05
+    },
+    "saucy": {
+      "voice": "bm_daniel",
+      "text": "What mean’st thou by that? Mend me, thou saucy fellow!",
+      "speed": 1.05
+    },
+    "hence": {
+      "voice": "am_eric",
+      "text": "Hence! home, you idle creatures, get you home. Is this a holiday?",
+      "speed": 1.05
+    },
+    "blocks": {
+      "voice": "bm_daniel",
+      "text": "You blocks, you stones, you worse than senseless things!",
+      "speed": 1.05
+    },
+    "dream": {
+      "voice": "am_puck",
+      "text": "I dreamt tonight that I did feast with Caesar, And things unluckily charge my fantasy.",
+      "effect": "tape"
+    },
+    "name": {
+      "voice": "am_adam",
+      "text": "What is your name?"
+    },
+    "whither": {
+      "voice": "af_nova",
+      "text": "Whither are you going?"
+    },
+    "dwell": {
+      "voice": "am_echo",
+      "text": "Where do you dwell?"
+    },
+    "married": {
+      "voice": "af_kore",
+      "text": "Are you a married man or a bachelor?"
+    },
+    "directly": {
+      "voice": "af_nova",
+      "text": "Answer every man directly."
+    },
+    "truly": {
+      "voice": "am_echo",
+      "text": "Ay, and truly, you were best."
+    },
+    "fools": {
+      "voice": "af_nova",
+      "text": "That’s as much as to say they are fools that marry; you’ll bear me a bang for that, I fear."
+    },
+    "friend": {
+      "voice": "am_adam",
+      "text": "As a friend, or an enemy?"
+    },
+    "matter": {
+      "voice": "af_nova",
+      "text": "That matter is answered directly."
+    },
+    "briefly": {
+      "voice": "af_kore",
+      "text": "For your dwelling, briefly."
+    },
+    "sir": {
+      "voice": "am_echo",
+      "text": "Your name, sir, truly."
+    },
+    "pieces": {
+      "voice": "am_adam",
+      "text": "Tear him to pieces! He’s a conspirator."
+    },
+    "verses": {
+      "voice": "af_kore",
+      "text": "Tear him for his bad verses, tear him for his bad verses."
+    },
+    "no_matter": {
+      "voice": "af_kore",
+      "text": "It is no matter, his name’s Cinna; pluck but his name out of his heart, and turn him going."
+    },
+    "brands": {
+      "voice": "am_echo",
+      "text": "Tear him, tear him! Come; brands, ho! firebrands. To Brutus’, to Cassius’; burn all."
+    },
+    "door": {
+      "voice": "bf_lily",
+      "text": "We gave at the triumph."
+    }
+  }
+}

@@ -26,6 +26,7 @@ OTHER_NAMES = {
     "mall": ["food_court", "food"],
     "theater": ["kinema", "trick", "feature"],
     "tv_studio": ["tv"],
+    "julius_caesar": ["rome"],
     "yellow": ["liminal"], # The balloon on all six liminal floors.
 }
 # These run after any change, because every floor can break them.

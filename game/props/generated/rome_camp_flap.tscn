@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6b30e91701b67b1281d7688f263dadd8 as bfd81fa2250b174f996ad54cfe648de1
+
+[ext_resource type="Script" path="res://game/props/rome/camp_flap.gd" id="ext_1"]
+
+[node name="RomeCampFlap" type="StaticBody3D" unique_id=881717355]
+script = ExtResource("ext_1")

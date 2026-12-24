@@ -1,0 +1,28 @@
+{
+  "lines": {
+    "dare": { "voice": "bm_george", "text": "Dar’st thou, Cassius, now\nLeap in with me into this angry flood,\nAnd swim to yonder point?" },
+    "plunged": { "voice": "bm_daniel", "text": "Upon the word,\nAccoutred as I was, I plunged in,\nAnd bade him follow: so indeed he did.", "say": "Upon the word, accoutred as I was, I plungèd in, and bade him follow: so indeed he did." },
+    "torrent": { "voice": "bm_daniel", "text": "The torrent roar’d, and we did buffet it\nWith lusty sinews, throwing it aside\nAnd stemming it with hearts of controversy.", "say": "The torrent roared, and we did buffet it with lusty sinews, throwing it aside, and stemming it with hearts of controversy." },
+    "help": { "voice": "bm_george", "text": "Help me, Cassius, or I sink!", "speed": 1.15 },
+    "aeneas": { "voice": "bm_daniel", "text": "So from the waves of Tiber\nDid I the tired Caesar.", "say": "so from the waves of Tiber did I the tired Caesar." },
+    "god": { "voice": "bm_daniel", "text": "And this man\nIs now become a god; and Cassius is\nA wretched creature", "say": "And this man is now become a god. And Cassius is a wretched creature." },
+    "disrobe": { "voice": "am_eric", "text": "Disrobe the images,\nIf you do find them deck’d with ceremonies.", "say": "Disrobe the images, if you do find them decked with ceremonies." },
+    "may_we": { "voice": "am_michael", "text": "May we do so?\nYou know it is the feast of Lupercal.", "say": "May we do so? You know it is the feast of Loopercal." },
+    "no_matter": { "voice": "am_eric", "text": "It is no matter; let no images\nBe hung with Caesar’s trophies.", "say": "It is no matter. Let no images be hung with Caesar's trophies." },
+    "feathers": { "voice": "am_eric", "text": "These growing feathers pluck’d from Caesar’s wing\nWill make him fly an ordinary pitch", "say": "These growing feathers, plucked from Caesar's wing, will make him fly an ordinary pitch." },
+    "stones": { "voice": "am_michael", "text": "You blocks, you stones, you worse than senseless things!" },
+    "silence": { "voice": "am_fenrir", "text": "Marullus and Flavius, for pulling scarfs off Caesar’s images, are put to silence.", "say": "Marullus and Flavius, for pulling scarfs off Caesar's images, are put to silence." },
+    "casca_1": { "voice": "am_fenrir", "text": "He put it by with the back of his hand, thus; and then the people fell a-shouting." },
+    "casca_2": { "voice": "am_fenrir", "text": "Then he put it by again: but, to my thinking, he was very loath to lay his fingers off it." },
+    "casca_3": { "voice": "am_fenrir", "text": "And still, as he refus’d it, the rabblement hooted, and clapp’d their chopt hands, and threw up their sweaty night-caps", "say": "And still, as he refused it, the rabblement hooted, and clapped their chopped hands, and threw up their sweaty night-caps." },
+    "casca_fell": { "voice": "am_fenrir", "text": "He swooned, and fell down at it. And for mine own part, I durst not laugh, for fear of opening my lips and receiving the bad air." },
+    "beware_1": { "voice": "am_onyx", "speed": 0.85, "text": "Beware the Ides of March." },
+    "beware_2": { "voice": "am_onyx", "speed": 0.68, "text": "Beware the Ides of March.", "say": "Beware... the Ides... of March." },
+    "beware_3": { "voice": "am_onyx", "speed": 1.05, "effect": "far", "text": "Beware the Ides of March.", "say": "Beware! The Ides of March!" },
+    "are_come": { "voice": "bm_george", "text": "The Ides of March are come." },
+    "not_gone": { "voice": "am_onyx", "speed": 0.8, "text": "Ay, Caesar; but not gone.", "say": "Aye, Caesar. But not gone." },
+    "glass": { "voice": "bm_daniel", "text": "I, your glass,\nWill modestly discover to yourself\nThat of yourself which you yet know not of.", "say": "I, your glass, will modestly discover to yourself, that of yourself which you yet know not of." },
+    "names": { "voice": "bm_daniel", "text": "Write them together, yours is as fair a name;\nSound them, it doth become the mouth as well", "say": "Write them together, yours is as fair a name. Sound them, it doth become the mouth as well." },
+    "stand": { "voice": "bm_george", "text": "Stand you directly in Antonius’ way,\nWhen he doth run his course.", "say": "Stand you directly in Antonius' way, when he doth run his course." }
+  }
+}

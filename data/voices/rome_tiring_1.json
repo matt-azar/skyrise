@@ -1,0 +1,77 @@
+{
+	"lines": {
+		"1_1_1": {
+			"voice": "am_michael",
+			"text": "Hence! home, you idle creatures, get you home."
+		},
+		"1_1_2": {
+			"voice": "am_puck",
+			"text": "Truly, sir, to wear out their shoes, to get myself into more work."
+		},
+		"1_1_3": {
+			"voice": "am_puck",
+			"text": "But\nindeed, sir, we make holiday to see Caesar",
+			"say": "But indeed, sir, we make holiday to see Caesar"
+		},
+		"1_1_4": {
+			"voice": "am_eric",
+			"text": "You blocks, you stones, you worse than senseless things!"
+		},
+		"1_1_5": {
+			"voice": "am_michael",
+			"text": "They vanish tongue-tied in their guiltiness."
+		},
+		"1_2_1": {
+			"voice": "am_onyx",
+			"text": "Beware the Ides of March.",
+			"speed": 0.85
+		},
+		"1_2_2": {
+			"voice": "bm_george",
+			"text": "He is a dreamer; let us leave him. Pass."
+		},
+		"1_2_3": {
+			"voice": "bm_lewis",
+			"text": "What means this shouting? I do fear the people\nChoose Caesar for their king.",
+			"say": "What means this shouting? I do fear the people Choose Caesar for their king."
+		},
+		"1_2_4": {
+			"voice": "bm_daniel",
+			"text": "Why, man, he doth bestride the narrow world\nLike a Colossus",
+			"say": "Why, man, he doth bestride the narrow world Like a Colossus"
+		},
+		"1_2_5": {
+			"voice": "bm_daniel",
+			"text": "The fault, dear Brutus, is not in our stars,\nBut in ourselves, that we are underlings.",
+			"say": "The fault, dear Brutus, is not in our stars, But in ourselves, that we are underlings."
+		},
+		"1_2_6": {
+			"voice": "am_fenrir",
+			"text": "there was a crown offer’d him; and being offer’d him, he put it by\nwith the back of his hand, thus",
+			"say": "there was a crown offered him; and being offered him, he put it by with the back of his hand, thus"
+		},
+		"1_2_7": {
+			"voice": "bm_george",
+			"text": "Yond Cassius has a lean and hungry look;\nHe thinks too much: such men are dangerous.",
+			"say": "Yond Cassius has a lean and hungry look; He thinks too much: such men are dangerous."
+		},
+		"1_3_1": {
+			"voice": "am_fenrir",
+			"text": "Against the Capitol I met a lion,\nWho glared upon me, and went surly by",
+			"say": "Against the Capitol I met a lion, Who glared upon me, and went surly by"
+		},
+		"1_3_2": {
+			"voice": "bm_daniel",
+			"text": "And why should Caesar be a tyrant then?"
+		},
+		"1_3_3": {
+			"voice": "bm_daniel",
+			"text": "He were no lion, were not Romans hinds."
+		},
+		"1_3_4": {
+			"voice": "am_fenrir",
+			"text": "And I will set this foot of mine as far\nAs who goes farthest.",
+			"say": "And I will set this foot of mine as far As who goes farthest."
+		}
+	}
+}

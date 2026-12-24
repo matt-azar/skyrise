@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 63a8056cc5779faac23aa2b3a2f0ab48 as 5bf2fdf6accd3f11275a777d3dc26a1b
+
+[ext_resource type="Script" path="res://game/props/rome/brutus_egg.gd" id="ext_1"]
+
+[node name="RomeBrutusEgg" type="StaticBody3D" unique_id=1990923967]
+script = ExtResource("ext_1")

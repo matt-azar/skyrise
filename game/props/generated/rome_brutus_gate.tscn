@@ -1,0 +1,43 @@
+[gd_scene format=3]
+; built from 5461f5fdba38f5f1d7d67b7e05bdbf0d as d578b6c6641627605d9f9f307b815c14
+
+[ext_resource type="Material" path="res://art/materials/rome_timber.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/brutus_gate.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 65)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.19999999, 2.8999999, 0.099999994)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.19999999, 2.8999999, 0.099999994)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(32, 36)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.7, 0.19999999, 0.14)
+
+[node name="RomeBrutusGate" type="StaticBody3D" unique_id=1276047341]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.45, 0.12)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.45, 0.12)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.45, 0.12)
+mesh = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.45, 0.12)
+shape = SubResource("box_3")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8999999, 0.13)
+mesh = SubResource("box_2")

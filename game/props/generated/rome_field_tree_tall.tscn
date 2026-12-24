@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from abf94b686624115505c09a8555db8b35 as aaa92343a2b4a7001efa9590c501a8ad
+
+[ext_resource type="PackedScene" path="res://art/models/rome_field_tree/rome_field_tree.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.26, 2, 0.26)
+
+[node name="RomeFieldTreeTall" type="StaticBody3D" unique_id=699792616]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("box_1")
+
+[node name="RomeFieldTree1" parent="." unique_id=1146886970 instance=ExtResource("ext_1")]
+
+[node name="leaning" parent="RomeFieldTree1" index="0" unique_id=886084650]
+visible = false
+
+[node name="broken" parent="RomeFieldTree1" index="1" unique_id=1929047981]
+visible = false
+
+[editable path="RomeFieldTree1"]

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 30fc7be506a80bd80fca5686165ffb4e as dde330134244a02102997d2c86521b74
+
+[ext_resource type="Script" path="res://game/props/rome/caesar_hanging.gd" id="ext_1"]
+
+[node name="RomeCaesarHanging" type="StaticBody3D" unique_id=2027183218]
+script = ExtResource("ext_1")

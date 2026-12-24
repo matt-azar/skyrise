@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4930c2368cd7cc890abe153e2681560d as 3ad861f6badd862e64a5b3880e3345ab
+
+[ext_resource type="Script" path="res://game/props/rome/tiber_flat_words.gd" id="ext_1"]
+
+[node name="RomeTiberFlatWords" type="StaticBody3D" unique_id=623048307]
+script = ExtResource("ext_1")

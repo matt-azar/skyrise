@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 42d3ed64e7854fdbbf6321c30ec958ec as dcdac04c4f29dc1d93cb2de9d09f996c
+
+[ext_resource type="Script" path="res://game/props/rome/caesar_door.gd" id="ext_1"]
+
+[node name="RomeCaesarDoor" type="StaticBody3D" unique_id=1409533418]
+script = ExtResource("ext_1")

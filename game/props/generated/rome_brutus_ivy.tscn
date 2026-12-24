@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 316e2e5ebf665d5c95f3cc8c1f524f4e as 8900ab7952fbf8efc367a40ca81598f6
+
+[ext_resource type="Script" path="res://game/props/rome/brutus_tree.gd" id="ext_1"]
+
+[node name="RomeBrutusIvy" type="StaticBody3D" unique_id=1990928836]
+script = ExtResource("ext_1")

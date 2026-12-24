@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5d5072d2d0a83e59ae410ef51cf34802 as 6e852320a950da93661e86e579c2dedf
+
+[ext_resource type="Script" path="res://game/props/rome/forum_crowd.gd" id="ext_1"]
+
+[node name="RomeForumCrowd" type="StaticBody3D" unique_id=1895993999]
+script = ExtResource("ext_1")

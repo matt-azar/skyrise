@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f20078346f1384f1107cbba44ce3dcff as 2ea3213d6f7a0c1d8d5c8eee8542b439
+
+[ext_resource type="Script" path="res://game/props/rome/street_painted.gd" id="ext_1"]
+
+[node name="RomeStreetPainted" type="StaticBody3D" unique_id=803669187]
+script = ExtResource("ext_1")

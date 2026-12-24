@@ -1,0 +1,435 @@
+{
+	"seventy": {
+		"name": "a letter from Rome",
+		"style": "letter",
+		"paper": "d9c9a2",
+		"size": [
+			0.2,
+			0.27
+		],
+		"pages": [
+			[
+				{
+					"text": "To Marcus Brutus, at Sardis."
+				},
+				{
+					"gap": 8
+				},
+				{
+					"text": "Young Octavius and Mark Antony come down upon you with a mighty power. They are for Philippi."
+				},
+				{
+					"text": "There are lists on the doors here, and a price beside each name. Seventy Senators are dead of it."
+				},
+				{
+					"text": "Cicero was one."
+				},
+				{
+					"gap": 10
+				},
+				{
+					"small": "I would not write back."
+				}
+			]
+		]
+	},
+	"hundred": {
+		"name": "Messala's letter",
+		"style": "letter",
+		"paper": "cfbe95",
+		"size": [
+			0.2,
+			0.27
+		],
+		"pages": [
+			[
+				{
+					"text": "Messala, greetings."
+				},
+				{
+					"gap": 8
+				},
+				{
+					"text": "The same news you will have from others, but count again. It is a hundred Senators, not seventy."
+				},
+				{
+					"text": "There is something else, about the lady Portia. I do not know who ought to say it, so I have said it to you."
+				},
+				{
+					"gap": 10
+				},
+				{
+					"hand": "Has he had any letters from her? Do not ask him in company.",
+					"points": 42
+				}
+			]
+		]
+	},
+	"pella": {
+		"name": "the case of Lucius Pella",
+		"style": "letter",
+		"paper": "d9c9a2",
+		"size": [
+			0.2,
+			0.27
+		],
+		"pages": [
+			[
+				{
+					"title": "LUCIUS PELLA"
+				},
+				{
+					"line": true
+				},
+				{
+					"text": "For taking bribes here of the Sardians."
+				},
+				{
+					"gap": 6
+				},
+				{
+					"text": "Proved. Noted. Dismissed."
+				},
+				{
+					"text": "Cassius has written on his behalf, twice."
+				},
+				{
+					"gap": 12
+				},
+				{
+					"hand": "I know the man. C.",
+					"points": 46
+				},
+				{
+					"hand": "So do the Sardians. B.",
+					"points": 46,
+					"color": "6a1f1a"
+				}
+			]
+		]
+	},
+	"orders": {
+		"name": "orders for the watch",
+		"style": "plain",
+		"paper": "cbb88c",
+		"ink": "2f2119",
+		"accent": "7a2219",
+		"size": [
+			0.25,
+			0.22
+		],
+		"pages": [
+			[
+				{
+					"title": "THE WATCH",
+					"center": true,
+					"points": 54
+				},
+				{
+					"line": true
+				},
+				{
+					"text": "1. One word a night. Choose it at the board.",
+					"points": 31
+				},
+				{
+					"text": "2. Carry it round by lantern. There are four posts.",
+					"points": 31
+				},
+				{
+					"text": "3. Do not shout it.",
+					"points": 31
+				},
+				{
+					"text": "4. Nobody is to be let in to see the generals, least of all poets.",
+					"points": 31
+				}
+			]
+		]
+	},
+	"tag": {
+		"name": "baggage list",
+		"style": "plain",
+		"paper": "cbb88c",
+		"ink": "2f2119",
+		"accent": "7a2219",
+		"size": [
+			0.2,
+			0.2
+		],
+		"pages": [
+			[
+				{
+					"title": "MESS OF EIGHT",
+					"points": 52
+				},
+				{
+					"line": true
+				},
+				{
+					"text": "Pot, 1. Tent, 1. Mule, 1."
+				},
+				{
+					"text": "Stakes, 16. Spades, 8."
+				},
+				{
+					"text": "Patience, none left."
+				},
+				{
+					"hand": "Who has my other sandal?",
+					"points": 46
+				}
+			]
+		]
+	},
+	"refusal": {
+		"name": "a letter from Cassius",
+		"style": "letter",
+		"paper": "d9c9a2",
+		"size": [
+			0.2,
+			0.27
+		],
+		"pages": [
+			[
+				{
+					"text": "To Brutus."
+				},
+				{
+					"gap": 8
+				},
+				{
+					"text": "I regret that the sum you ask for cannot be sent. My own legions are waiting on theirs."
+				},
+				{
+					"text": "I do not deny you. I only do not send it."
+				},
+				{
+					"gap": 8
+				},
+				{
+					"text": "Your brother,"
+				},
+				{
+					"text": "Cassius"
+				},
+				{
+					"gap": 10
+				},
+				{
+					"hand": "He was but a fool that brought this. Or he was not.",
+					"points": 42,
+					"color": "6a1f1a"
+				}
+			]
+		]
+	},
+	"surgeon": {
+		"name": "the surgeon's note",
+		"style": "plain",
+		"paper": "cbb88c",
+		"ink": "2f2119",
+		"accent": "7a2219",
+		"size": [
+			0.18,
+			0.2
+		],
+		"pages": [
+			[
+				{
+					"title": "TO MY ASSISTANT",
+					"points": 48
+				},
+				{
+					"line": true
+				},
+				{
+					"text": "Seven tools. Seven loops.",
+					"points": 33
+				},
+				{
+					"text": "Boil them, whatever the priest says.",
+					"points": 33
+				},
+				{
+					"text": "Roll up fifty more bandages. Then, if it's quiet, roll up fifty more.",
+					"points": 33
+				}
+			]
+		]
+	},
+	"book": {
+		"name": "book",
+		"style": "letter",
+		"paper": "dccda6",
+		"size": [
+			0.17,
+			0.235
+		],
+		"pages": [
+			[
+				{
+					"gap": 170
+				},
+				{
+					"title": "ON KEEPING STILL",
+					"center": true,
+					"points": 74
+				},
+				{
+					"line": true
+				},
+				{
+					"text": "A book for the evening",
+					"center": true,
+					"points": 42
+				}
+			],
+			[
+				{
+					"title": "I. Of doors"
+				},
+				{
+					"text": "Shut the door before you read. A man who reads with the door open is not reading. He is waiting.",
+					"points": 42
+				},
+				{
+					"text": "If there is no door, sit with your back to something.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"title": "II. Of quarrels"
+				},
+				{
+					"text": "Have them before supper. An angry man eats fast and sleeps badly, and a forgiven one does neither.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"text": "It does not matter who began. It matters who pours.",
+					"points": 42
+				},
+				{
+					"gap": 20
+				},
+				{
+					"title": "III. Of money"
+				},
+				{
+					"text": "There is not enough. Go on to the next chapter.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"title": "IV. Of noises"
+				},
+				{
+					"text": "A tent makes eleven noises. Learn them, and you will not get up for any of them.",
+					"points": 42
+				},
+				{
+					"text": "Rope. Canvas. The pole. The lamp. The boy asleep.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"text": "The horses. The guard. The other guard. Rain, or its absence. The fire.",
+					"points": 42
+				},
+				{
+					"text": "And your own chair.",
+					"points": 42
+				},
+				{
+					"text": "If there is a twelfth, count again.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"title": "V. Of the dead"
+				},
+				{
+					"text": "They are owed nothing further. Every school agrees on this.",
+					"points": 42
+				},
+				{
+					"text": "It is a great comfort to the schools.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"text": "Nor do they come back. What would they come back for? They have heard the speeches.",
+					"points": 42
+				},
+				{
+					"text": "Keep your eyes on the page.",
+					"points": 42
+				},
+				{
+					"gap": 60
+				},
+				{
+					"hand": "wait for the page, dear. he does. Ivy",
+					"points": 44,
+					"color": "6d675c"
+				}
+			],
+			[
+				{
+					"title": "VI. Of lamps"
+				},
+				{
+					"text": "If the light fails, it is the wick. If the wick is good, it is the oil.",
+					"points": 42
+				},
+				{
+					"text": "If the oil is good, go on reading.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"text": "Do not look to see what else it might be.",
+					"points": 42
+				},
+				{
+					"gap": 40
+				},
+				{
+					"text": "A man sits in a tent, reading. It is late. The boy is asleep. He has come to this line.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"text": "He knows the noises. He has counted them.",
+					"points": 42
+				},
+				{
+					"gap": 30
+				},
+				{
+					"text": "There are twelve.",
+					"points": 42
+				}
+			],
+			[
+				{
+					"gap": 330
+				},
+				{
+					"text": "He does not look up.",
+					"points": 42,
+					"center": true
+				}
+			]
+		]
+	}
+}

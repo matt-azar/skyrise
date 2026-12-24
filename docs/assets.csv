@@ -2933,7 +2933,6 @@ art/pictures/white_room/music.jpg,"Music and Dance, 1740s",https://clevelandart.
 art/pictures/white_room/see_saw.jpg,"The See-Saw, c. 1723–27",https://clevelandart.org/art/1948.176.4,Nicolas Lancret,CC0
 art/pictures/white_room/swing.jpg,"The Swing, c. 1723–27, with the ropes left out",https://clevelandart.org/art/1948.176.5,Nicolas Lancret,CC0
 art/pictures/white_room/vineyard.jpg,"The Vineyard, c. 1723–27",https://clevelandart.org/art/1948.176.3,Nicolas Lancret,CC0
-art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_white_room_behind_cutlery.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_white_room_behind_program.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_white_room_behind_waltz.ogg,"The first waltz of The Blue Danube (1866), played by tools/audio/white_room_behind.py",Made for Skyrise,Johann Strauss II; arranged for Skyrise,"Own work (public domain composition, published 1867)"
@@ -2983,6 +2982,60 @@ art/sounds/white_room_suite_cane.ogg,"A cane on the floor, made by tools/audio/w
 art/sounds/white_room_suite_tip.ogg,"A wine glass rocking and rolling, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
 art/textures/white_room_attempts/dust.png,Footprints in dust drawn by tools/white_room/attempts_dust.py,Made for Skyrise,Skyrise,Own work
 art/white_room_behind/*.jpg,"The makers' plans, questions and labels, drawn by tools/assets/white_room_behind.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_paving/,cobblestone_floor_08,https://polyhaven.com/a/cobblestone_floor_08,Rob Tuytel,CC0
+art/textures/rome_plaster/,red_plaster_weathered,https://polyhaven.com/a/red_plaster_weathered,Amal Kumar,CC0
+art/textures/rome_mosaic/,marble_mosaic_tiles,https://polyhaven.com/a/marble_mosaic_tiles,Amal Kumar,CC0
+art/textures/rome_roof/,clay_roof_tiles_02,https://polyhaven.com/a/clay_roof_tiles_02,Amal Kumar,CC0
+art/textures/rome_earth/,dirt_floor,https://polyhaven.com/a/dirt_floor,eye-candy.xyz,CC0
+art/textures/rome_grass/,withered_grass,https://polyhaven.com/a/withered_grass,Charlotte Baglioni,CC0
+art/textures/rome_blocks/,large_sandstone_blocks_01,https://polyhaven.com/a/large_sandstone_blocks_01,Rob Tuytel,CC0
+art/models/lion_head/,lion_head,https://polyhaven.com/a/lion_head,Tina,CC0
+art/models/bull_head/,bull_head,https://polyhaven.com/a/bull_head,Tina,CC0
+art/models/ornate_medieval_dagger/,ornate_medieval_dagger,https://polyhaven.com/a/ornate_medieval_dagger,Sofia Pahaoja,CC0
+art/models/brass_goblets/,brass_goblets,https://polyhaven.com/a/brass_goblets,Tina,CC0
+art/models/brass_vase_02/,brass_vase_02,https://polyhaven.com/a/brass_vase_02,Rico Cilliers,CC0
+art/models/ceramic_vase_02/,ceramic_vase_02,https://polyhaven.com/a/ceramic_vase_02,James Ray Cock,CC0
+art/models/ceramic_vase_04/,ceramic_vase_04,https://polyhaven.com/a/ceramic_vase_04,James Ray Cock,CC0
+art/models/folding_wooden_stool/,folding_wooden_stool,https://polyhaven.com/a/folding_wooden_stool,Ulan Cabanilla,CC0
+art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
+art/models/treasure_chest/,treasure_chest,https://polyhaven.com/a/treasure_chest,Rico Cilliers,CC0
+art/models/stone_fire_pit/,stone_fire_pit,https://polyhaven.com/a/stone_fire_pit,Sebastian Platen,CC0
+art/models/rome_*/,"Veiled marble figures and a covered bier made by tools/rome/statues.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_*.ogg,"Thunder and fire made by tools/audio/rome.py",Made for Skyrise,Skyrise,Own work
+data/julius_caesar/play.json,"Julius Caesar, cut into scenes by tools/rome/play.py",https://www.gutenberg.org/ebooks/1522,William Shakespeare,Public domain
+art/voices/rome_forum*/,"The speeches over Caesar and the citizens' answers, spoken by tools/audio/voices.py with Kokoro voices",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_forum_*.ogg,"The Forum's crowd, footsteps, water and bell made by tools/audio/rome_forum.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_street_cat/,"A sleeping cat made by tools/rome/street_cat.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_street_*.ogg,"Sounds of the street in Rome made by tools/audio/rome_street.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_street/,"Lines from Julius Caesar and one of our own, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_tiber_*/,"Scarfs, reliefs, garlands, a coronet, reeds and a boat made by tools/rome/tiber_models.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_tiber_*.ogg,"The river, the crowd and the race made by tools/audio/rome_tiber.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_brutus/,"Fruit trees, grass, ivy, cloaks, hats and fruit grown by tools/rome/brutus_models.py",Made for Skyrise,Skyrise,Own work
+art/pictures/rome_brutus/,"Letters in several hands written by tools/rome/brutus_letters.py, and the garden table and calendar drawn by brutus_boards.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_brutus_*.ogg,"The orchard, the clock and the street behind the door, made by tools/audio/rome_brutus.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_brutus/,"Lines of the play, spoken by kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_capitol_*/,"Empty cloaks and Caesar's mantle made by tools/rome/capitol_cloth.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_capitol/,"Floor medallion, lantern figures and drawings of portents made by tools/rome/capitol_pictures.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_capitol_*.ogg,"Sounds of the Capitol made by tools/audio/rome_capitol.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_capitol*/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
+art/textures/rome_caesar/,"Frescoes, mosaics, a map and a calendar for Caesar's house, painted by tools/rome/caesar_art.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_caesar_cloak/,"An empty cloak lying on a couch, made by tools/rome/caesar_cloak.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_caesar_*.ogg,"The sounds of Caesar's house, made by tools/audio/rome_caesar.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_camp/,"Tents, flaps, cloth, a shield and the ghost made by tools/rome/camp_cloth.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_camp/,"Brutus's map, the sea's outline and the painted shield made by tools/rome/camp_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_camp_*.ogg,"The lute, the horns, dice, drill and night sounds made by tools/audio/rome_camp.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_camp*/,"Lines from Julius Caesar and the camp, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_field_*/,"Trees, ravens, camp pieces and the ground of the field, made by tools/rome/field_models.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_field_ground/,Where the grass is worn away. Made by tools/rome/field_models.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_field_*.ogg,"Wind, horns, drums, hooves and crows made by tools/audio/rome_field.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_field*/,"Lines of the play, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_heavens_*.ogg,"Sounds of the storm and star machines made by tools/audio/rome_heavens.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_heavens/*.ogg,"Lines of the play and the prompter, spoken by a synthetic voice (tools/audio/voices.py)",Made for Skyrise,Skyrise,Own work
+art/textures/rome_heavens/*.jpg,"Stage cloths painted by tools/rome/heavens_cloths.py",Made for Skyrise,Skyrise,Own work
+data/julius_caesar/heavens_stars.json,"Places of 342 bright stars, typed in for tools/rome/heavens_stars.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_tiring/,"The toy theater's painted scenery, drawn by tools/rome/tiring_flats.py",Made for Skyrise,Skyrise,Own work
+art/sounds/rome_tiring_*.ogg,Made by tools/audio/rome_tiring.py,Made for Skyrise,Skyrise,Own work
+art/voices/rome_tiring*/,"The toy theater's lines and the prompter, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_table_bird.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_table_blow.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_table_burp.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
@@ -2993,3 +3046,4 @@ art/sounds/haunted_table_sigh.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
+art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work

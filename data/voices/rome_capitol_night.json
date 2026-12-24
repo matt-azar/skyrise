@@ -1,0 +1,15 @@
+{
+  "lines": {
+    "bosom": { "voice": "bm_daniel", "text": "And, thus unbraced, Casca, as you see, Have bar’d my bosom to the thunder-stone;", "say": "And, thus unbraced, Casca, as you see, have bared my bosom to the thunder-stone." },
+    "flash": { "voice": "bm_daniel", "text": "And when the cross blue lightning seem’d to open The breast of heaven, I did present myself Even in the aim and very flash of it.", "say": "And when the cross blue lightning seemed to open the breast of heaven, I did present myself even in the aim and very flash of it." },
+    "pleasing": { "voice": "bm_daniel", "text": "A very pleasing night to honest men." },
+    "lion": { "voice": "am_fenrir", "text": "Against the Capitol I met a lion, Who glared upon me, and went surly by," },
+    "owl": { "voice": "am_fenrir", "text": "And yesterday the bird of night did sit, Even at noonday upon the marketplace, Hooting and shrieking." },
+    "hand": { "voice": "am_fenrir", "text": "Which did flame and burn Like twenty torches join’d, and yet his hand, Not sensible of fire remain’d unscorch’d.", "say": "Which did flame and burn like twenty torches joined, and yet his hand, not sensible of fire, remained unscorched." },
+    "men": { "voice": "am_fenrir", "text": "Men, all in fire, walk up and down the streets." },
+    "accent_marsh": { "voice": "ff_siwis", "text": "Et tu, Brute?", "say": "Ett too, Brootay?", "effect": "radio", "speed": 0.8 },
+    "accent_relay": { "voice": "jm_kumo", "text": "Et tu, Brute?", "say": "Et too, Bruteh?", "effect": "far", "speed": 0.75 },
+    "accent_school": { "voice": "af_sky", "text": "Et tu, Brute?", "say": "Et TOO, Bruty?", "speed": 1.15 },
+    "accent_unborn": { "voice": "bf_lily", "text": "Et tu, Brute?", "say": "Et too, Broo-tay?", "effect": "slow", "speed": 0.7 }
+  }
+}

@@ -4,6 +4,7 @@
   "height": 3.75,
   "underground": true,
   "walls_hide": true,
+  "light_detail": 0.8,
   "rooms": [
     {"id": "long_n1", "rect": [-43.4, 8.4, -20, 10], "floor": "deep_flags", "ceiling": "deep_vault", "height": 4.45, "storey": 1},
     {"id": "long_n2", "rect": [-16.4, 8.4, 40, 10], "floor": "deep_flags", "ceiling": "deep_vault", "height": 4.45, "storey": 1},

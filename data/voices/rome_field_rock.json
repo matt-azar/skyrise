@@ -1,0 +1,16 @@
+{
+  "lines": {
+    "rest": {"voice": "bm_lewis", "text": "Come, poor remains of friends, rest on this rock."},
+    "clitus": {"voice": "am_adam", "text": "What, I, my lord? No, not for all the world."},
+    "dardanius": {"voice": "am_liam", "text": "Shall I do such a deed?"},
+    "volumnius": {"voice": "am_eric", "text": "That’s not an office for a friend, my lord."},
+    "strato": {"voice": "am_onyx", "text": "Give me your hand first. Fare you well, my lord."},
+    "true_to_me": {"voice": "bm_lewis", "text": "My heart doth joy, that yet in all my life\nI found no man but he was true to me."},
+    "night": {"voice": "bm_lewis", "text": "Night hangs upon mine eyes; my bones would rest,\nThat have but labour’d to attain this hour."},
+    "noblest": {"voice": "bm_fable", "text": "This was the noblest Roman of them all."},
+    "gentle": {"voice": "bm_fable", "text": "His life was gentle, and the elements\nSo mix’d in him that Nature might stand up\nAnd say to all the world, “This was a man!”"},
+    "virtue": {"voice": "am_michael", "text": "According to his virtue let us use him\nWith all respect and rites of burial."},
+    "field_to_rest": {"voice": "am_michael", "text": "So call the field to rest, and let’s away,\nTo part the glories of this happy day."},
+    "hour": {"voice": "bm_lewis", "text": "I know my hour is come.", "speed": 0.85}
+  }
+}

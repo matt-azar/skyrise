@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e57dd1048cb4dcc6e4965d36932941ac as 50efee32b86c2a5d0b1a97ba1fb561b3
+
+[ext_resource type="Script" path="res://game/props/rome/capitol_hand.gd" id="ext_1"]
+
+[node name="RomeCapitolHand" type="StaticBody3D" unique_id=1301564302]
+script = ExtResource("ext_1")
