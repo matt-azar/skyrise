@@ -534,7 +534,7 @@ VIEWS = [
     _view("maze_in", _a[0], _a[1], -60), _view("maze_deep", _b[0], _b[1], 25),
     _view("barrel", -2.6, -13.25, -90, -4), _view("tilted", 2.6, -12.0, -80, 2), _view("tilted_back", 6.6, -13.6, 125, -8, 2.5), _view("tilted_sink", 4.4, -12.2, 195, -12, 2.2),
     _view("bridge", 0.9, -11.2, 155, -8), _view("jets", 0.9, -7.0, 125, -10), _view("bridge_north", -0.3, -6.0, 0, -8),
-    _view("parlor", 7.4, -5.6, 60, 6), _view("parlor_door", 5.2, -6.2, 0, 14), _view("parlor_west", 5.6, -9.2, 120, 10), _view("small_door", 7.0, -9.2, 25, -35, 1.2),
+    _view("parlor", 7.4, -5.6, 60, 6), _view("parlor_door", 5.2, -6.2, 0, 14), _view("parlor_west", 5.6, -9.2, 120, 10), _view("small_door", 7.2, -9.3, 2, -48, 1.15), _view("small_door_near", 7.12, -9.75, 0, -12, 0.35),
     _view("hall", -6.6, 2.0, 160, 2), _view("hall_south", -6.6, 13.6, 25, 2), _view("sailor", -9.0, 1.45, 153, -4, 1.6),
     _view("mirror_tall", -8.0, 4.6, 90, -4), _view("mirror_squat", -8.0, 6.6, 90, -4), _view("mirror_true_first", -7.6, 8.9, 90, -4), _view("mirror_true", -7.6, 8.9, 90, -4), _view("mirror_wavy", -8.0, 10.6, 90, -4), _view("mirror_over", -7.6, 12.6, 90, -4),
 ]
