@@ -1,0 +1,636 @@
+{
+ "boatman": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "WHEN I CAME THERE WAS A ROCK AND THE NOISE OF THE SEA.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "I ASK ONLY A SEAT NEAR THE DOOR.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "mason": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "THE BOATMAN ROWED ME OVER WITH MY TOOLS ON MY KNEES.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "I SET THE FIRST STONE WHERE HE USED TO SIT.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "abbess": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "I WAS CARRIED TO A FONT THE MASON HAD NOT FINISHED. IT LEAKED.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "I BURIED HIM MYSELF, AND KEPT THE ROOF FUND.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "carpenter": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "THE ABBESS PAID ME IN EELS.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "I BUILT HER A GOOD SHIP AND TURNED IT OVER. YOU ARE UNDER IT.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "founder": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "I WAS A CHILD UNDER THE NEW OAK ROOF AND THOUGHT IT TOO QUIET.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "I CAST EIGHT BELLS. IT IS NOT QUIET NOW.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "THE BELLS BROUGHT ME IN, AND I STAYED TO SEE TO THE LAMP.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "I KNEW THE OTHER FIVE BY THEIR STONE FACES. I AM THE LAST WHO DID.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "vergers": {
+  "name": "the floor stone",
+  "style": "plaque",
+  "size": [
+   0.9,
+   1.5
+  ],
+  "paper": "6f6a60",
+  "ink": "2b2824",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 120
+    },
+    {
+     "text": "HERE LIE",
+     "center": true,
+     "points": 60
+    },
+    {
+     "text": "ELEVEN VERGERS",
+     "center": true,
+     "points": 74
+    },
+    {
+     "text": "OF THIS CHURCH",
+     "center": true,
+     "points": 60
+    },
+    {
+     "gap": 60
+    },
+    {
+     "text": "THEY ALL KNEW WHERE THE KEYS WERE",
+     "center": true,
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "ropes": {
+  "name": "the floor stone",
+  "style": "plaque",
+  "size": [
+   0.9,
+   1.5
+  ],
+  "paper": "6f6a60",
+  "ink": "2b2824",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 120
+    },
+    {
+     "text": "A RINGER",
+     "center": true,
+     "points": 74
+    },
+    {
+     "gap": 40
+    },
+    {
+     "text": "COUNTED ALOUD FOR SIXTY YEARS",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "AND STOPPED ON AN EVEN NUMBER",
+     "center": true,
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "cat": {
+  "name": "the small stone",
+  "style": "plaque",
+  "size": [
+   0.45,
+   0.34
+  ],
+  "paper": "6f6a60",
+  "ink": "2b2824",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 30
+    },
+    {
+     "text": "A CAT",
+     "center": true,
+     "points": 84
+    },
+    {
+     "text": "SHE CAUGHT WHAT SHE COULD",
+     "center": true,
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "calling": {
+  "name": "Tolliver's note",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "One sprig of rosemary each, please, in the order they lived.",
+     "points": 56
+    },
+    {
+     "hand": "They won't tell you their names. They only say what they remember, and that is enough to go on.",
+     "points": 56
+    },
+    {
+     "hand": "Whoever goes first, goes first. They notice.",
+     "points": 56
+    },
+    {
+     "hand": "T.",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "lamp": {
+  "name": "the lamp card",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "SAINT MAREN'S LAMP",
+     "center": true,
+     "points": 48
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "1. Trim the wick."
+    },
+    {
+     "text": "2. Fill it with oil."
+    },
+    {
+     "text": "3. Give it a flame."
+    },
+    {
+     "text": "Tools are on the table by the boat. Put them back."
+    },
+    {
+     "hand": "It has never been out, so don't worry if it looks out.  T.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "coins": {
+  "name": "the card",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "text": "FOREIGN COINS",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "Take one. They are no use to the roof fund, and the spring isn't fussy.",
+     "center": true,
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "spring": {
+  "name": "the plumber's report",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "RE: WATER, LEVEL 75",
+     "points": 40
+    },
+    {
+     "text": "Traced the wet to the bird on the east wall. Took the bird off. There is no pipe behind it. Put the bird back."
+    },
+    {
+     "text": "Tank on 76 is dry, and has been since it was put in."
+    },
+    {
+     "text": "Tested the water. It is salt, a little. It is also very good."
+    },
+    {
+     "text": "No charge."
+    },
+    {
+     "hand": "It started eleven days after the last stone went up. I built it a basin.  O. Lund",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "ledger": {
+  "name": "the treasury book",
+  "style": "letter",
+  "size": [
+   0.42,
+   0.3
+  ],
+  "paper": "e2d6b8",
+  "pages": [
+   [
+    {
+     "title": "THE TREASURY OF SAINT MAREN",
+     "center": true,
+     "points": 38
+    },
+    {
+     "line": 1
+    },
+    {
+     "columns": [
+      [
+       "Two cups, one plate, one jug",
+       "silver"
+      ],
+      [
+       "Twelve boats, eleven with lights",
+       "silver"
+      ],
+      [
+       "The end of a rope",
+       "beyond price"
+      ],
+      [
+       "A drop of oil",
+       "still frozen"
+      ],
+      [
+       "An oar pin",
+       "found, 1391"
+      ],
+      [
+       "Three crowns",
+       "kelp"
+      ],
+      [
+       "One bell, from the quay at Sund",
+       "worn out"
+      ]
+     ],
+     "points": 26
+    }
+   ],
+   [
+    {
+     "title": "LENT, AND RETURNED",
+     "center": true,
+     "points": 38
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Crown, small. To a child, for a pageant. Returned with a second crown.",
+     "points": 26
+    },
+    {
+     "text": "Oar pin. To a widow, for one night. Returned dry.",
+     "points": 26
+    },
+    {
+     "text": "Bell. Asked for by nobody. Heard on December 13. Found where it was.",
+     "points": 26
+    },
+    {
+     "hand": "Checked, all here. I check it because I like to.  T.",
+     "points": 38
+    }
+   ]
+  ]
+ },
+ "crowns": {
+  "name": "the card",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.11
+  ],
+  "pages": [
+   [
+    {
+     "text": "CROWNS FOR DECEMBER 13",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "New ones are plaited each year. You may try the blue cushion's.",
+     "center": true,
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "bell": {
+  "name": "the plaque",
+  "style": "plaque",
+  "size": [
+   0.36,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE HARBOR BELL OF SUND",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "Rung from dusk until morning, one midwinter night, by Maren, who kept the lamp.",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Please ring it. It was not made to be looked at.",
+     "center": true,
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "drawing": {
+  "name": "Lund's drawing",
+  "style": "blueprint",
+  "size": [
+   0.46,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "ONE ARCH, LEFT OVER",
+     "points": 36
+    },
+    {
+     "text": "Seven stones. Number toward you.",
+     "points": 28
+    },
+    {
+     "text": "Low numbers climb the LEFT side, lowest at the foot. High numbers climb the RIGHT, highest at the foot. The two sides may go up in any order.",
+     "points": 28
+    },
+    {
+     "text": "88 closes it. Last, from above. Then knock out the wedges.",
+     "points": 28
+    },
+    {
+     "text": "THE BAR GOES UNDER THE NUMBER. A 66 on its head is a 99, and so on. I have lost a week to this.",
+     "points": 28
+    },
+    {
+     "hand": "O. Lund",
+     "points": 40,
+     "color": "dce8f2"
+    }
+   ]
+  ]
+ },
+ "manifest": {
+  "name": "the packing list",
+  "style": "typed",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "SUND TO NEW YORK, 1911",
+     "points": 38
+    },
+    {
+     "columns": [
+      [
+       "Crates sent",
+       "11,214"
+      ],
+      [
+       "Crates arrived",
+       "11,214"
+      ],
+      [
+       "Crates opened",
+       "11,197"
+      ],
+      [
+       "Stones left over",
+       "7"
+      ],
+      [
+       "Teacups left over",
+       "4"
+      ],
+      [
+       "Birds left over",
+       "1"
+      ]
+     ]
+    },
+    {
+     "text": "The builders regret that the cathedral is finished and that these are not in it."
+    },
+    {
+     "hand": "It is standing. Leave it alone.  O.L.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "lantern": {
+  "name": "the card",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.11
+  ],
+  "pages": [
+   [
+    {
+     "text": "One lantern. It lights the way for one, or for two who get along.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "pendulum": {
+  "name": "the card on the pendulum",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE PENDULUM",
+     "center": true,
+     "points": 48
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "A brass bob on 42 feet of wire. One swing out and back takes a little over 7 seconds."
+    },
+    {
+     "text": "Nothing turns it. It keeps to one line, and the floor turns under it, because the earth does. In New York that is 9.8 degrees an hour."
+    },
+    {
+     "text": "The lever by the ring lets an hour go by in a minute, for people with trains to catch."
+    }
+   ],
+   [
+    {
+     "title": "TO SET IT GOING",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "1. Draw the bob back to the post."
+    },
+    {
+     "text": "2. Tie it there with thread."
+    },
+    {
+     "text": "3. Burn the thread."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Never just let go. However still your hand is, it gives a push, and the bob will remember it."
+    },
+    {
+     "hand": "I have tried. It does.   Tolliver",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "clock": {
+  "name": "how to read the clock",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE GREAT DIAL",
+     "center": true,
+     "points": 46
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Gold hand: the sun. Noon is at the top and midnight at the bottom."
+    },
+    {
+     "text": "Silver hand: the moon. When the two hands meet, the moon is new. When they are opposite, it is full."
+    },
+    {
+     "text": "Blue wheel: the stars. The sun's hand crosses the sign the sun is in."
+    },
+    {
+     "text": "The wheel goes round 366 times a year, the sun 365. Nobody has ever found the missing turn."
+    }
+   ],
+   [
+    {
+     "title": "THE CORNERS",
+     "center": true,
+     "points": 46
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Common hours, the moon's age, the day of the year, and the tide at Sund."
+    },
+    {
+     "text": "The red mark is December 13, Saint Maren's day."
+    },
+    {
+     "text": "The crank lets the boats out by hand. Count them, and wait for the last."
+    },
+    {
+     "hand": "The tide is right. I telephoned.   T.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "brasses": {
+  "name": "a card about the brasses",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE BRASSES",
+     "center": true,
+     "points": 48
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Six are set in this floor. You may walk on them. Everybody has."
+    },
+    {
+     "text": "To take a rubbing, lay paper on the brass and rub it with wax. The metal comes up dark and the cuts stay white."
+    },
+    {
+     "text": "Finished rubbings hang on this rail."
+    },
+    {
+     "hand": "One has lost its metal. Rub it anyway.   T.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "booth": {
+  "name": "the notice on the booth",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "LISTENING",
+     "center": true,
+     "points": 56
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Sit on the left to be heard.",
+     "center": true
+    },
+    {
+     "text": "Sit on the right to hear somebody.",
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Nobody keeps a list.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "lamps": {
+  "name": "a note about the lamps",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "One lamp for each boat.",
+     "points": 62
+    },
+    {
+     "hand": "The Homeward's never stays in. Light it anyway. I do, every evening.",
+     "points": 56
+    },
+    {
+     "hand": "Tolliver",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "mariners": {
+  "name": "a notice about the ships",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE MARINERS' CHAPEL",
+     "center": true,
+     "points": 40
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Sailors who came home made these ships and hung them here. It was the usual way to say thank you."
+    },
+    {
+     "text": "The little white one was not made by a sailor. It has nobody in it. It was here before the others."
+    },
+    {
+     "text": "Paper is by the harbor. Boats that sink are mended on Mondays."
+    }
+   ]
+  ]
+ },
+ "dole": {
+  "name": "the card in the bread cupboard",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "title": "TWELVE LOAVES",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "For whoever is hungry. There is nothing to sign.",
+     "center": true
+    },
+    {
+     "small": "The Guild of Bakers",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "scope": {
+  "name": "the list of the bosses",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "SEVEN BOSSES",
+     "center": true,
+     "points": 46
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Carved for the people who would never see them."
+    },
+    {
+     "text": "The lamp\nThe frost\nThe dark harbor\nThe rope\nThe eleven\nThe morning\nThe ringing"
+    },
+    {
+     "small": "The first is by the crossing. The last is over your head."
+    }
+   ]
+  ]
+ },
+ "scales": {
+  "name": "the guild's card on the scales",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.19
+  ],
+  "pages": [
+   [
+    {
+     "title": "A BAKER'S DOZEN",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "The brass weight is twelve honest loaves. Loaves are not always honest.",
+     "center": true
+    },
+    {
+     "text": "Short weight was a fine. So bakers put in one more.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "level": {
+  "name": "a note on the mason's level",
+  "style": "note",
+  "size": [
+   0.15,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Give the line a push. When it stops, the floor is right.",
+     "points": 56
+    },
+    {
+     "hand": "Same every year. It is the building round it that moves.",
+     "points": 52
+    },
+    {
+     "hand": "Osric Lund",
+     "points": 52
+    }
+   ]
+  ]
+ }
+}

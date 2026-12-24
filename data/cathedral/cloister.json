@@ -1,0 +1,37 @@
+{
+  "news": {
+    "arrived": "I have come to visit. I hope that is all right.",
+    "organ": "The great organ has been played.",
+    "wind": "The organ has its wind again.",
+    "tune": "The pipe that wandered is back in tune.",
+    "candle": "A candle has been lit.",
+    "labyrinth": "Somebody walked to the middle and back.",
+    "font": "The names in the font book are mended.",
+    "evensong": "The choir came in, and nearly together.",
+    "altar": "The high altar is dressed.",
+    "pendulum": "The pendulum is swinging. The earth still turns.",
+    "clock": "The procession has been round the clock.",
+    "brass": "Somebody took a rubbing of a brass. The brass did not mind.",
+    "garden": "The garden has been watered. Go and see.",
+    "incense": "The thurible is lit. That smell is only incense.",
+    "crypt": "Somebody called on the founders.",
+    "lamp": "Maren’s lamp has been seen to.",
+    "spring": "The spring is running.",
+    "echo": "The echo organ has had its answer.",
+    "bells": "The last change has been rung.",
+    "clockwork": "The great clock is wound.",
+    "carillon": "The bells were played by hand. You will have heard.",
+    "window": "There is a new window.",
+    "scribe": "The scribe’s page is finished.",
+    "handbells": "The handbells were rung, and in order.",
+    "carving": "There is a new stone in the roof."
+  },
+  "motions": [
+    { "year": "1911", "text": "That the cathedral be taken down, and put up again somewhere with a harbor.", "white": 38, "black": 1, "for": "Carried. The black pebble asked that its objection be moved too. It is in crate 4,417.", "against": "" },
+    { "year": "1911", "text": "That every stone be numbered.", "white": 38, "black": 1, "for": "Carried. Where the numbering should start took until Thursday.", "against": "" },
+    { "year": "1913", "text": "That the sea be asked to send a representative.", "white": 20, "black": 19, "for": "Carried, thanks to you. The seat is kept damp.", "against": "Tied, thanks to you. The sea was told by letter." },
+    { "year": "1931", "text": "That an elevator is a kind of porch.", "white": 29, "black": 10, "for": "Carried. Hats may be worn in it, but not hung there.", "against": "Carried all the same. Hats may be worn in it, but not hung there." },
+    { "year": "1956", "text": "That the gargoyles be turned to face the city.", "white": 20, "black": 19, "for": "Carried, thanks to you. They had already turned.", "against": "Tied, thanks to you. Somebody will have to tell them." },
+    { "year": "Tonight", "text": "That the visitor may come again.", "white": 39, "black": 0, "for": "Carried. For once there is not one black pebble in the box.", "against": "Carried, over your objection. The chapter hopes you will reconsider." }
+  ]
+}

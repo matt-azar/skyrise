@@ -1,0 +1,87 @@
+[gd_scene format=4]
+; built from ab5161f87dcaf1fa3b48ce61b2c2b93b as 5a80d72495c5ffe313820c40513e2fb4
+
+[ext_resource type="Material" path="res://art/materials/cathedral_oak_loose.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_emblems.glb" id="ext_2"]
+
+[sub_resource type="StandardMaterial3D" id="paint_01fc8418b7"]
+resource_name = "#15161a r0.5"
+albedo_color = Color(0.08235294, 0.08627451, 0.101960786, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="box_1"]
+_surfaces = [{
+"aabb": AABB(-0.5, 0, 0, 1, 1.25, 0.03),
+"attribute_data": PackedByteArray("dNHFPh98MD900cU+hA++PhA++DsffDA/ED74O4QPvj500cU+ED74O3TRxT6yyaY+ED74OxA++DsQPvg7ssmmPqOLbj9GF90+q6pqP0YX3T6ji24/4YNPP6uqaj/hg08/dNHFPowuej900cU+hA9+PxA++DuMLno/ED74O4QPfj+ED34/dNHFPoQPfj/poos9jC56P3TRxT6MLno/6aKLPcIHXz+ED34/ZZMNP4QPfj/CB18/jC56P2WTDT+MLno/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_01fc8418b7"),
+"name": "#15161a r0.5",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAvwAAoD+PwvU8AAAAPwAAoD+PwvU8AAAAvwAAAACPwvU8AAAAPwAAAACPwvU8AAAAPwAAoD8AAAAAAAAAvwAAoD8AAAAAAAAAPwAAAAAAAAAAAAAAvwAAAAAAAAAAAAAAPwAAoD+PwvU8AAAAPwAAoD8AAAAAAAAAPwAAAACPwvU8AAAAPwAAAAAAAAAAAAAAvwAAoD8AAAAAAAAAvwAAoD+PwvU8AAAAvwAAAAAAAAAAAAAAvwAAAACPwvU8AAAAPwAAoD+PwvU8AAAAvwAAoD+PwvU8AAAAPwAAoD8AAAAAAAAAvwAAoD8AAAAAAAAAvwAAAACPwvU8AAAAPwAAAACPwvU8AAAAvwAAAAAAAAAAAAAAPwAAAAAAAAAA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-0.54, -0.04, 0, 1.08, 1.5699999, 0.049999997),
+"attribute_data": PackedByteArray("o4tuP3TRxT6ji24/ED74O6uqaj900cU+q6pqPxA++DtGF90+wgdfP+GDTz/CB18/RhfdPsomWz/hg08/yiZbP3zwAT+MLno/CB/8Powuej988AE/hA9+Pwgf/D6ED34/wgdfP8omWz/CB18/wgdfP8omWz/KJls/yiZbP8IHXz/hg08/o4tuP0YX3T6ji24/4YNPP6uqaj9GF90+q6pqP3TRxT6ji24/ED74O6OLbj900cU+q6pqPxA++Durqmo/dNHFPsIHXz8QPvg7wgdfP3TRxT7KJls/ED74O8omWz9GF90+H3wwP+GDTz8ffDA/RhfdPiebLD/hg08/J5ssP4QPfj+MLno/jC56P4wuej+ED34/hA9+P4wuej+ED34/jC56P110ET+ED34/XXQRP4wuej9lkw0/hA9+P2WTDT/CB18/4YNPPwgf/D7hg08/wgdfP+miSz8IH/w+6aJLP8IHXz8AAEA/CB/8PgAAQD/CB18/CB88Pwgf/D4IHzw/wgdfPzbZ5D7KJls/NtnkPsIHXz8QPvg7yiZbPxA++DvCB18/CB/8PsIHXz988AE/RhfdPggf/D5GF90+fPABPxA++Dvhg08/ED74O+miSz822eQ+4YNPPzbZ5D7poks/wgdfP2WTDT/CB18/XXQRP0YX3T5lkw0/RhfdPl10ET+ED34/fPABP4QPfj8IH/w+jC56P3zwAT+MLno/CB/8PoQPfj8++CA/hA9+P0YXHT+MLno/PvggP4wuej9GFx0/4YNPPzbZ5D7poks/NtnkPuGDTz8QPvg76aJLPxA++Ds22eQ+CB88PzbZ5D4AAEA/ED74OwgfPD8QPvg7AABAPx98MD8QPvg7J5ssPxA++DsffDA/NtnkPiebLD822eQ+CB88PzbZ5D4AAEA/NtnkPggfPD8QPvg7AABAPxA++Duji24/o4tuP6OLbj+rqmo/q6pqP6OLbj+rqmo/q6pqP8IHXz+ji24/wgdfP6uqaj/KJls/o4tuP8omWz+rqmo/ZZMNP22yST4++CA/dNHFPj74ID8QPvg7RhfdPm2yST588AE/dNHFPnzwAT8QPvg7RhfdPkYXHT/hg08/PvggP+GDTz9GFx0/RhfdPj74ID+ED34/J5ssP4wuej/CB18/hA9+P8IHXz+MLno/J5ssPz74ID822eQ+RhfdPkYX3T5GF90+NtnkPj74ID9GF90+"),
+"format": 34359742503,
+"index_count": 168,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYwBkAGUAZgBnAGgAZgBpAGcAagBrAGwAagBtAGsAbgBvAHAAbgBxAG8A"),
+"material": ExtResource("ext_1"),
+"name": "cathedral_oak_loose",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 114,
+"vertex_data": PackedByteArray("cD0KvwrXIzzMzEw9cD0KPwrXIzzMzEw9cD0KvwrXI73MzEw9cD0KPwrXI73MzEw9cD0KPwrXIzwAAAAxcD0KvwrXIzwAAAAxcD0KPwrXI70AAAAxcD0KvwrXI70AAAAxcD0KPwrXIzzMzEw9cD0KPwrXIzwAAAAxcD0KPwrXI73MzEw9cD0KPwrXI70AAAAxcD0KvwrXIzwAAAAxcD0KvwrXIzzMzEw9cD0KvwrXI70AAAAxcD0KvwrXI73MzEw9cD0KPwrXIzzMzEw9cD0KvwrXIzzMzEw9cD0KPwrXIzwAAAAxcD0KvwrXIzwAAAAxcD0KvwrXI73MzEw9cD0KPwrXI73MzEw9cD0KvwrXI70AAAAxcD0KPwrXI70AAAAxcD0Kv7gepT/MzEw9cD0KP7gepT/MzEw9cD0Kv1K4nj/MzEw9cD0KP1K4nj/MzEw9cD0KP7gepT8AAAAxcD0Kv7gepT8AAAAxcD0KP1K4nj8AAAAxcD0Kv1K4nj8AAAAxcD0KP7gepT/MzEw9cD0KP7gepT8AAAAxcD0KP1K4nj/MzEw9cD0KP1K4nj8AAAAxcD0Kv7gepT8AAAAxcD0Kv7gepT/MzEw9cD0Kv1K4nj8AAAAxcD0Kv1K4nj/MzEw9cD0KP7gepT/MzEw9cD0Kv7gepT/MzEw9cD0KP7gepT8AAAAxcD0Kv7gepT8AAAAxcD0Kv1K4nj/MzEw9cD0KP1K4nj/MzEw9cD0Kv1K4nj8AAAAxcD0KP1K4nj8AAAAxcD0Kv1yPoj/MzEw9R+H6vlyPoj/MzEw9cD0Kv4DC9bzMzEw9R+H6voDC9bzMzEw9R+H6vlyPoj8AAAAxcD0Kv1yPoj8AAAAxR+H6voDC9bwAAAAxcD0Kv4DC9bwAAAAxR+H6vlyPoj/MzEw9R+H6vlyPoj8AAAAxR+H6voDC9bzMzEw9R+H6voDC9bwAAAAxcD0Kv1yPoj8AAAAxcD0Kv1yPoj/MzEw9cD0Kv4DC9bwAAAAxcD0Kv4DC9bzMzEw9R+H6vlyPoj/MzEw9cD0Kv1yPoj/MzEw9R+H6vlyPoj8AAAAxcD0Kv1yPoj8AAAAxcD0Kv4DC9bzMzEw9R+H6voDC9bzMzEw9cD0Kv4DC9bwAAAAxR+H6voDC9bwAAAAxR+H6PlyPoj/MzEw9cD0KP1yPoj/MzEw9R+H6PoDC9bzMzEw9cD0KP4DC9bzMzEw9cD0KP1yPoj8AAAAxR+H6PlyPoj8AAAAxcD0KP4DC9bwAAAAxR+H6PoDC9bwAAAAxcD0KP1yPoj/MzEw9cD0KP1yPoj8AAAAxcD0KP4DC9bzMzEw9cD0KP4DC9bwAAAAxR+H6PlyPoj8AAAAxR+H6PlyPoj/MzEw9R+H6PoDC9bwAAAAxR+H6PoDC9bzMzEw9cD0KP1yPoj/MzEw9R+H6PlyPoj/MzEw9cD0KP1yPoj8AAAAxR+H6PlyPoj8AAAAxR+H6PoDC9bzMzEw9cD0KP4DC9bzMzEw9R+H6PoDC9bwAAAAxcD0KP4DC9bwAAAAxAAAAAArXwz8AAAAAcT0Kv7gepT8AAAAAcT0KP7gepT8AAAAAAAAAAArXwz8K1yM9cT0KP7gepT8K1yM9cT0Kv7gepT8K1yM9cT0Kv7gepT8AAAAAcT0KP7gepT8K1yM9cT0KP7gepT8AAAAAcT0Kv7gepT8K1yM9cT0KP7gepT8AAAAAAAAAAArXwz8K1yM9AAAAAArXwz8AAAAAcT0KP7gepT8K1yM9AAAAAArXwz8AAAAAcT0Kv7gepT8K1yM9cT0Kv7gepT8AAAAAAAAAAArXwz8K1yM9/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+///////9/AID//////38AgP//////fwCA/3//fwCAAID/f/9/AIAAgP9//38AgACAAIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/79hp5zYCzJR0WGnnNgLMlHRYaec2AsyUdFhp5zYCzJR0Z1YnNgMMqyunVic2AwyrK6dWJzYDDKsrp1YnNgMMqyu")
+}]
+blend_shape_mode = 0
+
+[node name="CathedralTranseptBoatBoard" type="StaticBody3D" unique_id=578765883]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")
+
+[node name="TranseptEmblems1" parent="." unique_id=1790294409 instance=ExtResource("ext_2")]
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 1.38, 0.035)
+
+[node name="boss_lamp" parent="TranseptEmblems1" index="0" unique_id=678504219]
+visible = false
+
+[node name="lamp" parent="TranseptEmblems1" index="1" unique_id=1480336229]
+visible = false
+
+[node name="boss_frost" parent="TranseptEmblems1" index="2" unique_id=909300543]
+visible = false
+
+[node name="frost" parent="TranseptEmblems1" index="3" unique_id=1599953097]
+visible = false
+
+[node name="boss_harbor" parent="TranseptEmblems1" index="4" unique_id=346223]
+visible = false
+
+[node name="harbor" parent="TranseptEmblems1" index="5" unique_id=1317044025]
+visible = false
+
+[node name="boss_rope" parent="TranseptEmblems1" index="6" unique_id=678735175]
+visible = false
+
+[node name="rope" parent="TranseptEmblems1" index="7" unique_id=1480567185]
+visible = false
+
+[node name="boss_eleven" parent="TranseptEmblems1" index="8" unique_id=2043023088]
+visible = false
+
+[node name="boss_morning" parent="TranseptEmblems1" index="10" unique_id=574634443]
+visible = false
+
+[node name="morning" parent="TranseptEmblems1" index="11" unique_id=1075988949]
+visible = false
+
+[node name="boss_ringing" parent="TranseptEmblems1" index="12" unique_id=349715743]
+visible = false
+
+[node name="ringing" parent="TranseptEmblems1" index="13" unique_id=851070249]
+visible = false
+
+[editable path="TranseptEmblems1"]

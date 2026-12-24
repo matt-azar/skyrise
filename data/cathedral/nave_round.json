@@ -1,0 +1,28 @@
+{
+  "where": {
+    "organ": "The organ loft, west end, level 77",
+    "wind": "The engine room, level 75",
+    "tune": "The organ workshop, level 77",
+    "candle": "Right behind you, across the nave",
+    "labyrinth": "In the floor, west end of the nave",
+    "font": "By the font, southwest corner",
+    "evensong": "The stalls, east of the crossing",
+    "altar": "The sanctuary, east end",
+    "pendulum": "The north transept",
+    "clock": "The north transept, on the wall",
+    "brass": "The north transept, in the floor",
+    "garden": "The cloister, northwest",
+    "incense": "The chapter house, behind the elevator",
+    "crypt": "Down the steps, level 75",
+    "lamp": "The crypt, level 75",
+    "spring": "The crypt, east side, level 75",
+    "echo": "The crypt. Follow the sound, level 75",
+    "bells": "The ringing room, level 78",
+    "clockwork": "The clock room, level 78",
+    "carillon": "The belfry, level 79",
+    "window": "The glass loft, level 77",
+    "scribe": "The library, level 78",
+    "handbells": "The song school, level 77",
+    "carving": "The masons' lodge, level 79"
+  }
+}

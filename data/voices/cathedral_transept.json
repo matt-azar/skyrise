@@ -1,0 +1,22 @@
+{
+  "lines": {
+    "speak_hello": {"voice": "bf_emma", "speed": 0.82, "text": "There you are. Sit as long as you like. What is it?"},
+    "speak_tired": {"voice": "bf_emma", "speed": 0.82, "text": "Then that is all you have to do here. Be tired. Somebody else has the lamp."},
+    "speak_miss": {"voice": "bf_emma", "speed": 0.82, "text": "Say the name, out loud or not. It counts either way."},
+    "speak_unkind": {"voice": "bf_emma", "speed": 0.82, "text": "You know it was, so the hard part is done. Go and be kind by the same amount."},
+    "speak_sit": {"voice": "bf_emma", "speed": 0.82, "text": "Good. That is what the seat is for."},
+    "speak_more": {"voice": "bf_emma", "speed": 0.82, "text": "Is there anything else?"},
+    "speak_there": {"voice": "bf_emma", "speed": 0.82, "text": "Somebody is. That is usually enough."},
+    "speak_do": {"voice": "bf_emma", "speed": 0.82, "text": "The next small thing. Then the one after it. She rang one pull at a time, you know."},
+    "speak_thanks": {"voice": "bf_emma", "speed": 0.82, "text": "Mind the step. It has been there six hundred years, and it still surprises people."},
+    "listen_peppermints": {"voice": "bm_lewis", "speed": 0.86, "text": "Oh. Somebody is in. It's only a small thing. I ate the last of the choirmaster's peppermints."},
+    "listen_mind": {"voice": "bm_lewis", "speed": 0.86, "text": "No. He won't, will he? That's better already."},
+    "listen_back": {"voice": "bm_lewis", "speed": 0.86, "text": "I could put two back. Yes. I'll put two."},
+    "listen_number": {"voice": "bm_lewis", "speed": 0.86, "text": "Me again. I painted a number upside down, and they built it that way. It is quite high up."},
+    "listen_holding": {"voice": "bm_lewis", "speed": 0.86, "text": "It is, isn't it? All this time. Thank you."},
+    "listen_like": {"voice": "bm_lewis", "speed": 0.86, "text": "Do you? I look for it too."},
+    "listen_quiet": {"voice": "bm_lewis", "speed": 0.86, "text": "Nothing to tell today. I just like it when there's somebody on that side. Do you mind?"},
+    "listen_glad": {"voice": "bm_lewis", "speed": 0.86, "text": "That's all right, then."},
+    "listen_nothing": {"voice": "bm_lewis", "speed": 0.86, "text": "No, you're right. It sounds smaller, said out loud."}
+  }
+}

@@ -1,0 +1,414 @@
+{
+ "rules": {
+  "name": "the rules for the blowers",
+  "style": "plaque",
+  "size": [
+   0.42,
+   0.56
+  ],
+  "pages": [
+   [
+    {
+     "title": "TO THOSE WHO BLOW",
+     "center": true,
+     "points": 58
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "One pulls the first lever, then the second, then the third. Never two at once."
+    },
+    {
+     "text": "Let each bellows sink by itself. It knows how."
+    },
+    {
+     "text": "Watch the pointer. If it falls below the red mark in a psalm, the whole church will turn round."
+    },
+    {
+     "text": "No whistling."
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Put up in 1911. The blower was fitted in 1926, and the levers were kept oiled in case.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "switch": {
+  "name": "a card by the switch",
+  "style": "note",
+  "size": [
+   0.2,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Up is on.",
+     "points": 64
+    },
+    {
+     "hand": "It takes a moment, then the big lid floats up. That is the wind.",
+     "points": 50
+    },
+    {
+     "hand": "If the lights go, three levers, one after another. I have done it alone. I would not call it music, but nobody noticed.",
+     "points": 46
+    },
+    {
+     "hand": "Tolliver",
+     "points": 52
+    }
+   ]
+  ]
+ },
+ "tally": {
+  "name": "the blowers' tally",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "STROKES",
+     "center": true,
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Ordinary Sunday",
+       "1,100"
+      ],
+      [
+       "Easter",
+       "1,940"
+      ],
+      [
+       "Saint Maren's Day",
+       "2,300"
+      ],
+      [
+       "Mr. Quill practicing",
+       "too many"
+      ]
+     ],
+     "points": 32
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Two men, or three boys, or Hester Vane."
+    },
+    {
+     "hand": "He plays the last hymn slower when he knows I'm on the levers. H.V.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "tuning": {
+  "name": "a note on tuning",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "title": "ONE OF THEM WANDERS",
+     "center": true,
+     "points": 44
+    },
+    {
+     "text": "The church was cold on Tuesday, and one of these eight has slipped. Sound each with the true pipe. If the two agree you hear one note. If not, it throbs."
+    },
+    {
+     "text": "Tap the slide. Slower throbbing is closer. When it stops, take your hand away. The heat of your hand will move it again."
+    },
+    {
+     "small": "The candle knows before you do. Watch it."
+    },
+    {
+     "hand": "A. Quill",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "swell": {
+  "name": "a card on the chest",
+  "style": "note",
+  "size": [
+   0.18,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "hand": "The slats: shut for prayers, open for weddings.",
+     "points": 54
+    },
+    {
+     "hand": "The little wooden tails under the chest are the notes. Look when somebody plays.",
+     "points": 48
+    },
+    {
+     "hand": "A.S.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "drawing": {
+  "name": "the drawing of the case",
+  "style": "blueprint",
+  "size": [
+   0.42,
+   0.56
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE GREAT CASE",
+     "center": true,
+     "points": 60
+    },
+    {
+     "small": "For the west wall of the Cathedral of Saint Maren. A. Strake, organ builder, 1911",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Towers",
+       "2, round, 5 pipes each"
+      ],
+      [
+       "Longest pipe in front",
+       "15 ft"
+      ],
+      [
+       "Front between them",
+       "31 pipes, in a hollow"
+      ],
+      [
+       "Chair organ",
+       "34 pipes"
+      ],
+      [
+       "All pipes, seen and not",
+       "2,406"
+      ]
+     ],
+     "points": 28
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The hollow follows the window. From the crossing the rose must sit in it like the moon in a boat."
+    },
+    {
+     "text": "North tower: a lamp. South tower: a bell."
+    },
+    {
+     "text": "Along the hollow, boats. Oak hulls, gilt sails."
+    },
+    {
+     "small": "Middle of the chair organ no higher than the stone, or the organist will complain."
+    },
+    {
+     "hand": "He did anyway.",
+     "points": 50,
+     "color": "dce8f2"
+    }
+   ]
+  ]
+ },
+ "quill": {
+  "name": "a letter from Ambrose Quill",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Miss Strake,"
+    },
+    {
+     "text": "I have now played your organ for a week and I am obliged to report the following."
+    },
+    {
+     "text": "1. The Great is magnificent.  2. The pedals are the best I have met, and I have met most of them.  3. There is a knob on the left with nothing written on it. My assistant says it does nothing. My assistant is wrong. Kindly tell me what it does."
+    },
+    {
+     "text": "4. The boy who tunes the trebles hums. Please ask him to hum in tune."
+    },
+    {
+     "text": "Yours, with some feeling,"
+    },
+    {
+     "hand": "Ambrose Quill",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "strake": {
+  "name": "an answer, never sent",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": "Dear Mr. Quill,"
+    },
+    {
+     "text": "Thank you for 1 and 2. I will speak to the boy about 4."
+    },
+    {
+     "text": "As to 3: I turned the knobs myself and lettered every one of them. You have one more than I made."
+    },
+    {
+     "text": "I followed its tracker as far as the floor. It goes down. I did not bring a long enough lamp."
+    },
+    {
+     "text": "If you find out what it does, I should like to know, and I should like it in writing."
+    },
+    {
+     "hand": "Augusta Strake",
+     "points": 60
+    },
+    {
+     "small": "Pinned to it: No stamp. Ask again on Monday."
+    }
+   ]
+  ]
+ },
+ "voicing": {
+  "name": "the voicer's card",
+  "style": "note",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Low mouth: thin and bright.",
+     "points": 48
+    },
+    {
+     "hand": "High mouth: round and dull.",
+     "points": 48
+    },
+    {
+     "hand": "A few nicks: it stops coughing.",
+     "points": 48
+    },
+    {
+     "hand": "More wind: louder, then an octave of nonsense.",
+     "points": 48
+    },
+    {
+     "hand": "You can cut metal off. You can't put it back. A.S.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "metal": {
+  "name": "the metal card",
+  "style": "plain",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "METAL",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "3 parts tin",
+       "flutes, stopped pipes"
+      ],
+      [
+       "5 parts tin",
+       "principals. Look for spots"
+      ],
+      [
+       "8 parts tin",
+       "the front, where it shows"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Skim it. Ladle it. Walk, don't run. One pace from end to end, and no stopping to admire it.",
+     "points": 32
+    },
+    {
+     "small": "The spots come by themselves as it cools. Nobody has ever made two sheets the same."
+    }
+   ]
+  ]
+ },
+ "twelfth": {
+  "name": "a note under the glue pot",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "Eleven boats for the big case, with sails. Counted twice.",
+     "points": 40
+    },
+    {
+     "text": "The twelfth goes on the small one, by itself, facing home. No sail and nobody in it.",
+     "points": 40
+    },
+    {
+     "text": "Don't gild that one.",
+     "points": 40
+    },
+    {
+     "hand": "A.S.",
+     "points": 54
+    }
+   ]
+  ]
+ }
+}

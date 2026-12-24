@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 6a9b158f356afe5a00ebda8cb2bd6e59 as d0e7fd7ef9f485eee369747ad547df37
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_pipes/chair.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(3.1, 1.9, 0.4)
+
+[node name="CathedralPipesChair" type="StaticBody3D" unique_id=803047876]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.2)
+shape = SubResource("box_1")
+
+[node name="Chair1" parent="." unique_id=894650042 instance=ExtResource("ext_1")]

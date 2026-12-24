@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3f2d702fd85913e72788f0103b57e53c as 88761bb278a9525954aad5a3b1fc663c
+
+[ext_resource type="Script" path="res://game/props/cathedral/school_ladder.gd" id="ext_1"]
+
+[node name="CathedralSchoolLadder" type="StaticBody3D" unique_id=1582681648]
+script = ExtResource("ext_1")

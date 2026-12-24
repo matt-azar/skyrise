@@ -1,0 +1,297 @@
+{
+ "how": {
+  "name": "How to ring",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Ringing with the others",
+     "points": 44,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "1. Take a rope. Blue wool is called the sally. Pull when it is your turn, and let it go up.",
+     "points": 30
+    },
+    {
+     "text": "2. The bell turns right over and speaks a moment later. Next time you pull, it comes back. First handstroke, then backstroke.",
+     "points": 30
+    },
+    {
+     "text": "3. Watch the lantern. Your bell is the blue line. The lamps along the foot are the eight places. Pull when yours turns gold.",
+     "points": 30
+    },
+    {
+     "text": "4. In rounds you keep one place. In call changes, listen for your number. In a method you know your own way.",
+     "points": 30
+    },
+    {
+     "text": "5. If you are late, they wait. If you are early, nobody minds much.",
+     "points": 30
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Nobody is a bad ringer. Some of us are early for the wrong row.  H.V.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "methods": {
+  "name": "Hester's method sheet",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Plain Hunt on eight",
+     "points": 42,
+     "center": true
+    },
+    {
+     "text": "Everybody walks from the front to the back and home again, one place at a time. Two blows at the front, two at the back.",
+     "points": 29
+    },
+    {
+     "gap": 4
+    },
+    {
+     "text": "1 2 3 4 5 6 7 8\n2 1 4 3 6 5 8 7\n2 4 1 6 3 8 5 7\n4 2 6 1 8 3 7 5\n4 6 2 8 1 7 3 5\n6 4 8 2 7 1 5 3\n6 8 4 7 2 5 1 3\n8 6 7 4 5 2 3 1\n8 7 6 5 4 3 2 1",
+     "points": 31
+    },
+    {
+     "small": "Then the same way back to rounds."
+    }
+   ],
+   [
+    {
+     "title": "Plain Bob Triples",
+     "points": 42,
+     "center": true
+    },
+    {
+     "text": "Seven bells hunt and the tenor stays behind to keep time. Each time the treble leads, the others dodge. If you hear \"Bob!\", the bells in second, third and fourth do something else.",
+     "points": 29
+    },
+    {
+     "gap": 8
+    },
+    {
+     "text": "Seven bells can stand in 5,040 different orders. Ring every one, never the same one twice, and finish in rounds: that is a peal. It takes about three hours.",
+     "points": 29
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Everyone asks what happens if you stop one short. Nothing happens. That is what is the matter with it.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "striking": {
+  "name": "Hester's striking notes",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Striking, last Tuesday",
+     "points": 42,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "2, Ines. Lovely, when she looks up.",
+     "points": 31
+    },
+    {
+     "text": "3, Br. Anselm. Cold hands. Blames the rope.",
+     "points": 31
+    },
+    {
+     "text": "4, Dr. Hale. Conducts with his chin. Stop it.",
+     "points": 31
+    },
+    {
+     "text": "5, Ambrose. Perfect, and tells us.",
+     "points": 31
+    },
+    {
+     "text": "6, Tolliver. A clock. Better than our clock.",
+     "points": 31
+    },
+    {
+     "text": "7, me. Late at backstroke. Noted.",
+     "points": 31
+    },
+    {
+     "text": "8, Osric. Like the tide coming in.",
+     "points": 31
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "1. Not a blow out of place all night. Must ask who taught her.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "The rules of the ringing room",
+  "style": "plaque",
+  "size": [
+   0.42,
+   0.56
+  ],
+  "pages": [
+   [
+    {
+     "title": "In This Room",
+     "points": 70,
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "Hats off. Voices down.",
+     "points": 38
+    },
+    {
+     "text": "Never touch a rope when the bells are up, unless it is yours.",
+     "points": 38
+    },
+    {
+     "text": "If your feet leave the floor, let go.",
+     "points": 38
+    },
+    {
+     "text": "Whoever is last hangs up the ropes, puts out the lamp, and says good night to the bells.",
+     "points": 38
+    },
+    {
+     "gap": 6
+    },
+    {
+     "small": "The Ringers of Saint Maren"
+    }
+   ]
+  ]
+ },
+ "clock": {
+  "name": "The clock book",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Great Clock",
+     "points": 44,
+     "center": true
+    },
+    {
+     "small": "Kept by the verger"
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Wind both weights on Sunday. The left one drives the hands, the right one the hour. Fourteen turns each. They last eight days.",
+     "points": 30
+    },
+    {
+     "text": "The pendulum beats once in a second and a half. It was made so on Sund, and nobody could say why not.",
+     "points": 30
+    },
+    {
+     "text": "The hands go backward in here. That is only because we are behind them.",
+     "points": 30
+    },
+    {
+     "text": "To set it, hold the little wheel until it agrees with the dial marked TRUE.",
+     "points": 30
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Seven minutes slow again. I have started leaving seven minutes early.  Tolliver",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "title": "What it does",
+     "points": 40,
+     "center": true
+    },
+    {
+     "text": "The escape wheel has 30 teeth and goes round in 90 seconds. The center wheel goes round in an hour. The great wheel takes six.",
+     "points": 30
+    },
+    {
+     "text": "On the other side a wheel with notches does the counting: one, then two, then three, up to twelve. 78 blows to a turn. It cannot be told the hour. It only knows what it said last.",
+     "points": 30
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "If the bells are up, the hammer is held off and it strikes in silence. I still count.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "carillon": {
+  "name": "Notes for the carillon",
+  "style": "note",
+  "size": [
+   0.13,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Loose fists. Let the baton fall, don't push.",
+     "points": 50
+    },
+    {
+     "hand": "The wires are cold in winter and play flat of nothing: it is you.",
+     "points": 46
+    },
+    {
+     "hand": "Ambrose came up, played one tune, and said it was not an organ. Agreed.   H.",
+     "points": 46
+    }
+   ]
+  ]
+ }
+}

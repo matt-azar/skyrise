@@ -1,0 +1,60 @@
+{
+  "letter_cobalt": {"name": "a letter about blue", "style": "letter", "size": [0.17, 0.22], "pages": [[
+    {"text": "Mr. Pell, Colors"}, {"gap": 10},
+    {"hand": "The new cobalt came. It is a very nice blue. It is not the blue."},
+    {"hand": "The old one looks like the hour after supper in January. Yours looks like a tin of something."},
+    {"hand": "Please try again with less of whatever you are proud of."},
+    {"hand": "Ines Sorrel"}
+  ]]},
+  "letter_ruby": {"name": "a letter about red", "style": "letter", "size": [0.17, 0.22], "pages": [[
+    {"text": "Mr. Pell, Colors"}, {"gap": 10},
+    {"hand": "Eleven sheets of ruby arrived whole. The twelfth was in the crate, but only as an idea."},
+    {"hand": "I am keeping the bits. They will do for berries."},
+    {"hand": "I. Sorrel"}, {"gap": 8},
+    {"hand": "P.S. The third blue is closer. It is about four in the afternoon now.", "points": 42}
+  ]]},
+  "reply": {"name": "an answer from the color merchant", "style": "typed", "size": [0.17, 0.22], "pages": [[
+    {"title": "PELL", "points": 60}, {"small": "Colored glass, by the sheet"}, {"line": true},
+    {"text": "Dear Miss Sorrel,"},
+    {"text": "Please find four more blues. My wife says the last of them made her want to go and check on the children."},
+    {"text": "I believe that is the one."},
+    {"text": "Yours, Pell"}, {"gap": 20}, {"stamp": "PAID"}
+  ]]},
+  "how": {"name": "the note over the bench", "style": "note", "size": [0.2, 0.26], "pages": [[
+    {"hand": "Whoever uses the table:"},
+    {"hand": "Pick a drawing. Lay the glass. Cut it if you must."},
+    {"hand": "When you like it, lead it up. There is an empty window in the south gallery that has waited long enough."},
+    {"hand": "I.S."}
+  ]]},
+  "welcome": {"name": "the sign", "style": "plaque", "size": [0.3, 0.38], "pages": [[
+    {"title": "THE GLASS GALLERY", "center": true, "points": 50}, {"line": true},
+    {"text": "Old glass, taken down to be mended, and some that never went back.", "center": true},
+    {"text": "Please sit. The windows are slow.", "center": true}
+  ]]},
+  "daylight": {"name": "the card", "style": "plain", "size": [0.2, 0.09], "pages": [[
+    {"text": "The same glass, all day. Turn the crank.", "center": true, "points": 44}
+  ]]},
+  "stages": {"name": "the card", "style": "plain", "size": [0.5, 0.13], "pages": [[
+    {"title": "Drawn, cut, painted, leaded", "center": true, "points": 40},
+    {"text": "The lead is the last thing to go in and the first thing you see.", "center": true, "points": 25}
+  ]]},
+  "roundel": {"name": "the card", "style": "plain", "size": [0.2, 0.26], "pages": [[
+    {"title": "A mistake", "points": 60},
+    {"text": "About 1640. Taken apart in a hurry and put back in worse one."},
+    {"text": "The rings turn. You may be the one to fix it."}
+  ]]},
+  "faces": {"name": "the card", "style": "plain", "size": [0.42, 0.13], "pages": [[
+    {"title": "Why have they no faces?", "center": true, "points": 40},
+    {"text": "The glaziers of Sund painted people as you see them on a pier in winter: from behind.", "center": true, "points": 25}
+  ]]},
+  "fragments": {"name": "the card", "style": "plain", "size": [0.2, 0.26], "pages": [[
+    {"title": "Bits", "points": 60},
+    {"text": "Twenty-four pieces from at least nine windows."},
+    {"text": "Five of them have something on them that nobody was meant to see. Use the lens."}
+  ]]},
+  "yours": {"name": "the card", "style": "plain", "size": [0.15, 0.19], "pages": [[
+    {"title": "Reserved", "points": 66},
+    {"text": "This window is for whoever makes one."},
+    {"small": "Ask in the glass loft, past the bridge."}
+  ]]}
+}

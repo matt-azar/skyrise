@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cathedral_roof_owl"
+albedo_color = Color(0.42, 0.29, 0.17, 1)
+roughness = 0.95

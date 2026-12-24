@@ -1,0 +1,249 @@
+{
+ "board": {
+  "title": "Exercise 6.   Once more, and this time as if you meant it.",
+  "below": "Breathe where I have drawn a fish.   F.H."
+ },
+ "stove": [
+  "It is the warmest thing on five floors.",
+  "Your hands remember they were cold.",
+  "A kettle, nearly boiling. It has been nearly boiling for a while."
+ ],
+ "mints": [
+  "Peppermint. The tin says DR. HALE ONLY.",
+  "Another. Somebody has been counting them.",
+  "It clears the head. The high notes sound nearer.",
+  "This one has a tooth mark.",
+  "Five left. He underlines things for less than this.",
+  "Four left.",
+  "You could stop.",
+  "One left. It would be polite to leave it.",
+  "That was the last one."
+ ],
+ "taken": [
+  "Taken from the trebles: a frog that hops, a top, marbles, darts.",
+  "A label in the lid: “To be returned in June.” It does not say which June."
+ ],
+ "bells_done": "All four lines. The last note goes on for longer than the bells do.",
+ "robes": {
+  "robe": [
+   "It fits. It smells of peppermint and candle smoke.",
+   "It was made for someone ten years old, and lets itself be worn anyway.",
+   "The red one is for whoever sings alone.",
+   "",
+   "There is a hymn sheet up the sleeve, folded into a dart.",
+   "A name is sewn in the collar, and unpicked, and sewn again."
+  ],
+  "ruff": "A ruff. You hold your head differently at once.",
+  "back": "You hang it back on its peg."
+ },
+ "marks": [
+  "H.F. grew. R. grew. Ivy is written four times, in 1911, 1932, 1957 and 1986.",
+  "All four of Ivy's marks are the same height, give or take a pair of shoes.",
+  "The top mark says that his voice broke. They still wrote him down."
+ ],
+ "books": {
+  "creatures": [
+   "In the margin, A.F.: “Rabbits dancing. No reason given. I find I do not need one.”",
+   "In the margin, A.F.: “A cook with soup, and one kneading bread. The painter was hungry. So am I.”",
+   "In the margin, A.F.: “A tortoise. It has the right idea about winter.”"
+  ],
+  "hours": [
+   "In the margin, A.F.: “June, then May. The binder dropped it. Nobody has the heart to tell the book.”",
+   "In the margin, A.F.: “An ape, fishing, under a psalm. He has caught nothing in five hundred years.”",
+   "In the margin, A.F.: “So much blue! They must have had a stove.”"
+  ],
+  "chant": [
+   "In the margin, F.H.: “Square notes. Sing them round.”",
+   "In the margin, F.H.: “The page is worn where one boy leaned on it. Every week, the same elbow.”",
+   "In the margin, F.H.: “Too large to lose, too heavy to throw. The perfect choir book.”"
+  ],
+  "oldest": [
+   "Silver letters on purple skin, gone dark. In the margin, A.F.: “Older than the stones. Wash your hands. Wash them again.”",
+   "In the margin, A.F.: “Left, a table of everyone who is your cousin. Right, the letter D, tied in a knot.”"
+  ]
+ },
+ "gone": [
+  "“Lent to A. Quill, 4 March. Back Tuesday.” It does not say which Tuesday.",
+  "The title is on the back of the tag: “How to Return a Book.”"
+ ],
+ "shelves": {
+  "cases": [
+   "“A Short History of Cold Hands,” in four volumes.",
+   "“Which Way Is East: A Dispute.”",
+   "“The Mending of Bells.” The pages on cracks are the most read.",
+   "“Sermons for Bad Weather.” Volume 9 of 40.",
+   "“Sermons for Good Weather.” It is very thin.",
+   "“On the Packing of Cathedrals.” 1911.",
+   "“A List of Winds, with Their Manners.”",
+   "“Knots for Clergy.”",
+   "“The Lamp-Keeper's Almanac.” Every December is turned down at the corner.",
+   "“Echoes, and How to Address Them.”",
+   "“Boats Known to the Harbor of Sund.” There are eleven chapters and a blank one.",
+   "“Candles: Their Lives.”",
+   "“How to Stand Still.” It has never been opened."
+  ],
+  "press": [
+   "It comes as far as its chain allows, and no farther.",
+   "A psalter. Someone has pressed a feather at “wings.”",
+   "The chain is longer on the dull ones.",
+   "A book of remedies. For a cough: honey. For a long sermon: honey.",
+   "Accounts for oil, one winter. The last line is in another hand.",
+   "The leaves are to the front, so that it can be read without unpicking the chain."
+  ],
+  "partbooks": [
+   "Alto. “Do not follow the tenors.”",
+   "Bass. It has been used to prop up a window.",
+   "Treble, 1931. Every rest has a small face drawn in it.",
+   "Tenor. The hardest page is missing, and nobody has reported it.",
+   "Descants. Kept on the high shelf, for safety.",
+   "A book of rounds. It starts again on the last page."
+  ]
+ },
+ "scribe": {
+  "begin": "One word is missing, and the great L has no gold. Trace the dots with the quill.",
+  "finish": "GLACIES: ice. You finish the word, and the ink holds.",
+  "done": "It is dry now. Two hands, one page."
+ },
+ "pigment": {
+  "begin": "Lumps go in. Patience comes out. Move the glass in rings.",
+  "colors": [
+   "Blue, from a stone that came farther than the cathedral did. The scribe's L will wear it.",
+   "Green, fine as flour. The scribe's L will wear it.",
+   "Red, bright enough to sting. The scribe's L will wear it."
+  ]
+ },
+ "globes": {
+  "land": [
+   "Someone has added an island, and the way the crates came.",
+   "Sund is put in with a red dot. There is a fingerprint on the sea beside it."
+  ],
+  "sky": [
+   "The sky from outside, which is not where anybody has stood.",
+   "Low in the south, one globe-maker drew twelve boats. The last has no star in it."
+  ]
+ },
+ "cards": [
+  "ACOUSTICS. See Echo.",
+  "BELLS, care of. See also Ears, care of.",
+  "CANDLES, theft of. See Mice.",
+  "DRAUGHTS. This card has blown away before.",
+  "ECHO. See Acoustics.",
+  "FROST, prayers against. Out on loan every winter.",
+  "GHOSTS. No such heading. See Choristers, former.",
+  "HATS, found. 3 boxes.",
+  "ISLANDS, moved. See this building.",
+  "JAM. Misfiled.",
+  "KEYS, spare. Ask Tolliver. Tolliver asks: please knock.",
+  "LAMPS. See Maren.",
+  "MAREN. See Lamps.",
+  "NUMBERS, on stones. 11,214 cards. See the next room, if you find it.",
+  "ORGAN, complaints about. ORGANIST, complaints by.",
+  "PEPPERMINTS. Dr. Hale says there are none in this library.",
+  "QUIET, please.",
+  "ROPES. See Bells. Stand clear.",
+  "SILENCE, recordings of. Handle gently.",
+  "TIDES. We are on the 78th floor. Kept up to date all the same.",
+  "UMBRELLAS, abandoned. See Hats.",
+  "VAULTS, how they stay up. Do not read while standing under one.",
+  "WINDOWS. I.S. says: ask me, not a book.",
+  "X. The mason's mark of someone who could write but was in a hurry.",
+  "YAWNS, during sermons. Statistics.",
+  "ZEAL. See Dr. Hale, underlining of.",
+  "ÆOLIAN HARPS. Leave a window open and wait.",
+  "ŒUFS. The cook's card. Six, soft.",
+  "& so on.",
+  "? Nobody has asked yet."
+ ],
+ "cat": [
+  "It purrs without waking up.",
+  "One ear turns to see who it is, and turns back.",
+  "It has been catalogued. See under Heating.",
+  "It allows this."
+ ],
+ "heater": "An electric heater, switched on, under a sign that forbids it.",
+ "blanket": "It is warm. Someone has only just put it down. Or something with fur.",
+ "model": [
+  "75. The crypt. Founders, a spring, and the engine that gives the organ its wind.",
+  "76. The church. Somebody has lit every candle.",
+  "77. The galleries. There is a table there, with something on it too small to see.",
+  "78. The high passages. Someone has left a chair and a red flask.",
+  "79. The roof and the bells. From here the vault looks like boats, turned over."
+ ],
+ "birds": [
+  [
+   "puffin",
+   "The puffin. It is worn smooth where people hold it."
+  ],
+  [
+   "gull",
+   "The gull. The note is better than its reputation."
+  ],
+  [
+   "cormorant",
+   "The cormorant, drying its wings since 1390."
+  ],
+  [
+   "gannet",
+   "The gannet. It looks where the rain comes from."
+  ],
+  [
+   "tern",
+   "The tern. Small, exact, a little sharp."
+  ],
+  [
+   "guillemot",
+   "The guillemot. It has the number 4,406 on its foot."
+  ],
+  [
+   "pelican",
+   "The pelican. It needs more breath than the rest."
+  ],
+  [
+   "eider",
+   "The eider. The top of the scale, and the softest."
+  ],
+  [
+   "petrel",
+   "The storm petrel. The smallest, and the only one you can hear from the harbor."
+  ]
+ ],
+ "ninth": "Eight answer you. Then a ninth, very high, from the passage above.",
+ "instruments": [
+  "A serpent. It was built to hold up a choir, and sounds like a cow with a good heart.",
+  "A viol. Six strings of gut, tuned by someone who left in a hurry.",
+  "A hurdy-gurdy. Turn the handle and two notes never stop."
+ ],
+ "whispers": [
+  {
+   "say": "Is anybody there?",
+   "arrives": "Your own voice, late: “…anybody there…”",
+   "answer": "listening"
+  },
+  {
+   "say": "I was never here.",
+   "arrives": "Your own voice, late: “…ever here…”",
+   "answer": "place"
+  },
+  {
+   "say": "Good night.",
+   "arrives": "Your own voice, late: “…night… good…”",
+   "answer": "stairs"
+  }
+ ],
+ "idle": [
+  "feet",
+  "stones",
+  "lean"
+ ],
+ "bucket": "Gray water. For a moment it shows the vault.",
+ "sights": {
+  "rose": "The rose window. Twelve petals. One is a different blue.",
+  "organ": "The great organ. The music desk has a book open on it. You can almost read it.",
+  "east": "The east window, seven scenes, bottom to top.",
+  "altar": "The altar, a very long way down.",
+  "boss": "A carved boss where the ribs meet. It is a boat, seen from underneath.",
+  "gallery": "The south gallery. For a moment you thought someone else was looking back.",
+  "windows": "The high windows. They were put in by people who knew nobody would get this close."
+ },
+ "tea": "Strong, sweet and exactly right."
+}

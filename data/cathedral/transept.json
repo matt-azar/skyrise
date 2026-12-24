@@ -1,0 +1,30 @@
+{
+  "boats": ["Skua", "Patience", "Twin Sisters", "Bonny Day", "Tern", "Herring Queen", "Little Lamp", "Selkie", "Morning Wind", "Kittiwake", "Old Bet", "Homeward"],
+  "bosses": {
+    "lamp": "The first boss: the lamp.",
+    "frost": "The second boss: the frost.",
+    "harbor": "The third boss: the dark harbor.",
+    "rope": "The fourth boss: the rope. The pendulum hangs from her hands.",
+    "eleven": "The fifth boss: the eleven. Count them.",
+    "morning": "The sixth boss: the morning.",
+    "ringing": "The seventh boss: the ringing. It has no end carved on it."
+  },
+  "remembered": [
+    ["", "My grandmother, who hummed"],
+    ["", "All in the twelfth boat"],
+    ["", "Whoever painted the numbers"],
+    ["", "Biscuit, a good dog"],
+    ["", "The ones nobody wrote down"],
+    ["", "My brother"],
+    ["", "Dad (he hated churches, he liked this one)"]
+  ],
+  "speak": [
+    {"ask": "speak_hello", "answers": [["I'm tired.", "speak_tired"], ["I miss someone.", "speak_miss"], ["I was unkind to somebody.", "speak_unkind"], ["I only wanted to sit.", "speak_sit"]]},
+    {"ask": "speak_more", "answers": [["Is somebody there?", "speak_there"], ["I don't know what to do.", "speak_do"], ["Thank you.", "speak_thanks"]]}
+  ],
+  "listen": [
+    {"ask": "listen_peppermints", "answers": [["He won't mind.", "listen_mind"], ["Put one back.", "listen_back"], ["(Say nothing.)", "listen_nothing"]]},
+    {"ask": "listen_number", "answers": [["It's still holding.", "listen_holding"], ["I like it that way.", "listen_like"], ["(Say nothing.)", "listen_nothing"]]},
+    {"ask": "listen_quiet", "answers": [["Not at all.", "listen_glad"], ["Stay as long as you like.", "listen_glad"], ["(Say nothing.)", "listen_nothing"]]}
+  ]
+}

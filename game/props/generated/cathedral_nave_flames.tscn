@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a63d0b12b369c72bfa59ae3465ad9dd5 as a27753e4bf9c7d575a7468c06337d3c8
+
+[ext_resource type="Script" path="res://game/props/cathedral/nave_flame_set.gd" id="ext_1"]
+
+[node name="CathedralNaveFlames" type="StaticBody3D" unique_id=660209918]
+script = ExtResource("ext_1")

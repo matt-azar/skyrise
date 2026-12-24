@@ -1,0 +1,362 @@
+{
+ "osric_1": {
+  "name": "a mason's letter",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Dear Tolliver,",
+     "color": "3a2c20",
+     "points": 40
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "There is one niche on the south walk with nobody in it. It was on the drawings as somebody, but the sheet got wet in 1911 and the name ran.",
+     "color": "3a2c20",
+     "points": 40
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "I put up the frame. I did one side of the canopy and began on the other. Then it came to me that if I finished it I should have to go home.",
+     "color": "3a2c20",
+     "points": 40
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "So it wants a stone yet.\nO. Lund",
+     "color": "3a2c20",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "osric_2": {
+  "name": "a second letter",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Tolliver,",
+     "color": "3a2c20",
+     "points": 40
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "You ask what ought to go in it. I have tried a saint, a bishop's hat, and a very good cabbage. None of them would sit still.",
+     "color": "3a2c20",
+     "points": 40
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "I think it should be cut by somebody who has not done it before. The first stone is the only one where you look at every stroke.",
+     "color": "3a2c20",
+     "points": 40
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "There is a drawing on the banker, and blocks beside it. Leave the chisels sharp.\nO.",
+     "color": "3a2c20",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "osric_3": {
+  "name": "a letter not sent",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Whoever you are,",
+     "color": "3a2c20",
+     "points": 40
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Take the point first and get the waste off. Then the flat, along the shape and not across it. The rasp last, and less than you want to.",
+     "color": "3a2c20",
+     "points": 40
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "If it goes wrong it will be a long way up and nobody will see it but gulls. That was a great comfort in 1390, I am told.",
+     "color": "3a2c20",
+     "points": 40
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Carry it out to the roof walk and set it in the niche. Do not wait for me.\nOsric Lund, mason",
+     "color": "3a2c20",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "tracing": {
+  "name": "a card by the tracing floor",
+  "style": "note",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "e4dcc4",
+  "ink": "3a2c20",
+  "pages": [
+   [
+    {
+     "hand": "PIN. POINT. WALK.",
+     "color": "3a2c20",
+     "points": 52
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "1. Pin in the center.\n2. Point where the curve starts.\n3. Walk it round to where it ends.",
+     "color": "3a2c20",
+     "points": 42
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Five are begun. When one comes right I cut it in zinc.   O.L.",
+     "color": "3a2c20",
+     "points": 38
+    }
+   ]
+  ]
+ },
+ "bosses": {
+  "name": "the list of bosses",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "ROOF BOSSES",
+     "points": 44
+    },
+    {
+     "small": "Waiting to be hung, in this order"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Leaf\n2. Waves\n3. Boat\n4. Gull\n5. (blank)"
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "The bell is still down in the vault's pocket. Use the wheel. T.",
+     "color": "25356b",
+     "points": 42
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Who is no. 5 for? T.",
+     "color": "25356b",
+     "points": 42
+    },
+    {
+     "hand": "I will know when it is up there. O.",
+     "color": "3a2c20",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "eye": {
+  "name": "a note on the floor",
+  "style": "note",
+  "size": [
+   0.18,
+   0.16
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "hand": "This is where the lamp went down to be cleaned.",
+     "color": "3a2c20",
+     "points": 46
+    },
+    {
+     "hand": "Petals are in the bowl. One handful a visitor. I sweep them up on Mondays.   Tolliver",
+     "color": "3a2c20",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "wheel": {
+  "name": "a card on the wheel",
+  "style": "note",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "hand": "THE GREAT WHEEL",
+     "color": "3a2c20",
+     "points": 54
+    },
+    {
+     "hand": "One walks, the load rises. Stop and the pawl holds it.",
+     "color": "3a2c20",
+     "points": 44
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "It weighs two tons and will turn for a child. Do not run.   T.",
+     "color": "3a2c20",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "chess": {
+  "name": "a postcard",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Tolliver. I have you, I think, in one. But I would rather you saw it yourself, so I am sending it as if you were White.",
+     "color": "3a2c20",
+     "points": 46
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Weather fine. Knees not.   O.",
+     "color": "3a2c20",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "den": {
+  "name": "a note on a trunk",
+  "style": "note",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "hand": "If you are tired, the hammock is up. If you are cold, the kettle is on the shelf.",
+     "color": "3a2c20",
+     "points": 46
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "I was going to put a lock on this door, and then I could not think who it would be for.   Tolliver",
+     "color": "3a2c20",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "scaffold": {
+  "name": "a tag on the scaffold",
+  "style": "note",
+  "size": [
+   0.16,
+   0.16
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "hand": "Owl. Knock first.",
+     "color": "3a2c20",
+     "points": 60
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "She was here before the scaffolding. We built round her.   T.",
+     "color": "3a2c20",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "roof": {
+  "name": "a notice",
+  "style": "plaque",
+  "size": [
+   0.3,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE ROOF WALK",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "Mind the gulls. One of them is stone and takes offense.",
+     "center": true
+    },
+    {
+     "small": "The hopper by the third buttress wants clearing.  T.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}

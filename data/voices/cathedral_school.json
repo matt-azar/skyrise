@@ -1,0 +1,34 @@
+{
+ "lines": {
+  "listening": {
+   "voice": "bm_george",
+   "text": "Only the ones who are listening.",
+   "speed": 0.85
+  },
+  "place": {
+   "voice": "bm_george",
+   "text": "You were. We kept your place.",
+   "speed": 0.85
+  },
+  "stairs": {
+   "voice": "bf_emma",
+   "text": "Good night. Mind the stairs.",
+   "speed": 0.85
+  },
+  "feet": {
+   "voice": "bm_george",
+   "text": "Is it warmer at your end?",
+   "speed": 0.85
+  },
+  "stones": {
+   "voice": "bf_emma",
+   "text": "Eleven thousand, two hundred and fourteen. And one.",
+   "speed": 0.85
+  },
+  "lean": {
+   "voice": "bm_george",
+   "text": "Lean on the wall, if you like. It leans back.",
+   "speed": 0.85
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "listen_back": "a0258d2673",
+ "listen_glad": "ec2e305d47",
+ "listen_holding": "d5675197dc",
+ "listen_like": "3c70461571",
+ "listen_mind": "a36d6ee7eb",
+ "listen_nothing": "bd9048f14a",
+ "listen_number": "8a8ed680e6",
+ "listen_peppermints": "f89eddd846",
+ "listen_quiet": "ec84a56bcc",
+ "speak_do": "b0fb493991",
+ "speak_hello": "91f7172c26",
+ "speak_miss": "b2da40c07c",
+ "speak_more": "1e3a433c63",
+ "speak_sit": "756269e161",
+ "speak_thanks": "b156afb651",
+ "speak_there": "ab34f2d579",
+ "speak_tired": "91f267ae1b",
+ "speak_unkind": "f11440c9be"
+}

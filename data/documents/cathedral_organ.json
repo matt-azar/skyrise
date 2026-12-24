@@ -1,0 +1,169 @@
+{
+	"card": {
+		"name": "card about the organ",
+		"style": "letter",
+		"size": [
+			0.2,
+			0.27
+		],
+		"pages": [
+			[
+				{
+					"title": "The Great Organ",
+					"points": 52
+				},
+				{
+					"small": "Three keyboards, forty-one stops, and one more"
+				},
+				{
+					"line": true
+				},
+				{
+					"text": "Sit down and play. Two rows of letters are two rows of keys.",
+					"points": 34
+				},
+				{
+					"text": "Up and Down change keyboard. A puts your feet on the pedals.",
+					"points": 34
+				},
+				{
+					"text": "Draw a knob to add a sound. Push it in to take it away.",
+					"points": 34
+				},
+				{
+					"text": "A round button brings back a whole set. Press SET first to keep your own.",
+					"points": 34
+				},
+				{
+					"text": "Turn the book to a piece and press PLAY. The organ knows them all.",
+					"points": 34
+				},
+				{
+					"text": "LEARN lights the next key and waits for you.",
+					"points": 34
+				},
+				{
+					"gap": 12
+				},
+				{
+					"hand": "Nobody will tell you to stop. A. Quill",
+					"points": 46
+				}
+			]
+		]
+	},
+	"notebook": {
+		"name": "Quill's notebook",
+		"style": "letter",
+		"paper": "e6ddc6",
+		"size": [
+			0.2,
+			0.27
+		],
+		"pages": [
+			[
+				{
+					"title": "Stops, and what they are for",
+					"points": 46
+				},
+				{
+					"line": true
+				},
+				{
+					"text": "Principals: the organ's own voice. Start here.",
+					"points": 34
+				},
+				{
+					"text": "Flutes: for talking quietly.",
+					"points": 34
+				},
+				{
+					"text": "Strings and Celeste: snow, evenings, the end of a service.",
+					"points": 34
+				},
+				{
+					"text": "Mixture: the light on top. Only over a chorus.",
+					"points": 34
+				},
+				{
+					"text": "Reeds: when you mean it.",
+					"points": 34
+				},
+				{
+					"gap": 12
+				},
+				{
+					"hand": "Open the box slowly. Nobody is pushing you.",
+					"points": 44
+				}
+			],
+			[
+				{
+					"title": "For the page turner",
+					"points": 46
+				},
+				{
+					"line": true
+				},
+				{
+					"text": "Stand on the left. Turn when I nod, not when I breathe.",
+					"points": 34
+				},
+				{
+					"text": "If there is no wind, go down to the crypt and look at the blower before you look at me.",
+					"points": 34
+				},
+				{
+					"text": "The trumpets on the front rail are for feast days.",
+					"points": 34
+				},
+				{
+					"gap": 12
+				},
+				{
+					"hand": "41 years on these pedals and I have never once looked down.",
+					"points": 44
+				},
+				{
+					"small": "In another hand:"
+				},
+				{
+					"hand": "He has. I hold the mirror. Tolliver",
+					"points": 44,
+					"color": "33507a"
+				}
+			],
+			[
+				{
+					"title": "The knob with no name",
+					"points": 46
+				},
+				{
+					"line": true
+				},
+				{
+					"text": "It was blank when I came. It makes no sound up here.",
+					"points": 34
+				},
+				{
+					"text": "Draw it. Play something short. Then take your hands away and wait.",
+					"points": 34
+				},
+				{
+					"gap": 12
+				},
+				{
+					"hand": "I have been down to look. The bench there is cold and the keys have dust on them. It plays rather well.",
+					"points": 44
+				},
+				{
+					"gap": 12
+				},
+				{
+					"hand": "Try it with a question.",
+					"points": 50
+				}
+			]
+		]
+	}
+}

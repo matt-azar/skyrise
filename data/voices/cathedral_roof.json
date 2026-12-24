@@ -1,0 +1,28 @@
+{
+ "lines": {
+  "sund_1": {
+   "voice": "bm_george",
+   "speed": 0.86,
+   "effect": "radio",
+   "text": "And now Sund. Wind northeast, five, easing. Eleven boats in."
+  },
+  "sund_2": {
+   "voice": "bm_george",
+   "speed": 0.86,
+   "effect": "radio",
+   "text": "Sund. Fog on the water until morning. Listen for the bell."
+  },
+  "sund_3": {
+   "voice": "bm_george",
+   "speed": 0.86,
+   "effect": "radio",
+   "text": "Sund. Good. Occasionally very good."
+  },
+  "sund_4": {
+   "voice": "bm_george",
+   "speed": 0.86,
+   "effect": "radio",
+   "text": "There is a light on the harbor wall. That is not a warning. That is only a light."
+  }
+ }
+}

@@ -1,0 +1,402 @@
+{
+ "lines": {
+  "name": "a page of lines",
+  "style": "note",
+  "paper": "e9e2cc",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "hand": "I must not sing louder than the organ.",
+     "points": 36
+    },
+    {
+     "hand": "I must not sing louder than the organ.",
+     "points": 36
+    },
+    {
+     "hand": "I must not sing louder than the organ.",
+     "points": 36
+    },
+    {
+     "hand": "I must not sing lowder than the organ.",
+     "points": 36
+    },
+    {
+     "hand": "I must not sing. Louder than the organ",
+     "points": 36
+    },
+    {
+     "hand": "I must organ.",
+     "points": 36
+    },
+    {
+     "line": 1
+    },
+    {
+     "hand": "Spelling. And see me. The high A was very good. F.H.",
+     "points": 40,
+     "color": "9c2c1c"
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "the rules of the school",
+  "style": "letter",
+  "size": [
+   0.34,
+   0.46
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Song School",
+     "center": true
+    },
+    {
+     "text": "Come in quietly. Leave tunefully.",
+     "center": true
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "1.  Stand up straight. The sound comes out of the top."
+    },
+    {
+     "text": "2.  A rest is not a holiday."
+    },
+    {
+     "text": "3.  Look at me. I am doing this for a reason."
+    },
+    {
+     "text": "4.  Nobody is to ring bell 1 out of the window."
+    },
+    {
+     "text": "5.  Peppermints are medicine."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Dr. Fenwick Hale, Choirmaster",
+     "center": true
+    },
+    {
+     "hand": "6. Somebody keep the stove in, please. T.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "part_alto": {
+  "name": "the alto's part",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "ALTO",
+     "center": true
+    },
+    {
+     "text": "You have the same note for eleven bars.",
+     "center": true
+    },
+    {
+     "text": "It is the note that holds the others up.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Count. Do NOT look at the trebles. F.H.",
+     "points": 46,
+     "color": "9c2c1c"
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "Bar 12: a different note. Enjoy it."
+    }
+   ]
+  ]
+ },
+ "part_bass": {
+  "name": "the bass's part",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "BASS",
+     "center": true
+    },
+    {
+     "text": "Low. Lower. There.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "If the windows hum, that is correct. F.H.",
+     "points": 46,
+     "color": "9c2c1c"
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "Page 2 is under the short leg of the piano."
+    }
+   ]
+  ]
+ },
+ "part_treble": {
+  "name": "the treble's part",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "TREBLE",
+     "center": true
+    },
+    {
+     "text": "The top line. Everyone will hear you, so be kind.",
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Think of the note. Then think of it a little HIGHER. F.H.",
+     "points": 46,
+     "color": "9c2c1c"
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "Darts will be collected at the door."
+    }
+   ]
+  ]
+ },
+ "part_gallery": {
+  "name": "a gallery singer's sheet",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "GALLERY",
+     "center": true
+    },
+    {
+     "text": "Three of you sing from up here, so that nobody below can say where it comes from.",
+     "center": true
+    },
+    {
+     "gap": 16
+    },
+    {
+     "hand": "Come in late by one heartbeat. The stone will do the rest. F.H.",
+     "points": 44,
+     "color": "9c2c1c"
+    }
+   ]
+  ]
+ },
+ "cold": {
+  "name": "a list of complaints",
+  "style": "note",
+  "paper": "dccfae",
+  "ink": "4a2f1c",
+  "size": [
+   0.19,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To the Dean, about the cold",
+     "points": 48,
+     "color": "4a2f1c"
+    },
+    {
+     "text": "Mon.  Ink froze.",
+     "points": 36
+    },
+    {
+     "text": "Tue.  Ink froze. Drew a snail.",
+     "points": 36
+    },
+    {
+     "text": "Wed.  Snail looks cold.",
+     "points": 36
+    },
+    {
+     "text": "Thu.  Was told to think of Saint Maren. I did. She had a bell rope to pull.",
+     "points": 36
+    },
+    {
+     "text": "Fri.  Asked for a bell rope.",
+     "points": 36
+    },
+    {
+     "hand": "Bro. Anselm Fay",
+     "points": 44,
+     "color": "4a2f1c"
+    }
+   ]
+  ]
+ },
+ "colors": {
+  "name": "how to grind a color",
+  "style": "note",
+  "paper": "dccfae",
+  "ink": "4a2f1c",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To grind a color",
+     "points": 54,
+     "color": "4a2f1c"
+    },
+    {
+     "text": "Rings, not lines. Until it stops talking.",
+     "points": 44
+    },
+    {
+     "text": "The great L takes whichever you ground last.",
+     "points": 44
+    },
+    {
+     "hand": "Do not lick the brush. A.F.",
+     "points": 44,
+     "color": "9c2c1c"
+    }
+   ]
+  ]
+ },
+ "model": {
+  "name": "the model's card",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "title": "One to Twenty",
+     "center": true,
+     "points": 48
+    },
+    {
+     "text": "Made in 1912 to remember where everything went. The pointer lights a floor.",
+     "center": true,
+     "points": 34
+    },
+    {
+     "hand": "Nothing left over but one stone. O.L.",
+     "points": 40,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "play": {
+  "name": "the card on the case",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "text": "Please touch. They go flat if nobody does.",
+     "center": true,
+     "points": 40
+    },
+    {
+     "hand": "Tolliver",
+     "points": 44,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "warm": {
+  "name": "a note about the cupboard",
+  "style": "note",
+  "paper": "dccfae",
+  "ink": "4a2f1c",
+  "size": [
+   0.16,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "text": "For whoever finds the book: sit down, get warm, close it after you.",
+     "points": 48
+    },
+    {
+     "text": "The cat knows. The Dean does not.",
+     "points": 48
+    },
+    {
+     "hand": "A.F.",
+     "points": 50,
+     "color": "4a2f1c"
+    }
+   ]
+  ]
+ },
+ "perch": {
+  "name": "a note on a crate",
+  "style": "note",
+  "size": [
+   0.14,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Best seat in the house. Tea is fresh. Have the chair, I have the stairs to do.",
+     "points": 56
+    },
+    {
+     "hand": "Tolliver",
+     "points": 60
+    }
+   ]
+  ]
+ }
+}

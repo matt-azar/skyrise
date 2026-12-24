@@ -1,0 +1,37 @@
+[gd_scene format=3]
+; built from 660ba0202d018815bb98e7fde0613996 as 09ffa887e6d1c5e15034a4571d180ac8
+
+[ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/school_marks.gd" id="ext_2"]
+
+[sub_resource type="StandardMaterial3D" id="paint_43b7bf8a72"]
+resource_name = "#b59f78 r0.7"
+albedo_color = Color(0.70980394, 0.62352943, 0.47058824, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 37)
+material = SubResource("paint_43b7bf8a72")
+add_uv2 = true
+size = Vector3(0.16, 1.5, 0.03)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 36)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.02, 1.5, 0.036)
+
+[node name="CathedralSchoolMarks" type="StaticBody3D" unique_id=1676043010]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, 0.015)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 1.17, 0.018)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 1.17, 0.018)
+mesh = SubResource("box_2")
