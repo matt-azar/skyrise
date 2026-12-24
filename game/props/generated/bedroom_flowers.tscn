@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/ceramic_vase_01/ceramic_vase_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/penthouse/bedroom_flowers.gd" id="ext_2"]
+
+[node name="BedroomFlowers" type="StaticBody3D" unique_id=397415454]
+script = ExtResource("ext_2")
+
+[node name="CeramicVase010" parent="." unique_id=871434230 instance=ExtResource("ext_1")]

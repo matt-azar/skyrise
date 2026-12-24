@@ -1,0 +1,6 @@
+{
+  "lines": {
+    "on_the_way": { "voice": "bf_emma", "effect": "far", "speed": 0.85, "text": "On the way up." },
+    "two_places": { "voice": "bf_emma", "effect": "far", "speed": 0.85, "text": "Two places. Yes. Everything is ready." }
+  }
+}

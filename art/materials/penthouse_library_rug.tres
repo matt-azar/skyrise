@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/pent_rug/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/pent_velvet/normal.jpg" id="2"]
+
+[resource]
+resource_name = "penthouse_library_rug"
+albedo_texture = ExtResource("1")
+roughness = 0.95
+detail_enabled = false
+uv1_scale = Vector3(3, 2, 1)

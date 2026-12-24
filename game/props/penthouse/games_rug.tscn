@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/pent_rug/color.jpg" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="paint"]
+albedo_texture = ExtResource("1")
+roughness = 0.95
+texture_filter = 5
+
+[sub_resource type="PlaneMesh" id="pile"]
+material = SubResource("paint")
+size = Vector2(5.2, 2.6)
+add_uv2 = true
+
+[node name="GamesRug" type="Node3D"]
+
+[node name="Pile" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0095, 0)
+mesh = SubResource("pile")
