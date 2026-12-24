@@ -48,6 +48,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	add_to_group(FloorManager.PERSIST)
+	_rest_small_print.call_deferred()
 	var home := Node3D.new()
 	home.position = Vector3(0, 2.3, 8.8)
 	add_child(home)
@@ -58,6 +59,14 @@ func _ready() -> void:
 	_voice.said.connect(_next_line)
 	if memory.is_empty():
 		memory = {"visits": 1}
+
+
+## Nobody reads a telephone's keys from across the hall, so they aren't drawn.
+func _rest_small_print() -> void:
+	for node: Node in get_parent().find_children("*", "Label3D", true, false):
+		var label := node as Label3D
+		if label.font_size * label.pixel_size < 0.06 and label.visibility_range_end <= 0.0:
+			label.visibility_range_end = 9.0
 
 
 func capture() -> Variant:

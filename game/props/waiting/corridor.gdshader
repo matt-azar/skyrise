@@ -41,6 +41,9 @@ vec3 far_end(vec3 eye, vec3 way) {
 
 void fragment() {
 	vec3 n = normalize(facing);
+	if (dot(n, CAMERA_POSITION_WORLD - vec3(0.0, base_y, 0.0) - at) < 0.0) {
+		n = -n;
+	}
 	float dim = fade(abs(at.x - CAMERA_POSITION_WORLD.x));
 	vec3 seen = vec3(0.0);
 	if (part == 0) {

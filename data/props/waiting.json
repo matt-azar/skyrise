@@ -430,39 +430,6 @@
     }
    ]
   },
-  "waiting_dado_70": {
-   "merge": true,
-   "boxes": [
-    {
-     "size": [
-      7,
-      0.9,
-      0.018
-     ],
-     "at": [
-      0,
-      0.09,
-      0.009
-     ],
-     "material": "waiting_laminate",
-     "solid": false
-    },
-    {
-     "size": [
-      7,
-      0.045,
-      0.034
-     ],
-     "at": [
-      0,
-      0.985,
-      0.017
-     ],
-     "material": "#8a7456 r0.5",
-     "solid": false
-    }
-   ]
-  },
   "waiting_dado_17": {
    "merge": true,
    "boxes": [
@@ -1188,7 +1155,8 @@
      "material": "#5b574f r0.45 m0.6",
      "solid": false
     }
-   ]
+   ],
+   "merge": true
   },
   "waiting_dispenser": {
    "script": "res://game/props/waiting/dispenser.gd",
@@ -1281,7 +1249,8 @@
      ],
      "material": "none"
     }
-   ]
+   ],
+   "merge": true
   },
   "waiting_post": {
    "script": "res://game/props/waiting/rope.gd",
@@ -1438,7 +1407,8 @@
      ],
      "material": "none"
     }
-   ]
+   ],
+   "merge": true
   },
   "waiting_clock": {
    "script": "res://game/props/waiting/clock.gd",
@@ -2807,7 +2777,8 @@
      "material": "#a5794a r0.95",
      "solid": false
     }
-   ]
+   ],
+   "merge": true
   },
   "waiting_board": {
    "merge": true,

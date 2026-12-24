@@ -77,7 +77,7 @@ def shelves(w, h, d, count, mat):
 
 
 wprops("waiting", {
-    **lengths(10, 8.2, 6.8, 7.8, 3.7, 6.2, 2.4, 3.9, 1.6, 1.1, 4.4, 10.8, 5.8, 7.0, 1.7),
+    **lengths(10, 8.2, 6.8, 7.8, 3.7, 6.2, 2.4, 3.9, 1.6, 1.1, 4.4, 10.8, 5.8, 1.7),
     "waiting_beam": prop(bolted, script=script("chairs"), seats=[{"at": [x, 0.45, 0.02], "size": [0.54, 0.9, 0.56]} for x in SEATS]),
     "waiting_column": prop(column),
     "waiting_window": prop(module, script=script("window")),
@@ -140,6 +140,8 @@ kit = json.loads((R / "data/props/waiting.json").read_text())
 for entry in kit["props"].values():
     if "scene" in entry:
         del entry["boxes"]
+    elif len(entry["boxes"]) > 2: # One mesh draws much faster than many.
+        entry["merge"] = True
 (R / "data/props/waiting.json").write_text(json.dumps(kit, indent=1) + "\n")
 
 WINDOWS = [14 - 4 * i for i in range(8)]
@@ -171,7 +173,7 @@ walls = [
     wall("counter", [-20, 10.6], [20, 10.6], WALL, [pane(f"window_{8 - i}", x + 20, 1.5, 1.15, 1.04) for i, x in enumerate(reversed(WINDOWS))] + [door("staff_door", 38.2)]),
     wall("custody_wall", [-16, 10.6], [-16, 15], STAFF, [door("custody_door", 2.6)]),
     wall("hall_north", [-20, -5.2], [20, -5.2], WALL, [gap("rooms", 2.0, 1.6, 2.2), gap("room_a", 32, 2.0, 2.2)]),
-    wall("corridor_north", [-5.2, -7.6], [6, -7.6], WALL),
+    wall("corridor_north", [-5.2, -7.65], [6, -7.65], WALL),
     wall("corridor_end", [6, -10], [6, -5.2], WALL),
     wall("ident_north", [6, -10], [20, -10], WALL, [door("room_b", 11.5)]),
     wall("records_east", [6, -15], [6, -10], WALL, [door("room_c", 2.3)]),
@@ -232,7 +234,7 @@ props = [
     # Room C
     *[P(f"files_{r + 1}_{c + 1}", "waiting_files", -4.75 + c * 0.47, z, 0 if r == 0 else 0, first=(r * 8 + c) * 4) for r, z in enumerate((-14.5,)) for c in range(8)],
     P("record_desk", "waiting_desk", -0.4 + 0.2, -10.4, 180), P("record_chair", "office80_chair_rust", -0.2, -11.35, 180), P("record", "waiting_record", -0.25, -10.45, 180, 0.75), P("record_lamp", "waiting_lamp", 0.35, -10.55, 180, 0.75),
-    P("record_plant", "waiting_plant", 5.4, -8.2, seed=12), P("record_seats", "waiting_beam", 3.4, -8.1, 180, seed=71), P("record_clock", "waiting_clock", -0.2, -7.72, 180, 1.95),
+    P("record_plant", "waiting_plant", 5.4, -8.2, seed=12), P("record_seats", "waiting_beam", 3.4, -8.1, 180, seed=71), P("record_clock", "waiting_clock", -0.2, -7.77, 180, 1.95),
     # Behind the windows
     *[P(f"clerk_chair_{i + 1}", ("office80_chair_brown", "office80_chair_rust", "office80_chair_mustard")[i % 3], x - 0.15, 11.95, (4, -8, 12, 0, 24, -5, 160, 3)[i]) for i, x in enumerate(WINDOWS)],
     *[P(f"trays_{i + 1}", "waiting_trays", x + 0.62, 11.0, (3, -6, 90, 0, 5, -3, 88, -8)[i], 0.755) for i, x in enumerate(WINDOWS)],
