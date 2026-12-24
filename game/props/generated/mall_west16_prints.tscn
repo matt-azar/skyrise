@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c79b84193a4991e8ca40da039881faf8 as 487d916fb76a6b5ac2226cf2693c9334
+
+[ext_resource type="Script" path="res://game/props/mall/west16/prints.gd" id="ext_1"]
+
+[node name="MallWest16Prints" type="StaticBody3D" unique_id=70087300]
+script = ExtResource("ext_1")

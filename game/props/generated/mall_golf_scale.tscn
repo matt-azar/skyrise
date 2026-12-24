@@ -1,0 +1,21 @@
+[gd_scene format=3]
+; built from f9fbc8b9cda4c9af9006bed925ba828f as 227917ca0f6a8f5545a38bd3003b0d2e
+
+[ext_resource type="Script" path="res://game/props/mall/golf/scale.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 0.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.55, 1.8, 0.16)
+
+[node name="MallGolfScale" type="StaticBody3D" unique_id=2100484586]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.1)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.17)
+shape = SubResource("box_2")

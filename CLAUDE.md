@@ -34,6 +34,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Ids become node names. Hand edits and saves refer to them, so renaming one breaks both.
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
 - After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake`, `light.exr` and `light.exr.import`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
+- Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.exr` is over about 40 MB should set `"light_detail"` below 1.
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
@@ -172,12 +173,27 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A camera draws the scene again, so only cameras on a screen in view are drawn, one in each frame. Don't add another 3D `SubViewport`: the makeup mirrors are the one exception.
 - Studio A's show lights are script lamps worked by the lighting desk. Keep the baked ones there low, or the desk can't darken the set.
 
+## Mall
+
+- Levels 14 to 17, one floor with four storeys. The food court is the bottom one. Scripts are in `game/props/mall/<area>/`, with `mall_<area>.json` in `data/props`, `data/documents` and `data/voices`. The food court keeps its own names (`food_*`, `game/props/food_court/`).
+- The areas are `west15`, `east15` and `beds` on 15, `west16`, `east16` and `magic` on 16 and `golf` and `video` on 17.
+- An `escalator` carries whoever stands on it. Footsteps leave out the speed of whatever the player stands on.
+- The food court was on level 3. `"moved"` in `data/building.json` sends old saves and dev notes to its new place. Add a line there whenever a floor changes level or name.
+- `tools/mall/` draws the posters and pictures, and `tools/audio/mall/` makes the sounds.
+
 ## Radio station
 
 - Level 52. `python3 tools/floors/radio/build.py` writes the floor, its props and its views, then runs `scripts/generate`. Edit the parts beside it, one file for each room, not the JSON. Scripts are in `game/props/radio/`.
 - Everything heard on the station goes through `RadioAir.on(node)`: `play` or `say` on a channel, which the desk's faders and switches carry to the monitor nearest the player. It emits `aired`, `carrier_changed` and `desk_changed`.
 - `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
 - Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
+
+## Athletic club
+
+- Levels 18 to 20, floor `gym`. `python3 tools/floors/gym_floor.py` lays it out from the `gym_<area>.py` files beside it: `reception`, `graphics` (paint, signs and prints), `pool`, `court`, `baths`, `training` (weights, cardio and the track), `hall` (climbing and gymnastics) and `ring` (boxing and the studio). Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/gym/`.
+- Each area has a stripe color, in `gym_kit.py` and `GymClub`. `GymClub.post(self, "free_throws", value)` hands a result to the record board, whose list is `data/gym/records.json`, and `GymClub.tell` sends news to the group `gym_listeners`.
+- `Water` (`game/core/water.gd`) makes any volume swimmable. The pool's basin hangs into level 18, with windows into it.
+- A static function that returns its own class can leak scripts at exit and fail the tests. See `ring_lights.gd`.
 
 ## Checking
 

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c29c006d00caa4345099556c03399a17 as 60aee638055dd8df31b73bcc4fc55112
+
+[ext_resource type="Script" path="res://game/props/mall/west15/counter_things.gd" id="ext_1"]
+
+[node name="MallW15CounterThings" type="StaticBody3D" unique_id=2085753412]
+script = ExtResource("ext_1")

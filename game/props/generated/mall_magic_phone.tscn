@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 27d2500e257b136ac90be19c3c2fcaad as a7d41cb3c942057a90b2fb7fd8038711
+
+[ext_resource type="Script" path="res://game/props/mall/magic/phone.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.2, 0.05, 0.2)
+
+[node name="MallMagicPhone" type="StaticBody3D" unique_id=1252227893]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("box_1")

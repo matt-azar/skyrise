@@ -14,7 +14,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 2 | Corporate office | SkyOS computers, a working kitchen, phones, copier, whiteboard, slides |
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
 | 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth, coat check. Upstairs: balcony, feature film, stop-motion stage, museum of moving pictures, manager's office |
-| 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
+| 5 | Perpetua Galleria (four stories) | A food court around a fountain, and sixteen shops and rooms above it on escalators: nine holes of space golf, records, toys, tapes, magic, clocks, books and more |
 | 6 | Penthouse (two stories and a terrace) | Grand piano, telescope, record player, cooking and dinner, billiards, a safe, a dollhouse of the floor, painting, a bath |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
 | 8 | Aquarium (two stories) | Diving bell, feeding and lighting eight tanks, touch pool, hydrophones, jellyfish that play notes, scraping Exhibit 9 clear, spotter's card |
@@ -74,6 +74,8 @@ Each floor has one look, and new things on it keep to that.
 **The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
 
 **The radio station.** Halflight 108.3 (level 52) sits just past the end of the dial: walnut, burnt orange, cream and teal, about 1975. `RadioAir` is the station's one signal, with five channels, a desk, a carrier and a monitor in every room, so a record, a caller, a radio play or a theremin all go out the same way. The host, Del Marrow, is only ever a recorded voice, and fills any silence longer than 50 seconds. IVY turns up in the logs and requests, and line 4 was never connected.
+
+**The Lapwing Athletic Club.** Levels 18 to 20 are a private club fitted out in 1974: white walls, with broad stripes that lead from the elevator to each part in its own color. A 25 meter pool and a basketball court stand two storeys high on either side, with a running track round the top of both. The ball, the swimming, the climbing wall and the trampoline are worked by hand. The lobby's board keeps the records. IVY holds most of them. She swims lane two at night and stops at 63 lengths, one short of a mile, and she signs in just above whoever comes next. Otis at the desk, Coach Marrow, Nadia Fenn, Rooster Kehoe, Tomi Okoro and Mr. Abel left the notes.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

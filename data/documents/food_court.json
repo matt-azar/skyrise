@@ -3,7 +3,7 @@
     "name": "inspection certificate", "style": "plain", "size": [0.21, 0.28],
     "pages": [[
       { "title": "Food Inspection", "center": true }, { "line": true },
-      { "columns": [["Premises", "Level 3 Food Court"], ["Stalls", "4"], ["Kitchens", "4"], ["Staff present", "0"], ["Food present", "Fresh"]] },
+      { "columns": [["Premises", "Level 14 Food Court"], ["Stalls", "4"], ["Kitchens", "4"], ["Staff present", "0"], ["Food present", "Fresh"]] },
       { "gap": 12 },
       { "text": "Surfaces clean. Fryers at temperature. Soup at temperature. Nobody available to sign." },
       { "gap": 10 }, { "stamp": "GRADE A" },

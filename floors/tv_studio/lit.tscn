@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bhf8bcxso83k5"]
+
+[ext_resource type="PackedScene" path="res://floors/tv_studio/floor.tscn" id="1_x31y7"]
+[ext_resource type="LightmapGIData" uid="uid://d34vehl7ggq76" path="res://floors/tv_studio/light.lmbake" id="2_nf858"]
+
+[node name="TvStudio" type="Node3D" unique_id=1142920893]
+metadata/bake_key = "53dbcdc898d9ce52fceeae9f6e58d696"
+
+[node name="Floor" parent="." unique_id=1634691879 instance=ExtResource("1_x31y7")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=975461035]
+quality = 2
+light_data = ExtResource("2_nf858")

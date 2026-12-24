@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from df08af737e45c322550df4f0373633a6 as 609ae53af49870c3443e62b095131f88
+
+[ext_resource type="Script" path="res://game/props/mall/video/salon/salon_chair.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="MallSalonChair" type="StaticBody3D" unique_id=1724300062]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("box_1")

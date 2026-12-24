@@ -1,0 +1,37 @@
+[gd_scene format=3]
+; built from 187f545e4f662025d8a3c11266862fb8 as 3c662e24ebac299c5aab024c3220128c
+
+[ext_resource type="Script" path="res://game/props/mall/hall_poster.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_8b29eb4407"]
+resource_name = "#1d1f24 r0.4"
+albedo_color = Color(0.11372549, 0.12156863, 0.14117648, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(15, 49)
+material = SubResource("paint_8b29eb4407")
+add_uv2 = true
+size = Vector3(1.12, 1.62, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="paint_54d823b36a"]
+resource_name = "#eaa888 r0.6"
+albedo_color = Color(0.91764706, 0.65882355, 0.53333336, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(14, 47)
+material = SubResource("paint_54d823b36a")
+add_uv2 = true
+size = Vector3(1.06, 1.56, 0.02)
+
+[node name="MallHallPoster" type="StaticBody3D" unique_id=277582904]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.012)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+mesh = SubResource("box_2")

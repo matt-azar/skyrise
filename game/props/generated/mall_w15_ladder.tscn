@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bbe1ec2fdab90c3fa455880d1c6f222a as 7c2398c8204633eb34a84fa8b899dae3
+
+[ext_resource type="Script" path="res://game/props/mall/west15/stock_ladder.gd" id="ext_1"]
+
+[node name="MallW15Ladder" type="StaticBody3D" unique_id=1201478915]
+script = ExtResource("ext_1")
