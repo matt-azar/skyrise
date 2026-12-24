@@ -1,0 +1,21 @@
+{
+  "lines": {
+    "show_1": { "voice": "bm_george", "speed": 0.9, "text": "Here is a house. Here is Mr. Merrow, who buried half the avenue, and was sorry about every one of them." },
+    "show_2": { "voice": "bm_george", "speed": 0.9, "text": "Here is his daughter. She did the flowers and the accounts. She was only sorry about the flowers." },
+    "show_3": { "voice": "bm_george", "speed": 0.9, "text": "Three gentlemen came with a paper. Sell, said the paper. No, said Miss Merrow, and gave them each a price for a coffin." },
+    "show_4": { "voice": "bm_george", "speed": 0.9, "text": "So they built the tower round it. And under it. And every time they laid a floor, the house was on top." },
+    "show_5": { "voice": "bm_george", "speed": 0.9, "text": "Sixty-five floors up, the family looked about them. It was a good way to heaven, and nobody could remember the rest of the way." },
+    "show_6": { "voice": "bm_george", "speed": 0.9, "text": "And here is somebody in an attic, watching a little show. Behind them, a full house. Please don't turn round. They have paid." },
+    "record_josiah": { "voice": "bm_lewis", "effect": "radio", "speed": 0.9, "text": "Josiah Merrow, dictating. Never tell a family it was quick. Never tell them it was slow. Tell them it was Tuesday. They will want something to hold on to." },
+    "record_josiah_2": { "voice": "bm_lewis", "effect": "radio", "speed": 0.9, "text": "Item. The attic is not haunted. I have been up and asked." },
+    "chimney_1": { "voice": "bf_emma", "effect": "far", "speed": 0.85, "text": "Thirteen for supper, and the soup won't stretch." },
+    "chimney_2": { "voice": "af_nicole", "effect": "far", "speed": 0.8, "text": "Somebody has their ear to the wall again." },
+    "chimney_3": { "voice": "bm_lewis", "effect": "far", "speed": 0.85, "text": "Measure twice. He was taller on Sunday." },
+    "chimney_4": { "voice": "af_nicole", "effect": "far", "speed": 0.75, "text": "Ninety-eight. Ninety-nine. A hundred." },
+    "finch_still": { "voice": "bm_fable", "effect": "far", "speed": 0.8, "text": "Hold still." },
+    "finch_goodbye": { "voice": "bm_fable", "effect": "far", "speed": 0.85, "text": "Hold still. There. That one is real." },
+    "fortune_1": { "voice": "bf_isabella", "effect": "speaker", "speed": 0.8, "text": "Sit. No, don't tell me. I had it from the last one." },
+    "fortune_2": { "voice": "bf_isabella", "effect": "speaker", "speed": 0.8, "text": "I see a tall building. I see all of it." },
+    "fortune_3": { "voice": "bf_isabella", "effect": "speaker", "speed": 0.8, "text": "You again. The cards said you would be earlier." }
+  }
+}
