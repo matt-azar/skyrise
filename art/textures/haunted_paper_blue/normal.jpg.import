@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dunxdphflfndi"
-path="res://.godot/imported/normal.jpg-0ab7e9f76c44f082b44a0b9468a971f8.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-0ab7e9f76c44f082b44a0b9468a971f8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_paper_blue/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-0ab7e9f76c44f082b44a0b9468a971f8.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-0ab7e9f76c44f082b44a0b9468a971f8.s3tc.ctex"]
 
 [params]
 

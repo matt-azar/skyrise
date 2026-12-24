@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btwsvn2maf1xd"
-path="res://.godot/imported/book_encyclopedia_set_01_cover_diff_1k.jpg-f7bec4aff58ad7119e8699f9f0641ac3.ctex"
+path.s3tc="res://.godot/imported/book_encyclopedia_set_01_cover_diff_1k.jpg-f7bec4aff58ad7119e8699f9f0641ac3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/book_encyclopedia_set_01/textures/book_encyclopedia_set_01_cover_diff_1k.jpg"
-dest_files=["res://.godot/imported/book_encyclopedia_set_01_cover_diff_1k.jpg-f7bec4aff58ad7119e8699f9f0641ac3.ctex"]
+dest_files=["res://.godot/imported/book_encyclopedia_set_01_cover_diff_1k.jpg-f7bec4aff58ad7119e8699f9f0641ac3.s3tc.ctex"]
 
 [params]
 

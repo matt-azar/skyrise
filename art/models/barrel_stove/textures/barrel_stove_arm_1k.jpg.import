@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyvdqh11marjg"
-path="res://.godot/imported/barrel_stove_arm_1k.jpg-8f059f4822a0ba4966813b524a22a6a5.ctex"
+path.s3tc="res://.godot/imported/barrel_stove_arm_1k.jpg-8f059f4822a0ba4966813b524a22a6a5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/barrel_stove/textures/barrel_stove_arm_1k.jpg"
-dest_files=["res://.godot/imported/barrel_stove_arm_1k.jpg-8f059f4822a0ba4966813b524a22a6a5.ctex"]
+dest_files=["res://.godot/imported/barrel_stove_arm_1k.jpg-8f059f4822a0ba4966813b524a22a6a5.s3tc.ctex"]
 
 [params]
 
