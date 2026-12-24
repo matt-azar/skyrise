@@ -37,6 +37,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 25 | Julius Caesar (four stories) | All eighteen scenes of the play: speak at the Forum, mend shoes, swim the Tiber, unmask a forger, sit in Caesar's chair, dream Calpurnia's dream, play a lute until the ghost comes, fight Philippi on a table. In the loft above, work the storm, turn the stars and run a toy theater |
 | 26 | Moby-Dick, The Pequod (four stories) | Row out of the tower after the whale for three days, climb to the masthead, light the try-works, hammer a harpoon, stop a leak, hear the sermon, sleep at the Spouter-Inn, read the whole novel, and walk the sea floor under the white whale |
 | 27 | Personne, a restaurant | Lay a table by the ruler, make seven courses by hand and serve them: open oysters, clear a broth, press a duck, bake a soufflé. Crêpes in flames, champagne by saber, absinthe, pulled sugar, ice carving, a printed menu, a table for thirteen |
+| 28 | 1957 diner and drive-in (level 57) | Cook on the griddle, make shakes, serve cars on roller skates, play and dance to the jukebox, watch real films of the 1950s from a parked convertible, run the projectors, time the satellite |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -118,6 +119,8 @@ Each floor has one look, and new things on it keep to that.
 **The basement.** Nine levels below the street, in six floors that get older on the way down: a parking garage, a freight and lost property hall, machine halls, a bank with a fallout shelter built round its vault, a subway station that never opened, and flooded waterworks over the first foundations. The elevator stops at each, and two stairs join each section to the next, which are swapped while the player is in a closed stairwell. What happens in one reaches the others: `Basement` keeps the power that the machine halls make. The look, story and plan are in [basement.md](basement.md).
 
 **Julius Caesar.** Levels 31 to 34 hold the Rome of the play with nobody in it: the Forum, a street and the Tiber, then the houses and the Capitol, then Sardis and Philippi. The scenes go on in voices, in Shakespeare's exact words, and the player does what each one leaves to be done. `Rome` keeps the scenes played, the weather and the news between areas. The top level is the loft over a playhouse stage, where that weather is made by hand. Ivy was the Crowd, all of it. The look, plan and rules are in [julius_caesar.md](julius_caesar.md).
+
+**1957 diner and drive-in.** Level 57 is the Comet Diner and its movie lot on the night of October 4, 1957, under a painted sky. Turquoise, cream and cherry red, with neon outside and warm light inside. `Diner` passes orders between the cars, the grill, the fountain and the tables, and `DinerShow` runs the evening's films. docs/diner.md has the plan and the look.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

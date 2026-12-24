@@ -1,0 +1,33 @@
+[gd_scene format=3]
+; built from 96e3e3493753cc32c0809dca5e214436 as dda129a40d0890438078c45e7a387642
+
+[ext_resource type="PackedScene" path="res://art/models/shrub_03/shrub_03.gltf" id="ext_1"]
+
+[node name="DinerSignsBrush" type="StaticBody3D" unique_id=1067917198]
+
+[node name="Shrub030" parent="." unique_id=1138049145 instance=ExtResource("ext_1")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="shrub_03_a" parent="Shrub030" index="0" unique_id=1175444849]
+visible = false
+
+[node name="shrub_03_b" parent="Shrub030" index="1" unique_id=1175444850]
+visible = false
+
+[node name="shrub_03_c" parent="Shrub030" index="2" unique_id=1175444851]
+visible = false
+
+[node name="Shrub031" parent="." unique_id=1138049146 instance=ExtResource("ext_1")]
+transform = Transform3D(0.78664637, 0, 2.161293, 0, 2.3, 0, -2.161293, 0, 0.78664637, 0.1, 0, 0.75)
+
+[node name="shrub_03_a" parent="Shrub031" index="0" unique_id=1996700370]
+visible = false
+
+[node name="shrub_03_b" parent="Shrub031" index="1" unique_id=1996700371]
+visible = false
+
+[node name="shrub_03_d" parent="Shrub031" index="3" unique_id=1996700373]
+visible = false
+
+[editable path="Shrub030"]
+[editable path="Shrub031"]

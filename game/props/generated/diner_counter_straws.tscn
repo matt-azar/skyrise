@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 3a8adf53e95608dcf15e6d3aeae805d2 as 709649f22324f9d1cc0bf70388b420e6
+
+[ext_resource type="Script" path="res://game/props/diner/counter_straws.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.1, 0.2, 0.1)
+
+[node name="DinerCounterStraws" type="StaticBody3D" unique_id=1890616746]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("box_1")

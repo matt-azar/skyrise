@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7f7b8b4dc56bbde97999399b79fed8d7 as 3760c85f44f60a94f0c70f36acd1a7c6
+
+[ext_resource type="Script" path="res://game/props/diner/grill_milk.gd" id="ext_1"]
+
+[node name="DinerGrillMilk" type="StaticBody3D" unique_id=1801019309]
+script = ExtResource("ext_1")

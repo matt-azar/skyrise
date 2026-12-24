@@ -1,8 +1,8 @@
 [gd_scene format=3]
-; built from a52b5c73edcade3041966c052d09b42e as e301e1edcf09681b48ffe7e4ed0e2def
+; built from 296713ef0be5f50485ef6f8d9793eb87 as baa5e29c7ced92a8586f1dc7ffdc3d5d
 
 [ext_resource type="PackedScene" path="res://art/models/metal_trash_can/metal_trash_can.gltf" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/waste_bin.gd" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/basement/garage/trash_can.gd" id="ext_2"]
 
 [sub_resource type="BoxShape3D" id="box_1"]
 size = Vector3(0.6, 0.8, 0.6)
@@ -15,6 +15,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("box_1")
 
 [node name="MetalTrashCan1" parent="." unique_id=601506682 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0, 0)
 
 [node name="metal_trash_can_lid" parent="MetalTrashCan1" index="1" unique_id=490883241]
 visible = false
