@@ -14,8 +14,8 @@ const MOUTHS: Array[Vector3] = [Vector3(1.0, 0.4, -0.5), Vector3(1.0, 0.4, 0.5)]
 const COOLER := Vector3(-0.6, 0, 1.55)
 const CASK := Vector3(0.42, 0, 1.55)
 const BIN := Vector3(1.35, 0, 1.55)
-const COVERED := Transform3D(Basis.IDENTITY, Vector3(0.18, 1.26, 0))
-const HEARTH := Transform3D(Basis.IDENTITY, Vector3(1.9, 0.045, 0))
+const COVERED := Transform3D(Basis.IDENTITY, Vector3(0.04, 1.26, 0))
+const HEARTH := Transform3D(Basis.IDENTITY, Vector3(1.71, 0.045, 0))
 const LOW := 0.8 # The oil in a pot that has a little, and in a full one.
 const HIGH := 1.03
 const LOAD := 0.25 # Oil from one armful of leaves. A pot takes two, and so does the cask.
@@ -104,14 +104,14 @@ func _ready() -> void:
 func _build_hatch() -> void:
 	var mold := MobyWorksMold.new()
 	for i: int in 7:
-		mold.box(Vector3(1.5, 0.035, 0.296), Vector3(0, 0.0, -0.9 + i * 0.3), "moby_board_loose")
-	for x: float in [-0.6, 0.0, 0.6]:
+		mold.box(Vector3(1.3, 0.035, 0.296), Vector3(0, 0.0, -0.9 + i * 0.3), "moby_board_loose")
+	for x: float in [-0.52, 0.0, 0.52]:
 		mold.box(Vector3(0.1, 0.035, 2.08), Vector3(x, 0.033, 0), "moby_beam_loose")
 	for z: float in [-0.75, 0.75]:
-		mold.tube([Vector3(0.3, 0.05, z), Vector3(0.33, 0.1, z), Vector3(0.45, 0.1, z), Vector3(0.48, 0.05, z)], 0.013, MobyWorksThings.HEMP, 6)
+		mold.tube([Vector3(0.18, 0.01, z), Vector3(0.21, 0.07, z), Vector3(0.33, 0.07, z), Vector3(0.36, 0.01, z)], 0.013, MobyWorksThings.HEMP, 6)
 	_hatch = pivot(Vector3.ZERO)
 	part(mold.mesh(), Vector3.ZERO, _hatch)
-	_hatch_handle = handle("", Vector3(1.5, 0.1, 2.05), Vector3.ZERO, _on_hatch)
+	_hatch_handle = handle("", Vector3(1.3, 0.1, 2.05), Vector3.ZERO, _on_hatch)
 
 
 func _build_pot(i: int) -> void:

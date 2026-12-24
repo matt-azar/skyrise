@@ -1,8 +1,8 @@
 [gd_scene format=4]
-; built from b5276589e3ddf2e718d76561ef04cd62 as f698b97f670b30ce0d433ea90da66e93
+; built from e8d2ea116513919082c1dc5126c31ddc as 10331d41139b4793411595044f44b391
 
 [ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/moby_canvas.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/moby_works_tarpaulin.tres" id="ext_2"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_3"]
 [ext_resource type="Script" path="res://game/props/moby/works_hatch.gd" id="ext_4"]
 

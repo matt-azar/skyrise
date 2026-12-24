@@ -145,7 +145,7 @@ static func musket_mesh() -> ArrayMesh:
 	# Lock, cock, frizzen and guard.
 	mold.box(Vector3(0.006, 0.03, 0.12), Vector3(0.02, 0.004, 0.17), IRON)
 	mold.box(Vector3(0.008, 0.05, 0.014), Vector3(0.024, 0.035, 0.2), IRON, Vector3(24, 0, 0))
-	mold.box(Vector3(0.012, 0.012, 0.02), Vector3(0.024, 0.06, 0.184), "#5c5a52 r0.7")
+	mold.box(Vector3(0.012, 0.012, 0.03), Vector3(0.024, 0.055, 0.195), "#5c5a52 r0.7")
 	mold.box(Vector3(0.012, 0.035, 0.006), Vector3(0.024, 0.034, 0.135), IRON, Vector3(-14, 0, 0))
 	mold.tube([Vector3(0, -0.035, 0.12), Vector3(0, -0.066, 0.15), Vector3(0, -0.068, 0.2), Vector3(0, -0.046, 0.24)], 0.0035, BRASS, 6)
 	mold.box(Vector3(0.004, 0.022, 0.005), Vector3(0, -0.046, 0.185), IRON)

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://baoub20ydbfjs"
-path="res://.godot/imported/tone_you.png-5e040990022aef8a7f37dcd5bc6fca07.ctex"
+path.s3tc="res://.godot/imported/tone_you.png-5e040990022aef8a7f37dcd5bc6fca07.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_works_coin/tone_you.png"
-dest_files=["res://.godot/imported/tone_you.png-5e040990022aef8a7f37dcd5bc6fca07.ctex"]
+dest_files=["res://.godot/imported/tone_you.png-5e040990022aef8a7f37dcd5bc6fca07.s3tc.ctex"]
 
 [params]
 

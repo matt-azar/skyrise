@@ -27,11 +27,11 @@ var _done := false
 func _ready() -> void:
 	_stone = pivot(AXLE)
 	var stone := MobyWorksMold.new()
-	stone.lathe([Vector2(0.02, -0.045), Vector2(RADIUS - 0.006, -0.045), Vector2(RADIUS, -0.036), Vector2(RADIUS - 0.004, 0.0), Vector2(RADIUS, 0.036), Vector2(RADIUS - 0.006, 0.045), Vector2(0.02, 0.045)], Vector3.ZERO, "#8c8270 r0.95", Vector3(90, 0, 0), 36)
+	stone.lathe([Vector2(0.02, -0.045), Vector2(RADIUS - 0.006, -0.045), Vector2(RADIUS, -0.036), Vector2(RADIUS - 0.004, 0.0), Vector2(RADIUS, 0.036), Vector2(RADIUS - 0.006, 0.045), Vector2(0.02, 0.045)], Vector3.ZERO, "#6a604f r0.95", Vector3(90, 0, 0), 36)
 	stone.box(Vector3(0.09, 0.09, 0.11), Vector3.ZERO, "#4a3524 r0.75")
 	stone.rod(0.014, 0.44, Vector3.ZERO, MobyWorksThings.IRON, Vector3(90, 0, 0), 8)
 	for i: int in 5: # Stains and a chip, or nobody could see it turn.
-		stone.box(Vector3(0.05, 0.02 + 0.012 * (i % 3), 0.002), Vector3(sin(i * 1.3) * 0.17, cos(i * 1.3) * 0.17, 0.0455), "#6d6455 r0.95", Vector3(0, 0, i * 40))
+		stone.box(Vector3(0.045, 0.008 + 0.006 * (i % 3), 0.002), Vector3(sin(i * 1.3) * 0.17, cos(i * 1.3) * 0.17, 0.0455), "#4d463b r0.95", Vector3(0, 0, i * 40))
 	stone.tube([Vector3(0, 0, -0.2), Vector3(0, 0, -0.22), Vector3(0.06, 0, -0.22), Vector3(0.06, 0, -0.27)], 0.012, MobyWorksThings.IRON, 6)
 	part(stone.mesh(), Vector3.ZERO, _stone)
 	_treadle = pivot(Vector3(-0.32, 0.12, 0.1))

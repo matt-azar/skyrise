@@ -1,7 +1,7 @@
 class_name MobyWorksScuttlebutt
 extends Prop
 ## The scuttle-butt near the taffrail: a cask with a square hole in its head and a tin
-## dipper on a lanyard. The water is good. Very seldom, there is more in it than water.
+## dipper on a hook. The water is good. Very seldom, there is more in it than water.
 
 const WATER := 0.84
 const HOLE := Vector3(0, 1.0, 0.0)
@@ -43,7 +43,7 @@ func _ready() -> void:
 
 
 func _home() -> Transform3D:
-	return Transform3D(Basis.from_euler(Vector3(0, -0.5, 0)), Vector3(0.21, 1.0, -0.2))
+	return Transform3D(Basis(Vector3.UP, Vector3.RIGHT, Vector3.FORWARD), Vector3(0.375, 0.705, 0)) # On its hook, over the side.
 
 
 func _begin() -> void:

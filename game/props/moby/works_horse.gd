@@ -44,7 +44,7 @@ func _ready() -> void:
 	_falling = part(MobyWorksThings.leaf_mesh(MobyWorksThings.WAX), Vector3.ZERO)
 	_falling.hide()
 	_mince = handle("Mince a page", Vector3(0.44, 0.42, 0.62), Vector3(0, TOP + 0.18, -0.1), func(_player: Player) -> void: mince())
-	_take = handle("Take an armful of bible leaves", Vector3(0.62, 0.44, 0.62), Vector3(0, 0.24, 0.08), _on_take)
+	_take = handle("Take an armful of bible leaves", Vector3(0.7, 0.46, 0.68), Vector3(0, 0.25, 0.05), _on_take)
 	_show()
 
 

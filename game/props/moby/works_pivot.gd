@@ -14,7 +14,9 @@ var _said := false
 func _ready() -> void:
 	desk = station("Set your heel in the pivot-hole", "[A] [D] or [Mouse]  Turn     [Esc]  Step out", Vector3(0.5, 0.12, 0.5), Vector3(0, 0.05, 0), Vector3(0, 1.72, 0), Vector3(1, 1.68, 0))
 	desk.began.connect(_begin)
-	desk.finished.connect(func() -> void: sound("moby_works_heel", Vector3.ZERO, -8.0, 1.15))
+	desk.finished.connect(func() -> void:
+		if is_inside_tree():
+			sound("moby_works_heel", Vector3.ZERO, -8.0, 1.15))
 	desk.pressed.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:
 			var move := (event as InputEventMouseMotion).screen_relative * Player.MOUSE_RADIANS * Settings.mouse_sensitivity

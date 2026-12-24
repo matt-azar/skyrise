@@ -108,6 +108,8 @@ func _begin() -> void:
 
 
 func _stop() -> void:
+	if not _voice.is_inside_tree(): # The floor is going away.
+		return
 	_voice.quiet()
 	_line = 0
 	_wait = 0.0

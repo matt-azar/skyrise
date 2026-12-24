@@ -135,6 +135,8 @@ func _begin() -> void:
 
 func _stop() -> void:
 	_song.stop()
+	if is_inside_tree() and not up:
+		Captions.hush(self)
 	_show()
 
 
@@ -196,8 +198,11 @@ func let_go() -> void:
 
 
 func _show() -> void:
+	# They are in the same place, and even a disabled one would hide the other.
 	desk.enabled = not up
+	desk.collision_layer = 0 if up else Interactable.LAYER
 	_down.enabled = up
+	_down.collision_layer = Interactable.LAYER if up else 0
 
 
 func _process(delta: float) -> void:

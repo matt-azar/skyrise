@@ -7,7 +7,9 @@ tools/audio/moby_works.py. The deck itself and its masts belong to moby_ship.py.
 from moby_kit import *
 
 S = "moby/works_"
-COPPER, COPPER_IN, SOOT = "#7a4630 r0.42 m0.8", "#8f5a3a r0.35 m0.8", "#100d0b r1"
+BRICK, TARPAULIN = "moby_works_brick", "moby_works_tarpaulin" # Smaller than the town's brick, and tarred
+COPPER, COPPER_IN, SOOT = "#9a5729 r0.4 m0.45", "#b06a34 r0.33 m0.5", "#100d0b r1"
+SEAM = "#2b2018 r0.95"
 WORN = "#6d573d r0.7"
 STRAP = "#232425 r0.6 m0.55"
 
@@ -17,6 +19,18 @@ def pot(x, z):
     out = [(0, 0.52), (0.22, 0.53), (0.36, 0.62), (0.43, 0.78), (0.45, 1.02), (0.47, 1.08), (0.545, 1.105), (0.55, 1.13), (0.535, 1.145), (0.47, 1.13), (0.45, 1.10)]
     inside = [(0.45, 1.10), (0.435, 1.0), (0.415, 0.8), (0.345, 0.65), (0.21, 0.565), (0, 0.555)]
     return [lathe(out, x, 0, z, "#1d1e1f r0.6 m0.5", 30), lathe(inside, x, 0, z, "#77797a r0.33 m0.75", 30)]
+
+
+def seams(side, x=0, y=0, z=0, count=16, down=None):
+    """Dark lines between a cask's staves. `side` is its outline, and `down` lays it along Z."""
+    out = []
+    for i in range(count):
+        a = 2 * math.pi * (i + 0.5) / count
+        pts = [[math.sin(a) * r, h, math.cos(a) * r] for r, h in side]
+        if down is not None:
+            pts = [[p[0], -p[2], p[1] - down / 2] for p in pts]
+        out.append(tube(pts, 0.0028, SEAM, x, y, z, sides=3))
+    return out
 
 
 def try_works():
@@ -66,10 +80,14 @@ def cooler(x, z):
     return q + [hit(0.98, 1.15, 0.56, x, 0, z)]
 
 
-def barrel(r, h, mat=WORN):
+def stave(r, h):
+    return [(r * 0.8, 0), (r * 0.9, h * 0.15), (r, h * 0.42), (r, h * 0.58), (r * 0.9, h * 0.85), (r * 0.8, h)]
+
+
+def barrel(r, h, mat=WORN, count=16):
     """An upright cask with its hoops."""
-    side = [(r * 0.8, 0), (r * 0.9, h * 0.15), (r, h * 0.42), (r, h * 0.58), (r * 0.9, h * 0.85), (r * 0.8, h), (r * 0.74, h), (r * 0.74, h - 0.03), (0, h - 0.03)]
-    q = [lathe(side, 0, 0, 0, mat, 22)]
+    side = stave(r, h) + [(r * 0.74, h), (r * 0.74, h - 0.03), (0, h - 0.03)]
+    q = [lathe(side, 0, 0, 0, mat, 22)] + seams(stave(r, h), count=count)
     for y, k in ((0.03, 0.835), (0.2, 0.935), (0.8, 0.935), (0.97, 0.835)):
         q.append(lathe([[r * k + 0.002, h * y - 0.022], [r * k + 0.009, h * y - 0.02], [r * k + 0.009, h * y + 0.02], [r * k + 0.002, h * y + 0.022]], 0, 0, 0, STRAP, 22))
     return q
@@ -91,7 +109,7 @@ def lying(parts, x, y, z):
 def side_things():
     cx, cz = 0.42, 1.55
     q = cooler(-0.6, 1.55)
-    q += lying(barrel(0.29, 0.66), cx, 0.38, cz)
+    q += lying(barrel(0.29, 0.66, count=0), cx, 0.38, cz) + seams(stave(0.29, 0.66), cx, 0.38, cz, 14, down=0.66)
     q += [b(0.7, 0.09, 0.08, cx, 0, cz + s_ * 0.2, BEAM) for s_ in (-1, 1)]
     q += [prism([[-0.13, 0], [0.13, 0], [0.13, 0.05], [0.06, 0.12], [-0.13, 0.04]], 0.07, cx + sx * 0.24, 0.09, cz + s_ * 0.2, BEAM, turn=[0, 90 - 90 * sx, 0]) for s_ in (-1, 1) for sx in (-1, 1)]
     q += [cyl(0.085, 0.006, cx, 0.665, cz, SOOT), hit(0.62, 0.68, 0.66, cx, 0, cz)]
@@ -122,7 +140,8 @@ def horse():
     # The tub, open
     t = [(0.27, 0.0), (0.31, 0.34), (0.29, 0.34), (0.255, 0.05), (0, 0.05)]
     q += [lathe(t, 0, 0.0, 0.06, WORN, 24)] + [lathe([[r, y], [r + 0.007, y], [r + 0.009, y + 0.03], [r + 0.002, y + 0.03]], 0, 0, 0.06, STRAP, 24) for r, y in ((0.277, 0.05), (0.304, 0.27))]
-    return q + [hit(0.42, 0.9, 1.1, 0, 0, 0), hit(0.62, 0.36, 0.62, 0, 0, 0.06)]
+    q += seams([(0.27, 0.0), (0.31, 0.34)], 0, 0, 0.06)
+    return q + [hit(0.42, 0.26, 1.1, 0, 0.64, 0), hit(0.62, 0.8, 0.1, 0, 0, -0.42), hit(0.62, 0.8, 0.1, 0, 0, 0.42), hit(0.62, 0.36, 0.62, 0, 0, 0.06)]
 
 
 def windlass():
@@ -134,7 +153,6 @@ def windlass():
     # Pawl-bitt before the barrel, with the pawl on it
     q += [b(0.22, 1.28, 0.24, 0.44, 0, 0, BEAM, r=0.02), b(0.27, 0.06, 0.29, 0.44, 1.28, 0, WORN, r=0.015), b(0.24, 0.05, 0.07, 0.24, 0.66, 0, IRON, turn=[0, 0, 22]), cyl(0.05, 0.1, 0.33, 0.7, 0, IRON, turn=[90, 0, 0])]
     q += [cyl(0.2, 0.03, -0.45, 0.0, -0.3, IRON), cyl(0.13, 0.034, -0.45, 0.0, -0.3, SOOT)] # Chain-pipe
-    q += [lathe([[0.075, 0], [0.13, 0.0], [0.135, 0.04], [0.075, 0.05]], 3.5, 0.24, -2.14, IRON, 18, turn=[0, 0, 0])] if False else []
     # Spare handspikes in a rack on the port bitt, and a coil on the starboard one
     q += [cyl(0.05, 1.3, 0.24 + i * 0.07, 0.02, -1.22, "#7c6242 r0.55", turn=[4, 0, 0]) for i in range(2)]
     q += coil_hung(-0.18, 0.86, 1.09, -90)
@@ -194,7 +212,7 @@ def bench_models():
 def main_hatch():
     q = [b(1.5, 0.3, 0.1, 0, 0, z, BEAM) for z in (-0.7, 0.7)] + [b(0.1, 0.3, 1.5, x, 0, 0, BEAM) for x in (-0.7, 0.7)]
     # Tarpaulin over the covers, a little hollow between them, tucked under the battens
-    q += [b(1.36, 0.12, 1.36, 0, 0.29, 0, CANVAS, r=0.035), b(1.5, 0.09, 1.5, 0, 0.26, 0, CANVAS, r=0.03)]
+    q += [b(1.36, 0.12, 1.36, 0, 0.29, 0, TARPAULIN, r=0.035), b(1.5, 0.09, 1.5, 0, 0.26, 0, TARPAULIN, r=0.03)]
     q += [b(1.44, 0.028, 0.1, 0, 0.408, z, WORN) for z in (-0.42, 0, 0.42)]
     q += [b(1.42, 0.06, 0.02, 0, 0.27, s_ * 0.757, STRAP) for s_ in (-1, 1)] + [b(0.02, 0.06, 1.42, s_ * 0.757, 0.27, 0, STRAP) for s_ in (-1, 1)]
     for s_ in (-1, 1):
@@ -239,14 +257,15 @@ def grindstone():
 def scuttlebutt():
     r, h = 0.37, 1.0
     side = [(r * 0.8, 0.06), (r * 0.92, 0.2), (r, 0.45), (r, 0.6), (r * 0.92, 0.86), (r * 0.82, h), (r * 0.76, h), (r * 0.76, h - 0.05)]
-    q = [lathe(side, 0, 0, 0, WORN, 26), lathe([[r * 0.76, 0.95], [r * 0.78, 0.6], [r * 0.7, 0.5]], 0, 0, 0, "#241c14 r0.8", 26)]
+    q = [lathe(side, 0, 0, 0, WORN, 26), *seams(side[:6], count=18), lathe([[r * 0.76, 0.95], [r * 0.78, 0.6], [r * 0.7, 0.5]], 0, 0, 0, "#241c14 r0.8", 26)]
     for y, k in ((0.09, 0.835), (0.24, 0.94), (0.8, 0.945), (0.95, 0.86)):
         q.append(lathe([[r * k + 0.002, y - 0.022], [r * k + 0.01, y - 0.02], [r * k + 0.01, y + 0.02], [r * k + 0.002, y + 0.022]], 0, 0, 0, STRAP, 26))
     # The head, with a square hole left in it
-    q += [b(0.54, 0.025, 0.1, 0, 0.95, -0.21, WORN), b(0.12, 0.025, 0.36, -0.225, 0.95, 0.02, WORN), b(0.12, 0.025, 0.36, 0.225, 0.95, 0.02, WORN), b(0.44, 0.025, 0.08, 0, 0.95, 0.235, WORN)]
-    q += [b(0.36, 0.02, 0.02, 0, 0.974, z, OAK) for z in (-0.16, 0.2)] + [b(0.02, 0.02, 0.38, x, 0.974, 0.02, OAK) for x in (-0.17, 0.17)]
+    q += [lathe([[0.284, 0], [0.284, 0.025], [0.234, 0.025], [0.234, 0]], 0, 0.95, 0, WORN, 26)]
+    q += [b(0.33, 0.024, 0.065, 0, 0.95, s_ * 0.2, WORN) for s_ in (-1, 1)] + [b(0.065, 0.024, 0.33, s_ * 0.2, 0.95, 0, WORN) for s_ in (-1, 1)]
+    q += [b(0.37, 0.022, 0.025, 0, 0.972, s_ * 0.172, OAK) for s_ in (-1, 1)] + [b(0.025, 0.022, 0.37, s_ * 0.172, 0.972, 0, OAK) for s_ in (-1, 1)]
     q += [b(0.8, 0.06, 0.1, 0, 0, z, BEAM) for z in (-0.18, 0.18)]
-    q += [tube([[0, 0, 0], [0.04, -0.0 + 0.02, 0.05], [0.07, 0.0, 0.02], [0.1, 0.03, 0.0]], 0.006, ROPE, 0.2, 0.975, -0.22, sides=5)]
+    q += [tube([[0.27, 0.982, 0], [0.46, 0.982, 0], [0.472, 1.01, 0]], 0.007, IRON, sides=6)] # A hook for the dipper
     return q + [hit(0.72, 1.0, 0.72, 0, 0, 0)]
 
 
@@ -261,13 +280,13 @@ def coop():
     q += [tube([[0, 0, 0], [0.05, 0.012, 0.03], [0.1, 0.002, -0.01]], 0.003, "#b89a58 r1", -0.5 + (i * 0.37) % 0.95, 0.112, -0.17 + (i * 0.23) % 0.34, sides=3) for i in range(26)]
     q += [lathe([[0.1, 0], [0.13, 0.05], [0.1, 0.045], [0, 0.03]], 0.42, 0.105, 0.1, "#a88a4c r1", 14)]
     # Corn in a tin, and somebody's cap, on top
-    q += [cyl(0.12, 0.1, -0.4, 0.645, 0.02, PEWTER), cyl(0.108, 0.004, -0.4, 0.742, 0.02, "#b98f35 r0.9"), b(0.15, 0.05, 0.2, 0.28, 0.65, 0.0, "#2f3d4a r1", r=0.03, turn=[0, 25, 0]), b(0.1, 0.012, 0.09, 0.33, 0.65, 0.11, "#1c1a18 r0.6", r=0.005, turn=[0, 25, 0])]
+    q += [cyl(0.12, 0.1, -0.4, 0.645, 0.02, PEWTER), cyl(0.108, 0.004, -0.4, 0.742, 0.02, "#b98f35 r0.9"), lathe([[0.078, 0], [0.082, 0.02], [0.094, 0.042], [0.08, 0.058], [0, 0.066]], 0.28, 0.653, 0, "#2f3d4a r1", 18), b(0.1, 0.009, 0.075, 0.318, 0.662, 0.08, "#1c1a18 r0.6", r=0.004, turn=[0, 25, 0])]
     return q + [hit(w + 0.06, h + 0.04, d + 0.06, 0, 0, 0)]
 
 
 def line_tub():
     side = [(0.36, 0), (0.41, 0.5), (0.39, 0.5), (0.345, 0.04)]
-    q = [lathe(side, 0, 0, 0, WORN, 30), cyl(0.74, 0.02, 0, 0.27, 0, "#4a3a28 r0.95")]
+    q = [lathe(side, 0, 0, 0, WORN, 30), *seams(side[:2], count=22), cyl(0.74, 0.02, 0, 0.27, 0, "#4a3a28 r0.95")]
     q += [lathe([[r, y], [r + 0.007, y], [r + 0.01, y + 0.035], [r + 0.003, y + 0.035]], 0, 0, 0, STRAP, 30) for r, y in ((0.3655, 0.06), (0.3975, 0.38))]
     q += [cyl(0.03, 0.02, 0, 0.29, 0, SOOT)]
     # Two beckets
@@ -288,7 +307,7 @@ def flemish(r=0.36, mat=ROPE):
 
 
 def bucket(x, y, z, water=True):
-    q = [lathe([(0.105, 0), (0.14, 0.27), (0.128, 0.27), (0.096, 0.02), (0, 0.02)], x, y, z, WORN, 18)]
+    q = [lathe([(0.105, 0), (0.14, 0.27), (0.128, 0.27), (0.096, 0.02), (0, 0.02)], x, y, z, WORN, 18)] + seams([(0.105, 0), (0.14, 0.27)], x, y, z, 10)
     q += [lathe([[r, h], [r + 0.006, h], [r + 0.007, h + 0.022], [r + 0.001, h + 0.022]], x, y, z, STRAP, 18) for r, h in ((0.111, 0.04), (0.132, 0.2))]
     q += [tube([[-0.135, 0.25, 0], [-0.1, 0.33, 0.04], [0, 0.37, 0.05], [0.1, 0.33, 0.04], [0.135, 0.25, 0]], 0.009, ROPE, x, y, z, sides=6)]
     return q + ([cyl(0.24, 0.003, x, y + 0.2, z, "#0f1918 r0.06")] if water else [])
@@ -320,10 +339,6 @@ def chest(paint):
     q += [b(0.06, 0.04, 0.06, s_ * 0.44, 0.23, 0, BEAM) for s_ in (-1, 1)]
     q += [tube([[0, 0, -0.08], [s_ * 0.04, -0.06 + 0.06, -0.05], [s_ * 0.045, 0, 0.05], [0, 0, 0.08]], 0.014, ROPE, s_ * 0.47, 0.2, 0, sides=6) for s_ in (-1, 1)]
     return q + [hit(0.94, 0.43, 0.46, 0, 0, 0)]
-
-
-def lantern_post():
-    return []
 
 
 PROPS = {
@@ -393,6 +408,6 @@ VIEWS = [
     V("try_works", 7.4, 11.2, 48, -16), V("pots", 5.95, 9.0, 78, -42), V("bench", 2.2, 11.3, -28, -24), V("horse", 5.6, 7.6, 28, -26),
     V("windlass", 8.3, 10.6, -52, -22), V("mast", -0.62, 9.4, -90, -3), V("harpoons", -3.4, 7.3, 180, -18), V("grindstone", -2.7, 7.3, 28, -22),
     V("scuttlebutt", -12.7, 11.6, 145, -20), V("muskets", -12.7, 6.9, 40, -18), V("coop", 2.6, 7.1, 10, -30), V("line_tub", -6.2, 11.6, 152, -26),
-    V("quarter", -5.9, 11.0, 78, -10), V("hatch", 1.0, 11.1, -45, -24), V("chests", 3.0, 11.5, 180, -22), V("hearth", 10.0, 9.55, 90, -6, y=1.5),
+    V("quarter", -5.9, 11.0, 78, -10), V("hatch", 1.0, 11.1, -45, -24), V("chests", 3.0, 11.5, 180, -22), V("fire", 6.7, 8.5, 74, -18, y=1.6),
     used("coin", "WorksDoubloon"), used("dip", "WorksScuttlebutt"), used("coil", "WorksLineTub"), used("heave", "WorksWindlass"), used("grind", "WorksGrindstone"),
 ]

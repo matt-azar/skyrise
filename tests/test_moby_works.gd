@@ -38,7 +38,7 @@ func test_moby_works_trying_out() -> void:
 	equal(_held(), &"", "the fuel should be in the fire")
 	# Two armfuls of bible leaves, one in each pot.
 	for i: int in 2:
-		await stand(horse, Vector3(0.0, 0, 1.0))
+		await stand(horse, Vector3(0.95, 0, 0.1))
 		await use(horse._take, "the mincer's tub")
 		equal(_held(), &"bible_leaves", "in hand")
 		await stand(works, Vector3(1.4, 0, works.POTS[i].z))
@@ -94,6 +94,7 @@ func test_moby_works_fire_turns_you_about() -> void:
 	equal(game.player.yaw, before, "turned too soon")
 	works._watch(game.player, 7.0)
 	await wait_until(func() -> bool: return absf(angle_difference(game.player.yaw, before)) > 3.0, 5.0, "the player to go about")
+	await settle()
 	check(not works.is_gazed_at(game.player), "still facing the fire")
 	await wait_until(func() -> bool: return works.get_node_or_null(^"Eyelids") == null, 5.0, "eyes to open")
 
@@ -135,6 +136,7 @@ func test_moby_works_the_anchor() -> void:
 	check(windlass.up, "the anchor is still down")
 	check(ship().has_logged("capstan"), "nothing in the log")
 	await wait_until(func() -> bool: return not windlass.desk.in_use(), 6.0, "the end")
+	await physics_frames(60) # The eyes ease back from the station.
 	var state: Variant = JSON.parse_string(JSON.stringify(windlass.capture()))
 	await use(windlass._down, "the anchor's stopper")
 	check(not windlass.up, "it did not go down")
@@ -203,6 +205,7 @@ func test_moby_works_weapons_and_grindstone() -> void:
 	stone.desk.leave()
 	_run(stone, 6.0)
 	check(stone._spin <= 0.01, "the stone runs on")
+	await physics_frames(60)
 	await stand(rack, Vector3(0, 0, 1.0))
 	await use(rack._handles[1], "the empty peg")
 	equal(_held(), &"", "it is back")
