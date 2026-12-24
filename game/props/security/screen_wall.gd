@@ -4,9 +4,10 @@ extends Prop
 
 const GLASS := Vector2(0.8, 0.5)
 const ACROSS := 0.94 # Between screens.
-const HIGH := 2.147 # The middle of the top row.
+const HIGH := 2.717 # The middle of the top row.
 const DOWN := 0.57 # Between rows.
-const MIDDLE := HIGH - DOWN
+const TALL := 4 # Rows.
+const MIDDLE := HIGH - DOWN * (TALL - 1) / 2.0
 const DEEP := -0.532
 const SIGN := Vector2(1.12, 0.26)
 const SIGN_AT := Vector3(0, 3.23, 1.182)
@@ -26,7 +27,7 @@ var _shown: Dictionary[int, bool] = {}
 var _clock := 0.0
 var _station: PropStation
 var _cell: Dictionary = {}
-var _at := 0 # Which of the nine screens.
+var _at := 0 # Which of the screens.
 var _is_close := false
 var _large: SecurityView
 var _eye := Transform3D.IDENTITY
@@ -92,7 +93,7 @@ func show_on(number: int, index: int) -> void:
 	_more[number / 100].set_instance_custom_data(number % 100, Color(index, randf(), _clock, 1.0))
 
 
-## Where a cell's screen is: nine from left to right, the top row first.
+## Where a cell's screen is: three across, from left to right, the top row first.
 static func spot(slot: int) -> Vector3:
 	return Vector3((slot % ROW - 1) * ACROSS, HIGH - slot / ROW * DOWN, DEEP)
 
@@ -166,7 +167,7 @@ func _make_station() -> void:
 	for cell: Dictionary in net.cells:
 		if int(cell.count) == 0:
 			continue
-		var screens := handle("Watch  " + String(cell.title).capitalize(), Vector3(2.9, 1.8, 0.3), Vector3.ZERO, _watch.bind(cell))
+		var screens := handle("Watch  " + String(cell.title).capitalize(), Vector3(2.9, DOWN * TALL + 0.09, 0.3), Vector3.ZERO, _watch.bind(cell))
 		screens.name = "Cell%d" % int(cell.number)
 		screens.transform = net.place_of(cell) * Transform3D(Basis.IDENTITY, Vector3(0, MIDDLE, DEEP + 0.02))
 	_station = PropStation.new()
@@ -201,7 +202,7 @@ func _watch(player: Player, cell: Dictionary) -> void:
 
 
 func _wanted_eye() -> Transform3D:
-	var here := Vector3(0, MIDDLE, 1.0)
+	var here := Vector3(0, MIDDLE, 1.3)
 	var focus := spot(_at)
 	if _is_close:
 		here = focus + Vector3(0, 0, CLOSE)
