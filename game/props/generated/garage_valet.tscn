@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from b125f95faf4bf13d99e4e25e4ef00f1e as ba88d889cbf4dffc2acb367e56e0e8b8
 
 [ext_resource type="Script" path="res://game/props/basement/garage/valet.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6818c04ac2773b7abe639b07896244e2 as dfcbbb5ea7b2e6fb83bb9bd8cb8156e1
 
 [ext_resource type="Material" path="res://art/materials/hotel_velvet_green.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/vault/gadget.gd" id="ext_2"]

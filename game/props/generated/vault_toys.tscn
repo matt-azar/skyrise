@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 416fd4d41857a6d17838d5e82ef45991 as 6afcc72df1957db276b38f2beea8a486
 
 [ext_resource type="Script" path="res://game/props/basement/vault/gadget.gd" id="ext_1"]
 

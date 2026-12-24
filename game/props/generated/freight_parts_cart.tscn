@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 57c659fb7d86c5349215bce72ea434bd as c74e922d3ba28fc5295d771fd650e892
 
 [ext_resource type="PackedScene" path="res://art/models/industrial_storage_cart/industrial_storage_cart.gltf" id="ext_1"]
 

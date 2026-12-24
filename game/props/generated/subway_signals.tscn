@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from eb1ad3dd6d1c7f5ee4cd465ec7d0d384 as 826cdf27b8ecb0bec2f8e8e50c779022
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/subway/signals.gd" id="ext_2"]

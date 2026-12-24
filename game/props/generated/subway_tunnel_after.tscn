@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 69bb7fda68970f7f1511216f38bd2037 as 883fc5e6c094bf8370607272fd281539
 
 [ext_resource type="Material" path="res://art/materials/subway_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/subway_platform.tres" id="ext_2"]

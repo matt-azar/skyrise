@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 952e0aaad491b3e65c22c97f679eacbc as c70404f8e2e84bce00607416e4b6ea9d
 
 [ext_resource type="PackedScene" path="res://art/models/old_tyre/old_tyre.gltf" id="ext_1"]
 

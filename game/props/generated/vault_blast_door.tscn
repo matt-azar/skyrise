@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from eb596feea615ba76afc1773c028ddc52 as 19d0e15615c7f5216bffb22cc8693d63
 
 [ext_resource type="Script" path="res://game/props/basement/vault/blast_door.gd" id="ext_1"]
 

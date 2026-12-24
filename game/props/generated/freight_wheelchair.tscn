@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 9bbb180f5956d429c4eefc39d9c44e86 as 7ec189f7176d3efc81343d10f23f8797
 
 [ext_resource type="PackedScene" path="res://art/models/wheelchair_01/wheelchair_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

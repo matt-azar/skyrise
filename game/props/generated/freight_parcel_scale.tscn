@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7ab13cda37e1f2b71f026ed5a0c75af5 as a2ea428a4173b32130981d4777cf30b3
 
 [ext_resource type="Script" path="res://game/props/basement/freight/parcel_scale.gd" id="ext_1"]
 

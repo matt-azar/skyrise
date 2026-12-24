@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 5e92b4191c2d9dffcd73011c06684bb1 as 5ab521796c0eb35900e0eb843321b1ff
 
 [ext_resource type="Script" path="res://game/props/basement/freight/mannequin.gd" id="ext_1"]
 

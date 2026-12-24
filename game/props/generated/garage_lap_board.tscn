@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from d531d81c02f9f605610d0851c72675da as 1b4b925b3904d2e9c67867777e7eb84d
 
 [ext_resource type="Script" path="res://game/props/basement/garage/lap_board.gd" id="ext_1"]
 

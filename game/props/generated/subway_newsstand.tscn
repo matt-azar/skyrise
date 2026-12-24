@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5225096c534675285a2c785121131de9 as 90f61b25c058f95a52c21965da0d4c25
 
 [ext_resource type="Material" path="res://art/materials/subway_oak.tres" id="ext_1"]
 

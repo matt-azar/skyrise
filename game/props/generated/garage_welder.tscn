@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from aca3730f0fd43217173e529318fea6c6 as 5bfdbecf3afc276ef5ab589fc612d128
 
 [ext_resource type="PackedScene" path="res://art/models/portable_welding_cart/portable_welding_cart.gltf" id="ext_1"]
 

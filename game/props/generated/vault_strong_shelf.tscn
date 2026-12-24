@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 95b06d6938385c65887bfaa55e81b02c as 701ec66878989c7ea141d510e5ceb39b
 
 [ext_resource type="Material" path="res://art/materials/vault_steel.tres" id="ext_1"]
 

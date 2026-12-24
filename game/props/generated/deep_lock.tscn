@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2159cd0acdb1e66e49d3b17b260c17c1 as ae765bcd11648aaea5741c0bf02e548f
 
 [ext_resource type="Script" path="res://game/props/basement/deep/lock.gd" id="ext_1"]
 

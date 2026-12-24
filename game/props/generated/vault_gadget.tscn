@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0d9ad7dab04029820689413fa182328d as d21af88c04457feb9fd495e3a3bbc13a
+
+[ext_resource type="Script" path="res://game/props/basement/vault/gadget.gd" id="ext_1"]
+
+[node name="VaultGadget" type="StaticBody3D" unique_id=556920204]
+script = ExtResource("ext_1")

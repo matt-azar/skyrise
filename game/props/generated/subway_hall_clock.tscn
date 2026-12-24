@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ecb26086e726310839a2c805d7d2816d as cdbb99ad246b4ee1899e15cd96b54cdf
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/subway/clock.gd" id="ext_2"]

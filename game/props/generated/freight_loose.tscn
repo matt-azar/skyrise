@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from dbda5b0165e507cba8183706e8e685fe as ea929a24fa659087186dd1b9724b9097
 
 [ext_resource type="Script" path="res://game/props/basement/freight/loose.gd" id="ext_1"]
 

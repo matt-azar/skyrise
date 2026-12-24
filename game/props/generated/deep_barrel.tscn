@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 95459023eddd1037eb1c7de03af85f81 as bddd539e3e07db0b6b3ec315be4096a3
 
 [ext_resource type="PackedScene" path="res://art/models/wine_barrel_01/wine_barrel_01.gltf" id="ext_1"]
 

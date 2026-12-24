@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 736a9b142e575c49f3bf4090c4b7eee5 as 89c1b12ff9b570a209cc7f17d49142e1
 
 [ext_resource type="Script" path="res://game/props/basement/garage/bell_hose.gd" id="ext_1"]
 

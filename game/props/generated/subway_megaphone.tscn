@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1ba2a990202237d4fee6b25ca99c88ac as 22554a3eb93be878ca1919e63ee98e1c
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/subway/megaphone.gd" id="ext_2"]

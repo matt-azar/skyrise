@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 663325eec8385b21aca1d2deec621762 as 8c6466301828d2a5e1a1cbc6abd68b92
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/vault/gadget.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 7b0bb05975b4172b271e67ab78e0e5fd as 907a1086cbd7ea01c11ba2b8613b733e
 
 [ext_resource type="Script" path="res://game/props/basement/vault/guard_lock.gd" id="ext_1"]
 

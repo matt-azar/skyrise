@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from eb4ea597124b3c74a7c480c97f88e92a as e7126d8c837409f4eea853c155a74aa0
 
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/vault/switch_lamp.gd" id="ext_2"]

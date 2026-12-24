@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1faa17acf3d29ed2d390f87650a4dcbe as 8cc5d71a447a66b0cfc9f117ce1ca1f7
 
 [ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/plant/lathe.gd" id="ext_2"]

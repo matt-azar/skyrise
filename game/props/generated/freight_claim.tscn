@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 497e1067fd404161a390c5f1d4e65e41 as 0e7e670ffcf7795cf223c9db9345df22
 
 [ext_resource type="Script" path="res://game/props/basement/freight/claim.gd" id="ext_1"]
 

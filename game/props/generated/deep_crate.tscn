@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 971274f12f42ea00b45cbe2def7351ec as 411f6c3e699aaa523979bdc1f769f885
 
 [ext_resource type="PackedScene" path="res://art/models/wooden_crate_01/wooden_crate_01.gltf" id="ext_1"]
 

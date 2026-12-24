@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5d9ed3362d989fa2f7d7b3badf4b1aed as c33f1bc9ccd2a37d4aed01c60ddcc3bd
 
 [ext_resource type="Material" path="res://art/materials/subway_planks.tres" id="ext_1"]
 

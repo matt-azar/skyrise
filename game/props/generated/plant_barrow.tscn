@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0bee240dd3b24120381140d41988732b as 6d89b97053b7a662400d70a5dc1be048
 
 [ext_resource type="Material" path="res://art/materials/plant_coal.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/plant_iron.tres" id="ext_2"]

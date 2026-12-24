@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from ec068ed79395a8de733229bf970b346a as 2ca774dc337db8af9b8b256e2c5c4ecd
 
 [ext_resource type="Material" path="res://art/materials/subway_oak.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/subway/glove_rack.gd" id="ext_2"]

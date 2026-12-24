@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0991e0f3e156e1f757c3c25d19973797 as 194377c41d0cc9bada9b0957f16cc10f
 
 [ext_resource type="Script" path="res://game/props/basement/vault/rations.gd" id="ext_1"]
 

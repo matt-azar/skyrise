@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d6c489eb154286f2945db3020babc6f5 as 77bc67a0d7f72ce784bf7c9848727204
 
 [ext_resource type="Material" path="res://art/materials/steel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

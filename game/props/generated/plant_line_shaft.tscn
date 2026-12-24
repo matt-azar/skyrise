@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ad1dc2b3ad9cc8cbbcf8b62f76a2009a as 04ac4b5dd4c75139a9682339bec2dba8
 
 [ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/plant/line_shaft.gd" id="ext_2"]

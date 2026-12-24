@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4bdf2cdc68bb254ee692b3e2b3ea7dfe as ae890a1e7b2c1c39cce6f9fa6113c669
 
 [ext_resource type="Material" path="res://art/materials/deep_wood.tres" id="ext_1"]
 

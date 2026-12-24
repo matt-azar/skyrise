@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c1cc400d151f87e78bdcdf7d4686deac as 7c1f17680606dfdf5b6fefb177a989db
 
 [ext_resource type="Script" path="res://game/props/basement/freight/shelf.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6784dd9f66195243961b0e496336a1c4 as 62098590cc3c005487b82eec87029f96
 
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/vault/hot_chair.gd" id="ext_2"]

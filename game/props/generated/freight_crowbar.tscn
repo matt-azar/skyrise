@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 91c4e7bc492305bab4bc4ae6bbd9e2a9 as ef71a4cf4dd2ea96468577ff6e3f0508
 
 [ext_resource type="Script" path="res://game/props/basement/freight/crowbar.gd" id="ext_1"]
 

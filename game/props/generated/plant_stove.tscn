@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3d640efb9a13cea3b4c88bec6a68e5cd as 92f5ed4a49cb6a949987b65f8001c6b6
 
 [ext_resource type="Material" path="res://art/materials/plant_iron.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/plant/cupboard.gd" id="ext_2"]

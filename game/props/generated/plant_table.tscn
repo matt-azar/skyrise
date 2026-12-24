@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5bc0e1a36572e3e4899a61255ee6b8fe as e79a248b77cd52b22905df4afad41538
 
 [ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_1"]
 

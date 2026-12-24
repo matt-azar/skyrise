@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 908148d3243eebeda8e14f4628f645b3 as ea72d91c0444b2ebbc951e61aaa309d6
 
 [ext_resource type="Material" path="res://art/materials/deep_rock.tres" id="ext_1"]
 

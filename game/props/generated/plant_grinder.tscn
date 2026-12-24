@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c134fe60f2f6c3362b823ecabd5bfa70 as 64ecee6ca530845bb1c8e6a8038b1bff
 
 [ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/plant/grinder.gd" id="ext_2"]

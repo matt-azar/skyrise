@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 50ad722af00cc952b57992607e9594ce as 54b113e3a0ddf163cd5613eaa160a604
 
 [ext_resource type="Script" path="res://game/props/basement/garage/fan.gd" id="ext_1"]
 

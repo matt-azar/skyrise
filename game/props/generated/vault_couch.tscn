@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8e1bb33087801bff9fe9fc79daaf9f91 as eebe113959e45d5f58eed13cb00ed241
 
 [ext_resource type="Script" path="res://game/props/basement/vault/lie_down.gd" id="ext_1"]
 

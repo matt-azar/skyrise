@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from dffdd9b4404d9ad2af900f5e106264bf as cfe76a70b2738ecf9d17276d02611523
 
 [ext_resource type="Material" path="res://art/materials/vault_walnut.tres" id="ext_1"]
 

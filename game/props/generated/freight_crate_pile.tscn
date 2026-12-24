@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 648084221fbaa595085adfb872546933 as b30f2c87ae6ee4dd062482a5f8234d2c
 
 [ext_resource type="Material" path="res://art/materials/freight_planks.tres" id="ext_1"]
 

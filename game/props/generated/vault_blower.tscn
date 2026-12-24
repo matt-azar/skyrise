@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 96c738b2bb52115530d8c1d0c0ad5237 as 3354c8b8181660842b951fcd979c8613
 
 [ext_resource type="Material" path="res://art/materials/basement_plate.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/vault/blower.gd" id="ext_2"]

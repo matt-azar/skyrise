@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from ca38c653ab50208f736d87d297cb4d71 as 8b377eb9800015c408097c58ae206810
 
 [ext_resource type="Script" path="res://game/props/basement/garage/creeper.gd" id="ext_1"]
 

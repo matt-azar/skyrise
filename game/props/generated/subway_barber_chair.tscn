@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from db7c3e383cc5e086a8c3c2c787e72dc1 as dfebb5197863986b4b7702be93d9d458
 
 [ext_resource type="Script" path="res://game/props/basement/subway/barber_chair.gd" id="ext_1"]
 

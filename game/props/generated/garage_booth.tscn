@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from c3fc3cc0a760ef2893556e490f65e3a0 as 3e0d56603d1aba1959b80b28c5f6dde6
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c5aa4b39dbf4dfab8814b6b1d4cc8cda as d833783f3af24b67ca1ff0ef9444d756
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/subway/lamp.gd" id="ext_2"]

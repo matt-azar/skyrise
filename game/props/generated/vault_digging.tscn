@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b3640db09c381d7dd10ac3d94cf90d7e as cdf3960ddca6f43d3fa6ee737f2733a4
 
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 55cff4c073e1672b7c211a01faa65e37 as f1bed9e1305dad1adae0161a4f8f5f37
 
 [ext_resource type="Script" path="res://game/props/basement/freight/sorting.gd" id="ext_1"]
 

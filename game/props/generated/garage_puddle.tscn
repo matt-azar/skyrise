@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 901e335485d4cc375b8c25af8d976297 as 851207cd1f0a6c0c4e9a296912ff854e
 
 [ext_resource type="Material" path="res://art/materials/garage_puddle.tres" id="ext_1"]
 

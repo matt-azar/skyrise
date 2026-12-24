@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d0d542543ed390e59ba33372432d872d as c7836a5787bf1d28fe90ff11b29fb95e
 
 [ext_resource type="Script" path="res://game/props/basement/freight/gramophone.gd" id="ext_1"]
 

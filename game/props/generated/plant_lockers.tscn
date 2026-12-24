@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1c72b36053d5d111740480c8d1b2584f as 92ebf22abb6e96e6fba032e1040fa82e
 
 [ext_resource type="Script" path="res://game/props/basement/plant/lockers.gd" id="ext_1"]
 

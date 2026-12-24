@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e44a3de8424fb29c7acec4fc23da7dc5 as cde3f90f85f77378074da2d15682a468
 
 [ext_resource type="Material" path="res://art/materials/deep_vault.tres" id="ext_1"]
 

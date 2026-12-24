@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1281d38e4ec0e899e21807bce1c89673 as 9db9fc68789ba72ff50ef47e3bc8cafe
 
 [ext_resource type="Script" path="res://game/props/basement/freight/tube.gd" id="ext_1"]
 

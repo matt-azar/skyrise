@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from da1cc8aec787193adac0d631edc49f8c as e2abad1b4424df0b5f7223a1ca5ece80
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/subway/vending.gd" id="ext_2"]

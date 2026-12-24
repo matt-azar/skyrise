@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d40c894ede043ed96e9d50951631bbc7 as 8f337d147daab6eddb2df965de91b080
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/subway_rattan.tres" id="ext_2"]

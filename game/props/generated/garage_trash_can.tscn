@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from a52b5c73edcade3041966c052d09b42e as e301e1edcf09681b48ffe7e4ed0e2def
 
 [ext_resource type="PackedScene" path="res://art/models/metal_trash_can/metal_trash_can.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/waste_bin.gd" id="ext_2"]

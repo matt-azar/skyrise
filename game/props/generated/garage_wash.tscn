@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 699379f791187dd47df886ece80cc8ff as 0647c5ab3715224869fe538c55981e40
 
 [ext_resource type="Script" path="res://game/props/basement/garage/wash.gd" id="ext_1"]
 

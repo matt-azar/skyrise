@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from e24a24b32dcb8bf02933064545b10109 as 94c3334bd96d17ef48354d2fc397f023
 
 [ext_resource type="Script" path="res://game/props/basement/deep/table.gd" id="ext_1"]
 

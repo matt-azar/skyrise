@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from adbb58398a8eadc71c7f6aa9649c376f as 2b8f60d86b110d508ccdae2d48987218
 
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 57dcaeb24483f1057eef4e8ffe5675bd as bf89e3c7fdb27eb030f88fa3add403f0
 
 [ext_resource type="Material" path="res://art/materials/deep_brick.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/deep/porthole.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 38706bf83ab1bf82c0aaa7d0a4f679a2 as c2cd8eecbb471173c0b2e55ef3c11805
 
 [ext_resource type="PackedScene" path="res://art/models/wooden_bookshelf_worn/wooden_bookshelf_worn.gltf" id="ext_1"]
 

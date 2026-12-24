@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from b662096881aec9357ab01015d7f746b3 as 0ec2e611f4b564d4e2d7ab46420a674e
 
 [ext_resource type="PackedScene" path="res://art/models/Rockingchair_01/Rockingchair_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

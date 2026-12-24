@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 643b011b97944f04c16c6ddd3560efc5 as b0f1fc5c949f054176415b44b69fc0f9
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/subway_oak.tres" id="ext_2"]

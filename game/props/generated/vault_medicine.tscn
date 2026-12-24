@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2a81d75646ef8340d220c4df73318346 as 345f25006bde569d80afb91687e98524
 
 [ext_resource type="Script" path="res://game/props/hinged.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 28b32bba84c13de9a0be4b21fe76eec7 as e1dc20c80dba4c91e3debf7bf65cd3fd
 
 [ext_resource type="Script" path="res://game/props/basement/plant/sconce.gd" id="ext_1"]
 

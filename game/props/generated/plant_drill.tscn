@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f150819dc37326e642a0871366eb01cf as 9d7a7af9eaab5d66576b524e048cc64b
 
 [ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/plant/drill.gd" id="ext_2"]

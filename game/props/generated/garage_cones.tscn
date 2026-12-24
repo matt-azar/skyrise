@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from b6eb68e38f7d0042ab11d5da4710a985 as 4b5f312019b9b3e6cf3a0a54dae964f2
 
 [ext_resource type="Script" path="res://game/props/basement/garage/cones.gd" id="ext_1"]
 

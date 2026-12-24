@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b52e4c45731a04cee5d326f1340d6c1c as 7d93795549195ac7714d28c8a4101d62
 
 [ext_resource type="Material" path="res://art/materials/basement_plate.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/basement/freight/platform_scale.gd" id="ext_2"]

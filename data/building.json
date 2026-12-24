@@ -8,6 +8,9 @@
     { "floor": "food_court", "from": 3, "to": 14, "now": "mall" }
   ],
   "directory": {
+    "basement_deep": "Waterworks and Footings",
+    "basement_plant": "Machine Halls",
+    "basement_garage": "Parking",
     "lobby": "Lobby and Mezzanine",
     "theater": "Movie Theater",
     "mall": "Perpetua Galleria",

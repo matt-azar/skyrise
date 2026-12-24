@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 306a3b15ff93422a30a711c206fedb64 as 4f3b14ccc1d550fd68470fd263c91327
 
 [ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/deep_brick.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2c3f664c2d0f16e1bf34fd06a9f82438 as 1a138eb867ac9ac6b245df80242d7f1f
 
 [ext_resource type="Script" path="res://game/props/basement/subway/steam.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from eed4ae01750537d44d49e67947300603 as 194a86b37ba91206fb10eedb19ade5ff
 
 [ext_resource type="Material" path="res://art/materials/subway_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/subway_grimy.tres" id="ext_2"]

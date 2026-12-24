@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 016cb43a1ead1590fa6be0b41abb6b45 as 0399bf949f42a43cef629f39c28b3f96
 
 [ext_resource type="Material" path="res://art/materials/hotel_plaster.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/vault_bronze.tres" id="ext_2"]

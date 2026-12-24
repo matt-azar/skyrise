@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8fccd1a281ccf3b26155ec349ff15a5e as 865ebe0cba31af3773d756bef9ca72ff
 
 [ext_resource type="Material" path="res://art/materials/vault_bronze.tres" id="ext_1"]
 

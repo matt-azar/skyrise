@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0b3e427679ece943b93dc3e2a11e9ddc as d507ac89abb7f939b6d5568d59bc04a8
 
 [ext_resource type="Script" path="res://game/props/basement/plant/stopcock.gd" id="ext_1"]
 

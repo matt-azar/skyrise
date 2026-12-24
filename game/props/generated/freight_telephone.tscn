@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 930d0f359dee47aaea0a643f92200f69 as 77dbff58d8e787a03148c4fd3276a90d
 
 [ext_resource type="Script" path="res://game/props/basement/freight/telephone.gd" id="ext_1"]
 

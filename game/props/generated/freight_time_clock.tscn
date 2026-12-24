@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0101a51b8ca8ead6ee4700c181f81364 as 66af70b73ad13670d03bdbb09caa308a
 
 [ext_resource type="Script" path="res://game/props/basement/freight/time_clock.gd" id="ext_1"]
 

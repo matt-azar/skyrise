@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 205f17e694e2d358fbfa6d4f29ef681b as 34d8bbeb8d924e9accb94a1f8cb6d792
 
 [ext_resource type="Material" path="res://art/materials/basement_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_2"]

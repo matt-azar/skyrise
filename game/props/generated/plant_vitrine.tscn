@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a6bcd909c9ae7412a2709478d7bf1eb7 as d103e521df897a599fa795e470b26f26
 
 [ext_resource type="Script" path="res://game/props/basement/plant/model.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 78c4f3ac4bff52bb14bad4685f672964 as 86a77abf766c5a272583c026a9d8d0db
 
 [ext_resource type="Material" path="res://art/materials/plant_iron.tres" id="ext_1"]
 

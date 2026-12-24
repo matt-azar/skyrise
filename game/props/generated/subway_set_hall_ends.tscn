@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 06965db8836afa87ac91374875ded420 as dce4bf53921acd7d947d51b74543f6f0
 
 [ext_resource type="Material" path="res://art/materials/subway_oxblood.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/subway_vault.tres" id="ext_2"]

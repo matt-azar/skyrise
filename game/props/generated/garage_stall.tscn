@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 83461e6de733179d5d2a849e35edebdd as ea619a183cea398d927361465e287354
 
 [ext_resource type="Material" path="res://art/materials/basement_rust.tres" id="ext_1"]
 
