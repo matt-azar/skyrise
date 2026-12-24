@@ -46,8 +46,10 @@ def track(long):
     return prop(parts, merge=True)
 
 
-def tunnel(long, steps=False, open_south=False):
-    """A length of single tunnel round track 1: brick arch, and a walkway level with the car's floor."""
+def tunnel(long, steps=False, back=0.0):
+    """A length of single tunnel round track 1: brick arch, and a walkway level with the car's floor.
+
+    `back` moves the walkway's edge away from the car, which overhangs on a bend."""
     n, brick = 1.1, "subway_brick"
     ends = long + 0.02
     parts = [s(ends, 2.62, 0.3, 0, 0, -3.6, brick), s(ends, 2.62, 0.3, 0, 0, 2.2, brick),
@@ -63,7 +65,7 @@ def tunnel(long, steps=False, open_south=False):
         angle = math.degrees(math.atan2(n, 2.6))
         parts.append(b(math.hypot(2.6, n), 0.2, 0.92, -math.sin(math.radians(angle)) * 0.1, n / 2 - 0.1 * math.cos(math.radians(angle)) - 0.1, -1.89, "none", solid=True, turn=[0, 0, -angle]))
     else:
-        parts += [s(ends, n, 2.02, 0, 0, -2.44, "subway_platform"), b(ends, 0.02, 0.12, 0, n, -1.49, STONE)]
+        parts += [s(ends, n, 2.02 - back, 0, 0, -2.44 - back / 2, "subway_platform"), b(ends, 0.02, 0.12, 0, n, -1.49 - back, STONE)]
     return prop(parts, merge=True)
 
 
@@ -73,6 +75,7 @@ def lamp_base(parts):
 
 ARC = RADIUS * BEND
 BENDS = 10
+SWING = 0.19 # How much farther the walkway keeps from the track on the bends.
 KINDS = {
     "subway_bay": vault(6, 17.1, 34.9, 1.55, 1.95),
     "subway_end_bay": vault(5.75, 34.1, 47.4, 1.5, 1.95),
@@ -82,7 +85,8 @@ KINDS = {
     "subway_track": track(6),
     "subway_track_bend": track(ARC / BENDS),
     "subway_tunnel": tunnel(4),
-    "subway_tunnel_bend": tunnel(ARC / BENDS + 0.12),
+    "subway_tunnel_bend": tunnel(ARC / BENDS + 0.12, back=SWING),
+    "subway_tunnel_after": tunnel(4, back=SWING),
     "subway_tunnel_steps": tunnel(4, True),
     "subway_buffer": prop([s(0.25, 1.1, 0.25, 0, 0, -0.75, WOODEN), s(0.25, 1.1, 0.25, 0, 0, 0.75, WOODEN), s(0.3, 0.35, 2.6, -0.1, 0.75, 0, "#7a2018 r0.6"),
                            b(1.5, 0.16, 0.16, 0.7, 0.3, -0.75, WOODEN, turn=[0, 0, -34]), b(1.5, 0.16, 0.16, 0.7, 0.3, 0.75, WOODEN, turn=[0, 0, -34]),
@@ -172,9 +176,11 @@ def build(props, lights):
     add(P("track1_last", "subway_track", 67, TRACK1))
     add(P("track2_stop", "subway_buffer", 65.4, TRACK2))
     jun = Area("junction", 56, 25.7)
-    jun.add(s(28, 1.1, EDGE_N - 21.1, 56, BED, (EDGE_N + 21.1) / 2, "subway_platform"), b(28, 0.02, 0.12, 56, PLATFORM, EDGE_N - 0.06, STONE),
+    for x, long, edge in ((52.5, 21, EDGE_N), (66.5, 7, EDGE_N - SWING)):
+        jun.add(s(long, 1.1, edge - 21.1, x, BED, (edge + 21.1) / 2, "subway_platform"), b(long, 0.02, 0.12, x, PLATFORM, edge - 0.06, STONE))
+    jun.add(
             s(0.4, 7.5, 3.9, 70.2, BED, 28.45, "subway_brick"), b(28, 0.05, 0.05, 56, -2.0, 21.2, IRON),
-            s(0.4, 4.6, 0.5, 70.2, -1.2, 23.75, "none"),
+            s(0.4, 4.1, 0.5, 70.2, -0.7, 23.75, "none"),
             prism(arch(2.75, 2.75, 4.9, 0.1), 0.4, 70.2, -1.5, TRACK1 - 0.7, "subway_brick", turn=[0, 90, 0]),
             prism([p for p in arch(2.75, 2.75, 0.01)][1:20] + [[-3.05 * math.cos(math.pi * i / 18), 3.05 * math.sin(math.pi * i / 18)] for i in range(19)], 0.12, 69.98, -1.5, TRACK1 - 0.7, OX, turn=[0, 90, 0]))
     for i in range(7):
@@ -197,7 +203,7 @@ def build(props, lights):
         n = math.ceil((x1 - x0) / 4 - 0.01)
         for i in range(n):
             x = min(x0 + 2 + 4 * i, x1 - 2)
-            add(P(f"{name}_{i}", "subway_tunnel_steps" if i == stairs_at else "subway_tunnel", x, FAR, y=BED - ground(x, FAR)))
+            add(P(f"{name}_{i}", "subway_tunnel_steps" if i == stairs_at else "subway_tunnel_after" if name == "long" and i < 2 else "subway_tunnel", x, FAR, y=BED - ground(x, FAR)))
     n = 0
     x = STRAIGHT + 3
     while x < 290:
@@ -254,7 +260,7 @@ def build(props, lights):
         x = -14 + 7 * i
         hall.add(b(0.4, 0.3, 11.5, x, 3.7, 7.15, OX), b(0.48, 0.05, 11.5, x, 3.65, 7.15, "#8d7448 r0.5"))
         for z in (1.45, 12.85):
-            hall.add(b(0.4, 3.65, 0.14, x, 0, z, OX) if x or z < 5 and False else b(0.4, 0.75, 0.14, x, 2.95, z, OX))
+            hall.add(b(0.4, 3.65, 0.14, x, 0, z, OX) if x else b(0.4, 0.5, 0.14, x, 3.2, z, OX))
     court = Area("court", 28, 0)
     trim(court, [14, -14, 42, 13], 0, {"n": [(22, 1.4), (38, 2.6)], "s": [(32, 1.1)], "w": [(-0.6, 1.1), (7, 3.4)]}, high=1.6, frieze=4.2)
     court.add(*[prism(arch(4.2, 1.7, 1.9, 0.25), 26.8, 14 + 28 * (i + 0.5) / 3, 4.7, -0.5, "subway_vault") for i in range(3)])
@@ -319,7 +325,7 @@ def build(props, lights):
                                       (22, -17.5, 2.7, 6), (22, -22.5, 2.7, 6), (-8, 38.5, -0.8, 5.5), (-3, 38.5, -0.8, 5.5), (12, 38.5, -0.9, 5.5), (18, 38.5, -0.9, 5.5),
                                       (-51, 21, -0.6, 8), (-63, 21, -0.6, 8), (-74, 21, -0.6, 8), (-51, 33.5, -0.6, 8), (-66, 33.5, -0.6, 8), (-20, 15, 0.6, 6), (20, 15, 0.6, 6), (-62, 27.9, -4.2 + 0.0, 0))):
         if r:
-            lit(f"shade_{i}", "shade", x, z, y, e=1.1 if r < 7 else 1.5, r=r, drop=0.15)
+            lit(f"shade_{i}", "shade", x, z, y, e=1.4 if r < 7 else 1.6, r=r, drop=0.15)
     for i, x in enumerate((46, 56, 66)):
         lit(f"junction_lamp_{i}", "bracket", x, 21.12, -1.2, e=1.0, r=7.5, out=0.4)
     s_at = track_length(CURVE) + 4

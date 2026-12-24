@@ -88,7 +88,7 @@ func _physics_process(delta: float) -> void:
 
 func _set_hands() -> void:
 	var now := Time.get_time_dict_from_system()
-	var hour := float(now.hour) + now.minute / 60.0 if wound else STOPPED[0] + STOPPED[1] / 60.0
+	var hour: float = float(now.hour) + now.minute / 60.0 if wound else STOPPED[0] + STOPPED[1] / 60.0
 	for pair: Array in _hands:
 		(pair[0] as Node3D).rotation.z = -TAU * hour / 12.0
 		(pair[1] as Node3D).rotation.z = -TAU * fmod(hour, 1.0)
@@ -97,7 +97,7 @@ func _set_hands() -> void:
 func _face(at: Vector3, radius: float, turn: float) -> void:
 	var dial := pivot(at)
 	dial.rotation.y = turn
-	var plate := cylinder(radius, 0.01, Vector3.ZERO, "#efe6cc r0.4", dial)
+	var plate := cylinder(radius, 0.01, Vector3.ZERO, "#efe6cc r0.4 g0.35", dial)
 	plate.rotation.x = PI / 2.0
 	plate.visibility_range_end = 60.0
 	for i: int in 12:

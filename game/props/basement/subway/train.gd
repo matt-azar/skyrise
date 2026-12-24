@@ -239,12 +239,14 @@ func _process(delta: float) -> void:
 
 ## By itself: up to speed, and down again in time for the stop.
 func _run(delta: float, player: Player) -> void:
+	if not _basement.power(): # It coasts to a stop and opens.
+		target = &""
 	var left := INF
 	if target != &"":
 		left = (SubwayLine.STOPS[target] - s) * way
 	var pace := absf(speed)
 	var wanted := BEND_SPEED if SubwayLine.is_bent(s + way * (HALF + pace)) else TOP_SPEED
-	if target == &"" or not _basement.power():
+	if target == &"":
 		wanted = 0.0
 	else:
 		wanted = minf(wanted, sqrt(maxf(0.0, 2.0 * BRAKING * (left - 0.01))))

@@ -1,9 +1,6 @@
 [gd_scene format=4]
 
-[sub_resource type="StandardMaterial3D" id="paint_73e1cfda0e"]
-resource_name = "#7d5a48 r0.95"
-albedo_color = Color(0.49019608, 0.3529412, 0.28235295, 1)
-roughness = 0.95
+[ext_resource type="Material" path="res://art/materials/subway_brick.tres" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_a94d4669b9"]
 resource_name = "#d9ceb2 r0.8"
@@ -14,13 +11,13 @@ roughness = 0.8
 resource_name = "#0a0807 r1"
 albedo_color = Color(0.039215688, 0.03137255, 0.02745098, 1)
 
-[sub_resource type="StandardMaterial3D" id="paint_a40a7590cf"]
-resource_name = "#ffb060 r0.5 g1.6"
+[sub_resource type="StandardMaterial3D" id="paint_9690dfa299"]
+resource_name = "#ffb060 r0.5 g3"
 albedo_color = Color(1, 0.6901961, 0.3764706, 1)
 roughness = 0.5
 emission_enabled = true
 emission = Color(1, 0.6901961, 0.3764706, 1)
-emission_energy_multiplier = 1.6
+emission_energy_multiplier = 3.0
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(194, 214)
@@ -30,7 +27,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 216,
 "index_data": PackedByteArray("AAABAAIAAgADAAQABAAFAAYABgAHAAgACAAJAAoACgALAAwADAANAA4ADgAPABAAEAARABIAEgAAAAIAAgAEAAYABgAIAAoACgAMAA4ADgAQABIAEgACAAYABgAKAA4ADgASAAYAEwAUABUAFAAWABcAFgAYABkAGAAaABsAGgAcAB0AHAAeAB8AHgAgACEAIAAiACMAIgAkACUAJAAUABMAFAAYABYAGAAcABoAHAAgAB4AIAAkACIAJAAYABQAGAAgABwAIAAYACQAJgAnACgAJgApACcAKgArACwAKgAtACsALgAvADAALgAxAC8AMgAzADQAMgA1ADMANgA3ADgANgA5ADcAOgA7ADwAOgA9ADsAPgA/AEAAPgBBAD8AQgBDAEQAQgBFAEMARgBHAEgARgBJAEcASgBLAEwASgBNAEsATgBPAFAATgBRAE8AUgBTAFQAUgBVAFMAVgBXAFgAVgBZAFcAWgBbAFwAWgBdAFsAXgBfAGAAXgBhAF8AYgBjAGQAYgBlAGMAZgBnAGgAZgBpAGcAagBrAGwAagBtAGsAbgBvAHAAbgBxAG8A"),
-"material": SubResource("paint_73e1cfda0e"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 114,
@@ -63,7 +60,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_a40a7590cf"),
+"material": SubResource("paint_9690dfa299"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

@@ -20,9 +20,9 @@ ROOMS = []
 
 
 def deep(r, drop):
-    """A room whose whole floor is lower, by a slope that lies outside it."""
+    """A room whose whole floor is lower, by a slope too short to be built."""
     x = r["rect"][0]
-    return {**r, "slope": {"axis": "x", "from": x - 2, "to": x, "drop": drop}}
+    return {**r, "slope": {"axis": "x", "from": x - 0.0005, "to": x, "drop": drop}}
 
 
 def ground(x, z):

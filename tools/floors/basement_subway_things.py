@@ -240,7 +240,7 @@ KINDS = {
     "subway_hay": prop([s(1.0, 0.4, 0.5, 0, 0, 0, "#a08a4c r1"), s(1.0, 0.4, 0.5, 0.15, 0, 0.55, "#96803f r1"), s(1.0, 0.4, 0.5, 0.05, 0.4, 0.25, "#a08a4c r1"), *[b(0.02, 0.41, 0.51, x + o, y, z, "#5d4a34 r0.9") for o, y, z in ((0, 0, 0), (0.15, 0, 0.55), (0.05, 0.4, 0.25)) for x in (-0.3, 0.3)]], merge=True),
     "subway_lamppost": prop([lathe([[0, 0], [0.18, 0], [0.18, 0.1], [0.1, 0.3], [0.06, 0.5], [0.045, 2.6], [0.08, 2.65], [0.05, 2.75], [0, 2.75]], 0, 0, 0, GREEN, solid=False), hit(0.25, 2.6, 0.25, 0, 0, 0), b(0.24, 0.03, 0.24, 0, 2.75, 0, GREEN), b(0.28, 0.05, 0.28, 0, 3.1, 0, GREEN), cyl(0.1, 0.12, 0, 3.15, 0, GREEN)], merge=True),
     "subway_bricked_arch": prop([prism([[2.6 * math.cos(math.pi * i / 16), 2.2 + 2.0 * math.sin(math.pi * i / 16)] for i in range(17)] + [[-2.6, 0], [2.6, 0]], 0.1, 0, 0, 0.05, "subway_brick"), prism([[2.95 * math.cos(math.pi * i / 16), 2.0 + 2.35 * math.sin(math.pi * i / 16)] for i in range(17)] + [[2.55 * -math.cos(math.pi * i / 16), 2.0 + 2.0 * math.sin(math.pi * i / 16)] for i in range(17)], 0.24, 0, 0.2, 0.1, STONE), *[b(0.4, 2.2, 0.24, x * 2.75, 0, 0.1, STONE) for x in (-1, 1)]], merge=True),
-    "subway_track_mouth": prop([prism([[2.6 * math.cos(math.pi * i / 16), 2.6 + 2.6 * math.sin(math.pi * i / 16)] for i in range(17)] + [[-2.6, 0], [2.6, 0]], 0.1, 0, 0, 0.05, "#7d5a48 r0.95"), *[b(4.9, 0.014, 0.012, 0, 0.3 * i + 0.2, 0.1, PALE) for i in range(8)], b(0.24, 0.09, 0.02, 0.5, 1.5, 0.1, "#0a0807 r1"), b(0.2, 0.05, 0.012, 0.5, 1.52, 0.101, "#ffb060 r0.5 g1.6")], merge=True),
+    "subway_track_mouth": prop([prism([[2.6 * math.cos(math.pi * i / 16), 2.6 + 2.6 * math.sin(math.pi * i / 16)] for i in range(17)] + [[-2.6, 0], [2.6, 0]], 0.1, 0, 0, 0.05, "subway_brick"), *[b(4.9, 0.014, 0.012, 0, 0.3 * i + 0.2, 0.1, PALE) for i in range(8)], b(0.24, 0.09, 0.02, 0.5, 1.5, 0.1, "#0a0807 r1"), b(0.2, 0.05, 0.012, 0.5, 1.52, 0.101, "#ffb060 r0.5 g3")], merge=True),
     "subway_hat": prop([cyl(0.3, 0.012, 0, 0, 0, BLACK), cyl(0.19, 0.12, 0, 0.01, 0, BLACK, turn=[0, 0, 2]), cyl(0.194, 0.025, 0, 0.015, 0, DEEP_RED)], merge=True),
     "subway_hanger": prop([b(2.8, 0.44, 0.05, 0, -0.22, -0.026, IRON), *[b(0.03, 0.9, 0.03, x * 1.2, 0.2, -0.026, IRON) for x in (-1, 1)]], merge=True),
     "subway_piano": {"scene": "res://game/music/upright_piano.tscn", "boxes": []},
@@ -252,14 +252,59 @@ def view(name, x, y, z, yaw, pitch=0, **k):
 
 
 VIEWS = [
-    view("hall", 0, 1.67, 2.6, 180, 0), view("hall_back", 6, 1.67, 12.4, 38, 0), view("gallery", -4, 1.67, 15.5, 208, -13), view("platform", -20, -1.33, 19.5, 255, 1), view("platform_east", 38, -1.33, 20.5, 80, 1), view("train", 1.5, -1.33, 20.6, 232, -2),
-    view("platform_south", 24, -1.33, 32.5, 75, 2), view("bridge", 0, 1.67, 27, 300, -16), view("car_inside", 4.2, -1.25, 24.4, 92, -4), view("court", 16, 1.67, 9, 300, 2), view("carriage", 34, 1.67, 3.2, 35, -6),
-    view("waiting", -15.5, 1.67, 11.5, 50, 0), view("parcels", -9.2, 1.67, 0.6, 40, -6), view("dispatcher", 7, 1.67, -15.4, 215, -4), view("passage", 12, 1.67, -18.2, 90, 0), view("washroom", -21, 1.67, -7, 320, -6), view("parlor", 15, 1.67, -15, 305, -4),
+    view("hall", 0, 1.67, 2.6, 180, 0), view("hall_back", 6, 1.67, 12.4, 38, 0), view("gallery", -12.5, 1.67, 15.2, 222, -12), view("platform", -20, -1.33, 19.5, 255, 1), view("platform_east", 38, -1.33, 20.5, 80, 1), view("train", 1.5, -1.33, 20.6, 232, -2),
+    view("platform_south", 24, -1.33, 32.5, 75, 2), view("bridge", 0, 1.67, 27, 300, -16), view("car_inside", 4.2, -1.25, 24.4, 92, -4), view("court", 16, 1.67, 9, 300, 2), view("carriage", 38.6, 1.67, 3.6, 48, -7),
+    view("waiting", -15.5, 1.67, 11.5, 50, 0), view("parcels", -9.2, 1.67, 0.6, 40, -6), view("dispatcher", 8.6, 1.67, -14.6, 128, -4), view("passage", 12, 1.67, -18.2, 90, 0), view("washroom", -21, 1.67, -7, 320, -6), view("parlor", 18, 1.67, -16.5, 300, -4),
     view("street_foot", -33, 1.67, -20.8, 325, 0), view("map_lobby", 41, 1.67, -15.5, 40, 2), view("tower", 47.5, 1.67, 14, 165, -10), view("relay", 40.5, 1.67, 15, 90, 0), view("porters", -27, 1.67, 14, 105, -4), view("barber", -10.5, -1.33, 36.2, 235, -4),
-    view("lanterns", 14, -1.33, 35.8, 195, -3), view("workshop", -43.5, 1.67, 16, 105, -22), view("pit", -58.6, -3.6, 27.95, 90, 12), view("junction", 44, -1.33, 22.2, 262, 0), view("bend", 84, -1.33, 23.4, 255, 0), view("ghost", 172, -1.33, 39.5, 258, 0),
-    view("crossing", 203, -1.33, 43, 238, -4), view("terminus", 246, -1.33, 37, 262, 3), view("rotunda", 267, -1.33, 33, 0, 6), view("track_end", 280, -1.33, 42, 240, -4), view("bed", -30, -2.4, 26.2, 270, 5),
+    view("lanterns", 14, -1.33, 35.8, 195, -3), view("workshop", -43.5, 1.67, 16, 105, -22), view("pit", -57.6, -3.7, 27.95, 90, 8), view("junction", 44, -1.33, 22.2, 262, 0), view("bend", 84, -1.33, 23.4, 255, 0), view("ghost", 172, -1.33, 39.5, 258, 0),
+    view("crossing", 201.5, -1.33, 43, 218, -6), view("terminus", 246, -1.33, 37, 262, 3), view("rotunda", 267, -1.33, 33, 0, 6), view("track_end", 280, -1.33, 42, 240, -4), view("bed", -30, -2.4, 26.2, 270, 5),
 ]
-ROUTE = {"name": "basement_subway", "level": -7, "seconds": 20, "path": [[0, 1.67, 2.6, 180], [0, 1.67, 15.8, 200], [-13, 1.67, 15.5, 235], [0, 1.67, 27, 270], [0, 1.67, 27, 90], [-22, -1.33, 20, 268], [38, -1.33, 20, 88], [44, 1.67, 16, 160], [246, -1.33, 38, 262]]}
+
+
+def fill(put, lit, lights):
+    """What stands about in the larger rooms, and the light that comes back from pale tiles."""
+    things = {
+        "crates": [(-13.4, 16.2, 90), (12.6, 36.2, 20), (9.3, 36.1, 0), (-76.5, 31, 0), (-50, 36, 40), (-46, 13.9, 0), (-60, 24.6, 10), (15.4, 5.6, 80), (38.4, 11.6, 0), (177, 38.0, 5), (62, 29.5, 0)],
+        "trunks": [(-16.4, 12.2, 180), (-27.5, -5.3, 0), (31.4, -4.6, 30), (22, 17.7, 0), (247, 34.8, 0), (-21.6, 17.75, 0), (15.2, -24.8, 90)],
+        "barrel": [(8.9, 41.4, 0), (-77, 33, 0), (-54, 13.6, 0), (-63.6, 36.4, 0), (17, -13.3, 0), (183.6, 37.6, 0), (-39.8, 34.3, 0)],
+        "table": [(-3.2, -11.8, 0), (-10.7, 40.8, 90), (19, -19.4, 0), (15, 38.4, 0), (36, 15, 0), (-18, -11, 0)],
+        "chair": [(-3.2, -12.7, 0), (-3.2, -10.9, 180), (18.6, -18.5, 180), (19.4, -20.3, 0), (14.7, 39.3, 180), (15.3, 37.5, 0), (-1.6, 41.3, 180), (6.2, -15.8, 0), (44, 13.6, 0)],
+        "cabinet": [(-3.4, -16.1, 0), (-2.4, -16.1, 0), (29.5, -24.6, -90), (-38.6, 16.6, 180), (12.4, 16.6, 180)],
+        "book_shelf": [(25, -25.66, 0), (28.5, -14.33, 180), (-9.6, -8.6, 90)],
+        "can_shelf": [(15.6, 41.6, 180), (-74, 13.4, 0), (-57.6, 36.55, 180)],
+        "coats": [(9.4, -5.9, 0), (42.6, 13.6, 0), (21.5, 35.5, 0)],
+        "bench": [(-11.6, 37.2, 90), (35.4, -14.45, 180), (41.0, -29.55, 0), (-18, -8.6, 0), (-18, -13.2, 180), (-13.55, 7.4, 90), (-31.6, 12.55, 180), (260.4, 24, 90), (34.6, -13.5, 0)],
+        "bench_double": [(38, -20, 90), (38, -25, 90), (0, 9.4, 0)],
+        "settee": [(20.4, -14.6, 180), (17.4, -19.4, 90)],
+        "lockers": [(-69.3, 36.6, 180), (-33.4, 16.6, 180)],
+        "stove": [(8.8, -13.9, 0), (-46.6, 25.6, 0)],
+        "wheelset": [(-69, 31.4, 0), (-54, 24, 40)],
+        "rug": [(-3.4, -11.4, 0)],
+        "parcel_shelf": [(13.6, 14.3, -90), (-41.65, 14.4, 90)],
+    }
+    for kind, places in things.items():
+        for i, (x, z, yaw) in enumerate(places):
+            put(f"more_{kind}_{i}", kind, x, z, yaw)
+    for i, x in enumerate((-34, -14, 14, 34)):
+        lights.append(Lt(f"over_tracks_{i}", x, 26.2, 0.9, e=0.85, r=11, c="#ffd9a6", panel=False))
+    for i, x in enumerate((252, 267, 282)):
+        lights.append(Lt(f"over_end_{i}", x, 45.6, 0.7, e=0.6, r=9, c="#ffcf98", panel=False))
+    for i, (x, z, y) in enumerate(((-49, 16.4, 1.2), (-60, 27.2, 0.4), (-72, 28, 0.4), (-46.5, 27, 0.2), (-57, 34, -0.6), (-74, 34, -0.6))):
+        lit(f"shop_shade_{i}", "shade", x, z, y, e=1.5, r=9, drop=0.15)
+    for i, (x, way) in enumerate(((-61, 1), (-66.5, -1), (-72, 1))):
+        z = 27.95 + 0.62 * way
+        lit(f"pit_lamp_{i}", "bracket", x, z, -4.45, 180 if way > 0 else 0, e=0.9, r=4.5, out=0.4)
+    for i, x in enumerate((50, 61)):
+        lit(f"junction_south_{i}", "bracket", x, 30.28, -1.2, 180, e=1.1, r=8.5, out=0.4)
+    lights.append(Lt("ghost_dusk", 185, 41.5, 0.2, e=0.5, r=13, c="#c9d6c4", panel=False))
+    for i, (x, z, r) in enumerate(((205, 52, 11), (220, 55, 13))):
+        lights.append(Lt(f"cavern_{i}", x, z, -1.0, e=2.2, r=r + 3, c="#9cc4ba", panel=False))
+    for i, (x, z) in enumerate(((20, 0), (28, -7), (35, 6))):
+        lights.append(Lt(f"court_vault_{i}", x, z, 3.6, e=0.7, r=10, c="#ffd9a6", panel=False))
+    for i, z in enumerate((0.95, -2.6)): # The carriage's own lamps.
+        lights.append(Lt(f"carriage_{i}", 34.2, z, 1.6, e=0.7, r=4.5, c="#ffc98a", panel=False))
+    lights.append(Lt("map_lobby", 38, -22, 3.0, e=0.8, r=9, c="#ffd9a6", panel=False))
+    lights.append(Lt("parlor", 19, -20, 2.8, e=0.7, r=8, c="#ffcf98", panel=False))
 
 
 def build(props, lights):
@@ -293,8 +338,9 @@ def build(props, lights):
     first, last = track_length(72), track_length(284)
     n = 0
     while first < last:
-        x, z, way = track_point(first)
-        put(f"rungs_far{n}", "rungs", x + (LIP - 0.04) * math.sin(way), z - (LIP - 0.04) * math.cos(way), -math.degrees(way), floor=BED)
+        x, z, way = track_point(first - (5 if 222 < track_point(first)[0] < 230 else 0)) # Not in the wall there.
+        off = LIP - 0.04 + (shapes.SWING if x < STRAIGHT + 8 else 0)
+        put(f"rungs_far{n}", "rungs", x + off * math.sin(way), z - off * math.cos(way), -math.degrees(way), floor=BED)
         first += 17
         n += 1
     # The ticket hall.
@@ -309,7 +355,7 @@ def build(props, lights):
     put("hall_clock", "hall_clock", 0, 7.2, y=3.3, style="double")
     put("hall_bench_a", "bench_double", -8.6, 6.6, 90)
     put("hall_bench_b", "bench_double", 9.6, 5.0, 90)
-    pic("s_trains", "to_trains", 0, 12.85, 180, 3.36, frame="none")
+    pic("s_trains", "to_trains", 0, 12.72, 180, 2.74, frame="none", across=1.7)
     pic("s_waiting", "waiting", -13.84, 7, 90, 3.36, frame="none")
     pic("s_carriages", "carriages", 13.84, 7, -90, 3.36, frame="none")
     pic("s_parcels", "parcels", -11, 1.44, 0, 2.7, frame="none")
@@ -353,7 +399,7 @@ def build(props, lights):
     # Parcels.
     put("parcels_a", "parcel_shelf", -8.32, -3.9, -90)
     put("parcels_b", "parcel_shelf", -8.32, -1.7, -90)
-    put("parcels_c", "parcel_shelf", -13.0, -5.17, 0)
+    put("parcels_c", "parcel_shelf", -12.8, -5.17, 0)
     put("glove_rack", "glove_rack", -10.6, -5.38, 0, y=1.5)
     put("parcel_counter", "table", -11, 0.62, 180)
     paper("parcel_book", "parcel_book", -11.2, 0.62, 180, 0.765)
@@ -534,7 +580,7 @@ def build(props, lights):
     put("tile", "mosaic_tile", 195.7, 38.9, 25)
     paper("ghost_note", "ghost_note", 181.6, 37.5, 10, PLATFORM + 0.475)
     put("rowboat", "rowboat", 209, 50.2, 12, floor=-4.86)
-    lights.append(Lt("boat_lamp", 208.3, 50.2, -3.8, e=1.0, r=6, c="#ffb45e", panel=False))
+    lights.append(Lt("boat_lamp", 208.3, 50.2, -3.6, e=2.2, r=8, c="#ffb45e", panel=False))
     # Harbor End.
     for i, x in enumerate((252.6, 281.3)):
         pic(f"name_end{i}", "name_far", x, 34.12, 0, -0.98, frame="stone")
@@ -560,6 +606,7 @@ def build(props, lights):
     put("end_clock", "wall_clock", 267, 19.13, 0, floor=0.1)
     pic("end_map", "line_map", 274.87, 30.8, -90, -0.7)
     paper("end_timetable", "timetable", 270.2, 34.14, 0, -1.4, True)
+    fill(put, lit, lights)
     # For when the power is off.
     for i, (x, z, yaw, y) in enumerate(((0.95, 1.42, 0, 2.55), (-13.87, 9.6, 90, 2.4), (13.87, 4.4, -90, 2.4), (-33.87, 11.4, 90, 2.4), (-14.13, 4.4, -90, 2.4), (-24.8, -16.62, 180, 2.4), (6, -16.62, 180, 2.4), (-26.13, -29, -90, 2.4), (14.13, 5, 90, 2.4), (41.87, -10, -90, 2.4), (42.87, -28.5, -90, 2.4), (20, 13.13, 0, 0.9), (-20, 13.13, 0, 0.9),
                                             (-8, 17.13, 0, -0.35), (15.4, 17.13, 0, -0.35), (-38, 17.13, 0, -0.35), (33, 17.13, 0, -0.35), (-14, 34.87, 180, -0.35), (12, 34.87, 180, -0.35), (-42.13, 21.6, -90, -1.6), (-77.87, 27, 90, -1.6), (58, 21.13, 0, -0.9), (171.5, 37.13, 0, -0.6), (208, 42.13, 0, -0.6), (246, 34.13, 0, -0.6), (284, 34.13, 0, -0.6), (274.87, 24, -90, -0.4), (9.88, -8, -90, 2.4), (49.87, 18.5, -90, 2.4))):

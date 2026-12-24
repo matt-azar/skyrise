@@ -4,7 +4,6 @@
   tools/audio/basement_subway.py                 Make whatever is missing
   tools/audio/basement_subway.py subway_gong     Make these again
 """
-import csv
 import sys
 
 from synth import *
@@ -392,15 +391,12 @@ def subway_climb():
 
 def main():
     wanted = sys.argv[1:]
-    table = OUT.parents[1] / "docs/assets.csv"
-    known = {row["path"] for row in csv.DictReader(table.open())}
     for name, made in list(globals().items()):
         if not name.startswith(("subway_", "loop_subway_")):
             continue
         if (wanted and name in wanted) or (not wanted and not (OUT / f"{name}.ogg").exists()):
             save(name, made(), 0.5 if name.startswith("loop_") else 0.7, quality=1)
             print("made", name)
-    return known
 
 
 main()

@@ -10,6 +10,8 @@ const FASTEST := 4.2
 var speed := 0.0
 var way := 1.0
 
+var _rider: Player
+
 var _station: PropStation
 var _beam: Node3D
 var _wheels: Array[Node3D] = []
@@ -49,6 +51,7 @@ func restore(state: Variant) -> void:
 
 
 func _climb_on() -> void:
+	_rider = _station.player
 	set_process(true)
 	_say()
 	_turn_view()
@@ -68,8 +71,8 @@ func _turn_view() -> void:
 
 ## Onto the south platform, or onto the track bed where there is none.
 func _get_off() -> void:
-	var player := _station.player
-	if player == null:
+	var player := _rider
+	if player == null or not is_inside_tree():
 		return
 	speed = 0.0
 	var x := position.x

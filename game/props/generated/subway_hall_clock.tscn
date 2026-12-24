@@ -1,6 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/basement/subway/clock.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_0a14c560e3"]
 resource_name = "#33191a r0.5 m0.2"
@@ -35,6 +36,7 @@ _surfaces = [{
 }]
 
 [node name="SubwayHallClock" type="StaticBody3D" unique_id=1461415964]
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

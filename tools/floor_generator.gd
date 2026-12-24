@@ -672,6 +672,8 @@ func _build_slope(body: StaticBody3D, room: Dictionary) -> void:
 			_box(body, part[0], Vector3(length, SLAB, wide) if across else Vector3(wide, SLAB, length),
 					Vector3(center, part[3] - SLAB / 2.0, 0) if across else Vector3(0, part[3] - SLAB / 2.0, center), room.floor)
 	var run := absf(foot - top)
+	if run < 0.001: # A step, for a room that is lower all over.
+		return
 	var angle := atan2(drop, run)
 	var long := Vector2(run, drop).length()
 	var basis := Basis(Vector3.BACK, -down * angle) if across else Basis(Vector3.RIGHT, down * angle)
