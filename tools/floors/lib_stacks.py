@@ -8,7 +8,7 @@ from lib_kit import *
 
 DEEP = 0.28 # Of one side of a case
 IRON_L, BRASS_L, IRON_FLAT, IRON_DARK = "lib_iron_loose", "lib_brass_loose", "#4a675d r0.6 m0.35", "#2c3d38 r0.65 m0.35"
-ENAMEL, TIN = "#d8d2bd r0.35", "#8d938c r0.4 m0.6"
+PALE = "#6f9688 r0.55 m0.2"
 LOW_TOP, HIGH_TOP = 4.08, 4.18
 
 
@@ -17,7 +17,11 @@ def top_of(shelves): return SHELF_FIRST + shelves * SHELF_STEP
 
 def scroll(x, y, z, w, h, way, mat, axis="z", rad=.009):
     """A cast C, its back to the post. `way` is which way it opens."""
-    pts = [[way * w, h * .16], [way * w * .8, 0], [way * w * .25, h * .1], [0, h * .5], [way * w * .3, h * .92], [way * w * .85, h], [way * w, h * .82], [way * w * .78, h * .74]]
+    pts = []
+    for i in range(13): # Curls in at both ends
+        a = math.radians(-205 + 410 * i / 12)
+        r = .5 if abs(a) < 2.4 else .32
+        pts.append([way * w * (.5 - r * math.cos(a)), h * (.5 + r * math.sin(a))])
     return tube([[px, py, 0] if axis == "x" else [0, py, px] for px, py in pts], rad, mat, x, y, z, sides=4)
 
 
@@ -28,10 +32,12 @@ def iron_end(x, side, deep, high, iron):
     q += [b(.014, high - .1, .035, x + out, .05, sz * (deep / 2 - .03), iron) for sz in (-1, 1)]
     q += [b(.014, .035, deep - .06, x + out, y, 0, iron) for y in (.05, .92, 1.98)]
     q += [b(.03, .12, deep + .03, x, 0, 0, iron)]
-    # A cast flower in the panel below, and a fan above
-    q += [lathe([[.085, 0], [.088, .008], [.05, .02], [.022, .012], [.02, .03], [0, .034]], x + side * .012, .5, 0, iron, sides=10, turn=[0, 0, -90 * side])]
-    q += [tube([[side * .018, .5 + .1 * math.cos(a), .1 * math.sin(a)], [side * .018, .5 + .3 * math.cos(a), .36 * deep * math.sin(a)]], .008, iron, x, 0, 0, sides=4) for a in [math.radians(45 + 90 * i) for i in range(4)]]
-    q += [tube([[side * .018, 2.02, 0], [side * .018, 2.02 + .3 * math.cos(a), .3 * math.sin(a)]], .008, iron, x, 0, 0, sides=4) for a in [math.radians(d) for d in (-42, 0, 42)]]
+    # A cast flower in the panel below, and a fan above, picked out in a paler green
+    face, o = x + side * .011, side * .012
+    q += [lathe([[.075, 0], [.078, .008], [.045, .018], [.022, .012], [.02, .028], [0, .032]], face + side * .016, .484, 0, PALE, sides=12, turn=[0, 0, -90 * side])]
+    q += [tube([[o, .5 + .1 * math.cos(a), .085 * math.sin(a)], [o, .5 + .2 * math.cos(a) , .12 * math.sin(a) * 1.4], [o, .5 + .3 * math.cos(a), .62 * deep * math.sin(a) * .56]], .009, PALE, face, 0, 0, sides=4) for a in [math.radians(45 + 90 * i) for i in range(4)]]
+    q += [tube([[o, 2.06, 0], [o, 2.06 + .33 * math.cos(a), .3 * math.sin(a)]], .009, PALE, face, 0, 0, sides=4) for a in [math.radians(d) for d in (-46, -23, 0, 23, 46)]]
+    q += [tube([[o, 2.06 + .2 * math.cos(a), .2 * math.sin(a)] for a in [math.radians(-60 + 20 * i) for i in range(7)]], .009, PALE, face, 0, 0, sides=4)]
     # The brass frame. Its words come from the script.
     q += [b(.006, .19, .3, x + side * .032, 1.5, 0, BRASS if iron == IRON else BRASS_L), b(.008, .16, .27, x + side * .033, 1.515, 0, CARD)]
     return q
@@ -88,7 +94,7 @@ add("lift", [hit(W + .16, 3.0, D, 0, 0, 0), hit(W + .16, 1.0, D, 0, 3.0, 0),
     b(W + .24, .06, .16, 0, .8, D / 2 + .05, OAK, r=.012), lathe([[.1, 0], [.11, .01], [.06, .03], [.03, .02], [0, .04]], 0, 2.32, D / 2, IRON, sides=16, turn=[90, 0, 0]),
     *[scroll(sx * .14, 2.18, D / 2 + .015, .2, .3, sx, IRON, "x", .011) for sx in (-1, 1)],
     # A brass bell on a spring beside the hatch, and the hook for slips
-    tube([[-.55, 1.98, .16], [-.55, 2.02, .24], [-.55, 1.97, .3]], .006, BRASS), b(.05, .09, .012, -.55, 1.93, .16, IRON), b(.14, .2, .02, .57, 1.16, .2, OAK), b(.06, .02, .012, .57, 1.34, .216, BRASS)], script="lift")
+    tube([[-.55, 1.98, .16], [-.55, 2.02, .24], [-.55, 1.97, .3]], .006, BRASS), b(.05, .09, .012, -.55, 1.93, .16, IRON), b(.14, .2, .02, .57, 1.16, .2, OAK), *[b(.09, .02, .012, .5, y, .186, IRON) for y in (1.2, 1.3)], b(.06, .02, .012, .57, 1.34, .216, BRASS)], script="lift")
 
 # --- Sorting: the cart, the table and its lamp
 add("cart", [hit(.94, .9, .5, 0, 0, 0), *[b(.92, .02, .24, 0, y, sz * .115, OAK, turn=[sz * 14, 0, 0]) for y in (.34, .74) for sz in (-1, 1)], *[b(.92, .13, .012, 0, y, 0, OAK) for y in (.36, .76)],
@@ -124,9 +130,8 @@ add("chair", [hit(.44, .46, .44, 0, 0, 0), hit(.44, 1.0, .08, 0, 0, -.2), b(.44,
     *[tube([[x, .46, -.18], [x * 1.12, .96, -.25]], .0095, OAK_DARK, sides=6) for x in (-.17, -.1, -.03, .03, .1, .17)], b(.48, .07, .024, 0, .94, -.252, OAK_DARK, r=.01), b(.4, .03, .38, 0, .465, .01, LEATHER, r=.012)], seats=[{"at": [0, .495, .02], "size": [.46, 1.0, .46]}])
 add("spectacles", script="spectacles")
 add("lamp", [lathe([[0, 0], [.09, 0], [.09, .012], [.03, .03], [.012, .05], [.01, .3], [.016, .31], [0, .312]], 0, 0, 0, BRASS, sides=20), tube([[0, .3, 0], [0, .38, 0], [0, .385, .07]], .007, BRASS)], script="lamp")
-add("kettle", [b(.42, .8, .36, 0, 0, 0, OAK_DARK), b(.46, .03, .4, 0, .8, 0, OAK, r=.008), hit(.44, .84, .38, 0, 0, 0), b(.34, .012, .3, 0, .83, 0, IRON), lathe([[.07, 0], [.075, .02], [.05, .035], [.04, .03], [0, .03]], -.02, .842, 0, IRON, sides=16),
-    *[tube([[.03 * math.cos(a), .055, .03 * math.sin(a)], [.085 * math.cos(a), .055, .085 * math.sin(a)], [.095 * math.cos(a), 0, .095 * math.sin(a)]], .006, IRON, -.02, .842, 0, sides=5) for a in [math.radians(90 * i + 45) for i in range(4)]], tube([[.05, .855, 0], [.19, .86, 0], [.215, .6, 0], [.215, .1, -.1]], .009, BRASS),
-    b(.34, .3, .01, 0, .3, .183, OAK), sph(.03, .03, .02, .11, .44, .195, BRASS, 10)], script="kettle")
+add("kettle", [b(.42, .16, .36, 0, 0, 0, OAK_DARK), b(.42, .16, .36, 0, .64, 0, OAK_DARK), b(.42, .48, .02, 0, .16, -.17, OAK_DARK), *[b(.04, .48, .36, sx * .19, .16, 0, OAK_DARK) for sx in (-1, 1)], *books(-.05, .16, 0, ["#6b7f73", "#8c7350"]), cyl(.1, .14, .09, .16, -.02, "#7a2a22 r0.4"), cyl(.104, .02, .09, .3, -.02, "#c39a4a r0.4 m0.6"), b(.46, .03, .4, 0, .8, 0, OAK, r=.008), hit(.44, .84, .38, 0, 0, 0), b(.34, .012, .3, 0, .83, 0, IRON), lathe([[.07, 0], [.075, .02], [.05, .035], [.04, .03], [0, .03]], -.02, .842, 0, IRON, sides=16),
+    *[tube([[.03 * math.cos(a), .055, .03 * math.sin(a)], [.085 * math.cos(a), .055, .085 * math.sin(a)], [.095 * math.cos(a), 0, .095 * math.sin(a)]], .006, IRON, -.02, .842, 0, sides=5) for a in [math.radians(90 * i + 45) for i in range(4)]], tube([[.05, .855, 0], [.19, .86, 0], [.215, .6, 0], [.215, .1, -.1]], .009, BRASS)], script="kettle")
 add("tube", [b(.16, .3, .02, 0, 1.38, 0, OAK, r=.008), tube([[0, 1.62, .03], [0, 1.9, .03], [0, 3.6, .03], [0, 4.0, .03]], .02, BRASS), *[cyl(.055, .03, 0, y, .03, BRASS) for y in (1.9, 2.9, 3.7)], lathe([[.02, 0], [.02, .03], [.03, .05], [.055, .09], [.058, .095], [.05, .09], [.022, .05], [0, .05]], 0, 1.5, .05, BRASS, sides=20, turn=[58, 0, 0])], script="tube")
 add("window_seat", [hit(1.5, .44, .42, 0, 0, 0), b(1.5, .4, .4, 0, .03, 0, OAK), b(1.56, .035, .44, 0, .42, 0, OAK_DARK, r=.01), *[b(.42, .26, .01, x, .1, .2, OAK_DARK) for x in (-.48, 0, .48)], b(1.44, .07, .4, 0, .45, 0, LEATHER, r=.03),
     b(.36, .32, .12, -.52, .53, -.08, "#33508c r0.95", r=.05, turn=[-14, 0, 0]), *books(.56, .52, .02, ["#8c7350", "#2f3d36"])], seats=[{"at": [.02, .52, .03], "size": [1.1, 1.0, .5]}])
@@ -140,7 +145,7 @@ add("carrel", [hit(.98, .76, .56, 0, 0, 0), hit(.04, 1.36, .6, -.5, 0, 0), b(.98
 LONG, LONG_WIDE = 13.8, 1.78
 add("long", [hit(.33, 2.8, LONG, -LONG_WIDE / 2 + .165, 0, -LONG / 2), hit(.33, 2.8, LONG, LONG_WIDE / 2 - .165, 0, -LONG / 2), hit(LONG_WIDE, .1, LONG, 0, 2.8, -LONG / 2),
     # Seen from the room: its back, and the front of it
-    b(.02, 2.9, LONG, LONG_WIDE / 2, 0, -LONG / 2, IRON), *[b(.03, 2.8, .05, LONG_WIDE / 2 + .02, .05, -.1 - 1.36 * i, IRON) for i in range(11)], *[b(.025, .05, LONG, LONG_WIDE / 2 + .018, y, -LONG / 2, IRON) for y in (.05, .95, 1.95, 2.83)],
+    b(.02, 2.9, LONG, LONG_WIDE / 2, 0, -LONG / 2, IRON), *[b(.045, 2.8, .09, LONG_WIDE / 2 + .02, .05, -.1 - 1.36 * i, IRON, r=.01) for i in range(11)], *[q for i in range(10) for q in (lathe([[.13, 0], [.135, .01], [.08, .028], [.04, .016], [.035, .04], [0, .045]], LONG_WIDE / 2 + .03, 1.42, -.78 - 1.36 * i, PALE, sides=14, turn=[0, 0, -90]), *[tube([[0, .16 * math.cos(a), .16 * math.sin(a)], [0, .4 * math.cos(a), .52 * math.sin(a)]], .011, PALE, LONG_WIDE / 2 + .016, 1.445, -.78 - 1.36 * i, sides=4) for a in [math.radians(45 + 90 * k) for k in range(4)]])], *[b(.025, .05, LONG, LONG_WIDE / 2 + .018, y, -LONG / 2, IRON) for y in (.05, .95, 1.95, 2.83)],
     b(LONG_WIDE + .04, .05, LONG, 0, 2.9, -LONG / 2, IRON),
     *[b(.36, 2.9, .03, sx * (LONG_WIDE / 2 - .18), 0, .015, IRON) for sx in (-1, 1)], *[b(.05, 2.9, .05, sx * (LONG_WIDE / 2 - .37), 0, .03, IRON, r=.012) for sx in (-1, 1)], b(LONG_WIDE + .1, .3, .05, 0, 2.62, .03, IRON), b(LONG_WIDE + .16, .05, .1, 0, 2.92, .04, IRON, r=.012),
     *[scroll(sx * .53, 2.3, .03, .3, .3, -sx, IRON, "x", .012) for sx in (-1, 1)], b(.62, .16, .008, 0, 2.7, .058, BRASS), b(.58, .13, .008, 0, 2.715, .06, CARD)], script="long")
@@ -182,11 +187,11 @@ def place():
         P("stacks_table_lamp", "lib_stacks_pan_lamp", -11.55, -7.9), P("stacks_stool_low", "lib_stacks_stool", -11.2, -13.2),
         P("stacks_desk", "lib_stacks_desk", -17.35, .78, 180), P("stacks_chair", "lib_stacks_chair", -17.35, .12), P("stacks_desk_lamp", "lib_stacks_lamp", -16.75, .72, 160, y=.777), P("stacks_spectacles", "lib_stacks_spectacles", -17.2, .55, 195, y=.778),
         P("stacks_kettle", "lib_stacks_kettle", -18.75, .95, 180), P("stacks_tube", "lib_stacks_tube", -16.0, 1.19, 180), P("stacks_window_seat", "lib_stacks_window_seat", -19.62, -1.95, 90),
-        *[P(f"stacks_blind_{i + 1}", "lib_stacks_blind", -19.85, z, 90, drawn=d) for i, (z, d) in enumerate(zip((-11.75, -9.3, -6.85, -4.4, -1.95), (1, 1, 1, .82, 0)))],
+        *[P(f"stacks_blind_{i + 1}", "lib_stacks_blind", -19.85, z, 90, drawn=d) for i, (z, d) in enumerate(zip((-11.75, -9.3, -6.85, -4.4, -1.95), (1, 1, 1, 1, 0)))],
         P("stacks_trap", "lib_stacks_trap", -9.02, -1.15, 70),
         P("stacks_marks", "document", -17.62, .5, 184, y=.779, text="lib_stacks/marks"), P("stacks_corrections", "document", -17.02, .62, 172, y=.778, text="lib_stacks/corrections"),
         P("stacks_sort_note", "document", -11.5, -7.6, 80, y=.781, text="lib_stacks/cart"),
-        P("stacks_lift_note", "document", -10.68, 1.185, 180, y=1.5, standing=True, fixed=True, text="lib_stacks/lift"), P("stacks_press_note", "document", -14.87, -10.9, 90, y=1.5, standing=True, fixed=True, text="lib_stacks/presses"),
+        P("stacks_lift_note", "document", -10.2, 1.185, 180, y=1.5, standing=True, fixed=True, text="lib_stacks/lift"), P("stacks_press_note", "document", -14.87, -10.9, 90, y=1.5, standing=True, fixed=True, text="lib_stacks/presses"),
         P("stacks_trap_note", "document", -9.08, -1.4, 95, y=.003, text="lib_stacks/trap"),
         P("stacks_timer_note", "document", -15.2, 1.185, 180, y=1.45, standing=True, fixed=True, text="lib_stacks/timers"),
     ]
@@ -195,7 +200,7 @@ def place():
         P("stacks_long", "lib_stacks_long", -18.93, -1.0), P("stacks_long_note", "document", -17.62, 1.185, 180, y=1.5, standing=True, fixed=True, text="lib_stacks/long"),
         P("stacks_dust", "lib_stacks_dust", -12.0, -8.4, 0), P("stacks_stool_high", "lib_stacks_stool", -11.0, -7.7), P("stacks_stool_far", "lib_stacks_stool", -13.9, -13.4),
         *[P(f"stacks_carrel_{i + 1}", "lib_stacks_carrel", -16.9 + i * 1.6, -14.54) for i in range(5)], *[P(f"stacks_carrel_chair_{i + 1}", "lib_stacks_chair", -16.9 + i * 1.6 + (.05, -.08, .02, .1, -.04)[i], -13.98, 180 + (6, -9, 3, 24, -4)[i]) for i in range(5)],
-        *[P(f"stacks_carrel_lamp_{i + 1}", "lib_stacks_lamp", -16.6 + i * 1.6, -14.6, y=.763, on=i in (1, 3), real=False) for i in range(5)],
+        *[P(f"stacks_carrel_lamp_{i + 1}", "lib_stacks_lamp", -16.6 + i * 1.6, -14.6, y=.763, on=i in (1, 3)) for i in range(5)],
         P("stacks_carrel_note", "document", -12.15, -14.42, 8, y=.766, text="lib_stacks/carrel"),
     ]
     return {"props": on(LOW, *low) + on(HIGH, *high), "lights": on(LOW, glow("stacks_sorting", -11.55, -7.9, 2.2, .8, 4), glow("stacks_pym", -17.0, .4, 1.9, .6, 3.5), glow("stacks_lift_light", -11.6, .1, 3.2, .5, 3.5), glow("stacks_low_main", -14.0, -4.2, 3.3, .35, 4.5, COLD, rep=(1, 2, 1, -4.2)))
@@ -205,6 +210,6 @@ def place():
 def view(name, level, x, z, yaw, pitch=0, y=1.6, **k): return {"name": name, "level": level, "at": [x, y, z], "yaw": yaw, "pitch": pitch, **k}
 VIEWS = [
     view("door", 28, -14, 1.0, 0), view("row", 28, -14.2, -1.6, 35), view("aisle", 28, -14.9, -5.7, 90), view("end", 28, -13.7, -4.4, 60), view("corner", 28, -15.6, -1.9, 140, -10), view("desk", 28, -17.4, -.5, 180, -28), view("lift", 28, -11.9, -.9, 195, -4),
-    view("sorting", 28, -9.6, -6.0, 45, -14), view("presses", 28, -14.0, -11.9, 90, -4), view("ladder", 28, -9.0, -12.5, 50), view("stair", 28, -10.1, .8, 335, 4), view("up", 28, -14, -7.4, 10, 50), view("seat", 28, -17.6, -1.4, 100, -8), view("trap", 28, -9.95, -1.2, 270, -50, 1.1),
+    view("sorting", 28, -9.6, -6.0, 45, -14), view("cart", 28, -13.3, -5.5, 330, -28), view("aisle_w3", 28, -16.6, -4.0, 180, 0), view("presses", 28, -14.0, -11.9, 90, -4), view("ladder", 28, -9.0, -12.5, 50), view("stair", 28, -10.1, .8, 335, 4), view("up", 28, -14, -7.4, 10, 50), view("seat", 28, -17.6, -1.4, 100, -8), view("trap", 28, -9.95, -1.2, 270, -50, 1.1),
     view("high_door", 29, -14, 1.0, 0), view("long", 29, -18.3, .8, 15), view("long_in", 29, -18.93, -5.6, 0), view("carrels", 29, -14.0, -12.6, 45, -10), view("dust", 29, -12.0, -7.4, 0, -40), view("high_stair", 29, -10.0, -9.2, 200, -6), view("high_aisle", 29, -14.4, -2.4, 90),
 ]

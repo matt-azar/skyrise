@@ -14,6 +14,8 @@ var _hiss: AudioStreamPlayer3D
 var _whistle: AudioStreamPlayer3D
 var _tap: Node3D
 var _use: Interactable
+var _door: Node3D
+var _latch: Interactable
 
 
 func _ready() -> void:
@@ -36,7 +38,21 @@ func _ready() -> void:
 	rounded(Vector3(0.035, 0.01, 0.014), 0.004, Vector3.ZERO, "lib_brass_loose", _tap)
 	handle("Light the ring", Vector3(0.1, 0.07, 0.1), Vector3(0.12, 0.86, 0.17), _turn_tap)
 	_use = handle("Lift the kettle", Vector3(0.26, 0.24, 0.22), at + Vector3(-0.02, 0.12, 0), _pour)
+	_door = pivot(Vector3(-0.175, 0.4, 0.186))
+	rounded(Vector3(0.36, 0.5, 0.016), 0.005, Vector3(0.18, 0, 0), "lib_oak_loose", _door)
+	rounded(Vector3(0.26, 0.4, 0.008), 0.003, Vector3(0.18, 0, 0.007), "lib_oak_dark_loose", _door)
+	ball(0.014, Vector3(0.335, 0.03, 0.02), "lib_brass_loose", _door)
+	_latch = handle("Open the cupboard", Vector3(0.36, 0.5, 0.05), Vector3(0.18, 0, 0), _swing, _door)
 	set_process(false)
+
+
+func _swing(_player: Player) -> void:
+	var now := _latch.prompt.begins_with("Open")
+	_latch.prompt = "Close the cupboard" if now else "Open the cupboard"
+	sound("moby_library_drawer", _door.position, -12.0, 1.2)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_door, "rotation:y", -1.75 if now else 0.0, 0.5)
+	if now:
+		Captions.say(self, "Tea, and two novels in plain wrappers.")
 
 
 func _turn_tap(_player: Player) -> void:

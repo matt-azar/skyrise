@@ -5,7 +5,7 @@ extends Prop
 
 const TRIP := 3.2
 const SHELF := 0.86
-const HIGH := 1.35 ## How far the car goes before it is out of sight.
+const DEEP := 0.8 ## How far the car sinks before it is out of sight.
 
 var slips: Array[String] = [] ## Books asked for, first come first served.
 var inside: LibVolume
@@ -33,7 +33,7 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		pieces.append([Ironwork.box(Vector3(0.014, 0.76, 0.44), 0.0, "lib_oak_loose"), Vector3(side * 0.343, 0.38, 0)])
 	part(Ironwork.join(pieces), Vector3.ZERO, _car)
-	_put = handle("", Vector3(0.6, 0.56, 0.4), Vector3(-0.05, 0.3, 0.03), _use_car, _car)
+	_put = handle("", Vector3(0.6, 0.62, 0.46), Vector3(-0.05, 0.32, 0.07), _use_car, _car)
 	_ropes = pivot(Vector3(0.36, 0, 0.225))
 	for x: float in [0.0, 0.03]:
 		part(Ironwork.rod(Vector3(x, 0.86, 0), Vector3(x, 1.72, 0), 0.006, "#b79a68 r0.95", 5), Vector3.ZERO, _ropes)
@@ -83,7 +83,10 @@ func restore(state: Variant) -> void:
 
 func _on_news(what: StringName, about: Dictionary) -> void:
 	var id := String(about.get("id", ""))
-	if what == &"slip" and not id in slips and not LibBooks.entry(id, self).is_empty():
+	if what == &"sent" and id in slips: # Somebody else was quicker.
+		slips.erase(id)
+		_show()
+	elif what == &"slip" and not id in slips and not LibBooks.entry(id, self).is_empty():
 		slips.append(id)
 		_show()
 		_ring(2)
@@ -154,7 +157,7 @@ func _show() -> void:
 		_lines.text = "CALL SLIP\n%s\n\n%s\n%s\n\nSend up to the desk.%s" % [book.get("mark", ""), book.get("title", ""), LibBooks.author(book), "\nAnd %d more." % (slips.size() - 1) if slips.size() > 1 else ""]
 
 
-## Pulls the rope: up goes whatever is in the car.
+## Pulls the rope: down goes whatever is in the car, on its way to the desk.
 func send() -> void:
 	if _busy:
 		return
@@ -163,11 +166,11 @@ func send() -> void:
 	_rope.enabled = false
 	sound("lib_stacks_rope", Vector3(0.36, 1.3, 0.2), -7.0)
 	_rumble.play()
-	var up := create_tween().set_trans(Tween.TRANS_SINE)
-	up.tween_property(_car, "position:y", SHELF + HIGH, TRIP)
-	up.parallel().tween_property(_ropes, "position:y", -0.12, 0.4)
-	up.parallel().tween_property(_ropes, "position:y", 0.0, 0.6).set_delay(0.5)
-	await up.finished
+	var down := create_tween().set_trans(Tween.TRANS_SINE)
+	down.tween_property(_car, "position:y", SHELF - DEEP, TRIP)
+	down.parallel().tween_property(_ropes, "position:y", -0.12, 0.4)
+	down.parallel().tween_property(_ropes, "position:y", 0.0, 0.6).set_delay(0.5)
+	await down.finished
 	var id := ""
 	if inside != null:
 		id = inside.book_id
@@ -182,13 +185,13 @@ func send() -> void:
 		if library != null:
 			library.tell(&"sent", {"id": id})
 		await get_tree().create_timer(0.7, false).timeout
-		sound("lib_stacks_stamp", Vector3(0.2, 3.2, 0), -9.0)
-		Captions.say(self, "Overhead, a stamp comes down. Received." if wanted else "Overhead, a stamp comes down twice. Nobody asked, but thank you.")
+		sound("lib_stacks_stamp", Vector3(0.2, 0.4, -2.0), -7.0)
+		Captions.say(self, "Beyond the wall, a stamp comes down. Received." if wanted else "Beyond the wall, a stamp comes down twice. Nobody asked for it, but thank you.")
 		await get_tree().create_timer(0.6, false).timeout
 	_rumble.play()
-	var down := create_tween().set_trans(Tween.TRANS_SINE)
-	down.tween_property(_car, "position:y", SHELF, TRIP * 0.7)
-	await down.finished
+	var back := create_tween().set_trans(Tween.TRANS_SINE)
+	back.tween_property(_car, "position:y", SHELF, TRIP * 0.7)
+	await back.finished
 	_rumble.stop()
 	sound("lib_stacks_clank", Vector3(0, SHELF, 0), -12.0, 1.5)
 	_busy = false

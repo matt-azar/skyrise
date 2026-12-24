@@ -243,6 +243,11 @@ func depth(player: Player) -> float:
 
 
 func _process(_delta: float) -> void:
+	var eye := get_viewport().get_camera_3d()
+	if eye != null: # The bulbs burn around whoever is looking.
+		var from := to_local(eye.global_position)
+		if absf(from.y) < 3.0 and from.z < 8.0 and from.z > -LONG:
+			_shine(maxf(-from.z, -0.4) if absf(from.x) < 2.5 else -20.0)
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null:
 		return
@@ -258,8 +263,6 @@ func _process(_delta: float) -> void:
 			_hum.stop()
 	if not inside:
 		_was = deep
-		if near:
-			_shine(-0.4 if at.z < 3.0 and at.x < 2.0 else -20.0)
 		if rounds > 0 and (not near or deep < -1.2 or absf(at.x) > INNER + 0.3):
 			rounds = 0
 			_number()

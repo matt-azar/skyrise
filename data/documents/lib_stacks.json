@@ -37,7 +37,7 @@
   {"line": true},
   {"text": "When the bell rings, read the slip."},
   {"text": "Find the book. Put it in. Pull the rope."},
-  {"text": "The lift goes up, over the passage and down again to the desk. The architect was paid by the yard."},
+  {"text": "The lift goes down, under the passage and up again to the desk. The architect was paid by the yard."},
   {"small": "No tea. No cats. No Mr. Wren.", "center": true}
  ]]},
  "presses": {"name": "notice", "style": "plaque", "size": [0.26, 0.34], "paper": "e4d8b8", "ink": "2a2018", "accent": "24406e", "pages": [[

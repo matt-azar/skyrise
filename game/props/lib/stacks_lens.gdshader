@@ -5,7 +5,7 @@ render_mode unshaded, shadows_disabled, cull_disabled;
 
 uniform vec3 glass : source_color = vec3(0.42, 0.62, 0.62);
 uniform vec3 iron : source_color = vec3(0.035, 0.05, 0.046);
-uniform float glow = 0.5;
+uniform float glow = 0.68;
 // Where a sole is, x and z in the world, which way it points, and how firmly it is down.
 uniform vec4 left_foot = vec4(0.0);
 uniform vec4 right_foot = vec4(0.0);

@@ -13,7 +13,7 @@ func _ready() -> void:
 	part(Ironwork.join([
 		[Ironwork.spun([Vector2(0.2, 0.012), Vector2(0.2, 0.03), Vector2(0.185, 0.05), Vector2(0.17, 0.2), Vector2(0.168, 0.21), Vector2(0.125, 0.212)], iron, 22), Vector3.ZERO],
 		[Ironwork.spun([Vector2(0.13, 0.21), Vector2(0.12, 0.39), Vector2(0.15, 0.4), Vector2(0.155, 0.41), Vector2(0.15, TOP), Vector2(0, TOP)], iron, 22), Vector3.ZERO],
-		[Ironwork.spun([Vector2(0.135, 0), Vector2(0.135, 0.004), Vector2(0, 0.004)], "#22282a r0.95", 22), Vector3(0, TOP, 0)],
+		[Ironwork.spun([Vector2(0.135, 0), Vector2(0.135, 0.004), Vector2(0, 0.004)], "#8a6a48 r0.95", 22), Vector3(0, TOP, 0)],
 		[Ironwork.spun([Vector2(0.203, 0), Vector2(0.206, 0.012), Vector2(0.203, 0.024), Vector2(0.18, 0.024)], "#22282a r0.95", 22), Vector3(0, 0.004, 0)],
 	], "lib_stacks_stool"), Vector3.ZERO)
 	handle("Stand on the stool", Vector3(0.34, 0.16, 0.34), Vector3(0, 0.38, 0), climb)

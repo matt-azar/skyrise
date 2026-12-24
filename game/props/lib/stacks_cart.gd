@@ -143,6 +143,14 @@ func hold_of(id: String) -> Interactable:
 
 func _on_news(what: StringName, about: Dictionary) -> void:
 	var id := String(about.get("id", ""))
+	if id in left and what == &"slip" and _slots.has(id): # The desk wants it, so it has gone home.
+		var book: Variant = _slots[id].book
+		if is_instance_valid(book) and (book as Node).get_parent() == self:
+			(book as Node).queue_free()
+			_slots[id].book = null
+			left.erase(id)
+			_look_at_hands()
+		return
 	if not id in left or not what in ([&"shelved", &"borrowed", &"sent"] as Array[StringName]):
 		return
 	left.erase(id)

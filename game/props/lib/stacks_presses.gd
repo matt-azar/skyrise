@@ -14,7 +14,7 @@ const REAL := 2 ## Which case has the real books.
 const SEAT := 3 ## Which aisle somebody sits in.
 const SPEED := 0.42 ## Meters a second.
 const REACH := Vector2(2.1, 1.95) ## Half the space that must be empty to move them.
-const SAYS: Array[String] = ["Minutes of the trustees", "", "Letters to the editor", "Weather, daily"]
+const SAYS: Array[String] = ["Minutes of the trustees", "Letters to the editor", "", "Weather, daily"]
 
 var open := 0 ## The aisle that is open lies south of this case.
 var sittings := 0
