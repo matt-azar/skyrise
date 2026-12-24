@@ -83,6 +83,7 @@
     { "level": 54, "label": "54", "name": "Below Decks", "floor": "moby_dick", "storey": 1, "lift": 6.0 },
     { "level": 55, "label": "55", "name": "The Wharf", "floor": "moby_dick", "storey": 2, "lift": 10.4 },
     { "level": 56, "label": "56", "name": "Masthead", "floor": "moby_dick", "storey": 3, "lift": 14.6 },
+    { "level": 57, "label": "57", "name": "Comet Diner", "floor": "diner" },
     { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
     { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
     { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },

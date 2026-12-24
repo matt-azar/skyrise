@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b1476c549099adec1ad11f9eacd450f2 as 13077d245981e8eb578b056fabcb897d
+
+[ext_resource type="Script" path="res://game/props/diner/counter_guests.gd" id="ext_1"]
+
+[node name="DinerCounterGuests" type="StaticBody3D" unique_id=1421730273]
+script = ExtResource("ext_1")

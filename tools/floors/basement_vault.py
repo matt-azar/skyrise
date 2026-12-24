@@ -374,7 +374,7 @@ streets=[
 ]
 sick=[
     *[P(f"sick_cot_{i}","vault_cot",23.75,z,90,says=t) for i,(z,t) in enumerate([(-10.2,"Clean, tight sheets. Somebody still does this."),(-8.0,"The ceiling has been counted. There is a pencil mark every tenth tile."),(-5.8,"")])],
-    P("sick_curtains","vault_curtain",24.2,-9.1,0,rep=(1,2,0,2.2)),
+    P("sick_curtains","vault_curtain",24.02,-9.1,0,rep=(1,2,0,2.2)),
     P("sick_couch","vault_couch",30.6,-9.6,0,high=.74,wide=.68,says="The paper crackles. A door, somewhere, decides against it."),
     P("sick_medicine","vault_medicine",32.7,-7.6,270),P("sick_medicine_b","vault_medicine",32.7,-6.6,270),
     doc("sick_chart","eye_chart",32.88,-9.9,270,1.55,True),P("sick_lightbox","vault_lightbox",32.88,-4.9,270,1.3,title="light box",glow_size=[.8,.5,.004],glow_at=[0,.31,.092],light_at=[0,.3,.4],reach=3.5,hold_size=[.9,.6,.14],hold_at=[0,.3,.06],color="#dcecf4"),
@@ -418,7 +418,7 @@ canteen=[
     P("kitchen_sink","vault_sink",45.5,18.4,270),P("kitchen_sink_counter","vault_counter",45.55,20.2,270),P("kitchen_pans","vault_pans",42.8,14.12,0,2.1),
     P("kitchen_island","vault_counter",41.2,18.6),P("kitchen_island_b","vault_counter",41.2,19.25,180),P("kitchen_key","vault_key",40.7,18.7,25,.94,box_number=417,hangs=False),
     P("kitchen_tins","vault_cracker_tins",41.6,18.9,8,.94,what="crackers",size=[.56,.36,.4],at=[0,.18,0]),
-    P("kitchen_rack","vault_ration_rack",41.6,25.5,180,rep=(2,1,3.0,0)),P("kitchen_phone","vault_phone",37.5,14.1,0,1.5,extension=4),P("kitchen_emergency","basement_emergency",45.9,23,270,2.5),
+    P("kitchen_rack","vault_ration_rack",41.42,25.5,180,rep=(2,1,3.0,0)),P("kitchen_phone","vault_phone",37.5,14.1,0,1.5,extension=4),P("kitchen_emergency","basement_emergency",45.9,23,270,2.5),
     P("kitchen_lamps","vault_cage_lamp",41,17,90,3.0,rep=(1,2,0,4.6)),P("kitchen_crates","vault_crates",37,25.4,190),
 ]
 surface=[
@@ -432,10 +432,10 @@ more=[
     # Bookkeeping, the president and the guard
     P("books_desk_4","vault_high_desk",-24.5,-3.0,180),P("books_desk_5","vault_high_desk",-21.4,-3.0,180),P("books_stool_4","vault_stool",-24.5,-3.75),P("books_stool_5","vault_stool",-21.4,-3.75),
     P("books_counter","vault_teller_desk",-27.95,.8,180,rep=(2,1,1.95,0)),*[P(f"books_paper_{i}","vault_paper_stack",x,z,yaw,y) for i,(x,z,yaw,y) in enumerate([(-28.4,.8,10,.97),(-27.5,.75,80,.97),(-26.0,.85,170,.97),(-25.5,.8,95,.97),(-20.9,.85,5,.97),(-27.6,-1.9,30,0),(-29.4,-2.4,0,0),(-29.35,-2.75,70,0)])],
-    P("books_rack","hotel_coat_stand",-19.6,-.4,120),P("books_clock","wall_clock",-24.5,-8.45,0,3.05,scale=.9),
+    P("books_rack","hotel_coat_stand",-19.6,-.4,120),P("books_clock","wall_clock",-24.5,-8.89,0,3.15,scale=.9),
     P("manager_table","vault_checkers_table",-10,-2.6,15),P("manager_chair_c","hotel_armchair",-10.9,-2.1,120),P("manager_chair_d","hotel_armchair",-9.1,-3.2,300),P("manager_table_lamp","hotel_bankers_lamp",-10,-2.6,40,.74),
     P("manager_stove","vault_stove",-18.4,-7.9,60,prompt="Open the stove",noise="greenhouse_creak",size=[.7,.9,.7],at=[0,.45,0],says=["One drawer's worth of ash, and a corner that says ...DO NOT WORRY."]),
-    P("manager_palm","tall_plant",-8.6,-8.4),P("manager_palm_b","tall_plant",-18.5,-2.6),P("manager_files","hotel_file_cabinet",-8.4,-5.6,270,**FILES,holds=["cards","gloves","cards","plates"],titles=["Friends","Loans","Friends' loans","1929"]),
+    P("manager_palm","tall_plant",-8.75,-8.25),P("manager_palm_b","tall_plant",-18.63,-2.6),P("manager_files","hotel_file_cabinet",-8.4,-5.6,270,**FILES,holds=["cards","gloves","cards","plates"],titles=["Friends","Loans","Friends' loans","1929"]),
     P("manager_picture_b","hotel_painting",-18.9,-6,90,1.9,work="venice",long=1.1),P("manager_cabinet","vault_teller_desk",-16.4,.85,180),P("manager_paper","vault_paper_stack",-16.8,.8,12,.97),
     P("guard_table","vault_checkers_table",-4,18.2,8),P("guard_chair_a","hotel_desk_chair",-4.75,18.3,80),P("guard_chair_b","hotel_desk_chair",-3.2,18.0,270),P("guard_ledgers","vault_paper_stack",-4.1,18.1,40,.74),
     P("guard_rug","hotel_rug",-4,18.2,0),P("guard_cupboard","hotel_bookcase",-7.7,20.6,90),
@@ -443,7 +443,7 @@ more=[
     P("cage_shelf_w","vault_strong_shelf",-45.6,21.6,90),P("cage_shelf_e","vault_strong_shelf",-37.5,22.4,270),P("cage_bags_c","vault_money_bags",-43.4,17.0),P("cage_crates","vault_crates",-45.2,16.8,80),P("cage_stool","vault_stool",-41.3,20.7,180),
     P("boxes_stool_a","vault_stool",-42.3,10.4,90),P("boxes_stool_b","vault_stool",-40.7,11.7,270),P("boxes_stool_c","vault_stool",-41.0,3.1,180),P("foyer_bench","vault_bench",-33.6,7.6),
     # Stores and plant
-    P("ration_front","vault_crates",-14.8,-16.4,170,rep=(1,2,0,2.2)),P("ration_wall","vault_ration_rack",-10.45,-20.4,270,rep=(1,3,0,3.1)),P("water_crates","vault_crates",-26.8,-28.2,90),
+    P("ration_front","vault_crates",-14.8,-16.4,170,rep=(1,2,0,1.65)),P("ration_wall","vault_ration_rack",-10.45,-20.4,270,rep=(1,2,0,3.1)),P("water_crates","vault_crates",-26.8,-28.2,90),
     P("air_pipes","vault_pipes",-9.9,-26,90,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["Something moves off along the pipe, and does not arrive.","The needle goes to 40, thinks, and comes back."]),P("air_pipes_b","vault_pipes",5.9,-27,270,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["It was already open. It was already open the last time, too."]),
     P("air_tank","vault_tank",-1.8,-29.2),P("air_tools","vault_tools",3.2,-14.1,180,1.1),P("air_bench","workbench",3.2,-14.7,180),P("air_drums","vault_drums_low",4.9,-23.0,90),P("air_seat","vault_folding_chair",.6,-21.4,200),P("air_filters_c","vault_filter",1.6,-28.6),
     P("power_tank","vault_tank",14.0,-29.1),P("power_pipes","vault_pipes",15.9,-18.5,270,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["Fuel, or water, or something in between.","Quarter turn. The big tank gives one knock."]),P("power_pipes_b","vault_pipes",6.1,-27,90,prompt="Turn the valve",noise="aquarium_valve",size=[1.4,.6,.4],at=[-.2,1.25,.2],says=["Stiff. Then not."]),
@@ -451,14 +451,14 @@ more=[
     # The rooms people lived in
     P("airlock_suits","vault_suits",11.6,8.1,0,prompt="Feel a sleeve",noise="rustle",size=[3.0,1.4,.4],at=[0,1.1,.15],says=["Stiff, and cold.","This one is damp to the elbow.","Five suits. The sign-out sheet says six."]),
     P("intake_desk_b","vault_steel_desk",16.4,1.6,180),P("intake_chair_b","vault_folding_chair",16.4,.7,0),P("intake_paper","vault_paper_stack",16.8,1.55,20,.76),P("intake_lockers","vault_locker_row",16.95,-.65,0,scale=.95),P("intake_crates","vault_crates",9.1,7.2,185),P("intake_bench_c","vault_long_bench",17.0,5.2,0,rep=(1,2,0,1.5)),
-    P("command_desk_c","vault_steel_desk",11.4,-2.0,180),P("command_paper","vault_paper_stack",8.7,-3.9,100,.76),P("command_chairs_b","vault_folding_chair",12.6,-4.3,180,rep=(2,1,2.8,0)),P("command_lamp","vault_booth_lamp",8.55,-8.25,90,.76,title="desk lamp",is_on=True,glow_size=[.22,.012,.09],glow_at=[0,.328,.1],light_at=[0,.27,.14],reach=3.5,energy=1.2),P("command_rack","vault_book_rack",16.4,-11.1,0,prompt="Look along the shelf",noise="rustle",size=[1.2,1.3,.36],at=[0,.65,0],says=["Civil defense manuals, one to ten. Number seven is missing.","A telephone book for a city with this one's name."]),
-    P("sick_screen","vault_screen",29.0,-8.6,90),P("sick_trolley","vault_trolley",29.3,-10.6,0),P("sick_trolley_b","vault_trolley",25.4,-6.9,90),P("sick_stool","vault_stool",30.6,-8.2,180),P("sick_cots","vault_cot",27.6,-10.2,0,says="Made up for somebody who is expected."),P("sick_crib","vault_crib",23.3,-4.3,90),P("sick_benches","vault_long_bench",28.9,-4.6,90),P("sick_mirror","vault_mirror_shelf",25.4,-1.3,180,1.35),
+    P("command_desk_c","vault_steel_desk",9.2,-1.65,180),P("command_paper","vault_paper_stack",8.7,-3.9,100,.76),P("command_chairs_b","vault_folding_chair",12.6,-4.3,180,rep=(2,1,2.8,0)),P("command_lamp","vault_booth_lamp",8.55,-8.25,90,.76,title="desk lamp",is_on=True,glow_size=[.22,.012,.09],glow_at=[0,.328,.1],light_at=[0,.27,.14],reach=3.5,energy=1.2),P("command_rack","vault_book_rack",16.4,-11.1,0,prompt="Look along the shelf",noise="rustle",size=[1.2,1.3,.36],at=[0,.65,0],says=["Civil defense manuals, one to ten. Number seven is missing.","A telephone book for a city with this one's name."]),
+    P("sick_screen","vault_screen",29.0,-8.6,90),P("sick_trolley","vault_trolley",29.3,-10.6,0),P("sick_trolley_b","vault_trolley",25.4,-6.9,90),P("sick_stool","vault_stool",30.6,-8.2,180),P("sick_cots","vault_cot",27.98,-10.2,0,says="Made up for somebody who is expected."),P("sick_crib","vault_crib",23.3,-4.3,90),P("sick_benches","vault_long_bench",28.9,-4.6,90),P("sick_mirror","vault_mirror_shelf",25.4,-1.3,180,1.35),
     P("class_benches","vault_long_bench",44.9,-9.6,270),P("class_lockers","vault_locker_row",43.6,-1.55,180),
     P("rec_table_b","vault_mess_table",16.2,19.6),P("rec_bench_c","vault_mess_bench",16.2,18.95),P("rec_bench_d","vault_mess_bench",16.2,20.2,180),P("rec_rug","hotel_rug",12.2,17.6),P("rec_chairs","hotel_armchair",9.0,18.7,70),P("rec_chairs_b","hotel_armchair",9.2,16.3,110),
     P("wash_mirror","vault_mirror_shelf",19.88,22.8,270,1.35),P("wash_mirror_b","vault_mirror_shelf",19.88,23.8,270,1.35),
     P("canteen_rack","vault_ration_rack",21.7,25.55,180,rep=(2,1,3.1,0)),P("canteen_trolley","vault_trolley",34.8,21.9,90),P("canteen_toys","vault_toys",33.6,25.2,200,prompt="Wind the truck",noise="penthouse_clock_wind",size=[1.0,.3,.4],at=[0,.1,.05],says=["It goes under the table and is quiet about it."]),
     P("kitchen_table","vault_mess_table",41.2,22.3),P("kitchen_benches","vault_mess_bench",41.2,21.6),P("kitchen_benches_b","vault_mess_bench",41.2,23.0,180),P("kitchen_trolley","vault_trolley",38.0,20.6,0),P("kitchen_paper","vault_paper_stack",42.9,14.55,8,.94),
-    P("surface_crates","vault_crates",7.4,23.2,200),P("surface_suits","vault_suits",.16,19.0,90,prompt="Feel a sleeve",noise="rustle",size=[3.0,1.4,.4],at=[0,1.1,.15],says=["Rain in the creases. Fresh."]),P("surface_locker","vault_locker_row",5.6,23.7,180),
+    P("surface_crates","vault_crates",7.15,23.2,200),P("surface_suits","vault_suits",.16,19.0,90,prompt="Feel a sleeve",noise="rustle",size=[3.0,1.4,.4],at=[0,1.1,.15],says=["Rain in the creases. Fresh."]),P("surface_locker","vault_locker_row",5.6,23.7,180),
 ]
 props=[*more,*basement_stairs(L),*vestibule,*hall,*books,*manager,*booths,*guard,*vault,*breach,*gallery,*stores,*plant,*dorms,*command,*entry,*streets,*sick,*school,*common,*canteen,*surface]
 
