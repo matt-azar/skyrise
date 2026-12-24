@@ -3505,3 +3505,44 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/board.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/chart.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/globe.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/panels.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/photo.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/plates.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/poster.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/strip.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_bell.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_button.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_card.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_detent.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_door.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_feed.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_foil.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_globe.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_key.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_phones.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_punch.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_reel_off.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_reel_on.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_sip.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_step.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_switch.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_tear.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_tone.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_belt.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_count.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_drive.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_lamp.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_motor.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_printer.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_radio_late.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_radio_piano.ogg,"Satie, Gymnopedie No. 1 (public domain), made by tools/audio/lab_signals.py from the building's own piano roll",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_radio_waltz.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_seat.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_sky.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_tape.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_tick.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_tower.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/voices/lab_signals/,"Dictation belts, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
