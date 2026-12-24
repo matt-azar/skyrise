@@ -15,6 +15,7 @@ signal quit_requested
 @onready var _volume: HSlider = %Volume
 @onready var _bob: CheckButton = %Bob
 @onready var _fullscreen: CheckButton = %Fullscreen
+@onready var _graphics: OptionButton = %Graphics
 
 var _title_tween: Tween
 var _hint_tween: Tween
@@ -33,6 +34,10 @@ func _ready() -> void:
 	_volume.value_changed.connect(Settings.set_volume) # Heard at once.
 	_bob.button_pressed = Settings.head_bob
 	_fullscreen.button_pressed = Settings.fullscreen
+	for option: Dictionary in Settings.GRAPHICS:
+		_graphics.add_item(option.name)
+	_graphics.select(Settings.graphics)
+	_graphics.item_selected.connect(Settings.set_graphics) # Seen at once.
 
 
 func show_prompt(text: String) -> void:

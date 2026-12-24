@@ -171,6 +171,27 @@ func test_damaged_save_starts_fresh() -> void:
 	check(FileAccess.file_exists(Save.path() + ".bad"), "the damaged save was not kept")
 
 
+func test_graphics_can_be_turned_down() -> void:
+	await start_game()
+	var sky: Environment = (game.get_node(^"Sky") as WorldEnvironment).environment
+	var choice := game.hud.get_node(^"%Graphics") as OptionButton
+	equal(choice.selected, 0, "the game should start with its full look")
+	check(sky.ssao_enabled, "the full look has shade in corners")
+	await press(&"pause")
+	var menu := choice.get_parent() as Control
+	check(menu.get_global_rect().size.y < menu.get_viewport_rect().size.y, "the menu should fit on the screen")
+	choice.select(2)
+	choice.item_selected.emit(2)
+	equal(get_tree().root.scaling_3d_scale, 0.5, "Low draws fewer dots")
+	check(not sky.ssao_enabled, "Low leaves the shade out")
+	await press(&"pause")
+	var kept := ConfigFile.new()
+	kept.load(Args.value("save-dir", "user://").path_join("settings.cfg"))
+	equal(kept.get_value("video", "graphics"), 2, "the choice should be remembered")
+	Settings.set_graphics(0)
+	Settings.store()
+
+
 func test_pause_stops_the_player() -> void:
 	await start_game()
 	await press(&"pause")

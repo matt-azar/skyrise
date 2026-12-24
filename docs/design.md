@@ -35,9 +35,9 @@ The time is always overcast blue hour, which suits the mood, hides distant detai
 
 | Preset | Target on dellpc |
 |---|---|
-| Medium | 1080p upscaled, 60 fps |
 | High (default) | 1080p, 60 fps |
-| Max | 1080p with every effect, 30 fps or more |
+
+The pause menu also has Medium and Low (`Settings.GRAPHICS`), for computers with built-in graphics. They draw the 3D view at 77% and 50% of the screen's resolution, without the soft shade in corners.
 
 Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a time.
 

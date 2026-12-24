@@ -4,12 +4,13 @@
 #   scripts/bench [FILE]    FILE defaults to out/bench.json
 #   scripts/bench --route=hotel [FILE]    Only the routes with that in their name
 #   scripts/bench --route=hotel --scripts Also lists the props whose scripts take longest
+#   scripts/bench --graphics=low  As that choice in the pause menu runs
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 import_project
 route=()
-while [[ "${1:-}" == --route=* || "${1:-}" == --scripts ]]; do
+while [[ "${1:-}" == --route=* || "${1:-}" == --graphics=* || "${1:-}" == --scripts ]]; do
 	route+=("$1")
 	shift
 done
