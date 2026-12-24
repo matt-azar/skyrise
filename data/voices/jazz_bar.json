@@ -1,0 +1,17 @@
+{
+  "lines": {
+    "buzzer": {"voice": "am_onyx", "text": "Company, Sal.", "speed": 1.1},
+    "greet": {"voice": "am_onyx", "text": "Sergeant. What a pleasant surprise. Mind the step."},
+    "smell": {"voice": "bm_lewis", "text": "I heard music.", "speed": 0.95},
+    "music": {"voice": "am_onyx", "text": "The ladies hum when they read."},
+    "hour": {"voice": "bm_lewis", "text": "It's a quarter to two in the morning.", "speed": 0.95},
+    "book": {"voice": "am_onyx", "text": "It's a very long book."},
+    "tea": {"voice": "am_onyx", "text": "Nothing here but tea, Sergeant."},
+    "evening": {"voice": "bm_lewis", "text": "Hm. Good evening, ladies.", "speed": 0.9},
+    "clear": {"voice": "am_onyx", "text": "All clear. Put it back, Sal."},
+    "phone_1": {"voice": "bf_emma", "text": "Bryant four, one four seven. Is this the reading room, or the other place?", "effect": "phone"},
+    "phone_2": {"voice": "am_adam", "text": "It's Sal. I'm on my break. How's table nine?", "effect": "phone"},
+    "phone_3": {"voice": "bm_george", "text": "Lull. Count the bottles. Now count them again.", "effect": "phone"},
+    "phone_4": {"voice": "bf_emma", "text": "At the tone, the time will be one forty-seven.", "effect": "phone"}
+  }
+}

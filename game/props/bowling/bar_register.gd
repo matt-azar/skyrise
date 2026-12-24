@@ -5,6 +5,7 @@ const MODEL := "res://art/models/CashRegister_01/CashRegister_01.gltf"
 const SIZE := 0.8
 
 var is_open := false
+var slip := "bowling_bar/iou" ## What lies in the drawer.
 
 var _drawer: Node3D
 var _shut := 0.0
@@ -21,7 +22,7 @@ func _ready() -> void:
 	_drawer = model.find_child("*drawer*", true, false) as Node3D
 	_shut = _drawer.position.z
 	_slip = Document.new()
-	_slip.text = "bowling_bar/iou"
+	_slip.text = slip
 	_slip.position = Vector3(0.05, 0.062, 0.1)
 	_slip.rotation.y = 0.25
 	_slip.enabled = false

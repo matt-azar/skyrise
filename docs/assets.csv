@@ -3506,3 +3506,7 @@ art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Ma
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
 art/textures/jazz_carpet/color.jpg,"The club's carpet, drawn by tools/jazz_club/carpet.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_bar/pictures.jpg,"Photographs of 52nd Street by William P. Gottlieb, about 1946 to 1948 (gottlieb 11241, 11271, 11411, 11341, 02771, 11321), and WPA library posters (98507722, 2011645392, 98510133, 98509570, 98509756, 98517823), cropped by tools/jazz_club/bar_pictures.py",https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/ and https://www.loc.gov/collections/works-progress-administration-posters/,William P. Gottlieb; Works Progress Administration artists,Public domain
+art/textures/jazz_bar/labels.webp,"Bottle labels of invented brands, drawn by tools/jazz_club/bar_labels.py",Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_bar_*.ogg,"The Lull's bar, made by tools/audio/jazz_bar.py",Made for Skyrise,Skyrise,Own work
+art/voices/jazz_bar/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
