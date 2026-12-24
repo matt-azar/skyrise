@@ -29,6 +29,11 @@ static func offer(from: Node, answers: Array) -> void:
 	_find(from)._choices.text = "\n".join(lines)
 
 
+## True while numbered answers are on screen, so number keys mean those.
+static func is_asking(from: Node) -> bool:
+	return not _find(from)._choices.text.is_empty()
+
+
 static func hush(from: Node) -> void:
 	var captions := _find(from)
 	captions._until = 0.0
