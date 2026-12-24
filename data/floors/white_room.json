@@ -44,7 +44,19 @@
     {"id": "passage", "kind": "wr_passage", "at": [0, 14.8], "yaw": 180},
     {"id": "bed", "kind": "wr_bed", "at": [12.6, 13.55], "yaw": 180},
     {"id": "slab", "kind": "wr_slab", "at": [12.6, 9.7], "set": {"first": 3}},
-    {"id": "dark_slab", "kind": "wr_slab", "at": [-14, -14], "set": {"waits": true}}
+    {"id": "dark_slab", "kind": "wr_slab", "at": [-14, -14], "set": {"waits": true}},
+    {"id": "dining_table", "kind": "wr_dining_table", "at": [8.4, 6]},
+    {"id": "dining_chair", "kind": "wr_dining_chair", "at": [8.4, 5.12]},
+    {"id": "armchair_west", "kind": "wr_armchair", "at": [3.5, 11.9], "yaw": 100},
+    {"id": "armchair_east", "kind": "wr_armchair", "at": [6.9, 11.9], "yaw": -100},
+    {"id": "sofa", "kind": "wr_sofa", "at": [5.2, 13.75], "yaw": 180},
+    {"id": "nightstand_west", "kind": "wr_nightstand", "at": [11.1, 14.6], "yaw": 180},
+    {"id": "nightstand_east", "kind": "wr_nightstand", "at": [14.1, 14.6], "yaw": 180},
+    {"id": "lamp_west", "kind": "wr_lamp", "at": [11.1, 14.62], "y": 0.64},
+    {"id": "lamp_east", "kind": "wr_lamp", "at": [14.1, 14.62], "y": 0.64},
+    {"id": "niche_west", "kind": "wr_niche", "at": [9.7, 14.85], "yaw": 180},
+    {"id": "niche_east", "kind": "wr_niche", "at": [15.6, 14.85], "yaw": 180},
+    {"id": "console_north", "kind": "wr_console", "at": [8.9, 3.52]}
   ],
   "lights": [
     {"id": "suite_floor", "at": [4.3, 6.2], "y": 0.35, "size": [1.2, 0.3], "energy": 0.42, "range": 9, "color": "#e8f4ff", "panel": false, "repeat": {"count": [4, 2], "step": [3.45, 5.8]}},

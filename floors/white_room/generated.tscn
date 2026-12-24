@@ -8,12 +8,20 @@
 [ext_resource type="Material" path="res://art/materials/white_room_floor.tres" id="ext_6"]
 [ext_resource type="Material" path="res://art/materials/window_frame.tres" id="ext_7"]
 [ext_resource type="PackedScene" path="res://game/core/door.tscn" id="ext_8"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_bed.tscn" id="ext_9"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_ceiling.tscn" id="ext_10"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_east.tscn" id="ext_11"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_west.tscn" id="ext_12"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_passage.tscn" id="ext_13"]
-[ext_resource type="PackedScene" path="res://game/props/generated/wr_slab.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_armchair.tscn" id="ext_9"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_bed.tscn" id="ext_10"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_console.tscn" id="ext_11"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_dining_chair.tscn" id="ext_12"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_dining_table.tscn" id="ext_13"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_lamp.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_ceiling.tscn" id="ext_15"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_east.tscn" id="ext_16"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_light_west.tscn" id="ext_17"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_niche.tscn" id="ext_18"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_nightstand.tscn" id="ext_19"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_passage.tscn" id="ext_20"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_slab.tscn" id="ext_21"]
+[ext_resource type="PackedScene" path="res://game/props/generated/wr_sofa.tscn" id="ext_22"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(277, 165)
@@ -1549,28 +1557,64 @@ shape = SubResource("box_121")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="LightWest" parent="Props" unique_id=1827835651 instance=ExtResource("ext_12")]
+[node name="LightWest" parent="Props" unique_id=1827835651 instance=ExtResource("ext_17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 0, 0)
 
-[node name="LightEast" parent="Props" unique_id=1827184429 instance=ExtResource("ext_11")]
+[node name="LightEast" parent="Props" unique_id=1827184429 instance=ExtResource("ext_16")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.62, 0, 0)
 
-[node name="LightCeiling" parent="Props" unique_id=1775864379 instance=ExtResource("ext_10")]
+[node name="LightCeiling" parent="Props" unique_id=1775864379 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 8.2)
 
-[node name="Passage" parent="Props" unique_id=1270214188 instance=ExtResource("ext_13")]
+[node name="Passage" parent="Props" unique_id=1270214188 instance=ExtResource("ext_20")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 14.8)
 
-[node name="Bed" parent="Props" unique_id=2085532467 instance=ExtResource("ext_9")]
+[node name="Bed" parent="Props" unique_id=2085532467 instance=ExtResource("ext_10")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.6, 0, 13.55)
 
-[node name="Slab" parent="Props" unique_id=103713226 instance=ExtResource("ext_14")]
+[node name="Slab" parent="Props" unique_id=103713226 instance=ExtResource("ext_21")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 9.7)
 first = 3
 
-[node name="DarkSlab" parent="Props" unique_id=745550924 instance=ExtResource("ext_14")]
+[node name="DarkSlab" parent="Props" unique_id=745550924 instance=ExtResource("ext_21")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -14)
 waits = true
+
+[node name="DiningTable" parent="Props" unique_id=986512777 instance=ExtResource("ext_13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 6)
+
+[node name="DiningChair" parent="Props" unique_id=966602504 instance=ExtResource("ext_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 5.12)
+
+[node name="ArmchairWest" parent="Props" unique_id=1302406898 instance=ExtResource("ext_9")]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 3.5, 0, 11.9)
+
+[node name="ArmchairEast" parent="Props" unique_id=1301755676 instance=ExtResource("ext_9")]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 6.9, 0, 11.9)
+
+[node name="Sofa" parent="Props" unique_id=103716657 instance=ExtResource("ext_22")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.2, 0, 13.75)
+
+[node name="NightstandWest" parent="Props" unique_id=143096927 instance=ExtResource("ext_19")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.1, 0, 14.6)
+
+[node name="NightstandEast" parent="Props" unique_id=142445705 instance=ExtResource("ext_19")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.1, 0, 14.6)
+
+[node name="LampWest" parent="Props" unique_id=53584085 instance=ExtResource("ext_14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0.64, 14.62)
+
+[node name="LampEast" parent="Props" unique_id=52932863 instance=ExtResource("ext_14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1, 0.64, 14.62)
+
+[node name="NicheWest" parent="Props" unique_id=552799858 instance=ExtResource("ext_18")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.7, 0, 14.85)
+
+[node name="NicheEast" parent="Props" unique_id=552148636 instance=ExtResource("ext_18")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 0, 14.85)
+
+[node name="ConsoleNorth" parent="Props" unique_id=603856230 instance=ExtResource("ext_11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0, 3.52)
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
