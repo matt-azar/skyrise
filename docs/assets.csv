@@ -41,7 +41,7 @@ art/models/sofa_02/,sofa_02,https://polyhaven.com/a/sofa_02,Kirill Sannikov,CC0
 art/models/stationery_supplies/,stationery_supplies,https://polyhaven.com/a/stationery_supplies,Mateusz Sadek,CC0
 art/models/steel_frame_shelves_01/,steel_frame_shelves_01,https://polyhaven.com/a/steel_frame_shelves_01,James Ray Cock,CC0
 art/models/vintage_microwave/,vintage_microwave,https://polyhaven.com/a/vintage_microwave,Adam Nekola,CC0
-art/models/wall_clock/,wall_clock,https://polyhaven.com/a/wall_clock,PierreB3D,CC0
+art/models/wall_clock/,wall_clock without the name on its dial,https://polyhaven.com/a/wall_clock,PierreB3D,CC0
 art/sounds/button.ogg,RPG sounds: metalClick,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/creak.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/crunch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -169,6 +169,41 @@ art/sounds/right.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own 
 art/sounds/slurp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/splat.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/wrong.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/copier_beep.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/copier_feed.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/copier_scan.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/drawer_close.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/drawer_open.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/harmonica.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_copier.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_eraser.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_marker.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_phone_busy.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_phone_dial.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_phone_ring.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_phone_ringback.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_slide_projector.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/marker_tap.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/music_box.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/paper_bin.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/paper_crumple.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_0.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_1.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_2.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_3.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_4.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_5.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_6.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_7.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_8.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_9.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_hang.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_hash.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_lift.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/phone_star.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/screen_pull.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/slide_click.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/stapler.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_tube_flap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_tube_send.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/office80_tube_arrive.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -623,6 +658,35 @@ art/models/museum_off_ayeaye/,Daubentonia madagascariensis: Mandible,https://3d.
 art/models/museum_off_urchin/,Hemicidaris crenularis (Lamarck),https://3d.si.edu/object/3d/28591049-ec52-495c-9e4b-b46fe02ecc57,Smithsonian Institution,CC0
 art/textures/museum_off_world/,Antique style world map drawn from Natural Earth outlines,https://www.naturalearthdata.com/,Skyrise and Natural Earth,Public domain
 art/sounds/*museum_*.ogg,Made by tools/audio/museum/,Made for Skyrise,Skyrise,Own work
+art/theater/flipbooks/supper.jpg,"Cards cut from The Haunted House (1908) by tools/theater/flipbooks.py",https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
+art/theater/flipbooks/voyage.jpg,"Cards cut from A Trip to the Moon (1902) by tools/theater/flipbooks.py",https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,"Public domain in the US (published 1902, before 1931)"
+art/sounds/card.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/key_tap.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mouse_click.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/skyos_mail.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/skyos_no.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/skyos_sent.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/skyos_start.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/skyos/,Views of the game itself and one drawing made in code,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_microwave.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_fridge.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_coffee.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_grinder.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_vend.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/beep.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/thud.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/clink.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/rustle.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/wrapper.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lid.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/can_open.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/glug.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/drawer.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cupboard_open.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cupboard_close.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/fridge_open.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/fridge_close.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/kitchen_chair/color.jpg,SchoolChair_01 color texture repainted amber,https://polyhaven.com/a/SchoolChair_01,Ethan Place; repainted for Skyrise,CC0
 art/pictures/greenhouse/anona.jpg,Plantae Selectae: Anona,https://www.clevelandart.org/art/1957.191,Georg Dionysius Ehret,CC0
 art/pictures/greenhouse/auriculas.jpg,A Group of Auriculas from The Temple of Flora,https://www.clevelandart.org/art/1949.415,Robert John Thornton,CC0
 art/pictures/greenhouse/cabbage_rose.jpg,Cabbage Rose,https://www.clevelandart.org/art/1959.14,Pierre-Joseph Redoute,CC0

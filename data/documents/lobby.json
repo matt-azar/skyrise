@@ -1,0 +1,167 @@
+{
+  "tate_lease": {
+    "name": "letter", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Halvorsen Tate" }, { "small": "Level 30, Skyrise, New York" }, { "line": true }, { "gap": 8 },
+      { "text": "To the Building Manager:" },
+      { "text": "We have now paid rent on Level 30 for nine months in which nobody came to work. We are pleased with the space and wish to renew." },
+      { "text": "Please ask the cleaner to stop. The desks are spotless and it is upsetting the plants." },
+      { "gap": 8 }, { "hand": "J. Halvorsen" }
+    ]]
+  },
+  "tate_card": {
+    "name": "postcard", "style": "letter", "size": [0.15, 0.1],
+    "pages": [[
+      { "hand": "Miriam, your coat is still on the hook on 30. I water the plants when I pass. Nobody asked me to.", "points": 52 },
+      { "small": "To: M. Lund, Halvorsen Tate" }
+    ]]
+  },
+  "film_exchange": {
+    "name": "letter", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Larkspur Film Exchange" }, { "line": true }, { "gap": 8 },
+      { "text": "Dear Projectionist," },
+      { "text": "The last reel came back rewound, clean, and four minutes longer than we sent it." },
+      { "text": "We have watched the extra part. It is a lobby. A person walks in and looks at the mail." },
+      { "text": "Did you mean to include this?" },
+      { "gap": 8 }, { "hand": "D. Quint" }
+    ]]
+  },
+  "arcade_bill": {
+    "name": "bill", "style": "plain", "size": [0.19, 0.24],
+    "pages": [[
+      { "title": "Night Owl Amusements" }, { "small": "Service call, the arcade, Level 12" }, { "line": true },
+      { "columns": [["Joysticks, 2", "$14.00"], ["Fuse", "$0.40"], ["Reset high scores", "No charge"], ["Reset them again", "No charge"]] },
+      { "gap": 8 }, { "hand": "They come back by morning. Always IVY. I'd leave them.", "points": 46 }
+    ]]
+  },
+  "ruth_card": {
+    "name": "postcard", "style": "letter", "size": [0.15, 0.1],
+    "pages": [[
+      { "hand": "Dale, the food court runs fine without us. I checked. The soup was hot. Come to the shore. - Ruth", "points": 54 }
+    ]]
+  },
+  "hotel_letter": {
+    "name": "letter", "style": "letter", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "To the Hotel, Upstairs" }, { "line": true }, { "gap": 8 },
+      { "text": "We had a lovely stay and never met a soul. The beds were turned down each night. There was a mint." },
+      { "text": "On the last evening there were five mints. We are a family of four." },
+      { "text": "We have kept the key by mistake. The door still opened when we got home, which is the reason for this letter." },
+      { "gap": 8 }, { "hand": "The Pruitts" }
+    ]]
+  },
+  "telescope": {
+    "name": "letter", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Aldous Optical" }, { "small": "For the penthouse" }, { "line": true }, { "gap": 8 },
+      { "text": "Your telescope has been tested and there is no fault in it." },
+      { "text": "The light you describe is not a star. It is a window. From your drawing I would say it is in your own building, some way above you." },
+      { "text": "You wrote that you have the top floor. Please check." },
+      { "gap": 8 }, { "hand": "P. Aldous" }
+    ]]
+  },
+  "piano_tuner": {
+    "name": "bill", "style": "plain", "size": [0.19, 0.24],
+    "pages": [[
+      { "title": "Vesper & Sons, Pianos" }, { "line": true },
+      { "columns": [["Lobby grand, tuned", "$45"], ["Bench, one screw", "$1"]] },
+      { "gap": 10 },
+      { "text": "Tuned at 6 AM in an empty lobby. Middle C was already warm." },
+      { "gap": 6 }, { "hand": "C. Vesper", "points": 46 }
+    ]]
+  },
+  "archive": {
+    "name": "overdue notice", "style": "typed", "size": [0.15, 0.2],
+    "pages": [[
+      { "title": "Overdue" }, { "small": "Skyrise Archive" }, { "line": true },
+      { "columns": [["Item", "Floor plans"], ["Floors", "All"], ["Due", "Before it opened"]] },
+      { "gap": 8 }, { "text": "Please return them. We cannot find the archive." }
+    ]]
+  },
+  "engineer": {
+    "name": "work order", "style": "plain", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Work Order" }, { "small": "Building Services, mechanical floor" }, { "line": true },
+      { "columns": [["Reported", "Hum in the walls"], ["Where", "Every level"], ["Pitch", "A, slightly flat"]] },
+      { "gap": 10 },
+      { "text": "Shut everything down at 2 AM. The hum went on. Turned everything back on so that it would have a reason." },
+      { "gap": 8 }, { "hand": "E. Marsh" }, { "stamp": "CLOSED" }
+    ]]
+  },
+  "porter": {
+    "name": "note", "style": "note", "size": [0.13, 0.13],
+    "pages": [[
+      { "title": "Night porter" },
+      { "text": "The floor machine is gassed up. Do the hall first. Leave it shining. Someone always comes." }
+    ]]
+  },
+  "ivy_card": {
+    "name": "postcard", "style": "letter", "size": [0.15, 0.1],
+    "pages": [[
+      { "hand": "I beat all five. I went up to tell everyone. Is it still your turn to count?", "points": 60, "color": "7a2a5a" },
+      { "hand": "- Ivy", "points": 60, "color": "7a2a5a" }
+    ]]
+  },
+  "box_rent": {
+    "name": "reminder", "style": "typed", "size": [0.15, 0.2],
+    "pages": [[
+      { "title": "Box 178" }, { "line": true },
+      { "text": "Your box rent is paid until you collect your mail." }, { "text": "There is no mail." },
+      { "gap": 8 }, { "small": "Skyrise Mail Room" }
+    ]]
+  },
+  "returned": {
+    "name": "postcard", "style": "letter", "size": [0.15, 0.1],
+    "pages": [[
+      { "stamp": "NOBODY BY THAT NAME", "points": 40 },
+      { "hand": "This is the card you mailed. Someone has answered it: \"Thank you. Nobody ever writes down.\"", "points": 50 }
+    ]]
+  },
+  "iou": {
+    "name": "note", "style": "note", "size": [0.13, 0.09],
+    "pages": [[
+      { "text": "I.O.U. one coffee, every day since March. - Marsh", "points": 50 }
+    ]]
+  },
+  "doors": {
+    "name": "notice", "style": "plaque", "size": [0.26, 0.17],
+    "pages": [[
+      { "title": "After Hours", "center": true }, { "line": true },
+      { "text": "Please leave by the door you came in.", "center": true }
+    ]]
+  },
+  "desk_note": {
+    "name": "note", "style": "note", "size": [0.13, 0.13],
+    "pages": [[
+      { "title": "Front desk" },
+      { "text": "If the bell rings, answer it. If it rings from upstairs, don't. Back in 5 min." }
+    ]]
+  },
+  "newspaper": {
+    "name": "newspaper", "style": "newspaper", "size": [0.3, 0.42],
+    "pages": [[
+      { "title": "The Evening Meridian", "points": 66, "center": true }, { "small": "New York. Late edition. Free to those who find it.", "center": true }, { "line": true },
+      { "title": "CITY UNUSUALLY QUIET", "points": 50 },
+      { "text": "Officials confirmed today that nothing happened anywhere in the five boroughs, for the ninth day running. Trains were on time. Nobody was available to say how." },
+      { "text": "\"It is very peaceful,\" said a spokesman, by letter. \"We recommend a walk.\"" },
+      { "line": true },
+      { "title": "SKYRISE LOBBY WINS PRIZE", "points": 38 },
+      { "text": "Judges praised the travertine, the brass and the silence. The award was left at the front desk. It was gone by morning, and the floor had been polished." },
+      { "line": true },
+      { "title": "WEATHER", "points": 32 }, { "text": "Dusk, continuing." }
+    ], [
+      { "title": "Notices", "points": 50 }, { "line": true },
+      { "text": "LOST: One evening. Last seen around a quarter to six. Sentimental value." },
+      { "text": "FOR RENT: Offices with views in all directions. Previous tenants have left everything. Apply to Skyrise." },
+      { "text": "WANTED: Elevator operator. Must like company. Must not mind if there isn't any." },
+      { "text": "PIANO LESSONS. Come down to the lobby and wait." },
+      { "line": true },
+      { "title": "Chess", "points": 38 },
+      { "text": "White to move. White has been to move since Tuesday." },
+      { "line": true },
+      { "title": "Yesterday's Answers", "points": 38 },
+      { "text": "Across: 1, window. 7, elevator. 9, ivy. Down: 1, wait. 4, down. 6, down." }
+    ]]
+  }
+}

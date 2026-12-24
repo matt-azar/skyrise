@@ -1,0 +1,79 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "copier": {
+      "merge": true,
+      "script": "res://game/props/office_machines/copier.gd",
+      "boxes": [
+        {"size": [0.9, 1.0, 0.6], "at": [0, 0, 0], "material": "none"},
+        {"size": [0.86, 0.03, 0.54], "at": [0, 0, 0], "material": "trim", "solid": false},
+        {"size": [0.9, 0.69, 0.59], "at": [0, 0.03, -0.005], "material": "#d9d5ca r0.5", "radius": 0.012, "solid": false},
+        {"size": [0.9, 0.012, 0.004], "at": [0, 0.683, 0.291], "material": "#5a5c60 r0.5", "solid": false},
+        {"size": [0.78, 0.15, 0.016], "at": [0, 0.063, 0.302], "material": "#d9d5ca r0.5", "radius": 0.006, "solid": false},
+        {"size": [0.24, 0.02, 0.012], "at": [0, 0.163, 0.312], "material": "#5a5c60 r0.5", "radius": 0.005, "solid": false},
+        {"size": [0.7, 0.02, 0.46], "at": [-0.08, 0.742, 0.02], "material": "#5a5c60 r0.5", "radius": 0.006, "solid": false},
+        {"size": [0.9, 0.2, 0.1], "at": [0, 0.715, -0.245], "material": "#d9d5ca r0.5", "solid": false},
+        {"size": [0.13, 0.2, 0.5], "at": [0.385, 0.715, 0.03], "material": "#d9d5ca r0.5", "radius": 0.01, "solid": false},
+        {"size": [0.03, 0.2, 0.1], "at": [-0.435, 0.715, -0.2], "material": "#d9d5ca r0.5", "solid": false},
+        {"size": [0.9, 0.075, 0.6], "at": [0, 0.91, 0], "material": "#d9d5ca r0.5", "radius": 0.012, "solid": false},
+        {"size": [0.62, 0.003, 0.47], "at": [-0.07, 0.983, -0.02], "material": "#10181a r0.05", "solid": false},
+        {"size": [0.19, 0.03, 0.2], "at": [0.36, 0.985, 0.19], "material": "#2b2d31 r0.45", "radius": 0.008, "turn": [17, 0, 0], "solid": false},
+        {"size": [0.14, 0.004, 0.058], "at": [0.36, 1.03, 0.145], "material": "#120c06 r0.1", "turn": [17, 0, 0], "solid": false}
+      ]
+    },
+    "desk_phone": {
+      "merge": true,
+      "script": "res://game/props/office_machines/desk_phone.gd",
+      "boxes": [
+        {"size": [0.19, 0.024, 0.205], "at": [0, 0.0308, 0.0095], "material": "plastic_black", "radius": 0.009, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.17, 0.042, 0.07], "at": [0, 0, -0.052], "material": "plastic_black", "radius": 0.006, "solid": false},
+        {"size": [0.17, 0.014, 0.12], "at": [0, 0, 0.03], "material": "plastic_black", "radius": 0.005, "solid": false},
+        {"size": [0.1, 0.003, 0.022], "at": [0.04, 0.0705, -0.0635], "material": "#2b2d31 r0.3", "radius": 0.001, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.05, 0.002, 0.042], "at": [-0.067, 0.0719, -0.0722], "material": "#060607 r0.9", "radius": 0.001, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.05, 0.002, 0.042], "at": [-0.067, 0.0412, 0.0722], "material": "#060607 r0.9", "radius": 0.001, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.0115, 0.06, -0.0186], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.035, 0.06, -0.0186], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.0585, 0.06, -0.0186], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.0115, 0.0557, 0.0019], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.035, 0.0557, 0.0019], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.0585, 0.0557, 0.0019], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.0115, 0.0513, 0.0225], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.035, 0.0513, 0.0225], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.0585, 0.0513, 0.0225], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.0115, 0.0469, 0.043], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.035, 0.0469, 0.043], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false},
+        {"size": [0.0185, 0.004, 0.0155], "at": [0.0585, 0.0469, 0.043], "material": "#d8d4c8 r0.5", "radius": 0.0015, "turn": [12.03, 0, 0], "solid": false}
+      ]
+    },
+    "slide_projector": {
+      "merge": true,
+      "script": "res://game/props/office_machines/projector.gd",
+      "boxes": [
+        {"size": [0.36, 0.1, 0.25], "at": [0, 0.012, 0], "material": "#2b2d31 r0.5", "radius": 0.018, "solid": false},
+        {"size": [0.3, 0.012, 0.2], "at": [0, 0, 0], "material": "plastic_black", "solid": false},
+        {"size": [0.062, 0.062, 0.02], "at": [0.07, 0.031, 0.122], "material": "plastic_black", "shape": "cylinder", "turn": [90, 0, 0], "solid": false},
+        {"size": [0.1, 0.003, 0.05], "at": [-0.1, 0.111, 0.06], "material": "#1a1b1e r0.4", "solid": false},
+        {"size": [0.03, 0.006, 0.02], "at": [-0.075, 0.112, 0.06], "material": "#d98a2b r0.4", "radius": 0.002, "solid": false},
+        {"size": [0.03, 0.006, 0.02], "at": [0.09, 0.111, 0.03], "material": "#d8d4c8 r0.5", "radius": 0.002, "solid": false},
+        {"size": [0.004, 0.05, 0.12], "at": [-0.1805, 0.035, 0], "material": "#101113 r0.8", "solid": false},
+        {"size": [0.004, 0.004, 0.15], "at": [0.179, 0.04, -0.01], "material": "#101113 r0.8", "solid": false},
+        {"size": [0.004, 0.004, 0.15], "at": [0.179, 0.05, -0.01], "material": "#101113 r0.8", "solid": false},
+        {"size": [0.004, 0.004, 0.15], "at": [0.179, 0.06, -0.01], "material": "#101113 r0.8", "solid": false},
+        {"size": [0.004, 0.004, 0.15], "at": [0.179, 0.07, -0.01], "material": "#101113 r0.8", "solid": false},
+        {"size": [0.004, 0.004, 0.15], "at": [0.179, 0.08, -0.01], "material": "#101113 r0.8", "solid": false},
+        {"size": [0.004, 0.004, 0.15], "at": [0.179, 0.09, -0.01], "material": "#101113 r0.8", "solid": false}
+      ]
+    },
+    "projector_screen": {
+      "merge": true,
+      "script": "res://game/props/office_machines/projector_screen.gd",
+      "boxes": [
+        {"size": [2.56, 0.1, 0.11], "at": [0, 2.42, 0.115], "material": "#e2ded3 r0.5", "radius": 0.02, "solid": false},
+        {"size": [0.02, 0.13, 0.13], "at": [-1.28, 2.405, 0.11], "material": "#5a5c60 r0.5", "radius": 0.006, "solid": false},
+        {"size": [0.02, 0.13, 0.13], "at": [1.28, 2.405, 0.11], "material": "#5a5c60 r0.5", "radius": 0.006, "solid": false},
+        {"size": [0.05, 0.05, 0.09], "at": [-1.0, 2.45, 0.045], "material": "#5a5c60 r0.5", "solid": false},
+        {"size": [0.05, 0.05, 0.09], "at": [1.0, 2.45, 0.045], "material": "#5a5c60 r0.5", "solid": false}
+      ]
+    }
+  }
+}

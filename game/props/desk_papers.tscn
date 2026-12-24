@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" path="res://art/models/office_notepads/office_notepads.gltf" id="1_6nuyw"]
 [ext_resource type="PackedScene" path="res://art/models/stationery_supplies/stationery_supplies.gltf" id="2_wvfgt"]
+[ext_resource type="Script" path="res://game/props/office_machines/desk_papers.gd" id="3_papers"]
 
 [node name="DeskPapers" type="StaticBody3D" unique_id=40407177]
+script = ExtResource("3_papers")
 
 [node name="OfficeNotepads" parent="." unique_id=1862633590 instance=ExtResource("1_6nuyw")]
 

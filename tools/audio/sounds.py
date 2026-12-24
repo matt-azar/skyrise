@@ -1870,6 +1870,98 @@ def loop_dryer():
     return seamless(band(noise(3.0), 200, 3500) + 0.25 * np.sin(2 * np.pi * 240 * t) + 0.12 * np.sin(2 * np.pi * 480 * t), 0.4)
 
 
+# Lobby
+
+def desk_bell():
+    """A struck brass dome: two near pitches beat slowly as they fade."""
+    partials = [(1, 1, 3.2), (1.0016, 0.55, 3.2), (2.41, 0.4, 1.5), (2.417, 0.2, 1.4), (4.05, 0.2, 0.7), (5.9, 0.1, 0.3)]
+    return room(mix(3.4, (0, ring(2349, partials, 3.4), 1), (0, decay(band(noise(0.03), 2500, 9000), 0.008), 0.5)), 1.2, 0.12, 7000)
+
+
+def mailbox_open():
+    squeak = sine(slide(900, 1350, 0.18), 0.18) * (0.6 + 0.4 * sine(61, 0.18))
+    return mix(0.6, (0, ring(1900, METAL, 0.12), 0.5), (0.03, decay(band(noise(0.05), 1500, 7000), 0.015), 0.8), (0.09, shape(squeak, 0.03, 0.08), 0.05), (0.27, ring(640, METAL, 0.3), 0.18))
+
+
+def mailbox_shut():
+    return mix(0.5, (0, ring(520, METAL, 0.35), 0.7), (0, decay(band(noise(0.08), 300, 4000), 0.03), 1), (0.05, ring(2100, METAL, 0.1), 0.25))
+
+
+def mailbox_locked():
+    return mix(0.45, *[(i * 0.075, mix(0.12, (0, decay(band(noise(0.05), 700, 5000), 0.018), 1), (0, ring(700, METAL, 0.1), 0.35)), 1 - i * 0.18) for i in range(4)])
+
+
+def rubber_stamp():
+    return mix(0.35, (0, decay(sine(slide(170, 70, 0.2), 0.2), 0.09), 1), (0, decay(band(noise(0.1), 200, 1800), 0.035), 0.7), (0.012, ring(420, WOOD, 0.15), 0.4))
+
+
+def stamp_dial():
+    return mix(0.25, *[(i * 0.045, decay(band(noise(0.03), 1800, 7000), 0.006), 1 - i * 0.15) for i in range(4)])
+
+
+def scale_drop():
+    wobble = ring(310, METAL, 0.5) * (0.7 + 0.3 * sine(13, 0.5))
+    return mix(0.7, (0, decay(band(noise(0.1), 150, 1500), 0.04), 1), (0.01, wobble, 0.35), (0.12, ring(1250, METAL, 0.2), 0.08))
+
+
+def clock_tick():
+    return mix(0.09, (0, decay(band(noise(0.04), 2200, 8000), 0.005), 1), (0.001, ring(2600, WOOD, 0.06), 0.5))
+
+
+def alarm_lever():
+    return mix(0.4, (0, decay(band(noise(0.06), 500, 5000), 0.02), 1), (0.05, ring(880, METAL, 0.3), 0.6), (0.05, decay(band(noise(0.05), 300, 2500), 0.03), 0.8))
+
+
+def loop_fire_bell():
+    """A gong struck eleven times a second. The low top end keeps it bearable."""
+    hits = 22
+    one = ring(740, [(1, 1, 0.9), (2.1, 0.8, 0.7), (2.96, 0.55, 0.5), (4.3, 0.3, 0.25), (5.6, 0.15, 0.12)], 1.2)
+    loud = [0.85 + 0.15 * dice.random() for _ in range(hits)]
+    long = band(mix(6, *[(i / 11, one, loud[i % hits]) for i in range(66)]), 300, 5200)
+    return long[2 * RATE: 4 * RATE]
+
+
+def doors_rattle():
+    parts = []
+    for i, at in enumerate((0.0, 0.11, 0.2, 0.42, 0.52, 0.62)):
+        loud = 1 - i * 0.1
+        parts += [(at, decay(band(noise(0.12), 90, 900), 0.05), loud), (at + 0.008, ring(230, METAL, 0.3), 0.4 * loud), (at + 0.015, ring(1450, GLASS, 0.15), 0.12 * loud)]
+    return mix(1.3, *parts)
+
+
+def loop_polisher():
+    t = times(5)
+    hum = sum(np.sin(2 * np.pi * f * t + p) * a for f, a, p in ((58, 1, 0), (116, .8, 1), (174, .4, 2), (232, .35, 0), (464, .15, 1)))
+    hum *= 0.85 + 0.15 * np.sin(2 * np.pi * 4 * t)
+    brush_noise = seamless(band(noise(6), 500, 3200), 1.0) * (0.75 + 0.25 * np.sin(2 * np.pi * 8 * t))
+    return hum * 0.35 + brush_noise * 1.1
+
+
+def mop_swish():
+    x = band(noise(0.75), 300, 2600) * np.sin(np.linspace(0, np.pi, int(0.75 * RATE))) ** 1.5
+    return x + band(noise(0.75), 2500, 7000) * 0.15 * np.sin(np.linspace(0, np.pi, int(0.75 * RATE)))
+
+
+def mop_dip():
+    drops = [(0.2 + i * 0.07, decay(sine(slide(500 + 300 * dice.random(), 900 + 500 * dice.random(), 0.06), 0.06), 0.04), 0.35 * dice.random()) for i in range(10)]
+    return mix(1.0, (0, decay(band(noise(0.5), 200, 1600), 0.25, 0.03), 1), *drops)
+
+
+def carton_open():
+    rip = band(noise(0.32), 900, 6000) * (0.5 + 0.5 * np.abs(sine(slide(45, 90, 0.32), 0.32)))
+    return mix(0.8, (0, shape(rip, 0.02, 0.05), 0.7), (0.36, decay(band(noise(0.15), 150, 1500), 0.06), 0.8), (0.5, decay(band(noise(0.15), 150, 1200), 0.06), 0.6))
+
+
+def pen_scratch():
+    strokes = [(0.02, 0.12), (0.17, 0.09), (0.29, 0.16), (0.49, 0.08), (0.6, 0.2)]
+    return mix(0.9, *[(at, shape(band(noise(long), 1800, 6500) * (0.6 + 0.4 * sine(34, long)), 0.02, 0.03), 0.6 + 0.4 * dice.random()) for at, long in strokes])
+
+
+def rack_spin():
+    return mix(1.2, *[(1.1 * (i / 14) ** 1.6, decay(band(noise(0.03), 1500, 6000), 0.008), 0.9 - i * 0.05) for i in range(14)],
+               (0, sine(slide(330, 180, 1.1), 1.1) * np.linspace(0.05, 0, int(1.1 * RATE)), 1))
+
+
 # Aquarium: keepers
 
 def aquarium_plop():

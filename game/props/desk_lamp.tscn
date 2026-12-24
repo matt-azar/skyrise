@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://art/models/desk_lamp_arm_01/desk_lamp_arm_01.gltf" id="1_mhslr"]
 [ext_resource type="Material" path="res://art/materials/lamp_glow.tres" id="2_wpn75"]
+[ext_resource type="Script" path="res://game/props/office_machines/desk_lamp.gd" id="3_lamp"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_tnud8"]
 material = ExtResource("2_wpn75")
@@ -11,6 +12,7 @@ radial_segments = 16
 rings = 8
 
 [node name="DeskLamp" type="StaticBody3D" unique_id=358965081]
+script = ExtResource("3_lamp")
 
 [node name="DeskLampArm01" parent="." unique_id=1019237416 instance=ExtResource("1_mhslr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
