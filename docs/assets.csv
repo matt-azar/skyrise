@@ -1294,3 +1294,19 @@ art/sounds/haunted_shutter.ogg,Made by tools/audio/haunted_house.py,Made for Sky
 art/sounds/haunted_gas_on.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_gas_off.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
 art/sounds/haunted_rested.ogg,Made by tools/audio/haunted_house.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_study_burn.ogg,Made by tools/audio/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_study_flap.ogg,Made by tools/audio/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_study_slide.ogg,Made by tools/audio/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_study_suited.ogg,Made by tools/audio/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/sounds/haunted_study_turn.ogg,Made by tools/audio/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_study_moth.ogg,Made by tools/audio/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_haunted_study_site.ogg,Made by tools/audio/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_study/block_map.jpg,Drawn by tools/assets/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_study/globe.jpg,"Natural Earth outlines with one extra island, by tools/assets/haunted_study.py",https://www.naturalearthdata.com/,Natural Earth and Skyrise,Public domain
+art/textures/haunted_study/moths.png,Drawn by tools/assets/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_study/plan.jpg,Drawn by tools/assets/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_study/plate_house.jpg,Drawn by tools/assets/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_study/plate_island.jpg,Drawn by tools/assets/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_study/plate_street.jpg,Drawn by tools/assets/haunted_study.py,Made for Skyrise,Skyrise,Own work
+art/textures/haunted_study/portrait.jpg,Mary Adeline Williams (1899),https://www.artic.edu/artworks/31285,Thomas Eakins,CC0
+art/textures/haunted_study/section.jpg,Drawn by tools/assets/haunted_study.py,Made for Skyrise,Skyrise,Own work
