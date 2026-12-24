@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dikdl0gtyyc34"
-path="res://.godot/imported/old_tyre_nor_gl_1k.jpg-d7b3f305daddd72c9bca43e136d18377.ctex"
+path.s3tc="res://.godot/imported/old_tyre_nor_gl_1k.jpg-d7b3f305daddd72c9bca43e136d18377.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/old_tyre/textures/old_tyre_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/old_tyre_nor_gl_1k.jpg-d7b3f305daddd72c9bca43e136d18377.ctex"]
+dest_files=["res://.godot/imported/old_tyre_nor_gl_1k.jpg-d7b3f305daddd72c9bca43e136d18377.s3tc.ctex"]
 
 [params]
 

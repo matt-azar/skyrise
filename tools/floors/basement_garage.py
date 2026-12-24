@@ -48,7 +48,7 @@ for i, (st, id, x0, z0, x1, z1, more) in enumerate([
     (0, "cage", -33.6, 16.6, -16.8, 25.2, {}), (0, "south_west0", -X, 16.6, -33.6, SZ, {}), (0, "cage_front0", -33.6, 25.2, -16.8, SZ, {}),
     (0, "south0", -16.8, 16.6, 8.4, SZ, {}), (0, "car_wash", 8.4, 16.6, 33.6, 25.4, {"ceiling": "basement_paint"}), (0, "course", 8.4, 25.4, 33.6, SZ, {}), (0, "south_east0", 33.6, 16.6, X, SZ, {}),
     (0, "repair", -30, SZ, -9, 52, {"height": 6.3}), (0, "parts", -9, SZ, 0, 46, {"height": 3.2}),
-    (0, "stable", -X, SZ, -38, 50, {"height": 3.6, "floor": "basement_rock", "ceiling": "basement_brick"}), (0, "fan_room", 38, SZ, 50, 50.2, {"height": 4.8}),
+    (0, "stable", -X, SZ, -38, 50, {"height": 3.6, "floor": "basement_brick", "ceiling": "basement_brick"}), (0, "fan_room", 38, SZ, 50, 50.2, {"height": 4.8}),
 ]):
     rooms += on(st, room(id, [x0, z0, x1, z1], more.get("floor", DECK), more.get("ceiling", CONC), more.get("height")))
 
@@ -71,8 +71,8 @@ for n, (a, c) in enumerate(RAMPS):
     put(0, P(f"ramp_{side}", "garage_ramp", (a + c) / 2, (FOOT + TOP) / 2))
 built(0, wall("north_a0", [-X, NZ], [0, NZ], CONC), wall("north_b0", [0, NZ], [X, NZ], CONC, far_gaps(-2, 0)),
     wall("west_a0", [-X, NZ], [-X, 4], CONC), wall("west_b0", [-X, 4], [-X, SZ], CONC), wall("east_a0", [X, NZ], [X, 4], CONC), wall("east_b0", [X, 4], [X, SZ], CONC),
-    wall("south_a0", [-X, SZ], [-30, SZ], CONC, [gap("stable_way", 8.5, 2.5, 2.6)], height=4), wall("south_b0", [-30, SZ], [-9, SZ], CONC, [gap("repair_gate", 9, 6, 3.4)], height=6.3),
-    wall("south_c0", [-9, SZ], [38, SZ], CONC, height=4), wall("south_d0", [38, SZ], [X, SZ], CONC, [gap("fan_way", 6, 1.8, 2.4)], height=4.8),
+    wall("south_a0", [-X, SZ], [-30, SZ], CONC, [gap("stable_way", 8.5, 2.5, 2.6)], height=4), wall("south_b0", [-30, SZ], [-9, SZ], CONC, [gap("repair_gate", 9, 6, 3.4)], height=4),
+    wall("south_c0", [-9, SZ], [38, SZ], CONC, height=4), wall("south_d0", [38, SZ], [X, SZ], CONC, [gap("fan_way", 6, 1.8, 2.4)], height=4),
     wall("cage_north", [-33.6, 16.6], [-16.8, 16.6], "garage_chainlink", height=2.7, thickness=.04), wall("cage_south", [-33.6, 25.2], [-16.8, 25.2], "garage_chainlink", height=2.7, thickness=.04),
     wall("cage_west", [-33.6, 16.6], [-33.6, 25.2], "garage_chainlink", height=2.7, thickness=.04), wall("cage_east", [-16.8, 16.6], [-16.8, 25.2], "garage_chainlink", [gap("cage_gate", 4.3, 2.6, 2.3)], height=2.7, thickness=.04),
     wall("wash_north", [8.4, 16.6], [33.6, 16.6], "tile_teal"), wall("wash_south", [8.4, 25.4], [33.6, 25.4], "tile_teal"),
@@ -135,15 +135,20 @@ for st in (1, 0):
             lit(st, Lt(f"tube{st}_{r}_{i}", x, z, 3.68, (1.3, .16), 1.45 if st else 1.25, 8.4, WHITE))
     for i, (x, z) in enumerate([(-46, -10), (46, -10), (-46, 4), (46, 4), (-30, -12), (30, -12), (-30, 3), (30, 3)] + ([(-46, 20), (46, 20), (-29, 21.5), (25, 21.5), (16, 21.5), (-16, 21.5)] if st else [(44.6, 21), (-44, 20), (-4, 21.5), (-49, 31)])):
         lit(st, Lt(f"sodium{st}_{i}", x, z, 3.68, (.42, .42), 1.4, 7.8, SODIUM))
+for st in (1, 0): # Along the walls, so the ends of the decks are not lost.
+    for i in range(7):
+        x = -46.2 + 15.4 * i
+        if st or abs(x - 38) > 5: lit(st, Lt(f"wall_n{st}_{i}", x, -28.8, 3.68, (.42, .42), .75, 6.5, SODIUM))
+        if abs(x) > 18 if st else (30 < abs(x) < 36 or -2 < x < 32): lit(st, Lt(f"wall_s{st}_{i}", x, 36.6, 3.68, (.42, .42), .75, 6.5, SODIUM))
 lit(1, Lt("lobby_1a", -3.5, 4.4, 3.68, (1.3, .3), 1.1, 7, "#fff0d8"), Lt("lobby_1b", 3.5, 4.4, 3.68, (1.3, .3), 1.1, 7, "#fff0d8"),
     Lt("plaza_ring", 0, 21.5, 5.0, (.3, .3), 1.7, 9, "#ffe2ae", panel=False), Lt("plaza_a", -5.4, 18.4, 4.9, (.3, .3), .6, 6, "#ffc98a", panel=False), Lt("plaza_b", 5.4, 24.6, 4.9, (.3, .3), .6, 6, "#ffc98a", panel=False),
     Lt("lounge_l1", -13.6, 34.8, 3.15, (1.2, .3), 1, 6, "#fff0d8"), Lt("lounge_l2", -7.6, 34.8, 3.15, (1.2, .3), 1, 6, "#fff0d8"), Lt("watch_l", .5, 35.4, 2.95, (.6, .3), .55, 5, SODIUM), Lt("lost_l1", 8, 34.8, 3.15, (1.2, .3), .9, 6, WHITE), Lt("lost_l2", 13.8, 34.8, 3.15, (1.2, .3), .7, 5, WHITE),
     Lt("booth_l", 48.8, 12.25, 2.36, (.3, .3), .6, 3.2, "#ffd9a0"), Lt("gate_l", 52.4, 12.2, 3.68, (1.3, .3), 1.3, 7, "#ffe2b8"), Lt("street_l1", 59, 12.2, 5.7, (.5, .5), 1.3, 8, SODIUM), Lt("street_l2", 67, 12.2, 5.7, (.5, .5), .8, 7, SODIUM), Lt("street_cold", 73.4, 12.2, 1.95, (.2, .2), .6, 4, COLD, panel=False))
 lit(0, Lt("lobby_0a", -3.5, 4.4, 3.68, (1.3, .3), 1.0, 7, WHITE), Lt("lobby_0b", 3.5, 4.4, 3.68, (1.3, .3), 1.0, 7, WHITE), Lt("far_l", 38, -26.6, 3.68, (.42, .42), 1.0, 6, SODIUM),
     Lt("stair_l", 10.2, 9.6, 3.0, (.2, .2), .7, 5, WHITE, panel=False), *[Lt(f"wash_l{i}", x, 21, 3.68, (1.3, .3), 1, 6.5, "#d8f0f4") for i, x in enumerate((11.5, 17.5, 25, 31))],
-    Lt("cage_l", -25.2, 21, 3.68, (.42, .42), .9, 7.5, SODIUM), Lt("repair_l1", -21, 42, 6.2, (1.3, .3), 1.5, 9, "#ffe8c4"), Lt("repair_l2", -26, 48.5, 6.2, (1.3, .3), 1.1, 8, "#ffe8c4"), Lt("repair_l3", -13.5, 48, 6.2, (1.3, .3), 1.1, 8, "#ffe8c4"),
-    Lt("parts_l", -4.5, 42, 3.15, (1.2, .3), .8, 6, WHITE), Lt("stable_l1", -46.5, 42, 2.9, (.16, .16), .9, 7, "#ffb060"), Lt("stable_l2", -42, 47.4, 2.9, (.16, .16), .55, 5, "#ffb060"),
-    Lt("fan_l", 44, 46.8, 3.0, (.2, .2), 1.0, 9, "#a9d4cc", panel=False), Lt("nook_w", -39.6, 5.6, 1.5, (.1, .1), .8, 4.5, "#ffb060", panel=False), Lt("nook_e", 37.8, 6.6, 3.3, (.2, .2), .5, 4.5, WHITE, panel=False),
+    Lt("cage_l", -29.6, 18.6, 3.68, (.42, .42), 1.1, 7.5, SODIUM), Lt("cage_l2", -20.4, 23.4, 3.68, (.42, .42), 1.1, 7.5, SODIUM), Lt("bench_l", -23, 50.6, 3.4, (1.3, .2), 1.0, 5, WHITE), Lt("repair_l1", -21, 42, 6.2, (1.3, .3), 2.4, 11, "#ffe8c4"), Lt("repair_l2", -26, 48.5, 6.2, (1.3, .3), 2.2, 11, "#ffe8c4"), Lt("repair_l3", -13.5, 48, 6.2, (1.3, .3), 2.2, 11, "#ffe8c4"),
+    Lt("parts_l", -4.5, 42, 3.15, (1.2, .3), .8, 6, WHITE), Lt("stable_l1", -46.5, 41.4, 2.9, (.16, .16), 1.8, 9, "#ffc078"), Lt("stable_l2", -41.4, 46.4, 2.7, (.16, .16), 1.3, 7, "#ffc078"), Lt("stable_l3", -52, 46.6, 2.7, (.16, .16), 1.3, 7, "#ffc078"),
+    Lt("fan_l", 44, 46.8, 3.0, (.2, .2), 1.0, 9, "#a9d4cc", panel=False), Lt("nook_w", -40.3, 1.7, 1.5, (.1, .1), 1.3, 6, "#ffb060", panel=False), Lt("nook_e", 37.8, 6.6, 3.3, (.2, .2), .9, 4.5, WHITE, panel=False),
     Lt("reserved_l", 48.2, 34.8, 3.68, (.42, .42), 1.1, 5.5, "#ffe9c8"), Lt("ramp_lw", -37.8, -15, 3.68, (1.3, .16), .7, 7, SODIUM, panel=False), Lt("ramp_le", 37.8, -15, 3.68, (1.3, .16), .7, 7, SODIUM, panel=False))
 
 # Bays ---------------------------------------------------------------------------------------
@@ -186,6 +191,8 @@ row(0, -25.2, .5, 6, 0); row(0, -25.2, 5.7, 6, 180)              # 61-72
 row(0, 16.8, .5, 3, 0); row(0, 16.8, 5.7, 3, 180)                # 73-78
 row(0, -52.5, -22.4, 9, -90, along="z"); row(0, 52.5, -22.4, 9, 90, along="z")  # 79-96
 row(0, -14, 19.2, 7, 0); row(0, 33.6, 35.5, 3, 0)                # 97-106
+number[0] = 107 # 107 is spoken for.
+row(0, 52.5, 13.4, 6, 90, along="z")                             # 108-113
 
 # Cars ---------------------------------------------------------------------------------------
 PAINTS = ["6b7a4a", "a8763a", "7d3b22", "c9b98c", "35506b", "5a7a78", "8f8a7c", "3a2a22", "b0562a", "d2c8b0", "27435a", "86311f", "4a5a3a", "9aa7a8", "c08a2e", "1f2426", "6e2230", "d9d4c4", "4f3a2a", "78909a"]
@@ -226,7 +233,7 @@ car("booth_car", "boxy", 26, paint="4f3a2a", second="2a2320", dust=.55, plate="8
 rng = random.Random(7)
 wanted = {
     1: [201, 203, 204, 207, 210, 211, 214, 217, 220, 221, 224, 226, 229, 233, 235, 238, 241, 244, 247, 251, 254, 258, 261, 268, 271, 274, 277, 281, 284, 288, 291, 294, 298, 300, 303, 307, 310, 313, 317, 320, 326, 330, 334, 337, 347, 350, 353],
-    0: [2, 4, 9, 15, 16, 17, 19, 28, 35, 38, 44, 47, 50, 53, 57, 63, 66, 69, 72, 74, 78, 80, 83, 87, 91, 93, 98, 101]}
+    0: [2, 4, 9, 15, 16, 17, 19, 28, 35, 38, 44, 47, 50, 53, 57, 63, 66, 69, 72, 74, 78, 80, 83, 87, 91, 93, 98, 101, 108, 109, 112]}
 KEYED = {4, 9, 17, 28, 35}
 KINDS = ["boxy"] * 5 + ["coupe"] * 4 + ["fins"] * 3 + ["wagon"] * 4 + ["pickup"] * 3 + ["van"] * 2 + ["pico"] * 3
 gloves = GLOVES[:]; rng.shuffle(gloves); last = None
@@ -295,11 +302,13 @@ B1.word("STOP", 44, 14.6, 1.1, -90, "white"); B1.line(45, 13.3, 45, 16, .35, "wh
 put(1, P("lounge_table", "garage_table", -12.4, 35), *[P(f"lounge_chair{i}", "garage_chair", -12.4 + dx, 35 + dz, yaw) for i, (dx, dz, yaw) in enumerate([(-.45, .75, 180), (.5, .8, 172), (.4, -.78, 8), (-1.15, 0, 90)])], P("lounge_locker", "garage_locker", -15.9, 37.6, 180), P("lounge_locker2", "garage_locker", -14.65, 37.6, 180),
     P("lounge_bench", "garage_bench", -8.2, 37.4, 180), P("lounge_poster", "garage_poster_van", -10.6, 37.9, 180, y=1.2), P("lounge_poster2", "garage_poster_tires", -16.7, 34.4, 90, y=1.2), P("lounge_note", "document", -12.2, 35.1, 24, y=.765, text="basement_garage/lounge"), P("lounge_radio", "garage_little_radio", -12.9, 34.75, 20, y=.765),
     P("lounge_trash", "garage_trash_can", -4.7, 37.3), P("lounge_rota", "document", -4.1, 33.0, -90, y=1.5, text="basement_garage/rota", standing=True), P("lounge_torch", "basement_torch", -7.6, 31.6, y=1.4),
+    P("lounge_fridge", "fridge", -13.0, 37.5, 180),
+    P("lounge_low", "low_table", -8.2, 34.9), P("lounge_mag1", "magazine_idle_hour", -8.4, 34.8, 20, y=.43), P("lounge_arm1", "armchair", -9.9, 34.6, 90), P("lounge_arm2", "armchair", -7.6, 33.4, 0), P("lounge_clock", "wall_clock", -8.2, 37.9, 180, y=2.3), P("lounge_tires", "garage_tire_stack", -16.3, 33.4),
     P("lounge_bike", "garage_bike", -15.6, 32.3, 86))
 put(1, P("watch_desk", "garage_desk", .4, 37.4, 180), P("monitors", "garage_monitors", .1, 37.45, 180, y=.79, cameras=[]), P("watch_chair", "garage_chair", .3, 36.3, 0), P("watch_log", "document", 1.0, 37.25, 170, y=.8, text="basement_garage/watch"), P("watch_phone", "garage_phone", -.65, 37.3, 180, y=.79),
     P("watch_calendar", "garage_calendar", 2.6, 37.9, 180, y=1.3), P("watch_locker", "garage_locker", 4.6, 35, -90), P("watch_lamp", "basement_emergency", -2.6, 31.6, y=2.4))
 put(1, P("lost_desk", "garage_desk", 13.4, 36.0, 180), P("lost_chair", "garage_chair", 13.4, 37.0, 180), P("lost_form", "document", 13.2, 35.95, 0, y=.795, text="basement_garage/lost"), P("lost_phone", "garage_phone", 14.0, 36.05, y=.79), P("lost_boxes", "garage_boxes", 15.8, 33.2, -90), P("lost_boxes2", "garage_boxes", 9, 37.5, 180),
-    P("lost_tires", "garage_poster_tires", 16.7, 35.4, -90, y=1.2), P("lost_bench", "garage_bench", 10.4, 32.0), P("lost_locker", "garage_locker", 5.5, 35.4, 90), P("lost_notice", "document", 12, 37.9, 180, y=1.5, text="basement_garage/notice", standing=True), P("lost_can", "garage_trash_can", 7, 37.4))
+    P("lost_tires", "garage_poster_tires", 16.7, 35.4, -90, y=1.2), P("lost_bench", "garage_bench", 10.4, 32.0), P("lost_locker", "garage_locker", 5.5, 35.4, 90), P("lost_notice", "document", 12, 37.9, 180, y=1.5, text="basement_garage/notice", standing=True), P("lost_shelf", "garage_hubcaps", 5.1, 33.6, 90, y=1.25), P("lost_wheel", "garage_old_tire", 9.8, 34.4), P("lost_bike", "garage_bike", 15.6, 37.2, 80), P("lost_can", "garage_trash_can", 7, 37.4))
 for n, x, t, sm in (("lounge", -6.2, "ATTENDANTS", ""), ("watch", 2.6, "WATCHMAN", ""), ("lost", 7.2, "LOST CARS", "Ask inside")):
     put(1, P(f"door_sign_{n}", "garage_sign", x, 31.36, 180, y=2.45, text=t, small=sm, wide=1.5, tall=.3, hangs=0, back="7d3b1c"))
 
@@ -317,7 +326,7 @@ put(0, P("hoist", "garage_lift", -22, 45, starts_up=True), P("creeper", "garage_
     *[P(f"stand{i}", "garage_stand", x, z) for i, (x, z) in enumerate([(-14.4, 40.2), (-14.1, 40.5), (-17.1, 50.3)])], P("shop_compressor", "garage_utility", -11, 51.6, 180))
 car("jacked_car", "fins", at=(-14.2, 48.8, 0), storey=0, paint="d2c8b0", second="86311f", dust=.4, rust=.2, plate="9G-3020", battery="dead", glove="A repair estimate. The total is the word 'yes.'", y=.24)
 put(0, *[P(f"jack{i}", "garage_stand", -14.2 + sx * .62, 48.8 + sz * 1.9, y=-.2) for i, (sx, sz) in enumerate([(-1, -1), (1, -1), (-1, 1), (1, 1)])])
-put(0, *[P(f"parts_shelf{i}", "garage_tire_stack", -.5 - .72 * (i % 6), 45.5 - .7 * (i // 6)) for i in range(9)], P("parts_boxes", "garage_boxes", -.4, 40.5, -90), P("parts_boxes2", "garage_boxes", -.4, 42.6, -90), P("parts_table", "garage_table", -6.8, 45.3), P("parts_list", "document", -6.7, 45.2, y=.765, text="basement_garage/parts"), P("parts_crate", "garage_crate", -4.4, 38.6), P("parts_crate2", "garage_crate", -4.3, 38.6, 8, y=.41), P("parts_can", "garage_jerrycan", -3.4, 38.5), P("parts_wheel", "garage_old_tire", -5.0, 43.0), P("parts_lamp", "basement_emergency", -4.5, 45.9, 180, y=2.4))
+put(0, *[P(f"parts_shelf{i}", "garage_tire_stack", -.5 - .72 * (i % 6), 45.5 - .7 * (i // 6)) for i in range(9)], P("parts_boxes", "garage_boxes", -.4, 40.5, -90), P("parts_boxes2", "garage_boxes", -.4, 42.6, -90), P("parts_table", "garage_table", -6.8, 45.3), P("parts_list", "document", -6.7, 45.2, y=.765, text="basement_garage/parts"), P("parts_crate", "garage_crate", -4.4, 38.6), P("parts_crate2", "garage_crate", -4.3, 38.6, 8, y=.41), P("parts_can", "garage_jerrycan", -3.4, 38.5), P("parts_shelving", "shelf", -1.9, 38.45), P("parts_caps", "garage_hubcaps", -.1, 41.4, -90, y=1.3), P("parts_caps2", "garage_hubcaps", -6.8, 45.9, 180, y=1.35), P("shop_caps", "garage_hubcaps", -12.6, 51.9, 180, y=1.7), P("parts_wheel", "garage_old_tire", -5.0, 43.0), P("parts_lamp", "basement_emergency", -4.5, 45.9, 180, y=2.4))
 # The nooks under the ramps.
 put(0, P("nook_chair", "armchair", -39.6, 1.4), P("nook_crate", "garage_crate", -38.6, 1.6, 90), P("nook_radio", "garage_little_radio", -38.6, 1.5, 15, y=.41), P("nook_note", "document", -38.55, 1.78, 12, y=.41, text="basement_garage/nook"), P("nook_lamp", "garage_floor_lamp", -40.6, 1.0), P("nook_boxes", "garage_boxes", -35.2, 2.2, -90), P("nook_blanket", "garage_blanket", -36.6, 1.2, 80), P("nook_can", "garage_jerrycan", -35, 4.4, 60),
     *[P(f"east_tires{i}", "garage_tire_stack", 35 + .75 * i, 1 + .1 * (i % 2)) for i in range(4)], P("east_barrel1", "garage_barrel", 40.8, 1.2), P("east_barrel2", "garage_barrel", 40.6, 2.0), P("east_barrel3", "garage_barrel", 40.9, 2.8), P("east_welder", "garage_utility", 35, 4.6, 90), P("east_can1", "garage_jerrycan", 39.2, .9), P("east_can2", "garage_jerrycan", 38.8, 1.0, 20), P("east_bike", "garage_bike", 40.9, 5.6, 4))
@@ -392,7 +401,7 @@ views([
     view("c_arrive", LOW, 0, 1.67, 2.4, 180), view("c_aisle", LOW, 26, 1.67, 12.6, 100), view("c_ramp", LOW, 30, 1.67, -21.5, -120), view("c_far", LOW, 31, 1.67, -22, -50), view("c_warm", LOW, -20.5, 1.67, -21.5, 160, -8), view("c_nook", LOW, -37.8, 1.67, 9.5, 10, -8),
     view("c_wash", LOW, 6.4, 1.67, 20, -98, 0), view("c_cage", LOW, -14.4, 1.67, 20, 98), view("c_course", LOW, 6, 1.67, 28.6, -98), view("c_reserved", LOW, 43.2, 1.67, 30.4, 222), view("c_fan", LOW, 44, 1.67, 39.4, 180, 4), view("c_east", LOW, 46, 1.67, 27, 20),
     view("d_repair", LOW, -20.2, 1.67, 39, 170, 2), view("d_repair2", LOW, -28, 1.67, 39.4, 225), view("d_bench", LOW, -21, 1.67, 48.6, 160), view("d_parts", LOW, -8, 1.67, 39.2, 225), view("d_stable", LOW, -45, 1.67, 39.2, 165), view("d_carriage", LOW, -46, 1.67, 45, 300),
-    view("e_dash", UP, 59.4, 1.12, 9.6, -270 + 180, -12), view("e_mechanic", LOW, -22, 1.4, 48.8, 0, 12), view("e_level", UP, -48, 1.67, 29, 60),
+    view("e_dash", UP, 59.9, 1.265, 10.37, 90, -12), view("e_mirror", LOW, -35, 1.67, -20, 40, 12), view("e_monitor", UP, .1, 1.3, 36.4, 180, -8), view("e_board", UP, -5.2, 1.67, 4, 90, -2), view("e_low_lobby", LOW, 7, 1.67, 13, 30), view("e_mechanic", LOW, -22, 1.4, 48.8, 0, 12), view("e_level", UP, -48, 1.67, 29, 60),
 ], "basement_garage_")
 
 def route(name, level, seconds, path):

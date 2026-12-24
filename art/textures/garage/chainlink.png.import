@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl7a5yj3w7rbc"
-path="res://.godot/imported/chainlink.png-78032386b70108ae22d996c3ed044873.ctex"
+path.s3tc="res://.godot/imported/chainlink.png-78032386b70108ae22d996c3ed044873.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/garage/chainlink.png"
-dest_files=["res://.godot/imported/chainlink.png-78032386b70108ae22d996c3ed044873.ctex"]
+dest_files=["res://.godot/imported/chainlink.png-78032386b70108ae22d996c3ed044873.s3tc.ctex"]
 
 [params]
 

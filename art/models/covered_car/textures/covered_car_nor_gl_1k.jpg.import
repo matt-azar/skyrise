@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cp7qsgv7nm0so"
-path="res://.godot/imported/covered_car_nor_gl_1k.jpg-2c1f267c9b29f5d96252c696f54daddf.ctex"
+path.s3tc="res://.godot/imported/covered_car_nor_gl_1k.jpg-2c1f267c9b29f5d96252c696f54daddf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/covered_car/textures/covered_car_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/covered_car_nor_gl_1k.jpg-2c1f267c9b29f5d96252c696f54daddf.ctex"]
+dest_files=["res://.godot/imported/covered_car_nor_gl_1k.jpg-2c1f267c9b29f5d96252c696f54daddf.s3tc.ctex"]
 
 [params]
 

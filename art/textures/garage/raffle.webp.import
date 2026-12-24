@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1wnfxn2of8mg"
-path="res://.godot/imported/raffle.webp-fbaf878f87c8f502b4e2eb5ba79c3abc.ctex"
+path.s3tc="res://.godot/imported/raffle.webp-fbaf878f87c8f502b4e2eb5ba79c3abc.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/garage/raffle.webp"
-dest_files=["res://.godot/imported/raffle.webp-fbaf878f87c8f502b4e2eb5ba79c3abc.ctex"]
+dest_files=["res://.godot/imported/raffle.webp-fbaf878f87c8f502b4e2eb5ba79c3abc.s3tc.ctex"]
 
 [params]
 

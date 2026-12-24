@@ -117,6 +117,7 @@ def build(ramp):
         "garage_boxes": prop([s(.6, .45, .5, 0, 0, 0, "#8f6c44 r0.95"), {**s(.5, .4, .45, .08, .45, 0, "#9a774e r0.95"), "turn": [0, 14, 0]}, s(.55, .5, .5, -.68, 0, .05, "#86643e r0.95"), b(.06, .455, .505, 0, 0, 0, "#b99a68 r0.6"), b(.06, .505, .505, -.68, 0, .05, "#b99a68 r0.6")], merge=True),
         "garage_blanket": prop([b(.9, .05, .6, 0, 0, 0, "#6b7d52 r1", r=.02), b(.5, .1, .3, -.1, .05, 0, "#a85a2c r1", r=.04)], merge=True),
         "garage_floor_lamp": prop([cyl(.3, .03, 0, 0, 0, "metal_dark"), cyl(.03, 1.45, 0, 0, 0, "brass"), lathe([[.21, 0], [.13, .26]], 0, 1.32, 0, "#f0b060 r0.7 g1.2")], merge=True),
+        "garage_hubcaps": prop([{**lathe([[0, .05], [.03 + .01 * (i % 3), .045], [.07, .02], [.13 + .005 * (i % 4), .035], [.165 + .01 * (i % 2), .0]], x, y, .01, ["chrome", "steel", "#c9c4b4 r0.35 m0.6"][i % 3], 18), "turn": [90, 0, 0]} for i, (x, y) in enumerate([(-.9 + .45 * a, .45 * c) for c in range(3) for a in range(5)]) if i != 7], merge=True),
         # Sign panels for the reserved bay.
         "garage_reserved": prop([b(.5, .34, .015, 0, 0, .01, "#efe9d8 r0.5"), b(.52, .36, .01, 0, -.01, .005, "metal_dark")], node={"scene": "res://game/props/basement/garage/reserved.tscn", "at": [0, .17, .02]}),
         "garage_street_cable": prop([b(.12, .8, .06, 0, 0, 0, "#c79a28 r0.6", r=.02), cyl(.05, .04, 0, .55, .04, "#1f7a3a r0.4", turn=[90, 0, 0]), cyl(.05, .04, 0, .3, .04, "#8f1c12 r0.4", turn=[90, 0, 0])], merge=True),

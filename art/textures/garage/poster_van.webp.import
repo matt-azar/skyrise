@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bibv1w5n4eb0b"
-path="res://.godot/imported/poster_van.webp-89fceee424896efadab8943117dff7c3.ctex"
+path.s3tc="res://.godot/imported/poster_van.webp-89fceee424896efadab8943117dff7c3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/garage/poster_van.webp"
-dest_files=["res://.godot/imported/poster_van.webp-89fceee424896efadab8943117dff7c3.ctex"]
+dest_files=["res://.godot/imported/poster_van.webp-89fceee424896efadab8943117dff7c3.s3tc.ctex"]
 
 [params]
 

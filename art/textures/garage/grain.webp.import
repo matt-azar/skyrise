@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5737l284nmyq"
-path="res://.godot/imported/grain.webp-cad698d5198e4d63923c93c3d1f3bb85.ctex"
+path.s3tc="res://.godot/imported/grain.webp-cad698d5198e4d63923c93c3d1f3bb85.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/garage/grain.webp"
-dest_files=["res://.godot/imported/grain.webp-cad698d5198e4d63923c93c3d1f3bb85.ctex"]
+dest_files=["res://.godot/imported/grain.webp-cad698d5198e4d63923c93c3d1f3bb85.s3tc.ctex"]
 
 [params]
 

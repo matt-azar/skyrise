@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1uopc8x4rytb"
-path="res://.godot/imported/utility_box_01_arm_1k.jpg-2b9e0b501b287f764c51f9b5b938e7ef.ctex"
+path.s3tc="res://.godot/imported/utility_box_01_arm_1k.jpg-2b9e0b501b287f764c51f9b5b938e7ef.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/utility_box_01/textures/utility_box_01_arm_1k.jpg"
-dest_files=["res://.godot/imported/utility_box_01_arm_1k.jpg-2b9e0b501b287f764c51f9b5b938e7ef.ctex"]
+dest_files=["res://.godot/imported/utility_box_01_arm_1k.jpg-2b9e0b501b287f764c51f9b5b938e7ef.s3tc.ctex"]
 
 [params]
 

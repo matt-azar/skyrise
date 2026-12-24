@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be8xb6rmrdrxu"
-path="res://.godot/imported/portable_welding_cart_arm_1k.jpg-6cbcfd5a2752a9b1532fe6a884179f25.ctex"
+path.s3tc="res://.godot/imported/portable_welding_cart_arm_1k.jpg-6cbcfd5a2752a9b1532fe6a884179f25.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/portable_welding_cart/textures/portable_welding_cart_arm_1k.jpg"
-dest_files=["res://.godot/imported/portable_welding_cart_arm_1k.jpg-6cbcfd5a2752a9b1532fe6a884179f25.ctex"]
+dest_files=["res://.godot/imported/portable_welding_cart_arm_1k.jpg-6cbcfd5a2752a9b1532fe6a884179f25.s3tc.ctex"]
 
 [params]
 

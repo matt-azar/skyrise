@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byi6q08b1wctx"
-path="res://.godot/imported/metal_jerrycan_nor_gl_1k.jpg-19c66a6a2b8c581e44dfd366a05cdc2a.ctex"
+path.s3tc="res://.godot/imported/metal_jerrycan_nor_gl_1k.jpg-19c66a6a2b8c581e44dfd366a05cdc2a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/metal_jerrycan/textures/metal_jerrycan_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/metal_jerrycan_nor_gl_1k.jpg-19c66a6a2b8c581e44dfd366a05cdc2a.ctex"]
+dest_files=["res://.godot/imported/metal_jerrycan_nor_gl_1k.jpg-19c66a6a2b8c581e44dfd366a05cdc2a.s3tc.ctex"]
 
 [params]
 

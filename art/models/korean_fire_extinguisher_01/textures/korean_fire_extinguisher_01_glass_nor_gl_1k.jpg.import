@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://br3tc8ouinkng"
-path="res://.godot/imported/korean_fire_extinguisher_01_glass_nor_gl_1k.jpg-ffb63415e900e5903e5ef5a8e074f440.ctex"
+path.s3tc="res://.godot/imported/korean_fire_extinguisher_01_glass_nor_gl_1k.jpg-ffb63415e900e5903e5ef5a8e074f440.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/korean_fire_extinguisher_01/textures/korean_fire_extinguisher_01_glass_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/korean_fire_extinguisher_01_glass_nor_gl_1k.jpg-ffb63415e900e5903e5ef5a8e074f440.ctex"]
+dest_files=["res://.godot/imported/korean_fire_extinguisher_01_glass_nor_gl_1k.jpg-ffb63415e900e5903e5ef5a8e074f440.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm0yphookhdcq"
-path="res://.godot/imported/marks.png-8ecf1c9991ded34f33af3f474add4908.ctex"
+path.s3tc="res://.godot/imported/marks.png-8ecf1c9991ded34f33af3f474add4908.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/garage/marks.png"
-dest_files=["res://.godot/imported/marks.png-8ecf1c9991ded34f33af3f474add4908.ctex"]
+dest_files=["res://.godot/imported/marks.png-8ecf1c9991ded34f33af3f474add4908.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bo1g3t4kbvqrx"
-path="res://.godot/imported/Barrel_01_explosive_nor_gl_1k.jpg-80b04a8f9f8fde2cfde2605f26bb9148.ctex"
+path.s3tc="res://.godot/imported/Barrel_01_explosive_nor_gl_1k.jpg-80b04a8f9f8fde2cfde2605f26bb9148.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/Barrel_01/textures/Barrel_01_explosive_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/Barrel_01_explosive_nor_gl_1k.jpg-80b04a8f9f8fde2cfde2605f26bb9148.ctex"]
+dest_files=["res://.godot/imported/Barrel_01_explosive_nor_gl_1k.jpg-80b04a8f9f8fde2cfde2605f26bb9148.s3tc.ctex"]
 
 [params]
 

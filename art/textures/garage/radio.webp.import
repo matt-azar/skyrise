@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cshibdkj6h17q"
-path="res://.godot/imported/radio.webp-0f4e59cdadb9cc7ba71c83ac80ef1f1c.ctex"
+path.s3tc="res://.godot/imported/radio.webp-0f4e59cdadb9cc7ba71c83ac80ef1f1c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/garage/radio.webp"
-dest_files=["res://.godot/imported/radio.webp-0f4e59cdadb9cc7ba71c83ac80ef1f1c.ctex"]
+dest_files=["res://.godot/imported/radio.webp-0f4e59cdadb9cc7ba71c83ac80ef1f1c.s3tc.ctex"]
 
 [params]
 

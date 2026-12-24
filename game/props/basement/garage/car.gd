@@ -108,6 +108,9 @@ func _ready() -> void:
 		_show_lamps()
 		set_process(false)
 		set_physics_process(false)
+		(func() -> void:
+			for player: Node in get_tree().get_nodes_in_group(&"player") if is_inside_tree() else []:
+				(player as Player).camera.set_cull_mask_value(ONLY_ON_CAMERA, false)).call_deferred()
 		return
 	_build_solid()
 	if not lifted:

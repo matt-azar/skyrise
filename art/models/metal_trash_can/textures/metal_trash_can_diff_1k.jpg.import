@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://g5rlhaeclkxp"
-path="res://.godot/imported/metal_trash_can_diff_1k.jpg-ca77470e5e397b6416b43e7b9d023050.ctex"
+path.s3tc="res://.godot/imported/metal_trash_can_diff_1k.jpg-ca77470e5e397b6416b43e7b9d023050.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/metal_trash_can/textures/metal_trash_can_diff_1k.jpg"
-dest_files=["res://.godot/imported/metal_trash_can_diff_1k.jpg-ca77470e5e397b6416b43e7b9d023050.ctex"]
+dest_files=["res://.godot/imported/metal_trash_can_diff_1k.jpg-ca77470e5e397b6416b43e7b9d023050.s3tc.ctex"]
 
 [params]
 

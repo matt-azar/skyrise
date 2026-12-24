@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2hgwbc46kmve"
-path="res://.godot/imported/korean_fire_extinguisher_01_paper_arm_1k.jpg-78e399de187c1ede85ba0f968e3dd373.ctex"
+path.s3tc="res://.godot/imported/korean_fire_extinguisher_01_paper_arm_1k.jpg-78e399de187c1ede85ba0f968e3dd373.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/korean_fire_extinguisher_01/textures/korean_fire_extinguisher_01_paper_arm_1k.jpg"
-dest_files=["res://.godot/imported/korean_fire_extinguisher_01_paper_arm_1k.jpg-78e399de187c1ede85ba0f968e3dd373.ctex"]
+dest_files=["res://.godot/imported/korean_fire_extinguisher_01_paper_arm_1k.jpg-78e399de187c1ede85ba0f968e3dd373.s3tc.ctex"]
 
 [params]
 

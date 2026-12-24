@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dersrau8bs55t"
-path="res://.godot/imported/metal_tool_chest_diff_1k.jpg-99bad5e36f7d4d16cab1edfff2487820.ctex"
+path.s3tc="res://.godot/imported/metal_tool_chest_diff_1k.jpg-99bad5e36f7d4d16cab1edfff2487820.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/metal_tool_chest/textures/metal_tool_chest_diff_1k.jpg"
-dest_files=["res://.godot/imported/metal_tool_chest_diff_1k.jpg-99bad5e36f7d4d16cab1edfff2487820.ctex"]
+dest_files=["res://.godot/imported/metal_tool_chest_diff_1k.jpg-99bad5e36f7d4d16cab1edfff2487820.s3tc.ctex"]
 
 [params]
 

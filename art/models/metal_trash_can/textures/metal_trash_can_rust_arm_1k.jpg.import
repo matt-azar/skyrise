@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1gnntokqvgfd"
-path="res://.godot/imported/metal_trash_can_rust_arm_1k.jpg-6df56acb1a794e0540f4463b9da25304.ctex"
+path.s3tc="res://.godot/imported/metal_trash_can_rust_arm_1k.jpg-6df56acb1a794e0540f4463b9da25304.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/metal_trash_can/textures/metal_trash_can_rust_arm_1k.jpg"
-dest_files=["res://.godot/imported/metal_trash_can_rust_arm_1k.jpg-6df56acb1a794e0540f4463b9da25304.ctex"]
+dest_files=["res://.godot/imported/metal_trash_can_rust_arm_1k.jpg-6df56acb1a794e0540f4463b9da25304.s3tc.ctex"]
 
 [params]
 
