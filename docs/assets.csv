@@ -1801,3 +1801,7 @@ art/models/stone_fire_pit/,stone_fire_pit,https://polyhaven.com/a/stone_fire_pit
 art/models/rome_*/,"Veiled marble figures and a covered bier made by tools/rome/statues.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_*.ogg,"Thunder and fire made by tools/audio/rome.py",Made for Skyrise,Skyrise,Own work
 data/julius_caesar/play.json,"Julius Caesar, cut into scenes by tools/rome/play.py",https://www.gutenberg.org/ebooks/1522,William Shakespeare,Public domain
+art/models/rome_field_*/,"Trees, ravens, camp pieces and the ground of the field, made by tools/rome/field_models.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_field_ground/,Where the grass is worn away. Made by tools/rome/field_models.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_field_*.ogg,"Wind, horns, drums, hooves and crows made by tools/audio/rome_field.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_field*/,"Lines of the play, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work

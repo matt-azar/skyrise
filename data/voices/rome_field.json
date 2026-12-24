@@ -1,0 +1,27 @@
+{
+  "lines": {
+    "spot": {"voice": "bm_fable", "text": "He shall not live; look, with a spot I damn him.", "speed": 1.0},
+    "pricked": {"voice": "bm_fable", "text": "These many then shall die; their names are prick’d."},
+    "slight": {"voice": "bm_fable", "text": "This is a slight unmeritable man,\nMeet to be sent on errands."},
+    "errand": {"voice": "bm_fable", "text": "But, Lepidus, go you to Caesar’s house;\nFetch the will hither, and we shall determine\nHow to cut off some charge in legacies."},
+    "or_here": {"voice": "am_michael", "text": "Or here, or at the Capitol."},
+    "thick": {"voice": "bm_daniel", "text": "My sight was ever thick. Regard Titinius,\nAnd tell me what thou notest about the field."},
+    "news": {"voice": "bm_daniel", "text": "What news?"},
+    "enclosed": {"voice": "am_liam", "text": "Titinius is enclosed round about\nWith horsemen, that make to him on the spur,"},
+    "taken": {"voice": "am_liam", "text": "He’s ta’en!"},
+    "shout": {"voice": "am_liam", "text": "And, hark! they shout for joy."},
+    "come_down": {"voice": "bm_daniel", "text": "Come down; behold no more."},
+    "error": {"voice": "am_adam", "text": "O hateful Error, Melancholy’s child!\nWhy dost thou show to the apt thoughts of men\nThe things that are not?", "speed": 1.05},
+    "friends": {"voice": "am_eric", "text": "Did I not meet thy friends? And did not they\nPut on my brows this wreath of victory,\nAnd bid me give it thee?"},
+    "last_roman": {"voice": "bm_lewis", "text": "The last of all the Romans, fare thee well!"},
+    "i_am_brutus": {"voice": "am_michael", "text": "And I am Brutus, Marcus Brutus, I;", "speed": 1.0},
+    "know_me": {"voice": "am_michael", "text": "Brutus, my country’s friend; know me for Brutus!", "speed": 1.0},
+    "son_of_cato": {"voice": "am_puck", "text": "I am the son of Marcus Cato, ho!", "speed": 1.05},
+    "yield": {"voice": "am_echo", "text": "Yield, or thou diest.", "effect": "far"},
+    "noble_prisoner": {"voice": "am_echo", "text": "We must not. A noble prisoner!", "effect": "far"},
+    "brutus_taken": {"voice": "am_echo", "text": "Brutus is ta’en, Brutus is ta’en, my lord.", "effect": "far"},
+    "prize": {"voice": "bm_fable", "text": "This is not Brutus, friend; but, I assure you,\nA prize no less in worth."},
+    "like_himself": {"voice": "am_michael", "text": "When you do find him, or alive or dead,\nHe will be found like Brutus, like himself.", "speed": 1.0},
+    "eagles": {"voice": "bm_daniel", "text": "This morning are they fled away and gone,\nAnd in their steads do ravens, crows, and kites\nFly o’er our heads, and downward look on us,"}
+  }
+}

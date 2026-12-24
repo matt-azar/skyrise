@@ -1,0 +1,21 @@
+{
+  "lines": {
+    "prepare": {"voice": "am_echo", "text": "Prepare you, generals.\nThe enemy comes on in gallant show;"},
+    "left_hand": {"voice": "bm_fable", "text": "Octavius, lead your battle softly on\nUpon the left hand of the even field."},
+    "right_hand": {"voice": "am_michael", "text": "Upon the right hand I. Keep thou the left."},
+    "blow_wind": {"voice": "bm_daniel", "text": "Why now, blow wind, swell billow, and swim bark!\nThe storm is up, and all is on the hazard."},
+    "ride": {"voice": "bm_lewis", "text": "Ride, ride, Messala, ride, and give these bills\nUnto the legions on the other side."},
+    "word": {"voice": "bm_lewis", "text": "Let them set on at once;"},
+    "too_early": {"voice": "am_eric", "text": "O Cassius, Brutus gave the word too early,"},
+    "send_titinius": {"voice": "bm_daniel", "text": "Titinius, if thou lovest me,\nMount thou my horse and hide thy spurs in him,"},
+    "back_again": {"voice": "am_eric", "text": "I will be here again, even with a thought."},
+    "my_tents": {"voice": "bm_daniel", "text": "Look, look, Titinius;\nAre those my tents where I perceive the fire?"},
+    "in_your_tents": {"voice": "am_liam", "text": "Mark Antony is in your tents, my lord."},
+    "cross": {"voice": "am_michael", "text": "I do not cross you; but I will do so."},
+    "defiance": {"voice": "am_michael", "text": "Defiance, traitors, hurl we in your teeth."},
+    "but_change": {"voice": "am_adam", "text": "It is but change, Titinius; for Octavius\nIs overthrown by noble Brutus’ power,\nAs Cassius’ legions are by Antony.", "speed": 1.05},
+    "sun_of_rome": {"voice": "am_eric", "text": "The sun of Rome is set. Our day is gone;\nClouds, dews, and dangers come; our deeds are done."},
+    "day_will_end": {"voice": "bm_lewis", "text": "But it sufficeth that the day will end,\nAnd then the end is known."},
+    "second_fight": {"voice": "bm_lewis", "text": "’Tis three o’clock; and Romans, yet ere night\nWe shall try fortune in a second fight."}
+  }
+}
