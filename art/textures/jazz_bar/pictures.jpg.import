@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xyijqmb6hola"
-path="res://.godot/imported/pictures.jpg-a392d4910ee491ff3426a62d954f9421.ctex"
+path.s3tc="res://.godot/imported/pictures.jpg-a392d4910ee491ff3426a62d954f9421.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_bar/pictures.jpg"
-dest_files=["res://.godot/imported/pictures.jpg-a392d4910ee491ff3426a62d954f9421.ctex"]
+dest_files=["res://.godot/imported/pictures.jpg-a392d4910ee491ff3426a62d954f9421.s3tc.ctex"]
 
 [params]
 

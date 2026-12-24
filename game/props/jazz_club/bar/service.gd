@@ -91,8 +91,12 @@ func find_tables() -> void:
 	_apply_waiting()
 
 
-## The top of a table, clear of the lamp in its middle: the lowest thing found by looking down around it.
+## Where a glass goes on a table: at its "Serve" marker, or else the lowest place found by looking down round the
+## lamp in its middle.
 func _free_spot(table: Node3D) -> Vector3:
+	var marker := table.get_node_or_null(^"Serve") as Node3D
+	if marker != null:
+		return marker.position
 	var best := Vector3(0.2, 0.74, 0.2)
 	var found := 0
 	var space := table.get_world_3d().direct_space_state

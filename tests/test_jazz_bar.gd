@@ -88,8 +88,13 @@ func test_jazz_bar_every_mixture_and_order_has_words() -> void:
 	for list: String in ["bottles", "fountain_bottles"]:
 		for first: Dictionary in all[list]:
 			for second: Dictionary in all[list]:
+				if first.id == second.id:
+					continue
 				var found := LullBarDrinks.judge({"parts": {first.id: 2.0, second.id: 1.0}, "method": "stir", "glass": "rocks", "garnish": {}, "ice": true}, list != "bottles")
 				check(String(found.name).length() > 4 and not String(found.name).contains("%") and not String(found.taste).is_empty(), "%s and %s make '%s'" % [first.id, second.id, found.name])
+	for pair: Array in [["bottles", "garnishes"], ["fountain_bottles", "toppings"]]:
+		for bottle: Dictionary in all[pair[0]]: # One name for two things and one of them can't be used.
+			check(not (all[pair[1]] as Dictionary).has(bottle.id), "a bottle and a garnish are both called " + String(bottle.id))
 	for order: Dictionary in (all.orders as Array) + [all.nine, all.sergeant]:
 		for id: String in order.drinks:
 			check(id in ["beer", "soft"] or not LullBarDrinks.recipe(id).is_empty(), "%s asks for %s, which nobody can make" % [order.id, id])
@@ -109,17 +114,14 @@ func test_jazz_bar_mix_and_serve_at_the_bar() -> void:
 	for i: int in 3:
 		bar.choose("ice")
 		await press(&"fire")
-	for part: Array in [["gin", 1.9], ["lime", 0.45], ["seltzer", 3.9]]:
+	for part: Array in [["gin", 1.9], ["lime_juice", 0.45], ["seltzer", 3.9]]:
 		bar.choose(part[0])
 		Input.action_press(&"fire")
 		bar.call(&"_act")
 		await wait_until(func() -> bool: return float((bar.mix.parts as Dictionary).get(part[0], 0.0)) >= part[1], 6.0, "pouring " + String(part[0]))
 		Input.action_release(&"fire")
 		await wait_until(func() -> bool: return String(bar.get(&"_pouring")).is_empty(), 3.0, "the bottle to go back")
-	var garnish := "lime" if (LullBarDrinks.data().garnishes as Dictionary).has("lime") else "twist"
-	for thing: Dictionary in bar.get(&"_things"): # The bottle of lime juice and the wheel of lime are different things.
-		if thing.id == garnish and int(thing.row) == 2:
-			bar.set(&"_chosen", (bar.get(&"_things") as Array).find(thing))
+	bar.choose("lime")
 	bar.call(&"_act")
 	await physics_frames(2)
 	await press(&"leave")
@@ -249,7 +251,7 @@ func test_jazz_bar_pours_the_cellar_gin() -> void:
 	var bar := await _enter("BarMixing") as LullBarMixing
 	_club().memory["cellar"] = {"bottle": {"name": "Number Nine", "color": "c8d8a0", "botanicals": ["juniper", "rose"]}}
 	_club().tell(&"gin")
-	check((bar.get(&"_things") as Array).any(func(thing: Dictionary) -> bool: return thing.id == "own" and thing.name == "Number Nine"), "the bottle is not on the bar")
+	check((bar.get(&"_things") as Array).any(func(thing: Dictionary) -> bool: return thing.id == "own" and thing.title == "Number Nine"), "the bottle is not on the bar")
 	equal(LullBarDrinks.judge({"parts": {"own": 2.0, "cordial": 0.75}, "method": "shake", "glass": "coupe", "garnish": {"lime": 1}, "ice": true, "order": []}).id, "gimlet", "with the player's own gin")
 	_club().memory.erase("cellar")
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bd3m8vdarklnp"
-path="res://.godot/imported/labels.webp-331e138d00c00e0db16bf60fc2e02b2a.ctex"
+path.s3tc="res://.godot/imported/labels.webp-331e138d00c00e0db16bf60fc2e02b2a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_bar/labels.webp"
-dest_files=["res://.godot/imported/labels.webp-331e138d00c00e0db16bf60fc2e02b2a.ctex"]
+dest_files=["res://.godot/imported/labels.webp-331e138d00c00e0db16bf60fc2e02b2a.s3tc.ctex"]
 
 [params]
 
