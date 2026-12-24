@@ -4150,21 +4150,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 5.2)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.85, 2.35, 2.9)
 
 [node name="DecorLobbyQuartet" parent="Props" unique_id=248623091 instance=ExtResource("ext_181")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.92, 1.68, 11.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.895, 1.68, 11.6)
 picture = "quartet"
 across = 0.58
 
 [node name="DecorLobbyIslanders" parent="Props" unique_id=876732530 instance=ExtResource("ext_181")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.92, 1.68, 11.55)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.895, 1.68, 11.55)
 picture = "islanders"
 across = 0.62
 
 [node name="DecorControlOvernight" parent="Props" unique_id=782743564 instance=ExtResource("ext_181")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 1.68, -4.92)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 1.68, -4.895)
 picture = "overnight"
 
 [node name="DecorControlTower" parent="Props" unique_id=823996167 instance=ExtResource("ext_181")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.72, 1.68, -4.92)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.72, 1.68, -4.895)
 picture = "tower"
 across = 0.56
 
@@ -4174,12 +4174,12 @@ picture = "telephone"
 across = 0.64
 
 [node name="DecorNewsMostly" parent="Props" unique_id=199953978 instance=ExtResource("ext_181")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.08, 1.68, -9.2)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.105, 1.68, -9.2)
 picture = "news"
 across = 0.7
 
 [node name="DecorNewsDial" parent="Props" unique_id=1275722572 instance=ExtResource("ext_181")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.08, 1.68, -6)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.105, 1.68, -6)
 
 [node name="DecorNewsEquipment" parent="Props" unique_id=1158119946 instance=ExtResource("ext_181")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 1.8, -13.3)
@@ -4187,27 +4187,22 @@ picture = "equipment"
 across = 0.56
 
 [node name="DecorDramaPlays" parent="Props" unique_id=1589606211 instance=ExtResource("ext_181")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.92, 1.68, -8.65)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.895, 1.68, -8.65)
 picture = "drama"
 across = 0.62
 
 [node name="DecorDramaMic" parent="Props" unique_id=1182670931 instance=ExtResource("ext_181")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.92, 1.68, -9.72)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.895, 1.68, -9.72)
 picture = "mic"
 across = 0.56
 
 [node name="DecorDramaRain" parent="Props" unique_id=373606340 instance=ExtResource("ext_181")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.92, 1.68, -7.47)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.895, 1.68, -7.47)
 picture = "rain"
 across = 0.56
 
-[node name="DecorTransmitterTower" parent="Props" unique_id=524835523 instance=ExtResource("ext_181")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.6, 1.68, 2.92)
-picture = "tower"
-across = 0.62
-
 [node name="DecorBreakTarrow" parent="Props" unique_id=1965942713 instance=ExtResource("ext_181")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.08, 1.75, -11.02)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.105, 1.75, -13.75)
 picture = "tarrow"
 across = 0.52
 

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/kitchen_peek.gd" id="ext_1"]
+
+[node name="HotelKitPeek" type="StaticBody3D" unique_id=391725053]
+script = ExtResource("ext_1")

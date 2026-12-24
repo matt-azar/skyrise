@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/library_book.gd" id="ext_1"]
+
+[node name="HotelLibraryBook" type="StaticBody3D" unique_id=1118538672]
+script = ExtResource("ext_1")

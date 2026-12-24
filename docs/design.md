@@ -13,7 +13,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 1 | Lobby | Directory, security desk CCTV |
 | 2 | Corporate office | SkyOS computers, a working kitchen, phones, copier, whiteboard, slides |
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
-| 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth |
+| 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth, coat check. Upstairs: balcony, feature film, stop-motion stage, museum of moving pictures, manager's office |
 | 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
 | 6 | Penthouse (two stories and a terrace) | Grand piano, telescope, record player, cooking and dinner, billiards, a safe, a dollhouse of the floor, painting, a bath |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
@@ -21,6 +21,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 9 | 1980s office and archive (two stories) | Text adventure, pneumatic tubes, microfilm, case files |
 | 10 | Bowling alley and lounge | Real bowling, pool, darts, a jukebox and a cocktail bar |
 | 11 | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
+| 12 | Grand hotel, The Evenholm (four stories) | Check in, keys, room service cooked and delivered, a switchboard shift, chess, cocktails, blackjack and roulette, a waltz, thirteen guests' rooms |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 
@@ -63,7 +64,7 @@ Each floor has one look, and new things on it keep to that.
 
 **1980s office.** Vesper Mutual (levels 26 and 27, floor `office80`) is an insurance company that everybody left at 5:06 PM on Friday, October 17, 1986. Its machines share paper: a sheet typed, printed, copied or taken from a file is one `OfficePaper`, so it can be copied, stamped, sent by tube, shredded or thrown. The card catalog leads to boxes in the archive, and the boxes to each other, ending in an aisle that isn't on the plan. A temp called Ivy runs through all of it and is never explained. The posters, wall calendar and desk photos are drawn by `tools/assets/office80_posters.py`; `Office80Poster` hangs any of them.
 
-**Movie theater.** The Halcyon is oxblood velvet, walnut and brass. The machine in the box office only ever prints Row F, seat 9, and a film can with no label lies on that seat. The projector works by hand: hang a reel, thread it, open the curtain, strike the lamp, start the motor, focus. A film left still in front of the lamp burns. Silent films are accompanied by the player piano. The cutting room makes a reel from pieces of the others, and the foley room makes a soundtrack for one. The film with no label shows the seats as they are now, except that every cushion is down.
+**Movie theater.** The Halcyon is oxblood velvet, walnut and brass. The machine in the box office only ever prints Row F, seat 9, and a film can with no label lies on that seat. The projector works by hand: hang a reel, thread it, open the curtain, strike the lamp, start the motor, focus. A film left still in front of the lamp burns. Silent films are accompanied by the player piano. The cutting room makes a reel from pieces of the others, and the foley room makes a soundtrack for one. The film with no label shows the seats as they are now, except that every cushion is down. Upstairs are a balcony under a night sky, a locker with a feature film to download, a museum of the machines that came before film, and a stage where the player animates a monster and then shows the result on the big screen. The manager's safe opens with the seat and the time of the last show. The ledger has sold one ticket a night since 1927, always for Row F, seat 9.
 
 **The Eleventh Frame.** Levels 8 and 9 are one floor: six lanes and a billiard hall below, and a lounge on a balcony over the lanes. The balls and pins are real physics, stepped 240 times a second only while a ball rolls, and pool and shuffleboard share their own simulation in `table_sim.gd`. The score sheets are penciled in by nobody. IVY bowled on lane four every Tuesday and always stopped after nine frames. Lane six sends back a ball nobody threw. The owner, Mr. Pell, the counter's Dot, Sal at the bar and Walt in the workshop left the notes.
 

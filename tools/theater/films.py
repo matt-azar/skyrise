@@ -12,7 +12,15 @@ the screen can follow the film without reading pictures back while playing.
 Soundtracks are always left out: old films are free, but later recordings on
 the same downloads usually are not. Title cards, subtitles and credits that
 somebody added to the downloads are cut out for the same reason. Needs ffmpeg.
+
+  tools/theater/films.py SOURCES bat_whispers
+
+makes a feature, with its own 1930 sound. That file is too big for the
+repository: it is written to SOURCES, uploaded to a release by hand and ordered
+from inside the game (game/theater/feature.gd). Without its name on the command
+line, its entry in films.json is left as it is.
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -36,6 +44,12 @@ FILMS = {
     "usher": ("usher.mp4", [(8, 21), (34.5, 765)], 20, "The Fall of the House of Usher", 1928, "J. S. Watson and Melville Webber",
               IA + "Fall_of_the_House_of_Usher_1928_Watson"),
 }
+# id: download, seconds to keep, the finished file, and what the game says about it.
+FEATURES = {
+    "bat_whispers": ("bat.mp4", 5093, "the_bat_whispers.ogv", "The Bat Whispers", 1930, "Roland West",
+                     IA + "THEBATWHISPERSstanard35mmVersion"),
+}
+RELEASE = "https://github.com/matt-azar/skyrise/releases/download/films-1/"
 CROP = {"moon": "crop=470:360:6:0,"} # Black edges.
 STILLS = 24 # In rows of eight, evenly spaced.
 
@@ -60,17 +74,59 @@ def convert(folder, name, again):
     run("ffmpeg", "-v", "error", "-y", "-i", str(film), "-vf",
         f"fps={STILLS / seconds:.6f},scale=160:120,tile=8x{STILLS // 8}", "-frames:v", "1", "-q:v", "4",
         str(film.with_suffix(".jpg")))
-    stats = run("ffmpeg", "-i", str(film), "-vf", "fps=2,signalstats,metadata=print:key=lavfi.signalstats.YAVG",
-                "-f", "null", "-").stderr
-    light = "".join("0123456789"[min(int((float(y) - 16) / 22), 9) if float(y) > 16 else 0]
-                    for y in re.findall(r"YAVG=([\d.]+)", stats))
-    return name, {"title": title, "year": year, "maker": maker, "seconds": round(seconds, 1), "source": page, "light": light}
+    return name, {"title": title, "year": year, "maker": maker, "seconds": round(seconds, 1), "source": page,
+                  "light": brightness(film)}
+
+
+def brightness(film, least=0, step=22):
+    stats = run("nice", "ffmpeg", "-threads", "4", "-i", str(film), "-an", "-vf",
+                "fps=2,signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-f", "null", "-").stderr
+    return "".join(str(min(least + max(int((float(y) - 16) / step), 0), 9)) for y in re.findall(r"YAVG=([\d.]+)", stats))
+
+
+def make_feature(folder, name):
+    """The download is video at 29.97 frames a second with every fifth frame a repeat, which decimate drops.
+    Theora is slow to write and uses one processor, so four parts are made at once, each starting on a whole
+    group of five frames, and joined without converting them again."""
+    source, seconds, file, title, year, maker, page = FEATURES[name]
+    film = folder / file
+    if not film.exists():
+        groups = round(seconds * 30000 / 1001 / 5 / 4)
+        parts = [folder / f"{name}_{i}.ogv" for i in range(4)]
+        jobs = []
+        for i, part in enumerate(parts):
+            start = max(0.0, (groups * 5 * i - 0.5) * 1001 / 30000)
+            jobs.append(subprocess.Popen(
+                ["nice", "-n", "15", "ffmpeg", "-v", "error", "-y", "-threads", "1", "-ss", f"{start:.6f}", "-i",
+                 str(folder / source), "-an", "-vf", "decimate=cycle=5,crop=704:528:8:6,hqdn3d=1.5:1.5:3:3,"
+                 "scale=640:480:flags=lanczos,setsar=1,hue=s=0,format=yuv420p", "-frames:v", str(groups * 4),
+                 "-c:v", "libtheora", "-q:v", "6", "-g", "96", str(part)]))
+        if any([job.wait() for job in jobs]):
+            sys.exit("The film could not be converted.")
+        listed, sound = folder / f"{name}.txt", folder / f"{name}.ogg"
+        listed.write_text("".join(f"file '{part.name}'\n" for part in parts))
+        # The old sound is quiet: a hum filter, then a little more level.
+        run("nice", "ffmpeg", "-v", "error", "-y", "-t", f"{groups * 20 * 1001 / 30000:.3f}", "-i", str(folder / source), "-vn",
+            "-af", "highpass=f=60,acompressor=threshold=0.06:ratio=2:attack=20:release=300:makeup=3.2,"
+            "alimiter=limit=0.89:level=false", "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "3", str(sound))
+        run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", str(listed), "-i", str(sound), "-map", "0:v", "-map", "1:a",
+            "-c", "copy", str(film))
+    length = float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(film)).stdout)
+    with film.open("rb") as data:
+        digest = hashlib.file_digest(data, "sha256").hexdigest()
+    return {"title": title, "year": year, "maker": maker, "seconds": round(length - 0.2, 1), "source": page,
+            "file": file, "url": RELEASE + file, "bytes": film.stat().st_size, "sha256": digest, "light": brightness(film, 1, 12)}  # A dark film: at 0 the screen would go out.
 
 
 def main():
     folder, wanted = Path(sys.argv[1]), sys.argv[2:]
-    films = dict(convert(folder, name, name in wanted) for name in FILMS)
     target = ROOT / "data" / "theater" / "films.json"
+    films = json.loads(target.read_text(encoding="utf-8"))["films"] if target.exists() else {}
+    if not wanted or set(wanted) - set(FEATURES):
+        films.update(convert(folder, name, name in wanted) for name in FILMS)
+    for name in FEATURES:
+        if name in wanted:
+            films[name] = make_feature(folder, name)
     target.write_text(json.dumps({"films": films}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

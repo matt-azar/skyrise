@@ -3,20 +3,19 @@
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://b8h8hrihm2q7y"
-path.bptc="res://.godot/imported/light.exr-d0f3c5016afa738b932157f79024dfbc.bptc.ctexarray"
+path="res://.godot/imported/light.exr-d0f3c5016afa738b932157f79024dfbc.ctexarray"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://floors/office/light.exr"
-dest_files=["res://.godot/imported/light.exr-d0f3c5016afa738b932157f79024dfbc.bptc.ctexarray"]
+dest_files=["res://.godot/imported/light.exr-d0f3c5016afa738b932157f79024dfbc.ctexarray"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

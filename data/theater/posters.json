@@ -1,40 +1,133 @@
 {
   "posters": {
     "last_audience": {
-      "title": "THE LAST AUDIENCE", "studio": "Meridian Pictures", "year": "MCMXXXI",
+      "title": "THE LAST AUDIENCE",
+      "studio": "Meridian Pictures",
+      "year": "MCMXXXI",
       "tagline": "They stayed for the second feature.",
       "credits": "ODILE MARR   VICTOR LASKO",
-      "lines": ["The Last Audience. They stayed for the second feature.", "Nobody in the picture is looking at the screen now."]
+      "lines": [
+        "The Last Audience. They stayed for the second feature.",
+        "Nobody in the picture is looking at the screen now."
+      ]
     },
     "row_f": {
-      "title": "ROW F", "studio": "Halcyon Features", "year": "MCMXXVIII",
+      "title": "ROW F",
+      "studio": "Halcyon Features",
+      "year": "MCMXXVIII",
       "tagline": "Your seat is being kept.",
       "credits": "INES TALBOT   HUGO FENWICK-ROWE",
-      "lines": ["Row F. Your seat is being kept.", "The seat under the light is the ninth one along."]
+      "lines": [
+        "Row F. Your seat is being kept.",
+        "The seat under the light is the ninth one along."
+      ]
     },
     "projectionists_wife": {
-      "title": "THE PROJECTIONIST'S WIFE", "studio": "Meridian Pictures", "year": "MCMXXIX",
+      "title": "THE PROJECTIONIST'S WIFE",
+      "studio": "Meridian Pictures",
+      "year": "MCMXXIX",
       "tagline": "She is only there while the lamp is lit.",
       "credits": "ODILE MARR   ABEL CROSTIN",
-      "lines": ["The Projectionist's Wife. She is only there while the lamp is lit."]
+      "lines": [
+        "The Projectionist's Wife. She is only there while the lamp is lit."
+      ]
     },
     "midnight": {
-      "title": "MIDNIGHT AT THE HALCYON", "studio": "Halcyon Features", "year": "MCMXXXII",
+      "title": "MIDNIGHT AT THE HALCYON",
+      "studio": "Halcyon Features",
+      "year": "MCMXXXII",
       "tagline": "Doors open at twelve. Doors close at twelve.",
       "credits": "THE HALCYON GIRLS AND FULL ORCHESTRA",
-      "lines": ["Midnight at the Halcyon. Doors open at twelve. Doors close at twelve.", "The windows are lit on every floor but this one."]
+      "lines": [
+        "Midnight at the Halcyon. Doors open at twelve. Doors close at twelve.",
+        "The windows are lit on every floor but this one."
+      ]
     },
     "quiet_reel": {
-      "title": "THE QUIET REEL", "studio": "Lantern & Lyle", "year": "MCMXXVI",
+      "title": "THE QUIET REEL",
+      "studio": "Lantern & Lyle",
+      "year": "MCMXXVI",
       "tagline": "It has no label. It has your name.",
       "credits": "VICTOR LASKO   MARGIT SOLE",
-      "lines": ["The Quiet Reel. It has no label. It has your name."]
+      "lines": [
+        "The Quiet Reel. It has no label. It has your name."
+      ]
     },
     "intermission": {
-      "title": "INTERMISSION", "studio": "Lantern & Lyle", "year": "MCMXXX",
+      "title": "INTERMISSION",
+      "studio": "Lantern & Lyle",
+      "year": "MCMXXX",
       "tagline": "A comedy in one act. Back in ten minutes!",
       "credits": "BARNABY TWIGG   DOT MALLOY",
-      "lines": ["Intermission. A comedy in one act. Back in ten minutes!", "The shoes under the curtain look real."]
+      "lines": [
+        "Intermission. A comedy in one act. Back in ten minutes!",
+        "The shoes under the curtain look real."
+      ]
+    },
+    "green_guest": {
+      "title": "THE GREEN GUEST",
+      "studio": "Lantern & Lyle",
+      "year": "MCMXXXIII",
+      "tagline": "He only wants to come inside.",
+      "credits": "ABEL CROSTIN   DOT MALLOY",
+      "lines": [
+        "The Green Guest. He only wants to come inside.",
+        "He was eleven inches tall. The city was smaller."
+      ]
+    },
+    "thirteenth_stop": {
+      "title": "THE THIRTEENTH STOP",
+      "studio": "Meridian Pictures",
+      "year": "MCMXXX",
+      "tagline": "Hold the door.",
+      "credits": "VICTOR LASKO   INES TALBOT",
+      "lines": [
+        "The Thirteenth Stop. Hold the door.",
+        "The arrow points between twelve and fourteen."
+      ]
+    },
+    "moon_local": {
+      "title": "LAST LOCAL TO THE MOON",
+      "studio": "Halcyon Features",
+      "year": "MCMXXVII",
+      "tagline": "All aboard. No returns.",
+      "credits": "BARNABY TWIGG   MARGIT SOLE",
+      "lines": [
+        "Last Local to the Moon. All aboard. No returns.",
+        "Every window is lit. Only one has somebody in it."
+      ]
+    },
+    "cold_coffee": {
+      "title": "COLD COFFEE",
+      "studio": "Lantern & Lyle",
+      "year": "MCMXXXI",
+      "tagline": "She said she would be right back.",
+      "credits": "MARGIT SOLE   VICTOR LASKO",
+      "lines": [
+        "Cold Coffee. She said she would be right back.",
+        "It is still steaming."
+      ]
+    },
+    "same_popcorn": {
+      "title": "THE SAME POPCORN",
+      "studio": "Halcyon Features",
+      "year": "MCMXXIX",
+      "tagline": "A romance in the dark, for three hands.",
+      "credits": "DOT MALLOY   BARNABY TWIGG",
+      "lines": [
+        "The Same Popcorn. A romance in the dark.",
+        "That is one hand too many."
+      ]
+    },
+    "gull_rock": {
+      "title": "THE LIGHT AT GULL ROCK",
+      "studio": "Meridian Pictures",
+      "year": "MCMXXV",
+      "tagline": "Who is keeping it?",
+      "credits": "HUGO FENWICK-ROWE   ODILE MARR",
+      "lines": [
+        "The Light at Gull Rock. Who is keeping it?"
+      ]
     }
   }
 }

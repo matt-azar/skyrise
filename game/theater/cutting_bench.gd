@@ -114,7 +114,7 @@ func _on_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
 	if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
 		return
-	var names := FilmPrint.films().keys()
+	var names := FilmPrint.short_films()
 	for i: int in names.size():
 		if _film_rect(i).has_point(click.position):
 			film = names[i]
@@ -173,7 +173,7 @@ func _draw_bench() -> void:
 	_button(1, "Make a print")
 	_write(_message if not _message.is_empty() else "Click a frame to splice in that shot.", 19, Vector2(40, 484), "typed")
 	_write("Click a shot below to take it out.", 19, Vector2(40, 512), "typed")
-	var names := FilmPrint.films().keys()
+	var names := FilmPrint.short_films()
 	for i: int in names.size():
 		var box := _film_rect(i)
 		_bench.draw_rect(box, INK if names[i] == film else PAPER)

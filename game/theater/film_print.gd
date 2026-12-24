@@ -23,6 +23,9 @@ var with_leader := true
 var card := ""
 ## Takes the place of the film's own picture when set.
 var live: Texture2D
+## How long the live picture lasts, or 0 for ever, and what to call with the second it has reached.
+var live_seconds := 0.0
+var live_show: Callable
 
 var _player: VideoStreamPlayer
 var _loaded := ""
@@ -86,7 +89,7 @@ func has_sound() -> bool:
 
 
 func length() -> float:
-	var total := _lead()
+	var total := _lead() + (live_seconds if live != null else 0.0)
 	for clip: Dictionary in clips:
 		total += clip.to - clip.from
 	return total + (CARD if not card.is_empty() else 0.0)
@@ -94,7 +97,7 @@ func length() -> float:
 
 ## How bright the picture is now, from 0 to 1.
 func light() -> float:
-	if live != null and at > _lead():
+	if live != null and at > _lead() and (live_seconds <= 0.0 or at < length()):
 		return 0.35
 	var found := _find()
 	if found.is_empty():
@@ -139,7 +142,9 @@ func _process(delta: float) -> void:
 		_open(found.film, found.second)
 	elif not found.is_empty() and absf(_player.stream_position - found.second) > 0.6:
 		_player.stream_position = found.second
-	if at >= length() and live == null and not _over:
+	if live != null and at > _lead() and live_show.is_valid():
+		live_show.call(minf(at - _lead(), live_seconds))
+	if at >= length() and (live == null or live_seconds > 0.0) and not _over:
 		_over = true
 		ended.emit()
 	queue_redraw()
@@ -172,7 +177,7 @@ func _draw() -> void:
 		_draw_leader()
 	elif at < lead:
 		_draw_card(card)
-	elif live != null:
+	elif live != null and (live_seconds <= 0.0 or at < lead + live_seconds):
 		draw_texture_rect(live, Rect2(Vector2.ZERO, SIZE), false)
 	elif at < length() - (CARD if not card.is_empty() else 0.0):
 		var picture := _player.get_video_texture()

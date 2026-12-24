@@ -62,7 +62,7 @@ func _build() -> void:
 	_needle = pivot(DIAL + Vector3(0, 0, 0.015))
 	box(Vector3(0.004, 0.062, 0.002), Vector3(0, 0.026, 0), "#8d1414 r0.4", _needle)
 	cylinder(0.007, 0.006, Vector3.ZERO, "brass", _needle).rotation.x = PI / 2.0
-	_slip = words("", 0.017, DIAL + Vector3(0, -0.125, 0.0), Color(0.93, 0.85, 0.66), "typed")
+	_slip = words("", 0.026, DIAL + Vector3(0, -0.185, 0.0), Color(0.93, 0.85, 0.66), "typed")
 	_slip.line_spacing = 6.0
 	# The compartment: a can standing on its edge, a small lamp and the door.
 	_can = pivot(SHELF + Vector3(0, 0.2, 0.0))
