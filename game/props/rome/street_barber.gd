@@ -80,7 +80,8 @@ func _sweep(more := 0) -> void:
 		var bend := dice.randf_range(0.01, 0.03)
 		var way := Vector3(cos(turn + 1.3), 0, sin(turn + 1.3)) * dice.randf_range(0.015, 0.035)
 		var at := Vector3(cos(turn) * out, 0.004, sin(turn) * out)
-		made.tube([at - way, at + way.cross(Vector3.UP).normalized() * bend, at + way], 0.0025, HAIR[i % 3], 4)
+		var aside := way.cross(Vector3.UP).normalized() * bend
+		made.tube([at - way, at - way * 0.6 + aside * 0.65, at + aside, at + way * 0.6 + aside * 0.65, at + way], 0.0018, HAIR[i % 3], 4)
 	part(made.build(), Vector3.ZERO, _locks)
 
 

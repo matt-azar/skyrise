@@ -124,9 +124,10 @@ func _begin() -> void:
 
 func _end() -> void:
 	_call += 1
-	_offering = 0
+	if _offering > 0:
+		_offering = 0
+		Captions.offer(self, [])
 	_thud = 4.0
-	Captions.offer(self, [])
 	_voice.quiet()
 	answered.emit(-1)
 

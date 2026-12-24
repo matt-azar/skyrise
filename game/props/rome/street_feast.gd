@@ -39,11 +39,10 @@ func dream(now: bool) -> void:
 	_wine.clear()
 	_cups.clear()
 	var linen := Blocks.material("#e6dcc4 r0.9")
-	var over: Array[Vector3] = [Vector3(0, 0.3, 0.42), Vector3(0, 0.5, 0.42), Vector3(0, 0.74, 0.41), Vector3(0, 0.783, 0.38), Vector3(0, 0.784, 0.1), Vector3(0, 0.784, -0.2), Vector3(0, 0.783, -0.38), Vector3(0, 0.6, -0.41)]
+	var over: Array[Vector3] = [Vector3(0, 0.776, 0.405), Vector3(0, 0.783, 0.38), Vector3(0, 0.784, 0.1), Vector3(0, 0.784, -0.2), Vector3(0, 0.783, -0.38), Vector3(0, 0.6, -0.41)]
 	_laid.add_child(RomeStreet.cloth(over, Vector3.RIGHT, 1.66, linen, 0.0))
-	for i: int in 9: # The front of the cloth hangs in folds.
-		var x := -0.76 + i * 0.19
-		cylinder(0.022, 0.42, Vector3(x, 0.54, 0.418), "#e6dcc4 r0.9", _laid)
+	var hem: Array[Vector3] = [Vector3(0, 0.778, 0.405), Vector3(0, 0.74, 0.412), Vector3(0, 0.6, 0.42), Vector3(0, 0.3, 0.43)]
+	_laid.add_child(RomeStreet.cloth(hem, Vector3.RIGHT, 1.66, linen, 0.02, 5.0))
 	# His chair, at the far side, with his mantle and his laurel.
 	var chair := BowlingAssembly.new()
 	chair.rounded(Vector3(0.66, 0.1, 0.5), 0.03, Vector3(0, 0.5, -0.72), BRASS)

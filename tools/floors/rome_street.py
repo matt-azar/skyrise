@@ -633,15 +633,15 @@ def place():
     ]
     # Cinna's room
     props += [
-        P("street_door", "rome_street_door", -13.0, -5.0, -90), P("street_verse", "rome_street_desk", -13.45, -7.7, -90), P("street_poet_stool", "rome_stool", -14.9, -8.75, 20), P("street_bed", "rome_street_bed", -16.45, -8.85, 0), P("street_feast", "rome_street_feast", -15.9, -3.95, 180),
+        P("street_door", "rome_street_door", -13.0, -5.0, -90), P("street_verse", "rome_street_desk", -13.45, -7.7, -90), P("street_poet_stool", "rome_stool", -14.9, -8.75, 20), P("street_bed", "rome_street_bed", -16.45, -8.85, 0), P("street_feast", "rome_street_feast", -15.9, -4.7, 180),
         P("street_papers", "rome_street_papers", -15.3, -6.4, 0), P("street_pinned", "rome_street_pinned", -17.49, -6.4, 90), P("street_scrolls", "rome_street_scrolls", -14.2, -9.29, 0), P("street_rhymes", "document", -13.5, -8.2, -70, 0.785, text="rome_street/rhymes"),
-        P("street_publisher", "document", -16.6, -3.9, 165, 0.762, text="rome_street/publisher"), P("street_poet_lamp", "rome_oil_lamp", -13.3, -7.25, -100, 0.772), P("street_poet_lamp_2", "rome_oil_lamp", -15.25, -4.0, 180, 0.762), P("street_poet_stand", "rome_lamp_stand", -17.15, -7.75),
+        P("street_publisher", "document", -16.6, -4.65, 165, 0.762, text="rome_street/publisher"), P("street_poet_lamp", "rome_oil_lamp", -13.3, -7.25, -100, 0.772), P("street_poet_lamp_2", "rome_oil_lamp", -15.25, -4.75, 180, 0.762), P("street_poet_stand", "rome_lamp_stand", -17.15, -7.75),
     ]
     # The barber's
     props += [P("street_barber", "rome_street_barber", -9.35, 6.3, -90), P("street_barber_prices", "document", -8.11, 5.7, -90, 1.6, text="rome_street/barber", standing=True), P("street_barber_lamp", "rome_oil_lamp", -8.35, 7.0, -90, 0.92), torch("street_barber_torch", -9.0, 7.59, 180)]
     # The street, from south to north
     props += [
-        P("street_bones", "rome_street_step", -11.03, 14.0, -90), P("street_end_pots", "rome_street_pots", -13.0, 14.45, 90), P("street_crates", "rome_street_crates", -11.0, 9.2, 90),
+        P("street_bones", "rome_street_step", -11.03, 14.0, -90), P("street_end_pots", "rome_street_pots", -9.9, 12.62, 180), P("street_crates", "rome_street_crates", -11.0, 9.2, 90),
         torch("street_torch_cook", -13.29, 12.65, 90), torch("street_torch_end", -10.71, 13.2, -90), P("street_overhead_1", "rome_street_overhead", -12.0, 9.3, 0, 3.25),
         P("street_board", "rome_street_board", -10.7, 8.75, -90), P("street_notice_1", "document", -10.745, 9.13, -90, 1.68, text="rome_street/holiday", standing=True), P("street_notice_2", "document", -10.745, 8.72, -90, 1.66, text="rome_street/triumph", standing=True), P("street_notice_3", "document", -10.745, 8.33, -90, 1.82, text="rome_street/lost", standing=True), P("street_notice_4", "document", -10.745, 8.33, -90, 1.5, text="rome_street/room", standing=True),
         P("street_stones_1", "rome_street_stones", -12.5, 5.0, 0), P("street_middle_bench", "rome_bench", -11.3, 2.0, 180),
@@ -656,7 +656,7 @@ def place():
     g = lambda id, x, z, y=2.2, e=0.9, r=5.5, c=FIRE: glow("street_glow_" + id, x, z, y, e, r, c)
     lights = [g("cobbler_window", -15.6, 6.7, 2.4, 0.8), g("cobbler_rack", -16.8, 7.2, 2.3, 0.9), g("cobbler_fire", -18.9, 3.9, 1.6, 0.8, 4.5), g("cobbler_rail", -16.6, 3.9, 2.2, 0.5, 4),
               g("cook_counter", -14.6, 10.8, 2.5, 0.8), g("cook_hearth", -17.4, 10.0, 1.7, 1.0, 5), g("cook_tables", -18.6, 13.0, 2.2, 0.8), g("cook_south", -15.4, 14.0, 2.2, 0.7, 4.5),
-              g("oven", -17.8, 0.8, 1.5, 1.1, 5, "#ff9248"), g("baker_table", -17.2, -2.2, 2.2, 0.8, 4.5), g("baker_hatch", -16.0, 0.7, 2.4, 0.5, 4), g("poet_desk", -14.0, -7.6, 1.7, 0.7, 4.5), g("poet_table", -15.6, -4.5, 1.6, 0.6, 4), g("poet_bed", -16.7, -7.4, 1.8, 0.6, 4),
+              g("oven", -17.8, 0.8, 1.5, 1.1, 5, "#ff9248"), g("baker_table", -17.2, -2.2, 2.2, 0.8, 4.5), g("baker_hatch", -16.0, 0.7, 2.4, 0.5, 4), g("poet_desk", -14.0, -7.6, 1.7, 0.7, 4.5), g("poet_table", -15.6, -4.9, 1.6, 0.6, 4), g("poet_bed", -16.7, -7.4, 1.8, 0.6, 4),
               g("barber", -9.2, 6.6, 2.3, 0.8, 4.5), g("end", -11.3, 13.4, 2.3, 0.7), g("cook_street", -12.7, 12.2, 2.3, 0.8), g("board", -11.4, 8.2, 2.3, 0.7), g("cobbler_street", -13.6, 4.9, 2.3, 0.8), g("piazza_west", -14.6, -1.2, 2.3, 0.8), g("piazza_east", -9.9, 0.2, 2.3, 0.8),
               g("neck", -11.7, -4.8, 2.3, 0.8, 5), g("bend", -9.0, -10.2, 2.3, 0.7), g("court_north", -14.6, -13.7, 2.3, 0.9), g("court_west", -17.2, -10.3, 2.3, 0.8), g("lean_to", -17.4, -13.2, 1.9, 0.35, 4)]
     return {"rooms": rooms(), "walls": walls(), "props": props, "lights": lights}

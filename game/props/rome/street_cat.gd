@@ -22,8 +22,13 @@ func _ready() -> void:
 	_body = pivot(Vector3.ZERO)
 	var model := (load("res://art/models/rome_street_cat/rome_street_cat.glb") as PackedScene).instantiate() as Node3D
 	_body.add_child(model)
+	var coat := StandardMaterial3D.new() # Its colors are in its points.
+	coat.vertex_color_use_as_albedo = true
+	coat.vertex_color_is_srgb = true
+	coat.roughness = 0.95
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		mesh.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		mesh.material_override = coat
 	_use = handle("Stroke the cat", Vector3(0.44, 0.24, 0.4), Vector3(0, 0.1, 0), func(_player: Player) -> void: stroke(), _body)
 	_purr = loop("loop_rome_street_purr", Vector3(0, 0.1, 0), -8.0, 5.0, _body)
 	_go(place)

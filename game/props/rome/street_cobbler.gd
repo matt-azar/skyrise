@@ -103,7 +103,7 @@ func _ready() -> void:
 	_ring.mesh = torus
 	_ring.hide()
 	_job.add_child(_ring)
-	_cue = words("A", 0.03, Vector3.ZERO, Color("ffe0a0"), "bold", _ring)
+	_cue = words("A", 0.045, Vector3.ZERO, Color("ffe0a0"), "bold", _ring)
 	_cue.rotation.x = -PI / 2.0
 	_cue.outline_size = 14
 	_cue.top_level = true
@@ -135,8 +135,9 @@ func _begin() -> void:
 func _finish() -> void:
 	set_process(false)
 	_ring.hide()
-	_choices = []
-	Captions.offer(self, [])
+	if not _choices.is_empty():
+		_choices = []
+		Captions.offer(self, [])
 	_put_away()
 	if step == Step.DONE:
 		_hand_over.call_deferred()
@@ -288,6 +289,7 @@ func _keep_time(delta: float) -> void:
 	_ring.scale = Vector3.ONE * (1.0 + absf(minf(_beat, 0.0)) / BEAT * 3.2)
 	_cue.text = "A" if next % 2 == 0 else "D"
 	_cue.global_position = _job.to_global(RomeStreetShoe.on_bench(_hole(next) * 1.75, 0.02))
+	_cue.global_basis = global_basis * Basis(Vector3.RIGHT, -PI / 2.0)
 	_ring.transparency = clampf(absf(_beat) / BEAT - 0.1, 0.0, 0.7)
 
 
