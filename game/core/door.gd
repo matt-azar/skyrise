@@ -64,8 +64,12 @@ func restore(state: Variant) -> void:
 func _on_used(player: Player) -> void:
 	if is_open:
 		close()
-	else:
-		open(player.global_position)
+		return
+	if FloorManager.is_coming(self): # There is nothing behind it yet.
+		await FloorManager.completed(self)
+		if is_open:
+			return
+	open(player.global_position)
 
 
 func _swing(opening: bool, angle: float, instant: bool) -> void:

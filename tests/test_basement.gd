@@ -24,6 +24,7 @@ func test_basement_stairs_match(part: String) -> void:
 					"%s: %s is at %s here and %s there" % [part, id, here[id].at, there[id].at])
 
 
+# At real speed: the section is read on another thread.
 func test_basement_stairs_swap_the_floor() -> void:
 	await start_game()
 	await ride_to(-2)
@@ -49,6 +50,40 @@ func test_basement_stairs_swap_the_floor() -> void:
 	await wait_until(func() -> bool: return game.floors.level == -2, 30.0, "the garage")
 	await _walk(player.global_position, [origin + Vector3(0.7, -4, -0.75)])
 	await wait_until(func() -> bool: return game.floors.level == -3, 30.0, "freight after turning back")
+
+
+## The section comes in pieces around the stairs, so its door waits for the last one.
+# At real speed: the section is read on another thread.
+func test_basement_stairs_come_first() -> void:
+	await start_game()
+	await ride_to(-2)
+	var floors := game.floors
+	var origin := (floors.floor_root.get_node(^"Generated/Props/StairNear2") as Node3D).global_position
+	game.player.place(origin + Vector3(0, 0.02, -0.75), 0.0, 0.0)
+	await physics_frames(5)
+	game.player.place(origin + Vector3(-0.7, -1.98, -5.3), 0.0, 0.0)
+	var seen: Array[String] = []
+	var look := func() -> void:
+		if floors.level != -3 or floors.is_complete:
+			return
+		var stair := floors.floor_root.get_node_or_null(^"Generated/Props/StairNear2") as BasementStair
+		if stair == null or not stair.can_process():
+			seen.append("no stairs")
+			return
+		var door := stair.get_node(^"Door") as Door
+		if door.is_open:
+			seen.append("the door is open")
+		elif seen.is_empty():
+			seen.append("waiting")
+			door._on_used(game.player)
+	get_tree().process_frame.connect(look)
+	await wait_until(func() -> bool: return floors.level == -3 and floors.is_complete, 30.0, "freight")
+	get_tree().process_frame.disconnect(look)
+	equal(seen, ["waiting"] as Array[String], "while the section came in")
+	check(absf(game.player.global_position.y - origin.y + 2.0) < 0.1, "the player fell")
+	var door := floors.floor_root.get_node(^"Generated/Props/StairNear2/Door") as Door
+	await wait_until(func() -> bool: return door.is_open, 5.0, "the door to open once it can")
+	equal(floors.floor_root.get_node(^"Generated/Props/StairNear2").process_mode, Node.PROCESS_MODE_INHERIT, "the stairs' process mode")
 
 
 func test_basement_power_goes_off_and_returns_upstairs() -> void:

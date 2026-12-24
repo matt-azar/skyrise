@@ -5,7 +5,7 @@ extends Node
 ##   --rides=22,1,80   Levels to ride to, one after another, from the lobby
 ##   --loads           Reads floors on the main thread and prints what comes in, for
 ##                     scripts/bench --loads
-##   --at-once         Changes the floor in one frame instead, as on stairs between floors
+##   --at-once         Changes the floor without the elevator, as on the basement's stairs
 ##   --pieces          Also lists the long frames and the slowest things to add
 
 const LONG_MS := 50.0
@@ -234,13 +234,19 @@ func _ride(level: int) -> Dictionary:
 	}
 
 
-## Changes the floor without the elevator. The frame that does it is the longest.
+## Changes the floor without the elevator.
 func _swap(level: int) -> Dictionary:
 	_times.clear()
 	_long_frames.clear()
+	_costs.clear()
+	_slowest.clear()
+	var swapped: Array[int] = []
+	var note := func() -> void: swapped.append(Time.get_ticks_msec())
+	_game.floors.coming.connect(note, CONNECT_ONE_SHOT)
 	_watching = true
 	var began := Time.get_ticks_msec()
-	await _game.floors.load_floor(level, false, true)
+	await _game.floors.load_floor(level, false, func(node: Node) -> bool: return node is BasementStair)
+	var filling := (Time.get_ticks_msec() - swapped[0]) / 1000.0
 	var seconds := (Time.get_ticks_msec() - began) / 1000.0
 	await get_tree().create_timer(3.0).timeout
 	_watching = false
@@ -250,6 +256,7 @@ func _swap(level: int) -> Dictionary:
 		"floor": Building.stop_at(level).floor,
 		"at_once": true,
 		"seconds": snappedf(seconds, 0.1),
+		"seconds_after_the_swap": snappedf(filling, 0.1),
 		"longest_ms": snappedf(_times[-1], 0.1),
 		"second_longest_ms": snappedf(_times[-2], 0.1),
 	}

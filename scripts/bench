@@ -5,7 +5,7 @@
 #                                  the game again for each argument, and reports the
 #                                  length and longest frame of each ride. Also takes
 #                                  "all". SKYRISE_HEADLESS=1 needs no graphics card.
-#                                  SKYRISE_AT_ONCE=1 changes floors in one frame instead.
+#                                  SKYRISE_AT_ONCE=1 changes floors as the basement's stairs do.
 #   scripts/bench --loads          Rides to every floor and lists in data/loads.json what
 #                                  its props load as they come in, and in data/looks.tres
 #                                  the kinds of materials they make, so that the elevator

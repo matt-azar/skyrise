@@ -2,6 +2,7 @@ extends TestSuite
 ## Floors come in a little at a time while the elevator moves, and arrive whole.
 
 const LARGE := 6 # The museum: many props that keep their state or need each other.
+const FIRST: Array[String] = ["Sign", "FrontDesk", "HallPlinth"] # One each of the arcade, the lobby and the museum.
 
 
 func test_a_ride_brings_the_whole_floor() -> void:
@@ -81,7 +82,7 @@ func test_floors_change_places_in_one_frame() -> void:
 	beetle = game.floors.floor_root.get_node(^"Generated/Props/SmallBeetle") as Prop
 	equal(beetle.call(&"capture"), turned, "the beetle's state")
 	# The elevator can be called while the next floor is still being read.
-	game.floors.load_floor(12, false, true)
+	game.floors.load_floor(12, false, _is_first)
 	await ride_to(4)
 	equal(game.floors.level, 4, "level after a ride")
 	equal(game.floors.get_child_count(), 1, "floors after a ride")
@@ -96,12 +97,12 @@ func test_floors_below_the_street() -> void:
 	await game.floors.load_floor(1)
 	game.player.place(Vector3(0, 0.02, 3), 0.0, 0.0)
 	await physics_frames(20)
-	await _change_at_once(-12, true)
+	await _change_at_once(-12)
 	equal(game.floors.base, -12, "base")
 	check(game.floors.holds(-12), "it does not hold its own level")
 	game.floors.capture()
 	check(Save.section("floors").has("-12"), "nothing is saved for level -12")
-	await _change_at_once(1, true)
+	await _change_at_once(1)
 	await ride_to(12)
 	stops.erase(below)
 
@@ -119,34 +120,48 @@ func test_a_scene_asked_for_early_is_used() -> void:
 	check(ResourceLoader.load_threaded_get(path) == early, "the floor was read twice")
 
 
-## Changes the floor and checks that no frame passes without one. A player who
-## stands where both have a floor must not notice.
-func _change_at_once(level: int, stands := false) -> void:
+func _is_first(node: Node) -> bool:
+	return node.name in FIRST
+
+
+## Changes the floor and checks that no frame passes without one, and that what was
+## asked for first is there from the start. test_basement.gd has a player standing on it.
+func _change_at_once(level: int) -> void:
 	var floors := game.floors
 	var old := floors.floor_root
-	var at := game.player.global_position
 	var heard: Array[int] = []
 	var left: Array[int] = []
+	var came: Array[int] = []
 	var gaps: Array[int] = []
 	var listen := func() -> void:
 		heard.append(Engine.get_process_frames())
 		equal(floors.level, level, "level when it changed")
 		check(floors.floor_root != null and floors.is_complete and floors.floor_root.can_process(), "changed came before the floor")
 	var watch := func() -> void:
-		if floors.floor_root == null or not floors.is_complete:
+		if floors.floor_root == null:
 			gaps.append(Engine.get_process_frames())
+	var arrive := func() -> void: came.append(Engine.get_process_frames())
+	var first: Array[String] = []
+	var add := func(piece: Node, _took: int) -> void:
+		if Engine.get_process_frames() == came[0] and piece.can_process():
+			first.append(String(piece.name))
 	floors.changed.connect(listen)
+	floors.coming.connect(arrive)
+	floors.added.connect(add)
 	get_tree().process_frame.connect(watch)
 	old.tree_exiting.connect(func() -> void: left.append(Engine.get_process_frames()))
-	var done := await floors.load_floor(level, false, true)
+	var done := await floors.load_floor(level, false, _is_first)
 	floors.changed.disconnect(listen)
+	floors.coming.disconnect(arrive)
+	floors.added.disconnect(add)
 	get_tree().process_frame.disconnect(watch)
 	check(done, "level %d did not load" % level)
 	equal(heard.size(), 1, "times it changed")
-	equal(left, heard, "frames in which the old floor left and the new one was there")
+	equal(left, came, "frames in which the old floor left and the new one came")
+	for id: String in FIRST:
+		check(floors.floor_root.get_node_or_null("Generated/Props/" + id) == null or id in first, "%s was not first" % id)
 	check(gaps.is_empty(), "%d frames without a floor" % gaps.size())
 	check(floors.floor_root != old, "the old floor stayed")
-	check(not stands or game.player.global_position.distance_to(at) < 0.05, "the player moved to %s from %s" % [game.player.global_position, at])
 	_check_whole()
 	await wait_until(func() -> bool: return floors.get(&"_old") == null, 20.0, "the old floor to be freed")
 

@@ -35,6 +35,7 @@ func _ready() -> void:
 			made.text(NAMES[i], 0.018, at + Vector3(0, 0.075, 0.003), "#25356b r0.8", "typed")
 			for line: int in 3:
 				made.box(Vector3(0.07, 0.003, 0.001), at + Vector3(0, 0.045 - line * 0.02, 0.002), "#6a5a48 r0.9")
+			await FloorManager.breathe(self) # Letters take a while.
 	part(made.build(), Vector3.ZERO)
 	_hour = _hand(0.08, 0.012)
 	_minute = _hand(0.125, 0.008)
