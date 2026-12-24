@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5891de0f73a531f4cd7c41d612d3c312 as dc3c5f2756e21412808ddadaf3b17a3b
+
+[ext_resource type="Script" path="res://game/props/white_room/suite_books.gd" id="ext_1"]
+
+[node name="WrSuiteBooks" type="StaticBody3D" unique_id=1251880677]
+script = ExtResource("ext_1")

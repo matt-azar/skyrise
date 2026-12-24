@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from dbf409547ef92ba0aac1f171ee086174 as 42635e33f805c55489e0738504569eff
+
+[ext_resource type="Script" path="res://game/props/white_room/suite_medicine.gd" id="ext_1"]
+
+[node name="WrSuiteMedicine" type="StaticBody3D" unique_id=1389288997]
+script = ExtResource("ext_1")

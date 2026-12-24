@@ -52,6 +52,8 @@ static func fuse(root: Node3D) -> void:
 		var piece := node as MeshInstance3D
 		if piece == null or piece.mesh == null or not piece.visible:
 			continue
+		if piece.owner != null: # From the prop's scene, so its baked light goes by its name.
+			continue
 		var material := piece.material_override if piece.material_override != null else piece.mesh.surface_get_material(0)
 		if not tools.has(material):
 			tools[material] = SurfaceTool.new()

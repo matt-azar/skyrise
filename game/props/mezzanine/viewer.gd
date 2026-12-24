@@ -1,12 +1,23 @@
 extends Prop
 ## A coin telescope at the window. A token from the dish buys ninety seconds.
+##
+## The plates of the penthouse's Field Guide to Lit Windows are across the
+## street. A card on the stand says where. The fifth has no bearing, because it
+## only appears once the other four have been seen.
 
 const SECONDS := 90.0
 const EYES := Vector3(0, 1.42, 0.2)
+const SAYS: Dictionary[String, String] = {
+	"reader": "The Reader. One lamp, low, to the left.",
+	"supper": "The Supper. Two chairs, one table. One person.",
+	"party": "The Party. It has been going since 1931.",
+	"left_on": "The Left-On. Nobody home. Count it, but only once.",
+	"watcher": "The Watcher. It turns when you turn.",
+}
 
 ## How far it turns each way, in degrees.
 @export var swing := 62.0
-## A window across the street with somebody in it, measured from the stand.
+## The Watcher's window across the street, measured from the stand.
 @export var across := Vector3(23.75, 16.95, -52.4)
 
 var left := 0.0
@@ -17,8 +28,10 @@ var _mask: CanvasLayer
 var _shutter: ColorRect
 var _aim := Vector2(0, 3)
 var _zoom := 1
-var _found := false
-var _watcher: Node3D
+var _windows: Dictionary[String, LitWindow] = {}
+var _looking_at := ""
+var _reading := 0.0
+var _readout: Label
 
 
 func _ready() -> void:
@@ -34,8 +47,8 @@ func _ready() -> void:
 	rounded(Vector3(0.3, 0.16, 0.2), 0.05, Vector3(0, 0.02, 0.0), "#1f4a38 r0.35 m0.3", _head)
 	box(Vector3(0.07, 0.05, 0.006), Vector3(0, -0.01, 0.102), brass, _head)
 	box(Vector3(0.024, 0.004, 0.004), Vector3(0, 0.0, 0.106), "#101010", _head)
-	var plate := words("ONE TOKEN\n90 SECONDS", 0.016, Vector3(0, 1.17, 0.093), Color("e8d49a"), "sign")
-	plate.visibility_range_end = 6.0
+	var notice := words("ONE TOKEN\n90 SECONDS", 0.016, Vector3(0, 1.17, 0.093), Color("e8d49a"), "sign")
+	notice.visibility_range_end = 6.0
 	_station = station("Look through the telescope", "[WASD]  Turn      [Space]  Closer, wider      [Esc]  Step away",
 			Vector3(0.42, 0.34, 0.5), Vector3(0, 1.4, 0), EYES, EYES + Vector3.FORWARD)
 	_station.began.connect(_begin)
@@ -47,14 +60,15 @@ func _ready() -> void:
 		elif event is InputEventMouseMotion:
 			var by := (event as InputEventMouseMotion).screen_relative
 			_turn(Vector2(-by.x, -by.y) * 0.0022 * _station.field_of_view * Settings.mouse_sensitivity))
-	_watcher = pivot(across)
-	var black := "#07090c r1"
-	box(Vector3(2.9, 2.2, 0.02), Vector3(0.06, 0.06, 0), "#ffd79a g1.1", _watcher)
-	ball(0.13, Vector3(-0.2, 0.42, 0.05), black, _watcher)
-	rounded(Vector3(0.5, 1.4, 0.05), 0.02, Vector3(-0.22, -0.44, 0.05), black, _watcher)
-	box(Vector3(0.05, 1.1, 0.03), Vector3(0.16, -0.5, 0.05), black, _watcher)
-	rounded(Vector3(0.34, 0.22, 0.05), 0.02, Vector3(0.13, 0.3, 0.05), black, _watcher)
-	_watcher.hide()
+	for plate: String in LitWindow.PLATES:
+		_windows[plate] = LitWindow.make(self, plate, across)
+	var card := Document.new()
+	card.name = "Card"
+	card.text = "mezzanine/sights"
+	card.lying = false
+	card.fixed = true
+	card.position = Vector3(0, 0.72, 0.075)
+	add_child(card)
 	# A dish of tokens, on its own arm of the stand.
 	var pile := pivot(Vector3(0.3, 0.965, 0.05))
 	for i: int in 9:
@@ -87,6 +101,13 @@ func _begin() -> void:
 	look.shader = load("res://game/props/mezzanine/eyepiece.gdshader")
 	rings.material = look
 	_mask.add_child(rings)
+	_readout = Label.new()
+	_readout.add_theme_font_override(&"font", Lettering.font("sign"))
+	_readout.add_theme_font_size_override(&"font_size", 26)
+	_readout.add_theme_color_override(&"font_color", Color("e8d49a"))
+	_readout.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_readout.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE, Control.PRESET_MODE_MINSIZE, 14)
+	_mask.add_child(_readout)
 	_shutter = ColorRect.new()
 	_shutter.color = Color.BLACK
 	_shutter.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -94,7 +115,13 @@ func _begin() -> void:
 	_mask.add_child(_shutter)
 	_mask.hide()
 	_shutter.modulate.a = 1.0
-	_watcher.show()
+	_looking_at = ""
+	_reading = 0.0
+	_windows["reader"].light(true)
+	for plate: String in _windows:
+		_windows[plate].visible = plate != "watcher" or others_seen()
+	if has_seen("watcher"):
+		_windows["supper"].seat_the_second()
 	_show_aim()
 	set_process(true)
 	await get_tree().create_timer(0.4, false).timeout
@@ -106,11 +133,12 @@ func _begin() -> void:
 
 
 func _finish() -> void:
-	_watcher.hide()
+	for window: LitWindow in _windows.values():
+		window.hide()
 	if _mask != null:
 		_mask.queue_free()
 		_mask = null
-	_found = false
+		_readout = null
 
 
 func _process(delta: float) -> void:
@@ -127,16 +155,64 @@ func _process(delta: float) -> void:
 		return
 	_station.field_of_view = lerpf(_station.field_of_view, [30.0, 14.0, 6.0][_zoom], 1.0 - exp(-9.0 * delta))
 	_turn(Vector2(-_station.stick().x, -_station.stick().y) * delta * _station.field_of_view * 1.1)
-	if not _found and left > 0.0 and _zoom == 2 and _aim.distance_to(watched()) < 1.4:
-		_found = true
-		Captions.say(self, "Somebody is standing at a telescope. It is pointed here.", 6.0)
-		Facts.put("mezzanine.seen_through_telescope")
+	_windows["watcher"].mirror(_aim - bearing("watcher"))
+	if left > 0.0:
+		_notice(delta)
 
 
-## The way to that window, in degrees across and up.
-func watched() -> Vector2:
-	var way := across - EYES + Vector3(0, 0, 1.25)
+func has_seen(plate: String) -> bool:
+	return Facts.has("lit_window:" + plate)
+
+
+## True once every plate but the Watcher has been seen.
+func others_seen() -> bool:
+	return LitWindow.PLATES.keys().all(func(plate: String) -> bool: return plate == "watcher" or has_seen(plate))
+
+
+## The way to a plate's window, in degrees to the left and up.
+func bearing(plate: String) -> Vector2:
+	var way := _windows[plate].position - EYES + Vector3(0, 0, 1.25)
 	return Vector2(rad_to_deg(atan2(-way.x, -way.z)), rad_to_deg(atan2(way.y, Vector2(way.x, way.z).length())))
+
+
+## Says what is in the window being looked at, once it is close enough to tell.
+func _notice(delta: float) -> void:
+	var now := ""
+	for plate: String in _windows:
+		if _zoom > 0 and _windows[plate].visible and _aim.distance_to(bearing(plate)) < [0.0, 2.2, 1.6][_zoom]:
+			now = plate
+	if now != _looking_at:
+		_looking_at = now
+		if now != "":
+			_find(now)
+	if now == "reader" and _reading < 7.0:
+		_reading += delta
+		if _reading >= 7.0:
+			_windows["reader"].light(false)
+			Captions.say(self, "The lamp went off in the middle of a chapter. Do not take it personally.", 6.0)
+
+
+func _find(plate: String) -> void:
+	var again := has_seen(plate)
+	var says := SAYS[plate]
+	if plate == "supper" and has_seen("watcher"):
+		says = "The Supper. The second person came."
+	elif plate == "left_on" and again:
+		says = "The Left-On. You have already counted that one."
+	elif plate == "reader" and _reading >= 7.0:
+		return
+	Captions.say(self, says, 6.0)
+	if again:
+		return
+	Facts.put("lit_window:" + plate, true, ["lit_window"])
+	sound("mezzanine/coin", EYES, -20.0, 1.7)
+	if plate == "watcher":
+		Facts.put("mezzanine.seen_through_telescope")
+	elif others_seen():
+		_windows["watcher"].show()
+		await get_tree().create_timer(6.0, false).timeout
+		if _station.in_use():
+			Captions.say(self, "That was four. A dark window, further right, has something long and thin in it.", 7.0)
 
 
 func _turn(by: Vector2) -> void:
@@ -149,4 +225,7 @@ func _show_aim() -> void:
 	_head.rotation = Vector3(deg_to_rad(_aim.y) * 0.6, deg_to_rad(_aim.x), 0)
 	if _station.in_use():
 		var way := Basis.from_euler(Vector3(deg_to_rad(_aim.y), deg_to_rad(_aim.x), 0))
+		if _readout != null:
+			_readout.text = "%d° %s     %d° up     Seen: %d of %d" % [absi(roundi(_aim.x)), "left" if _aim.x > 0.0 else "right", roundi(_aim.y),
+					Facts.with_tag("lit_window").size(), LitWindow.PLATES.size()]
 		_station.aim(global_transform * Transform3D(way, EYES + Vector3(0, 0, -1.25)))
