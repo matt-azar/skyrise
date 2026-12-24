@@ -1,0 +1,40 @@
+{
+  "rules": {
+    "name": "the rules", "style": "plain", "size": [0.5, 0.6], "paper": "d8caa6", "ink": "33291f", "accent": "8f4336", "glow": 0.2,
+    "pages": [[
+      { "title": "The Nor'easter", "center": true, "points": 72 }, { "line": true },
+      { "text": "Keep your hands in the car.", "center": true, "points": 40 },
+      { "text": "Hold your hat, your teeth and your sweetheart.", "center": true, "points": 40 },
+      { "text": "The front row is for people who like weather.", "center": true, "points": 40 },
+      { "text": "One lap to a ride. Get up and go round again.", "center": true, "points": 40 },
+      { "small": "O. Marchbanks, Prop.        Built 1924. Still up.", "center": true, "points": 28 }
+    ]]
+  },
+  "oil": {
+    "name": "Wendell's card", "style": "letter", "size": [0.13, 0.18],
+    "pages": [
+      [
+        { "title": "Nor'easter", "points": 60 }, { "small": "Oil and tighten. W. Oake" }, { "line": true },
+        { "hand": "May 1962. Greased the chain. Walked the track. 14 loose bolts.", "points": 48 },
+        { "hand": "May 1968. New lap bar spring, car 1. Nobody has asked me to stop.", "points": 48 },
+        { "hand": "April 1975. Put in 31 new boards. They don't match. Nothing here does.", "points": 48 }
+      ],
+      [
+        { "hand": "April 1981. Sent her round empty three times. Front bar was down when she came in. I left it up.", "points": 48 },
+        { "hand": "May 1984. Same. Checked the spring. Spring is good.", "points": 48 },
+        { "hand": "April 1987. Knees won't do the lift any more. She doesn't need me. I put the bar down for her myself.", "points": 48 }
+      ]
+    ]
+  },
+  "timber": {
+    "name": "a list of boards", "style": "typed", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "To Replace", "points": 48 }, { "line": true },
+      { "hand": "Lift, 9 treads.  Done.", "points": 46 },
+      { "hand": "Bent 22, one leg.  Done.", "points": 46 },
+      { "hand": "Low turn, ties.  Done.", "points": 46 },
+      { "hand": "Everything else.", "points": 46 },
+      { "small": "Wood is supposed to move. When it stops creaking, get off.  W.O.", "points": 26 }
+    ]]
+  }
+}

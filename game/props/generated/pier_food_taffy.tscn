@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fe68017ed6bcc8a2d23f116c78fb8d3c as 2685214f9d9ca74412b045990aa1de52
+
+[ext_resource type="Script" path="res://game/props/pier/food_taffy.gd" id="ext_1"]
+
+[node name="PierFoodTaffy" type="StaticBody3D" unique_id=1400527814]
+script = ExtResource("ext_1")

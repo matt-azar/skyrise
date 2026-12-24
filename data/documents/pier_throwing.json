@@ -1,0 +1,30 @@
+{
+  "bottles": {
+    "name": "note under the counter", "style": "note", "size": [0.12, 0.15],
+    "pages": [[
+      { "text": "Kid," },
+      { "text": "The heavy bottle always goes on the bottom. It has lead in it and a gray ring round the foot." },
+      { "text": "Move it now and then so they do not catch on. If they hit it low they can have it." },
+      { "text": "Leo" }
+    ]]
+  },
+  "rifles": {
+    "name": "note about the rifles", "style": "note", "size": [0.12, 0.15],
+    "pages": [[
+      { "text": "No. 1 shoots left." },
+      { "text": "No. 2 shoots low." },
+      { "text": "No. 3 shoots straight, but it takes all day to pump." },
+      { "text": "Do NOT fix.  L.P." }
+    ]]
+  },
+  "striker": {
+    "name": "card on the high striker", "style": "typed", "size": [0.13, 0.16],
+    "pages": [[
+      { "title": "To Operate", "points": 48 }, { "line": true },
+      { "text": "Lift the mallet. The lamps climb and fall." },
+      { "text": "Swing when they are at the top." },
+      { "text": "Strength has very little to do with it. Do not tell the customers." },
+      { "hand": "Oiled the wire. W. Oake, April '74", "points": 44 }
+    ]]
+  }
+}

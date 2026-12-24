@@ -1,0 +1,38 @@
+{
+  "saved": {
+    "name": "card on the table", "style": "note", "paper": "e6dcc2", "size": [0.12, 0.08],
+    "pages": [[
+      {"hand": "Saved for the young lady.", "points": 66},
+      {"hand": "Two sugars, plenty of ice. She'll be back for it.", "points": 58},
+      {"hand": "D. Finch", "points": 58}
+    ]]
+  },
+  "puller": {
+    "name": "note by the taffy puller", "style": "note", "paper": "d8cdae", "size": [0.15, 0.2],
+    "pages": [[
+      {"title": "Taffy puller"},
+      {"hand": "4/12/61  Oiled. Runs sweet."},
+      {"hand": "4/9/74  Oiled. Nobody here."},
+      {"hand": "4/15/80  Oiled."},
+      {"hand": "4/11/87  Oiled. Hooks were warm when I got here."},
+      {"hand": "W. Oake"}
+    ]]
+  },
+  "daisy": {
+    "name": "sheet music", "style": "letter", "size": [0.2, 0.26],
+    "pages": [[
+      {"title": "Daisy Bell", "center": true},
+      {"small": "For the bells. Harry Dacre, 1892.", "center": true},
+      {"line": true},
+      {"columns": [["8", "6", "4", "1"], ["Dai-", "sy,", "Dai-", "sy,"]]},
+      {"gap": 10},
+      {"columns": [["2", "3", "4", "2", "4", "1"], ["give", "me", "your", "an-", "swer,", "do."]]},
+      {"gap": 10},
+      {"columns": [["5", "8", "6", "4"], ["I'm", "half", "cra-", "zy,"]]},
+      {"gap": 10},
+      {"columns": [["2", "3", "4", "5", "6", "5"], ["all", "for", "the", "love", "of", "you."]]},
+      {"gap": 16},
+      {"hand": "Slower! It is a love song."}
+    ]]
+  }
+}

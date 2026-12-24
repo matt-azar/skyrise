@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7b5050651d977ca159f3d066e92c3486 as c85014eb1872c1c303208573e87be9d7
+; built from 3b61ca1de752fc1a473ab3ada932cecb as 4f3cd6b37d04ed40f93448692f0a0414
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -4764,19 +4764,19 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.5,
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.88, 0, 3.9)
 
 [node name="Popcorn" parent="Props" unique_id=1813992553 instance=ExtResource("ext_62")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.45, 0, 2.75)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, 2.75)
 
 [node name="Counter" parent="Props" unique_id=63624424 instance=ExtResource("ext_24")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.4, 0, 4.75)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.35, 0, 4.75)
 
 [node name="CounterB" parent="Props" unique_id=2099606058 instance=ExtResource("ext_24")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.4, 0, 7.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.35, 0, 7.2)
 
 [node name="Soda" parent="Props" unique_id=103716591 instance=ExtResource("ext_71")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.45, 0, 9.3)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, 9.3)
 
 [node name="Bin" parent="Props" unique_id=2085532609 instance=ExtResource("ext_75")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.6, 0, 10.4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, 10.45)
 
 [node name="PosterLastAudience" parent="Props" unique_id=301877623 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 1.41)
@@ -5433,7 +5433,7 @@ shelf = 0.44
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 1.41)
 
 [node name="PicturePatent" parent="Props" unique_id=387142768 instance=ExtResource("ext_33")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.15, 4, 11.35)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.65, 4, 11.85)
 picture = "patent"
 frame = "black"
 picture_lamp = false

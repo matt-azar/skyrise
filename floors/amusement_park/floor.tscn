@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://floors/amusement_park/generated.tscn" id="1"]
+[ext_resource type="Script" path="res://game/props/pier/pier.gd" id="2"]
+
+[node name="AmusementPark" type="Node3D"]
+
+[node name="Generated" parent="." instance=ExtResource("1")]
+
+[node name="Pier" type="Node" parent="."]
+script = ExtResource("2")

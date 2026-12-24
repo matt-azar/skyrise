@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 846c988736bea81658b68a2bd058cbdb as 7263e82c86fba9f6c8fc04ca75cf1423
+
+[ext_resource type="Script" path="res://game/props/pier/throwing_bottles.gd" id="ext_1"]
+
+[node name="PierThrowingBottles" type="StaticBody3D" unique_id=1234891411]
+script = ExtResource("ext_1")
