@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bulqxafjsp456"
-path="res://.godot/imported/color.jpg-8ea55bf2a39bb2dbc3b6a4bec6e68540.ctex"
+path.s3tc="res://.godot/imported/color.jpg-8ea55bf2a39bb2dbc3b6a4bec6e68540.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_floor/color.jpg"
-dest_files=["res://.godot/imported/color.jpg-8ea55bf2a39bb2dbc3b6a4bec6e68540.ctex"]
+dest_files=["res://.godot/imported/color.jpg-8ea55bf2a39bb2dbc3b6a4bec6e68540.s3tc.ctex"]
 
 [params]
 

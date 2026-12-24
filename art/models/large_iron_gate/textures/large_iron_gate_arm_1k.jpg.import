@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7ai3espkfa11"
-path="res://.godot/imported/large_iron_gate_arm_1k.jpg-2ecff9bab7dcc8527fbbde746433a385.ctex"
+path.s3tc="res://.godot/imported/large_iron_gate_arm_1k.jpg-2ecff9bab7dcc8527fbbde746433a385.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/large_iron_gate/textures/large_iron_gate_arm_1k.jpg"
-dest_files=["res://.godot/imported/large_iron_gate_arm_1k.jpg-2ecff9bab7dcc8527fbbde746433a385.ctex"]
+dest_files=["res://.godot/imported/large_iron_gate_arm_1k.jpg-2ecff9bab7dcc8527fbbde746433a385.s3tc.ctex"]
 
 [params]
 
