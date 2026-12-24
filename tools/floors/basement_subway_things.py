@@ -303,6 +303,9 @@ def fill(put, lit, lights):
         lights.append(Lt(f"court_vault_{i}", x, z, 3.6, e=0.7, r=10, c="#ffd9a6", panel=False))
     for i, z in enumerate((0.95, -2.6)): # The carriage's own lamps.
         lights.append(Lt(f"carriage_{i}", 34.2, z, 1.6, e=0.7, r=4.5, c="#ffc98a", panel=False))
+    lights.append(Lt("booth_back", 5.4, 11.4, 2.9, e=0.7, r=5.5, c="#ffd9a6", panel=False))
+    for i, z in enumerate((21.5, 31.0)):
+        lights.append(Lt(f"bridge_{i}", 0, z, 2.3, e=0.8, r=6.5, c="#ffd9a6", panel=False))
     lights.append(Lt("map_lobby", 38, -22, 3.0, e=0.8, r=9, c="#ffd9a6", panel=False))
     lights.append(Lt("parlor", 19, -20, 2.8, e=0.7, r=8, c="#ffcf98", panel=False))
 

@@ -472,9 +472,9 @@ func _build_straps() -> void:
 	var ring := SurfaceTool.new()
 	ring.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var path := PackedVector3Array()
-	for i: int in 13:
-		path.append(Vector3(sin(TAU * i / 12.0) * 0.075, cos(TAU * i / 12.0) * 0.06, 0))
-	ring.append_from(Shapes.tube(path, 0.011, null, 6), 0, Transform3D(Basis.IDENTITY, Vector3(0, -0.255, 0)))
+	for i: int in 21:
+		path.append(Vector3(sin(TAU * i / 20.0) * 0.075, cos(TAU * i / 20.0) * 0.06, 0))
+	ring.append_from(Shapes.tube(path, 0.011, null, 8), 0, Transform3D(Basis.IDENTITY, Vector3(0, -0.255, 0)))
 	ring.set_material(Blocks.material("#ece6d6 r0.18"))
 	ring.commit(mesh)
 	var many := MultiMesh.new()

@@ -1029,6 +1029,9 @@
     {"id": "court_vault_2", "at": [35, 6], "y": 3.6, "size": [1.2, 0.3], "energy": 0.7, "range": 10, "color": "#ffd9a6", "panel": false},
     {"id": "carriage_0", "at": [34.2, 0.95], "y": 1.6, "size": [1.2, 0.3], "energy": 0.7, "range": 4.5, "color": "#ffc98a", "panel": false},
     {"id": "carriage_1", "at": [34.2, -2.6], "y": 1.6, "size": [1.2, 0.3], "energy": 0.7, "range": 4.5, "color": "#ffc98a", "panel": false},
+    {"id": "booth_back", "at": [5.4, 11.4], "y": 2.9, "size": [1.2, 0.3], "energy": 0.7, "range": 5.5, "color": "#ffd9a6", "panel": false},
+    {"id": "bridge_0", "at": [0, 21.5], "y": 2.3, "size": [1.2, 0.3], "energy": 0.8, "range": 6.5, "color": "#ffd9a6", "panel": false},
+    {"id": "bridge_1", "at": [0, 31], "y": 2.3, "size": [1.2, 0.3], "energy": 0.8, "range": 6.5, "color": "#ffd9a6", "panel": false},
     {"id": "map_lobby", "at": [38, -22], "y": 3, "size": [1.2, 0.3], "energy": 0.8, "range": 9, "color": "#ffd9a6", "panel": false},
     {"id": "parlor", "at": [19, -20], "y": 2.8, "size": [1.2, 0.3], "energy": 0.7, "range": 8, "color": "#ffcf98", "panel": false}
   ],

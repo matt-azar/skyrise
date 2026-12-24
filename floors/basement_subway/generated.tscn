@@ -8476,6 +8476,36 @@ light_bake_mode = 1
 omni_range = 4.5
 omni_attenuation = 0.8
 
+[node name="BoothBack" type="OmniLight3D" parent="Lights" unique_id=795160332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.9, 11.4)
+light_color = Color(1, 0.8509804, 0.6509804, 1)
+light_energy = 1.82
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 5.5
+omni_attenuation = 0.8
+
+[node name="Bridge0" type="OmniLight3D" parent="Lights" unique_id=65090364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 21.5)
+light_color = Color(1, 0.8509804, 0.6509804, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.5
+omni_attenuation = 0.8
+
+[node name="Bridge1" type="OmniLight3D" parent="Lights" unique_id=65090365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 31)
+light_color = Color(1, 0.8509804, 0.6509804, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 6.5
+omni_attenuation = 0.8
+
 [node name="MapLobby" type="OmniLight3D" parent="Lights" unique_id=417588501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 3, -22)
 light_color = Color(1, 0.8509804, 0.6509804, 1)
