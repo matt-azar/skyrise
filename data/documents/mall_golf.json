@@ -1,0 +1,34 @@
+{
+  "bed_0": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
+    { "title": "The Cloud", "center": true }, { "line": true },
+    { "text": "Eleven layers of down over nine layers of hope. Most customers are found within the hour." }, { "gap": 10 },
+    { "columns": [["Feel", "Going"], ["Firmness", "0"], ["Depth", "Unconfirmed"]] }, { "small": "Please tell somebody before lying down.", "center": true } ]] },
+  "bed_1": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
+    { "title": "The Plank", "center": true }, { "line": true },
+    { "text": "Solid pine. Solid sleep. Endorsed by backs, carpenters and one retired admiral." }, { "gap": 10 },
+    { "columns": [["Feel", "Honest"], ["Firmness", "10"], ["Mattress", "Mostly"]] }, { "small": "Sheets extra. So is the thin part on top.", "center": true } ]] },
+  "bed_2": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
+    { "title": "The Tide", "center": true }, { "line": true },
+    { "text": "Three hundred gallons of genuine water, warmed. Turn over slowly and it turns over with you." }, { "gap": 10 },
+    { "columns": [["Feel", "Coastal"], ["Firmness", "Varies"], ["High water", "3:15"]] }, { "small": "No cats. No pins. No lifeguard on duty.", "center": true } ]] },
+  "bed_3": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
+    { "title": "The Commodore", "center": true }, { "line": true },
+    { "text": "Head up. Feet up. Both up. Includes Magic Hands massage and four memories, one of them already in use." }, { "gap": 10 },
+    { "columns": [["Feel", "In command"], ["Motors", "2"], ["Memories", "4 (3 free)"]] }, { "small": "Do not fold with a person in it.", "center": true } ]] },
+  "bed_4": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
+    { "title": "The Lookout", "center": true }, { "line": true },
+    { "text": "Sleeps two, or one who likes a choice. Stars glow for an hour after lights out." }, { "gap": 10 },
+    { "columns": [["Feel", "Age 9"], ["Upper", "Taken"], ["Lower", "Free"]] }, { "small": "Marks on the slats were there when it came.", "center": true } ]] },
+  "bed_5": { "name": "price card", "style": "plain", "size": [0.21, 0.28], "pages": [[
+    { "title": "The Regular", "center": true }, { "line": true },
+    { "text": "Just a bed. A good one. People always come back to it." }, { "gap": 10 },
+    { "columns": [["Feel", "Right"], ["Firmness", "Yes"], ["Slept in", "Once"]] }, { "gap": 10 }, { "stamp": "SOLD" },
+    { "small": "Customer will collect when they get up.", "center": true } ]] },
+  "order": { "name": "order form", "style": "typed", "size": [0.18, 0.24], "pages": [[
+    { "title": "Delivery Order" }, { "line": true },
+    { "columns": [["Item", "The Regular (1)"], ["Pillows", "2"], ["Deliver to", "Here"], ["When", "Tonight"], ["Paid", "In full"]] },
+    { "gap": 12 }, { "hand": "Leave it where it is. I will be right back." } ]] },
+  "night_note": { "name": "note to staff", "style": "note", "size": [0.13, 0.13], "pages": [[
+    { "title": "Closing up" },
+    { "text": "1. Make the beds. 2. Count the sheep. 3. Make the beds again." } ]] }
+}

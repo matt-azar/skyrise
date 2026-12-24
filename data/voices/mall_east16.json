@@ -1,0 +1,480 @@
+{
+ "lines": {
+  "time_tone": {
+   "voice": "bf_emma",
+   "text": "At the tone, the time will be",
+   "effect": "phone"
+  },
+  "time_h0": {
+   "voice": "bf_emma",
+   "text": "twelve",
+   "effect": "phone"
+  },
+  "time_h1": {
+   "voice": "bf_emma",
+   "text": "one",
+   "effect": "phone"
+  },
+  "time_h2": {
+   "voice": "bf_emma",
+   "text": "two",
+   "effect": "phone"
+  },
+  "time_h3": {
+   "voice": "bf_emma",
+   "text": "three",
+   "effect": "phone"
+  },
+  "time_h4": {
+   "voice": "bf_emma",
+   "text": "four",
+   "effect": "phone"
+  },
+  "time_h5": {
+   "voice": "bf_emma",
+   "text": "five",
+   "effect": "phone"
+  },
+  "time_h6": {
+   "voice": "bf_emma",
+   "text": "six",
+   "effect": "phone"
+  },
+  "time_h7": {
+   "voice": "bf_emma",
+   "text": "seven",
+   "effect": "phone"
+  },
+  "time_h8": {
+   "voice": "bf_emma",
+   "text": "eight",
+   "effect": "phone"
+  },
+  "time_h9": {
+   "voice": "bf_emma",
+   "text": "nine",
+   "effect": "phone"
+  },
+  "time_h10": {
+   "voice": "bf_emma",
+   "text": "ten",
+   "effect": "phone"
+  },
+  "time_h11": {
+   "voice": "bf_emma",
+   "text": "eleven",
+   "effect": "phone"
+  },
+  "time_m0": {
+   "voice": "bf_emma",
+   "text": "o'clock",
+   "effect": "phone"
+  },
+  "time_m1": {
+   "voice": "bf_emma",
+   "text": "oh one",
+   "effect": "phone"
+  },
+  "time_m2": {
+   "voice": "bf_emma",
+   "text": "oh two",
+   "effect": "phone"
+  },
+  "time_m3": {
+   "voice": "bf_emma",
+   "text": "oh three",
+   "effect": "phone"
+  },
+  "time_m4": {
+   "voice": "bf_emma",
+   "text": "oh four",
+   "effect": "phone"
+  },
+  "time_m5": {
+   "voice": "bf_emma",
+   "text": "oh five",
+   "effect": "phone"
+  },
+  "time_m6": {
+   "voice": "bf_emma",
+   "text": "oh six",
+   "effect": "phone"
+  },
+  "time_m7": {
+   "voice": "bf_emma",
+   "text": "oh seven",
+   "effect": "phone"
+  },
+  "time_m8": {
+   "voice": "bf_emma",
+   "text": "oh eight",
+   "effect": "phone"
+  },
+  "time_m9": {
+   "voice": "bf_emma",
+   "text": "oh nine",
+   "effect": "phone"
+  },
+  "time_m10": {
+   "voice": "bf_emma",
+   "text": "ten",
+   "effect": "phone"
+  },
+  "time_m11": {
+   "voice": "bf_emma",
+   "text": "eleven",
+   "effect": "phone"
+  },
+  "time_m12": {
+   "voice": "bf_emma",
+   "text": "twelve",
+   "effect": "phone"
+  },
+  "time_m13": {
+   "voice": "bf_emma",
+   "text": "thirteen",
+   "effect": "phone"
+  },
+  "time_m14": {
+   "voice": "bf_emma",
+   "text": "fourteen",
+   "effect": "phone"
+  },
+  "time_m15": {
+   "voice": "bf_emma",
+   "text": "fifteen",
+   "effect": "phone"
+  },
+  "time_m16": {
+   "voice": "bf_emma",
+   "text": "sixteen",
+   "effect": "phone"
+  },
+  "time_m17": {
+   "voice": "bf_emma",
+   "text": "seventeen",
+   "effect": "phone"
+  },
+  "time_m18": {
+   "voice": "bf_emma",
+   "text": "eighteen",
+   "effect": "phone"
+  },
+  "time_m19": {
+   "voice": "bf_emma",
+   "text": "nineteen",
+   "effect": "phone"
+  },
+  "time_m20": {
+   "voice": "bf_emma",
+   "text": "twenty",
+   "effect": "phone"
+  },
+  "time_m21": {
+   "voice": "bf_emma",
+   "text": "twenty-one",
+   "effect": "phone"
+  },
+  "time_m22": {
+   "voice": "bf_emma",
+   "text": "twenty-two",
+   "effect": "phone"
+  },
+  "time_m23": {
+   "voice": "bf_emma",
+   "text": "twenty-three",
+   "effect": "phone"
+  },
+  "time_m24": {
+   "voice": "bf_emma",
+   "text": "twenty-four",
+   "effect": "phone"
+  },
+  "time_m25": {
+   "voice": "bf_emma",
+   "text": "twenty-five",
+   "effect": "phone"
+  },
+  "time_m26": {
+   "voice": "bf_emma",
+   "text": "twenty-six",
+   "effect": "phone"
+  },
+  "time_m27": {
+   "voice": "bf_emma",
+   "text": "twenty-seven",
+   "effect": "phone"
+  },
+  "time_m28": {
+   "voice": "bf_emma",
+   "text": "twenty-eight",
+   "effect": "phone"
+  },
+  "time_m29": {
+   "voice": "bf_emma",
+   "text": "twenty-nine",
+   "effect": "phone"
+  },
+  "time_m30": {
+   "voice": "bf_emma",
+   "text": "thirty",
+   "effect": "phone"
+  },
+  "time_m31": {
+   "voice": "bf_emma",
+   "text": "thirty-one",
+   "effect": "phone"
+  },
+  "time_m32": {
+   "voice": "bf_emma",
+   "text": "thirty-two",
+   "effect": "phone"
+  },
+  "time_m33": {
+   "voice": "bf_emma",
+   "text": "thirty-three",
+   "effect": "phone"
+  },
+  "time_m34": {
+   "voice": "bf_emma",
+   "text": "thirty-four",
+   "effect": "phone"
+  },
+  "time_m35": {
+   "voice": "bf_emma",
+   "text": "thirty-five",
+   "effect": "phone"
+  },
+  "time_m36": {
+   "voice": "bf_emma",
+   "text": "thirty-six",
+   "effect": "phone"
+  },
+  "time_m37": {
+   "voice": "bf_emma",
+   "text": "thirty-seven",
+   "effect": "phone"
+  },
+  "time_m38": {
+   "voice": "bf_emma",
+   "text": "thirty-eight",
+   "effect": "phone"
+  },
+  "time_m39": {
+   "voice": "bf_emma",
+   "text": "thirty-nine",
+   "effect": "phone"
+  },
+  "time_m40": {
+   "voice": "bf_emma",
+   "text": "forty",
+   "effect": "phone"
+  },
+  "time_m41": {
+   "voice": "bf_emma",
+   "text": "forty-one",
+   "effect": "phone"
+  },
+  "time_m42": {
+   "voice": "bf_emma",
+   "text": "forty-two",
+   "effect": "phone"
+  },
+  "time_m43": {
+   "voice": "bf_emma",
+   "text": "forty-three",
+   "effect": "phone"
+  },
+  "time_m44": {
+   "voice": "bf_emma",
+   "text": "forty-four",
+   "effect": "phone"
+  },
+  "time_m45": {
+   "voice": "bf_emma",
+   "text": "forty-five",
+   "effect": "phone"
+  },
+  "time_m46": {
+   "voice": "bf_emma",
+   "text": "forty-six",
+   "effect": "phone"
+  },
+  "time_m47": {
+   "voice": "bf_emma",
+   "text": "forty-seven",
+   "effect": "phone"
+  },
+  "time_m48": {
+   "voice": "bf_emma",
+   "text": "forty-eight",
+   "effect": "phone"
+  },
+  "time_m49": {
+   "voice": "bf_emma",
+   "text": "forty-nine",
+   "effect": "phone"
+  },
+  "time_m50": {
+   "voice": "bf_emma",
+   "text": "fifty",
+   "effect": "phone"
+  },
+  "time_m51": {
+   "voice": "bf_emma",
+   "text": "fifty-one",
+   "effect": "phone"
+  },
+  "time_m52": {
+   "voice": "bf_emma",
+   "text": "fifty-two",
+   "effect": "phone"
+  },
+  "time_m53": {
+   "voice": "bf_emma",
+   "text": "fifty-three",
+   "effect": "phone"
+  },
+  "time_m54": {
+   "voice": "bf_emma",
+   "text": "fifty-four",
+   "effect": "phone"
+  },
+  "time_m55": {
+   "voice": "bf_emma",
+   "text": "fifty-five",
+   "effect": "phone"
+  },
+  "time_m56": {
+   "voice": "bf_emma",
+   "text": "fifty-six",
+   "effect": "phone"
+  },
+  "time_m57": {
+   "voice": "bf_emma",
+   "text": "fifty-seven",
+   "effect": "phone"
+  },
+  "time_m58": {
+   "voice": "bf_emma",
+   "text": "fifty-eight",
+   "effect": "phone"
+  },
+  "time_m59": {
+   "voice": "bf_emma",
+   "text": "fifty-nine",
+   "effect": "phone"
+  },
+  "time_late": {
+   "voice": "bf_emma",
+   "text": "You are not late. Nobody is expecting you.",
+   "effect": "phone"
+  },
+  "time_you": {
+   "voice": "bf_emma",
+   "text": "Thank you for holding. It was nice to have someone on the line.",
+   "effect": "phone"
+  },
+  "time_other": {
+   "voice": "bf_emma",
+   "text": "At the tone, the time will be the same as last time.",
+   "effect": "phone"
+  },
+  "parrot_0": {
+   "voice": "am_puck",
+   "text": "Hello. Hello. Hello.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_1": {
+   "voice": "am_puck",
+   "text": "Good boy. Good boy. Who's a good boy?",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_2": {
+   "voice": "am_puck",
+   "text": "We're closed. We're closed. Come in.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_3": {
+   "voice": "am_puck",
+   "text": "Not me. Wasn't me.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_4": {
+   "voice": "am_puck",
+   "text": "Pretty. Pretty. Pretty empty.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_5": {
+   "voice": "am_puck",
+   "text": "Mind the flap.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_6": {
+   "voice": "am_puck",
+   "text": "Can I help you? Can I help you? Can anybody help you?",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_7": {
+   "voice": "am_puck",
+   "text": "Ding. Going up.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_8": {
+   "voice": "am_puck",
+   "text": "He's behind the food. He's behind the food.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_9": {
+   "voice": "am_puck",
+   "text": "That one bites.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_10": {
+   "voice": "am_puck",
+   "text": "Shh. She's reading.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_11": {
+   "voice": "am_puck",
+   "text": "Say it again. Say it again.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_12": {
+   "voice": "am_puck",
+   "text": "Where did they go? Where did they go? Seed.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_13": {
+   "voice": "am_puck",
+   "text": "Attention shoppers. Attention shopper.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_adopt": {
+   "voice": "am_puck",
+   "text": "Bye bye. Bye bye. Write to us.",
+   "speed": 1.12,
+   "effect": "radio"
+  },
+  "parrot_page": {
+   "voice": "am_puck",
+   "text": "It was you. It was you. Page two ninety-nine.",
+   "speed": 1.12,
+   "effect": "radio"
+  }
+ }
+}
