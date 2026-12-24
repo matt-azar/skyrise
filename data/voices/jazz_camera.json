@@ -1,0 +1,10 @@
+{
+  "lines": {
+    "hat_check": { "voice": "af_kore", "effect": "phone", "text": "Hat check, this is Dolly. The prints for table nine are paid for. You can send them out." },
+    "hat_check_2": { "voice": "af_kore", "effect": "phone", "text": "Hat check, this is Dolly. I am busy with coats at the moment. Please call again later." },
+    "bar": { "voice": "am_adam", "effect": "phone", "text": "This is the bar. We can have our picture taken after the break." },
+    "bar_2": { "voice": "am_adam", "effect": "phone", "text": "This is the bar. I will send some ice up to the darkroom." },
+    "band_room": { "voice": "am_puck", "effect": "phone", "text": "Band room. We are on a break. We go on again in ten minutes." },
+    "time": { "voice": "bf_emma", "effect": "phone", "text": "At the tone, the time will be one forty-seven." }
+  }
+}
