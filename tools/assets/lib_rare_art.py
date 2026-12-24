@@ -42,6 +42,11 @@ PRAYERS = ["De profundis clamavi ad te Domine Domine exaudi vocem meam fiant aur
     "Dominus custodit te Dominus protectio tua super manum dexteram tuam. Per diem sol non uret te neque luna per noctem. Dominus custodit te ab omni malo. Dominus custodiat introitum tuum et exitum tuum."]
 
 
+def white(marks):
+    """The same marks in white, on nothing."""
+    out = Image.new("RGBA", marks.size, (255, 255, 255, 0)); out.putalpha(marks); return out
+
+
 def palimpsest():
     w, h = 1024, 1408
     parts = json.loads((DATA / "rare_palimpsest.json").read_text())["leaves"]
@@ -152,7 +157,7 @@ def seals():
                 tile = Image.new("L", (int(.14 * s),) * 2, 0); ImageDraw.Draw(tile).text((.07 * s, .07 * s), letter_, font=face, fill=255, anchor="mm")
                 tile = tile.rotate(-math.degrees(a) - 90, Image.BICUBIC); d.bitmap((int((.5 + .395 * math.cos(a)) * s - .07 * s), int((.5 + .395 * math.sin(a)) * s - .07 * s)), tile, fill=255)
         strip.paste(Image.fromarray(stamp(both)), (i * 256, 0))
-    strip.save(OUT / "seals.png", optimize=True)
+    white(strip).save(OUT / "seals.png", optimize=True)
 
 
 def watermarks():
@@ -240,7 +245,7 @@ def glyphs():
                 for k in np.linspace(0, 1, 2 + int(math.hypot(x1 - x0, y1 - y0) * 1.6)):
                     x, y = x0 + (x1 - x0) * k, y0 + (y1 - y0) * k; d.polygon([((x - 3.6) * s, (y + 2.2) * s), ((x - 2) * s, (y + 3.4) * s), ((x + 3.6) * s, (y - 2.2) * s), ((x + 2) * s, (y - 3.4) * s)], fill=255)
         strip.paste(q.resize((128, 128), Image.LANCZOS), (i * 128, 0))
-    strip.save(OUT / "glyphs.png", optimize=True)
+    white(strip).save(OUT / "glyphs.png", optimize=True)
 
 
 def counts():

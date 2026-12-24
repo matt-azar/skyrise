@@ -12,7 +12,7 @@ float height(vec2 uv) {
 	float r = length(at);
 	vec2 inside = (at / 0.74) * 0.5 + 0.5;
 	float dish = smoothstep(0.80, 0.73, r) * pressed;
-	float mark = (inside.x > 0.01 && inside.x < 0.99 && inside.y > 0.01 && inside.y < 0.99) ? texture(seals, vec2((inside.x + which) / 6.0, inside.y)).r : 0.0;
+	float mark = (inside.x > 0.01 && inside.x < 0.99 && inside.y > 0.01 && inside.y < 0.99) ? texture(seals, vec2((inside.x + which) / 6.0, inside.y)).a : 0.0;
 	return sqrt(max(1.0 - r * r, 0.0)) * 0.8 - dish * 0.35 + mark * dish * 0.34;
 }
 

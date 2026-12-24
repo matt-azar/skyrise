@@ -6,6 +6,11 @@ func seconds(time: float) -> void:
 	await get_tree().create_timer(time).timeout
 
 
+func leave() -> void:
+	game.player.station.leave()
+	await seconds(0.8)
+
+
 func _clear_way(at: Vector3) -> bool:
 	var query := PhysicsShapeQueryParameters3D.new()
 	var body := CylinderShape3D.new()
@@ -28,8 +33,7 @@ func test_every_manuscript_opens_and_turns() -> void:
 		check(book.turn(1), name_ + " does not turn")
 		await wait_until(func() -> bool: return not book.is_turning(), 4.0, "the leaf to land")
 		check(book.turn(-1), name_ + " does not turn back")
-		game.player.station.leave()
-		await physics_frames(2)
+		await leave()
 	check(((await enter("RareVoynich", 1)) as LibRareCodex).count() >= 40, "the cipher manuscript is not whole")
 
 
@@ -74,7 +78,7 @@ func test_an_initial_is_gilded_and_hung() -> void:
 	library().memory["gilded"] = kept
 	wall.refresh()
 	check(wall._sheets[before].visible, "it is gone after a save")
-	game.player.station.leave()
+	await leave()
 
 
 func test_what_was_scraped_away() -> void:
@@ -90,7 +94,7 @@ func test_what_was_scraped_away() -> void:
 		desk.turn_leaf(1)
 	check(desk.read.size() >= 8, "only %d pieces can be read" % desk.read.size())
 	check(library().has_stamp("scraped"), "no stamp for the palimpsest")
-	game.player.station.leave()
+	await leave()
 
 
 func test_the_letter_is_mended() -> void:
@@ -106,8 +110,7 @@ func test_the_letter_is_mended() -> void:
 		bench.paste_at(seam)
 	check(bench.step == 2, "the paste isn't done")
 	bench.lay_tissue()
-	game.player.station.leave()
-	await physics_frames(3)
+	await leave()
 	var letter := prompted(bench, "Read")
 	check(letter != null and letter.collision_layer != 0, "the letter can't be read")
 	var state: Dictionary = JSON.parse_string(JSON.stringify(bench.capture()))
@@ -124,7 +127,7 @@ func test_a_letter_is_sealed_and_posted() -> void:
 	for i: int in 40:
 		desk.advance(0.1, true)
 	desk.hand = desk.FLAP
-	for i: int in 40:
+	for i: int in 18:
 		desk.advance(0.1, true)
 	desk._grip()
 	check(desk.pressed == 0.0 and not desk._holding, "a seal holds in boiling wax")
@@ -134,8 +137,7 @@ func test_a_letter_is_sealed_and_posted() -> void:
 	for i: int in 30:
 		desk.advance(0.1, true)
 	check(desk.step == 3, "it isn't sealed")
-	game.player.station.leave()
-	await physics_frames(3)
+	await leave()
 	await use(prompted(desk, "Take the letter"), "the letter")
 	check(Hands.has(desk, "rare_letter"), "no letter in hand")
 	var post := await enter("RarePostbox", 1)
@@ -151,8 +153,7 @@ func test_flowers_and_marks() -> void:
 	for i: int in 40:
 		press.screw(0.1)
 	press._dry()
-	game.player.station.leave()
-	await physics_frames(3)
+	await leave()
 	await use(prompted(press, "Take out"), "the flower")
 	check(Hands.has(press, "rare_flower"), "no flower")
 	Hands.of(game.player).discard()
@@ -168,7 +169,7 @@ func test_flowers_and_marks() -> void:
 			table.point(1)
 		table.change(1)
 	check(table.matched.size() == 7, "not every sheet is matched")
-	game.player.station.leave()
+	await leave()
 
 
 func test_a_chained_book_goes_as_far_as_its_chain() -> void:
@@ -203,8 +204,7 @@ func test_signing_the_book() -> void:
 	await use(prompted(book, "Sign"), "the visitors' book")
 	for i: int in 30:
 		book.write_to(Vector2(80 + i * 16, 120 + 50 * sin(i * 0.9)))
-	game.player.station.leave()
-	await physics_frames(2)
+	await leave()
 	check(book.is_signed(), "no name in the book")
 	book.restore(JSON.parse_string(JSON.stringify(book.capture())))
 	check(book.is_signed(), "the name isn't kept")
@@ -218,7 +218,7 @@ func test_the_rest_of_the_room() -> void:
 		counter.slide_to(0.0)
 		counter.change(1)
 	check(counter.tried.size() == 4, "a card doesn't slide")
-	game.player.station.leave()
+	await leave()
 	var glass := await enter("RareVitrine", 1)
 	await stand(glass, Vector3(0, 0, 0.75))
 	await use(prompted(glass, "Look through"), "the glass case")
@@ -230,7 +230,7 @@ func test_the_rest_of_the_room() -> void:
 	glass.hand = glass.TINY
 	await seconds(1.0)
 	check(glass._large.visible, "the tiny book can't be read")
-	game.player.station.leave()
+	await leave()
 	var desk := await enter("RareSorrel", 1)
 	prompted(desk, "Open the drawer").use(game.player)
 	prompted(desk, "Put on").use(game.player)

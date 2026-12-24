@@ -76,7 +76,7 @@ def belles():
         (21, 26, "The Flight into Egypt."),
         (29, 32, "Saint Bruno and his friends visit a bishop. A dead teacher speaks at his own funeral."),
         (33, 42, "A burial, and the road to Calvary."),
-        (37, 38, "The kiss, and the whips. The painters were brothers, and none of them was much past twenty."),
+        (37, 38, "The arrest of Christ, and the flagellation."),
         (46, 47, "The Deposition from the Cross."),
         (49, 50, "The Entombment, with sleeping guards."),
         (54, 56, "Saint Stephen is stoned. Saint George kills the dragon."),
@@ -197,7 +197,7 @@ def jeanne():
         else: box = {53: (0.10, 0.045, 0.875, 0.93), 68: (0.115, 0.05, 0.86, 0.925), 82: (0.085, 0.045, 0.88, 0.91)}[n]
         pack.add(f"{i:02d}", crop(image, box, 1.33), 1200, 80)
         openings.append({"say": said, "wide": f"{i:02d}"})
-    pack.done({"title": "The Hours of Jeanne d'Evreux", "line": "Paris, about 1325. Painted by Jean Pucelle for Jeanne d'Evreux, Queen of France.", "page": [0.0615, 0.0925], "cloth": "#e0d8c4", "thick": 0.034, "openings": openings},
+    pack.done({"title": "The Hours of Jeanne d'Evreux", "line": "Paris, about 1325. Painted by Jean Pucelle for Jeanne d'Evreux, Queen of France.", "page": [0.0615, 0.0925], "cloth": "#6b4327", "thick": 0.034, "openings": openings},
         found["objectURL"], "Jean Pucelle", "CC0", "The Hours of Jeanne d'Evreux, about 1324-28: 14 openings (tools/assets/lib_rare.py)")
 
 

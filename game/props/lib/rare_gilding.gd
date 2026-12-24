@@ -312,5 +312,5 @@ func _make_tools() -> void:
 	# The book of leaf, and a pot of size
 	still.append([Ironwork.box(Vector3(0.085, 0.008, 0.085), 0.002, "#7c2f22 r0.7"), surface * Transform3D(Basis.IDENTITY, Vector3(-0.33, 0.002, 0.09))])
 	still.append([Ironwork.spun([Vector2(0, 0), Vector2(0.02, 0), Vector2(0.024, 0.01), Vector2(0.022, 0.03), Vector2(0.018, 0.03), Vector2(0.018, 0.022), Vector2(0, 0.022)], "#d8cdb2 r0.4"), surface * Transform3D(Basis.IDENTITY, Vector3(-0.2, 0, -0.17))])
-	still.append([Ironwork.spun([Vector2(0, 0), Vector2(0.018, 0)], "#c9806e r0.3", 14), surface * Transform3D(Basis.IDENTITY, Vector3(-0.2, 0.024, -0.17))])
+	still.append([Ironwork.spun([Vector2(0, -0.001), Vector2(0.018, -0.001), Vector2(0.018, 0), Vector2(0, 0)], "#c9806e r0.3", 14), surface * Transform3D(Basis.IDENTITY, Vector3(-0.2, 0.024, -0.17))])
 	part(Ironwork.join(still), Vector3.ZERO).visibility_range_end = 9.0

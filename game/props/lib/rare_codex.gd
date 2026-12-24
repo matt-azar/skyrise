@@ -11,7 +11,7 @@ const OPENINGS := "res://data/grand_library/rare_%s.json"
 const TURN := 0.75 ## Seconds.
 const FIELD := 40.0
 const DEEP := 7.0 ## How far one can look into a page.
-const SMALL := 520 ## Dots of a page's height while nobody reads it.
+const SMALL_TALL := 520 ## Dots of a page's height while nobody reads it.
 
 @export var codex := "belles"
 ## Degrees that the cradle leans toward the reader, and how high it stands.
@@ -193,7 +193,6 @@ func _begin() -> void:
 func _end() -> void:
 	if _light != null:
 		_light.visible = false
-	Captions.hush(self)
 	if not is_inside_tree():
 		return
 	if is_turning():
@@ -273,7 +272,7 @@ func _want() -> void:
 		if name_ not in needed:
 			_pictures.erase(name_)
 	for name_: String in needed:
-		if not _pictures.has(name_) or _pictures[name_].get_height() <= SMALL:
+		if not _pictures.has(name_) or _pictures[name_].get_height() <= SMALL_TALL:
 			_ask(name_, 0)
 
 
@@ -282,7 +281,7 @@ func _show_small() -> void:
 		return
 	_pictures.clear()
 	for name_: String in _names(opening):
-		_ask(name_, SMALL)
+		_ask(name_, SMALL_TALL)
 	_pile()
 	_dress_all()
 

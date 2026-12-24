@@ -15,7 +15,7 @@ func _ready() -> void:
 	remember()
 	var face: Array[Array] = [
 		[Ironwork.spun([Vector2(0, 0), Vector2(0.115, 0), Vector2(0.12, 0.012), Vector2(0.118, 0.035), Vector2(0.104, 0.04), Vector2(0.102, 0.024), Vector2(0, 0.024)], "lib_brass_loose", 36), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3.ZERO)],
-		[Ironwork.spun([Vector2(0, 0.0255), Vector2(0.102, 0.0255)], "#e9e0c6 r0.8 g0.12", 36), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3.ZERO)]]
+		[Ironwork.spun([Vector2(0, 0.0235), Vector2(0.102, 0.0235), Vector2(0.102, 0.0255), Vector2(0, 0.0255)], "#e9e0c6 r0.8 g0.12", 36), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3.ZERO)]]
 	for i: int in 21:
 		var turn := _angle(i * 5.0)
 		var long := 0.014 if i % 2 == 0 else 0.008

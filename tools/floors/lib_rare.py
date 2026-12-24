@@ -69,10 +69,10 @@ def screen(w):
 
 def panels(w, h=1.08):
     n = max(1, round(w / 0.62))
-    q = [b(w, h, 0.02, 0, 0, -0.01, OAK), b(w, 0.14, 0.035, 0, 0, 0, OAK_DARK), b(w, 0.05, 0.06, 0, h, 0.005, OAK_DARK, r=0.01)]
+    q = [b(w, h, 0.02, 0, 0, 0.002, OAK), b(w, 0.14, 0.035, 0, 0, 0, OAK_DARK), b(w, 0.05, 0.06, 0, h, 0.005, OAK_DARK, r=0.01)]
     for i in range(n):
         x = ((i + 0.5) / n - 0.5) * w
-        q.append(b(w / n - 0.13, h - 0.38, 0.016, x, 0.25, 0.006, OAK_DARK, r=0.006))
+        q.append(b(w / n - 0.13, h - 0.38, 0.016, x, 0.25, 0.012, OAK_DARK, r=0.006))
     return q
 
 
@@ -125,7 +125,7 @@ watermarks += [slope(0.28, [[-0.18, 0.84], [0.18, 0.84], [0.18, 0.8535 - 0.18 * 
 watermarks += [slope(0.24, [[-0.16, 0.84], [0.16, 0.84], [0.16, 0.858 - 0.16 * tilt + k * 0.003], [-0.16, 0.858 + 0.16 * tilt + k * 0.003]], 0.42 + k * 0.008, 0, "#d9c9a0 r0.95") for k in range(3)]
 
 PROPS = {
-    "lib_rare_island": prop(island), "lib_rare_codex": prop([], script="lib/rare_codex"), "lib_rare_screen": prop(screen(3.5)), "lib_rare_stool": prop(stool, seats=[{"at": [0, 0.52, 0]}]), "lib_rare_lantern": prop(lantern),
+    "lib_rare_island": prop(island), "lib_rare_codex": prop([], script="lib/rare_codex"), "lib_rare_screen": prop(screen(3.5)), "lib_rare_stool": prop(stool, seats=[{"at": [0, 0.52, 0], "size": [0.4, 0.6, 0.4]}]), "lib_rare_lantern": prop(lantern),
     "lib_rare_panel_long": prop(panels(4.0)), "lib_rare_panel": prop(panels(2.0)), "lib_rare_panel_low": prop(panels(1.0)),
     "lib_rare_case": case(3, 7), "lib_rare_grille": prop([], script="lib/rare_grille"),
     "lib_rare_palimpsest": prop(desk(1.05, 0.66, 16, 0.823, 0.02, 0.46, drawers=1) + [tube([[0.45, 0.72, -0.25], [0.45, 1.2, -0.25], [0.3, 1.24, -0.2]], 0.008, BRASS)], script="lib/rare_palimpsest"),
@@ -139,7 +139,7 @@ PROPS = {
     "lib_rare_lectern": prop(lectern, script="lib/rare_chained"), "lib_rare_vitrine": prop(vitrine, script="lib/rare_vitrine"), "lib_rare_sorrel": prop(sorrel, script="lib/rare_sorrel"),
     "lib_rare_visitors": prop([hit(0.6, 0.9, 0.42, 0, 0, 0), b(0.56, 0.05, 0.42, 0, 0, 0, OAK_DARK, r=0.01), lathe([[0, 0], [0.12, 0], [0.08, 0.06], [0.045, 0.14], [0.06, 0.4], [0.04, 0.6], [0.07, 0.8], [0, 0.8]], 0, 0.05, 0, OAK, sides=20), slope(0.62, [[-0.2, 0.84], [0.22, 0.84], [0.22, 0.877], [0.205, 0.90], [0.19, 0.872], [-0.2, 0.983]], 0, 0, OAK_DARK), sph(0.05, 0.04, 0.05, 0.27, 0.97, -0.14, LAPIS_DARK)], script="lib/rare_visitors"),
     "lib_rare_air": prop([], script="lib/rare_air"), "lib_rare_gate": prop([], script="lib/rare_gate"), "lib_rare_lamp": prop(lamp(0, 0, 0)),
-    "lib_rare_chair": prop([hit(0.44, 0.45, 0.42, 0, 0, 0), b(0.44, 0.04, 0.42, 0, 0.42, 0, OAK, r=0.01), b(0.38, 0.03, 0.36, 0, 0.455, 0.01, LAPIS, r=0.012), b(0.4, 0.07, 0.03, 0, 0.93, -0.2, OAK, r=0.01), b(0.34, 0.04, 0.02, 0, 0.62, -0.2, OAK)] + [b(0.035, 0.98 if z < 0 else 0.42, 0.035, x, 0, z, OAK_DARK) for x in (-0.195, 0.195) for z in (-0.195, 0.185)] + [b(0.02, 0.28, 0.012, x, 0.65, -0.2, OAK_DARK) for x in (-0.1, 0, 0.1)], seats=[{"at": [0, 0.485, 0.02]}]),
+    "lib_rare_chair": prop([hit(0.44, 0.45, 0.42, 0, 0, 0), b(0.44, 0.04, 0.42, 0, 0.42, 0, OAK, r=0.01), b(0.38, 0.03, 0.36, 0, 0.455, 0.01, LAPIS, r=0.012), b(0.4, 0.07, 0.03, 0, 0.93, -0.2, OAK, r=0.01), b(0.34, 0.04, 0.02, 0, 0.62, -0.2, OAK)] + [b(0.035, 0.98 if z < 0 else 0.42, 0.035, x, 0, z, OAK_DARK) for x in (-0.195, 0.195) for z in (-0.195, 0.185)] + [b(0.02, 0.28, 0.012, x, 0.65, -0.2, OAK_DARK) for x in (-0.1, 0, 0.1)], seats=[{"at": [0, 0.485, 0.02], "size": [0.46, 0.9, 0.46]}]),
     "lib_rare_beam": prop([b(11.9, 0.16, 0.18, 0, 0, 0, OAK_DARK), b(11.9, 0.03, 0.22, 0, 0, 0, OAK)]),
 }
 
@@ -155,17 +155,17 @@ def place():
         P("rare_mender", "lib_rare_mender", 16.75, -14.36), P("rare_sealing", "lib_rare_sealing", 19.1, -14.4), P("rare_postbox", "lib_rare_postbox", 18.32, -14.85, y=1.45)]
     # West wall
     out += [P("rare_desk", "lib_rare_reading_desk", 8.55, -12.2, 90), codex("rare_voynich", "voynich", 8.59, -11.95, 90, y=0.785, high=0.05, lean=12), P("rare_solutions", "document", 8.55, -11.42, 90, y=0.8, text="lib_rare/solutions"),
-        P("rare_counter", "lib_rare_counter", 8.55, -12.85, 90, y=0.74), P("rare_desk_lamp", "lib_rare_lamp", 8.26, -12.4, y=0.8), P("rare_stool_desk", "lib_rare_stool", 8.5, -13.5),
+        P("rare_counter", "lib_rare_counter", 8.55, -12.85, 90, y=0.78), P("rare_desk_lamp", "lib_rare_lamp", 8.26, -12.4, y=0.8), P("rare_stool_desk", "lib_rare_stool", 8.5, -13.5),
         P("rare_watermarks", "lib_rare_watermarks", 8.45, -10.3, 90), P("rare_frames", "lib_rare_frames", 8.1, -10.3, 90, y=1.95), P("rare_visitors", "lib_rare_visitors", 8.42, -6.2, 90)]
     # South wall
-    out += [P("rare_gate", "lib_rare_gate", 9.6, -5.13), P("rare_air", "lib_rare_air", 11.25, -5.1, 180, y=1.62), P("rare_rules", "document", 11.25, -5.09, 180, y=1.2, text="lib_rare/rules", standing=True, fixed=False),
+    out += [P("rare_gate", "lib_rare_gate", 9.6, -5.13), P("rare_air", "lib_rare_air", 11.25, -5.1, 180, y=1.85), P("rare_rules", "document", 11.25, -5.12, 180, y=1.45, text="lib_rare/rules", standing=True, fixed=False),
         P("rare_lectern", "lib_rare_lectern", 12.75, -5.35, 180), P("rare_chains", "document", 12.75, -5.13, 180, y=1.56, text="lib_rare/chains", standing=True), P("rare_vitrine", "lib_rare_vitrine", 15.05, -5.45, 180), P("rare_cases", "document", 15.05, -5.1, 180, y=1.35, text="lib_rare/cases", standing=True),
         P("rare_sorrel", "lib_rare_sorrel", 17.05, -6.0, 180), P("rare_sorrel_chair", "lib_rare_chair", 17.05, -5.42, 180)]
     # East wall, behind the screens
     out += [P("rare_screen_north", "lib_rare_screen", 17.95, -12.3, 90), P("rare_screen_south", "lib_rare_screen", 17.95, -7.2, 90)]
     for n, z in ((1, -11.9), (2, -7.1)):
         out += [P(f"rare_case_{n}", "lib_rare_case", 19.66, z, 270, bays=3, shelves=7, case_id=f"rare_case_{n}", number=40 + n), P(f"rare_grille_{n}", "lib_rare_grille", 19.45, z, 270, bays=3)]
-    out += [P("rare_stool_aisle", "lib_rare_stool", 18.3, -9.5), P("rare_stool_west", "lib_rare_stool", 10.9, -9.8), P("rare_stool_middle", "lib_rare_stool", 14.1, -9.8)]
+    out += [P("rare_stool_aisle", "lib_rare_stool", 18.35, -5.6), P("rare_stool_west", "lib_rare_stool", 10.9, -9.8), P("rare_stool_middle", "lib_rare_stool", 14.1, -9.8)]
     # Oak along the walls, beams, and lanterns
     out += [P("rare_panel_north_1", "lib_rare_panel_long", 10.15, -14.85), P("rare_panel_north_2", "lib_rare_panel_long", 14.15, -14.85), P("rare_panel_north_3", "lib_rare_panel_long", 17.83, -14.85), P("rare_panel_west_1", "lib_rare_panel_long", 8.1, -12.85, 90), P("rare_panel_west_2", "lib_rare_panel_low", 8.1, -10.35, 90) , P("rare_panel_west_3", "lib_rare_panel_low", 8.1, -9.35, 90), P("rare_panel_west_4", "lib_rare_panel", 8.1, -6.1, 90),
         P("rare_panel_south_1", "lib_rare_panel_long", 13.0, -5.1, 180), P("rare_panel_south_2", "lib_rare_panel_long", 17.0, -5.1, 180), P("rare_panel_south_3", "lib_rare_panel_low", 19.35, -5.1, 180)]
@@ -180,7 +180,8 @@ def view(name, x, z, yaw, pitch=-8, **k): return {"name": name, "level": 29, "at
 
 
 VIEWS = [view("door", 9.5, -5.7, 320), view("map_door", 8.6, -7.9, 290), view("east", 16.9, -9.6, 270, 0), view("north", 14.0, -8.2, 0), view("south", 14.0, -11.6, 180), view("west", 10.8, -11.5, 90), view("aisle", 18.7, -9.6, 0),
-    view("mender_wall", 16.6, -12.2, 0, -14), view("seal_corner", 18.8, -12.8, 340, -14), view("gate", 10.4, -8.0, 170, -4)]
+    view("mender_wall", 16.6, -12.2, 0, -14), view("seal_corner", 18.8, -12.8, 340, -14), view("gate", 10.4, -8.0, 170, -4), view("air", 11.2, -6.4, 180, 0), view("sorrel", 16.9, -7.4, 180, -24)]
 NODES = {"belles": "RareBelles/Body", "apocalypse": "RareApocalypse/Body", "shahnama": "RareShahnama/Body", "jeanne": "RareJeanne/Body", "voynich": "RareVoynich/Body", "gilding": "RareGilding", "palimpsest": "RarePalimpsest", "mender": "RareMender", "sealing": "RareSealing",
     "press": "RarePress", "watermarks": "RareWatermarks", "counter": "RareCounter", "vitrine": "RareVitrine", "visitors": "RareVisitors"}
-VIEWS += [{"name": f"use_{name}", "level": 29, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": f"Generated/Props/{node}/Station", "use": True} for name, node in NODES.items()]
+FIELDS = {**dict.fromkeys(("belles", "apocalypse", "shahnama", "jeanne", "voynich"), 40), "palimpsest": 44, "mender": 42, "counter": 42, "visitors": 44}
+VIEWS += [{"name": f"use_{name}", "level": 29, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": f"Generated/Props/{node}/Station", "use": True, "fov": FIELDS.get(name, 46)} for name, node in NODES.items()]

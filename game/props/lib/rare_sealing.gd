@@ -72,7 +72,7 @@ func _ready() -> void:
 	_flame = part(Ironwork.spun([Vector2(0, 0), Vector2(0.0045, 0.008), Vector2(0.0035, 0.016), Vector2(0, 0.03)], "#ffb45e g3", 10), over(FLAME, 0.074))
 	_spoon = pivot(over(Vector2(-0.12, 0.06), 0.006))
 	part(Ironwork.join([[Ironwork.spun([Vector2(0, 0), Vector2(0.012, 0.001), Vector2(0.017, 0.008), Vector2(0.0155, 0.008), Vector2(0.011, 0.003), Vector2(0, 0.002)], "lib_brass_loose", 18), Vector3.ZERO], [Ironwork.rod(Vector3(0.015, 0.007, 0.003), Vector3(0.1, 0.02, 0.05), 0.0028, "lib_brass_loose"), Vector3.ZERO], [Ironwork.rod(Vector3(0.075, 0.016, 0.036), Vector3(0.14, 0.026, 0.073), 0.0055, "#4a3220 r0.5"), Vector3.ZERO]]), Vector3.ZERO, _spoon)
-	_full = part(Ironwork.spun([Vector2(0, 0.0065), Vector2(0.0142, 0.0065)], "#ffffff r0.1", 16), Vector3.ZERO, _spoon)
+	_full = part(Ironwork.spun([Vector2(0, 0.0055), Vector2(0.0142, 0.0055), Vector2(0.0142, 0.0065), Vector2(0, 0.0065)], "#ffffff r0.1", 16), Vector3.ZERO, _spoon)
 	var liquid := StandardMaterial3D.new()
 	liquid.roughness = 0.1
 	_full.material_override = liquid
@@ -128,6 +128,7 @@ func _show() -> void:
 	_full.scale = Vector3.ONE * clampf(sqrt(melted), 0.05, 1.0)
 	(_full.material_override as StandardMaterial3D).albedo_color = WAXES[wax]
 	_take.collision_layer = _layer if step == Step.DONE else 0
+	station_.collision_layer = 0 if step == Step.DONE else _layer
 
 
 func _started() -> void:

@@ -87,6 +87,7 @@ func _show() -> void:
 	_screw.position.y = _lid.position.y + 0.02
 	_screw.rotation.y = turned * TAU * 3.0
 	_take.collision_layer = _layer if step == Step.READY else 0
+	station_.collision_layer = 0 if step == Step.READY else _layer
 
 
 func choose(way: int) -> void:
