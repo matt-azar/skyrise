@@ -84,6 +84,10 @@ func test_basement_stairs_come_first() -> void:
 	var door := floors.floor_root.get_node(^"Generated/Props/StairNear2/Door") as Door
 	await wait_until(func() -> bool: return door.is_open, 5.0, "the door to open once it can")
 	equal(floors.floor_root.get_node(^"Generated/Props/StairNear2").process_mode, Node.PROCESS_MODE_INHERIT, "the stairs' process mode")
+	var unseen := _unseen()
+	await floors.load_floor(-2)
+	await floors.load_floor(-3)
+	equal(unseen, _unseen(), "hidden after the stairs, and after a ride")
 
 
 func test_basement_power_goes_off_and_returns_upstairs() -> void:
@@ -103,6 +107,15 @@ func test_basement_power_goes_off_and_returns_upstairs() -> void:
 	await ride_to(1)
 	check(basement.power(), "the lobby stays dark")
 	check((game.get_node(^"City") as Node3D).visible, "the city is missing")
+
+
+func _unseen() -> Array[String]:
+	var found: Array[String] = []
+	for group: Node in game.floors.floor_root.get_node(^"Generated").get_children():
+		for node: Node in group.get_children():
+			if node is Node3D and not (node as Node3D).visible:
+				found.append(String(node.name))
+	return found
 
 
 func _stairs_of(id: String) -> Dictionary:
