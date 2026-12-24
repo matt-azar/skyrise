@@ -349,13 +349,13 @@
       {"size": [0.3, 1.5, 0.3], "at": [0, 0, 0], "material": "none"},
       {"size": [0.34, 0.03, 0.34], "at": [0, 0, 0], "material": "aq_brass", "solid": false, "shape": "cylinder"},
       {"size": [0.08, 1.22, 0.08], "at": [0, 0.03, 0], "material": "aq_tile_green", "solid": false, "shape": "cylinder"},
-      {"size": [0.26, 0.14, 0.26], "at": [0, 0.03, 0], "material": "aq_brass", "solid": false, "shape": "lathe", "points": [[0.045, 0.14], [0.045, 0.12], [0.09, 0.05], [0.13, 0]]},
+      {"size": [0.26, 0.14, 0.26], "at": [0, 0.03, 0], "material": "aq_brass", "solid": false, "shape": "lathe", "points": [[0.13, 0], [0.09, 0.05], [0.045, 0.12], [0.045, 0.14]]},
       {"size": [0.11, 0.05, 0.11], "at": [0, 1.24, 0], "material": "aq_brass", "solid": false, "shape": "cylinder"},
       {"size": [0.09, 0.12, 0.05], "at": [0, 1.05, 0.05], "material": "aq_brass", "radius": 0.01, "solid": false},
       {"size": [0.004, 0.04, 0.01], "at": [0, 1.09, 0.077], "material": "plastic_black", "solid": false}
     ]},
     "aq_planter": {"merge": true, "boxes": [
-      {"size": [0.6, 0.56, 0.6], "at": [0, 0, 0], "material": "aq_brass", "solid": false, "shape": "lathe", "points": [[0, 0.52], [0.24, 0.52], [0.27, 0.56], [0.3, 0.56], [0.3, 0.52], [0.27, 0.1], [0.24, 0.06], [0.24, 0]], "sides": 32},
+      {"size": [0.6, 0.56, 0.6], "at": [0, 0, 0], "material": "aq_brass", "solid": false, "shape": "lathe", "points": [[0.24, 0], [0.24, 0.06], [0.27, 0.1], [0.3, 0.52], [0.3, 0.56], [0.27, 0.56], [0.24, 0.52], [0, 0.52]], "sides": 32},
       {"size": [0.5, 0.02, 0.5], "at": [0, 0.5, 0], "material": "#2a2018 r0.95", "solid": false, "shape": "cylinder"},
       {"size": [0.55, 1.2, 0.55], "at": [0, 0, 0], "material": "none"}
     ]},
