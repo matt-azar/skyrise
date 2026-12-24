@@ -3505,3 +3505,31 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/lab_physics/,"The secret lab's physics dials, signs, chart, slide rule, periodic chart and chalk, drawn by tools/assets/lab_physics.py",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_brake.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_clink.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_count.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_found.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_gate.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_hiss.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_knob.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_lamp.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_miss.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_paper.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_release.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_slide.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_spark.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_spark_small.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_switch.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_tap.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_tape.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_thud.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_tick.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_belt.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_breath.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_fan.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_field.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_motor.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_pump.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_wheel.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_wind.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
