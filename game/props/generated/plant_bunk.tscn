@@ -1,7 +1,8 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/basement/plant/bunk.gd" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/basement/plant/bunk.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_9ab3f10f3d"]
 resource_name = "#cfc7b0 r0.9"
@@ -31,6 +32,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 216,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4A"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 144,
@@ -88,7 +90,7 @@ size = Vector3(0.049999997, 1.75, 0.049999997)
 size = Vector3(2, 0.06, 0.84)
 
 [node name="PlantBunk" type="StaticBody3D" unique_id=973695395]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
@@ -122,6 +124,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.62, 0.2)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 size = Vector3(1.2, 1.1, 0.5)
 prompt = "Sit down"

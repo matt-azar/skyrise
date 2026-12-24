@@ -1,6 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/plant_cream.tres" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_d88abf241d"]
 resource_name = "#b8893e r0.28 m0.85"
@@ -26,6 +27,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

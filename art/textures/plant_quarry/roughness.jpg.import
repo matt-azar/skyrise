@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crinu0ct4t4ds"
-path="res://.godot/imported/roughness.jpg-b77657f5bc766bce54709a54b9757777.ctex"
+path.s3tc="res://.godot/imported/roughness.jpg-b77657f5bc766bce54709a54b9757777.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/plant_quarry/roughness.jpg"
-dest_files=["res://.godot/imported/roughness.jpg-b77657f5bc766bce54709a54b9757777.ctex"]
+dest_files=["res://.godot/imported/roughness.jpg-b77657f5bc766bce54709a54b9757777.s3tc.ctex"]
 
 [params]
 

@@ -6,7 +6,7 @@
 
 [resource]
 resource_name = "plant_cream"
-albedo_color = Color(.78, .73, .58, 1)
+albedo_color = Color(0.78, 0.73, 0.58, 1)
 albedo_texture = ExtResource("1")
 roughness_texture = ExtResource("3")
 normal_enabled = true

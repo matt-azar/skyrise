@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wrqc7esqo7co"
-path="res://.godot/imported/normal.jpg-4a2aabbe7f6144cd03e381cdd3e62127.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-4a2aabbe7f6144cd03e381cdd3e62127.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/plant_coal/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-4a2aabbe7f6144cd03e381cdd3e62127.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-4a2aabbe7f6144cd03e381cdd3e62127.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3hlx8fll0ycu"
-path="res://.godot/imported/normal.jpg-256c75a60869c045e75ad95953844faf.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-256c75a60869c045e75ad95953844faf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/plant_checker/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-256c75a60869c045e75ad95953844faf.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-256c75a60869c045e75ad95953844faf.s3tc.ctex"]
 
 [params]
 

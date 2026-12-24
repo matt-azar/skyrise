@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i00a3roxyjnf"
-path="res://.godot/imported/roughness.jpg-3b944813aac757b811e9e9f3996fa75b.ctex"
+path.s3tc="res://.godot/imported/roughness.jpg-3b944813aac757b811e9e9f3996fa75b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/plant_checker/roughness.jpg"
-dest_files=["res://.godot/imported/roughness.jpg-3b944813aac757b811e9e9f3996fa75b.ctex"]
+dest_files=["res://.godot/imported/roughness.jpg-3b944813aac757b811e9e9f3996fa75b.s3tc.ctex"]
 
 [params]
 

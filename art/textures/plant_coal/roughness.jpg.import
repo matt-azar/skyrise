@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1xb7ieg6ssr1"
-path="res://.godot/imported/roughness.jpg-f30952f981d0f1ff692c211ca02c82c0.ctex"
+path.s3tc="res://.godot/imported/roughness.jpg-f30952f981d0f1ff692c211ca02c82c0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/plant_coal/roughness.jpg"
-dest_files=["res://.godot/imported/roughness.jpg-f30952f981d0f1ff692c211ca02c82c0.ctex"]
+dest_files=["res://.godot/imported/roughness.jpg-f30952f981d0f1ff692c211ca02c82c0.s3tc.ctex"]
 
 [params]
 

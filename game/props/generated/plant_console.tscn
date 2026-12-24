@@ -1,6 +1,7 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://game/props/basement/plant/console.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/basement/plant/console.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_d88abf241d"]
 resource_name = "#b8893e r0.28 m0.85"
@@ -21,6 +22,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGgAbABgAHAAdAB4AHQAcAB8AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0A"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -53,7 +55,7 @@ _surfaces = [{
 size = Vector3(3, 0.79999995, 0.59999996)
 
 [node name="PlantConsole" type="StaticBody3D" unique_id=1649917254]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

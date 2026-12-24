@@ -30,8 +30,8 @@ func _ready() -> void:
 	for i: int in 64:
 		made.box(Vector3(SQUARE, 0.004, SQUARE), _at(Vector2i(i % 8, i / 8)), "#c9a46a r0.45" if (i % 8 + i / 8) % 2 == 1 else "#3d2416 r0.45")
 	made.box(Vector3(0.17, 0.002, 0.11), Vector3(0.33, 0.001, 0.1), "#ddd3b4 r0.9", Vector3(0, 14, 0))
-	made.text("WHITE. TWO MOVES.", 0.013, Vector3(0.33, 0.003, 0.09), "#25356b r0.8", "hand", Vector3(-90, 14, 0))
-	made.text("NO HURRY.  - 6", 0.013, Vector3(0.336, 0.003, 0.115), "#25356b r0.8", "hand", Vector3(-90, 14, 0))
+	made.text("WHITE. TWO MOVES.", 0.013, Vector3(0.33, 0.003, 0.09), "#25356b r0.8", "serif", Vector3(-90, 14, 0))
+	made.text("NO HURRY.  - 6", 0.013, Vector3(0.336, 0.003, 0.115), "#25356b r0.8", "serif", Vector3(-90, 14, 0))
 	part(made.build(), Vector3.ZERO)
 	_mark = part(Blocks.box_mesh(Vector3(SQUARE, 0.002, SQUARE), "#ffc64a r0.5 g1 a0.6"), Vector3.ZERO)
 	_mark.hide()

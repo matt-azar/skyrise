@@ -6,7 +6,7 @@
 
 [resource]
 resource_name = "plant_red"
-albedo_color = Color(.5, .12, .06, 1)
+albedo_color = Color(0.5, 0.12, 0.06, 1)
 albedo_texture = ExtResource("1")
 metallic = 0.1
 roughness_texture = ExtResource("3")

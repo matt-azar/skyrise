@@ -21,7 +21,7 @@ func _ready() -> void:
 	for i: int in 9:
 		made.box(Vector3(0.2, 0.012, 0.8), Vector3(-0.88 + i * 0.22, 1.29, 0), "#7a5a38 r0.8")
 	for i: int in 3: # Read from below, with the head at -X.
-		made.text(WRITING[writing][i], 0.075, Vector3(-0.32 + i * 0.13, 1.281, 0), "#2c1c10 r0.9", "typed", Vector3(90, 90, 0))
+		made.text(WRITING[writing][i], 0.075, Vector3(-0.32 + i * 0.13, 1.281, 0), "#2c1c10 r0.9", "sign", Vector3(90, 90, 0))
 	part(made.build(), Vector3.ZERO)
 	_station = station("Lie down", "[Esc]  Get up", Vector3(0.6, 0.3, 0.6), Vector3(-0.66, 0.72, 0.16), Vector3(-0.56, 0.78, 0), Vector3(-0.17, 1.28, 0))
 	_station.field_of_view = 82.0

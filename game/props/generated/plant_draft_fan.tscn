@@ -1,7 +1,8 @@
 [gd_scene format=4]
 
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/basement/plant/hum.gd" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/plant_enamel.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/basement/plant/hum.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_7923a52875"]
 resource_name = "#151716 r0.42"
@@ -38,6 +39,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 420,
 "index_data": PackedByteArray("AAABAAIAAQADAAIAAQAEAAMABAAFAAMABAAGAAUABgAHAAUABgAIAAcACAAJAAcACgALAAwACwANAAwACwAOAA0ADgAPAA0ADgAQAA8AEAARAA8AEAASABEAEgATABEAEgAUABMAFAAVABMAFAAWABUAFgAXABUAFgAYABcAGAAZABcAGAAaABkAGgAbABkAHAAdAB4AHQAfAB4AHQAgAB8AIAAhAB8AIAAiACEAIgAjACEAIgAkACMAJAAlACMAJAAmACUAJgAnACUAJgAoACcAKAApACcAKAAqACkAKgArACkAKgAsACsALAAtACsALgAvADAALwAxADAALwAyADEAMgAzADEAMgA0ADMANAA1ADMANAA2ADUANgA3ADUANgA4ADcAOAA5ADcAOAA6ADkAOgA7ADkAOgA8ADsAPAA9ADsAPAA+AD0APgA/AD0AQABBAEIAQQBDAEIAQQBEAEMARABFAEMARABGAEUARgBHAEUARgAAAEcAAAACAEcASABJAEoASABLAEkASABMAEsASABNAEwASABOAE0ASABPAE4ASABQAE8ASABRAFAASABSAFEASABTAFIASABUAFMASABVAFQASABWAFUASABXAFYASABYAFcASABZAFgASABaAFkASABbAFoASABcAFsASABdAFwASABeAF0ASABfAF4ASABgAF8ASABhAGAASABiAGEASABjAGIASABkAGMASABlAGQASABmAGUASABnAGYASABoAGcASABKAGgAaQBqAGsAaQBrAGwAaQBsAG0AaQBtAG4AaQBuAG8AaQBvAHAAaQBwAHEAaQBxAHIAaQByAHMAaQBzAHQAaQB0AHUAaQB1AHYAaQB2AHcAaQB3AHgAaQB4AHkAaQB5AHoAaQB6AHsAaQB7AHwAaQB8AH0AaQB9AH4AaQB+AH8AaQB/AIAAaQCAAIEAaQCBAIIAaQCCAIMAaQCDAIQAaQCEAIUAaQCFAIYAaQCGAIcAaQCHAIgAaQCIAIkAaQCJAGoAigCLAIwAiwCNAIwAjgCPAJAAjwCRAJAAkgCTAJQAkwCVAJQAlgCXAJgAlwCZAJgAmgCbAJwAmwCdAJwAngCfAKAAnwChAKAA"),
+"material": ExtResource("ext_2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 162,
@@ -81,7 +83,7 @@ _surfaces = [{
 size = Vector3(1.6, 2.2, 1.5)
 
 [node name="PlantDraftFan" type="StaticBody3D" unique_id=1631829657]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

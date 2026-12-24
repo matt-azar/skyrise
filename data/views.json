@@ -558,7 +558,7 @@
     { "name": "basement_plant_b_gallery_west", "level": -4, "at": [-10.6, 1.67, 14], "yaw": 230, "pitch": -14 },
     { "name": "basement_plant_c_switchboard", "level": -4, "at": [21, 1.67, 25.6], "yaw": -55, "pitch": -4 },
     { "name": "basement_plant_c_desk", "level": -4, "at": [23.4, 1.67, 22.6], "yaw": -90, "pitch": -8 },
-    { "name": "basement_plant_d_boilers", "level": -5, "at": [-30.6, 1.67, 31], "yaw": 25, "pitch": 8 },
+    { "name": "basement_plant_d_boilers", "level": -5, "at": [-28, 1.67, 23.5], "yaw": 38, "pitch": 8 },
     { "name": "basement_plant_d_boiler", "level": -5, "at": [-32.6, 1.67, 6.6], "yaw": 75, "pitch": 0 },
     { "name": "basement_plant_d_boilers_up", "level": -4, "at": [-33, 1.67, 32], "yaw": 10, "pitch": -16 },
     { "name": "basement_plant_e_coal", "level": -4, "at": [-33, 1.67, -9], "yaw": 30, "pitch": -22 },

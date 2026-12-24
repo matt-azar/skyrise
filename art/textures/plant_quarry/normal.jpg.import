@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dd7hwik06dxlp"
-path="res://.godot/imported/normal.jpg-52af3a1975f5decd84da297cdf1af601.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-52af3a1975f5decd84da297cdf1af601.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/plant_quarry/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-52af3a1975f5decd84da297cdf1af601.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-52af3a1975f5decd84da297cdf1af601.s3tc.ctex"]
 
 [params]
 

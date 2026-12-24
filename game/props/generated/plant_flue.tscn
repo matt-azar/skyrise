@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Material" path="res://art/materials/plant_iron.tres" id="ext_1"]
+
 [sub_resource type="StandardMaterial3D" id="paint_a3c8ea64af"]
 resource_name = "#54585a r0.5 m0.6"
 albedo_color = Color(0.32941177, 0.34509805, 0.3529412, 1)
@@ -14,6 +16,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
