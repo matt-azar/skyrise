@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9b60b8695bb3c3f42c0c11c315bb8973 as bce7bfd88e2991d2ab916a85a5d4249e
+
+[ext_resource type="Script" path="res://game/props/yellow/switch.gd" id="ext_1"]
+
+[node name="YellowSwitch" type="StaticBody3D" unique_id=2108726626]
+script = ExtResource("ext_1")

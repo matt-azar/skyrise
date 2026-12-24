@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d65b3ce544dd50c4c30d4d4db34a4353 as 0416e619ef71be333f64a8e52084f98b
+
+[ext_resource type="Script" path="res://game/props/suburb/blank_door.gd" id="ext_1"]
+
+[node name="SuburbBlankDoor" type="StaticBody3D" unique_id=402313187]
+script = ExtResource("ext_1")

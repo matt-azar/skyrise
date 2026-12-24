@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1a6ade7822ff8f8b7c0972285bb26f5b as bb3c27da86d565f60c8a52d640ca82fb
+
+[ext_resource type="Script" path="res://game/props/school/desks.gd" id="ext_1"]
+
+[node name="SchoolDesks" type="StaticBody3D" unique_id=1191467702]
+script = ExtResource("ext_1")

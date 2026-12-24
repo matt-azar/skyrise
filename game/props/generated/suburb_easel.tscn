@@ -1,0 +1,33 @@
+[gd_scene format=3]
+; built from 8aadbfdb910315709f29b50cdaeab372 as 9824220888336f925bf40fd2e216e59b
+
+[ext_resource type="Script" path="res://game/props/suburb/label.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_cba84b6562"]
+resource_name = "#f4f1e6 r0.5"
+albedo_color = Color(0.95686275, 0.94509804, 0.9019608, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(10, 31)
+material = SubResource("paint_cba84b6562")
+add_uv2 = true
+size = Vector3(0.62, 0.95, 0.024999999)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.62, 1, 0.3)
+
+[node name="SuburbEasel" type="StaticBody3D" unique_id=772664433]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0.53499997, 0.1)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0.53499997, -0.1)
+mesh = SubResource("box_1")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("box_2")

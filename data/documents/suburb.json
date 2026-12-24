@@ -1,0 +1,424 @@
+{
+  "letter_4": {
+    "name": "Letter for C. Alder",
+    "style": "typed",
+    "size": [
+      0.19,
+      0.25
+    ],
+    "pages": [
+      [
+        {
+          "small": "Mr. or Ms. C. Alder\n4 Larkspur Court"
+        },
+        {
+          "gap": 24
+        },
+        {
+          "text": "Dear C. Alder,"
+        },
+        {
+          "text": "Thank you for visiting us. We are glad you have decided to stay."
+        },
+        {
+          "text": "Your new address is on the next envelope."
+        },
+        {
+          "gap": 24
+        },
+        {
+          "hand": "Evening Acres Homes"
+        }
+      ]
+    ]
+  },
+  "letter_6": {
+    "name": "Letter for C. Alder",
+    "style": "typed",
+    "size": [
+      0.19,
+      0.25
+    ],
+    "pages": [
+      [
+        {
+          "small": "C. Alder\n6 Larkspur Court"
+        },
+        {
+          "gap": 24
+        },
+        {
+          "text": "Dear C. Alder,"
+        },
+        {
+          "text": "This is your water bill."
+        },
+        {
+          "text": "Water used this month: some."
+        },
+        {
+          "text": "Amount due: nothing. The water goes round."
+        },
+        {
+          "gap": 24
+        },
+        {
+          "small": "Please do not pay twice, as you did last month."
+        }
+      ]
+    ]
+  },
+  "letter_8": {
+    "name": "Letter for C. Alder",
+    "style": "letter",
+    "size": [
+      0.19,
+      0.25
+    ],
+    "pages": [
+      [
+        {
+          "small": "C. Alder\n8 Larkspur Court"
+        },
+        {
+          "gap": 24
+        },
+        {
+          "hand": "Dear neighbor,"
+        },
+        {
+          "hand": "We heard your telephone again. It is nice that somebody calls."
+        },
+        {
+          "hand": "Come by any time. We are just across the street, in the same house."
+        },
+        {
+          "gap": 24
+        },
+        {
+          "hand": "C. Alder, No. 6"
+        }
+      ]
+    ]
+  },
+  "letter_10": {
+    "name": "Letter for C. Alder",
+    "style": "typed",
+    "size": [
+      0.19,
+      0.25
+    ],
+    "pages": [
+      [
+        {
+          "small": "C. Alder\n10 Larkspur Court"
+        },
+        {
+          "gap": 24
+        },
+        {
+          "text": "Dear C. Alder,"
+        },
+        {
+          "text": "We are sorry the back of your house is late."
+        },
+        {
+          "text": "Many of our owners find they do not use the back."
+        },
+        {
+          "gap": 24
+        },
+        {
+          "hand": "Evening Acres Homes"
+        }
+      ]
+    ]
+  },
+  "brochure": {
+    "name": "Evening Acres brochure",
+    "style": "letter",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "EVENING ACRES"
+        },
+        {
+          "text": "Homes for the best hour of the day"
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Larkspur Court is a quiet street with no through traffic, and no through."
+        },
+        {
+          "text": "Every home is The Hollis. It has three bedrooms, one and a half baths and a front door."
+        },
+        {
+          "gap": 24
+        },
+        {
+          "small": "Also available: The Hollis, turned around."
+        }
+      ],
+      [
+        {
+          "title": "Why evening?"
+        },
+        {
+          "text": "In the morning a house looks like work. At noon it looks like a photograph. We asked, and people said they feel at home at ten to seven."
+        },
+        {
+          "text": "So it is ten to seven."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "The sky is hand painted. Please do not lean on it."
+        }
+      ]
+    ]
+  },
+  "contract": {
+    "name": "Purchase agreement",
+    "style": "typed",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "PURCHASE AGREEMENT"
+        },
+        {
+          "text": "The buyer agrees to buy The Hollis at No. ____, Larkspur Court."
+        },
+        {
+          "text": "The buyer has seen the house, or one exactly like it."
+        },
+        {
+          "text": "The buyer will leave one lamp on."
+        },
+        {
+          "line": true
+        },
+        {
+          "small": "Buyer"
+        },
+        {
+          "hand": "C. Alder"
+        },
+        {
+          "small": "Seller"
+        },
+        {
+          "hand": "C. Alder"
+        },
+        {
+          "small": "Witness"
+        },
+        {
+          "hand": "C. Alder"
+        }
+      ]
+    ]
+  },
+  "sold": {
+    "name": "Sales ledger",
+    "style": "plain",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "SOLD"
+        },
+        {
+          "text": "No. 4     Not for sale"
+        },
+        {
+          "text": "No. 6     C. Alder"
+        },
+        {
+          "text": "No. 8     C. Alder"
+        },
+        {
+          "text": "No. 10    C. Alder (front only)"
+        },
+        {
+          "text": "No. 12    C. Alder (when dry)"
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Lovely person. Never see them."
+        }
+      ]
+    ]
+  },
+  "plan": {
+    "name": "Plan of The Hollis",
+    "style": "blueprint",
+    "size": [
+      0.42,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "THE HOLLIS   No. 12"
+        },
+        {
+          "text": "Same as No. 6, turned around."
+        },
+        {
+          "text": "Same as No. 8."
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Frame: up"
+        },
+        {
+          "text": "Walls: ordered"
+        },
+        {
+          "text": "Lamp in side bedroom: already on. Find out how."
+        },
+        {
+          "small": "Sheet 1 of 1"
+        }
+      ]
+    ]
+  },
+  "schedule": {
+    "name": "Sky schedule",
+    "style": "plain",
+    "size": [
+      0.21,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "SKY"
+        },
+        {
+          "text": "Dawn: only on request."
+        },
+        {
+          "text": "Noon: for photographs."
+        },
+        {
+          "text": "Evening: always."
+        },
+        {
+          "text": "Night: bulbs 14, 60 and 212 are out. Leave them. People have named them."
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Last switch: we do not know. It was wired when we came."
+        },
+        {
+          "small": "Do not whistle back here. They can hear it on the lawn."
+        }
+      ]
+    ]
+  },
+  "mower": {
+    "name": "Note on the pegboard",
+    "style": "note",
+    "size": [
+      0.13,
+      0.13
+    ],
+    "pages": [
+      [
+        {
+          "hand": "Three pulls."
+        },
+        {
+          "hand": "The grass is new every week. Mow it anyway. They like the sound."
+        }
+      ]
+    ]
+  },
+  "note_kitchen": {
+    "name": "Note on the counter",
+    "style": "note",
+    "size": [
+      0.12,
+      0.12
+    ],
+    "pages": [
+      [
+        {
+          "hand": "Dinner is on the table."
+        },
+        {
+          "hand": "Back at ten to seven."
+        }
+      ]
+    ]
+  },
+  "note_dog": {
+    "name": "Card on the fence",
+    "style": "note",
+    "size": [
+      0.13,
+      0.13
+    ],
+    "pages": [
+      [
+        {
+          "hand": "BISCUIT is friendly."
+        },
+        {
+          "hand": "Fill the bowl if it is empty. It is always empty."
+        }
+      ]
+    ]
+  },
+  "homework": {
+    "name": "Homework",
+    "style": "letter",
+    "size": [
+      0.2,
+      0.26
+    ],
+    "pages": [
+      [
+        {
+          "hand": "My Street"
+        },
+        {
+          "gap": 24
+        },
+        {
+          "hand": "There are four houses on my street. Ours is the one with the light on."
+        },
+        {
+          "hand": "My window looks at the sky. If I open the blind it is the wrong way up and it has cars in it."
+        },
+        {
+          "gap": 24
+        },
+        {
+          "stamp": "SEE ME"
+        }
+      ]
+    ]
+  }
+}

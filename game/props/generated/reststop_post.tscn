@@ -1,0 +1,26 @@
+[gd_scene format=3]
+; built from 0595d1e4841edaefefca7092eba07fa9 as e8076595bf827e91fad94d386085368e
+
+[sub_resource type="StandardMaterial3D" id="paint_571177bc0e"]
+resource_name = "#d9dfdc r0.45"
+albedo_color = Color(0.8509804, 0.8745098, 0.8627451, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 82)
+material = SubResource("paint_571177bc0e")
+add_uv2 = true
+size = Vector3(0.099999994, 3.75, 0.099999994)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.099999994, 3.75, 0.099999994)
+
+[node name="ReststopPost" type="StaticBody3D" unique_id=1913858654]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 0)
+shape = SubResource("box_2")

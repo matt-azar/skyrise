@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e7b8df4a5c5593e19ceb512ef81d625f as af2a5d01f293781faf319082fb46058d
+
+[ext_resource type="Script" path="res://game/props/gym/baths_cart.gd" id="ext_1"]
+
+[node name="GymBathsMop" type="StaticBody3D" unique_id=2113703615]
+script = ExtResource("ext_1")

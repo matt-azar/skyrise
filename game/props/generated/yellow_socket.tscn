@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f86878d194832a50c1111dd7729288c3 as 541c67cd8f71cd102e5e63b611767546
+
+[ext_resource type="Script" path="res://game/props/yellow/socket.gd" id="ext_1"]
+
+[node name="YellowSocket" type="StaticBody3D" unique_id=2099013913]
+script = ExtResource("ext_1")

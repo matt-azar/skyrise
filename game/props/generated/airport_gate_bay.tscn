@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f9a06c92d772778ac30c755a3efe58c0 as 78feb8cfabb4dc6131d902ebd53f310b
+
+[ext_resource type="Script" path="res://game/props/airport/airport_gate_bay.gd" id="ext_1"]
+
+[node name="AirportGateBay" type="StaticBody3D" unique_id=1130715378]
+script = ExtResource("ext_1")

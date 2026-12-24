@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 40271bd2125f89ba0e781a1652b93781 as 8e84dd3865e511a77814dfc3f9321e13
+
+[ext_resource type="Script" path="res://game/props/airport/airport_walkway.gd" id="ext_1"]
+
+[node name="AirportWalkway" type="StaticBody3D" unique_id=310152373]
+script = ExtResource("ext_1")

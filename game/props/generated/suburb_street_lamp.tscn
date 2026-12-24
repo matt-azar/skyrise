@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from fb6b9bab88bcc3b62df57b6d0527f854 as fdc3c02f773642b685b712b494690a8b
+
+[ext_resource type="Script" path="res://game/props/suburb/lantern.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.16, 3, 0.16)
+
+[node name="SuburbStreetLamp" type="StaticBody3D" unique_id=1892757256]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("box_1")

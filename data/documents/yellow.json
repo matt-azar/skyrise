@@ -1,0 +1,18 @@
+{
+  "brochure": {"name": "brochure", "style": "plain", "paper": "f1e6bf", "accent": "8a5a1c", "ink": "3a2f1e", "size": [0.2, 0.28], "pages": [
+    [{"title": "THIRTEEN", "points": 100, "center": true}, {"text": "A whole floor. All of it available.", "center": true}, {"gap": 40}, {"line": true}, {"gap": 10}, {"text": "11,900 square feet, or 12,600, depending."}, {"text": "Generous ceilings. Neutral walls. Carpet throughout."}, {"text": "Walls can be moved to suit the tenant."}, {"gap": 20}, {"small": "Shown by appointment. If nobody comes, please begin without us."}],
+    [{"title": "YOUR SUITE", "points": 60}, {"line": true}, {"columns": [["Offices", "as needed"], ["Windows", "none to clean"], ["Parking", "elsewhere"], ["Previous tenants", "none"], ["Other tenants", "none"], ["Quiet hours", "all"]]}, {"gap": 20}, {"text": "Questions we are often asked"}, {"small": "Is there a thirteenth floor? You are on it."}, {"small": "Was that door there before? Yes."}, {"small": "Is someone else here? The guest book is by the entrance."}]
+  ]},
+  "memo": {"name": "memo", "style": "typed", "size": [0.21, 0.28], "pages": [
+    [{"small": "TO: Maintenance     FROM: Leasing"}, {"title": "13", "points": 60}, {"line": true}, {"text": "The partitions on this floor are to stay where they are on the plan until a tenant asks."}, {"text": "We have checked with the crew. The crew says it has not been up."}, {"text": "Please find out who has been up."}, {"gap": 12}, {"hand": "Not us. We don't have a 13 on our panel."}]
+  ]},
+  "notice": {"name": "notice", "style": "plain", "paper": "efe4c0", "ink": "3a2f1e", "accent": "8a5a1c", "size": [0.28, 0.2], "pages": [
+    [{"title": "THIS SPACE AVAILABLE", "center": true, "points": 56}, {"text": "Also the next one.", "center": true, "points": 40}]
+  ]},
+  "lights": {"name": "note by the switch", "style": "note", "size": [0.12, 0.12], "pages": [
+    [{"hand": "Last one out, please get the lights.", "points": 72}, {"gap": 10}, {"hand": "Which ones?", "points": 72, "color": "a03028"}]
+  ]},
+  "journal": {"name": "open notebook", "style": "letter", "size": [0.21, 0.27], "pages": [
+    [{"title": "The good room", "points": 50}, {"line": true}, {"text": "Found it by going on after it was sensible to turn back."}, {"text": "Lamp was on. Chair was warm. Stayed until I noticed I wasn't listening for anything."}, {"text": "Shut the door behind me so it would keep."}, {"gap": 14}, {"small": "The rest of the pages are blank, and have been read."}]
+  ]}
+}

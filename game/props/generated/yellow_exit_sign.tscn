@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f299833b5efd22dc4855006ae184ec28 as 3b09b279c3293ce5f7e125efdba6cf90
+
+[ext_resource type="Script" path="res://game/props/yellow/exit_sign.gd" id="ext_1"]
+
+[node name="YellowExitSign" type="StaticBody3D" unique_id=228942395]
+script = ExtResource("ext_1")

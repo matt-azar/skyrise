@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 586c83810fc5393b948b48b8b007a28f as 155f23b1ffe4815423588780b82dee0d
+
+[ext_resource type="Script" path="res://game/props/airport/airport_xray.gd" id="ext_1"]
+
+[node name="AirportXray" type="StaticBody3D" unique_id=154773337]
+script = ExtResource("ext_1")

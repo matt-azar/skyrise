@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0f8f2f6ab252a2ce0194e88def648542 as 31227a6b024d004895e4840f20f18175
+
+[ext_resource type="Script" path="res://game/props/airport/airport_poster.gd" id="ext_1"]
+
+[node name="AirportPoster" type="StaticBody3D" unique_id=728443410]
+script = ExtResource("ext_1")

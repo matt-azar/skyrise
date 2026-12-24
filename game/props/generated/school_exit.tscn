@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3289054c448c0530953e63f5e23398e1 as 53adb59674a392f023b8130d67b87bcc
+
+[ext_resource type="Script" path="res://game/props/school/exit.gd" id="ext_1"]
+
+[node name="SchoolExit" type="StaticBody3D" unique_id=686914006]
+script = ExtResource("ext_1")

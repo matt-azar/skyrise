@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ac51637fffd25ea8f33462f7b3dffdc4 as 048a60e1d0a967ea4c1fc59e9e7c8cfe
+
+[ext_resource type="Script" path="res://game/props/suburb/moving_box.gd" id="ext_1"]
+
+[node name="SuburbMovingBox" type="StaticBody3D" unique_id=591336864]
+script = ExtResource("ext_1")
