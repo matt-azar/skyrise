@@ -23,6 +23,7 @@ const BASEBOARD := Vector2(0.09, 0.012) # Height, and depth out from the wall.
 const FRAME := Vector2(0.05, 0.09) # Width and depth of a window's bars.
 const WIDE_WINDOW := 2.0 # Wider windows get a bar down the middle.
 const MERGED_TEXEL := 0.05 # Lightmap detail for merged props, in metres.
+const ENLARGED := 20.0 # How much larger thin parts are while they are unwrapped.
 const NOTHING := "none" # The material of a part that is solid but unseen.
 const SILL := Vector2(0.03, 0.05) # Height, and depth out from the wall.
 const RISER := 0.178 # About how high one stair is.
@@ -258,6 +259,8 @@ func _merge(root: Node3D, kind: String) -> void:
 		var arrays := part.mesh.surface_get_arrays(0)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 			arrays[extra] = null
+		if arrays[Mesh.ARRAY_INDEX] == null: # Or it would be dropped beside parts that have them.
+			arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
 		var plain := ArrayMesh.new()
 		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		tools[material].append_from(plain, 0, part.transform)
@@ -266,7 +269,7 @@ func _merge(root: Node3D, kind: String) -> void:
 	var merged := ArrayMesh.new()
 	for material: Material in tools:
 		tools[material].commit(merged)
-	merged.lightmap_unwrap(Transform3D.IDENTITY, MERGED_TEXEL)
+	merged = _with_light_uvs(merged)
 	_meshes.clear()
 	_meshes["merged " + kind] = merged
 	var model := Blocks.add_mesh(root, "Model", merged, Vector3.ZERO)
@@ -849,8 +852,50 @@ func _turned_mesh(shape: String, part: Dictionary, size: Vector3) -> Mesh:
 				mesh = Shapes.lathe(outline, material, int(part.get("sides", 24)))
 			else:
 				mesh = Shapes.prism(outline, size.z, material)
-	mesh.lightmap_unwrap(Transform3D.IDENTITY, MERGED_TEXEL)
-	return mesh
+	return _with_light_uvs(mesh)
+
+
+## Gives a mesh its second UV set, for baked light. Unwrapping throws away every
+## triangle with an edge shorter than about 0.35 mm, so thin wires would vanish.
+## A mesh that would lose something you can see is unwrapped as if it were larger.
+func _with_light_uvs(mesh: ArrayMesh) -> ArrayMesh:
+	var made := mesh.duplicate() as ArrayMesh
+	made.lightmap_unwrap(Transform3D.IDENTITY, MERGED_TEXEL)
+	if _keeps(made, mesh):
+		return made
+	made = mesh.duplicate() as ArrayMesh
+	made.lightmap_unwrap(Transform3D.IDENTITY.scaled(Vector3.ONE * ENLARGED), MERGED_TEXEL * ENLARGED)
+	return made
+
+
+## True if every surface still has nearly all of its area.
+func _keeps(after: ArrayMesh, before: ArrayMesh) -> bool:
+	if after.get_surface_count() != before.get_surface_count():
+		return false
+	for i: int in before.get_surface_count():
+		if _corners(after, i).size() != _corners(before, i).size() and _area(after, i) < _area(before, i) * 0.99:
+			return false
+	return true
+
+
+## The corners of a surface's triangles, three for each.
+func _corners(mesh: ArrayMesh, surface: int) -> PackedVector3Array:
+	var arrays := mesh.surface_get_arrays(surface)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	if arrays[Mesh.ARRAY_INDEX] == null:
+		return points
+	var corners := PackedVector3Array()
+	for i: int in arrays[Mesh.ARRAY_INDEX] as PackedInt32Array:
+		corners.append(points[i])
+	return corners
+
+
+func _area(mesh: ArrayMesh, surface: int) -> float:
+	var corners := _corners(mesh, surface)
+	var area := 0.0
+	for i: int in range(0, corners.size(), 3):
+		area += (corners[i + 1] - corners[i]).cross(corners[i + 2] - corners[i]).length() / 2.0
+	return area
 
 
 func _box(parent: Node3D, id: String, size: Vector3, at: Vector3, material: String, solid := true) -> void:
