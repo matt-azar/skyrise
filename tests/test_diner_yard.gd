@@ -53,14 +53,14 @@ func test_diner_yard_rides() -> void:
 	await wait_until(func() -> bool: return slide.state == DinerYardSlide.SITTING, 15.0, "the top")
 	slide.go()
 	await wait_until(func() -> bool: return not slide.seat.in_use(), 15.0, "the bottom")
-	await settle()
+	await physics_frames(60)
 	var at := slide.to_local(game.player.global_position)
 	check(at.z > 2.8 and absf(at.y) < 0.2, "the slide ends at %s" % at)
 	var rocket := _prop("YardRocket") as DinerYardRocket
 	_stand(rocket, Vector3(1.0, 0, 0.2))
-	await use(rocket.station_, "Comet Jr.")
+	await use(rocket.station_, "Moon Shot")
 	check(rocket.left > 1.0, "the rocket does not start")
-	await game.player.station.leave()
+	await _leave()
 
 
 func test_diner_yard_sand() -> void:
@@ -97,11 +97,11 @@ func test_diner_yard_satellite_is_timed() -> void:
 		await settle()
 	equal(watch.count_good(), 3, "good marks")
 	check(news.any(func(one: Array) -> bool: return one[0] == &"satellite" and one[1].up == true), "nobody was told")
-	check(watch.may_come_out(), "the stars won't come out")
+	check(watch.may_come_out() and not watch.is_dark, "the stars come out at the telescope, or never")
 	scopes.aim_at(DinerMoonwatch.middle_of(DinerMoonwatch.stars().constellations[0]))
 	await wait_until(func() -> bool: return watch.constellations.size() == 1, 5.0, "a constellation")
 	await _comes_back(watch, func() -> bool: return watch.count_good() == 3 and watch.constellations.size() == 1)
-	await game.player.station.leave()
+	await _leave()
 
 
 func test_diner_yard_stars_come_out() -> void:
@@ -115,7 +115,7 @@ func test_diner_yard_stars_come_out() -> void:
 		watch.sight(one.id)
 	await use(swings.seats[0], "the swing")
 	game.player.pitch = 0.9
-	swings.seats[0]._turn(Vector2(0, -400))
+	swings.seats[0]._turn(Vector2(0, 0.8))
 	await wait_until(func() -> bool: return watch.is_dark, 12.0, "the signs to go dark")
 	await wait_until(func() -> bool: return watch.starlight() > 6.0, 12.0, "the stars")
 	check(world.environment != before, "the picture stays bright")
@@ -144,7 +144,7 @@ func test_diner_yard_radio() -> void:
 	await wait_until(func() -> bool: return radio.strength("beep") > 0.5, 40.0, "the beep")
 	radio.write_down()
 	equal(radio.logged.size(), 2, "stations written down")
-	await game.player.station.leave()
+	await _leave()
 	await _comes_back(radio, func() -> bool: return radio.logged.size() == 2 and radio.is_on)
 	_stand(radio, Vector3(0.45, 0, 0.9))
 	await use(radio.get_node(^"Card") as Interactable, "the log card")
@@ -162,8 +162,8 @@ func test_diner_yard_office() -> void:
 	await _comes_back(safe, func() -> bool: return safe.is_unlocked and safe.is_open)
 	await settle()
 	var desk := _prop("YardDesk")
-	_stand(desk, Vector3(0.1, 0, 1.4))
 	var drawer := desk.find_child("Drawer1", true, false) as Interactable
+	_stand(desk, Vector3(desk.to_local(drawer.global_position).x, 0, 1.1))
 	check(drawer != null, "no first drawer")
 	await use(drawer, "a drawer")
 	check(desk.call(&"capture") != null, "drawers are forgotten")
@@ -177,7 +177,7 @@ func test_diner_yard_office() -> void:
 		if puzzle.at <= 6 and "SPUTNIK"[puzzle.at] == letter:
 			puzzle.write(letter)
 	check(puzzle.is_solved, "SPUTNIK does not fit: %s" % str(puzzle.letters))
-	await game.player.station.leave()
+	await _leave()
 	await _comes_back(puzzle, func() -> bool: return puzzle.is_solved)
 	var model := _prop("YardModel") as DinerYardModel
 	_stand(model, Vector3(0, 0, 1.0))
@@ -204,7 +204,7 @@ func test_diner_yard_store_room() -> void:
 		await use(there.find_child(one[1], true, false) as Interactable, one[1])
 	var ladder := _prop("YardLadder")
 	_stand(ladder, Vector3(0, 0, 1.1))
-	await use(ladder.find_children("*", "Seat", true, false)[0] as Interactable, "the ladder")
+	await use(ladder.find_children("*", "PierSeat", true, false)[0] as Interactable, "the ladder")
 
 
 func test_diner_yard_telephones() -> void:
@@ -218,25 +218,25 @@ func test_diner_yard_telephones() -> void:
 	await press(&"fire")
 	await _dial(booth, "8463")
 	await wait_until(func() -> bool: return booth._voice.is_speaking(), 15.0, "the time")
-	await game.player.station.leave()
+	await _leave()
 	await settle()
 	await use(booth.station_, "the booth's telephone")
 	await press(&"fire")
 	await _dial(booth, "2663")
 	await wait_until(func() -> bool: return wall.is_ringing, 10.0, "the diner's telephone to ring")
-	await game.player.station.leave()
+	await _leave()
 	await settle()
 	check(not wall.is_ringing, "it rings on after hanging up")
 	booth.ring("back_1")
 	_stand(booth, Vector3(0, 0, 0.7))
 	await use(booth.station_, "the ringing telephone")
 	check(not booth.is_ringing, "it rings on after answering")
-	await game.player.station.leave()
+	await _leave()
 	_stand(wall, Vector3(0, 0, 0.8))
 	await use(wall.station_, "the diner's telephone")
 	await _dial(wall, "7464")
 	await wait_until(func() -> bool: return wall._call_back, 5.0, "the tone")
-	await game.player.station.leave()
+	await _leave()
 	await wait_until(func() -> bool: return wall.is_ringing, 8.0, "it to ring back")
 	await _comes_back(wall, func() -> bool: return int(wall._calls["7464"]) == 1)
 
@@ -246,7 +246,7 @@ func test_diner_yard_blanket_and_night() -> void:
 	var blanket := _prop("YardBlanket") as DinerYardBlanket
 	_stand(blanket, Vector3(1.05, 0, 0.7))
 	await use(blanket.get_node(^"Notebook") as Interactable, "Ruthie's notebook")
-	await game.player.station.leave()
+	await _leave()
 	var log_ := _prop("YardLog")
 	_stand(log_, Vector3(0, 0, 1.1))
 	await use(log_.find_children("*", "PropStation", true, false)[0] as Interactable, "the station log")
@@ -265,6 +265,13 @@ func _comes_back(prop: Node, is_right: Callable) -> void:
 	prop.call(&"restore", saved)
 	await settle()
 	check(is_right.call(), "%s comes back different from %s" % [prop.name, str(saved)])
+
+
+func _leave() -> void:
+	if game.player.station != null:
+		await game.player.station.leave()
+	await wait_until(func() -> bool: return game.player.station == null and not game.player.frozen, 5.0, "stepping away")
+	await physics_frames(60) # The view glides back to the eyes.
 
 
 func _hold(which: StringName) -> void:

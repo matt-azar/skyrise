@@ -27,7 +27,7 @@ func _ready() -> void:
 	remember()
 	for i: int in 7:
 		letters[i] = HERS.get(Vector2i(i, ROW), "")
-	_sheet = DinerYard.page(self, PIXELS, Vector2(0.2, 0.2516), Vector3(0, 0.004, 0), Vector3(-90, 0, 0), _paint, 0.16)
+	_sheet = DinerYard.page(self, PIXELS, Vector2(0.2, 0.2516), Vector3(0, 0.0055, 0), Vector3(-90, 0, 0), _paint, 0.16)
 	var pencil := BowlingAssembly.new()
 	pencil.cylinder(0.0038, 0.15, Vector3(0.13, 0.005, 0.02), "#e0b040 r0.5", Vector3(90, 14, 0), 6)
 	pencil.cylinder(0.004, 0.012, Vector3(0.149, 0.005, 0.1), "#c06a6a r0.8", Vector3(90, 14, 0), 8)

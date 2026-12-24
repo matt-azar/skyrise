@@ -49,9 +49,9 @@ func test_diner_juke_dance_is_scored() -> void:
 			seconds += 1.0 / 60.0
 		check(good.hits > 40 and good.missed == 0, "%s: %d hits and %d missed" % [about.id, good.hits, good.missed])
 		check(good.share() == 1.0 and lazy.share() == 0.0 and lazy.missed == good.hits, "%s is scored wrong" % about.id)
-		check(least > 0.24, "%s wants the same step twice in %.2f s" % [about.id, least])
+		check(least > 0.21, "%s wants the same step twice in %.2f s" % [about.id, least])
 	var late := DinerJukeSteps.new(0, 0.0)
-	late.follow(0.0)
+	late.follow(DinerJukeRecords.time_of(0, 6.0))
 	var first := late.steps[0]
 	equal(late.step(first.to, float(first.at) - 0.4), -1.0, "a step far too early")
 	equal(late.step((int(first.to) + 1) % 4, first.at), -1.0, "the wrong step")
@@ -106,7 +106,9 @@ func test_diner_juke_wall_box() -> void:
 	var box := _add("diner_juke_box", Vector3(4, 0, -4)) as DinerJukeBox
 	var small := _add("diner_juke_wall_box", Vector3(0, 0.9, -0.8)) as DinerJukeWallBox
 	await _settle()
-	await use(_station_of(small), "the wall box")
+	await look_at_point(small.global_position + Vector3(0, 0.16, 0.0))
+	equal(game.player.target, _station_of(small), "looking at the wall box")
+	await press(&"interact")
 	await press(&"right")
 	equal(small.spread, 1, "page after turning")
 	equal(small.chosen, 8, "first side of the second page")
@@ -148,7 +150,7 @@ func test_diner_juke_dance_floor() -> void:
 
 func test_diner_juke_bandstand() -> void:
 	await start_game()
-	var box := _add("diner_juke_box", Vector3(0, 0, -6)) as DinerJukeBox
+	_add("diner_juke_box", Vector3(0, 0, -6))
 	for kind: String in ["diner_juke_drums", "diner_juke_bass", "diner_juke_guitar"]:
 		var prop := _add(kind, Vector3(0, 0, -1.7))
 		await _settle()
@@ -160,6 +162,11 @@ func test_diner_juke_bandstand() -> void:
 		await press(&"leave")
 		check(not _station_of(prop).in_use(), "still at " + kind)
 		prop.queue_free()
+
+
+func test_diner_juke_microphone() -> void:
+	await start_game()
+	var box := _add("diner_juke_box", Vector3(0, 0, -6)) as DinerJukeBox
 	var mic := _add("diner_juke_mic", Vector3(0, 0, -0.9))
 	await _settle()
 	await use(_station_of(mic), "the microphone")

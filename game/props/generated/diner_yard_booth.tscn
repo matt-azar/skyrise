@@ -1,7 +1,7 @@
 [gd_scene format=4]
-; built from 41f5946a0e946e5cbbc83426833c5e04 as 105b9db2f530a7e254fbb6d455f3a52e
+; built from 5b014e123ae9e6a87be60eaaeef12b45 as 6974194a94d3edf092d881b503a76fbd
 
-[ext_resource type="Material" path="res://art/materials/diner_stainless.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_56e36781cd"]
 resource_name = "#8a8f90 r0.5 m0.5"

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from fc429ea761f4ebccaf7d8ae87efc4d76 as ec21bc94a0e7183c4883a001660a6366
+; built from d33c4a16cf1295f5f9034216ba23f42f as c3da23f890b029e32cdc9b4640dd087c
 
 [ext_resource type="Script" path="res://game/props/diner/yard_paints.gd" id="ext_1"]
 
@@ -73,7 +73,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(1.2, 1.62, 0.34)
+size = Vector3(1.2, 1.62, 0.17)
 
 [node name="DinerYardPaintShelf" type="StaticBody3D" unique_id=1762840260]
 script = ExtResource("ext_1")
@@ -82,5 +82,5 @@ script = ExtResource("ext_1")
 mesh = SubResource("box_1")
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, -0.1)
 shape = SubResource("box_2")

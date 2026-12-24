@@ -202,7 +202,7 @@ func _rise() -> void:
 	_tell(&"satellite", {"up": true})
 
 
-func _set() -> void:
+func _track_set() -> void:
 	is_up = false
 	_next = PAUSE
 	_show_satellite(0.0)
@@ -225,7 +225,7 @@ func _process(delta: float) -> void:
 	if is_up:
 		clock += delta
 		if clock >= SECONDS:
-			_set()
+			_track_set()
 		else: # It turns end over end, so it brightens and fades.
 			_show_satellite(smoothstep(0.02, 0.22, way().y) * (0.8 + 0.3 * sin(clock * 1.9)))
 	if _fall_at > 0.0:
@@ -366,7 +366,7 @@ func _watch_eyes(delta: float) -> void:
 	var eye := to_local(camera.global_position)
 	var ahead := -(global_basis.inverse() * camera.global_basis).z
 	var outside := eye.x < 5.0 and eye.y > 0.0 and eye.y < 7.6 and not (absf(eye.x) < 2.6 and eye.z > -3.0 and eye.z < 1.3)
-	_up_for = _up_for + delta if outside and ahead.y > 0.2 and (player.seat != null or player.station != null) else 0.0
+	_up_for = _up_for + delta if outside and ahead.y > 0.2 and _is_settled(player) else 0.0
 	if not outside:
 		_looking = ""
 		return
@@ -389,6 +389,11 @@ func _watch_eyes(delta: float) -> void:
 	_looking = now
 	if _looked >= 0.7:
 		sight(now)
+
+
+## True while somebody sits or lies down, but not while they work at a telescope.
+func _is_settled(player: Player) -> bool:
+	return player.seat != null or (player.station != null and not player.station.get_parent() is DinerYardScopes)
 
 
 ## True if nothing solid is before a point, or before the painted sky on the way to it.

@@ -30,8 +30,8 @@ const RADIUS := 0.0875
 const LABEL := 0.044
 const ARM := Vector3(-0.095, 1.06, 0.078)
 const ARM_LONG := 0.105
-const BOARD_LOW := Vector3(0, 0.541, 0.4025)
-const BOARD_HIGH := Vector3(0, 0.799, 0.3230)
+const BOARD_LOW := Vector3(0, 0.586, 0.3820)
+const BOARD_HIGH := Vector3(0, 0.866, 0.2900)
 ## Where the dining room and the forecourt hear it, from the floor's middle.
 const HALL_SPEAKERS: Array[Vector3] = [Vector3(7.6, 3.1, 3.4), Vector3(7.6, 3.1, 10.6)]
 const OUTSIDE := Vector3(1.0, 3.3, 7.0)
@@ -90,7 +90,7 @@ func _ready() -> void:
 	_make_front()
 	_make_speakers()
 	await FloorManager.breathe(self)
-	_station = station("Choose a record", HINT, Vector3(1.0, 0.95, 0.56), Vector3(0, 0.98, 0.16), Vector3(0, 1.38, 0.98), Vector3(0, 0.885, 0.16))
+	_station = station("Choose a record", HINT, Vector3(1.0, 0.95, 0.56), Vector3(0, 0.98, 0.16), Vector3(0, 1.36, 0.98), Vector3(0, 0.88, 0.16))
 	_station.field_of_view = 54.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(show_cards)
@@ -417,7 +417,7 @@ func _load_record() -> void:
 	for i: int in 3:
 		_lines[i].text = words_on[i]
 		_lines[i].modulate = Color(String(about.ink))
-		var wide := _lines[i].font.get_string_size(words_on[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x * _lines[i].get_meta(&"size")
+		var wide: float = _lines[i].font.get_string_size(words_on[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x * _lines[i].get_meta(&"size")
 		_lines[i].pixel_size = float(_lines[i].get_meta(&"size")) * minf(1.0, float(_lines[i].get_meta(&"room")) / wide)
 	_record.show()
 	_rack(_slot_of(current))
@@ -491,7 +491,7 @@ func press_key(key: int) -> void:
 
 
 func _push(key: int) -> void:
-	sound(SOUND + "key", Vector3(0, 0.84, 0.37), -7.0, randf_range(0.96, 1.04))
+	sound(SOUND + "key", Vector3(0, 0.55, 0.41), -7.0, randf_range(0.96, 1.04))
 	var node := _keys[key]
 	var home: Vector3 = node.get_meta(&"home")
 	var tween := create_tween()
@@ -532,7 +532,12 @@ func _make_glass() -> void:
 	for i: int in STEPS:
 		for index: int in [0, 2, 1, 1, 2, 3]:
 			tool.add_index(i * 2 + index)
-	tool.set_material(Blocks.material("glass"))
+	var glass := StandardMaterial3D.new() # Clearer than window glass, or the works look like fog.
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.albedo_color = Color(0.9, 1.0, 1.0, 0.02)
+	glass.roughness = 0.04
+	glass.metallic_specular = 0.12
+	tool.set_material(glass)
 	part(tool.commit(), Vector3.ZERO)
 	# Two tubes of light run up the front corners and back over the dome's shoulders.
 	_tubes = ShaderMaterial.new()
@@ -644,8 +649,8 @@ func _make_works() -> void:
 func _make_front() -> void:
 	_cards = DinerJukeCards.new()
 	var sheet := QuadMesh.new()
-	sheet.size = Vector2(0.756, 0.258)
-	sheet.material = _cards.lit(_cards.texture(self, Vector2i(1500, 512)))
+	sheet.size = Vector2(0.756, 0.293)
+	sheet.material = _cards.lit(_cards.texture(self, Vector2i(1600, 620)))
 	var up := (BOARD_HIGH - BOARD_LOW).normalized()
 	var board := part(sheet, Vector3.ZERO)
 	board.basis = Basis(Vector3.RIGHT, up, Vector3.RIGHT.cross(up))
@@ -656,14 +661,14 @@ func _make_front() -> void:
 	_pages.margin = 0.07
 	pages = _pages.texture(self, Vector2i(2304, 400))
 	# Twelve keys on a chrome shelf.
-	var slope := Vector3(0, 0.05, -0.047).normalized()
+	var slope := Vector3(0, 0.058, -0.044).normalized()
 	var basis := Basis(Vector3.RIGHT, slope, Vector3.RIGHT.cross(slope))
 	for i: int in 12:
 		var x := (i - 5.5) * 0.058 + (-0.01 if i < 2 else 0.01)
 		var key := part(Blocks.rounded_mesh(Vector3(0.046, 0.044, 0.014), 0.005, "#f6ecd2 r0.3" if i < 2 else "#b3202a r0.25"), Vector3.ZERO)
 		key.visibility_range_end = 9.0
 		key.basis = basis
-		key.position = Vector3(x, 0.838, 0.369) + basis.z * 0.006
+		key.position = Vector3(x, 0.551, 0.412) + basis.z * 0.006
 		key.set_meta(&"home", key.position)
 		var letter := words((DinerJukeRecords.LETTERS + DinerJukeRecords.NUMBERS)[i], 0.031, Vector3(0, 0, 0.0077), Color("23201f") if i < 2 else Color("fff3d6"), "bold", key)
 		letter.visibility_range_end = 6.0

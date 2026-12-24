@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8f1f6e02c088ebcc47b909f89d93ccf6 as 0a87d58106c711f4710bc5c7f4912539
+; built from 6a7e0bc1ba904d8768c5adee6f33f97c as 87d38109f7ac0e1dcac3134dd8721fdb
 
 [ext_resource type="Script" path="res://game/props/diner/yard_shelf.gd" id="ext_1"]
 
@@ -25,7 +25,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(1.8, 2.05, 0.36)
+size = Vector3(1.8, 2.05, 0.18)
 
 [node name="DinerYardShelfA" type="StaticBody3D" unique_id=286526057]
 script = ExtResource("ext_1")
@@ -35,5 +35,5 @@ cartons = PackedStringArray()
 mesh = SubResource("box_1")
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, -0.105)
 shape = SubResource("box_2")

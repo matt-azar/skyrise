@@ -344,13 +344,47 @@ func _move_top(_player: Player) -> void:
 # Going home ---------------------------------------------------------------------------------
 
 
-## True in any of the ten spaces, facing either way.
-func is_well_parked() -> bool:
+## The lot helps a driver in. Rolling slowly into a free space, the car straightens and
+## finds the middle of it, a little with every meter. Driving out is left alone.
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if not drives or not driven() or not engine_on:
+		return
+	# A corner caught on a post gives way too, as long as the driver keeps a foot on the gas.
+	var going := motion.speed if absf(motion.speed) > 0.6 else motion.throttle * 0.6
+	if absf(going) > 0.05:
+		_ease_into_space(absf(going) * delta, signf(going))
+
+
+func _ease_into_space(rolled: float, way: float) -> void:
+	var middle := _nearest_space()
+	var away := middle - global_position
+	var facing := Vector3(global_basis.z.x, 0, global_basis.z.z).normalized()
+	if absf(away.x) > 1.4 or absf(away.z) > 3.6 or absf(facing.z) < 0.7 or away.z * facing.z * way <= 0.0:
+		return
+	for other: Node in get_tree().get_nodes_in_group(&"diner_cars"):
+		if other != self and (other as Node3D).global_position.distance_to(middle) < 2.0:
+			return
+	var straight := Vector3.BACK * signf(facing.z)
+	var turn := clampf(facing.signed_angle_to(straight, Vector3.UP), -0.6 * rolled, 0.6 * rolled)
+	var aside := Vector3(clampf(away.x, -0.5 * rolled, 0.5 * rolled), 0, 0)
+	var to := Transform3D(Basis(Vector3.UP, turn) * global_basis, global_position)
+	if not test_move(to.translated(Vector3.UP * 0.03), aside):
+		to.origin += aside
+	global_transform = to
+
+
+func _nearest_space() -> Vector3:
 	var first := home.origin - Vector3(ACROSS * ((space - 1) % COLUMNS), 0, BACK * float((space - 1) / COLUMNS))
 	var at := global_position - first
 	var column := clampi(roundi(at.x / ACROSS), 0, COLUMNS - 1)
-	var row := clampi(roundi(at.z / BACK), 0, 1)
-	return absf(at.x - column * ACROSS) < 0.75 and absf(at.z - row * BACK) < 1.3 and absf(global_basis.z.normalized().z) > 0.95
+	return first + Vector3(column * ACROSS, 0, clampi(roundi(at.z / BACK), 0, 1) * BACK)
+
+
+## True in any of the ten spaces, facing either way.
+func is_well_parked() -> bool:
+	var away := _nearest_space() - global_position
+	return absf(away.x) < 0.75 and absf(away.z) < 1.3 and absf(global_basis.z.normalized().z) > 0.95
 
 
 func _send_home(_player: Player) -> void:

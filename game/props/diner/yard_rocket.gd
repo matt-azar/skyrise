@@ -1,6 +1,6 @@
 class_name DinerYardRocket
 extends Prop
-## Comet Jr., a ride for a dime. The dime comes back out of the bottom of the box.
+## Moon Shot, a ride for a dime. The dime comes back out of the bottom of the box.
 
 const SECONDS := 26.0
 
@@ -35,10 +35,10 @@ func _ready() -> void:
 	made.tube([Vector3(0, 0.26, -0.24), Vector3(0, 0.51, -0.2)], 0.012, "chrome", 8)
 	part(made.build(), Vector3.ZERO, _rocket)
 	for side: float in [-1.0, 1.0]:
-		words("Comet Jr.", 0.1, Vector3(side * 0.292, 0.12, 0.16), Color("bd2f2c"), "script", _rocket).rotation.y = side * PI / 2.0
+		words("Moon Shot", 0.1, Vector3(side * 0.292, 0.12, 0.16), Color("bd2f2c"), "script", _rocket).rotation.y = side * PI / 2.0
 	words("10¢", 0.085, Vector3(0.0, 0.52, 0.812), Color("f4ecd4"), "round")
 	_music = loop("loop_diner_yard_rocket", Vector3(0, 0.5, 0), -11.0, 18.0)
-	station_ = station("Ride Comet Jr.", "[Space]  Another dime      [Esc]  Climb down", Vector3(0.95, 0.9, 1.5), Vector3(0, 0.8, 0), Vector3(0, 1.72, 0.2), Vector3(0, 1.45, -1))
+	station_ = station("Ride Moon Shot", "[Space]  Another dime      [Esc]  Climb down", Vector3(0.95, 0.9, 1.5), Vector3(0, 0.8, 0), Vector3(0, 1.72, 0.2), Vector3(0, 1.45, -1))
 	station_.began.connect(launch)
 	station_.finished.connect(func() -> void: left = minf(left, 1.4))
 	station_.pressed.connect(func(event: InputEvent) -> void:

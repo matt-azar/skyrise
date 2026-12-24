@@ -4,7 +4,7 @@ shader_type spatial;
 uniform float level = 0.0;
 
 const vec3 PINK = vec3(1.0, 0.10, 0.30);
-const vec3 BUTTER = vec3(1.0, 0.62, 0.16);
+const vec3 BUTTER = vec3(1.0, 0.42, 0.04);
 const vec3 TURQUOISE = vec3(0.03, 0.72, 0.66);
 const vec3 VIOLET = vec3(0.42, 0.13, 0.95);
 
@@ -31,7 +31,8 @@ void fragment() {
 	color = mix(color, PINK, smoothstep(3.1, 3.9, place));
 	float facing = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	float bright = bubbles(UV, 6.0, 0.04, 2.0) + 0.6 * bubbles(UV + vec2(0.37, 0.61), 10.0, 0.022, 3.0);
-	ALBEDO = color * 0.2;
-	ROUGHNESS = 0.06;
-	EMISSION = (color * (0.3 + 0.7 * facing * facing) + (color * 0.5 + 0.5) * bright) * (0.8 + level * 0.8);
+	ALBEDO = color * 0.05;
+	ROUGHNESS = 0.12;
+	SPECULAR = 0.25;
+	EMISSION = (color * (0.3 + 0.7 * facing * facing) + (color * 0.6 + 0.25) * bright) * (1.5 + level * 0.9);
 }

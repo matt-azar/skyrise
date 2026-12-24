@@ -201,6 +201,10 @@ func _tell(text: String) -> void:
 func _process(delta: float) -> void:
 	if _using < 0:
 		return
+	var user := _stations[_using].player
+	if user == null or user.station != _stations[_using]: # Somebody was called away.
+		_step_back()
+		return
 	_on += delta
 	var stick := _stations[_using].stick()
 	if stick != Vector2.ZERO:

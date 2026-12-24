@@ -86,13 +86,13 @@ def jukebox():
         start = (0.105, 0.387 - i * 0.03)
         bow = [[reach + (start[0] - reach) * t / 10, y + (start[1] - y) * (t / 10) ** 2.2, 0.004 * sin(pi * t / 10)] for t in range(11)]
         parts.append(tube(bow, 0.0085 - 0.0012 * i, CHROME, 0, 0, 0.298, sides=8))
-    # The lit board of title strips leans out over the grille, with the keys on a shelf above it
-    board = [[0.25, 0.525], [0.392, 0.525], [0.402, 0.54], [0.322, 0.8], [0.25, 0.8]]
-    parts += [side_view(board, 0.8, 0, TURQUOISE), hit(0.8, 0.3, 0.14, 0, 0.52, 0.31),
-              tube([[-0.4, 0, 0], [0.4, 0, 0]], 0.012, CHROME, 0, 0.53, 0.398, sides=8),
-              side_view([[0.25, 0.8], [0.385, 0.8], [0.392, 0.812], [0.345, 0.862], [0.25, 0.875]], 0.8, 0, CHROME)]
+    # The keys stand on a chrome shelf over the grille, and the lit board of title strips leans back above them
+    board = [[0.25, 0.58], [0.384, 0.58], [0.288, 0.872], [0.25, 0.872]]
+    parts += [side_view(board, 0.8, 0, TURQUOISE), hit(0.8, 0.37, 0.14, 0, 0.51, 0.31),
+              tube([[-0.4, 0, 0], [0.4, 0, 0]], 0.009, CHROME, 0, 0.874, 0.288, sides=8),
+              side_view([[0.25, 0.508], [0.425, 0.508], [0.434, 0.522], [0.39, 0.58], [0.25, 0.58]], 0.8, 0, CHROME)]
     for side in (-1, 1):
-        parts.append(side_view([[0.25, 0.51], [0.4, 0.51], [0.418, 0.535], [0.398, 0.82], [0.35, 0.873], [0.25, 0.885]], 0.022, side * 0.398, CHROME))
+        parts.append(side_view([[0.25, 0.5], [0.428, 0.5], [0.446, 0.522], [0.405, 0.59], [0.304, 0.884], [0.25, 0.89]], 0.022, side * 0.398, CHROME))
     # The coin slot and its card
     parts += [b(0.075, 0.125, 0.014, 0.305, 0.365, 0.288, CHROME, r=0.006), b(0.0045, 0.03, 0.004, 0.322, 0.44, 0.295, INK), b(0.02, 0.012, 0.008, 0.29, 0.392, 0.296, DARK)]
     # Behind the glass: rails for the records, a rail for the carriage, and a hedge of chrome rods
@@ -137,9 +137,16 @@ def dance_floor():
 
 # --- The bandstand and what was left on it
 def stage_outline(inset=0.0):
-    """A corner stage 2.3 deep and 3.6 wide: x is out into the room."""
-    r, w, l = 0.7, 1.15 - inset, 1.8 - inset
-    return [[-1.15, -1.8 + inset * 0], [w - r, -l]] + arc(w - r, -l + r, r, -90, 0, 9) + arc(w - r, l - r, r, 0, 90, 9) + [[-1.15, 1.8]]
+    """A corner stage 2.6 deep and 3.6 wide: x is out into the room, and the south end is straight for the ramp."""
+    r, w, l = 0.7, 1.3 - inset, 1.8 - inset
+    return [[-1.3, -1.8], [w - r, -l]] + arc(w - r, -l + r, r, -90, 0, 9) + arc(w - 0.12, l - 0.12, 0.12, 0, 90, 4) + [[-1.3, 1.8 - inset]]
+
+
+def pleats(length, deep=0.035, wide=0.13, thick=0.02):
+    """The edge of a hanging curtain seen from above, along x from 0."""
+    n = int(length / wide * 8)
+    front = [[length * i / n, deep * sin(2 * pi * i / 8)] for i in range(n + 1)]
+    return front + [[x, z - thick] for x, z in front[::-1]]
 
 
 def bandstand():
@@ -147,8 +154,88 @@ def bandstand():
     edge = stage_outline()[1:-1]
     parts = [lying(stage_outline(0.02), 0.13, 0, 0, 0, TURQUOISE, solid=True), lying(stage_outline(-0.01), 0.03, 0, 0.13, 0, "maple"),
              tube([[x, 0, z] for x, z in edge], 0.012, CHROME, 0, 0.14, 0, sides=8), tube([[x, 0, z] for x, z in edge], 0.009, CHERRY, 0, 0.075, 0, sides=6), tube([[x, 0, z] for x, z in edge], 0.01, CHROME, 0, 0.012, 0, sides=6),
-             s(1.3, 0.008, 1.5, -0.35, 0.16, -0.75, "#8c2028 r0.95", r=0.003)] # A rug, so the drums don't walk
-    return prop(parts)
+             s(1.3, 0.008, 1.5, -0.35, 0.16, -0.85, "#8c2028 r0.95", r=0.003)] # A rug, so the drums don't walk
+    # A ramp for the bass, at the south end
+    parts += [prism([[-2.75, 0.0], [-1.795, 0.0], [-1.795, 0.158], [-2.75, 0.004]], 0.9, 0.79, 0, 0, "#3b3a40 r0.85", turn=[0, 90, 0], solid=True)]
+    parts += [tube([[x, 0.166, 1.8], [x, 0.012, 2.75]], 0.012, CHROME, sides=6) for x in (0.34, 1.24)]
+    # Footlights in chrome shells along the front
+    for i in range(6):
+        z = -0.95 + i * 0.42
+        parts += [sph(0.08, 0.1, 0.15, 1.215, 0.14, z, CHROME, 14), sph(0.05, 0.08, 0.12, 1.18, 0.158, z, "#ffd9a0 g2.2", 10)]
+    return prop(parts, merge=True, lods=True)
+
+
+def backdrop():
+    """Red satin round the corner behind the band, under a gold rail and a scalloped edge. Origin in the corner, on the stage."""
+    satin, deep = "#a5202c r0.45", "#7d1620 r0.5"
+    parts = [lying(pleats(2.5), 2.55, 0.04, 0.02, 0.09, satin)]
+    west = [[z, 0.09 + x] for x, z in pleats(1.75)]
+    parts.append(lying(west, 2.55, 0.05, 0.02, 0.1, satin))
+    for i in range(6):
+        x = 0.24 + i * 0.42
+        drop = [[x - 0.21, 2.6], [x + 0.21, 2.6]] + [[x + 0.21 * cos(pi * k / 10), 2.44 - 0.17 * sin(pi * k / 10)] for k in range(11)]
+        parts += [prism(drop, 0.03, 0, 0, 0.15, deep), tube([[x + 0.205 * cos(pi * k / 10), 2.44 - 0.172 * sin(pi * k / 10), 0.168] for k in range(11)], 0.011, GOLD, sides=5)]
+    parts += [tube([[0.03, 2.62, 0.13], [2.58, 2.62, 0.13]], 0.022, GOLD, sides=8), tube([[0.12, 2.62, 0.05], [0.12, 2.62, 1.9]], 0.022, GOLD, sides=8), sph(0.08, 0.08, 0.08, 2.6, 2.58, 0.13, GOLD, 14), sph(0.08, 0.08, 0.08, 0.12, 2.58, 1.93, GOLD, 14)]
+    # The band's comet, in chrome and turquoise
+    parts += [prism(lifted(star(0.27, 0.12), 1.62), 0.03, 1.72, 0, 0.17, CHROME), prism(lifted(star(0.19, 0.085), 1.62), 0.03, 1.72, 0, 0.185, TURQUOISE)]
+    for i, (low, paint) in enumerate(((1.5, CREAM), (1.36, "#f3cf6b r0.5"), (1.22, CREAM))):
+        parts.append(tube([[0.28 + i * 0.08 + (1.3 - i * 0.08) * t / 10, low - 0.28 + 0.34 * (t / 10) ** 1.6, 0.17] for t in range(11)], 0.022 - i * 0.004, paint, sides=6))
+    return prop(parts, merge=True, lods=True)
+
+
+def niche():
+    """What the Stardial stands in front of: a turquoise arch in three steps, chrome between them, and tubes of light."""
+    def arch(w, h, r=0.5):
+        return [[-w, 0], [w, 0], [w, h - r]] + [[w - r + r * cos(a), h - r + r * sin(a)] for a in (pi / 2 * k / 8 for k in range(1, 9))] + [[-w + r - r * sin(a), h - r + r * cos(a)] for a in (pi / 2 * k / 8 for k in range(9))]
+    line = lambda w, h, z: [[x, y, z] for x, y in arch(w, h)[1:]] + [[-w, 0, z]]
+    parts = [prism(arch(1.2, 2.78), 0.04, 0, 0, 0.02, CREAM), prism(arch(1.02, 2.6), 0.04, 0, 0, 0.055, TURQUOISE), prism(arch(0.82, 2.4), 0.04, 0, 0, 0.09, "#f6d9c8 r0.5")]
+    parts += [tube(line(1.2, 2.78, 0.045), 0.014, CHROME, sides=6), tube(line(1.02, 2.6, 0.08), 0.014, CHROME, sides=6), tube(line(0.82, 2.4, 0.112), 0.012, CHROME, sides=6),
+              tube(line(1.11, 2.69, 0.062), 0.016, "#ff6f9a g1.6", sides=6), tube(line(0.92, 2.5, 0.097), 0.013, "#ffd27a g1.5", sides=6)]
+    for k in range(24): # A sunburst over the dome
+        a = pi * (k + 0.5) / 24
+        near, far = 0.2, (0.72 if k % 2 else 0.5)
+        x, y = cos(a), sin(a)
+        parts.append(tube([[near * x, 1.55 + near * y, 0.118], [min(max(far * x, -0.76), 0.76), 1.55 + far * y, 0.118]], 0.007, GOLD if k % 2 else CHROME, sides=5))
+    return prop(parts, merge=True, lods=True)
+
+
+def bench():
+    """For the ones who came to watch. Buttoned vinyl with a chrome skirt."""
+    parts = [s(1.9, 0.3, 0.46, 0, 0.1, 0.02, CREAM, r=0.02), b(1.86, 0.1, 0.42, 0, 0, 0, INK), s(1.9, 0.14, 0.5, 0, 0.36, 0.02, VINYL, r=0.06), s(1.9, 0.46, 0.14, 0, 0.44, -0.18, VINYL, r=0.06), hit(1.9, 0.9, 0.5, 0, 0, 0)]
+    parts += [b(1.92, 0.014, 0.475, 0, y, 0.02, CHROME, r=0.006) for y in (0.14, 0.2, 0.26)] + [b(1.9, 0.02, 0.03, 0, 0.905, -0.18, CHROME, r=0.008)]
+    for i in range(7):
+        parts += [tube([[-0.81 + i * 0.27, 0.5, -0.112], [-0.81 + i * 0.27, 0.86, -0.112]], 0.005, "#8c1822 r0.4", sides=5), sph(0.024, 0.024, 0.016, -0.675 + i * 0.27 if i < 6 else 0.945, 0.68, -0.112, CHROME, 8)]
+    return prop(parts, merge=True, lods=True, seats=[{"at": [x, 0.5, 0.05], "yaw": 0, "size": [0.6, 0.9, 0.5]} for x in (-0.63, 0, 0.63)])
+
+
+def dado(long):
+    """Tiles and a red rail to lean on, as in the dining room. Along x, its back at z 0."""
+    parts = [b(long, 0.86, 0.02, 0, 0.08, 0.01, "#2f918a r0.3"), b(long, 0.08, 0.03, 0, 0, 0.015, INK), b(long, 0.05, 0.035, 0, 0.94, 0.0175, CHERRY, r=0.012), b(long, 0.012, 0.04, 0, 0.928, 0.02, CHROME), b(long, 0.012, 0.04, 0, 0.99, 0.02, CHROME)]
+    n = round(long / 0.3)
+    parts += [b(0.006, 0.84, 0.004, long * (i / n - 0.5), 0.085, 0.0205, "#1f6f69 r0.5") for i in range(1, n)] + [b(long, 0.006, 0.004, 0, y, 0.0205, "#1f6f69 r0.5") for y in (0.365, 0.645)]
+    return prop(parts, merge=True)
+
+
+DADOS = [(10.17, 12.29, "n"), (-14.87, -13.62, "e"), (-12.38, -8.62, "e"), (-7.38, -3.12, "e"), (9.5, 12.29, "s"), (5.13, 6.9, "s")]
+
+
+def discs():
+    """The Stardial's best sellers, too big to play."""
+    parts = []
+    for i, paint in enumerate(("#c4202b r0.4", "#28406e r0.4", "#e0662a r0.4", "#1f6b52 r0.4", "#5a2a4c r0.4")):
+        x, y = (i - 2) * 0.56, 0.3 + 0.09 * cos(pi * (i - 2) / 4)
+        parts += [cyl(0.5, 0.012, x, y - 0.006, 0.02, "#151417 r0.18", turn=[90, 0, 0]), cyl(0.24, 0.004, x, y - 0.002, 0.028, paint, turn=[90, 0, 0]), cyl(0.09, 0.004, x, y - 0.002, 0.0295, "#efe4cb r0.5", turn=[90, 0, 0])]
+        parts += [tube([[x + q * cos(2 * pi * k / 40), y + q * sin(2 * pi * k / 40), 0.0262] for k in range(41)], 0.0022, "#3c3a42 r0.25", sides=4) for q in (0.145, 0.175, 0.205, 0.235)]
+    return prop(parts, merge=True, lods=True)
+
+
+def saucer():
+    """A flying saucer of a lamp. It hangs with its origin at the ceiling."""
+    return prop([cyl(0.12, 0.03, 0, -0.03, 0, CHROME), cyl(0.02, 0.22, 0, -0.25, 0, CHROME),
+                 lathe([[0.001, 0.0], [0.13, 0.006], [0.25, 0.04], [0.29, 0.075], [0.001, 0.08]], 0, -0.37, 0, "#fff0d2 g1.25", 36),
+                 lathe([[0.27, 0.0], [0.37, 0.0], [0.385, 0.012], [0.37, 0.024], [0.27, 0.024]], 0, -0.3, 0, CHROME, 40),
+                 lathe([[0.27, 0.0], [0.3, 0.0], [0.2, 0.06], [0.08, 0.1], [0.001, 0.105]], 0, -0.28, 0, TURQUOISE, 36),
+                 *[sph(0.035, 0.035, 0.035, 0.335 * cos(a), -0.318, 0.335 * sin(a), ("#ff8fae g1.4", "#ffd27a g1.4")[k % 2], 8) for k, a in enumerate(2 * pi * i / 10 for i in range(10))]], merge=True, lods=True)
 
 
 def shell(kind, dia, high, x, y, z, turn=None):
@@ -271,7 +358,7 @@ def band_desk():
 
 # --- Furniture
 def table():
-    return prop([cyl(0.7, 0.026, 0, 0.72, 0, FORMICA, solid=True), lathe([[0.001, 0.0], [0.35, 0.0], [0.358, 0.008], [0.35, 0.013], [0.358, 0.018], [0.35, 0.026], [0.358, 0.034], [0.35, 0.04], [0.001, 0.04]], 0, 0.708, 0, CHROME, 36),
+    return prop([cyl(0.7, 0.026, 0, 0.72, 0, FORMICA, solid=True), lathe([[0.33, 0.0], [0.35, 0.0], [0.358, 0.008], [0.35, 0.013], [0.358, 0.018], [0.35, 0.026], [0.358, 0.034], [0.352, 0.039], [0.34, 0.039]], 0, 0.708, 0, CHROME, 36),
                  lathe([[0.001, 0], [0.24, 0], [0.25, 0.012], [0.22, 0.03], [0.07, 0.06], [0.035, 0.1], [0.032, 0.68], [0.11, 0.708], [0.001, 0.708]], 0, 0, 0, CHROME, solid=True), hit(0.68, 0.05, 0.68, 0, 0.7, 0),
                  *[prism(lifted(star(0.03, 0.012, 4), 0.03), 0.0015, 0.2 * cos(a), 0.7475 - 0.03 + 0.0, 0.2 * sin(a), (TURQUOISE, CHERRY, GOLD)[k % 3], turn=[90, 0, k * 40]) for k, a in enumerate(2 * pi * i / 7 for i in range(7))]], lods=True)
 
@@ -377,34 +464,41 @@ wprops("diner_juke", {
     "diner_juke_bass": upright_bass(), "diner_juke_guitar": guitar_and_amplifier(), "diner_juke_mic": microphone(), "diner_juke_desk": band_desk(), "diner_juke_table": table(), "diner_juke_chair": chair(),
     "diner_juke_bins": record_counter(), "diner_juke_player": portable_player(), "diner_juke_hats": hat_rack(), "diner_juke_requests": chalkboard(), "diner_juke_photos": photographs(),
     "diner_juke_streamers": streamers(), "diner_juke_banner": banner(), "diner_juke_ball": prop([cyl(0.09, 0.02, 0, 0.58, 0, CHROME), cyl(0.012, 0.22, 0, 0.37, 0, CHROME)], script=SCRIPT + "ball"),
+    "diner_juke_backdrop": backdrop(), "diner_juke_niche": niche(), "diner_juke_bench": bench(), "diner_juke_saucer": saucer(), "diner_juke_discs": discs(), **{f"diner_juke_dado_{i + 1}": dado(z - a) for i, (a, z, _) in enumerate(DADOS)},
     "diner_juke_speaker": ceiling_speaker(), "diner_juke_shoes": shoe_shelf(),
 })
 
 BOOTHS = [4.79 + 1.65 * i + 0.825 for i in range(6)] # diner_counter.py's tables
 STAGE = 0.16
+SAUCERS = [(7.0, -5.2), (11.0, -6.6), (6.9, -9.0), (11.2, -12.4)]
 PROPS = [
-    P("juke_box", "diner_juke_box", 8.5, -14.52),
+    P("juke_box", "diner_juke_box", 8.95, -14.4),
     *[P(f"juke_wall_box_{i + 1}", "diner_juke_wall_box", 5.27, z, 90, 0.77) for i, z in enumerate(BOOTHS)],
     P("juke_wall_box_7", "diner_juke_wall_box", 9.36, 7.54, 270, 0.95), P("juke_wall_box_8", "diner_juke_wall_box", 9.36, 10.75, 270, 0.95),
     P("juke_floor", "diner_juke_floor", 9.2, -9.7),
-    P("juke_stage", "diner_juke_stage", 6.21, -13.06), P("juke_drums", "diner_juke_drums", 5.95, -13.95, 62, STAGE), P("juke_bass", "diner_juke_bass", 5.62, -12.55, 78, STAGE),
-    P("juke_guitar", "diner_juke_guitar", 5.85, -11.72, 112, STAGE), P("juke_mic", "diner_juke_mic", 6.95, -13.0, 90, STAGE), P("juke_desk_1", "diner_juke_desk", 6.86, -14.1, 70, STAGE), P("juke_desk_2", "diner_juke_desk", 6.86, -12.05, 105, STAGE),
-    P("juke_table_1", "diner_juke_table", 6.0, -9.75), P("juke_table_2", "diner_juke_table", 6.0, -7.35), P("juke_table_3", "diner_juke_table", 11.35, -5.0),
-    *[P(f"juke_chair_{i + 1}", "diner_juke_chair", x, z, yaw) for i, (x, z, yaw) in enumerate(((6.0, -10.42, 5), (6.66, -9.6, 262), (6.0, -8.02, -4), (6.0, -6.68, 176), (11.35, -5.68, 6), (11.32, -4.33, 184), (10.68, -5.02, 82)))],
+    P("juke_stage", "diner_juke_stage", 6.36, -13.06), P("juke_backdrop", "diner_juke_backdrop", 5.16, -14.86, y=STAGE), P("juke_niche", "diner_juke_niche", 8.95, -14.875), P("juke_bench", "diner_juke_bench", 11.25, -14.6),
+    P("juke_drums", "diner_juke_drums", 5.98, -13.95, 58, STAGE), P("juke_bass", "diner_juke_bass", 5.68, -12.6, 78, STAGE), P("juke_guitar", "diner_juke_guitar", 5.72, -11.72, 100, STAGE),
+    P("juke_mic", "diner_juke_mic", 7.15, -13.05, 90, STAGE), P("juke_desk_1", "diner_juke_desk", 7.12, -14.1, 75, STAGE), P("juke_desk_2", "diner_juke_desk", 7.2, -12.2, 100, STAGE),
+    P("juke_discs", "diner_juke_discs", 12.285, -10.5, 270, 1.75),
+    *[P(f"juke_dado_{i + 1}", f"diner_juke_dado_{i + 1}", *{"n": ((a + z) / 2, -14.88, 0), "e": (12.3, (a + z) / 2, 270), "s": ((a + z) / 2, -3.1, 180)}[side]) for i, (a, z, side) in enumerate(DADOS)],
+    *[P(f"juke_saucer_{i + 1}", "diner_juke_saucer", x, z, y=3.19) for i, (x, z) in enumerate(SAUCERS)],
+    P("juke_table_1", "diner_juke_table", 6.0, -9.45), P("juke_table_2", "diner_juke_table", 6.0, -7.35), P("juke_table_3", "diner_juke_table", 11.35, -5.0),
+    *[P(f"juke_chair_{i + 1}", "diner_juke_chair", x, z, yaw) for i, (x, z, yaw) in enumerate(((5.95, -10.12, 5), (6.66, -9.3, 262), (6.0, -8.02, -4), (6.0, -6.68, 176), (11.35, -5.68, 6), (11.32, -4.33, 184), (10.68, -5.02, 82)))],
     P("juke_bins", "diner_juke_bins", 12.05, -10.5, 270), P("juke_player", "diner_juke_player", 12.03, -9.72, 262, 0.86),
-    P("juke_hats", "diner_juke_hats", 5.42, -3.42), P("juke_requests", "diner_juke_requests", 10.9, -3.115, 180, 1.12), P("juke_photos", "diner_juke_photos", 12.32, -5.3, 270, 1.42),
+    P("juke_hats", "diner_juke_hats", 5.42, -3.42), P("juke_requests", "diner_juke_requests", 10.9, -3.115, 180, 1.12), P("juke_photos", "diner_juke_photos", 12.285, -5.3, 270, 1.42),
     P("juke_shoes", "diner_juke_shoes", 6.05, -3.24, 180),
     P("juke_streamers", "diner_juke_streamers", 9.2, -9.7), P("juke_ball", "diner_juke_ball", 9.2, -9.7, y=2.6), P("juke_banner", "diner_juke_banner", 6.6, -13.0, 90, 2.42),
     *[P(f"juke_speaker_{i + 1}", "diner_juke_speaker", 7.6, z, y=3.17) for i, z in enumerate((1.4, 6.4, 11.4))],
 ]
 LIGHTS = [
-    glow("juke_box_glow", 8.5, -13.7, 1.3, 0.8, 3.2, PINK), glow("juke_stage_glow", 6.5, -13.0, 2.7, 1.1, 4.0, WARM), glow("juke_floor_glow", 9.2, -9.7, 2.9, 0.9, 4.5, BUTTER.split()[0]),
-    glow("juke_bins_glow", 11.6, -10.5, 2.3, 0.6, 3.0, WARM), glow("juke_photos_glow", 11.6, -5.2, 2.5, 0.6, 3.2, WARM),
+    *[glow(f"juke_saucer_glow_{i + 1}", x, z, 2.55, 1.0, 5.5, WARM) for i, (x, z) in enumerate(SAUCERS)],
+    glow("juke_box_glow", 8.95, -13.5, 1.7, 0.9, 3.4, PINK), glow("juke_niche_glow", 8.95, -14.6, 2.7, 0.8, 2.6, PINK), glow("juke_stage_glow", 6.9, -13.2, 2.6, 1.3, 4.0, WARM),
+    glow("juke_foot_glow", 7.3, -13.0, 0.6, 0.5, 2.4, "#ffc890"), glow("juke_bins_glow", 11.4, -10.5, 2.2, 0.7, 3.2, WARM), glow("juke_photos_glow", 11.5, -5.2, 2.4, 0.6, 3.2, WARM),
 ]
 VIEWS = [
-    view("juke_room", 8.2, -3.3, 2, -8), view("juke_box", 8.5, -12.6, 0, -18), view("juke_works", 8.75, -13.62, 8, -24, y=1.5), view("juke_use", 8.5, -13, 0, station="Generated/Props/JukeBox/Station", use=True),
+    view("juke_room", 8.2, -3.3, 2, -8), view("juke_box", 8.95, -12.6, 0, -14), view("juke_works", 9.2, -13.5, 14, -22, y=1.5), view("juke_use", 8.95, -13, 0, station="Generated/Props/JukeBox/Station", use=True),
     view("juke_stage", 8.9, -12.0, 68, -14), view("juke_floor", 10.7, -6.9, 32, -28), view("juke_dance", 9.2, -8.7, 0, station="Generated/Props/JukeFloor/Station", use=True),
     view("juke_bins", 10.4, -10.4, 268, -24), view("juke_bins_use", 10.4, -10.4, 268, station="Generated/Props/JukeBins/Station", use=True), view("juke_photos", 9.6, -6.6, 250, -6),
     view("juke_wall", 6.9, 7.27, 90, -24), view("juke_wall_use", 7.1, 7.27, 90, station="Generated/Props/JukeWallBox2/Station", use=True), view("juke_south", 9.4, -11.6, 190, -8), view("juke_band", 7.6, -13.4, 95, -18),
-    view("juke_counter", 8.2, 7.54, 270, -20),
+    view("juke_corner", 9.0, -10.2, 38, -10), view("juke_counter", 8.2, 7.54, 270, -20),
 ]

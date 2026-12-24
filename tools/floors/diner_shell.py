@@ -17,7 +17,6 @@ PROPS = [
 # Every area adds its own lights. These only keep the building from being black.
 LIGHTS = [
     Lt("shell_dining", 8.4, 1.0, 3.18, (.5, .5), .9, 7, WARM, rep=(1, 4, 0, 4.0)),
-    Lt("shell_juke", 8.7, -6.2, 3.18, (.5, .5), .7, 7, WARM, rep=(1, 2, 0, -5.4)),
     Lt("shell_kitchen", 16.2, 4.4, 3.18, (1.2, .3), 1.1, 7, COOL, rep=(1, 2, 0, 6.2)),
     Lt("shell_store", 14.6, -2, 3.18, (1.2, .3), .7, 5, COOL), Lt("shell_walk_in", 18.4, -2, 2.58, (.6, .3), .6, 4, COOL),
     Lt("shell_office", 16.2, -8, 3.18, (.5, .5), .9, 6, WARM), Lt("shell_restroom", 16.2, -13, 3.18, (1.2, .3), .9, 6, COOL),

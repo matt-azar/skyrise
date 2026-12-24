@@ -43,8 +43,12 @@ func _ready() -> void:
 	_light = ball(0.007, Vector3(0.0, 0.292, 0.026), "#5a2018 r0.2")
 	_mark = part(Blocks.box_mesh(Vector3(0.004, 0.0155, 0.001), "#ff5a3c g1.6"), Vector3.ZERO)
 	_mark.hide()
-	_station = station("Choose a record", HINT, Vector3(0.27, 0.32, 0.16), Vector3(0, 0.16, 0.0), Vector3(0, 0.215, 0.46), Vector3(0, 0.135, 0.02))
-	_station.field_of_view = 40.0
+	_station = station("Choose a record", HINT, Vector3(0.27, 0.32, 0.16), Vector3(0, 0.16, 0.0), Vector3(0, 0.385, 0.235), Vector3(0, 0.135, 0.02))
+	_station.field_of_view = 36.0 # Over the top of the menus
+	# In a booth the box is at the far end of the table, so the station itself stands nearer the aisle.
+	_station.position.z += 0.62
+	for child: Node in _station.get_children():
+		(child as Node3D).position.z -= 0.62
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_show)
 	_station.finished.connect(func() -> void:

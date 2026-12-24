@@ -143,7 +143,7 @@ for a in (90, 210, 330):
     x, z = .75 * math.cos(math.radians(a)), .75 * math.sin(math.radians(a))
     mast += [tube([[x, 0, z], [0, 3.6, 0]], .003, GALV, sides=5), tube([[x * 1.02, .0, z * 1.02], [x * .97, .13, z * .97]], .01, IRON, sides=6)]
 add("mast", mast)
-board = [b(1.14, .78, .03, 0, .86, .008, "#8f6c41 r0.7", r=.008, turn=[-12, 0, 0]), b(1.0, .035, .07, 0, .815, .125, "#8f6c41 r0.7", r=.006), hit(1.1, 1.6, .25, 0, 0, -.02)]
+board = [b(1.14, .78, .03, 0, .86, .008, "#8f6c41 r0.7", r=.008, turn=[-12, 0, 0]), b(1.0, .035, .07, 0, .815, .125, "#8f6c41 r0.7", r=.006), hit(1.1, 1.6, .14, 0, 0, -.24)]
 for x in (-.46, .46): board.append(tube([[x, 0, .22], [x * .8, 1.72, -.12]], .02, "#8f6c41 r0.75", sides=8))
 board.append(tube([[0, 0, -.62], [0, 1.6, -.1]], .018, "#8f6c41 r0.75", sides=8))
 add("log", board, "log")
@@ -162,7 +162,7 @@ add("owl", owl)
 # --- The telephones. The back is at z 0 and the front faces +z.
 
 def phone(kind):
-    q = [b(.3, .5, .012, -.03, 1.13, .006, STAINLESS if kind == "booth" else STEEL, r=.004), b(.2, .36, .115, 0, 1.17, .066, "#0f1113 r0.25", r=.022), b(.05, .012, .05, -.17, 1.418, .045, "chrome", r=.004), b(.05, .012, .05, -.17, 1.37, .045, "chrome", r=.004)]
+    q = [b(.3, .5, .012, -.03, 1.13, .006, STEEL, r=.004), b(.2, .36, .115, 0, 1.17, .066, "#0f1113 r0.25", r=.022), b(.05, .012, .05, -.17, 1.418, .045, "chrome", r=.004), b(.05, .012, .05, -.17, 1.37, .045, "chrome", r=.004)]
     if kind == "booth":
         q += [b(.2, .13, .11, 0, 1.52, .063, "#0f1113 r0.25", r=.02), b(.15, .03, .014, 0, 1.585, .115, "chrome", r=.004), b(.012, .004, .004, -.045, 1.6, .1235, "#050505 r0.9"), b(.012, .004, .004, 0, 1.6, .1235, "#050505 r0.9"), b(.012, .004, .004, .045, 1.6, .1235, "#050505 r0.9"),
               b(.2, .16, .12, 0, 1.0, .066, "#15181b r0.3", r=.016), b(.06, .05, .012, .05, 1.03, .126, "chrome", r=.004), cyl(.03, .008, -.05, 1.07, .13, "chrome", turn=[90, 0, 0])]
@@ -172,14 +172,13 @@ def phone(kind):
 W, H, D = .92, 2.24, .86
 booth = [b(W, .06, D, 0, 0, 0, "#8a8f90 r0.5 m0.5", r=.01), b(W + .06, .16, D + .06, 0, H - .14, 0, CHERRY, r=.03), b(W + .02, .03, D + .02, 0, H - .17, 0, STEEL), b(W - .1, .02, D - .1, 0, H - .2, 0, "#fff0cc r0.5 g1.6")]
 for x in (-1, 1):
-    for z in (-1, 1): booth.append(s(.05, H - .1, .05, x * (W / 2 - .025), .03, z * (D / 2 - .025), STAINLESS))
+    for z in (-1, 1): booth.append(s(.05, H - .1, .05, x * (W / 2 - .025), .03, z * (D / 2 - .025), "chrome"))
 for x in (-1, 1): # Glass above, ribbed steel below.
     booth += [s(.02, .8, D - .1, x * (W / 2 - .025), .06, 0, TURQUOISE), b(.012, 1.12, D - .1, x * (W / 2 - .025), .9, 0, "#a8c8c8 r0.05 a0.16"), b(.03, .04, D - .1, x * (W / 2 - .025), .86, 0, STEEL), hit(.03, 2.0, D, x * (W / 2 - .02), 0, 0)]
     for i in range(5): booth.append(b(.026, .72, .02, x * (W / 2 - .025), .1, -.28 + i * .14, "#358f88 r0.4"))
 booth += [s(W - .1, H - .2, .02, 0, .03, -D / 2 + .025, "#4f7774 r0.6"), b(W - .16, .03, .24, 0, .92, -D / 2 + .16, STEEL, r=.008), b(.05, H - .3, .34, W / 2 - .09, .05, D / 2 - .2, "#a8c8c8 r0.05 a0.16"), b(.02, H - .3, .03, W / 2 - .09, .05, D / 2 - .05, STEEL)]
 booth += [b(.24, .045, .17, .24, .95, -D / 2 + .15, "#1f3f6a r0.8", r=.006), b(.23, .035, .16, .24, .955, -D / 2 + .152, "#e8e0c8 r0.9"), sph(.05, .05, .05, 0, H - .24, 0, "#ffe9b4 r0.3 g3", sides=10)]
 add("booth", booth)
-add("booth_sign", [b(.6, .11, .012, 0, 0, 0, "#f4ecd4 r0.5 g0.8", r=.004)])
 add("booth_phone", phone("booth"), "telephone")
 add("wall_phone", phone("wall") + [b(.36, .7, .014, -.02, 1.0, .002, "#6d4a30 r0.5", r=.006), b(.2, .02, .1, 0, 1.05, .055, "#6d4a30 r0.5", r=.005), b(.13, .014, .08, 0, 1.07, .055, "#efe7d0 r0.9", r=.002)], "telephone")
 
@@ -254,7 +253,7 @@ add("pin", [sph(.014, .014, .014, 0, 0, 0, CHERRY, sides=8)])
 # --- The store room
 
 def shelf(w, d, h, levels, mat=GALV):
-    q = [hit(w, h, d - .06, 0, 0, 0)]
+    q = [hit(w, h, d / 2 - .03, 0, 0, -d / 4)]
     for x in (-1, 1):
         for z in (-1, 1): q.append(b(.035, h, .035, x * (w / 2 - .018), 0, z * (d / 2 - .018), mat))
     for y in levels: q += [b(w - .02, .025, d - .02, 0, y - .025, 0, mat), b(w - .03, .04, .008, 0, y - .035, d / 2 - .012, mat)]
@@ -297,6 +296,21 @@ top = [lathe([[0, 0], [.17, 0], [.17, .1], [.165, .1], [.165, .01], [0, .01]], 0
 for i in range(16): top.append(prism(star(.022), .0015, .1 * math.cos(i * 2.4) * (i / 16) ** .5, .03, .1 * math.sin(i * 2.4) * (i / 16) ** .5, "#ecc860 r0.3 m0.6", turn=[-90 + 8 * (i % 3), 25 * i, 0]))
 add("star_tin", top)
 
+rug = [b(3.0, .012, 2.1, 0, 0, 0, "#7d2a2c r1", r=.004), b(2.8, .0125, 1.9, 0, .0006, 0, "#d9c594 r1", r=.004), b(2.7, .013, 1.8, 0, .0009, 0, "#2f5f5c r1", r=.004)]
+rug += [flat(star(.3), .0004, x, .0139, -.3, "#d9c594 r1") for x in (-.85, 0, .85)]
+add("rug", rug)
+stand = [lathe([[0, 0], [.17, 0], [.17, .015], [.05, .04], [.02, .06], [.017, 1.72], [.03, 1.76], [0, 1.78]], 0, 0, 0, WOOD, 20), hit(.2, 1.7, .2, 0, 0, 0)]
+for a in range(4):
+    x, z = math.cos(math.radians(45 + a * 90)), math.sin(math.radians(45 + a * 90))
+    stand += [tube([[x * .015, 1.6, z * .015], [x * .1, 1.58, z * .1], [x * .16, 1.66, z * .16]], .009, WOOD, sides=8), sph(.026, .026, .026, x * .16, 1.655, z * .16, WOOD, sides=10)]
+# Mel's gray hat and raincoat.
+stand += [lathe([[.15, .005], [.155, .012], [.09, .014], [.083, .11], [.05, .118], [0, .1]], .113, 1.665, .113, "#6e6f6c r0.95", 26), lathe([[.0925, .016], [.0905, .042]], .113, 1.665, .113, "#26282c r0.7", 26),
+          lathe([[.15, .62], [.155, .7], [.12, 1.2], [.085, 1.45], [.03, 1.58], [0, 1.59]], -.13, 0, -.09, "#b7a27a r0.95", 14), tube([[-.2, 1.42, -.17], [-.27, 1.1, -.2], [-.26, .84, -.16]], .042, "#ac976f r0.95", sides=10), tube([[-.04, 1.42, .0], [.0, 1.1, .02], [-.0, .84, .04]], .042, "#ac976f r0.95", sides=10)]
+add("coat_stand", stand)
+basket = [lathe([[.11, 0], [.15, .3], [.146, .3], [.107, .01], [0, .01]], 0, 0, 0, OFFICE, 24), hit(.24, .3, .24, 0, 0, 0)] # Letters he began.
+for i in range(9): basket.append(b(.085, .07, .08, .06 * math.cos(i * 2.2), .12 + .02 * i, .06 * math.sin(i * 2.2), "#efe9da r0.95", r=.03, turn=[i * 40, i * 70, i * 25]))
+add("basket", basket)
+
 wprops("diner_yard", K)
 
 PROPS = [
@@ -308,29 +322,30 @@ PROPS = [
     paper("yard_moonwatch_card", -.75, -5.62, 6, .925, "diner_yard/moonwatch"),
     # The alley
     P("yard_booth", "diner_yard_booth", 3.09, -.85, 90), P("yard_booth_phone", "diner_yard_booth_phone", 2.70, -.85, 90),
-    paper("yard_phone_card", 2.706, -1.115, 90, 1.5, "diner_yard/phone_card", lying=False), paper("yard_lineman", 2.706, -.63, 90, 1.72, "diner_yard/lineman", lying=False),
-    paper("yard_look", 2.605, .55, 90, 1.5, "diner_yard/look", lying=False),
-    P("yard_wall_phone", "diner_yard_wall_phone", 12.34, 1.75, -90, place="diner"),
+    paper("yard_phone_card", 2.706, -1.115, 90, 1.5, "diner_yard/phone_card", standing=True), paper("yard_lineman", 2.706, -.63, 90, 1.72, "diner_yard/lineman", standing=True),
+    paper("yard_look", 2.708, .55, 90, 1.5, "diner_yard/look", standing=True),
+    P("yard_wall_phone", "diner_yard_wall_phone", 12.298, 1.75, -90, place="diner"),
     # The office
-    P("yard_desk", "diner_yard_desk", 17.3, -9.2, 180), P("yard_desk_chair", "diner_yard_chair", 17.3, -10.15, 8), P("yard_guest_chair", "diner_yard_chair", 16.7, -8.1, 170),
-    P("yard_adding_machine", "diner_yard_adding_machine", 17.85, -9.25, 172, .76), P("yard_fan", "diner_yard_fan", 16.72, -9.05, 205, .76),
+    P("yard_desk", "diner_yard_desk", 17.3, -8.9, 180), P("yard_desk_chair", "diner_yard_chair", 17.3, -9.85, 8), P("yard_guest_chair", "diner_yard_chair", 16.7, -7.75, 170),
+    P("yard_adding_machine", "diner_yard_adding_machine", 17.85, -8.95, 172, .76), P("yard_fan", "diner_yard_fan", 16.72, -8.75, 205, .76),
     P("yard_safe", "diner_yard_safe", 19.5, -10.45, -90), P("yard_couch", "diner_yard_couch", 14.35, -10.45), P("yard_low_table", "diner_yard_low_table", 14.35, -9.5),
-    P("yard_crossword", "diner_yard_crossword", 14.25, -9.5, -8, .405), P("yard_calendar", "diner_yard_calendar", 12.475, -9.35, 90, 1.55),
-    P("yard_radio_table", "diner_yard_radio_table", 18.75, -5.45, 180), P("yard_radio", "diner_yard_radio", 18.75, -5.47, 180, .735), P("yard_radio_chair", "diner_yard_chair", 18.75, -6.3, 175),
+    P("yard_crossword", "diner_yard_crossword", 14.25, -9.5, -8, .405), P("yard_calendar", "diner_yard_calendar", 12.502, -9.35, 90, 1.55),
+    P("yard_radio_table", "diner_yard_radio_table", 18.75, -5.45, 180), P("yard_radio", "diner_yard_radio", 18.75, -5.47, 180, .735), P("yard_radio_chair", "diner_yard_chair", 19.5, -6.75, 205),
     paper("yard_radio_card", 19.28, -5.42, 186, .738, "diner_yard/radio_card"),
     P("yard_model_table", "diner_yard_model_table", 16.4, -5.5, 180), P("yard_model", "diner_yard_model", 16.4, -5.5, 180, .75),
-    paper("yard_plans", 16.4, -5.085, 180, 1.72, "diner_yard/plans", lying=False), paper("yard_deed", 15.62, -5.085, 180, 1.68, "diner_yard/deed", lying=False),
-    P("yard_cork", "diner_yard_cork", 14.35, -10.93, 0, 1.3), paper("yard_petition", 13.95, -10.905, 0, 1.68, "diner_yard/petition", lying=False), paper("yard_proof", 14.32, -10.905, 0, 1.67, "diner_yard/proof", lying=False),
-    paper("yard_five_points", 14.72, -10.905, 0, 1.7, "diner_yard/five_points", lying=False),
-    *[P(f"yard_pin_{i}", "diner_yard_pin", x, -10.9, 0, y) for i, (x, y) in enumerate(((13.95, 1.81), (14.32, 1.83), (14.72, 1.76)))],
+    paper("yard_plans", 16.4, -5.106, 180, 1.72, "diner_yard/plans", standing=True), paper("yard_deed", 15.62, -5.106, 180, 1.68, "diner_yard/deed", standing=True),
+    P("yard_cork", "diner_yard_cork", 14.35, -10.899, 0, 1.3), paper("yard_petition", 13.95, -10.88, 0, 1.68, "diner_yard/petition", standing=True), paper("yard_proof", 14.32, -10.88, 0, 1.67, "diner_yard/proof", standing=True),
+    paper("yard_five_points", 14.72, -10.88, 0, 1.7, "diner_yard/five_points", standing=True),
+    *[P(f"yard_pin_{i}", "diner_yard_pin", x, -10.872, 0, y) for i, (x, y) in enumerate(((13.95, 1.81), (14.32, 1.83), (14.72, 1.76)))],
+    P("yard_rug", "diner_yard_rug", 17.0, -8.4), P("yard_coat_stand", "diner_yard_coat_stand", 15.72, -10.6), P("yard_basket", "diner_yard_basket", 18.45, -9.3),
     # The store room
     P("yard_shelf_a", "diner_yard_shelf_a", 12.72, -3.25, 90, cartons=CARTONS_A), P("yard_shelf_b", "diner_yard_shelf_b", 16.5, -4.0, -90, cartons=CARTONS_B), P("yard_star_tin", "diner_yard_star_tin", 16.5, -3.7, 0, 1.852),
-    P("yard_paints", "diner_yard_paint_shelf", 12.7, .2, 90), P("yard_letters", "diner_yard_letters", 15.52, -4.925, 0, 1.62), P("yard_ladder", "diner_yard_ladder", 15.45, -3.75, 90, focus=[0, 2.0, 1]),
+    P("yard_paints", "diner_yard_paint_shelf", 12.7, .2, 90), P("yard_letters", "diner_yard_letters", 15.52, -4.898, 0, 1.62), P("yard_ladder", "diner_yard_ladder", 13.0, -4.6, 90, focus=[0, 2.0, 1]),
     P("yard_fuses", "diner_yard_fuses", 16.72, -.62, -90, 1.5), P("yard_drum_a", "diner_yard_drum_cherry", 16.45, .1), P("yard_drum_b", "diner_yard_drum_cola", 16.45, .65), P("yard_drum_c", "diner_yard_drum_cherry", 15.95, .68),
-    P("yard_lost_box", "diner_yard_lost_box", 15.3, .72), paper("yard_lost_list", 15.3, .945, 180, 1.45, "diner_yard/lost_list", lying=False),
+    P("yard_lost_box", "diner_yard_lost_box", 15.3, .72), paper("yard_lost_list", 15.3, .945, 180, 1.45, "diner_yard/lost_list", standing=True),
 ]
 LIGHTS = [
-    glow("yard_lamp_glow", 4.4, -6.9, 2.4, 1.0, 5.0), glow("yard_booth_glow", 3.3, -.85, 1.95, .5, 2.4), Lt("yard_desk_glow", 17.3, -9.0, 1.9, (.3, .3), .6, 3, WARM, panel=False),
+    glow("yard_lamp_glow", 4.4, -6.9, 2.4, 1.0, 5.0), glow("yard_booth_glow", 3.3, -.85, 1.95, .5, 2.4), Lt("yard_desk_glow", 17.3, -8.7, 1.9, (.3, .3), .6, 3, WARM, panel=False),
 ]
 VIEWS = [
     view("yard_playground", -5.6, -4.6, -55, 2), view("yard_from_swings", 2.4, -14.4, 170, 12), view("yard_watch", 1.6, -3.3, 38, 4), view("yard_seesaw", .3, -5.0, 38, -14),
@@ -338,7 +353,8 @@ VIEWS = [
     view("yard_alley", 4.4, 1.2, 40, -4), view("yard_booth", 4.3, -.85, 90, -4), view("yard_log", -1.0, -4.0, 85, -14), view("yard_blanket", .6, -6.3, 10, -40),
     view("yard_office", 13.1, -7.6, -62), view("yard_desk", 17.0, -10.75, 190, -28), view("yard_radio", 18.6, -6.7, 184, -18), view("yard_couch", 15.6, -7.4, 25, -12), view("yard_safe", 18.3, -9.6, -58, -20), view("yard_model", 16.3, -6.8, 180, -16),
     view("yard_store", 14.2, .4, 5), view("yard_store_east", 13.6, -3.4, -120), view("yard_paints", 14.0, .2, 90, -6), view("yard_letters", 15.0, -3.2, -20, 0), view("yard_wall_phone", 11.2, 1.75, -90),
-    view("yard_at_scope", -.35, -5.0, 0, station="Generated/Props/YardScopes/Scope2", use=True), view("yard_at_radio", 18.75, -6.6, 180, station="Generated/Props/YardRadio/Station", use=True),
+    view("yard_at_radio", 18.75, -6.6, 180, station="Generated/Props/YardRadio/Station", use=True),
     view("yard_at_crossword", 14.25, -8.8, 0, station="Generated/Props/YardCrossword/Station", use=True), view("yard_at_calendar", 13.4, -9.35, 90, station="Generated/Props/YardCalendar/Station", use=True),
     view("yard_at_notebook", .5, -6.4, 0, station="Generated/Props/YardBlanket/Notebook", use=True), view("yard_at_phone", 3.6, -.85, 90, station="Generated/Props/YardBoothPhone/Telephone", use=True),
+    view("yard_at_scope", -.35, -5.0, 0, station="Generated/Props/YardScopes/Scope2", use=True),
 ]

@@ -32,7 +32,7 @@ func _ready() -> void:
 	made.lathe([Vector2(0.075, 0), Vector2(0.07, 0.74), Vector2(0.055, 0.8), Vector2(0, 0.82)], Vector3.ZERO, DinerYard.CHERRY, Vector3.ZERO, 20)
 	part(made.build(), Vector3.ZERO, _deck)
 	var mount := pivot(Vector3(0, 0, 0.62), _deck) # Facing the post, with their back to the world.
-	seat = PierSeat.add(self, "Ride the merry-go-round", "[Space]  Kick      [Esc]  Get off", Vector3(1.7, 0.5, 1.7), Vector3(0, 0.62, 0), mount, Vector3(0, 0.72, 0.05))
+	seat = PierSeat.add(self, "Ride the merry-go-round", "[Space]  Kick      [Esc]  Get off", Vector3(1.9, 0.64, 1.9), Vector3(0, 0.72, 0), mount, Vector3(0, 0.72, 0.05))
 	seat.began.connect(func() -> void:
 		if turning < 0.6:
 			push(0.5))

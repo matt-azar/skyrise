@@ -53,7 +53,7 @@ func _ready() -> void:
 		for side: float in [-0.09, 0.09]:
 			signs.box(Vector3(0.006, 0.12, 0.004), at + Vector3(side, -0.07, -0.004), "chrome")
 	part(signs.build(), Vector3.ZERO)
-	_title = words("", 0.02, Vector3(0, 0, 0), Color("fff3d6"), "sign")
+	_title = words("", 0.036, Vector3(0, 0, 0), Color("fff3d6"), "sign")
 	_title.outline_size = 14
 	_title.outline_modulate = Color("231f20")
 	_title.shaded = false
@@ -97,7 +97,7 @@ func _show() -> void:
 			var at := Vector3(x, 0.99, 0.055 + i / 2 * 0.045)
 			if up:
 				at += Vector3(0, 0.085, 0.04)
-				_title.position = Vector3(-0.42, 0.872, 0.27)
+				_title.position = Vector3(-0.42, 0.79, 0.3)
 				_title.rotation.x = -0.55
 			var tween := create_tween().set_parallel()
 			tween.tween_property(_fronts[n], ^"position", at, 0.14)
