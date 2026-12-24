@@ -112,3 +112,19 @@ func test_cups_and_the_boulder() -> void:
 	equal(Hands.of(game.player).item, null, "in hand after the throw")
 	var rock := game.floors.floor_root.find_children("Dropped", "", false, false)
 	check(not rock.is_empty() and (rock[0] as RigidBody3D).linear_velocity.length() > 4.0, "the boulder was not thrown")
+
+
+## Parts made in different ways used to vanish when they were joined.
+func test_joined_parts_all_survive() -> void:
+	var node := Node3D.new()
+	add_child(node)
+	AtticKit.lathe(node, [Vector2(0.02, 0.0), Vector2(0.02, 0.5)], Vector3(-0.5, 0, 0), "#9a5a34 r0.6")
+	AtticKit.rounded(node, Vector3.ONE * 0.1, 0.01, Vector3.ZERO, "#9a5a34 r0.6")
+	AtticKit.tube(node, [Vector3(0.5, 0, 0), Vector3(0.5, 0.5, 0)], 0.01, "#9a5a34 r0.6")
+	var before := 0
+	for part: Node in node.get_children():
+		before += (part as MeshInstance3D).mesh.get_faces().size()
+	AtticKit.fuse(node)
+	var joined := node.get_child(node.get_child_count() - 1) as MeshInstance3D
+	equal(joined.mesh.get_faces().size(), before, "corners after joining")
+	node.queue_free()

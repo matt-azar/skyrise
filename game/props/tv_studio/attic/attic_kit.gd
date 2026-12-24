@@ -37,13 +37,18 @@ static func fuse(node: Node3D) -> void:
 			arrays[extra] = null
 		var plain := ArrayMesh.new()
 		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		tools[material].append_from(plain, 0, part.transform)
+		# Indexed and unindexed parts can't share a surface: one kind would vanish.
+		var loose := SurfaceTool.new()
+		loose.create_from(plain, 0)
+		loose.deindex()
+		tools[material].append_from(loose.commit(), 0, part.transform)
 		node.remove_child(part)
 		part.queue_free()
 	if tools.is_empty():
 		return
 	var merged := ArrayMesh.new()
 	for material: Material in tools:
+		tools[material].index()
 		tools[material].commit(merged)
 	var whole := MeshInstance3D.new()
 	whole.mesh = merged
