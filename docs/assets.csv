@@ -1278,3 +1278,14 @@ art/sounds/white_room_bath_razor.ogg,Made by tools/audio/white_room_bath.py,Made
 art/sounds/white_room_bath_robe.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
 art/sounds/white_room_bath_splash.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
 art/sounds/white_room_bath_teeth.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/white_room_behind/*.jpg,"The makers' plans, questions and labels, drawn by tools/assets/white_room_behind.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_behind_waltz.ogg,"The first waltz of The Blue Danube (1866), played by tools/audio/white_room_behind.py",Made for Skyrise,Johann Strauss II; arranged for Skyrise,"Own work (public domain composition, published 1867)"
+art/sounds/loop_white_room_behind_cutlery.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_behind_program.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_bell.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_copy.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_dial.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_moving.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_paste.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_shutter.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_think.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
