@@ -14,14 +14,15 @@ var _papers: Array[Document] = []
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
 	for i: int in 3:
 		var at := _place(i)
-		var can := BowlingAssembly.new()
+		var can := LabFilesArt.new()
 		can.lathe([Vector2(0.0, 0.0), Vector2(0.15, 0.0), Vector2(0.15, 0.03), Vector2(0.146, 0.03), Vector2(0.146, 0.004), Vector2(0.0, 0.004)], Vector3.ZERO, TIN, Vector3.ZERO, 32)
 		part(can.build(), at)
 		var lid := pivot(at + Vector3(0, 0.031, 0))
-		var top := BowlingAssembly.new()
+		var top := LabFilesArt.new()
 		top.lathe([Vector2(0.153, -0.016), Vector2(0.153, 0.004), Vector2(0.12, 0.007), Vector2(0.0, 0.007)], Vector3.ZERO, TIN, Vector3.ZERO, 32)
 		top.box(Vector3(0.13, 0.001, 0.07), Vector3(0, 0.0078, 0), "#e6dfc9 r0.9")
 		top.text(["FILM NO. 1", "NOT FOR SHOWING", "FILM NO. 3?"][i], 0.016, Vector3(0, 0.0086, -0.012), "#26282a r0.7", "typed", Vector3(-90, 0, 0))
@@ -35,7 +36,7 @@ func _ready() -> void:
 	_reel.rotation.z = PI / 2
 	_reel.visibility_range_end = 0
 	for i: int in 9:
-		var knot := BowlingAssembly.new()
+		var knot := LabFilesArt.new()
 		var path: Array[Vector3] = []
 		for k: int in 13:
 			var a := lerpf(-0.6, TAU - 2.5, k / 12.0)
@@ -96,7 +97,7 @@ func _use(player: Player, i: int) -> void:
 
 func _take(player: Player) -> void:
 	_film_is_here = false
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	var film := LabFilesKit.held(LabFilesProjector.FILM, "Film No. 1", art, Vector3(0.28, 0.03, 0.28))
 	for child: Node in film.get_children():
 		child.queue_free()

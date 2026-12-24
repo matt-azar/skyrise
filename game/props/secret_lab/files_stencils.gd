@@ -20,7 +20,7 @@ var _cans: Interactable
 
 func _ready() -> void:
 	remember()
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.box(Vector3(0.74, 0.46, 0.02), Vector3(0.28, 1.15, -0.235), "lab_files_pine", Vector3(-9, 0, 0))
 	for side: float in [-1.0, 1.0]:
 		art.box(Vector3(0.74, 0.05, 0.012), Vector3(0.28, 1.15 + side * 0.2, -0.221 - side * 0.033), "lab_files_pine_dark", Vector3(-9, 0, 0))
@@ -32,7 +32,7 @@ func _ready() -> void:
 	_plate = words("", 0.04, Vector3(0.28, 0.918, 0.12), Color("2a231d"), "sign")
 	_plate.rotation.x = -PI / 2
 	_nozzle = pivot(Vector3(0.62, 0.912, 0.12))
-	var can := BowlingAssembly.new()
+	var can := LabFilesArt.new()
 	can.lathe([Vector2(0.0, 0.0), Vector2(0.034, 0.0), Vector2(0.034, 0.13), Vector2(0.02, 0.15), Vector2(0.0, 0.15)], Vector3.ZERO, "#b4b8b9 r0.35 m0.8", Vector3.ZERO, 18)
 	can.cylinder(0.009, 0.02, Vector3(0, 0.16, 0), "#e4dfcd r0.5", Vector3.ZERO, 10)
 	part(can.build(), Vector3.ZERO, _nozzle)

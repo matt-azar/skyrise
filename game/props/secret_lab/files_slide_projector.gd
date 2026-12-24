@@ -18,9 +18,10 @@ var _away := 0.0
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
 	add_to_group(&"lab_files_slides")
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.26, 0.15, 0.34), 0.03, Vector3(0, 0.1, 0), "#c9c0a6 r0.45")
 	art.rounded(Vector3(0.264, 0.05, 0.344), 0.02, Vector3(0, 0.05, 0), "#4a453b r0.5")
 	art.cylinder(0.033, 0.1, Vector3(0, 0.13, 0.19), "#1d1d1c r0.4", Vector3(90, 0, 0), 22)
@@ -33,13 +34,13 @@ func _ready() -> void:
 	art.text("SIGHTINGS 1-11", 0.02, Vector3(0, 0.1, -0.1715), "#26282a r0.6", "sign", Vector3(0, 180, 0))
 	part(art.build(), Vector3.ZERO)
 	_tray = pivot(Vector3(0.09, 0.2, 0))
-	var slides := BowlingAssembly.new()
+	var slides := LabFilesArt.new()
 	slides.box(Vector3(0.062, 0.012, 0.3), Vector3(0, 0, 0), "#1d1d1c r0.5")
 	for i: int in 11:
 		slides.box(Vector3(0.05, 0.05, 0.003), Vector3(0, 0.028, -0.125 + i * 0.024), "#e6dfc9 r0.9" if i != 4 else "#d5b9a0 r0.9")
 		slides.box(Vector3(0.05, 0.004, 0.0032), Vector3(0, 0.05, -0.125 + i * 0.024), "#8a3f2e r0.8")
 	part(slides.build(), Vector3.ZERO, _tray)
-	var button := BowlingAssembly.new()
+	var button := LabFilesArt.new()
 	for i: int in 3:
 		button.cylinder(0.012, 0.01, Vector3(-0.07 + i * 0.07, 0.153, -0.14), ["#a81f6b r0.5", "#e4dfcd r0.4", "#e4dfcd r0.4"][i], Vector3.ZERO, 14)
 	part(button.build(), Vector3(0, 0.024, 0))

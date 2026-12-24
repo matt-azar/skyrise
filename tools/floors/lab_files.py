@@ -195,7 +195,7 @@ def side_table(w=0.62, d=0.42):
 
 
 def film_rack():
-    p = [b(0.9, 0.03, 0.4, 0, y, 0, IVORY, r=0.006) for y in (0.08, 0.5, 0.92, 1.36)] + [b(0.03, 1.4, 0.4, k * 0.44, 0, 0, IVORY, r=0.006) for k in (-1, 1)] + [b(0.88, 1.36, 0.012, 0, 0.03, -0.19, SAND), hit(0.9, 1.38, 0.38, 0, 0, -0.01)]
+    p = [b(0.9, 0.03, 0.4, 0, y, 0, "#7f7a60 r0.45 m0.2", r=0.006) for y in (0.08, 0.5, 0.92, 1.36)] + [b(0.03, 1.4, 0.4, k * 0.44, 0, 0, "#7f7a60 r0.45 m0.2", r=0.006) for k in (-1, 1)] + [b(0.88, 1.36, 0.012, 0, 0.03, -0.19, "#6b6751 r0.5 m0.2"), hit(0.9, 1.38, 0.38, 0, 0, -0.01)]
     tin = "#8d9091 r0.35 m0.75"
     for level, y in enumerate((0.11, 0.53)): # Cans on edge that nobody has labeled
         for i in range(12):
@@ -298,7 +298,7 @@ PROPS = {
     "lab_files_crate": prop([], script=S + "crate"),
     "lab_files_crowbar": prop([b(0.16, 0.05, 0.015, 0, 0, 0.0, SAND, r=0.004), b(0.02, 0.02, 0.06, -0.03, 0.01, 0.03, STEEL), b(0.02, 0.02, 0.06, 0.03, 0.01, 0.03, STEEL)], script=S + "crowbar"),
     "lab_files_gate": gate(), "lab_files_bench": bench(),
-    "lab_files_stool": prop([hit(0.3, 0.6, 0.3, 0, 0, 0)], models=[model("metal_stool_01", scale=0.78)], seats=[{"at": [0, 0.69, 0], "size": [0.4, 0.72, 0.4]}]),
+    "lab_files_stool": prop([lathe([[0, 0], [0.17, 0], [0.18, 0.015], [0.17, 0.05], [0, 0.058]], 0, 0.62, 0, OXBLOOD), hit(0.3, 0.6, 0.3, 0, 0, 0)] + [tube([[0.1 * x, 0.62, 0.1 * z], [0.17 * x, 0, 0.17 * z]], 0.012, STEEL, sides=6) for x in (-1, 1) for z in (-1, 1)] + [b(0.27, 0.012, 0.012, 0, 0.24, k * 0.14, STEEL) for k in (-1, 1)] + [b(0.012, 0.012, 0.27, k * 0.14, 0.24, 0, STEEL) for k in (-1, 1)], seats=[{"at": [0, 0.69, 0], "size": [0.4, 0.72, 0.4]}]),
     "lab_files_chair": folding_chair(), "lab_files_projector_table": projector_table(), "lab_files_projector": prop([], script=S + "projector"), "lab_files_slides": prop([], script=S + "slide_projector"),
     "lab_files_screen": screen(), "lab_files_map": map_board(), "lab_files_lectern": lectern(), "lab_files_film_rack": film_rack(), "lab_files_flag": flag_stand(),
     "lab_files_dimmer": prop([b(0.12, 0.18, 0.02, 0, -0.09, 0.01, IVORY, r=0.008)], script=S + "dimmer"),
@@ -306,7 +306,7 @@ PROPS = {
     "lab_files_water": prop(side_table(0.7, 0.45), script=S + "water"),
     "lab_files_table": prop(side_table(0.5, 0.4), merge=True),
     "lab_files_desk": desk(), "lab_files_swivel": swivel(), "lab_files_wood_chair": wood_chair(), "lab_files_couch": couch(), "lab_files_liquor": liquor(), "lab_files_model": pedestal(), "lab_files_cabinet": cabinet(), "lab_files_safe": safe(),
-    "lab_files_globe": prop([lathe([[0, 0], [0.2, 0], [0.2, 0.02], [0.07, 0.06], [0.03, 0.12], [0.025, 0.62], [0, 0.62]], 0, 0, 0, WALNUT), hit(0.4, 1.1, 0.4, 0, 0, 0)], script=S + "globe"),
+    "lab_files_globe": prop([lathe([[0, 0], [0.2, 0], [0.2, 0.02], [0.07, 0.06], [0.03, 0.12], [0.025, 0.62], [0, 0.62]], 0, 0, 0, WALNUT), hit(0.36, 0.6, 0.36, 0, 0, 0)], script=S + "globe"),
     "lab_files_porch": prop([b(0.14, 0.24, 0.02, 0, -0.12, 0.01, "#1d1c1a r0.5", r=0.01)], script=S + "porch"),
     "lab_files_coat": coat_stand(), "lab_files_barometer": prop([b(0.15, 0.5, 0.02, 0, -0.25, 0.01, WALNUT, r=0.02), lathe([[0, 0], [0.105, 0], [0.11, 0.02], [0.095, 0.03], [0, 0.03]], 0, -0.03, 0.02, BRASS, turn=[90, 0, 0])], script=S + "barometer"),
     "lab_files_watch": prop([lathe([[0, 0], [0.075, 0], [0.075, 0.012], [0.06, 0.022], [0, 0.022]], 0, 0, 0, WALNUT)], script=S + "watch"),
@@ -357,7 +357,7 @@ def place():
         P("files_rug", "lab_files_rug", 6.75, 10.4), P("files_desk", "lab_files_desk", 6.55, 12.5, 180), P("files_swivel", "lab_files_swivel", 6.55, 13.45, 176), P("files_visitor_chair", "lab_files_wood_chair", 6.95, 11.35, 8),
         P("files_couch", "lab_files_couch", 5.02, 11.15, 90), P("files_liquor", "lab_files_liquor", 8.66, 9.35, -90), P("files_model", "lab_files_model", 8.66, 10.7, -90),
         P("files_cabinet_left", "lab_files_cabinet", 8.6, 11.95, -90, which="left"), P("files_cabinet_right", "lab_files_cabinet", 8.6, 12.44, -90, which="right"), P("files_safe", "lab_files_safe", 8.5, 14.5, 180), P("files_globe", "lab_files_globe", 5.0, 14.4, 160),
-        P("files_office_flag", "lab_files_flag", 7.75, 14.62, 180), P("files_porch", "lab_files_porch", 4.6, 9.55, 90, y=1.95), P("files_coat", "lab_files_coat", 4.95, 13.35, 90), P("files_barometer", "lab_files_barometer", 8.9, 8.35, -90, y=1.6),
+        P("files_office_flag", "lab_files_flag", 7.75, 14.62, 180), P("files_porch", "lab_files_porch", 4.6, 9.55, 90, y=1.95), P("files_coat", "lab_files_coat", 8.5, 7.8, -50), P("files_barometer", "lab_files_barometer", 8.9, 8.35, -90, y=1.6),
         P("files_watch", "lab_files_watch", 8.62, 11.95, -90, y=1.36), P("files_watch_card", "document", 8.55, 12.45, -80, y=1.362, text="lab_files/watch_card"),
         P("files_label", "document", -5.45, 13.2, 0, y=0.892, text="lab_files/film_label"),
         P("files_roster", "document", 4.6, 11.15, 90, y=1.62, text="lab_files/roster", standing=True, fixed=True),

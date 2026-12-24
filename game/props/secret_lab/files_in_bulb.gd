@@ -51,7 +51,7 @@ func _give(player: Player) -> void:
 
 static func _made(lit: bool) -> Node3D:
 	var node := MeshInstance3D.new()
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.lathe([Vector2(0.0, 0.0), Vector2(0.008, 0.0), Vector2(0.013, 0.006), Vector2(0.0135, 0.01), Vector2(0.0125, 0.012), Vector2(0.0135, 0.015), Vector2(0.0125, 0.018), Vector2(0.0135, 0.021), Vector2(0.0125, 0.026)], Vector3.ZERO, "#b08d4a r0.35 m0.85", Vector3.ZERO, 16)
 	art.lathe([Vector2(0.0125, 0.026), Vector2(0.018, 0.045), Vector2(0.029, 0.065), Vector2(0.031, 0.08), Vector2(0.024, 0.098), Vector2(0.0, 0.108)], Vector3.ZERO, "#fff0cc g4" if lit else "#d9d6ca r0.2", Vector3.ZERO, 20)
 	node.mesh = art.build()

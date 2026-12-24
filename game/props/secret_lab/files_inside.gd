@@ -66,7 +66,7 @@ func is_seen(far := 5.0) -> bool:
 
 ## Wood shavings along the floor.
 func straw(count := 46, high := 0.05) -> void:
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.box(Vector3(space.x - 0.02, high * 0.5, space.z - 0.03), Vector3(0, high * 0.25, 0), "#a88d50 r0.95")
 	for i: int in count:
 		var at := Vector3((fmod(i * 0.618, 1.0) - 0.5) * (space.x - 0.14), high * (0.45 + 0.4 * fmod(i * 0.37, 1.0)), (fmod(i * 0.414, 1.0) - 0.5) * (space.z - 0.14))

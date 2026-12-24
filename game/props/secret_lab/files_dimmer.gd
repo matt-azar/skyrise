@@ -6,12 +6,13 @@ var _use: Interactable
 
 
 func _ready() -> void:
-	var art := BowlingAssembly.new()
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
+	var art := LabFilesArt.new()
 	art.cylinder(0.03, 0.02, Vector3(0, 0, 0.01), "#26282a r0.4", Vector3(90, 0, 0), 24)
 	art.box(Vector3(0.004, 0.024, 0.003), Vector3(0, 0.014, 0.021), "#e4dfcd r0.5")
 	_knob = pivot(Vector3(0, -0.015, 0.022))
 	part(art.build(), Vector3.ZERO, _knob)
-	var marks := BowlingAssembly.new()
+	var marks := LabFilesArt.new()
 	marks.text("ROOM", 0.018, Vector3(0, 0.062, 0.0212), "#26282a r0.6")
 	marks.text("DIM", 0.012, Vector3(-0.038, -0.062, 0.0212), "#26282a r0.6")
 	marks.text("FULL", 0.012, Vector3(0.038, -0.062, 0.0212), "#26282a r0.6")

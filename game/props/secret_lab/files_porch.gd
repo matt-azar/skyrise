@@ -19,8 +19,9 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	var iron := "#1d1c1a r0.45 m0.3"
 	art.tube([Vector3(0, 0.03, 0.02), Vector3(0, 0.1, 0.08), Vector3(0, 0.1, 0.15), Vector3(0, 0.055, 0.16)], 0.009, iron, 8)
 	art.lathe([Vector2(0.075, 0.0), Vector2(0.078, 0.006), Vector2(0.03, 0.045), Vector2(0.012, 0.055), Vector2(0.0, 0.055)], Vector3(0, 0.0, 0.16), iron, Vector3.ZERO, 6)

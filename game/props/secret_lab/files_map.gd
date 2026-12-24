@@ -109,8 +109,8 @@ func _on_board(across: float, up: float) -> Vector3:
 
 
 func _make_pins() -> void:
-	var pin := BowlingAssembly.new()
-	pin.ball(Vector3.ONE * 0.014, Vector3(0, 0, 0.016), "#ffffff r0.3", Vector3.ZERO, 8)
+	var pin := LabFilesArt.new()
+	pin.ball(Vector3.ONE * 0.023, Vector3(0, 0, 0.02), "#ffffff r0.3", Vector3.ZERO, 8)
 	pin.cylinder(0.0012, 0.014, Vector3(0, 0, 0.007), "#a9adae r0.3 m0.85", Vector3(90, 0, 0), 5)
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
@@ -136,12 +136,12 @@ static func _when(date: String) -> int:
 
 ## A slack string round a list of pins.
 func _strung(points: Array) -> ArrayMesh:
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	for i: int in points.size() - 1:
 		var a := (points[i] as Vector3) + Vector3(0, 0, 0.011)
 		var b := (points[i + 1] as Vector3) + Vector3(0, 0, 0.011)
 		var middle := (a + b) / 2 + Vector3(0, -0.012 - 0.02 * a.distance_to(b), 0.003)
-		art.tube([a, middle, b], 0.0013, "#ffffff r0.95", 4)
+		art.tube([a, middle, b], 0.0022, "#ffffff r0.95", 4)
 	return art.build()
 
 

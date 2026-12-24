@@ -25,10 +25,11 @@ var _last := 0
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
 	_door = pivot(Vector3(-0.255, 0.0, 0.265))
 	var drab := "#68675a r0.45 m0.35"
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.51, 0.76, 0.05), 0.008, Vector3(0.255, 0.45, 0.0), drab)
 	art.rounded(Vector3(0.43, 0.68, 0.03), 0.006, Vector3(0.255, 0.45, -0.035), "#4d4c42 r0.5 m0.4")
 	for y: float in [0.2, 0.7]:
@@ -43,7 +44,7 @@ func _ready() -> void:
 	for i: int in 3:
 		_counts.append(words("--", 0.026, Vector3(0.246 + i * 0.054, 0.705, 0.0352), Color("e9e2cb"), "typed", _door))
 	_dial = pivot(Vector3(0.3, 0.56, 0.03), _door)
-	var face := BowlingAssembly.new()
+	var face := LabFilesArt.new()
 	face.lathe([Vector2(0.0, 0.0), Vector2(0.072, 0.0), Vector2(0.07, 0.01), Vector2(0.03, 0.013), Vector2(0.028, 0.034), Vector2(0.024, 0.037), Vector2(0.0, 0.037)], Vector3.ZERO, "#17150f r0.35", Vector3(90, 0, 0), 40)
 	for i: int in NUMBERS:
 		var a := TAU * i / NUMBERS
@@ -55,7 +56,7 @@ func _ready() -> void:
 		face.box(Vector3(0.003, 0.003, 0.02), Vector3(sin(TAU * i / 14) * 0.0275, cos(TAU * i / 14) * 0.0275, 0.024), "#3a372e r0.4", Vector3(0, 0, -360.0 * i / 14))
 	part(face.build(), Vector3.ZERO, _dial)
 	_wheel = pivot(Vector3(0.3, 0.36, 0.03), _door)
-	var spokes := BowlingAssembly.new()
+	var spokes := LabFilesArt.new()
 	spokes.cylinder(0.02, 0.05, Vector3(0, 0, 0.02), "#a9adae r0.3 m0.85", Vector3(90, 0, 0), 18)
 	for i: int in 3:
 		var a := TAU * i / 3
@@ -76,26 +77,28 @@ func _ready() -> void:
 
 
 func _inside() -> void:
-	var art := BowlingAssembly.new()
-	art.rounded(Vector3(0.12, 0.17, 0.03), 0.005, Vector3(-0.13, 0.6, -0.2), "#e4dfcd r0.4")
-	art.text("PORCH", 0.02, Vector3(-0.13, 0.66, -0.184), "#26241f r0.6", "sign")
-	art.text("ON", 0.012, Vector3(-0.13, 0.635, -0.184), "#26241f r0.6", "sign")
-	art.text("OFF", 0.012, Vector3(-0.13, 0.545, -0.184), "#26241f r0.6", "sign")
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.2, 0.004, 0.27), 0.001, Vector3(-0.02, 0.103, 0.03), "#7a2a22 r0.7", Vector3(0, 6, 0))
 	art.rounded(Vector3(0.09, 0.05, 0.06), 0.008, Vector3(0.18, 0.49, 0.05), "#4d2a1c r0.5") # A ring box, empty. It held the porch light's first bulb.
 	part(art.build(), Vector3.ZERO)
-	_lever = pivot(Vector3(-0.13, 0.59, -0.184))
-	box(Vector3(0.016, 0.04, 0.02), Vector3(0, 0.012, 0.008), "#26241f r0.4", _lever)
+	var plate := LabFilesArt.new() # The switch is on the inside of the door.
+	plate.rounded(Vector3(0.12, 0.17, 0.02), 0.005, Vector3(0.24, 0.6, -0.058), "#e4dfcd r0.4")
+	plate.text("PORCH", 0.026, Vector3(0.24, 0.66, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
+	plate.text("ON", 0.016, Vector3(0.24, 0.633, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
+	plate.text("OFF", 0.016, Vector3(0.24, 0.542, -0.0685), "#26241f r0.6", "sign", Vector3(0, 180, 0))
+	part(plate.build(), Vector3.ZERO, _door)
+	_lever = pivot(Vector3(0.24, 0.587, -0.068), _door)
+	box(Vector3(0.016, 0.044, 0.018), Vector3(0, 0, -0.012), "#26241f r0.4", _lever)
 	var memo := LabFilesKit.document("safe_memo", Vector3(-0.02, 0.107, 0.03), self, 0.1)
 	memo.scale = Vector3.ONE * 0.9
 	var card := LabFilesKit.document("porch_card", Vector3(0.09, 0.468, 0.09), self, -0.15)
 	_papers = [memo, card]
-	_porch_switch = handle("Turn the porch light off", Vector3(0.12, 0.17, 0.05), Vector3(-0.13, 0.6, -0.18), func(_player: Player) -> void:
+	_porch_switch = handle("Turn the porch light off", Vector3(0.14, 0.19, 0.05), Vector3(0.24, 0.6, -0.07), func(_player: Player) -> void:
 		var porch := LabFilesPorch.of(self)
 		if porch != null:
-			sound("lab_files_lamp", Vector3(-0.13, 0.6, -0.18), -4.0, 0.8)
+			sound("lab_files_lamp", Vector3(-0.3, 0.6, 0.5), -4.0, 0.8)
 			porch.turn(not porch.is_on)
-			_show())
+			_show(), _door)
 	_porch_switch.name = "Porch"
 
 
@@ -185,7 +188,7 @@ func _show() -> void:
 	var porch := LabFilesPorch.of(self)
 	var on := porch == null or porch.is_on
 	_porch_switch.prompt = "Turn the porch light off" if on else "Turn the porch light on"
-	_lever.rotation.x = -0.5 if on else 0.5 + PI / 2
+	_lever.rotation.x = -0.45 if on else 0.45
 
 
 ## Opens it at once, for tests and pictures.

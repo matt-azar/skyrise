@@ -4,7 +4,7 @@ extends Prop
 ## the last of its nails, or its lid goes back. What is in it is a LabFilesInside, from
 ## files_in_<inside>.gd, made the first time it is opened.
 
-const WOOD := "lab_files_pine"
+const WOOD := "lab_files_board"
 const TRIM := "lab_files_pine_dark"
 const THICK := 0.022
 
@@ -33,7 +33,7 @@ var _is_moving := false
 func _ready() -> void:
 	remember()
 	var size := Vector3(wide, tall, deep)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	var back := -deep / 2 + THICK / 2
 	art.box(Vector3(wide - 0.02, tall, THICK), Vector3(0, tall / 2, back), WOOD)
 	art.box(Vector3(wide - 0.02, THICK, deep - 0.02), Vector3(0, THICK / 2, 0), WOOD)
@@ -45,7 +45,7 @@ func _ready() -> void:
 			art.box(Vector3(0.02, 0.075, deep), Vector3(side * (wide / 2 + 0.004), y, 0), TRIM)
 	var front := pivot(Vector3(0, 0, deep / 2 - THICK / 2))
 	_hinge = pivot(Vector3(0, tall, back)) if lid else front
-	var board := BowlingAssembly.new()
+	var board := LabFilesArt.new()
 	_boards(art if lid else board, wide, tall, Vector3(0, tall / 2, deep / 2 - THICK / 2) if lid else Vector3(0, tall / 2, 0), true)
 	if lid:
 		_boards(board, wide, deep, Vector3(0, 0.005, deep / 2), false)
@@ -155,12 +155,13 @@ func _make() -> void:
 	contents.position = Vector3(0, THICK, 0)
 	add_child(contents)
 	contents.fill()
+	LabFilesKit.letters(contents)
 	Blocks.light_from_probes(contents)
 	contents.hide()
 
 
 ## Upright boards, rails and a brace, facing +Z, or up if it is a lid.
-func _boards(art: BowlingAssembly, across: float, up: float, middle: Vector3, stands: bool) -> void:
+func _boards(art: LabFilesArt, across: float, up: float, middle: Vector3, stands: bool) -> void:
 	var count := roundi(across / 0.15)
 	var each := across / count
 	var lay := func(size: Vector2, at: Vector2, out: float, thick: float, wood: String, turn := 0.0) -> void:

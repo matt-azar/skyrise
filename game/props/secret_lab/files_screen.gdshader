@@ -1,9 +1,10 @@
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, shadows_disabled, fog_disabled, cull_back;
+render_mode unshaded, shadows_disabled, fog_disabled, cull_back;
 // A picture thrown on the briefing room's screen, with the wear of an old print.
 
 uniform sampler2D picture : source_color, filter_linear;
 uniform float gain = 1.0;
+uniform float wash = 0.0; // The room's own light on the screen
 uniform float wear = 1.0; // 1 for the film, 0 for slides.
 uniform float blur = 0.0;
 uniform float frame = 0.0; // Changes with each frame of film.
@@ -54,5 +55,5 @@ void fragment() {
 		seen = mix(seen, vec3(1.0, 0.98, 0.92), smoothstep(edge, edge - 0.03, d));
 	}
 	vec2 far = UV - 0.5;
-	ALBEDO = max(seen, 0.0) * (1.06 - 0.7 * dot(far, far)) * gain;
+	ALBEDO = max(seen, 0.0) * (1.06 - 0.7 * dot(far, far)) * gain + wash * vec3(1.0, 0.97, 0.9);
 }

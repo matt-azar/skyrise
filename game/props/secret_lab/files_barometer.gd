@@ -7,7 +7,8 @@ var _needle: Node3D
 
 
 func _ready() -> void:
-	var art := BowlingAssembly.new()
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
+	var art := LabFilesArt.new()
 	art.cylinder(0.092, 0.002, Vector3(0, -0.03, 0.045), "#ece6d4 r0.7", Vector3(90, 0, 0), 32)
 	for i: int in 5:
 		var a := deg_to_rad(-100.0 + i * 50.0)
@@ -19,7 +20,7 @@ func _ready() -> void:
 	art.box(Vector3(0.0035, 0.1, 0.002), Vector3(0, 0.105, 0.025), "#a02c22 r0.3")
 	part(art.build(), Vector3.ZERO)
 	_needle = pivot(Vector3(0, -0.03, 0.05))
-	var hand := BowlingAssembly.new()
+	var hand := LabFilesArt.new()
 	hand.prism(PackedVector2Array([Vector2(-0.003, -0.02), Vector2(0.003, -0.02), Vector2(0.0012, 0.058), Vector2(-0.0012, 0.058)]), 0.001, Vector3.ZERO, "#1c1a18 r0.4")
 	hand.cylinder(0.005, 0.004, Vector3(0, 0, 0.001), "#b08d4a r0.3 m0.85", Vector3(90, 0, 0), 12)
 	part(hand.build(), Vector3.ZERO, _needle)

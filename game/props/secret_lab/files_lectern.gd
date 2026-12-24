@@ -9,8 +9,9 @@ var _says := 0
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.tube([Vector3(0.2, 1.1, -0.14), Vector3(0.2, 1.24, -0.12), Vector3(0.17, 1.33, 0.0), Vector3(0.15, 1.35, 0.05)], 0.006, "#a9adae r0.3 m0.85")
 	art.rounded(Vector3(0.045, 0.045, 0.08), 0.02, Vector3(0.143, 1.355, 0.08), "#a9adae r0.35 m0.85")
 	for i: int in 5:

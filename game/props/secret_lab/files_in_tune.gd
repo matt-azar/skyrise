@@ -12,7 +12,7 @@ var _left := 0.0
 
 func fill() -> void:
 	straw(40, 0.05)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.42, 0.14, 0.26), 0.01, Vector3(0, 0.12, 0.02), "#6a4326 r0.4")
 	art.rounded(Vector3(0.38, 0.012, 0.22), 0.004, Vector3(0, 0.194, 0.02), "#2a1c14 r0.6")
 	art.rounded(Vector3(0.42, 0.02, 0.27), 0.006, Vector3(0, 0.29, -0.16), "#6a4326 r0.4", Vector3(74, 0, 0))
@@ -24,14 +24,14 @@ func fill() -> void:
 	art.text("COPIED BY EAR.  I.H.  AUG 1947", 0.014, Vector3(0, 0.13, 0.1512), "#d9b766 r0.4", "typed")
 	crate.part(art.build(), Vector3.ZERO, self)
 	_barrel = crate.pivot(Vector3(0, 0.222, 0.062), self)
-	var drum := BowlingAssembly.new()
+	var drum := LabFilesArt.new()
 	drum.cylinder(0.022, 0.235, Vector3.ZERO, "#b08d4a r0.3 m0.9", Vector3(0, 0, 90), 24)
 	for i: int in 90:
 		var a := i * 2.399
 		drum.box(Vector3(0.0018, 0.004, 0.0018), Vector3(-0.112 + fmod(i * 7, 24) * 0.0098, cos(a) * 0.0235, sin(a) * 0.0235), "#8a6a34 r0.3 m0.9", Vector3(rad_to_deg(a), 0, 0))
 	crate.part(drum.build(), Vector3.ZERO, _barrel)
 	_crank = crate.pivot(Vector3(0.212, 0.14, 0.04), self)
-	var handle_art := BowlingAssembly.new()
+	var handle_art := LabFilesArt.new()
 	handle_art.tube([Vector3(0, 0, 0), Vector3(0.022, 0, 0), Vector3(0.022, 0.05, 0), Vector3(0.028, 0.05, 0)], 0.004, "#a9adae r0.3 m0.85")
 	handle_art.cylinder(0.009, 0.03, Vector3(0.042, 0.05, 0), "#e4dfcd r0.4", Vector3(0, 0, 90), 12)
 	crate.part(handle_art.build(), Vector3.ZERO, _crank)

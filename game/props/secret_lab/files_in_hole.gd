@@ -15,7 +15,7 @@ func fill() -> void:
 	_shaft.set_shader_parameter("across", mouth.size)
 	mouth.material = _shaft
 	crate.part(mouth, Vector3(0, 0.33, 0), self)
-	var rim := BowlingAssembly.new()
+	var rim := LabFilesArt.new()
 	for side: float in [-1.0, 1.0]:
 		rim.rounded(Vector3(0.78, 0.05, 0.1), 0.012, Vector3(0, 0.325, side * 0.3), "#8d8b80 r0.6")
 		rim.rounded(Vector3(0.1, 0.05, 0.52), 0.012, Vector3(side * 0.34, 0.325, 0), "#8d8b80 r0.6")

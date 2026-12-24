@@ -14,7 +14,7 @@ var _spin := 0.0
 
 
 func _ready() -> void:
-	var stand := BowlingAssembly.new()
+	var stand := LabFilesArt.new()
 	for i: int in 3:
 		var a := TAU * i / 3 + 0.5
 		stand.tube([Vector3(cos(a) * 0.07, 0.83, sin(a) * 0.07 - 0.02), Vector3(cos(a) * 0.03, 0.89, sin(a) * 0.03 - 0.02)], 0.003, "#b08d4a r0.3 m0.85", 6)
@@ -29,8 +29,13 @@ func _ready() -> void:
 	stand.cylinder(0.005, 0.001, Vector3(-0.19, 0.858, 0.1), "#8a7a58 r0.8", Vector3.ZERO, 8)
 	part(stand.build(), Vector3.ZERO)
 	_craft = pivot(HOME)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.lathe([Vector2(0.0, -0.018), Vector2(0.06, -0.016), Vector2(0.17, 0.0), Vector2(0.18, 0.005), Vector2(0.17, 0.01), Vector2(0.09, 0.027), Vector2(0.05, 0.043), Vector2(0.0, 0.048)], Vector3.ZERO, "#a9a89e r0.3 m0.75", Vector3.ZERO, 48)
+	art.lathe([Vector2(0.092, 0.0275), Vector2(0.095, 0.0275), Vector2(0.095, 0.0265)], Vector3.ZERO, "#4a4a48 r0.4 m0.6", Vector3.ZERO, 40)
+	art.lathe([Vector2(0.062, 0.0395), Vector2(0.05, 0.0455), Vector2(0.03, 0.05), Vector2(0.0, 0.052)], Vector3.ZERO, "#d6d3c4 r0.2 m0.6", Vector3.ZERO, 32)
+	for i: int in 12: # Seams, scored with a pocket knife
+		var a := TAU * i / 12
+		art.box(Vector3(0.0012, 0.0012, 0.076), Vector3(sin(a) * 0.133, 0.0192, cos(a) * 0.133), "#5a5a56 r0.5 m0.5", Vector3(12.5, rad_to_deg(a), 0))
 	part(art.build(), Vector3.ZERO, _craft)
 	var ring := part(Shapes.lathe(PackedVector2Array([Vector2(0.105, -0.0125), Vector2(0.117, -0.0105), Vector2(0.1165, -0.0085), Vector2(0.105, -0.0105)]), Blocks.material("#b9a2ff r0.4"), 40), Vector3(0, -0.0012, 0), _craft)
 	_glow = LabFilesKit.own_paint(ring, Color("b9a2ff"), 0.25)

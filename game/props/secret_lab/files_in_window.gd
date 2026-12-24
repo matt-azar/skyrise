@@ -12,7 +12,7 @@ var _lift: Interactable
 
 func fill() -> void:
 	straw(20, 0.03)
-	var frame := BowlingAssembly.new()
+	var frame := LabFilesArt.new()
 	for side: float in [-1.0, 1.0]:
 		frame.rounded(Vector3(0.06, 0.76, 0.1), 0.006, Vector3(side * (PANE.x / 2 + 0.02), 0.42, -0.05), "#e6e0cc r0.5")
 		frame.rounded(Vector3(PANE.x + 0.1, 0.06, 0.1), 0.006, Vector3(0, 0.42 + side * 0.355, -0.05), "#e6e0cc r0.5")
@@ -25,14 +25,14 @@ func fill() -> void:
 	quad.material = _view
 	crate.part(quad, Vector3(0, 0.42, -0.09), self)
 	_sash = crate.pivot(Vector3(0, 0.1, -0.035), self)
-	var bars := BowlingAssembly.new()
+	var bars := LabFilesArt.new()
 	for y: float in [0.0, 0.32]:
 		bars.box(Vector3(PANE.x, 0.03, 0.022), Vector3(0, y, 0), "#efe9d6 r0.5")
 	for x: float in [-0.285, 0.0, 0.285]:
 		bars.box(Vector3(0.03 if x != 0.0 else 0.016, 0.32, 0.022), Vector3(x, 0.16, 0), "#efe9d6 r0.5")
 	bars.tube([Vector3(-0.05, 0.004, 0.012), Vector3(-0.05, 0.004, 0.028), Vector3(0.05, 0.004, 0.028), Vector3(0.05, 0.004, 0.012)], 0.004, "#b08d4a r0.35 m0.85")
 	crate.part(bars.build(), Vector3.ZERO, _sash)
-	var top := BowlingAssembly.new()
+	var top := LabFilesArt.new()
 	for y: float in [0.42, 0.72]:
 		top.box(Vector3(PANE.x, 0.028, 0.02), Vector3(0, y, -0.065), "#efe9d6 r0.5")
 	for x: float in [-0.285, 0.0, 0.285]:

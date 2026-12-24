@@ -44,11 +44,12 @@ var _file: LabFilesFile
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
 	_make_phone()
 	_make_lamp()
 	_make_tape()
-	var name_plate := BowlingAssembly.new()
+	var name_plate := LabFilesArt.new()
 	name_plate.prism(PackedVector2Array([Vector2(-0.03, 0), Vector2(0.03, 0), Vector2(0, 0.05)]), 0.34, Vector3(-0.22, 0.766, 0.36), "lab_files_walnut", Vector3(0, 90, 0))
 	name_plate.text("LT. COL. A. TULL", 0.022, Vector3(-0.22, 0.79, 0.3765), "#d9b766 r0.4", "sign", Vector3(-31, 0, 0))
 	part(name_plate.build(), Vector3.ZERO)
@@ -172,18 +173,19 @@ func _process(delta: float) -> void:
 
 func _make_phone() -> void:
 	var red := "#a5261c r0.22"
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.lathe([Vector2(0.0, 0.0), Vector2(0.105, 0.0), Vector2(0.108, 0.012), Vector2(0.07, 0.06), Vector2(0.05, 0.075), Vector2(0.0, 0.078)], Vector3.ZERO, red, Vector3(0, 45, 0), 28)
-	art.cylinder(0.042, 0.006, Vector3(0, 0.044, -0.068), "#17130f r0.35", Vector3(-56, 0, 0), 28)
+	art.cylinder(0.037, 0.006, Vector3(0, 0.0395, -0.0935), "#17130f r0.35", Vector3(-52, 0, 0), 28)
+	art.cylinder(0.013, 0.007, Vector3(0, 0.04, -0.094), "#e4dfcd r0.4", Vector3(-52, 0, 0), 16)
 	for i: int in 10: # No numbers. It only goes to one place.
 		var a := TAU * i / 12
-		art.cylinder(0.0062, 0.002, Vector3(0, 0.044, -0.068) + Basis(Vector3.RIGHT, deg_to_rad(-56.0)) * Vector3(sin(a) * 0.031, 0.0035, cos(a) * 0.031), "#e4dfcd r0.4", Vector3(-56, 0, 0), 10)
+		art.cylinder(0.0055, 0.002, Vector3(0, 0.0395, -0.0935) + Basis(Vector3.RIGHT, deg_to_rad(-52.0)) * Vector3(sin(a) * 0.0265, 0.0035, cos(a) * 0.0265), "#e4dfcd r0.4", Vector3(-52, 0, 0), 10)
 	for side: float in [-1.0, 1.0]:
 		art.box(Vector3(0.02, 0.03, 0.045), Vector3(side * 0.045, 0.082, 0.0), red)
 	art.tube([Vector3(0.09, 0.015, 0.03), Vector3(0.14, 0.006, 0.06), Vector3(0.13, 0.006, 0.12), Vector3(0.05, 0.006, 0.16)], 0.004, "#5a1712 r0.6", 6)
 	part(art.build(), PHONE)
 	_receiver = pivot(PHONE + RECEIVER)
-	var hand := BowlingAssembly.new()
+	var hand := LabFilesArt.new()
 	hand.tube([Vector3(-0.085, 0.004, 0), Vector3(-0.05, 0.026, 0), Vector3(0.05, 0.026, 0), Vector3(0.085, 0.004, 0)], 0.0125, red, 12)
 	for side: float in [-1.0, 1.0]:
 		hand.cylinder(0.026, 0.028, Vector3(side * 0.088, -0.006, 0), red, Vector3(0, 0, side * 14.0), 20)
@@ -198,7 +200,7 @@ func _make_phone() -> void:
 
 func _make_lamp() -> void:
 	var at := Vector3(0.56, 0.768, 0.16)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.2, 0.022, 0.13), 0.008, Vector3(0, 0.011, 0), "#b08d4a r0.3 m0.85")
 	art.tube([Vector3(0, 0.02, 0.03), Vector3(0, 0.25, 0.035), Vector3(0, 0.33, 0.0), Vector3(0, 0.33, -0.03)], 0.008, "#b08d4a r0.3 m0.85", 10)
 	art.prism(PackedVector2Array([Vector2(-0.065, 0.0), Vector2(-0.058, 0.03), Vector2(-0.028, 0.056), Vector2(0.028, 0.056), Vector2(0.058, 0.03), Vector2(0.065, 0.0)]), 0.27, Vector3(0, 0.29, -0.03), "#2f5a3e r0.15", Vector3(0, 90, 0))
@@ -216,7 +218,7 @@ func _make_lamp() -> void:
 
 func _make_tape() -> void:
 	var at := Vector3(-0.62, 0.766, -0.26)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.28, 0.07, 0.22), 0.012, Vector3(0, 0.035, 0), "#7d7a68 r0.45 m0.2")
 	art.box(Vector3(0.26, 0.003, 0.2), Vector3(0, 0.0715, 0), "#c9c2a8 r0.4 m0.3")
 	art.tube([Vector3(-0.06, 0.082, 0.052), Vector3(0.0, 0.082, 0.07), Vector3(0.06, 0.082, 0.052)], 0.0012, "#3a2618 r0.4", 4)
@@ -227,7 +229,7 @@ func _make_tape() -> void:
 	part(art.build(), at)
 	for side: float in [-1.0, 1.0]:
 		var spool := pivot(at + Vector3(side * 0.066, 0.083, 0.0))
-		var reel := BowlingAssembly.new()
+		var reel := LabFilesArt.new()
 		reel.cylinder(0.054, 0.002, Vector3(0, -0.006, 0), "#b4b8b9 r0.3 m0.7", Vector3.ZERO, 24)
 		reel.cylinder(0.046 if side < 0.0 else 0.024, 0.009, Vector3.ZERO, "#3a2618 r0.4", Vector3.ZERO, 24)
 		reel.box(Vector3(0.09, 0.0015, 0.012), Vector3(0, 0.0055, 0), "#b4b8b9 r0.3 m0.7")
@@ -262,7 +264,7 @@ func _make_drawer(i: int) -> void:
 	var y := [0.495, 0.29, 0.085][i % 3] as float
 	var slide := pivot(Vector3(side * 0.575, y, -0.375))
 	_drawers.append(slide)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.405, 0.195, 0.02), 0.004, Vector3(0, 0.1, 0), "lab_files_walnut")
 	art.box(Vector3(0.37, 0.008, 0.29), Vector3(0, 0.02, 0.15), "#6b4a2e r0.7")
 	art.box(Vector3(0.37, 0.11, 0.008), Vector3(0, 0.075, 0.292), "#6b4a2e r0.7")
@@ -289,15 +291,15 @@ func _fill() -> void:
 		_inside[i].append(made)
 	paper.call(0, "diary", Vector3(0.05, 0.05, 0.15), PI)
 	paper.call(1, "letters", Vector3(0.0, 0.05, 0.15), PI / 2)
-	var things := BowlingAssembly.new()
+	var things := LabFilesArt.new()
 	things.rounded(Vector3(0.155, 0.022, 0.215), 0.004, Vector3(0.05, 0.036, 0.15), "#5a2a20 r0.5")
 	part(things.build(), Vector3.ZERO, _drawers[0])
-	var pile := BowlingAssembly.new()
+	var pile := LabFilesArt.new()
 	for k: int in 8:
 		pile.box(Vector3(0.27, 0.003, 0.2), Vector3(0.0, 0.026 + k * 0.003, 0.15), ["#ece6d4 r0.9", "#e2dac2 r0.9"][k % 2], Vector3(0, (k * 41) % 7 - 3, 0))
 	part(pile.build(), Vector3.ZERO, _drawers[1])
 	# Peppermints
-	var tin := BowlingAssembly.new()
+	var tin := LabFilesArt.new()
 	tin.lathe([Vector2(0.0, 0.0), Vector2(0.06, 0.0), Vector2(0.06, 0.03), Vector2(0.057, 0.03), Vector2(0.056, 0.006), Vector2(0.0, 0.006)], Vector3(0.05, 0.026, 0.14), "#7f9a92 r0.35 m0.5", Vector3.ZERO, 24)
 	for k: int in 12:
 		tin.cylinder(0.011, 0.006, Vector3(0.05 + cos(k * 2.4) * 0.011 * sqrt(k) * 1.1, 0.036 + 0.005 * (k % 3), 0.14 + sin(k * 2.4) * 0.011 * sqrt(k) * 1.1), "#f4f0e4 r0.6", Vector3(k * 7 % 20, 0, 0), 12)
@@ -307,13 +309,13 @@ func _fill() -> void:
 		Facts.announce(&"device_used", "ate:lab_peppermint")
 		Captions.say(player, "Peppermint. It tastes like a waiting room, in a good way.")).name = "Mints"
 	# One candle
-	var candle := BowlingAssembly.new()
+	var candle := LabFilesArt.new()
 	candle.rounded(Vector3(0.1, 0.02, 0.05), 0.003, Vector3(-0.09, 0.035, 0.17), "#b8862c r0.6")
 	candle.text("40 CANDLES", 0.011, Vector3(-0.09, 0.0457, 0.17), "#26241f r0.6", "sign", Vector3(-90, 180, 0))
 	part(candle.build(), Vector3.ZERO, _drawers[4])
 	_put(4, "Take a candle", Vector3(0.12, 0.07, 0.08), Vector3(-0.09, 0.05, 0.17), _take_candle).name = "Candles"
 	# A small bell, for the next one who sits here
-	var bell := BowlingAssembly.new()
+	var bell := LabFilesArt.new()
 	bell.lathe([Vector2(0.03, 0.0), Vector2(0.031, 0.003), Vector2(0.02, 0.022), Vector2(0.013, 0.036), Vector2(0.0, 0.04)], Vector3(0.06, 0.026, 0.14), "#b08d4a r0.25 m0.9", Vector3.ZERO, 20)
 	bell.lathe([Vector2(0.006, 0.0), Vector2(0.005, 0.02), Vector2(0.009, 0.034), Vector2(0.0, 0.042)], Vector3(0.06, 0.064, 0.14), "#17130f r0.4", Vector3.ZERO, 12)
 	bell.box(Vector3(0.1, 0.001, 0.05), Vector3(-0.08, 0.026, 0.13), "#ece6d4 r0.9", Vector3(0, 9, 0))
@@ -331,7 +333,7 @@ func _fill() -> void:
 	_file.scale = Vector3.ONE * 0.95
 	_drawers[LAST].add_child(_file)
 	_inside[LAST].append(_file)
-	var folder := BowlingAssembly.new()
+	var folder := LabFilesArt.new()
 	folder.box(Vector3(0.31, 0.012, 0.225), Vector3(0.0, 0.036, 0.15), "#c9ae74 r0.9")
 	folder.box(Vector3(0.012, 0.012, 0.07), Vector3(-0.158, 0.036, 0.1), "#c9ae74 r0.9")
 	part(folder.build(), Vector3.ZERO, _drawers[LAST])
@@ -359,8 +361,8 @@ func _put(i: int, prompt: String, size: Vector3, at: Vector3, action: Callable) 
 	return made
 
 
-static func _key_shape() -> BowlingAssembly:
-	var art := BowlingAssembly.new()
+static func _key_shape() -> LabFilesArt:
+	var art := LabFilesArt.new()
 	var brass := "#c09a4a r0.25 m0.9"
 	art.lathe([Vector2(0.007, -0.002), Vector2(0.014, -0.002), Vector2(0.014, 0.002), Vector2(0.007, 0.002)], Vector3(-0.03, 0.004, 0), brass, Vector3.ZERO, 20)
 	art.cylinder(0.003, 0.055, Vector3(0.012, 0.004, 0), brass, Vector3(0, 0, 90), 10)
@@ -375,7 +377,7 @@ static func _key_shape() -> BowlingAssembly:
 
 func _take_candle(player: Player) -> void:
 	var made := func(lit: bool) -> Mesh:
-		var art := BowlingAssembly.new()
+		var art := LabFilesArt.new()
 		art.cylinder(0.0035, 0.07, Vector3(0, 0.035, 0), "#e8dcc4 r0.6", Vector3.ZERO, 10)
 		for i: int in 6:
 			art.cylinder(0.0037, 0.003, Vector3(0, 0.008 + i * 0.011, 0), "#a5261c r0.6", Vector3(0, 0, 18), 10)

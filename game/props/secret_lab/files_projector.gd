@@ -54,6 +54,7 @@ var _is_rewinding := false
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
 	_build()
 	_place = handle("Put the film on", Vector3(0.12, 0.42, 0.62), Vector3(0.15, 0.55, -0.03), func(player: Player) -> void: _use_reel(player))
@@ -365,7 +366,7 @@ func _wind() -> void:
 
 
 func _build() -> void:
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.2, 0.05, 0.46), 0.012, Vector3(0, 0.03, -0.02), BODY)
 	art.rounded(Vector3(0.17, 0.33, 0.34), 0.03, Vector3(-0.0, 0.22, 0.0), BODY)
 	art.rounded(Vector3(0.02, 0.3, 0.3), 0.008, Vector3(0.09, 0.24, 0.03), TRIM)
@@ -398,12 +399,12 @@ func _build() -> void:
 	art.rounded(Vector3(0.12, 0.045, 0.004), 0.002, Vector3(-0.0865, 0.12, 0.06), "#e4dfcd r0.5", Vector3(0, 90, 0))
 	part(art.build(), Vector3.ZERO)
 	for x: float in [-0.045, 0.055]:
-		var lever := BowlingAssembly.new()
+		var lever := LabFilesArt.new()
 		lever.cylinder(0.006, 0.03, Vector3(0, 0, -0.012), TRIM, Vector3(70, 0, 0), 10)
 		part(lever.build(), Vector3(x, 0.09, -0.192))
 	_glow = ball(0.028, LENS + Vector3(0, 0, -0.02), "#fff3da g5")
 	_knob = pivot(Vector3(0.02, 0.27, 0.245))
-	var ring := BowlingAssembly.new()
+	var ring := LabFilesArt.new()
 	for i: int in 16:
 		ring.box(Vector3(0.008, 0.004, 0.022), Vector3(cos(TAU * i / 16.0), sin(TAU * i / 16.0), 0) * 0.038, TRIM, Vector3(0, 0, 360.0 * i / 16.0))
 	part(ring.build(), Vector3.ZERO, _knob)
@@ -411,21 +412,21 @@ func _build() -> void:
 		var reel := pivot(hub)
 		part(reel_mesh(), Vector3.ZERO, reel)
 		_reels.append(reel)
-		var wound := BowlingAssembly.new()
+		var wound := LabFilesArt.new()
 		wound.cylinder(0.125, 0.017, Vector3.ZERO, "#2a2320 r0.3", Vector3(0, 0, 90), 28)
 		_wound.append(part(wound.build(), Vector3.ZERO, reel))
 	for step: Dictionary in STEPS:
 		var path: Array[Vector3] = []
 		for point: Vector3 in step.path:
 			path.append(point + Vector3(SIDE + 0.006, 0, 0))
-		var strip := BowlingAssembly.new()
+		var strip := LabFilesArt.new()
 		strip.tube(path, 0.0045, "#2a2320 r0.25", 5)
 		_strips.append(part(strip.build(), Vector3.ZERO))
 
 
 ## A 16 mm reel on its side, turning about X.
 static func reel_mesh() -> ArrayMesh:
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	for side: float in [-0.0105, 0.0105]:
 		art.add(Shapes.lathe(PackedVector2Array([Vector2(0.126, 0), Vector2(0.14, 0), Vector2(0.14, 0.0015), Vector2(0.126, 0.0015)]), null, 32), Vector3(side, 0, 0), TRIM, Vector3(0, 0, 90))
 		art.cylinder(0.036, 0.0015, Vector3(side, 0, 0), TRIM, Vector3(0, 0, 90), 20)

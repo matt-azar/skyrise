@@ -17,7 +17,7 @@ var _next := 2.0
 
 
 func fill() -> void:
-	var ground := BowlingAssembly.new()
+	var ground := LabFilesArt.new()
 	ground.box(Vector3(space.x - 0.02, 0.05, space.z - 0.04), Vector3(0, 0.025, 0), "#6c7a46 r0.95")
 	for i: int in 60:
 		ground.box(Vector3(0.004, 0.03 + 0.012 * (i % 3), 0.004), Vector3((fmod(i * 0.618, 1.0) - 0.5) * (space.x - 0.08), 0.06, (fmod(i * 0.414, 1.0) - 0.5) * (space.z - 0.1)), "#7f8f50 r0.95" if i % 2 else "#5c6a3a r0.95", Vector3((i * 31) % 30 - 15, 0, (i * 47) % 30 - 15))
@@ -29,7 +29,7 @@ func fill() -> void:
 	_pool = crate.cylinder(0.075, 0.003, Vector3(0.05, 0.053, 0.08), "#7f939c r0.05 m0.3", self)
 	_pool.scale.z = 0.6
 	_drift = crate.box(Vector3(space.x - 0.03, 0.012, space.z - 0.05), Vector3(0, 0.057, 0), "#eef0ee r0.9", self)
-	var puff := BowlingAssembly.new()
+	var puff := LabFilesArt.new()
 	for i: int in 13:
 		var a := i * 2.4
 		puff.ball(Vector3(0.2, 0.12, 0.17) * (1.0 - 0.04 * (i % 5)), Vector3(cos(a) * 0.045 * (1 + i % 5), space.y - 0.13 + 0.03 * sin(i * 1.7), sin(a) * 0.028 * (1 + i % 5)), "#ffffff r1", Vector3.ZERO, 10)
@@ -39,7 +39,7 @@ func fill() -> void:
 	_rain = _fall(Vector3(0.0022, 0.05, 0.0022), 90, 1.9, Color("b8c6cc"), 0.0)
 	_snow = _fall(Vector3.ONE * 0.007, 80, 0.32, Color("f4f6f6"), 1.0)
 	_knob = crate.pivot(Vector3(space.x / 2 - 0.03, 0.2, space.z / 2 - 0.07), self)
-	var dial := BowlingAssembly.new()
+	var dial := LabFilesArt.new()
 	dial.cylinder(0.026, 0.018, Vector3.ZERO, "#17130f r0.35", Vector3(0, 0, 90), 18)
 	dial.box(Vector3(0.02, 0.022, 0.004), Vector3(-0.002, 0.014, 0), "#e4dfcd r0.5")
 	crate.part(dial.build(), Vector3.ZERO, _knob)

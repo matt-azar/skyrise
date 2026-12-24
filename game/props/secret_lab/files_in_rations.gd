@@ -30,8 +30,8 @@ func fill() -> void:
 	_show()
 
 
-func _tin(i: int) -> BowlingAssembly:
-	var art := BowlingAssembly.new()
+func _tin(i: int) -> LabFilesArt:
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.15, 0.075, 0.1), 0.02, Vector3(0, 0.0375, 0), "#b4b8b9 r0.3 m0.85")
 	art.rounded(Vector3(0.152, 0.05, 0.102), 0.02, Vector3(0, 0.0375, 0), TINS[i][1])
 	art.box(Vector3(0.11, 0.032, 0.001), Vector3(0, 0.038, 0.0515), "#ece6d4 r0.8")

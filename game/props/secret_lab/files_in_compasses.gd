@@ -16,7 +16,7 @@ func fill() -> void:
 	tray.rotation.x = deg_to_rad(tilt)
 	tray.name = "Tray"
 	straw(16, 0.03)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.7, 0.02, 0.5), 0.005, Vector3.ZERO, "#4c4136 r0.9")
 	art.rounded(Vector3(0.68, 0.03, 0.06), 0.005, Vector3(0, -0.11, 0.2), "#7a5c36 r0.8", Vector3(-tilt, 0, 0))
 	for i: int in ACROSS * DOWN:
@@ -27,7 +27,7 @@ func fill() -> void:
 		for k: int in 4:
 			art.box(Vector3(0.002, 0.001, 0.009), at + Vector3(sin(k * PI / 2) * 0.036, 0.0138, cos(k * PI / 2) * 0.036), "#26241f r0.8", Vector3(0, k * 90.0, 0))
 	crate.part(art.build(), Vector3.ZERO, tray)
-	var needle := BowlingAssembly.new()
+	var needle := LabFilesArt.new()
 	needle.prism(PackedVector2Array([Vector2(-0.004, 0), Vector2(0.004, 0), Vector2(0, 0.034)]), 0.0015, Vector3.ZERO, "#a02c22 r0.4", Vector3(-90, 0, 0))
 	needle.prism(PackedVector2Array([Vector2(-0.004, 0), Vector2(0, -0.03), Vector2(0.004, 0)]), 0.0015, Vector3.ZERO, "#e8e4d8 r0.4", Vector3(-90, 0, 0))
 	needle.cylinder(0.003, 0.004, Vector3.ZERO, "#b08d4a r0.35 m0.85", Vector3.ZERO, 8)

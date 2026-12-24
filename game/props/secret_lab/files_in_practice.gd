@@ -12,7 +12,7 @@ func fill() -> void:
 	straw(30, 0.05)
 	var suit := "#6f6a5c r0.85"
 	var skin := "#d9c7a2 r0.55"
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.34, 0.36, 0.2), 0.07, Vector3(0, 0.24, -0.08), suit) # Sitting on the floor of the crate
 	for side: float in [-1.0, 1.0]:
 		art.tube([Vector3(side * 0.09, 0.09, -0.04), Vector3(side * 0.11, 0.12, 0.2)], 0.055, suit, 12)
@@ -27,7 +27,7 @@ func fill() -> void:
 	art.text("a visitor", 0.022, Vector3(0, 0.209, 0.034), "#25356b r0.8", "hand", Vector3(-6, 0, 0))
 	crate.part(art.build(), Vector3.ZERO, self)
 	_head = crate.pivot(Vector3(0, 0.48, -0.08), self)
-	var face := BowlingAssembly.new()
+	var face := LabFilesArt.new()
 	face.ball(Vector3(0.17, 0.23, 0.19), Vector3(0, 0.1, 0), skin, Vector3.ZERO, 20)
 	face.ball(Vector3(0.03, 0.045, 0.04), Vector3(0, 0.09, 0.095), skin)
 	for side: float in [-1.0, 1.0]:
@@ -36,7 +36,7 @@ func fill() -> void:
 	face.lathe([Vector2(0.15, 0.0), Vector2(0.152, 0.006), Vector2(0.09, 0.012), Vector2(0.088, 0.09), Vector2(0.07, 0.105), Vector2(0.0, 0.1)], Vector3(0, 0.165, -0.005), "#3a352c r0.9", Vector3(-6, 0, 0), 24)
 	crate.part(face.build(), Vector3.ZERO, _head).visibility_range_end = 0
 	_arm = crate.pivot(Vector3(-0.17, 0.37, -0.08), self)
-	var arm := BowlingAssembly.new()
+	var arm := LabFilesArt.new()
 	arm.tube([Vector3.ZERO, Vector3(-0.045, -0.13, 0.03), Vector3(-0.015, -0.18, 0.15)], 0.036, suit, 10)
 	arm.ball(Vector3(0.05, 0.07, 0.09), Vector3(-0.012, -0.185, 0.19), skin)
 	crate.part(arm.build(), Vector3.ZERO, _arm).visibility_range_end = 0

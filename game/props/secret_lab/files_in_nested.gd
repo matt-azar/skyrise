@@ -19,7 +19,7 @@ func fill() -> void:
 		var box := crate.pivot(at, parent)
 		var s := SIZES[i]
 		var thick := s * 0.035
-		var art := BowlingAssembly.new()
+		var art := LabFilesArt.new()
 		var wood: String = [LabFilesCrate.TRIM, LabFilesCrate.WOOD][i % 2]
 		var trim: String = [LabFilesCrate.WOOD, LabFilesCrate.TRIM][i % 2]
 		art.box(Vector3(s, s * 0.8, thick), Vector3(0, s * 0.4, -s * 0.4), wood)
@@ -29,7 +29,7 @@ func fill() -> void:
 			art.box(Vector3(thick, s * 0.8, s * 0.8), Vector3(side * (s / 2 - thick / 2), s * 0.4, 0), wood)
 		crate.part(art.build(), Vector3.ZERO, box).visibility_range_end = 0
 		var hinge := crate.pivot(Vector3(0, 0, s * 0.4), box)
-		var front := BowlingAssembly.new()
+		var front := LabFilesArt.new()
 		front.box(Vector3(s, s * 0.8, thick), Vector3(0, s * 0.4, 0), wood)
 		for y: float in [s * 0.05, s * 0.75]:
 			front.box(Vector3(s, s * 0.1, thick), Vector3(0, y, thick * 0.8), trim)
@@ -64,7 +64,7 @@ func _open(player: Player) -> void:
 		_show(false)
 		return
 	is_taken = true
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.07, 0.056, 0.056), 0.003, Vector3(0, 0.028, 0), "#c49a62 r0.8")
 	for y: float in [0.005, 0.051]:
 		art.box(Vector3(0.0715, 0.007, 0.0575), Vector3(0, y, 0), "#8a663a r0.8")

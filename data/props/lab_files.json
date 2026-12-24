@@ -884,8 +884,17 @@
       {"size": [0.36, 0.004, 0.12], "at": [0.5, 0.297, 0.06], "material": "#a9a18a r0.7", "solid": false},
       {"size": [0.36, 0.004, 0.12], "at": [0.5, 0.302, 0.08], "material": "#a9a18a r0.7", "solid": false}
     ]},
-    "lab_files_stool": {"models": [{"scene": "res://art/models/metal_stool_01/metal_stool_01.gltf", "at": [0, 0, 0], "scale": 0.78}], "seats": [{"at": [0, 0.69, 0], "size": [0.4, 0.72, 0.4]}], "boxes": [
-      {"size": [0.3, 0.6, 0.3], "at": [0, 0, 0], "material": "none"}
+    "lab_files_stool": {"merge": true, "seats": [{"at": [0, 0.69, 0], "size": [0.4, 0.72, 0.4]}], "boxes": [
+      {"size": [0.36, 0.058, 0.36], "at": [0, 0.62, 0], "material": "#4e2a20 r0.45", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.18, 0.015], [0.17, 0.05], [0, 0.058]]},
+      {"size": [0.3, 0.6, 0.3], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.34, 0.62, 0.34], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.1, 0.62, -0.1], [-0.17, 0, -0.17]], "sides": 6},
+      {"size": [0.34, 0.62, 0.34], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.1, 0.62, 0.1], [-0.17, 0, 0.17]], "sides": 6},
+      {"size": [0.34, 0.62, 0.34], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.1, 0.62, -0.1], [0.17, 0, -0.17]], "sides": 6},
+      {"size": [0.34, 0.62, 0.34], "at": [0, 0, 0], "material": "#7f8486 r0.4 m0.8", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.1, 0.62, 0.1], [0.17, 0, 0.17]], "sides": 6},
+      {"size": [0.27, 0.012, 0.012], "at": [0, 0.24, -0.14], "material": "#7f8486 r0.4 m0.8", "solid": false},
+      {"size": [0.27, 0.012, 0.012], "at": [0, 0.24, 0.14], "material": "#7f8486 r0.4 m0.8", "solid": false},
+      {"size": [0.012, 0.012, 0.27], "at": [-0.14, 0.24, 0], "material": "#7f8486 r0.4 m0.8", "solid": false},
+      {"size": [0.012, 0.012, 0.27], "at": [0.14, 0.24, 0], "material": "#7f8486 r0.4 m0.8", "solid": false}
     ]},
     "lab_files_chair": {"merge": true, "seats": [{"at": [0, 0.457, 0.02], "size": [0.46, 0.92, 0.5]}], "boxes": [
       {"size": [0.41, 0.022, 0.4], "at": [0, 0.435, 0.02], "material": "#9a8a68 r0.6", "radius": 0.01, "solid": false},
@@ -955,13 +964,13 @@
       {"size": [0.5, 0.8, 0.006], "at": [0, 0.16, 0.212], "material": "#6b5138 r0.5", "radius": 0.002, "solid": false}
     ]},
     "lab_files_film_rack": {"merge": true, "script": "res://game/props/secret_lab/files_film_rack.gd", "boxes": [
-      {"size": [0.9, 0.03, 0.4], "at": [0, 0.08, 0], "material": "#e4dfcd r0.5", "radius": 0.006, "solid": false},
-      {"size": [0.9, 0.03, 0.4], "at": [0, 0.5, 0], "material": "#e4dfcd r0.5", "radius": 0.006, "solid": false},
-      {"size": [0.9, 0.03, 0.4], "at": [0, 0.92, 0], "material": "#e4dfcd r0.5", "radius": 0.006, "solid": false},
-      {"size": [0.9, 0.03, 0.4], "at": [0, 1.36, 0], "material": "#e4dfcd r0.5", "radius": 0.006, "solid": false},
-      {"size": [0.03, 1.4, 0.4], "at": [-0.44, 0, 0], "material": "#e4dfcd r0.5", "radius": 0.006, "solid": false},
-      {"size": [0.03, 1.4, 0.4], "at": [0.44, 0, 0], "material": "#e4dfcd r0.5", "radius": 0.006, "solid": false},
-      {"size": [0.88, 1.36, 0.012], "at": [0, 0.03, -0.19], "material": "#b7a27c r0.45", "solid": false},
+      {"size": [0.9, 0.03, 0.4], "at": [0, 0.08, 0], "material": "#7f7a60 r0.45 m0.2", "radius": 0.006, "solid": false},
+      {"size": [0.9, 0.03, 0.4], "at": [0, 0.5, 0], "material": "#7f7a60 r0.45 m0.2", "radius": 0.006, "solid": false},
+      {"size": [0.9, 0.03, 0.4], "at": [0, 0.92, 0], "material": "#7f7a60 r0.45 m0.2", "radius": 0.006, "solid": false},
+      {"size": [0.9, 0.03, 0.4], "at": [0, 1.36, 0], "material": "#7f7a60 r0.45 m0.2", "radius": 0.006, "solid": false},
+      {"size": [0.03, 1.4, 0.4], "at": [-0.44, 0, 0], "material": "#7f7a60 r0.45 m0.2", "radius": 0.006, "solid": false},
+      {"size": [0.03, 1.4, 0.4], "at": [0.44, 0, 0], "material": "#7f7a60 r0.45 m0.2", "radius": 0.006, "solid": false},
+      {"size": [0.88, 1.36, 0.012], "at": [0, 0.03, -0.19], "material": "#6b6751 r0.5 m0.2", "solid": false},
       {"size": [0.9, 1.38, 0.38], "at": [0, 0, -0.01], "material": "none"},
       {"size": [0.31, 0.034, 0.31], "at": [-0.304, 0.25, 0], "material": "#8d9091 r0.35 m0.75", "turn": [0, 0, 90], "solid": false, "shape": "cylinder", "sides": 20},
       {"size": [0.31, 0.034, 0.31], "at": [-0.238, 0.25, 0], "material": "#8d9091 r0.35 m0.75", "turn": [0, 0, 90], "solid": false, "shape": "cylinder", "sides": 20},
@@ -1166,7 +1175,7 @@
     ]},
     "lab_files_globe": {"script": "res://game/props/secret_lab/files_globe.gd", "boxes": [
       {"size": [0.4, 0.62, 0.4], "at": [0, 0, 0], "material": "lab_files_walnut", "solid": false, "shape": "lathe", "points": [[0, 0], [0.2, 0], [0.2, 0.02], [0.07, 0.06], [0.03, 0.12], [0.025, 0.62], [0, 0.62]]},
-      {"size": [0.4, 1.1, 0.4], "at": [0, 0, 0], "material": "none"}
+      {"size": [0.36, 0.6, 0.36], "at": [0, 0, 0], "material": "none"}
     ]},
     "lab_files_porch": {"script": "res://game/props/secret_lab/files_porch.gd", "boxes": [
       {"size": [0.14, 0.24, 0.02], "at": [0, -0.12, 0.01], "material": "#1d1c1a r0.5", "radius": 0.01, "solid": false}

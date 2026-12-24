@@ -13,7 +13,7 @@ var _wound := 0
 func fill() -> void:
 	straw(40, 0.05)
 	_toy = crate.pivot(HOME, self)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.lathe([Vector2(0.0, -0.025), Vector2(0.07, -0.022), Vector2(0.15, 0.0), Vector2(0.152, 0.004), Vector2(0.09, 0.028), Vector2(0.0, 0.036)], Vector3.ZERO, "#a02c22 r0.25 m0.4", Vector3.ZERO, 32)
 	art.lathe([Vector2(0.154, -0.002), Vector2(0.157, 0.002), Vector2(0.154, 0.006)], Vector3.ZERO, "#e8dcb8 r0.3 m0.3", Vector3.ZERO, 32)
 	art.lathe([Vector2(0.06, 0.03), Vector2(0.055, 0.052), Vector2(0.034, 0.07), Vector2(0.0, 0.077)], Vector3.ZERO, "#e8dcb8 r0.25 m0.3", Vector3.ZERO, 24)
@@ -26,7 +26,7 @@ func fill() -> void:
 	art.text("PROPERTY OF GARY", 0.013, Vector3(0, 0.0775, 0.001), "#26303a r0.5", "hand", Vector3(-90, 0, 0))
 	crate.part(art.build(), Vector3.ZERO, _toy).visibility_range_end = 0
 	_key = crate.pivot(Vector3(0, -0.012, 0.128), _toy)
-	var key := BowlingAssembly.new()
+	var key := LabFilesArt.new()
 	key.cylinder(0.004, 0.03, Vector3(0, 0, 0.014), "#b08d4a r0.35 m0.85", Vector3(90, 0, 0), 8)
 	key.lathe([Vector2(0.004, -0.002), Vector2(0.012, -0.002), Vector2(0.012, 0.002), Vector2(0.004, 0.002)], Vector3(-0.011, 0, 0.032), "#b08d4a r0.35 m0.85", Vector3(90, 0, 0), 12)
 	key.lathe([Vector2(0.004, -0.002), Vector2(0.012, -0.002), Vector2(0.012, 0.002), Vector2(0.004, 0.002)], Vector3(0.011, 0, 0.032), "#b08d4a r0.35 m0.85", Vector3(90, 0, 0), 12)

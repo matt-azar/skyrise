@@ -19,9 +19,9 @@ func fill() -> void:
 		outline.append(Vector2(cos(a) * 0.165 * (1.0 - 0.13 * sin(a)), 0.235 + sin(a) * 0.235))
 	var shell := crate.part(Shapes.lathe(PackedVector2Array(outline), Blocks.material("#cfc6ae r0.35"), 32), Vector3.ZERO, _egg)
 	shell.visibility_range_end = 0
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	for i: int in 34: # Speckles, lying on the shell
-		var a := -1.2 + 2.5 * fmod(i * 0.618, 1.0)
+		var a := -1.2 + 2.6 * fmod(i * 0.7548, 1.0)
 		var turn := i * 2.399
 		var r := cos(a) * 0.165 * (1.0 - 0.13 * sin(a))
 		var spot := 0.012 + 0.014 * fmod(i * 0.37, 1.0)

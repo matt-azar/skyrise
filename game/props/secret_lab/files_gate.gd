@@ -22,7 +22,7 @@ func _ready() -> void:
 	quad.material = _view
 	part(quad, Vector3(0, HIGH / 2 + 0.005, 0.012)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_bars = pivot(Vector3(0, 0, 0.085))
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	var steel := "#6f6a58 r0.5 m0.5"
 	for i: int in 8: # A folding gate, drawn across
 		art.box(Vector3(0.016, HIGH, 0.022), Vector3((i - 3.5) * WIDE / 7.4, HIGH / 2, 0), steel)

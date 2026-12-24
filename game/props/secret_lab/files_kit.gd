@@ -26,11 +26,12 @@ static func in_briefing(node: Node3D, more := 0.0) -> bool:
 
 
 ## Something to carry, from an assembly of painted parts.
-static func held(id: StringName, title: String, art: BowlingAssembly, size: Vector3, verb := "", action := Callable()) -> Held:
+static func held(id: StringName, title: String, art: LabFilesArt, size: Vector3, verb := "", action := Callable()) -> Held:
 	var made := Held.new(id, title, size)
 	var body := MeshInstance3D.new()
 	body.mesh = art.build()
 	made.add_child(body)
+	letters(made)
 	made.verb = verb
 	made.on_use = action
 	return made
@@ -56,3 +57,28 @@ static func own_paint(mesh: MeshInstance3D, color: Color, glow := 0.0) -> Standa
 	paint.emission_energy_multiplier = glow
 	mesh.material_override = paint
 	return paint
+
+
+## Puts on the lettering that LabFilesArt kept, for everything under a node. Print fades
+## out where nobody could read it.
+static func letters(under: Node) -> void:
+	for node: Node in under.find_children("*", "MeshInstance3D", true, false):
+		var mesh := (node as MeshInstance3D).mesh
+		if mesh == null or not mesh.has_meta(&"lines") or node.has_meta(&"lettered"):
+			continue
+		node.set_meta(&"lettered", true)
+		for line: Array in mesh.get_meta(&"lines"):
+			var label := Label3D.new()
+			label.text = line[0]
+			label.font = Lettering.font(line[4])
+			label.font_size = 64
+			label.outline_size = 0
+			label.pixel_size = float(line[1]) / 64.0
+			label.position = line[2]
+			label.rotation = (line[5] as Vector3) * PI / 180.0
+			label.modulate = line[3]
+			label.shaded = true
+			label.double_sided = false
+			label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			label.visibility_range_end = clampf(float(line[1]) * 260.0, 2.5, 18.0)
+			node.add_child(label)

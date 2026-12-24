@@ -137,6 +137,7 @@ func test_the_film_from_the_rack_to_the_stamp() -> void:
 		await physics_frames(3)
 	equal(projector.threaded, LabFilesProjector.STEPS.size(), "steps threaded")
 	await wait_until(func() -> bool: return not projector._station.in_use(), 4.0, "the film to be threaded")
+	await physics_frames(40)
 	await stand(projector, Vector3(-0.1, -projector.position.y, -0.9))
 	await use(projector.get_node(^"Dimmer") as Interactable, "the dimmer")
 	check(screen.is_dim, "the room is still light")
@@ -212,9 +213,9 @@ func test_the_safe_opens_from_what_the_room_says() -> void:
 	await use(safe.find_child("Handle", true, false) as Interactable, "the handle")
 	await physics_frames(100)
 	check(safe.is_open, "the door is shut")
-	await use(safe.get_node(^"Porch") as Interactable, "the porch switch")
+	await use(safe.find_child("Porch", true, false) as Interactable, "the porch switch")
 	check(not LabFilesPorch.of(safe).is_on, "the porch light is on")
-	await use(safe.get_node(^"Porch") as Interactable, "the porch switch")
+	await use(safe.find_child("Porch", true, false) as Interactable, "the porch switch")
 	check(LabFilesPorch.of(safe).is_on, "the porch light is off")
 	equal(int(Document.find("lab_files/roster").pages[0][2].text.replace("\n", " · ").split("·").size()), LabFilesSafe.ANSWER[2], "names of those who stayed")
 	check(str(LabFilesSafe.ANSWER[1]) in String(Document.find("lab_files/model_plate").pages[0][0].text), "the model's plate has another width")
@@ -273,6 +274,8 @@ func test_the_last_drawer() -> void:
 	await physics_frames(60)
 	check(desk._open[LabFilesDesk.LAST], "it did not slide out")
 	Facts.announce(&"device_used", "ate:pie")
+	for i: int in 9:
+		game.floors.announce()
 	desk._file.write()
 	var words := JSON.stringify(desk._file.data.pages)
 	check("Fed Specimen 9" in words and "Last. " in words, "the file leaves out what was done")
@@ -298,7 +301,7 @@ func test_the_last_drawer() -> void:
 func test_the_rest_of_the_office_and_briefing_room() -> void:
 	await enter("FilesDesk")
 	for one: Array in [["FilesLiquor", "Bottle1", 0.8], ["FilesLiquor", "Siphon", 0.8], ["FilesModel", "Craft", 0.8], ["FilesGlobe", "Globe", 0.8], ["FilesWatch", "Watch", 0.75], ["FilesBarometer", "Dial", 0.8], ["FilesPorch", "Lantern", 0.8],
-			["FilesCoat", "Pocket", 0.9], ["FilesCoat", "Hat", 0.9], ["FilesOfficeFlag", "Cloth", 0.8], ["FilesCabinetLeft", "Drawer1", 1.0], ["FilesCabinetLeft", "Drawer2", 1.0], ["FilesCabinetRight", "Drawer1", 1.0], ["FilesCabinetRight", "Drawer3", 1.0],
+			["FilesCoat", "Pocket", 0.9], ["FilesCoat", "Hat", 0.9], ["FilesOfficeFlag", "Cloth", 0.8], ["FilesCabinetLeft", "Drawer2", 1.0], ["FilesCabinetLeft", "Drawer1", 1.0], ["FilesCabinetRight", "Drawer3", 1.0], ["FilesCabinetRight", "Drawer1", 1.0],
 			["FilesCounter", "Cards", 0.9], ["FilesLectern", "Microphone", 0.8], ["FilesLectern", "Lamp", 0.8]]:
 		var prop := await enter(one[0])
 		await stand(prop, Vector3(0, -prop.position.y, one[2]))

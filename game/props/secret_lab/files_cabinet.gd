@@ -16,12 +16,13 @@ var _uses: Array[Interactable] = []
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
 	for i: int in 4:
 		var y := 0.045 + (3 - i) * HIGH
 		var slide := pivot(Vector3(0, y, 0))
 		_slides.append(slide)
-		var art := BowlingAssembly.new()
+		var art := LabFilesArt.new()
 		var paint := "#a89b74 r0.45 m0.2"
 		art.rounded(Vector3(0.425, HIGH - 0.012, 0.022), 0.005, Vector3(0, HIGH / 2, 0.272), paint)
 		art.box(Vector3(0.39, 0.012, 0.5), Vector3(0, 0.02, 0.015), "#7d745a r0.6")

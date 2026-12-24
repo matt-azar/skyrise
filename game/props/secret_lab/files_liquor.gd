@@ -13,8 +13,9 @@ var _drawn: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.62, 0.016, 0.3), 0.006, Vector3(-0.18, 0.898, 0), "#a9adae r0.25 m0.85")
 	for i: int in 4:
 		art.lathe([Vector2(0.026, 0.0), Vector2(0.036, 0.004), Vector2(0.036, 0.08), Vector2(0.033, 0.08), Vector2(0.032, 0.012), Vector2(0.0, 0.012)], Vector3(0.24 + i % 2 * 0.09, 0.89, -0.1 + (i / 2) * 0.09), "#cfdcd8 r0.05 a0.35", Vector3.ZERO, 20)
@@ -29,7 +30,7 @@ func _ready() -> void:
 	part(art.build(), Vector3.ZERO)
 	for i: int in BOTTLES.size():
 		var at := Vector3(-0.41 + i * 0.13, 0.906, -0.04 + 0.05 * (i % 2))
-		var bottle := BowlingAssembly.new()
+		var bottle := LabFilesArt.new()
 		if i % 2:
 			bottle.lathe([Vector2(0.0, 0.0), Vector2(0.044, 0.0), Vector2(0.046, 0.005), Vector2(0.046, 0.14), Vector2(0.016, 0.19), Vector2(0.015, 0.25), Vector2(0.0, 0.25)], Vector3.ZERO, BOTTLES[i][2], Vector3.ZERO, 20)
 			bottle.cylinder(0.017, 0.03, Vector3(0, 0.262, 0), "#26231d r0.5", Vector3.ZERO, 14)
@@ -43,7 +44,7 @@ func _ready() -> void:
 		bottle.text(BOTTLES[i][1], 0.0045, Vector3(0, 0.066, out + 0.001), "#26241f r0.8", "typed")
 		_drawn.append(part(bottle.build(), at))
 		handle("Pour the " + ["bourbon", "rye", "gin", "visitor's"][i], Vector3(0.11, 0.28, 0.12), at + Vector3(0, 0.13, 0), _pour.bind(i)).name = "Bottle%d" % (i + 1)
-	var siphon := BowlingAssembly.new()
+	var siphon := LabFilesArt.new()
 	siphon.lathe([Vector2(0.0, 0.0), Vector2(0.045, 0.0), Vector2(0.048, 0.008), Vector2(0.046, 0.15), Vector2(0.022, 0.19), Vector2(0.0, 0.19)], Vector3.ZERO, "#5f7f88 r0.08", Vector3.ZERO, 20)
 	siphon.cylinder(0.018, 0.05, Vector3(0, 0.21, 0), "#a9adae r0.25 m0.85", Vector3.ZERO, 14)
 	siphon.tube([Vector3(0, 0.225, 0), Vector3(0, 0.23, 0.05), Vector3(0, 0.19, 0.065)], 0.006, "#a9adae r0.25 m0.85", 8)
@@ -76,7 +77,7 @@ func _pour(player: Player, i: int) -> void:
 	await get_tree().create_timer(1.0, false).timeout
 	if not is_instance_valid(player):
 		return
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.lathe([Vector2(0.0, 0.0), Vector2(0.03, 0.0), Vector2(0.034, 0.03), Vector2(0.0, 0.03)], Vector3(0, 0.012, 0), BOTTLES[i][2], Vector3.ZERO, 20)
 	art.lathe([Vector2(0.03, 0.0), Vector2(0.036, 0.004), Vector2(0.038, 0.085), Vector2(0.036, 0.085), Vector2(0.034, 0.012), Vector2(0.0, 0.012)], Vector3.ZERO, "#cfdcd8 r0.05 a0.3", Vector3.ZERO, 20)
 	var held := LabFilesKit.held(&"lab_files_drink", ["Bourbon", "Rye", "Gin", "The visitor's drink"][i], art, Vector3(0.08, 0.09, 0.08), "Drink")

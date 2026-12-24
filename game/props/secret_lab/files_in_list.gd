@@ -10,7 +10,7 @@ var _count := 0
 
 func fill() -> void:
 	straw(24, 0.03)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.25, 0.012, 0.34), 0.004, Vector3(-0.17, 0.05, 0.05), "#6d5031 r0.7", Vector3(12, 0, 0))
 	art.box(Vector3(0.09, 0.016, 0.03), Vector3(-0.17, 0.092, -0.1), "#a9adae r0.35 m0.85", Vector3(12, 0, 0))
 	art.rounded(Vector3(0.28, 0.03, 0.34), 0.005, Vector3(0.2, 0.05, 0.05), "#ece6d4 r0.9") # A block of forms
@@ -21,7 +21,7 @@ func fill() -> void:
 	var list := paper("inventory", Vector3(-0.17, 0.06, 0.06))
 	list.rotation.x = deg_to_rad(12.0)
 	_stamp = crate.pivot(Vector3(0.27, 0.084, 0.17), self)
-	var body := BowlingAssembly.new()
+	var body := LabFilesArt.new()
 	body.box(Vector3(0.08, 0.014, 0.035), Vector3(0, 0.007, 0), "#5f4429 r0.6")
 	body.lathe([Vector2(0.008, 0.014), Vector2(0.006, 0.03), Vector2(0.015, 0.05), Vector2(0.0, 0.064)], Vector3.ZERO, "#17130f r0.4", Vector3.ZERO, 14)
 	crate.part(body.build(), Vector3.ZERO, _stamp)

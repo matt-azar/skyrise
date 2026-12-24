@@ -9,7 +9,7 @@ var _pour: Interactable
 
 func _ready() -> void:
 	remember()
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.rounded(Vector3(0.5, 0.012, 0.3), 0.005, Vector3(0, 0.756, 0), "#a9adae r0.3 m0.85")
 	art.lathe([Vector2(0.0, 0.0), Vector2(0.055, 0.0), Vector2(0.068, 0.08), Vector2(0.05, 0.18), Vector2(0.056, 0.21)], Vector3(-0.15, 0.763, 0.0), "#c3cfd0 r0.1 a0.35", Vector3.ZERO, 24)
 	art.tube([Vector3(-0.205, 0.95, 0.0), Vector3(-0.25, 0.93, 0.0), Vector3(-0.25, 0.85, 0.0), Vector3(-0.214, 0.82, 0.0)], 0.007, "#c3cfd0 r0.1 a0.5")
@@ -47,8 +47,8 @@ func restore(state: Variant) -> void:
 	_show()
 
 
-func _glass() -> BowlingAssembly:
-	var art := BowlingAssembly.new()
+func _glass() -> LabFilesArt:
+	var art := LabFilesArt.new()
 	art.lathe([Vector2(0.0, 0.0), Vector2(0.024, 0.0), Vector2(0.03, 0.095)], Vector3.ZERO, "#c3cfd0 r0.1 a0.35", Vector3.ZERO, 16)
 	return art
 

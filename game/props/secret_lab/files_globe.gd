@@ -10,7 +10,7 @@ var _speed := 0.0
 func _ready() -> void:
 	var tilt := pivot(Vector3(0, 0.84, 0))
 	tilt.rotation.z = deg_to_rad(-23.4)
-	var brass := BowlingAssembly.new()
+	var brass := LabFilesArt.new()
 	var arc: Array[Vector3] = []
 	for i: int in 17:
 		var a := -PI / 2 + PI * i / 16
@@ -40,7 +40,7 @@ func _ready() -> void:
 
 
 func _neck() -> ArrayMesh:
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.tube([Vector3(0, 0.6, 0), Vector3(0.02, 0.64, 0), Vector3(0.07, 0.66, 0)], 0.012, "#b08d4a r0.3 m0.85", 10)
 	return art.build()
 

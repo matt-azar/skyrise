@@ -11,8 +11,9 @@ var _flaps: Array[Node3D] = []
 
 
 func _ready() -> void:
+	ready.connect(LabFilesKit.letters.bind(self), CONNECT_ONE_SHOT)
 	remember()
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	art.text("DAYS WAITED", 0.075, Vector3(0, 0.15, 0.0415), "#e4dfcd r0.6")
 	art.text("Turn one card each morning.  E.C.", 0.022, Vector3(0, -0.185, 0.0415), "#b7a27c r0.6", "typed")
 	for i: int in 4:

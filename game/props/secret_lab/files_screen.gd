@@ -9,7 +9,7 @@ extends Prop
 const GROUP := &"lab_files_screen"
 const PICTURE := Vector2(3.05, 2.29)
 const MIDDLE := Vector3(0, 2.005, 0.097)
-const DARK := 0.2
+const DARK := 0.1
 const LAMP := Color("fff0d2")
 
 signal dimmed(on: bool)
@@ -61,6 +61,7 @@ func _ready() -> void:
 	_quad.hide()
 	_beam_paint = ShaderMaterial.new()
 	_beam_paint.shader = load("res://game/theater/beam.gdshader") as Shader
+	paint.set_shader_parameter("wash", lerpf(0.012 / _eye, 0.45, clampf((_eye - DARK) / (1.0 - DARK), 0.0, 1.0)))
 	_beam_paint.set_shader_parameter("strength", 0.0)
 	_throw = lamp(MIDDLE + Vector3(0, -0.3, 1.1), LAMP, 0.0, 5.0)
 	_throw.hide()

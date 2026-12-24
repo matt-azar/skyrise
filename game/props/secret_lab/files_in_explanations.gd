@@ -16,7 +16,7 @@ var _gas := 0.0
 
 func fill() -> void:
 	straw(40, 0.03)
-	var art := BowlingAssembly.new()
+	var art := LabFilesArt.new()
 	# A gas bottle, for the balloon
 	art.lathe([Vector2(0.0, 0.0), Vector2(0.07, 0.0), Vector2(0.075, 0.01), Vector2(0.075, 0.36), Vector2(0.05, 0.42), Vector2(0.02, 0.44), Vector2(0.018, 0.47), Vector2(0.0, 0.47)], Vector3(-0.46, 0.02, 0.02), "#8d8b80 r0.45 m0.3", Vector3.ZERO, 24)
 	art.lathe([Vector2(0.03, 0.0), Vector2(0.034, 0.004), Vector2(0.03, 0.012), Vector2(0.0, 0.012)], Vector3(-0.46, 0.49, 0.02), "#a02c22 r0.4", Vector3.ZERO, 16)
@@ -38,6 +38,7 @@ func fill() -> void:
 	_balloon.visibility_range_end = 0
 	_string = crate.cylinder(0.002, 1.0, Vector3.ZERO, "#e4dfcd r0.9", self)
 	_string.visibility_range_end = 0
+	_string.hide()
 	_puff = crate.ball(0.12, Vector3(0, 0.36, 0.06), "#c9d6a0 r1", self)
 	_puff_paint = LabFilesKit.own_paint(_puff, Color("c9d69a"), 0.4)
 	_puff_paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
