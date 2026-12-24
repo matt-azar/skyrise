@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6f01dee1eecb903d6d6e8676beeb8e56 as 867adcf54fb257107133751982a120cc
+
+[ext_resource type="Script" path="res://game/props/haunted/trade/words.gd" id="ext_1"]
+
+[node name="HauntedTradeWords" type="StaticBody3D" unique_id=842851324]
+script = ExtResource("ext_1")

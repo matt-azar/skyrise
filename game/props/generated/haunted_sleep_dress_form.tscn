@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 8c8db2f7042c47d058dc8062c1fb717d as 0271585c360c47c73d116d5da613f463
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/dress_form.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.36, 1.5, 0.34)
+
+[node name="HauntedSleepDressForm" type="StaticBody3D" unique_id=1172580235]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("box_1")

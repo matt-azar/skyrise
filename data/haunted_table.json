@@ -1,0 +1,47 @@
+{
+  "wants": [
+    { "id": "soup_plate", "title": "Soup plate", "slate": "1 soup plate", "where": "sideboard", "at": "Adelaide" },
+    { "id": "wine_glass", "title": "Wine glass", "slate": "1 wine glass", "where": "dresser, kitchen", "at": "Odile" },
+    { "id": "silver_spoon", "title": "Silver spoon", "slate": "1 silver spoon", "where": "dresser drawer, kitchen", "at": "Constance" },
+    { "id": "white_candle", "title": "White candle", "slate": "1 candle", "where": "pantry shelf", "at": "the candelabrum" },
+    { "id": "black_rose", "title": "Black rose", "slate": "1 black rose", "where": "conservatory", "at": "the vase" },
+    { "id": "tureen", "title": "Tureen of soup", "slate": "Soup, hot", "where": "range, kitchen", "at": "the middle" }
+  ],
+  "seasonings": [
+    { "id": "salt", "label": "SALT", "color": "#d8d4c8", "tint": "#a8703a", "says": "A pinch over your shoulder, too. Something behind you sneezes.", "taste": "It needed salt. Now it doesn't." },
+    { "id": "pepper", "label": "PEPPER", "color": "#3a3530", "tint": "#7a4e2c", "says": "In goes the pepper.", "taste": "Warm at the back of the throat." },
+    { "id": "thyme", "label": "THYME", "color": "#5a6a3a", "tint": "#7f6c30", "says": "Thyme. There is always plenty of it here.", "taste": "It tastes of a Sunday in 1889." },
+    { "id": "bay", "label": "BAY", "color": "#4a5a30", "tint": "#80602c", "says": "One leaf. It turns to point north.", "taste": "A quiet, green sort of taste." },
+    { "id": "tears", "label": "TEARS (GLAD)", "color": "#9ab8c4", "tint": "#8a7a58", "says": "Seven drops. Somebody upstairs laughs.", "taste": "You remember a kitchen you had forgotten.", "effect": "laugh" },
+    { "id": "moth", "label": "MOTH", "color": "#8a7a5a", "tint": "#8c7a52", "says": "It gets out before it can go in.", "taste": "A little dusty. It flutters.", "effect": "moth" },
+    { "id": "thunder", "label": "THUNDER", "color": "#38404e", "tint": "#5a4e50", "says": "The lid rattles.", "taste": "Your teeth hum.", "effect": "thunder" },
+    { "id": "grave", "label": "GOOD EARTH", "color": "#3a2618", "tint": "#4e3220", "says": "From under the lilies. The fire goes blue.", "taste": "Like rain on a garden. Not bad.", "effect": "blue" },
+    { "id": "tuesday", "label": "TUESDAY", "color": "#8a6a90", "tint": "#84586a", "says": "All the bells ring for Tuesday.", "taste": "Definitely Tuesday.", "effect": "bells" },
+    { "id": "saffron", "label": "SAFFRON", "color": "#b8641c", "tint": "#c0761c", "says": "Mrs. Tansy kept it locked up. It is not locked now.", "taste": "Gold. It tastes of company coming." }
+  ],
+  "tastes": ["Onions, barley, and a long time.", "Good. It has been on the hob since 1911.", "It is hot, and there is enough for thirteen."],
+  "too_much": "That is not soup any more. It is an opinion.",
+  "tea": ["The leaves make a moth. Company is coming.", "The leaves make a key. Look behind something.", "The leaves make a little house, very high up.", "The leaves make a 13.", "The leaves make a face. It winks.", "The leaves make nothing at all. A quiet day.", "The leaves make a chair. Sit down."],
+  "bells": ["Parlor", "Music", "Library", "Chapel", "Nursery", "Madam", "Attic", "Cellar"],
+  "flour": ["wash your\nhands", "thirteen", "is it\nready?", "more salt", "who is\nupstairs?", "sit down,\ndear", "not you.\nbehind you", "mind the\ncat"],
+  "jars": {
+    "odd": [
+      ["PLUMS 1898", "#4a1430", "Plums. They have kept beautifully."], ["PEARS, SULKING", "#a88a3a", "They have all turned to the wall."], ["EYES (POTATO)", "#8a7a50", "They follow you along the shelf.", "eyes"],
+      ["LAST SUMMER", "#d08a28", "Warm to the touch. Bees, very small."], ["VOICES, LOW", "#5a6a7a", "Hold it to your ear. \"...and pass the gravy...\""], ["TOES (PIG'S)", "#b8806a", "The label has been added to, for visitors."],
+      ["LILY BULBS", "#c8bca0", "One of them is ticking."], ["ONE (1) GRUDGE", "#38202a", "Sealed 1893. Do not open near family."], ["FOG", "#a8b4b8", "It leans toward you."],
+      ["CHERRIES, WATCHING", "#7a1420", "They look back.", "eyes"], ["BUTTONS, IN SYRUP", "#b06a20", "From coats that were not collected."], ["GOOD MANNERS", "#c8a040", "Nearly empty."],
+      ["RHUBARB & SHAME", "#a83a4a", "The rhubarb is the pink part."], ["SPARE HANDS", "#8a8070", "Gloves. You are almost sure they are gloves."], ["MOONLIGHT 1886", "#b8c8e0", "Best before dawn."], ["DO NOT", "#1c1c20", "No more words. Just the two."]
+    ],
+    "plain": [
+      ["PEACHES", "#d08838", "Peaches. Only peaches."], ["GREEN BEANS", "#5a6a30", "Put up in August, 1910."], ["BEETS", "#5a1428", "The best thing in the cellar, she always said."], ["BARLEY", "#b8a070", "For soup."],
+      ["SUGAR", "#dcd6c8", "Ants have written \"thank you\" on the lid."], ["TEA", "#3a2a1c", "Black, for mourning."], ["COFFEE", "#2a1a12", "For whoever sits up with them."], ["RICE", "#d8d0bc", "One grain for each guest. She counted."],
+      ["PICKLES", "#6a7a30", "They snap on their own at night."], ["APRICOTS", "#c87828", "Little suns."], ["HONEY", "#c08020", "From the bees on the roof."], ["CORN", "#c8a040", "For the soup. And the crows."],
+      ["TOMATOES", "#9a2a1c", "Red as a door."], ["MARMALADE", "#c86a18", "For Mr. Finch. Nobody else."], ["FIGS", "#4a3040", "Soft, dark, patient."], ["OATS", "#b8a888", "Plain, and proud of it."]
+    ]
+  },
+  "ivy": ["STAY", "EAT", "HUNGRY", "THIRSTY", "THANKS"],
+  "arrivals": [
+    ["A cold cup of tea", "\"For the gentleman in the coal cellar,\" says the saucer."], ["One left boot", "Still warm."], ["A note", "\"Who keeps sending things DOWN?\""], ["A candle stub", "It has bite marks."],
+    ["A small coffin", "It is a butter dish. They made what they knew how to make."], ["Nothing", "The car is empty. The rope is still swinging."], ["A slice of cake", "The slice you did not take."], ["A brass bell", "It does not ring until the doors are shut."]
+  ]
+}

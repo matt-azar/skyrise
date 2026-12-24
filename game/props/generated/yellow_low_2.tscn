@@ -1,0 +1,45 @@
+[gd_scene format=3]
+; built from 34ae35011628a6b05ac390f18dfcf16c as 9ee3bb4d56a94afa977062e229c6e1b3
+
+[ext_resource type="Material" path="res://art/materials/yellow_base.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/yellow_trim.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/yellow_wall.tres" id="ext_3"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(24, 46)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(1.8, 1.1, 0.19999999)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(1.8, 1.1, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(24, 26)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.824, 0.089999996, 0.22399999)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(24, 24)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(1.8399999, 0.03, 0.24)
+
+[node name="YellowLow2" type="StaticBody3D" unique_id=1963794260]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("box_4")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.115, 0)
+mesh = SubResource("box_3")

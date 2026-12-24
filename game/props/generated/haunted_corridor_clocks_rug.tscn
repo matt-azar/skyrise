@@ -1,0 +1,40 @@
+[gd_scene format=4]
+; built from fd40be3bf93a66965cde27fadf787d1a as 3af6b5269a29c93c88edb7ebd315f231
+
+[ext_resource type="Material" path="res://art/materials/haunted_velvet_plum.tres" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_4485794ff0"]
+resource_name = "#8a6a3a r0.95"
+albedo_color = Color(0.5411765, 0.41568628, 0.22745098, 1)
+roughness = 0.95
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(166, 150)
+_surfaces = [{
+"aabb": AABB(-1.6999999, 0.0010000006, -1.1999999, 3.3999999, 0.011499999, 2.3999999),
+"attribute_data": PackedByteArray("nV87P4wlfz+dXzs//WIJP9LUOT+MJX8/0tQ5P/1iCT/hjWY/XI8CP+GNZj/sUXg/FgNlP1yPAj8WA2U/7FF4Py4rRj/JL1Y/LitGP1yPAj/6tUc/yS9WP/q1Rz9cjwI/mjp/P502ED+aOn8/CtdjP8+vfT+dNhA/z699PwrXYz+IXNY+BzotP8hlRTsHOi0/iFzWPjMzsz7IZUU7MzOzPohc1j7D9ag+yGVFO8P1qD6IXNY+DnRaO8hlRTsOdFo7PuRyP0t+cT8+5HI/XI8CP3JZcT9LfnE/cllxP1yPAj+FN1o/nTYQP4U3Wj+MJX8/uaxYP502ED+5rFg/jCV/P11WTD+rqmo/XVZMP97dHT8o4U0/q6pqPyjhTT/e3R0/VgxUPz0KFz9WDFQ/CtdjP4uBUj89Chc/i4FSPwrXYz+aOn8/xpLfPpo6fz8OdFo70tQ5P8aS3z7S1Dk/DnRaO4hc1j6MJX8/ghLePIwlfz+IXNY+v1gyP4IS3jy/WDI/"),
+"format": 34359742503,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("mZnZv7x0EzyZmZk/mZnZP7x0EzyZmZk/mZnZv3QSgzqZmZk/mZnZP3QSgzqZmZk/mZnZP7x0EzyZmZm/mZnZv7x0EzyZmZm/mZnZP3QSgzqZmZm/mZnZv3QSgzqZmZm/mZnZP7x0EzyZmZk/mZnZP7x0EzyZmZm/mZnZP3QSgzqZmZk/mZnZP3QSgzqZmZm/mZnZv7x0EzyZmZm/mZnZv7x0EzyZmZk/mZnZv3QSgzqZmZm/mZnZv3QSgzqZmZk/mZnZP7x0EzyZmZk/mZnZv7x0EzyZmZk/mZnZP7x0EzyZmZm/mZnZv7x0EzyZmZm/mZnZv3QSgzqZmZk/mZnZP3QSgzqZmZk/mZnZv3QSgzqZmZm/mZnZP3QSgzqZmZm/cD3Kv83MTDxwPYo/cD3KP83MTDxwPYo/cD3KvzEILDxwPYo/cD3KPzEILDxwPYo/cD3KP83MTDxwPYq/cD3Kv83MTDxwPYq/cD3KPzEILDxwPYq/cD3KvzEILDxwPYq/cD3KP83MTDxwPYo/cD3KP83MTDxwPYq/cD3KPzEILDxwPYo/cD3KPzEILDxwPYq/cD3Kv83MTDxwPYq/cD3Kv83MTDxwPYo/cD3KvzEILDxwPYq/cD3KvzEILDxwPYo/cD3KP83MTDxwPYo/cD3Kv83MTDxwPYo/cD3KP83MTDxwPYq/cD3Kv83MTDxwPYq/cD3KvzEILDxwPYo/cD3KPzEILDxwPYo/cD3KvzEILDxwPYq/cD3KPzEILDxwPYq//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-1.62, 0.008, -1.12, 3.24, 0.0030000005, 2.24),
+"attribute_data": PackedByteArray("s2JgP6uqaj+zYmA/d3f3PufXXj+rqmo/59deP3d39z4PuWw/nTYQPw+5bD+MJX8/RC5rP502ED9ELms/jCV/P6CEdz9LfnE/oIR3P36xJD9sD3k/S35xP2wPeT9+sSQ/TZ3fPuxReD9vNDU/7FF4P02d3z4DnXY/bzQ1PwOddj9vNDU/CtdjP280NT830Ok+TZ3fPgrXYz9Nnd8+N9DpPm80NT/Gkt8+bzQ1Pw50WjtNnd8+xpLfPk2d3z4OdFo7"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_4485794ff0"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("KVzPv1k5NDwpXI8/KVzPP1k5NDwpXI8/KVzPv28SAzwpXI8/KVzPP28SAzwpXI8/KVzPP1k5NDwpXI+/KVzPv1k5NDwpXI+/KVzPP28SAzwpXI+/KVzPv28SAzwpXI+/KVzPP1k5NDwpXI8/KVzPP1k5NDwpXI+/KVzPP28SAzwpXI8/KVzPP28SAzwpXI+/KVzPv1k5NDwpXI+/KVzPv1k5NDwpXI8/KVzPv28SAzwpXI+/KVzPv28SAzwpXI8/KVzPP1k5NDwpXI8/KVzPv1k5NDwpXI8/KVzPP1k5NDwpXI+/KVzPv1k5NDwpXI+/KVzPv28SAzwpXI8/KVzPP28SAzwpXI8/KVzPv28SAzwpXI+/KVzPP28SAzwpXI+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="HauntedCorridorClocksRug" type="StaticBody3D" unique_id=112678350]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

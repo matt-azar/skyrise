@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 11c404a9685be45bf6886831d00f4de4 as 191ae93baaeea1eac8c52e0676e8cf9c
+
+[ext_resource type="Script" path="res://game/props/haunted/lab/bottle_candle.gd" id="ext_1"]
+
+[node name="HauntedLabWineCandle" type="StaticBody3D" unique_id=128829702]
+script = ExtResource("ext_1")

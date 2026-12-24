@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 66ffaa7a5abac620dd7614a7161716a5 as 37fe959bd9b30fc7d2dda59c562a4855
+
+[ext_resource type="Script" path="res://game/props/yellow/guest_book.gd" id="ext_1"]
+
+[node name="YellowGuestBook" type="StaticBody3D" unique_id=847698371]
+script = ExtResource("ext_1")

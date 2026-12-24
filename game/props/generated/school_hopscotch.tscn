@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 29bda078887800c8d19c9e6dd1ebe520 as f8e9c0e240d981ae479a07e418ab78a1
+
+[ext_resource type="Script" path="res://game/props/school/hopscotch.gd" id="ext_1"]
+
+[node name="SchoolHopscotch" type="StaticBody3D" unique_id=1239071207]
+script = ExtResource("ext_1")

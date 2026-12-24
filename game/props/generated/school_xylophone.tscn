@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from e2841d393e499975eb3a879c6bf265d2 as 4146289185669c999b0f0a121d7cdf90
+
+[ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/school/xylophone.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(9, 11)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 0.044999998, 0.5)
+
+[node name="SchoolXylophone" type="StaticBody3D" unique_id=266197314]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(0.1391731, 0, 0.99026805, 0, 1, 0, -0.99026805, 0, 0.1391731, 0, 0.0225, 0.08)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(-0.13917308, 0, 0.99026805, 0, 1, 0, -0.99026805, 0, -0.13917308, 0, 0.0225, -0.08)
+mesh = SubResource("box_1")

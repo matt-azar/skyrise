@@ -1,0 +1,25 @@
+[gd_scene format=3]
+; built from a29a1397cff21b89da0b91e19d562c15 as 22a1649275779eddb7f9152f53e8dd31
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_crate_01/wooden_crate_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.82, 0.34, 0.42)
+
+[node name="HauntedUnderCoalCrate" type="StaticBody3D" unique_id=829997257]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+shape = SubResource("box_1")
+
+[node name="WoodenCrate011" parent="." unique_id=1966587055 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.9, 0.7, 0.5)
+prompt = "Sit down"

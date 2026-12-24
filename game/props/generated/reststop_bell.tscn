@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3890aded9fb2d0362c369a900719479b as bf53eceb084e2de7d3fafb47e4e5244d
+
+[ext_resource type="Script" path="res://game/props/reststop/bell.gd" id="ext_1"]
+
+[node name="ReststopBell" type="StaticBody3D" unique_id=1913344407]
+script = ExtResource("ext_1")

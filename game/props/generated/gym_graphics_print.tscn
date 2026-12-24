@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from df908bcbb3ad19dbfa457be0bf5b4039 as 5ac2479c6e8b8a8e27cd608ee95f1dc8
+
+[ext_resource type="Script" path="res://game/props/gym/graphics_print.gd" id="ext_1"]
+
+[node name="GymGraphicsPrint" type="StaticBody3D" unique_id=1678581119]
+script = ExtResource("ext_1")

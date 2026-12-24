@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "haunted_bone"
+albedo_color = Color(0.72, 0.66, 0.54, 1)
+roughness = 0.7
+metallic = 0

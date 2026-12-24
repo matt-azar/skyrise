@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 96f8a1decd81bed327f1bfa066112de6 as 7698e88b8fa9b5a99502480812d2228f
+
+[ext_resource type="Script" path="res://game/props/haunted/trade/bishop.gd" id="ext_1"]
+
+[node name="HauntedTradeBackBishop" type="StaticBody3D" unique_id=1799813795]
+script = ExtResource("ext_1")

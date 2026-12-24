@@ -1,0 +1,19 @@
+[gd_scene format=3]
+; built from c298b58ada01c2ea03a2c0144f7ca18a as 16ea7b74c3d240512730460744bbd687
+
+[sub_resource type="StandardMaterial3D" id="paint_7a61013ef3"]
+resource_name = "#aeb6b4 r0.5"
+albedo_color = Color(0.68235296, 0.7137255, 0.7058824, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(38, 40)
+material = SubResource("paint_7a61013ef3")
+add_uv2 = true
+size = Vector3(0.099999994, 0.006, 3.3999999)
+
+[node name="ReststopStripe" type="StaticBody3D" unique_id=1256227311]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("box_1")

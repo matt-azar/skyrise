@@ -1,0 +1,40 @@
+[gd_scene format=3]
+; built from e786b19f763f170fc268e3fd4acf09c5 as beea64fcfe6f5742237237f5bb5c6cff
+
+[ext_resource type="Material" path="res://art/materials/yellow_cloth.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(49, 32)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.6, 0.012, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="paint_575119a164"]
+resource_name = "#8a4a2c r1.0"
+albedo_color = Color(0.5411765, 0.2901961, 0.17254902, 1)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(42, 29)
+material = SubResource("paint_575119a164")
+add_uv2 = true
+size = Vector3(2.3, 0.013499999, 1.5999999)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(39, 27)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.1, 0.015, 1.4)
+
+[node name="YellowRug" type="StaticBody3D" unique_id=645192990]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00675, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 0)
+mesh = SubResource("box_3")

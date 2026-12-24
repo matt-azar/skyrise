@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a098548675399e73e6140c3b13ac487f as 62033f578365ef0316343ee097edfe54
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/rocking_horse.gd" id="ext_1"]
+
+[node name="HauntedNurseryHorse" type="StaticBody3D" unique_id=1781272918]
+script = ExtResource("ext_1")

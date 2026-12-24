@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c2a4358ead5e547b7005cb1ba383429f as d8776036c4b99363f77c339a28661117
+
+[ext_resource type="Script" path="res://game/props/haunted/table/writing.gd" id="ext_1"]
+
+[node name="HauntedTableWriting" type="StaticBody3D" unique_id=137439817]
+script = ExtResource("ext_1")

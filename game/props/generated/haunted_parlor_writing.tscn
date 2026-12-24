@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 80940203ea70156f1dfc31a4c784a7c2 as 90ec8f1076262b236edfa9ac5c6591e2
+
+[ext_resource type="Script" path="res://game/props/haunted/parlor/veiled_words.gd" id="ext_1"]
+
+[node name="HauntedParlorWriting" type="StaticBody3D" unique_id=340552497]
+script = ExtResource("ext_1")

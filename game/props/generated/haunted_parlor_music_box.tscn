@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2ce6454de5cb7cfcd026d819c79f014e as 114742c939a39e22c40c942dc90bf2b8
+
+[ext_resource type="Script" path="res://game/props/haunted/parlor/music_box.gd" id="ext_1"]
+
+[node name="HauntedParlorMusicBox" type="StaticBody3D" unique_id=1623112599]
+script = ExtResource("ext_1")

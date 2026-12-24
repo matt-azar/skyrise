@@ -1,0 +1,38 @@
+{
+  "alphabet": {
+    "name": "A Merrow Alphabet", "style": "letter", "size": [0.2, 0.25],
+    "pages": [
+      [{ "gap": 150 }, { "title": "A Merrow Alphabet", "center": true }, { "line": true }, { "text": "for Philippa, who asks", "center": true }, { "gap": 30 }, { "small": "from her Aunt Adelaide, Christmas 1895", "center": true }],
+      [{ "title": "A to F" }, { "text": "A is for Aunt, who is never to be woken." }, { "text": "B is for Bell, for whoever has spoken." }, { "text": "C is for Clock, that is stopped out of kindness." }, { "text": "D is for Door. Do not mind it. It minds us." }, { "text": "E is for Ebony, polished on Sunday." }, { "text": "F is for Flowers. They always come Monday." }],
+      [{ "title": "G to L" }, { "text": "G is for Gloves, that are black, and in pairs." }, { "text": "H is for House, and for Hush on the stairs." }, { "text": "I is for Ink, and the names all in order." }, { "text": "J is for Josiah, who likes a neat border." }, { "text": "K is for Knocking. We knock before going." }, { "text": "L is for Lily, that keeps without growing." }],
+      [{ "title": "M to S" }, { "text": "M is for Moth, who has eaten the curtain." }, { "text": "N is for Nobody. That much is certain." }, { "text": "O is for Organ. P is for Pip." }, { "text": "Q is for Quiet, a rather short trip." }, { "text": "R is for Ribbon, S is for Seek." }, { "hand": "S is for STAIRS because they creak" }],
+      [{ "title": "T to Z" }, { "text": "T is for Ten. Put your hands on your eyes." }, { "text": "U is Upstairs, and a pleasant surprise." }, { "text": "V is for Visitors, W, Wait." }, { "text": "X marks the spot where they stood by the gate." }, { "text": "Y is for You. You are later than most." }, { "text": "Z is for Zinc. It is not for a ghost." }, { "gap": 12 }, { "hand": "Z is for me when I am asleep. P." }]
+    ]
+  },
+  "rules": {
+    "name": "the rules", "style": "note", "size": [0.16, 0.2], "paper": "e9dfc4", "ink": "7a2a26",
+    "pages": [[{ "hand": "RULES", "points": 70, "color": "7a2a26" }, { "hand": "1. You count at the post." }, { "hand": "2. All the way to ten." }, { "hand": "3. No peeking." }, { "hand": "4. I hide three times." }, { "hand": "5. You have to really look." }]]
+  },
+  "nanny": {
+    "name": "the nursery book", "style": "letter", "size": [0.19, 0.25],
+    "pages": [
+      [{ "title": "Nursery Book" }, { "small": "Kept by Nurse Birdwell, 1896" }, { "line": true }, { "text": "Mon. Bath. Bread and milk. Asleep by eight." }, { "text": "Tues. Hid from me until half past four. Found in the window seat, very pleased." }, { "text": "Weds. Hid from me until six. Was in the wardrobe all along and had brought a sandwich." }, { "text": "Thurs. I have asked her not to count for the dolls." }],
+      [{ "title": "Nursery Book" }, { "small": "Kept by Nurse Birdwell, 1899" }, { "line": true }, { "text": "I was told there would be no more call for a nurse. I said I would stay till the end of the month." }, { "text": "Mon. Bath run. Nobody ran it." }, { "text": "Tues. The post says seven. It said six on Friday." }, { "text": "Weds. Looked for an hour, in my hat and coat. Heard laughing. Did not find her." }, { "hand": "Somebody ought to stay and look properly. I had a train." }]
+    ]
+  },
+  "casebook": {
+    "name": "the case book", "style": "typed", "size": [0.2, 0.26],
+    "pages": [
+      [{ "title": "Dolls' Hospital" }, { "small": "P. Merrow, Matron" }, { "line": true }, { "columns": [["1", "Mabel", "Fell. Glue."], ["2", "Edith", "Hair. New hair."], ["3", "Enid", "Missed Edith."], ["7", "Tommy", "Boots."], ["9", "Pearl", "Swallowed a key."], ["11", "Hester", "Would not shut."], ["13", "", "We do not say."]] }, { "gap": 10 }, { "text": "14. Came in by herself. Wants an arm, one eye and hair. Any color. She is not proud." }],
+      [{ "title": "Visiting" }, { "line": true }, { "text": "Visitors may come at any hour, if they are quiet and wash." }, { "text": "Do not tell a patient she looks worse." }, { "text": "Do not count the patients. It upsets the count." }, { "gap": 16 }, { "hand": "When I am away please do 14 for me." }]
+    ]
+  },
+  "tub_card": {
+    "name": "the card by the tub", "style": "plaque", "size": [0.2, 0.13],
+    "pages": [[{ "title": "The Bath", "center": true }, { "text": "Kindly leave the plug in. She likes it full, and it keeps the footprints on the floor.", "center": true }, { "small": "A. M.", "center": true }]]
+  },
+  "invitation": {
+    "name": "the invitation", "style": "deco", "size": [0.15, 0.2], "paper": "efe4d2", "ink": "3a2430", "accent": "7a2f4a",
+    "pages": [[{ "title": "Tea", "center": true }, { "text": "at the usual table, at the usual time", "center": true }, { "line": true }, { "text": "Your place is laid. It has always been laid.", "center": true }, { "gap": 14 }, { "small": "If somebody is in it, ask.", "center": true }]]
+  }
+}

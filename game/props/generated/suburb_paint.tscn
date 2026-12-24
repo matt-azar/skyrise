@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a1fa485af9f9bef41d32a51c5d495950 as 8da4ed1735d1307723d647715bbed373
+
+[ext_resource type="Script" path="res://game/props/suburb/paint.gd" id="ext_1"]
+
+[node name="SuburbPaint" type="StaticBody3D" unique_id=785698979]
+script = ExtResource("ext_1")

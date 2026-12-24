@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6830f53987532cb4c625ebd3243e61f5 as 7a1da094d1da069aeb110566e7ee53e4
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/scent.gd" id="ext_1"]
+
+[node name="HauntedSleepScent" type="StaticBody3D" unique_id=178442099]
+script = ExtResource("ext_1")

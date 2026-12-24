@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 654f6b22707f64133a7e885d7c87e1fd as 9d0212cca9ae1274b07a2b07f96f135f
+
+[ext_resource type="Script" path="res://game/props/waiting/lost.gd" id="ext_1"]
+
+[node name="WaitingLost" type="StaticBody3D" unique_id=526393289]
+script = ExtResource("ext_1")

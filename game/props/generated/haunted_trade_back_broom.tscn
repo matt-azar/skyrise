@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from 2628194a5faaa71fb53cc995b78c3e1d as 57f0ab069e663bddc9daa6be43e73584
+
+[ext_resource type="Script" path="res://game/props/haunted/trade/broom.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_57b8f37798"]
+resource_name = "#a8845a r0.75"
+albedo_color = Color(0.65882355, 0.5176471, 0.3529412, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(7, 9)
+material = SubResource("paint_57b8f37798")
+add_uv2 = true
+size = Vector3(0.29999998, 0.049999997, 0.02)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.02, 0.02, 0.02)
+
+[node name="HauntedTradeBackBroom" type="StaticBody3D" unique_id=510385949]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3249999, 0.01)
+mesh = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31, 0.02)
+shape = SubResource("box_2")

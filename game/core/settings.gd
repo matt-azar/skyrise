@@ -2,12 +2,24 @@ extends Node
 ## Player preferences and the input map. Kept apart from the save.
 
 const FILE := "settings.cfg"
+const SKY := "res://art/blue_hour.tres"
+## What each choice of graphics draws. The first is the look the game is made for.
+## `scale` is how much of the screen's sharpness the 3D view has. Words on the screen
+## stay sharp. In the lobby at 1080p, Intel UHD 630 draws 17, 34 and 58 frames a second.
+const GRAPHICS: Array[Dictionary] = [
+	{"name": "High", "scale": 1.0, "msaa": Viewport.MSAA_2X, "corner_shade": true},
+	{"name": "Medium", "scale": 0.77, "msaa": Viewport.MSAA_2X, "corner_shade": false},
+	{"name": "Low", "scale": 0.5, "msaa": Viewport.MSAA_2X, "corner_shade": false},
+]
 
 var mouse_sensitivity := 1.0
 var field_of_view := 75.0
 var head_bob := true
 var volume := 0.8
 var fullscreen := false
+var graphics := 0 ## Which of GRAPHICS.
+
+var _sky := load(SKY) as Environment # Held, or the game would read it afresh.
 
 
 func _ready() -> void:
@@ -19,6 +31,7 @@ func _ready() -> void:
 		head_bob = config.get_value("video", "head_bob", head_bob)
 		volume = config.get_value("sound", "volume", volume)
 		fullscreen = config.get_value("video", "fullscreen", fullscreen)
+		graphics = clampi(config.get_value("video", "graphics", graphics), 0, GRAPHICS.size() - 1)
 	apply()
 
 
@@ -27,9 +40,15 @@ func set_volume(new_volume: float) -> void:
 	AudioServer.set_bus_volume_linear(0, volume)
 
 
+func set_graphics(choice: int) -> void:
+	graphics = choice
+	_apply_graphics()
+
+
 func apply() -> void:
 	AudioServer.set_bus_mute(0, Args.has("shots") or Args.has("bench"))
 	set_volume(volume)
+	_apply_graphics()
 	if DisplayServer.get_name() == "headless" or Args.has("shots") or Args.has("bench"):
 		return
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen \
@@ -38,12 +57,24 @@ func apply() -> void:
 		DisplayServer.window_set_mode(mode)
 
 
+func _apply_graphics() -> void:
+	var chosen := GRAPHICS[graphics]
+	for option: Dictionary in GRAPHICS: # scripts/bench --graphics=low
+		if String(option.name).to_lower() == Args.value("graphics"):
+			chosen = option
+	var screen := get_tree().root
+	screen.scaling_3d_scale = chosen.scale
+	screen.msaa_3d = chosen.msaa
+	_sky.ssao_enabled = chosen.corner_shade
+
+
 func store() -> void:
 	var config := ConfigFile.new()
 	config.set_value("input", "mouse_sensitivity", mouse_sensitivity)
 	config.set_value("video", "field_of_view", field_of_view)
 	config.set_value("video", "head_bob", head_bob)
 	config.set_value("video", "fullscreen", fullscreen)
+	config.set_value("video", "graphics", graphics)
 	config.set_value("sound", "volume", volume)
 	config.save(_path())
 

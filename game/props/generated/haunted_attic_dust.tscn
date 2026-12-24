@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d257106aee4a92d0b67072e177ac5cb5 as 437570ffcbb44c040a2530b8bdbd9ade
+
+[ext_resource type="Script" path="res://game/props/haunted/attic/dust.gd" id="ext_1"]
+
+[node name="HauntedAtticDust" type="StaticBody3D" unique_id=1213147154]
+script = ExtResource("ext_1")

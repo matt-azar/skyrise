@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 57be226ec2305f36035dfcfbf7011057 as defbb2b1ec64108e1c6d1e0dcc94200b
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_chandelier.gd" id="ext_1"]
+
+[node name="HauntedFrontHallChandelier" type="StaticBody3D" unique_id=83453590]
+script = ExtResource("ext_1")

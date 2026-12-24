@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f2471d4d0c99dc4c34083c4cf2975b52 as 0d961be63ea27f4d187eca389bd0004b
+
+[ext_resource type="Script" path="res://game/props/haunted/corridor/tally.gd" id="ext_1"]
+
+[node name="HauntedCorridorLodgerTally" type="StaticBody3D" unique_id=769348708]
+script = ExtResource("ext_1")

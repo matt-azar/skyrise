@@ -1,0 +1,55 @@
+[gd_scene format=3]
+; built from 899a26ee5f2b5d160cb26d836c026f53 as 096fdb987d02d19ecadc452c43c21034
+
+[ext_resource type="Material" path="res://art/materials/yellow_oak.tres" id="ext_1"]
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(16, 8)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.23
+bottom_radius = 0.23
+height = 0.022
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(4, 9)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.0175
+bottom_radius = 0.0175
+height = 0.52
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="box_3"]
+lightmap_size_hint = Vector2i(10, 6)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.14
+bottom_radius = 0.14
+height = 0.018
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.4, 0.55, 0.4)
+
+[node name="YellowSideTable" type="StaticBody3D" unique_id=628190621]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54099995, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27499998, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009, 0)
+mesh = SubResource("box_3")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("box_4")

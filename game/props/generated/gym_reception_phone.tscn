@@ -1,0 +1,38 @@
+[gd_scene format=4]
+; built from e66f524856ecf68bf99d6852e89f593b as bb7ecce547e5e547b91b4a21b9e13e3c
+
+[ext_resource type="Script" path="res://game/props/gym/reception_phone.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.24, 0.07, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="paint_b46228b8f6"]
+resource_name = "#e4572e r0.5"
+albedo_color = Color(0.89411765, 0.34117648, 0.18039216, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(22, 14)
+_surfaces = [{
+"aabb": AABB(-0.11, -0.0425, -0.12, 0.22, 0.085, 0.24),
+"attribute_data": PackedByteArray("jC56P5IkyT4AAEA/kiTJPgAAQD8lSRI95ohUPyVJEj2MLno/Z+WnPkYXHT+SJMk+dNHFPiVJEj1GFx0/JUkSPSyDEj+SJMk+dNHFPqWlJT6MLro8t20bPwAAgD5u23Y/jC66PG7bdj8AAIA+t20bP4wuej/bti0/AABAP7dtGz+MLno/t20bPwAAQD/bti0/YFW6PCVJEj039n8+UQmqPowuujxRCao+Eft/PiVJEj2MLro8UQmqPgAAgD6SJMk+2ny6PJIkyT439n8+UQmqPnTRxT63bRs/RhcdP27bdj900cU+btt2P0YXHT+3bRs/"),
+"format": 34359742503,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgADAAQABAAAAAIABQAGAAcABgAIAAkACAAGAAUACgALAAwACgANAAsADgAPABAADgARAA8AEgATABQAEgAVABMAFgAXABgAFgAZABcAGgAbABwAGgAdABsA"),
+"material": SubResource("paint_b46228b8f6"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 30,
+"vertex_data": PackedByteArray("rkfhvXsULj2PwvW9rkfhvXsULr2PwvW9rkfhPXsULr2PwvW9rkfhPc7MTLyPwvW9KVyPvXsULj2PwvW9rkfhvXsULj2PwvU9rkfhPXsULr2PwvU9rkfhvXsULr2PwvU9KVyPvXsULj2PwvU9rkfhPc7MTLyPwvU9rkfhvXsULr2PwvW9rkfhPXsULr2PwvU9rkfhPXsULr2PwvW9rkfhvXsULr2PwvU9rkfhPXsULr2PwvW9rkfhPc7MTLyPwvU9rkfhPc7MTLyPwvW9rkfhPXsULr2PwvU9rkfhPc7MTLyPwvW9KVyPvXsULj2PwvU9KVyPvXsULj2PwvW9rkfhPc7MTLyPwvU9KVyPvXsULj2PwvW9rkfhvXsULj2PwvU9rkfhvXsULj2PwvW9KVyPvXsULj2PwvU9rkfhvXsULj2PwvW9rkfhvXsULr2PwvU9rkfhvXsULr2PwvW9rkfhvXsULj2PwvU9//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AIAAgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/v///AID/f/+///8AgP9//7///wCA/3//v///AID/f/+/9J0K4n8k+c30nQrifyT5zfSdCuJ/JPnN9J0K4n8k+c0AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwAAAID/f/+/AAAAgP9//78AAACA/3//vwAAAID/f/+/")
+}]
+
+[node name="GymReceptionPhone" type="StaticBody3D" unique_id=1265443908]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+shape = SubResource("box_2")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.0425, 0)
+mesh = SubResource("box_1")

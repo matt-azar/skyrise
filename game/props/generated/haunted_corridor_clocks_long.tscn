@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from df2d488fba4223ac74c192dd9813ac2d as be5a22dce2a4dad1f6ec81c7b64f30f1
+
+[ext_resource type="PackedScene" path="res://art/models/vintage_grandfather_clock_01/vintage_grandfather_clock_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/corridor/clock.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 2.1, 0.4)
+
+[node name="HauntedCorridorClocksLong" type="StaticBody3D" unique_id=1570680080]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("box_1")
+
+[node name="VintageGrandfatherClock011" parent="." unique_id=1143098868 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)

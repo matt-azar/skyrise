@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from b2b4edc4f5c6ccf27b4495d46438cb10 as 0fd66576009f18a378b270ef864a1658
+
+[ext_resource type="PackedScene" path="res://art/models/side_table_tall_01/side_table_tall_01.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.34, 0.76, 0.34)
+
+[node name="HauntedNurseryDollsTallTable" type="StaticBody3D" unique_id=1688093576]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("box_1")
+
+[node name="SideTableTall011" parent="." unique_id=712819438 instance=ExtResource("ext_1")]

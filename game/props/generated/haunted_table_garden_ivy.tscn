@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from df041bcb31f5708d719430b54897d1ad as 6f6315168827f2a9702f01e202e71a30
+
+[ext_resource type="Script" path="res://game/props/haunted/table/ivy.gd" id="ext_1"]
+
+[node name="HauntedTableGardenIvy" type="StaticBody3D" unique_id=1882158158]
+script = ExtResource("ext_1")

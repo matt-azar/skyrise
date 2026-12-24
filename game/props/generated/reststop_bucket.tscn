@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 38c68f47e5d1cbb8bbe77e2ceb94bfc6 as 33de4cd78274e93e617360f8f82d43ae
+
+[ext_resource type="Script" path="res://game/props/reststop/bucket.gd" id="ext_1"]
+
+[node name="ReststopBucket" type="StaticBody3D" unique_id=591574326]
+script = ExtResource("ext_1")

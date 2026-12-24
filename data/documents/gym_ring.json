@@ -1,0 +1,46 @@
+{
+  "rooster": {
+    "name": "Rooster's note", "style": "letter", "size": [0.16, 0.215], "paper": "#f1ece0", "accent": "#e4572e",
+    "pages": [[
+      { "title": "About Gerald", "points": 58 }, { "line": true },
+      { "hand": "He is a dummy. I built him from a mail bag and a bed spring. He weighs 102.", "points": 46 },
+      { "hand": "He leans before he swings. Watch the shoulder, not the glove.", "points": 46 },
+      { "hand": "I leave him facing the window. He likes the lights. In the morning he is facing the door.", "points": 46 },
+      { "hand": "Abel says he does not touch him. I believe Abel.", "points": 46 },
+      { "hand": "R. Kehoe", "points": 58 }
+    ], [
+      { "title": "The bags", "points": 58 }, { "line": true },
+      { "hand": "The one with the dial tells you what you hit. It does not care who you are.", "points": 46 },
+      { "hand": "Wind up slow. Let go when the arm is full. Hold on too long and you are only tired.", "points": 46 },
+      { "hand": "Best time to hit a bag is when it is coming back to see you.", "points": 46 },
+      { "hand": "640 was me, 1961, on a bad knee, after soup.", "points": 46 }
+    ]]
+  },
+  "abel": {
+    "name": "Mr. Abel's note", "style": "note", "size": [0.125, 0.125],
+    "pages": [[
+      { "hand": "Rooster,", "points": 66 },
+      { "hand": "Mopped the ring. Turned your friend back to the window. Twice.", "points": 60 },
+      { "hand": "He is heavier the second time.", "points": 60 },
+      { "hand": "Abel", "points": 66 }
+    ]]
+  },
+  "rules": {
+    "name": "the rules of the room", "style": "plain", "size": [0.5, 0.62], "paper": "#f1ece0", "ink": "#1c2b4a", "accent": "#e4572e", "glow": 0.2,
+    "pages": [[
+      { "title": "The Boxing Room", "points": 64 }, { "line": true },
+      { "text": "Wrap your hands.", "points": 44 }, { "text": "Three minutes on. One minute off.", "points": 44 }, { "text": "No punching after the bell.", "points": 44 },
+      { "text": "Language is 25 cents.", "points": 44 }, { "text": "Wipe the bag. It would do it for you.", "points": 44 }, { "text": "Say good night to Gerald.", "points": 44 },
+      { "line": true }, { "small": "R. Kehoe, Boxing" }
+    ]]
+  },
+  "timetable": {
+    "name": "the class timetable", "style": "plain", "size": [1.05, 0.8], "paper": "#f1ece0", "ink": "#1c2b4a", "accent": "#1f57b8", "glow": 0.2,
+    "pages": [[
+      { "title": "In the Studio This Week", "points": 48 }, { "line": true },
+      { "columns": [["Mon", "7:30", "Morning stretch", "Miss Fenn"], ["Tue", "12:15", "Ballet for beginners", "Miss Fenn"], ["Wed", "6:00", "Ballet for boxers", "Mr. Kehoe, reluctantly"],
+        ["Thu", "7:30", "Morning stretch", "Miss Fenn"], ["Fri", "5:30", "The box step", "Bring anybody"], ["Sat", "10:00", "Hoops", "All ages"], ["Every night", "Late", "Quiet hour", "One place, taken"]], "points": 29 },
+      { "line": true }, { "small": "Mats are free. Put them back the way you found them." }
+    ]]
+  }
+}

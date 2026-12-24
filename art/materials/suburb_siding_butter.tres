@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/suburb/siding.gdshader" id="1"]
+
+[resource]
+resource_name = "suburb_siding_butter"
+shader = ExtResource("1")
+shader_parameter/paint = Color(0.902, 0.835, 0.588, 1)
