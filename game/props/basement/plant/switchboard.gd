@@ -306,6 +306,10 @@ func _on_power(on: bool) -> void:
 		step = Step.RUNNING
 		_show_main(true)
 		_look_out = false
+	elif step == Step.RUNNING: # Cut from somewhere else.
+		step = Step.PRIME
+		primed = 0.0
+		_show_main(false)
 	for i: int in _shut.size():
 		_show_feeder(i, true)
 	_describe()

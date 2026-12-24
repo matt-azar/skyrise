@@ -13,9 +13,8 @@
       {"size": [0.03, 1.6, 0.03], "at": [0, 0.36, 0], "material": "#151716 r0.42", "solid": false, "shape": "cylinder"},
       {"size": [0.16, 0.04, 0.16], "at": [0, 1.93, 0], "material": "#151716 r0.42", "solid": false, "shape": "cylinder"}
     ]},
-    "plant_sconce": {"merge": true, "boxes": [
+    "plant_sconce": {"merge": true, "script": "res://game/props/basement/plant/sconce.gd", "boxes": [
       {"size": [0.32, 0.62, 0.04], "at": [0, 0, 0.02], "material": "#b8893e r0.28 m0.85", "solid": false, "shape": "prism", "points": [[-0.1, 0], [0.1, 0], [0.16, 0.5], [0.08, 0.62], [-0.08, 0.62], [-0.16, 0.5]]},
-      {"size": [0.16, 0.4, 0.09], "at": [0, 0.1, 0.07], "material": "#ffd79a r0.4 g2.2", "radius": 0.02, "solid": false},
       {"size": [0.012, 0.46, 0.02], "at": [-0.07, 0.07, 0.12], "material": "#b8893e r0.28 m0.85", "solid": false},
       {"size": [0.012, 0.46, 0.02], "at": [0, 0.07, 0.12], "material": "#b8893e r0.28 m0.85", "solid": false},
       {"size": [0.012, 0.46, 0.02], "at": [0.07, 0.07, 0.12], "material": "#b8893e r0.28 m0.85", "solid": false},

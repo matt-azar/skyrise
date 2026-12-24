@@ -78,7 +78,7 @@ P1 = {}
 P1["plant_lamp"] = lamp_shade(.36)
 P1["plant_lamp_long"] = lamp_shade(1.6)
 P1["plant_sconce"] = prop([prism([[-.1, 0], [.1, 0], [.16, .5], [.08, .62], [-.08, .62], [-.16, .5]], .04, 0, 0, .02, BRASS),
-                           b(.16, .4, .09, 0, .1, .07, GLOW, r=.02), *[b(.012, .46, .02, x, .07, .12, BRASS) for x in (-.07, 0, .07)], b(.2, .03, .13, 0, .06, .07, BRASS), b(.2, .03, .13, 0, .5, .07, BRASS)], merge=True)
+                           *[b(.012, .46, .02, x, .07, .12, BRASS) for x in (-.07, 0, .07)], b(.2, .03, .13, 0, .06, .07, BRASS), b(.2, .03, .13, 0, .5, .07, BRASS)], script=SCRIPT + "sconce", merge=True)
 
 
 def pilaster(h, w=.7):

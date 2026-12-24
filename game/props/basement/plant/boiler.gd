@@ -137,7 +137,7 @@ func _process(delta: float) -> void:
 		var loaded := Hands.has(self, "plant_coal") or (Hands.carried(self) is PlantShovel and (Hands.carried(self) as PlantShovel).full)
 		_feeds[side].prompt = "Throw it in" if loaded else "Look into the fire"
 	var flicker := 0.85 + 0.15 * sin(Time.get_ticks_msec() * 0.011 + number) * sin(Time.get_ticks_msec() * 0.0173)
-	_light.light_energy = lerpf(_light.light_energy, (0.7 + light * 3.4) * flicker, 1.0 - exp(-8.0 * delta))
-	_light.omni_range = 4.5 + light * 4.0
+	_light.light_energy = lerpf(_light.light_energy, (1.3 + light * 3.0) * flicker, 1.0 - exp(-8.0 * delta))
+	_light.omni_range = 5.5 + light * 3.5
 	_roar.volume_db = lerpf(_roar.volume_db, -16.0 + 11.0 * minf(light, 1.0), 1.0 - exp(-4.0 * delta))
 	_gauge.follow(_works.pressure, delta)
