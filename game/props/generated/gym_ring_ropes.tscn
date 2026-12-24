@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/gym/ring_ring.gd" id="ext_1"]
+
+[node name="GymRingRopes" type="StaticBody3D" unique_id=351209498]
+script = ExtResource("ext_1")

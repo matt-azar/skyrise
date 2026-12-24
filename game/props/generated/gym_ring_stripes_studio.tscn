@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_7786e26eca"]
+resource_name = "#7fb9e0 r0.5"
+albedo_color = Color(0.49803922, 0.7254902, 0.8784314, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(101, 111)
+material = SubResource("paint_7786e26eca")
+add_uv2 = true
+size = Vector3(9.7, 0.39999998, 0.007999999)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(101, 104)
+material = SubResource("paint_7786e26eca")
+add_uv2 = true
+size = Vector3(9.7, 0.07, 0.007999999)
+
+[node name="GymRingStripesStudio" type="StaticBody3D" unique_id=1646012499]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.82, 0.004)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.115, 0.004)
+mesh = SubResource("box_2")
