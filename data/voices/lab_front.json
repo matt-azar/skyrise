@@ -1,0 +1,286 @@
+{
+ "lines": {
+  "pa_1": {
+   "voice": "af_sarah",
+   "text": "Good morning. All staff have gone home. Please carry on.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_2": {
+   "voice": "af_sarah",
+   "text": "If you can hear this, you are in the right place.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_3": {
+   "voice": "af_sarah",
+   "text": "The canteen is open. It is always open. We were not sure when you eat.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_4": {
+   "voice": "af_sarah",
+   "text": "Nothing in this building needs you to hurry.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_5": {
+   "voice": "af_sarah",
+   "text": "If something here has been left on, it was left on for a reason.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_6": {
+   "voice": "af_sarah",
+   "text": "Will the owner of the vehicle in the hangar please take their time.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_7": {
+   "voice": "af_sarah",
+   "text": "The doors on this floor are not locked. They were locked. We talked about it.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_8": {
+   "voice": "af_sarah",
+   "text": "You may take the chair with you.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_field": {
+   "voice": "af_sarah",
+   "text": "The field is on. Loose items may leave the floor. This is normal now.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_field_off": {
+   "voice": "af_sarah",
+   "text": "The field is off. Loose items have come back. Please count them.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_away": {
+   "voice": "af_sarah",
+   "text": "The Article has left the building. Nobody is to look out of the window. There is no window.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_back": {
+   "voice": "af_sarah",
+   "text": "The Article is back. Thank you for bringing it back.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_signal": {
+   "voice": "af_sarah",
+   "text": "A message has gone out. We do not know what it says. We hope it was nice.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_alarm_on": {
+   "voice": "af_sarah",
+   "text": "This is a test. There is no cause for alarm. The alarm has no cause.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_alarm_off": {
+   "voice": "af_sarah",
+   "text": "The test is over. You did very well. So did the alarm.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_cleared": {
+   "voice": "af_sarah",
+   "text": "Clearance is complete. The colonel has left something for you in his office. He asked us not to make a fuss.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_echo": {
+   "voice": "af_sarah",
+   "text": "Thank you. Your remarks have been heard by the entire staff.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_button_1": {
+   "voice": "af_sarah",
+   "text": "Thank you.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_button_2": {
+   "voice": "af_sarah",
+   "text": "Thank you. That is what it is for.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_button_3": {
+   "voice": "af_sarah",
+   "text": "Dr. Vail had you down for three presses. Dr. Okafor said more.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "pa_button_4": {
+   "voice": "af_sarah",
+   "text": "Dr. Okafor has won four dollars.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "decon_begin": {
+   "voice": "af_sarah",
+   "text": "Please stand still. This is only air.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "decon_turn": {
+   "voice": "af_sarah",
+   "text": "Please turn around.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "decon_turned": {
+   "voice": "af_sarah",
+   "text": "Thank you. That was very clear.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "decon_stood": {
+   "voice": "af_sarah",
+   "text": "Or face that way. That is also fine.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "decon_end": {
+   "voice": "af_sarah",
+   "text": "You are as clean as you are going to get.",
+   "effect": "speaker",
+   "speed": 0.94
+  },
+  "bell_1": {
+   "voice": "af_nicole",
+   "text": "I'll be right with you. I'm on the telephone.",
+   "effect": "radio",
+   "speed": 1.0
+  },
+  "bell_2": {
+   "voice": "af_nicole",
+   "text": "Yes, I heard it the first time. It's a very good bell.",
+   "effect": "radio",
+   "speed": 1.0
+  },
+  "bell_3": {
+   "voice": "af_nicole",
+   "text": "Help yourself, if it's only weighing. Everything's out on the bench.",
+   "effect": "radio",
+   "speed": 1.0
+  },
+  "bell_4": {
+   "voice": "af_nicole",
+   "text": "The number of rings doesn't change anything. I've measured.",
+   "effect": "radio",
+   "speed": 1.0
+  },
+  "tull_1": {
+   "voice": "am_onyx",
+   "text": "Colonel Tull. I am not at my desk. That is deliberate. Everything you see may be handled. That is an order, although not to you.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "tull_2": {
+   "voice": "am_onyx",
+   "text": "Tull again. I have been asked to say something warmer. The light has been left on. That is all.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "vail_1": {
+   "voice": "bf_emma",
+   "text": "Vail. If the sample is falling sideways, that's correct. If it's falling down, ring me at once.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "vail_2": {
+   "voice": "bf_emma",
+   "text": "Vail. I have eleven questions, and I've been told I may not ask them. Number four is very good.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "halasz_1": {
+   "voice": "bm_george",
+   "text": "This is Halasz. Forgive the machine. I prefer to listen. If you say something now, it will be kept. Take your time.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "halasz_2": {
+   "voice": "bm_george",
+   "text": "Halasz. Last time you said nothing for a whole minute. I have played it to everyone. It was a wonderful minute.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "okafor_1": {
+   "voice": "af_heart",
+   "text": "Hello, this is June Okafor. Specimen nine likes a little talking to before supper. Anything will do. It isn't particular.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "okafor_2": {
+   "voice": "af_heart",
+   "text": "June again. There's a chair in the passage that ought to fit you. If it doesn't, please don't be sad about it. We'll build another.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "rourke_1": {
+   "voice": "am_michael",
+   "text": "Rourke, hangar. She's gassed up. That's a joke, there's nowhere to put it. Ramp's down, mind your head. If you've got one.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "rourke_2": {
+   "voice": "am_michael",
+   "text": "Rourke. If I left a wrench in there, it's a half inch, red tape on the handle. No rush. It's been six years.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "crane_1": {
+   "voice": "af_nicole",
+   "text": "Front office, Edith Crane. If you're calling about the cabinet, it has always been like that.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "crane_2": {
+   "voice": "af_nicole",
+   "text": "Edith Crane. I hope you tried the balance. Most people never do. They only look at it.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "dell_1": {
+   "voice": "am_puck",
+   "text": "Canteen, Dell. There's pie. I didn't know what you like, so there's a lot of pie.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "dell_2": {
+   "voice": "am_puck",
+   "text": "Dell. I made up nine soups. One of them's just warm water, in case.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "time_1": {
+   "voice": "af_sarah",
+   "text": "At the tone, the time will be. Well. What time would you like it to be?",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "line_9": {
+   "voice": "af_sarah",
+   "text": "You have reached nine. Nine is not in service. Please stop reaching nine.",
+   "effect": "phone",
+   "speed": 0.98
+  },
+  "call": {
+   "voice": "am_onyx",
+   "text": "Don't get up. Tull here. I am told you are about halfway around. I only wanted to say that you're doing it exactly as we hoped. Carry on.",
+   "effect": "phone",
+   "speed": 0.98
+  }
+ }
+}
