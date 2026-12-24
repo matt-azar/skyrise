@@ -34,6 +34,7 @@ func _ready() -> void:
 		var level := int(view.level)
 		if view.get("bare", false): # Only the city, from a level that may have no stop.
 			game.floors.unload_floor()
+			game.city_is_visible(true)
 		elif game.floors.level != level:
 			await game.floors.load_floor(level)
 			game.elevator.place_at(level)

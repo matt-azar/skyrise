@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bc05c0adab73b18f575d67cd1e0ac9d5 as 623524d0d9636c8cb25d14e81524a7e2
+
+[ext_resource type="Script" path="res://game/props/basement/garage/turntable.gd" id="ext_1"]
+
+[node name="GarageTurntable" type="StaticBody3D" unique_id=1611621100]
+script = ExtResource("ext_1")

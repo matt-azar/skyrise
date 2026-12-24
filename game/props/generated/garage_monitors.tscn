@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 32bb3a78b4597504302944aea0213a79 as 0e30a7935f555dc9e667dedccd54bb4e
+
+[ext_resource type="Script" path="res://game/props/basement/garage/monitors.gd" id="ext_1"]
+
+[node name="GarageMonitors" type="StaticBody3D" unique_id=2004914070]
+script = ExtResource("ext_1")

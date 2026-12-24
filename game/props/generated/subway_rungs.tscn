@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 01e0f77fb08511be7c2220df529ecfab as adc73a3ee48bc4c0cbca8307aef382be
+
+[ext_resource type="Script" path="res://game/props/basement/subway/rungs.gd" id="ext_1"]
+
+[node name="SubwayRungs" type="StaticBody3D" unique_id=546329854]
+script = ExtResource("ext_1")

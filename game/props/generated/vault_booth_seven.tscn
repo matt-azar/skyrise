@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 308ce5c0e28dd2cd7a491ee6730c5a99 as efd32162a55d90ca59b9164cd85157d6
+
+[ext_resource type="Script" path="res://game/props/basement/vault/booth_seven.gd" id="ext_1"]
+
+[node name="VaultBoothSeven" type="StaticBody3D" unique_id=2068586077]
+script = ExtResource("ext_1")

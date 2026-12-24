@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3b80a7936f34f8fb330f15cfa03f7ce4 as f2f80e16cfac8f7f32531ef133d4e995
+
+[ext_resource type="Script" path="res://game/props/basement/vault/periscope.gd" id="ext_1"]
+
+[node name="VaultPeriscope" type="StaticBody3D" unique_id=1720348170]
+script = ExtResource("ext_1")

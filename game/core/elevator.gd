@@ -259,7 +259,7 @@ func _show_landings() -> void:
 
 func _update_signs(shown: int) -> void:
 	for sign_label: Label3D in _signs:
-		sign_label.text = "L" if shown == 1 else str(shown)
+		sign_label.text = Building.label_of(shown)
 	_panel.show_level(shown)
 	_directory.show_level(shown)
 

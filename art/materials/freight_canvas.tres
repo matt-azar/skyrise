@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/freight_canvas/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/freight_canvas/normal.jpg" id="2"]
+
+[resource]
+resource_name = "freight_canvas"
+albedo_color = Color(0.78, 0.72, 0.58, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.95
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true

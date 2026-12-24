@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 529b0e209b759d716301b88582f584ad as 7ac337ffe8538f4bd262493375f97043
+
+[ext_resource type="PackedScene" path="res://art/models/metal_jerrycan/metal_jerrycan.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.34, 0.46, 0.16)
+
+[node name="GarageJerrycan" type="StaticBody3D" unique_id=988723481]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("box_1")
+
+[node name="MetalJerrycan1" parent="." unique_id=859051748 instance=ExtResource("ext_1")]

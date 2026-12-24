@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8afff19a3f86475537be41dda46c5f8a as d0f51558bf847f33cd15d6ba0271b771
+
+[ext_resource type="Script" path="res://game/props/basement/garage/barrier.gd" id="ext_1"]
+
+[node name="GarageBarrier" type="StaticBody3D" unique_id=1059980034]
+script = ExtResource("ext_1")

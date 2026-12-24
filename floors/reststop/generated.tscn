@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 761cee309e6577b0e440a404440c8499 as c56c9a324d52db49d817314ecfeb1c6e
+; built from 6ec9fc42e03913f6c5cb91d0b22e7a8c as c56c9a324d52db49d817314ecfeb1c6e
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_odd_paneling.tres" id="ext_2"]

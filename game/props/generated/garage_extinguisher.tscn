@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0b4de79a24f6b432a411a2b5e26e757a as 8a7e46bc3b7f0d41b9a6e67a1a6086a4
+
+[ext_resource type="Script" path="res://game/props/basement/garage/extinguisher.gd" id="ext_1"]
+
+[node name="GarageExtinguisher" type="StaticBody3D" unique_id=870301338]
+script = ExtResource("ext_1")

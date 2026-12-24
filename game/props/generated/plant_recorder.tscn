@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c278f1af77920acca1229cc5c9d5e268 as 7a2e5611944f8be012d2cb2b527cc53f
+
+[ext_resource type="Script" path="res://game/props/basement/plant/recorder.gd" id="ext_1"]
+
+[node name="PlantRecorder" type="StaticBody3D" unique_id=1769267785]
+script = ExtResource("ext_1")

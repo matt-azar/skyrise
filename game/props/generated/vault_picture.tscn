@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2906228980d76c742a45fa602d1895e8 as 0b4eddb4d7088ec7891e246b56cee93e
+
+[ext_resource type="Script" path="res://game/props/basement/vault/picture.gd" id="ext_1"]
+
+[node name="VaultPicture" type="StaticBody3D" unique_id=249189244]
+script = ExtResource("ext_1")

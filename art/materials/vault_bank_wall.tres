@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/basement/vault/bank_wall.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/hotel_marble_cream/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/marble_black/color.jpg" id="3"]
+
+[resource]
+resource_name = "vault_bank_wall"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/cream = ExtResource("2")
+shader_parameter/dark = ExtResource("3")
+shader_parameter/ground = -24.0
+shader_parameter/dado = 1.12
+shader_parameter/slab = Vector2(1.6, 0.92)

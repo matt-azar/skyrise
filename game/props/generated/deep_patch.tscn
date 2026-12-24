@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2fe6158c240b0dff6bd1ce3cdff3334d as da1eb187d8efd2b92f0e1c3775732cf6
+
+[ext_resource type="Script" path="res://game/props/basement/deep/patch.gd" id="ext_1"]
+
+[node name="DeepPatch" type="StaticBody3D" unique_id=75503522]
+script = ExtResource("ext_1")

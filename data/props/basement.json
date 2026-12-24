@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "basement_stair": {"script": "res://game/props/basement/stair.gd", "boxes": [
+    ]},
+    "basement_torch": {"script": "res://game/props/basement/torch.gd", "boxes": [
+    ]},
+    "basement_emergency": {"script": "res://game/props/basement/emergency_lamp.gd", "boxes": [
+    ]}
+  }
+}

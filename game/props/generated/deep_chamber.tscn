@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 993b67c9e90ca69ffc0f64ce5d1de36f as d985ffda4400e02fa221dbcd2b4197a4
+
+[ext_resource type="Script" path="res://game/props/basement/deep/chamber.gd" id="ext_1"]
+
+[node name="DeepChamber" type="StaticBody3D" unique_id=1261513956]
+script = ExtResource("ext_1")

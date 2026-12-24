@@ -1,0 +1,34 @@
+[gd_scene format=3]
+; built from a52b5c73edcade3041966c052d09b42e as e301e1edcf09681b48ffe7e4ed0e2def
+
+[ext_resource type="PackedScene" path="res://art/models/metal_trash_can/metal_trash_can.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/waste_bin.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 0.8, 0.6)
+
+[node name="GarageTrashCan" type="StaticBody3D" unique_id=915843823]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("box_1")
+
+[node name="MetalTrashCan1" parent="." unique_id=601506682 instance=ExtResource("ext_1")]
+
+[node name="metal_trash_can_lid" parent="MetalTrashCan1" index="1" unique_id=490883241]
+visible = false
+
+[node name="metal_trash_can_rust" parent="MetalTrashCan1" index="4" unique_id=1166990718]
+visible = false
+
+[node name="metal_trash_can_rust_handle_left" parent="MetalTrashCan1" index="5" unique_id=1238482099]
+visible = false
+
+[node name="metal_trash_can_rust_handle_right" parent="MetalTrashCan1" index="6" unique_id=74980038]
+visible = false
+
+[node name="metal_trash_can_rust_lid" parent="MetalTrashCan1" index="7" unique_id=80960982]
+visible = false
+
+[editable path="MetalTrashCan1"]

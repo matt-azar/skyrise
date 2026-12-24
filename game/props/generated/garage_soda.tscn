@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1571eab6e83ee415c7d3b6c53d5dfb03 as 4c8643f6b2570f2683f4e15295efa8cb
+
+[ext_resource type="Script" path="res://game/props/basement/garage/soda.gd" id="ext_1"]
+
+[node name="GarageSoda" type="StaticBody3D" unique_id=20733506]
+script = ExtResource("ext_1")

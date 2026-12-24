@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6d55c859e8715351bc15405016ea0b64 as 964c136c89d594310953a0493a36d99e
+
+[ext_resource type="Script" path="res://game/props/basement/vault/shower.gd" id="ext_1"]
+
+[node name="VaultShower" type="StaticBody3D" unique_id=1035259096]
+script = ExtResource("ext_1")

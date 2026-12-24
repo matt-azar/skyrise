@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b86f52d3ca555a5f7ef7a440f3d1a3b9 as 71ad4664850d6704183b7c069b9dbeb8
+
+[ext_resource type="Script" path="res://game/props/basement/vault/coin_counter.gd" id="ext_1"]
+
+[node name="VaultCoinCounter" type="StaticBody3D" unique_id=1207568841]
+script = ExtResource("ext_1")
