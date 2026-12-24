@@ -69,6 +69,8 @@ func borrow(id: String) -> void:
 	await physics_frames(3)
 	await key(KEY_SPACE)
 	await wait_until(func() -> bool: return hands().item is LibVolume, 8.0, "the book back in the hand")
+	await wait_until(func() -> bool: return game.player.station == null and not game.player.frozen, 4.0, "the player to step back")
+	await settle()
 
 
 func is_home(id: String) -> bool:

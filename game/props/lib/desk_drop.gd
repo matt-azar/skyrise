@@ -8,7 +8,7 @@ var _flap: Node3D
 
 func _ready() -> void:
 	_flap = pivot(Vector3(0, 0.67, -0.026))
-	part(Ironwork.join([[Ironwork.box(Vector3(0.375, 0.125, 0.006), 0.002, "#b8924a r0.35 m0.55"), Vector3(0, -0.0625, 0)], [Ironwork.box(Vector3(0.12, 0.012, 0.014), 0.004, "#8a6a30 r0.35 m0.9"), Vector3(0, -0.108, 0.008)]]), Vector3.ZERO, _flap)
+	part(Ironwork.join([[Ironwork.box(Vector3(0.375, 0.125, 0.006), 0.002, "#b8924a r0.35 m0.55"), Vector3(0, -0.0625, 0)], [Ironwork.box(Vector3(0.12, 0.012, 0.014), 0.004, "#8a6a30 r0.35 m0.55"), Vector3(0, -0.108, 0.008)]]), Vector3.ZERO, _flap)
 	var cut := words("RETURNS", 0.045, Vector3(0, -0.055, 0.0036), Color("2a2010"), "serif_bold", _flap)
 	cut.shaded = true
 	words("AT ANY HOUR, FROM ANYONE", 0.017, Vector3(0, 0.402, -0.0325), Color("d9b566"), "serif_bold").shaded = true

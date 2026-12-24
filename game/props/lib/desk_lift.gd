@@ -60,7 +60,7 @@ func _ready() -> void:
 	words("BOOK LIFT", 0.062, Vector3(0, 0.842, 0.2885), Color("e0bd70"), "serif_bold").shaded = true
 	words("TO THE STACKS", 0.05, Vector3(0, 0.54, -0.303), Color("d9b566"), "serif_bold").rotation.y = PI
 	_door = live(_door_prompt, Vector3(0.62, 0.68, 0.06), Vector3(0, 0.4, 0.3), _use_doors)
-	live(_inside_prompt, Vector3(0.52, 0.5, 0.3), Vector3(0, 0.3, 0.12), _use_inside)
+	live(_inside_prompt, Vector3(0.52, 0.56, 0.06), Vector3(0, 0.38, 0.27), _use_inside)
 	live(func() -> String: return "Close the lift" if is_open else "", Vector3(0.05, 0.6, 0.3), Vector3(-0.33, 0.4, 0.42), func(_player: Player) -> void: show_open(false))
 	live(func() -> String: return "Pull the rope" if is_at == UP else "", Vector3(0.18, 1.0, 0.14), Vector3(0.45, 0.55, 0.1), func(_player: Player) -> void: pull())
 	var clock := Timer.new()

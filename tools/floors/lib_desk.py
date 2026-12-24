@@ -151,7 +151,7 @@ add("cart", cart, script="cart")
 # The card catalog. A bank is two cabinets wide, and its drawers are made by desk_catalog.gd.
 BW, COLS, ROWS, CW, RH, LOWEST = 2.6, 12, 6, .206, .163, .2
 bank = [hit(BW, 1.5, .46, 0, 0, 0), b(BW, .09, .48, 0, 0, 0, OAK_DARK, r=.008), b(BW, .05, .44, 0, .09, 0, OAK), b(BW, 1.12, .02, 0, .1, -.21, OAK_DARK), b(BW - .02, .085, .42, 0, 1.098, -.005, OAK), b(BW, .04, .5, 0, 1.18, .005, OAK, r=.012)]
-bank += [b(.02 if i not in (0, 6, 12) else .044, 1.06, .42, (i - 6) * CW, .13, -.01, OAK) for i in range(13)] + [b(BW - .02, .014, .42, 0, LOWEST - .081 + i * RH - .007, -.01, OAK) for i in range(ROWS + 1)]
+bank += [b(.02 if i not in (0, 6, 12) else .044, 1.06, .42, (i - 6) * CW, .13, -.01, OAK) for i in range(13)] + [b(BW - .02, .014, .42, 0, LOWEST - .081 + i * RH - .007, -.01, OAK) for i in range(ROWS + 1)] + [b(.05, 1.06, .435, sx * (BW / 2 - .025), .13, -.0, OAK) for sx in (-1, 1)]
 bank += [prism([[-.23, 0], [.25, 0], [.25, .03], [-.05, .2], [-.23, .2]], .03, sx * (BW / 2 - .015), 1.22, 0, OAK_DARK, turn=[0, -90, 0]) for sx in (-1, 1)]
 slope = math.degrees(math.atan2(.17, .3))
 bank += [b(BW - .02, .022, .37, 0, 1.31, .095, OAK, turn=[slope, 0, 0], r=.004), b(BW - .02, .025, .02, 0, 1.248, .245, BRASS, r=.004), b(BW - .02, .024, .2, 0, 1.41, -.14, OAK, r=.004), b(BW - .02, .2, .02, 0, 1.22, -.22, OAK_DARK)]

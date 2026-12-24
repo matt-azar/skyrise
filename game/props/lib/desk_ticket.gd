@@ -24,9 +24,9 @@ func _ready() -> void:
 	sheet_of(_sheet, LibDeskTicketFace.SIZE, Vector3.ZERO, _lying).rotation.x = -PI / 2.0
 	_lying.rotation.y = 0.06
 	_pen = pivot(Vector3(0.24, 0.075, -0.19))
-	part(Ironwork.join([[Ironwork.rod(Vector3.ZERO, Vector3(0.03, 0.15, -0.03), 0.0035, "#1c1a18 r0.35"), Vector3.ZERO], [Ironwork.rod(Vector3(0, -0.03, 0), Vector3.ZERO, 0.0018, "#c39a4a r0.3 m0.9", 5), Vector3.ZERO]]), Vector3.ZERO, _pen)
+	part(Ironwork.join([[Ironwork.rod(Vector3.ZERO, Vector3(0.03, 0.15, -0.03), 0.0035, "#1c1a18 r0.35"), Vector3.ZERO], [Ironwork.rod(Vector3(0, -0.03, 0), Vector3.ZERO, 0.0018, "#c39a4a r0.3 m0.6", 5), Vector3.ZERO]]), Vector3.ZERO, _pen)
 	live(_prompt, Vector3(0.6, 0.12, 0.42), Vector3(0, 0.05, 0), _use)
-	_station = station("Reader’s ticket", HINT, Vector3.ONE * 0.02, Vector3(0, 0.02, 0.05), Vector3(0, 0.36, 0.2), LYING + Vector3(0, 0, 0.005))
+	_station = station("Reader’s ticket", HINT, Vector3.ONE * 0.02, Vector3(0, 0.02, 0.05), Vector3(0, 0.29, 0.16), LYING + Vector3(0, 0, 0.005))
 	_station.collision_layer = 0
 	_station.field_of_view = 42.0
 	_station.began.connect(_begin)

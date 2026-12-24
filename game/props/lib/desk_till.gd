@@ -36,9 +36,9 @@ func _ready() -> void:
 			keys.append([Ironwork.spun([Vector2(0, 0), Vector2(0.004, 0), Vector2(0.004, 0.02), Vector2(0.0135, 0.022), Vector2(0.0135, 0.027), Vector2(0, 0.029)] as Array[Vector2], "#e8e0cc r0.35" if row < 2 else "#22355c r0.35", 12), Transform3D(Basis(Vector3.RIGHT, 0.72), at)])
 	part(Ironwork.join(keys), Vector3.ZERO)
 	_sum = words("0 ¢", 0.07, FACE, Color("efe4c8"), "serif_bold")
-	live(func() -> String: return "" if is_busy or is_open else "Ring up a fine", Vector3(0.48, 0.42, 0.4), Vector3(0, 0.33, 0), _ring_up)
-	live(func() -> String: return "" if is_busy or not is_open else "Pay two cents", Vector3(0.42, 0.1, 0.32), Vector3(0, 0.06, 0.3), _pay)
-	live(func() -> String: return "" if is_busy or not is_open else "Close the drawer", Vector3(0.48, 0.42, 0.36), Vector3(0, 0.35, -0.02), func(_player: Player) -> void: _open(false))
+	live(func() -> String: return "" if is_busy or is_open else "Ring up a fine", Vector3(0.5, 0.44, 0.46), Vector3(0, 0.33, 0), _ring_up)
+	live(func() -> String: return "" if is_busy or not is_open else "Pay two cents", Vector3(0.42, 0.12, 0.3), Vector3(0, 0.07, 0.36), _pay)
+	live(func() -> String: return "" if is_busy or not is_open else "Close the drawer", Vector3(0.5, 0.42, 0.46), Vector3(0, 0.35, 0), func(_player: Player) -> void: _open(false))
 	_show_coins()
 
 

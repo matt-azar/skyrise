@@ -101,8 +101,8 @@ func plain(head: String) -> String:
 
 ## As it is filed: small letters only, without the marks over them.
 func sorted_as(head: String) -> String:
-	const FROM := "àáâäãåçèéêëìíîïñòóôöõøùúûüýœæ’'"
-	const TO := "aaaaaaceeeeiiiinoooooouuuuyoa  "
+	const FROM := "àáâäãåçèéêëìíîïñòóôöõøùúûüýœæčšžř"
+	const TO := "aaaaaaceeeeiiiinoooooouuuuyoaczsr"
 	var text := plain(head).to_lower()
 	var filed := ""
 	for letter: String in text:

@@ -20,7 +20,7 @@ func _ready() -> void:
 		var take := handle("", Vector3(0.075, 0.26, 0.2), slot(i) + Vector3(0, 0.13, 0), _take.bind(i))
 		take.collision_layer = 0
 		_handles.append(take)
-	live(func() -> String: return "Leave %s on the cart" % carried_book().title if carried_book() != null and _slots.has(null) else "", Vector3(0.86, 0.12, 0.4), Vector3(0, 0.86, 0), _leave)
+	live(func() -> String: return "Leave %s on the cart" % carried_book().title if carried_book() != null and _slots.has(null) else "", Vector3(0.92, 0.1, 0.5), Vector3(0, 0.9, 0), _leave)
 	var clock := Timer.new()
 	clock.wait_time = 1.5
 	clock.autostart = true
