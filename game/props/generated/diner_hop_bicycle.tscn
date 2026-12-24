@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from dbfc6eb0573b8d3968e337702f227ab2 as 52e153fa878dadcefaa95cf86092ec37
+
+[ext_resource type="Script" path="res://game/props/diner/hop_bicycle.gd" id="ext_1"]
+
+[node name="DinerHopBicycle" type="StaticBody3D" unique_id=1282453352]
+script = ExtResource("ext_1")

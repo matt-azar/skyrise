@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 398c551eed4a1573df0bff80ebf2906c as b21693f96fd434d7e45ccda5dd669c9f
+
+[ext_resource type="Script" path="res://game/props/diner/counter_doughnuts.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.24, 0.12, 0.24)
+
+[node name="DinerCounterDoughnuts" type="StaticBody3D" unique_id=1061508007]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("box_1")

@@ -273,11 +273,12 @@ def pico():
 MODELS = {"coupe": coupe, "fins": fins, "boxy": boxy, "taxi": lambda: boxy("taxi", True), "wagon": wagon, "pickup": pickup, "van": van, "pico": pico}
 
 
-if __name__ == "__main__":
+def write(models, wanted=()):
+    """Builds the models, or those that are wanted. tools/diner/cars.py uses this too."""
     out = ROOT / "data/garage/models.json"
     known = json.loads(out.read_text()) if out.exists() else {}
-    for name, build in MODELS.items():
-        if sys.argv[1:] and name not in sys.argv[1:]: continue
+    for name, build in models.items():
+        if wanted and name not in wanted: continue
         car, spec, wheels, wheel_node = build()
         write_glb(ROOT / f"art/models/garage_cars/{name}.glb", {"Body": car.body, "Glass": car.glass, "Wheel": wheels, "Steering": wheel_node})
         k = car.k
@@ -288,3 +289,7 @@ if __name__ == "__main__":
         print(name, car.body.count(), car.glass.count(), wheels.count(), wheel_node.count(), "triangles")
     out.parent.mkdir(exist_ok=True)
     out.write_text("{\n" + ",\n".join(f'  "{n}": {json.dumps(s)}' for n, s in sorted(known.items())) + "\n}\n")
+
+
+if __name__ == "__main__":
+    write(MODELS, sys.argv[1:])

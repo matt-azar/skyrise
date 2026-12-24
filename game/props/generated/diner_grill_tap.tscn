@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4a396b702593ed492e05657ad52765b2 as 2f77688535678cc564ec9cc52c509135
+
+[ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
+
+[node name="DinerGrillTap" type="StaticBody3D" unique_id=640261061]
+script = ExtResource("ext_1")
