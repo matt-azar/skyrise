@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/bronze_whale_statue/bronze_whale_statue.gltf" id="ext_1"]
+
+[node name="LibraryWhale" type="StaticBody3D" unique_id=321648346]
+
+[node name="BronzeWhaleStatue0" parent="." unique_id=1378866761 instance=ExtResource("ext_1")]
+transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0, 0, 0)
