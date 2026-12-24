@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d829cb39714518708639d5ddd83eed8f as f8707b5875d577782ebfe9ab3f802f5c
 
 [ext_resource type="Script" path="res://game/props/reststop/switches.gd" id="ext_1"]
 

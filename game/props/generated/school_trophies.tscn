@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b536b462db8dffb7fc5ce8ea75b59a53 as a2fbff01c12f293a80abed4554fdbac3
 
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/school/trophies.gd" id="ext_2"]

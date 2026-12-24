@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 45dfa7626fd46c1004de896be9c929c0 as 86a794707eaf2cc7ea3a697e604895f6
 
 [ext_resource type="Script" path="res://game/props/yellow/brick_door.gd" id="ext_1"]
 

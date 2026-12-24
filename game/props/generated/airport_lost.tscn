@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 35467fcbad36952f7a43bcaec51c85d3 as 57a599ada75c2fb0feb18dfa00662177
 
 [ext_resource type="Script" path="res://game/props/airport/airport_lost.gd" id="ext_1"]
 

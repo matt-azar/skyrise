@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from e2641345ba67edde6c86dcfb6f4eba43 as b25d1e5c22c6b193a129d15a0a5de2fe
 
 [ext_resource type="Script" path="res://game/props/suburb/tree.gd" id="ext_1"]
 

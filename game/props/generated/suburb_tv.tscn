@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from dabcda5e50ef58684d37a63a8e5cca86 as 42b4d7287e6256fcc54dd1a7ad92f03a
 
 [ext_resource type="Script" path="res://game/props/suburb/television.gd" id="ext_1"]
 

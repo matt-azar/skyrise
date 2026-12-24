@@ -179,6 +179,19 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
 - Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
 
+## Liminal floors
+
+Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not the JSON, run it, then `scripts/generate`. Scripts are in `game/props/<id>/`, sounds in `tools/audio/<id>.py`. Change things only when nobody can see them; each floor has its own check for that.
+
+- Every endless stretch jumps the player back over identical bays, so anything added there must repeat too: `yellow` corridor (four alike turns), `airport` jet bridge and carousel 3, `school` North Hall (every 2.4 m), `reststop` road (every 4 m past x = ±12), `waiting` corridor (every 3.6 m, lit by `corridor.gdshader`).
+- `yellow` (13): `yellow_plan.py` has the walls and movable panels, and `yellow.py --check` proves every arrangement leaves a way out. `YellowLight`'s own map lights it, so use `yellow_*` materials or plain paint, and call `YellowLook.convert_all` on things made later.
+- `airport` (40, 41): board text is in `data/airport/flights.json`, suitcases in `cases.json`. `Airport.of(node)` holds `memory`, `news` and `announce(line)`. `tools/airport/art.py` draws signs.
+- `school` (42, 43): pictures come from `tools/school/pictures.py` and are shown with `school_papers`. `School.of(node)` holds the clock, bells and `memory`. Locker codes are in `data/school/lockers.json`.
+- `suburb` (70, 71): don't bake it, because its light is live and the hour changes. `house()` in `suburb.py` writes both houses. `SuburbTown.of(node)` holds the hour, lamps and `memory`. `SuburbStill` joins parts at load, so keep a part in a script variable if it moves.
+- `reststop` (72, 73): `RestStop.of(node)` holds the night, quarters and `memory`. Wet ground mirrors its `LAMPS` list, so move a lamp in both places.
+- `waiting` (74): `WaitingBureau` in `floor.tscn` holds the errand. Its forms, clerks and drawers are in `data/waiting.json`.
+- `liminal_balloon` is on all six. Its `spots` are `[x, z, storey]`, and `tests/test_liminal.gd` checks there is room at each.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 15e80ead61ea0a506baad73ce08cc362 as 449e8631b8346e67239f41f65daa0a0c
 
 [ext_resource type="Script" path="res://game/props/suburb/tape.gd" id="ext_1"]
 

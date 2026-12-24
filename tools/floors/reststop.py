@@ -379,6 +379,7 @@ lights = [
     Lt("bath201", -17.6, -4.9, 2.57, (.9, .3), .8, 4, FLUO), Lt("bath202", -13.2, -4.9, 2.57, (.9, .3), .8, 4, FLUO))
 
 wprops("reststop", props)
+placed.append({"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[18.8, -5.2, 0], [-2.8, 0.7, 0], [8.5, -4.4, 0], [-19.4, -5.4, 0], [-19.5, -3.1, 1]]}})
 wfloor("reststop", 3.75, rooms, walls, placed, lights, wells=wells, stairs=flight, landings=tops, rails=rails)
 stop(72, "Exit 72", "reststop")
 stop(73, "Halfway Motel", "reststop", 1)

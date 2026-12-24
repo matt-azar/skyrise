@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 13f8e08a91f5245aefcf538dad5764a2 as 05fca41bd7ce0f88c89e6ba98e96bc79
 
 [ext_resource type="Material" path="res://art/materials/airport_aluminum.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

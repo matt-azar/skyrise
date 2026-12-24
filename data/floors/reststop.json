@@ -228,7 +228,8 @@
     {"id": "roof_vent", "kind": "reststop_vent", "at": [17.6, -4], "storey": 1},
     {"id": "roof_vent2", "kind": "reststop_vent", "at": [11.2, -4.6], "storey": 1},
     {"id": "antenna", "kind": "reststop_antenna", "at": [15.4, -5.2], "yaw": 25, "storey": 1},
-    {"id": "roof_picnic", "kind": "reststop_side_table", "at": [13.1, 1.5], "scale": 0.7, "storey": 1}
+    {"id": "roof_picnic", "kind": "reststop_side_table", "at": [13.1, 1.5], "scale": 0.7, "storey": 1},
+    {"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[18.8, -5.2, 0], [-2.8, 0.7, 0], [8.5, -4.4, 0], [-19.4, -5.4, 0], [-19.5, -3.1, 1]]}}
   ],
   "lights": [
     {"id": "canopy_west", "at": [-1.8, 6.3], "y": 4.15, "size": [1.2, 0.3], "energy": 2.6, "range": 11, "color": "#e8f4ff", "panel": false, "spot": 68, "pitch": -90},

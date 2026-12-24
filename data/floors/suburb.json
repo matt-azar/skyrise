@@ -376,7 +376,8 @@
     {"id": "back_light_3", "kind": "suburb_light", "at": [0.5, 14.3], "set": {"lamp_id": "gallery_3", "bare": true, "kept": true, "height": 3.1, "energy": 1.3, "reach": 6.0, "switch_at": [0.5, 1.2, 0.54], "switch_yaw": 180}, "storey": 1},
     {"id": "back_light_4", "kind": "suburb_light", "at": [9, 14.3], "set": {"lamp_id": "gallery_4", "bare": true, "kept": true, "height": 3.1, "energy": 1.3, "reach": 6.0, "switch_at": [0.5, 1.2, 0.54], "switch_yaw": 180}, "storey": 1},
     {"id": "back_light_5", "kind": "suburb_light", "at": [17.2, 14.3], "set": {"lamp_id": "gallery_5", "bare": true, "kept": true, "height": 3.1, "energy": 1.3, "reach": 6.0, "switch_at": [0.5, 1.2, 0.54], "switch_yaw": 180}, "storey": 1},
-    {"id": "back_words", "kind": "suburb_label", "at": [0, 13.67], "set": {"lines": [["SKY 1 OF 9", 0.22, -15.5, 1.7, 0.004, "#1d1d1f"], ["SKY 5 OF 9", 0.22, 2.2, 1.7, 0.004, "#1d1d1f"], ["SKY 9 OF 9", 0.22, 15.6, 1.7, 0.004, "#1d1d1f"], ["EVENING SIDE", 0.14, -10.5, 1.8, 0.004, "#1d1d1f"], ["THIS WAY UP", 0.14, 10.6, 1.8, 0.004, "#1d1d1f"], ["DO NOT KNOCK", 0.09, 4.4, 1.35, 0.004, "#1d1d1f"]]}, "storey": 1}
+    {"id": "back_words", "kind": "suburb_label", "at": [0, 13.67], "set": {"lines": [["SKY 1 OF 9", 0.22, -15.5, 1.7, 0.004, "#1d1d1f"], ["SKY 5 OF 9", 0.22, 2.2, 1.7, 0.004, "#1d1d1f"], ["SKY 9 OF 9", 0.22, 15.6, 1.7, 0.004, "#1d1d1f"], ["EVENING SIDE", 0.14, -10.5, 1.8, 0.004, "#1d1d1f"], ["THIS WAY UP", 0.14, 10.6, 1.8, 0.004, "#1d1d1f"], ["DO NOT KNOCK", 0.09, 4.4, 1.35, 0.004, "#1d1d1f"]]}, "storey": 1},
+    {"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[4.9, -2, 0], [-14.4, 6.2, 0], [6.2, 2.1, 0], [12.2, 12.6, 1], [10, 14.3, 1]]}}
   ],
   "lights": [
   ],

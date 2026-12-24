@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a6877450e41647bf30d0aa14f5ec7ac3 as a0e8518b086e20c5a8077e3a1504e80c
 
 [ext_resource type="Script" path="res://game/props/reststop/telescope.gd" id="ext_1"]
 

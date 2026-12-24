@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c8179f19ce5f31eca69adf725804dd3c as e5d6a8980555e185cc0e60b797c37704
 
 [ext_resource type="Material" path="res://art/materials/suburb_concrete.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/suburb_ply.tres" id="ext_2"]

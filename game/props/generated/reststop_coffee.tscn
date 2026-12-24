@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from fdb22255ecd480db45d795fbed225f08 as 012f6d0ca6da288ec5ee586f2c45eca7
 
 [ext_resource type="Script" path="res://game/props/reststop/coffee.gd" id="ext_1"]
 

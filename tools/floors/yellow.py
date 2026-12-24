@@ -158,6 +158,7 @@ wprops("yellow", props)
 lights = [Lt(f"tube{i}", f["places"][0][0], f["places"][0][1], 2.45, (1.2, 0.6), 0.36 * f["level"], 4.6, "#fff2cc", panel=False) for i, f in enumerate(fixtures) if f["level"]]
 lights.append(Lt("quiet", 19.1, -13.9, 1.5, (0.2, 0.2), 0.5, 5, "#ffbf78", panel=False))
 
+things.append({"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-18.9, 14.2, 0], [6.3, -2.3, 0], [19.2, 8.3, 0], [-11.4, -11.2, 0], [19.2, -3.7, 0]]}})
 wfloor("yellow", plan.HEIGHT, rooms, walls, things, lights, baseboard="yellow_base")
 
 table = lambda x, z, w, d: [round(x - w / 2, 3), round(z - d / 2, 3), w, d]

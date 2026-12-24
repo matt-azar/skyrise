@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1c4418f5215952f9232b8c0228993367 as 17266962045dbf005294a0942fd3327c
 
 [ext_resource type="Script" path="res://game/props/reststop/dish.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 07bf5c12ab13de026d65e0a2bb7313f4 as afedec8ee10a8b553b187c9892c75e9b
 
 [sub_resource type="StandardMaterial3D" id="paint_038a49bc55"]
 resource_name = "#c4ccca r0.7"

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b41dfdd4c159044a11905408e9d9d5de as c8864f0a49cd2aea90121788b719d135
 
 [ext_resource type="Material" path="res://art/materials/waiting_laminate.tres" id="ext_1"]
 

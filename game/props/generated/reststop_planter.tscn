@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6781aedf644ae24bd25f1ec8e7089acb as 0c5e9dad35db71a7072d11a11dff22ca
 
 [ext_resource type="Material" path="res://art/materials/reststop_concrete.tres" id="ext_1"]
 

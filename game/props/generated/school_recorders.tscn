@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 120fda404939ede956de2a62368d60ed as 33c6a7261c29e8c4d2e0e6cd29da8e73
 
 [ext_resource type="Script" path="res://game/props/school/recorders.gd" id="ext_1"]
 

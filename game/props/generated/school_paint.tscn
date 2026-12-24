@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 8c66e26b1ae3cbec47752217ec0794f7 as 43a7699760cb3ce12a7d2a42a161545d
 
 [ext_resource type="Script" path="res://game/props/school/board.gd" id="ext_1"]
 

@@ -1,0 +1,6 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "liminal_balloon": {"script": "res://game/props/liminal/balloon.gd", "boxes": []}
+  }
+}

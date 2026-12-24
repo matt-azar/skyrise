@@ -290,7 +290,8 @@
     {"id": "rope_35", "kind": "waiting_belt", "at": [-4.6, -0.6], "yaw": 90, "set": {"reach": 1.15}},
     {"id": "rope_36", "kind": "waiting_belt", "at": [-4.6, -1.75], "yaw": 90, "set": {"reach": 1.15}},
     {"id": "rope_37", "kind": "waiting_belt", "at": [-4.6, 0.55], "set": {"reach": 1.42}},
-    {"id": "rope_38", "kind": "waiting_belt", "at": [-4.6, -0.6], "set": {"reach": 1.42}}
+    {"id": "rope_38", "kind": "waiting_belt", "at": [-4.6, -0.6], "set": {"reach": 1.42}},
+    {"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-17, 3, 0], [17.5, -4, 0], [13, -8.5, 0], [3, -12, 0], [9, 13.8, 0]]}}
   ],
   "lights": [
     {"id": "skylight_lights", "at": [-8, 4.6], "y": 2.3, "size": [1, 1], "energy": 0.62, "range": 8.5, "color": "#f4f1dc", "panel": false, "repeat": {"count": [5, 1], "step": [4, 0]}},

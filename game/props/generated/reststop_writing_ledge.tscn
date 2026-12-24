@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from fdd0aca1c5ceae84804f68b30d485a95 as d5cc05c820667a187ea3456e00c60f68
 
 [ext_resource type="Script" path="res://game/props/reststop/writing_ledge.gd" id="ext_1"]
 

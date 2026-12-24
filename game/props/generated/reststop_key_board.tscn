@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 23583c4dd12e359be9ba5cbc309e7eb0 as 059b14e8c7de01f8b92535bbe8621c59
 
 [ext_resource type="Script" path="res://game/props/reststop/key_board.gd" id="ext_1"]
 

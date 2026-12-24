@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 37b3f81895f37bb19b2e34334ed200bd as ddb5a58865bcace0ce02417933fd0858
 
 [ext_resource type="Script" path="res://game/props/suburb/drawers.gd" id="ext_1"]
 

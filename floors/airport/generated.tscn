@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from fb3139cf077b55a28cf534cb1c73016d as d8e51527adfb02c9f81c76293ea374d9
 
 [ext_resource type="Material" path="res://art/materials/airport_aluminum.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/airport_bridge.tres" id="ext_2"]
@@ -60,6 +61,7 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/airport_vending.tscn" id="ext_58"]
 [ext_resource type="PackedScene" path="res://game/props/generated/airport_walkway.tscn" id="ext_59"]
 [ext_resource type="PackedScene" path="res://game/props/generated/airport_xray.tscn" id="ext_60"]
+[ext_resource type="PackedScene" path="res://game/props/generated/liminal_balloon.tscn" id="ext_61"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(527, 410)
@@ -2908,6 +2910,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.6
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1, 5.35, 0.1)
 lines = ["phone_2", "phone_6"]
 paged = true
+
+[node name="LiminalBalloon" parent="Props" unique_id=570815797 instance=ExtResource("ext_61")]
+spots = [[-19.3, 14.3, 1.0], [19.3, 8.8, 1.0], [-8.7, -14.3, 1.0], [19.3, 2.0, 0.0], [-19.3, -14.3, 0.0]]
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

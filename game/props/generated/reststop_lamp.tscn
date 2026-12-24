@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d974d898c7a477f5209fb7e1a93c272a as d5dd0d6b991b8e98a0919eb3fa786143
 
 [ext_resource type="Script" path="res://game/props/reststop/lamp.gd" id="ext_1"]
 

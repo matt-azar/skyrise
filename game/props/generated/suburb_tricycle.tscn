@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1a613a29d6843c91f2f5b51178f5c248 as 88b0ef27b43ec00ec2654fb904defd9b
 
 [ext_resource type="Script" path="res://game/props/suburb/tricycle.gd" id="ext_1"]
 

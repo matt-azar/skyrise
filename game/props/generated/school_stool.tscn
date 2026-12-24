@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 37c0944966a917eb62fa1bf307d8838e as 4f22c08edc048401210254048a5c5d0e
 
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

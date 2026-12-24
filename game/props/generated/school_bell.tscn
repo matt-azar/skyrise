@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from de5e028013217b3b583b0e509b628ba2 as 0126fdd7d42a409f80af4f88e9317149
 
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/school/bell.gd" id="ext_2"]

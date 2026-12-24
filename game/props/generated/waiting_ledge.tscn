@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 75e4a09f0a7e5f65c05c9df4f15aa299 as a4bfc071f1beb898da89fb446a3917a3
 
 [ext_resource type="Material" path="res://art/materials/waiting_laminate.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/waiting/ledge.gd" id="ext_2"]

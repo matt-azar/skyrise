@@ -328,6 +328,7 @@ def floor():
         Lt("quiet_light", 4.9, .4, 2.88, (.3, .3), .16, 4, "#ffdcae", "airport_cove"))
     # The bridge's lamps are in pairs about its middle, so both ends match.
     lights += on(1, Lt("bridge_light", 18.75, -12.18, 2.3, (.1, .1), .36, 5, "#e6f2ea", panel=False, rep=(1, 4, 0, 3.72)))
+    p.append({"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-19.3, 14.3, 1], [19.3, 8.8, 1], [-8.7, -14.3, 1], [19.3, 2, 0], [-19.3, -14.3, 0]]}})
     wfloor("airport", HIGH, rooms, walls, p, lights, "airport_rubber", wells=wells, stairs=flights, rails=rails)
     stop(40, "Baggage Claim", "airport")
     stop(41, "Concourse D", "airport", 1)

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from e375223373cf8bee523aeff492183811 as 983cf6e65f66c916cac731643d312e0c
 
 [ext_resource type="Script" path="res://game/props/school/polisher.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from fb6b9bab88bcc3b62df57b6d0527f854 as fdc3c02f773642b685b712b494690a8b
 
 [ext_resource type="Script" path="res://game/props/suburb/lantern.gd" id="ext_1"]
 

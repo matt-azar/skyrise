@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4661d4f52e8b44a5d445b25aff66bc83 as 34b338e7abf5c264e516c27376119159
 
 [ext_resource type="Material" path="res://art/materials/suburb_oak.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

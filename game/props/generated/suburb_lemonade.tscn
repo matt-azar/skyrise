@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1c592d9c29854b849079993bbe942eed as c988730a1d874f58a6d9f7aef81a0ba6
 
 [ext_resource type="Material" path="res://art/materials/suburb_stud.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/suburb/lemonade.gd" id="ext_2"]

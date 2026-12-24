@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2190a6cf73311f3f077a5fcc5e58826a as 222cd8b9263410bc3e9d2ef344c3dbd7
 
 [ext_resource type="Script" path="res://game/props/yellow/suite_sign.gd" id="ext_1"]
 

@@ -183,7 +183,8 @@
     {"id": "carry_on_rules", "kind": "document", "at": [-8.12, -5.6], "y": 1.6, "yaw": -90, "set": {"text": "airport/carry_on", "standing": true, "fixed": true}, "storey": 1},
     {"id": "seats_checkin", "kind": "airport_seats", "at": [-19.3, -5.4], "yaw": 90, "storey": 1},
     {"id": "seats_checkin_b", "kind": "airport_seats", "at": [-8.65, -9.6], "yaw": -90, "storey": 1},
-    {"id": "phone_checkin", "kind": "airport_phone", "at": [-8.1, 0.1], "y": 1.35, "yaw": -90, "set": {"paged": true, "lines": ["phone_2", "phone_6"]}, "storey": 1}
+    {"id": "phone_checkin", "kind": "airport_phone", "at": [-8.1, 0.1], "y": 1.35, "yaw": -90, "set": {"paged": true, "lines": ["phone_2", "phone_6"]}, "storey": 1},
+    {"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-19.3, 14.3, 1], [19.3, 8.8, 1], [-8.7, -14.3, 1], [19.3, 2, 0], [-19.3, -14.3, 0]]}}
   ],
   "lights": [
     {"id": "claim_cove", "at": [-17.4, 4.4], "y": 2.98, "size": [3.4, 0.22], "energy": 0.6, "range": 7.5, "color": "#fff1da", "material": "airport_cove", "repeat": {"count": [6, 1], "step": [7, 0]}},

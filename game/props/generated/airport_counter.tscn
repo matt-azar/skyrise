@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f857e4f941ea753527c6f736a82ca6cd as a0568a1738b7eddbb8fd90ef84af007a
 
 [sub_resource type="StandardMaterial3D" id="paint_9ee57cdd49"]
 resource_name = "#cfcabb r0.55"

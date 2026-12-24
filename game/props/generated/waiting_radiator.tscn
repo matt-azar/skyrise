@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 90cc51c4e3a8ffdf28605e9479ee0a3a as 1b62bb1d3fe6a031192982ae923baaf3
 
 [ext_resource type="Script" path="res://game/props/waiting/radiator.gd" id="ext_1"]
 

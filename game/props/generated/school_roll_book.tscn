@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 55511b5c9896260dddec0402394081e4 as 50f6b4e5fec959398c1b0cfb3dfae606
 
 [ext_resource type="Script" path="res://game/props/school/roll_book.gd" id="ext_1"]
 

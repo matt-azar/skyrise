@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 6867f9de41cf35ab6271918dd12e4a67 as 3eff634acf0c5c23ea00c494d4932328
 
 [ext_resource type="Script" path="res://game/props/waiting/backdrop.gd" id="ext_1"]
 

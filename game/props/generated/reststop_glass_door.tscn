@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from b904d6b3a1a0bfa21535300b2fda3548 as 45327f4e2e188906d9424cc287fdaf1a
 
 [ext_resource type="Script" path="res://game/props/reststop/room_door.gd" id="ext_1"]
 

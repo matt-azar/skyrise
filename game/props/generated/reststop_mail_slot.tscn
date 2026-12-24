@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 6ea2a7e43290940b8e0959af43cb785c as db62add0d822fc17ece9b9c01104b18b
 
 [ext_resource type="Script" path="res://game/props/reststop/mail_slot.gd" id="ext_1"]
 

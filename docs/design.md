@@ -23,6 +23,12 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 11 | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
 | 12 | Grand hotel, The Evenholm (four stories) | Check in, keys, room service cooked and delivered, a switchboard shift, chess, cocktails, blackjack and roulette, a waltz, thirteen guests' rooms |
 | 13 | TV studio, two storeys | Read the news, work cameras, switch the show, light the set, win a quiz, puppets, sound effects, tapes, a satellite dish |
+| 14 | The thirteenth floor | Unlet yellow rooms that rearrange behind you, a surveyor's case, a wallpaper book, a guided tour on tape, an endless corridor |
+| 15 | Concourse D (two stories) | Split-flap board, moving walkways, baggage carousel and cases to open, X-ray, gate microphones, a flight back to its own gate |
+| 16 | Harrow Pond Elementary (two stories) | Bells, locker combinations, chalkboards, projectors and filmstrips, music and art rooms, paper planes, the North Hall |
+| 17 | Evening Acres (two stories) | A street of model homes: doorbells, mail, lemonade, mowing, telephones between houses, and the switches behind the sky |
+| 18 | Exit 72, a rest stop (two stories) | A car and its radio, a store, laundry, motel rooms and keys, a phone booth, a road that comes back |
+| 19 | Bureau of Pending Matters | Take a number and see your matter through forms, stamps and windows; clerks' offices, an endless corridor |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 
@@ -44,6 +50,12 @@ Each floor has one look, and new things on it keep to that.
 |---|---|
 | Lobby | A grand 1970s corporate lobby: grey stone, travertine, walnut, brass and cognac leather, with deep green as the accent |
 | Corporate office | Halvorsen Tate, a comfortable firm in decline: navy carpet, warm white walls, walnut slats, black leather, with amber as the accent |
+| The thirteenth floor | Office space that never had a tenant: aged yellow striped wallpaper, damp tan carpet, stained drop ceiling, even humming light, one warm lamp |
+| Concourse D | Speckled terrazzo, dark green confetti carpet, black vinyl seats, off-white panels, yellow and black signs, dim cove light |
+| Harrow Pond Elementary | Cream over seafoam block, green and cream checked vinyl, ochre lockers, maple, every other tube lit, amber frosted windows |
+| Evening Acres | Pastel model homes, too-green turf, a painted sunset with seams, worklights for a sun |
+| Exit 72 | Black, cold white, turquoise and sodium orange: wet asphalt, stucco and neon, pools of light in fog |
+| Bureau of Pending Matters | Municipal, 1970s to 90s: orange and teal molded chairs, wood-grain laminate, beige vinyl, a luminous ceiling |
 
 ## How it fits together
 
@@ -74,6 +86,15 @@ Each floor has one look, and new things on it keep to that.
 **The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
 
 **The radio station.** Halflight 108.3 (level 52) sits just past the end of the dial: walnut, burnt orange, cream and teal, about 1975. `RadioAir` is the station's one signal, with five channels, a desk, a carrier and a monitor in every room, so a record, a caller, a radio play or a theremin all go out the same way. The host, Del Marrow, is only ever a recorded voice, and fills any silence longer than 50 seconds. IVY turns up in the logs and requests, and line 4 was never connected.
+
+**The liminal floors.** Six places built for many people, at the hour nobody is there. Everything runs, nothing is wrong, and nothing changes while the player looks. Each has a stretch that goes on for as long as you walk it, made by carrying the player back over identical bays with `Player.carry`, and turning around always finds the way out. One red balloon (`LiminalBalloon`) is already on whichever of them you visit. It is a little smaller each time, and it can be taken along.
+
+- **The thirteenth floor** (13) was fitted out and never let. The hum never stops except in one room. Walls, lights and suite numbers change only behind the player's back, and there is always a way to the elevator. A guest book, a phone and a surveyor's case suggest others have been measuring it.
+- **Concourse D** (40 and 41) is an airport with no other concourses, at 3:40 in the morning: baggage claim below, a 40 m concourse above. The signs point at each other, and the one flight you can board brings you back to its own gate.
+- **Harrow Pond Elementary** (42 and 43) is a school on the evening of the last day before summer, which seems to have happened more than once. Every child's drawing shows the same hallway. The office clock runs from 3:00 to 3:06 and starts again. Clues lead to the North Hall, best walked backward, and to a seat in Room 27.
+- **Evening Acres** (70 and 71) is a cul-de-sac of model homes built indoors under a painted sky, always ten to seven. Two houses open and are the same house, turned around. All the mail is for one person. Upstairs in No. 6 a plain door leads behind the sky, where the hour is set.
+- **Exit 72** (72 and 73) is an all-night highway rest stop, always 2:41 a.m. Three pumps and a car stand under one white canopy, with a store, a laundry and the Halfway Motel around it. The road runs both ways into fog and comes back here.
+- **The Bureau of Pending Matters** (74) is a waiting room where nobody is ahead of you, with clerks who are only voices. Your matter can be stated, photographed, approved, denied and left pending, then kept in a small dry drawer until you want it.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

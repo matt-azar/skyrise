@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e1494bbaefb7ca175ca8ff36fb150031 as 255d568bcbd730806c98b50220a2e8a6
 
 [ext_resource type="Script" path="res://game/props/waiting/plant.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c77f047565d90febfef252d42ca65c65 as 5cd3a9790da8a15aca1bf4edff35f09a
 
 [ext_resource type="Script" path="res://game/props/reststop/postcards.gd" id="ext_1"]
 

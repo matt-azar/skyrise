@@ -468,7 +468,8 @@
     {"id": "room_23_light_off_2_1", "kind": "school_tube_off", "at": [13.5, 7.4], "y": 3.5, "storey": 1},
     {"id": "room_23_light_off_2_2", "kind": "school_tube_off", "at": [13.5, 11.8], "y": 3.5, "storey": 1},
     {"id": "room_23_light_off_3_1", "kind": "school_tube_off", "at": [17.4, 7.4], "y": 3.5, "storey": 1},
-    {"id": "room_23_light_off_3_2", "kind": "school_tube_off", "at": [17.4, 11.8], "y": 3.5, "storey": 1}
+    {"id": "room_23_light_off_3_2", "kind": "school_tube_off", "at": [17.4, 11.8], "y": 3.5, "storey": 1},
+    {"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-19.3, 4.3, 0], [6.7, -14.3, 0], [19.2, 14.2, 0], [-8.4, 0.9, 1], [-19.3, -14.3, 1]]}}
   ],
   "lights": [
     {"id": "hall_light_2_1", "at": [-15.6, 3.1], "y": 3.3, "size": [1.2, 0.3], "energy": 0.8, "range": 7.0, "color": "#f3f6e2"},

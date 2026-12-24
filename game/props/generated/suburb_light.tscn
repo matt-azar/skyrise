@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from f4313d2ff5f6e6ce672a0dcf50a6eb6a as 7af8c178ef393b88042145483a9b7d4e
 
 [ext_resource type="Script" path="res://game/props/suburb/light.gd" id="ext_1"]
 

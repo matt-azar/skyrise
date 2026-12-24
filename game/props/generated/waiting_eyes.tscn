@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f92ffe1031535ac68011a560567a0df9 as e4f3a50af5a0fc287a743ee08724513d
 
 [ext_resource type="Script" path="res://game/props/waiting/eyes.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ac7b07d73aeaae6730d13c4232201b69 as 1914c6077d421a0f67b4cb9ddcb1d634
 
 [ext_resource type="Material" path="res://art/materials/airport_aluminum.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/airport_vinyl.tres" id="ext_2"]

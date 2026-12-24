@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3eadead6f8359612615b3bc2111ab157 as b71f5c05142dd09e42c73e47667b15b1
 
 [ext_resource type="Material" path="res://art/materials/suburb_stud.tres" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 92da2f28bd3c9180186b0bddc2e1a7bd as 5cbfb2b69dc3823f700dfc6a58fce3fd
 
 [ext_resource type="Script" path="res://game/props/school/fountain.gd" id="ext_1"]
 

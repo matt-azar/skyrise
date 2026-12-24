@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from ae443c63fe788b5021aab4d62ff39086 as 492b3f7e5fade9f4e045d95e3a11f5f8
 
 [ext_resource type="Script" path="res://game/props/school/tone.gd" id="ext_1"]
 

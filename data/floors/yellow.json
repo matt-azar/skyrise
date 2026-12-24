@@ -188,7 +188,8 @@
     {"id": "low_0", "kind": "yellow_low_0", "at": [-18.7, 9.6]},
     {"id": "low_1", "kind": "yellow_low_1", "at": [-12, 7.7]},
     {"id": "low_2", "kind": "yellow_low_2", "at": [8.8, 5]},
-    {"id": "low_3", "kind": "yellow_low_3", "at": [3.2, 8.4]}
+    {"id": "low_3", "kind": "yellow_low_3", "at": [3.2, 8.4]},
+    {"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-18.9, 14.2, 0], [6.3, -2.3, 0], [19.2, 8.3, 0], [-11.4, -11.2, 0], [19.2, -3.7, 0]]}}
   ],
   "lights": [
     {"id": "tube0", "at": [-5.4, 2.7], "y": 2.45, "size": [1.2, 0.6], "energy": 0.36, "range": 4.6, "color": "#fff2cc", "panel": false},

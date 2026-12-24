@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 33d018ac5cb55802a7bbe89d30dc872e as ba2155f428c9247b9b3fcc3f67f84e8b
 
 [ext_resource type="Script" path="res://game/props/school/lockers.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from f687b85d1cce3a3b62115dd3ee56855e as c8373f9730abc6dfd1ea55928b9a3d4d
 
 [ext_resource type="Script" path="res://game/props/suburb/sky_desk.gd" id="ext_1"]
 

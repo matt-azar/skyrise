@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from eb41dc9b314e16ac201869ba0cf95bc2 as 62d179652c0bcbb49d7a1645cb526936
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/reststop_concrete.tres" id="ext_2"]

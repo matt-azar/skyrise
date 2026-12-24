@@ -299,6 +299,7 @@ lights = [
     Lt("custody_light", -18, 12.8, 2.58, (0.6, 0.6), 0.55, 5, WARM),
 ]
 
+props.append({"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-17, 3, 0], [17.5, -4, 0], [13, -8.5, 0], [3, -12, 0], [9, 13.8, 0]]}})
 wfloor("waiting", TALL, rooms, walls, props, lights, DARK)
 path = R / "data/floors/waiting.json"
 path.write_text(path.read_text().replace(f'"height": {TALL},', f'"height": {TALL},\n  "walls_hide": true,'))

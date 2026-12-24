@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8860f7ea9017d91503f2aef4119335cd as 0fe33cf9cb5f6e60d212da1692ea95aa
 
 [ext_resource type="Material" path="res://art/materials/airport_aluminum.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/waste_bin.gd" id="ext_2"]

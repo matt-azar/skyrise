@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 654af58c5697c5f425103f78741f879d as a82143b7af64c733a77e689894609b98
 
 [ext_resource type="Script" path="res://game/props/yellow/tape_player.gd" id="ext_1"]
 

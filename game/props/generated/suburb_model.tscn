@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 908f724c267abde988a11fb16ec62ce0 as 2aaebe8acc4cfba25db1f63ebb63ffee
 
 [ext_resource type="Script" path="res://game/props/suburb/model.gd" id="ext_1"]
 

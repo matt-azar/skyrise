@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 38e2e8de895ca4b46715d68af2d20592 as c875df89e5c3ffed39bbe38ec4387775
 
 [ext_resource type="Material" path="res://art/materials/waiting_laminate.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/waiting/suggestions.gd" id="ext_2"]

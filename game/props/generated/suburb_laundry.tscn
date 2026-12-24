@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from d5106a0066f0a6a9ba4bff08ab60938f as ea696022f54fbbe6cd79ccbae307357c
 
 [ext_resource type="Script" path="res://game/props/suburb/laundry.gd" id="ext_1"]
 

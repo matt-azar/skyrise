@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b232e96106ed9e9d2b507b6ec0c471e9 as af3347dc2969e753d793d5e692ae99f9
 
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
 

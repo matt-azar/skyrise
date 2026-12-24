@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 51c29662793b251c49c3b4f353c24ca6 as 87f2bd84c487cac1ef04dc2c1da4af3b
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hinged.gd" id="ext_2"]

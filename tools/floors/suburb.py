@@ -162,6 +162,7 @@ house("w", "suburb_siding_butter", False)
 house("e", "suburb_siding_mint", True)
 suburb_props.street(props, on)
 
+props.append({"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[4.9, -2, 0], [-14.4, 6.2, 0], [6.2, 2.1, 0], [12.2, 12.6, 1], [10, 14.3, 1]]}})
 wfloor("suburb", 2.6, rooms, walls, props, lights, None, wells=wells, stairs=flights, rails=guard)
 stop(70, "Evening Acres", "suburb")
 stop(71, "Evening Acres, upstairs", "suburb", 1)

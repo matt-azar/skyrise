@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 6ed86a781cde84aca9875d01f3adb824 as 33c47644aa78c9d66d86f150f77d1560
 
 [ext_resource type="Material" path="res://art/materials/yellow_base.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/yellow_trim.tres" id="ext_2"]

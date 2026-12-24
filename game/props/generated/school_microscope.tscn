@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from fa612e7ad85c361f2c1ec317515f9d01 as 58876bf47932c05b6da7cf394245800b
 
 [ext_resource type="PackedScene" path="res://art/models/vintage_microscope/vintage_microscope.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/school/microscope.gd" id="ext_2"]

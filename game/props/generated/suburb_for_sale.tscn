@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e48c554d6d9d5be41c49a69c632325dd as a95bfaa23fbfbfcf5a796f6b5fdc3724
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/suburb/label.gd" id="ext_2"]

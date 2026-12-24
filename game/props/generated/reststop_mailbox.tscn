@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8ce3bd4a0709f35f8fdfb42feba72f9d as d617f674ca6c6575697434cd4ee4f4cd
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/reststop/mailbox.gd" id="ext_2"]

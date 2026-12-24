@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 4c827fddfd67a52f8af7aa50b1df86f8 as 56e6bec1ca78e5efd17d814c4ffd9756
 
 [ext_resource type="Script" path="res://game/props/airport/airport.gd" id="ext_1"]
 

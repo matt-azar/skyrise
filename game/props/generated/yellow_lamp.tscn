@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from ffaae55aeb57e9d3970690b19d2fae7f as 1819f0f179c5a9213eff99b555d2c587
 
 [ext_resource type="Script" path="res://game/props/yellow/lamp.gd" id="ext_1"]
 

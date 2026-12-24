@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 3829b1679581621aa45f29b9911862d0 as 3da6944c064c42da381216844b903f22
 
 [ext_resource type="Script" path="res://game/props/reststop/reading.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from be9a18fa0e18fef1f42192ffcadd6a2e as 2e6398fb1d62e893892b58a40e3adc46
 
 [ext_resource type="Material" path="res://art/materials/waiting_laminate.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/waiting/television.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b3902d0b84f9c4d543310345b1cbe40b as 0e4dedc53d6cbed85bfd9fee0d340497
 
 [ext_resource type="Script" path="res://game/props/reststop/roller.gd" id="ext_1"]
 
