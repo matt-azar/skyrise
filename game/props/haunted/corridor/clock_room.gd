@@ -149,6 +149,8 @@ func _turn(delta: float) -> void:
 
 func _on_set() -> void:
 	_speed = 0.0
+	if not _voice.is_inside_tree(): # The floor is going away.
+		return
 	_sweep(0.2)
 	var whom := whose_hour(time)
 	if whom.is_empty():

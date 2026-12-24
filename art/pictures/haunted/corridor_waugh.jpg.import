@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://71l6nt47jtk1"
-path="res://.godot/imported/corridor_waugh.jpg-549a4d35e87a09c89a556fa944da1deb.ctex"
+path.s3tc="res://.godot/imported/corridor_waugh.jpg-549a4d35e87a09c89a556fa944da1deb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/corridor_waugh.jpg"
-dest_files=["res://.godot/imported/corridor_waugh.jpg-549a4d35e87a09c89a556fa944da1deb.ctex"]
+dest_files=["res://.godot/imported/corridor_waugh.jpg-549a4d35e87a09c89a556fa944da1deb.s3tc.ctex"]
 
 [params]
 

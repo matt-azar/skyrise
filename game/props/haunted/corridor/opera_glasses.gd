@@ -12,7 +12,7 @@ var _look := Vector2.ZERO
 func _ready() -> void:
 	_station = station("Look through the opera glasses", "Look around      [W] [S]  Focus", Vector3(0.14, 0.12, 0.14), Vector3(0, 0.05, 0), Vector3.ZERO, Vector3.FORWARD)
 	_station.began.connect(func() -> void:
-		_look = Vector2(0, -0.05)
+		_look = Vector2(0, -0.28)
 		_station.field_of_view = 18.0
 		_aim())
 	_station.pressed.connect(func(event: InputEvent) -> void:

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crfeh371hmvq3"
-path="res://.godot/imported/someone.webp-be0cab53c74eafd4088753eea04d68c4.ctex"
+path.s3tc="res://.godot/imported/someone.webp-be0cab53c74eafd4088753eea04d68c4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_corridor/someone.webp"
-dest_files=["res://.godot/imported/someone.webp-be0cab53c74eafd4088753eea04d68c4.ctex"]
+dest_files=["res://.godot/imported/someone.webp-be0cab53c74eafd4088753eea04d68c4.s3tc.ctex"]
 
 [params]
 

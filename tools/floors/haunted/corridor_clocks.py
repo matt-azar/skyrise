@@ -141,7 +141,7 @@ HOURS = {h["id"]: h["time"] for h in json.loads((R / "data/haunted_corridor.json
 PLACED = on(UP,
     *[clock(o, look, w, a, y, o, HOURS[o]) for o, look, w, a, y in FAMILY],
     *[clock(f"{look}_{i}", look, w, a, y, at=f"{(i * 5) % 12 + 1}:{(i * 17 + 9) % 60:02d}") for i, (look, w, a, y) in enumerate(OTHERS)],
-    P("corridor_clocks_bench", "haunted_corridor_clocks_bench", -14.4, -11.2, 180), P("corridor_clocks_stool", "haunted_corridor_clocks_stool", -13.4, -10.25),
+    P("corridor_clocks_bench", "haunted_corridor_clocks_bench", -14.4, -11.2), P("corridor_clocks_stool", "haunted_corridor_clocks_stool", -13.4, -10.25),
     P("corridor_clocks_rug", "haunted_corridor_clocks_rug", -14.4, -10.6),
     P("corridor_clocks_shelf", "haunted_corridor_clocks_shelf", -12.2, S, 180, y=1.32),
     P("corridor_clocks_watches", "haunted_corridor_clocks_watches", -18.4, -14.2), P("corridor_clocks_lectern", "haunted_corridor_clocks_lectern", -17.3, -9.0, 60),

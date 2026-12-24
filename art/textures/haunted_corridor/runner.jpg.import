@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://caf5peyx7yg2e"
-path="res://.godot/imported/runner.jpg-fca90da7e1d568f05722aca949f9582f.ctex"
+path.s3tc="res://.godot/imported/runner.jpg-fca90da7e1d568f05722aca949f9582f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_corridor/runner.jpg"
-dest_files=["res://.godot/imported/runner.jpg-fca90da7e1d568f05722aca949f9582f.ctex"]
+dest_files=["res://.godot/imported/runner.jpg-fca90da7e1d568f05722aca949f9582f.s3tc.ctex"]
 
 [params]
 

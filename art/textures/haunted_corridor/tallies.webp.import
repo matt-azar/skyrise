@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mdsn8mstkyk4"
-path="res://.godot/imported/tallies.webp-584eb5ac181e41cc7c59afad63496d6f.ctex"
+path.s3tc="res://.godot/imported/tallies.webp-584eb5ac181e41cc7c59afad63496d6f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_corridor/tallies.webp"
-dest_files=["res://.godot/imported/tallies.webp-584eb5ac181e41cc7c59afad63496d6f.ctex"]
+dest_files=["res://.godot/imported/tallies.webp-584eb5ac181e41cc7c59afad63496d6f.s3tc.ctex"]
 
 [params]
 

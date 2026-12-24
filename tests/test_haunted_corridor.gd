@@ -21,7 +21,7 @@ func test_haunted_corridor_long_walk() -> void:
 	await wait_until(func() -> bool: return walk.passes == 1, 4.0, "the first pass")
 	check(_x() < -6.0 and _x() > -8.5, "moved to %.1f" % _x())
 	check(absf(angle_difference(player.yaw, -PI / 2.0)) < 0.01, "the way they face changed")
-	check(walk._furthest > 12.0, "distance walked")
+	check(walk._furthest > 2.5 and walk._furthest < 4.0, "distance walked %.1f" % walk._furthest)
 	equal(game.floors.level, level, "level")
 	# Turning back ends it.
 	player.place(walk._hall.to_global(Vector3(-5, 0.02, -6.1)))

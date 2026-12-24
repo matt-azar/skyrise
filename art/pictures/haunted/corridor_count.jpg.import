@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhu3qgf3idxg4"
-path="res://.godot/imported/corridor_count.jpg-cf37e0f0d3b075768bb28df52421ac20.ctex"
+path.s3tc="res://.godot/imported/corridor_count.jpg-cf37e0f0d3b075768bb28df52421ac20.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/corridor_count.jpg"
-dest_files=["res://.godot/imported/corridor_count.jpg-cf37e0f0d3b075768bb28df52421ac20.ctex"]
+dest_files=["res://.godot/imported/corridor_count.jpg-cf37e0f0d3b075768bb28df52421ac20.s3tc.ctex"]
 
 [params]
 

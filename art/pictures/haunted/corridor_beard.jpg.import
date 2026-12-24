@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpii1x664e70j"
-path="res://.godot/imported/corridor_beard.jpg-c9074a351ff2c3503e94047813780eba.ctex"
+path.s3tc="res://.godot/imported/corridor_beard.jpg-c9074a351ff2c3503e94047813780eba.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/corridor_beard.jpg"
-dest_files=["res://.godot/imported/corridor_beard.jpg-c9074a351ff2c3503e94047813780eba.ctex"]
+dest_files=["res://.godot/imported/corridor_beard.jpg-c9074a351ff2c3503e94047813780eba.s3tc.ctex"]
 
 [params]
 

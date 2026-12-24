@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2v381a5qyb1a"
-path="res://.godot/imported/corridor_draftsman.jpg-06ed9219912acadbf3b2c881c8e11416.ctex"
+path.s3tc="res://.godot/imported/corridor_draftsman.jpg-06ed9219912acadbf3b2c881c8e11416.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/corridor_draftsman.jpg"
-dest_files=["res://.godot/imported/corridor_draftsman.jpg-06ed9219912acadbf3b2c881c8e11416.ctex"]
+dest_files=["res://.godot/imported/corridor_draftsman.jpg-06ed9219912acadbf3b2c881c8e11416.s3tc.ctex"]
 
 [params]
 

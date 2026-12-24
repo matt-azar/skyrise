@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ld30lsicpvki"
-path="res://.godot/imported/chalk_window.webp-c3776acde0e46bc591fb83eadc135fb3.ctex"
+path.s3tc="res://.godot/imported/chalk_window.webp-c3776acde0e46bc591fb83eadc135fb3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_corridor/chalk_window.webp"
-dest_files=["res://.godot/imported/chalk_window.webp-c3776acde0e46bc591fb83eadc135fb3.ctex"]
+dest_files=["res://.godot/imported/chalk_window.webp-c3776acde0e46bc591fb83eadc135fb3.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://n74xl7ln1iiq"
-path="res://.godot/imported/corridor_thinking.jpg-55a9c5abfff1ab01cd1f99909fb7194f.ctex"
+path.s3tc="res://.godot/imported/corridor_thinking.jpg-55a9c5abfff1ab01cd1f99909fb7194f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/corridor_thinking.jpg"
-dest_files=["res://.godot/imported/corridor_thinking.jpg-55a9c5abfff1ab01cd1f99909fb7194f.ctex"]
+dest_files=["res://.godot/imported/corridor_thinking.jpg-55a9c5abfff1ab01cd1f99909fb7194f.s3tc.ctex"]
 
 [params]
 

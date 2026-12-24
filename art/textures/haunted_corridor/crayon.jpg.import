@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbjxvl6c0vbnn"
-path="res://.godot/imported/crayon.jpg-87866bfc948126a0bd0f1bfb5a616c62.ctex"
+path.s3tc="res://.godot/imported/crayon.jpg-87866bfc948126a0bd0f1bfb5a616c62.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_corridor/crayon.jpg"
-dest_files=["res://.godot/imported/crayon.jpg-87866bfc948126a0bd0f1bfb5a616c62.ctex"]
+dest_files=["res://.godot/imported/crayon.jpg-87866bfc948126a0bd0f1bfb5a616c62.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1c8yl2m1eogd"
-path="res://.godot/imported/stars.jpg-1ad6b27467c79cc9070a9424bd5aca1c.ctex"
+path.s3tc="res://.godot/imported/stars.jpg-1ad6b27467c79cc9070a9424bd5aca1c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_corridor/stars.jpg"
-dest_files=["res://.godot/imported/stars.jpg-1ad6b27467c79cc9070a9424bd5aca1c.ctex"]
+dest_files=["res://.godot/imported/stars.jpg-1ad6b27467c79cc9070a9424bd5aca1c.s3tc.ctex"]
 
 [params]
 

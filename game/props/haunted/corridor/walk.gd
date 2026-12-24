@@ -205,7 +205,8 @@ func _dress() -> void:
 	for slat: MeshInstance3D in _slats:
 		var tall := ceiling_at(slat.position.x + before)
 		slat.position.y = tall + 0.03
-		slat.visible = tall < 2.75
+		slat.rotation.z = atan(ceiling_at(slat.position.x + before + 0.5) - ceiling_at(slat.position.x + before - 0.5))
+		slat.visible = tall < 2.795
 	_place(_phone, PHONE)
 	_place(_tea, TEA)
 	_place(_chair, WHEELCHAIR)
@@ -308,7 +309,7 @@ func _gather() -> void:
 	var house := get_parent()
 	for node: Node in house.get_children():
 		var at := (node as Node3D).position
-		if at.z > -4.9 or at.z < -7.6 or absf(at.y - position.y) > 2.5:
+		if at.z > -4.9 or at.z < -7.5 or absf(at.y - position.y) > 2.5:
 			continue
 		if node is HauntedWalkPicture and at.x > SHOWN.x and at.x < SHOWN.y:
 			_pictures.append(node as HauntedWalkPicture)
@@ -338,7 +339,7 @@ func _make_pieces() -> void:
 	_tea = _piece("tea", Vector3(TEA, 0, -7.12), 0.0) as HauntedWalkTea
 	_chair = _piece("chair_empty", Vector3(WHEELCHAIR, 0, -6.75), -1.2)
 	for i: int in 25:
-		var slat := box(Vector3(1.0, 0.06, 2.36), Vector3(SHOWN.x + 0.3 + i, 2.9, -6.25), "haunted_ceiling", _hall)
+		var slat := box(Vector3(1.01, 0.06, 2.38), Vector3(SHOWN.x + 0.3 + i, 2.9, -6.25), "haunted_ceiling", _hall)
 		_slats.append(slat)
 		_pieces.append(slat)
 	_moths = MultiMeshInstance3D.new()

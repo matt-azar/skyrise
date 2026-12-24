@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3q8imxtq8lnk"
-path="res://.godot/imported/corridor_stefanina.jpg-ad9b5aa41ef7e375b165edeb17738389.ctex"
+path.s3tc="res://.godot/imported/corridor_stefanina.jpg-ad9b5aa41ef7e375b165edeb17738389.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/corridor_stefanina.jpg"
-dest_files=["res://.godot/imported/corridor_stefanina.jpg-ad9b5aa41ef7e375b165edeb17738389.ctex"]
+dest_files=["res://.godot/imported/corridor_stefanina.jpg-ad9b5aa41ef7e375b165edeb17738389.s3tc.ctex"]
 
 [params]
 

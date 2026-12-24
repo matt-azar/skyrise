@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://by7pallrx8j2u"
-path="res://.godot/imported/walk_2.jpg-370f28cb34da80c306289b0f18a70888.ctex"
+path.s3tc="res://.godot/imported/walk_2.jpg-370f28cb34da80c306289b0f18a70888.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_corridor/walk_2.jpg"
-dest_files=["res://.godot/imported/walk_2.jpg-370f28cb34da80c306289b0f18a70888.ctex"]
+dest_files=["res://.godot/imported/walk_2.jpg-370f28cb34da80c306289b0f18a70888.s3tc.ctex"]
 
 [params]
 
