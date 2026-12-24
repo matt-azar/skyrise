@@ -78,9 +78,9 @@ def bridge(span):
         run_, a = math.hypot(xb - xa, yb - ya), math.degrees(math.atan2(yb - ya, xb - xa))
         parts.append(b(run_ + .02, .1, 1.6, (xa + xb) / 2, (ya + yb) / 2 + .02 - .1, 0, "none", solid=True, turn=[0, 0, a]))
     for z in (-.74, .74):
-        for h_ in (.55, .95): parts.append(tube([[p[0], p[1] + h_, 0] for p in up[1:-1]], .022, IRON, 0, 0, z, 6))
-        for i in range(1, n, 2): parts.append(cyl(.035, .96, up[i][0], up[i][1], z, IRON))
-        for i in range(1, n - 1): 
+        for h_ in (.55, .95): parts.append(tube([[p[0], p[1] + h_, 0] for p in up[2:-2]], .022, IRON, 0, 0, z, 6))
+        for i in range(2, n, 2): parts.append(cyl(.035, .96, up[i][0], up[i][1], z, IRON))
+        for i in range(2, n - 2):
             xm = (up[i][0] + up[i + 1][0]) / 2; parts.append(hit(xs[1] - xs[0], 1.0, .05, xm, deck(xm) - .05, z))
     return add(name, parts, merge=True)
 
@@ -168,7 +168,7 @@ add("deep_hall_shell", chamber(), merge=False, seats=[{"at": [x, .44, -14.2], "y
 add("deep_hall_roof", [s(40.8, .3, 30.8, 0, 4.6, 0, PALE)] + [b(.6, .35, 30, x, 4.25, 0, PALE) for x in (-13.8, -9.7, 9.7, 13.8)] + [b(40, .35, .6, 0, 4.25, z, PALE) for z in (-10, 5, 9.1)])
 
 # ---- Scripted things, whose still parts are often here too
-scripted("lock", "lock"); scripted("weir", "weir", [s(3.0, .2, 3.2, 0, -.75, 1.6, "deep_bed"), s(.3, 1.15, 3.2, -1.65, -.95, 1.6, BRICK), s(.3, 1.15, 3.2, 1.65, -.95, 1.6, BRICK), s(3.0, 2.6, .3, 0, -3.15, 3.2, BRICK), b(3.0, .14, .5, 0, -.62, 3.2, STONE),
+scripted("lock", "lock"); scripted("weir", "weir", [s(3.0, .2, 3.2, 0, -.75, 1.6, "deep_bed"), s(.3, .95, 3.2, -1.65, -.95, 1.6, BRICK), s(.3, .95, 3.2, 1.65, -.95, 1.6, BRICK), s(3.0, 2.6, .3, 0, -3.15, 3.2, BRICK), b(3.0, .14, .5, 0, -.62, 3.2, STONE),
     prism([[-1.5, 2.4 + 2.05], [-1.5, 1.0], *ellipse(3.0, 1.0, .7, 10)[1:-1], [1.5, 1.0], [1.5, 4.45]], .3, 0, 0, 3.2, BRICK),
     *[b(3.0, .05, .05, 0, -.05, .12 + i * .15, IRON) for i in range(10)], *[b(.05, .07, 1.6, x, -.12, .8, IRON) for x in (-1.45, -.5, .5, 1.45)], hit(3.0, .1, 1.6, 0, -.1, .8)], merge=True)
 scripted("chamber", "chamber")

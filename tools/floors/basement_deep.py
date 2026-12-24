@@ -214,7 +214,7 @@ run("lost_w", [-40, 19], [-40, 33], h=4.2, bottom=-1, mat=ROCK); run("lost_e", [
 run("lost_n", [-40, 19], [-24, 19], [(-32, -29)], 4.2, -1, ROCK); run("lost_s", [-40, 33], [-24, 33], h=4.2, mat=ROCK); portal("p_lost", (-30.5, 19), 3, 0, 4.2, True, 1.3, 1.0)
 
 # Bridges and slips. A slip is a ramp out of the water.
-for n, x, z, yaw, span in [("mid_s", -18.2, 9.2, 0, 3.6), ("mid_n", -18.2, -19.6, 0, 3.6), ("east_s", 41.8, 9.2, 0, 3.6), ("east_n", 41.8, 3.4, 0, 3.6), ("long", -6, 12, 90, 4), ("lock", 23.6, 14.8, 0, 3.2)]:
+for n, x, z, yaw, span in [("mid_s", -18.2, 9.2, 0, 3.6), ("mid_n", -18.2, -19.6, 0, 3.6), ("long", -6, 12, 90, 4), ("lock", 23.6, 14.8, 0, 3.2), ("cistern", 21.5, -22.2, 90, 3.6)]:
     put("bridge_" + n, kit.bridge(span), x, z, yaw)
 def slip(id, x, z, yaw, y=0, kind="deep_slip", long=2.6, wide=1.2):
     put("slip_" + id, kind, x, z, yaw, y)
@@ -297,8 +297,8 @@ run("last_w", [12, 15], [12, 21], [(16.0, 18.2)], 2.7, mat=STONE, **S0); run("la
 portal("q_last", (12, 17.1), 2.2, 90, 2.7, False, 1.4, .9, 0, .3, STONE)
 
 # Stairs between the storeys, and to the chamber
-for n, x, z, yaw, w_, r in [("north", 1, -17.1, 90, 2, [-5.4, -18.2, 1.2, -16.0]), ("pump", -38.5, 3.6, -90, 2, [-38.7, 2.5, -32.1, 4.7]), ("lost", -38.5, 31.3, -90, 2, [-38.7, 30.2, -32.1, 32.4])]:
-    wells.append(well("well_" + n, r, 0, 1, STONE)); flights.append(stairs("stair_" + n, x, z, yaw, w_, 4, 6.2, STONE, rail="metal_dark"))
+for n, x, z, yaw, w_, r in [("north", 1, -17.75, 90, 1.7, [-5.4, -18.65, 1.2, -16.85]), ("pump", -38.5, 3.6, -90, 2, [-38.7, 2.5, -32.1, 4.7]), ("lost", -38.5, 31.3, -90, 2, [-38.7, 30.2, -32.1, 32.4])]:
+    wells.append(well("well_" + n, r, 0, 1, STONE)); flights.append(stairs("stair_" + n, x, z, yaw, w_, 4, 6.4, STONE, rail="metal_dark"))
     foot = r[2] if yaw == 90 else r[0]
     rails += on(1, rail(f"rail_{n}_a", [r[0], r[1]], [r[2], r[1]], "metal_dark"), rail(f"rail_{n}_b", [r[0], r[3]], [r[2], r[3]], "metal_dark"), rail(f"rail_{n}_c", [foot, r[1]], [foot, r[3]], "metal_dark"))
 DEEP = -6.0
@@ -362,6 +362,7 @@ for w in waters:
             n += 1; mid = (lo + hi) / 2
             # Its front faces the water, its back is under the path.
             yaw = {(0, -1): 90, (0, 1): -90, (1, -1): 0, (1, 1): 180}[(ax, side)]
+            at += .02 * side # So that it takes its height from the path.
             put(f"quay_{n}", kit.quay(hi - lo), at if ax == 0 else mid, mid if ax == 0 else at, yaw, -drop)
 edges = []
 for w in waters:

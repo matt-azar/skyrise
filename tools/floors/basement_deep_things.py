@@ -85,7 +85,7 @@ DOCS = {
 def fill(g):
     put, lights, on, R, on = g["put"], g["lights"], g["on"], g["R"], g["on"]
     wat = -.35
-    put("waters", "deep_waters", 0, 5); g["props"].insert(0, g["props"].pop())
+    put("waters", "deep_waters", 0, 0); g["props"].insert(0, g["props"].pop())
     put("boat", "deep_boat", 4.6, 10.9, 90, wat)
     put("sluice", "deep_sluice", -18.2, -8); put("thing", "deep_thing", 36.5, -10.8)
     put("engine", "deep_engine", -30.6, -5.2)
@@ -127,7 +127,7 @@ def fill(g):
     lights.append(on(1, Lt("light_behind", 10.4, -18.75, .9, (.1, .1), .5, 4, "#ffab58", panel=False))[0])
     put("fallen_seat", "deep_lintel_stone", 6.0, -13.8, 10)
     # Along the water
-    for i, (k, x, z, yaw) in enumerate([("deep_barrel", 13.6, 8.95, 0), ("deep_crate", 27.6, 8.8, 0), ("deep_rope", 28.6, 8.95, 0), ("deep_barrel", 33.6, 15.1, 0), ("deep_barrel", 20.2, 15.1, 0), ("deep_bench", 51.2, 12, -90), ("deep_chains", -35.9, 8.56, 0), ("deep_chains", 24.5, 8.56, 0), ("deep_barrel", -42.2, 2.4, 0), ("deep_crate", -42.1, -7.4, 90), ("deep_bench", 1.2, -19.1, 180), ("deep_rope", -12.4, -19.3, 0), ("deep_barrel", 12.8, -19.3, 0),
+    for i, (k, x, z, yaw) in enumerate([("deep_barrel", 13.6, 8.95, 0), ("deep_crate", 27.6, 8.8, 0), ("deep_rope", 28.6, 8.95, 0), ("deep_bench", 51.2, 12, -90), ("deep_chains", -35.9, 8.56, 0), ("deep_chains", 24.5, 8.56, 0), ("deep_barrel", -42.2, 2.4, 0), ("deep_crate", -42.1, -7.4, 90), ("deep_bench", 1.2, -19.1, 180), ("deep_rope", -12.4, -19.3, 0), ("deep_barrel", 12.8, -19.3, 0),
                                        ("deep_bench", 20.95, -17.2, 90), ("deep_bench", 52.05, -8, -90), ("deep_bench", 30.6, 4.0, 180), ("deep_crate", 51.9, 3.7, 0), ("deep_rope", 24.4, -25.4, 0), ("deep_barrel", 51.9, -25.4, 0), ("deep_bench", 32.5, -28, 90), ("deep_bench", 45.5, -28, -90), ("deep_bench", 28.5, 20.5, -90)]): put(f"bank_{i}", k, x, z, yaw)
     put("sump_bench", "deep_bench", 38.4, 33.5, 180, -2); put("sump_barrel", "deep_barrel", 47.5, 33.4, 0, -2); put("sump_crate", "deep_crate", 47.5, 32.4, 90, -2)
     for i, (x, z) in enumerate([(-26, 32), (-38.9, 29.6), (-24.8, 30)]): put(f"pool_boulders_{i}", "deep_boulders", x, z, i * 70)
@@ -136,7 +136,7 @@ def fill(g):
     put("strata", "deep_strata", -33.5, -8.75, 0, 0, 0); put("barrow", "deep_barrow", -28.8, -4.6, 150, 0, 0); put("dig_stool", "deep_stool", -28.6, -6.6, 0, 0, 0); put("dig_bench", "deep_bench", -27.3, 1.4, -90, 0, 0)
     put("doc_glass", "document", 20.62, -6.86, 0, 1.55, 0, text="basement_deep/glass", standing=True, fixed=True); put("glass_bench", "deep_bench", 20.75, 1.6, 90, 0, 0)
     for i, (k, x, z, yaw) in enumerate([("deep_lintel_stone", -17, -13.6, 0), ("deep_boulders", 17.4, 5.6, 0), ("deep_lintel_stone", 11.4, 14.0, 5), ("deep_boulders", -13.2, 7.8, 60), ("deep_lintel_stone", -13.2, -10.6, 90), ("deep_boulders", -40.2, 33, 0), ("deep_crate", -30.6, 28, 90), ("deep_barrel", -40.4, 4.9, 0), ("deep_bench", 0, 14.2, 180), ("deep_bench", 0, -6.0, 180), ("deep_bench", 16, 20.6, 180), ("deep_boulders", -18.6, 13.6, 20), ("deep_barrel", 2.4, -15.5, 0)]): put(f"old_{i}", k, x, z, yaw, 0, 0)
-    put("doc_last", "document", 16.5, 20.62, 0, .47, 0, text="basement_deep/last")
+    put("doc_last", "document", 16.5, 20.62, 180, .47, 0, text="basement_deep/last")
     (R / "data/documents/basement_deep.json").write_text(json.dumps(DOCS, indent=1, ensure_ascii=False) + "\n")
 
 
