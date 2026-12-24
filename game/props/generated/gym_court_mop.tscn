@@ -1,8 +1,9 @@
 [gd_scene format=4]
-; built from 2291f3eb574f69b127621bb8ecc506d7 as fae8a26daf006631dd6cb6b2adea7c16
+; built from 2291f3eb574f69b127621bb8ecc506d7 as e971a3f3bcffc89f5cc973bb45a024fa
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/gym/court_mop.gd" id="ext_3"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(12, 4)
@@ -50,6 +51,7 @@ _surfaces = [{
 }]
 
 [node name="GymCourtMop" type="StaticBody3D" unique_id=586702906]
+script = ExtResource("ext_3")
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4499999, 0.01)

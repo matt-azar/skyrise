@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 27a1e1fe7aa24f5f0f8013a72654a239 as 5f2790028ff43898d10c8f0a4dc1dfb2
+; built from 27a1e1fe7aa24f5f0f8013a72654a239 as 09a1c79290910b122e490d78c0060a07
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/gym/court_rack.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_efe65da0b4"]
 resource_name = "#1d1f24 r0.7"
@@ -38,6 +39,7 @@ _surfaces = [{
 size = Vector3(1.24, 0.95, 0.4)
 
 [node name="GymCourtRack" type="StaticBody3D" unique_id=34007183]
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

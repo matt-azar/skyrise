@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 13d23d5290c7c6861f024188025630e4 as 454af34b9f846b07c72c9d6bdb2ffe84
+; built from 13d23d5290c7c6861f024188025630e4 as 80481d13d5abdd002922af6020a18ccb
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/gym/court_hoop.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_eceb81d5e6"]
 resource_name = "#8d9296 r0.4 m0.8"
@@ -52,6 +53,7 @@ _surfaces = [{
 }]
 
 [node name="GymCourtHoop" type="StaticBody3D" unique_id=33663460]
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

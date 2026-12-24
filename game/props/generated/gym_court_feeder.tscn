@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 08a53e12dd64bf8606207bc43e6dd72f as fd06453d650cc9329f1e3966d8aabcc8
+; built from 08a53e12dd64bf8606207bc43e6dd72f as cf0d75f7d80ccf147dd74990fdba87eb
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/gym/court_feeder.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_b46228b8f6"]
 resource_name = "#e4572e r0.5"
@@ -119,6 +120,7 @@ _surfaces = [{
 size = Vector3(0.9, 1.3, 0.62)
 
 [node name="GymCourtFeeder" type="StaticBody3D" unique_id=61786937]
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

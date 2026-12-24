@@ -1,5 +1,7 @@
 [gd_scene format=4]
-; built from 9d3c64c8fad4ba106a56f085e8227350 as 3cb149ecf044d82e7b962584af9ee3d8
+; built from 9d3c64c8fad4ba106a56f085e8227350 as fbecedc9e4fb84b229d466a38e3f7941
+
+[ext_resource type="Script" path="res://game/props/gym/court_soft.gd" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_1710b9e6f5"]
 resource_name = "#e4572e r0.38"
@@ -41,6 +43,7 @@ _surfaces = [{
 size = Vector3(4.8, 1.95, 0.08)
 
 [node name="GymCourtPads" type="StaticBody3D" unique_id=33935350]
+script = ExtResource("ext_1")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
