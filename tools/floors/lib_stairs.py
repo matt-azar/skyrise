@@ -167,7 +167,6 @@ add("bust", pedestal(), script="bust")
 # The donors: a slab of pale stone in a frame, with a ledge
 q = [b(2.96, 2.3, .03, 0, 0, .015, "#d9cfb4 r0.55"), *[b(.09, 2.42, .06, sx * 1.5, -.06, .03, STONE, r=.015) for sx in (-1, 1)], b(3.2, .12, .09, 0, 2.28, .045, STONE, r=.02), b(3.3, .06, .13, 0, 2.38, .065, STONE, r=.02), s(3.2, .06, .13, 0, -.06, .065, STONE, r=.015),
      b(2.7, .006, .006, 0, 1.93, .031, GILT), b(.006, 1.5, .004, -.47, .3, .031, "#b8ad90 r0.8"), b(.006, 1.5, .004, .47, .3, .031, "#b8ad90 r0.8")]
-q += [sph(.01, .006, .01, .72 + (i * 29 % 40) / 100, 0, .07 + (i * 13 % 9) / 200, "#e9e2cf r1", 6) for i in range(26)] # Fresh dust
 add("donors", q, script="donors")
 
 # A brass bowl on a marble shell, on the wall. fountain.gd makes the water at (0, 0.97, 0.2).
@@ -195,17 +194,17 @@ MAGAZINES = ("thanksgiving", "harper_may98", "harper_may99", "twins", "his_book"
 
 
 def place():
-    low = [P("stairs_trim", "lib_stairs_trim", OX, OZ), P("stairs_owl_silence", "lib_stairs_owl", 17.45, -1.86, words_on_it="SILENCE", bird="look"), P("stairs_owl_exceptions", "lib_stairs_owl", 19.5, -1.86, words_on_it="EXCEPTIONS", bird="pat"),
+    low = [P("stairs_trim", "lib_stairs_trim", OX, OZ), P("stairs_owl_memory", "lib_stairs_owl", 17.45, -1.86, words_on_it="MEMORY", bird="look"), P("stairs_owl_reason", "lib_stairs_owl", 19.5, -1.86, words_on_it="REASON", bird="pat"),
            *[P(f"stairs_booth_{n + 1}", "lib_stairs_booth", 11.88 + n * 1.13, -3.1, booth=which, number=n + 1) for n, which in enumerate(("old", "night", "page"))],
            P("stairs_bench", "lib_stairs_bench", 15.75, -2.05), P("stairs_crate", "lib_stairs_crate", 8.42, -1.42, 90),
-           P("stairs_carved_listen", "lib_stairs_carving", 12.35, OZ + .02, y=2.3, words_on_it="HEAR THEM", tall=.15)]
+           P("stairs_carved_listen", "lib_stairs_carving", 12.35, OZ + .02, y=2.3, words_on_it="LISTENING BOOTHS", tall=.15)]
     low += [picture(f"war_{i + 1}", name, WEST, .58 - i * 1.09, 90, 1.0) for i, name in enumerate(WAR)]
     low += [picture(f"wpa_{i + 1}", name, 12.0 - i * 1.06, SOUTH, 180) for i, name in enumerate(WPA)]
     low += [picture(f"wpa_{i + 5}", name, 16.2 + i * 1.3, SOUTH, 180, 1.12) for i, name in enumerate(("curb", "passports"))]
     high = [P("stairs_rail", "lib_stairs_rail", OX, OZ), P("stairs_augusta", "lib_stairs_poster", WEST, -3.65, 90, y=1.75, picture="augusta", tall=1.3, gilt=True),
-            P("stairs_carved_open", "lib_stairs_carving", 14.6, -4.9, y=2.5, words_on_it="SINCE NOBODY CAN SAY WHEN THEY WILL NEED IT", tall=.17),
+            P("stairs_carved_open", "lib_stairs_carving", 14.6, -4.9, y=2.5, words_on_it="GIFT OF AUGUSTA LANTHORN 1911", tall=.17),
             P("stairs_donors", "lib_stairs_donors", WEST, -.72, 90, y=.52),
-            *[P(f"stairs_bust_{who}", "lib_stairs_bust", 12.0 + i * 1.4, -1.95, who=who) for i, who in enumerate(("keller", "lincoln", "nobody", "anonymous", "reserved"))],
+            *[P(f"stairs_bust_{who}", "lib_stairs_bust", 12.4 + i * 1.6, -1.95, who=who) for i, who in enumerate(("keller", "lincoln", "unknown", "roman"))],
             P("stairs_found", "lib_stairs_found", 16.6, -.3), P("stairs_fountain", "lib_stairs_fountain", 19.15, -4.92),
             P("stairs_window_seat", "lib_stairs_window_seat", 19.56, -.55, 270), P("stairs_umbrellas", "salon_umbrella_stand", 12.35, 1.0, 180),
             *[picture(f"magazine_{i + 1}", name, x, SOUTH, 180, 1.12) for i, (name, x) in enumerate(zip(MAGAZINES, (18.6, 17.3, 16.0, 11.0, 9.6)))]]

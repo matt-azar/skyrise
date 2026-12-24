@@ -53,22 +53,6 @@ func test_lib_stairs_listening_is_stamped() -> void:
 	await press(&"leave")
 
 
-func test_lib_stairs_the_unlisted_one_plays_once() -> void:
-	var booth := await enter("StairsBooth1") as LibStairsBooth
-	library().memory.erase("stairs_unlisted")
-	booth.dial(6 - booth.chosen)
-	booth.station_here.use(game.player)
-	booth.play()
-	check(booth.speaker().playing, "nothing plays")
-	booth.time = 10.0
-	booth.stop()
-	booth.play()
-	check(not booth.speaker().playing, "it plays again")
-	await press(&"leave")
-	booth.dial(1)
-	equal(booth.chosen, 0, "after the last place")
-
-
 func test_lib_stairs_curtain_draws() -> void:
 	var booth := await enter("StairsBooth1") as LibStairsBooth
 	prompted(booth, "Draw the curtain").use(game.player)
@@ -81,7 +65,7 @@ func test_lib_stairs_curtain_draws() -> void:
 
 
 func test_lib_stairs_owls() -> void:
-	var owl := await enter("StairsOwlSilence")
+	var owl := await enter("StairsOwlMemory")
 	await stand_on(0, 14, 6) # Out of the room.
 	await stand(owl, Vector3(0, 0, 2.5))
 	game.player.yaw = 0.0
@@ -92,11 +76,12 @@ func test_lib_stairs_owls() -> void:
 	check(owl.turned != was, "it looks the same way")
 	owl.restore(kept)
 	equal(owl.turned, was, "where it looked")
-	var other := await enter("StairsOwlExceptions")
+	var other := await enter("StairsOwlReason")
 	await stand(other, Vector3(0, 0, 1.4))
-	game.player.yaw = PI
 	prompted(other, "Pat the owl").use(game.player)
-	await wait_until(func() -> bool: return other.winks, 8.0, "a wink")
+	owl.restore({"turned": 0})
+	owl.turn_head()
+	equal(owl.turned, 6, "the turn toward the other owl")
 
 
 func test_lib_stairs_a_book_goes_to_camp_and_back() -> void:
@@ -118,7 +103,7 @@ func test_lib_stairs_a_book_goes_to_camp_and_back() -> void:
 
 
 func test_lib_stairs_busts_turn() -> void:
-	for who: String in ["Keller", "Lincoln", "Nobody", "Anonymous", "Reserved"]:
+	for who: String in ["Keller", "Lincoln", "Unknown", "Roman"]:
 		var bust := await enter("StairsBust" + who, 1)
 		prompted(bust, "Turn").use(game.player)
 		var kept: Dictionary = JSON.parse_string(JSON.stringify(bust.capture()))

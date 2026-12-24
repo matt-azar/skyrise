@@ -3,9 +3,6 @@ extends Prop
 ## A listening booth: a dial of six recordings, a horn, a card with the words, a
 ## curtain. Real voices, from data/grand_library/stairs_recordings.json, which
 ## also holds the time of every line. Leaving the booth stops them.
-##
-## Past 6 on the first booth's dial is a place with no number. It plays something
-## that isn't in the list, once.
 
 const LIST := "res://data/grand_library/stairs_recordings.json"
 const FOLDER := "res://art/grand_library/stairs/voices/"
@@ -18,7 +15,6 @@ const SHOWN := 11 ## Lines on the card at once.
 const LINE := 0.034
 const INK := Color("2a2018")
 const FADED := Color("8d7f64")
-const UNLISTED := "unlisted"
 const ENOUGH := 20.0 ## Seconds that count as having listened.
 
 @export var booth := "old"
@@ -102,19 +98,12 @@ func recordings() -> Array:
 
 
 func places() -> int:
-	return 7 if booth == "old" else 6
+	return recordings().size()
 
 
-## What the dial points at. Past the last number there may be something else.
+## What the dial points at.
 func current() -> Dictionary:
-	if chosen < 6:
-		return recordings()[chosen]
-	return _list[UNLISTED] if not _was_heard() else {}
-
-
-func _was_heard() -> bool:
-	var library := Lanthorn.of(self)
-	return library != null and library.memory.get("stairs_unlisted", false)
+	return recordings()[chosen]
 
 
 func _sit() -> void:
@@ -155,11 +144,8 @@ func play() -> void:
 	_line = -2
 	set_process(true)
 	var about := current()
-	if about.is_empty():
-		return
 	_speaker.stream = load(FOLDER + String(about.id) + ".ogg") as AudioStream
 	_speaker.play()
-	Lanthorn.of(self).tell(&"listening", {"id": about.id}) if Lanthorn.of(self) != null else null
 
 
 func stop() -> void:
@@ -169,8 +155,6 @@ func stop() -> void:
 	set_process(false)
 	_speaker.stop()
 	_hiss.stop()
-	if chosen == 6 and time > 4.0 and not _was_heard() and Lanthorn.of(self) != null: # Once.
-		Lanthorn.of(self).memory["stairs_unlisted"] = true
 	_line = -2
 	_show()
 
@@ -186,10 +170,6 @@ func _process(delta: float) -> void:
 		if absf(heard - time) > 0.25:
 			time = heard
 	var about := current()
-	if about.is_empty():
-		if time > 5.0:
-			stop()
-		return
 	if time > minf(ENOUGH, float(about.seconds) * 0.8):
 		Lanthorn.stamp(self, "listened")
 	var now := line_at(about, time)
@@ -213,22 +193,13 @@ static func line_at(about: Dictionary, at: float) -> int:
 func _show() -> void:
 	_dial.rotation.z = -_angle(chosen)
 	var about := current()
-	var hidden := chosen == 6
-	_title.text = "" if hidden else String(about.title)
-	_by.text = "" if hidden else String(about.by)
-	_foot.text = "" if hidden else "%d    Read by %s\n%s" % [chosen + 1, about.reader, about.date]
+	_title.text = about.title
+	_by.text = about.by
+	_foot.text = "%d    Read by %s\n%s" % [chosen + 1, about.reader, about.date]
 	for label: Label3D in [_title, _by, _foot]:
 		_fit(label, ROOM)
 	for label: Label3D in _lines:
 		label.text = ""
-	if hidden:
-		if about.is_empty():
-			if is_playing:
-				_lines[4].text = "Nothing is recorded here."
-		elif is_playing: # No card: the words come up as they are spoken.
-			for i: int in range(maxi(0, _line - 7), _line + 1):
-				_put(_lines[i - maxi(0, _line - 7) + 1], about.lines[i][1], i == _line)
-		return
 	var all: Array = about.lines
 	var first := clampi(_line - 4, 0, maxi(0, all.size() - SHOWN)) if is_playing else 0
 	for i: int in mini(SHOWN, all.size() - first):
@@ -257,7 +228,7 @@ func _fit(label: Label3D, room: float) -> void:
 
 ## Where a number is on the dial, clockwise from the top.
 func _angle(place: int) -> float:
-	return deg_to_rad(-135.0 + 45.0 * place) if place < 6 else deg_to_rad(180.0 - 45.0)
+	return deg_to_rad(-135.0 + 45.0 * place)
 
 
 func _draw(_player: Player) -> void:

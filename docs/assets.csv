@@ -3554,8 +3554,6 @@ art/grand_library/stairs/voices/nobody.ogg,"I'm Nobody! Who Are You? by Emily Di
 art/grand_library/stairs/voices/jabberwocky.ogg,"Jabberwocky by Lewis Carroll, read for LibriVox, February 2019",https://archive.org/details/spc188_1902_librivox,Josh Kibbey (reader),Public domain (dedicated by LibriVox)
 art/grand_library/stairs/voices/mask.ogg,"We Wear the Mask by Paul Laurence Dunbar, read for LibriVox, February 2019",https://archive.org/details/spc188_1902_librivox,Daryl Horton (reader),Public domain (dedicated by LibriVox)
 art/grand_library/stairs/voices/ozymandias.ogg,"Ozymandias by Percy Bysshe Shelley, read for LibriVox, August 2010",https://archive.org/details/short_poetry_089_librivox,Miss Avarice (reader),Public domain (dedicated by LibriVox)
-art/grand_library/stairs/voices/unlisted.ogg,"A voice on no list, worn like an old cylinder (tools/assets/lib_stairs_voices.py)",Made for Skyrise,"Skyrise, with Kokoro",Own work
-art/voices/lib_stairs/,"The same voice, clean (tools/audio/voices.py)",Made for Skyrise,"Skyrise, with Kokoro",Own work
 art/sounds/lib_stairs_*.ogg,The stair hall's sounds (tools/audio/lib_stairs.py),Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_stairs_horn.ogg,A brass horn with nobody speaking (tools/audio/lib_stairs.py),Made for Skyrise,Skyrise,Own work
 art/grand_library/stairs/poster_twins.webp,"Poster: The Chap-Book, The Twins, 1894","https://commons.wikimedia.org/wiki/File:The_Chap-book._No._1,_the_twins_LCCN2014647783.tif",Will H. Bradley,"Public domain in the US (published 1894, before 1931); Library of Congress: no known restrictions"

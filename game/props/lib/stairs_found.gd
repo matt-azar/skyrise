@@ -9,17 +9,17 @@ const HINGE := Vector3(0, 0.985, -0.3)
 const HOME_AFTER := 60.0
 ## id: picture or "", width and height in meters, place in the case, turn, name, label
 const THINGS: Array[Dictionary] = [
-	{"id": "violet", "size": Vector2(0.17, 0.2), "at": Vector2(-0.7, -0.03), "turn": 0.06, "name": "Pressed violet", "label": "VIOLET, 1900\nIn a grammar, at the\nsubjunctive."},
-	{"id": "ticket", "size": Vector2(0.17, 0.104), "at": Vector2(-0.46, -0.13), "turn": -0.1, "name": "Concert ticket", "label": "TICKET, 1850\nJenny Lind. In a hymnal,\nas a bookmark."},
-	{"id": "five", "size": Vector2(0.2, 0.0795), "at": Vector2(-0.44, 0.08), "turn": 0.05, "name": "Five-dollar note", "label": "FIVE DOLLARS, 1816\nIn a book on thrift. The bank\nfailed first."},
-	{"id": "readers", "size": Vector2(0.125, 0.19), "at": Vector2(-0.21, -0.05), "turn": -0.04, "name": "Photograph", "label": "TWO READERS\nIn a book on\nconversation."},
-	{"id": "letter", "size": Vector2(0.15, 0.2), "at": Vector2(0.0, -0.02), "turn": 0.09, "name": "Letter, never sent", "label": "LETTER, NEVER SENT\nIn an atlas, at Montana."},
-	{"id": "bacon", "size": Vector2(0.24, 0.06), "at": Vector2(0.24, 0.02), "turn": 0.0, "name": "", "label": "BACON, ONE RASHER\nIn a cookbook, at Eggs.\nWaxed by Mr. Wren."},
-	{"id": "sitter", "size": Vector2(0.11, 0.132), "at": Vector2(0.46, -0.05), "turn": -0.05, "name": "Tintype", "label": "SITTER UNKNOWN\nIn a railway timetable,\nat Departures."},
-	{"id": "children", "size": Vector2(0.11, 0.142), "at": Vector2(0.62, -0.06), "turn": 0.07, "name": "Portrait of two children", "label": "TWO CHILDREN\nIn a treatise on\nquiet."},
-	{"id": "hairpin", "size": Vector2(0.08, 0.05), "at": Vector2(0.75, 0.02), "turn": 0.5, "name": "", "label": "HAIRPINS, FOUR\nIn four novels."},
+	{"id": "violet", "size": Vector2(0.17, 0.2), "at": Vector2(-0.7, -0.03), "turn": 0.06, "name": "Pressed violet", "label": "PRESSED VIOLET, 1900\nFound in a Latin grammar."},
+	{"id": "ticket", "size": Vector2(0.17, 0.104), "at": Vector2(-0.46, -0.13), "turn": -0.1, "name": "Concert ticket", "label": "CONCERT TICKET, 1850\nFound in a hymnal."},
+	{"id": "five", "size": Vector2(0.2, 0.0795), "at": Vector2(-0.44, 0.08), "turn": 0.05, "name": "Five-dollar note", "label": "FIVE-DOLLAR NOTE, 1816\nFound in a book on banking."},
+	{"id": "readers", "size": Vector2(0.125, 0.19), "at": Vector2(-0.21, -0.05), "turn": -0.04, "name": "Photograph", "label": "PHOTOGRAPH, ABOUT 1885\nFound in a volume\nof sermons."},
+	{"id": "letter", "size": Vector2(0.15, 0.2), "at": Vector2(0.0, -0.02), "turn": 0.09, "name": "Letter", "label": "LETTER, UNDATED\nFound in an atlas."},
+	{"id": "bacon", "size": Vector2(0.24, 0.06), "at": Vector2(0.24, 0.02), "turn": 0.0, "name": "", "label": "SLICE OF BACON\nFound in a cookbook.\nPreserved in wax."},
+	{"id": "sitter", "size": Vector2(0.11, 0.132), "at": Vector2(0.46, -0.05), "turn": -0.05, "name": "Tintype", "label": "TINTYPE, ABOUT 1865\nFound in a railway\ntimetable."},
+	{"id": "children", "size": Vector2(0.11, 0.142), "at": Vector2(0.62, -0.06), "turn": 0.07, "name": "Portrait of two children", "label": "DAGUERREOTYPE,\nABOUT 1855\nFound in a school reader."},
+	{"id": "hairpin", "size": Vector2(0.08, 0.05), "at": Vector2(0.75, 0.02), "turn": 0.5, "name": "", "label": "HAIRPINS\nFound in four novels."},
 ]
-const LETTER := "Dear Walter,\n\nYou asked me in March and I\nsaid I would think. I have\nthought. It is yes.\n\nI will put this in the post as\nsoon as I finish my chapter.\n\nE."
+const LETTER := "Dear Walter,\n\nThank you for your letter of\nMarch 3. I have decided to\naccept. I can leave Boston on\nthe 20th and will bring the\ntwo trunks.\n\nPlease write to my sister\nabout the house.\n\nEleanor"
 
 var is_open := false
 
@@ -55,7 +55,7 @@ func _ready() -> void:
 	part(Ironwork.join(bars), Vector3.ZERO, _lid)
 	for thing: Dictionary in THINGS:
 		_lay(thing)
-	_look = station("Look into the case", "A and D: move along     E: lift the lid first, to take things out", Vector3(1.66, 0.1, 0.5), Vector3(0, 0.94, -0.03), Vector3(0, 1.62, 0.36), Vector3(0, TOP, 0.0))
+	_look = station("Look into the case", "A and D: move along the case", Vector3(1.66, 0.1, 0.5), Vector3(0, 0.94, -0.03), Vector3(0, 1.62, 0.36), Vector3(0, TOP, 0.0))
 	_look.began.connect(func() -> void: _face(0))
 	_look.pressed.connect(_pressed)
 	_lifter = handle("Lift the lid", Vector3(0.6, 0.12, 0.1), Vector3(0, 0.96, 0.34), func(_player: Player) -> void: lift(not is_open))
@@ -205,7 +205,7 @@ func _take(thing: Dictionary, player: Player) -> void:
 			sound("page", _lying[id].position, -14.0, 1.2)
 		return
 	if held != null:
-		Captions.say(self, "Your hands are full.")
+		Captions.say(self, "You are already carrying something.")
 		return
 	var item := Held.new(StringName("found:" + id), thing.name, Vector3((thing.size as Vector2).x, 0.01, (thing.size as Vector2).y))
 	_sheet(id, thing.size, item)
@@ -244,5 +244,5 @@ func _process(delta: float) -> void:
 			var library := Lanthorn.of(self)
 			if _alone[id] > HOME_AFTER and (library == null or not library.is_any_watched([(item as Held).global_position, _lying[id].global_position] as Array[Vector3])):
 				var lying := (item as Held).get_parent()
-				(lying if lying is Dropped else item as Node).queue_free()
+				(lying if lying is RigidBody3D else item as Node).queue_free()
 				_home(id)

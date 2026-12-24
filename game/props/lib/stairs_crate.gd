@@ -17,7 +17,6 @@ var _slow := 0.0
 func _ready() -> void:
 	var front := words("BOOKS\nFOR SOLDIERS", 0.07, Vector3(0, 0.25, 0.2515), Color("2a2018"), "typed")
 	front.line_spacing = -8.0
-	words("DROP IN ANY TIME", 0.024, Vector3(0, 0.085, 0.2515), Color("2a2018"), "typed").visibility_range_end = 6.0
 	_handle = handle("Look in the crate", Vector3(0.7, 0.4, 0.5), Vector3(0, 0.36, 0), _use)
 	get_tree().node_added.connect(_noticed)
 
@@ -27,7 +26,7 @@ func _process(delta: float) -> void:
 	if _slow > 0.0:
 		return
 	_slow = 0.4
-	_handle.prompt = "Give this book" if Hands.carried(self) is LibVolume and _volume == null else "Look in the crate"
+	_handle.prompt = "Give the book" if Hands.carried(self) is LibVolume and _volume == null else "Look in the crate"
 	if _volume == null:
 		return
 	_left -= 0.4
@@ -40,10 +39,10 @@ func _process(delta: float) -> void:
 func _use(player: Player) -> void:
 	var held := Hands.carried(self) as LibVolume
 	if held == null:
-		Captions.say(self, "One book, addressed to nobody in particular." if _volume != null else "Straw. The last lot has gone.")
+		Captions.say(self, "There is one book in the crate." if _volume != null else "The crate is empty.")
 		return
 	if _volume != null:
-		Captions.say(self, "It goes one at a time. The army was particular.")
+		Captions.say(self, "There is already a book in the crate.")
 		return
 	_volume = Hands.of(player).give() as LibVolume
 	add_child(_volume)
@@ -53,7 +52,7 @@ func _use(player: Player) -> void:
 	var library := Lanthorn.of(self)
 	if library != null and not _volume.book_id in sent():
 		(library.memory.get_or_add("stairs_sent", []) as Array).append(_volume.book_id)
-	Captions.say(self, "It will go out with the next train.")
+	Captions.say(self, "The book will go to a camp library and then return to its shelf.")
 	Lanthorn.stamp(self, "posters")
 
 
@@ -83,5 +82,3 @@ func _mark(volume: LibVolume) -> void:
 	ink.name = "CampStamp"
 	ink.rotation = Vector3(-PI / 2.0, 0.14, 0)
 	ink.pixel_size = minf(ink.pixel_size, measure.x * 0.8 / ink.font.get_string_size("WAR LIBRARY SERVICE", HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x)
-	if volume.get_parent() is Hands:
-		Captions.say(self, "It has a stamp in it: %s. Somebody has turned down a page." % camp)
