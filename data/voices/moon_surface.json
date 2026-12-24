@@ -1,0 +1,13 @@
+{
+  "lines": {
+    "here": { "voice": "am_puck", "effect": "radio", "speed": 0.88, "text": "Here she comes." },
+    "all": { "voice": "am_onyx", "effect": "radio", "speed": 0.85, "text": "Every supper there ever was." },
+    "hush": { "voice": "af_nicole", "effect": "radio", "speed": 0.95, "text": "Hush, Sam." },
+    "glad": { "voice": "bm_george", "effect": "radio", "speed": 0.82, "text": "Glad you could make it, Ivy." },
+    "supper": { "voice": "af_heart", "effect": "radio", "speed": 0.9, "text": "Well. Supper." },
+    "quiet": { "voice": "am_michael", "effect": "phone", "speed": 0.95, "text": "Is that Earth? Good. Hold still, please. We're not finished." },
+    "weather": { "voice": "am_michael", "effect": "phone", "speed": 0.95, "text": "We're getting stars in the window. Can you do something about the stars?" },
+    "home": { "voice": "am_michael", "effect": "phone", "speed": 0.92, "text": "Your mother called. We told her it was raining." },
+    "nobody": { "voice": "am_michael", "effect": "phone", "speed": 0.9, "text": "Lovely. Now do it once more, as if nobody were there." }
+  }
+}

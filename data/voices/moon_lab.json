@@ -1,0 +1,30 @@
+{
+  "effects": {},
+  "lines": {
+    "first": {
+      "voice": "af_kore",
+      "effect": "tape",
+      "text": "Calloway, July twentieth. Today two men will pick up the first rock ever collected on the Moon. I have four hundred and eleven of them in a drawer. I am very happy for them."
+    },
+    "quakes": {
+      "voice": "af_kore",
+      "effect": "tape",
+      "text": "The little ones came again. Seven knocks, every two minutes. I moved the instrument to be sure. They were still seven, and still on time."
+    },
+    "orange": {
+      "voice": "af_kore",
+      "effect": "tape",
+      "text": "Orange soil. Orange. I made Theo look at it too. Theo said it was gray, and then he said, oh."
+    },
+    "case": {
+      "voice": "af_kore",
+      "effect": "tape",
+      "text": "If you are filling my case for me, thank you. Read the labels, not the rocks. The rocks will say anything."
+    },
+    "tonight": {
+      "voice": "af_kore",
+      "effect": "tape",
+      "text": "Lights are low and we are off the air. I have put on my good boots. Back by supper."
+    }
+  }
+}

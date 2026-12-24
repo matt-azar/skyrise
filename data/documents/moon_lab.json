@@ -1,0 +1,322 @@
+{
+ "notebook": {
+  "name": "Dr. Calloway's notebook",
+  "style": "letter",
+  "paper": "efe9d6",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "Fourteen Kinds of Moon",
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Field notes, I. Calloway. How to tell them apart by looking. Where they are is on my map, some of it.",
+     "points": 38
+    },
+    {
+     "hand": "Mare basalt",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "Dark gray, even, heavy. No holes. Dullest one here and most of the Moon.",
+     "points": 38
+    },
+    {
+     "hand": "Vesicular basalt",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "The same, but full of bubbles, like bread.",
+     "points": 38
+    },
+    {
+     "hand": "Breccia",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "A patchwork. Pale bits stuck in dark bits stuck in pale bits. Look around the rims of big craters.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "hand": "Anorthosite",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "A WHITE one. You will know. You will shout.",
+     "points": 38
+    },
+    {
+     "hand": "Orange glass soil",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "Orange. Really orange. Take it to the lab in the light, then sit down.",
+     "points": 38
+    },
+    {
+     "hand": "Green glass",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "A pale green clod. Crumbles. Low ground, near the orange.",
+     "points": 38
+    },
+    {
+     "hand": "Dunite",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "Olive green all through, speckled and sugary. Very old, very deep, very pretty.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "hand": "Ilmenite",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "Black, flat, shiny. Down in the canyon, where the wall fell.",
+     "points": 38
+    },
+    {
+     "hand": "Iron meteorite",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "Brown and rusty-looking, and twice the weight of anything else. Cut it. Cut it and LOOK.",
+     "points": 38
+    },
+    {
+     "hand": "Impact melt",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "Black, smooth and flat. Rock that splashed. Try the middle of a crater, not the edge.",
+     "points": 38
+    },
+    {
+     "hand": "KREEP",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "Gray with a warm tint. Boring. The counter clicks. Out past the rim pad.",
+     "points": 38
+    }
+   ],
+   [
+    {
+     "hand": "Glass drop",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "A black teardrop. One only. The old probe keeps an eye on it.",
+     "points": 38
+    },
+    {
+     "hand": "Cut stone",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "I have nothing sensible to say about this one.",
+     "points": 38
+    },
+    {
+     "hand": "(no name)",
+     "points": 44,
+     "color": "a8371f"
+    },
+    {
+     "hand": "Lionel says to leave it where it is. I have left a space in the case.",
+     "points": 38
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Then: SAW, for a slice. MICROSCOPE, for the slice. SCALE. CASE.",
+     "points": 38
+    },
+    {
+     "hand": "Carry a bag. It holds six. I have made the long walk for one rock, and I was not proud.",
+     "points": 38
+    }
+   ]
+  ]
+ },
+ "colors": {
+  "name": "microscope card",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "What the Colors Mean"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Crossed filters in, turn the stage."
+    },
+    {
+     "text": "GRAY STRIPES: feldspar."
+    },
+    {
+     "text": "BRIGHT PINK, BLUE, GREEN: olivine."
+    },
+    {
+     "text": "DULL YELLOW, BROWN: pyroxene."
+    },
+    {
+     "text": "ALWAYS BLACK: glass, metal, or a hole."
+    },
+    {
+     "hand": "If it blinks, see Sam."
+    }
+   ]
+  ]
+ },
+ "saw": {
+  "name": "saw rules",
+  "style": "note",
+  "size": [
+   0.15,
+   0.14
+  ],
+  "pages": [
+   [
+    {
+     "hand": "One slice each. The blade came 240,000 miles."
+    },
+    {
+     "hand": "Wash your hands. The dust gets into the butter.  E.P."
+    }
+   ]
+  ]
+ },
+ "bell": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.16,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Hammer and feather."
+    },
+    {
+     "hand": "Try it WITH air, then without."
+    },
+    {
+     "hand": "Somebody really ought to do this on television.  Iris"
+    }
+   ]
+  ]
+ },
+ "quakes": {
+  "name": "instrument log",
+  "style": "typed",
+  "size": [
+   0.19,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "title": "Ground Motion"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The Moon rings like a bell. Footsteps, doors, rover, lander: it all shows on the drum. So does jumping, Theo."
+    },
+    {
+     "text": "NOT EXPLAINED: seven small knocks, very deep. Every 120 seconds. The drum turns once in 40, so they stand in a column."
+    },
+    {
+     "hand": "Nothing natural keeps time like that."
+    },
+    {
+     "hand": "Lionel knows. Lionel said \"I see.\""
+    }
+   ]
+  ]
+ },
+ "probe": {
+  "name": "memorandum",
+  "style": "typed",
+  "size": [
+   0.19,
+   0.23
+  ],
+  "pages": [
+   [
+    {
+     "title": "Prospector 4"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Landed 1966. Built to last 90 days. Nobody has told it."
+    },
+    {
+     "text": "The camera turns by itself. It follows whoever is nearest."
+    },
+    {
+     "text": "Ask for a picture any time. If it is smeared, the lens wants wiping. That is a walk of 100 meters, east by south."
+    },
+    {
+     "hand": "It counts people. It is never wrong. Peg checked, twice, and then went to lie down."
+    }
+   ]
+  ]
+ },
+ "supper": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.14,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Bags and tongs. Take one."
+    },
+    {
+     "hand": "Six rocks each. Not seven.  I.C."
+    }
+   ]
+  ]
+ }
+}

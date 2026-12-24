@@ -1,0 +1,10 @@
+{
+  "lines": {
+    "porch_1": {"voice": "af_sarah", "effect": "radio", "text": "That's suit seven on the porch. Huh. Mind the ramp, seven."},
+    "porch_2": {"voice": "am_michael", "effect": "radio", "text": "We are off the air, Peg."},
+    "porch_3": {"voice": "af_sarah", "effect": "radio", "text": "This isn't the air, Lionel. There isn't any."},
+    "dark": {"voice": "am_fenrir", "effect": "radio", "text": "Pokorny. If it's dark where you are, there's a lamp on your helmet. I labeled it."},
+    "hop": {"voice": "am_puck", "effect": "radio", "text": "Somebody's hopping down there. I can feel it in my chair."},
+    "late": {"voice": "af_bella", "effect": "radio", "text": "Calloway. If you find a green one, don't lick it. Bag it."}
+  }
+}

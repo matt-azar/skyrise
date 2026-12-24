@@ -1,0 +1,17 @@
+{
+  "about": "Peg Sorrell's tape for whoever flies Katydid. A machine in the control room plays the right piece.",
+  "lines": {
+    "descent": {"voice": "af_sarah", "effect": "radio", "text": "Katydid, this is Peg, on tape. The computer has her until you want her. Just move the stick."},
+    "yours": {"voice": "af_sarah", "effect": "radio", "text": "She's all yours."},
+    "three_hundred": {"voice": "af_sarah", "effect": "radio", "text": "Three hundred feet."},
+    "hundred": {"voice": "af_sarah", "effect": "radio", "text": "One hundred feet. Looking good."},
+    "sixty": {"voice": "af_sarah", "effect": "radio", "text": "Sixty feet, down two and a half."},
+    "thirty": {"voice": "af_sarah", "effect": "radio", "text": "Thirty feet. Picking up some dust."},
+    "contact": {"voice": "af_sarah", "effect": "radio", "text": "Contact light."},
+    "alarm": {"voice": "af_sarah", "effect": "radio", "text": "Twelve-oh-two. That one only means, 'I'm busy.' So are you. Keep going.", "say": "Twelve oh two. That one only means, I'm busy. So are you. Keep going."},
+    "low_fuel": {"voice": "af_sarah", "effect": "radio", "text": "Fuel's low. No hurry. Well. Some hurry."},
+    "reserve": {"voice": "af_sarah", "effect": "radio", "text": "That was the tank. Now you're on the one Ed doesn't mention."},
+    "edge": {"voice": "af_sarah", "effect": "radio", "text": "That's the edge of my map. Come on back."},
+    "feather": {"voice": "af_sarah", "effect": "radio", "text": "Are you down? I had to check the light."}
+  }
+}

@@ -1,0 +1,212 @@
+extends MoonSuite
+## The laboratory of the moon base: rocks from the ground to the case, its machines, and golf.
+
+
+func _handle_with(prop: Node, words: String) -> Interactable:
+	for node: Node in prop.find_children("*", "Area3D", true, false):
+		var thing := node as Interactable
+		if thing != null and thing.enabled and thing.prompt.contains(words):
+			return thing
+	check(false, "nothing says \"%s\" on %s" % [words, prop.name])
+	return null
+
+
+func test_moon_lab_rock_goes_from_the_ground_to_the_case() -> void:
+	var rocks := await enter("LabRocks") as MoonLabRocks
+	equal(rocks.ids.size(), 14, "kinds of rock")
+	var lying := rocks.get_node(^"Anorthosite") as Node3D
+	var at := lying.global_position - MoonBase.middle
+	await stand_outside(at.x - 1.0, at.z + 0.4)
+	await use(_handle_with(lying, "Pick up"), "the white rock")
+	check(Hands.has(rocks, "moon_rock"), "no rock in hand")
+	equal(rocks.where["anorthosite"], MoonLabRocks.HAND, "where the rock is")
+	check(not lying.visible, "it is still out there")
+	# Cut it.
+	base().set_suited(false)
+	var saw := await enter("LabSaw")
+	await stand_on(2.95, -10.6)
+	await use(_handle_with(saw, "Cut a slice"), "the saw")
+	await wait_until(func() -> bool: return rocks.is_cut["anorthosite"], 12.0, "the cut")
+	await wait_until(func() -> bool: return not bool(saw.get(&"_is_busy")), 6.0, "the saw to stop")
+	await use(_handle_with(saw, "Take the rock"), "the rock in the saw")
+	check(Hands.has(rocks, "moon_rock:anorthosite"), "did not get it back")
+	check("anorthosite" in rocks.slides, "no slide")
+	# The wrong place, then the right one.
+	var case := await enter("LabCase")
+	await stand_on(1.2, -5.5)
+	await use(_handle_with(case, "breccia"), "the wrong place")
+	check(Hands.has(rocks, "moon_rock"), "the case took it in the wrong place")
+	await stand_on(1.75 + 0.0, -5.5)
+	await use(_handle_with(case, ": anorthosite"), "the right place")
+	equal(rocks.where["anorthosite"], MoonLabRocks.CASE, "where the rock is now")
+	check("sample" in base().entries, "nothing in the log")
+	var kept: Variant = JSON.parse_string(JSON.stringify(rocks.capture()))
+	rocks.restore({})
+	equal(rocks.in_case(), 0, "rocks in an empty case")
+	rocks.restore(kept)
+	equal(rocks.in_case(), 1, "rocks in the case after loading")
+	check(rocks.is_cut["anorthosite"], "it grew back together")
+
+
+func test_moon_lab_bag_holds_six_and_the_case_can_be_filled() -> void:
+	var rocks := await enter("LabRocks") as MoonLabRocks
+	var player := game.player
+	var bags := await enter("LabBags")
+	await stand_on(-3.6, -5.2)
+	await use(_handle_with(bags, "Take a sample bag"), "the bags")
+	check(Hands.has(rocks, "moon_sample_bag"), "no bag")
+	for i: int in 6:
+		check(rocks.give(player, rocks.ids[i]), "the bag would not take rock %d" % i)
+	check(not rocks.give(player, rocks.ids[6]), "the bag took seven")
+	var table := await enter("LabTable")
+	await stand_on(-0.4, -7.2)
+	await use(_handle_with(table, "Empty the bag"), "the table")
+	equal(rocks.where[rocks.ids[3]], MoonLabRocks.TABLE, "where a rock went")
+	equal(rocks.carried().size(), 0, "rocks left in the bag")
+	Hands.of(player).discard()
+	# Left lying about, a rock is on the table the next time.
+	rocks.give(player, rocks.ids[8])
+	Hands.of(player).discard()
+	rocks.restore(rocks.capture())
+	equal(rocks.where[rocks.ids[8]], MoonLabRocks.TABLE, "a rock that was left about")
+	var case := await enter("LabCase") as MoonLabCase
+	for id: String in rocks.ids:
+		rocks.give(player, id)
+		case.call(&"_use", player, id)
+	equal(rocks.in_case(), 14, "rocks in the case")
+	check("case_full" in base().entries, "nobody noticed")
+
+
+func test_moon_lab_every_rock_can_be_reached() -> void:
+	var rocks := await enter("LabRocks") as MoonLabRocks
+	for id: String in rocks.ids:
+		var lying := rocks.get_node(NodePath(id.to_pascal_case())) as Node3D
+		var pick := lying.get_node(^"Handle") as Interactable
+		var at := lying.global_position - MoonBase.middle
+		await stand_outside(at.x + 0.9, at.z + 0.5)
+		await look_at_point(pick.global_position)
+		equal(game.player.target, pick, "looking at " + id)
+
+
+func test_moon_lab_hammer_and_feather() -> void:
+	var bell := await enter("LabBell")
+	await stand_on(2.9, -7.0)
+	await use(_handle_with(bell, "Drop them"), "the release")
+	await wait_until(func() -> bool: return not bool(bell.get(&"_is_moving")), 12.0, "the feather in air")
+	var fell: Vector2 = bell.get(&"_landed_at")
+	check(fell.y > fell.x + 1.0, "the feather fell like a stone in air: %s" % fell)
+	check("feather_drop" not in base().entries, "a tie in air")
+	await use(_handle_with(bell, "Lift them"), "the lift")
+	await wait_until(func() -> bool: return bool(bell.get(&"is_up")), 5.0, "the lift")
+	await use(_handle_with(bell, "Pump"), "the pump")
+	await wait_until(func() -> bool: return float(bell.get(&"air")) == 0.0, 8.0, "the pump")
+	await use(_handle_with(bell, "Drop them"), "the release")
+	await wait_until(func() -> bool: return not bool(bell.get(&"_is_moving")), 4.0, "both")
+	fell = bell.get(&"_landed_at")
+	check(absf(fell.y - fell.x) < 0.03, "not together: %s" % fell)
+	check(absf(fell.x - sqrt(2.0 * 1.02 / MoonBase.GRAVITY)) < 0.05, "the wrong gravity: %.2f s" % fell.x)
+	check("feather_drop" in base().entries, "nothing in the log")
+
+
+func test_moon_lab_drum_hears_jumps_and_the_thumper() -> void:
+	var drum := await enter("LabSeismograph") as MoonLabSeismograph
+	await stand_on(-4.6, -6.0)
+	await wait_until(game.player.is_on_floor, 3.0, "standing")
+	await physics_frames(30)
+	var before := drum.swing()
+	Input.action_press(&"hop")
+	await physics_frames(3)
+	Input.action_release(&"hop")
+	await physics_frames(20)
+	await wait_until(game.player.is_on_floor, 6.0, "landing")
+	await physics_frames(12)
+	check(drum.swing() > before + 2.0, "the drum did not hear a landing: %.1f" % drum.swing())
+	var kept: Variant = JSON.parse_string(JSON.stringify(drum.capture()))
+	drum.restore(kept)
+	check(drum.swing() > 1.0, "the trace was lost")
+	var thumper := await enter("LabThumper")
+	await stand_outside(-10.25, 66.3)
+	await use(_handle_with(thumper, "Raise"), "the winch")
+	await wait_until(func() -> bool: return bool(thumper.get(&"is_up")), 5.0, "the weight")
+	await use(_handle_with(thumper, "Let it go"), "the release")
+	await wait_until(func() -> bool: return "thumper" in base().entries, 5.0, "the weight to land")
+	await physics_frames(12)
+	check(drum.swing() > 20.0, "the thumper was too quiet: %.1f" % drum.swing())
+
+
+func test_moon_lab_golf_flies_far_and_stays() -> void:
+	var golf := await enter("LabGolf") as MoonLabGolf
+	await stand_outside(30.2, -22.7)
+	await use(golf.get_node(^"Station") as Interactable, "the tee")
+	check(game.player.station != null, "not playing")
+	await physics_frames(10)
+	Input.action_press(&"fire")
+	await wait_until(func() -> bool: return golf.power > 0.9, 4.0, "the backswing")
+	Input.action_release(&"fire")
+	await wait_until(func() -> bool: return golf.state == MoonLabGolf.AWAY, 2.0, "the hit")
+	await wait_until(func() -> bool: return golf.best > 0.0, 60.0, "the ball to stop")
+	check(golf.best > 120.0 and golf.best < 300.0, "it went %.0f m" % golf.best)
+	check("golf" in base().entries, "nothing in the log")
+	var count := golf.lying.size()
+	var kept: Variant = JSON.parse_string(JSON.stringify(golf.capture()))
+	golf.restore({})
+	golf.restore(kept)
+	equal(golf.lying.size(), count, "balls after loading")
+	game.player.station.leave()
+	if count > 0:
+		var at := golf.lying[0]
+		check(absf(at.y + MoonBase.middle.y - MoonGround.height(at + MoonBase.middle)) < 0.2, "the ball does not lie on the ground")
+
+
+func test_moon_lab_probe_sends_pictures() -> void:
+	var receiver := await enter("LabReceiver") as MoonLabReceiver
+	var probe := await enter("LabProbe") as MoonLabProbe
+	await stand_outside(93.6, 40.4)
+	await physics_frames(200)
+	check(base().memory.has(MoonLabProbe.SEEN), "the probe did not look")
+	await use(_handle_with(probe, "Wipe"), "the lens")
+	check(base().memory.has(MoonLabProbe.CLEAN), "still dusty")
+	base().set_suited(false)
+	await stand_on(-4.2, -8.45)
+	var counted: Array[int] = []
+	for i: int in 3:
+		if i == 0:
+			await use(_handle_with(receiver, "Ask"), "the receiver")
+		else:
+			receiver.ask()
+		await wait_until(func() -> bool: return not receiver.is_busy, 20.0, "a picture")
+		counted.append(receiver.subjects())
+	equal(counted, [1, 6, 7] as Array[int], "people in the pictures")
+	check("probe" in base().entries, "nothing in the log")
+	await use(_handle_with(receiver, "Take the picture"), "the print")
+	check(Hands.has(receiver, "probe_picture"), "no picture in hand")
+
+
+func test_moon_lab_microscope_and_the_rest() -> void:
+	var scope := await enter("LabMicroscope")
+	var rocks := await enter("LabRocks") as MoonLabRocks
+	rocks.cut("olivine")
+	await stand_on(-1.75, -10.5)
+	await use(scope.get_node(^"Station") as Interactable, "the microscope")
+	equal(scope.call(&"showing"), "olivine", "the newest slide")
+	await press(&"forward")
+	equal(scope.call(&"showing"), "cut", "the slide that was there first")
+	await physics_frames(5)
+	await press(&"fire")
+	check(not bool(scope.get(&"is_crossed")), "the filters stayed in")
+	game.player.station.leave()
+	await physics_frames(40)
+	var drawers := await enter("LabDrawers")
+	await stand_on(4.4, -6.6)
+	await use(_handle_with(drawers, "1967 (good"), "a drawer")
+	equal(int(drawers.call(&"capture")), 3, "the open drawer")
+	var spinner := await enter("LabCentrifuge")
+	await stand_on(4.5, -9.8)
+	await use(_handle_with(spinner, "Start"), "the centrifuge")
+	await wait_until(func() -> bool: return float(spinner.get(&"speed")) > 10.0, 4.0, "the rotor")
+	await use(_handle_with(spinner, "Open the lid"), "the lid")
+	check(not bool(spinner.get(&"is_open")), "the lid opened at speed")
+	var gloves := await enter("LabGloveBox")
+	var leaves: int = gloves.get(&"leaves")
+	game.player.place(MoonBase.middle + Vector3(-4.3, 0.02, -10.1), PI * 1.5, 0.0)
+	await wait_until(func() -> bool: return int(gloves.get(&"leaves")) > leaves, 40.0, "the ivy to grow behind the player's back")

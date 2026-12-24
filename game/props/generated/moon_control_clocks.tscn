@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4d3eca879082a590508c0314ee2a4105 as cc8d75dc5d3e09cf227299c1d09837db
+
+[ext_resource type="Script" path="res://game/props/moon/control_clocks.gd" id="ext_1"]
+
+[node name="MoonControlClocks" type="StaticBody3D" unique_id=1553187629]
+script = ExtResource("ext_1")
