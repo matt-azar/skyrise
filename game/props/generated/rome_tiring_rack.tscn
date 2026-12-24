@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from ce92f9ade3361a932a27a128f1467fb3 as 1e7e91d59277ce79ef9141a8c97da198
+; built from 0c4ebaaef3cda084874125c9cd0029df as 05b078217e3567ec9de784d8c58debec
 
 [ext_resource type="Script" path="res://game/props/rome/tiring_rack.gd" id="ext_1"]
 
@@ -19,7 +19,6 @@ albedo_color = Color(0.3529412, 0.10980392, 0.09803922, 1)
 roughness = 0.85
 
 [sub_resource type="ArrayMesh" id="box_1"]
-lightmap_size_hint = Vector2i(86, 86)
 _surfaces = [{
 "aabb": AABB(-1.25, 1.58, 0, 2.5, 0.16000009, 0.04),
 "attribute_data": PackedByteArray("fUEfP9wRNz/6gr473BE3P31BHz+hLyg/+oK+O6EvKD/cETc/+oK+O9wRNz99QR8/oS8oP/qCvjuhLyg/fUEfP/qCfj+/oG8/7oh7P7+gbz/6gn4/+oJ+P+6Iez/6gn4/TVkTP+6Iez9NWRM/+oJ+PxJ3BD/uiHs/EncEP/qCfj/KmnI/fUEfP8qacj/6gr47v6BvP31BHz+/oG8/+oK+O31BHz/KmnI/+oK+O8qacj99QR8/v6BvP/qCvju/oG8/"),
@@ -27,6 +26,7 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
 "material": SubResource("paint_3da208750d"),
+"name": "#5f3f26 r0.7",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -37,7 +37,9 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
+"lods": [0.46092305, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A")],
 "material": SubResource("paint_a73657fcb9"),
+"name": "#38241a r0.75",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,
@@ -49,11 +51,13 @@ _surfaces = [{
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
 "material": SubResource("paint_2cdbcef05d"),
+"name": "#5a1c19 r0.85",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
 "vertex_data": PackedByteArray("AACgvxWuxz+mm0Q8AACgPxWuxz+mm0Q8AACgv/YoXD+mm0Q8AACgP/YoXD+mm0Q8AACgPxWuxz8AAAAAAACgvxWuxz8AAAAAAACgP/YoXD8AAAAAAACgv/YoXD8AAAAAAACgPxWuxz+mm0Q8AACgPxWuxz8AAAAAAACgP/YoXD+mm0Q8AACgP/YoXD8AAAAAAACgvxWuxz8AAAAAAACgvxWuxz+mm0Q8AACgv/YoXD8AAAAAAACgv/YoXD+mm0Q8AACgPxWuxz+mm0Q8AACgvxWuxz+mm0Q8AACgPxWuxz8AAAAAAACgvxWuxz8AAAAAAACgv/YoXD+mm0Q8AACgP/YoXD+mm0Q8AACgv/YoXD8AAAAAAACgP/YoXD8AAAAA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }]
+blend_shape_mode = 0
 
 [node name="RomeTiringRack" type="StaticBody3D" unique_id=1472189397]
 script = ExtResource("ext_1")

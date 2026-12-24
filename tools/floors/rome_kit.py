@@ -22,6 +22,24 @@ FIRE, MOON, DUSK = "#ffae62", "#a9bfe6", "#8fa3cf" # Colors of light: flames, wi
 STOREY = 4.0
 
 
+_prop = prop
+
+
+def prop(boxes=None, *more, **k):
+    """A prop, made cheap to draw: thin rods get few sides, and merged props get plainer versions for far away."""
+    made = _prop([_thin(q) for q in boxes or []], *more, **k)
+    if made.get("merge"):
+        made = {"merge": True, "lods": True, **made}
+    return made
+
+
+def _thin(q):
+    if q.get("shape") != "cylinder" or q["size"][0] != q["size"][2] or q["size"][0] > 0.14:
+        return q
+    r, h = q["size"][0] / 2, q["size"][1]
+    return {**{a: c for a, c in q.items()}, "shape": "lathe", "points": [[0, 0], [rn(r), 0], [rn(r), h], [0, h]], "sides": 8 if r < 0.012 else 12 if r < 0.05 else 18}
+
+
 def ngon(radius, sides, flute=0.0):
     """An outline for a prism: a circle, or a fluted column's section."""
     n = sides * (2 if flute else 1)

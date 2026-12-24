@@ -137,6 +137,10 @@
             "type": "boolean",
             "description": "Draws all the boxes as one mesh. Use it for props with many small parts."
           },
+          "lods": {
+            "type": "boolean",
+            "description": "Gives a merged prop plainer versions for when it is far away. Use it for props of thousands of triangles."
+          },
           "script": {
             "type": "string",
             "description": "A script for the prop's root, which can add moving and usable parts."

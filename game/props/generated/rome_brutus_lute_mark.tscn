@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e92931020f740ab8b0c2a3c42f5a8344 as 09b3a2f508380bae74e00a519a9e5b4f
+; built from f212493ef537467e56fb38ec38e3cf68 as a05ff6568ef42167d4d29a48ef7d2a7c
 
 [ext_resource type="Script" path="res://game/props/rome/brutus_look.gd" id="ext_1"]
 
@@ -28,15 +28,20 @@ resource_name = "#6b4a2f r0.75"
 albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
 roughness = 0.75
 
-[sub_resource type="CylinderMesh" id="box_2"]
-lightmap_size_hint = Vector2i(4, 4)
-material = SubResource("paint_a66e77ef92")
-add_uv2 = true
-top_radius = 0.01
-bottom_radius = 0.01
-height = 0.07
-radial_segments = 32
-rings = 0
+[sub_resource type="ArrayMesh" id="box_2"]
+lightmap_size_hint = Vector2i(14, 10)
+_surfaces = [{
+"aabb": AABB(-0.01, -0.035, -0.01, 0.02, 0.07, 0.02),
+"attribute_data": PackedByteArray("27ZtP83MzD1agHE/mpkZPl3taT+amRk+SZJkPyo39z1JkmQ/cGKiPdu2bT/NzMw9Xe1pP83MTD1agHE/zcxMPdu2bT/NzMw9btt2P3Bioj1u23Y/Kjf3Pdu2bT/NzMw9WoBxP5qZGT7bti0/zcwMP0mSJD/NzEw9SZIkP83MDD/bti0/zcxMPbdtGz/NzEw9t20bP83MDD8lSRI9mplZP5IkyT5mZmY/JUkSPWZmZj+SJMk+mplZP5IkyT4zM3M/JUkSPTMzcz8pSRI9ZmbmPpIkyT4AAAA/JUkSPQAAAD+SJMk+ZmbmPpIkyT7NzAw/KUkSPc3MDD+SJMk+mpkZPiVJEj3NzMw9kiTJPs3MzD0pSRI9mpkZPilJEj3NzEw9kiTJPs3MTD3IWyg/MzNzP0mSJD9mZmY/27YtP7Kzaz/bti0/GxlhP0mSJD9mZmY/yFsoP5qZWT/KyCA/mplZP0mSJD9mZmY/t20bPxsZYT+3bRs/srNrP0mSJD9mZmY/ysggPzMzcz/IWyg/MzNzPw=="),
+"format": 34359742503,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQABQAEAAYABQAGAAcACAAHAAkACAAJAAoACwAKAAwADQAOAA8ADQAQAA4ADwARABIADwAOABEAEwAUABUAEwAWABQAFQAXABgAFQAUABcAGQAaABsAGQAcABoAGwAdAB4AGwAaAB0AHwAgACEAHwAiACAAIQAjACQAIQAgACMAJQAmACcAJwAmACgAKAApACoAKgApACsAKwAsAC0ALQAsAC4ALgAvADAAMAAvADEA"),
+"material": SubResource("paint_a66e77ef92"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 50,
+"vertex_data": PackedByteArray("AAAAAClcD70AAAAAAAAAAClcD70K1yM8arTnOylcD71qtOc7CtcjPClcD73ZuTQharTnOylcD71qtOe7AAAAAClcD70AAACA2bm0ISlcD70K1yO8arTnuylcD71qtOe7AAAAgClcD70AAACACtcjvClcD71iiweiarTnuylcD71qtOc7AAAAgClcD70AAAAA2bk0oilcD70K1yM8AAAAAClcD70K1yM8arTnOylcDz1qtOc7arTnOylcD71qtOc7AAAAAClcDz0K1yM8CtcjPClcDz3ZuTQhCtcjPClcD73ZuTQhCtcjPClcD73ZuTQharTnOylcDz1qtOe7arTnOylcD71qtOe7CtcjPClcDz3ZuTQh2bm0ISlcDz0K1yO82bm0ISlcD70K1yO82bm0ISlcD70K1yO8arTnuylcDz1qtOe7arTnuylcD71qtOe72bm0ISlcDz0K1yO8CtcjvClcDz1iiweiCtcjvClcD71iiweiCtcjvClcD71iiweiarTnuylcDz1qtOc7arTnuylcD71qtOc7CtcjvClcDz1iiwei2bk0oilcDz0K1yM82bk0oilcD70K1yM8AAAAAClcDz0K1yM8AAAAAClcDz0AAAAAarTnOylcDz1qtOc7CtcjPClcDz3ZuTQhAAAAAClcDz0AAACAarTnOylcDz1qtOe72bm0ISlcDz0K1yO8AAAAgClcDz0AAACAarTnuylcDz1qtOe7CtcjvClcDz1iiweiAAAAgClcDz0AAAAAarTnuylcDz1qtOc72bk0oilcDz0K1yM8AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/7//f/9//38AgP+//39UVamq/7//f1RVqar/f/9//38AgP//AID/f/+///8AgP9//7///wCA/3//v////7+qqqmq////v6qqqar//wCA/3//v///////fwCA//////9/AID//////38AgAAA/79UVamqAAD/v1RVqar//////38AgAAAAID/f/+/AAAAgP9//78AAACA/3//v/8//3+qqqmq/z//f6qqqaoAAACA/3//v/9//3//fwCA/3//f/9/AIAAgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vw==")
+}]
 
 [node name="RomeBrutusLuteMark" type="StaticBody3D" unique_id=967895761]
 script = ExtResource("ext_1")

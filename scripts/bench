@@ -15,6 +15,9 @@
 #   scripts/bench --route=hotel [FILE]    Only the routes with that in their name
 #   scripts/bench --route=hotel --scripts Also lists the props whose scripts take longest
 #   scripts/bench --graphics=low  As that choice in the pause menu runs
+#   scripts/bench --parts=hotel [--graphics=low]  Stands at each point of a route and times
+#                                  the card with lamps, reflections, props and lighting
+#                                  switched off in turn, to find what a floor spends it on
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
@@ -61,6 +64,10 @@ if [[ "${1:-}" == --rides ]]; then
 		echo "load average $(cut -d' ' -f1 /proc/loadavg)"
 		"${run[@]}" -- --new --rides="$levels" ${SKYRISE_PIECES:+--pieces} ${SKYRISE_WARM:+--warm} ${SKYRISE_AT_ONCE:+--at-once} | grep -E '^ride|ERROR|WARNING|^   ' || true
 	done
+	exit
+fi
+if [[ "${1:-}" == --parts=* ]]; then
+	"$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new "$@"
 	exit
 fi
 route=()

@@ -38,6 +38,8 @@ func _ready() -> void:
 		_add_tool("shots")
 	elif Args.has("bench"):
 		_add_tool("bench")
+	elif Args.has("parts"):
+		_add_tool("parts")
 	elif Args.has("rides"):
 		_add_tool("rides")
 	else:
@@ -78,7 +80,7 @@ func _physics_process(_delta: float) -> void:
 
 ## Writes the save. Automated runs that measure or photograph never do.
 func store() -> void:
-	if not playing or Args.has("shots") or Args.has("bench") or Args.has("rides"):
+	if not playing or Args.has("shots") or Args.has("bench") or Args.has("parts") or Args.has("rides"):
 		return
 	floors.capture()
 	var state := {}

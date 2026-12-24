@@ -49,16 +49,19 @@ func _fly(route: Dictionary, screen: RID) -> Dictionary:
 	if _game.floors.level != level:
 		await _game.floors.load_floor(level)
 		_game.elevator.place_at(level)
+	var station := await sit(_game, route)
 	# Fly it once first, so compiling shaders does not count.
-	await _pass(route, WARM_UP_SECONDS, screen)
-	var frames := await _pass(route, route.seconds, screen)
+	await _pass(route, WARM_UP_SECONDS, screen, station)
+	var frames := await _pass(route, route.seconds, screen, station)
 	if Args.has("scripts"):
 		var watcher: Node = (load("res://game/dev/script_times.gd") as GDScript).new()
 		add_child(watcher)
 		watcher.watch(_game.floors.floor_root)
-		await _pass(route, route.seconds, screen)
+		await _pass(route, route.seconds, screen, station)
 		print(route.name, "\n  ", "\n  ".join(watcher.report()))
 		watcher.queue_free()
+	if station != null:
+		station.leave()
 	var times: PackedFloat64Array = frames.times
 	var gpu: PackedFloat64Array = frames.gpu
 	# Where the longest frames were, and how much of each was scripts, to find their cause.
@@ -88,7 +91,21 @@ func _fly(route: Dictionary, screen: RID) -> Dictionary:
 	}
 
 
-func _pass(route: Dictionary, seconds: float, screen: RID) -> Dictionary:
+## Uses the station a route names, if any, and `call`s its prop's method. The camera
+## then stays in the player's seat, for things only seen from there.
+static func sit(game: Game, route: Dictionary) -> ActivityStation:
+	if not route.has("station"):
+		return null
+	var station := game.floors.floor_root.get_node(NodePath(route.station)) as ActivityStation
+	station.use(game.player)
+	await game.get_tree().create_timer(1.5).timeout
+	if route.has("call"):
+		station.get_parent().callv(route.call[0], (route.call as Array).slice(1))
+		await game.get_tree().create_timer(3.0).timeout
+	return station
+
+
+func _pass(route: Dictionary, seconds: float, screen: RID, station: ActivityStation) -> Dictionary:
 	var times := PackedFloat64Array()
 	var gpu := PackedFloat64Array()
 	var scripts := PackedFloat64Array()
@@ -105,6 +122,8 @@ func _pass(route: Dictionary, seconds: float, screen: RID) -> Dictionary:
 		_camera.global_position = Vector3(lerpf(from[0], to[0], between),
 				lerpf(from[1], to[1], between) + up, lerpf(from[2], to[2], between))
 		_camera.rotation.y = lerp_angle(deg_to_rad(from[3]), deg_to_rad(to[3]), between)
+		if station != null:
+			_camera.global_transform = station.view.global_transform
 		await get_tree().process_frame
 		var now := Time.get_ticks_usec()
 		times.append((now - last) / 1000.0)

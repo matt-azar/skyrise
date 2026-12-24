@@ -1,17 +1,17 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
-    "rome_torch": {"merge": true, "script": "res://game/props/rome/rome_torch.gd", "boxes": [
+    "rome_torch": {"merge": true, "lods": true, "script": "res://game/props/rome/rome_torch.gd", "boxes": [
       {"size": [0.09, 0.16, 0.025], "at": [0, 0, 0.012], "material": "#34322f r0.6 m0.6", "solid": false},
       {"size": [0.01, 0.1, 0.26], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.08, 0.02], [0, 0.05, 0.1], [0, 0.1, 0.13]], "sides": 8},
       {"size": [0.11, 0.345, 0.11], "at": [0, -0.08, 0.13], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0.012, 0], [0.02, 0.18], [0.045, 0.3], [0.055, 0.34], [0.04, 0.345], [0, 0.33]], "sides": 10}
     ]},
-    "rome_oil_lamp": {"merge": true, "script": "res://game/props/rome/rome_oil_lamp.gd", "boxes": [
+    "rome_oil_lamp": {"merge": true, "lods": true, "script": "res://game/props/rome/rome_oil_lamp.gd", "boxes": [
       {"size": [0.104, 0.044, 0.104], "at": [0, 0, 0], "material": "#a5613c r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.032, 0], [0.036, 0.008], [0.052, 0.022], [0.05, 0.036], [0.02, 0.044], [0, 0.04]], "sides": 16},
       {"size": [0.01, 0.034, 0.188], "at": [0, 0, 0], "material": "#a5613c r0.85", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.024, 0.04], [0, 0.026, 0.08], [0, 0.034, 0.094]], "sides": 8},
       {"size": [0.01, 0.05, 0.17], "at": [0, 0, 0], "material": "#a5613c r0.85", "radius": 0.005, "solid": false, "shape": "tube", "points": [[0, 0.03, -0.048], [0, 0.05, -0.075], [0, 0.028, -0.085], [0, 0.018, -0.05]], "sides": 8}
     ]},
-    "rome_lamp_stand": {"merge": true, "script": "res://game/props/rome/rome_lamp_stand.gd", "boxes": [
+    "rome_lamp_stand": {"merge": true, "lods": true, "script": "res://game/props/rome/rome_lamp_stand.gd", "boxes": [
       {"size": [0.2984, 0.12, 0.163], "at": [0, 0, 0], "material": "#7a5a30 r0.42 m0.85", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [0.0878, 0.08, 0.0479], [0.1492, 0, 0.0815]], "sides": 8},
       {"size": [0.2913, 0.12, 0.1753], "at": [0, 0, 0], "material": "#7a5a30 r0.42 m0.85", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [-0.0857, 0.08, 0.0516], [-0.1457, 0, 0.0876]], "sides": 8},
       {"size": [0.01, 0.12, 0.34], "at": [0, 0, 0], "material": "#7a5a30 r0.42 m0.85", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [-0.0012, 0.08, -0.1], [-0.0021, 0, -0.17]], "sides": 8},
@@ -21,18 +21,18 @@
     ]},
     "rome_letters": {"script": "res://game/props/raised_letters.gd", "boxes": [
     ]},
-    "rome_column": {"merge": true, "boxes": [
+    "rome_column": {"merge": true, "lods": true, "boxes": [
       {"size": [0.638, 0.1, 0.638], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [0.616, 3.65, 0.616], "at": [0, 0, 0], "material": "rome_marble", "shape": "lathe", "points": [[0, 0], [0.297, 0], [0.308, 0.04], [0.286, 0.08], [0.2464, 0.1], [0.264, 0.14], [0.2244, 0.18], [0.22, 0.2], [0.2178, 1.5], [0.1892, 3.45], [0.209, 3.47], [0.209, 3.5], [0.1914, 3.51], [0.198, 3.56], [0.286, 3.65], [0, 3.65]], "sides": 20},
       {"size": [0.616, 0.1, 0.616], "at": [0, 3.65, 0], "material": "rome_marble", "solid": false}
     ]},
-    "rome_column_painted": {"merge": true, "boxes": [
+    "rome_column_painted": {"merge": true, "lods": true, "boxes": [
       {"size": [0.638, 0.1, 0.638], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [0.616, 3.65, 0.616], "at": [0, 0, 0], "material": "rome_marble", "shape": "lathe", "points": [[0, 0], [0.297, 0], [0.308, 0.04], [0.286, 0.08], [0.2464, 0.1], [0.264, 0.14], [0.2244, 0.18], [0.22, 0.2], [0.2178, 1.5], [0.1892, 3.45], [0.209, 3.47], [0.209, 3.5], [0.1914, 3.51], [0.198, 3.56], [0.286, 3.65], [0, 3.65]], "sides": 20},
       {"size": [0.616, 0.1, 0.616], "at": [0, 3.65, 0], "material": "rome_marble", "solid": false},
       {"size": [0.4453, 1.2, 0.4453], "at": [0, 0.2, 0], "material": "#7c2f25 r0.7", "solid": false, "shape": "lathe", "points": [[0.2226, 0], [0.2226, 1.2]], "sides": 20}
     ]},
-    "rome_column_tall": {"merge": true, "boxes": [
+    "rome_column_tall": {"merge": true, "lods": true, "boxes": [
       {"size": [0.986, 0.1, 0.986], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [0.952, 7.65, 0.952], "at": [0, 0, 0], "material": "rome_marble", "shape": "lathe", "points": [[0, 0], [0.459, 0], [0.476, 0.04], [0.442, 0.08], [0.3808, 0.1], [0.408, 0.14], [0.3468, 0.18], [0.34, 0.2], [0.3366, 3.1], [0.2924, 7.45], [0.323, 7.47], [0.323, 7.5], [0.2958, 7.51], [0.306, 7.56], [0.442, 7.65], [0, 7.65]], "sides": 20},
       {"size": [0.952, 0.1, 0.952], "at": [0, 7.65, 0], "material": "rome_marble", "solid": false}
@@ -55,7 +55,7 @@
       {"size": [1.4, 0.07, 1.4], "at": [0, 0.43, 0], "material": "rome_marble", "radius": 0.015, "solid": false},
       {"size": [0.7, 1.8, 0.7], "at": [0, 0.5, 0], "material": "none"}
     ]},
-    "rome_seated": {"merge": true, "models": [{"scene": "res://art/models/rome_seated/rome_seated.glb", "at": [0, 0.5, 0]}], "boxes": [
+    "rome_seated": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/rome_seated/rome_seated.glb", "at": [0, 0.5, 0]}], "boxes": [
       {"size": [1.3, 0.5, 1.3], "at": [0, 0, 0], "material": "rome_marble"},
       {"size": [1.42, 0.12, 1.42], "at": [0, 0, 0], "material": "rome_marble", "radius": 0.02, "solid": false},
       {"size": [1.4, 0.07, 1.4], "at": [0, 0.43, 0], "material": "rome_marble", "radius": 0.015, "solid": false},
@@ -74,12 +74,12 @@
       {"size": [0.52, 0.07, 0.52], "at": [0, 0.98, 0], "material": "rome_marble", "radius": 0.015, "solid": false},
       {"size": [0.4, 0.6, 0.34], "at": [0, 1.05, 0], "material": "none"}
     ]},
-    "rome_bench": {"merge": true, "seats": [{"at": [-0.38, 0.45, 0], "size": [0.6, 0.1, 0.4]}, {"at": [0.38, 0.45, 0], "size": [0.6, 0.1, 0.4]}], "boxes": [
+    "rome_bench": {"merge": true, "lods": true, "seats": [{"at": [-0.38, 0.45, 0], "size": [0.6, 0.1, 0.4]}, {"at": [0.38, 0.45, 0], "size": [0.6, 0.1, 0.4]}], "boxes": [
       {"size": [1.5, 0.09, 0.42], "at": [0, 0.36, 0], "material": "rome_marble_carved", "radius": 0.02},
       {"size": [0.16, 0.36, 0.36], "at": [-0.52, 0, 0], "material": "rome_marble_carved", "radius": 0.02},
       {"size": [0.16, 0.36, 0.36], "at": [0.52, 0, 0], "material": "rome_marble_carved", "radius": 0.02}
     ]},
-    "rome_stool": {"merge": true, "seats": [{"at": [0, 0.445, 0], "size": [0.42, 0.1, 0.3]}], "boxes": [
+    "rome_stool": {"merge": true, "lods": true, "seats": [{"at": [0, 0.445, 0], "size": [0.42, 0.1, 0.3]}], "boxes": [
       {"size": [0.42, 0.045, 0.3], "at": [0, 0.4, 0], "material": "#6b4a2f r0.75", "radius": 0.012},
       {"size": [0.05, 0.42, 0.05], "at": [-0.16, 0, -0.1], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
       {"size": [0.05, 0.42, 0.05], "at": [-0.16, 0, 0.1], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
@@ -87,18 +87,18 @@
       {"size": [0.05, 0.42, 0.05], "at": [0.16, 0, 0.1], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
       {"size": [0.32, 0.03, 0.03], "at": [0, 0.14, 0], "material": "#6b4a2f r0.75", "solid": false}
     ]},
-    "rome_table": {"merge": true, "boxes": [
+    "rome_table": {"merge": true, "lods": true, "boxes": [
       {"size": [1.5, 0.06, 0.75], "at": [0, 0.7, 0], "material": "#6b4a2f r0.75", "radius": 0.012},
       {"size": [0.08, 0.7, 0.6], "at": [-0.6, 0, 0], "material": "#6b4a2f r0.75", "radius": 0.015},
       {"size": [0.08, 0.7, 0.6], "at": [0.6, 0, 0], "material": "#6b4a2f r0.75", "radius": 0.015},
       {"size": [1.2, 0.09, 0.04], "at": [0, 0.3, 0], "material": "#6b4a2f r0.75", "solid": false}
     ]},
-    "rome_amphora": {"merge": true, "boxes": [
+    "rome_amphora": {"merge": true, "lods": true, "boxes": [
       {"size": [0.38, 0.99, 0.38], "at": [0, 0, 0], "material": "#a5613c r0.85", "shape": "lathe", "points": [[0, 0], [0.04, 0.01], [0.05, 0.06], [0.16, 0.3], [0.19, 0.5], [0.165, 0.66], [0.07, 0.76], [0.05, 0.8], [0.05, 0.93], [0.075, 0.95], [0.075, 0.99], [0.045, 0.99], [0.045, 0.9], [0, 0.9]], "sides": 20},
       {"size": [0.3, 0.93, 0.01], "at": [0, 0, 0], "material": "#a5613c r0.85", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.05, 0.93, 0], [-0.13, 0.93, 0], [-0.15, 0.82, 0], [-0.13, 0.68, 0]], "sides": 8},
       {"size": [0.3, 0.93, 0.01], "at": [0, 0, 0], "material": "#a5613c r0.85", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.05, 0.93, 0], [0.13, 0.93, 0], [0.15, 0.82, 0], [0.13, 0.68, 0]], "sides": 8}
     ]},
-    "rome_brazier": {"merge": true, "script": "res://game/props/rome/rome_brazier.gd", "boxes": [
+    "rome_brazier": {"merge": true, "lods": true, "script": "res://game/props/rome/rome_brazier.gd", "boxes": [
       {"size": [0.56, 0.2, 0.56], "at": [0, 0.6, 0], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0.02], [0.2, 0.05], [0.27, 0.14], [0.28, 0.2], [0.26, 0.2], [0.2, 0.1], [0, 0.08]], "sides": 20},
       {"size": [0.4974, 0.68, 0.2103], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.2211, 0.68, 0.0935], [0.1474, 0.35, 0.0623], [0.2487, 0, 0.1051]], "sides": 8},
       {"size": [0.4326, 0.68, 0.3232], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.1923, 0.68, 0.1436], [-0.1282, 0.35, 0.0958], [-0.2163, 0, 0.1616]], "sides": 8},
