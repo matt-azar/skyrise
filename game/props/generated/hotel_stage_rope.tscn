@@ -1,0 +1,47 @@
+[gd_scene format=4]
+
+[ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/hotel_walnut.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/hotel/curtain_rope.gd" id="ext_3"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(7, 11)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.29999998, 0.12, 0.049999997)
+
+[sub_resource type="ArrayMesh" id="box_2"]
+lightmap_size_hint = Vector2i(14, 10)
+_surfaces = [{
+"aabb": AABB(-0.12, 0.416, 0.056, 0.24, 0.027999997, 0.027999997),
+"attribute_data": PackedByteArray("S5IkP83MTD23bRs/zcxMPbdtGz/NzAw/S5IkP83MDD+SJMk+mplZP5IkyT5mZmY/J0kSPWZmZj8nSRI9mplZP5IkyT4zM3M/JUkSPTMzcz+RJMk+zcxMPZIkyT7gzMw9JUkSPeDMzD0lSRI9zcxMPZEkyT6amRk+J0kSPZqZGT6SJMk+ZmbmPpIkyT4AAAA/JUkSPQAAAD8nSRI9ZmbmPpIkyT7NzAw/JUkSPczMDD/bti0/0MxMPdu2LT/MzAw/27ZtP9DMzD1u23Y/MDf3PVqAcT+amRk+btt2P3Zioj1agHE/08xMPV3taT/NzEw9SZJkP25ioj1JkmQ/Kjf3PV3taT+amRk+SZIkP2ZmZj/KyCA/MzNzP7dtGz+zs2s/t20bPxsZYT/KyCA/mplZP8hbKD+amVk/27YtPxsZYT/bti0/srNrP8hbKD8zM3M/"),
+"format": 34359742503,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcABQAIAAkABQAJAAYACgALAAwACgAMAA0ACwAOAA8ACwAPAAwAEAARABIAEAASABMAEQAUABUAEQAVABIAFgAAAAMAFgADABcAGAAZABoAGAAbABkAGAAcABsAGAAdABwAGAAeAB0AGAAfAB4AGAAgAB8AGAAaACAAIQAiACMAIQAjACQAIQAkACUAIQAlACYAIQAmACcAIQAnACgAIQAoACkAIQApACIA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 42,
+"vertex_data": PackedByteArray("j8L1vfYo3D4xCKw9j8L1vYI64T5ZoqM9j8L1PYI64T5ZoqM9j8L1PfYo3D4xCKw9j8L1vYI64T5ZoqM9j8L1vfhT4z4pXI89j8L1PfhT4z4pXI89j8L1PYI64T5ZoqM9j8L1vYI64T7yK3Y9j8L1PYI64T7yK3Y9j8L1vYI64T7yK3Y9j8L1vfYo3D5CYGU9j8L1PfYo3D5CYGU9j8L1PYI64T7yK3Y9j8L1vWoX1z7yK3Y9j8L1PWoX1z7yK3Y9j8L1vWoX1z7yK3Y9j8L1vfT91D4pXI89j8L1PfT91D4pXI89j8L1PWoX1z7yK3Y9j8L1vWoX1z5ZoqM9j8L1PWoX1z5ZoqM9j8L1vWoX1z5ZoqM9j8L1PWoX1z5ZoqM9j8L1vfYo3D4pXI89j8L1vYI64T5ZoqM9j8L1vfYo3D4xCKw9j8L1vfhT4z4pXI89j8L1vYI64T7yK3Y9j8L1vfYo3D5CYGU9j8L1vWoX1z7yK3Y9j8L1vfT91D4pXI89j8L1vWoX1z5ZoqM9j8L1PfYo3D4pXI89j8L1PfYo3D4xCKw9j8L1PYI64T5ZoqM9j8L1PfhT4z4pXI89j8L1PYI64T7yK3Y9j8L1PfYo3D5CYGU9j8L1PWoX1z7yK3Y9j8L1PfT91D4pXI89j8L1PWoX1z5ZoqM9/3//f/9/AID/f/+/VFWpqv9//79UVamq/3//f/9/AID/f/+/VFWpqgCA//8AAP+/AID//wAA/7//f/+/VFWpqv+///+qKlSV/7///6oqVJX/v///qipUlf//////fwCA//////9/AID/v///qipUlf+/AABUVamq/78AAFRVqar/vwAAVFWpqgCAAAAAAP+/AIAAAAAA/7//vwAAVFWpqv9//z+qKlSV/3//P6oqVJX/f/8/qipUlf9//z+qKlSVAAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AAACA/3//vwAAAID/f/+///8AgP9//7///wCA/3//v///AID/f/+///8AgP9//7///wCA/3//v///AID/f/+///8AgP9//7///wCA/3//v///AID/f/+/")
+}]
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(7, 11)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.29999998, 0.12, 0.08)
+
+[node name="HotelStageRope" type="StaticBody3D" unique_id=476756410]
+script = ExtResource("ext_3")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.03)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.46, 0.05)
+mesh = SubResource("box_3")

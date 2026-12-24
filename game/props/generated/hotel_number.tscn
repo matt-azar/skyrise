@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/hotel/number.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 9)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.17, 0.099999994, 0.006)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 9)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.14999999, 0.114999995, 0.005)
+
+[sub_resource type="StandardMaterial3D" id="paint_4faa96c052"]
+resource_name = "#15110f r0.3"
+albedo_color = Color(0.08235294, 0.06666667, 0.05882353, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(5, 9)
+material = SubResource("paint_4faa96c052")
+add_uv2 = true
+size = Vector3(0.14999999, 0.08, 0.009)
+
+[node name="HotelNumber" type="StaticBody3D" unique_id=1314630457]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.003)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0025)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0045)
+mesh = SubResource("box_3")

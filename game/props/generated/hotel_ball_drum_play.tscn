@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/band_instrument.gd" id="ext_1"]
+
+[node name="HotelBallDrumPlay" type="StaticBody3D" unique_id=660866937]
+script = ExtResource("ext_1")

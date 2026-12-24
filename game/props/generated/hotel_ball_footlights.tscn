@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/hotel/ball_dimmed.gd" id="ext_2"]
+
+[sub_resource type="StandardMaterial3D" id="paint_c4bac1eb78"]
+resource_name = "#141418 r0.3"
+albedo_color = Color(0.078431375, 0.078431375, 0.09411765, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(55, 57)
+material = SubResource("paint_c4bac1eb78")
+add_uv2 = true
+size = Vector3(5, 0.049999997, 0.14)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(54, 57)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(5, 0.089999996, 0.02)
+
+[node name="HotelBallFootlights" type="StaticBody3D" unique_id=227376750]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.07)
+mesh = SubResource("box_2")

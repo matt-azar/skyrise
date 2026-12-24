@@ -65,6 +65,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
 - The city is on render layer 2, and its sky light only reaches that layer.
+- Run `tools/assets/compress.py FOLDER` on new pictures. Godot imports them uncompressed, which takes four to eight times the memory.
 - `tools/assets/fetch.py` downloads the textures, models and sounds listed in `docs/assets.csv`.
 
 ## Code
@@ -112,6 +113,14 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - Levels 4 and 5. Read `docs/aquarium.md` before changing it. A prop with `game/props/aquarium/tank.gd` becomes the tank in `data/aquarium/tanks.json` that its `tank_id` names, and everything in the water uses a material from `tank.wet()`.
 - Framed pictures and posters are `aq_print`. `tools/aquarium/prints.py` makes the sheet they come from.
+
+## Hotel
+
+- Levels 22 to 25, one floor with four storeys. Everything's id starts with its area: `hall`, `bar`, `dining`, `kitchen`, `phones`, `library`, `ballroom`, `common` (galleries and corridors), `rooms` (furniture), `stories` (what the guests left) and `odd` (2508 and 2513). Sounds are made in `tools/audio/hotel_<area>.py`.
+- `Hotel.of(node)` joins the areas: guests, locks and keys, `memory`, and `tell(&"bell")` for news others can listen to through `news`. The guests are in `data/hotel.json`.
+- Things there change only unwatched. Use `HotelBehindBack.whenever(...)` or `Hotel.is_watched(at)`.
+- Paintings are `hotel_painting` with a `work` from `data/hotel_paintings.json`. `tools/assets/hotel_paintings.py` fetches them from museums.
+- Every room has a telephone, `hotel_telephone` with its `extension`. The news `ring` with `to` and `say` makes one ring.
 
 ## Arcade
 
