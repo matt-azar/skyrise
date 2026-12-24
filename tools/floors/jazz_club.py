@@ -52,7 +52,7 @@ WALLS = [
     w("core_south", [-8, 1.3], [8, 1.3], CREAM, [gap("elevator", 8, 1.2, 2.2)]), w("core_west", [-8, -5], [-8, 1.3], WALL), w("core_east", [8, -5], [8, 1.3], GREEN), w("core_north", [-8, -5], [8, -5], BRICK),
     w("shop_west", [-5, 1.3], [-5, 5.6], CREAM, [gap("hidden", 2.3, 1.0, 2.1)]), # The shop's shelves swing here.
     w("shop_east", [5, 1.3], [5, 5.6], CREAM, [door("stock", 2.3)]),
-    w("hall_north", [-20, 5.6], [8, 5.6], WALL, [door("kitchen", 4.8, 1.1), way("foyer", 10.5)], height=HIGH),
+    w("hall_north", [-20, 5.6], [8, 5.6], WALL, [gap("kitchen", 4.8, 1.4, 2.15), way("foyer", 10.5)], height=HIGH),
     w("hall_east", [8, 5.6], [8, 15], WALL, [door("stage_way", 0.8, 0.9), {"id": "control", "kind": "window", "at": 6.6, "width": 3.2, "height": 1.2, "sill": 1.25}], height=HIGH),
     w("stock_east", [8, 1.3], [8, 5.6], GREEN, [door("back", 2.3)]),
     w("foyer_north", [-14, 1.3], [-8, 1.3], WALL, [way("gallery", 3.0)]), w("kitchen_east", [-14, -3], [-14, 5.6], WALL), w("gallery_west", [-14, -9], [-14, -3], WALL, [door("gents", 1.5, 0.85), door("ladies", 4.5, 0.85)]),
