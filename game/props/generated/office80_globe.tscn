@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 26ce70950c3e11c009f3a6bd6fb0be48 as 13b6a7af244ad0752716c7953b995139
 
 [ext_resource type="Script" path="res://game/props/office80/globe.gd" id="ext_1"]
 

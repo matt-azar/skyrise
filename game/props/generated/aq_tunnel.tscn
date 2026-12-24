@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e246041d8156b38515438100c93a9925 as 9937383dc9cb9bd06538a956b42de53e
 
 [ext_resource type="Material" path="res://art/materials/aq_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/aq_tunnel_floor.tres" id="ext_2"]

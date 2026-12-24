@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 361b3fdf57a3076e417d3f903eb3db7a as 647b850d0f2472f20a5646ff8cc7f2a6
 
 [ext_resource type="Script" path="res://game/props/penthouse/library_tin.gd" id="ext_1"]
 

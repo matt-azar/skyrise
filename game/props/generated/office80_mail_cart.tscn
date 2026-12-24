@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from c38561def89f7e319333ebdc019ec389 as e0b6ccc77a099d6b237c569be8bb10b0
 
 [ext_resource type="Script" path="res://game/props/office80/office80_mail_cart.gd" id="ext_1"]
 

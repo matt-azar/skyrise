@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 561637f8431b714ac1a7a68f3600bb82 as 6f51fb916f7d24e5cf6124ece8ad9bed
 
 [ext_resource type="Material" path="res://art/materials/arcade_wall.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/book_tan.tres" id="ext_2"]

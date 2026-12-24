@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5c8dea1a11413225d4de29ff2dc65ff4 as 9ad7d2a9849d8074f75a64c212d758b0
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/time_clock.gd" id="ext_2"]

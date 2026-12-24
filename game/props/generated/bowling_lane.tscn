@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5700b0f4550f73a140959db574846126 as b174669df1dd402d6728245c8ba4bd5e
 
 [ext_resource type="Material" path="res://art/materials/bowling_lane.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/bowling/lane.gd" id="ext_2"]

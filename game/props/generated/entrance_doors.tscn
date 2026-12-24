@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from f8a6ed28fbfaba3e1914bcc3f6e58029 as d7a646aa22a6e5d7e80b7aa4f868843a
 
 [ext_resource type="Script" path="res://game/props/lobby/entrance_doors.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from eef3dffbe2c66bfbe11d650eeee2e186 as a4154b9eefe8702fe9f6fefca70d8c33
 
 [ext_resource type="Material" path="res://art/materials/aq_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/aq_terrazzo.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 09fa59445d9ef50cffc012709075367d as e7e41f1d688fe21fc5899aeffc46220b
 
 [ext_resource type="PackedScene" path="res://art/models/wooden_cutting_board/wooden_cutting_board.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/kitchen_bread.gd" id="ext_2"]

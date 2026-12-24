@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ff6aebabad7a22d18349103a1108addc as 51d0b4bfd3d893f3cd519400f81e99d8
 
 [ext_resource type="Script" path="res://game/props/greenhouse/palm.gd" id="ext_1"]
 

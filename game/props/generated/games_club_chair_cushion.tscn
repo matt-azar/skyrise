@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a0a960afc3a4682ea32b3d62598a186c as 16cd763b6dfc974738fcb96aedce447c
 
 [ext_resource type="Material" path="res://art/materials/leather.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_2"]

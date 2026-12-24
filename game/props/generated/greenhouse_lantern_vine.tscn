@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from e2e61262e4887dac92fe39bbc9484aa0 as 4d2098b1515ff717ea1ca7ddc9233052
 
 [ext_resource type="Script" path="res://game/props/greenhouse/lantern_vine.gd" id="ext_1"]
 

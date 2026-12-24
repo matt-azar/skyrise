@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2df25df081c6804e8eb2e9ba18bf1a9f as 1f42dc2b895316485c855889264208fe
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]

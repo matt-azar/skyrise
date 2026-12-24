@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 224cb619a0e64ab4d112a303d326a05f as 1396c5aa5afae08e16d17a958ad17097
 
 [ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office_machines/paper_bin.gd" id="ext_2"]

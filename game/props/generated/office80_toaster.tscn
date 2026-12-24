@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b8208d2095aca7db9fcc383f07ef8b36 as e6d95a1000bc0a3cc845d273c631c91a
 
 [ext_resource type="Script" path="res://game/props/office80/toaster.gd" id="ext_1"]
 

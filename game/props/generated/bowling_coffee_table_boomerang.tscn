@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ee927d7589101e91756e4b8bdc1c8e2d as 169f8eb522870e72f33bec1b7645b8fc
 
 [ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 

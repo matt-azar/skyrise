@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from bd81871c2ea3046b994028474f0b8f8a as cb12819b7cd2c3c98abef1a9840cfc0e
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/office80_walnut.tres" id="ext_2"]
