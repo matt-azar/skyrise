@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "hello": { "voice": "bm_fable", "effect": "speaker", "text": "Lucien Faure, in the cellar. Mind the step, and say good evening to them. They hear more than they admit." },
+    "sabre": { "voice": "bm_fable", "effect": "speaker", "text": "Beautiful. She went with her hat off, as she always wanted to." },
+    "tasting_five": { "voice": "bm_fable", "effect": "speaker", "text": "Five of five. You have been introduced to the whole family. I shall write you a certificate." },
+    "tasting_some": { "voice": "bm_fable", "effect": "speaker", "text": "A few of them were flattered. The others will forgive you by the cheese." },
+    "tasting_none": { "voice": "bm_fable", "effect": "speaker", "text": "None. Remarkable. They are all pretending they aren't hurt." },
+    "decant_clear": { "voice": "bm_fable", "effect": "speaker", "text": "Clear as a good conscience. He is awake now. Let him breathe before you ask him anything." },
+    "decant_cloudy": { "voice": "bm_fable", "effect": "speaker", "text": "A little cloudy. At his age, one is allowed to bring one's past to the table." },
+    "grille": { "voice": "bm_fable", "effect": "speaker", "text": "So you found the key. Look at him, but don't wake him. He is for somebody." },
+    "odile_phone": { "voice": "bf_isabella", "effect": "phone", "text": "Kitchen. If it is hot, bring it. If it is cold, explain it." },
+    "odile_star": { "voice": "bf_isabella", "effect": "phone", "text": "Three. Good. The oven is still on." }
+  }
+}

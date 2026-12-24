@@ -1,0 +1,46 @@
+{
+ "lines": {
+  "bell_1": {
+   "voice": "bm_george",
+   "text": "The private salon has rung. I confess that I stood up.",
+   "effect": "phone",
+   "speed": 0.92
+  },
+  "bell_2": {
+   "voice": "bm_george",
+   "text": "Thirteen covers were ordered. Thirteen regrets were received. We laid the table all the same.",
+   "effect": "phone",
+   "speed": 0.92
+  },
+  "bell_3": {
+   "voice": "bm_george",
+   "text": "The fourteenth guest is in his corner. He is very little trouble. Kindly don't discuss the sole in front of him.",
+   "effect": "phone",
+   "speed": 0.92
+  },
+  "bell_4": {
+   "voice": "bm_george",
+   "text": "If it concerns the mirror, the house has never noticed the mirror.",
+   "effect": "phone",
+   "speed": 0.92
+  },
+  "bell_5": {
+   "voice": "bm_george",
+   "text": "I am sending nobody up at once. He knows the way.",
+   "effect": "phone",
+   "speed": 0.92
+  },
+  "seated": {
+   "voice": "bm_george",
+   "text": "Fourteen at table. Thank you. I felt it from here.",
+   "effect": "phone",
+   "speed": 0.92
+  },
+  "gone": {
+   "voice": "bm_george",
+   "text": "One moment. I count thirteen again. Would you see if he is in the garden?",
+   "effect": "phone",
+   "speed": 0.92
+  }
+ }
+}

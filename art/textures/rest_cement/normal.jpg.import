@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dd7ys3gankorf"
-path="res://.godot/imported/normal.jpg-443f9f7de7bccf0a3e87e9ef24c8fd02.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-443f9f7de7bccf0a3e87e9ef24c8fd02.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rest_cement/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-443f9f7de7bccf0a3e87e9ef24c8fd02.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-443f9f7de7bccf0a3e87e9ef24c8fd02.s3tc.ctex"]
 
 [params]
 

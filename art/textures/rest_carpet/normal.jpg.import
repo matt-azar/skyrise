@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4ylr23ljagt5"
-path="res://.godot/imported/normal.jpg-c57604384d1108ca141f3342dd508b6e.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-c57604384d1108ca141f3342dd508b6e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rest_carpet/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-c57604384d1108ca141f3342dd508b6e.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-c57604384d1108ca141f3342dd508b6e.s3tc.ctex"]
 
 [params]
 

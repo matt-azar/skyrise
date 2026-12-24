@@ -1,0 +1,56 @@
+{
+ "guests": [
+  {
+   "name": "Prof. Achille Rivet",
+   "says": "Our president. \"Saw a black cat on the stairs and took it as a coincidence. Took to my bed as another.\""
+  },
+  {
+   "name": "Mme Rivet",
+   "says": "\"My husband is staying home, and I will not walk past a ladder alone.\""
+  },
+  {
+   "name": "Dr. Oscar Blin",
+   "says": "\"Superstition is a disease. I have caught it from a patient.\""
+  },
+  {
+   "name": "Mlle Suzanne Aubry",
+   "says": "\"I would come gladly on any other date.\""
+  },
+  {
+   "name": "M. Paul Teyssier",
+   "says": "\"Broke a mirror while shaving. See you in seven years.\""
+  },
+  {
+   "name": "Col. Hubert Dax",
+   "says": "\"Afraid of nothing. Unable to attend. The two are not connected.\""
+  },
+  {
+   "name": "Mme Clothilde Dax",
+   "says": "\"The colonel is under the bed. He says it is for the draft.\""
+  },
+  {
+   "name": "M. Émile Portal",
+   "says": "\"Delighted to be one of twelve.\" He has done the sum wrong."
+  },
+  {
+   "name": "Mlle Irène Salvat",
+   "says": "\"I dreamed that I came. It was a lovely evening. I would rather not spoil it.\""
+  },
+  {
+   "name": "M. Gaston Lhomme",
+   "says": "\"I counted the guests, and then I counted the exits.\""
+  },
+  {
+   "name": "The Abbé Morin",
+   "says": "\"One of thirteen left a table early once. I know how that ended.\""
+  },
+  {
+   "name": "Mme Louise Verne",
+   "says": "\"I have dined in that room before.\" Nothing else is written there."
+  },
+  {
+   "name": "M. Personne",
+   "says": "No regrets. He is the only one who said he would come."
+  }
+ ]
+}

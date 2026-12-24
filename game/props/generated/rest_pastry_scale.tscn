@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 90a391564e5fad2508ee77018f27a04f as 8fa291c029c218b06bf0b3f6daa91403
+
+[ext_resource type="Script" path="res://game/props/restaurant/pastry/scale.gd" id="ext_1"]
+
+[node name="RestPastryScale" type="StaticBody3D" unique_id=2100752413]
+script = ExtResource("ext_1")

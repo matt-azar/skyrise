@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "tube_1": {"voice": "bf_isabella", "effect": "speaker", "text": "Odile. The range is lit. The consommé does not like to be hurried. Neither do I."},
+    "tube_2": {"voice": "bf_isabella", "effect": "speaker", "text": "If the butter is quiet, it is ready. If it is black, it is Tuesday's butter."},
+    "tube_3": {"voice": "bf_isabella", "effect": "speaker", "text": "One cover tonight. So there are no small mistakes."},
+    "tube_4": {"voice": "bf_isabella", "effect": "speaker", "text": "He is anonymous. That is how we know that it is him."},
+    "tube_5": {"voice": "bf_isabella", "effect": "speaker", "text": "Table for one. Same as always. Make it as though he had never eaten before."},
+    "boil": {"voice": "bf_isabella", "effect": "speaker", "text": "I can hear it boiling from here. Turn it down."},
+    "black": {"voice": "bf_isabella", "effect": "speaker", "text": "That was butter. Tip it out. We say nothing."},
+    "clear": {"voice": "bf_isabella", "effect": "speaker", "text": "I can read the date on the coin. Send it."},
+    "golden": {"voice": "bf_isabella", "effect": "speaker", "text": "Golden. You listened. Send it."},
+    "rung": {"voice": "bf_isabella", "effect": "speaker", "text": "Service. Leave it. It will be fetched."}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "lines": {
+    "call_colonel": { "voice": "bm_lewis", "effect": "phone", "text": "Poole. Colonel. One. I sit with a wall behind me. It has kept me alive since Tuesday week." },
+    "call_blanc": { "voice": "bf_alice", "effect": "phone", "text": "Madame Blanc, for one. My late husband will want the table beside mine, so nobody may sit there. He takes up very little room." },
+    "call_finch": { "voice": "af_nicole", "effect": "phone", "text": "Miss Finch. I write novels. Seat me beside somebody, so I can listen. But not beside the Colonel. He is in the last one." },
+    "anselme_plan": { "voice": "bm_george", "effect": "phone", "text": "Anselme here. Eight parties, and everybody content. In thirty years I have not managed it. I will light the candles, in case they come." },
+    "anselme_star": { "voice": "bm_george", "effect": "phone", "text": "Anselme here. Please go and look at the plaque. I have polished it four times, and it is still there." },
+    "odile_1": { "voice": "bf_isabella", "effect": "speaker", "text": "Kitchen. Don't blow, I am holding something hot. Everything is hot. Send me a ticket." },
+    "odile_2": { "voice": "bf_isabella", "effect": "speaker", "text": "Is he here? No. Is he seated? Good. Then the sauce goes on." },
+    "rose_ring": { "voice": "bf_lily", "text": "I know everybody by their coats, dear. You haven't got one on. Who are you being tonight?" },
+    "rose_check": { "voice": "bf_lily", "text": "I'll hang it where I can see it. Don't lose your ticket. People do lose themselves, and I have nowhere to put them." },
+    "rose_seven": { "voice": "bf_lily", "text": "Number seven comes every night and hangs up nothing at all. Beautifully made. You can hardly see the stitches." },
+    "rose_done": { "voice": "bf_lily", "text": "Every coat with its number, and brushed besides. Take the flower, dear. It was for somebody, but he never looks." }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "cookbook": {
+    "name": "Odile's cookbook",
+    "style": "letter",
+    "size": [0.21, 0.29],
+    "pages": [[{"gap": 60}, {"title": "The Book of the Kitchen", "center": true}, {"line": true}, {"text": "Personne", "center": true, "points": 50}, {"gap": 30}, {"text": "Property of Odile Marchand.", "center": true}, {"gap": 240}, {"hand": "Take it out of my kitchen and I will know.  O."}], [{"title": "Consommé"}, {"small": "for one"}, {"line": true}, {"text": "Whisk the whites into the cold stock. All of it must be cold."}, {"text": "Now bring up the heat as if somebody were asleep."}, {"text": "The whites will rise and carry the cloud up with them. Leave them alone."}, {"text": "It should tremble. If it boils, the cloud comes back."}, {"text": "When the broth shows clear at the edge, make a hole. Ladle it gently, through a cloth."}, {"gap": 6}, {"hand": "Put a coin in the bowl. If you can read the date, stop."}], [{"title": "Sole meunière"}, {"small": "for one"}, {"line": true}, {"text": "Flour the fish on both sides. Shake off what it does not need."}, {"text": "Butter in a hot pan. It melts, it sings, it foams."}, {"text": "When the foam falls and the singing stops, it smells of hazelnuts. That moment is the recipe."}, {"text": "In goes the fish. Spoon the butter over it, and over it again."}, {"text": "Turn it once. Lemon. Parsley."}, {"gap": 6}, {"hand": "Once means once."}], [{"title": "The five mothers"}, {"line": true}, {"text": "Béchamel is milk. Velouté is white stock. Espagnole is brown stock and a tomato."}, {"text": "Tomate is what it says. Each of them starts with butter and flour."}, {"text": "Hollandaise is butter, yolks, lemon and nerve."}, {"text": "All the other sauces are their daughters. The chart hangs over the bench."}, {"gap": 10}, {"hand": "I have met all of them. Robert was the difficult one."}], [{"title": "On the guest"}, {"line": true}, {"text": "He eats everything. He sends nothing back. He says nothing."}, {"text": "In thirty years I have had one compliment from him. The plate was clean."}, {"gap": 10}, {"hand": "All the plates are clean.  Ivy"}, {"gap": 8}, {"hand": "Ivy, stop writing in my book.  O.", "color": "7a2a22"}]]
+  },
+  "rota": {
+    "name": "staff rota",
+    "style": "plain",
+    "size": [0.4, 0.34],
+    "pages": [[{"title": "The brigade, this week"}, {"columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], ["Sauce", "Odile", "Odile", "Odile", "Odile", "Odile", "Odile"], ["Fish", "Odile", "Odile", "Odile", "Odile", "Odile", "Odile"], ["Pastry", "Bettine", "Bettine", "Bettine", "Bettine", "Bettine", "Bettine"], ["Cold", "Gaspard", "Gaspard", "Gaspard", "Gaspard", "Gaspard", "Gaspard"], ["Dishes", "Ivy", "Ivy", "Ivy", "Ivy", "Ivy", "Ivy"]]}, {"line": true}, {"text": "Staff supper at six. Soup.", "points": 34}, {"hand": "Sunday we are closed. He comes anyway."}]]
+  },
+  "ivy_1": {
+    "name": "slip by the sink",
+    "style": "note",
+    "size": [0.13, 0.13],
+    "pages": [[{"hand": "Chef,", "points": 62}, {"hand": "His plates come back clean already. I wash them all the same.", "points": 62}, {"hand": "Ivy", "points": 62}]]
+  },
+  "ivy_2": {
+    "name": "slip by the sink",
+    "style": "note",
+    "size": [0.13, 0.13],
+    "pages": [[{"hand": "Not wiped clean. New clean.", "points": 62}, {"hand": "I tried one against the light. No fork has ever touched it.", "points": 62}, {"hand": "Ivy", "points": 62}]]
+  },
+  "ivy_3": {
+    "name": "slip by the sink",
+    "style": "note",
+    "size": [0.13, 0.13],
+    "pages": [[{"hand": "Whoever does the scrubbing now: thank you.", "points": 60}, {"hand": "The rack is on the right. The hot tap sticks.", "points": 60}, {"hand": "Ivy", "points": 60}]]
+  },
+  "manners": {
+    "name": "notice for the waiters",
+    "style": "deco",
+    "size": [0.3, 0.36],
+    "pages": [[{"title": "Manners at the door", "center": true, "points": 56}, {"line": true}, {"text": "1. Push with the shoulder. Never with the plate."}, {"text": "2. Out by the right. In by the right."}, {"text": "3. Say “hot” when it is hot."}, {"text": "4. The smile goes on before the door opens."}, {"text": "5. If the door is already moving, let him pass."}, {"gap": 10}, {"small": "Anselme"}]]
+  },
+  "sauces": {
+    "name": "chart of the sauces",
+    "style": "letter",
+    "size": [0.5, 0.56],
+    "pages": [[{"title": "The mothers and their daughters", "center": true, "points": 36}, {"line": true}, {"title": "Béchamel.  Butter, flour, milk.", "points": 26}, {"text": "+ cheese: Mornay.   + onions: Soubise.   + cream: Crème.   + mustard: Moutarde.", "points": 21}, {"title": "Velouté.  Butter, flour, white stock.", "points": 26}, {"text": "+ cream: Suprême.   + yolks and lemon: Allemande.   + tomatoes: Aurore.   + shallots and white wine: Bercy.   + onions and paprika: Hongroise.", "points": 21}, {"title": "Espagnole.  Butter, flour, brown stock, tomatoes.", "points": 26}, {"text": "+ red wine and shallots: Bordelaise.   + mushrooms, shallots and white wine: Chasseur.   + onions, mustard and white wine: Robert.", "points": 21}, {"title": "Hollandaise.  Butter, yolks, lemon.", "points": 26}, {"text": "+ cream: Mousseline.   + shallots and tarragon: Béarnaise.", "points": 21}, {"title": "Tomate.  Butter, flour, tomatoes.", "points": 26}, {"text": "She never had children.", "points": 21}]]
+  }
+}

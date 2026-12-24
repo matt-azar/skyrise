@@ -1,0 +1,63 @@
+{
+  "champagnes": [
+    { "id": "clemence", "name": "Aunt Clémence, 1893", "about": "Dry, quick and never late.", "foil": "#b08a45" },
+    { "id": "hippolyte", "name": "Cousin Hippolyte, 1899", "about": "All bubbles, no conversation.", "foil": "#7a2430" },
+    { "id": "twins", "name": "The Twins, 1904", "about": "This one is the elder. Or it isn't.", "foil": "#1f6468" },
+    { "id": "widow", "name": "The Widow Faure, 1911", "about": "She has outlived three glasses.", "foil": "#2a2624" }
+  ],
+  "family": [
+    "Uncle Barnabé. Red, broad, and falls asleep after the cheese.",
+    "Cousin Adèle. Pale, and better company than she looks.",
+    "A nephew. Too young. Put him back for ten years.",
+    "Great-aunt Sidonie. Nobody has dared to open her since 1908.",
+    "Uncle Théodore. He was difficult for years, and now everybody wants him.",
+    "A cousin by marriage. From Bordeaux. She mentions it.",
+    "Little Félix. Charming with fish.",
+    "My brother Armand. We don't speak. We do sit down together.",
+    "Grandmother Faure. Dust her gently. She remembers.",
+    "One of the quiet cousins from the Jura. He tastes of walnuts and patience.",
+    "Godfather Émile. Generous, and a little loud at the finish.",
+    "The label is blank. We say it is somebody we haven't met."
+  ],
+  "vintages": [
+    { "id": "absent", "name": "Clos de l'Absent, 1898", "color": "#5a1016", "about": "He never comes to family dinners. He sends this." },
+    { "id": "vide", "name": "Domaine du Vide, 1904", "color": "#6e1a1c", "about": "Light on her feet. Pour as if she were asleep." },
+    { "id": "chaise", "name": "Château Chaise, 1906", "color": "#4a0c18", "about": "Grandfather's favorite. So he is half sediment." },
+    { "id": "minuit", "name": "Côte de Minuit, 1911", "color": "#3e0a1c", "about": "Dark, slow, and worth waiting up for." },
+    { "id": "personne", "name": "Réserve Personne, 1900", "color": "#6a2016", "about": "As old as the house. There are not many of him left." }
+  ],
+  "regions": [
+    { "id": "loire", "name": "Loire", "at": [0.37, 0.42] },
+    { "id": "alsace", "name": "Alsace", "at": [0.845, 0.31] },
+    { "id": "burgundy", "name": "Burgundy", "at": [0.67, 0.44] },
+    { "id": "jura", "name": "Jura", "at": [0.775, 0.5] },
+    { "id": "bordeaux", "name": "Bordeaux", "at": [0.385, 0.69] },
+    { "id": "rhone", "name": "Rhône", "at": [0.7, 0.65] },
+    { "id": "provence", "name": "Provence", "at": [0.8, 0.745] },
+    { "id": "languedoc", "name": "Languedoc", "at": [0.565, 0.79] }
+  ],
+  "wines": [
+    { "region": "alsace", "color": "#dfe08a", "look": "Pale, with green in it", "nose": ["lime", "wet slate", "a lamp being filled"], "taste": "Dry as a good excuse.", "remark": "Alsace. A tall cousin in a tall bottle." },
+    { "region": "alsace", "color": "#e6c95e", "look": "Gold, and a little proud", "nose": ["roses", "lychee", "ginger"], "taste": "Perfume first, then spice.", "remark": "Alsace. She always overdresses." },
+    { "region": "loire", "color": "#e8e6a8", "look": "Nearly water", "nose": ["flint", "gooseberry", "cut grass"], "taste": "Sharp, clean, gone.", "remark": "The Loire. He was a river pilot in another life." },
+    { "region": "loire", "color": "#8e1f3a", "look": "Bright red, thin at the rim", "nose": ["pencil shavings", "raspberry", "green pepper"], "taste": "Cool and light.", "remark": "The Loire, in red. The family is still surprised." },
+    { "region": "burgundy", "color": "#8a2430", "look": "Garnet. The cloth shows through", "nose": ["cherry", "forest floor", "old silk"], "taste": "Soft, and then it stays.", "remark": "Burgundy. My mother's side." },
+    { "region": "burgundy", "color": "#e8cf6e", "look": "Straw gold", "nose": ["hazelnut", "butter", "white peach"], "taste": "Round, with a straight back.", "remark": "Burgundy, in white. She inherited the house." },
+    { "region": "jura", "color": "#d9a838", "look": "Deep yellow, like a lamp", "nose": ["walnut", "old apples", "curry"], "taste": "Salty. It should be wrong.", "remark": "The Jura. Six years in a barrel, and nobody checked on him." },
+    { "region": "bordeaux", "color": "#4e0f22", "look": "Dark, with a brick edge", "nose": ["cedar", "blackcurrant", "a cigar box"], "taste": "Grips the teeth, then apologizes.", "remark": "Bordeaux. He brings a lawyer to dinner." },
+    { "region": "bordeaux", "color": "#e2a032", "look": "Thick gold. It clings", "nose": ["apricot", "honey", "saffron"], "taste": "Very sweet, and quite serious.", "remark": "Bordeaux, the sweet side. She was kissed by a fungus." },
+    { "region": "rhone", "color": "#3c0a26", "look": "Purple, almost ink", "nose": ["black pepper", "violets", "smoke"], "taste": "Warm all the way down.", "remark": "The Rhône. He sings on the stairs." },
+    { "region": "provence", "color": "#eeb09a", "look": "The pink of a shell", "nose": ["peach skin", "thyme", "salt air"], "taste": "It tastes of having nothing to do.", "remark": "Provence. She only visits in summer." },
+    { "region": "languedoc", "color": "#5e1220", "look": "Red, and not shy", "nose": ["warm stones", "black olive", "rosemary"], "taste": "Sun, dust and a long walk.", "remark": "The Languedoc. There are many of them, and they all sent a card." }
+  ],
+  "titles": ["Personne", "Dinner for Nobody", "A Table for One", "The Eight O'Clock", "Seven Courses", "The Third Star", "The Kept Table", "What There Is"],
+  "mottos": ["Everything is ready.", "Nobody goes hungry.", "We have kept your table.", "Served hot. Returned clean.", "With all our hearts.", "Elbows are forgiven.", "Please don't get up.", "The soup can wait no longer."],
+  "theories": [
+    { "who": "Anselme", "note": "Tall. Gray gloves.", "say": "Anselme: “Tall, with gray gloves. I have never seen the gloves. I noticed their absence.”" },
+    { "who": "Mme. Rose", "note": "A small coat", "say": "Madame Rose: “His ticket is always out and his peg is always empty. So, a very small coat.”" },
+    { "who": "Gaspard", "note": "A sailor", "say": "Gaspard: “He eats oysters without a sound. Navy.”" },
+    { "who": "Bettine", "note": "Shy!", "say": "Bettine: “He's shy! He waits until we all look away. I would, too.”" },
+    { "who": "Lucien", "note": "Family?", "say": "Lucien: “He leaves the glass empty and the sediment in it. That is somebody who was brought up properly.”" },
+    { "who": "Odile", "note": "Hungry", "say": "Odile: “Hungry. That is all I need to know.”" }
+  ]
+}

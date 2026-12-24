@@ -1,0 +1,113 @@
+{
+  "cellar_book": {
+    "name": "cellar book", "style": "letter", "size": [0.24, 0.32],
+    "pages": [[
+      { "title": "Cellar Book", "center": true }, { "small": "L. Faure, sommelier", "center": true }, { "line": true },
+      { "hand": "In: 12 of the Burgundy cousins. All well. One was homesick." }, { "hand": "Out: 1 champagne, by saber. Collar found in the soup." },
+      { "hand": "North bin by the grille: 47." }, { "hand": "Counted it again: 48." }, { "hand": "I was alone." }
+    ], [
+      { "title": "The saber", "center": true }, { "line": true },
+      { "hand": "1. Cold bottle. Ask before you take her." }, { "hand": "2. Turn her until the seam is on top. Glass is weakest where it was joined. So are families." },
+      { "hand": "3. Blade nearly flat. You are not chopping wood." }, { "hand": "4. One stroke, all the way to the lip, and mean it." }
+    ], [
+      { "title": "Old bottles", "center": true }, { "line": true },
+      { "hand": "Light the candle behind the neck." }, { "hand": "Tilt slowly. Never go back and forth: it wakes the sediment." },
+      { "hand": "When the dark comes up to the neck, stop. That part is his memories. Leave them to him." }
+    ], [
+      { "title": "Behind the grille", "center": true }, { "line": true },
+      { "hand": "One bottle, for M. Personne, when he comes." }, { "hand": "The key went up to the office for safekeeping." },
+      { "hand": "The level goes down a little each year. The wax is whole. I have stopped measuring." }
+    ]]
+  },
+  "bottle_tag": {
+    "name": "bottle's tag", "style": "letter", "size": [0.1, 0.07],
+    "pages": [[{ "hand": "For M. Personne, when he comes.", "points": 88 }, { "small": "Not for sale. Not for Armand." }]]
+  },
+  "rack_card": {
+    "name": "card on the rack", "style": "letter", "size": [0.13, 0.1],
+    "pages": [[{ "hand": "An eighth of a turn, once a visit. Not more. They get dizzy.", "points": 74 }, { "gap": 8 }, { "small": "The one that is always ahead: leave him." }]]
+  },
+  "tasting_card": {
+    "name": "tasting card", "style": "letter", "size": [0.14, 0.18],
+    "pages": [[
+      { "title": "Blind tasting", "center": true, "points": 60 }, { "line": true },
+      { "text": "Five of the family, in disguise." }, { "hand": "Look. Swirl. Smell. Taste." }, { "hand": "Then put each one back where it was born." },
+      { "small": "They change places every time. They enjoy it." }
+    ]]
+  },
+  "letters": {
+    "name": "letters from guests", "style": "letter", "size": [0.18, 0.24],
+    "pages": [[
+      { "small": "1909" }, { "hand": "Dear Madame, the gentleman at table one sent us a bottle. Please thank him. We turned to raise a glass, and he had gone. His napkin was still folding itself up, or so my wife says." }, { "hand": "Dr. A. Lemoine" }
+    ], [
+      { "small": "1934" }, { "hand": "To the chef: I am seven. I left the carrots. Somebody ate them. Thank you to him." }, { "hand": "Colette" }
+    ], [
+      { "small": "1962" }, { "hand": "We asked for the table by the window and were told that nobody was sitting there. We said good. They said yes, he likes it." }, { "hand": "The Marchetti party, four" }
+    ], [
+      { "small": "No date" }, { "gap": 20 }, { "hand": "The sole was perfect." }, { "gap": 20 }, { "small": "Unsigned. The envelope was inside the locked desk. O.M." }
+    ]]
+  },
+  "star_letter": {
+    "name": "letter from the Guide", "style": "typed", "size": [0.18, 0.24],
+    "pages": [[
+      { "title": "The Guide", "center": true }, { "line": true },
+      { "text": "Madame," }, { "text": "It is our pleasure to send the third star. It is enclosed. It was already hung when our messenger arrived." },
+      { "text": "The inspector sends his regards, and asks if he might have the same table tomorrow." }, { "gap": 10 }, { "hand": "He says you needn't get up." }
+    ]]
+  },
+  "desk_memo": {
+    "name": "note to the staff", "style": "letter", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "Tonight", "center": true, "points": 62 }, { "line": true },
+      { "hand": "Covers: 1." }, { "hand": "Seven courses. Hot means hot." }, { "hand": "If he sends his compliments, write them down. If he doesn't, write that down." }, { "hand": "O. Marchand" }
+    ]]
+  },
+  "rota": {
+    "name": "staff rota", "style": "letter", "size": [0.24, 0.3],
+    "pages": [[
+      { "title": "This week", "center": true }, { "line": true },
+      { "columns": [["Mon", "Everybody"], ["Tue", "Everybody"], ["Wed", "Everybody"], ["Thu", "Everybody"], ["Fri", "Everybody"], ["Sat", "Everybody"], ["Sun", "Closed"]], "points": 40 },
+      { "hand": "Sunday: he came anyway. Everybody." }
+    ]]
+  },
+  "spotting": {
+    "name": "how to know an inspector", "style": "typed", "size": [0.2, 0.26],
+    "pages": [[
+      { "title": "How to know an inspector", "points": 46 }, { "line": true },
+      { "text": "1. He is alone." }, { "text": "2. He gives a false name." }, { "text": "3. He drops a fork to see who comes." }, { "text": "4. You won't notice him." },
+      { "hand": "By 4 it is certain. Bettine", "points": 46 }
+    ]]
+  },
+  "press_card": {
+    "name": "card by the press", "style": "letter", "size": [0.15, 0.17],
+    "pages": [[
+      { "title": "The press", "center": true, "points": 58 }, { "line": true }, { "hand": "Set it. Ink it. Pull.", "points": 60 },
+      { "hand": "Every menu in the house is changed by supper. Don't ask by whom.", "points": 50 }
+    ]]
+  },
+  "key_note": {
+    "name": "note in the key cabinet", "style": "letter", "size": [0.12, 0.09],
+    "pages": [[{ "hand": "Cellar grille: not here. The clock has it. That is why it is always five to eight.", "points": 64 }]]
+  },
+  "guide": {
+    "name": "the Guide", "style": "letter", "size": [0.2, 0.28], "accent": "14565c",
+    "pages": [
+      [{ "title": "The Guide, 1900", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Not yet starred", "center": true }, { "text": "A new house. The room is handsome. The inspector was shown to a table already taken by a single guest, and dined standing." }],
+      [{ "title": "The Guide, 1901", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "One star", "center": true }, { "text": "Recommended. The sole is worth a detour. One other table was occupied. We did not see by whom." }],
+      [{ "title": "The Guide, 1904", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "One star", "center": true }, { "text": "As before. Our inspector reports that he was expected. He had told nobody. The house said: “Yes, he told us.”" }],
+      [{ "title": "The Guide, 1908", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "The duck is worth the journey. The clock in the office has stopped at five to eight. The kitchen has not." }],
+      [{ "title": "The Guide, 1914", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Open." }],
+      [{ "title": "The Guide, 1919", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Still open. The same reservation. The plates are the same. The guest, one supposes, is the same." }],
+      [{ "title": "The Guide, 1927", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Our inspector asked to see the other guest. The house was delighted, and asked him the same." }],
+      [{ "title": "The Guide, 1936", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "We have now sent nine inspectors. Each writes that somebody had just left. The chair was warm." }],
+      [{ "title": "The Guide, 1951", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "The address has changed. The restaurant has not. It is now some way above the street." }],
+      [{ "title": "The Guide, 1968", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "We can find no inspector who admits to visiting since 1951. The reports arrive every spring, in good handwriting." }],
+      [{ "title": "The Guide, 1983", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Two stars. A third was typed here and rubbed out. We do not own an eraser." }],
+      [{ "title": "The Guide, 2004", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Two stars", "center": true }, { "text": "Perfect, says the report. It is signed “Nobody.” We have checked. Nobody works here." }]
+    ]
+  },
+  "guide_star": {
+    "name": "the Guide", "style": "letter", "size": [0.2, 0.28], "accent": "14565c",
+    "pages": [[{ "title": "The Guide, this year", "center": true, "points": 52 }, { "small": "Personne", "center": true }, { "line": true }, { "text": "Three stars", "center": true }, { "text": "Three stars. Seven courses, each one eaten. The inspector wishes to thank whoever cooked. He asks us not to say who he is, and we would like to be able to." }]]
+  }
+}

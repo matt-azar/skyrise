@@ -1,0 +1,34 @@
+{
+  "duck": {
+    "name": "card on the duck press", "style": "deco", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "Pressed duck", "center": true, "points": 56 }, { "line": true },
+      { "text": "Lift off the breasts. Press what is left." }, { "text": "Thicken the juice until it is dark and coats a spoon." },
+      { "text": "One measure of cognac, or two. Never none." }, { "text": "Every duck has a number. Please do not ask for a better one." }
+    ]]
+  },
+  "suzette": {
+    "name": "card on the crêpe trolley", "style": "deco", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "Crêpes Suzette", "center": true, "points": 56 }, { "line": true },
+      { "text": "Sugar, until it is amber. Then butter." }, { "text": "Rub a lump of sugar on an orange. Add it." }, { "text": "Crêpes, folded in four." },
+      { "text": "Warm the liqueur. Tilt the pan to the flame." }, { "text": "Mind the curtains. Anselme" }
+    ]]
+  },
+  "cheese": {
+    "name": "card on the cheese trolley", "style": "deco", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "Cheese", "center": true, "points": 56 }, { "line": true },
+      { "text": "Three to five. Begin at the top of the plate, with the mildest, and go round like a clock." },
+      { "text": "No two alike. One knife for each kind." }, { "text": "The blue comes late. The one in the box comes last, and is not discussed." }
+    ]]
+  },
+  "sweets": {
+    "name": "card on the dessert trolley", "style": "letter", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "To whoever it is", "points": 48 },
+      { "text": "The cake goes out whole. I count the slices. Then there are eight." }, { "text": "I have baked it with nine, with ten and with twelve. One is always gone." },
+      { "text": "If you liked it, you could say so." }, { "hand": "Bettine" }
+    ]]
+  }
+}

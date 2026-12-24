@@ -1,0 +1,34 @@
+{
+  "first": 20417,
+  "pages": [
+    [
+      ["1", "April 14, 1900", "M. Personne", "Table for one. Plate came back clean."],
+      ["2", "April 14, 1900", "The Mayor", "Asked for the wheel. Was not given it."],
+      ["3", "April 15, 1900", "Mme. Vauquelin", "Wept. Ordered a second."],
+      ["4", "April 15, 1900", "The Mayor", "Turned the wheel."],
+      ["5", "April 16, 1900", "M. Personne", "Clean."]
+    ],
+    [
+      ["4,116", "June 2, 1911", "A colonel, retired", "Explained the press to us."],
+      ["4,117", "June 2, 1911", "The colonel's dog", "Entered under protest. A."],
+      ["4,118", "June 2, 1911", "No duck", "The number was called, and somebody answered."],
+      ["4,119", "June 3, 1911", "Two sisters", "One plate, two forks. No talking."],
+      ["4,120", "June 3, 1911", "M. Personne", "Clean."]
+    ],
+    [
+      ["12,007", "Nov. 9, 1934", "A tenor", "Sang to it."],
+      ["12,008", "Nov. 9, 1934", "A critic", "\"Adequate.\" Ate the garnish too."],
+      ["12,009", "Nov. 9, 1934", "M. Personne", "Clean."],
+      ["12,009", "Nov. 9, 1934", "M. Personne", "The same number, twice. Both cards are real."],
+      ["12,010", "Nov. 10, 1934", "The tenor", "Apologized to the critic. Sang."]
+    ],
+    [
+      ["20,413", "Tonight", "M. Personne", "Clean."],
+      ["20,414", "Tonight", "M. Personne", "Clean."],
+      ["20,415", "Tonight", "M. Personne", "Clean."],
+      ["20,416", "Tonight", "M. Personne", "Clean. Asked who presses next."]
+    ]
+  ],
+  "yours": ["Sent out with care.", "The wheel was turned by a new hand.", "A steady flame. Noted.", "Somebody is getting good at this.", "Card written before the duck was pressed."],
+  "next": ["Tonight", "You", "The ink is already dry."]
+}

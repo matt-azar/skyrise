@@ -1,0 +1,350 @@
+{
+ "register": {
+  "name": "the register of M. Quatorze",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "gap": 60
+    },
+    {
+     "title": "Register of Engagements",
+     "center": true
+    },
+    {
+     "title": "M. Quatorze",
+     "center": true,
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Thirteen at table is bad luck. A Paris host who finds he has thirteen may send out for a fourteenth: a gentleman who waits at home in evening dress, from five until nine, to be hired.",
+     "points": 30
+    },
+    {
+     "text": "This house keeps its own. He is always at home, he is never late, and he does not tell stories.",
+     "points": 30
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Anselme",
+     "points": 54
+    }
+   ],
+   [
+    {
+     "title": "1900 to 1908",
+     "points": 40
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "May 5, 1900",
+       "First dinner. Ate well."
+      ],
+      [
+       "Dec 13, 1900",
+       "Sat by a general. Agreed with him."
+      ],
+      [
+       "Oct 13, 1901",
+       "Two proposals of marriage."
+      ],
+      [
+       "Feb 13, 1903",
+       "Asked to speak. Declined."
+      ],
+      [
+       "June 13, 1904",
+       "Napkin never recovered."
+      ],
+      [
+       "Jan 13, 1906",
+       "Guest no. 6 cried on him."
+      ],
+      [
+       "Mar 13, 1908",
+       "Won at cards. We don't know what."
+      ]
+     ],
+     "points": 27
+    }
+   ],
+   [
+    {
+     "title": "1909 to 1931",
+     "points": 40
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Jan 28, 1910",
+       "Flood. Dined on the second floor."
+      ],
+      [
+       "Nov 11, 1918",
+       "Danced with. Did not lead."
+      ],
+      [
+       "Apr 13, 1923",
+       "Asked for by name."
+      ],
+      [
+       "Aug 13, 1926",
+       "Left early. Nobody saw him go."
+      ],
+      [
+       "Aug 14, 1926",
+       "Found in the garden, by the fish."
+      ],
+      [
+       "Nov 13, 1931",
+       "Thirteen came. We counted fourteen before we seated him."
+      ]
+     ],
+     "points": 27
+    }
+   ],
+   [
+    {
+     "title": "Since",
+     "points": 40
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Every night",
+       "Thirteen covers. Thirteen regrets."
+      ],
+      [
+       "Every night",
+       "He is asked to the table."
+      ],
+      [
+       "Every night",
+       "The plate comes back clean."
+      ]
+     ],
+     "points": 28
+    },
+    {
+     "gap": 24
+    },
+    {
+     "hand": "He was in the corner when I locked up. I would like that written down."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Tonight:",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "dinner": {
+  "name": "the order for tonight",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "Private Salon",
+     "center": true,
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The Society of Reasonable Persons",
+     "center": true,
+     "points": 32
+    },
+    {
+     "text": "Annual dinner against superstition. Thirteen covers, by request.",
+     "center": true,
+     "points": 30
+    },
+    {
+     "small": "Peacock feathers on the wall. Knives crossed. Salt within reach of the elbow. Eight o'clock.",
+     "center": true
+    },
+    {
+     "gap": 16
+    },
+    {
+     "hand": "All thirteen have sent regrets. The cards give the reasons. Lay for them all the same.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "letter": {
+  "name": "a letter, never sent",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "paper": "f1e2dc",
+  "pages": [
+   [
+    {
+     "hand": "My dear,",
+     "points": 54
+    },
+    {
+     "hand": "You will say that nobody writes letters at table. I have the room to myself. They laid for two, and the candle has gone on burning as if it knew something.",
+     "points": 44
+    },
+    {
+     "hand": "I tried the ring on the mirror. It cut very well. I am sorry I doubted it. It was never the stone I ought to have tested.",
+     "points": 44
+    }
+   ],
+   [
+    {
+     "hand": "If you come at eight, I will be here. If you come at nine, I will be here, and cross.",
+     "points": 44
+    },
+    {
+     "hand": "If nobody comes, I have decided to be charmed by him.",
+     "points": 44
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "Your Louise",
+     "points": 54
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "On the back, in another hand: He was charming."
+    }
+   ]
+  ]
+ },
+ "tunes": {
+  "name": "the tune card",
+  "style": "deco",
+  "size": [
+   0.13,
+   0.17
+  ],
+  "glow": 0.3,
+  "pages": [
+   [
+    {
+     "title": "The Glasses",
+     "center": true,
+     "points": 54
+    },
+    {
+     "small": "Wet a finger. Circle the rim. Fill each glass to its gold line, and it will be in tune.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Frère Jacques",
+     "points": 32
+    },
+    {
+     "small": "1 2 3 1   1 2 3 1   3 4 5"
+    },
+    {
+     "text": "Au clair de la lune",
+     "points": 32
+    },
+    {
+     "small": "1 1 1 2 3 2   1 3 2 2 1"
+    },
+    {
+     "text": "Sur le pont d'Avignon",
+     "points": 32
+    },
+    {
+     "small": "1 1 1   2 2 2   3 4 5 1"
+    },
+    {
+     "text": "Ah! vous dirai-je, maman",
+     "points": 32
+    },
+    {
+     "small": "1 1 5 5 6 6 5   4 4 3 3 2 2 1"
+    }
+   ]
+  ]
+ },
+ "coffee": {
+  "name": "how the coffee is made",
+  "style": "deco",
+  "size": [
+   0.13,
+   0.17
+  ],
+  "glow": 0.3,
+  "pages": [
+   [
+    {
+     "title": "Coffee by Vacuum",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1.  Fill the lower globe with water.",
+     "points": 29
+    },
+    {
+     "text": "2.  Two spoons of coffee above. Three for poets.",
+     "points": 29
+    },
+    {
+     "text": "3.  Light the lamp. Wait. The water climbs by itself.",
+     "points": 29
+    },
+    {
+     "text": "4.  When it is up, stir.",
+     "points": 29
+    },
+    {
+     "text": "5.  Put the lamp out. Don't touch anything. This is the good part.",
+     "points": 29
+    },
+    {
+     "text": "6.  Pour.",
+     "points": 29
+    }
+   ]
+  ]
+ }
+}

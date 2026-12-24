@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9cfc6f464241e902e840ee8467ddba94 as 63edb6359a0588bdaf2fa2a205ee18e9
+
+[ext_resource type="Script" path="res://game/props/restaurant/cellar/wineglass.gd" id="ext_1"]
+
+[node name="RestCellarWineglass" type="StaticBody3D" unique_id=1295297554]
+script = ExtResource("ext_1")

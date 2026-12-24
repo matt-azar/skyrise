@@ -1,0 +1,13 @@
+{
+  "lines": {
+    "oyster": { "voice": "bm_daniel", "effect": "tape", "text": "An oyster has one place where it gives. Everything has. Find it, and lean. If you are pushing hard, you are in the wrong place." },
+    "ice": { "voice": "bm_daniel", "effect": "tape", "text": "The swan is in the ice already. You take away what is not the swan. Then it melts, and that is not your fault." },
+    "lobsters": { "voice": "bm_daniel", "effect": "tape", "text": "Nobody cooks the lobsters. I have told every chef since the first one. She laughed. Then she gave them ribbons." },
+    "sea": { "voice": "bm_daniel", "effect": "tape", "text": "Forty years at sea, and I was never as cold as I am here. I like it. A man knows where he is, in the cold." },
+    "guest": { "voice": "bm_daniel", "effect": "tape", "text": "He takes the oysters first. The shells come back rinsed, and put together again. I opened one to be sure. Empty. Very polite." },
+    "tube_first": { "voice": "bm_daniel", "effect": "speaker", "text": "Larder. The oysters are in the crate, and the knife is where the knife is. Take your time. They do." },
+    "tube_oysters": { "voice": "bm_daniel", "effect": "speaker", "text": "I hear the oysters went up. And the plate came down clean. Now the ice. Turn the block, not yourself." },
+    "tube_both": { "voice": "bm_daniel", "effect": "speaker", "text": "Oysters and ice, both gone up. Shut the chest behind you, and say good night to the lobsters. They wait for it." },
+    "tube_star": { "voice": "bm_daniel", "effect": "speaker", "text": "A third star. Well. You can steer by three." }
+  }
+}

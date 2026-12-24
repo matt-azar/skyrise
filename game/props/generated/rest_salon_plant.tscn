@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e8e98272cd74ac195b88a785c61ba2cc as e4c4d2bcbb81d8db2a29cdd675aa2314
+
+[ext_resource type="Script" path="res://game/props/restaurant/salon/plant.gd" id="ext_1"]
+
+[node name="RestSalonPlant" type="StaticBody3D" unique_id=1325312430]
+script = ExtResource("ext_1")

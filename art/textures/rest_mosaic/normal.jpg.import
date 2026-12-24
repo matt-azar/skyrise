@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cdm4ot8f0qti2"
-path="res://.godot/imported/normal.jpg-5f53136927b4d1bb398276d5889a2083.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-5f53136927b4d1bb398276d5889a2083.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rest_mosaic/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-5f53136927b4d1bb398276d5889a2083.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-5f53136927b4d1bb398276d5889a2083.s3tc.ctex"]
 
 [params]
 

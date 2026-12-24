@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "hush": {"voice": "bf_emma", "effect": "phone", "speed": 0.85, "text": "Shh. It is in. Nobody breathe, please."},
+    "now": {"voice": "bf_emma", "effect": "phone", "speed": 0.9, "text": "Now. Take it out now, and walk like a waiter."},
+    "late": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "I can smell it from here, dear. So can the street."},
+    "high": {"voice": "bf_emma", "effect": "phone", "speed": 0.9, "text": "Oh, look at the height of it. Go on. Go, before it changes its mind."},
+    "low": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "It is a little shy. Serve it with confidence."},
+    "tube_hush": {"voice": "bf_emma", "effect": "phone", "speed": 0.8, "text": "Not now. It can hear us."},
+    "tube_1": {"voice": "bf_emma", "effect": "phone", "text": "Pastry! Is that you? You are light on your feet tonight."},
+    "tube_2": {"voice": "bf_emma", "effect": "phone", "text": "Table one always sends the plate back so clean. I think he likes me."},
+    "tube_3": {"voice": "bf_emma", "effect": "phone", "text": "If the cake for table seven has a name on it, it was not me who wrote it."},
+    "tube_4": {"voice": "bf_emma", "effect": "phone", "text": "I am only upstairs. I have been only upstairs for ages."}
+  }
+}

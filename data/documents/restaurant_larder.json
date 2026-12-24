@@ -1,0 +1,57 @@
+{
+  "opening": {
+    "name": "how to open an oyster", "style": "note", "paper": "e9e4d2", "ink": "23404a", "size": [0.16, 0.2],
+    "pages": [[
+      { "hand": "The oyster", "points": 70, "color": "8c1f1c" },
+      { "hand": "1. Flat side up, hinge to the knife." }, { "hand": "2. Feel along the hinge. It tells you." }, { "hand": "3. Press. Then rock. Do not stab." },
+      { "hand": "4. Slide left, and cut the foot." }, { "hand": "5. Lift slow. The water is half of it." }, { "hand": "Pearls: in the dish.   G." }
+    ]]
+  },
+  "carving": {
+    "name": "Gaspard's card on ice", "style": "note", "paper": "dfe8ea", "ink": "23404a", "size": [0.2, 0.17],
+    "pages": [[
+      { "hand": "Ice for the sorbet", "points": 66, "color": "14565c" },
+      { "hand": "Saw first, then chisel, then the hot ball for the cup." },
+      { "hand": "Carve it large. By the time it reaches a table it is small. Do not ask the ice why." },
+      { "hand": "G." }
+    ]]
+  },
+  "churn": {
+    "name": "card on the churn", "style": "plain", "size": [0.2, 0.15],
+    "pages": [[
+      { "title": "Sorbet", "points": 52 }, { "text": "Flavor in the can. Ice round it. Salt on the ice." },
+      { "text": "Turn until it will not turn. Do not stop to think." }, { "hand": "He finishes the pear. He leaves the absinthe.   G.", "points": 44 }
+    ]]
+  },
+  "tides": {
+    "name": "tide table", "style": "letter", "size": [0.24, 0.32],
+    "pages": [[
+      { "title": "Tides", "center": true }, { "small": "For the harbor below, kept by G., from this room", "center": true }, { "line": true },
+      { "columns": [["", "High", "Low", "Feet"], ["Mon", "7:10", "1:22", "4.6"], ["Tue", "7:58", "2:11", "4.8"], ["Wed", "8:00", "2:15", "5.1"], ["Thu", "8:00", "2:15", "5.1"], ["Fri", "8:00", "2:15", "5.1"], ["Sat", "8:00", "2:15", "5.1"]] },
+      { "line": true }, { "text": "Since Wednesday it has been high at eight. I have asked the harbor. The harbor says no." },
+      { "hand": "The lobsters agree with me.   G." }
+    ]]
+  },
+  "notice": {
+    "name": "notice on the tank", "style": "plaque", "size": [0.3, 0.16],
+    "pages": [[
+      { "title": "Not on the menu", "center": true, "points": 56 }, { "line": true },
+      { "text": "These are guests. They have names. Please feed them one mussel at a time.", "center": true }, { "small": "By order of O. Marchand, chef", "center": true }
+    ]]
+  },
+  "log": {
+    "name": "Gaspard's log", "style": "letter", "size": [0.2, 0.27],
+    "pages": [
+      [
+        { "title": "Larder log", "points": 50 }, { "line": true },
+        { "hand": "Mon. Forty dozen oysters in. Six went up." }, { "hand": "Tue. Cut a swan. It looked at me until four, then it could not." },
+        { "hand": "Wed. Cold draft under the ice door. There is nothing behind the ice door but ice." }
+      ],
+      [
+        { "hand": "Thu. Left the swan in the tray, facing the wall. It was facing the room when I came in." },
+        { "hand": "Fri. Made a sandwich for M. Personne and put his name on it, so that nobody would eat it." },
+        { "hand": "Sat. Nobody ate it." }
+      ]
+    ]
+  }
+}
