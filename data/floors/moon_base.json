@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "moon_base",
+  "height": 2.9,
+  "rooms": [
+    {"id": "suit_room", "rect": [-6, 1.3, 6, 7], "floor": "#6d7571 r0.6", "ceiling": "#e4e6e0 r0.8"},
+    {"id": "airlock", "rect": [-1.7, 7, 1.7, 10.5], "floor": "#6d7571 r0.6", "ceiling": "#e4e6e0 r0.8", "height": 2.6},
+    {"id": "west_tube", "rect": [-6, -4, -4, 1.3], "floor": "moon_lino", "ceiling": "#e4e6e0 r0.8"},
+    {"id": "east_tube", "rect": [4, -4, 6, 1.3], "floor": "moon_lino", "ceiling": "#e4e6e0 r0.8"},
+    {"id": "laboratory", "rect": [-6, -12, 6, -4], "floor": "#6d7571 r0.6", "ceiling": "#e4e6e0 r0.8"},
+    {"id": "galley", "rect": [-18, -1, -6, 7], "floor": "moon_lino", "ceiling": "#e4e6e0 r0.8"},
+    {"id": "bunks", "rect": [-18, -11, -6, -1], "floor": "moon_lino", "ceiling": "#e4e6e0 r0.8"},
+    {"id": "control", "rect": [6, -1, 18, 7], "floor": "#6d7571 r0.6", "ceiling": "#e4e6e0 r0.8"},
+    {"id": "works", "rect": [6, -11, 12, -1], "floor": "#6d7571 r0.6", "ceiling": "#e4e6e0 r0.8"},
+    {"id": "observatory", "rect": [12, -11, 18, -1], "floor": "#6d7571 r0.6", "ceiling": "#e4e6e0 r0.8"}
+  ],
+  "walls": [
+    {"id": "core_south", "from": [-6, 1.3], "to": [6, 1.3], "material": "#dfe2dc r0.45", "openings": [{"id": "suit_to_west", "kind": "gap", "at": 1.0, "width": 1.1, "height": 2.1}, {"id": "elevator", "kind": "gap", "at": 6, "width": 1.2, "height": 2.2}, {"id": "suit_to_east", "kind": "gap", "at": 11.0, "width": 1.1, "height": 2.1}]},
+    {"id": "core_west", "from": [-4, -4], "to": [-4, 1.3], "material": "#dfe2dc r0.45"},
+    {"id": "core_east", "from": [4, -4], "to": [4, 1.3], "material": "#dfe2dc r0.45"},
+    {"id": "lab_south", "from": [-6, -4], "to": [6, -4], "material": "#dfe2dc r0.45", "openings": [{"id": "west_to_lab", "kind": "gap", "at": 1.0, "width": 1.1, "height": 2.1}, {"id": "east_to_lab", "kind": "gap", "at": 11.0, "width": 1.1, "height": 2.1}]},
+    {"id": "galley_east", "from": [-6, -1], "to": [-6, 7], "material": "#dfe2dc r0.45", "openings": [{"id": "tube_to_galley", "kind": "gap", "at": 1.1, "width": 1.1, "height": 2.1}]},
+    {"id": "bunks_east", "from": [-6, -12], "to": [-6, -1], "material": "#dfe2dc r0.45", "openings": [{"id": "tube_to_bunks", "kind": "door", "at": 9.6, "width": 0.95, "height": 2.1, "material": "#d2571e r0.5"}]},
+    {"id": "galley_bunks", "from": [-18, -1], "to": [-6, -1], "material": "#dfe2dc r0.45", "openings": [{"id": "galley_to_bunks", "kind": "door", "at": 6, "width": 0.95, "height": 2.1, "material": "#d2571e r0.5"}]},
+    {"id": "control_west", "from": [6, -1], "to": [6, 7], "material": "#dfe2dc r0.45", "openings": [{"id": "tube_to_control", "kind": "gap", "at": 1.1, "width": 1.1, "height": 2.1}]},
+    {"id": "works_west", "from": [6, -12], "to": [6, -1], "material": "#dfe2dc r0.45", "openings": [{"id": "tube_to_works", "kind": "door", "at": 9.6, "width": 0.95, "height": 2.1, "material": "#d2571e r0.5"}]},
+    {"id": "control_north", "from": [6, -1], "to": [18, -1], "material": "#dfe2dc r0.45", "openings": [{"id": "control_to_works", "kind": "door", "at": 3, "width": 0.95, "height": 2.1, "material": "#d2571e r0.5"}, {"id": "control_to_observatory", "kind": "gap", "at": 9, "width": 1.1, "height": 2.1}]},
+    {"id": "works_east", "from": [12, -11], "to": [12, -1], "material": "#dfe2dc r0.45", "openings": [{"id": "works_to_observatory", "kind": "door", "at": 5, "width": 0.95, "height": 2.1, "material": "#d2571e r0.5"}]},
+    {"id": "airlock_west", "from": [-1.7, 7], "to": [-1.7, 10.5], "material": "#dfe2dc r0.45", "thickness": 0.3},
+    {"id": "airlock_east", "from": [1.7, 7], "to": [1.7, 10.5], "material": "#dfe2dc r0.45", "thickness": 0.3},
+    {"id": "airlock_south", "from": [-1.7, 10.5], "to": [1.7, 10.5], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "outer_hatch", "kind": "gap", "at": 1.7, "width": 1.2, "height": 2.2}]},
+    {"id": "suit_south", "from": [-6, 7], "to": [6, 7], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "suit_port_west", "kind": "window", "at": 2.2, "width": 1.5, "height": 0.9, "sill": 1.05}, {"id": "inner_hatch", "kind": "gap", "at": 6, "width": 1.2, "height": 2.2}, {"id": "suit_port_east", "kind": "window", "at": 9.8, "width": 1.5, "height": 0.9, "sill": 1.05}]},
+    {"id": "galley_south", "from": [-18, 7], "to": [-6, 7], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "galley_port_1", "kind": "window", "at": 3, "width": 1.9, "height": 1.0, "sill": 0.95}, {"id": "galley_port_2", "kind": "window", "at": 8, "width": 1.9, "height": 1.0, "sill": 0.95}]},
+    {"id": "galley_west", "from": [-18, -1], "to": [-18, 7], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "galley_port_west", "kind": "window", "at": 4, "width": 0.9, "height": 0.7, "sill": 1.2}]},
+    {"id": "bunks_west", "from": [-18, -11], "to": [-18, -1], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "bunks_port_1", "kind": "window", "at": 2.5, "width": 0.9, "height": 0.7, "sill": 1.2}, {"id": "bunks_port_2", "kind": "window", "at": 7.5, "width": 0.9, "height": 0.7, "sill": 1.2}]},
+    {"id": "bunks_north", "from": [-18, -11], "to": [-6, -11], "material": "#dfe2dc r0.45", "thickness": 0.3},
+    {"id": "lab_north", "from": [-6, -12], "to": [6, -12], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "lab_port_1", "kind": "window", "at": 3, "width": 0.9, "height": 0.7, "sill": 1.2}, {"id": "lab_port_2", "kind": "window", "at": 6, "width": 0.9, "height": 0.7, "sill": 1.2}, {"id": "lab_port_3", "kind": "window", "at": 9, "width": 0.9, "height": 0.7, "sill": 1.2}]},
+    {"id": "works_north", "from": [6, -11], "to": [12, -11], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "works_port", "kind": "window", "at": 3, "width": 0.9, "height": 0.7, "sill": 1.2}]},
+    {"id": "observatory_north", "from": [12, -11], "to": [18, -11], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "observatory_port_north", "kind": "window", "at": 3, "width": 1.6, "height": 0.9, "sill": 1.05}]},
+    {"id": "observatory_east", "from": [18, -11], "to": [18, -1], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "observatory_port_east", "kind": "window", "at": 5, "width": 1.6, "height": 0.9, "sill": 1.05}]},
+    {"id": "control_east", "from": [18, -1], "to": [18, 7], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "control_port_east", "kind": "window", "at": 4, "width": 0.9, "height": 0.7, "sill": 1.2}]},
+    {"id": "control_south", "from": [6, 7], "to": [18, 7], "material": "#dfe2dc r0.45", "thickness": 0.3, "openings": [{"id": "control_port_1", "kind": "window", "at": 3, "width": 1.9, "height": 1.0, "sill": 0.95}, {"id": "control_port_2", "kind": "window", "at": 9, "width": 1.9, "height": 1.0, "sill": 0.95}]}
+  ],
+  "props": [
+    {"id": "ground", "kind": "moon_shell_ground", "at": [0, 0]},
+    {"id": "airlock", "kind": "moon_shell_airlock", "at": [0, 8.75]}
+  ],
+  "lights": [
+    {"id": "suit_light", "at": [-3.5, 4.2], "y": 2.9, "size": [1.2, 0.3], "energy": 0.8, "range": 6.5, "color": "#f0f5ee", "repeat": {"count": [3, 1], "step": [3.5, 0]}},
+    {"id": "airlock_light", "at": [0, 8.7], "y": 2.6, "size": [0.6, 0.3], "energy": 0.8, "range": 4.5, "color": "#f0f5ee"},
+    {"id": "west_tube_light", "at": [-5, -1.4], "y": 2.9, "size": [0.3, 1.2], "energy": 0.55, "range": 6.5, "color": "#f0f5ee"},
+    {"id": "east_tube_light", "at": [5, -1.4], "y": 2.9, "size": [0.3, 1.2], "energy": 0.55, "range": 6.5, "color": "#f0f5ee"},
+    {"id": "lab_light", "at": [-3, -8], "y": 2.9, "size": [1.2, 0.3], "energy": 0.8, "range": 6.5, "color": "#f0f5ee", "repeat": {"count": [3, 1], "step": [3, 0]}}
+  ]
+}

@@ -2282,9 +2282,16 @@
     { "name": "moby_works_dip", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksScuttlebutt/Station", "use": true },
     { "name": "moby_works_coil", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksLineTub/Station", "use": true },
     { "name": "moby_works_heave", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksWindlass/Station", "use": true },
-    { "name": "moby_works_grind", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksGrindstone/Station", "use": true }
+    { "name": "moby_works_grind", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksGrindstone/Station", "use": true },
+    { "name": "moon_shell_arrival", "level": 69, "at": [0, 1.67, 1.9], "yaw": 180, "pitch": 0 },
+    { "name": "moon_shell_outside", "level": 69, "at": [0, 1.17, 14], "yaw": 180, "pitch": 4 },
+    { "name": "moon_shell_back", "level": 69, "at": [-12, 1.17, 30], "yaw": -25, "pitch": 0 },
+    { "name": "moon_shell_above", "level": 69, "at": [-60, 30, 60], "yaw": -45, "pitch": -20 },
+    { "name": "moon_shell_sun", "level": 69, "at": [0, 1.17, 16], "yaw": 100, "pitch": 4 },
+    { "name": "moon_shell_hill", "level": 69, "at": [34, 14.7, 118], "yaw": 180, "pitch": 6 }
   ],
   "routes": [
+    {"name": "moon_base", "level": 69, "seconds": 24, "path": [[0, 1.67, 2, 180], [-5, 1.67, 4, 90], [-12, 1.67, 3, 60], [-12, 1.67, -6, 0], [0, 1.67, -8, 0], [9, 1.67, -6, 270], [15, 1.67, -6, 200], [12, 1.67, 4, 180], [0, 1.17, 14, 180], [-30, 1.2, 30, 60], [34, 14.7, 118, 180], [-118, -2.9, -60, 0]]},
     {"name": "security", "level": 47, "seconds": 18, "path": [[0, 1.67, 3.4, 180], [9, 1.67, 6, 50], [-9, 1.67, 2, 250], [0, 5.67, 11.6, 200], [11.6, 5.67, 1, 90], [0, 9.67, 2.6, 180], [0, 9.67, -2.4, 0], [3.8, 13.67, -1.5, 60]]},
     {"name": "moby_dick", "level": 53, "seconds": 28, "path": [[0, 12.07, 2.6, 180], [-8.2, 12.07, 2.8, 200], [-8.2, 12.07, 7.0, 270], [-1.5, 12.07, 12.4, 90], [-14.5, 12.07, 9.4, 270], [0, 16.27, 2.6, 180], [15, 16.27, -6, 20], [0, 7.67, 2.6, 180], [15.5, 7.67, 9, 60], [-16, 7.67, 7.5, 160], [0, 7.67, -10, 90], [0, 1.67, 2.6, 180], [-14, 1.67, -1, 0], [0, 1.67, -10, 90]]},
     { "name": "julius_caesar", "level": 31, "seconds": 20, "path": [[0, 1.67, 2.6, 180], [-9.4, 1.67, 3, 90], [-14, 1.67, 8, 0], [0, 1.67, -8, 0], [13, 1.67, 3, 180], [0, 5.67, 3, 180], [-10, 5.67, 3, 60], [0, 5.67, -8.4, 0], [12, 5.67, 4, 180], [0, 9.67, 3, 180], [-10, 9.67, 3, 60], [12, 9.67, 6, 60], [0, 13.67, 3, 150], [-10, 13.67, 4, 0], [12, 13.67, 4, 180]] },

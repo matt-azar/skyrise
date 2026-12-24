@@ -3505,3 +3505,5 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/moon/earth.jpg,"The Earth: NASA's Blue Marble with clouds painted on by tools/moon/earth.py",https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/,NASA Earth Observatory,Public domain
+art/textures/moon/,"The Moon's light, slopes and grit, made by tools/moon/terrain.py",Made for Skyrise,Skyrise,Own work

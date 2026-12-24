@@ -11,6 +11,8 @@ signal pause_requested
 signal station_changed(using: bool)
 signal stepped(speed: float)
 signal climbed_out
+signal hopped
+signal landed(speed: float) ## Back on the ground, and how fast they came down.
 
 const WALK_SPEED := 2.6
 const SPRINT_SPEED := 5.2
@@ -47,6 +49,13 @@ var seat: Seat
 var target: Interactable
 ## How high the water reaches where the player is, or -INF on dry land. Set by Water.
 var water := -INF
+## Meters a second, each second. Less on the Moon, where MoonBase sets it.
+var gravity := GRAVITY
+## How fast Space sends the player up, or 0 where nobody can jump.
+var hop := 0.0
+## How soon walking gets up to speed and stops, on the ground and in the air.
+var grip := ACCELERATION
+var air_grip := ACCELERATION
 ## True while swimming rather than walking or wading.
 var swimming := false
 
@@ -200,9 +209,16 @@ func _physics_process(delta: float) -> void:
 		speed = SPRINT_SPEED
 	var wanted := Vector3(input.x, 0, input.y).rotated(Vector3.UP, yaw) * speed
 	var flat := Vector3(velocity.x, 0, velocity.z)
-	flat = flat.lerp(wanted, 1.0 - exp(-ACCELERATION * delta))
-	velocity = Vector3(flat.x, velocity.y - GRAVITY * delta, flat.z)
+	flat = flat.lerp(wanted, 1.0 - exp(-(grip if is_on_floor() else air_grip) * delta))
+	velocity = Vector3(flat.x, velocity.y - gravity * delta, flat.z)
+	if hop > 0.0 and is_on_floor() and not busy and seat == null and Input.is_action_pressed(&"hop"):
+		velocity.y = hop * (0.7 if _crouch > 0.5 else 1.0)
+		hopped.emit()
+	var falling := -velocity.y
+	var was_up := not is_on_floor()
 	move_and_slide()
+	if was_up and is_on_floor():
+		landed.emit(falling)
 	_was = _now
 	_now = global_position
 	if is_on_floor():

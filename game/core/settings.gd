@@ -97,6 +97,7 @@ func _bind_actions() -> void:
 	_action("crouch", [_key(KEY_CTRL), _key(KEY_C), _button(JOY_BUTTON_RIGHT_STICK)])
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
+	_action("hop", [_key(KEY_SPACE), _button(JOY_BUTTON_LEFT_SHOULDER)]) # Only where Player.hop allows it.
 	_action("interact", [_key(KEY_E), click, _button(JOY_BUTTON_A)])
 	# Buttons on an arcade machine. Walking keys are its stick.
 	_action("fire", [_key(KEY_SPACE), _key(KEY_ENTER), _key(KEY_E), _button(JOY_BUTTON_A)])
