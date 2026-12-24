@@ -23,7 +23,7 @@ var _looks := 0
 
 
 func _ready() -> void:
-	_dress.call_deferred()
+	FloorManager.when_complete(_dress)
 
 
 ## The door it hangs on.

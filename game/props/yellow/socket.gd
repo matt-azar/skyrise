@@ -48,7 +48,7 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	if state:
-		put.call_deferred(true)
+		FloorManager.when_complete(put.bind(true))
 
 
 func _process(_delta: float) -> void:

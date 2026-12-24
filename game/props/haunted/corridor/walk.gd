@@ -72,7 +72,7 @@ func _ready() -> void:
 	_hall.transform = Transform3D(transform.basis, Vector3(position.x, 0, position.z)).affine_inverse()
 	set_physics_process(false)
 	_make_dark()
-	_gather.call_deferred()
+	FloorManager.when_complete(_gather)
 
 
 ## Meters from the start, as the corridor counts them.

@@ -10,7 +10,7 @@ func _ready() -> void:
 		_hands.append(pivot(Vector3(0, 0, 0.05 + i * 0.003)))
 		var long: float = [0.08, 0.122][i]
 		box(Vector3(0.014 - i * 0.005, long, 0.002), Vector3(0, long / 2.0 - 0.014, 0), "#1c1a17 r0.4", _hands[i])
-	_find.call_deferred()
+	FloorManager.when_complete(_find)
 
 
 func _find() -> void:

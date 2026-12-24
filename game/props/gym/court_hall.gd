@@ -77,7 +77,7 @@ func _ready() -> void:
 	watch.timeout.connect(_watch.bind(0.4))
 	add_child(watch)
 	set_physics_process(false)
-	_find_parts.call_deferred()
+	FloorManager.when_complete(_find_parts)
 
 
 func _find_parts() -> void:

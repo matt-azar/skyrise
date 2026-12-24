@@ -45,7 +45,7 @@ func _ready() -> void:
 	timer.autostart = true
 	timer.timeout.connect(turn_one)
 	add_child(timer)
-	SuburbStill.settle.call_deferred(get_parent())
+	FloorManager.when_complete(SuburbStill.settle.bind(get_parent()))
 
 
 func capture() -> Variant:

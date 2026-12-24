@@ -59,7 +59,7 @@ func _ready() -> void:
 	box(Vector3(0.11, 0.035, 0.002), Vector3(0.3, 0.862, -0.066), "#efe6cf r0.9").rotation.x = -0.4
 	words("One minute, unused", 0.011, Vector3(0.3, 0.863, -0.0645), Color("#2a2018"), "hand").rotation.x = -0.4
 	handle("The spare minute", Vector3(0.17, 0.28, 0.17), Vector3(0.3, 0.98, -0.16), _on_minute)
-	_gather.call_deferred()
+	FloorManager.when_complete(_gather)
 
 
 func capture() -> Variant:

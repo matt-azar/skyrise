@@ -26,7 +26,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 0.2, 0.1), -4.0)
 	_voice.pitch_scale = 1.18
 	handle("Pick up the telephone", Vector3(0.24, 0.24, 0.16), Vector3(0, 0.11, 0.01), func(_by: Player) -> void: answer())
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func more() -> Variant:

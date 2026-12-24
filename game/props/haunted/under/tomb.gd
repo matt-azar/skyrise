@@ -37,7 +37,7 @@ func _ready() -> void:
 	_flower = HauntedUnder.lily(self, lid + Vector3(0.1, 0.0, 0.08), 0.5)
 	_hand = handle("", Vector3(1.5, 0.3, 0.7), lid - Vector3(0, 0.08, 0), _on_touched)
 	_tend()
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _process(_delta: float) -> void:

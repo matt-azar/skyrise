@@ -69,7 +69,7 @@ func _ready() -> void:
 		if step != 0 or rows != 0:
 			_at = posmod(_at + step + rows * across, dolls.size())
 			_go())
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

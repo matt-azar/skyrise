@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 func _run(now: bool) -> void:
 	going = now
 	if now and not _tick.playing:
-		_tick.play.call_deferred()
+		FloorManager.when_complete(_tick.play)
 	elif not now:
 		_tick.stop()
 

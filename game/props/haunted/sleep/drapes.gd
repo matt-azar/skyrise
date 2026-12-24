@@ -45,7 +45,7 @@ func _ready() -> void:
 		HauntedVeil.over(drawn(DRAWN + "handprints.png", Vector2(0.75, 0.75), Vector3(0.05, 1.25, 0.0), self, true))
 	if breathes:
 		_breath = loop("loop_haunted_sleep_breath", Vector3(0, 1.4, 0.15), -7.0, 6.0)
-		_breath.play.call_deferred()
+		FloorManager.when_complete(_breath.play)
 		tend(9.0)
 	else:
 		set_process(false)

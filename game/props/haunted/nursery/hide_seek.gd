@@ -62,7 +62,7 @@ func _ready() -> void:
 	_make_dark()
 	_show()
 	set_process(false)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func more() -> Variant:

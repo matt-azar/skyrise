@@ -57,7 +57,7 @@ func _ready() -> void:
 	_near.screen_entered.connect(set_process.bind(true))
 	_handle = handle("Look closer", Vector3(SIZE.x, SIZE.y, 0.04), Vector3(0, 0, 0.02), _touch)
 	_guest = HauntedGhost.add_to(self, "pip", Vector3(-0.55, 0, 3.2), PI)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

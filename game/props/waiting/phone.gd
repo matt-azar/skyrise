@@ -55,7 +55,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, BODY, -4.0)
 	_voice.earshot = 2.5
 	_voice.said.connect(func(_id: String) -> void: _next())
-	_join.call_deferred()
+	FloorManager.when_complete(_join)
 
 
 func _join() -> void:

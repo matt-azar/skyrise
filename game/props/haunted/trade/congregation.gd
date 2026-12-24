@@ -43,7 +43,7 @@ func _ready() -> void:
 		_people.append(person)
 		_heads.append(head)
 		_veils.append(HauntedVeil.over(person))
-	_find_pews.call_deferred()
+	FloorManager.when_complete(_find_pews)
 
 
 func _plain(mesh: Mesh, at: Vector3, parent: Node3D) -> void:

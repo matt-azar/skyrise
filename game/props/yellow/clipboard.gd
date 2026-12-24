@@ -33,7 +33,7 @@ func _ready() -> void:
 	_shown.position.y = 0.0
 	add_child(_shown)
 	_handle = handle("Take the floor plan", Vector3(0.3, 0.05, 0.36), Vector3(0, 0.02, 0), _take)
-	_redraw.call_deferred()
+	FloorManager.when_complete(_redraw)
 	every(2.0, _tidy)
 
 

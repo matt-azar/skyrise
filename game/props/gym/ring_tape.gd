@@ -18,11 +18,11 @@ func _ready() -> void:
 	words("TALE OF THE TAPE", 0.1, Vector3(0, 0.5, 0.016), Color("f1ece0"), "round")
 	words("YOU", 0.085, Vector3(-0.31, 0.345, 0.016), Color("1c2b4a"), "round")
 	words("GERALD", 0.085, Vector3(0.31, 0.345, 0.016), Color("1c2b4a"), "round")
-	fill.call_deferred()
+	FloorManager.when_complete(fill)
 
 
 func heard(_what: StringName, _details: Dictionary) -> void:
-	fill.call_deferred() # After whoever spoke has written it down.
+	FloorManager.when_complete(fill) # After whoever spoke has written it down.
 
 
 func fill() -> void:

@@ -26,7 +26,7 @@ func _ready() -> void:
 		sound(S + "key", Vector3.ZERO, -10.0)
 		tell("The lights go out. Then, very slowly, morning.", 3.5)
 		fact("gym_ring_sunrise"))
-	_read.call_deferred()
+	FloorManager.when_complete(_read)
 
 
 func turn() -> void:

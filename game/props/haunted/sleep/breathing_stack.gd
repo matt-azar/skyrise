@@ -20,7 +20,7 @@ func _ready() -> void:
 		one.rotation.y = 0.02 * sin(i * 4.0)
 	fuse(_pile)
 	_breath = loop("loop_haunted_sleep_breath", Vector3(0, 0.15, 0.1), -8.0, 5.0)
-	_breath.play.call_deferred()
+	FloorManager.when_complete(_breath.play)
 	handle("Lay a hand on the sheets", Vector3(0.46, 0.3, 0.38), Vector3(0, 0.14, 0), func(_player: Player) -> void:
 		is_awake = true
 		_wait = 9.0

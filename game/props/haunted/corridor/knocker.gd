@@ -16,7 +16,7 @@ var _wait := 0.0
 
 func _ready() -> void:
 	set_process(false)
-	_fix.call_deferred()
+	FloorManager.when_complete(_fix)
 
 
 func knock() -> void:

@@ -47,7 +47,7 @@ func _ready() -> void:
 	_rooms = Building.read_json(FLOOR).rooms
 	for door: Node in get_parent().find_children("*", "Door", true, false):
 		_panel(door as Door)
-	_start.call_deferred()
+	FloorManager.when_complete(_start)
 
 
 func _start() -> void:

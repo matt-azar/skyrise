@@ -39,7 +39,7 @@ func _ready() -> void:
 		_sets[id] = made
 	_gather()
 	_put()
-	_find_door.call_deferred()
+	FloorManager.when_complete(_find_door)
 
 
 func capture() -> Variant:

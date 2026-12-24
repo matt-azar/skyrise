@@ -38,7 +38,7 @@ func _ready() -> void:
 			sound("click", Vector3(0.2, TOP, 0), -8.0, 0.7)
 			_show(court), _panel)
 	turn.name = "Games"
-	_show.call_deferred(null)
+	FloorManager.when_complete(_show.bind(null))
 
 
 static func _turn(i: int) -> float:

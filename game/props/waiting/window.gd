@@ -75,7 +75,7 @@ func _ready() -> void:
 		_typing = loop("loop_waiting_typing", Vector3(0, 1.0, -0.4), -13.0, 9.0)
 		_typing.autoplay = true
 	_set_raised(0.0)
-	_join.call_deferred()
+	FloorManager.when_complete(_join)
 
 
 func _make_counter() -> void:

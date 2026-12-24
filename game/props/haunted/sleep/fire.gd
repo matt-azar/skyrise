@@ -61,7 +61,7 @@ func _set_lit(now: bool) -> void:
 	for flame: HauntedFlame in _flames:
 		flame.lit = now
 	if now:
-		_noise.play.call_deferred()
+		FloorManager.when_complete(_noise.play)
 	else:
 		_noise.stop()
 

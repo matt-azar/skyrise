@@ -59,7 +59,7 @@ func _add_stove() -> void:
 	box(Vector3(0.3, 0.012, 0.004), STOVE + Vector3(0, 0.2, -0.257), "#ff7a2c g3")
 	lamp(STOVE + Vector3(0, 1.0, -0.2), Color(1.0, 0.5, 0.22), 0.35, 2.4)
 	_hiss = loop("loop_warmer", STOVE + Vector3(0, 0.6, 0), -16.0, 5.0)
-	_hiss.play.call_deferred()
+	FloorManager.when_complete(_hiss.play)
 	_burst = GymBaths.steam(self, STOVE + Vector3(0, 0.75, 0), Vector3(1.3, 1.6, 1.3), 12, {"strength": 0.45, "card": 1.2, "speed": 0.45, "tint": Color(0.86, 0.72, 0.56)})
 	GymBaths.set_steam(_burst, 0.0)
 	_ladle = pivot(BUCKET + Vector3(0, 0.34, 0))

@@ -67,7 +67,7 @@ func _ready() -> void:
 	handle("Reach for the door", Vector3(1.0, 1.6, 0.12), Vector3(0, 1.75, 0.08), func(player: Player) -> void: _leave_by_door(player), _doorway)
 	_place_doorway()
 	Blocks.light_from_probes(self)
-	_find_door.call_deferred()
+	FloorManager.when_complete(_find_door)
 
 
 ## Turns the room over at once. Tests and the door use it.
