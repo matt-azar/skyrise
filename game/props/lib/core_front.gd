@@ -8,7 +8,7 @@ const MONTHS: Array[String] = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", 
 const INKS: Array[Color] = [Color("2a3350"), Color("231f1c"), Color("4a3a2c"), Color("33486e")]
 const STAMP := Color("5b3f78")
 const ROWS := 13
-const IVY_IN := 9 ## One slip in so many has her name.
+const IVY_IN := 30 ## One slip in so many has her name.
 
 
 static func draw(leaf: LibLeaf) -> void:
@@ -224,7 +224,7 @@ static func loans(id: String, year: int, due := "") -> Array[Array]:
 
 
 static func has_ivy(id: String) -> bool:
-	return absi((id + "ivy").hash()) % IVY_IN == 0
+	return absi((id + "ivy10").hash()) % IVY_IN == 0
 
 
 ## "DEC 25 1911" for a moment, on the clock of this computer.
