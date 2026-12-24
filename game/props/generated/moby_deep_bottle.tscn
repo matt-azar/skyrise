@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 27d62d3545d9770d0502644cee7c5137 as d8a43bf4005e312b8a1fe654771b047a
+
+[ext_resource type="Script" path="res://game/props/moby/deep_bottle.gd" id="ext_1"]
+
+[node name="MobyDeepBottle" type="StaticBody3D" unique_id=590191763]
+script = ExtResource("ext_1")

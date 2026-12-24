@@ -1905,3 +1905,31 @@ art/sounds/moby_works_wedge.ogg,Made by tools/audio/moby_works.py,Made for Skyri
 art/voices/moby_works/,"Lines from Moby-Dick (public domain), read by Kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
 art/sounds/moby_ship_*.ogg,"The Pequod at her wharf, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moby_ship_*.ogg,"Her timber, water, wind and wake, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_deep_brit.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_deep_day.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_deep_sea.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_deep_whale.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_bell.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_breath.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_chain.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_clicks.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_coins.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_crab.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_draw.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_gas.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_hull.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_let_go.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_lid.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_pens.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_plant.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_rib.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_rope.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_shell.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_squid.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_treadle.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_tug.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_weave.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_wick.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_windlass.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_deep_grain.png,"Clouds, ripples and a net of light, made by tools/moby/deep_models.py",Made for Skyrise,Skyrise,Own work
+game/props/moby/deep_models.glb,"The sea floor and what lies on it, made by tools/moby/deep_models.py",Made for Skyrise,Skyrise,Own work

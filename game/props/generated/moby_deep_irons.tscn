@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7cd3ae0115fb5121b426d9553b265884 as a588895b36c737a67472bb8c55b18b56
+
+[ext_resource type="Script" path="res://game/props/moby/deep_irons.gd" id="ext_1"]
+
+[node name="MobyDeepIrons" type="StaticBody3D" unique_id=221514004]
+script = ExtResource("ext_1")
