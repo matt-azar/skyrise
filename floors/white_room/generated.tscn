@@ -1638,32 +1638,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.46, 0.88, 3.5)
 transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, 9.34, 0.88, 3.5)
 
 [node name="PaintingDancers" parent="Props" unique_id=1245606882 instance=ExtResource("ext_35")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 2.24, 3.31)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 2.31, 3.31)
 work = "dancers"
 long = 1.5
 
 [node name="Sofa" parent="Props" unique_id=103716657 instance=ExtResource("ext_22")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.2, 0, 14.2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.2, 0, 14.3)
 
 [node name="ArmchairWest" parent="Props" unique_id=1302406898 instance=ExtResource("ext_9")]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 3.4, 0, 12.5)
+transform = Transform3D(-0.13917308, 0, 0.99026805, 0, 1, 0, -0.99026805, 0, -0.13917308, 7.6, 0, 9.55)
 
 [node name="ArmchairEast" parent="Props" unique_id=1301755676 instance=ExtResource("ext_9")]
-transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 7, 0, 12.5)
+transform = Transform3D(-0.13917308, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, -0.13917308, 10.2, 0, 9.55)
 
 [node name="LowTable" parent="Props" unique_id=1312770466 instance=ExtResource("ext_31")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 12.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0, 9.4)
 
 [node name="Books" parent="Props" unique_id=1255015622 instance=ExtResource("ext_23")]
-transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 4.8, 0.44, 12.75)
+transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 8.5, 0.44, 9.4)
 
 [node name="Bowl" parent="Props" unique_id=103106300 instance=ExtResource("ext_24")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.44, 12.78)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 0.44, 9.42)
 mouth = 0.12
 tall = 0.2
 
 [node name="Shawl" parent="Props" unique_id=1274909863 instance=ExtResource("ext_37")]
-transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 7, 0, 12.5)
+transform = Transform3D(-0.13917308, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, -0.13917308, 10.2, 0, 9.55)
 first = 2
 
 [node name="PaintingMusic" parent="Props" unique_id=1034025891 instance=ExtResource("ext_35")]
@@ -1717,18 +1717,18 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.7,
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 0, 14.84)
 
 [node name="StatueWest" parent="Props" unique_id=1046590785 instance=ExtResource("ext_40")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.7, 0.62, 14.67)
+transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, 9.7, 0.62, 14.66)
 prompt = "Look at the statue"
-lines = "Somebody holy. The label on the back says \"Person, standing.\"|There is another one just like it on the other side of the bed."
-size = Vector3(0.5, 1.5, 0.3)
-at = Vector3(0, 0.8, 0)
+lines = "Marble, and quite cold. A face from a very good photograph.|There is another one just like it on the other side of the bed."
+size = Vector3(0.5, 1.3, 0.3)
+at = Vector3(0, 0.65, 0)
 
 [node name="StatueEast" parent="Props" unique_id=1045939563 instance=ExtResource("ext_40")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.6, 0.62, 14.67)
+transform = Transform3D(-0.99026805, 0, -0.13917312, 0, 1, 0, 0.13917312, 0, -0.99026805, 15.6, 0.62, 14.66)
 prompt = "Look at the statue"
-lines = "The same statue again. Even the chips are the same.|They only had one to go by."
-size = Vector3(0.5, 1.5, 0.3)
-at = Vector3(0, 0.8, 0)
+lines = "The same face again. Even the chips are the same.|They only had one to go by."
+size = Vector3(0.5, 1.3, 0.3)
+at = Vector3(0, 0.65, 0)
 
 [node name="ConsoleWest" parent="Props" unique_id=1645492798 instance=ExtResource("ext_11")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.03, 0, 5.6)
@@ -1751,7 +1751,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0, 11.05)
 [node name="Bust" parent="Props" unique_id=103112710 instance=ExtResource("ext_25")]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2.15, 1.06, 11.05)
 prompt = "Look at the bust"
-lines = "Marble, and quite cold. It is the only face in the room.|It has the look of somebody waiting to be told who they are."
+lines = "The same face as beside the bed, but smaller. Perhaps farther away.|It has the look of somebody waiting to be told who they are."
 size = Vector3(0.34, 0.6, 0.34)
 at = Vector3(0, 0.3, 0)
 
@@ -1929,6 +1929,16 @@ light_energy = 1.04
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
+omni_attenuation = 0.8
+
+[node name="SuiteTable" type="OmniLight3D" parent="Lights" unique_id=207919089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 2.5, 6)
+light_color = Color(0.95686275, 0.9647059, 1, 1)
+light_energy = 0.78
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.6
 omni_attenuation = 0.8
 
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]

@@ -27,6 +27,9 @@ func _ready() -> void:
 	paint.albedo_texture = load(FOLDER + work + ".jpg") as Texture2D
 	paint.roughness = 0.6
 	paint.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	paint.emission_enabled = true # The light here comes from below, and leaves dark pictures dark.
+	paint.emission_texture = paint.albedo_texture
+	paint.emission_energy_multiplier = 0.16
 	canvas.material = paint
 	part(canvas, Vector3(0, 0, 0.018))
 	var words := "%s. %s %s, %s." % [label.title, "After" if label.altered else "By", label.artist, label.date]
@@ -36,6 +39,7 @@ func _ready() -> void:
 	var away := maxf(size.y * 0.44, size.x * 0.4) + 0.12
 	var low := -size.y * 0.12 if shape < 1.0 else 0.0
 	var close := station("Look at the painting", words, Vector3(size.x, size.y, 0.05), Vector3(0, 0, 0.03), Vector3(0, low, away), Vector3(0, low, 0))
+	close.field_of_view = 62.0
 	# It hangs over furniture, and is used from across it.
 	close.position.z += ACROSS
 	for piece: Node in close.get_children():

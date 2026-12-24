@@ -44,8 +44,8 @@ func _arrange(age: int) -> void:
 		var path := PackedVector3Array()
 		for step: int in 7:
 			var up := step / 6.0
-			var fall := pow(up, 3.0) * droop
-			path.append(Vector3(0, mouth - 0.05 + (up * high) - fall * high * 0.75, 0) + out * (0.02 * up + lean * up * up * tall * 1.6 + fall * tall * 0.38))
+			var fall := pow(up, 2.4) * droop
+			path.append(Vector3(0, mouth - 0.05 + (up * high) - fall * high * 1.15, 0) + out * (0.02 * up + lean * up * up * tall * 1.6 + fall * tall * 0.38))
 		parts.append([Shapes.tube(path, 0.0028, Blocks.material(green), 5), Vector3.ZERO])
 		var way := (path[6] - path[5]).normalized()
 		var side := way.cross(Vector3.RIGHT if absf(way.x) < 0.8 else Vector3.UP).normalized()

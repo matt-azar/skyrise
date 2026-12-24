@@ -479,7 +479,7 @@ func _break(instant: bool) -> void:
 func _scatter(instant: bool) -> void:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 21
-	var paint := Blocks.material("#e4f2ef r0.02 a0.5")
+	var paint := Blocks.material("#86a3a8 r0.03 a0.62")
 	var bits: Array[Node3D] = []
 	for i: int in 26: # Pieces of the bowl, which was round.
 		var size := dice.randf_range(0.008, 0.021) if i > 6 else dice.randf_range(0.022, 0.034)
@@ -543,7 +543,7 @@ func _curved(points: Array[Vector2], radius: float, paint: Material) -> Mesh:
 func _puddle(instant: bool) -> void:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 5
-	var paint := Blocks.material("#6a0f22 r0.05 a0.86")
+	var paint := Blocks.material("#5c0b1c r0.06")
 	var drops: Array = []
 	for i: int in 13: # Thrown on past where it landed.
 		var out := 0.12 + 0.36 * dice.randf()
@@ -551,7 +551,7 @@ func _puddle(instant: bool) -> void:
 		drops.append([_blot(0.004 + 0.014 * dice.randf() * (0.6 - out), dice.randi(), paint), Vector3(cos(way) * out, 0, sin(way) * out)])
 	var spots := part(WhiteRoomMeshes.gather(drops), LANDS + Vector3(0, -0.003, 0), _mess)
 	spots.visibility_range_end = 0.0
-	var pool := part(_blot(0.1, 3, paint), LANDS + Vector3(-0.04, -0.0035, 0), _mess)
+	var pool := part(_blot(0.14, 3, paint), LANDS + Vector3(-0.04, -0.0035, 0), _mess)
 	pool.visibility_range_end = 0.0
 	if not instant:
 		pool.scale = Vector3(0.25, 1, 0.25)

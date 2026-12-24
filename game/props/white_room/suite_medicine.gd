@@ -20,7 +20,7 @@ func _ready() -> void:
 	for i: int in 3:
 		var at := _glass_at(i)
 		parts.append([Shapes.lathe(PackedVector2Array([Vector2(0, 0.004), Vector2(0.013, 0.004), Vector2(0.018, 0.045), Vector2(0.0195, 0.045), Vector2(0.0145, 0), Vector2(0, 0)]), Blocks.material("#dfeae8 r0.05 a0.35"), 18), at])
-		_full.append(cylinder(0.0145, 0.024, at + Vector3(0, 0.0165, 0), ["#7fa890 r0.1 a0.85", "#b98a5a r0.1 a0.85", "#dfeae8 r0.05 a0.5"][i]))
+		_full.append(cylinder(0.0145, 0.024, at + Vector3(0, 0.0165, 0), ["#5f9478 r0.1", "#a8743c r0.1", "#dfeae8 r0.05 a0.6"][i]))
 	part(WhiteRoomMeshes.gather(parts), Vector3.ZERO)
 	var words_on := words("FOR\nTHE GUEST", 0.008, Vector3(-0.045, 0.04, -0.021), Color("2a2622"), "typed")
 	words_on.visibility_range_end = 3.0

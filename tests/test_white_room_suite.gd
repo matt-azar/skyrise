@@ -169,8 +169,8 @@ func test_white_room_suite_things() -> void:
 
 
 func test_white_room_suite_within_reach() -> void:
-	await _enter(5.2, 11.4)
-	for spot: Array in [[5.0, 11.7, "Books", "Read \"Birds"], [5.0, 11.7, "Books", "Read \"Dinner"], [16.0, 4.6, "Directory", "Read"], [8.9, 4.6, "PaintingDancers", "Look"], [3.1, 5.6, "PaintingVineyard", "Look"],
+	await _enter(8.9, 8.2)
+	for spot: Array in [[8.6, 8.6, "Books", "Read \"Birds"], [8.6, 8.6, "Books", "Read \"Dinner"], [16.0, 4.6, "Directory", "Read"], [8.9, 4.6, "PaintingDancers", "Look"], [3.1, 5.6, "PaintingVineyard", "Look"],
 			[7.6, 13.4, "PaintingSwing", "Look"], [15.7, 12.3, "PaintingDeclaration", "Look"], [9.7, 13.6, "StatueWest", "Look"], [2.9, 11.0, "Bust", "Look"], [11.0, 13.6, "LampWest", "Turn"], [9.2, 4.3, "VaseNorthEast", "Smell"]]:
 		_stand(spot[0], spot[1])
 		await physics_frames(4)

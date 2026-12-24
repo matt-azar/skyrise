@@ -264,7 +264,8 @@ KINDS.update({
     "wr_suite_low_table": prop(low_table()),
     "wr_suite_desk": prop(desk(), script="white_room/suite_desk"),
     "wr_suite_pedestal": prop([*urn(PEDESTAL, WHITE, rings=((0.123, 0.14), (0.117, 0.955)), sides=32), hit(0.3, 1.06, 0.3, 0, 0, 0)], merge=True),
-    "wr_suite_statue": prop(models=[model("gothic_statue", scale=0.95)], script="white_room/suite_remark", merge=False),
+    "wr_suite_statue": prop([lathe([[0, 0], [0.19, 0], [0.19, 0.05], [0.16, 0.07], [0.13, 0.12], [0.125, 0.3], [0.14, 0.33], [0.17, 0.36], [0.17, 0.4], [0, 0.4]], 0, 0, 0, STONE, sides=32), lathe([[0.128, 0], [0.133, 0.005], [0.128, 0.01]], 0, 0.3, 0, GOLD, sides=32)],
+                            models=[model("marble_bust_01", y=0.4, scale=1.75)], script="white_room/suite_remark", merge=True),
     "wr_suite_bust": prop(models=[model("marble_bust_01", scale=1.15)], script="white_room/suite_remark", merge=False),
     "wr_suite_horse": prop(models=[model("horse_statue_01", scale=1.7)], script="white_room/suite_remark", merge=False),
     "wr_suite_vase": prop(urn(VASE, STONE, rings=((0.0305, 0.028), (0.038, 0.268))), script="white_room/suite_vase", merge=True),
@@ -291,11 +292,11 @@ PROPS = [
     P("dining_table", "wr_dining_table", 8.4, 6.0), P("dining_chair", W, 8.4, 5.1), P("dinner", "wr_suite_dinner", 8.4, 6.0, y=0.74, first=1),
     P("console_north", "wr_console", 8.9, 3.53),
     P("vase_north_west", "wr_suite_vase", 8.46, 3.5, y=0.88), P("vase_north_east", "wr_suite_vase", 9.34, 3.5, y=0.88, yaw=130),
-    P("painting_dancers", "wr_suite_painting", 8.9, 3.31, y=2.24, work="dancers", long=1.5),
-    # Around the low table.
-    P("sofa", "wr_sofa", 5.2, 14.2, yaw=180), P("armchair_west", "wr_armchair", 3.4, 12.5, yaw=100), P("armchair_east", "wr_armchair", 7.0, 12.5, yaw=-100),
-    P("low_table", "wr_suite_low_table", 5.2, 12.75), P("books", "wr_suite_books", 4.8, 12.75, y=0.44, yaw=2), P("bowl", "wr_suite_bowl", 5.5, 12.78, y=0.44, mouth=0.12, tall=0.2),
-    P("shawl", "wr_suite_shawl", 7.0, 12.5, yaw=-100, first=2),
+    P("painting_dancers", "wr_suite_painting", 8.9, 3.31, y=2.31, work="dancers", long=1.5),
+    # Two chairs in the middle of the floor. The capsule stands before the sofa, at (5.4, 12).
+    P("sofa", "wr_sofa", 5.2, 14.3, yaw=180), P("armchair_west", "wr_armchair", 7.6, 9.55, yaw=98), P("armchair_east", "wr_armchair", 10.2, 9.55, yaw=-98),
+    P("low_table", "wr_suite_low_table", 8.9, 9.4), P("books", "wr_suite_books", 8.5, 9.4, y=0.44, yaw=2), P("bowl", "wr_suite_bowl", 9.22, 9.42, y=0.44, mouth=0.12, tall=0.2),
+    P("shawl", "wr_suite_shawl", 10.2, 9.55, yaw=-98, first=2),
     P("painting_music", "wr_suite_painting", 5.2, 14.84, yaw=180, y=2.15, work="music", long=2.0),
     P("painting_see_saw", "wr_suite_painting", 2.9, 14.84, yaw=180, y=2.15, work="see_saw", long=1.85), P("painting_swing", "wr_suite_painting", 7.5, 14.84, yaw=180, y=2.15, work="swing", long=1.85),
     # Around the bed.
@@ -306,12 +307,12 @@ PROPS = [
       lines="They are warm. Somebody was just in them.|They fit. They would have fit anybody."),
     P("cane", "wr_suite_cane", 10.6, 14.68, yaw=180, first=2),
     P("niche_west", "wr_niche", 9.7, 14.84, yaw=180), P("niche_east", "wr_niche", 15.6, 14.84, yaw=180),
-    P("statue_west", "wr_suite_statue", 9.7, 14.67, yaw=180, y=0.62, prompt="Look at the statue", size=[0.5, 1.5, 0.3], at=[0, 0.8, 0], lines="Somebody holy. The label on the back says \"Person, standing.\"|There is another one just like it on the other side of the bed."),
-    P("statue_east", "wr_suite_statue", 15.6, 14.67, yaw=180, y=0.62, prompt="Look at the statue", size=[0.5, 1.5, 0.3], at=[0, 0.8, 0], lines="The same statue again. Even the chips are the same.|They only had one to go by."),
+    P("statue_west", "wr_suite_statue", 9.7, 14.66, yaw=172, y=0.62, prompt="Look at the statue", size=[0.5, 1.3, 0.3], at=[0, 0.65, 0], lines="Marble, and quite cold. A face from a very good photograph.|There is another one just like it on the other side of the bed."),
+    P("statue_east", "wr_suite_statue", 15.6, 14.66, yaw=188, y=0.62, prompt="Look at the statue", size=[0.5, 1.3, 0.3], at=[0, 0.65, 0], lines="The same face again. Even the chips are the same.|They only had one to go by."),
     # The other walls.
     P("console_west", "wr_console", 2.03, 5.6, yaw=90), P("horse", "wr_suite_horse", 2.03, 5.6, yaw=115, y=0.88, prompt="Look at the horse", size=[0.3, 0.38, 0.22], at=[0, 0.19, 0], lines="A horse. They have been told it is a kind of chair."),
     P("painting_vineyard", "wr_suite_painting", 1.81, 5.6, yaw=90, y=2.26, work="vineyard", long=1.75),
-    P("pedestal", "wr_suite_pedestal", 2.15, 11.05), P("bust", "wr_suite_bust", 2.15, 11.05, yaw=75, y=1.06, prompt="Look at the bust", size=[0.34, 0.6, 0.34], at=[0, 0.3, 0], lines="Marble, and quite cold. It is the only face in the room.|It has the look of somebody waiting to be told who they are."),
+    P("pedestal", "wr_suite_pedestal", 2.15, 11.05), P("bust", "wr_suite_bust", 2.15, 11.05, yaw=75, y=1.06, prompt="Look at the bust", size=[0.34, 0.6, 0.34], at=[0, 0.3, 0], lines="The same face as beside the bed, but smaller. Perhaps farther away.|It has the look of somebody waiting to be told who they are."),
     P("console_east", "wr_console", 16.87, 12.3, yaw=-90), P("clock", "wr_suite_clock", 16.87, 12.3, yaw=-90, y=0.88),
     P("painting_declaration", "wr_suite_painting", 17.09, 12.3, yaw=-90, y=2.26, work="declaration", long=1.65),
     # Letters.
@@ -320,9 +321,10 @@ PROPS = [
     P("spectacles", "wr_suite_spectacles", 15.38, 3.82, y=0.764, yaw=24, first=1, prompt="Try on the spectacles", size=[0.16, 0.06, 0.14], at=[0, 0.03, 0],
       lines="Everything close comes closer.|They are your prescription. You don't have a prescription."),
 ]
-LIGHTS = []
+LIGHTS = [Lt("suite_table", 8.4, 6.0, 2.5, e=0.3, r=3.6, c="#f4f6ff", panel=False)] # The floor alone leaves the tabletop dark.
 VIEWS = [
-    ("suite_seats", [5.4, 1.5, 9.6], 178, -8, {}),
+    ("suite_seats", [9.0, 1.5, 7.2], 176, -14, {}),
+    ("suite_sofa", [3.4, 1.5, 10.6], 212, -4, {}),
     ("suite_dining", [9.5, 1.45, 7.0], 48, -26, {}),
     ("suite_at_table", [8.4, 1.21, 5.14], 180, -38, {}),
     ("suite_mirror", [13.6, 1.67, 7.2], 262, 0, {}),
