@@ -12,8 +12,19 @@
 [ext_resource type="Material" path="res://art/materials/sill.tres" id="ext_10"]
 [ext_resource type="Material" path="res://art/materials/window_frame.tres" id="ext_11"]
 [ext_resource type="PackedScene" path="res://game/core/door.tscn" id="ext_12"]
-[ext_resource type="PackedScene" path="res://game/props/generated/pier_lantern.tscn" id="ext_13"]
-[ext_resource type="PackedScene" path="res://game/props/generated/pier_sign.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/document.tscn" id="ext_13"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_lantern.tscn" id="ext_14"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_sign.tscn" id="ext_15"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_string.tscn" id="ext_16"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_throwing_bench.tscn" id="ext_17"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_throwing_block.tscn" id="ext_18"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_throwing_bottles.tscn" id="ext_19"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_throwing_darts.tscn" id="ext_20"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_throwing_gallery.tscn" id="ext_21"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_throwing_horn.tscn" id="ext_22"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_throwing_rings.tscn" id="ext_23"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_throwing_signs.tscn" id="ext_24"]
+[ext_resource type="PackedScene" path="res://game/props/generated/pier_throwing_striker.tscn" id="ext_25"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(424, 310)
@@ -9639,51 +9650,104 @@ shape = SubResource("box_182")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="ArrivalSign" parent="Props" unique_id=2089118250 instance=ExtResource("ext_14")]
+[node name="ArrivalSign" parent="Props" unique_id=2089118250 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 1.42)
 small = "AMUSEMENTS THIRTY-FIVE FLOORS ABOVE THE SEA"
 width = 3.6
 height = 0.95
 chase = 3.0
 
-[node name="Sconces0_1_1" parent="Props" unique_id=554281190 instance=ExtResource("ext_13")]
+[node name="Sconces0_1_1" parent="Props" unique_id=554281190 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.7, 1.42)
 
-[node name="Sconces0_2_1" parent="Props" unique_id=554282279 instance=ExtResource("ext_13")]
+[node name="Sconces0_2_1" parent="Props" unique_id=554282279 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.7, 1.42)
 
-[node name="DeckSign1" parent="Props" unique_id=1758656545 instance=ExtResource("ext_14")]
+[node name="DeckSign1" parent="Props" unique_id=1758656545 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 1.42)
 text = "THE MIDWAY"
 width = 2.8
 
-[node name="Sconces1_1_1" parent="Props" unique_id=555467111 instance=ExtResource("ext_13")]
+[node name="Sconces1_1_1" parent="Props" unique_id=555467111 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 5.7, 1.42)
 
-[node name="Sconces1_2_1" parent="Props" unique_id=555468200 instance=ExtResource("ext_13")]
+[node name="Sconces1_2_1" parent="Props" unique_id=555468200 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 5.7, 1.42)
 
-[node name="DeckSign2" parent="Props" unique_id=1758656546 instance=ExtResource("ext_14")]
+[node name="DeckSign2" parent="Props" unique_id=1758656546 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.6, 1.42)
 text = "TOPSY-TURVY DECK"
 width = 2.8
 
-[node name="Sconces2_1_1" parent="Props" unique_id=556653032 instance=ExtResource("ext_13")]
+[node name="Sconces2_1_1" parent="Props" unique_id=556653032 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 9.7, 1.42)
 
-[node name="Sconces2_2_1" parent="Props" unique_id=556654121 instance=ExtResource("ext_13")]
+[node name="Sconces2_2_1" parent="Props" unique_id=556654121 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 9.7, 1.42)
 
-[node name="DeckSign3" parent="Props" unique_id=1758656547 instance=ExtResource("ext_14")]
+[node name="DeckSign3" parent="Props" unique_id=1758656547 instance=ExtResource("ext_15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.6, 1.42)
 text = "STARLIGHT DECK"
 width = 2.8
 
-[node name="Sconces3_1_1" parent="Props" unique_id=557838953 instance=ExtResource("ext_13")]
+[node name="Sconces3_1_1" parent="Props" unique_id=557838953 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 13.7, 1.42)
 
-[node name="Sconces3_2_1" parent="Props" unique_id=557840042 instance=ExtResource("ext_13")]
+[node name="Sconces3_2_1" parent="Props" unique_id=557840042 instance=ExtResource("ext_14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 13.7, 1.42)
+
+[node name="ThrowingBlock" parent="Props" unique_id=1656480773 instance=ExtResource("ext_18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 4, 9)
+
+[node name="ThrowingSigns" parent="Props" unique_id=1676525278 instance=ExtResource("ext_24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 4, 9)
+
+[node name="ThrowingHorn" parent="Props" unique_id=245641169 instance=ExtResource("ext_22")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.4, 7.1, 8.3)
+
+[node name="ThrowingGallery" parent="Props" unique_id=1749943722 instance=ExtResource("ext_21")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.4, 4, 5.6)
+
+[node name="ThrowingBottles" parent="Props" unique_id=145248727 instance=ExtResource("ext_19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 4, 11.9)
+
+[node name="ThrowingRings" parent="Props" unique_id=1675346749 instance=ExtResource("ext_23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 4, 11.9)
+
+[node name="ThrowingDarts" parent="Props" unique_id=1658461144 instance=ExtResource("ext_20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7, 4, 11.9)
+
+[node name="ThrowingBenchWest" parent="Props" unique_id=597456893 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.1, 4, 14.5)
+
+[node name="ThrowingBenchEast" parent="Props" unique_id=596805671 instance=ExtResource("ext_17")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 4, 14.5)
+
+[node name="ThrowingNoteBottles" parent="Props" unique_id=1152489261 instance=ExtResource("ext_13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 4.72, 11.912)
+text = "pier_throwing/bottles"
+standing = true
+
+[node name="ThrowingNoteRifles" parent="Props" unique_id=1174064725 instance=ExtResource("ext_13")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.45, 4.72, 5.588)
+text = "pier_throwing/rifles"
+standing = true
+
+[node name="ThrowingStringWest" parent="Props" unique_id=1025969460 instance=ExtResource("ext_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 7.3, 12.55)
+to = Vector3(3.6, 0, 1.9)
+
+[node name="ThrowingStringEast" parent="Props" unique_id=1025318238 instance=ExtResource("ext_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 7.3, 14.45)
+to = Vector3(3.3, 0, -1.9)
+
+[node name="ThrowingStriker" parent="Props" unique_id=818276446 instance=ExtResource("ext_25")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.65, 0, 12.6)
+
+[node name="ThrowingNoteStriker" parent="Props" unique_id=1825516980 instance=ExtResource("ext_13")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.63, 0.8, 13.36)
+text = "pier_throwing/striker"
+standing = true
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
@@ -10085,6 +10149,85 @@ light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
 omni_range = 6.0
+omni_attenuation = 0.8
+
+[node name="ThrowingBottlesLight" type="OmniLight3D" parent="Lights" unique_id=488302150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 6.78, 10.9)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.95
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.6
+omni_attenuation = 0.8
+
+[node name="ThrowingRingsLight" type="OmniLight3D" parent="Lights" unique_id=853458348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 6.78, 10.9)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.95
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.6
+omni_attenuation = 0.8
+
+[node name="ThrowingDartsLight" type="OmniLight3D" parent="Lights" unique_id=1881386791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7, 6.78, 10.9)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.95
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 3.6
+omni_attenuation = 0.8
+
+[node name="ThrowingGalleryLight_1_1" type="OmniLight3D" parent="Lights" unique_id=1656373081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.15, 6.78, 6.75)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.0
+omni_attenuation = 0.8
+
+[node name="ThrowingGalleryLight_2_1" type="OmniLight3D" parent="Lights" unique_id=1656374170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.65, 6.78, 6.75)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.08
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.0
+omni_attenuation = 0.8
+
+[node name="ThrowingAlleyLight_1_1" type="OmniLight3D" parent="Lights" unique_id=80425696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 7.3, 13.4)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.43
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="ThrowingAlleyLight_2_1" type="OmniLight3D" parent="Lights" unique_id=80426785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.200001, 7.3, 13.4)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 1.43
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="ThrowingStrikerLight" type="OmniLight3D" parent="Lights" unique_id=960813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 3.4, 12.6)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 2.34
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
 omni_attenuation = 0.8
 
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]
