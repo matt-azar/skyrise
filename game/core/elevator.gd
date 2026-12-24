@@ -133,6 +133,12 @@ func call_to(new_level: int) -> void:
 	open_doors()
 
 
+## Lets the security cameras take their stills of the floor before it goes away.
+func record_floor(patience := CctvRecorder.PATIENCE) -> void:
+	if not Args.has("shots") and not Args.has("bench"):
+		await _recorder.record(floors, Cctv.our_folder(), patience)
+
+
 ## Rides to a level. Stays put if the passenger steps out as the doors close.
 func ride_to(new_level: int) -> void:
 	if destination != 0:
@@ -153,8 +159,7 @@ func ride_to(new_level: int) -> void:
 		return
 	var from := level
 	if not floors.holds(new_level):
-		if not Args.has("shots") and not Args.has("bench"):
-			await _recorder.record(floors) # Nobody can see the floor any more.
+		await record_floor() # Nobody can see the floor any more.
 		floors.unload_floor()
 	player.rumble = 0.0025
 	_run_motor(true)

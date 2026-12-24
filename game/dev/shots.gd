@@ -38,6 +38,9 @@ func _ready() -> void:
 			await game.floors.load_floor(level)
 			game.elevator.place_at(level)
 			await _frames(REFLECTION_FRAMES)
+			var net := SecurityNet.of(game)
+			while net != null and not net.is_loaded: # Its screens fill up over some seconds.
+				await get_tree().process_frame
 		if view.get("elevator_open", false):
 			game.elevator.open_doors()
 			while not game.elevator.is_open():

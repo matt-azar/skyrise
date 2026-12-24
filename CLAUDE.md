@@ -235,6 +235,20 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `waiting` (74): `WaitingBureau` in `floor.tscn` holds the errand. Its forms, clerks and drawers are in `data/waiting.json`.
 - `liminal_balloon` is on all six. Its `spots` are `[x, z, storey]`, and `tests/test_liminal.gd` checks there is room at each.
 
+## Security cameras
+
+- Every floor's cameras are in `data/cameras/<floor>.json` (`data/schema/cameras.schema.json`), at most one for each room, high in a corner. `Cctv` hangs them when the floor loads, so they need no `scripts/generate` and no bake. Leave bathrooms and changing rooms out.
+- For a new or changed floor: `scripts/cctv suggest FLOOR` writes a camera for each room, then correct names, drop poor ones, and run `scripts/cctv record FLOOR`, which takes the stills in `art/cctv/<floor>.zip` that the security floor shows until the player has been there. Look at them. Don't edit `scripts/cctv` while it runs.
+- `CctvRecorder` takes new stills behind the elevator's shut doors when the player leaves a floor. Anything else that swaps floors should await `Elevator.record_floor()` first.
+- The stills are read as files, so an export needs `art/cctv/*.zip` in its include filter.
+
+## Security floor
+
+- Levels 47 to 50, floor `security`. `python3 tools/floors/security/build.py` writes the floor, its props and its views and runs `scripts/generate`. `base.py` is the shell and the cells, and each `room_<name>.py` one place. Edit those, not the JSON. Scripts are in `game/props/security/<name>/`.
+- `SecurityNet.of(node)` deals every camera in the building into cells, nine to a cell and each floor in its own, and loads the stills in the background. It has 88 cells. The screens are one mesh drawn many times (`screen_wall.gd`), and `add_screens` puts more of them anywhere.
+- `SecurityPicture` (interfaces) and `SecurityView` (in the world) show one camera large, with turning and zoom inside its wide still. Only this floor's and the elevator's cameras are live, and only while somebody looks.
+- Shared parts from `game/props/security/intake/`: `SecurityThings` (small things to carry), `SecurityShelf`, `SecurityCabinet` and `SecurityPrint`.
+
 ## Checking
 
 - Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 10 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.

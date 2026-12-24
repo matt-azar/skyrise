@@ -32,6 +32,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 20 | Evening Acres (two stories) | A street of model homes: doorbells, mail, lemonade, mowing, telephones between houses, and the switches behind the sky |
 | 21 | Exit 72, a rest stop (two stories) | A car and its radio, a store, laundry, motel rooms and keys, a phone booth, a road that comes back |
 | 22 | Bureau of Pending Matters | Take a number and see your matter through forms, stamps and windows; clerks' offices, an endless corridor |
+| 23 | Building security (four stories) | A round tower of screens that shows every camera in the building, a watch desk, a great searchlight, visitor registration with a badge and an X-ray, a tape library, switchboard, repair workshop, watcher's exam and the warden's rooms |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 
@@ -61,6 +62,7 @@ Each floor has one look, and new things on it keep to that.
 | Evening Acres | Pastel model homes, too-green turf, a painted sunset with seams, worklights for a sun |
 | Exit 72 | Black, cold white, turquoise and sodium orange: wet asphalt, stucco and neon, pools of light in fog |
 | Bureau of Pending Matters | Municipal, 1970s to 90s: orange and teal molded chairs, wood-grain laminate, beige vinyl, a luminous ceiling |
+| Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
 
 ## How it fits together
 

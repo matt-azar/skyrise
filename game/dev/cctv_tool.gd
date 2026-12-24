@@ -2,7 +2,7 @@ extends Node
 ## Finds places for a floor's security cameras, or records their stills, then
 ## quits. Use through scripts/cctv.
 
-const SKIP: Array[String] = ["restroom", "bathroom", "toilet"]
+const SKIP: Array[String] = ["restroom", "bath", "toilet"]
 const LOW := 2.2 # Metres. A camera hangs higher than this.
 const HIGH := 4.6 # A ceiling above this gets a camera on the wall instead.
 const ON_WALL := 3.1
@@ -109,7 +109,7 @@ func _best(room: Dictionary, plan: Dictionary) -> Dictionary:
 					print("cctv: ", room.id, " ", spot, " ", target, " ", made.look, " ", snappedf(score, 0.01))
 				if score > most:
 					most = score
-					best = {"id": room.id, "name": String(room.id).replace("_", " ").capitalize()}
+					best = {"id": room.id, "name": _name_of(room.id)}
 					if storey > 0:
 						best["storey"] = storey
 					if made.look == "wall":
@@ -118,6 +118,12 @@ func _best(room: Dictionary, plan: Dictionary) -> Dictionary:
 					best["at"] = _numbers(made.at - Vector3.UP * ground)
 					best["aim"] = _numbers(aim - Vector3.UP * ground)
 	return best
+
+
+## "back_office" becomes "Back office". Ids with codes in them need better names by hand.
+func _name_of(id: String) -> String:
+	var words := id.replace("_", " ")
+	return words.left(1).to_upper() + words.substr(1)
 
 
 func _on_ceiling(spot: Vector2, ground: float, tall: float) -> Dictionary:

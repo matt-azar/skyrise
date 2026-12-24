@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "hall", "name": "Hall", "at": [19.55, 3.3, 1.75], "aim": [0.0, 1.1, 3.1]},
+    {"id": "stairs", "name": "Stairs", "at": [-4.05, 3.75, 0.85], "aim": [-6.3, 1.1, -1.65]},
+    {"id": "cross_hall", "name": "Cross hall", "at": [6.75, 3.3, -14.55], "aim": [5.4, 1.1, -6.85]},
+    {"id": "library", "name": "Library", "at": [-19.55, 3.5, -14.55], "aim": [-14.5, 1.1, -6.85]},
+    {"id": "music_room", "name": "Music room", "at": [-8.55, 3.5, -5.05], "aim": [-2.7, 1.1, -9.8]},
+    {"id": "office", "name": "Office", "at": [19.55, 3.5, -5.55], "aim": [13.6, 1.1, -2.35]},
+    {"id": "nurse", "name": "Nurse's office", "at": [7.65, 3.5, -6.45], "aim": [10.4, 1.1, -10.5]},
+    {"id": "principal", "name": "Principal's office", "at": [19.55, 3.5, -14.55], "aim": [16.8, 1.1, -10.5]},
+    {"id": "room_12", "name": "Room 12", "at": [-19.55, 3.5, 14.55], "aim": [-14.8, 1.1, 9.95]},
+    {"id": "room_11", "name": "Room 11", "at": [-9.15, 3.5, 14.55], "aim": [-4.3, 1.1, 9.95]},
+    {"id": "cafeteria", "name": "Cafeteria", "at": [19.55, 3.5, 5.35], "aim": [10.5, 1.1, 9.95]},
+    {"id": "upper_hall", "name": "Upper hall", "storey": 1, "at": [-19.55, 3.3, 1.75], "aim": [0.0, 1.1, 3.1]},
+    {"id": "stair_head", "name": "Stair head", "storey": 1, "at": [-8.55, 3.5, 0.85], "aim": [-6.3, 1.1, -1.65]},
+    {"id": "upper_cross", "name": "Upper cross hall", "storey": 1, "at": [6.75, 3.3, 0.85], "aim": [5.4, 1.1, -6.85]},
+    {"id": "north_hall", "name": "North hall", "storey": 1, "at": [3.15, 3.0, -12.65], "aim": [-4.7, 1.1, -13.6]},
+    {"id": "room_27", "name": "Room 27", "storey": 1, "at": [-13.45, 3.5, -8.45], "aim": [-16.5, 1.1, -11.5]},
+    {"id": "science", "name": "Science room", "storey": 1, "at": [-19.55, 3.5, -7.55], "aim": [-14.5, 1.1, -3.35]},
+    {"id": "art_room", "name": "Art room", "storey": 1, "at": [7.65, 3.5, -7.05], "aim": [13.6, 1.1, -3.1]},
+    {"id": "lounge", "name": "Teachers' lounge", "storey": 1, "at": [19.55, 3.5, -7.95], "aim": [13.6, 1.1, -11.25]},
+    {"id": "room_21", "name": "Room 21", "storey": 1, "at": [-7.45, 3.5, 5.35], "aim": [-13.5, 1.1, 9.95]},
+    {"id": "room_22", "name": "Room 22", "storey": 1, "at": [6.55, 3.5, 5.35], "aim": [0.0, 1.1, 9.95]},
+    {"id": "room_23", "name": "Room 23", "storey": 1, "at": [7.45, 3.5, 5.35], "aim": [13.5, 1.1, 9.95]}
+  ]
+}

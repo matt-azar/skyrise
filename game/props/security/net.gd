@@ -14,7 +14,7 @@ signal tier_switched(tier: int, on: bool)
 const GROUP := &"security_net"
 const TIERS := 4
 const SIDES := 24
-const SCREENS := 6 # In each cell.
+const SCREENS := 9 # In each cell.
 const THUMB := Vector2i(320, 200)
 
 ## Every camera in the building, as `Cctv.all` gives them. The elevator's comes last.
@@ -145,14 +145,19 @@ func still(index: int) -> ImageTexture:
 	if not _full.has(index):
 		if _full.size() > 12: # Each is about 2 MB.
 			_full.clear()
-		_lock.lock()
-		var packed: PackedByteArray = (_packed.get(cameras[index].floor, {}) as Dictionary).get(cameras[index].id, PackedByteArray())
-		_lock.unlock()
-		var image := Cctv.unpack(packed)
+		var image := picture_of(index)
 		if image == null:
 			return null
 		_full[index] = ImageTexture.create_from_image(image)
 	return _full[index]
+
+
+## The same still as an Image, or null.
+func picture_of(index: int) -> Image:
+	_lock.lock()
+	var packed: PackedByteArray = (_packed.get(cameras[index].floor, {}) as Dictionary).get(cameras[index].id, PackedByteArray())
+	_lock.unlock()
+	return Cctv.unpack(packed)
 
 
 ## The next small stills that are ready, at most `most`: pairs of index and Image.

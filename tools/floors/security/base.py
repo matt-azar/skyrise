@@ -20,6 +20,7 @@ def window(id,at,w,h,sill): return {"id":id,"kind":"window","at":at,"width":w,"h
 
 ROOMS=[]; WALLS=[]; WELLS=[]; STAIRS=[]; DECKS=[]; RAILS=[]; PLACES=[]; LIGHTS=[]; VIEWS=[]
 # Rooms in the wings: storey, id, rect, floor. The east ones open off the stairs.
+WING=["security_lino"]*3+["pent_parquet"] # The floor of each west room
 WEST=["intake","tapes","workshop","warden"]
 EAST={(0,"s"):"break_room",(0,"n"):"lockers",(1,"s"):"switch_room",(1,"n"):"watch_room",(2,"n"):"training"}
 for t in range(TIERS):
@@ -28,7 +29,7 @@ for t in range(TIERS):
     ground=F if t==0 else F
     ROOMS+=on(t,room(n+"south",[-14.6,1.3,14.6,15],ground,CEIL,hh),room(n+"north",[-14.6,-15,14.6,-1.6],ground,CEIL,hh),
       room(n+"west",[-14.6,-1.6,-1.6,1.3],ground,CEIL,hh),room(n+"east",[1.6,-1.6,14.6,1.3],ground,CEIL,hh),
-      room(WEST[t],[-20,-15,-14.6,15],"security_lino",CEIL,hh),room(n+"stairs",[14.6,-HALL,20,HALL],ground,CEIL,hh))
+      room(WEST[t],[-20,-15,-14.6,15],WING[t],CEIL,hh),room(n+"stairs",[14.6,-HALL,20,HALL],ground,CEIL,hh))
     for z,span in (("s",[14.6,HALL,20,15]),("n",[14.6,-15,20,-HALL])):
         if (t,z) in EAST: ROOMS+=on(t,room(EAST[t,z],span,"security_lino",CEIL,hh))
     west_windows=(2.2,.8,.9,2.0)
@@ -47,12 +48,17 @@ for t in range(TIERS):
         WALLS+=on(t,wall(f"{n}rib_{i}",rnd(inner),rnd(outer),G,thickness=.16,height=h))
         if i not in (0,12): PLACES+=on(t,P(f"cell_{t+1}_{i:02d}","sec_cell",*polar((FRONT+BACK)/2,i*15),facing(i*15)))
         else: PLACES+=on(t,P(f"passage_{t+1}_{i:02d}","sec_passage",*polar(FRONT,i*15),facing(i*15)))
+    # The wings' own floor, up to the round wall
+    def wing(id,mat,first,last,ends): DECKS.extend(on(t,deck(n+id,mat,[rnd(polar((BACK+.06)/cos(pi/SIDES),(i+.5)*15)) for i in range(first,last)]+ends,y=.004,thickness=.012)))
+    if t<3: wing("floor_w","security_lino",6,18,[[-14.62,-14.85],[-14.62,14.85]][::1])
+    if (t,"s") in EAST: wing("floor_s","security_lino",1,6,[[2.0,14.85],[14.62,14.85],[14.62,HALL]])
+    if (t,"n") in EAST: wing("floor_n","security_lino",18,23,[[14.62,-HALL],[14.62,-14.85],[2.0,-14.85]])
     # The tower
     for i in range(12):
         a,c=side(TOWER,i,12); length=2*TOWER*tan(pi/12); mid=rn(length/2)
         way=[gap("way",mid,1.7,2.4)] if i==3 or (t==0 and i==9) else None
         if t==0: WALLS+=on(t,wall(f"{n}tower_{i}",rnd(a),rnd(c),G,way or ([window("slit",mid,1.5,.5,1.75)] if i%2==0 else None),thickness=.24,height=h))
-        elif t<3: WALLS+=on(t,wall(f"{n}tower_{i}",rnd(a),rnd(c),IRON,way or [window("glass",mid,2.3,2.3 if t==2 else 1.5,.85 if t==2 else 1.2)],thickness=.12,height=h))
+        elif t<3: WALLS+=on(t,wall(f"{n}tower_{i}",rnd(a),rnd(c),G if t==1 else "#40504a r0.5 m0.2",way or [window("glass",mid,2.3,2.3 if t==2 else 1.5,.85 if t==2 else 1.2)],thickness=.12,height=h))
         elif i!=3: RAILS+=on(t,rail(f"{n}tower_rail_{i}",rnd(a),rnd(c),IRON))
     if t:
         DECKS+=on(t,deck(n+"tower",F,ring=(3.3,TOWER+.12,12),y=.004,thickness=.3),deck(n+"gallery",F,ring=(GALLERY,BACK+.1,SIDES),y=.004,thickness=.3),
@@ -68,12 +74,12 @@ for t in range(TIERS):
         STAIRS+=on(t-1,stairs(f"stairs_{t}",STAIR_X,3.1,0,1.5,4.0,6.2,"security_iron",rail=IRON))
     # Lights: cool ones over the galleries, warmer in the tower and the wings
     for i in range(12):
-        x,z=polar(11.5,i*30+7.5); LIGHTS+=on(t,Lt(f"{n}ring_{i}",x,z,H-.12,(.5,.16),1.0,6.0,"#cfe6df"))
+        x,z=polar(11.5,i*30+7.5); LIGHTS+=on(t,Lt(f"{n}ring_{i}",x,z,h-.12,(.5,.16),1.0,6.0 if h==H else 7.5,"#cfe6df"))
     for i,(x,z) in enumerate(((3.3,0),(-3.3,0),(0,3.2),(0,-3.4))):
         LIGHTS+=on(t,Lt(f"{n}tower_light_{i}",x,z,H-.08 if t<3 else 3.2,(.6,.6),.8 if t in (1,2) else 1.0,5.0,"#ffd9a0",panel=t<3))
     for i,z in enumerate((-11.5,-7,-2.4,2.4,7,11.5)):
-        LIGHTS+=on(t,Lt(f"{n}west_light_{i}",-17.2,z,H-.03,(.3,1.2),1.0,6.5,"#ffeccc"))
-    LIGHTS+=on(t,Lt(n+"stair_light",16.2,0,H-.03,(1.2,.3),1.0,6.5,"#dff0e8"))
+        LIGHTS+=on(t,Lt(f"{n}west_light_{i}",-17.2,z,h-.03,(.3,1.2),1.0 if h==H else 1.4,6.5 if h==H else 8.0,"#ffeccc"))
+    LIGHTS+=on(t,Lt(n+"stair_light",16.2,0,h-.03,(1.2,.3),1.0 if h==H else 1.4,6.5 if h==H else 8.0,"#dff0e8"))
     for z,sg in (("s",1),("n",-1)):
         if (t,z) in EAST: LIGHTS+=on(t,Lt(f"{n}east_{z}_1",16.8,sg*8,H-.03,(1.2,.3),.8,6.5,"#ffeccc"),Lt(f"{n}east_{z}_2",14.6,sg*12.2,H-.03,(1.2,.3),.8,6.5,"#ffeccc"))
 # The hole between tower and galleries. The decks hide its stepped edge.
@@ -89,10 +95,10 @@ CELL=[b(3.3,.9,.2,0,2.85,f,G),b(3.3,.05,.24,0,2.83,f,IRON),b(1.2,.34,.03,0,3.06,
   *[b(.86,.05,.05,x,y,f,IRON) for x in (-1.12,1.12) for y in (.0,1.25,2.3)],
   b(.07,2.85,.07,-.68,0,f,IRON),b(.07,2.85,.07,.68,0,f,IRON),
   hit(.92,2.8,.08,-1.13,0,f),hit(.92,2.8,.08,1.13,0,f),
-  # the bank: a steel case with six deep-set tubes. SCREENS says where the glass is, for the wall of screens
-  s(2.96,2.2,.34,0,.0,k+.2,"#1b2422 r0.6"),
-  b(2.96,.07,.42,0,2.2,k+.24,IRON),b(2.96,.62,.5,0,0,k+.28,"#33433e r0.55"),b(2.8,.04,.3,0,.63,k+.46,"#26312e r0.4"),
-  *[b(.94,.64,.06,x,y,k+.38,"#0c1110 r0.35",.03) for x in (-.965,0,.965) for y in (.79,1.49)],
+  # the bank: a steel case with nine deep-set tubes. SCREENS says where the glass is, for the wall of screens
+  s(2.96,2.44,.34,0,.0,k+.2,"#1b2422 r0.6"),
+  b(2.96,.07,.42,0,2.44,k+.24,IRON),b(2.96,.62,.5,0,0,k+.28,"#33433e r0.55"),b(2.8,.04,.3,0,.63,k+.46,"#26312e r0.4"),
+  *[b(.9,.555,.06,x,y,k+.38,"#0c1110 r0.35",.03) for x in (-.94,0,.94) for y in (.73,1.3,1.87)],
   *[cyl(.045,.02,-1.2+i*.12,.675,k+.52,"#c9c2ae r0.4") for i in range(4)],
   *[b(.05,.02,.05,.75+i*.11,.67,k+.5,c) for i,c in enumerate(("#8c2f22 r0.5","#c9c2ae r0.5","#c9c2ae r0.5","#3f6b4a r0.5"))]]
 STOOL=[cyl(.36,.05,.95,.43,.35,"#2c2a26 r0.6"),cyl(.05,.43,.95,0,.35,IRON),cyl(.34,.03,.95,0,.35,IRON),hit(.3,.45,.3,.95,0,.35)]

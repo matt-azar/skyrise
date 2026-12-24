@@ -4,13 +4,14 @@ extends Prop
 
 @export var lost := false
 
-const ACROSS := 6
+const ROWS := 5
 const PITCH := 0.33
 const ROW := 0.4
 
 ## Punched labels, kept with their reels.
 var labels: Dictionary = {}
 
+var _across := 8
 var _entries: Array[Dictionary] = []
 var _reels: Dictionary[String, Node3D] = {}
 var _holes: Dictionary[String, Interactable] = {}
@@ -19,23 +20,25 @@ var _holes: Dictionary[String, Interactable] = {}
 func _ready() -> void:
 	add_to_group(SecurityTapes.RACKS)
 	remember()
+	if lost:
+		_across = 6
 	_entries = SecurityTapes.lost() if lost else SecurityTapes.floors(self)
 	if not lost:
-		words("LAST NIGHT", 0.13, Vector3(0, 2.0, 0.037), Color("e0a040"), "sign")
+		words("LAST NIGHT", 0.13, Vector3(0, 2.355, 0.037), Color("e0a040"), "sign")
 	for i: int in _entries.size():
 		_make_hole(i)
 	_check.call_deferred()
 
 
 func _place(i: int) -> Vector3:
-	var row := i / ACROSS
-	return Vector3((i % ACROSS - 2.5) * PITCH, (1.01 if lost else 0.65 + (2 - row) * ROW), 0.05)
+	var row := i / _across
+	return Vector3((i % _across - (_across - 1) / 2.0) * PITCH, (1.01 if lost else 0.21 + (ROWS - 1 - row) * ROW), 0.05)
 
 
 func _make_hole(i: int) -> void:
 	var entry := _entries[i]
 	var id: String = entry.id
-	if i >= ACROSS * (1 if lost else 3):
+	if i >= _across * (1 if lost else ROWS):
 		push_warning("The tape rack is too small")
 		return
 	var hole := handle("Take tape %s" % entry.number, Vector3(0.3, 0.34, 0.2), _place(i) + Vector3(0, 0.17, 0.06), _use.bind(id))

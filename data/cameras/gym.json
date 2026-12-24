@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "lobby", "name": "Lobby", "at": [7.55, 3.75, 1.75], "aim": [0.0, 1.1, 8.15]},
+    {"id": "boxing_room", "name": "Boxing room", "at": [0.05, 3.75, -5.45], "aim": [-3.75, 1.1, -10.0]},
+    {"id": "studio", "name": "Studio", "at": [7.55, 3.75, -14.55], "aim": [4.25, 1.1, -10.0]},
+    {"id": "underwater_gallery", "name": "Underwater gallery", "at": [8.45, 3.75, -14.55], "aim": [9.2, 1.1, -5.4]},
+    {"id": "underwater_end", "name": "Underwater end", "at": [10.85, 3.75, -14.55], "aim": [15.2, 1.1, -13.85]},
+    {"id": "service_passage", "name": "Service passage", "at": [18.75, 3.75, 3.75], "aim": [19.15, 1.1, -4.25]},
+    {"id": "pump_room", "name": "Pump room", "at": [19.55, 3.75, 14.55], "aim": [14.0, 1.1, 9.6]},
+    {"id": "s1_training_floor", "name": "Training floor", "storey": 1, "at": [-7.55, 3.75, 14.55], "aim": [0.0, 1.1, 8.15]},
+    {"id": "s1_court", "name": "Basketball court", "storey": 1, "at": [-8.45, 3.75, -14.55], "aim": [-14.0, 1.1, 0.0]},
+    {"id": "s1_natatorium", "name": "Swimming pool", "storey": 1, "at": [8.45, 3.75, -14.55], "aim": [14.0, 1.1, 0.0]},
+    {"id": "s1_hall", "name": "Upper hall", "storey": 1, "at": [-7.55, 3.75, -14.55], "aim": [0.0, 1.1, -10.0]},
+    {"id": "s2_cardio", "name": "Cardio deck", "storey": 2, "at": [7.55, 3.75, 1.75], "aim": [0.0, 1.1, 7.25]},
+    {"id": "s2_track_south", "name": "Track, south", "storey": 2, "at": [-7.55, 3.75, 13.65], "aim": [0.0, 1.1, 14.1]},
+    {"id": "s2_track_west", "name": "Track, west", "storey": 2, "at": [-19.55, 3.75, -14.55], "aim": [-14.0, 1.1, 0.0]},
+    {"id": "s2_track_east", "name": "Track, east", "storey": 2, "at": [19.55, 3.75, 14.55], "aim": [14.0, 1.1, 0.0]},
+    {"id": "s2_track_north", "name": "Track, north", "storey": 2, "at": [-7.55, 3.75, -14.55], "aim": [0.0, 1.1, -10.0]}
+  ]
+}

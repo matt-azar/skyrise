@@ -2,16 +2,16 @@
   "$schema": "../schema/cameras.schema.json",
   "finish": "#d9d6cc r0.5",
   "cameras": [
-    {"id":"concourse","name":"Concourse","at":[7.55,3.7,1.75],"aim":[0.0,1.1,8.15]},
-    {"id":"lanes","name":"Lanes","look":"wall","yaw":90.0,"at":[8.1,3.1,14.55],"aim":[14.0,1.1,0.93]},
-    {"id":"billiards","name":"Billiards","at":[-8.45,3.4,14.55],"aim":[-14.0,1.1,5.0]},
-    {"id":"league_room","name":"League Room","at":[-14.05,3.4,-14.55],"aim":[-8.25,1.1,-10.0]},
-    {"id":"owners_office","name":"Owners Office","at":[-19.55,3.4,-14.55],"aim":[-17.25,1.1,-10.0]},
-    {"id":"workshop","name":"Workshop","at":[-1.55,3.4,-14.55],"aim":[3.0,1.1,-10.0]},
-    {"id":"machine_aisle","name":"Machine Aisle","at":[19.55,3.4,-13.6],"aim":[14.0,1.1,-14.07]},
-    {"id":"up_foyer","name":"Up Foyer","storey":1,"at":[-7.55,3.4,14.55],"aim":[0.0,1.1,8.15]},
-    {"id":"up_bar","name":"Up Bar","storey":1,"at":[-19.55,3.4,14.55],"aim":[-14.0,1.1,5.0]},
-    {"id":"up_ballroom","name":"Up Ballroom","storey":1,"at":[-2.45,3.4,-5.45],"aim":[-11.0,1.1,-10.0]},
-    {"id":"up_card_room","name":"Up Card Room","storey":1,"at":[-1.55,3.4,-14.55],"aim":[3.0,1.1,-10.0]}
+    {"id": "concourse", "name": "Concourse", "at": [7.55, 3.7, 1.75], "aim": [0.0, 1.1, 8.15]},
+    {"id": "lanes", "name": "Lanes", "look": "wall", "yaw": 90.0, "at": [8.1, 3.1, 14.55], "aim": [14.0, 1.1, 0.93]},
+    {"id": "billiards", "name": "Billiards", "at": [-8.45, 3.4, 14.55], "aim": [-14.0, 1.1, 5.0]},
+    {"id": "league_room", "name": "League room", "at": [-14.05, 3.4, -14.55], "aim": [-8.25, 1.1, -10.0]},
+    {"id": "owners_office", "name": "Owner's office", "at": [-19.55, 3.4, -14.55], "aim": [-17.25, 1.1, -10.0]},
+    {"id": "workshop", "name": "Workshop", "at": [-1.55, 3.4, -14.55], "aim": [3.0, 1.1, -10.0]},
+    {"id": "machine_aisle", "name": "Machine aisle", "at": [19.55, 3.4, -13.6], "aim": [14.0, 1.1, -14.07]},
+    {"id": "up_foyer", "name": "Lounge foyer", "storey": 1, "at": [-7.55, 3.4, 14.55], "aim": [0.0, 1.1, 8.15]},
+    {"id": "up_bar", "name": "Lounge bar", "storey": 1, "at": [-19.55, 3.4, 14.55], "aim": [-14.0, 1.1, 5.0]},
+    {"id": "up_ballroom", "name": "Ballroom", "storey": 1, "at": [-2.45, 3.4, -5.45], "aim": [-11.0, 1.1, -10.0]},
+    {"id": "up_card_room", "name": "Card room", "storey": 1, "at": [-1.55, 3.4, -14.55], "aim": [3.0, 1.1, -10.0]}
   ]
 }

@@ -10,6 +10,7 @@ const PLACES := "res://data/cameras/"
 const STILLS := "res://art/cctv/"
 const FINISH := "#d9d6cc r0.5"
 const SIZE := Vector2i(960, 600)
+const NIGHT := 0.2 # Average brightness below which a picture is turned up.
 const FIELD := 75.0 # Degrees from the top of a still to its bottom.
 
 static var _all: Array[Dictionary] = []
@@ -92,9 +93,20 @@ static func packed_stills(floor_id: String, ours: bool) -> Dictionary[String, Pa
 	return found
 
 
+## A still as a picture, or null. The cameras see a little better in the dark
+## than people do.
 static func unpack(still: PackedByteArray) -> Image:
 	var image := Image.new()
-	return image if not still.is_empty() and image.load_webp_from_buffer(still) == OK else null
+	if still.is_empty() or image.load_webp_from_buffer(still) != OK:
+		return null
+	var small := image.duplicate() as Image
+	small.resize(12, 8, Image.INTERPOLATE_TRILINEAR)
+	var light := 0.0
+	for i: int in 96:
+		light += small.get_pixel(i % 12, i / 12).get_luminance() / 96.0
+	if light < NIGHT:
+		image.adjust_bcs(clampf(NIGHT / maxf(light, 0.01), 1.0, 2.6), 1.0, 0.85)
+	return image
 
 
 ## Where this game keeps the stills it took.

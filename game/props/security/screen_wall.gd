@@ -2,10 +2,11 @@ extends Prop
 ## All the screens in the cells, in one draw, with the signs above the cells in
 ## another. Also what the player can do in front of a cell's screens.
 
-const GLASS := Vector2(0.84, 0.525)
-const ACROSS := 0.965 # Between screens.
-const LOW := 1.11 # The middle of the lower row, and of the upper one.
-const HIGH := 1.81
+const GLASS := Vector2(0.8, 0.5)
+const ACROSS := 0.94 # Between screens.
+const HIGH := 2.147 # The middle of the top row.
+const DOWN := 0.57 # Between rows.
+const MIDDLE := HIGH - DOWN
 const DEEP := -0.532
 const SIGN := Vector2(1.12, 0.26)
 const SIGN_AT := Vector3(0, 3.23, 1.182)
@@ -19,12 +20,13 @@ var net: SecurityNet
 
 var _screens := MultiMesh.new()
 var _paint := ShaderMaterial.new()
+var _more: Array[MultiMesh] = []
 var _stills: Texture2DArray
 var _shown: Dictionary[int, bool] = {}
 var _clock := 0.0
 var _station: PropStation
 var _cell: Dictionary = {}
-var _at := 0 # Which of the six screens.
+var _at := 0 # Which of the nine screens.
 var _is_close := false
 var _large: SecurityView
 var _eye := Transform3D.IDENTITY
@@ -65,9 +67,34 @@ func _make_screens() -> void:
 	_add_all("Screens", _screens)
 
 
-## Where a cell's screen is: six from left to right, the upper row first.
+## More screens, anywhere on the floor. Returns a number for each, for `show_on`.
+func add_screens(places: Array[Transform3D], size: Vector2) -> PackedInt32Array:
+	var many := MultiMesh.new()
+	var glass := QuadMesh.new()
+	glass.size = size
+	glass.material = _paint
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.use_custom_data = true
+	many.mesh = glass
+	many.instance_count = places.size()
+	var numbers := PackedInt32Array()
+	for i: int in places.size():
+		many.set_instance_transform(i, global_transform.affine_inverse() * places[i])
+		many.set_instance_custom_data(i, Color(-1.0, fmod(i * 0.381966, 1.0), -9.0, 1.0))
+		numbers.append(_more.size() * 100 + i)
+	_more.append(many)
+	_add_all("More%d" % _more.size(), many)
+	return numbers
+
+
+## Puts a camera on one of the screens from `add_screens`.
+func show_on(number: int, index: int) -> void:
+	_more[number / 100].set_instance_custom_data(number % 100, Color(index, randf(), _clock, 1.0))
+
+
+## Where a cell's screen is: nine from left to right, the top row first.
 static func spot(slot: int) -> Vector3:
-	return Vector3((slot % ROW - 1) * ACROSS, HIGH if slot < ROW else LOW, DEEP)
+	return Vector3((slot % ROW - 1) * ACROSS, HIGH - slot / ROW * DOWN, DEEP)
 
 
 func _add_all(id: String, many: MultiMesh) -> void:
@@ -136,9 +163,9 @@ func _make_station() -> void:
 	for cell: Dictionary in net.cells:
 		if int(cell.count) == 0:
 			continue
-		var screens := handle("Watch  " + String(cell.title).capitalize(), Vector3(2.9, 1.5, 0.3), Vector3.ZERO, _watch.bind(cell))
+		var screens := handle("Watch  " + String(cell.title).capitalize(), Vector3(2.9, 1.8, 0.3), Vector3.ZERO, _watch.bind(cell))
 		screens.name = "Cell%d" % int(cell.number)
-		screens.transform = net.place_of(cell) * Transform3D(Basis.IDENTITY, Vector3(0, 1.45, DEEP + 0.02))
+		screens.transform = net.place_of(cell) * Transform3D(Basis.IDENTITY, Vector3(0, MIDDLE, DEEP + 0.02))
 	_station = PropStation.new()
 	_station.name = "Station"
 	_station.hint = "Arrows choose a screen     Space looks closer"
@@ -171,12 +198,12 @@ func _watch(player: Player, cell: Dictionary) -> void:
 
 
 func _wanted_eye() -> Transform3D:
-	var here := Vector3(0, (LOW + HIGH) / 2.0, 0.95)
+	var here := Vector3(0, MIDDLE, 1.0)
 	var focus := spot(_at)
 	if _is_close:
 		here = focus + Vector3(0, 0, CLOSE)
 	else:
-		focus = Vector3(focus.x * 0.12, (LOW + HIGH) / 2.0, DEEP)
+		focus = Vector3(focus.x * 0.12, MIDDLE, DEEP)
 	return global_transform * net.place_of(_cell) * Transform3D(Basis.looking_at(focus - here), here)
 
 
