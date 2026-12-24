@@ -1,0 +1,6 @@
+{
+  "books": [
+    {"id": "moby_test", "title": "A Stand-in", "author": "Pym, A.", "year": 1911, "mark": "A 1", "case": "hall_west_2", "kind": "words", "cloth": "#22355c", "size": [0.14, 0.21, 0.04], "subjects": [], "note": "", "source": ""},
+    {"id": "moby_test2", "title": "The Second of Two", "author": "Pym, A.", "year": 1911, "mark": "A 2", "case": "hall_west_2", "kind": "words", "cloth": "#8c7350", "size": [0.12, 0.19, 0.03], "subjects": [], "note": "", "source": ""}
+  ]
+}

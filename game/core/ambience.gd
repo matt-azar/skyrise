@@ -9,7 +9,7 @@ const SOFT_FLOORS: Array[String] = [
 	"greenhouse_moss", "greenhouse_sand",
 	"moby_sand", "moby_snow",
 	"bowling_carpet", "bowling_lounge_carpet", "hotel_carpet", "hotel_carpet_room", "radio_carpet", "rome_grass", "rome_earth",
-	"school_carpet",
+	"school_carpet", "lib_carpet",
 	"reststop_carpet", "reststop_grass",
 	"waiting_carpet",
 	"yellow_carpet",

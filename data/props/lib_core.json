@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "lib_core_ladder_body": {"merge": true, "boxes": [
+      {"size": [0.036, 2.74, 0.07], "at": [-0.21, 0.02, 0.44], "material": "lib_oak_loose", "radius": 0.008, "turn": [-8.5, 0, 0], "solid": false},
+      {"size": [0.09, 0.026, 0.09], "at": [-0.21, 0.032, 0.642], "material": "lib_iron_loose", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
+      {"size": [0.42, 2.63, 0.55], "at": [0, 0, 0], "material": "lib_brass_loose", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.21, 2.55, 0.275], [-0.21, 2.63, 0.25], [-0.21, 2.6, 0.226]], "sides": 8},
+      {"size": [0.036, 2.74, 0.07], "at": [0.21, 0.02, 0.44], "material": "lib_oak_loose", "radius": 0.008, "turn": [-8.5, 0, 0], "solid": false},
+      {"size": [0.09, 0.026, 0.09], "at": [0.21, 0.032, 0.642], "material": "lib_iron_loose", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
+      {"size": [0.42, 2.63, 0.55], "at": [0, 0, 0], "material": "lib_brass_loose", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.21, 2.55, 0.275], [0.21, 2.63, 0.25], [0.21, 2.6, 0.226]], "sides": 8},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 0.24, 0.6044], "material": "lib_oak_loose", "radius": 0.006, "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 0.51, 0.5644], "material": "lib_oak_loose", "radius": 0.006, "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 0.78, 0.5244], "material": "lib_oak_loose", "radius": 0.006, "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 1.05, 0.4844], "material": "lib_oak_loose", "radius": 0.006, "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 1.32, 0.4444], "material": "lib_oak_loose", "radius": 0.006, "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 1.59, 0.4044], "material": "lib_oak_loose", "radius": 0.006, "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 1.86, 0.3644], "material": "lib_oak_loose", "radius": 0.006, "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 2.13, 0.3244], "material": "lib_oak_loose", "radius": 0.006, "solid": false},
+      {"size": [0.4, 0.026, 0.09], "at": [0, 2.4, 0.2844], "material": "lib_oak_loose", "radius": 0.006, "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 0.266, 0.6344], "material": "lib_brass_loose", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 0.536, 0.5944], "material": "lib_brass_loose", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 0.806, 0.5544], "material": "lib_brass_loose", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 1.076, 0.5144], "material": "lib_brass_loose", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 1.346, 0.4744], "material": "lib_brass_loose", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 1.616, 0.4344], "material": "lib_brass_loose", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 1.886, 0.3944], "material": "lib_brass_loose", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 2.156, 0.3544], "material": "lib_brass_loose", "solid": false},
+      {"size": [0.36, 0.006, 0.03], "at": [0, 2.426, 0.3144], "material": "lib_brass_loose", "solid": false}
+    ]},
+    "lib_core_ladder": {"script": "res://game/props/lib/core_ladder.gd", "boxes": [
+    ]}
+  }
+}

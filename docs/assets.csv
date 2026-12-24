@@ -3505,3 +3505,11 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/lib_oak/,oak_veneer_01,https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
+art/textures/lib_brick/,brick_wall_02,https://polyhaven.com/a/brick_wall_02,Dimitrios Savva,CC0
+art/textures/lib_parquet/,herringbone_parquet,https://polyhaven.com/a/herringbone_parquet,Jenelle van Heerden and Sergej Majboroda,CC0
+art/textures/lib_leather/,brown_leather,https://polyhaven.com/a/brown_leather,Rob Tuytel,CC0
+art/textures/lib_floor/,Cream and slate marble floor (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/textures/lib_stone/,Limestone courses (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/textures/lib_carpet/,Lapis carpet with gold stars (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/textures/lib_glass/,Glass lenses in an iron floor (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
