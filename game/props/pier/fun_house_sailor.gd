@@ -30,6 +30,9 @@ func build() -> void:
 	_body = pivot(Vector3(0, 0.82, 0))
 	_make_body()
 	_make_head()
+	for piece: Node3D in [_jaw] + _eyes + _arms + [_head] as Array[Node3D]:
+		_fuse_own(piece)
+	_fuse_own(_body)
 	for side: float in [-1.0, 1.0]:
 		box(Vector3(0.006, 1.12, 0.6), Vector3(side * 0.4, 1.38, 0), "#b8c4bc r0.08 a0.1")
 	box(Vector3(0.76, 1.12, 0.006), Vector3(0, 1.38, 0.32), "#b8c4bc r0.08 a0.1")
@@ -97,6 +100,16 @@ func _settle(seconds: float) -> void:
 		tween.tween_property(node, "rotation", Vector3.ZERO, seconds)
 
 
+## Fuses a piece without the pieces that move on it.
+func _fuse_own(piece: Node3D) -> void:
+	var loose: Array[Node] = piece.get_children().filter(func(node: Node) -> bool: return node in _eyes or node in _arms or node == _jaw or node == _head)
+	for node: Node in loose:
+		piece.remove_child(node)
+	fuse(piece)
+	for node: Node in loose:
+		piece.add_child(node)
+
+
 func _make_body() -> void:
 	# A striped jersey over a good dinner, under an open jacket.
 	var shape: Array[Vector2] = [Vector2(0.17, 0.0), Vector2(0.2, 0.06), Vector2(0.215, 0.14), Vector2(0.215, 0.22), Vector2(0.2, 0.3), Vector2(0.18, 0.38), Vector2(0.15, 0.46), Vector2(0.08, 0.52), Vector2(0.06, 0.56)]
@@ -122,7 +135,7 @@ func _make_body() -> void:
 	# A neckerchief
 	var scarf := lathe([Vector2(0.105, 0.0), Vector2(0.115, 0.02), Vector2(0.075, 0.055)], Vector3(0, 0.485, 0.01), "#a8503f r0.75", _body)
 	scarf.rotation.x = 0.15
-	part(Shapes.prism(PackedVector2Array([Vector2(-0.05, 0.03), Vector2(0.05, 0.03), Vector2(0.025, -0.09), Vector2(0.0, -0.02), Vector2(-0.03, -0.1)]), 0.012, Blocks.material("#a8503f r0.75")), Vector3(0, 0.47, 0.13), _body).rotation.x = -0.45
+	part(Shapes.prism(PackedVector2Array([Vector2(-0.05, 0.03), Vector2(0.05, 0.03), Vector2(0.025, -0.09), Vector2(0.0, -0.02), Vector2(-0.03, -0.1)]), 0.012, Blocks.material("#a8503f r0.75")), Vector3(0, 0.455, 0.175), _body).rotation.x = -0.45
 
 
 func _make_head() -> void:

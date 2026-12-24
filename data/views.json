@@ -576,6 +576,7 @@
     { "name": "pier_fun_house_sailor", "level": 37, "at": [-9.0, 1.6, 1.45], "yaw": 153, "pitch": -4 },
     { "name": "pier_fun_house_mirror_tall", "level": 37, "at": [-8.0, 1.67, 4.6], "yaw": 90, "pitch": -4 },
     { "name": "pier_fun_house_mirror_squat", "level": 37, "at": [-8.0, 1.67, 6.6], "yaw": 90, "pitch": -4 },
+    { "name": "pier_fun_house_mirror_true_first", "level": 37, "at": [-7.6, 1.67, 8.9], "yaw": 90, "pitch": -4 },
     { "name": "pier_fun_house_mirror_true", "level": 37, "at": [-7.6, 1.67, 8.9], "yaw": 90, "pitch": -4 },
     { "name": "pier_fun_house_mirror_wavy", "level": 37, "at": [-8.0, 1.67, 10.6], "yaw": 90, "pitch": -4 },
     { "name": "pier_fun_house_mirror_over", "level": 37, "at": [-7.6, 1.67, 12.6], "yaw": 90, "pitch": -4 }

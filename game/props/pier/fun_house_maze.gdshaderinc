@@ -65,7 +65,7 @@ vec3 floor_color(vec3 p, float far) {
 
 vec3 board_color(vec3 p, float along, float far) {
 	vec3 wood = textureLod(boards, vec2(p.y * 0.5 + 0.13, along * 0.5), detail(far)).rgb;
-	vec3 paint = p.y > BEAM ? vec3(0.42, 0.1, 0.07) : vec3(0.1, 0.05, 0.04);
+	vec3 paint = p.y > BEAM - 0.001 ? vec3(0.42, 0.1, 0.07) : vec3(0.1, 0.05, 0.04);
 	float line = smoothstep(0.006, 0.0, abs(p.y - BEAM - 0.03)) + smoothstep(0.006, 0.0, abs(p.y - BEAM - 0.27));
 	return mix(paint, vec3(0.6, 0.45, 0.18), clamp(line, 0.0, 1.0)) * (0.35 + wood * 2.0) * light_at(p);
 }
@@ -91,13 +91,14 @@ vec3 post_color(vec3 p, vec2 middle, vec2 out_, vec3 rd) {
 float dust_on(vec3 p, float along, float which) {
 	float edge = min(min(along, 1.0 - along) * across * 1.15, min(p.y - KICK, BEAM - p.y));
 	vec2 at = vec2(along * across * 1.15, p.y) + which * 17.0;
-	float spots = smoothstep(0.62, 0.8, soft(at * 6.0) * 0.5 + soft(at * 17.0) * 0.5 + 0.22 * exp(-edge * 7.0));
+	float grain = soft(at * 7.0) * 0.35 + soft(at * 23.0) * 0.35 + soft(at * 71.0) * 0.3;
+	float spots = smoothstep(0.6, 0.95, grain + 0.3 * exp(-edge * 8.0));
 	float smear = smoothstep(0.5, 0.9, soft(at * vec2(2.2, 4.5))) * smoothstep(0.75, 0.0, abs(p.y - 1.1));
-	return clamp(spots * 0.75 + smear * 0.1 + 0.45 * exp(-edge * 28.0) + 0.03, 0.0, 0.92);
+	return clamp(spots * 0.8 + smear * 0.08 + 0.4 * exp(-edge * 28.0) + 0.02, 0.0, 0.9);
 }
 
 vec3 dust_color(vec3 p) {
-	return vec3(0.2, 0.17, 0.12) * light_at(p);
+	return vec3(0.13, 0.105, 0.075) * light_at(p);
 }
 
 // No old pane is quite flat or quite straight.

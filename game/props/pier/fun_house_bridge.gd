@@ -44,6 +44,8 @@ func build() -> void:
 			for side: float in [-1.0, 1.0]:
 				cylinder(0.026, 0.95, Vector3(side * (WIDE / 2.0 - 0.03), 0.47, 0), PAINTS[POSTS.find(i) % 2], plank)
 				ball(0.042, Vector3(side * (WIDE / 2.0 - 0.03), 0.97, 0), "#a8874a r0.6 m0.55", plank)
+	for plank: AnimatableBody3D in _planks:
+		_fuse_posts(plank)
 	var rope := CylinderMesh.new()
 	rope.top_radius = 0.013
 	rope.bottom_radius = 0.013
@@ -138,6 +140,7 @@ func _make_sea() -> void:
 				var cut := part(Shapes.prism(outline, 0.012, Blocks.material("#cfc7ac r0.85" if crest == 0 else COLORS[row])), Vector3.ZERO, wave)
 				cut.rotation.y = PI / 2.0
 				cut.position.x = side * (1.0 + row * 0.28 + (0.013 if crest == 0 else 0.0))
+			fuse(wave)
 			_seas.append(wave)
 	_boat = pivot(Vector3(-1.42, 0.52, 0.55))
 	var hull := part(Shapes.prism(PackedVector2Array([Vector2(-0.22, 0.1), Vector2(0.27, 0.13), Vector2(0.17, -0.04), Vector2(-0.16, -0.04)]), 0.02, Blocks.material("#a8503f r0.75")), Vector3.ZERO, _boat)
@@ -145,6 +148,7 @@ func _make_sea() -> void:
 	var sail := part(Shapes.prism(PackedVector2Array([Vector2(0.01, 0.16), Vector2(0.2, 0.18), Vector2(0.01, 0.56)]), 0.01, Blocks.material("#cfc0a0 r0.8")), Vector3.ZERO, _boat)
 	sail.rotation.y = PI / 2.0
 	cylinder(0.008, 0.5, Vector3(0, 0.34, 0), "#5e4030 r0.7", _boat)
+	fuse(_boat)
 	_fish = pivot(Vector3(1.42, 0.3, 0))
 	var body := PackedVector2Array()
 	for i: int in 14:
@@ -154,3 +158,14 @@ func _make_sea() -> void:
 	var tail := part(Shapes.prism(PackedVector2Array([Vector2(0.11, 0), Vector2(0.21, 0.07), Vector2(0.18, 0), Vector2(0.21, -0.07)]), 0.012, Blocks.material("#a8503f r0.75")), Vector3.ZERO, _fish)
 	tail.rotation.y = PI / 2.0
 	ball(0.012, Vector3(-0.008, 0.015, 0.085), "#1a1715 r0.95", _fish)
+	fuse(_fish)
+
+
+## The board keeps its own wood. The posts and knobs on it become one.
+func _fuse_posts(plank: AnimatableBody3D) -> void:
+	var board := plank.get_child(0)
+	if plank.get_child_count() < 3:
+		return
+	plank.remove_child(board)
+	fuse(plank)
+	plank.add_child(board)

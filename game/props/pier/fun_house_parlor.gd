@@ -167,11 +167,14 @@ func _make_gramophone() -> void:
 	cylinder(0.13, 0.008, Vector3(0, 0.006, 0), "#17161a r0.35", _record)
 	cylinder(0.042, 0.002, Vector3(0, 0.0112, 0), "#a8503f r0.75", _record)
 	box(Vector3(0.05, 0.0022, 0.012), Vector3(0.015, 0.0113, 0), "#cfc0a0 r0.8", _record)
-	tube([at + Vector3(0.12, 0.05, -0.13), at + Vector3(0.09, 0.055, -0.05), at + Vector3(0.05, 0.03, 0.01)], 0.008, "#a8874a r0.6 m0.55", _over)
-	cylinder(0.02, 0.012, at + Vector3(0.05, 0.022, 0.01), "#8f9391 r0.35 m0.8", _over)
-	tube([at + Vector3(0.12, 0.0, -0.13), at + Vector3(0.12, 0.1, -0.13), at + Vector3(0.1, 0.17, -0.1), at + Vector3(0.05, 0.2, -0.05)], 0.016, "#a8874a r0.6 m0.55", _over)
-	var horn := lathe([Vector2(0.018, 0.0), Vector2(0.03, 0.12), Vector2(0.06, 0.22), Vector2(0.13, 0.31), Vector2(0.21, 0.35), Vector2(0.205, 0.352), Vector2(0.125, 0.316), Vector2(0.055, 0.225), Vector2(0.012, 0.12)], at + Vector3(0.05, 0.2, -0.05), "#7a4038 r0.6", _over)
+	fuse(_record)
+	var still := pivot(Vector3.ZERO, _over)
+	tube([at + Vector3(0.12, 0.05, -0.13), at + Vector3(0.09, 0.055, -0.05), at + Vector3(0.05, 0.03, 0.01)], 0.008, "#a8874a r0.6 m0.55", still)
+	cylinder(0.02, 0.012, at + Vector3(0.05, 0.022, 0.01), "#8f9391 r0.35 m0.8", still)
+	tube([at + Vector3(0.12, 0.0, -0.13), at + Vector3(0.12, 0.1, -0.13), at + Vector3(0.1, 0.17, -0.1), at + Vector3(0.05, 0.2, -0.05)], 0.016, "#a8874a r0.6 m0.55", still)
+	var horn := lathe([Vector2(0.018, 0.0), Vector2(0.03, 0.12), Vector2(0.06, 0.22), Vector2(0.13, 0.31), Vector2(0.21, 0.35), Vector2(0.205, 0.352), Vector2(0.125, 0.316), Vector2(0.055, 0.225), Vector2(0.012, 0.12)], at + Vector3(0.05, 0.2, -0.05), "#7a4038 r0.6", still)
 	horn.rotation = Vector3(0.75, -0.5, 0)
+	fuse(still)
 	_music = loop("loop_pier_fun_house_waltz_backward", at, -6.0, 13.0, _over)
 	_gramophone_use = handle("Play the record", Vector3(0.36, 0.42, 0.36), at + Vector3(0, 0.15, 0), func(_player: Player) -> void:
 		playing = not playing
@@ -186,6 +189,7 @@ func _make_tea() -> void:
 	lathe([Vector2(0.03, 0.0), Vector2(0.055, 0.02), Vector2(0.062, 0.05), Vector2(0.045, 0.085), Vector2(0.012, 0.1), Vector2(0.012, 0.112), Vector2(0.0001, 0.118)], Vector3.ZERO, CHINA, _pot)
 	tube([Vector3(0, 0.04, 0.055), Vector3(0, 0.055, 0.085), Vector3(0, 0.085, 0.1)], 0.009, CHINA, _pot)
 	tube([Vector3(0, 0.075, -0.05), Vector3(0, 0.08, -0.085), Vector3(0, 0.045, -0.09), Vector3(0, 0.025, -0.055)], 0.006, CHINA, _pot)
+	fuse(_pot)
 	_tea = pivot(Vector3(-0.24, 0, -0.2), _over)
 	cylinder(0.004, 0.16, Vector3(0, 0.69, 0), "#7a4a24 r0.2 a0.8", _tea)
 	_tea.hide()
@@ -224,6 +228,7 @@ func _make_clock() -> void:
 	cylinder(0.006, 0.72, Vector3(0, -0.36, 0), "#a8874a r0.6 m0.55", _pendulum)
 	var bob := cylinder(0.07, 0.02, Vector3(0, -0.74, 0), "#a8874a r0.35 m0.9", _pendulum)
 	bob.rotation.x = PI / 2.0
+	fuse(_pendulum)
 	handle("Wind the clock", Vector3(0.56, 0.7, 0.36), Vector3(0, 1.7, 0.02), func(_player: Player) -> void:
 		if _whirl <= 0.0:
 			_whirl = 1.0
@@ -242,6 +247,7 @@ func _make_brick_door() -> void:
 		ball(0.03, Vector3(0.81, 1.0, side * 0.05), "#a8874a r0.6 m0.55", _brick_door)
 		cylinder(0.026, 0.008, Vector3(0.81, 1.0, side * 0.021), "#a8874a r0.6 m0.55", _brick_door).rotation.x = PI / 2.0
 	words("NOT\nTHIS WAY", 0.13, Vector3(1.05, 1.3, NORTH + 0.05), Color("d8d0c0"), "hand", _over)
+	fuse(_brick_door)
 	_brick_use = handle("Open the door", Vector3(0.88, 2.0, 0.14), Vector3(0.44, 1.05, 0), func(_player: Player) -> void:
 		brick_open = not brick_open
 		sound("pier_creak_1" if brick_open else "pier_creak_0", _over.transform * Vector3(1, 1, NORTH), -8.0)
@@ -261,6 +267,7 @@ func _make_small_door() -> void:
 	for y: float in [0.11, 0.3]:
 		rounded(Vector3(0.24, 0.13, 0.008), 0.003, Vector3(0.172, y, 0.009), "#8f4437 r0.8", _small_door)
 	ball(0.012, Vector3(0.31, 0.2, 0.02), "#a8874a r0.6 m0.55", _small_door)
+	fuse(_small_door)
 	_small_use = handle("Open the very small door", Vector3(0.4, 0.46, 0.12), Vector3(TINY.x, 0.22, NORTH + 0.06), func(_player: Player) -> void:
 		_open_small(not small_open))
 	_small_room = pivot(TINY)
@@ -286,6 +293,7 @@ func _make_small_door() -> void:
 	for i: int in 5:
 		ball(0.009, Vector3(cos(i * TAU / 5.0) * 0.045, 0.362, sin(i * TAU / 5.0) * 0.045 - 0.02), "#ffc478 g3", _small_room)
 	lamp(Vector3(0, 0.33, 0.02), Color("ffc58a"), 0.35, 0.75, _small_room)
+	fuse(_small_room)
 	_small_room.hide()
 	_small_music = loop("loop_pier_fun_house_waltz", TINY + Vector3(0, 0.1, 0), -16.0, 6.0)
 

@@ -41,14 +41,14 @@ func build() -> void:
 	quad.material = _paint
 	var glass := part(quad, Vector3(0, 0, 0.03))
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var margin := Vector2(1.1, 1.1)
+	var margin := Vector2(1.25, 1.25)
 	match sort:
 		"tall":
-			_paint.set_shader_parameter(&"bend", Vector2(0.75, -0.16))
+			_paint.set_shader_parameter(&"bend", Vector2(0.5, -0.14))
 			margin = Vector2(3.2, 1.2)
 		"squat":
-			_paint.set_shader_parameter(&"bend", Vector2(-0.12, 0.5))
-			margin = Vector2(1.3, 2.4)
+			_paint.set_shader_parameter(&"bend", Vector2(-0.12, 0.32))
+			margin = Vector2(1.5, 2.6)
 		"wavy":
 			_paint.set_shader_parameter(&"waves", Vector3(0.13, 6.5, 1.0))
 			margin = Vector2(2.6, 1.2)
@@ -91,7 +91,7 @@ func _process(delta: float) -> void:
 		_draw_from(camera, place == 0)
 	else:
 		_stop()
-	_shown = move_toward(_shown, 1.0 if live else 0.0, delta * 3.0)
+	_shown = move_toward(_shown, 1.0 if live else 0.0, delta * 6.0)
 	_paint.set_shader_parameter(&"live", _shown)
 	if _balloon != null:
 		_float(delta, camera)

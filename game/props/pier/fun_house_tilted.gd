@@ -43,7 +43,7 @@ func build() -> void:
 	_ball.hide()
 	_roll = loop("loop_pier_fun_house_roll", Vector3(2.9, 0.9, WALL), -9.0, 10.0, _room)
 	for sign_: Array in [["UP", 1.75], ["DOWN", 4.05]]:
-		words(sign_[0], 0.1, Vector3(sign_[1], 1.28, -2.11), Color("4f3a2a"), "sign", _room)
+		words(sign_[0], 0.17, Vector3(sign_[1], 1.3, -2.11), Color("4f3a2a"), "sign", _room)
 	_hang_lamp()
 	_plumb_in()
 	_hang_pictures()

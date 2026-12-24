@@ -142,9 +142,9 @@ def barrel_end(x, mat):
     """The wall round the barrel's mouth, in two halves."""
     left = [[0, 3.74], [-1.33, 3.74], [-1.33, 0], [-0.35, 0]] + [[a, y] for a, y in arc(0, HIGH, ROUND + 0.02, 252, 90, 20)]
     right = [[1.6 if a == -1.33 else -a, y] for a, y in left] # The north side has more to fill.
-    rim = [[0, HIGH + (ROUND + 0.05) * math.cos(a), (ROUND + 0.05) * math.sin(a)] for a in np.linspace(math.radians(-162), math.radians(162), 34)]
+    rim = [[0, HIGH + (ROUND + 0.015) * math.cos(a), (ROUND + 0.015) * math.sin(a)] for a in np.linspace(math.radians(-162), math.radians(162), 34)]
     return [prism(left, 0.08, x, 0, 0, mat, turn=[0, 90, 0]), prism(right, 0.08, x, 0, 0, mat, turn=[0, 90, 0]),
-            tube(rim, 0.045, GOLD, x)]
+            tube(rim, 0.055, GOLD, x)]
 
 
 def barrel():
@@ -212,7 +212,7 @@ def tilted():
     p += turned([cyl(0.028, 1.15, 1.55, 0.28, 1.25, WOOD), lathe([[0.13, 0], [0.12, 0.06], [0.04, 0.24], [0.02, 0.3]], 1.55, 0, 1.25, "#a8874a r0.95", sides=10), cyl(0.09, 0.03, 1.55, 0.2, 1.25, CORAL)], [0, 0, -LEAN], (1.55, 0, 1.25))
     # A hat stand by the east wall, and a shelf of bottles.
     p += [s(0.2, 0.04, 1.3, RL - 0.14, 1.25, 1.2, CEDAR)] + [b(0.16, 0.12, 0.03, RL - 0.12, 1.13, z, CEDAR) for z in (0.7, 1.7)]
-    for i, (h_, c) in enumerate(((0.2, "#3f5a44 r0.3"), (0.15, "#7a4027 r0.4"), (0.24, "#33475a r0.3"), (0.13, "#c9a05a r0.6"), (0.19, "#5a3a2c r0.35"))):
+    for i, (h_, c) in enumerate(((0.2, TEAL), (0.15, CORAL), (0.24, TEAL), (0.13, CREAM), (0.19, CORAL))):
         p.append(lathe([[0.035, 0], [0.036, h_ * 0.62], [0.013, h_ * 0.78], [0.013, h_], [0.001, h_]], RL - 0.14, 1.29, 0.72 + i * 0.23, c, sides=12))
     room_ = turned(p, [0, 0, LEAN])
     # Upright again: cheeks that close the gap between the leaning wall and the straight one.
@@ -257,6 +257,7 @@ def bridge():
     p += [hit(0.05, 1.05, BRIDGE_LONG, x, 0, 0) for x in (-w - 0.06, w + 0.06)]
     # Boxes that hold the sea in, painted like a harbor wall.
     for x0, x1 in ((-1.83, -w - 0.2), (w + 0.2, 1.83)):
+        p.append(b(x1 - x0, 0.02, BRIDGE_LONG, (x0 + x1) / 2, 0, 0, "#14282f r0.6"))
         for z in (-l - 0.05, l + 0.05):
             p.append(s(x1 - x0, 0.46, 0.07, (x0 + x1) / 2, 0, z, WALL["teal"]))
             p.append(b(x1 - x0, 0.05, 0.13, (x0 + x1) / 2, 0.46, z, GOLD))
@@ -286,7 +287,6 @@ PW, PD, PH = 6.24, 5.24, 3.0
 def armchair(x, z, yaw):
     p = [b(0.78, 0.26, 0.74, 0, 0.14, 0, PLUM, r=0.05), b(0.52, 0.16, 0.54, 0, 0.36, 0.07, PLUM, r=0.06), b(0.76, 0.62, 0.2, 0, 0.36, -0.28, PLUM, r=0.08, turn=[-8, 0, 0])]
     p += [b(0.14, 0.3, 0.7, a, 0.34, 0.02, PLUM, r=0.06) for a in (-0.33, 0.33)] + [cyl(0.05, 0.14, a, 0, c, DARKWOOD) for a in (-0.32, 0.32) for c in (-0.3, 0.3)]
-    p += [b(0.3, 0.012, 0.24, 0, 0.86, -0.32, ASH, turn=[-8, 0, 0])] # A lace cloth where heads go
     return moved(turned(p, [0, yaw, 0]), x, 0, z)
 
 
@@ -353,7 +353,7 @@ def bookcase(x, z, yaw):
         while a < 0.4:
             t, h_ = dice.uniform(0.025, 0.06), dice.uniform(0.2, 0.31)
             if dice.random() < 0.88:
-                p.append(b(t - 0.003, h_, 0.17, a + t / 2, y, 0.01, dice.choice(["#5a3430 r0.8", "#33413c r0.8", "#6a5a3a r0.8", "#2c3444 r0.8", "#7a6a50 r0.85"])))
+                p.append(b(t - 0.003, h_, 0.17, a + t / 2, y, 0.01, dice.choice([PLUM, TEAL, DARKWOOD, CEDAR, "#b3a48c r0.8"])))
             a += t
     return moved(turned(p, [0, yaw, 0]), x, 0, z)
 
@@ -392,7 +392,7 @@ def front():
             for k in range(n):
                 if (i * 5 + k * 3 + (side > 0)) % 17 == 4: # A slate is missing.
                     continue
-                p.append(b(wide / n - 0.012, eaves / rows + 0.05, 0.02, side * (0.86 + wide * (k + 0.5) / n), y, 0.02 + 0.006 * (k % 2), [roof, "#6d4238 r0.95", "#84564a r0.9"][(k + i * 2) % 3], turn=[4, 0, 0]))
+                p.append(b(wide / n - 0.012, eaves / rows + 0.05, 0.02, side * (0.86 + wide * (k + 0.5) / n), y, 0.02 + 0.006 * (k % 2), [roof, "#6d4238 r0.95"][(k * k + i * 3) % 3 % 2], turn=[4, 0, 0]))
         p.append(b(half - 0.7, 0.09, 0.11, side * (half + 0.9) / 2, eaves - 0.03, 0.05, CREAM))
         # A window, upside down, with its flower box above it
         x = side * 1.95
@@ -400,12 +400,12 @@ def front():
         p += [b(0.03, 0.95, 0.03, x, 1.9, 0.07, CREAM), b(0.8, 0.03, 0.03, x, 2.36, 0.07, CREAM), b(1.0, 0.18, 0.12, x, 2.9, 0.1, WALL["teal"])]
         for i in range(9):
             a = x - 0.42 + i * 0.105
-            p += [tube([[0, 0.16, 0], [0.01, 0.06, 0.02], [0, 0, 0.03]], 0.006, "#55663c r0.9", a, 2.74, 0.12, sides=4), sph(0.06, 0.05, 0.05, a, 2.7 + (i % 3) * 0.02, 0.15, ["#a8503f r0.9", "#c9a05a r0.9", "#cfc0a0 r0.9"][i % 3], sides=8)]
+            p += [tube([[0, 0.16, 0], [0.01, 0.06, 0.02], [0, 0, 0.03]], 0.006, "#59683c r0.95", a, 2.74, 0.12, sides=4), sph(0.06, 0.05, 0.05, a, 2.7 + (i % 3) * 0.02, 0.15, [CORAL, "#8a7a68 r0.95", CREAM][i % 3], sides=8)]
         for a in (-0.56, 0.56):
-            p += [b(0.2, 1.0, 0.03, x + a, 1.87, 0.06, TEAL)] + [b(0.16, 0.012, 0.015, x + a, 1.93 + k * 0.09, 0.08, "#3d6863 r0.8") for k in range(10)]
+            p += [b(0.2, 1.0, 0.03, x + a, 1.87, 0.06, TEAL)] + [b(0.16, 0.012, 0.015, x + a, 1.93 + k * 0.09, 0.08, "#59683c r0.95") for k in range(10)]
     # The chimney it stands on, and the grass over everything
     p += [s(0.44, 0.62, 0.15, -2.45, 0, 0.075, "greenhouse_brick"), b(0.54, 0.09, 0.19, -2.45, 0, 0.09, "#8a7a68 r0.95"), b(half * 2 + 0.1, 0.14, 0.09, 0, 3.58, 0.05, "#59683c r0.95")]
-    p += [prism([[-0.05, 0.16], [0.05, 0.16], [0.012, 0], [-0.004, 0]], 0.02, -half + 0.1 + i * 0.118, 3.44 + (i % 3) * 0.02, 0.09, ["#59683c r0.95", "#6a7746 r0.95", "#4c5a34 r0.95"][i % 3]) for i in range(51)]
+    p += [prism([[-0.05, 0.16], [0.05, 0.16], [0.012, 0], [-0.004, 0]], 0.02, -half + 0.1 + i * 0.118, 3.44 + (i % 3) * 0.02, 0.09, "#59683c r0.95") for i in range(51)]
     # Trim round the way in
     p += [s(0.12, 2.74, 0.12, x, 0, 0.06, CORAL) for x in (-0.88, 0.88)] + [b(1.9, 0.1, 0.14, 0, 2.7, 0.07, CORAL)]
     p += [sph(0.045, 0.045, 0.045, x, 0.35 + i * 0.2, 0.13, DEAD_BULB if (i * 5 + (x > 0)) % 7 == 2 else BULB, sides=6) for x in (-0.88, 0.88) for i in range(12)]
@@ -492,6 +492,7 @@ def place():
         P("fun_house_parlor", "pier_fun_house_parlor", *PARLOR),
         P("fun_house_sea_west", "pier_fun_house_picture", -2.12, -8.5, 90, 0.42, picture="sea", width=6.6, height=3.3),
         P("fun_house_sea_east", "pier_fun_house_picture", 1.52, -8.65, -90, 0.42, picture="sea", width=3.7, height=3.3, share=0.56),
+        sign("fun_house_hat_sign", -0.45, -5.1, 180, 1.95, "HOLD ON TO YOUR HAT", 1.7, 0.42, small="THE MANAGEMENT ALWAYS DOES", board="pier_wall_teal"),
         P("fun_house_front_west", "pier_fun_house_front", -8.1, -8.4, -90),
         P("fun_house_front_east", "pier_fun_house_front", 8.1, -8.4, 90),
     ]
@@ -504,7 +505,7 @@ def place():
         *[string(f"fun_house_bulbs_{i}", -9.7, 3.6 + i * 3.3, 3.3, [3.9, 0, 1.6 * (-1) ** i]) for i in range(4)],
     ]
     walls = [
-        wall("fun_house_wall_maze", [-2.2, -15], [-2.2, -5], WALL["navy"], [gap("way", 1.75, 1.6, 2.3)], thickness=0.12, height=3.75),
+        wall("fun_house_wall_maze", [-2.19, -15], [-2.19, -5], WALL["navy"], [gap("way", 1.75, 1.6, 2.3)], thickness=0.1, height=3.75),
         wall("fun_house_wall_barrel", [-2.2, -11.86], [1.6, -11.86], WALL["navy"], thickness=0.08, height=3.75),
         wall("fun_house_wall_middle", [1.6, -15], [1.6, -5], WALL["navy"], [gap("tilted", 1.75, 1.3, 2.3), gap("deck", 3.9, 1.0, 2.3), gap("parlor", 8.85, 1.1, 2.2)], thickness=0.12, height=3.75),
         wall("fun_house_wall_parlor", [1.6, -10.4], [8, -10.4], WALL["navy"], [gap("small", 5.56, 0.36, 0.44)], thickness=0.12, height=3.75),
@@ -535,5 +536,5 @@ VIEWS = [
     _view("bridge", 0.9, -11.2, 155, -8), _view("jets", 0.9, -7.0, 125, -10), _view("bridge_north", -0.3, -6.0, 0, -8),
     _view("parlor", 7.4, -5.6, 60, 6), _view("parlor_door", 5.2, -6.2, 0, 14), _view("parlor_west", 5.6, -9.2, 120, 10), _view("small_door", 7.0, -9.2, 25, -35, 1.2),
     _view("hall", -6.6, 2.0, 160, 2), _view("hall_south", -6.6, 13.6, 25, 2), _view("sailor", -9.0, 1.45, 153, -4, 1.6),
-    _view("mirror_tall", -8.0, 4.6, 90, -4), _view("mirror_squat", -8.0, 6.6, 90, -4), _view("mirror_true", -7.6, 8.9, 90, -4), _view("mirror_wavy", -8.0, 10.6, 90, -4), _view("mirror_over", -7.6, 12.6, 90, -4),
+    _view("mirror_tall", -8.0, 4.6, 90, -4), _view("mirror_squat", -8.0, 6.6, 90, -4), _view("mirror_true_first", -7.6, 8.9, 90, -4), _view("mirror_true", -7.6, 8.9, 90, -4), _view("mirror_wavy", -8.0, 10.6, 90, -4), _view("mirror_over", -7.6, 12.6, 90, -4),
 ]

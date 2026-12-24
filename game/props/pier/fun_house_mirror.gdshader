@@ -1,5 +1,4 @@
 shader_type spatial;
-render_mode cull_disabled;
 // A bent mirror. `seen` is the pier as a flat mirror here would show it. Each dot is
 // taken from where its ray would land about `depth` metres away after the bend.
 uniform sampler2D seen : source_color, repeat_disable, filter_linear_mipmap;
@@ -43,12 +42,14 @@ void fragment() {
 	vec3 land = place + off * depth / max(off.z, 0.25);
 	vec3 lens = (to_lens * MODEL_MATRIX * vec4(land, 1.0)).xyz;
 	vec2 uv = (lens.xy * near / max(-lens.z, 0.01) - offset) / window;
-	vec3 shown = texture(seen, vec2(0.5 + uv.x, 0.5 - uv.y)).rgb;
+	vec2 past = smoothstep(vec2(0.5), vec2(0.42), abs(uv)); // Beyond the picture it is dark.
+	vec3 shown = texture(seen, vec2(0.5 + uv.x, 0.5 - uv.y)).rgb * past.x * past.y;
 	vec2 edges = min(UV, 1.0 - UV);
 	float edge = min(edges.x, edges.y * 2.0);
-	float spots = smoothstep(0.6, 0.8, soft(world.zy * 7.0) * 0.5 + soft(world.zy * 19.0) * 0.5 + 0.25 * exp(-edge * 22.0));
-	float dust = clamp(spots * 0.7 + 0.5 * exp(-edge * 60.0) + 0.03, 0.0, 0.9);
-	ALBEDO = mix(mix(vec3(0.62, 0.66, 0.63), vec3(0.0), live), vec3(0.16, 0.12, 0.08), dust);
+	float grain = soft(world.zy * 8.0) * 0.35 + soft(world.zy * 27.0) * 0.35 + soft(world.zy * 80.0) * 0.3;
+	float spots = smoothstep(0.6, 0.95, grain + 0.32 * exp(-edge * 18.0));
+	float dust = clamp(spots * 0.8 + 0.4 * exp(-edge * 60.0) + 0.03, 0.0, 0.9);
+	ALBEDO = mix(mix(vec3(0.62, 0.66, 0.63), vec3(0.0), live), vec3(0.09, 0.07, 0.05), dust);
 	METALLIC = 1.0 - dust;
 	ROUGHNESS = mix(0.12, 0.7, dust);
 	SPECULAR = 0.5 * (1.0 - live);
