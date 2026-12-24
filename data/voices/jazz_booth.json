@@ -1,0 +1,13 @@
+{
+  "effects": ["tape", "phone"],
+  "lines": {
+    "vane": { "voice": "am_michael", "effect": "tape", "speed": 0.95, "text": "The Lull, take nine. Quiet, please. Smoke, that includes your shoes. And Teddy, if you can hear this, you are not here yet." },
+    "smoke": { "voice": "am_fenrir", "effect": "tape", "speed": 0.92, "text": "Note to myself. Find out what that tune is that Hatch hums when he is counting the change. Find out who wrote it. Then sit down, because I believe it was me." },
+    "sal": { "voice": "am_adam", "effect": "tape", "text": "Drink at the Lull, where the ice is. No. Come to the Lull and stay until. No. The Lull. We are open. That's it. That's the jingle." },
+    "tibbs": { "voice": "af_sarah", "effect": "tape", "speed": 0.95, "text": "Cornelius, your supper has been on the pass since nine. I am telling the machine, because the machine listens." },
+    "op_ready": { "voice": "bf_emma", "effect": "phone", "text": "Program operator. I have the Lull on pair forty-four. You're through. Go ahead." },
+    "op_quiet": { "voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "I'm getting a room, and nothing in it. It is a very good room. Shall I leave it on?" },
+    "op_music": { "voice": "bf_emma", "effect": "phone", "text": "That's coming through beautifully. My board is lighting up. Everyone would like to know where you are." },
+    "op_off": { "voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "Line's clear. Good night, the Lull. Same time tomorrow. It always is." }
+  }
+}

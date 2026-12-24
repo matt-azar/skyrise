@@ -1,0 +1,20 @@
+{
+  "masters": [
+    { "id": 101, "title": "St. Louis Blues, take 4", "tune": "st_louis_blues", "mix": [["trumpet", -80]], "sleeve": ["ST. LOUIS BLUES", "Handy, 1914. Take 4.", "All present but Teddy, who was on his way.", "Kept, because the hole where the trumpet goes is the best thing on it."] },
+    { "id": 102, "title": "St. Louis Blues, take 5", "tune": "st_louis_blues", "mix": [["piano", -80], ["bass", -80], ["drums", -80], ["guitar", -80], ["tenor", -80], ["clarinet", -80], ["trombone", -80]], "sleeve": ["ST. LOUIS BLUES", "Handy, 1914. Take 5.", "Teddy arrived. The band had gone to eat.", "He played it anyway, all the way through, leaving room for everybody."] },
+    { "id": 103, "title": "After You've Gone, take 2", "tune": "after_youve_gone", "mix": [["piano", 3], ["clarinet", 4], ["drums", -14]], "sleeve": ["AFTER YOU'VE GONE", "Layton and Creamer, 1918. Take 2.", "Hatch asked to be closer to the door. We moved the microphone instead.", "Clarinet too hot. C.V. says there is no such thing."] },
+    { "id": 104, "title": "After You've Gone, take 3", "tune": "after_youve_gone", "mix": [["trumpet", -80], ["tenor", -80], ["clarinet", -80], ["trombone", -80]], "sleeve": ["AFTER YOU'VE GONE", "Layton and Creamer, 1918. Take 3.", "Rhythm only, for practicing over. To be lent out.", "Lent to nobody. Everyone says they don't need it."] },
+    { "id": 105, "title": "Royal Garden, take 1", "tune": "royal_garden_blues", "mix": [], "sleeve": ["ROYAL GARDEN BLUES", "The Williams boys, 1919. Take 1.", "First thing ever cut on this machine. The hum is the ice box behind the bar.", "Sal has been asked to unplug it. Sal has asked what we would like in our drinks, then."] },
+    { "id": 106, "title": "Royal Garden, take 6", "tune": "royal_garden_blues", "mix": [["trombone", 5], ["tenor", -6], ["trumpet", -6]], "sleeve": ["ROYAL GARDEN BLUES", "The Williams boys, 1919. Take 6.", "Trombone nearest the horn, by the toss of a coin.", "It was his coin."] },
+    { "id": 107, "title": "The Saints, take 1", "tune": "saints", "mix": [["drums", 5], ["bass", 4]], "sleeve": ["WHEN THE SAINTS GO MARCHING IN", "Traditional. Take 1, and only.", "Four in the morning, Sunday. Neighbors knocked.", "Neighbors are on the second chorus, on the wall, in time."] },
+    { "id": 108, "title": "Nobody in Particular, take 11", "tune": "nobody_blues", "mix": [["guitar", 6], ["trumpet", -12], ["trombone", -12]], "sleeve": ["BLUES FOR NOBODY IN PARTICULAR", "C. Vane. Take 11.", "There is a gap in the middle for a riff. I have eleven takes and no riff.", "If you can think of one, my door is the one after the corridor."] },
+    { "id": 109, "title": "The Lull, take 9", "tune": "the_lull", "mix": [["drums", -10], ["trumpet", -8]], "sleeve": ["THE LULL", "C. Vane. Take 9.", "Eight players. Quiet, please, and it was.", "G.L. wants to sell it at the hat check. I said it isn't finished. He said nothing here is."] },
+    { "id": 110, "title": "The Lull, piano", "tune": "the_lull", "mix": [["bass", -80], ["drums", -80], ["guitar", -80], ["trumpet", -80], ["tenor", -80], ["clarinet", -80], ["trombone", -80]], "sleeve": ["THE LULL", "C. Vane, alone. No take number.", "Machine was left on. I was only seeing if the piano was in tune.", "It was."] }
+  ],
+  "wires": [
+    { "title": "Rehearsal, Thursday", "say": "vane" },
+    { "title": "S.E., private", "say": "smoke" },
+    { "title": "Jingle", "say": "sal" },
+    { "title": "Left running", "say": "tibbs" }
+  ]
+}
