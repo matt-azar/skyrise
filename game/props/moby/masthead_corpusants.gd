@@ -4,10 +4,11 @@ extends Prop
 ## that come to the yardarms and mastheads when somebody holds them. Once in a great
 ## while they come by themselves.
 
-## Where a flame stands, from the mainmast at the deck: yardarm tips, then three to each masthead.
-## They follow the ship's spars, in tools/floors/moby_ship.py.
-const YARDARMS: Array[Vector3] = [Vector3(-11.8, 5.2, -2.6), Vector3(-11.8, 5.2, 2.6), Vector3(0.0, 5.6, -3.2), Vector3(0.0, 5.6, 3.2), Vector3(7.0, 5.4, -2.9), Vector3(7.0, 5.4, 2.9)]
-const MASTHEADS: Array[Vector3] = [Vector3(-11.8, 8.7, 0), Vector3(0, 8.75, 0), Vector3(7.0, 8.7, 0)]
+## The yards: which mast, height above the deck, half their length and how far ahead of the mast
+## they hang. They follow YARDS in tools/assets/moby_ship_meshes.py, as do the masts.
+const YARDS: Array[Array] = [[7.0, 3.98, 4.75, 0.42], [7.0, 6.55, 3.7, 0.62], [7.0, 8.45, 2.5, 0.5], [0.0, 3.98, 4.95, 0.44], [0.0, 6.45, 3.9, 0.72], [-11.8, 3.98, 4.1, 0.38], [-11.8, 6.55, 3.1, 0.55], [-11.8, 8.45, 2.1, 0.45]]
+const BRACE := 9.0
+const MASTHEADS: Array[Vector3] = [Vector3(-11.47, 8.52, 0), Vector3(0.33, 8.52, 0), Vector3(7.33, 8.52, 0)]
 const MAST := Vector3(0.6, -4.2, 9.4) # The mainmast at the deck, from this storey's plan.
 const COLD := Color("bcd0ff")
 const TAKES := 3.2 # Seconds of holding on.
@@ -73,17 +74,19 @@ func _make_flames() -> void:
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.use_custom_data = true
 	many.mesh = quad
-	many.instance_count = YARDARMS.size() + MASTHEADS.size() * 3
+	many.instance_count = YARDS.size() * 2 + MASTHEADS.size() * 3
 	var from := MAST - _plan_place()
 	var n := 0
-	for tip: Vector3 in YARDARMS:
-		many.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(0.16, 0.5, 1)), from + tip))
-		many.set_instance_custom_data(n, Color(float(n) * 0.37, 0, 0))
-		n += 1
+	for yard: Array in YARDS:
+		for side: float in [-1.0, 1.0]:
+			var tip := Vector3(float(yard[0]) + float(yard[3]), float(yard[1]) + 0.03, 0) + Basis(Vector3.UP, deg_to_rad(BRACE)) * Vector3(0, 0, side * float(yard[2]))
+			many.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(0.16, 0.5, 1)), from + tip))
+			many.set_instance_custom_data(n, Color(float(n) * 0.37, 0, 0))
+			n += 1
 	for head: Vector3 in MASTHEADS:
 		for k: int in 3:
-			var lean := (k - 1) * 0.13
-			many.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(0.13, 0.42 if k != 1 else 0.6, 1)), from + head + Vector3(lean, -absf(lean) * 0.3, 0)))
+			var lean := (k - 1) * 0.16
+			many.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(0.13, 0.36 if k != 1 else 0.48, 1)), from + head + Vector3(0.0 if k != 1 else -0.13, -absf(lean) * 0.3, lean)))
 			many.set_instance_custom_data(n, Color(float(n) * 0.37, 0, 0))
 			n += 1
 	_flames = MultiMeshInstance3D.new()

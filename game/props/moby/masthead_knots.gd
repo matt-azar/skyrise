@@ -10,7 +10,7 @@ const ORDER: Array[String] = ["figure_eight", "reef", "bowline", "sheet_bend", "
 const CELL := Vector2(0.56, 0.6)
 const MIDDLE := Vector3(0, 1.62, 0.045)
 const BIG := 0.042 # Metres to one of the drawing's units.
-const SMALL := 0.02
+const SAMPLE := 0.02
 const THICK := 0.13
 const PACE := 26.0 # Points of rope a second.
 const CHOOSE := "[A] [D]  Choose a knot      [Space]  Tie it      [Esc]  Leave the board"
@@ -59,10 +59,10 @@ func _ready() -> void:
 		art.box(Vector3(0.2, 0.15, 0.008), sample - Vector3(0, 0, 0.004), "#d8caa6 r0.9")
 		for key: String in ["still_tight", "tight"]:
 			if knot.has(key):
-				var path: Array[Vector3] = _points(knot[key], SMALL)
+				var path: Array[Vector3] = _points(knot[key], SAMPLE)
 				for k: int in path.size():
 					path[k] = path[k].clamp(Vector3(-0.095, -0.07, -1), Vector3(0.095, 0.07, 1)) + sample + Vector3(0, 0, 0.007 + (0.006 if knot.pin else 0.0))
-				art.tube(path, THICK * SMALL, "#4b3c2a r0.85" if key == "still_tight" else "#8a5a34 r0.9", 6)
+				art.tube(path, THICK * SAMPLE, "#4b3c2a r0.85" if key == "still_tight" else "#8a5a34 r0.9", 6)
 		if knot.pin:
 			art.cylinder(0.0035, 0.19, sample + Vector3(0, 0, 0.007), oak, Vector3(0, 0, 90), 8)
 			art.cylinder(0.0095, CELL.x - 0.1, at + Vector3(0, -0.09, 0.03), oak, Vector3(0, 0, 90), 12)

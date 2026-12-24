@@ -50,14 +50,14 @@ func _ready() -> void:
 	_eyes.process_priority = -2
 	for side: StringName in [&"north", &"south"]:
 		var s := -1.0 if side == &"north" else 1.0
-		_paths[side] = _curve([Vector3(-1.1, EYE, s * 2.95), Vector3(-1.9, 2.15, s * 3.45), Vector3(-1.55, 2.5, s * 3.35), Vector3(-0.92, 2.75, s * 2.98), Vector3(-0.62, 4.7, s * 1.5), Vector3(-0.5, 5.5, s * 1.22), Vector3(-0.48, TOP + EYE, s * 0.62)])
+		_paths[side] = _curve([Vector3(-1.1, EYE, s * 2.95), Vector3(-1.95, 2.0, s * 3.35), Vector3(-1.55, 2.35, s * 3.45), Vector3(-0.92, 2.6, s * 3.25), Vector3(-0.6, 4.76, s * 1.32), Vector3(-0.5, 5.5, s * 1.22), Vector3(-0.48, TOP + EYE, s * 0.62)])
 		_marks[side] = _mark(Vector3(-1.1, 0, s * 2.85), 0.0 if s < 0.0 else PI)
 		_marks[StringName(side + "_top")] = _mark(Vector3(-0.48, TOP, s * 0.62), PI if s < 0.0 else 0.0)
 		# Two places to take hold: the foot of the shrouds, and where they come up over the rim.
-		_add(side, "Climb the rigging", CLIMB_HINT, Vector3(1.4, 1.5, 0.5), Vector3(-0.9, 1.55, s * 3.45))
-		_add(StringName(side + "_top"), "Climb down to the deck", CLIMB_HINT, Vector3(0.7, 0.5, 0.4), Vector3(-0.72, TOP + 0.2, s * 0.98))
-	_paths[&"masthead"] = _curve([Vector3(-0.48, TOP + EYE, 0.62), Vector3(-0.3, TOP + EYE + 0.35, 0.62), Vector3(-0.1, 7.6, 0.55), Vector3(0.0, 8.42, 0.52)])
-	_add(&"masthead", "Climb to the masthead", WATCH_HINT, Vector3(0.44, 1.5, 0.44), Vector3(0, TOP + 1.75, 0))
+		_add(side, "Climb the rigging", CLIMB_HINT, Vector3(1.4, 1.4, 0.4), Vector3(-0.9, 1.7, s * 3.6))
+		_add(StringName(side + "_top"), "Climb down to the deck", CLIMB_HINT, Vector3(0.8, 0.8, 0.5), Vector3(-0.6, TOP + 0.45, s * 0.92))
+	_paths[&"masthead"] = _curve([Vector3(-0.48, TOP + EYE, 0.62), Vector3(-0.25, TOP + EYE + 0.35, 0.64), Vector3(0.15, 7.6, 0.6), Vector3(0.33, 8.5, 0.42)])
+	_add(&"masthead", "Climb to the masthead", WATCH_HINT, Vector3(0.5, 1.5, 0.5), Vector3(0.33, TOP + 1.75, 0))
 	_fence()
 	_furnish()
 	whales = MobyMastheadWhales.new()
@@ -356,6 +356,6 @@ func _furnish() -> void:
 	art.tube([Vector3(0.6, TOP + 0.02, 0.45), Vector3(0.72, TOP + 0.3, 0.42)], 0.008, "#a88d66 r0.8", 6)
 	art.lathe([Vector2(0, 0), Vector2(0.033, 0), Vector2(0.036, 0.075), Vector2(0.032, 0.075), Vector2(0.03, 0.055), Vector2(0, 0.055)], Vector3(0.74, TOP, -0.12), "#7d7f80 r0.45 m0.8", Vector3.ZERO, 14)
 	MobyMastheadKit.coil(art, Vector3(0.45, TOP + 0.01, 0.68), 0.13, 4, "#8f7a55 r0.95")
-	art.lathe([Vector2(0, 0), Vector2(0.004, 0.02), Vector2(0.011, 0.16), Vector2(0.014, 0.24), Vector2(0.009, 0.25), Vector2(0, 0.25)], Vector3(0.235, TOP + 1.05, 0.03), "#4a4c4e r0.4 m0.8", Vector3(180, 0, 0), 10)
-	art.tube([Vector3(0.235, TOP + 1.04, 0.03), Vector3(0.24, TOP + 1.16, 0.01), Vector3(0.2, TOP + 1.26, 0.0)], 0.004, tar, 5)
+	art.lathe([Vector2(0, 0), Vector2(0.004, 0.02), Vector2(0.011, 0.16), Vector2(0.014, 0.24), Vector2(0.009, 0.25), Vector2(0, 0.25)], Vector3(0.05, TOP + 1.05, 0.215), "#4a4c4e r0.4 m0.8", Vector3(180, 0, 0), 10)
+	art.tube([Vector3(0.05, TOP + 1.04, 0.215), Vector3(0.05, TOP + 1.0, 0.2), Vector3(0.05, TOP + 0.98, 0.17)], 0.004, tar, 5)
 	part(art.build(), Vector3.ZERO)

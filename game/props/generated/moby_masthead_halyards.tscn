@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 98973d34492c533a66e45580ba5514fc as 3af59ac3d219a4cd81b405526d2f42e7
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_halyards.gd" id="ext_1"]
+
+[node name="MobyMastheadHalyards" type="StaticBody3D" unique_id=786126122]
+script = ExtResource("ext_1")

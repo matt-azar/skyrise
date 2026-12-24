@@ -45,7 +45,7 @@ func _ready() -> void:
 	remember()
 	_build()
 	_mount = pivot(Vector3(0, EYE, 0))
-	perch = MobyMastheadPerch.make(self, "Climb in through the trap-hatch", HINT, Vector3(1.0, 1.9, 1.0), Vector3(0, 0.95, 0), _mount)
+	perch = MobyMastheadPerch.make(self, "Climb in through the trap-hatch", HINT, Vector3(1.4, 2.0, 1.4), Vector3(0, 1.0, 0), _mount)
 	perch.turn_limit = Vector2(175, 82)
 	perch.began.connect(_begin)
 	perch.finished.connect(_finish)
