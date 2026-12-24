@@ -2,7 +2,7 @@ class_name LullAlleySheet
 extends Prop
 ## The doorman's sheet. Everybody signs in. Nobody has signed out.
 
-const ROWS: Array[Array] = [["Marsh, T.", "9:40", "late"], ["Odom, P.", "7:55", "early"], ["Ellery", "8:20", ""], ["Hatch", "8:21", "with drums"], ["C. Vane", "8:00", "on the dot"], ["Birdie K.", "8:45", "camera"]]
+const ROWS: Array[Array] = [["P. Odom", "7:55", ""], ["C. Vane", "8:00", ""], ["S. Ellery", "8:20", ""], ["L. Hatch", "8:20", ""], ["B. Kane", "8:45", ""], ["T. Marsh", "9:40", ""]]
 const LONGEST := 18
 
 var signed := ""

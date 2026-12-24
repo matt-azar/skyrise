@@ -2,7 +2,7 @@ class_name LullOfficePhone
 extends Prop
 ## The office telephone. The operator answers, and there are three numbers worth dialing.
 
-const HINT := "[1] The time      [2] The landlord      [3] The Lull      [0] Operator      [Esc]  Hang up"
+const HINT := "[1] The time      [2] The building office      [3] The Lull      [0] Operator      [Esc]  Hang up"
 const REST := Vector3(0, 0.137, 0)
 
 var calls := {"time": 0, "landlord": 0, "who": 0}
@@ -81,7 +81,7 @@ func dial_number(which: int) -> void:
 		return
 	if which == 3: # The club's own number.
 		_busy.play()
-		Captions.say(self, "(Busy. You are the one on the line.)")
+		Captions.say(self, "(The line is busy.)")
 		return
 	_ring.play()
 	await get_tree().create_timer(2.6, false).timeout
@@ -90,9 +90,9 @@ func dial_number(which: int) -> void:
 	_ring.stop()
 	match which:
 		0:
-			_say(["operator", "operator_who", "operator_wrong"], "who")
+			_say(["operator", "operator_wrong"], "who")
 		1:
-			_say(["time_1", "time_2"], "time")
+			_say(["time_1"], "time")
 		2:
 			_say(["landlord_1", "landlord_2", "landlord_3"], "landlord")
 

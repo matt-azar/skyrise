@@ -118,7 +118,7 @@ def on_bricks():
     over.rectangle([0, 0, w, h], fill=(38, 66, 74))
     draw.rectangle([14, 14, w - 14, h - 14], outline=230, width=8)
     over.rectangle([14, 14, w - 14, h - 14], outline=(226, 212, 176), width=8)
-    for text, name, size, y, tint in (("MIRABOLT", "deco", 168, 130, (232, 216, 176)), ("COUGH DROPS", "deco", 104, 270, (214, 120, 84)), ("Good Night, Throat", "script", 92, 390, (232, 216, 176)), ("5¢ THE TIN", "sign", 40, 468, (232, 216, 176))):
+    for text, name, size, y, tint in (("MIRABOLT", "deco", 168, 130, (232, 216, 176)), ("COUGH DROPS", "deco", 104, 270, (214, 120, 84)), ("For Winter Colds", "script", 92, 390, (232, 216, 176)), ("5¢ THE TIN", "sign", 40, 468, (232, 216, 176))):
         draw.text((w / 2, y), text, font=font(name, size), fill=240, anchor="mm")
         over.text((w / 2, y), text, font=font(name, size), fill=tint, anchor="mm")
     a = np.asarray(image, float) / 255

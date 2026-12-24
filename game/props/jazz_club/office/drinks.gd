@@ -1,6 +1,6 @@
 class_name LullOfficeDrinks
 extends Prop
-## A tray with rye, ginger ale and water, some glasses, and a plant that has done well out of it.
+## A tray with rye, ginger ale and water, some glasses, and a plant to water.
 
 const BOTTLES: Array[Array] = [["Rye", "#8a4a16 r0.05 a0.82", "OLD PATIENCE", Vector3(-0.33, 0.866, 0.17)], ["Ginger ale", "#d8b45a r0.05 a0.7", "TAMSIN'S GINGER", Vector3(-0.22, 0.866, 0.14)], ["Water", "#c8d8dc r0.05 a0.45", "", Vector3(-0.1, 0.866, 0.16)]]
 
@@ -81,7 +81,7 @@ func pour(which: int, player: Player) -> void:
 	glass.verb = "Drink"
 	glass.on_use = func(by: Player) -> void:
 		Sounds.play(by, "hotel_clink", Vector3.ZERO, -14.0, 0.8)
-		Captions.say(by, ["It tastes like the end of a good night.", "Sharp, sweet, and slightly flat. Like the piano.", "The plant looks at you."][which], 3.5)
+		Captions.say(by, ["The rye is strong.", "The ginger ale is sweet and a little flat.", "The water is cool."][which], 3.5)
 		Hands.of(by).discard()
 	Hands.of(player).take(glass)
 
@@ -92,9 +92,9 @@ func _on_plant(player: Player) -> void:
 		watered += 1
 		sound("freight_pour", _plant.position, -16.0, 1.6)
 		_grow(false)
-		Captions.say(self, "It takes it like a professional.")
+		Captions.say(self, "You water the plant.")
 	else:
-		Captions.say(self, "A spider plant. The tag on the tray says the water is for it. So was some of the rye.", 4.0)
+		Captions.say(self, "A spider plant. The soil is dry.", 4.0)
 
 
 func _grow(instant: bool) -> void:

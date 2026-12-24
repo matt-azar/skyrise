@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 
 func _pour(player: Player) -> void:
 	if heat < 0.45:
-		Captions.say(self, "Stone cold. The plate still works." if not on else "Not yet. Give it a moment.")
+		Captions.say(self, "The coffee is cold. Turn on the hot plate." if not on else "The coffee is not hot yet.")
 		return
 	var cup := Held.new(&"jazz_coffee", "Cup of coffee", Vector3(0.1, 0.1, 0.1))
 	Blocks.add_mesh(cup, "Cup", Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.045, 0.09), Vector2(0.04, 0.09), Vector2(0.036, 0.074)]), Blocks.material("#7f9a92 r0.3"), 18), Vector3.ZERO)
@@ -92,7 +92,7 @@ func _pour(player: Player) -> void:
 		Sounds.play(by, "freight_sip", Vector3(0, 1.5, 0), -8.0)
 		if int(cup.data["sips"]) > 0:
 			return
-		Captions.say(by, "Strong enough to hold a door by itself.")
+		Captions.say(by, "The coffee is hot and very strong.")
 		Hands.of(by).discard()
 	sound("freight_pour", PLATE + Vector3(0, 0.15, 0.1), -8.0)
 	Hands.of(player).take(cup)

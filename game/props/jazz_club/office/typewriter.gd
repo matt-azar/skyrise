@@ -77,7 +77,7 @@ static func print_card(on: Node3D) -> void:
 	for y: float in [0.030, -0.030]:
 		Blocks.add_mesh(on, "Rule", Blocks.box_mesh(Vector3(0.098, 0.0006, 0.0002), "#18203f r0.7"), Vector3(0, y, 0.0004))
 	Blocks.add_mesh(on, "Under", Blocks.box_mesh(Vector3(0.09, 0.0004, 0.0002), "#8a7a5a r0.9"), Vector3(0, -0.0125, 0.0004))
-	for line: Array in [["THE LULL", 0.0108, Vector3(-0.0215, 0.021, 0.0009), "deco", "18203f"], ["No.", 0.0062, Vector3(0.0125, 0.0225, 0.0009), "serif", "18203f"], ["MEMBER, AND ONE GUEST NOT NECESSARILY VISIBLE", 0.0034, Vector3(0, 0.0095, 0.0009), "sign", "7a2a22"], ["Good any night we are here.", 0.0046, Vector3(-0.0185, -0.0215, 0.0009), "serif", "18203f"], ["A. Lull", 0.0085, Vector3(0.036, -0.0215, 0.0009), "script", "25356b"]]:
+	for line: Array in [["THE LULL", 0.0108, Vector3(-0.0215, 0.021, 0.0009), "deco", "18203f"], ["No.", 0.0062, Vector3(0.0125, 0.0225, 0.0009), "serif", "18203f"], ["ADMITS THE MEMBER AND ONE GUEST", 0.0034, Vector3(0, 0.0095, 0.0009), "sign", "7a2a22"], ["Good until December 31.", 0.0046, Vector3(-0.0185, -0.0215, 0.0009), "serif", "18203f"], ["A. Lull", 0.0085, Vector3(0.036, -0.0215, 0.0009), "script", "25356b"]]:
 		var label := Label3D.new()
 		label.text = line[0]
 		label.font = Lettering.font(line[3])
@@ -143,7 +143,7 @@ func _move(x: float, seconds: float) -> void:
 func take() -> void:
 	var name_ := typed.strip_edges()
 	if name_.is_empty():
-		Captions.say(self, "It wants a name. Any name.")
+		Captions.say(self, "Type a name first.")
 		return
 	var player := _station.player
 	LullOffice.memory(self)["name"] = name_
@@ -183,7 +183,7 @@ static func card_for(name_: String, made: int) -> Held:
 		face.add_child(label)
 	card.pose = Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(0.13, -0.12, -0.34))
 	card.verb = "Read"
-	card.on_use = func(by: Player) -> void: Captions.say(by, "The Lull. Member %d, %s. And one guest, not necessarily visible." % [made, name_], 4.0)
+	card.on_use = func(by: Player) -> void: Captions.say(by, "The Lull. Member %d, %s. Admits the member and one guest." % [made, name_], 4.0)
 	return card
 
 

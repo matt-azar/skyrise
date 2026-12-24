@@ -14,4 +14,4 @@ func _ready() -> void:
 	_drip = loop("loop_jazz_alley_drip", Vector3(4.35, -0.1, 0), -9.0, 9.0)
 	_drip.autoplay = true
 	handle("Look down the drain", Vector3(0.5, 0.1, 0.4), Vector3(4.35, 0.03, 0), func(_by: Player) -> void:
-		Captions.say(self, ["Water, going down forty-four floors. You can hear most of them.", "A dime. It has been there since the sidewalk was real.", "Something down there is humming. No, that is the sign."][randi() % 3]))
+		Captions.say(self, "There is a dime under the grate, out of reach."))

@@ -1,7 +1,7 @@
 class_name LullAlleyCat
 extends Prop
-## The step at the end of the alley, a saucer on it, and the cat that nobody has met. What is put
-## in the saucer goes while nobody looks, though it can be heard going. After that, sit on the
+## The step at the end of the alley, a saucer on it, and a shy cat. It empties
+## the saucer while nobody looks, and can be heard at it. After that, sit on the
 ## step and keep still, and it comes.
 
 enum { HOME, COMING, HERE, LEAVING, SETTLED }
@@ -113,7 +113,7 @@ func _show() -> void:
 
 func _on_saucer(player: Player) -> void:
 	if fed != "":
-		Captions.say(self, "It won't come while it is watched.")
+		Captions.say(self, "The cat won't eat while you are watching.")
 		return
 	var held := Hands.of(player).item
 	var id := String(held.id) if held != null else ""
@@ -124,7 +124,7 @@ func _on_saucer(player: Player) -> void:
 		fed = "sardines"
 		sound("jazz_alley_tin", SAUCER, -8.0)
 	else:
-		Captions.say(self, "A clean saucer. Somebody wants milk, or a tin of something." if meals == 0 else "Licked clean.")
+		Captions.say(self, "The saucer is empty. The cat likes milk and sardines.")
 		return
 	Hands.of(player).discard()
 	_alone = 0.0
@@ -213,7 +213,7 @@ func _wait_to_be_met(delta: float) -> void:
 	if meals == 0:
 		if not _hinted:
 			_hinted = true
-			Captions.say(self, "(Something under the wall is watching. It has not been introduced.)" if fed == "" else "(It would eat, if somebody looked the other way.)", 5.0)
+			Captions.say(self, "There is a cat in the cellar window. The saucer is empty." if fed == "" else "The cat won't eat while you are here.", 5.0)
 		return
 	var rain := LullAlleyRain.of(self)
 	if rain != null:
@@ -363,7 +363,8 @@ func stroke() -> void:
 	var push := create_tween()
 	push.tween_property(_cat, ^"rotation:z", 0.09, 0.3).set_trans(Tween.TRANS_SINE)
 	push.tween_property(_cat, ^"rotation:z", 0.0, 0.7).set_trans(Tween.TRANS_SINE)
-	Captions.say(self, ["It pushes its head into your hand, as if it had been keeping the place.", "A tag on its collar: \"House.\"", "It has a great deal to say, all of it one note.", "Vane says it sings in A."][(_strokes - 1) % 4], 4.0)
+	if _strokes == 1:
+		Captions.say(self, "The tag on its collar says \"House.\"", 4.0)
 
 
 func capture() -> Variant:

@@ -1,6 +1,6 @@
 class_name LullOfficeAdder
 extends Prop
-## Gus's adding machine. It adds and it prints, and its totals come out one too high.
+## Gus's adding machine. It adds and it prints.
 
 const KEYS := "7894561230"
 const LINES := 7
@@ -15,7 +15,6 @@ var _paper: Node3D
 var _printed: Label3D
 var _dial: Label3D
 var _caps: Array[Node3D] = []
-var _taken := false
 
 
 func _ready() -> void:
@@ -108,12 +107,8 @@ func pull(sign_: int) -> void:
 	_show()
 
 
-## Adds up. Whoever built it, or whoever stands beside it, counts as well.
 func print_total() -> void:
-	_print("%s *" % _with_commas(total + 1))
-	if not _taken:
-		_taken = true
-		Captions.say(self, "(One more than it should be. A pencil note on the side: \"It's not the machine. -G.\")", 5.0)
+	_print("%s *" % _with_commas(total))
 	total = 0
 	entry = 0
 	_show()
@@ -155,11 +150,10 @@ static func _with_commas(value: int) -> String:
 
 
 func capture() -> Variant:
-	return {"total": total, "tape": tape.duplicate(), "told": _taken}
+	return {"total": total, "tape": tape.duplicate()}
 
 
 func restore(state: Variant) -> void:
 	total = int(state.get("total", 0))
 	tape.assign(state.get("tape", []) as Array)
-	_taken = bool(state.get("told", false))
 	_show()

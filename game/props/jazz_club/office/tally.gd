@@ -1,12 +1,11 @@
 class_name LullOfficeTally
 extends Prop
-## A doorman's hand counter. It counts clicks. Left alone, it has counted once more.
+## A doorman's hand counter. It counts clicks.
 
 var count := 112
 
 var _figures: Label3D
 var _lever: Node3D
-var _left := -1.0
 
 
 func _ready() -> void:
@@ -26,27 +25,10 @@ func click() -> void:
 	var push := create_tween()
 	push.tween_property(_lever, ^"rotation:z", -0.35, 0.04)
 	push.tween_property(_lever, ^"rotation:z", 0.0, 0.09)
-	_left = 0.0
 
 
 func _show() -> void:
 	_figures.text = "%04d" % count
-
-
-## Once the player has gone and looks elsewhere, it goes up by one.
-func _process(delta: float) -> void:
-	if _left < 0.0:
-		return
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	var club := Lull.of(self)
-	if player == null or club == null or player.global_position.distance_to(global_position) < 2.2 or club.is_watched(global_position):
-		return
-	_left += delta
-	if _left > 4.0:
-		_left = -1.0
-		count = (count + 1) % 10000
-		_show()
-		sound("jazz_office_click", Vector3.ZERO, -10.0)
 
 
 func capture() -> Variant:

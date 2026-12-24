@@ -49,17 +49,17 @@ func _build_inside() -> void:
 	var bottom := MIDDLE.y - HIGH / 2.0 + 0.012
 	rounded(Vector3(0.2, 0.07, 0.15), 0.006, Vector3(-0.08, bottom + 0.036, 0.16), "#28443c r0.45 m0.3") # The cash box
 	box(Vector3(0.05, 0.006, 0.02), Vector3(-0.08, bottom + 0.074, 0.16), "#b8924e r0.32 m0.9")
-	words("PETTY.  VERY.", 0.016, Vector3(-0.08, bottom + 0.036, 0.2362), Color("ece2c6"), "sign")
+	words("PETTY CASH", 0.016, Vector3(-0.08, bottom + 0.036, 0.2362), Color("ece2c6"), "sign")
 	for i: int in 3: # Rolls of tickets
 		var roll := cylinder(0.032, 0.026, Vector3(0.09 + (i % 2) * 0.062, bottom + 0.014 + (i / 2) * 0.027, 0.14 + 0.02 * (i % 2)), ["#d9694f r0.85", "#e8dfc6 r0.85", "#6f8fb0 r0.85"][i])
 		roll.rotation.y = i
-	_paper = LullOffice.page(self, "jazz_office/extra", MIDDLE + Vector3(-0.05, 0.032, -0.18), 0.08)
+	_paper = LullOffice.page(self, "jazz_office/christmas", MIDDLE + Vector3(-0.05, 0.032, -0.18), 0.08)
 	var parts: Array = []
-	for i: int in 41: # Every Tuesday's extra ticket, in a stack
-		parts.append([Blocks.box_mesh(Vector3(0.05, 0.0011, 0.026), "#d9694f r0.85" if i % 2 else "#cf6249 r0.85"), Transform3D(Basis(Vector3.UP, 0.09 * sin(i * 2.1)), Vector3(0.14, MIDDLE.y + 0.0285 + i * 0.0012, 0.16))])
+	for i: int in 41: # The band's money, in a stack
+		parts.append([Blocks.box_mesh(Vector3(0.09, 0.0011, 0.038), "#8f9c78 r0.85" if i % 2 else "#a3ab8a r0.85"), Transform3D(Basis(Vector3.UP, 0.09 * sin(i * 2.1)), Vector3(0.14, MIDDLE.y + 0.0285 + i * 0.0012, 0.16))])
 	part(LullAlley.joined(parts), Vector3.ZERO)
 	_look = handle("Look in the safe", Vector3(0.4, 0.15, 0.1), Vector3(0, bottom + 0.075, 0.27), func(_by: Player) -> void:
-		Captions.say(self, "A cash box, three rolls of tickets, and forty-one single ones, all numbered 113.", 5.0))
+		Captions.say(self, "A cash box, three rolls of tickets and a stack of bills.", 5.0))
 
 
 func _build_door() -> void:
@@ -109,7 +109,7 @@ func _build_fish() -> void:
 	LullOfficeFish.build(trout)
 	box(Vector3(0.3, 0.044, 0.003), middle + Vector3(0, -0.17, 0.0125), "#b8924e r0.32 m0.9", _plaque)
 	words("19 LBS.", 0.024, middle + Vector3(0, -0.163, 0.0145), Color("2a1c10"), "deco", _plaque)
-	words("LAKE MIRABEL, 1931. HE SAYS 22.", 0.0085, middle + Vector3(0, -0.184, 0.0145), Color("2a1c10"), "sign", _plaque)
+	words("LAKE MIRABEL, 1931", 0.0085, middle + Vector3(0, -0.184, 0.0145), Color("2a1c10"), "sign", _plaque)
 	_fish = handle("", Vector3(0.94, 0.47, 0.14), middle + Vector3(0, 0, 0.05), func(_by: Player) -> void:
 		swung = not swung
 		sound("jazz_office_bolt", MIDDLE, -14.0, 0.8)
@@ -181,7 +181,7 @@ func set_number() -> void:
 	_set.clear()
 	_show_pins()
 	sound("jazz_office_click", MIDDLE, -8.0, 0.55)
-	Captions.say(self, "Nothing. Three numbers: something counted, something dated, something weighed.", 4.0)
+	Captions.say(self, "The safe stays shut. The \"Combination\" drawer has the numbers.", 4.0)
 
 
 func _show_pins() -> void:

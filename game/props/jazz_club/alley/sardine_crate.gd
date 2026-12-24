@@ -37,7 +37,7 @@ func _on_take(player: Player) -> void:
 	var tin := Held.new(&"jazz_sardines", "Tin of sardines", Vector3(0.11, 0.03, 0.08))
 	add_tin(tin)
 	tin.verb = "Read the label"
-	tin.on_use = func(by: Player) -> void: Captions.say(by, "\"Pilot's Wife Sardines. He is always away, so she eats well.\"", 4.0)
+	tin.on_use = func(by: Player) -> void: Captions.say(by, "\"Harbor Light Sardines, packed in oil.\"", 4.0)
 	Hands.of(player).take(tin)
 	sound("click", Vector3(0, 0.6, 0), -8.0, 0.7)
 

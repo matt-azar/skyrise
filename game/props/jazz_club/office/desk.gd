@@ -3,7 +3,7 @@ extends Prop
 ## Gus's desk. The top drawers open.
 
 const FRONT := 0.37
-const INSIDE: Array[String] = ["One left shoe, polished. A ticket for the other one, dated March.", "Two hundred and eleven pencils. The last one has never been sharpened, for luck."]
+const INSIDE: Array[String] = ["One polished shoe, and a repair ticket for the other.", "The drawer is full of pencils."]
 
 var open: Array[bool] = [false, false]
 
@@ -48,7 +48,7 @@ func _fill() -> void:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 211
 	for i: int in 60:
-		parts.append([Blocks.cylinder_mesh(Vector3(0.007, 0.17, 0.007), ["#c9902f r0.5", "#a03a28 r0.5", "#28443c r0.5"][i % 3]),
+		parts.append([LullAlley.rod(0.0035, 0.17, ["#c9902f r0.5", "#a03a28 r0.5", "#28443c r0.5"][i % 3]),
 				Transform3D(Basis.from_euler(Vector3(PI / 2.0, dice.randf_range(-0.16, 0.16), 0)), Vector3(dice.randf_range(-0.14, 0.14), -0.045 + (i / 20) * 0.008, -0.17 + dice.randf_range(-0.03, 0.03)))])
 	part(LullAlley.joined(parts), Vector3.ZERO, _drawers[1])
 

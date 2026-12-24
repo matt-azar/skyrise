@@ -1,11 +1,12 @@
 class_name LullOfficeCalendar
 extends Prop
-## A calendar for 1947, with its Tuesdays ringed. It turns over, a month at a time.
+## A calendar for 1947, with paydays ringed. It turns over, a month at a time.
 
 const MONTHS: Array[String] = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"]
 const LONG: Array[int] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+const PAYDAYS: Array[int] = [1, 15]
 const STARTS := 3 # January 1, 1947 was a Wednesday. Sunday is 0.
-const SAYINGS: Array[String] = ["Count what you have.", "Short month. Same rent.", "In like a lion. Check its hat.", "Rain, indoors and out.", "Leave the door on the latch.", "Order ice. Order more ice.", "Too hot for brass.", "Everybody is away. House full.", "New reeds.", "The clocks go back. Ours won't.", "Give thanks. Get receipts.", "One more for the road, on the house."]
+const SAYINGS: Array[String] = ["Renew the license.", "Order tickets.", "Have both pianos tuned.", "New bulbs for the alley.", "Inspection on the 15th.", "Order more ice.", "Service the ceiling fans.", "The kitchen is closed the 4th to the 10th.", "Order reeds and strings.", "Sweep the chimney.", "Book the band for New Year's Eve.", "Christmas money on the 20th."]
 
 var month := 5
 
@@ -58,7 +59,7 @@ func _show() -> void:
 	for i: int in 42:
 		var day := i - first + 1
 		_days[i].text = str(day) if day >= 1 and day <= LONG[month] else ""
-		if i % 7 == 2 and not _days[i].text.is_empty():
+		if day in PAYDAYS:
 			_rings.multimesh.set_instance_transform(ringed, Transform3D(Basis(Vector3.BACK, i * 0.7), _cell(i) + Vector3(0, 0, 0.0014)))
 			ringed += 1
 	_rings.multimesh.visible_instance_count = ringed

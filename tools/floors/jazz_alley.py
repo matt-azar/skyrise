@@ -343,9 +343,9 @@ def place():
         P("alley_seat_crate", "jazz_alley_seat_crate", 11.45, -10.95, 0),
         P("alley_cornet", "jazz_alley_cornet", 12.35, -11.1, 0),
         P("alley_window", "jazz_alley_window", 12.3, BLOCK, 0, 2.95),
-        P("alley_door_perdita", "jazz_alley_door_plum", 10.45, BLOCK, 0, title="CLUB PERDITA", tune="perdita", tint="#ff9f8c", knock="perdita"),
-        P("alley_door_canary", "jazz_alley_door", SIDE, -13.55, 90, title="THE TIN CANARY", tune="canary", tint="#ffe08a", knock="canary"),
-        P("alley_door_stair", "jazz_alley_door_blue", 18.7, N, 0, title="SEVENTH STAIR", tune="stair", tint="#9fc4ff", knock="stair"),
+        P("alley_door_perdita", "jazz_alley_door_plum", 10.45, BLOCK, 0, title="CLUB PERDITA", tune="perdita", tint="#ff9f8c"),
+        P("alley_door_canary", "jazz_alley_door", SIDE, -13.55, 90, title="THE TIN CANARY", tune="canary", tint="#ffe08a"),
+        P("alley_door_stair", "jazz_alley_door_blue", 18.7, N, 0, title="SEVENTH STAIR", tune="stair", tint="#9fc4ff"),
         P("alley_steam", "jazz_alley_steam", 9.3, BLOCK, 0),
         P("alley_milk", "jazz_alley_milk", SIDE + 0.3, -12.62, 90),
         P("alley_hatch", "jazz_alley_hatch", SIDE, -11.95, 90),
@@ -373,7 +373,7 @@ def place():
         P("alley_blind_1", "jazz_alley_blind_window", 16.9, SOUTH, 180, 2.7), P("alley_blind_2", "jazz_alley_blind_window", 18.6, SOUTH, 180, 2.7), P("alley_blind_3", "jazz_alley_blind_window", 10.9, SOUTH, 180, 3.0), P("alley_blind_4", "jazz_alley_blind_window", SIDE, -13.2, 90, 3.1), P("alley_blind_5", "jazz_alley_blind_window", E, -12.8, -90, 2.6),
         P("alley_meters", "jazz_alley_meters", E, -14.1, -90),
         # Words
-        paper("alley_rules", 15.05, -6.115, 180, 1.55, "jazz_alley/no_musicians", standing=True, fixed=True), paper("alley_note", 13.75, -6.6, 190, 2.6, "jazz_alley/across_the_way"),
+        paper("alley_rules", 15.05, -6.115, 180, 1.55, "jazz_alley/no_musicians", standing=True, fixed=True), paper("alley_note", 15.45, -6.115, 180, 1.5, "jazz_alley/washing", standing=True, fixed=True),
         paper("alley_sign_note", 19.835, -6.62, -90, 1.5, "jazz_alley/sign_note", standing=True, fixed=True), paper("alley_chalk", 11.02, -6.29, 176, 0.956, "jazz_alley/doorman"),
         paper("alley_perdita_note", 11.2, -11.485, 0, 1.5, "jazz_alley/perdita", standing=True, fixed=True),
     ]

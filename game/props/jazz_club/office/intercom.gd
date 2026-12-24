@@ -1,21 +1,18 @@
 class_name LullOfficeIntercom
 extends Prop
-## Hears into every room of the club. Nobody is in them, and they aren't silent.
+## Hears into six rooms of the club.
 
 const ROOMS: Array[Array] = [
-	["BAR", "bar", "(Ice settles in a glass. The glass is put down.)", "room_bar"], ["STAGE", "stage", "(The bass is being tuned, very quietly.)", ""],
-	["KITCHEN", "kitchen", "(Something is frying, and being turned over.)", "room_kitchen"], ["CELLAR", "cellar", "(Drip. Drip. A pause, to see if anyone is counting.)", ""],
-	["SHOP", "shop", "(A record has run out, and goes round.)", "room_shop"], ["ALLEY", "alley", "(Rain, indoors. A cat, considering.)", ""],
+	["BAR", "bar", "(Ice in a glass.)"], ["STAGE", "stage", "(A bass is being tuned.)"],
+	["KITCHEN", "kitchen", "(Something is frying.)"], ["CELLAR", "cellar", "(Water is dripping.)"],
+	["SHOP", "shop", "(A record has run out.)"], ["ALLEY", "alley", "(It is raining.)"],
 ]
 
 var _on := -1
 var _keys: Array[Node3D] = []
 var _uses: Array[Interactable] = []
 var _heard: AudioStreamPlayer3D
-var _voice: Voice
 var _lamp: MeshInstance3D
-var _talks: Dictionary[int, int] = {}
-var _call := 0
 
 
 func _ready() -> void:
@@ -36,15 +33,12 @@ func _ready() -> void:
 	_heard.finished.connect(func() -> void:
 		if _on >= 0:
 			listen(_on))
-	_voice = Voice.add_to(self, Vector3(-0.05, 0.09, 0.1), -4.0)
 
 
 ## Opens a room, or shuts it if it was open.
 func listen(which: int) -> void:
-	_call += 1
 	var was := _on
 	_heard.stop()
-	_voice.quiet()
 	sound("jazz_office_buzz", _keys[which].position, -14.0)
 	for i: int in _keys.size():
 		_keys[i].rotation.x = 0.45 if i == which and which != was else 0.0
@@ -57,10 +51,3 @@ func listen(which: int) -> void:
 	_heard.stream = Sounds.stream("jazz_office_hear_" + String(ROOMS[which][1]))
 	_heard.play()
 	Captions.say(self, ROOMS[which][2], 4.0)
-	_talks[which] = _talks.get(which, 0) + 1
-	if String(ROOMS[which][3]).is_empty() or _talks[which] % 3 != 2: # Now and then, somebody answers.
-		return
-	var mine := _call
-	await get_tree().create_timer(4.2, false).timeout
-	if mine == _call and is_inside_tree():
-		_voice.speak("jazz_office/" + String(ROOMS[which][3]))

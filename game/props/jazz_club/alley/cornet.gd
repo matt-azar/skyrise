@@ -1,38 +1,36 @@
 class_name LullAlleyCornet
 extends Prop
-## A battered cornet left on a crate. The alley makes anybody sound good, and gives each note back
-## twice. Stop for a breath, and the window across the way answers: note for note at first, and
-## then with ideas of its own.
+## A battered cornet left on a crate, to practice on. The music clipped to it is numbered for the
+## keys: the next note is red, and moves on when it is played. The alley gives each note back twice.
 
-const HINT := "[1] to [9]  Blow, and hold      Stop, and listen      [Esc]  Put it down"
-const NOTES: Array[int] = [58, 61, 63, 64, 65, 68, 70, 73, 75] # A blues scale in B flat.
+const HINT := "[1] to [9]  Play a note, and hold it      [Esc]  Put it down"
+const NOTES: Array[int] = [58, 60, 62, 63, 65, 67, 69, 70, 72] # B flat major.
+## "When the Saints Go Marching In," as places in NOTES counted from 1.
+const TUNE: Array[Array] = [[1, 3, 4, 5], [1, 3, 4, 5], [1, 3, 4, 5, 3, 1, 3, 2], [3, 3, 2, 1, 1, 3, 5, 5, 4], [3, 4, 5, 3, 1, 2, 1]]
 const LOWEST := 55
 const STEP := 4
-const REST := 1.5 # A breath, before the answer.
-const MOST := 16
 const ECHOES: Array[Vector2] = [Vector2(0.24, -11.0), Vector2(0.52, -18.0)] # Seconds later, how much softer.
-const BELL := Vector3(0.0, 0.62, 0.05)
 const LYING := Vector3(0, 0.622, 0)
 
-var turns := 0
+## How many times the tune has been played to its end.
+var times := 0
+## The next note of the tune, counted through all its lines.
+var at := 0
 
 var _station: PropStation
 var _horn: Node3D
 var _valves: Array[MeshInstance3D] = []
 var _players: Array[AudioStreamPlayer3D] = []
 var _down := -1 # Which of NOTES is sounding.
-var _phrase: Array = []
-var _started := 0.0
-var _clock := 0.0
-var _quiet := 0.0
-var _answering := 0.0
-var _last_answer: Array[int] = []
+var _marks: Array[Label3D] = []
+var _tune: Array[int] = []
 
 
 func _ready() -> void:
 	remember()
 	_horn = pivot(LYING)
 	_build(_horn)
+	_write(_horn)
 	for i: int in 3: # The note, and the walls saying it again.
 		var speaker := AudioStreamPlayer3D.new()
 		speaker.bus = Sounds.ROOM_BUS
@@ -44,16 +42,33 @@ func _ready() -> void:
 	_station = station("Pick up the cornet", HINT, Vector3(0.5, 0.2, 0.3), Vector3(0, 0.66, 0), Vector3(0.0, 1.62, 0.55), Vector3(0.1, 2.1, 4.5))
 	_station.field_of_view = 62.0
 	_station.began.connect(func() -> void:
-		_phrase.clear()
-		_answering = 0.0
-		_lift(true)
-		set_process(true))
+		at = 0
+		_show()
+		_lift(true))
 	_station.finished.connect(func() -> void:
 		_let_go()
-		_lift(false)
-		set_process(false))
+		_lift(false))
 	_station.pressed.connect(_on_pressed)
-	set_process(false)
+	_show()
+
+
+## The card of music, in the clip that a marching player has on the horn.
+func _write(on: Node3D) -> void:
+	var card := pivot(Vector3(-0.03, 0.2, 0.0), on)
+	card.rotation.y = -PI / 2.0
+	card.rotation.x = 0.0
+	tube([Vector3(0, -0.12, 0), Vector3(0, -0.05, 0)], 0.002, "#c9c8c4 r0.25 m1", card)
+	box(Vector3(0.17, 0.12, 0.001), Vector3.ZERO, "#efe6cc r0.85", card)
+	words("When the Saints Go Marching In", 0.0085, Vector3(0, 0.049, 0.001), Color("26241f"), "serif", card)
+	for line: int in TUNE.size():
+		for i: int in TUNE[line].size():
+			_tune.append(int(TUNE[line][i]) - 1)
+			_marks.append(words(str(TUNE[line][i]), 0.0125, Vector3(-0.07 + i * 0.0165, 0.03 - line * 0.0185, 0.001), Color.BLACK, "typed", card))
+
+
+func _show() -> void:
+	for i: int in _marks.size():
+		_marks[i].modulate = Color("c02a1c") if i == at else Color("26241f")
 
 
 func _build(on: Node3D) -> void:
@@ -95,19 +110,18 @@ func _on_pressed(event: InputEvent) -> void:
 
 
 func blow(which: int) -> void:
-	if _answering > 0.0: # Two at once is allowed. It just isn't remembered.
-		_phrase.clear()
-	elif _phrase.is_empty():
-		_started = _clock
-	_finish_note()
 	_down = which
-	_quiet = 0.0
-	if _answering <= 0.0 and _phrase.size() < MOST:
-		_phrase.append([NOTES[which], _clock - _started, 0.0])
 	_say(0, NOTES[which], 0.0)
 	for i: int in ECHOES.size():
 		create_tween().tween_callback(_say.bind(i + 1, NOTES[which], ECHOES[i].y)).set_delay(ECHOES[i].x)
-	var fingers: Array = [[], [0, 1], [0], [1], [], [0], [], [1], [0]][which]
+	if which == _tune[at]:
+		at += 1
+		if at == _tune.size():
+			at = 0
+			times += 1
+			fact("jazz_alley_cornet")
+		_show()
+	var fingers: Array = [[], [0, 2], [0, 1], [0], [], [0, 1], [1], [], [0]][which]
 	for i: int in 3:
 		create_tween().tween_property(_valves[i], ^"position:y", 0.062 if i in fingers else 0.076, 0.05)
 
@@ -128,15 +142,9 @@ func _hush(place: int, note: int) -> void:
 		create_tween().tween_property(speaker, ^"volume_db", -45.0, 0.12 + 0.1 * place)
 
 
-func _finish_note() -> void:
-	if _down >= 0 and not _phrase.is_empty() and is_zero_approx(_phrase[-1][2]):
-		_phrase[-1][2] = _clock - _started - float(_phrase[-1][1])
-
-
 func _let_go() -> void:
 	if _down < 0:
 		return
-	_finish_note()
 	var note := NOTES[_down]
 	_hush(0, note)
 	for i: int in ECHOES.size():
@@ -146,94 +154,9 @@ func _let_go() -> void:
 		create_tween().tween_property(valve, ^"position:y", 0.076, 0.08)
 
 
-func _process(delta: float) -> void:
-	_clock += delta
-	if _answering > 0.0:
-		_answering -= delta
-		return
-	if _down >= 0 or _phrase.is_empty():
-		_quiet = 0.0
-		return
-	_quiet += delta
-	if _quiet >= REST:
-		if _phrase.size() >= 2:
-			_reply()
-		_phrase.clear()
-
-
-func _reply() -> void:
-	var window := LullAlleyWindow.of(self)
-	if window == null:
-		return
-	var pitches: Array[int] = []
-	for sung: Array in _phrase:
-		pitches.append(int(sung[0]))
-	if pitches == _last_answer and turns > 1: # The player gave back what the window made of it.
-		window.applaud()
-		Captions.say(self, "(A palm on a window sill, six times.)")
-		_last_answer = []
-		_answering = 2.0
-		return
-	var said := changed(_phrase, turns)
-	_last_answer.clear()
-	for sung: Array in said:
-		_last_answer.append(int(sung[0]))
-	turns += 1
-	window.answer(said)
-	window.stir()
-	_answering = float(said[-1][1]) + float(said[-1][2]) + 0.4
-	if turns == 1:
-		Captions.say(self, "(Across the way, somebody plays it back.)")
-	elif turns == 2:
-		Captions.say(self, "(And has a suggestion.)")
-	fact("jazz_alley_duet")
-	var club := Lull.of(self)
-	if club != null:
-		club.tell(&"alley_duet", {"turns": turns})
-
-
-## What the window makes of a phrase of [note, start, seconds]. The first answer, and every
-## fifth, is the phrase itself.
-static func changed(phrase: Array, turn: int) -> Array:
-	var said := phrase.duplicate(true)
-	match turn % 5:
-		1: # A new last word.
-			said[-1][0] = _moved(said[-1][0], 2)
-			said[-1][2] = maxf(float(said[-1][2]) * 1.6, 0.6)
-		2: # Long notes get a turn in them.
-			var turned: Array = []
-			for sung: Array in said:
-				var long := float(sung[2])
-				if long < 0.34:
-					turned.append(sung)
-					continue
-				var bit := minf(long / 4.0, 0.14)
-				turned.append([sung[0], sung[1], bit])
-				turned.append([_moved(sung[0], 1), float(sung[1]) + bit, bit])
-				turned.append([sung[0], float(sung[1]) + bit * 2.0, long - bit * 2.0])
-			said = turned
-			if said.size() == phrase.size():
-				said.append([_moved(said[-1][0], -1), float(said[-1][1]) + float(said[-1][2]) + 0.05, 0.7])
-		3: # Backward.
-			for i: int in said.size():
-				said[i][0] = phrase[phrase.size() - 1 - i][0]
-			if said[-1][0] != 58:
-				said.append([58, float(said[-1][1]) + float(said[-1][2]) + 0.05, 0.8])
-		4: # Higher, and home again.
-			for i: int in said.size():
-				said[i][0] = _moved(phrase[i][0], 2)
-			said[-1][0] = 70
-	return said
-
-
-static func _moved(note: int, steps: int) -> int:
-	var at := NOTES.find(note)
-	return NOTES[clampi(at + steps, 0, NOTES.size() - 1)]
-
-
 func capture() -> Variant:
-	return turns
+	return times
 
 
 func restore(state: Variant) -> void:
-	turns = int(state)
+	times = int(state)

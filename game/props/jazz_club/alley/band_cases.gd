@@ -32,12 +32,12 @@ func _ready() -> void:
 	for x: float in [-0.17, 0.17]:
 		rounded(Vector3(0.03, 0.035, 0.008), 0.003, Vector3(x, 0.01, 0.246), "#b8924e r0.32 m0.9", _lid)
 	words("HATCH", 0.09, Vector3(0.83, 0.33, 0.4065), Color("e6dabd"), "sign")
-	words("FRAGILE\n(ask me how I know)", 0.034, Vector3(-0.98, 0.42, 0.3), Color("e6dabd"), "hand")
+	words("FRAGILE", 0.034, Vector3(-0.98, 0.42, 0.3), Color("e6dabd"), "hand")
 	_use = handle("", Vector3(0.54, 0.16, 0.28), at + Vector3(0, 0.07, 0.01), func(_by: Player) -> void:
 		opened = not opened
 		_show(false))
 	_look = handle("Read the card", Vector3(0.13, 0.05, 0.09), at + Vector3(0.17, 0.09, 0.05), func(_by: Player) -> void:
-		Captions.say(self, "\"Teddy: the downbeat is at nine. This is printed on a card because telling you has not worked. C.V.\"", 6.0))
+		Captions.say(self, "\"Teddy, the first set starts at nine. Please be here by half past eight. C. Vane\"", 6.0))
 	handle("Thump the drum case", Vector3(0.62, 0.62, 0.28), Vector3(0.83, 0.32, 0.28), func(_by: Player) -> void:
 		sound("bowling_music_kick", Vector3(0.83, 0.3, 0.3), -4.0, 0.8))
 	_show(true)

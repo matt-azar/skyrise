@@ -132,7 +132,7 @@
    "sheets": [
     {
      "picture": "res://art/textures/jazz_alley/bill_puppets.webp",
-     "title": "Gala Puppet Circus. They never filled in the date.",
+     "title": "Gala Puppet Circus.",
      "width": 0.62,
      "torn": 0.2,
      "tilt": -0.8,
@@ -143,7 +143,7 @@
     },
     {
      "picture": "res://art/textures/jazz_alley/bill_unusual.webp",
-     "title": "Concerts of Unusual Music, eight Wednesdays running.",
+     "title": "Concerts of Unusual Music, on eight Wednesdays.",
      "width": 0.6,
      "torn": 0.28,
      "tilt": 1.2,

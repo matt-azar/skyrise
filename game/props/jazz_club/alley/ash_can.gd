@@ -2,9 +2,9 @@ extends Prop
 ## An ash can. The lid comes off with a noise, and goes back on with a worse one.
 
 const FINDS: Dictionary[String, String] = {
-	"fish": "Fish bones, picked clean. Somebody eats here.",
-	"paper": "Eleven introductions. No tune.",
-	"ash": "Ash, and one shirt button. White.",
+	"fish": "Fish bones and old newspaper.",
+	"paper": "Torn-up sheets of music paper.",
+	"ash": "Ash from the stove.",
 }
 
 @export_enum("fish", "paper", "ash") var inside := "ash"
@@ -13,6 +13,7 @@ var open := false
 
 var _lid: Node3D
 var _use: Interactable
+var _heap: Node3D
 var _look: Interactable
 var _busy := false
 
@@ -30,7 +31,8 @@ func _ready() -> void:
 
 
 func _fill() -> void:
-	var heap := pivot(Vector3(0, 0.44, 0))
+	_heap = pivot(Vector3(0, 0.44, 0))
+	var heap := _heap
 	var dice := RandomNumberGenerator.new()
 	dice.seed = hash(inside)
 	part(Shapes.sphere(Vector3(0.42, 0.14, 0.42), Blocks.material("#3a3733 r1" if inside == "ash" else "#4a4238 r1"), 14), Vector3(0, -0.02, 0), heap)
@@ -57,6 +59,7 @@ func _toggle() -> void:
 func _show(instant: bool) -> void:
 	_use.prompt = "Put the lid back" if open else "Lift the lid"
 	LullAlley.allow(_look, open)
+	_heap.visible = open or not instant
 	_use.position = Vector3(0.0, 0.28, 0.3) if open else Vector3(0, 0.66, 0)
 	var aside := Transform3D(Basis(Vector3.RIGHT, 1.28), Vector3(0, 0.27, 0.27))
 	var on := Transform3D(Basis.IDENTITY, Vector3(0, 0.61, 0))
@@ -70,6 +73,7 @@ func _show(instant: bool) -> void:
 	move.tween_property(_lid, ^"transform", aside if open else on, 0.28)
 	move.tween_callback(func() -> void:
 		_busy = false
+		_heap.visible = open
 		sound("jazz_alley_lid" if open else "jazz_alley_lid_on", Vector3(0, 0.5, 0), -3.0, randf_range(0.95, 1.05))
 		var club := Lull.of(self)
 		if club != null:

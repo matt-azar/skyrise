@@ -1,4 +1,4 @@
-"""Gus Lull's office at the Lull: a small warm room with too much in it, all of it counted.
+"""Gus Lull's office at the Lull: a small warm room with too much in it.
 
 The room is x 15 to 20, z -6 to 1.3. The door is in the south wall at x 17.5, and two windows look
 east over the city. Gus sits with his back to the north wall, facing the door.
@@ -38,7 +38,7 @@ for a in range(4):
     chair += [tube([[0, 0.17, 0], [x * 0.16, 0.14, z * 0.16], [x * 0.3, 0.075, z * 0.3]], 0.02, OAK_DARK), sph(0.05, 0.05, 0.05, x * 0.3, 0.0, z * 0.3, IRON, 10)]
 back = [[0.29 * math.cos(math.radians(t)), 0.76 + 0.0 * t, -0.27 * math.sin(math.radians(t))] for t in range(0, 181, 15)]
 chair += [tube([[0.29, 0.7, 0.18], *back, [-0.29, 0.7, 0.18]], 0.024, OAK, sides=10), *[tube([[x * 0.8, 0.45, z * 0.8], [x, 0.75, z]], 0.012, OAK) for x, _, z in back[1:-1]], *[tube([[side * 0.25, 0.45, 0.14], [side * 0.29, 0.69, 0.16]], 0.013, OAK) for side in (-1, 1)]]
-chair += [b(0.4, 0.15, 0.03, 0, 0.8, -0.29, OAK, 0.014)]
+chair += [b(0.4, 0.15, 0.03, 0, 0.772, -0.27, OAK, 0.014)]
 PROPS["jazz_office_chair"] = prop(chair, seats=[{"at": [0, 0.5, 0.02], "size": [0.55, 0.95, 0.55]}])
 
 # --- What stands on the desk
@@ -87,7 +87,7 @@ typing = [s(0.86, 0.03, 0.46, 0, 0.66, 0, OAK, 0.008), *[s(0.04, 0.66, 0.04, x, 
 typing += [b(0.36, 0.045, 0.34, -0.05, 0.69, 0.0, "#191c22 r0.3", 0.018), b(0.32, 0.07, 0.14, -0.05, 0.73, -0.09, "#191c22 r0.3", 0.025), b(0.28, 0.02, 0.15, -0.05, 0.732, 0.08, "#23262d r0.5", 0.006, turn=[13, 0, 0]), b(0.13, 0.014, 0.002, -0.05, 0.778, -0.019, BRASS_PAINT)]
 PROPS["jazz_office_typewriter"] = prop(typing, script=S + "typewriter")
 
-# A shelf of jars: everything in them has been counted
+# A shelf of jars
 shelf = [s(1.0, 0.03, 0.27, 0, y, 0.14, OAK, 0.006) for y in (0.5, 0.95, 1.4, 1.85)] + [s(0.03, 1.88, 0.28, side * 0.5, 0, 0.14, OAK_DARK, 0.004) for side in (-1, 1)] + [s(1.0, 0.45, 0.27, 0, 0.03, 0.14, OAK, 0.006), *[b(0.46, 0.39, 0.012, side * 0.245, 0.06, 0.28, OAK_DARK, 0.004) for side in (-1, 1)], *[sph(0.024, 0.024, 0.02, side * 0.05, 0.25, 0.288, BRASS_PAINT, 10) for side in (-1, 1)], b(1.0, 1.88, 0.012, 0, 0, 0.006, OAK_DARK)]
 x = -0.44
 while x < 0.4: # Books of accounts
@@ -132,17 +132,14 @@ PROPS["jazz_office_ledgers"] = prop([*books(-0.16, 0, 0, 11, 4), *books(0.18, 0,
 PROPS["jazz_office_hatbox"] = prop([lathe([[0, 0], [0.16, 0], [0.16, 0.14], [0.166, 0.14], [0.166, 0.18], [0, 0.182]], 0, 0, 0, "#c9b48a r0.8", 28), lathe([[0.1605, 0.05], [0.1615, 0.055], [0.1615, 0.075], [0.1605, 0.08]], 0, 0, 0, "#7a2a24 r0.7", 28), *books(0.02, 0.182, 0, 2, 20)])
 radiator = [*[b(0.045, 0.6, 0.13, -0.42 + 0.07 * k, 0.09, 0.09, "#6b6a5c r0.45 m0.4", 0.02) for k in range(13)], *[tube([[-0.44, y_, 0.09], [0.44, y_, 0.09]], 0.02, "#6b6a5c r0.45 m0.4") for y_ in (0.16, 0.62)], *[b(0.03, 0.1, 0.1, x_, 0, 0.09, "#6b6a5c r0.45 m0.4", 0.006) for x_ in (-0.42, 0.42)], tube([[0.44, 0.16, 0.09], [0.53, 0.16, 0.09], [0.55, 0.12, 0.09], [0.55, 0, 0.09]], 0.015, COPPER_PAINT), lathe([[0, 0], [0.03, 0], [0.034, 0.012], [0, 0.02]], 0.55, 0.2, 0.09, "#2a1a12 r0.4", 14), hit(1.0, 0.7, 0.17, 0, 0, 0.09)]
 PROPS["jazz_office_radiator"] = prop(radiator)
-# A cork board: stubs, bills and slips, a red thread between two of them
+# A cork board: stubs, bills and slips
 cork = [b(0.84, 0.62, 0.014, 0, -0.31, 0.008, "#9a6c42 r1"), *[b(0.88, 0.03, 0.026, 0, y_, 0.013, OAK_DARK, 0.005) for y_ in (-0.33, 0.3)], *[b(0.03, 0.66, 0.026, side_ * 0.425, -0.33, 0.013, OAK_DARK, 0.005) for side_ in (-1, 1)]]
-pins = []
 for k in range(15):
     x_, y_ = -0.33 + 0.165 * (k % 5) + dice.uniform(-0.02, 0.02), 0.2 - 0.2 * (k // 5) + dice.uniform(-0.02, 0.02)
     if k == 7: continue # Where the readable one hangs
     w_, h_ = dice.choice([(0.1, 0.13), (0.12, 0.08), (0.075, 0.12), (0.09, 0.05)])
     cork += [b(w_, h_, 0.0015, x_, y_ - h_ / 2, 0.0165 + 0.0004 * (k % 3), dice.choice([PAPER, "#d9c58f r0.9", "#e6d3cf r0.9", "#c8d2cc r0.9"]), turn=[0, 0, dice.uniform(-6, 6)]), sph(0.011, 0.011, 0.011, x_, y_ + h_ / 2 - 0.018, 0.022, dice.choice(["#a03020 r0.3", "#c9b48a r0.3", "#22324a r0.3"]), 8)]
     cork += [b(w_ * dice.uniform(0.5, 0.8), 0.0025, 0.0006, x_, y_ - h_ / 2 + h_ * f, 0.018 + 0.0004 * (k % 3), "#5a5048 r0.9") for f in (0.25, 0.42, 0.59)]
-    pins.append([x_, y_ + h_ / 2 - 0.014, 0.027])
-cork += [tube([pins[1], pins[4]], 0.0012, "#a03020 r0.9", sides=5), tube([pins[4], pins[11]], 0.0012, "#a03020 r0.9", sides=5), tube([pins[11], pins[1]], 0.0012, "#a03020 r0.9", sides=5)]
 PROPS["jazz_office_board"] = prop(cork)
 PROPS["jazz_office_riser"] = prop([s(0.26, 3.6, 0.12, 0, 0, 0.06, GREEN), b(0.28, 0.12, 0.135, 0, 0, 0.0675, TRIM, 0.004)])
 
@@ -167,7 +164,7 @@ def place():
         # Real photographs, over the couch and round the walls
         P("office_photo_1", "jazz_picture", W, -1.5, 90, 1.72, picture="williams_home"), P("office_photo_2", "jazz_picture", W, -0.75, 90, 1.76, picture="street_deuces"), P("office_photo_3", "jazz_picture", W, 0.0, 90, 1.72, picture="catlett", tilt=2.5),
         P("office_photo_4", "jazz_picture", W, -4.3, 90, 1.7, picture="cole"), P("office_photo_5", "jazz_picture", 18.85, SOUTH, 180, 1.75, picture="record_shop"), P("office_poster", "jazz_picture", 15.62, SOUTH, 180, 1.75, picture="wpa_midnight", long=0.62),
-        P("office_photo_6", "jazz_picture", 16.38, N, 0, 2.3, picture="tuesdays"), P("office_photo_7", "jazz_picture", 18.75, N, 0, 2.35, picture="mister"), P("office_photo_8", "jazz_picture", W, -1.1, 90, 2.4, picture="nicks"), P("office_photo_9", "jazz_picture", W, -0.35, 90, 2.38, picture="dancers"),
+        P("office_photo_6", "jazz_picture", 16.38, N, 0, 2.3, picture="hines"), P("office_photo_7", "jazz_picture", 18.75, N, 0, 2.35, picture="mister"), P("office_photo_8", "jazz_picture", W, -1.1, 90, 2.4, picture="nicks"), P("office_photo_9", "jazz_picture", W, -0.35, 90, 2.38, picture="dancers"),
         P("office_ledgers", "jazz_office_ledgers", W + 0.17, -4.4, 90), P("office_cartons", "jazz_office_cartons", 19.6, -3.0, -88), P("office_cartons_2", "jazz_office_cartons", 19.6, -3.55, -93),
         P("office_hatbox", "jazz_office_hatbox", W + 0.3, -5.6, 90, 1.32), P("office_pile", "jazz_office_hatbox", 19.71, -5.0, 0, 1.88),
         P("office_radiator", "jazz_office_radiator", E, -0.62, -90), P("office_board", "jazz_office_board", E, -2.0, -90, 1.75), P("office_riser", "jazz_office_riser", E, 1.07, -90),

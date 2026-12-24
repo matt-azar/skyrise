@@ -40,7 +40,7 @@ func _on_take(player: Player) -> void:
 	bottle.verb = "Drink"
 	bottle.on_use = func(by: Player) -> void:
 		Sounds.play(by, "freight_sip", Vector3(0, 1.5, 0), -8.0)
-		Captions.say(by, "Cold. Delivered this morning, whenever that was.")
+		Captions.say(by, "The milk is cold.")
 		Hands.of(by).discard()
 	Hands.of(player).take(bottle)
 	sound("hotel_clink", Vector3(0, 0.2, 0), -14.0, 0.8)

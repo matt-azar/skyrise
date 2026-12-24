@@ -1,10 +1,10 @@
 class_name LullOfficeKeys
 extends Prop
-## Every key in the club, on numbered hooks, and one more key than there are locks.
+## Every key in the club, on numbered hooks.
 
 const COLUMNS := 9
 const EMPTY: Array[int] = [7, 13, 22, 30, 34] # Of 36 hooks, so 31 keys.
-const TAGS: Array[String] = ["Bar", "Bar, the good bottles", "Piano lid", "Cellar", "Coal hole", "Hat check", "Dolly's drawer. Don't.", "Stage door", "The other side of the stage door", "Darkroom", "Ladies'", "Alley (indoors)", "Alley (outdoors)", "Table 9", "A trunk, whose?", "Bandstand", "Roof", "Ice box", "Reno, Nevada", "The clock", "Vane's metronome", "Number 45", "Lost, found", "Nothing yet"]
+const TAGS: Array[String] = ["Bar", "Bar storeroom", "Stage piano", "Cellar", "Coal hatch", "Hat check", "Hat check drawer", "Unused", "Stage door", "Darkroom", "Ladies' washroom", "Gents' washroom", "Alley", "Unused", "Table drawers", "Bandstand", "Roof", "Ice box", "Kitchen", "Kitchen pantry", "Hall clock", "Recording booth", "Unused", "Shop front", "Shop register", "Stock room", "Star's dressing room", "Band room", "Arranger's room", "Office", "Unused", "Filing cabinets", "Telephone booths", "Camera studio", "Unused", "Fuse box"]
 
 var held := -1 # The hook whose key was taken, or -1.
 
@@ -18,7 +18,7 @@ func _ready() -> void:
 	for i: int in 36:
 		var at := _at(i)
 		hooks.append([Shapes.tube(PackedVector3Array([Vector3(0, 0.004, 0), Vector3(0, 0.0, 0.016), Vector3(0, 0.006, 0.02)]), 0.0018, Blocks.material("#b8924e r0.32 m0.9"), 6), Transform3D(Basis.IDENTITY, at)])
-		hooks.append([Blocks.cylinder_mesh(Vector3(0.02, 0.002, 0.02), "#ece2c6 r0.5"), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), at + Vector3(0, 0.024, 0.001))])
+		hooks.append([LullAlley.rod(0.01, 0.002, "#ece2c6 r0.5", 12), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), at + Vector3(0, 0.024, 0.001))])
 		words(str(i + 1), 0.011, at + Vector3(0, 0.024, 0.0026), Color("2a1c10"), "sign").visibility_range_end = 2.6
 		if i in EMPTY:
 			continue
@@ -28,7 +28,7 @@ func _ready() -> void:
 		_keys[i] = key
 	part(LullAlley.joined(hooks), Vector3.ZERO)
 	box(Vector3(0.36, 0.034, 0.003), Vector3(0, 0.665, 0.0235), "#efe6cc r0.7")
-	words("31 KEYS.  30 LOCKS.", 0.026, Vector3(0, 0.665, 0.0255), Color("7a2a22"), "typed")
+	words("31 KEYS", 0.026, Vector3(0, 0.665, 0.0255), Color("7a2a22"), "typed")
 	handle("Take a key", Vector3(0.96, 0.56, 0.08), Vector3(0, 0.33, 0.04), _on_use)
 
 
@@ -70,7 +70,7 @@ func _on_use(player: Player) -> void:
 	add_key(turned, which % 4, 1.4)
 	key.pose = Transform3D(Basis.IDENTITY, Vector3(0.17, -0.16, -0.42))
 	key.verb = "Read the tag"
-	var tag := TAGS[which % TAGS.size()]
+	var tag := TAGS[which]
 	key.on_use = func(by: Player) -> void: Captions.say(by, "The tag says: \"%s.\"" % tag.trim_suffix("."), 4.0)
 	key.tree_exited.connect(func() -> void:
 		if is_inside_tree() and key.is_queued_for_deletion() and held == which:

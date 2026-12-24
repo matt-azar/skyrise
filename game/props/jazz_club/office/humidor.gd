@@ -1,6 +1,6 @@
 class_name LullOfficeHumidor
 extends Prop
-## A cedar box of cigars that nobody may smoke. There were 25.
+## A cedar box of cigars.
 
 var open := false
 
@@ -27,13 +27,13 @@ func _ready() -> void:
 	var top := words("A. LULL", 0.014, Vector3(0, 0.0617, 0.1), Color("2a1c10"), "deco", _lid)
 	top.rotation.x = -PI / 2.0
 	box(Vector3(0.17, 0.0012, 0.08), Vector3(0, 0.0468, 0.1), "#efe6cc r0.8", _lid)
-	var card := words("24.\nThere were 25.", 0.022, Vector3(0, 0.0455, 0.1), Color("7a2a22"), "hand", _lid)
+	var card := words("For guests", 0.022, Vector3(0, 0.0455, 0.1), Color("7a2a22"), "hand", _lid)
 	card.rotation.x = PI / 2.0
 	_use = handle("", Vector3(0.3, 0.07, 0.22), Vector3(0, 0.1, 0), func(_by: Player) -> void:
 		open = not open
 		sound("jazz_office_click", Vector3(0, 0.1, 0), -8.0, 0.6)
 		_show(false))
-	_look = handle("Count the cigars", Vector3(0.26, 0.06, 0.17), Vector3(0, 0.12, 0.0), func(_by: Player) -> void: Captions.say(self, "Twenty-four. You count again. Twenty-four, and a smell of the twenty-fifth.", 4.0))
+	_look = handle("Count the cigars", Vector3(0.26, 0.06, 0.17), Vector3(0, 0.12, 0.0), func(_by: Player) -> void: Captions.say(self, "There are twenty-four cigars.", 4.0))
 	_show(true)
 
 

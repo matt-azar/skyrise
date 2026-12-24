@@ -23,7 +23,7 @@
      "gap": 10
     },
     {
-     "text": "Let it be known that",
+     "text": "The city certifies that",
      "center": true
     },
     {
@@ -36,7 +36,7 @@
      "center": true
     },
     {
-     "text": "may keep music, dancing and a reasonable quiet.",
+     "text": "is licensed for music, dancing and refreshments.",
      "center": true
     },
     {
@@ -51,12 +51,7 @@
      "gap": 14
     },
     {
-     "small": "Persons admitted: one hundred and twelve. The proprietor has written in the margin.",
-     "center": true
-    },
-    {
-     "hand": "Or so. -G.",
-     "color": "7a2a22",
+     "small": "Persons admitted: 112",
      "center": true
     }
    ]
@@ -73,11 +68,11 @@
   "pages": [
    [
     {
-     "title": "THE HOUSE, 1947",
+     "title": "THE HOUSE, JUNE 1947",
      "points": 56
     },
     {
-     "small": "Tickets by the roll. Heads by my own eye, from the periscope, twice. -A. Lull"
+     "small": "Tickets are counted from the roll at closing. Heads are counted from the periscope at midnight."
     },
     {
      "line": true
@@ -97,22 +92,22 @@
       [
        "Wed June 4",
        "71",
-       "72"
+       "71"
       ],
       [
        "Thu June 5",
        "80",
-       "81"
+       "80"
       ],
       [
        "Fri June 6",
        "112",
-       "113"
+       "112"
       ],
       [
        "Sat June 7",
        "112",
-       "113"
+       "112"
       ]
      ],
      "points": 30
@@ -121,7 +116,7 @@
      "gap": 8
     },
     {
-     "hand": "Doors locked. Counted again. 113."
+     "hand": "Tickets for the week: 471"
     }
    ],
    [
@@ -147,22 +142,22 @@
       [
        "Wed June 11",
        "64",
-       "65"
+       "64"
       ],
       [
        "Thu June 12",
        "79",
-       "80"
+       "79"
       ],
       [
        "Fri June 13",
        "40",
-       "41"
+       "40"
       ],
       [
        "Sat June 14",
        "112",
-       "113"
+       "112"
       ]
      ],
      "points": 30
@@ -171,11 +166,10 @@
      "gap": 8
     },
     {
-     "hand": "Tore up the roll and numbered every ticket myself."
+     "hand": "Tickets for the week: 383"
     },
     {
-     "hand": "Did not help.",
-     "color": "7a2a22"
+     "hand": "Friday was slow because of the storm."
     }
    ],
    [
@@ -201,22 +195,22 @@
       [
        "Wed June 18",
        "70",
-       "71"
+       "70"
       ],
       [
        "Thu June 19",
        "83",
-       "84"
+       "83"
       ],
       [
        "Fri June 20",
        "109",
-       "110"
+       "109"
       ],
       [
        "Sat June 21",
        "112",
-       "113"
+       "112"
       ]
      ],
      "points": 30
@@ -225,15 +219,12 @@
      "gap": 8
     },
     {
-     "hand": "Asked Dolly to count. She got the same and went home early."
-    },
-    {
-     "hand": "Asked Hatch. He got 114. He had counted himself."
+     "hand": "Tickets for the week: 465"
     }
    ],
    [
     {
-     "title": "Tonight",
+     "title": "Fourth week",
      "points": 56
     },
     {
@@ -247,26 +238,41 @@
        "Heads"
       ],
       [
-       "On the break",
-       "0",
-       "1"
+       "Tue June 24",
+       "90",
+       "91"
+      ],
+      [
+       "Wed June 25",
+       "68",
+       "68"
+      ],
+      [
+       "Thu June 26",
+       "85",
+       "85"
+      ],
+      [
+       "Fri June 27",
+       "107",
+       "107"
+      ],
+      [
+       "Sat June 28",
+       "112",
+       "112"
       ]
      ],
      "points": 30
     },
     {
-     "gap": 30
+     "gap": 8
     },
     {
-     "hand": "Everybody out for air at 1:47. House empty. Counted it to be sure."
+     "hand": "Tickets for the week: 462"
     },
     {
-     "gap": 10
-    },
-    {
-     "hand": "One.",
-     "color": "7a2a22",
-     "points": 90
+     "hand": "Tickets for June: 1,781"
     }
    ]
   ]
@@ -281,17 +287,12 @@
   "pages": [
    [
     {
-     "hand": "In case I forget again:",
+     "hand": "The safe, in order:",
      "points": 54
     },
     {
-     "hand": "KEYS. YEAR. FISH.",
-     "points": 84,
-     "color": "7a2a22"
-    },
-    {
-     "hand": "What it says, not what I say. -G.",
-     "points": 48
+     "hand": "The number of keys on the board. The year on the license. The weight of the fish.",
+     "points": 50
     }
    ]
   ]
@@ -307,7 +308,7 @@
   "pages": [
    [
     {
-     "hand": "Safe, for Dolly, because he WILL forget:",
+     "hand": "Safe combination:",
      "points": 54
     },
     {
@@ -316,8 +317,8 @@
      "points": 120
     },
     {
-     "hand": "There is nothing in it worth it. -D.",
-     "points": 48
+     "hand": "Please leave this card in the drawer. Dolly",
+     "points": 44
     }
    ]
   ]
@@ -339,46 +340,43 @@
      "line": true
     },
     {
-     "text": "VANE, Cornelius. Piano. On time. Wants a piano with no A in it."
+     "text": "VANE, Cornelius. Piano and leader. $75 a week."
     },
     {
-     "text": "ELLERY, \"Smoke.\" Tenor. Doesn't smoke. Never asked."
+     "text": "ELLERY, \"Smoke.\" Tenor saxophone. $55 a week."
     },
     {
-     "text": "HATCH, \"Little.\" Drums. Six foot four."
+     "text": "HATCH, \"Little.\" Drums. $55 a week."
     },
     {
-     "text": "ODOM, Pearl. Bass. Carries it herself. Offer help once only."
+     "text": "ODOM, Pearl. Bass. $55 a week."
     },
     {
-     "text": "MARSH, Teddy. Trumpet. Late 211 nights of 214."
+     "text": "MARSH, Teddy. Trumpet. $55 a week. Late on eleven nights in May."
     },
     {
      "gap": 10
     },
     {
-     "hand": "What happened the other three?"
+     "hand": "Speak to Teddy about the time."
     }
    ],
    [
     {
-     "title": "BAND, cont.",
-     "points": 60
+     "title": "Terms",
+     "points": 54
     },
     {
      "line": true
     },
     {
-     "text": "Clarinet: post vacant since spring. Do not advertise."
+     "text": "Six nights a week, nine o'clock to three. Closed on Mondays."
     },
     {
-     "text": "See: window, alley. Seems to have been filled."
+     "text": "Supper from the kitchen is included."
     },
     {
-     "gap": 14
-    },
-    {
-     "hand": "Pays no rent. Asks no wages. Best on the stand and he isn't on it."
+     "text": "One break of ten minutes in each set."
     }
    ]
   ]
@@ -400,28 +398,22 @@
      "line": true
     },
     {
+     "text": "April 14, 1947"
+    },
+    {
      "text": "Dear Mr. Lull,"
     },
     {
-     "text": "Our surveyor finds an alley on the forty-fourth floor. Our plans show offices."
+     "text": "Our surveyor found an alley on the forty-fourth floor, with a street lamp and running water. Our plans show offices there."
     },
     {
-     "text": "Kindly explain the alley."
+     "text": "Please send us your drawings of the alley."
     },
     {
      "gap": 10
     },
     {
-     "text": "For the Building,"
-    },
-    {
-     "text": "P. Gadge"
-    },
-    {
-     "gap": 14
-    },
-    {
-     "hand": "Told him it came with the lamp post."
+     "text": "P. Gadge, Building Office"
     }
    ],
    [
@@ -433,86 +425,22 @@
      "line": true
     },
     {
+     "text": "May 2, 1947"
+    },
+    {
      "text": "Dear Mr. Lull,"
     },
     {
-     "text": "Thank you for the drink. Our surveyor now recalls that there was always an alley."
+     "text": "Thank you for the drawings. The alley may stay. Please keep the drain and the fire escape clear."
     },
     {
-     "text": "He asks whether his umbrella was found."
+     "text": "Our surveyor left an umbrella with you. He will call for it this week."
     },
     {
      "gap": 10
     },
     {
-     "text": "P. Gadge"
-    },
-    {
-     "gap": 14
-    },
-    {
-     "hand": "It was. It rained on him. Indoors. He laughed till he sat down."
-    }
-   ]
-  ]
- },
- "tuesdays": {
-  "name": "the file marked Tuesdays",
-  "style": "typed",
-  "size": [
-   0.21,
-   0.28
-  ],
-  "pages": [
-   [
-    {
-     "title": "TUESDAYS",
-     "points": 60
-    },
-    {
-     "line": true
-    },
-    {
-     "text": "3 June. Table 9 paid, tipped, left. Nobody was seated at 9."
-    },
-    {
-     "text": "10 June. Somebody requested \"The Lull.\" Vane played it. No one had asked out loud."
-    },
-    {
-     "text": "17 June. Hat check: 88 hats in, 89 out."
-    },
-    {
-     "text": "24 June. Raining in the alley. Valve was off."
-    },
-    {
-     "gap": 12
-    },
-    {
-     "hand": "It's a good crowd, Tuesdays. Quiet."
-    }
-   ],
-   [
-    {
-     "title": "Rules, Tuesdays",
-     "points": 54
-    },
-    {
-     "line": true
-    },
-    {
-     "text": "1. Leave table 9 its lamp."
-    },
-    {
-     "text": "2. Count, but don't point."
-    },
-    {
-     "text": "3. If someone thanks you and there's no one there, say \"Any time.\""
-    },
-    {
-     "gap": 14
-    },
-    {
-     "hand": "Any time. -G."
+     "text": "P. Gadge, Building Office"
     }
    ]
   ]
@@ -527,7 +455,7 @@
   "pages": [
    [
     {
-     "title": "PAID",
+     "title": "PAID, JUNE",
      "points": 60
     },
     {
@@ -540,10 +468,7 @@
      "text": "Reeds, 1 doz .......... $2.75"
     },
     {
-     "text": "Bulbs for stars, 60 ... $6.00"
-    },
-    {
-     "text": "Sardines, 1 case ...... $4.10"
+     "text": "Bulbs, 60 ............. $6.00"
     },
     {
      "text": "Sardines, 1 case ...... $4.10"
@@ -552,38 +477,7 @@
      "text": "Piano tuned ........... $5.00"
     },
     {
-     "text": "Piano un-tuned (Vane) . $5.00"
-    },
-    {
      "stamp": "PAID"
-    },
-    {
-     "hand": "Who is eating the sardines?"
-    }
-   ]
-  ]
- },
- "extra": {
-  "name": "envelope",
-  "style": "letter",
-  "size": [
-   0.2,
-   0.12
-  ],
-  "paper": "d9b98a",
-  "pages": [
-   [
-    {
-     "title": "Tuesdays",
-     "points": 70
-    },
-    {
-     "hand": "One ticket left in the drawer every Tuesday, after the last one's sold. Paid for. Never short.",
-     "points": 50
-    },
-    {
-     "hand": "Kept them all. 41 so far. Whoever you are, you're good for it.",
-     "points": 50
     }
    ]
   ]
@@ -598,15 +492,11 @@
   "pages": [
    [
     {
-     "hand": "Gus. Go home.",
-     "points": 70
+     "hand": "Gus, please sleep at home tonight. I will lock up.",
+     "points": 56
     },
     {
-     "hand": "You HAVE a home. It has a bed in it.",
-     "points": 52
-    },
-    {
-     "hand": "-Dolly",
+     "hand": "Dolly",
      "points": 52,
      "color": "7a2a22"
     }
@@ -623,8 +513,8 @@
   "pages": [
    [
     {
-     "hand": "Tuesdays: order extra ice, one extra glass.",
-     "points": 62
+     "hand": "Payday is the 1st and the 15th. Ice comes on Tuesday and Friday.",
+     "points": 58
     }
    ]
   ]
@@ -639,12 +529,8 @@
   "pages": [
    [
     {
-     "hand": "Rye, ginger, water.",
-     "points": 64
-    },
-    {
-     "hand": "The water is for the plant.",
-     "points": 56
+     "hand": "Please use the water for the plant.",
+     "points": 60
     }
    ]
   ]
@@ -661,21 +547,73 @@
   "pages": [
    [
     {
-     "title": "ONE TOO MANY",
+     "title": "TO ORDER",
      "center": true
     },
     {
      "line": true
     },
     {
-     "text": "Heads, every night.\nKeys, since March.\nCups on the back bar.\nBows after the last tune.\nChairs on the stand."
+     "text": "Highball glasses, 4 dozen\nCoasters, 500\nBulbs for the alley, 60\nSardines, 1 case\nTicket rolls, 3"
+    }
+   ]
+  ]
+ },
+ "staff": {
+  "name": "the staff file",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "STAFF",
+     "points": 60
     },
     {
-     "gap": 10
+     "line": true
     },
     {
-     "hand": "Not the sardines. Always one short of sardines. -G.",
-     "color": "7a2a22"
+     "text": "PREWITT, Dolly. Hat check. Off on Mondays and the first Sunday."
+    },
+    {
+     "text": "KANE, Birdie. Photographs. Keeps half of each sale."
+    },
+    {
+     "text": "TIBBS, Mrs. Kitchen. Starts at four."
+    },
+    {
+     "text": "SAL. Bar. Starts at six."
+    },
+    {
+     "text": "FENN, Otis. Stage door, and repairs in the alley."
+    }
+   ]
+  ]
+ },
+ "christmas": {
+  "name": "envelope",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.12
+  ],
+  "paper": "d9b98a",
+  "pages": [
+   [
+    {
+     "title": "Christmas money",
+     "points": 64
+    },
+    {
+     "hand": "$25 each for Vane, Ellery, Hatch, Odom and Marsh.",
+     "points": 50
+    },
+    {
+     "hand": "To be paid on December 20.",
+     "points": 50
     }
    ]
   ]

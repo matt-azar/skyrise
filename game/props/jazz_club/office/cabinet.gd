@@ -1,10 +1,10 @@
 class_name LullOfficeCabinet
 extends Prop
-## A filing cabinet with four drawers. One is open at a time, or the whole thing tips.
+## A filing cabinet with four drawers. One is open at a time.
 
 const DRAWERS: Dictionary[String, Array] = {
-	"people": [["BAND", "jazz_office/band"], ["LANDLORD", "jazz_office/landlord"], ["TUESDAYS", "jazz_office/tuesdays"], ["HATS, LOST", "One bowler. One beret. One very small top hat, with teeth marks."]],
-	"money": [["PAID", "jazz_office/paid"], ["UNPAID", "Empty. He is proud of this one."], ["COMBINATION", "jazz_office/plain"], ["LUNCH", "Half a pastrami on rye, filed under L."]],
+	"people": [["BAND", "jazz_office/band"], ["LANDLORD", "jazz_office/landlord"], ["STAFF", "jazz_office/staff"], ["HATS, LOST", "One bowler hat, left here in May."]],
+	"money": [["PAID", "jazz_office/paid"], ["UNPAID", "There are no unpaid bills."], ["COMBINATION", "jazz_office/plain"], ["LUNCH", "Half a pastrami sandwich."]],
 }
 const OUT := 0.36
 
@@ -44,7 +44,6 @@ func _ready() -> void:
 				rounded(Vector3(0.12, 0.02, 0.09), 0.008, Vector3(0, -0.108 + layer * 0.02, -0.14), ["#8a5a34 r0.95", "#a04a40 r0.7", "#8a5a34 r0.95"][layer], drawer)
 		elif String(DRAWERS[which][i][0]) == "HATS, LOST":
 			lathe([Vector2(0.06, 0.0), Vector2(0.1, 0.004), Vector2(0.105, 0.012), Vector2(0.07, 0.01), Vector2(0.066, 0.05), Vector2(0.03, 0.08), Vector2(0, 0.082)], Vector3(-0.06, -0.12, -0.2), "#17151a r0.8", drawer)
-			lathe([Vector2(0.024, 0.0), Vector2(0.036, 0.002), Vector2(0.024, 0.004), Vector2(0.026, 0.05), Vector2(0, 0.05)], Vector3(0.1, -0.12, -0.1), "#17151a r0.5", drawer)
 		_drawers.append(drawer)
 		_pulls.append(handle("", Vector3(0.43, 0.29, 0.06), Vector3(0, 0, 0.03), func(_by: Player) -> void: slide(i), drawer))
 		var inside := String(DRAWERS[which][i][1])

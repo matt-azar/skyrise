@@ -17,4 +17,4 @@ func _ready() -> void:
 		box(Vector3(hand[1], float(hand[0]) + 0.02, 0.0015), Vector3(0, float(hand[0]) / 2.0 - 0.01, 0), "#141210 r0.4", arm)
 	cylinder(0.008, 0.006, Vector3(0, 0, 0.005), "#b8924e r0.32 m0.9", face).rotation.x = PI / 2.0
 	words("LEDBETTER", 0.009, Vector3(0, 0.05, 0.0005), Color("4a4640"), "serif", face)
-	handle("Look at the clock", Vector3(0.36, 0.36, 0.1), Vector3(0, 0, 0.03), func(_by: Player) -> void: Captions.say(self, "One forty-seven. It is ticking. It just isn't going anywhere."))
+	handle("Look at the clock", Vector3(0.36, 0.36, 0.1), Vector3(0, 0, 0.03), func(_by: Player) -> void: Captions.say(self, "It is 1:47."))

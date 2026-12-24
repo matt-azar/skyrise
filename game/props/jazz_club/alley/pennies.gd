@@ -9,11 +9,11 @@ const LINE := 2.45
 const COINS := 5
 const RADIUS := 0.0145
 const THICK := 0.0028
-const HINT := "[A] [D]  Aim      Hold [Space]  Swing, and let go      [Esc]  Pocket them"
+const HINT := "[A] [D]  Aim      Hold [Space]  Swing, then let go to throw      [Esc]  Stop"
 const FROM := Vector3(0.12, 0.95, LINE + 0.12)
 const WALL := 0.004
 const LEANING := 0.0
-const BOARD: Array[Array] = [["Ivy", 0.0], ["Hatch", 0.625], ["Smoke", 1.125], ["Otis", 2.5]]
+const BOARD: Array[Array] = [["Ivy", 0.25], ["Hatch", 0.625], ["Smoke", 1.125], ["Otis", 2.5]]
 
 
 class Penny extends RefCounted:
@@ -94,7 +94,7 @@ func _write() -> void:
 	var rows := BOARD.duplicate()
 	if best >= 0.0:
 		rows.append(["You", best])
-		rows.sort_custom(func(a: Array, c: Array) -> bool: return float(a[1]) < float(c[1]) or (a[1] == c[1] and a[0] == "Ivy"))
+		rows.sort_custom(func(a: Array, c: Array) -> bool: return float(a[1]) < float(c[1]))
 	var text := ""
 	for row: Array in rows:
 		text += "%s   %s\n" % [row[0], inches(row[1])]
@@ -239,7 +239,7 @@ func _judge() -> void:
 		best = nearest
 		_write()
 		sound("bowling_chalk", Vector3(0, 1.6, 0.05), -8.0)
-	Captions.say(self, ("A leaner. The bricks don't know what to say." if nearest <= 0.01 else "Nearest: %s%s" % [inches(nearest), "  Your best. It is on the wall." if better else ""]), 3.0)
+	Captions.say(self, ("It leans on the wall. Nothing can beat that." if nearest <= 0.01 else "Nearest: %s%s" % [inches(nearest), "  Your best so far." if better else ""]), 3.0)
 	fact("jazz_alley_pennies")
 
 

@@ -3510,7 +3510,6 @@ art/textures/jazz_alley/on_wet.png,"The neon sign as puddles show it, drawn by t
 art/textures/jazz_alley/skyline.webp,"A painted flat of rooftops, drawn by tools/jazz_club/alley_art.py",Made for Skyrise,Skyrise,Own work
 art/textures/jazz_alley/on_bricks.webp,"A painted advertisement for an invented brand, drawn by tools/jazz_club/alley_art.py",Made for Skyrise,Skyrise,Own work
 art/models/jazz_alley_cat/,"A cat, modeled by tools/jazz_club/alley_cat.py",Made for Skyrise,Skyrise,Own work
-art/sounds/jazz_alley_applause.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
 art/sounds/jazz_alley_bell.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
 art/sounds/jazz_alley_bike_bell.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
 art/sounds/jazz_alley_bite.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
@@ -3538,13 +3537,6 @@ art/sounds/jazz_alley_strike.ogg,Made by tools/audio/jazz_alley.py,Made for Skyr
 art/sounds/jazz_alley_tap.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
 art/sounds/jazz_alley_tear.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
 art/sounds/jazz_alley_tin.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
-art/sounds/jazz_alley_window_55.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
-art/sounds/jazz_alley_window_59.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
-art/sounds/jazz_alley_window_63.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
-art/sounds/jazz_alley_window_67.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
-art/sounds/jazz_alley_window_71.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
-art/sounds/jazz_alley_window_75.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
-art/sounds/jazz_alley_window_79.ogg,Made by tools/audio/jazz_alley.py,Made for Skyrise,Skyrise,Own work
 art/sounds/jazz_office_bolt.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
 art/sounds/jazz_office_buzz.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work
 art/sounds/jazz_office_click.ogg,Made by tools/audio/jazz_office.py,Made for Skyrise,Skyrise,Own work

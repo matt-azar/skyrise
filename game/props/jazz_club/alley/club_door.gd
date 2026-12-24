@@ -1,19 +1,14 @@
 class_name LullAlleyDoor
 extends Prop
 ## The back door of another club. It stays shut, and lets a little music out. Lean on it to hear
-## more. Knock, and the band stops, the slot opens, and somebody thinks better of it.
+## more. Knock, and the slot in it opens
+## for a moment.
 
 const SLOT := Vector3(0, 1.58, 0.1)
-const REPLIES: Dictionary[String, Array] = {
-	"canary": ["(The slot opens. A smell of onions and varnish. It shuts.)", "(The piano waits, one finger held up.)", "(Somebody laughs, and says it is only the alley.)"],
-	"perdita": ["(Warm air, and a great many flowers. The slot shuts.)", "(The maracas go on alone for a bar, embarrassed.)", "(A chair is moved so that nobody has to get up.)"],
-	"stair": ["(Six stairs go down. The light is on the seventh.)", "(The guitar finishes its sentence first.)", "(A match is struck, a long way below. The slot shuts.)"],
-}
 
 @export var title := "CLUB"
 @export var tune := "canary"
 @export var tint := "#ffe08a"
-@export_enum("canary", "perdita", "stair") var knock := "canary"
 
 var knocks := 0
 
@@ -22,7 +17,6 @@ var _station: PropStation
 var _slide: Node3D
 var _light: MeshInstance3D
 var _busy := false
-var _duck := 0.0
 var _close := 0.0
 
 
@@ -63,7 +57,7 @@ func _look() -> void:
 
 func _process(delta: float) -> void:
 	_close = move_toward(_close, 1.0 if _station.in_use() else 0.0, delta * 1.6)
-	_music.volume_db = -13.0 + 12.0 * _close - _duck
+	_music.volume_db = -13.0 + 12.0 * _close
 
 
 func rap() -> void:
@@ -75,19 +69,13 @@ func rap() -> void:
 	fact("jazz_alley_knock:" + tune)
 	var talk := create_tween()
 	talk.tween_interval(0.7)
-	talk.tween_property(self, ^"_duck", 50.0, 0.12)
 	talk.tween_interval(1.3)
 	talk.tween_callback(func() -> void:
 		sound("jazz_alley_slot", SLOT, -5.0)
 		_light.visible = true)
 	talk.tween_property(_slide, ^"position:x", 0.23, 0.16)
-	talk.tween_callback(func() -> void:
-		var lines: Array = REPLIES[knock]
-		Captions.say(self, lines[(knocks - 1) % lines.size()], 3.5))
 	talk.tween_interval(2.6)
 	talk.tween_callback(func() -> void: sound("jazz_alley_slot", SLOT, -5.0, 0.9))
 	talk.tween_property(_slide, ^"position:x", 0.0, 0.12)
 	talk.tween_callback(func() -> void: _light.visible = false)
-	talk.tween_interval(0.8)
-	talk.tween_property(self, ^"_duck", 0.0, 0.25)
 	talk.tween_callback(func() -> void: _busy = false)

@@ -1,5 +1,5 @@
 class_name LullOfficeFish
-## A mounted lake trout, built from its outline: 19 pounds, or 22 if you ask Gus.
+## A mounted lake trout, built from its outline: 19 pounds.
 
 ## Along its length from nose to tail: [where, half its height, half its width, how high the middle is].
 const RIBS: Array[Array] = [[-0.38, 0.004, 0.004, -0.004], [-0.365, 0.017, 0.013, -0.004], [-0.335, 0.032, 0.022, -0.002], [-0.29, 0.05, 0.032, 0.0], [-0.23, 0.068, 0.04, 0.002], [-0.15, 0.083, 0.045, 0.003], [-0.06, 0.088, 0.045, 0.003],

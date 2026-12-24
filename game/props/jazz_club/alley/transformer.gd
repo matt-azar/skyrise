@@ -29,7 +29,7 @@ func _ready() -> void:
 	var inside := pivot(Vector3(-0.3, 0, 0), _door)
 	inside.rotation.y = PI
 	box(Vector3(0.46, 0.5, 0.002), Vector3(0, 0, 0.001), "#e4d8b8 r0.8", inside)
-	words("DARK LETTER?\nTouch the lamp to its post.\nLamp dark: the fuse.\nLamp lit: the tube.\nMain switch OFF before you\nput a hand in here. - Otis", 0.03, Vector3(0, 0.02, 0.0035), Color("2a3560"), "hand", inside)
+	words("IF A LETTER IS DARK\nTouch the lamp to its post.\nIf the lamp stays dark,\nchange the fuse. If it lights,\nchange the letter. Turn the\nmain switch off first. - Otis", 0.03, Vector3(0, 0.02, 0.0035), Color("2a3560"), "hand", inside)
 	for i: int in 8:
 		var x := _x(i)
 		cylinder(0.014, 0.03, Vector3(x, ROW, 0.185), "#e9e2d0 r0.25").rotation.x = PI / 2.0
@@ -116,13 +116,13 @@ func test() -> void:
 	touch.tween_property(_probe, ^"position", Vector3(_x(at), ROW - 0.09, 0.24), 0.1)
 	touch.tween_callback(func() -> void: _busy = false)
 	if sign_ == null or not sign_.main:
-		Captions.say(self, "Nothing anywhere. The main switch is off.")
+		Captions.say(self, "The lamp stays dark. The main switch is off.")
 	elif not live:
-		Captions.say(self, "The lamp stays dark. No current gets this far.")
+		Captions.say(self, "The lamp stays dark. This fuse is blown.")
 	elif not sign_.is_lit(at):
-		Captions.say(self, "The lamp lights. There is current, and still no letter.")
+		Captions.say(self, "The lamp lights. The fuse is good, so the letter is broken.")
 	else:
-		Captions.say(self, "The lamp lights. This one is fine.")
+		Captions.say(self, "The lamp lights. This letter works.")
 
 
 func change_fuse() -> void:
@@ -131,7 +131,7 @@ func change_fuse() -> void:
 		return
 	if sign_.main:
 		sound("jazz_alley_bite", Vector3(_x(at), ROW, 0.2), -8.0)
-		Captions.say(self, "It bites. The main switch goes off first.")
+		Captions.say(self, "Turn off the main switch first.")
 		return
 	_busy = true
 	var was_bad := at == LullAlleySign.BAD and not sign_.fuse_good
@@ -151,7 +151,7 @@ func change_fuse() -> void:
 	swap.tween_callback(func() -> void:
 		sound("click", fuse.position, -10.0)
 		_busy = false)
-	Captions.say(self, "The old one is black inside. A fresh one snaps in." if was_bad else "A good fuse for a good fuse.")
+	Captions.say(self, "You replace the blown fuse." if was_bad else "This fuse was still good.")
 
 
 func throw_main() -> void:
@@ -165,6 +165,6 @@ func throw_main() -> void:
 	if not sign_.main:
 		return
 	if sign_.is_whole():
-		Captions.say(self, "THE LULL. All of it.")
+		Captions.say(self, "Every letter is lit.")
 	elif sign_.is_live(LullAlleySign.BAD):
-		Captions.say(self, "The last L tries, and dies. The glass must be cracked.", 5.0)
+		Captions.say(self, "The last L flickers and goes out. It needs a new letter.", 5.0)

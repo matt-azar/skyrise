@@ -7,12 +7,7 @@
   },
   "operator_wrong": {
    "voice": "bf_emma",
-   "text": "That exchange has gone home, dear. Try the time, or the landlord.",
-   "effect": "phone"
-  },
-  "operator_who": {
-   "voice": "bf_emma",
-   "text": "The Lull? I have a dozen calls holding for the Lull. They're all just listening.",
+   "text": "That line does not answer. You can dial one for the time, or two for the building office.",
    "effect": "phone"
   },
   "time_1": {
@@ -20,62 +15,40 @@
    "text": "At the tone, the time will be one forty-seven.",
    "effect": "phone"
   },
-  "time_2": {
-   "voice": "bf_emma",
-   "text": "At the tone, the time will be one forty-seven, and we're in no hurry.",
-   "effect": "phone",
-   "speed": 0.95
-  },
   "landlord_1": {
    "voice": "bm_lewis",
-   "text": "Gadge, for the Building. Is this about the alley?",
+   "text": "Building office, Gadge speaking. The inspector will look at your alley on Thursday at ten.",
    "effect": "phone"
   },
   "landlord_2": {
    "voice": "bm_lewis",
-   "text": "No? Good. As far as I'm concerned it's an office with a great deal of weather.",
+   "text": "This is Gadge. We received your rent for June. The receipt is in the mail.",
    "effect": "phone"
   },
   "landlord_3": {
    "voice": "bm_lewis",
-   "text": "Rent's paid, by the way. It's always paid a night early. I wish you'd tell Mr. Lull I notice.",
+   "text": "This is Gadge. The water will be off on Monday morning, from eight until noon.",
    "effect": "phone"
   },
   "memo_1": {
    "voice": "bm_george",
-   "text": "Memo. Forty-one glasses out, forty-two back. I'm not complaining. I'd just like to know whose.",
+   "text": "Memo. The bar is short of highball glasses. Order four dozen.",
    "effect": "tape"
   },
   "memo_2": {
    "voice": "bm_george",
-   "text": "Memo. Vane has asked again about the note A. I've told him we'll have it looked at.",
+   "text": "Memo. Mr. Vane says the A above middle C sticks on the stage piano. Call the tuner before Friday.",
    "effect": "tape"
   },
   "memo_3": {
    "voice": "bm_george",
-   "text": "Memo. Counted the stairs down to the street. Counted them back up. There's one that only goes up.",
+   "text": "Memo. We replaced sixty bulbs in the alley this month. Ask for a better price.",
    "effect": "tape"
   },
   "memo_4": {
    "voice": "bm_george",
-   "text": "Memo. Everyone's stepped out for air. First time I've ever heard this place with nobody in it. It isn't as quiet as you'd think.",
-   "effect": "tape",
-   "speed": 0.95
-  },
-  "room_bar": {
-   "voice": "am_adam",
-   "text": "Somebody left a glass in the sink. It's polished. I didn't polish it.",
-   "effect": "speaker"
-  },
-  "room_kitchen": {
-   "voice": "af_sarah",
-   "text": "If that's you, Gus, the answer is no, and it's on the counter under a plate.",
-   "effect": "speaker"
-  },
-  "room_shop": {
-   "voice": "am_onyx",
-   "text": "Records and repairs. No, sir. No music here.",
-   "effect": "speaker"
+   "text": "Memo. Dolly is off on Monday. Ask Birdie to take the hat check.",
+   "effect": "tape"
   }
  }
 }

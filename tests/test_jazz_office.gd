@@ -55,10 +55,10 @@ func test_jazz_office_safe() -> void:
 	await wait_until(func() -> bool: return safe.is_open and game.player.station == null, 4.0, "the safe opening")
 	await physics_frames(70)
 	await use(find(safe, "Look in the safe"), "the inside")
-	check(safe.has_node("Extra") and (safe.get_node("Extra") as Document).enabled, "the envelope can be read")
+	check(safe.has_node("Christmas") and (safe.get_node("Christmas") as Document).enabled, "the envelope can be read")
 	saved(safe)
 	safe.restore([false, false])
-	check(not (safe.get_node("Extra") as Document).enabled, "a shut safe hides the envelope")
+	check(not (safe.get_node("Christmas") as Document).enabled, "a shut safe hides the envelope")
 
 
 ## The combination can be worked out: each part of it is somewhere in the room.
@@ -66,7 +66,7 @@ func test_jazz_office_clues() -> void:
 	var keys := await enter("OfficeKeys") as LullOfficeKeys
 	equal(keys._keys.size(), LullOfficeSafe.NUMBERS[0], "keys on the board")
 	check(JSON.stringify(Document.find("jazz_office/licence")).contains("19%d" % LullOfficeSafe.NUMBERS[1]), "the year is on the license")
-	check(JSON.stringify(Document.find("jazz_office/plain")).contains("31 - 28 - 19"), "Dolly's card has it all")
+	check(JSON.stringify(Document.find("jazz_office/plain")).contains("31 - 28 - 19"), "the card has it all")
 	await stand(18.75, -4.9)
 	await use(find(keys, "Take a key"), "the key board")
 	check(Hands.has(keys, "jazz_key"), "a key in hand")
@@ -83,7 +83,7 @@ func test_jazz_office_books() -> void:
 	for page: Array in Document.find("jazz_office/count").pages:
 		for block: Dictionary in page:
 			for row: Array in (block.get("columns", []) as Array).slice(1):
-				equal(int(row[2]), int(row[1]) + 1, "heads on " + row[0])
+				equal(int(row[2]), int(row[1]) + (1 if String(row[0]).begins_with("Tue") else 0), "heads on " + row[0])
 	game.player.station.leave()
 	await physics_frames(30)
 	var adder := await enter("OfficeAdder") as LullOfficeAdder
@@ -94,14 +94,12 @@ func test_jazz_office_books() -> void:
 	adder.pull(1)
 	equal(adder.total, 50, "the sum")
 	adder.print_total()
-	equal(adder.tape[-1], "51 *", "the printed total")
+	equal(adder.tape[-1], "50 *", "the printed total")
 	saved(adder)
 	var tally := await enter("OfficeTally") as LullOfficeTally
 	var was := tally.count
 	tally.click()
 	equal(tally.count, was + 1, "a click")
-	await stand(17.4, 6.0) # Out of the room.
-	await wait_until(func() -> bool: return tally.count == was + 2, 12.0, "one more, when nobody looks")
 	saved(tally)
 
 
@@ -141,7 +139,7 @@ func test_jazz_office_machines() -> void:
 	equal(intercom._on, -1, "the intercom is off")
 	var scope := await enter("OfficePeriscope") as LullOfficePeriscope
 	await stand(16.5, -3.55)
-	await use(find(scope, "Count the house"), "the periscope")
+	await use(find(scope, "Look through"), "the periscope")
 	for i: int in LullOfficePeriscope.ENDS.size():
 		scope.next_end()
 		await physics_frames(5)
@@ -169,7 +167,7 @@ func test_jazz_office_things() -> void:
 	var cabinet := await enter("OfficeCabinet2") as LullOfficeCabinet
 	cabinet.restore(-1)
 	await stand(16.35, -5.14)
-	await use(find(cabinet, "Tuesdays"), "the Tuesdays drawer")
+	await use(find(cabinet, "Staff"), "the staff drawer")
 	equal(cabinet.open, 2, "the drawer that is open")
 	var pillow := await enter("OfficeCouch") as LullOfficeCouch
 	pillow.restore(false)

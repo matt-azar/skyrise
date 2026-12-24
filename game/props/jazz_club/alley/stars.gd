@@ -65,7 +65,7 @@ func _ready() -> void:
 
 func _show(now: bool, instant := false) -> void:
 	on = now
-	_switch.prompt = "Put out the stars" if on else "Light the stars"
+	_switch.prompt = "Turn off the stars" if on else "Turn on the stars"
 	_bulbs.material_override = Blocks.material(WARM if on else COLD)
 	LullAlleyPuddle.tell(self, &"stars", 1.0 if on else 0.0)
 	var turned := 0.0 if on else 2.3

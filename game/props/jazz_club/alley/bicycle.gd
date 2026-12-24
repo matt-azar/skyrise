@@ -30,7 +30,7 @@ func _ready() -> void:
 		var plate := pivot(Vector3(0.165, 0.625, side * 0.0075))
 		plate.rotation.y = 0.0 if side > 0.0 else PI
 		words("QUILL & DAUGHTER", 0.036, Vector3.ZERO, Color("e6dabd"), "sign", plate)
-		words("Deliveries, however late", 0.026, Vector3(-0.0, -0.05, 0), Color("d9a05f"), "script", plate)
+		words("Deliveries", 0.026, Vector3(-0.0, -0.05, 0), Color("d9a05f"), "script", plate)
 	var bell := pivot(Vector3(0.35, 1.02, 0.14))
 	part(Shapes.lathe(PackedVector2Array([Vector2(0.026, 0), Vector2(0.024, 0.012), Vector2(0.014, 0.022), Vector2(0.0, 0.025)]), Blocks.material("#c9c8c4 r0.2 m1"), 18), Vector3.ZERO, bell)
 	handle("Ring the bell", Vector3(0.14, 0.12, 0.14), Vector3(0.35, 1.03, 0.14), func(_by: Player) -> void:
@@ -44,7 +44,7 @@ func _ready() -> void:
 		if not _tick.playing:
 			_tick.play())
 	handle("Read the label", Vector3(0.24, 0.1, 0.24), Vector3(0.6, 1.0, 0.03), func(_by: Player) -> void:
-		Captions.say(self, "\"The Lull, 44th floor. Ring at the back. Mind the stairs, all of them.\"", 5.0))
+		Captions.say(self, "\"The Lull, 44th floor. Please deliver to the stage door.\"", 5.0))
 	_tick = loop("loop_jazz_alley_freewheel", HUB, -14.0, 7.0)
 	set_process(false)
 

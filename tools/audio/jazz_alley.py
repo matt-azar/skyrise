@@ -76,7 +76,7 @@ def loop_jazz_alley_door_stair():
     return through_a_door(x, 1300, .8)
 
 
-# --- Horns, held as long as a breath. The window's has the alley in it.
+# --- Horns, held as long as a breath.
 
 def blown(note, seconds=3.4):
     f, t = hertz(note), times(seconds)
@@ -96,7 +96,6 @@ def blown(note, seconds=3.4):
 
 for _note in range(55, 80, 4):
     globals()[f"jazz_alley_cornet_{_note}"] = lambda n=_note: blown(n)
-    globals()[f"jazz_alley_window_{_note}"] = lambda n=_note: band(room(clarinet(n, 3.2, 0.8), 1.8, 0.7, 2600)[: int(3.4 * RATE)], 180, 2600) * np.minimum(np.linspace(14, 0, int(3.4 * RATE)), 1)
 
 
 # --- Weather and pipes
@@ -242,12 +241,6 @@ def jazz_alley_slot():
 def loop_jazz_alley_perk():
     glug = lambda: decay(sine(slide(dice.uniform(180, 260), dice.uniform(420, 620), .11, .7), .11), .07, .015)
     return seamless(mix(4.5, (0, band(noise(4.5), 1500, 6000), .03), *[(dice.uniform(0, 4.2), glug(), dice.uniform(.3, 1)) for _ in range(34)]), .4)
-
-
-def jazz_alley_applause():
-    """One person, a palm on a window sill."""
-    pat = lambda: both(decay(sine(slide(170, 95, .1), .1), .05), decay(band(noise(.05), 500, 2600), .015) * .7)
-    return band(room(mix(1.6, *[(t, pat(), .7 + .3 * (i % 2)) for i, t in enumerate((0, .2, .4, .58, .77, 1.0))]), 1.6, .6), 90, 2600)
 
 
 def jazz_alley_tap():

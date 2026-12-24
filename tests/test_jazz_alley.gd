@@ -63,7 +63,7 @@ func test_jazz_alley_sign() -> void:
 	box.throw_main()
 	await wait_until(func() -> bool: return sign_.is_whole(), 3.0, "the whole sign")
 	var kept: Variant = sign_.capture()
-	sign_.restore({"main": true, "fuse": false, "tube": false})
+	sign_.restore([true, false, false])
 	sign_.restore(JSON.parse_string(JSON.stringify(kept)))
 	check(sign_.is_whole(), "a mended sign stays mended")
 
@@ -97,18 +97,18 @@ func test_jazz_alley_cornet() -> void:
 	var horn := await enter("AlleyCornet") as LullAlleyCornet
 	await stand(horn, Vector3(0, 0, 1.0))
 	await use(find(horn, "cornet"), "the cornet")
-	for which: int in [0, 2, 4]:
+	horn.blow(4)
+	equal(horn.at, 0, "a wrong note does not move the music on")
+	for which: int in horn._tune.duplicate():
+		equal(which, horn._tune[horn.at], "the note that is marked")
 		horn.blow(which)
-		await physics_frames(20)
+		await physics_frames(4)
 		horn._let_go()
-		await physics_frames(8)
-	await wait_until(func() -> bool: return horn.turns == 1, 5.0, "an answer from the window")
-	var phrase: Array = [[58, 0.0, 0.3], [63, 0.4, 0.5]]
-	equal(LullAlleyCornet.changed(phrase, 0), phrase, "the first answer is note for note")
-	check(LullAlleyCornet.changed(phrase, 1) != phrase, "the second has an idea")
-	for turn: int in 10:
-		for sung: Array in LullAlleyCornet.changed(phrase, turn):
-			check(LullAlleyCornet.NOTES.has(int(sung[0])), "the window stays in the scale")
+	equal(horn.times, 1, "the whole tune")
+	var kept: Variant = horn.capture()
+	horn.restore(0)
+	horn.restore(JSON.parse_string(JSON.stringify(kept)))
+	equal(horn.times, 1, "it is kept")
 	game.player.station.leave()
 	await physics_frames(60)
 

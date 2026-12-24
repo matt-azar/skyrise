@@ -1,6 +1,6 @@
 class_name LullOfficeCount
 extends Prop
-## The count of the house, night by night: tickets sold, and heads. The heads are always one more.
+## The count of the house, night by night: tickets sold, and heads.
 
 
 func _ready() -> void:

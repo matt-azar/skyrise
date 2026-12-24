@@ -28,8 +28,8 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		tube([Vector3(side * 0.06, -0.1, 0), Vector3(side * 0.19, -0.13, 0.01)], 0.009, brass, _tube)
 		cylinder(0.016, 0.1, Vector3(side * 0.2, -0.132, 0.01), "#4a2a18 r0.5", _tube).rotation.z = PI / 2.0
-	words("COUNT TWICE", 0.014, Vector3(0, 0.12, 0.066), Color("2a1c10"), "sign", _tube).visibility_range_end = 4.0
-	_station = station("Count the house", "[Mouse] [WASD]  Look      [Space]  The next room      [Esc]  Step back", Vector3(0.5, 0.5, 0.3), Vector3(0, 1.45, 0.06), EYE, Vector3(0, 1.5, 0))
+	words("LEDBETTER", 0.014, Vector3(0, 0.12, 0.066), Color("2a1c10"), "sign", _tube).visibility_range_end = 4.0
+	_station = station("Look through the periscope", "[Mouse] [WASD]  Look      [Space]  The next room      [Esc]  Step back", Vector3(0.5, 0.5, 0.3), Vector3(0, 1.45, 0.06), EYE, Vector3(0, 1.5, 0))
 	_station.field_of_view = 44.0
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
@@ -89,4 +89,3 @@ func _place() -> void:
 	_tube.rotation.y = _look.x * 0.4
 	if _eyepiece != null:
 		_eyepiece.left.text = ENDS[end][0]
-		_eyepiece.right.text = "TICKETS  0\nHEADS  1"

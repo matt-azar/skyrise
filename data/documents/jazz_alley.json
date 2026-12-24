@@ -1,46 +1,170 @@
 {
-  "no_musicians": {
-    "name": "notice", "style": "plain", "size": [0.3, 0.36], "paper": "e4dcc4",
-    "pages": [[
-      { "title": "NOTICE", "center": true, "points": 90 }, { "line": true },
-      { "text": "No musicians on the fire escape.", "center": true, "points": 46 }, { "gap": 6 },
-      { "small": "A. Lull, Prop.", "center": true }, { "gap": 14 },
-      { "hand": "What about bass players?", "color": "25356b" },
-      { "hand": "NO MUSICIANS. -G.L.", "color": "7a2a22" }
-    ]]
-  },
-  "across_the_way": {
-    "name": "note", "style": "note", "size": [0.15, 0.2], "paper": "efe6cc",
-    "pages": [[
-      { "hand": "The clarinet across the way:", "points": 58 }, { "gap": 6 },
-      { "hand": "1. Never starts.", "points": 54 }, { "hand": "2. Always answers.", "points": 54 }, { "hand": "3. First time, plays you back exactly. After that it gets ideas.", "points": 54 }, { "hand": "4. Give its idea back to it.", "points": 54 }, { "gap": 8 },
-      { "hand": "Cornet's on the crate. Teddy won't miss it. He misses everything.", "points": 48, "color": "7a2a22" }
-    ]]
-  },
-  "sign_note": {
-    "name": "work order", "style": "typed", "size": [0.18, 0.24],
-    "pages": [[
-      { "title": "THE LUL", "center": true, "points": 64 }, { "line": true },
-      { "text": "Last L is out again. Box is open." }, { "gap": 8 },
-      { "text": "Touch the test lamp to each post. No light, new fuse. Light, new glass." }, { "gap": 8 },
-      { "text": "Spare letter is in the straw. Hang it with the pole, current OFF." }, { "gap": 14 },
-      { "hand": "It has said LUL since Easter and nobody complained. - Otis" }
-    ]]
-  },
-  "doorman": {
-    "name": "note", "style": "note", "size": [0.13, 0.16], "paper": "f1e9c8",
-    "pages": [[
-      { "hand": "Gone for ten minutes.", "points": 64 }, { "gap": 6 },
-      { "hand": "Coffee is on the plate. Everybody signs.", "points": 56 }, { "hand": "If the cat comes, look at something else.", "points": 56 }, { "gap": 6 },
-      { "hand": "Otis Fenn, door", "points": 50, "color": "7a2a22" }
-    ]]
-  },
-  "perdita": {
-    "name": "card", "style": "deco", "size": [0.2, 0.26],
-    "pages": [[
-      { "title": "CLUB PERDITA", "center": true, "points": 62 }, { "line": true },
-      { "text": "Deliveries only.", "center": true }, { "text": "Dancers use the front.", "center": true }, { "gap": 14 },
-      { "small": "The gentleman who practices the cornet out here is asked to learn the bridge.", "center": true }
-    ]]
-  }
+ "no_musicians": {
+  "name": "notice",
+  "style": "plain",
+  "size": [
+   0.3,
+   0.36
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "title": "NOTICE",
+     "center": true,
+     "points": 90
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Please keep the fire escape clear.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "No instrument cases on the stairs.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "gap": 14
+    },
+    {
+     "small": "A. Lull, Prop.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "washing": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "efe6cc",
+  "pages": [
+   [
+    {
+     "hand": "Otis,",
+     "points": 58
+    },
+    {
+     "hand": "Please bring the washing in before the first show. The pulley sticks, so pull hard.",
+     "points": 54
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Mrs. Tibbs",
+     "points": 50,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "sign_note": {
+  "name": "work order",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "WORK ORDER",
+     "center": true,
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The last L of the sign is out."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "1. Open the box and touch the test lamp to each post."
+    },
+    {
+     "text": "2. Turn off the main switch and change the blown fuse."
+    },
+    {
+     "text": "3. If the L is still dark, hang the spare from the crate with the pole."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Otis Fenn"
+    }
+   ]
+  ]
+ },
+ "doorman": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.13,
+   0.16
+  ],
+  "paper": "f1e9c8",
+  "pages": [
+   [
+    {
+     "hand": "Back in ten minutes. Please sign in. The coffee is on the hot plate.",
+     "points": 54
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "The cat is shy. Put milk in the saucer and walk away. Later, sit on the step and keep still, and it will come.",
+     "points": 50
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Otis Fenn, door",
+     "points": 50,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "perdita": {
+  "name": "card",
+  "style": "deco",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "CLUB PERDITA",
+     "center": true,
+     "points": 62
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Deliveries only.",
+     "center": true
+    },
+    {
+     "text": "Guests, please use the front door.",
+     "center": true
+    }
+   ]
+  ]
+ }
 }

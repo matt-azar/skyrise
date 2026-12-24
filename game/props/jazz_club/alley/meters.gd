@@ -1,5 +1,5 @@
 extends Prop
-## Two electric meters. One turns for the neighbors. The Lull's runs whether or not anybody is here.
+## Two electric meters. One turns for the neighbors. The other is the Lull's, and faster.
 
 var _discs: Array[Node3D] = []
 
@@ -13,7 +13,7 @@ func _ready() -> void:
 		_discs.append(disc)
 		words(["NEXT DOOR", "THE LULL"][i], 0.02, Vector3(x, 1.27, 0.123), Color("d9c9a0"), "sign")
 	handle("Read the meters", Vector3(0.46, 0.4, 0.14), Vector3(0, 1.42, 0.09), func(_by: Player) -> void:
-		Captions.say(self, "Next door: 00114. The Lull: 19471, and counting.", 4.0))
+		Captions.say(self, "Next door: 00114. The Lull: 19471.", 4.0))
 	var near := VisibleOnScreenEnabler3D.new()
 	near.aabb = AABB(Vector3(-0.3, 1.2, 0), Vector3(0.6, 0.4, 0.2))
 	add_child(near)

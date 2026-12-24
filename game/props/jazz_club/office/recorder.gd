@@ -1,6 +1,6 @@
 class_name LullOfficeRecorder
 extends Prop
-## A wire recorder with Gus's memos on it, and room at the end for whoever is listening.
+## A wire recorder with Gus's memos on it.
 
 const MEMOS := 4
 

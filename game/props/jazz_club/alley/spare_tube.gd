@@ -58,11 +58,11 @@ func _hang(player: Player) -> void:
 	if sign_ == null:
 		return
 	if not Hands.has(self, "jazz_neon_letter"):
-		Captions.say(self, "It hangs letters, if somebody holds one." if not sign_.tube_good else "Every letter is up.")
+		Captions.say(self, "Take the spare letter first." if not sign_.tube_good else "Every letter is up.")
 		return
 	if sign_.main:
 		sound("jazz_alley_bite", Vector3(-0.35, 1.4, 0.1), -10.0)
-		Captions.say(self, "Not with the current on. The switch is in the box.")
+		Captions.say(self, "Turn off the main switch in the transformer box first.")
 		return
 	Hands.of(player).discard()
 	taken = true
@@ -82,7 +82,7 @@ func _hang(player: Player) -> void:
 	lift.tween_callback(func() -> void:
 		sound("click", to_local(up.global_position), -4.0)
 		letter.visible = false
-		Captions.say(self, "It clicks onto its posts."))
+		Captions.say(self, "The letter is in place."))
 	lift.tween_property(up, ^"global_position", sign_.global_transform * Vector3(1.5, -1.3, 0.5), 1.0)
 	lift.tween_callback(func() -> void:
 		up.queue_free()

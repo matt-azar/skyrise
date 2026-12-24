@@ -26,7 +26,7 @@ func _ready() -> void:
 		part(Shapes.sphere(Vector3(0.0035, 0.012, 0.003), Blocks.material("#050505 r0.2"), 6), Vector3(0, 0, 0.0008), eye)
 		_eyes.append(eye)
 	handle("Look in at the window", Vector3(0.6, 0.36, 0.1), Vector3(0, 0.2, 0.05), func(_by: Player) -> void:
-		Captions.say(self, "Dark. A warm patch on a coal sack, the size of a cat." if not empty else "Nobody home."))
+		Captions.say(self, "A coal cellar. A cat sleeps on one of the sacks." if not empty else "A coal cellar. The cat is out."))
 
 
 func _process(delta: float) -> void:

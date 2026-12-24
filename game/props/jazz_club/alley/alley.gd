@@ -16,6 +16,11 @@ static func memory(from: Node) -> Dictionary:
 	return club.memory.get_or_add("alley", {}) as Dictionary if club != null else {}
 
 
+## A short plain cylinder about its middle, for things there are many of.
+static func rod(radius: float, high: float, paint: String, sides := 7) -> ArrayMesh:
+	return Shapes.lathe(PackedVector2Array([Vector2(0, -high / 2.0), Vector2(radius, -high / 2.0), Vector2(radius, high / 2.0), Vector2(0, high / 2.0)]), Blocks.material(paint), sides)
+
+
 ## Joins meshes that share a paint into one, so they are drawn at once.
 static func joined(parts: Array) -> ArrayMesh:
 	var tools: Dictionary[Material, SurfaceTool] = {}
