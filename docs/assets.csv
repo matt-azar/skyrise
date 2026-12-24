@@ -1801,3 +1801,7 @@ art/models/stone_fire_pit/,stone_fire_pit,https://polyhaven.com/a/stone_fire_pit
 art/models/rome_*/,"Veiled marble figures and a covered bier made by tools/rome/statues.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_*.ogg,"Thunder and fire made by tools/audio/rome.py",Made for Skyrise,Skyrise,Own work
 data/julius_caesar/play.json,"Julius Caesar, cut into scenes by tools/rome/play.py",https://www.gutenberg.org/ebooks/1522,William Shakespeare,Public domain
+art/models/rome_camp/,"Tents, flaps, cloth, a shield and the ghost made by tools/rome/camp_cloth.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_camp/,"Brutus's map, the sea's outline and the painted shield made by tools/rome/camp_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_camp_*.ogg,"The lute, the horns, dice, drill and night sounds made by tools/audio/rome_camp.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_camp*/,"Lines from Julius Caesar and the camp, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
