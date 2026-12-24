@@ -3505,3 +3505,7 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/hospital_tile/,Glazed wall tile; drawn by tools/hospital/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/hospital_hex/,Hexagonal floor tile with cobalt flowers; drawn by tools/hospital/textures.py,Made for Skyrise,Skyrise,Own work
+art/textures/hospital_lino/,Marbled oxblood linoleum; drawn by tools/hospital/textures.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hospital_*.ogg and loop_hospital_clock.ogg,Clocks and chimes the whole hospital shares; made by tools/audio/hospital.py,Made for Skyrise,Skyrise,Own work

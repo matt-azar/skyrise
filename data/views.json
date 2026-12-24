@@ -2282,7 +2282,22 @@
     { "name": "moby_works_dip", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksScuttlebutt/Station", "use": true },
     { "name": "moby_works_coil", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksLineTub/Station", "use": true },
     { "name": "moby_works_heave", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksWindlass/Station", "use": true },
-    { "name": "moby_works_grind", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksGrindstone/Station", "use": true }
+    { "name": "moby_works_grind", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksGrindstone/Station", "use": true },
+    { "name": "hospital_lobby", "level": 39, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": -6 },
+    { "name": "hospital_lobby_back", "level": 39, "at": [6.6, 1.67, 8.2], "yaw": 65, "pitch": -6 },
+    { "name": "hospital_ward", "level": 39, "at": [-9.2, 1.67, 6.2], "yaw": 100, "pitch": -6 },
+    { "name": "hospital_night", "level": 39, "at": [-9, 1.67, 2.2], "yaw": 75, "pitch": -6 },
+    { "name": "hospital_children", "level": 39, "at": [6, 1.67, -9.6], "yaw": -60, "pitch": -6 },
+    { "name": "hospital_pharmacy", "level": 39, "at": [-5.8, 1.67, 9.8], "yaw": 225, "pitch": -6 },
+    { "name": "hospital_xray", "level": 39, "at": [8.8, 1.67, 7.6], "yaw": 225, "pitch": -6 },
+    { "name": "hospital_film_room", "level": 39, "at": [15.6, 1.67, 8.4], "yaw": 270, "pitch": -6 },
+    { "name": "hospital_darkroom", "level": 39, "at": [15.6, 1.67, 13], "yaw": 270, "pitch": -6 },
+    { "name": "hospital_consulting", "level": 39, "at": [8.8, 1.67, 3.8], "yaw": 290, "pitch": -6 },
+    { "name": "hospital_lab", "level": 39, "at": [8.8, 1.67, -7], "yaw": 270, "pitch": -6 },
+    { "name": "hospital_surgery", "level": 39, "at": [3.4, 1.67, -7], "yaw": 60, "pitch": -6 },
+    { "name": "hospital_theater", "level": 39, "at": [-15, 1.67, -4], "yaw": 0, "pitch": -6 },
+    { "name": "hospital_theater_east", "level": 39, "at": [-7.8, 1.67, -6], "yaw": 70, "pitch": -6 },
+    { "name": "hospital_passage", "level": 39, "at": [4.8, 1.67, -6], "yaw": 300, "pitch": -6 }
   ],
   "routes": [
     {"name": "security", "level": 47, "seconds": 18, "path": [[0, 1.67, 3.4, 180], [9, 1.67, 6, 50], [-9, 1.67, 2, 250], [0, 5.67, 11.6, 200], [11.6, 5.67, 1, 90], [0, 9.67, 2.6, 180], [0, 9.67, -2.4, 0], [3.8, 13.67, -1.5, 60]]},
