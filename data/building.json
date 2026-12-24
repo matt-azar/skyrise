@@ -7,6 +7,15 @@
   "moved": [
     { "floor": "food_court", "from": 3, "to": 14, "now": "mall" }
   ],
+  "directory": {
+    "lobby": "Lobby and Mezzanine",
+    "theater": "Movie Theater",
+    "mall": "Perpetua Galleria",
+    "office80": "Vesper Mutual",
+    "office": "Corporate Office",
+    "radio": "Halflight Radio",
+    "greenhouse": "Conservatory"
+  },
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
     { "level": 2, "label": "2", "name": "Mezzanine", "floor": "lobby", "storey": 1, "lift": 3.6 },
