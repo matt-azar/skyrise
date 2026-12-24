@@ -16,7 +16,7 @@ func _ready() -> void:
 		plate.visibility_range_end = 5.0
 		for k: int in 2 + i % 3:
 			paper.append([Ironwork.box(Vector3(0.2 + (k * i) % 3 * 0.03, 0.004 + (i + k) % 3 * 0.004, 0.24), 0.0, ["#e4d9bd r0.95", "#d9c9a0 r0.95", "#cfc4a8 r0.95"][(i + k) % 3]), Transform3D(Basis(Vector3.UP, ((i * 3 + k * 5) % 7 - 3) * 0.05), Vector3(at.x + ((i + k) % 3 - 1) * 0.02, at.y + 0.008 + k * 0.012, 0.0))])
-		handle("Read what is under “%s”" % String((LibDeskWords.all().pigeonholes as Dictionary)[NAMES[i]]), Vector3(0.31, 0.27, 0.06), Vector3(at.x, at.y + 0.15, 0.15), _read.bind(i))
+		handle("Read the note under “%s”" % String((LibDeskWords.all().pigeonholes as Dictionary)[NAMES[i]]), Vector3(0.31, 0.27, 0.06), Vector3(at.x, at.y + 0.15, 0.15), _read.bind(i))
 	part(Ironwork.join(paper), Vector3.ZERO)
 
 

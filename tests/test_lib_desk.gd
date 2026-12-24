@@ -399,7 +399,7 @@ func test_lib_desk_bell_till_and_the_rest() -> void:
 	await stand_on(0, -1.25, 7.5)
 	for i: int in 8:
 		check(not Document.find(holes.call(&"note", i)).is_empty(), "nothing under %d" % i)
-	await use(prompted(holes, "Read what is under “YOU"), "the player's own")
+	await use(prompted(holes, "Read the note under “READER"), "the player's own")
 	check(game.player.station is Document, "no note")
 	await press(&"leave")
 	for note: String in ["to_you", "to_you_ticket", "to_you_borrowed", "to_you_overdue"]:
