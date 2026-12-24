@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fa398917ec979b1e4dce8b69a02d2f83 as 3106c6794145c32a195b212a3c23541a
+
+[ext_resource type="Script" path="res://game/props/pier/throwing_rings.gd" id="ext_1"]
+
+[node name="PierThrowingRings" type="StaticBody3D" unique_id=1895236857]
+script = ExtResource("ext_1")

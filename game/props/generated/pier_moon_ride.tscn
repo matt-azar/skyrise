@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 79beb70d0e6d1733b9582bcceea38bd4 as 4ef2f6517e265c195655d20af7f003c9
+
+[ext_resource type="Script" path="res://game/props/pier/moon_ride.gd" id="ext_1"]
+
+[node name="PierMoonRide" type="StaticBody3D" unique_id=1900443105]
+script = ExtResource("ext_1")

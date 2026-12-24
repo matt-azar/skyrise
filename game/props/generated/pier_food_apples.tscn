@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c8eb75f682e9db140d00a6ce6161d1f6 as 7e8ba61c390d0d97edbd8ea5b6ebaea5
+
+[ext_resource type="Script" path="res://game/props/pier/food_apples.gd" id="ext_1"]
+
+[node name="PierFoodApples" type="StaticBody3D" unique_id=394842961]
+script = ExtResource("ext_1")

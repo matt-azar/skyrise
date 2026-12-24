@@ -34,4 +34,6 @@ Tests wait on the game's own clock, so a slow machine no longer makes them time 
 
 `picture.sh TEXT` renders each view in `data/views.json` whose name contains TEXT into `out/shots/`, at 960 by 540. Set `SKYRISE_SIZE=1920x1080` for one to show Matt. It takes about a minute for the first view and little more for each further one on the same floor, so take several at once. Add views for the thing you are building.
 
+Shaders that read the depth texture (`hint_depth_texture`) find it empty here, because lavapipe loses it with antialiasing on. To check one, set `anti_aliasing/quality/msaa_3d=0` in `project.godot` for that picture, and don't commit it.
+
 Cloud pictures are right about shapes, layout, words and missing textures. They are wrong about light on a floor that isn't baked yet, and say nothing about speed.
