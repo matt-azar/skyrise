@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 174646709b5f39d77ef3641e15bcc51d as 0a1c31b3ed242ffc3ffc5e3487bf4993
+
+[ext_resource type="Script" path="res://game/props/rome/brutus_grass.gd" id="ext_1"]
+
+[node name="RomeBrutusGrass" type="StaticBody3D" unique_id=1307963756]
+script = ExtResource("ext_1")

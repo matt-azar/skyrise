@@ -1,0 +1,29 @@
+{
+  "lines": {
+    "hands": { "voice": "bm_daniel", "text": "I will this night, in several hands, in at his windows throw, as if they came from several citizens, writings." },
+    "awake": { "voice": "bm_lewis", "text": "“Brutus, thou sleep’st: awake!” Such instigations have been often dropp’d where I have took them up." },
+    "piece": { "voice": "bm_lewis", "text": "“Shall Rome, &c.” Thus must I piece it out: Shall Rome stand under one man’s awe? What, Rome?", "say": "Shall Rome, et cetera. Thus must I piece it out: Shall Rome stand under one man's awe? What, Rome?" },
+    "promise": { "voice": "bm_lewis", "text": "O Rome, I make thee promise, if the redress will follow, thou receivest thy full petition at the hand of Brutus." },
+    "ladder": { "voice": "bm_lewis", "text": "Lowliness is young ambition’s ladder, whereto the climber-upward turns his face." },
+    "upmost": { "voice": "bm_lewis", "text": "He then unto the ladder turns his back, looks in the clouds, scorning the base degrees by which he did ascend." },
+    "hats": { "voice": "am_liam", "text": "Their hats are pluck’d about their ears, and half their faces buried in their cloaks." },
+    "east": { "voice": "am_eric", "text": "Here lies the east: doth not the day break here?" },
+    "no": { "voice": "am_fenrir", "text": "No." },
+    "deceived": { "voice": "am_fenrir", "text": "You shall confess that you are both deceiv’d." },
+    "sun": { "voice": "am_fenrir", "text": "Here, as I point my sword, the Sun arises." },
+    "swear": { "voice": "bm_daniel", "text": "And let us swear our resolution." },
+    "no_oath": { "voice": "bm_lewis", "text": "No, not an oath." },
+    "cicero": { "voice": "bm_daniel", "text": "But what of Cicero? Shall we sound him?" },
+    "no_cicero": { "voice": "bm_lewis", "text": "O, name him not; let us not break with him; for he will never follow anything that other men begin." },
+    "antony": { "voice": "bm_daniel", "text": "Let Antony and Caesar fall together." },
+    "no_antony": { "voice": "bm_lewis", "text": "And for Mark Antony, think not of him; for he can do no more than Caesar’s arm when Caesar’s head is off." },
+    "count": { "voice": "bm_lewis", "text": "Peace! count the clock." },
+    "stroke": { "voice": "bf_emma", "text": "Hark, boy, what noise is that?" },
+    "nothing": { "voice": "am_liam", "text": "Sooth, madam, I hear nothing." },
+    "rumour": { "voice": "bf_emma", "text": "I heard a bustling rumour, like a fray, and the wind brings it from the Capitol." },
+    "errand": { "voice": "am_liam", "text": "Run to the Capitol, and nothing else? And so return to you, and nothing else?" },
+    "screen_1": { "voice": "bf_emma", "text": "Dear my lord, make me acquainted with your cause of grief.", "speed": 0.92 },
+    "screen_2": { "voice": "bf_emma", "text": "Am I your self but, as it were, in sort or limitation, to keep with you at meals, comfort your bed, and talk to you sometimes?", "speed": 0.92 },
+    "screen_3": { "voice": "bf_emma", "text": "Tell me your counsels, I will not disclose ’em. I have made strong proof of my constancy.", "speed": 0.92 }
+  }
+}

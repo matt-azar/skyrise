@@ -1,0 +1,88 @@
+{
+	"lines": {
+		"stand": {
+			"voice": "bm_lewis",
+			"text": "Stand, ho! Speak the word along.",
+			"speed": 1.05,
+			"say": "Stand, ho! Speak the word along."
+		},
+		"stand_1": {
+			"voice": "am_adam",
+			"text": "Stand!",
+			"speed": 1.1,
+			"say": "Stand!"
+		},
+		"stand_2": {
+			"voice": "am_eric",
+			"text": "Stand!",
+			"speed": 1.1,
+			"say": "Stand!"
+		},
+		"stand_3": {
+			"voice": "am_michael",
+			"text": "Stand!",
+			"speed": 1.1,
+			"effect": "far",
+			"say": "Stand!"
+		},
+		"gallant": {
+			"voice": "bm_lewis",
+			"text": "But hollow men, like horses hot at hand,\nMake gallant show and promise of their mettle;",
+			"speed": 0.95,
+			"say": "But hollow men, like horses hot at hand, Make gallant show and promise of their mettle;"
+		},
+		"crests": {
+			"voice": "bm_lewis",
+			"text": "They fall their crests, and like deceitful jades\nSink in the trial.",
+			"speed": 0.95,
+			"say": "They fall their crests, and like deceitful jades Sink in the trial."
+		},
+		"word_1": {
+			"voice": "am_michael",
+			"text": "Give the word, ho! and stand.",
+			"say": "Give the word, ho! and stand."
+		},
+		"word_2": {
+			"voice": "am_eric",
+			"text": "Give the word, ho! and stand.",
+			"effect": "far",
+			"say": "Give the word, ho! and stand."
+		},
+		"vile": {
+			"voice": "bm_lewis",
+			"text": "For I can raise no money by vile means:",
+			"speed": 0.95,
+			"say": "For I can raise no money by vile means:"
+		},
+		"pleasure": {
+			"voice": "am_adam",
+			"text": "So please you, we will stand and watch your pleasure.",
+			"speed": 0.9,
+			"say": "So please you, we will stand and watch your pleasure."
+		},
+		"calls": {
+			"voice": "am_adam",
+			"text": "Calls my lord?",
+			"speed": 0.8,
+			"say": "Calls my lord?"
+		},
+		"awake": {
+			"voice": "bm_lewis",
+			"text": "Boy! Lucius! Varro! Claudius! Sirs, awake!",
+			"speed": 1.05,
+			"say": "Boy! Lucius! Varro! Claudius! Sirs, awake!"
+		},
+		"rise": {
+			"voice": "bm_daniel",
+			"text": "Early tomorrow will we rise, and hence.",
+			"speed": 0.92,
+			"say": "Early tomorrow will we rise, and hence."
+		},
+		"deep": {
+			"voice": "bm_lewis",
+			"text": "The deep of night is crept upon our talk,\nAnd nature must obey necessity,",
+			"speed": 0.85,
+			"say": "The deep of night is crept upon our talk, And nature must obey necessity,"
+		}
+	}
+}

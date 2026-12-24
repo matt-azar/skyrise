@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7bbf7c6e03472cead0fdc5f8444ba2c2 as e006fa9343ece0a9ec0569cca4d3a2fd
+
+[ext_resource type="Script" path="res://game/props/rome/brutus_exhalations.gd" id="ext_1"]
+
+[node name="RomeBrutusExhalations" type="StaticBody3D" unique_id=782220972]
+script = ExtResource("ext_1")

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 4ef53f9cd7308ba5e938a45a5bccb707 as b1908e8c5396b7f0b4f5245e1eca4760
+
+[ext_resource type="Material" path="res://art/materials/rome_horizon.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(26, 45)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.02, 0.84999996, 2.2)
+
+[node name="RomeCampNightOverRoad" type="StaticBody3D" unique_id=1132410660]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.325, 0)
+mesh = SubResource("box_1")

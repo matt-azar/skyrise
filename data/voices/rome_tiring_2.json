@@ -1,0 +1,84 @@
+{
+	"lines": {
+		"2_1_1": {
+			"voice": "bm_lewis",
+			"text": "It must be by his death"
+		},
+		"2_1_2": {
+			"voice": "bm_lewis",
+			"text": "Peace! count the clock."
+		},
+		"2_1_3": {
+			"voice": "bm_daniel",
+			"text": "The clock hath stricken three."
+		},
+		"2_1_4": {
+			"voice": "bm_lewis",
+			"text": "Let’s kill him boldly, but not wrathfully;\nLet’s carve him as a dish fit for the gods",
+			"say": "Let's kill him boldly, but not wrathfully; Let's carve him as a dish fit for the gods"
+		},
+		"2_1_5": {
+			"voice": "bf_emma",
+			"text": "Dwell I but in the suburbs\nOf your good pleasure?",
+			"say": "Dwell I but in the suburbs Of your good pleasure?"
+		},
+		"2_2_1": {
+			"voice": "bf_isabella",
+			"text": "When beggars die, there are no comets seen;\nThe heavens themselves blaze forth the death of princes.",
+			"say": "When beggars die, there are no comets seen; The heavens themselves blaze forth the death of princes."
+		},
+		"2_2_2": {
+			"voice": "bm_george",
+			"text": "Cowards die many times before their deaths;\nThe valiant never taste of death but once.",
+			"say": "Cowards die many times before their deaths; The valiant never taste of death but once."
+		},
+		"2_2_3": {
+			"voice": "am_eric",
+			"text": "This dream is all amiss interpreted"
+		},
+		"2_2_4": {
+			"voice": "bm_george",
+			"text": "Give me my robe, for I will go."
+		},
+		"2_3_1": {
+			"voice": "am_eric",
+			"text": "Caesar, beware of Brutus; take heed of Cassius; come not near Casca;"
+		},
+		"2_3_2": {
+			"voice": "am_eric",
+			"text": "have an eye to Cinna; trust not Trebonius; mark well Metellus Cimber;"
+		},
+		"2_3_3": {
+			"voice": "am_eric",
+			"text": "Here will I stand till Caesar pass along"
+		},
+		"2_3_4": {
+			"voice": "am_eric",
+			"text": "If thou read this, O Caesar, thou\nmayest live;",
+			"say": "If thou read this, O Caesar, thou mayest live;"
+		},
+		"2_3_5": {
+			"voice": "am_eric",
+			"text": "If not, the Fates with traitors do contrive."
+		},
+		"2_4_1": {
+			"voice": "bf_emma",
+			"text": "I pr’ythee, boy, run to the Senate-house;\nStay not to answer me, but get thee gone.",
+			"say": "I prithee, boy, run to the Senate-house; Stay not to answer me, but get thee gone."
+		},
+		"2_4_2": {
+			"voice": "am_liam",
+			"text": "Madam, what should I do?\nRun to the Capitol, and nothing else?",
+			"say": "Madam, what should I do? Run to the Capitol, and nothing else?"
+		},
+		"2_4_3": {
+			"voice": "bf_emma",
+			"text": "I have a man’s mind, but a woman’s might.",
+			"say": "I have a man's mind, but a woman's might."
+		},
+		"2_4_4": {
+			"voice": "bf_emma",
+			"text": "How hard it is for women to keep counsel!"
+		}
+	}
+}

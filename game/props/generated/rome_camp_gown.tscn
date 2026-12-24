@@ -1,0 +1,36 @@
+[gd_scene format=4]
+; built from 9b279f322f811c4e2494e6e65515b511 as 7e6d672741a9566c40f2a84f6efbc876
+
+[ext_resource type="PackedScene" path="res://art/models/rome_camp/gown.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/camp_gown.gd" id="ext_2"]
+
+[sub_resource type="StandardMaterial3D" id="paint_3d91dbb960"]
+resource_name = "#34322f r0.6 m0.6"
+albedo_color = Color(0.20392157, 0.19607843, 0.18431373, 1)
+metallic = 0.6
+roughness = 0.6
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(18, 14)
+_surfaces = [{
+"aabb": AABB(-0.01, 0.93670505, 0.04789958, 0.02, 0.06151128, 0.11014127),
+"attribute_data": PackedByteArray("29/xPtu2LT8cx/E+y8AkP7QlPD9iWyU/AABAP9m2LT8U3fE+t20bP64wPD9RCBw/zBicPnj0lD5GRpw+eUWvPmsOmD37v7I+WdWwPXvpmz7HcZw+kiTJPk5/fj2SJMk+AABAP27bdj8AAEA/SZJkPxzH8T5JkmQ/HMfxPm7bdj8AAEA/6HGqPpwgPT+SJMk+gnMUP8Xm1j2l1xQ/JUkSPYQXFD9FWzI+3gsAP5IkyT7i8vg+MW+tPoTMij6w3hw/f0mKPs2DJj85juM80hIlPye/6zy3bRs/x3GcPtu2LT+5+e4827YtPzmO4zxwmy89gBFUPSVJEj3LjuM8btt2PzmO4zxJkmQ/vnGcPkmSZD/HcZw+a9t2PxzH8T4iy5E+HMdxP27btj5VVXU/kiTJPuQ4bj+SJMk+juN4P27btj5VVXU/SZKkPuQ4bj9RkqQ+q6pqP27btj4cx3E/LkmSPVdVdT9FSRI9juN4Py5Jkj1VVXU/t23bPeQ4bj+3bds9q6pqPx1Jkj3kOG4/JUkSPQ=="),
+"format": 34359742503,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABgAHAAgABgAIAAkABwAKAAsABwALAAgADAANAA4ADAAOAA8AEAARABIAEAASABMAEgAUABUAEgAVABYAFwAYABkAFwAZABoAGAAbABwAGAAcABkACAALAB0ACAAdAB4AHwAgACEAHwAhACIAEwASABYAEwAWACMAJAAlACYAJAAnACUAJAAoACcAJAApACgAJAAqACkAJAAmACoAKwAsAC0AKwAtAC4AKwAuAC8AKwAvADAAKwAwADEAKwAxACwA"),
+"material": SubResource("paint_3d91dbb960"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 50,
+"vertex_data": PackedByteArray("CtcjvD4Kdz/NzEw9Cteju9sweT9AZ1U9CtejuyULdD9fkgI+CtcjvIbrcT+4HgU+CtejO9sweT9AZ1U9CtejOyULdD9fkgI+CtejO9sweT9AZ1U9CtcjPD4Kdz/NzEw9CtcjPIbrcT+4HgU+CtejOyULdD9fkgI+CtejO6HjdD9aMkQ9CtejO+fLbz8Rqwc+CtejO6HjdD9aMkQ9Cteju6HjdD9aMkQ9Cteju+fLbz8Rqwc+CtejO+fLbz8Rqwc+Cteju6HjdD9aMkQ9CtcjvD4Kdz/NzEw9CtcjvIbrcT+4HgU+Cteju+fLbz8Rqwc+CtejuyULdD9fkgI+CtejuxuLfz++XRE+CtcjvFK4fj+amRk+CtejuyULdD9fkgI+CtejOyULdD9fkgI+CtejOxuLfz++XRE+CtejuxuLfz++XRE+CtcjPIbrcT+4HgU+CtcjPFK4fj+amRk+CtejO4nlfT921SE+CtcjPFK4fj+amRk+CtejO+fLbz8Rqwc+Cteju+fLbz8Rqwc+Cteju4nlfT921SE+CtejO4nlfT921SE+Cteju4nlfT921SE+AAAAAD4Kdz/NzEw9Cteju9sweT9AZ1U9CtcjvD4Kdz/NzEw9CtejO9sweT9AZ1U9CtcjPD4Kdz/NzEw9CtejO6HjdD9aMkQ9Cteju6HjdD9aMkQ9AAAAAFK4fj+amRk+CtcjvFK4fj+amRk+CtejuxuLfz++XRE+CtejOxuLfz++XRE+CtcjPFK4fj+amRk+CtejO4nlfT921SE+Cteju4nlfT921SE+AAAAgP9//7+2Vl7Fb0wUrERDctf3MRupAAAAgP9//79IqV7FqT/pzrq8ctfZNITXSKlexak/6c7//wCA/3//v///AID/f/+/urxy19k0hNefukcpb0wUrIuoujz3MRupn7pHKW9MFKxfRUcpqT/pznNXujzZNITXi6i6PPcxG6lfRUcpqT/pzgAAAID/f/+/AAAAgP9//79zV7o82TSE10RDctf3MRupUhmh2DNOepgAAACA/3//v0RDctf3MRupurxy19k0hNes5qHYlrEYmFIZodgzTnqY//8AgP9//7///wCA/3//v12nrGYzTnqY//8AgP9//7+LqLo89zEbqXNXujzZNITXoVisZpaxGJhdp6xmM056mKFYrGaWsRiYZeb//4VhC4Nl5v//hWELg2Xm//+FYQuDZeb//4VhC4Nl5v//hWELg2Xm//+FYQuDZeb//4VhC4P/f2vb8S1uuf9/a9vxLW65/39r2/Etbrn/f2vb8S1uuf9/a9vxLW65/39r2/Etbrn/f2vb8S1uuQ==")
+}]
+
+[node name="RomeCampGown" type="StaticBody3D" unique_id=881757283]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.995, 0)
+mesh = SubResource("box_1")
+
+[node name="Gown1" parent="." unique_id=1268559886 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0.2)

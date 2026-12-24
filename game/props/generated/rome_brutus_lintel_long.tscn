@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from e68bf899358970e61943059dcb30ef77 as c00fd0bfe7bd62897a84b1dbc575dc22
+
+[ext_resource type="Material" path="res://art/materials/rome_timber.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(63, 68)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.26, 0.29999998, 5.7)
+
+[node name="RomeBrutusLintelLong" type="StaticBody3D" unique_id=630083300]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6000001, 0)
+mesh = SubResource("box_1")

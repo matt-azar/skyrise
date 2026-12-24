@@ -7,7 +7,7 @@ extends Node
 const SOFT_FLOORS: Array[String] = [
 	"carpet", "arcade_carpet", "theater_carpet", "office80_carpet", "office80_loop",
 	"greenhouse_moss", "greenhouse_sand",
-	"bowling_carpet", "bowling_lounge_carpet", "hotel_carpet", "hotel_carpet_room", "radio_carpet",
+	"bowling_carpet", "bowling_lounge_carpet", "hotel_carpet", "hotel_carpet_room", "radio_carpet", "rome_grass", "rome_earth",
 	"school_carpet",
 	"reststop_carpet", "reststop_grass",
 	"waiting_carpet",

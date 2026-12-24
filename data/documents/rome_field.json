@@ -1,0 +1,38 @@
+{
+  "orders": {
+    "name": "orders for the day", "style": "letter", "size": [0.24, 0.32],
+    "pages": [[
+      { "title": "Orders for the Day", "center": true, "points": 46 },
+      { "line": true },
+      { "text": "Three orders an hour. Seven hours. One order is one legion: it goes, and it strikes.", "points": 30 },
+      { "text": "A strike takes 1, and 1 more:", "points": 30 },
+      { "columns": [["from", "a hill onto lower ground"], ["with", "a friend beside whoever is struck"], ["by", "horse, until it rains"]], "points": 28 },
+      { "text": "Whoever is struck strikes back, unless a friend hems them in.", "points": 30 },
+      { "text": "Stand among their tents until your next hour and the tents are yours. Take both, and it is over.", "points": 30 },
+      { "gap": 6 },
+      { "hand": "Do NOT give the word early. He will, though. He always does.", "points": 40 }
+    ]]
+  },
+  "muster": {
+    "name": "muster roll", "style": "letter", "size": [0.24, 0.3],
+    "pages": [[
+      { "title": "Muster Roll", "center": true, "points": 48 },
+      { "small": "Both armies, before the second fight", "center": true },
+      { "line": true },
+      { "columns": [["Brutus’s legions, first spear", "Ivy"], ["the same, other spears", "Ivy"], ["Cassius’s legions", "Ivy"], ["Caesar’s legions", "Ivy, helmet on"], ["Horsemen", "Ivy, and a coconut"], ["Alarums, low", "Ivy"], ["Trumpets", "out sick"]], "points": 31 },
+      { "gap": 8 },
+      { "hand": "All present.", "points": 48 }
+    ]]
+  },
+  "augury": {
+    "name": "augur’s tally", "style": "letter", "size": [0.22, 0.28],
+    "pages": [[
+      { "title": "Birds", "center": true, "points": 50 },
+      { "line": true },
+      { "columns": [["From Sardis", "eagles, 2"], ["On the march", "eagles, 2"], ["Last night", "eagles, 2"], ["This morning", "eagles, 0"], ["", "ravens, crows and kites:"], ["", "a good many"]], "points": 33 },
+      { "gap": 8 },
+      { "text": "Meaning: none that I care to write down.", "points": 32 },
+      { "hand": "Fed them anyway.", "points": 46 }
+    ]]
+  }
+}

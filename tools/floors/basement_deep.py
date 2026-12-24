@@ -396,6 +396,6 @@ rows_out = lambda l: "[\n" + ",\n".join("    " + json.dumps(v) for v in l) + "\n
     rooms=[{"id": r["id"], "rect": r["rect"], "storey": r.get("storey", 0), **({"wet": True} if r["id"] in wet_ids else {})} for r in rooms]).items()) + "\n}\n")
 
 kit.write()
-basement_floor("basement_deep", 3.75, rooms, walls, props, lights, wells=wells, stairs=flights, landings=landings, rails=rails)
+basement_floor("basement_deep", 3.75, rooms, walls, props, lights, wells=wells, stairs=flights, landings=landings, rails=rails, light_detail=0.8)
 basement_deep_things.shots()
 print(len(rooms), "rooms", len(walls), "walls", len(props), "props", len(lights), "lights")

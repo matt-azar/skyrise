@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 0c7d6bea87c83e53556b696304d92c9a as 838ccc39c3085bed633e3382ea16fe56
+; built from 33b68af7c13ef3f0f79e55a29eeb76c0 as 838ccc39c3085bed633e3382ea16fe56
 
 [ext_resource type="Material" path="res://art/materials/basement_plate.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]

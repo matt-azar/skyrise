@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://eb48jvak2lso"]
+
+[ext_resource type="PackedScene" path="res://floors/basement_vault/floor.tscn" id="1_gopum"]
+[ext_resource type="LightmapGIData" uid="uid://c5oku4nq2sjjo" path="res://floors/basement_vault/light.lmbake" id="2_hhc0c"]
+
+[node name="BasementVault" type="Node3D" unique_id=450822497]
+metadata/bake_key = "14ab04e7be90c6dfcb21fb0a86d9a97c"
+
+[node name="Floor" parent="." unique_id=1676615256 instance=ExtResource("1_gopum")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1768714774]
+quality = 2
+light_data = ExtResource("2_hhc0c")

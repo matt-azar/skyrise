@@ -1,0 +1,64 @@
+{
+ "order": {
+  "name": "order of the course", "style": "newspaper", "paper": "ddd0b0", "accent": "6e1f1a", "size": [0.34, 0.46],
+  "pages": [[
+   { "title": "FEAST OF LVPERCAL", "center": true, "points": 62 },
+   { "small": "Order of the day", "center": true }, { "line": true },
+   { "columns": [["I", "Procession, with music"], ["II", "The holy course. Antony runs."], ["III", "A crown, not on the program"], ["IIII", "The same, again"], ["V", "The same, again"], ["VI", "A swoon"], ["VII", "Supper"]] },
+   { "line": true },
+   { "text": "Citizens are asked to shout when they feel moved to. They will be told when they feel moved to." },
+   { "small": "Night-caps thrown up are not returned." }
+  ]]
+ },
+ "bathing": {
+  "name": "notice", "style": "plaque", "paper": "8d8371", "ink": "2a211a", "accent": "5b2119", "size": [0.44, 0.34],
+  "pages": [[
+   { "title": "NO SWIMMING", "center": true, "points": 66 },
+   { "text": "The river is troubled. Leaping in upon the word is at the leaper’s own risk, accoutred or not.", "center": true },
+   { "small": "By order of the Tiber wardens. Lost in this place last winter: one friend.", "center": true }
+  ]]
+ },
+ "whisperer": {
+  "name": "card", "style": "typed", "size": [0.21, 0.15],
+  "pages": [[
+   { "title": "WANTED FOR A TRIUMPH", "center": true, "points": 40 },
+   { "text": "One man, to stand behind another in a chariot and say in his ear, now and then, that he will die." },
+   { "small": "No experience needed. Position was open all February." }
+  ]]
+ },
+ "soothsayer": {
+  "name": "rates", "style": "menu", "paper": "2a2029", "size": [0.30, 0.38],
+  "pages": [[
+   { "title": "ASK THE SOOTHSAYER", "center": true, "points": 48 }, { "line": true },
+   { "columns": [["The past", "free"], ["Tomorrow", "one coin"], ["Love", "ask her"], ["March", "no charge"]] },
+   { "line": true },
+   { "text": "Repeat questions get the same answer. Listen to how it is said." },
+   { "small": "No faces shown. No faces told." }
+  ]]
+ },
+ "tears": {
+  "name": "tablet", "style": "note", "paper": "cdbd96", "ink": "3a2f28", "size": [0.24, 0.19],
+  "pages": [[
+   { "hand": "Property list, the Tiber banks", "points": 46, "color": "3a2f28" },
+   { "hand": "Tears, five vials. One for each citizen.", "points": 42, "color": "3a2f28" },
+   { "hand": "All five filled by I. again. She says it is no trouble.", "points": 42, "color": "7a2a22" }
+  ]]
+ },
+ "laurel": {
+  "name": "price list", "style": "plain", "paper": "d8c99c", "ink": "33401f", "accent": "4a5a24", "size": [0.26, 0.20],
+  "pages": [[
+   { "title": "LAUREL, PAPER", "points": 54 },
+   { "text": "Looks the same from the back of the crowd." },
+   { "small": "Real laurel is by conquest only. Ask within for conquests." }
+  ]]
+ },
+ "forecast": {
+  "name": "boatman's slate", "style": "note", "paper": "2c3236", "ink": "d8d8cc", "size": [0.26, 0.30],
+  "pages": [[
+   { "hand": "Yonder point and back", "points": 58, "color": "e8e4d0" },
+   { "hand": "By boat: one coin", "points": 48, "color": "d8d8cc" },
+   { "hand": "Swimming: free", "points": 48, "color": "d8d8cc" },
+   { "hand": "Swimming, carrying a dictator: he will not thank you", "points": 48, "color": "d8b0a0" }
+  ]]
+ }
+}

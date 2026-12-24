@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 87255f1c812681add8fee5ed1a9d6b97 as deb3806a4d41c262ea2dfc9043f58fcf
+
+[ext_resource type="Material" path="res://art/materials/rome_horizon.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(103, 180)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.02, 3.75, 9.9)
+
+[node name="RomeFieldFarCapitol" type="StaticBody3D" unique_id=1607348016]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 0)
+mesh = SubResource("box_1")

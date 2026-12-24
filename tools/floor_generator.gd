@@ -38,6 +38,7 @@ const STEEPEST := 0.9 # Rise over run. The player slips at 1.
 const RAIL_HEIGHT := 0.95
 const RAIL_GAP := 0.12 # Between balusters.
 const COORDINATES := "\"attribute_data\": PackedByteArray(\""
+const MOST_REFLECTIONS := 56 # Godot has room for 64 at once, and crashes when baking more. The elevator uses one.
 const HIDING := 0.5 # Walls and slabs smaller than this do not hide what is behind.
 
 var problems := PackedStringArray()
@@ -387,9 +388,14 @@ func _build_floor(data: Dictionary) -> Node3D:
 		for copy: Dictionary in _copies(light):
 			_build_light(lights, light, copy)
 	var reflections := _group(root, "Reflections")
-	for room: Dictionary in data.rooms:
-		if room.ceiling != NOTHING: # Open rooms mirror the sky.
-			_build_reflection(reflections, room, data.height)
+	var roofed: Array = data.rooms.filter(func(room: Dictionary) -> bool: return room.ceiling != NOTHING) # Open rooms mirror the sky.
+	if roofed.size() > MOST_REFLECTIONS: # The smallest rooms go without.
+		var areas: Array = roofed.map(func(room: Dictionary) -> float: return (room.rect[2] - room.rect[0]) * (room.rect[3] - room.rect[1]))
+		areas.sort()
+		var least: float = areas[-MOST_REFLECTIONS]
+		roofed = roofed.filter(func(room: Dictionary) -> bool: return (room.rect[2] - room.rect[0]) * (room.rect[3] - room.rect[1]) >= least)
+	for room: Dictionary in roofed:
+		_build_reflection(reflections, room, data.height)
 	for group: Array in [["wells", _build_well], ["stairs", _build_stairs], ["landings", _build_landing], ["decks", _build_deck], ["rails", _build_rail]]:
 		if data.has(group[0]):
 			var parent := _group(root, String(group[0]).to_pascal_case())

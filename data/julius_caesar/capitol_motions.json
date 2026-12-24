@@ -1,0 +1,12 @@
+{
+  "motions": [
+    { "text": "That the minutes of the last meeting be taken as read.", "ayes": 22, "aye": "Carried. Nobody had read them.", "no": "Carried. The one has been asked to read them aloud." },
+    { "text": "That this chamber be warmer.", "ayes": 11, "aye": "Carried by one pebble. The chamber has been told.", "no": "Lost by one pebble. Cloaks may be kept on." },
+    { "text": "That daggers be left at the door.", "ayes": 0, "aye": "Lost, 1 to 22. Several cloaks have turned to look.", "no": "Lost. Not one voice for it. How they laughed." },
+    { "text": "That a committee be formed to ask why there are so many committees.", "ayes": 15, "aye": "Carried. It will report to the others.", "no": "Carried. You have been put in charge of it." },
+    { "text": "That the Soothsayer be given a chair.", "ayes": 20, "aye": "Carried. He says that he knew.", "no": "Carried. He says that he knew about you, too." },
+    { "text": "That Caesar be told.", "ayes": 11, "aye": "Carried by one pebble. No one can agree on who should do it.", "no": "Lost by one pebble. Yours." },
+    { "text": "That July be called something else.", "ayes": 3, "aye": "Lost. Keep your voice down.", "no": "Lost. Caesar has thanked everyone by name." },
+    { "text": "That the Senate has every confidence in Caesar.", "ayes": 22, "aye": "Carried, 23 to 0. The applause went on a little too long.", "no": "Carried, 22 to 1. They would like to buy you a drink." }
+  ]
+}

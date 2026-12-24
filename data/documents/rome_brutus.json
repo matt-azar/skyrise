@@ -1,0 +1,70 @@
+{
+  "chair": {
+    "name": "paper in the praetor's chair",
+    "style": "letter",
+    "paper": "e6dcc0",
+    "size": [0.2, 0.15],
+    "pages": [[
+      { "gap": 30 },
+      { "hand": "“Brutus” and “Caesar”: what should be in that “Caesar”?", "points": 60, "color": "3d2a22", "center": true },
+      { "gap": 10 },
+      { "hand": "&c.", "points": 46, "color": "3d2a22", "center": true }
+    ]]
+  },
+  "waxed": {
+    "name": "paper stuck on with wax",
+    "style": "letter",
+    "paper": "e2d3ae",
+    "size": [0.2, 0.15],
+    "pages": [[
+      { "gap": 40 },
+      { "hand": "“Brutus” will start a spirit as soon as “Caesar.”", "points": 62, "color": "2a201a", "center": true },
+      { "gap": 20 },
+      { "hand": "Try it, &c.", "points": 46, "color": "2a201a", "center": true }
+    ]]
+  },
+  "thanks": {
+    "name": "note from the stall",
+    "style": "letter",
+    "paper": "d8c79c",
+    "size": [0.17, 0.12],
+    "pages": [[
+      { "gap": 10 },
+      { "hand": "It has stopped. I had asked everyone else first.", "points": 56, "color": "3a2c22" },
+      { "hand": "Take an onion.", "points": 56, "color": "3a2c22" },
+      { "hand": "— Ivy, a citizen", "points": 50, "color": "6a2f22" }
+    ]]
+  },
+  "day": {
+    "name": "list for the day",
+    "style": "letter",
+    "size": [0.17, 0.23],
+    "pages": [[
+      { "title": "The Ides", "points": 54 },
+      { "line": true },
+      { "text": "First hour. The praetor hears petitions. Read them this time.", "points": 34 },
+      { "text": "Third hour. Ligarius, if he is well.", "points": 34 },
+      { "text": "By the eighth hour. The Capitol.", "points": 34 },
+      { "text": "Ninth hour.", "points": 34 },
+      { "gap": 20 },
+      { "small": "Nothing is written after the ninth hour, today or on any page behind it." }
+    ]]
+  },
+  "list": {
+    "name": "list of Lucius' duties",
+    "style": "letter",
+    "paper": "d9cba6",
+    "size": [0.2, 0.26],
+    "pages": [[
+      { "title": "Lucius", "points": 54 },
+      { "line": true },
+      { "hand": "Light the taper.", "points": 52, "color": "3a2c22" },
+      { "hand": "Look in the calendar.", "points": 52, "color": "3a2c22" },
+      { "hand": "See who knocks.", "points": 52, "color": "3a2c22" },
+      { "hand": "Run to the Capitol. Run back.", "points": 52, "color": "3a2c22" },
+      { "hand": "Sleep, if there is time.", "points": 52, "color": "3a2c22" },
+      { "gap": 10 },
+      { "hand": "Light the taper.", "points": 52, "color": "3a2c22" }
+    ]]
+  }
+}
