@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjpbb15lpkpoq"
-path="res://.godot/imported/see_america.jpg-6201c4dc09f3424655d79828978ebe34.ctex"
+path.s3tc="res://.godot/imported/see_america.jpg-6201c4dc09f3424655d79828978ebe34.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/casino_posters/see_america.jpg"
-dest_files=["res://.godot/imported/see_america.jpg-6201c4dc09f3424655d79828978ebe34.ctex"]
+dest_files=["res://.godot/imported/see_america.jpg-6201c4dc09f3424655d79828978ebe34.s3tc.ctex"]
 
 [params]
 

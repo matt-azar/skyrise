@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xvo5nwnb6cwd"
-path="res://.godot/imported/high_rollers_4.jpg-4dde4afad647ddc508d5693f0a0aaf6e.ctex"
+path.s3tc="res://.godot/imported/high_rollers_4.jpg-4dde4afad647ddc508d5693f0a0aaf6e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/casino_posters/high_rollers_4.jpg"
-dest_files=["res://.godot/imported/high_rollers_4.jpg-4dde4afad647ddc508d5693f0a0aaf6e.ctex"]
+dest_files=["res://.godot/imported/high_rollers_4.jpg-4dde4afad647ddc508d5693f0a0aaf6e.s3tc.ctex"]
 
 [params]
 

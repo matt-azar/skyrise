@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bibo1i8xqbdqa"
-path="res://.godot/imported/grand_canyon.jpg-d6b419eb429ab2eb1fe658b5823372ea.ctex"
+path.s3tc="res://.godot/imported/grand_canyon.jpg-d6b419eb429ab2eb1fe658b5823372ea.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/casino_posters/grand_canyon.jpg"
-dest_files=["res://.godot/imported/grand_canyon.jpg-d6b419eb429ab2eb1fe658b5823372ea.ctex"]
+dest_files=["res://.godot/imported/grand_canyon.jpg-d6b419eb429ab2eb1fe658b5823372ea.s3tc.ctex"]
 
 [params]
 

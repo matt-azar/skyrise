@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cngjurkgk8coe"
-path="res://.godot/imported/sandow.jpg-ff53e8ca3b8936ab35abcb73ec909f22.ctex"
+path.s3tc="res://.godot/imported/sandow.jpg-ff53e8ca3b8936ab35abcb73ec909f22.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/casino_posters/sandow.jpg"
-dest_files=["res://.godot/imported/sandow.jpg-ff53e8ca3b8936ab35abcb73ec909f22.ctex"]
+dest_files=["res://.godot/imported/sandow.jpg-ff53e8ca3b8936ab35abcb73ec909f22.s3tc.ctex"]
 
 [params]
 

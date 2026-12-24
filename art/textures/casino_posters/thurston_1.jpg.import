@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c13rxfj3h087f"
-path="res://.godot/imported/thurston_1.jpg-9a922e17f2d78395262c136bad1116ca.ctex"
+path.s3tc="res://.godot/imported/thurston_1.jpg-9a922e17f2d78395262c136bad1116ca.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/casino_posters/thurston_1.jpg"
-dest_files=["res://.godot/imported/thurston_1.jpg-9a922e17f2d78395262c136bad1116ca.ctex"]
+dest_files=["res://.godot/imported/thurston_1.jpg-9a922e17f2d78395262c136bad1116ca.s3tc.ctex"]
 
 [params]
 

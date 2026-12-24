@@ -46,8 +46,8 @@ func show_newest() -> void:
 	_newest.material_override = paper(picture)
 	_newest.show()
 	_caption.text = String(notes(self).get("photo_words", ""))
-	var wide := _caption.get_aabb().size.x
-	_caption.pixel_size = 0.03 / 64.0 * minf(0.5 / maxf(wide * 0.03 / 64.0 / _caption.pixel_size, 0.001), 1.0)
+	_caption.pixel_size = 0.03 / 64.0
+	CasinoSign.fit(_caption, 0.5)
 
 
 static func paper(picture: Image) -> StandardMaterial3D:

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://df40w5dow2w8l"
-path="res://.godot/imported/wallenda.jpg-74e0139cd963ce157e2b2869df4f60a5.ctex"
+path.s3tc="res://.godot/imported/wallenda.jpg-74e0139cd963ce157e2b2869df4f60a5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/casino_posters/wallenda.jpg"
-dest_files=["res://.godot/imported/wallenda.jpg-74e0139cd963ce157e2b2869df4f60a5.ctex"]
+dest_files=["res://.godot/imported/wallenda.jpg-74e0139cd963ce157e2b2869df4f60a5.s3tc.ctex"]
 
 [params]
 

@@ -34,7 +34,7 @@ func _ready() -> void:
 		var tall := letters if letters > 0.0 else room * share / lines / 1.15
 		_write(face, text, tall, room * (1.0 - share) / 2.0, used, neon)
 		if not small.is_empty():
-			_write(face, small, room * 0.2, -room * 0.37, "sign_light", false)
+			_write(face, small, room * 0.24, -room * 0.36, "sign_light", false)
 		var half := Vector2(width / 2.0 - 0.035, height / 2.0 - 0.035)
 		var corners := PackedVector3Array([Vector3(-half.x, half.y, 0), Vector3(half.x, half.y, 0), Vector3(half.x, -half.y, 0), Vector3(-half.x, -half.y, 0)])
 		if style == "bulbs":
@@ -62,7 +62,14 @@ func _write(face: Node3D, line: String, tall: float, y: float, with_font: String
 		label.set_meta(&"neon", true)
 		label.modulate = Color(ink.r * 2.2, ink.g * 2.2, ink.b * 2.2)
 	label.shaded = not neon and style == "plain"
-	var wide := label.get_aabb().size.x
-	if wide > width - 0.2:
-		label.pixel_size *= (width - 0.2) / wide
+	fit(label, width - 0.2)
 	_words.append(label)
+
+
+## Makes a label smaller if it is wider than this. The label's own box is empty until the next
+## frame, so the font is asked.
+static func fit(label: Label3D, most: float) -> void:
+	var used := label.font if label.font != null else ThemeDB.fallback_font
+	var wide := used.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, label.font_size).x * label.pixel_size
+	if wide > most:
+		label.pixel_size *= most / wide

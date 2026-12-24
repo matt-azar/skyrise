@@ -126,9 +126,7 @@ static func photograph(picture: Image, line: String) -> Held:
 		label.modulate = Color("7a2a22")
 		label.position = Vector3(0, row[2], 0.0025)
 		held.add_child(label)
-		var wide := label.get_aabb().size.x
-		if wide > 0.145:
-			label.pixel_size *= 0.145 / wide
+		CasinoSign.fit(label, 0.145)
 	var low := Transform3D(Basis.from_euler(Vector3(-0.35, -0.2, 0.05)), Vector3(0.17, -0.15, -0.4))
 	var near := Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.24))
 	held.pose = low

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dad7rvey80ssq"
-path="res://.godot/imported/hurly_burly.jpg-c68f61cca70a1399646ad0c0db5c100b.ctex"
+path.s3tc="res://.godot/imported/hurly_burly.jpg-c68f61cca70a1399646ad0c0db5c100b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/casino_posters/hurly_burly.jpg"
-dest_files=["res://.godot/imported/hurly_burly.jpg-c68f61cca70a1399646ad0c0db5c100b.ctex"]
+dest_files=["res://.godot/imported/hurly_burly.jpg-c68f61cca70a1399646ad0c0db5c100b.s3tc.ctex"]
 
 [params]
 

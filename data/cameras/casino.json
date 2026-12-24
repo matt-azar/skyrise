@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id":"l61_slots","name":"L61 slots","at":[-8.45,3.75,14.55],"aim":[-14.0,1.1,0.0]},
+    {"id":"l61_arrival","name":"L61 arrival","at":[-7.55,3.75,1.75],"aim":[0.0,1.1,8.15]},
+    {"id":"l61_pit","name":"L61 pit","at":[19.55,3.75,14.55],"aim":[14.0,1.1,5.0]},
+    {"id":"l61_cage","name":"L61 cage","at":[-7.55,3.75,-5.45],"aim":[0.0,1.1,-10.0]},
+    {"id":"l61_lounge","name":"L61 lounge","at":[8.45,3.75,-5.45],"aim":[14.0,1.1,-10.0]},
+    {"id":"l62_keno","name":"L62 keno","storey":1,"at":[-8.45,3.75,-14.55],"aim":[-14.0,1.1,0.0]},
+    {"id":"l62_gallery","name":"L62 gallery","storey":1,"at":[-7.55,3.75,14.55],"aim":[0.0,1.1,8.15]},
+    {"id":"l62_poker","name":"L62 poker","storey":1,"at":[19.55,3.75,-4.55],"aim":[14.0,1.1,5.0]},
+    {"id":"l62_eye","name":"L62 eye","storey":1,"at":[7.55,3.75,-14.55],"aim":[0.0,1.1,-10.0]},
+    {"id":"l62_buffet","name":"L62 buffet","storey":1,"at":[8.45,3.75,-5.45],"aim":[14.0,1.1,-10.0]},
+    {"id":"l63_show","name":"L63 show","storey":2,"at":[-8.45,3.75,14.55],"aim":[-14.0,1.1,0.0]},
+    {"id":"l63_foyer","name":"L63 foyer","storey":2,"at":[-7.55,3.75,1.75],"aim":[0.0,1.1,3.4]},
+    {"id":"l63_suite","name":"L63 suite","storey":2,"at":[7.55,3.75,14.55],"aim":[0.0,1.1,10.25]},
+    {"id":"l63_porthole","name":"L63 porthole","storey":2,"at":[8.45,3.75,14.55],"aim":[14.0,1.1,5.0]},
+    {"id":"l63_backstage","name":"L63 backstage","storey":2,"at":[-7.55,3.75,-5.45],"aim":[0.0,1.1,-10.0]},
+    {"id":"l63_chapel","name":"L63 chapel","storey":2,"at":[19.55,3.75,-5.45],"aim":[14.0,1.1,-10.0]},
+    {"id":"l64_balcony","name":"L64 balcony","storey":3,"look":"wall","yaw":-90.0,"at":[-8.14,3.1,14.55],"aim":[-14.0,1.1,0.0]},
+    {"id":"l64_deck","name":"L64 deck","storey":3,"look":"wall","yaw":90.0,"at":[-7.9,3.1,14.55],"aim":[0.0,1.1,8.15]},
+    {"id":"l64_pool","name":"L64 pool","storey":3,"look":"wall","yaw":180.0,"at":[8.45,3.1,14.85],"aim":[14.0,1.1,5.0]},
+    {"id":"l64_boneyard","name":"L64 boneyard","storey":3,"look":"wall","yaw":90.0,"at":[-7.9,3.1,-5.45],"aim":[0.0,1.1,-10.0]},
+    {"id":"l64_signs","name":"L64 signs","storey":3,"look":"wall","yaw":90.0,"at":[8.1,3.1,-5.45],"aim":[14.0,1.1,-10.0]}
+  ]
+}

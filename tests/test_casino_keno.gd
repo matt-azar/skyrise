@@ -309,7 +309,7 @@ func test_casino_keno_small_things() -> void:
 		await physics_frames(3)
 	check(Hands.has(game.player, "casino_keno_pencil"), "no pencil in hand")
 	Hands.carried(game.player).on_use.call(game.player)
-	check(Captions.showing(game.player).contains("cuff"), "the pencil works nothing out")
+	check(Captions.showing(game.player).contains("best finishes"), "the pencil works nothing out")
 	(await enter("KenoRadio")).call(&"_switch")
 	var glasses := await enter("KenoBinoculars") as Prop
 	await stand(glasses, Vector3(0, 0, 0.7))

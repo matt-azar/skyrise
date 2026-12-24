@@ -35,8 +35,8 @@ func _ready() -> void:
 func _show() -> void:
 	_count.text = "%05d" % count
 	_last.text = "%s, %d chips" % [last, chips]
-	var wide := _last.get_aabb().size.x
-	_last.pixel_size = 0.12 / 64.0 * minf(1.0, 1.7 / maxf(wide / (_last.pixel_size / (0.12 / 64.0)), 0.01))
+	_last.pixel_size = 0.12 / 64.0
+	CasinoSign.fit(_last, 1.7)
 
 
 func capture() -> Dictionary:

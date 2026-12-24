@@ -95,9 +95,7 @@ func _show() -> void:
 		var label := _rows[i][1] as Label3D
 		label.text = row[1]
 		label.pixel_size = 0.0125 / 64.0
-		var wide := label.get_aabb().size.x
-		if wide > 0.17:
-			label.pixel_size *= 0.17 / wide
+		CasinoSign.fit(label, 0.17)
 	var shown: Array[String] = ["Lena Quill", "Gus Marlowe", "Ferris Toll"]
 	shown.append_array(signed)
 	shown = shown.slice(maxi(shown.size() - LINES + 1, 0))

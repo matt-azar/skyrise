@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvvy41e1j7k56"
-path="res://.godot/imported/kellar_1.jpg-8dc555f36da5e964048d6ee181c205de.ctex"
+path.s3tc="res://.godot/imported/kellar_1.jpg-8dc555f36da5e964048d6ee181c205de.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/casino_posters/kellar_1.jpg"
-dest_files=["res://.godot/imported/kellar_1.jpg-8dc555f36da5e964048d6ee181c205de.ctex"]
+dest_files=["res://.godot/imported/kellar_1.jpg-8dc555f36da5e964048d6ee181c205de.s3tc.ctex"]
 
 [params]
 

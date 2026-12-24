@@ -22,9 +22,7 @@ func _ready() -> void:
 		for line: Array in [[1, 0.056, 0.045, "f4e8cc"], [2, 0.04, -0.05, "bfe5df"]]:
 			var label := words(ROWS[i][line[0]], line[1], Vector3(-0.27, y + float(line[2]), 0.0835), Color(line[3] as String), "sign" if line[0] == 1 else "sign_light")
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-			var wide := label.get_aabb().size.x
-			if wide > 0.8:
-				label.pixel_size *= 0.8 / wide
+			CasinoSign.fit(label, 0.8)
 		handle("How to get to " + String(ROWS[i][0]), Vector3(1.14, 0.25, 0.05), Vector3(0, y, 0.09), func(_player: Player) -> void:
 			sound("button", Vector3(0, y, 0.1), -8.0)
 			_light(i)

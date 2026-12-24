@@ -171,9 +171,7 @@ static func paper_of(license: Array) -> Held:
 		label.modulate = Color(row[4] as String)
 		label.position = Vector3(0, row[2], 0.0012)
 		held.add_child(label)
-		var wide := label.get_aabb().size.x
-		if wide > 0.21:
-			label.pixel_size *= 0.21 / wide
+		CasinoSign.fit(label, 0.21)
 	var low := Transform3D(Basis.from_euler(Vector3(-0.35, -0.2, 0.05)), Vector3(0.17, -0.16, -0.42))
 	var near := Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.25))
 	held.pose = low
@@ -291,9 +289,7 @@ func _show() -> void:
 		var label := _lines[2 + i * 2]
 		label.text = shown if not shown.is_empty() else ". . . . . . . . . . ."
 		label.pixel_size = 0.0155 / 64.0
-		var wide := label.get_aabb().size.x
-		if wide > 0.23:
-			label.pixel_size *= 0.23 / wide
+		CasinoSign.fit(label, 0.23)
 	_stamp.visible = not license.is_empty()
 	_take.enabled = not license.is_empty()
 	_take.collision_layer = Interactable.LAYER if not license.is_empty() else 0
