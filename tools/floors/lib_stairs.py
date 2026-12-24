@@ -67,7 +67,9 @@ t = []
 # The string: a sloping beam of stone with moldings and flowers, over the ends of the steps
 lean = math.degrees(math.atan(SLOPE))
 for low, high, deep in ((-.32, .1, .1), (.06, .13, .16), (-.35, -.27, .15)):
-    t.append(prism([[lx(18.24), climb(18.24) + low if low > 0 else max(climb(18.24) + low, 0)], [lx(18.24 if low > 0 else 18.2 + low / SLOPE), max(climb(18.2) + low, 0)], [lx(11.2), LIFT + low], [lx(11.2), LIFT + high], [lx(18.24), climb(18.24) + high]], deep, 0, 0, 0, STONE))
+    foot = [[lx(18.2), max(low, 0)]] if high > 0 else [[lx(18.2 + high / SLOPE), 0]]
+    if low < 0: foot.append([lx(18.2 + low / SLOPE), 0])
+    t.append(prism(foot + [[lx(11.2), LIFT + low], [lx(11.2), LIFT + high]] + ([[lx(18.2), high]] if high > 0 else []), deep, 0, 0, 0, STONE))
 for i in range(12):
     x = 17.55 - i * .55
     t += rosette(lx(x), climb(x) - .105, .055)
@@ -98,7 +100,7 @@ for sx in (-1, 1):
 for i in range(20):
     a = i * math.tau / 20
     t.append(sph(.075, .035, .02, book[0] + .29 * math.cos(a), book[1] - .018 + .29 * math.sin(a), .058, STONE, 8))
-t.append(prism([[lx(11.2), 2.06], [lx(14.68), 2.06], [lx(14.68), climb(14.68) - .3], [lx(11.2), LIFT - .3]], .07, 0, 0, -.02, STONE))
+t.append(prism([[lx(11.2), 2.06], [lx(18.2 - 2.36 / SLOPE), 2.06], [lx(11.2), LIFT - .3]], .07, 0, 0, -.02, STONE))
 t.append(b(3.5, .07, .11, lx(12.95), 2.02, -.01, STONE, r=.02))
 t.append(s(.1, LIFT - .3, 2.4, lx(11.22), 0, -1.24, STONE)); t.append(b(.13, .12, 2.42, lx(11.2), 0, -1.24, STONE, r=.012))
 for z in (-.62, -1.86): t += [b(.02, 2.6, .9, lx(11.16), .5, z, "#b9ae90 r0.9", r=.004), b(.028, 2.44, .74, lx(11.158), .58, z, STONE, r=.004)]
@@ -169,11 +171,11 @@ q = [b(2.96, 2.3, .03, 0, 0, .015, "#d9cfb4 r0.55"), *[b(.09, 2.42, .06, sx * 1.
      b(2.7, .006, .006, 0, 1.93, .031, GILT), b(.006, 1.5, .004, -.47, .3, .031, "#b8ad90 r0.8"), b(.006, 1.5, .004, .47, .3, .031, "#b8ad90 r0.8")]
 add("donors", q, script="donors")
 
-# A brass bowl on a marble shell, on the wall. fountain.gd makes the water at (0, 0.97, 0.2).
-add("fountain", [b(.62, 1.5, .03, 0, .12, .015, STONE, r=.01), prism([[-.31, 0], [.31, 0], [.31, .06], [.2, .2], [0, .27], [-.2, .2], [-.31, .06]], .03, 0, 1.62, .015, STONE), *rosette(0, 1.72, .032, .06), hit(.5, .95, .42, 0, 0, .2),
-    lathe([[0, 0], [.15, 0], [.16, .03], [.1, .07], [.075, .16], [.07, .5], [.09, .62], [.12, .68], [0, .68]], 0, .0, .2, STONE, sides=24),
-    lathe([[.1, 0], [.2, .05], [.25, .13], [.27, .2], [.285, .21], [.285, .225], [.25, .225], [.2, .13], [.08, .06], [0, .055]], 0, .68, .2, BRASS, sides=32), cyl(.05, .008, 0, .738, .2, "#2c2a26 r0.6"),
-    tube([[.14, .86, .2], [.14, .93, .2], [.12, .965, .2], [.1, .965, .2]], .011, BRASS), lathe([[0, 0], [.02, 0], [.022, .015], [.012, .03], [0, .03]], .2, .905, .2, BRASS, sides=14),
+# A brass bowl on a marble shell, on the wall. fountain.gd makes the water at (0, 0.97, 0.3).
+add("fountain", [b(.62, 1.5, .03, 0, .12, .015, STONE, r=.01), prism([[-.31, 0], [.31, 0], [.31, .06], [.2, .2], [0, .27], [-.2, .2], [-.31, .06]], .03, 0, 1.62, .015, STONE), *rosette(0, 1.72, .032, .06), hit(.56, .95, .56, 0, 0, .3),
+    lathe([[0, 0], [.15, 0], [.16, .03], [.1, .07], [.075, .16], [.07, .5], [.09, .62], [.12, .68], [0, .68]], 0, .0, .3, STONE, sides=24),
+    lathe([[.1, 0], [.2, .05], [.25, .13], [.27, .2], [.285, .21], [.285, .225], [.25, .225], [.2, .13], [.08, .06], [0, .055]], 0, .68, .3, BRASS, sides=32), cyl(.05, .008, 0, .738, .3, "#2c2a26 r0.6"),
+    tube([[.14, .86, .3], [.14, .93, .3], [.12, .965, .3], [.1, .965, .3]], .011, BRASS), lathe([[0, 0], [.02, 0], [.022, .015], [.012, .03], [0, .03]], .2, .905, .3, BRASS, sides=14),
     tube([[-.17, 1.16, .03], [-.17, 1.13, .05], [-.17, 1.12, .07]], .004, BRASS), lathe([[0, 0], [.026, 0], [.032, .06], [.036, .066], [.033, .066], [.029, .06], [.024, .004], [0, .004]], -.17, 1.04, .07, BRASS, sides=16)], script="fountain")
 
 # Seats: a stone bench below, a cushioned one in the window
@@ -187,7 +189,7 @@ add("window_seat", [s(1.66, .42, .52, 0, 0, 0, OAK, r=.006), b(1.7, .035, .56, 0
 def picture(id, name, x, z, yaw, tall=1.04, y=1.64, **k): return P(f"stairs_{id}", "lib_stairs_poster", x, z, yaw, y=y, picture=name, tall=tall, **k)
 
 
-WEST, SOUTH = 8.08, 1.22 # The faces of the walls
+WEST, SOUTH = 8.1, 1.2 # The faces of the walls
 WAR = ("books_wanted", "camp_library", "hey_fellows", "lonely_hours", "war_service")
 WPA = ("january", "march", "september", "october")
 MAGAZINES = ("thanksgiving", "harper_may98", "harper_may99", "twins", "his_book")
@@ -204,15 +206,15 @@ def place():
     high = [P("stairs_rail", "lib_stairs_rail", OX, OZ), P("stairs_augusta", "lib_stairs_poster", WEST, -3.65, 90, y=1.75, picture="augusta", tall=1.3, gilt=True),
             P("stairs_carved_open", "lib_stairs_carving", 14.6, -4.9, y=2.5, words_on_it="GIFT OF AUGUSTA LANTHORN 1911", tall=.17),
             P("stairs_donors", "lib_stairs_donors", WEST, -.72, 90, y=.52),
-            *[P(f"stairs_bust_{who}", "lib_stairs_bust", 12.4 + i * 1.6, -1.95, who=who) for i, who in enumerate(("keller", "lincoln", "unknown", "roman"))],
-            P("stairs_found", "lib_stairs_found", 16.6, -.3), P("stairs_fountain", "lib_stairs_fountain", 19.15, -4.92),
+            *[P(f"stairs_bust_{who}", "lib_stairs_bust", 12.8 + i * 1.9, -1.95, who=who) for i, who in enumerate(("keller", "lincoln", "unknown"))],
+            P("stairs_found", "lib_stairs_found", 16.6, -.3), P("stairs_fountain", "lib_stairs_fountain", 19.15, -4.9),
             P("stairs_window_seat", "lib_stairs_window_seat", 19.56, -.55, 270), P("stairs_umbrellas", "salon_umbrella_stand", 12.35, 1.0, 180),
             *[picture(f"magazine_{i + 1}", name, x, SOUTH, 180, 1.12) for i, (name, x) in enumerate(zip(MAGAZINES, (18.6, 17.3, 16.0, 11.0, 9.6)))]]
     return {"props": on(LOW, *low) + on(HIGH, *high), "lights": on(LOW, glow("stairs_posters_28", 9.2, -1.2, 3.2, .8, 5), glow("stairs_owls_28", 18.5, -.6, 3.2, .8, 5)) + on(HIGH, glow("stairs_landing_29", 9.4, -3.0, 3.4, .8, 5), glow("stairs_window_29", 18.2, -1.0, 3.4, .7, 5))}
 
 
 VIEWS = [
-    {"name": "foot", "level": 28, "at": [18.5, 1.67, .9], "yaw": 5, "pitch": -4}, {"name": "hall", "level": 28, "at": [8.6, 1.67, .9], "yaw": 300, "pitch": -2}, {"name": "owl", "level": 28, "at": [18.3, 1.6, -.5], "yaw": 32, "pitch": -4},
+    {"name": "foot", "level": 28, "at": [18.5, 1.67, .9], "yaw": 5, "pitch": -4}, {"name": "hall", "level": 28, "at": [8.6, 1.67, .9], "yaw": 300, "pitch": -2}, {"name": "bust_near", "level": 29, "at": [14.4, 1.7, -.6], "yaw": 10, "pitch": -8}, {"name": "fountain", "level": 29, "at": [19.1, 1.6, -3.4], "yaw": 0, "pitch": -14}, {"name": "owl", "level": 28, "at": [18.3, 1.6, -.5], "yaw": 32, "pitch": -4},
     {"name": "booths", "level": 28, "at": [13.0, 1.6, .2], "yaw": 0, "pitch": 0}, {"name": "booth", "level": 28, "at": [11.88, 1.25, -2.75], "yaw": 0, "pitch": -5}, {"name": "war", "level": 28, "at": [11.4, 1.6, -1.2], "yaw": 90, "pitch": -4},
     {"name": "wpa", "level": 28, "at": [11.2, 1.6, -2.0], "yaw": 190, "pitch": 0}, {"name": "landing", "level": 29, "at": [12.0, 1.67, -.2], "yaw": 62, "pitch": -2}, {"name": "busts", "level": 29, "at": [13.6, 1.6, .9], "yaw": 345, "pitch": -8},
     {"name": "found", "level": 29, "at": [16.6, 1.75, .4], "yaw": 0, "pitch": -45}, {"name": "top", "level": 29, "at": [12.4, 1.67, -.4], "yaw": 78, "pitch": -4}, {"name": "well", "level": 29, "at": [10.3, 1.67, -3.6], "yaw": 270, "pitch": -14},

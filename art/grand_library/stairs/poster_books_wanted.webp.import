@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn5e0a5onvg8x"
-path="res://.godot/imported/poster_books_wanted.webp-cbb38ff11cdcbb5b4474428e8f6a0bff.ctex"
+path.s3tc="res://.godot/imported/poster_books_wanted.webp-cbb38ff11cdcbb5b4474428e8f6a0bff.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/stairs/poster_books_wanted.webp"
-dest_files=["res://.godot/imported/poster_books_wanted.webp-cbb38ff11cdcbb5b4474428e8f6a0bff.ctex"]
+dest_files=["res://.godot/imported/poster_books_wanted.webp-cbb38ff11cdcbb5b4474428e8f6a0bff.s3tc.ctex"]
 
 [params]
 

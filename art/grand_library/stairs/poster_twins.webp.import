@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://do34qxmdwnvdj"
-path="res://.godot/imported/poster_twins.webp-1895fcd0ead6ea17488c102a750483fe.ctex"
+path.s3tc="res://.godot/imported/poster_twins.webp-1895fcd0ead6ea17488c102a750483fe.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/stairs/poster_twins.webp"
-dest_files=["res://.godot/imported/poster_twins.webp-1895fcd0ead6ea17488c102a750483fe.ctex"]
+dest_files=["res://.godot/imported/poster_twins.webp-1895fcd0ead6ea17488c102a750483fe.s3tc.ctex"]
 
 [params]
 

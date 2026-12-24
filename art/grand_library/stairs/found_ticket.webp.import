@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dn3bdbpmjjod8"
-path="res://.godot/imported/found_ticket.webp-62e6abf35a15effcba2fdd2ed0d5ca46.ctex"
+path.s3tc="res://.godot/imported/found_ticket.webp-62e6abf35a15effcba2fdd2ed0d5ca46.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/stairs/found_ticket.webp"
-dest_files=["res://.godot/imported/found_ticket.webp-62e6abf35a15effcba2fdd2ed0d5ca46.ctex"]
+dest_files=["res://.godot/imported/found_ticket.webp-62e6abf35a15effcba2fdd2ed0d5ca46.s3tc.ctex"]
 
 [params]
 

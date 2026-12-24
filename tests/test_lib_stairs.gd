@@ -47,8 +47,9 @@ func test_lib_stairs_listening_is_stamped() -> void:
 	var booth := await enter("StairsBooth3") as LibStairsBooth
 	booth.station_here.use(game.player)
 	booth.play()
+	booth.speaker().stop() # Its clock then runs by itself.
 	booth.time = 25.0
-	await physics_frames(3)
+	await wait_until(func() -> bool: return library().has_stamp("listened"), 5.0, "a stamp")
 	check(library().has_stamp("listened"), "no stamp")
 	await press(&"leave")
 
@@ -103,7 +104,7 @@ func test_lib_stairs_a_book_goes_to_camp_and_back() -> void:
 
 
 func test_lib_stairs_busts_turn() -> void:
-	for who: String in ["Keller", "Lincoln", "Unknown", "Roman"]:
+	for who: String in ["Keller", "Lincoln", "Unknown"]:
 		var bust := await enter("StairsBust" + who, 1)
 		prompted(bust, "Turn").use(game.player)
 		var kept: Dictionary = JSON.parse_string(JSON.stringify(bust.capture()))
@@ -125,7 +126,7 @@ func test_lib_stairs_things_found_in_books() -> void:
 	check(Hands.carried(case) == null, "not put back")
 	prompted(case, "Take the letter").use(game.player)
 	Hands.of(game.player).discard()
-	await wait_until(func() -> bool: return prompted(case, "Take the letter") != null, 4.0, "the letter to come home")
+	await wait_until(func() -> bool: return case.is_home("letter"), 4.0, "the letter to come home")
 	prompted(case, "Lower the lid").use(game.player)
 	var look := prompted(case, "Look into")
 	check(look.collision_layer != 0, "no looking through the lid")

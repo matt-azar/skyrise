@@ -224,6 +224,10 @@ func _take(thing: Dictionary, player: Player) -> void:
 	sound("page", _lying[id].position, -14.0, 1.1)
 
 
+func is_home(id: String) -> bool:
+	return not _away.has(id)
+
+
 func _home(id: String) -> void:
 	_away.erase(id)
 	_lying[id].show()

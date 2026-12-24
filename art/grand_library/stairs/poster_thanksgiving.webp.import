@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cto8xcdmg15dk"
-path="res://.godot/imported/poster_thanksgiving.webp-e896e9549e411b7e9e45ab8f896dea83.ctex"
+path.s3tc="res://.godot/imported/poster_thanksgiving.webp-e896e9549e411b7e9e45ab8f896dea83.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/stairs/poster_thanksgiving.webp"
-dest_files=["res://.godot/imported/poster_thanksgiving.webp-e896e9549e411b7e9e45ab8f896dea83.ctex"]
+dest_files=["res://.godot/imported/poster_thanksgiving.webp-e896e9549e411b7e9e45ab8f896dea83.s3tc.ctex"]
 
 [params]
 

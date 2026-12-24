@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1j5fxa7ts1xv"
-path="res://.godot/imported/found_five.webp-98e1264366f449f36812d33de99d54d9.ctex"
+path.s3tc="res://.godot/imported/found_five.webp-98e1264366f449f36812d33de99d54d9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/stairs/found_five.webp"
-dest_files=["res://.godot/imported/found_five.webp-98e1264366f449f36812d33de99d54d9.ctex"]
+dest_files=["res://.godot/imported/found_five.webp-98e1264366f449f36812d33de99d54d9.s3tc.ctex"]
 
 [params]
 

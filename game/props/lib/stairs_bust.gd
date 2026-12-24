@@ -5,9 +5,8 @@ const TOP := 1.03
 const STEP := PI / 6.0
 const BUSTS := {
 	"keller": {"scene": "res://art/models/lib_bust_keller/lib_bust_keller.gltf", "words": "HELEN KELLER", "say": "Helen Keller. Onorio Ruotolo, 1916."},
-	"lincoln": {"scene": "res://art/models/lib_bust_lincoln/lib_bust_lincoln.gltf", "words": "A. LINCOLN", "say": "Abraham Lincoln. Leonard Wells Volk, 1860."},
+	"lincoln": {"scene": "res://art/models/lib_bust_lincoln/lib_bust_lincoln.gltf", "words": "A. LINCOLN", "say": "Life mask of Abraham Lincoln. Leonard Wells Volk, 1860."},
 	"unknown": {"scene": "res://art/models/marble_bust_01/marble_bust_01.gltf", "words": "PORTRAIT BUST", "say": "Portrait bust in marble. The sculptor is not known."},
-	"roman": {"scene": "res://art/models/rome_bust/rome_bust.glb", "words": "ROMAN COPY", "say": "Marble bust after a Roman original."},
 }
 
 @export var who := "keller"
@@ -24,6 +23,12 @@ func _ready() -> void:
 	var model := (load(about.scene) as PackedScene).instantiate() as Node3D
 	_turning.add_child(model)
 	Blocks.light_from_probes(model)
+	if who == "keller": # The scan has no color of its own.
+		for mesh: Node in model.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).material_override = Blocks.material("#b9ab8c r0.75")
+	if who == "lincoln": # The scan lies on its back.
+		model.transform = Transform3D(Basis(Vector3.RIGHT, PI / 2.0).scaled(Vector3.ONE * 0.5), Vector3(0, 0.25, -0.1))
+		rounded(Vector3(0.16, 0.1, 0.14), 0.012, Vector3(0, 0.05, 0), "#cbbf9f r0.7", _turning)
 	var plate := words(about.words, 0.03, Vector3(0, 0.735, 0.178), Color("2a2018"), "serif_bold")
 	plate.pixel_size = minf(plate.pixel_size, 0.21 / plate.font.get_string_size(about.words, HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x)
 	plate.visibility_range_end = 8.0

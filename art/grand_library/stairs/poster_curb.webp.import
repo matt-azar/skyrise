@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cifa6jdj3ikum"
-path="res://.godot/imported/poster_curb.webp-91a10cff2ecf591147b8a1f436a3660e.ctex"
+path.s3tc="res://.godot/imported/poster_curb.webp-91a10cff2ecf591147b8a1f436a3660e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/stairs/poster_curb.webp"
-dest_files=["res://.godot/imported/poster_curb.webp-91a10cff2ecf591147b8a1f436a3660e.ctex"]
+dest_files=["res://.godot/imported/poster_curb.webp-91a10cff2ecf591147b8a1f436a3660e.s3tc.ctex"]
 
 [params]
 

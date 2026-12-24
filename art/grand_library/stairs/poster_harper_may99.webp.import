@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx3j724m4issx"
-path="res://.godot/imported/poster_harper_may99.webp-e690b86a1ee1ff6e3d3666471c26d0c4.ctex"
+path.s3tc="res://.godot/imported/poster_harper_may99.webp-e690b86a1ee1ff6e3d3666471c26d0c4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/stairs/poster_harper_may99.webp"
-dest_files=["res://.godot/imported/poster_harper_may99.webp-e690b86a1ee1ff6e3d3666471c26d0c4.ctex"]
+dest_files=["res://.godot/imported/poster_harper_may99.webp-e690b86a1ee1ff6e3d3666471c26d0c4.s3tc.ctex"]
 
 [params]
 

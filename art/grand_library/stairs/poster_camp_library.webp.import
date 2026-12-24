@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bb63n5w484mhy"
-path="res://.godot/imported/poster_camp_library.webp-0cf4f38173e3c8bec56f1abfbe254b59.ctex"
+path.s3tc="res://.godot/imported/poster_camp_library.webp-0cf4f38173e3c8bec56f1abfbe254b59.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/stairs/poster_camp_library.webp"
-dest_files=["res://.godot/imported/poster_camp_library.webp-0cf4f38173e3c8bec56f1abfbe254b59.ctex"]
+dest_files=["res://.godot/imported/poster_camp_library.webp-0cf4f38173e3c8bec56f1abfbe254b59.s3tc.ctex"]
 
 [params]
 

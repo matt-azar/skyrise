@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c36be28wxe5ug"
-path="res://.godot/imported/found_readers.webp-b8c17504f7a7fccc3257d207c6dc422a.ctex"
+path.s3tc="res://.godot/imported/found_readers.webp-b8c17504f7a7fccc3257d207c6dc422a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/stairs/found_readers.webp"
-dest_files=["res://.godot/imported/found_readers.webp-b8c17504f7a7fccc3257d207c6dc422a.ctex"]
+dest_files=["res://.godot/imported/found_readers.webp-b8c17504f7a7fccc3257d207c6dc422a.s3tc.ctex"]
 
 [params]
 
