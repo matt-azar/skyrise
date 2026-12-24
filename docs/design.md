@@ -36,7 +36,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 24 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
 | 25 | Julius Caesar (four stories) | All eighteen scenes of the play: speak at the Forum, mend shoes, swim the Tiber, unmask a forger, sit in Caesar's chair, dream Calpurnia's dream, play a lute until the ghost comes, fight Philippi on a table. In the loft above, work the storm, turn the stars and run a toy theater |
 | 26 | Moby-Dick, The Pequod (four stories) | Row out of the tower after the whale for three days, climb to the masthead, light the try-works, hammer a harpoon, stop a leak, hear the sermon, sleep at the Spouter-Inn, read the whole novel, and walk the sea floor under the white whale |
-| 27 | Personne, a restaurant | Lay a table by the ruler, make seven courses by hand and see them eaten by nobody: open oysters, clear a broth, press a duck, wait for a soufflé. Crêpes in flames, champagne by saber, absinthe, pulled sugar, ice carving, a printed menu, a table for thirteen |
+| 27 | Personne, a restaurant | Lay a table by the ruler, make seven courses by hand and serve them: open oysters, clear a broth, press a duck, bake a soufflé. Crêpes in flames, champagne by saber, absinthe, pulled sugar, ice carving, a printed menu, a table for thirteen |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look

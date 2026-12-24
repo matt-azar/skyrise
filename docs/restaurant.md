@@ -1,6 +1,6 @@
 # Personne, the restaurant
 
-Level 3, floor id `restaurant`: a grand Paris restaurant of 1900, built inside the tower and kept polished ever since. *Personne* is French for "nobody". Everything is ready for the eight o'clock seating, and nobody has come. Nobody comes every night.
+Level 3, floor id `restaurant`: a grand Paris restaurant of 1900, built inside the tower and kept polished ever since. *Personne* is French for "nobody". Everything is ready for the eight o'clock seating, and no guests are there.
 
 ## Look
 
@@ -12,28 +12,31 @@ Level 3, floor id `restaurant`: a grand Paris restaurant of 1900, built inside t
 - Fonts: `deco` for signs, `serif` and `serif_italic` for print, `script` for menus, `hand` for handwriting.
 - Lights are baked `glow()`s in the floor's data. A prop's own `lamp` costs speed: at most two in a room, small, and only while something burns. No `SubViewport` with a 3D scene. Matt also plays on a laptop with built-in Intel graphics: merge still parts, and keep a room under about 150,000 triangles.
 
-## Story (never explained)
+## Story
 
-A guest books as **M. Personne**, a table for one, every night since the opening. The book, the coat ticket and the bill all say so. The plates come back clean. The staff are sure that he is the inspector of the *Guide*, who is always anonymous, so they cook for him with all their hearts. The house has two stars, and room on the plaque for a third.
+A **M. Personne** has table 7 reserved for one at eight o'clock, every night. His name stands among the other guests in the book, on the tickets and on the last stool at the bar. Dishes set down at a table are eaten while the player isn't looking, his dinner goes on slowly, and his absinthe is drunk and paid for. That is the only strange thing here.
 
-The dishes are washed by **Ivy**, who writes on slips by the sink that the plates come back clean already. Other floors know an Ivy too. Only the kitchen, the cloakroom and one other place mention her, lightly.
+**No text points it out.** Nothing says that a chair is warm, that a plate came back clean or that nobody is there, and nothing puns on the name. Matt asked for eeriness that is subtle and for writing that is direct and minimalist, without fragments or quips: "Show, don't tell." So:
+
+- Captions are plain whole sentences that tell the player what to do, what something is or why it didn't work. If the player can see it, there is no caption.
+- Documents are real working papers: recipes, rotas, orders, letters with a purpose.
 
 The staff left notes, and speak only through tubes, a house telephone and recordings:
 
 | Who | What | Voice |
 |---|---|---|
-| Monsieur Anselme | Maître d'hôtel. Exact, tender about napkins | `bm_george` |
+| Monsieur Anselme | Maître d'hôtel. Exact and polite | `bm_george` |
 | Odile Marchand | Chef. Few words, all of them about heat | `bf_isabella` |
-| Lucien Faure | Sommelier. Speaks of bottles as of relatives | `bm_fable` |
+| Lucien Faure | Sommelier. Patient | `bm_fable` |
 | Bettine | Pastry cook. Cheerful, whispers near a soufflé | `bf_emma` |
 | Old Gaspard | Oysters, ice and cold things. Was a sailor | `bm_daniel` |
 | Madame Rose | Cloakroom. Knows everybody by their coats | `bf_lily` |
 
-Record with `tools/audio/voices.py restaurant_<area>`. Lines are short, dry and kind. American spelling. Use a French word only where a menu would.
+Record with `tools/audio/voices.py restaurant_<area>`. A line is what a colleague would really say, in one or two whole sentences. American spelling.
 
 ## The evening
 
-Seven courses, in any order, each made by hand somewhere on the floor. A finished one is a `Held` plate from `RestDish.held(course, quality)`. The player can taste it, or set it down at any `RestPlace`, where the player eats it or nobody does, unseen. When all seven have been served, the third star arrives. Nothing can fail: a worse plate only gets a drier remark. Nothing is locked behind anything.
+Seven courses, in any order, each made by hand somewhere on the floor. A finished one is a `Held` plate from `RestDish.held(course, quality)`. The player can taste it, or set it down at any `RestPlace`, where the player eats it, or it is eaten unseen. When all seven have been served, the third star arrives. Nothing can fail: a worse plate only gets a different remark. Nothing is locked behind anything.
 
 | Course | Made in | How |
 |---|---|---|
