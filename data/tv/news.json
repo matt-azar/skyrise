@@ -1,0 +1,72 @@
+{
+  "wires": {
+    "metro": [
+      { "slug": "WINDOW", "lead": true, "lines": ["METRO WIRE 0114", "BC-WINDOW", "", "MIDTOWN - SEVERAL CALLERS THIS EVENING", "REPORT ONE LIT WINDOW IN A TOWER WHERE", "THEY SAY THERE SHOULD NOT BE ONE.", "", "NOBODY SOUNDED ALARMED.", "", "MORE TO COME."] },
+      { "slug": "PARADE", "lines": ["METRO WIRE 0115", "BC-PARADE", "", "THE HARVEST PARADE WILL FOLLOW ITS USUAL", "ROUTE. SPECTATORS ARE ASKED TO WAVE", "BACK.", "", "END IT."] },
+      { "slug": "WINDOW, 1ST LEAD", "lead": true, "lines": ["METRO WIRE 0116", "BC-WINDOW, 1ST LEAD", "", "NINE CALLERS FROM NINE ADDRESSES NOW", "DESCRIBE THE SAME WINDOW. ALL NINE SAY", "IT FACES THEM DIRECTLY.", "", "THE BUILDING'S OWNER SAYS THE FLOOR IN", "QUESTION WAS NEVER BUILT.", "", "MORE TO COME."] },
+      { "slug": "FERRY", "lines": ["METRO WIRE 0117", "BC-FERRY", "", "THE 5:59 FERRY LEFT ON TIME AND REMAINS", "ON TIME.", "", "END IT."] },
+      { "slug": "WINDOW, 2ND LEAD", "lead": true, "lines": ["METRO WIRE 0118", "BC-WINDOW, 2ND LEAD", "", "CALLERS NOW REPORT DESKS, PAPERS AND", "{lamps} IN THE ROOM BEYOND", "THE GLASS. SOMEBODY IS WALKING ABOUT.", "", "ONE CALLER SAID THEY LOOKED BUSY AND", "SHE DID NOT LIKE TO WAVE.", "", "MORE TO COME."] },
+      { "slug": "BAKERY", "lines": ["METRO WIRE 0119", "BC-BAKERY", "", "A BAKERY ON TENTH AVENUE HAS RECEIVED 40", "CALLS MEANT FOR A TELEVISION STATION.", "THE STATION HAS RECEIVED ONE CALL MEANT", "FOR THE BAKERY.", "", "END IT."] },
+      { "slug": "WINDOW, 3RD LEAD", "lead": true, "lines": ["METRO WIRE 0120", "BC-WINDOW, 3RD LEAD", "", "A MAN WITH A TELESCOPE SAYS THE PERSON", "IN THE WINDOW HAS BEEN TYPING. HE READ", "THE LAST LINE ALOUD TO THIS REPORTER:", "", "\"{typed}\"", "", "HE SAID HE HOPED HE WAS NOT INTRUDING.", "", "MORE TO COME."] },
+      { "slug": "LAMPS", "lines": ["METRO WIRE 0121", "BC-LAMPS", "", "STREET LAMPS CAME ON AT 5:59 AS PLANNED.", "", "END IT."] },
+      { "slug": "WINDOW, FINAL", "lead": true, "lines": ["METRO WIRE 0122", "BC-WINDOW, FINAL", "", "ALL CALLERS AGREE THE WINDOW IS DOING NO", "HARM. SEVERAL SAY THEY SLEEP BETTER.", "", "THEY ASK ONLY THAT WHOEVER IS UP THERE", "LEAVE ONE LAMP ON.", "", "END IT."] }
+    ],
+    "dispatch": [
+      { "slug": "STAR", "lines": ["UNION DISPATCH 0440", "BC-STAR", "", "ASTRONOMERS CONFIRM THE EVENING STAR IS", "WHERE IT WAS. IT HAS NOT MOVED SINCE THE", "LAST TIME THEY LOOKED.", "", "END IT."] },
+      { "slug": "CLOCKS", "lines": ["UNION DISPATCH 0441", "BC-CLOCKS", "", "A WORLD CONFERENCE ON CLOCKS HAS CLOSED", "WITHOUT INCIDENT. DELEGATES AGREED ON", "THE TIME.", "", "END IT."] },
+      { "slug": "WHALE", "lines": ["UNION DISPATCH 0442", "BC-WHALE", "", "A WHALE HAS BEEN SEEN OFF THE HARBOR", "MOUTH. IT APPEARS TO BE WAITING FOR", "SOMEBODY.", "", "END IT."] },
+      { "slug": "RECIPE", "lines": ["UNION DISPATCH 0443", "BC-RECIPE", "", "TODAY'S RECIPE IS ONION SOUP. ALLOW THE", "ONIONS LONGER THAN YOU WOULD THINK.", "", "END IT."] },
+      { "slug": "CORRECTION", "lines": ["UNION DISPATCH 0444", "BC-CORRECTION", "", "IN YESTERDAY'S ITEM ON TODAY, THE WORD", "TOMORROW SHOULD HAVE READ TODAY.", "", "END IT."] },
+      { "slug": "IVY", "lines": ["UNION DISPATCH 0445", "BC-IVY", "", "EDITORS: DISREGARD ALL ITEMS SIGNED IVY.", "WE HAVE NOBODY BY THAT NAME.", "", "THEY ARE ACCURATE, HOWEVER.", "", "END IT."] }
+    ],
+    "weather": [
+      { "slug": "FORECAST", "lines": ["WEATHER AND SPORT 0201", "BC-FORECAST", "", "TONIGHT ......... DUSK", "TOMORROW ........ DUSK", "WEEKEND ......... DUSK, CLEARING TO DUSK", "", "HIGH 61. LOW 61.", "", "END IT."] },
+      { "slug": "BALLGAME", "lines": ["WEATHER AND SPORT 0202", "BC-BALLGAME", "", "HARBOR CITY 4, VISITORS 4.", "CALLED IN THE NINTH ON ACCOUNT OF DUSK.", "", "END IT."] },
+      { "slug": "TIDES", "lines": ["WEATHER AND SPORT 0203", "BC-TIDES", "", "THE BATTERY ..... COMING IN", "HELL GATE ....... COMING IN", "SANDY HOOK ...... COMING IN", "", "END IT."] },
+      { "slug": "CHESS", "lines": ["WEATHER AND SPORT 0204", "BC-CHESS", "", "THE CHAMPIONSHIP ENTERS ITS 45TH DAY.", "BOTH PLAYERS SAY IT IS THE OTHER'S MOVE.", "", "END IT."] },
+      { "slug": "HIGH SCORES", "lines": ["WEATHER AND SPORT 0205", "BC-SCORES", "", "1. IVY", "2. IVY", "3. IVY", "", "END IT."] }
+    ]
+  },
+  "draft": [
+    ["WINDOW / 6 P.M. / LEAD", "", "GOOD EVENING. WE BEGIN TONIGHT WITH A", "LIGHT IN A WINDOW."],
+    ["", "IT HAS BEEN ON SINCE DUSK."],
+    ["NOBODY WE SPOKE TO COULD SAY WHOSE IT", "IS."],
+    ["SEVERAL ASKED US TO CHECK ON YOU.",
+     "", "WE SAID YOU SEEMED FINE."],
+    ["", "THIS HAS BEEN EVENING EDITION.", "STAY WITH US."]
+  ],
+  "columns": ["LEADS", "ASSIGNED", "WRITING", "TONIGHT"],
+  "cards": [
+    { "id": "window", "title": "LIT WINDOW", "note": "3 calls so far. Whose?", "column": 0, "tint": "orange" },
+    { "id": "parade", "title": "HARVEST PARADE", "note": "Film at 4. Wave back.", "column": 1, "tint": "teal" },
+    { "id": "ferry", "title": "5:59 FERRY", "note": "Still on time", "column": 2, "tint": "teal" },
+    { "id": "weather", "title": "WEATHER", "note": "Dusk (see last week)", "column": 3, "tint": "mustard" },
+    { "id": "bakery", "title": "BAKERY PHONES", "note": "Get rolls", "column": 0, "tint": "mustard" },
+    { "id": "whale", "title": "HARBOR WHALE", "note": "Who is it waiting for?", "column": 1, "tint": "teal" },
+    { "id": "nine", "title": "WINDOW: 9 CALLS", "note": "All say it faces them", "column": 1, "tint": "orange", "stage": 1 },
+    { "id": "floor", "title": "WINDOW: FLOOR?", "note": "Not on the plans. Ask Ivy", "column": 0, "tint": "orange", "stage": 2 },
+    { "id": "see", "title": "CAN THEY SEE US?", "note": "Tidy the desks", "column": 2, "tint": "orange", "stage": 3 },
+    { "id": "kill", "title": "WINDOW: LET IT BE", "note": "They like it", "column": 3, "tint": "orange", "stage": 4 }
+  ],
+  "calls": [
+    { "at": [-520, -260], "text": "W. 56th and Tenth. \"One window. Very warm looking.\"" },
+    { "at": [640, 420], "text": "E. 40th. \"It faces my kitchen.\"" },
+    { "at": [1290, -640], "text": "E. 60th, by the bridge. \"It faces my kitchen.\"" },
+    { "at": [410, -1150], "text": "The middle of the park. The caller did not say how they were calling." },
+    { "at": [-980, 1130], "text": "Pier 76. \"You can set your watch by it.\"" },
+    { "at": [2550, 260], "text": "The far shore. \"I can read by it.\"", "stage": 1 },
+    { "at": [830, 1700], "text": "Gramercy. \"Somebody's walking about. Good for them.\"", "stage": 2 },
+    { "at": [-1700, -300], "text": "The river. No boat was reported.", "stage": 3 },
+    { "at": [40, 40], "text": "This building. \"I'm on the floor below. There's no floor above me.\"", "stage": 4 }
+  ],
+  "rolodex": [
+    ["ABERNATHY, Prof.", "Clocks", "KL 5-0559"], ["BAKERY, Tenth Ave.", "Wrong number. Good rolls.", "KL 5-4500"], ["CITY HALL", "Ask for the other one", "WO 4-1200"],
+    ["DUSK", "See WEATHER", ""], ["FERRY OFFICE", "On time", "BA 9-0559"], ["GHOSTS", "See PLUMBING", ""],
+    ["HARBOR UNIT", "Knows the whale", "HA 2-0808"], ["IVY", "Upstairs", "just say it"], ["LANDLORD", "Will not discuss the floor", "MU 7-0045"],
+    ["OPTICIAN", "The man with the telescope", "TR 3-8800"], ["PLUMBING", "Not ghosts", "KL 5-7100"], ["WEATHER", "Dusk", "WE 6-1212"], ["YOU", "Already here", "ext. 45"]
+  ],
+  "trash": [
+    "MAN BITES SANDWICH, IS SORRY", "CITY WAKES, THINKS BETTER OF IT", "MOON DENIES EVERYTHING", "LOCAL LIGHT LEFT ON", "NOTHING HAPPENS: FULL REPORT",
+    "PIGEON HONORED", "WINDOW LOOKS BACK", "IVY WINS AGAIN"
+  ]
+}
