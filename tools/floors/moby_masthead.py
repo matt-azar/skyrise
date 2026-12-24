@@ -212,6 +212,6 @@ VIEWS = [
     V("loft", 11.2, .6, 330, -4), V("loft_north", 19.2, -1.2, 40, -4), V("loft_south", 12.6, -13.6, 205, -6), V("loft_east", 11.0, -8.0, 272, -8), V("nest", 15.8, -11.4, 318, 0), V("bolts", 10.9, -9.4, 60, -6),
     V("rods", 10.6, -12.2, 36, -12), V("nest_near", 16.7, -11.7, 315, 8), V("bench_near", 13.6, -2.9, 322, -22), V("stove", 17.5, -4.2, 306, -14), V("hats", 2.9, 2.6, 10, 0), V("hammock", 16.6, -2.0, 205, -8), V("board", 13.35, -.7, 180, -2),
     V("deck", -1.0, 11.6, 25, 22, 1.67, 55), V("plank", .6, 3.0, 180, -2), V("top", .6, 8.7, 200, 10, 2.05), V("sails", -14, 3.0, 230, 12),
-    use("bench", "Bench"), use("knots", "Knots"), use("flags", "Flags"), use("halyards", "Halyards"), use("links", "Corpusants"), use("nest_in", "Nest", "Perch"), use("glass", "Telescope"), use("hammock_in", "Hammock", "Sling/Berth"), use("lean", "Lean1", "Perch"),
-    {**use("masthead", "Rigging", "Masthead")},
+    use("bench", "Bench"), use("knots", "Knots"), use("flags", "Flags"), use("halyards", "Halyards"), use("links", "Corpusants"), use("nest_in", "Nest", "Perch"), use("hammock_in", "Hammock", "Sling/Berth"), use("lean", "Lean1", "Perch"),
+    use("glass", "Telescope"), # Last, because its eyepiece stays on the screen.
 ]
