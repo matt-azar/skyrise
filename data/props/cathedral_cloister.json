@@ -34,11 +34,11 @@
     ]},
     "cathedral_cloister_lawn": {"merge": true, "lods": true, "script": "res://game/props/cathedral/cloister_lawn.gd", "boxes": [
       {"size": [3.45, 0.03, 3.0113], "at": [0, 0, -11.3444], "material": "cathedral_cloister_turf", "solid": false},
-      {"size": [1.305, 0.03, 7.5488], "at": [-1.0725, 0, -4.8244], "material": "cathedral_cloister_turf", "solid": false},
-      {"size": [1.305, 0.03, 7.5488], "at": [1.0725, 0, -4.8244], "material": "cathedral_cloister_turf", "solid": false},
-      {"size": [0.05, 0.045, 7.5488], "at": [-0.42, 0, -4.8244], "material": "cathedral_carved", "solid": false},
-      {"size": [0.05, 0.045, 7.5488], "at": [0.42, 0, -4.8244], "material": "cathedral_carved", "solid": false},
-      {"size": [3.45, 0.045, 0.05], "at": [0, 0, -9.8387], "material": "cathedral_carved", "solid": false},
+      {"size": [1.305, 0.03, 7.5488], "at": [-1.077, 0, -4.8244], "material": "cathedral_cloister_turf", "solid": false},
+      {"size": [1.305, 0.03, 7.5488], "at": [1.077, 0, -4.8244], "material": "cathedral_cloister_turf", "solid": false},
+      {"size": [0.05, 0.045, 7.5488], "at": [-0.42, 0, -4.8229], "material": "cathedral_carved", "solid": false},
+      {"size": [0.05, 0.045, 7.5488], "at": [0.42, 0, -4.8229], "material": "cathedral_carved", "solid": false},
+      {"size": [3.45, 0.045, 0.05], "at": [0.0015, 0, -9.8387], "material": "cathedral_carved", "solid": false},
       {"size": [1.305, 0.045, 0.05], "at": [-1.0725, 0, -8.5988], "material": "cathedral_carved", "solid": false},
       {"size": [1.305, 0.045, 0.05], "at": [1.0725, 0, -8.5988], "material": "cathedral_carved", "solid": false}
     ]},

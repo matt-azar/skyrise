@@ -14,7 +14,7 @@ FLOOR = "cathedral"
 # Storeys: levels 75 to 79
 CRYPT, NAVE, GALLERIES, CLERESTORY, ROOF = 0, 1, 2, 3, 4
 LIFT = [0.0, 4.0, 9.0, 13.4, 18.4] # How high each storey's floor is above the crypt's
-CEILING = [3.7, 4.8, 4.1, 4.7, 5.4]
+CEILING = [3.7, 4.75, 4.1, 4.7, 5.4]
 
 # The great vessel, in meters. Heights here count from the nave's floor.
 MIDDLE = 8.15 # The nave's middle line is z = 8.15

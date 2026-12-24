@@ -81,7 +81,7 @@ walls = [q for n in range(5) for q in shell(n)]
 walls += on(CRYPT,
     out("south_75", [WEST, 15], [EAST, 15], ROUGH, height=4.0),
     wall("founders_east", [-8, 1.3], [-8, 15], ROUGH, [way("hall_to_founders", 3.6, 2.4, 2.6), way("hall_to_founders_south", 10.4, 2.4, 2.6)]), wall("spring_west", [8, 1.3], [8, 15], ROUGH, [way("hall_to_spring", 3.6, 2.4, 2.6), way("hall_to_spring_south", 10.4, 2.4, 2.6)]),
-    wall("engine_south", [WEST, 1.3], [HALL, 1.3], ROUGH, [way("founders_to_engine", 4.6, 1.4, 2.4)]), wall("treasury_south", [8, 1.3], [EAST, 1.3], ROUGH, [way("spring_to_treasury", 7.0, 1.8, 2.6)]),
+    wall("engine_south", [WEST, 1.3], [HALL, 1.3], ROUGH, [way("founders_to_engine", 4.6, 1.4, 2.4)]), wall("treasury_south", [8, 1.3], [EAST, 1.3], ROUGH, [way("crypt_steps_foot", 0.72, 1.2, 3.7), way("spring_to_treasury", 7.0, 1.8, 2.6)]),
 )
 walls += on(NAVE, # Beside the open nave the walls go all the way up.
     out("west_front", [WEST, NORTH_LINE], [WEST, SOUTH_LINE], openings=[hole("rose", MIDDLE - NORTH_LINE, ROSE[1] * 2, rn(ROSE[0] - ROSE[1]), ROSE[1] * 2)], height=VESSEL), out("east_front", [EAST, NORTH_LINE], [EAST, SOUTH_LINE], openings=[arched("east_window", MIDDLE - NORTH_LINE, EAST_WINDOW)], height=VESSEL),
@@ -265,7 +265,7 @@ for id, change in changes.items():
     next(q for q in rooms if q["id"] == id).update(change)
 for area, props in kits.items():
     if props:
-        wprops(f"cathedral_{area}", props)
+        wprops(f"cathedral_{area}", props, apart=True)
 for n, name in enumerate(NAMES):
     stop(LEVEL[n], name, FLOOR, n)
 path = R / "data/building.json"
