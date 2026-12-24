@@ -89,12 +89,7 @@ func _build_car() -> void:
 	for side: int in 3: # Cut-out clouds round the front and both ends.
 		for layer: int in 2:
 			var wide := (1.15 if side == 0 else 0.95) + 0.2 * layer
-			var outline := PackedVector2Array()
-			for i: int in 25:
-				var u := i / 24.0
-				outline.append(Vector2((u - 0.5) * wide, 0.13 + sqrt(maxf(sin(PI * u), 0.0)) * (0.13 + 0.09 * absf(sin(PI * u * 4 + layer + side))) - layer * 0.09))
-			outline.append(Vector2(wide * 0.46, -0.06))
-			outline.append(Vector2(-wide * 0.46, -0.06))
+			var outline := RomeHeavensKit.billows(wide, 0.26, 5, side * 5 + layer)
 			var out := 0.43 + 0.05 * layer
 			var at: Vector3 = [Vector3(0, 0.09, out), Vector3(out + 0.08, 0.09, 0), Vector3(-out - 0.08, 0.09, 0)][side]
 			part(Shapes.prism(outline, 0.018, cloud), at, _car).rotation.y = [0.0, PI / 2.0, -PI / 2.0][side]

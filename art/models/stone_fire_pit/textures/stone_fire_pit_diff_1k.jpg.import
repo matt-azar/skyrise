@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0l0jhq0a2wn3"
-path="res://.godot/imported/stone_fire_pit_diff_1k.jpg-efacc53c0fb711fde159cbed0855c5fe.ctex"
+path.s3tc="res://.godot/imported/stone_fire_pit_diff_1k.jpg-efacc53c0fb711fde159cbed0855c5fe.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/stone_fire_pit/textures/stone_fire_pit_diff_1k.jpg"
-dest_files=["res://.godot/imported/stone_fire_pit_diff_1k.jpg-efacc53c0fb711fde159cbed0855c5fe.ctex"]
+dest_files=["res://.godot/imported/stone_fire_pit_diff_1k.jpg-efacc53c0fb711fde159cbed0855c5fe.s3tc.ctex"]
 
 [params]
 

@@ -40,7 +40,7 @@ func _ready() -> void:
 		grip.scale = Vector3.ONE * 1.25
 		words(str(i + 1), 0.05, Vector3(0, 0, 0.042), Color("f0e6cc"), "serif_bold", node)
 		_handles.append(node)
-	_station = station("Work the storm", "1 to 5 pull the ropes, or A, D and Space     Q begins the scene     Esc leaves", Vector3(1.3, 0.9, 0.6), Vector3(0, 1.0, 0.25), Vector3(0, 1.79, 0.78), Vector3(0, 1.33, -0.55))
+	_station = station("Work the storm", "1 to 5 pull the ropes, or A, D and Space     Q begins the scene     Esc leaves", Vector3(1.3, 0.9, 0.6), Vector3(0, 1.0, 0.25), Vector3(0, 1.9, 0.82), Vector3(0, 1.22, -0.42))
 	_station.field_of_view = 78.0
 	_station.pressed.connect(_pressed)
 	_station.finished.connect(_stop)

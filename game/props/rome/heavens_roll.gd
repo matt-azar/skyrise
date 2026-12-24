@@ -119,10 +119,10 @@ func _draw_title() -> void:
 		y += 46.0
 	_text(_bold, "ROPES", Vector2(WORDS, 60), 24, RED)
 	for i: int in 5:
-		_text(_serif, "%d   %s" % [i + 1, ["The wind. Pull, and pull to stop.", "The rain. The same.", "A cannonball, down the run.", "The thunder sheet.", "Lightning."][i]], Vector2(WORDS, 98 + i * 34), 19, INK)
-	_text(_serif, "Pull when a cue", Vector2(WORDS, 306), 24, INK)
-	_text(_serif, "meets the thread.", Vector2(WORDS, 336), 24, INK)
-	_text(_bold, "Q BEGINS", Vector2(WORDS, 392), 30, RED)
+		_text(_serif, "%d   %s" % [i + 1, ["wind: pull again to stop", "rain: the same", "a cannonball", "the thunder sheet", "lightning"][i]], Vector2(WORDS, 102 + i * 36), 25, INK)
+	_text(_serif, "Pull when a cue", Vector2(WORDS, 316), 27, INK)
+	_text(_serif, "meets the thread.", Vector2(WORDS, 348), 27, INK)
+	_text(_bold, "Q BEGINS", Vector2(WORDS, 408), 40, RED)
 
 
 func _draw_foot() -> void:

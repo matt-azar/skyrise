@@ -6,12 +6,12 @@ uniform mat3 turn;
 uniform float lit : hint_range(0.0, 1.0) = 1.0;
 
 const vec3 LAMP = vec3(0.0, 1.3, 0.0);
-const float RIM = 2.95;
+const float HOOP = 2.95;
 const vec3 DOME = vec3(5.45, 2.05, 5.45);
 
 // Where light from the lamp lands on the canvas.
 vec3 on_dome(vec3 way) {
-	vec3 o = (LAMP - vec3(0.0, RIM, 0.0)) / DOME;
+	vec3 o = (LAMP - vec3(0.0, HOOP, 0.0)) / DOME;
 	vec3 d = way / DOME;
 	float a = dot(d, d);
 	float b = dot(o, d);
@@ -20,7 +20,7 @@ vec3 on_dome(vec3 way) {
 
 // Nothing shows below the hoop, and the lowest stars are faint.
 float above(vec3 at) {
-	return smoothstep(RIM + 0.02, RIM + 0.4, at.y);
+	return smoothstep(HOOP + 0.02, HOOP + 0.4, at.y);
 }
 
 float cover(vec3 way) {

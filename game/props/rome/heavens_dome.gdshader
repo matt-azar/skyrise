@@ -23,11 +23,11 @@ void fragment() {
 	float off = dot(among, GALAXY) + (puff(among * 3.0) - 0.5) * 0.12;
 	float milk = exp(-off * off * 34.0) * (0.25 + 1.1 * pow(puff(among * 7.0), 1.6)) * (0.75 + 0.6 * dot(among, MIDDLE));
 	milk *= 1.0 - 0.65 * exp(-off * off * 900.0) * smoothstep(0.35, 0.65, puff(among * 5.0 + 3.0));
-	night += vec3(0.15, 0.155, 0.2) * max(milk, 0.0) * lit;
+	night += vec3(0.21, 0.215, 0.27) * max(milk, 0.0) * lit;
 	// The gores of canvas it is sewn from, and the painter's brush.
 	float gore = abs(fract(atan(at.x, at.z) / 6.28318 * 24.0) - 0.5) * 2.0;
 	night *= 1.0 - 0.4 * smoothstep(0.985, 1.0, gore);
-	night *= 0.9 + 0.2 * value(vec2(atan(at.x, at.z) * 90.0, at.y * 9.0));
+	night *= 0.86 + 0.28 * value(at.xz * 7.0 + at.y) * value(at.zx * vec2(23.0, 9.0));
 	float over = cover(way);
 	vec3 cloud = mix(vec3(0.028, 0.033, 0.05), vec3(0.115, 0.12, 0.145), clouds(way.xz / (way.y + 0.4) * 3.1 - TIME * 0.01));
 	cloud += vec3(0.6, 0.68, 0.9) * flash * 0.6;

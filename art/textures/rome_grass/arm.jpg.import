@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://biwvhayujqrjl"
-path="res://.godot/imported/arm.jpg-c14e9b178902e7c14f1751fbc50195ee.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-c14e9b178902e7c14f1751fbc50195ee.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_grass/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-c14e9b178902e7c14f1751fbc50195ee.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-c14e9b178902e7c14f1751fbc50195ee.s3tc.ctex"]
 
 [params]
 

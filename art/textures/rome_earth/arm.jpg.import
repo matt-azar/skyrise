@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bap2nhk2bnyh2"
-path="res://.godot/imported/arm.jpg-0e5af3bd56cf9ff98578f6208d1ffbfe.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-0e5af3bd56cf9ff98578f6208d1ffbfe.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/rome_earth/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-0e5af3bd56cf9ff98578f6208d1ffbfe.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-0e5af3bd56cf9ff98578f6208d1ffbfe.s3tc.ctex"]
 
 [params]
 

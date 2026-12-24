@@ -62,6 +62,29 @@ static func wheel(prop: Prop, radius: float, at: Vector3, parent: Node3D, pegs :
 	return made
 
 
+## The outline of a painted cloud: round billows above and a flatter belly.
+static func billows(wide: float, tall: float, lumps: int, seed_from: int) -> PackedVector2Array:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 90 + seed_from
+	var balls: Array[Vector3] = [] # Middle, its height and its radius.
+	for i: int in lumps:
+		var u := (i + 0.5) / lumps
+		var big := 0.45 + 0.8 * sin(PI * u)
+		balls.append(Vector3((u - 0.5) * wide * 0.62, tall * 0.42 * sin(PI * u) * dice.randf_range(0.6, 1.1), wide / lumps * 0.7 * big * dice.randf_range(0.85, 1.15)))
+	var outline := PackedVector2Array()
+	const STEPS := 44
+	for i: int in STEPS + 1:
+		var x := (float(i) / STEPS - 0.5) * wide
+		var top := -tall * 0.2
+		for one: Vector3 in balls:
+			top = maxf(top, one.y + sqrt(maxf(one.z * one.z - (x - one.x) * (x - one.x), 0.0)) - one.z * 0.25)
+		outline.append(Vector2(x, lerpf(-tall * 0.2, top, smoothstep(0.0, 0.12, 0.5 - absf(x / wide)))))
+	for i: int in range(1, 22):
+		var u := 1.0 - i / 22.0
+		outline.append(Vector2((u - 0.5) * wide * 0.98, -tall * (0.22 + 0.2 * sin(PI * u) * (0.75 + 0.25 * absf(sin(PI * u * lumps + seed_from))))))
+	return outline
+
+
 ## True while the player is up here, so nothing need move for anybody else.
 static func is_near(node: Node3D, reach := 30.0) -> bool:
 	var player := node.get_tree().get_first_node_in_group(&"player") as Node3D

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ihwba0v0r0td"
-path="res://.godot/imported/ornate_medieval_dagger_nor_gl_1k.jpg-600572091d6571aee6409249d1b7f313.ctex"
+path.s3tc="res://.godot/imported/ornate_medieval_dagger_nor_gl_1k.jpg-600572091d6571aee6409249d1b7f313.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/ornate_medieval_dagger/textures/ornate_medieval_dagger_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/ornate_medieval_dagger_nor_gl_1k.jpg-600572091d6571aee6409249d1b7f313.ctex"]
+dest_files=["res://.godot/imported/ornate_medieval_dagger_nor_gl_1k.jpg-600572091d6571aee6409249d1b7f313.s3tc.ctex"]
 
 [params]
 

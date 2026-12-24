@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2s1dkmk4yqhb"
-path="res://.godot/imported/ceramic_vase_04_diff_1k.jpg-27f839a4150f3070e228fa396815be2e.ctex"
+path.s3tc="res://.godot/imported/ceramic_vase_04_diff_1k.jpg-27f839a4150f3070e228fa396815be2e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/ceramic_vase_04/textures/ceramic_vase_04_diff_1k.jpg"
-dest_files=["res://.godot/imported/ceramic_vase_04_diff_1k.jpg-27f839a4150f3070e228fa396815be2e.ctex"]
+dest_files=["res://.godot/imported/ceramic_vase_04_diff_1k.jpg-27f839a4150f3070e228fa396815be2e.s3tc.ctex"]
 
 [params]
 

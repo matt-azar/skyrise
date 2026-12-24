@@ -65,6 +65,8 @@ func _ready() -> void:
 		var made := ShaderMaterial.new()
 		made.shader = load("res://game/props/rome/heavens_%s.gdshader" % id) as Shader
 		_materials[id] = made
+	for one: Array in [["lines", &"glow"], ["lines", &"drawn"], ["stars", &"pole"], ["comet", &"grow"], ["comet_far", &"grow"]]: # So that they can be tweened.
+		_materials[one[0]].set_shader_parameter(one[1], 0.0)
 	var outline := PackedVector2Array()
 	for i: int in 17:
 		var angle := PI / 2.0 * i / 16.0
