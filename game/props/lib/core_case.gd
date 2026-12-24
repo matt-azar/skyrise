@@ -234,7 +234,8 @@ func _picture() -> ArrayMesh:
 	paint.shader = load(FAR_SHADER) as Shader
 	var cloths: PackedVector3Array = []
 	for cloth: String in CLOTHS:
-		cloths.append(Vector3(Color(cloth).r, Color(cloth).g, Color(cloth).b))
+		var color := Color(cloth).srgb_to_linear() # Nothing converts them on the way to the shader.
+		cloths.append(Vector3(color.r, color.g, color.b))
 	paint.set_shader_parameter(&"cloths", cloths)
 	paint.set_shader_parameter(&"seed", float(number))
 	var tool := SurfaceTool.new()
