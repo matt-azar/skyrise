@@ -55,7 +55,7 @@
                     "tube",
                     "prism"
                   ],
-                  "description": "lathe spins `points` of [radius, height]; tube follows [x, y, z] `points` with `radius`; prism cuts out [x, y] `points` as deep as size z."
+                  "description": "lathe spins `points` of [radius, height], which must run upward on the outside; tube follows [x, y, z] `points` with `radius`; prism cuts out [x, y] `points` as deep as size z."
                 },
                 "radius": {
                   "type": "number",

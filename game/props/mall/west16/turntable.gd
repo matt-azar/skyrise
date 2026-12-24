@@ -39,7 +39,7 @@ func _ready() -> void:
 	_disc = pivot(PLATTER)
 	cylinder(0.152, 0.004, Vector3.ZERO, "#0c0c0e r0.22", _disc)
 	for i: int in 3:
-		lathe([Vector2(0.075 + i * 0.026, 0), Vector2(0.076 + i * 0.026, 0.0012), Vector2(0.079 + i * 0.026, 0.0012), Vector2(0.08 + i * 0.026, 0)], Vector3(0, 0.0015, 0), "#26262a r0.15", _disc)
+		lathe([Vector2(0.08 + i * 0.026, 0), Vector2(0.079 + i * 0.026, 0.0012), Vector2(0.076 + i * 0.026, 0.0012), Vector2(0.075 + i * 0.026, 0)], Vector3(0, 0.0015, 0), "#26262a r0.15", _disc)
 	_label = cylinder(0.05, 0.0052, Vector3.ZERO, "#ffffff r0.6", _disc)
 	box(Vector3(0.03, 0.001, 0.008), Vector3(0.022, 0.0032, 0.012), "#26262a r0.6", _disc)
 	_disc.hide()

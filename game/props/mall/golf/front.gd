@@ -56,7 +56,7 @@ func _posters(p: Painter) -> void:
 		p.box(Vector3(0.03, 1.36, 0.96), at, poster[3], 0.9)
 		p.box(Vector3(0.036, 1.3, 0.9), at, "#160f38")
 		_flat(p, at + Vector3(-0.02, 0.17, 0), 0.27, poster[4])
-		p.lathe([Vector2(0.285, 0.0), Vector2(0.3, 0.004), Vector2(0.315, 0.0)], at + Vector3(-0.02, 0.17, 0), poster[5], 1.0, 40, Vector3(0, 0, 90))
+		p.lathe([Vector2(0.315, 0.0), Vector2(0.3, 0.004), Vector2(0.285, 0.0)], at + Vector3(-0.02, 0.17, 0), poster[5], 1.0, 40, Vector3(0, 0, 90))
 		var hills := PackedVector2Array([Vector2(-0.45, 0)])
 		for i: int in 10:
 			hills.append(Vector2(-0.45 + i * 0.1, 0.09 + 0.07 * absf(sin(i * 2.3 + float(poster[0])))))
@@ -83,7 +83,7 @@ func _ground(p: Painter, from: float, to: float) -> void:
 	p.box(Vector3(0.5, 0.2, long), Vector3(-10.62, 0.1, from + long / 2.0), "#2a1c5a")
 	for i: int in 3:
 		var at := Vector3(-10.58, 0.2, from + long * (i + 0.6) / 3.4)
-		p.lathe([Vector2(0.1, 0.0), Vector2(0.12, 0.035), Vector2(0.17, 0.0)], at, "#a06bff", 0.8, 20)
+		p.lathe([Vector2(0.17, 0.0), Vector2(0.12, 0.035), Vector2(0.1, 0.0)], at, "#a06bff", 0.8, 20)
 
 
 func _planet(p: Painter, planet: Array) -> void:
