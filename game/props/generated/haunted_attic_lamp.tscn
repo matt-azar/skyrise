@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 82811fbcd0381ed940445f6dcf3ebdc3 as 55045f551d3a21672e8d7682a8a8e623
+
+[ext_resource type="Script" path="res://game/props/haunted/attic/lamp.gd" id="ext_1"]
+
+[node name="HauntedAtticLamp" type="StaticBody3D" unique_id=1213412668]
+script = ExtResource("ext_1")

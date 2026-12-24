@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 134e03e9a89c27400be8e989f39bb129 as bc24eaec7289285618037625f20f49c7
+
+[ext_resource type="Script" path="res://game/props/yellow/picture.gd" id="ext_1"]
+
+[node name="YellowPicture" type="StaticBody3D" unique_id=734074316]
+script = ExtResource("ext_1")

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 8e2ab7e86554a2fc9370f5998f52962f as 63f6039d5d85d8ec32e1574f313bc683
+
+[ext_resource type="PackedScene" path="res://art/models/vintage_oil_lamp/vintage_oil_lamp.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/corridor/lodger_lamp.gd" id="ext_2"]
+
+[node name="HauntedCorridorLodgerLamp" type="StaticBody3D" unique_id=1584832424]
+script = ExtResource("ext_2")
+
+[node name="VintageOilLamp0" parent="." unique_id=579310734 instance=ExtResource("ext_1")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, 0, 0)
+
+[node name="vintage_oil_lamp_flame" parent="VintageOilLamp0" index="2" unique_id=1367065630]
+visible = false
+
+[editable path="VintageOilLamp0"]

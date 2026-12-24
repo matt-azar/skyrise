@@ -1,0 +1,25 @@
+[gd_scene format=3]
+; built from 15e9c2bf3a9ee23a094bf5daaa4ff8c1 as bcb5160dd38adb8d9f41b91743ca5d8f
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_stool_01/wooden_stool_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.36, 0.44, 0.36)
+
+[node name="HauntedAtticStool" type="StaticBody3D" unique_id=1396898883]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("box_1")
+
+[node name="WoodenStool011" parent="." unique_id=1939544369 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.42, 0.6, 0.42)
+prompt = "Sit down"

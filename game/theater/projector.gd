@@ -16,6 +16,8 @@ const SIDE := 0.205
 
 var _theater: Theater
 var _spindle: Interactable
+var _body: Interactable
+var _carried := ""
 var _gate: ThreadStation
 var _lamp_lever: Interactable
 var _motor_lever: Interactable
@@ -49,13 +51,18 @@ func _setup() -> void:
 
 func _build() -> void:
 	_spindle = handle("", Vector3(0.12, 0.4, 0.4), TOP, _use_spindle)
+	# With a can in hand and no film on the machine, any part of it will do.
+	_body = handle("", Vector3(0.56, 2.05, 1.05), Vector3(0, 1.04, -0.12), _use_spindle)
 	_gate = ThreadStation.new()
 	_gate.name = "Gate"
 	_gate.position = Vector3(SIDE, 1.38, 0.17)
 	_gate.rotation.y = PI / 2.0
 	_gate.points = PATH.map(func(at: Vector2) -> Vector3: return Vector3(-(at.x - 0.17), at.y - 1.38, 0.03))
 	add_child(_gate)
-	_gate.threaded.connect(func() -> void: _theater.thread())
+	_gate.threaded.connect(func() -> void:
+		_theater.thread()
+		if not _theater.motor_on:
+			Captions.say(self, "Threaded. Start the motor, then strike the lamp."))
 	_strip = MeshInstance3D.new()
 	add_child(_strip)
 	_top = Reels.spool(1.0)
@@ -123,6 +130,8 @@ func _build_beam() -> void:
 func _process(delta: float) -> void:
 	if _theater == null:
 		return
+	if Reels.carried(self) != _carried:
+		_label_reels()
 	var glow := _theater.beam()
 	_window.emission_energy_multiplier = 5.0 if _theater.lamp_on else 0.0
 	_beam_mesh.visible = glow > 0.004
@@ -155,6 +164,7 @@ func _use_spindle(player: Player) -> void:
 	elif not carried.is_empty():
 		Hands.of(player).discard()
 		_theater.mount(carried)
+		Captions.say(self, "The reel is on. Now thread the film past the rollers.")
 	else:
 		Captions.say(self, "The arm is empty. The film cans are on the rack.")
 		return
@@ -185,8 +195,9 @@ func _use_motor() -> void:
 func _update() -> void:
 	var has_reel := not _theater.reel.is_empty()
 	_top.visible = has_reel
-	_spindle.prompt = "Take off " + Theater.reel_title(_theater.reel) if has_reel else "Hang a reel"
+	_label_reels()
 	_gate.enabled = has_reel and not _theater.threaded
+	_gate.collision_layer = Interactable.LAYER if _gate.enabled else 0 # Or it hides what is behind it.
 	_strip.visible = has_reel and _theater.threaded
 	_lamp_lever.prompt = "Put out the lamp" if _theater.lamp_on else "Strike the lamp"
 	_motor_lever.prompt = "Stop the motor" if _theater.motor_on else "Start the motor"
@@ -204,6 +215,19 @@ func _update() -> void:
 			_hum.play()
 		else:
 			_hum.stop()
+
+
+func _label_reels() -> void:
+	_carried = Reels.carried(self)
+	var on := _theater.reel
+	var title := Theater.reel_title(_carried) if not _carried.is_empty() else ""
+	if on.is_empty():
+		_spindle.prompt = "Hang a reel" if title.is_empty() else "Put on " + title
+	else:
+		_spindle.prompt = "Take off " + Theater.reel_title(on) if title.is_empty() else "Change to " + title
+	_body.prompt = _spindle.prompt
+	_body.enabled = on.is_empty() and not title.is_empty()
+	_body.collision_layer = Interactable.LAYER if _body.enabled else 0
 
 
 ## A strip of film along points on the machine's side, seen edge on.

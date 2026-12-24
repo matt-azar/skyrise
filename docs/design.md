@@ -23,6 +23,15 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 11 | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
 | 12 | Grand hotel, The Evenholm (four stories) | Check in, keys, room service cooked and delivered, a switchboard shift, chess, cocktails, blackjack and roulette, a waltz, thirteen guests' rooms |
 | 13 | TV studio, two storeys | Read the news, work cameras, switch the show, light the set, win a quiz, puppets, sound effects, tapes, a satellite dish |
+| 14 | Amusement park, Cloud Pier (four stories) | Drive the bumper cars, ride a wooden coaster, a wheel, a carousel, airships, teacups, a slide and a boat to the moon, eleven games for prize tickets, a fun house, snacks to make |
+| 15 | Suite for One | A dinner, a bed and a bath that each belong to a later age, a stranded capsule, and the gallery, office, stores and failed attempts of whoever built it |
+| 16 | Haunted house, The Merrow House (four stories) | Seven spirits to lay to rest, a seance, a corridor that doesn't end, a bedroom that changes, a crypt and catacombs, a mad laboratory, hide and seek, bell ringing, a toy theater show, and a wake at the end |
+| 17 | The thirteenth floor | Unlet yellow rooms that rearrange behind you, a surveyor's case, a wallpaper book, a guided tour on tape, an endless corridor |
+| 18 | Concourse D (two stories) | Split-flap board, moving walkways, baggage carousel and cases to open, X-ray, gate microphones, a flight back to its own gate |
+| 19 | Harrow Pond Elementary (two stories) | Bells, locker combinations, chalkboards, projectors and filmstrips, music and art rooms, paper planes, the North Hall |
+| 20 | Evening Acres (two stories) | A street of model homes: doorbells, mail, lemonade, mowing, telephones between houses, and the switches behind the sky |
+| 21 | Exit 72, a rest stop (two stories) | A car and its radio, a store, laundry, motel rooms and keys, a phone booth, a road that comes back |
+| 22 | Bureau of Pending Matters | Take a number and see your matter through forms, stamps and windows; clerks' offices, an endless corridor |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 
@@ -32,9 +41,9 @@ The time is always overcast blue hour, which suits the mood, hides distant detai
 
 | Preset | Target on dellpc |
 |---|---|
-| Medium | 1080p upscaled, 60 fps |
 | High (default) | 1080p, 60 fps |
-| Max | 1080p with every effect, 30 fps or more |
+
+The pause menu also has Medium and Low (`Settings.GRAPHICS`), for computers with built-in graphics. They draw the 3D view at 77% and 50% of the screen's resolution, without the soft shade in corners.
 
 Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a time.
 
@@ -44,6 +53,14 @@ Each floor has one look, and new things on it keep to that.
 |---|---|
 | Lobby | A grand 1970s corporate lobby: grey stone, travertine, walnut, brass and cognac leather, with deep green as the accent |
 | Corporate office | Halvorsen Tate, a comfortable firm in decline: navy carpet, warm white walls, walnut slats, black leather, with amber as the accent |
+| Suite for One | An eighteenth-century bedroom from memory: a floor of light, pale green walls, white and gilt, one black slab. Behind the walls, charcoal, raw plaster and work lamps |
+| Haunted house | An undertaker's home of the 1880s that the tower was built around: moth wallpaper in jewel colors, dark wood, gaslight and clapboard under a painted moon. When its spirits rest, the house turns kind |
+| The thirteenth floor | Office space that never had a tenant: aged yellow striped wallpaper, damp tan carpet, stained drop ceiling, even humming light, one warm lamp |
+| Concourse D | Speckled terrazzo, dark green confetti carpet, black vinyl seats, off-white panels, yellow and black signs, dim cove light |
+| Harrow Pond Elementary | Cream over seafoam block, green and cream checked vinyl, ochre lockers, maple, every other tube lit, amber frosted windows |
+| Evening Acres | Pastel model homes, too-green turf, a painted sunset with seams, worklights for a sun |
+| Exit 72 | Black, cold white, turquoise and sodium orange: wet asphalt, stucco and neon, pools of light in fog |
+| Bureau of Pending Matters | Municipal, 1970s to 90s: orange and teal molded chairs, wood-grain laminate, beige vinyl, a luminous ceiling |
 
 ## How it fits together
 
@@ -69,11 +86,26 @@ Each floor has one look, and new things on it keep to that.
 
 **The Eleventh Frame.** Levels 8 and 9 are one floor: six lanes and a billiard hall below, and a lounge on a balcony over the lanes. The balls and pins are real physics, stepped 240 times a second only while a ball rolls, and pool and shuffleboard share their own simulation in `table_sim.gd`. The score sheets are penciled in by nobody. IVY bowled on lane four every Tuesday and always stopped after nine frames. Lane six sends back a ball nobody threw. The owner, Mr. Pell, the counter's Dot, Sal at the bar and Walt in the workshop left the notes.
 
+**Cloud Pier.** Levels 35 to 38 are a seaside amusement pier that closed for the winter in 1961. The paint has peeled and the iron has rusted, but every ride still works. Four wells through all the storeys hold the coaster, the carousel, the wheel and the slide. `Pier` keeps the ride card, the prize tickets and what each area remembers, and a `PierSeat` carries the rider's eyes along in the car. The look, story and plan are in [amusement_park.md](amusement_park.md).
+
 **The TV studio.** Levels 45 and 46 are Vesper Television, Channel 45, whose slogan is "Stay with us." Two studios open through both storeys, with the control room and a lighting catwalk above. Its live feeds share one wiring, `TvNet`, so what the player films, lights and switches is what every set shows. Every clock reads 5:59, a minute before Evening Edition. Cameras and mirrors never show the player, and Ivy is a very good quiz contestant.
 
 **The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
 
 **The radio station.** Halflight 108.3 (level 52) sits just past the end of the dial: walnut, burnt orange, cream and teal, about 1975. `RadioAir` is the station's one signal, with five channels, a desk, a carrier and a monitor in every room, so a record, a caller, a radio play or a theremin all go out the same way. The host, Del Marrow, is only ever a recorded voice, and fills any silence longer than 50 seconds. IVY turns up in the logs and requests, and line 4 was never connected.
+
+**The Lapwing Athletic Club.** Levels 18 to 20 are a private club fitted out in 1974: white walls, with broad stripes that lead from the elevator to each part in its own color. A 25 meter pool and a basketball court stand two storeys high on either side, with a running track round the top of both. The ball, the swimming, the climbing wall and the trampoline are worked by hand. The lobby's board keeps the records. IVY holds most of them. She swims lane two at night and stops at 63 lengths, one short of a mile, and she signs in just above whoever comes next. Otis at the desk, Coach Marrow, Nadia Fenn, Rooster Kehoe, Tomi Okoro and Mr. Abel left the notes.
+
+**The Suite for One.** Level 21 is a room that something built to keep one person comfortable, from things it had seen through windows. `WhiteRoom` holds the visitor's age, which moves on through four ages when the player sleeps, and only while nobody is looking at what changes. At the last one a slab stands at the foot of the bed, and touching it begins the visit again. The mirrors run one age ahead. The gallery behind the largest one has a dial for the age, and past the stores are the makers' three earlier attempts. It is an homage in our own words, props and sounds, and nothing in it comes from a film.
+
+**The liminal floors.** Six places built for many people, at the hour nobody is there. Everything runs, nothing is wrong, and nothing changes while the player looks. Each has a stretch that goes on for as long as you walk it, made by carrying the player back over identical bays with `Player.carry`, and turning around always finds the way out. One red balloon (`LiminalBalloon`) is already on whichever of them you visit. It is a little smaller each time, and it can be taken along.
+
+- **The thirteenth floor** (13) was fitted out and never let. The hum never stops except in one room. Walls, lights and suite numbers change only behind the player's back, and there is always a way to the elevator. A guest book, a phone and a surveyor's case suggest others have been measuring it.
+- **Concourse D** (40 and 41) is an airport with no other concourses, at 3:40 in the morning: baggage claim below, a 40 m concourse above. The signs point at each other, and the one flight you can board brings you back to its own gate.
+- **Harrow Pond Elementary** (42 and 43) is a school on the evening of the last day before summer, which seems to have happened more than once. Every child's drawing shows the same hallway. The office clock runs from 3:00 to 3:06 and starts again. Clues lead to the North Hall, best walked backward, and to a seat in Room 27.
+- **Evening Acres** (70 and 71) is a cul-de-sac of model homes built indoors under a painted sky, always ten to seven. Two houses open and are the same house, turned around. All the mail is for one person. Upstairs in No. 6 a plain door leads behind the sky, where the hour is set.
+- **Exit 72** (72 and 73) is an all-night highway rest stop, always 2:41 a.m. Three pumps and a car stand under one white canopy, with a store, a laundry and the Halfway Motel around it. The road runs both ways into fog and comes back here.
+- **The Bureau of Pending Matters** (74) is a waiting room where nobody is ahead of you, with clerks who are only voices. Your matter can be stated, photographed, approved, denied and left pending, then kept in a small dry drawer until you want it.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

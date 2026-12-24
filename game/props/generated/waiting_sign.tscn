@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4f55e3d133508d6fa141a4a48f527d98 as b12518c15d339fe5a75902fdbf15d508
+
+[ext_resource type="Script" path="res://game/props/waiting/sign.gd" id="ext_1"]
+
+[node name="WaitingSign" type="StaticBody3D" unique_id=526637912]
+script = ExtResource("ext_1")

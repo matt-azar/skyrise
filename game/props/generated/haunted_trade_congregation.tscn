@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0efce88fae43dff0de9cba4e3ab4e010 as 0e660e3c70eb189a72882036eda6fd8e
+
+[ext_resource type="Script" path="res://game/props/haunted/trade/congregation.gd" id="ext_1"]
+
+[node name="HauntedTradeCongregation" type="StaticBody3D" unique_id=728564141]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from aea4360e724aae8091180982a20a2f4d as 8ec8683c3b28a4a96e535deeea6bd97a
+
+[ext_resource type="Script" path="res://game/props/suburb/bed.gd" id="ext_1"]
+
+[node name="SuburbBed" type="StaticBody3D" unique_id=1124733618]
+script = ExtResource("ext_1")

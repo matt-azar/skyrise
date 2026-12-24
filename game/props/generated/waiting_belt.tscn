@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2df365f41585ace1f2e5ba269cfb54ae as 65cec9e10044035bd371645a4e2d4c45
+
+[ext_resource type="Script" path="res://game/props/waiting/rope.gd" id="ext_1"]
+
+[node name="WaitingBelt" type="StaticBody3D" unique_id=526022798]
+script = ExtResource("ext_1")

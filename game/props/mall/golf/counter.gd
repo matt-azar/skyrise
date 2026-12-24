@@ -32,10 +32,11 @@ func _ready() -> void:
 		_marks.append(part(ring, at + Vector3(0, 0.0, 0.2)))
 	handle("Take a new card", Vector3(0.2, 0.1, 0.22), Vector3(0.12, 1.04, 0.12), _new_card)
 	words("CARDS", 0.03, Vector3(0.12, 1.0, 0.277), Color("35f0e4"), "bold")
-	_till = words("0.00", 0.05, Vector3(0.62, 1.37, 0.03), Color("8dff4a"), "terminal")
+	_till = words("0.00", 0.05, Vector3(0.62, 1.37, -0.03), Color("8dff4a"), "terminal")
+	_till.rotation.y = PI
 	_drawer = pivot(Vector3(0.62, 1.04, 0.0))
 	rounded(Vector3(0.36, 0.07, 0.3), 0.01, Vector3.ZERO, "#4a3a80 r0.4 g0.25", _drawer)
-	handle("Ring the register", Vector3(0.4, 0.36, 0.3), Vector3(0.62, 1.2, 0.05), _ring)
+	handle("Ring the register", Vector3(0.4, 0.36, 0.3), Vector3(0.62, 1.2, 0), _ring)
 	_torch = pivot(Vector3(1.02, 1.03, 0.1))
 	torch_mesh(_torch)
 	_torch.rotation.x = PI / 2.0
@@ -91,12 +92,12 @@ func _paint(p: Painter) -> void:
 	p.lathe([Vector2(0.0, 0.0), Vector2(0.035, 0.0), Vector2(0.04, 0.09), Vector2(0.034, 0.09), Vector2(0.03, 0.01), Vector2(0.0, 0.01)], Vector3(0.29, 0.99, 0.08), "#ff7a50", 0.9, 14)
 	for i: int in 5:
 		p.rod(0.004, 0.13, Vector3(0.29 + cos(i * 1.3) * 0.016, 1.07, 0.08 + sin(i * 1.3) * 0.016), "#ffe45e", 1.0, Vector3(cos(i * 2.0) * 9, 0, sin(i * 2.0) * 9), 6)
-	p.rounded(Vector3(0.4, 0.09, 0.34), 0.02, Vector3(0.62, 1.04, -0.01), "#2c2060")
-	p.rounded(Vector3(0.38, 0.2, 0.2), 0.03, Vector3(0.62, 1.17, -0.06), "#3a2c78")
+	p.rounded(Vector3(0.4, 0.09, 0.34), 0.02, Vector3(0.62, 1.04, 0.01), "#2c2060")
+	p.rounded(Vector3(0.38, 0.2, 0.2), 0.03, Vector3(0.62, 1.17, 0.06), "#3a2c78")
 	p.rounded(Vector3(0.24, 0.1, 0.05), 0.015, Vector3(0.62, 1.37, 0.0), "#120c2c")
-	p.rod(0.02, 0.1, Vector3(0.62, 1.3, -0.02), "#3a2c78")
+	p.rod(0.02, 0.1, Vector3(0.62, 1.3, 0.02), "#3a2c78")
 	for i: int in 12:
-		p.rounded(Vector3(0.035, 0.022, 0.025), 0.006, Vector3(0.52 + (i % 4) * 0.05, 1.13 + (i / 4) * 0.045, 0.048), ["#ff4fa8", "#35f0e4", "#ffb52e"][i / 4], 0.9)
+		p.rounded(Vector3(0.035, 0.022, 0.025), 0.006, Vector3(0.52 + (i % 4) * 0.05, 1.13 + (i / 4) * 0.045, -0.048), ["#ff4fa8", "#35f0e4", "#ffb52e"][i / 4], 0.9)
 	p.rounded(Vector3(0.1, 0.05, 0.22), 0.015, Vector3(1.02, 1.0, 0.1), "#120c2c")
 	p.ball(Vector3.ONE * 0.012, Vector3(1.02, 1.0, 0.215), "#8dff4a", 1.3, 8)
 	# Two boards on the wall behind.
@@ -177,7 +178,7 @@ func _new_card(_player: Player) -> void:
 func _ring(_player: Player) -> void:
 	_open = not _open
 	sound("mall_golf_register" if _open else "mall_beds_pillow", _drawer.position, -6.0)
-	create_tween().tween_property(_drawer, "position:z", 0.2 if _open else 0.0, 0.16)
+	create_tween().tween_property(_drawer, "position:z", -0.2 if _open else 0.0, 0.16)
 	_till.text = "NO SALE" if _open else "0.00"
 	if _open:
 		Captions.say(self, "Admission is a moon rock. There are eight in the drawer.")

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e065a92c8c777e8aae1f40d33ed64f0e as 65e1353cc0c94d9ed87544cf741107f9
+; built from f953751b21c16c172c10ed7e19dc5c8f as 9122122f788f776cd437dc387006f261
 
 [ext_resource type="Material" path="res://art/materials/aq_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/aq_shop_oak.tres" id="ext_2"]
@@ -107,4 +107,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.515, 0)
 shape = SubResource("box_2")
 
 [node name="CashRegister012" parent="." unique_id=286032121 instance=ExtResource("ext_4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.03, -0.02)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.62, 1.03, -0.02)

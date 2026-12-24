@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4a445af062cb57a235d3a1df152fb75e as faba893daed35cfc1ae8aee2159f6504
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_tree_swing.gd" id="ext_1"]
+
+[node name="HauntedFrontYardSwing" type="StaticBody3D" unique_id=1798260702]
+script = ExtResource("ext_1")

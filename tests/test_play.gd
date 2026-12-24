@@ -2,6 +2,7 @@ extends TestSuite
 ## Plays the real game with real input.
 
 
+# At real speed: the floor loads in the background, as it does for a player.
 func test_walk_call_and_ride() -> void:
 	await start_game()
 	var player := game.player
@@ -19,7 +20,7 @@ func test_walk_call_and_ride() -> void:
 			"stepping in")
 	Input.action_release(&"forward")
 	await physics_frames(20)
-	await use(game.elevator.get_node(^"Stop30") as Interactable, "the button for 30")
+	await use(game.elevator.get_node(^"Panel/Stop30") as Interactable, "the button for 30")
 	equal(game.elevator.destination, 30, "destination")
 	await wait_until(func() -> bool: return game.elevator.destination == 0 and game.elevator.is_open(),
 			30.0, "the ride")
@@ -29,6 +30,49 @@ func test_walk_call_and_ride() -> void:
 	await wait_until(func() -> bool: return player.global_position.z > 2.5, 5.0, "stepping out")
 	Input.action_release(&"forward")
 	check(absf(player.global_position.y - Building.elevation(30)) < 0.1, "not standing on level 30")
+
+
+func test_a_floor_can_be_typed() -> void:
+	await start_game()
+	var player := game.player
+	var display := game.elevator.get_node(^"Panel") as ElevatorPanel
+	await _type("30")
+	equal(display.get(&"_typed"), "", "typed outside the elevator")
+	player.place(game.elevator.global_position + Vector3.UP * 0.02)
+	await physics_frames(2)
+	await _type("33")
+	await wait_until(func() -> bool: return display.get(&"_typed") == "", 4.0, "the wait after typing")
+	equal(game.elevator.destination, 0, "destination after a floor that has no stop")
+	await _type("30")
+	equal(display.get(&"_typed"), "30", "typed")
+	await wait_until(func() -> bool: return game.elevator.destination == 30, 4.0, "the elevator to take the number")
+	await wait_until(func() -> bool: return game.elevator.destination == 0, 30.0, "the ride")
+	equal(game.floors.level, 30, "level")
+	await use(display.get_node(^"Key1") as Interactable, "the 1 key")
+	await use(display.get_node(^"KeyGO") as Interactable, "the go key")
+	equal(game.elevator.destination, 1, "destination from the keypad")
+
+
+func test_every_stop_has_a_button_in_reach() -> void:
+	await start_game()
+	game.player.place(game.elevator.global_position + Vector3(-0.2, 0.02, -0.1))
+	await physics_frames(2)
+	for stop: Dictionary in Building.stops():
+		var button := game.elevator.get_node_or_null("Panel/Stop%d" % stop.level) as Interactable
+		check(button != null, "no button for %s" % stop.label)
+		if button != null:
+			await look_at_point(button.global_position)
+			equal(game.player.target, button, "what is looked at for " + String(stop.label))
+			equal(ElevatorPanel.find(stop.label).get("level"), stop.level, "typing " + String(stop.label))
+
+
+func _type(text: String) -> void:
+	for digit: String in text:
+		var event := InputEventKey.new()
+		event.physical_keycode = (KEY_0 + int(digit)) as Key
+		event.pressed = true
+		Input.parse_input_event(event)
+		await get_tree().process_frame
 
 
 func test_doors_never_trap_the_player() -> void:
@@ -125,6 +169,27 @@ func test_damaged_save_starts_fresh() -> void:
 	await start_game(false)
 	equal(game.floors.level, 1, "level")
 	check(FileAccess.file_exists(Save.path() + ".bad"), "the damaged save was not kept")
+
+
+func test_graphics_can_be_turned_down() -> void:
+	await start_game()
+	var sky: Environment = (game.get_node(^"Sky") as WorldEnvironment).environment
+	var choice := game.hud.get_node(^"%Graphics") as OptionButton
+	equal(choice.selected, 0, "the game should start with its full look")
+	check(sky.ssao_enabled, "the full look has shade in corners")
+	await press(&"pause")
+	var menu := choice.get_parent() as Control
+	check(menu.get_global_rect().size.y < menu.get_viewport_rect().size.y, "the menu should fit on the screen")
+	choice.select(2)
+	choice.item_selected.emit(2)
+	equal(get_tree().root.scaling_3d_scale, 0.5, "Low draws fewer dots")
+	check(not sky.ssao_enabled, "Low leaves the shade out")
+	await press(&"pause")
+	var kept := ConfigFile.new()
+	kept.load(Args.value("save-dir", "user://").path_join("settings.cfg"))
+	equal(kept.get_value("video", "graphics"), 2, "the choice should be remembered")
+	Settings.set_graphics(0)
+	Settings.store()
 
 
 func test_pause_stops_the_player() -> void:

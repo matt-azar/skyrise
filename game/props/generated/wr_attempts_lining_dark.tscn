@@ -1,0 +1,39 @@
+[gd_scene format=3]
+; built from a4b21d75f0d477b6196bb457b7f57ee3 as ad995fc8977c0c232d9b82e950f51636
+
+[sub_resource type="StandardMaterial3D" id="paint_c00a171ad9"]
+resource_name = "#08090b r0.7"
+albedo_color = Color(0.03137255, 0.03529412, 0.043137256, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(98, 175)
+material = SubResource("paint_c00a171ad9")
+add_uv2 = true
+size = Vector3(9.425, 3.75, 0.007999999)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(17, 94)
+material = SubResource("paint_c00a171ad9")
+add_uv2 = true
+size = Vector3(1.375, 3.75, 0.007999999)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(13, 48)
+material = SubResource("paint_c00a171ad9")
+add_uv2 = true
+size = Vector3(0.95, 1.65, 0.007999999)
+
+[node name="WrAttemptsLiningDark" type="StaticBody3D" unique_id=2030437746]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1625, 1.875, 0.004)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1875, 1.875, 0.004)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.025, 2.925, 0.004)
+mesh = SubResource("box_3")

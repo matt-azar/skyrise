@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f61e9b3f202321a38c0a90002a2fdf03 as 52d2e3ade8d20a97e4bfb20b722ac00c
+
+[ext_resource type="Script" path="res://game/props/haunted/lab/telegraph.gd" id="ext_1"]
+
+[node name="HauntedLabTelegraph" type="StaticBody3D" unique_id=1190799176]
+script = ExtResource("ext_1")

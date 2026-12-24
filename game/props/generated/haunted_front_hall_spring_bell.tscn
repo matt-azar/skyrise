@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 34472c468673f052da0d40e349174c38 as ff43ab6de34e82b89552d77ee3cc4870
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_spring_bell.gd" id="ext_1"]
+
+[node name="HauntedFrontHallSpringBell" type="StaticBody3D" unique_id=811770649]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 78cde6be4479a4d97202994fff795709 as 0564e42ee999726087d84cb64d00193a
+
+[ext_resource type="Script" path="res://game/props/haunted/attic/audience.gd" id="ext_1"]
+
+[node name="HauntedAtticTheaterAudience" type="StaticBody3D" unique_id=1261038301]
+script = ExtResource("ext_1")

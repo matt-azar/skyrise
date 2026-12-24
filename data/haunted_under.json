@@ -1,0 +1,25 @@
+{
+  "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  "tombs": {
+    "josiah": { "epitaph": "Undertaker. He tried the merchandise." },
+    "adelaide": { "epitaph": "SHE WOULD NOT SELL" },
+    "ambrose": { "epitaph": "He asked to be told if anything changed." },
+    "odile": { "epitaph": "Lodger. Paid to the end of the month." },
+    "finch": { "epitaph": "He is in focus now." },
+    "tansy": { "epitaph": "She left instructions with the stove." },
+    "pip": { "name": "Philippa “Pip” Merrow", "epitaph": "Ready or not." },
+    "blank": { "name": "", "years": "", "epitaph": "", "touch": "The slab is blank, and the chisel has been left out. It is that kind of house." },
+    "visitor": { "name": "Today's Visitor", "years": "", "epitaph": "Came down by the elevator. Only looking.", "touch": "The mortar is still wet." }
+  },
+  "thanks": "Every candle in the crypt leans toward you, and straightens up again.",
+  "answers": ["Not yet.", "Expected.", "Went home for supper.", "Room for one more.", "Reserved. No deposit.", "Is only resting."],
+  "bell": "You rang once, or thereabouts. It rang back, and once more to be sure.",
+  "offer": [
+    ["THE OFFER", 0.13, -0.15],
+    ["Made March 3, 1927. Refused the same day.", 0.05, 0.0],
+    ["It is not in here. She would not have it", 0.042, 0.09],
+    ["lying among the family.", 0.042, 0.15]
+  ],
+  "urns": ["Uncle Absalom", "Aunt Prudence", "Cousin Wick", "the twins", "Great-Aunt Merle", "Mr. Tansy", "Biscuit, a good dog", "somebody's urn"],
+  "chalk": ["warmer", "you passed me", "not that one", "nice handwriting", "nearly"]
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fa0790e80b07ac5cd2f59297ccc4e728 as 84f4f6757016152809fd4a1f96ae83e9
+
+[ext_resource type="Script" path="res://game/props/haunted/under/scuttle_spot.gd" id="ext_1"]
+
+[node name="HauntedUnderCoalScuttle" type="StaticBody3D" unique_id=549239262]
+script = ExtResource("ext_1")

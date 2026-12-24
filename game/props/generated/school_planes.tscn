@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 24798d768589f504df166cb5afe0b246 as 31f1e664dd63e4d200a3e00eebff09f4
+
+[ext_resource type="Script" path="res://game/props/school/planes.gd" id="ext_1"]
+
+[node name="SchoolPlanes" type="StaticBody3D" unique_id=1141010719]
+script = ExtResource("ext_1")

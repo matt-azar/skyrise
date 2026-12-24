@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 87c9ed65644e9c7a659639678bc31128 as 2badc3cb6e454b0df4e90cbb49981aa6
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_words.gd" id="ext_1"]
+
+[node name="HauntedFrontHallWords" type="StaticBody3D" unique_id=1945879382]
+script = ExtResource("ext_1")

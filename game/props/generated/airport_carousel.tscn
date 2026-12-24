@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 01309a922ad3a28dcb9b7317cd710ef5 as e8377f3aa27b6b9e1a7c4b4c58e716bb
+
+[ext_resource type="Script" path="res://game/props/airport/airport_carousel.gd" id="ext_1"]
+
+[node name="AirportCarousel" type="StaticBody3D" unique_id=2066745651]
+script = ExtResource("ext_1")

@@ -1,0 +1,57 @@
+[gd_scene format=4]
+; built from 6faa091d615a0d858f88b5090dc351c1 as 6cf229f6fad712ce8b2fd0a4ccf1c570
+
+[ext_resource type="Material" path="res://art/materials/haunted_iron.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/wine_barrel_01/wine_barrel_01.gltf" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/haunted/table/water_barrel.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.6, 0.9, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="paint_19e2aef522"]
+resource_name = "#1a2426 r0.04 m0.2"
+albedo_color = Color(0.101960786, 0.14117648, 0.14901961, 1)
+metallic = 0.2
+roughness = 0.04
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(17, 9)
+material = SubResource("paint_19e2aef522")
+add_uv2 = true
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.005
+radial_segments = 32
+rings = 0
+
+[sub_resource type="ArrayMesh" id="box_2"]
+lightmap_size_hint = Vector2i(34, 30)
+_surfaces = [{
+"aabb": AABB(-0.035, -0.12186424, -0.315, 0.07, 1.4218642, 0.2223304),
+"attribute_data": PackedByteArray("8fBwPIQhIj+L9XA8zcwMPwAAQD/NzAw/FdE/P4UhIj+TBp08ZmbmPnXVkDwJvNk+hb9QPz8Xqj6r7FA/ari2PhyhhDzXEc0+g5JQPwqNnT7x8HA8smfAPlDtUD8REZE+PDx8P2J13z312Xs/URAJPuivPT7AMCg96kY8PomIiDyad3s/9WUiPvT9PD7NRYY9WhV7P7u7Oz6uSzw+p8u4PYv1cDx3dzc/AABAP3d3Nz/hYWk/19NXPzw8fD+NmVk/PDx8P/7bDD9tYGk/zcwMP4aTeD8rwto+9b12P2Zm5j6Pa3o/ICDPPjw8fD/8dMM+JkOyPMs9DT7x8HA85sbrPR6x7Tx9eyQ+b24UPby7Oz6XllY/mplZP5eWVj8L3Aw/pqWlPmZmZj9LS8s+jzxvP7A9tT68u3s/S0vLPj+QXT+yPbU+EhFRP5sNlj4REVE/AACAPj6QXT8AAIA+jzxvP5kNlj68u3s/tLS0PWZmZj8TqWw9ERFRP+IU8z0SEVE/pqUlPj+QXT+kpSU+kDxvP94U8z28u3s/CalsPby7ez/x8HA8jzxvPwjxcDw+kF0/"),
+"format": 34359742503,
+"index_count": 144,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcABQAIAAkABQAJAAYACAAKAAsACAALAAkADAANAA4ADAAOAA8ADQAQABEADQARAA4AEAASABMAEAATABEAFAAAAAMAFAADABUAFgAXABgAFgAYABkABwAGABoABwAaABsABgAJABwABgAcABoACQALAB0ACQAdABwADwAOAB4ADwAeAB8ADgARACAADgAgAB4AEQATACEAEQAhACAAIgAWABkAIgAZACMAJAAlACYAJAAnACUAJAAoACcAJAApACgAJAAqACkAJAArACoAJAAsACsAJAAmACwALQAuAC8ALQAvADAALQAwADEALQAxADIALQAyADMALQAzADQALQA0ADUALQA1AC4A"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 54,
+"vertex_data": PackedByteArray("AAAAAGZmpj9I4Xq+3b3KPGZmpj9LsIK+3b3KPCKO0j1GxYK+AAAAAGfw1D2eHHu+3b3KPGZmpj9LsIK+KVwPPWZmpj8pXI++KVwPPdDMzD0pXI++3b3KPCKO0j1GxYK+3b3KPGZmpj8HCJy+3b3KPH4Lxz0M85u+niKeImZmpj+uR6G+niKeIjmpxD0DKqG+niKeImZmpj+uR6G+3b3KvGZmpj8HCJy+3b3KvH4Lxz0M85u+niKeIjmpxD0DKqG+KVwPvWZmpj8pXI++KVwPvdDMzD0pXI++3b3KvGZmpj9LsIK+3b3KvCKO0j1GxYK+3b3KvGZmpj9LsIK+3b3KvCKO0j1GxYK+AAAAAGfw1D2eHHu+3b3KPCKO0j1GxYK+3b3KPAojrb1sLs69AAAAAIsFoL2Oyb29KVwPPcDMzL2PwvW93b3KPAojrb1sLs693b3KPHZ27L1Zqw6+niKeIvWT+b3I3Ra+3b3KvHZ27L1Zqw6+niKeIvWT+b3I3Ra+KVwPvcDMzL2PwvW93b3KvAojrb1sLs693b3KvCKO0j1GxYK+3b3KvAojrb1sLs69AAAAAGZmpj8pXI++3b3KPGZmpj9LsIK+AAAAAGZmpj9I4Xq+KVwPPWZmpj8pXI++3b3KPGZmpj8HCJy+niKeImZmpj+uR6G+3b3KvGZmpj8HCJy+KVwPvWZmpj8pXI++3b3KvGZmpj9LsIK+AAAAAMDMzL2PwvW9AAAAAIsFoL2Oyb293b3KPAojrb1sLs69KVwPPcDMzL2PwvW93b3KPHZ27L1Zqw6+niKeIvWT+b3I3Ra+3b3KvHZ27L1Zqw6+KVwPvcDMzL2PwvW93b3KvAojrb1sLs69/3//f/9/AID/v/9/VFWpqr685Yb0VFGt/38gjYN+Oof/v/9/VFWpqv//AID/f/+///8AgP9//7++vOWG9FRRrf///7+qqqmqGfm/PEun8an//////38AgN7yAACDfjqH//////9/AIAAAP+/VFWpquUGvzz0VFGt3vIAAIN+OocAAACA/3//vwAAAID/f/+//z//f6qqqao/Q+WGS6fxqf8//3+qqqmqP0Plhkun8an/fyCNg346h7685Yb0VFGtNbU8oe9HWsD/f+K4bF7Epf//AID/f/+/NbU8oe9HWsDB3jQ1D5CephvHAABsXsSlPCE0Ne9HWsAbxwAAbF7EpQAAAID/f/+/yUo8oQ+QnqY/Q+WGS6fxqclKPKEPkJ6mAID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+//3/jOJIhOpr/f+M4kiE6mv9/4ziSITqa/3/jOJIhOpr/f+M4kiE6mv9/4ziSITqa/3/jOJIhOpr/f+M4kiE6mv9/4ziSITqa")
+}]
+
+[node name="HauntedTableGardenBarrel" type="StaticBody3D" unique_id=1673770574]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9325, 0)
+mesh = SubResource("box_1")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("box_2")
+
+[node name="WineBarrel013" parent="." unique_id=698733281 instance=ExtResource("ext_2")]

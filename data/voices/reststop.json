@@ -1,0 +1,196 @@
+{
+  "lines": {
+    "host_1": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "You're on The Night Desk. It's two forty-one. The lines are open.",
+      "speed": 0.86
+    },
+    "host_2": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "Go ahead, caller. You're on the air.",
+      "speed": 0.86
+    },
+    "host_3": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "No, take your time. We have plenty.",
+      "speed": 0.86
+    },
+    "host_4": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "Mm-hm. And how long have you been driving?",
+      "speed": 0.86
+    },
+    "host_5": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "Well. That is a long time.",
+      "speed": 0.86
+    },
+    "host_6": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "I know that road. There's a rest stop on it. You can't miss it. People have tried.",
+      "speed": 0.86
+    },
+    "host_7": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "Get yourself a coffee. Sit in the car a while. Nobody is waiting up.",
+      "speed": 0.86
+    },
+    "host_8": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "We've lost the caller. That's all right. They're probably just going under a bridge.",
+      "speed": 0.86
+    },
+    "host_9": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "If you're listening, and you're parked, I hope it's somewhere with a light on.",
+      "speed": 0.86
+    },
+    "host_10": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "text": "This next one is for whoever is at the pumps.",
+      "speed": 0.86
+    },
+    "road_1": {
+      "voice": "af_nicole",
+      "effect": "radio",
+      "text": "Road conditions, Exit seventy-two.",
+      "speed": 0.8
+    },
+    "road_2": {
+      "voice": "af_nicole",
+      "effect": "radio",
+      "text": "Eastbound: wet. Clear to Exit seventy-two.",
+      "speed": 0.8
+    },
+    "road_3": {
+      "voice": "af_nicole",
+      "effect": "radio",
+      "text": "Westbound: wet. Clear to Exit seventy-two.",
+      "speed": 0.8
+    },
+    "road_4": {
+      "voice": "af_nicole",
+      "effect": "radio",
+      "text": "Seven. Two. Seven. Two. Two. Seven.",
+      "speed": 0.7
+    },
+    "road_5": {
+      "voice": "af_nicole",
+      "effect": "radio",
+      "text": "One vehicle, stopped, at the pumps. No delay.",
+      "speed": 0.8
+    },
+    "road_6": {
+      "voice": "af_nicole",
+      "effect": "radio",
+      "text": "One traveler, on foot. No delay.",
+      "speed": 0.8
+    },
+    "road_7": {
+      "voice": "af_nicole",
+      "effect": "radio",
+      "text": "This report was recorded tomorrow.",
+      "speed": 0.8
+    },
+    "store_1": {
+      "voice": "bm_george",
+      "effect": "far",
+      "text": "Be right with you!",
+      "speed": 1.0
+    },
+    "store_2": {
+      "voice": "bm_george",
+      "effect": "far",
+      "text": "Yep. Just a second.",
+      "speed": 1.0
+    },
+    "store_3": {
+      "voice": "bm_george",
+      "effect": "far",
+      "text": "Nearly there. Help yourself to coffee.",
+      "speed": 1.0
+    },
+    "store_4": {
+      "voice": "bm_george",
+      "effect": "far",
+      "text": "You're next!",
+      "speed": 1.0
+    },
+    "phone_time": {
+      "voice": "af_nicole",
+      "effect": "phone",
+      "text": "At the tone, the time will be two forty-one, exactly. At the tone, the time will be two forty-one, exactly.",
+      "speed": 0.85
+    },
+    "phone_road": {
+      "voice": "af_nicole",
+      "effect": "phone",
+      "text": "The road is open. It goes both ways. Thank you for calling.",
+      "speed": 0.85
+    },
+    "phone_weather": {
+      "voice": "af_nicole",
+      "effect": "phone",
+      "text": "Tonight: night. Lows in the usual place. Fog on the road, clearing at the rest stop.",
+      "speed": 0.85
+    },
+    "phone_pizza_1": {
+      "voice": "am_michael",
+      "effect": "phone",
+      "text": "Tern City Pizza. Exit seventy-two? Sure. We drove out there twice tonight. It keeps being us that's there.",
+      "speed": 0.95
+    },
+    "phone_pizza_2": {
+      "voice": "am_michael",
+      "effect": "phone",
+      "text": "Tern City Pizza. Your order's on its way. It's been on its way.",
+      "speed": 0.95
+    },
+    "phone_story_1": {
+      "voice": "bf_emma",
+      "effect": "phone",
+      "text": "Dial-a-Story. Once there was a driver who only meant to stop for a minute. The coffee was hot, and the lights were on. The end, for now.",
+      "speed": 0.85
+    },
+    "phone_story_2": {
+      "voice": "bf_emma",
+      "effect": "phone",
+      "text": "Dial-a-Story. Once there was a moth who loved a lamp. The lamp was on all night, every night. They were very happy.",
+      "speed": 0.85
+    },
+    "phone_story_3": {
+      "voice": "bf_emma",
+      "effect": "phone",
+      "text": "Dial-a-Story. Once there was a road that got tired, and lay down in a circle. It slept beautifully.",
+      "speed": 0.85
+    },
+    "phone_204": {
+      "voice": "af_heart",
+      "effect": "phone",
+      "text": "Hello? No, I'm just next door. You can knock, if you like. I'll turn the television down.",
+      "speed": 0.88
+    },
+    "phone_wrong": {
+      "voice": "af_nicole",
+      "effect": "phone",
+      "text": "The number you have dialed is a good number, but nobody lives there.",
+      "speed": 0.88
+    },
+    "tv_signoff": {
+      "voice": "am_michael",
+      "effect": "tape",
+      "text": "This concludes our broadcast day. We will resume in the morning. Until then, this is a picture of some colors.",
+      "speed": 0.86
+    }
+  }
+}

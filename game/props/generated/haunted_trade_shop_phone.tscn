@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 450fb996f1b826729b9d3b1a3da93145 as 2c56f69beda8897f93993d2245c0d33b
+
+[ext_resource type="Script" path="res://game/props/haunted/trade/phone.gd" id="ext_1"]
+
+[node name="HauntedTradeShopPhone" type="StaticBody3D" unique_id=2027467169]
+script = ExtResource("ext_1")

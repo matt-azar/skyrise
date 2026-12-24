@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 0c1b2cd5541419c05757a2ae2629e7ce as d9314131e77d5508278dde47f6c62f6c
+
+[ext_resource type="PackedScene" path="res://art/models/wheelchair_01/wheelchair_01.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.66, 0.5, 0.7)
+
+[node name="HauntedCorridorChairEmpty" type="StaticBody3D" unique_id=2065073175]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.05)
+shape = SubResource("box_1")
+
+[node name="Wheelchair011" parent="." unique_id=339469360 instance=ExtResource("ext_1")]

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from fa612e7ad85c361f2c1ec317515f9d01 as 58876bf47932c05b6da7cf394245800b
+
+[ext_resource type="PackedScene" path="res://art/models/vintage_microscope/vintage_microscope.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/school/microscope.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.2, 0.38, 0.24)
+
+[node name="SchoolMicroscope" type="StaticBody3D" unique_id=778520016]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+shape = SubResource("box_1")
+
+[node name="VintageMicroscope1" parent="." unique_id=1815127285 instance=ExtResource("ext_1")]

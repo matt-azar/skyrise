@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 67358ad9d6c6b046a6615fbfd7f6134f as 06b58e10fe3b314b5b4e951ecf34033b
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/duck.gd" id="ext_1"]
+
+[node name="HauntedNurseryBathDuck" type="StaticBody3D" unique_id=415658971]
+script = ExtResource("ext_1")

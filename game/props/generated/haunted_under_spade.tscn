@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3696272f3f0c56ddf3ad44f5d400d024 as c831d894eaab6a2793f4600d29b708f0
+
+[ext_resource type="Script" path="res://game/props/haunted/under/shovel_rest.gd" id="ext_1"]
+
+[node name="HauntedUnderSpade" type="StaticBody3D" unique_id=337665704]
+script = ExtResource("ext_1")

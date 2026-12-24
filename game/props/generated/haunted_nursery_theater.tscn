@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f29f821bc34839b506b686d41a9c0c13 as 740a972e293ea5a00c6447cb3d9e5614
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/toy_theater.gd" id="ext_1"]
+
+[node name="HauntedNurseryTheater" type="StaticBody3D" unique_id=803711842]
+script = ExtResource("ext_1")

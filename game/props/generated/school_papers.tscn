@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ea0e555a93b61c316e3b12ab9880ace9 as b75faf8e77f84d34c2cdbc41715aa422
+
+[ext_resource type="Script" path="res://game/props/school/papers.gd" id="ext_1"]
+
+[node name="SchoolPapers" type="StaticBody3D" unique_id=1128495271]
+script = ExtResource("ext_1")

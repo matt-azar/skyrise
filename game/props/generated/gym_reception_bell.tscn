@@ -1,0 +1,46 @@
+[gd_scene format=3]
+; built from 38fc323caa5dcf5cf5773d5bae2f8af0 as 0f696db1e16a7179cd41299caeeee4e6
+
+[ext_resource type="Script" path="res://game/props/gym/reception_bell.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_2445896d3e"]
+resource_name = "#1c2b4a r0.6"
+albedo_color = Color(0.10980392, 0.16862746, 0.2901961, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 5)
+material = SubResource("paint_2445896d3e")
+add_uv2 = true
+top_radius = 0.0525
+bottom_radius = 0.0525
+height = 0.012
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="paint_4f9095ac79"]
+resource_name = "#d3d7db r0.2 m0.55"
+albedo_color = Color(0.827451, 0.84313726, 0.85882354, 1)
+metallic = 0.55
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(4, 4)
+material = SubResource("paint_4f9095ac79")
+add_uv2 = true
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.02
+radial_segments = 32
+rings = 0
+
+[node name="GymReceptionBell" type="StaticBody3D" unique_id=1079044489]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, 0)
+mesh = SubResource("box_2")

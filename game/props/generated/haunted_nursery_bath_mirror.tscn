@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9c8937d237428780133b5320558339d7 as ef9b38fe2ed719b9ec8fc8cc7d13c723
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/bath_mirror.gd" id="ext_1"]
+
+[node name="HauntedNurseryBathMirror" type="StaticBody3D" unique_id=2019591279]
+script = ExtResource("ext_1")

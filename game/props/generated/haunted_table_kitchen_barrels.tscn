@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 6be91ac5053ddbd93d369089f12c4501 as 73c34ca4776fe1046a86d6ca523088b6
+
+[ext_resource type="PackedScene" path="res://art/models/wine_barrel_01/wine_barrel_01.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.7, 0.9, 0.7)
+
+[node name="HauntedTableKitchenBarrels" type="StaticBody3D" unique_id=1026559574]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("box_1")
+
+[node name="WineBarrel011" parent="." unique_id=698733279 instance=ExtResource("ext_1")]

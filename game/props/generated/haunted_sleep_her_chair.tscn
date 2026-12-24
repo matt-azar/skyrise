@@ -1,0 +1,27 @@
+[gd_scene format=3]
+; built from f878153661fcc121108ec4df668f790d as f0f1315df99beb2bb8d768b6fec6afdc
+
+[ext_resource type="PackedScene" path="res://art/models/GreenChair_01/GreenChair_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/haunted/sleep/her_chair.gd" id="ext_3"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 0.42, 0.55)
+
+[node name="HauntedSleepHerChair" type="StaticBody3D" unique_id=528997116]
+script = ExtResource("ext_3")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+shape = SubResource("box_1")
+
+[node name="GreenChair011" parent="." unique_id=1753954252 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.66, 1.05, 0.66)
+prompt = "Sit down"

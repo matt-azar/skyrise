@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5228485b635d7cba630186b587f7a724 as d4067a22b90f9ef6eda4aefb570f615f
+
+[ext_resource type="Script" path="res://game/props/yellow/swatches.gd" id="ext_1"]
+
+[node name="YellowSwatches" type="StaticBody3D" unique_id=430196306]
+script = ExtResource("ext_1")

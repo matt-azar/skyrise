@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from f11cac87f5b9c23e63cdb0610685b936 as 4237d5e5d0b5db6c854b556c27547892
+
+[ext_resource type="Material" path="res://art/materials/haunted_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/study/ladder.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 7)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.02, 0.02, 0.02)
+
+[node name="HauntedStudyLadder" type="StaticBody3D" unique_id=2133434114]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0.2)
+mesh = SubResource("box_1")

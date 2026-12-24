@@ -1,0 +1,1963 @@
+{
+ "daybook": {
+  "name": "the day book",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Day Book",
+     "center": true,
+     "points": 50
+    },
+    {
+     "small": "of this house",
+     "center": true
+    }
+   ],
+   [
+    {
+     "text": "Nothing yet.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "text": "Nothing yet.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "text": "Nothing yet.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "etiquette": {
+  "name": "Grief, and What to Wear",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 120
+    },
+    {
+     "title": "Grief,",
+     "center": true,
+     "points": 50
+    },
+    {
+     "title": "and What to Wear",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Sixth edition, lightly laundered",
+     "center": true
+    },
+    {
+     "gap": 60
+    },
+    {
+     "small": "J. Merrow, Undertaker",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "On Arriving",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Arrive on time. The guest of honor always does.",
+     "points": 36
+    },
+    {
+     "text": "Say \"I am sorry for your loss.\" Do not say how you would have done it.",
+     "points": 36
+    },
+    {
+     "text": "If you cannot remember the name of the deceased, it is on the box.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "On Color",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Black for a year. Gray for six months. Lavender for three.",
+     "points": 36
+    },
+    {
+     "text": "After lavender you may be happy again, but begin with something small, such as gloves.",
+     "points": 36
+    },
+    {
+     "text": "A widower may wear an armband. More is thought showy.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "On Conversation",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Suitable: the weather, the sermon, the ham.",
+     "points": 36
+    },
+    {
+     "text": "Unsuitable: the will, the ham's price, anything overheard from the box.",
+     "points": 36
+    },
+    {
+     "text": "Should the box contribute, let it finish. It will have been waiting some time to say it.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "On Leaving",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "One leaves in order of closeness, the least close first.",
+     "points": 36
+    },
+    {
+     "text": "The most close leaves last, and should not be counted on to leave at all.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Errata",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Page 2. For \"gloves\" read \"hats.\"",
+     "points": 36
+    },
+    {
+     "text": "Page 4. For \"box\" read \"box\" throughout. The printer has had complaints from both sides.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "haunted": {
+  "name": "On Being Haunted, by the Haunting",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 90
+    },
+    {
+     "title": "On Being Haunted",
+     "center": true,
+     "points": 50
+    },
+    {
+     "small": "by the Haunting",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 30
+    },
+    {
+     "text": "Being a guide for the living, from those who have to put up with them",
+     "points": 36,
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Chapter One: Manners",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "We knock. You say \"It is only the pipes.\" We have been called pipes for sixty years. It is hurtful.",
+     "points": 36
+    },
+    {
+     "text": "When you hear a knock, knock back. That is all. It is not difficult.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Chapter Two: Noise",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "You will complain of footsteps. Consider your own. You walk from room to room all day, and never once say what you are looking for.",
+     "points": 36
+    },
+    {
+     "text": "We always know what we are looking for. It is usually one thing. It is usually small.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Chapter Three: Being Seen",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Nobody is seen by gaslight, which flatters no one.",
+     "points": 36
+    },
+    {
+     "text": "Carry one of the lanterns by the elevator and turn its shutter. By green light we look nearly ourselves, and so does our handwriting.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Chapter Four: Rest",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "A ghost is a person with one errand left.",
+     "points": 36
+    },
+    {
+     "text": "Do the errand and we go, mostly. Some of us wanted a chair, or a tune, or to be found. Nobody has yet wanted revenge. It is so much work.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Afterword",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Please do not salt the doorsteps. We walk through walls. All you have done is salt a doorstep.",
+     "points": 36
+    },
+    {
+     "gap": 30
+    },
+    {
+     "hand": "Well said. A.M.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "house": {
+  "name": "The House That Would Not",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 110
+    },
+    {
+     "title": "The House",
+     "center": true,
+     "points": 50
+    },
+    {
+     "title": "That Would Not",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "A short history of a short building",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "1871",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Josiah Merrow, undertaker, builds on a cheap lot beside a brickyard. He says the neighborhood will come to him in the end. It is a joke. He makes it every year.",
+     "points": 36
+    },
+    {
+     "text": "He paints \"& Daughter\" on the sign when Adelaide is ten. She has not been asked.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "1927",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "A building company buys the block: the hatter, the oyster cellar, the livery, all of it. Seventeen lots of eighteen.",
+     "points": 36
+    },
+    {
+     "text": "Miss Merrow is offered twice what the house is worth, then five times, then a yacht.",
+     "points": 36
+    },
+    {
+     "text": "She writes back that she would have nowhere to put it.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "1928",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "The company's lawyers find that it owns the ground beside the house, the ground behind it, and all the air.",
+     "points": 36
+    },
+    {
+     "text": "Miss Merrow's lawyer finds that nobody has said anything about up.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "1929",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "They build beneath her. The house is jacked onto steel in one night. She is told to expect some movement.",
+     "points": 36
+    },
+    {
+     "text": "\"They said the house would go,\" she tells a newspaper. \"The house went up.\"",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "1931",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "It stops at the sixty-fifth floor. The tower goes on without it for a while, then stops too.",
+     "points": 36
+    },
+    {
+     "text": "Miss Merrow is found in her own bed, which is all she ever asked for. Or nearly all.",
+     "points": 36
+    },
+    {
+     "text": "The deed was never signed. The house is still in the way.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "wakes": {
+  "name": "Cooking for Wakes",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 90
+    },
+    {
+     "title": "Cooking for Wakes",
+     "center": true,
+     "points": 50
+    },
+    {
+     "small": "from the kitchen of Mrs. Tansy",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "text": "Feeds thirteen, or twelve and one who only looks at it",
+     "points": 36,
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Funeral Ham",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "One ham, as large as the regret. Soak overnight. So may you.",
+     "points": 36
+    },
+    {
+     "text": "Cloves in rows. Straight ones. They will be looking down at it for an hour with nothing to say.",
+     "points": 36
+    },
+    {
+     "text": "Slice thin. Grief has a small mouth and comes back often.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Seed Cake",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Butter, sugar, five eggs, flour, caraway, brandy.",
+     "points": 36
+    },
+    {
+     "text": "Brandy again, for the cook.",
+     "points": 36
+    },
+    {
+     "text": "It is done when it stops talking. I mean the cake. Put your ear to it.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Soul Cakes",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "One for each soul. Count twice. If there is one left over, somebody has not come down yet. Leave it on the back stairs.",
+     "points": 36
+    },
+    {
+     "text": "Do not eat it yourself. I shall know.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Tea, for Fainting",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Strong, with four sugars.",
+     "points": 36
+    },
+    {
+     "text": "If they come round, lovely. If they don't, they are in the right house.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "The Table",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Lay thirteen places. Twelve for company and one for whoever it's about.",
+     "points": 36
+    },
+    {
+     "text": "People tell me thirteen is unlucky. I say it's unlucky already, dear, or why are we having a ham?",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "atlas": {
+  "name": "An Atlas of Places That Are Gone",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "gap": 70
+    },
+    {
+     "title": "An Atlas of Places",
+     "center": true,
+     "points": 50
+    },
+    {
+     "title": "That Are Gone",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Third edition. The first two are in it.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "How to Use This Atlas",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Find the place you miss. Lay a finger on it. Keep it there as long as you like.",
+     "points": 36
+    },
+    {
+     "text": "The scale is one inch to about forty years.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Little Ann Island",
+     "center": true,
+     "points": 40
+    },
+    {
+     "image": "plate_island"
+    },
+    {
+     "text": "Sank in 1804, slowly, on a Sunday. The mail boat still leaves room for it.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "text": "Population: 61. Last seen: at tea.",
+     "points": 36
+    },
+    {
+     "text": "The hotel had nine rooms and a view of the sea, then a better one, then only that.",
+     "points": 36
+    },
+    {
+     "text": "Letters sent there are returned damp, but they are returned.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Seven Streets, Now a Lake",
+     "center": true,
+     "points": 40
+    },
+    {
+     "image": "plate_street"
+    },
+    {
+     "text": "Taken in 1857 to make a park. People say the park is lovely. It is.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "text": "Two hundred and sixty people lived where the swans are.",
+     "points": 36
+    },
+    {
+     "text": "On still days the swans go around something in the middle. The keepers have asked them to stop.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "A House on Lexington",
+     "center": true,
+     "points": 40
+    },
+    {
+     "image": "plate_house"
+    },
+    {
+     "text": "Included in error. See the note in the margin.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "gap": 40
+    },
+    {
+     "text": "The publisher regrets that a house listed here as gone has written to complain.",
+     "points": 36
+    },
+    {
+     "text": "It will be left out of the next edition, and left alone in this one.",
+     "points": 36
+    },
+    {
+     "gap": 40
+    },
+    {
+     "hand": "Thank you. A.M.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "moths": {
+  "name": "The Moths of This House",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 110
+    },
+    {
+     "title": "The Moths",
+     "center": true,
+     "points": 50
+    },
+    {
+     "title": "of This House",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "observed over thirty winters",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "The Household Moth",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Pale, with a plum-colored eye on each wing. Seen on the wallpaper, where it is printed, and near the wallpaper, where it is not.",
+     "points": 36
+    },
+    {
+     "text": "Tell them apart by breathing on them. The printed ones do not mind.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "The Crepe Moth",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Eats only mourning. Will leave a wedding dress and take the veil from the hat beside it.",
+     "points": 36
+    },
+    {
+     "text": "In 1888 it finished the Widow Pell's whole second year in a night. She thanked it.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "The Lamp Moth",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "People ask why a moth goes to a flame. It has been explained to me, by the moth, as follows.",
+     "points": 36
+    },
+    {
+     "text": "\"It is the only thing in the room that is looking back.\"",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Pinning",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "I have pinned forty-one. I am told they feel nothing.",
+     "points": 36
+    },
+    {
+     "text": "One of them, in the third drawer down, feels something. I have never had the heart to pin it, and it has never had the manners to leave.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "On Lilies",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Father put a moth above a lily over the front door. He said the lily was the customer.",
+     "points": 36
+    },
+    {
+     "text": "He would never say what the moth was.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "lastwords": {
+  "name": "Last Words, Corrected",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 110
+    },
+    {
+     "title": "Last Words,",
+     "center": true,
+     "points": 50
+    },
+    {
+     "title": "Corrected",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "from the notes of the firm",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "A Banker",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Reported: \"Tell them I was fair.\"",
+     "points": 36
+    },
+    {
+     "text": "Actual: \"Is that the time?\"",
+     "points": 36
+    },
+    {
+     "title": "A General",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Reported: \"Hold the bridge.\"",
+     "points": 36
+    },
+    {
+     "text": "Actual: \"Hold the ladder.\"",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "A Poet",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Reported: \"More light.\"",
+     "points": 36
+    },
+    {
+     "text": "Actual: \"More, slightly.\" It was soup.",
+     "points": 36
+    },
+    {
+     "title": "A Judge",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Reported: \"I have no regrets.\"",
+     "points": 36
+    },
+    {
+     "text": "Actual: the same, but he was asked.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "A Twin",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Reported: \"Goodbye, Edwin.\"",
+     "points": 36
+    },
+    {
+     "text": "Actual: \"I'm Edwin.\"",
+     "points": 36
+    },
+    {
+     "title": "A Lawyer",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Reported: none.",
+     "points": 36
+    },
+    {
+     "text": "Actual: \"Nothing I say now is to be taken as last.\"",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "A Child, Aged Eight",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "\"Count to a hundred. No looking.\"",
+     "points": 36
+    },
+    {
+     "text": "We have not corrected this one. We have only got to sixty.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Yours",
+     "center": true,
+     "points": 40
+    },
+    {
+     "gap": 30
+    },
+    {
+     "small": "(Leave room.)",
+     "center": true
+    },
+    {
+     "gap": 120
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 120
+    },
+    {
+     "line": true
+    }
+   ]
+  ]
+ },
+ "no": {
+  "name": "How to Say No",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 130
+    },
+    {
+     "title": "How to Say No",
+     "center": true,
+     "points": 50
+    },
+    {
+     "small": "by Miss A. Merrow",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Revised and shortened",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Lesson One",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "No.",
+     "points": 36
+    },
+    {
+     "gap": 60
+    },
+    {
+     "title": "Lesson Two",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "No, thank you. (For Sundays.)",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Common Mistakes",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "\"I shall think about it.\" You have thought about it. That was it.",
+     "points": 36
+    },
+    {
+     "text": "\"Perhaps later.\" There is a later. They will come in it.",
+     "points": 36
+    },
+    {
+     "text": "Giving a reason. A reason is a handle. Never hand a man the handle.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "What to Do After",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Shut the door. Not hard. A slam is a kind of conversation.",
+     "points": 36
+    },
+    {
+     "text": "Then sit down. This is the difficult part, and nobody warned me of it. It is very quiet, after no. One could do with company.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "philosophers": {
+  "name": "Philosophers, and What They Looked At",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 80
+    },
+    {
+     "title": "Philosophers,",
+     "center": true,
+     "points": 50
+    },
+    {
+     "title": "and What They Looked At",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "a companion to the busts in this room",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Heraclitus",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Held that everything is fire, on its way to being something else.",
+     "points": 36
+    },
+    {
+     "text": "He was fond of saying that no man warms himself twice at the same one. Give him a hearth and he is no trouble at all.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Seneca",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Wrote that we are not short of time. We are careless with it.",
+     "points": 36
+    },
+    {
+     "text": "He liked to keep an eye on it himself. A clock will do. It need not be going.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Thales",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Fell down a well while looking at the sky. A servant girl laughed, and is the only one in the story who is certain to have been right.",
+     "points": 36
+    },
+    {
+     "text": "Put him at a window, for safety.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Minerva",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Not strictly a philosopher, but nobody has liked to tell her.",
+     "points": 36
+    },
+    {
+     "text": "Went nowhere without her owl. She frets if she can't see it.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Turning Them",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "They turn on their stands. Each one gives a click when suited.",
+     "points": 36
+    },
+    {
+     "text": "When all four are suited the room is pleased, and shows it.",
+     "points": 36
+    },
+    {
+     "gap": 20
+    },
+    {
+     "hand": "Or pull \"A Short Way In.\" It is what I do. A.M.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "lodger": {
+  "name": "The Last Lodger, a Novel",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 110
+    },
+    {
+     "title": "The Last Lodger",
+     "center": true,
+     "points": 50
+    },
+    {
+     "small": "A Novel",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "in one chapter, so far",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Chapter One",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "The lodger came at the blue end of the day, by the elevator, with nothing in their hands.",
+     "points": 36
+    },
+    {
+     "text": "The house looked them over. It had been hoping for somebody taller, but it was not in a position to be choosy.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "text": "They went into every room and touched everything in it. They sat in the chairs. They rang the bells. They opened a drawer, looked at what was in it, and closed it again with great tenderness.",
+     "points": 36
+    },
+    {
+     "text": "Nobody had done that in years.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "text": "At last they came to the library, took down a book, and read about a lodger who came at the blue end of the day.",
+     "points": 36
+    },
+    {
+     "text": "They thought: that is odd.",
+     "points": 36
+    },
+    {
+     "text": "They did not look behind them. That was good of them. We were not dressed.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "stones": {
+  "name": "Verses for Stones",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 120
+    },
+    {
+     "title": "Verses for Stones",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Two cents a letter. Rhymes extra.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "For a Clockmaker",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Here he lies, as still as stone,\nwho wound all clocks except his own.",
+     "points": 36,
+     "center": true
+    },
+    {
+     "gap": 30
+    },
+    {
+     "title": "For a Cook",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "She fed us all. We let her go.\nThe oven's still a little slow.",
+     "points": 36,
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "For a Traveler",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "He saw the world, and all its hats.\nHe liked it here. We left it at that.",
+     "points": 36,
+     "center": true
+    },
+    {
+     "gap": 30
+    },
+    {
+     "title": "For a Landlord",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "He owned the hill, the road, the wall.\nThis is the smallest lot of all.",
+     "points": 36,
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "For a Lady Who Would Not Move",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "They bought the street, they bought the sky,\nthey offered her the moon to buy.\nShe said she had a bed, a chair,\na clock, and no one sitting there.",
+     "points": 36,
+     "center": true
+    },
+    {
+     "gap": 20
+    },
+    {
+     "small": "(Not ordered. Found among the proofs.)",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "hours": {
+  "name": "The Household, by the Hour",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "gap": 100
+    },
+    {
+     "title": "The Household,",
+     "center": true,
+     "points": 50
+    },
+    {
+     "title": "by the Hour",
+     "center": true,
+     "points": 50
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "for the use of new staff",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "Morning",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Dr. Ambrose is in the laboratory. Do not lend him anything with a pulse. He only wants to see it work, once.",
+     "points": 36
+    },
+    {
+     "text": "Mrs. Tansy is laying the table. There is never enough of something.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Noon",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Miss Pip is hiding. She has been hiding since 1897. It would be a kindness to look.",
+     "points": 36
+    },
+    {
+     "text": "Mr. Finch is in the attic with his camera. Hold still for him.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Evening",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Mademoiselle Odile plays her waltz and stops where it stops. The rest of it is somewhere in the house.",
+     "points": 36
+    },
+    {
+     "text": "Mr. Josiah holds a service in the chapel, for want of anything else to hold.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "Night",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "Miss Adelaide goes up to the big bedroom at the front and sits by the clock.",
+     "points": 36
+    },
+    {
+     "text": "She will tell you she does not need anything. Bring a chair to it, or use the one there, and stay until it strikes.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "After That",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "When they have all had what they want there will be a wake downstairs, and you are invited.",
+     "points": 36
+    },
+    {
+     "text": "Afterward the house is very nice to live in. So I am told. I have not been able to keep staff.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "card": {
+  "name": "the card on the desk",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Bookcase",
+     "center": true,
+     "points": 44
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Heraclitus looks to the fire.\nSeneca looks to the clock.\nThales looks out of the window.\nMinerva looks to her owl.",
+     "points": 36,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Turn them until they click.",
+     "points": 36,
+     "center": true
+    },
+    {
+     "text": "No patience with philosophers? Pull \"A Short Way In,\" on the case in the east wall. It opens just the same.",
+     "points": 36,
+     "center": true
+    },
+    {
+     "hand": "A. Merrow",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "safe_note": {
+  "name": "the note under the lamp",
+  "style": "note",
+  "size": [
+   0.13,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Strongbox:",
+     "points": 44
+    },
+    {
+     "hand": "What they got.",
+     "points": 44
+    },
+    {
+     "hand": "What I refused.",
+     "points": 44
+    },
+    {
+     "hand": "How far up they put us.",
+     "points": 44
+    },
+    {
+     "gap": 16
+    },
+    {
+     "small": "(It is all on the wall if you forget it, and you will.)"
+    }
+   ]
+  ]
+ },
+ "clip_block": {
+  "name": "the clipping about the block",
+  "style": "newspaper",
+  "size": [
+   0.22,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "small": "The Evening Ledger-Star, March 9, 1927",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "WHOLE BLOCK SOLD, SAVE ONE",
+     "center": true,
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Seventeen of eighteen lots on Lexington Avenue have gone to the Meridian & Lexington Building Company, which means to put up a tower of eighty floors.",
+     "points": 30
+    },
+    {
+     "text": "The eighteenth belongs to Miss Adelaide Merrow, 66, undertaker, who said she was sorry to disappoint, and then said that she was not.",
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "clip_yacht": {
+  "name": "the clipping about the yacht",
+  "style": "newspaper",
+  "size": [
+   0.22,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "small": "The Evening Ledger-Star, May 30, 1928",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "OFFERED A YACHT. DECLINES.",
+     "center": true,
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The company's thirty-first offer to Miss Merrow is understood to have included a yacht, a pension and a street named for her.",
+     "points": 30
+    },
+    {
+     "text": "\"I have a street,\" said Miss Merrow. \"It was there this morning.\"",
+     "points": 30
+    },
+    {
+     "text": "The company says there will be no thirty-second.",
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "clip_up": {
+  "name": "the clipping about the house",
+  "style": "newspaper",
+  "size": [
+   0.22,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "small": "The Evening Ledger-Star, October 2, 1930",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "HOUSE NOW AT 65TH FLOOR",
+     "center": true,
+     "points": 52
+    },
+    {
+     "title": "OWNER AT HOME",
+     "center": true,
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The Merrow house, lifted with the tower as it grew, has come to rest on the sixty-fifth floor. Its owner has asked the company to do something about the wind.",
+     "points": 30
+    },
+    {
+     "text": "Coal is sent up on Tuesdays. The milkman has asked for more money, and got it.",
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "clip_end": {
+  "name": "the last clipping",
+  "style": "newspaper",
+  "size": [
+   0.18,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "small": "The Evening Ledger-Star, November 14, 1931",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "MISS A. MERROW",
+     "center": true,
+     "points": 52
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "At her home, in her sleep, Adelaide Merrow, 70. She leaves no family living.",
+     "points": 30
+    },
+    {
+     "text": "The company was asked who will have the house. It said that it had been hoping someone would tell it.",
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "offer_1": {
+  "name": "the first offer",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Meridian & Lexington Building Co."
+    },
+    {
+     "small": "February 1, 1927"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Dear Miss Merrow,",
+     "points": 30
+    },
+    {
+     "text": "We are pleased to offer you a very fair price for your house, which, as you will know, is old, dark and in the way.",
+     "points": 30
+    },
+    {
+     "text": "We are sure you will be happier somewhere with a view.",
+     "points": 30
+    },
+    {
+     "text": "Yours, C. Aldous Vane, President",
+     "points": 30
+    },
+    {
+     "stamp": "NO"
+    }
+   ]
+  ]
+ },
+ "offer_30": {
+  "name": "the thirtieth offer",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Meridian & Lexington Building Co."
+    },
+    {
+     "small": "May 2, 1928"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Dear Miss Merrow,",
+     "points": 30
+    },
+    {
+     "text": "We have dug all the way around you. Surely you have noticed.",
+     "points": 30
+    },
+    {
+     "text": "Would you take a yacht?",
+     "points": 30
+    },
+    {
+     "text": "Please. I have not slept. I hear a clock at night and there is no clock in my house.",
+     "points": 30
+    },
+    {
+     "text": "C. A. Vane",
+     "points": 30
+    },
+    {
+     "stamp": "NO"
+    }
+   ]
+  ]
+ },
+ "vane": {
+  "name": "the letter with no letterhead",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "small": "December 1930"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Dear Adelaide,",
+     "points": 30
+    },
+    {
+     "text": "I went up to see it. You were at the window with a cup of tea, sixty-five floors above the street, in the same house, with the same curtains.",
+     "points": 30
+    },
+    {
+     "text": "I have built nine towers. I could not tell you the color of one curtain.",
+     "points": 30
+    },
+    {
+     "text": "I have told them to leave the elevator stop in. In case anybody should want to call on you.",
+     "points": 30
+    },
+    {
+     "text": "I should have liked to call. I did not think I would be let in.",
+     "points": 30
+    },
+    {
+     "text": "Charles Vane",
+     "points": 30
+    },
+    {
+     "hand": "He might have knocked.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "deed": {
+  "name": "the deed",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "DEED OF SALE",
+     "center": true,
+     "points": 56
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Miss Adelaide Merrow, called the Seller, gives up to the Company, called the Buyer, the house, the yard, the crypt, and all persons in it, living or otherwise.",
+     "points": 36
+    },
+    {
+     "text": "In return the Buyer will give the sum of anything she likes.",
+     "points": 36
+    },
+    {
+     "gap": 30
+    },
+    {
+     "columns": [
+      [
+       "For the Buyer",
+       "C. A. Vane"
+      ],
+      [
+       "For the Seller",
+       ""
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "I kept it to look at the empty line. It is my favorite thing I ever wrote.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "receipt": {
+  "name": "the coffin receipt",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "title": "Merrow & Daughter",
+     "center": true,
+     "points": 48
+    },
+    {
+     "small": "Undertakers, since 1871",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "For: Miss A. Merrow",
+     "points": 36
+    },
+    {
+     "text": "One, oak, plain. Brass handles, eight.",
+     "points": 36
+    },
+    {
+     "text": "Lined in plum, as I shall have to look at it.",
+     "points": 36
+    },
+    {
+     "text": "To be carried out by the front door, sixty-five floors down, by six men who are not in a hurry.",
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Price",
+       "At cost"
+      ],
+      [
+       "Paid",
+       "By me"
+      ],
+      [
+       "Collected",
+       ""
+      ]
+     ]
+    }
+   ]
+  ]
+ },
+ "whoever": {
+  "name": "the letter in the strongbox",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.25
+  ],
+  "pages": [
+   [
+    {
+     "hand": "To whoever opens this,",
+     "points": 44
+    },
+    {
+     "text": "So you can count. Good. Then you will have worked out that I won.",
+     "points": 36
+    },
+    {
+     "text": "I kept the house. I kept Father's chapel, and Pip's room as she left it, and the piano, and the good china. I kept every one of them. They were no trouble.",
+     "points": 36
+    },
+    {
+     "text": "I had not thought what I was keeping it for.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "text": "I am not frightened. I go up to bed at the front of the house, I wind the clock, and I listen for it to strike. It is a long time between.",
+     "points": 36
+    },
+    {
+     "text": "If you have nowhere to be, there is a chair by the bed.",
+     "points": 36
+    },
+    {
+     "text": "I shall say I do not need you. I have had a great deal of practice at no. Pay no attention, and sit down.",
+     "points": 36
+    },
+    {
+     "hand": "Adelaide Merrow",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "tally": {
+  "name": "the tally",
+  "style": "note",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "#e6dcc0",
+  "pages": [
+   [
+    {
+     "title": "Floors",
+     "center": true,
+     "points": 40
+    },
+    {
+     "hand": "Nov. 1928   9, and a nice breeze",
+     "points": 40
+    },
+    {
+     "hand": "Mar. 1929   22, can see the river",
+     "points": 40
+    },
+    {
+     "hand": "Aug. 1929   40, pigeons only",
+     "points": 40
+    },
+    {
+     "hand": "Feb. 1930   58, cloud in the pantry",
+     "points": 40
+    },
+    {
+     "hand": "Oct. 1930   65. They have stopped.",
+     "points": 40
+    },
+    {
+     "hand": "I said I would not go down. I did not think of up.",
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "wall_verse": {
+  "name": "the sampler",
+  "style": "letter",
+  "size": [
+   0.3,
+   0.24
+  ],
+  "paper": "#d8ccb0",
+  "pages": [
+   [
+    {
+     "text": "They bought the street,\nthey bought the air.",
+     "points": 36,
+     "center": true
+    },
+    {
+     "text": "I have a door.\nI have a chair.",
+     "points": 36,
+     "center": true
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d2b02fcd79abddb5587546a76bfc27e1 as 59b76ec55d5e1a6f0db76ca9a1126634
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/jack_box.gd" id="ext_1"]
+
+[node name="HauntedNurseryJackBox" type="StaticBody3D" unique_id=497919703]
+script = ExtResource("ext_1")
