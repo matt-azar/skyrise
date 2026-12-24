@@ -101,6 +101,7 @@ art/sounds/step_soft_5.ogg,RPG sounds: footstep05,https://opengameart.org/conten
 art/sounds/step_soft_6.ogg,RPG sounds: footstep06,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/step_soft_7.ogg,RPG sounds: footstep07,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/textures/office80_archive/,Boxes and ledgers drawn by tools/office80/archive_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_posters/,"Posters, a wall calendar and desk photos drawn by tools/assets/office80_posters.py",Made for Skyrise,Skyrise,Own work
 art/sounds/switch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/tile.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
