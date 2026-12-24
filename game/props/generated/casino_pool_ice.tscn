@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8407c185b845fb8ca0294095e32bf777 as 4c232e0d2259f41285c38654d8259dea
+; built from ea25dee0e1753c46cf447f0db6090e42 as c762c7d1326938e0dd66cfebe48b88c1
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/casino/pool_ice.gd" id="ext_2"]
@@ -87,7 +87,10 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(0.9, 1.5, 0.6)
+size = Vector3(0.9, 0.95, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.86, 0.6, 0.3)
 
 [node name="CasinoPoolIce" type="StaticBody3D" unique_id=1736045116]
 script = ExtResource("ext_2")
@@ -96,5 +99,9 @@ script = ExtResource("ext_2")
 mesh = SubResource("box_1")
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
 shape = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, -0.13)
+shape = SubResource("box_3")

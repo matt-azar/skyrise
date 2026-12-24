@@ -27,7 +27,7 @@ func _ready() -> void:
 		for face: int in 6:
 			var label := words(FACES[face], 0.021, Vector3.ZERO, Color("a3182a") if face in [1, 3, 5] else Color("1b2340"), "sign", die)
 			label.transform = Transform3D(_turn(face).inverse() * Basis(Vector3.RIGHT, -PI / 2.0), _turn(face).inverse() * Vector3(0, 0.0176, 0))
-			label.visibility_range_end = 4.0
+			label.visibility_range_end = 1.8
 		_dice.append(die)
 		var mark := cylinder(0.026, 0.003, _spot(i) + Vector3(0, -0.018, 0.0), "#ffc978 g2")
 		_marks.append(mark)

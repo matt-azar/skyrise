@@ -57,6 +57,7 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	remember()
 	set_process(false)
+	CasinoPoolWet.only_near(self, 12.0)
 
 
 func _draw_court() -> void:

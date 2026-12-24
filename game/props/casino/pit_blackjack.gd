@@ -57,7 +57,7 @@ func _ready() -> void:
 	_done.hide()
 	_lena = CasinoPitHouse.at(self, Vector3(0, TOP + 0.05, -0.42))
 	_station = station("Play blackjack", "", Vector3(1.7, 0.2, 0.9), Vector3(0, TOP + 0.05, 0.05), Vector3(0, 1.72, 0.74), Vector3(0, TOP, 0.03))
-	_station.field_of_view = 56.0
+	_station.field_of_view = 47.0
 	_station.began.connect(_sit)
 	_station.finished.connect(func() -> void: Captions.offer(self, []))
 	_station.pressed.connect(_on_pressed)
@@ -479,11 +479,11 @@ func _lay_hands() -> void:
 
 
 func _hand_at(i: int) -> Vector3:
-	return Vector3((i - (hands.size() - 1) / 2.0) * 0.24, TOP + 0.002, 0.2)
+	return Vector3((i - (hands.size() - 1) / 2.0) * 0.24 + (0.1 if hands.size() > 1 else 0.0), TOP + 0.002, 0.2)
 
 
 func _bet_at(i: int, all: int) -> Vector3:
-	return Vector3((i - (all - 1) / 2.0) * 0.24 - 0.01, TOP, 0.37 if all == 1 else 0.33)
+	return Vector3((i - (all - 1) / 2.0) * 0.24 + (0.09 if all > 1 else -0.01), TOP, 0.37 if all == 1 else 0.33)
 
 
 func _show_bets() -> void:
@@ -496,8 +496,7 @@ func _show_bets() -> void:
 
 
 func count_again() -> void:
-	_pile.position.x = 0.24 if hands.size() < 2 else 0.5
-	_pile.position.z = 0.33 if hands.size() < 2 else 0.2
+	_pile.position = Vector3(0.24, TOP, 0.33) if hands.size() < 2 else Vector3(-0.68, TOP, 0.06) # Out of the way of split hands.
 	_pile.show_amount(clampi(Casino.chips(self) - _staked(), 0, 1000))
 
 

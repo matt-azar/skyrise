@@ -130,7 +130,7 @@ func is_busy() -> bool:
 
 ## Where to look from to see the board and the blower.
 func watch_view() -> Transform3D:
-	var eye := Vector3(0.45, 1.95, 5.7)
+	var eye := Vector3(0.45, 1.9, 4.8)
 	return global_transform * Transform3D(Basis.looking_at(Vector3(0.45, 2.12, 0) - eye), eye)
 
 

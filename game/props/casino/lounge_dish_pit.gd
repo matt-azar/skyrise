@@ -30,9 +30,11 @@ func _ready() -> void:
 		var plate := pivot(_place(i))
 		plate.rotation.x = PI / 2.0 - 0.3
 		HotelFood.turned(plate, [0.0, 0.0, 0.08, 0.0, 0.085, 0.004, 0.118, 0.014, 0.12, 0.017, 0.115, 0.017, 0.086, 0.01, 0.0, 0.01], Vector3.ZERO, "#ecdcb6 r0.15", 20)
+		CasinoLoungeJoin.join(plate)
 		var muck := pivot(Vector3(0, 0.0105, 0), plate)
 		for k: int in 5:
 			HotelFood.ball(muck, Vector3(0.03 + 0.012 * (k % 3), 0.004, 0.024 + 0.01 * (k % 2)), Vector3(cos(k * 2.4 + i) * 0.045 * (k % 3) / 1.4, 0, sin(k * 2.4 + i) * 0.045 * (k % 3) / 1.4), ["#7a4a22 r0.5", "#a02a14 r0.4", "#e88a1c r0.5"][(k + i) % 3], 9)
+		CasinoLoungeJoin.join(muck, 9.0)
 		_grime.append(muck)
 	_head = pivot(Vector3(0, 1.45, 0.24))
 	tube([Vector3(0, 0.1, 0.02), Vector3(0, 0.03, 0.0), Vector3(0, -0.03, -0.03)], 0.014, "#17130f r0.4", _head)

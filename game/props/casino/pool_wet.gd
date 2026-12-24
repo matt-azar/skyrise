@@ -65,3 +65,11 @@ func done(parent: Node3D, scales := false) -> MeshInstance3D:
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(node)
 	return node
+
+
+## Leaves the small parts of a prop out from this far away.
+static func only_near(prop: Node3D, meters: float) -> void:
+	for node: Node in prop.find_children("*", "GeometryInstance3D", true, false):
+		var part := node as GeometryInstance3D
+		if part.get_aabb().get_longest_axis_size() < 0.4:
+			part.visibility_range_end = meters

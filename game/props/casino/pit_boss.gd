@@ -36,7 +36,7 @@ func _ready() -> void:
 	_build_switches()
 	_build_drawer()
 	_build_phone()
-	_slate = words("", 0.034, Vector3(0.0, 1.62, -0.232), Color("e9e4d4"), "hand")
+	_slate = words("", 0.027, Vector3(0.0, 1.668, -0.232), Color("e9e4d4"), "hand")
 	_slate.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_slate.visibility_range_end = 7.0
 	FloorManager.when_complete(func() -> void:
@@ -81,7 +81,7 @@ func _build_switches() -> void:
 		ball(0.0095, Vector3(0, 0.012, 0.052), "chrome", bat)
 		_bats[id] = bat
 		words(one[1], 0.026, at + Vector3(0, 0.075, 0.003), Color("2a1f18"), "sign")
-		_labels[id] = words("", 0.02, at + Vector3(0, -0.065, 0.003), Color("7a2a22"), "sign_light")
+		_labels[id] = words("", 0.024, at + Vector3(0, -0.052, 0.003), Color("7a2a22"), "sign_light")
 		var action: Callable = one[4]
 		handle(one[2], Vector3(0.15, 0.2, 0.08), at + Vector3(0, 0, 0.04), func(_player: Player) -> void:
 			sound("casino_pit_toggle", at, -8.0)

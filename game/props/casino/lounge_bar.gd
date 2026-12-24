@@ -75,6 +75,10 @@ func _ready() -> void:
 	await FloorManager.breathe(self)
 	_build_tools()
 	_station = station("Tend the bar", "", Vector3(1.9, 0.5, 0.45), Vector3(0, 1.1, -0.2), Vector3(0, 1.63, -1.0), Vector3(0, 1.08, 0.06))
+	# It is used from behind the bar, so it faces that way.
+	var eye := _station.transform * _station.view.transform
+	_station.rotation.y = PI
+	_station.view.transform = _station.transform.affine_inverse() * eye
 	_station.wants_mouse = true
 	_station.field_of_view = 60.0
 	_station.began.connect(_start)
@@ -117,12 +121,13 @@ func _build_bottles() -> void:
 		var dark := Color(String(facts.label)).get_luminance() > 0.4
 		var words_on := words(String(facts.maker).replace(" ", "\n"), 0.0125, Vector3(0, tall * 0.53, wide + 0.0018), Color("2a1c14") if dark else Color("f2ddb0"), "sign", node)
 		words_on.line_spacing = -10.0
-		words_on.visibility_range_end = 4.0
+		words_on.visibility_range_end = 2.0
 		var across := CasinoLoungeDrink.width_of(words_on)
 		if across > wide * 1.7:
 			words_on.pixel_size *= wide * 1.7 / across
 		cylinder(0.005, 0.045, Vector3(0, neck + 0.065, 0), "chrome", node)
 		cylinder(0.013, 0.014, Vector3(0, neck + 0.05, 0), "#1c1a18 r0.5", node)
+		CasinoLoungeJoin.join(node, 16.0)
 		node.set_meta(&"mouth", neck + 0.088)
 		_item(facts.id, "bottle", facts.name, node, Vector3(0, 0.13, 0), Vector2(0.14 if back else 0.11, 0.24))
 
@@ -147,22 +152,26 @@ func _build_tools() -> void:
 	rounded(Vector3(0.04, 0.05, 0.035), 0.01, Vector3(0, 0.12, 0), "chrome", gun)
 	tube([Vector3(0, 0.14, 0), Vector3(0.0, 0.17, 0.01), Vector3(0.03, 0.18, 0.02)], 0.007, "chrome", gun)
 	tube([Vector3(0, 0.01, 0), Vector3(-0.05, 0.01, 0.0), Vector3(-0.07, 0.01, -0.05), Vector3(-0.05, 0.01, -0.12)], 0.007, "#1c1a18 r0.6", gun)
+	CasinoLoungeJoin.join(gun, 8.0)
 	_item("soda", "soda", "Soda gun", gun, Vector3(0, 0.1, 0), Vector2(0.09, 0.18))
 	var spoon := pivot(_curve(0.235, TOP + 0.004, 0.2), _desk)
 	spoon.rotation.z = -0.1
 	cylinder(0.003, 0.26, Vector3(0, 0.13, 0), "chrome", spoon)
 	ball(0.009, Vector3(0, 0.262, 0), "#c8452f r0.3", spoon)
 	cylinder(0.02, 0.05, Vector3(0, 0.025, 0), "pent_brass", _desk).position = _curve(0.235, TOP + 0.025, 0.2)
+	CasinoLoungeJoin.join(spoon, 8.0)
 	_item("spoon", "spoon", "Bar spoon", spoon, Vector3(0, 0.14, 0), Vector2(0.07, 0.25))
 	var strainer := pivot(_curve(0.33, TOP + 0.008, 0.24), _desk)
 	cylinder(0.04, 0.004, Vector3.ZERO, "chrome", strainer)
 	rounded(Vector3(0.022, 0.004, 0.08), 0.002, Vector3(0, 0.002, 0.07), "chrome", strainer)
+	CasinoLoungeJoin.join(strainer, 8.0)
 	_item("strainer", "strainer", "Strainer", strainer, Vector3(0, 0.01, 0.02), Vector2(0.09, 0.08))
 	var bucket := pivot(_curve(0.46, TOP, 0.18), _desk)
 	lathe([Vector2(0, 0), Vector2(0.05, 0), Vector2(0.066, 0.1), Vector2(0.07, 0.104), Vector2(0.062, 0.1), Vector2(0.058, 0.07), Vector2(0, 0.07)], Vector3.ZERO, "pent_brass", bucket)
 	for i: int in 9:
 		var cube := rounded(Vector3.ONE * 0.028, 0.005, Vector3(cos(i * 2.4) * 0.02 * (i % 3), 0.085 + 0.01 * (i % 2), sin(i * 2.4) * 0.02 * (i % 3)), "#e4f2f6 r0.06 a0.6", bucket)
 		cube.rotation = Vector3(i, i * 1.3, i * 0.7)
+	CasinoLoungeJoin.join(bucket, 8.0)
 	_item("ice", "ice", "Ice", bucket, Vector3(0, 0.07, 0), Vector2(0.14, 0.13))
 	var garnishes: Dictionary = CasinoLoungeDrink.data().garnishes
 	for i: int in garnishes.size():
@@ -174,6 +183,7 @@ func _build_tools() -> void:
 			bit.position = Vector3(cos(j * 2.4) * 0.012, 0.016 + j * 0.003, sin(j * 2.4) * 0.012)
 			bit.rotation = Vector3(j * 0.4, j * 1.9, 1.2 if id != "mint" else 0.0)
 			dish.add_child(bit)
+		CasinoLoungeJoin.join(dish, 6.0)
 		_item(id, "garnish", garnishes[id], dish, Vector3(0, 0.02, 0), Vector2(0.095, 0.06))
 	var pail := pivot(_curve(-0.33, TOP, 0.33), _desk)
 	lathe([Vector2(0, 0), Vector2(0.036, 0), Vector2(0.046, 0.03), Vector2(0.042, 0.03), Vector2(0.034, 0.005), Vector2(0, 0.005)], Vector3.ZERO, "#8a4a2a r0.3 m0.9", pail)
@@ -183,7 +193,7 @@ func _build_tools() -> void:
 	stand.rotation = Vector3(-0.75, 0.15, 0)
 	rounded(Vector3(0.27, 0.13, 0.008), 0.004, Vector3(0, 0.07, 0), "pent_brass", stand)
 	box(Vector3(0.256, 0.116, 0.003), Vector3(0, 0.07, 0.005), "#f2ead2 r0.9 g0.12", stand)
-	_card = words("", 0.0145, Vector3(-0.12, 0.12, 0.0075), Color("2a1c14"), "bold", stand)
+	_card = words("", 0.018, Vector3(-0.12, 0.12, 0.0075), Color("2a1c14"), "bold", stand)
 	_card.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_card.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_card.width = 0.24 / _card.pixel_size

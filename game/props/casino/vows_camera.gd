@@ -24,7 +24,7 @@ func _ready() -> void:
 	cylinder(0.042, 0.05, Vector3(0, 1.42, -0.185), "chrome", still).rotation.x = PI / 2.0
 	cylinder(0.03, 0.052, Vector3(0, 1.42, -0.186), "#0a1420 r0.05", still).rotation.x = PI / 2.0
 	tube([Vector3(0.12, 1.42, 0), Vector3(0.21, 1.46, 0), Vector3(0.21, 1.6, 0)], 0.009, "chrome", still)
-	var dish := lathe([Vector2(0.015, 0), Vector2(0.09, 0.05), Vector2(0.094, 0.054), Vector2(0, 0.012)], Vector3(0.21, 1.62, 0.0), "chrome", still)
+	var dish := lathe([Vector2(0.015, 0), Vector2(0.09, 0.05), Vector2(0.094, 0.054), Vector2(0, 0.012)], Vector3(0.21, 1.62, 0.0), "#d9d2c0 r0.25 m0.3", still)
 	dish.rotation.x = -PI / 2.0
 	box(Vector3(0.05, 0.03, 0.01), Vector3(0, 1.45, 0.082), INK, still)
 	merge_parts(still)

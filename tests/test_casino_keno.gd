@@ -133,6 +133,7 @@ func test_casino_keno_a_game_at_the_counter() -> void:
 	check(desk._choices().has("Last ticket again"), "the last ticket is not offered")
 	await press(&"leave")
 	check(desk.paper == null, "a ticket was left behind")
+	check(not Captions.is_asking(desk), "the choices are still on screen")
 	var game_number := parlor.game
 	_reload(parlor)
 	equal(parlor.game, game_number, "the game's number after loading")

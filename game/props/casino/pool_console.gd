@@ -55,6 +55,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 2.4, 0.5), -2.0)
 	remember()
 	set_process(false)
+	CasinoPoolWet.only_near(self, 9.0)
 
 
 func mermaid() -> CasinoPoolMermaid:

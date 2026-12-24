@@ -460,6 +460,7 @@ func _show() -> void:
 		_o.position = O_AT
 		_o.scale = Vector3(0.36 / maxf(_o.extent.x, 0.05), 0.47 / maxf(_o.extent.y, 0.05), 1.0)
 		add_child(_o)
+		(_o.get_node(^"Frame") as Node3D).visible = false # The sign holds it now.
 		_o.power(1.0 if on else 0.0)
 	_iron.visible = has_transformer or _iron.visible
 	_dead.visible = not has_transformer

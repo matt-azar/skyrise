@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from a867bd9599056252392d0c77be72701f as 066760786416563d9fdd2354bdc69c64
+; built from a867bd9599056252392d0c77be72701f as 21381ec64479b46f302b34305993e555
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/casino/back_lamp.gd" id="ext_2"]
 
 [sub_resource type="CylinderMesh" id="box_1"]
 lightmap_size_hint = Vector2i(7, 5)
@@ -29,6 +30,7 @@ _surfaces = [{
 }]
 
 [node name="CasinoBackLamp" type="StaticBody3D" unique_id=425779436]
+script = ExtResource("ext_2")
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)

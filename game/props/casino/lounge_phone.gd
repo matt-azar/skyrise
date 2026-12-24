@@ -22,6 +22,7 @@ func _ready() -> void:
 	tube([Vector3(0, -0.09, 0), Vector3(0, -0.05, 0.022), Vector3(0, 0.05, 0.022), Vector3(0, 0.09, 0)], 0.012, "#17130f r0.25", _receiver)
 	for side: float in [-1.0, 1.0]:
 		ball(0.024, Vector3(0, 0.09 * side, 0.0), "#17130f r0.25", _receiver)
+	lamp(Vector3(0, 0.85, 0.35), Color("ffd9a0"), 0.5, 1.7)
 	_dial = pivot(Vector3(0.0, 0.12, 0.074))
 	var wheel := lathe([Vector2(0.03, 0), Vector2(0.048, 0), Vector2(0.048, 0.004), Vector2(0.03, 0.005)], Vector3.ZERO, "chrome", _dial)
 	wheel.rotation.x = PI / 2.0
@@ -62,6 +63,8 @@ func _lift() -> void:
 
 
 func _hang_up() -> void:
+	if not _voice.is_inside_tree(): # The floor is going.
+		return
 	_call += 1
 	_hum.stop()
 	_voice.quiet()

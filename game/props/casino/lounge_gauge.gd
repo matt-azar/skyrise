@@ -29,10 +29,12 @@ func _ready() -> void:
 	_slide = pivot(Vector3(0, TOP + 0.55, 0.16))
 	rounded(Vector3(0.34, 0.014, 0.26), 0.005, Vector3(0, 0, 0.1), "pent_brass", _slide)
 	rounded(Vector3(0.05, 0.05, 0.05), 0.01, Vector3(0, 0, -0.03), "#c8452f r0.35", _slide)
+	var ticks := pivot(Vector3.ZERO)
 	for i: int in 21:
-		box(Vector3(0.05 if i % 5 == 0 else 0.026, 0.002, 0.002), Vector3(0.055, TOP + 0.024 + i * CasinoLoungePlate.INCH, 0.132), "#17130f r0.6")
+		box(Vector3(0.05 if i % 5 == 0 else 0.026, 0.002, 0.002), Vector3(0.055, TOP + 0.024 + i * CasinoLoungePlate.INCH, 0.132), "#17130f r0.6", ticks)
 		if i % 5 == 0:
-			words(str(i), 0.026, Vector3(0.1, TOP + 0.024 + i * CasinoLoungePlate.INCH, 0.133), Color("17130f"), "sign").visibility_range_end = 7.0
+			words(str(i), 0.026, Vector3(0.1, TOP + 0.024 + i * CasinoLoungePlate.INCH, 0.133), Color("17130f"), "sign").visibility_range_end = 4.0
+	CasinoLoungeJoin.join(ticks, 6.0)
 	_spot = pivot(Vector3(0, TOP, 0.27))
 	_use = handle("Measure your plate", Vector3(0.5, 0.4, 0.4), Vector3(0, TOP + 0.2, 0.26), func(player: Player) -> void: measure(player))
 	words("THE TALL PLATE CLUB", 0.075, Vector3(0, 2.52, 0.05), Color("ffe2a4"), "sign")

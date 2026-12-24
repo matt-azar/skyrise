@@ -499,9 +499,11 @@ func _many(mesh: Mesh, count: int) -> MultiMeshInstance3D:
 
 func _make_station(machine: int) -> void:
 	var at := place_of(machine)
-	var made := station("Play %s" % _data.name, "", Vector3(0.56, 0.84, 0.1), at * Vector3(0, 1.31, 0.46), at * Vector3(0.02, 1.34, 1.16), at * Vector3(0.02, 1.205, FRONT))
+	var made := station("Play %s" % _data.name, "", Vector3(0.56, 0.84, 0.1), at * Vector3(0, 1.31, 0.46), at * Vector3(0.02, 1.34, 1.16), at * Vector3(0.02, 1.2, FRONT))
 	made.name = "Machine%d" % (first_number + machine)
-	made.field_of_view = 58.0
+	made.basis = at.basis # So that it faces whoever plays it. The view stays where it was put.
+	made.view.transform = Transform3D(at.basis.inverse(), Vector3.ZERO) * made.view.transform
+	made.field_of_view = 66.0
 	made.pressed.connect(_on_pressed)
 	made.began.connect(_sit.bind(machine))
 	made.finished.connect(_stand_up)

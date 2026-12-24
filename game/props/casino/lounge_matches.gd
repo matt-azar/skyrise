@@ -10,6 +10,7 @@ func _ready() -> void:
 		var one := pivot(Vector3(cos(i * 2.4) * 0.026, 0.055 + 0.011 * i, sin(i * 2.4) * 0.026))
 		one.rotation = Vector3(0.9 * sin(i * 1.3), i * 1.1, 0.8 * cos(i * 2.1))
 		build(one, i)
+		CasinoLoungeJoin.join(one, 8.0)
 	handle("Take a matchbook", Vector3(0.16, 0.18, 0.16), Vector3(0, 0.09, 0), func(player: Player) -> void: give(player))
 
 
@@ -21,7 +22,7 @@ static func build(to: Node3D, i := 0) -> void:
 	tail.rotation = Vector3(-PI / 2.0, 0.5, 0)
 	var label := HotelFood.paper(to, "DESERT COMET", 0.0046, Vector3(0, 0.0053, 0.009), Color("ffe2a4"), "sign")
 	label.rotation.x = -PI / 2.0
-	label.visibility_range_end = 3.0
+	label.visibility_range_end = 1.5
 
 
 static func give(player: Player) -> Held:

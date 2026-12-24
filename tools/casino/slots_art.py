@@ -123,7 +123,7 @@ def glass(id, theme):
                 sheet.symbol(theme["symbols"][s], cx + 34 + k * 56, cy + 28, 50)
             else:
                 sheet.write("any", cx + 34 + k * 56, cy + 28, 20, "#8a7a5c", "sign_light")
-        sheet.write(str(coins), cx + 284, cy + 29, 44, trim if n else CORAL, "sign", "rm")
+        sheet.write(str(coins), cx + 284, cy + 29, 44, INK if n else CORAL, "sign", "rm")
     sheet.write(f"Pays back {theme['back']} in 100,", x + 480, y + 262, 24, INK, "sign_light")
     sheet.write("the jackpot counted.", x + 480, y + 290, 24, INK, "sign_light")
     # The round sign at each end.

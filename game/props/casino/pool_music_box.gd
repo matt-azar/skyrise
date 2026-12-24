@@ -28,6 +28,7 @@ func _ready() -> void:
 	_bulbs = CasinoBulbs.along(self, arc_path, 0.06, CasinoBulbs.AMBER, 0.0, 0.012)
 	remember()
 	_light()
+	CasinoPoolWet.only_near(self, 11.0)
 
 
 func play(i: int) -> void:

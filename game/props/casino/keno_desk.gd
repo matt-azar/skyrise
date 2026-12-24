@@ -27,8 +27,8 @@ var _tween: Tween
 func _ready() -> void:
 	_home = Transform3D(Basis(Vector3.UP, deg_to_rad(pad_yaw)) * Basis(Vector3.RIGHT, deg_to_rad(slope)), Vector3(pad[0], pad[1], pad[2]))
 	# The paper lies to the left, so that the choices beside it cover nothing.
-	var eye := _home * Vector3(0.105, 0.31, 0.1)
-	_station = station("Write a keno ticket", "", Vector3(0.3, 0.12, 0.3), _home.origin + Vector3(0, 0.05, 0), eye, _home * Vector3(0.105, 0, 0))
+	var eye := _home * Vector3(0.19, 0.275, 0.09)
+	_station = station("Write a keno ticket", "", Vector3(0.3, 0.12, 0.3), _home.origin + Vector3(0, 0.05, 0), eye, _home * Vector3(0.19, 0, 0))
 	CasinoKenoKit.face(_station, deg_to_rad(pad_yaw))
 	_station.wants_mouse = true
 	_station.field_of_view = 55.0

@@ -83,8 +83,9 @@ func _ready() -> void:
 	_station.field_of_view = 52.0
 	_eye = VIEWS[State.BET][0]
 	_focus = VIEWS[State.BET][1]
-	_meter = words("", 0.03, Vector3(0, -0.24, -0.8), Color("ffd27a"), "sign", _station.view)
+	_meter = words("", 0.075, Vector3(0, 0.12, -0.8), Color("ffd27a"), "sign", _station.view)
 	_meter.no_depth_test = true
+	_meter.outline_size = 14
 	_station.began.connect(_come_up)
 	_station.finished.connect(_step_back)
 	_station.pressed.connect(_on_pressed)
@@ -411,7 +412,8 @@ func _process(delta: float) -> void:
 		_glide(Vector3(middle.x - 0.72, TOP + 0.92, middle.z * 0.6 + 0.22), middle, delta, 4.5)
 	else:
 		var middle := (dice[0].position + dice[1].position) / 2.0
-		_glide(Vector3(middle.x - 0.12, TOP + 0.5, middle.z + 0.24), middle, delta, 5.0)
+		var apart := clampf(dice[0].position.distance_to(dice[1].position), 0.0, 0.8)
+		_glide(Vector3(middle.x - 0.08, TOP + 0.3 + apart * 0.6, middle.z + 0.14 + apart * 0.2), middle, delta, 5.0)
 	if not _station.in_use() and state == State.BET:
 		set_process(false)
 

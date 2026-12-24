@@ -19,6 +19,7 @@ func _ready() -> void:
 	var stack := pivot(Vector3(-0.33, 0.95, 0.14))
 	for i: int in 6: # Paper cones
 		lathe([Vector2(0.004, 0), Vector2(0.036, 0.1), Vector2(0.034, 0.1)] as Array[Vector2], Vector3(0, i * 0.014, 0), "#f6f0e2 r0.8", stack)
+	CasinoPoolWet.only_near(self, 11.0)
 
 
 func _make(player: Player, i: int, top: Node3D) -> void:

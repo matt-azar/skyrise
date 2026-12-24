@@ -104,6 +104,7 @@ func set_pile(to: Array) -> void:
 		_food.add_child(one)
 		draw(one, id, tall)
 		y += tall
+	CasinoLoungeJoin.join(_food)
 	Blocks.light_from_probes(self)
 
 

@@ -26,6 +26,7 @@ func _ready() -> void:
 	handle("Take a marshmallow", Vector3(0.24, 0.26, 0.24), Vector3(0.52, 0.56, 0.32), _give)
 	remember()
 	_show(lit)
+	CasinoPoolWet.only_near(self, 14.0)
 
 
 func _process(_delta: float) -> void:

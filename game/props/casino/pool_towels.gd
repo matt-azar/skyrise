@@ -8,6 +8,7 @@ func _ready() -> void:
 	for i: int in 2:
 		rounded(Vector3(0.36, 0.075, 0.32), 0.03, Vector3(-0.2 + i * 0.4, 0.965, 0.01), "#ecdcb6 r0.95" if i == 0 else "#c8452f r0.95")
 	handle("Take a towel", Vector3(0.9, 1.0, 0.44), Vector3(0, 0.7, 0.03), _give)
+	CasinoPoolWet.only_near(self, 14.0)
 
 
 func _give(player: Player) -> void:

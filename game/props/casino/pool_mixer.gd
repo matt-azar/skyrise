@@ -56,6 +56,7 @@ func _ready() -> void:
 	_take.collision_layer = 0
 	Blocks.light_from_probes(self)
 	remember()
+	CasinoPoolWet.only_near(self, 7.0)
 
 
 ## A mug with its origin under it. Used for the shelf, the mat and the drink in hand.

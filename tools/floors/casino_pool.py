@@ -155,9 +155,10 @@ def basin():
         a, c = min(s[0] for s in inside) - 0.02, max(s[1] for s in inside) + 0.02
         q += [hit(a - 11.5, 0.24, z1 - z0, (a + 11.5) / 2, 3.76, (z0 + z1) / 2), hit(18 - c, 0.24, z1 - z0, (c + 18) / 2, 3.76, (z0 + z1) / 2)]
     # The deck itself, and the bar's ceiling under it, in quarters so that no piece has a hole
-    W, NN, E, S = WELL
-    tips = RIM[0], RIM[N // 2]
-    west, east = RIM[:N // 2 + 1], RIM[N // 2:] + [RIM[0]]
+    W, NN, E, S = WELL[0] - 0.02, WELL[1] - 0.02, WELL[2] + 0.02, WELL[3] + 0.02 # A little under the floor beside it, to leave no crack
+    tips = off(0, 0.12), off(N // 2, 0.12)
+    wide = [off(i, 0.12) for i in range(N)] # Its edge is out of sight under the coping.
+    west, east = wide[:N // 2 + 1], wide[N // 2:] + [wide[0]]
     for side, x in ((west, W), (east[::-1], E)):
         for cut in (0,):
             shape = [[tips[0][0], NN + 0.0001]] + side + [[tips[1][0], S], [x, S], [x, NN + 0.0001]]
@@ -428,15 +429,15 @@ def place():
     bar += [P(f"pool_floats_{i + 1}", "casino_pool_floats", x, z, i * 70, 3.72) for i, (x, z) in enumerate(((10.0, 7.0), (10.0, 11.2), (17.6, 11.4), (18.9, 0.6), (18.9, 6.0)))]
     bar += [P(f"pool_port_{i + 1}", "casino_pool_port_light", 19.85, z, 270, 1.5) for i, z in enumerate((2.0, 4.2, 6.4, 8.6))]
     bar += [P(f"pool_port_south_{i + 1}", "casino_pool_port_light", x, 14.85, 180, 1.75) for i, x in enumerate((8.55, 11.85, 15.35, 18.75))]
-    bar += [sign("pool_porthole_sign", 8.11, 3.4, 90, 2.62, "THE PORTHOLE", 2.0, 0.5, letters=0.23, style="neon", ink="4fe3e0"), sign("pool_bar_sign", 16.3, -4.2, 0, 2.9, "MIND THE FISH", 1.9, 0.42, letters=0.185, style="neon", ink="ff8f78"),
+    bar += [sign("pool_porthole_sign", 8.11, 3.4, 90, 2.62, "THE PORTHOLE", 2.0, 0.5, letters=0.2, style="neon", ink="4fe3e0"), sign("pool_bar_sign", 16.3, -4.2, 0, 2.9, "MIND THE FISH", 1.9, 0.42, letters=0.185, style="neon", ink="ff8f78"),
             sign("pool_show_sign", 13.6, 14.84, 180, 2.75, "MERMAID AT EVERY HOUR", 3.4, 0.5, small="AND BETWEEN THEM, IF YOU WORK THE PANEL", chase=2.0)]
     i = min(range(N // 2), key=lambda i: abs(RIM[i][1] - 1.75) + (99 if RIM[i][0] > 14 else 0))
     n = normal(i)
-    bar.append(sign("pool_fishing_sign", *map(rn, off(i, 0.34)), rn(math.degrees(math.atan2(*n))), 1.62, "NO FISHING", 1.3, 0.62, letters=0.19, small="SHE HAS ASKED NICELY", style="neon", ink="ffc14a"))
+    bar.append(sign("pool_fishing_sign", *map(rn, off(i, 0.34)), rn(math.degrees(math.atan2(*n))), 1.62, "NO FISHING", 1.3, 0.62, letters=0.165, small="SHE HAS ASKED NICELY", style="neon", ink="ffc14a"))
     bar += [P("pool_menu", "document", 15.6, -2.0, 0, 1.052, text="casino_pool/menu"), P("pool_contract", "document", 19.0, -2.05, 12, 1.052, text="casino_pool/contract"),
             P("pool_booth_note", "document", 13.85, 13.15, 200, 0.747, text="casino_pool/booth"), P("pool_console_card", "document", 12.55, 14.84, 180, 1.35, text="casino_pool/cues", standing=True)]
     # The deck
-    deck += [P("pool_desert", "casino_pool_desert", 0, 0), P("pool_adobe", "casino_pool_adobe", 16.5, -4.8), P("pool_springboard", "casino_pool_springboard", 13.6, 9.95), P("pool_raft", "casino_pool_raft", 15.9, 5.0, y=-0.1)]
+    deck += [P("pool_desert", "casino_pool_desert", 0, 0), P("pool_adobe", "casino_pool_adobe", 16.5, -4.8), P("pool_springboard", "casino_pool_springboard", 13.6, 9.95), P("pool_raft", "casino_pool_raft", 16.4, 5.0, y=-0.1)]
     i = min(range(N // 2, N), key=lambda i: abs(RIM[i][1] - 7.0))
     n = normal(i)
     deck.append(P("pool_ladder", "casino_pool_ladder", *off(i, 0.02), rn(math.degrees(math.atan2(-n[0], -n[1]))), 0))
@@ -469,7 +470,7 @@ VIEWS = [
     v("bar_door", 63, 8.9, 3.4, 250, 2), v("bar_south", 63, 17.4, 12.0, 40, 4), v("bar_counter", 63, 11.8, -0.9, 310, 0), v("bar_behind", 63, 14.6, -3.5, 180, -20), v("bar_booth", 63, 13.6, 12.9, 0, 8, y=1.25), v("bar_east", 63, 19.0, 9.0, 40, 3),
     v("deck_arrive", 64, 0, 3.0, 215, 0), v("deck_pool", 64, 9.4, 11.0, 310, -14), v("deck_north", 64, 11.8, -0.2, 200, -10), v("deck_fire", 64, -1.8, 8.8, 45, -6), v("deck_court", 64, 5.0, 12.6, 90, -14), v("deck_cabana", 64, 13.6, 8.0, 180, -2, y=0.5),
     v("deck_east", 64, 18.9, 12.6, 20, -4), v("deck_loungers", 64, 14.8, 0.1, 20, -8),
-    v("under", 64, 15.3, 3.6, 150, -14, y=-1.0), v("under_up", 64, 14.6, 6.6, 20, 40, y=-1.6), v("scope", 64, 3.6, 8.2, 0, 0, station="Generated/Props/PoolTelescope/Station", use=True), v("raft", 64, 15.0, 6.6, 0, 0, station="Generated/Props/PoolRaft/Station", use=True),
+    v("under", 64, 15.3, 3.6, 150, -14, y=-1.0), v("under_up", 64, 14.6, 6.6, 20, 40, y=-1.6), v("scope", 64, 3.6, 8.2, 0, 0, station="Generated/Props/PoolTelescope/Station", use=True), v("raft", 64, 15.4, 6.6, 0, 0, station="Generated/Props/PoolRaft/Station", use=True),
     v("bar_panel", 63, 13.6, 11.2, 0, 0, station="Generated/Props/PoolConsole/Station", use=True, call=["pull", 2]),
     v("clam", 63, 13.4, 11.4, 5, 4),
 ]

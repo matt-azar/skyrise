@@ -10,6 +10,7 @@ const HAND := Vector3(0.12, 1.15, 0.0)
 const PACK := 13
 const GRAVITY := 2.6 # Cards float.
 const DRIFT := 0.35
+const STEP := 1.0 / 120.0
 
 var thrown := 0
 var landed := 0
@@ -21,6 +22,7 @@ var flying: HotelPlayingCard
 var _speed := Vector3.ZERO
 var _spin := 0.0
 var _curl := 0.0
+var _left := 0.0
 var _cards: Array[HotelPlayingCard] = []
 var _arrow: MeshInstance3D
 var _slate: Label3D
@@ -70,6 +72,7 @@ func pitch(push: float) -> void:
 	# At 0.62 a straight card comes down in the hat.
 	_speed = way * (1.476 + push * 1.7) + Vector3.UP * 0.85
 	_spin = 16.0
+	_left = 0.0
 	_curl = _dice.randf_range(-1.0, 1.0) * DRIFT * 0.22
 	sound("casino_poker_flick", HAND, -8.0, _dice.randf_range(0.92, 1.08))
 	set_process(true)
@@ -100,7 +103,10 @@ func _process(delta: float) -> void:
 		_arrow.rotation.y = -aim
 		_arrow.scale.z = 0.35 + power * 1.6
 	if flying != null:
-		_fly(delta)
+		_left += delta
+		while _left >= STEP and flying != null: # Even steps, so a slow computer throws as well as a fast one.
+			_left -= STEP
+			_fly(STEP)
 	elif not _station.in_use():
 		set_process(false)
 

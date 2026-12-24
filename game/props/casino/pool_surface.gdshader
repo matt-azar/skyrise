@@ -22,7 +22,6 @@ void fragment() {
 	vec2 hit = at.xz + back.xz * min(5.2 / back.y, 30.0);
 	vec3 dusk = mix(vec3(0.60, 0.24, 0.20), vec3(0.10, 0.06, 0.19), smoothstep(0.03, 0.42, back.y));
 	vec3 sky = mix(dusk, night(hit, 1.0), smoothstep(0.25, 0.6, back.y));
-	float glint = pow(max(dot(back, normalize(vec3(0.35, 0.55, -0.75))), 0.0), 700.0);
-	ALBEDO = mix(vec3(0.02, 0.30, 0.34), sky + vec3(1.0, 0.75, 0.45) * glint * 1.5, clamp(mirror * 1.5, 0.0, 1.0));
-	ALPHA = clamp(mirror + 0.08 + glint * 0.6, 0.0, 0.92);
+	ALBEDO = mix(vec3(0.02, 0.30, 0.34), sky, clamp(mirror * 1.5, 0.0, 1.0));
+	ALPHA = clamp(mirror + 0.08, 0.0, 0.92);
 }

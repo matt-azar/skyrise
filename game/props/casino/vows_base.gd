@@ -62,6 +62,40 @@ func plate(outline: PackedVector2Array, low: float, thick: float, material: Stri
 	return made
 
 
+## Joins the shapes under `root` into one mesh. Some shapes come with an index and some
+## without, and joined as they are, the ones without would vanish.
+static func merge_parts(root: Node3D) -> void:
+	var tools: Dictionary[Material, SurfaceTool] = {}
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var one := node as MeshInstance3D
+		var placed := one.transform
+		var above := one.get_parent() as Node3D
+		while above != root:
+			placed = above.transform * placed
+			above = above.get_parent() as Node3D
+		for surface: int in one.mesh.get_surface_count():
+			var material := one.mesh.surface_get_material(surface)
+			if not tools.has(material):
+				tools[material] = SurfaceTool.new()
+				tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
+				tools[material].set_material(material)
+			var arrays := Shapes.arrays_of(one.mesh, surface)
+			for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
+				arrays[extra] = null
+			if arrays[Mesh.ARRAY_INDEX] == null or (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty():
+				arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
+			tools[material].append_from(LooseMesh.of(arrays), 0, placed)
+		one.get_parent().remove_child(one)
+		one.free()
+	var merged := ArrayMesh.new()
+	for material: Material in tools:
+		tools[material].commit(merged)
+	var whole := MeshInstance3D.new()
+	whole.mesh = merged
+	whole.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	root.add_child(whole)
+
+
 ## Solid but unseen, turned about the upright axis.
 func solid(size: Vector3, at: Vector3, turn := 0.0) -> CollisionShape3D:
 	var node := CollisionShape3D.new()

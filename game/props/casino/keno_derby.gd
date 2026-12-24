@@ -117,7 +117,7 @@ func _ready() -> void:
 	handle("Ring for the race", Vector3(0.14, 0.2, 0.16), Vector3(1.24, 0.96, 1.3), func(_player: Player) -> void: start_race())
 	_make_crank()
 	for i: int in NAMES.size():
-		_cups.append(handle("Oil slot %d, %s" % [i + 1, NAMES[i]], Vector3(0.24, 0.14, 0.12), Vector3(-1.05 + i * 0.35, 1.0, -0.98), func(player: Player) -> void: _oil(i, player)))
+		_cups.append(handle("Oil slot %d, %s" % [i + 1, NAMES[i]], Vector3(0.24, 0.14, 0.12), Vector3(-1.05 + i * 0.35, 1.02, -0.98), func(player: Player) -> void: _oil(i, player)))
 	_new_race()
 	remember()
 	set_process(false)
@@ -760,14 +760,15 @@ func _make_track() -> void:
 		add_child(posts_shown)
 	rail.call(INNER - 0.06)
 	rail.call(outer + 0.06)
-	# The line, its post with a camera, and the board in the infield.
+	# The line, its post with a camera, and the board.
 	box(Vector3(0.012, 0.002, outer - INNER + 0.1), Vector3(LINE, TURF + 0.0045, (outer + INNER) / 2.0), "#f4eedd r0.6")
 	var post := pivot(Vector3(LINE, TURF, INNER - 0.1))
-	cylinder(0.006, 0.2, Vector3(0, 0.1, 0), "#f4eedd r0.4", post)
-	ball(0.018, Vector3(0, 0.21, 0), "#c8452f r0.3", post)
-	_flash = ball(0.05, Vector3(LINE, TURF + 0.21, INNER - 0.1), "#fff6dc g6")
+	cylinder(0.006, 0.15, Vector3(0, 0.075, 0), "#f4eedd r0.4", post)
+	ball(0.018, Vector3(0, 0.155, 0), "#c8452f r0.3", post)
+	_flash = ball(0.05, Vector3(LINE, TURF + 0.155, INNER - 0.1), "#fff6dc g6")
 	_flash.hide()
-	rounded(Vector3(0.86, 0.24, 0.03), 0.008, Vector3(-0.1, TURF + 0.2, -0.06), "#16241f r0.6").rotation.x = -0.35
-	_tote = words("", 0.043, Vector3(-0.1, TURF + 0.206, -0.0435), Color(1.5, 1.05, 0.5), "sign")
-	_tote.rotation.x = -0.35
-	_tote.line_spacing = -10.0
+	rounded(Vector3(1.6, 0.38, 0.04), 0.012, Vector3(0, 1.27, -0.94), "#16241f r0.6") # Over the far rim.
+	for side: float in [-1.0, 1.0]:
+		cylinder(0.01, 0.12, Vector3(0.6 * side, 1.03, -0.94), "pent_brass")
+	_tote = words("", 0.088, Vector3(0, 1.27, -0.915), Color(1.5, 1.05, 0.5), "sign")
+	_tote.line_spacing = -8.0

@@ -317,4 +317,4 @@ def place():
 VIEWS = [{"name": name, "level": 64, "at": [x, y, z], "yaw": yaw, "pitch": pitch} for name, x, y, z, yaw, pitch in (
     ("yard", 12.2, 1.67, -4.2, -22, 6), ("yard_far", 14.8, 1.67, -1.5, 0, 6), ("old_sign", 15.2, 1.67, -8.6, 0, 14), ("west", 14.4, 1.67, -10.4, 72, 5), ("east", 13.2, 1.67, -8.2, -90, 4),
     ("lane", 7.2, 1.67, -8.6, 58, 6), ("lane_south", 3.4, 1.67, -9.6, 208, 4), ("shed", 4.6, 1.67, -9.4, 90, 4), ("workshop", -1.0, 1.67, -7.2, 55, -4), ("workshop_south", -5.0, 1.67, -8.3, 205, -6), ("chair", CHAIR[0], 1.19, CHAIR[1], LOOK, -3))]
-VIEWS += [{"name": f"use_{name}", "level": 64, "station": f"Generated/Props/{node}/Station", "use": True} for name, node in (("bench", "NeonBench"), ("paint", "NeonEasel"))]
+VIEWS += [{"name": f"use_{name}", "level": 64, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": f"Generated/Props/{node}/Station", "use": True} for name, node in (("bench", "NeonBench"), ("paint", "NeonEasel"))]

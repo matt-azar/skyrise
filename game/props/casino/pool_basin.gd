@@ -20,6 +20,9 @@ const LAMPS: Array[Vector3] = [Vector3(13.1, 3.42, 4.33), Vector3(12.72, 3.42, 8
 @export var panes: Array = [] ## Pairs of [x, z], from which each pane runs to which.
 @export var outline: Array = []
 
+const OF_THE_BAR: Array[String] = ["PoolBarStool", "PoolBooth", "PoolBackBar", "PoolCounter", "PoolMixer", "PoolPortSouth", "PoolBarSign", "PoolShowSign", "PoolConsoleCard", "PoolMenu", "PoolContract"]
+const OF_THE_DECK: Array[String] = ["PoolLounger", "PoolWarmLounger", "PoolUmbrella", "PoolTable", "PoolRadio", "PoolCabana", "PoolFire", "PoolBench", "PoolTelescope", "PoolShuffle", "PoolMusicBox", "PoolIce", "PoolStar", "PoolAdobe", "PoolDiveNote", "PoolScopeNote"]
+
 var water: Water
 
 var _materials: Array[ShaderMaterial] = []
@@ -76,6 +79,7 @@ func _ready() -> void:
 			casino.news.connect(func(what: StringName, _about: Dictionary) -> void:
 				if what == &"comet":
 					turn_gold()))
+	FloorManager.when_complete(_hide_what_is_shut_off)
 
 
 func _tint(id: StringName, value: Variant) -> void:
@@ -363,3 +367,33 @@ func _physics_process(delta: float) -> void:
 			sound("gym_pool_breath_deep" if _under_for > 9.0 else "gym_pool_breath", eyes, -6.0, randf_range(0.95, 1.05))
 		_under_for = 0.0
 		_bubbles.emitting = false
+
+
+## The water hides the deck from the bar, and most of the bar from the deck, but the card would
+## draw both. So whoever stands well inside one leaves out the other's furniture.
+func _hide_what_is_shut_off() -> void:
+	var bar: Array[Node3D] = []
+	var deck: Array[Node3D] = []
+	for node: Node in get_parent().get_children():
+		var prop := node as Node3D
+		if prop == null:
+			continue
+		if OF_THE_BAR.any(func(start: String) -> bool: return prop.name.begins_with(start)):
+			bar.append(prop)
+		elif OF_THE_DECK.any(func(start: String) -> bool: return prop.name.begins_with(start)):
+			deck.append(prop)
+	var clock := Timer.new()
+	clock.wait_time = 0.15
+	clock.autostart = true
+	clock.timeout.connect(func() -> void:
+		var camera := get_viewport().get_camera_3d()
+		if camera == null:
+			return
+		var eye := to_local(camera.global_position)
+		var in_bar := eye.x > 8.2 and eye.y > 0.0 and eye.y < 3.2
+		var on_deck := eye.x > 2.0 and eye.y > 5.2
+		for prop: Node3D in deck:
+			prop.visible = not in_bar
+		for prop: Node3D in bar:
+			prop.visible = not on_deck)
+	add_child(clock)

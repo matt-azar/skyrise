@@ -90,11 +90,11 @@ static func pack(to: Node3D, i: int, scale_by := 1.0) -> void:
 	HotelFood.box(body, Vector3(0.0565, 0.012, 0.0225), Vector3(0, 0.08, 0), "#d8d8dc r0.3 m0.5")
 	var ink := Color("ffe2a4") if Color(String(BRANDS[i][1])).get_luminance() < 0.4 else Color("7c1e26")
 	var label := HotelFood.paper(body, String(BRANDS[i][0]).to_upper().replace(" ", "\n"), 0.0125, Vector3(0, 0.042, 0.0118), ink, "sign")
-	label.visibility_range_end = 5.0
+	label.visibility_range_end = 3.0
 	var wide := CasinoLoungeDrink.width_of(label)
 	if wide > 0.05:
 		label.pixel_size *= 0.05 / wide
-	Blocks.light_from_probes(body)
+	CasinoLoungeJoin.join(body, 12.0)
 
 
 static func give(player: Player, i: int) -> Held:

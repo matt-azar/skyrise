@@ -45,7 +45,7 @@ def bullet(r, x, y, z, turn=(90, 0, 0)):
 
 def bar():
     cz, q = -INNER, []
-    a0, a1 = 25, 135
+    a0, a1 = 25, 121
     q.append(slab(sector(INNER, OUTER, a0, a1, cz), 1.05, .04, "#ecdcb6 r0.25"))
     for r in (INNER - .003, OUTER + .003):
         q.append(tube([[pol(r, a)[0], 1.07, cz + pol(r, a)[1]] for a in range(a0, a1 + 1, 5)], .022, "chrome", sides=6))
@@ -183,6 +183,8 @@ def stage():
         x0 = r * i / n
         deep = math.sqrt(max(r * r - ((x0 + x1) / 2) ** 2, .01))
         q.append(hit(r / n, .18, deep, -(x0 + x1) / 2, 0, -deep / 2))
+    # A step up, since .18 is a lot in the dark.
+    q += [s(.9, .09, .5, -1.64, 0, -3.42, WALNUT), b(.9, .012, .02, -1.64, .085, -3.665, BRASS)]
     # A curtain behind, in folds, across the corner's two walls.
     for wall_ in (0, 1):
         fold = []
@@ -223,7 +225,7 @@ def phone_booth():
 
 
 def phone():
-    return [b(.24, .3, .09, 0, 0, 0, "#17130f r0.25", r=.02), b(.17, .1, .03, .02, .2, .045, "chrome", r=.01), lathe([[0, 0], [.055, 0], [.055, .012], [0, .014]], 0, .065, .05, "#ecdcb6 r0.4", sides=20, turn=[90, 0, 0]),
+    return [b(.24, .3, .09, 0, 0, 0, "#17130f r0.25", r=.02), b(.17, .1, .03, .02, .2, .045, "chrome", r=.01), lathe([[0, 0], [.055, 0], [.055, .012], [0, .014]], 0, .104, .05, "#ecdcb6 r0.4", sides=20, turn=[90, 0, 0]),
             b(.04, .02, .05, -.13, .19, .05, "chrome"), b(.04, .02, .05, -.13, .0, .05, "chrome"), tube([[-.12, .02, .05], [-.16, -.14, .06], [-.08, -.2, .06], [0, -.12, .04], [.02, 0, .03]], .006, "#17130f r0.5", sides=5)]
 
 
@@ -491,11 +493,11 @@ def tip_jar():
 
 
 PROPS |= {
-    "casino_lounge_bar": prop(bar(), script="casino/lounge_bar"),
+    "casino_lounge_bar": prop(bar(), lods=True, script="casino/lounge_bar"),
     "casino_lounge_backbar": prop(backbar(), lods=True),
-    "casino_lounge_stool": prop(stool(), seats=[{"at": [0, .79, 0], "yaw": 0, "size": [.44, 1.0, .44]}]),
-    "casino_lounge_booth": prop(booth(CORAL_VINYL, MIDNIGHT), seats=BOOTH_SEATS),
-    "casino_lounge_tub": prop(tub(), seats=[{"at": [0, .46, .02], "yaw": 0, "size": [.62, .9, .62]}]),
+    "casino_lounge_stool": prop(stool(), lods=True, seats=[{"at": [0, .79, 0], "yaw": 0, "size": [.44, 1.0, .44]}]),
+    "casino_lounge_booth": prop(booth(CORAL_VINYL, MIDNIGHT), lods=True, seats=BOOTH_SEATS),
+    "casino_lounge_tub": prop(tub(), lods=True, seats=[{"at": [0, .46, .02], "yaw": 0, "size": [.62, .9, .62]}]),
     "casino_lounge_round": prop(cocktail_table()),
     "casino_lounge_screen": prop(screen_of_fins(6)),
     "casino_lounge_beads": prop(beads(), lods=True),
@@ -511,19 +513,19 @@ PROPS |= {
     "casino_lounge_phone": prop(phone(), script="casino/lounge_phone"),
     "casino_lounge_lamp": prop([lathe([[0, 0], [.06, 0], [.062, .01], [.02, .03], [.014, .11], [.036, .12], [.036, .132], [0, .132]], 0, 0, 0, "chrome", sides=16), fin(.13, .1, .008, .03, .012, 0, "chrome")], script="casino/lounge_lamp"),
     "casino_lounge_usual": prop([cyl(.1, .003, 0, 0, 0, "#c8452f r0.8")], script="casino/lounge_usual"),
-    "casino_lounge_wainscot": prop(wainscot(2.0)),
+    "casino_lounge_wainscot": prop(wainscot(2.0), lods=True),
     "casino_lounge_wainscot_short": prop(wainscot(1.0)),
     "casino_lounge_fin_lamp": prop(fin_lamp()),
     "casino_lounge_pendant": prop(pendant()),
     # Level 62
-    "casino_lounge_wagon": prop(wagon(), script="casino/lounge_buffet"),
+    "casino_lounge_wagon": prop(wagon(), lods=True, script="casino/lounge_buffet"),
     "casino_lounge_sweets": prop(sweets_counter()),
     "casino_lounge_pies": prop(pie_case(), script="casino/lounge_pies"),
     "casino_lounge_urn": prop(urn(), script="casino/lounge_urn"),
-    "casino_lounge_soft_serve": prop(soft_serve(), script="casino/lounge_soft_serve"),
+    "casino_lounge_soft_serve": prop(soft_serve(), lods=True, script="casino/lounge_soft_serve"),
     "casino_lounge_jello": prop([hit(.28, .5, .28, 0, 0, 0)], script="casino/lounge_jello"),
-    "casino_lounge_table": prop(table(), script="casino/lounge_table", seats=[{"at": [x, .48, sz * .7], "yaw": 180 if sz > 0 else 0, "size": [.42, .9, .42]} for x in (-.32, .32) for sz in (-1, 1)]),
-    "casino_lounge_wagon_booth": prop(booth("#1a6a6b r0.35", WALNUT) + condiments(0, .757, -.42), script="casino/lounge_table", seats=BOOTH_SEATS),
+    "casino_lounge_table": prop(table(), lods=True, script="casino/lounge_table", seats=[{"at": [x, .48, sz * .7], "yaw": 180 if sz > 0 else 0, "size": [.42, .9, .42]} for x in (-.32, .32) for sz in (-1, 1)]),
+    "casino_lounge_wagon_booth": prop(booth("#1a6a6b r0.35", WALNUT) + condiments(0, .757, -.42), lods=True, script="casino/lounge_table", seats=BOOTH_SEATS),
     "casino_lounge_gauge": prop(gauge(), script="casino/lounge_gauge"),
     "casino_lounge_mural": prop(mural()),
     "casino_lounge_cactus_neon": prop(cactus_neon()),
@@ -544,15 +546,15 @@ def at_bar(id, kind, a, r=3.72, y=1.09, turn=0, **k):
 
 
 def lounge():
-    p = [P("lounge_bar", "casino_lounge_bar", BAR[0], BAR[1] + INNER), P("lounge_backbar", "casino_lounge_backbar", 16.0, -14.84)]
-    for i, a in enumerate(range(50, 135, 12)):
+    p = [P("lounge_bar", "casino_lounge_bar", BAR[0], BAR[1] + INNER), P("lounge_backbar", "casino_lounge_backbar", 16.5, -14.84)]
+    for i, a in enumerate(range(50, 121, 12)):
         x, z = pol(4.42, a)
         p.append(P(f"lounge_stool_{i}", "casino_lounge_stool", BAR[0] + x, BAR[1] + z, 270 - a))
-    p += [at_bar("lounge_dice", "casino_lounge_dice", 62), at_bar("lounge_usual_drink", "casino_lounge_usual", 50, 3.76, what="drink"), at_bar("lounge_matches", "casino_lounge_matches", 126, 3.7), at_bar("lounge_book", "document", 117, 3.72, 1.095, text="casino_lounge/recipes"),
-          at_bar("lounge_lamp_bar", "casino_lounge_lamp", 130, 3.7), at_bar("lounge_lamp_bar_east", "casino_lounge_lamp", 40, 3.7)]
+    p += [at_bar("lounge_dice", "casino_lounge_dice", 62), at_bar("lounge_usual_drink", "casino_lounge_usual", 50, 3.76, what="drink"), at_bar("lounge_matches", "casino_lounge_matches", 113, 3.7), at_bar("lounge_book", "document", 107, 3.72, 1.095, text="casino_lounge/recipes"),
+          at_bar("lounge_lamp_bar", "casino_lounge_lamp", 117.5, 3.7), at_bar("lounge_lamp_bar_east", "casino_lounge_lamp", 40, 3.7)]
     # The stage
-    p += [P("lounge_stage", "casino_lounge_stage", 19.84, -5.08, 0), P("lounge_vibes", "radio_vibraphone", 17.25, -6.1, 12, .18), P("lounge_drums", "radio_drum_kit", 18.75, -6.35, 45, .18), P("lounge_bass", "radio_upright_bass", 18.85, -8.0, -45, .18),
-          P("lounge_throne", "radio_stool", 19.35, -5.75, -135, .18), P("lounge_mic", "casino_lounge_mic", 17.55, -7.6, -40, .18), P("lounge_tip_stand", "casino_lounge_tip_stand", 16.35, -7.75), P("lounge_tips", "casino_lounge_tips", 16.35, -7.75, -40, .645),
+    p += [P("lounge_stage", "casino_lounge_stage", 19.84, -5.08, 0), P("lounge_vibes", "radio_vibraphone", 17.05, -6.05, 12, .18), P("lounge_drums", "radio_drum_kit", 18.4, -6.55, 45, .18), P("lounge_bass", "radio_upright_bass", 19.0, -8.35, -50, .18),
+          P("lounge_throne", "radio_stool", 19.0, -5.95, -135, .18), P("lounge_mic", "casino_lounge_mic", 17.55, -7.6, -40, .18), P("lounge_tip_stand", "casino_lounge_tip_stand", 16.35, -7.75), P("lounge_tips", "casino_lounge_tips", 16.35, -7.75, -40, .645),
           P("lounge_band_box", "casino_lounge_band_box", 15.72, -5.24, 180), P("lounge_set_list", "document", 15.72, -5.26, 176, .863, text="casino_lounge/setlist")]
     # Places to sit
     p += [P("lounge_booth_south", "casino_lounge_booth", 14.2, -5.72, 180), P("lounge_booth_east", "casino_lounge_booth", 19.22, -10.6, -90),
@@ -563,17 +565,17 @@ def lounge():
             dx, dz = pol(.74, a)
             p.append(P(f"lounge_tub_{i}_{k}", "casino_lounge_tub", x + dx, z + dz, round(-90 - a, 1)))
     # The torn coaster
-    p += [P("lounge_coaster_a", "document", 14.36, -5.72, 160, .757, text="casino_lounge/coaster_a"), P("lounge_coaster_b", "document", 8.38, -14.6, 12, 1.006, text="casino_lounge/coaster_b"), P("lounge_coaster_c", "document", 16.36, -9.46, 25, .663, text="casino_lounge/coaster_c")]
+    p += [P("lounge_coaster_a", "document", 14.36, -5.72, 160, .757, text="casino_lounge/coaster_a"), P("lounge_coaster_b", "document", 8.38, -14.54, 12, 1.006, text="casino_lounge/coaster_b"), P("lounge_coaster_c", "document", 16.36, -9.46, 25, .663, text="casino_lounge/coaster_c")]
     # The way in
     p += [P("lounge_screen_north", "casino_lounge_screen", 11.6, -13.75, 90), P("lounge_beads", "casino_lounge_beads", 11.6, -11.7, 90), P("lounge_screen_middle", "casino_lounge_screen", 11.6, -9.6, 90),
-          P("lounge_phone_booth", "casino_lounge_phone_booth", 8.62, -14.42), P("lounge_phone", "casino_lounge_phone", 8.62, -14.8, 0, 1.2), P("lounge_numbers", "document", 8.92, -14.835, 0, 1.38, text="casino_lounge/numbers", standing=True), P("lounge_smokes", "casino_lounge_smokes", 10.0, -14.78),
-          sign("lounge_sign", 11.5, -6.7, -90, 2.5, "TAIL LIGHT", 2.6, .62, small="COCKTAILS   MUSIC", style="neon", ink="#ff6a4a"), sign("lounge_sign_bar", 16.0, -14.84, 0, 2.7, "TAIL LIGHT LOUNGE", 3.2, .5, style="neon", ink="#ff6a4a"),
+          P("lounge_phone_booth", "casino_lounge_phone_booth", 8.62, -14.36), P("lounge_phone", "casino_lounge_phone", 8.62, -14.74, 0, 1.2), P("lounge_numbers", "document", 8.92, -14.775, 0, 1.38, text="casino_lounge/numbers", standing=True), P("lounge_smokes", "casino_lounge_smokes", 10.0, -14.78),
+          sign("lounge_sign", 11.5, -6.7, -90, 2.5, "TAIL LIGHT", 2.6, .62, small="COCKTAILS   MUSIC", style="neon", ink="#ff6a4a"), sign("lounge_sign_bar", 16.5, -14.84, 0, 2.7, "TAIL LIGHT LOUNGE", 3.2, .5, style="neon", ink="#ff6a4a"),
           sign("lounge_sign_pit", 16.4, -4.9, 0, 2.55, "TAIL LIGHT LOUNGE", 3.4, .6, small="THE FIRST ONE FINDS YOU", chase=2.0)]
     # Walls
     p += [P("lounge_wainscot_e", "casino_lounge_wainscot", 19.84, -12.75, -90), P("lounge_wainscot_e2", "casino_lounge_wainscot", 19.84, -10.75, -90), P("lounge_wainscot_e3", "casino_lounge_wainscot_short", 19.84, -9.25, -90),
           P("lounge_wainscot_n", "casino_lounge_wainscot", 12.7, -14.84), P("lounge_wainscot_s", "casino_lounge_wainscot", 15.2, -5.1, 180), P("lounge_wainscot_s2", "casino_lounge_wainscot_short", 13.7, -5.1, 180),
           P("lounge_fins_e", "casino_lounge_fin_lamp", 19.84, -12.6, -90, 1.75), P("lounge_fins_e2", "casino_lounge_fin_lamp", 19.84, -10.6, -90, 1.75), P("lounge_fins_n", "casino_lounge_fin_lamp", 12.7, -14.84, 0, 1.75), P("lounge_fins_s", "casino_lounge_fin_lamp", 14.2, -5.1, 180, 1.75)]
-    for i, a in enumerate((50, 72, 94, 116)):
+    for i, a in enumerate((46, 67, 88, 109)):
         x, z = pol(3.7, a)
         p.append(P(f"lounge_pendant_{i}", "casino_lounge_pendant", BAR[0] + x, BAR[1] + z, 0, 2.55))
     lights = [Lt("lounge_light_bar_w", 14.7, -12.9, 2.5, (.2, .2), 1.0, 5, WARM, panel=False), Lt("lounge_light_bar_e", 17.6, -12.9, 2.5, (.2, .2), 1.0, 5, WARM, panel=False), Lt("lounge_light_back", 16.0, -13.9, 3.1, (.2, .2), .8, 4.5, ROSE, panel=False),
@@ -593,7 +595,7 @@ def buffet():
           P("lounge_cactus_1", "casino_lounge_cactus", 12.2, -11.3), P("lounge_cactus_2", "casino_lounge_cactus_small", 19.5, -6.7), P("lounge_menu", "document", 12.49, -12.55, -90, 1.5, text="casino_lounge/wagon_menu", standing=True),
           sign("lounge_wagon_sign", 12.5, -14.0, -90, 2.15, "CHUCK WAGON", 1.7, .95, letters=.33, small="ALL YOU CAN EAT\nALL NIGHT  99¢", chase=2.0), sign("lounge_wagon_sign_canvas", 15.2, -10.52, 0, 2.18, "ALL YOU CAN EAT, ALL NIGHT, 99¢", 3.6, .34, letters=.185, style="plain", ink="#ffe2a4"),
           sign("lounge_wagon_sign_poker", 16.2, -4.9, 0, 2.5, "CHUCK WAGON", 3.4, .7, small="ALL YOU CAN EAT   ALL NIGHT   99¢", chase=2.0)]
-    p += [P("lounge_griddle", "casino_lounge_griddle", 14.05, -14.45), P("lounge_dish_pit", "casino_lounge_dish_pit", 16.5, -14.46), P("lounge_cooler", "casino_lounge_cooler", 18.92, -13.3), P("lounge_cooler_note", "document", 19.3, -14.5, 8, 1.522, text="casino_lounge/cooler")]
+    p += [P("lounge_griddle", "casino_lounge_griddle", 14.05, -14.45), P("lounge_dish_pit", "casino_lounge_dish_pit", 16.5, -14.46), P("lounge_cooler", "casino_lounge_cooler", 18.92, -13.3), P("lounge_cooler_note", "document", 18.22, -13.24, 0, 1.45, text="casino_lounge/cooler", standing=True)]
     lights = [Lt("lounge_wagon_light_a", 14.3, -10.4, 2.6, (.2, .2), 1.1, 5, WARM, panel=False), Lt("lounge_wagon_light_b", 17.0, -10.4, 2.6, (.2, .2), 1.1, 5, WARM, panel=False), Lt("lounge_wagon_light_c", 13.6, -7.6, 2.4, (.2, .2), 1.1, 5.5, WARM, panel=False), Lt("lounge_wagon_light_d", 16.3, -7.6, 2.4, (.2, .2), 1.1, 5.5, WARM, panel=False),
               Lt("lounge_wagon_light_e", 18.7, -6.6, 2.9, (.2, .2), 1.0, 5, WARM, panel=False), Lt("lounge_wagon_light_f", 10.0, -11.5, 3.2, (.2, .2), .9, 6, ROSE, panel=False), Lt("lounge_kitchen_light_a", 14.3, -13.3, 3.4, (1.2, .3), 1.2, 5, "#fff2dc"), Lt("lounge_kitchen_light_b", 17.0, -13.3, 3.4, (1.2, .3), 1.2, 5, "#fff2dc")]
     T = "hotel_kitchen_tile"

@@ -274,7 +274,7 @@ VIEWS = [
     {"name": "aisle", "level": 61, "at": [-15.6, 1.67, 9.6], "yaw": -4, "pitch": -2},
     {"name": "comet", "level": 61, "at": [-13.2, 1.67, -9.6], "yaw": 8, "pitch": 2},
     {"name": "stool", "level": 61, "at": [-12.35, 1.5, -5.2], "yaw": 62, "pitch": -10},
-    {"name": "machine", "fov": 58, "level": 61, "at": [-12.2, 1.6, -4.3], "yaw": 0, "pitch": 0, "station": "Generated/Props/SlotsRabbit/Machine10", "use": True},
+    {"name": "machine", "fov": 66, "level": 61, "at": [-12.2, 1.6, -4.3], "yaw": 0, "pitch": 0, "station": "Generated/Props/SlotsRabbit/Machine10", "use": True},
     {"name": "kept", "level": 61, "at": [-15.5, 1.6, -3.1], "yaw": -90, "pitch": -8},
     {"name": "giant", "fov": 66, "level": 61, "at": [-14, 1.67, -11], "yaw": 0, "pitch": 0, "station": "Generated/Props/SlotsComet/Station", "use": True},
     {"name": "wheel", "level": 61, "at": [1.6, 1.67, 11.0], "yaw": 155, "pitch": 0},
@@ -282,5 +282,7 @@ VIEWS = [
     {"name": "booth", "level": 61, "at": [-13.2, 1.67, 10.6], "yaw": 176, "pitch": -5},
     {"name": "garden", "level": 61, "at": [-3.4, 1.67, 3.6], "yaw": 215, "pitch": -12},
     {"name": "car", "level": 61, "at": [-6.6, 1.67, 12.6], "yaw": 52, "pitch": -6},
+    {"name": "paying", "fov": 66, "level": 61, "at": [-12.2, 1.6, -4.3], "yaw": 0, "pitch": 0, "station": "Generated/Props/SlotsMoon/Machine33", "use": True, "call": ["_drop_coins", 0, 40]},
+    {"name": "wheel_close", "fov": 64, "level": 61, "at": [0, 2.42, 13.45], "yaw": 180, "pitch": 6.8},
     {"name": "board", "level": 61, "at": [-15.4, 1.67, 11.0], "yaw": 95, "pitch": 2},
 ]

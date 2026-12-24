@@ -184,7 +184,7 @@ func test_casino_pool_red_dog() -> void:
 	equal(CasinoPoolRaft.gap(4, 17), -1, "a pair")
 	equal(CasinoPoolRaft.odds(1), 5, "odds on a gap of one")
 	equal(CasinoPoolRaft.odds(7), 1, "odds on a wide gap")
-	_put(15.9, 2.9, 7.0, 0.0)
+	_put(16.4, 2.9, 6.6, 0.0)
 	await wait_until(func() -> bool: return game.player.swimming, 3.0, "swimming")
 	await physics_frames(60)
 	await use(_station(raft), "the raft")

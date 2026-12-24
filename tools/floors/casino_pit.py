@@ -124,7 +124,7 @@ def stand():
         starburst(0.2, 0.014, 0, 0.28, 0.236, BRASS),
         b(1.0, 0.62, 0.05, 0, 1.085, -0.29, WALNUT, r=0.015), b(0.9, 0.24, 0.012, 0, 1.235, -0.268, CREAM, r=0.004),
         b(0.9, 0.2, 0.012, 0, 1.485, -0.268, "#20302c r0.9"), b(0.92, 0.012, 0.03, 0, 1.475, -0.26, BRASS), b(0.92, 0.012, 0.02, 0, 1.69, -0.265, BRASS),
-        *grille(0.36, 1.31, -0.258), *[cyl(0.012, 0.008, x, 1.257, -0.258, BULB if x < 0.2 else NEON_RED, turn=[90, 0, 0]) for x in (-0.38, -0.2, -0.02, 0.16)],
+        *grille(0.36, 1.31, -0.258), *[cyl(0.012, 0.008, x, 1.241, -0.258, BULB if x < 0.2 else NEON_RED, turn=[90, 0, 0]) for x in (-0.38, -0.2, -0.02, 0.16)],
         hit(1.16, 1.08, 0.56, 0, 0, -0.04), hit(1.0, 0.6, 0.06, 0, 1.08, -0.29),
         # A stand lamp with a green shade
         cyl(0.1, 0.012, -0.5, 1.085, -0.14, BRASS), cyl(0.012, 0.3, -0.5, 1.09, -0.14, BRASS), lathe([[0.1, 0], [0.095, 0.03], [0.06, 0.08], [0.02, 0.095]], -0.5, 1.36, -0.12, "#1d6b45 r0.2"), cyl(0.12, 0.004, -0.5, 1.362, -0.12, "#ffe0ae g1.4"),
@@ -239,10 +239,10 @@ def place():
             props.append(P(f"pit_stool_{name}_{i}", "casino_pit_stool", x, z, table[2]))
     spots = {"craps_west": (13.6, 9.0), "craps_east": (15.4, 9.0), "long": (LONG[0], LONG[1] - 0.05), "short": (SHORT[0], SHORT[1] - 0.05), "quiet": (QUIET[0] + 0.05, QUIET[1]),
              "wheel": (11.6, 4.8), "roulette": (11.6, 6.3), "cage": (18.3, 13.9), "ivy": (18.3, -3.2), "bench": (11.6, 13.7)}
-    props += [P(f"pit_lamp_{id}", "casino_pit_lamp", x, z) for id, (x, z) in spots.items()]
+    props += [P(f"pit_lamp_{id}", "casino_pit_lamp", x, z) for id, (x, z) in spots.items() if id != "bench"]
     for id, (a, c) in ROPES.items():
         props.append(P(f"pit_rope_{id}", f"casino_pit_rope_{id}", (a[0] + c[0]) / 2, (a[1] + c[1]) / 2, round(-math.degrees(math.atan2(c[1] - a[1], c[0] - a[0])), 1)))
-    lights = [Lt(f"pit_{id}", x, z, 2.06, (0.3, 0.3), 1.25, 5.0, WARM, panel=False) for id, (x, z) in spots.items() if id != "wheel"]
+    lights = [Lt(f"pit_{id}", x, z, 3.0 if id == "bench" else 2.06, (0.3, 0.3), 1.25, 5.0, WARM, panel=False) for id, (x, z) in spots.items() if id != "wheel"]
     return {"props": props, "lights": lights}
 
 

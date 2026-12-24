@@ -65,6 +65,7 @@ func _ready() -> void:
 	near.screen_entered.connect(set_process.bind(true))
 	near.screen_exited.connect(set_process.bind(false))
 	set_process(false)
+	CasinoPoolWet.only_near(self, 12.0)
 
 
 func _process(delta: float) -> void:

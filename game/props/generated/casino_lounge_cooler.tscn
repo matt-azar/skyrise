@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 2efe120e78650b40ba110bba80251329 as a3fa11e65aa06cf57960887b14c5b1c5
+; built from 2efe120e78650b40ba110bba80251329 as 05925999ce70f9dfbdaab00344eeb35d
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/casino/lounge_cooler.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_81b7a1f9e0"]
 resource_name = "#d5dad8 r0.4 m0.4"
@@ -221,6 +222,7 @@ size = Vector3(0.06, 2.3, 1.5)
 size = Vector3(1.66, 1.9, 0.34)
 
 [node name="CasinoLoungeCooler" type="StaticBody3D" unique_id=1196746847]
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

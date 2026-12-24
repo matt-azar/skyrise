@@ -231,8 +231,8 @@ func _process(delta: float) -> void:
 		return
 	_bend = move_toward(_bend, 1.0 if _station.is_held() else 0.0, delta * (0.75 if _station.is_held() else 2.0))
 	# It rises on its long edge, so the pips show from the side first.
-	_turning.rotation.z = PI - _bend * PI * 0.72
-	_turning.position.y = TOP + 0.003 + sin(PI - _turning.rotation.z) * HotelPlayingCard.SIZE.x * LARGE * 0.5
+	_turning.rotation.z = PI - signf(_turning.position.x) * _bend * PI * 0.72 # The face toward the player.
+	_turning.position.y = TOP + 0.003 + absf(sin(_turning.rotation.z)) * HotelPlayingCard.SIZE.x * LARGE * 0.5
 	if _bend >= 1.0:
 		_finish_card()
 
@@ -240,6 +240,7 @@ func _process(delta: float) -> void:
 func _finish_card() -> void:
 	var card := _turning
 	_turning = null
+	card.rotation.z = wrapf(card.rotation.z, -PI, PI) # On over, not back.
 	card.slide(Vector3(card.position.x, TOP + 0.003, card.position.z), true, 0.0, card.rotation.y)
 	turned.emit()
 

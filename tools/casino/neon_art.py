@@ -357,7 +357,7 @@ def motel():
     s.body(rounded(-0.3, 0.72, 1.04, 3.0, 0.12), "aqua")
     for i, c in enumerate("MOTEL"):
         y = 2.55 - i * 0.44
-        s.sheet(rounded(0.1, y - 0.03, 0.64, y + 0.37, 0.08), "cream", 0.004, 0.02)
+        s.sheet(rounded(0.1, y - 0.03, 0.64, y + 0.37, 0.08), "night", 0.004, 0.02)
         s.words(c, 0.37, y + 0.035, 0.27, "red", (0, 1, 2, 3, 4, 5))
     s.tube(rounded(-0.24, 0.78, 0.98, 2.94, 0.1), "aqua", closed=True)
     s.body(rounded(-0.72, 0.22, 1.42, 0.64, 0.1), "night")
@@ -519,9 +519,11 @@ def old_sign():
     s.words("DESERT", -0.22, 3.0, 0.32, "gold", (5,), z=0.06, slant=0.14, gap=0.3)
     for i, c in enumerate("COMET"):
         x, y = -1.68 + i * 0.84, 2.18 + i * 0.045
-        s.sheet(ring(x, y, 0.385), "cream", 0.012, 0.03)
+        s.sheet(ring(x, y, 0.385), "night", 0.012, 0.03)
         for stroke in written(c, x, y - 0.24, 0.48)[0]:
-            for piece in thick(smooth(stroke), 0.085):
+            line = smooth(stroke)
+            closed = math.dist(line[0], line[-1]) < 0.01
+            for piece in thick(line[:-1] if closed else line, 0.085, closed):
                 s.flat(piece, "red", 0.034, 0.02)
         if i != 1: # The O is missing. The player makes it.
             s.words(c, x, y - 0.24, 0.48, "red", (i,), z=0.09)

@@ -59,7 +59,7 @@ func _ready() -> void:
 	_glow.emission_enabled = true
 	_glow.roughness = 0.2
 	for i: int in 2: # Blue under yellow.
-		var flame := part(_flame_mesh(0.6, 0.075 if i == 0 else 0.13), BURNER + Vector3(0, -0.1, 0.004 * i))
+		var flame := part(_flame_mesh(0.6, 0.075 if i == 0 else 0.13), BURNER + Vector3(0, -0.042, 0.004 * i))
 		flame.material_override = _flame_paint(Color(0.16, 0.42, 1.5) if i == 0 else Color(0.95, 0.42, 0.1, 0.32))
 		flame.visible = false
 		_flames.append(flame)
@@ -79,7 +79,7 @@ func _ready() -> void:
 	ball(0.022, Vector3(0, 0.155, 0), "#a5281c r0.4", _lever)
 	_burn = loop("loop_casino_neon_burner", BURNER, -9.0, 9.0)
 	_pump = loop("loop_casino_neon_pump", Vector3(1.1, 0.5, 0), -8.0, 10.0)
-	_station = station("Bend glass", "", Vector3(2.7, 0.75, 0.8), Vector3(-0.05, 1.22, 0.02), Vector3(-0.5, 1.95, 0.72), Vector3(-0.5, 0.93, -0.08))
+	_station = station("Bend glass", "", Vector3(2.7, 0.75, 0.8), Vector3(-0.05, 1.22, 0.02), Vector3(-0.5, 1.76, 0.58), Vector3(-0.5, 0.93, -0.08))
 	_station.field_of_view = 56.0
 	_station.began.connect(_sit)
 	_station.finished.connect(_rise)
@@ -165,7 +165,7 @@ func _enter(now: Stage) -> void:
 
 func _look_at(now: Stage) -> void:
 	var up := now >= Stage.PUMP
-	var eye := Vector3(0.62, 1.62, 1.12) if up else Vector3(-0.5, 1.95, 0.72)
+	var eye := Vector3(0.62, 1.62, 1.12) if up else Vector3(-0.5, 1.76, 0.58)
 	var focus := Vector3(0.62, 1.32, -0.3) if up else Vector3(-0.5, 0.93, -0.08)
 	if now == Stage.WELD:
 		eye = Vector3(-0.1, 1.5, 0.55)

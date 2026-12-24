@@ -19,6 +19,7 @@ func _ready() -> void:
 			HotelFood.turned(slot, [0.0, 0.0, 0.05, 0.0, 0.078, 0.008, 0.076, 0.01, 0.0, 0.003], Vector3.ZERO, "#ecdcb6 r0.25", 14)
 			_slice(slot, (shelf + i) % 3)
 	cylinder(0.012, 0.98, Vector3(0, 0.53, 0), "chrome", _turn)
+	CasinoLoungeJoin.join(_turn, 16.0)
 	handle("Take a slice of pie", Vector3(0.6, 0.9, 0.6), Vector3(0, 0.55, 0), func(player: Player) -> void:
 		sound("freight_glass", Vector3(0, 0.5, 0.3), -14.0)
 		if CasinoLoungePlate.in_hand(player) != null:

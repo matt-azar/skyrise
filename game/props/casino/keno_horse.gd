@@ -3,7 +3,7 @@ extends Node3D
 ## A little painted tin horse with its jockey, at full gallop toward +X, on the pin that
 ## carries it along its slot. All of it is one mesh, painted by corner.
 
-const LONG := 0.215 # Nose to tail.
+const LONG := 0.2 # Nose to tail.
 const COATS: Array[Color] = [Color("5a3018"), Color("8c4a22"), Color("2a211d"), Color("b98a4e"), Color("8d8a86"), Color("e3dccb"), Color("6b2a1a"), Color("2f6f73")]
 const COAT_NAMES: Array[String] = ["bay", "chestnut", "black", "dun", "gray", "white", "blood bay", "turquoise"]
 const SILKS: Array[Color] = [Color("c22a22"), Color("f0ead8"), Color("2350a8"), Color("eec02e"), Color("2b8a45"), Color("1c1a1e"), Color("e2701f"), Color("e58ba6"), Color("35b0a6"), Color("6b2f86")]
@@ -37,7 +37,7 @@ func _ready() -> void:
 	plate.font_size = 48
 	plate.outline_size = 14
 	plate.pixel_size = 0.034 / 48
-	plate.position = Vector3(-0.0165, 0.1, 0.0275)
+	plate.position = Vector3(-0.0155, 0.093, 0.0256)
 	plate.modulate = Color("fff6df")
 	plate.outline_modulate = Color("1a1613")
 	plate.double_sided = false

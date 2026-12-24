@@ -406,7 +406,7 @@ func test_casino_poker_hat_can_be_hit() -> void:
 	var hat := await enter("PokerHat") as CasinoPokerHat
 	await stand(hat, Vector3(0, 0, 0.75))
 	await use(hat.get_node(^"Station") as PropStation, "the pack by the hat")
-	await get_tree().process_frame
+	await get_tree().create_timer(0.3).timeout # The station ignores a key that was down before it began.
 	# Held through the real key once, then thrown well a whole pack.
 	Input.action_press(&"fire")
 	await wait_until(func() -> bool: return hat.power > 0.3, 5.0, "the arm to draw back")

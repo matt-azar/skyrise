@@ -70,11 +70,11 @@ def chair(color):
 def derby():
     """The still parts of the derby table: cabinet, turf, infield, rim, glass and the apron for bets."""
     long, deep = 4.36, 2.0
-    o = [hit(long, 0.96, deep, 0, 0, 0), hit(3.7, 0.84, 0.48, 0, 0, 1.2),
+    o = [hit(long, 0.98, deep, 0, 0, 0), hit(3.7, 0.84, 0.48, 0, 0, 1.2),
          b(long, 0.4, deep, 0, 0.38, 0, WALNUT, r=0.03), b(long - 0.1, 0.03, deep - 0.1, 0, 0.77, 0, FELT["green"]),
          b(long + 0.02, 0.04, deep + 0.02, 0, 0.44, 0, BRASS), b(long + 0.02, 0.025, deep + 0.02, 0, 0.72, 0, BRASS)]
-    for sz in (-1, 1): o += [b(long, 0.24, 0.05, 0, 0.74, sz * (deep / 2 - 0.025), WALNUT, r=0.012), b(long, 0.012, 0.06, 0, 0.977, sz * (deep / 2 - 0.028), BRASS)]
-    for sx in (-1, 1): o += [b(0.05, 0.24, deep, sx * (long / 2 - 0.025), 0.74, 0, WALNUT, r=0.012), b(0.06, 0.012, deep, sx * (long / 2 - 0.028), 0.977, 0, BRASS)]
+    for sz in (-1, 1): o += [b(long, 0.26, 0.05, 0, 0.74, sz * (deep / 2 - 0.025), WALNUT, r=0.012), b(long, 0.012, 0.06, 0, 0.997, sz * (deep / 2 - 0.028), BRASS)]
+    for sx in (-1, 1): o += [b(0.05, 0.26, deep, sx * (long / 2 - 0.025), 0.74, 0, WALNUT, r=0.012), b(0.06, 0.012, deep, sx * (long / 2 - 0.028), 0.997, 0, BRASS)]
     # Legs like a great radiogram's
     for sx in (-1, 0, 1):
         for sz in (-1, 1): o += [tube([[sx * 1.85, 0.4, sz * 0.75], [sx * 1.95, 0.04, sz * 0.86]], 0.04, WALNUT), cyl(0.07, 0.08, sx * 1.95, 0, sz * 0.86, BRASS)]
@@ -90,14 +90,14 @@ def derby():
     for x, z, h in ((1.18, -0.12, 0.13), (1.26, 0.05, 0.1), (0.5, -0.13, 0.12), (0.42, 0.02, 0.09), (-0.78, -0.12, 0.12), (-1.3, 0.1, 0.1), (-1.24, -0.1, 0.13)):
         o += [cyl(0.012, 0.03, x, TURF, z, "#5a3a20 r0.8"), lathe([[0.0001, 0], [h * 0.36, 0.008], [h * 0.2, h * 0.5], [0.0001, h]], x, TURF + 0.025, z, "#2d6b38 r0.9", sides=9)]
     o += [b(0.36, 0.035, 0.02, x, TURF, z, "#2a5c30 r0.9", r=0.008) for x, z in ((-0.1, 0.15), (0.3, 0.15), (-0.5, 0.15))]
-    o += [b(0.4, 0.03 * (i + 1), 0.05, -1.0, TURF, 0.06 - i * 0.05, CREAM) for i in range(4)] + [b(0.44, 0.008, 0.16, -1.0, TURF + 0.21, -0.07, CORAL, turn=[8, 0, 0])] + [cyl(0.006, 0.21, -1.0 + sx * 0.2, TURF, -0.13, BRASS) for sx in (-1, 0, 1)]
+    o += [b(0.4, 0.024 * (i + 1), 0.05, -1.0, TURF, 0.06 - i * 0.05, CREAM) for i in range(4)] + [b(0.44, 0.008, 0.16, -1.0, TURF + 0.155, -0.07, CORAL, turn=[8, 0, 0])] + [cyl(0.006, 0.155, -1.0 + sx * 0.2, TURF, -0.13, BRASS) for sx in (-1, 0, 1)]
     for i, c in enumerate((CORAL, TURQUOISE, GOLD, CORAL, TURQUOISE)):
         o += [cyl(0.004, 0.16, -0.5 + i * 0.2, TURF, -0.17, BRASS), b(0.05, 0.028, 0.002, -0.474 + i * 0.2, TURF + 0.13, -0.17, c)]
     # A winners' ring of roses
     o += [lathe([[0.055, 0], [0.06, 0.012], [0.05, 0.012]], -0.62, TURF, 0.0, "#b8323a r0.8", sides=14)]
     # Oil cups along the far rim
-    for i in range(7): o += [cyl(0.03, 0.035, -1.05 + i * 0.35, 0.98, -0.975, BRASS), cyl(0.012, 0.012, -1.05 + i * 0.35, 1.015, -0.975, CORAL)]
-    o.append(b(long - 0.1, 0.005, deep - 0.1, 0, 0.972, 0, "#d8efe9 r0.04 a0.07"))
+    for i in range(7): o += [cyl(0.03, 0.035, -1.05 + i * 0.35, 1.0, -0.975, BRASS), cyl(0.012, 0.012, -1.05 + i * 0.35, 1.035, -0.975, CORAL)]
+    o.append(b(long - 0.1, 0.005, deep - 0.1, 0, 0.992, 0, "#d8efe9 r0.04 a0.07"))
     return prop(o, script="casino/keno_derby")
 
 
@@ -230,9 +230,9 @@ def view(name, x, z, yaw, pitch=0, y=1.67, **k):
 
 
 VIEWS = [
-    view("lounge", -9.4, 12.6, 62, -2), view("board", -15.6, 8, 90, 6), view("goose", -17.0, 5.0, 75, 2), view("chair", -15.6, 10.4, -150, -25),
+    view("lounge", -9.4, 12.6, 62, -2), view("board", -15.6, 8, 90, 6), view("goose", -17.0, 5.0, 75, 2), view("game", -14.1, 7.55, 90, 5, y=1.95), view("chair", -15.6, 10.4, -150, -25),
     view("desk", -16, 8, 90, 0, station="Generated/Props/KenoDesk1/Station", use=True), view("chair_desk", -16, 8, 90, 0, station="Generated/Props/KenoChair3/Station", use=True),
     view("book", -10.2, -1.0, 40, -6), view("derby", -14, -1.3, 0, -38), view("derby_bet", -14, -1.3, 0, 0, station="Generated/Props/KenoDerby/Station", use=True), view("derby_end", -11.2, -2.6, 65, -28),
-    view("chalk", -13.6, -10.2, 5, 4), view("windows", -16.4, -6.3, 90, -2), view("window_bet", -16.4, -6.3, 90, 0, station="Generated/Props/KenoWindow/Station", use=True), view("paddock", -18.2, -1.6, 90, -18),
+    view("race", -14, -2.0, 0, 0, station="Generated/Props/KenoDerby/Station", use=True), view("print", -12.5, -1.9, 0, -48), view("chalk", -13.6, -10.2, 5, 4), view("windows", -16.4, -6.3, 90, -2), view("window_bet", -16.4, -6.3, 90, 0, station="Generated/Props/KenoWindow/Station", use=True), view("paddock", -18.2, -1.6, 90, -18),
     view("paint", -18.2, -1.6, 90, 0, station="Generated/Props/KenoPaddock/Station", use=True), view("bettors", -15.2, -9.7, 25, -25), view("ticker", -10.2, -12.5, -90, -22), view("south", -13, 8.5, 160, -4), view("divider", -16.5, 4.2, 40, -6), view("from_gallery", -5.6, 14.2, 58, 0),
 ]
