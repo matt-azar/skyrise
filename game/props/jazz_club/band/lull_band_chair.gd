@@ -3,7 +3,18 @@ extends Prop
 ## A chair in the band, or a place to stand, with its instrument. The audience is at +Z. The
 ## player takes the horn off its stand, and it plays where they hold it.
 
-const MODELS := "res://art/models/jazz_band_%s/%s.glb"
+## Read with this script, while the elevator moves, so that no frame waits for them.
+const MODELS: Dictionary[String, PackedScene] = {
+	"trumpet": preload("res://art/models/jazz_band_trumpet/trumpet.glb"),
+	"tenor": preload("res://art/models/jazz_band_tenor/tenor.glb"),
+	"clarinet": preload("res://art/models/jazz_band_clarinet/clarinet.glb"),
+	"trombone": preload("res://art/models/jazz_band_trombone/trombone.glb"),
+	"guitar": preload("res://art/models/jazz_band_guitar/guitar.glb"),
+	"bass": preload("res://art/models/jazz_band_bass/bass.glb"),
+	"drums": preload("res://art/models/jazz_band_drums/drums.glb"),
+	"stands": preload("res://art/models/jazz_band_stands/stands.glb"),
+	"cover": preload("res://art/models/jazz_band_cover/cover.glb"),
+}
 ## eye and focus: the player's view. sheet: [where, turned, size]. use: [size, middle] of what can be pointed at.
 ## rest: the instrument on its stand. held: from the player's eyes, where -Z is ahead.
 const CHAIRS: Dictionary[StringName, Dictionary] = {
@@ -86,7 +97,7 @@ func part_(mesh: Mesh, at: Vector3) -> MeshInstance3D:
 
 
 func _build_instrument() -> void:
-	_instrument = (load(MODELS % [plays, plays]) as PackedScene).instantiate() as Node3D
+	_instrument = MODELS[plays].instantiate() as Node3D
 	add_child(_instrument)
 	_instrument.transform = _rest()
 	for i: int in 3:
@@ -105,7 +116,7 @@ func _build_instrument() -> void:
 		_head = part_(_disc(0.297), Vector3(0, 0.335, 0.3835))
 		_head.material_override = Blocks.material("jazz_band_kick")
 	else:
-		var stands := (load(MODELS % ["stands", "stands"]) as PackedScene).instantiate() as Node3D
+		var stands := MODELS["stands"].instantiate() as Node3D
 		var stand := stands.get_node(NodePath(plays)) as Node3D
 		stands.remove_child(stand)
 		stands.free()
@@ -224,7 +235,7 @@ func _on_raided(hiding: bool) -> void:
 	_hiding = hiding
 	if plays == "drums":
 		if hiding and _cover == null:
-			_cover = (load(MODELS % ["cover", "cover"]) as PackedScene).instantiate() as Node3D
+			_cover = MODELS["cover"].instantiate() as Node3D
 			add_child(_cover)
 			_fern(Vector3(0.02, 0.99, 0.04))
 			Blocks.light_from_probes(_cover)

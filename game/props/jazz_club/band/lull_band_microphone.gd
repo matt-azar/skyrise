@@ -35,14 +35,15 @@ func _ready() -> void:
 	_station.pressed.connect(_on_input)
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
-	var card := pivot(Vector3(0.38, 1.22, 0.36))
-	card.rotation_degrees = Vector3(-14, 205, 0)
+	var card := pivot(Vector3(0.36, 1.26, 0.17))
+	card.rotation_degrees = Vector3(-14, 212, 0)
 	rounded(Vector3(SIZE.x, SIZE.y, 0.004), 0.0015, Vector3(0, 0, -0.0025), "#e9e0c8 r0.85 g0.2", card)
 	_title = _line_of(0.02, 0.145, "serif_italic", FAINT, card)
 	_before = _line_of(0.022, 0.09, "serif", FAINT, card)
 	_now = _line_of(0.027, 0.03, "serif_bold", INK, card)
 	_lit = _line_of(0.027, 0.03, "serif_bold", HOT, card)
 	_lit.position.z += 0.0012
+	_lit.render_priority = 1
 	_after = _line_of(0.022, -0.035, "serif", FAINT, card)
 	_foot = _line_of(0.017, -0.135, "serif", FAINT, card)
 	_rest()
