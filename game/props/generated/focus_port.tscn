@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/theater/focus_station.tscn" id="ext_1"]
+
+[node name="FocusPort" type="StaticBody3D" unique_id=472944633]
+
+[node name="Focus" parent="." unique_id=1267352482 instance=ExtResource("ext_1")]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+hint = "[A] [D]  Turn the lens"
+prompt = "Look through the port and focus"

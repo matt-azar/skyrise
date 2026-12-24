@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/museum_wall.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(52, 129)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(4.7999997, 3.79, 0.015999999)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(52, 55)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(4.7999997, 0.089999996, 0.04)
+
+[node name="MuseumSmallPanel" type="StaticBody3D" unique_id=933313817]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.895, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+mesh = SubResource("box_2")

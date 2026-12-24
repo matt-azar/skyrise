@@ -1,0 +1,11 @@
+{
+  "lines": {
+    "highlands": {"voice": "bm_george", "effect": "phone", "stop": 20, "text": "Stop twenty. The Hudson Highlands, at dusk, in September of 1609. The ship is the Half Moon, and it will turn back in a few days, having found that this was a river. The leaves are wax. Each one was made by hand."},
+    "steppe": {"voice": "bm_george", "effect": "phone", "stop": 21, "text": "Stop twenty-one. The mammoth steppe. This was once the largest habitat on Earth. The prints are at full size, cast from a mold. The herd is walking away from you. It was painted that way at the artist's request."},
+    "coal_swamp": {"voice": "bm_george", "effect": "phone", "stop": 22, "text": "Stop twenty-two. The coal forest. These are not true trees, but giant relatives of the club moss. When they fell, little rotted them, and in time they became coal. For some decades, this building was heated with them."},
+    "deep_sea": {"voice": "bm_george", "effect": "phone", "stop": 23, "text": "Stop twenty-three. The deep sea. Food arrives here from above, and seldom. The anglerfish shown is a female. The lure at the end of her fin is lit by living bacteria. Please do not tap the glass. She has learned what it means."},
+    "pine_barrens": {"voice": "bm_george", "effect": "phone", "stop": 24, "text": "Stop twenty-four. The Pine Barrens of New Jersey, at night. The eyes of many night animals carry a mirror behind the retina, which returns any light that reaches it. Turn off the lamps, and give them a moment to look at you."},
+    "rooftop": {"voice": "bm_george", "effect": "phone", "stop": 25, "text": "Stop twenty-five. A city rooftop. A moth in flight turns its back to the brightest part of the sky. Near a lamp, that habit bends its path into a circle. It is not attracted. It is lost."},
+    "office": {"voice": "bm_george", "effect": "phone", "stop": 26, "text": "Stop twenty-six. Office, Midtown. This is our newest habitat, and the only one furnished with original materials. Note the vessel, still warm. The clock is accurate. Thank you for not waving."}
+  }
+}

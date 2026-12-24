@@ -1,0 +1,462 @@
+{
+ "collections": {
+  "name": "plaque",
+  "style": "plaque",
+  "size": [
+   0.36,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Collections"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "What is on show is one part in a hundred. This is some of the rest."
+    },
+    {
+     "small": "Drawers and doors may be opened. Please leave things where their cards say they are."
+    }
+   ]
+  ]
+ },
+ "sound": {
+  "name": "plaque",
+  "style": "plaque",
+  "size": [
+   0.36,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Sound Archive"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Four wax cylinders, 1909 to 1931"
+    },
+    {
+     "small": "A needle cut each groove from the sound itself. Every playing wears a little of it away."
+    }
+   ]
+  ]
+ },
+ "skulls": {
+  "name": "plaque",
+  "style": "plaque",
+  "size": [
+   0.36,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Comparative Shelf"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "How to read a skull: look at the teeth first, then the eyes, then where the jaw was tied on."
+    },
+    {
+     "small": "Eyes that face front judge distance. Eyes at the side watch for company."
+    }
+   ]
+  ]
+ },
+ "egg": {
+  "name": "plaque",
+  "style": "plaque",
+  "size": [
+   0.36,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Mending Bench"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Elephant bird, Madagascar"
+    },
+    {
+     "small": "The largest egg of any known animal. This one came in eight pieces. Seven are left to fit."
+    }
+   ]
+  ]
+ },
+ "pell_note": {
+  "name": "note from the night keeper",
+  "style": "note",
+  "size": [
+   0.13,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Dr. W,",
+     "points": 60
+    },
+    {
+     "hand": "Turned the wheels at 2 as usual. Found the shelves already open at D. Shut them. Open again at 4.",
+     "points": 54
+    },
+    {
+     "hand": "I expect it is the building settling.   O.P.",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "move_letter": {
+  "name": "letter",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "small": "THE WEXCOMBE MUSEUM OF NATURAL HISTORY"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "March 2, 1931"
+    },
+    {
+     "text": "Dear Trustees,"
+    },
+    {
+     "text": "The landlord wants our building for a parking garage. The new tower has offered us two empty floors until we find something better. I have said yes. It is only temporary."
+    },
+    {
+     "text": "The Triceratops will go up in pieces. So shall I, I expect."
+    }
+   ],
+   [
+    {
+     "text": "Mr. Pell has measured the freight elevator. The mammoth fits if she lowers her head, which she is in no position to refuse."
+    },
+    {
+     "text": "We open June 19. Please wear comfortable shoes."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Yours in haste,"
+    },
+    {
+     "hand": "Maud Wexcombe"
+    }
+   ]
+  ]
+ },
+ "present_letter": {
+  "name": "unsent letter",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "small": "November 1931"
+    },
+    {
+     "text": "Dear Edith,"
+    },
+    {
+     "text": "You ask why I bother with a Hall of the Present when anyone can look out of a window."
+    },
+    {
+     "text": "Because nobody does. Every hall downstairs is full of things that were ordinary once. Nobody saved a Tuesday from the Cretaceous."
+    }
+   ],
+   [
+    {
+     "text": "So: one bus transfer, one lunch, one conversation overheard in an elevator. I have built the cases. I can't decide what goes in first."
+    },
+    {
+     "text": "Mr. Pell says to put in a mirror and be done with it. He was joking. I have ordered one."
+    },
+    {
+     "hand": "Your Maud"
+    }
+   ]
+  ]
+ },
+ "pell_letter": {
+  "name": "note about the combination",
+  "style": "note",
+  "size": [
+   0.13,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Combination is filed in the catalogue under S, where nobody ever looks.",
+     "points": 54
+    },
+    {
+     "hand": "Third drawer from the end, row three.   M.W.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "hall_plan": {
+  "name": "plan for the new hall",
+  "style": "blueprint",
+  "size": [
+   0.3,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "Hall of the Present"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Case 1",
+       "The visitor"
+      ],
+      [
+       "Case 2",
+       "What they had in their pockets"
+      ],
+      [
+       "Case 3",
+       "A Tuesday"
+      ],
+      [
+       "Case 4",
+       "The view, as of now"
+      ],
+      [
+       "Case 5",
+       "Leave empty"
+      ]
+     ]
+    },
+    {
+     "gap": 6
+    },
+    {
+     "small": "Opening date: when it stops changing.  M. Wexcombe"
+    }
+   ]
+  ]
+ },
+ "floor_plan": {
+  "name": "museum floor plan",
+  "style": "blueprint",
+  "size": [
+   0.42,
+   0.35
+  ],
+  "pages": [
+   [
+    {
+     "title": "Levels 6 and 7"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Level 6",
+       "Center",
+       "Great Hall"
+      ],
+      [
+       "",
+       "West",
+       "Dioramas"
+      ],
+      [
+       "",
+       "East",
+       "Hall of Ages"
+      ],
+      [
+       "",
+       "Northwest",
+       "Small Things"
+      ],
+      [
+       "",
+       "Northeast",
+       "Fossil Lab"
+      ],
+      [
+       "Level 7",
+       "West",
+       "Minerals"
+      ],
+      [
+       "",
+       "Northwest",
+       "Globe Theater"
+      ],
+      [
+       "",
+       "Northeast",
+       "Collections, Study"
+      ]
+     ]
+    },
+    {
+     "small": "Mammoth measured twice. Elevator measured three times."
+    }
+   ]
+  ]
+ },
+ "old_building": {
+  "name": "drawing of the old museum",
+  "style": "blueprint",
+  "size": [
+   0.42,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Old Building, 1911"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Four stories, brownstone, with a glass roof over the whales. Steam heat on alternate days."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "text": "Sold 1931. Now holds 212 automobiles."
+    },
+    {
+     "hand": "I still have the key. M.W.",
+     "color": "dce8f2"
+    }
+   ]
+  ]
+ },
+ "soundings": {
+  "name": "harbor chart notes",
+  "style": "typed",
+  "size": [
+   0.3,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "East River Soundings"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Depth off 53rd Street, in fathoms, by lead line: 9, 9, 10, 9, 14, 9."
+    },
+    {
+     "text": "Repeat the fifth. It was 9 last year."
+    },
+    {
+     "small": "Survey boat Limpet, 1928"
+    }
+   ]
+  ]
+ },
+ "inventory": {
+  "name": "packing list",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "Crates, 1931"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "1 to 214",
+       "Triceratops"
+      ],
+      [
+       "215 to 390",
+       "Mammoth"
+      ],
+      [
+       "391 to 402",
+       "Beetles"
+      ],
+      [
+       "403",
+       "Mr. Pell's lunch"
+      ],
+      [
+       "404",
+       "(no crate)"
+      ],
+      [
+       "405 to 611",
+       "Everything else"
+      ]
+     ]
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "All received on level 7 and counted twice. We have one more than we packed."
+    }
+   ]
+  ]
+ },
+ "typed_page": {
+  "name": "typed page",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": ""
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/ArmChair_01/ArmChair_01.gltf" id="model"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="seat"]
+
+[sub_resource type="BoxShape3D" id="shape_1"]
+size = Vector3(0.82, 0.48, 0.74)
+
+[sub_resource type="BoxShape3D" id="shape_2"]
+size = Vector3(0.8, 0.6, 0.18)
+
+[node name="Armchair" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.03)
+shape = SubResource("shape_1")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, -0.32)
+shape = SubResource("shape_2")
+
+[node name="Seat1" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.04)
+script = ExtResource("seat")
+size = Vector3(0.86, 1.07, 0.86)

@@ -49,6 +49,10 @@ func _check_reachable(stop: Dictionary) -> void:
 			if at.x > rect[0] and at.x < rect[2] and at.z > rect[1] and at.z < rect[3] and at.y > low and at.y < ground + 0.3:
 				inside += 1
 		var area: float = (rect[2] - rect[0]) * (rect[3] - rect[1])
+		for well: Dictionary in data.get("wells", []): # Nobody can walk where the floor is open.
+			if int(room.get("storey", 0)) > int(well.from) and int(room.get("storey", 0)) <= int(well.to):
+				var hole := Rect2(well.rect[0], well.rect[1], well.rect[2] - well.rect[0], well.rect[3] - well.rect[1])
+				area -= hole.intersection(Rect2(rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1])).get_area()
 		var share := inside * CELL * CELL / area
 		check(share > 0.25, "%s: only %d%% of %s can be walked to" % [stop.floor, share * 100, room.id])
 	for at: Vector3 in reached.values():

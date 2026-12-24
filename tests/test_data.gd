@@ -44,26 +44,32 @@ func test_rebuild_keeps_hand_edits() -> void:
 	generator.floors_out = Save.directory.path_join("floors/")
 	generator.write_all()
 	check(generator.problems.is_empty(), "\n".join(generator.problems))
+	# Building every floor is slow, so all of them are edited first and rebuilt once.
+	var built: Dictionary[String, String] = {}
+	var edited: Dictionary[String, String] = {}
+	var props: Dictionary[String, String] = {}
 	for id: String in FloorGenerator.floor_ids():
 		var path := generator.floors_out + id + "/floor.tscn"
 		var generated_path := generator.floors_out + id + "/generated.tscn"
-		var built := FileAccess.get_file_as_string(generated_path)
+		built[id] = FileAccess.get_file_as_string(generated_path)
 		# An edit like one made in the editor: a new node and a hidden prop.
 		var scene := (load(path) as PackedScene).instantiate()
-		var prop := String(scene.get_node(^"Generated/Props").get_child(0).name)
+		props[id] = String(scene.get_node(^"Generated/Props").get_child(0).name)
 		scene.free()
-		var edited := FileAccess.get_file_as_string(path) \
+		edited[id] = FileAccess.get_file_as_string(path) \
 				+ "\n[node name=\"HandMade\" type=\"Node3D\" parent=\".\"]\n" \
-				+ "\n[node name=\"%s\" parent=\"Generated/Props\" index=\"0\"]\n" % prop \
+				+ "\n[node name=\"%s\" parent=\"Generated/Props\" index=\"0\"]\n" % props[id] \
 				+ "visible = false\n\n[editable path=\"Generated\"]\n"
-		_write(path, edited)
+		_write(path, edited[id])
 		_write(generated_path, "out of date")
-		generator.write_all()
-		equal(FileAccess.get_file_as_string(generated_path), built, id + " rebuilt scene")
-		equal(FileAccess.get_file_as_string(path), edited, id + " hand edits")
-		scene = (ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene).instantiate()
+	generator.write_all()
+	for id: String in built:
+		var path := generator.floors_out + id + "/floor.tscn"
+		equal(FileAccess.get_file_as_string(generator.floors_out + id + "/generated.tscn"), built[id], id + " rebuilt scene")
+		equal(FileAccess.get_file_as_string(path), edited[id], id + " hand edits")
+		var scene := (ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene).instantiate()
 		check(scene.has_node(^"HandMade"), id + " lost a node added by hand")
-		var node := scene.get_node(NodePath("Generated/Props/" + prop)) as Node3D
+		var node := scene.get_node(NodePath("Generated/Props/" + props[id])) as Node3D
 		check(not node.visible, id + " lost a change to a generated prop")
 		scene.free()
 
