@@ -2282,7 +2282,13 @@
     { "name": "moby_works_dip", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksScuttlebutt/Station", "use": true },
     { "name": "moby_works_coil", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksLineTub/Station", "use": true },
     { "name": "moby_works_heave", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksWindlass/Station", "use": true },
-    { "name": "moby_works_grind", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksGrindstone/Station", "use": true }
+    { "name": "moby_works_grind", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksGrindstone/Station", "use": true },
+    { "name": "restaurant_arrival", "level": 3, "at": [0, 1.67, 2.0], "yaw": 180, "pitch": 3 },
+    { "name": "restaurant_dining_wide", "level": 3, "at": [-11, 1.67, 14], "yaw": -55, "pitch": 2 },
+    { "name": "restaurant_dining_east", "level": 3, "at": [11, 1.67, 6.5], "yaw": 120, "pitch": 2 },
+    { "name": "restaurant_kitchen_wide", "level": 3, "at": [-7, 1.67, -5.8], "yaw": -50, "pitch": -4 },
+    { "name": "restaurant_bar_wide", "level": 3, "at": [-13, 1.67, 14], "yaw": 30, "pitch": 0 },
+    { "name": "restaurant_garden_wide", "level": 3, "at": [13, 1.67, 14], "yaw": -40, "pitch": 0 }
   ],
   "routes": [
     {"name": "security", "level": 47, "seconds": 18, "path": [[0, 1.67, 3.4, 180], [9, 1.67, 6, 50], [-9, 1.67, 2, 250], [0, 5.67, 11.6, 200], [11.6, 5.67, 1, 90], [0, 9.67, 2.6, 180], [0, 9.67, -2.4, 0], [3.8, 13.67, -1.5, 60]]},
