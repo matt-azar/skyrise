@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/deep/matches.gd" id="ext_1"]
+
+[node name="DeepMatches" type="StaticBody3D" unique_id=1039523671]
+script = ExtResource("ext_1")

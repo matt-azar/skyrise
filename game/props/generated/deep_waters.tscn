@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/deep/waters.gd" id="ext_1"]
+
+[node name="DeepWaters" type="StaticBody3D" unique_id=618082952]
+script = ExtResource("ext_1")
