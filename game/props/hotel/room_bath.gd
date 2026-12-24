@@ -125,7 +125,7 @@ func _show() -> void:
 
 func _play(speaker: AudioStreamPlayer3D, now: bool) -> void:
 	if now and not speaker.playing:
-		speaker.play.call_deferred()
+		FloorManager.when_complete(speaker.play)
 	elif not now:
 		speaker.stop()
 

@@ -77,7 +77,7 @@ func _ready() -> void:
 		add_child(timer)
 	Blocks.light_from_probes(self)
 	set_process(false)
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func capture() -> Variant:
@@ -102,8 +102,8 @@ func restore(state: Variant) -> void:
 		load_item = HotelTray.new((load_data.tray as Dictionary).duplicate(true))
 	elif load_data.has("odd"):
 		load_item = _make_odd(int(load_data.odd))
-	_arrive_load.call_deferred()
-	_show_all.call_deferred()
+	FloorManager.when_complete(_arrive_load)
+	FloorManager.when_complete(_show_all)
 
 
 func _master() -> HotelDumbwaiter:

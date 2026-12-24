@@ -22,7 +22,7 @@ func _ready() -> void:
 		_stands.append(stand)
 		_handles.append(handle("", Vector3(0.32, 0.32, 0.08), stand.position + Vector3(0, 0, 0.02), _use.bind(i)))
 	_show()
-	_find_lost.call_deferred()
+	FloorManager.when_complete(_find_lost)
 
 
 func capture() -> Variant:

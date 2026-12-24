@@ -50,11 +50,12 @@ func _ready() -> void:
 		if fixed:
 			middle.x = _place(i, aisle)
 			holder.position = middle
-		_make_shelf(holder, i, wide)
+		await _make_shelf(holder, i, wide)
 		# The side with things to look at gives way a little, so a look lands on them.
 		var give := 0.2 if i < 4 else 0.0
 		Blocks.add_shape(body, "Solid%d" % i, Vector3(wide - give, TALL, DEPTH),
 				(middle if fixed else Vector3.ZERO) + Vector3(-give / 2.0, TALL / 2.0, 0))
+		await FloorManager.breathe(self)
 	_settle()
 
 
@@ -164,7 +165,9 @@ func _make_shelf(holder: Node3D, index: int, wide: float) -> void:
 	for side: float in sides:
 		for level: int in LEVELS:
 			_fill(batch, side, 0.13 + level * 0.472, wide, index)
+			await FloorManager.breathe(self)
 	batch.done(holder)
+	await FloorManager.breathe(self)
 	var label := words(LABELS[index].replace("  ", "\n"), 0.034, Vector3(0, 1.78, DEPTH / 2.0 + 0.009), Color("2a2622"), "typed", holder)
 	label.line_spacing = -8.0
 	if index < 4:

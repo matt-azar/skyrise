@@ -21,7 +21,7 @@ func _ready() -> void:
 		var at := Vector3(random.randf_range(-1, 1), random.randf_range(-1, 0.25), random.randf_range(-1, 1))
 		if at.length() > 0.98:
 			at = at.normalized() * 0.98
-		batches[i % 7].append_from(one, 0, Transform3D(Basis.IDENTITY, at * 0.168 + Vector3.UP * 1.17))
+		batches[i % 7].append_from(Shapes.loose(one), 0, Transform3D(Basis.IDENTITY, at * 0.168 + Vector3.UP * 1.17))
 	for tool: SurfaceTool in batches:
 		part(tool.commit(), Vector3.ZERO)
 	_knob = pivot(Vector3(0, 0.88, 0.135))

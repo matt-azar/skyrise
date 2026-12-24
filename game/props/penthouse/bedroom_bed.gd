@@ -23,6 +23,7 @@ func _ready() -> void:
 	if guest:
 		size = Vector2(1.5, 2.05)
 	_make_covers()
+	await FloorManager.breathe(self)
 	_station = station("Lie down", "", Vector3(size.x + 0.1, TOP + 0.02, size.y + 0.06), Vector3(0, (TOP + 0.02) / 2.0, 0),
 			Vector3(-size.x * 0.22, TOP + 0.3, -size.y * 0.33), Vector3(size.x * 0.12, TOP + 0.62, size.y * 1.3))
 	_station.field_of_view = 80.0

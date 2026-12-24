@@ -85,6 +85,10 @@ static func bake_key(floor_id: String) -> String:
 	for file: String in ["generated.tscn", "floor.tscn"]:
 		text += FileAccess.get_file_as_string("res://floors/%s/%s" % [floor_id, file])
 	var scenes := RegEx.create_from_string("type=\"PackedScene\".* path=\"(res://game/[^\"]+)\"")
+	# The same as one long text's md5_text(), without the long text.
+	var sum := HashingContext.new()
+	sum.start(HashingContext.HASH_MD5)
+	sum.update(text.to_utf8_buffer())
 	for found: RegExMatch in scenes.search_all(text):
-		text += FileAccess.get_file_as_string(found.get_string(1))
-	return text.md5_text()
+		sum.update(FileAccess.get_file_as_bytes(found.get_string(1)))
+	return sum.finish().hex_encode()

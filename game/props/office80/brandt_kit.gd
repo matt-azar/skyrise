@@ -57,13 +57,12 @@ static func fuse(root: Node3D) -> void:
 			tools[material] = SurfaceTool.new()
 			tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[material].set_material(material)
-		var arrays := piece.mesh.surface_get_arrays(0)
+		var arrays := Shapes.arrays_of(piece.mesh)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 			arrays[extra] = null
 		if arrays[Mesh.ARRAY_INDEX] == null: # SurfaceTool loses these beside parts that have an index.
 			arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
-		var plain := ArrayMesh.new()
-		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var plain := LooseMesh.of(arrays)
 		tools[material].append_from(plain, 0, piece.transform)
 		root.remove_child(piece)
 		piece.free()

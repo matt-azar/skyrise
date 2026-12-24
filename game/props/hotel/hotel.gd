@@ -42,7 +42,7 @@ func _ready() -> void:
 	add_to_group(FloorManager.PERSIST)
 	_rooms = Building.read_json("res://data/floors/hotel.json").rooms
 	_add_locks()
-	_start.call_deferred()
+	FloorManager.when_complete(_start)
 
 
 func _start() -> void:

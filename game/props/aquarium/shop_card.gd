@@ -126,7 +126,7 @@ func _init() -> void:
 
 
 func _enter_tree() -> void:
-	_print.call_deferred()
+	FloorManager.when_complete(_print)
 
 
 func use(player: Player) -> void:

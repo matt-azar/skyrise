@@ -25,7 +25,7 @@ func _ready() -> void:
 		_boxes[id] = place
 		_spots[id] = handle("", Vector3(0.21, 0.23, 0.1), Vector3(x, ROW + 0.1, 0.05), _use.bind(id))
 		number += 1
-	refresh.call_deferred()
+	FloorManager.when_complete(refresh)
 
 
 ## Shows the boxes that are neither carried nor on the recorder.

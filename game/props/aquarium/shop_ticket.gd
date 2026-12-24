@@ -24,7 +24,7 @@ func _init(new_number: int, wet := false) -> void:
 
 
 func _enter_tree() -> void:
-	show_page.call_deferred()
+	FloorManager.when_complete(show_page)
 
 
 func show_page() -> void:

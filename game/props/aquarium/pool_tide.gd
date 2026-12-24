@@ -224,7 +224,7 @@ func _build_water() -> void:
 	for wall: Array in [[Vector3(0, 0, 1), HALF.x, HALF.y], [Vector3(0, 0, -1), HALF.x, HALF.y], [Vector3(1, 0, 0), HALF.y, HALF.x], [Vector3(-1, 0, 0), HALF.y, HALF.x]]:
 		var quad := QuadMesh.new()
 		quad.size = Vector2(float(wall[1]) * 2.0 + 0.02, RIM - BED)
-		glass.append_from(quad, 0, Transform3D(Basis.looking_at(-(wall[0] as Vector3)), (wall[0] as Vector3) * (float(wall[2]) + 0.012) + Vector3(0, (RIM + BED) / 2.0, 0)))
+		glass.append_from(Shapes.loose(quad), 0, Transform3D(Basis.looking_at(-(wall[0] as Vector3)), (wall[0] as Vector3) * (float(wall[2]) + 0.012) + Vector3(0, (RIM + BED) / 2.0, 0)))
 	var panes := part(glass.commit(), Vector3.ZERO)
 	_still(panes, clear)
 	panes.sorting_offset = 0.5

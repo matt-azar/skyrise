@@ -25,11 +25,16 @@ static var _made: Dictionary[int, ArrayMesh] = {}
 var _read := 0
 
 
-func _ready() -> void:
+## Grows what all copies share. See FloorManager._read.
+func prepare() -> void:
 	var which := posmod(seed, 2)
 	if not _made.has(which):
 		_made[which] = _hang(which)
-	part(_made[which], Vector3.ZERO)
+
+
+func _ready() -> void:
+	prepare()
+	part(_made[posmod(seed, 2)], Vector3.ZERO)
 	_read = seed
 	var touch := GreenhouseThirst.new("orchids", "Read a label", func(_player: Player) -> void:
 		Captions.say(self, NOTES[posmod(_read, NOTES.size())])

@@ -1,0 +1,278 @@
+[gd_resource type="Resource" format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ql0jk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6snce"]
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16pho"]
+shading_mode = 0
+texture_filter = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87f5w"]
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o2crj"]
+cull_mode = 2
+emission_enabled = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ro785"]
+emission_enabled = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_70l13"]
+transparency = 1
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eb1rt"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wg8r0"]
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7dof"]
+emission_enabled = true
+normal_enabled = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0bbjn"]
+emission_enabled = true
+clearcoat_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2361i"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_erbow"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iu7a4"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61u1i"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nyj5y"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+emission_enabled = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4eksw"]
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uy7gt"]
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crc7f"]
+transparency = 1
+shading_mode = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvqos"]
+transparency = 1
+emission_enabled = true
+normal_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5mohb"]
+transparency = 1
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x04iy"]
+normal_enabled = true
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4cpyu"]
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i552d"]
+normal_enabled = true
+ao_enabled = true
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t07y0"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yjl7a"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fncyl"]
+cull_mode = 2
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afjbh"]
+emission_enabled = true
+emission_operator = 1
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qa8mn"]
+emission_operator = 1
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j6iqq"]
+shading_mode = 0
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n185w"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w2r5i"]
+roughness_texture_channel = 1
+normal_enabled = true
+ao_enabled = true
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_khdut"]
+emission_enabled = true
+rim_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plalo"]
+cull_mode = 2
+normal_enabled = true
+rim_enabled = true
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgtj1"]
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ley8k"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8u3yq"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+billboard_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gbdhc"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+billboard_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_om4vs"]
+transparency = 1
+shading_mode = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ahj5g"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8v6q"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+texture_filter = 5
+texture_repeat = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qi0fu"]
+cull_mode = 2
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6vgmu"]
+transparency = 1
+emission_enabled = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejd41"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c7u5x"]
+transparency = 1
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yxe8s"]
+normal_enabled = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_50fje"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_84dua"]
+transparency = 1
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hoogu"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+distance_fade_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wm3wi"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+normal_enabled = true
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u30jb"]
+cull_mode = 2
+roughness_texture_channel = 1
+normal_enabled = true
+ao_enabled = true
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0asyf"]
+normal_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1xww"]
+vertex_color_use_as_albedo = true
+emission_enabled = true
+
+[resource]
+metadata/looks = [SubResource("StandardMaterial3D_ql0jk"), SubResource("StandardMaterial3D_6snce"), SubResource("StandardMaterial3D_16pho"), SubResource("StandardMaterial3D_87f5w"), SubResource("StandardMaterial3D_o2crj"), SubResource("StandardMaterial3D_ro785"), SubResource("StandardMaterial3D_70l13"), SubResource("StandardMaterial3D_eb1rt"), SubResource("StandardMaterial3D_wg8r0"), SubResource("StandardMaterial3D_p7dof"), SubResource("StandardMaterial3D_0bbjn"), SubResource("StandardMaterial3D_2361i"), SubResource("StandardMaterial3D_erbow"), SubResource("StandardMaterial3D_iu7a4"), SubResource("StandardMaterial3D_61u1i"), SubResource("StandardMaterial3D_nyj5y"), SubResource("StandardMaterial3D_4eksw"), SubResource("StandardMaterial3D_uy7gt"), SubResource("StandardMaterial3D_crc7f"), SubResource("StandardMaterial3D_jvqos"), SubResource("StandardMaterial3D_5mohb"), SubResource("StandardMaterial3D_x04iy"), SubResource("StandardMaterial3D_4cpyu"), SubResource("StandardMaterial3D_i552d"), SubResource("StandardMaterial3D_t07y0"), SubResource("StandardMaterial3D_yjl7a"), SubResource("StandardMaterial3D_fncyl"), SubResource("StandardMaterial3D_afjbh"), SubResource("StandardMaterial3D_qa8mn"), SubResource("StandardMaterial3D_j6iqq"), SubResource("StandardMaterial3D_n185w"), SubResource("StandardMaterial3D_w2r5i"), SubResource("StandardMaterial3D_khdut"), SubResource("StandardMaterial3D_plalo"), SubResource("StandardMaterial3D_xgtj1"), SubResource("StandardMaterial3D_ley8k"), SubResource("StandardMaterial3D_8u3yq"), SubResource("StandardMaterial3D_gbdhc"), SubResource("StandardMaterial3D_om4vs"), SubResource("StandardMaterial3D_ahj5g"), SubResource("StandardMaterial3D_g8v6q"), SubResource("StandardMaterial3D_qi0fu"), SubResource("StandardMaterial3D_6vgmu"), SubResource("StandardMaterial3D_ejd41"), SubResource("StandardMaterial3D_c7u5x"), SubResource("StandardMaterial3D_yxe8s"), SubResource("StandardMaterial3D_50fje"), SubResource("StandardMaterial3D_84dua"), SubResource("StandardMaterial3D_hoogu"), SubResource("StandardMaterial3D_wm3wi"), SubResource("StandardMaterial3D_u30jb"), SubResource("StandardMaterial3D_0asyf"), SubResource("StandardMaterial3D_n1xww")]

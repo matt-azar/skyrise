@@ -13,7 +13,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	Blocks.add_shape(self, "Shape", Vector3(0.5, 0.42, 0.08), Vector3.ZERO)
-	_place.call_deferred()
+	FloorManager.when_complete(_place)
 
 
 func _place() -> void:

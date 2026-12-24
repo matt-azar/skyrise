@@ -20,7 +20,7 @@ func add(mesh: Mesh, place: Transform3D, color: Color, metal := 0.0) -> WellKit:
 	var paint := Color(color.srgb_to_linear(), metal)
 	var turn := place.basis.inverse().transposed()
 	for surface: int in mesh.get_surface_count():
-		var arrays := mesh.surface_get_arrays(surface)
+		var arrays := Shapes.arrays_of(mesh, surface)
 		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 		var uvs := PackedVector2Array()

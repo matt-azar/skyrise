@@ -67,7 +67,7 @@ func _ready() -> void:
 	_counter = words("2", 0.034, Vector3(0.1, 0.085, 0.032), Color("efe6d0"), "typed")
 	words("AT HOME", 0.02, Vector3(-0.03, 0.085, 0.03), Color("1c1408"), "deco")
 	# The chandelier and the shades may not be ready yet.
-	_apply.bind(true).call_deferred()
+	FloorManager.when_complete(_apply.bind(true))
 
 
 func capture() -> Variant:

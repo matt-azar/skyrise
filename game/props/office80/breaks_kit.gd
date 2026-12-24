@@ -152,7 +152,7 @@ static func join(parts: Array) -> ArrayMesh:
 		var place: Transform3D = pair[1]
 		var turn := place.basis.inverse().transposed()
 		for surface: int in mesh.get_surface_count():
-			var from := mesh.surface_get_arrays(surface)
+			var from := Shapes.arrays_of(mesh, surface)
 			var points: PackedVector3Array = from[Mesh.ARRAY_VERTEX]
 			var normals: PackedVector3Array = from[Mesh.ARRAY_NORMAL]
 			var spots := PackedVector2Array()

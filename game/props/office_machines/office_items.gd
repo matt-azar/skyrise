@@ -62,11 +62,10 @@ static func merge(parts: Array) -> ArrayMesh:
 				tools[material] = SurfaceTool.new()
 				tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 				tools[material].set_material(material)
-			var arrays := mesh.surface_get_arrays(surface)
+			var arrays := Shapes.arrays_of(mesh, surface)
 			for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 				arrays[extra] = null
-			var plain := ArrayMesh.new()
-			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			var plain := LooseMesh.of(arrays)
 			tools[material].append_from(plain, 0, entry[1])
 	var merged := ArrayMesh.new()
 	for material: Material in tools:

@@ -114,7 +114,7 @@ static func _split() -> void:
 		return
 	var model := (load(MODEL) as PackedScene).instantiate()
 	var node := model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
-	var arrays := node.mesh.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(node.mesh)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var sorted: Array[PackedInt32Array] = [PackedInt32Array(), PackedInt32Array()]

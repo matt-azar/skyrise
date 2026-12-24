@@ -41,6 +41,7 @@ func _ready() -> void:
 		var made := handle("Open the drawer", Vector3(size.x, size.y, 0.05), Vector3(0, 0, 0.006), func(_player: Player) -> void: _slide(i, not _open[i]), drawer)
 		_handles.append(made)
 		_slide(i, false, true)
+		await FloorManager.breathe(self)
 
 
 func capture() -> Variant:

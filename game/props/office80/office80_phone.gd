@@ -50,16 +50,20 @@ func _ready() -> void:
 	Office80Calls.listen()
 	_handset = pivot(REST)
 	_handset.add_child(_make_handset())
+	await FloorManager.breathe(self)
 	_cord = Office80Cord.add_to(self, "cfc4a8")
+	await FloorManager.breathe(self)
 	var face := pivot(FACE)
 	face.rotation.x = TILT
 	_make_face(face)
+	await FloorManager.breathe(self)
 	_station = station("Use the phone", "", Vector3(0.25, 0.15, 0.25), Vector3(0, 0.075, 0),
 			Vector3(0.0, 0.37, 0.25), Vector3(-0.01, 0.058, 0.02))
 	_station.field_of_view = 41.0
 	_station.wants_mouse = true
 	_station.hint = "[0]-[9]  Dial     [Q]  Hang up"
 	_buttons = Office80Buttons.add_to(self, FACE, TILT, _station)
+	await FloorManager.breathe(self)
 	for i: int in 12:
 		_buttons.add(Office80Tones.PAD[i], _key_at(i) + Vector3(0, 0, 0.004), Vector2(0.0165, 0.0135))
 	for i: int in 6:
@@ -435,11 +439,11 @@ func _make_handset() -> MeshInstance3D:
 		for i: int in 13:
 			var x := (i - 6) / 6.0 * 0.083
 			spine.append(Vector3(x, 0.012 - pow(absf(x) / 0.083, 3.0) * 0.007, 0))
-		tool.append_from(Shapes.tube(spine, 0.0135, beige, 14), 0, Transform3D(Basis.from_scale(Vector3(1, 0.92, 1.12)), Vector3.ZERO))
+		tool.append_from(Shapes.loose(Shapes.tube(spine, 0.0135, beige, 14)), 0, Transform3D(Basis.from_scale(Vector3(1, 0.92, 1.12)), Vector3.ZERO))
 		for side: float in [-1.0, 1.0]:
 			var cup := Shapes.lathe(PackedVector2Array([Vector2(0, -0.022), Vector2(0.019, -0.022), Vector2(0.021, -0.019), Vector2(0.0295, -0.019),
 					Vector2(0.031, -0.016), Vector2(0.029, 0.0), Vector2(0.024, 0.011), Vector2(0.014, 0.0175), Vector2(0, 0.0185)]), beige, 28)
-			tool.append_from(cup, 0, Transform3D(Basis(Vector3.BACK, side * 0.12), Vector3(side * 0.083, 0, 0)))
+			tool.append_from(Shapes.loose(cup), 0, Transform3D(Basis(Vector3.BACK, side * 0.12), Vector3(side * 0.083, 0, 0)))
 		tool.set_material(beige)
 		_handset_mesh = tool.commit()
 		var holes := SurfaceTool.new()
@@ -448,7 +452,7 @@ func _make_handset() -> MeshInstance3D:
 			for i: int in 7:
 				var out := Vector3(cos(i * TAU / 6), 0, sin(i * TAU / 6)) * (0.0 if i == 6 else 0.009)
 				var dot := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.0017, 0), Vector2(0.0017, 0.002)]), null, 8)
-				holes.append_from(dot, 0, Transform3D(Basis(Vector3.BACK, side * 0.12), Vector3(side * 0.083, 0, 0)) * Transform3D(Basis.IDENTITY, out + Vector3(0, -0.0228, 0)))
+				holes.append_from(Shapes.loose(dot), 0, Transform3D(Basis(Vector3.BACK, side * 0.12), Vector3(side * 0.083, 0, 0)) * Transform3D(Basis.IDENTITY, out + Vector3(0, -0.0228, 0)))
 		holes.set_material(Blocks.material("#2a2522 r0.6"))
 		holes.commit(_handset_mesh)
 	var node := MeshInstance3D.new()

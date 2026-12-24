@@ -105,7 +105,7 @@ static func _make_cushions(count: int) -> MultiMesh:
 static func _add_shape(size: Vector3, radius: float, material: String, at: Vector3) -> void:
 	var tool := SurfaceTool.new()
 	var from := Blocks.rounded_mesh(size, radius, material)
-	tool.append_from(from, 0, Transform3D(Basis.IDENTITY, at))
+	tool.append_from(Shapes.loose(from), 0, Transform3D(Basis.IDENTITY, at))
 	tool.set_material(from.surface_get_material(0))
 	tool.commit(_cushion)
 

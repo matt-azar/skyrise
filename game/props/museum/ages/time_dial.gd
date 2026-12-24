@@ -46,7 +46,7 @@ func capture() -> Dictionary:
 func restore(state: Dictionary) -> void:
 	var saved := int(state.get("age", -1))
 	if saved >= 0:
-		MuseumAges.turn_to.call_deferred(self, saved)
+		FloorManager.when_complete(MuseumAges.turn_to.bind(self, saved))
 
 
 func show_age(now: int) -> void:

@@ -21,11 +21,17 @@ var _facing := 0
 
 func _ready() -> void:
 	_build_shell()
+	await FloorManager.breathe(self)
 	_build_urn()
+	await FloorManager.breathe(self)
 	Lobby.merge(self)
+	await FloorManager.breathe(self)
 	_build_words()
+	await FloorManager.breathe(self)
 	_build_rack()
+	await FloorManager.breathe(self)
 	_build_register()
+	await FloorManager.breathe(self)
 	var paper := Document.new()
 	paper.name = "Newspaper"
 	paper.text = "lobby/newspaper"

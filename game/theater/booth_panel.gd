@@ -26,7 +26,7 @@ func _ready() -> void:
 		_theater.set_curtains(not _theater.curtains_open)
 		sound("switch", Vector3.ZERO, -8.0))
 	Blocks.light_from_probes(self)
-	_setup.call_deferred()
+	FloorManager.when_complete(_setup)
 
 
 func _setup() -> void:

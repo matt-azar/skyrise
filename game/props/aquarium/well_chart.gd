@@ -19,12 +19,14 @@ func _ready() -> void:
 	var pencil := Color("#5a4a42")
 	kit.words("THE WELL", 0.075, _at(0, 0.066), ink, "deco")
 	kit.words("Soundings in meters", 0.034, _at(0, 0.134), ink, "serif")
+	await FloorManager.breathe(self)
 	var start := 0.192
 	for i: int in 42:
 		var big := i % 5 == 0
 		kit.box(Vector3(0.05 if big else 0.024, 0.0022, 0.0004), _at(-0.24, start + i * STEP).origin, ink)
 		if big:
 			kit.words(str(i), 0.032, _at(-0.325, start + i * STEP), ink, "serif")
+		await FloorManager.breathe(self)
 	kit.box(Vector3(0.003, 41.4 * STEP, 0.0004), _at(-0.215, start + 20.7 * STEP).origin, ink)
 	for mark: Array in MARKS:
 		var down := start + float(mark[0]) * STEP
@@ -33,6 +35,7 @@ func _ready() -> void:
 		var by_hand := int(mark[2]) == 1
 		kit.box(Vector3(0.25 if by_hand else 0.07, 0.0014, 0.0004), _at(-0.07 if by_hand else -0.16, down).origin, pencil if by_hand else ink)
 		_left(kit, mark[1], 0.045 if by_hand else 0.033, _at(0.07 if by_hand else -0.115, down), pencil if by_hand else ink, "hand" if by_hand else "serif")
+		await FloorManager.breathe(self)
 	part(kit.mesh(WellBell._paint()), Vector3.ZERO).visibility_range_end = 9.0
 	var paper := part(_paper(), Vector3(0, 0, 0.0305))
 	paper.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

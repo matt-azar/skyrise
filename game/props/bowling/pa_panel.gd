@@ -73,7 +73,7 @@ func _ready() -> void:
 		if which >= 0 and which < _sayings.size() and not _busy:
 			_announce(which))
 	_show()
-	_tell.call_deferred()
+	FloorManager.when_complete(_tell)
 
 
 func capture() -> Variant:
@@ -84,7 +84,7 @@ func restore(state: Variant) -> void:
 	on.assign(state.on)
 	_sayings.assign(state.sayings)
 	_show()
-	_tell.call_deferred()
+	FloorManager.when_complete(_tell)
 
 
 func flip(which: int, now: bool) -> void:

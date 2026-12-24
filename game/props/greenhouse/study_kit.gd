@@ -99,7 +99,7 @@ class Weld:
 		if not _tools.has(material):
 			_tools[material] = SurfaceTool.new()
 			_tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
-		_tools[material].append_from(mesh, 0, at)
+		_tools[material].append_from(Shapes.loose(mesh), 0, at)
 
 	func box(size: Vector3, at: Vector3, material: String, turn := Vector3.ZERO) -> void:
 		var mesh := BoxMesh.new()

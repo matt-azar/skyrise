@@ -628,7 +628,7 @@ func _make_card() -> void:
 	page.size = Vector2(0.222, 0.296)
 	page.material = paper
 	part(page, Vector3(0, 0.16, -0.001), lean)
-	_draw_card.call_deferred()
+	FloorManager.when_complete(_draw_card)
 
 
 func _draw_card() -> void:

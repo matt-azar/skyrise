@@ -25,12 +25,14 @@ func _ready() -> void:
 	_axis = pivot(MIDDLE)
 	_axis.rotation.z = TILT
 	_world = part(_sphere(), Vector3.ZERO, _axis)
+	await FloorManager.breathe(self)
 	_world.rotation.y = deg_to_rad(74)
 	var hoop: Array[Vector3] = []
 	for i: int in 41:
 		var angle := lerpf(-PI / 2.0, PI * 1.5, i / 40.0)
 		hoop.append(Vector3(0, sin(angle), cos(angle)) * (RADIUS + 0.011))
 	tube(hoop, 0.0022, Office80Brandt.BRASS, _axis)
+	await FloorManager.breathe(self)
 	for side: float in [-1.0, 1.0]:
 		lathe([Vector2(0.007, 0), Vector2(0.005, 0.008), Vector2(0.0025, 0.012), Vector2(0, 0.0125)], Vector3(0, side * (RADIUS + 0.008), 0), Office80Brandt.BRASS, _axis).rotation.x = 0.0 if side > 0 else PI
 	_pointer = pivot(Vector3.ZERO, _axis)

@@ -9,6 +9,7 @@ signal lights_changed(mode: StringName)
 signal fed(food: StringName)
 signal startled(at: Vector3)
 signal waves_changed(on: bool)
+signal filled
 
 const GROUP := &"tanks"
 const MODES: Array[StringName] = [&"day", &"dusk", &"moon", &"black", &"off"]
@@ -41,6 +42,7 @@ const BACKDROPS: Dictionary[String, Dictionary] = {
 
 @export var tank_id := ""
 
+var is_filled := false
 var facts: Dictionary = {}
 ## The water, in the tank's own space.
 var water := AABB()
@@ -85,8 +87,10 @@ func _ready() -> void:
 	for hollow: Dictionary in facts.get("hollows", []):
 		hollows.append(SeaLife.box(hollow))
 	_build_walls()
+	await FloorManager.breathe(self)
 	for side: String in facts.glass:
 		_build_glass(side)
+		await FloorManager.breathe(self)
 	for at: Array in facts.glow_at:
 		_add_lamp(SeaLife.vector(at))
 	var seen := VisibleOnScreenNotifier3D.new()
@@ -94,15 +98,20 @@ func _ready() -> void:
 	seen.screen_entered.connect(func() -> void: awake = true)
 	seen.screen_exited.connect(func() -> void: awake = false)
 	add_child(seen)
-	_fill()
+	await _fill()
+	await FloorManager.breathe(self)
 	_apply(_look)
+	is_filled = true
+	filled.emit()
 
 
 ## Puts in the scenery and the animals.
 func _fill() -> void:
 	Scenery.dress(self)
+	await FloorManager.breathe(self)
 	for shoal: Dictionary in facts.shoals:
 		add_child(Shoal.new(self, shoal.species, int(shoal.count)))
+		await FloorManager.breathe(self)
 	SoftLife.fill(self)
 
 

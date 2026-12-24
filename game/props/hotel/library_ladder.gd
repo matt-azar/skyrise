@@ -174,5 +174,5 @@ func _look() -> void:
 
 
 func _join(onto: ArrayMesh, piece: ArrayMesh) -> void:
-	onto.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, piece.surface_get_arrays(0))
+	onto.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, Shapes.arrays_of(piece))
 	onto.surface_set_material(onto.get_surface_count() - 1, piece.surface_get_material(0))

@@ -11,13 +11,21 @@ func _ready() -> void:
 	_tool = MuseumInsects.pen(MuseumInsects.body_material())
 	# Shelf, place, model, size, turn, name, words.
 	_scan(1, -1.35, "bursa", 1.35, Vector3(0, 0.4, 0), "Frog shell", "Bursa bufonia. The knobs grow in two straight rows, one for each pause.")
+	await FloorManager.breathe(self)
 	_scan(1, -0.45, "ecphora", 1.25, Vector3(0, -0.5, 0), "Ecphora", "From a Maryland cliff, about ten million years old. Still its own rusty brown.")
+	await FloorManager.breathe(self)
 	_scan(1, 0.45, "scallop", 1.2, Vector3(0, 0.3, 0), "Fossil scallop", "Living scallops have up to two hundred eyes, each with a mirror in it.")
+	await FloorManager.breathe(self)
 	_scan(1, 1.35, "barnacle", 1.35, Vector3(0, 0.2, 0), "Whale barnacle", "It settles on a humpback once, as a speck, and never gets off.")
+	await FloorManager.breathe(self)
 	_scan(2, -1.35, "crab", 1.4, Vector3(-0.35, 0.2, 0), "London Clay crab", "Zanthopsis. It lived when Kent was warm and had palm trees.")
+	await FloorManager.breathe(self)
 	_scan(2, -0.45, "dobson", 0.95, Vector3(0, 0.5, 0), "Dobsonfly", "Corydalus. Up to five years underwater, then about a week of this.")
+	await FloorManager.breathe(self)
 	_scan(2, 0.45, "julodis", 0.7, Vector3(-1.25, 0.3, 0), "Jewel beetle", "Julodis. The spots are tufts of waxy hair.")
+	await FloorManager.breathe(self)
 	_scan(2, 1.35, "urchin", 1.6, Vector3(0.6, 0.2, 0), "Sea urchin with spines", "Hemicidaris. Jurassic. Spines usually fall off first, so this one was buried alive.")
+	await FloorManager.breathe(self)
 	# Eggs, smallest to largest, on the top shelf.
 	var eggs: Array[Array] = [[-1.62, 0.013, "f4f0e8"], [-1.5, 0.028, "5aa0b0"], [-1.35, 0.056, "e8d8c0"], [-1.1, 0.13, "2f5a52"], [-0.44, 0.155, "efe6d0"]]
 	for egg: Array in eggs:
@@ -25,11 +33,14 @@ func _ready() -> void:
 		var at := Vector3(egg[0], SHELVES[3] + 0.012 + long * 0.5, 0.0)
 		MuseumInsects.add_blob(_tool, Transform3D(Basis.IDENTITY, at), Vector3(long * 0.78, long, long * 0.78), Color(String(egg[2])), 20, 14)
 		MuseumInsects.add_blob(_tool, Transform3D(Basis.IDENTITY, at - Vector3.UP * long * 0.5), Vector3(long * 0.62, 0.024, long * 0.62), Color("8a6a30"), 14, 4)
+		await FloorManager.breathe(self)
 	_look(Vector3(-1.32, SHELVES[3] + 0.09, 0), Vector3(0.72, 0.2, 0.2), "Eggs in order", "Hummingbird, robin, hen, emu. Next door is the ostrich.")
 	_look(Vector3(-0.44, SHELVES[3] + 0.09, 0), Vector3(0.3, 0.2, 0.2), "Ostrich egg", "It weighs about three pounds. The hummingbird's would fit inside two thousand times.")
 	_add_nautilus(Vector3(0.45, SHELVES[3] + 0.13, 0))
+	await FloorManager.breathe(self)
 	_look(Vector3(0.45, SHELVES[3] + 0.13, 0), Vector3(0.3, 0.26, 0.2), "Nautilus, cut in half", "It lives only in the last room and seals the ones behind it.")
 	_add_nest(Vector3(1.3, SHELVES[3] + 0.16, 0))
+	await FloorManager.breathe(self)
 	_look(Vector3(1.3, SHELVES[3] + 0.16, 0), Vector3(0.36, 0.3, 0.24), "Paper wasps' nest", "Chewed from a fence. You can see where the fence was painted.")
 	# The low shelf holds seeds and pods.
 	for side: float in [-1.0, 1.0]:
@@ -40,15 +51,18 @@ func _ready() -> void:
 	for i: int in 9:
 		var at := Vector3(-0.45 + (i % 3 - 1) * 0.12, SHELVES[0], (i / 3 - 1) * 0.08)
 		_add_poppy(at, random.randf_range(0.1, 0.19), random)
+		await FloorManager.breathe(self)
 	_look(Vector3(-0.45, SHELVES[0] + 0.12, 0), Vector3(0.4, 0.26, 0.24), "Poppy heads", "Each is a pepper pot. Shake one in the wind and it sows itself.")
 	for i: int in 26: # A honesty stem's silver coins.
 		var t := i / 25.0
 		var at := Vector3(0.45 + sin(i * 2.4) * 0.11 * (1.0 - t * 0.5), SHELVES[0] + 0.07 + t * 0.24, cos(i * 2.4) * 0.05)
 		MuseumInsects.add_blob(_tool, Transform3D(Basis(Vector3.UP, i * 1.1), at), Vector3(0.036, 0.044, 0.002), Color("e6e2d2"), 10, 6)
 		MuseumInsects.add_line(_tool, Vector3(0.45, at.y - 0.04, 0), at, 0.0012, Color("8a7a58"))
+		await FloorManager.breathe(self)
 	MuseumInsects.add_line(_tool, Vector3(0.45, SHELVES[0], 0), Vector3(0.45, SHELVES[0] + 0.3, 0), 0.0022, Color("8a7a58"))
 	_look(Vector3(0.45, SHELVES[0] + 0.17, 0), Vector3(0.3, 0.32, 0.2), "Honesty", "Named because it cannot hide its seeds.")
 	_add_sponge(Vector3(1.3, SHELVES[0], 0))
+	await FloorManager.breathe(self)
 	_look(Vector3(1.3, SHELVES[0] + 0.16, 0), Vector3(0.26, 0.34, 0.2), "Venus's flower basket", "A glass sponge. A pair of shrimp move in when small and grow too large to leave.")
 	part(_tool.commit(), Vector3.ZERO)
 	for x: float in [-0.9, 0.9]:

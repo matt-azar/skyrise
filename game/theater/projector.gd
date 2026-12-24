@@ -35,7 +35,7 @@ func _ready() -> void:
 	_build()
 	_hum = loop("loop_projector", Vector3(0, 1.3, 0), -6.0, 11.0)
 	Blocks.light_from_probes(self)
-	_setup.call_deferred()
+	FloorManager.when_complete(_setup)
 
 
 func _setup() -> void:

@@ -10,9 +10,14 @@ const LATIN: Array[String] = ["Mentha spicata", "Camellia sinensis", "Matricaria
 static var _meshes: Array[ArrayMesh] = []
 
 
-func _ready() -> void:
+## Grows what all copies share. See FloorManager._read.
+func prepare() -> void:
 	if _meshes.is_empty():
 		_meshes = [_mint(), _black(), _chamomile(), _blend()]
+
+
+func _ready() -> void:
+	prepare()
 	for i: int in ORDER.size():
 		var x := -0.6 + i * 0.4
 		var bush := part(_meshes[i], Vector3(x, TOP, 0))

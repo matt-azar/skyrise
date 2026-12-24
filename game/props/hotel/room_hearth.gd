@@ -46,6 +46,6 @@ func _show() -> void:
 	_light.visible = on
 	_handle.prompt = "Turn off the fire" if on else "Turn on the fire"
 	if on:
-		_hum.play.call_deferred()
+		FloorManager.when_complete(_hum.play)
 	else:
 		_hum.stop()

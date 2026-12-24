@@ -75,6 +75,6 @@ static func chalk(parent: Node3D, at: Vector3) -> MeshInstance3D:
 static func _turn(outline: Array[Vector2], material: String) -> void:
 	var piece := Shapes.lathe(PackedVector2Array(outline), Blocks.material(material), 14)
 	var tool := SurfaceTool.new()
-	tool.append_from(piece, 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3.ZERO))
+	tool.append_from(Shapes.loose(piece), 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3.ZERO))
 	tool.set_material(Blocks.material(material))
 	tool.commit(_cue)

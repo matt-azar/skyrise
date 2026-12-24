@@ -47,7 +47,7 @@ func _build_chandelier() -> void:
 		for i: int in int(tier[1]):
 			var turn := Basis(Vector3.UP, TAU * i / int(tier[1]))
 			var blade := Shapes.prism(PackedVector2Array([Vector2(-0.045, float(tier[2])), Vector2(0.045, float(tier[2])), Vector2(0.045, 0.05), Vector2(0, 0), Vector2(-0.045, 0.05)]), 0.012, null)
-			blades.append_from(blade, 0, Transform3D(turn * Basis(Vector3.RIGHT, 0.12), turn * Vector3(0, float(tier[3]), float(tier[0]))))
+			blades.append_from(Shapes.loose(blade), 0, Transform3D(turn * Basis(Vector3.RIGHT, 0.12), turn * Vector3(0, float(tier[3]), float(tier[0]))))
 	blades.set_material(_glow)
 	_shine(blades.commit(), Vector3.ZERO)
 	_shine(Shapes.sphere(Vector3.ONE * 0.2, _glow, 16), Vector3(0, -1.05, 0))

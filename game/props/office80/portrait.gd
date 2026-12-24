@@ -19,20 +19,24 @@ func _ready() -> void:
 		var long := CANVAS.x + 0.2 if side % 2 == 0 else CANVAS.y
 		var bar := part(Shapes.prism(PackedVector2Array(CUTS), long, Blocks.material("#a8843c r0.4 m0.85")), out * (CANVAS.y if side % 2 == 0 else CANVAS.x) / 2.0)
 		bar.basis = Basis(out, Vector3.BACK, out.cross(Vector3.BACK))
+		await FloorManager.breathe(self)
 	for x: float in [-1.0, 1.0]:
 		for y: float in [-1.0, 1.0]: # Leaves carved at the corners.
 			var corner := Vector3(x * (CANVAS.x / 2.0 + 0.052), y * (CANVAS.y / 2.0 + 0.052), 0.046)
 			for i: int in 5:
 				var leaf := part(Shapes.sphere(Vector3(0.026, 0.07, 0.016), Blocks.material("#b8924a r0.35 m0.85"), 12), corner + Vector3(0, 0.022, 0).rotated(Vector3.BACK, TAU * i / 5.0))
 				leaf.rotation.z = TAU * i / 5.0
+		await FloorManager.breathe(self)
 	box(Vector3(0.26, 0.034, 0.003), Vector3(0, -CANVAS.y / 2.0 - 0.052, 0.052), Office80Brandt.PLAQUE)
 	Office80Brandt.fuse(self)
+	await FloorManager.breathe(self)
 	var picture := QuadMesh.new()
 	picture.size = CANVAS
 	var paint := Office80Brandt.canvas("founder")
 	paint.normal_scale = 0.45
 	picture.material = paint
 	part(picture, Vector3(0, 0, 0.022))
+	await FloorManager.breathe(self)
 	words("CORNELIUS VESPER, FOUNDER", 0.0125, Vector3(0, -CANVAS.y / 2.0 - 0.0465, 0.0542), Office80Brandt.ENGRAVED, "serif_bold")
 	words("1851 -", 0.0105, Vector3(0, -CANVAS.y / 2.0 - 0.0605, 0.0542), Office80Brandt.ENGRAVED, "serif_bold")
 	var glow := StandardMaterial3D.new()

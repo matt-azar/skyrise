@@ -35,6 +35,8 @@ func _ready() -> void:
 		_add_tool("shots")
 	elif Args.has("bench"):
 		_add_tool("bench")
+	elif Args.has("rides"):
+		_add_tool("rides")
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if dev_mode():
@@ -73,11 +75,11 @@ func _physics_process(_delta: float) -> void:
 
 ## Writes the save. Automated runs that measure or photograph never do.
 func store() -> void:
-	if not playing or Args.has("shots") or Args.has("bench"):
+	if not playing or Args.has("shots") or Args.has("bench") or Args.has("rides"):
 		return
 	floors.capture()
 	var state := {}
-	if elevator.destination != 0 and floors.level == 0:
+	if elevator.destination != 0 and not floors.is_complete:
 		state = {"level": elevator.destination, "in_elevator": true} # Mid-ride.
 	else:
 		var at := player.global_position - Vector3.UP * Building.elevation(floors.level)
