@@ -1,0 +1,9 @@
+{
+  "lines": {
+    "radio_1": { "voice": "bm_george", "effect": "speaker", "text": "Here is the weather for the upper floors. Twenty-two, warm, with lamps. Twenty-three, quiet, turning to very quiet." },
+    "radio_2": { "voice": "bm_george", "effect": "speaker", "text": "Twenty-four, footsteps, easing toward morning. Twenty-five, fair, with a forest later." },
+    "radio_3": { "voice": "bm_george", "effect": "speaker", "text": "Above twenty-five, conditions are not available. Listeners above twenty-five are asked to write in." },
+    "radio_4": { "voice": "bm_george", "effect": "speaker", "text": "A message for the guest in the barber's chair. There is no hurry. They have gone to fetch a clean towel." },
+    "radio_5": { "voice": "bm_george", "effect": "speaker", "text": "That is the end of the weather. The weather will go on." }
+  }
+}

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/plaque.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_ce540ed9a8"]
+resource_name = "#1b130e r0.4"
+albedo_color = Color(0.105882354, 0.07450981, 0.05490196, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(8, 11)
+material = SubResource("paint_ce540ed9a8")
+add_uv2 = true
+size = Vector3(0.39999998, 0.07, 0.0039999997)
+
+[node name="HotelSafePlate" type="StaticBody3D" unique_id=240308165]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.002)
+mesh = SubResource("box_1")

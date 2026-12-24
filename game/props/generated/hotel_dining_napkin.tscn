@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/hotel/dining_napkin.gd" id="ext_1"]
+
+[node name="HotelDiningNapkin" type="StaticBody3D" unique_id=1998306922]
+script = ExtResource("ext_1")
