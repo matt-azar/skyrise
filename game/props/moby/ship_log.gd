@@ -45,7 +45,9 @@ func _ready() -> void:
 	tube([FAIRLEAD + Vector3(-0.06, -0.10, 0), FAIRLEAD + Vector3(-0.045, 0.0, 0), FAIRLEAD + Vector3(-0.03, 0.05, 0)], 0.010, "#cfc3a4 r0.5")
 	tube([FAIRLEAD + Vector3(0.06, -0.10, 0), FAIRLEAD + Vector3(0.045, 0.0, 0), FAIRLEAD + Vector3(0.03, 0.05, 0)], 0.010, "#cfc3a4 r0.5")
 	_add_glass()
-	_station = station("Heave the log", "Space: heave the log   Esc: leave", Vector3(1.0, 0.62, 0.42), REEL + Vector3(0.05, 0, -0.06), Vector3(-0.05, 1.86, -0.55), Vector3(0.08, 1.15, 0.6))
+	_station = station("Heave the log", "Space: heave the log   Esc: leave", Vector3(1.0, 0.62, 0.42), REEL + Vector3(0.05, 0, -0.06), Vector3(-0.02, 1.62, -0.46), Vector3(0.06, 0.98, 0.45))
+	_station.rotation.y = PI # A station faces whoever uses it, and they stand forward of the reel.
+	_station.view.transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO) * _station.view.transform
 	_station.field_of_view = 68.0
 	_station.pressed.connect(_press)
 	_station.began.connect(func() -> void: _tell_how())

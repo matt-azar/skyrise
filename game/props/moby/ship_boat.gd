@@ -34,13 +34,13 @@ static func make(rowing := false) -> Node3D:
 		if rowing:
 			oar.rotation = Vector3(0, 0.0 if SIDES[i] > 0 else PI, -0.12)
 		else:
-			oar.position = Vector3(-0.30 + 0.075 * i, 0.255 + 0.03 * (i % 2), -1.15 + 0.06 * i)
+			oar.position = Vector3(-0.20 + 0.075 * i, 0.255 + 0.03 * (i % 2), -1.6 + 0.06 * i)
 			oar.rotation = Vector3(0, -PI / 2.0, 0)
 	var sweep := boat.get_node(^"SteeringOar") as Node3D
 	if rowing:
 		sweep.rotation = Vector3(0, -PI / 2.0, -0.2)
 	else:
-		sweep.position = Vector3(0.14, 0.36, -1.35)
+		sweep.position = Vector3(0.04, 0.36, -1.5)
 		sweep.rotation = Vector3(0, -PI / 2.0, 0)
 	return boat
 

@@ -22,7 +22,7 @@ void vertex() {
 	p.x += sin(TIME * 0.45 + r.x * 40.0) * 0.3 + sin(TIME * 1.1 + r.z * 40.0) * 0.07;
 	p.z = clamp(p.z + cos(TIME * 0.38 + r.y * 40.0) * 0.22, low.z, high.z);
 	vec4 seen = VIEW_MATRIX * MODEL_MATRIX * vec4(p, 1.0);
-	float size = mix(0.0055, 0.0115, dice(id * 5.3)) * smoothstep(0.35, 1.2, -seen.z);
+	float size = mix(0.007, 0.015, dice(id * 5.3)) * smoothstep(0.35, 1.2, -seen.z);
 	if (outside) {
 		size *= 1.5;
 	}

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from d2614f73f0615320c6ddb53d28c169a5 as f31cb5404c662a0eae95a56be99fa5f2
+; built from 7bbfdffbf278af5354bcb7b48bf4770e as f31cb5404c662a0eae95a56be99fa5f2
 
 [ext_resource type="PackedScene" path="res://art/models/moby_ship/mast_fore.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/moby_ship/mast_main.glb" id="ext_2"]

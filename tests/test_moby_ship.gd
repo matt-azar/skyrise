@@ -42,7 +42,8 @@ func test_moby_ship_helm_and_needle() -> void:
 	equal(helm.point_name(helm.reading()), "East", "the new needle")
 	equal(ship().memory.get("ship_needle"), true, "kept in the ship's memory")
 	await press(&"leave")
-	await settle()
+	await get_tree().create_timer(1.0).timeout
+	check(game.player.station == null, "still at the binnacle")
 	# Then steer.
 	await stand(helm, Vector3(1.3, 0, 0.75))
 	var steer := helm.get_node(^"Station") as PropStation
@@ -129,10 +130,11 @@ func test_moby_ship_lamps_pins_and_peleg() -> void:
 	await stand_on(2, 7.0, 6.8)
 	await use(pins.find_children("*", "Interactable", true, false)[0] as Interactable, "the teeth")
 	check("halyard" in Captions.showing(self), "nothing said of the line")
-	var wigwam := await _prop("ShipWigwam")
+	var wigwam := await enter("ShipWigwam", 2)
 	await stand(wigwam, Vector3(1.0, 0, 0))
 	await use(wigwam.get_node(^"Seat1") as Interactable, "Captain Peleg's chair")
-	check(game.player.station != null or game.player.global_position.distance_to(wigwam.global_position) < 0.8, "not in the chair")
+	check(game.player.seat != null, "not in the chair")
+	game.player.stand()
 
 
 func test_moby_ship_sails_boat_and_something_white() -> void:

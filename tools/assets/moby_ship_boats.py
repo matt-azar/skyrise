@@ -45,6 +45,13 @@ def shell(out=0.0, n=29, k=11):
     return t, p
 
 
+def inner(z, y):
+    """Half her width inside the planking at a height, so that nothing in her pokes through."""
+    _, p = shell(-0.012)
+    rows = np.array([[np.interp(y, r[:, 1], r[:, 2]), np.interp(y, r[:, 1], r[:, 0])] for r in p[:, 10:]])
+    return float(np.interp(z, rows[:, 0], rows[:, 1]))
+
+
 def hull():
     m = Mesh()
     t, p = shell(0.012)
@@ -62,7 +69,7 @@ def hull():
         side = 1 if s else -1
         rail = np.array([a[s] for a in p])
         m.tube(rail + (0, 0.004, 0), 0.026, "6d5c48", sides=6, flat=1.3)
-        rise = np.array([[side * wide(a) * 0.93, 0.175 + 0.04 * a * a, a * LONG] for a in np.linspace(-0.72, 0.62, 13)])
+        rise = np.array([[side * (inner(a * LONG, 0.17) - 0.018), 0.17, a * LONG] for a in np.linspace(-0.72, 0.62, 13)])
         m.tube(rise, 0.017, WOOD, sides=5)
     for z in np.arange(-2.9, 2.95, 0.34):
         a = z / LONG
@@ -114,10 +121,10 @@ def lock(z, s):
 def thwarts():
     m = Mesh()
     for z in THWARTS:
-        w = float(wide(z / LONG)) * 1.86
+        w = 2 * min(inner(z - 0.1, 0.19), inner(z + 0.1, 0.19)) - 0.01
         m.box((w, 0.032, 0.21), (0, 0.205, z), "9b8a6d")
         for x in (-1, 1):
-            m.box((0.05, 0.13, 0.17), (x * w * 0.44, 0.275, z), "6d5c48")
+            m.box((0.05, 0.13, 0.17), (x * (w / 2 - 0.03), 0.275, z), "6d5c48")
     return m
 
 
@@ -221,10 +228,10 @@ def compass():
 def rest():
     """The crotch that holds the live irons, beside the bow."""
     m = Mesh()
-    y = float(gunwale(-0.6))
-    m.tube([(0.52, y - 0.1, -2.15), (0.52, y + 0.32, -2.15)], 0.017, "5b4c3a", sides=6)
+    y = float(gunwale(-0.42))
+    m.tube([(0.50, y - 0.1, -1.5), (0.50, y + 0.32, -1.5)], 0.017, "5b4c3a", sides=6)
     for h in (0.14, 0.30):
-        m.tube(smooth([(0.44, y + h + 0.06, -2.15), (0.52, y + h, -2.15), (0.60, y + h + 0.06, -2.15)], 3), 0.012, "5b4c3a", sides=5)
+        m.tube(smooth([(0.42, y + h + 0.06, -1.5), (0.50, y + h, -1.5), (0.58, y + h + 0.06, -1.5)], 3), 0.012, "5b4c3a", sides=5)
     return m
 
 
@@ -232,12 +239,12 @@ def main():
     fixed = hull()
     fixed.placed(thwarts())
     fixed.placed(rest())
-    y = float(gunwale(-0.6))
+    y = float(gunwale(-0.42))
     parts = {"Hull": (fixed, (0, 0, 0)), "Line": (line(), (0, 0, 0)),
              "TubLarge": (tub(0.29, 0.40, 8), (0, -0.05, 0.80)), "TubSmall": (tub(0.21, 0.32, 6), (0.0, -0.05, 1.58)),
-             "Harpoon1": (harpoon(), (0.52, y + 0.165, -2.35)), "Harpoon2": (harpoon(), (0.52, y + 0.325, -2.35)),
-             "Lance1": (harpoon(True), (-0.42, 0.30, -1.3)), "Lance2": (harpoon(True), (-0.36, 0.33, -1.1)),
-             "Mast": (mast(), (0.42, 0.30, 0.1)), "Keg": (keg(0.13, 0.32), (0.3, 0.18, 2.12)), "Piggin": (piggin(), (-0.28, 0.18, 1.98)),
+             "Harpoon1": (harpoon(), (0.50, y + 0.165, -1.35)), "Harpoon2": (harpoon(), (0.50, y + 0.325, -1.35)),
+             "Lance1": (harpoon(True), (-0.31, 0.27, -0.6)), "Lance2": (harpoon(True), (-0.25, 0.30, -0.5)),
+             "Mast": (mast(), (0.33, 0.30, 0.0)), "Keg": (keg(0.13, 0.32), (0.3, 0.18, 2.12)), "Piggin": (piggin(), (-0.28, 0.18, 1.98)),
              "Compass": (compass(), (0.0, 0.18, 2.2))}
     long = [4.3, 4.9, 5.3, 4.9, 4.3]
     for i in range(5):
@@ -254,6 +261,6 @@ def main():
             continue
         still.placed(mesh, at)
     for i in range(5): # Oars stowed fore and aft on the thwarts
-        still.placed(oar(long[i]), (-0.30 + 0.075 * i, 0.255 + 0.03 * (i % 2), -1.15 + 0.06 * i), turn(0, -90))
-    still.placed(oar(6.4, 1.7, 1.3), (0.14, 0.36, -1.35), turn(0, -90))
+        still.placed(oar(long[i]), (-0.20 + 0.075 * i, 0.255 + 0.03 * (i % 2), -1.6 + 0.06 * i), turn(0, -90))
+    still.placed(oar(6.4, 1.7, 1.3), (0.04, 0.36, -1.5), turn(0, -90))
     write("moby_ship", "boat_still", {"Boat": still}, bake=3)

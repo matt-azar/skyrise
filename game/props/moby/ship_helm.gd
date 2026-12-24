@@ -88,12 +88,12 @@ func _ready() -> void:
 	_add_lamp()
 
 	_steer = station("Take the helm", "Left and right: the tiller   Esc: leave", Vector3(0.75, 0.40, 0.42), Vector3(1.75, 0.98, 0),
-			Vector3(1.52, 1.62, 0.46), Vector3(BOWL.x + 0.15, 1.05, -0.02))
-	_steer.field_of_view = 62.0
+			Vector3(1.72, 1.60, 0.42), Vector3(BOWL.x + 0.15, 1.10, 0.02))
+	_steer.field_of_view = 58.0
 	_steer.began.connect(_take)
 	_steer.finished.connect(_let_go)
 	_look = station("Look into the binnacle", "", Vector3(0.44, 0.34, 0.60), BOWL + Vector3(0.02, 0.06, 0), BOWL + Vector3(-0.30, 0.52, 0.0), BOWL + Vector3(0.015, 0, 0))
-	_look.field_of_view = 50.0
+	_look.field_of_view = 38.0
 	_look.name = "Binnacle"
 	_look.began.connect(_peer)
 	_look.finished.connect(func() -> void: _rod.visible = false)

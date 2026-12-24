@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 9afb70a323b04f33903ef41da4780b47 as 04fb708e28de11145cebb4eb726b139b
+; built from 258dd8cd614e8bcf2ca8b4851386df05 as 04fb708e28de11145cebb4eb726b139b
 
 [ext_resource type="PackedScene" path="res://art/models/moby_ship/wigwam.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

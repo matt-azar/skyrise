@@ -92,7 +92,7 @@ void fragment() {
 			vec3 to = lamps[i].xyz - p;
 			float near = length(to);
 			float hit = max(dot(r, to / near), 0.0);
-			shine += vec3(1.0, 0.56, 0.22) * (pow(hit, 700.0) * 5.0 + pow(hit, 60.0) * 0.05) * lamps[i].w * (0.25 + mirror * 2.0);
+			shine += vec3(1.0, 0.56, 0.22) * (pow(hit, 900.0) * 3.6 + pow(hit, 90.0) * 0.03) * lamps[i].w * (0.25 + mirror * 2.0);
 		}
 	}
 	vec3 body = vec3(0.006, 0.017, 0.015);
@@ -104,7 +104,7 @@ void fragment() {
 		float wide = mix(1.15, 0.32, smoothstep(-1.2, 4.6, -d.x));
 		float fluke = exp(-pow((d.x + 4.7) / 0.35, 2.0)) * exp(-pow(d.y / 1.0, 4.0));
 		float form = exp(-pow(max(abs(d.x) - 1.4, 0.0) / 2.6, 2.0) * 2.2) * exp(-pow(d.y / wide, 2.0) * 1.6);
-		body = mix(body, vec3(0.30, 0.37, 0.35), clamp(max(form, fluke * 0.6), 0.0, 1.0) * pale.w);
+		body = mix(body, vec3(0.50, 0.58, 0.55), clamp(max(form, fluke * 0.6), 0.0, 1.0) * pale.w);
 	}
 	// Snowflakes land, and are gone.
 	if (far < 9.0) {

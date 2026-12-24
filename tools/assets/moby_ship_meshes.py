@@ -23,7 +23,7 @@ RAIL = 1.05
 GANGWAY = (-9.0, -7.4) # On the port side, -z
 TAR, WALE, SPAR, BLEACHED, OLD = "2c2925", "201d1b", "8f7c62", "a3957f", "6d5c48"
 HEMP, TARRED, BONE, IRON, BRASS = "93805c", "3a3024", "cfc3a4", "2b2c2e", "8c7038"
-ICE = "e9eef4"
+ICE = "d3dbe4"
 rng = np.random.default_rng(1851)
 
 
@@ -154,7 +154,7 @@ def hull():
     for x in GANGWAY:
         at = side(np.array([x]), -1, 0.07, 0.0)[0]
         m.box((0.16, RAIL + 0.16, 0.38), (at[0] + (-0.08 if x == GANGWAY[0] else 0.08), (RAIL + 0.16) / 2, at[2]), "5f5140")
-        m.ball(0.085, (at[0] + (-0.08 if x == GANGWAY[0] else 0.08), RAIL + 0.23, at[2]), BONE)
+        m.ball(0.085, (at[0] + (-0.08 if x == GANGWAY[0] else 0.08), RAIL + 0.23, at[2]), BONE, sides=18)
     transom(m, rows)
     stem(m)
     return m
@@ -249,16 +249,19 @@ def transom(m, rows):
         return 0.16 * (1 - q ** 2)
 
     p = np.array([[(e[0] - bulge(q), e[1], e[2] * q) for q in across] for e in edge])
-    m.grid(p, weather(p, TAR, 2), "planks", np.dstack([p[..., 2], p[..., 1]]), flip=False)
+    m.grid(p, weather(p, TAR, 2), "planks", np.dstack([p[..., 2], p[..., 1]]), flip=True)
     # Taffrail: a carved board that rises to the middle
     top = edge[-1]
     board = np.array([[(top[0] - bulge(q) - 0.02, top[1] + h * (0.10 + 0.26 * (1 - q ** 2) ** 1.5), top[2] * q) for q in across] for h in (0, 1)])
-    for off, flip in ((0.0, False), (0.12, True)):
+    for off, flip in ((0.0, True), (0.12, False)):
         m.grid(board + (off, 0, 0), "3a332b", uv=np.dstack([board[..., 2], board[..., 1] * 2]), flip=flip)
     cap = np.array([board[1] + (-0.03, 0, 0), board[1] + (0.15, 0, 0)])
     m.grid(np.array([cap[0], cap[0] + (0, 0.05, 0), cap[1] + (0, 0.05, 0), cap[1]]), OLD, uv=np.dstack([np.tile(cap[0][:, 2], (4, 1)), np.tile([[0], [0.1], [0.5], [0.6]], (1, 15))]))
-    inside = np.array([[(STERN + 0.10 - 0.26 * y, y, e * float(half(STERN)) * q) for q in across] for y, e in ((0.0, 1.0), (0.6, 1.0), (1.25, 1.0))])
-    m.grid(inside, "7e7564", "planks", np.dstack([inside[..., 2], inside[..., 1]]), flip=True)
+    inside = np.array([[(STERN + 0.10 - 0.26 * y, y, e * float(half(STERN)) * q) for q in across] for y, e in ((0.0, 1.0), (0.6, 1.0), (top[1] + 0.01, 1.0))])
+    m.grid(inside, "7e7564", "planks", np.dstack([inside[..., 2], inside[..., 1]]), flip=False)
+    shelf = np.array([inside[-1], board[0] + (0.12, 0, 0)])
+    shelf[..., 1] = top[1] + 0.01
+    m.grid(shelf, OLD, uv=np.dstack([shelf[..., 2], shelf[..., 0]]))
     # Moldings around the name, and a carved whale over it
     for y in (0.16, 0.86):
         e = side(x, 1, tilt(y), y)[0]
@@ -279,7 +282,7 @@ def whale(m, at, long):
     p = np.array(outline) * long
     mid = np.array([(x, np.interp(x, [-0.5 * long, 0.4 * long, 0.53 * long], [0.07 * long, 0.045 * long, 0.07 * long])) for x in p[:, 0]])
     rows = np.array([[(at[0] + d, at[1] + q[1], at[2] + q[0]) for q in mid + (p - mid) * k] for k, d in ((1.0, 0.03), (1.0, -0.005), (0.72, -0.028), (0.0, -0.034))])
-    m.grid(rows, BONE, "plain", closed=True, flip=True)
+    m.grid(rows, BONE, "plain", closed=True)
     m.ball(0.012, (at[0] - 0.03, at[1] + 0.045 * long, at[2] - 0.27 * long), "2a2520", sides=6)
 
 
@@ -777,7 +780,7 @@ def plank():
         m.box((0.92, 0.07, 0.09), p + (0, -0.09, 0), "5b4c3a", basis=basis)
         for s in (-1, 1):
             m.tube([p + (s * 0.43, -0.12, 0), p + (s * 0.43, 0.95, 0)], 0.022, "71624e", sides=7)
-            m.ball(0.032, p + (s * 0.43, 0.97, 0), BONE, sides=8)
+            m.ball(0.032, p + (s * 0.43, 0.97, 0), BONE, sides=14)
     for s in (-1, 1):
         for h in (0.5, 0.9):
             ks = np.linspace(0.06, 0.95, 13)[::3]
@@ -833,7 +836,7 @@ def quay():
         ring = side(np.array([c]), -1, 0.13, 0)[0]
         m.box((0.34, 0.1, 0.12), (ring[0], end[1] + 0.02, ring[2]), IRON, "plain", facing(c, -1))
     # Fenders between her and the wharf
-    for x in (-11.8, -5.2, -1.2, 6.2):
+    for x in (-11.8, -6.5, -1.2, 6.2):
         p = side(np.array([x]), -1, 0.46, 0)[0]
         m.lathe([(0, -0.95), (0.09, -0.93), (0.13, -0.8), (0.13, -0.25), (0.09, -0.12), (0, -0.1)], (p[0], 0, p[2]), "6b5a40", "rope", 10, sharp=60)
         for y in (-0.75, -0.52, -0.3):
@@ -890,7 +893,7 @@ def davits():
             head = up + 1.85
             path = smooth([(x + d, -0.35, foot + s * 0.08), (x + d, 1.2, foot + s * 0.02), (x + d, head - 0.35, foot + s * 0.06), (x + d, head, foot + s * 0.42), (x + d, head + 0.05, z)], 5)
             m.tube(path, np.linspace(0.085, 0.06, len(path)), "4f4234", sides=8)
-            m.ball(0.075, path[-1], BONE, sides=8)
+            m.ball(0.075, path[-1], BONE, sides=14)
             for k in (-0.03, 0.0, 0.03):
                 m.rope((x + d + k, head - 0.02, z), (x + d + k, up + 0.75, z), 0.009, HEMP, sides=4)
             block(m, (x + d, head - 0.1, z), 1.25)
@@ -921,11 +924,12 @@ def wigwam():
         w = np.interp(np.arange(len(pts)), [0, 10, 15, 20], [0.17, 0.12, 0.05, 0.03])
         across = np.array([-sa, 0, ca])
         out = np.array([ca, 0.35, sa]) * 0.012
-        shade = "%02x%02x%02x" % tuple(int(v * rng.uniform(0.8, 1.25)) for v in (46, 43, 42))
-        q = np.array([[p - across * v, p + out, p + across * v] for p, v in zip(pts, w)])
+        light = rng.uniform(0.75, 1.3)
+        shade = "%02x%02x%02x" % tuple(int(v * light) for v in (74, 70, 67))
+        q = np.array([[p - across * v, p + out * 1.6, p + across * v] for p, v in zip(pts, w)])
         m.grid(q, shade, "grain")
-        m.grid(q - out * 1.6, "2c2725", "grain", flip=True)
-    for y, r in ((0.55, 1.035), (1.15, 0.87), (1.75, 0.60), (2.3, 0.33)):
+        m.grid(q - out * 1.2, "3d3733", "grain", flip=True)
+    for y, r in ((0.55, 1.095), (1.15, 0.935), (1.75, 0.665), (2.3, 0.375)):
         q = np.radians(np.linspace(38, 322, 25))
         m.tube(np.stack([r * np.cos(q), np.full(25, y) + 0.01 * np.sin(q * 9), r * np.sin(q)], 1), 0.018, HEMP, "rope", 5)
     for k in range(60): # "loose hairy fibres waved to and fro like the top-knot"
@@ -995,7 +999,7 @@ def binnacle():
     m = Mesh()
     for z in (-0.24, 0.24):
         m.lathe([(0.075, 0), (0.075, 0.08), (0.045, 0.12), (0.055, 0.3), (0.035, 0.42), (0.055, 0.6), (0.04, 0.72), (0.05, 0.95), (0.03, 1.0), (0.05, 1.06), (0, 1.1)], (0, 0, z), "5a4430", sides=12, sharp=60)
-        m.ball(0.045, (0, 1.12, z), BONE, sides=10)
+        m.ball(0.045, (0, 1.12, z), BONE, sides=18)
     m.box((0.34, 0.07, 0.68), (0, 0.035, 0), "4a3b2c")
     m.box((0.30, 0.035, 0.44), (0, 0.55, 0), "5a4430")
     m.box((0.05, 0.06, 0.44), (0, 0.24, 0), "4a3b2c")

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 40a4460e1bc0c9bc2df265a0c7e700f6 as a1ab2bb7934133ca9eef15bb0d9a3f57
+; built from 6cc846bf71d88fc006dfbe1b92a257d4 as a1ab2bb7934133ca9eef15bb0d9a3f57
 
 [ext_resource type="PackedScene" path="res://art/models/moby_ship/davits.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moby/ship_boats.gd" id="ext_2"]

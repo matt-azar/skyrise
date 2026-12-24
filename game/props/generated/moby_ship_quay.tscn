@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from def300947812656ea5230a3d042d309b as db65dc0bf114bdac0212b229cc1f38aa
+; built from e865dfd29a79527b5443dce0318e42f9 as db65dc0bf114bdac0212b229cc1f38aa
 
 [ext_resource type="PackedScene" path="res://art/models/moby_ship/quay.glb" id="ext_1"]
 

@@ -89,7 +89,7 @@ def on_rail(x, s, out=0.07, up=0.07):
 def place():
     here = lambda id, kind, x=0, z=0, yaw=0, y=None, **k: P(id, "moby_ship_" + kind, x, MID + z, yaw, y, **k)
     items = [here("ship_" + k, k) for k in ("hull", "spars", "quay", "davits", "sails", "water", "name", "air")]
-    items += [here("ship_wigwam", "wigwam", -8.0, 1.55), here("ship_helm", "helm", -16.45), here("ship_bell", "bell", AT["mizzen"] + 0.2),
+    items += [here("ship_wigwam", "wigwam", -8.0, 1.80), here("ship_helm", "helm", -16.45), here("ship_bell", "bell", AT["mizzen"] + 0.2),
               here("ship_log", "log", -16.72, 1.75, -90)]
     for i, (x, s, first) in enumerate(((7.0, -1, 0), (-0.35, 1, 2), (-12.0, -1, 4), (6.4, 1, 6))):
         px, pz, y = on_rail(x, s)
@@ -97,8 +97,8 @@ def place():
     for i, (x, s, shines) in enumerate(((-6.95, -1, True), (-13.4, 1, False), (2.4, 1, False), (9.3, -1, False))):
         px, pz, y = on_rail(x, s)
         items.append(here(f"ship_lamp_rail_{i + 1}", "lamp", px, pz, -90 if s < 0 else 90, y - 0.01, shines=shines))
-    items += [here("ship_lamp_companion", "lamp", -5.3, 0, 0, 3.72, hung="line", line=1.15), here("ship_lamp_bow", "lamp", 11.6, 0, 0, 3.72, hung="line", line=1.1, shines=True),
-              here("ship_lamp_stern", "lamp", -17.58, 0.55, 0, 1.63, hung="crook")]
+    items += [here("ship_lamp_companion", "lamp", -5.3, 0, 0, 3.72, hung="line", line=1.15), here("ship_lamp_bow", "lamp", 11.6, 0, 0, 3.72, hung="line", line=1.1),
+              here("ship_lamp_stern", "lamp", -17.58, 0.55, 0, 1.63, hung="crook", shines=True)]
     return {"props": on(WHARF, *items), "lights": lights()}
 
 
@@ -120,5 +120,5 @@ VIEWS = [
     V("deck_aft", 55, 11.5, 1.67, 9.0, 90, 4), V("deck_fore", 55, -13.0, 1.67, 11.0, 290, 6),
     V("side", 55, -9.8, 1.67, 3.6, 215, -12), V("boats", 55, 0.5, 1.67, 11.2, 200, -14), V("gallery_west", 56, -17, 1.67, 2.6, 240, -14),
     V("stern", 55, -19.0, 1.67, 3.4, 205, -14), V("wigwam", 55, -4.0, 1.67, 12.3, 70, 0), V("helm_place", 55, -13.0, 1.67, 10.6, 60, -12),
-    use("steer", "ShipHelm", "Station"), use("compass", "ShipHelm", "Binnacle"), use("log", "ShipLog", "Station"),
+    V("name", 55, -19.2, 1.67, 7.5, 230, -10), V("deck_up", 55, -4.5, 1.67, 7.2, 245, 32), use("steer", "ShipHelm", "Station"), use("compass", "ShipHelm", "Binnacle"), use("log", "ShipLog", "Station"),
 ]
