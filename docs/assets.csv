@@ -76,7 +76,7 @@ art/sounds/loop_city_far.ogg,night-after-rain-s0621,https://bigsoundbank.com/nig
 art/sounds/loop_elevator.ogg,elevator-6-floors-s1712,https://bigsoundbank.com/elevator-6-floors-s1712.html,Joseph SARDIN,CC0
 art/sounds/loop_film_tail.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_pour.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_projector.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_ventilation.ogg,ventilation-2-s0174,https://bigsoundbank.com/ventilation-2-s0174.html,Joseph SARDIN,CC0
 art/sounds/loop_warmer.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/page.ogg,RPG sounds: bookFlip2,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
@@ -1670,18 +1670,18 @@ art/film/tv_earth.ogv,"27 s cut from Air Force Global Weather Central (1971, TF 
 art/film/tv_airmail.ogv,"23 s cut from Watching the Weather Above (1925, National Archives 33-262), silent",https://archive.org/details/33-262-r1,U.S. Department of Agriculture,Public domain (work of the U.S. government; published before 1931)
 art/textures/tv_tape_labels.png,"Spine labels for the tape library, drawn by tools/assets/tv_tape_labels.py",Made for Skyrise,Skyrise,Own work
 art/voices/tv_tapes/,"Tape, note and console lines, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_tv_roll.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_tv_servo.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_tv_snow.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/loop_tv_tape.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_anthem.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_clunk.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_cup.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_knife.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_plug.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_putt.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_thread.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
-art/sounds/tv_wind.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_roll.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_servo.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_snow.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_tape.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_anthem.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_clunk.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_cup.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_knife.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_plug.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_putt.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_thread.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_wind.ogg,Synthesized by tools/audio/tv_tapes.py,Made for Skyrise,Skyrise,Own work
 art/textures/tv_posters.png,"Posters for Vesper shows, drawn by tools/assets/tv_posters.py",Made for Skyrise,Skyrise,Own work
 art/sounds/tv_attic_*.ogg,Made by tools/audio/tv_attic.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_tv_attic_*.ogg,Made by tools/audio/tv_attic.py,Made for Skyrise,Skyrise,Own work
@@ -1731,7 +1731,6 @@ art/pictures/white_room/music.jpg,"Music and Dance, 1740s",https://clevelandart.
 art/pictures/white_room/see_saw.jpg,"The See-Saw, c. 1723–27",https://clevelandart.org/art/1948.176.4,Nicolas Lancret,CC0
 art/pictures/white_room/swing.jpg,"The Swing, c. 1723–27, with the ropes left out",https://clevelandart.org/art/1948.176.5,Nicolas Lancret,CC0
 art/pictures/white_room/vineyard.jpg,"The Vineyard, c. 1723–27",https://clevelandart.org/art/1948.176.3,Nicolas Lancret,CC0
-art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_white_room_behind_cutlery.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_white_room_behind_program.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_white_room_behind_waltz.ogg,"The first waltz of The Blue Danube (1866), played by tools/audio/white_room_behind.py",Made for Skyrise,Johann Strauss II; arranged for Skyrise,"Own work (public domain composition, published 1867)"
@@ -1781,3 +1780,21 @@ art/sounds/white_room_suite_cane.ogg,"A cane on the floor, made by tools/audio/w
 art/sounds/white_room_suite_tip.ogg,"A wine glass rocking and rolling, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
 art/textures/white_room_attempts/dust.png,Footprints in dust drawn by tools/white_room/attempts_dust.py,Made for Skyrise,Skyrise,Own work
 art/white_room_behind/*.jpg,"The makers' plans, questions and labels, drawn by tools/assets/white_room_behind.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_paving/,cobblestone_floor_08,https://polyhaven.com/a/cobblestone_floor_08,Rob Tuytel,CC0
+art/textures/rome_plaster/,red_plaster_weathered,https://polyhaven.com/a/red_plaster_weathered,Amal Kumar,CC0
+art/textures/rome_mosaic/,marble_mosaic_tiles,https://polyhaven.com/a/marble_mosaic_tiles,Amal Kumar,CC0
+art/textures/rome_roof/,clay_roof_tiles_02,https://polyhaven.com/a/clay_roof_tiles_02,Amal Kumar,CC0
+art/textures/rome_earth/,dirt_floor,https://polyhaven.com/a/dirt_floor,eye-candy.xyz,CC0
+art/textures/rome_grass/,withered_grass,https://polyhaven.com/a/withered_grass,Charlotte Baglioni,CC0
+art/textures/rome_blocks/,large_sandstone_blocks_01,https://polyhaven.com/a/large_sandstone_blocks_01,Rob Tuytel,CC0
+art/models/lion_head/,lion_head,https://polyhaven.com/a/lion_head,Tina,CC0
+art/models/bull_head/,bull_head,https://polyhaven.com/a/bull_head,Tina,CC0
+art/models/ornate_medieval_dagger/,ornate_medieval_dagger,https://polyhaven.com/a/ornate_medieval_dagger,Sofia Pahaoja,CC0
+art/models/brass_goblets/,brass_goblets,https://polyhaven.com/a/brass_goblets,Tina,CC0
+art/models/brass_vase_02/,brass_vase_02,https://polyhaven.com/a/brass_vase_02,Rico Cilliers,CC0
+art/models/ceramic_vase_02/,ceramic_vase_02,https://polyhaven.com/a/ceramic_vase_02,James Ray Cock,CC0
+art/models/ceramic_vase_04/,ceramic_vase_04,https://polyhaven.com/a/ceramic_vase_04,James Ray Cock,CC0
+art/models/folding_wooden_stool/,folding_wooden_stool,https://polyhaven.com/a/folding_wooden_stool,Ulan Cabanilla,CC0
+art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
+art/models/treasure_chest/,treasure_chest,https://polyhaven.com/a/treasure_chest,Rico Cilliers,CC0
+art/models/stone_fire_pit/,stone_fire_pit,https://polyhaven.com/a/stone_fire_pit,Sebastian Platen,CC0

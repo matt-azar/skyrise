@@ -15,7 +15,8 @@
     "office": "Corporate Office",
     "radio": "Halflight Radio",
     "greenhouse": "Conservatory",
-    "amusement_park": "Amusement Park"
+    "amusement_park": "Amusement Park",
+    "julius_caesar": "Julius Caesar"
   },
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
