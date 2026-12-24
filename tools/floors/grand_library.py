@@ -35,7 +35,7 @@ rooms = on(LOW,
 
 
 def inner(level, top):
-    n, south, west = (f"walls_{level}", *(([door_gap("hall_to_passage", 13)], [door_gap("stacks_to_passage", 2.6)]) if level == 28 else ([door_gap("study_to_gallery", 3)], None)))
+    n, south, west = (f"walls_{level}", *(([door_gap("hall_to_passage", 13)], [door_gap("stacks_to_passage", 0.7)]) if level == 28 else ([door_gap("study_to_gallery", 3)], None)))
     return [
         wall(f"core_south_{level}", [-8, 1.3], [8, 1.3], STONE, sorted([gap("elevator", 8, 1.2, 2.2), *south], key=lambda q: q["at"]), height=top),
         wall(f"core_west_{level}", [-8, -5], [-8, 1.3], BRICK, west, height=top), wall(f"core_east_{level}", [8, -5], [8, 1.3], STONE, height=top), wall(f"core_north_{level}", [-8, -5], [8, -5], OAK_DARK if level == 28 else PLASTER, height=top),
