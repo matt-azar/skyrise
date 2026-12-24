@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdxd7487vcvek"
-path="res://.godot/imported/arm.jpg-c43ef0a69f619393921d78c24a86cf65.ctex"
+path.s3tc="res://.godot/imported/arm.jpg-c43ef0a69f619393921d78c24a86cf65.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_siding/arm.jpg"
-dest_files=["res://.godot/imported/arm.jpg-c43ef0a69f619393921d78c24a86cf65.ctex"]
+dest_files=["res://.godot/imported/arm.jpg-c43ef0a69f619393921d78c24a86cf65.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcejye4jvl5pj"
-path="res://.godot/imported/normal.jpg-1ea45849465b90d4e7b5a729ea9969c1.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-1ea45849465b90d4e7b5a729ea9969c1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_concrete/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-1ea45849465b90d4e7b5a729ea9969c1.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-1ea45849465b90d4e7b5a729ea9969c1.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://comtq7v3x2gor"
-path="res://.godot/imported/normal.jpg-e7d1599ddbdf570255fbd715b62a67d7.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-e7d1599ddbdf570255fbd715b62a67d7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_siding/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-e7d1599ddbdf570255fbd715b62a67d7.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-e7d1599ddbdf570255fbd715b62a67d7.s3tc.ctex"]
 
 [params]
 

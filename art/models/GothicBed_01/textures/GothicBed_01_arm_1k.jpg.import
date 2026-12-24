@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i5jx82hpp2tj"
-path="res://.godot/imported/GothicBed_01_arm_1k.jpg-6bfeaf417503e44f52c4a292ef8b9edf.ctex"
+path.s3tc="res://.godot/imported/GothicBed_01_arm_1k.jpg-6bfeaf417503e44f52c4a292ef8b9edf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/GothicBed_01/textures/GothicBed_01_arm_1k.jpg"
-dest_files=["res://.godot/imported/GothicBed_01_arm_1k.jpg-6bfeaf417503e44f52c4a292ef8b9edf.ctex"]
+dest_files=["res://.godot/imported/GothicBed_01_arm_1k.jpg-6bfeaf417503e44f52c4a292ef8b9edf.s3tc.ctex"]
 
 [params]
 
