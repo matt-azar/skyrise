@@ -1803,3 +1803,6 @@ art/sounds/*rome_*.ogg,"Thunder and fire made by tools/audio/rome.py",Made for S
 data/julius_caesar/play.json,"Julius Caesar, cut into scenes by tools/rome/play.py",https://www.gutenberg.org/ebooks/1522,William Shakespeare,Public domain
 art/voices/rome_forum*/,"The speeches over Caesar and the citizens' answers, spoken by tools/audio/voices.py with Kokoro voices",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_forum_*.ogg,"The Forum's crowd, footsteps, water and bell made by tools/audio/rome_forum.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_street_cat/,"A sleeping cat made by tools/rome/street_cat.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_street_*.ogg,"Sounds of the street in Rome made by tools/audio/rome_street.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_street/,"Lines from Julius Caesar and one of our own, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
