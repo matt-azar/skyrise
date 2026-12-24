@@ -1,0 +1,353 @@
+{
+  "tuesdays": [
+    {
+      "bar": "G4:3 Bb4 D5:4",
+      "note": "Began."
+    },
+    {
+      "bar": "C5:3 Bb4 Ab4:2 F4:2",
+      "note": "Slower."
+    },
+    {
+      "bar": "Bb4:3 D5 F5:4",
+      "note": "Too many notes. There are three."
+    },
+    {
+      "bar": "E5:3 D5 Db5:2 Bb4:2",
+      "note": "Now it is sad. Leave it."
+    },
+    {
+      "bar": "C5:3 Ab4 F4:4",
+      "note": "The same, a step down, like stairs in the dark."
+    },
+    {
+      "bar": "B4:3 Ab4 F4:4",
+      "note": "Ellery played this wrong and it was better. Kept it."
+    },
+    {
+      "bar": "G4:3 Bb4 E4:4",
+      "note": "Rain. Wrote one bar."
+    },
+    {
+      "bar": "F4:3 G4 F4:2 r:2",
+      "note": "It wants to rest here. Let it."
+    },
+    {
+      "bar": "G4:3 Bb4 D5:4",
+      "note": "She was humming when I came in. I wrote down what she hummed."
+    },
+    {
+      "bar": "C5:3 Bb4 Ab4:2 F4:2",
+      "note": "The clarinet can have this one."
+    },
+    {
+      "bar": "Bb4:3 D5 F5:4",
+      "note": "Went to bed with it. Got up with it."
+    },
+    {
+      "bar": "E5:3 D5 Db5:2 Bb4:2",
+      "note": "Gus asked what it is for."
+    },
+    {
+      "bar": "C5:3 Ab4 F4:4",
+      "note": "Nothing rhymes with it. Good. No words, then."
+    },
+    {
+      "bar": "B4:3 Ab4 F4:4",
+      "note": "Mrs. T. heard it through the wall and burned a waffle."
+    },
+    {
+      "bar": "G4:3 Bb4 E4:4",
+      "note": "Not in A. Never in A."
+    },
+    {
+      "bar": "F4:3 G4 F4:2 r:2",
+      "note": "Halfway. Coffee."
+    },
+    {
+      "bar": "Eb5:3 C5 G5:4",
+      "note": "A bridge. Everything a bit nearer the ceiling."
+    },
+    {
+      "bar": "F5:3 Eb5 B4:4",
+      "note": "Higher. Trumpet, if he comes."
+    },
+    {
+      "bar": "D5:3 Bb4 F5:4",
+      "note": "Teddy came! Then he left."
+    },
+    {
+      "bar": "E5:2 Db5:2 Bb4:4",
+      "note": "This is the note. I don't know what it means either."
+    },
+    {
+      "bar": "A4:3 C5 G5:4",
+      "note": "Tried it fast. Apologized to the piano."
+    },
+    {
+      "bar": "F5:3 D5 C5:2 A4:2",
+      "note": "Pearl says let the bass breathe. The bass breathes."
+    },
+    {
+      "bar": "Ab4:3 C5 Eb5:4",
+      "note": "Coming down now."
+    },
+    {
+      "bar": "D5:4 B4:2 Bb4:2",
+      "note": "Nearly home. Turn the key quietly."
+    },
+    {
+      "bar": "G4:3 Bb4 D5:4",
+      "note": "Home again, the same first bar. It sounds different. Nothing in it has changed."
+    },
+    {
+      "bar": "C5:3 Bb4 Ab4:2 F4:2",
+      "note": "Hatch used brushes. I nearly wept."
+    },
+    {
+      "bar": "Bb4:3 D5 F5:4",
+      "note": "Asked the empty chairs what they thought."
+    },
+    {
+      "bar": "E5:3 D5 Db5:2 Bb4:2",
+      "note": "They liked it."
+    },
+    {
+      "bar": "C5:3 Ab4 F4:4",
+      "note": "Closing time. Played it to the last table."
+    },
+    {
+      "bar": "B4:3 Ab4 F4:4",
+      "note": "Nobody asked for their hat."
+    },
+    {
+      "bar": "G4:2 C5:2 Bb4:2 F4:2",
+      "note": "One bar to go. It wants one note, and I know which."
+    }
+  ],
+  "scores": [
+    {
+      "title": "Maple Leaf Rag",
+      "by": "Scott Joplin",
+      "year": 1899,
+      "note": "Everybody plays it too fast. He wrote on the cover not to. Everybody."
+    },
+    {
+      "title": "The Entertainer",
+      "by": "Scott Joplin",
+      "year": 1902,
+      "note": "There is a roll of this in the piano. I am not too proud.",
+      "roll": "entertainer"
+    },
+    {
+      "title": "Alexander’s Ragtime Band",
+      "by": "Irving Berlin",
+      "year": 1911,
+      "note": "Hardly a rag at all. Still, try to get it out of your head."
+    },
+    {
+      "title": "The Memphis Blues",
+      "by": "W. C. Handy",
+      "year": 1912,
+      "note": "He printed what everybody was already playing, and put his name on it so nobody else could."
+    },
+    {
+      "title": "Ballin’ the Jack",
+      "by": "Chris Smith and Jim Burris",
+      "year": 1913,
+      "note": "Comes with a dance. Hatch knows the dance. Keep it off the stand."
+    },
+    {
+      "title": "St. Louis Blues",
+      "by": "W. C. Handy",
+      "year": 1914,
+      "note": "In the set. The middle is a tango. Do not let the trombone find out."
+    },
+    {
+      "title": "Tiger Rag",
+      "by": "Original Dixieland Jazz Band",
+      "year": 1917,
+      "note": "Five men claim to have written this. I believe all of them."
+    },
+    {
+      "title": "Beale Street Blues",
+      "by": "W. C. Handy",
+      "year": 1917,
+      "note": "Arranged for eight. We had seven. Teddy was on his way."
+    },
+    {
+      "title": "After You’ve Gone",
+      "by": "Turner Layton and Henry Creamer",
+      "year": 1918,
+      "note": "In the set. Start slow. Then don’t."
+    },
+    {
+      "title": "Royal Garden Blues",
+      "by": "Clarence and Spencer Williams",
+      "year": 1919,
+      "note": "In the set. Three tunes nailed together, and it holds."
+    },
+    {
+      "title": "Margie",
+      "by": "Con Conrad and J. Russel Robinson",
+      "year": 1920,
+      "note": "Requested nightly by a man named Marge."
+    },
+    {
+      "title": "China Boy",
+      "by": "Phil Boutelje and Dick Winfree",
+      "year": 1922,
+      "note": "The tune is good. I have mislaid the words on purpose."
+    },
+    {
+      "title": "Sweet Georgia Brown",
+      "by": "Ben Bernie and Maceo Pinkard",
+      "year": 1925,
+      "note": "Goes all around the chord wheel and comes home in time for supper."
+    },
+    {
+      "title": "Dinah",
+      "by": "Harry Akst",
+      "year": 1925,
+      "note": "Smoke plays this to the coat check. The coat check is not named Dinah."
+    },
+    {
+      "title": "Bye Bye Blackbird",
+      "by": "Ray Henderson",
+      "year": 1926,
+      "note": "To close on, when nobody will go home."
+    },
+    {
+      "title": "Gymnopédie No. 1",
+      "by": "Erik Satie",
+      "year": 1888,
+      "note": "Not for the band. For after the band. The roll is in the piano.",
+      "roll": "gymnopedie_1"
+    }
+  ],
+  "rejected": [
+    {
+      "say": "“March of the Radiators.” Sounds exactly like it.",
+      "notes": [41, 41, 0, 41, 42, 41]
+    },
+    {
+      "say": "“Blues for a Tuesday,” crossed out. “Blues for a Wednesday,” crossed out. The whole week is here.",
+      "notes": [65, 68, 70, 0, 65]
+    },
+    {
+      "say": "“Tango in 5/4.” In red: “Two dancers hurt.”",
+      "notes": [62, 65, 69, 65, 62]
+    },
+    {
+      "say": "“Tune in A.” Torn in half, then in half again.",
+      "notes": []
+    },
+    {
+      "say": "“Gus’s Birthday.” One verse, all about the electric bill.",
+      "notes": [60, 64, 67, 72, 71]
+    },
+    {
+      "say": "“Ode to Sal.” Rhymes “Sal” with “corral.” Rightly thrown away.",
+      "notes": [67, 64, 65, 62]
+    },
+    {
+      "say": "“Hurry Up, Teddy,” for trumpet. The trumpet part is blank.",
+      "notes": [0, 0, 65, 0]
+    },
+    {
+      "say": "“Lullaby for Drums.” One note. Held.",
+      "notes": [48]
+    },
+    {
+      "say": "“Sonata.” It says only “Sonata,” very beautifully lettered.",
+      "notes": []
+    },
+    {
+      "say": "A shopping list. Coffee, coffee, pencils. It has been set to music.",
+      "notes": [72, 69, 72, 69, 65, 67, 65]
+    },
+    {
+      "say": "“Something Like ‘The Lull,’ but Finished.” Nothing under it.",
+      "notes": [67, 70, 74]
+    }
+  ],
+  "pockets": [
+    "Two streetcar transfers, a stub of pencil and a waffle, wrapped.",
+    "A ticket to somebody else’s show. He left at the interval. It says so on the back.",
+    "A list: “Milk. Trombone oil. Apologize to Ellery.” Only the milk is crossed off.",
+    "A key with a tag: “Not this one.”",
+    "A glove. The other pocket has another glove. They aren’t a pair."
+  ],
+  "set": [
+    {
+      "tune": "st_louis_blues",
+      "title": "St. Louis Blues",
+      "key": "G",
+      "form": "12, 12, 16, 12"
+    },
+    {
+      "tune": "after_youve_gone",
+      "title": "After You’ve Gone",
+      "key": "C",
+      "form": "20 bars, twice as fast later"
+    },
+    {
+      "tune": "royal_garden_blues",
+      "title": "Royal Garden Blues",
+      "key": "B♭",
+      "form": "12 all the way"
+    },
+    {
+      "tune": "saints",
+      "title": "The Saints",
+      "key": "B♭",
+      "form": "16, till they beg"
+    },
+    {
+      "tune": "nobody_blues",
+      "title": "Nobody in Particular",
+      "key": "F",
+      "form": "12, needs a RIFF"
+    },
+    {
+      "tune": "the_lull",
+      "title": "The Lull",
+      "key": "E♭",
+      "form": "32. Last. Always last."
+    }
+  ],
+  "ideas": [
+    {
+      "title": "Is Anybody In?",
+      "notes": [
+        [1, -3, 1],
+        [2, -2, 1],
+        [3, 0, 1],
+        [4, 2, 2],
+        [7, 0, 2],
+        [17, -3, 1],
+        [18, -2, 1],
+        [19, 0, 1],
+        [20, 2, 2],
+        [23, 0, 4]
+      ]
+    },
+    {
+      "title": "Three Flights Up",
+      "notes": [
+        [0, 4, 2],
+        [3, 2, 1],
+        [6, 0, 2],
+        [8, 4, 2],
+        [11, 2, 1],
+        [14, 0, 2],
+        [16, 4, 2],
+        [19, 2, 1],
+        [22, 0, 2],
+        [24, 1, 1],
+        [25, 2, 1],
+        [26, 0, 4]
+      ]
+    }
+  ]
+}

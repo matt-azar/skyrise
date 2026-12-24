@@ -1,0 +1,243 @@
+{
+  "letter_whitlock": {
+    "name": "letter",
+    "style": "typed",
+    "size": [
+      0.18,
+      0.24
+    ],
+    "pages": [
+      [
+        {
+          "title": "THE WHITLOCK HOTEL ORCHESTRA",
+          "points": 36,
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Dear Vane,"
+        },
+        {
+          "text": "The arrangement you sent has eleven sharps in it. My men took a vote. They would like some of them back in the box."
+        },
+        {
+          "text": "Could we have it in a key the piano has heard of?"
+        },
+        {
+          "text": "Yours, with a headache,"
+        },
+        {
+          "hand": "Orrin Whitlock"
+        }
+      ]
+    ]
+  },
+  "letter_delacourt": {
+    "name": "letter",
+    "style": "letter",
+    "size": [
+      0.18,
+      0.24
+    ],
+    "pages": [
+      [
+        {
+          "text": "Cornelius,"
+        },
+        {
+          "text": "I will give you ninety dollars a week, a band of sixteen, a bus with springs, and your name on the drum."
+        },
+        {
+          "text": "You wrote back “No, thank you, I am in the middle of a bar.” That was in March."
+        },
+        {
+          "text": "Is it a long bar?"
+        },
+        {
+          "hand": "Inez Delacourt"
+        },
+        {
+          "small": "The Delacourt Sixteen. Now fifteen."
+        }
+      ]
+    ]
+  },
+  "letter_pruitt": {
+    "name": "postcard",
+    "style": "note",
+    "size": [
+      0.2,
+      0.15
+    ],
+    "pages": [
+      [
+        {
+          "hand": "Vane, heard your band through the wall of the shop next door while buying socks. Bought nine pair so as to stay to the end.",
+          "points": 48
+        },
+        {
+          "hand": "What was the last tune? H. Pruitt, bandleader (retired)",
+          "points": 48
+        }
+      ]
+    ]
+  },
+  "rules": {
+    "name": "notice",
+    "style": "typed",
+    "size": [
+      0.22,
+      0.28
+    ],
+    "pages": [
+      [
+        {
+          "title": "FOR ANYONE WHO SITS DOWN HERE",
+          "points": 34
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "1. A riff is four bars. Say one thing. Say it again."
+        },
+        {
+          "text": "2. Leave holes. The band lives in the holes."
+        },
+        {
+          "text": "3. Short notes jump. Long notes lean."
+        },
+        {
+          "text": "4. The middle line is home, or near enough."
+        },
+        {
+          "text": "5. If it’s good you will hum it on the stairs."
+        },
+        {
+          "text": "6. Sharpen the pencil when you’re done."
+        },
+        {
+          "hand": "C.V."
+        }
+      ]
+    ]
+  },
+  "teddy": {
+    "name": "note",
+    "style": "note",
+    "size": [
+      0.15,
+      0.13
+    ],
+    "pages": [
+      [
+        {
+          "hand": "C. Running late. Start the Saints without me, I’ll come in marching.",
+          "points": 56
+        },
+        {
+          "hand": "Teddy",
+          "points": 60
+        }
+      ]
+    ]
+  },
+  "key_of_a": {
+    "name": "petition",
+    "style": "typed",
+    "size": [
+      0.18,
+      0.24
+    ],
+    "pages": [
+      [
+        {
+          "title": "PETITION",
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "We, the band, ask that Mr. Vane write one (1) tune in the key of A."
+        },
+        {
+          "hand": "S. Ellery   P. Odom   L. Hatch   Mrs. Tibbs"
+        },
+        {
+          "text": "ANSWER:"
+        },
+        {
+          "hand": "No. It is a cold, bright, pushy key and it looks at you. C.V.",
+          "color": "a8321f"
+        }
+      ]
+    ]
+  },
+  "riff_wanted": {
+    "name": "card",
+    "style": "plain",
+    "size": [
+      0.17,
+      0.12
+    ],
+    "paper": "f1e9a8",
+    "pages": [
+      [
+        {
+          "title": "WANTED: ONE RIFF",
+          "points": 52,
+          "center": true
+        },
+        {
+          "text": "Four bars. For the hole in “Nobody in Particular.” Anybody may apply.",
+          "center": true
+        }
+      ]
+    ]
+  },
+  "gus": {
+    "name": "memo",
+    "style": "typed",
+    "size": [
+      0.17,
+      0.15
+    ],
+    "pages": [
+      [
+        {
+          "title": "MEMO, A. LULL",
+          "points": 36
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Manuscript paper, this month: 412 sheets. Tunes, this month: 1. The tune is very nice. The paper is $6.18."
+        }
+      ]
+    ]
+  },
+  "cot": {
+    "name": "note",
+    "style": "note",
+    "size": [
+      0.14,
+      0.12
+    ],
+    "pages": [
+      [
+        {
+          "hand": "If asleep, do not wake.",
+          "points": 56
+        },
+        {
+          "hand": "If humming, bring paper.",
+          "points": 56
+        }
+      ]
+    ]
+  }
+}

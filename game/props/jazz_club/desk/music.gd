@@ -126,6 +126,13 @@ static func draw_sharp(on: CanvasItem, at: Vector2, gap: float, ink: Color) -> v
 		on.draw_line(at + Vector2(-0.45, side * 0.4 + 0.15) * gap, at + Vector2(0.45, side * 0.4 - 0.15) * gap, ink, maxf(gap * 0.2, 1.4), true)
 
 
+static func draw_natural(on: CanvasItem, at: Vector2, gap: float, ink: Color) -> void:
+	on.draw_line(at + Vector2(-0.22, -1.3) * gap, at + Vector2(-0.22, 0.5) * gap, ink, maxf(gap * 0.1, 1.0), true)
+	on.draw_line(at + Vector2(0.22, -0.5) * gap, at + Vector2(0.22, 1.3) * gap, ink, maxf(gap * 0.1, 1.0), true)
+	for side: float in [-1.0, 1.0]:
+		on.draw_line(at + Vector2(-0.22, side * 0.45 + 0.08) * gap, at + Vector2(0.22, side * 0.45 - 0.08) * gap, ink, maxf(gap * 0.18, 1.4), true)
+
+
 static func draw_note(on: CanvasItem, x: float, place: int, length: int, top: float, gap: float, ink: Color) -> void:
 	var y := height_of(place, top, gap)
 	var thick := maxf(gap * 0.11, 1.2)

@@ -35,7 +35,7 @@ var length := 2
 var harmony := true
 ## True once the parts have been copied out for the horns.
 var copied := false
-var key := 10
+var key := 5
 var typing := false
 var playing := false
 var at := -1.0 # The eighth being heard.
@@ -68,6 +68,18 @@ func write(eighth: int, place: int) -> void:
 	notes.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
 	_changed()
 	touched.emit(place)
+
+
+## Moves the pencil by hand rather than by mouse.
+func aim(step: Vector2i) -> void:
+	_hover = Vector2i(0, LullDeskMusic.home(key)) if _hover.x < 0 else Vector2i(posmod(_hover.x + step.x, LullDeskMusic.EIGHTHS), clampi(_hover.y + step.y, 0, LullDeskMusic.PLACES - 1))
+	queue_redraw()
+
+
+## Writes where the pencil is.
+func put() -> void:
+	if _hover.x >= 0:
+		write(_hover.x, _hover.y)
 
 
 func rub(eighth: int) -> void:
