@@ -30,7 +30,7 @@ func _ready() -> void:
 	part(bars.build(), Vector3.ZERO, _arms)
 	box(Vector3(0.12, 0.05, 0.004), Vector3(-0.47, 1.075, 0.352), "#15130f r0.5")
 	_number = words("", 0.045, Vector3(-0.47, 1.075, 0.3545), Color("efe2c0"), "typed")
-	var name_ := words(label, 0.11, Vector3(-0.47, 0.62, 0.4015), Color("e2d2aa"), "deco")
+	var name_ := words(label, 0.08, Vector3(-0.47, 0.62, 0.4015), Color("e2d2aa"), "deco")
 	name_.visibility_range_end = 14.0
 	var top := words("COUNT", 0.018, Vector3(-0.47, 1.108, 0.353), Color("2a1c12"), "sign")
 	top.visibility_range_end = 6.0

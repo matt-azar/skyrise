@@ -32,7 +32,7 @@ void fragment() {
 	vec3 seen = texture(sky, (here + way * far).xz * 0.25).rgb * exp(-far * 0.045);
 	seen = mix(vec3(0.05, 0.075, 0.13), seen, smoothstep(0.05, 0.3, way.y));
 	float glance = 0.3 + 0.7 * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.5);
-	EMISSION = seen * glance * wet * 0.55;
+	EMISSION = seen * glance * wet * 0.4;
 	ALBEDO = vec3(0.035, 0.032, 0.028);
 	ROUGHNESS = mix(0.6, 0.03, wet);
 	SPECULAR = mix(0.2, 0.9, wet);

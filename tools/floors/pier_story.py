@@ -213,7 +213,7 @@ PROPS["pier_story_press"] = prop([
     b(0.64, 0.42, 0.04, 0, 1.44, -0.14, WALL["coral"], r=0.01), b(0.5, 0.52, 0.02, 0, 0.93, -0.16, CREAM), hit(0.7, 0.93, 0.5, 0, 0, 0), hit(0.7, 0.93, 0.26, 0, 0.93, -0.12), b(0.2, 0.06, 0.12, 0, 0.66, 0.26, BRASS, r=0.01), b(0.16, 0.02, 0.09, 0, 0.705, 0.265, DARK)], script="pier/story_press")
 PROPS["pier_story_scale"] = prop([
     b(0.44, 0.1, 0.66, 0, 0, 0, RUSTY["coral"], r=0.03), b(0.36, 0.025, 0.34, 0, 0.1, 0.12, DARK), hit(0.42, 1.8, 0.3, 0, 0, -0.18), b(0.24, 1.1, 0.16, 0, 0.1, -0.2, RUSTY["coral"], r=0.03), lathe([[0.25, 0], [0.265, 0.02], [0.265, 0.14], [0.25, 0.16], [0, 0.16]], 0, 1.37, -0.18, RUSTY["coral"], sides=32, turn=[90, 0, 0]),
-    b(0.3, 0.16, 0.13, 0, 1.03, -0.16, BRASS, r=0.02), b(0.26, 0.1, 0.01, 0, 1.06, -0.092, DARK), lathe([[0.1, 0], [0.05, 0.03], [0.06, 0.08], [0, 0.14]], 0, 1.7, -0.19, GOLD, sides=10)], script="pier/story_scale")
+    b(0.3, 0.15, 0.2, 0, 0.925, -0.11, BRASS, r=0.02), b(0.26, 0.1, 0.01, 0, 0.95, -0.011, DARK), lathe([[0.1, 0], [0.05, 0.03], [0.06, 0.08], [0, 0.14]], 0, 1.7, -0.19, GOLD, sides=10)], script="pier/story_scale")
 
 
 # --- Paper on the walls, and what is wrong with the place
@@ -376,7 +376,7 @@ VIEWS = [
     view("workshop", 36, 18.8, -8.4, 25, -10), view("horse", 36, 17.5, -10.6, -45, -10), view("bench", 36, 18.0, -13.2, 80, -16), view("board", 36, 18.2, -7.0, 180, -2), view("fallen", 36, -9.8, -0.2, -50, -10),
     view("office", 37, 16.9, -6.6, -14, -10), view("desk", 37, 18.6, -13.4, 175, -40), view("model", 37, 18.2, -8.5, -88, -28), view("safe", 37, 18.0, -9.1, 90, -30), view("poster_wall", 37, 5.6, 3.7, 0, 2),
     view("overlook", 38, 16.6, -8.6, -28, -8), view("arcade", 38, -9.6, 3.0, 215, -4), view("teller", 38, -7.55, 4.7, -90, -8), view("press", 38, -7.4, 10.0, -90, -14), view("scale", 38, -7.5, 11.8, -90, -4), view("south", 38, -9.0, 13.6, 250, -4),
-    *[view(n, l, x, z, 0, station=f"Generated/Props/{s}", use=True, fov=f) for n, l, x, z, s, f in (("use_scope", 38, 17.7, -13, "StoryTelescopeNorth/Station", 14), ("use_safe", 37, 18, -9, "StorySafe/Wheels", 48),
-        ("use_press", 38, -7.2, 10, "StoryPress/Station", 58), ("use_scale", 38, -7.2, 11.8, "StoryScale/Station", 60), ("use_phone", 37, 17.9, -11.3, "StoryPhone/Station", 48), ("use_mutoscope", 38, -7.2, 8.3, "StoryMutoscope/Viewer", 52))],
     view("drip", 35, -5.6, 3.9, 50, -22), view("puddle", 38, 5.0, 3.6, -70, -24), view("boarded", 35, -8.8, 12.0, 180, -8), view("tail", 36, 17.4, -13.3, -125, -8), view("litter", 36, -8.9, -10.4, 10, -28), view("zora_close", 38, -7.0, 4.7, -90, 0, 1.62), view("grip", 38, -7.3, 6.6, -90, -4), view("chart", 35, 17.1, -8.0, 90, -8, 1.35), view("shelf_close", 35, 17.4, -10.1, 90, -14), view("board_close", 36, 18.3, -6.1, 180, -8), view("phone_close", 37, 17.9, -11.3, 0, -40),
+    *[view(n, l, x, z, 0, station=f"Generated/Props/{s}", use=True, fov=f) for n, l, x, z, s, f in (("use_safe", 37, 18, -9, "StorySafe/Wheels", 48),
+        ("use_press", 38, -7.2, 10, "StoryPress/Station", 58), ("use_scale", 38, -7.2, 11.8, "StoryScale/Station", 60), ("use_phone", 37, 17.9, -11.3, "StoryPhone/Station", 48), ("use_scope", 38, 17.7, -13, "StoryTelescopeNorth/Station", 14))],
 ]

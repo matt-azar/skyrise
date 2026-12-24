@@ -17,9 +17,9 @@ func _ready() -> void:
 		_mark(art, String(OTHERS[i][0]), float(OTHERS[i][1]) * INCH, 0.085, (i % 3 - 1) * 2.0)
 	var row := 0 # Every summer, one on top of the other
 	for year: int in range(24, 62, 2):
-		_mark(art, "Ivy '%d" % year, 44.0 * INCH + (row % 5 - 2) * 0.0085, 0.045 + (row / 5) * 0.033, (row % 4 - 1.5) * 3.0, 0.022)
+		_mark(art, "Ivy '%d" % year, 44.0 * INCH + (row % 5 - 2) * 0.013, 0.0 + (row / 5) * 0.047, (row % 4 - 1.5) * 3.0, 0.017)
 		row += 1
-	art.box(Vector3(0.2, 0.002, 0.0008), Vector3(0.05, 44.0 * INCH - 0.027, 0.0206), "#4a4a4c r0.9")
+	art.box(Vector3(0.2, 0.002, 0.0008), Vector3(0.065, 44.0 * INCH - 0.04, 0.0206), "#4a4a4c r0.9")
 	var marks := part(art.build(), Vector3.ZERO)
 	marks.visibility_range_end = 9.0
 	var slider := rounded(Vector3(0.36, 0.03, 0.09), 0.006, Vector3(0, 1.62, 0.066), "#7d5a34 r0.7")

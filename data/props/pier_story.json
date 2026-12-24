@@ -521,8 +521,8 @@
       {"size": [0.42, 1.8, 0.3], "at": [0, 0, -0.18], "material": "none"},
       {"size": [0.24, 1.1, 0.16], "at": [0, 0.1, -0.2], "material": "pier_iron_coral", "radius": 0.03, "solid": false},
       {"size": [0.53, 0.16, 0.53], "at": [0, 1.37, -0.18], "material": "pier_iron_coral", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.25, 0], [0.265, 0.02], [0.265, 0.14], [0.25, 0.16], [0, 0.16]], "sides": 32},
-      {"size": [0.3, 0.16, 0.13], "at": [0, 1.03, -0.16], "material": "#a8874a r0.6 m0.55", "radius": 0.02, "solid": false},
-      {"size": [0.26, 0.1, 0.01], "at": [0, 1.06, -0.092], "material": "#1a1715 r0.95", "solid": false},
+      {"size": [0.3, 0.15, 0.2], "at": [0, 0.925, -0.11], "material": "#a8874a r0.6 m0.55", "radius": 0.02, "solid": false},
+      {"size": [0.26, 0.1, 0.01], "at": [0, 0.95, -0.011], "material": "#1a1715 r0.95", "solid": false},
       {"size": [0.2, 0.14, 0.2], "at": [0, 1.7, -0.19], "material": "#a8874a r0.6 m0.55", "solid": false, "shape": "lathe", "points": [[0.1, 0], [0.05, 0.03], [0.06, 0.08], [0, 0.14]], "sides": 10}
     ]},
     "pier_story_prints": {"script": "res://game/props/pier/story_prints.gd", "boxes": [

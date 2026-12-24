@@ -29,23 +29,23 @@ func _ready() -> void:
 			art.text(str(pounds), 0.032, DIAL + Vector3(-sin(angle), cos(angle), 0) * 0.17 + Vector3(0, 0, 0.0035), "#2a1c12 r0.7", "bold")
 	art.text("HONEST WEIGHT", 0.022, DIAL + Vector3(0, -0.06, 0.0035), "#a8503f r0.7", "sign")
 	art.text("AND A FREE OPINION", 0.014, DIAL + Vector3(0, -0.088, 0.0035), "#2a3752 r0.7", "sign")
-	art.text("STEP UP", 0.06, Vector3(0, 0.86, -0.118), "#e2d2aa r0.7", "sign")
+	art.text("STEP UP", 0.06, Vector3(0, 0.8, -0.118), "#e2d2aa r0.7", "sign")
 	part(art.build(), Vector3.ZERO)
 	_needle = pivot(DIAL + Vector3(0, 0, 0.006))
 	var hand := BowlingAssembly.new()
 	hand.prism(PackedVector2Array([Vector2(-0.007, -0.05), Vector2(0.007, -0.05), Vector2(0.0015, 0.215), Vector2(-0.0015, 0.215)]), 0.002, Vector3.ZERO, "#a8503f r0.5")
 	hand.cylinder(0.015, 0.008, Vector3.ZERO, "#17130f r0.4", Vector3(90, 0, 0))
 	part(hand.build(), Vector3.ZERO, _needle)
-	_slip = words("", 0.017, Vector3(0, 1.11, -0.085), Color("efe2c0"), "typed")
+	_slip = words("", 0.017, Vector3(0, 1.0, -0.002), Color("efe2c0"), "typed")
 	_slip.width = 0.235 / _slip.pixel_size
 	_slip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_slip.visibility_range_end = 8.0
 	_plate = pivot(Vector3(0, 0.125, 0.12))
 	rounded(Vector3(0.34, 0.014, 0.32), 0.006, Vector3(0, 0.007, 0), "#6d6f6c r0.5 m0.7", _plate)
-	_station = station("Step on the scale", "[Esc]  Step off", Vector3(0.44, 1.4, 0.4), Vector3(0, 0.98, 0.02), Vector3(0, 1.56, 0.62), Vector3(0, 1.27, -0.05))
+	_station = station("Step on the scale", "[Esc]  Step off", Vector3(0.44, 1.4, 0.4), Vector3(0, 0.98, 0.02), Vector3(0, 1.52, 0.72), Vector3(0, 1.25, -0.05))
 	_station.field_of_view = 60.0
 	_station.began.connect(_step_on)
-	_station.finished.connect(_step_off)
+	_station.finished.connect(_step_off, CONNECT_DEFERRED)
 	set_process(false)
 	PierStoryModels.fade(self, 18.0)
 
