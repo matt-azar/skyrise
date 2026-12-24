@@ -88,17 +88,17 @@ func read(player: Player, book: Dictionary) -> void:
 
 
 static func left_of(book: Dictionary) -> Array:
-	var page: Array = [{"gap": 6}, {"text": String(book.title).to_upper(), "font": "serif_bold", "size": 34, "center": true, "color": "2a2622"}]
-	page.append({"text": book.author, "font": "serif_italic", "size": 25, "center": true})
-	page.append_array([{"gap": 4}, {"line": "8a7a5c"}, {"gap": 2}, {"text": book.story, "size": 23, "spacing": 3}, {"gap": 2}])
-	page.append({"text": book.lives, "font": "serif_italic", "size": 22, "color": "5a2a1f", "spacing": 2})
+	var page: Array = [{"gap": 6}, {"text": String(book.title).to_upper(), "font": "serif_bold", "size": 36, "center": true, "color": "2a2622"}]
+	page.append({"text": book.author, "font": "serif_italic", "size": 27, "center": true})
+	page.append_array([{"gap": 4}, {"line": "8a7a5c"}, {"gap": 2}, {"text": book.story, "size": 29, "spacing": 3}, {"gap": 2}])
+	page.append({"text": book.lives, "font": "serif_italic", "size": 27, "color": "5a2a1f", "spacing": 2})
 	return page
 
 
 static func right_of(book: Dictionary) -> Array:
 	var page: Array = [{"gap": int(book.get("down", 150))}]
 	for line: String in book.text:
-		page.append({"text": line, "font": "serif", "size": 28, "center": true, "color": "2a2622", "spacing": 6})
+		page.append({"text": line, "font": "serif", "size": 32, "center": true, "color": "2a2622", "spacing": 6})
 	if not String(book.get("from", "")).is_empty():
-		page.append_array([{"gap": 26}, {"text": book.from, "font": "serif_italic", "size": 21, "center": true, "color": "6d675c"}])
+		page.append_array([{"gap": 26}, {"text": book.from, "font": "serif_italic", "size": 24, "center": true, "color": "6d675c"}])
 	return page

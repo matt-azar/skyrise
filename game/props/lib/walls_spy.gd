@@ -71,6 +71,10 @@ func _end() -> void:
 	set_process(false)
 	_mask.queue_free()
 	_mask = null
+	_cover_up.call_deferred() # Not at once, as the floor may be going away.
+
+
+func _cover_up() -> void:
 	if not is_inside_tree():
 		return
 	create_tween().tween_property(_cover, ^"position:x", 0.0, 0.3).set_trans(Tween.TRANS_SINE)

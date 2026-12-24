@@ -291,8 +291,8 @@ def place():
 
 def V(name, level, x, z, yaw, pitch=0, y=1.67, **k): return {"name": name, "level": level, "at": [x, y, z], "yaw": yaw, "pitch": pitch, **k}
 VIEWS = [
-    V("panel", 28, 5, 3.6, 0), V("entry", 28, 6.4, .65, 90), V("east", 28, 7.35, .9, 0), V("lane", 28, 6.6, -3.1, 90), V("weights", 28, 5.6, -1.0, 90), V("back", 28, 1.8, -3.3, 90), V("lost", 28, -2.95, -2.4, 90), V("eyes", 29, 7.2, -3.68, 270, station="Generated/Props/WallsSpyLanding/Station", use=True), V("lost_south", 28, -5.6, -3.9, 200),
+    V("panel", 28, 5, 3.6, 0), V("entry", 28, 6.4, .65, 90), V("east", 28, 7.35, .9, 0), V("lane", 28, 6.6, -3.1, 90), V("weights", 28, 5.6, -1.0, 90), V("back", 28, 1.8, -3.3, 90), V("lost", 28, -2.95, -2.4, 90), V("eyes", 29, 7.2, -3.68, 270, station="Generated/Props/WallsSpyLanding/Station"), V("lost_south", 28, -5.6, -3.9, 200),
     V("shelf_in", 28, -6.4, -3.9, 100), V("shelf_out", 28, -9.75, -4.3, 270), V("stair", 28, 7.45, -4.4, 90, 25), V("portrait", 29, -5, 3.7, 0), V("landing", 29, 1.5, -3.0, 90), V("loft", 29, 2.4, -2.65, 270), V("night", 29, 4.2, -.9, 235),
     V("study", 29, -2.5, -3.3, 70), V("study_desk", 29, -5.6, -1.6, 70, -14), V("study_fire", 29, -6.6, -2.4, 255), V("study_south", 29, -5.4, -2.6, 180), V("cell", 28, -2.6, .66, 90),
-    V("spy_stairs", 28, 7.3, -.9, 270, station="Generated/Props/WallsSpyStairs/Station", use=True), V("spy_stacks", 29, -7.2, .35, 90, station="Generated/Props/WallsSpyStacks/Station", use=True),
+    V("spy_stairs", 28, 7.3, -.9, 270, station="Generated/Props/WallsSpyStairs/Station"), V("spy_stacks", 29, -7.2, .35, 90, station="Generated/Props/WallsSpyStacks/Station"),
 ]

@@ -20,6 +20,7 @@ func _init() -> void:
 	super()
 	collision_layer = 0
 	name = "Reading"
+	field_of_view = 44.0
 	event_name = &"item_read"
 
 
@@ -142,6 +143,11 @@ func _make_book(cloth: String) -> void:
 func _finish() -> void:
 	if not is_inside_tree() or is_queued_for_deletion():
 		return
-	Sounds.play(get_parent() as Node3D, "page", Vector3.ZERO, -14.0, 0.8)
 	_book.hide()
-	queue_free.call_deferred()
+	_put_away.call_deferred() # Not at once, as the floor may be going away.
+
+
+func _put_away() -> void:
+	if is_inside_tree():
+		Sounds.play(get_parent() as Node3D, "page", Vector3.ZERO, -14.0, 0.8)
+	queue_free()
