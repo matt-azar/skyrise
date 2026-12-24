@@ -468,3 +468,20 @@ VIEWS = [
     {"name": "use_microscope", "at": [14.75, 1.6, 6.0], "yaw": 0, "pitch": 0, "station": NINE + "LifeMicroscope/Station", "use": True},
     {"name": "use_glove_box", "at": [18.6, 1.6, 3.55], "yaw": 270, "pitch": 0, "station": NINE + "LifeGloveBox/Station", "use": True},
 ]
+
+
+def lighten(props):
+    """A rounded box costs 300 triangles, and a cylinder 128. Small ones do with fewer."""
+    for one in props.values():
+        for box in one.get("boxes", []):
+            wide = max(box["size"][0], box["size"][2])
+            shape = box.get("shape", "box")
+            if shape == "box" and box.get("radius", 1) <= 0.006:
+                del box["radius"]
+            elif shape == "cylinder" and wide < 0.12 and not box.get("solid", True):
+                box.update(shape="lathe", points=[[0, 0], [rn(wide / 2), 0], [rn(wide / 2), box["size"][1]], [0, box["size"][1]]], sides=10 if wide < 0.05 else 16)
+            elif shape == "lathe" and wide < 0.1:
+                box["sides"] = min(box.get("sides", 24), 12)
+
+
+lighten(PROPS)

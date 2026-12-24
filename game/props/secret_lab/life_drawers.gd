@@ -52,8 +52,8 @@ static func _front() -> ArrayMesh:
 	if Ironwork.has(KEY):
 		return Ironwork.kept(KEY)
 	var pieces: Array[Array] = [
-		[Ironwork.box(Vector3(FRONT.x, FRONT.y, 0.018), 0.005, "#e4dfcd r0.45"), Vector3.ZERO],
-		[Ironwork.box(Vector3(0.2, 0.046, 0.004), 0.0015, "#b9bcbd r0.35 m0.85"), Vector3(0, 0.03, 0.0095)],
+		[Ironwork.box(Vector3(FRONT.x, FRONT.y, 0.018), 0.0, "#e4dfcd r0.45"), Vector3.ZERO],
+		[Ironwork.box(Vector3(0.2, 0.046, 0.004), 0.0, "#b9bcbd r0.35 m0.85"), Vector3(0, 0.03, 0.0095)],
 		[Ironwork.box(Vector3(0.186, 0.034, 0.004), 0.0, "#e6dfc9 r0.9"), Vector3(0, 0.03, 0.0105)],
 		[Shapes.tube(PackedVector3Array([Vector3(-0.05, -0.045, 0.008), Vector3(-0.045, -0.045, 0.03), Vector3(0.045, -0.045, 0.03), Vector3(0.05, -0.045, 0.008)]), 0.005, Blocks.material("#b9bcbd r0.35 m0.85"), 7), Vector3.ZERO],
 		[Ironwork.box(Vector3(0.37, 0.006, 0.36), 0.0, "#c9bd9e r0.8"), Vector3(0, -0.075, -0.185)],
@@ -110,7 +110,7 @@ func _fill(i: int, drawer: Node3D) -> void:
 			part(Shapes.sphere(Vector3(0.05, 0.012, 0.03), Blocks.material("#d8d2c4 r0.8")), Vector3(0.01, 0.018, 0), _pebble)
 		2:
 			var tuft := Flora.new(5)
-			for k: int in 34:
+			for k: int in 24:
 				var spot := Vector3(tuft.vary(0, 0.1), 0, tuft.vary(0, 0.09))
 				tuft.leaf(Flora.aim(at + spot, tuft.vary(0, 180), tuft.vary(50, 25)), 0.032, 0.007, 40.0, tuft.shade(Color("6f8a3c"), 0.2), Color("b9c56a"), [0.8, 1.0, 0.6, 0.0], 10.0, 0.0)
 			part(tuft.mesh(), Vector3.ZERO, drawer)

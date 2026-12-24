@@ -39,7 +39,7 @@ static func package(id: String) -> ArrayMesh:
 	match id:
 		"saltines", "bran_flakes", "custard", "marshmallows", "chalk":
 			var size := Vector3(0.15, 0.225, 0.07) if id in ["saltines", "bran_flakes"] else Vector3(0.14, 0.125, 0.09)
-			pieces = [[Ironwork.box(size, 0.004, "#%s r0.8" % LabLifeFood.FOODS[id][1] if id != "chalk" else "#dfe3e0 r0.8"), Vector3(0, size.y / 2.0, 0)]]
+			pieces = [[Ironwork.box(size, 0.0, "#%s r0.8" % LabLifeFood.FOODS[id][1] if id != "chalk" else "#dfe3e0 r0.8"), Vector3(0, size.y / 2.0, 0)]]
 			var face := card(Vector2(size.x - 0.006, size.y - 0.008), cell, label)
 			pieces.append([face, Vector3(0, size.y / 2.0, size.z / 2.0 + 0.0008)])
 			pieces.append([Ironwork.box(Vector3(size.x * 0.5, 0.002, size.z * 0.6), 0.0, "#c9bfa4 r0.9"), Vector3(0, size.y, 0)])
