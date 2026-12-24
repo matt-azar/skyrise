@@ -108,7 +108,7 @@ func _draw_all() -> void:
 			old.queue_free()
 		var shown := HospitalXrayThings.model(_inside(i))
 		var size := HospitalXrayThings.size_of(_inside(i))
-		var fit := minf(0.17 / size.x, 0.20 / size.y)
+		var fit := minf(0.145 / size.x, 0.19 / size.y)
 		shown.scale = Vector3.ONE * minf(fit, 2.4)
 		_insides[i].add_child(shown)
 		_insides[i].visible = is_open

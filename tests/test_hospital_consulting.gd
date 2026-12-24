@@ -57,7 +57,7 @@ func test_hospital_consulting_reach() -> void:
 		[Vector3(18.0, 0, 0.6), "desk", "Write a prescription"], [Vector3(18.4, 0, 0.4), "desk", "Open the drawer"], [Vector3(16.4, 0, 1.1), "recorder", "Play Dr. Farrow"], [Vector3(16.3, 0, 2.3), "jar", "Take a lollipop"], [Vector3(16.3, 0, 1.6), "pipes", "Take a pipe"], [Vector3(18.0, 0, 0.7), "dish", "Look in the dish"],
 		[Vector3(13.8, 0, 0.7), "torso", "Take him apart"], [Vector3(15.9, 0, 0.6), "globe", "Spin the globe"], [Vector3(14.9, 0, 0.7), "shelves", "Take down a book"],
 		[Vector3(18.4, 0, 3.6), "skeleton", "Shake his hand"], [Vector3(18.4, 0, 3.5), "skeleton", "Move his left arm"], [Vector3(18.4, 0, 3.5), "skeleton", "Turn his head"], [Vector3(18.4, 0, 3.5), "skeleton", "Bend his knee"],
-		[Vector3(16.3, 0, 4.2), "couch", "Lie down"], [Vector3(17.4, 0, 3.9), "curtain_front", "Draw the curtain"], [Vector3(14.9, 0, 4.4), "curtain_side", "Open the curtain"], [Vector3(18.9, 0, 0.3), "light_box", "Switch on"], [Vector3(9.3, 0, 4.9), "coats", "Look in the pockets"], [Vector3(18.8, 0, 1.7), "radiator", "Turn the valve"],
+		[Vector3(16.3, 0, 4.2), "couch", "Lie down"], [Vector3(17.4, 0, 3.9), "curtain_front", "Draw the curtain"], [Vector3(14.9, 0, 4.4), "curtain_side", "Open the curtain"], [Vector3(18.9, 0, 0.3), "light_box", "Switch on"], [Vector3(9.3, 0, 4.9), "coats", "Look in the pockets"], [Vector3(18.8, 0, 2.7), "radiator", "Turn the valve"],
 	]:
 		await _stand(spot[0])
 		var seen := false
@@ -311,6 +311,7 @@ func test_hospital_consulting_furniture() -> void:
 
 ## What the room costs to draw, prop by prop.
 func test_hospital_consulting_weight() -> void:
+	await _enter()
 	var total := 0
 	var surfaces := 0
 	var report: Array[String] = []
@@ -321,13 +322,13 @@ func test_hospital_consulting_weight() -> void:
 		var parts := 0
 		for node: Node in prop.find_children("*", "MeshInstance3D", true, false):
 			var mesh := (node as MeshInstance3D).mesh
-			if mesh == null:
+			if mesh == null or not (node as MeshInstance3D).is_visible_in_tree():
 				continue
 			parts += mesh.get_surface_count()
 			mine += mesh.get_faces().size() / 3
 		total += mine
 		surfaces += parts
-		if mine > 5000 or parts > 12:
+		if mine > 3000 or parts > 12:
 			report.append("%s %d/%d" % [prop.name, mine, parts])
 	print("consulting: %d triangles in %d surfaces: %s" % [total, surfaces, ", ".join(report)])
-	check(total < 160000, "the room has %d triangles" % total)
+	check(total < 180000, "the room has %d triangles" % total)

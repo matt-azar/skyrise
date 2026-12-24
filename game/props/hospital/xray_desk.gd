@@ -4,7 +4,7 @@ extends HospitalXrayProp
 
 const DIALS := ["KILOVOLTS", "MILLIAMPS", "SECONDS"]
 const LEAN := 0.2618
-const SCREEN := Vector3(-0.52, 1.125, -0.145)
+const SCREEN := Vector3(-0.52, 1.203, -0.278)
 
 var chosen := 0
 

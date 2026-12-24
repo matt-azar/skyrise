@@ -427,7 +427,7 @@
       {"size": [0.03, 2.1, 0.86], "at": [0.455, 0, -0.03], "material": "hospital_birch", "solid": false},
       {"size": [1, 0.09, 0.98], "at": [0, 2.1, 0], "material": "hospital_birch", "radius": 0.02, "solid": false},
       {"size": [1.01, 0.02, 0.99], "at": [0, 2.115, 0], "material": "#b9bcbc r0.28 m0.85", "solid": false},
-      {"size": [0.8, 0.16, 0.02], "at": [0, 2.19, 0.44], "material": "#17307f r0.22", "radius": 0.006, "solid": false},
+      {"size": [0.8, 0.16, 0.02], "at": [0, 2.17, 0.5], "material": "#17307f r0.22", "radius": 0.006, "solid": false},
       {"size": [0.86, 0.02, 0.8], "at": [0, 2.08, 0], "material": "#e9e0c8 r0.9", "solid": false},
       {"size": [0.26, 0.03, 0.26], "at": [0, 2.05, 0.08], "material": "#fff0d0 r0.3 g1.4", "solid": false, "shape": "cylinder"},
       {"size": [0.94, 2.1, 0.05], "at": [0, 0, -0.44], "material": "none"},
@@ -442,7 +442,7 @@
     "hospital_front_telephone": {"script": "res://game/props/hospital/front_telephone.gd", "boxes": [
       {"size": [0.24, 0.42, 0.1], "at": [0, 0, 0.05], "material": "#1a1817 r0.25", "radius": 0.03, "solid": false},
       {"size": [0.18, 0.1, 0.006], "at": [0, 0.03, 0.1], "material": "#b9bcbc r0.28 m0.85", "radius": 0.002, "solid": false},
-      {"size": [0.16, 0.012, 0.16], "at": [0, 0.21, 0.1], "material": "#ece9de r0.22", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
+      {"size": [0.16, 0.012, 0.16], "at": [0, 0.284, 0.1], "material": "#ece9de r0.22", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"}
     ]},
     "hospital_front_fountain": {"merge": true, "script": "res://game/props/hospital/front_fountain.gd", "boxes": [
       {"size": [0.045, 0.006, 0.045], "at": [0, 0.7, 0.24], "material": "#b9bcbc r0.28 m0.85", "solid": false, "shape": "cylinder"},

@@ -95,5 +95,5 @@
   "phone": {
     "0": ["phone_operator_1", "phone_operator_2", "phone_operator_3"], "1": ["phone_pharmacy"], "2": ["phone_ward"], "3": ["phone_xray"], "4": ["phone_lab"], "5": ["phone_consulting"], "6": ["phone_children"], "7": ["phone_bed_seven"], "8": ["phone_time"], "9": ["phone_surgery"]
   },
-  "phone_card": ["0  Peg, for anything", "1  Pharmacy", "2  Ward", "3  X-ray", "4  Laboratory", "5  Dr. Farrow", "6  Children", "7  Your own bed", "8  The time", "9  Surgery"]
+  "phone_card": ["0  Peg", "1  Pharmacy", "2  Ward", "3  X-ray", "4  Laboratory", "5  Dr. Farrow", "6  Children", "7  Bed 7", "8  The time", "9  Surgery"]
 }

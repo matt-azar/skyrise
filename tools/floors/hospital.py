@@ -58,7 +58,7 @@ walls = [
     wall("facade_east", [20, -15], [20, 15], WALL, [window(f"window_{n + 1}", at) for n, at in enumerate((1.6, 4.4, 7.8, 10.6, 14.2, 17.2, 19.8))], thickness=.3),
     # Inside
     wall("lobby_west", [-8, 1.3], [-8, 9], WALL, [door("night", .85), gap("ward", 4.9, 1.8, 2.4)]),
-    wall("lobby_east", [8, 1.3], [8, 9], WALL, [gap("consulting", 2.5, 1.6, 2.4), door("xray", 6.3)]),
+    wall("lobby_east", [8, 9], [8, 1.3], WALL, [door("xray", 1.4), gap("consulting", 5.2, 1.6, 2.4)]),
     wall("lobby_south", [-8, 9], [8, 9], WALL, [door("pharmacy", 2.2), gap("dispensary", 8, 3.2, 2.4)]),
     wall("pharmacy_west", [-8, 9], [-8, 15], WALL),
     wall("pharmacy_east", [8, 9], [8, 15], WALL),

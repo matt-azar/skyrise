@@ -176,11 +176,11 @@ def flowers():
 
 def walls_and_corners():
     # The telephone corner: a birch hood with a seat
-    q = [b(0.94, 2.1, 0.03, 0, 0, -0.45, BIRCH), b(0.03, 2.1, 0.86, -0.455, 0, -0.03, BIRCH), b(0.03, 2.1, 0.86, 0.455, 0, -0.03, BIRCH), rb(1.0, 0.09, 0.98, 0, 2.1, 0, BIRCH, 0.02), b(1.01, 0.02, 0.99, 0, 2.115, 0, STEEL), rb(0.8, 0.16, 0.02, 0, 2.19, 0.44, COBALT, 0.006)]
+    q = [b(0.94, 2.1, 0.03, 0, 0, -0.45, BIRCH), b(0.03, 2.1, 0.86, -0.455, 0, -0.03, BIRCH), b(0.03, 2.1, 0.86, 0.455, 0, -0.03, BIRCH), rb(1.0, 0.09, 0.98, 0, 2.1, 0, BIRCH, 0.02), b(1.01, 0.02, 0.99, 0, 2.115, 0, STEEL), rb(0.8, 0.16, 0.02, 0, 2.17, 0.5, COBALT, 0.006)]
     q += [b(0.86, 0.02, 0.8, 0, 2.08, 0, "#e9e0c8 r0.9"), cyl(0.26, 0.03, 0, 2.05, 0.08, OPAL), hit(0.94, 2.1, 0.05, 0, 0, -0.44), hit(0.05, 2.1, 0.86, -0.45, 0, 0), hit(0.05, 2.1, 0.86, 0.45, 0, 0)]
     q += [cyl(0.05, 0.03, x, 0, z, STEEL) for x in (-0.44, 0.44) for z in (0.38,)] + [cyl(0.022, 0.44, 0.22, 0, -0.2, STEEL), rb(0.36, 0.05, 0.34, 0.22, 0.44, -0.24, LEATHER, 0.02), hit(0.34, 0.48, 0.32, 0.22, 0, -0.24)]
     add("booth", q, seats=[{"at": [0.22, 0.5, -0.2], "size": [0.38, 0.8, 0.4]}])
-    q = [rb(0.24, 0.42, 0.1, 0, 0, 0.05, "#1a1817 r0.25", 0.03), b(0.18, 0.1, 0.006, 0, 0.03, 0.1, STEEL, r=0.002), cyl(0.16, 0.012, 0, 0.21, 0.1, ENAMEL, turn=FLAT)]
+    q = [rb(0.24, 0.42, 0.1, 0, 0, 0.05, "#1a1817 r0.25", 0.03), b(0.18, 0.1, 0.006, 0, 0.03, 0.1, STEEL, r=0.002), cyl(0.16, 0.012, 0, 0.284, 0.1, ENAMEL, turn=FLAT)]
     add("telephone", q, script="telephone")
     # A drinking fountain
     q = [lathe([[0, 0], [0.15, 0], [0.16, 0.03], [0.09, 0.09], [0.075, 0.5], [0.11, 0.62], [0.13, 0.66], [0, 0.66]], 0, 0, 0.22, ENAMEL), lathe([[0, 0.02], [0.1, 0.01], [0.18, 0.05], [0.225, 0.14], [0.235, 0.18], [0.225, 0.19], [0.21, 0.16], [0.16, 0.08], [0, 0.055]], 0, 0.64, 0.24, ENAMEL, sides=32)]
@@ -284,10 +284,10 @@ PROPS = [
     put("desk", "desk", *DESK, 180), put("letters", "letters", DESK[0], S, 180, 2.62, text="HALE MEMORIAL\nHOSPITAL", height=0.3, second=0.17, drop=0.26),
     at_desk("lamp_west", "lamp", 17), at_desk("lamp_east", "lamp", 163), at_desk("ledger", "ledger", 42, 0.31), at_desk("bell", "bell", 63, 0.22), at_desk("form", "form", 85, 0.3), at_desk("easel", "easel", 111, 0.34), at_desk("typewriter", "typewriter", 138, 0.33),
     put("pigeonholes", "pigeonholes", DESK[0], S, 180, 1.1), put("chair", "chair", 4.4, 7.25, 160), put("lost", "lost", 6.35, S, 180, 1.0),
-    words("label_admissions", *on_desk(90, 0.11)[:2], 180, 0.915, "ADMISSIONS", 0.045, material="#ece9de r0.3", depth=0.004),
+    words("label_admissions", *on_desk(90, 0.11)[:2], 180, 0.904, "ADMISSIONS", 0.03, material="#ece9de r0.3", depth=0.004),
     # Round the walls
     put("directory", "directory", -3.45, S, 180, 0.85), put("plant_directory", "plant_low", -4.85, 8.55, 30), put("plant_hatch", "plant", -2.05, 8.55, 200),
-    put("booth", "booth", 7.42, 1.86, 270), put("telephone", "telephone", 7.82, 1.86 - 0.18, 270, 1.05), words("booth_word", 6.965, 1.86, 270, 2.27, "TELEPHONE", 0.075, material="#ece9de r0.3", depth=0.004),
+    put("booth", "booth", 7.42, 1.86, 270), put("telephone", "telephone", 7.82, 1.86 - 0.18, 270, 1.05), words("booth_word", 6.906, 1.86, 270, 2.213, "TELEPHONE", 0.075, material="#ece9de r0.3", depth=0.004),
     put("fountain", "fountain", 4.55, N), put("umbrellas", "umbrellas", 3.55, 1.68), put("wheelchair", "wheelchair", 2.35, 2.05), put("wheelchair_card", "rolling_place", 2.35, N, 0, 1.5, text="PLEASE TAKE ONE\nAND BRING IT BACK", height=0.032),
     put("plant_east", "plant", 6.35, 1.8, 80),
     # Waiting
@@ -311,10 +311,16 @@ PROPS = [
 LIGHTS = [Lt(f"front_globe_{i + 1}", x, z, 2.6, (0.35, 0.35), [2.2, 1.9, 1.9, 1.8, 2.0][i], 8, WARM, panel=False) for i, (x, z) in enumerate(GLOBES)]
 LIGHTS += [Lt("front_flowers", -6.3, 4.0, 2.2, (1.4, 0.1), 1.3, 5, WARM, panel=False)]
 VIEWS = [
-    view("front_enter", 0, 1.9, 180, -8), view("front_enter_east", 0.3, 2.2, 232, -8), view("front_enter_west", -0.3, 2.2, 125, -8), view("front_from_ward", -7.4, 6.2, -90, -8), view("front_from_xray", 7.3, 7.0, 62, -8),
-    view("front_desk", 4.2, 4.9, 187, -16), view("front_desk_top", 5.6, 5.4, 160, -35, 1.75), view("front_desk_west", 2.9, 5.6, 215, -30), view("front_behind", 5.9, 8.5, 60, -25), view("front_flowers", -4.6, 4.0, 90, -8), view("front_flower_buckets", -7.35, 3.4, 150, -40),
-    view("front_waiting", -1.6, 4.6, 60, -14), view("front_directory", -3.45, 6.7, 180, 0), view("front_corner", 4.2, 3.9, -40, -12), view("front_wheelchair", 3.5, 3.5, 35, -30, 1.4), view("front_fountain", 4.2, 2.6, -8, -30), view("front_booth", 5.9, 2.0, -90, -8),
-    view("front_floor", 0, 1.5, 180, -45, 2.6), view("front_ceiling", 0, 2.2, 180, 50), view("front_passage", 7.2, -7.6, 125, -14), view("front_passage_back", 5.0, -5.9, -45, -14), view("front_passage_hooks", 6.4, -7.4, 70, -8),
-    view("front_use_form", 0, 2, 180, station="Generated/Props/FrontForm/Station", use=True), view("front_use_phone", 0, 2, 180, station="Generated/Props/FrontTelephone/Station", use=True), view("front_use_chair", 0, 2, 180, station="Generated/Props/FrontWheelchair/Station", use=True),
-    view("front_use_typewriter", 0, 2, 180, station="Generated/Props/FrontTypewriter/Station", use=True, call=["show_letter"]), view("front_use_cards", 0, 2, 180, station="Generated/Props/FrontCards/Station", use=True), view("front_use_gurney", 0, 2, 180, station="Generated/Props/FrontGurney/Station", use=True),
+    view("front_enter", 0, 1.9, 180, -8),
+    view("front_enter_west", -0.3, 2.2, 125, -8),
+    view("front_from_ward", -7.4, 6.2, -90, -8),
+    view("front_desk", 4.2, 4.9, 187, -16),
+    view("front_behind", 5.9, 8.5, 60, -25),
+    view("front_flowers", -4.6, 4.0, 90, -8),
+    view("front_corner", 4.2, 3.9, -40, -12),
+    view("front_passage", 7.2, -7.6, 125, -14),
+    view("front_use_form", 0, 2, 180, station="Generated/Props/FrontForm/Station", use=True),
+    view("front_use_phone", 0, 2, 180, station="Generated/Props/FrontTelephone/Station", use=True),
+    view("front_use_typewriter", 0, 2, 180, station="Generated/Props/FrontTypewriter/Station", use=True, call=["show_letter"]),
+    view("front_use_cards", 0, 2, 180, station="Generated/Props/FrontCards/Station", use=True),
 ]

@@ -207,6 +207,8 @@ func choose(to: int) -> void:
 func _show_card() -> void:
 	var about := Hospital.patient(order[which])
 	_name.text = "Bed %d. %s" % [int(about.bed), about.name]
+	var wide := _name.font.get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name.font_size).x * _name.pixel_size
+	_name.scale = Vector3.ONE * minf(1.0, 0.205 / wide)
 	_work.text = String(about.work)
 	_complaint.text = String(about.complaint)
 

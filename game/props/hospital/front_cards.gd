@@ -17,13 +17,13 @@ func _ready() -> void:
 	for i: int in 9:
 		var design: Dictionary = cards[(i * 3 + i / 3) % 4]
 		var row := i / 3
-		var at := Vector3(-0.135 + (i % 3) * 0.135, 0.095 + row * 0.055, 0.052 - row * 0.072)
+		var at := Vector3(-0.135 + (i % 3) * 0.135, 0.15 + row * 0.035, 0.036 - row * 0.075)
 		var basis := Vector3(-16, 0, [-1.5, 0.8, 1.2][i % 3])
 		made.rounded(Vector3(0.1, 0.14, 0.003), 0.001, at, HospitalFront.PAPER, basis)
 		made.rounded(Vector3(0.088, 0.128, 0.0034), 0.001, at, String(design.color) + " r0.7", basis)
 		var words := String(design.front).split(" ")
 		for line: int in words.size():
-			made.text(words[line], 0.017, at + Vector3(0, 0.045 - line * 0.019, 0.0035 - 0.0055 * line * 0.98 + 0.011), "#f0ead6 r0.7", "serif_bold", Vector3(-16, 0, 0))
+			made.text(words[line], 0.017, at + Basis(Vector3.RIGHT, deg_to_rad(-16)) * Vector3(0, 0.043 - line * 0.019, 0.0028), "#2b1d12 r0.7" if design.color == "#b58a3e" else "#f0ead6 r0.7", "serif_bold", Vector3(-16, 0, 0))
 	part(made.build(), Vector3.ZERO)
 	_station = station("Choose a card", "[1] - [4]  Choose      [Esc]  Never mind", Vector3(0.44, 0.34, 0.24), Vector3(0, 0.17, 0), Vector3(0, 0.5, 0.52), Vector3(0, 0.12, 0))
 	_station.began.connect(_run)
@@ -40,7 +40,7 @@ func _run() -> void:
 	_visit += 1
 	var visit := _visit
 	var data := HospitalFront.data()
-	var fronts: Array = (data.cards as Array).map(func(card: Dictionary) -> String: return "%s, %s" % [String(card.front).capitalize(), card.under])
+	var fronts: Array = (data.cards as Array).map(func(card: Dictionary) -> String: return "%s, %s" % [String(card.front).left(1) + String(card.front).substr(1).to_lower(), card.under])
 	var design := await _ask("Which card?", fronts)
 	if visit != _visit:
 		return
@@ -72,7 +72,7 @@ func _run() -> void:
 
 ## Asks until one of the answers is picked, or the visit is over.
 func _ask(question: String, answers: Array) -> int:
-	Captions.say(self, question, 120.0)
+	Captions.say(self, ("\n" if answers.size() > 3 else "") + question, 120.0) # Below the answers.
 	Captions.offer(self, answers)
 	var visit := _visit
 	while true:

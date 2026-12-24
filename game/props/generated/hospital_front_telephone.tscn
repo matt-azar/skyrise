@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 783b528d4dbb39f96d18a30d5b3466a4 as ce32c80664e6e2b5aeb60366ffefb3b7
+; built from 3ab307c40aed653374e1c3b9a7976ac4 as 2ab850f92060f681536585b4e53bc225
 
 [ext_resource type="Script" path="res://game/props/hospital/front_telephone.gd" id="ext_1"]
 
@@ -71,5 +71,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.1)
 mesh = SubResource("box_2")
 
 [node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.21599999, 0.1)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.29000002, 0.1)
 mesh = SubResource("box_3")

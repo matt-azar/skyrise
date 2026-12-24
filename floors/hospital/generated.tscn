@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d11ff7244e31b8f5619fddc6a491bfac as 99ed5f3d6cd93d74f3b0b8378db6201a
+; built from 8d33467b5f96aefaa702eec775e8bd0b as 9277a48858a90b3c1a621c2857ded1f7
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hospital_hex.tres" id="ext_2"]
@@ -3243,9 +3243,9 @@ transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.939
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.35, 1, 8.9)
 
 [node name="FrontLabelAdmissions" parent="Props" unique_id=2068786987 instance=ExtResource("ext_116")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.65, 0.915, 6.01)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.65, 0.904, 6.01)
 text = "ADMISSIONS"
-height = 0.045
+height = 0.03
 material = "#ece9de r0.3"
 depth = 0.004
 
@@ -3265,7 +3265,7 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.42
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 7.82, 1.05, 1.68)
 
 [node name="FrontBoothWord" parent="Props" unique_id=2072000649 instance=ExtResource("ext_116")]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 6.965, 2.27, 1.86)
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 6.906, 2.213, 1.86)
 text = "TELEPHONE"
 height = 0.075
 material = "#ece9de r0.3"
@@ -4363,7 +4363,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.5, 11.9)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.5, 11.9)
 
 [node name="XrayBooth" parent="Props" unique_id=124200872 instance=ExtResource("ext_298")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0, 6.98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 6.98)
 
 [node name="XrayDesk" parent="Props" unique_id=394276339 instance=ExtResource("ext_301")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.8, 0, 7.5)
@@ -5828,7 +5828,7 @@ omni_attenuation = 0.8
 [node name="XrayDarkSink" type="OmniLight3D" parent="Lights" unique_id=1596216698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 2.15, 14.2)
 light_color = Color(1, 0.1882353, 0.09411765, 1)
-light_energy = 0.832
+light_energy = 0.52
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
@@ -5837,7 +5837,7 @@ omni_attenuation = 0.8
 [node name="XrayDarkBench" type="OmniLight3D" parent="Lights" unique_id=1115238917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 2.15, 11.3)
 light_color = Color(1, 0.1882353, 0.09411765, 1)
-light_energy = 0.676
+light_energy = 0.416
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1

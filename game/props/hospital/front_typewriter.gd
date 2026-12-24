@@ -57,7 +57,7 @@ func _ready() -> void:
 	made = BowlingAssembly.new()
 	made.rounded(Vector3(0.2, 0.012, 0.022), 0.005, Vector3(0, 0.082, 0.205), "#ece9de r0.35")
 	made.text("Autograph", 0.03, Vector3(0, 0.143, 0.0545), HospitalFront.ENAMEL, "script")
-	made.text("DISCHARGE", 0.02, Vector3(0.325, 0.095, 0.0815), HospitalFront.ENAMEL, "sign")
+	made.text("DISCHARGE", 0.02, Vector3(0.325, 0.055, 0.0015), HospitalFront.ENAMEL, "sign")
 	for i: int in 9:
 		made.tube([Vector3((i - 4) * 0.012, 0.125, 0.045), Vector3((i - 4) * 0.004, 0.16, -0.03)], 0.0012, HospitalFront.STEEL, 5)
 	HospitalFront.still(self, made)

@@ -50,7 +50,7 @@ func test_hospital_xray_hand_from_rays_to_chart() -> void:
 	check(not (machine.cassettes.table as Dictionary).is_empty(), "the film was exposed")
 	equal(HospitalXrayFilm.judge(machine.cassettes.table.look), 0, "50 kV and 5 mAs for a hand")
 	await press(&"leave")
-	await physics_frames(5)
+	await wait_until(func() -> bool: return game.player.camera.global_position.distance_to(game.player.global_position + Vector3.UP * 1.6) < 0.3, 4.0, "the eyes are back in the head")
 	machine.swap_cassette("table", game.player)
 	equal(_held(), HospitalXrayThings.CASSETTE, "in hand")
 
@@ -177,3 +177,30 @@ func test_hospital_xray_boxes() -> void:
 	await quiz.call(&"pull")
 	equal(int(Facts.value("hospital_boxes", 0)), 10, "right guesses")
 	check(bool(_saved(quiz).open), "open")
+
+
+## Every station here can be reached, once the lobby's door is out of the way.
+func test_hospital_xray_ways_in() -> void:
+	if not await _go():
+		return
+	for node: Node in game.floors.floor_root.find_children("*", "Door", true, false):
+		(node as Door).open((node as Node3D).to_global(Vector3(0, 0, 1)) if String(node.name) == "Xray" else null, true)
+	game.elevator.open_doors()
+	await wait_until(game.elevator.is_open, 5.0, "the elevator doors")
+	await physics_frames(3)
+	var walker := (load("res://tests/test_building.gd") as GDScript).new() as Node
+	walker.set(&"game", game)
+	var reached: Dictionary = walker.call(&"_flood", Building.elevation(39))
+	walker.free()
+	for node: Node in game.floors.floor_root.find_children("*", "Area3D", true, false):
+		if not node is ActivityStation or not (node as ActivityStation).station_key().contains("/Xray"):
+			continue
+		var at := (node as Node3D).global_position
+		var near := false
+		for spot: Vector3 in reached.values():
+			var away := spot - at
+			away.y = 0.0
+			if away.length() < 1.5 and away.dot((node as Node3D).global_basis.z) > 0.0:
+				near = true
+				break
+		check(near, "no way to " + (node as ActivityStation).station_key())

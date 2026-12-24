@@ -9,7 +9,7 @@ var _sheet: HospitalFrontSheet
 
 
 func _ready() -> void:
-	var board := pivot(Vector3(0, 0.026, -0.018))
+	var board := pivot(Vector3(0, 0.026, 0.01))
 	board.rotation_degrees.x = LEAN
 	_sheet = HospitalFrontSheet.new()
 	_sheet.name = "Chart"

@@ -206,6 +206,9 @@ func _by_kind(node: Node, at: Vector3, hit: Dictionary) -> Array:
 			for word: String in kind[0]:
 				if name_.contains(word):
 					return _heard(kind[1], kind[2])
+		var behind := _room_at(at - (hit.normal as Vector3) * 0.4)
+		if absf((hit.normal as Vector3).y) < 0.3 and behind != _room_at(_player.camera.global_position) and ROOMS.has(behind):
+			return _heard(ROOMS[behind][0], ROOMS[behind][1]) # A picture, with a wall behind it.
 		return _heard("wood", "Wood, settling a little further into the night.")
 	var way: Vector3 = hit.normal
 	if way.y > 0.7:

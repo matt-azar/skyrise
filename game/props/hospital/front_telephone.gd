@@ -39,7 +39,7 @@ func _ready() -> void:
 	HospitalFront.still(self, made)
 	var card: Array = HospitalFront.data().phone_card
 	for column: int in 2:
-		var list := words("\n".join(PackedStringArray(card.slice(column * 5, column * 5 + 5))), 0.0135, Vector3(-0.084 + column * 0.094, 0.08, 0.1062), Color("2a2622"), "typed")
+		var list := words("\n".join(PackedStringArray(card.slice(column * 5, column * 5 + 5))), 0.0115, Vector3(-0.084 + column * 0.092, 0.08, 0.1062), Color("2a2622"), "typed")
 		list.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		list.line_spacing = -3.0
 	_wheel = pivot(DIAL + Vector3(0, 0, 0.011))

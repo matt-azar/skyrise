@@ -56,7 +56,7 @@ func _build() -> void:
 	made.box(Vector3(PAPER_SIZE.x, PAPER_SIZE.y, 0.002), Vector3(-0.12, 0, 0.005), PAPER)
 	for i: int in 5:
 		made.box(Vector3(0.0008, 0.15, 0.0004), Vector3(_across(i), -0.002, 0.0063), "#8fa6c8 r0.9")
-		made.text(["250", "500", "1000", "2000", "4000"][i], 0.0085, Vector3(_across(i), 0.084, 0.0064), INK, "typed")
+		made.text(["250", "500", "1000", "2000", "4000"][i], 0.0085, Vector3(_across(i), 0.084, 0.0064), INK, "serif")
 	for i: int in 5:
 		made.box(Vector3(0.28, 0.0008, 0.0004), Vector3(-0.125, _down(i), 0.0063), "#8fa6c8 r0.9")
 	made.text("LOUD", 0.007, Vector3(-0.281, _down(0), 0.0064), INK, "typed")
@@ -78,7 +78,7 @@ func _build() -> void:
 		made.cylinder(0.015, 0.02, Vector3(0.302, 0.06 - i * 0.055, 0.01), "#101112 r0.35", Vector3(90, 0, 0), 18)
 		made.box(Vector3(0.002, 0.012, 0.001), Vector3(0.302, 0.064 - i * 0.055, 0.0205), "#e9e4d4 r0.6")
 	made.box(Vector3(0.4, 0.007, 0.009), Vector3(-0.12, 0.113, 0.012), STEEL)
-	part(made.build(), Vector3.ZERO, _face).visibility_range_end = 0.0
+	part(made.build(), Vector3.ZERO, _face).visibility_range_end = 3.5 # Small print, in a booth
 	for i: int in 2:
 		_ears.append(ball(0.008, Vector3(0.145 + i * 0.07, -0.062, 0.011), "#3a2a1c r0.3", _face))
 	_lamp = ball(0.008, Vector3(0.302, 0.103, 0.004), "#3a1510 r0.3", _face)

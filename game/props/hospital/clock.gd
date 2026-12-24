@@ -17,7 +17,7 @@ func _ready() -> void:
 	_minute = pivot(Vector3(0, 0, 0.059))
 	box(Vector3(0.008, 0.145, 0.002), Vector3(0, 0.058, 0), "#23211f r0.6", _minute)
 	ball(0.008, Vector3(0, 0, 0.061), "#17307f r0.22")
-	Hospital.listen_to(self, "loop_hospital_clock", "It is a little behind the others, and catching up.")
+	Hospital.listen_to(self, "loop_hospital_clock")
 	var timer := Timer.new()
 	timer.wait_time = 1.0
 	timer.timeout.connect(_step)

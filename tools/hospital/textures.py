@@ -94,8 +94,8 @@ def lino():
     streak = sum(np.roll(streak, k * 5, 1) for k in range(-6, 7)) / 13
     streak = streak[iy, ix]
     streak = np.clip((streak - np.percentile(streak, 1)) / (np.percentile(streak, 99) - np.percentile(streak, 1)), 0, 1)
-    color = mix(np.array([0.29, 0.085, 0.066]), np.array([0.46, 0.15, 0.11]), streak)
-    color = mix(color, np.array([0.6, 0.32, 0.24]), np.clip((streak - 0.86) * 4, 0, 0.4))
+    color = mix(np.array([0.225, 0.075, 0.062]), np.array([0.3, 0.105, 0.085]), streak)
+    color = mix(color, np.array([0.37, 0.17, 0.135]), np.clip((streak - 0.86) * 4, 0, 0.4))
     color = color * (0.92 + 0.16 * clouds(0.4))[..., None]
     save("hospital_lino", color, clouds(1.0, 8), 0.5, 0.3 + 0.18 * clouds(1.5) + 0.06 * streak)
 

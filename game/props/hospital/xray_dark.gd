@@ -44,7 +44,7 @@ func _build_lamps() -> void:
 	_bulb = _glass("fff0d0")
 	ball(0.05, Vector3(0, 0.14, 0), MILK, over).material_override = _bulb
 	_white = lamp(Vector3(1.15, 1.36, 2.55), Color("ffeccc"), 2.0, 6.5)
-	_red = lamp(Vector3(1.15, 0.85, 2.60), Color("ff1a0c"), 0.7, 6.0)
+	_red = lamp(Vector3(1.15, 0.85, 2.60), Color("ff0802"), 0.42, 6.0)
 	for z: float in [-0.88, 3.20]: # Beehive lamps, over the trays and over the bench
 		for along: float in [1.75, 3.65]:
 			var place := pivot(Vector3(z, 0.80, along))
@@ -52,7 +52,7 @@ func _build_lamps() -> void:
 			rounded(Vector3(0.12, 0.12, 0.05), 0.01, Vector3(0, 0, 0.0), DARK, place)
 			var hive := lathe([Vector2(0.052, 0), Vector2(0.055, 0.012), Vector2(0.050, 0.022), Vector2(0.052, 0.034), Vector2(0.046, 0.046), Vector2(0.046, 0.058), Vector2(0.036, 0.070), Vector2(0.030, 0.082), Vector2(0, 0.090)], Vector3(0, 0, 0.024), "#ff2410 r0.2", place)
 			hive.rotation.x = PI / 2.0
-			var paint := _glass("ff2410")
+			var paint := _glass("ff1204")
 			hive.material_override = paint
 			_reds.append(paint)
 
@@ -78,7 +78,7 @@ func _show() -> void:
 	_red.visible = not is_white
 	_bulb.emission_energy_multiplier = 2.4 if is_white else 0.0
 	for paint: StandardMaterial3D in _reds:
-		paint.emission_energy_multiplier = 0.25 if is_white else 2.2
+		paint.emission_energy_multiplier = 0.25 if is_white else 1.3
 	_handle.prompt = "Switch off the white light" if is_white else "Switch on the white light"
 
 

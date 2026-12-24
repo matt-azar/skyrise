@@ -34,7 +34,7 @@ machine = [
     *leg(-.6), *leg(.6), b(1.5, .07, .16, 0, .56, 0, MILK, .02), b(1.51, .012, .165, 0, .59, 0, COBALT, .004),
     b(2.1, .05, .70, 0, .72, 0, MILK, .024, solid=True), b(2.12, .016, .72, 0, .705, 0, CHROME, .006), b(2.02, .022, .62, 0, .77, 0, "#12100f r0.35", .01),
     *[tube([[-.95, 0, 0], [-.95, .03, .02], [.95, .03, .02], [.95, 0, 0]], .009, CHROME, 0, .735, sz * .355) for sz in (1,)],
-    *[q for sx in (-1, 1) for q in (b(.05, .05, .7, sx * 1.045, .72, 0, CHROME, .012), cyl(.05, .74, sx * 1.075, .70, .37, CHROME, turn=FLAT))],
+    *[q for sx in (-1, 1) for q in (b(.05, .05, .7, sx * 1.045, .72, 0, CHROME, .012), cyl(.05, .74, sx * 1.085, .375, 0, CHROME, turn=FLAT))],
     # The round plate of blue glass, and the drawer for the cassette below it
     cyl(.5, .008, 0, .790, 0, CHROME), cyl(.465, .004, 0, .797, 0, "#274a9a r0.08"),
     b(.56, .10, .62, 0, .615, .03, MILK, .014), b(.50, .066, .014, 0, .632, .342, CHROME, .006),
@@ -53,14 +53,14 @@ stand = [
     b(.36, .10, .10, 0, .82, .03, MILK, .014), b(.32, .06, .012, 0, .84, .084, CHROME, .005),
 ]
 # The booth. Its glass looks south, and one gets in on the east side.
-BW, BZ0, BZ1 = 3.0, -.86, .88
+BW, BZ0, BZ1 = 2.6, -.86, .88
 booth = [
     b(BW, 1.0, .07, 0, .03, BZ1, CREAM, .008, solid=True), b(BW, .06, .09, 0, 0, BZ1, IRON), b(BW + .02, .03, .10, 0, .70, BZ1, COBALT, .006), b(BW + .04, .045, .15, 0, 1.03, BZ1, MILK, .014), b(BW + .02, .06, .09, 0, 2.18, BZ1, MILK, .012), hit(BW, 1.2, .06, 0, 1.03, BZ1),
     b(.07, 1.0, BZ1 - BZ0, -BW / 2, .03, 0, CREAM, .008, solid=True), b(.10, .03, BZ1 - BZ0 + .02, -BW / 2, .70, 0, COBALT, .006), b(.15, .045, BZ1 - BZ0, -BW / 2, 1.03, 0, MILK, .014), b(.09, .06, BZ1 - BZ0, -BW / 2, 2.18, 0, MILK, .012), hit(.06, 1.2, BZ1 - BZ0, -BW / 2, 1.03, 0),
     b(.07, 1.0, .46, BW / 2, .03, BZ1 - .23, CREAM, .008, solid=True), b(.10, .03, .47, BW / 2, .70, BZ1 - .23, COBALT, .006), b(.15, .045, .48, BW / 2, 1.03, BZ1 - .23, MILK, .014), b(.09, .06, .48, BW / 2, 2.18, BZ1 - .23, MILK, .012), hit(.06, 1.2, .46, BW / 2, 1.03, BZ1 - .23),
     *[b(.055, 1.14, .055, x, 1.07, z, CHROME, .008) for x, z in ((-BW / 2, BZ1), (-.5, BZ1), (.5, BZ1), (BW / 2, BZ1), (BW / 2, BZ1 - .45), (-BW / 2, 0), (-BW / 2, BZ0 + .03))],
     b(BW - .06, 1.12, .022, 0, 1.07, BZ1, LEAD_GLASS), b(.022, 1.12, BZ1 - BZ0 - .06, -BW / 2, 1.07, 0, LEAD_GLASS), b(.022, 1.12, .42, BW / 2, 1.07, BZ1 - .23, LEAD_GLASS),
-    *bolts([-1.4 + i * .28 for i in range(11)], (.10, .60), BZ1 + .036, .02), *bolts([-1.4 + i * .28 for i in range(11)], (.86,), BZ1 + .036, .02),
+    *bolts([-1.2 + i * .24 for i in range(11)], (.10, .60), BZ1 + .036, .02), *bolts([-1.2 + i * .24 for i in range(11)], (.86,), BZ1 + .036, .02),
 ]
 # The control desk. Front +Z is where one stands; the panel slopes toward it.
 desk = [
@@ -70,7 +70,7 @@ desk = [
     *[b(.60, .5, .012, sx * .36, .19, .242, "#e2ddcf r0.25", .01) for sx in (-1, 1)], *[b(.10, .014, .02, sx * .14, .45, .256, CHROME, .005) for sx in (-1, 1)], *[b(.34, .006, .004, sx * .36, .24 + i * .022, .249, "#b8b2a2 r0.4") for sx in (-1, 1) for i in range(5)],
     b(.30, .09, .004, 0, .60, .243, COBALT, .003), *bolts((-.7, .7), (.16, .70), .242, .016),
     # The hooded screen stands at the back on the left
-    cyl(.12, .16, -.52, .92, -.22, CHROME), lathe([[.15, 0], [.165, .01], [.165, .18], [.175, .19], [.178, .235], [.166, .236], [.160, .19], [.150, .185], [.150, .02], [0, .02]], -.52, 1.10, -.20, BAKELITE, 40, turn=[78, 0, 0]),
+    cyl(.12, .125, -.52, .92, -.24, CHROME), lathe([[.15, 0], [.165, .01], [.165, .18], [.175, .19], [.178, .235], [.166, .236], [.160, .19], [.150, .185], [.150, .02], [0, .02]], -.52, 1.10, -.20, BAKELITE, 40, turn=[78, 0, 0]),
 ]
 bench = [  # The dry side of the darkroom, 3.2 m
     *[b(.9, .80, .54, x, .06, -.02, BIRCH, .008, solid=True) for x in (-1.12, 1.12)], b(3.1, .06, .48, 0, 0, -.02, IRON), hit(3.2, .86, .56, 0, 0, 0), b(3.2, .045, .62, 0, .86, 0, "#3a2a22 r0.5", .01), b(3.2, .10, .02, 0, .905, -.30, "#3a2a22 r0.5", .004), b(1.36, .06, .54, 0, .80, -.02, BIRCH),
@@ -159,7 +159,7 @@ KINDS = {
 }
 
 PROPS = [
-    P("xray_booth", "hospital_xray_booth", 11.8, 6.98), P("xray_desk", "hospital_xray_desk", 11.8, 7.50, 180),
+    P("xray_booth", "hospital_xray_booth", 11.6, 6.98), P("xray_desk", "hospital_xray_desk", 11.8, 7.50, 180),
     P("xray_machine", "hospital_xray_machine", 11.3, 11.7, 180), P("xray_stand", "hospital_xray_stand", 8.22, 11.7, 90),
     P("xray_shelf", "hospital_xray_shelf", 10.55, 14.67, 180), P("xray_rack", "hospital_xray_rack", 14.68, 10.15, -90), P("xray_hatch", "hospital_xray_hatch", 15, 11.5, -90),
     P("xray_aprons", "hospital_xray_aprons", 14.9, 6.85, -90), P("xray_transformer", "hospital_xray_transformer", 14.3, 14.52, 180),
@@ -184,12 +184,12 @@ PROPS = [
 LIGHTS = [
     Lt("xray_a", 9.7, 9.3, 2.7, (.34, .34), 1.7, 7.5, WARM, panel=False), Lt("xray_b", 13.3, 9.5, 2.7, (.34, .34), 1.7, 7.5, WARM, panel=False), Lt("xray_c", 9.7, 13.6, 2.7, (.34, .34), 1.7, 7.5, WARM, panel=False), Lt("xray_d", 13.3, 13.3, 2.7, (.34, .34), 1.6, 7.5, WARM, panel=False), Lt("xray_e", 11.8, 6.85, 2.7, (.34, .34), 1.0, 4.5, WARM, panel=False),
     Lt("xray_films", 17.3, 8.5, 2.7, (.34, .34), 1.1, 6, WARM, panel=False),
-    Lt("xray_dark_sink", 17.75, 14.2, 2.15, (.2, .2), .32, 5, RED, panel=False), Lt("xray_dark_bench", 17.75, 11.3, 2.15, (.2, .2), .26, 5, RED, panel=False),
+    Lt("xray_dark_sink", 17.75, 14.2, 2.15, (.2, .2), .2, 5, RED, panel=False), Lt("xray_dark_bench", 17.75, 11.3, 2.15, (.2, .2), .16, 5, RED, panel=False),
 ]
 M, D = "Generated/Props/XrayMachine", "Generated/Props/"
 VIEWS = [
-    view("xray_door", 8.7, 7.7, 218, -8), view("xray_corner", 14.4, 14.0, 40, -10), view("xray_machine", 11.0, 9.3, 184, -12), view("xray_table", 10.7, 10.5, 200, -32), view("xray_booth", 9.9, 10.0, -35, -8), view("xray_in_booth", 13.0, 6.6, 125, -12), view("xray_shelf", 10.5, 13.2, 180, -16), view("xray_shelf_left", 11.6, 13.7, 180, -14), view("xray_shelf_right", 9.5, 13.7, 180, -14), view("xray_stand", 9.8, 11.2, 105, -8), view("xray_rack", 13.4, 10.8, -90, -12), view("xray_corner_hv", 13.0, 13.0, 205, -8),
+    view("xray_door", 8.7, 7.7, 218, -8), view("xray_machine", 11.0, 9.3, 184, -12), view("xray_in_booth", 13.0, 6.6, 125, -12), view("xray_shelf", 10.5, 13.2, 180, -16), 
     view("xray_desk_use", 11.8, 6.6, 180, 0, station=D + "XrayDesk/Station", use=True), view("xray_hand_use", 11.3, 10.8, 180, 0, station=M + "/HandStation", use=True), view("xray_stand_use", 9.0, 11.7, 90, 0, station=D + "XrayStand/Station", use=True),
-    view("xray_film_door", 15.7, 8.5, 285, -4), view("xray_film_bank", 17.5, 7.9, 0, 0), view("xray_film_south", 17.2, 7.4, 180, -14), view("xray_film_quiz", 17.9, 8.4, -90, -8), view("xray_quiz_use", 18.5, 8.4, -90, 0, station=D + "XrayQuiz/Station", use=True), view("xray_stereo_use", 16.8, 9.3, 180, 0, station=D + "XrayStereo/Station", use=True),
-    view("xray_dark_door", 15.7, 13.0, 270, -6), view("xray_dark_bench", 17.75, 12.6, 0, -16), view("xray_dark_sink", 17.75, 12.8, 180, -22), view("xray_dark_line", 17.6, 12.6, -90, -6), view("xray_dark_west", 18.6, 12.7, 75, -6),
+    view("xray_film_bank", 17.5, 7.9, 0, 0), view("xray_quiz_use", 18.5, 8.4, -90, 0, station=D + "XrayQuiz/Station", use=True), view("xray_stereo_use", 16.8, 9.3, 180, 0, station=D + "XrayStereo/Station", use=True),
+    view("xray_dark_door", 15.7, 13.0, 270, -6), view("xray_dark_sink", 17.75, 12.8, 180, -22), 
 ]

@@ -13,11 +13,15 @@ Level 39, floor id `hospital`: a city hospital fitted out in 1951, on the night 
 ## Story (never required, never explained)
 
 - Dr. Josiah Hale's widow, Cornelia, founded the hospital in 1889. When the tower went up, its old operating theater was taken apart brick by brick and put together again here, and the new hospital was fitted out round it in 1951.
-- It is always the hour after four in the morning. The clocks run from 4:00 to 4:59, and then it is four o'clock again. The staff call it "the quiet hour".
-- The night staff, known from notes, voices and things left behind: **Miss Greer**, night supervisor, exact and gentle. **Peg Dunleavy**, switchboard, talks to everyone. **Cass**, orderly, sleeps anywhere. **Dr. Emil Farrow**, consulting, forgets his glasses. **Walter Pike**, X-ray, takes pictures of everything. **Mr. Lindqvist**, pharmacist, labels everything. **Miss Oona Vale**, laboratory, names her cultures. **Dr. Ruth Amsel**, surgeon, has not lost a patient. **Nurse Winnie Bell**, children's ward, mends toys. They have all just stepped out.
+- The clocks run from 4:00 to 4:59, and then it is four o'clock again. The staff call it "the quiet hour".
+- The night staff, known from notes, voices and things left behind: **Miss Greer**, night supervisor, exact and gentle. **Peg Dunleavy**, switchboard, talks to everyone. **Cass**, orderly, sleeps anywhere. **Dr. Emil Farrow**, consulting, forgets his glasses. **Walter Pike**, X-ray, takes pictures of everything. **Mr. Lindqvist**, pharmacist, labels everything. **Miss Oona Vale**, laboratory, names her cultures. **Dr. Ruth Amsel**, surgeon, has not lost a patient. **Nurse Winnie Bell**, children's ward, mends toys.
 - The patients are in `data/hospital/patients.json`, and every area uses the same ones. Nobody is in the beds, but the beds are warm. Bed 7 is yours.
 - **Ivy** has bed 9. She is admitted every night at four, cannot sleep, and is counting the floors. Nobody has seen her leave. A trace of her here and there, once in each area at most.
-- One strange thing in each area is plenty, and it happens only unwatched (`Hospital.when_unseen`).
+- At most one strange thing in each area, small enough to miss, that happens only unwatched (`Hospital.when_unseen`). Nothing says that it is strange: no caption, note or voice points at it.
+
+## Words
+
+Matt's rules for all text (documents, signs, prompts, captions, voices): direct and minimalist. Whole plain sentences, as few as possible, that say what a working hospital would write. No strings of short fragments, no wry afterthoughts, no hinting, no jokes that wink at the reader. The intrigue comes from the situation, not from the writing. Show, don't tell.
 
 ## Your chart
 

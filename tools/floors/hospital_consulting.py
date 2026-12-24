@@ -168,7 +168,7 @@ def shelves():
                 for _ in range(n):
                     if x + w > stop_:
                         break
-                    q += [b(w - .002, h, d, x + w / 2, y, D / 2 - .03 - d / 2, c, r=.004), b(w - .001, .012, .003, x + w / 2, y + h * .78, D / 2 - .0295, BRASS)]
+                    q += [b(w - .002, h, d, x + w / 2, y, D / 2 - .03 - d / 2, c), b(w - .001, .012, .003, x + w / 2, y + h * .78, D / 2 - .0295, BRASS)]
                     x += w
             if end - stop_ > .2:
                 q += [b(.17, .03, .22, end - .12, y + i * .03, 0, pick.choice(colors), r=.004) for i in range(3)]
@@ -277,10 +277,9 @@ def using(name, prop_, **more):
 
 
 VIEWS = [
-    view("consulting_west", 13.6, 2.2, 90), view("consulting_desk", 15.1, 3.4, -60, -14), view("consulting_desk_back", 18.9, 1.9, 75, -28), view("consulting_lane", 19.2, -1.2, 82, -4), view("consulting_eyes", 16.4, -1.0, -105, -6),
-    view("consulting_booth", 10.6, 3.2, 205, -8), view("consulting_scale", 14.1, 3.5, 180, -8), view("consulting_couch", 15.3, 3.5, 215, -10), view("consulting_corner", 17.0, 3.4, 240, -8), view("consulting_reflexes", 9.9, 1.4, 100, -20),
-    view("consulting_wall", 10.2, -.3, 95, -8), view("consulting_shelves", 14.7, 1.2, 0, -14), view("consulting_chart", 13.0, -1.6, 90, -2, 1.5), view("consulting_skeleton", 17.9, 3.4, 268, -6),
-    using("hearing_use", "ConsultingHearing", fov=52), using("reflexes_use", "ConsultingReflexes", fov=52), using("pressure_use", "ConsultingPressure", fov=54), using("measure_use", "ConsultingMeasure", fov=58), using("desk_use", "ConsultingDesk", fov=48), using("torso_use", "ConsultingTorso", fov=50), using("couch_use", "ConsultingCouch", fov=40),
-    # The driver never gets up, so the eye test comes last: its picture stays in front of the others.
-    using("eyes_use", "ConsultingEyes", fov=9.6), using("eyes_e", "ConsultingEyes", call=["show_phase", "letters"], fov=2.6), using("eyes_last", "ConsultingEyes", call=["show_phase", "last"], fov=1.9), using("eyes_plate", "ConsultingEyes", call=["show_phase", "plates"], fov=34),
+    view("consulting_desk", 15.1, 3.4, -60, -14), view("consulting_desk_back", 18.9, 1.9, 75, -28), view("consulting_lane", 19.2, -1.2, 82, -4),
+    view("consulting_booth", 10.6, 3.2, 205, -8), view("consulting_scale", 14.1, 3.5, 180, -8), view("consulting_couch", 15.3, 3.5, 215, -10),
+    view("consulting_shelves", 14.7, 1.2, 0, -14),
+    using("hearing_use", "ConsultingHearing", fov=52), using("pressure_use", "ConsultingPressure", fov=54), using("measure_use", "ConsultingMeasure", fov=58), using("desk_use", "ConsultingDesk", fov=48), using("torso_use", "ConsultingTorso", fov=50),
+    using("eyes_e", "ConsultingEyes", call=["show_phase", "letters"], fov=2.6), using("eyes_last", "ConsultingEyes", call=["show_phase", "last"], fov=1.9), using("eyes_plate", "ConsultingEyes", call=["show_phase", "plates"], fov=34),
 ]

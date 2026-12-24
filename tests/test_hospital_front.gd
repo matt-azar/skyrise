@@ -170,6 +170,10 @@ func test_hospital_front_flowers() -> void:
 	equal((_held().data.stems as Array).size(), 12, "stems, at the most")
 	await _use(shop, "Tie")
 	equal(int(_held().data.ribbon), 0, "ribbon")
+	await _use(_thing("cards"), "Choose a card")
+	check(Captions.is_asking(game.player), "no cards are offered")
+	await _leave()
+	check(not Captions.is_asking(game.player), "answers stay after leaving the cards")
 	(_thing("cards") as HospitalFrontCards).write(game.player, "moss", 1, 2)
 	equal(String(_held().data.card.to), "moss", "who the card is for")
 	var vase := _thing("vase") as HospitalFrontVase

@@ -117,7 +117,7 @@ func _ask() -> void:
 		_admit()
 		return
 	_asking = question.id
-	Captions.say(self, String(question.asks).capitalize().replace(" To ", " to ") + ("?" if question.id == "feeling" else ""), 60.0)
+	Captions.say(self, "\n" + String(question.asks).capitalize().replace(" To ", " to ") + ("?" if question.id == "feeling" else ""), 60.0)
 	Captions.offer(self, question.answers)
 
 

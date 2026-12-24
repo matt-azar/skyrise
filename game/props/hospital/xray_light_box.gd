@@ -36,7 +36,7 @@ func _ready() -> void:
 		var pane := QuadMesh.new()
 		pane.size = Vector2(0.38, 0.47)
 		var glass := StandardMaterial3D.new()
-		glass.albedo_color = Color("d8dcd6")
+		glass.albedo_color = Color("9aa09c")
 		glass.roughness = 0.35
 		glass.emission_enabled = true
 		glass.emission = Color("dfeaff")
@@ -93,14 +93,14 @@ func _set_on(i: int, now: bool, at_once: bool) -> void:
 
 func _shine(bright: float, i: int) -> void:
 	_bright[i] = bright
-	((_glass[i].mesh as QuadMesh).material as StandardMaterial3D).emission_energy_multiplier = bright * 1.15
+	((_glass[i].mesh as QuadMesh).material as StandardMaterial3D).emission_energy_multiplier = bright * 1.9
 	if _sheets[i] != null:
-		(_sheets[i].material_override as ShaderMaterial).set_shader_parameter(&"lit", 0.05 + bright * 1.05)
+		(_sheets[i].material_override as ShaderMaterial).set_shader_parameter(&"lit", 0.05 + bright * 1.75)
 	if _lamp != null:
 		var total := 0.0
 		for one: float in _bright:
 			total += one
-		_lamp.light_energy = total / _bright.size() * 1.4
+		_lamp.light_energy = total / _bright.size() * 1.8
 		_lamp.visible = total > 0.01
 
 
@@ -140,7 +140,7 @@ func hang(i: int, id: String, look: Dictionary = {}) -> void:
 
 func _hang(i: int, id: String, look: Dictionary) -> void:
 	films[i] = {"id": id, "look": look}
-	var sheet := HospitalXrayFilm.sheet(id, FILM, look, 0.05 + _bright[i])
+	var sheet := HospitalXrayFilm.sheet(id, FILM, look, 0.05 + _bright[i] * 1.75)
 	add_child(sheet)
 	sheet.position = _glass[i].position + Vector3(0, 0.01, 0.004)
 	_sheets[i] = sheet

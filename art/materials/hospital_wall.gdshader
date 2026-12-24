@@ -8,7 +8,7 @@ uniform float ground = 156.0; // The floor's height in the world: level 39.
 uniform float dado = 1.4; // A whole number of tiles, which are 0.1 high.
 uniform vec3 glaze : source_color = vec3(0.95, 0.9, 0.78);
 uniform vec3 line : source_color = vec3(0.09, 0.19, 0.5);
-uniform vec3 above : source_color = vec3(0.89, 0.8, 0.6);
+uniform vec3 above : source_color = vec3(0.87, 0.8, 0.65);
 varying vec3 at;
 varying vec3 way;
 

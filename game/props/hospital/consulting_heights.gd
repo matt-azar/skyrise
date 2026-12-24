@@ -14,12 +14,12 @@ func _ready() -> void:
 			made.text(str(inch / 12), 0.034, Vector3(-0.014, inch * 0.0254 + 0.022, 0.0126), INK_LINE, "serif_bold")
 	for other: Array in [["Cass, 1938", 1.12], ["Cass, with shoes", 1.83], ["Peg D.", 1.61], ["W. Pike (hat)", 1.79]]:
 		made.box(Vector3(0.09, 0.0012, 0.0006), Vector3(0.035, other[1], 0.0125), PENCIL)
-		made.text(other[0], 0.017, Vector3(0.037, other[1] + 0.012, 0.0126), PENCIL, "hand")
+		words(other[0], 0.02, Vector3(0.037, float(other[1]) + 0.012, 0.0128), Color("4a463e"), "hand")
 	for i: int in MARKS.size(): # The same line, gone over night after night.
 		made.box(Vector3(0.096, 0.0018, 0.0006), Vector3(0.032, float(MARKS[i][1]), 0.0125), "#17307f r0.9")
-	made.text("Ivy  4:00", 0.018, Vector3(0.04, 1.233, 0.0126), "#17307f r0.9", "hand")
-	made.text("+ ¼ in.!", 0.017, Vector3(0.04, 1.266, 0.0126), "#8a1a10 r0.9", "hand")
 	part(made.build(), Vector3.ZERO)
+	words("Ivy  4:00", 0.021, Vector3(0.04, 1.233, 0.0128), Color("17307f"), "hand")
+	words("+ ¼ in.!", 0.02, Vector3(0.04, 1.266, 0.0128), Color("8a1a10"), "hand")
 	handle("Read the marks", Vector3(0.18, 0.3, 0.05), Vector3(0, 1.3, 0.02), func(_player: Player) -> void:
 		Captions.say(self, "Ivy, at four o'clock. Ivy, at four o'clock. The line is worn into the wood. The newest is a quarter inch higher."))
 

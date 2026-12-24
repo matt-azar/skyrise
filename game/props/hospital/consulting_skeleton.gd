@@ -151,7 +151,7 @@ func _build() -> void:
 	skull.prism(PackedVector2Array([Vector2(-0.0115, 0), Vector2(0, 0.004), Vector2(0.0115, 0), Vector2(0.004, 0.03), Vector2(-0.004, 0.03)]), 0.012, Vector3(0, 0.063, 0.078), DARK)
 	for i: int in 10:
 		var x := (i - 4.5) * 0.0068
-		skull.rounded(Vector3(0.0062, 0.013, 0.007), 0.0018, Vector3(x, 0.024, 0.08 - 9.0 * x * x), "#efe8d2 r0.3")
+		skull.box(Vector3(0.0062, 0.013, 0.007), Vector3(x, 0.024, 0.08 - 9.0 * x * x), "#efe8d2 r0.3")
 	skull.tube([Vector3(0, 0.205, -0.014), Vector3(0, 0.225, -0.012), Vector3(0.012, 0.24, -0.005), Vector3(0, 0.252, -0.003), Vector3(-0.01, 0.24, -0.006)], 0.0028, STEEL, 6)
 	_add(skull, _head)
 	_jaw = pivot(Vector3(0, 0.055, 0.0), _head)
@@ -160,7 +160,7 @@ func _build() -> void:
 	jaw.tube([Vector3(-0.054, 0.012, 0.002), Vector3(-0.05, -0.035, 0.014), Vector3(-0.034, -0.058, 0.05), Vector3(-0.012, -0.064, 0.074), Vector3(0.012, -0.064, 0.074), Vector3(0.034, -0.058, 0.05), Vector3(0.05, -0.035, 0.014), Vector3(0.054, 0.012, 0.002)], 0.0095, BONE, 8)
 	for i: int in 8:
 		var x := (i - 3.5) * 0.0068
-		jaw.rounded(Vector3(0.0062, 0.013, 0.007), 0.0018, Vector3(x, -0.047, 0.077 - 9.0 * x * x), "#efe8d2 r0.3")
+		jaw.box(Vector3(0.0062, 0.013, 0.007), Vector3(x, -0.047, 0.077 - 9.0 * x * x), "#efe8d2 r0.3")
 	_add(jaw, _jaw)
 
 	for side: float in [1.0, -1.0]:

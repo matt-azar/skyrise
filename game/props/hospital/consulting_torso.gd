@@ -14,6 +14,8 @@ const PIECES: Array[Array] = [
 	["the kidneys", [0, 4, 5], Vector3(0.82, 0.0, 0.12), Vector3.ZERO],
 ]
 const HOMES: Array[Vector3] = [Vector3(0, 0.03, 0.0), Vector3(0, 0.355, 0.012), Vector3(0.016, 0.345, 0.044), Vector3(-0.034, 0.262, 0.02), Vector3(0.05, 0.235, 0.014), Vector3(0, 0.08, 0.02), Vector3(0, 0.2, -0.004)]
+const FLESH := "#dcb491 r0.7"
+const SHELL: Array[Vector2] = [Vector2(0, 0), Vector2(0.14, 0.0), Vector2(0.15, 0.05), Vector2(0.136, 0.14), Vector2(0.131, 0.2), Vector2(0.15, 0.3), Vector2(0.17, 0.38), Vector2(0.175, 0.44), Vector2(0.15, 0.5), Vector2(0.09, 0.535), Vector2(0.056, 0.56), Vector2(0.053, 0.61), Vector2(0, 0.612)]
 const GLASSES_AT := Vector3(-0.03, 0.3, 0.004)
 
 var chosen := 0
@@ -44,7 +46,7 @@ func _ready() -> void:
 	FloorManager.when_complete(func() -> void: # Glasses that were lost again are where they were.
 		if glasses_gone and recall("glasses", "") != "back" and not Hands.has(self, String(HospitalConsultingGlasses.ID)):
 			glasses_gone = false
-			_glasses.show())
+			_show_inside(is_out[0]))
 
 
 func _build() -> void:
@@ -70,6 +72,7 @@ func _build() -> void:
 	_glasses = part(HospitalConsultingGlasses.shape(), GLASSES_AT)
 	_glasses.rotation = Vector3(0.1, 0, 0.35)
 	_glasses.scale = Vector3(0.9, 0.9, 0.25) # Folded.
+	_show_inside(false)
 
 
 ## The man from the front, from the hips up to the neck.
@@ -84,14 +87,53 @@ func _outline(size: float) -> PackedVector2Array:
 	return made
 
 
+## What is inside, drawn on the outside in thin painted lines, as on a butcher's chart.
+func _draw_insides(made: BowlingAssembly) -> void:
+	var lines: Array[Array] = [["#9a3f30 r0.7", [Vector2(0.012, 0.47), Vector2(0.05, 0.488), Vector2(0.092, 0.45), Vector2(0.108, 0.36), Vector2(0.09, 0.325), Vector2(0.04, 0.345), Vector2(0.018, 0.4), Vector2(0.012, 0.47)]]]
+	lines.append(["#9a3f30 r0.7", (lines[0][1] as Array).map(func(point: Vector2) -> Vector2: return Vector2(-point.x, point.y))])
+	lines.append([COBALT, [Vector2(0, 0.575), Vector2(0, 0.5), Vector2(-0.006, 0.47)]])
+	lines.append(["#b8483c r0.6", [Vector2(0.0, 0.42), Vector2(0.024, 0.428), Vector2(0.042, 0.408), Vector2(0.03, 0.375), Vector2(0.012, 0.358), Vector2(-0.008, 0.385), Vector2(0.0, 0.42)]])
+	lines.append(["#7a4028 r0.7", [Vector2(-0.1, 0.27), Vector2(-0.09, 0.31), Vector2(-0.02, 0.312), Vector2(0.03, 0.296), Vector2(-0.03, 0.272), Vector2(-0.075, 0.25), Vector2(-0.1, 0.27)]])
+	lines.append(["#b9782c r0.7", [Vector2(0.036, 0.295), Vector2(0.074, 0.29), Vector2(0.072, 0.25), Vector2(0.03, 0.232), Vector2(0.004, 0.24), Vector2(0.034, 0.26), Vector2(0.036, 0.295)]])
+	var coil: Array[Vector2] = []
+	for i: int in 41:
+		var row := i / 8
+		coil.append(Vector2((-0.06 if row % 2 == 0 else 0.06) * (1.0 - (i % 8) / 3.5), 0.208 - i * 0.0031))
+	lines.append(["#c0705e r0.7", coil])
+	for line: Array in lines:
+		var path: Array[Vector3] = []
+		var points: Array = line[1]
+		var last := points.size() - 1
+		var is_loop := (points[0] as Vector2).is_equal_approx(points[last])
+		for i: int in last:
+			var before: Vector2 = points[i - 1] if i > 0 else points[last - 1] if is_loop else points[0]
+			var after: Vector2 = points[i + 2] if i + 2 <= last else points[1] if is_loop else points[last]
+			for j: int in 5: # In short steps, to be round and follow the chest.
+				path.append(_on_shell((points[i] as Vector2).cubic_interpolate(points[i + 1], before, after, j / 5.0)))
+		path.append(_on_shell(points[last]))
+		made.tube(path, 0.0016, line[0], 5)
+
+
+## A point of the front, seen from before him.
+func _on_shell(at: Vector2) -> Vector3:
+	var above := 1
+	while above < SHELL.size() - 2 and SHELL[above].y < at.y:
+		above += 1
+	var low := SHELL[above - 1]
+	var high := SHELL[above]
+	var half := lerpf(low.x, high.x, clampf((at.y - low.y) / maxf(high.y - low.y, 0.001), 0.0, 1.0))
+	return Vector3(at.x, at.y, 0.62 * sqrt(maxf(half * half - at.x * at.x, 0.0)) + 0.0004)
+
+
 func _shape(which: int, made: BowlingAssembly) -> void:
 	match which:
 		0: # A chest and belly in one shell, with a number painted on it.
-			var shell := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.14, 0.0), Vector2(0.15, 0.05), Vector2(0.136, 0.14), Vector2(0.131, 0.2), Vector2(0.15, 0.3), Vector2(0.17, 0.38), Vector2(0.175, 0.44), Vector2(0.15, 0.5), Vector2(0.09, 0.535), Vector2(0.056, 0.56), Vector2(0.053, 0.61), Vector2(0, 0.612)]), null, 36, Vector2(1.0, 0.62))
-			made.add(shell, Vector3.ZERO, PLASTER)
+			var shell := Shapes.lathe(PackedVector2Array(SHELL), null, 36, Vector2(1.0, 0.62))
+			made.add(shell, Vector3.ZERO, FLESH)
+			_draw_insides(made)
 			for side: float in [-1.0, 1.0]:
-				made.ball(Vector3(0.09, 0.1, 0.1), Vector3(side * 0.158, 0.462, -0.004), PLASTER)
-				made.tube([Vector3(side * 0.02, 0.527, 0.05), Vector3(side * 0.09, 0.522, 0.05), Vector3(side * 0.15, 0.505, 0.02)], 0.0075, PLASTER, 7)
+				made.ball(Vector3(0.09, 0.1, 0.1), Vector3(side * 0.158, 0.462, -0.004), FLESH)
+				made.tube([Vector3(side * 0.02, 0.527, 0.05), Vector3(side * 0.09, 0.522, 0.05), Vector3(side * 0.15, 0.505, 0.02)], 0.0075, FLESH, 7)
 			made.ball(Vector3(0.012, 0.016, 0.006), Vector3(0, 0.13, 0.0855), "#b98a72 r0.8")
 			_number(made, "1", Vector3(0.1, 0.06, 0.0745))
 		1:
@@ -201,18 +243,27 @@ func move_chosen() -> bool:
 	var to := _place(chosen)
 	sound("hospital_consulting_plaster_off" if goes_out else "hospital_consulting_plaster_on", node.position, -6.0, randf_range(0.92, 1.08))
 	var from := node.position
+	_show_inside(true)
 	var tween := create_tween()
 	tween.tween_method(func(done: float) -> void:
 		node.position = from.lerp(to, done) + Vector3(0, 0.05, 0.16) * sin(done * PI), 0.0, 1.0, 0.5).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(func() -> void: _show_inside(is_out[0]))
 	_bob = -0.6
 	if chosen == 3 and goes_out and not glasses_gone:
-		await tween.finished
-		Captions.say(self, "Behind the liver: a pair of spectacles.")
-		choose(PIECES.size())
+		tween.tween_callback(func() -> void:
+			Captions.say(self, "Behind the liver: a pair of spectacles.")
+			choose(PIECES.size()))
 	elif not true in is_out:
 		say("torso_whole")
 	_hint()
 	return true
+
+
+## With the front on, nothing behind it needs drawing.
+func _show_inside(is_seen: bool) -> void:
+	for i: int in range(1, _nodes.size()):
+		_nodes[i].visible = is_seen or is_out[i]
+	_glasses.visible = is_seen and not glasses_gone
 
 
 func take_glasses() -> void:
@@ -244,4 +295,4 @@ func restore(state: Variant) -> void:
 		is_out[i] = bool(out[i])
 		_nodes[i].position = _place(i)
 	glasses_gone = bool(saved.get("glasses", false))
-	_glasses.visible = not glasses_gone
+	_show_inside(is_out[0])

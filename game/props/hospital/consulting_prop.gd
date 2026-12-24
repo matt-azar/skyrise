@@ -63,8 +63,10 @@ func drawer(size: Vector3, at: Vector3, paint: String, told: String, inside := C
 	for side: float in [-1.0, 1.0]:
 		made.box(Vector3(0.01, size.y - 0.04, size.z), Vector3(side * (size.x / 2.0 - 0.02), -0.012, -size.z / 2.0), BIRCH)
 	part(made.build(), Vector3.ZERO, tray)
+	var things := pivot(Vector3(0, -size.y / 2.0 + 0.018, -size.z / 2.0), tray)
 	if inside.is_valid():
-		inside.call(pivot(Vector3(0, -size.y / 2.0 + 0.018, -size.z / 2.0), tray))
+		inside.call(things)
+	things.hide() # Nothing in a shut drawer is drawn.
 	var state := {"out": false}
 	var pull := Interactable.new()
 	pull.prompt = "Open the drawer"
@@ -75,7 +77,10 @@ func drawer(size: Vector3, at: Vector3, paint: String, told: String, inside := C
 		state.out = not state.out
 		pull.prompt = "Close the drawer" if state.out else "Open the drawer"
 		sound("drawer_open" if state.out else "drawer_close", at, -12.0, randf_range(0.95, 1.05))
-		create_tween().tween_property(tray, ^"position:z", at.z + (size.z * 0.62 if state.out else 0.0), 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		things.show()
+		var slide := create_tween()
+		slide.tween_property(tray, ^"position:z", at.z + (size.z * 0.62 if state.out else 0.0), 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		slide.tween_callback(func() -> void: things.visible = state.out)
 		if state.out and not told.is_empty():
 			Captions.say(self, told))
 	return tray
