@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5f7370d765a4ca8f802e8dd80941fe04 as 2d2bfc140e22e92b0aee8ac3b709e1b5
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/dining_setting.gd" id="ext_2"]

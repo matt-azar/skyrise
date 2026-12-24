@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 76ca27c313c60edcdd1dcb3702fe078b as 3445349d9dbdfdd3c1e3fe54d72b544b
 
 [ext_resource type="Script" path="res://game/props/bowling/bar_ashtray.gd" id="ext_1"]
 

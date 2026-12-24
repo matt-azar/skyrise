@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2ed5a459b805957198def72f07a5f4ad as fd38b9f27eebe067e819a0fbfcfbf2ea
 
 [ext_resource type="Script" path="res://game/props/hotel/barber_chair.gd" id="ext_1"]
 

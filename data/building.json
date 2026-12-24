@@ -15,6 +15,7 @@
     { "level": 8, "label": "8", "name": "The Eleventh Frame", "floor": "bowling" },
     { "level": 9, "label": "9", "name": "The Lounge", "floor": "bowling", "storey": 1 },
     { "level": 10, "label": "10", "name": "Movie theater", "floor": "theater" },
+    { "level": 11, "label": "11", "name": "Movie theater balcony", "floor": "theater", "storey": 1 },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
     { "level": 22, "label": "22", "name": "The Evenholm", "floor": "hotel" },
     { "level": 23, "label": "23", "name": "The Evenholm, mezzanine", "floor": "hotel", "storey": 1 },
@@ -23,10 +24,16 @@
     { "level": 26, "label": "26", "name": "Vesper Mutual, 1986", "floor": "office80", "storey": 0 },
     { "level": 27, "label": "27", "name": "Records Archive", "floor": "office80", "storey": 1 },
     { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" },
+<<<<<<< HEAD
     { "level": 35, "label": "35", "name": "Cloud Pier", "floor": "amusement_park" },
     { "level": 36, "label": "36", "name": "The Midway", "floor": "amusement_park", "storey": 1 },
     { "level": 37, "label": "37", "name": "Topsy-Turvy Deck", "floor": "amusement_park", "storey": 2 },
     { "level": 38, "label": "38", "name": "Starlight Deck", "floor": "amusement_park", "storey": 3 },
+=======
+    { "level": 45, "label": "45", "name": "Vesper Television", "floor": "tv_studio" },
+    { "level": 46, "label": "46", "name": "Vesper Television, upper", "floor": "tv_studio", "storey": 1 },
+    { "level": 52, "label": "52", "name": "Radio station", "floor": "radio" },
+>>>>>>> origin/master
     { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
     { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
     { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },

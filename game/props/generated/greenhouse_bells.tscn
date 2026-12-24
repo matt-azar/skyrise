@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d3daa42b1981b08eb2b55b3402a3ffa0 as 9770705238a83892b591eafbcb383f14
 
 [ext_resource type="Script" path="res://game/props/greenhouse/bells.gd" id="ext_1"]
 

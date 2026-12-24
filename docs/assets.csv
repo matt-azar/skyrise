@@ -104,6 +104,7 @@ art/textures/office80_archive/,Boxes and ledgers drawn by tools/office80/archive
 art/textures/office80_posters/,"Posters, a wall calendar and desk photos drawn by tools/assets/office80_posters.py",Made for Skyrise,Skyrise,Own work
 art/sounds/switch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/tile.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/arcade_art/,"Posters, box art, cartridge labels and marquees for invented games, painted by tools/arcade/art.py",Made for Skyrise,Skyrise,Own work
 art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
 art/textures/carpet/,Carpet012,https://ambientcg.com/view?id=Carpet012,Lennart Demes,CC0
 art/textures/ceiling/,OfficeCeiling001,https://ambientcg.com/view?id=OfficeCeiling001,Lennart Demes,CC0
@@ -361,6 +362,27 @@ art/sounds/loop_greenhouse_hose.ogg,Made by tools/audio/sounds.py,Made for Skyri
 art/sounds/flush.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_dryer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+https://github.com/matt-azar/skyrise/releases/download/films-1/the_bat_whispers.ogv,"The Bat Whispers (1930), with its original sound, converted by tools/theater/films.py. Not in the repository: ordered from inside the game",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US (published 1930, before 1931)"
+art/kinema/disc_cats.jpg,"Phenakistoscope disc with cats and a donkey, c. 1830","https://commons.wikimedia.org/wiki/File:Optical_Toy,_Phenakistiscope_Disc_with_Cats_and_Donkey,_ca._1830_(CH_18607981).jpg","Unknown artist; published by Jos. Bermann, Vienna","Public domain in the US (published c. 1830, before 1931)"
+art/kinema/disc_dancer.jpg,"Phenakistoscope disc with a dancing man, c. 1835","https://commons.wikimedia.org/wiki/File:Optical_Toy,_Phenakistiscope_Disc_with_Dancing_Man,_ca._1835_(CH_18607977).jpg","Unknown artist; published by Trentsensky & Vieweg, Vienna","Public domain in the US (published c. 1835, before 1931)"
+art/kinema/disc_shapes.jpg,"Phenakistoscope disc with geometric shapes, c. 1840","https://commons.wikimedia.org/wiki/File:Optical_Toy,_Phenakistiscope_Disc_with_Geometric_Shapes,_ca._1840_(CH_18607983).jpg","Unknown artist; published by Josef Bermann, Vienna","Public domain in the US (published c. 1840, before 1931)"
+art/kinema/strip_waltz.jpg,"Zoetrope strip of dancers, c. 1860","https://commons.wikimedia.org/wiki/File:Print,_Zoetrope_Strip,_Dancers,_ca._1860_(CH_18760339).jpg",Unknown artist,"Public domain in the US (published c. 1860, before 1931)"
+art/kinema/strip_dog.jpg,"Zoetrope strip of a dog catching a ball, c. 1860","https://commons.wikimedia.org/wiki/File:Print,_Zoetrope_Strip,_Dog_Catching_Ball,_ca._1860_(CH_18760345).jpg",Unknown artist,"Public domain in the US (published c. 1860, before 1931)"
+art/kinema/horse.jpg,"The Horse in Motion: Sallie Gardner, 1878",https://commons.wikimedia.org/wiki/File:Eadweard_Muybridge-Sallie_Gardner_1878.jpg,Eadweard Muybridge,"Public domain in the US (published 1878, before 1931)"
+art/kinema/slide_garden.jpg,"Hand-colored lantern slide of a Newport garden, 1917","https://commons.wikimedia.org/wiki/File:%22Beacon_Hill_House,%22_Arthur_Curtiss_James_house,_Beacon_Hill_Road,_Newport,_Rhode_Island._Vegetable_garden_LCCN2008675700.jpg",Frances Benjamin Johnston,Public domain (marked so on the file page; made 1917)
+art/kinema/slide_comet.jpg,The Great Comet of 1881,https://commons.wikimedia.org/wiki/File:Trouvelot_-_The_great_comet_of_1881_-_1881.jpg,Étienne Léopold Trouvelot,"Public domain in the US (published 1881, before 1931)"
+art/kinema/slide_eclipse.jpg,"Total eclipse of the sun, 1878",https://commons.wikimedia.org/wiki/File:Trouvelot_-_Total_eclipse_of_the_sun_-_1878.jpg,Étienne Léopold Trouvelot,"Public domain in the US (published 1881-82, before 1931)"
+art/kinema/slide_skeleton.jpg,"Sketches for a magic lantern slide, 1659",https://commons.wikimedia.org/wiki/File:1659_Christiaan_Huygens_-_figure1_for_magic_lantern.jpg,Christiaan Huygens,"Public domain (drawn 1659, author died 1695)"
+art/kinema/strip_moth.jpg,Zoetrope strip of a moth (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/strip_stairs.jpg,Zoetrope strip of a man on stairs (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/slide_notice.jpg,Lantern slide: Kindly Remain Seated (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/slide_room.jpg,Lantern slide of a room (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/thaumatrope.jpg,Bird and cage (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/puppets.png,Shadow puppets (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/kinema/town.png,Shadow theater skyline (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_kinema_spin.ogg,Spinning drum (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/sounds/kinema_slide.ogg,Lantern slide carrier (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
+art/sounds/kinema_hoof.ogg,Hoofbeat (made by tools/theater/kinema.py),Made for Skyrise,Skyrise,Own work
 art/textures/aq_sea/,"Rock, coral and sand height maps for the aquarium, drawn by tools/aquarium/detail.py",Made for Skyrise,Skyrise,Own work
 game/props/aquarium/generated/,"Rocks, corals, kelp and lost things, sculpted by scripts/scenery",Made for Skyrise,Skyrise,Own work
 art/sounds/aquarium_jar_pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -667,8 +689,6 @@ art/models/museum_off_ayeaye/,Daubentonia madagascariensis: Mandible,https://3d.
 art/models/museum_off_urchin/,Hemicidaris crenularis (Lamarck),https://3d.si.edu/object/3d/28591049-ec52-495c-9e4b-b46fe02ecc57,Smithsonian Institution,CC0
 art/textures/museum_off_world/,Antique style world map drawn from Natural Earth outlines,https://www.naturalearthdata.com/,Skyrise and Natural Earth,Public domain
 art/sounds/*museum_*.ogg,Made by tools/audio/museum/,Made for Skyrise,Skyrise,Own work
-art/theater/flipbooks/supper.jpg,"Cards cut from The Haunted House (1908) by tools/theater/flipbooks.py",https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
-art/theater/flipbooks/voyage.jpg,"Cards cut from A Trip to the Moon (1902) by tools/theater/flipbooks.py",https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,"Public domain in the US (published 1902, before 1931)"
 art/sounds/card.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/key_tap.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mouse_click.ogg,Made by game/skyos/make_sounds.py,Made for Skyrise,Skyrise,Own work
@@ -756,11 +776,55 @@ art/textures/bowling/,"Bowling posters, photographs and labels made by tools/flo
 art/textures/bowling_carpet/,Bowling alley carpets drawn by tools/floors/bowling_carpet.py,Made for Skyrise,Skyrise,Own work
 art/sounds/bowling_*.ogg,All other bowling sounds made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_bowling_*.ogg,All other bowling loops made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/hall.webp (elephant),"An Elephant with Howdah (c. 1485), Cleveland Museum of Art",https://clevelandart.org/art/1927.199,"Martin Schongauer (German, c. 1450–1491)",CC0
+art/textures/museum_prints/hall.webp (rhinoceros),"The Rhinoceros (1515), Cleveland Museum of Art",https://clevelandart.org/art/1993.9,"Albrecht Dürer (German, 1471–1528)",CC0
+art/textures/museum_prints/hall.webp (deer),"Cervus Virginianus (1848), Art Institute of Chicago",https://www.artic.edu/artworks/104328,"John Woodhouse Audubon, American, 1812-1862",CC0 (public domain)
+art/textures/museum_prints/hall.webp (north_sky),"Celestial Map of the Northern Sky with the Twelve Zodiac Signs (1515), Art Institute of Chicago",https://www.artic.edu/artworks/106550,"Albrecht Dürer, German, 1471-1528",CC0 (public domain)
+art/textures/museum_prints/hall.webp (south_sky),"Celestial Map of the Southern Sky (Imagines coeli meridionales) (1515), Art Institute of Chicago",https://www.artic.edu/artworks/106549,"Albrecht Dürer, German, 1471-1528",CC0 (public domain)
+art/textures/museum_prints/hall.webp (world),"Map of the World (1889), Art Institute of Chicago",https://www.artic.edu/artworks/152509,"Unknown Artist (English, 19th century), after John Paul Cimerlin (Italian, active c. 1566)",CC0 (public domain)
+art/textures/museum_prints/hall.webp (winds),"Map of the World: Tradewinds (1511, reprinted 1889), Art Institute of Chicago",https://www.artic.edu/artworks/31867,"Unknown Artist (English, 19th century), published by Bernardi Sylvani (Italian, active 1511)",CC0 (public domain)
+art/textures/museum_prints/hall.webp (rose),"The Roses: China or Bengal Rose (1817–24), Cleveland Museum of Art",https://clevelandart.org/art/1943.138,"Henri Joseph Redouté (French, 1766–1853); Bessin (French); Pierre-Joseph Redouté",CC0
+art/textures/museum_prints/wildlife.webp (antelopes),"Kunstformen der Natur (1904), page image 494",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/wildlife.webp (bats),"Kunstformen der Natur (1904), page image 330",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/wildlife.webp (duck),"Harlequin Duck (1826/39), Art Institute of Chicago",https://www.artic.edu/artworks/183041,"Robert Havell (English, 1793-1878), after John James Audubon (American, 1785-1851)",CC0 (public domain)
+art/textures/museum_prints/wildlife.webp (hummingbirds),"Kunstformen der Natur (1904), page image 490",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/wildlife.webp (jay),"Florida Jay (1830), Art Institute of Chicago",https://www.artic.edu/artworks/18878,"Robert Havell (English, 1793-1878), after John James Laforest Audubon (American, 1785-1851)",CC0 (public domain)
+art/textures/museum_prints/wildlife.webp (pepper),"Histoire générale des insects de Suriname et de toute l'Europe:  Vol I, No. 55 - Poivre d'inde (1771), Cleveland Museum of Art",https://clevelandart.org/art/1955.320,"Maria Sibylla Merian (German, active Netherlands, 1647–1717)",CC0
+art/textures/museum_prints/wildlife.webp (insects),"Muscarum Scarabeorum, vermiumque Variae Figure & Formae: A Moth, Three Butterflies and Two Beetles (1646), Cleveland Museum of Art",https://clevelandart.org/art/2006.120,"Wenceslaus Hollar (Bohemian, 1607–1677)",CC0
+art/textures/museum_prints/wildlife.webp (bindweed),"Convolvulus and Metamorphosis of the Convolvulus Hawk Moth (c. 1670–90), Cleveland Museum of Art",https://clevelandart.org/art/2019.9,"Maria Sibylla Merian (German, active Netherlands, 1647–1717)",CC0
+art/textures/museum_prints/wildlife.webp (radiolaria),"Kunstformen der Natur (1904), page image 14",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/earth.webp (crystal),"British Mineralogy, volume 2 (1806), page image 81",https://archive.org/details/britishmineralog02sowe,James Sowerby,"Public domain (published about 1806, author died 1822)"
+art/textures/museum_prints/earth.webp (coal),"Geology and Mineralogy, volume 2 (1837), page image 288",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
+art/textures/museum_prints/earth.webp (calcite),"British Mineralogy, volume 2 (1806), page image 195",https://archive.org/details/britishmineralog02sowe,James Sowerby,"Public domain (published about 1806, author died 1822)"
+art/textures/museum_prints/earth.webp (vesuvius),"Eruption of Mount Vesuvius in 1769 (1808), Cleveland Museum of Art",https://clevelandart.org/art/1959.294,"Thomas Sutherland (British, 1785–1838); Berardo Galiani (Italian, 1724–1774); Robert John Thornton (British, 1768–1837)",CC0
+art/textures/museum_prints/earth.webp (ammonites),"Kunstformen der Natur (1904), page image 212",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/earth.webp (trilobites),"Kunstformen der Natur (1904), page image 226",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/museum_prints/earth.webp (plesiosaur),"Geology and Mineralogy, volume 2 (1837), page image 162",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
+art/textures/museum_prints/earth.webp (sea_lily),"Geology and Mineralogy, volume 2 (1837), page image 258",https://archive.org/details/geologymineralog02buckuoft,William Buckland,"Public domain (published 1837, author died 1856)"
+art/textures/museum_prints/earth.webp (shell),"Shells:  Mitra papalis L (c. 1640s), Cleveland Museum of Art",https://clevelandart.org/art/1991.219,"Wenceslaus Hollar (Bohemian, 1607–1677)",CC0
+art/textures/museum_prints/posters.webp (whales),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (ferns),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (ice),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (beetles),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/textures/museum_prints/posters.webp (comet),"Poster for an invented exhibition, painted by tools/museum/posters.py",Made for Skyrise,Skyrise,Own work
+art/theater_decor/house.jpg,"Photograph of a theater interior, c1909; cropped and resized by tools/theater/decor.py",https://www.loc.gov/item/2002711649/,"Decorators' Supply Co., Chicago",No known restrictions on publication (Library of Congress)
+art/theater_decor/canton.jpg,"Photograph of a movie house, 1921; cropped and resized by tools/theater/decor.py",https://www.loc.gov/item/2005676198/,Wittemann Collection,No known restrictions on publication (Library of Congress)
+art/theater_decor/patent.jpg,"Drawing from US patent 707,934, Projecting-Kinetoscope, 1902; cropped and resized by tools/theater/decor.py",https://patents.google.com/patent/US707934A/en,Woodville Latham,Public domain (US patent drawing granted 1902)
+art/theater_decor/portraits.jpg,"Three studio portraits: Viola Dana, Valentino, Lillian Gish; cropped and resized by tools/theater/decor.py",https://www.loc.gov/item/2014715546/ https://www.loc.gov/item/2014718942/ https://www.loc.gov/item/2014712807/,Bain News Service,No known restrictions on publication (Library of Congress)
+art/theater_decor/cards_moon.jpg,"Lobby cards with stills from A Trip to the Moon (1902), made by tools/theater/decor.py",https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,"Public domain in the US (published 1902, before 1931)"
+art/theater_decor/cards_usher.jpg,"Lobby cards with stills from The Fall of the House of Usher (1928), made by tools/theater/decor.py",https://archive.org/details/Fall_of_the_House_of_Usher_1928_Watson,J. S. Watson and Melville Webber,"Public domain in the US (published 1928, before 1931)"
+art/theater_decor/cards_haunted_house.jpg,"Lobby cards with stills from The Haunted House (1908), made by tools/theater/decor.py",https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
+art/theater_decor/cards_skyscrapers.jpg,"Lobby cards with stills from The Skyscrapers of New York (1906), made by tools/theater/decor.py",https://archive.org/details/TheSkyscrapersOfNewYork,F. A. Dobson,"Public domain in the US (published 1906, before 1931)"
+art/theater_decor/cards_subway.jpg,"Lobby cards with stills from Interior New York Subway (1905), made by tools/theater/decor.py",https://archive.org/details/new-york-city-subway-ride,G. W. Bitzer,"Public domain in the US (published 1905, before 1931)"
+art/theater_decor/cards_manhatta.jpg,"Lobby cards with stills from Manhatta (1921), made by tools/theater/decor.py",https://archive.org/details/Manhatta_1921,Charles Sheeler and Paul Strand,"Public domain in the US (published 1921, before 1931)"
+art/theater_decor/cards_bat_whispers.jpg,"Lobby cards with stills from The Bat Whispers (1930), made by tools/theater/decor.py",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US since January 1, 2026 (published 1930, before 1931)"
+art/theater_decor/strip.jpg,"Twelve frames of The Bat Whispers (1930) on a light table, made by tools/theater/decor.py",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US since January 1, 2026 (published 1930, before 1931)"
+art/theater_decor/papers.jpg,"Usher rules, programs and tickets",Made by tools/theater/decor.py,Skyrise,Own work
+art/theater_decor/clock.jpg,Clock face,Made by tools/theater/decor.py,Skyrise,Own work
 art/mezzanine/globe.jpg,Globe map drawn from Natural Earth 1:110m land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
 art/mezzanine/,Slides made from views of the game itself by game/props/mezzanine/make_slides.gd and make_art.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mezzanine/,Made in code; the jukebox tunes are public domain works,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_fire.ogg,Made in code,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
 art/sounds/hotel_curtain.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
 art/sounds/hotel_drawer.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
 art/sounds/hotel_flap.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
@@ -1251,3 +1315,97 @@ art/textures/pier_boards/,"weathered_planks, bleached and stained by tools/asset
 art/textures/pier_canvas_*/,Stained awning canvas drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_rust/,Rusting painted iron drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/textures/pier_sky/,Painted night sky drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
+art/models/hand_truck/,hand_truck,https://polyhaven.com/a/hand_truck,Mutanzom3D,CC0
+art/models/wooden_crate_02/,wooden_crate_02,https://polyhaven.com/a/wooden_crate_02,James Ray Cock and Jurita Burger,CC0
+art/models/handsaw_wood/,handsaw_wood,https://polyhaven.com/a/handsaw_wood,Konrad Szałankiewicz,CC0
+art/models/wooden_hammer_01/,wooden_hammer_01,https://polyhaven.com/a/wooden_hammer_01,James Ray Cock,CC0
+art/models/metal_toolbox/,metal_toolbox,https://polyhaven.com/a/metal_toolbox,Mateusz Sadek,CC0
+art/sounds/tv_theme.ogg,tv_theme,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/loop_tv_bed.ogg,loop_tv_bed,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/loop_tv_tone.ogg,loop_tv_tone,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/loop_tv_hum.ogg,loop_tv_hum,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/loop_tv_air.ogg,loop_tv_air,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_buzz.ogg,tv_buzz,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_gong.ogg,tv_gong,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_applause.ogg,tv_applause,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_thunder.ogg,tv_thunder,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_hiss.ogg,tv_hiss,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/voices/tv_control/,Synthetic speech,Made for Skyrise with Kokoro-82M (Apache 2.0),Skyrise,Own work
+art/models/throw_pillows_01/,throw_pillows_01,https://polyhaven.com/a/throw_pillows_01,Serhii Khromov,CC0
+art/pictures/tv_manhattan.png,Made by tools/city/news_map.py from data/city,NYC Open Data and made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_dial.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_static.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_teletype.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_bell.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_carriage.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_copier.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_drawer.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_flick.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_handset.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_key.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_pour.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_ring.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_tear.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/voices/tv_news/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*tv_quiz_*.ogg,Made by tools/audio/tv_quiz.py; the laughs layer Kokoro synthetic voices,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_dial_tone.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_prompter.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_china.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_clapper.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_mic_tap.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_receiver.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_tea_pour.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_umbrella.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/film/tv_clouds.ogv,"28 s cut from Know Your Clouds (1967, TF, PIN 29265), silent",https://archive.org/details/gov.dod.dimoc.29265,U.S. Air Force,Public domain (work of the U.S. government; marked CC0 by Public.Resource.Org)
+art/film/tv_antenna.ogv,"24 s cut from Radar Moon Experiment (1946, National Archives 111-ADC-9973), silent",https://archive.org/details/111-adc-9973,U.S. Army Signal Corps,Public domain (work of the U.S. government)
+art/film/tv_earth.ogv,"27 s cut from Air Force Global Weather Central (1971, TF 6139, PIN 27908), silent",https://archive.org/details/gov.dod.dimoc.27908,U.S. Air Force,Public domain (work of the U.S. government; marked CC0 by Public.Resource.Org)
+art/film/tv_airmail.ogv,"23 s cut from Watching the Weather Above (1925, National Archives 33-262), silent",https://archive.org/details/33-262-r1,U.S. Department of Agriculture,Public domain (work of the U.S. government; published before 1931)
+art/textures/tv_tape_labels.png,"Spine labels for the tape library, drawn by tools/assets/tv_tape_labels.py",Made for Skyrise,Skyrise,Own work
+art/voices/tv_tapes/,"Tape, note and console lines, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_roll.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_servo.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_snow.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_tape.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_anthem.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_clunk.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_cup.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_knife.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_plug.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_putt.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_thread.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_wind.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/textures/tv_posters.png,"Posters for Vesper shows, drawn by tools/assets/tv_posters.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_attic_*.ogg,Made by tools/audio/tv_attic.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_attic_*.ogg,Made by tools/audio/tv_attic.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_foley_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_foley_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_makeup_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_makeup_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_star_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_star_radio.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_lamps.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_murmur.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_zoom.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_dimmer.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_fader.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_desk_button.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_frame.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/music/radio/blue_hour_standing.ogg,"Blue Hour, Standing, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/bossa_empty_pool.ogg,"Bossa for an Empty Pool, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/coat_check_waltz.ogg,"The Coat Check Waltz, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/last_cab_no_fare.ogg,"Last Cab, No Fare, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/moth_lagoon.ogg,"Moth Lagoon, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/evening_office.ogg,"Evening Office, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/small_hours_tock.ogg,"Lullabies for the Small Hours, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/both_lanes.ogg,"Night Road, Both Lanes, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/rain_one_note.ogg,"Rain, With One Note, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/know_your_equipment.ogg,"Know Your Equipment, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/captain_button.ogg,"Captain Button Counts the Stairs, made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/room_four_am.ogg,"Room, 4 A.M., made by tools/audio/radio_music.py",Made for Skyrise,Skyrise,Own work
+art/music/radio/three_oclock_1922.ogg,"Three O'Clock in the Morning, a real record: Paul Whiteman and His Orchestra, Victor 18940, 1922",https://www.loc.gov/item/jukebox-63256/,Paul Whiteman and His Orchestra,Public domain in the US (published 1925 or earlier)
+art/music/radio/down_hearted_1923.ogg,"Down Hearted Blues, a real record: Bessie Smith, Columbia A3844, 1923",https://www.loc.gov/item/jukebox-670189/,Bessie Smith,Public domain in the US (published 1925 or earlier)
+art/music/radio/riverboat_shuffle_1924.ogg,"Riverboat Shuffle, a real record: Wolverine Orchestra, Gennett 5454, 1924",https://archive.org/details/78_riverbeat-shuffle_wolverine-orchestra-carmichael_gbia0009181a,Wolverine Orchestra,Public domain in the US (published 1925 or earlier)
+art/music/radio/play_me_slow_1925.ogg,"Play Me Slow, a real record: Fletcher Henderson's Orchestra, Columbia 292-D, 1925",https://www.loc.gov/item/jukebox-675450/,Fletcher Henderson and His Orchestra,Public domain in the US (published 1925 or earlier)
+art/sounds/radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
+art/textures/radio_prints.webp,"The radio station's posters and stickers, drawn by tools/floors/radio/prints.py",Made for Skyrise,Skyrise,Own work

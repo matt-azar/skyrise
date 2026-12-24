@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 525749ec55aecf6a0b5b9a02897f88f9 as 292627585eb805417ae1b75aad35a0a4
 
 [ext_resource type="Script" path="res://game/props/museum/hall/portrait.gd" id="ext_1"]
 

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 626463ca201c80669bb3eb69b9734b17 as 8bfa5e4c2b6aefc953193801a55d360f
+
+[ext_resource type="Script" path="res://game/props/tv_studio/control/small_things.gd" id="ext_1"]
+
+[node name="TvControlSmall" type="StaticBody3D" unique_id=1506731320]
+script = ExtResource("ext_1")

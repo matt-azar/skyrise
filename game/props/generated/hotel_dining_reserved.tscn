@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4f0219fcb795691fd0a2c6d7c2111aeb as c2cd549adb75982122ddbbcc98b700df
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_linen.tres" id="ext_2"]

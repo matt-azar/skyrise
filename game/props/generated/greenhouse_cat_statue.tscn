@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 4871199ac19650263922aae2f4acd1cc as e7810b842e729d6df38913e3e3eb4cf1
 
 [ext_resource type="PackedScene" path="res://art/models/concrete_cat_statue/concrete_cat_statue.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/cat_statue.gd" id="ext_2"]

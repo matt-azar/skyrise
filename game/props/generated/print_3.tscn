@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 042ce73fb700384d19e41a9486a68b0f as 30af9c83e5782e7a1df2b4ceba2acf56
 
 [ext_resource type="Material" path="res://art/materials/trim.tres" id="ext_1"]
 

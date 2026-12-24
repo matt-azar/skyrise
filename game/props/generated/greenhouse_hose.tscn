@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1026509981080d95935ce66c3f1b573c as 1baa6054cc59e6fefb0aa2493aec626d
 
 [ext_resource type="PackedScene" path="res://art/models/garden_hose_wall_mounted_01/garden_hose_wall_mounted_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/hose.gd" id="ext_2"]

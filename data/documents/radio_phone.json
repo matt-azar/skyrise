@@ -1,0 +1,59 @@
+{
+  "notepad": {
+    "name": "screener's notepad", "style": "note", "size": [0.15, 0.21], "paper": "f0e2a0",
+    "pages": [[
+      { "title": "Phones", "points": 60 },
+      { "text": "Lines 1 to 3. Be kind. Be brief. PHONE up on the desk = they're on the air. Tell them.", "points": 40 },
+      { "text": "Walt, lobby: let him count you.", "points": 40 },
+      { "text": "Lenny: always nine.", "points": 40 },
+      { "text": "Mr. Abbott: the time is whatever he says.", "points": 40 },
+      { "text": "Nell: say good night FIRST.", "points": 40 },
+      { "text": "If a line blinks too long they'll hang up. They do call back. All of them. Always.", "points": 40 }
+    ], [
+      { "title": "Line 4", "points": 60 },
+      { "text": "Not in the wall. I looked. The cord goes down through the floor and it's warm.", "points": 40 },
+      { "text": "Lights up late, when it's quiet, or when the carrier's off.", "points": 40 },
+      { "text": "Doesn't show on the needle. Doesn't show on the tape, either. Just my half.", "points": 40 },
+      { "text": "She knew about the lamp.", "points": 40 },
+      { "gap": 6 },
+      { "text": "Bring two cups.   - D.M.", "points": 40, "center": true }
+    ]]
+  },
+  "log": {
+    "name": "call log", "style": "typed", "size": [0.18, 0.25],
+    "pages": [[
+      { "title": "Call Log", "points": 44 }, { "line": true },
+      { "text": "No calls yet tonight.", "points": 28 }
+    ]]
+  },
+  "order": {
+    "name": "repair ticket", "style": "typed", "size": [0.17, 0.22], "paper": "e9d3a6",
+    "pages": [[
+      { "title": "Tri-Borough Bell", "points": 44, "center": true }, { "line": true },
+      { "columns": [["Customer", "Halflight 108.3"], ["Floor", "52"], ["Complaint", "Line 4 rings"]], "points": 28 },
+      { "gap": 6 },
+      { "text": "Found lines 1, 2 and 3 good. Line 4 is not wired at the phone, the wall or the street. Took the bulb out of the button. Button lit.", "points": 28 },
+      { "text": "Answered it to test. Told me my ladder was going to slip. Ladder slipped.", "points": 28 },
+      { "stamp": "NO FAULT FOUND", "points": 48 }
+    ]]
+  },
+  "contest": {
+    "name": "contest rules", "style": "plain", "size": [0.2, 0.25], "paper": "ecdcb4", "accent": "b8532a", "ink": "33231a",
+    "pages": [[
+      { "title": "The Ten After Giveaway", "points": 54, "center": true }, { "line": true },
+      { "text": "Be the TENTH caller at ten after and win a CHEST FREEZER, full of pies!", "points": 36, "center": true },
+      { "gap": 6 },
+      { "text": "One entry a night. No staff. No family of staff. Winner must have somewhere to put it.", "points": 30 },
+      { "gap": 6 },
+      { "hand": "Winners so far:  Jan - Ivy.  Feb - Ivy.  Mar - Ivy.  Who IS this? She never picks up the pies.", "points": 42 }
+    ]]
+  },
+  "voucher": {
+    "name": "prize voucher", "style": "letter", "size": [0.2, 0.11], "paper": "e6c9a0",
+    "pages": [[
+      { "title": "Good for one freezer", "points": 50, "center": true }, { "line": true },
+      { "text": "With pies: 6 apple, 6 cherry, 1 not marked.", "points": 32, "center": true },
+      { "small": "Collect in person. Bring a friend. It's heavy.", "center": true }
+    ]]
+  }
+}

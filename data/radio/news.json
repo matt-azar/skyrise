@@ -1,0 +1,57 @@
+{
+  "bulletins": [
+    {"slug": "TRAFFIC", "urgent": false, "line": "radio_news/bulletin_1"},
+    {"slug": "CITY HALL", "urgent": false, "line": "radio_news/bulletin_2"},
+    {"slug": "FOUND", "urgent": false, "line": "radio_news/bulletin_3"},
+    {"slug": "FERRY", "urgent": false, "line": "radio_news/bulletin_4"},
+    {"slug": "WATER", "urgent": false, "line": "radio_news/bulletin_5"},
+    {"slug": "SKY", "urgent": true, "line": "radio_news/bulletin_6"},
+    {"slug": "TRANSIT", "urgent": false, "line": "radio_news/bulletin_7"},
+    {"slug": "MARKETS", "urgent": false, "line": "radio_news/bulletin_8"},
+    {"slug": "BREAD", "urgent": false, "line": "radio_news/bulletin_9"},
+    {"slug": "TIME", "urgent": false, "line": "radio_news/bulletin_10"},
+    {"slug": "LIBRARY", "urgent": false, "line": "radio_news/bulletin_11"},
+    {"slug": "CORRECTION", "urgent": true, "line": "radio_news/bulletin_12"},
+    {"slug": "STREETS", "urgent": false, "line": "radio_news/bulletin_13"},
+    {"slug": "SPORTS", "urgent": false, "line": "radio_news/bulletin_14"},
+    {"slug": "CENSUS", "urgent": false, "line": "radio_news/bulletin_15"},
+    {"slug": "TO ALL STATIONS", "urgent": true, "line": "radio_news/bulletin_16"},
+    {"slug": "TOMORROW", "urgent": false, "line": "radio_news/bulletin_17"}
+  ],
+  "old_wire": ["ALL QUIET AT THE BRIDGES.", "ALL QUIET AT THE TUNNELS.", "PLEASE CONFIRM RECEIPT.", "THANK YOU, HALFLIGHT."],
+  "clocks": [["HONOLULU", -10, ""], ["NEW YORK", -5, "us"], ["LONDON", 0, "eu"], ["NAIROBI", 3, ""], ["TOKYO", 9, ""]],
+  "stopped_at": [3, 52],
+  "channels": [
+    {"name": "BLDG SECURITY", "strength": 0.55, "lines": ["radio_news/scan_1_1", "radio_news/scan_1_2", "radio_news/scan_1_3", "radio_news/scan_1_4"]},
+    {"name": "ELEVATOR MAINT", "strength": 0.45, "lines": ["radio_news/scan_2_1", "radio_news/scan_2_2", "radio_news/scan_2_3", "radio_news/scan_2_4"]},
+    {"name": "HARBOR", "strength": 0.35, "lines": ["radio_news/scan_3_1", "radio_news/scan_3_2", "radio_news/scan_3_3", "radio_news/scan_3_4"]},
+    {"name": "TAXI", "strength": 0.5, "lines": ["radio_news/scan_4_1", "radio_news/scan_4_2", "radio_news/scan_4_3", "radio_news/scan_4_4"]},
+    {"name": "(NO NAME)", "strength": 0.22, "lines": ["radio_news/scan_5_1", "radio_news/scan_5_2", "radio_news/scan_5_3", "radio_news/scan_5_4"]},
+    {"name": "NEWSROOM", "strength": 0.4, "lines": []}
+  ],
+  "room": {"alone": "radio_news/room_alone", "carry": "radio_news/room_carry", "blinds": "radio_news/room_blinds", "bright": "radio_news/room_bright", "drawer": "radio_news/room_drawer", "phone": "radio_news/room_phone", "wire": "radio_news/room_wire", "tape": "radio_news/room_tape", "typed": "radio_news/room_typed", "end": "radio_news/room_end"},
+  "phones": ["radio_news/phone_1", "radio_news/phone_2", "radio_news/phone_3", "radio_news/phone_4", "radio_news/phone_5", "radio_news/phone_6"],
+  "clips": [
+    {"name": "MIDNIGHT", "line": "radio_tape/clip_1"},
+    {"name": "DOORS", "line": "radio_tape/clip_2"},
+    {"name": "SOMEBODY", "line": "radio_tape/clip_3"},
+    {"name": "ELEVATOR", "line": "radio_tape/clip_4"},
+    {"name": "WIFE", "line": "radio_tape/clip_5"},
+    {"name": "MUSIC", "line": "radio_tape/clip_6"},
+    {"name": "LIGHT", "line": "radio_tape/clip_7"},
+    {"name": "GOODNIGHT", "line": "radio_tape/clip_8"},
+    {"name": "9", "line": "radio_tape/clip_9"}
+  ],
+  "uncut": [6, 7, 5, 4, 1, 2, 3, 8],
+  "zones": [
+    {"id": "harbor", "name": "HARBOR", "at": [-0.6, -0.2]},
+    {"id": "village", "name": "VILLAGE", "at": [-0.33, 0.02]},
+    {"id": "midtown", "name": "MIDTOWN", "at": [-0.03, 0.05]},
+    {"id": "park", "name": "PARK", "at": [0.25, 0.1]},
+    {"id": "uptown", "name": "UPTOWN", "at": [0.54, 0.17]},
+    {"id": "bridges", "name": "BRIDGES", "at": [0.02, -0.27]}
+  ],
+  "symbols": ["sun", "cloud", "fog", "question"],
+  "typist": ["you left the scanner on", "the light in 52 is still on", "that is a good chair", "IVY WAS HERE FIRST"],
+  "rejected": ["MAN BITES DOG. DOG DECLINES COMMENT. (Too common.)", "SUN EXPECTED TO RISE. (Do not promise.)", "STATION CELEBRATES 211 DAYS WITHOUT SILENCE. (Who is counting?)", "LOCAL PERSON LOOKS IN WASTEBASKET. (Too soon.)", "CORRECTION: There was no error. We regret the correction."]
+}

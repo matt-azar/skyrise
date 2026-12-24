@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4641c9680f190e8de6130b5ead34c3e2 as ea33ad6f20206a4bac4c1cd99936b752
 
 [ext_resource type="Material" path="res://art/materials/hotel_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hotel/bankers_lamp.gd" id="ext_2"]

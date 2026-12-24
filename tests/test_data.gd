@@ -105,60 +105,68 @@ func test_sloped_floors_match_the_ground_props_stand_on() -> void:
 		made.free()
 
 
-## A fresh clone has no cache, and a cache must not hide what a clone would find.
-func test_cache_never_hides_a_stale_scene() -> void:
-	var path := Save.directory.path_join("scene.tscn")
-	var data := {"material": "plaster", "size": 1.5}
-	var cache := SceneCache.new()
-	var key := cache.key(data)
-	equal(cache.key(data.duplicate()), key, "key of the same data")
-	check(cache.key({"material": "plaster", "size": 1.6}) != key, "other data has the same key")
-	check(cache.key({"material": "steel", "size": 1.5}) != key, "another material has the same key")
-	_write(path, "right")
-	check(not cache.is_current(path, key), "a scene nobody built counts as current")
-	cache.remember(path, key, "right")
-	check(cache.is_current(path, key), "an unchanged scene is built again")
-	check(not cache.is_current(path, "other"), "changed data was missed")
-	_write(path, "edited by hand")
-	check(not cache.is_current(path, key), "an edited scene was missed")
-	DirAccess.remove_absolute(path)
-	check(not cache.is_current(path, key), "a missing scene was missed")
-	# A scene follows the scripts and scenes it is made of.
-	var script := Save.directory.path_join("part.gd")
-	_write(script, "extends Node\n")
-	key = cache.key({"script": script})
-	_write(script, "extends Node3D\n")
-	cache.files_changed()
-	check(cache.key({"script": script}) != key, "a changed script was missed")
-
-
-## Two computers round lightmap coordinates differently. That alone must not
-## rewrite a scene, because it would throw away the floor's baked light.
-func test_only_rounding_leaves_a_scene_alone() -> void:
+## The stamp on a scene must be right on every computer and never hide a stale scene.
+func test_scenes_are_rebuilt_only_when_they_should_be() -> void:
 	var generator := FloorGenerator.new()
 	generator._load_props()
-	var kind := "bench"
-	var build := generator._build_prop.bind(kind, generator._props[kind])
-	var right := generator._to_text(build.call())
-	var path := Save.directory.path_join("bench.tscn")
-	var cases: Array[Array] = [
-		["rounding", _nudged(right, "attribute_data", 0.0000005), true],
-		["a moved lightmap coordinate", _nudged(right, "attribute_data", 0.001), false],
-		["a vertex moved 1 mm", _nudged(right, "vertex_data", 0.001), false],
-		["a vertex moved by a hair", _nudged(right, "vertex_data", 0.0000005), false],
-		["another digit elsewhere", right.replace("[node name=\"Bench\"", "[node name=\"Bench2\""), false],
-		["rounding and an edit", _nudged(right, "attribute_data", 0.0000005).replace("\"Model\"", "\"Madel\""), false],
-	]
-	for case: Array in cases:
-		check(case[1] != right, "%s changed nothing" % case[0])
-		_write(path, case[1])
-		var result: Dictionary[String, String] = {}
-		generator._build(result, path, [kind], build)
-		equal(result[path] == case[1], case[2], "%s is left alone" % case[0])
-		equal(generator._store(path, result[path]), not case[2], "%s is written again" % case[0])
-		check(generator.cache.is_current(path, generator.cache.key([kind])), "%s: built again next time" % case[0])
+	var bench: Dictionary = generator._props["bench"]
+	var right := _built(generator, bench, "")
+	var body := Building.without_stamp(right)
+	var key := right.get_slice("\n", 1).trim_prefix(Building.STAMP).get_slice(" as ", 0)
+	var other_packing := _nudged(body, "attribute_data", 0.25)
+	equal(_built(generator, bench, right), "", "an unchanged scene")
+	equal(_built(generator, bench, SceneStamp.stamped(other_packing, key)), "", "another computer's packing")
+	equal(_built(generator, bench, other_packing), SceneStamp.stamped(other_packing, key), "packing without a stamp")
+	equal(_built(generator, bench, SceneStamp.stamped(other_packing, "old")), SceneStamp.stamped(other_packing, key), "packing with an old stamp")
+	equal(_built(generator, bench, _nudged(right, "attribute_data", 0.25)), right, "a lightmap edited by hand")
+	equal(_built(generator, bench, _nudged(right, "vertex_data", 0.001)), right, "a vertex moved 1 mm by hand")
+	equal(_built(generator, bench, _nudged(body, "vertex_data", 0.001)), right, "a moved vertex without a stamp")
+	equal(_built(generator, bench, right.left(4096)), right, "a scene cut short")
+	equal(_built(generator, bench, right.replace("\"Model\"", "\"Madel\"")), right, "a renamed node")
+	var changed := bench.duplicate(true)
+	changed.boxes[0].size[0] += 0.001
+	var rebuilt := _built(generator, changed, right)
+	check(not rebuilt.is_empty() and Building.without_stamp(rebuilt) != body, "changed data was missed")
+	generator.fresh = true
+	equal(_built(generator, bench, right), right, "a fresh build")
 	check(generator.problems.is_empty(), "\n".join(generator.problems))
-	equal(DirAccess.get_files_at(path.get_base_dir()).has("bench.tscn"), true, "the scene is there")
+
+
+func test_stamps_follow_what_decides_a_scene() -> void:
+	var path := Save.directory.path_join("part.gd")
+	var code := "extends Node3D\n@export var size := 1.0\nfunc _ready() -> void:\n\tpass\n"
+	var key := func(text: String) -> String:
+		_write(path, text)
+		return SceneStamp.new().key({"script": path, "material": "plaster"})
+	var first: String = key.call(code)
+	equal(key.call(code.replace("pass", "hide()")), first, "a script that only acts differently")
+	check(key.call(code.replace("1.0", "2.0")) != first, "a changed default was missed")
+	check(key.call(code.replace("Node3D", "Prop")) != first, "another base was missed")
+	check(SceneStamp.new().key({"script": path, "material": "glass"}) != first, "another material was missed")
+
+
+## Light already baked must stay valid when only a scene's stamp changes.
+func test_stamps_do_not_change_the_bake_key() -> void:
+	var body := "[gd_scene format=4]\n\n[node name=\"A\" type=\"Node3D\"]\n"
+	equal(Building.without_stamp(body), body, "text without a stamp")
+	equal(Building.without_stamp(SceneStamp.stamped(body, "key")), body, "text with one")
+	var text := ""
+	for file: String in ["generated.tscn", "floor.tscn"]:
+		text += FileAccess.get_file_as_string("res://floors/arcade/" + file)
+	for found: RegExMatch in RegEx.create_from_string("type=\"PackedScene\".* path=\"(res://game/[^\"]+)\"").search_all(text):
+		text += FileAccess.get_file_as_string(found.get_string(1))
+	check(text.contains(Building.STAMP), "the arcade has no stamps")
+	text = RegEx.create_from_string("(?m)^; built from .*\\n").sub(text, "", true)
+	equal(Building.bake_key("arcade"), text.md5_text(), "the arcade's bake key")
+
+
+## What the generator would write over `old`, or nothing if it leaves that alone.
+func _built(generator: FloorGenerator, prop: Dictionary, old: String) -> String:
+	var path := Save.directory.path_join("prop.tscn")
+	_write(path, old)
+	var result: Dictionary[String, String] = {}
+	generator._build(result, path, ["bench", prop], generator._build_prop.bind("bench", prop))
+	return result.get(path, "")
 
 
 ## Scene text with the first number of its first such array changed.

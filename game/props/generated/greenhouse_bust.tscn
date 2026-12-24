@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 199d5df77b3cd385c6afbf9c88641f95 as a069bee11db2216e76326f39089d6b42
 
 [ext_resource type="PackedScene" path="res://art/models/marble_bust_01/marble_bust_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/look.gd" id="ext_2"]

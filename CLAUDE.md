@@ -2,6 +2,8 @@
 
 Read [docs/design.md](docs/design.md) first. The game is Godot 4.7, Forward+, in typed GDScript.
 
+Step-by-step instructions for common jobs are skills in `.claude/skills/`: `cloud` (set up a machine without a graphics card), `add-floor`, `add-prop`, `add-art`, `check-work`, `land-changes`, `dev-notes` and `bake-and-bench`. Use the one that fits before starting, and correct it when it turns out wrong.
+
 ## Rules
 
 - **This repository is public.** Only assets that may be redistributed (CC0, or fonts under an open licence) and our own work go in it. Add a line to `docs/assets.csv` in the same commit as any asset. Never add Fab, Megascans or other restricted files.
@@ -25,7 +27,9 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 ## Floors
 
 - Edit `data/floors/*.json`, `data/props.json` or `data/building.json`, then run `scripts/generate`. Commit the data and the generated scenes together.
-- `scripts/generate` builds only what changed, which takes a few seconds. `--floor=lobby` looks at one floor and its props, but run it without that before committing. Everything is built again (about a minute) on a fresh clone and after a change to the generator or to a script that every prop uses, such as `game/core/prop.gd`. `--fresh` ignores what it remembers in `.godot/`.
+- `scripts/generate` builds only what changed, which takes a few seconds. The second line of each scene says what it was built from, so this works the same on every computer and on a fresh clone. `--floor=lobby` looks at one floor and its props, but run it without that before committing.
+- After changing how `tools/floor_generator.gd`, `Blocks` or `Shapes` build things, run `scripts/generate --fresh --check`, which builds everything again and takes a few minutes. If it lists scenes, raise `VERSION` in the generator and run `scripts/generate`.
+- If git shows a conflict in a generated scene, take either side and run `scripts/generate`.
 - Never edit `generated.tscn` or anything in `game/props/generated/`. Hand edits go in `floors/<id>/floor.tscn`, which the generator creates once and never writes again.
 - Ids become node names. Hand edits and saves refer to them, so renaming one breaks both.
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
@@ -114,6 +118,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - Levels 6 and 7. Each gallery has its own files: `game/props/museum/<gallery>/`, and `museum_<gallery>.json` in `data/props`, `data/documents` and `data/voices`. Its props' ids on the floor start with the gallery's name.
 - `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
+- `museum_print` is a framed picture. `"set": {"picture": "rhinoceros"}` names one from `tools/museum/prints.py`, which fetches the prints, writes their captions and packs them into sheets. `tools/museum/posters.py` paints the exhibition posters.
 - `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
 
 ## Aquarium
@@ -135,13 +140,17 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A new game extends `ArcadeGame` and lives in `game/arcade/games/`. Override `_setup`, `_start`, `_tick` and `_paint`. It ticks 60 times a second, reads `stick`, `fire` and the rest instead of `Input`, and draws in its own dots.
 - Sprites are rows of letters (`PixelArt`), words use `PixelFont`, and sounds are arithmetic (`ArcadeSound`), so games need no asset files.
 - CHIP-8 programs must be CC0. Each needs a line in `docs/assets.csv` and its author on the title page.
+- `tools/arcade/art.py` paints the posters, box art, cartridge labels and signs. `ArcadeArt.panel("poster/moth_hour", height)` shows one, and the prop `arcade_poster` hangs a framed one. The collector's things are in `game/props/arcade/decor/`, with their facts in `data/arcade_decor.json`.
 
 ## Theater
 
 - Everything in `game/theater/` finds the auditorium through `Theater.of(node)`, which holds the reel, lamp, motor, focus, curtain and house lights and emits `changed`.
 - To add a film, check the rights of the exact print, add it to `tools/theater/films.py` and run that. It writes the Theora file, a sheet of stills and `data/theater/films.json`. Then add its id to the reel rack in `data/floors/theater.json`, its music to `Theater.MUSIC` and its rows to `docs/assets.csv`.
+- A film too big for the repository is a release file (tag `films-1`) with its `url`, size and `sha256` in `data/theater/films.json`. The feature locker downloads it once to `user://films/`.
+- The projector's lens, the screen and the balcony rail are lined up so the beam clears the rail. People standing in it throw a shadow (`Theater.shade`).
 - Render layer 6 (`Theater.ONLY_ON_FILM`) is seen by the camera behind the screen and never by the player.
 - A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
+- For another poster, add its words to `data/theater/posters.json` and a function of the same name to `poster_art.gd`, then hang a `poster_case` with that `film`. Lobby cards, portraits, photographs, display cases and the clock are the `decor_*` props. `tools/theater/decor.py` makes their pictures.
 - `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
 
 ## Bowling
@@ -155,6 +164,20 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - Levels 80 and 81. Edit `data/floors/penthouse.json` and `data/props/penthouse_<area>.json`. Scripts are in `game/props/penthouse/`, and the tests start with `enter("Prop")` from `tests/penthouse_suite.gd`.
 - Pictures are `salon_picture` with a `texture`, `title`, `width` and `height`. The museum pictures come from `tools/assets/penthouse_collection.py`, CC0 only.
+
+## TV studio
+
+- Vesper Television is one floor, `tv_studio`, on levels 45 and 46. Its props are in `data/props/tv_*.json`, one file for each group of rooms, and its scripts in `game/props/tv_studio/`.
+- `TvNet.of(self)` is the station's wiring: `add_camera` and `add_picture` make sources, `cut` and `take` choose what is on air, and `TvScreen.make("cam1", size)` shows one. "program" and "preview" are sources too.
+- A camera draws the scene again, so only cameras on a screen in view are drawn, one in each frame. Don't add another 3D `SubViewport`: the makeup mirrors are the one exception.
+- Studio A's show lights are script lamps worked by the lighting desk. Keep the baked ones there low, or the desk can't darken the set.
+
+## Radio station
+
+- Level 52. `python3 tools/floors/radio/build.py` writes the floor, its props and its views, then runs `scripts/generate`. Edit the parts beside it, one file for each room, not the JSON. Scripts are in `game/props/radio/`.
+- Everything heard on the station goes through `RadioAir.on(node)`: `play` or `say` on a channel, which the desk's faders and switches carry to the monitor nearest the player. It emits `aired`, `carrier_changed` and `desk_changed`.
+- `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
+- Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
 
 ## Checking
 

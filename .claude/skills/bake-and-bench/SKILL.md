@@ -1,0 +1,45 @@
+---
+name: bake-and-bench
+description: Bake a floor's lighting and measure frame rate and graphics memory on dellpc, the target computer. Use when the game warns that a floor changed since it was baked, a floor looks flat or unlit, a new floor lands from the cloud, or something runs slowly.
+---
+
+# Baking light and measuring speed
+
+Both need dellpc's graphics card. In the cloud, don't try: list the floor as still to bake and finish the rest.
+
+## Be careful with the card
+
+- It is shared with other work. Run everything that uses it under the lock: `flock ~/.cache/dinopark-agents/gpu.lock scripts/bake hotel`
+- While Matt is playing, keep off the card. Never stop the game or a program you didn't start.
+
+## Bake
+
+1. Start from a clean, current `master` and run `scripts/generate`. The bake belongs to the exact scenes it was made from, so anything that changes them afterwards means baking again.
+2. `scripts/bake FLOOR --draft` is a quick look. `scripts/bake FLOOR` is the final one.
+3. **It worked only if the output says `baked FLOOR`.** Check that `floors/FLOOR/light.exr` isn't nearly empty.
+4. Take pictures and look at them: `scripts/shots --only=FLOOR`. Look for black patches, light leaking under walls, blotches, and seams between pieces of wall.
+5. Commit all four together: `lit.tscn`, `light.lmbake`, `light.exr` and `light.exr.import`.
+
+A floor needs baking again after a change to its data, to `floor.tscn`, or to any prop scene it uses. The game warns "Floor X changed since it was baked" and shows it without baked light. After changing only a material's color there is no warning, but bake it anyway.
+
+If the bake says it made no lightmap, run it once more before looking further.
+
+## Measure
+
+`scripts/bench` flies every route in `data/views.json` at 1080p and writes `out/bench.json`. Give each floor a route through its busiest rooms.
+
+- The target is High at 60 fps: `median_gpu_ms` and `slowest_1_percent_ms` under 16.7, with `graphics_memory_mb` under about 4500.
+- Bake first, since an unbaked floor lights everything live and measures slower.
+- Close other heavy programs. Check with `nvidia-smi` that nothing else is using the card.
+
+If a route is too slow, look at these first:
+
+| Sign | Usual fix |
+|---|---|
+| Many draw calls | `"merge": true` on props with many parts, fewer separate pieces |
+| Slow only near some lamps | Fewer `lamp`s and shadows, shorter reach. Move still light into the floor's data so it is baked |
+| Too much memory | `tools/assets/compress.py` on new pictures, smaller textures |
+| Slow everywhere on a floor of many rooms | `"walls_hide": true` in the floor's data |
+| Slow with nobody using anything | Props working in `_process`, or screens that never stop drawing |
+
+Measure again after each fix, and report the numbers before and after.

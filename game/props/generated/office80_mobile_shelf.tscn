@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 3db905233adb9bdf2ce0d600bd63e5a5 as 660938ea6fd8f8eca106fc6830d605a9
 
 [ext_resource type="Script" path="res://game/props/office80/mobile_shelf.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7085ead8cb5bab6ae85a7515af07a2fa as e40344849ff41d692b31bd02dd2b6c78
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/tile_teal.tres" id="ext_2"]

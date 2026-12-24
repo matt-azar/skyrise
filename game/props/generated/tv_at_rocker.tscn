@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from fee8822352cf3a9ca55c8f6ea527a734 as a1e0398078d9b6a1f2e638879b2ce9bc
+
+[ext_resource type="Script" path="res://game/props/tv_studio/attic/rocking_chair.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.6, 0.45, 0.7)
+
+[node name="TvAtRocker" type="StaticBody3D" unique_id=297081433]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("box_1")

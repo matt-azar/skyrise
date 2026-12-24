@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from b431ca7ee1e58479c40939d8fdeab244 as 7be1efc8c34187ea5615e2eea98c589a
 
 [ext_resource type="Script" path="res://game/props/hotel/sign.gd" id="ext_1"]
 

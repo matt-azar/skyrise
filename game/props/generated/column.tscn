@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 4309590edf735235decad72bf69fa14f as da1f9bcdddbf186b7a8111b3ac00652c
 
 [ext_resource type="Material" path="res://art/materials/travertine.tres" id="ext_1"]
 

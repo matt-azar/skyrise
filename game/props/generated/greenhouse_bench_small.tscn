@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c285c84c23908aa730d25e9324bd8f61 as 1fc6e7daddca1889c161d13e4f9a5243
 
 [ext_resource type="Material" path="res://art/materials/greenhouse_iron.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f16ef16c115e34133422dc944699bea1 as 7f769c21acf27b96c348c7811b90bf98
 
 [ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_2"]

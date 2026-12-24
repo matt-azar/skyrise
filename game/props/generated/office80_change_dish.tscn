@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 34431276ac72d2ef4cd665e2a0cf67c5 as ced364dc5cc2a7dafb37c54d15077b11
 
 [ext_resource type="Script" path="res://game/props/office80/change_dish.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 01333f5626ca8409173a86286490754b as 3ee5d5ea3afc95727c2b358b6b470a17
 
 [ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/bowling/decor_poster_dance.tscn" id="ext_2"]

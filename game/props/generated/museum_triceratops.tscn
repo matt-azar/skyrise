@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 96e76e2bfbaa9174e1d9bf87397f81a9 as d62dd4a75da33872f86aa486f6f66d19
 
 [ext_resource type="PackedScene" path="res://art/models/museum_triceratops/museum_triceratops.gltf" id="ext_1"]
 

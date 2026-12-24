@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 121fd9c335e7439835b87922bc48e598 as 9575b85c356e2fa5ab8932560c1f3eda
 
 [ext_resource type="Script" path="res://game/props/penthouse/bedroom_screen.gd" id="ext_1"]
 

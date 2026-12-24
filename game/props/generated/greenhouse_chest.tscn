@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7bcf7d1a8533820df7113aa14b3d1b46 as 17772d9400ecfe4a4ba6b6570f2ee9ef
 
 [ext_resource type="PackedScene" path="res://art/models/wooden_crate_01/wooden_crate_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/greenhouse/chest.gd" id="ext_2"]

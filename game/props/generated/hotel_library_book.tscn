@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 6e2605f1d2c5fbf0ab05bafe03ad31fe as 752b2944f881416a60baacd9152c94ae
 
 [ext_resource type="Script" path="res://game/props/hotel/library_book.gd" id="ext_1"]
 

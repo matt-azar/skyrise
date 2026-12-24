@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1386ed48c62bf2d9f4a3f765aad965b7 as 5198c9f9ead69e4202f18711e3403498
 
 [ext_resource type="Script" path="res://game/props/hotel/hotel_motel.gd" id="ext_1"]
 

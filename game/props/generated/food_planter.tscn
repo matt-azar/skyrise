@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 0b4f95b8334650c3eafabf7ad27faa1d as 1ba5be8b3428a9ef44c52c7b4fbaadd9
 
 [ext_resource type="Material" path="res://art/materials/tile_teal.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/pachira_aquatica_01/pachira_aquatica_01.gltf" id="ext_2"]

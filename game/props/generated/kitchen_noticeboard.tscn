@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4c350afc1fad8efedda33c260181eb86 as 4e025fe8f54599e11f1cbe3536bddb02
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/kitchen/noticeboard.gd" id="ext_2"]

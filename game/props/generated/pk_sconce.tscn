@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f2ba68130d935e1c751b333223626ee5 as c92a5d5e5e31c6cd7bfdb014999bb94b
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e184a960446fffc37445eff8de586baa as 33f7c7266352df77983ec1e89da42ca8
 
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office_machines/desk_phone.gd" id="ext_2"]

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+; built from 27ac59db378d7255425f44b579b7c4ac as eec0acc7f820f8ca669d2f3b6dfe6d6b
+
+[ext_resource type="Script" path="res://game/props/tv_studio/studio_a/prompter.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.08, 1.95, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.3, 0.95, 0.1)
+
+[node name="TvAPrompter" type="StaticBody3D" unique_id=789970808]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.975, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.975, 0)
+shape = SubResource("box_1")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.475, 0)
+shape = SubResource("box_2")

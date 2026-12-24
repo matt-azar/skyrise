@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6dfc2e52a6ed5e40b47a30c0c8a0c066 as 49a00b84e6228ecb3bdeb2f9edf7145c
 
 [ext_resource type="Material" path="res://art/materials/steel.tres" id="ext_1"]
 

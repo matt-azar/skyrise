@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from f1f0fdfce6f8d67222ab940ca2b80005 as b5f012d0db4f06fbf372974d3b0b8e22
+
+[ext_resource type="Script" path="res://game/props/tv_studio/green/switch_lamp.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.3, 1.2, 0.3)
+
+[node name="TvGrFloorLamp" type="StaticBody3D" unique_id=1131120931]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("box_1")

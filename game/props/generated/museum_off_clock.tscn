@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from bac661ec99e82c21859d77e48c17aafc as 5db802f4545888a7f4233a499d7d07c0
 
 [ext_resource type="PackedScene" path="res://art/models/vintage_grandfather_clock_01/vintage_grandfather_clock_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/museum/office/clock.gd" id="ext_2"]
