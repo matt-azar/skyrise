@@ -9,7 +9,7 @@ extends GymRingProp
 const GROUP := &"gym_ring_studio_lights"
 const SUNRISE := 90.0
 const HEIGHT := 3.75
-const FULL := 0.95
+const FULL := 1.7
 const DAY := Color("fff0d8")
 
 @export var spread := Vector2(1.75, 2.1)
@@ -85,7 +85,7 @@ func _process(delta: float) -> void:
 		tint = Color("d8401c").lerp(Color("ff9d4a"), clampf(up * 2.2, 0.0, 1.0)).lerp(DAY, clampf(up * 2.0 - 1.0, 0.0, 1.0))
 	_shown = goal if _shown < 0.0 else lerpf(_shown, goal, 1.0 - exp(-3.0 * delta))
 	_glass.emission = tint
-	_glass.emission_energy_multiplier = 0.03 + _shown * 0.95
+	_glass.emission_energy_multiplier = 0.03 + _shown * 1.1
 	for each: OmniLight3D in _lamps:
 		each.light_color = tint
 		each.light_energy = _shown * FULL

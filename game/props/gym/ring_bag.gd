@@ -179,9 +179,9 @@ func _words() -> String:
 # The punch meter.
 
 func _make_dial() -> void:
-	var face := pivot(Vector3(0.5, 2.32, -0.42))
-	face.rotation = Vector3(0.12, -0.22, 0)
-	tube([Vector3(0.5, 2.58, -0.43), Vector3(0.5, 3.75, -0.43)], 0.014, "chrome")
+	var face := pivot(Vector3(0.56, 1.98, -0.42))
+	face.rotation = Vector3(0.04, -0.3, 0)
+	tube([Vector3(0.56, 2.25, -0.43), Vector3(0.56, 3.75, -0.43)], 0.014, "chrome")
 	var plate := cylinder(0.29, 0.06, Vector3.ZERO, "#1c2b4a r0.5", face)
 	plate.rotation.x = PI / 2.0
 	var white := cylinder(0.262, 0.064, Vector3.ZERO, "#f1ece0 r0.6", face)

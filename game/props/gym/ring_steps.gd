@@ -35,9 +35,10 @@ func _ready() -> void:
 			heel.append(Vector2(cos(angle) * 0.034, -0.09 + sin(angle) * 0.04))
 		var foot := part(joined([[Shapes.prism(sole, 0.003, paint), Vector3.ZERO], [Shapes.prism(heel, 0.003, paint), Vector3.ZERO]]), Vector3(at.x, 0.002, at.y))
 		foot.rotation = Vector3(-PI / 2.0, 0, 0)
-		var number := words(str(i + 1), 0.055, Vector3(at.x, 0.005, at.y - 0.055), Color("f1ece0"), "round")
+		foot.scale = Vector3(1.25, 1.25, 1.0)
+		var number := words(str(i + 1), 0.07, Vector3(at.x, 0.005, at.y - 0.068), Color("f1ece0"), "round")
 		number.rotation.x = -PI / 2.0
-	var title := words("THE BOX STEP", 0.075, Vector3(0.17, 0.004, 0.72), Color("1f57b8"), "round")
+	var title := words("THE BOX STEP", 0.11, Vector3(0.17, 0.004, 0.72), Color("1f57b8"), "round")
 	title.rotation.x = -PI / 2.0
 	wake_within(1.8)
 

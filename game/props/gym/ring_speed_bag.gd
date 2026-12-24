@@ -42,8 +42,8 @@ func _ready() -> void:
 		for each: Vector2 in [Vector2(0.02, 0.0), Vector2(0.0505, 0.008), Vector2(0.0888, 0.045), Vector2(0.1008, 0.095), Vector2(0.0908, 0.15), Vector2(0.0558, 0.215), Vector2(0.0265, 0.255)]:
 			seam.append(Vector3(cos(angle) * each.x, each.y - 0.3, sin(angle) * each.x))
 		tube(seam, 0.0016, "#8c2f16 r0.6", _bag)
-	_score = words("", 0.1, Vector3(-0.17, 2.17, 0.742), Color("f1ece0"), "round")
-	_clock = words("", 0.1, Vector3(0.17, 2.17, 0.742), Color("e4572e"), "round")
+	_score = words("", 0.17, Vector3(-0.56, 1.74, 0.024), Color("f1ece0"), "round")
+	_clock = words("", 0.08, Vector3(-0.56, 1.6, 0.024), Color("e4572e"), "round")
 	_station = station("Work the speed bag", "[A] [D] or [Space]  Hit it each time it comes back      [Esc]  Step away",
 			Vector3(0.32, 0.4, 0.32), SWIVEL + Vector3(0, -0.2, 0), EYE, SWIVEL + Vector3(0, -0.14, 0))
 	_station.began.connect(func() -> void:

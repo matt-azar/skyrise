@@ -92,12 +92,11 @@ def chair(color):
 
 def speed_drum():
     y, z = 1.9, 0.44 # The swivel of ring_speed_bag.gd.
-    p = [cyl(0.66, 0.045, 0, y + 0.025, z, "maple"), cyl(0.68, 0.05, 0, y + 0.07, z, INK), b(0.6, 0.6, 0.05, 0, y - 0.28, 0.025, "maple", r=0.01),
-         cyl(0.07, 0.02, 0, y + 0.006, z, CHROME), b(0.5, 0.18, 0.018, 0, y + 0.19, z + 0.288, INK, r=0.008)]
+    p = [lathe([[0, 0], [0.33, 0], [0.33, 0.045], [0, 0.045]], 0, y + 0.025, z, "maple", sides=48), lathe([[0, 0], [0.34, 0], [0.34, 0.05], [0, 0.05]], 0, y + 0.07, z, INK, sides=48), b(0.6, 0.6, 0.05, 0, y - 0.28, 0.025, "maple", r=0.01),
+         cyl(0.07, 0.02, 0, y + 0.006, z, CHROME), b(0.34, 0.36, 0.02, -0.56, 1.5, 0.01, INK, r=0.01), b(0.34, 0.012, 0.022, -0.56, 1.655, 0.01, ORANGE)]
     for x in (-0.22, 0.22):
         p.append(b(0.05, 0.05, 0.72, x, y + 0.12, 0.38, INK))
         p.append(tube([[0, 0, 0], [0, 0.36, 0.5]], 0.014, CHROME, x, y - 0.24, 0.05))
-        p.append(cyl(0.012, 0.1, x, y + 0.13, z + 0.28, CHROME))
     return prop(p, script=S + "speed_bag")
 
 
@@ -388,7 +387,7 @@ PROPS = [
     N("speed_bag", "gym_ring_speed_drum", -3.5, SOUTH, 180),
     N("double_ball", "gym_ring_double_ball", -2.45, SOUTH - 0.75, 180),
     N("skipping_rope", "gym_ring_skipping", -1.75, SOUTH, 180, stand=[-1.1, 0, 1.5]),
-    N("mirror_boxing", "gym_ring_mirror", -0.6, SOUTH - 0.012, 180, y=1.3, wide=1.7, high=1.9, dots=300, deep=9.6, aside=4.0),
+    N("mirror_boxing", "gym_ring_mirror", -0.6, SOUTH - 0.012, 180, y=1.3, wide=1.7, high=1.9, dots=300, deep=9.6, aside=8.0, east=0.5),
     N("mirror_boxing_frame", "gym_ring_mirror_frame_small", -0.6, SOUTH - 0.006, 180, y=1.3),
     N("stripes_south", "gym_ring_stripes_south", -3.76, SOUTH, 180),
     N("stripes_west", "gym_ring_stripes_west", WEST, -9.97, 90),
@@ -399,7 +398,7 @@ PROPS = [
     picture("card_tuesday", WEST, -12.0, 90, 1.85, "fight_tuesday"),
     picture("card_stairs", WEST, -10.6, 90, 1.85, "fight_stairs"),
 
-    N("mirror_studio", "gym_ring_mirror", EAST - 0.012, -11.55, -90, y=1.35, wide=6.2, high=2.2),
+    N("mirror_studio", "gym_ring_mirror", EAST - 0.012, -11.55, -90, y=1.35, wide=6.2, high=2.2, west=0.5),
     N("mirror_studio_frame", "gym_ring_mirror_frame_wall", EAST - 0.006, -11.55, -90, y=1.35),
     N("corner_trim", "gym_ring_corner_trim", 7.87, -14.88), # The tiles next door show in this corner.
     N("barre", "gym_ring_barre", EAST, -11.55, -90),
@@ -439,7 +438,7 @@ LIGHTS = [
     Lt("ring_bags_a", -0.45, -12.7, 3.72, (0.3, 2.2), 0.6, 6), Lt("ring_bags_b", -0.45, -9.7, 3.72, (0.3, 2.2), 0.6, 6),
     Lt("ring_wall_a", -6.2, -6.6, 3.72, (2.2, 0.3), 0.7, 6), Lt("ring_wall_b", -2.6, -6.6, 3.72, (2.2, 0.3), 0.7, 6),
     # The studio's own lamps follow the dimmer. This is only so it is never black.
-    Lt("ring_studio_a", 4.25, -12.6, 3.7, e=0.22, r=7, panel=False), Lt("ring_studio_b", 4.25, -7.4, 3.7, e=0.22, r=7, panel=False),
+    Lt("ring_studio_a", 4.25, -12.6, 3.7, e=0.35, r=7, panel=False), Lt("ring_studio_b", 4.25, -7.4, 3.7, e=0.35, r=7, panel=False),
 ]
 
 
@@ -448,8 +447,8 @@ def look(name, x, z, yaw, pitch=-6, y=1.67, **more):
 
 
 VIEWS = [
-    look("in", 0.0, -6.3, 42), look("gerald", -5.3, -10.3, -16, -4, 2.17), look("bags", -2.3, -8.3, -28), look("corner", -2.9, -7.6, 150, -4), look("desk", -6.9, -6.9, 178, -28),
-    look("timer", -2.0, -11.6, -90, 0), look("studio", 1.2, -6.4, -38), look("mirror", 3.4, -9.6, -72), look("sun", 4.3, -10.6, 180, -8), look("west", 5.8, -9.2, 62, -8), look("bowls", 3.6, -12.9, 5, -28),
-    look("fists", 0, 0, 0, station="Generated/Props/RingBagMeter/Station", use=True), look("spar", 0, 0, 0, station="Props/RingGerald/Station", use=True),
-    look("speed", 0, 0, 0, station="Generated/Props/RingSpeedBag/Station", use=True), look("lie", 0, 0, 0, station="Props/RingMat2/Station", use=True), look("skip", 0, 0, 0, station="Props/RingSkippingRope/Station", use=True),
+    look("in", 0.0, -6.3, 42), look("gerald", -5.3, -10.3, -16, -4, 2.17), look("corner", -2.9, -7.6, 150, -4), look("studio", 1.2, -6.4, -38), look("steps", 4.2, -5.9, 0, -55),
+    look("do_punch", 0, 0, 0, station="Generated/Props/RingBagMeter/Station", use=True), look("do_spar", 0, 0, 0, station="Generated/Props/RingGerald/Station", use=True),
+    look("do_speed", 0, 0, 0, station="Generated/Props/RingSpeedBag/Station", use=True), look("do_skip", 0, 0, 0, station="Generated/Props/RingSkippingRope/Station", use=True),
+    look("do_hoop", 0, 0, 0, station="Generated/Props/RingHoops/Station", use=True), look("do_bowls", 0, 0, 0, station="Generated/Props/RingBowls/Station", use=True),
 ]

@@ -322,7 +322,7 @@ func _build() -> void:
 	# Two eyes nearly shut and a straight mouth, in thread.
 	for eye: float in [-0.045, 0.045]:
 		box(Vector3(0.04, 0.007, 0.006), Vector3(eye, 0.128, 0.112), ink, _head).rotation.y = eye * 7.0
-	box(Vector3(0.056, 0.006, 0.006), Vector3(0, 0.062, 0.106), ink, _head)
+	box(Vector3(0.056, 0.006, 0.006), Vector3(0, 0.066, 0.1125), ink, _head)
 	for i: int in 2:
 		var side := -1.0 if i == 0 else 1.0
 		var shoulder := pivot(Vector3(side * 0.225, 0.43, 0), _twist)

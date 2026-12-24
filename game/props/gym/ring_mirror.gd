@@ -14,6 +14,9 @@ const NOT_IN_MIRRORS := HotelBallMirror.GLASS_LAYER
 @export var dots := 200 ## For each meter.
 @export var deep := 7.4 ## Meters of room in front of the glass.
 @export var aside := 3.0 ## And beyond its ends.
+## The walls of its room, on the plan. Nobody beyond them can see the glass.
+@export var west := -8.0
+@export var east := 8.0
 
 var is_drawing := false
 
@@ -47,7 +50,8 @@ func _process(_delta: float) -> void:
 	if camera == null:
 		return
 	var eye := to_local(camera.global_position)
-	if eye.z < 0.06 or eye.z > deep or absf(eye.x) > wide / 2.0 + aside or absf(eye.y) > 2.2:
+	if eye.z < 0.06 or eye.z > deep or absf(eye.x) > wide / 2.0 + aside or absf(eye.y) > 2.2 \
+			or camera.global_position.x < west or camera.global_position.x > east:
 		_stop()
 		return
 	if _view == null:
@@ -88,7 +92,6 @@ func _make() -> void:
 		around.ssr_enabled = false
 		around.glow_enabled = false
 		around.volumetric_fog_enabled = false
-		around.tonemap_mode = Environment.TONE_MAPPER_LINEAR # The room's own camera does it.
 		_eye.environment = around
 	_view.add_child(_eye)
 	_eye.current = true

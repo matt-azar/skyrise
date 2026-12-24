@@ -15,7 +15,7 @@ func _ready() -> void:
 		words(ROWS[i][0], 0.055, Vector3(0, y, 0.016), Color("e4572e"), "bold")
 		words(ROWS[i][1], 0.088, Vector3(0.33, y, 0.016), Color("1c2b4a"), "round")
 		_yours.append(words("", 0.088, Vector3(-0.33, y, 0.016), Color("1c2b4a"), "round"))
-	words("TALE OF THE TAPE", 0.112, Vector3(0, 0.5, 0.016), Color("f1ece0"), "round")
+	words("TALE OF THE TAPE", 0.1, Vector3(0, 0.5, 0.016), Color("f1ece0"), "round")
 	words("YOU", 0.085, Vector3(-0.31, 0.345, 0.016), Color("1c2b4a"), "round")
 	words("GERALD", 0.085, Vector3(0.31, 0.345, 0.016), Color("1c2b4a"), "round")
 	fill.call_deferred()

@@ -127,7 +127,7 @@ func _pose(delta: float) -> void:
 		_since[hand] += delta
 		var side := -1.0 if hand == 0 else 1.0
 		var at := REST[hand] + Vector3(0, sin(_breath * 2.1 + hand) * 0.006, 0)
-		var turn := Vector3(0.5, -side * -0.32, side * -0.25)
+		var turn := Vector3(0.42, side * 0.16, side * -0.2)
 		match _doing[hand]:
 			WINDING:
 				var pull := minf(_since[hand] / BEST_AT, 1.0)
@@ -159,10 +159,10 @@ func _glove(color: String, side: float) -> ArrayMesh:
 	var white := Blocks.material("#f1ece0 r0.75")
 	var along := Basis(Vector3.RIGHT, PI / 2.0)
 	var parts: Array[Array] = [
-		[Shapes.sphere(Vector3(0.128, 0.122, 0.15), leather, 18), Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.03))],
+		[Shapes.sphere(Vector3(0.136, 0.13, 0.155), leather, 18), Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.03))],
 		[Shapes.sphere(Vector3(0.122, 0.088, 0.13), leather, 18), Transform3D(Basis.IDENTITY, Vector3(0, -0.022, 0.018))],
 		[Shapes.sphere(Vector3(0.118, 0.106, 0.19), leather, 18), Transform3D(Basis.IDENTITY, Vector3(0, 0.004, 0.045))],
-		[Shapes.sphere(Vector3(0.05, 0.054, 0.125), leather, 14), Transform3D(Basis(Vector3.UP, side * 0.3), Vector3(-side * 0.066, -0.004, 0.0))],
+		[Shapes.sphere(Vector3(0.05, 0.056, 0.105), leather, 16), Transform3D(Basis.from_euler(Vector3(-0.25, side * 0.1, 0)), Vector3(-side * 0.055, 0.016, 0.006))],
 		[Shapes.lathe(PackedVector2Array([Vector2(0.046, 0), Vector2(0.052, 0.012), Vector2(0.05, 0.09), Vector2(0.044, 0.1)]), leather, 18), Transform3D(along, Vector3(0, 0, 0.1))],
 		[Shapes.lathe(PackedVector2Array([Vector2(0.053, 0), Vector2(0.0535, 0.034), Vector2(0.052, 0.035)]), white, 18), Transform3D(along, Vector3(0, 0, 0.142))],
 		[Shapes.lathe(PackedVector2Array([Vector2(0.036, 0), Vector2(0.041, 0.12), Vector2(0.047, 0.34)]), white, 14), Transform3D(along, Vector3(0, 0, 0.19))],

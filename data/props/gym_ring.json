@@ -106,17 +106,16 @@
       {"size": [0.04, 0.03, 0.04], "at": [0, 3.6, 1.9], "material": "chrome", "solid": false, "shape": "cylinder"}
     ]},
     "gym_ring_speed_drum": {"merge": true, "script": "res://game/props/gym/ring_speed_bag.gd", "boxes": [
-      {"size": [0.66, 0.045, 0.66], "at": [0, 1.925, 0.44], "material": "maple", "solid": false, "shape": "cylinder"},
-      {"size": [0.68, 0.05, 0.68], "at": [0, 1.97, 0.44], "material": "#1c2b4a r0.6", "solid": false, "shape": "cylinder"},
+      {"size": [0.66, 0.045, 0.66], "at": [0, 1.925, 0.44], "material": "maple", "solid": false, "shape": "lathe", "points": [[0, 0], [0.33, 0], [0.33, 0.045], [0, 0.045]], "sides": 48},
+      {"size": [0.68, 0.05, 0.68], "at": [0, 1.97, 0.44], "material": "#1c2b4a r0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.34, 0], [0.34, 0.05], [0, 0.05]], "sides": 48},
       {"size": [0.6, 0.6, 0.05], "at": [0, 1.62, 0.025], "material": "maple", "radius": 0.01, "solid": false},
       {"size": [0.07, 0.02, 0.07], "at": [0, 1.906, 0.44], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.5, 0.18, 0.018], "at": [0, 2.09, 0.728], "material": "#1c2b4a r0.6", "radius": 0.008, "solid": false},
+      {"size": [0.34, 0.36, 0.02], "at": [-0.56, 1.5, 0.01], "material": "#1c2b4a r0.6", "radius": 0.01, "solid": false},
+      {"size": [0.34, 0.012, 0.022], "at": [-0.56, 1.655, 0.01], "material": "#e4572e r0.5", "solid": false},
       {"size": [0.05, 0.05, 0.72], "at": [-0.22, 2.02, 0.38], "material": "#1c2b4a r0.6", "solid": false},
       {"size": [0.01, 0.36, 1], "at": [-0.22, 1.66, 0.05], "material": "chrome", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.36, 0.5]], "sides": 8},
-      {"size": [0.012, 0.1, 0.012], "at": [-0.22, 2.03, 0.72], "material": "chrome", "solid": false, "shape": "cylinder"},
       {"size": [0.05, 0.05, 0.72], "at": [0.22, 2.02, 0.38], "material": "#1c2b4a r0.6", "solid": false},
-      {"size": [0.01, 0.36, 1], "at": [0.22, 1.66, 0.05], "material": "chrome", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.36, 0.5]], "sides": 8},
-      {"size": [0.012, 0.1, 0.012], "at": [0.22, 2.03, 0.72], "material": "chrome", "solid": false, "shape": "cylinder"}
+      {"size": [0.01, 0.36, 1], "at": [0.22, 1.66, 0.05], "material": "chrome", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.36, 0.5]], "sides": 8}
     ]},
     "gym_ring_double_ball": {"script": "res://game/props/gym/ring_double_ball.gd", "boxes": [
       {"size": [0.24, 0.03, 0.24], "at": [0, 0, 0], "material": "#1c2b4a r0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.12, 0], [0.12, 0.008], [0.03, 0.03], [0, 0.03]]},

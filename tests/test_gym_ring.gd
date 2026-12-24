@@ -172,7 +172,7 @@ func test_mats_and_lights() -> void:
 	check(lights.rising, "no sunrise")
 	for i: int in 95:
 		lights._process(1.0)
-	check(not lights.rising and lights._lamps[0].light_energy > 0.8, "morning never came")
+	check(not lights.rising and lights._lamps[0].light_energy > 1.4, "morning never came")
 
 
 func test_balls_roll_and_differ_in_the_mirror() -> void:
