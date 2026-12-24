@@ -6,6 +6,7 @@ const vec3 SKYLIGHT = vec3(0.075, 0.105, 0.15);
 const vec3 EARTHLIGHT = vec3(0.02, 0.028, 0.03);
 
 float hash(vec2 p) {
+	p = round(p * 64.0) / 64.0; // Or some cards round one corner two ways, and edges show.
 	p = fract(p * vec2(123.34, 456.21));
 	p += dot(p, p + 45.32);
 	return fract(p.x * p.y);

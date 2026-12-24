@@ -6,6 +6,7 @@ uniform float seed = 0.0;
 uniform float strength = 1.0;
 
 float hash(vec2 p) {
+	p = round(p * 64.0) / 64.0; // Or some cards round one corner two ways, and edges show.
 	p = fract(p * vec2(123.34, 456.21));
 	p += dot(p, p + 45.32);
 	return fract(p.x * p.y);
