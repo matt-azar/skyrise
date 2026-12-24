@@ -5,348 +5,286 @@
    "title": "Songs, in Nine Rolls",
    "author": "Sappho, about 600 B.C.",
    "cloth": "#6e2a22",
-   "story": "The scholars of Alexandria gathered everything she wrote into nine rolls. The first alone ran to more than 1,300 lines. People went on copying them for a thousand years, and then, for no one reason, they stopped.",
-   "lives": "What survives: one whole poem and about 650 lines, many of them found on scraps in an Egyptian rubbish heap.",
-   "ink": [
+   "story": "Scholars in Alexandria collected her songs in nine rolls. The first held about 1,300 lines. The rolls were copied until late antiquity, and no complete set survives.",
+   "lives": "One complete poem and about 650 lines survive, many of them on papyrus from Egypt.",
+   "from": "Quoted by a later author. Translated by H. T. Wharton.",
+   "text": [
     "Men I think will remember us even hereafter."
-   ],
-   "from": "One line, quoted by somebody else. Wharton's translation"
+   ]
   },
   {
    "id": "poetics",
    "title": "Poetics, the Second Book",
    "author": "Aristotle, about 335 B.C.",
    "cloth": "#34453f",
-   "story": "The first book is about tragedy, and people have argued over it ever since. The second was about comedy. It was still listed in antiquity. Then it wasn't. We know what he thought made people weep, and not what made them laugh.",
-   "lives": "What survives: the promise.",
-   "ink": [
+   "story": "The first book is about tragedy and epic. The second was about comedy. Ancient lists give the Poetics two books.",
+   "lives": "The second book is lost.",
+   "from": "Poetics, part VI. Translated by S. H. Butcher.",
+   "text": [
     "Of the poetry which imitates in hexameter verse, and of Comedy, we will speak hereafter."
-   ],
-   "from": "The first book, part VI. Butcher's translation"
+   ]
   },
   {
    "id": "loves_labours_won",
    "title": "Love's Labour's Won",
    "author": "William Shakespeare, before 1598",
    "cloth": "#5a2a1f",
-   "story": "A critic listed it among his comedies in 1598. A bookseller had it for sale in 1603: his list turned up 350 years later, inside the binding of another book. It may be a play we have under a second name. Nobody has found a copy.",
-   "lives": "What survives: the title, twice.",
-   "ink": [
+   "story": "Francis Meres listed this comedy in 1598, and a bookseller had it in stock in 1603. The bookseller's list was found in 1953 in the binding of another book. The title may be another name for a play that survives.",
+   "lives": "No copy is known.",
+   "from": "Francis Meres, 1598. Spelling modernized by Edward Arber.",
+   "text": [
     "his Love's Labour's Lost; his Love's Labour's Won"
-   ],
-   "from": "Francis Meres, 1598, in Arber's modern spelling"
+   ]
   },
   {
    "id": "cardenio",
    "title": "The History of Cardenio",
    "author": "William Shakespeare and John Fletcher, 1613",
    "cloth": "#2f3d36",
-   "story": "The King's Men were paid for playing it at court twice in 1613. Forty years later a publisher registered it with both names, and seems never to have printed it. In 1727 an editor staged a play he said was made from old copies. The old copies are gone as well.",
-   "lives": "What survives: the register's line.",
-   "ink": [
+   "story": "The King's Men were paid for performances at court in 1613. A publisher registered the play forty years later. Lewis Theobald staged a play in 1727 that he said was adapted from old manuscripts of it.",
+   "lives": "The play and Theobald's manuscripts are lost.",
+   "from": "Stationers' Register, September 9, 1653.",
+   "text": [
     "The History of Cardenio, by Mr. Fletcher. & Shakespeare."
-   ],
-   "from": "Stationers' Register, September 9, 1653"
+   ]
   },
   {
    "id": "margites",
    "title": "Margites",
-   "author": "Homer, or so Aristotle thought",
+   "author": "Attributed to Homer",
    "cloth": "#7a5a3a",
-   "story": "A comic epic about a complete fool. Aristotle says that it did for comedy what the Iliad did for tragedy. Greek schoolboys knew it by heart. A few lines are left, because other people could not resist quoting them.",
-   "lives": "What survives: a handful of lines.",
-   "ink": [
+   "story": "A comic poem about a foolish man. Aristotle credited it to Homer and compared its place in comedy with that of the Iliad in tragedy.",
+   "lives": "A few lines survive as quotations.",
+   "from": "Quoted in the Second Alcibiades. Translated by Benjamin Jowett.",
+   "text": [
     "he knew many things, but knew them all badly"
-   ],
-   "from": "Quoted in the Second Alcibiades. Jowett's translation"
+   ]
   },
   {
    "id": "wars_of_the_lord",
    "title": "The Book of the Wars of the Lord",
-   "author": "Nobody knows",
+   "author": "Author unknown",
    "cloth": "#3a2a20",
-   "story": "The Book of Numbers stops in the middle of a journey to cite it, the way one cites a book that every reader has at home. It is mentioned nowhere else in the Bible, or anywhere.",
-   "lives": "What survives: one citation.",
-   "ink": [
+   "story": "The Book of Numbers cites this work while listing the places where Israel camped. No other book of the Bible names it.",
+   "lives": "One quotation survives.",
+   "from": "Numbers 21:14, King James Version.",
+   "text": [
     "What he did in the Red sea, and in the brooks of Arnon"
-   ],
-   "from": "Numbers 21:14, King James Version"
+   ]
   },
   {
    "id": "byron",
    "title": "Memoirs",
    "author": "Lord Byron, burned May 17, 1824",
    "cloth": "#22355c",
-   "story": "He gave them to a friend, who sold them to his publisher. Three days after the news of his death, half a dozen men met in the publisher's drawing room in Albemarle Street, argued, tore the pages up and put them in the grate. Several of the men had not read them.",
-   "lives": "What survives: nothing. The fireplace is still there.",
-   "ink": [],
-   "from": "Nothing.",
-   "down": 330
+   "story": "Byron gave his memoirs to Thomas Moore, who sold them to the publisher John Murray. After Byron died, his friends and executors met at Murray's house at 50 Albemarle Street and burned the manuscript.",
+   "lives": "Nothing survives.",
+   "from": "",
+   "down": 330,
+   "text": []
   },
   {
    "id": "carlyle",
    "title": "The French Revolution, First Draft",
    "author": "Thomas Carlyle, 1835",
    "cloth": "#6b3a25",
-   "story": "He lent the only manuscript of the first volume to John Stuart Mill, where it was taken for waste paper and used to light a fire. Mill came to the door white as a ghost to tell him. Carlyle comforted Mill. Then he sat down and wrote the volume again.",
-   "lives": "What survives: a few scorched leaves, and the second one.",
-   "ink": [],
-   "from": "He said it was better the first time. Nobody can check.",
-   "down": 330
+   "story": "Carlyle lent the manuscript of the first volume to John Stuart Mill. It was burned by mistake while Mill had it. Carlyle had no copy, and wrote the volume again.",
+   "lives": "A few burned leaves survive. The second version was published in 1837.",
+   "from": "",
+   "down": 330,
+   "text": []
   },
   {
    "id": "hemingway",
-   "title": "Everything Before 1923",
-   "author": "Ernest Hemingway",
+   "title": "Early Manuscripts",
+   "author": "Ernest Hemingway, lost 1922",
    "cloth": "#8c7350",
-   "story": "In December 1922 his wife, Hadley, packed nearly all he had written into a small case to bring to him in Switzerland, and packed the carbon copies too. At the Gare de Lyon she left it for a few minutes. It has never been found.",
-   "lives": "What survives: a little that happened to be somewhere else that day.",
-   "ink": [],
-   "from": "If you find a small case, we are open.",
-   "down": 330
+   "story": "In December 1922 Hadley Hemingway packed her husband's manuscripts, with most of the carbon copies, to take to him in Switzerland. The bag was stolen at the Gare de Lyon in Paris.",
+   "lives": "The bag has not been found.",
+   "from": "",
+   "down": 330,
+   "text": []
   },
   {
    "id": "livy",
    "title": "From the Founding of the City",
    "author": "Livy, 142 books, about A.D. 17",
    "cloth": "#5a2a1f",
-   "story": "He wrote the history of Rome in 142 books. It was so long that people made summaries, and then summaries of the summaries. Those were easier to copy. A hundred and seven of the books are missing, and we know what most of them were about.",
-   "lives": "What survives: 35 books, and the short versions of the rest.",
-   "ink": [
+   "story": "Livy wrote the history of Rome in 142 books. Short summaries were made in antiquity, and these were copied more often than the full text.",
+   "lives": "Thirty-five books survive, with summaries of nearly all the others.",
+   "from": "The opening of the preface. From a nineteenth-century translation.",
+   "down": 120,
+   "text": [
     "Whether in tracing the history of the Roman people, from the foundation of the city, I shall employ myself to a useful purpose, I am neither very certain, nor, if I were, dare I say"
-   ],
-   "from": "How his first sentence begins. An old school translation",
-   "down": 120
+   ]
   },
   {
    "id": "dead_souls",
    "title": "Dead Souls, the Second Part",
    "author": "Nikolai Gogol, burned 1852",
    "cloth": "#1f2c47",
-   "story": "The first part was meant to be Hell. This was the climb out. He worked on it for ten years and burned it twice. The second time, in the small hours of a February night, he watched it go and wept. He stopped eating, and was dead in ten days.",
-   "lives": "What survives: parts of five chapters, from older drafts.",
-   "ink": [],
-   "from": "It breaks off in the middle of a sentence. We have not finished it for him.",
-   "down": 330
+   "story": "Gogol planned Dead Souls in three parts. He burned a draft of the second in 1845 and most of the finished manuscript in February 1852. He died ten days later.",
+   "lives": "Parts of five chapters survive in earlier drafts.",
+   "from": "",
+   "down": 330,
+   "text": []
   },
   {
    "id": "pinakes",
    "title": "Tables of Those Who Shone in Every Branch of Learning",
    "author": "Callimachus of Alexandria, about 250 B.C.",
    "cloth": "#8a6238",
-   "story": "The catalog of the Library of Alexandria: 120 rolls, listing every author, a short life, the works, their first lines and how many lines there were. It is the first library catalog we know of. The Library is lost, and so is the list of what was in it.",
-   "lives": "What survives: a few entries. One is about cake.",
-   "ink": [
+   "story": "A catalog of Greek writers in 120 rolls, based on the Library of Alexandria. It gave each author's life and works, with the first words and the number of lines of each work.",
+   "lives": "A few entries survive as quotations.",
+   "from": "Athenaeus, book XIV. Translated by C. D. Yonge.",
+   "down": 130,
+   "text": [
     "the treatises on the Art of Making Cheesecakes, written by Ægimius, and Hegesippus, and Metrobius"
-   ],
-   "from": "Athenæus, book XIV. Yonge's translation",
-   "down": 130
+   ]
   },
   {
    "id": "etruscans",
    "title": "Tuscan Affairs, in Twenty Books",
    "author": "The Emperor Claudius, about A.D. 45",
    "cloth": "#54402c",
-   "story": "He was a historian before anybody made him emperor. His first wife was Etruscan, and he knew people who still spoke the language. A new hall was built at Alexandria so that all twenty books could be read aloud there every year. We cannot read most Etruscan now.",
-   "lives": "What survives: the order to read it.",
-   "ink": [
+   "story": "Claudius wrote this history in Greek. His first wife was from an Etruscan family. The museum at Alexandria was enlarged so that the work could be read aloud there each year.",
+   "lives": "The text is lost.",
+   "from": "Suetonius, Life of Claudius. Translated by Alexander Thomson.",
+   "down": 120,
+   "text": [
     "upon certain days in every year, his Tuscan history should be read over in one of these, and his Carthaginian in the other"
-   ],
-   "from": "Suetonius. Thomson's translation",
-   "down": 120
+   ]
   },
   {
    "id": "pytheas",
    "title": "On the Ocean",
    "author": "Pytheas of Marseille, about 325 B.C.",
    "cloth": "#2b4270",
-   "story": "He sailed out past Spain, walked about Britain, and went on north to where the sun hardly set. He described tides, the ice and the midnight light. For three hundred years geographers called him a liar, and quoted him in order to say so.",
-   "lives": "What survives: the insults, which contain most of the book.",
-   "ink": [
+   "story": "Pytheas sailed from Marseille to Britain and farther north, and described the tides and the summer sun. Strabo thought that he had invented much of it.",
+   "lives": "Quotations survive, mostly in writers who disputed them.",
+   "from": "Pytheas on the northern sea. Strabo, translated by H. C. Hamilton.",
+   "down": 130,
+   "text": [
     "neither earth, water, nor air exist, separately, but a sort of concretion of all these"
-   ],
-   "from": "What the sea is like up there. Strabo, in Hamilton's translation",
-   "down": 130
+   ]
   },
   {
    "id": "sphere_making",
    "title": "On Sphere-Making",
    "author": "Archimedes, before 212 B.C.",
    "cloth": "#34453f",
-   "story": "He built a bronze machine that showed the sun, the moon and the planets going around, and even the eclipses. When Syracuse fell he was killed, and the general took the machine home. This was how to make one, the only book he is said to have written about anything practical.",
-   "lives": "What survives: a remark, five centuries later, that it had existed.",
-   "ink": [],
-   "from": "The remark is by Pappus. He does not say how.",
-   "down": 330
+   "story": "Archimedes built a bronze model that showed the motions of the sun, the moon and the planets. The Roman general Marcellus took it from Syracuse in 212 B.C. This book explained how to make one.",
+   "lives": "The text is lost. Pappus mentions it about five hundred years later.",
+   "from": "",
+   "down": 330,
+   "text": []
   },
   {
    "id": "miletus",
    "title": "The Capture of Miletus",
    "author": "Phrynichus, about 493 B.C.",
    "cloth": "#6e2a22",
-   "story": "A tragedy about a city that had only just fallen, full of people the audience knew. The whole theater wept. The city fined him for it and forbade anyone ever to stage it again. Nobody ever has.",
-   "lives": "What survives: the verdict.",
-   "ink": [
+   "story": "A tragedy about the Persian capture of Miletus, staged in Athens soon after the city fell. The audience wept. The Athenians fined Phrynichus a thousand drachmas and banned the play.",
+   "lives": "The text is lost.",
+   "from": "Herodotus, book VI. Translated by G. C. Macaulay.",
+   "text": [
     "they ordered also that no one in future should represent this drama"
-   ],
-   "from": "Herodotus, book VI. Macaulay's translation"
+   ]
   },
   {
    "id": "yongle",
    "title": "The Yongle Encyclopedia",
-   "author": "Two thousand scholars, 1408",
+   "author": "Compiled by about 2,000 scholars, 1408",
    "cloth": "#a08a62",
-   "story": "Everything known, in 11,095 handwritten volumes: the largest encyclopedia anybody made for the next six hundred years. It was too big to print. One copy was made, in case. The first set vanished, and no one recorded when. The spare was borrowed, sold, burned and carried off.",
-   "lives": "What survives: fewer than 400 volumes of the spare.",
-   "ink": [],
-   "from": "Less than one in twenty-five.",
-   "down": 330
+   "story": "The Yongle Emperor of China ordered this encyclopedia, which was completed in 1408 in 11,095 volumes. One further copy was made in the sixteenth century. The original disappeared, and most of the copy was destroyed or removed in the nineteenth century.",
+   "lives": "Fewer than 400 volumes of the copy survive.",
+   "from": "",
+   "down": 330,
+   "text": []
   },
   {
    "id": "maya",
    "title": "The Books of the Maya",
-   "author": "Many hands, burned July 12, 1562",
+   "author": "Burned July 12, 1562",
    "cloth": "#5c4a2c",
-   "story": "They were folded screens of fig-bark paper, about stars and rain and the days of years long ago. A Spanish friar burned all he could find, in front of a church at Maní. He wrote down that the people grieved over it more than he had expected.",
-   "lives": "What survives: four books.",
-   "ink": [],
-   "from": "They are in Dresden, Madrid, Paris and Mexico City.",
-   "down": 330
+   "story": "The Maya wrote on long folded sheets of bark paper. Diego de Landa, a Spanish friar, burned the books he found at Maní in Yucatán on July 12, 1562.",
+   "lives": "Four books survive. They are in Dresden, Madrid, Paris and Mexico City.",
+   "from": "",
+   "down": 330,
+   "text": []
   },
   {
    "id": "music",
    "title": "The Classic of Music",
-   "author": "Lost before 200 B.C.",
+   "author": "Author unknown",
    "cloth": "#3c2f2a",
-   "story": "There were six classics, and then there were five. Some say that it burned when the First Emperor burned the books, and some that it was never written down, because it was music. Everybody agrees that the others do not quite add up without it.",
-   "lives": "What survives: a man who heard it.",
-   "ink": [
+   "story": "Early Chinese writers name six classics. The Classic of Music is the only one that did not survive the Han dynasty. Some scholars blame the burning of books in 213 B.C. Others doubt that it was a book.",
+   "lives": "The text is lost.",
+   "from": "Confucius on ancient music. The Analects, book VII. Translated by James Legge.",
+   "text": [
     "When the Master was in Ch'i, he heard the Shao, and for three months did not know the taste of flesh."
-   ],
-   "from": "The Analects, book VII. Legge's translation"
+   ]
   },
   {
    "id": "isle_of_the_cross",
    "title": "The Isle of the Cross",
    "author": "Herman Melville, 1853",
    "cloth": "#2f3d36",
-   "story": "Two years after Moby-Dick he finished a story. It was probably the one he had been told about a woman on the coast who took in a shipwrecked sailor, married him, and was left for seventeen years. He carried it to his publisher in New York. He was prevented from printing it, he wrote afterward, and did not say by what. No one has seen it since.",
-   "lives": "What survives: the title, in a letter.",
-   "ink": [],
-   "from": "He kept no copy that we know of. We asked.",
-   "down": 330
+   "story": "Melville finished this work in the spring of 1853 and took it to Harper & Brothers in New York. It was not published. It may have told the story of Agatha Hatch, whose husband left her for seventeen years.",
+   "lives": "The title survives in family letters.",
+   "from": "",
+   "down": 330,
+   "text": []
   },
   {
    "id": "jonson",
    "title": "A Journey into Scotland",
    "author": "Ben Jonson, burned 1623",
    "cloth": "#7a5a3a",
-   "story": "He walked from London to Edinburgh, at forty-six and very large, and wrote it up. In November 1623 his library caught fire. It took the journey, a history of Henry the Fifth, and twenty-four years of notes. He wrote the god of fire a long, rude letter in verse.",
-   "lives": "What survives: the letter.",
-   "ink": [
+   "story": "Jonson walked from London to Edinburgh in 1618 and wrote an account of the journey. It burned with much of his library in 1623. He wrote a poem to Vulcan about the fire.",
+   "lives": "The account is lost. The poem survives.",
+   "from": "The first line of the poem, from a manuscript copy.",
+   "text": [
     "And why to me this thou lame lord of fire"
-   ],
-   "from": "Its first line, as it goes in one old copy by hand"
+   ]
   },
   {
    "id": "agrippina",
    "title": "The Story of Her Own Life",
    "author": "Agrippina the Younger, about A.D. 55",
    "cloth": "#5a2a1f",
-   "story": "She was the sister of one emperor, the wife of the next and the mother of a third, who had her killed. She wrote her memoirs. A Roman woman hardly ever did, or hardly ever is said to have. The historians used them and seldom mentioned it.",
-   "lives": "What survives: one footnote in Tacitus.",
-   "ink": [
+   "story": "Agrippina was the sister of Caligula, the wife of Claudius and the mother of Nero. She wrote an account of her life and her family.",
+   "lives": "Tacitus and Pliny the Elder each cite it once.",
+   "from": "Tacitus, Annals, book IV. Translated by Thomas Gordon.",
+   "down": 130,
+   "text": [
     "This passage, not related by the authors of our annals, I found in the commentaries of her daughter Agrippina"
-   ],
-   "from": "Tacitus, Annals, book IV. Gordon's translation",
-   "down": 130
+   ]
   },
   {
    "id": "hortensius",
    "title": "Hortensius",
    "author": "Cicero, 45 B.C.",
    "cloth": "#1f2c47",
-   "story": "He wrote it the year his daughter died, to say why one should bother with philosophy. Four centuries later a student of nineteen was set it for his prose style. He read it for what it said, and it turned his life around. His name was Augustine.",
-   "lives": "What survives: about a hundred scraps, and what it did.",
-   "ink": [
+   "story": "Cicero wrote this dialogue in defense of philosophy in 45 B.C. Augustine read it as a student in Carthage when he was nineteen.",
+   "lives": "About a hundred quotations survive.",
+   "from": "Augustine, Confessions, book III. Translated by E. B. Pusey.",
+   "text": [
     "But this book altered my affections"
-   ],
-   "from": "Augustine, Confessions, book III. Pusey's translation"
+   ]
   },
   {
    "id": "algorism",
    "title": "On Reckoning with Indian Numerals",
    "author": "al-Khwarizmi, Baghdad, about 825",
    "cloth": "#22355c",
-   "story": "It explained nine figures and a small circle for nothing, and how to reckon with them. The Arabic is lost. A Latin version crossed Europe, beginning each time with his name, until people took the name for the method. That is why a computer runs on algorithms.",
-   "lives": "What survives: a Latin copy, and one word in every language.",
-   "ink": [
+   "story": "This book explained how to calculate with the nine Indian numerals and zero. The Arabic text is lost. Latin versions begin with the author's name, which is the source of the word algorithm.",
+   "lives": "Latin versions survive.",
+   "from": "\"Al-Khwarizmi said.\" From a manuscript in Cambridge University Library.",
+   "down": 190,
+   "text": [
     "Dixit algorizmi"
-   ],
-   "from": "\"So said al-Khwarizmi.\" A manuscript in Cambridge",
-   "down": 190
-  }
- ],
- "not_yet": [
-  {
-   "id": "",
-   "title": "The Reply You Did Not Send",
-   "author": "not written yet",
-   "cloth": "#5c7f73",
-   "story": "Three drafts. All of them were kind. The second was the best, and is the one that was thrown away.",
-   "lives": "Status: still possible.",
-   "ink": [
-    "It was good to hear from you."
-   ],
-   "down": 230,
-   "from": ""
-  },
-  {
-   "id": "",
-   "title": "The Dream Before This One",
-   "author": "not written yet",
-   "cloth": "#2b4270",
-   "story": "Complete when the reader woke. By the time the lamp was lit it had lost its beginning, and by breakfast, its point.",
-   "lives": "Status: one page.",
-   "ink": [
-    "You were on the stairs, and you knew the way."
-   ],
-   "down": 230,
-   "from": ""
-  },
-  {
-   "title": "",
-   "cloth": "#000000"
-  },
-  {
-   "id": "",
-   "title": "A History of This Building, Volume Two",
-   "author": "not written yet",
-   "cloth": "#6b3a25",
-   "story": "Volume One is also missing. Dr. Halloran says that he lent it to somebody on a floor that is not there.",
-   "lives": "Status: levels to follow.",
-   "ink": [
-    "It goes up from here."
-   ],
-   "down": 230,
-   "from": ""
-  },
-  {
-   "id": "",
-   "title": "What Mr. Pym Really Thought",
-   "author": "not written yet",
-   "cloth": "#3a2a20",
-   "story": "The author has been asked for it several times. He says that it is all in the catalog, for anybody who can read a catalog.",
-   "lives": "Status: refused.",
-   "ink": [
-    "See also: Kindness."
-   ],
-   "down": 230,
-   "from": ""
-  },
-  {
-   "title": "",
-   "cloth": "#000000"
+   ]
   }
  ]
 }

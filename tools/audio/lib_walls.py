@@ -3,7 +3,7 @@
 
   tools/audio/lib_walls.py          The sounds
   tools/audio/lib_walls.py voices   After voices.py has recorded lib_walls: ages Augusta's cylinders and adds
-                                    their crackle, and turns what goes down the speaking tube into whispers
+                                    their crackle
 """
 import subprocess
 import sys
@@ -55,18 +55,6 @@ def write(path, x, rate, filters):
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw.name, "-af", filters, "-ar", "24000", "-ac", "1", "-c:a", "libvorbis", "-q:a", "2", str(path)], check=True)
 
 
-def whisper(x, rate): # The shape of each sound is kept, and the voice's own tone is replaced by breath.
-    size, hop = 512, 128
-    x = np.concatenate([np.zeros(size), x, np.zeros(size)]); window = np.hanning(size)
-    breath, out, total = dice.standard_normal(len(x)), np.zeros(len(x)), np.zeros(len(x))
-    freqs = np.fft.rfftfreq(size, 1 / rate); lift = np.clip(freqs / 900, .12, 1) * (1 + np.clip((freqs - 1500) / 2500, 0, 1.2))
-    for i in range(0, len(x) - size, hop):
-        loud = np.abs(np.fft.rfft(x[i:i + size] * window)); smooth = np.convolve(np.pad(loud, 4, "edge"), np.hanning(11)[1:-1] / np.hanning(11).sum(), "valid")
-        out[i:i + size] += np.fft.irfft(np.fft.rfft(breath[i:i + size] * window) * smooth * lift) * window; total[i:i + size] += window ** 2
-    out = (out / np.maximum(total, .1))[size:-size]
-    return out / np.abs(out).max() + .05 * x[size:-size] / np.abs(x).max()
-
-
 def voices():
     for path in sorted(VOICES.glob("*.ogg")):
         x, rate = soundfile.read(path)
@@ -77,8 +65,6 @@ def voices():
             wobble = 1 + .16 * np.sin(2 * np.pi * 5.6 * t[:len(x)]) * np.clip(np.sin(2 * np.pi * .31 * t[:len(x)]), 0, 1) # Her voice shakes a little
             y = np.concatenate([x / np.abs(x).max() * wobble, np.zeros(rate)]) * .8
             write(path, y + np.convolve(crackle, [1, .6, .3, .1], "same") + thump + .012 * dice.standard_normal(len(t)), rate, "rubberband=pitch=0.9:formant=preserved,highpass=f=260,lowpass=f=3600,acompressor=threshold=-20dB:ratio=4,loudnorm=I=-19:TP=-2")
-        elif path.stem.startswith(("you_", "they_")):
-            write(path, whisper(x, rate), rate, ("aecho=0.8:0.6:38|71:0.35|0.2,highpass=f=300,lowpass=f=5200," if path.stem.startswith("they") else "") + "loudnorm=I=-22:TP=-2")
         print("finished", path.stem)
 
 

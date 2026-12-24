@@ -1,7 +1,7 @@
 class_name LibWallsWindow
 extends Prop
 ## A window in the middle of the building. The view is a lantern slide of the city
-## in 1911, a real photograph, with a bulb behind it. It opens, and then one sees.
+## in 1911, a real photograph, with a bulb behind it. It opens.
 
 const PICTURE := "res://art/grand_library/walls/city_1911.webp"
 const WIDE := 0.54
@@ -42,7 +42,7 @@ func _ready() -> void:
 	cylinder(0.014, 0.05, Vector3(0, 1.675, 0.06), "lib_brass_loose")
 	tube([Vector3(0, 1.7, 0.06), Vector3(0, 1.8, 0.05), Vector3(0.1, 1.9, 0.03)], 0.004, "#1b1a19 r0.6")
 	rounded(Vector3(0.3, 0.19, 0.004), 0.001, Vector3(0, 1.24, 0.024), "#e4d9bd r0.95")
-	words("NEW YORK FROM THE RIVER, 1911\n\nNew bulb 1926, 1948, 1969, 1993.\nIf it goes out she will think\nthe city has.   - Night desk", 0.0165, Vector3(0, 1.24, 0.0265), Color("2a2622"), "typed").visibility_range_end = 5.0
+	words("NEW YORK FROM THE RIVER, 1911\n\nBulb changed 1926, 1948, 1969, 1993.", 0.0165, Vector3(0, 1.24, 0.0265), Color("2a2622"), "typed").visibility_range_end = 5.0
 	_handle = handle("Open the window", Vector3(1.1, 1.0, 0.1), Vector3(0, SILL + TALL / 2.0, 0.13), func(_player: Player) -> void: turn(not is_open))
 	remember()
 

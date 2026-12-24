@@ -3,7 +3,6 @@ extends Prop
 ## Augusta's desk. Its four drawers open.
 
 const OUT := 0.26
-const SAID: Array[String] = ["Pencils, all sharp.", "Spectacles. Reading, distance, and judging.", "String, too short to use, labeled as such.", "Tickets for readers who have not come in yet."]
 
 var open_drawers: Array = [false, false, false, false]
 
@@ -41,8 +40,6 @@ func _slide(which: int) -> void:
 	sound("lib_walls_drawer", _drawers[which].position, -10.0, 1.0 if open_drawers[which] else 0.9)
 	create_tween().tween_property(_drawers[which], ^"position:z", 0.328 + (OUT if open_drawers[which] else 0.0), 0.45).set_trans(Tween.TRANS_SINE)
 	_handles[which].prompt = "Shut the drawer" if open_drawers[which] else "Open the drawer"
-	if open_drawers[which]:
-		Captions.say(self, SAID[which], 2.6)
 
 
 func capture() -> Variant:

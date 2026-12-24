@@ -1,15 +1,13 @@
 class_name LibWallsPassage
 extends Prop
 ## Counts the player's visits between the walls and keeps the marks of them: a
-## chalk tally that is always one ahead, and footprints the size of their own
-## shoes, with a second pair beside them from the second visit on.
+## chalk tally that is one ahead, and footprints in the dust.
 
 const VISITS := "walls_visits"
 const PRINT := "res://art/grand_library/walls/print.webp"
 const TALLY_AT := Vector3(-2.59, 1.5, -4.05) # On the brick beside the way to the lost books.
 const PATH: Array[Vector3] = [Vector3(5, 0, 0.9), Vector3(6.4, 0, 0.62), Vector3(7.3, 0, 0.2), Vector3(7.35, 0, -2.6), Vector3(6.7, 0, -3.1), Vector3(2.0, 0, -3.2), Vector3(-1.4, 0, -3.1), Vector3(-2.7, 0, -2.45)]
 const UP: Array[Vector3] = [Vector3(1.7, 4.4, -4.2), Vector3(0.6, 4.4, -3.0), Vector3(-1.9, 4.4, -3.02)]
-const TEST_AT := Vector3(5.6, 0, -3.2) # Where one print is clear enough to stand in.
 const STEP := 0.62
 const AWAY := 6.0 ## Seconds outside before going in again is another visit.
 
@@ -17,20 +15,13 @@ var _was_inside := false
 var _out := 100.0
 var _tally: Node3D
 var _drawn := -1
-var _first: MultiMeshInstance3D
-var _second: MultiMeshInstance3D
 
 
 func _ready() -> void:
 	_tally = pivot(TALLY_AT)
 	_tally.rotation.y = PI / 2.0
 	_tally.scale = Vector3(1.5, 1.5, 1)
-	_first = _prints(-0.13, 0.0, 1)
-	_second = _prints(0.16, 0.31, 2)
-	_second.hide()
-	handle("Set your foot in the print", Vector3(0.5, 0.1, 0.5), TEST_AT + Vector3(0, 0.04, 0), func(_player: Player) -> void:
-		sound("lib_walls_grit", TEST_AT, -10.0)
-		Captions.say(self, "It fits." if visits() < 2 else "It fits. So does the one beside it.", 2.6))
+	_prints()
 	var clock := Timer.new()
 	clock.wait_time = 0.25
 	clock.autostart = true
@@ -62,13 +53,12 @@ func _look() -> void:
 		library.changed.emit()
 	_out = 0.0 if inside else _out + 0.25
 	_was_inside = inside
-	if _drawn != visits() and not library.is_any_watched([to_global(TALLY_AT), to_global(TEST_AT)]):
+	if _drawn != visits() and not library.is_any_watched([to_global(TALLY_AT)]):
 		_draw()
 
 
 func _draw() -> void:
 	_drawn = visits()
-	_second.visible = _drawn >= 2
 	for old: Node in _tally.get_children():
 		old.queue_free()
 	var pieces: Array[Array] = []
@@ -92,11 +82,11 @@ func strokes() -> int:
 	return _drawn + 1
 
 
-## Shoe prints along the way in, `beside` meters to the right of the middle.
-func _prints(beside: float, late: float, number: int) -> MultiMeshInstance3D:
+## Shoe prints along the way in.
+func _prints() -> MultiMeshInstance3D:
 	var places: Array[Transform3D] = []
 	for path: Array[Vector3] in [PATH, UP]:
-		var gone := late
+		var gone := 0.0
 		var foot := 0
 		for i: int in path.size() - 1:
 			var way := path[i + 1] - path[i]
@@ -104,7 +94,7 @@ func _prints(beside: float, late: float, number: int) -> MultiMeshInstance3D:
 			way /= long
 			var right := way.cross(Vector3.UP)
 			while gone < long:
-				var at := path[i] + way * gone + right * (beside + (0.085 if foot % 2 else -0.085))
+				var at := path[i] + way * gone + right * (0.085 if foot % 2 else -0.085)
 				var turn := Basis.looking_at(way.rotated(Vector3.UP, -0.09 if foot % 2 else 0.09), Vector3.UP) * Basis.from_scale(Vector3(-1.0 if foot % 2 else 1.0, 1, 1))
 				if not (absf(at.x) < 2.05 and at.z > -1.65):
 					places.append(Transform3D(turn, at + Vector3(0, 0.0405, 0)))
@@ -126,7 +116,7 @@ func _prints(beside: float, late: float, number: int) -> MultiMeshInstance3D:
 	for i: int in places.size():
 		many.set_instance_transform(i, places[i])
 	var node := MultiMeshInstance3D.new()
-	node.name = "Prints%d" % number
+	node.name = "Prints"
 	node.multimesh = many
 	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

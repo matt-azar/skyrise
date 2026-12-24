@@ -1,12 +1,9 @@
 class_name LibWallsDaybed
 extends Prop
-## Augusta's daybed. Lie down, and nothing happens for as long as one likes.
-
-const THOUGHTS: Array[String] = ["The fire settles.", "Somewhere below, a page turns.", "Nobody rings."]
+## Augusta's daybed, to lie down on.
 
 var _station: PropStation
 var _spent := 0.0
-var _next := 0
 
 
 func _ready() -> void:
@@ -25,7 +22,3 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_spent += delta
-	_station.view.rotation.z = 0.05 * sin(_spent * 0.5) # Slow breathing.
-	if fmod(_spent, 7.0) < delta and _spent > 1.0:
-		Captions.say(self, THOUGHTS[_next % THOUGHTS.size()], 3.0)
-		_next += 1

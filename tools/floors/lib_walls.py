@@ -72,6 +72,8 @@ PROPS["lib_walls_bracket"] = prop([
     lathe([[.0, 0], [.012, 0], [.03, .012], [.034, .018], [.01, .02], [.007, .045], [0, .045]], 0, .045, .22, PORCELAIN, sides=12),
     b(.16, .3, .004, 0, .12, .004, "#1a1613 r1 a0.45", r=None)], script="lib/walls_bracket")
 PROPS["lib_walls_spy"] = prop([b(.15, .15, .012, 0, 1.545, .006, WORN, r=.02), b(.012, .06, .006, 0, 1.5, .012, WORN), b(.24, .03, .016, 0, 1.435, .008, "#cfc4a8 r0.6", r=.004)], script="lib/walls_spy")
+PROPS["lib_walls_spy_high"] = {**PROPS["lib_walls_spy"], "boxes": [{**x, "at": [x["at"][0], x["at"][1] + .4, x["at"][2]]} for x in PROPS["lib_walls_spy"]["boxes"]]} # Behind the eyes of a portrait on the stairs
+PROPS["lib_walls_step"] = prop([s(.5, .38, .42, 0, 0, 0, "lib_oak_dark", r=.01)])
 PROPS["lib_walls_tube"] = prop([b(.2, .34, .025, 0, 1.3, .0125, DARK_L, r=.012), tube([[0, 1.4, .02], [0, 1.4, .07], [0, 1.45, .1]], .018, BRASS_L), run([[0, 1.64, .02], [0, 2.05, .02], [0, 2.4, .02]], .016, BRASS_L),
     lathe([[.0, 0], [.02, 0], [.024, .02], [.05, .05], [.054, .055], [.04, .05], [0, .02]], 0, 1.44, .1, BRASS_L, turn=[28, 0, 0], sides=20), b(.14, .03, .004, 0, 1.345, .027, "#cfc4a8 r0.6")], script="lib/walls_tube")
 
@@ -142,13 +144,10 @@ q += [cyl(.012, .62, 0, 2.14, 0, BRASS), lathe([[0, 0], [.05, 0], [.05, .02], [0
 q += [lathe([[.24, 0], [.25, .005], [.2, .11], [.1, .17], [.03, .19], [0, .19]], 0, 1.98, 0, "#0b0c12 r0.08", sides=28), lathe([[0, 0], [.1, .004], [.19, .07], [.19, .075], [0, .075]], 0, 1.985, 0, GLOW, sides=20)]
 q += [lathe([[0, 0], [.3, 0], [.31, .03], [.2, .06], [.07, .12], [.05, .4], [.09, .62], [.06, .66], [0, .66]], 0, .008, 0, DARK, sides=24), lathe([[0, 0], [.5, 0], [.52, .012], [.52, .03], [.5, .042], [0, .042]], 0, .67, 0, OAK, sides=32), lathe([[0, 0], [.46, 0], [.46, .003], [0, .003]], 0, .711, 0, LEATHER, sides=32), hit(.8, .71, .8, 0, 0, 0)]
 PROPS["lib_walls_lost_room"] = prop(q, script="lib/walls_lost")
-# Where the south side was, on a second visit
+# The way through its south side
 q = [b(.09, 2.36, .24, sx * .9, 0, 0, DARK) for sx in (-1, 1)] + [b(1.88, .1, .24, 0, 2.32, 0, DARK)]
 q += [prism([[-.86, 0], [-.86, .3], [.86, .3], [.86, 0], [.7, .14], [.4, .22], [0, .25], [-.4, .22], [-.7, .14]], .16, 0, 2.02, 0, DARK)]
-PROPS["lib_walls_turning"] = prop(script="lib/walls_turning")
 PROPS["lib_walls_arch"] = prop(q)
-q = [b(3.0, .03, .2, 0, 1.12, 0, DARK), b(3.0, .03, .2, 0, 1.5, 0, DARK)] + [b(.03, .43, .2, x, 1.1, 0, DARK) for x in (-1.5, -.5, .5, 1.5)] + [b(3.0, .43, .012, 0, 1.1, -.094, DARK)] + [b(.16, .05, .004, -1.25 + i * .5, 1.52 - .44, .102, CARD) for i in range(6)]
-PROPS["lib_walls_not_yet"] = prop(q, script="lib/walls_not_yet")
 
 # --- The upper storey's passages, and the night desk's corner
 q = []
@@ -240,7 +239,7 @@ PROPS["lib_walls_gas"] = prop(script="lib/walls_gas")
 
 BRACKETS = { # id: x, z, yaw, storey. They light in turn as somebody walks by.
     "entry": (3.6, .1, 0, 0), "corner": (7.9, .72, -90, 0), "east": (6.78, -1.5, 90, 0), "stair": (7.9, -3.4, -90, 0), "lane": (4.9, -2.38, 180, 0), "weights": (4.6, -2.22, 0, 0),
-    "back": (.55, -1.7, 180, 0), "tally": (-1.55, -4.9, 0, 0), "top": (1.5, -1.7, 180, 1), "landing": (-1.3, -4.9, 0, 1), "loft": (4.95, -1.58, 180, 1), "far": (7.9, -3.3, -90, 1),
+    "back": (.55, -1.7, 180, 0), "tally": (-1.55, -4.9, 0, 0), "top": (1.5, -1.7, 180, 1), "landing": (-1.3, -4.9, 0, 1), "loft": (4.95, -1.58, 180, 1), "far": (7.9, -1.95, -90, 1),
 }
 
 
@@ -248,10 +247,10 @@ def place():
     low = [
         P("walls_panel_door", "lib_walls_panel_door", 5, 1.3), P("walls_shelf_door", "lib_walls_shelf_door", -8, -4.3, -90), P("walls_low", "lib_walls_low", 0, 0),
         P("walls_passage", "lib_walls_passage", 0, 0), P("walls_gas", "lib_walls_gas", 0, 0),
-        P("walls_spy_hall", "lib_walls_spy", 5.575, 1.2, 180, room="the Reading Room", trick="lamp", trick_at=[-3.4, 0, -4.6]), P("walls_spy_stairs", "lib_walls_spy", 7.9, -.9, -90, room="the stair hall", trick="umbrella", trick_at=[.3, 0, -4.4]),
-        P("walls_spy_bindery", "lib_walls_spy", .3, -4.9, 0, room="the bindery", trick="chair", trick_at=[0, 0, -2.4]),
+        P("walls_spy_hall", "lib_walls_spy", 5.575, 1.2, 180, room="the Reading Room"), P("walls_spy_stairs", "lib_walls_spy", 7.9, -.9, -90, room="the stair hall"),
+        P("walls_spy_bindery", "lib_walls_spy", .3, -4.9, 0, room="the bindery"),
         P("walls_tube", "lib_walls_tube", 2.1, .65, 90), P("walls_counterweight", "lib_walls_counterweight", 2.1, -.75, 90),
-        P("walls_lost", "lib_walls_lost_room", OX, OZ), P("walls_turning", "lib_walls_turning", OX, OZ + FLAT + .1, 180), P("walls_not_yet", "lib_walls_not_yet", -4.6, 1.09, 180), P("walls_not_yet_chair", "lib_walls_chair", -7.35, .66, 90),
+        P("walls_lost", "lib_walls_lost_room", OX, OZ), P("walls_arch", "lib_walls_arch", OX, OZ + FLAT + .1, 180), P("walls_cell_case", "lib_walls_low_case", -4.6, 1.03, 180), P("walls_not_yet_chair", "lib_walls_chair", -7.35, .66, 90),
         P("walls_notice", "document", 3.05, .11, 0, y=1.5, text="lib_walls/notice", standing=True, fixed=True),
         P("walls_slip", "document", OX + .12, OZ + .15, 25, y=.716, text="lib_walls/shelfmark"),
     ]
@@ -260,8 +259,8 @@ def place():
         low.append(P(f"walls_lost_{k}", "lib_walls_lost_case", OX - math.sin(r) * (FLAT + .1), OZ - math.cos(r) * (FLAT + .1), a))
     high = [
         P("walls_high", "lib_walls_high", 0, 0), P("walls_portrait_door", "lib_walls_portrait_door", -5, 1.3), P("walls_study", "lib_walls_study", 0, 0),
-        P("walls_spy_gallery", "lib_walls_spy", 3.4, 1.2, 180, room="the Reading Room, from above", trick="dart", trick_at=[0, .4, -6]), P("walls_spy_landing", "lib_walls_spy", 7.9, -2.3, -90, room="the head of the stairs"),
-        P("walls_spy_maps", "lib_walls_spy", .3, -4.9, 0, room="the map room"), P("walls_spy_stacks", "lib_walls_spy", X0, .35, 90, room="the stacks", trick="light", trick_at=[.6, 1.4, -5]),
+        P("walls_spy_gallery", "lib_walls_spy", 3.4, 1.2, 180, room="the Reading Room, from above"), P("walls_spy_landing", "lib_walls_spy_high", 7.9, -3.68, -90, room="the stairs", rise=.4), P("walls_spy_step", "lib_walls_step", 7.62, -3.68, -90),
+        P("walls_spy_maps", "lib_walls_spy", .3, -4.9, 0, room="the map room"), P("walls_spy_stacks", "lib_walls_spy", X0, .35, 90, room="the stacks"),
         P("walls_night", "lib_walls_night", 6.3, .72, 180), P("walls_night_chair", "lib_walls_chair", 6.3, -.02, 0), P("walls_night_shelf", "lib_walls_shelf", 7.9, -.3, -90),
         P("walls_night_slips", "document", 6.62, .64, 176, y=.7785, text="lib_walls/night_slips"),
         P("walls_rules", "document", 5.25, 1.19, 180, y=1.55, text="lib_walls/rules", standing=True, fixed=True),
@@ -292,7 +291,7 @@ def place():
 
 def V(name, level, x, z, yaw, pitch=0, y=1.67, **k): return {"name": name, "level": level, "at": [x, y, z], "yaw": yaw, "pitch": pitch, **k}
 VIEWS = [
-    V("panel", 28, 5, 3.6, 0), V("entry", 28, 6.4, .65, 90), V("east", 28, 7.35, .9, 0), V("lane", 28, 6.6, -3.1, 90), V("weights", 28, 5.6, -1.0, 90), V("back", 28, 1.8, -3.3, 90), V("lost", 28, -2.95, -2.4, 90), V("lost_south", 28, -5.6, -3.9, 200),
+    V("panel", 28, 5, 3.6, 0), V("entry", 28, 6.4, .65, 90), V("east", 28, 7.35, .9, 0), V("lane", 28, 6.6, -3.1, 90), V("weights", 28, 5.6, -1.0, 90), V("back", 28, 1.8, -3.3, 90), V("lost", 28, -2.95, -2.4, 90), V("eyes", 29, 7.2, -3.68, 270, station="Generated/Props/WallsSpyLanding/Station", use=True), V("lost_south", 28, -5.6, -3.9, 200),
     V("shelf_in", 28, -6.4, -3.9, 100), V("shelf_out", 28, -9.75, -4.3, 270), V("stair", 28, 7.45, -4.4, 90, 25), V("portrait", 29, -5, 3.7, 0), V("landing", 29, 1.5, -3.0, 90), V("loft", 29, 2.4, -2.65, 270), V("night", 29, 4.2, -.9, 235),
     V("study", 29, -2.5, -3.3, 70), V("study_desk", 29, -5.6, -1.6, 70, -14), V("study_fire", 29, -6.6, -2.4, 255), V("study_south", 29, -5.4, -2.6, 180), V("cell", 28, -2.6, .66, 90),
     V("spy_stairs", 28, 7.3, -.9, 270, station="Generated/Props/WallsSpyStairs/Station", use=True), V("spy_stacks", 29, -7.2, .35, 90, station="Generated/Props/WallsSpyStacks/Station", use=True),

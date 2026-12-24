@@ -1,15 +1,13 @@
 class_name LibWallsNight
 extends Prop
 ## Where the night desk sits: a table between the walls with a stamp, a slip to
-## put it on, and a mug that is always hot.
+## put it on, and a mug of tea.
 
 const SLIP := Vector3(0.05, 0.7625, 0.05)
-const SIPS: Array[String] = ["Tea. Still hot.", "Still hot. Nobody has come in.", "It is full again."]
 
 var _stamp: Node3D
 var _marks: Node3D
 var _count := 0
-var _sips := 0
 var _busy := false
 
 
@@ -21,18 +19,9 @@ func _ready() -> void:
 	rounded(Vector3(0.07, 0.022, 0.034), 0.004, Vector3(0, 0.011, 0), "lib_oak_loose", _stamp)
 	lathe([Vector2(0, 0), Vector2(0.01, 0), Vector2(0.009, 0.03), Vector2(0.018, 0.05), Vector2(0.014, 0.068), Vector2(0, 0.072)], Vector3(0, 0.02, 0), "lib_oak_dark_loose", _stamp)
 	handle("Stamp a slip", Vector3(0.36, 0.14, 0.26), Vector3(0.16, 0.82, 0.05), func(_player: Player) -> void: stamp())
-	handle("Drink from the mug", Vector3(0.13, 0.14, 0.12), Vector3(-0.12, 0.81, -0.14), func(_player: Player) -> void:
-		sound("lib_walls_sip", Vector3(-0.12, 0.82, -0.14), -12.0)
-		Captions.say(self, SIPS[_sips % SIPS.size()], 2.4)
-		_sips += 1)
-	var steam := Ironwork.puffs(self, Vector3(-0.12, 0.85, -0.14), 6, 2.6, 0.05, Color(1, 1, 1, 0.1))
-	(steam.process_material as ParticleProcessMaterial).gravity = Vector3(0, 0.05, 0)
-	(steam.process_material as ParticleProcessMaterial).initial_velocity_max = 0.03
-	var clock := Timer.new()
-	clock.wait_time = 1.0
-	clock.autostart = true
-	clock.timeout.connect(func() -> void: steam.emitting = LibWallsKit.player_near(self, 4.0))
-	add_child(clock)
+	handle("Drink the tea", Vector3(0.13, 0.14, 0.12), Vector3(-0.12, 0.81, -0.14), func(_player: Player) -> void:
+		sound("lib_walls_sip", Vector3(-0.12, 0.82, -0.14), -12.0))
+
 	_draw()
 
 

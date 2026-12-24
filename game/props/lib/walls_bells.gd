@@ -1,7 +1,7 @@
 class_name LibWallsBells
 extends Prop
 ## Bell pushes for every room of the library, each with a small lamp. A push is
-## heard in that room, and faintly here. Once, one of the rooms rings back.
+## heard in that room, and faintly here.
 
 ## Id, name, and where its bell hangs on the plan.
 const ROOMS: Array = [
@@ -9,7 +9,6 @@ const ROOMS: Array = [
 	["stacks_low", "Stacks,\nlower", Vector3(-14, 3, -7)], ["stacks_high", "Stacks,\nupper", Vector3(-14, 7.2, -7)], ["bindery", "Bindery", Vector3(0, 3, -10)],
 	["maps", "Maps", Vector3(0, 7.2, -10)], ["children", "Children", Vector3(14, 3, -10)], ["rare", "Rare\nBooks", Vector3(14, 7.2, -10)],
 ]
-const ANSWERED := "walls_bell_answered"
 const DARK := "#3a2a18 r0.25"
 const LIT := "#ffc070 g3"
 
@@ -48,30 +47,16 @@ func ring(which: int) -> void:
 	var ground := (library.get_parent() as Node3D).global_position.y if library != null else global_position.y - 4.4
 	sound("lib_walls_bell", to_local(Vector3(at.x, ground + at.y, at.z)), 2.0, 0.84 + which * 0.045)
 	_glow(which)
-	if library == null:
-		return
-	library.tell(&"bell", {"room": ROOMS[which][0]})
-	if which == 0 and not library.memory.get(ANSWERED, false):
-		await get_tree().create_timer(6.0, false).timeout
-		if is_inside_tree() and not library.memory.get(ANSWERED, false):
-			library.memory[ANSWERED] = true
-			_answer(which)
+	if library != null:
+		library.tell(&"bell", {"room": ROOMS[which][0]})
 
 
-## The lamp comes on by itself, and the bell in here gives one small stroke.
-func _answer(which: int) -> void:
-	_glow(which, 9.0)
-	sound("lib_walls_bell", Vector3(0, 1.9, 0.05), -10.0, 1.5)
-	if LibWallsKit.player_near(self, 7.0):
-		Captions.say(self, "The Reading Room is ringing for you.", 3.0)
-
-
-func _glow(which: int, seconds := 3.5) -> void:
+func _glow(which: int) -> void:
 	if _tweens[which] != null:
 		_tweens[which].kill()
 	_lamps[which].material_override = Blocks.material(LIT)
 	_tweens[which] = create_tween()
-	_tweens[which].tween_interval(seconds)
+	_tweens[which].tween_interval(3.5)
 	_tweens[which].tween_callback(func() -> void: _lamps[which].material_override = null)
 
 

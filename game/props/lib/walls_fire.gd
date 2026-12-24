@@ -29,7 +29,7 @@ func _ready() -> void:
 	for i: int in 16:
 		var ember := ball(0.022 + 0.01 * absf(sin(i * 5.1)), Vector3(sin(i * 2.7) * 0.22, 0.27, 0.03 + cos(i * 1.9) * 0.07), "#ff5a18 r0.9 g1.8" if i % 2 == 0 else "#1a1412 r0.9")
 		ember.scale.y = 0.7
-	words("STAY AS LONG AS YOU LIKE", 0.026, Vector3(0, 1.12, 0.173), Color("d9b566"), "serif_bold").visibility_range_end = 9.0
+	words("A. L.  1911", 0.026, Vector3(0, 1.12, 0.173), Color("d9b566"), "serif_bold").visibility_range_end = 9.0
 	_light = lamp(Vector3(0, 0.62, 0.55), Color("ff9a48"), 1.0, 4.4)
 	loop("loop_hotel_lib_fire", Vector3(0, 0.4, 0.1), -10.0, 9.0).play()
 	handle("Put a log on the fire", Vector3(0.84, 0.8, 0.3), Vector3(0, 0.55, 0.18), func(_player: Player) -> void:

@@ -1,10 +1,8 @@
 class_name LibWallsGas
 extends Prop
-## Lights the gas brackets one by one ahead of whoever walks between the walls.
-## However many burn, only the two nearest have a real light.
+## Gives the two gas brackets nearest the player a real light. The rest only show
+## their flames.
 
-const AHEAD := 2.7
-const BEHIND := 7.0
 const LAMPS := 2
 
 var _brackets: Array[LibWallsBracket] = []
@@ -42,14 +40,6 @@ func _look() -> void:
 	var at := player.global_position + Vector3.UP * 1.4
 	var near: Array[LibWallsBracket] = []
 	for bracket: LibWallsBracket in _brackets:
-		var away := bracket.global_position.distance_to(at)
-		if inside and away < AHEAD and not bracket.is_refused:
-			if not bracket.lit and _can_see(at, bracket):
-				bracket.light(true)
-		elif away > BEHIND or not inside:
-			bracket.is_refused = false
-			if bracket.lit and (away > BEHIND * 1.6 or not _is_watched(bracket)):
-				bracket.light(false)
 		if bracket.lit and inside:
 			near.append(bracket)
 	near.sort_custom(func(a: LibWallsBracket, b: LibWallsBracket) -> bool: return a.global_position.distance_squared_to(at) < b.global_position.distance_squared_to(at))
@@ -71,16 +61,3 @@ func _process(delta: float) -> void:
 		var wanted := 0.0 if _on[i] == null else 0.85 + 0.05 * sin(time * 11.0 + i * 2.0) + 0.03 * sin(time * 23.0 + i)
 		_lamps[i].light_energy = move_toward(_lamps[i].light_energy, wanted, delta * 2.2)
 		_lamps[i].visible = _lamps[i].light_energy > 0.01
-
-
-## A bracket round the corner waits until the player gets there.
-func _can_see(from: Vector3, bracket: LibWallsBracket) -> bool:
-	var query := PhysicsRayQueryParameters3D.create(from, bracket.light_at(), 1)
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	query.exclude = [player.get_rid()]
-	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
-
-
-func _is_watched(bracket: LibWallsBracket) -> bool:
-	var library := Lanthorn.of(self)
-	return library != null and library.is_watched(bracket.light_at())

@@ -40,9 +40,9 @@ func _plate_words(parent: Node3D, text: String, at: Vector3) -> void:
 
 
 func _equip() -> void:
-	_plate = _make_handle("Press the mark", Vector3(0.8, 0.34, 0.16), Vector3(0.06, 1.34, 0.08), _hinge)
-	_pull = _make_handle("Roll the press aside", Vector3(0.8, 1.5, 0.12), Vector3(0, 1.1, -0.12), _hinge)
-	_shut = _make_handle("Roll the press back", Vector3(0.7, 1.2, 0.14), Vector3(0, 1.1, 0), _hinge)
+	_plate = _make_handle("Press the shelf label", Vector3(0.8, 0.34, 0.16), Vector3(0.06, 1.34, 0.08), _hinge)
+	_pull = _make_handle("Open the shelf", Vector3(0.8, 1.5, 0.12), Vector3(0, 1.1, -0.12), _hinge)
+	_shut = _make_handle("Shut the shelf", Vector3(0.7, 1.2, 0.14), Vector3(0, 1.1, 0), _hinge)
 
 
 func _speak(opening: bool) -> void:

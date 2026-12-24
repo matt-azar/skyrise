@@ -51,7 +51,6 @@ func _press(_player: Player) -> void:
 	push.tween_property(_plunger, ^"position:z", 0.05, 0.2)
 	sound("lib_walls_plate", _plunger.position, -10.0, 1.3)
 	if _elevator == null or _elevator.destination != 0 or is_moving():
-		Captions.say(self, "Already moving.", 1.6)
 		return
 	_elevator.call_to(29 if _elevator.level == 28 else 28)
 

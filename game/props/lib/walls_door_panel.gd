@@ -2,33 +2,31 @@
 class_name LibWallsPanelDoor
 extends LibWallsDoor
 ## The Reading Room's hidden door: a piece of the paneling with a narrow case of
-## books nobody asks for. The one with worn gilding opens it. So does the panel
-## that sounds hollow, for anybody who raps on them all.
+## old reports. The one with worn gilding opens it. So does the panel that sounds
+## hollow, for anybody who raps on them all.
 
 const HINGE := Vector3(-0.468, 0, 0.13)
 const SWUNG := deg_to_rad(-104.0)
-## Title, row, middle, cloth, and what tilting it earns. The first opens the door.
+## Title, row, middle and cloth. The first opens the door.
 const DULL: Array = [
-	["Proceedings of the Twine Committee", 2, 0.14, "#3a3f2e", ""],
-	["Drainage in Theory", 0, -0.27, "#54402c", "It is about drainage. In theory."],
-	["Statistics of Gravel, 1881 to 1889", 1, 0.3, "#4a4640", "1884 was the good year."],
-	["Notes Toward an Index of Indexes", 2, -0.24, "#2f3d36", "Notes. No index."],
-	["The Care of Blotters", 3, 0.05, "#5a2a1f", "Blot them. Then do not."],
-	["Sermons on Punctuality, Volume IV", 3, -0.31, "#1f2c47", "Volumes I to III are late."],
-	["A Short History of the Long Report", 1, -0.1, "#3c2f2a", "Pages 9 to 400 are the introduction."],
+	["Minutes of the Paving Committee", 2, 0.14, "#3a3f2e"],
+	["Report on Drainage, 1894", 0, -0.27, "#54402c"],
+	["Gravel Production, 1881-1889", 1, 0.3, "#4a4640"],
+	["Index to the Annual Reports", 2, -0.24, "#2f3d36"],
+	["Tables of Freight Rates", 3, 0.05, "#5a2a1f"],
+	["Collected Sermons, Volume IV", 3, -0.31, "#1f2c47"],
+	["Harbor Dredging, 1902", 1, -0.1, "#3c2f2a"],
 ]
 const ROWS: Array[float] = [0.86, 1.16, 1.46, 1.76]
 const DULL_CLOTHS: Array[String] = ["4a4236", "54483a", "3c3a34", "5a4c3a", "46402f", "3a3026", "4c443c", "62543e"]
 ## Panels to rap on: middle and size. The last is on the leaf.
 const PANELS: Array = [[Vector3(-0.575, 0.61, 0.2), Vector3(0.14, 0.82, 0.05)], [Vector3(-0.575, 1.55, 0.2), Vector3(0.14, 0.7, 0.05)], [Vector3(0.575, 0.61, 0.2), Vector3(0.14, 0.82, 0.05)], [Vector3(0.575, 1.4, 0.2), Vector3(0.14, 0.2, 0.05)], [Vector3(0, 2.47, 0.2), Vector3(1.16, 0.32, 0.05)]]
-const SOLID: Array[String] = ["Solid.", "Solid. Somebody else has knocked here.", "Oak, then stone.", "Solid as a trustee."]
 
 var has_rapped := false
 
 var _knock: Interactable
 var _pull: Interactable
 var _close: Interactable
-var _raps := 0
 
 
 func _build() -> void:
@@ -65,8 +63,8 @@ func _equip() -> void:
 	_knock = _make_handle("Rap on the panel", Vector3(0.8, 0.56, 0.05), Vector3(0, 0.44, 0.15) - HINGE, _hinge)
 	_knock.used.disconnect(_on_used)
 	_knock.used.connect(_rap_hollow)
-	_pull = _make_handle("Push the wall", Vector3(0.86, 1.3, 0.12), Vector3(0, 1.1, -0.13) - HINGE, _hinge)
-	_close = _make_handle("Push the paneling shut", Vector3(0.9, 0.6, 0.3), Vector3(0, 0.44, 0.0) - HINGE, _hinge)
+	_pull = _make_handle("Open the panel", Vector3(0.86, 1.3, 0.12), Vector3(0, 1.1, -0.13) - HINGE, _hinge)
+	_close = _make_handle("Shut the panel", Vector3(0.9, 0.6, 0.3), Vector3(0, 0.44, 0.0) - HINGE, _hinge)
 
 
 func _tilt(node: Node3D, which: int, by: Player) -> void:
@@ -75,16 +73,12 @@ func _tilt(node: Node3D, which: int, by: Player) -> void:
 	tilt.tween_property(node, ^"rotation:x", 0.42, 0.3).set_trans(Tween.TRANS_SINE)
 	tilt.tween_interval(0.45)
 	tilt.tween_property(node, ^"rotation:x", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
-	if which > 0:
-		Captions.say(self, String(DULL[which][4]), 2.6)
-	elif not is_open:
+	if which == 0 and not is_open:
 		_on_used(by)
 
 
 func _rap(at: Vector3) -> void:
 	Sounds.play(self, "lib_walls_knock", at, -5.0, randf_range(0.94, 1.06))
-	Captions.say(self, SOLID[_raps % SOLID.size()], 1.8)
-	_raps += 1
 
 
 func _rap_hollow(by: Player) -> void:
@@ -93,7 +87,6 @@ func _rap_hollow(by: Player) -> void:
 		return
 	has_rapped = true
 	Sounds.play(self, "lib_walls_knock_hollow", Vector3(0, 0.45, 0.15), -3.0)
-	Captions.say(self, "Hollow.", 1.8)
 	_show()
 
 
@@ -122,7 +115,7 @@ func _blocked() -> bool:
 func _show() -> void:
 	if _close == null:
 		return
-	_knock.prompt = "Push the hollow panel" if has_rapped else "Rap on the panel"
+	_knock.prompt = "Open the panel" if has_rapped else "Rap on the panel"
 	_switch(_knock, not is_open)
 	_switch(_pull, not is_open)
 	_switch(_close, is_open)

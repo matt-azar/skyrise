@@ -3538,7 +3538,7 @@ art/sounds/lib_walls_settle.ogg,Made by tools/audio/lib_walls.py,Made for Skyris
 art/sounds/lib_walls_sip.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
 art/sounds/lib_walls_springs.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_walls_shaft.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
-art/voices/lib_walls/,"Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0), aged or turned to whispers by tools/audio/lib_walls.py",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/voices/lib_walls/,"Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0), aged by tools/audio/lib_walls.py",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 data/grand_library/books/pride_and_prejudice.json.gz,"Pride and Prejudice, 1813",https://www.gutenberg.org/ebooks/1342,Jane Austen,Public domain in the US
 data/grand_library/books/jane_eyre.json.gz,"Jane Eyre, 1847",https://www.gutenberg.org/ebooks/1260,Charlotte Brontë,Public domain in the US
 data/grand_library/books/wuthering_heights.json.gz,"Wuthering Heights, 1847",https://www.gutenberg.org/ebooks/768,Emily Brontë,Public domain in the US

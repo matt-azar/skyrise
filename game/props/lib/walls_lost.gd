@@ -1,13 +1,12 @@
 class_name LibWallsLost
 extends Prop
-## The room of lost books. Each volume is a real work that history lost. Opened,
-## it is blank but for what survives, which comes up in ink as one looks.
+## The room of lost books. Each volume tells of a real work that history lost, and
+## its right page has the words that survive, if any do.
 ##
 ## Its own parts are the lamp, the table and the ceiling. The cases stand round it
 ## on the floor, and it fills them.
 
 const DATA := "res://data/grand_library/walls_lost.json"
-const READ := "walls_lost_read"
 const FACE := 2.4 ## From the middle of the room to the middle of a case.
 const CASES: Array[float] = [0.0, -45.0, -135.0, 135.0, 90.0] ## The turns of the cases, first to last mark.
 const ROWS: Array[float] = [0.2, 0.56, 0.92, 1.28, 1.64, 2.0]
@@ -18,7 +17,6 @@ var books: Array = []
 
 var _handles: Dictionary[String, Interactable] = {}
 var _nodes: Dictionary[String, Node3D] = {}
-var _own: Interactable
 var _reading: LibWallsReading
 
 
@@ -33,15 +31,6 @@ func _ready() -> void:
 			if i % CASES.size() == case_number:
 				mine.append(books[i])
 		_stock(frame, case_number, mine)
-	_own = handle("Take down the last book", Vector3(0.16, 0.05, 0.22), Vector3(-0.17, 0.75, -0.12), func(player: Player) -> void: read(player, _their_book()))
-	var node := pivot(Vector3(-0.17, 0.712, -0.12))
-	node.rotation.y = 0.35
-	node.name = "Own"
-	LibWallsKit.when_restored(self, _show_own)
-	var library := Lanthorn.of(self)
-	if library != null:
-		library.changed.connect(_show_own)
-	_show_own()
 
 
 func _stock(frame: Node3D, number: int, mine: Array) -> void:
@@ -95,11 +84,6 @@ func read(player: Player, book: Dictionary) -> void:
 	_reading.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"interact") and is_instance_valid(_reading):
 			_reading.leave())
-	var read_before: Array = LibWallsKit.memory(self).get_or_add(READ, [])
-	if id not in read_before and id != "own":
-		read_before.append(id)
-		if read_before.size() == books.size():
-			_reading.finished.connect(func() -> void: Captions.say(self, "That is all of them. So far.", 3.0))
 	fact("lib_walls_lost:" + id)
 
 
@@ -113,40 +97,8 @@ static func left_of(book: Dictionary) -> Array:
 
 static func right_of(book: Dictionary) -> Array:
 	var page: Array = [{"gap": int(book.get("down", 150))}]
-	for line: String in book.ink:
-		page.append({"text": line, "font": "serif", "size": 28, "center": true, "ink": true, "color": "1f2a4a", "spacing": 6})
+	for line: String in book.text:
+		page.append({"text": line, "font": "serif", "size": 28, "center": true, "color": "2a2622", "spacing": 6})
 	if not String(book.get("from", "")).is_empty():
-		page.append_array([{"gap": 26}, {"text": book.from, "font": "hand", "size": 25, "center": true, "ink": true, "color": "6d675c"}])
+		page.append_array([{"gap": 26}, {"text": book.from, "font": "serif_italic", "size": 21, "center": true, "color": "6d675c"}])
 	return page
-
-
-## The player's own, once they have been given a ticket. It is the last on the table.
-func _their_book() -> Dictionary:
-	var player_name := reader_name(LibWallsKit.memory(self))
-	if player_name.is_empty():
-		return {}
-	return {"id": "own", "title": player_name, "author": "in one volume, unabridged", "cloth": "#22355c", "story": "Shelved here by mistake, or early. The catalog lists no author, no date and no number of pages.", "lives": "What survives: so far, all of it.",
-		"ink": ["Still being written.", "Please do not wait for the ending."], "from": "Not lost. Only misfiled. - Mr. Pym", "down": 210}
-
-
-## Looks in the ticket, however the desk keeps it.
-static func reader_name(memory: Dictionary) -> String:
-	for key: String in ["reader_name", "reader", "name", "ticket", "desk_ticket", "desk_name"]:
-		var found: Variant = memory.get(key)
-		if found is String and not (found as String).is_empty():
-			return found
-		if found is Dictionary and not String((found as Dictionary).get("name", "")).is_empty():
-			return String((found as Dictionary).name)
-	return ""
-
-
-func _show_own() -> void:
-	var node := get_node(^"Own") as Node3D
-	var book := _their_book()
-	node.visible = not book.is_empty()
-	_own.enabled = node.visible
-	_own.collision_layer = Interactable.LAYER if node.visible else 0
-	if node.visible and node.get_child_count() == 0:
-		_own.prompt = "Open " + String(book.title)
-		node.add_child(LibVolume.build({"title": book.title, "mark": "", "cloth": book.cloth, "size": [0.14, 0.21, 0.03]}))
-		Blocks.light_from_probes(node)

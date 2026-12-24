@@ -2,16 +2,11 @@
 class_name LibWallsDoor
 extends Door
 ## Base of the library's hidden doors. Each moves its leaf its own way in `_move`,
-## opens at once from inside, and shuts by itself once nobody is near or looking.
+## opens at once from inside, and stays as it was left.
 ## Its origin is the middle of the opening, and +Z is the library's side.
-
-const SHUT_AFTER := 25.0
-const NEAR := 3.2
 
 var part := 0.0 ## 0 is shut and 1 is wide open.
 var seconds := 2.4
-
-var _unseen := 0.0
 
 
 func _ready() -> void:
@@ -26,11 +21,6 @@ func _ready() -> void:
 		return
 	add_to_group(FloorManager.PERSIST)
 	_equip()
-	var clock := Timer.new()
-	clock.wait_time = 1.0
-	clock.autostart = true
-	clock.timeout.connect(_maybe_shut)
-	add_child(clock)
 	_show()
 
 
@@ -95,7 +85,6 @@ func restore(state: Variant) -> void:
 func _swing(opening: bool, to: float, instant: bool) -> void:
 	var was := is_open
 	is_open = opening
-	_unseen = 0.0
 	_show()
 	if _tween != null:
 		_tween.kill()
@@ -115,18 +104,6 @@ func _swing(opening: bool, to: float, instant: bool) -> void:
 		part = now
 		_move(now), part, to, seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	_tween.tween_callback(_settle)
-
-
-func _maybe_shut() -> void:
-	if not is_open or (_tween != null and _tween.is_running()):
-		return
-	var library := Lanthorn.of(self)
-	if library == null or LibWallsKit.player_near(self, NEAR) or library.is_any_watched([to_global(Vector3(0, 1.2, 0.2)), to_global(Vector3(0, 1.2, -0.3))]):
-		_unseen = 0.0
-		return
-	_unseen += 1.0
-	if _unseen >= SHUT_AFTER:
-		close()
 
 
 func _show() -> void:

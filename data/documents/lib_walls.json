@@ -16,14 +16,10 @@
      "line": true
     },
     {
-     "text": "If you are not staff, you are now. Mind the step. Turn nothing off that hums."
+     "text": "Turn down the gas when you leave."
     },
     {
-     "gap": 6
-    },
-    {
-     "hand": "The gas lights itself. We have stopped asking.",
-     "points": 40
+     "text": "Report leaks to the building engineer, extension 28."
     }
    ]
   ]
@@ -38,11 +34,7 @@
   "pages": [
    [
     {
-     "text": "Q.  Why are these not in the catalog?",
-     "points": 34
-    },
-    {
-     "text": "A.  They are. Lost is only a shelf mark.",
+     "text": "These volumes describe books that no longer exist. They are cataloged under LOST.",
      "points": 34
     },
     {
@@ -56,7 +48,7 @@
   ]
  },
  "rules": {
-  "name": "the night desk's rules",
+  "name": "the night desk's duties",
   "style": "typed",
   "size": [
    0.22,
@@ -72,19 +64,16 @@
      "line": true
     },
     {
-     "text": "1.  Look in on every room once an hour. Use the holes. Do not let them see you."
+     "text": "1.  Look into each room once an hour."
     },
     {
-     "text": "2.  If somebody falls asleep, turn their lamp down, not off."
+     "text": "2.  Do not wake readers who are asleep."
     },
     {
-     "text": "3.  If somebody is crying, drop a book in the next room, so that they know somebody is up."
+     "text": "3.  Wind the study clock on Mondays."
     },
     {
-     "text": "4.  Seat 29 is not to be disturbed."
-    },
-    {
-     "text": "5.  Nobody is ever asked to leave."
+     "text": "4.  The library does not close."
     }
    ]
   ]
@@ -99,26 +88,26 @@
   "pages": [
    [
     {
-     "title": "LOOKED IN ON",
+     "title": "ROUNDS",
      "points": 44
     },
     {
      "line": true
     },
     {
-     "text": "Seat 11. Asleep on Gibbon. Lamp down.",
+     "text": "1:00  Reading Room. Two readers.",
      "points": 36
     },
     {
-     "text": "Stairs. One umbrella, open. Nobody's.",
+     "text": "2:00  Reading Room. One reader, asleep.",
      "points": 36
     },
     {
-     "text": "Bindery. Chair facing the wall. Turned it back. It had turned back.",
+     "text": "3:00  Bindery. Glue pot left on. Turned it off.",
      "points": 36
     },
     {
-     "text": "Between the walls. You.",
+     "text": "4:00  Reading Room. Empty.",
      "points": 36
     }
    ]
@@ -140,10 +129,10 @@
      "text": "Gentlemen,"
     },
     {
-     "text": "You ask what the space around the elevator is for. It is for going round. You ask what to call it on the drawings. Call it a wall."
+     "text": "Please keep the space around the elevator open on both floors, with a stair between them. I want to reach any room without crossing the Reading Room."
     },
     {
-     "text": "The stair is to be wide enough for one person with a book in each hand."
+     "text": "My study is to have a fireplace. It does not need a window."
     },
     {
      "gap": 8
@@ -171,10 +160,10 @@
      "text": "Gentlemen,"
     },
     {
-     "text": "You propose to close at six, and save the gas. I have worked out the saving. It comes to one reader a night."
+     "text": "I have read your proposal to close at six o'clock. On Tuesday night I counted the readers after midnight. There were eleven."
     },
     {
-     "text": "I decline to say which one."
+     "text": "The library will stay open."
     },
     {
      "gap": 8
@@ -199,19 +188,19 @@
      "small": "October 30, 1924"
     },
     {
-     "text": "Dear sir,"
+     "text": "Dear Mr. Bell,"
     },
     {
-     "text": "You were not asleep. You were reading with your eyes shut, and I have told the desk so."
+     "text": "You left your spectacles and a library book at seat 14. The desk has them both."
     },
     {
-     "text": "Your book is where you left it. So is your page."
+     "text": "I have renewed the book."
     },
     {
      "gap": 8
     },
     {
-     "hand": "A. L.",
+     "hand": "Augusta Lanthorn",
      "points": 60
     }
    ]
@@ -233,10 +222,7 @@
      "text": "Dear Mr. Pym,"
     },
     {
-     "text": "I mean to borrow a book tomorrow night and I may be late with it. Do not send a notice. Somebody will bring it down."
-    },
-    {
-     "text": "You have been right about the commas."
+     "text": "I will borrow The Lanthorn Book tomorrow evening. Please enter the loan in my name for one week."
     },
     {
      "gap": 8
@@ -244,40 +230,6 @@
     {
      "hand": "Augusta Lanthorn",
      "points": 60
-    }
-   ]
-  ]
- },
- "ticket_one": {
-  "name": "Reader's Ticket No. 1",
-  "style": "typed",
-  "size": [
-   0.15,
-   0.1
-  ],
-  "pages": [
-   [
-    {
-     "title": "READER'S TICKET",
-     "center": true,
-     "points": 46
-    },
-    {
-     "text": "No. 1      Augusta Lanthorn",
-     "center": true,
-     "points": 36
-    },
-    {
-     "line": true
-    },
-    {
-     "hand": "All returned. Nothing owing.",
-     "points": 46,
-     "center": true
-    },
-    {
-     "small": "Night desk",
-     "center": true
     }
    ]
   ]

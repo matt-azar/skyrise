@@ -1,12 +1,9 @@
 class_name LibWallsReading
 extends PropStation
-## A book held open before the eyes. Its pages are given as lists of blocks, and
-## blocks marked "ink" come up out of the paper while the reader looks.
+## A book held open before the eyes. Its pages are given as lists of blocks.
 ##
 ## Make one with `new()`, add it to the floor and call `hold`. It goes when it is
-## shut. A block is {"text", "font", "size", "color", "center", "ink", "gap"}.
-
-signal inked ## Everything there is to read is on the page.
+## shut. A block is {"text", "font", "size", "color", "center", "gap"}.
 
 const PAGE := Vector2(0.165, 0.232)
 const PIXELS := Vector2i(1240, 872)
@@ -16,8 +13,6 @@ const AWAY := 0.37
 var _sheet: SubViewport
 var _book: Node3D
 var _columns: Array[VBoxContainer] = []
-var _inks: Array[Label] = []
-var _writing: Tween
 var _rest: Transform3D
 
 
@@ -43,24 +38,19 @@ func hold(by: Player, left: Array, right: Array, cloth := "#22355c") -> void:
 	create_tween().tween_method(func(part: float) -> void: _book.global_transform = from.interpolate_with(_rest, part), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
-## Lays the two pages out anew. Ink that was there before does not fade in again.
-func set_pages(left: Array, right: Array, reveal := true) -> void:
-	if _writing != null:
-		_writing.kill()
-	_inks.clear()
+## Lays the two pages out anew.
+func set_pages(left: Array, right: Array) -> void:
 	var pages: Array[Array] = [left, right]
 	for i: int in 2:
 		for old: Node in _columns[i].get_children():
 			_columns[i].remove_child(old)
 			old.queue_free()
 		for block: Dictionary in pages[i]:
-			_columns[i].add_child(_lay(block, reveal))
-	_sheet.render_target_update_mode = SubViewport.UPDATE_ALWAYS if reveal and not _inks.is_empty() else SubViewport.UPDATE_ONCE
-	if reveal and not _inks.is_empty():
-		_reveal()
+			_columns[i].add_child(_lay(block))
+	_sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
-func _lay(block: Dictionary, reveal: bool) -> Control:
+func _lay(block: Dictionary) -> Control:
 	if block.has("gap"):
 		var space := Control.new()
 		space.custom_minimum_size.y = float(block.gap)
@@ -77,24 +67,7 @@ func _lay(block: Dictionary, reveal: bool) -> Control:
 	if block.get("center", false):
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_constant_override("line_spacing", int(block.get("spacing", 2)))
-	if block.get("ink", false) and reveal:
-		label.modulate.a = 0.0
-		label.visible_ratio = 0.0
-		_inks.append(label)
 	return label
-
-
-func _reveal() -> void:
-	_writing = create_tween()
-	_writing.tween_interval(1.1)
-	for label: Label in _inks:
-		var long := clampf(label.text.length() * 0.028, 0.8, 5.0)
-		_writing.tween_property(label, ^"visible_ratio", 1.0, long)
-		_writing.parallel().tween_property(label, ^"modulate:a", 1.0, long * 0.8)
-		_writing.tween_interval(0.35)
-	_writing.tween_callback(func() -> void:
-		_sheet.render_target_update_mode = SubViewport.UPDATE_ONCE
-		inked.emit())
 
 
 ## True if the words fit their pages, for tests.
@@ -164,7 +137,6 @@ func _make_book(cloth: String) -> void:
 	pages.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_book.add_child(pages)
 	Blocks.light_from_probes(_book)
-
 
 
 func _finish() -> void:

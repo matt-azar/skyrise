@@ -21,36 +21,25 @@ func _shut(reading: LibWallsReading) -> void:
 	await physics_frames(2)
 
 
-func test_lib_walls_doors_open_from_both_sides_and_shut_unseen() -> void:
+func test_lib_walls_doors_open_from_inside() -> void:
 	for id: String in DOORS:
 		var door := await enter(id) as LibWallsDoor
 		await stand(door, Vector3(0, 0, -0.75))
-		var inside := prompted(door, {"WallsPanelDoor": "Push the wall", "WallsShelfDoor": "Roll the press aside", "WallsPortraitDoor": "Push the picture"}[id])
+		var inside := prompted(door, {"WallsPanelDoor": "Open the panel", "WallsShelfDoor": "Open the shelf", "WallsPortraitDoor": "Open the picture"}[id])
 		check(inside.enabled, id + " has nothing to push from inside")
 		inside.use(game.player)
 		check(door.is_open, id + " did not open from inside")
 		await wait_until(func() -> bool: return door.part > 0.99, 6.0, id + " to be wide open")
-		check(library().memory.size() >= 0, "no memory")
 		_saved(door)
 		check(door.is_open, id + " forgot that it was open")
-		await stand_on(1 - DOORS[id], 0, 5.0)
-		await wait_until(func() -> bool: return not door.is_open, LibWallsDoor.SHUT_AFTER + 6.0, id + " to shut by itself")
+		door.close()
 		await wait_until(func() -> bool: return door.part < 0.01, 6.0, id + " to be shut")
-
-
-func test_lib_walls_doors_stay_open_while_somebody_is_there() -> void:
-	var door := await enter("WallsPanelDoor") as LibWallsDoor
-	door.open(null, true)
-	await stand(door, Vector3(0, 0, -0.75))
-	await get_tree().create_timer(LibWallsDoor.SHUT_AFTER + 4.0).timeout
-	check(door.is_open, "it shut beside the player")
-	door.close(true)
 
 
 func test_lib_walls_panel_sounds_hollow() -> void:
 	var door := await enter("WallsPanelDoor") as LibWallsPanelDoor
 	await stand(door, Vector3(0, 0, 1.4))
-	var dull := prompted(door, "Tilt \"Drainage")
+	var dull := prompted(door, "Tilt \"Report on Drainage")
 	dull.use(game.player)
 	await physics_frames(3)
 	check(not door.is_open, "any book opens it")
@@ -61,7 +50,7 @@ func test_lib_walls_panel_sounds_hollow() -> void:
 	(hollow[0] as Interactable).use(game.player)
 	check(door.is_open, "the hollow panel does not open")
 	door.close(true)
-	prompted(door, "Tilt \"Proceedings").use(game.player)
+	prompted(door, "Tilt \"Minutes").use(game.player)
 	check(door.is_open, "the worn book does not open it")
 	_saved(door)
 	check(door.has_rapped, "it forgot the rapping")
@@ -82,79 +71,59 @@ func test_lib_walls_player_walks_in() -> void:
 	door.close(true)
 
 
-func test_lib_walls_chalk_and_the_longer_way() -> void:
+func test_lib_walls_chalk_counts_the_visits() -> void:
 	var passage := await enter("WallsPassage") as LibWallsPassage
-	var turning := await enter("WallsTurning") as LibWallsTurning
 	await stand_on(1, 0, 5.0)
 	library().memory[LibWallsPassage.VISITS] = 0
 	passage._out = 100.0
 	passage._was_inside = false
-	turning._show(false)
 	await _between()
 	await wait_until(func() -> bool: return passage.visits() == 1, 2.0, "the first visit")
 	await wait_until(func() -> bool: return passage.strokes() == 2, 2.0, "the chalk")
-	check(not turning.is_open, "the longer way is open at once")
 	await stand_on(1, 0, 5.0)
 	await get_tree().create_timer(LibWallsPassage.AWAY + 1.0).timeout
 	await _between()
 	await wait_until(func() -> bool: return passage.strokes() == 3, 3.0, "one more stroke")
-	await wait_until(func() -> bool: return turning.is_open, 3.0, "the longer way")
-	# Through the arch to the books that are not yet written.
+	# Through the arch at the back of the room of lost books.
 	await stand_on(0, -5.0, -1.0)
-	look_at_point(turning.to_global(Vector3(0, 1.6, -3)))
+	look_at_point(Vector3(-5.0, game.player.global_position.y + 1.6, 3.0))
 	Input.action_press(&"forward")
 	await wait_until(func() -> bool: return game.player.global_position.z > 0.35, 4.0, "a way through the arch")
 	Input.action_release(&"forward")
 
 
-func test_lib_walls_gas_lights_ahead() -> void:
-	await enter("WallsGas")
+func test_lib_walls_gas() -> void:
+	var gas := await enter("WallsGas") as LibWallsGas
 	await _between()
 	var near := await enter("WallsGasEntry") as LibWallsBracket
-	var far := await enter("WallsGasBack") as LibWallsBracket
-	await wait_until(func() -> bool: return near.lit, 2.0, "the nearest flame")
-	check(not far.lit, "all of them are lit")
+	await wait_until(func() -> bool: return near in gas._on, 2.0, "light from the nearest flame")
 	prompted(near, "Turn down").use(game.player)
 	await get_tree().create_timer(1.0).timeout
-	check(not near.lit, "it came back on by itself")
-	await stand_on(1, 0, 5.0)
-	await wait_until(func() -> bool: return not near.is_refused, 2.0, "it to forget")
+	check(not near.lit and near not in gas._on, "it still gives light")
+	_saved(near)
+	check(not near.lit, "it forgot")
+	prompted(near, "Turn up").use(game.player)
+	check(near.lit, "it stays dark")
 
 
 func test_lib_walls_spy_holes() -> void:
-	await enter("WallsGas")
-	library().memory[LibWallsSpy.SEEN] = []
 	for id: String in ["WallsSpyHall", "WallsSpyStairs", "WallsSpyBindery", "WallsSpyGallery", "WallsSpyLanding", "WallsSpyMaps", "WallsSpyStacks"]:
 		var spy := await enter(id) as LibWallsSpy
-		await stand(spy, Vector3(0, 0, 0.55))
+		await stand(spy, Vector3(0, 0, 0.75))
 		var station := spy.get_node(^"Station") as PropStation
 		station.use(game.player)
 		check(game.player.station == station, id + " does not work")
-		await get_tree().create_timer(2.6).timeout
+		await get_tree().create_timer(1.0).timeout
 		check(spy.to_local(station.view.global_position).z < -0.2, id + " looks at the wall")
-		check((spy._there != null) == (not spy.trick.is_empty()), id + " has the wrong thing in it")
 		await press(&"leave")
 		await wait_until(func() -> bool: return game.player.station == null, 3.0, "the eye to come back")
-		if not spy.trick.is_empty():
-			check(spy.trick in (library().memory[LibWallsSpy.SEEN] as Array), id + " would show it twice")
-			station.use(game.player)
-			check(spy._there == null, id + " shows it twice")
-			await press(&"leave")
-			await wait_until(func() -> bool: return game.player.station == null, 3.0, "the eye to come back")
 
 
-func test_lib_walls_whisper_comes_back() -> void:
-	var tube := await enter("WallsTube") as LibWallsTube
-	await stand(tube, Vector3(0.1, 0, 0.6))
-	(tube.get_node(^"Station") as PropStation).use(game.player)
-	await physics_frames(3)
-	await key(KEY_3)
-	equal(library().memory.get(LibWallsTube.KEPT), "reading", "what the hall keeps")
-	await press(&"leave")
-	await get_tree().create_timer(7.5).timeout
-	check(not tube._busy, "the tube never rests")
-	await stand_on(0, 4.0, 5.0)
-	await wait_until(func() -> bool: return library().memory.get(LibWallsTube.KEPT) == "", 3.0, "the hall to say it again")
+func test_lib_walls_tube_whistles() -> void:
+	var tube := await enter("WallsTube")
+	prompted(tube, "Blow the whistle").use(game.player)
+	await get_tree().create_timer(0.5).timeout
+	check(tube.find_children("*", "AudioStreamPlayer3D", true, false).size() > 0, "the tube is silent")
 
 
 func test_lib_walls_counterweight_goes_with_the_cab() -> void:
@@ -174,7 +143,6 @@ func test_lib_walls_lost_books_are_all_there() -> void:
 	var room := await enter("WallsLost") as LibWallsLost
 	equal(room.books.size(), 24, "lost books")
 	await stand(room, Vector3(0, 0, 1.0))
-	library().memory[LibWallsLost.READ] = []
 	for book: Dictionary in room.books:
 		var hold := room.handle_of(book.id)
 		check(hold != null, "%s is on no shelf" % book.id)
@@ -187,35 +155,6 @@ func test_lib_walls_lost_books_are_all_there() -> void:
 		check(reading.fits(), "%s runs off its page" % book.id)
 		check(not String(book.story).is_empty() and not String(book.lives).is_empty(), "%s has no story" % book.id)
 		await _shut(reading)
-	equal((library().memory[LibWallsLost.READ] as Array).size(), 24, "books read")
-
-
-func test_lib_walls_the_last_book_has_the_players_name() -> void:
-	var room := await enter("WallsLost") as LibWallsLost
-	library().memory.erase("reader")
-	room._show_own()
-	check(not room._own.enabled, "it is there before the ticket")
-	library().memory["reader"] = "A. Reader"
-	library().changed.emit()
-	check(room._own.enabled, "it is not there after the ticket")
-	await stand(room, Vector3(0, 0, 1.0))
-	room._own.use(game.player)
-	check(room.reading().words_on(0).contains("A. READER"), "it is somebody else's")
-	await _shut(room.reading())
-	library().memory.erase("reader")
-
-
-func test_lib_walls_books_not_written_yet() -> void:
-	var shelf := await enter("WallsNotYet") as LibWallsNotYet
-	await stand(shelf, Vector3(0, 0, 0.7))
-	var books := shelf.find_children("*", "Interactable", true, false)
-	check(books.size() >= 3, "the shelf is empty")
-	for hold: Node in books:
-		(hold as Interactable).use(game.player)
-		check(shelf.reading() != null, "it does not open")
-		await get_tree().process_frame
-		check(shelf.reading().fits(), "%s runs off its page" % (hold as Interactable).prompt)
-		await _shut(shelf.reading())
 
 
 func test_lib_walls_the_lanthorn_book_goes_home() -> void:
@@ -245,11 +184,12 @@ func test_lib_walls_the_lanthorn_book_goes_home() -> void:
 	await wait_until(func() -> bool: return Hands.has(book, LibWallsBook.KEY), 2.0, "the book in the hand")
 	check(library().has_stamp("overdue"), "no stamp for the overdue book")
 	await wait_until(func() -> bool: return game.player.station == null, 3.0, "the book to shut")
-	check(book._take.enabled and not book._open.enabled, "it is still on the desk")
+	check(not book._open.enabled, "it is still on the desk")
 	Hands.of(game.player).discard()
 	await stand_on(0, 0, 8.0)
 	library().tell(&"returned", {"id": LibWallsBook.KEY})
-	await wait_until(book.is_replaced, 3.0, "something in its place")
+	equal(book._state().where, "returned", "where it is")
+	check(book._clean.visible and not book._body.visible, "the desk is wrong")
 	var kept: Dictionary = JSON.parse_string(JSON.stringify(library().memory))
 	equal(kept[LibWallsBook.KEY].line, "hief", "the kept line")
 
@@ -267,7 +207,6 @@ func test_lib_walls_longest_line_fits() -> void:
 
 func test_lib_walls_study_works() -> void:
 	var bells := await enter("WallsBells") as LibWallsBells
-	library().memory.erase(LibWallsBells.ANSWERED)
 	var rung: Array = []
 	library().news.connect(func(what: StringName, about: Dictionary) -> void:
 		if what == &"bell":
@@ -276,7 +215,6 @@ func test_lib_walls_study_works() -> void:
 		bells.ring(i)
 	equal(rung.size(), LibWallsBells.ROOMS.size(), "rooms rung")
 	check(bells.is_lit(4), "no lamp comes on")
-	await wait_until(func() -> bool: return library().memory.get(LibWallsBells.ANSWERED, false), 8.0, "somebody to ring back")
 	var machine := await enter("WallsCylinders") as LibWallsCylinders
 	await stand(machine, Vector3(0, 0, 0.8))
 	prompted(machine, "Play the cylinder marked \"1911\"").use(game.player)
@@ -308,4 +246,4 @@ func test_lib_walls_study_works() -> void:
 	var night := await enter("WallsNight") as LibWallsNight
 	prompted(night, "Stamp a slip").use(game.player)
 	await wait_until(func() -> bool: return night._count == 1, 2.0, "the stamp")
-	prompted(night, "Drink").use(game.player)
+	prompted(night, "Drink the tea").use(game.player)
