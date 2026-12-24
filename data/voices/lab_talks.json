@@ -1,0 +1,1060 @@
+{
+ "lines": {
+  "t_open": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "This is Colonel Amos Tull, of Weights and Measures. Interview number one.",
+   "speed": 0.94
+  },
+  "o_open": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Hello. I'm Doctor Okafor. You don't have to do anything.",
+   "speed": 0.95
+  },
+  "t_open_some": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "It has to do some things, June.",
+   "speed": 0.94
+  },
+  "o_open_not": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "It doesn't, though.",
+   "speed": 0.95
+  },
+  "t_open_how": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "You may answer by number, or by nodding, or by shaking what we will call your head. Or not at all. We left room on the tape.",
+   "speed": 0.94
+  },
+  "t_back": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "You came back. We kept your place.",
+   "speed": 0.94
+  },
+  "o_back": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "There you are. It's all right. People need air.",
+   "speed": 0.95
+  },
+  "t_back_again": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Ah. Where were we. I have it written down.",
+   "speed": 0.94
+  },
+  "t_again": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The interview is over. You may sit there as long as you like. It's a good chair.",
+   "speed": 0.94
+  },
+  "t_comfortable": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Are you comfortable?",
+   "speed": 0.94
+  },
+  "t_comfortable_yes": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Good. That is the chair we argued about least.",
+   "speed": 0.94
+  },
+  "o_comfortable_no": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Oh, I'm sorry. There's a cushion. Amos, I said there should be two cushions.",
+   "speed": 0.95
+  },
+  "t_comfortable_maybe": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Undecided. I've sat in it since March, and I agree.",
+   "speed": 0.94
+  },
+  "t_comfortable_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "No answer. We expected that. It's written here already, in ink.",
+   "speed": 0.94
+  },
+  "t_name": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Please state your name for the record.",
+   "speed": 0.94
+  },
+  "t_name_long": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "It says here you'd say that. We have forty feet of tape set aside for it.",
+   "speed": 0.94
+  },
+  "o_name_long": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "He'll wait. Whenever you feel like it.",
+   "speed": 0.95
+  },
+  "t_name_rather": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That's quite all right. I'll put down, Visitor.",
+   "speed": 0.94
+  },
+  "o_name_rather": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "With a capital V.",
+   "speed": 0.95
+  },
+  "t_name_first": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Amos. Colonel, but. Amos.",
+   "speed": 0.94
+  },
+  "o_name_first": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "He has never told anybody that quickly.",
+   "speed": 0.95
+  },
+  "t_name_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "I'll put down, Visitor.",
+   "speed": 0.94
+  },
+  "o_name_silent": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "With a capital V.",
+   "speed": 0.95
+  },
+  "t_alone": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Did you come alone?",
+   "speed": 0.94
+  },
+  "o_alone_yes": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "That's brave. We'd have sent at least two.",
+   "speed": 0.95
+  },
+  "t_alone_no": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Then would the other party also like a chair?",
+   "speed": 0.94
+  },
+  "o_alone_no": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "We did put out a number of chairs.",
+   "speed": 0.95
+  },
+  "t_alone_thought": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "So did we. Then the Sergeant counted the coffee cups.",
+   "speed": 0.94
+  },
+  "t_alone_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "June. How many of them did you see come in?",
+   "speed": 0.94
+  },
+  "o_alone_silent": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "One. I think, one.",
+   "speed": 0.95
+  },
+  "t_arrive": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "How did you get here?",
+   "speed": 0.94
+  },
+  "t_arrive_elevator": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "By elevator. Miss Crane, please pay the Sergeant his dollar.",
+   "speed": 0.94
+  },
+  "t_arrive_always": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That would explain the coffee.",
+   "speed": 0.94
+  },
+  "t_arrive_which": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "This time.",
+   "speed": 0.94
+  },
+  "o_arrive_which": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Oh, Amos. It's been before.",
+   "speed": 0.95
+  },
+  "t_arrive_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "No matter. We heard the elevator.",
+   "speed": 0.94
+  },
+  "t_note_fish": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you have been looking at fish. A great many fish, indoors. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_ship": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you have been aboard a ship. They also say it is upstairs. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_house": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you went into a house that wasn't empty, and were polite about it. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_film": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you sat in the dark with a great many empty seats, and watched a picture. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_ball": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you rolled a heavy ball at ten objects, and then did it again. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_hotel": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you have been to a hotel and did not sleep in it. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_rome": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you were in Rome. I have circled that twice. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_suburb": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you walked down a quiet street, and that the street was not outside. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_swim": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you have been in deep water, or stood beside it, thinking about it. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_yellow": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you were on thirteen. We don't have a thirteen. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_white": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you have seen a very white room, and grew older there. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_pier": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you have been on a pier, some way above the sea. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_arcade": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you put coins in a machine and moved a light about. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_watch": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you have seen a wall of small windows, and that we were in one of them. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_top": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you have been to the top, and came back down. Most don't. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_lobby": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you came in by the lobby, and that nobody was at the desk. Is that correct?",
+   "speed": 0.94
+  },
+  "t_note_none": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "My notes say you came straight to us. We're flattered, if so. Is that correct?",
+   "speed": 0.94
+  },
+  "t_notes_yes": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Thank you. I like to check the notes against something.",
+   "speed": 0.94
+  },
+  "t_notes_no": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "No. Hm. The notes are usually right. I'll ask them again.",
+   "speed": 0.94
+  },
+  "t_notes_who": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "They were on my desk when I came in. In my handwriting.",
+   "speed": 0.94
+  },
+  "o_notes_who": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "He doesn't like to talk about it.",
+   "speed": 0.95
+  },
+  "t_notes_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "I'll leave that one in pencil.",
+   "speed": 0.94
+  },
+  "t_chairs_other": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "You tried the other chairs first. That's what the others are for. Was this the best of them?",
+   "speed": 0.94
+  },
+  "t_chairs_yes": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Thank you. Doctor Vail wanted a hammock.",
+   "speed": 0.94
+  },
+  "o_chairs_no": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "It was the soft one, wasn't it. I knew it'd be the soft one.",
+   "speed": 0.95
+  },
+  "t_chairs_all": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That's kind. Mr. Rourke will be pleased. He made the odd ones.",
+   "speed": 0.94
+  },
+  "t_chairs_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "It won't be drawn on the chairs.",
+   "speed": 0.94
+  },
+  "t_chairs_mine": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "You have sat in my chair. That's perfectly all right. Did it seem to you to lean?",
+   "speed": 0.94
+  },
+  "t_chairs_plain": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "You sat in the right chair straightaway. Was it the sign?",
+   "speed": 0.94
+  },
+  "t_chairs_lean": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Thank you. I've said so for years.",
+   "speed": 0.94
+  },
+  "t_chairs_no_lean": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Then it's me.",
+   "speed": 0.94
+  },
+  "t_chairs_all_mine": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "You're very diplomatic.",
+   "speed": 0.94
+  },
+  "t_chairs_sign": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Good. It took a committee.",
+   "speed": 0.94
+  },
+  "t_chairs_no_sign": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Then you just knew. June, it just knew.",
+   "speed": 0.94
+  },
+  "t_tray": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "In front of you is a tray with six things on it. One of them belongs to you. Would you touch it, please?",
+   "speed": 0.94
+  },
+  "t_tray_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "None of them.",
+   "speed": 0.94
+  },
+  "o_tray_silent": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "That was my guess. We didn't want to say.",
+   "speed": 0.95
+  },
+  "t_tray_apple": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The apple. That was my lunch.",
+   "speed": 0.94
+  },
+  "o_tray_apple": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "It can have it, Amos.",
+   "speed": 0.95
+  },
+  "t_tray_duck": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The duck. Well. Sergeant, it says it's not yours after all.",
+   "speed": 0.94
+  },
+  "t_tray_key": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The key. We never found what it opens. If you do, would you let us know?",
+   "speed": 0.94
+  },
+  "t_tray_stone": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Yes.",
+   "speed": 0.94
+  },
+  "o_tray_stone": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "It was on the seat, when we opened the door. It's been warm ever since. We looked after it for you.",
+   "speed": 0.95
+  },
+  "o_tray_photo": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "That's my mother's porch. She leaves the light on. That's where we got the name.",
+   "speed": 0.95
+  },
+  "t_tray_glove": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The glove. There's just the one. How many had you expected to need?",
+   "speed": 0.94
+  },
+  "o_word": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "I'll say a word, and you say the first thing you think of. Home.",
+   "speed": 0.95
+  },
+  "o_word_light": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Oh. That's on our letterhead.",
+   "speed": 0.95
+  },
+  "o_word_far": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Then I'm glad there's pie.",
+   "speed": 0.95
+  },
+  "o_word_which": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "It has more than one. I've been wondering about that all year.",
+   "speed": 0.95
+  },
+  "o_word_silent": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "That's a good answer too. I'd have to think as well.",
+   "speed": 0.95
+  },
+  "t_button": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "There's a button by your hand. Please don't press it.",
+   "speed": 0.94
+  },
+  "t_button_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Remarkable. Sergeant Dell lasted four seconds.",
+   "speed": 0.94
+  },
+  "t_button_pressed": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Thank you. That was the test.",
+   "speed": 0.94
+  },
+  "o_button_pressed": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "It isn't connected to anything. We just like to know.",
+   "speed": 0.95
+  },
+  "t_button_early": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "You've pressed it already. I don't know why I ask these in order.",
+   "speed": 0.94
+  },
+  "t_glass": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Would you look at the glass on the wall, please?",
+   "speed": 0.94
+  },
+  "t_glass_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "It doesn't care for the glass. Nobody does.",
+   "speed": 0.94
+  },
+  "o_glass_seen": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "There you are. Hello.",
+   "speed": 0.95
+  },
+  "t_glass_seen": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "For the record, there is nobody behind it. We all went home.",
+   "speed": 0.94
+  },
+  "t_hush": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Now, please say nothing at all, for ten seconds.",
+   "speed": 0.94
+  },
+  "t_hush_done": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Thank you. Those are the best ten seconds we have on tape.",
+   "speed": 0.94
+  },
+  "t_hush_broken": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That was not ten seconds.",
+   "speed": 0.94
+  },
+  "o_hush_broken": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "It's all right. Nobody ever has. I laughed, both times.",
+   "speed": 0.95
+  },
+  "t_sum": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "What do two and two make?",
+   "speed": 0.94
+  },
+  "t_sum_four": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Four. Good. We were worried it was only here.",
+   "speed": 0.94
+  },
+  "t_sum_depends": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Doctor Vail, you may stop laughing.",
+   "speed": 0.94
+  },
+  "t_sum_twenty": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Miss Crane said that. She said, it depends how you put them down.",
+   "speed": 0.94
+  },
+  "t_sum_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Quite right. It's not much of a question.",
+   "speed": 0.94
+  },
+  "t_lie": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Have you ever told a lie?",
+   "speed": 0.94
+  },
+  "t_lie_yes": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The pens say that's true.",
+   "speed": 0.94
+  },
+  "t_lie_no": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The pens would like a word.",
+   "speed": 0.94
+  },
+  "t_lie_today": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "It's early.",
+   "speed": 0.94
+  },
+  "t_lie_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "You said nothing, and the pens moved.",
+   "speed": 0.94
+  },
+  "t_pie": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "There's pie in the canteen. Would you like some?",
+   "speed": 0.94
+  },
+  "o_pie_yes": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "It's two doors along. It can't hurt you. We tested it as well as you can test pie.",
+   "speed": 0.95
+  },
+  "t_pie_no": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Sergeant Dell will be brave about it.",
+   "speed": 0.94
+  },
+  "o_pie_what": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Oh, I envy you.",
+   "speed": 0.95
+  },
+  "t_pie_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "It'll keep.",
+   "speed": 0.94
+  },
+  "t_pie_eaten": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Sergeant Dell will want to know about the pie. Was it all right?",
+   "speed": 0.94
+  },
+  "t_pie_good": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "I'll tell him. He'll pretend he isn't pleased.",
+   "speed": 0.94
+  },
+  "t_pie_bad": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Then this part of the tape will be lost.",
+   "speed": 0.94
+  },
+  "o_pie_what_eaten": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "You've had some, dear. It's the round one.",
+   "speed": 0.95
+  },
+  "o_afraid": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Is there anything here that frightens you?",
+   "speed": 0.95
+  },
+  "t_afraid_no": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Good. We took out everything we thought might.",
+   "speed": 0.94
+  },
+  "o_afraid_little": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Me too, some nights. I leave a lamp on. We left them all on for you.",
+   "speed": 0.95
+  },
+  "t_afraid_duck": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "I said so. I said so at the time.",
+   "speed": 0.94
+  },
+  "o_afraid_silent": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "You needn't say. We left the lamps on, either way.",
+   "speed": 0.95
+  },
+  "t_ask": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Is there anything you'd like to ask us?",
+   "speed": 0.94
+  },
+  "t_ask_where": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "We went home. It seemed polite. Nobody likes to be stared at in the first hour.",
+   "speed": 0.94
+  },
+  "t_ask_want": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Fifteen years I've had this question, and nobody asked it of me.",
+   "speed": 0.94
+  },
+  "t_ask_want_cold": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "I'd like to know if it's cold there. My sister wonders.",
+   "speed": 0.94
+  },
+  "o_ask_now": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Now you do as you like. That was always the plan.",
+   "speed": 0.95
+  },
+  "o_ask_silent": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "If you think of something, tell the glass. Somebody'll play it back.",
+   "speed": 0.95
+  },
+  "t_stay": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Last one. Will you be staying?",
+   "speed": 0.94
+  },
+  "t_stay_yes": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Good. Noted.",
+   "speed": 0.94
+  },
+  "o_stay_yes": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "He's smiling. It won't show on the tape.",
+   "speed": 0.95
+  },
+  "t_stay_no": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Then take a coat. It's November.",
+   "speed": 0.94
+  },
+  "t_stay_back": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Yes. You do, you know.",
+   "speed": 0.94
+  },
+  "t_stay_silent": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Well. We'll leave the light on.",
+   "speed": 0.94
+  },
+  "t_end": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That concludes the interview. Thank you. You've been very clear.",
+   "speed": 0.94
+  },
+  "o_end": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Thank you for coming. We did hope you would.",
+   "speed": 0.95
+  },
+  "t_end_off": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "June, how do I turn this",
+   "speed": 0.94
+  },
+  "t_aside_microphone": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Please don't touch the microphone.",
+   "speed": 0.94
+  },
+  "o_aside_microphone": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "It's touching the microphone again.",
+   "speed": 0.95
+  },
+  "o_aside_water": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "The water's only water. We tried it first.",
+   "speed": 0.95
+  },
+  "t_aside_ceiling": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "There's nothing on the ceiling. We looked.",
+   "speed": 0.94
+  },
+  "o_aside_pens": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Don't mind the pens. They worry.",
+   "speed": 0.95
+  },
+  "t_aside_glass": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "It's looking at the glass. I haven't asked it to yet.",
+   "speed": 0.94
+  },
+  "o_aside_tissue": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Oh, dear. Take two.",
+   "speed": 0.95
+  },
+  "t_aside_clock": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "The clock is right. It's the rest of us.",
+   "speed": 0.94
+  },
+  "t_aside_tray": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Not yet. We're coming to the tray.",
+   "speed": 0.94
+  },
+  "t_aside_button": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "I haven't told you not to do that yet.",
+   "speed": 0.94
+  },
+  "t_aside_lamp": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Somebody has put out the lamp. That's fine. I can read this in the dark. I know it by heart.",
+   "speed": 0.94
+  },
+  "t_aside_stopped": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "You stopped the tape. Nobody else has thought of that.",
+   "speed": 0.94
+  },
+  "t_aside_quick": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "That was quick. You've been asked this before.",
+   "speed": 0.94
+  },
+  "t_aside_slow": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Take your time. We did. Fifteen years.",
+   "speed": 0.94
+  },
+  "t_dell_1": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Practice interview three. Sergeant Dell is the Visitor. Are you comfortable?",
+   "speed": 0.94
+  },
+  "d_dell_1": {
+   "voice": "am_puck",
+   "effect": "tape",
+   "text": "Is there pie, where I'm from?",
+   "speed": 1.0
+  },
+  "t_dell_2": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Stay in character, Sergeant.",
+   "speed": 0.94
+  },
+  "d_dell_2": {
+   "voice": "am_puck",
+   "effect": "tape",
+   "text": "Bloop.",
+   "speed": 1.0
+  },
+  "t_dell_3": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Interview ends.",
+   "speed": 0.94
+  },
+  "t_crane_1": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Practice seven. Miss Crane is the Visitor. Please state your name.",
+   "speed": 0.94
+  },
+  "c_crane_1": {
+   "voice": "af_nicole",
+   "effect": "tape",
+   "text": "What do you weigh?",
+   "speed": 1.0
+  },
+  "t_crane_2": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "I ask the questions, Miss Crane.",
+   "speed": 0.94
+  },
+  "c_crane_2": {
+   "voice": "af_nicole",
+   "effect": "tape",
+   "text": "A hundred and eighty-one. It was a hundred and seventy-seven at Easter.",
+   "speed": 1.0
+  },
+  "t_crane_3": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Interview ends.",
+   "speed": 0.94
+  },
+  "o_tull_1": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Practice eleven. The Colonel is the Visitor. Why did you come?",
+   "speed": 0.95
+  },
+  "t_tull_1": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "I saw the light.",
+   "speed": 0.8
+  },
+  "o_tull_2": {
+   "voice": "af_heart",
+   "effect": "tape",
+   "text": "Amos. That was very good.",
+   "speed": 0.95
+  },
+  "t_tull_2": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Turn it off, please.",
+   "speed": 0.94
+  },
+  "t_nobody_1": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "Practice twelve. The chair is empty tonight. We're testing the machine. Are you comfortable?",
+   "speed": 0.94
+  },
+  "t_nobody_2": {
+   "voice": "am_onyx",
+   "effect": "tape",
+   "text": "June. Play that back.",
+   "speed": 0.85
+  },
+  "o_headphones": {
+   "voice": "af_heart",
+   "effect": "",
+   "text": "If you're hearing this, you found the headphones. You did very well in there. I wasn't supposed to say.",
+   "speed": 0.95
+  },
+  "d_bell_1": {
+   "voice": "am_puck",
+   "effect": "speaker",
+   "text": "Help yourself. I mean it. That's the whole idea.",
+   "speed": 1.0
+  },
+  "d_bell_2": {
+   "voice": "am_puck",
+   "effect": "speaker",
+   "text": "If it's hot, it's coffee. If it's cold, it was coffee.",
+   "speed": 1.0
+  },
+  "d_bell_3": {
+   "voice": "am_puck",
+   "effect": "speaker",
+   "text": "I don't know what you eat, so I made some of everything. The little tray's for you.",
+   "speed": 1.0
+  },
+  "d_bell_4": {
+   "voice": "am_puck",
+   "effect": "speaker",
+   "text": "No charge. We'd none of us know what to charge.",
+   "speed": 1.0
+  },
+  "a_weather_1": {
+   "voice": "af_sarah",
+   "effect": "radio",
+   "text": "Here is the weather for visitors. Outside it is November, with some rain. Inside, it is sixty-eight degrees, and has been since nineteen fifty-one.",
+   "speed": 0.95
+  },
+  "a_weather_2": {
+   "voice": "af_sarah",
+   "effect": "radio",
+   "text": "Tonight will be dark, with a light left on.",
+   "speed": 0.95
+  },
+  "a_weather_3": {
+   "voice": "af_sarah",
+   "effect": "radio",
+   "text": "Tomorrow, more of the same, or the other thing. Dress for either.",
+   "speed": 0.95
+  }
+ }
+}

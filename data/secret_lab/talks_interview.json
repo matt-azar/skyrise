@@ -1,0 +1,681 @@
+{
+ "intro": [
+  "t_open",
+  "o_open",
+  "t_open_some",
+  "o_open_not",
+  "t_open_how"
+ ],
+ "back": [
+  [
+   "t_back"
+  ],
+  [
+   "o_back"
+  ],
+  [
+   "t_back_again"
+  ]
+ ],
+ "again": [
+  "t_again"
+ ],
+ "notes": [
+  {
+   "levels": [
+    4,
+    5
+   ],
+   "line": "t_note_fish"
+  },
+  {
+   "levels": [
+    53,
+    54,
+    55,
+    56
+   ],
+   "line": "t_note_ship"
+  },
+  {
+   "levels": [
+    65,
+    66,
+    67,
+    68
+   ],
+   "line": "t_note_house"
+  },
+  {
+   "levels": [
+    10,
+    11
+   ],
+   "line": "t_note_film"
+  },
+  {
+   "levels": [
+    8,
+    9
+   ],
+   "line": "t_note_ball"
+  },
+  {
+   "levels": [
+    22,
+    23,
+    24,
+    25
+   ],
+   "line": "t_note_hotel"
+  },
+  {
+   "levels": [
+    31,
+    32,
+    33,
+    34
+   ],
+   "line": "t_note_rome"
+  },
+  {
+   "levels": [
+    70,
+    71
+   ],
+   "line": "t_note_suburb"
+  },
+  {
+   "levels": [
+    19
+   ],
+   "line": "t_note_swim"
+  },
+  {
+   "levels": [
+    13
+   ],
+   "line": "t_note_yellow"
+  },
+  {
+   "levels": [
+    21
+   ],
+   "line": "t_note_white"
+  },
+  {
+   "levels": [
+    35,
+    36,
+    37,
+    38
+   ],
+   "line": "t_note_pier"
+  },
+  {
+   "levels": [
+    12
+   ],
+   "line": "t_note_arcade"
+  },
+  {
+   "levels": [
+    47,
+    48,
+    49,
+    50
+   ],
+   "line": "t_note_watch"
+  },
+  {
+   "levels": [
+    80,
+    81
+   ],
+   "line": "t_note_top"
+  },
+  {
+   "levels": [
+    1,
+    2
+   ],
+   "line": "t_note_lobby"
+  }
+ ],
+ "questions": [
+  {
+   "id": "comfortable",
+   "ask": [
+    "t_comfortable"
+   ],
+   "answers": [
+    "Yes",
+    "No",
+    "I haven't decided"
+   ],
+   "replies": [
+    [
+     "t_comfortable_yes"
+    ],
+    [
+     "o_comfortable_no"
+    ],
+    [
+     "t_comfortable_maybe"
+    ]
+   ],
+   "silence": [
+    "t_comfortable_silent"
+   ],
+   "nod": 0,
+   "shake": 1
+  },
+  {
+   "id": "name",
+   "ask": [
+    "t_name"
+   ],
+   "answers": [
+    "It's long",
+    "I'd rather not say",
+    "You go first"
+   ],
+   "replies": [
+    [
+     "t_name_long",
+     "o_name_long"
+    ],
+    [
+     "t_name_rather",
+     "o_name_rather"
+    ],
+    [
+     "t_name_first",
+     "o_name_first"
+    ]
+   ],
+   "silence": [
+    "t_name_silent",
+    "o_name_silent"
+   ]
+  },
+  {
+   "id": "alone",
+   "ask": [
+    "t_alone"
+   ],
+   "answers": [
+    "Yes",
+    "No",
+    "I thought so"
+   ],
+   "replies": [
+    [
+     "o_alone_yes"
+    ],
+    [
+     "t_alone_no",
+     "o_alone_no"
+    ],
+    [
+     "t_alone_thought"
+    ]
+   ],
+   "silence": [
+    "t_alone_silent",
+    "o_alone_silent"
+   ],
+   "nod": 0,
+   "shake": 1
+  },
+  {
+   "id": "arrive",
+   "ask": [
+    "t_arrive"
+   ],
+   "answers": [
+    "By elevator",
+    "I was always here",
+    "Which time?"
+   ],
+   "replies": [
+    [
+     "t_arrive_elevator"
+    ],
+    [
+     "t_arrive_always"
+    ],
+    [
+     "t_arrive_which",
+     "o_arrive_which"
+    ]
+   ],
+   "silence": [
+    "t_arrive_silent"
+   ]
+  },
+  {
+   "id": "notes",
+   "ask": [
+    "t_note_none"
+   ],
+   "answers": [
+    "Yes",
+    "No",
+    "Who told you?"
+   ],
+   "replies": [
+    [
+     "t_notes_yes"
+    ],
+    [
+     "t_notes_no"
+    ],
+    [
+     "t_notes_who",
+     "o_notes_who"
+    ]
+   ],
+   "silence": [
+    "t_notes_silent"
+   ],
+   "nod": 0,
+   "shake": 1,
+   "kind": "notes"
+  },
+  {
+   "id": "chairs",
+   "ask": [
+    "t_chairs_other"
+   ],
+   "answers": [
+    "Yes",
+    "No",
+    "They're all good chairs"
+   ],
+   "replies": [
+    [
+     "t_chairs_yes"
+    ],
+    [
+     "o_chairs_no"
+    ],
+    [
+     "t_chairs_all"
+    ]
+   ],
+   "silence": [
+    "t_chairs_silent"
+   ],
+   "nod": 0,
+   "shake": 1,
+   "kind": "chairs",
+   "colonel": "t_chairs_mine",
+   "plain": "t_chairs_plain",
+   "colonel_replies": [
+    [
+     "t_chairs_lean"
+    ],
+    [
+     "t_chairs_no_lean"
+    ],
+    [
+     "t_chairs_all_mine"
+    ]
+   ],
+   "plain_replies": [
+    [
+     "t_chairs_sign"
+    ],
+    [
+     "t_chairs_no_sign"
+    ],
+    [
+     "t_chairs_all"
+    ]
+   ]
+  },
+  {
+   "id": "tray",
+   "ask": [
+    "t_tray"
+   ],
+   "silence": [
+    "t_tray_silent",
+    "o_tray_silent"
+   ],
+   "kind": "touch",
+   "wait": 16,
+   "touch": {
+    "apple": [
+     "t_tray_apple",
+     "o_tray_apple"
+    ],
+    "duck": [
+     "t_tray_duck"
+    ],
+    "key": [
+     "t_tray_key"
+    ],
+    "stone": [
+     "t_tray_stone",
+     "o_tray_stone"
+    ],
+    "photo": [
+     "o_tray_photo"
+    ],
+    "glove": [
+     "t_tray_glove"
+    ]
+   }
+  },
+  {
+   "id": "word",
+   "ask": [
+    "o_word"
+   ],
+   "answers": [
+    "Light",
+    "Far",
+    "Which one?"
+   ],
+   "replies": [
+    [
+     "o_word_light"
+    ],
+    [
+     "o_word_far"
+    ],
+    [
+     "o_word_which"
+    ]
+   ],
+   "silence": [
+    "o_word_silent"
+   ]
+  },
+  {
+   "id": "button",
+   "ask": [
+    "t_button"
+   ],
+   "silence": [
+    "t_button_silent"
+   ],
+   "kind": "button",
+   "wait": 11,
+   "pressed": [
+    "t_button_pressed",
+    "o_button_pressed"
+   ],
+   "early": "t_button_early"
+  },
+  {
+   "id": "glass",
+   "ask": [
+    "t_glass"
+   ],
+   "silence": [
+    "t_glass_silent"
+   ],
+   "kind": "look",
+   "wait": 12,
+   "seen": [
+    "o_glass_seen",
+    "t_glass_seen"
+   ]
+  },
+  {
+   "id": "hush",
+   "ask": [
+    "t_hush"
+   ],
+   "silence": [
+    "t_hush_done"
+   ],
+   "kind": "hush",
+   "wait": 10,
+   "broken": [
+    "t_hush_broken",
+    "o_hush_broken"
+   ]
+  },
+  {
+   "id": "sum",
+   "ask": [
+    "t_sum"
+   ],
+   "answers": [
+    "Four",
+    "It depends",
+    "Twenty-two"
+   ],
+   "replies": [
+    [
+     "t_sum_four"
+    ],
+    [
+     "t_sum_depends"
+    ],
+    [
+     "t_sum_twenty"
+    ]
+   ],
+   "silence": [
+    "t_sum_silent"
+   ]
+  },
+  {
+   "id": "lie",
+   "ask": [
+    "t_lie"
+   ],
+   "answers": [
+    "Yes",
+    "No",
+    "Not today"
+   ],
+   "replies": [
+    [
+     "t_lie_yes"
+    ],
+    [
+     "t_lie_no"
+    ],
+    [
+     "t_lie_today"
+    ]
+   ],
+   "silence": [
+    "t_lie_silent"
+   ],
+   "nod": 0,
+   "shake": 1
+  },
+  {
+   "id": "pie",
+   "ask": [
+    "t_pie"
+   ],
+   "answers": [
+    "Yes",
+    "No",
+    "What is pie?"
+   ],
+   "replies": [
+    [
+     "o_pie_yes"
+    ],
+    [
+     "t_pie_no"
+    ],
+    [
+     "o_pie_what"
+    ]
+   ],
+   "silence": [
+    "t_pie_silent"
+   ],
+   "nod": 0,
+   "shake": 1,
+   "kind": "pie",
+   "eaten": "t_pie_eaten",
+   "eaten_replies": [
+    [
+     "t_pie_good"
+    ],
+    [
+     "t_pie_bad"
+    ],
+    [
+     "o_pie_what_eaten"
+    ]
+   ]
+  },
+  {
+   "id": "afraid",
+   "ask": [
+    "o_afraid"
+   ],
+   "answers": [
+    "No",
+    "A little",
+    "The duck"
+   ],
+   "replies": [
+    [
+     "t_afraid_no"
+    ],
+    [
+     "o_afraid_little"
+    ],
+    [
+     "t_afraid_duck"
+    ]
+   ],
+   "silence": [
+    "o_afraid_silent"
+   ],
+   "nod": 1,
+   "shake": 0
+  },
+  {
+   "id": "ask",
+   "ask": [
+    "t_ask"
+   ],
+   "answers": [
+    "Where is everyone?",
+    "What do you want?",
+    "What happens now?"
+   ],
+   "replies": [
+    [
+     "t_ask_where"
+    ],
+    [
+     "t_ask_want",
+     "t_ask_want_cold"
+    ],
+    [
+     "o_ask_now"
+    ]
+   ],
+   "silence": [
+    "o_ask_silent"
+   ]
+  },
+  {
+   "id": "stay",
+   "ask": [
+    "t_stay"
+   ],
+   "answers": [
+    "Yes",
+    "No",
+    "I'll come back"
+   ],
+   "replies": [
+    [
+     "t_stay_yes",
+     "o_stay_yes"
+    ],
+    [
+     "t_stay_no"
+    ],
+    [
+     "t_stay_back"
+    ]
+   ],
+   "silence": [
+    "t_stay_silent"
+   ],
+   "nod": 0,
+   "shake": 1
+  }
+ ],
+ "end": [
+  "t_end",
+  "o_end",
+  "t_end_off"
+ ],
+ "asides": {
+  "microphone": "t_aside_microphone",
+  "microphone_again": "o_aside_microphone",
+  "water": "o_aside_water",
+  "ceiling": "t_aside_ceiling",
+  "pens": "o_aside_pens",
+  "glass": "t_aside_glass",
+  "tissue": "o_aside_tissue",
+  "clock": "t_aside_clock",
+  "tray": "t_aside_tray",
+  "button": "t_aside_button",
+  "lamp": "t_aside_lamp",
+  "stopped": "t_aside_stopped",
+  "quick": "t_aside_quick",
+  "slow": "t_aside_slow"
+ },
+ "tapes": {
+  "dell": {
+   "label": "PRACTICE 3",
+   "who": "Sgt. Dell as the Visitor",
+   "lines": [
+    "t_dell_1",
+    "d_dell_1",
+    "t_dell_2",
+    "d_dell_2",
+    "t_dell_3"
+   ]
+  },
+  "crane": {
+   "label": "PRACTICE 7",
+   "who": "Miss Crane as the Visitor",
+   "lines": [
+    "t_crane_1",
+    "c_crane_1",
+    "t_crane_2",
+    "c_crane_2",
+    "t_crane_3"
+   ]
+  },
+  "tull": {
+   "label": "PRACTICE 11",
+   "who": "Col. Tull as the Visitor",
+   "lines": [
+    "o_tull_1",
+    "t_tull_1",
+    "o_tull_2",
+    "t_tull_2"
+   ]
+  },
+  "nobody": {
+   "label": "PRACTICE 12",
+   "who": "Chair empty",
+   "lines": [
+    "t_nobody_1",
+    "visitor",
+    "t_nobody_2"
+   ]
+  }
+ }
+}

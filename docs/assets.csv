@@ -3877,3 +3877,7 @@ art/textures/lab_files/map.webp,Map drawn by tools/assets/lab_files.py from Natu
 art/textures/lab_files/globe.webp,Drawn by tools/assets/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/textures/lab_files/stencils.png,Drawn by tools/assets/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/voices/lab_files/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/lab_talks/prints.webp,"Signs, labels, wrappers, cards and pictures for the secret lab's interview room, observation room and canteen, drawn by tools/assets/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/textures/lab_talks/acoustic.webp,"Perforated acoustic tile, drawn by tools/assets/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_talks_*.ogg,"Sounds of the secret lab's interview room, observation room and canteen, made by tools/audio/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_talks_*.ogg,"Repeating sounds of the secret lab's interview room, observation room and canteen, made by tools/audio/lab_talks.py",Made for Skyrise,Skyrise,Own work
