@@ -41,10 +41,10 @@ void fragment() {
 		float jolt = step(0.997, hash(vec2(beat, seed))) + smoothstep(0.7, 0.0, since);
 		uv.x += (hash(vec2(floor(uv.y * 48.0), beat)) - 0.5) * 0.10 * jolt;
 		vec2 at = lens(uv, vec2(swing * 0.26, 0.03), 0.40);
-		vec3 seen = texture(stills, vec3(at, about.x)).rgb;
+		vec3 seen = texture(stills, vec3(at, about.x), -0.8).rgb;
 		float grey = dot(seen, vec3(0.3, 0.59, 0.11));
 		color = mix(vec3(grey) * vec3(0.84, 1.03, 0.98), seen, 0.55);
-		color = pow(color, vec3(0.86)) * 1.25;
+		color = pow(color, vec3(1.05)) * 0.95;
 		color += (snow - 0.5) * (0.035 + jolt * 0.4);
 		color *= 1.0 + 0.10 * smoothstep(0.10, 0.0, abs(fract(uv.y + TIME * 0.07 + seed) - 0.5));
 	}

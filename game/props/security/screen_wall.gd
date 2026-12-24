@@ -208,8 +208,8 @@ func _wanted_eye() -> Transform3D:
 
 
 func _choose(slot: int) -> void:
-	_at = clampi(slot, 0, int(_cell.count) - 1)
-	var index := int(_cell.first) + _at
+	_at = clampi(slot, 0, SecurityNet.SCREENS - 1)
+	var index := int(_cell.first) + _at % int(_cell.count)
 	net.watch(index)
 	_large.transform = net.place_of(_cell) * Transform3D(Basis.IDENTITY, spot(_at) + Vector3(0, 0, 0.003))
 	_large.visible = _is_close
@@ -228,7 +228,7 @@ func _on_key(event: InputEvent) -> void:
 		for key: Array in [[&"left", -1], [&"right", 1], [&"forward", -ROW], [&"back", ROW]]:
 			if event.is_action_pressed(key[0]):
 				var next := _at + int(key[1])
-				if next >= 0 and next < int(_cell.count):
+				if next >= 0 and next < SecurityNet.SCREENS:
 					sound("click", _station.position + Vector3.UP * 1.4, -16.0)
 					_choose(next)
 
@@ -252,14 +252,16 @@ func _process(delta: float) -> void:
 		_station.aim(_eye)
 
 
-## Shows a camera's still on its screen, now that it has come.
+## Shows a camera's still on its screen, now that it has come. A floor with few
+## cameras has them on several screens, each turned its own way.
 func _light(index: int) -> void:
 	var cell := net.cell_of(index)
 	if cell.is_empty():
 		return
-	var which := (int(cell.number) - 1) * SecurityNet.SCREENS + index - int(cell.first)
-	var old := _screens.get_instance_custom_data(which)
-	_screens.set_instance_custom_data(which, Color(index, old.g, _clock, old.a))
+	for slot: int in range(index - int(cell.first), SecurityNet.SCREENS, int(cell.count)):
+		var which := (int(cell.number) - 1) * SecurityNet.SCREENS + slot
+		var old := _screens.get_instance_custom_data(which)
+		_screens.set_instance_custom_data(which, Color(index, old.g, _clock, old.a))
 
 
 ## The screens of a tier go one cell after another.
