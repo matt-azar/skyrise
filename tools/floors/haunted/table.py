@@ -115,8 +115,8 @@ def table():
             gx, gz = around(x, z, yaw, .2, -.17)
             out += goblet(gx, y, gz)
         nx, nz = around(x, z, yaw, -.24, 0)
-        out.append(prism([[-.03, 0], [.03, 0], [.012, .035], [0, .06], [-.012, .035]], .12, nx, y, nz, "#cfc4a8 r0.95", turn=[0, yaw, 0]))
-        out.append(lathe([[.017, 0], [.02, 0], [.02, .025], [.017, .025]], nx, y + .012, nz, SILVER, sides=10, turn=[90, yaw, 0]))
+        out.append(cyl(.017, .17, nx, y - .068, nz, "#b5a98c r0.95", turn=[90, yaw, 0]))
+        out.append(cyl(.0195, .025, nx, y + .0045, nz, SILVER, turn=[90, yaw, 0]))
     # Three-armed candelabra. The script adds the candles.
     for x in (-1.3, 1.3):
         out.append(lathe([[0, 0], [.085, 0], [.088, .012], [.05, .022], [.022, .04], [.016, .08], [.026, .1], [.014, .13], [.012, .2], [.03, .23], [.012, .25], [0, .33]], x, y + .004, 0, SILVER, sides=18))
@@ -306,7 +306,7 @@ PLACED = on(1,
     P("table_portrait_1", "haunted_table_portrait", 4.09, 10.3, 90, y=1.95, work="obadiah", title="Uncle Obadiah, who was late"),
     P("table_portrait_2", "haunted_table_portrait", 4.09, 11.5, 90, y=1.95, work="constance", title="Aunt Constance, who was not"),
     P("table_portrait_3", "haunted_table_portrait", 4.09, 12.7, 90, y=1.95, work="reverend", title="The Reverend Thrupp, a frequent guest"),
-    P("table_gong", "haunted_table_gong", 4.55, 14.0, 55),
+    P("table_gong", "haunted_table_gong", 4.6, 14.0, 135),
     P("table_hatch", "haunted_table_hatch", 11.92, 13.7, -90),
     P("table_slate", "haunted_table_slate", 11.92, 9.75, -90, y=1.55),
     P("table_gasolier", "haunted_table_gasolier", TX, TZ, y=2.2),
@@ -314,7 +314,7 @@ PLACED = on(1,
     P("table_curtains_1", "haunted_table_curtains", 6.4, 7.58), P("table_curtains_2", "haunted_table_curtains", 9.6, 7.58),
     P("table_curtains_3", "haunted_table_curtains", 6, 14.85, 180), P("table_curtains_4", "haunted_table_curtains", 10, 14.85, 180),
     P("table_plant", "haunted_table_plant_stand", 11.5, 8.05),
-    P("table_writing_wall", "haunted_table_writing", 10.95, 14.83, 180, y=1.75, text="She never\nsat down.", height=.2),
+    P("table_writing_wall", "haunted_table_writing", 11.5, 14.83, 180, y=1.75, text="She\nnever\nsat\ndown.", height=.17),
     P("table_web_1", "haunted_table_web", 4.1, 7.62, y=3.3), P("table_web_2", "haunted_table_web", 11.88, 14.8, 180, y=3.3),
 )
 LIGHTS = on(1,

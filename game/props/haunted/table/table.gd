@@ -100,7 +100,11 @@ func _process(_delta: float) -> void:
 	for id: String in _handles: # The words follow what is in hand.
 		var title := String(HauntedSupper.want(id).title).to_lower()
 		if HauntedSupper.is_laid(self, id):
-			_handles[id].enabled = id == "tureen"
+			if id != "tureen": # Out of the way of what is behind it.
+				_handles[id].enabled = false
+				_handles[id].collision_layer = 0
+				_handles[id].prompt = title
+				continue
 			_handles[id].prompt = "Look at the tureen" if HauntedSupper.is_served(self) else "Lift the lid and serve" if HauntedSupper.left(self) == 0 else "Peek at the soup"
 		else:
 			_handles[id].prompt = ("Lay the " if id != "tureen" else "Set down the ") + title if Hands.has(self, id) else "Missing: " + title
@@ -168,9 +172,9 @@ func _add_place(i: int) -> void:
 	card.position = Vector3(0.0, 0.0, 0.17)
 	place.add_child(card)
 	for side: float in [-1.0, 1.0]:
-		var leaf := box(Vector3(0.11, 0.055, 0.001), Vector3(0, 0.026, side * 0.013), "#d8ceb0 r1", card)
+		var leaf := box(Vector3(0.14, 0.055, 0.001), Vector3(0, 0.026, side * 0.013), "#d8ceb0 r1", card)
 		leaf.rotation.x = -side * 0.5
-		var label := words(CARDS[i], 0.019 if CARDS[i].contains("\n") else 0.024, Vector3(0, 0.026, side * 0.0145), Color("2a1a1c"), "script", card)
+		var label := words(CARDS[i], 0.019 if CARDS[i].contains("\n") else minf(0.024, 0.22 / maxi(CARDS[i].length(), 1)), Vector3(0, 0.026, side * 0.0145), Color("2a1a1c"), "script", card)
 		label.rotation = Vector3(-0.5, 0.0 if side > 0.0 else PI, 0)
 		label.visibility_range_end = 6.0
 		if i == YOURS:

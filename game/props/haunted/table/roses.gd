@@ -23,7 +23,7 @@ func _ready() -> void:
 			for thorn: int in 4:
 				tool.append_from(Shapes.sphere(Vector3(0.022, 0.004, 0.004), null, 4), 0, Transform3D(Basis(Vector3.UP, thorn * 1.9), root.lerp(bend, 0.2 + thorn * 0.2)))
 			if cane < 4:
-				var head := HauntedSupper.rose_head(1.25)
+				var head := HauntedSupper.rose_head(1.9)
 				head.position = top
 				head.rotation = Vector3(cos(way) * 0.3 + 0.25, way, 0)
 				add_child(head)

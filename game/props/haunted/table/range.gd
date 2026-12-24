@@ -233,8 +233,8 @@ func _add_jars() -> void:
 		HotelFood.turned(jar, [0.0, 0.0, 0.034, 0.0, 0.036, 0.006, 0.036, 0.09, 0.026, 0.104, 0.026, 0.115, 0.0, 0.115], Vector3.ZERO, "#c8d4d0 r0.08 a0.3", 14)
 		HotelFood.turned(jar, [0.0, 0.004, 0.032, 0.004, 0.032, 0.075, 0.0, 0.078], Vector3.ZERO, String(seasoning.color) + " r0.9", 14)
 		HotelFood.turned(jar, [0.0, 0.115, 0.03, 0.115, 0.03, 0.13, 0.0, 0.133], Vector3.ZERO, "#7a5c3c r0.9", 12)
-		HotelFood.box(jar, Vector3(0.056, 0.03, 0.001), Vector3(0, 0.05, 0.0365), "#d8ceb0 r1")
-		var label := words(seasoning.label, 0.0125 if String(seasoning.label).length() < 9 else 0.0085, Vector3(0, 0.05, 0.0378), Color("2a1a14"), "serif_bold", jar)
+		HotelFood.box(jar, Vector3(0.07, 0.036, 0.001), Vector3(0, 0.06, 0.0365), "#d8ceb0 r1")
+		var label := words(String(seasoning.label).replace(" ", "\n"), 0.0125 if String(seasoning.label).length() < 8 else 0.011, Vector3(0, 0.06, 0.0378), Color("2a1a14"), "serif_bold", jar)
 		label.visibility_range_end = 5.0
 		handle("Add " + String(seasoning.label).to_lower(), Vector3(0.1, 0.16, 0.12), home + Vector3(0, 0.07, 0.02), func(_by: Player) -> void: season(i))
 		_jars.append(jar)

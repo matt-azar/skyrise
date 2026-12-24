@@ -47,7 +47,7 @@ func _ready() -> void:
 	for y: float in [0.0, 0.13]:
 		HotelFood.bar(_door, [Vector3(0, y, 0), Vector3(0.12, y, 0)], 0.0035, "haunted_brass")
 	_door_handle = handle("", Vector3(0.14, 0.16, 0.05), Vector3(0.06, 0.065, 0), func(_by: Player) -> void: open(not is_open), _door)
-	handle("Wind the bird", Vector3(0.36, 0.3, 0.3), Vector3(0, 1.38, 0), func(_by: Player) -> void: wind())
+	handle("Wind the bird", Vector3(0.46, 0.34, 0.46), Vector3(0, 1.4, 0), func(_by: Player) -> void: wind())
 	_song = AudioStreamPlayer3D.new()
 	_song.stream = Sounds.stream("haunted_table_bird")
 	_song.bus = Sounds.ROOM_BUS

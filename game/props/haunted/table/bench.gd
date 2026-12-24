@@ -5,7 +5,9 @@ const SEEDS: Array[Array] = [["Forget-me-nots", "They come up in the shape of yo
 
 
 func _ready() -> void:
-	_draw_can(pivot(Vector3(0.48, 0.873, 0.3)))
+	var stood := pivot(Vector3(0.48, 0.873, 0.3))
+	stood.rotation.y = 1.9
+	_draw_can(stood)
 	handle("Take the watering can", Vector3(0.26, 0.3, 0.42), Vector3(0.48, 1.0, 0.33), func(player: Player) -> void:
 		var can := HotelFood.held("watering_can", "Watering can", Vector3(0.22, 0.22, 0.4), Vector3(0.2, -0.38, -0.62))
 		_draw_can(can)
