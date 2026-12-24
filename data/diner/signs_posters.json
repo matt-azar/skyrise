@@ -1,0 +1,322 @@
+{
+ "yellowstone": {
+  "title": "Yellowstone National Park",
+  "maker": "WPA for the National Park Service, 1938",
+  "about": "Silkscreened in Berkeley, a hundred or so at a time. Few were kept.",
+  "size": [
+   0.672,
+   0.92
+  ],
+  "sheet": 2,
+  "at": [
+   1455,
+   3,
+   553,
+   757
+  ]
+ },
+ "grand_canyon": {
+  "title": "Grand Canyon National Park",
+  "maker": "WPA for the National Park Service, 1938",
+  "about": "\"A free government service.\" The view is included.",
+  "size": [
+   0.675,
+   0.92
+  ],
+  "sheet": 0,
+  "at": [
+   1202,
+   3,
+   555,
+   757
+  ]
+ },
+ "zion": {
+  "title": "Zion National Park",
+  "maker": "WPA for the National Park Service, 1938",
+  "about": "The Great White Throne, in five inks.",
+  "size": [
+   0.675,
+   0.92
+  ],
+  "sheet": 2,
+  "at": [
+   3,
+   766,
+   555,
+   757
+  ]
+ },
+ "lassen": {
+  "title": "Lassen Volcanic National Park",
+  "maker": "WPA for the National Park Service, 1938",
+  "about": "The volcano last went off in 1917.",
+  "size": [
+   0.672,
+   0.92
+  ],
+  "sheet": 0,
+  "at": [
+   1094,
+   766,
+   553,
+   757
+  ]
+ },
+ "montana": {
+  "title": "See America",
+  "maker": "WPA for the United States Travel Bureau, about 1937",
+  "about": "Printed to get people out on the road. It worked.",
+  "size": [
+   0.706,
+   0.9
+  ],
+  "sheet": 1,
+  "at": [
+   1001,
+   3,
+   594,
+   757
+  ]
+ },
+ "stop": {
+  "title": "Can You Stop?",
+  "maker": "WPA for the Iowa State Safety Council, about 1938",
+  "about": "How far a car runs on before it stops. The brakes are better now. The drivers are not.",
+  "size": [
+   0.529,
+   0.84
+  ],
+  "sheet": 2,
+  "at": [
+   972,
+   3,
+   477,
+   757
+  ]
+ },
+ "lunch": {
+  "title": "A Good Lunch",
+  "maker": "WPA school lunch program, about 1940",
+  "about": "Skip says a cheeseburger has all of these except the fruit.",
+  "size": [
+   0.466,
+   0.74
+  ],
+  "sheet": 1,
+  "at": [
+   3,
+   3,
+   477,
+   757
+  ]
+ },
+ "philadelphia": {
+  "title": "Philadelphia. Go by Pennsylvania Railroad",
+  "maker": "Pennsylvania Railroad, about 1955",
+  "about": "From New York it took an hour and a half.",
+  "size": [
+   0.599,
+   0.98
+  ],
+  "sheet": 1,
+  "at": [
+   980,
+   766,
+   463,
+   757
+  ]
+ },
+ "new_york": {
+  "title": "New York. Fly TWA",
+  "maker": "Trans World Airlines, painted by David Klein, 1956",
+  "about": "Times Square, as somebody remembers it on the way home.",
+  "size": [
+   0.634,
+   0.98
+  ],
+  "sheet": 1,
+  "at": [
+   3,
+   766,
+   490,
+   757
+  ]
+ },
+ "panda": {
+  "title": "Brookfield Zoo. By the \"L\"",
+  "maker": "WPA Federal Art Project, Illinois, about 1938",
+  "about": "Take the elevated train. The panda will wait.",
+  "size": [
+   0.552,
+   0.88
+  ],
+  "sheet": 1,
+  "at": [
+   499,
+   766,
+   475,
+   757
+  ]
+ },
+ "hippo": {
+  "title": "Information. Brookfield Zoo",
+  "maker": "WPA Federal Art Project, Illinois, about 1938",
+  "about": "The hippo appears to have the information.",
+  "size": [
+   0.581,
+   0.88
+  ],
+  "sheet": 0,
+  "at": [
+   588,
+   766,
+   500,
+   757
+  ]
+ },
+ "elephant": {
+  "title": "Visit the Zoo",
+  "maker": "WPA Federal Art Project, Pennsylvania, about 1937",
+  "about": "Three inks and one elephant.",
+  "size": [
+   0.692,
+   0.88
+  ],
+  "sheet": 0,
+  "at": [
+   601,
+   3,
+   595,
+   757
+  ]
+ },
+ "heron": {
+  "title": "Visit the Zoo",
+  "maker": "WPA Federal Art Project, Pennsylvania, about 1937",
+  "about": "Two herons who have seen the rest of the zoo.",
+  "size": [
+   0.642,
+   0.84
+  ],
+  "sheet": 0,
+  "at": [
+   3,
+   766,
+   579,
+   757
+  ]
+ },
+ "zoo": {
+  "title": "Visit the Zoo. Philadelphia",
+  "maker": "WPA Federal Art Project, Pennsylvania, about 1937",
+  "about": "America's first zoo. He is not as slow as he looks.",
+  "size": [
+   0.635,
+   0.84
+  ],
+  "sheet": 2,
+  "at": [
+   564,
+   766,
+   572,
+   757
+  ]
+ },
+ "sea_cliff": {
+  "title": "Just One Long Step to Sea Cliff, L.I.",
+  "maker": "WPA Federal Art Project, New York, about 1939",
+  "about": "No mosquitos! It says so right there.",
+  "size": [
+   0.598,
+   0.92
+  ],
+  "sheet": 2,
+  "at": [
+   3,
+   3,
+   492,
+   757
+  ]
+ },
+ "milk": {
+  "title": "Milk for Warmth",
+  "maker": "WPA for the Cleveland Division of Health, 1941",
+  "about": "Ice cream is milk. That is Dot's whole argument.",
+  "size": [
+   0.538,
+   0.8
+  ],
+  "sheet": 1,
+  "at": [
+   486,
+   3,
+   509,
+   757
+  ]
+ },
+ "eat": {
+  "title": "Eat These Every Day",
+  "maker": "WPA, about 1941",
+  "about": "A cheeseburger covers more of this than you would think.",
+  "size": [
+   0.626,
+   0.8
+  ],
+  "sheet": 0,
+  "at": [
+   3,
+   3,
+   592,
+   757
+  ]
+ },
+ "ringling": {
+  "title": "Ringling Bros.",
+  "maker": "Ringling Brothers circus, 1898",
+  "about": "Five brothers from Wisconsin. The lion holds their names.",
+  "size": [
+   0.635,
+   0.96
+  ],
+  "sheet": 1,
+  "at": [
+   1449,
+   766,
+   501,
+   757
+  ]
+ },
+ "thurston": {
+  "title": "Thurston, Master Magician. All Out of a Hat",
+  "maker": "Strobridge or Otis lithograph, early 1900s",
+  "about": "Everybody in the picture came out of the hat, too.",
+  "size": [
+   0.899,
+   0.6
+  ],
+  "sheet": 0,
+  "at": [
+   3,
+   1529,
+   719,
+   480
+  ]
+ },
+ "season": {
+  "title": "Season's Best Way to Travel",
+  "maker": "Pennsylvania Railroad, about 1955",
+  "about": "Up since last Christmas. Nobody wants to be the one to take it down.",
+  "size": [
+   0.602,
+   0.98
+  ],
+  "sheet": 2,
+  "at": [
+   501,
+   3,
+   465,
+   757
+  ]
+ }
+}

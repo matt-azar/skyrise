@@ -108,7 +108,8 @@ func order(place: String, items: Array[String], note := "") -> Dictionary:
 ## Serves a place with some dishes, each a DinerDish's `data`. Returns
 ## {"right": all of it is there, "missing": [ids], "extra": [ids], "quality": 0 to 1, "tip": cents},
 ## or empty if nobody there waits. An order with something missing goes on waiting.
-func serve(place: String, dishes: Array) -> Dictionary:
+## Without `pay` the tip is only worked out, for whoever leaves it as coins to pick up.
+func serve(place: String, dishes: Array, pay := true) -> Dictionary:
 	var waiting := order_at(place)
 	if waiting.is_empty():
 		return {}
@@ -130,7 +131,8 @@ func serve(place: String, dishes: Array) -> Dictionary:
 		result.tip = maxi(5, roundi(price * 0.2 * result.quality / 5.0) * 5)
 		orders().erase(waiting)
 		memory["served"] = count_served() + 1
-		add_tip(result.tip)
+		if pay:
+			add_tip(result.tip)
 		served.emit(waiting, result)
 		changed.emit()
 	return result

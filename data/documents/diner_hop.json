@@ -1,0 +1,143 @@
+{
+ "front_page": {
+  "name": "the front page",
+  "style": "newspaper",
+  "size": [
+   0.3,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Evening Comet",
+     "center": true,
+     "points": 70
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Friday, October 4, 1957    LATE EXTRA    Five cents, or read it here",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "title": "NEW MOON OVER TOWN",
+     "center": true,
+     "points": 66
+    },
+    {
+     "text": "MOSCOW. The Soviet Union said tonight that it has put a small moon in the sky. It is a polished ball less than two feet across, and weighs 184 pounds. It goes around the world every 96 minutes.",
+     "points": 31
+    },
+    {
+     "text": "Radio men picked it up within the hour. It says one word, and says it over and over: beep. Anyone with a short-wave set can hear it at 20 megacycles.",
+     "points": 31
+    },
+    {
+     "text": "\"It goes over whether we like it or not,\" said Mr. W. Fenn, who runs the picture machine at the Comet Drive-In. \"So we may as well go outside and look.\"",
+     "points": 31
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Weather: clear and cool, a fine night to look up. Pie social moved to Sunday. Lost: one dime, lucky, near space 9."
+    }
+   ]
+  ]
+ },
+ "june": {
+  "name": "June's note",
+  "style": "note",
+  "size": [
+   0.12,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "title": "New on skates?",
+     "points": 76
+    },
+    {
+     "text": "1. Horn, then post.",
+     "points": 56
+    },
+    {
+     "text": "2. Load your tray at the stand.",
+     "points": 56
+    },
+    {
+     "text": "3. Wide turns. Dishes are shy.",
+     "points": 56
+    },
+    {
+     "text": "4. Never watch them eat.",
+     "points": 56
+    },
+    {
+     "hand": "You'll be swell.  June",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "snacks": {
+  "name": "the snack bar's sign",
+  "style": "plain",
+  "paper": "f1e7d0",
+  "ink": "1d2a2c",
+  "accent": "c4202b",
+  "size": [
+   0.34,
+   0.44
+  ],
+  "pages": [
+   [
+    {
+     "title": "SNACK BAR",
+     "center": true,
+     "points": 96
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Popcorn  15¢",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "Hot dog  25¢",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "Candy  10¢",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "Ice cold bottles  10¢",
+     "center": true,
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Whoever is nearest is in charge. Set it on the counter by the window and turn around. They're shy.",
+     "center": true,
+     "points": 40
+    },
+    {
+     "small": "M. Tarrant, Prop.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}

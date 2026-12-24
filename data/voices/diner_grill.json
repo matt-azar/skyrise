@@ -1,0 +1,251 @@
+{
+ "lines": {
+  "call_hamburger": {
+   "voice": "af_heart",
+   "text": "Burn one!",
+   "speed": 1.08
+  },
+  "call_cheeseburger": {
+   "voice": "af_heart",
+   "text": "Burn one, put a slicker on it.",
+   "speed": 1.08
+  },
+  "call_comet_burger": {
+   "voice": "af_heart",
+   "text": "Send up a Comet.",
+   "speed": 1.08
+  },
+  "call_garden_burger": {
+   "voice": "af_heart",
+   "text": "Burn one, drag it through the garden!",
+   "speed": 1.08
+  },
+  "call_grilled_cheese": {
+   "voice": "af_heart",
+   "text": "Jack.",
+   "speed": 1.08
+  },
+  "call_eggs_on_toast": {
+   "voice": "af_heart",
+   "text": "Adam and Eve on a raft.",
+   "speed": 1.08
+  },
+  "call_pancakes": {
+   "voice": "af_heart",
+   "text": "Stack of three!",
+   "speed": 1.08
+  },
+  "call_hot_dog": {
+   "voice": "af_heart",
+   "text": "Bow-wow.",
+   "speed": 1.08
+  },
+  "call_fries": {
+   "voice": "af_heart",
+   "text": "Frog sticks.",
+   "speed": 1.08
+  },
+  "call_onion_rings": {
+   "voice": "af_heart",
+   "text": "Wedding bands!",
+   "speed": 1.08
+  },
+  "call_cola": {
+   "voice": "af_heart",
+   "text": "Shoot one.",
+   "speed": 1.08
+  },
+  "call_cherry_cola": {
+   "voice": "af_heart",
+   "text": "Shoot one in the red.",
+   "speed": 1.08
+  },
+  "call_root_beer_float": {
+   "voice": "af_heart",
+   "text": "Black cow!",
+   "speed": 1.08
+  },
+  "call_chocolate_shake": {
+   "voice": "af_heart",
+   "text": "Shake one in the mud.",
+   "speed": 1.08
+  },
+  "call_strawberry_shake": {
+   "voice": "af_heart",
+   "text": "Shake one in the patch.",
+   "speed": 1.08
+  },
+  "call_vanilla_shake": {
+   "voice": "af_heart",
+   "text": "Shake one, white!",
+   "speed": 1.08
+  },
+  "call_banana_split": {
+   "voice": "af_heart",
+   "text": "Houseboat.",
+   "speed": 1.08
+  },
+  "call_sundae": {
+   "voice": "af_heart",
+   "text": "Bucket of mud.",
+   "speed": 1.08
+  },
+  "call_coffee": {
+   "voice": "af_heart",
+   "text": "Draw one!",
+   "speed": 1.08
+  },
+  "call_cherry_pie": {
+   "voice": "af_heart",
+   "text": "Cherry Eve.",
+   "speed": 1.08
+  },
+  "call_apple_pie": {
+   "voice": "af_heart",
+   "text": "Eve with a lid on.",
+   "speed": 1.08
+  },
+  "call_lemon_pie": {
+   "voice": "af_heart",
+   "text": "Sunny cloud!",
+   "speed": 1.08
+  },
+  "call_doughnut": {
+   "voice": "af_heart",
+   "text": "Sinker.",
+   "speed": 1.08
+  },
+  "car_1": {
+   "voice": "af_heart",
+   "text": "For car one."
+  },
+  "car_2": {
+   "voice": "af_heart",
+   "text": "For car two."
+  },
+  "car_3": {
+   "voice": "af_heart",
+   "text": "For car three."
+  },
+  "car_4": {
+   "voice": "af_heart",
+   "text": "For car four."
+  },
+  "car_5": {
+   "voice": "af_heart",
+   "text": "For car five."
+  },
+  "car_6": {
+   "voice": "af_heart",
+   "text": "For car six."
+  },
+  "car_7": {
+   "voice": "af_heart",
+   "text": "For car seven."
+  },
+  "car_8": {
+   "voice": "af_heart",
+   "text": "For car eight."
+  },
+  "car_9": {
+   "voice": "af_heart",
+   "text": "For car nine."
+  },
+  "car_10": {
+   "voice": "af_heart",
+   "text": "For car ten."
+  },
+  "stool_1": {
+   "voice": "af_heart",
+   "text": "Stool one."
+  },
+  "stool_2": {
+   "voice": "af_heart",
+   "text": "Stool two."
+  },
+  "stool_3": {
+   "voice": "af_heart",
+   "text": "Stool three."
+  },
+  "stool_4": {
+   "voice": "af_heart",
+   "text": "Stool four."
+  },
+  "stool_5": {
+   "voice": "af_heart",
+   "text": "Stool five."
+  },
+  "stool_6": {
+   "voice": "af_heart",
+   "text": "Stool six."
+  },
+  "stool_7": {
+   "voice": "af_heart",
+   "text": "Stool seven."
+  },
+  "stool_8": {
+   "voice": "af_heart",
+   "text": "Stool eight."
+  },
+  "stool_9": {
+   "voice": "af_heart",
+   "text": "Stool nine."
+  },
+  "stool_10": {
+   "voice": "af_heart",
+   "text": "Stool ten."
+  },
+  "booth_1": {
+   "voice": "af_heart",
+   "text": "Booth one, hon."
+  },
+  "booth_2": {
+   "voice": "af_heart",
+   "text": "Booth two, hon."
+  },
+  "booth_3": {
+   "voice": "af_heart",
+   "text": "Booth three, hon."
+  },
+  "booth_4": {
+   "voice": "af_heart",
+   "text": "Booth four, hon."
+  },
+  "booth_5": {
+   "voice": "af_heart",
+   "text": "Booth five, hon."
+  },
+  "booth_6": {
+   "voice": "af_heart",
+   "text": "Booth six, hon."
+  },
+  "bell_1": {
+   "voice": "af_heart",
+   "text": "I hear you. Now put something under the lamps."
+  },
+  "bell_2": {
+   "voice": "af_heart",
+   "text": "Ring it when there's a plate to go with it."
+  },
+  "bell_3": {
+   "voice": "af_heart",
+   "text": "Coming, coming. For what?"
+  },
+  "up_1": {
+   "voice": "af_heart",
+   "text": "Got it. Don't watch, it takes longer."
+  },
+  "up_2": {
+   "voice": "af_heart",
+   "text": "Picking up. Thank you, hon."
+  },
+  "up_3": {
+   "voice": "af_heart",
+   "text": "That's mine. Look the other way a second."
+  },
+  "hired": {
+   "voice": "af_heart",
+   "text": "Ten out of ten. You're hired, hon. Skip says the hat's on the hook."
+  }
+ }
+}

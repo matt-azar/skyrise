@@ -1,0 +1,36 @@
+{
+  "log_1": {"name": "Walter's log", "style": "note", "size": [0.2, 0.27], "paper": "e6e2cf", "pages": [
+    [{"title": "Projection log"}, {"small": "W. Fenn, operator"}, {"line": true},
+     {"hand": "Mon. Carbons low. Ordered more."},
+     {"hand": "Tue. Rain. Eleven cars. Ran it for eleven cars."},
+     {"hand": "Wed. The Martian cartoon again. Horns at the end. They love that fellow."},
+     {"hand": "Thu. Missed a cue. Two seconds of white. Ruthie clapped."}],
+    [{"title": "Friday, Oct. 4"}, {"line": true},
+     {"hand": "Newsreel can came today. Label says October 7. Must be a mistake at the exchange."},
+     {"hand": "Looked at it on the bench. It is about tonight."},
+     {"hand": "Will run it anyway."},
+     {"hand": "10:26. Everybody is getting out of their cars. Going down for one minute. Reel has eight."}],
+    [{"title": "Friday"}, {"line": true},
+     {"hand": "Not my writing below."},
+     {"hand": "Changed over at the second dot.", "color": "4a4a4a"},
+     {"hand": "Changed over at the second dot.", "color": "4a4a4a"},
+     {"hand": "Changed over at the second dot. Hope this is right.", "color": "4a4a4a"}]
+  ]},
+  "cue": {"name": "a cue sheet", "style": "typed", "size": [0.16, 0.22], "paper": "f3e6b8", "pages": [
+    [{"title": "How to change over"}, {"line": true},
+     {"text": "1. Hang the next reel. Thread it."},
+     {"text": "2. Strike the arc. Let it burn white."},
+     {"text": "3. First dot, top right corner: start the motor."},
+     {"text": "4. Second dot: open the shutter."},
+     {"text": "5. Breathe out."},
+     {"line": true},
+     {"small": "Seven seconds between the dots. It is longer than you think."},
+     {"hand": "If in a hurry, use the board. W."}]
+  ]},
+  "ticket": {"name": "a cue ticket", "style": "typed", "size": [0.14, 0.09], "paper": "f0a9b8", "pages": [
+    [{"title": "REEL 2 OF 2", "points": 58}, {"text": "Cartoon. Color. Run after the trailer.", "points": 40}, {"hand": "Volume down for the rocket. Baby in space 1.", "points": 56}]
+  ]},
+  "rule": {"name": "a notice", "style": "plain", "size": [0.3, 0.2], "paper": "f1e7d0", "accent": "c4202b", "pages": [
+    [{"title": "Ask the operator?", "center": true}, {"text": "He is probably busy. He is always busy between the dots.", "center": true}, {"small": "No open flame near film", "center": true}]
+  ]}
+}

@@ -1,0 +1,143 @@
+{
+  "lines": {
+    "space_1_1": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hello? Yes. One hamburger, French fries, and a root beer float. The small one is asleep, so we'll whisper."
+    },
+    "space_1_2": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hi, it's the wagon again. A hot dog, fries, and a Comet Cola. He says he's old enough for mustard now."
+    },
+    "space_1_3": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "One grilled cheese and a chocolate shake, please. And would you cut it corner to corner? It tastes different."
+    },
+    "space_1_4": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "I know what time it is. A short stack and one coffee, please. It's been that kind of a Friday."
+    },
+    "space_4_1": {
+      "voice": "am_adam",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Evening. One Comet Burger and a coffee, please. No hurry. I'm only looking up."
+    },
+    "space_4_2": {
+      "voice": "am_adam",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Cheeseburger, onion rings and a Comet Cola. I was going to ask somebody along tonight. Next week, maybe."
+    },
+    "space_4_3": {
+      "voice": "am_adam",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Two eggs on toast and a coffee, please. I've been up since four. The cows don't know it's Friday."
+    },
+    "space_4_4": {
+      "voice": "am_adam",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "One cheeseburger, a chocolate shake and apple pie. I got that raise. You're the first I've told."
+    },
+    "space_6_1": {
+      "voice": "am_onyx",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "Good evening, June. A burger with the works, and a coffee. We split it. We've always split it."
+    },
+    "space_6_2": {
+      "voice": "am_onyx",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "A grilled cheese, a coffee and the lemon pie. We've seen this picture. We like the drive."
+    },
+    "space_6_3": {
+      "voice": "am_onyx",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "Two eggs on toast and a doughnut, please. The doughnut is for the glove box. Don't tell her."
+    },
+    "space_6_4": {
+      "voice": "am_onyx",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "Just a hot fudge sundae tonight. It's our anniversary. Two spoons, if you can spare them."
+    },
+    "space_9_1": {
+      "voice": "af_sky",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hi! A strawberry shake and fries. There are four of us, but we counted, and that's what we've got."
+    },
+    "space_9_2": {
+      "voice": "af_sky",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "A Cherry Comet and onion rings, please. Is the jukebox working? Could somebody play something fast?"
+    },
+    "space_9_3": {
+      "voice": "af_sky",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "One banana split. Somebody here just passed her driving test. It wasn't the one who's driving."
+    },
+    "space_9_4": {
+      "voice": "af_sky",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "A hamburger and a vanilla shake. Can I ask you something? Do you ever fall down on those skates?"
+    },
+    "space_10_1": {
+      "voice": "af_nicole",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "Good evening. A Cherry Comet and a slice of cherry pie, please. And two forks."
+    },
+    "space_10_2": {
+      "voice": "af_nicole",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "It's only me. A Cherry Comet and the cherry pie. Two forks, if it's no trouble."
+    },
+    "space_10_3": {
+      "voice": "af_nicole",
+      "effect": "speaker",
+      "speed": 0.94,
+      "text": "A Cherry Comet and cherry pie, please. Did you see it go over? I waved. I thought somebody should."
+    },
+    "idle_1": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "Welcome to the Comet. When a horn sounds, press the button, and I'll put them through."
+    },
+    "idle_2": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "Nobody's calling just now. Roll around a while. I like the sound of it."
+    },
+    "idle_3": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "You're doing fine, hon. Nobody out there is in a hurry."
+    },
+    "idle_4": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "If you're hungry yourself, come in and sit down. I'll look the other way about the apron."
+    },
+    "full": {
+      "voice": "af_sarah",
+      "effect": "speaker",
+      "text": "The wheel's full, hon. They don't mind waiting. They never do."
+    }
+  }
+}

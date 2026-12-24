@@ -1,0 +1,36 @@
+[gd_scene format=3]
+; built from c736a13271d5dd3dc46850591ed0e5ef as 3b8147187e1b727db526a3547a1ce216
+
+[ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/diner/juke_ball.gd" id="ext_2"]
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 5)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.02
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(4, 6)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.22
+radial_segments = 32
+rings = 0
+
+[node name="DinerJukeBall" type="StaticBody3D" unique_id=1441965872]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48000002, 0)
+mesh = SubResource("box_2")

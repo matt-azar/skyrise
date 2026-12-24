@@ -4,7 +4,7 @@ extends Held
 ##
 ## `data` is all there is to it, so a dish can be drawn again anywhere:
 ## {"item": "cheeseburger", "quality": 0.9, "eaten": false, ...} and whatever its
-## maker adds, such as the layers of a burger. Loose dishes and trays share
+## maker adds, such as the layers of a burger, or a "title" for what is not on the menu. Loose dishes and trays share
 ## DinerFood, which draws them.
 
 const ID := &"diner_dish"
@@ -12,7 +12,7 @@ const BITES := 4
 
 
 func _init(contents: Dictionary = {}) -> void:
-	super(ID, String(Diner.item(contents.get("item", "")).get("title", "Plate")), Vector3(0.24, 0.12, 0.24))
+	super(ID, String(contents.get("title", Diner.item(contents.get("item", "")).get("title", "Plate"))), Vector3(0.24, 0.12, 0.24))
 	pose = Transform3D(Basis(Vector3.RIGHT, 0.25), Vector3(0.12, -0.3, -0.48))
 	data = contents
 	mass = 0.5

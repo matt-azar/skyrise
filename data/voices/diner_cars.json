@@ -1,0 +1,10 @@
+{
+  "lines": {
+    "news_1": {"voice": "am_michael", "effect": "radio", "speed": 1.05, "text": "Ten twenty-six on a Friday night, and this is the news."},
+    "news_2": {"voice": "am_michael", "effect": "radio", "speed": 1.05, "text": "Moscow says it has hung a new moon. It is a steel ball, twenty-three inches across, and it goes around the whole world every ninety-six minutes."},
+    "news_3": {"voice": "am_michael", "effect": "radio", "speed": 1.05, "text": "Radio men on both coasts have picked it up. It says one thing, over and over. It says beep."},
+    "news_4": {"voice": "am_michael", "effect": "radio", "speed": 1.05, "text": "In baseball, the Series stands at one game each, New York and Milwaukee. They play again tomorrow."},
+    "news_5": {"voice": "am_michael", "effect": "radio", "speed": 1.0, "text": "The weather. Clear and cool, with a light wind from the west. Tonight, two moons."},
+    "news_6": {"voice": "am_michael", "effect": "radio", "speed": 0.98, "text": "If you are near a door, go outside and look up. Leave the radio on. We will keep talking."}
+  }
+}

@@ -23,8 +23,11 @@ const HANDLING: Dictionary[String, Array] = {
 	"pickup": [3.4, 19.0, 0.72, 0.62, 6.4, 1.4, 0.95],
 	"van": [2.7, 18.0, 0.70, 0.68, 6.2, 1.8, 1.10],
 	"pico": [3.6, 18.0, 0.84, 0.70, 7.6, 0.9, 1.14],
+	"star57": [2.2, 4.4, 0.80, 0.90, 5.0, 2.0, 1.10], # Never leaves the diner's parking lot.
 }
 
+## A place that wants cars to crawl may set this, in m/s. 0 leaves it to the model.
+var top_speed := 0.0
 var speed := 0.0 # Forward, m/s.
 var drift := 0.0 # To the left, m/s.
 var turning := 0.0 # Yaw rate, rad/s.
@@ -80,6 +83,9 @@ func halt() -> void:
 
 func step(delta: float, driver: GarageDriver, running: bool) -> void:
 	var stick := driver.wheel()
+	if top_speed > 0.0 and not stick.is_zero_approx(): # Full lock with a foot on the pedal, in a tight lot.
+		var way := stick.normalized().abs()
+		stick /= maxf(way.x, way.y)
 	var handbrake := driver.handbrake()
 	_steer(stick.x, delta)
 	var pedal := -stick.y # Forward is up.
@@ -124,7 +130,7 @@ func step(delta: float, driver: GarageDriver, running: bool) -> void:
 	var next := speed + forward * delta
 	if (braking or handbrake) and signf(next) != signf(speed) and is_zero_approx(throttle):
 		next = 0.0
-	speed = next
+	speed = clampf(next, -top_speed * 0.6, top_speed) if top_speed > 0.0 else next
 	_tires(delta, throttle, brake, handbrake)
 	_push = (Vector2(speed, drift) - before) / delta + Vector2(0.0, speed * turning)
 	_move(delta)

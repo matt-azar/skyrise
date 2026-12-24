@@ -1,0 +1,204 @@
+{
+  "about": "Who asks for service on the lot, by space, and what they order. 'say' is a line in data/voices/diner_hop.json, 'note' goes on the ticket and 'thanks' is left on the tray. Each car goes through its list and starts again.",
+  "cars": {
+    "1": {
+      "who": "The wagon",
+      "orders": [
+        {
+          "items": [
+            "hamburger",
+            "fries",
+            "root_beer_float"
+          ],
+          "say": "space_1_1",
+          "note": "Kids asleep. Go easy on the horn.",
+          "thanks": "The baby slept right through it. Thank you, June. You have good hands."
+        },
+        {
+          "items": [
+            "hot_dog",
+            "fries",
+            "cola"
+          ],
+          "say": "space_1_2",
+          "note": "Mustard. He's old enough now.",
+          "thanks": "He finished the mustard. We are all very proud."
+        },
+        {
+          "items": [
+            "grilled_cheese",
+            "chocolate_shake"
+          ],
+          "say": "space_1_3",
+          "note": "Cut corner to corner.",
+          "thanks": "Corner to corner. You remembered."
+        },
+        {
+          "items": [
+            "pancakes",
+            "coffee"
+          ],
+          "say": "space_1_4",
+          "note": "Pancakes at night. Don't ask.",
+          "thanks": "Best supper all week. Don't tell my mother."
+        }
+      ]
+    },
+    "4": {
+      "who": "The pickup",
+      "orders": [
+        {
+          "items": [
+            "comet_burger",
+            "coffee"
+          ],
+          "say": "space_4_1",
+          "note": "No hurry. He's looking up.",
+          "thanks": "I had the dome light off so I could see better. Sorry if you tripped."
+        },
+        {
+          "items": [
+            "cheeseburger",
+            "onion_rings",
+            "cola"
+          ],
+          "say": "space_4_2",
+          "note": "Next week, maybe.",
+          "thanks": "I'm going to ask. If anybody orders two of everything, that's us."
+        },
+        {
+          "items": [
+            "eggs_on_toast",
+            "coffee"
+          ],
+          "say": "space_4_3",
+          "note": "Up since four.",
+          "thanks": "That's how my dad made eggs. I didn't expect that."
+        },
+        {
+          "items": [
+            "cheeseburger",
+            "chocolate_shake",
+            "apple_pie"
+          ],
+          "say": "space_4_4",
+          "note": "He got the raise!",
+          "thanks": "Keep the change. I can say that now."
+        }
+      ]
+    },
+    "6": {
+      "who": "The sedan",
+      "orders": [
+        {
+          "items": [
+            "garden_burger",
+            "coffee"
+          ],
+          "say": "space_6_1",
+          "note": "One plate, two halves.",
+          "thanks": "She had the half with the pickle. Thirty-one years, and it's still a fight."
+        },
+        {
+          "items": [
+            "grilled_cheese",
+            "coffee",
+            "lemon_pie"
+          ],
+          "say": "space_6_2",
+          "note": "They've seen the picture.",
+          "thanks": "We drove the long way here. We'll drive the long way home."
+        },
+        {
+          "items": [
+            "eggs_on_toast",
+            "doughnut"
+          ],
+          "say": "space_6_3",
+          "note": "Doughnut goes under the napkin.",
+          "thanks": "She found the doughnut."
+        },
+        {
+          "items": [
+            "sundae"
+          ],
+          "say": "space_6_4",
+          "note": "Anniversary. Two spoons.",
+          "thanks": "Same car, same space, same girl. Thank you."
+        }
+      ]
+    },
+    "9": {
+      "who": "The convertible with the fins",
+      "orders": [
+        {
+          "items": [
+            "strawberry_shake",
+            "fries"
+          ],
+          "say": "space_9_1",
+          "note": "Four of them. Extra napkins.",
+          "thanks": "We put in every penny we had, and Carol's lucky dime. Can we have the dime back next week?"
+        },
+        {
+          "items": [
+            "cherry_cola",
+            "onion_rings"
+          ],
+          "say": "space_9_2",
+          "note": "Wants something fast on the jukebox.",
+          "thanks": "We danced on the gravel. It's murder on the shoes."
+        },
+        {
+          "items": [
+            "banana_split"
+          ],
+          "say": "space_9_3",
+          "note": "She passed!",
+          "thanks": "She drove it once around the lot. We screamed the whole way."
+        },
+        {
+          "items": [
+            "hamburger",
+            "vanilla_shake"
+          ],
+          "say": "space_9_4",
+          "note": "Tell her: only when nobody's looking.",
+          "thanks": "I'm getting skates. I've decided."
+        }
+      ]
+    },
+    "10": {
+      "who": "Ivy",
+      "orders": [
+        {
+          "items": [
+            "cherry_cola",
+            "cherry_pie"
+          ],
+          "say": "space_10_1",
+          "note": "Ivy. Two forks. It's paid for.",
+          "thanks": "He never could wait for the second fork. Thank you, dear."
+        },
+        {
+          "items": [
+            "cherry_cola",
+            "cherry_pie"
+          ],
+          "say": "space_10_2",
+          "note": "Ivy. Two forks, always.",
+          "thanks": "I left his fork where he could reach it."
+        },
+        {
+          "items": [
+            "cherry_cola",
+            "cherry_pie"
+          ],
+          "say": "space_10_3",
+          "note": "Ivy. Two forks. She waved.",
+          "thanks": "It came round again. I think it saw us."
+        }
+      ]
+    }
+  }
+}

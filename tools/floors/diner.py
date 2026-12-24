@@ -32,16 +32,16 @@ rooms = [
     room("forecourt", [-2.6, 1.3, 5, 15], ASPHALT, SKY, OPEN),
     room("projection", [-15.5, 11.4, -11.4, 15], "reststop_concrete", CEILING, 3.1),
     room("snack_bar", [-11.4, 11.4, -7.5, 15], CHECKER, CEILING, 3.1),
-    room("dining", [5, -3, 12.4, 15], CHECKER, CEILING),
+    room("dining", [5, -3, 12.4, 15], CHECKER, "diner_signs_tin"),
     room("juke_room", [5, -15, 12.4, -3], "maple", CEILING),
     room("kitchen", [12.4, 1, 20, 15], TILE, CEILING),
     room("store_room", [12.4, -5, 16.8, 1], TILE, CEILING),
     room("walk_in", [16.8, -5, 20, 1], TILE, CEILING, 2.6),
     room("office", [12.4, -11, 20, -5], "school_floor_room", CEILING),
-    room("restroom", [12.4, -15, 20, -11], TILE, CEILING),
+    room("restroom", [12.4, -15, 20, -11], "diner_signs_floor", CEILING),
 ]
 walls = [
-    *tall(wall("sky_west", [-20, -15], [-20, 15], SKY), wall("sky_north", [-20, -15], [5, -15], SKY), wall("sky_south", [-20, 15], [5, 15], SKY)),
+    *tall(wall("sky_west", [-20, -15], [-20, 15], SKY), wall("sky_north", [-20, -15], [5, -15], SKY), wall("sky_south", [-20, 15], [5, 15], SKY, [pane("crack", 14.8, 0.45, 0.5, 1.1)])), # The hole is behind the fence's loose board.
     # The elevator is inside the foot of the sign tower.
     *tall(wall("tower_south", [-2.6, 1.3], [2.6, 1.3], TURQUOISE, [gap("elevator", 2.6, 1.2, 2.2)]), wall("tower_west", [-2.6, -3], [-2.6, 1.3], TURQUOISE),
           wall("tower_east", [2.6, -3], [2.6, 1.3], TURQUOISE), wall("tower_north", [-2.6, -3], [2.6, -3], TURQUOISE)),
@@ -51,14 +51,14 @@ walls = [
     wall("outside_south", [5, 15], [20, 15], WALL, thickness=0.3),
     wall("outside_east", [20, -15], [20, 15], WALL, [pane("kitchen_a", 19.6, 2.2, 1.2, 1.4), pane("kitchen_b", 25.6, 2.2, 1.2, 1.4), pane("office", 7.0, 2.4)], thickness=0.3),
     wall("dining_north", [5, -3], [12.4, -3], WALL, [gap("way", 3.2, 2.4, 2.4)]),
-    wall("back_wall", [12.4, -15], [12.4, 15], WALL, [door("restroom", 2.0), door("office", 7.0), door("store", 14.0), pane("pass", 23.5, 2.2, 1.12, 0.62), door("kitchen", 28.7)]),
+    wall("back_wall", [12.4, -15], [12.4, 15], WALL, [door("restroom", 2.0), door("office", 7.0), door("store", 14.0), {**gap("pass", 23.5, 2.2, 0.62), "sill": 1.12}, door("kitchen", 28.7)]),
     wall("kitchen_north", [12.4, 1], [20, 1], TILE, [door("store", 1.8)]),
     wall("office_south", [12.4, -5], [20, -5], WALL, [door("store", 1.8)]),
     wall("office_north", [12.4, -11], [20, -11], WALL),
     wall("walk_in_front", [16.8, -5], [16.8, 1], STEEL, [door("way", 3.0, 1.0)]),
     # The block at the back of the lot.
     wall("booth_front", [-15.5, 11.4], [-7.5, 11.4], CREAM, [pane("port_a", 1.7, 0.5, 1.75, 0.45), pane("port_b", 2.9, 0.5, 1.75, 0.45)]
-         + [pane("hatch", 6.05, 2.4, 1.05, 1.1)], height=3.3),
+         + [{**pane("hatch", 6.05, 2.4, 1.05, 1.1), "kind": "gap"}], height=3.3),
     wall("booth_back", [-15.5, 15], [-7.5, 15], CREAM, height=3.3),
     wall("booth_west", [-15.5, 11.4], [-15.5, 15], CREAM, [door("way", 2.4)], height=3.3),
     wall("booth_east", [-7.5, 11.4], [-7.5, 15], CREAM, [door("way", 2.4)], height=3.3),

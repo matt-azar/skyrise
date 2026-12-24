@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 73a33414b5b9d66fbe8b3f90238a1f3d as e513ab8329cb0017ab088f742437f2f2
+
+[ext_resource type="Script" path="res://game/props/diner/counter_gumballs.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.28, 1.2, 0.28)
+
+[node name="DinerCounterGumballs" type="StaticBody3D" unique_id=220792829]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("box_1")

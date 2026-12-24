@@ -1,0 +1,13 @@
+{
+  "ivy": {"name": "the tag", "style": "typed", "size": [0.12, 0.08], "paper": "e2c692", "pages": [[
+    {"hand": "IVY", "center": true, "points": 130}, {"hand": "Cherry. Paid thru 1999.", "center": true, "points": 72}, {"hand": "Always two forks. M.T.", "center": true, "points": 62, "color": "a02028"}
+  ]]},
+  "till": {"name": "the note in the till", "style": "note", "size": [0.09, 0.09], "pages": [[
+    {"hand": "Dot,", "points": 84}, {"hand": "I took 40¢ for film. Going to photograph the thing.", "points": 76}, {"hand": "Back before the coffee is cold.", "points": 76}, {"hand": "Mel", "points": 84}
+  ]]},
+  "spike": {"name": "the old checks", "style": "typed", "size": [0.09, 0.14], "paper": "dfe9d3", "pages": [
+    [{"title": "Guest Check", "center": true}, {"small": "Stool 2, 9:40 PM", "center": true}, {"line": true}, {"hand": "coffee  10", "points": 64}, {"hand": "sinker  5", "points": 64}, {"hand": "coffee  0", "points": 64}, {"hand": "coffee  0", "points": 64}, {"hand": "coffee  0", "points": 64}, {"line": true}, {"hand": "Waiting for somebody. Didn't say who.", "points": 58, "color": "a02028"}],
+    [{"title": "Guest Check", "center": true}, {"small": "Booth 4, 10:02 PM", "center": true}, {"line": true}, {"hand": "2 cherry comets  30", "points": 64}, {"hand": "1 fries, 2 ways  20", "points": 64}, {"line": true}, {"hand": "First date. He counted his change twice. No charge for the fries.", "points": 58, "color": "a02028"}],
+    [{"title": "Guest Check", "center": true}, {"small": "Everybody, 10:26 PM", "center": true}, {"line": true}, {"hand": "It is on the radio!", "points": 72}, {"hand": "It beeps.", "points": 72}, {"line": true}, {"hand": "On the house. Come and look.", "points": 66, "color": "a02028"}]
+  ]}
+}

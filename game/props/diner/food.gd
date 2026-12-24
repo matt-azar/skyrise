@@ -6,7 +6,7 @@ const COOKED: Array[String] = ["grill", "fryer"]
 
 
 static func is_drink(item: String) -> bool:
-	return String(Diner.item(item).get("from", "")) in ["fountain", "coffee"] and item not in ["banana_split", "sundae"]
+	return item == "house_mix" or String(Diner.item(item).get("from", "")) in ["fountain", "coffee"] and item not in ["banana_split", "sundae"]
 
 
 static func draw(root: Node3D, data: Dictionary) -> void:

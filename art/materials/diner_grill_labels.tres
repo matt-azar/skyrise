@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/diner/grill_labels.png" id="1"]
+
+[resource]
+resource_name = "diner_grill_labels"
+albedo_texture = ExtResource("1")
+roughness = 0.42
+metallic_specular = 0.6
+texture_filter = 5

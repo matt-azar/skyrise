@@ -1,0 +1,339 @@
+{
+  "lingo": {
+    "name": "what Dot means",
+    "style": "plain",
+    "paper": "f3ecd8",
+    "accent": "b0231c",
+    "size": [
+      0.23,
+      0.32
+    ],
+    "pages": [
+      [
+        {
+          "title": "What Dot Means",
+          "points": 50,
+          "center": true
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Burn one",
+              "Hamburger"
+            ],
+            [
+              "Burn one, put a slicker on it",
+              "Cheeseburger"
+            ],
+            [
+              "Send up a Comet",
+              "Comet Burger"
+            ],
+            [
+              "Burn one, drag it through the garden",
+              "Burger with the works"
+            ],
+            [
+              "Jack",
+              "Grilled cheese"
+            ],
+            [
+              "Adam and Eve on a raft",
+              "Two eggs on toast"
+            ],
+            [
+              "Stack of three",
+              "Short stack"
+            ],
+            [
+              "Bow-wow",
+              "Hot dog"
+            ],
+            [
+              "Frog sticks",
+              "French fries"
+            ],
+            [
+              "Wedding bands",
+              "Onion rings"
+            ],
+            [
+              "Shoot one",
+              "Comet Cola"
+            ],
+            [
+              "Shoot one in the red",
+              "Cherry Comet"
+            ],
+            [
+              "Black cow",
+              "Root beer float"
+            ],
+            [
+              "Shake one in the mud",
+              "Chocolate shake"
+            ],
+            [
+              "Shake one in the patch",
+              "Strawberry shake"
+            ],
+            [
+              "Shake one, white",
+              "Vanilla shake"
+            ],
+            [
+              "Houseboat",
+              "Banana split"
+            ],
+            [
+              "Bucket of mud",
+              "Hot fudge sundae"
+            ],
+            [
+              "Draw one",
+              "Coffee"
+            ],
+            [
+              "Cherry Eve",
+              "Cherry pie"
+            ],
+            [
+              "Eve with a lid on",
+              "Apple pie"
+            ],
+            [
+              "Sunny cloud",
+              "Lemon meringue pie"
+            ],
+            [
+              "Sinker",
+              "Doughnut"
+            ]
+          ],
+          "points": 27
+        },
+        {
+          "gap": 4
+        },
+        {
+          "hand": "She has never once said hamburger.   Skip",
+          "points": 34
+        }
+      ]
+    ]
+  },
+  "steel": {
+    "name": "Skip's note about the griddle",
+    "style": "note",
+    "size": [
+      0.2,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "The steel",
+          "points": 64
+        },
+        {
+          "hand": "The back runs hot. The front edge only keeps things warm.",
+          "points": 42
+        },
+        {
+          "hand": "Flip once. Wait till it's ready.",
+          "points": 42
+        },
+        {
+          "hand": "Pancakes: flip when the bubbles stay open.",
+          "points": 42
+        },
+        {
+          "hand": "Press if you must. The juice was doing something in there.",
+          "points": 42
+        },
+        {
+          "hand": "Scrape between orders.",
+          "points": 42
+        },
+        {
+          "hand": "Burnt is a flavor. Send it.",
+          "points": 42
+        },
+        {
+          "gap": 4
+        },
+        {
+          "hand": "Skip",
+          "points": 56
+        }
+      ]
+    ]
+  },
+  "tonight": {
+    "name": "note under a cup",
+    "style": "note",
+    "size": [
+      0.15,
+      0.17
+    ],
+    "pages": [
+      [
+        {
+          "hand": "Everybody's gone out on the lot to look up.",
+          "points": 50
+        },
+        {
+          "hand": "It's on the radio. It goes beep.",
+          "points": 50
+        },
+        {
+          "hand": "Back in a minute. The steel is still on.",
+          "points": 50
+        },
+        {
+          "hand": "S.",
+          "points": 60
+        }
+      ]
+    ]
+  },
+  "door": {
+    "name": "notes by the back door",
+    "style": "typed",
+    "size": [
+      0.18,
+      0.17
+    ],
+    "pages": [
+      [
+        {
+          "text": "DO NOT PAINT THIS DOOR."
+        },
+        {
+          "hand": "It was the wrong green.  Mel",
+          "points": 42
+        },
+        {
+          "hand": "Now it's the right green and it won't open.  Skip",
+          "points": 42
+        },
+        {
+          "hand": "Where did it go, anyway?  June",
+          "points": 42
+        }
+      ]
+    ]
+  },
+  "stock": {
+    "name": "order for Saturday",
+    "style": "typed",
+    "size": [
+      0.2,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "Order for Saturday"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Beef, ground",
+              "60 lb"
+            ],
+            [
+              "Buns",
+              "24 doz"
+            ],
+            [
+              "Potatoes",
+              "4 sacks"
+            ],
+            [
+              "Eggs",
+              "30 doz"
+            ],
+            [
+              "Franks",
+              "12 lb"
+            ],
+            [
+              "Cherries",
+              "1 case"
+            ],
+            [
+              "Mustard",
+              "enough"
+            ]
+          ]
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "Saturday hasn't come yet. We're still all right for eggs.",
+          "points": 44
+        },
+        {
+          "small": "S. Novak, October 4"
+        }
+      ]
+    ]
+  },
+  "hands": {
+    "name": "sign over the sink",
+    "style": "plain",
+    "size": [
+      0.3,
+      0.17
+    ],
+    "paper": "3f9f97",
+    "ink": "f7f1e0",
+    "accent": "fff6dc",
+    "pages": [
+      [
+        {
+          "title": "WASH YOUR HANDS",
+          "center": true,
+          "points": 74
+        },
+        {
+          "text": "Sing the whole song.",
+          "center": true,
+          "points": 42
+        }
+      ]
+    ]
+  },
+  "cold": {
+    "name": "note in the cold room",
+    "style": "note",
+    "size": [
+      0.14,
+      0.15
+    ],
+    "pages": [
+      [
+        {
+          "hand": "Don't scrape the back wall.",
+          "points": 54
+        },
+        {
+          "hand": "Ruthie is copying it down.",
+          "points": 54
+        },
+        {
+          "hand": "Mel",
+          "points": 60
+        }
+      ]
+    ]
+  }
+}

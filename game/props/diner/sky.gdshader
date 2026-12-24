@@ -5,6 +5,7 @@ render_mode unshaded, fog_disabled;
 
 uniform vec3 satellite = vec3(0.0, -1.0, 0.0); // Which way it is. Moved by DinerMoonwatch.
 uniform float satellite_light = 0.0;
+uniform float starlight = 1.0; // 0 with the stars switched off, more than 1 when they come out. Faded by DinerMoonwatch.
 
 varying vec3 world;
 
@@ -44,10 +45,14 @@ void fragment() {
 	color += vec3(0.16, 0.075, 0.05) * exp(-max(up, 0.0) * 13.0) * (0.45 + 0.55 * cos(around - 1.2)); // The town, past the hill.
 	float band = value(way.xz * 3.0 + way.y) * value(way.xy * 7.0 + 4.0);
 	float milky = smoothstep(0.34, 0.0, abs(dot(way, normalize(vec3(0.75, 0.25, 0.5))))) * band;
-	color += vec3(0.05, 0.055, 0.075) * milky;
+	float more = clamp(starlight - 1.0, 0.0, 1.0);
+	color += vec3(0.05, 0.055, 0.075) * milky * min(starlight, 3.0);
 	float clear = smoothstep(0.03, 0.25, up);
 	float tremble = 0.85 + 0.15 * sin(TIME * 3.0 + around * 90.0 + up * 70.0);
-	color += vec3(0.85, 0.9, 1.0) * (stars(way, 26.0, 0.16) + stars(way, 60.0, 0.10) * 0.45) * clear * tremble;
+	color += vec3(0.85, 0.9, 1.0) * (stars(way, 26.0, 0.16) + stars(way, 60.0, 0.10 + 0.14 * more) * (0.45 + 0.3 * more)) * clear * tremble * starlight;
+	// With the stars out, the boards the night is painted on can just be made out.
+	vec2 board = abs(fract(world.xz / vec2(2.4, 1.2)) - 0.5);
+	color += vec3(0.012, 0.014, 0.018) * (1.0 - min(starlight, 1.0)) * step(0.494, max(board.x, board.y)) * step(0.35, up);
 	// A moon four days short of full.
 	vec3 moon = normalize(vec3(-0.72, 0.42, 0.62));
 	float close = acos(clamp(dot(way, moon), -1.0, 1.0));
