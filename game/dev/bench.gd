@@ -5,6 +5,10 @@ extends Node
 const WARM_UP_SECONDS := 2.0
 
 var _camera := Camera3D.new()
+# When this frame's drawing began and ended, and the next one's first physics step began.
+var _drawing := 0
+var _drawn := 0
+var _physics := 0
 var _game: Game
 
 
@@ -21,6 +25,11 @@ func _ready() -> void:
 	_camera.fov = 75.0
 	add_child(_camera)
 	_camera.make_current()
+	RenderingServer.frame_pre_draw.connect(func() -> void: _drawing = Time.get_ticks_usec())
+	RenderingServer.frame_post_draw.connect(func() -> void: _drawn = Time.get_ticks_usec())
+	get_tree().physics_frame.connect(func() -> void:
+		if _physics == 0:
+			_physics = Time.get_ticks_usec())
 	var results: Array[Dictionary] = []
 	for route: Dictionary in Building.read_json("res://data/views.json").routes:
 		if Args.value("route") not in String(route.name):
@@ -64,12 +73,12 @@ func _fly(route: Dictionary, screen: RID) -> Dictionary:
 		station.leave()
 	var times: PackedFloat64Array = frames.times
 	var gpu: PackedFloat64Array = frames.gpu
-	# Where the longest frames were, and how much of each was scripts, to find their cause.
+	# Where the longest frames were, and what each spent its time on, to find their cause.
 	var order: Array = range(times.size())
 	order.sort_custom(func(a: int, b: int) -> bool: return times[a] > times[b])
 	var worst: Array[String] = []
 	for i: int in order.slice(0, 8):
-		worst.append("%.1f ms, %.1f in scripts, %.1f on the card, at %s" % [times[i], frames.scripts[i], gpu[i], frames.places[i]])
+		worst.append("%.1f ms, %s, %.1f on the card, at %s" % [times[i], frames.parts[i], gpu[i], frames.places[i]])
 	var total := 0.0
 	for time: float in times:
 		total += time
@@ -108,7 +117,7 @@ static func sit(game: Game, route: Dictionary) -> ActivityStation:
 func _pass(route: Dictionary, seconds: float, screen: RID, station: ActivityStation) -> Dictionary:
 	var times := PackedFloat64Array()
 	var gpu := PackedFloat64Array()
-	var scripts := PackedFloat64Array()
+	var parts := PackedStringArray()
 	var places := PackedStringArray()
 	var path: Array = route.path
 	var up := Building.elevation(int(route.level))
@@ -124,12 +133,19 @@ func _pass(route: Dictionary, seconds: float, screen: RID, station: ActivityStat
 		_camera.rotation.y = lerp_angle(deg_to_rad(from[3]), deg_to_rad(to[3]), between)
 		if station != null:
 			_camera.global_transform = station.view.global_transform
+		_drawing = 0
+		_drawn = 0
+		_physics = 0
 		await get_tree().process_frame
 		var now := Time.get_ticks_usec()
+		# Performance.TIME_PROCESS won't do here: it includes drawing, and is the longest of the last second.
+		parts.append("%.1f in scripts, %.1f in physics, %.1f in drawing" % [
+				(_drawing - last) / 1000.0 if _drawing > 0 else 0.0,
+				(now - _physics) / 1000.0 if _physics > 0 else 0.0,
+				(_drawn - _drawing) / 1000.0 if _drawn > 0 else 0.0])
 		times.append((now - last) / 1000.0)
 		gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(screen))
-		scripts.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 		places.append("%.1f s, [%.1f, %.1f, %.1f]" % [(last - start) / 1000000.0,
 				_camera.position.x, _camera.position.y - up, _camera.position.z])
 		last = now
-	return {"times": times, "gpu": gpu, "scripts": scripts, "places": places}
+	return {"times": times, "gpu": gpu, "parts": parts, "places": places}
