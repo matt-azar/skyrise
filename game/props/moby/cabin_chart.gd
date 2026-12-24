@@ -122,7 +122,7 @@ func _put_down_tools() -> void:
 
 
 func capture() -> Dictionary:
-	return {"stage": DONE if stage == WALK else stage, "pricked": sheet.pricked, "ruled": _ruled}
+	return {"stage": DONE if stage == WALK else stage, "pricked": sheet.pricked, "ruled": _ruled.duplicate()}
 
 
 func restore(state: Dictionary) -> void:

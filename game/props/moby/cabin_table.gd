@@ -208,7 +208,7 @@ func _show() -> void:
 
 
 func capture() -> Dictionary:
-	return {"sitting": sitting, "eaten": eaten}
+	return {"sitting": sitting, "eaten": eaten.duplicate()}
 
 
 func restore(state: Dictionary) -> void:

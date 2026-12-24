@@ -26,7 +26,7 @@ func _ready() -> void:
 			_home())
 	_back.enabled = false
 	MobyCabinKit.behind_back(self, 5.0, Vector3(0, 0.9, 0.1), func() -> void:
-		if _out and not Hands.has(self, "moby_leg"):
+		if _out and MobyCabinKit.may_go_home(self, "moby_leg"):
 			_home())
 
 

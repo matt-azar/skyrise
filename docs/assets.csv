@@ -1799,3 +1799,9 @@ art/models/treasure_chest/,treasure_chest,https://polyhaven.com/a/treasure_chest
 art/models/jug_01/,jug_01,https://polyhaven.com/a/jug_01,Kuutti Siitonen,CC0
 art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
 data/moby_dick/book.json,"Moby-Dick; or, The Whale, complete, converted by tools/moby/book.py",https://www.gutenberg.org/ebooks/2701,Herman Melville,Public domain (published 1851)
+art/textures/moby_cabin/chart.jpg,"A world chart of currents and whale grounds, drawn by tools/assets/moby_cabin_chart.py from Natural Earth's coasts",Made for Skyrise from https://www.naturalearthdata.com/ (public domain),Skyrise,Own work
+art/textures/moby_cabin/chart_wrinkles.png,"The chart's folds, made by tools/assets/moby_cabin_chart.py",Made for Skyrise,Skyrise,Own work
+art/textures/moby_cabin/,"Whale stamps, tooled leather and floorcloth, drawn by tools/assets/moby_cabin.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_cabin_*.ogg,"The cabin's, mess's and mates' rooms' sounds, made by tools/audio/moby_cabin.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_cabin_window.ogg,"Wind at an open stern window, made by tools/audio/moby_cabin.py",Made for Skyrise,Skyrise,Own work
+art/voices/moby_cabin/,Synthetic speech by tools/audio/voices.py,Made for Skyrise with Kokoro-82M (Apache 2.0),Skyrise,Own work

@@ -26,7 +26,7 @@ func _ready() -> void:
 	_rack.enabled = false
 	MobyCabinKit.behind_back(self, 4.0, SPOT + Vector3(0, 0.7, 0), func() -> void:
 		# Left lying anywhere, or carried off the floor, it finds its way home.
-		if taken and not Hands.has(self, "moby_musket"):
+		if taken and MobyCabinKit.may_go_home(self, "moby_musket"):
 			_back(false))
 
 

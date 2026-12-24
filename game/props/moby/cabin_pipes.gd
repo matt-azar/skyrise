@@ -24,6 +24,7 @@ func _ready() -> void:
 		var pipe := pivot(RACK + Vector3((i - (COUNT - 1) / 2.0) * GAP, 0, 0))
 		part(HotelParts.shared("moby_stubb_pipe", _build), Vector3.ZERO, pipe)
 		var ember := cylinder(0.0105, 0.004, Vector3(0, 0.024, 0.02), "#e0641e g2.2", pipe)
+		pipe.scale = Vector3.ONE * 1.35
 		_pipes.append(pipe)
 		_embers.append(ember)
 	_smoke = MobyCabinKit.smoke(self, RACK)

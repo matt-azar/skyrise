@@ -1,9 +1,8 @@
 [gd_scene format=4]
-; built from 73a055cc76f2290bc7a1a5fd19143568 as d200fc0c4a434dae10e53d2f1046f9c9
+; built from 8e7789f67be3800f5fde7ae162f8c7f2 as fc439f4e51f1aac2f024e3adfab979a0
 
 [ext_resource type="Material" path="res://art/materials/moby_beam_loose.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/moby_white.tres" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/moby/cabin_opens.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_417269c231"]
 resource_name = "#cfc7b2 r0.3"
@@ -86,8 +85,6 @@ size = Vector3(0.66, 0.04, 0.4)
 size = Vector3(0.66, 0.8, 0.4)
 
 [node name="MobyCabinFlasksDrawers" type="StaticBody3D" unique_id=1795958628]
-script = ExtResource("ext_3")
-lines = PackedStringArray()
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

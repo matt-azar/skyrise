@@ -29,7 +29,7 @@ func _ready() -> void:
 			Captions.say(self, "“The fire hissed in the waves.” It hisses every time."))
 	_throw.enabled = false
 	MobyCabinKit.behind_back(self, 5.0, Vector3(0, SURFACE, 0), func() -> void:
-		if _out and not Hands.has(self, "moby_ahab_pipe"):
+		if _out and MobyCabinKit.may_go_home(self, "moby_ahab_pipe"):
 			_return())
 
 

@@ -92,3 +92,17 @@ static func behind_back(prop: Node3D, seconds: float, at: Vector3, action: Calla
 			action.call())
 	prop.add_child(timer)
 	return timer
+
+
+## True once a thing taken from its place may be found there again: nobody holds
+## it, and wherever it was put down, nobody sees it go.
+static func may_go_home(prop: Node3D, id: String) -> bool:
+	if Hands.has(prop, id):
+		return false
+	var floors := FloorManager.containing(prop)
+	for node: Node in floors.floor_root.get_children():
+		if node is Hands.Dropped and (node as Hands.Dropped).item.id == StringName(id):
+			if Pequod.of(prop).is_watched((node as Hands.Dropped).global_position):
+				return false
+			node.queue_free()
+	return true

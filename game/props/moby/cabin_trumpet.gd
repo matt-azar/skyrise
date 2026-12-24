@@ -26,7 +26,7 @@ func _ready() -> void:
 			_home())
 	_hang.enabled = false
 	MobyCabinKit.behind_back(self, 5.0, HOOK, func() -> void:
-		if _gone and not Hands.has(self, "moby_trumpet"):
+		if _gone and MobyCabinKit.may_go_home(self, "moby_trumpet"):
 			_home())
 
 

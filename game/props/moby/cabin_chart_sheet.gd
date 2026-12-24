@@ -12,7 +12,7 @@ const NORTH := 72.0
 
 const PENCIL := Color("2b2622")
 const RED := Color("8a2a1e") ## The captain's own pricks.
-const SLIP := Rect2(76, 886, 1010, 168)
+const SLIP := Rect2(70, 884, 890, 174)
 
 var sightings: Array = []
 var months: Array = []
@@ -141,5 +141,5 @@ func _draw_slip(hand: Font) -> void:
 	if month > 0:
 		for i: int in 12:
 			var here := i + 1 == month
-			draw_string(hand, Vector2(26 + i * 80, 146), String(months[i]).left(3), HORIZONTAL_ALIGNMENT_LEFT, -1, 40 if here else 30, RED if here else Color(PENCIL, 0.55))
+			draw_string(hand, Vector2(24 + i * 71, 150), String(months[i]).left(3), HORIZONTAL_ALIGNMENT_LEFT, -1, 37 if here else 27, RED if here else Color(PENCIL, 0.55))
 	draw_set_transform(Vector2.ZERO)

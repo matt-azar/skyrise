@@ -74,14 +74,16 @@ func _hammock() -> Array:
 	for i: int in 30:
 		var t := i / 29.0
 		twist.append(Vector3(-head * lerpf(-0.12, x - 0.16, t), top - 0.09 + 0.045 * sin(t * 13.0), 0.19 * sin(t * 8.0 + 0.5)))
-	parts.append(HotelParts.tube(twist, 0.062, "#56362e r0.95"))
+	parts.append(HotelParts.tube(twist, 0.055, "#4d5560 r0.95"))
 	var sheet: Array[Vector3] = []
 	for i: int in 26:
 		var t := i / 25.0
 		sheet.append(Vector3(-head * lerpf(0.1, x - 0.1, t), top - 0.1 + 0.05 * cos(t * 11.0), 0.2 * cos(t * 9.0)))
 	parts.append(HotelParts.tube(sheet, 0.045, "#cabfa5 r0.95"))
+	for i: int in 3: # What is left of it lies in heaps
+		parts.append(HotelParts.turned(HotelParts.box(0.46, 0.07, 0.42, -head * (0.05 + 0.26 * i), top - 0.165 + 0.012 * i, 0.05 * (i - 1), ["#4d5560 r0.95", "#cabfa5 r0.95", "#454d58 r0.95"][i], 0.034), Vector3(4 * (i - 1), 25 * i - 20, 5)))
 	for t: float in [0.3, 0.72]:
-		parts.append([Shapes.sphere(Vector3(0.2, 0.15, 0.17), Blocks.material("#56362e r0.95"), 12), Transform3D(Basis.IDENTITY, Vector3(-head * lerpf(-0.12, x - 0.16, t), top - 0.05, 0.19 * sin(t * 8.0 + 0.5)))])
+		parts.append([Shapes.sphere(Vector3(0.17, 0.12, 0.15), Blocks.material("#4d5560 r0.95"), 12), Transform3D(Basis.IDENTITY, Vector3(-head * lerpf(-0.12, x - 0.16, t), top - 0.05, 0.19 * sin(t * 8.0 + 0.5)))])
 	return parts
 
 

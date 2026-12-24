@@ -1,9 +1,8 @@
 [gd_scene format=4]
-; built from f762a914fa61228d7f435cb55e3a72b2 as 9a5d66d5029111ef981e99f9ad769bb9
+; built from e5d09c6591b5befdbf56084301475e32 as a01511775abee9aefdfad80e6895957f
 
 [ext_resource type="Material" path="res://art/materials/moby_beam_loose.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/moby_white.tres" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/moby/cabin_opens.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_aab96c8c79"]
 resource_name = "#7d7f80 r0.45 m0.8"
@@ -119,8 +118,6 @@ size = Vector3(0.6, 0.03, 0.4)
 size = Vector3(0.6, 0.84, 0.4)
 
 [node name="MobyCabinLocker" type="StaticBody3D" unique_id=152183400]
-script = ExtResource("ext_3")
-lines = PackedStringArray()
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
