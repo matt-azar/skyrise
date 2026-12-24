@@ -59,9 +59,11 @@ Ivy appears at most once on each storey, in the same writing as the names around
 | `kept` | shell | `{"id"}`, a duty was ticked |
 | `organ_note` | organ | `{"note", "down"}`, a key on the great organ, by midi number. Sent for the player and for pieces that play themselves |
 | `organ_piece` | organ | `{"id", "playing"}` |
-| `organ_quiet` | organ | `{"notes": [...]}`, the last notes played, a few seconds after the player stops with the nameless stop drawn |
+| `organ_quiet` | organ | `{"notes": [...]}`, the last notes played, 12 seconds after the player stops with the nameless stop drawn |
+| `organ_swell` | organ | `{"open"}`, how far the swell shutters stand open |
 | `wind` | pipes | `{"on": bool}`, the blower. Without it the bellows can be pumped by hand |
 | `rang` | bells | `{"bell"}`, 1 (treble) to 8 (tenor) |
+| `bells_home` | bells | the last change was rung, which completes the peal |
 | `hour` | bells | `{"hour"}`, the clock strikes |
 | `sung` | choir | `{"piece"}`, the choir finished |
 | `window` | glass | the player's own window was put in |
@@ -91,7 +93,7 @@ Each has one owner file, `tools/floors/cathedral_<area>.py`.
 
 | Area | Where | Duties | What it holds |
 |---|---|---|---|
-| `organ` | `organ_loft`, east of x -17.4 | `organ` | **The main activity.** The console: three manuals, pedals, about thirty drawknobs that each sound like themselves, couplers, combination pistons, swell and crescendo pedals, a mirror. The sound engine. Pieces that play themselves with the keys and stops moving, and pieces to learn with the next keys lit. A recorder for what the player plays. Quill's books and notes |
+| `organ` | `organ_loft`, east of x -17.4 | `organ` | **The main activity.** The console: three manuals, pedals, 41 drawknobs that each sound like themselves, couplers, combination pistons, swell and crescendo pedals, a mirror. The sound engine. Pieces that play themselves with the keys and stops moving, and pieces to learn with the next keys lit. A recorder for what the player plays. Quill's books and notes |
 | `pipes` | `organ_loft` west of x -17.4, both chambers, `organ_workshop`, `engine_room` | `wind`, `tune` | The organ's case and pipes, up to the vault around the rose window, the smaller case on the loft's front, ranks to walk among, swell shutters, trackers that move with the notes. The blower and hand bellows. The builder's workshop: voice a pipe, tune one, cast metal |
 | `nave` | `narthex`, `nave` | `candle`, `labyrinth`, `font` | West doors, font, pews with hymnals and hassocks that work, pulpit, hymn boards, the labyrinth in the floor, votive candles, guide stand, the round book by the elevator, chandeliers |
 | `choir` | `choir` and the nave from x 1.9 | `evensong`, `altar` | Stalls with carved tip-up seats, an open screen, the great candle stand, high altar and sanctuary lamp. Conducting the choir at evensong, voice by voice |
@@ -102,6 +104,7 @@ Each has one owner file, `tools/floors/cathedral_<area>.py`.
 | `glass` | `glass_loft`, every window, `south_gallery` | `window` | All the painted glass, its colored light on the floors, and the glazier's workshop, where the player designs a window that is put in |
 | `school` | `song_school`, `library`, both passages, `north_gallery` | `handbells`, `scribe` | Singing school and music library, handbells, the scriptorium and chained books, a model of the cathedral, a whispering gallery that carries real sounds from one end to the other |
 | `roof` | `roof_walk`, `attic`, `transept_attic`, `lodge` | `carving` | Gargoyles, buttresses, the roof's timbers over the vault, a crane wheel, the masons' lodge and tracing floor, a stone to carve and put up |
+| `bible` | the nave at x 0.58, z 6.35 | | The whole King James Bible on an eagle lectern, with places to keep and a card of lessons |
 
 ## Building an area
 

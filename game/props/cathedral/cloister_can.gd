@@ -34,7 +34,7 @@ func _used(player: Player) -> void:
 	if Hands.has(self, ID):
 		Hands.of(player).discard()
 		_here.show()
-		sound("metal_clink" if ResourceLoader.exists("res://art/sounds/metal_clink.ogg") else "clink", Vector3.ZERO, -14.0, 0.6)
+		sound("clink", Vector3.ZERO, -14.0, 0.6)
 	elif _here.visible:
 		_here.hide()
 		var can := make()

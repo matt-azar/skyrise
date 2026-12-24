@@ -292,6 +292,17 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
 - `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
 
+## Cathedral
+
+- Levels 75 to 79, floor `cathedral`. Read `docs/cathedral.md` before changing it: it has the look, story, plan, areas and the news between them.
+- `python3 tools/floors/cathedral.py` lays out the shell and puts in `tools/floors/cathedral_<area>.py`: `organ`, `pipes`, `nave`, `choir`, `transept`, `cloister`, `crypt`, `bells`, `glass`, `school`, `roof` and `bible`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/cathedral/` and start with their area.
+- `Cathedral.of(node)` holds `memory`, `tell` and `news`. `Cathedral.keep(self, "candle")` ticks a duty from `ROUND`, and lights a candle at the crossing.
+- The stonework is cut by `tools/cathedral/stone.py`, with `tools/cathedral/mesh.py`. `cathedral_*` materials are fixed to the world; anything that moves uses the one ending in `_loose`.
+- The organ's pipes are made by `tools/audio/cathedral_organ.py` (`--check` measures them), its pieces by `tools/cathedral/organ_music.py` and its printed book by `organ_pages.py`.
+- Windows are painted by `tools/cathedral/glass_windows.py`. Then run `glass_workshop.py light` and `tools/assets/compress.py art/pictures/cathedral_glass`, and set `shop/easel_kept.png.import` back to uncompressed without mipmaps.
+- The choir's stalls and desk are also listed in `PLACES` in `choir_desk.gd`.
+- The Bible's text comes from `tools/cathedral/bible_text.py`. It opens in the library's reader, `game/props/lib/`. When that sets pages differently, raise `LibPages.VERSION` and run `tools/cathedral/bible_pages.gd`.
+
 ## Security cameras
 
 - Every floor's cameras are in `data/cameras/<floor>.json` (`data/schema/cameras.schema.json`), at most one for each room, high in a corner. `Cctv` hangs them when the floor loads, so they need no `scripts/generate` and no bake. Leave bathrooms and changing rooms out.
