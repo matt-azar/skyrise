@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 79853bd09815be914690f6ca28d21ac8 as b96c9696dd9f179e95e5af597c9c0cfc
+
+[ext_resource type="Script" path="res://game/props/basement/plant/punch_clock.gd" id="ext_1"]
+
+[node name="PlantPunchClock" type="StaticBody3D" unique_id=1264380701]
+script = ExtResource("ext_1")

@@ -37,6 +37,7 @@ func _ready() -> void:
 				func(_player: Player) -> void: Captions.say(self, GreenhousePlantLabels.text(kind, number)))
 		add_child(touch)
 		Blocks.add_shape(touch, "Shape", Vector3(0.25, 0.26, 0.24), at + Vector3.UP * 0.135)
+		await FloorManager.breathe(self)
 	if not _made.has(which):
 		_made[which] = b.finish(0.3, true)
 	part(_made[which], Vector3.ZERO)

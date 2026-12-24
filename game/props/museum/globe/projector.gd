@@ -156,7 +156,7 @@ func restore(state: Dictionary) -> void:
 	figures = state.get("figures", false)
 	moment = state.get("moment", moment)
 	if state.get("on", false):
-		switch.call_deferred(true)
+		FloorManager.when_complete(switch.bind(true))
 
 
 func _turn_sky() -> void:
@@ -234,7 +234,7 @@ func _make_head() -> void:
 			tools[material] = SurfaceTool.new()
 			tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[material].set_material(Blocks.material(material))
-		tools[material].append_from(mesh, 0, at)
+		tools[material].append_from(Shapes.loose(mesh), 0, at)
 	var lens := Shapes.sphere(Vector3.ONE * 0.034, null, 8)
 	for end: float in [-1.0, 1.0]:
 		var at := Vector3(0, 0.33 * end, 0)
@@ -244,7 +244,7 @@ func _make_head() -> void:
 			var around := i * 2.39996
 			var way := Vector3(sqrt(1.0 - up * up) * cos(around), up, sqrt(1.0 - up * up) * sin(around))
 			if way.y * end > -0.8:
-				dots.append_from(lens, 0, Transform3D(Basis.IDENTITY, at + way * 0.196))
+				dots.append_from(Shapes.loose(lens), 0, Transform3D(Basis.IDENTITY, at + way * 0.196))
 	for i: int in 8:
 		var angle := TAU * i / 8.0
 		add.call("museum_brass", Shapes.tube(PackedVector3Array([Vector3(cos(angle) * 0.11, -0.2, sin(angle) * 0.11),

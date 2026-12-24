@@ -36,7 +36,7 @@ func _ready() -> void:
 	town.news.connect(func(what: StringName, _about: Dictionary) -> void:
 		if what == &"odd":
 			show_things())
-	_after_restore.call_deferred()
+	FloorManager.when_complete(_after_restore)
 
 
 func _after_restore() -> void:

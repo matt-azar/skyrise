@@ -85,7 +85,7 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	_scrape = loop("loop_greenhouse_rake", MIDDLE, -60.0)
 	set_process(false)
-	_while_away.call_deferred() # After the saved sand is back.
+	FloorManager.when_complete(_while_away) # After the saved sand is back.
 
 
 func capture() -> Dictionary:

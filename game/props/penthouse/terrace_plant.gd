@@ -11,6 +11,10 @@ extends Node3D
 @export var west := 0.0
 
 
+func prepare() -> void: # See FloorManager._read.
+	PenthouseGreens.grow(kind, seed_number, wind)
+
+
 func _ready() -> void:
 	var plant := MeshInstance3D.new()
 	plant.mesh = PenthouseGreens.grow(kind, seed_number, wind)
@@ -24,7 +28,7 @@ func _ready() -> void:
 
 
 func _pressed(grown: Mesh) -> ArrayMesh:
-	var arrays := grown.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(grown)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var low := Vector2(-west if west > 0.0 else -INF, -north if north > 0.0 else -INF) / scale.x
 	var high := south / scale.x if south > 0.0 else INF

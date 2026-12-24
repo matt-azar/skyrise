@@ -25,7 +25,7 @@ func _ready() -> void:
 		peg.rotation.z = 0.1 * sin(i * 3.0)
 	handle("Feel the washing", Vector3(3.8, 1.0, 0.16), Vector3(-0.2, HEIGHT - 0.6, 0), _on_felt)
 	HauntedHouse.behind_back(self, 5.0, Vector3(-0.45, HEIGHT - 0.6, 0), _dress)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func set_worn(now: bool) -> void:

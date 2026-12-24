@@ -1,0 +1,59 @@
+[gd_scene format=3]
+; built from 51e76a86f08b3177fd77faae7cad038a as ef3d448aeb2cfb524a9456027d98b89e
+
+[sub_resource type="StandardMaterial3D" id="paint_327e4d9610"]
+resource_name = "#5b3a22 r0.6"
+albedo_color = Color(0.35686275, 0.22745098, 0.13333334, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(19, 14)
+material = SubResource("paint_327e4d9610")
+add_uv2 = true
+size = Vector3(0.79999995, 0.04, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.79999995, 0.04, 0.79999995)
+
+[sub_resource type="StandardMaterial3D" id="paint_7923a52875"]
+resource_name = "#151716 r0.42"
+albedo_color = Color(0.08235294, 0.09019608, 0.08627451, 1)
+roughness = 0.42
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 11)
+material = SubResource("paint_7923a52875")
+add_uv2 = true
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.7
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="box_3"]
+lightmap_size_hint = Vector2i(17, 9)
+material = SubResource("paint_7923a52875")
+add_uv2 = true
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.04
+radial_segments = 32
+rings = 0
+
+[node name="PlantSmallTable" type="StaticBody3D" unique_id=1938779796]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71999997, 0)
+shape = SubResource("box_4")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("box_3")

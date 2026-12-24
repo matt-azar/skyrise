@@ -53,6 +53,7 @@ func _ready() -> void:
 	_paint.shader = load("res://game/props/museum/globe/globe.gdshader") as Shader
 	for id: String in ["earth", "city_lights", "clouds"]:
 		_paint.set_shader_parameter(id, load(TEXTURES % id))
+		await FloorManager.breathe(self)
 	_paint.set_shader_parameter("home", _direction(HOME))
 	var ball_mesh := SphereMesh.new()
 	ball_mesh.radius = RADIUS

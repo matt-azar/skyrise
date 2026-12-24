@@ -94,7 +94,7 @@ static func join(parts: Array) -> ArrayMesh:
 		if not tools.has(material):
 			tools[material] = SurfaceTool.new()
 			tools[material].set_material(material)
-		tools[material].append_from(mesh, 0, one[1])
+		tools[material].append_from(Shapes.loose(mesh), 0, one[1])
 	var whole := ArrayMesh.new()
 	for material: Material in tools:
 		tools[material].commit(whole)

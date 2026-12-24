@@ -66,6 +66,6 @@ func _frame(paper: Vector2) -> void:
 				[Vector3(paper.x, wide, DEEP), Vector3(0, side * (paper.y + wide) / 2.0, DEEP / 2.0)]]:
 			var mesh := BoxMesh.new()
 			mesh.size = bar[0]
-			tool.append_from(mesh, 0, Transform3D(Basis.IDENTITY, bar[1]))
+			tool.append_from(Shapes.loose(mesh), 0, Transform3D(Basis.IDENTITY, bar[1]))
 	tool.set_material(Blocks.material("#2a160c r0.4"))
 	part(tool.commit(), Vector3.ZERO)

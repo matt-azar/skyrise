@@ -40,7 +40,7 @@ func _ready() -> void:
 	_station.began.connect(_open)
 	_station.finished.connect(_close)
 	_station.pressed.connect(_on_pressed)
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

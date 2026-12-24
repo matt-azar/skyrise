@@ -142,7 +142,7 @@ func _add_to(tool: SurfaceTool, one: MeshInstance3D) -> bool:
 	var laid_out := true
 	var turn := one.basis.inverse().transposed()
 	for surface: int in one.mesh.get_surface_count():
-		var arrays := one.mesh.surface_get_arrays(surface)
+		var arrays := Shapes.arrays_of(one.mesh, surface)
 		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 		var flat := PackedVector2Array()

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f6a887b6d2cdc22953f6204573720ae3 as ea06068f240e3fcfe5491730d267604e
+
+[ext_resource type="Script" path="res://game/props/basement/garage/chest.gd" id="ext_1"]
+
+[node name="GarageChest" type="StaticBody3D" unique_id=664981202]
+script = ExtResource("ext_1")

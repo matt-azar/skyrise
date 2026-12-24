@@ -48,7 +48,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	add_to_group(FloorManager.PERSIST)
-	_rest_small_print.call_deferred()
+	FloorManager.when_complete(_rest_small_print)
 	var home := Node3D.new()
 	home.position = Vector3(0, 2.3, 8.8)
 	add_child(home)

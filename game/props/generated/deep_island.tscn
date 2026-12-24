@@ -1,0 +1,50 @@
+[gd_scene format=3]
+; built from 2f613106978c29176d739e56f28be6d4 as d2338e310c0fa831c215e5046dcb6334
+
+[ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(67, 203)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3.1999998, 8.3, 3.1999998)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(3.1999998, 8.3, 3.1999998)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(70, 42)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3.34, 0.14, 3.34)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(37, 29)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.6999999, 0.35, 1.6999999)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(1.6999999, 0.35, 1.6999999)
+
+[node name="DeepIsland" type="StaticBody3D" unique_id=91242029]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.85, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.85, 0)
+shape = SubResource("box_4")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24000001, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47500002, 0)
+mesh = SubResource("box_3")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47500002, 0)
+shape = SubResource("box_5")

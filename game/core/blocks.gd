@@ -64,8 +64,25 @@ static func cylinder_mesh(size: Vector3, material_id: String) -> CylinderMesh:
 ## A box with rounded edges, for furniture. Its second UV set gives each face
 ## its own patch, so it can take a lightmap.
 static func rounded_mesh(size: Vector3, radius: float, material_id: String) -> ArrayMesh:
-	const STEPS := 2
 	const PAD := 0.02
+	# Sides in the first row of the lightmap, top and bottom in the second.
+	var sheet := Vector2(2.0 * (size.x + size.z) + 5.0 * PAD, size.y + size.z + 3.0 * PAD)
+	var key := [&"rounded", size, radius]
+	var arrays := Shapes.kept(key)
+	if arrays.is_empty():
+		arrays = _rounded_arrays(size, radius, sheet, PAD)
+		Shapes.keep(key, arrays)
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.surface_set_material(0, material(material_id))
+	Shapes.know(mesh, arrays)
+	var texel: float = ProjectSettings.get_setting("rendering/lightmapping/primitive_meshes/texel_size", 0.2)
+	mesh.lightmap_size_hint = Vector2i((sheet / texel).ceil()).maxi(4)
+	return mesh
+
+
+static func _rounded_arrays(size: Vector3, radius: float, sheet: Vector2, pad: float) -> Array:
+	const STEPS := 2
 	var half := size / 2.0
 	radius = minf(radius, size[size.min_axis_index()] * 0.499)
 	var inner := half - Vector3.ONE * radius
@@ -73,25 +90,26 @@ static func rounded_mesh(size: Vector3, radius: float, material_id: String) -> A
 	var normals := PackedVector3Array()
 	var patches := PackedVector2Array()
 	var indices := PackedInt32Array()
-	# Sides in the first row of the lightmap, top and bottom in the second.
-	var sheet := Vector2(2.0 * (size.x + size.z) + 5.0 * PAD, size.y + size.z + 3.0 * PAD)
-	var row_ends: Array[float] = [PAD, PAD]
+	var row_ends: Array[float] = [pad, pad]
 	for face: int in 6:
 		var axis: int = [2, 2, 0, 0, 1, 1][face]
 		var across: int = [0, 0, 2, 2, 0, 0][face]
 		var up: int = [1, 1, 1, 1, 2, 2][face]
 		var side := 1.0 if face % 2 == 0 else -1.0
 		var row := 1 if axis == 1 else 0
-		var corner := Vector2(row_ends[row], PAD if row == 0 else size.y + 2.0 * PAD)
-		row_ends[row] += size[across] + PAD
+		var corner := Vector2(row_ends[row], pad if row == 0 else size.y + 2.0 * pad)
+		row_ends[row] += size[across] + pad
 		var first := points.size()
 		var count := 2 * STEPS + 2
+		var rises := PackedFloat32Array()
+		for j: int in count:
+			rises.append(_rounded_step(j, STEPS, inner[up], radius))
+		var on_box := Vector3.ZERO
+		on_box[axis] = side * half[axis]
 		for i: int in count:
+			on_box[across] = _rounded_step(i, STEPS, inner[across], radius)
 			for j: int in count:
-				var on_box := Vector3.ZERO
-				on_box[axis] = side * half[axis]
-				on_box[across] = _rounded_step(i, STEPS, inner[across], radius)
-				on_box[up] = _rounded_step(j, STEPS, inner[up], radius)
+				on_box[up] = rises[j]
 				var core := on_box.clamp(-inner, inner)
 				var normal := (on_box - core).normalized()
 				points.append(core + normal * radius)
@@ -107,22 +125,15 @@ static func rounded_mesh(size: Vector3, radius: float, material_id: String) -> A
 				var a := first + i * count + j
 				var b := a + count
 				# Godot's front faces wind clockwise.
-				var quad: Array[int] = [a, a + 1, b, b, a + 1, b + 1]
-				if not flip:
-					quad = [a, b, a + 1, b, b + 1, a + 1]
-				indices.append_array(PackedInt32Array(quad))
+				indices.append_array(PackedInt32Array([a, a + 1, b, b, a + 1, b + 1]) if flip
+						else PackedInt32Array([a, b, a + 1, b, b + 1, a + 1]))
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_TEX_UV2] = patches
 	arrays[Mesh.ARRAY_INDEX] = indices
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	mesh.surface_set_material(0, material(material_id))
-	var texel: float = ProjectSettings.get_setting("rendering/lightmapping/primitive_meshes/texel_size", 0.2)
-	mesh.lightmap_size_hint = Vector2i((sheet / texel).ceil()).maxi(4)
-	return mesh
+	return arrays
 
 
 ## Grid lines across a rounded face: curved near both edges, flat between.

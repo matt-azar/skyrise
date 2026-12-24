@@ -28,7 +28,9 @@ func _ready() -> void:
 			var at := middle + Vector3((i - 1.5) * 0.152, -0.185, 0)
 			_pin(wings, bodies, kind, at, 0.062 + 0.012 * span, random, random.randf_range(0.78, 1.0))
 		words(kinds[kind].latin, 0.021, middle + Vector3(0, -0.118, 0.0), Color("2b251d"), "typed")
+		await FloorManager.breathe(self)
 	part(wings.commit(), Vector3.ZERO)
+	await FloorManager.breathe(self)
 	part(bodies.commit(), Vector3.ZERO)
 	_station = station("Look closer", "[WASD]  Next butterfly", Vector3(SIZE.x, SIZE.y, 0.12), Vector3(0, LOW + SIZE.y / 2.0, 0.08),
 			Vector3(0, 1.6, 0.9), Vector3(0, 1.6, 0))

@@ -13,7 +13,7 @@ func _ready() -> void:
 	words("Parsley on everything.", 0.05, Vector3(-0.32, -0.2, 0.032), Color("9ac088"), "hand")
 	_count = words("", 0.07, Vector3(0.0, -0.36, 0.032), Color("e0b860"), "hand")
 	_names = words("", 0.05, Vector3(0.0, -0.5, 0.032), chalk, "hand")
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

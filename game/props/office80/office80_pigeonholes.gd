@@ -32,8 +32,11 @@ func _ready() -> void:
 		letters.append({} if id.is_empty() else Document.find("office80_tubes/" + id))
 		_shown.append(null)
 		_show(i)
+		await FloorManager.breathe(self)
 	_label_holes()
+	await FloorManager.breathe(self)
 	_stack_bundles()
+	await FloorManager.breathe(self)
 	_front = handle("Pigeonholes", Vector3(CELL.x * ACROSS, CELL.y * DOWN, 0.03),
 			FIRST + Vector3(CELL.x * (ACROSS - 1) / 2.0, -CELL.y * (DOWN - 1) / 2.0, 0.015), func(player: Player) -> void:
 				_look_where(player)

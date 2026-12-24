@@ -32,7 +32,7 @@ static func finish(roughness := 0.6, metallic := 0.0, glow := 0.0) -> StandardMa
 
 
 func add(mesh: Mesh, at: Transform3D, color: Color) -> ShopMesh:
-	var arrays := mesh.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(mesh)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	if arrays[Mesh.ARRAY_INDEX] != null:

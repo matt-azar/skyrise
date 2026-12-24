@@ -18,7 +18,7 @@ func _ready() -> void:
 				_take(player, i)
 			else:
 				return
-			_refresh.call_deferred(player))
+			FloorManager.when_complete(_refresh.bind(player)))
 		place.set_meta(&"stick", stick)
 		place.set_meta(&"shade", i)
 

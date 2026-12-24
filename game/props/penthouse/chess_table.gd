@@ -51,15 +51,19 @@ var _unseen := 0.0
 func _ready() -> void:
 	remember()
 	_take_pieces()
+	await FloorManager.breathe(self)
 	_make_marks()
+	await FloorManager.breathe(self)
 	_station = station("Play chess", "", Vector3(0.62, 0.14, 0.62), MIDDLE + Vector3(0, 0.07, 0), Vector3(0, TOP + 0.52, 0.42), MIDDLE + Vector3(0, 0, 0.02))
 	_station.wants_mouse = true
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_begin)
 	_station.finished.connect(_end)
 	_paper = PenthousePaper.add(self, "penthouse_games/score", Vector3(0.5, TOP + 0.012, 0.08), -0.16)
+	await FloorManager.breathe(self)
 	_reset = handle("Set up a new game", Vector3(0.2, 0.1, 0.13), Vector3(0.5, TOP + 0.045, -0.22), _ask_new_game)
 	_make_lamp()
+	await FloorManager.breathe(self)
 	_play_again(SO_FAR)
 
 

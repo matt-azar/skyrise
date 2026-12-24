@@ -41,7 +41,7 @@ func _ready() -> void:
 	_panel = WaitingPanel.make(_drawing, PIXELS, FACE, 1.25)
 	_panel.position = Vector3(0, 0.25, 0.083)
 	add_child(_panel)
-	_join.call_deferred()
+	FloorManager.when_complete(_join)
 
 
 func _join() -> void:

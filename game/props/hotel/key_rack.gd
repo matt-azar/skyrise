@@ -27,7 +27,9 @@ func _ready() -> void:
 		var numbers := LOWER if row == 0 else UPPER
 		for i: int in numbers.size():
 			_make_cell(numbers[i], Vector3((i - 3.5) * CELL.x, BASE + row * CELL.y, 0), random)
+			await FloorManager.breathe(self)
 	_make_tea()
+	await FloorManager.breathe(self)
 	var hotel := Hotel.of(self)
 	if hotel != null:
 		hotel.restored.connect(_refresh)

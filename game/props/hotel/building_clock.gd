@@ -14,7 +14,7 @@ var _beat := 0.0
 
 
 func _ready() -> void:
-	for stop: Dictionary in Building.stops():
+	for stop: Dictionary in Building.stops_above_ground():
 		_levels.append(int(stop.level))
 	var face := pivot(Vector3(0, 1.86, 0.172))
 	cylinder(0.2, 0.006, Vector3.ZERO, "hotel_china", face).rotation.x = PI / 2.0

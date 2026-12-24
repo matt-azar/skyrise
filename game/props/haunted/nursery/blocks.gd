@@ -38,7 +38,7 @@ func _ready() -> void:
 	_handle = handle("Knock over the blocks", Vector3(COUNT * EDGE * 1.06, EDGE * 2.2, EDGE * 2.0), Vector3(0, EDGE, 0), func(_by: Player) -> void: tumble())
 	_spell(word)
 	HauntedHouse.behind_back(self, 4.0, Vector3(0, 0.05, 0), _answer)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func more() -> Variant:

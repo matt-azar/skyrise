@@ -30,7 +30,7 @@ func _ready() -> void:
 	lamp(MOON + Vector3(0.6, 0.5, 2.0), Color("ffe0a0"), 0.9, 4.5)
 	_hum = loop("loop_pier_moon_wheel", WHEEL, -13.0, 9.0)
 	set_process(false)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

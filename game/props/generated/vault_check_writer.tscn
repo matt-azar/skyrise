@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6742410d8bbc8240e84ec83e742ed191 as bcc2d422abbc8c8814c3b1273308312e
+
+[ext_resource type="Script" path="res://game/props/basement/vault/check_writer.gd" id="ext_1"]
+
+[node name="VaultCheckWriter" type="StaticBody3D" unique_id=30330843]
+script = ExtResource("ext_1")

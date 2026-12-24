@@ -76,6 +76,17 @@ var _look: Dictionary
 
 
 func _ready() -> void:
+	if _look.is_empty():
+		prepare()
+		await FloorManager.breathe(self)
+	var solid := maxf(edge, LOWEST_SOLID)
+	Blocks.add_shape(self, "Bed", Vector3(_wide.x, solid, _wide.y), Vector3(0, solid / 2.0, 0))
+	if theme != "moon": # There the flowers in the clearings are what to use.
+		_put_up_plaque(solid)
+
+
+## Plants the bed. See FloorManager._read.
+func prepare() -> void:
 	_look = THEMES.get(theme, THEMES.fernery)
 	_wide = Vector2(float(size[0]), float(size[1]))
 	_inside = _wide - Vector2.ONE * (0.3 if edging == "stone" else 0.08)
@@ -85,10 +96,6 @@ func _ready() -> void:
 	_plan(BUDGET * _wide.x * _wide.y - _lay_ground())
 	for kind: String in planted:
 		_draw(kind, planted[kind])
-	var solid := maxf(edge, LOWEST_SOLID)
-	Blocks.add_shape(self, "Bed", Vector3(_wide.x, solid, _wide.y), Vector3(0, solid / 2.0, 0))
-	if theme != "moon": # There the flowers in the clearings are what to use.
-		_put_up_plaque(solid)
 
 
 func _put_up_plaque(solid: float) -> void:

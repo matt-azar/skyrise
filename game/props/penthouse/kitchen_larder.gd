@@ -44,14 +44,13 @@ static func gather(parts: Array) -> ArrayMesh:
 				tools[paint].begin(Mesh.PRIMITIVE_TRIANGLES)
 				tools[paint].set_material(paint)
 			# Shapes differ in what they store, so keep only what all of them have.
-			var arrays := mesh.surface_get_arrays(surface)
+			var arrays := Shapes.arrays_of(mesh, surface)
 			for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 				arrays[extra] = null
 			# A part without indices would be lost beside one that has them.
 			if arrays[Mesh.ARRAY_INDEX] == null:
 				arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
-			var plain := ArrayMesh.new()
-			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			var plain := LooseMesh.of(arrays)
 			tools[paint].append_from(plain, 0, place)
 	var joined := ArrayMesh.new()
 	for paint: Material in tools:

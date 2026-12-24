@@ -131,8 +131,8 @@ def ball_stand():
 
 
 def tarot_table():
-    p = small_table(.47, .725) + [turned([[0, .726], [.47, .726], [.478, .72], [.49, .6], [.486, .6], [.474, .72]], 0, 0, 0, PLUM, sides=36), ring(.489, .008, 0, .598, 0, BRASS, 36)]
-    p.append(turned([[0, .729], [.36, .729], [.36, .7275]], 0, 0, 0, BLACK, sides=36))
+    p = small_table(.47, .725) + [turned([[.474, .72], [.486, .6], [.49, .6], [.478, .72], [.47, .726], [0, .726]], 0, 0, 0, PLUM, sides=36), ring(.489, .008, 0, .598, 0, BRASS, 36)]
+    p.append(turned([[.36, .7275], [.36, .729], [0, .729]], 0, 0, 0, BLACK, sides=36))
     for i in range(36):
         a = math.tau * i / 36
         p.append(cyl(.007, .05, .489 * math.cos(a), .55, .489 * math.sin(a), BRASS))

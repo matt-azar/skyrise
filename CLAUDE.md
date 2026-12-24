@@ -37,7 +37,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.exr` is over about 40 MB should set `"light_detail"` below 1.
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
-- Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
+- Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A lathe is drawn from one side only: its outline must run upward on the outside, or the shape is inside out. A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
 - A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
 - A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
 - A prop's `models` places downloaded models beside its boxes, with `at`, `turn`, `scale` and `only` (one node of the file). The material `"none"` makes a box solid but unseen, for the shape of a model.
@@ -88,6 +88,8 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A prop's script extends `Prop`, which makes parts, lamps, sounds and words. `handle("Open", size, at, action)` is something to use, and `station(...)` holds the camera and sends keys to its `pressed` signal. Call `remember()` and write `capture()` and `restore(state)` to keep its state.
 - `game/props/` has parts for any floor: `hinged.gd` (cupboards, fridges, ovens), `tap.gd` and `waste_bin.gd`.
 - `Hands` items with `data["water"]` can be filled at a tap.
+- Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Where the player walks from one floor to another, `load_floor(level, false, true)` changes them in one frame.
+- Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
 - Give every variable, argument and return value a type. Tabs for indentation.
 
@@ -139,6 +141,20 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Things there change only unwatched. Use `HotelBehindBack.whenever(...)` or `Hotel.is_watched(at)`.
 - Paintings are `hotel_painting` with a `work` from `data/hotel_paintings.json`. `tools/assets/hotel_paintings.py` fetches them from museums.
 - Every room has a telephone, `hotel_telephone` with its `extension`. The news `ring` with `to` and `say` makes one ring.
+
+## Basement
+
+- Levels -1 to -9 (B1 to B9), six floors whose ids start with `basement_`. Read `docs/basement.md` first.
+- `tools/floors/basement_<section>.py` lays out each section, using `basement_kit.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/basement/<section>/`.
+- Sections are swapped while the player is in a closed stairwell (`BasementStair`), which must stand at the same place in both. Keep the space behind those doors free.
+- Things that run on power ask `Basement.of(self).power()` and listen to `power_changed`.
+- `Building.stops_above_ground()` is for anything that draws the tower. There is no level 0.
+- Garage: cars come from `tools/garage/cars.py`. A `GarageCar` that `drives` needs free space on its +X side, and handling is in `motion.gd`. `garage_keep_clear` patches tow cars left at doors, so give any new door one. Bay numbers must match `key_board`'s `bays`.
+- Freight: finds, claims and orders are in `data/basement_freight/`. `FreightFloor` fills shelves only near the player, and aisle 12 repeats every 8 bays. Vehicles stay out of `KEEP_CLEAR` in `vehicle.gd`.
+- Machine halls: `PlantWorks.of(node)` holds generator speed, steam and the hall-by-hall lights. Workshop machines ask `PlantLineShaft.turning(self)`. `PlantSqueak.ALL` must match the number of dry bearings.
+- Vault: box stories are in `data/basement_vault/boxes.json`. Each needs one `vault_key` on the floor and its number in a `vault_boxes` wall. `VaultDynamo` lights the shelter apart from the building's power. `vault_gadget` makes a small thing usable.
+- Subway: the track's path is in both `basement_subway_kit.py` and `line.gd`, so change them together. Only scripts use the `subway_car_*` props, so run the whole `scripts/generate` after changing the car.
+- Waterworks: `deep_waters` must stay the first prop. `DeepWaters.of(node)` holds levels, gates and ripples, from `data/basement/deep_waters.json`, which the layout script writes.
 
 ## Arcade
 

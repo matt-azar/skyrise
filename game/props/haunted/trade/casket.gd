@@ -147,7 +147,7 @@ func _lie_down() -> void:
 func _get_up() -> void:
 	set_process(false)
 	_quiet_the_room(false)
-	_open_up.call_deferred()
+	FloorManager.when_complete(_open_up)
 
 
 func _open_up() -> void:

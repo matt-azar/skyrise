@@ -379,7 +379,7 @@ func _build() -> void:
 	for side: float in [-1.0, 1.0]:
 		var cup := pivot(Vector3(side * 0.092, -0.008, 0), _handset)
 		cup.rotation.z = side * 0.35
-		lathe([Vector2(0.012, 0.018), Vector2(0.024, 0.006), Vector2(0.03, -0.02), Vector2(0.027, -0.028), Vector2(0.0, -0.026)], Vector3.ZERO, BLACK, cup)
+		lathe([Vector2(0.0, -0.026), Vector2(0.027, -0.028), Vector2(0.03, -0.02), Vector2(0.024, 0.006), Vector2(0.012, 0.018)], Vector3.ZERO, BLACK, cup)
 		cylinder(0.0305, 0.004, Vector3(0, -0.018, 0), "hotel_brass", cup)
 	_cords.append(tube(_cord(Vector3(-0.095, 0.13, -0.03)), 0.0035, "#2a1a14 r0.9"))
 	_cords.append(tube(_cord(Vector3(0.18, 0.21, 0.13)), 0.0035, "#2a1a14 r0.9"))

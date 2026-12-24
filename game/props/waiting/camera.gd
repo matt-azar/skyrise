@@ -28,7 +28,7 @@ func _ready() -> void:
 	handle("Take a photograph", Vector3(0.4, 0.5, 0.4), Vector3(0, 1.46, 0), _on_used)
 	words("Stand on the feet.\nLook at the lens.\nThink of nothing you mind.", 0.017, Vector3(0, 1.62, 0.107), WaitingKit.INK, "sign")
 	add_to_group(&"waiting_camera")
-	_join.call_deferred()
+	FloorManager.when_complete(_join)
 
 
 func _join() -> void:

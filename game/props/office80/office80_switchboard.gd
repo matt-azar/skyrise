@@ -38,10 +38,13 @@ func _ready() -> void:
 	_station.field_of_view = 50.0
 	_station.wants_mouse = true
 	_buttons = Office80Buttons.add_to(self, FACE, TILT, _station)
+	await FloorManager.breathe(self)
 	for i: int in LINES:
 		_buttons.add("line%d" % i, _line_at(i), Vector2(0.036, 0.029))
+		await FloorManager.breathe(self)
 	for i: int in 12:
 		_buttons.add("to:" + String(data().keys[i]), _key_at(i), KEY)
+		await FloorManager.breathe(self)
 	_buttons.chosen.connect(_on_button)
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_open)

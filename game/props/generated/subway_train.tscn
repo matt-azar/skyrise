@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 74e9d7a368417c2019823a0ef72ef1ed as 92186a54b602a1413a5968683d3670c7
+
+[ext_resource type="Script" path="res://game/props/basement/subway/train.gd" id="ext_1"]
+
+[node name="SubwayTrain" type="StaticBody3D" unique_id=548579789]
+script = ExtResource("ext_1")

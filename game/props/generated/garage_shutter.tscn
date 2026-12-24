@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b1b657088281c8b97af3b640bec63b71 as 49228b9fa4b515345c3159daad5706af
+
+[ext_resource type="Script" path="res://game/props/basement/garage/shutter.gd" id="ext_1"]
+
+[node name="GarageShutter" type="StaticBody3D" unique_id=1817688394]
+script = ExtResource("ext_1")

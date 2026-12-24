@@ -44,12 +44,12 @@ func _turn(now: bool, instant := false) -> void:
 	if _drops != null:
 		_drops.kill()
 	if now:
-		_noise.play.call_deferred()
+		FloorManager.when_complete(_noise.play)
 		_rain.show()
 		_steam.show()
 	else:
 		_noise.stop()
-	GymBaths.warm.call_deferred(self, now)
+	FloorManager.when_complete(GymBaths.warm.bind(self, now))
 	if instant:
 		_lever.rotation.z = -1.9 if now else 0.0
 		_pour(1.0 if now else 0.0)

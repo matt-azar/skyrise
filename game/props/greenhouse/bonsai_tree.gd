@@ -207,7 +207,7 @@ func _limb(path: PackedVector3Array, thick: float, thin: float, sides: int, roug
 		var spot := _bumps.get_noise_3dv(point * Vector3(90, 30, 90))
 		var paint := bark.lightened(maxf(spot, 0.0) * 0.4).darkened(maxf(-spot, 0.0) * 0.55)
 		return paint.lerp(Color("56703a"), clampf(0.55 - point.y * 14.0 + spot * 0.4, 0.0, 0.6) * smoothstep(-0.3, 0.5, normal.y) * float(style != "cascade")), null)
-	_tool.append_from(mesh, 0, Transform3D.IDENTITY)
+	_tool.append_from(Shapes.loose(mesh), 0, Transform3D.IDENTITY)
 
 
 static func _bark_paint() -> StandardMaterial3D:

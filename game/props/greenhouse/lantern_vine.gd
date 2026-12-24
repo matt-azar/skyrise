@@ -28,6 +28,7 @@ func _grow() -> void:
 		var at := Vector3(tangle.random.randf_range(-0.5, 0.5) * width, tangle.vary(0.0, 0.02), tangle.vary(0, 0.03))
 		_leaf(tangle, at, tangle.random.randf() * 360.0, 0.1)
 	part(tangle.mesh(Flora.material(0.42)), Vector3.ZERO)
+	await FloorManager.breathe(self)
 	for i: int in count:
 		var x := ((i + 0.5) / count - 0.5) * width + random.randf_range(-0.05, 0.05)
 		var long := length * (1.0 if i == count / 2 else random.randf_range(0.45, 0.9))
@@ -35,6 +36,7 @@ func _grow() -> void:
 		strand.rotation.y = random.randf() * TAU
 		_strands.append(strand)
 		_make_strand(strand, plant_seed * 31 + i, long)
+		await FloorManager.breathe(self)
 	_light_energy = 0.5
 	_add_light(Vector3(0, -length * 0.55, 0), 2.8)
 	_handle = handle("Tap a lantern", Vector3(width, length * 0.8, 0.3), Vector3(0, -length * 0.55, 0), func(_player: Player) -> void: _tap())

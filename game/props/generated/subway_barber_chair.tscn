@@ -1,0 +1,48 @@
+[gd_scene format=3]
+; built from db7c3e383cc5e086a8c3c2c787e72dc1 as dfebb5197863986b4b7702be93d9d458
+
+[ext_resource type="Script" path="res://game/props/basement/subway/barber_chair.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_c1bdaac3d2"]
+resource_name = "#b9b4a8 r0.28 m0.9"
+albedo_color = Color(0.7254902, 0.7058824, 0.65882355, 1)
+metallic = 0.9
+roughness = 0.28
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(21, 10)
+material = SubResource("paint_c1bdaac3d2")
+add_uv2 = true
+top_radius = 0.31
+bottom_radius = 0.31
+height = 0.06
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(8, 10)
+material = SubResource("paint_c1bdaac3d2")
+add_uv2 = true
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.4
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.6, 0.5, 0.6)
+
+[node name="SubwayBarberChair" type="StaticBody3D" unique_id=805662052]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("box_3")

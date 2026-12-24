@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5bd246bda516647a0fe4b8aaa52e7548 as d71ee72969b739682c676af80306255f
+
+[ext_resource type="Script" path="res://game/props/basement/vault/coupons.gd" id="ext_1"]
+
+[node name="VaultCoupons" type="StaticBody3D" unique_id=895983367]
+script = ExtResource("ext_1")

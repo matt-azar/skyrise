@@ -78,7 +78,7 @@ func _front() -> Mesh:
 			[Shapes.sphere(Vector3.ONE * 0.026, Blocks.material("hotel_brass"), 12), Vector3(0, -0.035, 0.022)],
 		]:
 			var tool := SurfaceTool.new()
-			tool.append_from(piece[0] as Mesh, 0, Transform3D(Basis.IDENTITY, piece[1]))
+			tool.append_from(Shapes.loose(piece[0] as Mesh), 0, Transform3D(Basis.IDENTITY, piece[1]))
 			tool.set_material((piece[0] as Mesh).surface_get_material(0))
 			tool.commit(_shared)
 	return _shared

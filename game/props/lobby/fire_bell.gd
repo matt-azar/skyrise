@@ -53,7 +53,7 @@ func _flash(on: bool) -> void:
 
 func _build() -> void:
 	rounded(Vector3(0.13, 0.3, 0.035), 0.008, Vector3(0, 0.05, 0.0175), "#8e1c16 r0.4")
-	var gong := lathe([Vector2(0, 0.06), Vector2(0.03, 0.058), Vector2(0.075, 0.045), Vector2(0.1, 0.022), Vector2(0.108, 0), Vector2(0.103, 0), Vector2(0, 0.03)], Vector3(0, -0.02, 0.035), "#a4201a r0.25")
+	var gong := lathe([Vector2(0, 0.03), Vector2(0.103, 0), Vector2(0.108, 0), Vector2(0.1, 0.022), Vector2(0.075, 0.045), Vector2(0.03, 0.058), Vector2(0, 0.06)], Vector3(0, -0.02, 0.035), "#a4201a r0.25")
 	gong.rotation.x = PI / 2.0
 	var bolt := cylinder(0.012, 0.012, Vector3(0, -0.02, 0.098), Lobby.STEEL)
 	bolt.rotation.x = PI / 2.0

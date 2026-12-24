@@ -215,7 +215,7 @@ static func _front_mesh() -> ArrayMesh:
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for piece: Array in parts[paint]:
 			var turn := Basis(Vector3.RIGHT, PI / 2.0) if (piece[1] as Vector3).y < 0.0 else Basis.IDENTITY # The knob points out.
-			var arrays := (piece[0] as Mesh).surface_get_arrays(0)
+			var arrays := Shapes.arrays_of(piece[0] as Mesh)
 			for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 				arrays[extra] = null
 			if arrays[Mesh.ARRAY_INDEX] == null:
@@ -223,8 +223,7 @@ static func _front_mesh() -> ArrayMesh:
 				for i: int in (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size():
 					every.append(i)
 				arrays[Mesh.ARRAY_INDEX] = every
-			var plain := ArrayMesh.new()
-			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			var plain := LooseMesh.of(arrays)
 			tool.append_from(plain, 0, Transform3D(turn, piece[1]))
 		tool.set_material(Blocks.material(paint))
 		tool.commit(made)

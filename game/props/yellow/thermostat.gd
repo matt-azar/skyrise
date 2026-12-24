@@ -34,7 +34,7 @@ func _ready() -> void:
 	_station = station("Set the thermostat", "[A] [D]  Turn      [Esc]  Step away", Vector3(0.13, 0.13, 0.05), Vector3(0, 0, 0.02),
 			Vector3(0, 0.01, 0.2), Vector3(0, 0, 0.02))
 	_station.pressed.connect(_on_pressed)
-	_recall.call_deferred()
+	FloorManager.when_complete(_recall)
 	var whole := yellow()
 	if whole != null:
 		whole.news.connect(func(what: StringName) -> void:

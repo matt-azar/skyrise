@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 536594a736f9002adc0901c65958fc49 as a935dd98a2f958b32f2ff221382bf4cd
+
+[ext_resource type="Script" path="res://game/props/basement/plant/coal_heap.gd" id="ext_1"]
+
+[node name="PlantCoalHeap" type="StaticBody3D" unique_id=241707440]
+script = ExtResource("ext_1")

@@ -125,7 +125,7 @@ func _show() -> void:
 
 func _play(speaker: AudioStreamPlayer3D, now: bool) -> void:
 	if now and not speaker.playing:
-		speaker.play.call_deferred()
+		FloorManager.when_complete(speaker.play)
 	elif not now:
 		speaker.stop()
 
@@ -227,8 +227,8 @@ func _add_steam() -> void:
 static func _grand_tub() -> Array:
 	var oval := Vector2(1, 0.48)
 	return [
-		HotelParts.lathe([Vector2(0.0, 0.1), Vector2(0.62, 0.1), Vector2(0.72, 0.18), Vector2(0.78, 0.5), Vector2(0.84, 0.6), Vector2(0.87, 0.615), Vector2(0.88, 0.6),
-				Vector2(0.85, 0.55), Vector2(0.8, 0.32), Vector2(0.7, 0.1), Vector2(0.68, 0.09)], 0, 0, 0, "hotel_china", oval),
+		HotelParts.lathe([Vector2(0.68, 0.09), Vector2(0.7, 0.1), Vector2(0.8, 0.32), Vector2(0.85, 0.55), Vector2(0.88, 0.6), Vector2(0.87, 0.615),
+				Vector2(0.84, 0.6), Vector2(0.78, 0.5), Vector2(0.72, 0.18), Vector2(0.62, 0.1), Vector2(0.0, 0.1)], 0, 0, 0, "hotel_china", oval),
 		HotelParts.lathe([Vector2(0.74, 0.0), Vector2(0.74, 0.05), Vector2(0.7, 0.05), Vector2(0.7, 0.1), Vector2(0.0, 0.1)], 0, 0, 0, "hotel_gold", oval),
 		HotelParts.lathe([Vector2(0.872, 0.585), Vector2(0.888, 0.6), Vector2(0.872, 0.612)], 0, 0, 0, "hotel_gold", oval),
 		HotelParts.tube([Vector3(-0.96, 0, -0.07), Vector3(-0.96, 0.74, -0.07), Vector3(-0.9, 0.8, -0.03), Vector3(-0.62, 0.8, 0), Vector3(-0.55, 0.77, 0), Vector3(-0.55, 0.7, 0)], 0.018, "hotel_gold"),

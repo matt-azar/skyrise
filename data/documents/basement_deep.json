@@ -1,0 +1,302 @@
+{
+ "log": {
+  "name": "keeper's log",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.31
+  ],
+  "pages": [
+   [
+    {
+     "title": "Log of the Waterworks"
+    },
+    {
+     "small": "E. Hale, keeper"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Mar. 3. Level good. Trimmed sixty lamps. Greased Sluice No. 2."
+    },
+    {
+     "text": "Mar. 9. The lights went out in the whole city, they say. Nothing changed here. Oil doesn't know about it."
+    },
+    {
+     "text": "Mar. 10. Lamps trimmed. Sixty-one."
+    }
+   ],
+   [
+    {
+     "text": "Apr. 2. Sounded the cistern. Nine fathoms."
+    },
+    {
+     "text": "Apr. 3. Sounded it again, to be sure. Thirty-one."
+    },
+    {
+     "text": "Apr. 4. I have stopped sounding it before supper."
+    },
+    {
+     "text": "Apr. 20. Rang the diver's bell to test the chain. Something moved over to look."
+    }
+   ],
+   [
+    {
+     "text": "June 1. The low arch is open again. I didn't clear it. The pool behind it is where it was."
+    },
+    {
+     "text": "June 6. A girl from upstairs came for the lamp count. Gave her tea. Signed the sheet Ivy. There is no upstairs yet."
+    },
+    {
+     "text": "June 7. Went down to the old footings with a tape. Forty by thirty. Of course it is."
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "rules for boats",
+  "style": "plaque",
+  "size": [
+   0.42,
+   0.5
+  ],
+  "pages": [
+   [
+    {
+     "title": "Boats",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Ring at any landing and the boat will come. Don't watch for it."
+    },
+    {
+     "text": "Duck at the low arch."
+    },
+    {
+     "text": "One pull on the chain works the lock."
+    },
+    {
+     "text": "Leave the lamp on the bow lit. It is not for you."
+    }
+   ]
+  ]
+ },
+ "lamps": {
+  "name": "lamp list",
+  "style": "note",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Lamps still out:"
+    },
+    {
+     "hand": "quay 1, porch 1, boathouse 1"
+    },
+    {
+     "hand": "west cut 1, passage 1"
+    },
+    {
+     "hand": "cistern 2, sump 1, pool 1"
+    },
+    {
+     "hand": "cellars 3"
+    },
+    {
+     "hand": "They stay lit once they know you."
+    }
+   ]
+  ]
+ },
+ "fallen": {
+  "name": "chalked notice",
+  "style": "plaque",
+  "size": [
+   0.5,
+   0.34
+  ],
+  "pages": [
+   [
+    {
+     "title": "Fell in, 1851"
+    },
+    {
+     "text": "Nobody was in it. We counted twice, and got one more each time."
+    }
+   ]
+  ]
+ },
+ "patch": {
+  "name": "boat builder's note",
+  "style": "note",
+  "size": [
+   0.2,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Scrape. Oakum. Pitch, HOT. In that order."
+    },
+    {
+     "hand": "Don't paint over the name again. It comes back."
+    }
+   ]
+  ]
+ },
+ "digger": {
+  "name": "field notebook",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "Trench 4"
+    },
+    {
+     "text": "Street under street under street. Asphalt, cobble, plank, oyster shell, clay. Then walls."
+    },
+    {
+     "text": "Three buildings, one inside another. Each older than the one round it. That is the wrong way about."
+    }
+   ],
+   [
+    {
+     "text": "All of them leave a gap in the same place. 2.2 by 2.2. No stair, no ladder. A shaft, with nothing to go up it."
+    },
+    {
+     "text": "Finds: pipe, shell, shoe, comb, bottle. And a steel button from the lowest layer of all. I have written the label three times."
+    }
+   ],
+   [
+    {
+     "text": "Six dated stones. Tower, second ring, brick, dry wall, piles. The sixth can't be right."
+    },
+    {
+     "text": "R. says that if you clean them all, you hear it move."
+    }
+   ]
+  ]
+ },
+ "glass": {
+  "name": "brass plate",
+  "style": "plaque",
+  "size": [
+   0.4,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "Inspection Glass"
+    },
+    {
+     "text": "For looking at the footings of the columns. If it is looking back, come up and have some tea."
+    }
+   ]
+  ]
+ },
+ "last": {
+  "name": "last page",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "text": "I measured it by candle. Forty by thirty, windows and all. The doorway is where the doorway is."
+    },
+    {
+     "text": "We didn't build down to it. I think it has been building up."
+    }
+   ]
+  ]
+ },
+ "bottle_1": {
+  "name": "note from a bottle",
+  "style": "note",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "hand": "If found, please return to the river. It misses this."
+    }
+   ]
+  ]
+ },
+ "bottle_2": {
+  "name": "note from a bottle",
+  "style": "note",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Day 1. Rowed around. Back at the quay by four. Day 1. Rowed around."
+    }
+   ]
+  ]
+ },
+ "bottle_3": {
+  "name": "note from a bottle",
+  "style": "note",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "hand": "The lamps are counted at night. Not by me."
+    }
+   ]
+  ]
+ },
+ "bottle_4": {
+  "name": "note from a bottle",
+  "style": "note",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Gone up to see about the noise. Back before you read this."
+    }
+   ]
+  ]
+ },
+ "bottle_5": {
+  "name": "note from a bottle",
+  "style": "note",
+  "size": [
+   0.16,
+   0.12
+  ],
+  "pages": [
+   [
+    {
+     "hand": "It only wants to know what we are building."
+    }
+   ]
+  ]
+ }
+}

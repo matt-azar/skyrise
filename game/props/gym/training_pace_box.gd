@@ -24,7 +24,7 @@ func _ready() -> void:
 	knob.box(Vector3(0.008, 0.04, 0.004), Vector3(0, 0.022, 0.031), "#f2b632 r0.5")
 	part(knob.build(), Vector3.ZERO, _knob)
 	_offer = GymOffer.add(self, Vector3(0.34, 0.44, 0.16), Vector3(0, 1.0, 0.0), _ask, _turn)
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func _ask() -> String:

@@ -25,7 +25,7 @@ func _ready() -> void:
 		_pegs.append(peg)
 		handle("Slide the peg", Vector3(0.42, ROW * 0.94, 0.06), Vector3(0.44, y, 0.05), _slide.bind(i))
 	part(WaitingKit.join(plates), Vector3.ZERO)
-	_place.call_deferred()
+	FloorManager.when_complete(_place)
 
 
 func _out() -> Array:

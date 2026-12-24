@@ -58,7 +58,7 @@ func _ready() -> void:
 	hum.name = "Hum"
 	add_child(hum)
 	light.show_now()
-	_paint.call_deferred()
+	FloorManager.when_complete(_paint)
 
 
 func _paint() -> void:

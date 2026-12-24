@@ -12,8 +12,8 @@ var _time := 0.0
 func _ready() -> void:
 	_disc = pivot(Vector3(0, 1.36, 0))
 	show_mesh(PenthouseLarder.gather([
-		[PenthouseLarder.turned([Vector2(0, 0.022), Vector2(0.07, 0.019), Vector2(0.085, 0.008), Vector2(0.24, 0.0), Vector2(0.275, -0.006), Vector2(0.285, -0.035), Vector2(0.28, -0.035), Vector2(0.27, -0.01), Vector2(0, -0.004)], "#a8742c r0.34 m0.9", 48), PenthouseLarder.tilted(Vector3(PI / 2.0, 0, 0), Vector3(0, -0.34, 0))],
-		[PenthouseLarder.turned([Vector2(0.17, 0.0046), Vector2(0.175, 0.0056), Vector2(0.18, 0.0044)], "#5a3a18 r0.5 m0.8", 48), PenthouseLarder.tilted(Vector3(PI / 2.0, 0, 0), Vector3(0, -0.34, 0))],
+		[PenthouseLarder.turned([Vector2(0, -0.004), Vector2(0.27, -0.01), Vector2(0.28, -0.035), Vector2(0.285, -0.035), Vector2(0.275, -0.006), Vector2(0.24, 0.0), Vector2(0.085, 0.008), Vector2(0.07, 0.019), Vector2(0, 0.022)], "#a8742c r0.34 m0.9", 48), PenthouseLarder.tilted(Vector3(PI / 2.0, 0, 0), Vector3(0, -0.34, 0))],
+		[PenthouseLarder.turned([Vector2(0.18, 0.0044), Vector2(0.175, 0.0056), Vector2(0.17, 0.0046)], "#5a3a18 r0.5 m0.8", 48), PenthouseLarder.tilted(Vector3(PI / 2.0, 0, 0), Vector3(0, -0.34, 0))],
 		[PenthouseLarder.bent([Vector3(-0.14, 0, -0.01), Vector3(-0.14, -0.1, -0.01)], 0.004, "#7a2a22 r0.9", 6), Vector3.ZERO], [PenthouseLarder.bent([Vector3(0.14, 0, -0.01), Vector3(0.14, -0.1, -0.01)], 0.004, "#7a2a22 r0.9", 6), Vector3.ZERO]]), Vector3.ZERO, _disc)
 	_mallet = pivot(Vector3(0.44, 0.98, 0.06))
 	show_mesh(PenthouseLarder.gather([

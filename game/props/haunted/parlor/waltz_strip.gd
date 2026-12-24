@@ -32,7 +32,7 @@ func _ready() -> void:
 	Blocks.add_shape(_handle, "Shape", Vector3(SIZE.x + 0.02, SIZE.y + 0.05, 0.07), Vector3(0, 0, 0.02))
 	_handle.used.connect(func(_by: Player) -> void: take())
 	Blocks.light_from_probes(self)
-	_look.call_deferred()
+	FloorManager.when_complete(_look)
 
 
 func take() -> void:

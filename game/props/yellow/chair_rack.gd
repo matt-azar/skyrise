@@ -55,4 +55,4 @@ func restore(state: Variant) -> void:
 	left = clampi(FULL - out.size(), 0, FULL)
 	_show()
 	for one: Array in out:
-		YellowChair.set_out.call_deferred(self, Vector3(one[0], 0, one[1]), float(one[2]))
+		FloorManager.when_complete(YellowChair.set_out.bind(self, Vector3(one[0], 0, one[1]), float(one[2])))

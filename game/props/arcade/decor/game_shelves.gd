@@ -13,11 +13,15 @@ func _ready() -> void:
 		var x := -1.32 + (i % 9) * 0.33
 		add_piece(StringName("game_box:" + game), ArcadeMemories.title(game) + " box", _stand(Vector3(x, ROWS[i / 9], 0.045), -7.0),
 				Vector3(0.195, 0.26, 0.046), func(kit: ModelKit) -> void: HomeSystems.game_box(kit, game), "Read the back", _read.bind(game))
+		await FloorManager.breathe(self)
 	var loose := ArcadeMemories.silent()
 	for i: int in loose.size():
 		Cartridges.add_to(self, loose[i], _stand(Vector3(-1.32 + i * 0.2031, RAIL, 0.07), -12.0))
+		await FloorManager.breathe(self)
 	stack()
+	await FloorManager.breathe(self)
 	_fill()
+	await FloorManager.breathe(self)
 	words("LANTERN SOFT   TIN ROBOT   KESTREL   HALFMOON", 0.05, Vector3(0, 1.872, 0.1835), Color("ffcf8a"), "sign")
 	words("FLOOR THIRTEEN", 0.018, Vector3(1.32, 0.852, 0.1735), Color("2a2018"), "typed").visibility_range_end = 8.0
 	lamp(Vector3(-0.75, 1.55, 0.75), Color("ffd9a0"), 0.7, 2.2)

@@ -33,10 +33,12 @@ func _ready() -> void:
 	_goods.name = "Goods"
 	_goods.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_stock()
+	await FloorManager.breathe(self)
 	for slot: Vector2i in _boxed:
 		var note: String = Office80Records.data().boxes[code_at(slot)].note
 		var at := Office80Goods.slot_place(slot.x, slot.y) * Transform3D(Basis.IDENTITY, Vector3(0.028, 0.095, -0.005))
 		_notes[slot] = _written(note, 0.03 if note.length() < 14 else 0.022, at, "hand", Color("26304a"), 5.0)
+		await FloorManager.breathe(self)
 	for side: int in 2:
 		var turn := Transform3D(Basis(Vector3.UP, PI * side), Vector3.ZERO)
 		for i: int in 3:
@@ -50,6 +52,7 @@ func _ready() -> void:
 			_written(str(aisle), 0.25, end * Transform3D(Basis.IDENTITY, Vector3(0, 0.0, 0)), "bold", Color("2a2622"), 45.0)
 			_written("BAYS %s-%s" % [Office80Records.LETTERS[first], Office80Records.LETTERS[first + 5]], 0.05,
 					end * Transform3D(Basis.IDENTITY, Vector3(0, -0.13, 0)), "bold", Color("2a2622"), 14.0)
+		await FloorManager.breathe(self)
 
 
 func code_at(slot: Vector2i) -> String:

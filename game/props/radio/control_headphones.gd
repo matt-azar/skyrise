@@ -34,7 +34,7 @@ func _ready() -> void:
 	_hush.volume_db = -26.0
 	add_child(_hush)
 	set_process(false)
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

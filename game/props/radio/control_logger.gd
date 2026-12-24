@@ -36,7 +36,7 @@ func _ready() -> void:
 			_voice.speak(last)
 		_show())
 	_show()
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

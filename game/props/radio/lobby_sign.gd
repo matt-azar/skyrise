@@ -37,7 +37,7 @@ func _ready() -> void:
 	mesh.material = _letters
 	part(mesh, Vector3(0, 1.25, 0.15))
 	words("JUST  PAST  THE  END  OF  THE  DIAL", 0.085, Vector3(0, 0.755, 0.108), Color("e8c890"), "sign_light")
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

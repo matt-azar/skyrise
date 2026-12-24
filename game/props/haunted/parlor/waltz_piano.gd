@@ -363,7 +363,7 @@ func _on_began() -> void:
 	else:
 		_desk.say_hint("[W] [S]  Choose a line      [E]  Lift it, or put it down      [F]  Hear it      [Space]  Play the page")
 	_look_closer()
-	_lay_out.call_deferred()
+	FloorManager.when_complete(_lay_out)
 
 
 func _look_closer() -> void:

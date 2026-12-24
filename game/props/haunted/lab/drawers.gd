@@ -253,7 +253,7 @@ func slide_to(i: int, out: bool, silent := false) -> void:
 	if out and not REMARKS[i].is_empty():
 		Captions.say(self, REMARKS[i])
 	if out and i == 5:
-		_let_out.call_deferred()
+		FloorManager.when_complete(_let_out)
 	if out and i == 10:
 		sound("haunted_lab_breath", _slides[i].position, -12.0, 1.2)
 	fact("haunted_lab_drawer")

@@ -48,7 +48,7 @@ func capture() -> Variant:
 
 
 func restore(state: Variant) -> void:
-	await get_tree().process_frame # Every source has to be there first.
+	await FloorManager.completed(self) # Every source has to be there first.
 	for id: String in state:
 		set_pulled(StringName(id), true, true)
 

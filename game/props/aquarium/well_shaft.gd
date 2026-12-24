@@ -64,22 +64,28 @@ func _ready() -> void:
 		return
 	tank.fed.connect(func(_food: StringName) -> void: fed_at(Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))))
 	_build_walls()
+	await FloorManager.breathe(self)
 	_build_trim()
+	await FloorManager.breathe(self)
 	_build_surface()
+	await FloorManager.breathe(self)
 	_build_windows()
+	await FloorManager.breathe(self)
 	_build_drift()
+	await FloorManager.breathe(self)
 	_build_tower()
+	await FloorManager.breathe(self)
 	giant = WellGiant.new(_deep_look(preload("res://game/props/aquarium/well_giant.gdshader")))
 	add_child(giant)
 
 
 ## The floor may already have the tank. If not, the Well brings its own.
 func _find_tank() -> void:
-	for node: Node in get_parent().get_children():
+	for node: Node in FloorManager.siblings(self):
 		if node is Tank and (node as Tank).tank_id == "well":
 			tank = node as Tank
-			if not tank.is_node_ready():
-				await tank.ready
+			if not tank.is_filled:
+				await tank.filled
 			return
 	tank = Tank.new()
 	tank.name = "Tank"

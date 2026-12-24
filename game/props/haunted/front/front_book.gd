@@ -52,7 +52,7 @@ func _ready() -> void:
 		_typing = false
 		_typed = ""
 		if _asking and is_inside_tree() and not is_queued_for_deletion():
-			_stop_asking.call_deferred()
+			FloorManager.when_complete(_stop_asking)
 		_draw())
 	var house := HauntedHouse.of(self)
 	if house != null:

@@ -70,7 +70,7 @@ func _ready() -> void:
 	_halo = halo_material(false)
 	_dark = Blocks.material("reststop_night") as StandardMaterial3D
 	_show_lamps()
-	_find_sky.call_deferred()
+	FloorManager.when_complete(_find_sky)
 
 
 func capture() -> Variant:

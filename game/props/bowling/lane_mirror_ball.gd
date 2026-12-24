@@ -30,6 +30,7 @@ func _ready() -> void:
 	cylinder(0.05, 0.06, middle + Vector3(0, 0.31, 0), "#23211f r0.5")
 	_ball = pivot(middle)
 	part(_mirrors(0.3), Vector3.ZERO, _ball)
+	await FloorManager.breathe(self)
 	for tint: Color in [Color("4fe0d8"), Color("ff7a3c")]:
 		var light := OmniLight3D.new()
 		light.light_color = tint

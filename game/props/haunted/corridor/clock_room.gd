@@ -59,7 +59,7 @@ func _ready() -> void:
 	box(Vector3(0.11, 0.035, 0.002), Vector3(0.3, 0.862, -0.066), "#efe6cf r0.9").rotation.x = -0.4
 	words("One minute, unused", 0.011, Vector3(0.3, 0.863, -0.0645), Color("#2a2018"), "hand").rotation.x = -0.4
 	handle("The spare minute", Vector3(0.17, 0.28, 0.17), Vector3(0.3, 0.98, -0.16), _on_minute)
-	_gather.call_deferred()
+	FloorManager.when_complete(_gather)
 
 
 func capture() -> Variant:
@@ -71,10 +71,12 @@ func restore(state: Variant) -> void:
 	has_minute = state.minute
 	time = state.time
 	_minute.visible = has_minute
-	if _clocks.is_empty():
-		await get_tree().process_frame
+	FloorManager.when_complete(_set_clocks.bind(state.wound))
+
+
+func _set_clocks(wound: Array) -> void:
 	for clock: HauntedClock in _clocks:
-		if clock.whose in (state.wound as Array):
+		if clock.whose in wound:
 			clock.wound = true
 			clock.turn_to(time)
 			clock.describe()

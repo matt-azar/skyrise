@@ -45,6 +45,7 @@ func _ready() -> void:
 		pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_doors.append(door)
 		_panes.append(handle("Slide the glass", Vector3(1.17, 1.49, 0.014), Vector3.ZERO, func(_player: Player) -> void: _slide(0 if open_side == i + 1 else i + 1), door))
+		await FloorManager.breathe(self)
 	var plates := BowlingAssembly.new()
 	for prize: Array in PRIZES:
 		var at := prize[0] as Vector3
@@ -52,9 +53,11 @@ func _ready() -> void:
 		plates.box(Vector3(0.075, 0.022, 0.002), at + (prize[4] as Vector3), "#c9a24a r0.25 m0.9")
 		plates.text(prize[2], 0.017, at + (prize[4] as Vector3) + Vector3(0, 0, 0.0016), "#23211f r0.6", "bold")
 		handle("Read the plate", space, at + Vector3(0, space.y / 2.0, 0), func(_player: Player) -> void: Captions.say(self, prize[3]))
+		await FloorManager.breathe(self)
 	for i: int in 3: # Plaques at the back of the top shelf
 		plates.text(["OCT 9, 1962", "WALT", "PELL AWARD"][i], 0.026, Vector3(-0.62 + i * 0.37, TOP + 0.078, -0.103), "#23211f r0.6", "bold", Vector3(-9, 0, 0))
 	part(plates.build(), Vector3.ZERO)
+	await FloorManager.breathe(self)
 	for i: int in PHOTOS.size():
 		var x := -0.62 + i * 0.4
 		var picture := BowlingPicture.make(PHOTOS[i][0], Vector2(0.3, 0.244), "Look at the photograph", PHOTOS[i][1])
@@ -68,6 +71,7 @@ func _ready() -> void:
 		frame.box(Vector3(0.31, 0.26, 0.006), Vector3(0, 0.122, -0.006), "#23211f r0.8")
 		frame.box(Vector3(0.05, 0.2, 0.005), Vector3(0, 0.09, -0.045), "#23211f r0.8", Vector3(24, 0, 0))
 		part(frame.build(), Vector3.ZERO, picture)
+		await FloorManager.breathe(self)
 	_cup = pivot(LIFTED)
 	part(_prize_mesh(), Vector3.ZERO, _cup)
 	_cup_handle = handle("Lift out the trophy", Vector3(0.14, 0.26, 0.14), LIFTED + Vector3(0, 0.12, 0), _lift)

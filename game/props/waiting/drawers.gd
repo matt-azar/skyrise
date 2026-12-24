@@ -47,7 +47,7 @@ func _ready() -> void:
 	_drawer.hide()
 	if bank == MINE.x:
 		_label = words("", 0.03, _place_of(MINE.z * COLUMNS + MINE.y) + Vector3(0, 0.03, 0.011), Color("a8362b"), "typed")
-		_join.call_deferred()
+		FloorManager.when_complete(_join)
 	handle("Open a drawer", Vector3(COLUMNS * CELL.x, ROWS * CELL.y, 0.08), Vector3(0, LOW + ROWS * CELL.y / 2.0 - 0.02, FRONT + 0.02), func(player: Player) -> void:
 		var cell := cell_under(player)
 		if cell >= 0:

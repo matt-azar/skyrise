@@ -42,6 +42,7 @@ func _ready() -> void:
 	fronts.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	fronts.custom_aabb = AABB(Vector3(-0.7, 0.4, -0.3), Vector3(1.4, 1.0, 1.0))
 	add_child(fronts)
+	await FloorManager.breathe(self)
 	for i: int in COLUMNS * ROWS:
 		var at := place_of(i)
 		_drawers.set_instance_transform(i, Transform3D(Basis.IDENTITY, at))
@@ -53,6 +54,7 @@ func _ready() -> void:
 		_labels.append(label)
 		_handles.append(handle("Open drawer" + ("  " + label.text if not label.text.is_empty() else ""), Vector3(FRONT.x, FRONT.y, 0.05), at + Vector3(0, 0, 0.01),
 				func(player: Player) -> void: _open_at(player, i)))
+		await FloorManager.breathe(self)
 	_station = station("Card catalog", "", Vector3.ONE * 0.01, Vector3.ZERO, Vector3(0, 1.4, 0.8), Vector3(0, 1.2, 0.3))
 	_station.collision_layer = 0
 	_station.field_of_view = 36.0

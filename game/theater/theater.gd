@@ -83,7 +83,7 @@ func _ready() -> void:
 	_build_screen()
 	_build_curtains()
 	_build_house_lights()
-	_find_piano.call_deferred()
+	FloorManager.when_complete(_find_piano)
 	_tail = loop("loop_film_tail", Vector3(0, 3, 24), -8.0)
 	_apply_curtains()
 	_update_print()

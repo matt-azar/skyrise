@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f0ad14366f2500e1b8926c1327f4855f as 308d55312575563b949d810f4120f5bc
+
+[ext_resource type="Script" path="res://game/props/basement/vault/alert_panel.gd" id="ext_1"]
+
+[node name="VaultAlert" type="StaticBody3D" unique_id=1832264952]
+script = ExtResource("ext_1")

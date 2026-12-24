@@ -15,12 +15,12 @@ static func fuse(node: Node3D) -> void:
 				tools[material] = SurfaceTool.new()
 				tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 				tools[material].set_material(material)
-			var arrays := piece.mesh.surface_get_arrays(surface)
+			var arrays := Shapes.arrays_of(piece.mesh, surface)
 			for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 				arrays[extra] = null
 			var plain := ArrayMesh.new()
 			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-			tools[material].append_from(plain, 0, piece.transform)
+			tools[material].append_from(Shapes.loose(plain), 0, piece.transform)
 		node.remove_child(piece)
 		piece.free()
 	var whole := ArrayMesh.new()

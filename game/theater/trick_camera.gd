@@ -58,7 +58,7 @@ func _ready() -> void:
 	words("FEET   FRAMES", 0.0085, Vector3(0, 1.408, 0.1466), Color(0.88, 0.74, 0.45), "deco")
 	_build_finder()
 	set_process(false)
-	_count.call_deferred()
+	FloorManager.when_complete(_count)
 	Blocks.light_from_probes(self)
 
 

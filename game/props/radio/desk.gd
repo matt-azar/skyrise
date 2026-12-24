@@ -50,7 +50,7 @@ func _ready() -> void:
 		_pointer.show()
 		_describe())
 	_station.finished.connect(_pointer.hide)
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

@@ -32,12 +32,12 @@ static func _join(parent: Node3D, kept: Array) -> void:
 			tools[material] = SurfaceTool.new()
 			tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[material].set_material(material)
-		var arrays := part.mesh.surface_get_arrays(0)
+		var arrays := Shapes.arrays_of(part.mesh, 0)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2, Mesh.ARRAY_COLOR]:
 			arrays[extra] = null
 		var plain := ArrayMesh.new()
 		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		tools[material].append_from(plain, 0, part.transform)
+		tools[material].append_from(Shapes.loose(plain), 0, part.transform)
 		parent.remove_child(part)
 		part.free()
 	var whole := ArrayMesh.new()

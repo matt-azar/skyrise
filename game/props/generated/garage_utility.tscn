@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from ff646dbc2a99b6750d0d8822c11577b7 as 85ff29797501b1834ec0f60872c833ee
+
+[ext_resource type="PackedScene" path="res://art/models/utility_box_01/utility_box_01.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.52, 1.12, 0.43)
+
+[node name="GarageUtility" type="StaticBody3D" unique_id=560751727]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("box_1")
+
+[node name="UtilityBox011" parent="." unique_id=441108785 instance=ExtResource("ext_1")]

@@ -1,0 +1,765 @@
+[gd_scene format=3]
+; built from 39171e247f9de4604cd9ec186ee02408 as 469fa0a41d1cddb6e2f31f1b707e7b07
+
+[ext_resource type="Material" path="res://art/materials/deep_dressed.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(704, 411)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(40, 0.29999998, 30)
+
+[sub_resource type="BoxShape3D" id="box_22"]
+size = Vector3(40, 0.29999998, 30)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(35, 121)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.35, 4.6, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_23"]
+size = Vector3(2.35, 4.6, 0.79999995)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(16, 106)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.5, 4.6, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_24"]
+size = Vector3(0.5, 4.6, 0.79999995)
+
+[sub_resource type="BoxMesh" id="box_4"]
+lightmap_size_hint = Vector2i(50, 136)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3.85, 4.6, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_25"]
+size = Vector3(3.85, 4.6, 0.79999995)
+
+[sub_resource type="BoxMesh" id="box_5"]
+lightmap_size_hint = Vector2i(47, 59)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3.6, 0.9, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_26"]
+size = Vector3(3.6, 0.9, 0.79999995)
+
+[sub_resource type="BoxMesh" id="box_6"]
+lightmap_size_hint = Vector2i(47, 46)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(3.6, 0.19999999, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_27"]
+size = Vector3(3.6, 0.19999999, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_28"]
+size = Vector3(3.6, 3.5, 0.1)
+
+[sub_resource type="BoxMesh" id="box_7"]
+lightmap_size_hint = Vector2i(52, 69)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(4, 1.1999999, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_29"]
+size = Vector3(4, 1.1999999, 0.79999995)
+
+[sub_resource type="BoxMesh" id="box_8"]
+lightmap_size_hint = Vector2i(132, 218)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.79999995, 4.6, 12.049999)
+
+[sub_resource type="BoxShape3D" id="box_30"]
+size = Vector3(0.79999995, 4.6, 12.049999)
+
+[sub_resource type="BoxMesh" id="box_9"]
+lightmap_size_hint = Vector2i(16, 106)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.79999995, 4.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_31"]
+size = Vector3(0.79999995, 4.6, 0.5)
+
+[sub_resource type="BoxMesh" id="box_10"]
+lightmap_size_hint = Vector2i(32, 118)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.79999995, 4.6, 2.05)
+
+[sub_resource type="BoxShape3D" id="box_32"]
+size = Vector3(0.79999995, 4.6, 2.05)
+
+[sub_resource type="BoxMesh" id="box_11"]
+lightmap_size_hint = Vector2i(47, 59)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.79999995, 0.9, 3.6)
+
+[sub_resource type="BoxShape3D" id="box_33"]
+size = Vector3(0.79999995, 0.9, 3.6)
+
+[sub_resource type="BoxMesh" id="box_12"]
+lightmap_size_hint = Vector2i(47, 46)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.79999995, 0.19999999, 3.6)
+
+[sub_resource type="BoxShape3D" id="box_34"]
+size = Vector3(0.79999995, 0.19999999, 3.6)
+
+[sub_resource type="BoxShape3D" id="box_35"]
+size = Vector3(0.1, 3.5, 3.6)
+
+[sub_resource type="BoxMesh" id="box_13"]
+lightmap_size_hint = Vector2i(412, 498)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(40, 4.6, 0.79999995)
+
+[sub_resource type="BoxShape3D" id="box_36"]
+size = Vector3(40, 4.6, 0.79999995)
+
+[sub_resource type="BoxMesh" id="box_14"]
+lightmap_size_hint = Vector2i(139, 166)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(6.7999997, 4.6, 6.7999997)
+
+[sub_resource type="BoxShape3D" id="box_37"]
+size = Vector3(6.7999997, 4.6, 6.7999997)
+
+[sub_resource type="BoxMesh" id="box_15"]
+lightmap_size_hint = Vector2i(69, 140)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.3999999, 4.6, 4.2)
+
+[sub_resource type="BoxShape3D" id="box_38"]
+size = Vector3(2.3999999, 4.6, 4.2)
+
+[sub_resource type="BoxMesh" id="box_16"]
+lightmap_size_hint = Vector2i(13, 56)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.59999996, 2.2, 0.35)
+
+[sub_resource type="BoxShape3D" id="box_39"]
+size = Vector3(0.59999996, 2.2, 0.35)
+
+[sub_resource type="BoxMesh" id="box_17"]
+lightmap_size_hint = Vector2i(54, 72)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.3999999, 2, 2.6)
+
+[sub_resource type="BoxShape3D" id="box_40"]
+size = Vector3(2.3999999, 2, 2.6)
+
+[sub_resource type="BoxMesh" id="box_18"]
+lightmap_size_hint = Vector2i(31, 37)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.3999999, 0.39999998, 0.35)
+
+[sub_resource type="BoxShape3D" id="box_41"]
+size = Vector3(2.3999999, 0.39999998, 0.35)
+
+[sub_resource type="BoxMesh" id="box_19"]
+lightmap_size_hint = Vector2i(20, 25)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.5999999, 0.16, 0.099999994)
+
+[sub_resource type="BoxMesh" id="box_20"]
+lightmap_size_hint = Vector2i(6, 52)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.16, 2.24, 0.099999994)
+
+[sub_resource type="BoxMesh" id="box_21"]
+lightmap_size_hint = Vector2i(190, 194)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(18, 0.44, 0.59999996)
+
+[sub_resource type="BoxShape3D" id="box_42"]
+size = Vector3(18, 0.44, 0.59999996)
+
+[node name="DeepHallShell" type="StaticBody3D" unique_id=2016336139]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("box_22")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.825, 2.3, 15)
+mesh = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.825, 2.3, 15)
+shape = SubResource("box_23")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 2.3, 15)
+mesh = SubResource("box_3")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 2.3, 15)
+shape = SubResource("box_24")
+
+[node name="Box4" type="MeshInstance3D" parent="." unique_id=1990519359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 2.3, 15)
+mesh = SubResource("box_3")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 2.3, 15)
+shape = SubResource("box_24")
+
+[node name="Box5" type="MeshInstance3D" parent="." unique_id=1990519360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.925, 2.3, 15)
+mesh = SubResource("box_4")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.925, 2.3, 15)
+shape = SubResource("box_25")
+
+[node name="Box6" type="MeshInstance3D" parent="." unique_id=1990519361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.925, 2.3, 15)
+mesh = SubResource("box_4")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.925, 2.3, 15)
+shape = SubResource("box_25")
+
+[node name="Box7" type="MeshInstance3D" parent="." unique_id=1990519362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 2.3, 15)
+mesh = SubResource("box_3")
+
+[node name="Box7Shape" type="CollisionShape3D" parent="." unique_id=877938739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 2.3, 15)
+shape = SubResource("box_24")
+
+[node name="Box8" type="MeshInstance3D" parent="." unique_id=1990519363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 2.3, 15)
+mesh = SubResource("box_3")
+
+[node name="Box8Shape" type="CollisionShape3D" parent="." unique_id=917074132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 2.3, 15)
+shape = SubResource("box_24")
+
+[node name="Box9" type="MeshInstance3D" parent="." unique_id=1990519364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.825, 2.3, 15)
+mesh = SubResource("box_2")
+
+[node name="Box9Shape" type="CollisionShape3D" parent="." unique_id=956209525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.825, 2.3, 15)
+shape = SubResource("box_23")
+
+[node name="Box10" type="MeshInstance3D" parent="." unique_id=1262629356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.85, 4.15, 15)
+mesh = SubResource("box_5")
+
+[node name="Box10Shape" type="CollisionShape3D" parent="." unique_id=501410333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.85, 4.15, 15)
+shape = SubResource("box_26")
+
+[node name="Box11" type="MeshInstance3D" parent="." unique_id=1262629357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.85, 0.1, 15)
+mesh = SubResource("box_6")
+
+[node name="Box11Shape" type="CollisionShape3D" parent="." unique_id=540545726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.85, 0.1, 15)
+shape = SubResource("box_27")
+
+[node name="Box12Shape" type="CollisionShape3D" parent="." unique_id=579681119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.85, 1.95, 15.2)
+shape = SubResource("box_28")
+
+[node name="Box13" type="MeshInstance3D" parent="." unique_id=1262629359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 4.15, 15)
+mesh = SubResource("box_5")
+
+[node name="Box13Shape" type="CollisionShape3D" parent="." unique_id=618816512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 4.15, 15)
+shape = SubResource("box_26")
+
+[node name="Box14" type="MeshInstance3D" parent="." unique_id=1262629360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 0.1, 15)
+mesh = SubResource("box_6")
+
+[node name="Box14Shape" type="CollisionShape3D" parent="." unique_id=657951905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 0.1, 15)
+shape = SubResource("box_27")
+
+[node name="Box15Shape" type="CollisionShape3D" parent="." unique_id=697087298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.75, 1.95, 15.2)
+shape = SubResource("box_28")
+
+[node name="Box16" type="MeshInstance3D" parent="." unique_id=1262629362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 4.15, 15)
+mesh = SubResource("box_5")
+
+[node name="Box16Shape" type="CollisionShape3D" parent="." unique_id=736222691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 4.15, 15)
+shape = SubResource("box_26")
+
+[node name="Box17" type="MeshInstance3D" parent="." unique_id=1262629363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0.1, 15)
+mesh = SubResource("box_6")
+
+[node name="Box17Shape" type="CollisionShape3D" parent="." unique_id=775358084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0.1, 15)
+shape = SubResource("box_27")
+
+[node name="Box18Shape" type="CollisionShape3D" parent="." unique_id=814493477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 1.95, 15.2)
+shape = SubResource("box_28")
+
+[node name="Box19" type="MeshInstance3D" parent="." unique_id=1262629365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 15)
+mesh = SubResource("box_7")
+
+[node name="Box19Shape" type="CollisionShape3D" parent="." unique_id=853628870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 15)
+shape = SubResource("box_29")
+
+[node name="Box20" type="MeshInstance3D" parent="." unique_id=1262629389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 4.15, 15)
+mesh = SubResource("box_5")
+
+[node name="Box20Shape" type="CollisionShape3D" parent="." unique_id=1792878302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 4.15, 15)
+shape = SubResource("box_26")
+
+[node name="Box21" type="MeshInstance3D" parent="." unique_id=1262629390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0.1, 15)
+mesh = SubResource("box_6")
+
+[node name="Box21Shape" type="CollisionShape3D" parent="." unique_id=1832013695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0.1, 15)
+shape = SubResource("box_27")
+
+[node name="Box22Shape" type="CollisionShape3D" parent="." unique_id=1871149088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 1.95, 15.2)
+shape = SubResource("box_28")
+
+[node name="Box23" type="MeshInstance3D" parent="." unique_id=1262629392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 4.15, 15)
+mesh = SubResource("box_5")
+
+[node name="Box23Shape" type="CollisionShape3D" parent="." unique_id=1910284481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 4.15, 15)
+shape = SubResource("box_26")
+
+[node name="Box24" type="MeshInstance3D" parent="." unique_id=1262629393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 0.1, 15)
+mesh = SubResource("box_6")
+
+[node name="Box24Shape" type="CollisionShape3D" parent="." unique_id=1949419874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 0.1, 15)
+shape = SubResource("box_27")
+
+[node name="Box25Shape" type="CollisionShape3D" parent="." unique_id=1988555267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 1.95, 15.2)
+shape = SubResource("box_28")
+
+[node name="Box26" type="MeshInstance3D" parent="." unique_id=1262629395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.85, 4.15, 15)
+mesh = SubResource("box_5")
+
+[node name="Box26Shape" type="CollisionShape3D" parent="." unique_id=2027690660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.85, 4.15, 15)
+shape = SubResource("box_26")
+
+[node name="Box27" type="MeshInstance3D" parent="." unique_id=1262629396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.85, 0.1, 15)
+mesh = SubResource("box_6")
+
+[node name="Box27Shape" type="CollisionShape3D" parent="." unique_id=2066826053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.85, 0.1, 15)
+shape = SubResource("box_27")
+
+[node name="Box28Shape" type="CollisionShape3D" parent="." unique_id=2105961446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.85, 1.95, 15.2)
+shape = SubResource("box_28")
+
+[node name="Box29" type="MeshInstance3D" parent="." unique_id=1262629398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, -8.975)
+mesh = SubResource("box_8")
+
+[node name="Box29Shape" type="CollisionShape3D" parent="." unique_id=2145096839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, -8.975)
+shape = SubResource("box_30")
+
+[node name="Box30" type="MeshInstance3D" parent="." unique_id=1262629422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, 0.9)
+mesh = SubResource("box_9")
+
+[node name="Box30Shape" type="CollisionShape3D" parent="." unique_id=936862623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, 0.9)
+shape = SubResource("box_31")
+
+[node name="Box31" type="MeshInstance3D" parent="." unique_id=1262629423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, 5)
+mesh = SubResource("box_9")
+
+[node name="Box31Shape" type="CollisionShape3D" parent="." unique_id=975998016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, 5)
+shape = SubResource("box_31")
+
+[node name="Box32" type="MeshInstance3D" parent="." unique_id=1262629424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, 9.1)
+mesh = SubResource("box_9")
+
+[node name="Box32Shape" type="CollisionShape3D" parent="." unique_id=1015133409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, 9.1)
+shape = SubResource("box_31")
+
+[node name="Box33" type="MeshInstance3D" parent="." unique_id=1262629425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, 13.975)
+mesh = SubResource("box_10")
+
+[node name="Box33Shape" type="CollisionShape3D" parent="." unique_id=1054268802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.3, 13.975)
+shape = SubResource("box_32")
+
+[node name="Box34" type="MeshInstance3D" parent="." unique_id=1262629426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.15, -1.15)
+mesh = SubResource("box_11")
+
+[node name="Box34Shape" type="CollisionShape3D" parent="." unique_id=1093404195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.15, -1.15)
+shape = SubResource("box_33")
+
+[node name="Box35" type="MeshInstance3D" parent="." unique_id=1262629427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -1.15)
+mesh = SubResource("box_12")
+
+[node name="Box35Shape" type="CollisionShape3D" parent="." unique_id=1132539588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -1.15)
+shape = SubResource("box_34")
+
+[node name="Box36Shape" type="CollisionShape3D" parent="." unique_id=1171674981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 1.95, -1.15)
+shape = SubResource("box_35")
+
+[node name="Box37" type="MeshInstance3D" parent="." unique_id=1262629429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.15, 2.95)
+mesh = SubResource("box_11")
+
+[node name="Box37Shape" type="CollisionShape3D" parent="." unique_id=1210810374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.15, 2.95)
+shape = SubResource("box_33")
+
+[node name="Box38" type="MeshInstance3D" parent="." unique_id=1262629430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, 2.95)
+mesh = SubResource("box_12")
+
+[node name="Box38Shape" type="CollisionShape3D" parent="." unique_id=1249945767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, 2.95)
+shape = SubResource("box_34")
+
+[node name="Box39Shape" type="CollisionShape3D" parent="." unique_id=1289081160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 1.95, 2.95)
+shape = SubResource("box_35")
+
+[node name="Box40" type="MeshInstance3D" parent="." unique_id=1262629455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.15, 7.05)
+mesh = SubResource("box_11")
+
+[node name="Box40Shape" type="CollisionShape3D" parent="." unique_id=80846944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.15, 7.05)
+shape = SubResource("box_33")
+
+[node name="Box41" type="MeshInstance3D" parent="." unique_id=1262629456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, 7.05)
+mesh = SubResource("box_12")
+
+[node name="Box41Shape" type="CollisionShape3D" parent="." unique_id=119982337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, 7.05)
+shape = SubResource("box_34")
+
+[node name="Box42Shape" type="CollisionShape3D" parent="." unique_id=159117730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 1.95, 7.05)
+shape = SubResource("box_35")
+
+[node name="Box43" type="MeshInstance3D" parent="." unique_id=1262629458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.15, 11.15)
+mesh = SubResource("box_11")
+
+[node name="Box43Shape" type="CollisionShape3D" parent="." unique_id=198253123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.15, 11.15)
+shape = SubResource("box_33")
+
+[node name="Box44" type="MeshInstance3D" parent="." unique_id=1262629459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, 11.15)
+mesh = SubResource("box_12")
+
+[node name="Box44Shape" type="CollisionShape3D" parent="." unique_id=237388516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, 11.15)
+shape = SubResource("box_34")
+
+[node name="Box45Shape" type="CollisionShape3D" parent="." unique_id=276523909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 1.95, 11.15)
+shape = SubResource("box_35")
+
+[node name="Box46" type="MeshInstance3D" parent="." unique_id=1262629461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, -8.975)
+mesh = SubResource("box_8")
+
+[node name="Box46Shape" type="CollisionShape3D" parent="." unique_id=315659302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, -8.975)
+shape = SubResource("box_30")
+
+[node name="Box47" type="MeshInstance3D" parent="." unique_id=1262629462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 0.9)
+mesh = SubResource("box_9")
+
+[node name="Box47Shape" type="CollisionShape3D" parent="." unique_id=354794695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 0.9)
+shape = SubResource("box_31")
+
+[node name="Box48" type="MeshInstance3D" parent="." unique_id=1262629463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 5)
+mesh = SubResource("box_9")
+
+[node name="Box48Shape" type="CollisionShape3D" parent="." unique_id=393930088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 5)
+shape = SubResource("box_31")
+
+[node name="Box49" type="MeshInstance3D" parent="." unique_id=1262629464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 9.1)
+mesh = SubResource("box_9")
+
+[node name="Box49Shape" type="CollisionShape3D" parent="." unique_id=433065481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 9.1)
+shape = SubResource("box_31")
+
+[node name="Box50" type="MeshInstance3D" parent="." unique_id=1262629488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 13.975)
+mesh = SubResource("box_10")
+
+[node name="Box50Shape" type="CollisionShape3D" parent="." unique_id=1372314913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.3, 13.975)
+shape = SubResource("box_32")
+
+[node name="Box51" type="MeshInstance3D" parent="." unique_id=1262629489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.15, -1.15)
+mesh = SubResource("box_11")
+
+[node name="Box51Shape" type="CollisionShape3D" parent="." unique_id=1411450306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.15, -1.15)
+shape = SubResource("box_33")
+
+[node name="Box52" type="MeshInstance3D" parent="." unique_id=1262629490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -1.15)
+mesh = SubResource("box_12")
+
+[node name="Box52Shape" type="CollisionShape3D" parent="." unique_id=1450585699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -1.15)
+shape = SubResource("box_34")
+
+[node name="Box53Shape" type="CollisionShape3D" parent="." unique_id=1489721092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 1.95, -1.15)
+shape = SubResource("box_35")
+
+[node name="Box54" type="MeshInstance3D" parent="." unique_id=1262629492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.15, 2.95)
+mesh = SubResource("box_11")
+
+[node name="Box54Shape" type="CollisionShape3D" parent="." unique_id=1528856485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.15, 2.95)
+shape = SubResource("box_33")
+
+[node name="Box55" type="MeshInstance3D" parent="." unique_id=1262629493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, 2.95)
+mesh = SubResource("box_12")
+
+[node name="Box55Shape" type="CollisionShape3D" parent="." unique_id=1567991878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, 2.95)
+shape = SubResource("box_34")
+
+[node name="Box56Shape" type="CollisionShape3D" parent="." unique_id=1607127271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 1.95, 2.95)
+shape = SubResource("box_35")
+
+[node name="Box57" type="MeshInstance3D" parent="." unique_id=1262629495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.15, 7.05)
+mesh = SubResource("box_11")
+
+[node name="Box57Shape" type="CollisionShape3D" parent="." unique_id=1646262664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.15, 7.05)
+shape = SubResource("box_33")
+
+[node name="Box58" type="MeshInstance3D" parent="." unique_id=1262629496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, 7.05)
+mesh = SubResource("box_12")
+
+[node name="Box58Shape" type="CollisionShape3D" parent="." unique_id=1685398057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, 7.05)
+shape = SubResource("box_34")
+
+[node name="Box59Shape" type="CollisionShape3D" parent="." unique_id=1724533450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 1.95, 7.05)
+shape = SubResource("box_35")
+
+[node name="Box60" type="MeshInstance3D" parent="." unique_id=1262629521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.15, 11.15)
+mesh = SubResource("box_11")
+
+[node name="Box60Shape" type="CollisionShape3D" parent="." unique_id=516299234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.15, 11.15)
+shape = SubResource("box_33")
+
+[node name="Box61" type="MeshInstance3D" parent="." unique_id=1262629522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, 11.15)
+mesh = SubResource("box_12")
+
+[node name="Box61Shape" type="CollisionShape3D" parent="." unique_id=555434627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, 11.15)
+shape = SubResource("box_34")
+
+[node name="Box62Shape" type="CollisionShape3D" parent="." unique_id=594570020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 1.95, 11.15)
+shape = SubResource("box_35")
+
+[node name="Box63" type="MeshInstance3D" parent="." unique_id=1262629524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -15)
+mesh = SubResource("box_13")
+
+[node name="Box63Shape" type="CollisionShape3D" parent="." unique_id=633705413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -15)
+shape = SubResource("box_36")
+
+[node name="Box64" type="MeshInstance3D" parent="." unique_id=1262629525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.3, -2.1)
+mesh = SubResource("box_14")
+
+[node name="Box64Shape" type="CollisionShape3D" parent="." unique_id=672840806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.3, -2.1)
+shape = SubResource("box_37")
+
+[node name="Box65" type="MeshInstance3D" parent="." unique_id=1262629526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2.3, -2.1)
+mesh = SubResource("box_14")
+
+[node name="Box65Shape" type="CollisionShape3D" parent="." unique_id=711976199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2.3, -2.1)
+shape = SubResource("box_37")
+
+[node name="Box66" type="MeshInstance3D" parent="." unique_id=1262629527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -3.4)
+mesh = SubResource("box_15")
+
+[node name="Box66Shape" type="CollisionShape3D" parent="." unique_id=751111592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -3.4)
+shape = SubResource("box_38")
+
+[node name="Box67" type="MeshInstance3D" parent="." unique_id=1262629528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.1, 1.125)
+mesh = SubResource("box_16")
+
+[node name="Box67Shape" type="CollisionShape3D" parent="." unique_id=790246985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.1, 1.125)
+shape = SubResource("box_39")
+
+[node name="Box68" type="MeshInstance3D" parent="." unique_id=1262629529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.1, 1.125)
+mesh = SubResource("box_16")
+
+[node name="Box68Shape" type="CollisionShape3D" parent="." unique_id=829382378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.1, 1.125)
+shape = SubResource("box_39")
+
+[node name="Box69" type="MeshInstance3D" parent="." unique_id=1262629530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+mesh = SubResource("box_17")
+
+[node name="Box69Shape" type="CollisionShape3D" parent="." unique_id=868517771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+shape = SubResource("box_40")
+
+[node name="Box70" type="MeshInstance3D" parent="." unique_id=1262629554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 1.125)
+mesh = SubResource("box_18")
+
+[node name="Box70Shape" type="CollisionShape3D" parent="." unique_id=1807767203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 1.125)
+shape = SubResource("box_41")
+
+[node name="Box71" type="MeshInstance3D" parent="." unique_id=1262629555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.32, 1.34)
+mesh = SubResource("box_19")
+
+[node name="Box72" type="MeshInstance3D" parent="." unique_id=1262629556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.12, 1.34)
+mesh = SubResource("box_20")
+
+[node name="Box73" type="MeshInstance3D" parent="." unique_id=1262629557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 1.12, 1.34)
+mesh = SubResource("box_20")
+
+[node name="Box74" type="MeshInstance3D" parent="." unique_id=1262629558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -14.25)
+mesh = SubResource("box_21")
+
+[node name="Box74Shape" type="CollisionShape3D" parent="." unique_id=1964308775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -14.25)
+shape = SubResource("box_42")
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.44, -14.2)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(1.2, 1, 0.8)
+prompt = "Sit down"
+
+[node name="Seat2" type="Area3D" parent="." unique_id=1282407809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.44, -14.2)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(1.2, 1, 0.8)
+prompt = "Sit down"
+
+[node name="Seat3" type="Area3D" parent="." unique_id=1282407810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, -14.2)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(1.2, 1, 0.8)
+prompt = "Sit down"
+
+[node name="Seat4" type="Area3D" parent="." unique_id=1282407811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.44, -14.2)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(1.2, 1, 0.8)
+prompt = "Sit down"
+
+[node name="Seat5" type="Area3D" parent="." unique_id=1282407812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.44, -14.2)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(1.2, 1, 0.8)
+prompt = "Sit down"

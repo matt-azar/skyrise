@@ -40,7 +40,7 @@ static func _grow(kind: int, full: bool) -> ArrayMesh:
 ## The same mesh without the triangles that have no area, where leaves end in a
 ## point. That is a third or more of a small leaf.
 static func trimmed(mesh: ArrayMesh) -> ArrayMesh:
-	var arrays := mesh.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(mesh)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var all: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var kept := PackedInt32Array()

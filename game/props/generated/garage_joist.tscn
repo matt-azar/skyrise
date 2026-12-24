@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from b0b7bc218715b8448b0901e42c0419b2 as 42d803f6f2b78d3e77820a6ce95a7689
+
+[ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(91, 96)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.29999998, 0.32, 8.4)
+
+[node name="GarageJoist" type="StaticBody3D" unique_id=673538564]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("box_1")

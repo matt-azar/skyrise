@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 34746eb94cbfce9b9f84f91e23ebe06a as 4ae6f093ae34427eb2a783b4d7b135a6
+
+[ext_resource type="Script" path="res://game/props/basement/vault/hat_pegs.gd" id="ext_1"]
+
+[node name="VaultHatPegs" type="StaticBody3D" unique_id=360629740]
+script = ExtResource("ext_1")

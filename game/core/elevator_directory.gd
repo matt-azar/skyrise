@@ -31,7 +31,7 @@ func _ready() -> void:
 		made.block(Vector3(TOWER_X, (low + high) / 2.0, 0.009), Vector3(steps[i].y + 0.008, high - low + 0.004, 0.002), BRASS)
 		made.block(Vector3(TOWER_X, (low + high) / 2.0, 0.01), Vector3(steps[i].y, high - low - 0.002, 0.002), "#1b352e r0.4")
 	made.block(Vector3(TOWER_X, TOP + 0.05, 0.009), Vector3(0.004, 0.08, 0.002), BRASS)
-	made.block(Vector3(TOWER_X, FOOT - 0.004, 0.009), Vector3(0.26, 0.004, 0.002), BRASS)
+	made.block(Vector3(TOWER_X, _height(0.5) - 0.002, 0.0125), Vector3(0.26, 0.004, 0.002), BRASS)
 	var floors: Array[Dictionary] = []
 	for stop: Dictionary in stops:
 		if floors.is_empty() or floors[-1].id != stop.floor:

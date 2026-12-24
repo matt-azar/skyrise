@@ -128,7 +128,7 @@ func restore(state: Variant) -> void:
 		_carousel.rotation.y = -_angle_of(record)
 		_carry(1.0)
 		_needle_to(0.0, 0.0)
-		_start.call_deferred(float(saved.get("at", 0.0)))
+		FloorManager.when_complete(_start.bind(float(saved.get("at", 0.0))))
 	elif not queue.is_empty():
 		_fetch()
 	_show_cards()

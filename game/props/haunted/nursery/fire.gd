@@ -46,6 +46,6 @@ func set_lit(now: bool) -> void:
 	_coals.transparency = 0.0
 	_coals.material_override = null if now else Blocks.material("#1c1817 r0.95")
 	if now:
-		_sound.play.call_deferred()
+		FloorManager.when_complete(_sound.play)
 	else:
 		_sound.stop()

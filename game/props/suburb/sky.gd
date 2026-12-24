@@ -54,7 +54,7 @@ func _ready() -> void:
 	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_hang_lamps()
 	_hang_stars()
-	_simple_shadows.call_deferred()
+	FloorManager.when_complete(_simple_shadows)
 	for node: Node in get_tree().root.find_children("*", "WorldEnvironment", true, false):
 		_world = node as WorldEnvironment
 	if _world != null and _world.environment != null:

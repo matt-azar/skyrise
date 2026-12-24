@@ -117,5 +117,5 @@ func _facets() -> ArrayMesh:
 		var count := maxi(roundi(cos(tilt) * 36.0), 3)
 		for i: int in count:
 			var turn := Basis(Vector3.UP, TAU * i / count) * Basis(Vector3.RIGHT, -tilt)
-			tool.append_from(tile, 0, Transform3D(turn, turn * Vector3(0, 0, 0.23)))
+			tool.append_from(Shapes.loose(tile), 0, Transform3D(turn, turn * Vector3(0, 0, 0.23)))
 	return tool.commit()

@@ -34,7 +34,7 @@ static func fuse(node: Node3D) -> void:
 			tools[material] = SurfaceTool.new()
 			tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[material].set_material(material)
-		var arrays := part.mesh.surface_get_arrays(0)
+		var arrays := Shapes.arrays_of(part.mesh, 0)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 			arrays[extra] = null
 		var plain := ArrayMesh.new()
@@ -43,7 +43,7 @@ static func fuse(node: Node3D) -> void:
 		var loose := SurfaceTool.new()
 		loose.create_from(plain, 0)
 		loose.deindex()
-		tools[material].append_from(loose.commit(), 0, part.transform)
+		tools[material].append_from(Shapes.loose(loose.commit()), 0, part.transform)
 		node.remove_child(part)
 		part.queue_free()
 	if tools.is_empty():

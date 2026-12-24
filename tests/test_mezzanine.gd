@@ -46,7 +46,7 @@ func test_the_table_plays_back_and_remembers() -> void:
 func test_the_model_has_every_stop() -> void:
 	await _start()
 	var model := _prop("TowerModel")
-	for stop: Dictionary in Building.stops():
+	for stop: Dictionary in Building.stops_above_ground():
 		check(model.find_child("Level%d" % int(stop.level), true, false) is Interactable, "no button for level %d" % int(stop.level))
 	await _stand(Vector3(14.4, 0, -8.7), PI * 0.0)
 	await use(model.find_child("Level30", true, false) as Interactable, "the button for 30")
@@ -56,7 +56,7 @@ func test_the_model_has_every_stop() -> void:
 	model.call("press_level", 30)
 	check(not lit.has(30), "level 30 did not go out")
 	model.call("_toggle_all")
-	equal(lit.size(), Building.stops().size(), "levels lit at once")
+	equal(lit.size(), Building.stops_above_ground().size(), "levels lit at once")
 
 
 func test_things_in_the_cafe() -> void:

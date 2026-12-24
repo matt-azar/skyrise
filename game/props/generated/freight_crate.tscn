@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 546517ec455f0da4eea60ee3c5cdc75a as aadbe4538586ad260c3dc490cae26a85
+
+[ext_resource type="Script" path="res://game/props/basement/freight/crate.gd" id="ext_1"]
+
+[node name="FreightCrate" type="StaticBody3D" unique_id=204490124]
+script = ExtResource("ext_1")

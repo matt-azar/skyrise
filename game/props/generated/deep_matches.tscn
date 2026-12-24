@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 73c23b0f7e351b39bbff02673c02da15 as 292d40122ba786a171e12a9bce40392b
+
+[ext_resource type="Script" path="res://game/props/basement/deep/matches.gd" id="ext_1"]
+
+[node name="DeepMatches" type="StaticBody3D" unique_id=1039523671]
+script = ExtResource("ext_1")

@@ -11,7 +11,7 @@ func _ready() -> void:
 		var use := handle("", Vector3(0.1, 0.2, 0.08), Vector3(x, 1.24, 0.04), Callable(self, &"_flip").bind(bank, toggle))
 		use.name = ["North", "South"][bank]
 	words("BIG LAMPS\nGive them a minute.", 0.013, Vector3(0, 1.155, 0.0265), Color("1c2b4a"), "bold")
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func _lamps() -> GymCourtLamps:

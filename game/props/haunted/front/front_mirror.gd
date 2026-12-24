@@ -33,7 +33,7 @@ func _ready() -> void:
 	_use = handle("", Vector3(size.x + 0.2, size.y + 0.2, 0.1), Vector3(0, 0, 0.08), func(_by: Player) -> void: cover(not covered))
 	_use.prompt = "Lift the cloth"
 	_ghost = HauntedGhost.add_to(self, "stranger", Vector3(0, -1.55, 5.0))
-	_only_in_mirrors.call_deferred()
+	FloorManager.when_complete(_only_in_mirrors)
 	HauntedHouse.behind_back(self, 30.0, Vector3.ZERO, func() -> void:
 		if not covered and HauntedHouse.of(self).distance(global_position) > 3.0:
 			cover(true, true))

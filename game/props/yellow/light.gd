@@ -72,11 +72,15 @@ func _ready() -> void:
 	drawn.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(drawn)
-	var floors := FloorManager.containing(self)
-	if floors != null:
-		var root := get_parent().get_parent().get_parent().get_node_or_null(^"Lights")
-		for i: int in _fixtures.size():
-			_real.append(root.get_node_or_null("Tube%d" % i) as Light3D if root != null else null)
+	_real.resize(_fixtures.size())
+	if FloorManager.containing(self) != null:
+		FloorManager.when_complete(_find_real)
+
+
+func _find_real() -> void:
+	var root := get_parent().get_parent().get_parent().get_node_or_null(^"Lights")
+	for i: int in _fixtures.size():
+		_real[i] = root.get_node_or_null("Tube%d" % i) as Light3D if root != null else null
 
 
 func _exit_tree() -> void:

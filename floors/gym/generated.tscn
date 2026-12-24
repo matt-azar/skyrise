@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d920ee0c1ba8977e249fc70ca24f32db as 565e7fd58463b59e97c552dc9e1e3fc2
+; built from af278d8e47d6f74818b37a5432beb7c2 as 565e7fd58463b59e97c552dc9e1e3fc2
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]

@@ -323,7 +323,7 @@ func _make_pot() -> void:
 
 ## Squares a round mound off, so it fills the corners of the pot.
 func _flat_edge(mesh: ArrayMesh) -> ArrayMesh:
-	var arrays := mesh.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(mesh)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var size: Vector3 = BonsaiTree.KINDS[style][5]
 	for i: int in points.size():

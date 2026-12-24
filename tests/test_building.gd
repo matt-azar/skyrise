@@ -62,7 +62,7 @@ func _check_reachable(stop: Dictionary) -> void:
 	await wait_until(game.elevator.is_open, 5.0, "the elevator doors")
 	await physics_frames(2)
 	var data := Building.read_json("res://data/floors/%s.json" % stop.floor)
-	var reached := _flood(Building.elevation(int(stop.level)))
+	var reached := _flood(Building.elevation(int(stop.level)), 400.0 if data.get("underground", false) else 40.0)
 	for room: Dictionary in data.rooms:
 		var rect: Array = room.rect
 		var ground := Building.elevation(game.floors.base) + Building.lift(data.id, room.get("storey", 0))
@@ -78,8 +78,12 @@ func _check_reachable(stop: Dictionary) -> void:
 				area -= hole.intersection(Rect2(rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1])).get_area()
 		var share := inside * CELL * CELL / area
 		check(share > 0.25, "%s: only %d%% of %s can be walked to" % [stop.floor, share * 100, room.id])
+	var limits := Rect2(-20, -15, 40, 30)
+	if data.get("underground", false): # With room for the stairs to the next section.
+		for room: Dictionary in data.rooms:
+			limits = limits.merge(Rect2(room.rect[0], room.rect[1], room.rect[2] - room.rect[0], room.rect[3] - room.rect[1]).grow(9.0))
 	for at: Vector3 in reached.values():
-		if absf(at.x) > 20.0 or absf(at.z) > 15.0:
+		if not limits.has_point(Vector2(at.x, at.z)):
 			check(false, "%s: the player can get outside at %s" % [stop.floor, at])
 			break
 	for node: Node in game.floors.floor_root.find_children("*", "Area3D", true, false):
@@ -108,7 +112,7 @@ func _body() -> CapsuleShape3D:
 
 ## Walks a grid from the elevator cab, up and down ramps and stairs, testing the
 ## player's size at each step. Returns where the feet can be.
-func _flood(height: float) -> Dictionary[Vector3i, Vector3]:
+func _flood(height: float, reach := 40.0) -> Dictionary[Vector3i, Vector3]:
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = _body()
 	query.collision_mask = 1
@@ -120,7 +124,7 @@ func _flood(height: float) -> Dictionary[Vector3i, Vector3]:
 		var from: Vector3 = edge.pop_back()
 		for step: Vector2i in STEPS:
 			var next := from + Vector3(step.x, 0, step.y) * CELL
-			if reached.has(_cell(next)) or Vector2(next.x, next.z).length() > 40.0:
+			if reached.has(_cell(next)) or Vector2(next.x, next.z).length() > reach:
 				continue
 			var ground := _ground(space, next)
 			var halfway := _ground(space, (from + next) / 2.0)
