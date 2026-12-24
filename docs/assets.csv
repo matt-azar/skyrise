@@ -3651,3 +3651,42 @@ art/sounds/loop_lab_front_line.ogg,Made by tools/audio/lab_front.py,Made for Sky
 art/sounds/loop_lab_front_music.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lab_front_shower.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
 art/voices/lab_front/*.ogg,"The secret lab's announcements and telephone messages, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/textures/lab_hangar/consoles_a.png,Drawn by tools/assets/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_hangar/consoles_b.png,Drawn by tools/assets/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_hangar/hazard.png,Drawn by tools/assets/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_hangar/things.png,Drawn by tools/assets/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/materials/lab_hangar_hazard.tres,Magenta and yellow stripes,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_bend.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_breaker.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_chain.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_clank_0.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_clank_1.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_clank_2.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_cloth.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_coil.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_door_stop.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_doorbell.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_flip.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_honk.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_hook.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_horn.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_pry.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_quench.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_setdown.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_shear.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_splash.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_starter.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_swell.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_thump.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_trip.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_crane.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_doors.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_engine.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_field.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_hum.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_note.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_ours.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_plot.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_torch.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_wind.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/voices/lab_hangar/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work

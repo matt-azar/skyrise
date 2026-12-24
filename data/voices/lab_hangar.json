@@ -1,0 +1,12 @@
+{
+  "lines": {
+    "vail_power": { "voice": "bf_emma", "effect": "speaker", "text": "Power is good. Now the coils, in opposite pairs. One, then five." },
+    "vail_coils": { "voice": "bf_emma", "effect": "speaker", "text": "The ring is balanced. Tune it. Listen for the beat to slow down." },
+    "vail_tuned": { "voice": "bf_emma", "effect": "speaker", "text": "There. They agree. You may raise the field. Slowly, please." },
+    "vail_field": { "voice": "bf_emma", "effect": "speaker", "text": "Field is up. Whatever is floating was not tied down. We did ask." },
+    "rourke_doors": { "voice": "am_michael", "effect": "speaker", "text": "Doors are opening. Mind the edge. There isn't any more building after that." },
+    "rourke_tape": { "voice": "am_michael", "effect": "tape", "text": "Pete Rourke, crew chief. The tractor starts, the crane works, and the coffee is fresh. Sit wherever you like. We oiled the chair." },
+    "vail_tape": { "voice": "bf_emma", "effect": "tape", "text": "Doctor Vail. For the record, I built the lifting field to see what the Article weighs. It weighs what it wants to. On Tuesdays it weighs less." },
+    "tull_tape": { "voice": "am_onyx", "effect": "tape", "text": "Colonel Tull. This hangar was cleaned for inspection. There is no inspection. I just thought it ought to look nice." }
+  }
+}

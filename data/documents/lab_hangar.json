@@ -1,0 +1,62 @@
+{
+  "checklist": { "name": "the start-up card", "style": "typed", "pages": [[
+    {"title": "LIFTING FIELD"}, {"small": "Start-up. Four desks, left to right. L. Vail."}, {"line": true},
+    {"text": "1. POWER. Close the main breaker. Raise the exciter until the bus stands in the green."},
+    {"text": "2. COILS. Eight switches. Always the one and then its opposite, or the relay throws them all out."},
+    {"text": "3. TUNING. Match our note to the Article's. Then bring the two traces together."},
+    {"text": "4. FIELD. Raise the lever slowly."},
+    {"hand": "Drink your coffee first."}
+  ], [
+    {"title": "WHAT IT IS"}, {"line": true},
+    {"text": "It is a very large, very patient push. The Article does the clever part. We only ask politely."},
+    {"text": "Nothing here can hurt the Article. Nothing here can hurt anyone. If in doubt, press QUENCH and everything comes down where it was."},
+    {"text": "We have never found out why it comes down where it was."}
+  ]] },
+  "observed": { "name": "the gallery log", "style": "typed", "pages": [[
+    {"title": "GALLERY LOG"}, {"small": "To be kept by whoever is still here."}, {"line": true},
+    {"text": "It came up the stairs and tried all four desks, starting with the last."},
+    {"text": "It threw coil 1, then coil 2. The relay corrected it. It did this again to be sure."},
+    {"text": "It raised the lever, lowered it, and raised it."},
+    {"text": "It went down and sat in the chair. The chair went up."},
+    {"text": "It did not seem surprised."},
+    {"hand": "Written ahead of time. - L.V."}
+  ]] },
+  "scrap_log": { "name": "the scrap log", "style": "note", "size": [0.15, 0.2], "pages": [[
+    {"hand": "SCRAP. Sheet 1 of 1.", "points": 46}, {"hand": "Cut in half Monday. Whole by lunch.", "points": 40},
+    {"hand": "Burned a hole. Dell watched it four hours. Hole stayed.", "points": 40},
+    {"hand": "Dell sneezed.", "points": 40}, {"hand": "No hole.", "points": 40}, {"hand": "- Pete", "points": 40}
+  ]] },
+  "rules": { "name": "the hangar rules", "style": "plain", "pages": [[
+    {"title": "HANGAR RULES", "points": 52}, {"line": true},
+    {"text": "1. The Article is a guest. Say good morning.", "points": 30},
+    {"text": "2. No loads over the Article.", "points": 30}, {"text": "3. No smoking, welding or whistling.", "points": 30},
+    {"text": "4. Tie down your hat.", "points": 30}, {"text": "5. When the horn sounds, the doors move. It is a long way down.", "points": 30},
+    {"text": "6. Nobody locks up.", "points": 30}, {"gap": 12}, {"small": "P. Rourke, crew chief"}
+  ]] },
+  "crane_card": { "name": "the crane card", "style": "typed", "size": [0.18, 0.24], "pages": [[
+    {"title": "CRANE", "points": 48}, {"line": true},
+    {"text": "The yellow spot on the floor is under the hook.", "points": 28}, {"text": "Come down to the ring. Hook on. Go up before you go anywhere.", "points": 28},
+    {"text": "The floor scale takes two tons. Try the one-ton weight on it with the field off, then with the field on.", "points": 28},
+    {"text": "The front office wants its weight back.", "points": 28}
+  ]] },
+  "notice": { "name": "a notice from the colonel", "style": "typed", "pages": [[
+    {"small": "WEIGHTS AND MEASURES, ANNEX. NOVEMBER 1962."}, {"title": "TO ALL HANDS"}, {"line": true},
+    {"text": "As of Friday the hangar will be left ready and empty."},
+    {"text": "Leave the tools out. Leave the chair where it is. Leave the switches where a person could find them."},
+    {"text": "Fifteen years ago someone left a door open for us. The least we can do is the same."},
+    {"text": "Go home. Take your hats."}, {"gap": 10}, {"hand": "A. Tull, Col."}
+  ]] },
+  "bulb_log": { "name": "the porch book", "style": "letter", "size": [0.15, 0.2], "pages": [[
+    {"title": "THE PORCH LIGHT", "points": 44}, {"line": true},
+    {"text": "July 1947. Bulb no. 1. Dr. Okafor's idea. My lumber.", "points": 27}, {"text": "1951. Bulb no. 40. Dell added the chair.", "points": 27},
+    {"text": "1958. Bulb no. 131. Colonel sat out here till two. Said he was inspecting.", "points": 27},
+    {"text": "1962. Bulb no. 212. If it goes out, look away. It minds being watched.", "points": 27}, {"hand": "Pete", "points": 44}
+  ]] },
+  "plot_note": { "name": "a note on the recorder", "style": "typed", "pages": [[
+    {"title": "FLIGHT RECORDER"}, {"line": true},
+    {"text": "It is the only part we ever took out of the Article. We asked first."},
+    {"text": "It holds three tracks. The first is the arrival. The second is earlier that week."},
+    {"text": "The third has a date we cannot read, and the pen gets there before the motor does."},
+    {"text": "If the Article ever goes out, the pen will follow it. Please leave paper in."}, {"hand": "I. Halasz"}
+  ]] }
+}
