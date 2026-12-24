@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/round_wooden_table_01/round_wooden_table_01.gltf" id="model"]
+
+[sub_resource type="BoxShape3D" id="shape_1"]
+size = Vector3(1.15, 0.08, 1.15)
+
+[sub_resource type="BoxShape3D" id="shape_2"]
+size = Vector3(0.5, 0.92, 0.5)
+
+[node name="RoundTable" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+shape = SubResource("shape_1")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+shape = SubResource("shape_2")

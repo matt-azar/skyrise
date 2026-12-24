@@ -10,6 +10,8 @@ func _ready() -> void:
 	screen.view_distance = 0.62
 	screen.position = Vector3(0, 1.3, 0.075)
 	add_child(screen)
+	for side: float in [1.0, -1.0]:
+		words("ORDER HERE", 0.075, Vector3(0, 1.88, 0.063 * side), Color("fff6e4"), "round").rotation.y = 0.0 if side > 0 else PI
 
 
 class KioskScreen extends ScreenStation:

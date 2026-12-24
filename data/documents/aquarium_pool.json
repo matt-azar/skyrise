@@ -1,0 +1,36 @@
+{
+  "touch_rules": {
+    "name": "touch pool sign", "style": "plain", "size": [0.3, 0.4], "paper": "17463f", "ink": "f2f5ee", "accent": "e0b466", "glow": 0.5,
+    "pages": [[
+      { "title": "Please Touch" }, { "line": true },
+      { "text": "Two fingers. Slow hands." },
+      { "text": "Keep still and they will come to you." },
+      { "text": "Rest a finger on a star and it will hold on. Turn it over. Put it back." },
+      { "text": "The crab is choosing a house. Do not help." },
+      { "gap": 10 },
+      { "small": "If something takes your hand, wait. It lets go." }
+    ]]
+  },
+  "listening": {
+    "name": "instructions", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Harbor Listening Set" }, { "line": true },
+      { "text": "1. Turn the wheel until the amber line lies on a mark." },
+      { "text": "2. Tune the band until the lamp says CLEAR." },
+      { "text": "3. Use the headphones. The room is loud." },
+      { "text": "4. Log what you hear." },
+      { "gap": 8 },
+      { "text": "A sound that is the same on every bearing is under you. Do not tune to it for long." },
+      { "hand": "It minds.", "color": "5c2a1c" }
+    ]]
+  },
+  "tide": {
+    "name": "tide table card", "style": "plaque", "size": [0.3, 0.2],
+    "pages": [[
+      { "title": "The Tide Table" },
+      { "text": "Midtown at 1 to 330. The lever makes weather. The wheel makes time." },
+      { "text": "The marks on the glass are high water for each year." },
+      { "small": "Staff: please rub out the top one." }
+    ]]
+  }
+}

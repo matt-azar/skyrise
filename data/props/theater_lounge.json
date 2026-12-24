@@ -1,0 +1,119 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "photo_booth": {
+      "merge": true,
+      "script": "res://game/theater/photo_booth.gd",
+      "boxes": [
+        {"size": [1.9, 0.04, 0.84], "at": [0, 0, 0], "material": "walnut"},
+        {"size": [1.9, 1.96, 0.04], "at": [0, 0.04, -0.42], "material": "#3f0c0f r0.35"},
+        {"size": [0.04, 1.96, 0.84], "at": [-0.93, 0.04, 0], "material": "#3f0c0f r0.35"},
+        {"size": [1.98, 0.06, 0.94], "at": [0, 2.0, 0], "material": "walnut"},
+        {"size": [0.58, 1.96, 0.84], "at": [0.65, 0.04, 0], "material": "#3f0c0f r0.35"},
+        {"size": [0.03, 1.9, 0.78], "at": [-0.9, 0.06, 0], "material": "#8f877b r0.95", "solid": false},
+        {"size": [1.2, 0.09, 0.03], "at": [-0.27, 1.91, 0.42], "material": "walnut", "solid": false},
+        {"size": [0.05, 1.96, 0.05], "at": [-0.925, 0.04, 0.42], "material": "brass", "solid": false},
+        {"size": [0.03, 1.96, 0.03], "at": [0.355, 0.04, 0.425], "material": "brass", "solid": false},
+        {"size": [0.05, 1.96, 0.05], "at": [0.93, 0.04, 0.42], "material": "brass", "solid": false},
+        {"size": [1.86, 0.22, 0.1], "at": [0, 2.06, 0.41], "material": "#f1dfb0 r0.6 g0.9", "solid": false},
+        {"size": [1.98, 0.035, 0.14], "at": [0, 2.03, 0.41], "material": "brass", "solid": false},
+        {"size": [1.98, 0.035, 0.14], "at": [0, 2.275, 0.41], "material": "brass", "solid": false},
+        {"size": [0.36, 0.05, 0.36], "at": [-0.42, 0.45, 0], "material": "velvet_red", "shape": "cylinder"},
+        {"size": [0.38, 0.02, 0.38], "at": [-0.42, 0.435, 0], "material": "brass", "shape": "cylinder", "solid": false},
+        {"size": [0.05, 0.4, 0.05], "at": [-0.42, 0.04, 0], "material": "brass", "shape": "cylinder", "solid": false},
+        {"size": [0.26, 0.02, 0.26], "at": [-0.42, 0.04, 0], "material": "brass", "shape": "cylinder", "solid": false},
+        {"size": [0.44, 0.24, 0.012], "at": [0.65, 1.49, 0.426], "material": "#d8c79c r0.8", "solid": false},
+        {"size": [0.12, 0.02, 0.05], "at": [0.66, 0.9, 0.44], "material": "brass", "solid": false},
+        {"size": [0.012, 0.3, 0.03], "at": [0.606, 0.9, 0.435], "material": "brass", "solid": false},
+        {"size": [0.012, 0.3, 0.03], "at": [0.714, 0.9, 0.435], "material": "brass", "solid": false},
+        {"size": [0.096, 0.28, 0.004], "at": [0.66, 0.915, 0.422], "material": "plastic_black", "solid": false},
+        {"size": [0.09, 0.3, 0.012], "at": [0.84, 0.9, 0.426], "material": "walnut", "solid": false},
+        {"size": [0.06, 0.25, 0.004], "at": [0.84, 0.925, 0.434], "material": "velvet_black", "solid": false},
+        {"size": [0.09, 0.3, 0.012], "at": [0.48, 0.9, 0.426], "material": "walnut", "solid": false},
+        {"size": [0.06, 0.25, 0.004], "at": [0.48, 0.925, 0.434], "material": "velvet_black", "solid": false},
+        {"size": [0.5, 0.012, 0.012], "at": [0.645, 0.35, 0.426], "material": "brass", "solid": false},
+        {"size": [0.5, 0.012, 0.012], "at": [0.645, 0.5, 0.426], "material": "brass", "solid": false}
+      ]
+    },
+    "mutoscope": {
+      "merge": true,
+      "script": "res://game/theater/mutoscope.gd",
+      "boxes": [
+        {"size": [0.4, 0.05, 0.4], "at": [0, 0, 0], "material": "#33090c r0.4 m0.4", "radius": 0.02},
+        {"size": [0.32, 0.05, 0.32], "at": [0, 0.05, 0], "material": "brass", "radius": 0.015, "solid": false},
+        {"size": [0.3, 0.56, 0.26], "at": [0, 0.09, 0.0], "material": "#33090c r0.4 m0.4", "radius": 0.03},
+        {"size": [0.6, 0.2, 0.6], "at": [0, 0.62, 0], "material": "#33090c r0.4 m0.4", "shape": "lathe", "sides": 4, "solid": false, "turn": [0, 45, 0], "points": [[0.19, 0], [0.235, 0.05], [0.235, 0.2], [0, 0.2]]},
+        {"size": [0.44, 0.34, 0.44], "at": [0, 0.87, 0], "material": "#33090c r0.4 m0.4", "shape": "cylinder", "turn": [0, 0, 90]},
+        {"size": [0.47, 0.03, 0.47], "at": [-0.165, 1.025, 0], "material": "brass", "shape": "cylinder", "turn": [0, 0, 90], "solid": false},
+        {"size": [0.47, 0.03, 0.47], "at": [0.165, 1.025, 0], "material": "brass", "shape": "cylinder", "turn": [0, 0, 90], "solid": false},
+        {"size": [0.14, 0.035, 0.14], "at": [0.185, 1.0225, 0], "material": "brass", "shape": "cylinder", "turn": [0, 0, 90], "solid": false},
+        {"size": [0.14, 0.035, 0.14], "at": [-0.185, 1.0225, 0], "material": "brass", "shape": "cylinder", "turn": [0, 0, 90], "solid": false},
+        {"size": [0.05, 0.05, 0.04], "at": [0.1, 0.6, 0.15], "material": "brass", "radius": 0.01, "solid": false},
+        {"size": [0.004, 0.03, 0.005], "at": [0.1, 0.61, 0.171], "material": "plastic_black", "solid": false}
+      ]
+    },
+    "deco_sconce": {
+      "merge": true,
+      "boxes": [
+        {"size": [0.13, 0.44, 0.02], "at": [0, -0.22, 0.01], "material": "brass", "radius": 0.006, "solid": false},
+        {"size": [0.19, 0.3, 0.014], "at": [0, -0.17, 0.007], "material": "brass", "radius": 0.006, "solid": false},
+        {"size": [0.25, 0.16, 0.01], "at": [0, -0.12, 0.005], "material": "brass", "radius": 0.004, "solid": false},
+        {"size": [0.2, 0.2, 0.2], "at": [0, -0.06, 0.105], "material": "#ffd9a0 r0.5 g2.4", "shape": "lathe", "sides": 12, "solid": false, "points": [[0.045, 0], [0.075, 0.06], [0.092, 0.13], [0.1, 0.2], [0.094, 0.2], [0.04, 0.02], [0, 0.02]]},
+        {"size": [0.12, 0.1, 0.12], "at": [0, -0.15, 0.105], "material": "brass", "shape": "lathe", "sides": 12, "solid": false, "points": [[0, 0], [0.014, 0.01], [0.02, 0.03], [0.036, 0.05], [0.055, 0.09], [0.05, 0.1], [0, 0.1]]},
+        {"size": [0.03, 0.03, 0.09], "at": [0, -0.115, 0.05], "material": "brass", "solid": false},
+        {"size": [0.012, 0.34, 0.008], "at": [-0.0675, -0.17, 0.022], "material": "brass", "radius": 0.003, "solid": false},
+        {"size": [0.012, 0.4, 0.008], "at": [0.0, -0.2, 0.022], "material": "brass", "radius": 0.003, "solid": false},
+        {"size": [0.012, 0.34, 0.008], "at": [0.0675, -0.17, 0.022], "material": "brass", "radius": 0.003, "solid": false}
+      ]
+    },
+    "rope_stand": {
+      "merge": true,
+      "boxes": [
+        {"size": [0.32, 0.05, 0.32], "at": [-0.75, 0, 0], "material": "brass", "shape": "lathe", "points": [[0, 0], [0.16, 0], [0.16, 0.012], [0.13, 0.028], [0.05, 0.042], [0.026, 0.05], [0, 0.05]], "solid": false},
+        {"size": [0.045, 0.86, 0.045], "at": [-0.75, 0.045, 0], "material": "brass", "shape": "cylinder"},
+        {"size": [0.1, 0.12, 0.1], "at": [-0.75, 0.9, 0], "material": "brass", "shape": "lathe", "solid": false, "points": [[0.0225, 0], [0.036, 0.006], [0.036, 0.018], [0.024, 0.028], [0.044, 0.055], [0.048, 0.075], [0.038, 0.1], [0.015, 0.115], [0, 0.118]]},
+        {"size": [0.07, 0.03, 0.07], "at": [-0.75, 0.84, 0], "material": "brass", "shape": "cylinder", "solid": false},
+        {"size": [0.32, 0.05, 0.32], "at": [0.75, 0, 0], "material": "brass", "shape": "lathe", "points": [[0, 0], [0.16, 0], [0.16, 0.012], [0.13, 0.028], [0.05, 0.042], [0.026, 0.05], [0, 0.05]], "solid": false},
+        {"size": [0.045, 0.86, 0.045], "at": [0.75, 0.045, 0], "material": "brass", "shape": "cylinder"},
+        {"size": [0.1, 0.12, 0.1], "at": [0.75, 0.9, 0], "material": "brass", "shape": "lathe", "solid": false, "points": [[0.0225, 0], [0.036, 0.006], [0.036, 0.018], [0.024, 0.028], [0.044, 0.055], [0.048, 0.075], [0.038, 0.1], [0.015, 0.115], [0, 0.118]]},
+        {"size": [0.07, 0.03, 0.07], "at": [0.75, 0.84, 0], "material": "brass", "shape": "cylinder", "solid": false},
+        {"size": [1.4, 0.28, 0.04], "at": [0, 0.575, 0], "material": "velvet_red", "shape": "tube", "radius": 0.019, "sides": 10, "points": [[-0.7, 0.28, 0], [-0.6125, 0.2065, 0], [-0.525, 0.1469, 0], [-0.4375, 0.0992, 0], [-0.35, 0.0621, 0], [-0.2625, 0.0343, 0], [-0.175, 0.0151, 0], [-0.0875, 0.0037, 0], [0.0, 0.0, 0], [0.0875, 0.0037, 0], [0.175, 0.0151, 0], [0.2625, 0.0343, 0], [0.35, 0.0621, 0], [0.4375, 0.0992, 0], [0.525, 0.1469, 0], [0.6125, 0.2065, 0], [0.7, 0.28, 0]]},
+        {"size": [0.07, 0.044, 0.044], "at": [-0.705, 0.833, 0], "material": "brass", "shape": "sphere", "solid": false},
+        {"size": [0.07, 0.044, 0.044], "at": [0.705, 0.833, 0], "material": "brass", "shape": "sphere", "solid": false}
+      ]
+    },
+    "rewind_bench": {
+      "merge": true,
+      "script": "res://game/theater/rewind_bench.gd",
+      "boxes": [
+        {"size": [1.35, 0.05, 0.62], "at": [0, 0.83, 0], "material": "walnut", "radius": 0.01},
+        {"size": [1.25, 0.09, 0.03], "at": [0, 0.74, 0.27], "material": "walnut", "solid": false},
+        {"size": [1.25, 0.09, 0.03], "at": [0, 0.74, -0.27], "material": "walnut", "solid": false},
+        {"size": [1.1, 0.03, 0.45], "at": [0, 0.2, 0], "material": "walnut"},
+        {"size": [0.05, 0.83, 0.05], "at": [-0.61, 0, -0.25], "material": "metal_dark"},
+        {"size": [0.05, 0.83, 0.05], "at": [-0.61, 0, 0.25], "material": "metal_dark"},
+        {"size": [0.05, 0.83, 0.05], "at": [0.61, 0, -0.25], "material": "metal_dark"},
+        {"size": [0.05, 0.83, 0.05], "at": [0.61, 0, 0.25], "material": "metal_dark"},
+        {"size": [0.12, 0.02, 0.16], "at": [-0.4, 0.88, -0.07], "material": "metal_dark", "radius": 0.006, "solid": false},
+        {"size": [0.05, 0.3, 0.03], "at": [-0.4, 0.88, -0.07], "material": "metal_dark", "radius": 0.01},
+        {"size": [0.022, 0.1, 0.022], "at": [-0.4, 1.08, -0.03], "material": "metal", "shape": "cylinder", "turn": [90, 0, 0], "solid": false},
+        {"size": [0.12, 0.02, 0.16], "at": [0.4, 0.88, -0.07], "material": "metal_dark", "radius": 0.006, "solid": false},
+        {"size": [0.05, 0.3, 0.03], "at": [0.4, 0.88, -0.07], "material": "metal_dark", "radius": 0.01},
+        {"size": [0.022, 0.1, 0.022], "at": [0.4, 1.08, -0.03], "material": "metal", "shape": "cylinder", "turn": [90, 0, 0], "solid": false},
+        {"size": [0.3, 0.05, 0.16], "at": [0, 0.88, 0.0], "material": "metal_dark", "radius": 0.006, "solid": false},
+        {"size": [0.26, 0.006, 0.1], "at": [0, 0.928, 0], "material": "#fff2d2 r0.5 g1.3", "solid": false}
+      ]
+    },
+    "halcyon_chandelier": {"scene": "res://game/theater/models/chandelier.tscn"},
+    "halcyon_chandelier_crystal": {"scene": "res://game/theater/models/chandelier_crystal.tscn"},
+    "halcyon_armchair": {"scene": "res://game/theater/models/armchair.tscn"},
+    "halcyon_sofa": {"scene": "res://game/theater/models/sofa.tscn"},
+    "halcyon_side_table": {"scene": "res://game/theater/models/side_table.tscn"},
+    "halcyon_mirror": {"scene": "res://game/theater/models/mirror.tscn"},
+    "halcyon_bar_stool": {"scene": "res://game/theater/models/bar_stool.tscn"},
+    "halcyon_small_projector": {"scene": "res://game/theater/models/small_projector.tscn"},
+    "halcyon_metal_stool": {"scene": "res://game/theater/models/metal_stool.tscn"},
+    "halcyon_round_table": {"scene": "res://game/theater/models/round_table.tscn"},
+    "halcyon_vase": {"scene": "res://game/theater/models/vase.tscn"}
+  }
+}

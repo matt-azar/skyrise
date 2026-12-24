@@ -53,6 +53,14 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Walls and slabs hide what is behind them on these floors, so closed rooms cost little to draw.
 - `tools/floor_kit.py` has `on(storey, ...)`, `well`, `stairs`, `landing` and `rail`.
 
+## 1980s office
+
+- Floor `office80`, levels 26 and 27. Its props are split by area in `data/props/office80*.json`, scripts are in `game/props/office80/`, and words and tables in `data/office80/`, `data/documents/office80_*.json` and `data/voices/`.
+- Anything made of paper goes through `Office80Sheets.hold(sheet)`, so every machine can take it. A sheet has the form of an entry in `data/documents`.
+- Aisles 1 to 8 each need shelves with bays A and G, because cards name them. A tube run `serves` the letters of the stations beyond its last point.
+- `tools/audio/office80_voices.py` records this floor's telephone and tape voices, with real pauses. Don't use `voices.py` for `office80_voice`.
+- `tools/assets/office80_*.py` and `tools/office80/` draw its textures.
+
 ## City
 
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
@@ -94,6 +102,17 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - The words are in `data/magazines/<id>.json`, one list of blocks for each page. Pages come in pairs. `game/stations/magazine_art.gd` draws the pictures.
 - For a new one, add the file, a `game/stations/magazine_<id>.tscn` with its `issue`, a prop in `data/props.json` and a place on a floor.
 
+## Museum
+
+- Levels 6 and 7. Each gallery has its own files: `game/props/museum/<gallery>/`, and `museum_<gallery>.json` in `data/props`, `data/documents` and `data/voices`. Its props' ids on the floor start with the gallery's name.
+- `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
+- `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
+
+## Aquarium
+
+- Levels 4 and 5. Read `docs/aquarium.md` before changing it. A prop with `game/props/aquarium/tank.gd` becomes the tank in `data/aquarium/tanks.json` that its `tank_id` names, and everything in the water uses a material from `tank.wet()`.
+- Framed pictures and posters are `aq_print`. `tools/aquarium/prints.py` makes the sheet they come from.
+
 ## Arcade
 
 - To add a machine, add it to `data/arcade.json`, copy a scene in `game/props/arcade/`, and give it an entry in `data/props.json`.
@@ -101,9 +120,25 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Sprites are rows of letters (`PixelArt`), words use `PixelFont`, and sounds are arithmetic (`ArcadeSound`), so games need no asset files.
 - CHIP-8 programs must be CC0. Each needs a line in `docs/assets.csv` and its author on the title page.
 
+## Theater
+
+- Everything in `game/theater/` finds the auditorium through `Theater.of(node)`, which holds the reel, lamp, motor, focus, curtain and house lights and emits `changed`.
+- To add a film, check the rights of the exact print, add it to `tools/theater/films.py` and run that. It writes the Theora file, a sheet of stills and `data/theater/films.json`. Then add its id to the reel rack in `data/floors/theater.json`, its music to `Theater.MUSIC` and its rows to `docs/assets.csv`.
+- Render layer 6 (`Theater.ONLY_ON_FILM`) is seen by the camera behind the screen and never by the player.
+- A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
+- `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
+
+## Bowling
+
+- `tools/floors/bowling_floor.py` lays out levels 8 and 9, and `bowling_lanes.py`, `_tables.py`, `_bar.py`, `_music.py`, `_concourse.py` and `_decor.py` write the props. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/bowling/`.
+- The lane hall's floor drops 0.16 m past the foul line to make room for the gutters. Lanes stand at the foul line, 1.75 m apart, lane 1 to the west.
+- Lights that follow the shoe counter's switches join `bowling_cosmic`, `bowling_mirror_ball` or `bowling_sign`.
+- Jukebox records are in `data/bowling_records.json`. Both the tune and the recording must be public domain or CC0.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.
+- A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.
 - `scripts/test`, `shots`, `bench`, `bake` and `generate` use their own data folder and never touch Matt's save. `./play` uses the real one.
 - dellpc's card is shared with other projects. Run anything that uses it under `flock ~/.cache/dinopark-agents/gpu.lock`. `SKYRISE_GPU=0` uses the built-in Intel graphics instead, which is fine for pictures but not for speed.

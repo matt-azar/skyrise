@@ -51,5 +51,5 @@ func _show() -> void:
 
 func _glow(amount: float) -> void:
 	_light.light_energy = 1.5 * amount
-	_name_label.modulate = _tint.lerp(Color(0.1, 0.1, 0.11), 1.0 - amount)
+	_name_label.modulate = Color(_tint.r * 1.3, _tint.g * 1.3, _tint.b * 1.3).lerp(Color(0.1, 0.1, 0.11), 1.0 - amount)
 	_name_label.outline_modulate = _tint.lightened(0.5) if amount > 0.5 else Color(0.06, 0.06, 0.07)

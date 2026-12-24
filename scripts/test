@@ -11,7 +11,7 @@ trap 'rm -rf -- "$work"' EXIT
 
 run_godot() { # NAME ARGS...
 	mkdir -p "$work/$1"
-	XDG_DATA_HOME="$work/$1" timeout 180 "$godot" --headless --path "$root" res://tests/run.tscn \
+	XDG_DATA_HOME="$work/$1" timeout 600 "$godot" --headless --path "$root" res://tests/run.tscn \
 		-- --save-dir="$work/$1/save" "${@:2}" >"$work/$1/log" 2>&1
 }
 

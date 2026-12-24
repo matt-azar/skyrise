@@ -1,0 +1,40 @@
+{
+  "posters": {
+    "last_audience": {
+      "title": "THE LAST AUDIENCE", "studio": "Meridian Pictures", "year": "MCMXXXI",
+      "tagline": "They stayed for the second feature.",
+      "credits": "ODILE MARR   VICTOR LASKO",
+      "lines": ["The Last Audience. They stayed for the second feature.", "Nobody in the picture is looking at the screen now."]
+    },
+    "row_f": {
+      "title": "ROW F", "studio": "Halcyon Features", "year": "MCMXXVIII",
+      "tagline": "Your seat is being kept.",
+      "credits": "INES TALBOT   HUGO FENWICK-ROWE",
+      "lines": ["Row F. Your seat is being kept.", "The seat under the light is the ninth one along."]
+    },
+    "projectionists_wife": {
+      "title": "THE PROJECTIONIST'S WIFE", "studio": "Meridian Pictures", "year": "MCMXXIX",
+      "tagline": "She is only there while the lamp is lit.",
+      "credits": "ODILE MARR   ABEL CROSTIN",
+      "lines": ["The Projectionist's Wife. She is only there while the lamp is lit."]
+    },
+    "midnight": {
+      "title": "MIDNIGHT AT THE HALCYON", "studio": "Halcyon Features", "year": "MCMXXXII",
+      "tagline": "Doors open at twelve. Doors close at twelve.",
+      "credits": "THE HALCYON GIRLS AND FULL ORCHESTRA",
+      "lines": ["Midnight at the Halcyon. Doors open at twelve. Doors close at twelve.", "The windows are lit on every floor but this one."]
+    },
+    "quiet_reel": {
+      "title": "THE QUIET REEL", "studio": "Lantern & Lyle", "year": "MCMXXVI",
+      "tagline": "It has no label. It has your name.",
+      "credits": "VICTOR LASKO   MARGIT SOLE",
+      "lines": ["The Quiet Reel. It has no label. It has your name."]
+    },
+    "intermission": {
+      "title": "INTERMISSION", "studio": "Lantern & Lyle", "year": "MCMXXX",
+      "tagline": "A comedy in one act. Back in ten minutes!",
+      "credits": "BARNABY TWIGG   DOT MALLOY",
+      "lines": ["Intermission. A comedy in one act. Back in ten minutes!", "The shoes under the curtain look real."]
+    }
+  }
+}

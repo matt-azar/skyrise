@@ -9,6 +9,7 @@
     "$schema": { "type": "string" },
     "id": { "$ref": "#/$defs/id" },
     "height": { "type": "number", "minimum": 2.3, "description": "Default ceiling and wall height." },
+    "walls_hide": { "type": "boolean", "description": "Skip drawing what is behind walls. For a floor of busy rooms. Always on with several storeys." },
     "baseboard": { "$ref": "#/$defs/material", "description": "Runs a baseboard of this material along every wall." },
     "rooms": {
       "type": "array",

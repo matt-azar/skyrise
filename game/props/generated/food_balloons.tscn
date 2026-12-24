@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/food_court/balloons.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_90005d8d42"]
+resource_name = "#f0b040 r0.4 m0.4"
+albedo_color = Color(0.9411765, 0.6901961, 0.2509804, 1)
+metallic = 0.4
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 5)
+material = SubResource("paint_90005d8d42")
+add_uv2 = true
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.05
+radial_segments = 32
+rings = 0
+
+[node name="FoodBalloons" type="StaticBody3D" unique_id=234187670]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("box_1")

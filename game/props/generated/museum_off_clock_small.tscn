@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/mantel_clock_01/mantel_clock_01.gltf" id="ext_1"]
+
+[node name="MuseumOffClockSmall" type="StaticBody3D" unique_id=1344712688]
+
+[node name="MantelClock010" parent="." unique_id=1526497792 instance=ExtResource("ext_1")]

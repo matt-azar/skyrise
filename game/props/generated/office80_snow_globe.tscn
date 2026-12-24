@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/office80/snow_globe.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_c0ef06ea26"]
+resource_name = "#3a2418 r0.4"
+albedo_color = Color(0.22745098, 0.14117648, 0.09411765, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 5)
+material = SubResource("paint_c0ef06ea26")
+add_uv2 = true
+top_radius = 0.0425
+bottom_radius = 0.0425
+height = 0.03
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="paint_d938964901"]
+resource_name = "#b08a44 r0.35 m1"
+albedo_color = Color(0.6901961, 0.5411765, 0.26666668, 1)
+metallic = 1.0
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 4)
+material = SubResource("paint_d938964901")
+add_uv2 = true
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.006
+radial_segments = 32
+rings = 0
+
+[node name="Office80SnowGlobe" type="StaticBody3D" unique_id=1391488312]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.031999998, 0)
+mesh = SubResource("box_2")

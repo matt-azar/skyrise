@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/museum_wall.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(28, 53)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.3999999, 1.1899999, 0.015999999)
+
+[node name="MuseumSmallLintel" type="StaticBody3D" unique_id=587546897]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+mesh = SubResource("box_1")

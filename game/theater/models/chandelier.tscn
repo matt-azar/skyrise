@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/Chandelier_02/Chandelier_02.gltf" id="model"]
+[ext_resource type="Texture2D" path="res://art/models/Chandelier_02/textures/Chandelier_02_diff_1k.jpg" id="color"]
+[ext_resource type="Texture2D" path="res://art/models/Chandelier_02/textures/Chandelier_02_arm_1k.jpg" id="arm"]
+[ext_resource type="Texture2D" path="res://art/models/Chandelier_02/textures/Chandelier_02_nor_gl_1k.jpg" id="normal"]
+
+[sub_resource type="StandardMaterial3D" id="lit"]
+albedo_texture = ExtResource("color")
+metallic = 1.0
+metallic_texture = ExtResource("arm")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("arm")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("normal")
+emission_enabled = true
+emission = Color(1, 0.72, 0.42, 1)
+emission_energy_multiplier = 0.55
+emission_operator = 1
+emission_texture = ExtResource("color")
+
+[sub_resource type="StandardMaterial3D" id="bulb"]
+albedo_color = Color(1, 0.87, 0.66, 1)
+emission_enabled = true
+emission = Color(1, 0.74, 0.42, 1)
+emission_energy_multiplier = 5.0
+
+[node name="Chandelier" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, -1.5436, 0)
+
+[node name="Chandelier_02" parent="Model" index="0"]
+surface_material_override/0 = SubResource("lit")
+surface_material_override/1 = SubResource("bulb")
+
+[editable path="Model"]

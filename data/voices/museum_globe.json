@@ -1,0 +1,13 @@
+{
+  "lines": {
+    "globe": { "voice": "bm_george", "effect": "phone", "stop": 70, "text": "Stop seventy. The globe is a little over eight feet across, and lit from within. Please use the console to turn it. The museum has kept the map of the city lights up to date, and corrects it whenever a light goes out." },
+    "stars": { "voice": "bm_george", "effect": "phone", "stop": 71, "text": "Stop seventy-one. Each point of light passes through its own small lens. The machine knows fourteen hundred stars. It can show the sky over New York for any hour of the year, without the clouds, and without New York." },
+    "tellurion": { "voice": "bm_george", "effect": "phone", "stop": 72, "text": "Stop seventy-two. A tellurion, in brass. Turn the crank and the Moon goes round the Earth, and the Earth goes round the lamp. Most months the shadows miss. When they do not, you will see it." },
+    "pendulum": { "voice": "bm_george", "effect": "phone", "stop": 73, "text": "Stop seventy-three. The pendulum swings in one line. It is the floor that turns. At this latitude it goes about ten degrees an hour, and the pegs fall as they reach it. You may stand them up again. They will wait for no one." },
+    "show_1": { "voice": "bm_george", "effect": "speaker", "speed": 0.92, "text": "Good evening. Please find a seat. We begin at dusk, with the lights of the city switched off. As your eyes settle, the brightest stars arrive first." },
+    "show_2": { "voice": "bm_george", "effect": "speaker", "speed": 0.92, "text": "Watch the whole sky turn, once around in a little under twenty-four hours. One star in the north hardly moves. That is Polaris, and it has guided people home for centuries." },
+    "show_3": { "voice": "bm_george", "effect": "speaker", "speed": 0.92, "text": "People drew lines between the stars, and saw bears, hunters and queens. The stars are not near each other. They only look that way from here." },
+    "show_4": { "voice": "bm_george", "effect": "speaker", "speed": 0.92, "text": "Now half a year goes by. The Earth has carried us to the far side of the Sun, and the night looks out the other way. Some of this light left before the museum was built." },
+    "show_5": { "voice": "bm_george", "effect": "speaker", "speed": 0.92, "text": "And back again, to this evening, and this room. The sky is exactly as it was. Thank you for coming. The next show begins when you are ready." }
+  }
+}

@@ -5,10 +5,22 @@ const CELL := 0.25
 const STEPS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
 
-func test_every_stop_loads_and_is_reachable() -> void:
-	await start_game()
-	var walked := 0 # The lowest level of the floor walked last.
+## One part for each floor, named by its lowest level and its id: "04_aquarium".
+func parts(_test: String) -> Array[String]:
+	var made: Array[String] = []
 	for stop: Dictionary in Building.stops():
+		if int(stop.get("storey", 0)) == 0:
+			made.append("%02d_%s" % [stop.level, stop.floor])
+	return made
+
+
+func test_every_stop_is_reachable(part: String) -> void:
+	await start_game()
+	var lowest := part.get_slice("_", 0).to_int()
+	var stops := Building.stops().filter(func(stop: Dictionary) -> bool:
+		return int(stop.level) - int(stop.get("storey", 0)) == lowest)
+	check(not stops.is_empty(), "no stops for %s" % part)
+	for stop: Dictionary in stops:
 		var level := int(stop.level)
 		if level != game.floors.level:
 			await ride_to(level)
@@ -18,8 +30,7 @@ func test_every_stop_loads_and_is_reachable() -> void:
 		check(Facts.has("floor_entered:%d" % level), "no floor_entered for level %d" % level)
 		equal(game.floors.get_child_count(), 1, "floors loaded at once")
 		check(_doorway_is_clear(level), "nobody can leave the elevator on level %d" % level)
-		if game.floors.base != walked:
-			walked = game.floors.base
+		if level == lowest:
 			await _check_reachable(stop)
 
 
@@ -49,12 +60,10 @@ func _check_reachable(stop: Dictionary) -> void:
 			if at.x > rect[0] and at.x < rect[2] and at.z > rect[1] and at.z < rect[3] and at.y > low and at.y < ground + 0.3:
 				inside += 1
 		var area: float = (rect[2] - rect[0]) * (rect[3] - rect[1])
-		# A room over an open well has only its edges to walk on.
-		for hole: Dictionary in data.get("wells", []):
-			var storey := int(room.get("storey", 0))
-			if storey > int(hole.get("from", 0)) and storey <= int(hole.get("to", 1)):
-				area -= Rect2(rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]).intersection(
-						Rect2(hole.rect[0], hole.rect[1], hole.rect[2] - hole.rect[0], hole.rect[3] - hole.rect[1])).get_area()
+		for well: Dictionary in data.get("wells", []): # Nobody can walk where the floor is open.
+			if int(room.get("storey", 0)) > int(well.from) and int(room.get("storey", 0)) <= int(well.to):
+				var hole := Rect2(well.rect[0], well.rect[1], well.rect[2] - well.rect[0], well.rect[3] - well.rect[1])
+				area -= hole.intersection(Rect2(rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1])).get_area()
 		var share := inside * CELL * CELL / area
 		check(share > 0.25, "%s: only %d%% of %s can be walked to" % [stop.floor, share * 100, room.id])
 	for at: Vector3 in reached.values():

@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_3"]
+[ext_resource type="Script" path="res://game/theater/reel_rack.gd" id="ext_4"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(7, 47)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.04, 1.9, 0.29999998)
+
+[sub_resource type="BoxShape3D" id="box_6"]
+size = Vector3(0.04, 1.9, 0.29999998)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(14, 53)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.97999996, 1.9, 0.03)
+
+[sub_resource type="BoxShape3D" id="box_7"]
+size = Vector3(0.97999996, 1.9, 0.03)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(14, 15)
+material = ExtResource("ext_3")
+add_uv2 = true
+size = Vector3(0.9, 0.03, 0.16)
+
+[sub_resource type="BoxMesh" id="box_4"]
+lightmap_size_hint = Vector2i(13, 16)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.9, 0.049999997, 0.02)
+
+[sub_resource type="BoxMesh" id="box_5"]
+lightmap_size_hint = Vector2i(17, 17)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(1.02, 0.06, 0.34)
+
+[node name="ReelRack" type="StaticBody3D" unique_id=1412395229]
+script = ExtResource("ext_4")
+holds = PackedStringArray()
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 0.95, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 0.95, 0)
+shape = SubResource("box_6")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 0.95, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 0.95, 0)
+shape = SubResource("box_6")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.14)
+mesh = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.14)
+shape = SubResource("box_7")
+
+[node name="Box4" type="MeshInstance3D" parent="." unique_id=1990519359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49499997, 0.06)
+mesh = SubResource("box_3")
+
+[node name="Box5" type="MeshInstance3D" parent="." unique_id=1990519360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.515, 0.14)
+mesh = SubResource("box_4")
+
+[node name="Box6" type="MeshInstance3D" parent="." unique_id=1990519361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.955, 0.06)
+mesh = SubResource("box_3")
+
+[node name="Box7" type="MeshInstance3D" parent="." unique_id=1990519362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97499996, 0.14)
+mesh = SubResource("box_4")
+
+[node name="Box8" type="MeshInstance3D" parent="." unique_id=1990519363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.415, 0.06)
+mesh = SubResource("box_3")
+
+[node name="Box9" type="MeshInstance3D" parent="." unique_id=1990519364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.435, 0.14)
+mesh = SubResource("box_4")
+
+[node name="Box10" type="MeshInstance3D" parent="." unique_id=1262629356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.91, 0)
+mesh = SubResource("box_5")
