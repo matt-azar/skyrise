@@ -41,11 +41,14 @@ func _init() -> void:
 func _ready() -> void:
 	net = SecurityNet.of(self)
 	super()
-	net.loaded.connect(func() -> void:
-		if chosen < 0:
-			show_camera(maxi(net.index_of("lobby/hall"), 0))
-			if player == null:
-				viewport.render_target_update_mode = SubViewport.UPDATE_ONCE)
+	net.loaded.connect(func() -> void: net.when_unpacked([maxi(net.index_of("lobby/hall"), 0)], _show_first))
+
+
+func _show_first() -> void:
+	if chosen < 0:
+		show_camera(maxi(net.index_of("lobby/hall"), 0))
+		if player == null:
+			viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _make_interface() -> Control:
