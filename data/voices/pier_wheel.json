@@ -1,0 +1,10 @@
+{
+  "lines": {
+    "board": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Sit down, folks. The bar comes to you." },
+    "warm": { "voice": "am_michael", "effect": "speaker", "speed": 0.9, "text": "Car nine. That seat's warm. It always is." },
+    "top": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "That's the top. I stop her here so you can look." },
+    "top_again": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "Top again. Count the lit windows. I never get the same number twice." },
+    "rocking": { "voice": "am_michael", "effect": "speaker", "speed": 0.95, "text": "No rocking the car. Well. A little." },
+    "done": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "That's your ride. Mind the step. She'll be here." }
+  }
+}

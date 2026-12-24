@@ -165,7 +165,7 @@ func _build_sides() -> void:
 			var long := from.distance_to(to)
 			var turn := Basis(Vector3.RIGHT, atan2(to.y - from.y, from.x - to.x))
 			var middle := Vector3(x, (from.y + to.y) / 2.0, (from.x + to.x) / 2.0)
-			for bar: Array in [["#e0b8a0 r0.35 m0.3", Vector3(0.2, 0.34, long + 0.06), 0.13], ["glass", Vector3(0.014, 0.6, long + 0.02), 0.6], ["#1a1a1e r0.6", Vector3(0.075, 0.05, long + 0.03), 0.93], ["#ff8fc0 g1.8", Vector3(0.03, 0.02, long + 0.01), 0.885]]:
+			for bar: Array in [["#ccd6de r0.3 m0.5", Vector3(0.2, 0.34, long + 0.06), 0.13], ["glass", Vector3(0.014, 0.6, long + 0.02), 0.6], ["#1a1a1e r0.6", Vector3(0.075, 0.05, long + 0.03), 0.93], ["#48d0f0 g1.8", Vector3(0.03, 0.02, long + 0.01), 0.885]]:
 				var mesh := BoxMesh.new()
 				mesh.size = bar[1]
 				add.call(bar[0], mesh, Transform3D(turn, middle + Vector3.UP * float(bar[2])))
@@ -179,7 +179,7 @@ func _build_sides() -> void:
 			add.call("#1a1a1e r0.6", Shapes.tube(path, 0.036, Blocks.material("#1a1a1e r0.6")), Transform3D.IDENTITY)
 			var post := BoxMesh.new()
 			post.size = Vector3(0.2, 0.55, 0.2)
-			add.call("#e0b8a0 r0.35 m0.3", post, Transform3D(Basis.IDENTITY, Vector3(x, foot.y + 0.275, foot.x)))
+			add.call("#ccd6de r0.3 m0.5", post, Transform3D(Basis.IDENTITY, Vector3(x, foot.y + 0.275, foot.x)))
 	# The belly, down which the lower storey looks.
 	var belly := PackedVector2Array([Vector2(0.25, 0), Vector2(-RUN, RISE), Vector2(-RUN - LANDING, RISE), Vector2(-RUN - LANDING, RISE - 0.55), Vector2(-RUN + 0.25, RISE - 0.7), Vector2(-0.75, 0)])
 	var under := PackedVector2Array()

@@ -1,0 +1,31 @@
+{
+  "logbook": {
+    "name": "logbook", "style": "typed", "size": [0.15, 0.2], "glow": 0.2,
+    "pages": [[
+      { "title": "THIMBLE" }, { "small": "Inspection capsule, one seat. Meridian Buoy Service." }, { "line": true },
+      { "small": "Vessel: tender Patience Orr" }, { "small": "Errand: clean the lamp on Buoy 14" }, { "small": "Aboard: L. Adeyo, lamps" },
+      { "gap": 10 },
+      { "hand": "Out for six hours. Took lunch.", "points": 42 }
+    ], [
+      { "small": "Hour 1" }, { "hand": "Left the tender. Voice reads me the checklist. All of it.", "points": 40 },
+      { "small": "Hour 3" }, { "hand": "Buoy 14 is not where it was left. Lamp visible. Steering for it.", "points": 40 },
+      { "small": "Hour 4" }, { "hand": "Lamp no nearer. Ate half the lunch.", "points": 40 }
+    ], [
+      { "small": "Hour 5" }, { "hand": "It is not our lamp. Ours blinks.", "points": 40 },
+      { "small": "Hour 5, later" }, { "hand": "No stars to one side. A very straight edge.", "points": 40 },
+      { "small": "Hour 6" }, { "hand": "Clock says hour 6. Clock says hour 6. Clock says", "points": 40 }
+    ], [
+      { "small": "Hour" }, { "hand": "There is a floor.", "points": 40 },
+      { "hand": "There is wallpaper, or somebody has heard of it.", "points": 40 },
+      { "hand": "Going to see about dinner.", "points": 40 }
+    ]]
+  },
+  "tag": {
+    "name": "paper tag", "style": "typed", "size": [0.16, 0.1], "points": 40,
+    "pages": [[
+      { "text": "ITEM 1, COPY", "points": 58 },
+      { "text": "The guest came in the other one. Kept in case the guest leaves.", "points": 46 },
+      { "small": "The guest has not asked." }
+    ]]
+  }
+}

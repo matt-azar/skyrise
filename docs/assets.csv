@@ -13,6 +13,7 @@ art/films/subway.jpg,Stills from Interior New York Subway (1905),https://archive
 art/films/subway.ogv,"Interior New York Subway (1905), silent, converted by tools/theater/films.py",https://archive.org/details/new-york-city-subway-ride,G. W. Bitzer,"Public domain in the US (published 1905, before 1931)"
 art/films/usher.jpg,Stills from The Fall of the House of Usher (1928),https://archive.org/details/Fall_of_the_House_of_Usher_1928_Watson,J. S. Watson and Melville Webber,"Public domain in the US (published 1928, before 1931)"
 art/films/usher.ogv,"The Fall of the House of Usher (1928), silent, converted by tools/theater/films.py",https://archive.org/details/Fall_of_the_House_of_Usher_1928_Watson,J. S. Watson and Melville Webber,"Public domain in the US (published 1928, before 1931)"
+art/fun_house/,"The Topsy-Turvy House's painted sea, rug, clock face and cut-paper portraits, drawn by tools/assets/pier_fun_house.py",Made for Skyrise,Skyrise,Own work
 art/materials/*.tres,Plain grey-box materials,Made for Skyrise,Skyrise,Own work
 art/models/ArmChair_01/,ArmChair_01,https://polyhaven.com/a/ArmChair_01,Kirill Sannikov,CC0
 art/models/CashRegister_01/,CashRegister_01,https://polyhaven.com/a/CashRegister_01,Joe Seabuhr,CC0
@@ -112,6 +113,7 @@ art/textures/ceiling/,OfficeCeiling001,https://ambientcg.com/view?id=OfficeCeili
 art/textures/fabric/,poly_wool_herringbone,https://polyhaven.com/a/poly_wool_herringbone,colormass and Rico Cilliers,CC0
 art/textures/marble_black/,Marble016,https://ambientcg.com/view?id=Marble016,Lennart Demes,CC0
 art/textures/metal/,Metal009,https://ambientcg.com/view?id=Metal009,Lennart Demes,CC0
+art/textures/pier_fun_house_*/,Wallpaper of the Topsy-Turvy House drawn by tools/assets/pier_fun_house.py,Made for Skyrise,Skyrise,Own work
 art/textures/plaster/,painted_plaster_wall,https://polyhaven.com/a/painted_plaster_wall,Amal Kumar,CC0
 art/textures/stone/,marble_01,https://polyhaven.com/a/marble_01,Rob Tuytel,CC0
 art/textures/stone_dark/,granite_tile_03,https://polyhaven.com/a/granite_tile_03,Charlotte Baglioni,CC0
@@ -1492,6 +1494,7 @@ art/textures/mall_west15/*.webp,"Posters, window backdrops and wrapping paper, m
 art/sounds/*mall_w15_*.ogg,Made by tools/audio/mall/west15.py,Made for Skyrise,Skyrise,Own work
 art/materials/mall_west16_checker.tres,Material for the shops on the west side of level 16,Made for Skyrise,Skyrise,Own work
 art/materials/mall_west16_photo_floor.tres,Material for the shops on the west side of level 16,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_mall_pop.ogg,Made by tools/audio/mall/halls.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_mall_beat_1.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_mall_beat_2.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_mall_beat_3.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
@@ -1531,6 +1534,15 @@ art/sounds/mall_needle_drop.ogg,Made by tools/audio/mall/west16.py,Made for Skyr
 art/sounds/mall_needle_lift.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mall_phone_busy.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mall_phone_ring.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_crumb.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_key.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_lost.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_snap.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_elise.ogg,"Für Elise (Beethoven), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_king.ogg,"In the Hall of the Mountain King (Grieg), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_nobody.ogg,Made by tools/audio/mall/phone.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_ode.ogg,"Ode to Joy (Beethoven), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
+art/sounds/mall_phone_tune_toccata.ogg,"Toccata in D minor (Bach), a public domain tune. Made by tools/audio/mall/phone.py",Made for Skyrise,Skyrise,Own work
 art/sounds/mall_print_drop.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mall_register.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/mall_shutter.ogg,Made by tools/audio/mall/west16.py,Made for Skyrise,Skyrise,Own work
@@ -1603,6 +1615,17 @@ art/artwork/hour_*.jpg,Screenprints drawn by game/props/artwork/make_art.py,Made
 art/artwork/thirtieth_floor.jpg,Screenprint drawn by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
 art/artwork/city_*.jpg,Relief map drawn from data/city by game/props/artwork/make_art.py,https://data.cityofnewyork.us/d/5zhs-2jue,City of New York; drawn for Skyrise,Public domain
 art/artwork/staff_board.jpg,Made from a view of the game by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_pier*.ogg,Sounds of Cloud Pier made by tools/audio/pier_*.py,Made for Skyrise,Skyrise,Own work
+art/sounds/pier_*.ogg,Sounds of Cloud Pier made by tools/audio/pier_*.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_beadboard/,Peeling painted boards drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_boards/,"weathered_planks, bleached and stained by tools/assets/pier.py",https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
+art/textures/pier_bumpers/,"The bumper cars' floor and the Tea Party's china and canvas, drawn by tools/assets/pier_bumpers.py",Made for Skyrise,Skyrise,Own work
+art/textures/pier_canvas_*/,Stained awning canvas drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_coaster_*/,"Peeling timber, laminated track, chain, train front and height chart, drawn by tools/assets/pier_coaster.py",Made for Skyrise,Skyrise,Own work
+art/textures/pier_moon/,Painted flats of A Trip to the Moon drawn by tools/assets/pier_moon.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_rolling/,"Signs, clown, coin and number pictures drawn by tools/assets/pier_rolling.py",Made for Skyrise,Skyrise,Own work
+art/textures/pier_rust/,Rusting painted iron drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_sky/,Painted night sky drawn by tools/assets/pier.py,Made for Skyrise,Skyrise,Own work
 art/models/hand_truck/,hand_truck,https://polyhaven.com/a/hand_truck,Mutanzom3D,CC0
 art/models/wooden_crate_02/,wooden_crate_02,https://polyhaven.com/a/wooden_crate_02,James Ray Cock and Jurita Burger,CC0
 art/models/handsaw_wood/,handsaw_wood,https://polyhaven.com/a/handsaw_wood,Konrad Szałankiewicz,CC0
@@ -1828,3 +1851,67 @@ art/textures/suburb_concrete/,Concrete034,https://ambientcg.com/view?id=Concrete
 art/textures/suburb_sky/,"The painted sky and land of Evening Acres, made by tools/suburb/sky.py",Made for Skyrise,Skyrise,Own work
 art/textures/suburb_leaves/,"Leaves for the trees of Evening Acres, made by tools/suburb/leaves.py",Made for Skyrise,Skyrise,Own work
 art/sounds/suburb_*.ogg and loop_suburb_*.ogg,Made by tools/audio/suburb.py,Made for Skyrise,Skyrise,Own work
+art/models/pier_wheel/,Bed of the Lighthouse Slide made by tools/assets/pier_wheel.py,Made for Skyrise,Skyrise,Own work
+art/models/pier_carousel/,"The carousel, its animals, band organ and airships, carved by tools/pier_carousel",Made for Skyrise,Skyrise,Own work
+art/textures/pier_carousel/,Painted scenes and wear drawn by tools/pier_carousel/art.py,Made for Skyrise,Skyrise,Own work
+art/textures/pier_throwing/,"Signs, tin targets, a painted lake and the high striker's ranks, painted by tools/assets/pier_throwing.py",Made for Skyrise,Skyrise,Own work
+art/textures/pier_story/,"Posters, signs, litter and pressed pennies drawn by tools/assets/pier_story.py",Made for Skyrise,Skyrise,Own work
+art/theater/flipbooks/pier.jpg,A Day at Cloud Pier drawn by tools/assets/pier_story.py,Made for Skyrise,Skyrise,Own work
+game/props/pier/story_models.glb,"Carousel horse, fortune teller, jester and bear made by tools/assets/pier_story_models.py",Made for Skyrise,Skyrise,Own work
+art/models/horse_statue_01/,horse_statue_01,https://polyhaven.com/a/horse_statue_01,Rico Cilliers,CC0
+art/pictures/white_room/dancers.jpg,"Dancers in a Pavilion, 1720s",https://clevelandart.org/art/1938.392,Jean-Baptiste Pater,CC0
+art/pictures/white_room/declaration.jpg,"Declaration of Love, c. 1720, with two faces left out",https://clevelandart.org/art/1944.86,Nicolas Lancret,CC0
+art/pictures/white_room/music.jpg,"Music and Dance, 1740s",https://clevelandart.org/art/1948.181.1,François Boucher,CC0
+art/pictures/white_room/see_saw.jpg,"The See-Saw, c. 1723–27",https://clevelandart.org/art/1948.176.4,Nicolas Lancret,CC0
+art/pictures/white_room/swing.jpg,"The Swing, c. 1723–27, with the ropes left out",https://clevelandart.org/art/1948.176.5,Nicolas Lancret,CC0
+art/pictures/white_room/vineyard.jpg,"The Vineyard, c. 1723–27",https://clevelandart.org/art/1948.176.3,Nicolas Lancret,CC0
+art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_behind_cutlery.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_behind_program.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_behind_waltz.ogg,"The first waltz of The Blue Danube (1866), played by tools/audio/white_room_behind.py",Made for Skyrise,Johann Strauss II; arranged for Skyrise,"Own work (public domain composition, published 1867)"
+art/sounds/loop_white_room_breath.ogg,Somebody asleep,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/loop_white_room_capsule_carrier.ogg,"A carrier wave that breathes, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_helmet.ogg,"Breathing in a helmet, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_hum.ogg,"The capsule's fan, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_static.ogg,"Radio static, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_capsule_table.ogg,"Dinner over a radio, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_floor.ogg,Hum of the lit floor,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/loop_white_room_passage.ogg,The passage of light,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/loop_white_room_slab.ogg,Voices near the black slab,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/loop_white_room_suite_clock.ogg,"A mantel clock, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_white_room_suite_supper.ogg,"Somebody eating alone, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_attempts_*.ogg,Sounds made by tools/audio/white_room_attempts.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_cutlery.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_drawer.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_knock.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_lather.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_lid.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_razor.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_robe.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_splash.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_bath_teeth.ogg,Made by tools/audio/white_room_bath.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_bell.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_copy.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_dial.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_moving.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_paste.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_shutter.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_behind_think.ogg,Made by tools/audio/white_room_behind.py,Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_air_*.ogg,"Air let in and out, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_boot.ogg,"A boot falling over, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_clap.ogg,"Gloved hands, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_cloth.ogg,"Padded cloth, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_hatch_*.ogg,"The capsule's hatch, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_lock.ogg,"A helmet ring, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_ping.ogg,"A transponder, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_song_*.ogg,"Four parts of ""Daisy Bell"" (Harry Dacre, 1892, public domain), synthesized, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_capsule_wind.ogg,"A battery being wound, made by tools/audio/white_room_capsule.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_journey.ogg,The way through the slab,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/white_room_sheets.ogg,Bedclothes,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/white_room_stars.ogg,A slow chord as the floor clears,Made by tools/audio/white_room.py,Skyrise,Own work
+art/sounds/white_room_suite_break.ogg,"A wine glass breaking, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_suite_breath.ogg,"One breath, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_suite_cane.ogg,"A cane on the floor, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/sounds/white_room_suite_tip.ogg,"A wine glass rocking and rolling, made by tools/audio/white_room_suite.py",Made for Skyrise,Skyrise,Own work
+art/textures/white_room_attempts/dust.png,Footprints in dust drawn by tools/white_room/attempts_dust.py,Made for Skyrise,Skyrise,Own work
+art/white_room_behind/*.jpg,"The makers' plans, questions and labels, drawn by tools/assets/white_room_behind.py",Made for Skyrise,Skyrise,Own work

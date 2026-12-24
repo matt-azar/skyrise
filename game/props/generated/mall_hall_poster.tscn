@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 187f545e4f662025d8a3c11266862fb8 as 3c662e24ebac299c5aab024c3220128c
+; built from 1d45d0f88bfa27f6829d602aa0ec291a as 85a125b7f8f4dbdf852a532a17556eae
 
 [ext_resource type="Script" path="res://game/props/mall/hall_poster.gd" id="ext_1"]
 
@@ -14,14 +14,15 @@ material = SubResource("paint_8b29eb4407")
 add_uv2 = true
 size = Vector3(1.12, 1.62, 0.03)
 
-[sub_resource type="StandardMaterial3D" id="paint_54d823b36a"]
-resource_name = "#eaa888 r0.6"
-albedo_color = Color(0.91764706, 0.65882355, 0.53333336, 1)
-roughness = 0.6
+[sub_resource type="StandardMaterial3D" id="paint_fdb4ffcaee"]
+resource_name = "#ccd6de r0.3 m0.5"
+albedo_color = Color(0.8, 0.8392157, 0.87058824, 1)
+metallic = 0.5
+roughness = 0.3
 
 [sub_resource type="BoxMesh" id="box_2"]
 lightmap_size_hint = Vector2i(14, 47)
-material = SubResource("paint_54d823b36a")
+material = SubResource("paint_fdb4ffcaee")
 add_uv2 = true
 size = Vector3(1.06, 1.56, 0.02)
 

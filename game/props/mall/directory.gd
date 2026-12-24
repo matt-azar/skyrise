@@ -21,11 +21,11 @@ var _other: MeshInstance3D
 
 func _ready() -> void:
 	remember()
-	words("DIRECTORY", 0.085, FACE + Vector3(LEFT, 0.62, 0), Color("ffb0d0"), "round").horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	words("DIRECTORY", 0.085, FACE + Vector3(LEFT, 0.62, 0), Color("8fe8ff"), "round").horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	for i: int in LEVELS.size():
 		var y := 0.42 - i * 0.27
 		var here := i == 3 - storey
-		words(LEVELS[i][0], 0.13, FACE + Vector3(LEFT + 0.09, y, 0), Color("ffcf70") if here else Color("8fdcd6"), "bold")
+		words(LEVELS[i][0], 0.13, FACE + Vector3(LEFT + 0.09, y, 0), Color("ffa040") if here else Color("70d0f0"), "bold")
 		var list := words(LEVELS[i][1], 0.034, FACE + Vector3(LEFT + 0.24, y, 0), Color("f4ead8"), "sign_light")
 		list.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_dot = ball(0.014, FACE + Vector3(LEFT - 0.03, 0.42 - (3 - storey) * 0.27, 0.004), "#ff5040 g2.5")

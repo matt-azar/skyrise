@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 04bae2de511e93a8a34096375cc0be00 as fb2ccbfa8408e12b239f46fb7c794cd2
+
+[ext_resource type="Script" path="res://game/props/pier/food_soda.gd" id="ext_1"]
+
+[node name="PierFoodSoda" type="StaticBody3D" unique_id=2059752595]
+script = ExtResource("ext_1")

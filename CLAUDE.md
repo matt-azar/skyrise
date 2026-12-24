@@ -67,6 +67,11 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/audio/office80_voices.py` records this floor's telephone and tape voices, with real pauses. Don't use `voices.py` for `office80_voice`.
 - `tools/assets/office80_*.py` and `tools/office80/` draw its textures.
 
+## Elevator
+
+- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad and typed floor numbers. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
+
 ## City
 
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
@@ -179,6 +184,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - The areas are `west15`, `east15` and `beds` on 15, `west16`, `east16` and `magic` on 16 and `golf` and `video` on 17.
 - An `escalator` carries whoever stands on it. Footsteps leave out the speed of whatever the player stands on.
 - The food court was on level 3. `"moved"` in `data/building.json` sends old saves and dev notes to its new place. Add a line there whenever a floor changes level or name.
+- The time is about 2000: silver, aqua and orange plastic, chrome letters and new pop in the halls (`tools/audio/mall/halls.py`), over older plum and teal stores.
 - `tools/mall/` draws the posters and pictures, and `tools/audio/mall/` makes the sounds.
 
 ## Radio station
@@ -187,6 +193,19 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Everything heard on the station goes through `RadioAir.on(node)`: `play` or `say` on a channel, which the desk's faders and switches carry to the monitor nearest the player. It emits `aired`, `carrier_changed` and `desk_changed`.
 - `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
 - Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
+
+## Amusement park
+
+- Levels 35 to 38, floor `amusement_park`, "Cloud Pier". Read `docs/amusement_park.md` before changing it: it is run down, but every ride works.
+- `python3 tools/floors/amusement_park.py` puts the floor together from `tools/floors/pier_<area>.py`, one file for each area. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views.
+- Scripts are in `game/props/pier/`. Rides and games go through `Pier`: `Pier.punch(self, "wheel")` marks the ride card and `Pier.pay(self, "water_race", 4)` gives prize tickets. A ride's seat is a `PierSeat`, which can be left at any moment.
+
+## White room
+
+- Level 21. `python3 tools/floors/white_room.py` writes the floor, its props and its views. Edit it and the `white_room_<area>.py` files beside it, not the JSON, then run `scripts/generate`. Scripts are in `game/props/white_room/` and start with their area: `suite`, `capsule`, `bath`, `behind` (gallery, office, stores) and `attempts`.
+- `WhiteRoom.of(node)` holds the visitor's age (`ARRIVED`, `DINNER`, `ABED`, `SLAB`), `memory`, and `tell` for news others hear through `news`. A prop that belongs to some ages extends `WhiteRoomProp` and sets `first` and `last`.
+- Things change only unwatched: use `when_unseen`. It counts the gallery's window and the capsule's as places to be seen through.
+- The floor is an homage. Use no names, pictures, words or recordings from the film, and don't name it in the game.
 
 ## Liminal floors
 
