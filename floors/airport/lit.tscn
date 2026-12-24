@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cis08gnq268wy"]
+
+[ext_resource type="PackedScene" path="res://floors/airport/floor.tscn" id="1_lnowl"]
+[ext_resource type="LightmapGIData" uid="uid://ctbxxd7xp81q1" path="res://floors/airport/light.lmbake" id="2_hy77o"]
+
+[node name="Airport" type="Node3D" unique_id=1956863954]
+metadata/bake_key = "f84761a46a8653e5d7a0d8d270e052cb"
+
+[node name="Floor" parent="." unique_id=1272937767 instance=ExtResource("1_lnowl")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=859534296]
+quality = 2
+light_data = ExtResource("2_hy77o")

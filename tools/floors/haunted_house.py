@@ -368,7 +368,7 @@ def main():
         placed += getattr(area, "PLACED", [])
         lights += getattr(area, "LIGHTS", [])
         shots += getattr(area, "VIEWS", [])
-    wfloor(ID, 3.6, rooms, build_walls(), placed, lights, wells=WELLS, stairs=STAIRS, landings=LANDINGS, rails=RAILS)
+    wfloor(ID, 3.6, rooms, build_walls(), placed, lights, wells=WELLS, stairs=STAIRS, landings=LANDINGS, rails=RAILS, light_detail=0.8)
     for storey, name in enumerate(("The Merrow House, cellar", "The Merrow House", "The Merrow House, upstairs", "The Merrow House, attic")):
         stop(65 + storey, name, ID, storey)
     if shots:

@@ -66,6 +66,7 @@ def wfloor(id,height,rooms,walls,props,lights,baseboard=None,light_detail=None,*
     L=['{','  "$schema": "../schema/floor.schema.json",',f'  "id": "{id}",',f'  "height": {height},']
     if light_detail:L.append(f'  "light_detail": {light_detail},')
     if baseboard:L.append(f'  "baseboard": "{baseboard}",')
+    if light_detail:L.append(f'  "light_detail": {light_detail},')
     lists=[("rooms",rooms),("walls",walls),("props",props),("lights",lights)]+list(more.items())
     for n,l in lists:
         ids=[q['id'] for q in l]; assert len(ids)==len(set(ids)),[q for q in ids if ids.count(q)>1]
