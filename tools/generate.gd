@@ -1,9 +1,12 @@
 extends Node
-## Run by scripts/generate. With --check it only reports what is out of date.
+## Run by scripts/generate, which lists the options.
 
 
 func _ready() -> void:
 	var generator := FloorGenerator.new()
+	generator.only = Args.value("floor").split(",", false)
+	if Args.has("fresh"):
+		generator.cache.clear()
 	var paths := generator.stale() if Args.has("check") else generator.write_all()
 	for problem: String in generator.problems:
 		printerr("generate: ", problem)

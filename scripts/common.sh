@@ -12,6 +12,18 @@ isolate() {
 	mkdir -p "$XDG_DATA_HOME"
 }
 
+# Runs a command on one processor. To unwrap a mesh, Godot starts a thread for each
+# processor and stops them again, and now and then it waits forever for one to
+# stop. With one processor that is very unlikely, and small meshes go as fast.
+on_one_core() {
+	local core=$((RANDOM % $(nproc)))
+	if taskset -c "$core" true 2>/dev/null; then
+		taskset -c "$core" "$@"
+	else
+		"$@"
+	fi
+}
+
 # Registers classes and imports assets when a script, scene or asset is new.
 import_project() {
 	local stamp="$root/.godot/skyrise-imported"
