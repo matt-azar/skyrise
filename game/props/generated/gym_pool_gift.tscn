@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/gym/pool_gift.gd" id="ext_1"]
+
+[node name="GymPoolGift" type="StaticBody3D" unique_id=332165573]
+script = ExtResource("ext_1")

@@ -1,0 +1,78 @@
+{
+  "log": {
+    "name": "pool log", "style": "letter", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "POOL LOG" }, { "small": "Lapwing Athletic Club. Write the date, your number and your lengths. Honestly." }, { "line": true },
+      { "hand": "Mon.   0117   20   then the sauna", "points": 40 },
+      { "hand": "Mon.   0243   8   and one duck", "points": 40 },
+      { "hand": "Mon.   0064   63", "points": 40, "color": "1f6b4a" },
+      { "hand": "Tue.   0308   30   goggles leak", "points": 40 },
+      { "hand": "Tue.   0064   63", "points": 40, "color": "1f6b4a" },
+      { "hand": "Wed.   0117   22   PERSONAL BEST", "points": 40 },
+      { "hand": "Wed.   0064   63", "points": 40, "color": "1f6b4a" },
+      { "hand": "Thu.   closed for tiles", "points": 40 },
+      { "hand": "Thu.   0064   63", "points": 40, "color": "1f6b4a" }
+    ], [
+      { "title": "POOL LOG" }, { "line": true },
+      { "hand": "Fri.   0243   10   two ducks", "points": 40 },
+      { "hand": "Fri.   0064   63", "points": 40, "color": "1f6b4a" },
+      { "hand": "Sat.   0064   63", "points": 40, "color": "1f6b4a" },
+      { "hand": "Sun.   0064   63", "points": 40, "color": "1f6b4a" },
+      { "gap": 20 },
+      { "hand": "A mile is 64. Somebody should tell her.   N. Fenn", "points": 44, "color": "7a2a22" },
+      { "gap": 10 },
+      { "hand": "She knows.   Mr. Abel", "points": 44, "color": "26241f" }
+    ]]
+  },
+  "log_64": {
+    "name": "pool log", "style": "letter", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "POOL LOG" }, { "line": true },
+      { "hand": "Sat.   0064   63", "points": 40, "color": "1f6b4a" },
+      { "hand": "Sun.   0064   63", "points": 40, "color": "1f6b4a" },
+      { "gap": 16 },
+      { "hand": "Tonight   0064   64", "points": 56, "color": "1f6b4a" },
+      { "gap": 10 },
+      { "hand": "with company", "points": 50, "color": "1f6b4a" }
+    ]]
+  },
+  "thanks": {
+    "name": "card", "style": "note", "size": [0.11, 0.07], "paper": "f6f1e2",
+    "pages": [[
+      { "hand": "That was the long one.", "points": 82, "color": "1f6b4a" },
+      { "hand": "The towel is for you.", "points": 82, "color": "1f6b4a" }
+    ]]
+  },
+  "nadia": {
+    "name": "lifeguard's note", "style": "note", "size": [0.13, 0.13],
+    "pages": [[
+      { "hand": "Otis,", "points": 50 },
+      { "hand": "the counter in lane 2 is running by itself again. I had a man in. He says there is nothing wrong with the counter.", "points": 50 },
+      { "hand": "It stops if I blow my whistle. So at least it is polite.", "points": 50 },
+      { "hand": "Nadia", "points": 50 }
+    ]]
+  },
+  "abel": {
+    "name": "Mr. Abel's note", "style": "letter", "size": [0.17, 0.23],
+    "pages": [[
+      { "title": "To whoever has the night" }, { "line": true },
+      { "hand": "The boiler knocks twice at three. That is only the boiler.", "points": 46 },
+      { "hand": "Leave one pump on. The pool gets nervous.", "points": 46 },
+      { "hand": "Somebody swims until about four. I keep a towel on the pipe for her. In the morning it is damp and folded.", "points": 46 },
+      { "hand": "I never look through the windows. It is her hour.", "points": 46 },
+      { "gap": 6 }, { "hand": "Abel", "points": 50 }
+    ]]
+  },
+  "pumps": {
+    "name": "pump room card", "style": "plain", "size": [0.21, 0.28], "accent": "1f57b8",
+    "pages": [[
+      { "title": "PUMP ROOM" }, { "line": true },
+      { "text": "1. One pump runs at all times." },
+      { "text": "2. Backwash the filters when the needles stand high. The pool will be clearer." },
+      { "text": "3. Heat: 82 degrees. Over 84 it steams and nobody can find the ladder." },
+      { "text": "4. Waves: Sundays only. Air curtain: birthdays." },
+      { "text": "5. Test the chlorine. Light yellow is good. Orange is not." },
+      { "gap": 8 }, { "small": "You can see everything you do here from the pool, or through the glass." }
+    ]]
+  }
+}
