@@ -2,7 +2,7 @@
 
 ## The game
 
-You are alone in a huge Manhattan skyscraper. You ride the elevator, wander, and use what you find: log on to a computer, play an arcade cabinet, run a projector, play a piano. There is no combat, no enemy and no way to fail. Every floor is open from the start.
+You are alone in a huge Manhattan skyscraper. You ride the elevator, wander, and use what you find: log on to a computer, play an arcade cabinet, run a projector, play a piano. There is no combat, no enemy and no way to fail. Every floor is open from the start. The elevator, directories and maps give only a floor's number until the player has been there, and its name from then on.
 
 The mood is quiet and a little uneasy. A few windows are lit, the traffic signals still work, and there are no people and no wreckage. Sound carries the unease. Small oddities suggest something without explaining it. A backstory will be written later and is never required.
 
@@ -36,7 +36,9 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 24 | The basement (nine levels, B1 to B9) | Drive the parked cars, sort parcels and lost things with a forklift, start the building's generator, open a bank vault, live in a fallout shelter, run a subway train, and row through flooded tunnels to the oldest part |
 | 25 | Julius Caesar (four stories) | All eighteen scenes of the play: speak at the Forum, mend shoes, swim the Tiber, unmask a forger, sit in Caesar's chair, dream Calpurnia's dream, play a lute until the ghost comes, fight Philippi on a table. In the loft above, work the storm, turn the stars and run a toy theater |
 | 26 | Moby-Dick, The Pequod (four stories) | Row out of the tower after the whale for three days, climb to the masthead, light the try-works, hammer a harpoon, stop a leak, hear the sermon, sleep at the Spouter-Inn, read the whole novel, and walk the sea floor under the white whale |
-| 27 | 1957 diner and drive-in (level 57) | Cook on the griddle, make shakes, serve cars on roller skates, play and dance to the jukebox, watch real films of the 1950s from a parked convertible, run the projectors, time the satellite |
+| 27 | Personne, a restaurant | Lay a table by the ruler, make seven courses by hand and serve them: open oysters, clear a broth, press a duck, bake a soufflé. Crêpes in flames, champagne by saber, absinthe, pulled sugar, ice carving, a printed menu, a table for thirteen |
+| 28 | 1957 diner and drive-in (level 57) | Cook on the griddle, make shakes, serve cars on roller skates, play and dance to the jukebox, watch real films of the 1950s from a parked convertible, run the projectors, time the satellite |
+| 29 | The Desert Comet, a casino (four stories) | Slots, blackjack, craps, roulette, baccarat, poker, keno and a mechanical horse derby, all with chips and no dealers. Open the vault, mix drinks, run the midnight show from the light booth, get married in eleven minutes, work the mermaid, swim, bend neon and light the old roadside sign |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -67,6 +69,8 @@ Each floor has one look, and new things on it keep to that.
 | Evening Acres | Pastel model homes, too-green turf, a painted sunset with seams, worklights for a sun |
 | Exit 72 | Black, cold white, turquoise and sodium orange: wet asphalt, stucco and neon, pools of light in fog |
 | Bureau of Pending Matters | Municipal, 1970s to 90s: orange and teal molded chairs, wood-grain laminate, beige vinyl, a luminous ceiling |
+| Personne | A Paris restaurant of 1900: red-brown bent wood, gilt lilies, stained glass, plum carpet and white linen, with peacock blue-green as the accent. Behind the swing doors, white tile, copper and black iron |
+| The Desert Comet | Las Vegas in 1962, looked after ever since: turquoise star paper, deep red comet carpet, walnut and brass, coral enamel, chasing amber bulbs and a midnight ceiling. No clocks, and no windows but the suite's |
 | Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
 
 ## How it fits together
@@ -119,6 +123,8 @@ Each floor has one look, and new things on it keep to that.
 **Julius Caesar.** Levels 31 to 34 hold the Rome of the play with nobody in it: the Forum, a street and the Tiber, then the houses and the Capitol, then Sardis and Philippi. The scenes go on in voices, in Shakespeare's exact words, and the player does what each one leaves to be done. `Rome` keeps the scenes played, the weather and the news between areas. The top level is the loft over a playhouse stage, where that weather is made by hand. Ivy was the Crowd, all of it. The look, plan and rules are in [julius_caesar.md](julius_caesar.md).
 
 **1957 diner and drive-in.** Level 57 is the Comet Diner and its movie lot on the night of October 4, 1957, under a painted sky. Turquoise, cream and cherry red, with neon outside and warm light inside. `Diner` passes orders between the cars, the grill, the fountain and the tables, and `DinerShow` runs the evening's films. docs/diner.md has the plan and the look.
+
+**The Desert Comet.** Levels 61 to 64 are a casino of 1962 with nobody in it. `Casino` holds the player's chips and sixteen stars, one for each game or job, which light the comet hanging over the well. Every table settles its bet when a round ends, so leaving halfway costs nothing. The look, story and plan are in [casino.md](casino.md).
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

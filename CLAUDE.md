@@ -73,6 +73,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 ## Elevator
 
 - `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad and typed floor numbers. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- The player only learns a level's name by going there. Anything that shows the name of a stop takes it from `Visited` (`name_of`, `title_of` or `line_of`), never from `stop.name`. `Visited.whenever(node, show)` calls again when a level is entered. `tests/test_visited.gd` looks for names given away.
 - Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
 
 ## City
@@ -93,6 +94,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `game/props/` has parts for any floor: `hinged.gd` (cupboards, fridges, ovens), `tap.gd` and `waste_bin.gd`.
 - `Hands` items with `data["water"]` can be filled at a tap.
 - Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Where the player walks from one floor to another, give `load_floor` its `underfoot`: it swaps what the player is shut in within one frame and brings the rest in behind it, so nothing may open or be seen through until `is_complete`.
+- On Medium and Low, `LampLight` (`game/core/lamp_light.gd`) lights whatever the bake left out from a grid, and the floor's baked lamps aren't drawn. If a script switches or dims lamps from the floor's data, add the floor to its `SWITCHED`. Make big loose things in patches of a few meters: one longer than `lamps_from` in `Settings.GRAPHICS` keeps every lamp near it.
 - Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
 - Close the game with `Game.quit()`, never `get_tree().quit()`. Godot can wait forever if shaders or files are still queued, so `quit` lets that work run out first.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
@@ -275,12 +277,27 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `Rome.of(node)` holds `memory`, `tell` and `news`, the storm and `when_unseen`. `Rome.play(self, "3.2")` marks a scene as played, and `Rome.speeches("3.2")` gives its words.
 - The painted sky and horizon are shaders, `rome_sky` and `rome_horizon`. Veiled statues are draped by `tools/rome/statues.py`.
 
+## Restaurant
+
+- Personne, level 3, floor `restaurant`. Read `docs/restaurant.md` before changing it: it has the look, the story, the seven courses and the news.
+- `python3 tools/floors/restaurant/build.py` puts the floor together from the file for each area beside it and runs `scripts/generate`. Edit those, not the JSON. Scripts are in `game/props/restaurant/<area>/`, and tests start from `tests/restaurant_suite.gd`.
+- A plate is `RestDish.held(course, quality)`, and `RestPlace` is anywhere one can be set down. Serving all seven brings the third star.
+- Pictures are real prints, hung with `rest_prints_poster`. `tools/restaurant/prints.py` fetches them.
+
 ## 1957 diner and drive-in
 
 - Level 57, floor `diner`. Read `docs/diner.md` before changing it: it has the look, the plan and who tells what.
 - `python3 tools/floors/diner.py` puts the floor together from `tools/floors/diner_<area>.py`: `shell`, `show` (films and booth), `cars`, `hop` (carhops and snack bar), `grill`, `counter`, `juke`, `signs` and `yard` (with the office and store room). Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/diner/` and start with their area.
 - `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
 - `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
+
+## Casino
+
+- The Desert Comet, levels 61 to 64, floor `casino`. Read `docs/casino.md` before changing it: it has the look, the plan, the rules for chips and how the words are written.
+- `python3 tools/floors/casino.py` puts the floor together from `tools/floors/casino_<area>.py`: `slots`, `pit`, `back` (cage, vault and the Eye), `lounge` (bar and buffet), `keno`, `poker`, `show`, `vows` (chapel, suite and foyer), `pool`, `neon` and `posters`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/casino/` and start with their area.
+- `Casino.of(node)` holds chips, stars, `book` and `news`. A new game needs a star in `Casino.STARS`.
+- `CasinoSign.fit(label, width)` keeps words inside their board. A label's own box is empty in the frame it is made.
+- Posters are real ones from the Library of Congress. `tools/casino/posters.py` fetches them.
 
 ## Security cameras
 

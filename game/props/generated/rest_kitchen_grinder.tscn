@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 96b17e957439080bd29587cfcd583a79 as 4582231a82448b07193a322acdd9e414
+
+[ext_resource type="Script" path="res://game/props/restaurant/kitchen/grinder.gd" id="ext_1"]
+
+[node name="RestKitchenGrinder" type="StaticBody3D" unique_id=176928163]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6b7b82f1de36c9e5a84be8b8280b4169 as c40d7cf1fe841178fb7fac02bf297d72
+
+[ext_resource type="Script" path="res://game/props/restaurant/prints/poster.gd" id="ext_1"]
+
+[node name="RestPrintsPoster" type="StaticBody3D" unique_id=544380527]
+script = ExtResource("ext_1")

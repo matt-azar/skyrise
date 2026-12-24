@@ -25,7 +25,7 @@ def place():
 
 VIEWS = [
     {"name": "slots", "level": 61, "at": [-11.5, 1.67, -2.1], "yaw": -90, "pitch": 0}, {"name": "pit", "level": 61, "at": [15.6, 1.67, -0.8], "yaw": -20, "pitch": 0},
-    {"name": "races", "level": 62, "at": [-11.4, 1.67, -2.6], "yaw": -90, "pitch": 0}, {"name": "gallery", "level": 62, "at": [0, 1.67, 13.0], "yaw": 180, "pitch": 0},
+    {"name": "races", "level": 62, "at": [-11.4, 1.67, -2.6], "yaw": -90, "pitch": 0}, {"name": "gallery", "level": 62, "at": [-3, 1.67, 12.9], "yaw": 180, "pitch": 0},
     {"name": "foyer", "level": 63, "at": [1.2, 1.67, 5.1], "yaw": 0, "pitch": 0}, {"name": "porthole", "level": 63, "at": [11.0, 1.67, 8.3], "yaw": 90, "pitch": 0},
     {"name": "dressing", "level": 63, "at": [-5.6, 1.67, -6.2], "yaw": 0, "pitch": 0},
 ]
