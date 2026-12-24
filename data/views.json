@@ -2282,7 +2282,20 @@
     { "name": "moby_works_dip", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksScuttlebutt/Station", "use": true },
     { "name": "moby_works_coil", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksLineTub/Station", "use": true },
     { "name": "moby_works_heave", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksWindlass/Station", "use": true },
-    { "name": "moby_works_grind", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksGrindstone/Station", "use": true }
+    { "name": "moby_works_grind", "level": 55, "at": [0, 1.67, 9.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/WorksGrindstone/Station", "use": true },
+    { "name": "diner_arrival", "level": 57, "at": [0, 1.67, 2.0], "yaw": 180, "pitch": -5 },
+    { "name": "diner_lot", "level": 57, "at": [-4, 1.67, 9.5], "yaw": 30, "pitch": 0 },
+    { "name": "diner_front", "level": 57, "at": [-1.5, 1.67, 8], "yaw": 270, "pitch": 0 },
+    { "name": "diner_dining", "level": 57, "at": [7.7, 1.67, -2], "yaw": 180, "pitch": -5 },
+    { "name": "diner_counter", "level": 57, "at": [7.7, 1.67, 14], "yaw": 20, "pitch": -5 },
+    { "name": "diner_juke_room", "level": 57, "at": [7.8, 1.67, -3.6], "yaw": 0, "pitch": -5 },
+    { "name": "diner_kitchen", "level": 57, "at": [13.2, 1.67, 14.2], "yaw": -30, "pitch": -5 },
+    { "name": "diner_office", "level": 57, "at": [13.2, 1.67, -5.8], "yaw": -50, "pitch": -5 },
+    { "name": "diner_yard", "level": 57, "at": [1, 1.67, -4], "yaw": 20, "pitch": 0 },
+    { "name": "diner_screen", "level": 57, "at": [-11, 1.67, 3], "yaw": 0, "pitch": 5 },
+    { "name": "diner_restroom", "level": 57, "at": [13.2, 1.67, -11.6], "yaw": -40, "pitch": -5 },
+    { "name": "diner_snack_bar", "level": 57, "at": [-8.2, 1.67, 14.2], "yaw": 50, "pitch": -5 },
+    { "name": "diner_projection", "level": 57, "at": [-12, 1.67, 14.2], "yaw": 50, "pitch": -5 }
   ],
   "routes": [
     {"name": "security", "level": 47, "seconds": 18, "path": [[0, 1.67, 3.4, 180], [9, 1.67, 6, 50], [-9, 1.67, 2, 250], [0, 5.67, 11.6, 200], [11.6, 5.67, 1, 90], [0, 9.67, 2.6, 180], [0, 9.67, -2.4, 0], [3.8, 13.67, -1.5, 60]]},
