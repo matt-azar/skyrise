@@ -539,7 +539,21 @@
     { "name": "hotel_arrive", "level": 22, "at": [0, 1.67, 2.4], "yaw": 180, "pitch": 6 },
     { "name": "hotel_stairs", "level": 22, "at": [-6, 1.67, 13.6], "yaw": -35, "pitch": 22 },
     { "name": "hotel_down", "level": 25, "at": [0, 1.67, 5.9], "yaw": 180, "pitch": -45 },
-    { "name": "hotel_gallery", "level": 24, "at": [-8.5, 1.67, 13.5], "yaw": -35, "pitch": -8 }
+    { "name": "hotel_gallery", "level": 24, "at": [-8.5, 1.67, 13.5], "yaw": -35, "pitch": -8 },
+    { "name": "gym_lobby", "level": 18, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": -5 },
+    { "name": "gym_training", "level": 19, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": -5 },
+    { "name": "gym_cardio", "level": 20, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": -5 },
+    { "name": "gym_court", "level": 19, "at": [-8.7, 1.67, 12.4], "yaw": 28, "pitch": -5 },
+    { "name": "gym_court_above", "level": 20, "at": [-9, 1.67, 14.2], "yaw": 25, "pitch": -22 },
+    { "name": "gym_pool", "level": 19, "at": [9, 1.67, 13.8], "yaw": -20, "pitch": -5 },
+    { "name": "gym_pool_above", "level": 20, "at": [9, 1.67, 14.2], "yaw": -25, "pitch": -22 },
+    { "name": "gym_underwater", "level": 18, "at": [9.2, 1.67, 3.4], "yaw": -30, "pitch": -5 },
+    { "name": "gym_hall", "level": 19, "at": [-7.2, 1.67, -5.8], "yaw": -50, "pitch": -5 },
+    { "name": "gym_lockers", "level": 18, "at": [-8.8, 1.67, 14], "yaw": 60, "pitch": -5 },
+    { "name": "gym_baths", "level": 18, "at": [-8.8, 1.67, 2], "yaw": 45, "pitch": -5 },
+    { "name": "gym_boxing", "level": 18, "at": [-0.2, 1.67, -5.7], "yaw": 40, "pitch": -5 },
+    { "name": "gym_studio", "level": 18, "at": [1.2, 1.67, -5.7], "yaw": -35, "pitch": -5 },
+    { "name": "gym_track", "level": 20, "at": [19.1, 1.67, -12], "yaw": 180, "pitch": -5 }
   ],
   "routes": [
     {"name": "hotel", "level": 22, "seconds": 16, "path": [[0, 1.67, 2.4, 180], [-5, 1.67, 7, 150], [-12, 1.67, 5.2, 120], [-13, 1.67, 9, 330], [-5, 1.67, 5.2, 270], [12, 1.67, 5.2, 230], [8.5, 1.67, 13, 60], [-8.5, 5.67, 12, 320], [-9, 5.67, -6, 300], [7, 5.67, -8, 80]]},

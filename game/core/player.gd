@@ -10,6 +10,7 @@ signal hint_changed(text: String)
 signal pause_requested
 signal station_changed(using: bool)
 signal stepped(speed: float)
+signal climbed_out
 
 const WALK_SPEED := 2.6
 const SPRINT_SPEED := 5.2
@@ -26,6 +27,11 @@ const STICK_RADIANS := 2.6
 const STATION_SECONDS := 0.45
 const SIT_SECONDS := 0.55
 const STEP_LENGTH := 0.75
+const SWIM_SPEED := 1.5
+const SWIM_SPRINT := 2.3
+const SWIM_DEPTH := 1.35 # Water this far above the feet lifts them off the ground.
+const FLOAT_EYES := 0.14 # Eyes above the water when nothing is pressed.
+const CLIMB_OUT := 0.75 # The highest edge above the water to climb out over.
 
 var yaw := 0.0
 var pitch := 0.0
@@ -36,6 +42,10 @@ var rumble := 0.0
 var station: ActivityStation
 var seat: Seat
 var target: Interactable
+## How high the water reaches where the player is, or -INF on dry land. Set by Water.
+var water := -INF
+## True while swimming rather than walking or wading.
+var swimming := false
 
 var _crouch := 0.0
 var _bob := 0.0
@@ -83,6 +93,11 @@ func sit(new_seat: Seat) -> void:
 	yaw = seat.facing()
 	pitch = deg_to_rad(-6)
 	hint_changed.emit("Walk to stand up")
+
+
+## True while the eyes are under water.
+func is_under_water() -> bool:
+	return camera.global_position.y < water
 
 
 func stand() -> void:
@@ -160,8 +175,15 @@ func _physics_process(delta: float) -> void:
 		elif _may_stand:
 			stand()
 		input = Vector2.ZERO
+	swimming = seat == null and water - global_position.y > SWIM_DEPTH
+	if swimming:
+		_swim(delta, input)
+		_set_target(null if busy else _find_target())
+		return
 	var speed := WALK_SPEED
-	if _crouch > 0.5:
+	if water > global_position.y + 0.3: # Wading.
+		speed = SWIM_SPEED
+	elif _crouch > 0.5:
 		speed = CROUCH_SPEED
 	elif Input.is_action_pressed(&"sprint"):
 		speed = SPRINT_SPEED
@@ -179,6 +201,53 @@ func _physics_process(delta: float) -> void:
 		if floori(_bob / STEP_LENGTH) > steps:
 			stepped.emit(speed_now)
 	_set_target(null if busy else _find_target())
+
+
+## Swims the way the player looks. Let go, they float up. Crouch sinks.
+func _swim(delta: float, input: Vector2) -> void:
+	var floating := water - (STAND_HEIGHT - EYE_BELOW_TOP) + FLOAT_EYES
+	var above := global_position.y > floating - 0.1
+	# At the surface, looking a little up or down still swims level.
+	var dive := 0.0 if above and pitch > -0.4 else pitch
+	var speed := SWIM_SPRINT if Input.is_action_pressed(&"sprint") else SWIM_SPEED
+	var wanted := Basis.from_euler(Vector3(dive, yaw, 0)) * Vector3(input.x, 0, input.y) * speed
+	if not frozen and station == null and Input.is_action_pressed(&"crouch"):
+		wanted.y -= 1.1
+	elif global_position.y > floating or absf(dive) < 0.2 or input == Vector2.ZERO:
+		wanted.y += clampf((floating - global_position.y) * 2.5, -1.2, 0.55)
+	velocity = velocity.lerp(wanted, 1.0 - exp(-3.0 * delta))
+	if above and input != Vector2.ZERO and is_on_wall() and _climb_out(Vector3(input.x, 0, input.y).rotated(Vector3.UP, yaw)):
+		return
+	move_and_slide()
+	_was = _now
+	_now = global_position
+
+
+## Climbs onto an edge just ahead, if there is room to stand there.
+func _climb_out(way: Vector3) -> bool:
+	way = way.normalized()
+	if way.dot(-get_wall_normal()) < 0.5:
+		return false
+	var above := global_position - get_wall_normal() * (RADIUS * 2.0 + 0.1)
+	above.y = water + CLIMB_OUT
+	var query := PhysicsRayQueryParameters3D.create(above, above + Vector3.DOWN * (CLIMB_OUT + 0.3), 1, [get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty() or (hit.normal as Vector3).y < 0.8:
+		return false
+	var spot := (hit.position as Vector3) + Vector3.UP * 0.03
+	var room := PhysicsShapeQueryParameters3D.new()
+	room.shape = _capsule
+	room.collision_mask = 1
+	room.exclude = [get_rid()]
+	room.transform.origin = spot + Vector3.UP * (_capsule.height / 2.0 + 0.02)
+	if not get_world_3d().direct_space_state.intersect_shape(room, 1).is_empty():
+		return false
+	var from := camera.global_transform
+	place(spot)
+	_eye_from = from
+	_eye_blend = 0.0
+	climbed_out.emit()
+	return true
 
 
 func _look(amount: Vector2) -> void:
