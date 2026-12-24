@@ -9,7 +9,7 @@
     "name": "staff rota",
     "style": "plain",
     "size": [0.4, 0.34],
-    "pages": [[{"title": "Kitchen rota, this week"}, {"columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], ["Sauce", "Odile", "Odile", "Marcel", "Odile", "Odile", "Odile"], ["Fish", "Marcel", "Marcel", "Odile", "Marcel", "Jeanne", "Marcel"], ["Pastry", "Bettine", "Bettine", "Bettine", "Jeanne", "Bettine", "Bettine"], ["Cold", "Gaspard", "Gaspard", "Gaspard", "Gaspard", "Gaspard", "Paul"], ["Dishes", "Ivy", "Ivy", "Paul", "Ivy", "Ivy", "Ivy"]]}, {"line": true}, {"text": "Staff supper is at six. We are closed on Sunday.", "points": 34}]]
+    "pages": [[{"title": "Kitchen rota, this week"}, {"columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], ["Sauce", "Odile", "Odile", "Marcel", "Odile", "Odile", "Odile"], ["Fish", "Marcel", "Marcel", "Odile", "Marcel", "Jeanne", "Marcel"], ["Pastry", "Bettine", "Bettine", "Bettine", "Jeanne", "Bettine", "Bettine"], ["Cold", "Gaspard", "Gaspard", "Gaspard", "Gaspard", "Gaspard", "Paul"], ["Dishes", "Ivy", "Ivy", "Paul", "Ivy", "Ivy", "Ivy"]], "points": 25}, {"line": true}, {"text": "Staff supper is at six. We are closed on Sunday.", "points": 34}]]
   },
   "ivy_1": {
     "name": "slip by the sink",
