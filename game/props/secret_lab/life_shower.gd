@@ -75,7 +75,6 @@ func _eyes(now: bool) -> void:
 	noise("click", BASIN, -10.0, 0.6)
 	if now:
 		_trickle.play()
-		say("Two small fountains. A sign says: three eyes, take turns.", 4.0)
 		set_process(true)
 	else:
 		_trickle.stop()
@@ -90,7 +89,5 @@ func _process(delta: float) -> void:
 	var local := to_local(visitor().global_position)
 	if is_raining and Vector2(local.x - ROSE.x, local.z - ROSE.z).length() < 0.4:
 		_wet_for += delta
-		if _wet_for > 1.5 and _wet_for - delta <= 1.5:
-			say("Rinsed. You were not dirty. It is the thought.")
 	if not is_raining and not is_washing:
 		set_process(false)

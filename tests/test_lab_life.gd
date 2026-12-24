@@ -160,14 +160,11 @@ func test_lab_life_song_and_story() -> void:
 	equal(guest.song, [0, 2, 4] as Array[int], "the song it keeps")
 	var tape := await enter("LifeTape") as LabLifeTape
 	await stand(tape, Vector3(0, 0, 0.8))
-	await use(_find(tape, "Play the bedtime tape"), "the tape")
+	await use(_find(tape, "Play the evening tape"), "the tape")
 	await wait_until(guest.is_asleep, 60.0, "it to fall asleep")
 	if tape._is_running:
 		await use(_find(tape, "Stop"), "the tape")
 		check(not tape._is_running, "the tape should stop")
-	var chart := await enter("LifeFacts")
-	await stand(chart, Vector3(0, -1.55, 1.0))
-	await use(_find(chart, "Look"), "the chart")
 
 
 func test_lab_life_drawers() -> void:

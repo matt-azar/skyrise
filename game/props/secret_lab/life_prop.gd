@@ -28,9 +28,15 @@ func ball(radius: float, at: Vector3, material: String, parent: Node3D = self) -
 	return part(Shapes.sphere(Vector3.ONE * radius * 2.0, Blocks.material(material), 8 if radius < 0.013 else (12 if radius < 0.03 else 18)), at, parent)
 
 
+func cylinder(radius: float, height: float, at: Vector3, material: String, parent: Node3D = self) -> MeshInstance3D:
+	var mesh := Blocks.cylinder_mesh(Vector3(radius * 2, height, radius * 2), material)
+	mesh.radial_segments = 8 if radius < 0.013 else (14 if radius < 0.05 else 24)
+	return part(mesh, at, parent)
+
+
 ## Tiny edges are left sharp: rounding a box takes 25 times the triangles.
 func rounded(size: Vector3, radius: float, at: Vector3, material: String, parent: Node3D = self) -> MeshInstance3D:
-	return super(size, radius, at, material, parent) if radius > 0.006 else box(size, at, material, parent)
+	return super(size, radius, at, material, parent) if radius > 0.013 or radius > 0.008 and size[size.max_axis_index()] > 0.4 else box(size, at, material, parent)
 
 
 func say(text: String, seconds := 0.0) -> void:

@@ -1,10 +1,10 @@
 class_name LabLifeTape
 extends LabLife
-## A reel-to-reel recorder on a cart. Dr. Okafor recorded Specimen 9's bedtime, so
-## that it would not have to go without.
+## A reel-to-reel recorder on a cart. Dr. Okafor recorded an evening tape
+## for the nights when nobody is here.
 
 const REELS: Array[Vector3] = [Vector3(-0.105, 0.98, -0.035), Vector3(0.105, 0.98, -0.035)]
-const LINES := 3
+const LINES := 1
 
 var _spin: Array[Node3D] = []
 var _voice: Voice
@@ -28,7 +28,7 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 0.95, 0.1), -2.0)
 	_voice.said.connect(func(_id: String) -> void: _next())
 	_hiss = loop("loop_lab_life_tape", Vector3(0, 0.95, 0), -16.0, 8.0)
-	_handle = handle("Play the bedtime tape", Vector3(0.46, 0.2, 0.36), Vector3(0, 0.99, 0), func(_player: Player) -> void:
+	_handle = handle("Play the evening tape", Vector3(0.46, 0.2, 0.36), Vector3(0, 0.99, 0), func(_player: Player) -> void:
 		sound("lab_life_tape", Vector3(0, 0.95, 0.1), -6.0)
 		if _is_running:
 			_stop()
@@ -49,7 +49,7 @@ func _start() -> void:
 	_is_running = true
 	_handle.prompt = "Stop the tape"
 	_hiss.play()
-	_voice.speak("lab_life/bedtime_%d" % (_line + 1))
+	_voice.speak("lab_life/evening_%d" % (_line + 1))
 	_line = (_line + 1) % LINES
 	set_process(true)
 	after(7.0, func() -> void:
@@ -65,7 +65,7 @@ func _next() -> void:
 
 func _stop() -> void:
 	_is_running = false
-	_handle.prompt = "Play the bedtime tape"
+	_handle.prompt = "Play the evening tape"
 	_hiss.stop()
 	_voice.quiet()
 	set_process(false)

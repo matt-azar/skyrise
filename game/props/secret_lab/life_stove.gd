@@ -54,7 +54,7 @@ func _ready() -> void:
 		var way := _dial_way(lerpf(LabLifeFood.WARM, LabLifeFood.HOT, i / 11.0))
 		var mark := box(Vector3(0.007, 0.0045, 0.0008), way * 0.0595 + Vector3(0, 0, 0.0084), "#e0b01c r0.6", face)
 		mark.rotation.z = way.angle_to(Vector3.UP) * -signf(way.x)
-	words("about right", 0.0085, Vector3(0, -0.02, 0.0088), Color("26304a"), "hand", face)
+	words("SERVE", 0.0085, Vector3(0, -0.02, 0.0088), INK, "sign_light", face)
 	_needle = pivot(Vector3(0, 0, 0.0105), face)
 	box(Vector3(0.0025, 0.05, 0.001), Vector3(0, 0.02, 0), "#1b1b1b r0.5", _needle)
 	cylinder(0.005, 0.003, Vector3.ZERO, "#1b1b1b r0.5", _needle).rotation.x = PI / 2.0
@@ -62,7 +62,7 @@ func _ready() -> void:
 	for i: int in 4:
 		part(LabLifeDish._bowl(), Vector3(-0.04, 0.905 + i * 0.016, -0.12))
 	lathe([Vector2(0, 0), Vector2(0.095, 0), Vector2(0.12, 0.2), Vector2(0.126, 0.205), Vector2(0.118, 0.206), Vector2(0.094, 0.012), Vector2(0, 0.012)], BUCKET, "#b9bcbd r0.45 m0.7")
-	words("Seconds", 0.028, BUCKET + Vector3(0, 0.12, 0.112), Color("26304a"), "hand")
+	words("Scraps", 0.028, BUCKET + Vector3(0, 0.12, 0.112), Color("26304a"), "hand")
 	_simmer = loop("loop_lab_life_simmer", PLATE, -13.0, 8.0)
 	_bowl = handle("", Vector3(0.3, 0.16, 0.3), PLATE + Vector3(0, 0.05, 0), _use_dish)
 	_knob_handle = handle("", Vector3(0.16, 0.07, 0.08), PLATE + Vector3(0.05, -0.058, 0.2), func(_player: Player) -> void: _turn(not is_on))
@@ -119,10 +119,10 @@ func _use_dish(player: Player) -> void:
 	if held != null and String(held.id).begins_with("food:"):
 		var id := String(held.id).trim_prefix("food:")
 		if _dish.foods.size() >= MOST:
-			say("It is full. Three things is plenty.")
+			say("The dish holds three foods at most.")
 			return
 		if id in _dish.foods:
-			say("There is some of that in it already.")
+			say("That food is already in the dish.")
 			return
 		Hands.of(player).discard()
 		_dish.foods.append(id)
@@ -135,7 +135,7 @@ func _use_dish(player: Player) -> void:
 		return
 	if held is LabLifeDish:
 		if not _dish.foods.is_empty():
-			say("There is a dish on it already.")
+			say("There is already a dish on the hot plate.")
 			return
 		var back := Hands.of(player).give() as LabLifeDish
 		_new_dish(back.foods, maxf(back.heat, heat))
@@ -145,7 +145,7 @@ func _use_dish(player: Player) -> void:
 		set_process(true)
 		return
 	if _dish.foods.is_empty():
-		say("Something from the shelves goes in first. It is not fussy. It is a little fussy.")
+		say("The dish is empty. The food is on the shelves.")
 		return
 	var taken := LabLifeDish.new(_dish.foods, heat)
 	Hands.of(player).take(taken)
@@ -162,7 +162,7 @@ func _scrape(player: Player) -> void:
 	elif held == null and not _dish.foods.is_empty():
 		_new_dish([], heat)
 	else:
-		say("The bucket goes to Sgt. Dell. He says nothing is wasted.")
+		say("There is nothing to scrape out.")
 		return
 	noise("lab_life_pour_wet", BUCKET, -8.0, 0.8)
 

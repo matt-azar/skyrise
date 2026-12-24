@@ -41,12 +41,10 @@ func _ready() -> void:
 		var on := eye + way * ((Z - eye.z) / minf(way.z, -0.05)) - _middle(1)
 		_finger = Vector2(on.x, on.y).clamp(-SIZE * 0.42, SIZE * 0.42)
 		_touch = 5.0
-		noise("lab_life_glass_tap", _middle(1), -16.0, 1.3)
-		say("They come to see who it is."))
-	handle("Give it a turn", Vector3(SIZE.x, SIZE.y, 0.05), _middle(2) + Vector3(0, 0, 0.02), func(_player: Player) -> void:
+		noise("lab_life_glass_tap", _middle(1), -16.0, 1.3))
+	handle("Turn the tank", Vector3(SIZE.x, SIZE.y, 0.05), _middle(2) + Vector3(0, 0, 0.02), func(_player: Player) -> void:
 		_stir = 1.0
-		noise("lab_life_rod", _middle(2), -14.0, 0.6)
-		say("It snows harder. In the house, somebody has left a light on."))
+		noise("lab_life_rod", _middle(2), -14.0, 0.6))
 	_bubbles = loop("loop_lab_life_tanks", _middle(0), -14.0, 7.0)
 	_breathe(true, false)
 	every(0.7, func() -> void:
@@ -81,7 +79,6 @@ func _breathe(now: bool, by_hand: bool) -> void:
 			_bubbles.play()
 		else:
 			_bubbles.stop()
-			say("The weed holds its breath.")
 
 
 func _process(delta: float) -> void:

@@ -307,7 +307,7 @@ def bookcase():
 
 
 def hooks():
-    """A rail with two lab coats and a yellow raincoat, which is often patted."""
+    """A rail with two lab coats and a yellow raincoat, for wet days."""
     out = [b(1.1, 0.09, 0.022, 0, 0.72, 0.011, OAK, r=0.005)]
     for i in range(4):
         x = -0.42 + i * 0.28
@@ -435,12 +435,12 @@ def place():
             # The laboratory
             P("life_island", "lab_life_island", 15.7, 4.9), P("life_microscope", "lab_life_microscope", 14.75, 5.02, 0, 0.92), P("life_stool_1", "lab_life_stool", 14.75, 5.75), P("life_stool_2", "lab_life_stool", 16.2, 5.75),
             P("life_glove_box", "lab_life_glove_box", 19.49, 3.55, -90), sign("life_glove_notice", 19.838, 2.6, 1.6, -90, "glove_box"),
-            P("life_xray", "lab_life_xray", 19.845, 6.35, -90), sign("life_xray_log", 19.838, 7.35, 1.5, -90, "xray_log"),
+            P("life_xray", "lab_life_xray", 19.845, 6.35, -90),
             P("life_garden", "lab_life_garden", 9.46, 3.15, 90), sign("life_seed_note", 9.112, 3.4, 1.35, 90, "seeds"),
             P("life_wash", "lab_life_wash", 11.25, 1.71), P("life_tap", "lab_life_tap", 11.25, 1.74), P("life_cupboard_1", "lab_life_cupboard", 10.85, 1.575, 0, 1.75, door=[0.58, 0.6, 0.02], at=[0, 0.31, 0.17], material=IVORY, title="cupboard"), P("life_cupboard_2", "lab_life_cupboard", 11.65, 1.575, 0, 1.75, door=[0.58, 0.6, 0.02], at=[0, 0.31, 0.17], material=IVORY, title="cupboard", right=True),
             P("life_tanks", "lab_life_tanks", 15.75, 1.62), sign("life_tank_label", 15.75, 1.412, 1.72, 0, "tanks"),
             P("life_incubator_1", "lab_life_incubator", 17.35, 1.68), P("life_incubator_2", "lab_life_incubator", 18.35, 1.68, batch=1), P("life_bin", "lab_life_bin", 19.55, 1.75, -45),
-            P("life_scale", "lab_life_scale", 13.95, 8.895, 180), sign("life_scale_notice", 13.3, 8.888, 1.55, 180, "visitor_scale"), sign("life_eye_chart", 10.95, 8.888, 1.6, 180, "eye_chart"),
+            P("life_scale", "lab_life_scale", 13.95, 8.895, 180), sign("life_scale_notice", 13.3, 8.888, 1.55, 180, "scale"), sign("life_eye_chart", 10.95, 8.888, 1.6, 180, "eye_chart"),
             P("life_shower", "lab_life_shower", 18.8, 8.895, 180),
             P("life_bookcase", "lab_life_bookcase", 19.66, 4.85, -90), P("life_hooks", "lab_life_hooks", 13.85, 9.105, 0, 1.0), P("life_drawings", "lab_life_drawings", 11.2, 14.845, 180, 1.95), P("life_pipes", "lab_life_pipes", 14.5, 5.15),
             P("life_desk", "lab_life_desk", 9.47, 7.95, 90), P("life_desk_chair", "lab_life_desk_chair", 10.15, 8.05, -90),
@@ -476,7 +476,7 @@ def lighten(props):
         for box in one.get("boxes", []):
             wide = max(box["size"][0], box["size"][2])
             shape = box.get("shape", "box")
-            if shape == "box" and box.get("radius", 1) <= 0.006:
+            if shape == "box" and (box.get("radius", 1) <= 0.0085 or box.get("radius", 1) <= 0.012 and max(box["size"]) < 0.5):
                 del box["radius"]
             elif shape == "cylinder" and wide < 0.12 and not box.get("solid", True):
                 box.update(shape="lathe", points=[[0, 0], [rn(wide / 2), 0], [rn(wide / 2), box["size"][1]], [0, box["size"][1]]], sides=10 if wide < 0.05 else 16)

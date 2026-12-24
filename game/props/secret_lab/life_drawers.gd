@@ -1,7 +1,7 @@
 class_name LabLifeDrawers
 extends LabLife
-## The specimen cabinet: twelve shallow drawers, one thing in each. Specimen 9 has
-## a drawer too, and it is empty, because it is not that sort of place.
+## The specimen cabinet: twelve shallow drawers, one thing in each. The ninth
+## is empty.
 
 const FIRST := Vector3(-0.42, 0.98, 0.215)
 const STEP := Vector2(0.42, 0.21)
@@ -9,18 +9,18 @@ const FRONT := Vector2(0.4, 0.19)
 const OUT := 0.3
 ## Label, and what the card inside says.
 const THINGS: Array[Array] = [
-	["1  Bulb", "Specimen 1. A light bulb from the ramp. Fits nothing. Lit."],
-	["2  Pebble", "Specimen 2. A pebble. Always the other way up from how you left it."],
-	["3  Moss", "Specimen 3. Moss. Grows toward whoever is kindest. Do not take it personally."],
-	["4  Returned", "Specimen 4. Returned to its owner, with an apology."],
-	["5  A sound", "Specimen 5. A sound. Keep the lid on."],
-	["6  Rain", "Specimen 6. The smell of rain, July 1947."],
-	["7  Shadow", "Specimen 7. A shadow. We are still looking for what goes with it."],
-	["8  Not an egg", "Specimen 8. Not an egg. Kept warm in case."],
-	["9", "Specimen 9 does not live in a drawer. See next door, and knock."],
-	["Feathers", "Feathers, assorted. Pigeon. We checked twice."],
-	["Buttons", "Buttons. Returned by Specimen 9, one at a time, when it was finished with them."],
-	["Visitor", "Reserved. We thought you might like somewhere to put something down."],
+	["1  Lamp", "Glass lamp, found on the ramp in July 1947. It has no socket and has been lit since."],
+	["2  Stone", "Stone, 3.1 ounces, from the tread of the ramp."],
+	["3  Moss", "Moss from the ramp drain. Water it weekly."],
+	["4  Removed", "Specimen 4 was removed in June 1953. No receipt is on file."],
+	["5  Jar", "Sealed jar. A low tone was recorded from it in 1951."],
+	["6  Air", "Three tubes of air from the cabin, sealed July 9, 1947."],
+	["7  Stain", "Stain on felt, 6.7 by 3.9 inches. It does not wash out."],
+	["8  Cast", "Plaster cast of the object in incubator 2."],
+	["9", "Specimen 9 is kept in the habitat."],
+	["Feathers", "Pigeon feathers, for comparison."],
+	["Buttons", "Fourteen buttons, recovered from the bedding of Specimen 9."],
+	["Unused", "This drawer is empty."],
 ]
 
 var open: Array[bool] = []

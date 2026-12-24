@@ -51,7 +51,7 @@ func _close(_player: Player) -> void:
 	tween.tween_interval(1.6)
 	tween.tween_callback(func() -> void:
 		sound("lab_life_rod", HINGE + Vector3(0, 1, -1.0), -8.0, 1.3)
-		say("The latch lifts by itself. The door is open because it asked."))
+		say("The latch has been removed, and the door swings open again."))
 	tween.tween_property(_door, ^"rotation:y", -OPEN, 1.6).set_trans(Tween.TRANS_SINE)
 	tween.tween_callback(func() -> void:
 		_is_shut = false
@@ -72,7 +72,7 @@ func _use_hook(player: Player) -> void:
 
 
 func tell_hint() -> void:
-	say("On a tag: Shine it on the floor in there. Not at anyone.")
+	say("The tag says to shine it on the habitat's floor and never at Specimen 9.")
 
 
 ## Sgt. Dell's lake goes along the east wall and then the south wall.

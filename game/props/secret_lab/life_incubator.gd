@@ -51,7 +51,7 @@ func _ready() -> void:
 	cylinder(0.016, 0.03, Vector3.ZERO, "#7f8486 r0.4 m0.8", _crank)
 	rounded(Vector3(0.016, 0.008, 0.1), 0.003, Vector3(0, 0.015, 0.04), "#7f8486 r0.4 m0.8", _crank)
 	cylinder(0.011, 0.05, Vector3(0, 0.04, 0.08), "#17130f r0.35", _crank)
-	handle("Turn the eggs" if batch == 0 else "Turn it, gently", Vector3(0.16, 0.24, 0.26), Vector3(0.42, 1.05, 0.1), _turn).name = "Crank"
+	handle("Turn the eggs" if batch == 0 else "Turn Specimen 8", Vector3(0.16, 0.24, 0.26), Vector3(0.42, 1.05, 0.1), _turn).name = "Crank"
 	_door = pivot(DOOR)
 	for bar: Array in [[Vector3(0.62, 0.035, 0.02), Vector3(0.31, 0.21, 0)], [Vector3(0.62, 0.035, 0.02), Vector3(0.31, -0.21, 0)], [Vector3(0.035, 0.42, 0.02), Vector3(0.018, 0, 0)], [Vector3(0.035, 0.42, 0.02), Vector3(0.602, 0, 0)]]:
 		rounded(bar[0], 0.006, bar[1], "#e4dfcd r0.4", _door)
@@ -102,16 +102,12 @@ func _turn(_player: Player) -> void:
 			after(1.1, func() -> void:
 				_rock = 1.6
 				set_process(true)
-				sound("lab_life_nine_chirp", RACK, -16.0, 1.9)
-				say("One of them says something."))
-		else:
-			say("Turned. They keep the other one company.")
+				sound("lab_life_nine_chirp", RACK, -16.0, 1.9))
 	else:
 		after(1.2, func() -> void:
 			var egg := _eggs[0]
 			create_tween().tween_property(egg, ^"rotation:x", egg.rotation.x - PI / 2.0, 2.6).set_trans(Tween.TRANS_SINE)
-			sound("lab_life_rod", RACK, -20.0, 0.5)
-			say("It turns itself back. Not an egg."))
+			sound("lab_life_rod", RACK, -20.0, 0.5))
 
 
 func _swing(now: bool, instant := false) -> void:
@@ -123,7 +119,7 @@ func _swing(now: bool, instant := false) -> void:
 	noise("door_open" if now else "door_close", DOOR, -16.0, 1.6)
 	create_tween().tween_property(_door, ^"rotation:y", -1.9 if now else 0.0, 0.5).set_trans(Tween.TRANS_SINE)
 	if now:
-		say("Warm air, and a smell of straw." if batch == 0 else "Specimen 8. The label says NOT AN EGG, underlined twice.")
+		say("White Leghorn eggs, set November 3, 1962." if batch == 0 else "Specimen 8, not identified. Keep it at 38 degrees C.")
 
 
 func _process(delta: float) -> void:

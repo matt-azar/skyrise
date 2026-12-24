@@ -7,14 +7,14 @@ const EYE := Vector3(0, 0.37, 0.1)
 const AWAY := 0.34
 ## Name, what she wrote about it, and how it moves (see life_eyepiece.gdshader).
 const SLIDES: Array[Array] = [
-	["Freckle, No. 9", "Freely given. It lights up when you find it.", 1],
-	["Dust, from the ramp", "Every grain has seven sides. Every grain is the same grain.", 0],
-	["Pie crust, Sgt. Dell", "For comparison.", 0],
-	["Tap water, canteen", "Perfectly ordinary. Do look all the way over to the right.", 2],
-	["Moss, Specimen 3", "Kind.", 0],
-	["Thread, from the seat", "The weave has no beginning. It minds being stared at.", 3],
-	["Snow, July 1947", "Has not melted. Has not been told to.", 0],
-	["Blank", "There is nothing on this one. Strongest lens, please.", 0],
+	["Skin of Specimen 9", "The bright cells are lit.", 1],
+	["Dust from the ramp", "The grains are all the same size.", 0],
+	["Pie crust, canteen", "For comparison.", 0],
+	["Tap water, canteen", "Diatoms are present.", 2],
+	["Moss, Specimen 3", "", 0],
+	["Thread from the seat", "The slide is not moving.", 3],
+	["Snow, July 1947", "Stored at room temperature.", 0],
+	["Blank", "Use this slide to check the lens.", 0],
 ]
 
 var slide := 0
@@ -97,7 +97,7 @@ func put_in(which: int) -> void:
 	_look.set_shader_parameter(&"cell", Vector4(slide % 4 / 4.0, floori(slide / 4.0) / 2.0, 0.25, 0.5))
 	_look.set_shader_parameter(&"life", SLIDES[slide][2])
 	sound("click", EYE, -12.0, 1.6)
-	Captions.say(self, "%s. %s" % [SLIDES[slide][0], SLIDES[slide][1]], 5.0)
+	Captions.say(self, ("%s. %s" % [SLIDES[slide][0], SLIDES[slide][1]]).strip_edges(), 5.0)
 	_station.say_hint("[A] [D]  Slides      [W] [S]  Focus      [Space]  Stronger lens      [Mouse]  Move the slide      [Esc]  Step back")
 
 
@@ -125,5 +125,3 @@ func _process(delta: float) -> void:
 	_look.set_shader_parameter(&"blur", absf(focus - _best) * 7.5)
 	if sharpness() > 0.9 and slide not in seen:
 		seen.append(slide)
-		if seen.size() == SLIDES.size():
-			Captions.say(self, "That is all eight. Dr. Okafor would like to know what you thought.", 5.0)
