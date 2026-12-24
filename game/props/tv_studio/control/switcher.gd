@@ -73,7 +73,7 @@ func _ready() -> void:
 	net.preview_changed.connect(refresh)
 	net.on_air_changed.connect(_on_air_changed)
 	net.caption_changed.connect(refresh)
-	refresh.call_deferred()
+	FloorManager.when_complete(refresh)
 
 
 func capture() -> Variant:

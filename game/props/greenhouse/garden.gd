@@ -33,7 +33,7 @@ static func of(from: Node) -> Garden:
 	found.name = "Garden"
 	home.set_meta(&"garden", found)
 	found._arrive()
-	home.add_child.call_deferred(found) # The floor may still be setting up.
+	FloorManager.when_complete(home.add_child.bind(found)) # The floor may still be setting up.
 	return found
 
 

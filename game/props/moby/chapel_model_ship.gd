@@ -32,7 +32,7 @@ func _ready() -> void:
 		tube([along * Vector3(0, 1.02, end * 0.16), along * Vector3(0.0, 0.16, end)], 0.0028, "#8f7a55 r0.95", _ship)
 	handle("Set her sailing", Vector3(1.9, 0.9, 0.6), Vector3(0, 0.42, 0) + side, _push, _ship)
 	set_process(false)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

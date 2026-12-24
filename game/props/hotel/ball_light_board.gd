@@ -37,7 +37,7 @@ func _ready() -> void:
 			sound("click", _levers[_at].position, -16.0)
 			_show())
 	set_process(false)
-	_apply_all.call_deferred()
+	FloorManager.when_complete(_apply_all)
 
 
 func capture() -> Variant:
@@ -47,7 +47,7 @@ func capture() -> Variant:
 func restore(state: Variant) -> void:
 	for i: int in mini((state as Array).size(), 3):
 		levels[i] = float(state[i])
-	_apply_all.call_deferred()
+	FloorManager.when_complete(_apply_all)
 
 
 func set_level(which: int, amount: float) -> void:

@@ -24,7 +24,7 @@ func _ready() -> void:
 	const JET := "#0c0b0c r0.22"
 	tube([Vector3(-0.085, 0.012, 0), Vector3(-0.05, 0.026, 0), Vector3(0.05, 0.026, 0), Vector3(0.085, 0.012, 0)], 0.011, JET, _handset)
 	for side: float in [-1.0, 1.0]:
-		lathe([Vector2(0, 0.034), Vector2(0.015, 0.032), Vector2(0.024, 0.012), Vector2(0.029, 0), Vector2(0.029, -0.008), Vector2(0, -0.008)], Vector3(side * 0.088, -0.006, 0), JET, _handset)
+		lathe([Vector2(0, -0.008), Vector2(0.029, -0.008), Vector2(0.029, 0), Vector2(0.024, 0.012), Vector2(0.015, 0.032), Vector2(0, 0.034)], Vector3(side * 0.088, -0.006, 0), JET, _handset)
 		cylinder(0.0295, 0.003, Vector3(side * 0.088, -0.004, 0), "brass", _handset)
 	ManagerParts.merge(_handset)
 	for i: int in LINES.size():

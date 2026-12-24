@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7d97b949f68ced3cb577c149b59e7b80 as c5c3ab950932307bfb19139afeecf96b
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/hideaway.gd" id="ext_1"]
+
+[node name="HauntedNurseryHideaway" type="StaticBody3D" unique_id=1688892129]
+script = ExtResource("ext_1")

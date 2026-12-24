@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a1363bbaeeb4a4b438b0973736ccd3c5 as 4f6d546edd9739c863b47c47ac679b37
+
+[ext_resource type="Script" path="res://game/props/basement/vault/radio.gd" id="ext_1"]
+
+[node name="VaultRadio" type="StaticBody3D" unique_id=1852028911]
+script = ExtResource("ext_1")

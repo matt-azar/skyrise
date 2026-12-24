@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2dd325b68343740e98c649c1e6b164c0 as 5799dd4af27acf3618788790c0bbe6d9
+
+[ext_resource type="Script" path="res://game/props/airport/airport_mailboxes.gd" id="ext_1"]
+
+[node name="AirportMailboxes" type="StaticBody3D" unique_id=820529721]
+script = ExtResource("ext_1")

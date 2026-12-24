@@ -97,7 +97,7 @@ static func kernel_mesh() -> Mesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for lump: Vector4 in [Vector4(0, 0, 0, 0.022), Vector4(0.011, 0.005, 0.003, 0.017), Vector4(-0.008, 0.009, -0.006, 0.018), Vector4(0.001, -0.004, 0.012, 0.015)]:
-		tool.append_from(Shapes.sphere(Vector3.ONE * lump.w, white, 6), 0, Transform3D(Basis.IDENTITY, Vector3(lump.x, lump.y, lump.z)))
+		tool.append_from(Shapes.loose(Shapes.sphere(Vector3.ONE * lump.w, white, 6)), 0, Transform3D(Basis.IDENTITY, Vector3(lump.x, lump.y, lump.z)))
 	tool.set_material(white)
 	return tool.commit()
 

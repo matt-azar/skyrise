@@ -61,7 +61,7 @@ func _ready() -> void:
 	tube([Vector3(0, 0, 0), Vector3(0.004, -0.35, 0.01), Vector3(0, -0.62, 0.02)], 0.005, "#b3a78c r0.95", _clapper)
 	ball(0.02, Vector3(0, -0.63, 0.02), "#a8503f r0.8", _clapper)
 	handle("Ring the bell", Vector3(0.2, 0.75, 0.2), Vector3(0, -0.36, 0.02), _ring, _clapper)
-	_find.call_deferred()
+	FloorManager.when_complete(_find)
 
 
 func _dial(at: Vector3, radius: float, desk: Node3D) -> void:

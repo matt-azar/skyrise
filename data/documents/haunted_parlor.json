@@ -1,0 +1,179 @@
+{
+ "odile": {
+  "name": "a letter, never sent",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.22
+  ],
+  "pages": [
+   [
+    {
+     "small": "The Music Room, in October"
+    },
+    {
+     "text": "Dear Miss Merrow,",
+     "points": 38
+    },
+    {
+     "hand": "The waltz has an ending. I wrote it on Tuesday and tore it up on Wednesday. Now I cannot bear to look for it.",
+     "points": 46
+    },
+    {
+     "hand": "There are six strips. I gave some to the furniture. The last two I hid where only the dead would look, and they tell me nothing.",
+     "points": 46
+    }
+   ],
+   [
+    {
+     "hand": "If anyone finds them: each line takes the hand of the one before. It begins on the note where the other stopped, or on the one beside it.",
+     "points": 46
+    },
+    {
+     "hand": "It ends at home. I remember that much.",
+     "points": 46
+    },
+    {
+     "small": "O. Garance, second floor back. The rent is under the metronome."
+    }
+   ]
+  ]
+ },
+ "programme": {
+  "name": "the program",
+  "style": "deco",
+  "paper": "e8dcc0",
+  "ink": "2a1c22",
+  "accent": "5d2543",
+  "size": [
+   0.13,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "An Evening at Merrow's",
+     "center": true,
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "QUILL. Quartet for a Small Room",
+     "center": true
+    },
+    {
+     "small": "The players wish to be heard and not seen.",
+     "center": true
+    },
+    {
+     "text": "GARANCE. Waltz for an Empty House",
+     "center": true
+    },
+    {
+     "small": "(incomplete)",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Every chair is taken. Those holding a lantern may see by whom.",
+     "center": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "Hearses at eleven.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "seance": {
+  "name": "the house rules",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "Madame Vervain",
+     "center": true,
+     "points": 60
+    },
+    {
+     "small": "Tuesdays and Fridays. Bereaved half price.",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Hands flat on the table."
+    },
+    {
+     "text": "2. One question at a time."
+    },
+    {
+     "text": "3. Knock, and wait. It counts better than you do."
+    },
+    {
+     "text": "4. Do not look at the trumpet."
+    },
+    {
+     "text": "5. Do not look into the cabinet."
+    },
+    {
+     "text": "6. If the fire burns blue, say good evening."
+    }
+   ]
+  ]
+ },
+ "wreath": {
+  "name": "the label",
+  "style": "plaque",
+  "size": [
+   0.2,
+   0.09
+  ],
+  "pages": [
+   [
+    {
+     "text": "THE MERROW WREATH",
+     "center": true,
+     "points": 46
+    },
+    {
+     "small": "Hair of the family, worked by Adelaide, 1874 to 1897. One loop is left open.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "quill": {
+  "name": "the plaque",
+  "style": "plaque",
+  "size": [
+   0.22,
+   0.09
+  ],
+  "pages": [
+   [
+    {
+     "text": "ANSELM QUILL",
+     "center": true,
+     "points": 50
+    },
+    {
+     "small": "Composer, 1791 to 1846. He finished everything.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}

@@ -60,7 +60,7 @@ func _make_tap(number: int, at: Vector3) -> void:
 	var cross := pivot(at)
 	for turn: int in 2:
 		rounded(Vector3(0.068, 0.011, 0.011), 0.005, Vector3.ZERO, GOLD, cross).rotation.y = turn * PI / 2.0
-	lathe([Vector2(0, 0.012), Vector2(0.012, 0.01), Vector2(0.014, 0.0)], Vector3(0, 0.002, 0), GOLD, cross)
+	lathe([Vector2(0.014, 0.0), Vector2(0.012, 0.01), Vector2(0, 0.012)], Vector3(0, 0.002, 0), GOLD, cross)
 	merge_parts(cross)
 	cylinder(0.008, 0.003, at + Vector3(0, 0.0135, 0), "#a8453a r0.3" if number % 2 == 0 else "#3a62a0 r0.3")
 	_taps.append(handle("", Vector3(0.1, 0.1, 0.1), at, func(_player: Player) -> void:

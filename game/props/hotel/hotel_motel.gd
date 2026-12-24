@@ -39,9 +39,13 @@ func _ready() -> void:
 	remember()
 	_dice.seed = 610
 	_build_land()
+	await FloorManager.breathe(self)
 	_build_truck()
+	await FloorManager.breathe(self)
 	_build_sun()
+	await FloorManager.breathe(self)
 	_build_blinds()
+	await FloorManager.breathe(self)
 	shade_all(&"east_gap", Vector4(GAP.x, GAP.y, GAP.z + global_position.y, GAP.w + global_position.y))
 	shade_all(&"only_gap", true)
 	shade_all(&"ground", global_position.y - 0.15)
@@ -129,7 +133,7 @@ func _wheel(radius: float, wide: float) -> Mesh:
 ## makes it mirror the sky.
 func _lay(mesh: Mesh, where: Transform3D, color: Color, into: SurfaceTool = null) -> void:
 	var tool := into if into != null else _things
-	var arrays := mesh.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(mesh)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	var order := PackedInt32Array()

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+; built from 8477ed04fda4a9b495730eef76679e73 as 756dfa8361719b71370cfdbed864b088
+
+[ext_resource type="Material" path="res://art/materials/stone_dark.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/gothic_statue/gothic_statue.gltf" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/haunted/front/front_turning.gd" id="ext_3"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(21, 24)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.85999995, 0.5, 0.85999995)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.85999995, 0.5, 0.85999995)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(23, 17)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.96, 0.08, 0.96)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(22, 16)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.94, 0.06, 0.94)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(0.7, 1.7, 0.7)
+
+[node name="HauntedFrontYardAngel" type="StaticBody3D" unique_id=1776588221]
+script = ExtResource("ext_3")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("box_4")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0)
+mesh = SubResource("box_3")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+shape = SubResource("box_5")
+
+[node name="GothicStatue5" parent="." unique_id=1330143755 instance=ExtResource("ext_2")]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 0, 0.56, -0.05)

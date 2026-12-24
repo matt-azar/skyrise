@@ -1,0 +1,21 @@
+[gd_scene format=3]
+; built from e375223373cf8bee523aeff492183811 as 983cf6e65f66c916cac731643d312e0c
+
+[ext_resource type="Script" path="res://game/props/school/polisher.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.5, 0.42, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.34, 0.75, 0.5)
+
+[node name="SchoolPolisher" type="StaticBody3D" unique_id=1319615362]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0.12)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, -0.35)
+shape = SubResource("box_2")

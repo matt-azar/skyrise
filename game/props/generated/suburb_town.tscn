@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cdc237e2c347139611b69ec40acec9dc as 58343942c1dcedc1310365d72457016c
+
+[ext_resource type="Script" path="res://game/props/suburb/town.gd" id="ext_1"]
+
+[node name="SuburbTown" type="StaticBody3D" unique_id=609645871]
+script = ExtResource("ext_1")

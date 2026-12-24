@@ -1,0 +1,34 @@
+[gd_scene format=4]
+; built from 6f6e66321998cca6ddff89fbd395c212 as cb0fd4282d5908d92cdd55c94d2add59
+
+[sub_resource type="StandardMaterial3D" id="paint_15da5c87e4"]
+resource_name = "#7e7c76 r0.92"
+albedo_color = Color(0.49411765, 0.4862745, 0.4627451, 1)
+roughness = 0.92
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(38, 38)
+_surfaces = [{
+"aabb": AABB(-0.3, 0, -0.05, 0.6, 1, 0.1),
+"attribute_data": PackedByteArray("JU79PdhQ3j6U1xA/2FDePpTXED+ivEY/JU79PaK8Rj82lFc8h/IaPyVO/T0N5bU+lNcQPzaUVzyU1xA/DeW1PjaUVzyvoTw+JU79PTaUVzw2lFc8h/JaPw3ltT6voXw/DeW1PofyWj82lFc8r6F8P6K8Rj8byus+eQ0lPzaUVzyivEY/NpRXPHkNJT8byus+r6F8PwAAgD6H8lo/NpRXPK+hfD82lFc8h/JaPwAAgD6voXw/lNcQP4fyWj/Ka6g+r6F8P8prqD6H8lo/lNcQP6K8Rj+voXw/eQ0lP/MaCj+ivEY/8xoKP3kNJT+voXw/"),
+"format": 34359742503,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgADAAQABAAAAAIABQAGAAcABgAIAAkACAAGAAUACgALAAwACgANAAsADgAPABAADgARAA8AEgATABQAEgAVABMAFgAXABgAFgAZABcAGgAbABwAGgAdABsA"),
+"material": SubResource("paint_15da5c87e4"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 30,
+"vertex_data": PackedByteArray("mpmZvs3MTD/NzEy9mpmZvgAAAADNzEy9mpmZPgAAAADNzEy9mpmZPs3MTD/NzEy9AAAAAAAAgD/NzEy9mpmZvs3MTD/NzEw9mpmZPgAAAADNzEw9mpmZvgAAAADNzEw9AAAAAAAAgD/NzEw9mpmZPs3MTD/NzEw9mpmZvgAAAADNzEy9mpmZPgAAAADNzEw9mpmZPgAAAADNzEy9mpmZvgAAAADNzEw9mpmZPgAAAADNzEy9mpmZPs3MTD/NzEw9mpmZPs3MTD/NzEy9mpmZPgAAAADNzEw9mpmZPs3MTD/NzEy9AAAAAAAAgD/NzEw9AAAAAAAAgD/NzEy9mpmZPs3MTD/NzEw9AAAAAAAAgD/NzEy9mpmZvs3MTD/NzEw9mpmZvs3MTD/NzEy9AAAAAAAAgD/NzEw9mpmZvs3MTD/NzEy9mpmZvgAAAADNzEw9mpmZvgAAAADNzEy9mpmZvs3MTD/NzEw9//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP9//38AgACA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAIAAgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/v///AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/MrPMzF1DNNQys8zMXUM01DKzzMxdQzTUMrPMzF1DNNTLTMzMW0PJq8tMzMxbQ8mry0zMzFtDyavLTMzMW0PJqwAAAID/f/+/AAAAgP9//78AAACA/3//vwAAAID/f/+/")
+}]
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.6, 0.9, 0.14)
+
+[node name="HauntedLabCellarStone1" type="StaticBody3D" unique_id=2006780313]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("box_2")

@@ -28,7 +28,7 @@ func _ready() -> void:
 		fact("moby_vane")
 		set_process(true))
 	set_process(false)
-	rest.call_deferred()
+	FloorManager.when_complete(rest)
 
 
 ## The way it should point, as an angle about the upright.

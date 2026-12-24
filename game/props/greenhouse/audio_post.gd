@@ -21,7 +21,7 @@ func _ready() -> void:
 	_piece = pivot(Vector3(0.125, 1.08, 0.02))
 	_piece.rotation = Vector3(0.1, 0, 0)
 	var horn: Array[Array] = [
-		[Ironwork.spun([Vector2(0.0, 0.06), Vector2(0.012, 0.062), Vector2(0.014, 0.04), Vector2(0.012, 0.0), Vector2(0.016, -0.05), Vector2(0.036, -0.085), Vector2(0.04, -0.09), Vector2(0.034, -0.088), Vector2(0.0, -0.06)], Ironwork.BRASS), Vector3.ZERO],
+		[Ironwork.spun([Vector2(0.0, -0.06), Vector2(0.034, -0.088), Vector2(0.04, -0.09), Vector2(0.036, -0.085), Vector2(0.016, -0.05), Vector2(0.012, 0.0), Vector2(0.014, 0.04), Vector2(0.012, 0.062), Vector2(0.0, 0.06)], Ironwork.BRASS), Vector3.ZERO],
 		[Ironwork.rod(Vector3(0, -0.03, 0), Vector3(0, 0.03, 0), 0.0165, "#4a3120 r0.5", 12), Vector3.ZERO]]
 	part(Ironwork.join(horn, "earpiece"), Vector3.ZERO, _piece)
 	tube([Vector3(0.09, 1.09, -0.02), Vector3(0.125, 1.09, 0.0)], 0.007, Ironwork.BRASS)

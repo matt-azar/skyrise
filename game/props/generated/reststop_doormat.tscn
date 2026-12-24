@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from 41f63f871e8ebd44a2099a1ccf2288a9 as 6324fa0b392055bb91c7a8afcd86af39
+
+[sub_resource type="StandardMaterial3D" id="paint_e7fc5b9773"]
+resource_name = "#22302e r1"
+albedo_color = Color(0.13333334, 0.1882353, 0.18039216, 1)
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(16, 13)
+material = SubResource("paint_e7fc5b9773")
+add_uv2 = true
+size = Vector3(0.75, 0.015, 0.45)
+
+[node name="ReststopDoormat" type="StaticBody3D" unique_id=409730670]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 0)
+mesh = SubResource("box_1")

@@ -51,9 +51,8 @@ func _ready() -> void:
 	_make_clock(Vector3(3.02, 2.45, FRONT))
 	net.program_changed.connect(refresh)
 	net.preview_changed.connect(refresh)
-	refresh.call_deferred()
-	await get_tree().process_frame
-	await get_tree().process_frame
+	FloorManager.when_complete(refresh)
+	await FloorManager.completed(self)
 	for screen: TvScreen in _screens: # Sources that were plugged in after the wall.
 		screen.source = screen.source
 

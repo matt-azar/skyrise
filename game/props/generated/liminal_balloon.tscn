@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from dd3c71d627cc14b60ec553269dd1b258 as 2fb408707c0553270a6faa11c8a474bc
+
+[ext_resource type="Script" path="res://game/props/liminal/balloon.gd" id="ext_1"]
+
+[node name="LiminalBalloon" type="StaticBody3D" unique_id=286389761]
+script = ExtResource("ext_1")

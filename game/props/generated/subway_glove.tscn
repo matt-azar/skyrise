@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c2d3322505c429ed78009781b68b917f as c1b21395c8b034b346aa5327c0eadbb1
+
+[ext_resource type="Script" path="res://game/props/basement/subway/glove.gd" id="ext_1"]
+
+[node name="SubwayGlove" type="StaticBody3D" unique_id=532962860]
+script = ExtResource("ext_1")

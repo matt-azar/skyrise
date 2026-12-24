@@ -24,13 +24,12 @@ static func merge(parent: Node3D) -> MeshInstance3D:
 				tools[material] = SurfaceTool.new()
 				tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 				tools[material].set_material(material)
-			var arrays := part.mesh.surface_get_arrays(i)
+			var arrays := Shapes.arrays_of(part.mesh, i)
 			for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 				arrays[extra] = null
 			if arrays[Mesh.ARRAY_INDEX] == null: # Parts with and without an index do not mix.
 				arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
-			var plain := ArrayMesh.new()
-			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			var plain := LooseMesh.of(arrays)
 			tools[material].append_from(plain, 0, part.transform)
 		parent.remove_child(part)
 		part.queue_free()

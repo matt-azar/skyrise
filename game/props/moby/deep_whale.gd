@@ -69,7 +69,7 @@ func _ready() -> void:
 	_voice.volume_linear = 0.0
 	_go(FIRST)
 	remember()
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

@@ -14,7 +14,7 @@ func _ready() -> void:
 	add_child(_jar)
 	_handle = handle("Pick up the jar", Vector3(0.3, 0.32, 0.26), AT + Vector3(0, 0.12, 0.02), _use)
 	_handle.name = "Shelf"
-	_refresh.call_deferred()
+	FloorManager.when_complete(_refresh)
 
 
 func _process(_delta: float) -> void:

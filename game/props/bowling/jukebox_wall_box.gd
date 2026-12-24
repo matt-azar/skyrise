@@ -35,7 +35,7 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_show)
 	_station.finished.connect(_show)
-	_find.call_deferred()
+	FloorManager.when_complete(_find)
 
 
 func _find() -> void:

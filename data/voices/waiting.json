@@ -1,0 +1,1180 @@
+{
+ "lines": {
+  "call_1": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number one.",
+   "speed": 0.92
+  },
+  "call_2": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number two.",
+   "speed": 0.92
+  },
+  "call_3": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number three.",
+   "speed": 0.92
+  },
+  "call_4": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number four.",
+   "speed": 0.92
+  },
+  "call_5": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number five.",
+   "speed": 0.92
+  },
+  "call_6": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number six.",
+   "speed": 0.92
+  },
+  "call_7": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seven.",
+   "speed": 0.92
+  },
+  "call_8": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eight.",
+   "speed": 0.92
+  },
+  "call_9": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number nine.",
+   "speed": 0.92
+  },
+  "call_10": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ten.",
+   "speed": 0.92
+  },
+  "call_11": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eleven.",
+   "speed": 0.92
+  },
+  "call_12": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twelve.",
+   "speed": 0.92
+  },
+  "call_13": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirteen.",
+   "speed": 0.92
+  },
+  "call_14": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fourteen.",
+   "speed": 0.92
+  },
+  "call_15": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifteen.",
+   "speed": 0.92
+  },
+  "call_16": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixteen.",
+   "speed": 0.92
+  },
+  "call_17": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventeen.",
+   "speed": 0.92
+  },
+  "call_18": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighteen.",
+   "speed": 0.92
+  },
+  "call_19": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number nineteen.",
+   "speed": 0.92
+  },
+  "call_20": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty.",
+   "speed": 0.92
+  },
+  "call_21": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty-one.",
+   "speed": 0.92
+  },
+  "call_22": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty-two.",
+   "speed": 0.92
+  },
+  "call_23": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty-three.",
+   "speed": 0.92
+  },
+  "call_24": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty-four.",
+   "speed": 0.92
+  },
+  "call_25": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty-five.",
+   "speed": 0.92
+  },
+  "call_26": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty-six.",
+   "speed": 0.92
+  },
+  "call_27": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty-seven.",
+   "speed": 0.92
+  },
+  "call_28": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty-eight.",
+   "speed": 0.92
+  },
+  "call_29": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number twenty-nine.",
+   "speed": 0.92
+  },
+  "call_30": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty.",
+   "speed": 0.92
+  },
+  "call_31": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty-one.",
+   "speed": 0.92
+  },
+  "call_32": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty-two.",
+   "speed": 0.92
+  },
+  "call_33": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty-three.",
+   "speed": 0.92
+  },
+  "call_34": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty-four.",
+   "speed": 0.92
+  },
+  "call_35": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty-five.",
+   "speed": 0.92
+  },
+  "call_36": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty-six.",
+   "speed": 0.92
+  },
+  "call_37": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty-seven.",
+   "speed": 0.92
+  },
+  "call_38": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty-eight.",
+   "speed": 0.92
+  },
+  "call_39": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number thirty-nine.",
+   "speed": 0.92
+  },
+  "call_40": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty.",
+   "speed": 0.92
+  },
+  "call_41": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty-one.",
+   "speed": 0.92
+  },
+  "call_42": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty-two.",
+   "speed": 0.92
+  },
+  "call_43": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty-three.",
+   "speed": 0.92
+  },
+  "call_44": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty-four.",
+   "speed": 0.92
+  },
+  "call_45": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty-five.",
+   "speed": 0.92
+  },
+  "call_46": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty-six.",
+   "speed": 0.92
+  },
+  "call_47": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty-seven.",
+   "speed": 0.92
+  },
+  "call_48": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty-eight.",
+   "speed": 0.92
+  },
+  "call_49": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number forty-nine.",
+   "speed": 0.92
+  },
+  "call_50": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty.",
+   "speed": 0.92
+  },
+  "call_51": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty-one.",
+   "speed": 0.92
+  },
+  "call_52": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty-two.",
+   "speed": 0.92
+  },
+  "call_53": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty-three.",
+   "speed": 0.92
+  },
+  "call_54": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty-four.",
+   "speed": 0.92
+  },
+  "call_55": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty-five.",
+   "speed": 0.92
+  },
+  "call_56": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty-six.",
+   "speed": 0.92
+  },
+  "call_57": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty-seven.",
+   "speed": 0.92
+  },
+  "call_58": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty-eight.",
+   "speed": 0.92
+  },
+  "call_59": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number fifty-nine.",
+   "speed": 0.92
+  },
+  "call_60": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty.",
+   "speed": 0.92
+  },
+  "call_61": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty-one.",
+   "speed": 0.92
+  },
+  "call_62": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty-two.",
+   "speed": 0.92
+  },
+  "call_63": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty-three.",
+   "speed": 0.92
+  },
+  "call_64": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty-four.",
+   "speed": 0.92
+  },
+  "call_65": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty-five.",
+   "speed": 0.92
+  },
+  "call_66": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty-six.",
+   "speed": 0.92
+  },
+  "call_67": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty-seven.",
+   "speed": 0.92
+  },
+  "call_68": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty-eight.",
+   "speed": 0.92
+  },
+  "call_69": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number sixty-nine.",
+   "speed": 0.92
+  },
+  "call_70": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy.",
+   "speed": 0.92
+  },
+  "call_71": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy-one.",
+   "speed": 0.92
+  },
+  "call_72": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy-two.",
+   "speed": 0.92
+  },
+  "call_73": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy-three.",
+   "speed": 0.92
+  },
+  "call_74": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy-four.",
+   "speed": 0.92
+  },
+  "call_75": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy-five.",
+   "speed": 0.92
+  },
+  "call_76": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy-six.",
+   "speed": 0.92
+  },
+  "call_77": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy-seven.",
+   "speed": 0.92
+  },
+  "call_78": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy-eight.",
+   "speed": 0.92
+  },
+  "call_79": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number seventy-nine.",
+   "speed": 0.92
+  },
+  "call_80": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty.",
+   "speed": 0.92
+  },
+  "call_81": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty-one.",
+   "speed": 0.92
+  },
+  "call_82": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty-two.",
+   "speed": 0.92
+  },
+  "call_83": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty-three.",
+   "speed": 0.92
+  },
+  "call_84": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty-four.",
+   "speed": 0.92
+  },
+  "call_85": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty-five.",
+   "speed": 0.92
+  },
+  "call_86": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty-six.",
+   "speed": 0.92
+  },
+  "call_87": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty-seven.",
+   "speed": 0.92
+  },
+  "call_88": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty-eight.",
+   "speed": 0.92
+  },
+  "call_89": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number eighty-nine.",
+   "speed": 0.92
+  },
+  "call_90": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety.",
+   "speed": 0.92
+  },
+  "call_91": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety-one.",
+   "speed": 0.92
+  },
+  "call_92": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety-two.",
+   "speed": 0.92
+  },
+  "call_93": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety-three.",
+   "speed": 0.92
+  },
+  "call_94": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety-four.",
+   "speed": 0.92
+  },
+  "call_95": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety-five.",
+   "speed": 0.92
+  },
+  "call_96": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety-six.",
+   "speed": 0.92
+  },
+  "call_97": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety-seven.",
+   "speed": 0.92
+  },
+  "call_98": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety-eight.",
+   "speed": 0.92
+  },
+  "call_99": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "Now serving. Number ninety-nine.",
+   "speed": 0.92
+  },
+  "at_1": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "At window one.",
+   "speed": 0.92
+  },
+  "at_2": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "At window two.",
+   "speed": 0.92
+  },
+  "at_3": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "At window three.",
+   "speed": 0.92
+  },
+  "at_4": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "At window four.",
+   "speed": 0.92
+  },
+  "at_5": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "At window five.",
+   "speed": 0.92
+  },
+  "at_6": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "At window six.",
+   "speed": 0.92
+  },
+  "at_7": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "At window seven.",
+   "speed": 0.92
+  },
+  "at_8": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "At window eight.",
+   "speed": 0.92
+  },
+  "back_one": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "One moment, please. We're going back one.",
+   "speed": 0.92
+  },
+  "rest": {
+   "voice": "af_kore",
+   "effect": "speaker",
+   "text": "That's everyone. Thank you for waiting.",
+   "speed": 0.88
+  },
+  "w3_hello": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "Good evening. Yes, this is the right window."
+  },
+  "w3_hello2": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "You have a number. That's most of it."
+  },
+  "w3_folder": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "This is your folder. Everything goes in the folder. There's one form in it now. There are always more."
+  },
+  "w3_lost": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "You've put it down somewhere. That's all right. We keep a copy."
+  },
+  "w3_blank": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "There's still some blank here. Take your time. It's the one thing we have."
+  },
+  "w3_thanks": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "Thank you. This is filled out correctly."
+  },
+  "w3_thanks2": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "It's been replaced by a newer form."
+  },
+  "w3_next": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "You'll need a photograph, so we know who's waiting. That's Room A, past the television. Then window six."
+  },
+  "w3_walked": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "And I see you walked the whole line. Nobody does. I've made a note of it."
+  },
+  "w3_idle_a": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "Do you have a number? The machine's at the end of the line. You could also just go around. People do."
+  },
+  "w3_idle_b": {
+   "voice": "am_michael",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "I've done my part. You were very easy to say hello to."
+  },
+  "w6_photo": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "Let me see. Yes. That's you exactly."
+  },
+  "w6_nophoto": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "You'll need the photograph first. It doesn't hurt. It's only a flash."
+  },
+  "w6_stamps": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "Now it needs three stamps, because there are three ways it could go. Then a witness."
+  },
+  "w6_witness": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "The witness only has to be alive. It doesn't have to be a person."
+  },
+  "w6_short": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "That isn't three yet. The stamps are on the public table. Any order. We're not superstitious."
+  },
+  "w6_nowitness": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "No witness yet. Somebody living, please. Look around. There's one in the hall."
+  },
+  "w6_sorry": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "You've stamped it Sorry. Nobody asked you to. I'm keeping that one."
+  },
+  "w6_bird": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "There's a bird on this."
+  },
+  "w6_bird2": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "Good."
+  },
+  "w6_done": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "The witness is known to us. It was here before the floor."
+  },
+  "w6_next": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "That's everything from me. You'll want another number. Don't look at me like that."
+  },
+  "w6_idle_a": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "Photographs and stamps, in that order. I've seen it done the other way around."
+  },
+  "w6_idle_b": {
+   "voice": "af_bella",
+   "speed": 0.98,
+   "effect": "speaker",
+   "text": "Please don't lean on the counter. It leans back."
+  },
+  "w2_hello": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "Hello. You're not late. You're in the other direction."
+  },
+  "w2_form": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "These are the supplementary questions. There's no wrong answer. There's a box for it, but nobody has ever used it."
+  },
+  "w2_blank": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "You've left some empty. You can leave them empty on purpose. Just press zero, so I know."
+  },
+  "w2_yes": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "Somebody's waiting for you. Then we'll be quick."
+  },
+  "w2_think": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "You think so. That's usually a yes."
+  },
+  "w2_no": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "Not tonight. Well. We noticed when you came in. That's something like it."
+  },
+  "w2_skip": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "You'd rather not say. That's an answer. I've written it down as one."
+  },
+  "w2_next": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "Window five would like a word. By telephone. It's behind the elevator. He's shy."
+  },
+  "w2_idle_a": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "Not yet. I can hear that you're nearly ready."
+  },
+  "w2_idle_b": {
+   "voice": "bf_emma",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "I'm sharpening something. One moment. One of the long ones."
+  },
+  "w5_idle_a": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "I'd rather do this by telephone."
+  },
+  "w5_idle_b": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "speaker",
+   "text": "No, no. Telephone."
+  },
+  "w5_phone_hello": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "Good evening. This is window five. I can see you from here."
+  },
+  "w5_phone_ask": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "Are you the person holding the telephone?"
+  },
+  "w5_phone_yes": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "Good. That's what I have down."
+  },
+  "w5_phone_suppose": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "I'll put yes."
+  },
+  "w5_phone_who": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "That's the other thing I have down."
+  },
+  "w5_phone_ask2": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "One more. Would you say you've been waiting, or just sitting?"
+  },
+  "w5_phone_waiting": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "It shows. In a good way."
+  },
+  "w5_phone_sitting": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "I wish I could."
+  },
+  "w5_phone_same": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "About four forms."
+  },
+  "w5_phone_bye": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "effect": "phone",
+   "text": "Thank you. Window one will take your payment. Don't worry about the amount. This was nice. I'm going to hang up now."
+  },
+  "w1_fee": {
+   "voice": "am_onyx",
+   "speed": 0.94,
+   "effect": "speaker",
+   "text": "That comes to nothing. Exact change, please."
+  },
+  "w1_paid": {
+   "voice": "am_onyx",
+   "speed": 0.94,
+   "effect": "speaker",
+   "text": "Nothing. Thank you. And here's your receipt for it."
+  },
+  "w1_next": {
+   "voice": "am_onyx",
+   "speed": 0.94,
+   "effect": "speaker",
+   "text": "Window four now. That's the last one. Nobody tells you that, so I do."
+  },
+  "w1_idle_a": {
+   "voice": "am_onyx",
+   "speed": 0.94,
+   "effect": "speaker",
+   "text": "This window is closed. It's very good of you to ask."
+  },
+  "w1_idle_b": {
+   "voice": "am_onyx",
+   "speed": 0.94,
+   "effect": "speaker",
+   "text": "Still closed. I'd tell you."
+  },
+  "w4_read": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "Hello. I've read all of it."
+  },
+  "w4_cant": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "I should tell you, we can't settle this. We never could. People think that's what the office is for."
+  },
+  "w4_hold": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "What we can do is hold it. You go home, and it stays here, and somebody keeps an eye on it."
+  },
+  "w4_ask": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "You can have it back whenever you like. You only have to ask."
+  },
+  "w4_need": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "Then you'll come and ask, and I'll get it down for you. It's no trouble. It's what the shelves are for."
+  },
+  "w4_leave": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "Good. I'll put it somewhere dry."
+  },
+  "w4_keep": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "That's all right. You've carried it this far. At least now it's properly stamped."
+  },
+  "w4_end": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "You can go now. Or you can sit a while. Some people like to sit a while."
+  },
+  "w4_back": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "Here it is. It's a little lighter than it was. They get that way."
+  },
+  "w4_again": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "Of course. Its drawer is still warm."
+  },
+  "w4_idle_a": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "Not yet. But I'm here."
+  },
+  "w4_idle_b": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "Not yet. I haven't gone anywhere."
+  },
+  "w4_idle_c": {
+   "voice": "af_heart",
+   "speed": 0.88,
+   "effect": "speaker",
+   "text": "It's fine. I looked in on it this morning."
+  },
+  "w8_idle_a": {
+   "voice": "bm_george",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "Window eight is for returns. Nobody's returned yet."
+  },
+  "w8_idle_b": {
+   "voice": "bm_george",
+   "speed": 0.9,
+   "effect": "speaker",
+   "text": "Is it still raining? It was raining when I sat down."
+  },
+  "hold_0": {
+   "voice": "af_kore",
+   "effect": "phone",
+   "text": "Thank you for holding. You are number one in line. You have always been number one in line.",
+   "speed": 0.92
+  },
+  "hold_1": {
+   "voice": "af_kore",
+   "effect": "phone",
+   "text": "Your call is important to us. It's the only one.",
+   "speed": 0.92
+  },
+  "hold_2": {
+   "voice": "af_kore",
+   "effect": "phone",
+   "text": "Please stay on the line. We like knowing you're there.",
+   "speed": 0.92
+  },
+  "hold_3": {
+   "voice": "af_kore",
+   "effect": "phone",
+   "text": "If you know the window you want, press its number. If you don't, that's window four.",
+   "speed": 0.92
+  },
+  "film_0": {
+   "voice": "am_adam",
+   "effect": "tape",
+   "text": "The Bureau of Pending Matters presents: Waiting, and You.",
+   "speed": 0.88
+  },
+  "film_1": {
+   "voice": "am_adam",
+   "effect": "tape",
+   "text": "Everybody waits. Bread waits. The sea waits, twice a day.",
+   "speed": 0.88
+  },
+  "film_2": {
+   "voice": "am_adam",
+   "effect": "tape",
+   "text": "This is Dennis. Dennis is waiting correctly. His feet are on the floor. His eyes are on nothing in particular.",
+   "speed": 0.88
+  },
+  "film_3": {
+   "voice": "am_adam",
+   "effect": "tape",
+   "text": "This is Carol. Carol is looking at the clock. The clock doesn't care for it.",
+   "speed": 0.88
+  },
+  "film_4": {
+   "voice": "am_adam",
+   "effect": "tape",
+   "text": "If your number has not been called, do not be alarmed. Numbers are called in the order of a list. The list is very long, and you are on it.",
+   "speed": 0.88
+  },
+  "film_5": {
+   "voice": "am_adam",
+   "effect": "tape",
+   "text": "When you are called, stand up. Bring what you came with. Leave what you can.",
+   "speed": 0.88
+  },
+  "film_6": {
+   "voice": "am_adam",
+   "effect": "tape",
+   "text": "This film will begin again shortly. You may feel that it has changed. It hasn't.",
+   "speed": 0.88
+  },
+  "door_occupied": {
+   "voice": "am_onyx",
+   "effect": "far",
+   "text": "Occupied.",
+   "speed": 0.9
+  },
+  "door_moment": {
+   "voice": "bf_emma",
+   "effect": "far",
+   "text": "One moment.",
+   "speed": 0.9
+  },
+  "door_nextdoor": {
+   "voice": "am_michael",
+   "effect": "far",
+   "text": "Try next door.",
+   "speed": 0.9
+  },
+  "door_already": {
+   "voice": "bm_george",
+   "effect": "far",
+   "text": "You already knocked. Further back.",
+   "speed": 0.9
+  },
+  "door_yes": {
+   "voice": "af_bella",
+   "effect": "far",
+   "text": "Yes?",
+   "speed": 0.9
+  },
+  "eyes_1": {
+   "voice": "af_bella",
+   "effect": "speaker",
+   "text": "Which is clearer? One?",
+   "speed": 0.88
+  },
+  "eyes_2": {
+   "voice": "af_bella",
+   "effect": "speaker",
+   "text": "Or two?",
+   "speed": 0.85
+  },
+  "eyes_same": {
+   "voice": "af_bella",
+   "effect": "speaker",
+   "text": "Those were the same. Most people are kind about it.",
+   "speed": 0.9
+  },
+  "eyes_done": {
+   "voice": "af_bella",
+   "effect": "speaker",
+   "text": "Your eyes are fine. It's the room.",
+   "speed": 0.9
+  },
+  "room_phone": {
+   "voice": "af_heart",
+   "effect": "phone",
+   "text": "Oh, good. I was hoping somebody would be walking past. That's all. Goodnight.",
+   "speed": 0.88
+  }
+ }
+}

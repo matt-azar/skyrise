@@ -37,7 +37,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.exr` is over about 40 MB should set `"light_detail"` below 1.
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
-- Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
+- Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A lathe is drawn from one side only: its outline must run upward on the outside, or the shape is inside out. A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
 - A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
 - A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
 - A prop's `models` places downloaded models beside its boxes, with `at`, `turn`, `scale` and `only` (one node of the file). The material `"none"` makes a box solid but unseen, for the shape of a model.
@@ -88,6 +88,8 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A prop's script extends `Prop`, which makes parts, lamps, sounds and words. `handle("Open", size, at, action)` is something to use, and `station(...)` holds the camera and sends keys to its `pressed` signal. Call `remember()` and write `capture()` and `restore(state)` to keep its state.
 - `game/props/` has parts for any floor: `hinged.gd` (cupboards, fridges, ovens), `tap.gd` and `waste_bin.gd`.
 - `Hands` items with `data["water"]` can be filled at a tap.
+- Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Where the player walks from one floor to another, `load_floor(level, false, true)` changes them in one frame.
+- Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
 - Give every variable, argument and return value a type. Tabs for indentation.
 
@@ -139,6 +141,20 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Things there change only unwatched. Use `HotelBehindBack.whenever(...)` or `Hotel.is_watched(at)`.
 - Paintings are `hotel_painting` with a `work` from `data/hotel_paintings.json`. `tools/assets/hotel_paintings.py` fetches them from museums.
 - Every room has a telephone, `hotel_telephone` with its `extension`. The news `ring` with `to` and `say` makes one ring.
+
+## Basement
+
+- Levels -1 to -9 (B1 to B9), six floors whose ids start with `basement_`. Read `docs/basement.md` first.
+- `tools/floors/basement_<section>.py` lays out each section, using `basement_kit.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/basement/<section>/`.
+- Sections are swapped while the player is in a closed stairwell (`BasementStair`), which must stand at the same place in both. Keep the space behind those doors free.
+- Things that run on power ask `Basement.of(self).power()` and listen to `power_changed`.
+- `Building.stops_above_ground()` is for anything that draws the tower. There is no level 0.
+- Garage: cars come from `tools/garage/cars.py`. A `GarageCar` that `drives` needs free space on its +X side, and handling is in `motion.gd`. `garage_keep_clear` patches tow cars left at doors, so give any new door one. Bay numbers must match `key_board`'s `bays`.
+- Freight: finds, claims and orders are in `data/basement_freight/`. `FreightFloor` fills shelves only near the player, and aisle 12 repeats every 8 bays. Vehicles stay out of `KEEP_CLEAR` in `vehicle.gd`.
+- Machine halls: `PlantWorks.of(node)` holds generator speed, steam and the hall-by-hall lights. Workshop machines ask `PlantLineShaft.turning(self)`. `PlantSqueak.ALL` must match the number of dry bearings.
+- Vault: box stories are in `data/basement_vault/boxes.json`. Each needs one `vault_key` on the floor and its number in a `vault_boxes` wall. `VaultDynamo` lights the shelter apart from the building's power. `vault_gadget` makes a small thing usable.
+- Subway: the track's path is in both `basement_subway_kit.py` and `line.gd`, so change them together. Only scripts use the `subway_car_*` props, so run the whole `scripts/generate` after changing the car.
+- Waterworks: `deep_waters` must stay the first prop. `DeepWaters.of(node)` holds levels, gates and ripples, from `data/basement/deep_waters.json`, which the layout script writes.
 
 ## Arcade
 
@@ -194,6 +210,13 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `tools/audio/radio.py` makes the sounds and `radio_music.py` the albums. Real records must be out of copyright, with a line in `docs/assets.csv`.
 - Posters and stickers are `radio_print`, drawn by `tools/floors/radio/prints.py`.
 
+## Athletic club
+
+- Levels 18 to 20, floor `gym`. `python3 tools/floors/gym_floor.py` lays it out from the `gym_<area>.py` files beside it: `reception`, `graphics` (paint, signs and prints), `pool`, `court`, `baths`, `training` (weights, cardio and the track), `hall` (climbing and gymnastics) and `ring` (boxing and the studio). Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/gym/`.
+- Each area has a stripe color, in `gym_kit.py` and `GymClub`. `GymClub.post(self, "free_throws", value)` hands a result to the record board, whose list is `data/gym/records.json`, and `GymClub.tell` sends news to the group `gym_listeners`.
+- `Water` (`game/core/water.gd`) makes any volume swimmable. The pool's basin hangs into level 18, with windows into it.
+- A static function that returns its own class can leak scripts at exit and fail the tests. See `ring_lights.gd`.
+
 ## Amusement park
 
 - Levels 35 to 38, floor `amusement_park`, "Cloud Pier". Read `docs/amusement_park.md` before changing it: it is run down, but every ride works.
@@ -206,6 +229,27 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `WhiteRoom.of(node)` holds the visitor's age (`ARRIVED`, `DINNER`, `ABED`, `SLAB`), `memory`, and `tell` for news others hear through `news`. A prop that belongs to some ages extends `WhiteRoomProp` and sets `first` and `last`.
 - Things change only unwatched: use `when_unseen`. It counts the gallery's window and the capsule's as places to be seen through.
 - The floor is an homage. Use no names, pictures, words or recordings from the film, and don't name it in the game.
+
+## Haunted house
+
+- The Merrow House, levels 65 to 68, one floor with four storeys. `tools/floors/haunted_house.py` lays out its rooms, walls and stairs, and `tools/floors/haunted/<area>.py` what stands in them. Edit those, not the JSON, then run `python3 tools/floors/haunted_house.py` and `scripts/generate`. Scripts are in `game/props/haunted/<area>/`.
+- `HauntedHouse.of(node)` joins the areas: `memory`, `tell(&"bell")` and `news`, `player_place()`, and `rest("pip")`, which lays a spirit to rest. The spirits and their hints are in `data/haunted.json`. When all seven rest and the hall's candles are lit, the wake begins.
+- `HauntedGhost.add_to(...)` is a ghost, with a `pose`. Things there move only unwatched.
+- Props extend `HauntedProp`, and use `HauntedShapes` instead of `Shapes`: it builds round shapes faster and shares equal ones. Never change a mesh it returns.
+- Pictures are `haunted_house_picture` with a `work`, hung by the list in `tools/floors/haunted/house.py`. `tools/assets/haunted_papers.py` draws the wallpapers, and sounds are made in `tools/audio/haunted_<area>.py`.
+
+## Liminal floors
+
+Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not the JSON, run it, then `scripts/generate`. Scripts are in `game/props/<id>/`, sounds in `tools/audio/<id>.py`. Change things only when nobody can see them; each floor has its own check for that.
+
+- Every endless stretch jumps the player back over identical bays, so anything added there must repeat too: `yellow` corridor (four alike turns), `airport` jet bridge and carousel 3, `school` North Hall (every 2.4 m), `reststop` road (every 4 m past x = ±12), `waiting` corridor (every 3.6 m, lit by `corridor.gdshader`).
+- `yellow` (13): `yellow_plan.py` has the walls and movable panels, and `yellow.py --check` proves every arrangement leaves a way out. `YellowLight`'s own map lights it, so use `yellow_*` materials or plain paint, and call `YellowLook.convert_all` on things made later.
+- `airport` (40, 41): board text is in `data/airport/flights.json`, suitcases in `cases.json`. `Airport.of(node)` holds `memory`, `news` and `announce(line)`. `tools/airport/art.py` draws signs.
+- `school` (42, 43): pictures come from `tools/school/pictures.py` and are shown with `school_papers`. `School.of(node)` holds the clock, bells and `memory`. Locker codes are in `data/school/lockers.json`.
+- `suburb` (70, 71): don't bake it, because its light is live and the hour changes. `house()` in `suburb.py` writes both houses. `SuburbTown.of(node)` holds the hour, lamps and `memory`. `SuburbStill` joins parts at load, so keep a part in a script variable if it moves.
+- `reststop` (72, 73): `RestStop.of(node)` holds the night, quarters and `memory`. Wet ground mirrors its `LAMPS` list, so move a lamp in both places.
+- `waiting` (74): `WaitingBureau` in `floor.tscn` holds the errand. Its forms, clerks and drawers are in `data/waiting.json`.
+- `liminal_balloon` is on all six. Its `spots` are `[x, z, storey]`, and `tests/test_liminal.gd` checks there is room at each.
 
 ## Checking
 

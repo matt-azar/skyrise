@@ -17,7 +17,7 @@ func _ready() -> void:
 	for i: int in FOUND.size():
 		var look := handle("Tip out the boots", Vector3(0.24, 0.32, 0.34), Vector3(-0.56 + i * 0.28, 0.27, 0.04), func(_player: Player) -> void: tip(i))
 		look.name = "Boots%d" % (i + 1)
-	_puddle = lathe([Vector2(0, 0.002), Vector2(0.14, 0.002), Vector2(0.15, 0.0003)], Vector3(-0.56, 0.001, 0.36), "#0c1a1c r0.02 a0.5")
+	_puddle = lathe([Vector2(0.15, 0.0003), Vector2(0.14, 0.002), Vector2(0, 0.002)], Vector3(-0.56, 0.001, 0.36), "#0c1a1c r0.02 a0.5")
 	_puddle.hide()
 	_crab = pivot(Vector3(0.56, 0, 0.3))
 	var shell := "#b5563a r0.4"

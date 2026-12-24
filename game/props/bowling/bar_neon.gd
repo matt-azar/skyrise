@@ -127,7 +127,7 @@ func _bend(letters: Array, circuit: Dictionary) -> ShaderMaterial:
 			var line := PackedVector3Array()
 			for point: Array in path:
 				line.append(Vector3(point[0], point[1], 0))
-			tool.append_from(Shapes.tube(line, float(circuit.thick), null, 7), 0, Transform3D.IDENTITY)
+			tool.append_from(Shapes.loose(Shapes.tube(line, float(circuit.thick), null, 7)), 0, Transform3D.IDENTITY)
 	var node := part(tool.commit(), Vector3(0, 0, TUBE_Z + float(circuit.out)))
 	node.material_override = paint
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

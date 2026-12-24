@@ -28,7 +28,7 @@ func _ready() -> void:
 		_handles.append(handle("", Vector3(0.265, 0.265, 0.05), at, func(player: Player) -> void: _use(player, hook)))
 		_show_hook(i)
 	remember()
-	_leave_out_mounted.call_deferred()
+	FloorManager.when_complete(_leave_out_mounted)
 
 
 func capture() -> Array:
@@ -40,7 +40,10 @@ func restore(saved: Array) -> void:
 	var home := _hooks.duplicate()
 	for i: int in mini(saved.size(), _hooks.size()):
 		_hooks[i] = String(saved[i]) if Office80Tessera.reels().has(String(saved[i])) else ""
-	await get_tree().process_frame # Let the drives remember theirs first.
+	FloorManager.when_complete(_bring_home.bind(home)) # Let the drives remember theirs first.
+
+
+func _bring_home(home: Array[String]) -> void:
 	for id: String in home:
 		if id.is_empty() or id in _hooks or Office80Reel.carried(self) == id or _on_a_drive(id):
 			continue

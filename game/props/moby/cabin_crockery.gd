@@ -22,7 +22,7 @@ func _ready() -> void:
 	handle("Touch the crockery", Vector3(count * gap, 0.3 * rows, 0.16), Vector3(0, top - 0.15 * rows, 0.08), func(_player: Player) -> void:
 		rattle()
 		Captions.say(self, "It hardly needed touching."))
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 	MobyCabinKit.only_near(self)
 	set_process(false)
 

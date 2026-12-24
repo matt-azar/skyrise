@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 77d563234226ea3b29f9f95e3b69c32e as 21c63beebe41031dd2893718b2791565
+
+[ext_resource type="Script" path="res://game/props/gym/baths_sign.gd" id="ext_1"]
+
+[node name="GymBathsSign" type="StaticBody3D" unique_id=1032951460]
+script = ExtResource("ext_1")

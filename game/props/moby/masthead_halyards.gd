@@ -81,7 +81,7 @@ func _ready() -> void:
 	var ship := Pequod.of(self)
 	if ship != null:
 		if ship.is_restored:
-			_tell.call_deferred()
+			FloorManager.when_complete(_tell)
 		else:
 			ship.restored.connect(_tell, CONNECT_ONE_SHOT)
 

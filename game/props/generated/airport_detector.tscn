@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 92c9fb61a34d5b629e5284313aface26 as db3fcdbf556d8d7208b159c2de279f4b
+
+[ext_resource type="Script" path="res://game/props/airport/airport_detector.gd" id="ext_1"]
+
+[node name="AirportDetector" type="StaticBody3D" unique_id=524702735]
+script = ExtResource("ext_1")

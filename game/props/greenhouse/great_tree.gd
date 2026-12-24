@@ -29,6 +29,14 @@ var _heard: Array[int] = []
 var _hollow: Interactable
 
 
+## Grows what all copies share. See FloorManager._read.
+func prepare() -> void:
+	GreatTreeShape.grown()
+	for kind: int in 3:
+		LeafCluster.of(kind, true)
+		LeafCluster.of(kind, false)
+
+
 func _ready() -> void:
 	remember()
 	_garden = Garden.of(self)
@@ -37,9 +45,13 @@ func _ready() -> void:
 	for bough: int in shape.leaves.size():
 		_add_leaves(shape.leaves[bough], bough)
 		part(shape.twigs[bough], Vector3.ZERO).visibility_range_end = TWIGS
+		await FloorManager.breathe(self)
 	_add_flowers(shape.flowers)
+	await FloorManager.breathe(self)
 	_add_ferns()
+	await FloorManager.breathe(self)
 	_add_solids()
+	await FloorManager.breathe(self)
 	for storey: int in STOREYS.size():
 		_add_listening(storey)
 	var angle := GreatTreeShape.HOLLOW.x

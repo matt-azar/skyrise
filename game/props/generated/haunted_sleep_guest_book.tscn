@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ad458f768721e050d85b1be79c6efef6 as ff0878c92213ce36407663acd76066c5
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/guest_book.gd" id="ext_1"]
+
+[node name="HauntedSleepGuestBook" type="StaticBody3D" unique_id=1747902409]
+script = ExtResource("ext_1")

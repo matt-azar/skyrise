@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8d0de17090d58b969392a0b2db87e48c as 3b2fe513af8e7c6a03cd02e565ec4965
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/tea_party.gd" id="ext_1"]
+
+[node name="HauntedNurseryDollsTea" type="StaticBody3D" unique_id=347195085]
+script = ExtResource("ext_1")

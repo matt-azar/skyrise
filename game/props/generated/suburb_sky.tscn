@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 15ccfd0da61e2484872a6003bd2f27ad as 93a415d9a6f4b7414355b28d1b5b1dfc
+
+[ext_resource type="Script" path="res://game/props/suburb/sky.gd" id="ext_1"]
+
+[node name="SuburbSky" type="StaticBody3D" unique_id=1124752350]
+script = ExtResource("ext_1")

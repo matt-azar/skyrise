@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 11f5bd02b86c56d0b97bc1cc2fa9db56 as 90388beda27d6b2f41c1adc7ac916398
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_drapes.gd" id="ext_1"]
+
+[node name="HauntedFrontHallDrapes" type="StaticBody3D" unique_id=1196380902]
+script = ExtResource("ext_1")

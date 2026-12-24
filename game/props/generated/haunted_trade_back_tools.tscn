@@ -1,0 +1,41 @@
+[gd_scene format=3]
+; built from 4316359835ef965974b0eb26d48f4653 as 5b6fbddcffba0b01c273a82d1717cee9
+
+[ext_resource type="Script" path="res://game/props/haunted/trade/tool_wall.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_57b8f37798"]
+resource_name = "#a8845a r0.75"
+albedo_color = Color(0.65882355, 0.5176471, 0.3529412, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(23, 42)
+material = SubResource("paint_57b8f37798")
+add_uv2 = true
+size = Vector3(1.9, 0.9, 0.024999999)
+
+[sub_resource type="StandardMaterial3D" id="paint_dd2af0dffc"]
+resource_name = "#8d6a44 r0.8"
+albedo_color = Color(0.5529412, 0.41568628, 0.26666668, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(23, 25)
+material = SubResource("paint_dd2af0dffc")
+add_uv2 = true
+size = Vector3(1.9, 0.03, 0.012)
+
+[node name="HauntedTradeBackTools" type="StaticBody3D" unique_id=531624623]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.013)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.185, 0.03)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0.03)
+mesh = SubResource("box_2")

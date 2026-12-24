@@ -55,7 +55,7 @@ func _light(now: bool, instant := false) -> void:
 			flame.scale.y = 0.05
 			create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(flame, "scale:y", 1.0, 0.9)
 	if now:
-		_crackle.play.call_deferred()
+		FloorManager.when_complete(_crackle.play)
 	else:
 		_crackle.stop()
 	if not instant:

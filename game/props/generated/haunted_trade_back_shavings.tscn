@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0da394ad64db7a24aa31e04ce5e4d60b as c5004b98d2efce68a595b4120bf78d3e
+
+[ext_resource type="Script" path="res://game/props/haunted/trade/shavings.gd" id="ext_1"]
+
+[node name="HauntedTradeBackShavings" type="StaticBody3D" unique_id=324160577]
+script = ExtResource("ext_1")

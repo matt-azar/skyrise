@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 788fb9895a5cb803024fe68cb152ef67 as d523742e8dfdc715f3f315eba6c0bd7b
+
+[ext_resource type="Script" path="res://game/props/haunted/front/front_portrait.gd" id="ext_1"]
+
+[node name="HauntedFrontGalleryPortrait" type="StaticBody3D" unique_id=154500459]
+script = ExtResource("ext_1")

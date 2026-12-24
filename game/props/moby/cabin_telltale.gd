@@ -44,7 +44,7 @@ func _ready() -> void:
 		Captions.say(self, "The needle points down. Under the cabin, under the hold, under the keel." if dips
 				else "The needle points north. The ship heads east. She has been heading east all day, at her moorings."))
 	MobyCabinKit.behind_back(self, 10.0, Vector3(0, HANGS - 0.2, 0), _drift)
-	_follow.call_deferred()
+	FloorManager.when_complete(_follow)
 	_show()
 
 

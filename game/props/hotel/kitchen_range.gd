@@ -103,7 +103,7 @@ static func _flame_mesh() -> ArrayMesh:
 	cone.rings = 0
 	for i: int in 16:
 		var way := TAU * i / 16.0
-		tool.append_from(cone, 0, Transform3D(Basis(Vector3.UP, -way) * Basis(Vector3.BACK, -0.5), Vector3(cos(way) * 0.062, 0.015, sin(way) * 0.062)))
+		tool.append_from(Shapes.loose(cone), 0, Transform3D(Basis(Vector3.UP, -way) * Basis(Vector3.BACK, -0.5), Vector3(cos(way) * 0.062, 0.015, sin(way) * 0.062)))
 	tool.set_material(Blocks.material("#3a72ff r1 g2.4 a0.6"))
 	_flame = tool.commit()
 	return _flame

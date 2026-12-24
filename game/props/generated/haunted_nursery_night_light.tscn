@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f185d62ba70603780e5ad4fc98645f0b as df3d63045ca28c52afd63f6689040bcf
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/night_light.gd" id="ext_1"]
+
+[node name="HauntedNurseryNightLight" type="StaticBody3D" unique_id=642930023]
+script = ExtResource("ext_1")

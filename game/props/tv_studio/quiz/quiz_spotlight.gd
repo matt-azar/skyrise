@@ -65,7 +65,7 @@ func _ready() -> void:
 	cone.rings = 6
 	var tool := SurfaceTool.new() # Turned to lie along Z, as the shader counts it.
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.append_from(cone, 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, 0, 4.0)))
+	tool.append_from(Shapes.loose(cone), 0, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, 0, 4.0)))
 	tool.set_material(_paint)
 	_beam = part(tool.commit(), Vector3(0, 0, 0.56), _nod)
 	_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

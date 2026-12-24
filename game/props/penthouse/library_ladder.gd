@@ -28,6 +28,7 @@ func _ready() -> void:
 	remember()
 	_car = pivot(Vector3(start, 0, 0))
 	_car.add_child((load(LADDER) as PackedScene).instantiate())
+	await FloorManager.breathe(self)
 	_station = station("Climb the ladder", "", Vector3(0.36, 1.5, 0.12), Vector3(0, 0.95, 0.5), Vector3(0, EYE, 0.75), Vector3(0, EYE, 0))
 	remove_child(_station)
 	_car.add_child(_station)

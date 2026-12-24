@@ -47,7 +47,7 @@ func _ready() -> void:
 	var measures := MobyBowerMeasures.of(self)
 	if measures != null:
 		measures.taken.connect(func(_id: String) -> void: _write.call_deferred())
-	_write.call_deferred()
+	FloorManager.when_complete(_write)
 
 
 func _write() -> void:

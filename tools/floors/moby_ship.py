@@ -5,7 +5,7 @@ here counts from x 0, z 9.4, the middle of the deck.
 """
 from moby_kit import *
 
-sys.path.insert(0, str(R / "tools/assets"))
+sys.path.append(str(R / "tools/assets")) # After this folder, which has files of the same names.
 import moby_ship_meshes as ship
 
 MID = 9.4

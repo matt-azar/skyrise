@@ -8,7 +8,7 @@ func _ready() -> void:
 	var measures := MobyBowerMeasures.of(self)
 	if measures != null:
 		measures.taken.connect(func(_id: String) -> void: _enter_figures.call_deferred())
-	_enter_figures.call_deferred()
+	FloorManager.when_complete(_enter_figures)
 
 
 func _enter_figures() -> void:

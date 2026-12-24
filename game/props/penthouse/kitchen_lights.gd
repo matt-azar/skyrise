@@ -65,7 +65,7 @@ func _show() -> void:
 func _metal() -> Mesh:
 	var size := 1.0 if not grand else 1.5
 	var parts: Array = [
-		[PenthouseLarder.turned([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.075, -0.015), Vector2(0.055, -0.015), Vector2(0.055, -0.03), Vector2(0.03, -0.03), Vector2(0.03, -0.045), Vector2(0, -0.045)], "pent_brass"), Vector3.ZERO],
+		[PenthouseLarder.turned([Vector2(0, -0.045), Vector2(0.03, -0.045), Vector2(0.03, -0.03), Vector2(0.055, -0.03), Vector2(0.055, -0.015), Vector2(0.075, -0.015), Vector2(0.075, 0), Vector2(0, 0)], "pent_brass"), Vector3.ZERO],
 		[PenthouseLarder.disc(0.008, drop, "pent_brass"), Vector3(0, -drop / 2.0, 0)],
 		[PenthouseLarder.disc(0.04 * size, 0.05, "pent_brass"), Vector3(0, -drop, 0)], [PenthouseLarder.disc(0.075 * size, 0.018, "pent_brass"), Vector3(0, -drop - 0.03, 0)]]
 	var y := -drop - 0.04

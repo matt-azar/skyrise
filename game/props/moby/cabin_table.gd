@@ -48,8 +48,8 @@ func _ready() -> void:
 	for mesh: ArrayMesh in [HotelParts.shared("moby_joint", _joint), HotelParts.shared("moby_baron", _baron)]:
 		_joints.append(part(mesh, Vector3(0.04, TOP, -0.44) if _joints.is_empty() else Vector3(0.0, TOP, -0.46)))
 	_make_susan()
-	_find_seats.call_deferred()
-	_listen.call_deferred()
+	FloorManager.when_complete(_find_seats)
+	FloorManager.when_complete(_listen)
 	MobyCabinKit.behind_back(self, 1.5, Vector3(0, TOP, 0), func() -> void:
 		if _changing:
 			_relay())

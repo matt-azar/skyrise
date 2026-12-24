@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1a3a3439837c3808fab9a3bd54818b17 as 6e8276cc64490b1988404cf26b292174
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/weighing.gd" id="ext_1"]
+
+[node name="HauntedNurseryBathScale" type="StaticBody3D" unique_id=848984060]
+script = ExtResource("ext_1")

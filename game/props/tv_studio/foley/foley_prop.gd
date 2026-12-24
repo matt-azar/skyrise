@@ -242,7 +242,7 @@ func _build() -> void:
 			_move.position = Vector3(0, 1.5, 0)
 			for side: float in [-1.0, 1.0]:
 				tube([Vector3(side * 0.16, 0, 0), Vector3(side * 0.2, -0.27, 0)], 0.004, "#d9cfb8 r0.9", _move)
-			var disc := lathe([Vector2(0, 0.05), Vector2(0.07, 0.044), Vector2(0.11, 0.026), Vector2(0.33, 0.012), Vector2(0.375, 0.0), Vector2(0.38, -0.05), Vector2(0.37, -0.05), Vector2(0.36, -0.006), Vector2(0, 0.0)], Vector3(0, -0.62, 0), "#b08a45 r0.28 m1", _move)
+			var disc := lathe([Vector2(0, 0.0), Vector2(0.36, -0.006), Vector2(0.37, -0.05), Vector2(0.38, -0.05), Vector2(0.375, 0.0), Vector2(0.33, 0.012), Vector2(0.11, 0.026), Vector2(0.07, 0.044), Vector2(0, 0.05)], Vector3(0, -0.62, 0), "#b08a45 r0.28 m1", _move)
 			disc.rotation.x = PI / 2.0
 			var mallet := pivot(Vector3(0.52, 1.1, 0.06))
 			mallet.rotation.z = 0.05
@@ -294,7 +294,7 @@ func _build() -> void:
 				link.rings = 10
 				link.ring_segments = 6
 				for i: int in 20 + (strand * 7) % 5:
-					tool.append_from(link, 0, Transform3D(Basis.from_euler(Vector3(PI / 2.0, 0, 0)).rotated(Vector3.UP, i % 2 * PI / 2.0).scaled(Vector3(1, 1.4, 1)), Vector3(0, -0.02 - i * 0.043, 0)))
+					tool.append_from(Shapes.loose(link), 0, Transform3D(Basis.from_euler(Vector3(PI / 2.0, 0, 0)).rotated(Vector3.UP, i % 2 * PI / 2.0).scaled(Vector3(1, 1.4, 1)), Vector3(0, -0.02 - i * 0.043, 0)))
 				part(tool.commit(), Vector3.ZERO, chain)
 			_middle = Vector3(0, 1.05, 0)
 			_block(Vector3(0.78, 1.5, 0.3))

@@ -47,6 +47,6 @@ func _show() -> void:
 	for speaker: AudioStreamPlayer3D in _speakers:
 		speaker.volume_db = [-80.0, -28.0, -21.0, -11.0][volume]
 		if volume > 0 and not speaker.playing:
-			speaker.play.call_deferred()
+			FloorManager.when_complete(speaker.play)
 		elif volume == 0:
 			speaker.stop()

@@ -67,7 +67,7 @@ func _ready() -> void:
 	clock.timeout.connect(_watch)
 	add_child(clock)
 	_show()
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from ffaae55aeb57e9d3970690b19d2fae7f as 1819f0f179c5a9213eff99b555d2c587
+
+[ext_resource type="Script" path="res://game/props/yellow/lamp.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.24, 1.5, 0.24)
+
+[node name="YellowLamp" type="StaticBody3D" unique_id=1963778746]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("box_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9b00d7a0de7cc6b1208a4e312aafc063 as adfe8759aac53a4e7989280b7460ed33
+
+[ext_resource type="Script" path="res://game/props/haunted/nursery/toy_phone.gd" id="ext_1"]
+
+[node name="HauntedNurseryPhone" type="StaticBody3D" unique_id=1790505295]
+script = ExtResource("ext_1")

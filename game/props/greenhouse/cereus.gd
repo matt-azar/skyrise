@@ -27,12 +27,17 @@ var _light: OmniLight3D
 var _patience := 0.0
 
 
-func _ready() -> void:
-	remember()
+## Grows what all copies share. See FloorManager._read.
+func prepare() -> void:
 	if _stems == null:
 		_stems = _grow()
 		_blossom = _bloom()
 		_heart = _stamens()
+
+
+func _ready() -> void:
+	remember()
+	prepare()
 	part(_stems, Vector3.ZERO)
 	_hang = pivot(FLOWER)
 	_hang.rotation = Vector3(1.12, 0.12, 0)

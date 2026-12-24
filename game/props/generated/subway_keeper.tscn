@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 39ffacfe2e04d35282be58d3f715e458 as bb8a1eb92d5b83e4dc5f4f5427681047
+
+[ext_resource type="Script" path="res://game/props/basement/subway/keeper.gd" id="ext_1"]
+
+[node name="SubwayKeeper" type="StaticBody3D" unique_id=555779531]
+script = ExtResource("ext_1")

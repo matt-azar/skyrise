@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d9a750ee32306f7e78e50b0a3179df42 as 2e85a014fd46e258902b0c0a0ae0fd56
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/suitcase.gd" id="ext_1"]
+
+[node name="HauntedSleepSuitcase" type="StaticBody3D" unique_id=74797847]
+script = ExtResource("ext_1")

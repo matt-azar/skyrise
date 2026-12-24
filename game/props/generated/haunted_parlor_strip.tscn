@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 18c5e3dd481a127f3ce3eea2aa02d54b as 07e5aecac217e343e9723423472bf4c4
+
+[ext_resource type="Script" path="res://game/props/haunted/parlor/waltz_strip_prop.gd" id="ext_1"]
+
+[node name="HauntedParlorStrip" type="StaticBody3D" unique_id=2093834559]
+script = ExtResource("ext_1")

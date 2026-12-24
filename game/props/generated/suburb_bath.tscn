@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ece280aa5796c016011e153a35608278 as 625d6ece1e30cbc314b8aed3aee1af87
+
+[ext_resource type="Script" path="res://game/props/suburb/bath.gd" id="ext_1"]
+
+[node name="SuburbBath" type="StaticBody3D" unique_id=608983654]
+script = ExtResource("ext_1")

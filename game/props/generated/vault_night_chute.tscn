@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ad3c30dca459e4b68350fc3b333192c1 as 6b16d7f2777f0788f0428b586e3a26ee
+
+[ext_resource type="Script" path="res://game/props/basement/vault/night_deposit.gd" id="ext_1"]
+
+[node name="VaultNightChute" type="StaticBody3D" unique_id=234145811]
+script = ExtResource("ext_1")

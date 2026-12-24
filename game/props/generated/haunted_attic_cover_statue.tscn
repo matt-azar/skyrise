@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from a24c509bf1957af6de15918b2e0c54cb as 21203865283d33f76dd16c4f95c33166
+
+[ext_resource type="PackedScene" path="res://art/models/gothic_statue/gothic_statue.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/attic/dust_cover.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1, 1.7, 1)
+
+[node name="HauntedAtticCoverStatue" type="StaticBody3D" unique_id=1489395687]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("box_1")
+
+[node name="GothicStatue1" parent="." unique_id=1330143751 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0, 0.28)

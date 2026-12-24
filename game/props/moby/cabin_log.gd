@@ -50,7 +50,7 @@ func _ready() -> void:
 		elif event.is_action_pressed(&"interact") and not turn(1):
 			_station.leave())
 	_station.began.connect(func() -> void: sound("page", Vector3(0, HEIGHT, 0), -14.0))
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

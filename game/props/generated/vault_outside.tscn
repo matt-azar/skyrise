@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d2a9b0e72b14a142ae573bfb8a50c849 as 5431b64a1503bda89fda3ec1ec3531f8
+
+[ext_resource type="Script" path="res://game/props/basement/vault/outside_board.gd" id="ext_1"]
+
+[node name="VaultOutside" type="StaticBody3D" unique_id=1594940829]
+script = ExtResource("ext_1")

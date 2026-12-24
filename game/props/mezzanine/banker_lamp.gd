@@ -51,5 +51,5 @@ func _make_shade() -> Mesh:
 		outline.append(Vector2(cos(angle) * 0.071, sin(angle) * 0.058 - 0.03))
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.append_from(Shapes.prism(outline, 0.3, Blocks.material("#123f2a r0.12")), 0, Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3.ZERO))
+	tool.append_from(Shapes.loose(Shapes.prism(outline, 0.3, Blocks.material("#123f2a r0.12"))), 0, Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3.ZERO))
 	return tool.commit()

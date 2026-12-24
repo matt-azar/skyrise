@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d7505327728f9bff501ab93f507fc858 as 7941bd64d4aa5a2531b3953d6a5e48b9
+
+[ext_resource type="Script" path="res://game/props/basement/subway/mosaic.gd" id="ext_1"]
+
+[node name="SubwayMosaic" type="StaticBody3D" unique_id=646396427]
+script = ExtResource("ext_1")

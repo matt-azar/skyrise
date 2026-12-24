@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0eb7020b6843fecd5248398463cfb760 as 6d81ea7606ec003fb8307288d6290dac
+
+[ext_resource type="Script" path="res://game/props/airport/airport_scope.gd" id="ext_1"]
+
+[node name="AirportScope" type="StaticBody3D" unique_id=806099215]
+script = ExtResource("ext_1")

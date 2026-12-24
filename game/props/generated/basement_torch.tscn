@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7c919f20b431e8fcc146e92f8cf03c6f as bf54156bdc147dd15d31dae6dfe89b9e
+
+[ext_resource type="Script" path="res://game/props/basement/torch.gd" id="ext_1"]
+
+[node name="BasementTorch" type="StaticBody3D" unique_id=1744341539]
+script = ExtResource("ext_1")

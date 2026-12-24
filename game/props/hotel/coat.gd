@@ -51,17 +51,17 @@ static func mesh() -> ArrayMesh:
 	cloth.roughness = 0.92
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.append_from(Shapes.lathe(PackedVector2Array([Vector2(0.17, -1.14), Vector2(0.235, -1.16), Vector2(0.215, -0.8), Vector2(0.19, -0.56), Vector2(0.205, -0.32), Vector2(0.2, -0.19), Vector2(0.13, -0.12), Vector2(0.06, -0.09), Vector2(0.055, -0.06)]), null, 14, Vector2(1, 0.46)), 0, Transform3D.IDENTITY)
+	tool.append_from(Shapes.loose(Shapes.lathe(PackedVector2Array([Vector2(0.17, -1.14), Vector2(0.235, -1.16), Vector2(0.215, -0.8), Vector2(0.19, -0.56), Vector2(0.205, -0.32), Vector2(0.2, -0.19), Vector2(0.13, -0.12), Vector2(0.06, -0.09), Vector2(0.055, -0.06)]), null, 14, Vector2(1, 0.46))), 0, Transform3D.IDENTITY)
 	for side: float in [-1.0, 1.0]:
-		tool.append_from(Shapes.tube(PackedVector3Array([Vector3(side * 0.15, -0.17, 0), Vector3(side * 0.215, -0.24, 0), Vector3(side * 0.25, -0.45, 0.015), Vector3(side * 0.245, -0.75, 0.035)]), 0.052, null, 8), 0, Transform3D.IDENTITY)
-		tool.append_from(Shapes.prism(PackedVector2Array([Vector2(side * 0.012, -0.5), Vector2(side * 0.105, -0.24), Vector2(side * 0.045, -0.09), Vector2(side * 0.02, -0.1)]), 0.012, null), 0, Transform3D(Basis(Vector3.RIGHT, -0.04), Vector3(0, 0, 0.088)))
+		tool.append_from(Shapes.loose(Shapes.tube(PackedVector3Array([Vector3(side * 0.15, -0.17, 0), Vector3(side * 0.215, -0.24, 0), Vector3(side * 0.25, -0.45, 0.015), Vector3(side * 0.245, -0.75, 0.035)]), 0.052, null, 8)), 0, Transform3D.IDENTITY)
+		tool.append_from(Shapes.loose(Shapes.prism(PackedVector2Array([Vector2(side * 0.012, -0.5), Vector2(side * 0.105, -0.24), Vector2(side * 0.045, -0.09), Vector2(side * 0.02, -0.1)]), 0.012, null)), 0, Transform3D(Basis(Vector3.RIGHT, -0.04), Vector3(0, 0, 0.088)))
 	tool.set_material(cloth)
 	_mesh = tool.commit()
 	tool = SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.append_from(Shapes.tube(PackedVector3Array([Vector3(0, -0.07, 0), Vector3(0, -0.02, 0), Vector3(0.018, 0.012, 0), Vector3(0, 0.026, 0), Vector3(-0.018, 0.01, 0)]), 0.004, null, 5), 0, Transform3D.IDENTITY)
+	tool.append_from(Shapes.loose(Shapes.tube(PackedVector3Array([Vector3(0, -0.07, 0), Vector3(0, -0.02, 0), Vector3(0.018, 0.012, 0), Vector3(0, 0.026, 0), Vector3(-0.018, 0.01, 0)]), 0.004, null, 5)), 0, Transform3D.IDENTITY)
 	for i: int in 3:
-		tool.append_from(Shapes.sphere(Vector3(0.022, 0.022, 0.012), null, 8), 0, Transform3D(Basis.IDENTITY, Vector3(0.012, -0.54 - i * 0.12, 0.094 + i * 0.004)))
+		tool.append_from(Shapes.loose(Shapes.sphere(Vector3(0.022, 0.022, 0.012), null, 8)), 0, Transform3D(Basis.IDENTITY, Vector3(0.012, -0.54 - i * 0.12, 0.094 + i * 0.004)))
 	tool.set_material(Blocks.material("hotel_brass"))
 	tool.commit(_mesh)
 	return _mesh

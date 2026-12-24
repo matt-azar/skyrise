@@ -88,7 +88,7 @@ static func picture(kind: String, form: String, room: Vector2) -> ArrayMesh:
 	var key := "print %s %s %s" % [kind, form, room]
 	if _meshes.has(key):
 		return _meshes[key]
-	var arrays := plant(kind, FLOWERING, form).surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(plant(kind, FLOWERING, form))
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]

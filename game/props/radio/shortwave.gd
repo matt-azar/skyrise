@@ -94,7 +94,7 @@ func _ready() -> void:
 	_log.data = _log.data.duplicate(true)
 	_write_log()
 	_show()
-	_find_air.call_deferred()
+	FloorManager.when_complete(_find_air)
 
 
 func capture() -> Variant:

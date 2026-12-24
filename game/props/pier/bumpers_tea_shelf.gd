@@ -19,7 +19,7 @@ func _ready() -> void:
 			hung.append(Transform3D(Basis.from_euler(Vector3(0, PI / 2.0 + 0.2 * sin(i * 3.0), 0.0)) * Basis(Vector3.RIGHT, -PI / 2.0 - 0.25), Vector3(x + 0.1, -0.1, 0.09)))
 	_fill(PierBumpersChina.plate(0.132), plates)
 	_fill(PierBumpersChina.cup(0.052), hung)
-	_find.call_deferred()
+	FloorManager.when_complete(_find)
 
 
 func _fill(mesh: Mesh, places: Array[Transform3D]) -> void:

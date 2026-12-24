@@ -54,7 +54,7 @@ func _ready() -> void:
 	handle("Read the scopes", Vector3(1.0, 0.34, 0.06), Vector3(0, 1.42, 0.33), func(_player: Player) -> void:
 		Captions.say(self, ["Whites are legal. Blacks are a little blacker than black.", "Flesh tones sit on the line. There is no flesh in the picture.",
 				"The trace lifts, very slightly, when you breathe."].pick_random()))
-	_connect_picture.call_deferred()
+	FloorManager.when_complete(_connect_picture)
 
 
 func _connect_picture() -> void:

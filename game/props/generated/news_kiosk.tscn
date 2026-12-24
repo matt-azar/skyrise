@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 5a27bed93cb4c55a7169d368fa308121 as 71bdbd95b798595dc5edf3c36f41d4f6
+; built from de211cccb54d064f9621733fd8008408 as c35a0df9365427fff6cf3f2a1db930ea
 
 [ext_resource type="Script" path="res://game/props/lobby/news_kiosk.gd" id="ext_1"]
 
@@ -10,7 +10,7 @@ size = Vector3(2.68, 1.03, 0.82)
 size = Vector3(2.64, 2.36, 0.34)
 
 [sub_resource type="BoxShape3D" id="box_3"]
-size = Vector3(2.76, 0.32, 1.16)
+size = Vector3(2.76, 0.32, 2.06)
 
 [node name="NewsKiosk" type="StaticBody3D" unique_id=27137650]
 script = ExtResource("ext_1")
@@ -20,9 +20,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.515, 0)
 shape = SubResource("box_1")
 
 [node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, -0.48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, -1.38)
 shape = SubResource("box_2")
 
 [node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.21, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.21, -0.55)
 shape = SubResource("box_3")

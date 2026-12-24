@@ -48,6 +48,7 @@ func _ready() -> void:
 		var label := words(COATS[i].tag, 0.025, Vector3(0, -0.001, 0.0016), Color(0.13, 0.06, 0.03), "bold", tag)
 		label.visibility_range_end = 3.0
 		_coats.append(coat)
+		await FloorManager.breathe(self)
 	_station = station("Look through the coats", "[A] [D]  Slide the coats      [E]  Check the pocket", Vector3(2.4, 0.95, 0.4), Vector3(0, 1.25, -0.25),
 			Vector3(0, 1.52, 0.72), Vector3(0, 1.32, -0.3))
 	_station.field_of_view = 62.0
@@ -64,6 +65,7 @@ func _ready() -> void:
 	said.rotation.x = -PI / 2.0
 	for i: int in CoatHat.KINDS.size():
 		_hats.append(_hat_place(i))
+		await FloorManager.breathe(self)
 	lamp(Vector3(0, 2.18, 0.12), Color(1.0, 0.8, 0.52), 0.95, 2.6)
 	_arrange()
 	Blocks.light_from_probes(self)

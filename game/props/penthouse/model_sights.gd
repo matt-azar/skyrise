@@ -313,7 +313,7 @@ func _make_laundry(root: Node3D) -> void:
 		sheet.size = part[0]
 		sheet.subdivide_depth = 6
 		sheet.subdivide_width = 3
-		shirt.append_from(sheet, 0, Transform3D(Basis(Vector3.BACK, part[2]), Vector3(part[1].x, part[1].y, 0)))
+		shirt.append_from(Shapes.loose(sheet), 0, Transform3D(Basis(Vector3.BACK, part[2]), Vector3(part[1].x, part[1].y, 0)))
 	var mesh := shirt.commit()
 	mesh.surface_set_material(0, cloth)
 	for i: int in 8:

@@ -1,0 +1,109 @@
+{
+  "offers": {
+    "name": "undelivered letters", "style": "typed", "size": [0.21, 0.27],
+    "pages": [[
+      { "title": "BRANDISH & COLE", "center": true }, { "small": "Builders of Tall Buildings", "center": true }, { "line": true },
+      { "small": "March 1, 1927" },
+      { "text": "Dear Miss Merrow," },
+      { "text": "We have bought your block. We find we have not bought your house." },
+      { "text": "This must be an oversight. We enclose a check for $40,000 to correct it." },
+      { "text": "Yours in progress,\nE. Cole" }
+    ], [
+      { "title": "BRANDISH & COLE", "center": true }, { "small": "September 12, 1927", "center": true }, { "line": true },
+      { "text": "Dear Miss Merrow," },
+      { "text": "Thank you for returning the check. It was folded into a very good swan." },
+      { "text": "We now offer $90,000. We must point out that we have started building, and that you are in the middle." }
+    ], [
+      { "title": "BRANDISH & COLE", "center": true }, { "small": "June 4, 1928", "center": true }, { "line": true },
+      { "text": "Dear Miss Merrow," },
+      { "text": "We have built around you. We have put jacks under you. This morning you were on the fourteenth floor." },
+      { "text": "We offer $200,000 and any two floors you like, if you will come out and choose them." },
+      { "hand": "Mind the step. It is 160 feet.", "points": 46 }
+    ], [
+      { "title": "BRANDISH & COLE", "center": true }, { "small": "February 2, 1929", "center": true }, { "line": true },
+      { "text": "Dear Miss Merrow," },
+      { "text": "The men ask if you would stop waving. It unsettles the ones who know there is nobody at that window." },
+      { "text": "Mr. Brandish has retired to the seaside. He asks me to offer you the seaside." }
+    ], [
+      { "small": "October 30, 1929", "center": true }, { "line": true },
+      { "text": "Dear Miss Merrow," },
+      { "text": "You will have read the papers. We are no longer able to offer $200,000. We are able to offer $11 and a ladder." },
+      { "text": "The house is the only part of the building that is paid for." }
+    ], [
+      { "small": "August 20, 1930", "center": true }, { "line": true },
+      { "text": "Dear Adelaide," },
+      { "text": "You said you missed the moon. The men have hung you one. It runs off the site supply. The switch is by the notice board." },
+      { "text": "Please do not sell the house. We would not know what to stand the top on." },
+      { "hand": "Edwin", "points": 60 }
+    ]]
+  },
+  "site_notice": {
+    "name": "site notice", "style": "plain", "size": [0.3, 0.4], "paper": "d9d2bc", "accent": "8a2a1e",
+    "pages": [[
+      { "title": "SITE RULES", "center": true, "points": 70 }, { "line": true },
+      { "text": "1. Hats on.", "points": 38 },
+      { "text": "2. No whistling after dark. Something finishes the tune.", "points": 38 },
+      { "text": "3. The house is NOT part of the works. Knock first.", "points": 38 },
+      { "text": "4. If offered cake by the little girl, say thank you. Do not eat it. Do not say there is no little girl.", "points": 38 },
+      { "gap": 6 },
+      { "small": "Days since anybody resigned: 0" }
+    ]]
+  },
+  "count_notice": {
+    "name": "crew list", "style": "typed", "size": [0.21, 0.29],
+    "pages": [[
+      { "title": "CREW, FLOOR 66" }, { "line": true },
+      { "columns": [["Went in", "14"], ["Came out", "15"], ["Counted again", "15"], ["Lunches eaten", "14"]] },
+      { "gap": 12 },
+      { "hand": "Nobody will say which. All 15 are good workers. Leave it.", "points": 48 },
+      { "hand": "E.C.", "points": 48 }
+    ]]
+  },
+  "moon_notice": {
+    "name": "notice", "style": "plain", "size": [0.2, 0.13], "paper": "d9d2bc", "accent": "26304a",
+    "pages": [[{ "title": "MOON", "center": true, "points": 90 }, { "text": "Temporary. Do not leave off overnight. She notices.", "center": true, "points": 44 }]]
+  },
+  "milk": {
+    "name": "note to the milkman", "style": "note", "size": [0.11, 0.13], "paper": "ece4cc",
+    "pages": [[{ "gap": 40 }, { "hand": "No milk until further notice.", "points": 84 }, { "hand": "Cream on Fridays, for the cat. Do not ask which cat.", "points": 70 }, { "hand": "A.M.", "points": 70 }]]
+  },
+  "plot": {
+    "name": "marker", "style": "plaque", "size": [0.24, 0.16],
+    "pages": [[{ "title": "FAMILY PLOT", "center": true, "points": 80 }, { "text": "Depth: 4 inches. Below that, a tax office.", "center": true, "points": 50 }]]
+  },
+  "cards": {
+    "name": "calling cards", "style": "letter", "size": [0.12, 0.075],
+    "pages": [[
+      { "gap": 30 }, { "title": "Mrs. Horace Pell", "center": true, "points": 72 }, { "small": "At home Thursdays. At rest since 1888.", "center": true }
+    ], [
+      { "gap": 30 }, { "title": "Mr. E. Cole", "center": true, "points": 72 }, { "small": "Brandish & Cole, Builders", "center": true }, { "hand": "Called. You were in. You always are.", "center": true }
+    ], [
+      { "gap": 30 }, { "title": "J. Finch", "center": true, "points": 72 }, { "small": "Photographs of the living, the dead and the undecided", "center": true }
+    ], [
+      { "gap": 30 }, { "title": "Ivy", "center": true, "points": 96 }, { "hand": "Came to see about my order. No rush.", "center": true }
+    ], [
+      { "gap": 20 }, { "small": "(This one has your name on it, in a hand you know.)", "center": true }, { "hand": "Sorry I missed me.", "center": true, "points": 76 }
+    ]]
+  },
+  "gallery_card": {
+    "name": "hanging list", "style": "letter", "size": [0.2, 0.26],
+    "pages": [[
+      { "title": "The Family", "center": true }, { "small": "In the order they were hung", "center": true }, { "line": true },
+      { "text": "Visitors may look at the portraits. This is only fair." },
+      { "text": "Dust from the top down. Begin with Josiah. Never turn Aunt Prudence to the wall. It has been tried." },
+      { "hand": "The bust is of nobody in particular. Do not tell him.", "points": 48 }
+    ]]
+  },
+  "plans": {
+    "name": "builders' plan", "style": "blueprint", "size": [0.44, 0.32],
+    "pages": [[
+      { "title": "FLOORS 65 TO 68", "points": 54 }, { "line": true },
+      { "columns": [["Architect's drawing:", "offices"], ["As found:", "one house, clapboard, occupied"], ["As measured, May 3:", "20 rooms"], ["As measured, May 4:", "21 rooms"], ["As measured, May 5:", "please stop measuring"]], "points": 30 },
+      { "hand": "Plumb line will not hang straight here. It points at the front door.", "points": 40, "color": "f4e9b0" }
+    ]]
+  },
+  "hat_note": {
+    "name": "note in the hat", "style": "note", "size": [0.12, 0.12],
+    "pages": [[{ "gap": 20 }, { "hand": "Joe,", "points": 72 }, { "hand": "gone in to ask for the hammer back. If I am not out by five, I like it here.", "points": 62 }, { "hand": "Walt", "points": 62 }]]
+  }
+}

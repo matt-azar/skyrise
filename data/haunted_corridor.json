@@ -1,0 +1,11 @@
+{
+  "hours": [
+    { "id": "josiah", "name": "Josiah", "time": "5:10" },
+    { "id": "adelaide", "name": "Adelaide", "time": "11:59" },
+    { "id": "ambrose", "name": "Ambrose", "time": "2:47" },
+    { "id": "tansy", "name": "Mrs. Tansy", "time": "6:30" },
+    { "id": "pip", "name": "Pip", "time": "4:04" },
+    { "id": "odile", "name": "Mlle. Odile", "time": "10:15" },
+    { "id": "finch", "name": "Mr. Finch", "time": "8:00" }
+  ]
+}

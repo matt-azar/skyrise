@@ -5,6 +5,8 @@ extends Node3D
 signal ready_to_play
 
 const AUTOSAVE_SECONDS := 30.0
+const OPEN_AIR := preload("res://art/blue_hour.tres")
+const UNDERGROUND := preload("res://art/underground.tres")
 
 var playing := false
 
@@ -21,6 +23,7 @@ func _ready() -> void:
 	player.station_changed.connect(hud.set_using)
 	hud.quit_requested.connect(quit)
 	floors.floor_entered.connect(_on_floor_entered)
+	floors.coming.connect(_on_floor_coming) # Before its props, which may change the sky.
 	elevator.arrived.connect(func(_level: int) -> void: store())
 	player.frozen = true
 	await _start()
@@ -35,6 +38,8 @@ func _ready() -> void:
 		_add_tool("shots")
 	elif Args.has("bench"):
 		_add_tool("bench")
+	elif Args.has("rides"):
+		_add_tool("rides")
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if dev_mode():
@@ -73,11 +78,11 @@ func _physics_process(_delta: float) -> void:
 
 ## Writes the save. Automated runs that measure or photograph never do.
 func store() -> void:
-	if not playing or Args.has("shots") or Args.has("bench"):
+	if not playing or Args.has("shots") or Args.has("bench") or Args.has("rides"):
 		return
 	floors.capture()
 	var state := {}
-	if elevator.destination != 0 and floors.level == 0:
+	if elevator.destination != 0 and not floors.is_complete:
 		state = {"level": elevator.destination, "in_elevator": true} # Mid-ride.
 	else:
 		var at := player.global_position - Vector3.UP * Building.elevation(floors.level)
@@ -107,6 +112,9 @@ func _start() -> void:
 	var level := int(Args.value("level", str(int(saved.get("level", start.level)))))
 	if Building.stop_at(level).is_empty():
 		level = int(start.level)
+	if Args.has("warm"):
+		for stop: Dictionary in Building.stops():
+			FloorManager.compile(stop.floor)
 	var resumed := int(saved.get("level", 0)) == level
 	if not await floors.load_floor(level):
 		push_error("Cannot load level %d" % level)
@@ -122,6 +130,16 @@ func _start() -> void:
 		player.place(elevator.global_position + Vector3.UP * 0.02, PI, 0.0)
 		elevator.open_doors()
 	floors.announce()
+
+
+## Below the street there is no city to draw and no sky to light things.
+func _on_floor_coming() -> void:
+	city_is_visible(floors.level > 0)
+
+
+func city_is_visible(now: bool) -> void:
+	($City as Node3D).visible = now
+	($Sky as WorldEnvironment).environment = OPEN_AIR if now else UNDERGROUND
 
 
 func _on_floor_entered(level: int) -> void:

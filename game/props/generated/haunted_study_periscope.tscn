@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 4627d1c7682271efb9db05d6d1e48071 as 323f8c63623bd9e618ea16eeb29d4277
+
+[ext_resource type="Material" path="res://art/materials/haunted_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/haunted/study/periscope.gd" id="ext_2"]
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(8, 6)
+material = ExtResource("ext_1")
+add_uv2 = true
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.03
+radial_segments = 32
+rings = 0
+
+[node name="HauntedStudyPeriscope" type="StaticBody3D" unique_id=922980704]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.785, 0)
+mesh = SubResource("box_1")

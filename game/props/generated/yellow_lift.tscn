@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 8680f41304610adcf4e4b0b1d57d6517 as 490111e7995f44f3064ba4231eed6fd6
+
+[ext_resource type="Script" path="res://game/props/yellow/lift.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.4, 2.3, 0.05)
+
+[node name="YellowLift" type="StaticBody3D" unique_id=1963787231]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.03)
+shape = SubResource("box_1")

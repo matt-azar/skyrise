@@ -29,11 +29,10 @@ static func merge(parts: Array) -> ArrayMesh:
 			tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 			tools[material].set_material(material)
 		# Shapes differ in what they store, so keep only what all of them have.
-		var arrays := mesh.surface_get_arrays(0)
+		var arrays := Shapes.arrays_of(mesh)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 			arrays[extra] = null
-		var plain := ArrayMesh.new()
-		plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var plain := LooseMesh.of(arrays)
 		tools[material].append_from(plain, 0, made[1] as Transform3D)
 	var merged := ArrayMesh.new()
 	for material: Material in tools:

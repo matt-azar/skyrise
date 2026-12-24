@@ -21,7 +21,9 @@ func _ready() -> void:
 			var at := Transform3D(Basis(Vector3.UP, deg_to_rad(sin(row * 5.0 + i * 3.0) * 12.0)), Vector3(-1.54 + i * 0.44, SHELVES[row], 0.03))
 			add_piece(StringName("toy:%s_%d_%d" % [kind, row, i]), "Toy " + Characters.title(kind).trim_prefix("The ").to_lower(), at, Vector3(0.24, 0.3, 0.2),
 					_toy.bind(kind, row + i), "Wind up" if kind == "robot" else "Squeeze", _wind if kind == "robot" else _squeeze)
+			await FloorManager.breathe(self)
 	stack()
+	await FloorManager.breathe(self)
 	var kit := ModelKit.new()
 	for row: int in 3:
 		kit.box(Vector3(3.5, 0.045, 0.004), Vector3(0, SHELVES[row] - 0.014, 0.182), "#1a1526", 0.0015)

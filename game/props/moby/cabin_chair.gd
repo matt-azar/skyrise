@@ -26,7 +26,7 @@ func _ready() -> void:
 	timer.autostart = true
 	timer.timeout.connect(_wait)
 	add_child(timer)
-	_find_seat.call_deferred()
+	FloorManager.when_complete(_find_seat)
 
 
 func _find_seat() -> void:

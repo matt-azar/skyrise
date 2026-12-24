@@ -43,7 +43,7 @@ static func _rock(wide: float) -> Node3D:
 	var bumps := FastNoiseLite.new()
 	bumps.seed = 11
 	bumps.frequency = 1.1
-	var arrays := Shapes.sphere(Vector3.ONE, null, 14).surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(Shapes.sphere(Vector3.ONE, null, 14), 0)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var tools: Array[SurfaceTool] = []
 	for paint: String in ["#77757a r0.95", "#d8b85a r1"]:

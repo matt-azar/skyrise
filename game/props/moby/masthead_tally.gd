@@ -24,7 +24,7 @@ func _ready() -> void:
 	if ship != null:
 		ship.changed.connect(_show)
 		if ship.is_restored:
-			_show.call_deferred()
+			FloorManager.when_complete(_show)
 		else:
 			ship.restored.connect(_show)
 

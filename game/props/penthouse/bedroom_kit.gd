@@ -231,11 +231,10 @@ static func merge_parts(root: Node3D) -> void:
 				tools[material] = SurfaceTool.new()
 				tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
 				tools[material].set_material(material)
-			var arrays := one.mesh.surface_get_arrays(surface)
+			var arrays := Shapes.arrays_of(one.mesh, surface)
 			for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
 				arrays[extra] = null
-			var plain := ArrayMesh.new()
-			plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			var plain := LooseMesh.of(arrays)
 			tools[material].append_from(plain, 0, placed)
 		one.get_parent().remove_child(one)
 		one.free()

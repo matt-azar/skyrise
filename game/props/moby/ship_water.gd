@@ -48,7 +48,7 @@ func _ready() -> void:
 	watch.autostart = true
 	watch.timeout.connect(_maybe)
 	add_child(watch)
-	light_lamps.call_deferred()
+	FloorManager.when_complete(light_lamps)
 
 
 ## Tells the water which lamps burn, so that it can mirror them.

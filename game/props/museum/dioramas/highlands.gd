@@ -20,11 +20,13 @@ func _init() -> void:
 
 func _scene() -> void:
 	terrain(_ground, Blocks.material("museum_forest"))
+	await FloorManager.breathe(self)
 	piece("museum_rocks", "rock_moss_set_02_rock11", Vector3(-1.55, _ground(-1.55, -1.2) - 0.08, -1.25), 20, 0.62)
 	piece("museum_rocks", "rock_moss_set_02_rock08", Vector3(1.0, _ground(1.0, -0.7), -0.75), 130, 0.55)
 	piece("museum_rocks", "rock_moss_set_02_rock12", Vector3(0.35, _ground(0.35, -1.5) - 0.05, -1.55), 210, 0.4)
 	piece("museum_rocks", "rock_moss_set_02_rock10", Vector3(2.1, _ground(2.1, -1.3) - 0.05, -1.35), 60, 0.5)
 	piece("museum_stump", "tree_stump_01", Vector3(-0.75, _ground(-0.75, -0.75) + 0.03, -0.75), 40, 0.42)
+	await FloorManager.breathe(self)
 	piece("museum_branches", "dry_branches_medium_01_a", Vector3(0.35, _ground(0.35, -0.45) + 0.07, -0.42), 75, 0.8)
 	for spot: Array in [[-1.95, -0.6, "b", 0.95], [-1.15, -1.35, "c", 0.8], [1.55, -0.5, "b", 0.85], [1.85, -0.95, "a", 1.1], [-0.2, -1.15, "d", 0.9], [-1.4, -0.4, "a", 1.0], [0.75, -1.3, "c", 0.7]]:
 		piece("fern_02", "fern_02_" + spot[2], Vector3(spot[0], _ground(spot[0], spot[1]) + 0.01, spot[1]), spot[0] * 170.0, spot[3])
@@ -32,11 +34,13 @@ func _scene() -> void:
 	trunk([Vector3(-2.2, 0.05, -0.7), Vector3(-2.12, 1.5, -0.72), Vector3(-2.2, 3.2, -0.68)], 0.17, 0.13, bark)
 	trunk([Vector3(-2.14, 1.75, -0.7), Vector3(-1.75, 2.05, -0.6), Vector3(-1.35, 2.75, -0.5), Vector3(-1.2, 3.2, -0.4)], 0.05, 0.02, bark, 8)
 	trunk([Vector3(2.35, 0.05, -0.75), Vector3(2.2, 1.6, -0.8), Vector3(2.28, 3.2, -0.8)], 0.1, 0.07, bark)
+	await FloorManager.breathe(self)
 	grass(260, 0.24, "#8a8248", func(x: float, z: float) -> float:
 		return _ground(x, z) if _noise.get_noise_2d(x * 3.0, z * 3.0) > -0.05 else NAN)
 	hidden_lamp(Vector3(0.9, 3.1, -0.3), "#ffc488", 2.2)
 	hidden_lamp(Vector3(-1.3, 3.1, -0.3), "#ffb070", 1.8)
 	hidden_lamp(Vector3(0.2, 1.5, -1.8), "#ffb060", 0.7, 2.2)
+	await FloorManager.breathe(self)
 	_make_geese()
 
 

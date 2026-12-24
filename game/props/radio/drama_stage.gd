@@ -83,7 +83,7 @@ func _ready() -> void:
 		if mode == Mode.PLAYING:
 			_page.update_script(show))
 	show.ended.connect(_on_curtain)
-	_choose.call_deferred(chosen)
+	FloorManager.when_complete(_choose.bind(chosen))
 	set_process(false)
 
 
@@ -101,8 +101,8 @@ func restore(state: Variant) -> void:
 	best = state.get("best", {})
 	_extra_told = bool(state.get("extra", false))
 	_desk = state.get("desk", {}) # The game closed in the middle of a play.
-	_give_back_desk.call_deferred()
-	_choose.call_deferred(chosen)
+	FloorManager.when_complete(_give_back_desk)
+	FloorManager.when_complete(_choose.bind(chosen))
 
 
 func set_on_air(now: bool) -> void:

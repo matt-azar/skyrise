@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a5f2bf74d0e7f6dc0ff5c64ac5c4948b as 321f77dd98b3b7f2e4f3ec9f334f602b
+
+[ext_resource type="Script" path="res://game/props/yellow/kit.gd" id="ext_1"]
+
+[node name="YellowKit" type="StaticBody3D" unique_id=645184984]
+script = ExtResource("ext_1")

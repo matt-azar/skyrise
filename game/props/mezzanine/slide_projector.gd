@@ -98,7 +98,7 @@ func _switch(now: bool) -> void:
 	_spill.visible = now
 	_picture.visible = now
 	if now:
-		_fan.play.call_deferred()
+		FloorManager.when_complete(_fan.play)
 		_show_slide()
 	else:
 		_fan.stop()

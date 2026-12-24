@@ -1,0 +1,56 @@
+[gd_scene format=3]
+; built from 9f928f7f25a812406cf301f6d8c3ebc2 as db68043c1c794f0b108ea46ca7deae04
+
+[ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/deep_brick.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(103, 120)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(9.599999, 0.94, 0.34)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(9.599999, 0.94, 0.34)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(104, 105)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(9.599999, 0.16, 0.42)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(9.599999, 0.16, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="paint_0f5ba97bdb"]
+resource_name = "#20261f r0.35"
+albedo_color = Color(0.1254902, 0.14901961, 0.12156863, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(100, 104)
+material = SubResource("paint_0f5ba97bdb")
+add_uv2 = true
+size = Vector3(9.599999, 0.13, 0.012)
+
+[node name="DeepQuay960" type="StaticBody3D" unique_id=523857777]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, -0.17)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, -0.17)
+shape = SubResource("box_4")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -0.17)
+mesh = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -0.17)
+shape = SubResource("box_5")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.405, 0.004)
+mesh = SubResource("box_3")

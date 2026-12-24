@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a0bc95ea9a0324796ef91242c7110499 as 43717c75b9c452cc99caf3a8f85bc4e4
+
+[ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
+
+[node name="SuburbTap" type="StaticBody3D" unique_id=1124753100]
+script = ExtResource("ext_1")

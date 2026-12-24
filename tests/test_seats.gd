@@ -62,6 +62,8 @@ func test_every_seat_has_room(part: String) -> void:
 		query.transform = Transform3D(Basis.IDENTITY, seat.eye())
 		query.collision_mask = 1
 		var hits := game.get_world_3d().direct_space_state.intersect_shape(query)
+		# A car is solid to walk into, but there is room inside it.
+		hits = hits.filter(func(hit: Dictionary) -> bool: return not (hit.collider as Node).is_in_group(&"hollow"))
 		check(hits.is_empty(), "%s: %s has its head in %s" % [part, seat.get_path(),
 				"" if hits.is_empty() else str(hits[0].collider)])
 		check(not seat.is_processing() and not seat.is_physics_processing(), "an empty seat is doing work")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2f8d26e023e90392d53f9842f7b7bdca as 7077190a773bdb45a8034837a53bb423
+
+[ext_resource type="Script" path="res://game/props/basement/deep/map.gd" id="ext_1"]
+
+[node name="DeepMap" type="StaticBody3D" unique_id=1094513648]
+script = ExtResource("ext_1")

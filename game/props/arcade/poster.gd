@@ -45,4 +45,4 @@ static func _frame(size: Vector2) -> ArrayMesh:
 static func _bar(tool: SurfaceTool, size: Vector3, at: Vector3) -> void:
 	var box := BoxMesh.new()
 	box.size = size
-	tool.append_from(box, 0, Transform3D(Basis.IDENTITY, at))
+	tool.append_from(Shapes.loose(box), 0, Transform3D(Basis.IDENTITY, at))

@@ -27,6 +27,7 @@ func _ready() -> void:
 		kit.finish(figure, 16.0)
 		_figures[id] = figure
 		handle("Touch %s" % Characters.title(id).replace("The ", "the "), Vector3(0.17, 0.22, 0.13), SPOTS[i] + Vector3(0, 0.12, 0), _touch.bind(id))
+		await FloorManager.breathe(self)
 	_skyline(stands)
 	stands.finish(self)
 	_lamp = lamp(SPOTS[4] + Vector3(0, 0.17, 0.09), Color("ffc866"), 0.25, 1.0)

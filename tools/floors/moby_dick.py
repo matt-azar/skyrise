@@ -136,7 +136,9 @@ for path in sorted(HERE.glob("moby_*.py")):
     area = path.stem.removeprefix("moby_")
     if area in ("kit", "dick"):
         continue
+    sys.path.insert(0, str(HERE)) # Other folders have files of the same names, and an area may have put one first.
     module = importlib.import_module(path.stem)
+    assert Path(module.__file__) == path, f"{module.__file__} hides {path.name}"
     kits[area] = module.PROPS
     for kind in module.PROPS:
         assert kind.startswith(f"moby_{area}_"), f"{path.name}: prop {kind} must start with moby_{area}_"
@@ -158,3 +160,11 @@ path.write_text(text)
 wfloor(FLOOR, 5.6, *([{**q, "height": q.get("height", CEILING[q.get("storey", 0)] if key == "rooms" else 3.9 if q.get("storey") == BELOW else CEILING[q.get("storey", 0)])} for q in parts.pop(key)] for key in ("rooms", "walls")),
        parts.pop("props"), parts.pop("lights"), **parts)
 views(shots, "moby_")
+
+path = R / "data/views.json"
+text = path.read_text()
+if f'"name": "{FLOOR}"' not in text: # For scripts/bench
+    route = [[0, 12.07, 2.6, 180], [-8.2, 12.07, 2.8, 200], [-8.2, 12.07, 7.0, 270], [-1.5, 12.07, 12.4, 90], [-14.5, 12.07, 9.4, 270], [0, 16.27, 2.6, 180], [15, 16.27, -6, 20],
+             [0, 7.67, 2.6, 180], [15.5, 7.67, 9, 60], [-16, 7.67, 7.5, 160], [0, 7.67, -10, 90], [0, 1.67, 2.6, 180], [-14, 1.67, -1, 0], [0, 1.67, -10, 90]]
+    text = text.replace('"routes": [\n', '"routes": [\n    ' + json.dumps({"name": FLOOR, "level": 53, "seconds": 28, "path": route}) + ",\n", 1)
+    path.write_text(text)

@@ -24,6 +24,7 @@ func _ready() -> void:
 		_hinges.append(hinge)
 		_handles.append(handle("", Vector3(DOOR.x, DOOR.y, 0.05), Vector3(DOOR.x / 2.0, DOOR.y / 2.0, 0.01), _use.bind(i), hinge))
 		_show(i)
+		await FloorManager.breathe(self)
 
 
 func capture() -> Variant:

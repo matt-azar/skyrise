@@ -48,7 +48,7 @@ func _ready() -> void:
 	_glass.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	_glow = glow
 	_keep()
-	_connect.call_deferred()
+	FloorManager.when_complete(_connect)
 
 
 func _connect() -> void:

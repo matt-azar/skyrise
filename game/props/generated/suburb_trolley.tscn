@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a69c6152d17a64e2cc9c31a0fc3d21fc as 71f1548d005e06d8229dd07822a28923
+
+[ext_resource type="Script" path="res://game/props/suburb/trolley.gd" id="ext_1"]
+
+[node name="SuburbTrolley" type="StaticBody3D" unique_id=323457234]
+script = ExtResource("ext_1")

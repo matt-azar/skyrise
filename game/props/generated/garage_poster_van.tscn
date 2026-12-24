@@ -1,0 +1,20 @@
+[gd_scene format=3]
+; built from bcbe381d4e8c571bde74b593d0dd7c54 as a8fe2923b302088a9be681f568bc3b6c
+
+[ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://game/props/basement/garage/poster_van.tscn" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(10, 31)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.68, 0.96, 0.015)
+
+[node name="GaragePosterVan" type="StaticBody3D" unique_id=1585807517]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0.008)
+mesh = SubResource("box_1")
+
+[node name="PosterVan" parent="." unique_id=567605508 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0.018)

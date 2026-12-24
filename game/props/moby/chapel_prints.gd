@@ -42,7 +42,7 @@ func _ready() -> void:
 	_wait.wait_time = 1.0
 	_wait.timeout.connect(_leave)
 	add_child(_wait)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 58b0df5c918d42c50130b33b7e5ea72c as b585b81ddd1b177f71a2036b22b3b499
+
+[ext_resource type="Script" path="res://game/props/haunted/sleep/hatbox.gd" id="ext_1"]
+
+[node name="HauntedSleepHatboxes" type="StaticBody3D" unique_id=1920886996]
+script = ExtResource("ext_1")

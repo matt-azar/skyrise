@@ -1,15 +1,70 @@
 #!/usr/bin/env bash
 # Flies the fixed routes in data/views.json and records frame times and
 # graphics memory. Close other heavy programs first.
+#   scripts/bench --rides 22 80,1  Rides the elevator from the lobby instead, starting
+#                                  the game again for each argument, and reports the
+#                                  length and longest frame of each ride. Also takes
+#                                  "all". SKYRISE_HEADLESS=1 needs no graphics card.
+#                                  SKYRISE_AT_ONCE=1 changes floors in one frame instead.
+#   scripts/bench --loads          Rides to every floor and lists in data/loads.json what
+#                                  its props load as they come in, and in data/looks.tres
+#                                  the kinds of materials they make, so that the elevator
+#                                  can have both ready. Run it after adding props that
+#                                  load models, pictures or sounds in code.
 #   scripts/bench [FILE]    FILE defaults to out/bench.json
 #   scripts/bench --route=hotel [FILE]    Only the routes with that in their name
 #   scripts/bench --route=hotel --scripts Also lists the props whose scripts take longest
+#   scripts/bench --graphics=low  As that choice in the pause menu runs
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 import_project
+if [[ "${1:-}" == --loads ]]; then
+	mkdir -p "$root/out" && touch "$root/out/.gdignore"
+	rm -f "$root/data/looks.tres"
+	for level in -9 -7 -6 -5 -3 -2 1 4 6 8 10 12 13 14 18 21 22 26 30 35 40 42 45 52 58 65 70 72 74 80; do
+		# The lobby is loaded from the start, so it is reached from somewhere else.
+		timeout 300 "$godot" --headless --verbose --path "$root" -- --new --rides="$([[ $level != 1 ]] || echo 4,)$level" --loads 2>&1
+	done | awk '
+		/^added / { adding = 1 }
+		/^ride / {
+			adding = 0
+			match($0, /"floor":"[^"]*"/)
+			name = substr($0, RSTART + 9, RLENGTH - 10)
+			if (!(name in floors)) { floors[name] = 1; order[++many] = name }
+			for (i = 1; i <= count; i++) if (!((name, found[i]) in seen)) {
+				seen[name, found[i]] = 1
+				lists[name] = lists[name] (lists[name] == "" ? "" : ",") "\n    \"" found[i] "\""
+			}
+			count = 0
+		}
+		# Footsteps belong to the player. Godot finds imported files by itself.
+		adding && /^Loading resource: res:\/\// && !/res:\/\/\.godot|res:\/\/art\/sounds\/step_|looks\.tres/ { found[++count] = $3 }
+		END {
+			printf "{"
+			for (i = 1; i <= many; i++) printf "%s\n  \"%s\": [%s\n  ]", (i > 1 ? "," : ""), order[i], lists[order[i]]
+			print "\n}"
+		}' >"$root/out/loads.json"
+	mv "$root/out/loads.json" "$root/data/loads.json"
+	exit
+fi
+if [[ "${1:-}" == --rides ]]; then
+	shift
+	[[ "${1:-all}" != all ]] || set -- -9 -7 -6 -5 -3 -2 4 6 8 10 12 13 14 18 21 22 26 30 35 40 42 45 52 58 65 70 72 74 80 4,1
+	for levels in "$@"; do
+		run=("$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"})
+		if [[ -n "${SKYRISE_HEADLESS:-}" ]]; then
+			run=("$godot" --headless --path "$root")
+		else
+			run=("$root/scripts/offscreen" "${run[@]}")
+		fi
+		echo "load average $(cut -d' ' -f1 /proc/loadavg)"
+		"${run[@]}" -- --new --rides="$levels" ${SKYRISE_PIECES:+--pieces} ${SKYRISE_WARM:+--warm} ${SKYRISE_AT_ONCE:+--at-once} | grep -E '^ride|ERROR|WARNING|^   ' || true
+	done
+	exit
+fi
 route=()
-while [[ "${1:-}" == --route=* || "${1:-}" == --scripts ]]; do
+while [[ "${1:-}" == --route=* || "${1:-}" == --graphics=* || "${1:-}" == --scripts ]]; do
 	route+=("$1")
 	shift
 done

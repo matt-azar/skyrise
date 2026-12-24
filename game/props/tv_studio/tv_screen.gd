@@ -46,7 +46,7 @@ func _ready() -> void:
 	net.add_screen(self)
 	net.program_changed.connect(_connect_picture)
 	net.preview_changed.connect(_connect_picture)
-	_connect_picture.call_deferred()
+	FloorManager.when_complete(_connect_picture)
 
 
 func _exit_tree() -> void:

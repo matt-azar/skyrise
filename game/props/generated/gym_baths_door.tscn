@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7b949fbf6ff7a31518c0f644f15fc660 as d00f024282f4aea0ac9c37be7b187fcd
+
+[ext_resource type="Script" path="res://game/props/gym/baths_door.gd" id="ext_1"]
+
+[node name="GymBathsDoor" type="StaticBody3D" unique_id=1032419207]
+script = ExtResource("ext_1")

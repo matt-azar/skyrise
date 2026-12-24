@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2d57a2d6d441c76cbb8f125ab8ddeefd as 0e94919880f5d99117a2faed3fcd267b
+
+[ext_resource type="Script" path="res://game/props/yellow/clipboard.gd" id="ext_1"]
+
+[node name="YellowClipboard" type="StaticBody3D" unique_id=1040239552]
+script = ExtResource("ext_1")

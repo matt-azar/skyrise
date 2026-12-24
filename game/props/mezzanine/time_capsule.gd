@@ -60,7 +60,7 @@ func capture() -> Variant:
 func restore(state: Variant) -> void:
 	_swing(bool(state), true)
 	if is_open:
-		_take_picture.call_deferred()
+		FloorManager.when_complete(_take_picture)
 
 
 func _swing(now: bool, instant := false) -> void:

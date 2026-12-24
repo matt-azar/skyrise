@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 901e335485d4cc375b8c25af8d976297 as 851207cd1f0a6c0c4e9a296912ff854e
+
+[ext_resource type="Material" path="res://art/materials/garage_puddle.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(50, 32)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.6, 0.0019999999, 2)
+
+[node name="GaragePuddle" type="StaticBody3D" unique_id=993667833]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0050000004, 0)
+mesh = SubResource("box_1")

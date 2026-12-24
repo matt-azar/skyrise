@@ -53,11 +53,16 @@ func _ready() -> void:
 	_bumps.seed = 12
 	_bumps.frequency = 4.2
 	_bumps.fractal_octaves = 3
-	_make_country()
-	_make_house()
+	await _make_country()
+	await FloorManager.breathe(self)
+	await _make_house()
+	await FloorManager.breathe(self)
 	_make_glass()
+	await FloorManager.breathe(self)
 	_make_works()
+	await FloorManager.breathe(self)
 	_coat = _make_coat()
+	await FloorManager.breathe(self)
 	_station = station("Look into the glass case", "[Mouse]  Look     [W] [S]  Closer and farther     [A] [D]  Move along     [E]  Turn the crank",
 			Vector3(0.8, 0.6, 0.06), Vector3(0, 1.06, 0.31), Vector3(0, 1.1, 0.86), Vector3(0, 0.87, 0))
 	_station.wants_mouse = false
@@ -70,7 +75,7 @@ func _ready() -> void:
 		_wanted_field = 50.0
 		set_process(true))
 	_patter = loop("loop_greenhouse_tiny_rain", Vector3(0, 1.0, 0), -60.0, 6.0)
-	_hang.call_deferred()
+	FloorManager.when_complete(_hang)
 	_settle()
 
 
@@ -230,6 +235,7 @@ func _make_country() -> void:
 		var paint := Color("3f5f2a").lerp(Color("66803a"), clampf(spot + 0.3, 0.0, 1.0)).lerp(Color("2c4626"), clampf(-spot * 1.6, 0.0, 1.0))
 		paint = paint.lerp(Color("6b665a"), smoothstep(0.75, 0.5, normal.y))
 		return paint.lerp(Color("b3a88e"), smoothstep(0.02, 0.012, _from_road(place) + spot * 0.006)), _ground), Vector3.ZERO)
+	await FloorManager.breathe(self)
 	var pool := cylinder(0.075, 0.002, Vector3(-0.2, SOIL + 0.0085, 0.17), "#1d2f2e r0.04 m0.3")
 	pool.scale = Vector3(1.3, 1.0, 0.72)
 	var plants := Flora.new(21)
@@ -238,6 +244,7 @@ func _make_country() -> void:
 		if _from_road(place) < 0.035 or place.distance_to(HOUSE) < 0.125 or (absf(place.x) < 0.12 and place.y > -0.14) or POSTS.any(func(post: Array) -> bool: return place.distance_to(post[0]) < 0.045):
 			continue
 		_pine(plants, Vector3(place.x, ground_at(place), place.y), plants.random.randf_range(0.055, 0.11))
+		await FloorManager.breathe(self)
 	for i: int in 90: # Ferns and grass.
 		var place := Vector2(plants.random.randf_range(-0.4, 0.4), plants.random.randf_range(-0.25, 0.26))
 		if _from_road(place) < 0.022 or place.distance_to(HOUSE) < 0.11 or ((place - Vector2(-0.2, 0.17)) * Vector2(0.75, 1.3)).length() < 0.07:
@@ -247,6 +254,7 @@ func _make_country() -> void:
 		var green := plants.shade(Color("5d8436") if i % 3 > 0 else Color("7f9a45"), 0.15)
 		for blade: int in 5:
 			plants.leaf(Flora.aim(at, blade * 137.5, plants.vary(58.0, 16.0)), tall, tall * (0.16 if i % 3 > 0 else 0.3), 60.0, green, Color(0, 0, 0, 0), [0.7, 1.0, 0.0], 10.0, 0.0)
+		await FloorManager.breathe(self)
 	for i: int in 9: # Toadstools by the pool.
 		var place := Vector2(-0.3, 0.1) + Vector2(plants.random.randf_range(-0.06, 0.06), plants.random.randf_range(-0.04, 0.04))
 		var at := Vector3(place.x, ground_at(place), place.y)
@@ -254,12 +262,14 @@ func _make_country() -> void:
 		plants.stem([at, at + Vector3.UP * tall], 0.0012, 0.001, Color("e6dfca"), 5)
 		plants.blob(at + Vector3.UP * tall, Vector3(0.0042, 0.0026, 0.0042), Color("b4552f"), 4, 7)
 	part(plants.mesh(_ground), Vector3.ZERO).visibility_range_end = SEEN_FROM
+	await FloorManager.breathe(self)
 	for rock: Array in [[Vector2(-0.09, 0.19), 0.028, 3], [Vector2(-0.055, 0.215), 0.014, 5], [Vector2(0.33, 0.06), 0.032, 6], [Vector2(-0.34, 0.02), 0.024, 9]]:
 		var place: Vector2 = rock[0]
 		var size: float = rock[1]
 		var stone := StudyKit.stone(Vector3(size, size * 0.9, size * 0.8), rock[2], Color("77766c"), Color("4a622c"), 0.35, 10, 14)
 		stone.surface_set_material(0, _ground)
 		part(stone, Vector3(place.x, ground_at(place), place.y))
+		await FloorManager.breathe(self)
 
 
 func _pine(plants: Flora, at: Vector3, tall: float) -> void:
@@ -315,6 +325,7 @@ func _make_house() -> void:
 		frame.bar(case_at + Vector3(-0.006, 0.0095 if z == 0.0 else 0.0065, z), case_at + Vector3(0.006, 0.0095 if z == 0.0 else 0.0065, z), 0.0004, "#3f6b5c r0.45 m0.35")
 	frame.box(Vector3(0.0115, 0.0008, 0.0075), case_at + Vector3.UP * 0.0019, "#4a6a2a r0.95")
 	part(frame.finish(), Vector3.ZERO, house).visibility_range_end = SEEN_FROM
+	await FloorManager.breathe(self)
 	# Made large and shrunk, since meshes this small would lose their triangles.
 	ball(0.1, case_at + Vector3(0.0014, 0.0034, 0.0006), "#fff0c8 g6", house).scale = Vector3.ONE * 0.0065
 	var plants := Flora.new(4)
@@ -327,6 +338,7 @@ func _make_house() -> void:
 	for i: int in 26:
 		plants.leaf(Flora.aim(Vector3(-0.036, plants.vary(0.047, 0.008), 0.005), i * 137.5, plants.vary(20.0, 40.0)), plants.vary(0.014, 0.004), 0.005, 45.0, plants.shade(Color("4c7a3a"), 0.2), Color(0, 0, 0, 0), [0.5, 1.0, 0.0], 10.0, 0.0)
 	part(plants.mesh(Flora.material(0.2, 0.35, 0.0)), Vector3.ZERO, house)
+	await FloorManager.breathe(self)
 	var panes := StudyKit.Weld.new()
 	const WARM := "#ffd9a0 g0.3 a0.09"
 	for z: float in [-1.0, 1.0]:

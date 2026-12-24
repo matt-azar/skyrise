@@ -36,7 +36,7 @@ func _ready() -> void:
 		_light = lamp(wick + Vector3(0, 0.12, 0.05), Color("ffb870"), light, reach)
 	_handle = handle("", Vector3(0.2, 0.34, 0.2), wick - Vector3(0, 0.06, 0), func(_player: Player) -> void: set_lit(not lit, true))
 	set_lit(lit)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func _listen() -> void:

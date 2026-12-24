@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d6411e0a27e095cff6ad802c72faaf79 as 7c869b263ba3b1033025e6a012ce2437
+
+[ext_resource type="Script" path="res://game/props/basement/deep/bell.gd" id="ext_1"]
+
+[node name="DeepBell" type="StaticBody3D" unique_id=1758821041]
+script = ExtResource("ext_1")

@@ -71,6 +71,7 @@ func _build() -> void:
 			cylinder(0.28, 0.095, Vector3.ZERO, "#cdbb94 r0.8", _moving).rotation.x = PI / 2.0
 		"foley_gong":
 			lathe([Vector2(0, 0.02), Vector2(0.08, 0.025), Vector2(0.1, 0.0), Vector2(0.33, 0.0), Vector2(0.36, -0.05)], Vector3.ZERO, "brass", _moving).rotation.x = PI / 2.0
+			lathe([Vector2(0.36, -0.05), Vector2(0.33, 0.0), Vector2(0.1, 0.0), Vector2(0.08, 0.025), Vector2(0, 0.02)], Vector3.ZERO, "brass", _moving).rotation.x = PI / 2.0
 		"foley_hooves":
 			for x: float in [-0.09, 0.09]:
 				lathe([Vector2(0.075, 0), Vector2(0.078, 0.02), Vector2(0.06, 0.055), Vector2(0.03, 0.072), Vector2(0, 0.076)], Vector3(x, 0, 0), "#4a3020 r0.9", _moving)
@@ -102,3 +103,4 @@ func _build() -> void:
 			box(Vector3(0.012, 0.012, 0.3), Vector3(0, 0.012, 0.03), "metal_dark", _moving)
 		"foley_bowed":
 			lathe([Vector2(0, 0.03), Vector2(0.05, 0.03), Vector2(0.09, 0.008), Vector2(0.23, 0.0)], Vector3.ZERO, "brass", _moving)
+			lathe([Vector2(0.23, 0.0), Vector2(0.09, 0.008), Vector2(0.05, 0.03), Vector2(0, 0.03)], Vector3.ZERO, "brass", _moving)

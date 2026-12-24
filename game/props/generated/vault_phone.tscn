@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5aab40eef76781b08fcfa89c226589ce as 6807da07ef244e33b8f7ab4c1c99cdca
+
+[ext_resource type="Script" path="res://game/props/basement/vault/phone.gd" id="ext_1"]
+
+[node name="VaultPhone" type="StaticBody3D" unique_id=1849920762]
+script = ExtResource("ext_1")

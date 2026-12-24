@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d4527aded497eb75f4547c46a106859d as 6bd6a61f7e05170a2fb0394e2f57fdcc
+
+[ext_resource type="Script" path="res://game/props/basement/freight/pallet.gd" id="ext_1"]
+
+[node name="FreightPallet" type="StaticBody3D" unique_id=794709311]
+script = ExtResource("ext_1")
