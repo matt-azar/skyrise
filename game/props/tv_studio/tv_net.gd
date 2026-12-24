@@ -228,8 +228,19 @@ func take(seconds := 1.0, style := 0) -> void:
 		return
 	(_mixer.material as ShaderMaterial).set_shader_parameter(&"style", style)
 	_tween = create_tween()
-	_tween.tween_method(_set_mixing, 0.0, 1.0, seconds)
+	_tween.tween_method(_set_mixing, mixing, 1.0, seconds * (1.0 - mixing))
 	_tween.tween_callback(cut)
+
+
+## Holds a mix part way, from 0 to 1, as a lever does. At 1 it is finished.
+func mix_by_hand(amount: float, style := 0) -> void:
+	if _tween != null:
+		_tween.kill()
+	(_mixer.material as ShaderMaterial).set_shader_parameter(&"style", style)
+	if amount >= 1.0:
+		cut()
+	else:
+		_set_mixing(maxf(amount, 0.0))
 
 
 func go_live(live: bool) -> void:
