@@ -7,7 +7,7 @@
 Standing 1.5 m from a wall at 1080p, a meter of it covers about 470 dots of the screen.
 So a surface gets at most 512 dots a meter, and a model, which may be small, 1024. Bumps
 and roughness get half that where it hardly changes them, as on marble, but not on rough
-stone, which would go soft. Three kinds of texture can be judged without a person:
+stone, which would go soft. Metal models keep both whole: their shine shows every dot. Three kinds of texture can be judged without a person:
 
   materials   Those laid out in meters (uv1_world_triplanar) say how large a tile is.
   models      Those in art/models show how much of the texture covers how much of the thing.
@@ -31,11 +31,12 @@ HELD = 1024  # For models, which can be looked at from half a meter
 RELIEF = 256  # Only for bumps and roughness as smooth as SMOOTH
 SMOOTH = 4.0  # Change from halving, of 255
 SMALLEST = 128
+METAL = 0.25  # A model with more of its surface metal than this is a metal one
 RELIEF_NAME = re.compile(r"normal|nor_gl|(^|_)(arm|rough|roughness|metal|metallic|metalness|ao|orm|occlusion)", re.I)
-WEAVE = "Its weave turns to stripes when halved"
+WEAVE = "Its weave or pile turns coarse or striped when halved"
 KEEP: dict[str, str] = {f"art/textures/{name}.jpg": WEAVE for name in (
 	"freight_canvas/color", "freight_canvas/normal", "pent_velvet/color", "pent_velvet/normal",
-	"pent_velvet/arm")}
+	"pent_velvet/arm", "hotel_velvet/color", "hotel_velvet/normal", "hotel_velvet/arm")}
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -125,6 +126,17 @@ def needs_of_models() -> dict[str, float]:
 	return needs
 
 
+def is_metal(name: str) -> bool:
+	"""Whether this is the bumps or shine of a metal model, going by the map beside it."""
+	if not name.startswith("art/models/"):
+		return False
+	path = ROOT / name
+	shine = path.with_name(re.sub(r"_nor_gl_", "_arm_", path.name))
+	if not re.search(r"_arm_", shine.name) or not shine.exists():
+		return False
+	return float(numpy.asarray(Image.open(shine).convert("RGB"))[:, :, 2].mean()) / 255 > METAL
+
+
 def loss(picture: Image.Image, size: int) -> tuple[float, float, float]:
 	"""How much halving it from this size changes: usually, and at the worst 1% and 0.1%."""
 	picture = picture.convert("RGBA" if "A" in picture.getbands() or "transparency" in picture.info else "RGB")
@@ -149,9 +161,12 @@ def main() -> int:
 			continue
 		picture = Image.open(ROOT / name)
 		full = max(picture.size)
-		size = limit_for(full, needs[name]) if name in needs else full
+		metal = is_metal(name)
+		size = limit_for(full, needs[name]) if name in needs and not metal else full
 		relief = name in needs and RELIEF_NAME.search(Path(name).stem)
-		if relief and size / 2 >= needs[name] * RELIEF / COLOR * 0.999 and size / 2 >= SMALLEST and loss(picture, size)[0] <= SMOOTH:
+		if metal:
+			pass
+		elif relief and size / 2 >= needs[name] * RELIEF / COLOR * 0.999 and size / 2 >= SMALLEST and loss(picture, size)[0] <= SMOOTH:
 			size //= 2
 		elif size == full and full >= 512 and min(picture.size) >= 256:
 			usual, bad, worst = loss(picture, full)
