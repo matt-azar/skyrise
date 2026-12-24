@@ -39,6 +39,13 @@ func test_security_wall_shows_every_camera() -> void:
 	equal(shown.size(), net.cameras.size(), "cameras with a screen")
 	await wait_until(func() -> bool: return net.is_loaded, 60.0, "the stills")
 	check(net.still(net.index_of("office/kitchen")) != null, "the office kitchen has no still")
+	# These are unpacked in the background once the small ones have come.
+	var props := game.floors.floor_root.get_node(^"Generated/Props")
+	var glasses: Array[MeshInstance3D] = props.get_node(^"WardenScreens").get(&"_stills")
+	await wait_until(func() -> bool: return glasses.all(func(glass: MeshInstance3D) -> bool:
+		return ((glass.mesh as QuadMesh).material as StandardMaterial3D).albedo_texture != null), 10.0, "the warden's pictures")
+	await wait_until(func() -> bool:
+		return props.get_node(^"EyeLine").find_children("Paper", "MeshInstance3D", true, false).size() == 5, 10.0, "five prints on the line")
 	# Stand in the first cell with cameras and watch them.
 	var cell: Dictionary = net.cells.filter(func(each: Dictionary) -> bool: return int(each.count) > 1)[0]
 	var place := net.place_of(cell)
@@ -81,7 +88,7 @@ func test_security_floors_share_cells_when_the_wall_is_full() -> void:
 		if floors <= 88:
 			equal(groups.size(), floors, "cells while there is room")
 	var full: Array[Dictionary] = []
-	for i: int in 792 - 11: # Too many for neighbors to pair up.
+	for i: int in 88 * SecurityNet.SCREENS - 11: # Too many for neighbors to pair up.
 		full.append({"floor": "floor_%d" % (i / 7)})
 	check(SecurityNet.share(full, 88).size() <= 88, "a full wall leaves cameras out")
 	var office := {"floor": "office", "level": 30}
