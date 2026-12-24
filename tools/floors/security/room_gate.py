@@ -38,7 +38,7 @@ cx,cyaw=3.4,-90
 def top(id,kind,lx,lz,turn=0,y=1.085,**k): # On the counter: +x is the visitor's right, +z their side
     return P("gate_"+id,kind,cx-lz,lx,cyaw+turn,y=y,**k)
 PLACES=[*[G1(f"dado_{i}",".dado",i) for i in range(12) if i not in (3,9)],G1("buckets",".buckets",4),G1("pigeonholes",".pigeonholes",10,.1,y=-.37),G1("scale",".scale",2,.35,.25),
- G1("slogan_south","document",3,0,.012,2.86,text="security_gate/slogan",standing=True,fixed=True),G1("slogan_north","document",9,0,.012,2.86,text="security_gate/slogan",standing=True,fixed=True),
+ G1("slogan_south","sec_workshop_sign",3,0,.012,3.06,text="SOMEBODY IS LOOKING AFTER YOU.",width=1.5,height=.4,letters=.085),G1("slogan_north","sec_workshop_sign",9,0,.012,3.06,text="SOMEBODY IS LOOKING AFTER YOU.",width=1.5,height=.4,letters=.085),
  P("gate_counter","sec_gate_counter",cx,0,cyaw),P("gate_stool","sec_gate_stool",4.3,.35,-90),top("book","sec_gate_book",.05,.03),top("intercom","sec_gate_intercom",-.62,.0),top("desk_bell","desk_bell",.72,.12),
  top("post","document",.6,-.14,186,text="security_gate/post"),top("counter_lamp","office80_banker_lamp",-.93,-.12,20),
  G1("keys",".keys",1),G1("keys_notice","document",1,0,.012,.92,text="security_gate/keys",standing=True,fixed=True),G1("phone",".phone",11,.1),G1("heater",".heater",0,-1.0,.25),

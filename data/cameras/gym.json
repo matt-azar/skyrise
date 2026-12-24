@@ -11,7 +11,7 @@
     {"id": "pump_room", "name": "Pump room", "at": [19.55, 3.75, 14.55], "aim": [14.0, 1.1, 9.6]},
     {"id": "s1_training_floor", "name": "Training floor", "storey": 1, "at": [-7.55, 3.75, 14.55], "aim": [0.0, 1.1, 8.15]},
     {"id": "s1_court", "name": "Basketball court", "storey": 1, "at": [-8.45, 3.75, -14.55], "aim": [-14.0, 1.1, 0.0]},
-    {"id": "s1_natatorium", "name": "Swimming pool", "storey": 1, "at": [8.45, 3.75, -14.55], "aim": [14.0, 1.1, 0.0]},
+    {"id": "s1_natatorium", "name": "Swimming pool", "storey": 1, "at": [19.55, 3.75, 14.55], "aim": [14.0, 1.1, 0.0]},
     {"id": "s1_hall", "name": "Upper hall", "storey": 1, "at": [-7.55, 3.75, -14.55], "aim": [0.0, 1.1, -10.0]},
     {"id": "s2_cardio", "name": "Cardio deck", "storey": 2, "at": [7.55, 3.75, 1.75], "aim": [0.0, 1.1, 7.25]},
     {"id": "s2_track_south", "name": "Track, south", "storey": 2, "at": [-7.55, 3.75, 13.65], "aim": [0.0, 1.1, 14.1]},

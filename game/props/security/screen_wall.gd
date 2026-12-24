@@ -242,7 +242,7 @@ func _leave() -> void:
 func _process(delta: float) -> void:
 	_clock += delta
 	_paint.set_shader_parameter(&"now", _clock)
-	for pair: Array in net.take_small(EACH_FRAME):
+	for pair: Array in net.take_small(EACH_FRAME if delta < 0.1 else EACH_FRAME * 10):
 		_stills.update_layer(pair[1] as Image, pair[0])
 		_light(pair[0])
 	if _station.in_use():
