@@ -73,5 +73,5 @@ func _give(player: Player) -> void:
 	held.on_use = func(by: Player) -> void:
 		Hands.of(by).discard()
 		Sounds.play(by.camera, "page", Vector3.UP * 0.2, -8.0)
-		Captions.say(by, "It fits. There is a name inside, but you can't read it from in here.", 5.0)
+		Captions.say(by, "It fits.", 5.0)
 	Hands.of(player).take(held)

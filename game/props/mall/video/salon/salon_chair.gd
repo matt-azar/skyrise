@@ -62,7 +62,7 @@ func pump() -> void:
 	tween.tween_property(_pedal, "rotation:x", 0.0, 0.2)
 	if _goal >= HIGH and not _told:
 		_told = true
-		Captions.say(self, "That is as high as it goes. It is not nothing.")
+		Captions.say(self, "That is as high as it goes.")
 
 
 func let_down() -> void:

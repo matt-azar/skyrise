@@ -35,7 +35,7 @@ func _ready() -> void:
 			_begin()
 			sound("freight_tear", Vector3(0, 0.4, 0), -6.0)
 		else:
-			Captions.say(self, _all[order].hint if not is_filled() else "That was the last one."))
+			Captions.say(self, _all[order].hint if not is_filled() else "There are no more orders."))
 	_begin()
 
 

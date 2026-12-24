@@ -232,9 +232,9 @@ func _finish_if_over() -> bool:
 			if not rules.white:
 				wins += 1
 				Facts.put("mezzanine.chess_won", wins)
-			Captions.say(self, "Checkmate. Nobody takes it badly." if not rules.white else "Checkmate. Nobody wins.", 5.0)
+			Captions.say(self, "Checkmate. White wins." if not rules.white else "Checkmate. Black wins.", 5.0)
 		"stalemate":
-			Captions.say(self, "Stalemate. Nobody can move.", 5.0)
+			Captions.say(self, "Stalemate.", 5.0)
 		_:
 			Captions.say(self, "A draw.", 5.0)
 	_station.say_hint("[Space]  Play again      [Esc]  Leave")

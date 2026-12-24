@@ -2,8 +2,8 @@
   "saved": {
     "name": "card on the table", "style": "note", "paper": "e6dcc2", "size": [0.12, 0.08],
     "pages": [[
-      {"hand": "Saved for the young lady.", "points": 66},
-      {"hand": "Two sugars, plenty of ice. She'll be back for it.", "points": 58},
+      {"hand": "Reserved", "points": 66},
+      {"hand": "Lemonade, two sugars, plenty of ice.", "points": 58},
       {"hand": "D. Finch", "points": 58}
     ]]
   },
@@ -11,10 +11,10 @@
     "name": "note by the taffy puller", "style": "note", "paper": "d8cdae", "size": [0.15, 0.2],
     "pages": [[
       {"title": "Taffy puller"},
-      {"hand": "4/12/61  Oiled. Runs sweet."},
-      {"hand": "4/9/74  Oiled. Nobody here."},
+      {"hand": "4/12/61  Oiled. New belt."},
+      {"hand": "4/9/74  Oiled. Tightened the hooks."},
       {"hand": "4/15/80  Oiled."},
-      {"hand": "4/11/87  Oiled. Hooks were warm when I got here."},
+      {"hand": "4/11/87  Oiled. Motor is getting noisy."},
       {"hand": "W. Oake"}
     ]]
   },
@@ -32,7 +32,7 @@
       {"gap": 10},
       {"columns": [["2", "3", "4", "5", "6", "5"], ["all", "for", "the", "love", "of", "you."]]},
       {"gap": 16},
-      {"hand": "Slower! It is a love song."}
+      {"hand": "Play it slowly."}
     ]]
   }
 }

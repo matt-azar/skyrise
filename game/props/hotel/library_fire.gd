@@ -9,7 +9,6 @@ var _blaze := LOW
 var _light: OmniLight3D
 var _flames: Array[ShaderMaterial] = []
 var _crackle: AudioStreamPlayer3D
-var _logs := 0
 var _hands: Array[Node3D] = []
 var _tick := 0.0
 var _far := false
@@ -30,11 +29,8 @@ func _ready() -> void:
 
 
 func _feed() -> void:
-	_logs += 1
 	sound("hotel_lib_log", Vector3(0, 0.3, 0.1), -3.0)
 	create_tween().tween_property(self, "_blaze", FULL, 1.6).set_trans(Tween.TRANS_SINE)
-	if _logs == 3:
-		Captions.say(self, "The log pile never seems to get any lower.")
 
 
 func _process(delta: float) -> void:

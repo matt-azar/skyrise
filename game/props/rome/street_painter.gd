@@ -5,12 +5,12 @@ extends Prop
 
 const NOTICES: Array[String] = [
 	"VOTE FOR GAIVS\nHE BAKES GOOD BREAD",
-	"THE LATE DRINKERS\nALL ASK FOR MARCVS",
+	"THE FRVIT SELLERS\nASK FOR MARCVS",
 	"THE COBBLER FOR AEDILE\nA MENDER OF SOLES",
-	"BEWARE\nOF THE DATE",
-	"VOTE FOR NOBODY\nNOBODY KEEPS HIS WORD",
-	"CINNA IS A BAD POET\nAND A DIFFERENT CINNA",
-	"I WAS HERE\nIT WAS QVIET",
+	"VOTE FOR SEXTVS\nHE MENDED THE DRAINS",
+	"VOTE FOR TITVS\nHE KEEPS HIS WORD",
+	"CINNA THE POET\nREADS HERE TONIGHT",
+	"HOVSE TO LET\nASK AT THE BAKERY",
 ]
 const SPEED := 14.0 # Letters a second.
 
@@ -49,7 +49,7 @@ func _begin() -> void:
 
 
 func _say() -> void:
-	_station.say_hint("[A] [D]  Think of another      Hold [Space]  Paint it" if shown < NOTICES[notice].length() else "[A] [D]  Whitewash it, and think of another")
+	_station.say_hint("[A] [D]  Another notice      Hold [Space]  Paint it" if shown < NOTICES[notice].length() else "[A] [D]  Whitewash it and choose another")
 
 
 func _press(event: InputEvent) -> void:
@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 			sound("rome_street_brush", _words.position, -14.0, randf_range(0.95, 1.2))
 		_show()
 		if shown == NOTICES[notice].length():
-			Captions.say(self, "It looks official already.")
+			Captions.say(self, "The notice is finished.")
 			_say()
 
 

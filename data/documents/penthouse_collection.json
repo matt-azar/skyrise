@@ -8,12 +8,10 @@
 				{"title": "The Collection"},
 				{"small": "A. Voss, 1931"},
 				{"line": true},
-				{"text": "Eighteen pictures, all copies. The museums would not sell."},
-				{"text": "Four have a moon in them. Ivy chose those."},
-				{"text": "Three have a window. I chose those."},
-				{"text": "One has its eyes shut. It did not when I bought it."},
+				{"text": "Eighteen pictures, all copies of works in museums."},
+				{"text": "Four of them have a moon, and three have a window."},
 				{"line": true},
-				{"hand": "No. 19 has not been painted yet. Leave the nail.", "color": "e9d9a8"}
+				{"hand": "No. 19 is on order. Please leave the nail.", "color": "e9d9a8"}
 			]
 		]
 	}

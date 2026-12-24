@@ -126,7 +126,7 @@ func put_in() -> void:
 func _begin() -> void:
 	choose(chosen)
 	if wanted() < 0:
-		Captions.say(self, "All in their bags. Whether they arrive is up to the four oceans.")
+		Captions.say(self, "All the letters are in their bags.")
 		station_here.say_hint("[Esc]  Leave")
 		return
 	_marker.show()

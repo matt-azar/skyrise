@@ -1,5 +1,5 @@
 extends Prop
-## A drinking fountain. The water comes up a little before you are ready.
+## A drinking fountain.
 
 var _arc: MeshInstance3D
 var _noise: AudioStreamPlayer3D

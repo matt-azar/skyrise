@@ -24,7 +24,6 @@ var _pour: AudioStreamPlayer3D
 var _tap: Interactable
 var _drain: Interactable
 var _levers: Array[Node3D] = []
-var _times_in := 0
 
 
 func _ready() -> void:
@@ -85,17 +84,9 @@ func _empty(now: bool) -> void:
 
 
 func _get_in(_player: Player) -> void:
-	_times_in += 1
 	if level < 0.3:
-		Captions.say(self, "Cold stone, cut for someone lying very still.")
 		return
 	sound(S + "splash", Vector3(0, 0.5, 0), -6.0, 0.8)
-	Captions.say(self, "Exactly as warm as you are. It is hard to say where the water starts." if _times_in == 1 else by_age([
-		"From here the mirror is straight ahead. It was meant to be.",
-		"Somebody has put the towel within reach.",
-		"The water remembers where you sit.",
-		"It never gets cold. You could stay.",
-	]))
 
 
 func _process(delta: float) -> void:
@@ -106,7 +97,6 @@ func _process(delta: float) -> void:
 		level = maxf(level - delta / DRAIN_SECONDS, 0.0)
 	if running and level >= 1.0:
 		_run(false)
-		Captions.say(self, "It stops by itself, one finger below the edge.")
 	_show()
 
 

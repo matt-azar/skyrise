@@ -3,11 +3,11 @@ class_name CoatHat
 ## brim along the top of the view.
 
 const KINDS: Array[Dictionary] = [
-	{"name": "Bowler", "paint": "#191517", "band": "#3f0d12", "brim": 0.148, "worn": "It fits. It was already the right size."},
-	{"name": "Cloche", "paint": "#5a1219", "band": "#b08a4c", "brim": 0.128, "worn": "Somebody's hairpin is still in it."},
-	{"name": "Top hat", "paint": "#121114", "band": "#2a2528", "brim": 0.152, "worn": "The lining says: return to row A."},
-	{"name": "Fedora", "paint": "#5b4a33", "band": "#241a17", "brim": 0.16, "worn": "Rain is still dripping off it."},
-	{"name": "Usher's cap", "paint": "#6b141b", "band": "#c39a52", "brim": 0.13, "worn": "You feel like showing somebody to a seat."},
+	{"name": "Bowler", "paint": "#191517", "band": "#3f0d12", "brim": 0.148, "worn": "A size 7 bowler from a shop on Fulton Street."},
+	{"name": "Cloche", "paint": "#5a1219", "band": "#b08a4c", "brim": 0.128, "worn": "There is a hairpin in the lining."},
+	{"name": "Top hat", "paint": "#121114", "band": "#2a2528", "brim": 0.152, "worn": "The label says: Marlow Hatters, New York."},
+	{"name": "Fedora", "paint": "#5b4a33", "band": "#241a17", "brim": 0.16, "worn": "The brim is damp."},
+	{"name": "Usher's cap", "paint": "#6b141b", "band": "#c39a52", "brim": 0.13, "worn": "The badge says: Halcyon No. 3."},
 ]
 const STRETCH := Vector2(0.86, 1.0) # Heads are longer than they are wide.
 

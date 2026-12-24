@@ -1,9 +1,10 @@
 class_name ManagerTelephone
 extends Prop
-## The house telephone. Every line rings, and every line is answered by
-## something, though never by a voice.
+## The house telephone. Every line rings and nobody answers. In the booth the
+## receiver is off its hook, so a running projector can be heard.
 
 const LINES: Array[String] = ["Box office", "Booth", "Balcony", "Stage"]
+const BOOTH := 1
 const EAR := Vector3(0.02, 0.24, 0.08)
 const CRADLE := Vector3(0, 0.135, -0.07)
 
@@ -85,7 +86,7 @@ func _stop() -> void:
 		glow.emission_energy_multiplier = 0.0
 
 
-## Rings a line, then lets whatever is there answer.
+## Rings a line. It stops after a while.
 func ring(to: int) -> void:
 	_stop()
 	line = to
@@ -97,7 +98,7 @@ func ring(to: int) -> void:
 	push.tween_property(_buttons[to], "position:y", 0.071, 0.15)
 	_call = create_tween()
 	_call.tween_interval(0.5)
-	for burst: int in 4 if to == 0 else 2:
+	for burst: int in 2 if to == BOOTH else 4:
 		_call.tween_callback(Captions.say.bind(self, "[Ringing]", 1.4))
 		for half: int in 2:
 			for hit: int in 6:
@@ -110,34 +111,16 @@ func ring(to: int) -> void:
 
 
 func _answer(to: int) -> void:
-	if to != 0:
-		sound("button", EAR, -16.0, 1.2)
 	fact("house_phone_%d" % (to + 1))
 	_call = create_tween()
-	match to:
-		0:
-			_say(0.0, "It rings out. The bell can be heard downstairs, too.")
-		1:
-			_hum.play()
-			var theater := Theater.of(self)
-			var running := theater != null and theater.motor_on
-			_say(0.4, "[A projector running]", 3.0)
-			_say(3.4, "It is the machine you left on." if running else "[It slows down, and stops]", 3.0)
-			if not running:
-				_call.parallel().tween_property(_hum, "pitch_scale", 0.4, 2.4)
-			_call.tween_callback(_hum.stop)
-			_call.tween_callback(func() -> void: _hum.pitch_scale = 1.0)
-		2: # Nobody speaks. Only the seats.
-			_say(0.3, "[Seats creaking]", 9.0)
-			for i: int in 11:
-				_call.tween_callback(sound.bind("creak", EAR, randf_range(-19.0, -11.0), randf_range(0.72, 1.2)))
-				_call.tween_interval(maxf(0.18, 1.1 - i * 0.09) * randf_range(0.7, 1.2))
-			_say(0.9, "[They stop, all at once]")
-		3:
-			_say(0.3, "[Footsteps on boards, coming closer]", 3.0)
-			_call.tween_callback(sound.bind("foley_steps", EAR, -14.0, 0.82))
-			_say(3.2, "[The curtain]", 3.0)
-			_call.tween_callback(sound.bind("curtain", EAR, -16.0))
+	var theater := Theater.of(self)
+	if to == BOOTH and theater != null and theater.motor_on:
+		sound("button", EAR, -16.0, 1.2)
+		_hum.play()
+		_say(0.4, "[A projector running]", 3.0)
+		_call.tween_interval(3.0)
+	else:
+		_say(0.0, "Nobody answers.")
 	_call.tween_interval(3.0)
 	_call.tween_callback(func() -> void:
 		sound("button", EAR, -14.0, 0.8)

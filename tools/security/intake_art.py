@@ -127,31 +127,27 @@ def hatbox():
     return p
 
 
-def tower():
-    """The odd one: it holds the building."""
-    p = Xray(); p.case(76, 40, 360, 250, 16)
-    p.box(196, 92, 120, 184, METAL, 2); p.box(216, 72, 80, 22, METAL, 1); p.box(238, 58, 36, 16, METAL, 1); p.line([(256, 60), (256, 46)], 3, METAL)
-    for row in range(17):
-        for column in range(9):
-            lit = row == 7
-            p.lay(lambda d: d.rectangle([(203 + column * 12) * S, (99 + row * 10) * S, (210 + column * 12) * S, (104 + row * 10) * S], fill=255), (255, 190, 60) if lit else SOFT, False)
-    p.line([(256, 92), (256, 276)], 4, (40, 60, 140)); p.box(250, 166, 12, 10, (30, 40, 110), 1) # The elevator, at that floor.
-    p.box(100, 256, 76, 20, SOFT, 4); p.box(338, 240, 74, 36, SOFT, 6)
+def tools():
+    """One to search: a crowbar, bolt cutters and a flashlight."""
+    p = Xray(); p.case(56, 62, 400, 218, 14)
+    p.line([(92, 118), (108, 94), (128, 100), (136, 116), (400, 116), (420, 108)], 11, METAL) # The crowbar.
+    p.line([(100, 252), (250, 206), (292, 196)], 11, METAL); p.line([(100, 160), (250, 194), (292, 204)], 11, METAL) # The bolt cutters.
+    for y in (252, 160): p.line([(92, y + (3 if y > 200 else -2)), (156, 234 if y > 200 else 173)], 17, MIXED)
+    p.oval(264, 200, 13, 13, METAL); p.shape([(286, 190), (326, 176), (350, 196), (292, 200)], METAL); p.shape([(286, 210), (326, 224), (350, 204), (292, 200)], METAL)
+    p.box(330, 236, 78, 22, METAL, 4); p.shape([(326, 238), (300, 228), (300, 266), (326, 256)], MIXED) # The flashlight.
+    for x in (340, 374): p.box(x, 240, 30, 14, METAL, 2)
     return p
 
 
-def stairs():
-    """The other odd one: no bottom, and a way down."""
+def knives():
+    """The other one to search: kitchen knives and a sharpening steel."""
     p = Xray(); p.shape([(70, 286), (62, 110), (110, 70), (402, 70), (450, 110), (442, 286)], PALE)
     p.box(110, 62, 292, 10, METAL, 3); p.line([(206, 62), (220, 34), (292, 34), (306, 62)], 9, SOFT)
-    x, y, w = 110, 104, 210
-    for i in range(12):
-        p.box(x, y, w, 9 - i * 0.45, METAL, 1)
-        nx, nw = x + (w - w * 0.86) * 0.5 + 9 - i * 0.4, w * 0.86
-        p.line([(x + w * 0.02, y + 8), (nx, y + 17 - i * 0.5)], 2, MIXED); p.line([(x + w * 0.98, y + 8), (nx + nw, y + 17 - i * 0.5)], 2, MIXED)
-        x, w, y = nx, nw, y + 15.5 - i * 0.55
-    p.oval(x + w / 2, y + 2, 9, 7, (255, 190, 60))
-    p.line([(98, 96), (300, 262)], 4, MIXED)
+    for i, (long, deep) in enumerate(((176, 30), (150, 24), (128, 17), (96, 13))):
+        y = 98 + i * 38; p.box(100, y, 84, 17, MIXED, 5)
+        p.shape([(184, y - 1), (184 + long * 0.75, y - 1), (184 + long, y + deep * 0.6), (184 + long * 0.9, y + deep), (184, y + deep)], METAL)
+        for x in (118, 142, 166): p.oval(x, y + 8, 3, 3, METAL)
+    p.box(100, 252, 74, 18, MIXED, 7); p.box(174, 247, 8, 28, METAL, 2); p.box(182, 256, 214, 10, METAL, 4) # The steel.
     return p
 
 
@@ -196,7 +192,7 @@ def face():
     for i in range(9): p.box(0, 90 + i * 44, 512, 4 if i % 3 else 9, "#8c9a86")
     p.shape([(116, 210), (190, 210), (208, 178), (304, 178), (322, 210), (396, 210), (396, 402), (116, 402)], DEEP); p.disc(256, 306, 78, CREAM); p.disc(256, 306, 62, NIGHT); p.disc(256, 306, 34, AMBER); p.disc(278, 284, 9, CREAM)
     p.box(140, 228, 44, 22, AMBER, 3); p.line([(256, 402), (170, 500)], DEEP, 12); p.line([(256, 402), (342, 500)], DEEP, 12); p.line([(256, 402), (256, 500)], DEEP, 12)
-    p.box(0, 500, 512, 172, RUST); p.text("HAVE YOUR", 548, 62, CREAM); p.text("FACE READY.", 616, 72, CREAM); foot(p)
+    p.box(0, 500, 512, 172, RUST); p.text("HAVE YOUR", 548, 62, CREAM); p.text("PASS READY.", 616, 72, CREAM); foot(p)
     return p
 
 
@@ -206,7 +202,7 @@ def umbrella():
     for i in range(4): p.disc(113 + i * 95, 302, 47.5, DEEP, 24)
     for i in (1, 2, 3): p.line([(66 + i * 95, 300), (256, 126)], "#b87c28", 3)
     p.line([(256, 110), (256, 440), (268, 462), (292, 460), (298, 438)], CREAM, 10)
-    p.text("LOST SOMETHING?", 526, 56, CREAM); p.text("SO DID WE.", 592, 68, AMBER); p.text("Ask at the hatch. Describe it from memory.", 644, 22, CREAM, "typed"); foot(p, DEEP, GREEN)
+    p.text("LOST SOMETHING?", 526, 56, CREAM); p.text("ASK AT THE HATCH.", 592, 50, AMBER); p.text("Ring the bell once.", 644, 22, CREAM, "typed"); foot(p, DEEP, GREEN)
     return p
 
 
@@ -216,16 +212,16 @@ def boot():
     p.shape([(170, 150), (196, 150), (200, 330), (176, 330)], "#4c5a58"); p.shape([(330, 366), (404, 384), (412, 398), (340, 388)], "#8ea09c")
     for i in range(6): p.line([(276, 170 + i * 24), (300, 160 + i * 26)], CREAM, 5)
     for x, y, r in ((396, 312, 34), (208, 210, 22)): p.shape([(x, y - r), (x + r * .18, y - r * .18), (x + r, y), (x + r * .18, y + r * .18), (x, y + r), (x - r * .18, y + r * .18), (x - r, y), (x - r * .18, y - r * .18)], CREAM)
-    p.text("SHINE.", 530, 104, CREAM); p.text("A guard should see somebody in there.", 602, 23, CREAM, "typed"); p.text("It need not be the guard.", 632, 23, CREAM, "typed"); foot(p, CREAM, NIGHT)
+    p.text("SHINE.", 530, 104, CREAM); p.text("The polishing machine is in", 602, 23, CREAM, "typed"); p.text("the locker room.", 632, 23, CREAM, "typed"); foot(p, CREAM, NIGHT)
     return p
 
 
 def cup():
     p = Sheet(CREAM)
     p.shape([(140, 230), (344, 230), (330, 432), (154, 432)], GREEN); p.disc(242, 230, 102, DEEP, 20); p.disc(242, 234, 88, "#3a2010", 14)
-    p.line([(338, 270), (398, 276), (402, 350), (334, 372)], GREEN, 20); p.text("IVY", 334, 70, CREAM, x=242)
+    p.line([(338, 270), (398, 276), (402, 350), (334, 372)], GREEN, 20); p.text("TEA", 334, 70, CREAM, x=242)
     for i, x in enumerate((196, 242, 288)): p.line([(x + 12 * math.sin(t / 3 + i), 196 - t * 6) for t in range(16)], AMBER, 7)
-    p.box(0, 480, 512, 192, RUST); p.text("WASH YOUR CUP.", 540, 62, CREAM); p.text("If it is not your cup,", 594, 24, CREAM, "typed"); p.text("wash it and say nothing.", 626, 24, CREAM, "typed"); foot(p)
+    p.box(0, 480, 512, 192, RUST); p.text("WASH YOUR CUP.", 540, 62, CREAM); p.text("The sink and the soap are", 594, 24, CREAM, "typed"); p.text("in the break room.", 626, 24, CREAM, "typed"); foot(p)
     return p
 
 
@@ -247,7 +243,7 @@ def moon():
     for i, (x, h) in enumerate(((0, 170), (74, 236), (150, 120), (220, 330), (330, 200), (412, 260))):
         p.box(x, 470 - h, 82 if i != 3 else 104, h, "#24403a" if i % 2 else "#1c332e")
     for r in range(9): p.box(238, 158 + r * 32, 68, 9, AMBER if r == 4 else "#2f524a")
-    p.box(0, 470, 512, 202, DEEP); p.text("STAY AWAKE.", 528, 72, CREAM); p.text("The building is asleep.", 588, 27, CREAM, "typed"); p.text("One of you has to be up.", 624, 27, CREAM, "typed"); foot(p, DEEP, AMBER)
+    p.box(0, 470, 512, 202, DEEP); p.text("STAY AWAKE.", 528, 72, CREAM); p.text("There is fresh coffee", 588, 27, CREAM, "typed"); p.text("in the break room.", 624, 27, CREAM, "typed"); foot(p, DEEP, AMBER)
     return p
 
 
@@ -256,15 +252,15 @@ def telephone():
     p.shape([(120, 420), (166, 270), (346, 270), (392, 420)], NIGHT); p.disc(256, 346, 66, CREAM); p.disc(256, 346, 24, NIGHT)
     for i in range(10): a = -1.2 + i * 0.5; p.disc(256 + 46 * math.cos(a), 346 + 46 * math.sin(a), 8, NIGHT)
     p.shape([(92, 246), (110, 190), (190, 168), (322, 168), (402, 190), (420, 246), (340, 256), (322, 220), (190, 220), (172, 256)], NIGHT)
-    p.text("REPORT", 514, 82, DEEP); p.text("ANYTHING.", 582, 76, DEEP); p.text("If it is nothing, report that.", 636, 24, DEEP, "typed"); foot(p)
+    p.text("REPORT", 514, 82, DEEP); p.text("ANYTHING.", 582, 76, DEEP); p.text("The front desk answers all night.", 636, 24, DEEP, "typed"); foot(p)
     return p
 
 
 # Enamel signs: words, a smaller line, and the colors.
-SIGNS = [("VISITOR PROCESSING", "It does not hurt.", DEEP, CREAM), ("1  TAKE A NUMBER", "", DEEP, CREAM), ("2  FILL IN THE FORM", "Any answer will do.", DEEP, CREAM), ("3  BAGS", "Yours, or one of ours.", DEEP, CREAM),
-         ("4  WALK THROUGH", "Please do not walk around.", DEEP, CREAM), ("5  FACE", "Stand on the feet.", DEEP, CREAM), ("6  FINGERS", "", DEEP, CREAM), ("7  BADGE", "Wear it where you can be seen.", DEEP, CREAM),
-         ("LOST PROPERTY", "Ring once.", RUST, CREAM), ("FURTHER QUESTIONS", "By invitation.", RUST, CREAM), ("BREAK ROOM", "Fifteen minutes.", CREAM, DEEP), ("LOCKERS", "Yours is the one that opens.", CREAM, DEEP),
-         ("KEYS", "Count them. Then count them again.", CREAM, DEEP), ("CAPS ON", "beyond this point", AMBER, NIGHT), ("NIGHT WATCH", "Who is on, and who says so", CREAM, DEEP), ("FLASHLIGHTS", "Bring it back lit.", CREAM, DEEP)]
+SIGNS = [("VISITOR PROCESSING", "Please start here.", DEEP, CREAM), ("1  TAKE A NUMBER", "", DEEP, CREAM), ("2  FILL IN THE FORM", "Please press hard.", DEEP, CREAM), ("3  BAGS", "One at a time", DEEP, CREAM),
+         ("4  WALK THROUGH", "One person at a time", DEEP, CREAM), ("5  FACE", "Stand on the footprints.", DEEP, CREAM), ("6  FINGERPRINTS", "", DEEP, CREAM), ("7  BADGE", "Please wear it on your jacket.", DEEP, CREAM),
+         ("LOST PROPERTY", "Ring the bell once.", RUST, CREAM), ("FURTHER QUESTIONS", "Please wait here.", RUST, CREAM), ("BREAK ROOM", "Please leave it clean.", CREAM, DEEP), ("LOCKERS", "Guards only", CREAM, DEEP),
+         ("KEYS", "Please sign for each ring.", CREAM, DEEP), ("CAPS ON", "beyond this point", AMBER, NIGHT), ("NIGHT WATCH", "The rota is below.", CREAM, DEEP), ("FLASHLIGHTS", "Please put them back.", CREAM, DEEP)]
 
 
 def plate(words, small, ground, ink):
@@ -278,7 +274,7 @@ def plate(words, small, ground, ink):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     bags = Image.new("RGB", (2048, 640), "white")
-    for i, make in enumerate((weekend, doctor, trumpet, groceries, briefcase, hatbox, tower, stairs)):
+    for i, make in enumerate((weekend, doctor, trumpet, groceries, briefcase, hatbox, tools, knives)):
         bags.paste(make().image.resize((512, 320), Image.LANCZOS), (i % 4 * 512, i // 4 * 320))
     bags.save(OUT / "intake_xray.webp", quality=88)
     prints = Image.new("RGB", (2048, 2048), NIGHT)

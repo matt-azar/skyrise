@@ -58,7 +58,7 @@ func engrave() -> void:
 	if busy:
 		return
 	if typed.is_empty():
-		Captions.say(self, "It needs a name. Somebody around here must have one.")
+		Captions.say(self, "Type a name first.")
 		return
 	busy = true
 	_buzz.play()

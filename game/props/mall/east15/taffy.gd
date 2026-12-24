@@ -93,7 +93,7 @@ func _process(delta: float) -> void:
 		pulled = 0.0
 		sound("mall_toys_spring", HUB, -12.0, 0.6)
 		if Kit.near(self, 6.0):
-			Captions.say(self, "Overpulled. It snaps, sulks, and starts again as syrup.")
+			Captions.say(self, "The taffy snapped. It starts again as syrup.")
 	if Kit.near(self, 14.0):
 		_pose()
 
@@ -121,10 +121,10 @@ func _pose() -> void:
 
 func _cut(player: Player) -> void:
 	if running:
-		Captions.say(self, "Not while it is moving. You need those fingers for candy.")
+		Captions.say(self, "Stop the puller first.")
 		return
 	if pulled < 0.08:
-		Captions.say(self, "That's syrup. Give it a pull first.")
+		Captions.say(self, "It is still syrup. Pull it first.")
 		return
 	var word := "Glue" if pulled < 0.35 else "Sticky" if pulled < READY else "Satin" if pulled <= TIRED else "Chalky"
 	var item := Held.new(&"taffy", "%s %s taffy" % [word, String(FLAVORS[flavor][0]).to_lower()], Vector3(0.12, 0.03, 0.04))
@@ -138,8 +138,8 @@ func _cut(player: Player) -> void:
 	item.verb = "Chew"
 	item.on_use = func(eater: Player) -> void:
 		Sounds.play(eater.camera, "mall_candy_chew", Vector3(0, -0.1, -0.3), -8.0, 0.8)
-		Captions.say(eater, {"Glue": "Your teeth are now one tooth.", "Sticky": "Good. You will be finding it until Thursday.",
-				"Satin": "Perfect. Light, glossy, and gone. You did that.", "Chalky": "It crumbles. It was better a minute ago, and so were you."}[word], 4.0)
+		Captions.say(eater, {"Glue": "It sticks to your teeth.", "Sticky": "It is soft and a little sticky.",
+				"Satin": "It is light and smooth.", "Chalky": "It is dry and crumbles."}[word], 4.0)
 		Hands.of(eater).discard()
 	sound("tile", HUB, -10.0, 1.6)
 	Hands.of(player).take(item)

@@ -9,8 +9,8 @@ const MIDDLE := Vector3(0, 1.62, 0.036)
 const OWN := Rect2(720, 30, 810, 660) # The part to draw on.
 const CHALKS: Array[Color] = [Color("e9ebe2"), Color("f0c860"), Color("ea9a86")]
 const MOST := 6000 # Points, so that a save stays small.
-const RULES: Array[String] = ["1.  Look.", "2.  Look again.", "3.  Count the chairs.", "4.  Tea at four. Not before.",
-		"5.  If it waves, wave back.", "6.  Not camera 9."]
+const RULES: Array[String] = ["1.  Read the log first.", "2.  Check the doors.", "3.  Then the lights.", "4.  Write down the time.",
+		"5.  Rest your eyes.", "6.  Tea is at four."]
 
 ## Lines of chalk. Each is a color's number and then x, y, x, y in pixels.
 var lines: Array[Array] = []

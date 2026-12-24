@@ -1,22 +1,22 @@
 class_name DeepFishing
 extends Prop
 ## A rod on a rest beside the canal. Cast, watch the float, and strike when it goes
-## under. What comes up is seldom a fish. Catches are listed on the board.
+## under. Catches are listed on the board.
 ## The origin is at the edge of the water, which lies toward -Z.
 
 const CATCHES: Array[Array] = [
-	["fish", "A fish with no eyes. You let it go."],
+	["fish", "A blind cave fish. You put it back."],
 	["boot", "A lady's button boot, left."],
 	["key", "A brass key. The tag says ROOM 2508."],
-	["fish", "The same fish, by the look of it."],
-	["bottle", "A bottle of Hale's Ginger Beer, full. Better not."],
-	["button", "An elevator button. It says B10."],
-	["cup", "A china cup, still warm."],
-	["key", "A typed badge: IVY, TEMPORARY."],
-	["boot", "The other button boot. It's also a left."],
-	["fish", "A fish with one eye. It seems pleased about it."],
-	["cup", "A doorknob. Something is still holding the other side of the line for a moment."],
-	["button", "A streetcar token, dated next year."],
+	["fish", "Another blind cave fish. You put it back."],
+	["bottle", "A full bottle of Hale's Ginger Beer."],
+	["button", "An elevator button, B10."],
+	["cup", "A china cup."],
+	["key", "A small brass key with no tag."],
+	["boot", "Another button boot, also a left."],
+	["fish", "A catfish. You put it back."],
+	["cup", "A white china saucer."],
+	["button", "A streetcar token."],
 ]
 const CAST := Vector3(-0.6, -0.33, -2.4)
 
@@ -64,7 +64,7 @@ func _on_pressed(event: InputEvent) -> void:
 			cast()
 		"waiting":
 			sound("deep_plop", CAST, -14.0, 1.3)
-			Captions.say(self, "Too soon. The float hadn't gone under.")
+			Captions.say(self, "Wait until the float goes under.")
 			_set_state("rest")
 		"biting":
 			_land()

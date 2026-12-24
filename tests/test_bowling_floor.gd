@@ -59,4 +59,4 @@ func test_what_hangs_on_the_walls() -> void:
 	await look_at_point(pins.to_global(Vector3(0.56, 0.2, 0.1)))
 	await physics_frames(3)
 	await press(&"interact")
-	check(Captions.showing(pins).contains("still wet"), "said: " + Captions.showing(pins))
+	check(Captions.showing(pins).contains("Gutter Balls"), "said: " + Captions.showing(pins))

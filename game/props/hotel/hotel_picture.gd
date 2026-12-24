@@ -17,7 +17,6 @@ const GREEN := Color("#24493c")
 const INK := Color("#10161a")
 
 var number := 0
-var lit := 0 # The storey with the lit window, in the picture of the hotel.
 
 
 func _draw() -> void:
@@ -199,7 +198,7 @@ func _hotel() -> void:
 	# Four storeys near the top belong to the hotel. One window in them is lit.
 	for i: int in 2:
 		draw_rect(Rect2(226, 153.5 + i * 108, 188, 2), Color(GOLD, 0.7))
-	var at := Vector2(236 + [4, 1, 5, 2][lit] * 25, 78 + (6 - lit) * 27)
+	var at := Vector2(236 + 1 * 25, 78 + 5 * 27)
 	draw_rect(Rect2(at - Vector2(5, 5), Vector2(25, 28)), Color(1, 0.8, 0.4, 0.25))
 	draw_rect(Rect2(at, Vector2(15, 18)), Color("#ffdc8c"))
 	draw_rect(Rect2(at + Vector2(6, 7), Vector2(4, 11)), Color("#4a3018")) # Somebody at it.

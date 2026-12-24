@@ -31,7 +31,7 @@ func _take(player: Player) -> void:
 	sound("ice_drop", Vector3(0, 0.95, 0.3), -8.0)
 	var hands := Hands.of(player)
 	if hands.item != null:
-		Captions.say(self, "A full bin, every time.")
+		Captions.say(self, "The bin is full.")
 		return
 	var bucket := HotelFood.held("ice", "Ice bucket", Vector3(0.18, 0.19, 0.18), Vector3(0.12, -0.32, -0.48))
 	HotelFood.turned(bucket, [0.0, 0.0, 0.065, 0.0, 0.085, 0.16, 0.09, 0.164, 0.084, 0.166, 0.078, 0.158, 0.06, 0.01, 0.0, 0.01], Vector3.ZERO, "#d8d4c8 r0.18 m0.65")

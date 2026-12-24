@@ -54,7 +54,7 @@ func test_finding_counting_and_the_logbook() -> void:
 	telescope.call(&"point_at", sights.place_of("chess"), 2.0)
 	await wait_until(func() -> bool: return "chess" in PenthouseModelKit.seen(), 4.0, "the chess board to be found")
 	telescope.call(&"point_at", sights.place_of("window"), 4.0)
-	await wait_until(func() -> bool: return "window" in PenthouseModelKit.seen(), 5.0, "the window to go dark")
+	await wait_until(func() -> bool: return "window" in PenthouseModelKit.seen(), 5.0, "the window to be found")
 	telescope.call(&"zoom", 0.1)
 	await get_tree().create_timer(2.0).timeout
 	check(float(telescope.get(&"field")) < 1.3, "the wheel does not reach high power")

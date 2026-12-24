@@ -2,10 +2,10 @@ extends PenthouseRoom
 ## A medicine cabinet. Its door is a mirror, and its bottles have labels.
 
 const SHELF: Array[Array] = [
-	["the tonic", Vector3(-0.1, 0.36, 0.07), "Nightly tonic. One spoonful, after counting."],
-	["the tooth powder", Vector3(0.03, 0.36, 0.07), "Meridian Tooth Powder. For smiles that keep."],
-	["the bandages", Vector3(0.11, 0.05, 0.07), "Bandages. Not one has been used. It is a careful life."],
-	["the eye drops", Vector3(-0.05, 0.05, 0.07), "Eye drops, for long evenings at the telescope. Nearly empty."],
+	["the tonic", Vector3(-0.1, 0.36, 0.07), "Nightly tonic. One spoonful before bed."],
+	["the tooth powder", Vector3(0.03, 0.36, 0.07), "Meridian Tooth Powder."],
+	["the bandages", Vector3(0.11, 0.05, 0.07), "An unopened box of bandages."],
+	["the eye drops", Vector3(-0.05, 0.05, 0.07), "Eye drops. The bottle is nearly empty."],
 ]
 
 

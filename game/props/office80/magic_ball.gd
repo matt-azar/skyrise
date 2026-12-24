@@ -1,5 +1,5 @@
 extends Prop
-## THE LAST WORD, an executive decision paperweight. Ask it anything.
+## THE LAST WORD, a decision paperweight that answers questions.
 
 const WINDOW_TILT := 0.62
 

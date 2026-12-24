@@ -3,8 +3,8 @@ extends Prop
 ## with a board to practice on, and a lamp.
 
 const INPUTS: Array[String] = ["MAINS", "BENCH CAMERA", "THE BUILDING", "NOT CONNECTED"]
-const SAY: Array[String] = ["The mains. Steady, and a little bored.", "One line of a picture. Somewhere in there is a chair.",
-		"This one is clipped to a pipe. It has always done that.", "Input 4. There is nothing plugged into it."]
+const SAY: Array[String] = ["The screen shows the power from the wall.", "The screen shows one line of the test camera's picture.",
+		"The screen shows the building's own power.", "Nothing is plugged into input 4."]
 const SCOPE := Vector3(-0.55, 0.92, -0.08)
 const JOINTS := 15
 const BOARD := Vector3(0.42, 0.924, 0.1)
@@ -78,7 +78,7 @@ func _make_iron() -> void:
 	_iron_handle = handle("", Vector3(0.12, 0.16, 0.24), IRON + Vector3(0, 0.06, 0.06), func(_player: Player) -> void:
 		iron_on = not iron_on
 		sound("security_workshop_click", IRON, -8.0)
-		Captions.say(self, "It warms up." if iron_on else "Off. Somebody checks. Somebody always checks.")
+		Captions.say(self, "The iron is warming up." if iron_on else "The iron is off.")
 		_show())
 	for i: int in JOINTS:
 		var dot := ball(0.0055, BOARD + Vector3(-0.08 + (i % 5) * 0.04, 0.008, -0.045 + (i / 5) * 0.045), "#c9ccca r0.2 m0.9")
@@ -91,12 +91,12 @@ func solder() -> bool:
 	if _busy:
 		return false
 	if _heat < 0.8:
-		Captions.say(self, "The iron is cold." if not iron_on else "Not hot yet. Count to five, like the card says.")
+		Captions.say(self, "The iron is cold." if not iron_on else "The iron is not hot enough yet.")
 		return false
 	if joints == JOINTS:
 		joints = 0
 		_show()
-		Captions.say(self, "You scrape the board clean. It has forgiven worse.")
+		Captions.say(self, "You scrape the board clean.")
 		return true
 	_busy = true
 	var spot := _dots[joints].position
@@ -115,7 +115,7 @@ func solder() -> bool:
 	await move.finished
 	_busy = false
 	if joints == JOINTS:
-		Captions.say(self, "Fifteen joints. Not one of them leads anywhere.")
+		Captions.say(self, "All fifteen joints are done.")
 	return true
 
 

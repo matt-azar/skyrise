@@ -31,7 +31,7 @@ func show_best(best: Dictionary) -> void:
 		_line("THE EVENING HALYARD", 0.019, 0.215, "masthead", slip)
 		_line(play.title, 0.02, 0.172, "serif", slip, Color("a8481f"))
 		if notice.is_empty():
-			_line("No notice yet.\nThe paper is holding\na space.", 0.026, 0.0, "hand", slip, Color("8a7c62"))
+			_line("No review yet.", 0.026, 0.0, "hand", slip, Color("8a7c62"))
 		else:
 			_line(notice.headline, 0.033, 0.095, "serif_bold", slip)
 			_line(notice.words, 0.02, -0.035, "serif", slip)

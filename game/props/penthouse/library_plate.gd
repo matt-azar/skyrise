@@ -90,7 +90,7 @@ func _city(lit: float) -> void:
 
 
 func _route() -> void:
-	var stops: Array[Array] = [[60, 590, "Curb"], [220, 590, "Desk"], [330, 590, "Elevator"], [330, 330, "Floor 52 (wrong)"], [330, 90, "80"], [470, 90, "Coat"], [610, 90, "Table"]]
+	var stops: Array[Array] = [[60, 590, "Curb"], [220, 590, "Desk"], [330, 590, "Elevator"], [330, 330, "Floor 52"], [330, 90, "80"], [470, 90, "Coat"], [610, 90, "Table"]]
 	var line := PackedVector2Array()
 	for stop: Array in stops:
 		line.append(Vector2(stop[0], stop[1]))

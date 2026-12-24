@@ -13,9 +13,6 @@ const LEAN := -0.3
 const KEYS: Array[String] = ["1234567890", "QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM,./"]
 const HINT := "Type.      [Enter]  New line      [Tab]  Take the page"
 
-## Types a line by itself once, while the player is elsewhere.
-@export var haunted := false
-
 var lines: Array[String] = [""]
 
 var _station: PropStation
@@ -26,23 +23,16 @@ var _typed: Label3D
 var _keys: MultiMesh
 var _arm: Node3D
 var _pressed: Dictionary[int, float] = {}
-var _ghost := ""
-var _wait := 0.0
-var _ghosts := 0
 
 
 func _ready() -> void:
 	remember()
-	add_to_group(RadioNews.WATCHED)
 	_make_carriage()
 	_make_keys()
 	var focus := Vector3(0, 0.17, -0.03)
 	_station = station("Type", HINT, Vector3(0.42, 0.24, 0.4), Vector3(0, 0.12, 0), Vector3(0, 0.44, 0.34), focus)
 	_station.pressed.connect(_on_pressed)
-	_station.began.connect(func() -> void:
-		_ghost = ""
-		set_process(true))
-	_station.finished.connect(_wait_for_quiet)
+	_station.began.connect(set_process.bind(true))
 	_write()
 	set_process(false)
 
@@ -51,17 +41,12 @@ func text() -> String:
 	return "\n".join(lines).strip_edges()
 
 
-func room_says() -> String:
-	return "" if text().is_empty() else "typed"
-
-
 func capture() -> Variant:
-	return {"lines": lines, "ghosts": _ghosts}
+	return {"lines": lines}
 
 
 func restore(state: Variant) -> void:
 	lines.assign(state.lines)
-	_ghosts = int(state.ghosts)
 	_write()
 
 
@@ -133,36 +118,8 @@ func _process(delta: float) -> void:
 		if depth <= 0.0:
 			_pressed.erase(index)
 	_arm.rotation.x = lerpf(_arm.rotation.x, 0.0, 1.0 - exp(-26.0 * delta))
-	if _ghost.is_empty():
-		if _pressed.is_empty() and not _station.in_use():
-			set_process(false)
-		return
-	_wait -= delta
-	if _wait <= 0.0:
-		_wait = randf_range(0.13, 0.34)
-		type(_ghost[0])
-		_ghost = _ghost.substr(1)
-
-
-## Once left alone, it has something to add.
-func _wait_for_quiet() -> void:
-	if not haunted or _ghosts > 0 or not is_inside_tree():
-		return
-	await get_tree().create_timer(30.0, false).timeout
-	haunt()
-
-
-func haunt() -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Node3D
-	if _station.in_use() or _ghosts > 0 or player == null or player.global_position.distance_to(global_position) < 3.0:
-		return
-	_ghosts += 1
-	if not lines[-1].is_empty():
-		new_line()
-	var said: Array = RadioNews.data().typist
-	_ghost = String(said[randi() % said.size()])
-	_wait = 0.8
-	set_process(true)
+	if _pressed.is_empty() and not _station.in_use():
+		set_process(false)
 
 
 func _strike(letter: String) -> void:

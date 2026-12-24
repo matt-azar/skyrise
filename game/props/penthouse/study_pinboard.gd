@@ -52,5 +52,5 @@ func _on_used(player: Player) -> void:
 		Hands.of(player).discard()
 		sound("click", corner, -10.0, 0.8)
 	else:
-		Captions.say(self, "A spare pin. The typewriter has paper.")
+		Captions.say(self, "There is a spare pin. The typewriter has paper.")
 	_tell()

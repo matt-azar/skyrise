@@ -1,7 +1,7 @@
 class_name SecurityVigilanceTester
 extends Prop
-## A lamp, a button and a clock. The lamp comes on when it likes, and the clock
-## says how long it took anybody to notice.
+## A lamp, a button and a clock. The lamp comes on after a few seconds, and the
+## clock says how long the player took to press the button.
 
 enum Step { IDLE, WAITING, LIT }
 
@@ -47,12 +47,11 @@ func push() -> void:
 			_face.text = ". . ."
 			set_process(true)
 		Step.WAITING:
-			Captions.say(self, "Nothing had happened yet. The Warden would like to know what you saw.")
+			Captions.say(self, "You pressed the button before the lamp came on.")
 			_rest()
 		Step.LIT:
 			last = maxi(Time.get_ticks_msec() - _since, 1)
 			best = last if best == 0 else mini(best, last)
-			Captions.say(self, "Remarkable. You may have pressed it first." if last < 190 else "Awake." if last < 330 else "Awake, for a guard." if last < 700 else "The lamp was starting to worry.")
 			_rest()
 
 

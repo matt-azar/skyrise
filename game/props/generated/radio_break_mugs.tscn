@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 93e14bbd7b2dd2ed15edeaf4c58b6c86 as ea50c16023c3c4f734555121cb97eeb8
+; built from 8ec2a01ca3d0d0511865264b4163a3eb as ea50c16023c3c4f734555121cb97eeb8
 
 [ext_resource type="Material" path="res://art/materials/radio_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/radio/break_mugs.gd" id="ext_2"]

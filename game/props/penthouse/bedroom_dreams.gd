@@ -10,14 +10,14 @@ const GREEN := Color("23473d")
 const NIGHT := Color("0c1012")
 
 const WORDS: Array[String] = [
-	"You count them as they go out. You are very good at counting.",
-	"The elevator passes your floor. It is polite about it.",
-	"Somebody has pulled out your chair.",
-	"Down the stairs, and down the stairs, and you are upstairs.",
-	"The park has filled with water. All the boats have their lamps on.",
-	"Through the telescope: one window, one bed, and you, asleep.",
-	"It has been twenty to ten for a long while. You are not late.",
-	"Someone comes home. You hear the coat, the hat, the keys. Then the quiet, being kept.",
+	"A dream of a tall building. Its windows go out one by one.",
+	"A dream of an elevator that passes the right floor.",
+	"A dream of a table laid for dinner.",
+	"A dream of a long flight of stairs.",
+	"A dream of boats with lamps on a lake in the park.",
+	"A dream of a lit window, seen through the telescope.",
+	"A dream of a clock at twenty to ten.",
+	"A dream of a light under a door.",
 ]
 
 var number := 0

@@ -1,16 +1,12 @@
 {
   "lines": {
-    "stop_1": { "voice": "bf_emma", "speed": 0.92, "text": "Welcome to the Verdigris Conservatory. You are standing at the roots. Please look up. That is the same tree, and it goes on for some time." },
-    "stop_2": { "voice": "bf_emma", "speed": 0.92, "text": "Stop two. The pond. The fish here were counted in 1931. There were eleven. There are eleven. We have stopped counting." },
-    "stop_3": { "voice": "bf_emma", "speed": 0.92, "text": "Stop three. The fernery. Ferns are older than flowers, and they have opinions about it. Stand still, and you may hear one open." },
-    "stop_4": { "voice": "bf_emma", "speed": 0.92, "text": "Stop four. The desert house. Nothing in this room has asked for water since the building opened. It is a kind of pride." },
-    "stop_5": { "voice": "bf_emma", "speed": 0.92, "text": "Stop five. The canopy walk. The bridges were built around the tree. The tree has since adjusted the bridges. Both parties are satisfied." },
-    "stop_6": { "voice": "bf_emma", "speed": 0.92, "text": "Stop six. The orchids. Each one has learned to look like something it needs. You may notice that one of them looks a little like you." },
-    "stop_7": { "voice": "bf_emma", "speed": 0.92, "text": "Stop seven. The moon garden. These flowers open only in the dark, for a visitor who comes once a night. We have never seen the visitor. The flowers have." },
-    "stop_8": { "voice": "bf_emma", "speed": 0.92, "text": "Stop eight. The seed vault. Everything that has ever grown here is kept here, and a few things that have not grown yet. This is the end of the tour. You are doing very well." },
-    "pa_welcome": { "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Good evening. The conservatory is open. The conservatory has always been open." },
-    "pa_watering": { "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Watering will begin in the fernery shortly. Visitors need do nothing. Watering has finished in the fernery." },
-    "pa_ivy": { "voice": "bf_emma", "effect": "speaker", "speed": 0.92, "text": "Would Ivy please return to her pot. There is no hurry. We would just like to know." },
-    "pa_moon": { "voice": "bf_emma", "effect": "far", "speed": 0.88, "text": "The moon garden is about to open. Please lower your voices. Thank you. A little lower." }
+    "stop_1": { "voice": "bf_emma", "speed": 0.92, "text": "Welcome to the Verdigris Conservatory. You are standing at the roots of the tree. It grows through all three floors, and the stairs go up beside it." },
+    "stop_2": { "voice": "bf_emma", "speed": 0.92, "text": "Stop two. The pond. The fish were counted in 1931, and there were eleven. There are eleven today." },
+    "stop_3": { "voice": "bf_emma", "speed": 0.92, "text": "Stop three. The fernery. Ferns are more than two hundred million years older than flowers. New leaves uncurl from the middle of the plant." },
+    "stop_4": { "voice": "bf_emma", "speed": 0.92, "text": "Stop four. The desert house. The plants in this room store water in their stems and leaves. They are watered once a month." },
+    "stop_5": { "voice": "bf_emma", "speed": 0.92, "text": "Stop five. The canopy walk. The bridges were built around the tree. They have been moved twice to make room for it." },
+    "stop_6": { "voice": "bf_emma", "speed": 0.92, "text": "Stop six. The orchids. Many orchids look or smell like the insects that pollinate them. The ones on this wall grow on bark, without soil." },
+    "stop_7": { "voice": "bf_emma", "speed": 0.92, "text": "Stop seven. The moon garden. These flowers open only in the dark, and moths pollinate them. Please turn off your lamp before you go in." },
+    "stop_8": { "voice": "bf_emma", "speed": 0.92, "text": "Stop eight. The seed vault. Seeds from every plant in this conservatory are kept here at thirty-eight degrees. This is the end of the tour." }
   }
 }

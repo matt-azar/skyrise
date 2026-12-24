@@ -29,7 +29,7 @@ func _use(player: Player) -> void:
 	var held := Hands.carried(self)
 	var brought := held != null and held.id == &"painting"
 	if not brought and canvas == null:
-		Captions.say(self, "Four good frames, and nothing in them.")
+		Captions.say(self, "An empty frame.")
 		return
 	var image: String = held.data.image if brought else ""
 	if brought:

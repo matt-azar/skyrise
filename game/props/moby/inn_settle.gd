@@ -65,7 +65,7 @@ func _ready() -> void:
 		set_process(true)
 		_knife.visible = progress < 1.0
 		if progress < 0.2:
-			Captions.say(self, "“He was trying his hand at a ship under full sail, but he didn’t make much headway.” He left his jack-knife."))
+			Captions.say(self, "“He was trying his hand at a ship under full sail, but he didn’t make much headway.”"))
 	_station.finished.connect(func() -> void:
 		_knife.hide()
 		set_process(false))
@@ -98,7 +98,7 @@ func _process(delta: float) -> void:
 	if progress >= 1.0:
 		_knife.hide()
 		_station.prompt = "Look at the ship"
-		Captions.say(self, "A ship under full sail. Under it somebody has cut, small: SHE FLOATS.")
+		Captions.say(self, "The ship under full sail is finished.")
 
 
 func _cut() -> void:

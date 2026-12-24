@@ -22,7 +22,6 @@ func _ready() -> void:
 	box(Vector3(0.56, 0.36, 0.012), Vector3(0, 0.18, -0.03), "#3a3a34 r0.4", lid)
 	box(Vector3(0.53, 0.33, 0.02), Vector3(0, 0.18, -0.016), "#57523f r1.0", lid)
 	label("PROPERTY OF THE SURVEYOR", 0.017, Vector3(0, 0.22, -0.005), Color("d8c98e"), "sign", lid)
-	label("Please do not measure twice.", 0.014, Vector3(0, 0.19, -0.005), Color("c8ba86"), "typed", lid)
 	for id: String in PLACES:
 		var item := YellowTools.make(id)
 		item.position = PLACES[id]
@@ -39,7 +38,7 @@ func _take(id: String, by: Player) -> void:
 	give(by, YellowTools.make(id))
 
 
-## A tool lying about finds its own way back.
+## Puts back tools that were left lying about.
 func _tidy() -> void:
 	var floors := FloorManager.containing(self)
 	if floors == null or player_distance() < 3.0 or not is_unseen(Vector3(0, 0.12, 0)):

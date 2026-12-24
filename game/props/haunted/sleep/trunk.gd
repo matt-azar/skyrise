@@ -1,6 +1,6 @@
 extends HauntedSleep
 ## The blanket chest at the foot of the bed: letters in a ribbon, a veil, and
-## moths, who had it to themselves for some time.
+## moths, in the blankets.
 
 const SIZE := Vector3(1.05, 0.5, 0.5)
 
@@ -52,6 +52,6 @@ func _ready() -> void:
 			_moths_left = false
 			flock.restart()
 			sound(A + "moths", Vector3(0, 0.6, 0), -6.0)
-			Captions.say(self, "Moths. They seem embarrassed.")
+			Captions.say(self, "There are moths in the blankets.")
 	moving.append(_lid)
 	move(_lid, false, true)

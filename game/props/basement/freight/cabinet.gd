@@ -5,14 +5,14 @@ extends Prop
 
 const TITLES: Array[String] = ["A to C", "D to K", "L to R", "S to Z"]
 const FOUND: Array[String] = [
-	"Folders for people who never came back for a hat.",
-	"Nothing but paper clips, linked in one long chain.",
-	"Forms in triplicate. The third copies are signed already.",
-	"Every folder has the same name on it. It is not yours.",
-	"A sandwich, filed under S.",
-	"Maps of the stacks. No two agree.",
-	"Receipts for other receipts.",
-	"An empty drawer, warm at the back.",
+	"Claim forms, 1955 to 1958.",
+	"Paper clips and rubber bands.",
+	"Blank forms in triplicate.",
+	"Letters from owners, by date.",
+	"Shipping bills.",
+	"Maps of the stacks.",
+	"Receipts.",
+	"An empty drawer.",
 ]
 
 var _drawers: Array[Node3D] = []

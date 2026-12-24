@@ -1,7 +1,7 @@
 class_name RomeTiringBook
 extends Prop
 ## The prompt-book: all of the play, on a desk, with leaves to turn and a ribbon to mark
-## the place. Somebody who stands at it too long without turning a page is prompted.
+## the place.
 ##
 ## The desk is made in tools/floors/rome_tiring.py. The words are in play.json.
 
@@ -9,20 +9,12 @@ const PAGE := Vector2(0.27, 0.3726)
 const MIDDLE := Vector3(0, 1.075, 0.02) ## The spine, halfway down.
 const SLOPE := deg_to_rad(28.0)
 const TURN_SECONDS := 0.5
-const PATIENCE := 11.0
 const HINT := "[A] [D]  Turn the page      [W] [S]  Scene      [1]-[5]  Act      [Space]  Lay the ribbon here      [Q]  Go to the ribbon      [Esc]  Step away"
 const S := "rome_tiring_"
-## Whispers there are recordings of: the start of the line, and its name in data/voices/rome_tiring.json.
-const RECORDED: Dictionary[String, String] = {
-	"Beware the Ides of March.": "p_ides", "The fault, dear Brutus, is not in our stars,": "p_fault", "Peace! count the clock.": "p_clock", "Cowards die many times before their deaths;": "p_cowards",
-	"Speak, hands, for me!": "p_hands", "Friends, Romans, countrymen, lend me your ears;": "p_friends", "I am Cinna the poet, I am Cinna the poet.": "p_cinna", "There is a tide in the affairs of men,": "p_tide",
-	"If we do meet again, why, we shall smile;": "p_smile", "This was the noblest Roman of them all.": "p_noblest", "Hence! home, you idle creatures, get you home.": "p_home",
-}
 
 ## The open pair of pages, counting from 0.
 var spread := 0
 var ribbon := 0
-var whispered := 0 ## For tests.
 
 var _station: PropStation
 var _book: Node3D
@@ -34,9 +26,6 @@ var _ribbon: MeshInstance3D
 var _thick: Array[MeshInstance3D] = []
 var _turning: Tween
 var _next := -1
-var _still := 0.0
-var _at_line := 0
-var _voice: Voice
 
 
 func _ready() -> void:
@@ -68,22 +57,13 @@ func _ready() -> void:
 	_paint[2].set_shader_parameter(&"back", _views[3].get_texture())
 	_make_tabs()
 	_ribbon = part(Blocks.box_mesh(Vector3(0.006, 0.0012, PAGE.y + 0.07), "#a3141c r0.6"), Vector3(0.004, 0.0, 0.03), _book)
-	_voice = Voice.add_to(self, Vector3(0.5, 1.5, 0.6), -14.0)
-	_voice.earshot = 0.0
 	_station = station("Read the prompt-book", HINT, Vector3(0.62, 0.3, 0.42), MIDDLE + Vector3(0, 0.05, 0), Vector3(0, 1.62, 0.66), Vector3(0, 1.1, 0.1))
 	_station.field_of_view = 47.0
 	var out := Vector3(0, 0, 0.012) + _book.basis.y * 0.45
 	_station.view.position = MIDDLE + out - _station.position
 	_station.view.basis = Basis(_book.basis.x, -_book.basis.z, _book.basis.y)
 	_station.pressed.connect(_press)
-	_station.began.connect(func() -> void:
-		_still = 0.0
-		set_process(true))
-	_station.finished.connect(func() -> void:
-		set_process(false)
-		_voice.stop())
 	remember()
-	set_process(false)
 	_settle()
 
 
@@ -148,7 +128,6 @@ func _press(event: InputEvent) -> void:
 		turn_to(ribbon)
 	elif event.is_action_pressed(&"fire"):
 		ribbon = spread
-		_still = 0.0
 		sound(S + "cloth", MIDDLE, -16.0, 1.4)
 		_place_ribbon()
 		Captions.say(self, "The ribbon lies at Act %s, scene %s." % [scene_now()[0], scene_now()[2]] if not scene_now().is_empty() else "The ribbon lies at the front.", 2.5)
@@ -178,8 +157,6 @@ func _go_scene(step: int) -> void:
 
 func turn_to(to: int) -> void:
 	to = clampi(to, 0, spreads() - 1)
-	_still = 0.0
-	_at_line = 0
 	if _turning != null and _turning.is_running():
 		_turning.kill()
 		_settle()
@@ -201,8 +178,8 @@ func turn_to(to: int) -> void:
 	_turning.tween_callback(_settle)
 
 
-func _draw_page(which: int, page: int, mark := -1) -> void:
-	_sheets[which].show_page(page, mark)
+func _draw_page(which: int, page: int) -> void:
+	_sheets[which].show_page(page)
 	_views[which].render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
@@ -221,33 +198,3 @@ func _settle() -> void:
 func _place_ribbon() -> void:
 	_ribbon.visible = true
 	_ribbon.position.y = 0.012 if ribbon == spread else -0.014
-
-
-## A whisper of the next line on the open pages.
-func _process(delta: float) -> void:
-	_still += delta
-	if _still < PATIENCE:
-		return
-	_still = PATIENCE - 7.0
-	var found: Array = []
-	for side: int in 2:
-		var lines: Array = RomeTiringPage.layout()[spread * 2 + side].lines
-		for i: int in lines.size():
-			if lines[i].kind == "verse" and not String(lines[i].say).is_empty():
-				found.append([side, i, String(lines[i].say)])
-	if found.is_empty():
-		return
-	var pick: Array = found[_at_line % found.size()]
-	for ahead: Array in found.slice(_at_line, _at_line + 14): # Better a line she can really be heard to say.
-		if RECORDED.has(ahead[2]):
-			pick = ahead
-			break
-	_at_line = found.find(pick) + 1
-	whispered += 1
-	for side: int in 2:
-		_draw_page(side, spread * 2 + side, int(pick[1]) if side == pick[0] else -1)
-	if RECORDED.has(pick[2]):
-		_voice.speak("rome_tiring/" + RECORDED[pick[2]])
-	else:
-		sound(S + "whisper_%d" % randi_range(0, 2), Vector3(0.5, 1.5, 0.6), -18.0)
-	Captions.say(self, "(whispered)  " + String(pick[2]), 3.6)

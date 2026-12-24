@@ -25,9 +25,9 @@ func _ready() -> void:
 	HotelFood.bar(drawers[1], [Vector3(-0.12, 0.01, 0.05), Vector3(0.1, 0.012, 0.02)], 0.004, "haunted_silver")
 	HotelFood.turned(drawers[1], [0.018, 0.0, 0.0, 0.04], Vector3(0.11, 0.004, 0.02), "haunted_silver")
 	handle("Look at the card", Vector3(0.12, 0.05, 0.12), Vector3(-0.05, 0.03, -0.06), func(_by: Player) -> void:
-		Captions.say(self, "\"Mrs. Tansy: plates in the left cupboard. YOU put them there. T.\""), drawers[1])
+		Captions.say(self, "\"Soup plates in the left cupboard. Tureen in the kitchen. E.T.\""), drawers[1])
 	box(Vector3(0.1, 0.001, 0.07), Vector3(-0.05, 0.004, -0.06), "#d8ccac r1", drawers[1])
 	rounded(Vector3(0.065, 0.025, 0.09), 0.004, Vector3(0.05, 0.014, 0), "#5a1f34 r0.6", drawers[2])
 	handle("Cut the cards", Vector3(0.12, 0.07, 0.14), Vector3(0.05, 0.03, 0), func(_by: Player) -> void:
 		sound("hotel_cards", Vector3(0.6, 0.8, 0.3), -10.0)
-		Captions.say(self, ["The queen of spades.", "The queen of spades. Again.", "The ace of hearts. Somebody turned it over first.", "A blank card. It has been dealt before.", "Thirteen of clubs."].pick_random()), drawers[2])
+		Captions.say(self, ["The queen of spades.", "The ace of hearts.", "The four of clubs.", "The jack of diamonds.", "The nine of spades."].pick_random()), drawers[2])

@@ -7,21 +7,21 @@ const SIDE_X := -1.147 # The faces of the cubicle's walls.
 const BACK_Z := -0.4725
 ## Meters across, and what is said about each up close.
 const THINGS: Dictionary[String, Array] = {
-	"card_arch": [0.105, "Washington Arch, in the snow. Nothing is written on the back."],
-	"card_hudson": [0.105, "The Hudson. \"Thinking of you all up there.\""],
-	"card_elevated": [0.105, "The elevated railroad. It was taken down before anyone here was born."],
-	"card_library": [0.105, "The library. \"Your book is still overdue.\""],
-	"card_liberty": [0.105, "Liberty. \"You can see your window from here.\""],
-	"card_bridge": [0.166, "Brooklyn Bridge, late afternoon. Postmarked, but the date is smudged."],
-	"calendar": [0.2, "The days stop being crossed off on the 17th. The 24th is circled."],
-	"tower": [0.23, "\"Where Mom works.\" One window is colored in."],
-	"cat": [0.23, "A cat, or a very small horse."],
-	"team": [0.21, "All of us, Accounts. Nobody is in the picture."],
-	"beach": [0.16, "Two deck chairs. Nobody is in them, either."],
+	"card_arch": [0.105, "Washington Arch at winter twilight."],
+	"card_hudson": [0.105, "The Hudson from Riverside Drive."],
+	"card_elevated": [0.105, "The Elevated Railroad at 110th Street."],
+	"card_library": [0.105, "The New York Public Library."],
+	"card_liberty": [0.105, "The Statue of Liberty."],
+	"card_bridge": [0.166, "Brooklyn Bridge, late afternoon."],
+	"calendar": [0.2, "December. The 24th is circled."],
+	"tower": [0.23, "A child's drawing of the building."],
+	"cat": [0.23, "A child's drawing of a cat."],
+	"team": [0.21, "The meeting room, with new chairs."],
+	"beach": [0.16, "Two deck chairs on a beach."],
 	"chair": [0.08, "A photograph of this chair."],
-	"note_plant": [0.076, "Water the fern."],
-	"note_ext": [0.076, "An extension number: 489."],
-	"note_ivy": [0.076, "Back in 5 minutes. The glue has dried out."],
+	"note_plant": [0.076, "Water the fern on Mondays."],
+	"note_ext": [0.076, "Records, extension 200."],
+	"note_ivy": [0.076, "Back in 5 minutes. Signed Theo."],
 }
 ## [thing, along the wall, height, degrees out of true]. Things on the side
 ## wall are measured toward the aisle, and on the back wall to the right.

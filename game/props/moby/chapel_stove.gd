@@ -41,7 +41,7 @@ func _ready() -> void:
 	handle("Warm your hands", Vector3(0.44, 0.2, 0.66), Vector3(0, 0.74, 0.1), func(_player: Player) -> void:
 		_warmed += 1
 		sound("moby_chapel_wool", Vector3(0, 0.7, 0.2), -10.0)
-		Captions.say(self, ["Warm on one side. The other side stays outdoors.", "“...the one warm spark in the heart of an arctic crystal.”", "Somebody has scratched a very small whale into the lid."][(_warmed - 1) % 3]))
+		Captions.say(self, ["The stove is hot.", "“...the one warm spark in the heart of an arctic crystal.”", "There is a small whale scratched into the lid."][(_warmed - 1) % 3]))
 	var clock := Timer.new()
 	clock.wait_time = 2.0
 	clock.timeout.connect(_burn)
@@ -66,7 +66,7 @@ func add_log() -> void:
 	if not is_open:
 		set_open(true, true)
 	elif fuel > LOGS - 0.6:
-		Captions.say(self, "It is as full as it will go.")
+		Captions.say(self, "The stove is full.")
 	else:
 		fuel = minf(fuel + 1.0, LOGS)
 		sound("moby_chapel_log", FIRE, -3.0, randf_range(0.94, 1.06))

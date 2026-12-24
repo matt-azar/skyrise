@@ -1,19 +1,19 @@
 extends Prop
-## A shelf of books that are only covers. Each can be taken and opened.
+## A shelf of books with nothing inside their covers. Each can be taken and opened.
 
 const TITLES: Array[Array] = [
-	["A Book", "#7a2f2a", "Two covers, meeting."],
-	["The Other Book", "#2f4a66", "Nothing. It feels as if it was just about to say something."],
-	["Volume Two", "#4b5a3a", "There is no page one in Volume Two either."],
-	["Volume Two", "#4b5a3a", "The same as Volume Two."],
-	["How It Ends", "#23272c", "It ends at once."],
-	["Red", "#a8402c", "Red, all the way through."],
-	["Letters to Nobody", "#b59a68", "They are not in here. They must have been sent."],
-	["Book, With Sea", "#3f7a86", "Held to the ear, it makes a sound."],
-	["Quiet Stories", "#5a4a66", "Very."],
-	["The Middle Part", "#7d7a6c", "Missing."],
-	["What People Say", "#8a5a34", "\"Hello,\" probably."],
-	["Index", "#39424a", "It lists one thing, and the thing is this book."],
+	["Poems", "#7a2f2a"],
+	["Italian Gardens", "#2f4a66"],
+	["Volume Two", "#4b5a3a"],
+	["Volume Two", "#4b5a3a"],
+	["The Late Train", "#23272c"],
+	["Home Cooking", "#a8402c"],
+	["Letters", "#b59a68"],
+	["Sea Stories", "#3f7a86"],
+	["Short Stories", "#5a4a66"],
+	["A History of France", "#7d7a6c"],
+	["Good Manners", "#8a5a34"],
+	["Dictionary", "#39424a"],
 ]
 
 
@@ -78,7 +78,7 @@ static func hold(i: int) -> Held:
 		front.create_tween().tween_property(front, "rotation:z", 2.3 if opening else 0.0, 0.35).set_trans(Tween.TRANS_SINE)
 		Sounds.play(player.camera, "page", Vector3.ZERO, -8.0, 0.8 if opening else 0.7)
 		if opening:
-			Captions.say(player, TITLES[i][2], 4.0)
+			Captions.say(player, "There are no pages in it.", 4.0)
 		held.verb = "Close" if opening else "Open"
 		Hands.of(player).describe()
 	return item

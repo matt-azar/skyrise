@@ -84,7 +84,7 @@ func _use_slot(player: Player) -> void:
 	var wanted := Cartridges.carried(self)
 	if wanted.is_empty():
 		if inside.is_empty():
-			Captions.say(self, "It wants a cartridge.")
+			Captions.say(self, "There is no cartridge in the console.")
 		else:
 			var game := eject()
 			hands.take(hold(_piece_for(game)))
@@ -170,7 +170,7 @@ func _shape_of(game_id: String) -> float:
 func _fail_to_start() -> void:
 	var made_for: String = {"Tin Robot": "TR-8", "Kestrel": "Kestrel 16"}.get(ArcadeMemories.game(inside).get("maker", ""), "")
 	if not made_for.is_empty():
-		Captions.say(self, "It fits, and nothing happens. That one was made for the %s." % made_for)
+		Captions.say(self, "This cartridge is for the %s." % made_for)
 		return
 	var kit := ModelKit.new()
 	kit.art("label/" + inside, PICTURE.y * 0.96, Vector3.ZERO, Vector3.ZERO, 1.0)
@@ -183,7 +183,7 @@ func _fail_to_start() -> void:
 		_roll.hide()
 		_glow.hide()
 		sound("click", TUBE, -8.0)
-		Captions.say(self, "The title comes up, and the picture folds. That one is only for the shelf."))
+		Captions.say(self, "This cartridge is broken."))
 
 
 func _restart_tween() -> void:

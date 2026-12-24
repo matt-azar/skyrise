@@ -15,10 +15,10 @@
      "line": true
     },
     {
-     "text": "What is on show is one part in a hundred. This is some of the rest."
+     "text": "About one object in a hundred is on show. Some of the others are kept here."
     },
     {
-     "small": "Drawers and doors may be opened. Please leave things where their cards say they are."
+     "small": "Drawers and doors may be opened. Please put things back where you found them."
     }
    ]
   ]
@@ -42,7 +42,7 @@
      "text": "Four wax cylinders, 1909 to 1931"
     },
     {
-     "small": "A needle cut each groove from the sound itself. Every playing wears a little of it away."
+     "small": "The needle cut each groove as the sound was made. Every playing wears it a little."
     }
    ]
   ]
@@ -63,10 +63,10 @@
      "line": true
     },
     {
-     "text": "How to read a skull: look at the teeth first, then the eyes, then where the jaw was tied on."
+     "text": "To read a skull, look at the teeth, then the eyes, then the places where the jaw muscles were attached."
     },
     {
-     "small": "Eyes that face front judge distance. Eyes at the side watch for company."
+     "small": "Eyes that face front judge distance. Eyes at the side see more of the ground around them."
     }
    ]
   ]
@@ -90,7 +90,7 @@
      "text": "Elephant bird, Madagascar"
     },
     {
-     "small": "The largest egg of any known animal. This one came in eight pieces. Seven are left to fit."
+     "small": "The largest egg of any known animal. This one is in eight pieces. Seven still have to be fitted."
     }
    ]
   ]
@@ -109,11 +109,11 @@
      "points": 60
     },
     {
-     "hand": "Turned the wheels at 2 as usual. Found the shelves already open at D. Shut them. Open again at 4.",
+     "hand": "The rolling shelves were open at D at 2:00 and again at 4:00. I shut them both times.",
      "points": 54
     },
     {
-     "hand": "I expect it is the building settling.   O.P.",
+     "hand": "The floor may not be level there.   O.P.",
      "points": 54
     }
    ]
@@ -141,24 +141,24 @@
      "text": "Dear Trustees,"
     },
     {
-     "text": "The landlord wants our building for a parking garage. The new tower has offered us two empty floors until we find something better. I have said yes. It is only temporary."
+     "text": "The landlord wants our building for a parking garage. The new tower has offered us two empty floors until we find something better. I have said yes."
     },
     {
-     "text": "The Triceratops will go up in pieces. So shall I, I expect."
+     "text": "The Triceratops will go up in pieces. The movers want $1,140."
     }
    ],
    [
     {
-     "text": "Mr. Pell has measured the freight elevator. The mammoth fits if she lowers her head, which she is in no position to refuse."
+     "text": "Mr. Pell has measured the freight elevator. The mammoth will fit if we take off her head and tusks."
     },
     {
-     "text": "We open June 19. Please wear comfortable shoes."
+     "text": "We open June 19. Please come at noon if you can."
     },
     {
      "gap": 10
     },
     {
-     "text": "Yours in haste,"
+     "text": "Yours sincerely,"
     },
     {
      "hand": "Maud Wexcombe"
@@ -182,18 +182,18 @@
      "text": "Dear Edith,"
     },
     {
-     "text": "You ask why I bother with a Hall of the Present when anyone can look out of a window."
+     "text": "You asked about the Hall of the Present."
     },
     {
-     "text": "Because nobody does. Every hall downstairs is full of things that were ordinary once. Nobody saved a Tuesday from the Cretaceous."
+     "text": "It will show ordinary things from this year, so that people can see them in a hundred years. Most of what we have downstairs was common in its own time."
     }
    ],
    [
     {
-     "text": "So: one bus transfer, one lunch, one conversation overheard in an elevator. I have built the cases. I can't decide what goes in first."
+     "text": "I have a bus transfer, a lunch pail and a telephone directory. The cases are built. I have not decided what goes in the first one."
     },
     {
-     "text": "Mr. Pell says to put in a mirror and be done with it. He was joking. I have ordered one."
+     "text": "Mr. Pell suggested a mirror, and I have ordered one."
     },
     {
      "hand": "Your Maud"
@@ -211,11 +211,11 @@
   "pages": [
    [
     {
-     "hand": "Combination is filed in the catalogue under S, where nobody ever looks.",
+     "hand": "The safe's combination is on a card in the catalogue, under S.",
      "points": 54
     },
     {
-     "hand": "Third drawer from the end, row three.   M.W.",
+     "hand": "M.W.",
      "points": 48
     }
    ]
@@ -244,19 +244,19 @@
       ],
       [
        "Case 2",
-       "What they had in their pockets"
+       "Contents of a coat pocket"
       ],
       [
        "Case 3",
-       "A Tuesday"
+       "A lunch pail"
       ],
       [
        "Case 4",
-       "The view, as of now"
+       "The view from level 7"
       ],
       [
        "Case 5",
-       "Leave empty"
+       "Not decided"
       ]
      ]
     },
@@ -264,7 +264,7 @@
      "gap": 6
     },
     {
-     "small": "Opening date: when it stops changing.  M. Wexcombe"
+     "small": "Opening date to be set.  M. Wexcombe"
     }
    ]
   ]
@@ -329,7 +329,7 @@
      ]
     },
     {
-     "small": "Mammoth measured twice. Elevator measured three times."
+     "small": "Drawn by O. Pell, April 1931"
     }
    ]
   ]
@@ -350,16 +350,16 @@
      "line": true
     },
     {
-     "text": "Four stories, brownstone, with a glass roof over the whales. Steam heat on alternate days."
+     "text": "Four stories, brownstone, with a glass roof over the whales. Steam heat."
     },
     {
      "gap": 8
     },
     {
-     "text": "Sold 1931. Now holds 212 automobiles."
+     "text": "Sold in 1931. It is now a garage for 212 automobiles."
     },
     {
-     "hand": "I still have the key. M.W.",
+     "hand": "Return the door keys to the agent. M.W.",
      "color": "dce8f2"
     }
    ]
@@ -384,7 +384,7 @@
      "text": "Depth off 53rd Street, in fathoms, by lead line: 9, 9, 10, 9, 14, 9."
     },
     {
-     "text": "Repeat the fifth. It was 9 last year."
+     "text": "The fifth was 9 last year. Please check it."
     },
     {
      "small": "Survey boat Limpet, 1928"
@@ -423,11 +423,11 @@
       ],
       [
        "403",
-       "Mr. Pell's lunch"
+       "Bookcases"
       ],
       [
        "404",
-       "(no crate)"
+       "Office chairs"
       ],
       [
        "405 to 611",
@@ -439,7 +439,7 @@
      "gap": 8
     },
     {
-     "small": "All received on level 7 and counted twice. We have one more than we packed."
+     "small": "All received on level 7, June 2."
     }
    ]
   ]

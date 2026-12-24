@@ -413,13 +413,13 @@ static func tunes() -> Dictionary:
 func _on_hymn_book() -> void:
 	if not _playing.is_empty():
 		if serving:
-			Captions.say(self, "Not while he is watching.")
+			Captions.say(self, "The organ is playing for the service.")
 		else:
 			stop_hymn()
 		return
 	var service := MobyChapelService.of(self)
 	if service != null and service.is_on():
-		Captions.say(self, "Not during the sermon.")
+		Captions.say(self, "The organ can't be played during the sermon.")
 		return
 	var board := get_tree().get_first_node_in_group(MobyChapelBoard.GROUP) as MobyChapelBoard
 	var number := board.number(0) if board != null else 18
@@ -429,7 +429,7 @@ func _on_hymn_book() -> void:
 		Captions.say(self, "There is no number on the board.")
 	else:
 		sound("moby_chapel_pump", Vector3(0, 0.3, 0), -8.0, 0.8)
-		Captions.say(self, "Number %d. The organ takes a breath, and lets it out again. It knows 18 and 100." % number)
+		Captions.say(self, "The organ has no hymn for number %d. It plays 18 and 100." % number)
 
 
 func play_hymn(id: String, for_service := false) -> void:

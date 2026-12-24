@@ -44,7 +44,7 @@ var _home: Vector3
 static func badge_sheet() -> Dictionary:
 	return {"name": "visitor badge", "style": "plain", "size": [0.09, 0.07], "accent": "b5562a", "pages": [[
 		{"title": "VISITOR", "center": true, "points": 96}, {"line": true},
-		{"columns": [["Name", "You"], ["To see", "Ivy, ext. 226"], ["Date", "Oct. 17, 1986"], ["Out", ""]], "points": 50}, {"gap": 4},
+		{"columns": [["Name", ""], ["To see", "H. Brandt, ext. 101"], ["Date", "Oct. 17, 1986"], ["Out", ""]], "points": 50}, {"gap": 4},
 		{"small": "Return this badge when you leave.", "center": true, "points": 44}]]}
 
 
@@ -347,7 +347,7 @@ func insert() -> void:
 		return
 	if Office80Breaks.quarters() < 1:
 		_say("50 CENTS")
-		Captions.say(self, "No quarters. Someone always leaves one in the coin return.")
+		Captions.say(self, "You have no quarters. Try the coin return.")
 		return
 	Office80Breaks.add_quarters(-1)
 	credit += 1
@@ -367,7 +367,7 @@ func _give_back() -> void:
 		Office80Breaks.add_quarters(credit)
 		credit = 0
 		sound("office80_coin_return", Vector3(PANEL, 0.7, 0.4), -6.0)
-		Captions.say(self, "Your money back. " + Office80Breaks.purse())
+		Captions.say(self, "Your money is returned. " + Office80Breaks.purse())
 	_letter = -1
 	_refresh()
 	_show_hint()
@@ -376,12 +376,12 @@ func _give_back() -> void:
 func _find_change(_player: Player) -> void:
 	sound("office80_ratchet_tick", Vector3(PANEL, 0.7, 0.42), -10.0, 0.7)
 	if Office80Breaks.quarters() + credit >= PRICE:
-		Captions.say(self, "Empty. " + Office80Breaks.purse())
+		Captions.say(self, "The coin return is empty. " + Office80Breaks.purse())
 		return
 	var found := PRICE - Office80Breaks.quarters() - credit
 	Office80Breaks.add_quarters(found)
 	sound("office80_coin_return", Vector3(PANEL, 0.7, 0.4), -8.0)
-	Captions.say(self, "Someone forgot %s. Lucky." % ("a quarter" if found == 1 else "two quarters"))
+	Captions.say(self, "Somebody left %s here." % ("a quarter" if found == 1 else "two quarters"))
 
 
 func _press(key: int) -> void:
@@ -450,7 +450,7 @@ func vend(index: int, sure := false) -> void:
 		_refresh()
 		_show_hint()
 		if _station.in_use():
-			Captions.say(self, "It hangs there, looking at you.")
+			Captions.say(self, "It is stuck on the spiral.")
 		return
 	await _fall(index)
 

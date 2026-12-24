@@ -233,7 +233,7 @@ func _pop(delta: float) -> void:
 	var through := (_heat - HEATING) / POPPING
 	if through >= 1.0:
 		_put_out()
-		Captions.say(self, "That's the last of the popping.", 2.5)
+		Captions.say(self, "The popping has stopped.", 2.5)
 		return
 	var full := popped > 0.75
 	if full and not _hopping.emitting: # Some of it jumps out by itself.
@@ -340,7 +340,7 @@ func _take_bag() -> void:
 	if in_bag > 0 and is_inside_tree():
 		Hands.of(get_tree().get_first_node_in_group(&"player") as Player).take(serve(in_bag, butter))
 		if butter >= 4:
-			Captions.say(self, "That's more butter than popcorn.", 3.0)
+			Captions.say(self, "There is more butter than popcorn.", 3.0)
 
 
 ## A bag of popcorn to carry. Butter goes from 0 to 4 squirts.
@@ -356,7 +356,7 @@ static func serve(count: int, squirts: int) -> Held:
 		_show_bag(corn, count * left / bites, squirts), func(player: Player) -> void:
 		_show_bag(corn, 0, 0)
 		held.title = "Empty popcorn bag"
-		Captions.say(player, "Only the hard ones left.", 2.5))
+		Captions.say(player, "Only unpopped kernels are left.", 2.5))
 	return held
 
 

@@ -2,16 +2,16 @@ class_name HotelChess
 extends Prop
 ## A chess table with somebody on the other side of it.
 ##
-## The opponent thinks in a thread and moves only when nobody is watching the
-## board. If the player will not look away, the chess clock ticks for a while and
-## the piece goes by itself. The player sits at +Z.
+## The opponent thinks in a thread and moves when nobody is watching the board.
+## If the player keeps looking, the chess clock ticks for a while and then the
+## move is made anyway. The player sits at +Z.
 
 const MODEL := "res://art/models/chess_set/chess_set.gltf"
 const TOP := 0.745
 const CELL := 0.058
 const NAMES: Array[String] = ["", "pawn", "knight", "bishop", "rook", "queen", "king"]
 ## How far each opponent looks, how much it misjudges, and seconds to think.
-const OPPONENTS: Array[Array] = [["polite", 1, 110, 1.0], ["careful", 3, 30, 2.0], ["unkind", 6, 0, 4.0]]
+const OPPONENTS: Array[Array] = [["beginner", 1, 110, 1.0], ["club player", 3, 30, 2.0], ["expert", 6, 0, 4.0]]
 ## Seconds of being stared at before the clock starts, and before the move.
 const PATIENCE := 24.0
 const NERVE := 32.0
@@ -273,17 +273,17 @@ func _look_at_standing(aloud: bool) -> void:
 		return
 	match standing:
 		"check":
-			Captions.say(self, "Check." if rules.side == player_side else "Check. The other chair creaks.")
+			Captions.say(self, "Check.")
 		"checkmate":
 			if rules.side == player_side:
-				Captions.say(self, "Checkmate. Your king has been laid down for you, gently.")
+				Captions.say(self, "Checkmate. You lose.")
 			else:
-				Captions.say(self, "Checkmate. The other king lies down by itself.")
+				Captions.say(self, "Checkmate. You win.")
 				Facts.put("hotel.chess_won")
 		"stalemate":
-			Captions.say(self, "Stalemate. Nobody has a move.")
+			Captions.say(self, "Stalemate. The game is a draw.")
 		"draw":
-			Captions.say(self, "A draw. It could go on like this for years.")
+			Captions.say(self, "The game is a draw.")
 
 
 func _note(move: int) -> void:
@@ -415,11 +415,11 @@ func _say_keys() -> void:
 	if not _choices.is_empty():
 		_station.say_hint("What should the pawn become?")
 	elif is_over:
-		_station.say_hint("[N]  New game      [1] [2] [3]  Polite, careful or unkind")
+		_station.say_hint("[N]  New game      [1] [2] [3]  Beginner, club player or expert")
 	elif _looks_up:
 		_station.say_hint("[Q]  Look back at the board")
 	elif is_waiting():
-		_station.say_hint("Their move. They don't like to be watched.      [Q]  Look up")
+		_station.say_hint("Their move. It is made when you look away.      [Q]  Look up")
 	else:
 		_station.say_hint("Your move, as %s      [Space]  Pick up, put down      [1] [2] [3]  Opponent: %s      [N]  %s" % [
 				"White" if player_side > 0 else "Black", OPPONENTS[strength][0], "Press again to start over" if _sure else "New game"])

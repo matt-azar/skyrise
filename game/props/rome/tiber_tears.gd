@@ -20,7 +20,7 @@ func _ready() -> void:
 		var tag := box(Vector3(0.075, 0.034, 0.002), at + Vector3(0, 0.018, 0.043), "#cdbd96 r0.95")
 		tag.rotation.x = -0.35
 		words(NAMES[i], 0.012, at + Vector3(0, 0.019, 0.0455), Color("2a2622"), "hand").rotation.x = -0.35
-	_vials = handle("Pour a citizen's tears into the river", Vector3(0.9, 0.3, 0.3), Vector3(0, 0.12, 0), _pour)
+	_vials = handle("Pour a vial into the river", Vector3(0.9, 0.3, 0.3), Vector3(0, 0.12, 0), _pour)
 	_vials.name = "Vials"
 	remember()
 
@@ -29,7 +29,7 @@ func _pour(_player: Player) -> void:
 	if poured >= VIALS: # They fill again, as eyes do.
 		poured = 0
 		_show()
-		Captions.say(self, "The river goes down. The vials are full again. Nobody is seen to weep.")
+		Captions.say(self, "The river goes down. The vials are full again.")
 		return
 	poured += 1
 	sound("rome_tiber_tear", Vector3(-0.34 + 0.17 * (poured - 1), 0.1, 0))
@@ -40,7 +40,7 @@ func _pour(_player: Player) -> void:
 	match poured:
 		1: Captions.say(self, "%s's tears. The river is a finger higher." % NAMES[0], 3.0)
 		VIALS:
-			Captions.say(self, "It kisses the top mark. Five citizens, and one handwriting.", 4.5)
+			Captions.say(self, "The river is at the top mark.", 4.5)
 			var rome := Rome.of(self)
 			if rome != null:
 				rome.tell(&"tears", {"poured": poured})
@@ -50,7 +50,7 @@ func _pour(_player: Player) -> void:
 func _show(at_once := false) -> void:
 	for i: int in VIALS:
 		_full[i].visible = i >= poured
-	_vials.prompt = ("Pour a citizen's tears into the river" if poured < VIALS else "Set the empty vials straight")
+	_vials.prompt = ("Pour a vial into the river" if poured < VIALS else "Fill the vials again")
 	var river := RomeTiberRiver.of(self)
 	if river != null:
 		river.fill(poured, at_once)

@@ -1,6 +1,6 @@
 extends Prop
 ## A mark in the road with Calpurnia's name on it: "Stand you directly in Antonius' way, /
-## When he doth run his course." Whoever does stand there is touched in passing.
+## When he doth run his course." The runner goes by, and leaves one of his straps.
 
 const HERE := 0.55
 const FROM := 8.4
@@ -69,12 +69,6 @@ func _process(delta: float) -> void:
 func _touch() -> void:
 	touched += 1
 	_strap.visible = true
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	var off := to_local(player.global_position)
-	if Vector2(off.x, off.z).length() < 1.2:
-		player.rumble = 0.016
-		player.create_tween().tween_property(player, ^"rumble", 0.0, 0.35)
-		Captions.say(self, "Something light touches your sleeve. It is meant to be lucky.", 4.0)
 	var rome := Rome.of(self)
 	if rome != null:
 		rome.tell(&"course", {"touched": touched})

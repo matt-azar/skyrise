@@ -85,7 +85,7 @@ func _draw() -> void:
 		margin = 30.0
 	elif kind == "note":
 		draw_string(Lettering.font("deco"), Vector2(0, 74), "THE EVENHOLM", HORIZONTAL_ALIGNMENT_CENTER, size.x, 44, Color("8a6a2c"))
-		draw_string(Lettering.font("serif"), Vector2(0, 108), "Forty-odd blocks from anywhere", HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Color("8a7a5a"))
+		draw_string(Lettering.font("serif"), Vector2(0, 108), "New York", HORIZONTAL_ALIGNMENT_CENTER, size.x, 24, Color("8a7a5a"))
 		draw_rect(Rect2(size.x / 2.0 - 60, 124, 120, 2), Color("8a6a2c"))
 	else:
 		draw_string(Lettering.font("deco"), Vector2(margin, 56), "The Evenholm  Writing Room", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("8a6a2c"))

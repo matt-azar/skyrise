@@ -134,7 +134,7 @@ func _work(delta: float) -> void:
 		part_way = minf(smoothstep(0.0, 1.0, minf(_time, 1.0)) , 1.0)
 		if _time >= gauge.most:
 			_let_go(false, "")
-			Captions.say(self, "Too long. The pins take it. That is what they are for.")
+			Captions.say(self, "You held it too long. The safety pins caught it.")
 	elif _time > 0.0:
 		var span := zone()
 		if _time < span.x:

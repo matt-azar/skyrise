@@ -76,8 +76,7 @@ func _process(_delta: float) -> void:
 func _sip(player: Player) -> void:
 	if level() <= 0.01:
 		return
-	var was_coffee := coffee > 0.0
-	if was_coffee:
+	if coffee > 0.0:
 		coffee = maxf(coffee - 1.0 / SIPS, 0.0)
 	else:
 		data.water = maxf(float(data.water) - 1.0 / SIPS, 0.0)
@@ -85,8 +84,6 @@ func _sip(player: Player) -> void:
 	Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.3), -12.0, randf_range(0.75, 0.9))
 	if level() < 0.02:
 		coffee = 0.0
-		if was_coffee:
-			Captions.say(player, "The grounds at the bottom look like a floor plan." if data.words != "IVY" else "It tasted exactly how you take it.")
 	_show()
 	Hands.of(player).describe()
 

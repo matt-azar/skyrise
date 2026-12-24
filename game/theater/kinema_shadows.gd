@@ -11,7 +11,6 @@ const NEAR := 0.03
 const FAR := 0.34
 const NAMES: Array[String] = ["The cat", "The gentleman", "The bird"]
 const START: Array[Vector3] = [Vector3(-0.26, -0.1, 0.04), Vector3(0.2, -0.1, 0.05), Vector3(-0.02, 0.07, 0.07)]
-const ALONE := 24.0 # Seconds with the figures kept still.
 
 ## Where each figure is: across, up, and how far toward the lamp.
 static var _cut: Shader
@@ -24,8 +23,6 @@ var from_front := true
 var _stand: PropStation
 var _screen: ShaderMaterial
 var _paper: Array[Node3D] = []
-var _still := 0.0
-var _visitor := 0.0
 var _sway := 0.0
 
 
@@ -78,7 +75,6 @@ void fragment() {
 func _begin() -> void:
 	var side := to_local(_stand.player.global_position).z
 	_stand_at(side >= 0.0)
-	_still = 0.0
 	fact("shadow_theater")
 
 
@@ -104,29 +100,22 @@ func _feel(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"fire"):
 		_stand_at(not from_front)
 		sound("step_soft_%d" % randi_range(0, 7), Vector3(0, 0, 0), -12.0)
-		_still = 0.0
 
 
 func move(by: Vector3) -> void:
 	var at := figures[held] + by
 	figures[held] = Vector3(clampf(at.x, -0.44, 0.44), clampf(at.y, -0.24, 0.24), clampf(at.z, NEAR, FAR))
-	_still = 0.0
 
 
 func _process(delta: float) -> void:
-	if not _stand.in_use() and _visitor == 0.0:
+	if not _stand.in_use():
 		return
 	var stick := _stand.stick()
 	if stick.y != 0.0:
 		move(Vector3(0, 0, -stick.y * delta * 0.22))
 	if stick.x != 0.0:
 		tilts[held] = clampf(tilts[held] - stick.x * delta * 1.4 * (1.0 if from_front else -1.0), -0.9, 0.9)
-		_still = 0.0
 	_sway += delta
-	_still += delta
-	# Left alone, it gets a fourth shadow. There is no fourth figure.
-	var wanted := 1.0 if _still > ALONE and from_front and _stand.in_use() else 0.0
-	_visitor = move_toward(_visitor, wanted, delta * (0.16 if wanted > 0.0 else 3.0))
 	_show()
 
 
@@ -141,8 +130,6 @@ func _show() -> void:
 		var bigger := LAMP / (LAMP - at.z)
 		shadows.append(Vector4(at.x * bigger, at.y * bigger, SIZE * bigger, tilts[i] + breath))
 		looks.append(Vector4(i, 0.004 + (at.z - NEAR) * 0.17, 1.0, 1.0))
-	shadows.append(Vector4(0.385 - _visitor * 0.03, -0.045, 0.46, 0.0))
-	looks.append(Vector4(1, 0.05 - _visitor * 0.02, _visitor * 0.72, 1.0))
 	_screen.set_shader_parameter(&"shadows", shadows)
 	_screen.set_shader_parameter(&"looks", looks)
 	_screen.set_shader_parameter(&"flame", 0.97 + 0.03 * sin(_sway * 9.0) * sin(_sway * 5.3))

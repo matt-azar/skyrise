@@ -1,5 +1,5 @@
 extends Prop
-## A cafe table still set for two. One cup is warm.
+## A cafe table set for two.
 
 var _lit := true
 var _flame: MeshInstance3D
@@ -15,7 +15,7 @@ func _ready() -> void:
 		add_child(cup)
 		part(Shapes.lathe(PackedVector2Array([Vector2(0.034, 0), Vector2(0, 0.0004)]), Blocks.material("#8a4a1c r0.06" if side > 0 else "#3a2418 r0.3"), 20), cup.position + Vector3(0, 0.05 if side > 0 else 0.03, 0))
 		handle("Feel the cup", Vector3(0.12, 0.12, 0.12), cup.position + Vector3(0, 0.04, 0), func(_player: Player) -> void:
-			Captions.say(self, "Still warm." if side > 0 else "Stone cold. The same tea."))
+			Captions.say(self, "The tea is warm." if side > 0 else "The tea is cold."))
 	var haze := ShopCup.steam(0.07, 0.13)
 	haze.position = Vector3(0.19, 0.81, 0.1)
 	add_child(haze)

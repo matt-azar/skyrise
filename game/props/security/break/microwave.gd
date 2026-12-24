@@ -1,6 +1,6 @@
 extends "res://game/props/hinged.gd"
-## The microwave. It takes whatever is carried and gives it back hot. It objects
-## to metal, briefly.
+## The microwave. It takes whatever is carried and gives it back hot. It stops
+## at once if there is metal inside.
 
 const PLATE := Vector3(-0.05, 0.05, 0.0)
 const SECONDS := 7.0
@@ -28,7 +28,7 @@ func _ready() -> void:
 	_spot.name = "Plate"
 	_start = handle("Start", Vector3(0.09, 0.09, 0.03), Vector3(0.18, 0.09, 0.185), func(_player: Player) -> void: start())
 	_start.name = "Start"
-	_screen = words("3:52", 0.034, Vector3(0.18, 0.215, 0.182), Color("7fe0a0"), "terminal")
+	_screen = words("0:00", 0.034, Vector3(0.18, 0.215, 0.182), Color("7fe0a0"), "terminal")
 	_hum = loop("loop_microwave", PLATE, -10.0, 10.0)
 	_describe()
 
@@ -44,7 +44,7 @@ func start() -> void:
 	_hum.play()
 	if SecurityThings.is_metal(inside):
 		sound("crack", PLATE, -4.0, 1.3)
-		Captions.say(self, "It says no, in blue.")
+		Captions.say(self, "Metal can't go in the microwave.")
 		_left = 0.6
 	_describe()
 
@@ -95,10 +95,10 @@ func _swing(now: bool, instant := false) -> void:
 
 
 func _describe() -> void:
-	_screen.text = "0:%02d" % ceili(_left * 5.0) if running else "3:52"
+	_screen.text = "0:%02d" % ceili(_left * 5.0) if running else "0:00"
 	var held := Hands.carried(self) if is_inside_tree() else null
 	_spot.enabled = is_open and (inside != null or held != null)
 	_spot.collision_layer = Interactable.LAYER if _spot.enabled else 0
 	if _spot.enabled:
 		_spot.prompt = "Take the " + inside.title.to_lower() if inside != null else "Put in the " + held.title.to_lower()
-	_start.prompt = "It is busy" if running else "Start"
+	_start.prompt = "Wait for the microwave" if running else "Start"

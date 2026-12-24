@@ -7,9 +7,9 @@ const INK := Color("221a16")
 const RED := Color("96231c")
 const LINES: Array[Array] = [
 	["THE TRAGEDY OF JULIUS CAESAR", "THE MERRY COBBLER OF ROME", "CAESAR AND THE CLOCK", "THE GHOST AT PHILIPPI", "THREE AND THIRTY WOUNDS", "PORTIA AND THE SECRET"],
-	["most lamentable", "exceeding long", "newly corrected", "very nearly true", "acted before nobody", "with fewer deaths"],
-	["with a LION, that goes surly by", "with REAL THUNDER, by hand", "with a GHOST, who is punctual", "with DAGGERS that hurt nobody", "with a CLOCK that strikes", "with BEET JUICE in quantity"],
-	["This afternoon, if dry", "At three of the clock", "On the Ides, as usual", "Until the candles give out", "Whether you come or not", "Tomorrow, creeping"],
+	["most lamentable", "exceeding long", "newly corrected", "very true", "never acted before", "with fewer deaths"],
+	["with a LION, that goes surly by", "with REAL THUNDER, by hand", "with a GHOST", "with DAGGERS that hurt nobody", "with a CLOCK that strikes", "with BEET JUICE in quantity"],
+	["This afternoon, if dry", "At three of the clock", "On the Ides of March", "By candlelight", "This evening at six", "Tomorrow afternoon"],
 ]
 const PARTS: Array[String] = ["Title", "What kind", "With what", "When"]
 
@@ -39,7 +39,7 @@ func _draw() -> void:
 	draw_rect(Rect2(27, 27, SIZE.x - 54, SIZE.y - 54), INK, false, 1.5)
 	var serif := Lettering.font("serif")
 	var bold := Lettering.font("serif_bold")
-	_line(serif, "The company, by candlelight, presents", 74, 22, INK)
+	_line(serif, "The company presents", 74, 22, INK)
 	_line(serif, "the " + String(LINES[1][chosen[1]]), 124, 34, RED if lit == 1 else INK)
 	var y := 196.0
 	for row: String in _rows(LINES[0][chosen[0]]):
@@ -52,7 +52,7 @@ func _draw() -> void:
 	_line(serif, LINES[2][chosen[2]], 600, 27, RED if lit == 2 else INK)
 	draw_line(Vector2(120, 622), Vector2(SIZE.x - 120, 622), INK, 1.5)
 	_line(bold, LINES[3][chosen[3]], 660, 28, RED if lit == 3 else INK)
-	_line(serif, "All Rome played by Mistress IVY", 702, 20, INK)
+	_line(serif, "The Citizens by the whole Company", 702, 20, INK)
 
 
 func _rows(title: String) -> PackedStringArray:

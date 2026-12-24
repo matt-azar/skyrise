@@ -6,8 +6,8 @@ extends Prop
 const CALLS: Array = [
 	["Page the owner of the grey suitcase", "page_grey"],
 	["Announce a short delay", "page_delay"],
-	["Call for a passenger named Ordinary", "page_ordinary"],
-	["Say nothing", "page_nothing"],
+	["Page a passenger", "page_passenger"],
+	["Announce boarding", "page_boarding"],
 ]
 
 @export var gate := "D1"
@@ -61,13 +61,13 @@ func speak(which: int) -> void:
 		2:
 			await get_tree().create_timer(7.0, false).timeout
 			if is_inside_tree():
-				airport.news.emit(&"board", {"text": "MR. ORDINARY: YOU ARE WANTED AT EVERY GATE"})
+				airport.news.emit(&"board", {"text": "PASSENGER BARLOW: PLEASE GO TO YOUR GATE"})
 
 
 func _scan(player: Player) -> void:
 	if not Hands.has(self, "airport_pass"):
 		sound("airport_locked", Vector3(0.27, 1.15, 0), -8.0)
-		Captions.say(self, "No pass. They are printed at check-in, by the stairs.")
+		Captions.say(self, "The reader needs a boarding pass. The check-in desk by the stairs prints them.")
 		return
 	sound("airport_scan", Vector3(0.27, 1.15, 0), -5.0)
 	_light.set_surface_override_material(0, Blocks.material("#2f8a4c g2"))
@@ -78,6 +78,6 @@ func _scan(player: Player) -> void:
 	var airport := Airport.of(self)
 	if airport != null and pass_card != null:
 		airport.memory["boarding"] = pass_card.ticket
-	Captions.say(self, "Thank you. Straight ahead, please.")
+	Captions.say(self, "The gate is open.")
 	for node: Node in get_tree().get_nodes_in_group(&"airport_bridge"):
 		(node as AirportBridge).unlock()

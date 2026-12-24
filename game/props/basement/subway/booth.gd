@@ -1,5 +1,5 @@
 extends Prop
-## The ticket window. Nobody is behind it, and a ticket comes out all the same.
+## The ticket window. A nickel buys one ticket.
 
 var sold := 416
 

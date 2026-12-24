@@ -141,7 +141,7 @@ func _on_platter(player: Player) -> void:
 		Hands.of(player).take(Records.held(record))
 		record = -1
 	else:
-		Captions.say(self, "Nothing on it. The bins are behind you.")
+		Captions.say(self, "There is no record on it.")
 	_show()
 
 
@@ -235,7 +235,7 @@ func _play_next(delta: float) -> void:
 	_tune()
 
 
-## Steps on the hall floor. A pause. Then the shop, as it was.
+## Steps on the hall floor, then what was done in the shop, then its music.
 func _remember() -> void:
 	var t := 1.0
 	for i: int in 7:
@@ -255,10 +255,6 @@ func _remember() -> void:
 		_speaker.play()])
 	t += 14.0
 	_then.append([t, func() -> void: _speaker.stop()])
-	t += 1.5
-	for i: int in 4: # Nearer.
-		_then.append([t, _faint.bind("step_hard_%d" % (7 - i), 0.92, -11.0 + i * 3.0)])
-		t += 0.74
 	_length = t + 5.0
 
 

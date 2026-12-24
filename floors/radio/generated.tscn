@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from cd88056021675bc1c00de622d748affe as 3e411484d97d06fac7ea3de5ec065594
+; built from e9ca4efb83902d7b7f4700187b2fb954 as fc9b71bf1a3e8bc86621d79307ffcf4e
 
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -2977,16 +2977,16 @@ sign_text = "ORGAN"
 [node name="LibraryRowAN2" parent="Props" unique_id=1000468950 instance=ExtResource("ext_115")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.2, 0, 5.42)
 fill = 2
-sign_text = "DIFFICULT LISTENING"
+sign_text = "JAZZ"
 
 [node name="LibraryRowAS2" parent="Props" unique_id=1000469115 instance=ExtResource("ext_115")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 5.78)
-sign_text = "DO NOT DANCE"
+sign_text = "WALTZES"
 
 [node name="LibraryRowBN2" parent="Props" unique_id=1000470039 instance=ExtResource("ext_115")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.2, 0, 7.52)
 fill = 2
-sign_text = "MORE ORGAN"
+sign_text = "CHOIRS"
 
 [node name="LibraryRowBS1" parent="Props" unique_id=1000470203 instance=ExtResource("ext_115")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 7.88)
@@ -3151,7 +3151,7 @@ by_itself = true
 [node name="NewsTeletypeFar" parent="Props" unique_id=1718769002 instance=ExtResource("ext_153")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.55, 0, -5.52)
 first = 9
-plate = "ALL OTHER PLACES"
+plate = "OUT OF TOWN"
 
 [node name="NewsPaperShelf" parent="Props" unique_id=1577881199 instance=ExtResource("ext_148")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.7, 0, -5.33)
@@ -3318,7 +3318,6 @@ transform = Transform3D(-0.10452851, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, -0.10
 
 [node name="NewsTypewriterEditor" parent="Props" unique_id=625301995 instance=ExtResource("ext_159")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0.75, -11.4)
-haunted = true
 
 [node name="NewsLamp" parent="Props" unique_id=656540527 instance=ExtResource("ext_147")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.75, 0.75, -10.95)
@@ -3397,7 +3396,7 @@ standing = true
 [node name="TransmitterExtinguisher" parent="Props" unique_id=1689498084 instance=ExtResource("ext_207")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.3, 0.75, 2.78)
 prompt = "Check the tag"
-lines = "Inspected monthly. Every month is signed Ivy.|The first signature is older than the extinguisher."
+lines = "Inspected monthly. The last date on the tag is October 1."
 
 [node name="TransmitterReceiverDesk" parent="Props" unique_id=622820705 instance=ExtResource("ext_206")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.4, 0, -0.6)
@@ -3434,7 +3433,7 @@ height = 0.055
 
 [node name="TransmitterClockC" parent="Props" unique_id=1420035508 instance=ExtResource("ext_214")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.84, 1.6, 1.65)
-text = "LINE 4"
+text = "STUDIO"
 height = 0.055
 
 [node name="TransmitterShelf" parent="Props" unique_id=61851767 instance=ExtResource("ext_213")]
@@ -3589,7 +3588,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.5
 [node name="BreakShoes" parent="Props" unique_id=1922706703 instance=ExtResource("ext_37")]
 transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, 12.98, 0, -7.75)
 prompt = "Look at the shoes"
-lines = "Del's shoes. Laced, side by side.|The soles are clean. All the way across."
+lines = "A pair of brown shoes, size 10."
 
 [node name="BreakDelNote" parent="Props" unique_id=2012068792 instance=ExtResource("ext_14")]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 12.6, 0.482, -8.45)
@@ -3838,7 +3837,6 @@ transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50
 
 [node name="LiveStoolFourth" parent="Props" unique_id=11409441 instance=ExtResource("ext_193")]
 transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, -15.8, 0, 7.75)
-turning = true
 
 [node name="LiveStandTheremin" parent="Props" unique_id=486276142 instance=ExtResource("ext_130")]
 transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -13.45, 0, 7.45)
@@ -4031,33 +4029,33 @@ transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9
 
 [node name="LobbyPortraitBix" parent="Props" unique_id=924303864 instance=ExtResource("ext_172")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 4.4)
-says = "Bix Halloran, The Late Late Breakfast. Eggs on air since 1971."
+says = "Bix Halloran, Early Breakfast."
 plate = "BIX HALLORAN"
 
 [node name="LobbyPortraitOdette" parent="Props" unique_id=2080654906 instance=ExtResource("ext_177")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 5.33)
-says = "Odette Crane, Slow Weather. She was right about today."
+says = "Odette Crane, The Late Weather."
 plate = "ODETTE CRANE"
 
 [node name="LobbyPortraitDel" parent="Props" unique_id=924305898 instance=ExtResource("ext_173")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 6.26)
-says = "Del Marrow. Overnight. The lamp has never been switched off, and there is no switch."
+says = "Del Marrow, Overnight."
 plate = "DEL MARROW"
 shining = true
 
 [node name="LobbyPortraitEmpty" parent="Props" unique_id=1548257380 instance=ExtResource("ext_174")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 7.19)
-says = "A frame, hung level, with nothing in it. The glass has been cleaned today."
-plate = "3:08"
+says = "An empty frame."
+plate = "NEWS"
 
 [node name="LobbyPortraitMarguerite" parent="Props" unique_id=142512490 instance=ExtResource("ext_176")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 8.12)
-says = "Marguerite Toll, Dream Traffic. Never learned to drive."
+says = "Marguerite Toll, Evening Traffic."
 plate = "M. TOLL"
 
 [node name="LobbyPortraitLund" parent="Props" unique_id=437628648 instance=ExtResource("ext_175")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.9, 1.22, 9.05)
-says = "Professor Lund, Rooms I Have Been In. This is one of them."
+says = "Professor Lund, Rooms I Have Been In."
 plate = "PROF. LUND"
 
 [node name="LobbyBench" parent="Props" unique_id=1698050560 instance=ExtResource("ext_19")]

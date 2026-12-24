@@ -5,12 +5,12 @@ const Kit := preload("res://game/props/mall/east15/kit.gd")
 
 const KINDS: Array[String] = ["bear", "rabbit", "penguin", "yeti", "octopus", "pig"]
 const SQUEEZED: Dictionary[String, Array] = {
-	"bear": ["It sighs, like a chair.", "Its name tag says Gerald. The name is crossed out."],
-	"rabbit": ["Its ears go up and come down again.", "It squeaks in a minor key."],
-	"penguin": ["It is overdressed, and knows it.", "Cold in the middle, somehow."],
-	"yeti": ["It smells of cedar and altitude.", "It would like it known that it exists."],
-	"octopus": ["Eight hugs, one after another.", "Three of its arms are holding on."],
-	"pig": ["It doesn't squeak. It clears its throat.", "Somebody has kissed its nose flat."],
+	"bear": ["It squeaks.", "The name tag says Gerald."],
+	"rabbit": ["It squeaks.", "The ears have wire in them."],
+	"penguin": ["It squeaks.", "The tie is sewn on."],
+	"yeti": ["It squeaks.", "It smells of cedar."],
+	"octopus": ["It squeaks.", "One arm has been sewn back on."],
+	"pig": ["It squeaks.", "The nose is worn flat."],
 }
 
 static var _meshes: Dictionary[String, ArrayMesh] = {}

@@ -4,9 +4,9 @@ extends Prop
 const WIDE := 0.84
 const HIGH := 1.86
 const LINES: Array[String] = [
-	"A shape, with a warm patch where a face would go.",
-	"Somebody about your height, a long way under water.",
-	"The tin has seen every king of England and one Caesar, and could not tell you which was which.",
+	"The tin is scratched. You can only see a shape.",
+	"The tin is dented. Your reflection is blurred.",
+	"The tin needs polishing.",
 ]
 
 var _tin: ShaderMaterial
@@ -33,7 +33,7 @@ func _ready() -> void:
 				names.append(String(RomeTiringClothes.GARMENTS[worn][3]))
 			if not on.is_empty():
 				names.append(String(RomeTiringClothes.HATS[on][1]))
-			Captions.say(self, "It shows %s. Whoever is inside is not mentioned." % " and ".join(names))
+			Captions.say(self, "It shows %s." % " and ".join(names))
 		_looks += 1)
 	var near := VisibleOnScreenNotifier3D.new()
 	near.aabb = AABB(Vector3(-0.5, 0, -0.1), Vector3(1, 2.1, 0.3))

@@ -18,4 +18,4 @@ func _answer() -> void:
 		return
 	sound("rome_field_horn_low", Vector3(12, 2, 0), 2.0)
 	if _rings == 3:
-		Captions.say(self, "They are getting tired of you over there.")
+		Captions.say(self, "The enemy horn answers.")

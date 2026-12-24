@@ -43,11 +43,11 @@ func _use(player: Player) -> void:
 		fed += 1
 		sound("rome_camp_munch", Vector3(0, 1.6, -0.3), -2.0)
 		_nicker()
-		Captions.say(self, ["Something large takes it out of your hand, very politely.", "Two of them want it. There is a discussion.", "Nobody back there is worried about Philippi."][(fed - 1) % 3])
+		Captions.say(self, ["One of the horses takes the hay.", "Two of the horses share the hay.", "The horses eat the hay."][(fed - 1) % 3])
 		return
 	sound("rome_camp_stamp", Vector3(0.4, 0.2, -0.6), -3.0)
 	_wait = 1.4
-	Captions.say(self, "Horses, a good many. They have heard you too.")
+	Captions.say(self, "There are a good many horses behind the cloth.")
 
 
 func _nicker() -> void:

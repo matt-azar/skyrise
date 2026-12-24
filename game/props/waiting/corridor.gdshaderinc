@@ -12,7 +12,6 @@ uniform sampler2D ceiling_picture : source_color, repeat_enable, filter_linear_m
 uniform sampler2D wood_picture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float base_y = 0.0; // The floor's height in the world.
 uniform int shift = 0;
-uniform int dark_door = -1; // A door whose light went out: n * 2, and 1 more on the north side.
 
 float fade(float away) {
 	return exp(-max(away - 3.0, 0.0) * 0.105);
@@ -52,9 +51,6 @@ vec3 wall_color(vec3 p) {
 }
 
 int door_kind(int n, int north) { // 0 dark, 1 warm, 2 cool, 3 warm with somebody's coat.
-	if (n * 2 + north == dark_door) {
-		return 0;
-	}
 	if (north == 1 && (n == 3 || n == 6 || n == 9 || n == 13)) {
 		return 1;
 	}

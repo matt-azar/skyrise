@@ -4,20 +4,20 @@ extends TapeArt
 
 ## Where each signal is: degrees east of north, and above the horizon.
 const SIGNALS: Dictionary[String, Dictionary] = {
-	"card": {"at": [-62, 24], "short": "CARD", "title": "A test card, very far off", "log": "Test card. Their star is higher up than ours."},
-	"noon": {"at": [-34, 58], "short": "NOON", "title": "Weather, from somewhere at noon", "log": "Weather loop. It is noon there. It says so every hour."},
-	"numbers": {"at": [-12, 34], "short": "NUMBERS", "title": "A woman reading numbers", "log": "Numbers. Floors, by the sound of it."},
-	"elevator": {"at": [6, 71], "short": "ELEVATOR", "title": "The inside of an elevator", "log": "An elevator, empty. It stops at every floor."},
-	"chess": {"at": [27, 44], "short": "CHESS", "title": "A chess game, no players", "log": "Chess. One side is waiting for the other."},
-	"stars": {"at": [51, 63], "short": "STARS", "title": "Stars, passing slowly", "log": "Stars. The camera is moving. I think it is coming here."},
-	"cook": {"at": [66, 30], "short": "SUPPER", "title": "A cooking program with nobody cooking", "log": "Supper is nearly ready. Table for one."},
-	"tower": {"at": [38, 12], "short": "TOWER", "title": "A tall building at dusk", "log": "A tower with one window lit. Forty-sixth floor, north side."},
+	"card": {"at": [-62, 24], "short": "CARD", "title": "Test card, Meridian TV", "log": "Test card from Meridian TV."},
+	"noon": {"at": [-34, 58], "short": "NOON", "title": "Weather, Port Dario", "log": "A weather report from Port Dario. It is noon there."},
+	"numbers": {"at": [-12, 34], "short": "NUMBERS", "title": "A woman reading numbers", "log": "Numbers, read in groups of two. No station name."},
+	"elevator": {"at": [6, 71], "short": "ELEVATOR", "title": "Security camera, elevator", "log": "A security camera in an elevator."},
+	"chess": {"at": [27, 44], "short": "CHESS", "title": "A chess broadcast", "log": "A chess game, shown move by move."},
+	"stars": {"at": [51, 63], "short": "STARS", "title": "Star field", "log": "A star field, used between programs."},
+	"cook": {"at": [66, 30], "short": "SUPPER", "title": "A cooking program", "log": "Supper for One, from another station."},
+	"tower": {"at": [38, 12], "short": "TOWER", "title": "A tall building at dusk", "log": "A tall building at dusk. One window is lit on the 46th floor."},
 }
 const WIDTH := 7.5 # How many degrees off a signal can still be heard.
 const MOVES: Array[String] = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5", "c2c3", "g8f6", "d2d3", "d7d6", "e1g1", "e8g8", "b1d2", "a7a6", "c4b3", "c5a7",
 		"h2h3", "h7h6", "f1e1", "f8e8", "d2f1", "c8e6", "b3e6", "e8e6"]
 const PACE := 3.5
-const NUMBERS: Array[String] = ["4 5", "4 6", "3 0", "5 9", "4 5", "1 3", "4 5", "0 0"]
+const NUMBERS: Array[String] = ["4 5", "4 6", "3 0", "5 9", "2 1", "8 8", "1 3", "4 5", "0 6", "7 2", "7 2", "1 9", "4 6", "3 3", "0 1"]
 
 var showing := ""
 var strength := 0.0
@@ -61,7 +61,7 @@ func _card() -> void:
 	for i: int in 24:
 		draw_rect(Rect2(150 + i * 7.5, 168, 1.0 + (24 - i) * 0.2, 30), INK)
 	draw_circle(Vector2(240, 52), 11, ORANGE)
-	words("PLEASE REPLY", Vector2(240, 220), 15, INK, "sign")
+	words("TEST TRANSMISSION", Vector2(240, 220), 15, INK, "sign")
 
 
 func _noon() -> void:
@@ -77,7 +77,7 @@ func _noon() -> void:
 		words(TOWNS[i][0], at + Vector2(0, 30), 11, INK, "sign")
 	draw_rect(Rect2(0, 222, 480, 48), Color("#1c5a88"))
 	words("NOON. CLEAR.", Vector2(110, 252), 20, Color.WHITE, "bold")
-	words("NEXT HOUR: NOON", Vector2(350, 252), 16, Color("#ffe890"), "bold")
+	words("TONIGHT: RAIN", Vector2(350, 252), 16, Color("#ffe890"), "bold")
 	dial(Vector2(440, 34), 22, 12, 0.0, Color.WHITE)
 
 
@@ -87,7 +87,7 @@ func _numbers() -> void:
 		var high := 12.0 + 60.0 * absf(sin(clock * 7.0 + i * 0.7)) * absf(sin(clock * 0.9 + i * 0.13))
 		draw_rect(Rect2(i * 10 + 1, 78 - high / 2.0, 7, high), Color("#3a7a54"))
 	words(NUMBERS[int(clock / 3.0) % NUMBERS.size()], Vector2(240, 196), 74, Color("#b8ffd0"), "terminal")
-	words("GROUP %d" % (45 + int(clock / 24.0)), Vector2(240, 242), 16, Color("#5aa878"), "terminal")
+	words("GROUP %d" % (1 + int(clock / 9.0) % 5), Vector2(240, 242), 16, Color("#5aa878"), "terminal")
 
 
 func _elevator() -> void:
@@ -132,7 +132,7 @@ func _chess() -> void:
 	words("LAST", Vector2(62, 110), 13, MUSTARD, "typed")
 	words(MOVES[done - 1] if done > 0 else "-", Vector2(62, 134), 22, CREAM, "typed")
 	words("TO MOVE", Vector2(420, 110), 13, MUSTARD, "typed")
-	words("YOU" if done == MOVES.size() else "WHITE" if done % 2 == 0 else "BLACK", Vector2(420, 134), 20, CREAM, "typed")
+	words("WHITE" if done % 2 == 0 else "BLACK", Vector2(420, 134), 20, CREAM, "typed")
 
 
 static func _board_after(count: int) -> Array[String]:
@@ -185,15 +185,13 @@ func _cook() -> void:
 	for i: int in 6:
 		var rise := fposmod(clock * 22.0 + i * 16.0, 96.0)
 		draw_circle(Vector2(136 + sin(clock * 1.2 + i * 1.7) * (8 + rise * 0.15), 100 - rise), 7.0 + rise * 0.09, Color(1, 1, 1, 0.22 * (1.0 - rise / 96.0)))
-	# A knife goes on chopping by itself.
-	var chop := absf(sin(clock * 5.5)) if fmod(clock, 9.0) < 5.0 else 0.0
 	draw_rect(Rect2(232, 154, 150, 10), Color("#c89860"))
 	for i: int in 7:
 		draw_circle(Vector2(250 + i * 8, 150), 5, Color("#e07a2c"))
-	draw_colored_polygon([Vector2(300, 148 - chop * 16), Vector2(352, 142 - chop * 22), Vector2(352, 154 - chop * 18), Vector2(304, 153 - chop * 14)], Color("#dfe4e6"))
-	draw_rect(Rect2(352, 142 - chop * 22, 36, 9), INK)
-	words("NOW STIR", Vector2(240, 226), 24, CREAM, "script")
-	words("Serves one. Serves you right.", Vector2(240, 250), 13, CREAM, "serif")
+	draw_colored_polygon([Vector2(300, 148), Vector2(352, 142), Vector2(352, 154), Vector2(304, 153)], Color("#dfe4e6"))
+	draw_rect(Rect2(352, 142, 36, 9), INK)
+	words("Simmer, 20 minutes", Vector2(240, 226), 24, CREAM, "script")
+	words("Serves one", Vector2(240, 250), 13, CREAM, "serif")
 
 
 func _tower() -> void:
@@ -204,7 +202,6 @@ func _tower() -> void:
 	for row: int in 27:
 		for column: int in 6:
 			draw_rect(Rect2(212 + column * 10, 48 + row * 8, 6, 4), Color("#171a26"))
-	var glow := 1.0 if fmod(clock, 13.0) > 0.4 else 0.2 # Somebody passes the lamp.
-	draw_rect(Rect2(242, 96, 6, 4), Color(Color("#ffd890"), glow))
-	draw_circle(Vector2(245, 98), 8, Color(1.0, 0.75, 0.4, 0.15 * glow))
+	draw_rect(Rect2(242, 96, 6, 4), Color("#ffd890"))
+	draw_circle(Vector2(245, 98), 8, Color(1.0, 0.75, 0.4, 0.15))
 	words("LIVE", Vector2(446, 26), 15, Color("#ff5a3a"), "bold")

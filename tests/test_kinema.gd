@@ -99,6 +99,3 @@ func test_shadows_and_placards() -> void:
 	for id: String in KinemaPlacard.CARDS:
 		var card := _exhibit("kinema_placard", {"exhibit": id})
 		check(card.find_children("*", "Label3D", true, false).size() == 3, id + " has no words")
-	var plinth := _exhibit("kinema_plinth")
-	_use(plinth, "Touch the plinth")
-	equal(Captions.showing(game), "It is warm.", "the plinth")

@@ -324,13 +324,13 @@ func keep() -> void:
 	if _keeping:
 		return
 	if tooth.strokes.is_empty():
-		Captions.say(self, "There is nothing on it yet. The whale left room.", 3.0)
+		Captions.say(self, "There is nothing scratched on it yet.", 3.0)
 		return
 	if not tooth.is_inked():
-		Captions.say(self, "The lines hardly show. Rub in some lampblack.", 3.0)
+		Captions.say(self, "The lines hardly show. Rub in some lampblack first.", 3.0)
 		return
 	if tooth.smeared() > 0.25:
-		Captions.say(self, "Wipe it first, or the whole ship will wear it.", 3.0)
+		Captions.say(self, "Wipe off the lampblack first.", 3.0)
 		return
 	_keeping = true
 	Pequod.enter(self, "scrimshaw")
@@ -338,7 +338,7 @@ func keep() -> void:
 	if kept.size() >= KEPT:
 		kept.pop_front()
 		_show_shelf()
-		Captions.say(self, "The shelf is full. The oldest has gone home in somebody's sock.", 3.5)
+		Captions.say(self, "The shelf is full, so the oldest tooth was taken away.", 3.5)
 	var place := kept.size()
 	var up := create_tween()
 	up.tween_property(_roll, "position", TOOTH + Vector3(0, 0.05, 0.08), 0.35).set_trans(Tween.TRANS_SINE)

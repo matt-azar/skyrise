@@ -1,5 +1,5 @@
 extends Prop
-## Tumbler. Walks round his table, bumps into nothing, and apologizes.
+## Tumbler, a toy robot that walks round his table and talks.
 
 const Squash := preload("res://game/props/mall/west16/squash.gd")
 const LINES: Array[String] = ["robot_1", "robot_2", "robot_3"]

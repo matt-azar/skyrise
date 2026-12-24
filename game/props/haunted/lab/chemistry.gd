@@ -167,11 +167,7 @@ func _react(newest: Dictionary) -> void:
 		_do("glow")
 		_do("sing")
 		_note("electrolyte")
-		Captions.say(self, "The blue of a gas flame. It hums. Q takes it in a flask.")
-		var machine := HauntedLab.machine(self)
-		if machine != null and not machine.poured:
-			machine.ghost.appear(4.0, 0.7)
-			machine._say("mixed", 1.8)
+		Captions.say(self, "It turns the blue of a gas flame. Q takes it in a flask.")
 		return
 	var before := added.slice(0, -1)
 	if before.is_empty():
@@ -193,7 +189,7 @@ func _react(newest: Dictionary) -> void:
 	_color = _color.lerp(Color(String(newest.color)), 0.45)
 	_shine *= 0.5
 	_show()
-	Captions.say(self, "It sulks. It smells of %s, only more so." % smell if before.has(newest.id) else "It smells of %s now, and something else." % smell)
+	Captions.say(self, "It smells more strongly of %s." % smell if before.has(newest.id) else "It smells of %s now." % smell)
 
 
 static func reaction(one: String, other: String) -> Dictionary:
@@ -269,7 +265,7 @@ func _flash(energy: float) -> void:
 
 func stir() -> void:
 	if added.is_empty():
-		Captions.say(self, "Nothing to stir but air.")
+		Captions.say(self, "The beaker is empty.")
 		return
 	_whirl = 7.0
 	for i: int in 3:
@@ -283,7 +279,7 @@ func empty() -> void:
 	_shine = 0.0
 	sound("haunted_lab_glug", BEAKER, -12.0, 1.2)
 	_show()
-	Captions.say(self, "Down the sink. Something under the floor says thank you.")
+	Captions.say(self, "You empty the beaker into the sink.")
 
 
 ## Pours the beaker into a flask to carry.
@@ -311,7 +307,7 @@ func take(player: Player) -> void:
 		_station.leave()
 	Hands.of(player).take(flask)
 	if right:
-		Captions.say(self, "Now the copper funnel, by the glass jars.")
+		Captions.say(self, "It goes in the copper funnel, by the glass jars.")
 
 
 # --- How it looks

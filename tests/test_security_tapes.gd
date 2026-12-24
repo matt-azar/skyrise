@@ -46,24 +46,7 @@ func test_security_tapes_play_and_go_home() -> void:
 	equal(Hands.carried(game), null, "in hand after filing")
 
 
-func test_security_tapes_odd_things_do_not_stay() -> void:
-	await _arrive()
-	var player := _prop("TapesPlayer1")
-	player.call(&"load_tape", {"tape": "office", "at": 0.0, "erased": false, "label": ""})
-	var odds: Array = player.call(&"odds")
-	check(odds.size() > 2, "nothing odd on the tape")
-	(player.get_node(^"Station") as PropStation).use(game.player)
-	player.set(&"at", float(odds[1].start) + 1.0)
-	player.set(&"_playing", false)
-	await wait_until(func() -> bool: return player.get(&"odd_showing"), 3.0, "the odd thing")
-	await wait_until(func() -> bool: return not player.get(&"odd_showing"), 4.0, "the odd thing to go")
-	var at: float = player.get(&"at")
-	check(at < float(odds[1].start) + 140.0, "the tape ran on by itself")
-	await physics_frames(60)
-	check(not player.get(&"odd_showing"), "it came back while the tape stood still")
-
-
-func test_security_tapes_lost_floors_run_backward() -> void:
+func test_security_tapes_of_old_cameras_are_snow() -> void:
 	await _arrive()
 	var shelf := _prop("TapesLost")
 	for id: String in ["none_13", "none_82"]:
@@ -71,12 +54,12 @@ func test_security_tapes_lost_floors_run_backward() -> void:
 	(shelf.get_node(^"HoleNone82") as Interactable).use(game.player)
 	var player := _prop("TapesPlayer1")
 	(player.get_node(^"Door") as Interactable).use(game.player)
-	check(player.call(&"is_snow") and player.call(&"is_backward"), "a lost floor has a picture")
+	check(player.call(&"is_snow"), "a tape without cameras has a picture")
 	(player.get_node(^"Station") as PropStation).use(game.player)
 	var first: String = player.call(&"clock")
 	player.set(&"rate", 1000.0)
 	player.call(&"advance", 1.0)
-	check(String(player.call(&"clock")) < first, "the clock ran forward")
+	check(String(player.call(&"clock")) > first, "the clock did not run")
 	(player.get_node(^"Station") as PropStation).leave()
 
 
@@ -100,7 +83,7 @@ func test_security_tapes_bench_work() -> void:
 	check(hands.item.data.erased, "the eraser did nothing")
 	var player := _prop("TapesPlayer1")
 	(player.get_node(^"Door") as Interactable).use(game.player)
-	check(player.call(&"is_snow") and not player.call(&"is_backward"), "an erased tape has a picture")
+	check(player.call(&"is_snow"), "an erased tape has a picture")
 	(player.get_node(^"Door") as Interactable).use(game.player)
 	var rack := _prop("TapesRack")
 	(rack.get_node(^"HoleHotel") as Interactable).use(game.player)

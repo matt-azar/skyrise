@@ -374,7 +374,7 @@ weights = [
     *[T(f"drum_{i}_{j}", "drum_light", x, z, y=3.04) for i, x in enumerate((-3.9, 0, 3.9)) for j, z in enumerate((3.6, 7.6, 11.6))],
 ]
 cardio = [
-    # Four treadmills face the track and the city. The last one was left on.
+    # Four treadmills face the track and the city. The last one still shows its last run.
     T("run_1", "treadmill", -5.9, 10.9, 180, left_running=True), *[T(f"run_{i + 2}", "treadmill", x, 10.9, 180) for i, x in enumerate((-4.5, -3.1, -1.7))],
     *[T(f"bike_{i + 1}", "bike", -6.95, z, 90) for i, z in enumerate((2.5, 3.8, 5.1))],
     *[T(f"row_{i + 1}", "rower", -6.4, z, 90) for i, z in enumerate((6.7, 8.1))],

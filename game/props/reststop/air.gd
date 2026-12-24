@@ -1,5 +1,5 @@
 extends Prop
-## The air conditioner under a motel window. It has one note and holds it.
+## The air conditioner under a motel window. It hums.
 
 @export var on := true
 

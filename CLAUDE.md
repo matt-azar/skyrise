@@ -13,7 +13,7 @@ Step-by-step instructions for common jobs are skills in `.claude/skills/`: `clou
 - Posters are real vintage ones wherever a public domain one fits (Matt asked for this). `tools/assets/vintage_posters.py` fetches them and puts them into the floors' pictures; run it again after any tool that redraws one of those pictures. A poster is invented only when it belongs to a floor's own story. Other brands and games are invented.
 - Player text uses American English and stays short.
 - Writing in the game is direct and minimalist, in full sentences. Matt's words: "Avoid the constant sentence fragments that aim to mimic a "casual" writing/conversation style. Make all writing direct and minimalist. Let the intrigue come from the situation, not the writing. "Show dont tell"". This covers everything read or heard: documents, voices, signs, prompts, mail and magazines.
-- Eeriness is subtle. Matt's words: "in general I want the eeriness to be subtle. A lot of it is very heavy-handed and obvious."
+- Eeriness is subtle. Matt's words: "in general I want the eeriness to be subtle. A lot of it is very heavy-handed and obvious." Read [docs/writing.md](docs/writing.md) before writing any text or adding anything strange. It has examples.
 
 ## Dev notes
 
@@ -177,7 +177,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - To add a film, check the rights of the exact print, add it to `tools/theater/films.py` and run that. It writes the Theora file, a sheet of stills and `data/theater/films.json`. Then add its id to the reel rack in `data/floors/theater.json`, its music to `Theater.MUSIC` and its rows to `docs/assets.csv`.
 - A film too big for the repository is a release file (tag `films-1`) with its `url`, size and `sha256` in `data/theater/films.json`. The feature locker downloads it once to `user://films/`.
 - The projector's lens, the screen and the balcony rail are lined up so the beam clears the rail. People standing in it throw a shadow (`Theater.shade`).
-- Render layer 6 (`Theater.ONLY_ON_FILM`) is seen by the camera behind the screen and never by the player.
+- Render layer 6 (`Theater.ONLY_ON_FILM`) is seen by cameras, such as the photo booth's, and never by the player.
 - A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
 - For another poster, add it to `tools/assets/vintage_posters.json` and to the films in `vintage_posters.py`, run that, add its caption to `data/theater/posters.json`, then hang a `poster_case` with that `film`. Lobby cards, portraits, photographs, display cases and the clock are the `decor_*` props. `tools/theater/decor.py` makes their pictures.
 - `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
@@ -237,6 +237,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `Pequod.of(node)` joins the areas: `memory`, `tell` and `news`. `Pequod.enter(self, "deep")` writes a line in the ship's log, from its `LOG`. Things there move only unwatched.
 - A disabled `Interactable` still stops the player's aim. Give it `collision_layer = 0` where something else is behind it.
 - Everything in the water on 53 uses `MobyDeep`'s materials, and `MobyDeepSea` hides the city down there. If a window is ever cut in 53, that has to change.
+- `MobyDeepSea.depth_at` says where the water is. It puts the diving dress on the player and sets `Player.diving`. A new dry room on 53 needs a `moby_deep_lock` in its doorway and its place in `DRY`, which keeps weeds and drifting specks out.
 - `tools/moby/book.py` prepares the novel. Then `godot --headless --path . --script res://tools/moby/pages.gd` counts its pages again.
 - If the mainmast moves, change `CLIMB`, `MAST` and `SHIP_HEAD` in `moby_masthead.py` and its scripts. If the windows change, run `tools/moby/masthead_spots.py`.
 - After `voices.py moby_chase`, run `tools/audio/moby_chase_whisper.py`.
@@ -264,7 +265,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - Every endless stretch jumps the player back over identical bays, so anything added there must repeat too: `yellow` corridor (four alike turns), `airport` jet bridge and carousel 3, `school` North Hall (every 2.4 m), `reststop` road (every 4 m past x = ±12), `waiting` corridor (every 3.6 m, lit by `corridor.gdshader`).
 - `yellow` (13): `yellow_plan.py` has the walls and movable panels, and `yellow.py --check` proves every arrangement leaves a way out. `YellowLight`'s own map lights it, so use `yellow_*` materials or plain paint, and call `YellowLook.convert_all` on things made later.
 - `airport` (40, 41): board text is in `data/airport/flights.json`, suitcases in `cases.json`. `Airport.of(node)` holds `memory`, `news` and `announce(line)`. `tools/airport/art.py` draws signs.
-- `school` (42, 43): pictures come from `tools/school/pictures.py` and are shown with `school_papers`. `School.of(node)` holds the clock, bells and `memory`. Locker codes are in `data/school/lockers.json`.
+- `school` (42, 43): pictures come from `tools/school/pictures.py` and are shown with `school_papers`. `School.of(node)` holds the clock and bells. Locker codes are in `data/school/lockers.json`.
 - `suburb` (70, 71): don't bake it, because its light is live and the hour changes. `house()` in `suburb.py` writes both houses. `SuburbTown.of(node)` holds the hour, lamps and `memory`. `SuburbStill` joins parts at load, so keep a part in a script variable if it moves.
 - `reststop` (72, 73): `RestStop.of(node)` holds the night, quarters and `memory`. Wet ground mirrors its `LAMPS` list, so move a lamp in both places.
 - `waiting` (74): `WaitingBureau` in `floor.tscn` holds the errand. Its forms, clerks and drawers are in `data/waiting.json`.
@@ -276,6 +277,13 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `python3 tools/floors/julius_caesar.py` puts the floor together from `tools/floors/rome_<area>.py`, one file for each area. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/rome/`.
 - `Rome.of(node)` holds `memory`, `tell` and `news`, the storm and `when_unseen`. `Rome.play(self, "3.2")` marks a scene as played, and `Rome.speeches("3.2")` gives its words.
 - The painted sky and horizon are shaders, `rome_sky` and `rome_horizon`. Veiled statues are draped by `tools/rome/statues.py`.
+
+## Restaurant
+
+- Personne, level 3, floor `restaurant`. Read `docs/restaurant.md` before changing it: it has the look, the story, the seven courses and the news.
+- `python3 tools/floors/restaurant/build.py` puts the floor together from the file for each area beside it and runs `scripts/generate`. Edit those, not the JSON. Scripts are in `game/props/restaurant/<area>/`, and tests start from `tests/restaurant_suite.gd`.
+- A plate is `RestDish.held(course, quality)`, and `RestPlace` is anywhere one can be set down. Serving all seven brings the third star.
+- Pictures are real prints, hung with `rest_prints_poster`. `tools/restaurant/prints.py` fetches them.
 
 ## 1957 diner and drive-in
 

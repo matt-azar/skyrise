@@ -1,6 +1,6 @@
 extends Prop
 ## A desk telephone. Lift the handset, dial, and somebody answers. The numbers
-## are in data/office80/phones.json. Now and then a phone rings by itself.
+## are in data/office80/phones.json. Rarely, somebody calls in.
 
 const TILT := -1.2275 # The face leans back 19.7 degrees from flat.
 const FACE := Vector3(0, 0.0737, 0.036)
@@ -11,8 +11,8 @@ const LINES_Y := -0.058
 const EAR := Vector3(-0.168, -0.035, -0.25)
 const JACK := Vector3(-0.1, 0.022, -0.035)
 const MAYBE_RING := 5.0
-const RINGS_APART := 420.0
-const QUIET_START := 150.0
+const RINGS_APART := 1800.0
+const QUIET_START := 300.0
 const NEAR := 5.5
 
 static var _last_ring := -INF
@@ -47,7 +47,6 @@ var _since := 0.0
 
 
 func _ready() -> void:
-	Office80Calls.listen()
 	_handset = pivot(REST)
 	_handset.add_child(_make_handset())
 	await FloorManager.breathe(self)
@@ -188,18 +187,12 @@ func connect_to(where: String) -> void:
 			var said := Office80Calls.next_call("outside", book.outside)
 			steps += [_click, 0.5, _ring_out, 3.4] + _talk(said)
 		"own":
-			var turn := Office80Calls._count("own") % 3
-			steps += [_ring_out, 2.6, _click, 0.4]
-			steps += ["own_1"] if turn == 2 else [_listen_to_room, 6.6]
-			steps += [_click, 0.8, _wrong_tone]
+			steps += [_busy_tone, 8.0, _wrong_tone]
 		"9":
 			steps += [_click, 0.3]
-			for line: String in ["time_1", "time_2", "time_3", "time_2", "time_2"]:
+			for line: String in ["time_1", "time_2", "time_3"]:
 				steps += [line, _beep, 3.5]
 			steps += [_click, _wrong_tone]
-		"226":
-			var seat := _station.player.seat if _station.player != null else null
-			steps += [_ring_out, 1.2, _click, 0.4] + Office80Calls.ivy(seat != null) + [0.5, _click, 0.8, _wrong_tone]
 		_:
 			var calls: Array = book.extensions[where].calls
 			var rings := 5 if calls.is_empty() else (where.to_int() % 2 + 1)
@@ -213,8 +206,6 @@ func connect_to(where: String) -> void:
 					steps += [_click, 0.3, said[0], _ask.bind(2 if said[0] == "services_menu2" else 1), 9.0, said[0], 9.0, _ask.bind(0), _click, _wrong_tone]
 				else:
 					steps += _talk(said)
-			if where != "0":
-				Office80Calls.called()
 	Facts.put("office80.phoned", where, ["office80"])
 	_cue.add(steps)
 
@@ -261,18 +252,13 @@ func _wrong_tone() -> void:
 	_hear("office80_reorder")
 
 
-func _listen_to_room() -> void:
-	_hear("office80_someone")
-	Captions.say(self, "(A room like this one. Somebody is standing in it.)", 5.0)
-
-
-## Ringing by itself
+## Calls coming in
 
 func _maybe_ring() -> void:
 	_since += MAYBE_RING
 	if not can_ring or is_ringing or is_lifted or _since < QUIET_START:
 		return
-	if Time.get_ticks_msec() / 1000.0 - _last_ring < RINGS_APART or randf() > 0.06:
+	if Time.get_ticks_msec() / 1000.0 - _last_ring < RINGS_APART or randf() > 0.03:
 		return
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player != null and player.station == null and player.global_position.distance_to(global_position) < NEAR:
@@ -309,9 +295,7 @@ func _answer() -> void:
 	_light("line1", true)
 	var rings: Array = Office80Calls.book().rings
 	var lines: Array = rings[Office80Calls._count("in") % rings.size()]
-	var steps: Array = [0.7, _click]
-	steps += [_listen_to_room, 6.8] if lines.is_empty() else lines
-	_cue.add(steps + [0.5, _click, 0.9, _wrong_tone])
+	_cue.add([0.7, _click] + lines + [0.5, _click, 0.9, _wrong_tone])
 
 
 ## Keys and line buttons

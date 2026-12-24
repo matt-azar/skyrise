@@ -4,7 +4,7 @@ extends Prop
 const Kit := preload("res://game/props/mall/east15/kit.gd")
 const Plush := preload("res://game/props/mall/east15/plush.gd")
 
-const SAYS: Array[String] = ["COW", "DUCK", "SHEEP", "OWL", "GOAT", "LAMP", "FARMER", "MOON"]
+const SAYS: Array[String] = ["COW", "DUCK", "SHEEP", "OWL", "GOAT", "HORSE", "FARMER", "PIG"]
 
 var at := 0
 

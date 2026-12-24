@@ -1,21 +1,21 @@
 extends Prop
-## One thing that somebody left. It can be picked up and thought about.
+## One thing that somebody left. It can be picked up and looked at.
 
 @export var thing := "umbrella"
 
 const THINGS: Dictionary[String, Array] = {
-	"umbrella": ["Umbrella", ["(Dry. It hasn't been rained on in years.)", "(The tag says: ELEVATOR. That isn't a name.)"]],
-	"glove_left": ["Glove", ["(A left glove.)", "(There's a ticket inside. Number 12.)"]],
-	"glove_other": ["Other glove", ["(Also a left one. A different person.)", "(They might have gotten along.)"]],
-	"key": ["Key", ["(The tag says HOME. No address.)", "(It's warm from your hand now.)"]],
-	"violin": ["Violin case", ["(Light. There's nothing in it but the shape of one.)", "(Somebody comes to visit it. The dust says so.)"]],
-	"hat": ["Hat", ["(It was found on another hat.)", "(It almost fits. Everyone says that.)"]],
-	"shell": ["Shell", ["(You hold it to your ear. It's a waiting room.)", "(A number is called, very far out.)"]],
-	"page": ["Page", ["(It starts in the middle: \"...and that was when I knew.\")", "(Page one of two.)"]],
-	"lunchbox": ["Lunchbox", ["(An apple, a sandwich, and a note: \"Back by six.\")", "(The apple is still good.)"]],
-	"shoe": ["Shoe", ["(One. Found in the corridor, pointing out.)", "(Size nine. It wasn't in a hurry.)"]],
-	"clock": ["Alarm clock", ["(It's set for a quarter to seven. It hasn't gone off. It's being tactful.)", "(It ticks twice when you shake it.)"]],
-	"envelope": ["Envelope", ["(It says: OPEN LATER.)", "(It's later than it was. Not by enough.)"]],
+	"umbrella": ["Umbrella", ["(A green umbrella. The tag says: Elevator, March 3.)", "(It is dry.)"]],
+	"glove_left": ["Glove", ["(A red wool glove, for the left hand.)", "(There is a ticket inside, number 12.)"]],
+	"glove_other": ["Other glove", ["(A blue wool glove, also for the left hand.)", "(The tag says: Room A.)"]],
+	"key": ["Key", ["(A brass door key. The tag says HOME.)", "(There is no address on the tag.)"]],
+	"violin": ["Violin case", ["(A violin case. It is empty.)", "(The tag says: Owner has been written to twice.)"]],
+	"hat": ["Hat", ["(A brown felt hat, size 7 1/4.)", "(The tag says: Coat stand.)"]],
+	"shell": ["Shell", ["(A seashell.)", "(The tag says: Found with a child's sandal. Sandal collected.)"]],
+	"page": ["Page", ["(One typed page, numbered 2.)", "(It is part of a letter about a lease. The name is on another page.)"]],
+	"lunchbox": ["Lunchbox", ["(An apple, a sandwich and a note: \"Back by six.\")", "(The tag has today's date.)"]],
+	"shoe": ["Shoe", ["(A brown leather shoe, size 9.)", "(The tag says: Corridor.)"]],
+	"clock": ["Alarm clock", ["(An alarm clock, set for a quarter to seven.)", "(It ticks when you shake it, then stops.)"]],
+	"envelope": ["Envelope", ["(A sealed envelope, with a stamp and no address.)", "(The tag says: Window 6, on the counter.)"]],
 }
 
 var _here: Node3D

@@ -1,7 +1,7 @@
 class_name HauntedKnocker
 extends HauntedProp
-## A brass number and a knocker on the nearest door. Knock, and somebody knocks
-## back from the other side. They always knock once more than you did.
+## A brass number and a knocker on the nearest door. Knock, and there is a
+## faint knock back from the other side, once more than the player's.
 
 const PATIENCE := 1.6 ## Seconds without a knock before the answer.
 
@@ -41,12 +41,11 @@ func _process(delta: float) -> void:
 		return
 	var house := HauntedHouse.of(self)
 	if house != null and house.is_at_peace():
-		Captions.say(self, "\"Come in, dear.\"")
 		return
 	var inside := _door.to_local(house.player().global_position).z < 0.0 if house != null and house.player() != null else false
 	for i: int in count:
 		# From the ceiling, in the room where that is the floor.
-		sound("hotel_knock_back", Vector3(0, 2.9 if number == 2 else 1.3, 0.8 if inside else -0.8), -5.0, 0.72 + number * 0.04)
+		sound("hotel_knock_back", Vector3(0, 2.9 if number == 2 else 1.3, 0.8 if inside else -0.8), -14.0, 0.72 + number * 0.04)
 		await get_tree().create_timer(0.42 if i < count - 2 else 0.75, false).timeout
 
 

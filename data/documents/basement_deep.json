@@ -21,35 +21,35 @@
      "text": "Mar. 3. Level good. Trimmed sixty lamps. Greased Sluice No. 2."
     },
     {
-     "text": "Mar. 9. The lights went out in the whole city, they say. Nothing changed here. Oil doesn't know about it."
+     "text": "Mar. 9. The power failed in the whole city. The lamps here burn oil and stayed lit."
     },
     {
-     "text": "Mar. 10. Lamps trimmed. Sixty-one."
+     "text": "Mar. 10. Trimmed sixty-one lamps."
     }
    ],
    [
     {
-     "text": "Apr. 2. Sounded the cistern. Nine fathoms."
+     "text": "Apr. 2. Sounded the cistern at nine fathoms."
     },
     {
-     "text": "Apr. 3. Sounded it again, to be sure. Thirty-one."
+     "text": "Apr. 3. Sounded it again at the same place and got thirty-one."
     },
     {
-     "text": "Apr. 4. I have stopped sounding it before supper."
+     "text": "Apr. 4. Ordered a new line."
     },
     {
-     "text": "Apr. 20. Rang the diver's bell to test the chain. Something moved over to look."
+     "text": "Apr. 20. Rang the diver's bell to test the chain. The shackle needs grease."
     }
    ],
    [
     {
-     "text": "June 1. The low arch is open again. I didn't clear it. The pool behind it is where it was."
+     "text": "June 1. The low arch is open again. I have asked who cleared it."
     },
     {
-     "text": "June 6. A girl from upstairs came for the lamp count. Gave her tea. Signed the sheet Ivy. There is no upstairs yet."
+     "text": "June 6. A clerk came for the lamp count and signed for it, Ivy (temp.)."
     },
     {
-     "text": "June 7. Went down to the old footings with a tape. Forty by thirty. Of course it is."
+     "text": "June 7. Measured the oldest footings. They are forty by thirty, the same as the new tower."
     }
    ]
   ]
@@ -71,7 +71,7 @@
      "line": true
     },
     {
-     "text": "Ring at any landing and the boat will come. Don't watch for it."
+     "text": "Ring at any landing and the boat will come."
     },
     {
      "text": "Duck at the low arch."
@@ -80,7 +80,7 @@
      "text": "One pull on the chain works the lock."
     },
     {
-     "text": "Leave the lamp on the bow lit. It is not for you."
+     "text": "Leave the lamp on the bow lit."
     }
    ]
   ]
@@ -108,9 +108,6 @@
     },
     {
      "hand": "cellars 3"
-    },
-    {
-     "hand": "They stay lit once they know you."
     }
    ]
   ]
@@ -128,7 +125,7 @@
      "title": "Fell in, 1851"
     },
     {
-     "text": "Nobody was in it. We counted twice, and got one more each time."
+     "text": "Nobody was hurt. Keep off the loose stone."
     }
    ]
   ]
@@ -143,10 +140,10 @@
   "pages": [
    [
     {
-     "hand": "Scrape. Oakum. Pitch, HOT. In that order."
+     "hand": "Scrape first, then oakum, then hot pitch."
     },
     {
-     "hand": "Don't paint over the name again. It comes back."
+     "hand": "Let the pitch set for a day before painting."
     }
    ]
   ]
@@ -164,26 +161,26 @@
      "title": "Trench 4"
     },
     {
-     "text": "Street under street under street. Asphalt, cobble, plank, oyster shell, clay. Then walls."
+     "text": "Layers from the top: asphalt, cobble, plank, oyster shell, clay. Walls below that."
     },
     {
-     "text": "Three buildings, one inside another. Each older than the one round it. That is the wrong way about."
+     "text": "Three buildings, one inside another. The inner ones are the older."
     }
    ],
    [
     {
-     "text": "All of them leave a gap in the same place. 2.2 by 2.2. No stair, no ladder. A shaft, with nothing to go up it."
+     "text": "All of them leave a gap 2.2 by 2.2 in the same place. We found no stair or ladder in it."
     },
     {
-     "text": "Finds: pipe, shell, shoe, comb, bottle. And a steel button from the lowest layer of all. I have written the label three times."
+     "text": "Finds: pipe, shell, shoe, comb, bottle. A steel button came from the lowest layer. Check for later digging."
     }
    ],
    [
     {
-     "text": "Six dated stones. Tower, second ring, brick, dry wall, piles. The sixth can't be right."
+     "text": "Six dated stones: tower, second ring, brick, dry wall, piles, and one more. The date on the sixth is a mason's mistake."
     },
     {
-     "text": "R. says that if you clean them all, you hear it move."
+     "text": "All six need cleaning before R. photographs them."
     }
    ]
   ]
@@ -201,7 +198,7 @@
      "title": "Inspection Glass"
     },
     {
-     "text": "For looking at the footings of the columns. If it is looking back, come up and have some tea."
+     "text": "For viewing the footings of the columns. Do not strike the glass."
     }
    ]
   ]
@@ -216,10 +213,10 @@
   "pages": [
    [
     {
-     "text": "I measured it by candle. Forty by thirty, windows and all. The doorway is where the doorway is."
+     "text": "Measured by candle: forty by thirty, with windows. The doorway is in the same place as the tower's."
     },
     {
-     "text": "We didn't build down to it. I think it has been building up."
+     "text": "It is not on any of the owners' drawings. I have asked for the older ones."
     }
    ]
   ]
@@ -234,7 +231,7 @@
   "pages": [
    [
     {
-     "hand": "If found, please return to the river. It misses this."
+     "hand": "If found, please write to J. Hale, Pier 9, with the date."
     }
    ]
   ]
@@ -249,7 +246,7 @@
   "pages": [
    [
     {
-     "hand": "Day 1. Rowed around. Back at the quay by four. Day 1. Rowed around."
+     "hand": "Rowed around the cistern on Sunday. It took until four o'clock."
     }
    ]
   ]
@@ -264,7 +261,7 @@
   "pages": [
    [
     {
-     "hand": "The lamps are counted at night. Not by me."
+     "hand": "Lamp count for June: sixty-one."
     }
    ]
   ]
@@ -279,7 +276,7 @@
   "pages": [
    [
     {
-     "hand": "Gone up to see about the noise. Back before you read this."
+     "hand": "I have gone up for matches and will be back by six."
     }
    ]
   ]
@@ -294,7 +291,7 @@
   "pages": [
    [
     {
-     "hand": "It only wants to know what we are building."
+     "hand": "Current test. Thrown in at the lock, May 4."
     }
    ]
   ]

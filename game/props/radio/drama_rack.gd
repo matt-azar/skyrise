@@ -1,6 +1,6 @@
 class_name DramaRack
 extends Prop
-## Costumes for a radio play. The hat makes no difference, and critics notice.
+## Costumes for a radio play. The critic mentions the hat.
 
 const BRIM := ^"DramaHat"
 const FELT := "#3a2c24 r0.95"
@@ -35,7 +35,6 @@ func _use_hat(player: Player) -> void:
 		var edge: Array[Vector2] = [Vector2(0.09, 0.0), Vector2(0.15, 0.004), Vector2(0.19, 0.016), Vector2(0.192, 0.02), Vector2(0.09, 0.012)]
 		var ring := lathe(edge, Vector3(0, 0.106, 0.02), FELT, brim)
 		ring.scale = Vector3(1.0, 1.0, 1.12)
-		Captions.say(self, "It makes no difference. You feel it in the voice.")
 		Facts.put("radio_drama.hat", true)
 	sound("page", _hat.position, -10.0, 0.7)
 	_describe()

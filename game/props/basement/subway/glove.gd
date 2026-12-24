@@ -4,7 +4,7 @@ extends Prop
 ## has a peg for each.
 
 const COLORS: Array[String] = ["#5a2a1c r0.8", "#23262c r0.85", "#8a7a5c r0.9", "#3c4a34 r0.9", "#d8cfbc r0.9"]
-const WORDS: Array[String] = ["Brown kid, a lady's. There is a ticket stub in the thumb.", "Black wool, darned twice by somebody patient.", "Chamois, a driver's. The palm is worn to the shape of a lever.", "Green knitted, a child's. It has a string and nothing on the other end.", "White cotton, a motorman's. Quite clean. Still warm."]
+const WORDS: Array[String] = ["Brown kid, a lady's. There is a ticket stub inside.", "Black wool, darned at the thumb.", "Chamois, a driver's. The palm is worn.", "Green knitted, a child's. It has a string for the other glove.", "White cotton, a motorman's."]
 
 @export_range(0, 4) var which := 0
 

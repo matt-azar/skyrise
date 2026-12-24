@@ -44,7 +44,7 @@ func _ready() -> void:
 			return
 		ready_sheets -= 1
 		Hands.of(player).take(HotelSupply.make("linen"))
-		Captions.say(self, "Flat, warm and square. It goes on the shelves, or on a bed.")
+		Captions.say(self, "A clean, folded sheet. It goes on the shelves.")
 		_show())
 	Blocks.light_from_probes(self)
 	HotelFood.rest_when_far(self)
@@ -82,7 +82,7 @@ func _show() -> void:
 
 func _feed(player: Player) -> void:
 	if _feeding >= 0.0:
-		Captions.say(self, "It is still pulling the last one.")
+		Captions.say(self, "There is a sheet in it already.")
 	elif Hands.has(self, "washed"):
 		Hands.of(player).discard()
 		_feeding = 0.0
@@ -90,11 +90,11 @@ func _feed(player: Player) -> void:
 		if not running:
 			_run(true)
 	elif Hands.has(self, "sheet"):
-		Captions.say(self, "It wants washing first.")
+		Captions.say(self, "It needs washing first.")
 	elif Hands.has(self, "linen"):
-		Captions.say(self, "It can't get any flatter.")
+		Captions.say(self, "It is already pressed.")
 	else:
-		Captions.say(self, "Hot rollers. Mind your fingers. Damp sheets go in here.")
+		Captions.say(self, "The rollers are hot. Damp sheets go in here.")
 
 
 func _process(delta: float) -> void:

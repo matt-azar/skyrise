@@ -1,7 +1,7 @@
 class_name HotelBallConfetti
 extends Prop
 ## Confetti on the dance floor. Feet push it aside, so it keeps the path of
-## whoever crossed it: the player, and somebody before them.
+## whoever crossed it.
 
 const PAINTS: Array[Color] = [Color("d8b050"), Color("a8303c"), Color("e8dcc0"), Color("2f7a5e"), Color("caa0a8")]
 

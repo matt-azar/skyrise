@@ -61,10 +61,10 @@ func _use(player: Player) -> void:
 		Hands.of(player).discard()
 		sound("mall_v_cart", SLOT, -4.0)
 		if not clean:
-			Captions.say(self, "A gray screen, and a square that thinks it is a letter. The contacts are dusty.")
+			Captions.say(self, "The game does not start. The contacts are dusty.")
 	else:
 		sound("click", SLOT, -8.0)
-		Captions.say(self, "Nothing in it. The cartridges are on the rack.")
+		Captions.say(self, "It is empty. The cartridges are on the rack.")
 
 
 func _insert(id: String, is_clean: bool) -> void:

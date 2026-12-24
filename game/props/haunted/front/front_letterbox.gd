@@ -1,6 +1,6 @@
 class_name HauntedFrontLetterbox
 extends HauntedProp
-## The letterbox by the gate, stuffed with four years of offers for the house.
+## The letterbox by the gate, full of four years of offers for the house.
 
 var is_open := false
 

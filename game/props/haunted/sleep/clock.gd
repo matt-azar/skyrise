@@ -113,9 +113,9 @@ func _say_hint() -> void:
 	if not going:
 		_station.say_hint("It has stopped.     W winds it     A and D turn the hands")
 	elif minutes_left() > HauntedVigil.NEAR:
-		_station.say_hint("It is going.     A and D turn the hands     It is a long way to the hour")
+		_station.say_hint("It is going.     A and D turn the hands")
 	else:
-		_station.say_hint("It is going, and nearly the hour.     Somebody ought to sit down")
+		_station.say_hint("It is going, and nearly the hour.     A and D turn the hands")
 
 
 func _hand(length: float, wide: float, out: float) -> Node3D:

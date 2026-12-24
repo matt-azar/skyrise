@@ -105,8 +105,6 @@ func eat(i: int, _player: Player) -> void:
 		return
 	_bites[i] -= 1
 	sound("bite" if _bites[i] == 2 else "clink", _food[i].position, -12.0)
-	if _bites[i] == 0:
-		Captions.say(self, "It tastes of the right thing.")
 	_show(i)
 
 

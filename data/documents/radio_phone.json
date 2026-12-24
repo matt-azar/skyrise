@@ -3,20 +3,17 @@
     "name": "screener's notepad", "style": "note", "size": [0.15, 0.21], "paper": "f0e2a0",
     "pages": [[
       { "title": "Phones", "points": 60 },
-      { "text": "Lines 1 to 3. Be kind. Be brief. PHONE up on the desk = they're on the air. Tell them.", "points": 40 },
-      { "text": "Walt, lobby: let him count you.", "points": 40 },
-      { "text": "Lenny: always nine.", "points": 40 },
-      { "text": "Mr. Abbott: the time is whatever he says.", "points": 40 },
-      { "text": "Nell: say good night FIRST.", "points": 40 },
-      { "text": "If a line blinks too long they'll hang up. They do call back. All of them. Always.", "points": 40 }
+      { "text": "Calls come in on lines 1 to 3. When PHONE is open on the desk, the caller is on the air. Tell them before you open it.", "points": 40 },
+      { "text": "Write down the name and what they want. Requests go in the log.", "points": 40 },
+      { "text": "Keep children under two minutes, and ask for a parent.", "points": 40 },
+      { "text": "People hang up after a minute if nobody answers, or after two or three on hold. Most of them call back.", "points": 40 }
     ], [
-      { "title": "Line 4", "points": 60 },
-      { "text": "Not in the wall. I looked. The cord goes down through the floor and it's warm.", "points": 40 },
-      { "text": "Lights up late, when it's quiet, or when the carrier's off.", "points": 40 },
-      { "text": "Doesn't show on the needle. Doesn't show on the tape, either. Just my half.", "points": 40 },
-      { "text": "She knew about the lamp.", "points": 40 },
-      { "gap": 6 },
-      { "text": "Bring two cups.   - D.M.", "points": 40, "center": true }
+      { "title": "Regulars", "points": 60 },
+      { "text": "Marguerite calls on Tuesdays with a recipe.", "points": 40 },
+      { "text": "Mr. Abbott calls when the clock is off. Write down by how much.", "points": 40 },
+      { "text": "Lenny Voss calls for every contest.", "points": 40 },
+      { "text": "Alden at Point Harrow calls if we leave him out of the weather.", "points": 40 },
+      { "text": "Corliss sends reception reports. He gets a card.", "points": 40 }
     ]]
   },
   "log": {
@@ -32,8 +29,8 @@
       { "title": "Tri-Borough Bell", "points": 44, "center": true }, { "line": true },
       { "columns": [["Customer", "Halflight 108.3"], ["Floor", "52"], ["Complaint", "Line 4 rings"]], "points": 28 },
       { "gap": 6 },
-      { "text": "Found lines 1, 2 and 3 good. Line 4 is not wired at the phone, the wall or the street. Took the bulb out of the button. Button lit.", "points": 28 },
-      { "text": "Answered it to test. Told me my ladder was going to slip. Ladder slipped.", "points": 28 },
+      { "text": "Tested lines 1, 2 and 3. All good. Line 4 is not wired at the phone, the wall panel or the street. It did not ring while I was there.", "points": 28 },
+      { "text": "Removed the bulb from button 4 and tagged the phone.", "points": 28 },
       { "stamp": "NO FAULT FOUND", "points": 48 }
     ]]
   },
@@ -41,19 +38,19 @@
     "name": "contest rules", "style": "plain", "size": [0.2, 0.25], "paper": "ecdcb4", "accent": "b8532a", "ink": "33231a",
     "pages": [[
       { "title": "The Ten After Giveaway", "points": 54, "center": true }, { "line": true },
-      { "text": "Be the TENTH caller at ten after and win a CHEST FREEZER, full of pies!", "points": 36, "center": true },
+      { "text": "Be the TENTH caller at ten after the hour and win a CHEST FREEZER full of pies!", "points": 36, "center": true },
       { "gap": 6 },
-      { "text": "One entry a night. No staff. No family of staff. Winner must have somewhere to put it.", "points": 30 },
+      { "text": "One entry a night. Halflight staff and their families may not enter. The winner must collect the prize from the station within 30 days.", "points": 30 },
       { "gap": 6 },
-      { "hand": "Winners so far:  Jan - Ivy.  Feb - Ivy.  Mar - Ivy.  Who IS this? She never picks up the pies.", "points": 42 }
+      { "hand": "Not won yet. Pies were replaced on the 3rd.", "points": 42 }
     ]]
   },
   "voucher": {
     "name": "prize voucher", "style": "letter", "size": [0.2, 0.11], "paper": "e6c9a0",
     "pages": [[
-      { "title": "Good for one freezer", "points": 50, "center": true }, { "line": true },
-      { "text": "With pies: 6 apple, 6 cherry, 1 not marked.", "points": 32, "center": true },
-      { "small": "Collect in person. Bring a friend. It's heavy.", "center": true }
+      { "title": "Good for one chest freezer", "points": 50, "center": true }, { "line": true },
+      { "text": "With 13 pies: 6 apple, 6 cherry, 1 peach.", "points": 32, "center": true },
+      { "small": "Collect in person. The freezer weighs 120 lb.", "center": true }
     ]]
   }
 }

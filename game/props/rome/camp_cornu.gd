@@ -84,4 +84,4 @@ func _answer(which: int) -> void:
 	answers += 1
 	sound("rome_camp_answer_%d" % which, Vector3(0, 5, 14), 2.0)
 	if answers == 1:
-		Captions.say(self, "It is answered, from the hills. Not from ours.")
+		Captions.say(self, "A horn in the enemy camp answers it.")

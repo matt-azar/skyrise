@@ -2,8 +2,8 @@ class_name MobyChapelPainting
 extends Prop
 ## The large painting behind the pulpit. The origin is its middle, on the wall.
 ##
-## There is something white in the sea. It is never seen to move, but it is not
-## always where it was, and some days it is not there.
+## There is a small white whale in the sea. Every few minutes, while nobody looks, it is
+## painted in another place, or is not there.
 
 const PICTURE := "res://art/pictures/moby_chapel/storm.jpg"
 const WHITE := "res://art/pictures/moby_chapel/white.png"
@@ -11,9 +11,9 @@ const SIZE := Vector2(4.4, 2.98)
 ## Where it can be: across and up from the middle, as shares of the picture, and how large.
 const PLACES: Array[Vector3] = [
 	Vector3(2, 2, 0), # Nowhere
-	Vector3(0.235, -0.190, 0.10), Vector3(0.115, -0.176, 0.12), Vector3(0.330, -0.290, 0.17), Vector3(-0.115, -0.345, 0.20), Vector3(0.200, -0.385, 0.26),
+	Vector3(0.235, -0.190, 0.10), Vector3(0.115, -0.176, 0.12), Vector3(0.330, -0.290, 0.17), Vector3(-0.115, -0.345, 0.20),
 ]
-const REST := 25.0 # Seconds it stays at least.
+const REST := 240.0 # Seconds it stays at least.
 
 var place := 0
 
@@ -70,7 +70,7 @@ func _look() -> void:
 		_was_seen = true
 
 
-## It comes nearer, a place at a time, and then is gone for a while.
+## The next place, and after the last one none for a while.
 func move_on() -> void:
 	place = (place + 1) % PLACES.size()
 	_show()

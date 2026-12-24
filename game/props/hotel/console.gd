@@ -76,5 +76,5 @@ func _make() -> Held:
 		"matches":
 			return HotelPost.matches()
 		"letter":
-			return HotelPost.letter("To whoever has 2508")
+			return HotelPost.letter("Front Desk, The Evenholm")
 	return HotelPost.postcard()

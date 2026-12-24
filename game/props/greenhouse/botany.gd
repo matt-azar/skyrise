@@ -17,29 +17,29 @@ const VARIETIES := 3
 
 const KINDS: Dictionary[String, Dictionary] = {
 	"nightglass_poppy": {"title": "Nightglass poppy", "leaf": "56745a", "petal": "1a1848", "second": "524eae", "heart": "e2dc9a",
-			"packet": "20263f", "gloss": 0.8, "sow": "Scatter. Do not cover. They like to see.",
-			"note": "The petals are cold, and you can almost see through them."},
+			"packet": "20263f", "gloss": 0.8, "sow": "Scatter on the soil. Do not cover.",
+			"note": "The petals are thin enough to see through."},
 	"paper_lantern": {"title": "Paper lantern", "leaf": "4f7a38", "petal": "d9622a", "second": "f2a650", "heart": "f4ecd0",
-			"packet": "7a2f1c", "gloss": 0.3, "sow": "Sow in pairs. One is always lonely.",
-			"note": "The lanterns are empty. They rustle like someone folding a letter."},
+			"packet": "7a2f1c", "gloss": 0.3, "sow": "Sow in pairs, six inches apart.",
+			"note": "The lanterns are empty and dry."},
 	"slow_bell": {"title": "Slow bell", "leaf": "4a7a5c", "petal": "7f8fd6", "second": "c9cff4", "heart": "f0e6b0",
-			"packet": "38527a", "gloss": 0.45, "sow": "Sow shallow. Rings about once a year.",
-			"note": "One of the bells is still moving."},
+			"packet": "38527a", "gloss": 0.45, "sow": "Sow shallow. Flowers once a year.",
+			"note": "The bells hang on thin stalks."},
 	"widows_marigold": {"title": "Widow's marigold", "leaf": "47632f", "petal": "1d0710", "second": "a84c1c", "heart": "6a2418",
-			"packet": "3a1520", "gloss": 0.35, "sow": "Sow after dark. Keep near a window.",
-			"note": "It smells of oranges and a blown-out match."},
+			"packet": "3a1520", "gloss": 0.35, "sow": "Sow in the evening. Keep near a window.",
+			"note": "It smells of oranges and matches."},
 	"moon_bean": {"title": "Moon bean", "leaf": "3f6e4a", "petal": "dfe6f4", "second": "ffffff", "heart": "c4d870",
-			"packet": "28444c", "gloss": 0.4, "sow": "One to a pot. Give it something to climb.",
-			"note": "It has gone once around the cane since you looked."},
+			"packet": "28444c", "gloss": 0.4, "sow": "Sow one to a pot. It needs a cane to climb.",
+			"note": "It has gone twice around the cane."},
 	"tin_rose": {"title": "Tin rose", "leaf": "6f8781", "petal": "9aa4ac", "second": "dce4e8", "heart": "b08a58",
-			"packet": "59656b", "gloss": 0.85, "sow": "Plant deep. Will not rust.",
-			"note": "Flick a petal and it rings."},
+			"packet": "59656b", "gloss": 0.85, "sow": "Plant deep. Water twice a week.",
+			"note": "The petals are stiff."},
 	"sleeping_fern": {"title": "Sleeping fern", "leaf": "4c8a4e", "petal": "b79ade", "second": "e4d6fa", "heart": "f6eecb",
-			"packet": "2b4a33", "gloss": 0.35, "sow": "Dust it on the soil. Speak quietly.",
-			"note": "The tips curl in when you come close. Ferns do not flower. This one does."},
+			"packet": "2b4a33", "gloss": 0.35, "sow": "Dust it on the soil. Do not cover.",
+			"note": "The tips are curled in. Most ferns have no flowers, but this one has."},
 	"nameless": {"title": "Unnamed plant", "leaf": "2f5a54", "petal": "f3efe4", "second": "ffffff", "heart": "120c10",
 			"packet": "e6dfca", "gloss": 0.55, "sow": "",
-			"note": "It was facing the other way a moment ago."},
+			"note": "There is no label for it."},
 }
 
 static var _meshes: Dictionary[String, ArrayMesh] = {}
@@ -126,7 +126,7 @@ static func packet(kind: String, seeds := SOWINGS) -> Held:
 	held.mass = 0.05
 	held.on_use = func(player: Player) -> void:
 		Sounds.play(player.camera, "page", Vector3(0, -0.1, -0.3), -12.0, 1.3)
-		Captions.say(player, about.sow if named else "Nothing is printed on it. The seeds move a little.")
+		Captions.say(player, about.sow if named else "Nothing is printed on the packet.")
 	return held
 
 
@@ -161,16 +161,16 @@ static func flower(kind: String, form: String) -> Held:
 
 static func _scent(kind: String, form: String) -> String:
 	if form == "off":
-		return "It smells of nothing at all. It is a little warm."
+		return "It has no smell."
 	return {
-		"nightglass_poppy": "Cold water, and something sweet a long way off.",
-		"paper_lantern": "Old books.",
-		"slow_bell": "Rain on a stone step.",
-		"widows_marigold": "Oranges and a blown-out match.",
-		"moon_bean": "Clean sheets.",
-		"tin_rose": "Coins. Then, just for a moment, roses.",
-		"sleeping_fern": "It makes you yawn.",
-		"nameless": "Your own house.",
+		"nightglass_poppy": "It smells faintly sweet.",
+		"paper_lantern": "It smells of old books.",
+		"slow_bell": "It smells of wet stone.",
+		"widows_marigold": "It smells of oranges and matches.",
+		"moon_bean": "It smells of clean laundry.",
+		"tin_rose": "It smells of metal and roses.",
+		"sleeping_fern": "It smells of damp soil.",
+		"nameless": "It has no smell.",
 	}[kind]
 
 

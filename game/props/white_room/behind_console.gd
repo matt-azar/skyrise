@@ -6,7 +6,7 @@ extends Prop
 ## Nothing in the suite may change while somebody looks. So a shutter comes down
 ## over the glass, and goes up again when the change is done.
 
-const AGES: Array[String] = ["new", "supper", "late", "last"]
+const AGES: Array[String] = ["stage 1", "stage 2", "stage 3", "stage 4"]
 const LIGHTS: Array[float] = [0.45, 0.7, 1.0, 1.15, 1.3]
 const SLATS := 10
 const SLAT := 0.205
@@ -17,11 +17,6 @@ const SHUT_SECONDS := 1.1
 const WORK_SECONDS := 3.4
 const IN_SUITE := Vector3(9.4, 2.4, 9.2) # Where the guest's music and bell are, on the floor.
 const DIAL_TURN := 0.62
-const SILENCE: Array[String] = [
-	"Nothing. It is a very good nothing.",
-	"Nothing. The lamps hum under the floor.",
-	"Nothing. Then, very faintly, somebody holding a headphone.",
-]
 
 var shut := 0.0
 var busy := false
@@ -46,8 +41,6 @@ var _forks: AudioStreamPlayer3D
 var _hum: AudioStreamPlayer3D
 var _suite: Node3D
 var _room: WhiteRoom
-var _said_for := -2
-var _quiet := 0
 
 
 func _ready() -> void:
@@ -66,7 +59,6 @@ func _ready() -> void:
 			Vector3(-0.55, 1.42, 0.62), Vector3(0.1, 1.15, -4.0))
 	_station.began.connect(func() -> void:
 		_headphone.hide()
-		_said_for = -2
 		sound("click", Vector3(-1.4, 1, 0), -16.0, 0.7))
 	_station.finished.connect(func() -> void:
 		if not is_inside_tree():
@@ -201,7 +193,7 @@ func _build_panel() -> void:
 	cylinder(0.008, 0.14, Vector3(0, 0.07, 0), WhiteRoomKit.PALE, lever)
 	ball(0.022, Vector3(0, 0.15, 0), WhiteRoomKit.GOLD, lever)
 	lever.rotation.x = 0.35
-	_flat("LOOK AWAY", 0.021, Vector3(0.42, 0.022, 0.12), panel)
+	_flat("SHUTTER", 0.021, Vector3(0.42, 0.022, 0.12), panel)
 	_shutter_handle = handle("", Vector3(0.38, 0.2, 0.34), Vector3(0.42, 0.08, 0), _use_shutter, panel)
 	_shutter_handle.name = "Shutter"
 	# The floor's light.
@@ -216,7 +208,7 @@ func _build_panel() -> void:
 	_note = pivot(Vector3(-0.92, 0.024, 0.02), panel)
 	rounded(Vector3(0.05, 0.022, 0.09), 0.006, Vector3.ZERO, WhiteRoomKit.PALE, _note)
 	_note_lamp = part(_bulb("#2a3b33 r0.4"), Vector3(-0.8, 0.024, 0.02), panel)
-	_flat("SOMETHING NICE", 0.021, Vector3(-0.92, 0.022, 0.13), panel)
+	_flat("MUSIC", 0.021, Vector3(-0.92, 0.022, 0.13), panel)
 	_music_handle = handle("", Vector3(0.38, 0.14, 0.34), Vector3(-0.92, 0.05, 0), func(_player: Player) -> void:
 		music = not music
 		sound("switch", Vector3(-0.92, 0.85, 0), -8.0)
@@ -226,9 +218,9 @@ func _build_panel() -> void:
 	_music_handle.name = "Music"
 	# The bell.
 	lathe([Vector2(0.075, 0), Vector2(0.08, 0.008), Vector2(0.066, 0.03), Vector2(0.04, 0.052), Vector2(0.008, 0.06), Vector2(0.008, 0.07), Vector2(0, 0.072)], Vector3(1.42, 0.02, -0.01), WhiteRoomKit.GOLD, panel)
-	_flat("COME AND EAT", 0.021, Vector3(1.42, 0.022, 0.13), panel)
-	handle("Ring for supper", Vector3(0.38, 0.2, 0.34), Vector3(1.42, 0.07, 0), _ring, panel).name = "Bell"
-	# One headphone, on its hook. The hook is for something with a wider head.
+	_flat("DINNER BELL", 0.021, Vector3(1.42, 0.022, 0.13), panel)
+	handle("Ring the dinner bell", Vector3(0.38, 0.2, 0.34), Vector3(1.42, 0.07, 0), _ring, panel).name = "Bell"
+	# One headphone, on its hook.
 	tube([Vector3(-1.42, 0.8, -0.12), Vector3(-1.42, 1.13, -0.12), Vector3(-1.42, 1.15, -0.04), Vector3(-1.42, 1.13, 0.05)], 0.009, WhiteRoomKit.PALE)
 	_headphone = pivot(Vector3(-1.42, 1.12, 0.0))
 	var band: Array[Vector3] = []
@@ -279,7 +271,7 @@ func _show_light() -> void:
 func _show_music() -> void:
 	_note.rotation.x = 0.25 if music else -0.25
 	_note_lamp.mesh = _bulb("#8ff0b4 g1.8" if music else "#2a3b33 r0.4")
-	_music_handle.prompt = "Stop the music" if music else "Play something nice"
+	_music_handle.prompt = "Stop the music" if music else "Play the music"
 
 
 func _ring(_player: Player) -> void:
@@ -302,19 +294,6 @@ func _listen() -> void:
 		_hum.play()
 	_play_if(_breath, age == WhiteRoom.ABED)
 	_play_if(_forks, age == WhiteRoom.DINNER)
-	if _said_for == age or busy:
-		return
-	_said_for = age
-	var said := ""
-	match age:
-		WhiteRoom.DINNER:
-			said = "A fork. A plate. Nobody is at the table."
-		WhiteRoom.ABED:
-			said = "Somebody old, asleep. In. Out."
-		_:
-			said = "The waltz, in an empty room." if music else SILENCE[_quiet % SILENCE.size()]
-			_quiet += 1
-	Captions.say(self, said, 5.0)
 
 
 func _play_if(speaker: AudioStreamPlayer3D, wanted: bool) -> void:

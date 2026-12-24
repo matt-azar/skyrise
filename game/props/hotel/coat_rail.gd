@@ -55,14 +55,14 @@ func _x(i: int) -> float:
 
 func _search(number: int, i: int) -> void:
 	if HotelCoat.is_kept(number):
-		Captions.say(self, "An empty hanger. Its coat only comes for its ticket.")
+		Captions.say(self, "The hanger is empty. This coat is given out at the counter for ticket %d." % number)
 		return
 	_speed[i] += 1.6
 	_awake = 2.0
 	set_physics_process(true)
 	sound("hotel_coat", Vector3(_x(i), 1.3, 0), -10.0, randf_range(0.9, 1.1))
 	if _tried.has(number):
-		Captions.say(self, "You have been through this one.")
+		Captions.say(self, "You have already checked this one.")
 	else:
 		_tried[number] = true
 		Captions.say(self, HotelCoat.POCKETS[(number * 11 + 3) % HotelCoat.POCKETS.size()])

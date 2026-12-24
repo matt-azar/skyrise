@@ -42,7 +42,7 @@ func try_out(effect: String) -> void:
 		return
 	Facts.put(id, true, ["radio_foley"])
 	if Facts.with_tag("radio_foley").size() == PROPS_IN_ALL:
-		Captions.say(self, "All twelve. You could be a storm, a horse or a burglary.")
+		Captions.say(self, "You have tried all twelve effects.")
 
 
 ## A brass clip with the key that works this prop in the chosen episode.

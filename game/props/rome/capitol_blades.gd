@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_child(_row)
 	_look = handle("Count the daggers", Vector3(1.8, 0.16, 0.4), Vector3(0, 0.05, 0), func(_player: Player) -> void:
 		sound("rome_capitol_dagger", Vector3.ZERO, -12.0)
-		Captions.say(self, "Seven, wiped, and laid in order. The last was put down more gently than the rest.", 5.0))
+		Captions.say(self, "There are seven daggers. They have been wiped and laid in a row.", 5.0))
 	remember()
 	_show(false)
 

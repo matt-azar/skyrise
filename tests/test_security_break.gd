@@ -68,7 +68,7 @@ func test_security_break_kitchen() -> void:
 	Engine.time_scale = 1.0
 	await _stand(18.6, 8.75)
 	var mugs := _prop("BreakMugs")
-	await use((mugs.get(&"things") as SecurityShelf).get_node(^"Thing4") as Interactable, "Ivy's mug")
+	await use((mugs.get(&"things") as SecurityShelf).get_node(^"Thing4") as Interactable, "Vance's mug")
 	check(_held() is SecurityMug, "that is not a mug")
 	kettle.get_node(^"Kettle").call(&"use", game.player)
 	equal(_held().title, "Mug of tea", "the mug")

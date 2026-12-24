@@ -1,5 +1,5 @@
 extends Prop
-## An alarm clock that is always set for ten past three.
+## An alarm clock, set for half past six.
 
 var _shakes: Tween
 var _body: Node3D
@@ -14,7 +14,7 @@ func _ready() -> void:
 		tick.rotation.z = -turn
 	var now := Time.get_time_dict_from_system()
 	var minutes := int(now.hour) % 12 * 60 + int(now.minute)
-	for hand: Array in [[TAU * minutes / 720.0, 0.022, 0.004, "#1b1e1d r0.5"], [TAU * (minutes % 60) / 60.0, 0.034, 0.0025, "#1b1e1d r0.5"], [TAU * 190.0 / 720.0, 0.02, 0.0015, "#a03020 r0.5"]]:
+	for hand: Array in [[TAU * minutes / 720.0, 0.022, 0.004, "#1b1e1d r0.5"], [TAU * (minutes % 60) / 60.0, 0.034, 0.0025, "#1b1e1d r0.5"], [TAU * 390.0 / 720.0, 0.02, 0.0015, "#a03020 r0.5"]]:
 		var turn: float = hand[0]
 		var long: float = hand[1]
 		box(Vector3(hand[2], long, 0.001), Vector3(sin(turn) * long / 2.0, cos(turn) * long / 2.0, 0.003), hand[3], _body).rotation.z = -turn
@@ -25,4 +25,4 @@ func _ready() -> void:
 		_shakes = create_tween().set_loops(20)
 		_shakes.tween_property(_body, "rotation:z", 0.05, 0.05)
 		_shakes.tween_property(_body, "rotation:z", 0.0, 0.05)
-		Captions.say(self, "It is set for 3:10. The knob that sets it has been taken off.")).name = "Alarm"
+		Captions.say(self, "The alarm is set for 6:30.")).name = "Alarm"

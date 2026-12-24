@@ -21,7 +21,7 @@ func test_aquarium_soft_columns_sing() -> void:
 	_clear()
 
 
-func test_aquarium_soft_lullaby_wants_its_last_note() -> void:
+func test_aquarium_soft_lullaby_plays_through() -> void:
 	var columns: Array[JellyColumn] = []
 	for i: int in 7:
 		columns.append(_put("aq_jelly_column", {"note": i}) as JellyColumn)
@@ -37,16 +37,14 @@ func test_aquarium_soft_lullaby_wants_its_last_note() -> void:
 		if console.setting == 0:
 			break
 	equal(console.setting, 0, "the dial goes back by itself")
-	check(console.owed, "the last note is still owed")
-	var last: Array = JellyConsole.LULLABY.back()
-	check(last[0] != JellyConsole.MISSING, "the written tune does not end at home")
+	console.turn_dial()
 	var saved: Variant = JSON.parse_string(JSON.stringify(console.capture()))
-	console.owed = false
+	console.turn_dial()
 	console.restore(saved)
-	check(console.owed, "owed after coming back")
-	console._choose(JellyConsole.MISSING)
+	equal(console.setting, 1, "dial after coming back")
+	console._choose(3)
 	console._play_by_hand()
-	check(not console.owed, "the player can finish it")
+	equal(console.setting, 0, "dial while playing by hand")
 	_clear()
 
 

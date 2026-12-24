@@ -167,15 +167,6 @@ def rome_caesar_wings():
     return x
 
 
-def rome_caesar_heartbeat():
-    x = silence(3.4)
-    for i in range(3):
-        for d, loud in ((0, 1), (0.28, 0.7)):
-            thud = decay(sine(slide(70, 42, 0.25), 0.25), 0.16, 0.012) + 0.25 * decay(band(noise(0.25), 60, 300), 0.05, 0.01)
-            x = mix(3.4, (0, x, 1), (0.05 + i * 1.1 + d, thud, loud))
-    return x
-
-
 def rome_caesar_stir():
     return shape(band(noise(1.1), 200, 1300) * (0.5 + 0.5 * np.sin(times(1.1) * 11)), 0.1, 0.3) + mix(1.1, (0.2, ring(520, WOOD, 0.3), 0.3), (0.75, ring(480, WOOD, 0.3), 0.25))
 

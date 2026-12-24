@@ -144,12 +144,6 @@ def haunted_attic_tug():
     return mix(0.7, (0, shape(band(noise(0.5), 300, 2000), 0.05, 0.2), 0.7), (0.12, ring(95, WOOD, 0.3), 0.8))
 
 
-def haunted_attic_breath():
-    n = 3.2
-    x = band(noise(n), 350, 1500) * (np.maximum(np.sin(np.linspace(0, 2 * np.pi, int(n * RATE))), 0) ** 1.4 + 0.75 * np.maximum(-np.sin(np.linspace(0, 2 * np.pi, int(n * RATE))), 0) ** 1.2)
-    return shape(x, 0.1, 0.2)
-
-
 # Music.
 
 def reed(note, seconds, loud):
@@ -207,12 +201,6 @@ def haunted_attic_horn():
         (10.6, haunted_attic_lid()[: int(0.9 * RATE)], 0.8))
     n = len(x) / RATE
     return band(x, 300, 3000) + band(noise(n), 900, 5200)[: len(x)] * 0.05
-
-
-def haunted_attic_applause():
-    """Gloved hands, a long way off."""
-    claps = [(dice.triangular(0, 1.0, 3.6), decay(band(noise(0.06), 250, 1100), 0.03), dice.uniform(0.2, 0.9)) for _ in range(190)]
-    return room(mix(4.2, *claps), 1.2, 0.5, 2000)
 
 
 if __name__ == "__main__":

@@ -25,7 +25,6 @@ const ROWS: Array[float] = [-0.24, 0.62] # Where each car's two rows are.
 const FRONT_GATE := Vector3(2.5, 0, 7.85) # From the prop's origin.
 const BACK_GATE := Vector3(2.5, 0, 3.3)
 const LEAVES_AFTER := 3.4
-const ALONE_AFTER := Vector2(240, 560) # Seconds between the trips nobody asked for.
 
 var state := State.READY
 ## How far the front car has come since it left the station, and how fast it goes.
@@ -33,8 +32,6 @@ var distance := 0.0
 var speed := 0.0
 var brake_on := true
 var chain_held := false
-## Set while it goes round by itself.
-var is_alone := false
 var laps := 0
 var line: PierCoasterLine
 var cars: Array[Node3D] = []
@@ -53,7 +50,6 @@ var _jolt := 0.0
 var _roar: AudioStreamPlayer3D
 var _clank: AudioStreamPlayer3D
 var _wind: AudioStreamPlayer3D
-var _restless := Timer.new()
 
 
 static func of(node: Node) -> PierCoasterRide:
@@ -85,10 +81,6 @@ func _ready() -> void:
 	_add_bulbs()
 	_place()
 	set_process(false)
-	_restless.one_shot = true
-	_restless.timeout.connect(_go_alone)
-	add_child(_restless)
-	_rest()
 
 
 func is_on_lift() -> bool:
@@ -135,7 +127,6 @@ func _board(_seat: PierSeat) -> void:
 func _leave_station(down: Array) -> void:
 	state = State.BOARDING
 	_clock = 0.0
-	_restless.stop()
 	for i: int in _bars.size():
 		_bars_down[i] = i in down
 	sound("pier_bell", BACK_GATE + Vector3(0.3, 2.0, 2.0), -3.0)
@@ -145,24 +136,10 @@ func _leave_station(down: Array) -> void:
 	changed.emit()
 
 
-func _go_alone() -> void:
-	var pier := Pier.of(self)
-	if state != State.READY or has_rider() or (pier != null and not pier.has_ridden("coaster")):
-		_rest()
-		return
-	is_alone = true
-	_leave_station([0])
-
-
-func _rest() -> void:
-	_restless.start(randf_range(ALONE_AFTER.x, ALONE_AFTER.y))
-
-
 func _arrive() -> void:
 	state = State.READY
 	speed = 0.0
 	distance = 0.0
-	is_alone = false
 	_clock = 0.0
 	for i: int in _bars.size():
 		_bars_down[i] = false
@@ -173,7 +150,6 @@ func _arrive() -> void:
 		seat.enabled = true
 		if seat.in_use():
 			seat.say_hint("Esc  Get off")
-	_rest()
 	changed.emit()
 
 

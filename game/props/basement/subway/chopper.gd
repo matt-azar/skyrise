@@ -52,6 +52,6 @@ func _on_used(player: Player) -> void:
 		fact("subway_ticket_chopped")
 	else:
 		sound("subway_lever_stuck", Vector3(0, 1.0, 0), -12.0)
-		Captions.say(self, "It bites on nothing. Tickets are sold at the window.")
+		Captions.say(self, "You need a ticket. They are sold at the window.")
 	await push.finished
 	_busy = false

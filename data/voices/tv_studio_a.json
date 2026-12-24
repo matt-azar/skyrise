@@ -1,14 +1,14 @@
 {
   "effects": {},
   "lines": {
-    "phone_1": {"voice": "af_sarah", "effect": "phone", "text": "Control room. You're on in thirty seconds. Take your time."},
-    "phone_2": {"voice": "af_sarah", "effect": "phone", "text": "The viewer called. They said you look very well tonight."},
-    "phone_3": {"voice": "am_michael", "effect": "phone", "text": "You've reached the control room. There is nobody in the control room. Please hold."},
-    "phone_4": {"voice": "af_sarah", "effect": "phone", "text": "Ivy says hello. She says keep the chair."},
+    "phone_1": {"voice": "af_sarah", "effect": "phone", "text": "Control room. You're on in thirty seconds."},
+    "phone_2": {"voice": "af_sarah", "effect": "phone", "text": "Control room. A viewer called about the ferry fare. We'll correct it after sports."},
+    "phone_3": {"voice": "am_michael", "effect": "phone", "text": "You've reached the control room. We're on the air. Please call back after six thirty."},
+    "phone_4": {"voice": "af_sarah", "effect": "phone", "text": "Control room. Your car is waiting on Tenth Avenue."},
     "headset_1": {"voice": "am_michael", "effect": "radio", "text": "Stand by, studio."},
-    "headset_2": {"voice": "am_michael", "effect": "radio", "text": "Camera two, that's lovely. Hold on the chair."},
-    "headset_3": {"voice": "am_michael", "effect": "radio", "text": "Quiet, please. Somebody is about to speak."},
+    "headset_2": {"voice": "am_michael", "effect": "radio", "text": "Camera two, tighten up a little. Good. Hold that."},
+    "headset_3": {"voice": "am_michael", "effect": "radio", "text": "Quiet, please. Mikes are open."},
     "headset_4": {"voice": "am_michael", "effect": "radio", "text": "And in five. Four. Three."},
-    "sign_on": {"voice": "bm_george", "effect": "speaker", "text": "From Vesper Television in New York, this is Evening Edition. With your anchor. You."}
+    "sign_on": {"voice": "bm_george", "effect": "speaker", "text": "From Vesper Television in New York, this is Evening Edition."}
   }
 }

@@ -1,7 +1,6 @@
 class_name HauntedFrontUrns
 extends HauntedProp
-## A row of urns, labeled by several people who did not talk to each other.
-## Each lid lifts. What is in them is in data/haunted_front.json.
+## A row of labeled urns. Each lid lifts. What is in them is in data/haunted_front.json.
 
 @export var spacing := 0.36
 

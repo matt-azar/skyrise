@@ -2,38 +2,37 @@
   "listening_log": {
     "name": "listening log", "style": "note", "paper": "e9dfc4", "size": [0.22, 0.28],
     "pages": [
-      [{"title": "Listening log", "points": 62}, {"text": "Bench receiver. Write down what you hear, not what you think you hear.", "points": 36}, {"line": true}],
-      [{"title": "Not on the old list", "points": 56}, {"text": "Hold a signal still for a moment and it goes in the book. Anything new goes here.", "points": 36}, {"line": true}]
+      [{"title": "Listening log", "points": 62}, {"text": "Bench receiver. Write down the frequency and what you heard.", "points": 36}, {"line": true}],
+      [{"title": "Not on the list", "points": 56}, {"text": "New signals go on this page.", "points": 36}, {"line": true}]
     ]
   },
   "cold_start": {
     "name": "start-up card", "style": "plain", "paper": "e8dcc0", "accent": "b8532a", "size": [0.26, 0.32],
     "pages": [[
       {"title": "Cold Start", "center": true}, {"line": true},
-      {"text": "0.  Reset the main breaker, if it let go."},
-      {"text": "1.  FILAMENTS on. Wait for the green READY lamp. Really wait."},
+      {"text": "0.  Reset the main breaker if it has tripped."},
+      {"text": "1.  FILAMENTS on. Wait for the green READY lamp, about ten seconds."},
       {"text": "2.  PLATE volts on."},
       {"text": "3.  TUNE until ANTENNA reads as high as it will go."},
       {"text": "4.  CARRIER on."},
       {"gap": 6}, {"line": true},
-      {"small": "In any other order the breaker will let go, and it will be loud."},
-      {"hand": "it is ALWAYS in some other order  - Fenn", "points": 44}
+      {"small": "Any other order trips the breaker."}
     ]]
   },
   "engineer_log": {
     "name": "engineer's log", "style": "typed", "size": [0.22, 0.28],
     "pages": [
       [{"title": "Transmitter Log"}, {"line": true},
-       {"text": "11:00 PM  Output normal. Del on the air."},
-       {"text": "12:30 AM  Cabinet five, last socket, dead again. Spares are on the bench. Two of them are even good."},
-       {"text": "2:15 AM  Output normal. Del on the air."},
-       {"text": "3:40 AM  Went to ask Del about coffee. Nobody in the studio. Del on the air."},
+       {"text": "11:00 PM  Output normal."},
+       {"text": "12:30 AM  Cabinet five, last socket: the tube has failed again. The spares are on the bench. Test them first, because some are weak."},
+       {"text": "2:15 AM  Output normal. Fan bearing in cabinet one is noisy."},
+       {"text": "3:40 AM  Del asked for more level on the studio microphone. Raised line 1 by 2 dB."},
        {"text": "4:17 AM  Output normal."}],
-      [{"text": "4:17 AM  Output normal."},
-       {"text": "4:17 AM  Switched the carrier off to check the clock against it."},
-       {"text": "Left the shortwave running. We dropped out like we should. About twenty seconds of nothing."},
-       {"text": "Then we came back. I had not touched the switch."},
-       {"gap": 10}, {"hand": "Same record, same place in the song."},
+      [{"text": "4:30 AM  Carrier off for the monthly breaker test. Breaker held."},
+       {"text": "4:42 AM  Started again from cold. READY lamp took nine seconds. Retuned the antenna."},
+       {"text": "4:45 AM  Carrier on."},
+       {"text": "5:05 AM  Two calls about the break. Told them it was maintenance."},
+       {"text": "6:00 AM  Output normal. Off shift."},
        {"gap": 10}, {"small": "Signed, R. Fenn, Chief Engineer"}]
     ]
   },
@@ -53,34 +52,34 @@
     "name": "patching notes", "style": "note", "size": [0.16, 0.18],
     "pages": [[
       {"title": "Patching", "points": 58},
-      {"text": "Top row talks, bottom row listens. MONITOR is the rack's own speaker.", "points": 44},
-      {"text": "Not mine: 52 and ?. Tried it once. Heard this room.", "points": 44}
+      {"text": "The top row is sources and the bottom row is places. MONITOR is the rack's own speaker.", "points": 44},
+      {"text": "To check the speaker, patch TONE to MONITOR. Pull your cords when you finish.", "points": 44}
     ]]
   },
   "high_voltage": {
     "name": "warning sign", "style": "plain", "paper": "e0a93a", "ink": "1a1410", "accent": "1a1410", "size": [0.3, 0.2],
     "pages": [[
       {"title": "DANGER: 8,000 VOLTS", "center": true, "points": 58}, {"line": true},
-      {"text": "Do not open a cabinet that is humming. Do not hum back.", "center": true, "points": 42}
+      {"text": "Switch off the carrier and wait two minutes before opening a cabinet.", "center": true, "points": 42}
     ]]
   },
   "rota": {
     "name": "shift rota", "style": "plain", "paper": "f0e8d4", "accent": "b8532a", "size": [0.3, 0.24],
     "pages": [[
       {"title": "Overnight Rota"}, {"line": true},
-      {"columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri"], ["Host", "Marrow", "Marrow", "Marrow", "Marrow", "Marrow"], ["Engineer", "Fenn", "Fenn", "Tilley", "Fenn", "-"], ["Phones", "Tilley", "-", "-", "Tilley", "-"], ["All else", "Ivy", "Ivy", "Ivy", "Ivy", "Ivy"]], "points": 31},
-      {"gap": 6}, {"hand": "Who approved Ivy's overtime? It goes back to before we opened.  - Ostrander", "points": 42}
+      {"columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri"], ["Host", "Marrow", "Marrow", "Marrow", "Marrow", "Marrow"], ["Engineer", "Fenn", "Fenn", "Tilley", "Fenn", "-"], ["Phones", "Tilley", "-", "-", "Tilley", "-"], ["News", "Reyes", "Reyes", "-", "Reyes", "Reyes"]], "points": 31},
+      {"gap": 6}, {"hand": "Tilley is away on the 17th. Who can take the phones?  - Ostrander", "points": 42}
     ]]
   },
   "contest": {
     "name": "contest rules", "style": "typed", "size": [0.21, 0.28],
     "pages": [[
       {"title": "Be the 9th Caller!"}, {"line": true},
-      {"text": "1. The ninth caller wins."},
-      {"text": "2. There are three working lines, so be patient with the ninth caller."},
-      {"text": "3. Staff may not enter. Staff may not win. Staff have won twice."},
-      {"text": "4. The prize is dinner for two. We cannot say who the other one is."},
-      {"text": "5. If nobody calls, congratulate the caller anyway."}
+      {"text": "1. The ninth caller after the bell wins."},
+      {"text": "2. Halflight has three lines. If they are busy, please try again."},
+      {"text": "3. Staff and their families may not enter."},
+      {"text": "4. The prize is dinner for two at the Regent Grill."},
+      {"text": "5. If there is no ninth caller, the prize carries over to next week."}
     ]]
   },
   "memo_line_4": {
@@ -88,24 +87,22 @@
     "pages": [[
       {"title": "Memo: Line 4"}, {"line": true},
       {"text": "To: All staff"}, {"text": "From: P. Ostrander, Station Manager"}, {"gap": 8},
-      {"text": "Line 4 has never been connected. It has no wire, no number and no bill."},
-      {"text": "Please stop answering it."},
-      {"text": "If it is lit when you come in, leave it lit. If you did speak to someone, do not leave them on hold."},
-      {"gap": 8}, {"hand": "She says she can wait.  - Tilley"}
+      {"text": "The phones have four buttons, but we rent three lines. Line 4 has never been connected."},
+      {"text": "Tri-Borough Bell has tested it twice and found no fault. If the button lights, please do not call them again. Each visit costs us $18."}
     ]]
   },
   "kitchen": {
     "name": "kitchen notice", "style": "note", "size": [0.15, 0.15],
     "pages": [[
       {"title": "KITCHEN", "points": 60},
-      {"text": "Label your lunch. Wash your mug. Do not eat Ivy's. It only encourages it.", "points": 48}
+      {"text": "Label your lunch and wash your mug. The refrigerator is emptied on Fridays.", "points": 48}
     ]]
   },
   "del_note": {
     "name": "note from Del", "style": "letter", "size": [0.15, 0.2],
     "pages": [[
-      {"hand": "Lying down for ten minutes. If the record ends before I'm back, let it.", "points": 58},
-      {"hand": "If I'm on the air when you read this, wake me.", "points": 58},
+      {"hand": "I'm lying down for twenty minutes. The record on deck A runs twenty-four.", "points": 58},
+      {"hand": "Please wake me if it ends and I'm not back.", "points": 58},
       {"gap": 8}, {"hand": "- Del", "points": 64}
     ]]
   }

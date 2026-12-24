@@ -1,20 +1,15 @@
 extends Prop
-## The coverage map: every lamp is a set tuned to Channel 45 tonight. There are
-## always a few more than last time you looked.
+## The coverage map: each lamp stands for sets tuned to Channel 45.
 
 const SIZE := Vector2(2.3, 1.3)
 const MOST := 420
-const PACE := 2.5
-
-var count := 60
+const COUNT := 214
 
 var _sets: MultiMesh
-var _wait := PACE
 var _tally: Label3D
 
 
 func _ready() -> void:
-	remember()
 	var sheet := SubViewport.new()
 	sheet.size = Vector2i(1150, 650)
 	sheet.disable_3d = true
@@ -49,31 +44,14 @@ func _ready() -> void:
 	add_child(lamps)
 	_tally = words("", 0.06, Vector3(0.78, 0.16, 0.048), Color("#ffc060"), "terminal")
 	handle("Count the sets", Vector3(SIZE.x, SIZE.y, 0.06), Vector3(0, SIZE.y / 2.0, 0.05), func(_player: Player) -> void:
-		Captions.say(self, "%d sets on. By the look of the city, nobody home." % (count * 4500))
+		Captions.say(self, "%d sets tuned to Channel 45." % (COUNT * 4500))
 		sound("click", Vector3(0, 0.6, 0), -12.0))
 	_show()
 
 
-func capture() -> Variant:
-	return count
-
-
-func restore(state: Variant) -> void:
-	count = clampi(int(state), 60, MOST)
-	_show()
-
-
-func _process(delta: float) -> void:
-	_wait -= delta
-	if _wait <= 0.0 and count < MOST:
-		_wait = PACE
-		count += 1
-		_show()
-
-
 func _show() -> void:
-	_sets.visible_instance_count = count
-	_tally.text = "SETS ON: %d" % (count * 4500)
+	_sets.visible_instance_count = COUNT
+	_tally.text = "SETS ON: %d" % (COUNT * 4500)
 
 
 ## The harbor, simplified, with rings of signal.

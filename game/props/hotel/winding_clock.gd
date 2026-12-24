@@ -31,7 +31,7 @@ func _ready() -> void:
 	_handle = handle("Wind the clock", Vector3(0.3, 0.29, 0.18), Vector3(0.02, 0.14, 0), func(_by: Player) -> void: _wind())
 	_began = HotelOrielClocks.now()
 	var timer := Timer.new()
-	timer.wait_time = 0.25 if backward else 2.0
+	timer.wait_time = 2.0
 	timer.autostart = true
 	timer.timeout.connect(_turn)
 	add_child(timer)
@@ -43,8 +43,8 @@ func _turn() -> void:
 	if backward and not inside:
 		return
 	var time := HotelOrielClocks.now()
-	if backward: # Ten times as fast, so it shows.
-		time = _began - fmod(Time.get_ticks_msec() / 360000.0, 12.0)
+	if backward:
+		time = _began - fmod(Time.get_ticks_msec() / 3600000.0, 12.0)
 	elif not _going():
 		return
 	var side := 1.0 if not backward else -1.0
@@ -70,7 +70,7 @@ func _wind() -> void:
 	if backward:
 		sound("hotel_wind", Vector3(0.1, 0.1, 0), -12.0, 0.8)
 		create_tween().tween_property(_key, "rotation:x", TAU * 1.5, 1.4).as_relative()
-		Captions.say(self, "It winds you up a little.")
+		Captions.say(self, "The clock is fully wound.")
 		return
 	_busy = true
 	sound("hotel_wind", Vector3(0.1, 0.1, 0), -8.0)
@@ -79,7 +79,6 @@ func _wind() -> void:
 	var others := _others()
 	if others != null and not others.running:
 		others.wind()
-		Captions.say(self, "And they all go on.")
 	else:
-		Captions.say(self, "Fully wound.")
+		Captions.say(self, "The clock is fully wound.")
 	_busy = false

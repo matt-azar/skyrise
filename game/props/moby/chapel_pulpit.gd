@@ -50,7 +50,7 @@ func _ready() -> void:
 	notes.rotation.y = -0.45
 	for i: int in 3:
 		box(Vector3(0.17, 0.002, 0.23), Vector3(0.006 * i, 0.002 * i, 0.004 * i), "#d8caa6 r0.9", notes).rotation.y = 0.05 * i
-	words("JONAH.\nTwo strands.\nDo not shout\nuntil the billow.", 0.021, Vector3(0.012, 0.0075, 0.0), Color("2c2a33"), "hand", notes).rotation.x = -PI / 2.0
+	words("JONAH, ch. i.\nTwo lessons.\nSpeak low until\nthe storm.", 0.021, Vector3(0.012, 0.0075, 0.0), Color("2c2a33"), "hand", notes).rotation.x = -PI / 2.0
 	handle("Preach", Vector3(0.26, 0.12, 0.3), Vector3(0.48, 3.36, 2.03), func(player: Player) -> void: service.ask(player))
 	_build_water()
 	_look = Timer.new()
@@ -232,7 +232,7 @@ func _build_water() -> void:
 		lift.tween_property(cup, ^"position:y", at.y + 0.16, 0.5).set_delay(0.9)
 		lift.tween_property(cup, ^"position:y", at.y, 0.4).set_delay(0.5)
 		Captions.say(self, "“...with a perennial well of water within the walls.”" if _drinks == 1
-				else "The jug is as full as it was."))
+				else "The water is cold."))
 
 
 func capture() -> Variant:

@@ -178,7 +178,7 @@ func _on_button(id: String) -> void:
 		sound("office80_tape_key", Vector3(0.06, 0.02, 0.06), -8.0)
 		match id: # Record, play, rewind, forward, stop, pause.
 			"key0", "key5":
-				Captions.say(self, "It will not record over this one." if id == "key0" else "The key is worn smooth. It does nothing now.")
+				Captions.say(self, "The record tab on this tape has been broken off." if id == "key0" else "The key is stuck.")
 			"key1":
 				_choose("TAPE")
 				if not on:

@@ -3,7 +3,6 @@ extends Prop
 
 const BEAM := Vector3(0, 1.42, 0.02)
 const OWN := 152.0 # Pounds, dressed.
-const IVY := 64.0
 
 var visits := 0
 
@@ -68,14 +67,7 @@ func _step_off() -> void:
 	sound("hotel_scale", Vector3(0, 0.1, 0.1), -14.0, 1.2)
 	_goal = 0.0
 	_said = true
-	if visits != 2:
-		return
-	# Once, soon after, the weights move again for somebody lighter.
-	await get_tree().create_timer(6.0, false).timeout
-	if is_inside_tree() and not _station.in_use():
-		_goal = IVY
-		sound("hotel_scale", Vector3(0, 0.1, 0.1), -10.0, 0.95)
-		set_process(true)
+	set_process(true)
 
 
 func _process(delta: float) -> void:

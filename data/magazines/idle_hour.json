@@ -10,7 +10,7 @@
   "cover": {
     "art": "clock",
     "lines": [
-      "Ten riddles",
+      "Six riddles",
       "Your week in the stars",
       "How to grow a window plant"
     ]
@@ -31,7 +31,7 @@
             "3.  I go up and down all day and never leave the building. What am I?",
             "4.  What has hands but cannot clap?",
             "5.  What gets wetter the more it dries?",
-            "6.  I speak without a mouth and answer only when called. What am I?"
+            "6.  I speak without a mouth and repeat what you say. What am I?"
           ]
         },
         {
@@ -56,11 +56,11 @@
             "2   4   8   16   ...",
             "1   1   2   3   5   8   ...",
             "1   4   9   16   25   ...",
-            "1   2   30   31   ..."
+            "1   3   6   10   15   ..."
           ]
         },
         {
-          "text": "Hint for the last one: you may have passed it on the way up."
+          "text": "Hint for the last one: look at the gaps between the numbers."
         }
       ]
     },
@@ -77,14 +77,14 @@
           "title": "Your week"
         },
         {
-          "text": "Aries. Say yes to the stairs.\nTaurus. A chair is waiting for you.\nGemini. You will have the conversation twice.\nCancer. Water your plant. It noticed.\nLeo. Everyone is looking. Wave.\nVirgo. The list can wait."
+          "text": "Aries. A good week for errands.\nTaurus. Watch your spending on Friday.\nGemini. An old friend will call.\nCancer. Rest if you are tired.\nLeo. Your work will be praised.\nVirgo. Finish one thing at a time."
         }
       ]
     },
     {
       "blocks": [
         {
-          "text": "Libra. Choose the left door.\nScorpio. Somebody kept your letter.\nSagittarius. Go one floor higher than you meant to.\nCapricorn. Finish early. Nobody will mind.\nAquarius. The music is coming from next door.\nPisces. You have been here before. It was nice then too."
+          "text": "Libra. Ask for advice before you sign anything.\nScorpio. Expect a letter from abroad.\nSagittarius. A short trip will go well.\nCapricorn. Good news about money.\nAquarius. Make time for your family.\nPisces. Start the project you have put off."
         },
         {
           "art": "skyline",
@@ -105,10 +105,10 @@
           "height": 360
         },
         {
-          "text": "Choose a pothos. It forgives. Give it bright light but no direct sun, and water it only when the top inch of soil is dry."
+          "text": "A pothos is a good first plant. Give it bright light but no direct sun, and water it only when the top inch of soil is dry."
         },
         {
-          "text": "Turn the pot a quarter each week, or it will lean toward the window. All of them do. They like to see out."
+          "text": "Turn the pot a quarter each week, or it will lean toward the window."
         }
       ]
     },
@@ -118,19 +118,19 @@
           "kicker": "Answers"
         },
         {
-          "title": "No peeking"
+          "title": "Riddles and numbers"
         },
         {
           "text": "Riddles: 1. A map. 2. Footsteps. 3. The elevator. 4. A clock. 5. A towel. 6. An echo."
         },
         {
-          "text": "Number trail: 32. 13. 36. For the last row, ask the elevator."
+          "text": "Number trail: 32. 13. 36. 21."
         },
         {
-          "quote": "There were ten riddles on the cover and six inside. Several readers have written to ask about the other four."
+          "quote": "Send us your own riddle. We print the best three in each issue and pay five dollars for each."
         },
         {
-          "text": "So have we."
+          "text": "Write your name and address on the back of the card."
         },
         {
           "art": "elevator",

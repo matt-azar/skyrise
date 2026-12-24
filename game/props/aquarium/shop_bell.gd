@@ -1,5 +1,5 @@
 extends Prop
-## A ship's bell. The name on it has been polished nearly away.
+## A ship's bell, from the Marguerite.
 
 var _bell: Node3D
 var _clapper: Node3D
@@ -44,4 +44,4 @@ func _ring(_player: Player) -> void:
 	rock.tween_property(_bell, "rotation:z", 0.0, 0.2)
 	if _rings == 8: # Eight bells ends a watch.
 		await get_tree().create_timer(2.6, false).timeout
-		Captions.say(self, "Eight bells. The watch is over.")
+		Captions.say(self, "Eight bells mark the end of a watch.")

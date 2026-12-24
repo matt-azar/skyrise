@@ -38,9 +38,9 @@ func _ready() -> void:
 				(held.get_meta(&"water") as Node3D).show()
 			sound("greenhouse_tea_pour", Vector3(-0.2, 1.0, 0.1), -8.0)
 			Hands.of(player).describe()
-			Captions.say(self, "Hot." if heat > 0.7 else "Warm. It was warm already.")
+			Captions.say(self, "The water is hot." if heat > 0.7 else "The water is warm.")
 		else:
-			Captions.say(self, "It is warm. It was warm in 1987 too."))
+			Captions.say(self, "The kettle is warm. You need a cup."))
 	_show()
 
 
@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 			_whistle.play()
 		if not _said:
 			_said = true
-			Captions.say(self, "It sings. Somewhere a door opens, and thinks about it.")
+			Captions.say(self, "The kettle is boiling.")
 	elif _whistle.playing and not is_on:
 		_whistle.stop()
 

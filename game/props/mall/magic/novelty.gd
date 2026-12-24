@@ -87,7 +87,7 @@ static func _wand(good: bool) -> Held:
 			_cast(held, player)
 			return
 		Sounds.play(held, "mall_magic_squeak", Vector3.ZERO, -14.0, 1.6)
-		Captions.say(held, "Nothing. It is for practice.")
+		Captions.say(held, "This one is only for practice.")
 	return held
 
 
@@ -106,7 +106,7 @@ static func _cast(held: Held, player: Player) -> void:
 			best_score = score
 			best = node
 	if best == null:
-		Captions.say(held, "It fizzes. Try pointing it at something.")
+		Captions.say(held, "Point it at something in the shop.")
 	else:
 		best.call(&"waved", player)
 
@@ -179,7 +179,7 @@ static func _egg(big: float) -> Held:
 			Hands.of(player).take(_egg(big * 0.66))
 		else:
 			Kit.sparkle(player, Vector3(0, 1.45, 0) - player.camera.global_basis.z * 0.5, Color("ff9cc8"))
-			Captions.say(player, "Confetti. Eventually.")
+			Captions.say(player, "It was full of confetti.")
 	return held
 
 
@@ -216,8 +216,6 @@ static func _scarf() -> Held:
 		held.data.count = int(held.data.count) + 2
 		node.mesh = _scarves(mini(int(held.data.count), 25))
 		Sounds.play(held, "mall_magic_slide", Vector3.ZERO, -8.0, randf_range(0.9, 1.2))
-		if int(held.data.count) in [15, 25, 41]:
-			Captions.say(held, {15: "There is more.", 25: "Still more.", 41: "It has started to feel personal."}[int(held.data.count)])
 	return held
 
 
@@ -247,7 +245,7 @@ static func _small_hat(big: float) -> Held:
 			Hands.of(player).discard()
 			Hands.of(player).take(_small_hat(big * 0.6))
 		else:
-			Captions.say(player, "Something in there holds your finger for a moment.")
+			Captions.say(player, "This one is too small for a hand.")
 	return held
 
 
@@ -297,7 +295,7 @@ static func _coin() -> Held:
 		tween.tween_property(node, "position:y", 0.003, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		tween.tween_callback(func() -> void:
 			held.remove_meta(&"busy")
-			Captions.say(held, "Tails. It is as surprised as you are." if int(held.data.flips) % 9 == 0 else ["Heads.", "Heads.", "Heads again.", "Heads."][int(held.data.flips) % 4]))
+			Captions.say(held, "Tails." if int(held.data.flips) % 9 == 0 else "Heads."))
 	return held
 
 
@@ -310,14 +308,13 @@ static func _mustache() -> Held:
 	_show(held, join.done())
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.2, 0, 0)), Vector3(0.0, -0.17, -0.34))
 	held.verb = "Wear"
-	held.on_use = func(_player: Player) -> void:
-		Captions.say(held, ["You feel persuasive.", "Nobody recognizes you. Nobody is trying.", "It itches with authority."].pick_random())
+	held.on_use = func(_player: Player) -> void: Captions.say(held, "It itches.")
 	return held
 
 
 ## Pick any card. Any card at all.
 static func _deck() -> Held:
-	var held := Held.new(&"mall_deck", "Obliging deck", Vector3(0.065, 0.02, 0.09))
+	var held := Held.new(&"mall_deck", "Marked deck", Vector3(0.065, 0.02, 0.09))
 	var join := Kit.Join.new()
 	join.box(Vector3(0.062, 0.016, 0.087), Vector3(0, 0.008, 0), "#f2ece0 r0.6")
 	join.paste(Vector2(0.062, 0.087), Kit.paper("cards"), Vector2i(8, 7), 52, Vector3(0, 0.0165, 0), Vector3(-PI / 2.0, 0, 0))
@@ -335,7 +332,7 @@ static func _deck() -> Held:
 		drawn.position = Vector3(0, 0.02, 0.0)
 		held.create_tween().tween_property(drawn, "position", Vector3(0, 0.075, -0.02), 0.25)
 		held.data.count = int(held.data.get("count", 0)) + 1
-		Captions.say(held, ["The seven of hearts.", "The seven of hearts, by chance.", "Any card you like. It likes the seven of hearts."][mini(int(held.data.count) - 1, 2)])
+		Captions.say(held, "The seven of hearts.")
 	return held
 
 
@@ -377,5 +374,4 @@ static func _carrot() -> Held:
 	held.verb = "Bite"
 	held.on_use = func(_player: Player) -> void:
 		Sounds.play(held, "crunch", Vector3.ZERO, -8.0)
-		Captions.say(held, "The other teeth marks are much smaller.")
 	return held

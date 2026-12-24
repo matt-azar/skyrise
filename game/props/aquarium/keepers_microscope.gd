@@ -1,6 +1,6 @@
 extends Prop
 ## The Bone Room's microscope and its five slides. What is in the middle of the
-## view and in focus gets its name. The last slide has no label.
+## view and in focus gets its name. The last slide is a street map on microfilm.
 
 const PLANKTON := preload("res://game/props/aquarium/keepers_plankton.gdshader")
 const BACKDROP := preload("res://game/props/aquarium/keepers_slide.gdshader")
@@ -11,17 +11,15 @@ const TRAY := Vector3(0.36, 0.84, 0.1)
 const DOTS := 900
 const REACH := 2.3 # How far a slide goes from its middle, in half views.
 
-## The city on the last slide, as keepers_slide.gdshader draws it.
+## How far the city on the last slide is turned, as keepers_slide.gdshader draws it.
 const GRID_TURN := 0.506
-const AVENUES := 0.4
-const STREETS := 0.1
 
 enum Kind { BOAT, ROUND, CHAIN, COPEPOD, HORNED, STAR, ZOOX, SPECK, CILIATE, CAR, LARVA, THREAD }
 
 const NAMES: Dictionary[Kind, String] = {
 	Kind.BOAT: "Pennate diatom", Kind.ROUND: "Centric diatom", Kind.CHAIN: "Chain diatom", Kind.COPEPOD: "Copepod",
 	Kind.HORNED: "Dinoflagellate", Kind.STAR: "Radiolarian", Kind.ZOOX: "Zooxanthella", Kind.CILIATE: "Ciliate",
-	Kind.LARVA: "Coral larva", Kind.THREAD: "Not in the book", Kind.CAR: "It stops when you look",
+	Kind.LARVA: "Coral larva", Kind.THREAD: "Arrow worm", Kind.CAR: "Car",
 }
 ## Title, water color, seen by light from the side, and how many of what.
 const SLIDES: Array[Dictionary] = [
@@ -29,7 +27,7 @@ const SLIDES: Array[Dictionary] = [
 	{"title": "Reef", "color": "#bfe0dc", "dark": false, "label": "#2f9aa8", "life": {Kind.ZOOX: 22, Kind.STAR: 5, Kind.LARVA: 3, Kind.ROUND: 4, Kind.COPEPOD: 2, Kind.SPECK: 6}},
 	{"title": "Tap water, level 30", "color": "#dfe6ea", "dark": false, "label": "#b9c4c9", "life": {Kind.SPECK: 5, Kind.CILIATE: 1}},
 	{"title": "The Well", "color": "#020608", "dark": true, "label": "#12222a", "life": {Kind.HORNED: 13, Kind.STAR: 4, Kind.SPECK: 9, Kind.THREAD: 1}},
-	{"title": "", "color": "#000000", "dark": true, "label": "#ece6d4", "life": {Kind.CAR: 1}},
+	{"title": "Microfilm", "color": "#000000", "dark": true, "label": "#ece6d4", "life": {Kind.CAR: 1}},
 ]
 const SIZES: Dictionary[Kind, float] = {
 	Kind.BOAT: 0.24, Kind.ROUND: 0.19, Kind.CHAIN: 0.34, Kind.COPEPOD: 0.42, Kind.HORNED: 0.24, Kind.STAR: 0.3,
@@ -47,9 +45,6 @@ class Life extends RefCounted:
 	var pace := 0.0
 	var wait := 0.0
 	var flash := 0.0
-	## Where the car is on the street grid, and where it is going.
-	var road := Vector2.ZERO
-	var heading := Vector2.ZERO
 
 
 var slide := 0
@@ -97,7 +92,7 @@ func _ready() -> void:
 	_station.pressed.connect(_on_input)
 	var jar := handle("Look at the shell", Vector3(0.18, 0.24, 0.18), Vector3(-0.44, 0.96, -0.12), func(_player: Player) -> void:
 		sound("ice_drop", Vector3(-0.44, 0.96, -0.12), -22.0, 0.8)
-		Captions.say(self, "Hold it to your ear and you hear the floor below."))
+		Captions.say(self, "It sounds like the sea."))
 	jar.name = "Shell"
 
 
@@ -190,11 +185,10 @@ func put_in(which: int) -> void:
 			one.phase = dice.randf()
 			one.pace = dice.randf_range(0.6, 1.4)
 			one.wait = dice.randf() * 3.0
-			if kind == Kind.CAR: # On the third avenue, near the middle.
-				one.road = Vector2(AVENUES, STREETS * 2)
-				one.at = one.road.rotated(-GRID_TURN)
+			if kind == Kind.CAR: # On an avenue, near the middle.
+				one.at = Vector2(0.4, 0.2).rotated(-GRID_TURN)
+				one.way = PI / 2.0 - GRID_TURN
 				one.depth = 0.0
-				one.wait = 0.0
 			elif kind in [Kind.CILIATE, Kind.THREAD]:
 				one.at = Vector2(1.1, -0.5)
 			_life.append(one)
@@ -207,7 +201,7 @@ func put_in(which: int) -> void:
 		_backdrop.set_shader_parameter(&"slide", slide)
 		_backdrop.set_shader_parameter(&"color", Color(String(facts.color)))
 		(_field.material as ShaderMaterial).set_shader_parameter(&"dark", 1.0 if facts.dark else 0.0)
-		_slide_label.text = "%d   %s" % [slide + 1, facts.title if not String(facts.title).is_empty() else "(no label)"]
+		_slide_label.text = "%d   %s" % [slide + 1, facts.title]
 	sound("click", STAGE, -14.0, 1.6)
 	fact("aquarium_slide_%d" % (slide + 1))
 
@@ -264,7 +258,7 @@ func _name_of(one: Life) -> String:
 		seen[id] = true
 		sound("right" if seen.size() == NAMES.size() else "page", STAGE, -18.0, 1.2)
 		if seen.size() == NAMES.size():
-			Captions.say(self, "That is everything in the book, and two that aren't.")
+			Captions.say(self, "You have found everything on the slides.")
 			fact("aquarium_slides_done")
 	return "%s\n%d of %d" % [NAMES[one.kind], seen.size(), NAMES.size()]
 
@@ -295,7 +289,6 @@ func _live(one: Life, delta: float) -> void:
 			one.way += delta * 0.3
 			one.at += ahead * delta * 0.07
 		Kind.CAR:
-			_drive(one, delta)
 			return
 		_:
 			one.way += delta * 0.02 * one.pace * (1.0 if one.phase > 0.5 else -1.0)
@@ -303,23 +296,6 @@ func _live(one: Life, delta: float) -> void:
 	if one.at.length() > REACH + 0.4: # Turns back at the edge of the drop.
 		one.at = one.at.limit_length(REACH + 0.4)
 		one.way = (-one.at).angle() + randf_range(-0.6, 0.6)
-
-
-## The car keeps to the grid and stands still while it is looked at.
-func _drive(one: Life, delta: float) -> void:
-	if one.at.distance_to(_at) < 0.2 and blur_of(one) < 0.3:
-		return
-	if one.wait <= 0.0: # At a corner: up an avenue, then along a street.
-		var along_street := one.heading.x == 0.0
-		var back := one.road.x if along_street else one.road.y
-		var side := (-1.0 if back > 0.0 else 1.0) if absf(back) > 1.0 else (1.0 if randf() > 0.5 else -1.0)
-		one.heading = Vector2(side, 0) if along_street else Vector2(0, side)
-		one.wait = AVENUES if along_street else STREETS * randi_range(2, 5)
-	var step := minf(delta * 0.1, one.wait)
-	one.wait -= step
-	one.road += one.heading * step
-	one.at = one.road.rotated(-GRID_TURN)
-	one.way = one.heading.angle() - GRID_TURN
 
 
 func capture() -> Variant:

@@ -182,7 +182,7 @@ static func _open(player: Player, item: Held) -> void:
 	var hands := Hands.of(player)
 	hands.discard()
 	if inside.is_empty():
-		Captions.say(player, "Shredded paper, and nothing else.")
+		Captions.say(player, "Shredded paper.")
 	else:
 		hands.take(unpack(inside))
 		Captions.say(player, "Inside: " + hands.item.title.to_lower() + ".")

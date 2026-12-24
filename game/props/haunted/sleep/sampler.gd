@@ -5,7 +5,6 @@ extends HauntedSleep
 
 const GROUP := &"haunted_sleep_sampler"
 const VISITS := 6
-const LINES: Array[String] = ["You add a stitch. It is unpicked, and done again properly.", "Somebody has marked the next cross for you with a pin.", "You are getting better at this. You don't sew."]
 
 ## Stitches made, from 0 to 1.
 var made := 0.14
@@ -13,7 +12,6 @@ var made := 0.14
 var _look: ShaderMaterial
 var _needle: Node3D
 var _was_here := false
-var _tries := 0
 var _tween: Tween
 
 
@@ -36,10 +34,7 @@ func _ready() -> void:
 	desk.field_of_view = 56.0
 	desk.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"fire") and not event.is_echo():
-			stitch(0.02)
-			if _tries % 4 == 0:
-				say_next(LINES, _tries / 4)
-			_tries += 1)
+			stitch(0.02))
 	var timer := Timer.new()
 	timer.wait_time = 1.0
 	timer.autostart = true
@@ -66,8 +61,6 @@ func stitch(more: float) -> void:
 		_tween.kill()
 	_tween = create_tween()
 	_tween.tween_method(_show, from, made, 0.6 + more * 12.0)
-	if from < 1.0 and made >= 1.0:
-		_tween.tween_callback(func() -> void: Captions.say(self, "The last two words are in red. Somebody bites the thread."))
 
 
 ## Each visit finds more done than the last one left.

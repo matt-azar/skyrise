@@ -89,7 +89,7 @@ func _ident(t: float) -> void:
 	star(Vector2(240, 128), 44, lerpf(-0.9, 0.5, sunk))
 	var shown := smoothstep(6.0, 8.0, t)
 	words("VESPER", Vector2(240, 172), 38, Color(CREAM, shown), "round")
-	words("STAY WITH US", Vector2(240, 196), 14, Color(ORANGE, smoothstep(8.5, 10.0, t)), "sign")
+	words("CHANNEL 45, NEW YORK", Vector2(240, 196), 14, Color(ORANGE, smoothstep(8.5, 10.0, t)), "sign")
 	draw_rect(FRAME, Color(0, 0, 0, smoothstep(12.8, 14.0, t)))
 
 
@@ -101,10 +101,8 @@ func _sign_off(t: float) -> void:
 	skyline(240, 130, INK, 11, 0.16 * (1.0 - dark))
 	draw_rect(Rect2(0, 239, 480, 31), INK)
 	words("THIS CONCLUDES OUR BROADCAST DAY", Vector2(240, 44), 17, Color(CREAM, smoothstep(1.5, 3.0, t) * (1.0 - smoothstep(11.0, 12.0, t))), "sign")
-	words("STAY WITH US", Vector2(240, 44), 20, Color(CREAM, smoothstep(13.0, 14.0, t)), "sign")
+	words("BACK ON THE AIR AT 6 A.M.", Vector2(240, 44), 20, Color(CREAM, smoothstep(13.0, 14.0, t)), "sign")
 	draw_rect(FRAME, Color(0, 0, 0, smoothstep(26.0, 31.0, t) * 0.96))
-	if t > 26.0: # One window stays lit.
-		draw_rect(Rect2(296, 150, 4, 5), Color("#ffd890"))
 
 
 func _leader(t: float) -> void:
@@ -117,8 +115,6 @@ func _leader(t: float) -> void:
 	draw_arc(Vector2(240, 135), 112, 0, TAU, 64, INK, 3)
 	draw_arc(Vector2(240, 135), 98, 0, TAU, 64, INK, 3)
 	words(str(maxi(count, 2)), Vector2(240, 184), 140, INK, "sign")
-	if t > 7.4: # It never gets to 1.
-		words("ALMOST", Vector2(240, 226), 13, INK, "typed")
 	for i: int in 5:
 		var at := Vector2(fposmod(sin(floorf(clock * 12.0) * (i + 3.7)) * 9000.0, 480.0), fposmod(sin(floorf(clock * 12.0) * (i + 1.3)) * 7000.0, 270.0))
 		draw_line(at, at + Vector2(1, 14 + i * 4), Color(0, 0, 0, 0.35), 1)
@@ -148,7 +144,7 @@ func _puppets(t: float) -> void:
 	draw_rect(Rect2(0, 0, 480, 36), Color("#8a2f28"))
 	for i: int in 16:
 		draw_circle(Vector2(15 + i * 30, 36), 15, Color("#752620") if i % 2 == 0 else Color("#8a2f28"))
-	words("EPISODE 13 OF 12", Vector2(400, 262), 10, Color(CREAM, 0.7), "typed")
+	words("EPISODE 13", Vector2(400, 262), 10, Color(CREAM, 0.7), "typed")
 
 
 func _puppet(at: Vector2, coat: Color, talks: bool, kind: int, t: float) -> void:
@@ -183,27 +179,33 @@ func _doors(t: float) -> void:
 	if open > 0.05:
 		draw_colored_polygon([Vector2(240 - 68 * open, 198), Vector2(240 + 68 * open, 198), Vector2(240 + 130 * open, 270), Vector2(240 - 130 * open, 270)], Color(0.85, 0.9, 0.78, 0.25))
 	draw_circle(Vector2(240, 36), 5, Color("#e8f0d0") if t > 8.0 and t < 25.0 else Color("#4c544f"))
-	# While they stand open, the mat dips, as mats do.
-	var weight := smoothstep(14.0, 14.4, t) * (1.0 - smoothstep(15.4, 15.8, t))
-	draw_rect(Rect2(178, 214 + weight * 3.0, 124, 18 - weight * 3.0), Color("#1e2320"))
+	draw_rect(Rect2(178, 214, 124, 18), Color("#1e2320"))
 	draw_rect(Rect2(76, 150, 40, 48), Color("#242a27"))
 	for i: int in 7:
-		draw_line(Vector2(96, 150), Vector2(96, 150) + Vector2(-30 + i * 10, -46 + absf(i - 3.0) * 8.0) + Vector2(sin(t * 2.0) * weight * 4.0, 0), Color("#566a58"), 4)
+		draw_line(Vector2(96, 150), Vector2(96, 150) + Vector2(-30 + i * 10, -46 + absf(i - 3.0) * 8.0), Color("#566a58"), 4)
 	for y: int in range(0, 270, 3):
 		draw_line(Vector2(0, y), Vector2(480, y), Color(0, 0, 0, 0.16), 1)
 	words("CAM 04   LEVEL 45", Vector2(14, 24), 14, Color("#e8f0d0"), "terminal", HORIZONTAL_ALIGNMENT_LEFT)
 	words("17:59:%02d" % (24 + int(t)), Vector2(390, 24), 14, Color("#e8f0d0"), "terminal", HORIZONTAL_ALIGNMENT_LEFT)
-	words("OCCUPANTS: %d" % (1 if t > 15.6 else 0), Vector2(14, 258), 14, Color("#e8f0d0"), "terminal", HORIZONTAL_ALIGNMENT_LEFT)
 
 
 func _evening(t: float) -> void:
 	blend(Rect2(0, 0, 480, 180), DUSK)
 	skyline(180, 100, Color("#1c1c34"), 21, 0.1)
 	draw_rect(Rect2(0, 176, 480, 94), Color("#101a30"))
-	for x: float in [168.0, 312.0]: # Two chairs, still turning a little.
-		var wide := 26.0 + 7.0 * sin(t * 0.8 + x) * maxf(1.0 - t / 18.0, 0.0)
-		draw_rect(Rect2(x - wide, 104, wide * 2.0, 76), Color("#4a2c20"))
-		draw_rect(Rect2(x - wide * 0.8, 112, wide * 1.6, 60), Color("#5c3828"))
+	for x: float in [168.0, 312.0]:
+		draw_rect(Rect2(x - 26, 104, 52, 76), Color("#4a2c20"))
+		draw_rect(Rect2(x - 21, 112, 42, 60), Color("#5c3828"))
+	# The anchor, reading.
+	var head := Vector2(168 + sin(t * 0.7) * 1.5, 100 + sin(t * 1.9))
+	draw_colored_polygon([Vector2(136, 178), Vector2(144, 134), Vector2(160, 124), Vector2(176, 124), Vector2(192, 134), Vector2(200, 178)], Color("#3f5f4a"))
+	draw_colored_polygon([Vector2(160, 124), Vector2(176, 124), Vector2(168, 150)], CREAM)
+	draw_line(Vector2(168, 126), Vector2(168, 150), ORANGE, 4)
+	draw_circle(head + Vector2(0, -3), 17, Color("#4a3a30"))
+	draw_circle(head + Vector2(0, 2), 15, Color("#d8ac88"))
+	draw_circle(head + Vector2(-5, 0), 1.6, INK)
+	draw_circle(head + Vector2(5, 0), 1.6, INK)
+	draw_rect(Rect2(head.x - 4, head.y + 8, 8, 1.5 + absf(sin(t * 9.0)) * 2.5 * clampf(sin(t * 1.1) + 1.2, 0.0, 1.0)), Color("#6a2c24"))
 	draw_colored_polygon([Vector2(70, 178), Vector2(410, 178), Vector2(436, 252), Vector2(44, 252)], Color("#8a5a34"))
 	draw_rect(Rect2(62, 172, 356, 9), Color("#a87044"))
 	for i: int in 3:
@@ -220,7 +222,7 @@ func _evening(t: float) -> void:
 		draw_rect(Rect2(34, 214, 190, 38), Color(NAVY, 0.92))
 		draw_rect(Rect2(34, 214, 5, 38), ORANGE)
 		words("EVENING EDITION", Vector2(48, 231), 15, CREAM, "bold", HORIZONTAL_ALIGNMENT_LEFT)
-		words("Undated" if t < 23.0 else "Tonight, as ever", Vector2(48, 246), 11, Color("#e9b48a"), "sign", HORIZONTAL_ALIGNMENT_LEFT)
+		words("Walter Kemp", Vector2(48, 246), 11, Color("#e9b48a"), "sign", HORIZONTAL_ALIGNMENT_LEFT)
 	if t < 1.5:
 		snow(1.0 - t / 1.5)
 
@@ -237,7 +239,6 @@ func _hearth(t: float) -> void:
 		draw_rect(Rect2(stocking, Vector2(18, 36)), [ORANGE, TEAL, MUSTARD][i])
 		draw_rect(Rect2(stocking + Vector2(0, 30), Vector2(30, 14)), [ORANGE, TEAL, MUSTARD][i])
 		draw_rect(Rect2(stocking - Vector2(2, 0), Vector2(22, 9)), CREAM)
-	words("IVY", Vector2(319, 77), 9, INK, "typed")
 	for layer: int in 3:
 		var flame := PackedVector2Array([Vector2(330 - layer * 26, 236)])
 		flame.append(Vector2(150 + layer * 26, 236))
@@ -257,7 +258,7 @@ func _quiz(t: float) -> void:
 	for i: int in 16:
 		var way := Vector2.RIGHT.rotated(TAU * i / 16.0 + t * 0.1) * 400.0
 		draw_colored_polygon([Vector2(240, 90), Vector2(240, 90) + way, Vector2(240, 90) + way.rotated(TAU / 32.0)], Color(ORANGE, 0.2))
-	const ROOMS: Array[Array] = [["It has one door.", "It opens in, then out."], ["It is warm.", "Someone just left it."], ["It is never", "on the same floor twice."], ["The contestant", "is standing in it."]]
+	const ROOMS: Array[Array] = [["It has one door.", "It opens on every floor."], ["It has a sofa.", "Guests wait in it."], ["It has six typewriters", "and a police radio."], ["It is kept at 60 degrees.", "It is full of shelves."]]
 	var round_number := mini(int(t / 8.0), 3)
 	var into := fmod(t, 8.0) if t < 32.0 else 7.0
 	words("NAME THAT ROOM", Vector2(240, 46), 30, CREAM, "round")
@@ -272,15 +273,15 @@ func _quiz(t: float) -> void:
 		draw_rect(Rect2(x + 8, 196, 64, 26), INK)
 		var score := (round_number + (1 if into > 4.0 else 0)) * 45 if i == 1 else 0
 		words(str(score), Vector2(x + 40, 217), 19, Color("#ffb050"), "terminal")
-		if i == 1 and into > 4.0: # The middle desk always buzzes. Nobody is at it.
+		if i == 1 and into > 4.0:
 			draw_circle(Vector2(x + 40, 178), 9, Color("#ff5030") if fmod(clock, 0.4) < 0.25 else Color("#6a2018"))
 	if into > 5.0:
-		words(["THE ELEVATOR", "THE GREEN ROOM", "THIS ONE", "CORRECT"][round_number], Vector2(240, 258), 24, CREAM, "bold")
+		words(["THE ELEVATOR", "THE GREEN ROOM", "THE NEWSROOM", "THE TAPE LIBRARY"][round_number], Vector2(240, 258), 24, CREAM, "bold")
 
 
 func _blank(t: float) -> void:
 	fill(INK)
-	# For a few seconds there is a window, a sill, and a low orange star.
+	# A few seconds of the old recording are left: a window at dusk.
 	var clear := smoothstep(17.0, 20.0, t) * (1.0 - smoothstep(27.0, 28.0, t))
 	if clear > 0.0:
 		blend(Rect2(120, 30, 240, 170), DUSK)
@@ -291,5 +292,4 @@ func _blank(t: float) -> void:
 		draw_rect(Rect2(0, 0, 480, 30), Color("#17130f"))
 		draw_line(Vector2(240, 30), Vector2(240, 200), Color("#17130f"), 6)
 		draw_circle(Vector2(292, 128), 8, ORANGE)
-		words("I V Y", Vector2(180, 150), 34, Color(1, 1, 1, 0.3 * smoothstep(22.0, 24.0, t)), "hand") # On the breath on the glass.
 	snow(1.0 - clear * 0.9)

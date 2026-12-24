@@ -107,11 +107,6 @@ def subway_whistle():
     return room(mix(1.9, (0, _whistle(0.42), 0.9), (0.55, _whistle(1.15, 0.03), 1)), 1.8, 0.3, 3200)
 
 
-def subway_far_whistle():
-    """The same kind of whistle, a long way off, and not an echo."""
-    return band(room(mix(2.6, (0, _whistle(0.9, 0.02), 1), (1.1, _whistle(1.3, 0.09), 0.9)), 3.4, 1.4, 1200), 180, 1000)
-
-
 def subway_far_train():
     n = 14.0
     swell = np.sin(np.pi * np.linspace(0, 1, int(n * RATE))) ** 1.7
@@ -308,20 +303,6 @@ def subway_strop():
 
 def subway_carriage_bell():
     return room(mix(1.5, (0, ring(1130, BELL, 1.3), 1), (0, _tick(), 0.5)), 1.4, 0.4)
-
-
-def subway_horse():
-    """Hooves on stone, somewhere above. They come nearer, and stop."""
-    n = 9.0
-    x = silence(n)
-    t, i = 0.3, 0
-    while t < 7.6:
-        loud = 0.15 + 0.85 * (t / 7.6) ** 1.6
-        x += mix(n, (t, mix(0.2, (0, ring(560 + 90 * (i % 2), WOOD, 0.12), 1), (0, _tick(700, 3600, 0.014), 0.7)), loud))
-        t += (0.23 if i % 2 else 0.27) * (1 + 0.5 * max(0, t - 6.4))
-        i += 1
-    snort = shape(band(noise(0.5), 300, 2400) * _drift(0.5, 40, 0.6), 0.03, 0.35)
-    return band(room(mix(n, (0, x, 1), (8.2, snort, 0.22)), 1.8, 0.7, 1900), 120, 2600)
 
 
 def subway_brougham():

@@ -1,15 +1,12 @@
 class_name HauntedCasket
 extends HauntedProp
 ## A coffin for sale. It opens, and it can be tried. Whoever lies down has the lid
-## closed for them, and after a while somebody knocks.
+## closed for them. Whoever stays a good while hears one knock.
 ##
 ## Upright ones stand against a wall behind them and open like a door.
 
-const KNOCK_AFTER := 7.0
-const LINES: Array[String] = ["in_there_1", "in_there_2", "in_there_3", "in_there_4", "in_there_5"]
+const KNOCK_AFTER := 50.0
 const PARTICULAR := &"haunted_particular"
-
-static var _next_line := 0
 
 @export var model := "commuter"
 @export var upright := false
@@ -19,11 +16,9 @@ var is_open := false
 
 var _handle: Interactable
 var _station: PropStation
-var _voice: Voice
 var _lamp: OmniLight3D
 var _muffle: AudioEffectLowPassFilter
 var _until := 0.0
-var _knocks := 0
 var _tween: Tween
 var _open := 0.0
 var _was_open := false
@@ -126,7 +121,6 @@ func _refuse() -> void:
 
 func _lie_down() -> void:
 	_was_open = is_open
-	_knocks = 0
 	_until = KNOCK_AFTER
 	sound("curtain", Vector3(0, 0.8, 0), -16.0, 0.8)
 	await get_tree().create_timer(1.3).timeout
@@ -181,31 +175,20 @@ func _exit_tree() -> void:
 	_quiet_the_room(false)
 
 
-## From the inside. They always answer.
+## From the inside.
 func knock() -> void:
 	if coffin.model.get("bell", false):
 		sound("desk_bell", coffin.position + Vector3(0.3, 0.8, -0.8), -4.0, 0.8)
 	else:
 		sound("haunted_trade_knock", coffin.position + Vector3(0, 0.3, 0), -4.0, 0.9)
-	_until = minf(_until, 1.8)
 
 
 func _process(delta: float) -> void:
 	_until -= delta
 	if _until > 0.0:
 		return
-	_until = randf_range(13.0, 22.0)
-	_knocks += 1
-	sound("haunted_trade_knock", coffin.position + Vector3(0.3, 0.5, -0.6), 0.0, 1.05)
-	if _knocks > 1 and _knocks % 3 == 0:
-		return # Only a knock.
-	await get_tree().create_timer(1.6).timeout
-	if not _station.in_use():
-		return
-	if _voice == null:
-		_voice = Voice.add_to(self, coffin.position + Vector3(0.6, 0.9, -0.4), 6.0)
-	_voice.speak("haunted_trade/" + LINES[_next_line % LINES.size()])
-	_next_line += 1
+	set_process(false)
+	sound("haunted_trade_knock", coffin.position + Vector3(0.3, 0.5, -0.6), -14.0, 1.05)
 
 
 func capture() -> Variant:

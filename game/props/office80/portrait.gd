@@ -38,7 +38,7 @@ func _ready() -> void:
 	part(picture, Vector3(0, 0, 0.022))
 	await FloorManager.breathe(self)
 	words("CORNELIUS VESPER, FOUNDER", 0.0125, Vector3(0, -CANVAS.y / 2.0 - 0.0465, 0.0542), Office80Brandt.ENGRAVED, "serif_bold")
-	words("1851 -", 0.0105, Vector3(0, -CANVAS.y / 2.0 - 0.0605, 0.0542), Office80Brandt.ENGRAVED, "serif_bold")
+	words("1851 - 1911", 0.0105, Vector3(0, -CANVAS.y / 2.0 - 0.0605, 0.0542), Office80Brandt.ENGRAVED, "serif_bold")
 	var glow := StandardMaterial3D.new()
 	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

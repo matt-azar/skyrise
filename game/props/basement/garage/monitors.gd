@@ -1,6 +1,6 @@
 extends Prop
 ## The watchman's screen, facing +Z, and the button that goes round the cameras. It
-## shows one thing that nobody finds when they go and look.
+## shows a black sedan in bay 107 that is not in the bay itself.
 
 const RATE := 8.0
 const SIZE := Vector2i(384, 288)

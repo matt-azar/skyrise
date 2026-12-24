@@ -22,4 +22,4 @@ func _on_used(player: Player) -> void:
 	for ring: Node in get_tree().get_nodes_in_group(GymPoolDiveRing.GROUP): # The old ones come out of the pool.
 		ring.queue_free()
 	Hands.of(player).take(GymPoolGear.dive_rings())
-	Captions.say(self, "Five rings. Throw them in, then go and get them.")
+	Captions.say(self, "There are five rings to throw in.")

@@ -28,16 +28,16 @@
   },
   "garnishes": { "olive": "Olive", "cherry": "Cherry", "twist": "Lemon twist", "orange": "Orange slice", "mint": "Mint" },
   "recipes": [
-    { "name": "The Long Hour", "parts": { "rye": 2, "sweet": 1, "bitters": 0.1 }, "method": "stirred", "glass": "coupe", "ice": false, "garnish": "cherry", "line": "The Long Hour, exactly right. You have time for another." },
-    { "name": "Seven Bells", "parts": { "gin": 2, "dry": 0.5 }, "method": "stirred", "glass": "coupe", "ice": false, "garnish": "olive", "line": "Seven Bells. Cold enough to hear." },
-    { "name": "Wet Umbrella", "parts": { "gin": 1.5, "violane": 0.75, "lemon": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "twist", "line": "Wet Umbrella. It tastes like a coat room in April." },
-    { "name": "Night Porter", "parts": { "brandy": 2, "orange": 1, "lemon": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "twist", "line": "Night Porter. It knows where everything is." },
-    { "name": "Paper Moth", "parts": { "gin": 1, "verdane": 1, "lime": 1 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "cherry", "line": "Paper Moth. Bright, then gone." },
-    { "name": "Second Elevator", "parts": { "gin": 1, "tessera": 1, "sweet": 1 }, "method": "stirred", "glass": "rocks", "ice": true, "garnish": "orange", "line": "Second Elevator. Bitter all the way down." },
-    { "name": "Room Service", "parts": { "rum": 2, "lime": 1, "syrup": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "", "line": "Room Service. It arrived before you wanted it." },
-    { "name": "Brass Button", "parts": { "rye": 2, "lemon": 0.75, "syrup": 0.75 }, "method": "shaken", "glass": "rocks", "ice": true, "garnish": "cherry", "line": "Brass Button. Polished." },
-    { "name": "Twenty-Second Floor", "parts": { "vodka": 2, "lime": 0.75, "syrup": 0.5, "soda": 3 }, "method": "shaken", "glass": "tall", "ice": true, "garnish": "mint", "line": "Twenty-Second Floor. A long drink with a view." },
-    { "name": "Late Checkout", "parts": { "brandy": 0.5, "orange": 0.5, "brut": 4 }, "method": "", "glass": "flute", "ice": false, "garnish": "twist", "line": "Late Checkout. Nobody has ever regretted one." },
-    { "name": "The Usual", "parts": { "unlabeled": 2 }, "method": "", "glass": "rocks", "ice": false, "garnish": "", "line": "The Usual. You remember this. You can't think why.", "secret": true }
+    { "name": "The Long Hour", "parts": { "rye": 2, "sweet": 1, "bitters": 0.1 }, "method": "stirred", "glass": "coupe", "ice": false, "garnish": "cherry", "line": "The Long Hour, made correctly. Mostly rye, with a little cherry." },
+    { "name": "Seven Bells", "parts": { "gin": 2, "dry": 0.5 }, "method": "stirred", "glass": "coupe", "ice": false, "garnish": "olive", "line": "Seven Bells, made correctly. Dry and very cold." },
+    { "name": "Wet Umbrella", "parts": { "gin": 1.5, "violane": 0.75, "lemon": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "twist", "line": "Wet Umbrella, made correctly. It tastes of violets and lemon." },
+    { "name": "Night Porter", "parts": { "brandy": 2, "orange": 1, "lemon": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "twist", "line": "Night Porter, made correctly. Brandy and orange." },
+    { "name": "Paper Moth", "parts": { "gin": 1, "verdane": 1, "lime": 1 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "cherry", "line": "Paper Moth, made correctly. Sharp and herbal." },
+    { "name": "Second Elevator", "parts": { "gin": 1, "tessera": 1, "sweet": 1 }, "method": "stirred", "glass": "rocks", "ice": true, "garnish": "orange", "line": "Second Elevator, made correctly. Bitter, with a little orange." },
+    { "name": "Room Service", "parts": { "rum": 2, "lime": 1, "syrup": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "", "line": "Room Service, made correctly. Rum and lime." },
+    { "name": "Brass Button", "parts": { "rye": 2, "lemon": 0.75, "syrup": 0.75 }, "method": "shaken", "glass": "rocks", "ice": true, "garnish": "cherry", "line": "Brass Button, made correctly. Rye and lemon." },
+    { "name": "Twenty-Second Floor", "parts": { "vodka": 2, "lime": 0.75, "syrup": 0.5, "soda": 3 }, "method": "shaken", "glass": "tall", "ice": true, "garnish": "mint", "line": "Twenty-Second Floor, made correctly. Lime, mint and soda." },
+    { "name": "Late Checkout", "parts": { "brandy": 0.5, "orange": 0.5, "brut": 4 }, "method": "", "glass": "flute", "ice": false, "garnish": "twist", "line": "Late Checkout, made correctly. Sparkling wine with orange and brandy." },
+    { "name": "The Usual", "parts": { "unlabeled": 2 }, "method": "", "glass": "rocks", "ice": false, "garnish": "", "line": "The Usual, made correctly. It tastes of black cherries.", "secret": true }
   ]
 }

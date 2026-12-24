@@ -23,7 +23,7 @@ func _ready() -> void:
 	BarMesh.merge(_hat)
 	handle("Look in the hat", Vector3(0.32, 0.34, 0.22), _hat.position + Vector3(0, -0.02, 0.04), func(_player: Player) -> void:
 		sound("rustle", _hat.position, -12.0)
-		Captions.say(self, "E. AMES, in gold, inside the band. Peg 34. It has been brushed.")
+		Captions.say(self, "The band is stamped E. AMES. The hat hangs on peg 34.")
 		var tween := create_tween()
 		tween.tween_property(_hat, "rotation:x", 0.6, 0.3).set_trans(Tween.TRANS_SINE)
 		tween.tween_interval(1.6)

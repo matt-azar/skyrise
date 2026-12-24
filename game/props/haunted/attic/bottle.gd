@@ -86,7 +86,7 @@ func _process(delta: float) -> void:
 		salute.tween_property(_hat, ^"position", Vector3(0.006, 0.02, 0.012), 0.6)
 		salute.tween_interval(1.0)
 		salute.tween_property(_hat, ^"position", Vector3(0, 0.033, 0), 0.6)
-		Captions.say(self, "The coachman takes off his hat. To you.")
+		Captions.say(self, "The coachman's hat comes off.")
 		fact("haunted_attic_bottle")
 
 

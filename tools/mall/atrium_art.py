@@ -65,7 +65,7 @@ def online(d):
     chrome(d, "WE'RE ON\nTHE WEB", "round", 66, 92)
     d.rounded_rectangle([34 * S, 540 * S, 478 * S, 596 * S], 12 * S, fill="#ffffff", outline="#0a2c60", width=3 * S)
     words(d, "www.galleria.perpetua", "typed", 24, 568, "#103880")
-    words(d, "Visit the mall without visiting.\nYou are visitor 000001.", "sign", 30, 675, "#ffffff")
+    words(d, "Store hours, directory\nand gift certificates.", "sign", 30, 675, "#ffffff")
 
 
 def ready(d):
@@ -76,8 +76,8 @@ def ready(d):
     bubble(d, 256, 352, 160, "#58b020")
     words(d, "12:00", "terminal", 104, 352, "#0c2c08")
     chrome(d, "READY FOR\n2000", "round", 70, 96)
-    words(d, "All clocks have been told.\nMost of them agreed.", "sign", 34, 610, "#ffffff")
-    words(d, "The escalators asked to go first.", "sign_light", 24, 712, "#b8d8ff")
+    words(d, "Our registers have been\nchecked and updated.", "sign", 34, 610, "#ffffff")
+    words(d, "Regular hours on January 1.", "sign_light", 24, 712, "#b8d8ff")
 
 
 def band(d):
@@ -98,7 +98,7 @@ def band(d):
     d.rectangle([0, 560 * S, W * S, H * S], fill="#30183a")
     chrome(d, "FOOD COURT\nFIVE", "round", 62, 92, edge="#80185c")
     words(d, "SIGNING TODAY\nat Side Three, Level 16", "sign", 40, 625, "#ffffff")
-    words(d, "Bring your own pen. Bring them back.", "sign_light", 24, 722, "#ffc0dc")
+    words(d, "1 to 3 PM. One item per person.", "sign_light", 24, 722, "#ffc0dc")
 
 
 def disc(d):
@@ -112,7 +112,7 @@ def disc(d):
     dot(d, 256, 360, 26, "#7088a0")
     chrome(d, "NOW ON DISC", "round", 62, 100)
     words(d, "KINDLY REWIND, LEVEL 17", "bold", 36, 610, "#12306a")
-    words(d, "There is nothing to rewind.\nPlease be kind some other way.", "sign", 28, 680, "#12306a")
+    words(d, "Over 200 titles to rent.\nPlayers also for rent.", "sign", 28, 680, "#12306a")
 
 
 def soon(d):
@@ -122,7 +122,7 @@ def soon(d):
             lit = (i * 7 + j * 3) % 11 == 0 or i == 0
             d.rounded_rectangle([(150 + j * 44) * S, (210 + i * 26) * S, (180 + j * 44) * S, (226 + i * 26) * S], 5 * S, fill="#60e8ff" if lit else "#24344c")
     chrome(d, "LEVEL 18", "round", 78, 110)
-    words(d, "COMING SOON SINCE 1999", "sign", 30, 722, "#d0f0ff")
+    words(d, "COMING SOON", "sign", 30, 722, "#d0f0ff")
 
 
 def stand(d):
@@ -134,7 +134,7 @@ def stand(d):
         d.rounded_rectangle([(x - 24) * S, (y + 24) * S, (x + 24) * S, (y + 104) * S], 20 * S, fill=color)
         bubble(d, x, y, 28, color)
     chrome(d, "STAND RIGHT\nWALK LEFT", "round", 60, 108)
-    words(d, "Look down only once.", "sign_light", 32, 710, "#12306a")
+    words(d, "Please hold the handrail.", "sign_light", 32, 710, "#12306a")
 
 
 def main():

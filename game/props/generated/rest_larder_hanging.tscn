@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d203f794e939a0fafd652feb7b9c6bf7 as 3ef462dfc8d10fffd3c06bc744ce9ba0
+
+[ext_resource type="Script" path="res://game/props/restaurant/larder/hanging.gd" id="ext_1"]
+
+[node name="RestLarderHanging" type="StaticBody3D" unique_id=1888526728]
+script = ExtResource("ext_1")

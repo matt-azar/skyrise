@@ -13,18 +13,18 @@ const PLAIN: Array[String] = [
 ]
 const SHIFTS: Array[int] = [3, 8, 15, 1, 13]
 const HINTS: Array[String] = [
-	"Caesar used three. He told everybody.",
+	"Caesar always used three.",
 	"In the corner: “’tis strucken eight.”",
 	"In the corner, a date: the Ides.",
-	"In the corner: “One. My nephew's idea.”",
-	"In the corner: half the alphabet, crossed out.",
+	"In the corner: “One, as my nephew does it.”",
+	"In the corner: “Half the alphabet.”",
 ]
 const SOLVED: Array[String] = [
-	"Three. It was the best-kept secret in Gaul, because nobody there could read.",
-	"Eight. There is a hiding place in the kitchen, then.",
-	"Fifteen. Whoever wrote this has been in the dining room.",
-	"One. His nephew will go far.",
-	"Thirteen. The strongbox is in the atrium. It takes five letters.",
+	"That is it. The setting is three.",
+	"That is it. The setting is eight.",
+	"That is it. The setting is fifteen.",
+	"That is it. The setting is one.",
+	"That is it. The setting is thirteen. The strongbox in the atrium takes five letters.",
 ]
 const RADIUS := 0.185
 

@@ -143,14 +143,14 @@ func _fill(what: String, inside: Node3D, size: Vector3) -> void:
 			for i: int in 3:
 				var at := Vector3((i - 1) * size.x * 0.31, y + 0.004, (i % 2) * 0.02)
 				rounded(Vector3(size.x * 0.28, 0.004, 0.075), 0.0015, at, "haunted_silver", inside)
-				words(["J. MERROW\n1829 to 1899", "A. MERROW\n1861 to", "RESERVED"][i], 0.011, at + Vector3(0, 0.003, 0), Color("1a1612"), "serif_bold", inside).rotation.x = -PI / 2.0
+				words(["J. MERROW\n1829 to 1899", "A. MERROW\n1861 to", "P. MERROW\n1889 to 1897"][i], 0.011, at + Vector3(0, 0.003, 0), Color("1a1612"), "serif_bold", inside).rotation.x = -PI / 2.0
 		"sweets":
 			for i: int in 11:
 				var sweet := ball(0.013, Vector3(sin(i * 2.4) * size.x * 0.28, y + 0.01, cos(i * 1.7) * size.z * 0.25), "#1c1612 r0.25" if i % 2 else "#e2d8c0 r0.25", inside)
 				sweet.scale = Vector3(1.25, 0.8, 1)
 			var note := box(Vector3(0.09, 0.001, 0.05), Vector3(size.x * 0.2, y + 0.005, size.z * 0.2), "#e2d6b4 r0.95", inside)
 			note.rotation.y = 0.3
-			words("Pip's. I counted.", 0.0095, note.position + Vector3(0, 0.002, 0), Color("4a2a5a"), "hand", inside).rotation = Vector3(-PI / 2.0, 0.3, 0)
+			words("Pip's", 0.0095, note.position + Vector3(0, 0.002, 0), Color("4a2a5a"), "hand", inside).rotation = Vector3(-PI / 2.0, 0.3, 0)
 		"cards":
 			for i: int in 9:
 				box(Vector3(0.085, 0.05, 0.0008), Vector3(-size.x * 0.12, y + 0.03, (i - 4) * 0.012), "#e6dcc4 r0.95", inside).rotation.x = -0.25

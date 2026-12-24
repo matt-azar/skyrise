@@ -1,7 +1,7 @@
 class_name HauntedStudyClock
 extends Prop
 ## The library's long clock. It stopped at ten past four in 1931. Wound, it
-## strikes thirteen, and after that keeps real time.
+## strikes the hour and keeps real time.
 
 const MODEL := "res://art/models/vintage_grandfather_clock_01/vintage_grandfather_clock_01.gltf"
 const LIFT := 0.12
@@ -50,7 +50,7 @@ func wind() -> void:
 		return
 	sound("penthouse_clock_wind", Vector3(0, 1.5, 0.2), -4.0)
 	if is_wound:
-		Captions.say(self, "Fully wound. It says so itself, every second.")
+		Captions.say(self, "The clock is fully wound.")
 		return
 	_striking = true
 	is_wound = true
@@ -61,10 +61,9 @@ func wind() -> void:
 		return
 	_tick.play()
 	_keep_time()
-	await _strike(13)
+	await _strike(_hour_now())
 	if is_inside_tree():
 		_striking = false
-		Captions.say(self, "Thirteen. It has some catching up to do.")
 
 
 func _strike(times: int) -> void:
@@ -73,9 +72,11 @@ func _strike(times: int) -> void:
 		if not is_inside_tree():
 			return
 		sound("penthouse_clock_strike", Vector3(0, 1.7, 0.1), -7.0, 0.78)
-	var house := HauntedHouse.of(self)
-	if house != null and times == 13:
-		house.gutter(global_position + Vector3.UP, 9.0, 2.2)
+
+
+## The hour on a clock face, from 1 to 12.
+func _hour_now() -> int:
+	return posmod(int(Time.get_time_dict_from_system().hour) - 1, 12) + 1
 
 
 func _keep_time() -> void:
@@ -84,7 +85,7 @@ func _keep_time() -> void:
 	var now := Time.get_time_dict_from_system()
 	_set_hands(now.hour + now.minute / 60.0)
 	if _last_hour >= 0 and now.hour != _last_hour and not _striking and HauntedStudy.is_near(self, 14.0):
-		_strike(12 if int(now.hour) % 12 == 0 else int(now.hour) % 12)
+		_strike(_hour_now())
 	_last_hour = now.hour
 
 

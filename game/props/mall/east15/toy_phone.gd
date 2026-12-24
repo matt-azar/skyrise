@@ -1,5 +1,5 @@
 extends Prop
-## A toy telephone on wheels. There should be nobody on it.
+## A toy telephone on wheels. It plays recorded lines.
 
 const Kit := preload("res://game/props/mall/east15/kit.gd")
 

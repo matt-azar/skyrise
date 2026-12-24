@@ -55,7 +55,7 @@ class KioskScreen extends ScreenStation:
 		_text(below, "sign_light", 34, DARK)
 
 	func _show_stalls() -> void:
-		_clear("Hungry?", "Touch a stall. Someone will be right with you.")
+		_clear("Order here", "Touch a stall to see its menu.")
 		for stall: Dictionary in FoodCourt.data().stalls:
 			_button(String(stall.name), Color(String(stall.color)), func() -> void: _show_dishes(stall.id), 150)
 		_foot()
@@ -91,9 +91,9 @@ class KioskScreen extends ScreenStation:
 			_show_stalls(), 80, 32)
 
 	func _show_payment() -> void:
-		_clear("How would you like to pay?", "Cards, cash and coins are not needed today.")
+		_clear("How would you like to pay?", "Touch one.")
 		_button("Use the house account", TEAL, _place_order, 170)
-		_button("Put it on table 57", Color("8a4a70"), _place_order, 170)
+		_button("Charge it to table 57", Color("8a4a70"), _place_order, 170)
 		_button("Go back", DARK.lightened(0.35), _show_stalls, 90, 34)
 
 	func _place_order() -> void:
@@ -111,7 +111,7 @@ class KioskScreen extends ScreenStation:
 		_basket.clear()
 		get_tree().call_group(FoodCourt.BOARDS, &"take", number)
 		Sounds.play(self, "printer", Vector3(0, -0.5, 0), -8.0)
-		_clear("Number %d" % number, "Pick up at " + " and ".join(stalls) + ".\n\nWatch the board, or listen for your number.")
+		_clear("Number %d" % number, "Pick up at " + " and ".join(stalls) + ".\n\nWatch the board and listen for your number.")
 		_button("Thank you", TEAL, _show_stalls, 130)
 
 	func _text(words: String, font: String, points: int, tint: Color) -> void:

@@ -54,7 +54,7 @@ def c_hotel():
 def c_moon():
     im=base((14,34,48),(60,110,116)); d=ImageDraw.Draw(im); d.ellipse([220,30,276,86],fill=(246,232,190)); d.rectangle([0,140,W,H],fill=(18,50,60))
     for i in range(12): w=60-i*3+random.randint(-8,8); d.line([248-w/2,146+i*5,248+w/2,146+i*5],fill=(210,200,150),width=2)
-    d.polygon([(84,146),(124,146),(116,156),(92,156)],fill=(12,20,26)); words(d,"THE LAKE, FROM NO SHORE"); return im
+    d.polygon([(84,146),(124,146),(116,156),(92,156)],fill=(12,20,26)); words(d,"THE LAKE BY MOONLIGHT"); return im
 def c_stairs():
     im=base((60,20,26),(120,44,40)); d=ImageDraw.Draw(im)
     for i in range(12): d.rectangle([60+i*9,196-i*13,300-i*9,196-i*13+12],fill=(226-i*9,196-i*9,130-i*6))
@@ -76,11 +76,11 @@ def c_wood():
 def c_motel():
     im=base((150,196,214),(250,226,180)); d=ImageDraw.Draw(im); d.rectangle([0,150,W,H],fill=(120,112,104)); d.rectangle([30,104,270,152],fill=(230,214,180)); d.rectangle([24,96,276,106],fill=(180,60,50))
     for i in range(5): d.rectangle([44+i*46,116,60+i*46,152],fill=(60,110,120))
-    d.rectangle([300,50,306,152],fill=(80,80,80)); d.rectangle([282,40,340,74],fill=(180,60,50)); d.text((311,57),"2508",font=font('deco',20),fill=(255,240,200),anchor='mm'); words(d,"IT IS ALWAYS MORNING",c=(250,240,214)); return im
+    d.rectangle([300,50,306,152],fill=(80,80,80)); d.rectangle([282,40,340,74],fill=(180,60,50)); d.text((311,57),"2508",font=font('deco',20),fill=(255,240,200),anchor='mm'); words(d,"SUNUP MOTOR COURT",c=(250,240,214)); return im
 def c_you():
     im=base((30,50,44),(50,80,66)); d=ImageDraw.Draw(im)
     for x in (70,150,230,290): d.rectangle([x-20,60,x+20,186],outline=(200,170,100),width=2)
-    d.rectangle([140,96,220,186],fill=(90,34,36)); d.ellipse([140,76,220,120],fill=(90,34,36)); d.rectangle([124,140,236,190],fill=(110,42,44)); words(d,"YOUR CHAIR, THIS EVENING"); return im
+    d.rectangle([140,96,220,186],fill=(90,34,36)); d.ellipse([140,76,220,120],fill=(90,34,36)); d.rectangle([124,140,236,190],fill=(110,42,44)); words(d,"THE LIBRARY"); return im
 def cards():
     sheet=Image.new('RGB',(W*4,H*2))
     for i,f in enumerate((c_hotel,c_stairs,c_lift,c_moon,c_beach,c_wood,c_motel,c_you)):

@@ -1,7 +1,7 @@
 extends Prop
 ## A stock ticker under glass. It is still printing October 29.
 
-const QUOTES: Array[String] = ["ZENITH TUNNEL  41 ... 38 ... 30", "CONSOLIDATED ICE  12 1/2 ... 9 ... 9 ... 9", "HARBOR LIGHT & POWER  77 ... 50 ... ?", "CORN  STEADY", "UMBRELLAS  UP 4", "CORN & HARBOR TRUST  SEE BELOW", "TAPE IS RUNNING LATE. VERY LATE"]
+const QUOTES: Array[String] = ["ZENITH TUNNEL  41 ... 38 ... 30", "CONSOLIDATED ICE  12 1/2 ... 9 ... 9 ... 9", "HARBOR LIGHT & POWER  77 ... 50 ... 41", "CORN  STEADY", "UMBRELLAS  UP 4", "CORN & HARBOR TRUST  NO SALE", "TAPE IS 2 HOURS LATE"]
 
 var _tape: Node3D
 var _label: Label3D

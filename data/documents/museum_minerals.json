@@ -3,14 +3,14 @@
     "name": "plaque", "style": "plaque", "size": [0.36, 0.24],
     "pages": [[
       { "title": "Amethyst Geode" }, { "line": true },
-      { "text": "A gas bubble in lava, slowly lined with quartz. The purple comes from a trace of iron and a very long wait." },
+      { "text": "A gas bubble in lava, slowly lined with quartz. The purple comes from a trace of iron and natural radiation." },
       { "small": "About 130 million years old. You may look inside." }
     ]]
   },
   "ultraviolet": {
     "name": "plaque", "style": "plaque", "size": [0.36, 0.24],
     "pages": [[
-      { "title": "Light You Cannot See" }, { "line": true },
+      { "title": "Ultraviolet Light" }, { "line": true },
       { "text": "Ultraviolet light makes some stones give off light of their own. Turn the brass switch. Compare long and short." },
       { "small": "The glass stops the harmful rays." }
     ]]
@@ -19,7 +19,7 @@
     "name": "plaque", "style": "plaque", "size": [0.36, 0.24],
     "pages": [[
       { "title": "Seismograph" }, { "line": true },
-      { "text": "It writes on smoked paper. It feels earthquakes, trucks and elevators. It feels you." },
+      { "text": "It writes on smoked paper. It records earthquakes, trucks, elevators and footsteps." },
       { "small": "Walk. Then stand still and watch." }
     ]]
   },
@@ -27,7 +27,7 @@
     "name": "plaque", "style": "plaque", "size": [0.36, 0.24],
     "pages": [[
       { "title": "Iron Meteorite" }, { "line": true },
-      { "text": "The crossed pattern forms only when iron cools a few degrees every thousand years or more, inside a small world that no longer exists." },
+      { "text": "The crossed pattern forms only when iron cools a few degrees every thousand years or more, deep inside an asteroid." },
       { "small": "4.5 billion years old. Please touch." }
     ]]
   },
@@ -46,23 +46,23 @@
         { "title": "Key" }, { "line": true },
         { "text": "1. Does acid make it fizz? Calcite." },
         { "text": "2. Is it clear, and too hard for a nail? Quartz." },
-        { "text": "3. Clear, soft, no fizz? Fluorite." },
-        { "gap": 8 }, { "small": "Over: the black ones." }
+        { "text": "3. Is it clear and soft, with no fizz? Fluorite." },
+        { "gap": 8 }, { "small": "The black stones are on the other side." }
       ],
       [
         { "title": "Key, continued" }, { "line": true },
-        { "text": "4. Black, red streak? Hematite." },
-        { "text": "5. Black, black streak, and a magnet likes it? Magnetite." },
+        { "text": "4. Is it black with a red streak? Hematite." },
+        { "text": "5. Is it black with a black streak, and does it pull a magnet? Magnetite." },
         { "gap": 8 },
-        { "hand": "Don't go by looks. Looks are how I lost a week. M.W." }
+        { "hand": "Test every stone, even the ones you know by sight. M.W." }
       ]
     ]
   },
   "test_sign": {
     "name": "sign", "style": "plaque", "size": [0.4, 0.24],
     "pages": [[
-      { "title": "What Is It?" }, { "line": true },
-      { "text": "Five stones. Five tests. Write a name on each card." },
+      { "title": "Name the Stones" }, { "line": true },
+      { "text": "Use the five tests to identify the five stones, and write a name on each card." },
       { "small": "The key is on the table." }
     ]]
   },
@@ -70,7 +70,7 @@
     "name": "sign", "style": "plaque", "size": [0.4, 0.24],
     "pages": [[
       { "title": "Growing Now" }, { "line": true },
-      { "text": "A crystal is the same pattern, repeated. Give it something to start from and leave it alone." },
+      { "text": "A crystal is one pattern repeated many times. It grows on a seed, in still water." },
       { "small": "The last jar needs a seed." }
     ]]
   },

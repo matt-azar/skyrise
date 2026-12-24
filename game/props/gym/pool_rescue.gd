@@ -12,7 +12,7 @@ func _ready() -> void:
 	add_child(_ring)
 	Blocks.light_from_probes(_ring)
 	handle("Take the ring buoy", Vector3(0.75, 0.75, 0.16), Vector3(0, 0.36, 0.12), _on_ring)
-	words("FOR EMERGENCIES,\nAND PRACTICE", 0.05, Vector3(0, 0.86, 0.024), Color("f1ece0"), "round")
+	words("FOR EMERGENCIES\nONLY", 0.05, Vector3(0, 0.86, 0.024), Color("f1ece0"), "round")
 	_pole = GymPoolGear.hook()
 	_pole.position = Vector3(-0.66, 0.35, 0.05)
 	_pole.rotation = Vector3(PI / 2.0, 0, 0)

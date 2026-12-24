@@ -44,6 +44,6 @@ func _use(player: Player) -> void:
 	var number := "%03d" % (passes + 211)
 	var pass_ := GymReception.paper(&"gym_guest_pass", "Guest pass", Vector2(0.13, 0.09), "#f7f3e8 r0.9", [
 		["GUEST PASS", 0.0165, 0.0, 0.026, GymClub.COBALT, "round"], ["Lapwing Athletic Club", 0.0095, 0.0, 0.011, GymClub.INK, "bold"], ["No. " + number, 0.0125, -0.036, -0.005, GymClub.INK, "bold"],
-		["DEC 5 1974", 0.0165, 0.012, -0.022, "#c03020 r0.9", "bold"], ["one evening only", 0.0085, 0.0, -0.037, GymClub.INK, "bold"]], "Good for one evening. It does not say how long an evening is.")
+		["DEC 5 1974", 0.0165, 0.012, -0.022, "#c03020 r0.9", "bold"], ["one evening only", 0.0085, 0.0, -0.037, GymClub.INK, "bold"]], "Good for one evening.")
 	Hands.of(player).take(pass_)
 	_busy = false

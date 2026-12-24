@@ -14,14 +14,14 @@ New Bedford, December, about 1841. **Salt-bleached and tarred planks, whale ivor
 
 ## Tone and story
 
-- The mood is Skyrise's: quiet, a little uneasy, often funny in the book's own dry way. The crew has just stepped out. Lamps are lit, the soup is hot, a pipe still smokes. No people, no enemies, no way to fail, no gore.
+- Follow `docs/writing.md`. The mood is quiet. The crew is out: lamps are lit, the soup is hot, a pipe is still warm, and no text remarks on it. No people, no enemies, no way to fail, no gore.
 - **The whale always gets away.** Nothing the player does kills or hurts an animal. Blubber, oil and spermaceti are already in the ship's stores.
-- **Something white.** In each area, once, something white passes where it can't be: beyond a stern window, under the ice, in a mirror. It happens rarely, is never announced, and changes only while unwatched (`Pequod.is_watched`). One per area is plenty.
-- **Ivy.** She turns up on other floors and is never explained. Here she signed the ship's articles last, for the 777th lay, and is in the crew list as "Ivy, ship's boy". One or two areas may have a small trace of her.
+- **Something white.** Some areas have one small white thing that is seldom there: outside a bedroom window of the inn, in the painting in the chapel, under the ice by the wharf. It is rare enough that most visits miss it. It makes no sound, no text mentions it, and it changes only while unwatched (`Pequod.is_watched`). An area doesn't need one.
+- **Ivy.** Her one trace on this floor is a line in the crew list of the ship's articles, "Ivy, ship's boy", for the 777th lay, between two others. Add no more.
 - The time is always the evening before Christmas, when the *Pequod* sails in the book.
 - The book is in the public domain, so its names, places and words may be used freely, and quotations must be exact: copy them from the text in `data/moby_dick/book.json` (every chapter of Project Gutenberg's edition), never from memory. Use nothing from any film, comic, abridgement, or illustrated edition later than 1930.
 - Leave out the book's slurs and period insults about people. Queequeg, Tashtego, Daggoo, Pip and Fedallah are written about as the skilled, particular people they are. Queequeg is the best harpooneer afloat and a good friend.
-- New writing is short, plain American English that could stand beside Melville without pretending to be him.
+- New writing is short, plain American English in whole sentences. A quotation stands by itself, without a remark after it.
 
 ## The log
 
@@ -45,7 +45,7 @@ What the player does is entered once in the ship's log, which lies open in the c
 
 Coordinates are `[x, z]`: +x east, +z south. The ship lies along x with her **bow to the east**. Storeys are uneven: floors at 0, 6.0, 10.4 and 14.6 m (`LIFT` in the kit). Heights in data count from the storey's own floor. The elevator core is x -8 to 8, z -5 to 1.3, on every storey.
 
-**Storey 0, level 53, The Deep** (ceiling 5.6): `deep` -20,1.3..20,15 and `deep_stairs` 8,-5..20,1.3 are one sea floor. `nursery` -20,-15..-8,1.3. `bower` -8,-15..8,-5. `whiteness` 8,-15..20,-5.
+**Storey 0, level 53, The Deep** (ceiling 5.6): `deep` -20,1.3..20,15 and `deep_stairs` 8,-5..20,1.3 are one sea floor, under water, with the ship's keel overhead. Level 54 is dry, inside her hull. The surface is in the stairwell, just above the ceiling (`MobyDeepSea.SURFACE`). The room outside the elevator is dry, and a lock (`moby_deep_lock`) stands in each doorway between a dry room and the sea. `nursery` -20,-15..-8,1.3. `bower` -8,-15..8,-5. `whiteness` 8,-15..20,-5.
 
 **Storey 1, level 54, Below Decks** (ceiling 2.75 south, 3.9 north): `cabin` -20,5..-12.5,15 with stern windows west. `mess` -12.5,5..-6,15. `staterooms` -20,1.3..-6,5. `hold` -6,1.3..12,15 with the companion ladder up to the deck at x -5.8..-1, z 8.9..9.9 (foot at x -1). `forecastle` 12,1.3..20,15. `forge` 8,-5..20,1.3 (stairs in its west part). `blubber_room` 8,-15..20,-5. `library` -8,-15..8,-5. `stacks` -20,-15..-8,1.3.
 
@@ -78,7 +78,7 @@ Each has one owner file, `tools/floors/moby_<area>.py`. An area may add walls, d
 | `hold` | `hold`, `forecastle` | Casks in tiers, one of them leaking: find it by ear and lamp. Bunks and hammocks to lie in, sea chests to open, one for each of the crew, scrimshaw to engrave on a tooth, songs, dice, Pip. The coffin to caulk and pitch into a life-buoy. The mainmast's foot |
 | `craft` | `forge`, `blubber_room` | Perth's forge: heat, hammer and temper a harpoon of racehorse shoe nails. The carpenter's bench: turn an ivory leg on the lathe. Spermaceti to squeeze, candles to dip and mold, the cooper's casks, the galley and Fleece's sermon to the sharks |
 | `library` | `library`, `stacks` | The Sub-Sub-Librarian's cetology library: **the whole novel, readable from first page to last**, with a bookmark that is kept. Whales to put in order as folios, octavos and duodecimos, the extracts in a card catalog, whale song to listen to, old prints of whales and whaling, charts and models, a globe of whale roads, Jonah |
-| `deep` | `deep`, `deep_stairs` | The sea floor, and the white whale himself, sixty feet long in the dark. He moves only when nobody looks. Whale falls, wrecked boats, lost harpoons, the ship's keel and anchor chain overhead, sunken things from the chapters, lights that are alive, a drowned bell, what he does when a player stands by his eye |
+| `deep` | `deep`, `deep_stairs` | The sea floor, and the white whale himself, sixty feet long in the dark. He moves only when nobody looks. Whale falls, wrecked boats, lost harpoons, the ship's keel and anchor chain overhead, sunken things from the chapters, lights that are alive, a drowned bell, what he does when a player stands by his eye. The player wears a diving dress in the water (`MobyDeepDress`), which goes on by itself or from a rack, and `Player.diving` moves them slowly, with Space to rise |
 | `bower` | `bower`, `nursery`, `whiteness` | The Bower in the Arsacides: a chapel in a sperm whale's skeleton grown over with vines, a green rod to measure it with, a loom that weaves by itself. The Grand Armada: a still round pool with mothers and calves looking up. The Whiteness of the Whale: a white room with too much white in it |
 
 ## Building an area

@@ -145,7 +145,7 @@ func _walk(torch: Torch, i: int, delta: float) -> void:
 			if not _found:
 				_found = true
 				_lamp.visible = false
-				Captions.say(self, "One of them has reached the light. It is only a lamp. Brutus has gone on.", 4.0)
+				Captions.say(self, "One of them has reached the light. Brutus has already gone on.", 4.0)
 	var home := (i - (COUNT - 1) / 2.0) * 0.42
 	var far := Vector3(torch.x, 0.98 + 0.12 * sin(torch.x * 2.3 + i), WALL + 0.1)
 	var here := Vector3(home, 1.22 + 0.06 * (i % 2), -2.1 - 0.25 * (i % 3))
@@ -209,7 +209,7 @@ func _yield() -> void:
 			return line[1])
 	_after.append(func() -> float:
 		var count := drawn()
-		post.say_hint("%s     E: again     Esc: leave" % ("Every torch on the hills came to you." if best == COUNT else "%d of %d torches came at your voice. Brutus had time to sit down." % [best, COUNT]))
+		post.say_hint("%s     E: again     Esc: leave" % ("Every torch on the hills came to you." if best == COUNT else "%d of %d torches came at your voice. Brutus had time to get away." % [best, COUNT]))
 		if count > 0:
 			Rome.play(self, "5.4")
 		return 0.0)

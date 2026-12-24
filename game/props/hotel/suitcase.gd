@@ -152,7 +152,7 @@ func _fold(size: Vector3, at: Vector3, paint: String) -> void:
 
 func _fill() -> void:
 	match number:
-		"2402": # Mr. Pell's samples: six doorbells, no doors.
+		"2402": # Mr. Pell's samples: six doorbells.
 			box(Vector3(0.5, 0.05, 0.3), Vector3(0, 0.05, 0), "hotel_velvet_green", _model)
 			for i: int in 6:
 				var at := Vector3((i % 3 - 1) * 0.16, 0.076, (i / 3 - 0.5) * 0.14)
@@ -184,7 +184,7 @@ func _fill() -> void:
 					bar.rotation.y = tooth * PI / 10.0
 			_add("Listen to the clock parts", Vector3(0.46, 0.06, 0.28), Vector3(0, 0.07, 0), func(_player: Player) -> void:
 				sound("loop_hotel_tick", Vector3(0, 0.1, 0), -4.0, 1.5)
-				Captions.say(self, "Nothing is connected. It is ticking."))
+				Captions.say(self, "One of the parts is ticking."))
 		_: # A case in a case in a case.
 			var size := SIZE
 			var parent := _model

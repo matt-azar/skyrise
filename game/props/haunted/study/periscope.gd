@@ -61,9 +61,9 @@ func _finish() -> void:
 	_station.view.transform = Transform3D(Basis.looking_at(Vector3(0, 0, -1)), Vector3(0, 1.5, 0.4) - _station.position)
 
 
-## Every second look, someone stands down in the yard for a while.
+## On the third look, someone stands down in the yard for a while.
 func _somebody() -> void:
-	if _looks % 2 != 0 or not HauntedStudy.may_startle(self):
+	if _looks != 3 or not HauntedStudy.may_startle(self):
 		return
 	if _ghost == null:
 		_ghost = HauntedGhost.add_to(get_parent() as Node3D, "stranger", SOMEBODY + Vector3(0, -4.0 + position.y - fposmod(position.y, 4.0), 0), YARD_YAW)
@@ -71,8 +71,7 @@ func _somebody() -> void:
 	if not is_inside_tree() or not _station.in_use() or is_street:
 		return
 	_ghost.watches = false
-	_ghost.look_at_from_position(_ghost.global_position, Vector3(_station.view.global_position.x, _ghost.global_position.y, _station.view.global_position.z), Vector3.UP, true)
-	_ghost.appear(3.0, 0.7)
+	_ghost.appear(4.0, 0.35)
 	await get_tree().create_timer(7.0, false).timeout
 	if is_inside_tree():
 		_ghost.fade(3.0)

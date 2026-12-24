@@ -41,49 +41,49 @@ def sack(w, h, d, mat, trim):
     return [prism([[-w / 2, 0], [w / 2, 0], [w * .46, h * .7], [w * .36, h], [-w * .36, h], [-w * .46, h * .7]], d, 0, 0, 0, mat), b(w * .74, .014, .03, 0, h - .004, 0, trim), tube([[-.07, 0, 0], [-.055, .06, 0], [.055, .06, 0], [.07, 0, 0]], .009, "#2a1a12 r0.5", 0, h, 0)]
 bag = lambda name, size, boxes, line, **k: {"name": name, "size": size, "boxes": boxes, "line": line, **k}
 bags = [
-    bag("tan suitcase", [.42, .27, .17], case(.42, .27, .17, "#b08a58 r0.6", "#6a4a2a r0.5"), "Shirts, one shoe, and an alarm clock. The clock is running."),
-    bag("doctor's bag", [.38, .27, .18], sack(.38, .24, .18, "#1c1714 r0.4", BRASS), "A stethoscope, an apple, and seven spoons."),
-    bag("long black case", [.44, .16, .16], case(.44, .16, .16, "#1a1c1e r0.45", STEEL, False), "A trumpet. The mouthpiece is still warm."),
-    bag("shopping bag", [.3, .36, .18], [prism([[-.15, 0], [.15, 0], [.135, .29], [-.135, .29]], .17, 0, 0, 0, "#a8482a r0.8"), *[tube([[x - .04, 0, 0], [x - .03, .06, 0], [x + .03, .06, 0], [x + .04, 0, 0]], .006, "#d8c79c r0.7", 0, .285, z) for x, z in ((0, .05), (0, -.05))], b(.18, .05, .002, 0, .12, .087, "#e6dfc8 r0.7")], "Dinner for one. The fish is looking at the lens."),
-    bag("briefcase", [.42, .3, .11], case(.42, .27, .11, "#4a2c1c r0.4", "#2a1810 r0.5", False), "A sandwich and a briefcase. In that briefcase, a briefcase."),
-    bag("hat box", [.36, .24, .36], [cyl(.35, .17, 0, 0, 0, "#5f8272 r0.6"), cyl(.365, .05, 0, .165, 0, "#e6dfc8 r0.6"), b(.05, .003, .366, 0, .214, 0, "#a8482a r0.6")], "A hat, brim down, with nobody under it."),
-    bag("gray suitcase", [.42, .31, .17], case(.42, .31, .17, "#5a6264 r0.5", "#33393b r0.5"), "The building. One floor is lit, and there is something in the elevator.", odd=True),
-    bag("carpet bag", [.42, .29, .19], sack(.42, .26, .19, "#7a2f38 r0.95", BRASS) + [b(.36, .012, .194, 0, y, 0, m) for y, m in ((.05, "#d0a050 r0.95"), (.11, "#2f5a4a r0.95"), (.17, "#d0a050 r0.95"))], "Stairs, going down. The bag weighs nothing.", odd=True),
+    bag("tan suitcase", [.42, .27, .17], case(.42, .27, .17, "#b08a58 r0.6", "#6a4a2a r0.5"), "Shirts, a shoe, a toothbrush and an alarm clock."),
+    bag("doctor's bag", [.38, .27, .18], sack(.38, .24, .18, "#1c1714 r0.4", BRASS), "A stethoscope, an apple and seven spoons."),
+    bag("long black case", [.44, .16, .16], case(.44, .16, .16, "#1a1c1e r0.45", STEEL, False), "A trumpet and an orange."),
+    bag("shopping bag", [.3, .36, .18], [prism([[-.15, 0], [.15, 0], [.135, .29], [-.135, .29]], .17, 0, 0, 0, "#a8482a r0.8"), *[tube([[x - .04, 0, 0], [x - .03, .06, 0], [x + .03, .06, 0], [x + .04, 0, 0]], .006, "#d8c79c r0.7", 0, .285, z) for x, z in ((0, .05), (0, -.05))], b(.18, .05, .002, 0, .12, .087, "#e6dfc8 r0.7")], "A pineapple, a bottle, a fish and six eggs."),
+    bag("briefcase", [.42, .3, .11], case(.42, .27, .11, "#4a2c1c r0.4", "#2a1810 r0.5", False), "A sandwich and a set of smaller briefcases."),
+    bag("hat box", [.36, .24, .36], [cyl(.35, .17, 0, 0, 0, "#5f8272 r0.6"), cyl(.365, .05, 0, .165, 0, "#e6dfc8 r0.6"), b(.05, .003, .366, 0, .214, 0, "#a8482a r0.6")], "A hat with a feather in it."),
+    bag("gray suitcase", [.42, .31, .17], case(.42, .31, .17, "#5a6264 r0.5", "#33393b r0.5"), "A crowbar, bolt cutters and a flashlight.", odd=True),
+    bag("carpet bag", [.42, .29, .19], sack(.42, .26, .19, "#7a2f38 r0.95", BRASS) + [b(.36, .012, .194, 0, y, 0, m) for y, m in ((.05, "#d0a050 r0.95"), (.11, "#2f5a4a r0.95"), (.17, "#d0a050 r0.95"))], "Four kitchen knives and a sharpening steel.", odd=True),
 ]
 
 # Lost property -------------------------------------------------------------------
 things = {
     "umbrella": thing("Black umbrella", [.08, .08, .82], [cyl(.055, .56, 0, -.23, .06, "#17191c r0.8", turn=flat), cyl(.012, .82, 0, -.37, 0, STEEL, turn=flat), tube([[0, 0, 0], [0, .03, .03], [0, .06, .02], [0, .065, -.01]], .012, OAK, 0, .035, .36)],
-        verb="Shake", lines=["Rain comes off it. It has been here since spring.", "More rain.", "Dry. It seems disappointed."], sound="rustle", pose=[.22, -.3, -.55, 40, 20, 0]),
+        verb="Shake", lines=["Some dust falls out of it.", "The umbrella is clean now."], sound="rustle", pose=[.22, -.3, -.55, 40, 20, 0]),
     "glove": thing("Left glove", [.11, .03, .22], [b(.09, .022, .11, 0, 0, .03, "#6a2a24 r0.8", .01), *[b(.017, .018, .08, -.032 + i * .021, .001, -.055 - (.008 if i in (1, 2) else 0), "#6a2a24 r0.8", .007) for i in range(4)], b(.018, .018, .055, .055, .001, .02, "#6a2a24 r0.8", .007, [0, -35, 0]), b(.094, .026, .03, 0, -.001, .09, "#d8c79c r0.9", .008)],
-        verb="Try it on", lines=["It fits. That is the trouble.", "Still the left one."], sound="rustle", metal=False),
+        verb="Try it on", lines=["The glove is a little too big."], sound="rustle", metal=False),
     "skate": thing("Roller skate", [.1, .14, .27], [b(.085, .012, .25, 0, .045, 0, STEEL, .004), *[cyl(.045, .02, x, .0125, z, "#c25a2a r0.4", turn=[0, 0, 90]) for x in (-.036, .036) for z in (-.08, .08)], b(.08, .05, .1, 0, .057, .07, "#e6dfc8 r0.6", .02), b(.08, .03, .14, 0, .057, -.05, "#e6dfc8 r0.6", .014)],
-        verb="Spin a wheel", lines=["It spins for a very long time.", "It was already spinning."], sound="office80_ratchet_tick"),
+        verb="Spin a wheel", lines=["The wheel spins well."], sound="office80_ratchet_tick"),
     "buttons": thing("Jar of buttons", [.11, .15, .11], [lathe([[0, 0], [.05, 0], [.052, .01], [.052, .11], [.042, .12], [.042, .13], [0, .13]], 0, 0, 0, "#cfe0d8 r0.05 a0.3"), *[cyl(.016, .004, .03 * cos(i * 2.4), .006 + i * .0037, .03 * sin(i * 2.4), ["#a8482a r0.4", "#e6dfc8 r0.4", "#2f5a4a r0.4", "#e0a040 r0.4", "#1c1c20 r0.4"][i % 5], turn=[25 * (i % 3), 0, 20 * (i % 2)]) for i in range(24)], cyl(.092, .018, 0, .13, 0, "#a8482a r0.4")],
-        verb="Shake", lines=["Every one from a different coat.", "One of them is yours. Look at your sleeve."], sound="clink", metal=False),
+        verb="Shake", lines=["The jar is about half full of buttons."], sound="clink", metal=False),
     "watch": thing("Pocket watch", [.07, .02, .09], [cyl(.055, .012, 0, 0, 0, BRASS), cyl(.047, .002, 0, .012, 0, "#efe6cc r0.4"), b(.002, .001, .016, 0, .0142, -.008, BLACK), b(.012, .001, .002, .006, .0142, 0, BLACK), cyl(.01, .01, 0, .001, -.032, BRASS)],
-        verb="Listen", lines=["Ticking. It says 3:52.", "Still 3:52. Still ticking."], sound="clock_tick", metal=True, pose=[.12, -.12, -.3, 50, 0, 0]),
+        verb="Listen", lines=["The watch is ticking, but it is slow."], sound="clock_tick", metal=True, pose=[.12, -.12, -.3, 50, 0, 0]),
     "bell_jar": thing("Snow globe", [.1, .12, .1], [cyl(.09, .025, 0, 0, 0, DARK), sph(.085, .085, .085, 0, .02, 0, "#d8e8ec r0.03 a0.22"), b(.016, .045, .016, 0, .025, 0, "#39423e r0.5"), b(.017, .003, .017, 0, .048, 0, "#ffc860 g2")],
-        verb="Shake", lines=["Snow falls on a small tall building. One floor is lit.", "The light moved down a floor."], sound="ice", metal=False, pose=[.14, -.16, -.32, 0, 0, 0]),
+        verb="Shake", lines=["The snow falls on a small model of a tall building."], sound="ice", metal=False, pose=[.14, -.16, -.32, 0, 0, 0]),
     "kite": thing("Paper kite", [.34, .02, .42], [prism([[0, 0], [.17, .28], [0, .42], [-.17, .28]], .004, 0, .006, .21, "#a8482a r0.9", turn=[-90, 0, 0]) | {"at": [0, -.2, 0]}, cyl(.005, .42, 0, -.2, 0, OAK, turn=flat), cyl(.005, .34, 0, -.16, -.07, OAK, turn=[0, 0, 90])],
-        verb="Hold it up", lines=["No wind. There has never been any wind on this floor.", "It pulls, once."], sound="paper_crumple", metal=False),
+        verb="Hold it up", lines=["The kite has a small tear in one corner."], sound="paper_crumple", metal=False),
     "spectacles": thing("Spectacles", [.14, .035, .06], [*[tube([[.026 * cos(i * .7) + x, .017 + .015 * sin(i * .7), 0] for i in range(10)], .0018, BRASS, 0, 0, .02) for x in (-.033, .033)], tube([[-.008, .02, 0], [.008, .02, 0]], .0018, BRASS, 0, 0, .02), *[tube([[0, 0, 0], [0, 0, -.09]], .0018, BRASS, x, .02, .02) for x in (-.06, .06)]],
-        verb="Look through", lines=["Everything is the same, only closer.", "Over there. No, it's gone."], sound="clink", metal=True, pose=[.0, -.13, -.28, 0, 180, 0]),
+        verb="Look through", lines=["The lenses are for reading. Things far away look blurred."], sound="clink", metal=True, pose=[.0, -.13, -.28, 0, 180, 0]),
     "candle": thing("Birthday candle", [.03, .09, .03], [cyl(.008, .07, 0, 0, 0, "#e8a8a0 r0.5"), cyl(.002, .012, 0, .07, 0, BLACK)],
-        verb="Make a wish", lines=["Noted.", "One each."], metal=False, pose=[.1, -.14, -.3, 0, 0, 0]),
-    "lunch": thing("Somebody's lunch", [.17, .2, .1], [b(.16, .17, .09, 0, 0, 0, "#b08a58 r0.95", .008), b(.165, .035, .05, 0, .165, 0, "#a07a48 r0.95", .008)],
-        words=[says("PLEASE", .022, [0, .1, .047], "#25356b", "hand")], verb="Look inside", lines=["A boiled egg, and a card that says: enjoy it, you've earned it.", "The egg has a face drawn on it. It looks asleep."], sound="paper_crumple", metal=False),
+        verb="Smell", lines=["The candle smells of vanilla."], metal=False, pose=[.1, -.14, -.3, 0, 0, 0]),
+    "lunch": thing("Lunch bag", [.17, .2, .1], [b(.16, .17, .09, 0, 0, 0, "#b08a58 r0.95", .008), b(.165, .035, .05, 0, .165, 0, "#a07a48 r0.95", .008)],
+        words=[says("LUNCH", .022, [0, .1, .047], "#25356b", "hand")], verb="Look inside", lines=["There is a boiled egg and a roll in the bag."], sound="paper_crumple", metal=False),
 }
 shelves = {"lost": {"things": [["intake/umbrella", [-.62, 1.86, -.1], 90], ["intake/skate", [.1, 1.86, -.1], 25], ["intake/kite", [.72, 1.86, -.1], 90],
     ["intake/buttons", [-.9, 1.46, -.12], 0], ["intake/bell_jar", [-.55, 1.46, -.12], 0], ["intake/glove", [-.15, 1.46, -.1], 20], ["intake/spectacles", [.25, 1.46, -.08], -15], ["intake/lunch", [.75, 1.46, -.12], 0],
     ["intake/watch", [-.5, 1.06, -.02], 10], ["intake/candle", [.1, 1.06, -.05], 0]]}}
 questions = [
-    {"id": "name", "ask": "1. Name, if any", "answers": ["You", "The Undersigned", "Withheld", "Ivy", "Same as last time"], "remarks": ["", "", "", "There is an Ivy already. There is room.", ""]},
-    {"id": "purpose", "ask": "2. Purpose of visit", "answers": ["Looking around", "Being looked at", "Lost", "Returning"]},
-    {"id": "expected", "ask": "3. Are you expected?", "answers": ["Yes", "No", "By whom?", "Not this early"]},
-    {"id": "before", "ask": "4. Have you been here before?", "answers": ["Not yet", "Once", "It feels that way", "Ask the cameras"]},
-    {"id": "company", "ask": "5. Is anyone with you?", "answers": ["No", "Not that I can see", "Please check"], "remarks": ["", "", "Checking."]},
-    {"id": "leaving", "ask": "6. Will you be leaving?", "answers": ["Yes", "In time", "Is that usual?", "By the stairs"]},
+    {"id": "name", "ask": "1. Name", "answers": ["You", "Withheld", "On the list", "See badge", "See attached card"]},
+    {"id": "purpose", "ask": "2. Purpose of visit", "answers": ["Looking around", "Delivery", "Meeting", "Repairs"]},
+    {"id": "expected", "ask": "3. Are you expected?", "answers": ["Yes", "No", "By the Warden", "By the workshop"]},
+    {"id": "before", "ask": "4. Have you been here before?", "answers": ["No", "Once", "Several times", "I work here"]},
+    {"id": "company", "ask": "5. Is anyone with you?", "answers": ["No", "One person", "A group"]},
+    {"id": "leaving", "ask": "6. When will you leave?", "answers": ["Within the hour", "This afternoon", "By six", "This evening"]},
 ]
 save("intake", {"questions": questions, "bags": bags, "things": things, "shelves": shelves})
 
@@ -175,14 +175,14 @@ PLACES = [
     # Further questions, in the north tail
     P("intake_table", "sec_intake_table", -10.3, -13.2, 0), P("intake_chair_1", "sec_intake_chair", -10.3, -13.9, 0), P("intake_chair_2", "sec_intake_chair", -10.3, -12.45, 180),
     P("intake_table_lamp", "desk_lamp", -10.8, -13.3, 20, y=.755), P("intake_questions", "document", -10.2, -13.25, 0, y=.757, **doc("questions")), north("intake_sign_questions", SP, -10.3, 0, y=2.1, **sign(9, 1.0)),
-    north("intake_files_1", "sec_intake_files", -13.0, .31, labels="A - H|I|J - S|T - Z", lines="Everyone from A to H. They came in and they left.|One folder. It says Ivy, and it is the thickest.|J to S. Somebody has drawn a small eye on each one.|T to Z. Yours is here. It is open."),
-    north("intake_files_2", "sec_intake_files", -12.5, .31, labels="LEFT|LEFT, 2|STILL HERE|OTHER", lines="Visitors who left.|More visitors who left.|Two cards. One is yours. The other has no name.|Rubber bands."),
+    north("intake_files_1", "sec_intake_files", -13.0, .31, labels="A - F|G - L|M - S|T - Z", lines="The drawer has visitor cards from A to F.|The drawer has visitor cards from G to L.|The drawer has visitor cards from M to S.|The drawer has visitor cards from T to Z."),
+    north("intake_files_2", "sec_intake_files", -12.5, .31, labels="1972|1973|1974|OTHER", lines="The drawer has the forms from 1972.|The drawer has the forms from 1973.|The drawer has the forms from this year.|The drawer has rubber bands and paper clips in it."),
     north("intake_plant", "tall_plant", -14.1, .45),
     # Lost property, and the south tail
     south("intake_hatch", "sec_intake_hatch", -16.4, .34), south("intake_sign_lost", SP, -16.4, -.0, y=2.85, **sign(8, 1.2)), south("intake_poster_lost", SP, -14.2, 0, y=1.75, **poster(2, .95)), P("intake_ledger", "document", -15.75, 14.12, 188, y=1.043, **doc("ledger")),
     south("intake_store_1", "sec_intake_store", -11.9, .26), south("intake_store_2", "sec_intake_store", -9.3, .26), P("intake_bench_3", "sec_intake_bench", *[rn(v) for v in ((14.61 + .34) * cos(radians(135)), (14.61 + .34) * sin(radians(135)))], -45),
     curve("intake_poster_phone", SP, 9, 0, 1.2, y=1.8, **poster(7, .9)), curve("intake_notice", "document", 10, .012, -.6, y=1.6, **doc("rules", True)), curve("intake_poster_look", SP, 10, 0, .5, y=1.75, **poster(0, .9)),
-    curve("intake_suggestions", "sec_intake_suggestions", 11, 0, -.2, y=1.3, prompt="Read a suggestion", lines="\"More benches.\" Stamped NOTED.|\"Fewer cameras.\" Stamped SEEN.|\"Who turns the lights off?\" Stamped NOBODY.|Yours is in here already.", spot=[0, 0, .1], reach=[.34, .4, .2], noise="page"),
+    curve("intake_suggestions", "sec_intake_suggestions", 11, 0, -.2, y=1.3, prompt="Read a suggestion", lines="\"Please put more benches by the form desk.\"|\"The pens on the counter are dry.\"|\"Could the clock be moved where we can see it?\"", spot=[0, 0, .1], reach=[.34, .4, .2], noise="page"),
     west("intake_clock", "wall_clock", 5.7, .0, y=2.6), P("intake_plant_2", "tall_plant", -19.35, 12.6), curve("intake_bin", "waste_bin", 11, .2, .9),
 ]
 LIGHTS = [Lt("intake_chart_light", -17.6, -13.0, 3.5, (.4, .2), .9, 4.0, "#f0f4ff"), Lt("intake_hatch_light", -16.4, 13.2, 3.55, (.9, .2), .7, 4.0, "#ffd9a0"),

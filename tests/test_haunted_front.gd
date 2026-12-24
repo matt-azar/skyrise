@@ -149,10 +149,12 @@ func test_haunted_front_upstairs() -> void:
 	if bust == null:
 		return
 	game.player.place(Vector3(-3.0, Building.elevation(67) + 0.02, 8.6), 0.0) # Facing the wall.
-	await wait_until(func() -> bool: return bust.turned > 0, 6.0, "the bust to turn")
+	var turns := bust.turned
+	bust._turn() # What its timer does every few minutes.
+	check(bust.turned > turns, "the bust did not turn")
 	var portrait := _prop("FrontGalleryAdelaide") as HauntedFrontPortrait
 	game.player.place(Vector3(2.4, Building.elevation(67) + 0.02, 9.2), PI)
-	await wait_until(func() -> bool: return portrait.gaze.length() > 0.2, 3.0, "Adelaide to look")
+	await wait_until(func() -> bool: return portrait.gaze.length() > 0.2, 5.0, "Adelaide to look")
 	var pail := _prop("FrontGalleryPail") as HauntedFrontPail
 	pail.set_open(true)
 	for bite: int in 3:

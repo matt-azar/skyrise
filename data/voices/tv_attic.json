@@ -1,16 +1,10 @@
 {
   "lines": {
     "five_minutes": { "voice": "bf_emma", "effect": "speaker", "text": "Five minutes, please. Five minutes." },
-    "five_minutes_b": { "voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "This is your five-minute call. Thank you for waiting." },
+    "five_minutes_b": { "voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "This is your five-minute call." },
     "guests": { "voice": "bf_emma", "effect": "speaker", "text": "Guests for Evening Edition, five minutes, please." },
-    "still_five": { "voice": "bf_emma", "effect": "speaker", "speed": 0.9, "text": "Five minutes. Still five minutes. Nobody needs to worry." },
-    "go_ahead": { "voice": "bf_emma", "effect": "speaker", "text": "Go ahead, green room. We can see you're there." },
-    "thank_you": { "voice": "bf_emma", "effect": "speaker", "text": "Thank you, green room. You're not on yet." },
-    "after_ivy": { "voice": "bf_emma", "effect": "speaker", "text": "You're on right after Ivy." },
-    "stay_seated": { "voice": "bf_emma", "effect": "speaker", "text": "Help yourself to a sandwich. They're all for you." },
-    "phone_prop": { "voice": "am_michael", "effect": "phone", "text": "Hello? Oh, good, it works. This is a prop. Please hang up." },
-    "phone_moons": { "voice": "am_michael", "effect": "phone", "text": "Props department. No, we only have the one moon." },
-    "phone_scene": { "voice": "af_nicole", "effect": "phone", "text": "You're in the wrong scene, dear. Keep going. You're doing fine." },
-    "phone_six": { "voice": "af_nicole", "effect": "phone", "speed": 0.9, "text": "Is it six yet? No? All right. I'll call back." }
+    "go_ahead": { "voice": "bf_emma", "effect": "speaker", "text": "Go ahead, green room." },
+    "thank_you": { "voice": "bf_emma", "effect": "speaker", "text": "Thank you, green room. We'll send someone down when we're ready." },
+    "stay_seated": { "voice": "bf_emma", "effect": "speaker", "text": "There are sandwiches on the table. Please help yourself." }
   }
 }

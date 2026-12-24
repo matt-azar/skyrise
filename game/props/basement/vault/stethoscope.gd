@@ -19,7 +19,7 @@ func _ready() -> void:
 			_show(true)
 		else:
 			Hands.of(player).take(held())
-			Captions.say(self, "Cold, and still knotted the way the Doctor left it.")
+			Captions.say(self, "It belongs to Dr. Finch. Hold it to the vault door's dial.")
 			_show(false)
 		sound("rustle", Vector3.ZERO, -12.0))
 	Blocks.light_from_probes(self)
@@ -36,13 +36,12 @@ static func held() -> Held:
 		var hit := player.get_world_3d().direct_space_state.intersect_ray(ray)
 		var body := hit.get("collider") as Node
 		if hit.is_empty():
-			Captions.say(player, "Your own heart. Steady.")
+			Captions.say(player, "You can hear your heartbeat.")
 		elif body is VaultDoor or (body != null and body.get_parent() is VaultDoor):
 			Sounds.play(player, "vault_gate", Vector3.UP, -14.0, 0.8)
-			Captions.say(player, "Twenty-two tons, resting. The dial would tell you more.")
+			Captions.say(player, "You can hear the lock. Listen while you turn the dial.")
 		else:
-			Sounds.play(player, "vault_knock", Vector3.UP, -26.0, 0.7)
-			Captions.say(player, ["Pipes.", "Pipes, and under the pipes, sweeping.", "Nothing. Then a chair being moved, a long way down."][randi() % 3])
+			Captions.say(player, "You can hear water in the pipes.")
 	return item
 
 

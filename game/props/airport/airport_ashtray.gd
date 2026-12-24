@@ -27,17 +27,5 @@ func _ready() -> void:
 		if not _smoke.visible:
 			return
 		sound("airport_cloth", at, -14.0, 1.6)
-		_burn(false)
-		Captions.say(self, "It goes out."))
-	var watch := Timer.new()
-	watch.wait_time = 2.0
-	watch.autostart = true
-	watch.timeout.connect(func() -> void:
-		if not _smoke.visible and not AirportKit.watched(self, to_global(at)):
-			_burn(true))
-	add_child(watch)
-
-
-func _burn(on: bool) -> void:
-	_smoke.visible = on
-	_ember.visible = on
+		_smoke.hide()
+		_ember.hide())

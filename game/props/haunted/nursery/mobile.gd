@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 	_wait -= delta * haste
 	if _wait > 0.0:
 		return
-	if spring <= 0.02 and _note % TUNE.size() == TUNE.size() - 1: # One note short.
+	if spring <= 0.02 and _note % TUNE.size() == TUNE.size() - 1:
 		set_process(false)
 		return
 	var note: Array = TUNE[_note % TUNE.size()]

@@ -27,7 +27,7 @@ func _ready() -> void:
 		var said: Array = known[i]
 		handle("Look at " + String(said[0]).replace("The ", "the ").replace("A Sperm", "a Sperm").replace("An Ice", "an Ice"), Vector3(long, maxf(0.24 * long, 0.16), 0.12), at, func(_player: Player) -> void:
 			sound("moby_library_ivory", at, -16.0, 0.8)
-			Captions.say(self, ["Eight hundred feet. He had it from somebody.", "Three hundred and sixty feet. The Dane was a member of an academy.", "Three hundred and twenty-eight. Lacépède had read about whales for years.", "A hundred feet, by men who had been bitten by one.", "Seventy, by tape. It had been dead some time."][known.find(said)]))
+			Captions.say(self, ["Eight hundred feet, from a book of 1613.", "Three hundred and sixty feet, from a report to an academy.", "Three hundred and twenty-eight feet, from a book of 1804.", "One hundred feet, by the whalemen’s own account.", "Seventy feet, measured by tape."][known.find(said)]))
 	pieces.append([MobyLibraryShapes.peg(6.0 * FOOT, "#6e2a22 r0.8"), Vector3(MAN.x, MAN.y, 0.05)])
 	part(Ironwork.join(pieces, "moby_library_scale"), Vector3.ZERO)
 	var man := words("A man, six feet.", 0.027, Vector3(MAN.x, MAN.y - 0.04, 0.026), Color("e6dabb"), "serif_italic")

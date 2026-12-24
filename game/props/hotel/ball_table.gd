@@ -1,17 +1,15 @@
 class_name HotelBallTable
 extends Prop
-## A small table with two glasses of champagne that are never flat for long.
+## A small table with two glasses of champagne. Taken ones are replaced while
+## nobody is looking.
 
 const TOP := 0.752
-
-
 
 var _glasses: Array[Node3D] = []
 var _taken: Array[bool] = [false, false]
 
 
 func _ready() -> void:
-	add_to_group(&"hotel_ball_restless")
 	var dice := RandomNumberGenerator.new()
 	dice.seed = hash(name)
 	for i: int in 2:
@@ -21,7 +19,7 @@ func _ready() -> void:
 		handle("Take the champagne", Vector3(0.11, 0.18, 0.11), Vector3(0, 0.08, 0), func(player: Player) -> void: _take(i, player), glass)
 
 
-func shift() -> void:
+func _put_out() -> void:
 	var dice := RandomNumberGenerator.new()
 	for i: int in 2:
 		if _taken[i]:
@@ -71,7 +69,6 @@ func _take(i: int, player: Player) -> void:
 			if wine != null:
 				wine.queue_free()
 		else:
-			Captions.say(by, "Cold, and still full of bubbles." if sips == 1 else "Somebody opened this a minute ago.")
 			wine.scale = Vector3(0.9, 0.94, 0.9)
 		Hands.of(by).describe()
 	Hands.of(player).take(held)
@@ -83,4 +80,4 @@ func _refill(i: int) -> void:
 	if hotel != null and hotel.is_watched(global_position + Vector3.UP * 0.8):
 		get_tree().create_timer(5.0, false).timeout.connect(_refill.bind(i))
 	elif _taken[i]:
-		shift()
+		_put_out()

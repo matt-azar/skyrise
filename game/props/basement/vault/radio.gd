@@ -97,7 +97,7 @@ func restore(state: Variant) -> void:
 func switch(now: bool) -> void:
 	is_on = now and Basement.of(self).power()
 	if now and not is_on:
-		Captions.say(self, "Dead. It wants the building's current.")
+		Captions.say(self, "The radio needs the power on.")
 	if is_on:
 		_static.play()
 	else:
@@ -128,7 +128,7 @@ func talk() -> void:
 			_asked = 2.2
 			Captions.say(self, "\"Hello? This is the shelter.\"", 2.0)
 	else:
-		Captions.say(self, "You talk over it. It does not mind.", 1.8)
+		Captions.say(self, "Nobody answers on this frequency.", 1.8)
 
 
 func _process(delta: float) -> void:

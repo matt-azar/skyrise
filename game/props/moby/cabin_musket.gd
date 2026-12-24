@@ -56,8 +56,8 @@ func _take_down(player: Player) -> void:
 	held.pose = Transform3D(Basis.from_euler(Vector3(-0.5, 0.25, -0.5)), Vector3(0.12, -0.72, -0.5))
 	held.verb = "Think"
 	held.on_use = func(_by: Player) -> void:
-		Captions.say(self, ["Loaded, and powder in the pan. That's not good.", "There is a dent in his door, at the height of a man asleep in a hammock.",
-				"It gets heavier.", "“He's too sound asleep.” Best put it back."][_times % 4])
+		Captions.say(self, ["It is loaded, and there is powder in the pan.", "“… there’s the very musket that he pointed at me;—that one with the studded stock …”",
+				"There are fourteen brass studs in the stock.", "“He’s too sound asleep.”"][_times % 4])
 		_times += 1
 	Hands.of(player).take(held)
 	taken = true
@@ -76,4 +76,4 @@ func _back(heard: bool) -> void:
 	MobyCabinKit.enable(_rack, false)
 	if heard:
 		sound("moby_cabin_musket", SPOT + Vector3(0, 0.6, 0), -6.0, 0.94)
-		Captions.say(self, "He “placed the death-tube in its rack, and left the place.” It is the best thing anybody does on this ship.", 5.5)
+		Captions.say(self, "He “placed the death-tube in its rack, and left the place.”", 5.5)

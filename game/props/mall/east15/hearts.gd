@@ -3,7 +3,7 @@ extends Prop
 
 const Kit := preload("res://game/props/mall/east15/kit.gd")
 
-const SAYS: Array[String] = ["BE\nMINE", "OH\nNO", "NICE\nSHOES", "LOOK\nUP", "ASK\nAGAIN", "HUG\nME", "NOT\nYOU", "CALL\nHOME", "WAIT\nHERE", "TRUE\nISH", "2ND\nBEST", "STAY"]
+const SAYS: Array[String] = ["BE\nMINE", "MY\nPAL", "HUG\nME", "CUTIE\nPIE", "TRUE\nLOVE", "SWEET\nTALK", "CALL\nME", "KISS\nME", "MY\nBABY", "SAY\nYES"]
 
 
 func _ready() -> void:
@@ -39,6 +39,6 @@ func _heart() -> Held:
 	item.verb = "Eat"
 	item.on_use = func(player: Player) -> void:
 		Sounds.play(player.camera, "crunch", Vector3(0, -0.1, -0.3), -12.0, 1.5)
-		Captions.say(player, "Chalk, with feelings.")
+		Captions.say(player, "It tastes of sugar and chalk.")
 		Hands.of(player).discard()
 	return item

@@ -23,14 +23,14 @@ func _ready() -> void:
 	for i: int in 2:
 		handle("Open the drawer", Vector3(0.4, 0.25, 0.05), Vector3(0.54, 0.175 + i * 0.27, 0.335), func(_player: Player) -> void:
 			sound("drawer_open", Vector3(0.54, 0.3, 0.3), -9.0)
-			Captions.say(self, ["Spare paper discs, still in their wrapper. Each one has a small gap printed in it.", "Eleven flashlight batteries. Ten are dead. They look the same."][i])).name = "Side%d" % i
+			Captions.say(self, ["The drawer has spare paper discs for the watch clock.", "The drawer has a box of flashlight batteries."][i])).name = "Side%d" % i
 
 
 func _use(_player: Player) -> void:
 	if not unlocked:
 		if not Hands.has(self, "desk_key"):
 			sound("security_watch_lock", _drawer.position, -8.0, 0.8)
-			Captions.say(self, "Locked. The key cabinet has a hook for the desk.")
+			Captions.say(self, "The drawer is locked. The desk key is in the key cabinet.")
 			return
 		unlocked = true
 		sound("security_watch_lock", _drawer.position, -4.0)

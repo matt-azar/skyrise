@@ -149,19 +149,18 @@ func _draw_year(back: Control, year: Dictionary, left: float) -> void:
 	var top := 104.0
 	for i: int in (year.names as Array).size():
 		_rule(back, left, top + 58)
-		_line(back, year.names[i], "hand", 44, Color("16161c") if i == 0 else Color(INKS[(i * 5 + int(year.year)) % INKS.size()]), Vector2(left + 6, top))
+		_line(back, year.names[i], "hand", 44, Color(INKS[(i * 5 + int(year.year)) % INKS.size()]), Vector2(left + 6, top))
 		top += 66
 
 
 func _draw_open(back: Control, left: float) -> void:
 	_line(back, "This year", "serif_bold", 40, Color("7a2a22"), Vector2(left, 34))
-	var names: Array = ["Ivy"]
-	names.append_array(signed.slice(-(ROOM - 2)))
+	var names: Array = signed.slice(-(ROOM - 1))
 	for i: int in ROOM:
 		var top := 104.0 + i * 66.0
 		_rule(back, left, top + 58)
 		if i < names.size():
-			_line(back, names[i], "hand", 44, Color("16161c") if i == 0 else Color("1f2a55"), Vector2(left + 6, top))
+			_line(back, names[i], "hand", 44, Color("1f2a55"), Vector2(left + 6, top))
 		elif i == names.size():
 			if typing.is_empty():
 				_line(back, "Please sign", "serif", 26, Color(0.25, 0.2, 0.15, 0.4), Vector2(left + 6, top + 18))

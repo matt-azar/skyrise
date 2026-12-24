@@ -294,16 +294,6 @@ def bowling_music_mic_speak():
     return room(mix(3.0, *[(i * 0.42, band(breath, 200, 1600 - 300 * i), 0.6 ** i) for i in range(4)]), 1.6, 0.6, 1500)
 
 
-def bowling_music_mic_answer():
-    """Needs kokoro-onnx, like tools/audio/voices.py."""
-    from kokoro_onnx import Kokoro
-    folder = Path(os.environ.get("KOKORO", Path.home() / ".cache/skyrise-tools"))
-    words, rate = Kokoro(str(folder / "kokoro-v1.0.onnx"), str(folder / "voices-v1.0.bin")).create(
-        "It's always on, honey.", voice="af_nicole", speed=0.85, lang="en-us")
-    words = np.interp(np.arange(0, len(words) / rate, 1 / RATE), np.arange(len(words)) / rate, words)
-    return room(band(words, 280, 3600), 1.8, 0.5, 2200)
-
-
 def bowling_music_mic_hum():
     t = times(3)
     return sum(np.sin(2 * np.pi * f * t) * a for f, a in ((60, 0.6), (120, 1), (180, .3), (240, .35), (360, .12))) + seamless(band(noise(3.5), 1500, 6000), 0.5) * 0.12

@@ -151,7 +151,6 @@ func test_haunted_table_garden() -> void:
 	equal(plant.state_now, &"watered", "after watering")
 	await look_at_point(plant.global_position + Vector3(0, 1, 6))
 	await wait_until(func() -> bool: return plant.state_now == &"alive", 14.0, "the plant")
-	equal((_props().get_node(^"TableGardenIvy") as HauntedIvy).word, 4, "the ivy's word")
 	Hands.of(player).discard()
 	var horace := await _go_to("TableGardenFlytrap", Vector3(0, 0, 1.4)) as HauntedFlytrap
 	Hands.of(player).take(HauntedSupper.morsel("bun", "Bun", ["Good."]))

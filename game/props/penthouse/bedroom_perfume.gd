@@ -2,9 +2,9 @@ extends PenthouseRoom
 ## Three perfume bottles on a tray. Each one sprays, and smells of something.
 
 const BOTTLES: Array[Array] = [
-	["Quarter to Ten", "#c98a3a r0.05 a0.75", ["Orange peel, tobacco, a coat check.", "Now it is mostly the coat check."]],
-	["Halcyon No. 3", "#3f7a66 r0.05 a0.75", ["Cut stems and cold water.", "Somebody wore this in the elevator."]],
-	["Ivy", "#d8c890 r0.05 a0.75", ["Rain on a warm roof. The bottle is full.", "You put it back exactly where it was."]],
+	["Quarter to Ten", "#c98a3a r0.05 a0.75", ["It smells of orange peel and tobacco."]],
+	["Halcyon No. 3", "#3f7a66 r0.05 a0.75", ["It smells of cut stems."]],
+	["Summer Rain", "#d8c890 r0.05 a0.75", ["It smells of rain. The bottle is full."]],
 ]
 
 var _sprays: Array[int] = [0, 0, 0]

@@ -58,7 +58,7 @@ def shout():
     voice = Kokoro(str(folder / "kokoro-v1.0.onnx"), str(folder / "voices-v1.0.bin"))
     length = 3.4
     out = silence(length)
-    for k in range(9): # Everybody in Rome is Ivy.
+    for k in range(9): # One reader for every citizen.
         x, rate = voice.create("We will be satisfied! Let us be satisfied!", voice="bf_alice", speed=0.95 + 0.06 * (k % 4), lang="en-gb")
         pitch = 0.78 + 0.065 * k
         x = np.interp(np.arange(0, len(x), pitch * rate / RATE), np.arange(len(x)), x)
@@ -137,19 +137,6 @@ def mutter(pitch, seeds):
 def mutter_0(): return mutter(108, 1)
 def mutter_1(): return mutter(142, 2)
 def mutter_2(): return mutter(205, 3)
-
-
-def whisper(seeds):
-    dice2 = np.random.default_rng(seeds)
-    n = 1.7
-    t = times(n)
-    x = band(noise(n), 1200, 6500) * np.interp(t, np.linspace(0, n, 17), np.clip(dice2.uniform(-0.3, 1, 17), 0.04, 1))
-    return shape(x, 0.05, 0.3)
-
-
-def whisper_0(): return whisper(1)
-def whisper_1(): return whisper(2)
-def whisper_2(): return whisper(3)
 
 
 def blade():

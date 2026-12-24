@@ -1,5 +1,5 @@
 extends Prop
-## A desk phone. Someone is already on the line whenever it is picked up.
+## A desk phone. Each time it is picked up, the next call from the list is on it.
 
 @export var first := 0
 
@@ -13,7 +13,6 @@ var _calls := 0
 
 
 func _ready() -> void:
-	add_to_group(RadioNews.WATCHED)
 	_next = first
 	_handset = pivot(Vector3(-0.055, 0.086, 0.0))
 	rounded(Vector3(0.042, 0.022, 0.2), 0.01, Vector3(0, 0.012, 0), "#e8dcc0 r0.35", _handset)
@@ -22,10 +21,6 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, Vector3(0, 0.2, 0), -5.0)
 	_voice.earshot = 4.0
 	_handle = handle("Pick up the phone", Vector3(0.24, 0.16, 0.24), Vector3(0, 0.07, 0), func(_player: Player) -> void: _lift(not lifted))
-
-
-func room_says() -> String:
-	return "phone" if lifted else ""
 
 
 func _lift(now: bool) -> void:

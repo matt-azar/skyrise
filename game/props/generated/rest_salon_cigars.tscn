@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a74588e0f6f29bcb85108ad22cf5bca9 as 1a0a148cc53b5db89bea696c53290681
+
+[ext_resource type="Script" path="res://game/props/restaurant/salon/cigars.gd" id="ext_1"]
+
+[node name="RestSalonCigars" type="StaticBody3D" unique_id=273520872]
+script = ExtResource("ext_1")

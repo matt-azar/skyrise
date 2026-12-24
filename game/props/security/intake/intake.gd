@@ -42,8 +42,8 @@ func _ready() -> void:
 		_bulbs[i].rotation.x = PI / 2.0
 		words(str(i + 1), 0.09, Vector3(x, 0.17, 0.05), Color("dfe6dc"), "sign")
 		words(NAMES[i], 0.055, Vector3(x, -0.12, 0.05), Color("dfe6dc"), "sign")
-	words("HOW FAR ALONG YOU ARE", 0.075, Vector3(0, 0.33, 0.05), Color("e0b060"), "sign")
-	words("SOMEBODY IS LOOKING AFTER YOU.", 0.05, Vector3(0, -0.29, 0.05), Color("9fb0a6"), "sign")
+	words("STEPS COMPLETED", 0.075, Vector3(0, 0.33, 0.05), Color("e0b060"), "sign")
+	words("BUILDING SECURITY", 0.05, Vector3(0, -0.29, 0.05), Color("9fb0a6"), "sign")
 	_show()
 
 

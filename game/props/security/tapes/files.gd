@@ -1,5 +1,5 @@
 extends Prop
-## A filing cabinet. Every drawer has been filled in, by somebody.
+## A filing cabinet. Each drawer says what is in it.
 
 const PULLS := 4
 

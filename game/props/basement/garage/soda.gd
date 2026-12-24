@@ -77,7 +77,7 @@ func _can(kind: int) -> Held:
 		if left > 0:
 			item.data.left = left - 1
 			if left == 4:
-				Captions.say(player, ["Flat, and wonderful.", "Lime, they say.", "Tastes like a drugstore.", "Purple."][kind])
+				Captions.say(player, ["Cola. It is a little flat.", "Lime soda.", "Root beer.", "Grape soda."][kind])
 			if left == 1:
 				item.title = "Empty can"
 				item.verb = ""

@@ -48,7 +48,7 @@ func _lift(now: bool, instant := false) -> void:
 	await tween.finished
 	_busy = false
 	if now:
-		Captions.say(self, "A thigh bone, longer than your leg. Some rock is still holding it up.")
+		Captions.say(self, "The thigh bone of a duckbilled dinosaur, with some rock still around it.")
 
 
 func _set_height(height: float) -> void:

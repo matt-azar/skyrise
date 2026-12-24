@@ -1,7 +1,7 @@
 class_name BowlingTelescore
 extends Prop
 ## The glowing score sheet that hangs over a lane. It shows whatever the lane
-## with the same number tells it, and nobody is ever seen writing on it.
+## with the same number tells it.
 
 const GROUP := &"bowling_telescores"
 const WIDE := 1.6

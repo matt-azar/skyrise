@@ -39,7 +39,7 @@ func _turn(_player: Player) -> void:
 	track.set_pace(track.pace + 1)
 	sound("gym_training_lever", DIAL, -6.0, 1.1)
 	if track.pace == 1:
-		Captions.say(self, "It waits on the line. Cross it, and follow the light.")
+		Captions.say(self, "The light waits at the start line until you cross it.")
 	_show()
 
 

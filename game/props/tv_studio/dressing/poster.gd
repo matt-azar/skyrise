@@ -31,12 +31,12 @@ func _ready() -> void:
 			for i: int in 3:
 				_disc(Vector2(0.04, 0.63 - i * 0.075), 0.012, "#c79a3a r0.4", 0.028)
 			_line("The Night Porter", 0.1, 0.27)
-			_line("He never misses a floor", 0.048, 0.17)
+			_line("Cartoon, Saturdays at ten", 0.048, 0.17)
 		"stay":
 			for i: int in 3:
 				_arc(Vector2(-0.44, 0.45), 0.75 - i * 0.12, 0.1, BANDS[i], 90.0)
 			_line("Stay", 0.21, 1.08, Color("#14213d"))
-			_line("with us.", 0.12, 0.28, Color("#14213d"))
+			_line("with us", 0.12, 0.28, Color("#14213d"))
 			_line("CHANNEL 45   NEW YORK", 0.042, 0.13, Color("#c9652a"))
 		"dusk":
 			for i: int in 5:
@@ -44,8 +44,8 @@ func _ready() -> void:
 			for i: int in 9:
 				var tall := 0.12 + 0.22 * absf(sin(i * 2.7))
 				box(Vector3(0.092, tall, 0.003), Vector3(-0.384 + i * 0.096, 0.44 + tall / 2.0, 0.022), "#0f1526 r0.9")
-			_line("Tomorrow: Dusk", 0.1, 0.27)
-			_line("Weather, after the news", 0.05, 0.16)
+			_line("The Weather", 0.1, 0.27)
+			_line("After the news", 0.05, 0.16)
 
 	TvWeld.all(self)
 

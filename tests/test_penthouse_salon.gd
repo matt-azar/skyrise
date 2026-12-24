@@ -111,9 +111,7 @@ func test_penthouse_salon_guestbook_keeps_names() -> void:
 	await press(&"leave")
 	equal(book.get(&"signed"), ["Mae"] as Array[String], "names")
 	book.call(&"restore", JSON.parse_string(JSON.stringify(book.call(&"capture"))))
-	equal(book.get(&"signed"), ["Mae", "Ivy"] as Array[String], "names on the next visit")
-	book.call(&"restore", book.call(&"capture"))
-	equal((book.get(&"signed") as Array).size(), 2, "she signs once")
+	equal(book.get(&"signed"), ["Mae"] as Array[String], "names on the next visit")
 
 
 func test_penthouse_salon_hat_coat_umbrella_and_drink() -> void:

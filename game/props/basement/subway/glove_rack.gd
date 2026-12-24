@@ -29,10 +29,10 @@ func _ready() -> void:
 	SubwayGlove.build(4, right)
 	handle("Open the drawer", Vector3(0.52, 0.16, 0.08), Vector3(0, 0, 0.03), func(_player: Player) -> void:
 		if home.size() == 5:
-			Captions.say(self, "One right glove, white cotton. It has been waiting for the others.")
+			Captions.say(self, "A right glove, white cotton.")
 		else:
 			sound("subway_lever_stuck", _drawer.position, -14.0, 1.3)
-			Captions.say(self, "Locked. The pegs above it lean a little, as if they wanted weight."), _drawer)
+			Captions.say(self, "Locked. The pegs above it move when touched."), _drawer)
 	FloorManager.when_complete(_show.bind(true))
 
 
@@ -49,7 +49,7 @@ func restore(state: Variant) -> void:
 
 func _hang(player: Player) -> void:
 	if not Hands.has(self, "subway_glove"):
-		Captions.say(self, "%s of the five are home." % ["None", "One", "Two", "Three", "Four", "All"][home.size()])
+		Captions.say(self, "%d of the 5 gloves are on the pegs." % home.size() if home.size() != 1 else "1 of the 5 gloves is on the pegs.")
 		return
 	var number := String(Hands.carried(self).id).get_slice(":", 1).to_int()
 	Hands.of(player).discard()
@@ -62,7 +62,7 @@ func _hang(player: Player) -> void:
 		await get_tree().create_timer(0.8).timeout
 		if is_inside_tree():
 			sound("drawer_open", _drawer.position, -6.0)
-			Captions.say(self, "Under the pegs, the drawer slides open.")
+			Captions.say(self, "The drawer opens.")
 
 
 func _show(at_once: bool) -> void:

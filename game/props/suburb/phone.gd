@@ -18,8 +18,6 @@ var _tone: AudioStreamPlayer3D
 var _voice: Voice
 var _digits := ""
 var _left := 0.0
-var _calling_back := ""
-var _back_in := 0.0
 
 
 func _ready() -> void:
@@ -54,7 +52,6 @@ func _ready() -> void:
 func ring(now: bool) -> void:
 	ringing = now
 	_bell.playing = now
-	_station.prompt = "Answer the telephone" if now else "Pick up the telephone"
 
 
 ## Dials a whole number.
@@ -77,13 +74,6 @@ func _lift() -> void:
 	lifted = true
 	sound("phone_lift", Vector3.ZERO, -8.0)
 	create_tween().tween_property(_receiver, ^"position", Vector3(-0.2, -0.05, 0.2), 0.25)
-	if ringing:
-		ring(false)
-		SuburbTown.of(self).tell(&"answered", {"at": number})
-		line = "back"
-		_play("")
-		_voice.speak("suburb/call_back")
-		return
 	line = ""
 	_play("loop_phone_dial")
 
@@ -96,7 +86,6 @@ func _hang_up() -> void:
 	_voice.quiet()
 	if line in ["6", "8"] and line != number:
 		SuburbTown.of(self).tell(&"stop_ring", {"to": line})
-		SuburbTown.of(self).tell(&"call_back", {"at": line})
 	line = ""
 	_digits = ""
 	_left = 0.0
@@ -132,10 +121,6 @@ func _hear(what: StringName, about: Dictionary) -> void:
 		&"stop_ring":
 			if about.to == number:
 				ring(false)
-		&"call_back": # It rings some time after the player gets there.
-			if about.at == number:
-				_back_in = 14.0
-				set_process(true)
 
 
 func _process(delta: float) -> void:
@@ -143,11 +128,7 @@ func _process(delta: float) -> void:
 		_left -= delta
 		if _left <= 0.0:
 			_answer()
-	if _back_in > 0.0 and not lifted and SuburbTown.of(self).distance_to_player(self) < 9.0:
-		_back_in -= delta
-		if _back_in <= 0.0:
-			ring(true)
-	if _left <= 0.0 and _back_in <= 0.0:
+	if _left <= 0.0:
 		set_process(false)
 
 

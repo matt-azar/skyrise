@@ -22,7 +22,6 @@ func _ready() -> void:
 
 func _on_whistle(_player: Player) -> void:
 	sound("gym_pool_whistle", Vector3(0, 2.2, 0.2), 0.0, randf_range(0.98, 1.02))
-	GymPool.of(self).ivy.rest(24.0) # Whoever is swimming stops, politely.
 	GymClub.tell(self, &"whistle", {})
 
 

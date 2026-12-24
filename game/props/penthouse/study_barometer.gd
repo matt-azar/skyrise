@@ -1,7 +1,7 @@
 extends Prop
 ## A barometer. Each tap moves it on toward company, and then it thinks again.
 
-const MARKS: Array[String] = ["STORM", "RAIN", "CHANGE", "FAIR", "COMPANY"]
+const MARKS: Array[String] = ["STORM", "RAIN", "CHANGE", "FAIR", "VERY DRY"]
 
 var _needle: Node3D
 var _step := 2
@@ -31,8 +31,6 @@ func _on_tap(_player: Player) -> void:
 		_tween.kill()
 	_tween = create_tween()
 	_tween.tween_property(_needle, "rotation:z", -_angle(_step), 0.9).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	if _step == MARKS.size() - 1:
-		Captions.say(self, "Company.")
 	_tween.tween_interval(7.0)
 	_tween.tween_property(_needle, "rotation:z", -_angle(2), 9.0).set_trans(Tween.TRANS_SINE)
 	_tween.tween_callback(func() -> void: _step = 2)

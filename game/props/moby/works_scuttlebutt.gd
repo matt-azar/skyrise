@@ -1,11 +1,11 @@
 class_name MobyWorksScuttlebutt
 extends Prop
 ## The scuttle-butt near the taffrail: a cask with a square hole in its head and a tin
-## dipper on a hook. The water is good. Very seldom, there is more in it than water.
+## dipper on a hook. Very seldom, something passes under the water.
 
 const WATER := 0.84
 const HOLE := Vector3(0, 1.0, 0.0)
-const CHANCE := 5 ## About one visit in this many, once the first two are over.
+const CHANCE := 12 ## About one visit in this many, once the first two are over.
 
 var visits := 0
 var seen := 0
@@ -48,7 +48,7 @@ func _home() -> Transform3D:
 
 func _begin() -> void:
 	visits += 1
-	_due = randf_range(2.5, 5.0) if visits > 2 and (seen == 0 and visits > 6 or randi() % CHANCE == 0) else -1.0
+	_due = randf_range(2.5, 5.0) if visits > 2 and randi() % CHANCE == 0 else -1.0
 
 
 func drink() -> void:
@@ -70,7 +70,7 @@ func drink() -> void:
 	sip.tween_callback(func() -> void:
 		_full.hide()
 		if visits == 1:
-			Captions.say(self, "Croton water, and a little of the cask."))
+			Captions.say(self, "The water tastes a little of the cask."))
 	sip.tween_property(_dipper, "transform", _home(), 0.5).set_trans(Tween.TRANS_SINE)
 	sip.tween_callback(func() -> void: _busy = false)
 

@@ -42,7 +42,7 @@ func _ready() -> void:
 	handle("Take a paper cup", Vector3(0.1, 0.18, 0.1), TABLE + Vector3(-0.05, 0.08, 0.03), _take_cup)
 	handle("Finish the soda", Vector3(0.1, 0.12, 0.1), TABLE + Vector3(0.09, 0.05, -0.02), func(player: Player) -> void:
 		Sounds.play(player, "slurp", Vector3(0, 1.5, 0), -10.0)
-		Captions.say(self, "Flat, but still cold."))
+		Captions.say(self, "The soda is flat."))
 	_light(lit, true)
 
 

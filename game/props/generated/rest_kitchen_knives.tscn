@@ -1,0 +1,43 @@
+[gd_scene format=4]
+; built from 9b95eada4487df2022724ad8eb457da6 as d2dd472512f67629638c9884108b4a39
+
+[ext_resource type="Material" path="res://art/materials/rest_wood_loose.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/restaurant/kitchen/knives.gd" id="ext_2"]
+
+[sub_resource type="StandardMaterial3D" id="paint_d0c1ef4239"]
+resource_name = "#c2994a r0.25 m0.9"
+albedo_color = Color(0.7607843, 0.6, 0.2901961, 1)
+metallic = 0.9
+roughness = 0.25
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(34, 34)
+_surfaces = [{
+"aabb": AABB(-0.55, 3.7252903e-09, 0, 1.1, 0.09, 0.03),
+"attribute_data": PackedByteArray("S0vLPgAAQD9LS8s+8fBwPAAAgD4AAEA/AACAPvHwcDympSU+8fBwPKalJT4AAEA/8fBwPPHwcDzx8HA8AABAPx4eXj+XllY/l5ZWP5eWVj8eHl4/PDx8P5eWVj88PHw/tbR0P6alJT48PHw/pqUlPrW0dD/x8HA8PDx8P/HwcDwAAEA/PDx8P/HwcDw8PHw/AABAP7W0dD/x8HA8tbR0Px4eXj8AAEA/Hh5eP/HwcDyXllY/AABAP5eWVj/x8HA8"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("zcwMv+xRuD2PwvU8zcwMP+xRuD2PwvU8zcwMvwAAgDGPwvU8zcwMPwAAgDGPwvU8zcwMP+xRuD0AAAAAzcwMv+xRuD0AAAAAzcwMPwAAgDEAAAAAzcwMvwAAgDEAAAAAzcwMP+xRuD2PwvU8zcwMP+xRuD0AAAAAzcwMPwAAgDGPwvU8zcwMPwAAgDEAAAAAzcwMv+xRuD0AAAAAzcwMv+xRuD2PwvU8zcwMvwAAgDEAAAAAzcwMvwAAgDGPwvU8zcwMP+xRuD2PwvU8zcwMv+xRuD2PwvU8zcwMP+xRuD0AAAAAzcwMv+xRuD0AAAAAzcwMvwAAgDGPwvU8zcwMPwAAgDGPwvU8zcwMvwAAgDEAAAAAzcwMPwAAgDEAAAAA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-0.53, 0.035000004, 0.029999997, 1.06, 0.019999996, 0.012000002),
+"attribute_data": PackedByteArray("AABAPx4eXj/x8HA8Hh5ePwAAQD+XllY/8fBwPJeWVj/EwwM/8fBwPMTDAz8AAEA/eHj4PvHwcDx4ePg+AABAP7W0dD8PD48+tbR0PwAAgD48PHw/Dw+PPjw8fD8AAIA+PDx8Pzw8vD48PHw/S0vLPrW0dD88PLw+tbR0P0tLyz4AAEA/AABAPwAAQD/x8HA8eHg4PwAAQD94eDg/8fBwPOLhIT8AAEA/4uEhP/HwcDxaWho/AABAP1paGj/x8HA8"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_d0c1ef4239"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("FK4Hv65HYT0xCCw9FK4HP65HYT0xCCw9FK4HvypcDz0xCCw9FK4HPypcDz0xCCw9FK4HP65HYT2OwvU8FK4Hv65HYT2OwvU8FK4HPypcDz2OwvU8FK4HvypcDz2OwvU8FK4HP65HYT0xCCw9FK4HP65HYT2OwvU8FK4HPypcDz0xCCw9FK4HPypcDz2OwvU8FK4Hv65HYT2OwvU8FK4Hv65HYT0xCCw9FK4HvypcDz2OwvU8FK4HvypcDz0xCCw9FK4HP65HYT0xCCw9FK4Hv65HYT0xCCw9FK4HP65HYT2OwvU8FK4Hv65HYT2OwvU8FK4HvypcDz0xCCw9FK4HPypcDz0xCCw9FK4HvypcDz2OwvU8FK4HPypcDz2OwvU8/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="RestKitchenKnives" type="StaticBody3D" unique_id=1198372296]
+script = ExtResource("ext_2")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

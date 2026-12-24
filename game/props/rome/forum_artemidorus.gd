@@ -172,7 +172,7 @@ func _gone() -> void:
 	is_passing = false
 	_train.visible = false
 	_steps.stop()
-	Captions.say(self, ["He went by. The paper is still yours.", "He nodded, as one does to people with papers.", "He'll read it last. He won't reach the last.", "He looked at it. He has never done that before."][offers], 4.5)
+	Captions.say(self, ["He went by without it. You still have the paper.", "He nodded and went by.", "He took it, and put it under the others.", "He looked at the paper and went on."][offers], 4.5)
 	_station.say_hint("[Space]  Wait for him again      [Esc]  Step down")
 	if offers > 0:
 		Rome.play(self, "2.3")

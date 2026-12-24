@@ -1,22 +1,21 @@
 class_name HauntedAlphabet
 extends HauntedNursery
-## Alphabet blocks in a row. They spell something. Knock them over, or do
-## anything else in the house, and once nobody looks they answer.
+## Alphabet blocks in a row, spelling a word. Knock them over and stack them
+## again. Left lying, they are back in a row some time later.
 
 const EDGE := 0.052
 const COUNT := 8
 const FACES: Array[String] = ["#c8b48a r0.7", "#b89a6a r0.7", "#d0bc94 r0.7"]
 const INKS: Array[String] = ["8a2620", "24506a", "2f5a38", "a0701c"]
 const SPARES := "QXZJVKWB"
-const IDLE: Array[String] = ["PLAY", "HIDE", "COUNT", "STAY", "TEN MORE", "NOT YET", "UPSTAIRS", "AGAIN"]
+const WORDS: Array[String] = ["PLAY", "HORSE", "MOTH", "TRAIN", "AUNT", "LILY", "BALL", "PIP"]
 
 var word := "PLAY"
 
 var _blocks: Array[Node3D] = []
 var _letters: Array = []
-var _next := ""
 var _fallen := false
-var _idle := 0
+var _which := 0
 var _handle: Interactable
 
 
@@ -35,10 +34,15 @@ func _ready() -> void:
 			faces.append(words("A", 0.034, Vector3(0, 0, EDGE / 2.0 + 0.001), ink, "serif_bold", side))
 		_letters.append(faces)
 		_blocks.append(block)
-	_handle = handle("Knock over the blocks", Vector3(COUNT * EDGE * 1.06, EDGE * 2.2, EDGE * 2.0), Vector3(0, EDGE, 0), func(_by: Player) -> void: tumble())
+	_handle = handle("Knock over the blocks", Vector3(COUNT * EDGE * 1.06, EDGE * 2.2, EDGE * 2.0), Vector3(0, EDGE, 0), func(_by: Player) -> void:
+		if _fallen:
+			stack()
+		else:
+			tumble())
 	_spell(word)
-	HauntedHouse.behind_back(self, 4.0, Vector3(0, 0.05, 0), _answer)
-	FloorManager.when_complete(_listen)
+	HauntedHouse.behind_back(self, 90.0, Vector3(0, 0.05, 0), func() -> void:
+		if _fallen:
+			stack())
 
 
 func more() -> Variant:
@@ -49,40 +53,11 @@ func restore_more(saved: Variant) -> void:
 	_spell(String(saved))
 
 
-func _listen() -> void:
-	var there := house()
-	if there == null:
-		return
-	there.news.connect(_on_news)
-
-
-func _on_news(what: StringName, about: Dictionary) -> void:
-	match what:
-		&"pip_hides":
-			_next = "LOOK"
-		&"pip_found":
-			_next = "AGAIN" if int(about.get("times", 1)) < 3 else "THANKS"
-		&"rested":
-			_next = String(about.get("spirit", "bye")).to_upper().left(COUNT)
-		&"knock":
-			_next = "WHO"
-		&"tea":
-			_next = "SUGAR"
-		&"drawn":
-			_next = "PRETTY"
-		&"bath":
-			_next = "TOO HOT"
-		&"weighed":
-			_next = "TWO"
-		&"wake":
-			_next = "GOODBYE"
-
-
 func tumble() -> void:
 	if _fallen:
-		say("You could stack them again. Or wait.")
 		return
 	_fallen = true
+	_handle.prompt = "Stack the blocks"
 	sound(N + "blocks", Vector3.ZERO, -6.0)
 	var dice := RandomNumberGenerator.new()
 	for block: Node3D in _blocks:
@@ -90,18 +65,11 @@ func tumble() -> void:
 		var tween := create_tween().set_parallel()
 		tween.tween_property(block, ^"position", to, 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		tween.tween_property(block, ^"rotation", Vector3(PI / 2.0 * dice.randi_range(1, 3), dice.randf_range(-1.0, 1.0), 0), 0.35)
-	if _next.is_empty():
-		_next = ["RUDE", "OW", "PICK UP", "NOT NICE"].pick_random()
 
 
-func _answer() -> void:
-	if away() > 12.0 or (_next.is_empty() and randf() > 0.06):
-		return
-	if _next.is_empty():
-		_idle = (_idle + 1) % IDLE.size()
-		_next = IDLE[_idle]
-	_spell(_next)
-	_next = ""
+func stack() -> void:
+	_which = (_which + 1) % WORDS.size()
+	_spell(WORDS[_which])
 	sound(N + "block", Vector3.ZERO, -16.0)
 
 
@@ -109,6 +77,7 @@ func _answer() -> void:
 func _spell(new_word: String) -> void:
 	word = new_word.to_upper().left(COUNT)
 	_fallen = false
+	_handle.prompt = "Knock over the blocks"
 	var spare := 0
 	for i: int in COUNT:
 		var block := _blocks[i]

@@ -1,12 +1,8 @@
 class_name PlantWhistle
 extends Prop
 ## The works whistle, on a chain. It blows for as long as the chain is held.
-## Some time later, something answers.
-
-const REPLY := 14.0
 
 var blowing := false
-var replied := false
 
 var _chain: Node3D
 var _blast: AudioStreamPlayer3D
@@ -66,13 +62,3 @@ func _process(delta: float) -> void:
 		_steam.emitting = false
 		_chain.position.y = 2.6
 		sound("plant_whistle_end", Vector3(0, 3, 0.4), 1.0, _blast.pitch_scale)
-		if not replied:
-			replied = true
-			get_tree().create_timer(REPLY, false).timeout.connect(_reply)
-
-
-func _reply() -> void:
-	if is_inside_tree():
-		sound("plant_whistle_far", Vector3(-6, -9, -10), 0.0)
-		if PlantKit.is_near(self, 40.0):
-			Captions.say(self, "Far below, another whistle.")

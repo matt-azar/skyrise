@@ -1,6 +1,6 @@
 class_name WhiteRoomCapsule
 extends WhiteRoomProp
-## A capsule for one person, standing indoors with nothing to say how. It can be
+## A capsule for one person, standing indoors. It can be
 ## sat in, and everything on its panel works. +Z is the window, +X the hatch.
 ##
 ## Another stands in the stores later. The two share their state through the
@@ -368,7 +368,7 @@ func _show_all() -> void:
 	panel.light(&"flood", flood)
 	panel.light(&"radio", radio)
 	panel.light(&"check", _checking > 0)
-	panel.show_radio("SET %d   %s" % [tuned + 1, "CARRIER" if tuned != TABLE else "TABLE"] if radio else "OFF", tuned / float(STATIONS - 1))
+	panel.show_radio("SET %d   %s" % [tuned + 1, "CARRIER" if tuned != TABLE else "BUSY"] if radio else "OFF", tuned / float(STATIONS - 1))
 	panel.show_contacts("CONTACTS 1\nTHIMBLE  0.0 KM" if asked > 0 else "CONTACTS ?")
 	_lamp.visible = cabin
 	for strip: MeshInstance3D in _strips:

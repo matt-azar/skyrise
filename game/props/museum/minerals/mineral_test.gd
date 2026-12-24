@@ -7,11 +7,11 @@ const TESTS: Array[String] = ["Hand lens", "Steel nail", "Streak plate", "Drop o
 const ORDER: Array[int] = [2, 4, 0, 1, 3]
 ## What each test shows, by mineral and then by test.
 const RESULTS: Array[Array] = [
-	["Clear and glassy. It breaks in curves, like a bottle.", "The nail does nothing to it.", "It scratches the plate. No streak.", "The drop just sits there.", "Nothing."],
-	["Clear. Every broken edge leans over, like a pushed box.", "The nail leaves a groove.", "A white streak.", "It fizzes hard.", "Nothing."],
-	["Clear. The corners are broken off flat.", "The nail leaves a groove, if you press.", "A white streak.", "The drop just sits there.", "Nothing."],
-	["Black, with a silver shine in places.", "The nail barely marks it.", "A streak the color of dried blood.", "The drop just sits there.", "Nothing, or nearly."],
-	["Black, dull and heavy.", "The nail slides off.", "A black streak.", "The drop just sits there.", "It jumps out of your fingers."],
+	["Clear and glassy. It breaks in curves, like a bottle.", "The nail does not mark it.", "It scratches the plate and leaves no streak.", "The drop does not fizz.", "The magnet does not pull it."],
+	["Clear. It breaks into slanted blocks.", "The nail leaves a groove.", "A white streak.", "It fizzes hard.", "The magnet does not pull it."],
+	["Clear. The corners are broken off flat.", "The nail leaves a groove, if you press.", "A white streak.", "The drop does not fizz.", "The magnet does not pull it."],
+	["Black, with a silver shine in places.", "The nail barely marks it.", "A red streak.", "The drop does not fizz.", "A very weak pull."],
+	["Black, dull and heavy.", "The nail slides off.", "A black streak.", "The drop does not fizz.", "It snaps onto the magnet."],
 ]
 
 ## Names given so far, by tray. -1 is none.

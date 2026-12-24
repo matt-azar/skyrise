@@ -33,26 +33,26 @@ const SOFT: Array[int] = [LEMON, HONEY, SODA]
 
 ## Name, measures of each bottle, the right glass, what it is like.
 const RECIPES: Array[Array] = [
-	["The Nine-Forty", {GIN: 2.0, VIOLETTE: 1.0, LEMON: 1.0}, "coupe", "Cold, purple and exactly on time."],
-	["Last Good Party", {RYE: 2.0, VERMOUTH: 1.0, BITTERS: 0.5}, "coupe", "It tastes like a room where everyone knows a song."],
-	["The Long Elevator", {RUM: 2.0, LEMON: 1.0, HONEY: 1.0, SODA: 2.0}, "highball", "It goes up for quite a while."],
-	["Counted Windows", {GIN: 1.0, VERDIER: 1.0, ORANGE: 1.0, LEMON: 1.0}, "coupe", "Four equal parts. You check them twice."],
-	["Fog Over the Park", {RUM: 2.0, AMARO: 1.0, ORANGE: 1.0}, "tumbler", "You cannot see the bottom of it."],
-	["On the Way Up", {GIN: 2.0, VERDIER: 1.0, SODA: 3.0}, "highball", "Somebody's usual. You can tell."],
-	["The Quiet Partner", {RYE: 2.0, AMARO: 1.0, HONEY: 1.0}, "tumbler", "It says very little, and then you sit down."],
-	["Thursday", {VERMOUTH: 2.0, ORANGE: 1.0, SODA: 1.0}, "tumbler", "Light, sweet, and expecting someone."],
+	["The Nine-Forty", {GIN: 2.0, VIOLETTE: 1.0, LEMON: 1.0}, "coupe", "It is cold, purple and sour."],
+	["Last Good Party", {RYE: 2.0, VERMOUTH: 1.0, BITTERS: 0.5}, "coupe", "It is strong and a little bitter."],
+	["The Long Elevator", {RUM: 2.0, LEMON: 1.0, HONEY: 1.0, SODA: 2.0}, "highball", "It is long and light, and tastes of honey."],
+	["Counted Windows", {GIN: 1.0, VERDIER: 1.0, ORANGE: 1.0, LEMON: 1.0}, "coupe", "It is orange and sharp."],
+	["Fog Over the Park", {RUM: 2.0, AMARO: 1.0, ORANGE: 1.0}, "tumbler", "It is dark and bittersweet."],
+	["On the Way Up", {GIN: 2.0, VERDIER: 1.0, SODA: 3.0}, "highball", "It is mostly soda, with some herbs."],
+	["The Quiet Partner", {RYE: 2.0, AMARO: 1.0, HONEY: 1.0}, "tumbler", "It is smooth and strong."],
+	["Thursday", {VERMOUTH: 2.0, ORANGE: 1.0, SODA: 1.0}, "tumbler", "It is light and sweet."],
 ]
 const GLASSES: Array[String] = ["coupe", "tumbler", "highball"]
 
 const WILD: Array[String] = [
-	"It is not a cocktail. It is an incident.",
-	"Nobody has ordered this before. Nobody will ask for the recipe.",
-	"You taste all of it, one part at a time.",
-	"It would clean brass.",
-	"Not bad. Not anything else, either.",
-	"It improves if you look at the view.",
-	"The second sip apologizes for the first.",
-	"Somewhere, a bartender puts down a glass.",
+	"It tastes bad.",
+	"The flavors do not go together.",
+	"It is much too strong.",
+	"It is very sour.",
+	"It has very little taste.",
+	"It is drinkable.",
+	"It is better after the second sip.",
+	"It needs another recipe.",
 ]
 
 
@@ -85,7 +85,7 @@ static func name_of(mix: Dictionary) -> String:
 		return RECIPES[recipe][0]
 	if mix.size() == 1:
 		return "%s, neat" % BOTTLES[mix.keys()[0]][0]
-	return "Unnamed cocktail" if not mix.is_empty() else "Glass of nothing"
+	return "Unnamed cocktail" if not mix.is_empty() else "Empty glass of ice"
 
 
 ## A short, dry remark.
@@ -94,27 +94,27 @@ static func remark(mix: Dictionary, shaken: bool, cold: bool, glass: String) -> 
 	if recipe >= 0:
 		var line := "%s. %s" % [RECIPES[recipe][0], RECIPES[recipe][3]]
 		if not shaken:
-			line += " It was not shaken. That will be noticed."
+			line += " It should have been shaken."
 		elif not cold:
-			line += " Warm, though."
+			line += " It is warm."
 		elif glass != RECIPES[recipe][2]:
-			line += " Wrong glass."
+			line += " It is in the wrong glass."
 		return line
 	if mix.is_empty():
-		return "Ice water, without the water."
+		return "There is only ice in the glass."
 	var strong := 0.0
 	for bottle: int in mix:
 		strong += 0.0 if bottle in SOFT else float(mix[bottle])
 	if mix.size() == 1:
-		return "That is medicine." if mix.has(BITTERS) else "%s, and nothing to hide behind." % BOTTLES[mix.keys()[0]][0]
+		return "It is very bitter." if mix.has(BITTERS) else "%s, with nothing added." % BOTTLES[mix.keys()[0]][0]
 	if strong == 0.0:
-		return "Perfectly sober. The bar is polite about it."
+		return "There is no alcohol in it."
 	if mix.size() >= 7:
-		return "Everything at once. It tastes like a whole party leaving."
+		return "It has too many things in it."
 	if float(mix.get(SODA, 0.0)) > total_of(mix) * 0.6:
-		return "Water, with ambitions."
+		return "It is mostly soda."
 	if float(mix.get(BITTERS, 0.0)) >= 2.0:
-		return "Bitter. So was somebody."
+		return "It is too bitter."
 	return WILD[absi(hash(str(mix))) % WILD.size()]
 
 

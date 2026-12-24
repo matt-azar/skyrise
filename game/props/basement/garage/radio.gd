@@ -6,11 +6,11 @@ signal changed
 
 ## What it plays, and what is said when it is found.
 const STATIONS: Array[Array] = [
-	["loop_garage_groove", "WQVR 770. The Late Lane."],
-	["loop_garage_ballad", "WHLO 1010. Songs for the drive home."],
-	["loop_muzak", "WSKY 1130. Easy, from the 40th floor."],
-	["loop_garage_talk", "1240. Somebody reading out license plates."],
-	["loop_hotel_radio_numbers", "1590. No name given."],
+	["loop_garage_groove", "WQVR 770. Soul."],
+	["loop_garage_ballad", "WHLO 1010. Country."],
+	["loop_muzak", "WSKY 1130. Easy listening."],
+	["loop_garage_talk", "1240. Talk."],
+	["loop_hotel_radio_numbers", "1590. Numbers."],
 ]
 
 var on := false
@@ -64,7 +64,7 @@ func _show() -> void:
 		_speaker.stop()
 		return
 	_speaker.stream = Sounds.stream(stations[station][0])
-	_speaker.play(fmod(Time.get_ticks_msec() / 1000.0, _speaker.stream.get_length())) # It was on all along.
+	_speaker.play(fmod(Time.get_ticks_msec() / 1000.0, _speaker.stream.get_length()))
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player != null and player.global_position.distance_to(global_position) < 3.0:
 		Captions.say(self, stations[station][1])

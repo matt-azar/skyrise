@@ -2,8 +2,8 @@ extends Node3D
 ## The works of a disposable camera: twelve pictures and no way to see them
 ## until they are printed. It is a child of the thing the player carries.
 ##
-## The shop always gives back one more than was taken. That one is taken from
-## behind.
+## The shop gives back one picture more than was taken. It shows the place the
+## player took another one from.
 
 const Photos := preload("res://game/props/mall/west16/photos.gd")
 const Figure := preload("res://game/props/mall/west16/figure.gd")
@@ -50,7 +50,7 @@ func shoot(player: Player) -> void:
 		return
 	if left() <= 0:
 		sound("click")
-		Captions.say(self, "That was the last one. The photo shop will want this.")
+		Captions.say(self, "No pictures left. Take it to the photo shop.")
 		return
 	_busy = true
 	if _picture == null:
@@ -81,7 +81,7 @@ func sound(id: String) -> void:
 	Sounds.play(self, id, Vector3.ZERO, -6.0)
 
 
-## All of them, with the one nobody took somewhere among them.
+## All of them, with the extra one somewhere among them.
 func finish() -> Array[Image]:
 	var all := shots.duplicate()
 	if extra != null:
@@ -90,20 +90,15 @@ func finish() -> Array[Image]:
 
 
 func _take_extra(player: Player) -> void:
-	var figure := Figure.build(player)
-	get_tree().root.add_child(figure)
-	Figure.follow(figure, player)
 	var eye := player.global_position + Vector3.UP * 1.9
 	var back := (player.camera.global_basis.z * Vector3(1, 0, 1)).normalized()
 	var query := PhysicsRayQueryParameters3D.create(eye, eye + back * 3.6, 1, [player.get_rid()])
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
 	var room := 3.6 if hit.is_empty() else eye.distance_to(hit.position)
-	_lens.cull_mask = ALL & ~(1 << (OWN_LAYER - 1))
 	_lens.global_position = eye + back * maxf(room - 0.25, 0.3) + back.cross(Vector3.UP) * 0.35
 	_lens.look_at(eye - back * 1.2 - Vector3.UP * 0.7)
 	extra = await _develop()
 	extra_at = shots.size()
-	figure.queue_free()
 
 
 func _develop() -> Image:

@@ -1,0 +1,801 @@
+{
+ "chat_noir": {
+  "sheet": "front",
+  "size": [
+   0.956,
+   1.35
+  ],
+  "title": "Tournée du Chat Noir",
+  "artist": "Théophile Alexandre Steinlen",
+  "year": "1896",
+  "line": "Steinlen drew this for a tour by the Chat Noir cabaret, which closed a year later.",
+  "at": [
+   6,
+   6,
+   481,
+   680
+  ]
+ },
+ "absinthe": {
+  "sheet": "front",
+  "size": [
+   0.917,
+   1.25
+  ],
+  "title": "Absinthe J. Édouard Pernot",
+  "artist": "Leonetto Cappiello",
+  "year": "about 1902",
+  "line": "This is an advertisement for absinthe, which France banned in 1915.",
+  "at": [
+   6,
+   698,
+   499,
+   680
+  ]
+ },
+ "moulin_rouge": {
+  "sheet": "front",
+  "size": [
+   1.183,
+   1.7
+  ],
+  "title": "Moulin Rouge, La Goulue",
+  "artist": "Henri de Toulouse-Lautrec",
+  "year": "1891",
+  "line": "This was Toulouse-Lautrec's first poster, made when he was twenty-seven.",
+  "at": [
+   499,
+   6,
+   473,
+   680
+  ]
+ },
+ "divan_japonais": {
+  "sheet": "front",
+  "size": [
+   0.611,
+   0.8
+  ],
+  "title": "Divan Japonais",
+  "artist": "Henri de Toulouse-Lautrec",
+  "year": "1893",
+  "line": "The singer on the stage is Yvette Guilbert.",
+  "at": [
+   984,
+   6,
+   520,
+   680
+  ]
+ },
+ "bruant": {
+  "sheet": "folder_1",
+  "size": [
+   0.603,
+   0.82
+  ],
+  "title": "Bruant au Mirliton",
+  "artist": "Henri de Toulouse-Lautrec",
+  "year": "1893",
+  "line": "Bruant insulted his customers, and they still came back.",
+  "at": [
+   6,
+   6,
+   471,
+   640
+  ]
+ },
+ "zodiaque": {
+  "sheet": "front",
+  "size": [
+   0.472,
+   0.63
+  ],
+  "title": "Zodiaque",
+  "artist": "Alphonse Mucha",
+  "year": "1896",
+  "line": "This is a calendar with the signs of the zodiac.",
+  "at": [
+   1516,
+   6,
+   510,
+   680
+  ]
+ },
+ "france_champagne": {
+  "sheet": "front",
+  "size": [
+   0.588,
+   0.78
+  ],
+  "title": "France-Champagne",
+  "artist": "Pierre Bonnard",
+  "year": "1891",
+  "line": "Bonnard was paid one hundred francs for this poster and gave up the law.",
+  "at": [
+   517,
+   698,
+   512,
+   680
+  ]
+ },
+ "jardin_de_paris": {
+  "sheet": "front",
+  "size": [
+   0.866,
+   1.24
+  ],
+  "title": "Jardin de Paris",
+  "artist": "Jules Chéret",
+  "year": "1890",
+  "line": "This summer garden was run by the owners of the Moulin Rouge.",
+  "at": [
+   1041,
+   698,
+   475,
+   680
+  ]
+ },
+ "palais_de_glace": {
+  "sheet": "guests",
+  "size": [
+   0.865,
+   1.24
+  ],
+  "title": "Palais de Glace",
+  "artist": "Jules Chéret",
+  "year": "1893",
+  "line": "This poster is for an indoor ice rink, which is now a theater.",
+  "at": [
+   6,
+   6,
+   572,
+   820
+  ]
+ },
+ "odette_dulac": {
+  "sheet": "guests",
+  "size": [
+   0.941,
+   1.3
+  ],
+  "title": "Odette Dulac",
+  "artist": "Leonetto Cappiello",
+  "year": "1903",
+  "line": "Odette Dulac was a singer who later wrote novels and made sculpture.",
+  "at": [
+   6,
+   838,
+   593,
+   820
+  ]
+ },
+ "diaphane": {
+  "sheet": "guests",
+  "size": [
+   0.858,
+   1.23
+  ],
+  "title": "La Diaphane",
+  "artist": "Jules Chéret",
+  "year": "1890",
+  "line": "This is an advertisement for a rice powder with Sarah Bernhardt's name.",
+  "at": [
+   590,
+   6,
+   572,
+   820
+  ]
+ },
+ "boldoot": {
+  "sheet": "guests",
+  "size": [
+   0.391,
+   0.71
+  ],
+  "title": "J.C. Boldoot, Eau de Cologne",
+  "artist": "Privat-Livemont",
+  "year": "about 1899",
+  "line": "Privat-Livemont, a Belgian, drew this for a perfumer in Amsterdam.",
+  "at": [
+   611,
+   838,
+   451,
+   820
+  ]
+ },
+ "heure_du_silence": {
+  "sheet": "guests",
+  "size": [
+   0.48,
+   0.7
+  ],
+  "title": "L'Heure du silence",
+  "artist": "Henri Meunier",
+  "year": "1897",
+  "line": "The title means \"The Hour of Silence.\"",
+  "at": [
+   1477,
+   6,
+   506,
+   738
+  ]
+ },
+ "van_houten": {
+  "sheet": "guests",
+  "size": [
+   0.618,
+   1.5
+  ],
+  "title": "Van Houten's Cocoa",
+  "artist": "Privat-Livemont",
+  "year": "1897",
+  "line": "This advertisement for cocoa is in English.",
+  "at": [
+   1074,
+   838,
+   338,
+   820
+  ]
+ },
+ "sagot": {
+  "sheet": "guests",
+  "size": [
+   0.868,
+   2.45
+  ],
+  "title": "Librairie Ed. Sagot",
+  "artist": "Jules Chéret",
+  "year": "1891",
+  "line": "The Sagot shop sold posters, and this one gives its address.",
+  "at": [
+   1174,
+   6,
+   291,
+   820
+  ]
+ },
+ "amandines": {
+  "sheet": "guests",
+  "size": [
+   0.958,
+   1.35
+  ],
+  "title": "Amandines de Provence",
+  "artist": "Leonetto Cappiello",
+  "year": "about 1900",
+  "line": "The amandines won a silver medal at the Paris Exposition of 1900.",
+  "at": [
+   1424,
+   838,
+   582,
+   820
+  ]
+ },
+ "marquet": {
+  "sheet": "back",
+  "size": [
+   0.83,
+   1.21
+  ],
+  "title": "Encre L. Marquet",
+  "artist": "Eugène Grasset",
+  "year": "1892",
+  "line": "This ink was advertised as \"the best of all inks.\"",
+  "at": [
+   6,
+   6,
+   443,
+   645
+  ]
+ },
+ "etendard": {
+  "sheet": "back",
+  "size": [
+   0.887,
+   1.24
+  ],
+  "title": "L'Étendard Français, bicycles",
+  "artist": "Jules Chéret",
+  "year": "1891",
+  "line": "The bicycles cost fifty francs on delivery and twenty-five francs a month.",
+  "at": [
+   472,
+   486,
+   421,
+   588
+  ]
+ },
+ "consomme": {
+  "sheet": "back",
+  "size": [
+   0.879,
+   1.25
+  ],
+  "title": "L'Excellent, beef consommé",
+  "artist": "Georges Meunier",
+  "year": "1895",
+  "line": "This consommé was advertised as \"the only one fresh every day.\"",
+  "at": [
+   6,
+   663,
+   454,
+   645
+  ]
+ },
+ "ferrari": {
+  "sheet": "back",
+  "size": [
+   1.31,
+   0.95
+  ],
+  "title": "Ferrari, noodles and macaroni",
+  "artist": "Leonetto Cappiello",
+  "year": "about 1902",
+  "line": "This is an advertisement for noodles and macaroni.",
+  "at": [
+   461,
+   6,
+   645,
+   468
+  ]
+ },
+ "lait": {
+  "sheet": "back",
+  "size": [
+   0.968,
+   1.38
+  ],
+  "title": "Lait pur stérilisé",
+  "artist": "Théophile Alexandre Steinlen",
+  "year": "1894",
+  "line": "The girl is Colette, the artist's daughter.",
+  "at": [
+   487,
+   1086,
+   412,
+   588
+  ]
+ },
+ "klaus": {
+  "sheet": "back",
+  "size": [
+   1.017,
+   1.4
+  ],
+  "title": "Chocolat Klaus",
+  "artist": "Leonetto Cappiello",
+  "year": "1903",
+  "line": "Customers began to ask for the red horse instead of for Klaus.",
+  "at": [
+   6,
+   1320,
+   469,
+   645
+  ]
+ },
+ "petit_coquin": {
+  "sheet": "back",
+  "size": [
+   0.913,
+   1.3
+  ],
+  "title": "Le Petit Coquin",
+  "artist": "Leonetto Cappiello",
+  "year": "about 1900",
+  "line": "The name of this dessert means \"the little rascal.\"",
+  "at": [
+   1505,
+   606,
+   378,
+   538
+  ]
+ },
+ "chocolats": {
+  "sheet": "back",
+  "size": [
+   0.616,
+   0.8
+  ],
+  "title": "Compagnie Française des Chocolats",
+  "artist": "Théophile Alexandre Steinlen",
+  "year": "1895",
+  "line": "Steinlen drew his daughter Colette in this advertisement too.",
+  "at": [
+   911,
+   932,
+   414,
+   538
+  ]
+ },
+ "bodiniere": {
+  "sheet": "back",
+  "size": [
+   0.814,
+   0.6
+  ],
+  "title": "Exposition à la Bodinière",
+  "artist": "Théophile Alexandre Steinlen",
+  "year": "1894",
+  "line": "Steinlen made this poster for an exhibition of his own work.",
+  "at": [
+   905,
+   486,
+   588,
+   434
+  ]
+ },
+ "assommoir": {
+  "sheet": "back",
+  "size": [
+   1.036,
+   1.5
+  ],
+  "title": "L'Assommoir",
+  "artist": "Théophile Alexandre Steinlen",
+  "year": "1900",
+  "line": "This poster is for a play based on Zola's novel about drinking.",
+  "at": [
+   1505,
+   6,
+   406,
+   588
+  ]
+ },
+ "shells": {
+  "sheet": "back",
+  "size": [
+   0.27,
+   0.42
+  ],
+  "title": "Acephala",
+  "artist": "Ernst Haeckel",
+  "year": "1904",
+  "line": "This plate from a book by Haeckel shows clams and their relatives.",
+  "at": [
+   911,
+   1482,
+   346,
+   538
+  ]
+ },
+ "decapoda": {
+  "sheet": "back",
+  "size": [
+   0.276,
+   0.42
+  ],
+  "title": "Decapoda",
+  "artist": "Ernst Haeckel",
+  "year": "1904",
+  "line": "This plate from a book by Haeckel shows crabs and shrimp.",
+  "at": [
+   1269,
+   1482,
+   353,
+   538
+  ]
+ },
+ "fishes": {
+  "sheet": "back",
+  "size": [
+   0.268,
+   0.42
+  ],
+  "title": "Teleostei",
+  "artist": "Ernst Haeckel",
+  "year": "1904",
+  "line": "This plate from a book by Haeckel shows bony fish and their scales.",
+  "at": [
+   1634,
+   1156,
+   343,
+   538
+  ]
+ },
+ "vin_mariani": {
+  "sheet": "folder_1",
+  "size": [
+   0.872,
+   1.24
+  ],
+  "title": "Vin Mariani",
+  "artist": "Jules Chéret",
+  "year": "1894",
+  "line": "This wine was made with coca leaves, and the Pope gave it a medal.",
+  "at": [
+   6,
+   658,
+   450,
+   640
+  ]
+ },
+ "dubonnet": {
+  "sheet": "folder_1",
+  "size": [
+   0.875,
+   1.24
+  ],
+  "title": "Quinquina Dubonnet",
+  "artist": "Jules Chéret",
+  "year": "1895",
+  "line": "The white cat belonged to Madame Dubonnet.",
+  "at": [
+   6,
+   1310,
+   452,
+   640
+  ]
+ },
+ "pantomimes": {
+  "sheet": "folder_1",
+  "size": [
+   0.865,
+   1.24
+  ],
+  "title": "Pantomimes Lumineuses",
+  "artist": "Jules Chéret",
+  "year": "1892",
+  "line": "These moving pictures were shown three years before the Lumière brothers' films.",
+  "at": [
+   468,
+   658,
+   446,
+   640
+  ]
+ },
+ "magie_noire": {
+  "sheet": "folder_1",
+  "size": [
+   0.825,
+   1.17
+  ],
+  "title": "Musée Grévin, Magie Noire",
+  "artist": "Jules Chéret",
+  "year": "1887",
+  "line": "This poster is for a daily magic show at the Musée Grévin, a wax museum.",
+  "at": [
+   489,
+   6,
+   451,
+   640
+  ]
+ },
+ "saxoleine": {
+  "sheet": "folder_1",
+  "size": [
+   0.906,
+   1.24
+  ],
+  "title": "Saxoléine",
+  "artist": "Jules Chéret",
+  "year": "1895",
+  "line": "This lamp oil was sold as a safe kind that did not catch fire.",
+  "at": [
+   935,
+   1310,
+   438,
+   600
+  ]
+ },
+ "poncelet": {
+  "sheet": "folder_1",
+  "size": [
+   0.899,
+   1.27
+  ],
+  "title": "Pastilles Poncelet",
+  "artist": "Jules Chéret",
+  "year": "1896",
+  "line": "These cough drops cost one and a half francs for a hundred.",
+  "at": [
+   470,
+   1310,
+   453,
+   640
+  ]
+ },
+ "casino": {
+  "sheet": "folder_1",
+  "size": [
+   0.891,
+   1.24
+  ],
+  "title": "Casino de Paris",
+  "artist": "Jules Chéret",
+  "year": "1891",
+  "line": "The entrance fee was two francs.",
+  "at": [
+   1385,
+   1310,
+   431,
+   600
+  ]
+ },
+ "jane_avril": {
+  "sheet": "folder_1",
+  "size": [
+   0.907,
+   1.24
+  ],
+  "title": "Jane Avril",
+  "artist": "Henri de Toulouse-Lautrec",
+  "year": "1893",
+  "line": "Jane Avril ordered this poster herself.",
+  "at": [
+   926,
+   658,
+   468,
+   640
+  ]
+ },
+ "revue_blanche": {
+  "sheet": "folder_1",
+  "size": [
+   0.905,
+   1.25
+  ],
+  "title": "La Revue blanche",
+  "artist": "Henri de Toulouse-Lautrec",
+  "year": "1895",
+  "line": "Misia Natanson is skating, but her skates are not shown.",
+  "at": [
+   952,
+   6,
+   464,
+   640
+  ]
+ },
+ "sescau": {
+  "sheet": "folder_2",
+  "size": [
+   0.787,
+   0.61
+  ],
+  "title": "P. Sescau, Photographer",
+  "artist": "Henri de Toulouse-Lautrec",
+  "year": "1896",
+  "line": "The photographer is under the cloth of his camera.",
+  "at": [
+   6,
+   718,
+   640,
+   496
+  ]
+ },
+ "revue_bonnard": {
+  "sheet": "folder_2",
+  "size": [
+   0.62,
+   0.8
+  ],
+  "title": "La Revue blanche",
+  "artist": "Pierre Bonnard",
+  "year": "1894",
+  "line": "The wall behind the figures is covered with posters.",
+  "at": [
+   460,
+   1226,
+   465,
+   600
+  ]
+ },
+ "salon_des_cent": {
+  "sheet": "folder_2",
+  "size": [
+   0.441,
+   0.61
+  ],
+  "title": "Salon des Cent",
+  "artist": "Pierre Bonnard",
+  "year": "1896",
+  "line": "The Salon des Cent met at the office of a magazine.",
+  "at": [
+   786,
+   6,
+   434,
+   600
+  ]
+ },
+ "cheron": {
+  "sheet": "folder_2",
+  "size": [
+   1.409,
+   1.97
+  ],
+  "title": "Clinique Chéron",
+  "artist": "Théophile Alexandre Steinlen",
+  "year": "1905",
+  "line": "This is an advertisement for a vet's clinic.",
+  "at": [
+   316,
+   6,
+   458,
+   640
+  ]
+ },
+ "guilbert": {
+  "sheet": "folder_2",
+  "size": [
+   0.797,
+   1.87
+  ],
+  "title": "Yvette Guilbert",
+  "artist": "Théophile Alexandre Steinlen",
+  "year": "1894",
+  "line": "The singer Yvette Guilbert was known for her long black gloves.",
+  "at": [
+   6,
+   6,
+   298,
+   700
+  ]
+ },
+ "menu_tarnais": {
+  "sheet": "folder_2",
+  "size": [
+   0.315,
+   0.33
+  ],
+  "title": "Menu, Dîner des Tarnais",
+  "artist": "Henri de Toulouse-Lautrec",
+  "year": "1896",
+  "line": "Toulouse-Lautrec drew this menu with an elephant for a dinner.",
+  "at": [
+   1232,
+   6,
+   572,
+   600
+  ]
+ },
+ "menu_angelus": {
+  "sheet": "folder_2",
+  "size": [
+   0.207,
+   0.3
+  ],
+  "title": "Menu, Angelus",
+  "artist": "Leonetto Cappiello",
+  "year": "1911",
+  "line": "This blank menu advertises a liqueur.",
+  "at": [
+   6,
+   1226,
+   442,
+   640
+  ]
+ },
+ "menu_haarzuylens": {
+  "sheet": "folder_2",
+  "size": [
+   0.142,
+   0.194
+  ],
+  "title": "Menu, Château de Haarzuylens",
+  "artist": "Joseph Cuypers",
+  "year": "1896",
+  "line": "This menu was made for lunch at a castle in the Netherlands.",
+  "at": [
+   937,
+   618,
+   439,
+   600
+  ]
+ },
+ "menu_chess": {
+  "sheet": "folder_2",
+  "size": [
+   0.108,
+   0.164
+  ],
+  "title": "Menu with chess pieces",
+  "artist": "Artist unknown",
+  "year": "about 1905",
+  "line": "This menu may have been made for a chess club.",
+  "at": [
+   937,
+   1230,
+   396,
+   600
+  ]
+ }
+}

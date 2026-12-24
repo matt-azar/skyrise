@@ -57,4 +57,4 @@ func _run(now: bool) -> void:
 func _look_about() -> void:
 	if running and not _wet and to_local((get_tree().get_first_node_in_group(&"player") as Node3D).global_position).length() < 0.5:
 		_wet = true
-		Captions.say(self, "Warm, right away. Your clothes will forgive you.")
+		Captions.say(self, "The water is warm.")

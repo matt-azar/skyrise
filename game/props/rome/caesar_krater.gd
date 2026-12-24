@@ -93,15 +93,15 @@ func _pour(is_wine: bool) -> void:
 
 func _say() -> void:
 	if parts() == 0:
-		Captions.say(self, "An empty bowl. The guest list says how each of them takes it.", 4.0)
+		Captions.say(self, "The bowl is empty. The guest list says how each of them takes his wine.", 4.0)
 		return
 	var text := "%d of wine, %d of water%s." % [wine, water, ", and honey" if honey > 0 else ""]
 	if honey > 3:
-		text += " The spoon is standing up."
+		text += " That is very sweet."
 	elif wine >= 5 and water == 0:
-		text += " That is how Gauls drink."
+		text += " That is very strong."
 	elif water >= 5 and wine == 0:
-		text += " That is a bath."
+		text += " That is only water."
 	Captions.say(self, text, 3.0)
 
 

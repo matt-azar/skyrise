@@ -49,7 +49,7 @@ func _pump(player: Player) -> void:
 	_busy = false
 	if strokes < PRIME:
 		if strokes == 1:
-			Captions.say(self, "Air.")
+			Captions.say(self, "Only air comes up.")
 		return
 	_left = FLOW_SECONDS
 	_stream.show()
@@ -61,9 +61,9 @@ func _pump(player: Player) -> void:
 		held.data["water"] = 1.0
 		held.data["filled"] = true
 		Hands.of(player).describe()
-		Captions.say(self, "Filled to the top.")
+		Captions.say(self, "It is full.")
 	elif strokes == PRIME:
-		Captions.say(self, "Fresh water. The last for three years, or so the ship’s list says.")
+		Captions.say(self, "The water is fresh.")
 
 
 func _process(delta: float) -> void:

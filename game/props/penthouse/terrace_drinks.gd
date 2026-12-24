@@ -46,8 +46,6 @@ func _touch(player: Player, which: int) -> void:
 		if glass.data.sips == 0:
 			glass.verb = ""
 			Hands.of(by).describe()
-			if which == 1:
-				Captions.say(self, "That one was Ivy's.")
 	Hands.of(player).take(glass)
 
 

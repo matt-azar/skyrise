@@ -164,19 +164,19 @@ func _question(mine: int) -> void:
 	for line: String in ["name", "whither", "dwell", "married", "directly", "truly"]:
 		if mine != _call or not await _hear(line, mine):
 			return
-	var said := await _choose(["“Wisely I say I am a bachelor.”", "“I am married, to my work.”", "Say nothing."], mine)
+	var said := await _choose(["“Wisely I say I am a bachelor.”", "“I am married.”", "Say nothing."], mine)
 	if said < 0 or not await _hear("fools" if said == 0 else "directly", mine):
 		return
-	said = await _choose(["“Directly, I am going to Caesar’s funeral.”", "“Out.”", "“To bed, if it stays quiet.”"], mine)
+	said = await _choose(["“Directly, I am going to Caesar’s funeral.”", "“I am going out.”", "“I am going to bed.”"], mine)
 	if said < 0 or not await _hear("friend", mine):
 		return
 	said = await _choose(["“As a friend.”", "“As an enemy.”", "“As a poet.”"], mine)
 	if said < 0 or not await _hear("matter", mine) or not await _hear("briefly", mine):
 		return
-	said = await _choose(["“Briefly, I dwell by the Capitol.”", "“Here. You are pounding on it.”", "“In the hearts of my readers.”"], mine)
+	said = await _choose(["“Briefly, I dwell by the Capitol.”", "“I dwell here.”", "“I dwell across the river.”"], mine)
 	if said < 0 or not await _hear("sir", mine):
 		return
-	said = await _choose(["“Truly, my name is Cinna.”", "“Truly, my name is Gaius.”", "“Truly, I am nobody.”"], mine)
+	said = await _choose(["“Truly, my name is Cinna.”", "“Truly, my name is Gaius.”", "“I will not tell you.”"], mine)
 	if said < 0:
 		return
 	bang()
@@ -219,7 +219,7 @@ func _go_away() -> void:
 	var desk := get_parent().find_child("StreetVerse", false, false) as RomeStreetVerse
 	if desk != null:
 		desk.tear()
-	Captions.say(self, "Gone to burn someone else’s house. They took half the poem." if desk != null and desk.torn else "Gone to burn someone else’s house.", 4.0)
+	Captions.say(self, "They have gone. They tore the poem." if desk != null and desk.torn else "They have gone.", 4.0)
 	Rome.play(self, "3.3")
 	var rome := Rome.of(self)
 	if rome != null:

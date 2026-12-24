@@ -26,11 +26,11 @@ const NAMES: Array[String] = [
 const COURSES: Array[int] = [10, 13, 7, 11, 5, 12]
 const DONE: Array[String] = [
 	"“Steady, helmsman! steady.”",
-	"She held her course for a whole minute, and is still at the wharf.",
-	"The tiller goes one way and the ship the other. You get used to it.",
+	"You held the course for a whole minute.",
+	"The tiller goes one way and the ship's head the other.",
 	"“Turn not thy back to the compass; accept the first hint of the hitching tiller”",
-	"Your hands fit where the bone is worn.",
-	"The card says you have gone about four miles.",
+	"The bone is worn smooth where hands have held it.",
+	"You have steered about four miles by the card.",
 ]
 const STAGES: Array[String] = [
 	"Space: slip out the turned needles   Esc: leave",

@@ -1,8 +1,8 @@
 extends HauntedSleep
-## Two hatboxes, one on the other. The top one has a hat. The other has a reason
-## for being underneath.
+## Two hatboxes, one on the other. The top one has a hat. The other
+## does not open.
 
-const KNOCKS: Array[String] = ["Something inside pats the lid back down.", "It pats the lid down again, a little more firmly.", "\"Occupied,\" says the lid. It has been written there, in chalk."]
+const KNOCKS: Array[String] = ["The lid is stuck."]
 
 var _top: Moving
 var _tries := 0
@@ -24,7 +24,6 @@ func _ready() -> void:
 		tween.tween_interval(0.35)
 		tween.tween_property(low, "rotation:z", 0.0, 0.08)
 		tween.tween_callback(func() -> void:
-			sound("hotel_knock", Vector3(0, 0.2, 0), -14.0, 1.5)
 			say_next(KNOCKS, _tries)
 			_tries += 1))
 	_top = Moving.new()
@@ -37,7 +36,7 @@ func _ready() -> void:
 	_top.handle = handle("", Vector3(0.36, 0.1, 0.36), Vector3(0.17, 0.0, 0), func(_player: Player) -> void:
 		move(_top, not _top.is_open)
 		if _top.is_open:
-			Captions.say(self, "A hat for funerals. It has been to more of them than most people."), _top.node)
+			Captions.say(self, "A hat for funerals."), _top.node)
 	moving.append(_top)
 	move(_top, false, true)
 

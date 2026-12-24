@@ -83,7 +83,7 @@ func test_moby_town_snow_whale() -> void:
 	await stand_on(2, 17.0, 2.3)
 	await look_at_point(whale.global_position)
 	check(not whale.stir(), "it moved while it was watched")
-	await _use(whale, "Look it in the eye", 16.5, 2.4)
+	await _use(whale, "Look at its eyes", 16.5, 2.4)
 	await stand_on(2, 10.0, -8.0)
 	for i: int in 3:
 		check(whale.stir(), "it did not move alone, at step %d" % i)

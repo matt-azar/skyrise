@@ -165,7 +165,7 @@ func _settle() -> void:
 
 func _say() -> void:
 	var won := int(memory().get("won", 0))
-	_words.text = "The desk is clear.  " if is_won else ""
+	_words.text = "Game won.  " if is_won else ""
 	_words.text += "Games won: %d      Space turns a card." % won
 	_face.queue_redraw()
 

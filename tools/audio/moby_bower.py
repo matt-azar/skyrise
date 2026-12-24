@@ -44,19 +44,6 @@ def loop_moby_bower_hum():
     return seamless(out * 0.6 + wings + leaves, 1.0)
 
 
-def moby_bower_voices():
-    """Outside it, the thousand voices that were there all the time, and are going away."""
-    long = 5.5
-    out = silence(long)
-    for i in range(60):
-        start, n = dice.uniform(0, 3.6), dice.uniform(0.12, 0.4)
-        base = dice.choice([110, 130, 165, 196, 220, 247])
-        vowel = dice.uniform(400, 1100)
-        voice = np.sign(sine(base * dice.uniform(.97, 1.03), n)) * 0.3 + noise(n) * 0.25
-        out += mix(long, (start, band(voice, vowel * .8, vowel * 1.35) * swell(n), dice.uniform(.3, 1) * (1 - start / 4.2)))
-    return room(shape(out, .3, .8), 2.2, .7, 2600)
-
-
 def moby_bower_spout():
     long = 3.4
     t = times(long)
@@ -67,11 +54,6 @@ def moby_bower_spout():
 
 
 def moby_bower_rod(): return mix(.9, (0, knock(420), .7), (.13, rub(.5, 900, 3200, .7), .35), (.62, knock(520), .5))
-def moby_bower_yardsticks():
-    out = silence(1.7)
-    for start in np.sort(dice.uniform(0, 1.2, 9)):
-        out += mix(1.7, (start, knock(dice.uniform(700, 1250), seconds=.25), dice.uniform(.4, 1)))
-    return room(out, 1.1, .5, 3500)
 
 
 def moby_bower_cut(): return mix(.9, (0, rub(.16, 1800, 7000), .6), (.2, rub(.17, 1700, 6500), .7), (.42, decay(band(noise(.2), 700, 5000), .05), 1.2), (.44, knock(330), .5))
@@ -193,19 +175,6 @@ def loop_moby_bower_white():
     return seamless(out + band(noise(long), 4000, 9000) * wander(long, 0, .03, 14), 1.5)
 
 
-def moby_bower_hooves():
-    long = 5.5
-    out = silence(long)
-    for herd in range(5):
-        start, gait = dice.uniform(0, .5), dice.uniform(.50, .58)
-        for i in range(9):
-            for beat in (0, .13, .24):
-                at = start + i * gait + beat
-                fade = np.exp(-((at - 1.9) / 1.5) ** 2)
-                out += mix(long, (at, decay(band(noise(.2), 60, 340), .07), fade * dice.uniform(.5, 1)), (at, knock(95, seconds=.2), fade * .5))
-    return room(band(out, None, 700), 1.6, .4, 900)
-
-
 def moby_bower_wing(): return mix(1.7, (0, rub(.6, 120, 900, 1.3), 1), (.8, rub(.7, 110, 800, 1.3), .7), (.1, rub(.4, 1500, 5000), .1))
 def moby_bower_milk():
     long = 6.0
@@ -253,7 +222,6 @@ def moby_bower_music_2(): return box([q for i, q in enumerate(TUNE) if i in (0, 
 def moby_bower_lamp(): return mix(.5, *[(i * .06, click(.02, 1900), .5) for i in range(5)], (.3, decay(band(noise(.2), 200, 1200), .08), .3))
 def moby_bower_scrape(): return mix(1.3, (0, rub(.5, 900, 4200, .6), .8), (.6, rub(.55, 800, 3900, .6), .7))
 def moby_bower_brush(): return rub(.34, 1100, 5200, .8)
-def moby_bower_salt(): return mix(.8, *[(dice.uniform(0, .35) + s, click(.02, dice.uniform(1300, 4200)), dice.uniform(.15, .7)) for s in (0,) for _ in range(46)], (.05, rub(.3, 200, 900), .4))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6e90d4c29dfbabfa08d3bf92ec639e8f as fb40e7c6363d5b14db172607b7c77875
+
+[ext_resource type="Script" path="res://game/props/restaurant/bar/last_stool.gd" id="ext_1"]
+
+[node name="RestBarLast" type="StaticBody3D" unique_id=1240188027]
+script = ExtResource("ext_1")

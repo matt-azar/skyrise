@@ -1,7 +1,6 @@
 class_name MobyTownSafe
 extends Prop
-## The owners' iron safe. It isn't locked: nobody on the island would, and there is a Bible on top of
-## the money.
+## The owners' iron safe. It isn't locked.
 
 const ANGLE := 112.0
 
@@ -10,7 +9,6 @@ var is_open := false
 var _hinge: Node3D
 var _door: Interactable
 var _money: Interactable
-var _counted := 0
 
 
 func _ready() -> void:
@@ -60,5 +58,4 @@ func _swing(now: bool, instant := false) -> void:
 
 func _count(_player: Player) -> void:
 	sound("moby_town_coins", Vector3(0, 0.25, 0.1), -6.0)
-	Captions.say(self, ["Eleven dollars, and a button that Bildad has entered as a coin.", "Still eleven dollars. The button has gone up."][mini(_counted, 1)])
-	_counted += 1
+	Captions.say(self, "There are eleven dollars and a button in the tray.")

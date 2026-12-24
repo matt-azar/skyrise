@@ -4,7 +4,7 @@
 [ext_resource type="LightmapGIData" uid="uid://cn0tbqk8c4dp6" path="res://floors/basement_freight/light.lmbake" id="2_rabli"]
 
 [node name="BasementFreight" type="Node3D" unique_id=955225097]
-metadata/bake_key = "9c57690c94425b68d9af220bc9ae9d94"
+metadata/bake_key = "e7640d308af6174d49a2121480f631a1"
 
 [node name="Floor" parent="." unique_id=1375515777 instance=ExtResource("1_pbn7a")]
 

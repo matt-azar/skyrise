@@ -124,7 +124,7 @@ props = [
     # Lanes
     *[{**P(f"lane_{i + 1}", "bowling_lane", x, FOUL), "set": {"number": i + 1, "kind": KINDS[i]}} for i, x in enumerate(LANES)],
     *[P(f"telescore_{i + 1}", "bowling_telescore", x, FOUL - 2.8, y=0.16, number=i + 1) for i, x in enumerate(LANES)],
-    *[P(f"ball_return_{i + 1}", "bowling_ball_return", x, FOUL + 3.25, haunted=i == 2) for i, x in enumerate(PAIRS)],
+    *[P(f"ball_return_{i + 1}", "bowling_ball_return", x, FOUL + 3.25) for i, x in enumerate(PAIRS)],
     P("settees", "bowling_settee", PAIRS[0], 13.45, rep=(3, 1, 3.5, 0)),
     P("lane_edge_west", "bowling_lane_edge", 8.42, -2.7),
     P("lane_edge_east", "bowling_lane_edge", 19.55, -2.7, 180),
@@ -210,22 +210,22 @@ props += [
     P("poster_pell", "bowling_poster_pell", 2.5, 1.42, 0, 1.15),
     P("poster_perfect", "bowling_poster_perfect", -6.7, 1.42, 0, 1.15),
     P("poster_dance", "bowling_poster_dance", 7.88, 7.4, -90, 1.15),
-    pennant("house", "Eleventh Frame", 7.88, 3.2, -90, 1.95, "Sold at the counter, a dollar ten. They ordered eleven."),
-    pennant("shift", "Third Shift", 7.88, 5.0, -90, 1.95, "Third Shift. We came from work."),
+    pennant("house", "Eleventh Frame", 7.88, 3.2, -90, 1.95, "For sale at the shoe counter, $1.10."),
+    pennant("shift", "Third Shift", 7.88, 5.0, -90, 1.95, "Third Shift, 1968."),
     *[P(f"banner_{year}", "bowling_banner", 8.12, z, 90, 2.6, scale=1.45, year=year, team=team, felt=felt) for year, team, felt, z in (
         ("1963", "Third Shift", "#1d6b6e", 0.3), ("1965", "Pin Pals", "#5c1a1c", -1.75), ("1968", "Third Shift", "#1d6b6e", -3.8), ("1971", "Pin Pals", "#5c1a1c", -6.1), ("1979", "", "#23211f", -8.15))],
     P("poster_eight", "bowling_poster_eight", -8.12, 0.4, -90, 1.15),
-    pennant("pals", "Pin Pals", -8.12, 6.3, -90, 1.9, "Pin Pals. First place, and they never stop saying so."),
-    pennant("balls", "Gutter Balls", -8.12, 8.5, -90, 1.9, "The Gutter Balls. Somebody hung it upside down first."),
+    pennant("pals", "Pin Pals", -8.12, 6.3, -90, 1.9, "Pin Pals, first place, 1971."),
+    pennant("balls", "Gutter Balls", -8.12, 8.5, -90, 1.9, "The Gutter Balls, 1964."),
     P("poster_highball", "bowling_poster_highball", -8.12, 11.3, -90, 1.15),
     P("burst_billiards", "bowling_burst_small", -19.84, 9.2, 90, 1.5),
     # League room
     P("shirt_pals", "bowling_shirt_pin_pals", -8.7, -5.12, 180, 1.25),
     P("shirt_elevator", "bowling_shirt_late_elevator", -7.4, -5.12, 180, 1.25),
     P("signed_pins", "bowling_signed_pins", -2.12, -7.4, -90, 1.2),
-    pennant("league_pals", "Pin Pals", -14.38, -13.6, 90, 1.8, "Pin Pals, 1971. The tip has been mended."),
-    pennant("league_elevator", "Late Elevator", -14.38, -11.3, 90, 1.8, "Late Elevator. Always one short."),
-    pennant("league_shift", "Third Shift", -2.12, -13.2, -90, 1.8, "Third Shift, 1968. Machine oil on one corner."),
+    pennant("league_pals", "Pin Pals", -14.38, -13.6, 90, 1.8, "Pin Pals, 1971."),
+    pennant("league_elevator", "Late Elevator", -14.38, -11.3, 90, 1.8, "Late Elevator, 1974."),
+    pennant("league_shift", "Third Shift", -2.12, -13.2, -90, 1.8, "Third Shift, 1970."),
     P("office_perfect", "bowling_poster_perfect", -14.62, -9.6, -90, 1.2),
 ]
 

@@ -192,26 +192,6 @@ def loop_waiting_typing():
     return echo_loop(typing(17.0, 2600), 0.5, 0.2, 2200)
 
 
-@sound(0.4)
-def loop_waiting_murmur():
-    """Somebody explaining something at length, through a door. No words in it."""
-    seconds = 16.0
-    out, at = [], 0.1
-    while at < seconds - 1.4:
-        phrase = int(dice.integers(4, 12))
-        for i in range(phrase):
-            long = dice.uniform(0.09, 0.22)
-            if at + long > seconds - 0.6:
-                break
-            pitch = 118 * (1 + 0.12 * np.sin(i * 0.9) - 0.018 * i) * dice.uniform(0.97, 1.04)
-            tone = sum(sine(pitch * k, long) / k for k in range(1, 7))
-            first = dice.choice([330, 420, 520, 610])
-            out.append((at, shape(band(tone, first * 0.7, first * 1.4), 0.03, 0.05), dice.uniform(0.6, 1)))
-            at += long * dice.uniform(0.9, 1.25)
-        at += dice.uniform(0.5, 1.8)
-    return echo_loop(band(mix(seconds, *out), None, 620), 0.6, 0.3, 700)
-
-
 # --- Rooms
 
 def tubes(seconds, loud=1.0, buzz=1.0):

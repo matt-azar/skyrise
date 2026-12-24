@@ -1,5 +1,5 @@
 extends Prop
-## A bowl of mixed nuts. Someone keeps it filled.
+## A bowl of mixed nuts.
 
 const MOST := 34
 
@@ -34,7 +34,7 @@ func _ready() -> void:
 func _eat(player: Player) -> void:
 	var left := _nuts.visible_instance_count if _nuts.visible_instance_count >= 0 else MOST
 	if left <= 6:
-		Captions.say(self, "Down to the filberts. Leave them for somebody.")
+		Captions.say(self, "The bowl is nearly empty.")
 		return
 	_nuts.visible_instance_count = left - 4
 	Sounds.play(player.camera, "bowling_bar_crunch", Vector3(0, -0.1, -0.3), -10.0, randf_range(0.9, 1.1))

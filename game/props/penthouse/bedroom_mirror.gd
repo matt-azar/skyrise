@@ -33,7 +33,7 @@ func _ready() -> void:
 	_handle = handle("", Vector3(0.8, 1.75, 0.3), Vector3(0, 0.98, 0.0), func(_player: Player) -> void:
 		if _covered:
 			_cover(false)
-			Captions.say(self, "The silver has gone dark with age. It has your outline right, more or less.")
+			Captions.say(self, "The silver has gone dark with age.")
 			return
 		_tilt = (_tilt + 1) % 3
 		if _tilt == 0:

@@ -22,9 +22,9 @@ func _weigh(_player: Player) -> void:
 	var pounds := 0.0
 	if held != null:
 		pounds = snappedf(held.size.x * held.size.y * held.size.z * 2600.0 + 0.2, 0.1)
-		Captions.say(self, "%s: %.1f pounds. %s" % [held.title, pounds, "Carry-on." if pounds < 6.0 else "That will have to go under the plane."])
+		Captions.say(self, "%s: %.1f pounds. %s" % [held.title, pounds, "It can go in the cabin." if pounds < 6.0 else "It has to be checked in."])
 	else:
-		Captions.say(self, "Nothing. The needle is right about that.")
+		Captions.say(self, "Put something on it to weigh it.")
 	sound("mall_v_scale", Vector3(0, 0.3, 0.1), -8.0)
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
 	for i: int in 4:

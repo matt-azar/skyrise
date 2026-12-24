@@ -69,12 +69,12 @@ func _ready() -> void:
 
 func _insert(player: Player) -> void:
 	if flying >= 0.0:
-		Captions.say(self, "The machine asks you to remain seated.")
+		Captions.say(self, "It is already flying.")
 		return
 	var held := Hands.carried(self)
 	if held == null or not String(held.id).begins_with("ticket:"):
 		sound("wrong", Vector3(1.3, 1.1, 0.5), -10.0)
-		Captions.say(self, "It wants a ticket. The desk prints them.")
+		Captions.say(self, "It needs a ticket. The booking desk prints them.")
 		return
 	place = Places.find(held.data.place)
 	held.data["flown"] = true
@@ -118,11 +118,8 @@ func _process(delta: float) -> void:
 		return
 	flying += delta
 	if flying > OVER or not is_near(9.0):
-		var here: bool = place.id == "skyrise"
 		_stop()
-		sound("elevator_ding" if here else "order_bell", Vector3(0, 1.7, 0), -8.0)
-		if here:
-			Captions.say(self, "You have arrived. Mind the gap between here and here.", 5.0)
+		sound("order_bell", Vector3(0, 1.7, 0), -8.0)
 		return
 	var push := smoothstep(0.0, TAXI, flying) * (1.0 - smoothstep(THERE, OVER, flying) * 0.8)
 	_speed += push * delta
@@ -183,10 +180,8 @@ func _paint(on: Node2D) -> void:
 		var wide := 1.35 + close * 0.55 # Coming down over it.
 		var size := Vector2(VIEW) * wide
 		Art.scene(on, place.scene, Rect2(Vector2(-(wide - 1.0) * 256.0, -(wide - 1.0) * 384.0 * (0.2 + close * 0.55)), size), p, far, Vector2(4.0 - close * 8.0, 0))
-		if place.id == "skyrise" and close > 0.55: # Somebody is sitting in the window.
-			Art.oval(on, a.get_center() + Vector2(26, 8), Vector2(2.2, 3.2), Color(p[3], (close - 0.55) * 2.0))
 		_clouds(on, 1.0 - smoothstep(CLOUDS + 3.0, CLOUDS + 8.0, flying) + smoothstep(THERE - 1.0, THERE + 4.0, flying), far, p)
-	# The wing, which goes nowhere either.
+	# The wing.
 	on.draw_colored_polygon(PackedVector2Array([Vector2(512, 330), Vector2(512, 384), Vector2(250, 384), Vector2(330, 322), Vector2(420, 312)]), Color("aab0b8"))
 	on.draw_colored_polygon(PackedVector2Array([Vector2(330, 322), Vector2(420, 312), Vector2(424, 316), Vector2(338, 328)]), Color("e0e4e8"))
 	if fmod(flying, 1.6) < 0.12:

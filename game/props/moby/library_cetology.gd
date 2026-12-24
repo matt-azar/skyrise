@@ -170,7 +170,7 @@ func _show_whale() -> void:
 	_plate.visible = current < LAST
 	if current == LAST:
 		_name.text = "NO TITLE" if not is_done else "THE SYSTEM"
-		_say_card("One volume more. There is nothing on its back, and nobody recalls buying it." if not is_done else "“%s”" % MobyLibraryShapes.words().unfinished)
+		_say_card("There is one more volume. It has no title on its spine." if not is_done else "“%s”" % MobyLibraryShapes.words().unfinished)
 		return
 	_paint.uv1_offset = Vector3(0.5 * (current % 2), (current / 2) / 7.0, 0)
 	_name.text = String(_whales[current].name).to_upper()
@@ -220,7 +220,7 @@ func put(on: int) -> bool:
 	tween.tween_callback(func() -> void: sound("moby_library_refuse", to, -8.0))
 	tween.tween_property(book, "position", to + Vector3(0, 0, 0.32), 0.4)
 	tween.tween_callback(book.queue_free)
-	_station_say("It slides out again. " + ["Folios are the largest.", "Octavos are of the middle size.", "Duodecimos are the smallest: four or five feet, as a rule."][on])
+	_station_say("It does not fit there. " + ["Folios are the largest.", "Octavos are of the middle size.", "Duodecimos are the smallest, four or five feet long."][on])
 	return false
 
 
@@ -238,10 +238,10 @@ func _refuse_last(on: int) -> void:
 	tween.tween_property(book, "position", to + Vector3(0, 0, 0.32), 0.45)
 	sound("moby_library_shelve", to, -6.0, 0.9)
 	if refused.size() < 3:
-		_station_say(["Too small for a folio. Or too large.", "Too large for an octavo. Or too small.", "Too large for a duodecimo. It was smaller a moment ago."][on])
+		_station_say(["It is not the size of a folio.", "It is not the size of an octavo.", "It is not the size of a duodecimo."][on])
 		return
 	is_done = true
-	_station_say("It will not go. It can stay on the top.")
+	_station_say("It fits none of the shelves, so it goes on top.")
 	tween.tween_property(book, "position", ON_TOP + Vector3(0, 0.05, 0.25), 0.7)
 	tween.tween_property(book, "position", ON_TOP, 0.4)
 	tween.tween_callback(func() -> void:

@@ -1,7 +1,7 @@
 extends Prop
-## The line-test telephone. Keys 1 to 9 dial a number, and most of them answer.
+## The line-test telephone. Keys 1 to 9 dial a number. The first six answer.
 
-const LISTED := {1: "time", 2: "line_test", 3: "ringback", 4: "the_watch", 5: "supplies", 6: "tier_five", 9: "ivy"}
+const LISTED := {1: "time", 2: "line_test", 3: "ringback", 4: "the_watch", 5: "supplies", 6: "roof"}
 const REST := Vector3(0, 0.118, -0.03)
 const HINT := "[1] - [9]  Dial     [Esc]  Hang up"
 

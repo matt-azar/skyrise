@@ -75,21 +75,6 @@ func _turn(to: float, place: int) -> void:
 	_cushions.set_instance_transform(place, Transform3D(Basis(Vector3.RIGHT, to), _hinge(place)))
 
 
-## Cushions as the camera behind the screen sees them: all down.
-static func add_lowered(rows: Array[Node], parent: Node3D, layers: int) -> void:
-	var many := _make_cushions(rows.size() * COUNT)
-	var back := parent.global_transform.affine_inverse()
-	for i: int in many.instance_count:
-		var row_node := rows[i / COUNT] as SeatRow
-		var at := row_node._hinge(i % COUNT) + Vector3.UP * 0.006
-		many.set_instance_transform(i, back * row_node.global_transform * Transform3D(Basis.IDENTITY, at))
-	var shown := MultiMeshInstance3D.new()
-	shown.multimesh = many
-	shown.layers = layers
-	shown.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-	parent.add_child(shown)
-
-
 static func _make_cushions(count: int) -> MultiMesh:
 	if _cushion == null:
 		_cushion = ArrayMesh.new()

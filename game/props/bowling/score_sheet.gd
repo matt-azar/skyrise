@@ -55,7 +55,7 @@ func is_writing() -> bool:
 
 
 ## Shows a state of play. New marks are written one after another if `slowly`.
-##   {"mode": "game", "players": [{"name", "rolls"}], "eleven": bool, "note": "", "best": ""}
+##   {"mode": "game", "players": [{"name", "rolls"}], "eleven": bool, "best": ""}
 ##   {"mode": "practice", "done": [0, 3], "now": 2}
 func show_state(state: Dictionary, slowly: bool) -> void:
 	_state = state.duplicate(true)
@@ -140,10 +140,6 @@ func _game_marks(wanted: Dictionary[String, Mark]) -> void:
 		if BowlingScore.is_over(rolls):
 			var column := _column(11)
 			wanted[id + "sum"] = Mark.new(str(totals[9]), Rect2(column.x, top + 26, column.y, 124), 92 if not _eleven() else 80, 5 + row)
-	if not String(_state.get("note", "")).is_empty():
-		var column := _column(10)
-		wanted["note"] = Mark.new(_state.note, Rect2(column.x + 4, HEAD + 36, column.y - 8, ROW - 8), 42, 3)
-		wanted["note"].seconds = 2.2
 	if not String(_state.get("best", "")).is_empty():
 		wanted["best"] = Mark.new(_state.best, Rect2(1010, 458, 560, 58), 46, 9)
 

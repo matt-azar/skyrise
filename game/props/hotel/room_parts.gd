@@ -139,15 +139,3 @@ static func read(parent: Node3D, player: Player, text: String, at: Vector3) -> D
 			page.get_tree().create_timer(DOCUMENT_BACK, false).timeout.connect(page.queue_free))
 	page.use(player)
 	return page
-
-
-## The things in the same room as `node` that can change while a guest sleeps.
-static func neighbors(node: Node3D, group: StringName) -> Array[Node3D]:
-	var found: Array[Node3D] = []
-	var hotel := Hotel.of(node)
-	var here := hotel.place_of(node.global_position) if hotel != null else ""
-	for other: Node in node.get_tree().get_nodes_in_group(group):
-		var there := (other as Node3D).global_position
-		if other != node and there.distance_to(node.global_position) < 11.0 and (hotel == null or hotel.place_of(there) == here):
-			found.append(other as Node3D)
-	return found

@@ -1,5 +1,5 @@
 extends Prop
-## A deck left on the table, mid-game. Cut it and see.
+## A deck left on the table. It can be cut.
 
 const SUITS: Array[String] = ["hearts", "spades", "diamonds", "clubs"]
 const RANKS: Array[String] = ["ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "jack", "queen", "king"]
@@ -7,7 +7,6 @@ const RANKS: Array[String] = ["ace", "two", "three", "four", "five", "six", "sev
 var _card: Node3D
 var _art: BackRoomArt
 var _shown := 40
-var _cuts := 0
 
 
 func _ready() -> void:
@@ -17,16 +16,14 @@ func _ready() -> void:
 	handle("Cut the cards", Vector3(0.24, 0.05, 0.13), Vector3(0.03, 0.015, 0), func(_player: Player) -> void: cut())
 
 
-## The fourth cut is always the same card.
 func cut() -> void:
-	_cuts += 1
-	_shown = 3 + 13 * (_cuts / 4 % 4) if _cuts % 4 == 0 else randi() % 52
+	_shown = randi() % 52
 	sound("radio_card", Vector3.ZERO, -6.0)
 	_card.position = Vector3(0, 0.03, 0)
 	_card.rotation = Vector3(-PI / 2.0, 0, 0)
 	_art.repaint()
 	create_tween().tween_property(_card, "position", Vector3(0.075, 0.0025, 0), 0.25).set_trans(Tween.TRANS_SINE)
-	Captions.say(self, "The %s of %s%s." % [RANKS[_shown % 13], SUITS[_shown / 13], ", again" if _cuts % 4 == 0 and _cuts > 4 else ""])
+	Captions.say(self, "The %s of %s." % [RANKS[_shown % 13], SUITS[_shown / 13]])
 
 
 func _paint(canvas: Control) -> void:

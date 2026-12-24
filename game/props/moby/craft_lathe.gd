@@ -200,13 +200,13 @@ func _shave(delta: float) -> float:
 		_send()
 		if not _praised and is_off() < 0.0042:
 			_praised = true
-			Captions.say(self, "That is the leg in the drawing, near enough to stand on.", 4.0)
+			Captions.say(self, "The leg matches the drawing.", 4.0)
 	return total
 
 
 func _sand() -> void:
 	if not is_cut():
-		Captions.say(self, "Nothing to sand yet. It is still a joist.", 2.0)
+		Captions.say(self, "Turn it to shape before sanding.", 2.0)
 		return
 	sound("moby_craft_sand", AXIS, -5.0, randf_range(0.95, 1.05))
 	var old := cut.duplicate()
@@ -216,7 +216,7 @@ func _sand() -> void:
 	polish = minf(polish + 0.2, 1.0)
 	_send()
 	if polish >= 1.0:
-		Captions.say(self, "Smooth as a lady's in a parlor.", 2.5)
+		Captions.say(self, "The leg is smooth.", 2.5)
 
 
 func _stop() -> void:
@@ -231,7 +231,7 @@ func _stop() -> void:
 
 func _keep() -> void:
 	if not is_cut():
-		Captions.say(self, "Ivory joists, from the jaw of a sperm whale. There is one in the lathe already.")
+		Captions.say(self, "Ivory joists, from the jaw of a sperm whale. One is in the lathe.")
 		return
 	_store(Array(cut) + [polish])
 	_fresh()

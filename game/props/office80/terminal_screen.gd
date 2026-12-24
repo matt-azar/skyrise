@@ -32,13 +32,12 @@ var _caret := 0
 var _past: Array[String] = []
 var _back := 0
 var _held_key := KEY_NONE
-var _seconds := 0.0
 
 
 func _init() -> void:
 	super()
 	prompt = "Use the terminal"
-	hint = "Type, and press Enter      [Esc]  Lean back"
+	hint = "Type, and press Enter      [Esc]  Leave"
 	screen_size = Vector2(0.25, 0.1875)
 	pixels = Vector2i(COLUMNS * CELL.x + EDGE.x * 2, ROWS * CELL.y + EDGE.y * 2)
 	view_distance = 0.272
@@ -94,14 +93,8 @@ func _tube() -> ArrayMesh:
 
 
 func _begin() -> void:
-	_seconds = 0.0
 	_held_key = KEY_NONE
-	var carried := Hands.carried(self)
-	system.story.context = {
-		"glow": "green" if tint.g > tint.r else "amber", "name": system.user, "minutes": 0,
-		"floor": 27 if station_key().begins_with("27/") else 26,
-		"carrying": "a " + carried.title.to_lower() if carried != null else "",
-	}
+	system.story.context = {"name": system.user}
 	_refresh() # What is on the drives may have changed.
 
 
@@ -135,7 +128,7 @@ func _station_input(event: InputEvent) -> void:
 		_more = false
 		_draw_words()
 		return
-	if not _waiting.is_empty(): # Impatience is allowed.
+	if not _waiting.is_empty(): # A key shows the rest at once.
 		_finish_typing()
 		if _more:
 			return
@@ -182,8 +175,6 @@ func _enter() -> void:
 	var line := _typed
 	_typed = ""
 	_caret = 0
-	_seconds = maxf(_seconds, 0.0)
-	system.story.context["minutes"] = int(_seconds / 60.0)
 	var asked := _wrapped(system.prompt() + ("*".repeat(line.length()) if system.hides else line))
 	if not line.strip_edges().is_empty() and not system.hides:
 		_past.append(line)
@@ -226,8 +217,6 @@ static func _wrapped(words: String) -> PackedStringArray:
 
 
 func _process(delta: float) -> void:
-	if player != null:
-		_seconds += delta
 	if _waiting.is_empty() or _more:
 		return
 	_budget += delta * LETTERS_PER_SECOND

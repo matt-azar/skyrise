@@ -26,12 +26,10 @@ func _shuffle() -> void:
 
 func turn() -> void:
 	sound("security_watch_paper", PLACE, -10.0, 1.4)
-	if turned > order.size(): # After the odd one out.
+	if turned > order.size(): # After the joker.
 		_shuffle()
 	turned += 1
 	_show()
-	if turned > order.size():
-		Captions.say(self, "A fifty-third card. It is a chair.")
 
 
 func _show() -> void:
@@ -41,7 +39,7 @@ func _show() -> void:
 		var card := pivot(Vector3(sin(i * 2.3) * 0.012, 0.001 + (i - maxi(turned - 3, 0)) * 0.0014, cos(i * 1.7) * 0.01), _pile)
 		card.rotation.y = sin(i * 5.1) * 0.25
 		box(Vector3(0.063, 0.001, 0.09), Vector3.ZERO, "#f2eedf r0.6", card)
-		var face := "CHAIR" if i >= order.size() else "%s\n%s" % [FACES[order[i] % 13], SUITS[order[i] / 13]]
+		var face := "JOKER" if i >= order.size() else "%s\n%s" % [FACES[order[i] % 13], SUITS[order[i] / 13]]
 		var red := i < order.size() and (order[i] / 13) % 2 == 0
 		words(face, 0.015, Vector3(0, 0.0009, 0), Color("a03020") if red else Color("1b1e1d"), "serif_bold", card).rotation.x = -PI / 2.0
 	Blocks.light_from_probes(_pile)

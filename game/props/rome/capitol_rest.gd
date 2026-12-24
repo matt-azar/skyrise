@@ -34,13 +34,13 @@ func _use(player: Player) -> void:
 		hands.discard()
 		_show(true)
 		sound("rome_capitol_dagger", _spots[MISSING].origin, -3.0)
-		Captions.say(self, "Three and twenty. All present, and all quite clean.", 4.0)
+		Captions.say(self, "All twenty-three daggers are here.", 4.0)
 	elif full:
 		_show(false)
 		hands.take(RomeCapitol.held_dagger())
 		sound("rome_capitol_dagger", _spots[MISSING].origin, -6.0, 1.1)
 	else:
-		Captions.say(self, "Twenty-two. The seventeenth place is empty.", 3.5)
+		Captions.say(self, "There are twenty-two daggers. The seventeenth place is empty.", 3.5)
 
 
 func _show(now: bool) -> void:
