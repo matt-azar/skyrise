@@ -49,7 +49,7 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 
 **Food court.** `data/food_court.json` lists the stalls, dishes, sodas and fortunes. A kiosk order goes to a `FoodShelf`, which sets the tray down while nobody is looking. Every dish is a `Held` tray built by `FoodCourt.build`. Table 57 clears itself, and the cake in the freezer belongs in the party room.
 
-**Greenhouse.** Levels 58 to 60 around one tree. `Garden` holds what its props share: visits, a growth clock (one visit or five minutes is worth 1) and the lamps, mist and night. `Flora` and `GreenhousePlants` build plants as single meshes from a seed. Nothing changes while the player looks at it.
+**Greenhouse.** Levels 58 to 60 around one tree. `Garden` holds what its props share: visits, a growth clock (one visit or five minutes is worth 1) and the lamps, mist and night. `Flora` and `GreenhousePlants` build plants as single meshes from a seed. The pictures on the walls are in `data/greenhouse_pictures.json`, made by `tools/greenhouse/pictures.py`: CC0 botanical plates and invented seed posters. Nothing changes while the player looks at it.
 
 **Movie theater.** The Halcyon is oxblood velvet, walnut and brass. The machine in the box office only ever prints Row F, seat 9, and a film can with no label lies on that seat. The projector works by hand: hang a reel, thread it, open the curtain, strike the lamp, start the motor, focus. A film left still in front of the lamp burns. Silent films are accompanied by the player piano. The cutting room makes a reel from pieces of the others, and the foley room makes a soundtrack for one. The film with no label shows the seats as they are now, except that every cushion is down.
 
