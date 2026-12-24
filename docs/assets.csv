@@ -3506,3 +3506,48 @@ art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Ma
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
 art/textures/jazz_carpet/color.jpg,"The club's carpet, drawn by tools/jazz_club/carpet.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/cloth_calico.png,"A printed cloth, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/cloth_dots.png,"A printed cloth, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/cloth_gingham.png,"A printed cloth, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/cloth_stripe.png,"A printed cloth, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/cloth_ticking.png,"A printed cloth, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/cloth_tweed.png,"A printed cloth, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/dust.png,"A puff of dust, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/pattern_0.jpg,"A page of Butterick Fashions, March 1928; cropped and resized by tools/jazz_club/front_pictures.py",https://archive.org/details/butterick-fashions-march-1928,Butterick Publishing Co.,"Public domain (US, published 1928)"
+art/textures/jazz_front/pattern_1.jpg,"A page of Butterick Fashions, March 1928; cropped and resized by tools/jazz_club/front_pictures.py",https://archive.org/details/butterick-fashions-march-1928,Butterick Publishing Co.,"Public domain (US, published 1928)"
+art/textures/jazz_front/pattern_2.jpg,"A page of Butterick Fashions, March 1928; cropped and resized by tools/jazz_club/front_pictures.py",https://archive.org/details/butterick-fashions-march-1928,Butterick Publishing Co.,"Public domain (US, published 1928)"
+art/textures/jazz_front/pattern_3.jpg,"A page of Butterick Fashions, March 1928; cropped and resized by tools/jazz_club/front_pictures.py",https://archive.org/details/butterick-fashions-march-1928,Butterick Publishing Co.,"Public domain (US, published 1928)"
+art/textures/jazz_front/pattern_4.jpg,"A page of Butterick Fashions, March 1928; cropped and resized by tools/jazz_club/front_pictures.py",https://archive.org/details/butterick-fashions-march-1928,Butterick Publishing Co.,"Public domain (US, published 1928)"
+art/textures/jazz_front/pattern_5.jpg,"A page of Butterick Fashions, March 1928; cropped and resized by tools/jazz_club/front_pictures.py",https://archive.org/details/butterick-fashions-march-1928,Butterick Publishing Co.,"Public domain (US, published 1928)"
+art/textures/jazz_front/pattern_6.jpg,"A page of Butterick Fashions, March 1928; cropped and resized by tools/jazz_club/front_pictures.py",https://archive.org/details/butterick-fashions-march-1928,Butterick Publishing Co.,"Public domain (US, published 1928)"
+art/textures/jazz_front/pattern_7.jpg,"A page of Butterick Fashions, March 1928; cropped and resized by tools/jazz_club/front_pictures.py",https://archive.org/details/butterick-fashions-march-1928,Butterick Publishing Co.,"Public domain (US, published 1928)"
+art/textures/jazz_front/photo_doorman.jpg,Photograph of Gilbert J. Pinkus at the Three Deuces; cropped and resized by tools/jazz_club/front_pictures.py,https://www.loc.gov/item/2023868611/,William P. Gottlieb,"Public domain since 2010 (William P. Gottlieb Collection, Library of Congress)"
+art/textures/jazz_front/photo_street.jpg,"Photograph of 52nd Street, New York, July 1948; cropped and resized by tools/jazz_club/front_pictures.py",https://www.loc.gov/item/2023868607/,William P. Gottlieb,"Public domain since 2010 (William P. Gottlieb Collection, Library of Congress)"
+art/textures/jazz_front/poster_sewing.jpg,WPA poster: Sewing; cropped and resized by tools/jazz_club/front_pictures.py,https://www.loc.gov/item/98518938/,"Federal Art Project, WPA",No known restrictions on publication (Library of Congress)
+art/textures/jazz_front/poster_swing.jpg,"WPA poster: Swing Parade, 1937; cropped and resized by tools/jazz_club/front_pictures.py",https://www.loc.gov/item/98507614/,"Federal Art Project, WPA",No known restrictions on publication (Library of Congress)
+art/textures/jazz_front/poster_unusual.jpg,WPA poster: W.P.A. concerts of unusual music; cropped and resized by tools/jazz_club/front_pictures.py,https://www.loc.gov/item/98514344/,"Federal Art Project, WPA",No known restrictions on publication (Library of Congress)
+art/textures/jazz_front/poster_victory.jpg,WPA poster: Sew for Victory; cropped and resized by tools/jazz_club/front_pictures.py,https://www.loc.gov/item/98516630/,"Federal Art Project, WPA",No known restrictions on publication (Library of Congress)
+art/textures/jazz_front/quilt.jpg,"The Society's quilt, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/sampler.jpg,"A sampler, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/textures/jazz_front/street.jpg,"The street painted behind the shop's door, drawn by tools/jazz_club/front_pictures.py",Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_bolts.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_carrier.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_clink.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_fold.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_hatch.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_knob.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_knock.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_paper.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_pull.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_shelves.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_snip.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_spin.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_steel_shut.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_string.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_sweep.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_tag.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_tip.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/jazz_front_wind.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_front_treadle.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_jazz_front_wall.ogg,Made by tools/audio/jazz_front.py,Made for Skyrise,Skyrise,Own work
+art/voices/jazz_front/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
