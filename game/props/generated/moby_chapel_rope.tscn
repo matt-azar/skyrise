@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e2537c9f1c395f5f1400ba0bcca24121 as 1f8e7f7fb316f7ed3b39fba61c19c47d
+
+[ext_resource type="Script" path="res://game/props/moby/chapel_bell_rope.gd" id="ext_1"]
+
+[node name="MobyChapelRope" type="StaticBody3D" unique_id=485266894]
+script = ExtResource("ext_1")

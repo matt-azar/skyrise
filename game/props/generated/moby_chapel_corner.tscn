@@ -1,0 +1,39 @@
+[gd_scene format=3]
+; built from 1721d606785e20a279cac765d84c09dd as 17c36f02897269d4de18f8e6d75b90fe
+
+[sub_resource type="StandardMaterial3D" id="paint_5db786a9c4"]
+resource_name = "#b3afa3 r0.6"
+albedo_color = Color(0.7019608, 0.6862745, 0.6392157, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(7, 185)
+material = SubResource("paint_5db786a9c4")
+add_uv2 = true
+size = Vector3(0.17, 8.9, 0.17)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(8, 12)
+material = SubResource("paint_5db786a9c4")
+add_uv2 = true
+size = Vector3(0.21, 0.22, 0.21)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(7, 8)
+material = SubResource("paint_5db786a9c4")
+add_uv2 = true
+size = Vector3(0.19999999, 0.03, 0.19999999)
+
+[node name="MobyChapelCorner" type="StaticBody3D" unique_id=1735208033]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.45, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, 0)
+mesh = SubResource("box_3")

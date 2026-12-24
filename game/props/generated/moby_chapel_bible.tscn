@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 88b92de5f24557130d7755492badeaa1 as a98b09542df1ae293d0b1a91f21c10fb
+
+[ext_resource type="Script" path="res://game/props/moby/chapel_bible.gd" id="ext_1"]
+
+[node name="MobyChapelBible" type="StaticBody3D" unique_id=962216694]
+script = ExtResource("ext_1")
