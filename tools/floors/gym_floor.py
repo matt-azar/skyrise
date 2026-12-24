@@ -67,7 +67,7 @@ walls = [
     wall("studio_east", [8, -15], [8, -5], PLAIN, [door("way", 7.6)]),
     wall("lobby_east", [8, 1.3], [8, 15], PLAIN, [gap("way", 1.6, 1.5, 2.4)]),
     wall("pump_wall", [8, 4.2], [10.4, 4.2], PLAIN, [door("way", 1.2)]),
-    wall("pump_wall_middle", [10.4, 4.2], [18.3, 4.2], PLAIN),
+    wall("pump_wall_middle", [10.4, 4.2], [18.3, 4.2], PLAIN, height=2.4), # Up to the shallow end of the basin
     wall("pump_wall_east", [18.3, 4.2], [20, 4.2], PLAIN, [door("way", 0.85)]),
     wall("passage_end", [18.3, -12.7], [20, -12.7], "gym_tile_cobalt", [door("way", 0.85)]),
 ] + up(1,
