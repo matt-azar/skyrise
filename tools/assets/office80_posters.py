@@ -3,6 +3,8 @@
 
 Every brand, slogan and place is invented, and only the fonts in art/fonts are used.
 Run it from anywhere. It needs pillow and numpy.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import calendar
 import math

@@ -4,6 +4,8 @@
 The plates are CC0 scans from the Cleveland Museum of Art and the Art Institute
 of Chicago. The posters are ours, drawn around plants cut from the plates.
 "pictures.py FOLDER" keeps the downloads in that folder. Needs numpy and Pillow.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import io
 import sys

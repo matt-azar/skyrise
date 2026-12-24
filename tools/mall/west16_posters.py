@@ -1,4 +1,7 @@
-"""The posters, small signs, prints and backdrops of the west side of level 16. Run west16_art.py."""
+"""The posters, small signs, prints and backdrops of the west side of level 16. Run west16_art.py.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
+"""
 import math
 import random
 
