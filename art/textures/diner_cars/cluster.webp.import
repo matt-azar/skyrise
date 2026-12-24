@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce52kyenjeyv3"
-path="res://.godot/imported/cluster.webp-5cfcf1605cdb54fcf10f557f981b7290.ctex"
+path.s3tc="res://.godot/imported/cluster.webp-5cfcf1605cdb54fcf10f557f981b7290.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_cars/cluster.webp"
-dest_files=["res://.godot/imported/cluster.webp-5cfcf1605cdb54fcf10f557f981b7290.ctex"]
+dest_files=["res://.godot/imported/cluster.webp-5cfcf1605cdb54fcf10f557f981b7290.s3tc.ctex"]
 
 [params]
 

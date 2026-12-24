@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cq8vni5x7tw7y"
-path="res://.godot/imported/glow_clock.png-8d32cb85dc56615fbeba81f24c5e8469.ctex"
+path.s3tc="res://.godot/imported/glow_clock.png-8d32cb85dc56615fbeba81f24c5e8469.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_signs/glow_clock.png"
-dest_files=["res://.godot/imported/glow_clock.png-8d32cb85dc56615fbeba81f24c5e8469.ctex"]
+dest_files=["res://.godot/imported/glow_clock.png-8d32cb85dc56615fbeba81f24c5e8469.s3tc.ctex"]
 
 [params]
 

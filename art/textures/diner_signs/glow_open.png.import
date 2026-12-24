@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btryjt6jiv8ir"
-path="res://.godot/imported/glow_open.png-238c994dad6be4f9b4bc23d4d7d1bf47.ctex"
+path.s3tc="res://.godot/imported/glow_open.png-238c994dad6be4f9b4bc23d4d7d1bf47.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_signs/glow_open.png"
-dest_files=["res://.godot/imported/glow_open.png-238c994dad6be4f9b4bc23d4d7d1bf47.ctex"]
+dest_files=["res://.godot/imported/glow_open.png-238c994dad6be4f9b4bc23d4d7d1bf47.s3tc.ctex"]
 
 [params]
 

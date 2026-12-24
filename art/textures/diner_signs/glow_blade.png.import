@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1mcka7mgyaj0"
-path="res://.godot/imported/glow_blade.png-b5379ed364db262d123667b17d430229.ctex"
+path.s3tc="res://.godot/imported/glow_blade.png-b5379ed364db262d123667b17d430229.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_signs/glow_blade.png"
-dest_files=["res://.godot/imported/glow_blade.png-b5379ed364db262d123667b17d430229.ctex"]
+dest_files=["res://.godot/imported/glow_blade.png-b5379ed364db262d123667b17d430229.s3tc.ctex"]
 
 [params]
 

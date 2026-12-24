@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djue0nnu6bxn7"
-path="res://.godot/imported/tin_normal.png-46584073cfcb97d13cc14050762292b6.ctex"
+path.s3tc="res://.godot/imported/tin_normal.png-46584073cfcb97d13cc14050762292b6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_signs/tin_normal.png"
-dest_files=["res://.godot/imported/tin_normal.png-46584073cfcb97d13cc14050762292b6.ctex"]
+dest_files=["res://.godot/imported/tin_normal.png-46584073cfcb97d13cc14050762292b6.s3tc.ctex"]
 
 [params]
 

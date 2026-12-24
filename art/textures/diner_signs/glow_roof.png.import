@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwk5e1li7efli"
-path="res://.godot/imported/glow_roof.png-193f0e4600e184dc6b9f8eb7a39f1346.ctex"
+path.s3tc="res://.godot/imported/glow_roof.png-193f0e4600e184dc6b9f8eb7a39f1346.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_signs/glow_roof.png"
-dest_files=["res://.godot/imported/glow_roof.png-193f0e4600e184dc6b9f8eb7a39f1346.ctex"]
+dest_files=["res://.godot/imported/glow_roof.png-193f0e4600e184dc6b9f8eb7a39f1346.s3tc.ctex"]
 
 [params]
 

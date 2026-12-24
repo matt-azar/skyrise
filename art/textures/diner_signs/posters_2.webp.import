@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://08amaghuk81g"
-path="res://.godot/imported/posters_2.webp-8c6d2ec0525bf6da276dfdcf6b338066.ctex"
+path.s3tc="res://.godot/imported/posters_2.webp-8c6d2ec0525bf6da276dfdcf6b338066.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_signs/posters_2.webp"
-dest_files=["res://.godot/imported/posters_2.webp-8c6d2ec0525bf6da276dfdcf6b338066.ctex"]
+dest_files=["res://.godot/imported/posters_2.webp-8c6d2ec0525bf6da276dfdcf6b338066.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwhrk8jmnxpqn"
-path="res://.godot/imported/glow_comet.png-6de5122ded72f6bf175f8fa0913a47ea.ctex"
+path.s3tc="res://.godot/imported/glow_comet.png-6de5122ded72f6bf175f8fa0913a47ea.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_signs/glow_comet.png"
-dest_files=["res://.godot/imported/glow_comet.png-6de5122ded72f6bf175f8fa0913a47ea.ctex"]
+dest_files=["res://.godot/imported/glow_comet.png-6de5122ded72f6bf175f8fa0913a47ea.s3tc.ctex"]
 
 [params]
 

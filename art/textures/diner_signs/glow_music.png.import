@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bstsh8cj7lpws"
-path="res://.godot/imported/glow_music.png-d3bee1ecd4ea6f456cf2482852610237.ctex"
+path.s3tc="res://.godot/imported/glow_music.png-d3bee1ecd4ea6f456cf2482852610237.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_signs/glow_music.png"
-dest_files=["res://.godot/imported/glow_music.png-d3bee1ecd4ea6f456cf2482852610237.ctex"]
+dest_files=["res://.godot/imported/glow_music.png-d3bee1ecd4ea6f456cf2482852610237.s3tc.ctex"]
 
 [params]
 

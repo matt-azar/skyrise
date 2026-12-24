@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://t0obgrbpfg1k"
-path="res://.godot/imported/tile_floor.png-fa15459884b2034f0d100cdaf06b009e.ctex"
+path.s3tc="res://.godot/imported/tile_floor.png-fa15459884b2034f0d100cdaf06b009e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/diner_signs/tile_floor.png"
-dest_files=["res://.godot/imported/tile_floor.png-fa15459884b2034f0d100cdaf06b009e.ctex"]
+dest_files=["res://.godot/imported/tile_floor.png-fa15459884b2034f0d100cdaf06b009e.s3tc.ctex"]
 
 [params]
 
