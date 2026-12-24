@@ -1853,9 +1853,6 @@ def office80_chalk():
     return mix(0.22, (0, decay(band(noise(0.05), 900, 5000), 0.012), 0.8), (0.015, shape(band(noise(0.15), 2500, 8000), 0.02, 0.05), 0.35))
 
 
-SHORT = 0.7
-QUIET = {"loop_office80_mainframe": 0.45, "loop_office80_tape_voices": 0.5, "loop_office80_tape_music": 0.5, "loop_office80_disk": 0.5, "loop_muzak": 0.5, "loop_freezer": 0.4}
-QUIET = {"loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_muzak": 0.5, "loop_freezer": 0.4, "loop_greenhouse_whistle": 0.35, "greenhouse_phone": 0.5}
 
 
 def pop():
@@ -1959,7 +1956,8 @@ def aquarium_shutter():
 SHORT = 0.7
 QUIET = {"loop_muzak": 0.5, "loop_freezer": 0.4, "aquarium_suckers": 0.35, "aquarium_jar_twist": 0.35,
          "loop_aquarium_jelly": 0.5, "loop_aquarium_hum": 0.4, "loop_aquarium_squeak": 0.4,
-         "loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_greenhouse_whistle": 0.35, "greenhouse_phone": 0.5}
+         "loop_greenhouse_rake": 0.45, "loop_greenhouse_tiny_rain": 0.3, "loop_greenhouse_whistle": 0.35, "greenhouse_phone": 0.5,
+         "loop_office80_mainframe": 0.45, "loop_office80_tape_voices": 0.5, "loop_office80_tape_music": 0.5, "loop_office80_disk": 0.5}
 
 
 def main():
