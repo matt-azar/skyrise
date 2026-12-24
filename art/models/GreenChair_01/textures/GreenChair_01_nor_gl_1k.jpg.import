@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dflnu2udpgooe"
-path="res://.godot/imported/GreenChair_01_nor_gl_1k.jpg-a2cc58a34bf1075ea909a42ecc24cfe0.ctex"
+path.s3tc="res://.godot/imported/GreenChair_01_nor_gl_1k.jpg-a2cc58a34bf1075ea909a42ecc24cfe0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/GreenChair_01/textures/GreenChair_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/GreenChair_01_nor_gl_1k.jpg-a2cc58a34bf1075ea909a42ecc24cfe0.ctex"]
+dest_files=["res://.godot/imported/GreenChair_01_nor_gl_1k.jpg-a2cc58a34bf1075ea909a42ecc24cfe0.s3tc.ctex"]
 
 [params]
 

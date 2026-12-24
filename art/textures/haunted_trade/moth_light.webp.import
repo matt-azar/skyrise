@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://t7t0x3d8pcgp"
-path="res://.godot/imported/moth_light.webp-35889f061676fb5a3034275460975b68.ctex"
+path.s3tc="res://.godot/imported/moth_light.webp-35889f061676fb5a3034275460975b68.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_trade/moth_light.webp"
-dest_files=["res://.godot/imported/moth_light.webp-35889f061676fb5a3034275460975b68.ctex"]
+dest_files=["res://.godot/imported/moth_light.webp-35889f061676fb5a3034275460975b68.s3tc.ctex"]
 
 [params]
 

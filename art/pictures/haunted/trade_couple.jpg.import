@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dptl2ey7owvms"
-path="res://.godot/imported/trade_couple.jpg-726cc8860dfe7168b9c7eb0d39834dbb.ctex"
+path.s3tc="res://.godot/imported/trade_couple.jpg-726cc8860dfe7168b9c7eb0d39834dbb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/trade_couple.jpg"
-dest_files=["res://.godot/imported/trade_couple.jpg-726cc8860dfe7168b9c7eb0d39834dbb.ctex"]
+dest_files=["res://.godot/imported/trade_couple.jpg-726cc8860dfe7168b9c7eb0d39834dbb.s3tc.ctex"]
 
 [params]
 

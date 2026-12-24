@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6fy3umi17kfb"
-path="res://.godot/imported/moth.webp-f5f9b9a6dc96dbef4bdef5bd2ee6b2b6.ctex"
+path.s3tc="res://.godot/imported/moth.webp-f5f9b9a6dc96dbef4bdef5bd2ee6b2b6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_trade/moth.webp"
-dest_files=["res://.godot/imported/moth.webp-f5f9b9a6dc96dbef4bdef5bd2ee6b2b6.ctex"]
+dest_files=["res://.godot/imported/moth.webp-f5f9b9a6dc96dbef4bdef5bd2ee6b2b6.s3tc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8escmas20cqr"
-path="res://.godot/imported/normal.jpg-4d81d4416aefe04902c910cc2e6f4dfa.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-4d81d4416aefe04902c910cc2e6f4dfa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/haunted_tile/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-4d81d4416aefe04902c910cc2e6f4dfa.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-4d81d4416aefe04902c910cc2e6f4dfa.s3tc.ctex"]
 
 [params]
 

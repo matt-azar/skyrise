@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://e8mv3p3f8ccs"
-path="res://.godot/imported/trade_horse.jpg-da1e9028b3621d099669168751090b4d.ctex"
+path.s3tc="res://.godot/imported/trade_horse.jpg-da1e9028b3621d099669168751090b4d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/trade_horse.jpg"
-dest_files=["res://.godot/imported/trade_horse.jpg-da1e9028b3621d099669168751090b4d.ctex"]
+dest_files=["res://.godot/imported/trade_horse.jpg-da1e9028b3621d099669168751090b4d.s3tc.ctex"]
 
 [params]
 

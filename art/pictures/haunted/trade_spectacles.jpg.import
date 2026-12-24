@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ows1184h50xw"
-path="res://.godot/imported/trade_spectacles.jpg-dd188449b576deddfbf328263afadd6d.ctex"
+path.s3tc="res://.godot/imported/trade_spectacles.jpg-dd188449b576deddfbf328263afadd6d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/trade_spectacles.jpg"
-dest_files=["res://.godot/imported/trade_spectacles.jpg-dd188449b576deddfbf328263afadd6d.ctex"]
+dest_files=["res://.godot/imported/trade_spectacles.jpg-dd188449b576deddfbf328263afadd6d.s3tc.ctex"]
 
 [params]
 

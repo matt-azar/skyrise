@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djvqkj5kkj4tu"
-path="res://.godot/imported/dining_chair_02_diff_1k.jpg-b7c18830b6cc478a8259451b5eb27aed.ctex"
+path.s3tc="res://.godot/imported/dining_chair_02_diff_1k.jpg-b7c18830b6cc478a8259451b5eb27aed.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/dining_chair_02/textures/dining_chair_02_diff_1k.jpg"
-dest_files=["res://.godot/imported/dining_chair_02_diff_1k.jpg-b7c18830b6cc478a8259451b5eb27aed.ctex"]
+dest_files=["res://.godot/imported/dining_chair_02_diff_1k.jpg-b7c18830b6cc478a8259451b5eb27aed.s3tc.ctex"]
 
 [params]
 

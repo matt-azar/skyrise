@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnye2ocx2dumw"
-path="res://.godot/imported/trade_churchyard.jpg-1a1901fc410fcaf191eb58bb4d8cab29.ctex"
+path.s3tc="res://.godot/imported/trade_churchyard.jpg-1a1901fc410fcaf191eb58bb4d8cab29.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/trade_churchyard.jpg"
-dest_files=["res://.godot/imported/trade_churchyard.jpg-1a1901fc410fcaf191eb58bb4d8cab29.ctex"]
+dest_files=["res://.godot/imported/trade_churchyard.jpg-1a1901fc410fcaf191eb58bb4d8cab29.s3tc.ctex"]
 
 [params]
 

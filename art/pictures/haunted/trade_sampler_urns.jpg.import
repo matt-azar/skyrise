@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgda03tb3685s"
-path="res://.godot/imported/trade_sampler_urns.jpg-6a068a40a80e0aac368648b222a0ab91.ctex"
+path.s3tc="res://.godot/imported/trade_sampler_urns.jpg-6a068a40a80e0aac368648b222a0ab91.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/haunted/trade_sampler_urns.jpg"
-dest_files=["res://.godot/imported/trade_sampler_urns.jpg-6a068a40a80e0aac368648b222a0ab91.ctex"]
+dest_files=["res://.godot/imported/trade_sampler_urns.jpg-6a068a40a80e0aac368648b222a0ab91.s3tc.ctex"]
 
 [params]
 
