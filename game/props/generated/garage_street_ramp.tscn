@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/garage_deck.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(190, 123)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(11.203099, 0.25, 7.3999996)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(11.203099, 0.25, 7.3999996)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(97, 113)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2, 1.65, 7.3999996)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(2, 1.65, 7.3999996)
+
+[node name="GarageStreetRamp" type="StaticBody3D" unique_id=318380098]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(0.98893636, -0.14834045, 0, 0.14834045, 0.98893636, 0, 0, 0, 1, 0, 0.6986, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(0.98893636, -0.14834045, 0, 0.14834045, 0.98893636, 0, 0, 0, 1, 0, 0.6986, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.825, 0)
+mesh = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.825, 0)
+shape = SubResource("box_4")

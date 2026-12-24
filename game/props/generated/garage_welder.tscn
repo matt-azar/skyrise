@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/portable_welding_cart/portable_welding_cart.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.8, 1.4, 0.6)
+
+[node name="GarageWelder" type="StaticBody3D" unique_id=1248928126]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.05)
+shape = SubResource("box_1")
+
+[node name="PortableWeldingCart1" parent="." unique_id=756621952 instance=ExtResource("ext_1")]

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/garage/poster_tires.webp" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="look"]
+albedo_texture = ExtResource("1")
+roughness = 0.6
+
+[sub_resource type="QuadMesh" id="sheet"]
+material = SubResource("look")
+size = Vector2(0.64, 0.92)
+
+[node name="PosterTires" type="MeshInstance3D"]
+gi_mode = 2
+mesh = SubResource("sheet")

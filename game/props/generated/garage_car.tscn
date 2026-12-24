@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/garage/car.gd" id="ext_1"]
+
+[node name="GarageCar" type="StaticBody3D" unique_id=2017943537]
+script = ExtResource("ext_1")

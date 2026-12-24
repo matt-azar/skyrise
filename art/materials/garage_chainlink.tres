@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/garage/chainlink.png" id="1"]
+
+[resource]
+resource_name = "garage_chainlink"
+transparency = 2
+alpha_scissor_threshold = 0.35
+alpha_antialiasing_mode = 1
+cull_mode = 2
+albedo_color = Color(0.5, 0.52, 0.5, 1)
+albedo_texture = ExtResource("1")
+metallic = 0.6
+roughness = 0.5
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 20.0
+uv1_world_triplanar = true

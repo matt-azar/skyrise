@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://game/props/basement/garage/calendar.tscn" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(7, 9)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.29999998, 0.01, 0.01)
+
+[node name="GarageCalendar" type="StaticBody3D" unique_id=38321589]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42499998, 0.006)
+mesh = SubResource("box_1")
+
+[node name="Calendar" parent="." unique_id=1439122748 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0.008)

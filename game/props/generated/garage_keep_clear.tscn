@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/garage/keep_clear.gd" id="ext_1"]
+
+[node name="GarageKeepClear" type="StaticBody3D" unique_id=471251495]
+script = ExtResource("ext_1")
