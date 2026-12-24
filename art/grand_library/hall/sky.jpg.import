@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dd185i5t080a6"
-path="res://.godot/imported/sky.jpg-0cf43c08b7dc3b58dd9b0174903d40c5.ctex"
+path.s3tc="res://.godot/imported/sky.jpg-0cf43c08b7dc3b58dd9b0174903d40c5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/hall/sky.jpg"
-dest_files=["res://.godot/imported/sky.jpg-0cf43c08b7dc3b58dd9b0174903d40c5.ctex"]
+dest_files=["res://.godot/imported/sky.jpg-0cf43c08b7dc3b58dd9b0174903d40c5.s3tc.ctex"]
 
 [params]
 

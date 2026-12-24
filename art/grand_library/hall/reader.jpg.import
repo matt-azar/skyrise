@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddw2r7ei2nnw5"
-path="res://.godot/imported/reader.jpg-e81f26788397fbdd07dc0c322bd9f14b.ctex"
+path.s3tc="res://.godot/imported/reader.jpg-e81f26788397fbdd07dc0c322bd9f14b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/hall/reader.jpg"
-dest_files=["res://.godot/imported/reader.jpg-e81f26788397fbdd07dc0c322bd9f14b.ctex"]
+dest_files=["res://.godot/imported/reader.jpg-e81f26788397fbdd07dc0c322bd9f14b.s3tc.ctex"]
 
 [params]
 

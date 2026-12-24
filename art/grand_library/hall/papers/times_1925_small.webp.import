@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqlyuwlkqkm62"
-path="res://.godot/imported/times_1925_small.webp-ac0370a68e1fe38c0b05ecd0038adc3f.ctex"
+path.s3tc="res://.godot/imported/times_1925_small.webp-ac0370a68e1fe38c0b05ecd0038adc3f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/hall/papers/times_1925_small.webp"
-dest_files=["res://.godot/imported/times_1925_small.webp-ac0370a68e1fe38c0b05ecd0038adc3f.ctex"]
+dest_files=["res://.godot/imported/times_1925_small.webp-ac0370a68e1fe38c0b05ecd0038adc3f.s3tc.ctex"]
 
 [params]
 
