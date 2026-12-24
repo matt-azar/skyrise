@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 50cf45a145928dc0f2d8b4e859fdd865 as df35d15409336f776ad22bb527bb2446
 
 [ext_resource type="Material" path="res://art/materials/hotel_kitchen_tile.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_marble_white.tres" id="ext_2"]

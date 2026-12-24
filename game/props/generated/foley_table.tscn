@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b8551b7eb0711e8a17c2350796c0a89f as 69e3b7cab65d56d6ffc6ab79c4e4dfd8
 
 [ext_resource type="Material" path="res://art/materials/fabric.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_2"]

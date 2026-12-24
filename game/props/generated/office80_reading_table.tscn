@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 98f65add42ec50ad487c209dc5c11004 as 063df41b09fd96b3500ea2cd9fa3dc91
 
 [ext_resource type="Material" path="res://art/materials/office80_oak.tres" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from bb25fbe7b547608ca2dd26aa8700611f as a050cfab32905482f1d406fa1d97c89a
 
 [ext_resource type="Script" path="res://game/props/tv_studio/quiz/quiz_climbs.gd" id="ext_1"]
 

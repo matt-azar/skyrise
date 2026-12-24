@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from c7e364a834702e8b08f3e2aeeb2cf2e3 as 4db4efd0b40e9c28d759e7f8255e6b8a
 
 [ext_resource type="Script" path="res://game/props/office80/file_box.gd" id="ext_1"]
 

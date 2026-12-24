@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4a8de2ccafce23ced34b1f2fde6e972d as 3c264dc332033f78666ad3507e676e88
 
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

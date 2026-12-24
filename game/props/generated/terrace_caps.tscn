@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 628233a6077992b823cb0905925ecd8c as e9abf068841ae6cc0629fdb5faad950f
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/terrace_wind.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 28646b053bf86bb89b05aa9cd4924c3c as 7355ec95c4203cb163c1852ef579f337
 
 [ext_resource type="Material" path="res://art/materials/lamp_glow.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/neon_violet.tres" id="ext_2"]

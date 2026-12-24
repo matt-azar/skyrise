@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 54e4391aa8dfd212537c6e3455a9010c as 3a35878f05444b902d723a197186caca
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/dock/wind_fan.gd" id="ext_2"]

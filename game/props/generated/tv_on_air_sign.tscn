@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 82b59531a085e8e96b7797663d849c93 as 773c117f1bb637083dd5573cd385f0cf
 
 [ext_resource type="Script" path="res://game/props/tv_studio/control/on_air_sign.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4f8c8fc9f12e72aa003c95b99c41fb51 as c6aceae40c119a526976dff5108431cd
 
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mezzanine/tea_urn.gd" id="ext_2"]

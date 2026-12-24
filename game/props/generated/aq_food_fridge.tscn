@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 52fef8b9ae46aaa800eb34c13a6c6a72 as c69f09e4610a10fe4af73f6998088da0
 
 [ext_resource type="Material" path="res://art/materials/steel.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/aquarium/keepers_fridge.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f0d23a66451ac1f5ca2e80733d1181a4 as 5cbdf38c63084a210ba22bc77a0c4643
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/listening_lamp.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4879cc379eb8fe9863b45c8e163551c5 as 1961e01facfff469fae6d92955cf39d3
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/studio_a/floor_desk.gd" id="ext_2"]

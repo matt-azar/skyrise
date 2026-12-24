@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 440e625fd8ac7b57ce2c9e925de1f0f3 as b72676a30c4836b1b1c302deaef3ff57
 
 [ext_resource type="Script" path="res://game/props/tv_studio/foley/foley_prop.gd" id="ext_1"]
 

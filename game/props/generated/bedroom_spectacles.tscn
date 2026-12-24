@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from de521538b5c3943712a2ae406d60658f as be61ff2e5dd892b7d63c54055241f6d5
 
 [ext_resource type="PackedScene" path="res://art/models/round_spectacles/round_spectacles.gltf" id="ext_1"]
 

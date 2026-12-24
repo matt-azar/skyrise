@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e20e8d78dd2562008e94354c2e4dae43 as ad735fa0293ba0ec754fd38662f0b109
 
 [ext_resource type="Script" path="res://game/props/tv_studio/news/drawers.gd" id="ext_1"]
 

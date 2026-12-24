@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from de702e0fa7b5ae4df2bf33e503b68eb0 as 00b5f9c235b61ec6872665ccc99b618a
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 

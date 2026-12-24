@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 662c4c2baec55252b9c7b971b82e2b53 as 2df89feba50dbb291c862e6461c27165
 
 [ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

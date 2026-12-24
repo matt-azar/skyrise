@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 2cfee585cb7f46378d7211ea2e0703f2 as f75d17c5323663e7a7414c37944ec13c
 
 [ext_resource type="Script" path="res://game/props/tv_studio/studio_a/carry.gd" id="ext_1"]
 

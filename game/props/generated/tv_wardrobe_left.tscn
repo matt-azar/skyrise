@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from d7429e7aec4f78ae54db7b242ae1701b as e11ed3738011f4dbdd256fa5715f41c0
 
 [ext_resource type="Script" path="res://game/props/tv_studio/dressing/wardrobe_door.gd" id="ext_1"]
 

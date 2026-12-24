@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e2dfb268ea8ed06ec371e5571409d757 as 118a9598a5902fd41a07ad54f1c051cb
 
 [ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/penthouse/terrace_citrus.gd" id="ext_2"]

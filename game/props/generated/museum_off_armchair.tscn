@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 1150546ccdeb2217d8dfc706b6052dcc as 4f3f0923d85a6bb138439c18f175ee53
 
 [ext_resource type="PackedScene" path="res://art/models/ArmChair_01/ArmChair_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

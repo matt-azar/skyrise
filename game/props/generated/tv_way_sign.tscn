@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f0e2e9aef50f285517aa08771b549c4d as 4ab24bd25be004b3096ff0269c5de991
 
 [ext_resource type="Script" path="res://game/props/tv_studio/control/way_sign.gd" id="ext_1"]
 

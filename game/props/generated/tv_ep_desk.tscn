@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4830a3c1aacaa8e0316afef052b2f7fd as a5f2edd2c1fa32c91b4fd06d2cb8c155
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/boss_desk.gd" id="ext_1"]
 

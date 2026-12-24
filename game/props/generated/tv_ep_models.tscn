@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9402ace6421ef67af8603654e163aac2 as feac2b3bb91a0045eac30a73098936f4
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/show_models.gd" id="ext_1"]
 

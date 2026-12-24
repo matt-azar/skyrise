@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2b81fe225eb75c90ad07e5d0d3128bad as 5e4a8fe073cd05ab265c5f5e32006d99
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/storyboard.gd" id="ext_1"]
 

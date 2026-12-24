@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from c998c1abd24cded15984db713b7a3701 as 9f0c8992a46d836eeb6ac05f3569be62
 
 [ext_resource type="PackedScene" path="res://art/models/ceramic_vase_01/ceramic_vase_01.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/dressing/flowers.gd" id="ext_2"]

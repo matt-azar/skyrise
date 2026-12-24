@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 84a5812db3a45e020c9fb352e527a6e7 as 05c80d1258902cf64f8129076c6a6dff
 
 [ext_resource type="Script" path="res://game/props/lobby/visitor_badges.gd" id="ext_1"]
 

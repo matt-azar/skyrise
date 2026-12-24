@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0efd85088a8ab1f9b52a9b0af3ab4735 as 69faadcd35d760b2f05ca6cf2340f11a
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/dressing/monitor.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b4d98376078b5d5a3e9551916824f3e8 as 04187c9e8c597a707141d0b3a308e0bf
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/filmstrip_projector_8mm/filmstrip_projector_8mm.gltf" id="ext_2"]

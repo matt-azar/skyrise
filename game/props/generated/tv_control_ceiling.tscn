@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9a196d69975c31b6386f59817595ee97 as d5ed690ccc1b424ac5f7bf1e2759dd53
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/control/control_ceiling.gd" id="ext_2"]

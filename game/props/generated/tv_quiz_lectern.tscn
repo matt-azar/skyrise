@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 584e7154305af57552f5ee79fe0ba8cb as e6e9ffde5e1216875b446e4a12737004
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/quiz/quiz_lectern.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ff6faa825691dd585f94af3369d887af as 0525e2e8ad299b192296cf3fc4c459c1
 
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_2"]

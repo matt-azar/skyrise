@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1ec1db757b1cea086739585040c2446c as fc593729c1c576907ef1e1757766601f
 
 [ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from addaa83566d70ec04d7ec0a135896505 as c41c677ad47d18682cfcd8876c62eaed
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_2"]

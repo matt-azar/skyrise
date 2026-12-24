@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 9745297cf96aaa64e8f461a272314158 as 631ce0b94f97b621fbac1ba02a9266b2
 
 [ext_resource type="Script" path="res://game/props/tv_studio/attic/coat_names.gd" id="ext_1"]
 

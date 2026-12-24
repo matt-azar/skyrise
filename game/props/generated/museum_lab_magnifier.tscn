@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 61e12830615834fb4d8fd2895d91106e as 9149ce7b2546cfd36516b1d31b34ef6e
 
 [ext_resource type="Script" path="res://game/props/museum/lab/magnifier.gd" id="ext_1"]
 

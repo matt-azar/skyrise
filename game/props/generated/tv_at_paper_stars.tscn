@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from dc395172553fd5a2da73c4a99f0aca6e as c77d9db84eada404e9afc19617146e3d
 
 [ext_resource type="Script" path="res://game/props/tv_studio/attic/paper_star.gd" id="ext_1"]
 

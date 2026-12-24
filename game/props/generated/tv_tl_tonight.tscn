@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3f327778b5954631adaadba0155dbae0 as e4afa79cb160768c5dea73f5ee4dec7a
 
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/tape_shelf.gd" id="ext_1"]
 

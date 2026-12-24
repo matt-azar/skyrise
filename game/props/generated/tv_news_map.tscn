@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 900c33c66f9b4e8535fc67a56f6fd567 as 2f1737611db77e2927c85e55db8bb48a
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/news/wall_map.gd" id="ext_2"]

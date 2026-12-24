@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a5bde5de2f2eac05667d97f07481faba as 5e83a5fb0a94872fcf42ebd40f202c44
 
 [ext_resource type="Script" path="res://game/props/tv_studio/green/poster.gd" id="ext_1"]
 

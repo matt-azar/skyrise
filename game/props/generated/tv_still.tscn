@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 33f90dd5edaadfd2c70477c40a6c2fb9 as c99f8df1041eb6bb9e1e5cc52d9daea5
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/control/still.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0c8fc61c611fcc7317dcf4cb06964f9f as 2a7d3baa1ef584ef1bedcdf8690c8dc5
 
 [ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/news/trophy_case.gd" id="ext_2"]

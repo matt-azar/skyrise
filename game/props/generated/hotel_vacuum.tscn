@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 0862a9a2288d546dab0235005115f76a as a32687ed89c631e299f72cc39a23f467
 
 [ext_resource type="Script" path="res://game/props/hotel/vacuum.gd" id="ext_1"]
 

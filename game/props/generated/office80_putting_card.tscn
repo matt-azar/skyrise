@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a7d0d14f8aed6b5c9b1f93f3d9ad78c9 as 459f4c3cce7cadf2f40babd209a26d7c
 
 [ext_resource type="Material" path="res://art/materials/office80_walnut.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/putting_card.gd" id="ext_2"]

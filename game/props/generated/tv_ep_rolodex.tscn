@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 25d9b6cff6c720d4a42d2e5ecc0db99c as 556f1f1072c8acdfdff788b26d90a161
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/tv_studio/tapes/rolodex.gd" id="ext_2"]

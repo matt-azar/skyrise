@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 11fbbc492e228de52e5b94ee07d73cba as 15611277604f2ebd2538bfba6ed19cad
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/office80/candy_scale.gd" id="ext_2"]
