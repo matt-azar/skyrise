@@ -1,0 +1,78 @@
+{
+	"cart_union": {
+		"name": "note on the mail cart",
+		"style": "note",
+		"size": [0.12, 0.12],
+		"pages": [[{"hand": "Skip 27 today.\nThey said they already got theirs.\nThey were very polite about it.\n\n- Lou, mailroom"}]]
+	},
+	"cart_returned": {
+		"name": "returned envelope",
+		"style": "typed",
+		"size": [0.22, 0.11],
+		"paper": "e8dcc0",
+		"pages": [[{"small": "VESPER MUTUAL ASSURANCE CO., RECORDS DIVISION"}, {"gap": 30}, {"text": "The Policyholder\nLast Known Address", "center": true}, {"stamp": "RETURN TO SENDER. SENDER IS HOME.", "points": 34}]]
+	},
+	"cart_route": {
+		"name": "mail route sheet",
+		"style": "typed",
+		"size": [0.18, 0.22],
+		"pages": [[{"title": "MAIL ROUTE"}, {"line": 1}, {"columns": [["9:10", "Reception"], ["9:20", "Typing Pool"], ["9:35", "Claims"], ["9:50", "Mr. Brandt (knock)"], ["10:05", "Computer Room"], ["10:20", "Ivy"], ["10:20", "Archive"]]}, {"gap": 12}, {"hand": "Two stops at 10:20. Still makes it on time. How?"}]]
+	},
+	"talley": {
+		"name": "letter for G. Talley",
+		"style": "letter",
+		"size": [0.2, 0.24],
+		"pages": [[{"text": "October 14, 1986\n\nDear Mr. Talley,"}, {"text": "Thank you for settling my claim. I am writing to report that the house you paid for has come back."}, {"text": "It is on the same lot. The clocks are right. My late husband is in the kitchen and would like to know what the deductible is."}, {"text": "Please advise.\n\nMrs. E. Lindqvist"}]]
+	},
+	"quill": {
+		"name": "note for D. Quill",
+		"style": "note",
+		"size": [0.13, 0.13],
+		"pages": [[{"hand": "Dolores,\nThe new girl did all of Friday's letters on Thursday.\nThe replies are here too.\n\n- Peg"}]]
+	},
+	"brandt": {
+		"name": "letter for H. Brandt",
+		"style": "plain",
+		"size": [0.2, 0.22],
+		"accent": "2f6a46",
+		"pages": [[{"title": "Fernlow Country Club"}, {"line": 1}, {"text": "Dear Mr. Brandt,"}, {"text": "Our starter reports that you teed off Friday at 5:06 PM and have not yet reached the first green."}, {"text": "Your party has let nine groups play through. Kindly pick up your ball. It has begun to take root."}]]
+	},
+	"okafor": {
+		"name": "memo for I. Okafor",
+		"style": "typed",
+		"size": [0.18, 0.2],
+		"pages": [[{"title": "BUILDING SERVICES"}, {"line": 1}, {"text": "You asked who runs the night cooling. Nobody runs it."}, {"text": "You asked what the second badge at the door was. It was yours, going in, at 11:00. And at 11:02."}]]
+	},
+	"pruitt": {
+		"name": "letter for W. Pruitt",
+		"style": "letter",
+		"size": [0.2, 0.22],
+		"pages": [[{"text": "Dear Mr. Pruitt,"}, {"text": "In view of thirty-one years, the Company is pleased to offer you retirement, effective Friday, October 17."}, {"text": "A replacement has been found. She says she knows where everything is."}, {"text": "Personnel"}, {"hand": "No thank you. W.P."}]]
+	},
+	"sloan": {
+		"name": "postcard for M. Sloan",
+		"style": "letter",
+		"size": [0.15, 0.105],
+		"pages": [[{"hand": "Marjorie, the weather is lovely and there is nobody here. You were right to stay on the line. See you Friday."}, {"small": "No stamp. No picture on the other side."}]]
+	},
+	"ivy": {
+		"name": "time card",
+		"style": "typed",
+		"size": [0.09, 0.2],
+		"paper": "eadfb8",
+		"pages": [[{"title": "IVY"}, {"line": 1}, {"columns": [["", "IN", "OUT"], ["M", "7:58", ""], ["T", "7:57", ""], ["W", "7:56", ""], ["T", "7:55", ""], ["F", "7:54", ""]]}, {"gap": 30}, {"text": "HOURS OWED:"}, {"hand": "all of them"}]]
+	},
+	"ivy_reply": {
+		"name": "note from Ivy's box",
+		"style": "note",
+		"size": [0.13, 0.13],
+		"paper": "efe6cf",
+		"pages": [[{"hand": "Got it, thanks!\nYou can use my box any time. I'm never far.\n\n- I."}]]
+	},
+	"occupant": {
+		"name": "letter for the occupant",
+		"style": "typed",
+		"size": [0.18, 0.2],
+		"pages": [[{"text": "To the Occupant:"}, {"text": "Our records show that you are covered."}, {"text": "No action is needed. If you received this letter, you are where we thought you would be."}, {"small": "Vesper Mutual. We'll be here."}]]
+	}
+}

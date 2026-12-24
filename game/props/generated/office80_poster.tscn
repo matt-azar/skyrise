@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/office80/poster.gd" id="ext_1"]
+
+[node name="Office80Poster" type="StaticBody3D" unique_id=354844293]
+script = ExtResource("ext_1")
