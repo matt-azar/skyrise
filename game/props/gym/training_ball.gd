@@ -1,4 +1,4 @@
-class_name GymBall
+class_name GymMedicineBall
 extends RigidBody3D
 ## A medicine ball in flight. F throws it, and E catches it on the way back up.
 
@@ -25,7 +25,7 @@ static func held(pounds: float, id: String, title: String) -> Held:
 	made.data["catches"] = 0
 	made.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0, 0)), Vector3(0, -0.36, -0.5))
 	made.on_use = func(player: Player) -> void:
-		var ball := GymBall.new()
+		var ball := GymMedicineBall.new()
 		var hands := Hands.of(player)
 		var floors := FloorManager.containing(player.target) if player.target != null else null
 		var home: Node = floors.floor_root if floors != null else _home(player)

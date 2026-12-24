@@ -76,7 +76,7 @@ func _use(player: Player, i: int) -> void:
 func _hold(i: int) -> Held:
 	var pounds: float = SETS[stock][i]
 	if stock == "ball":
-		return GymBall.held(pounds, _id(i), _title(i))
+		return GymMedicineBall.held(pounds, _id(i), _title(i))
 	var held := Exercise.new()
 	held.setup(stock, pounds, _id(i), _title(i))
 	return held

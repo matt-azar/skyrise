@@ -185,7 +185,7 @@ func test_gym_training_things_to_hold() -> void:
 	_find(_prop("S1TrainingBalls"), "Pick up the 8").use(game.player)
 	Hands.of(game.player).item.on_use.call(game.player)
 	equal(_held(), "", "thrown")
-	var ball := game.floors.floor_root.find_children("*", "GymBall", true, false)[0] as GymBall
+	var ball := game.floors.floor_root.find_children("*", "GymMedicineBall", true, false)[0] as GymMedicineBall
 	await wait_until(func() -> bool: return ball._bounces > 0 and ball.linear_velocity.y > 0.5, 3.0, "a bounce")
 	ball._handle.use(game.player)
 	equal(_held(), "gym_ball:8", "caught")
