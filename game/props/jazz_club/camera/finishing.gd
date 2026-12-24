@@ -8,7 +8,7 @@ const TOP := 0.78
 const BOARD := Vector3(-0.5, TOP + 0.024, 0.0)
 const BATH := Vector3(0.0, TOP + 0.016, 0.02)
 const PRESS := Vector3(0.52, TOP, 0.0)
-const TONES: Array[String] = ["Plain black again.", "Sepia. It looks older already.", "Blue. Suits the room."]
+const TONES: Array[String] = ["The print is black and white again.", "The print is now sepia.", "The print is now blue."]
 
 var _blade: Node3D
 var _lever: Node3D
@@ -72,17 +72,17 @@ func _work(by: Player, action: Callable) -> void:
 		return
 	var print_ := _album.in_hand()
 	if print_.is_empty():
-		Captions.say(self, "Bring a print. They dry on the line in the darkroom." if action != tone else "Black, sepia and blue. For a print that is dry.")
+		Captions.say(self, "You need a dry print for this.")
 		return
 	if bool(print_.wet):
-		Captions.say(self, "Still wet. Peg it on the line first.")
+		Captions.say(self, "This print is still wet. Hang it on the line first.")
 		return
 	action.call(by, print_)
 
 
 func trim(by: Player, print_: Dictionary) -> void:
 	if bool(print_.folder) or bool(print_.trimmed):
-		Captions.say(self, "It is trimmed already.")
+		Captions.say(self, "This print is already trimmed.")
 		return
 	_put_down(by, print_, BOARD + Vector3(0.02, 0.002, 0.02))
 	for i: int in 2:
@@ -95,12 +95,12 @@ func trim(by: Player, print_: Dictionary) -> void:
 			create_tween().tween_property(_lying, ^"rotation:y", PI, 0.3).set_trans(Tween.TRANS_SINE)
 			await get_tree().create_timer(0.32, false).timeout
 	print_["trimmed"] = true
-	_pick_up(by, print_, "Square, with a clean white edge.")
+	_pick_up(by, print_, "The print is trimmed.")
 
 
 func tone(by: Player, print_: Dictionary) -> void:
 	if bool(print_.folder):
-		Captions.say(self, "Take it out of its folder first. The press does that too.")
+		Captions.say(self, "Take it out of the folder first, at the press.")
 		return
 	_put_down(by, print_, BATH + Vector3(0, 0.03, 0.05))
 	sound("hotel_slosh", BATH, -14.0, 1.4)
@@ -113,10 +113,10 @@ func mount(by: Player, print_: Dictionary) -> void:
 	if bool(print_.folder):
 		print_["folder"] = false
 		sound("page", PRESS, -8.0)
-		_pick_up(by, print_, "Out of its folder.")
+		_pick_up(by, print_, "The print is out of the folder.")
 		return
 	if not bool(print_.trimmed):
-		Captions.say(self, "It has to be trimmed to fit.")
+		Captions.say(self, "Trim the print first so that it fits the folder.")
 		return
 	_put_down(by, print_, PRESS + Vector3(0, 0.043, 0))
 	var tween := create_tween()
@@ -128,7 +128,7 @@ func mount(by: Player, print_: Dictionary) -> void:
 	tween.parallel().tween_property(_plate, ^"position:y", PRESS.y + 0.2, 0.45).set_trans(Tween.TRANS_SINE)
 	await tween.finished
 	print_["folder"] = true
-	_pick_up(by, print_, "One dollar, folder included.")
+	_pick_up(by, print_, "The print is in a folder.")
 
 
 func _put_down(by: Player, print_: Dictionary, at: Vector3) -> void:

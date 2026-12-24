@@ -48,10 +48,10 @@ func _use(by: Player) -> void:
 	if _album == null:
 		return
 	if not _album.bathing.is_empty():
-		Captions.say(self, "Still in the bath. A few more seconds.")
+		Captions.say(self, "The plates need a few more seconds.")
 		return
 	if _album.plates.is_empty():
-		Captions.say(self, "%d on the rack, ready to print." % _album.negatives.size() if not _album.negatives.is_empty() else "No plates to develop. The press camera is in the studio.")
+		Captions.say(self, "Negatives ready to print: %d." % _album.negatives.size() if not _album.negatives.is_empty() else "There are no plates to develop.")
 		return
 	var lights := LullCameraLights.of(self)
 	var is_dark := lights == null or lights.is_dark()
@@ -63,9 +63,9 @@ func _use(by: Player) -> void:
 	tween.tween_property(_lid, ^"position:y", 0.2, 0.35).set_trans(Tween.TRANS_SINE)
 	tween.tween_callback(func() -> void: sound("jazz_camera_set", Vector3(-0.17, 0.2, 0), -16.0, 1.5))
 	if not is_dark:
-		Captions.say(self, "In white light. %s." % ("That plate now shows a light bulb" if count == 1 else "Those %d plates now show a light bulb" % count))
+		Captions.say(self, "The white light ruined %s." % ("the plate" if count == 1 else "%d plates" % count))
 	else:
-		Captions.say(self, "%s in the tank. There are fresh ones in the bag." % ("One plate" if count == 1 else "%d plates" % count))
+		Captions.say(self, "%s in the tank. The bag is full again." % ("One plate is" if count == 1 else "%d plates are" % count))
 	Hands.of(by).describe()
 
 

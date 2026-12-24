@@ -2,7 +2,7 @@ class_name LullCameraStudio
 extends Prop
 ## The big studio camera on its tripod. Under the cloth the backdrop hangs upside down on
 ## the glass. A squeeze of the bulb takes it. There is a second bulb on a long hose by the
-## seats, for people who are alone.
+## seats.
 ##
 ## The lens looks along -Z, and whoever works it stands at +Z.
 
@@ -171,7 +171,7 @@ func shoot(by: Player) -> void:
 		return
 	if album.left_in_bag() <= 0:
 		sound("click", LENS, -10.0)
-		Captions.say(self, "No plates left. The tank is in the darkroom.")
+		Captions.say(self, "There are no plates left. Develop them in the darkroom.")
 		return
 	_busy = true
 	var remote := not _station.in_use()
@@ -205,36 +205,15 @@ func shoot(by: Player) -> void:
 	album.add_plate(picture, "Portrait")
 	Lull.mark(self, "picture")
 	fact("jazz_camera_portrait")
-	Captions.say(self, "Out of focus, but it is yours." if soft > 0.3 else "Got it." if remote or album.left_in_bag() > 0 else "That was the last plate.")
+	Captions.say(self, "The portrait is taken, but it is out of focus." if soft > 0.3 else "The portrait is taken.")
 
 
-## Who is in front of the camera. Whoever sat down by themselves may not have been alone.
+## The player, if they took their own picture from one of the seats.
 func sitters(by: Player) -> Array[Dictionary]:
-	var found: Array[Dictionary] = []
-	var moon := _seat("CameraMoon")
 	var stool := _seat("CameraStool")
-	var mine := by.seat if by != null and by.seat != null and by.seat in [moon, stool] else null
-	if mine != null:
-		found.append(_somebody(mine.global_transform, "sit_back" if mine == stool else "sit_lean", 0.31, 0.4))
-	if portraits == 0:
-		return found
-	var free := moon if mine != moon else stool
-	if mine == null:
-		var on_moon := portraits % 3 != 2
-		var chosen := moon if on_moon else stool
-		if chosen != null:
-			found.append(_somebody(chosen.global_transform, "sit_turned" if on_moon else "sit_lean", 0.11 + 0.13 * (portraits % 4), 0.9))
-	if (portraits >= 3 or mine != null) and free != null: # And somebody behind them.
-		var behind := free.global_transform
-		var drop := LullCameraBackdrop.of(self)
-		if drop != null:
-			behind = drop.global_transform * Transform3D(Basis(Vector3.UP, 0.5), Vector3(-0.62, 0, 0.42))
-		found.append(_somebody(behind, "stand_light" if portraits % 2 == 0 else "stand_man", 0.72, -0.9))
-	return found
-
-
-func _somebody(at: Transform3D, who: String, number: float, turned: float) -> Dictionary:
-	return {"at": at.orthonormalized(), "who": who, "seed": number, "turned": turned}
+	if by == null or by.seat == null or not by.seat in [_seat("CameraMoon"), stool]:
+		return []
+	return [{"at": by.seat.global_transform.orthonormalized(), "who": "sit_back" if by.seat == stool else "sit_lean", "seed": 0.31, "turned": 0.4}]
 
 
 func _seat(id: String) -> Seat:

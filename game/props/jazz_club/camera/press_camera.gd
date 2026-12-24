@@ -54,7 +54,7 @@ func _take(by: Player) -> void:
 	sound("jazz_camera_set", Vector3.ZERO, -10.0, 1.2)
 	var album := LullCameraAlbum.of(self)
 	if album != null:
-		Captions.say(self, "Six plates in the bag. The darkroom is next door." if album.plates.is_empty() else _plates_left(album))
+		Captions.say(self, "There are six plates in the bag." if album.plates.is_empty() else _plates_left(album))
 
 
 func _set_out(held: Held) -> void:
@@ -126,7 +126,7 @@ func shoot() -> void:
 		return
 	if album.left_in_bag() <= 0:
 		sound_at(_holder, "click", -10.0)
-		Captions.say(self, "No plates left. The tank is in the darkroom.")
+		Captions.say(self, "There are no plates left. Develop them in the darkroom.")
 		return
 	_busy = true
 	var by := _holder
@@ -134,8 +134,8 @@ func shoot() -> void:
 	var eye := by.camera.global_transform
 	_exposure.crowd.look_around(self)
 	var wide := 2.0 * atan(tan(deg_to_rad(FIELD / 2.0)) * LullCameraExposure.SHAPE)
-	var coming := LullCameraCrowd.COMING[mini(album.peopled, LullCameraCrowd.COMING.size() - 1)]
-	var places := _exposure.crowd.in_view(eye, deg_to_rad(FIELD), wide, coming)
+	var coming := LullCameraCrowd.COMING[album.peopled % LullCameraCrowd.COMING.size()]
+	var places := _exposure.crowd.in_view(eye, deg_to_rad(FIELD), wide)
 	if not places.is_empty():
 		album.peopled += 1
 	sound_at(by, "jazz_camera_pop", 0.0)
@@ -162,7 +162,7 @@ func shoot() -> void:
 	if is_instance_valid(_bulb):
 		_bulb.show()
 	if album.taken == 1:
-		Captions.say(self, "Develop it in the darkroom, by the red light.")
+		Captions.say(self, "Develop the plate in the darkroom, under the red light.")
 	elif album.left_in_bag() <= 1:
 		Captions.say(self, _plates_left(album))
 	_busy = false
@@ -175,10 +175,10 @@ func sound_at(by: Node3D, id: String, volume_db: float) -> void:
 func _plates_left(album: LullCameraAlbum) -> String:
 	match album.left_in_bag():
 		0:
-			return "That was the last plate. Now the darkroom."
+			return "That was the last plate. Develop them in the darkroom."
 		1:
-			return "One plate left."
-	return "%d plates left." % album.left_in_bag()
+			return "There is one plate left."
+	return "There are %d plates left." % album.left_in_bag()
 
 
 static func _place_name(room: String) -> String:

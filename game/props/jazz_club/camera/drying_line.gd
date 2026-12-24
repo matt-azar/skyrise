@@ -37,7 +37,7 @@ func _kind() -> String:
 
 
 func _empty_words() -> String:
-	return "A free peg."
+	return "Wet prints go here to dry."
 
 
 func _offer(carries: bool) -> String:

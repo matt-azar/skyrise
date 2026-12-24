@@ -83,14 +83,6 @@ def jazz_camera_flutter():
     return out
 
 
-def jazz_camera_coin():
-    """A quarter dropped in a small metal dish."""
-    out = silence(1.0)
-    for start, loud in ((0, 1), (0.13, 0.6), (0.22, 0.4), (0.28, 0.25), (0.32, 0.18), (0.35, 0.12)):
-        out = mix(1.0, (0, out, 1), (start, ring(3150, GLASS, 0.4) + 0.5 * ring(1240, METAL, 0.4), loud))
-    return out
-
-
 def strum(notes):
     out = silence(2.2)
     for i, note in enumerate(notes):

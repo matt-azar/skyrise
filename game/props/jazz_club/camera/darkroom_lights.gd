@@ -7,7 +7,7 @@ extends Prop
 signal changed
 
 const GROUP := &"lull_camera_lights"
-const REMARKS: Array[String] = ["That was a picture. Now it is a very clean plate.", "White light. The tray has gone black out of spite.", "Birdie painted the switch red for a reason."]
+const REMARKS: Array[String] = ["White light spoils anything that is not fixed yet."]
 
 @export var red_at := Vector3(0, 1.0, 2.0)
 @export var white_at := Vector3(0, 2.0, 2.0)
@@ -46,7 +46,7 @@ func _ready() -> void:
 		_levers.append(lever)
 		words(["RED", "WHITE"][i], 0.015, Vector3(x, -0.052, 0.0095), Color("#1b1613"), "typed")
 		handle(["Red light", "White light"][i], Vector3(0.11, 0.17, 0.06), Vector3(x, 0, 0.03), func(_by: Player) -> void: throw(i))
-	words("NOT YET", 0.03, Vector3(0.06, 0.11, 0.004), Color("#a03028"), "hand").rotation.z = 0.06
+	words("FIX PRINTS FIRST", 0.018, Vector3(0.06, 0.11, 0.004), Color("#a03028"), "hand").rotation.z = 0.06
 	# The safelight: a tin lantern on the wall with a ruby glass.
 	var lantern := pivot(red_at)
 	rounded(Vector3(0.2, 0.26, 0.14), 0.01, Vector3.ZERO, "#1b1a1d r0.45", lantern)

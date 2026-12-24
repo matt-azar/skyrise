@@ -268,33 +268,7 @@ def cast():
     # Standing.
     all_["stand_man"] = person(hip=V(0.015, 0.93, 0), spine=V(-0.02, 1, -0.03), face=V(0.3, 0, 1), hands=(V(-0.22, 0.98, 0.1), V(0.13, 1.19, 0.27)), feet=(foot(-0.11, 0.08, 0.0), foot(0.13, 0.08, 0.08)), hat=True, suit=0.2)
     all_["stand_woman"] = person(True, hip=V(-0.02, 0.88, 0), spine=V(0.03, 1, -0.02), face=V(-0.4, 0, 1), hands=(V(-0.1, 1.02, 0.2), V(0.08, 1.0, 0.21)), feet=(foot(-0.05, 0.1, 0.0), foot(0.07, 0.1, 0.05)), gown=0.5)
-    all_["stand_light"] = person(True, hip=V(0.02, 0.88, 0), spine=V(-0.03, 1, 0.0), face=V(0.2, -0.05, 1), hands=(None, V(0.1, 1.0, 0.19)), feet=(foot(-0.05, 0.1, 0.03), foot(0.07, 0.1, 0.0)), gown=0.78)
     all_["lean_man"] = person(hip=V(0, 0.92, -0.12), spine=V(0.02, 1, 0.3), face=V(-0.8, 0, 1), hands=(V(-0.16, 1.13, 0.34), V(0.18, 1.13, 0.32)), feet=(foot(-0.12, 0.08, -0.16), foot(0.1, 0.17, 0.12)), suit=0.15)
-    all_["waiter"] = person(hip=V(0, 0.94, 0), spine=V(0, 1, 0), face=V(-0.2, 0, 1), hands=(V(-0.2, 0.95, 0.04), V(0.22, 1.33, 0.2)), elbows=(V(-1, -0.4, -0.6), V(0.7, -1, -0.1)), feet=(foot(-0.08, 0.08, -0.14), foot(0.09, 0.08, 0.2)), white=True)
-    all_["waiter"].disc(V(0.23, 1.45, 0.3), V(0, 1, 0), 0.19, 0.006, 0.7, move=0.9, soft=0.004)
-    for x, z, h in ((0.17, 0.33, 0.12), (0.28, 0.24, 0.15), (0.3, 0.37, 0.1)):
-        all_["waiter"].limb(V(x, 1.47, z), V(x, 1.45 + h, z), 0.022, 0.028, 0.75, move=0.9, soft=0.004)
-    pair = person(hip=V(-0.02, 0.94, -0.2), spine=V(0, 1, 0.05), face=V(0.55, -0.1, 0.8), hands=(V(-0.42, 1.28, 0.14), V(0.1, 1.18, 0.24)), elbows=(V(-1, -0.6, -0.2), V(1, -0.3, 0)), feet=(foot(-0.12, 0.08, -0.2), foot(0.1, 0.08, -0.06)), suit=0.12)
-    neck = pair.neck
-    person(True, hip=V(0.02, 0.89, 0.16), spine=V(0, 1, -0.03), face=V(0.6, 0.0, -1), chest=V(0, 0, -1), hands=(V(0.18, 1.42, -0.17), V(-0.43, 1.27, 0.12)), elbows=(V(1, -0.5, 0.2), V(-1, -0.6, 0.2)), feet=(foot(0.12, 0.1, 0.12), foot(-0.05, 0.1, 0.3)), knees=(V(0, 0, -1),) * 2, gown=0.55, body=pair)
-    pair.neck = neck
-    pair.parts = [(f, t, 0.0, m, s) for f, t, h, m, s in pair.parts]
-    all_["dance"] = pair
-    # The band.
-    p = person(hip=V(0, 0.09, 0.0), spine=V(0, 1, 0.08), face=V(0.1, -0.15, 1), hands=(V(-0.04, 0.28, 0.33), V(0.05, 0.42, 0.33)), feet=(foot(-0.16, -0.38, 0.32), foot(0.15, -0.38, 0.38)), seated=True, suit=0.14)
-    reed = p.neck + V(0, 0.075, 0.15) # A tenor, held in front.
-    p.limb(reed, reed + V(0, -0.02, 0.08), 0.012, 0.014, BRASS, move=0.6, soft=0.004)
-    p.limb(reed + V(0, -0.02, 0.08), V(0.02, 0.14, 0.32), 0.018, 0.04, BRASS, move=0.6, soft=0.01)
-    p.limb(V(0.02, 0.14, 0.32), V(0.0, 0.17, 0.42), 0.042, 0.05, BRASS, move=0.6, soft=0.03)
-    p.limb(V(0.0, 0.17, 0.42), V(0.0, 0.34, 0.47), 0.05, 0.075, BRASS, move=0.6, soft=0.02)
-    all_["band_reed"] = p
-    p = person(hip=V(0, 0.09, 0.0), spine=V(0, 1, 0.02), face=V(0, 0.12, 1), hands=(V(-0.06, 0.63, 0.34), V(0.05, 0.6, 0.38)), elbows=(V(-1, -0.6, 0), V(1, -0.6, 0)), feet=(foot(-0.17, -0.38, 0.3), foot(0.16, -0.38, 0.34)), seated=True, suit=0.14)
-    horn(p, p.neck + V(0, 0.095, 0.145), V(0.02, 0.16, 1), 0.46, 0.058)
-    all_["band_brass"] = p
-    p = person(hip=V(0, 0.94, 0), spine=V(0, 1, -0.05), face=V(-0.15, 0.2, 1), hands=(V(-0.05, 1.5, 0.33), V(0.06, 1.47, 0.36)), elbows=(V(-1, -0.6, 0), V(1, -0.6, 0)), feet=(foot(-0.13, 0.08, 0.0), foot(0.14, 0.08, 0.12)), suit=0.14)
-    horn(p, p.neck + V(0, 0.095, 0.145), V(-0.05, 0.3, 1), 0.48, 0.06)
-    all_["band_stand"] = p
-    all_["piano"] = person(hip=V(0, 0.09, 0.0), spine=V(0, 1, 0.22), face=V(-0.35, -0.25, 1), hands=(V(-0.24, 0.27, 0.46), V(0.2, 0.27, 0.46)), feet=(foot(-0.12, -0.38, 0.3), foot(0.12, -0.38, 0.5)), seated=True, suit=0.14)
     return all_
 
 

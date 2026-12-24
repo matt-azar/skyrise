@@ -4,7 +4,7 @@ extends Prop
 ## is on the ground under the cloth, which faces +Z.
 
 const GROUP := &"lull_camera_backdrop"
-const NAMES: Array[String] = ["Moon and clouds", "Manhattan, from nowhere in particular", "A terrace with palms"]
+const NAMES: Array[String] = ["Moon and clouds", "Manhattan skyline", "Palm terrace"]
 const PICTURES: Array[String] = ["moon", "skyline", "palms"]
 const WIDE := 3.1
 const TOP := 2.98

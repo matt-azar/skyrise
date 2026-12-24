@@ -23,7 +23,7 @@ var prints: Array = []
 var bathing: Array = []
 var bath := 0.0
 var taken := 0 ## Pictures ever taken.
-var peopled := 0 ## How many of them could have had somebody in them.
+var peopled := 0 ## How many of them had room for somebody in them.
 
 var _next := 1
 var _shown: Dictionary[String, Texture2D] = {}
@@ -214,7 +214,7 @@ func _take_top(by: Player) -> void:
 		return
 	var loose := prints.filter(func(entry: Dictionary) -> bool: return entry.where == "basket")
 	if loose.is_empty():
-		Captions.say(self, "Empty. Loose prints end up here.")
+		Captions.say(self, "The basket is empty.")
 		return
 	prints.erase(loose[0]) # To the back of the pile, for next time.
 	prints.append(loose[0])

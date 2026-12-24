@@ -3,26 +3,25 @@
     "name": "times", "style": "typed", "size": [0.24, 0.3], "glow": 0.2,
     "pages": [[
       { "title": "PRINTS", "center": true, "points": 60 }, { "line": true },
-      { "columns": [["Light", "3 sec."], ["Developer", "13 sec."], ["Stop", "in and out"], ["Fixer", "3 sec."], ["Line", "till dry"]] }, { "gap": 12 },
-      { "text": "Pale? More light. Dark? Less. Brown? You were in a hurry." }, { "gap": 10 },
-      { "hand": "Red light only. This means you, Sal." }
+      { "columns": [["Light", "3 sec."], ["Developer", "13 sec."], ["Stop", "1 sec."], ["Fixer", "3 sec."], ["Line", "until dry"]] }, { "gap": 12 },
+      { "text": "If a print is too pale, give it more light. If it is too dark, give it less." }, { "gap": 10 },
+      { "hand": "Use only the red light in here." }
     ]]
   },
   "rule": {
     "name": "sign", "style": "plain", "size": [0.26, 0.2], "paper": "e6dabd", "accent": "a03028", "glow": 0.2,
     "pages": [[
-      { "title": "ONE RULE", "center": true, "points": 76 }, { "gap": 6 },
-      { "text": "White light last.", "center": true, "points": 50 }, { "gap": 14 },
-      { "hand": "The blinds count. The sun is a light.", "center": true }
+      { "title": "PLEASE NOTE", "center": true, "points": 76 }, { "gap": 6 },
+      { "text": "Fix the prints before you turn on the white light.", "center": true, "points": 40 }, { "gap": 14 },
+      { "hand": "Keep the blinds down too.", "center": true }
     ]]
   },
   "prices": {
     "name": "price list", "style": "deco", "size": [0.28, 0.38], "paper": "18203f", "ink": "e6dabd", "accent": "d08a62",
     "pages": [[
       { "title": "PICTURES", "center": true, "points": 80 }, { "small": "by Birdie Kane, at the Lull", "center": true }, { "line": true }, { "gap": 8 },
-      { "columns": [["At your table", "$1.00"], ["Second print", ".50"], ["On the moon", "1.50"], ["With the band", "2.00"], ["Looking natural", "extra"]] }, { "gap": 14 },
-      { "text": "Ready within the hour, in a folder with the club's crest.", "center": true }, { "gap": 8 },
-      { "small": "No charge if you are not in it.", "center": true }
+      { "columns": [["At your table", "$1.00"], ["Second print", ".50"], ["On the moon", "1.50"], ["With the band", "2.00"]] }, { "gap": 14 },
+      { "text": "Ready within the hour, in a folder with the club's crest.", "center": true }
     ]]
   },
   "orders": {
@@ -30,17 +29,16 @@
     "pages": [
       [
         { "title": "Friday", "points": 58 }, { "line": true },
-        { "columns": [["Table 3", "2 prints", "paid"], ["Table 9", "4 prints", "paid"], ["Booth 2", "1 print", "says it isn't him"], ["The bar", "0", "all of them moved"]] }
+        { "columns": [["Table 3", "2 prints", "paid"], ["Table 9", "4 prints", "paid"], ["Booth 2", "1 print", "not paid"], ["The bar", "2 prints", "paid"]] }
       ],
       [
         { "title": "Tuesday", "points": 58 }, { "line": true },
-        { "columns": [["Table 6", "2 prints", "paid"], ["Table 9", "4 prints", "paid"], ["Bandstand", "1 print", "for C. Vane"]] }, { "gap": 12 },
-        { "hand": "Table 9 ordered four. I counted three.", "points": 46 }
+        { "columns": [["Table 6", "2 prints", "paid"], ["Table 9", "4 prints", "paid"], ["Bandstand", "1 print", "for C. Vane"]] }
       ],
       [
         { "title": "Tonight", "points": 58 }, { "line": true },
         { "columns": [["Table 1", "", ""], ["Table 2", "", ""], ["Table 3", "", ""]] }, { "gap": 12 },
-        { "hand": "Shoot these after the break. Six plates loaded.", "points": 46 }
+        { "hand": "I will take these after the break. Six plates are loaded.", "points": 46 }
       ]
     ]
   },
@@ -48,16 +46,15 @@
     "name": "slip", "style": "note", "size": [0.16, 0.2],
     "pages": [[
       { "title": "To retouch", "points": 60 }, { "line": true },
-      { "text": "Table 6. Take off ten pounds and the wart.", "points": 46 }, { "gap": 8 },
-      { "text": "Booth 2. Take out Harold.", "points": 46 }, { "gap": 8 },
-      { "text": "Table 9. They want the gentleman behind them taken out. No charge.", "points": 46 }
+      { "text": "Table 6: lighten the shadow under the chin.", "points": 46 }, { "gap": 8 },
+      { "text": "Booth 2: remove the glass on the left.", "points": 46 }
     ]]
   },
   "note": {
     "name": "note", "style": "note", "size": [0.15, 0.15],
     "pages": [[
-      { "text": "Take her out if you like. She doesn't bite, but the bulbs do. Expose, develop, print, hang, trim, fold.", "points": 54 }, { "gap": 10 },
-      { "hand": "Back in ten. B.", "points": 60 }
+      { "text": "You may borrow the camera. Please develop your plates in the darkroom when you have used all six.", "points": 54 }, { "gap": 10 },
+      { "hand": "I am back in ten minutes. Birdie", "points": 60 }
     ]]
   }
 }

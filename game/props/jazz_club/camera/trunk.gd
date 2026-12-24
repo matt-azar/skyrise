@@ -1,7 +1,7 @@
 class_name LullCameraTrunk
 extends Prop
 ## The props trunk. Its lid opens, and inside are a fan, a ukulele and a straw boater
-## for people who don't know what to do with their hands. The front is +Z.
+## for portraits. The front is +Z.
 
 const THINGS: Array[Array] = [
 	[&"lull_fan", "Paper fan", "Flutter it", Vector3(-0.32, 0.5, 0.02), Vector3(0.24, 0.05, 0.2)],

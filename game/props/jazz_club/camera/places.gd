@@ -67,7 +67,7 @@ func _refuses(_print: Dictionary) -> String:
 
 
 func _empty_words() -> String:
-	return "Room for a picture."
+	return "There is room for a print here."
 
 
 func _hung(i: int) -> void:

@@ -332,7 +332,7 @@ def place():
         c("customers", "jazz_camera_customers", -9.35, -9.1, 180), c("cabinet", "jazz_camera_cabinet", -15.68, -10.4, 90), c("press", "jazz_camera_press", -15.68, -10.4, 90, 0.926), paper("camera_note", -15.55, -10.72, 100, 0.921, "jazz_camera/note"),
         c("sofa", "jazz_camera_sofa", -13.7, -9.5, 180), c("rug", "jazz_camera_rug", -13.7, -10.65), c("wall", "jazz_camera_wall", -13.7, -9.1, 180, 1.72),
         c("coat", "jazz_camera_coat", -12.15, -9.1, 180, 1.78, prompt="Look in the coat", size=[0.5, 1.2, 0.2], at=[-0.11, -0.5, 0.1], noise="page",
-          lines=["A press card. Kane, B. The photograph is of somebody else's shoulder.", "Two spent bulbs and a dance card. Every line of it says \"working.\"", "A ticket for the 2:10 train. She still has twenty-three minutes."]),
+          lines=["There is a press card in the pocket. The name on it is B. Kane.", "There are two used flashbulbs in the pocket."]),
         *[c(f"pendant_{i}", "jazz_camera_pendant", x, z, 0, 2.62) for i, (x, z) in enumerate([(-14.4, -13.2), (-12.6, -10.3)])],
     ]
     lights = [glow("camera_light_0", -14.4, -13.2, 2.55, 0.9, 6.5, BULB), glow("camera_light_1", -12.6, -10.3, 2.55, 0.9, 6.5, BULB), glow("camera_light_2", -9.8, -12.3, 2.7, 0.35, 5, BULB), glow("camera_red", -17.6, -12.4, 2.3, 0.18, 5, SAFE)]

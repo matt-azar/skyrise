@@ -7,26 +7,21 @@ extends Node3D
 
 const MODEL := "res://art/models/jazz_camera_people.glb"
 const FACTS := "res://data/jazz_club/camera_people.json"
-const MOMENTS := 14
-## How many turn up, by how many pictures before could have shown somebody.
-const COMING: Array[int] = [0, 0, 1, 2, 4, 7, 11, 16, 22, 28]
-const NEAREST := 2.2
+const MOMENTS := 12
+## How many are in each picture that has room for somebody. Most have nobody.
+const COMING: Array[int] = [0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 2, 0, 1, 0, 0, 1]
+const NEAREST := 6.0
 const FARTHEST := 17.0
 const PRIVATE: Array[String] = ["gallery_ladies", "gallery_gents", "camera_darkroom", "camera_studio"]
 const STAGE := Rect2(3, 7.2, 4.85, 7.65)
-const STAGE_HEIGHT := 0.6
 const TIER := Rect2(-11.5, 12.7, 13.1, 2.15)
 const TIER_HEIGHT := 0.3
 ## Places to stand: x, z, the way they face in degrees (0 is south), and who.
 const STANDING: Array[Array] = [
-	[-1.6, 8.3, 40, "dance"], [0.7, 9.6, 200, "dance"], [-0.6, 11.2, 110, "dance"], [1.7, 7.7, 300, "dance"], [-2.5, 10.3, 160, "dance"], [1.5, 11.4, 20, "dance"],
 	[-16.74, 7.72, -100, "lean_man"], [-16.74, 10.18, -84, "lean_man"], [-16.74, 12.62, -70, "lean_man"],
-	[4.2, 10.6, -90, "band_stand"], [5.6, 8.6, -90, "band_stand"], [6.6, 12.6, -100, "band_stand"], [4.4, 13.3, -80, "band_stand"], [5.0, 11.9, -90, "band_stand"],
-	[-9.9, 6.3, 20, "stand"], [-9.0, 5.2, 200, "stand"], [-15.6, 6.4, 90, "waiter"], [-14.4, 11.0, 60, "waiter"], [-5.2, 7.0, 120, "waiter"], [-7.6, 11.9, -60, "waiter"],
-	[-12.0, 7.2, 90, "stand"], [-4.4, 6.3, 60, "stand"], [-3.6, 6.2, -50, "stand"], [-18.8, 6.5, 120, "stand"], [-16.8, 13.6, -140, "stand"], [-13.6, 13.4, 170, "stand"], [2.2, 6.3, 30, "stand"],
-	[-11.0, 0.4, 0, "stand"], [-10.2, -3.4, -90, "stand"], [-12.6, -6.4, 70, "stand"], [-9.2, -8.2, 0, "stand"], [-12.4, 3.4, 90, "stand"], [-7.0, 2.6, -100, "stand"], [-10.6, 4.6, 180, "stand"],
-	[-2.0, 3.6, 140, "stand"], [9.0, -2.4, 0, "stand"], [9.0, -4.0, 180, "stand"], [16.4, 5.4, -60, "stand"], [12.2, 6.8, 100, "stand"],
-	[12.0, -10.0, 90, "stand"], [15.5, -7.6, 180, "stand"], [-16.6, 0.4, 90, "waiter"], [-16.2, 3.2, 0, "waiter"], [0.0, -8.0, 30, "stand"]]
+	[-9.9, 6.3, 20, "stand"], [-12.0, 7.2, 90, "stand"], [-4.4, 6.3, 60, "stand"], [-18.8, 6.5, 120, "stand"], [-13.6, 13.4, 170, "stand"], [2.2, 6.3, 30, "stand"],
+	[-11.0, 0.4, 0, "stand"], [-10.2, -3.4, -90, "stand"], [-12.6, -6.4, 70, "stand"], [-9.2, -8.2, 0, "stand"], [-12.4, 3.4, 90, "stand"], [-7.0, 2.6, -100, "stand"],
+	[9.0, -2.4, 0, "stand"], [9.0, -4.0, 180, "stand"], [16.4, 5.4, -60, "stand"], [12.2, 6.8, 100, "stand"], [12.0, -10.0, 90, "stand"], [15.5, -7.6, 180, "stand"]]
 
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _necks: Dictionary = {}
@@ -48,25 +43,22 @@ func look_around(near: Node3D) -> void:
 		var place := _room_at(rooms, at)
 		if place.is_empty() or place in PRIVATE:
 			continue
-		var ground := STAGE_HEIGHT if STAGE.has_point(Vector2(at.x, at.z)) else TIER_HEIGHT if TIER.has_point(Vector2(at.x, at.z)) else 0.0
+		if STAGE.has_point(Vector2(at.x, at.z)): # The band is never seen.
+			continue
+		var ground := TIER_HEIGHT if TIER.has_point(Vector2(at.x, at.z)) else 0.0
 		var who := _seated(seat, at, at.y - ground)
 		if not who.is_empty():
 			_add(root, at, seat.global_rotation.y - root.global_rotation.y, who)
 	for spot: Array in STANDING:
-		var ground := STAGE_HEIGHT if STAGE.has_point(Vector2(spot[0], spot[1])) else 0.0
-		var at := Vector3(spot[0], ground, spot[1])
+		var at := Vector3(spot[0], 0.0, spot[1])
 		var kind: String = spot[3]
 		if kind == "stand":
-			kind = ["stand_man", "stand_woman", "stand_light"][_number(at, 5) % 3]
+			kind = ["stand_man", "stand_woman"][_number(at, 5) % 2]
 		_add(root, at, deg_to_rad(spot[2]), kind)
 
 
 func _seated(seat: Seat, at: Vector3, height: float) -> String:
 	var number := _number(at, 3)
-	if STAGE.has_point(Vector2(at.x, at.z)):
-		if String(seat.get_parent().name).to_lower().contains("piano"):
-			return "piano"
-		return ["band_reed", "band_brass", "band_reed"][number % 3]
 	if height > 0.62:
 		return ["stool_man", "stool_woman", "stool_man"][number % 3]
 	if height < 0.3:
@@ -90,14 +82,15 @@ static func _room_at(rooms: Array, at: Vector3) -> String:
 	return ""
 
 
-## The places a lens could see somebody in, the best for `count` people first.
-func in_view(eye: Transform3D, tall: float, wide: float, count: int) -> Array[Dictionary]:
+## The places a lens could see somebody in, the least noticeable first: far away, partly behind
+## something, near the edge and turned away.
+func in_view(eye: Transform3D, tall: float, wide: float) -> Array[Dictionary]:
 	var space := get_world_3d().direct_space_state
 	var seen: Array[Dictionary] = []
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	for spot: Dictionary in spots:
 		var place: Transform3D = spot.at
-		var is_up: bool = not (String(spot.who).begins_with("sit") or String(spot.who).begins_with("stool") or spot.who in ["piano", "band_reed", "band_brass"])
+		var is_up: bool = not (String(spot.who).begins_with("sit") or String(spot.who).begins_with("stool"))
 		var chest := place.origin + Vector3.UP * (1.25 if is_up else 0.42)
 		var from := eye.affine_inverse() * chest
 		var away := -from.z
@@ -110,19 +103,17 @@ func in_view(eye: Transform3D, tall: float, wide: float, count: int) -> Array[Di
 		if is_up and not _is_free(space, place.origin):
 			continue
 		var clear := 0
-		for high: float in [0.0, 0.3]:
+		for high: float in [-0.25, 0.05, 0.35]:
 			var ray := PhysicsRayQueryParameters3D.create(eye.origin, chest + Vector3.UP * high, 1)
 			if player != null:
 				ray.exclude = [player.get_rid()]
 			var hit := space.intersect_ray(ray)
 			if hit.is_empty() or (hit.position as Vector3).distance_to(chest) < 0.3:
 				clear += 1
-		if clear == 0:
+		if clear == 0 or (clear == 3 and away < 9.0): # In plain sight is too much.
 			continue
-		# Few people keep to the far side with their backs turned.
 		var facing := place.basis.z.dot((eye.origin - place.origin).normalized())
-		var shy := clampf(1.0 - count / 8.0, 0.0, 1.0)
-		var score := float(clear) * 0.6 - absf(away - lerpf(5.5, 7.5, shy)) * lerpf(0.1, 0.16, shy) - facing * lerpf(0.15, 0.9, shy) - absf(from.x / away) * 0.7 + float(spot.seed) * 0.9
+		var score: float = [0.0, 0.3, 1.0, 0.0][clear] + minf(away, 12.0) * 0.12 - facing * 0.6 + absf(from.x / away) * 0.6 + float(spot.seed) * 0.8
 		spot["score"] = score
 		spot["turned"] = _away_from(place, eye.origin)
 		seen.append(spot)
@@ -169,7 +160,7 @@ func bring(places: Array[Dictionary]) -> void:
 			var place := (spot.at as Transform3D).scaled_local(Vector3(1.0, tall, 1.0) * lerpf(0.97, 1.02, number))
 			for k: int in MOMENTS:
 				many.set_instance_transform(i, place)
-				many.set_instance_custom_data(i, Color(k, number, 0.6 + 0.9 * fract(number * 3.3), spot.get("turned", 0.0)))
+				many.set_instance_custom_data(i, Color(k, number, 0.45 + 0.5 * fract(number * 3.3), spot.get("turned", 0.0)))
 				i += 1
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = many

@@ -5,9 +5,9 @@ render_mode specular_disabled;
 // those moments. The dots melt together when the picture is made small.
 
 uniform vec3 neck = vec3(0.0, 0.5, 0.0);
-uniform float moments = 14.0;
-uniform float nobody = 2.0; // Moments in which nobody was there, so that the room shows through.
-uniform float soft = 0.011;
+uniform float moments = 12.0;
+uniform float nobody = 4.0; // Moments in which nobody was there, so that the room shows through.
+uniform float soft = 0.016;
 
 varying flat float moment;
 varying float cloth;

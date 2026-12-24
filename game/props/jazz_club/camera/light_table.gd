@@ -60,7 +60,7 @@ func count() -> int:
 func _begin() -> void:
 	chosen = clampi(chosen, 0, maxi(count() - 1, 0))
 	if count() == 0:
-		Captions.say(self, "Bare glass. Negatives from the tank are laid out here.")
+		Captions.say(self, "There are no negatives yet.")
 	_aim()
 
 

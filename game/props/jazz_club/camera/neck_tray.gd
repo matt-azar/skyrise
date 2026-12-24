@@ -5,7 +5,7 @@ extends Prop
 ## is looking down at it. The origin is on the wall hook it hangs from.
 
 const FOLDERS := 8
-const PATIENCE := 12.0
+const PATIENCE := 40.0
 
 var sold := 0
 var away := false
@@ -85,7 +85,7 @@ func _take(by: Player) -> void:
 	_handle.prompt = "Hang the tray up"
 	Hands.of(by).take(_held)
 	set_process(true)
-	Captions.say(self, "Work the tables. Pictures are a dollar.")
+	Captions.say(self, "Pictures cost a dollar. Carry the tray around the hall.")
 
 
 func _low() -> Transform3D:
@@ -98,7 +98,6 @@ func _look(by: Player) -> void:
 		_since = 0.0
 		sold += 1
 		_tray(_held)
-		Sounds.play(by, "jazz_camera_coin", Vector3(0, 1.1, 0), -12.0)
 	_held.pose = Transform3D(Basis.from_euler(Vector3(0.75, 0, 0)), Vector3(0, -0.24, -0.42)) if _looks else _low()
 	_held.create_tween().tween_property(_held, ^"transform", _held.pose, 0.25).set_trans(Tween.TRANS_SINE)
 	_held.verb = "Look up" if _looks else "Look it over"

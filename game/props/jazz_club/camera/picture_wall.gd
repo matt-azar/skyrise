@@ -21,11 +21,11 @@ func _ready() -> void:
 
 
 func _empty_words() -> String:
-	return "Empty frames, cut to size. Somebody planned ahead."
+	return "This frame is empty. A dry print fits it."
 
 
 func _refuses(print_: Dictionary) -> String:
-	return "Still wet. Peg it on the line first." if bool(print_.wet) else ""
+	return "This print is still wet. Hang it on the line first." if bool(print_.wet) else ""
 
 
 func _dress(home: Node3D, print_: Dictionary, _i: int) -> void:

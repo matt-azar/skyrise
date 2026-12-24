@@ -158,10 +158,10 @@ func _sit_down() -> void:
 		if _album.negatives.is_empty():
 			var station_ := _station
 			(func() -> void: station_.leave()).call_deferred()
-			Captions.say(self, "No negatives yet. Plates go in the tank first." if _album.plates.is_empty() else "The plates go in the tank first.")
+			Captions.say(self, "Develop a plate in the tank first.")
 			return
 		if _lights != null and not _lights.is_dark():
-			Captions.say(self, "The paper stays in its box until the white light is off.")
+			Captions.say(self, "Turn off the white light first.")
 		which = clampi(which, 0, _album.negatives.size() - 1)
 	_said = 0
 	_look_at_step(0.0)
@@ -200,14 +200,14 @@ func to_tray() -> void:
 	_show()
 	_look_at_step(0.9)
 	await _carry(TRAYS[0], 0.9)
-	Captions.say(self, "Into the developer.", 2.0)
+	Captions.say(self, "The paper is in the developer.", 2.0)
 
 
 func next_tray() -> void:
 	if _busy or step == Step.CHOOSE:
 		return
 	if step == Step.DEVELOP and bath < 0.12:
-		Captions.say(self, "Nothing on it yet. Give it a moment.")
+		Captions.say(self, "The picture has not come up yet.")
 		return
 	if step == Step.FIX:
 		_finish()
@@ -216,7 +216,7 @@ func next_tray() -> void:
 	_show()
 	_look_at_step(0.6)
 	await _carry(TRAYS[step - 1], 0.6)
-	Captions.say(self, "Stop bath. It can't get any darker now." if step == Step.STOP else "Fixer. A few seconds, and it can stand the light.", 2.5)
+	Captions.say(self, "The stop bath keeps it from getting darker." if step == Step.STOP else "Leave it in the fixer for a few seconds.", 2.5)
 
 
 func _finish() -> void:
@@ -237,14 +237,14 @@ func _finish() -> void:
 
 func _verdict(look: Dictionary) -> String:
 	if float(look.fog) > 0.5:
-		return "Black from edge to edge. It saw the light."
+		return "The light turned this print black."
 	if float(look.stain) > 0.5:
-		return "Out of the fixer too soon. It is going brown."
+		return "It left the fixer too soon, so it is turning brown."
 	if float(look.pale) > 0.35 or float(look.dark) < -0.9:
-		return "Pale. It wanted more light, or more time."
+		return "This print is too pale. It needs more light or more time."
 	if float(look.dark) > 0.9:
-		return "Too dark. Less light next time."
-	return "A good print. Peg it on the line."
+		return "This print is too dark. Use less light or less time."
+	return "This is a good print. Hang it on the line to dry."
 
 
 func _process(delta: float) -> void:
@@ -281,19 +281,19 @@ func _process(delta: float) -> void:
 			_ticking(delta, 1.0)
 			if _said == 0 and bath > 0.3:
 				_said = 1
-				Captions.say(self, "Something is coming up." if fog < 0.5 else "All of it is coming up.")
+				Captions.say(self, "The picture is coming up." if fog < 0.5 else "The whole sheet is turning black.")
 			elif _said == 1 and bath > 0.97:
 				_said = 2
-				Captions.say(self, "There. Next tray.")
+				Captions.say(self, "The print is ready for the next tray.")
 			elif _said == 2 and bath > 1.45:
 				_said = 3
-				Captions.say(self, "It is going under again.")
+				Captions.say(self, "The print is getting too dark.")
 		Step.FIX:
 			fixing += delta
 			_clock(fixing)
 			if _said < 9 and fixing > FIXED:
 				_said = 9
-				Captions.say(self, "Fixed. Lift it out.")
+				Captions.say(self, "The print is fixed. You can take it out.")
 	_tone()
 
 
