@@ -80,6 +80,11 @@ def shell(n):
     lights = [Lt(name("stair_lamp"), 11.6, -1.8, 2.6, (0.15, 0.15), 0.9, 6, FIRE, panel=False), Lt(name("arrival"), 0, 2.9, 3.2, (0.2, 0.2), 0.7, 6, DUSK if n else FIRE, panel=False)]
     props = [torch(name("stair_torch"), 8.09, 2.0 if n < 3 else 5.0, 90)] + [torch(name(f"arrival_torch_{i}"), x, 1.39, 0) for i, x in enumerate((-1.5, 1.5))]
     lights += [glow(name(f"arrival_fire_{i}"), x, 1.8, e=0.7, r=5) for i, x in enumerate((-1.5, 1.5))]
+    if n < 3: # The dusk that falls everywhere out of doors, and through the windows.
+        lights += [Lt(name("dusk_west"), -14, -10, 3.4, (0.2, 0.2), 0.8, 10, DUSK, panel=False, rep=(1, 3, 0, 9.5)), Lt(name("dusk_east"), 15.5, -10, 3.4, (0.2, 0.2), 0.8, 10, DUSK, panel=False, rep=(1, 3, 0, 9.5))]
+        lights += [Lt(name("dusk_south"), -4, 9.5, 3.4, (0.2, 0.2), 0.8, 9, DUSK, panel=False, rep=(2, 1, 8, 0))] + ([Lt(name("dusk_north"), 0, -10, 3.4, (0.2, 0.2), 0.8, 9, DUSK, panel=False)] if n < 2 else [])
+    else:
+        lights += [glow(name("work_west"), -14, -9, 3.6, 0.9, 9, rep=(1, 3, 0, 9)), glow(name("work_east"), 15.5, -10, 3.6, 0.9, 9, rep=(1, 3, 0, 9)), glow(name("work_middle"), 0, 9.5, 3.6, 0.9, 9), glow(name("work_north"), 0, -10, 3.6, 0.9, 9)]
     return {"walls": on(n, *walls), "rails": on(n, *rails), "stairs": on(n, *flights), "lights": on(n, *lights), "props": on(n, *props)}
 
 
@@ -102,8 +107,8 @@ SHELL = {
     # Caesar, with the only face in Rome.
     "rome_caesar_bust": prop([*plinth(0.42, 1.15, 0.42), hit(0.34, 0.6, 0.3, 0, 1.15, 0)], models=[model("marble_bust_01", y=1.15)]),
     "rome_bust": prop([*plinth(0.42, 1.05, 0.42), hit(0.4, 0.6, 0.34, 0, 1.05, 0)], models=[{"scene": "res://art/models/rome_bust/rome_bust.glb", "at": [0, 1.05, 0]}]),
-    "rome_bench": prop([s(1.5, 0.09, 0.42, 0, 0.36, 0, CARVED, r=0.02), *[s(0.16, 0.36, 0.36, x, 0, 0, CARVED, r=0.02) for x in (-0.52, 0.52)]], merge=True, seats=[{"at": [x, 0.45, 0]} for x in (-0.38, 0.38)]),
-    "rome_stool": prop([s(0.42, 0.045, 0.3, 0, 0.4, 0, WOOD, r=0.012), *[b(0.05, 0.42, 0.05, x, 0, z, WOOD, r=0.01) for x in (-0.16, 0.16) for z in (-0.1, 0.1)], b(0.32, 0.03, 0.03, 0, 0.14, 0, WOOD)], merge=True, seats=[{"at": [0, 0.445, 0]}]),
+    "rome_bench": prop([s(1.5, 0.09, 0.42, 0, 0.36, 0, CARVED, r=0.02), *[s(0.16, 0.36, 0.36, x, 0, 0, CARVED, r=0.02) for x in (-0.52, 0.52)]], merge=True, seats=[{"at": [x, 0.45, 0], "size": [0.6, 0.1, 0.4]} for x in (-0.38, 0.38)]),
+    "rome_stool": prop([s(0.42, 0.045, 0.3, 0, 0.4, 0, WOOD, r=0.012), *[b(0.05, 0.42, 0.05, x, 0, z, WOOD, r=0.01) for x in (-0.16, 0.16) for z in (-0.1, 0.1)], b(0.32, 0.03, 0.03, 0, 0.14, 0, WOOD)], merge=True, seats=[{"at": [0, 0.445, 0], "size": [0.42, 0.1, 0.3]}]),
     "rome_table": prop([s(1.5, 0.06, 0.75, 0, 0.7, 0, WOOD, r=0.012), *[s(0.08, 0.7, 0.6, x, 0, 0, WOOD, r=0.015) for x in (-0.6, 0.6)], b(1.2, 0.09, 0.04, 0, 0.3, 0, WOOD)], merge=True),
     "rome_amphora": prop([lathe([[0, 0], [0.04, 0.01], [0.05, 0.06], [0.16, 0.3], [0.19, 0.5], [0.165, 0.66], [0.07, 0.76], [0.05, 0.8], [0.05, 0.93], [0.075, 0.95], [0.075, 0.99], [0.045, 0.99], [0.045, 0.9], [0, 0.9]], 0, 0, 0, CLAY, sides=20, solid=True),
                           *[tube([[0.05 * i, 0.93, 0], [0.13 * i, 0.93, 0], [0.15 * i, 0.82, 0], [0.13 * i, 0.68, 0]], 0.014, CLAY) for i in (-1, 1)]], merge=True),

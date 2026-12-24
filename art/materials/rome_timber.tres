@@ -5,7 +5,7 @@
 
 [resource]
 resource_name = "rome_timber"
-albedo_color = Color(0.62, 0.47, 0.34, 1)
+albedo_color = Color(1, 0.84, 0.68, 1)
 albedo_texture = ExtResource("1")
 normal_enabled = true
 normal_scale = 1.0

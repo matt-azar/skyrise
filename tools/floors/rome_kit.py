@@ -44,7 +44,7 @@ def plinth(w, h, d, mat=MARBLE):
     return [s(w, h, d, 0, 0, 0, mat), b(w + 0.12, 0.12, d + 0.12, 0, 0, 0, mat, r=0.02), b(w + 0.1, 0.07, d + 0.1, 0, h - 0.07, 0, mat, r=0.015)]
 
 
-def statue(figure, plinth_height=0.5, scale=1.0, wide=1.05):
+def statue(figure, plinth_height=0.5, scale=1.0, wide=1.3):
     """A veiled marble figure on a plinth, as a prop. Figures: standing, orator, grieving, seated.
     Their faces are always covered: Caesar's bust (marble_bust_01) is the only face on the floor."""
     tall = {"seated": 1.42}.get(figure, 1.8) * scale

@@ -89,7 +89,7 @@ def settle(name, across, steps, rounds, before=None):
     if before is None:
         top = max(max(a[1] + r, b[1] + q) for a, b, r, q in parts)
         p = np.stack([flat[:, 0] + middle[0], np.full(len(flat), top + 0.03), flat[:, 1] + middle[1]], 1)
-        p[:, 1] += 0.012 * np.sin(np.arctan2(flat[:, 1], flat[:, 0]) * 9 + 1.3) * np.hypot(*flat.T)
+        p[:, 1] += 0.03 * np.sin(np.arctan2(flat[:, 1], flat[:, 0]) * 9 + 1.3) * np.hypot(*flat.T)
     else:
         p = LinearNDInterpolator(before[0], before[1])(flat)
         gone = np.isnan(p[:, 0])
@@ -107,22 +107,28 @@ def settle(name, across, steps, rounds, before=None):
             m = turn == half
             links.append((ids[i[m], j[m]], ids[i[m] + dx, j[m] + dz], step * np.hypot(dx, dz), stiff))
     old, pull = p.copy(), 9.8 / 160 ** 2
+    held = np.hypot(*flat.T) < (0.075 if cloth[0] == "disc" else 0) # The crown of the head keeps its cloth.
+    if before is None and held.any():
+        p[~held, 1] -= (np.hypot(*flat[~held].T) - 0.075) * 0.35
+    crown = p[held].copy()
     for n in range(steps):
-        move = (p - old) * (0.985 if before is None and n < steps * 0.7 else 0.9)
+        move = (p - old) * (0.955 if before is None else 0.9)
         old = p.copy()
         p = p + move
         p[:, 1] -= pull
-        for _ in range(rounds):
+        for turn in range(rounds):
             for i, j, rest, stiff in links:
                 d = p[j] - p[i]
                 length = np.sqrt((d * d).sum(1)) + 1e-9
                 push = (0.5 * stiff * (length - rest) / length)[:, None] * d
                 p[i] += push
                 p[j] -= push
-        gap, out = distance(p, parts)
-        inside = gap < 0.008
-        p[inside] += out[inside] * (0.008 - gap[inside])[:, None]
-        old[inside] += (p[inside] - old[inside]) * 0.75 # The body grips the cloth.
+            if turn % 3 == 2: # The body holds the cloth up while it pulls itself straight.
+                gap, out = distance(p, parts)
+                inside = gap < 0.008
+                p[inside] += out[inside] * (0.008 - gap[inside])[:, None]
+                p[held] = crown
+        old[inside] += (p[inside] - old[inside]) * 0.8 # And grips it.
         low = p[:, 1] < 0.004
         p[low, 1] = 0.004
         old[low] = p[low]
@@ -131,8 +137,8 @@ def settle(name, across, steps, rounds, before=None):
 
 def drape(name):
     color, faces = FIGURES[name][3:]
-    coarse = settle(name, 56, 700, 14)
-    finer = settle(name, 112, 160, 14, coarse)
+    coarse = settle(name, 56, 700, 15)
+    finer = settle(name, 112, 160, 15, coarse)
     _, p, ids = settle(name, 200, 110, 12, finer)
     quads = np.stack([ids[:-1, :-1], ids[1:, :-1], ids[1:, 1:], ids[:-1, 1:]], -1).reshape(-1, 4)
     quads = quads[(quads >= 0).all(1)]
