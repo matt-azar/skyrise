@@ -25,7 +25,7 @@ import_project
 if [[ "${1:-}" == --loads ]]; then
 	mkdir -p "$root/out" && touch "$root/out/.gdignore"
 	rm -f "$root/data/looks.tres"
-	for level in -9 -7 -6 -5 -3 -2 1 4 6 8 10 12 13 14 18 21 22 26 30 31 35 40 42 45 52 53 58 65 70 72 74 80; do
+	for level in -9 -7 -6 -5 -3 -2 1 4 6 8 10 12 13 14 18 21 22 26 30 31 35 40 42 45 47 52 53 58 65 70 72 74 80; do
 		# The lobby is loaded from the start, so it is reached from somewhere else.
 		timeout 300 "$godot" --headless --verbose --path "$root" -- --new --rides="$([[ $level != 1 ]] || echo 4,)$level" --loads 2>&1
 	done | awk '
@@ -53,7 +53,7 @@ if [[ "${1:-}" == --loads ]]; then
 fi
 if [[ "${1:-}" == --rides ]]; then
 	shift
-	[[ "${1:-all}" != all ]] || set -- -9 -7 -6 -5 -3 -2 4 6 8 10 12 13 14 18 21 22 26 30 31 35 40 42 45 52 53 58 65 70 72 74 80 4,1
+	[[ "${1:-all}" != all ]] || set -- -9 -7 -6 -5 -3 -2 4 6 8 10 12 13 14 18 21 22 26 30 31 35 40 42 45 47 52 53 58 65 70 72 74 80 4,1
 	for levels in "$@"; do
 		run=("$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"})
 		if [[ -n "${SKYRISE_HEADLESS:-}" ]]; then

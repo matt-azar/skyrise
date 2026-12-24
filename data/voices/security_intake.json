@@ -1,0 +1,6 @@
+{
+ "lines": {
+  "next": {"voice": "af_nicole", "text": "Your number. Please come to the counter. There is nobody at the counter.", "effect": "speaker", "speed": 0.95},
+  "again": {"voice": "af_nicole", "text": "Your number, again. Welcome back. Somebody is looking after you.", "effect": "speaker", "speed": 0.95}
+ }
+}

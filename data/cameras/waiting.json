@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "hall", "name": "Waiting room", "at": [-19.55, 2.6, 1.75], "aim": [0.0, 1.1, 5.95]},
+    {"id": "hall_west", "name": "Waiting room, west", "at": [-19.55, 2.6, -4.75], "aim": [-11.5, 1.1, -1.95]},
+    {"id": "hall_east", "name": "Waiting room, east", "at": [3.45, 2.6, -4.75], "aim": [11.5, 1.1, -1.95]},
+    {"id": "hall_back", "name": "Waiting room, back", "at": [-2.55, 2.6, -4.75], "aim": [0.0, 1.1, -3.7]},
+    {"id": "back_office", "name": "Back office", "at": [-15.55, 2.6, 11.05], "aim": [2.0, 1.1, 12.8]},
+    {"id": "custody", "name": "Custody", "at": [-16.45, 2.6, 11.05], "aim": [-18.0, 1.1, 12.8]},
+    {"id": "corridor", "name": "Corridor", "at": [-19.55, 2.6, -7.15], "aim": [-7.0, 1.1, -6.4]},
+    {"id": "identification", "name": "Identification", "at": [6.45, 2.6, -9.55], "aim": [13.0, 1.1, -7.6]},
+    {"id": "lost_property", "name": "Lost property", "at": [19.55, 2.6, -10.45], "aim": [13.0, 1.1, -12.5]},
+    {"id": "records", "name": "Records", "at": [-4.75, 2.6, -8.05], "aim": [0.4, 1.1, -11.3]}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "l35_west", "name": "Level 35, west", "at": [-8.45, 3.75, -14.55], "aim": [-14.0, 1.1, 0.0]},
+    {"id": "l35_middle", "name": "Level 35, midway", "at": [7.55, 3.75, 14.55], "aim": [0.0, 1.1, 8.15]},
+    {"id": "l35_east", "name": "Level 35, east", "at": [19.55, 3.75, -4.55], "aim": [14.0, 1.1, 5.0]},
+    {"id": "l35_slide", "name": "Level 35, slide", "at": [8.45, 3.75, -5.45], "aim": [12.1, 1.1, -10.0]},
+    {"id": "l35_moon", "name": "Moon ride", "at": [7.55, 3.75, -5.45], "aim": [0.0, 1.1, -10.0]},
+    {"id": "l35_lost_children", "name": "Lost children", "at": [19.55, 3.75, -5.45], "aim": [18.1, 1.1, -10.0]},
+    {"id": "l36_west", "name": "Level 36, west", "storey": 1, "at": [-8.45, 3.75, -14.55], "aim": [-14.0, 1.1, 0.0]},
+    {"id": "l36_middle", "name": "Level 36, midway", "storey": 1, "at": [-7.55, 3.75, 1.75], "aim": [0.0, 1.1, 8.15]},
+    {"id": "l36_east", "name": "Level 36, east", "storey": 1, "at": [19.55, 3.75, -4.55], "aim": [14.0, 1.1, 5.0]},
+    {"id": "l36_slide", "name": "Level 36, slide", "storey": 1, "at": [8.45, 3.75, -14.55], "aim": [12.1, 1.1, -10.0]},
+    {"id": "l36_bumpers", "name": "Bumper cars", "storey": 1, "at": [-7.55, 3.75, -5.45], "aim": [0.0, 1.1, -10.0]},
+    {"id": "l36_workshop", "name": "Workshop", "storey": 1, "at": [19.55, 3.75, -14.55], "aim": [18.1, 1.1, -10.0]},
+    {"id": "l37_west", "name": "Level 37, west", "storey": 2, "at": [-8.45, 3.75, -14.55], "aim": [-14.0, 1.1, 0.0]},
+    {"id": "l37_middle", "name": "Level 37, midway", "storey": 2, "at": [-7.55, 3.75, 14.55], "aim": [0.0, 1.1, 8.15]},
+    {"id": "l37_east", "name": "Level 37, east", "storey": 2, "at": [19.55, 3.75, -4.55], "aim": [14.0, 1.1, 5.0]},
+    {"id": "l37_slide", "name": "Level 37, slide", "storey": 2, "at": [8.45, 3.75, -14.55], "aim": [12.1, 1.1, -10.0]},
+    {"id": "l37_fun_house", "name": "Fun house", "storey": 2, "at": [7.55, 3.0, -5.45], "aim": [0.0, 1.1, -10.0]},
+    {"id": "l37_office", "name": "Park office", "storey": 2, "at": [16.65, 3.75, -14.55], "aim": [18.1, 1.1, -10.0]},
+    {"id": "l38_west", "name": "Level 38, west", "storey": 3, "look": "wall", "yaw": 180.0, "at": [-8.45, 3.1, 14.98], "aim": [-14.0, 1.1, 0.0]},
+    {"id": "l38_middle", "name": "Level 38, midway", "storey": 3, "look": "wall", "yaw": 180.0, "at": [7.55, 3.1, 14.85], "aim": [0.0, 1.1, 8.15]},
+    {"id": "l38_east", "name": "Level 38, east", "storey": 3, "look": "wall", "yaw": -90.0, "at": [19.85, 3.1, 14.55], "aim": [14.0, 1.1, 5.0]},
+    {"id": "l38_slide", "name": "Level 38, slide", "storey": 3, "look": "wall", "yaw": 90.0, "at": [8.1, 3.1, -14.55], "aim": [12.1, 1.1, -10.0]},
+    {"id": "l38_tea_garden", "name": "Tea garden", "storey": 3, "look": "wall", "yaw": 90.0, "at": [-7.9, 3.1, -5.45], "aim": [0.0, 1.1, -10.0]},
+    {"id": "l38_overlook", "name": "Overlook", "storey": 3, "look": "wall", "yaw": 0.0, "at": [16.65, 3.1, -14.98], "aim": [18.1, 1.1, -10.0]}
+  ]
+}

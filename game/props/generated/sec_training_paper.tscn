@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 06e97c93b019156128e72670ab8e80cb as 0389c83a93858a77a5a6556447c37b31
+
+[ext_resource type="Script" path="res://game/props/security/training/paper.gd" id="ext_1"]
+
+[node name="SecTrainingPaper" type="StaticBody3D" unique_id=1034008899]
+script = ExtResource("ext_1")

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "vestibule", "name": "Vestibule", "at": [-7.55, 4.6, 1.75], "aim": [0.0, 1.1, 7.65]},
+    {"id": "hall", "name": "Hall", "look": "wall", "yaw": -90.0, "at": [-8.1, 3.1, 16.85], "aim": [-19.0, 1.1, 9.3]},
+    {"id": "bookkeeping", "name": "Bookkeeping", "at": [-29.55, 3.4, 0.85], "aim": [-24.5, 1.1, -3.85]},
+    {"id": "manager", "name": "Manager's office", "at": [-18.55, 3.4, 0.85], "aim": [-13.5, 1.1, -3.85]},
+    {"id": "booths", "name": "Booths", "at": [-29.55, 3.2, 17.75], "aim": [-19.0, 1.1, 20.4]},
+    {"id": "guardroom", "name": "Guardroom", "at": [-7.55, 3.2, 14.45], "aim": [-4.0, 1.1, 18.0]},
+    {"id": "vault_foyer", "name": "Vault foyer", "at": [-36.55, 3.2, 7.45], "aim": [-33.5, 1.1, 11.0]},
+    {"id": "boxes_new", "name": "Safe deposit, new", "at": [-45.55, 3.2, 6.45], "aim": [-41.5, 1.1, 11.0]},
+    {"id": "boxes_old", "name": "Safe deposit, old", "at": [-45.55, 3.2, -3.55], "aim": [-41.5, 1.1, 1.0]},
+    {"id": "cash_cage", "name": "Cash cage", "at": [-45.55, 3.2, 16.45], "aim": [-41.5, 1.1, 20.0]},
+    {"id": "breach", "name": "Breach", "at": [-43.55, 2.8, -10.95], "aim": [-41.5, 1.1, -7.7]},
+    {"id": "gallery", "name": "Gallery", "at": [45.55, 2.5, -11.85], "aim": [0.0, 1.1, -12.7]},
+    {"id": "water_store", "name": "Water store", "at": [-26.45, 3.4, -14.45], "aim": [-36.0, 1.1, -22.0]},
+    {"id": "ration_store", "name": "Ration store", "at": [-25.55, 3.0, -14.45], "aim": [-18.0, 1.1, -22.0]},
+    {"id": "air_plant", "name": "Air plant", "at": [5.55, 4.6, -14.45], "aim": [-2.0, 1.1, -22.0]},
+    {"id": "generator_room", "name": "Generator room", "at": [6.45, 4.6, -29.55], "aim": [11.0, 1.1, -22.0]},
+    {"id": "dorm_north", "name": "Dorm north", "at": [45.55, 2.7, -14.45], "aim": [31.0, 1.1, -22.0]},
+    {"id": "command", "name": "Command", "at": [19.55, 3.2, -1.45], "aim": [14.0, 1.1, -6.2]},
+    {"id": "intake", "name": "Intake", "at": [8.45, 2.7, 7.55], "aim": [14.0, 1.1, 3.5]},
+    {"id": "sickbay", "name": "Sickbay", "at": [32.55, 2.7, -1.65], "aim": [27.8, 1.1, -6.3]},
+    {"id": "classroom", "name": "Classroom", "at": [33.45, 2.7, -10.95], "aim": [39.5, 1.1, -6.3]},
+    {"id": "a_street", "name": "A street", "at": [23.05, 2.5, 0.75], "aim": [34.3, 1.1, 0.0]},
+    {"id": "dorm_south", "name": "Dorm south", "at": [45.55, 2.7, 1.65], "aim": [34.3, 1.1, 7.6]},
+    {"id": "rec_room", "name": "Rec room", "at": [19.55, 2.7, 20.55], "aim": [14.0, 1.1, 17.5]},
+    {"id": "chapel", "name": "Chapel", "at": [14.55, 2.7, 21.45], "aim": [11.5, 1.1, 23.5]},
+    {"id": "canteen", "name": "Canteen", "at": [35.55, 3.0, 25.55], "aim": [28.0, 1.1, 20.0]},
+    {"id": "kitchen", "name": "Kitchen", "at": [36.45, 3.0, 14.45], "aim": [41.0, 1.1, 20.0]}
+  ]
+}

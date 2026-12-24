@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id":"main_hall","name":"Main Hall","at":[-7.55,3.2,1.75],"aim":[0.0,1.1,8.15]},
+    {"id":"west_wing","name":"West Wing","at":[-8.45,3.2,-4.55],"aim":[-14.0,1.1,5.0]},
+    {"id":"east_wing","name":"East Wing","at":[8.45,3.2,14.55],"aim":[14.0,1.1,5.0]},
+    {"id":"party_room","name":"Party Room","at":[-19.55,3.2,-14.55],"aim":[-10.0,1.1,-10.0]},
+    {"id":"workshop","name":"Workshop","at":[0.45,3.2,-14.55],"aim":[10.0,1.1,-10.0]}
+  ]
+}

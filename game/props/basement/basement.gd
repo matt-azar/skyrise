@@ -14,6 +14,7 @@ signal crossed(level: int)
 const POWER_OFF := "basement:power_off"
 const DARK := "#1b1c1c r0.5"
 const FORGET_SECONDS := 20.0
+const RECORD_FOR := 800 # Milliseconds for the security cameras, on the stairs.
 
 var crossing := false
 
@@ -82,6 +83,7 @@ func cross(level: int) -> void:
 	var path := _path(level)
 	while _coming.get(path) == null and _coming.has(path):
 		await get_tree().process_frame
+	await _game.elevator.record_floor(RECORD_FOR)
 	var from := _game.floors.base
 	if await _game.floors.load_floor(level, false, _is_stair_to.bind(from)):
 		_game.elevator.close_doors()

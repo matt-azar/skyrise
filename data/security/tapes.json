@@ -1,0 +1,87 @@
+{
+  "lost": [
+    {
+      "id": "none_basement",
+      "number": "B2",
+      "name": "Lower basement"
+    },
+    {
+      "id": "none_13",
+      "number": "13½",
+      "name": "Between"
+    },
+    {
+      "id": "none_33",
+      "number": "33",
+      "name": "The other one"
+    },
+    {
+      "id": "none_82",
+      "number": "82",
+      "name": "Roof garden"
+    },
+    {
+      "id": "none_0",
+      "number": "0",
+      "name": "No title"
+    },
+    {
+      "id": "none_47",
+      "number": "47",
+      "name": "This one, before"
+    }
+  ],
+  "labels": [
+    "LEVEL 9. OCT. 3, 1956. Nothing. Initialed E.P.",
+    "LEVEL 12. A chair. See card index, CHAIRS.",
+    "LOBBY. Rain, eight hours. Initialed R.O.",
+    "LEVEL 30. Plant moved. Plant moved back.",
+    "LEVEL 22. Corridor. Tape is two minutes longer than the night.",
+    "LEVEL 5. Fish. All present.",
+    "LEVEL 45. Nobody on set. Applause.",
+    "LEVEL 17. Clean. Too clean? Initialed IVY.",
+    "ELEVATOR. Doors open, doors close. 1,140 times.",
+    "LEVEL 10. The film ran. Nobody ran it.",
+    "LEVEL 58. Leaves.",
+    "LEVEL 27. One box, going home by itself.",
+    "The label says SEE OTHER SIDE. The other side says the same.",
+    "LEVEL 80. Party. No guests.",
+    "Your floor. Your birthday. Nothing."
+  ],
+  "returns": [
+    "Returned: LOBBY. Remark: \"Watched to the end. Would not again.\"",
+    "Returned: LEVEL 12, by the night watch. Remark: none.",
+    "Returned before it was borrowed. File under OTHER.",
+    "Returned: LEVEL 52. Remark: \"There is no sound on it. I heard it.\"",
+    "Returned: blank. It was not blank when it left.",
+    "Returned: LEVEL 6. Remark: \"The whale is fine.\""
+  ],
+  "high": [
+    "Top shelf. NEW YEAR'S EVE, every year. The same balloon.",
+    "Top shelf. DO NOT REWIND. Somebody has.",
+    "Top shelf. A lunch, in wax paper, dated 1961. It still looks good.",
+    "Top shelf. TEST PATTERN, REELS 1 TO 40.",
+    "Top shelf. WINDOWS, OUTSIDE OF. The view is from too far out.",
+    "Top shelf. THIS SHELF. It shows a ladder.",
+    "Top shelf. PRUITT, FIRST DAY. PRUITT, LAST DAY. The dates are in the wrong order.",
+    "Top shelf. SPARE HOUR, FOR EMERGENCIES.",
+    "Top shelf. Dust, with one clean square."
+  ],
+  "trims": [
+    "Short ends of tape. One shows half a door.",
+    "A trim marked 3:10 TO 3:25. There are a lot of those.",
+    "A strip of the lobby. The clock in it has no hands yet.",
+    "Four frames of a chair, facing the camera.",
+    "A strip marked KEEP. It was in the bin."
+  ],
+  "files": [
+    "Loan slips, 1968. All signed out to the same name, in different hands.",
+    "A folder marked NOTHING TO REPORT. It is the thickest one.",
+    "Camera positions. One arrow points at this cabinet.",
+    "Letters of thanks. Most are for finding umbrellas.",
+    "Hangers. No folders.",
+    "Complaints about the chair. Filed under CHAIR, not under COMPLAINTS.",
+    "A drawer of spare drawer labels.",
+    "Floor plans. The security floor has a room on its plan that says TAPES, and one behind it that says TAPES."
+  ]
+}

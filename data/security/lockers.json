@@ -1,0 +1,4151 @@
+{
+ "things": {
+  "flashlight": {
+   "title": "Flashlight",
+   "size": [
+    0.06,
+    0.06,
+    0.26
+   ],
+   "kind": "flashlight",
+   "put": "security_lockers_click",
+   "boxes": [
+    {
+     "size": [
+      0.036,
+      0.17,
+      0.036
+     ],
+     "at": [
+      0,
+      -0.055,
+      0.03
+     ],
+     "material": "#15171a r0.35 m0.4",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.06,
+      0.06,
+      0.06
+     ],
+     "at": [
+      0,
+      0,
+      -0.09
+     ],
+     "material": "#15171a r0.35 m0.4",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.05,
+      0.004,
+      0.05
+     ],
+     "at": [
+      0,
+      0.028,
+      -0.121
+     ],
+     "material": "#cfd6d2 r0.1",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.012,
+      0.006,
+      0.026
+     ],
+     "at": [
+      0,
+      0.047,
+      -0.03
+     ],
+     "material": "#8c2f22 r0.4",
+     "solid": false
+    }
+   ]
+  },
+  "cap_day": {
+   "title": "Guard's cap",
+   "size": [
+    0.26,
+    0.11,
+    0.28
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.256,
+      0.1,
+      0.256
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.104,
+       0
+      ],
+      [
+       0.106,
+       0.004
+      ],
+      [
+       0.1,
+       0.05
+      ],
+      [
+       0.128,
+       0.078
+      ],
+      [
+       0.124,
+       0.088
+      ],
+      [
+       0.06,
+       0.098
+      ],
+      [
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.216,
+      0.036,
+      0.216
+     ],
+     "at": [
+      0,
+      0.004,
+      0
+     ],
+     "material": "#e0a040 r0.6",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0.1065,
+       0
+      ],
+      [
+       0.108,
+       0.003
+      ],
+      [
+       0.1045,
+       0.034
+      ],
+      [
+       0.102,
+       0.036
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.186,
+      0.122,
+      0.004
+     ],
+     "at": [
+      0,
+      -0.055,
+      0.092
+     ],
+     "material": "#15120f r0.25",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.093,
+       0.0179
+      ],
+      [
+       -0.0846,
+       0.0467
+      ],
+      [
+       -0.0725,
+       0.0722
+      ],
+      [
+       -0.0573,
+       0.0933
+      ],
+      [
+       -0.0397,
+       0.109
+      ],
+      [
+       -0.0203,
+       0.1187
+      ],
+      [
+       0,
+       0.122
+      ],
+      [
+       0.0203,
+       0.1187
+      ],
+      [
+       0.0397,
+       0.109
+      ],
+      [
+       0.0573,
+       0.0933
+      ],
+      [
+       0.0725,
+       0.0722
+      ],
+      [
+       0.0846,
+       0.0467
+      ],
+      [
+       0.093,
+       0.0179
+      ],
+      [
+       0.07,
+       0.03
+      ],
+      [
+       -0.07,
+       0.03
+      ]
+     ],
+     "turn": [
+      96,
+      0,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.036,
+      0.042,
+      0.004
+     ],
+     "at": [
+      0,
+      0.034,
+      0.107
+     ],
+     "material": "brass",
+     "radius": 0.0015,
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "at": [
+      -0.076,
+      0.012,
+      0.076
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "sphere"
+    },
+    {
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "at": [
+      0.076,
+      0.012,
+      0.076
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "sphere"
+    }
+   ],
+   "verb": "Tip it",
+   "lines": [
+    "You salute. Somewhere, a screen salutes back.",
+    "It fits. It was already the right size."
+   ],
+   "sound": "rustle",
+   "metal": false,
+   "pose": [
+    0,
+    0.094,
+    0.012,
+    5,
+    180,
+    0
+   ],
+   "put": "rustle"
+  },
+  "cap_night": {
+   "title": "Night cap",
+   "size": [
+    0.26,
+    0.11,
+    0.28
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.256,
+      0.1,
+      0.256
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#16181c r0.85",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.104,
+       0
+      ],
+      [
+       0.106,
+       0.004
+      ],
+      [
+       0.1,
+       0.05
+      ],
+      [
+       0.128,
+       0.078
+      ],
+      [
+       0.124,
+       0.088
+      ],
+      [
+       0.06,
+       0.098
+      ],
+      [
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.216,
+      0.036,
+      0.216
+     ],
+     "at": [
+      0,
+      0.004,
+      0
+     ],
+     "material": "#2a4a40 r0.6",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0.1065,
+       0
+      ],
+      [
+       0.108,
+       0.003
+      ],
+      [
+       0.1045,
+       0.034
+      ],
+      [
+       0.102,
+       0.036
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.186,
+      0.122,
+      0.004
+     ],
+     "at": [
+      0,
+      -0.055,
+      0.092
+     ],
+     "material": "#15120f r0.25",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.093,
+       0.0179
+      ],
+      [
+       -0.0846,
+       0.0467
+      ],
+      [
+       -0.0725,
+       0.0722
+      ],
+      [
+       -0.0573,
+       0.0933
+      ],
+      [
+       -0.0397,
+       0.109
+      ],
+      [
+       -0.0203,
+       0.1187
+      ],
+      [
+       0,
+       0.122
+      ],
+      [
+       0.0203,
+       0.1187
+      ],
+      [
+       0.0397,
+       0.109
+      ],
+      [
+       0.0573,
+       0.0933
+      ],
+      [
+       0.0725,
+       0.0722
+      ],
+      [
+       0.0846,
+       0.0467
+      ],
+      [
+       0.093,
+       0.0179
+      ],
+      [
+       0.07,
+       0.03
+      ],
+      [
+       -0.07,
+       0.03
+      ]
+     ],
+     "turn": [
+      96,
+      0,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.036,
+      0.042,
+      0.004
+     ],
+     "at": [
+      0,
+      0.034,
+      0.107
+     ],
+     "material": "brass",
+     "radius": 0.0015,
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "at": [
+      -0.076,
+      0.012,
+      0.076
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "sphere"
+    },
+    {
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "at": [
+      0.076,
+      0.012,
+      0.076
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "sphere"
+    }
+   ],
+   "verb": "Tip it",
+   "lines": [
+    "The lining is still warm.",
+    "Inside it, in ink: IF FOUND, KEEP WALKING."
+   ],
+   "sound": "rustle",
+   "metal": false,
+   "pose": [
+    0,
+    0.094,
+    0.012,
+    5,
+    180,
+    0
+   ],
+   "put": "rustle"
+  },
+  "cap_small": {
+   "title": "Small cap",
+   "size": [
+    0.26,
+    0.11,
+    0.28
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.256,
+      0.1,
+      0.256
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.104,
+       0
+      ],
+      [
+       0.106,
+       0.004
+      ],
+      [
+       0.1,
+       0.05
+      ],
+      [
+       0.128,
+       0.078
+      ],
+      [
+       0.124,
+       0.088
+      ],
+      [
+       0.06,
+       0.098
+      ],
+      [
+       0,
+       0.1
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.216,
+      0.036,
+      0.216
+     ],
+     "at": [
+      0,
+      0.004,
+      0
+     ],
+     "material": "#a8482a r0.6",
+     "solid": false,
+     "shape": "lathe",
+     "points": [
+      [
+       0.1065,
+       0
+      ],
+      [
+       0.108,
+       0.003
+      ],
+      [
+       0.1045,
+       0.034
+      ],
+      [
+       0.102,
+       0.036
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.186,
+      0.122,
+      0.004
+     ],
+     "at": [
+      0,
+      -0.055,
+      0.092
+     ],
+     "material": "#15120f r0.25",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.093,
+       0.0179
+      ],
+      [
+       -0.0846,
+       0.0467
+      ],
+      [
+       -0.0725,
+       0.0722
+      ],
+      [
+       -0.0573,
+       0.0933
+      ],
+      [
+       -0.0397,
+       0.109
+      ],
+      [
+       -0.0203,
+       0.1187
+      ],
+      [
+       0,
+       0.122
+      ],
+      [
+       0.0203,
+       0.1187
+      ],
+      [
+       0.0397,
+       0.109
+      ],
+      [
+       0.0573,
+       0.0933
+      ],
+      [
+       0.0725,
+       0.0722
+      ],
+      [
+       0.0846,
+       0.0467
+      ],
+      [
+       0.093,
+       0.0179
+      ],
+      [
+       0.07,
+       0.03
+      ],
+      [
+       -0.07,
+       0.03
+      ]
+     ],
+     "turn": [
+      96,
+      0,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.036,
+      0.042,
+      0.004
+     ],
+     "at": [
+      0,
+      0.034,
+      0.107
+     ],
+     "material": "brass",
+     "radius": 0.0015,
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "at": [
+      -0.076,
+      0.012,
+      0.076
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "sphere"
+    },
+    {
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "at": [
+      0.076,
+      0.012,
+      0.076
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "sphere"
+    }
+   ],
+   "verb": "Tip it",
+   "lines": [
+    "A size too small. Your thoughts are neater.",
+    "It belonged to somebody careful."
+   ],
+   "sound": "rustle",
+   "metal": false,
+   "pose": [
+    0,
+    0.094,
+    0.012,
+    5,
+    180,
+    0
+   ],
+   "put": "rustle"
+  },
+  "jacket_day": {
+   "title": "Day jacket",
+   "size": [
+    0.52,
+    0.9,
+    0.16
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.46,
+      0.8,
+      0.13
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.2,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.2,
+       0.55
+      ],
+      [
+       0.23,
+       0.72
+      ],
+      [
+       0.08,
+       0.8
+      ],
+      [
+       -0.08,
+       0.8
+      ],
+      [
+       -0.23,
+       0.72
+      ],
+      [
+       -0.2,
+       0.55
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.56,
+      0.74,
+      0.06
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "radius": 0.055,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.2,
+       0.74,
+       0
+      ],
+      [
+       -0.27,
+       0.5,
+       0.01
+      ],
+      [
+       -0.28,
+       0.2,
+       0.03
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.56,
+      0.74,
+      0.06
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "radius": 0.055,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.2,
+       0.74,
+       0
+      ],
+      [
+       0.27,
+       0.5,
+       0.01
+      ],
+      [
+       0.28,
+       0.2,
+       0.03
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.16,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.29,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.42,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.55,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.68,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.012
+     ],
+     "at": [
+      -0.11,
+      0.27,
+      0.066
+     ],
+     "material": "#16202a r0.9",
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.012
+     ],
+     "at": [
+      0.11,
+      0.27,
+      0.066
+     ],
+     "material": "#16202a r0.9",
+     "solid": false
+    },
+    {
+     "size": [
+      0.06,
+      0.06,
+      0.003
+     ],
+     "at": [
+      0.1,
+      0.53,
+      0.066
+     ],
+     "material": "brass",
+     "radius": 0.001,
+     "solid": false
+    },
+    {
+     "size": [
+      0.16,
+      0.1,
+      0.012
+     ],
+     "at": [
+      0,
+      0.69,
+      0.064
+     ],
+     "material": "#e6dfc8 r0.85",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.08,
+       0.1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0.08,
+       0.1
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.32,
+      0.07,
+      0.01
+     ],
+     "at": [
+      0,
+      0.77,
+      0
+     ],
+     "material": "#8a6238 r0.45",
+     "radius": 0.007,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.16,
+       0,
+       0
+      ],
+      [
+       0,
+       0.07,
+       0
+      ],
+      [
+       0.16,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.044,
+      0.098,
+      0.01
+     ],
+     "at": [
+      0,
+      0.83,
+      0
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "radius": 0.004,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0.05,
+       0
+      ],
+      [
+       0.022,
+       0.075,
+       0
+      ],
+      [
+       0,
+       0.098,
+       0
+      ],
+      [
+       -0.02,
+       0.08,
+       0
+      ]
+     ],
+     "sides": 6
+    }
+   ],
+   "verb": "Try it on",
+   "lines": [
+    "It fits. The name inside is yours, spelled wrong.",
+    "A ticket in the pocket: number 47."
+   ],
+   "sound": "rustle",
+   "metal": false,
+   "pose": [
+    0.12,
+    -0.72,
+    -0.8,
+    0,
+    20,
+    0
+   ]
+  },
+  "jacket_night": {
+   "title": "Night jacket",
+   "size": [
+    0.52,
+    0.9,
+    0.16
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.46,
+      0.8,
+      0.13
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.2,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.2,
+       0.55
+      ],
+      [
+       0.23,
+       0.72
+      ],
+      [
+       0.08,
+       0.8
+      ],
+      [
+       -0.08,
+       0.8
+      ],
+      [
+       -0.23,
+       0.72
+      ],
+      [
+       -0.2,
+       0.55
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.56,
+      0.74,
+      0.06
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "radius": 0.055,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.2,
+       0.74,
+       0
+      ],
+      [
+       -0.27,
+       0.5,
+       0.01
+      ],
+      [
+       -0.28,
+       0.2,
+       0.03
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.56,
+      0.74,
+      0.06
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "radius": 0.055,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.2,
+       0.74,
+       0
+      ],
+      [
+       0.27,
+       0.5,
+       0.01
+      ],
+      [
+       0.28,
+       0.2,
+       0.03
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.16,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.29,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.42,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.55,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.68,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.012
+     ],
+     "at": [
+      -0.11,
+      0.27,
+      0.066
+     ],
+     "material": "#16202a r0.9",
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.012
+     ],
+     "at": [
+      0.11,
+      0.27,
+      0.066
+     ],
+     "material": "#16202a r0.9",
+     "solid": false
+    },
+    {
+     "size": [
+      0.06,
+      0.06,
+      0.003
+     ],
+     "at": [
+      0.1,
+      0.53,
+      0.066
+     ],
+     "material": "brass",
+     "radius": 0.001,
+     "solid": false
+    },
+    {
+     "size": [
+      0.16,
+      0.1,
+      0.012
+     ],
+     "at": [
+      0,
+      0.69,
+      0.064
+     ],
+     "material": "#e6dfc8 r0.85",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.08,
+       0.1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0.08,
+       0.1
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.32,
+      0.07,
+      0.01
+     ],
+     "at": [
+      0,
+      0.77,
+      0
+     ],
+     "material": "#8a6238 r0.45",
+     "radius": 0.007,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.16,
+       0,
+       0
+      ],
+      [
+       0,
+       0.07,
+       0
+      ],
+      [
+       0.16,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.044,
+      0.098,
+      0.01
+     ],
+     "at": [
+      0,
+      0.83,
+      0
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "radius": 0.004,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0.05,
+       0
+      ],
+      [
+       0.022,
+       0.075,
+       0
+      ],
+      [
+       0,
+       0.098,
+       0
+      ],
+      [
+       -0.02,
+       0.08,
+       0
+      ]
+     ],
+     "sides": 6
+    }
+   ],
+   "verb": "Try it on",
+   "lines": [
+    "Heavier than the day one. There is more in the pockets.",
+    "Peppermints. A whistle. A list of doors that were open."
+   ],
+   "sound": "rustle",
+   "metal": false,
+   "pose": [
+    0.12,
+    -0.72,
+    -0.8,
+    0,
+    20,
+    0
+   ]
+  },
+  "jacket_spare": {
+   "title": "Spare jacket",
+   "size": [
+    0.52,
+    0.9,
+    0.16
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.46,
+      0.8,
+      0.13
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.2,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.2,
+       0.55
+      ],
+      [
+       0.23,
+       0.72
+      ],
+      [
+       0.08,
+       0.8
+      ],
+      [
+       -0.08,
+       0.8
+      ],
+      [
+       -0.23,
+       0.72
+      ],
+      [
+       -0.2,
+       0.55
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.56,
+      0.74,
+      0.06
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "radius": 0.055,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.2,
+       0.74,
+       0
+      ],
+      [
+       -0.27,
+       0.5,
+       0.01
+      ],
+      [
+       -0.28,
+       0.2,
+       0.03
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.56,
+      0.74,
+      0.06
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#1d2a36 r0.85",
+     "radius": 0.055,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.2,
+       0.74,
+       0
+      ],
+      [
+       0.27,
+       0.5,
+       0.01
+      ],
+      [
+       0.28,
+       0.2,
+       0.03
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.16,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.29,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.42,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.55,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.006,
+      0.018
+     ],
+     "at": [
+      0,
+      0.68,
+      0.068
+     ],
+     "material": "brass",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.012
+     ],
+     "at": [
+      -0.11,
+      0.27,
+      0.066
+     ],
+     "material": "#16202a r0.9",
+     "solid": false
+    },
+    {
+     "size": [
+      0.11,
+      0.012,
+      0.012
+     ],
+     "at": [
+      0.11,
+      0.27,
+      0.066
+     ],
+     "material": "#16202a r0.9",
+     "solid": false
+    },
+    {
+     "size": [
+      0.06,
+      0.06,
+      0.003
+     ],
+     "at": [
+      0.1,
+      0.53,
+      0.066
+     ],
+     "material": "brass",
+     "radius": 0.001,
+     "solid": false
+    },
+    {
+     "size": [
+      0.16,
+      0.1,
+      0.012
+     ],
+     "at": [
+      0,
+      0.69,
+      0.064
+     ],
+     "material": "#e6dfc8 r0.85",
+     "solid": false,
+     "shape": "prism",
+     "points": [
+      [
+       -0.08,
+       0.1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0.08,
+       0.1
+      ]
+     ]
+    },
+    {
+     "size": [
+      0.32,
+      0.07,
+      0.01
+     ],
+     "at": [
+      0,
+      0.77,
+      0
+     ],
+     "material": "#8a6238 r0.45",
+     "radius": 0.007,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.16,
+       0,
+       0
+      ],
+      [
+       0,
+       0.07,
+       0
+      ],
+      [
+       0.16,
+       0,
+       0
+      ]
+     ],
+     "sides": 8
+    },
+    {
+     "size": [
+      0.044,
+      0.098,
+      0.01
+     ],
+     "at": [
+      0,
+      0.83,
+      0
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "radius": 0.004,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0.05,
+       0
+      ],
+      [
+       0.022,
+       0.075,
+       0
+      ],
+      [
+       0,
+       0.098,
+       0
+      ],
+      [
+       -0.02,
+       0.08,
+       0
+      ]
+     ],
+     "sides": 6
+    }
+   ],
+   "verb": "Try it on",
+   "lines": [
+    "Nobody has worn this. It has elbows anyway.",
+    "It still has the pins in it."
+   ],
+   "sound": "rustle",
+   "metal": false,
+   "pose": [
+    0.12,
+    -0.72,
+    -0.8,
+    0,
+    20,
+    0
+   ]
+  },
+  "whistle": {
+   "title": "Whistle",
+   "size": [
+    0.05,
+    0.035,
+    0.06
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.028,
+      0.02,
+      0.028
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "brass",
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.018,
+      0.012,
+      0.04
+     ],
+     "at": [
+      0,
+      0.014,
+      0.018
+     ],
+     "material": "brass",
+     "radius": 0.003,
+     "solid": false
+    },
+    {
+     "size": [
+      0.01,
+      0.012,
+      0.04
+     ],
+     "at": [
+      0,
+      0.012,
+      -0.01
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "radius": 0.002,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0.004,
+       0.008,
+       -0.012
+      ],
+      [
+       0,
+       0.012,
+       -0.02
+      ]
+     ],
+     "sides": 8
+    }
+   ],
+   "verb": "Blow",
+   "lines": [
+    "Sharp. Forty-nine floors of silence, listening.",
+    "Something answered, very low down."
+   ],
+   "sound": "hotel_odd_whistle",
+   "metal": true
+  },
+  "thermos": {
+   "title": "Thermos",
+   "size": [
+    0.09,
+    0.27,
+    0.09
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.08,
+      0.2,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#2a4a40 r0.4",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.083,
+      0.02,
+      0.083
+     ],
+     "at": [
+      0,
+      0.16,
+      0
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.07,
+      0.06,
+      0.07
+     ],
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "material": "#cfc8ae r0.5",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "verb": "Drink",
+   "lines": [
+    "Soup. Still hot. Whose shift was this?",
+    "Hotter."
+   ],
+   "sound": "slurp",
+   "metal": true
+  },
+  "polish": {
+   "title": "Tin of polish",
+   "size": [
+    0.09,
+    0.03,
+    0.09
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.085,
+      0.024,
+      0.085
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#15120f r0.25",
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.087,
+      0.008,
+      0.087
+     ],
+     "at": [
+      0,
+      0.018,
+      0
+     ],
+     "material": "#a8482a r0.35",
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "words": [
+    {
+     "text": "BLACK OX",
+     "height": 0.012,
+     "at": [
+      0,
+      0.0275,
+      0
+     ],
+     "color": "f2efe4",
+     "font": "sign",
+     "turn": [
+      -90,
+      0,
+      0
+     ]
+    }
+   ],
+   "verb": "Sniff",
+   "lines": [
+    "Turpentine and Sunday evenings."
+   ],
+   "sound": "lid"
+  },
+  "notebook": {
+   "title": "Guard's notebook",
+   "size": [
+    0.1,
+    0.02,
+    0.15
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.09,
+      0.014,
+      0.14
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#15120f r0.25",
+     "radius": 0.003,
+     "solid": false
+    },
+    {
+     "size": [
+      0.085,
+      0.01,
+      0.136
+     ],
+     "at": [
+      0.003,
+      0.002,
+      0
+     ],
+     "material": "#e6dfc8 r0.85",
+     "solid": false
+    }
+   ],
+   "verb": "Read",
+   "lines": [
+    "\"All quiet. All quiet. All quiet. Quieter.\"",
+    "\"Waved at camera 9. It did not wave back. Good.\"",
+    "\"Somebody has my handwriting.\""
+   ],
+   "sound": "page",
+   "metal": false
+  },
+  "photo": {
+   "title": "Framed photograph",
+   "size": [
+    0.16,
+    0.2,
+    0.04
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.15,
+      0.19,
+      0.012
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#8a6238 r0.45",
+     "radius": 0.003,
+     "turn": [
+      -8,
+      0,
+      0
+     ],
+     "solid": false
+    },
+    {
+     "size": [
+      0.12,
+      0.16,
+      0.002
+     ],
+     "at": [
+      0,
+      0.015,
+      0.007
+     ],
+     "material": "#c8b88a r0.5",
+     "turn": [
+      -8,
+      0,
+      0
+     ],
+     "solid": false
+    },
+    {
+     "size": [
+      0.12,
+      0.05,
+      0.002
+     ],
+     "at": [
+      0,
+      0.016,
+      0.0085
+     ],
+     "material": "#6a5a3c r0.6",
+     "turn": [
+      -8,
+      0,
+      0
+     ],
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.04,
+      0.002
+     ],
+     "at": [
+      -0.04,
+      0.04,
+      0.0085
+     ],
+     "material": "#3a3428 r0.7",
+     "turn": [
+      -8,
+      0,
+      0
+     ],
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.04,
+      0.002
+     ],
+     "at": [
+      -0.02,
+      0.04,
+      0.0085
+     ],
+     "material": "#3a3428 r0.7",
+     "turn": [
+      -8,
+      0,
+      0
+     ],
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.04,
+      0.002
+     ],
+     "at": [
+      0.02,
+      0.04,
+      0.0085
+     ],
+     "material": "#3a3428 r0.7",
+     "turn": [
+      -8,
+      0,
+      0
+     ],
+     "solid": false
+    },
+    {
+     "size": [
+      0.012,
+      0.04,
+      0.002
+     ],
+     "at": [
+      0.04,
+      0.04,
+      0.0085
+     ],
+     "material": "#3a3428 r0.7",
+     "turn": [
+      -8,
+      0,
+      0
+     ],
+     "solid": false
+    }
+   ],
+   "verb": "Look closer",
+   "lines": [
+    "The night watch, in a row. There is a gap, as if for one more.",
+    "They are all looking at the gap."
+   ],
+   "sound": "clink",
+   "metal": false
+  },
+  "orange": {
+   "title": "Orange",
+   "size": [
+    0.08,
+    0.08,
+    0.08
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.078,
+      0.074,
+      0.078
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#d87a20 r0.6",
+     "solid": false,
+     "shape": "sphere"
+    },
+    {
+     "size": [
+      0.008,
+      0.006,
+      0.008
+     ],
+     "at": [
+      0,
+      0.072,
+      0
+     ],
+     "material": "#3f5a2a r0.8",
+     "solid": false
+    }
+   ],
+   "verb": "Peel",
+   "gone": true,
+   "lines": [
+    "It smells of somewhere with weather.",
+    "Sweet.",
+    "The last piece. You kept the seed without meaning to."
+   ],
+   "sound": "bite",
+   "metal": false
+  },
+  "boots": {
+   "title": "Pair of boots",
+   "size": [
+    0.26,
+    0.2,
+    0.3
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.09,
+      0.015,
+      0.27
+     ],
+     "at": [
+      -0.065,
+      0,
+      0.01
+     ],
+     "material": "#15120f r0.25",
+     "radius": 0.005,
+     "solid": false
+    },
+    {
+     "size": [
+      0.085,
+      0.06,
+      0.25
+     ],
+     "at": [
+      -0.065,
+      0.015,
+      0.015
+     ],
+     "material": "#1c1815 r0.2",
+     "radius": 0.025,
+     "solid": false
+    },
+    {
+     "size": [
+      0.085,
+      0.14,
+      0.1
+     ],
+     "at": [
+      -0.065,
+      0.055,
+      -0.06
+     ],
+     "material": "#1c1815 r0.2",
+     "radius": 0.025,
+     "solid": false
+    },
+    {
+     "size": [
+      0.09,
+      0.015,
+      0.27
+     ],
+     "at": [
+      0.065,
+      0,
+      0.01
+     ],
+     "material": "#15120f r0.25",
+     "radius": 0.005,
+     "solid": false
+    },
+    {
+     "size": [
+      0.085,
+      0.06,
+      0.25
+     ],
+     "at": [
+      0.065,
+      0.015,
+      0.015
+     ],
+     "material": "#1c1815 r0.2",
+     "radius": 0.025,
+     "solid": false
+    },
+    {
+     "size": [
+      0.085,
+      0.14,
+      0.1
+     ],
+     "at": [
+      0.065,
+      0.055,
+      -0.06
+     ],
+     "material": "#1c1815 r0.2",
+     "radius": 0.025,
+     "solid": false
+    }
+   ],
+   "verb": "Look",
+   "lines": [
+    "Shined until they give the light back.",
+    "Laced, from the inside."
+   ],
+   "sound": "thud",
+   "metal": false
+  },
+  "umbrella": {
+   "title": "Wet umbrella",
+   "size": [
+    0.07,
+    0.07,
+    0.5
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.05,
+      0.36,
+      0.05
+     ],
+     "at": [
+      0,
+      -0.145,
+      0.03
+     ],
+     "material": "#2a4a40 r0.7",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.012,
+      0.5,
+      0.012
+     ],
+     "at": [
+      0,
+      -0.215,
+      0
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.03,
+      0.08,
+      0.03
+     ],
+     "at": [
+      0,
+      -0.005,
+      0.22
+     ],
+     "material": "#8a6238 r0.45",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    }
+   ],
+   "verb": "Shake",
+   "lines": [
+    "Seawater.",
+    "There is sand in it."
+   ],
+   "sound": "rustle"
+  },
+  "keys_cells": {
+   "title": "Ring of cell keys",
+   "size": [
+    0.07,
+    0.03,
+    0.1
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.04,
+      0.01,
+      0.04
+     ],
+     "at": [
+      0,
+      0.004,
+      -0.025
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "radius": 0.002,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.02,
+       0,
+       0
+      ],
+      [
+       0.0173,
+       0,
+       0.01
+      ],
+      [
+       0.01,
+       0,
+       0.0173
+      ],
+      [
+       0,
+       0,
+       0.02
+      ],
+      [
+       -0.01,
+       0,
+       0.0173
+      ],
+      [
+       -0.0173,
+       0,
+       0.01
+      ],
+      [
+       -0.02,
+       0,
+       0
+      ],
+      [
+       -0.0173,
+       0,
+       -0.01
+      ],
+      [
+       -0.01,
+       0,
+       -0.0173
+      ],
+      [
+       0,
+       0,
+       -0.02
+      ],
+      [
+       0.01,
+       0,
+       -0.0173
+      ],
+      [
+       0.0173,
+       0,
+       -0.01
+      ],
+      [
+       0.02,
+       0,
+       0
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.02,
+      0.003,
+      0.02
+     ],
+     "at": [
+      -0.0126,
+      0,
+      0
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder",
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.005,
+      0.003,
+      0.04
+     ],
+     "at": [
+      -0.0126,
+      0,
+      0.028
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.012,
+      0.003,
+      0.005
+     ],
+     "at": [
+      -0.0066,
+      0,
+      0.043
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.02,
+      0.003,
+      0.02
+     ],
+     "at": [
+      0.0126,
+      0,
+      0
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder",
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.005,
+      0.003,
+      0.04
+     ],
+     "at": [
+      0.0126,
+      0,
+      0.028
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.012,
+      0.003,
+      0.005
+     ],
+     "at": [
+      0.0186,
+      0,
+      0.043
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.03,
+      0.003,
+      0.036
+     ],
+     "at": [
+      0,
+      0.006,
+      0.012
+     ],
+     "material": "#a8482a r0.35",
+     "radius": 0.001,
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "1-88",
+     "height": 0.014,
+     "at": [
+      0,
+      0.0105,
+      0.012
+     ],
+     "color": "f2efe4",
+     "font": "sign",
+     "turn": [
+      -90,
+      0,
+      0
+     ]
+    }
+   ],
+   "verb": "Jingle",
+   "lines": [
+    "Eighty-eight doors. The cells have none. They kept the keys.",
+    "One is warm."
+   ],
+   "sound": "penthouse_study_key",
+   "metal": true,
+   "put": "penthouse_study_key",
+   "pose": [
+    0.12,
+    -0.15,
+    -0.32,
+    40,
+    0,
+    0
+   ]
+  },
+  "keys_roof": {
+   "title": "Roof keys",
+   "size": [
+    0.07,
+    0.03,
+    0.1
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.04,
+      0.01,
+      0.04
+     ],
+     "at": [
+      0,
+      0.004,
+      -0.025
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "radius": 0.002,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.02,
+       0,
+       0
+      ],
+      [
+       0.0173,
+       0,
+       0.01
+      ],
+      [
+       0.01,
+       0,
+       0.0173
+      ],
+      [
+       0,
+       0,
+       0.02
+      ],
+      [
+       -0.01,
+       0,
+       0.0173
+      ],
+      [
+       -0.0173,
+       0,
+       0.01
+      ],
+      [
+       -0.02,
+       0,
+       0
+      ],
+      [
+       -0.0173,
+       0,
+       -0.01
+      ],
+      [
+       -0.01,
+       0,
+       -0.0173
+      ],
+      [
+       0,
+       0,
+       -0.02
+      ],
+      [
+       0.01,
+       0,
+       -0.0173
+      ],
+      [
+       0.0173,
+       0,
+       -0.01
+      ],
+      [
+       0.02,
+       0,
+       0
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.02,
+      0.003,
+      0.02
+     ],
+     "at": [
+      -0.0126,
+      0,
+      0
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder",
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.005,
+      0.003,
+      0.04
+     ],
+     "at": [
+      -0.0126,
+      0,
+      0.028
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.012,
+      0.003,
+      0.005
+     ],
+     "at": [
+      -0.0066,
+      0,
+      0.043
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.02,
+      0.003,
+      0.02
+     ],
+     "at": [
+      0.0126,
+      0,
+      0
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder",
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.005,
+      0.003,
+      0.04
+     ],
+     "at": [
+      0.0126,
+      0,
+      0.028
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.012,
+      0.003,
+      0.005
+     ],
+     "at": [
+      0.0186,
+      0,
+      0.043
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.03,
+      0.003,
+      0.036
+     ],
+     "at": [
+      0,
+      0.006,
+      0.012
+     ],
+     "material": "#a8482a r0.35",
+     "radius": 0.001,
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "ROOF",
+     "height": 0.014,
+     "at": [
+      0,
+      0.0105,
+      0.012
+     ],
+     "color": "f2efe4",
+     "font": "sign",
+     "turn": [
+      -90,
+      0,
+      0
+     ]
+    }
+   ],
+   "verb": "Jingle",
+   "lines": [
+    "Two keys, for going up and for having been up.",
+    "The tag says: ask the sky first."
+   ],
+   "sound": "penthouse_study_key",
+   "metal": true,
+   "put": "penthouse_study_key",
+   "pose": [
+    0.12,
+    -0.15,
+    -0.32,
+    40,
+    0,
+    0
+   ]
+  },
+  "keys_eye": {
+   "title": "Keys to the Eye",
+   "size": [
+    0.07,
+    0.03,
+    0.1
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.04,
+      0.01,
+      0.04
+     ],
+     "at": [
+      0,
+      0.004,
+      -0.025
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "radius": 0.002,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.02,
+       0,
+       0
+      ],
+      [
+       0.0173,
+       0,
+       0.01
+      ],
+      [
+       0.01,
+       0,
+       0.0173
+      ],
+      [
+       0,
+       0,
+       0.02
+      ],
+      [
+       -0.01,
+       0,
+       0.0173
+      ],
+      [
+       -0.0173,
+       0,
+       0.01
+      ],
+      [
+       -0.02,
+       0,
+       0
+      ],
+      [
+       -0.0173,
+       0,
+       -0.01
+      ],
+      [
+       -0.01,
+       0,
+       -0.0173
+      ],
+      [
+       0,
+       0,
+       -0.02
+      ],
+      [
+       0.01,
+       0,
+       -0.0173
+      ],
+      [
+       0.0173,
+       0,
+       -0.01
+      ],
+      [
+       0.02,
+       0,
+       0
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.02,
+      0.003,
+      0.02
+     ],
+     "at": [
+      -0.0126,
+      0,
+      0
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder",
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.005,
+      0.003,
+      0.04
+     ],
+     "at": [
+      -0.0126,
+      0,
+      0.028
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.012,
+      0.003,
+      0.005
+     ],
+     "at": [
+      -0.0066,
+      0,
+      0.043
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.02,
+      0.003,
+      0.02
+     ],
+     "at": [
+      0.0126,
+      0,
+      0
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder",
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.005,
+      0.003,
+      0.04
+     ],
+     "at": [
+      0.0126,
+      0,
+      0.028
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.012,
+      0.003,
+      0.005
+     ],
+     "at": [
+      0.0186,
+      0,
+      0.043
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.03,
+      0.003,
+      0.036
+     ],
+     "at": [
+      0,
+      0.006,
+      0.012
+     ],
+     "material": "#a8482a r0.35",
+     "radius": 0.001,
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "EYE",
+     "height": 0.014,
+     "at": [
+      0,
+      0.0105,
+      0.012
+     ],
+     "color": "f2efe4",
+     "font": "sign",
+     "turn": [
+      -90,
+      0,
+      0
+     ]
+    }
+   ],
+   "verb": "Jingle",
+   "lines": [
+    "It is never locked. The keys are for your peace of mind."
+   ],
+   "sound": "penthouse_study_key",
+   "metal": true,
+   "put": "penthouse_study_key",
+   "pose": [
+    0.12,
+    -0.15,
+    -0.32,
+    40,
+    0,
+    0
+   ]
+  },
+  "keys_spare": {
+   "title": "Spare keys",
+   "size": [
+    0.07,
+    0.03,
+    0.1
+   ],
+   "boxes": [
+    {
+     "size": [
+      0.04,
+      0.01,
+      0.04
+     ],
+     "at": [
+      0,
+      0.004,
+      -0.025
+     ],
+     "material": "#9aa39e r0.35 m0.7",
+     "radius": 0.002,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.02,
+       0,
+       0
+      ],
+      [
+       0.0173,
+       0,
+       0.01
+      ],
+      [
+       0.01,
+       0,
+       0.0173
+      ],
+      [
+       0,
+       0,
+       0.02
+      ],
+      [
+       -0.01,
+       0,
+       0.0173
+      ],
+      [
+       -0.0173,
+       0,
+       0.01
+      ],
+      [
+       -0.02,
+       0,
+       0
+      ],
+      [
+       -0.0173,
+       0,
+       -0.01
+      ],
+      [
+       -0.01,
+       0,
+       -0.0173
+      ],
+      [
+       0,
+       0,
+       -0.02
+      ],
+      [
+       0.01,
+       0,
+       -0.0173
+      ],
+      [
+       0.0173,
+       0,
+       -0.01
+      ],
+      [
+       0.02,
+       0,
+       0
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.02,
+      0.003,
+      0.02
+     ],
+     "at": [
+      -0.0126,
+      0,
+      0
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder",
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.005,
+      0.003,
+      0.04
+     ],
+     "at": [
+      -0.0126,
+      0,
+      0.028
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.012,
+      0.003,
+      0.005
+     ],
+     "at": [
+      -0.0066,
+      0,
+      0.043
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.02,
+      0.003,
+      0.02
+     ],
+     "at": [
+      0.0126,
+      0,
+      0
+     ],
+     "material": "brass",
+     "solid": false,
+     "shape": "cylinder",
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.005,
+      0.003,
+      0.04
+     ],
+     "at": [
+      0.0126,
+      0,
+      0.028
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.012,
+      0.003,
+      0.005
+     ],
+     "at": [
+      0.0186,
+      0,
+      0.043
+     ],
+     "material": "brass",
+     "solid": false,
+     "turn": [
+      0,
+      14,
+      0
+     ]
+    },
+    {
+     "size": [
+      0.03,
+      0.003,
+      0.036
+     ],
+     "at": [
+      0,
+      0.006,
+      0.012
+     ],
+     "material": "#a8482a r0.35",
+     "radius": 0.001,
+     "solid": false
+    }
+   ],
+   "words": [
+    {
+     "text": "?",
+     "height": 0.014,
+     "at": [
+      0,
+      0.0105,
+      0.012
+     ],
+     "color": "f2efe4",
+     "font": "sign",
+     "turn": [
+      -90,
+      0,
+      0
+     ]
+    }
+   ],
+   "verb": "Jingle",
+   "lines": [
+    "Nobody knows. Nobody has found the door.",
+    "The door has been looking too."
+   ],
+   "sound": "penthouse_study_key",
+   "metal": true,
+   "put": "penthouse_study_key",
+   "pose": [
+    0.12,
+    -0.15,
+    -0.32,
+    40,
+    0,
+    0
+   ]
+  }
+ },
+ "shelves": {
+  "okoro": {
+   "things": [
+    [
+     "lockers/thermos",
+     [
+      -0.08,
+      1.58,
+      0.02
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      0,
+      0.1,
+      0.02
+     ],
+     0
+    ]
+   ],
+   "note": "A drawing of this building by a child. Every window has a face."
+  },
+  "bell": {
+   "things": [
+    [
+     "lockers/cap_night",
+     [
+      0,
+      1.58,
+      -0.02
+     ],
+     0
+    ],
+    [
+     "lockers/notebook",
+     [
+      0.06,
+      0.1,
+      0.05
+     ],
+     20
+    ]
+   ],
+   "note": "A calendar with every night crossed out, including tonight."
+  },
+  "finch": {
+   "things": [
+    [
+     "lockers/photo",
+     [
+      0,
+      1.58,
+      -0.03
+     ],
+     0
+    ],
+    [
+     "lockers/umbrella",
+     [
+      -0.1,
+      0.1,
+      -0.02
+     ],
+     0
+    ]
+   ],
+   "note": "Coat gone, shoes gone. The hanger is still swinging."
+  },
+  "marsh": {
+   "things": [
+    [
+     "lockers/polish",
+     [
+      0.07,
+      1.58,
+      0.05
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      0,
+      0.1,
+      0.02
+     ],
+     0
+    ]
+   ],
+   "note": "Eleven left shoelaces, coiled and labeled."
+  },
+  "dunn": {
+   "things": [
+    [
+     "lockers/whistle",
+     [
+      -0.06,
+      1.58,
+      0.06
+     ],
+     0
+    ],
+    [
+     "lockers/notebook",
+     [
+      0.08,
+      1.58,
+      0.03
+     ],
+     -12
+    ]
+   ],
+   "note": "A mirror, turned to the wall. A note: it blinks."
+  },
+  "vance": {
+   "things": [
+    [
+     "lockers/cap_small",
+     [
+      0,
+      1.58,
+      -0.02
+     ],
+     0
+    ],
+    [
+     "lockers/orange",
+     [
+      0,
+      0.1,
+      0.02
+     ],
+     0
+    ]
+   ],
+   "note": "Very tidy. A smell of oranges."
+  },
+  "vacant": {
+   "things": [],
+   "note": "Empty. Someone has polished the inside."
+  },
+  "you": {
+   "things": [
+    [
+     "lockers/cap_day",
+     [
+      0,
+      1.58,
+      -0.02
+     ],
+     0
+    ],
+    [
+     "lockers/flashlight",
+     [
+      0,
+      0.12000000000000001,
+      0.03
+     ],
+     90
+    ]
+   ],
+   "note": "Your size in everything. The dust says it has been waiting."
+  },
+  "spare": {
+   "things": [
+    [
+     "lockers/thermos",
+     [
+      0.08,
+      0.1,
+      0.03
+     ],
+     0
+    ]
+   ],
+   "note": "Soup thermoses, retired. One is left."
+  },
+  "ivy": {
+   "things": [],
+   "note": "A window. No. It is only very clean.",
+   "changing": [
+    [
+     "lockers/orange",
+     [
+      0.02,
+      1.58,
+      0.03
+     ],
+     0
+    ],
+    [
+     "lockers/umbrella",
+     [
+      -0.08,
+      1.58,
+      0
+     ],
+     60
+    ],
+    [
+     "lockers/notebook",
+     [
+      0,
+      1.58,
+      0.03
+     ],
+     10
+    ],
+    [
+     "lockers/keys_spare",
+     [
+      0,
+      1.58,
+      0.06
+     ],
+     0
+    ],
+    [
+     "lockers/photo",
+     [
+      0,
+      1.58,
+      -0.02
+     ],
+     0
+    ]
+   ]
+  },
+  "caps": {
+   "things": [
+    [
+     "lockers/cap_day",
+     [
+      -0.75,
+      1.62,
+      0.02
+     ],
+     0
+    ],
+    [
+     "lockers/cap_night",
+     [
+      -0.3,
+      1.62,
+      0.02
+     ],
+     0
+    ],
+    [
+     "lockers/cap_small",
+     [
+      0.15,
+      1.62,
+      0.02
+     ],
+     0
+    ],
+    [
+     "lockers/cap_day",
+     [
+      0.6,
+      1.62,
+      0.02
+     ],
+     0
+    ],
+    [
+     "lockers/jacket_day",
+     [
+      -0.7,
+      0.58,
+      0.0
+     ],
+     0
+    ],
+    [
+     "lockers/jacket_night",
+     [
+      -0.1,
+      0.58,
+      0.0
+     ],
+     0
+    ],
+    [
+     "lockers/jacket_spare",
+     [
+      0.5,
+      0.58,
+      0.0
+     ],
+     0
+    ]
+   ]
+  },
+  "lights": {
+   "things": [
+    [
+     "lockers/flashlight",
+     [
+      -0.28500000000000003,
+      0.075,
+      0.02
+     ],
+     55
+    ],
+    [
+     "lockers/flashlight",
+     [
+      -0.095,
+      0.075,
+      0.02
+     ],
+     55
+    ],
+    [
+     "lockers/flashlight",
+     [
+      0.095,
+      0.075,
+      0.02
+     ],
+     55
+    ],
+    [
+     "lockers/flashlight",
+     [
+      0.28500000000000003,
+      0.075,
+      0.02
+     ],
+     55
+    ]
+   ]
+  },
+  "boots": {
+   "things": [
+    [
+     "lockers/boots",
+     [
+      -0.72,
+      0.14,
+      0
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      -0.36,
+      0.14,
+      0
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      0,
+      0.14,
+      0
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      0.36,
+      0.14,
+      0
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      0.72,
+      0.14,
+      0
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      -0.72,
+      0.56,
+      0
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      -0.36,
+      0.56,
+      0
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      0,
+      0.56,
+      0
+     ],
+     0
+    ],
+    [
+     "lockers/boots",
+     [
+      0.72,
+      0.56,
+      0
+     ],
+     0
+    ]
+   ]
+  },
+  "kit": {
+   "things": [
+    [
+     "lockers/whistle",
+     [
+      -0.45,
+      0.86,
+      0.1
+     ],
+     20
+    ],
+    [
+     "lockers/polish",
+     [
+      -0.2,
+      0.86,
+      0.15
+     ],
+     0
+    ],
+    [
+     "lockers/notebook",
+     [
+      0.1,
+      0.86,
+      0.12
+     ],
+     -8
+    ],
+    [
+     "lockers/thermos",
+     [
+      0.45,
+      0.86,
+      0
+     ],
+     0
+    ]
+   ]
+  },
+  "keys": {
+   "things": [
+    [
+     "lockers/keys_cells",
+     [
+      -0.12,
+      0.36,
+      -0.02
+     ],
+     0
+    ],
+    [
+     "lockers/keys_roof",
+     [
+      0.12,
+      0.36,
+      -0.02
+     ],
+     0
+    ],
+    [
+     "lockers/keys_eye",
+     [
+      -0.12,
+      0.12,
+      -0.02
+     ],
+     0
+    ],
+    [
+     "lockers/keys_spare",
+     [
+      0.12,
+      0.12,
+      -0.02
+     ],
+     0
+    ]
+   ],
+   "note": "Forty hooks and four rings. The other hooks are worn too."
+  }
+ }
+}

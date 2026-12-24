@@ -1,0 +1,105 @@
+{
+ "orders": {
+  "name": "standing orders",
+  "style": "typed",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Eye: standing orders"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Look at every floor once an hour."
+    },
+    {
+     "text": "2. If a chair has moved, write it down. If it moves back, write that down too."
+    },
+    {
+     "text": "3. Pictures show each floor as it was last left."
+    },
+    {
+     "text": "4. Print anything you can't explain. Pin it up downstairs."
+    },
+    {
+     "text": "5. Somebody has to watch the watcher. See camera \"The Eye\"."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "6. Wave back.   Ivy"
+    }
+   ]
+  ]
+ },
+ "prints": {
+  "name": "print room notice",
+  "style": "plain",
+  "size": [
+   0.3,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "Print room",
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Take a print from the line, the printer, or the desk upstairs."
+    },
+    {
+     "text": "Pin it on the board. The board holds twelve. After that the oldest comes down."
+    }
+   ]
+  ]
+ },
+ "unexplained": {
+  "name": "list of the unexplained",
+  "style": "typed",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "Not yet explained"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Office, front desk. Lamp on. Lamp off. Nobody."
+    },
+    {
+     "text": "Hotel, second gallery. One more door than on the plan."
+    },
+    {
+     "text": "Pool. Wet footprints, going in."
+    },
+    {
+     "text": "Yellow rooms. Counted them. Counted them again."
+    },
+    {
+     "text": "Aquarium. The octopus looks at the camera."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "That one is just an octopus.   Oda"
+    }
+   ]
+  ]
+ }
+}

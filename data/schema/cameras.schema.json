@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skyrise security cameras",
+  "description": "One file for each floor, named by its id. scripts/cctv suggest writes them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cameras"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "finish": {
+      "type": "string",
+      "description": "Paint or material of the rims, to match the ceilings."
+    },
+    "cameras": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "at",
+          "aim"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "Unique on the floor. Usually the room's id."
+          },
+          "name": {
+            "type": "string",
+            "description": "What the screens call it."
+          },
+          "storey": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Heights count from this storey's floor."
+          },
+          "at": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            },
+            "description": "[x, y, z] where it hangs, on a ceiling or a wall."
+          },
+          "aim": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            },
+            "description": "[x, y, z] in the middle of its picture."
+          },
+          "look": {
+            "enum": [
+              "ceiling",
+              "wall"
+            ],
+            "description": "ceiling unless given. On a wall it hangs from a short arm."
+          },
+          "yaw": {
+            "type": "number",
+            "description": "The way a wall faces, for one on a wall. 0 is south."
+          },
+          "finish": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
