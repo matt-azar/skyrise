@@ -66,5 +66,6 @@
         { "hand": "After-oarsman, second boat", "points": 40 }
       ]
     ]
-  }
+  },
+  "dive": {"name": "sign", "style": "letter", "size": [0.34, 0.42], "paper": "cfc7ae", "pages": [[{"title": "THE SEA BED", "center": true, "points": 44}, {"line": true}, {"text": "The water outside is thirty feet deep.", "points": 28}, {"text": "Put on a diving dress before you open the hatch.", "points": 28}, {"text": "Hold the air valve (Space) to rise. Let it go to sink.", "points": 28}, {"text": "The lock fills and empties by itself.", "points": 28}]]}
 }

@@ -352,7 +352,7 @@ def place():
     put("bread", "bread", -3.9, 10.75); put("staves", "staves", 6.6, 2.15); put("hoops", "hoops", 5.35, 2.05); put("oars", "oars", 3.4, 1.72); put("dunnage", "dunnage", 3.2, 2.05); put("spares", "spares", -2.0, 2.0); put("harpoons", "harpoons", -4.1, 1.72)
     paper("stowage", "stowage", 6.5, 7.87, 0, 1.35, standing=True)
     for who, z in (("ishmael", 4.52), ("queequeg", 5.55), ("tashtego", 6.65), ("daggoo", 7.6)): chest(who, -5.59, z, 90)
-    for who, z in (("bulkington", 4.35), ("steelkilt", 3.3)): chest(who, 11.6, z, 270)
+    for who, z in (("bulkington", 4.35), ("steelkilt", 3.3)): chest(who, 11.52, z, 270)
     # The forecastle
     port, star = (16.31, 4.59), (16.31, 11.71)
     d = math.sqrt(0.5)

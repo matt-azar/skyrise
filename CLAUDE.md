@@ -237,6 +237,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `Pequod.of(node)` joins the areas: `memory`, `tell` and `news`. `Pequod.enter(self, "deep")` writes a line in the ship's log, from its `LOG`. Things there move only unwatched.
 - A disabled `Interactable` still stops the player's aim. Give it `collision_layer = 0` where something else is behind it.
 - Everything in the water on 53 uses `MobyDeep`'s materials, and `MobyDeepSea` hides the city down there. If a window is ever cut in 53, that has to change.
+- `MobyDeepSea.depth_at` says where the water is. It puts the diving dress on the player and sets `Player.diving`. A new dry room on 53 needs a `moby_deep_lock` in its doorway and its place in `DRY`, which keeps weeds and drifting specks out.
 - `tools/moby/book.py` prepares the novel. Then `godot --headless --path . --script res://tools/moby/pages.gd` counts its pages again.
 - If the mainmast moves, change `CLIMB`, `MAST` and `SHIP_HEAD` in `moby_masthead.py` and its scripts. If the windows change, run `tools/moby/masthead_spots.py`.
 - After `voices.py moby_chase`, run `tools/audio/moby_chase_whisper.py`.

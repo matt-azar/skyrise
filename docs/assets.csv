@@ -3035,6 +3035,8 @@ art/pictures/moby_masthead/,"Flags, spouts, sail plan and flag board made by too
 art/sounds/moby_masthead_*.ogg,"Mastheads and sail loft, made by tools/audio/moby_masthead.py. The shanty is Haul on the Bowline, traditional",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moby_masthead_*.ogg,"Mastheads and sail loft, made by tools/audio/moby_masthead.py",Made for Skyrise,Skyrise,Own work
 art/voices/moby_masthead/,"Mastheads and sail loft, recorded by tools/audio/voices.py with the Kokoro voice",https://github.com/thewh1teagle/kokoro-onnx,Skyrise,Own work
+art/models/moby_bottles/,"The inn's bottles, made from wine_bottles_01 by tools/assets/moby_bottles.py",https://polyhaven.com/a/wine_bottles_01,Rico Cilliers and Jurita Burger and Skyrise,CC0
+art/models/moby_mess/,"Cutlery and food for the Pequod's table, by tools/assets/moby_mess.py",Made for Skyrise,Skyrise,Own work
 art/textures/moby_ship/,"The Pequod's planks, rope, sailcloth and painted sky, by tools/assets/moby_ship.py",Made for Skyrise,Skyrise,Own work
 art/models/moby_ship/,"The Pequod and her whaleboats, by tools/assets/moby_ship_meshes.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moby_chase_gale.ogg,Big seas,Made by tools/audio/moby_chase.py,Skyrise,Own work
@@ -3132,8 +3134,13 @@ art/sounds/moby_ship_*.ogg,"The Pequod at her wharf, by tools/audio/moby_ship.py
 art/sounds/loop_moby_ship_*.ogg,"Her timber, water, wind and wake, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moby_deep_brit.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moby_deep_day.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_deep_dress.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moby_deep_sea.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_moby_deep_whale.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_dress.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_flood.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_hatch.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_deep_pump.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moby_deep_bell.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moby_deep_breath.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moby_deep_chain.ogg,Made by tools/audio/moby_deep.py,Made for Skyrise,Skyrise,Own work

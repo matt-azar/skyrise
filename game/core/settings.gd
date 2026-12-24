@@ -103,6 +103,7 @@ func _bind_actions() -> void:
 	_action("look_right", [_axis(JOY_AXIS_RIGHT_X, 1)])
 	_action("sprint", [_key(KEY_SHIFT), _button(JOY_BUTTON_LEFT_STICK)])
 	_action("crouch", [_key(KEY_CTRL), _key(KEY_C), _button(JOY_BUTTON_RIGHT_STICK)])
+	_action("rise", [_key(KEY_SPACE), _button(JOY_BUTTON_RIGHT_SHOULDER)])
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	_action("interact", [_key(KEY_E), click, _button(JOY_BUTTON_A)])

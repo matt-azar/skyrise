@@ -211,6 +211,56 @@ def moby_deep_plant():
     return wet(mix(1.0, (0, decay(band(noise(0.3), 120, 1300), 0.16), 1), (0.02, decay(sine(slide(130, 70, 0.3), 0.3), 0.2), 1), (0.03, ring(640, METAL, 0.5), 0.2)), 2000, 0.9, 0.35), 0.5
 
 
+def loop_moby_deep_dress():
+    """One breath in a helmet: air hisses in through the valve and leaves in bubbles."""
+    long = 5.4
+    t = times(long)
+    inward = np.interp(t, [0, 0.15, 0.5, 1.5, 1.9, long], [0, 0, 1, 0.8, 0, 0])
+    x = band(noise(long), 900, 3800) * inward * 0.32 + band(noise(long), 250, 700) * inward * 0.2
+    x += mix(long, (0.14, ring(1450, METAL, 0.08, 0.02), 0.05), (1.92, ring(1150, METAL, 0.08, 0.02), 0.05))
+    x += band(noise(long), 160, 620) * np.interp(t, [0, 2.3, 2.6, 4.2, 4.7, long], [0, 0, 0.5, 0.3, 0, 0])
+    for i in range(46): # Bubbles
+        f = dice.uniform(190, 720)
+        n = dice.uniform(0.05, 0.13)
+        x += mix(long, (2.4 + 2.1 * dice.uniform(0, 1) ** 1.3, shape(sine(slide(f, f * 1.7, n), n), n * 0.2, n * 0.6), dice.uniform(0.06, 0.24)))
+    return room(x, long, 0.12, 2600)[: int(long * RATE)] * np.interp(t, [0, 0.05, long - 0.1, long], [0, 1, 1, 0]), 0.5
+
+
+def moby_deep_flood():
+    """Water comes into the lock."""
+    long = 3.0
+    t = times(long)
+    x = band(noise(long), 120, 2600) * np.interp(t, [0, 0.12, 1.2, 2.3, long], [0, 1, 0.75, 0.35, 0]) + mix(long, (0, decay(ring(210, METAL, 0.6), 0.4), 0.8))
+    for i in range(50):
+        f = dice.uniform(160, 700)
+        x += mix(long, (dice.uniform(0.1, 2.6), shape(sine(slide(f, f * 1.8, 0.09), 0.09), 0.01, 0.06), dice.uniform(0.1, 0.4)))
+    return x, 0.6
+
+
+def moby_deep_pump():
+    """A beam pump takes it out again."""
+    long = 3.0
+    t = times(long)
+    x = band(noise(long), 90, 900) * (0.25 + 0.75 * np.abs(np.sin(np.pi * 2.1 * t))) * np.interp(t, [0, 0.2, 2.3, long], [0, 1, 0.7, 0])
+    for i in range(6):
+        x += mix(long, (0.05 + i * 0.476, ring(150, METAL, 0.3, 0.12), 0.5))
+    return x + mix(long, (2.2, shape(band(noise(0.7), 300, 2400), 0.1, 0.5), 0.5)), 0.55
+
+
+def moby_deep_hatch():
+    """An iron door on dogs, turned by a wheel."""
+    long = 1.6
+    x = mix(long, (0.0, shape(band(noise(0.35), 500, 2600), 0.05, 0.25), 0.25), (0.02, ring(420, METAL, 0.2, 0.1), 0.35), (0.3, ring(118, METAL, 0.9, 0.35), 1.0), (0.3, decay(band(noise(0.3), 60, 500), 0.14), 0.9))
+    return room(x, long, 0.25, 2500), 0.6
+
+
+def moby_deep_dress():
+    """A helmet goes on its collar and is turned an eighth to lock."""
+    long = 1.4
+    x = mix(long, (0.0, shape(band(noise(0.5), 200, 1500), 0.15, 0.3), 0.35), (0.42, ring(310, METAL, 0.4, 0.12), 0.7), (0.62, shape(band(noise(0.25), 700, 2600), 0.04, 0.15), 0.3), (0.86, ring(270, METAL, 0.3, 0.1), 0.8))
+    return room(x, long, 0.15, 3000), 0.55
+
+
 if __name__ == "__main__":
     names = sys.argv[1:] or [n for n in list(globals()) if "moby_deep_" in n]
     for name in names:

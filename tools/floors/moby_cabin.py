@@ -253,16 +253,17 @@ PROPS["moby_cabin_slop_shelf"] = prop([*[b(1.1, .03, .28, 0, y, .14, BEAM_LOOSE)
 # --- The mess
 def mess_table():
     p = [s(1.06, .045, 2.5, 0, .72, 0, MAHOGANY, r=.012), b(.88, .09, 2.3, 0, .63, 0, MAHOGANY), *[turned_leg(.63, x, z, MAHOGANY, .055) for x in (-.36, .36) for z in (-1.02, 0, 1.02)], *[cyl(.16, .014, x, 0, z, GOLD) for x in (-.36, .36) for z in (-1.02, 1.02)], b(1.0, .0015, .012, 0, .765, -1.2, BONE), b(1.0, .0015, .012, 0, .765, 1.2, BONE), b(.012, .0015, 2.4, .5, .765, 0, BONE), b(.012, .0015, 2.4, -.5, .765, 0, BONE), hit(.86, .74, 2.3, 0, 0, 0)]
-    plate = lambda x, z, m=PEWTER, k=1.0: lathe([[0, .004], [.075 * k, .002], [.1 * k, .008], [.128 * k, .014], [.13 * k, .017], [.1 * k, .012], [.075 * k, .006], [0, .008]], x, .765, z, m, sides=20)
+    # The cutlery and the food are the script's
+    plate = lambda x, z, m=PEWTER, k=1.0: lathe([[0, 0], [.08 * k, 0], [.095 * k, .007], [.1325 * k, .0135], [.1335 * k, .0165], [.131 * k, .018], [.127 * k, .0165], [.097 * k, .0105], [.086 * k, .0045], [0, .0045]], x, .765, z, m, sides=28)
     p += [plate(0, -.98, "#a5a7a8 r0.3 m0.9", 1.1), plate(-.36, -.62), plate(.36, -.62), plate(0, .98, PEWTER, .85), plate(-.36, .5, TIMBER_LOOSE), plate(.36, .5, TIMBER_LOOSE), plate(-.3, 1.02, TIMBER_LOOSE, .9)]
-    for x, z, a in ((0, -.98, 180), (-.36, -.62, -90), (.36, -.62, 90), (0, .98, 0), (-.36, .5, -90), (.36, .5, 90)): # Knife right, fork left
+    for x, z, a in ((0, -.98, 180), (-.36, -.62, -90), (.36, -.62, 90), (0, .98, 0), (-.36, .5, -90), (.36, .5, 90)): # A tankard to each
         r = math.radians(a); c, q = math.cos(r), math.sin(r)
-        for side in (-1, 1):
-            u, v = side * .165, .02
-            p += [b(.014 if side > 0 else .012, .004, .13, x + u * c + v * q, .766, z - u * q + v * c, "#8b8e90 r0.5 m0.4", turn=[0, a, 0]), b(.014, .008, .075, x + u * c + (v + .095) * q, .765, z - u * q + (v + .095) * c, BONE if z == -.98 else "#3a2114 r0.5", turn=[0, a, 0])]
-        u, v = .2, -.13
-        p += [lathe([[0, 0], [.034, 0], [.037, .01], [.032, .085], [.029, .085], [.031, .014], [0, .01]], x + u * c + v * q, .765, z - u * q + v * c, "#a5a7a8 r0.3 m0.9" if z == -.98 else PEWTER, sides=14)]
-    p += [b(.02, .02, .3, -.16, .765, -.6, STEEL, r=.004, turn=[0, 40, 0]), b(.02, .018, .12, -.3, .766, -.44, BONE, r=.006, turn=[0, 40, 0]), b(.006, .003, .05, .47, .766, .28, TAR)]
+        at = lambda u, v, y: [x + u * c + v * q, y, z - u * q + v * c]
+        m = "#a5a7a8 r0.3 m0.9" if z == -.98 else PEWTER
+        cup = at(.2, -.13, .765)
+        p += [lathe([[0, 0], [.040, 0], [.042, .004], [.038, .010], [.0365, .05], [.0385, .054], [.036, .058], [.033, .094], [.0355, .098], [.033, .099], [.030, .094], [.033, .014], [0, .010]], *cup, m, sides=20),
+              tube([at(.2 + e, -.13, .765 + y) for e, y in ((.033, .084), (.050, .088), (.062, .076), (.064, .054), (.056, .034), (.036, .024))], .0042, m, sides=8)]
+    p += [b(.006, .003, .05, .47, .766, .28, TAR)]
     # Benches for the mates, then the harpooneers. The captain's chair, and Flask's stool
     for x in (-.8, .8): p += [s(.3, .045, 1.66, x, .42, -.08, BEAM_LOOSE, r=.012), *[b(.24, .42, .05, x, 0, z, BEAM_LOOSE) for z in (-.75, .6)], b(.05, .06, 1.4, x, .22, -.08, BEAM_LOOSE)]
     p += [s(.5, .05, .46, 0, .42, -1.62, MAHOGANY, r=.02), *[turned_leg(.42, x, z, MAHOGANY, .03) for x in (-.2, .2) for z in (-1.8, -1.44)], *[cyl(.026, .56, x, .46, -1.82, MAHOGANY, turn=[8, 0, 0]) for x in (-.21, .21)], b(.46, .28, .02, 0, .72, -1.86, MAHOGANY, r=.008, turn=[8, 0, 0]), b(.42, .03, .38, 0, .465, -1.61, CUSHION, r=.014),

@@ -1,12 +1,13 @@
 class_name MobyMastheadBench
 extends Prop
-## The sailmaker's bench. Push the needle through with the palm, let go to draw the thread
+## The sailmaker's bench, with the sail on a trestle in front of it. Push the needle through with the palm, let go to draw the thread
 ## home, and go round the patch until it holds.
 
 const ROUND := 22 # Stitches to a patch.
 const PUSH := 0.42
 const PATCH := Vector2(0.27, 0.19)
-const LAP := Vector3(-0.3, 0.615, 0.5)
+const TABLE := 0.6 # The top of the trestle that the sail lies on.
+const LAP := Vector3(-0.3, TABLE + 0.007, 0.5)
 const HINT := "[Space]  Hold to push the needle, let go to draw the thread      [Esc]  Put it down"
 const SAID: Array[String] = ["The patch is sewn on.", "Another patch is done.", "The seam is flat and even."]
 
@@ -28,15 +29,17 @@ var _over := 0.0
 func _ready() -> void:
 	remember()
 	var canvas := Blocks.material(MobyMastheadKit.CLOTH)
-	# The sail lies over the knees, slides off them and runs away along the floor.
+	# The sail lies over the trestle, slides off its far side and runs away along the floor.
 	var sail := func(u: float, v: float) -> Vector3:
 		var x := lerpf(-0.95, 0.42, u)
 		var fold := 0.012 * sin(u * 17.0 + v * 3.0) + 0.02 * sin(u * 7.0 + 1.0)
+		var top := TABLE + 0.006
+		var past := maxf(0.0, absf(x + 0.3) - 0.47) # Beyond the ends of the trestle, where it hangs.
 		if v < 0.42:
-			return Vector3(x, 0.6 + fold * smoothstep(0.0, 0.3, absf(x + 0.3) - 0.12) * 0.8 - 0.5 * maxf(0.0, absf(x + 0.3) - 0.45), lerpf(0.26, 0.76, v / 0.42))
+			return Vector3(x, top + maxf(fold, 0.0) * smoothstep(0.0, 0.3, absf(x + 0.3) - 0.12) * 0.8 - 1.6 * past, lerpf(0.26, 0.76, v / 0.42))
 		if v < 0.7:
 			var t := (v - 0.42) / 0.28
-			return Vector3(x * (1.0 + 0.1 * t), lerpf(0.6, 0.03, t) - 0.5 * maxf(0.0, absf(x + 0.3) - 0.45) * (1.0 - t), 0.76 + 0.1 * sin(t * PI * 0.5) + fold * 2.0)
+			return Vector3(x * (1.0 + 0.1 * t), lerpf(top, 0.03, t) - 1.6 * past * (1.0 - t), 0.76 + 0.1 * sin(t * PI * 0.5) + fold * 2.0)
 		var t := (v - 0.7) / 0.3
 		return Vector3(x * (1.1 + 0.3 * t), 0.025 + absf(fold) * 1.6 * (1.0 - t * 0.6), 0.86 + t * 0.55 + 0.06 * sin(u * 5.0))
 	part(MobyMastheadKit.cloth(26, 26, sail, canvas), Vector3.ZERO)
@@ -45,10 +48,11 @@ func _ready() -> void:
 	var square := func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * PATCH.x, 0.0028 * sin(u * PI) * sin(v * PI), (v - 0.5) * PATCH.y)
 	_patch = part(MobyMastheadKit.cloth(6, 5, square, fresh), LAP + Vector3(0, 0.003, 0))
 	# Patches already on it, from other voyages.
-	for old: Array in [[Vector3(0.13, 0.606, 0.42), 14.0, Vector2(0.5, 0.7)], [Vector3(-0.66, 0.58, 0.58), -9.0, Vector2(0.6, 0.5)]]:
-		var worn := part(MobyMastheadKit.cloth(4, 4, square, Blocks.material("moby_canvas_loose")), old[0])
-		worn.rotation.y = deg_to_rad(old[1])
-		worn.scale = Vector3((old[2] as Vector2).x, 1, (old[2] as Vector2).y)
+	for old: Array in [[Vector2(0.03, 0.42), 14.0, Vector2(0.13, 0.13)], [Vector2(-0.62, 0.6), -9.0, Vector2(0.16, 0.1)]]:
+		var lying := func(u: float, v: float) -> Vector3:
+			var at := (old[0] as Vector2) + (Vector2(u - 0.5, v - 0.5) * (old[2] as Vector2)).rotated(deg_to_rad(float(old[1])))
+			return (sail.call(inverse_lerp(-0.95, 0.42, at.x), inverse_lerp(0.26, 0.76, at.y) * 0.42) as Vector3) + Vector3(0, 0.003, 0)
+		part(MobyMastheadKit.cloth(6, 6, lying, Blocks.material("moby_canvas_loose")), Vector3.ZERO)
 	_sewn = _stitching("#e8dfc6 r0.8", LAP)
 	_done = _stitching("#c5b691 r0.9", LAP + Vector3(0, -0.0005, 0))
 	_done.hide()

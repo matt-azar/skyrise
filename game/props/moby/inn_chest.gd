@@ -2,6 +2,9 @@ extends Prop
 ## A sailor's open chest: the lid lifts, and what he kept is inside.
 
 const HIGH := 0.40
+const OPENED := 1.6 # Just past upright, so that the lid clears the wall behind it.
+
+@export var line := "Two shirts, a book, a bottle, and a whale cut into the lid."
 
 var is_open := false
 
@@ -19,7 +22,7 @@ func _ready() -> void:
 		_swing(not is_open)
 		sound("moby_inn_creak_1" if is_open else "moby_inn_log", Vector3(0, HIGH, 0), -10.0)
 		if is_open:
-			Captions.say(self, "Two shirts, a book and a bottle. There is a whale painted inside the lid."))
+			Captions.say(self, line))
 	_swing(false, true)
 
 
@@ -34,7 +37,7 @@ func restore(state: Variant) -> void:
 func _swing(now: bool, instant := false) -> void:
 	is_open = now
 	_handle.prompt = "Close the chest" if now else "Open the chest"
-	var turn := -1.75 if now else 0.0
+	var turn := -OPENED if now else 0.0
 	if instant:
 		_lid.rotation.x = turn
 	else:

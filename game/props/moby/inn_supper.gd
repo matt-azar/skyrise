@@ -26,6 +26,13 @@ func _ready() -> void:
 		one.rotation.y = i * 1.9
 		one.scale = Vector3.ONE * 1.35
 		_dumplings.append(one)
+	MobyMess.lay(self, [Vector4(-1.05, TOP, 0.26, 0), Vector4(-0.25, TOP, 0.27, 0), Vector4(0.6, TOP, 0.26, 0), Vector4(-1.05, TOP, -0.27, 180), Vector4(-0.3, TOP, -0.27, 180), Vector4(0.62, TOP, -0.26, 180)], 0.15)
+	var potatoes: Array[Transform3D] = []
+	for i: int in 9:
+		var out := 0.0 if i == 8 else 0.082 if i < 6 else 0.036
+		var a := i * TAU / (6.0 if i < 6 else 2.0) + 0.3
+		potatoes.append(Transform3D(Basis.from_euler(Vector3(0.3 * sin(i * 4.0), i * 2.3, 0.3 * cos(i * 3.0))), Vector3(-0.68 + cos(a) * out, TOP + (0.018 if i < 6 else 0.045 if i < 8 else 0.078), 0.02 + sin(a) * out)))
+	add_child(MobyMess.several("potato", potatoes))
 	_steam(BOWL + Vector3(0, 0.16, 0), Vector2(0.3, 0.4))
 	handle("Take a dumpling", Vector3(0.34, 0.2, 0.34), BOWL + Vector3(0, 0.09, 0), _on_dumpling)
 	# Tea, at every place
