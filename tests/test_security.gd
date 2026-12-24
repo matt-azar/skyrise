@@ -81,7 +81,7 @@ func test_security_floors_share_cells_when_the_wall_is_full() -> void:
 		if floors <= 88:
 			equal(groups.size(), floors, "cells while there is room")
 	var full: Array[Dictionary] = []
-	for i: int in 792 - 11: # Too many for neighbors to pair up.
+	for i: int in 88 * SecurityNet.SCREENS - 11: # Too many for neighbors to pair up.
 		full.append({"floor": "floor_%d" % (i / 7)})
 	check(SecurityNet.share(full, 88).size() <= 88, "a full wall leaves cameras out")
 	var office := {"floor": "office", "level": 30}
