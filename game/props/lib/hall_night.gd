@@ -6,7 +6,7 @@ extends Prop
 const SEAT := "HallChair29"
 ## Beside it and across from it.
 const NEAR_SEATS: Array[String] = ["HallChair30", "HallChair25", "HallChair26"]
-const DEFAULTS: Array[String] = ["night_thoughts", "time_machine", "emma"] ## Before anything was read.
+const DEFAULTS: Array[String] = ["time_machine", "turn_of_the_screw", "jane_eyre"] ## Before anything was read.
 const AHEAD := 9 ## Pages further on.
 const STAY := 6.0 ## Seconds.
 const AWAY := 4.0
