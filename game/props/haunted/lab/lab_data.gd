@@ -74,6 +74,7 @@ static func soft() -> StandardMaterial3D:
 		_soft.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_soft.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		_soft.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		_soft.billboard_keep_scale = true # Or bits not yet born show as black dots.
 		_soft.vertex_color_use_as_albedo = true
 		_soft.albedo_texture = dot
 	return _soft

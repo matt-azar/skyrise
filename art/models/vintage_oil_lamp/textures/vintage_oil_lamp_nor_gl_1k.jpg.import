@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmcr5hblewq3f"
-path="res://.godot/imported/vintage_oil_lamp_nor_gl_1k.jpg-58e344e6273049df4e79fc99d64f949e.ctex"
+path.s3tc="res://.godot/imported/vintage_oil_lamp_nor_gl_1k.jpg-58e344e6273049df4e79fc99d64f949e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/vintage_oil_lamp/textures/vintage_oil_lamp_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/vintage_oil_lamp_nor_gl_1k.jpg-58e344e6273049df4e79fc99d64f949e.ctex"]
+dest_files=["res://.godot/imported/vintage_oil_lamp_nor_gl_1k.jpg-58e344e6273049df4e79fc99d64f949e.s3tc.ctex"]
 
 [params]
 
