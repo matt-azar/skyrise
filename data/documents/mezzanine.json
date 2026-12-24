@@ -17,6 +17,15 @@
       { "text": "Press a button on the model to find your floor. Everyone has one.", "points": 33 }
     ]]
   },
+  "sights": {
+    "name": "card of sights", "style": "plaque", "size": [0.2, 0.15],
+    "pages": [[
+      { "title": "Sights From Here", "center": true }, { "line": true },
+      { "columns": [["The Reader", "9 right, 13 up"], ["The Supper", "3 left, 20 up"], ["The Party", "14 right, 26 up"], ["The Left-On", "12 left, 9 up"], ["The Watcher", "very rare"]] },
+      { "line": true },
+      { "small": "After \"A Field Guide to Lit Windows.\" The rest of it is in the library, Penthouse.", "center": true }
+    ]]
+  },
   "brochure": {
     "name": "opening brochure", "style": "deco", "size": [0.2, 0.28],
     "pages": [[

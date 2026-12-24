@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5cf2c5bebb04511b1d4c0e604ff71a7c as b8b19afb18b4e3d448f4380cf4b7c95b
+
+[ext_resource type="Script" path="res://game/props/white_room/suite_cane.gd" id="ext_1"]
+
+[node name="WrSuiteCane" type="StaticBody3D" unique_id=1534687454]
+script = ExtResource("ext_1")

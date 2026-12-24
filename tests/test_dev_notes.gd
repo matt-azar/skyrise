@@ -8,6 +8,10 @@ func test_note_records_what_it_points_at() -> void:
 	game.player.place(Vector3(6.5, 0.02, 9.5))
 	# A light mesh with no collision, on a prop from the data.
 	var desk := game.floors.floor_root.get_node(^"Generated/Props/FrontDesk") as Node3D
+	for shape: Mesh in [null, ArrayMesh.new()]: # Parts a script has not shaped yet.
+		var empty := MeshInstance3D.new()
+		empty.mesh = shape
+		desk.add_child(empty)
 	await look_at_point(desk.global_position + Vector3(0, 0.6, 0.4))
 	await _key(KEY_N)
 	equal(notes.mode, DevNotes.Mode.POINTING, "mode after N")

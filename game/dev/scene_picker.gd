@@ -82,7 +82,7 @@ func _nearer(a: Hit, b: Hit) -> bool:
 
 
 func _test_mesh(node: MeshInstance3D, from: Vector3, direction: Vector3) -> Hit:
-	if node.mesh == null or not node.is_visible_in_tree():
+	if not _is_drawn(node) or not node.is_visible_in_tree():
 		return null
 	var inverse := node.global_transform.affine_inverse()
 	var local_from := inverse * from
@@ -96,6 +96,8 @@ func _test_mesh(node: MeshInstance3D, from: Vector3, direction: Vector3) -> Hit:
 	if not node.mesh is BoxMesh:
 		if not _triangles.has(node.mesh):
 			_triangles[node.mesh] = node.mesh.generate_triangle_mesh()
+		if _triangles[node.mesh] == null: # Lines and points have no triangles.
+			return null
 		var found := _triangles[node.mesh].intersect_ray(local_from, local_direction)
 		if found.is_empty():
 			return null
@@ -205,11 +207,20 @@ func _bounds(thing: Node3D) -> AABB:
 	if thing is MeshInstance3D:
 		meshes = [thing]
 	var result := AABB()
-	for i: int in meshes.size():
-		var mesh := meshes[i] as MeshInstance3D
+	var is_first := true
+	for node: Node in meshes:
+		var mesh := node as MeshInstance3D
+		if not _is_drawn(mesh):
+			continue
 		var box := inverse * mesh.global_transform * mesh.mesh.get_aabb()
-		result = box if i == 0 else result.merge(box)
+		result = box if is_first else result.merge(box)
+		is_first = false
 	return result
+
+
+## False for a part whose script has not given it a shape yet.
+static func _is_drawn(node: MeshInstance3D) -> bool:
+	return node.mesh != null and node.mesh.get_surface_count() > 0
 
 
 static func _words(id: String) -> String:

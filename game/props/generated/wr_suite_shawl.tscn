@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9c3474cd6378f22cab3e1dbf88bb1942 as 056f663ee2b67f8cf3e1f731a5f58846
+
+[ext_resource type="Script" path="res://game/props/white_room/suite_shawl.gd" id="ext_1"]
+
+[node name="WrSuiteShawl" type="StaticBody3D" unique_id=1271774918]
+script = ExtResource("ext_1")
