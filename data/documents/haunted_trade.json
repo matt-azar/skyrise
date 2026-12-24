@@ -31,7 +31,7 @@
        { "columns": [["1884", "Mr. Vane", "Commuter", "paid"], ["1888", "Mrs. Hale", "Second Opinion", "returned"], ["1889", "Mrs. Hale", "Second Opinion", "returned"], ["1890", "Mrs. Hale", "Second Opinion", "paid"], ["1899", "Father", "walnut, plain", "n/c"], ["1904", "Ambrose", "his own design", "n/c"], ["1919", "Mr. Finch", "to be propped up", "paid"]], "points": 29 }, { "gap": 10 },
        { "hand": "Mrs. Hale has asked for the bell to be made louder.", "points": 44 }],
       [{ "title": "Orders, 1926 to 1931", "points": 48 }, { "line": true },
-       { "columns": [["1927", "The tower men", "one house, removed", "REFUSED"], ["1927", "The tower men", "asked again", "REFUSED"], ["1928", "Nobody", "", ""], ["1929", "Several bankers", "Commuter", "on credit"], ["1931", "A. Merrow", "nothing showy", "n/c"]], "points": 29 }, { "gap": 10 },
+       { "columns": [["1927", "The tower men", "one house, removed", "REFUSED"], ["1927", "The tower men", "asked again", "REFUSED"], ["1928", "Nobody", "", ""], ["1929", "Several bankers", "Commuter", "on credit"], ["1931", "A. Merrow", "nothing showy", "n/c"]], "points": 27 }, { "gap": 10 },
        { "hand": "They have started building. I can see their boots from the parlor.", "points": 44 }, { "hand": "Now I can see the tops of their hats.", "points": 44 }],
       [{ "title": "Orders, to come", "points": 48 }, { "line": true }, { "hand": "One adult. Took the elevator up. Wipes feet. No date yet.", "points": 46 }, { "hand": "There is no hurry at all.", "points": 46 }]
     ]
