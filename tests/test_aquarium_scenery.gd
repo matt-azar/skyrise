@@ -30,7 +30,8 @@ func test_aquarium_scenery_draws_little() -> void:
 		var draws := 0
 		for node: Node in tank.find_children("*", "MeshInstance3D", true, false):
 			draws += (node as MeshInstance3D).mesh.get_surface_count()
-		check(draws <= 14, "%s has %d things to draw" % [id, draws])
+		check(draws <= (18 if id == "den" else 14), # Prospera is in there too.
+				 "%s has %d things to draw" % [id, draws])
 		check(id == "well" or draws >= 5, "%s is empty" % id)
 		tank.queue_free()
 

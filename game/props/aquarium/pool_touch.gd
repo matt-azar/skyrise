@@ -105,8 +105,9 @@ func _ready() -> void:
 	lamp(Vector3(0, 1.0, 0), Color("a8f0e4"), 0.55, 3.2)
 	_water_sound = loop("loop_aquarium_lap", Vector3(0, WATER, 0), -14.0, 9.0)
 	_water_sound.play(randf() * 4.0)
-	_station = station("Roll up your sleeve", "", Vector3(4.2, 0.4, 2.4), Vector3(0, 0.73, 0),
+	_station = station("Roll up your sleeve", "", Vector3(4.2, 0.4, 0.4), Vector3(0, 0.73, 1.0),
 			Vector3(0, 1.5, 1.0), Vector3(0, 0.5, 0.05))
+	Blocks.add_shape(_station, "Far", Vector3(4.2, 0.4, 2.0), Vector3(0, 0, -1.2))
 	_station.field_of_view = 62.0
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
