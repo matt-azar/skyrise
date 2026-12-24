@@ -21,6 +21,9 @@ var _grip: Interactable
 
 
 func _ready() -> void:
+	var floors := FloorManager.containing(self)
+	if floors != null and not floors.is_complete:
+		await floors.changed
 	# Physics has to know the ceiling before the balloon can rest against it.
 	for i: int in 3:
 		await get_tree().physics_frame

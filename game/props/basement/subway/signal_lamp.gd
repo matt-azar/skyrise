@@ -18,7 +18,7 @@ func _ready() -> void:
 		made.visibility_range_end = 0.0
 		set(lens[1], made)
 	_glow = lamp(Vector3(0, 0, 0.4), Color.RED, 0.5, 4.5)
-	_look.call_deferred()
+	FloorManager.when_complete(_look)
 
 
 func _physics_process(_delta: float) -> void:

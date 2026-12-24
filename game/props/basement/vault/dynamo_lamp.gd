@@ -30,7 +30,7 @@ func _ready() -> void:
 	_light = lamp(Vector3(0, -0.05, 0.35), Color("ffc060"), 0.0, reach)
 	_light.distance_fade_begin = 34.0
 	_light.distance_fade_length = 8.0
-	show_level.call_deferred(0.0)
+	FloorManager.when_complete(show_level.bind(0.0))
 
 
 func show_level(level: float) -> void:

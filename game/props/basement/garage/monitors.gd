@@ -66,7 +66,7 @@ void fragment() {
 	_glass.set_shader_parameter(&"feed", _view.get_texture())
 	Basement.of(self).power_changed.connect(func(_on: bool) -> void: _aim())
 	Blocks.light_from_probes(self)
-	_aim.call_deferred()
+	FloorManager.when_complete(_aim)
 
 
 func _aim() -> void:

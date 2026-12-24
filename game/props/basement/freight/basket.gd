@@ -14,7 +14,7 @@ func _ready() -> void:
 	for at: Vector3 in SPOTS:
 		var spot := FreightSpot.add(self, at, Vector3(0.36, 0.3, 0.3), "Drop %s in")
 		_spots.append(spot)
-	_listen.call_deferred()
+	FloorManager.when_complete(_listen)
 
 
 func capture() -> Variant:

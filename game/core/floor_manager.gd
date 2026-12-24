@@ -10,6 +10,7 @@ extends Node3D
 
 signal floor_entered(level: int)
 ## A floor was loaded or unloaded.
+signal coming ## The old floor is gone and none of the new one is in yet. `level` is the new one.
 signal changed
 ## A piece of the floor came in, and its longest step took this. For measuring.
 signal added(piece: Node, microseconds: int)
@@ -295,6 +296,7 @@ func load_floor(new_level: int, riding := false, at_once := false) -> bool:
 	_begin_slice(RIDE_BUDGET if riding else BUDGET)
 	level = new_level
 	base = Building.base_of(new_level)
+	coming.emit()
 	_holder = found.holder
 	floor_root = found.root
 	_holder.position.y = Building.elevation(base)

@@ -23,7 +23,7 @@ func _ready() -> void:
 	player.station_changed.connect(hud.set_using)
 	hud.quit_requested.connect(quit)
 	floors.floor_entered.connect(_on_floor_entered)
-	floors.changed.connect(_on_floor_changed)
+	floors.coming.connect(_on_floor_coming) # Before its props, which may change the sky.
 	elevator.arrived.connect(func(_level: int) -> void: store())
 	player.frozen = true
 	await _start()
@@ -133,9 +133,7 @@ func _start() -> void:
 
 
 ## Below the street there is no city to draw and no sky to light things.
-func _on_floor_changed() -> void:
-	if floors.level == 0: # Between floors.
-		return
+func _on_floor_coming() -> void:
 	city_is_visible(floors.level > 0)
 
 

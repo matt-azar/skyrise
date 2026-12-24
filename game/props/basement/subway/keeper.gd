@@ -28,10 +28,10 @@ func _ready() -> void:
 		light.distance_fade_length = 20.0
 		light.visible = false
 		_ghost.append(light)
-	(func() -> void:
+	FloorManager.when_complete(func() -> void:
 		if SubwaySignals.current != null:
 			SubwaySignals.current.changed.connect(func(_lever: int) -> void: _show_ghost())
-			_show_ghost()).call_deferred()
+			_show_ghost())
 	Basement.of(self).power_changed.connect(func(_on: bool) -> void: _show_ghost())
 
 

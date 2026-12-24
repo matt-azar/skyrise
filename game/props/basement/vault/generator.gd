@@ -69,7 +69,7 @@ func restore(state: Variant) -> void:
 	fuel = bool(data.get("fuel", false))
 	primed = int(data.get("primed", 0))
 	if bool(data.get("running", false)):
-		_run.call_deferred()
+		FloorManager.when_complete(_run)
 	_show()
 
 

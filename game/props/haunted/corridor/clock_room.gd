@@ -71,10 +71,12 @@ func restore(state: Variant) -> void:
 	has_minute = state.minute
 	time = state.time
 	_minute.visible = has_minute
-	if _clocks.is_empty():
-		await get_tree().process_frame
+	FloorManager.when_complete(_set_clocks.bind(state.wound))
+
+
+func _set_clocks(wound: Array) -> void:
 	for clock: HauntedClock in _clocks:
-		if clock.whose in (state.wound as Array):
+		if clock.whose in wound:
 			clock.wound = true
 			clock.turn_to(time)
 			clock.describe()

@@ -90,17 +90,17 @@ func test_floors_change_places_in_one_frame() -> void:
 
 func test_floors_below_the_street() -> void:
 	var stops: Array = Building.data().stops
-	var below := {"level": -1.0, "label": "B1", "name": "Below", "floor": "arcade"}
+	var below := {"level": -12.0, "label": "B12", "name": "Below", "floor": "arcade"}
 	stops.append(below)
 	await start_game()
 	await game.floors.load_floor(1)
 	game.player.place(Vector3(0, 0.02, 3), 0.0, 0.0)
 	await physics_frames(20)
-	await _change_at_once(-1, true)
-	equal(game.floors.base, -1, "base")
-	check(game.floors.holds(-1), "it does not hold its own level")
+	await _change_at_once(-12, true)
+	equal(game.floors.base, -12, "base")
+	check(game.floors.holds(-12), "it does not hold its own level")
 	game.floors.capture()
-	check(Save.section("floors").has("-1"), "nothing is saved for level -1")
+	check(Save.section("floors").has("-12"), "nothing is saved for level -12")
 	await _change_at_once(1, true)
 	await ride_to(12)
 	stops.erase(below)

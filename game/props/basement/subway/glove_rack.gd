@@ -33,7 +33,7 @@ func _ready() -> void:
 		else:
 			sound("subway_lever_stuck", _drawer.position, -14.0, 1.3)
 			Captions.say(self, "Locked. The pegs above it lean a little, as if they wanted weight."), _drawer)
-	_show.call_deferred(true)
+	FloorManager.when_complete(_show.bind(true))
 
 
 func capture() -> Variant:
