@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a46578df632a3d2c38c894c0c6a42374 as 80a5a3d4dcd108ffeb7b77adbfa3109e
+
+[ext_resource type="Script" path="res://game/props/moby/deep_whale.gd" id="ext_1"]
+
+[node name="MobyDeepWhale" type="StaticBody3D" unique_id=237742202]
+script = ExtResource("ext_1")

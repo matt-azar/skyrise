@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4630fc4245fa1e4472458a2ef03a9fce as 105c926c03f59a9c2e1a5df1174770d3
+
+[ext_resource type="Script" path="res://game/props/moby/chapel_model_ship.gd" id="ext_1"]
+
+[node name="MobyChapelShip" type="StaticBody3D" unique_id=485294988]
+script = ExtResource("ext_1")

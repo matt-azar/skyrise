@@ -223,6 +223,18 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `python3 tools/floors/amusement_park.py` puts the floor together from `tools/floors/pier_<area>.py`, one file for each area. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views.
 - Scripts are in `game/props/pier/`. Rides and games go through `Pier`: `Pier.punch(self, "wheel")` marks the ride card and `Pier.pay(self, "water_race", 4)` gives prize tickets. A ride's seat is a `PierSeat`, which can be left at any moment.
 
+## The Pequod
+
+- The Moby-Dick floor, `moby_dick`, levels 53 to 56. Read `docs/moby_dick.md` before changing it.
+- `python3 tools/floors/moby_dick.py` puts it together from `moby_<area>.py` beside it: `ship`, `works`, `masthead`, `chase`, `inn`, `chapel`, `town`, `cabin`, `hold`, `craft`, `library`, `deep` and `bower`. Edit those, not the JSON, then run `scripts/generate`. It writes the floor's views too. Scripts are in `game/props/moby/` and start with their area.
+- `Pequod.of(node)` joins the areas: `memory`, `tell` and `news`. `Pequod.enter(self, "deep")` writes a line in the ship's log, from its `LOG`. Things there move only unwatched.
+- A disabled `Interactable` still stops the player's aim. Give it `collision_layer = 0` where something else is behind it.
+- Everything in the water on 53 uses `MobyDeep`'s materials, and `MobyDeepSea` hides the city down there. If a window is ever cut in 53, that has to change.
+- `tools/moby/book.py` prepares the novel. Then `godot --headless --path . --script res://tools/moby/pages.gd` counts its pages again.
+- If the mainmast moves, change `CLIMB`, `MAST` and `SHIP_HEAD` in `moby_masthead.py` and its scripts. If the windows change, run `tools/moby/masthead_spots.py`.
+- After `voices.py moby_chase`, run `tools/audio/moby_chase_whisper.py`.
+- `tools/assets/moby*.py` make the textures and models, and `tools/audio/moby_<area>.py` the sounds.
+
 ## White room
 
 - Level 21. `python3 tools/floors/white_room.py` writes the floor, its props and its views. Edit it and the `white_room_<area>.py` files beside it, not the JSON, then run `scripts/generate`. Scripts are in `game/props/white_room/` and start with their area: `suite`, `capsule`, `bath`, `behind` (gallery, office, stores) and `attempts`.

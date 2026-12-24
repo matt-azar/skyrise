@@ -1,0 +1,32 @@
+"""What the parts of the Moby Dick floor share when they are laid out: materials, colors and heights.
+
+  from moby_kit import *      (which brings in all of floor_kit too)
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from floor_kit import *
+
+# Storeys. Heights in the data count from the storey's own floor.
+DEEP, BELOW, WHARF, ALOFT = 0, 1, 2, 3 # Levels 53, 54, 55 and 56
+LIFT = [0.0, 6.0, 10.4, 14.6] # How high each storey's floor is above the lowest
+CEILING = [5.6, 2.75, 3.9, 5.0] # Library, stacks, forge and blubber room are 3.9
+SEA = -1.2 # The water around the ship, from the wharf's floor
+
+# Materials fixed to the world. On anything that moves, use the same name with _loose.
+DECK, HULL, TIMBER, BEAM = "moby_deck", "moby_hull", "moby_timber", "moby_beam"
+BOARD, SIDING, WHITE, WHARF_PLANK = "moby_board", "moby_siding", "moby_white", "moby_wharf"
+COBBLE, SNOW, PLASTER, BRICK = "moby_cobble", "moby_snow", "moby_plaster", "moby_brick"
+SAND, ROCK, CANVAS = "moby_sand", "moby_rock", "moby_canvas"
+# Flat paint for small parts
+BONE, IRON, BRASS = "#ddd2b8 r0.5", "#26282a r0.6 m0.6", "#9a7a3e r0.4 m0.85"
+ROPE, TAR, PEWTER = "#8f7a55 r0.95", "#15130f r0.55", "#7d7f80 r0.45 m0.8"
+OAK, PINE, RED = "#4a3524 r0.75", "#a88d66 r0.8", "#6e2a22 r0.8" # RED is for flags, chests and cloth
+PAPER, FLAME = "#d8caa6 r0.9", "#ffb45e g3"
+# Light: whale-oil lamps indoors, dusk and snow outside, green-black under the sea
+OIL, DUSK, BENEATH = "#ffb870", "#8fb0d8", "#5f9c98"
+DOOR, FRONT_DOOR = "moby_board_loose", "#22393a r0.55" # Planks indoors, dark green paint on the street
+
+
+def door(id, at, w=0.95, h=2.1, mat=DOOR): return {"id": id, "kind": "door", "at": at, "width": w, "height": h, "material": mat}

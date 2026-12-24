@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/moby_ship/sky.jpg" id="1"]
+
+[resource]
+resource_name = "moby_sky"
+albedo_color = Color(0.55, 0.55, 0.55, 1)
+albedo_texture = ExtResource("1")
+roughness = 1.0
+metallic_specular = 0.0
+emission_enabled = true
+emission_energy_multiplier = 0.45
+emission_texture = ExtResource("1")
+uv1_scale = Vector3(0.025, 0.025, 0.072993)
+uv1_offset = Vector3(0.5, 0, -0.094891)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true

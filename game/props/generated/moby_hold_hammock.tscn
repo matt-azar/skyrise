@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ac56680398841e52c564fc0d630d0003 as 780881d3e675cc42688d3013a0e7bbde
+
+[ext_resource type="Script" path="res://game/props/moby/hold_hammock.gd" id="ext_1"]
+
+[node name="MobyHoldHammock" type="StaticBody3D" unique_id=264342066]
+script = ExtResource("ext_1")

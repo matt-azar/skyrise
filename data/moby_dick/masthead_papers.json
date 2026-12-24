@@ -1,0 +1,76 @@
+{
+ "size": 2048,
+ "papers": {
+  "sail_plan": {
+   "at": [
+    1,
+    1,
+    1198,
+    798
+   ]
+  },
+  "flag_board": {
+   "at": [
+    1,
+    811,
+    1198,
+    638
+   ]
+  },
+  "eight_bells": {
+   "at": [
+    1211,
+    1,
+    663,
+    530
+   ],
+   "title": "Eight Bells",
+   "artist": "Winslow Homer",
+   "date": "1887"
+  },
+  "three_master": {
+   "at": [
+    611,
+    1461,
+    278,
+    390
+   ],
+   "title": "Three-Masted Ship Steering to the Right",
+   "artist": "Master W with the Key",
+   "date": "c. 1467"
+  },
+  "stowing": {
+   "at": [
+    1211,
+    1301,
+    828,
+    520
+   ],
+   "title": "Stowing Sail",
+   "artist": "Winslow Homer",
+   "date": "1903"
+  },
+  "shipyard": {
+   "at": [
+    901,
+    1461,
+    298,
+    303
+   ],
+   "title": "Shipyard with Two Sailors",
+   "artist": "Stefano della Bella",
+   "date": "n.d."
+  },
+  "breeze": {
+   "at": [
+    1,
+    1461,
+    598,
+    436
+   ],
+   "title": "Liber Studiorum:  Ships in a Breeze",
+   "artist": "Joseph Mallord William Turner (British, 1775–1851)",
+   "date": "1808"
+  }
+ }
+}

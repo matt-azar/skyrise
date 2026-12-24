@@ -1,0 +1,31 @@
+[gd_scene format=3]
+; built from 1516f5d6b2e08b8603903d1275218758 as 0982cb3c142015871581c31eb58cdd89
+
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/moby/bower_white_thing.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.96, 0.42, 0.8)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.96, 0.95, 0.22)
+
+[node name="MobyBowerChair" type="StaticBody3D" unique_id=1655292465]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, -0.06)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, -0.42)
+shape = SubResource("box_2")
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.02)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_1")
+size = Vector3(0.9, 1, 0.85)
+prompt = "Sit down"

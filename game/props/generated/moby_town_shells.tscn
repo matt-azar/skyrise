@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0d0316b37df7f4963f863d5eb5e0c88c as 825790c5f2b5c0599c15d207ca1cfee3
+
+[ext_resource type="Script" path="res://game/props/moby/town_shells.gd" id="ext_1"]
+
+[node name="MobyTownShells" type="StaticBody3D" unique_id=444613246]
+script = ExtResource("ext_1")

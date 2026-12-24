@@ -1,0 +1,15 @@
+{
+  "sightings": [
+    { "ship": "Ship Constant", "date": "July 2, 1836", "short": "July", "month": 7, "lat": 38, "lon": -30, "kind": "aside", "words": "White whale, or an iceberg, or both." },
+    { "ship": "Ship Good Intent", "date": "September 20, 1837", "short": "Sept.", "month": 9, "lat": 39, "lon": 146, "kind": "road", "words": "Off Volcano Bay. White whale going southeast, in no hurry." },
+    { "ship": "Ship Two Sisters", "date": "January 14, 1838", "short": "Jan.", "month": 1, "lat": -1, "lon": -179, "kind": "season", "words": "White whale. Lowered three boats. Got back two." },
+    { "ship": "Bark Obadiah", "date": "May 8, 1838", "short": "May", "month": 5, "lat": -5, "lon": 56, "kind": "aside", "words": "White whale asleep in the sun. Captain says let him sleep." },
+    { "ship": "Ship Amity", "date": "October 16, 1838", "short": "Oct.", "month": 10, "lat": 28, "lon": 160, "kind": "road", "words": "White whale, going southeast. Gave chase till dark. He went on, southeast." },
+    { "ship": "Bark Prudence", "date": "February 3, 1839", "short": "Feb.", "month": 2, "lat": 1, "lon": -163, "kind": "season", "words": "White whale alongside all night. Nobody slept. He did." },
+    { "ship": "Ship Patience", "date": "December 27, 1839", "short": "Dec.", "month": 12, "lat": 1, "lon": -171, "kind": "season", "words": "Saw one large white whale. He saw us." },
+    { "ship": "Ship Rosamund", "date": "November 22, 1840", "short": "Nov.", "month": 11, "lat": 14, "lon": 174, "kind": "road", "words": "Same whale, by the look of his brow. Southeast." },
+    { "ship": "Ship Pequod", "date": "January 9, 1841", "short": "Jan.", "month": 1, "lat": -1, "lon": -155, "kind": "season", "words": "Boats stove. The Captain hurt. The rest of the page is cut out." }
+  ],
+  "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  "passage": [[-69.8, 41.0], [-45, 30], [-32, 6], [-34, -12], [-44, -30], [-58, -50], [-68, -57.5], [-80, -54], [-88, -36], [-108, -16], [-140, -5], [-172, 0]]
+}

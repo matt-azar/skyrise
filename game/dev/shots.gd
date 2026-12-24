@@ -28,7 +28,7 @@ func _ready() -> void:
 	if Args.has("note"):
 		views = [_view_of_note(Args.value("note"))]
 	for view: Dictionary in views:
-		if Args.has("only") and not String(view.name).contains(Args.value("only")):
+		if Args.has("only") and not Array(Args.value("only").split(",")).any(func(part: String) -> bool: return String(view.name).contains(part)):
 			continue
 		taken += 1
 		var level := int(view.level)
@@ -51,6 +51,10 @@ func _ready() -> void:
 			if view.get("use", false):
 				station.use(game.player)
 				await get_tree().create_timer(1.5).timeout
+			if view.has("call"): # A method of the station's prop and its arguments, to go to a moment.
+				station.get_parent().callv(view.call[0], (view.call as Array).slice(1))
+				var look: Array = view.get("look", [0, 0]) # Degrees to the right and up
+				station.view.rotation_degrees += Vector3(look[1], -look[0], 0)
 			camera.global_transform = station.view.global_transform
 		await _frames(SETTLE_FRAMES)
 		await RenderingServer.frame_post_draw
@@ -60,7 +64,7 @@ func _ready() -> void:
 			failures += 1
 			printerr("shots: %s: %s" % [path, error_string(error)])
 		else:
-			print("shot ", path)
+			print("shot %s  %d draws, %d triangles" % [path, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 	if taken == 0:
 		printerr("shots: no such view")
 	get_tree().quit(1 if failures > 0 or taken == 0 else 0)

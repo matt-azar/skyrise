@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from afb68fda88bad86d66daed084062f28d as 26d6e9236738108c8d92f9f05ca1d71d
+
+[ext_resource type="Script" path="res://game/props/moby/masthead_tally.gd" id="ext_1"]
+
+[node name="MobyMastheadTally" type="StaticBody3D" unique_id=1509788408]
+script = ExtResource("ext_1")

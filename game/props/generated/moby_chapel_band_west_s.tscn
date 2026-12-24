@@ -1,0 +1,39 @@
+[gd_scene format=3]
+; built from c92331bf8a037bd213a668ad9f267309 as 3df92fe65fb18427919c7ff6064ab2e0
+
+[sub_resource type="StandardMaterial3D" id="paint_5db786a9c4"]
+resource_name = "#b3afa3 r0.6"
+albedo_color = Color(0.7019608, 0.6862745, 0.6392157, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(14, 18)
+material = SubResource("paint_5db786a9c4")
+add_uv2 = true
+size = Vector3(0.97999996, 0.14999999, 0.035)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(14, 16)
+material = SubResource("paint_5db786a9c4")
+add_uv2 = true
+size = Vector3(0.97999996, 0.024999999, 0.06)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(14, 16)
+material = SubResource("paint_5db786a9c4")
+add_uv2 = true
+size = Vector3(0.97999996, 0.02, 0.049999997)
+
+[node name="MobyChapelBandWestS" type="StaticBody3D" unique_id=944619171]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1949997, 0.0175)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2825, 0.03)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.11, 0.025)
+mesh = SubResource("box_3")

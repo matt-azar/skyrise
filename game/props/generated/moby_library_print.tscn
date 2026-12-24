@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8cf0a931ec8f7a2e608a9a191ec83d8d as 83b5ee01949262a25a94b8b3c1b85d0a
+
+[ext_resource type="Script" path="res://game/props/moby/library_print.gd" id="ext_1"]
+
+[node name="MobyLibraryPrint" type="StaticBody3D" unique_id=720845933]
+script = ExtResource("ext_1")

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 22ad9436d18afa9bbcf0b1cd008a9648 as fc38a62fb3539a88e3d9a1f86671eb47
+
+[ext_resource type="Material" path="res://art/materials/moby_board.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(91, 148)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(8.7, 2.8, 0.02)
+
+[node name="MobyInnLiningEast" type="StaticBody3D" unique_id=530685374]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.01)
+mesh = SubResource("box_1")

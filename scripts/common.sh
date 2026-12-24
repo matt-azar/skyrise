@@ -32,7 +32,7 @@ import_project() {
 			-o -name '*.gdshader' -o -name project.godot \) -newer "$stamp" -print -quit)" ]]; then
 		local log
 		# Godot can leak a few things as it quits, which does no harm.
-		local errors='^(SCRIPT )?ERROR(?!: (\d+ resources still in use|Pages in use exist)( at exit)?)'
+		local errors='^(SCRIPT )?ERROR(?!: (\d+ resources still in use|Pages in use exist|\d+ RID allocations of type .* leaked)( at exit)?)'
 		if ! log="$("$godot" --headless --path "$root" --import 2>&1)" || grep -qP "$errors" <<<"$log"; then
 			grep -P -A2 "$errors" <<<"$log" >&2 || echo "$log" >&2
 			return 1
