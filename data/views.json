@@ -137,9 +137,34 @@
     { "name": "museum_globe_tellurion", "at": [-17.6, 1.67, -7], "yaw": 90, "pitch": -20, "level": 7 },
     { "name": "museum_office_entry", "at": [-3.5, 1.65, -10.2], "yaw": -80, "pitch": -6, "level": 7 },
     { "name": "museum_office_racks", "at": [7.6, 1.65, -6.7], "yaw": 78, "pitch": -6, "level": 7 },
-    { "name": "museum_office_mobile", "at": [-0.3, 1.65, -9.6], "yaw": 22, "pitch": -8, "level": 7 }
+    { "name": "museum_office_mobile", "at": [-0.3, 1.65, -9.6], "yaw": 22, "pitch": -8, "level": 7 },
+    { "name": "bowling_concourse", "level": 8, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": -5 },
+    { "name": "bowling_lanes", "level": 8, "at": [9, 1.67, 13.2], "yaw": -22, "pitch": 2 },
+    { "name": "bowling_lanes_from_line", "level": 8, "at": [14.9, 1.67, 9.2], "yaw": 4, "pitch": 0 },
+    { "name": "bowling_settees", "level": 8, "at": [8.9, 1.67, 8.6], "yaw": 230, "pitch": -8 },
+    { "name": "bowling_stairs", "level": 8, "at": [-2.6, 1.67, 13], "yaw": 62, "pitch": 6 },
+    { "name": "bowling_billiards", "level": 8, "at": [-9.2, 1.67, 9.8], "yaw": 48, "pitch": -8 },
+    { "name": "bowling_darts", "level": 8, "at": [-13.6, 1.67, -0.9], "yaw": 45, "pitch": -4 },
+    { "name": "bowling_league", "level": 8, "at": [-3, 1.67, -13.8], "yaw": 128, "pitch": -6 },
+    { "name": "bowling_office", "level": 8, "at": [-15.2, 1.67, -5.8], "yaw": 42, "pitch": -12 },
+    { "name": "bowling_workshop", "level": 8, "at": [-1.2, 1.67, -6], "yaw": -42, "pitch": -10 },
+    { "name": "bowling_machines", "level": 8, "at": [8.8, 1.67, -14.2], "yaw": -82, "pitch": -6 },
+    { "name": "bowling_balcony", "level": 9, "at": [6.6, 1.67, 3.0], "yaw": -128, "pitch": -16 },
+    { "name": "bowling_foyer", "level": 9, "at": [0, 1.67, 2.2], "yaw": 180, "pitch": -5 },
+    { "name": "bowling_over_lanes", "level": 9, "at": [7.6, 1.67, 6.6], "yaw": -52, "pitch": -22 },
+    { "name": "bowling_bar", "level": 9, "at": [-10.4, 1.67, 6.8], "yaw": 62, "pitch": -6 },
+    { "name": "bowling_bar_close", "level": 9, "at": [-14.9, 1.67, 1.6], "yaw": 100, "pitch": -8 },
+    { "name": "bowling_ballroom", "level": 9, "at": [-9.6, 1.67, -5.6], "yaw": 38, "pitch": -8 },
+    { "name": "bowling_card_room", "level": 9, "at": [-1.2, 1.67, -6], "yaw": -40, "pitch": -10 },
+    { "name": "bowling_booths", "level": 9, "at": [-10.4, 1.67, 9.8], "yaw": 128, "pitch": -12 }
   ],
   "routes": [
+    {
+      "name": "bowling",
+      "level": 8,
+      "seconds": 14,
+      "path": [[0, 1.67, 2.5, 180], [7, 1.67, 9, 300], [14, 1.67, 9.4, 360], [9, 1.67, 13, 340], [4, 5.67, 5, 300], [-10, 5.67, 8, 420], [-9.6, 5.67, -5.6, 400]]
+    },
     {
       "name": "greenhouse",
       "level": 58,
