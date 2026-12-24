@@ -3,6 +3,8 @@
 
 Rugs and floors, a clock face, a scale, three posters, a jigsaw puzzle and the
 layers of six stereoscope cards, all into art/textures/penthouse_bedroom/.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import math
 import random

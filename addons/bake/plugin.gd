@@ -31,6 +31,10 @@ func _bake(id: String) -> String:
 	if not ResourceLoader.exists(folder + "floor.tscn"):
 		return "no floor called " + id
 	_prepare(id, folder)
+	# Godot can't import a picture its editor hasn't seen, and packing removed the last one.
+	if not FileAccess.file_exists(folder + "light.exr"):
+		Image.create_empty(4, 4, false, Image.FORMAT_RGBH).save_exr(folder + "light.exr")
+	EditorInterface.get_resource_filesystem().update_file(folder + "light.exr")
 	EditorInterface.get_resource_filesystem().update_file(folder + "lit.tscn")
 	# The editor ignores requests to open a scene while it is still starting.
 	var root: Node = null

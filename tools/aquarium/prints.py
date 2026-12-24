@@ -5,6 +5,8 @@ It holds plates from Ernst Haeckel's Kunstformen der Natur (1904, public domain,
 by the Library of Congress) and the aquarium's own posters, in the order of ORDER, eight
 to a row. The last strip has the colors of the frames. print.gd shows one of them.
 Needs Pillow and the network. Pass a folder to keep the downloaded scans in.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import sys, urllib.request
 from pathlib import Path

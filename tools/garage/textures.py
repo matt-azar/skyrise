@@ -2,6 +2,8 @@
 """Draws the garage's pictures: dashboards, the sheet of painted marks, grain and signs.
 
   tools/garage/textures.py
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import math
 from pathlib import Path

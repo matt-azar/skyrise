@@ -13,6 +13,21 @@ static func font(id: String) -> Font:
 	return _fonts[id]
 
 
+## Has Godot make every kind of shader that `Label3D` uses, and keep them. It makes each
+## when the first such label comes, which holds up that frame for 0.1 s or more.
+static func prepare(parent: Node) -> void:
+	for filter: BaseMaterial3D.TextureFilter in [BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS,
+			BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC]:
+		for shaded: bool in [false, true]:
+			var label := Label3D.new()
+			label.text = "."
+			label.texture_filter = filter
+			label.shaded = shaded
+			label.position = Vector3.DOWN * 900.0
+			parent.add_child(label)
+			label.get_tree().create_timer(0.5).timeout.connect(label.queue_free)
+
+
 static func apply(label: Control, id: String, size: int, color: Color) -> void:
 	label.add_theme_font_override("font", font(id))
 	label.add_theme_font_size_override("font_size", size)

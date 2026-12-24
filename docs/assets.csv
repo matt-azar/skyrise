@@ -324,7 +324,6 @@ art/textures/greenhouse_soil/,Ground048,https://ambientcg.com/view?id=Ground048,
 art/textures/greenhouse_moss/,Moss004,https://ambientcg.com/view?id=Moss004,Lennart Demes,CC0
 art/textures/greenhouse_sand/,Ground091,https://ambientcg.com/view?id=Ground091,Lennart Demes,CC0
 art/textures/greenhouse_copper/,Metal058B,https://ambientcg.com/view?id=Metal058B,Lennart Demes,CC0
-art/textures/greenhouse_deck/,weathered_planks,https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
 art/textures/greenhouse_tile/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/greenhouse_wall/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/greenhouse_ceiling/,Drawn by tools/greenhouse/textures.py,Made for Skyrise,Skyrise,Own work
@@ -743,7 +742,6 @@ art/pictures/greenhouse/tulip_a.jpg,Study of a Tulip ('t roosje),https://www.cle
 art/pictures/greenhouse/tulip_b.jpg,Study of a Tulip (Wit en root boode),https://www.clevelandart.org/art/2020.130,Pieter Holsteyn II,CC0
 art/pictures/greenhouse/turban.jpg,Lilium Pomponium from Les Liliacees,https://www.clevelandart.org/art/2020.164,De Gouy after Redoute,CC0
 art/pictures/greenhouse/yucca.jpg,Plantae Selectae: Yucca,https://www.clevelandart.org/art/1957.192,Georg Dionysius Ehret,CC0
-art/pictures/greenhouse/poster_*.jpg,Seed posters drawn by tools/greenhouse/pictures.py around the plates above,Made for Skyrise,Skyrise,Own work
 art/textures/aq_prints.webp,"Sixteen plates from Kunstformen der Natur (1904) and eight posters, by tools/aquarium/prints.py",https://www.loc.gov/photos/?q=kunstformen+der+natur+haeckel,Ernst Haeckel and Adolf Giltsch (plates); Skyrise (posters),"Public domain (published 1904, scans by the Library of Congress); posters are own work"
 art/textures/maple/,WoodFloor051,https://ambientcg.com/view?id=WoodFloor051,Lennart Demes,CC0
 art/sounds/bowling_ball_down.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
@@ -1281,8 +1279,6 @@ art/sounds/mall_toys_wind.ogg,Made by tools/audio/mall/east15.py,Made for Skyris
 art/textures/mall_east15/floor_candy.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_east15/floor_toys.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_east15/games.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
-art/textures/mall_east15/posters_candy.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
-art/textures/mall_east15/posters_toys.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_east15/toys.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_east15/wall_candy.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_east15/wall_toys.webp,Made by tools/mall/east15_art.py,Made for Skyrise,Skyrise,Own work
@@ -1390,7 +1386,6 @@ art/sounds/mall_golf_torch.ogg,Crater Nine mini golf sound: torch; made by tools
 art/voices/mall_golf/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/sounds/*mall_magic_*.ogg,"Magic shop, office and grotto sounds and two short tunes, made by tools/audio/mall/magic.py",Made for Skyrise,Skyrise,Own work
 art/voices/mall_magic/*.ogg,"Voices of the fortune machine, announcements, phone and radio, made by tools/audio/voices.py with Kokoro",Made for Skyrise,Skyrise,Own work
-art/textures/mall_magic_posters.jpg,Magic show posters drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_magic_jokes.jpg,Joke shop posters drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_magic_office.jpg,Office and Santa posters drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_magic_boxes.jpg,Magic trick boxes drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
@@ -1401,8 +1396,7 @@ art/textures/mall_magic_advent.jpg,Advent calendar drawn by tools/mall/magic_art
 art/textures/mall_magic_checker.jpg,Checkered floor drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
 art/textures/mall_magic_night.jpg,Night ceiling drawn by tools/mall/magic_art.py,Made for Skyrise,Skyrise,Own work
 art/mall/video_covers.webp,"Covers of 72 invented video tapes, drawn by tools/mall/video_pictures.gd",tools/mall/video_pictures.gd,Skyrise,Own work
-art/mall/video_posters.webp,"Posters for invented films, drawn by tools/mall/video_pictures.gd",tools/mall/video_pictures.gd,Skyrise,Own work
-art/mall/travel_posters.webp,"Travel posters for invented places, drawn by tools/mall/video_pictures.gd",tools/mall/video_pictures.gd,Skyrise,Own work
+art/mall/travel_places.webp,"Postcards of invented places, drawn by tools/mall/video_pictures.gd",tools/mall/video_pictures.gd,Skyrise,Own work
 art/mall/salon_styles.webp,"Pages of the salon style book, drawn by tools/mall/video_pictures.gd",tools/mall/video_pictures.gd,Skyrise,Own work
 art/mall/travel_map.webp,"Map of the world for the travel agency, redrawn from the Blue Marble by tools/mall/travel_map.py",https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/,NASA Earth Observatory,Public domain
 art/sounds/loop_mall_v_cabin.ogg,"Sound for the level 17 video store, travel agency and salon: cabin. Made by tools/audio/mall/video.py",tools/audio/mall/video.py,Skyrise,Own work
@@ -1626,7 +1620,6 @@ art/textures/haunted_floor/,old_wooden_floor_02,https://polyhaven.com/a/old_wood
 art/textures/haunted_boards/,weathered_brown_planks,https://polyhaven.com/a/weathered_brown_planks,Dimitrios Savva and Rico Cilliers,CC0
 art/textures/haunted_siding/,wood_peeling_paint_weathered,https://polyhaven.com/a/wood_peeling_paint_weathered,Rob Tuytel and Dimitrios Savva,CC0
 art/textures/haunted_brick/,dark_brick_wall,https://polyhaven.com/a/dark_brick_wall,Dario Barresi and Dimitrios Savva,CC0
-art/textures/haunted_flags/,monastery_stone_floor,https://polyhaven.com/a/monastery_stone_floor,Amal Kumar,CC0
 art/textures/haunted_stone/,castle_brick_broken_06,https://polyhaven.com/a/castle_brick_broken_06,Rob Tuytel,CC0
 art/textures/haunted_cobbles/,cobblestone_floor_04,https://polyhaven.com/a/cobblestone_floor_04,Rob Tuytel,CC0
 art/textures/haunted_plaster/,worn_cracked_plaster,https://polyhaven.com/a/worn_cracked_plaster,Amal Kumar,CC0
@@ -2061,8 +2054,6 @@ art/sounds/vault_chime.ogg,vault chime,tools/audio/basement_vault.py,Skyrise,Own
 art/sounds/vault_dog.ogg,The lever of a blast door going home,tools/audio/basement_vault.py,Skyrise,Own work
 art/sounds/vault_tin.ogg,vault tin,tools/audio/basement_vault.py,Skyrise,Own work
 art/sounds/vault_knock.ogg,vault knock,tools/audio/basement_vault.py,Skyrise,Own work
-art/textures/subway_cobble/,cobblestone_floor_08,https://polyhaven.com/a/cobblestone_floor_08,Rob Tuytel,CC0
-art/textures/subway_planks/,weathered_brown_planks,https://polyhaven.com/a/weathered_brown_planks,Dimitrios Savva and Rico Cilliers,CC0
 art/sounds/loop_subway_chain.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_subway_clock.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_subway_drips.ogg,Made by tools/audio/basement_subway.py,Made for Skyrise,Skyrise,Own work
@@ -2299,14 +2290,11 @@ art/pictures/school/notices.webp,Drawn by tools/school/pictures.py,Made for Skyr
 art/pictures/school/signs.webp,Drawn by tools/school/pictures.py,Made for Skyrise,Skyrise,Own work
 art/pictures/school/slides.webp,Drawn by tools/school/pictures.py,Made for Skyrise,Skyrise,Own work
 art/textures/reststop_asphalt/,Asphalt012,https://ambientcg.com/view?id=Asphalt012,Lennart Demes,CC0
-art/textures/reststop_concrete/,Concrete034,https://ambientcg.com/view?id=Concrete034,Lennart Demes,CC0
 art/textures/reststop_grass/,Ground037,https://ambientcg.com/view?id=Ground037,Lennart Demes,CC0
 art/textures/reststop/,Drawn by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
 art/sounds/*reststop_*.ogg,Made by tools/audio/reststop.py,Made for Skyrise,Skyrise,Own work
 art/textures/suburb_turf/,Grass001,https://ambientcg.com/view?id=Grass001,Lennart Demes,CC0
-art/textures/suburb_asphalt/,Asphalt026C,https://ambientcg.com/view?id=Asphalt026C,Lennart Demes,CC0
 art/textures/suburb_shingle/,"RoofingTiles014A, made grey",https://ambientcg.com/view?id=RoofingTiles014A,Lennart Demes,CC0
-art/textures/suburb_concrete/,Concrete034,https://ambientcg.com/view?id=Concrete034,Lennart Demes,CC0
 art/textures/suburb_sky/,"The painted sky and land of Evening Acres, made by tools/suburb/sky.py",Made for Skyrise,Skyrise,Own work
 art/textures/suburb_leaves/,"Leaves for the trees of Evening Acres, made by tools/suburb/leaves.py",Made for Skyrise,Skyrise,Own work
 art/sounds/suburb_*.ogg and loop_suburb_*.ogg,Made by tools/audio/suburb.py,Made for Skyrise,Skyrise,Own work
@@ -3032,7 +3020,6 @@ art/textures/white_room_attempts/dust.png,Footprints in dust drawn by tools/whit
 art/white_room_behind/*.jpg,"The makers' plans, questions and labels, drawn by tools/assets/white_room_behind.py",Made for Skyrise,Skyrise,Own work
 art/textures/moby_deck/,brown_planks_09,https://polyhaven.com/a/brown_planks_09,Rob Tuytel,CC0
 art/textures/moby_timber/,dark_wooden_planks,https://polyhaven.com/a/dark_wooden_planks,Amal Kumar,CC0
-art/textures/moby_board/,weathered_planks,https://polyhaven.com/a/weathered_planks,Dario Barresi and Dimitrios Savva,CC0
 art/textures/moby_siding/,weathered_plank_siding,https://polyhaven.com/a/weathered_plank_siding,Dimitrios Savva,CC0
 art/textures/moby_white/,white_planks_clean,https://polyhaven.com/a/white_planks_clean,Rob Tuytel,CC0
 art/textures/moby_cobble/,cobblestone_floor_08,https://polyhaven.com/a/cobblestone_floor_08,Rob Tuytel,CC0
@@ -3440,7 +3427,6 @@ game/props/moby/bower_green.glb,Made by tools/assets/moby_bower_models.py,Made f
 game/props/moby/bower_whales.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
 game/props/moby/bower_white.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
 art/voices/moby_bower/,"Priests and the voice in the spine, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
-art/textures/rome_paving/,cobblestone_floor_08,https://polyhaven.com/a/cobblestone_floor_08,Rob Tuytel,CC0
 art/textures/rome_plaster/,red_plaster_weathered,https://polyhaven.com/a/red_plaster_weathered,Amal Kumar,CC0
 art/textures/rome_mosaic/,marble_mosaic_tiles,https://polyhaven.com/a/marble_mosaic_tiles,Amal Kumar,CC0
 art/textures/rome_roof/,clay_roof_tiles_02,https://polyhaven.com/a/clay_roof_tiles_02,Amal Kumar,CC0
@@ -3655,3 +3641,137 @@ art/sounds/moon_surface_knock.ogg,Made by tools/audio/moon_surface.py,Made for S
 art/sounds/moon_surface_lid.ogg,Made by tools/audio/moon_surface.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moon_surface_wheel.ogg,Made by tools/audio/moon_surface.py,Made for Skyrise,Skyrise,Own work
 art/voices/moon_surface/,"Voices on the hill and on the telephone, made by tools/audio/voices.py with Kokoro-82M (Apache 2.0)",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/mall_magic_posters.jpg (vintage poster kellar),"Kellar and his servants, 1894","https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Kellar_and_his_servants,_magician_poster,_ca._1894.jpg",Strobridge Litho. Co.,Public domain
+art/textures/mall_magic_posters.jpg (vintage poster thurston),"Thurston the Great Magician, 1915","https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Thurston_the_great_magician,_the_wonder_show_of_the_universe,_performing_arts_poster,_1915.jpg",Strobridge Litho. Co.,Public domain
+art/textures/mall_magic_posters.jpg (vintage poster alexander),"Alexander, Crystal Seer, 1910","https://commons.wikimedia.org/wiki/File:1910_poster_Alexander,_Crystal_Seer,_Sees_Your_Life_from_the_Cradle_to_the_Grave_-_LCCN2014636876_(cropped).jpg",Unknown artist,Public domain
+art/textures/mall_magic_posters.jpg (vintage poster kellar_head),"Kellar: Self Decapitation, 1897","https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Kellar,_self_decapitation,_magician_poster,_1897.jpg",Strobridge Litho. Co.,Public domain
+art/textures/mall_magic_posters.jpg (vintage poster houdini),"Houdini, Master Mystifier, 1920s","https://commons.wikimedia.org/wiki/File:Master_mystifier,_Houdini_the_greatest_necromancer_of_the_age_-_perhaps_of_all_times-The_literary_digest._LCCN2014637413.jpg",Otis Lithograph Co.,Public domain
+art/textures/mall_magic_posters.jpg (vintage poster zan_zig),"Zan Zig, 1899","https://commons.wikimedia.org/wiki/File:Zan_Zig_performing_with_rabbit_and_roses,_magician_poster,_1899.jpg",Strobridge Litho. Co.,Public domain
+art/mall/travel_posters.webp (vintage poster montana),"See America: Welcome to Montana, c. 1937","https://commons.wikimedia.org/wiki/File:See_America,_Welcome_to_Montana,_WPA_poster,_ca._1937.jpg","M. Weitzman, WPA",Public domain
+art/mall/travel_posters.webp (vintage poster egypt),"Marseille-Alexandrie, La Route d'Égypte, 1927",https://commons.wikimedia.org/wiki/File:Marseille-Alexandrie_La_Route_D%27Egypte_(4505509584).jpg,Joseph de La Nézière,Public domain
+art/mall/travel_posters.webp (vintage poster arches),"See America, c. 1938","https://commons.wikimedia.org/wiki/File:See_America,_WPA_poster,_ca._1938.jpg","Frank S. Nicholson, WPA",Public domain
+art/mall/travel_posters.webp (vintage poster abruzzo),"Abruzzo, 1920",https://commons.wikimedia.org/wiki/File:Abruzzo_-_Alicandri._LCCN2004675368.jpg,Alicandri,Public domain
+art/mall/travel_posters.webp (vintage poster aleppo),"Simplon-Orient-Express: Alep, 1927","https://commons.wikimedia.org/wiki/File:Alep._Simplon-Orient-Express_Grande_Bretagne-France-Suisse._Syrie_affiche,_Joseph_de_La_N%C3%A9zi%C3%A8re.jpg",Joseph de La Nézière,Public domain
+art/mall/travel_posters.webp (vintage poster amalfi),"Amalfi, 1910s","https://commons.wikimedia.org/wiki/File:Amalfi,_travel_poster_for_ENIT,_1910-1920.jpg",Mario Borgoni,Public domain
+art/mall/travel_posters.webp (vintage poster caverns),"See America, c. 1937","https://commons.wikimedia.org/wiki/File:See_America,_WPA_poster,_ca._1937.jpg","Alexander Dux, WPA",Public domain
+art/mall/travel_posters.webp (vintage poster sanremo),"Sanremo, c. 1920",https://commons.wikimedia.org/wiki/File:Sanremo_poster_1920.jpg,ENIT,Public domain
+art/mall/travel_posters.webp (vintage poster venezia),"Venezia, c. 1920",https://commons.wikimedia.org/wiki/File:Venezia_travel_poster_1920.jpg,ENIT,Public domain
+art/mall/travel_posters.webp (vintage poster montana_valley),"See America: Welcome to Montana, c. 1937","https://commons.wikimedia.org/wiki/File:See_America,_Welcome_to_Montana,_WPA_poster,_ca._1937_(1).jpg","Richard Halls, WPA",Public domain
+art/mall/travel_posters.webp (vintage poster fountain),"Buckingham Fountain, 1939",https://commons.wikimedia.org/wiki/File:Buckinghamfountain3g05158u.jpg,WPA,Public domain
+art/mall/travel_posters.webp (vintage poster palermo),"Palermo, 1920",https://commons.wikimedia.org/wiki/File:Palermo_(Sicilia)_LCCN2004675358.jpg,ENIT,Public domain
+art/mall/video_posters.webp (vintage poster kid_brother),"The Kid Brother, 1927",https://commons.wikimedia.org/wiki/File:The_Kid_Brother_(Eric_Rohman_Poster).jpg,Eric Rohman,Public domain
+art/mall/video_posters.webp (vintage poster swan),"The Swan, 1925",https://commons.wikimedia.org/wiki/File:The_Swan_Swedish_Film_Poster.jpg,Eric Rohman,Public domain
+art/mall/video_posters.webp (vintage poster romola),"Romola, 1926","https://commons.wikimedia.org/wiki/File:Romola_magyar_filmplak%C3%A1t_(Nemes_Gy%C3%B6rgy,_1926).jpg",György Nemes,Public domain
+art/mall/video_posters.webp (vintage poster letter),"The Letter, 1929",https://commons.wikimedia.org/wiki/File:The_Letter_(1929)_Poster.jpg,Paramount Pictures,Public domain
+art/mall/video_posters.webp (vintage poster blue_streak),"Blue Streak O'Neil, 1926",https://commons.wikimedia.org/wiki/File:Blue_Streak_O%27Neil.jpg,Unknown artist,Public domain
+art/mall/video_posters.webp (vintage poster crowded_hour),"The Crowded Hour, 1925",https://commons.wikimedia.org/wiki/File:The_Crowded_Hour_(1925)_Poster.jpg,Paramount Pictures,Public domain
+art/mall/video_posters.webp (vintage poster laugh_clown),"Laugh, Clown, Laugh, 1928","https://commons.wikimedia.org/wiki/File:Laugh,_Clown,_Laugh_(1928)_Swedish_one-sheet_poster.jpg",Unknown Swedish artist,Public domain
+art/mall/video_posters.webp (vintage poster eleven_pm),"Eleven P.M., 1928","https://commons.wikimedia.org/wiki/File:Eleven_P.M.,_poster.jpg",Richard D. Maurice,Public domain
+art/mall/video_posters.webp (vintage poster pimpernel),"The Triumph of the Scarlet Pimpernel, 1929",https://commons.wikimedia.org/wiki/File:The_Triumph_of_the_Scarlet_Pimpernel_(1928)_poster.jpg,Unknown Swedish artist,Public domain
+art/mall/video_posters.webp (vintage poster broadway_billy),"Broadway Billy, 1926",https://commons.wikimedia.org/wiki/File:Broadway_Billy.jpg,Unknown artist,Public domain
+art/textures/mall_east15/posters_candy.webp (vintage poster carpentier),"Chocolat Carpentier, before 1895",https://commons.wikimedia.org/wiki/File:Chocolat_Carpentier_Gerbault.jpg,Henry Gerbault,Public domain
+art/textures/mall_east15/posters_candy.webp (vintage poster mackintosh),"Mackintosh's Toffee de Luxe, 1930",https://commons.wikimedia.org/wiki/File:Carnival%21_Mackintosh%27s_toffee_de_luxe.jpg,Jean d'Ylen,Public domain
+art/textures/mall_east15/posters_candy.webp (vintage poster mascotte),"Chocolat Mascotte, 1920","https://commons.wikimedia.org/wiki/File:Chocolat_fondant_Mascotte._Compagnie_fran%C3%A7aise,_Strasbourg.jpg",Jean d'Ylen,Public domain
+art/textures/mall_east15/posters_candy.webp (vintage poster cacao_lacte),"Cacao Lacté, 1890",https://commons.wikimedia.org/wiki/File:Affiche_Cacao_lact%C3%A9.jpg,Lucien Lefèvre,CC0
+art/textures/mall_east15/posters_candy.webp (vintage poster henry),"Chocolat Henry, c. 1910",https://commons.wikimedia.org/wiki/File:Chocolat_Henry_poster_by_Lochard.png,Félix Lochard,Public domain
+art/textures/mall_east15/posters_candy.webp (vintage poster payraud),"Cacao en feuilles Payraud, 1899","https://commons.wikimedia.org/wiki/File:Cacao_en_feuilles_Payraud._affiche,_non_identifi%C3%A9..jpg",Unknown artist,Public domain
+art/textures/mall_east15/posters_toys.webp (vintage poster nain_bleu),"Au Nain Bleu, 1880","https://commons.wikimedia.org/wiki/File:Au_nain_bleu_27_Boulevard_des_Capucines._Etrennes,_jouets._affiche,_non_identifi%C3%A9.jpg",Unknown artist,Public domain
+art/textures/mall_east15/posters_toys.webp (vintage poster pauvre_jacques),"Au Pauvre Jacques: Jouets, c. 1900","https://commons.wikimedia.org/wiki/File:Au_Pauvre_Jacques_Place_de_la_R%C3%A9publique_Pendant_tout_le_mois_de_D%C3%A9cembre_Jouets_Articles_pour_Etrennes,_AFF2636.jpg",Eugène Ogé,CC0
+art/textures/mall_east15/posters_toys.webp (vintage poster clichy_pierrot),"A la Place Clichy: Etrennes, 1897",https://commons.wikimedia.org/wiki/File:A_la_Place_Clichy_Etrennes_-_jeune_femme_-_Pierrot_-_affiche_-_Georges_Meunier_-_btv1b90163437.jpg,Georges Meunier,Public domain
+art/textures/mall_east15/posters_toys.webp (vintage poster menagere),"A la Ménagère: Jouets français, 1890","https://commons.wikimedia.org/wiki/File:A_la_m%C3%A9nag%C3%A8re,_%C3%A9trennes_utiles,_jouets_fran%C3%A7ais_affiche,_non_identifi%C3%A9.jpg",Unknown artist,Public domain
+art/textures/mall_east15/posters_toys.webp (vintage poster clichy_garden),"A la Place Clichy: Jouets, 1890","https://commons.wikimedia.org/wiki/File:A_la_Place_Clichy,_jouets,_inauguration_du_Jardin_d%27hiver_affiche,_non_identifi%C3%A9.jpg",Unknown artist,Public domain
+art/textures/mall_east15/posters_toys.webp (vintage poster clichy_1881),"A la Place Clichy: Jouets, 1881",https://commons.wikimedia.org/wiki/File:A_la_place_Clichy._Jouets_1881_-_affiche_-_Jules_Ch%C3%A9ret_-_btv1b9010551m.jpg,Jules Chéret,Public domain
+art/textures/mall_east16/books_posters.webp (vintage poster bookmark),"A Book Mark Would Be Better!, c. 1938",https://commons.wikimedia.org/wiki/File:A_book_mark_would_be_better%21_LCCN2011645389.jpg,"Arlington Gregg, WPA",Public domain
+art/textures/mall_east16/books_posters.webp (vintage poster gum),"Don't Gum Up a Book, c. 1938",https://commons.wikimedia.org/wiki/File:Don%27t_gum_up_a_book_LCCN2011645391.jpg,"Arlington Gregg, WPA",Public domain
+art/textures/mall_east16/books_posters.webp (vintage poster books_wanted),"Books Wanted, 1918",https://commons.wikimedia.org/wiki/File:Books_Wanted_for_Our_Men_in_Camp_and_%22Over_There%22_Take_Your_Gifts_to_the_Public_Library_-_Vanderbilt_Fine_Arts_Gallery_-_1979.0804P.tif,C. B. Falls,Public domain
+art/textures/mall_east16/books_posters.webp (vintage poster harpers),"Harper's, May, 1897",https://commons.wikimedia.org/wiki/File:Edward_Penfield_Harper%27s_Magazine_May_1897.jpg,Edward Penfield,Public domain
+art/textures/mall_east16/books_posters.webp (vintage poster lippincott),"Lippincott's, May, 1890s",https://commons.wikimedia.org/wiki/File:Carqueville_Lippincott%27s.jpg,William Carqueville,Public domain
+art/textures/mall_east16/books_posters.webp (vintage poster hey_fellows),"Hey Fellows!, 1918","https://commons.wikimedia.org/wiki/File:Hey_Fellows%21_Your_money_brings_the_book_we_need_when_we_want_it._American_Library_Assocation_United_War_Work_Campaign,_Week_of_Nov._11,_1918.jpg",John E. Sheridan,Public domain
+art/textures/mall_east16/pets_posters.webp (vintage poster elephant),"Zoo poster, c. 1937",https://commons.wikimedia.org/wiki/File:WPA_Zoo_Poster_(Elephant).jpg,WPA,Public domain
+art/textures/mall_east16/pets_posters.webp (vintage poster aquarium_park),"Visit the Aquarium in Fairmount Park, 1936",https://commons.wikimedia.org/wiki/File:Visit_the_aquarium_in_Fairmount_Park_LCCN95514347.jpg,WPA,Public domain
+art/textures/mall_east16/pets_posters.webp (vintage poster panda),"Zoo poster, c. 1937",https://commons.wikimedia.org/wiki/File:Brookfield_Zoo_1938_poster.jpg,WPA,Public domain
+art/textures/mall_east16/pets_posters.webp (vintage poster polar_bear),"Zoo poster, c. 1937","https://commons.wikimedia.org/wiki/File:Visit_the_Brookfield_Zoo,_WPA_poster,_1936.jpg",WPA,Public domain
+art/textures/mall_east16/pets_posters.webp (vintage poster kangaroo),"Kangaroo, before 1918",https://commons.wikimedia.org/wiki/File:Kangaroo_poster_Public_Library_of_New_South_Wales_A5404001h.jpg,W. A. Gullick,Public domain
+art/textures/mall_west16/photo_posters.webp (vintage poster kodak),"Kodak, 1904",https://commons.wikimedia.org/wiki/File:1904_Cracked_Kodak.jpg,Eastman Kodak Co.,Public domain
+art/textures/mall_west16/photo_posters.webp (vintage poster autographic),"Autographic Kodak, 1920",https://commons.wikimedia.org/wiki/File:Autographic_Kodak_ad_1920.jpg,Eastman Kodak Co.,Public domain
+art/textures/mall_west16/records_posters.webp (vintage poster black_patti),"The Black Patti, 1899",https://commons.wikimedia.org/wiki/File:1899_poster_of_Mme._M._Sissieretta_Jones.jpg,Metropolitan Printing Co.,Public domain
+art/textures/mall_west16/records_posters.webp (vintage poster orphee),"Orphée aux Enfers, 1878",https://commons.wikimedia.org/wiki/File:1878_poster_for_Jacques_Offenbach%27s_Orph%C3%A9e_aux_enfers_-_Original.jpg,Jules Chéret,Public domain
+art/textures/mall_west16/records_posters.webp (vintage poster music_festival),"Du Page County Centennial Music Festival, 1939","https://commons.wikimedia.org/wiki/File:Du_Page_County_centennial_music_festival,_Wheaton_-_Aug._5_LCCN98508417.jpg",WPA,Public domain
+art/textures/mall_west16/records_posters.webp (vintage poster folies),"Folies-Bergère, 1876","https://commons.wikimedia.org/wiki/File:..._Folies-Berg%C3%A8re._O._Metra,_32_rue_Richer_-_pantomimes_op%C3%A9rettes_travaux_de_voltige..._-_affiche_-_Ch%C3%A9ret_76_-_btv1b531989816_(1_of_2).jpg",Jules Chéret,Public domain
+art/textures/mall_west16/records_posters.webp (vintage poster pepiniere),"Ah! La Pépinière!, 1898","https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Vallotton_-_Ah%21_La_P%C3%A9...Lap%C3%A9...La_P%C3%A9pini%C3%A8re%21%21%21_Revue,_1898.jpg",Félix Vallotton,Public domain
+art/textures/airport/posters.png (vintage poster cfrna),"Compagnie Franco-Roumaine, 1920s",https://commons.wikimedia.org/wiki/File:Affiche_Compagnie_Franco_Roumaine_de_navigation_a%C3%A9rienne.jpg,Unknown artist,Public domain
+art/textures/airport/posters.png (vintage poster airports),"New York City Municipal Airports, 1936","https://commons.wikimedia.org/wiki/File:New_York_City_municipal_airports,_WPA_poster,_ca._1937.jpg","Harry Herzog, WPA",Public domain
+art/textures/airport/posters.png (vintage poster orient),"Air Union Lignes d'Orient, 1920s",https://commons.wikimedia.org/wiki/File:Air_Union_Orient_Poster_(19290403780).jpg,Unknown artist,Public domain
+art/textures/airport/posters.png (vintage poster pilot_smoke),"Don't Blind Our Pilot with Smoke, 1940s",https://commons.wikimedia.org/wiki/File:%22Don%27t_Blind_Our_Pilot_with_Smoke_-_Prevent_Forest_Fires%22_-_NARA_-_514135.jpg,US government,Public domain
+art/textures/airport/posters.png (vintage poster sweden),"AB Aerotransport, 1920s",https://commons.wikimedia.org/wiki/File:AB_Aerotransport_advertisement.jpg,AB Aerotransport,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster learn_swim),"Learn to Swim, c. 1938",https://commons.wikimedia.org/wiki/File:Learn_to_swim_campaign_LCCN98516763.jpg,WPA,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster swim_health),"Swim for Health, 1940",https://commons.wikimedia.org/wiki/File:Swim_for_health_in_safe_and_pure_pools_LCCN98518824.jpg,WPA,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster paris_1924),"Paris Olympic Games, 1924",https://commons.wikimedia.org/wiki/File:Affiche_des_jeux_olympiques_de_Paris_de_1924.jpg,Jean Droit,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster amsterdam),"Amsterdam Olympic Games, 1928",https://commons.wikimedia.org/wiki/File:Affiche_van_de_Olympische_Spelen_in_Amsterdam.jpg,Unknown Dutch artist,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster bobsled),"Olympic Bobsled Run, Lake Placid, c. 1937","https://commons.wikimedia.org/wiki/File:Lake_Placid_Olympic_bobsled_run,_WPA_poster,_ca._1937.jpg",WPA,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster chamonix),"Chamonix Winter Olympics, 1924",https://commons.wikimedia.org/wiki/File:1924WOlympicPoster.jpg,Auguste Matisse,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster paris_bruxelles),"Paris-Bruxelles, 1900","https://commons.wikimedia.org/wiki/File:Paris-Bruxelles_Les_13,_14,_15_Ao%C3%BBt_Course_d%27Amateurs_Organis%C3%A9e_par_le_journal_%27La_Bicyclette%27_de_Paris_%26amp_Le_Velodrome_de_Bruxelles,_asset_E2fvL6kgWTJUQALYNidqa4pI.tif",PAL,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster orient_cycles),"Orient Cycles, 1890s",https://commons.wikimedia.org/wiki/File:Orient_cycles.jpg,Edward Penfield,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster decoration_day),"Bearings' Decoration Day Cycle Races, 1896",https://commons.wikimedia.org/wiki/File:Bearing%27s_decoration_day_cycle_races_-_Charles_A._Cox._LCCN94508297.jpg,Charles A. Cox,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster columbia),"Columbia Bicycles, 1884",https://commons.wikimedia.org/wiki/File:Columbia-Bicycle-Advertisement-Poster.jpg,Unknown artist,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster athletics),"National Athletics in Alsace, 1920s",https://commons.wikimedia.org/wiki/File:Comit%C3%A9_de_propagande_pour_le_d%C3%A9veloppement_de_l%27athl%C3%A9tisme_national_en_Alsace_(L.A.A.)_-_pour_une_jeunesse_saine_et_forte..._-_Jacoby_-_btv1b10225185g.jpg,Jean Jacoby,Public domain
+art/textures/gym_graphics/posters.webp (vintage poster skiers),"They Like Winter in New York State, c. 1938","https://commons.wikimedia.org/wiki/File:Winter_in_New_York_State,_WPA_poster,_ca._1938.jpg","Jack Rivolta, WPA",Public domain
+art/textures/gym_graphics/posters.webp (vintage poster vichy),"Vichy, 1928","https://commons.wikimedia.org/wiki/File:Vichy,_ses_sources,_sport,_tourisme,_th%C3%A9%C3%A2tre_-_affiche_-_Roger_Broders_-_btv1b90128177.jpg",Roger Broders,Public domain
+art/textures/security/intake_prints.webp (vintage poster be_careful),"Be Careful What You Say or Write, 1940s",https://commons.wikimedia.org/wiki/File:%22Be_careful_what_you_say_or_write._Please_get_there_and_back.%22_-_DPLA_-_375100ff5d88fcc6ab2f65216ea601ac.jpg,Office for Emergency Management,Public domain
+art/textures/security/intake_prints.webp (vintage poster sucker),"Don't Be a Sucker! Keep Your Mouth Shut, 1940s",https://commons.wikimedia.org/wiki/File:%22Don%27t_Be_a_Sucker%5E_Keep_your_Mouth_Shut%22_-_NARA_-_513593.jpg,US government,Public domain
+art/textures/security/intake_prints.webp (vintage poster censored),"Censored, c. 1942",https://commons.wikimedia.org/wiki/File:%22Censored%22_LCCN98518277.jpg,WPA,Public domain
+art/textures/security/intake_prints.webp (vintage poster somebody),"Because Somebody Talked, 1940s",https://commons.wikimedia.org/wiki/File:%22Because_somebody_talked%22_-_NARA_-_513669.jpg,US government,Public domain
+art/textures/security/intake_prints.webp (vintage poster careless),"Careless Talk Costs Lives, c. 1942",https://commons.wikimedia.org/wiki/File:Careless_talk_costs_lives_LCCN98517955.jpg,WPA,Public domain
+art/textures/basement_vault/posters.jpg (vintage poster blackout),"Blackout Means Black, c. 1942",https://commons.wikimedia.org/wiki/File:Blackout_means_black_LCCN98518239.jpg,WPA,Public domain
+art/textures/basement_vault/posters.jpg (vintage poster dont_waste),"Don't Waste Water, c. 1942",https://commons.wikimedia.org/wiki/File:Don%27t_waste_water_LCCN98517389.jpg,WPA,Public domain
+art/textures/plant_safety.webp (vintage poster hands),"Protect Your Hands!, 1936",https://commons.wikimedia.org/wiki/File:Protect_your_hands%21_LCCN98518513.jpg,WPA,Public domain
+art/textures/plant_safety.webp (vintage poster handle),"Handle with Care, 1943",https://commons.wikimedia.org/wiki/File:Handle_with_care_LCCN00652398.jpg,WPA,Public domain
+art/textures/plant_safety.webp (vintage poster failure),"Failure Here May Mean Death Below, 1936",https://commons.wikimedia.org/wiki/File:Failure_here_may_mean_death_below_LCCN98518429.jpg,WPA,Public domain
+art/textures/plant_safety.webp (vintage poster eyes),"Save Your Eyes, 1936",https://commons.wikimedia.org/wiki/File:Save_your_eyes_-_use_your_goggles_LCCN98517852.jpg,WPA,Public domain
+art/textures/plant_safety.webp (vintage poster machinery),"Be Careful Near Machinery, c. 1938",https://commons.wikimedia.org/wiki/File:Be_careful_near_machinery_LCCN98518717.jpg,WPA,Public domain
+art/textures/plant_safety.webp (vintage poster work_care),"Work with Care, 1936",https://commons.wikimedia.org/wiki/File:Work_with_care_LCCN98518435.jpg,WPA,Public domain
+art/textures/plant_safety.webp (vintage poster all_safe),"Safety for You, for All, 1936","https://commons.wikimedia.org/wiki/File:Safety_for_you,_for_all_LCCN98517824.jpg",WPA,Public domain
+art/textures/plant_safety.webp (vintage poster safety_first),"Safety Comes First, 1936",https://commons.wikimedia.org/wiki/File:Safety_comes_first_LCCN98518422.jpg,WPA,Public domain
+art/textures/office80_posters/diligence.webp (vintage poster finish),"Mather & Co. work poster, 1920s","https://commons.wikimedia.org/wiki/File:Frank_Barnes_-_Color_lithograph,_Mather%26Company,_printed_in_USA.jpg",Frank Barnes,Public domain
+art/textures/office80_posters/teamwork.webp (vintage poster work_care_two),"Work with Care, 1936",https://commons.wikimedia.org/wiki/File:Work_with_care_LCCN92517365.jpg,WPA,Public domain
+art/textures/office80_posters/patience.webp (vintage poster another_day),"To-day Is Another Day, 1937",https://commons.wikimedia.org/wiki/File:To-day_is_another_day_LCCN93509790.jpg,WPA,Public domain
+art/textures/office80_posters/lift.webp (vintage poster scratch),"""Just a Scratch"" But!, c. 1938",https://commons.wikimedia.org/wiki/File:%22Just_a_scratch%22_But%21_LCCN98517931.jpg,WPA,Public domain
+art/textures/office80_posters/resting.webp (vintage poster library),"For Greater Knowledge Use Your Library More Often, c. 1940",https://commons.wikimedia.org/wiki/File:For_greater_knowledge_on_more_subjects_use_your_library_more_often_(LOC).jpg,WPA,Public domain
+art/textures/office80_posters/san_telmo.webp (vintage poster napoli),"Napoli, 1920",https://commons.wikimedia.org/wiki/File:Napoli_LCCN2004675363.jpg,ENIT,Public domain
+art/textures/subway_prints/sheet.webp (vintage poster payraud),"Cacao en feuilles Payraud, 1899","https://commons.wikimedia.org/wiki/File:Cacao_en_feuilles_Payraud._affiche,_non_identifi%C3%A9..jpg",Unknown artist,Public domain
+art/textures/subway_prints/sheet.webp (vintage poster keith),"Keith's Vaudeville, 1905","https://commons.wikimedia.org/wiki/File:%22Where_are_you_going_my_pretty_maid%3F%22_%22I%27m_going_to_Keith%27s_Vaudeville,_Sir,%22_she_said_LCCN2014635708.jpg",W. J. Morgan & Co.,Public domain
+art/textures/subway_prints/sheet.webp (vintage poster brightest),"Brightest London Is Best Reached by Underground, 1924","https://commons.wikimedia.org/wiki/File:Brightest_London_is_best_reached_by_Underground,_subway_poster,_1924.jpg",Horace Taylor,Public domain
+art/textures/subway_prints/sheet.webp (vintage poster tube),"Central London (Tube) Railway, 1905","https://commons.wikimedia.org/wiki/File:Central_London_(Tube)_Railway_Poster,_1905.png",Central London Railway,Public domain
+art/textures/subway_prints/sheet.webp (vintage poster coney),"Barnum & Bailey: Coney Island Water Carnival, 1898",https://commons.wikimedia.org/wiki/File:Barnum_%26_Bailey_Coney_Island_Water_Carnival_3g10497u.jpg,Strobridge Litho. Co.,Public domain
+art/textures/subway_prints/sheet.webp (vintage poster saxoleine),"Saxoléine, 1894",https://commons.wikimedia.org/wiki/File:Saxoleine_-_p%C3%A9trole_de_S%C3%BBret%C3%A9.jpg,Jules Chéret,Public domain
+art/textures/garage/poster_tires.webp (vintage poster michelin),"Michelin: Nunc est bibendum, 1898",https://commons.wikimedia.org/wiki/File:Michelin_Poster_1898.jpg,O'Galop,Public domain
+art/textures/garage/poster_van.webp (vintage poster cottin),"Cottin et Desgouttes, 1926","https://commons.wikimedia.org/wiki/File:Cottin_et_Desgouttes,_l%27avion_de_la_route.jpg",Jean d'Ylen,Public domain
+art/textures/bowling/poster_highball.jpg (vintage poster ducros),"Absinthe Ducros, 1901","https://commons.wikimedia.org/wiki/File:Absinthe_Ducros_fils._affiche,_Leonetto_Cappiello.jpg",Leonetto Cappiello,Public domain
+art/textures/bowling/poster_lounge.jpg (vintage poster pernot),"Absinthe Pernot, 1900","https://commons.wikimedia.org/wiki/File:Absinthe_extra-sup%C3%A9rieure_J._Edouard_Pernot_affiche,_Leonetto_Cappiello.jpg",Leonetto Cappiello,Public domain
+art/textures/bowling/poster_dance.jpg (vintage poster words_music),"Words and Music, 1929",https://commons.wikimedia.org/wiki/File:Words_and_Music_(1929)_poster.jpg,Unknown Swedish artist,Public domain
+art/textures/penthouse_bedroom/posters.jpg (vintage poster grasset),"Salon des Cent, 1894",https://commons.wikimedia.org/wiki/File:Exposition_Eug%C3%A8ne_Grasset_au_Salon_des_Cent.jpg,Eugène Grasset,Public domain
+art/textures/penthouse_bedroom/posters.jpg (vintage poster greiffenhagen),"Pall Mall Budget, 1890s",https://commons.wikimedia.org/wiki/File:Greiffenhagen_poster.jpg,Maurice Greiffenhagen,Public domain
+art/textures/pier_story/prints.webp (vintage poster water_circus),"Barnum & Bailey: Grand Water Circus, c. 1895",https://commons.wikimedia.org/wiki/File:Barnum_and_Bailey_Grand_Water_Circus.jpg,Strobridge Litho. Co.,Public domain
+art/textures/pier_story/prints.webp (vintage poster geese),"Barnum & Bailey: Clowns and Geese, 1900",https://commons.wikimedia.org/wiki/File:Barnum_%26_Bailey_clowns_and_geese2.jpg,Strobridge Litho. Co.,Public domain
+art/textures/museum_prints/posters.webp (vintage poster adler),"The Drama of the Heavens: Adler Planetarium, 1939","https://commons.wikimedia.org/wiki/File:The_drama_of_the_heavens-Adler_Planetarium,_operated_by_Chicago_Park_District_LCCN98508993.jpg",WPA,Public domain
+art/textures/museum_prints/posters.webp (vintage poster wild_life),"Wild Life: The National Parks Preserve All Life, 1940",https://commons.wikimedia.org/wiki/File:Preservewildlifea.jpg,"Frank S. Nicholson, WPA",Public domain
+art/textures/museum_prints/posters.webp (vintage poster totem),"Have a Date with Us, 1941",https://commons.wikimedia.org/wiki/File:Have_a_date_with_us_LCCN98513695.jpg,WPA,Public domain
+art/textures/aq_prints.webp (vintage poster aquarium),"Visit the Aquarium, 1936",https://commons.wikimedia.org/wiki/File:Visit_the_aquarium_LCCN98518437.jpg,WPA,Public domain
+art/pictures/greenhouse/poster_flower_show.jpg (vintage poster flower_show),"Du Page County Centennial Flower Show, 1939",https://commons.wikimedia.org/wiki/File:Du_Page_County_centennial_flower_show_LCCN98513304.jpg,WPA,Public domain
+art/pictures/greenhouse/poster_seeds.jpg (vintage poster suttons),"Suttons Seeds, 1886",https://commons.wikimedia.org/wiki/File:SuttonsSeeds.jpg,Sutton & Sons,Public domain
+art/pictures/greenhouse/poster_morning_glory.jpg (vintage poster pansies),"D. M. Ferry & Co.'s Pansies, 1889","https://commons.wikimedia.org/wiki/File:Pansies,_from_seeds_put_up_by_D._M._Ferry_%26_Co.,_Detroit,_Mich._-_DPLA_-_8c754d860d2b4fae43a3a20609d1dcca_(page_1).jpg",D. M. Ferry & Co.,Public domain
+art/pictures/greenhouse/poster_crown.jpg (vintage poster berries),"Everything for the Fruit Grower, 1894",https://commons.wikimedia.org/wiki/File:Catalogue_1894_-_everything_for_the_fruit_grower_(1894)_(20388851290).jpg,E. W. Reid,Public domain
+art/pictures/greenhouse/poster_desert.jpg (vintage poster grass),"Sutton's Unadulterated Grass Seeds, 1887",https://commons.wikimedia.org/wiki/File:Sutton_%26_sons_sutton%27s_unadulterated_grass_seeds_advertisement_1887.jpg,Sutton & Sons,Public domain
+art/pictures/greenhouse/poster_fern_food.jpg (vintage poster chase),"Chase Brothers' Flower and Vegetable Seeds, c. 1890",https://commons.wikimedia.org/wiki/File:Chase_Bro%27s_and_Woodward._Flower_%26_vegetable_seeds_LCCN2003674673.jpg,Chase Bros. and Woodward,Public domain
+art/theater_posters/metropolis.webp (vintage poster metropolis),"Metropolis, 1927",https://commons.wikimedia.org/wiki/File:Boris_Bilinski_(1900-1948)_Plakat_f%C3%BCr_den_Film_Metropolis_(1).jpg,Boris Bilinsky,Public domain
+art/theater_posters/phantom.webp (vintage poster phantom),"The Phantom of the Opera, 1925",https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925_film).jpg,Universal Pictures,Public domain
+art/theater_posters/caligari.webp (vintage poster caligari),"The Cabinet of Dr. Caligari, 1920",https://commons.wikimedia.org/wiki/File:Das_Kabinett_des_Doktor_Caligari_1920_Poster.jpg,Ledl Bernhard,Public domain
+art/theater_posters/pilgrim.webp (vintage poster pilgrim),"The Pilgrim, 1923",https://commons.wikimedia.org/wiki/File:The_Pilgrim_FilmPoster.jpeg,Associated First National Pictures,Public domain
+art/theater_posters/lost_world.webp (vintage poster lost_world),"The Lost World, 1925",https://commons.wikimedia.org/wiki/File:The_Lost_World_(1925)_-_film_poster.jpg,First National Pictures,Public domain
+art/theater_posters/wings.webp (vintage poster wings),"Wings, 1927",https://commons.wikimedia.org/wiki/File:Wings_poster.jpg,Paramount Pictures,Public domain
+art/theater_posters/ben_hur.webp (vintage poster ben_hur),"Ben-Hur, 1926","https://commons.wikimedia.org/wiki/File:Ben-Hur_magyar_filmplak%C3%A1t_2_(Nemes_Gy%C3%B6rgy,_1926).jpg",György Nemes,Public domain
+art/theater_posters/greene.webp (vintage poster greene),"The Greene Murder Case, 1929",https://commons.wikimedia.org/wiki/File:The_Greene_Murder_Case.jpg,Paramount Pictures,Public domain
+art/theater_posters/zeppelin.webp (vintage poster zeppelin),"The Lost Zeppelin, 1929",https://commons.wikimedia.org/wiki/File:The_Lost_Zeppelin.jpg,Tiffany Pictures,Public domain
+art/theater_posters/inhumaine.webp (vintage poster inhumaine),"L'Inhumaine, 1924",https://commons.wikimedia.org/wiki/File:L%27inhumaine_film1924.jpg,Georges Djo-Bourgeois,Public domain
+art/theater_posters/night_club.webp (vintage poster night_club),"The Night Club, 1926",https://commons.wikimedia.org/wiki/File:The_Night_Club_1926_Poster_-_Rohman.jpg,Eric Rohman,Public domain
+art/theater_posters/nibelungen.webp (vintage poster nibelungen),"Die Nibelungen, 1924","https://commons.wikimedia.org/wiki/File:Die_Nibelungen_1._und_2._Teil,_1924,_Filmplakat.jpg",Martin Lehmann-Steglitz,Public domain
