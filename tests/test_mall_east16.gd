@@ -112,6 +112,7 @@ func test_ladder_and_story() -> void:
 	story.leave()
 
 
+# At real speed: the clocks count real milliseconds.
 func test_clocks_follow_the_master() -> void:
 	await _arrive()
 	_stand(Vector3(14.9, 0, 0.6), -PI / 2)
