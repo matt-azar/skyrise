@@ -147,9 +147,15 @@ func _cut_slot() -> void:
 	_ghost = HauntedGhost.add_to(self, "stranger", Vector3(0.0, 2.0, -6.3))
 	_peep.finished.connect(func() -> void:
 		_mask.hide()
-		sound("haunted_front_flap", Vector3(0, 1.0, 0), -8.0)
 		_flap.rotation.x = 0.0
-		_ghost.fade(0.2))
+		_ghost.fade(0.2)
+		_shut_slot.call_deferred())
+
+
+## The flap falls. Not while the floor is being taken away, when nothing can sound.
+func _shut_slot() -> void:
+	if is_inside_tree():
+		sound("haunted_front_flap", Vector3(0, 1.0, 0), -8.0)
 
 
 func _look(by: Player) -> void:
