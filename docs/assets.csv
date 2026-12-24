@@ -3537,3 +3537,7 @@ art/sounds/loop_lib_stacks_long.ogg,Made by tools/audio/lib_stacks.py,Made for S
 art/sounds/loop_lib_stacks_press.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_stacks_tick.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_stacks_whistle.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/fonts/garamond*.ttf,"EB Garamond, one weight (tools/library/type.py)",https://fonts.google.com/specimen/EB+Garamond,Georg Duffner and Octavio Pardo,SIL OFL 1.1
+art/fonts/symbols*.ttf,"Signs from Noto Sans Symbols and Noto Sans Math (tools/library/type.py)",https://fonts.google.com/noto/specimen/Noto+Sans+Symbols,The Noto Project Authors,SIL OFL 1.1
+art/fonts/hebrew.ttf,Hebrew letters from Frank Ruhl Libre (tools/library/type.py),https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
+data/grand_library/hyphens.txt,"Hyphenation patterns for American English, the TeX project",https://github.com/hyphenation/tex-hyphen,Gerard D.C. Kuiken,"Copying and distribution allowed in any medium, with or without modification"
