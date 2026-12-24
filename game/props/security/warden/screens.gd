@@ -50,7 +50,7 @@ func _ready() -> void:
 	if net.is_loaded:
 		_show()
 	else:
-		net.loaded.connect(_show, CONNECT_ONE_SHOT)
+		net.loaded.connect(func() -> void: net.when_unpacked(_three(), _show), CONNECT_ONE_SHOT)
 
 
 func choose(index: int) -> void:
@@ -62,9 +62,18 @@ func choose(index: int) -> void:
 		net.watch(chosen)
 
 
-func _show() -> void:
+## The cameras on the screens, from left to right.
+func _three() -> Array[int]:
+	var three: Array[int] = []
 	for i: int in 3:
-		var index := posmod(chosen + i - 1, net.cameras.size())
+		three.append(posmod(chosen + i - 1, net.cameras.size()))
+	return three
+
+
+func _show() -> void:
+	var three := _three()
+	for i: int in 3:
+		var index := three[i]
 		var paint := (_stills[i].mesh as QuadMesh).material as StandardMaterial3D
 		var picture := net.still(index)
 		paint.albedo_texture = picture
