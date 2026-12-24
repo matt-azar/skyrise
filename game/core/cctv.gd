@@ -26,6 +26,23 @@ static func all() -> Array[Dictionary]:
 	return _all
 
 
+## All cameras as the player may know them. A room called after its level, such as
+## the Moon Garden, stays a plain camera until the first visit.
+static func known() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for camera: Dictionary in all():
+		var made := camera
+		if not Visited.has(int(camera.level)) and _tells_level(camera):
+			made = camera.duplicate()
+			made.name = "Camera %d" % (result.size() + 1)
+		result.append(made)
+	return result
+
+
+static func _tells_level(camera: Dictionary) -> bool:
+	return String(camera.name).to_lower().contains(String(Building.stop_at(int(camera.level)).name).to_lower())
+
+
 ## One floor's cameras, lowest storey first.
 static func on_floor(floor_id: String) -> Array[Dictionary]:
 	var found: Array[Dictionary] = []

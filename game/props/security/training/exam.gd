@@ -94,7 +94,7 @@ static func grade(points: int) -> Dictionary:
 
 
 static func floor_name(camera: Dictionary) -> String:
-	return String(Building.stop_at(int(camera.level)).get("name", camera.floor))
+	return Visited.title_of(Building.stop_at(int(camera.level)))
 
 
 ## Rooms the building's own list has no proper name for make poor questions.
@@ -134,8 +134,10 @@ func _make(kind: int, index: int, still: ImageTexture) -> Dictionary:
 		others = _rooms_beside(camera)
 	else:
 		for other: Dictionary in _net.cameras:
+			if other.floor in ["elevator", "security", camera.floor]:
+				continue
 			var title := floor_name(other)
-			if not other.floor in ["elevator", "security", camera.floor] and not title in others and title != right:
+			if not title in others and title != right:
 				others.append(title)
 	_shuffle(others)
 	var answers := others.slice(0, 3)

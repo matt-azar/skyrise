@@ -328,6 +328,7 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	_begin_slice(RIDE_BUDGET if riding or _is_swap else BUDGET)
 	level = new_level
 	base = Building.base_of(new_level)
+	Visited.here = new_level
 	coming.emit()
 	_holder = found.holder
 	floor_root = found.root
@@ -595,6 +596,7 @@ func follow(player: Player) -> void:
 
 ## Call when the player can see the floor.
 func announce() -> void:
+	Visited.here = level
 	Facts.announce(&"floor_entered", str(level), {"floor": Building.stop_at(level).floor})
 	floor_entered.emit(level)
 
