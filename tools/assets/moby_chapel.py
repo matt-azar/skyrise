@@ -248,7 +248,11 @@ def prints():
     sole = np.maximum(oval(0.5, 0.30, 0.20, 0.27), oval(0.485, 0.45, 0.15, 0.2)) * (y < 0.60)
     heel = oval(0.5, 0.80, 0.145, 0.15) * (y > 0.665)
     wet = np.maximum(sole, heel) * np.clip(0.55 + (clouds(s, s, 12, 3) - 0.4) * 1.6, 0, 1)
-    a = np.zeros((s, s, 4)); a[..., :3] = (20, 18, 16); a[..., 3] = gaussian_filter(wet, 1.6) * 150
+    a = np.zeros((s, s, 4)); a[..., :3] = (17, 16, 16); a[..., 3] = gaussian_filter(wet, 1.6) * 205
+    # Sleet that came in on the boot and has not melted yet.
+    slush = gaussian_filter(np.maximum(sole, heel), 5) * np.clip((clouds(s, s, 5, 9) - 0.40) * 5, 0, 1)
+    slush = np.clip(slush * 1.3, 0, 1)[..., None]
+    a = a * (1 - slush) + np.array([112, 120, 130, 215.0]) * slush
     Image.fromarray(a.astype(np.uint8)).save(OUT / "boot.png")
     # Something white among the breakers: a long back, and the sea going over it.
     w, h = 256, 96

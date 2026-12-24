@@ -8,8 +8,7 @@ extends Prop
 const DEEP := 0.60 # A door, from the bench to the pew in front.
 const DOOR_FROM := 0.005
 const WOOD := "moby_beam_loose"
-const FIELD := "moby_timber_loose"
-const TRIM := "#4e2517 r0.42"
+const FIELD := "#43271a r0.42"
 const HIGH := 0.96
 
 @export var rows := 8
@@ -72,12 +71,11 @@ func _door_mesh() -> Mesh:
 	var tool := SurfaceTool.new()
 	var mesh := ArrayMesh.new()
 	for look: Array in [[WOOD, [[Vector3(0.028, HIGH - 0.09, DEEP - 0.012), Vector3(0, (HIGH - 0.09) / 2.0 + 0.05, DEEP / 2.0)]]],
-			[FIELD, [[Vector3(0.040, 0.52, DEEP - 0.20), Vector3(0, 0.50, DEEP / 2.0)]]],
-			[TRIM, [[Vector3(0.056, 0.035, DEEP - 0.006), Vector3(0, HIGH - 0.02, DEEP / 2.0)], [Vector3(0.05, 0.03, 0.03), Vector3(0, 0.72, DEEP - 0.07)]]]]:
+			[FIELD, [[Vector3(0.040, 0.52, DEEP - 0.20), Vector3(0, 0.50, DEEP / 2.0)], [Vector3(0.056, 0.035, DEEP - 0.006), Vector3(0, HIGH - 0.02, DEEP / 2.0)], [Vector3(0.05, 0.03, 0.03), Vector3(0, 0.72, DEEP - 0.07)]]]]:
 		tool.clear()
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for piece: Array in look[1]:
-			tool.append_from(Blocks.rounded_mesh(piece[0], 0.006, look[0]), 0, Transform3D(Basis.IDENTITY, piece[1]))
+			tool.append_from(Blocks.box_mesh(piece[0], look[0]), 0, Transform3D(Basis.IDENTITY, piece[1]))
 		tool.set_material(Blocks.material(look[0]))
 		tool.commit(mesh)
 	return mesh
@@ -88,7 +86,7 @@ func _make_door(i: int, side: float, back: float, leaf: Mesh) -> void:
 	part(leaf, Vector3.ZERO, hinge)
 	var number := words(str(i + 1), 0.05, Vector3(-side * 0.0215, 0.83, DEEP / 2.0), Color("c9b98d"), "serif_bold", hinge)
 	number.rotation.y = -side * PI / 2.0
-	number.visibility_range_end = 12.0
+	number.visibility_range_end = 6.0
 	var solid := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
 	shape.size = Vector3(0.03, HIGH, DEEP - 0.02)
@@ -135,7 +133,7 @@ func _make_board(i: int, side: float, back: float, mesh: Mesh) -> void:
 	var long := long_left if side < 0.0 else long_right
 	var middle := side * (half + long / 2.0)
 	var board := pivot(Vector3(middle, 0.13, back + 0.60))
-	part(mesh, Vector3.ZERO, board)
+	part(mesh, Vector3.ZERO, board).visibility_range_end = 8.0 # Down between the pews
 	_boards.append(board)
 	_board_handles.append(handle("Let down the kneeler", Vector3(long - 0.5, 0.2, 0.1), Vector3(middle, 0.22, back + 0.545), func(_player: Player) -> void:
 		set_board(i, not down.has(i))))

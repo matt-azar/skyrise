@@ -39,7 +39,7 @@ func _ready() -> void:
 	back.size = Vector2(1.0, 0.375)
 	var ghost := StandardMaterial3D.new()
 	ghost.albedo_texture = load(WHITE) as Texture2D
-	ghost.albedo_color = Color(0.86, 0.87, 0.84, 0.85)
+	ghost.albedo_color = Color(0.74, 0.76, 0.72, 0.78)
 	ghost.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ghost.roughness = 0.62
 	back.material = ghost

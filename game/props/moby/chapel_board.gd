@@ -26,6 +26,7 @@ func _ready() -> void:
 		var at := _place(i)
 		_cards.append(part(card, at))
 		var digit := words("", 0.135, at + Vector3(0, 0.004, 0.0035), Color("1d1a18"), "serif_bold")
+		digit.visibility_range_end = 14.0
 		_digits.append(digit)
 	_mark = box(Vector3(0.09, 0.008, 0.012), Vector3.ZERO, "#a8874a r0.4 m0.7")
 	_mark.hide()

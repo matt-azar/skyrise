@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxov8ca7qcs25"
-path="res://.godot/imported/tablets.jpg-02687420b83d88e87b4a8cdf60fa3910.ctex"
+path.s3tc="res://.godot/imported/tablets.jpg-02687420b83d88e87b4a8cdf60fa3910.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/pictures/moby_chapel/tablets.jpg"
-dest_files=["res://.godot/imported/tablets.jpg-02687420b83d88e87b4a8cdf60fa3910.ctex"]
+dest_files=["res://.godot/imported/tablets.jpg-02687420b83d88e87b4a8cdf60fa3910.s3tc.ctex"]
 
 [params]
 

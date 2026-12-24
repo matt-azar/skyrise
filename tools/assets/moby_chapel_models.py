@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/models/moby_chapel"
-TIMBER, DARK, MAHOGANY, GILT = "moby_timber_loose", "moby_beam_loose", "#4e2517 r0.42", "#a8874a r0.45 m0.55"
+TIMBER, DARK, MAHOGANY, GILT = "moby_timber_loose", "moby_beam_loose", "#43271a r0.42", "#8f7340 r0.5 m0.45"
 WHITE, ROPE, RED, IRON = "moby_white_loose", "#9a8560 r0.95", "#7c2620 r0.95", "#26282a r0.6 m0.6"
 
 
@@ -213,15 +213,12 @@ def pulpit():
         angle = -1.9 + t * math.tau * 2.05
         r = 0.125 * (1 - t) ** 0.85 + 0.012
         scroll.append([0, center[1] + r * math.sin(angle), center[0] + r * math.cos(angle)])
-        sizes.append(0.034 * (1 - t) + 0.012)
-    m.tube(scroll, sizes, GILT, 8, flat=1.9)
+        sizes.append(0.026 * (1 - t) + 0.010)
+    m.tube(scroll, sizes, GILT, 8, flat=1.15)
     for x in (-1, 1): # The eye, and carved leaves along the trailboards
-        m.lathe([(0.0, 0.07), (0.018, 0.064), (0.024, 0.05), (0.02, 0.0)], (0, 0, 0), GILT, 10) if False else None
         m.tube([[x * 0.03, center[1], center[0]], [x * 0.075, center[1], center[0]]], [0.026, 0.016], GILT, 10)
-        for k in range(4):
-            start = knee[3 + k * 4]
-            leaf = curve([(start[0] - 0.05, start[1] + 0.03), (start[0] - 0.10, start[1] + 0.13), (start[0] - 0.02, start[1] + 0.20), (start[0] + 0.035, start[1] + 0.15), (start[0] - 0.005, start[1] + 0.12)], 5)
-            m.tube([[x * 0.055, q, p] for p, q in leaf], np.linspace(0.024, 0.008, len(leaf)), GILT, 6)
+        line = [(p - 0.028, q + 0.022) for p, q in knee[2:-3]]
+        m.tube([[x * 0.05, q, p] for p, q in line], np.linspace(0.005, 0.010, len(line)), GILT, 6)
     # The desk on top of the beak, sloping to the reader, with a lip for the book.
     slope = math.radians(17)
     turn = np.array([[1, 0, 0], [0, math.cos(slope), math.sin(slope)], [0, -math.sin(slope), math.cos(slope)]])

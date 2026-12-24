@@ -16,7 +16,7 @@ const FOOT := Vector3(-1.62, 0.02, 0.60)
 const INSIDE := Vector3(0.0, DECK + 0.02, 1.0)
 const MAN_ROPE := "#7c2620 r0.95"
 const CLOTH_ROPE := "#a59a80 r1"
-const MAHOGANY := "#4e2517 r0.42"
+const MAHOGANY := "#43271a r0.42"
 
 var hauled := 0 ## Pulls made so far. At HAULS the whole ladder is within.
 var service: MobyChapelService
@@ -28,7 +28,6 @@ var _heap: Array[Node3D] = []
 var _climb: PropStation
 var _descend: Interactable
 var _haul: Interactable
-var _lower: Interactable
 var _up := 0.0 # Share of the climb, from the floor to the deck.
 var _yaw := 0.0
 var _pitch := 0.0
@@ -97,8 +96,11 @@ func _build_climb() -> void:
 	_climb.finished.connect(_on_finished)
 	_climb.pressed.connect(_on_pressed)
 	_descend = handle("Climb down", Vector3(0.2, 0.7, 0.62), Vector3(-0.98, 2.95, 0.60), func(player: Player) -> void: _climb.use(player))
-	_haul = handle("Drag up the ladder", Vector3(0.36, 0.3, 0.62), Vector3(-0.84, 2.42, 0.60), func(_player: Player) -> void: _pull())
-	_lower = handle("Let the ladder down", Vector3(0.7, 0.4, 0.7), Vector3(-0.62, 2.5, 0.58), func(_player: Player) -> void: let_down())
+	_haul = handle("Drag up the ladder", Vector3(0.4, 0.5, 0.62), Vector3(-0.72, 2.66, 0.60), func(_player: Player) -> void:
+		if hauled == HAULS:
+			let_down()
+		else:
+			_pull())
 
 
 func is_inside(player: Player) -> bool:
@@ -118,7 +120,7 @@ func _pull() -> void:
 		jerk.tween_property(_ladder, ^"position:y", SILL.y + hauled * RUNGS * STEP / HAULS, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	else:
 		Captions.say(self, "“...till the whole was deposited within, leaving him impregnable in his little Quebec.”", 6.0)
-		_look.start()
+	_look.start()
 
 
 func let_down() -> void:
@@ -149,9 +151,7 @@ func _show_ladder() -> void:
 	_ropes.visible = hauled == 0
 	_climb.enabled = hauled == 0
 	_descend.enabled = hauled == 0
-	_haul.enabled = hauled < HAULS
-	_lower.enabled = hauled == HAULS
-	_haul.prompt = "Drag up the ladder" if hauled == 0 else "Drag it up, step by step"
+	_haul.prompt = "Drag up the ladder" if hauled == 0 else "Drag it up, step by step" if hauled < HAULS else "Let the ladder down"
 
 
 # --- Climbing it -------------------------------------------------------------------------

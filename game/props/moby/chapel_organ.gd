@@ -94,6 +94,8 @@ func _ready() -> void:
 		var plate := cylinder(0.0115, 0.002, Vector3(0, 0, 0.0275), "#cfc4a6 r0.5", knob)
 		plate.rotation.x = PI / 2.0
 		words(STOPS[i][0], 0.0068 if i != TREMULANT else 0.0052, Vector3(0, 0, 0.029), Color("241812"), "serif_bold", knob).visibility_range_end = 5.0
+		for piece: MeshInstance3D in [shaft, face, plate]:
+			piece.visibility_range_end = 9.0
 		_knobs.append(knob)
 	for side: int in 2:
 		var pedal := pivot(Vector3((side * 2 - 1) * 0.135, 0.075, 0.05))
@@ -123,7 +125,7 @@ func _ready() -> void:
 	_station.field_of_view = 62.0
 	_station.pressed.connect(_on_pressed)
 	_station.finished.connect(_let_go)
-	_hymn_handle = handle("Play the hymn on the board", Vector3(0.36, 0.26, 0.1), Vector3(0, 1.08, 0.0), func(_player: Player) -> void: _on_hymn_book())
+	_hymn_handle = handle("Play the hymn on the board", Vector3(0.2, 0.26, 0.1), Vector3(0.115, 1.12, 0.06), func(_player: Player) -> void: _on_hymn_book())
 	_show_stops()
 	set_process(false)
 

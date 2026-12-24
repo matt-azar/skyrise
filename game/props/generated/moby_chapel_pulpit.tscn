@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 6c9d8a2eaa3d250b28a444334ea7dddc as 2e7705fad7ac2f8ecfca9aeb0d74ee4d
+; built from 5d9ee2d704186de6fefbd4f8ae69cd7e as 2e7705fad7ac2f8ecfca9aeb0d74ee4d
 
 [ext_resource type="PackedScene" path="res://art/models/moby_chapel/pulpit.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/moby/chapel_pulpit.gd" id="ext_2"]

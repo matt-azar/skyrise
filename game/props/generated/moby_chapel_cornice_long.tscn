@@ -1,7 +1,10 @@
 [gd_scene format=4]
-; built from 78d457739d2e84a8198aaa5986d21936 as 204339fa615d4cc75797cdfd3b85c8fe
+; built from c02a7f807e048da6ba58be0d78b0a58b as 6efd9f1e0c37d07eea3814f2cf26a19a
 
-[ext_resource type="Material" path="res://art/materials/moby_white.tres" id="ext_1"]
+[sub_resource type="StandardMaterial3D" id="paint_5db786a9c4"]
+resource_name = "#b3afa3 r0.6"
+albedo_color = Color(0.7019608, 0.6862745, 0.6392157, 1)
+roughness = 0.6
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(322, 102)
@@ -11,7 +14,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ABwANQAdABwANgA3ADgANwA5ADgAOgA7ADwAOwA9ADwAPgA/AEAAPwBBAEAAQgBDAEQAQwBFAEQARgBHAEgARwBJAEgASgBLAEwASwBNAEwATgBPAFAATwBRAFAAUgBTAFQAUwBVAFQAVgBXAFgAVwBZAFgAWgBbAFwAWwBdAFwA"),
-"material": ExtResource("ext_1"),
+"material": SubResource("paint_5db786a9c4"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 94,

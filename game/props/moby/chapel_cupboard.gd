@@ -17,9 +17,11 @@ var _clock: Timer
 func _ready() -> void:
 	remember()
 	_hinge = pivot(AT - Vector3(DOOR.x / 2.0, 0, 0))
-	rounded(DOOR, 0.004, Vector3(DOOR.x / 2.0, 0, 0), "moby_white_loose", _hinge)
+	rounded(DOOR, 0.004, Vector3(DOOR.x / 2.0, 0, 0), "#b3afa3 r0.6", _hinge)
+	for x: float in [0.13, 0.26, 0.39]: # The joints of its planks
+		box(Vector3(0.004, DOOR.y - 0.01, 0.002), Vector3(x, 0, 0.0122), "#4c4a45 r0.9", _hinge)
 	for y: float in [-0.44, 0.44]:
-		rounded(Vector3(DOOR.x - 0.03, 0.09, 0.016), 0.004, Vector3(DOOR.x / 2.0, y, 0.017), "moby_white_loose", _hinge)
+		rounded(Vector3(DOOR.x - 0.03, 0.09, 0.016), 0.004, Vector3(DOOR.x / 2.0, y, 0.017), "#b3afa3 r0.6", _hinge)
 		box(Vector3(0.24, 0.028, 0.005), Vector3(0.12, y, 0.027), "#26282a r0.6 m0.6", _hinge)
 	tube([Vector3(DOOR.x - 0.06, 0.05, 0.012), Vector3(DOOR.x - 0.06, 0.05, 0.045), Vector3(DOOR.x - 0.06, -0.05, 0.045), Vector3(DOOR.x - 0.06, -0.05, 0.012)], 0.006, "#26282a r0.6 m0.6", _hinge)
 	_handle = handle("", DOOR + Vector3(0, 0, 0.05), Vector3(DOOR.x / 2.0, 0, 0.01), func(_player: Player) -> void:

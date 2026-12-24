@@ -37,17 +37,20 @@ func test_chapel_pulpit() -> void:
 	check(pulpit.is_inside(player), "the climb ended outside the pulpit, at %s" % pulpit.to_local(player.global_position))
 	check(player.is_on_floor(), "there is no floor in the pulpit")
 	for i: int in MobyChapelPulpit.HAULS:
-		await use(_find(pulpit, "Drag"), "pull %d" % i)
+		await use(_find(pulpit, "Drag"), "pull %d from %s" % [i, pulpit.to_local(player.camera.global_position)])
 	equal(pulpit.hauled, MobyChapelPulpit.HAULS, "pulls")
 	check(not pulpit._climb.enabled, "the ladder can still be climbed from below")
 	# From here the book and the sermon are in reach.
 	var bible := await enter("ChapelBible", 2) as MobyChapelBible
 	var reading := bible.get_node(^"Station") as PropStation
-	await use(reading, "the Bible")
-	press(&"right")
+	await look_at_point(bible.global_position) # The station's own place is below. See the script.
+	equal(player.target, reading, "looking at the Bible")
+	await press(&"interact")
+	await press(&"right")
 	await get_tree().create_timer(1.0).timeout
 	equal(bible.opening, 2, "the leaf turned")
-	press(&"leave")
+	await press(&"leave")
+	await get_tree().create_timer(0.7).timeout # The eyes go back to where they were.
 	await physics_frames(3)
 	await use(_find(pulpit, "Preach"), "the notes")
 	check(Captions.is_asking(player), "the parts were not offered")
@@ -100,9 +103,11 @@ func test_chapel_sermon() -> void:
 	# Whoever goes out ends it, and it can be taken up again.
 	await stand_on(2, 10.5, -8.8)
 	await wait_until(func() -> bool: return not service.is_on(), 7.0, "the sermon to end in an empty chapel")
+	var stopped := int(service._resume.line)
+	check(stopped >= 6, "it forgot its place")
 	await stand(pews, Vector3(0, 0, 0.2))
 	service.start(6)
-	equal(service.line, 6, "taken up where it was")
+	equal(service.line, stopped, "taken up where it was")
 	# Its end is written in the log.
 	service.start(8)
 	service.line = (service.parts()[8].lines as Array).size()
@@ -137,7 +142,7 @@ func _plain(text: String) -> String:
 func test_chapel_pews() -> void:
 	var pews := await enter("ChapelPews", 2) as MobyChapelPews
 	var player := game.player
-	await stand(pews, Vector3(0, 0, -MobyChapelPews.DEEP * 0.0 - pews.pitch + 0.3))
+	await stand(pews, Vector3(0, 0, -pews.pitch + 0.27))
 	var door := pews._doors[2]
 	await use(door, "a pew's door")
 	check(pews.open.has(2), "the door did not open")
@@ -148,12 +153,12 @@ func test_chapel_pews() -> void:
 	await get_tree().create_timer(1.0).timeout
 	Input.action_release(&"forward")
 	check(pews.to_local(player.global_position).x < -pews.half - 0.4, "could not walk in, only to %s" % pews.to_local(player.global_position))
-	var pew := await enter("ChapelPewN2", 2)
-	var seat := pew.find_children("*", "Seat", true, false)[4] as Seat
+	var pew := await enter("ChapelBenchesN", 2)
+	var seat := pew.find_children("*", "Seat", true, false)[9] as Seat # The second pew, by the aisle
 	seat.use(player)
 	await get_tree().create_timer(0.6).timeout
 	check(player.seat == seat, "could not sit")
-	press(&"back")
+	await press(&"back")
 	Input.action_press(&"back")
 	await wait_until(func() -> bool: return player.seat == null, 1.5, "standing up")
 	Input.action_release(&"back")
@@ -184,7 +189,8 @@ func test_chapel_tablets() -> void:
 	equal(blank.capture(), "QUE", "kept")
 	_type(blank.reading, KEY_BACKSPACE)
 	equal(blank.carved, "", "filled in again")
-	press(&"leave")
+	await press(&"leave")
+	await get_tree().create_timer(0.7).timeout # The eyes go back to where they were.
 	var talbot := await enter("ChapelTabletTalbot", 2) as MobyChapelTablet
 	await stand(talbot, Vector3(0, -2.06, 1.1))
 	await use(talbot.reading, "John Talbot's tablet")
@@ -208,7 +214,8 @@ func test_chapel_organ() -> void:
 	organ.draw_stop(0, true)
 	check(organ.drawn[0], "the stop did not come out")
 	await wait_until(func() -> bool: return organ.wind < 0.1, 20.0, "the wind to run out")
-	press(&"leave")
+	await press(&"leave")
+	await get_tree().create_timer(0.7).timeout # The eyes go back to where they were.
 	await physics_frames(3)
 	check(player.station == null and organ._down.is_empty(), "a key is still down")
 	# The hymn follows the board downstairs.
@@ -294,9 +301,10 @@ func test_chapel_small_things() -> void:
 	await use(_find(cupboard, "small door"), "the small door")
 	await get_tree().create_timer(0.8).timeout
 	check(cupboard.is_open, "the small door is shut")
-	var rules := await enter("ChapelSextonRules", 3) as Document
+	var rules := (await enter("ChapelSextonRules", 3)).get_node(^"Document") as Document
 	await use(rules, "the sexton's rules")
-	press(&"leave")
+	await press(&"leave")
+	await get_tree().create_timer(0.7).timeout # The eyes go back to where they were.
 
 
 func test_chapel_painting() -> void:

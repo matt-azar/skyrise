@@ -38,6 +38,8 @@ func _ready() -> void:
 	ball(0.042, Vector3(0.10, 0.14, 0.14), "#77777a r1")
 	tube([Vector3(0.10, 0.18, 0.13), Vector3(0.12, 0.2, 0.10), Vector3(0.13, 0.18, 0.08)], 0.002, "#77777a r1")
 	handle("Take a mitten", Vector3(0.36, 0.26, 0.3), Vector3(0, 0.14, 0), _take)
+	for piece: Node in find_children("*", "MeshInstance3D", true, false):
+		(piece as MeshInstance3D).visibility_range_end = 10.0
 	_show()
 
 
