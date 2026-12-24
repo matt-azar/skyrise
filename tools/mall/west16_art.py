@@ -3,6 +3,8 @@
   python tools/mall/west16_art.py
 
 Everything is drawn from shapes and the fonts in art/fonts.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import math
 import random

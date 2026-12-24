@@ -5,6 +5,8 @@
 
 It writes art/textures/subway_prints/sheet.webp, and data/basement_subway/prints.json with
 the place and shape of each picture. Every name and brand is invented.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import json
 import math

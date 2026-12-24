@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b03067216814da11f664eaf08c810816 as c710c6fd266d16a6ab97c41c2d2accc2
+; built from 2d71437bac0cbc3facbc7fb6f69bf722 as 9afb5d1ae4999ad2ddb9c7ab98456083
 
 [ext_resource type="Material" path="res://art/materials/basement_floor.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_rock.tres" id="ext_2"]
@@ -4403,7 +4403,7 @@ transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.3420
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -19.6, 0, -0.4)
 
 [node name="BooksClock" parent="Props" unique_id=1661434002 instance=ExtResource("ext_161")]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -24.5, 3.05, -8.45)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -24.5, 3.15, -8.89)
 
 [node name="ManagerTable" parent="Props" unique_id=863979531 instance=ExtResource("ext_54")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -10, 0, -2.6)
@@ -4426,10 +4426,10 @@ size = Vector3(0.7, 0.9, 0.7)
 at = Vector3(0, 0.45, 0)
 
 [node name="ManagerPalm" parent="Props" unique_id=1262467757 instance=ExtResource("ext_160")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, -8.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.75, 0, -8.25)
 
 [node name="ManagerPalmB" parent="Props" unique_id=859246735 instance=ExtResource("ext_160")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, -2.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.63, 0, -2.6)
 
 [node name="ManagerFiles" parent="Props" unique_id=847674806 instance=ExtResource("ext_27")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8.4, 0, -5.6)
@@ -4501,16 +4501,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.6, 0, 7.6)
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -14.8, 0, -16.4)
 
 [node name="RationFront_1_2" parent="Props" unique_id=2125362207 instance=ExtResource("ext_67")]
-transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -14.8, 0, -14.2)
+transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -14.8, 0, -14.75)
 
 [node name="RationWall_1_1" parent="Props" unique_id=1511675813 instance=ExtResource("ext_125")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -10.45, 0, -20.4)
 
 [node name="RationWall_1_2" parent="Props" unique_id=1511675814 instance=ExtResource("ext_125")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -10.45, 0, -17.3)
-
-[node name="RationWall_1_3" parent="Props" unique_id=1511675815 instance=ExtResource("ext_125")]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -10.45, 0, -14.2)
 
 [node name="WaterCrates" parent="Props" unique_id=1816896013 instance=ExtResource("ext_67")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.8, 0, -28.2)
@@ -4613,7 +4610,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 5.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 6.7)
 
 [node name="CommandDeskC" parent="Props" unique_id=273949937 instance=ExtResource("ext_137")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.4, 0, -2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.2, 0, -1.65)
 
 [node name="CommandPaper" parent="Props" unique_id=288033823 instance=ExtResource("ext_113")]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 8.7, 0.76, -3.9)
@@ -4655,7 +4652,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.4
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 30.6, 0, -8.2)
 
 [node name="SickCots" parent="Props" unique_id=1226275659 instance=ExtResource("ext_62")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.6, 0, -10.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.98, 0, -10.2)
 says = "Made up for somebody who is expected."
 
 [node name="SickCrib" parent="Props" unique_id=1226278546 instance=ExtResource("ext_68")]
@@ -4730,7 +4727,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, 20.6)
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 42.9, 0.94, 14.55)
 
 [node name="SurfaceCrates" parent="Props" unique_id=1505072915 instance=ExtResource("ext_67")]
-transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 7.4, 0, 23.2)
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 7.15, 0, 23.2)
 
 [node name="SurfaceSuits" parent="Props" unique_id=1496355305 instance=ExtResource("ext_143")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.16, 0, 19)
@@ -6865,10 +6862,10 @@ says = "The ceiling has been counted. There is a pencil mark every tenth tile."
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.75, 0, -5.8)
 
 [node name="SickCurtains_1_1" parent="Props" unique_id=132982011 instance=ExtResource("ext_71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2, 0, -9.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.02, 0, -9.1)
 
 [node name="SickCurtains_1_2" parent="Props" unique_id=132982012 instance=ExtResource("ext_71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2, 0, -6.9000006)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.02, 0, -6.9000006)
 
 [node name="SickCouch" parent="Props" unique_id=1812391748 instance=ExtResource("ext_63")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.6, 0, -9.6)
@@ -7374,10 +7371,10 @@ size = Vector3(0.56, 0.36, 0.4)
 at = Vector3(0, 0.18, 0)
 
 [node name="KitchenRack_1_1" parent="Props" unique_id=1297883055 instance=ExtResource("ext_125")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 41.6, 0, 25.5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 41.42, 0, 25.5)
 
 [node name="KitchenRack_2_1" parent="Props" unique_id=1297884144 instance=ExtResource("ext_125")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 44.6, 0, 25.5)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 44.42, 0, 25.5)
 
 [node name="KitchenPhone" parent="Props" unique_id=1616862888 instance=ExtResource("ext_115")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 1.5, 14.1)

@@ -153,7 +153,8 @@
     "res://art/sounds/loop_plant_breath.ogg",
     "res://art/sounds/loop_plant_hoist.ogg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/textures/plant_safety.webp"
   ],
   "basement_freight": [
     "res://art/materials/basement_paint.tres",
@@ -656,7 +657,19 @@
     "res://game/theater/decor_loupe.gdshader",
     "res://art/theater_decor/canton.jpg",
     "res://art/sounds/elevator_ding.ogg",
-    "res://art/sounds/elevator_doors.ogg"
+    "res://art/sounds/elevator_doors.ogg",
+    "res://art/theater_posters/metropolis.webp",
+    "res://art/theater_posters/phantom.webp",
+    "res://art/theater_posters/caligari.webp",
+    "res://art/theater_posters/pilgrim.webp",
+    "res://art/theater_posters/lost_world.webp",
+    "res://art/theater_posters/wings.webp",
+    "res://art/theater_posters/ben_hur.webp",
+    "res://art/theater_posters/greene.webp",
+    "res://art/theater_posters/zeppelin.webp",
+    "res://art/theater_posters/inhumaine.webp",
+    "res://art/theater_posters/night_club.webp",
+    "res://art/theater_posters/nibelungen.webp"
   ],
   "arcade": [
     "res://game/arcade/games/moth_hour.gd",
@@ -795,6 +808,7 @@
     "res://art/sounds/loop_mall_v_cabin.ogg",
     "res://art/mall/travel_map.webp",
     "res://art/mall/travel_posters.webp",
+    "res://art/mall/travel_places.webp",
     "res://art/sounds/loop_mall_v_hood.ogg",
     "res://art/sounds/loop_mall_v_clippers.ogg",
     "res://art/sounds/loop_muzak.ogg",

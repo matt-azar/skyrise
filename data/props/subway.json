@@ -192,6 +192,76 @@
       {"size": [0.012, 1.4, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
       {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
     ]},
+    "subway_chandelier_238": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+      {"size": [0.025, 2.38, 0.025], "at": [0, 0.42, 0], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.2, 0.42, 0.2], "at": [0, 0.05, 0], "material": "brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0.02], [0.1, 0.1], [0.05, 0.2], [0.09, 0.28], [0.03, 0.42], [0, 0.42]]},
+      {"size": [0.94, 0.07, 0.94], "at": [0, 0.08, 0], "material": "brass", "solid": false, "shape": "lathe", "points": [[0.43, 0], [0.47, 0], [0.47, 0.07], [0.43, 0.07], [0.43, 0]], "sides": 32},
+      {"size": [0.9, 0.2, 0.01], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0.2, 0.05, 0], [0.45, 0.09, 0]], "sides": 6},
+      {"size": [0.6364, 0.2, 0.6364], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0.1414, 0.05, 0.1414], [0.3182, 0.09, 0.3182]], "sides": 6},
+      {"size": [0.01, 0.2, 0.9], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0, 0.05, 0.2], [0, 0.09, 0.45]], "sides": 6},
+      {"size": [0.6364, 0.2, 0.6364], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [-0.1414, 0.05, 0.1414], [-0.3182, 0.09, 0.3182]], "sides": 6},
+      {"size": [0.9, 0.2, 0.01], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [-0.2, 0.05, 0], [-0.45, 0.09, 0]], "sides": 6},
+      {"size": [0.6364, 0.2, 0.6364], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [-0.1414, 0.05, -0.1414], [-0.3182, 0.09, -0.3182]], "sides": 6},
+      {"size": [0.01, 0.2, 0.9], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0, 0.05, -0.2], [0, 0.09, -0.45]], "sides": 6},
+      {"size": [0.6364, 0.2, 0.6364], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0.1414, 0.05, -0.1414], [0.3182, 0.09, -0.3182]], "sides": 6},
+      {"size": [0.05, 0.06, 0.05], "at": [0.45, 0.02, 0], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [0.3182, 0.02, 0.3182], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [0, 0.02, 0.45], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [-0.3182, 0.02, 0.3182], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [-0.45, 0.02, 0], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [-0.3182, 0.02, -0.3182], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [0, 0.02, -0.45], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [0.3182, 0.02, -0.3182], "material": "brass", "solid": false, "shape": "cylinder"}
+    ]},
+    "subway_shade_149": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+      {"size": [0.012, 1.49, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
+      {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
+    ]},
+    "subway_shade_309": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+      {"size": [0.012, 3.09, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
+      {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
+    ]},
+    "subway_shade_319": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+      {"size": [0.012, 3.19, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
+      {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
+    ]},
+    "subway_shade_389": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+      {"size": [0.012, 3.89, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
+      {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
+    ]},
+    "subway_shade_269": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+      {"size": [0.012, 2.69, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
+      {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
+    ]},
+    "subway_chandelier_303": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+      {"size": [0.025, 3.03, 0.025], "at": [0, 0.42, 0], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.2, 0.42, 0.2], "at": [0, 0.05, 0], "material": "brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.04, 0.02], [0.1, 0.1], [0.05, 0.2], [0.09, 0.28], [0.03, 0.42], [0, 0.42]]},
+      {"size": [0.94, 0.07, 0.94], "at": [0, 0.08, 0], "material": "brass", "solid": false, "shape": "lathe", "points": [[0.43, 0], [0.47, 0], [0.47, 0.07], [0.43, 0.07], [0.43, 0]], "sides": 32},
+      {"size": [0.9, 0.2, 0.01], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0.2, 0.05, 0], [0.45, 0.09, 0]], "sides": 6},
+      {"size": [0.6364, 0.2, 0.6364], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0.1414, 0.05, 0.1414], [0.3182, 0.09, 0.3182]], "sides": 6},
+      {"size": [0.01, 0.2, 0.9], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0, 0.05, 0.2], [0, 0.09, 0.45]], "sides": 6},
+      {"size": [0.6364, 0.2, 0.6364], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [-0.1414, 0.05, 0.1414], [-0.3182, 0.09, 0.3182]], "sides": 6},
+      {"size": [0.9, 0.2, 0.01], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [-0.2, 0.05, 0], [-0.45, 0.09, 0]], "sides": 6},
+      {"size": [0.6364, 0.2, 0.6364], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [-0.1414, 0.05, -0.1414], [-0.3182, 0.09, -0.3182]], "sides": 6},
+      {"size": [0.01, 0.2, 0.9], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0, 0.05, -0.2], [0, 0.09, -0.45]], "sides": 6},
+      {"size": [0.6364, 0.2, 0.6364], "at": [0, 0, 0], "material": "brass", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.2, 0], [0.1414, 0.05, -0.1414], [0.3182, 0.09, -0.3182]], "sides": 6},
+      {"size": [0.05, 0.06, 0.05], "at": [0.45, 0.02, 0], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [0.3182, 0.02, 0.3182], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [0, 0.02, 0.45], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [-0.3182, 0.02, 0.3182], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [-0.45, 0.02, 0], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [-0.3182, 0.02, -0.3182], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [0, 0.02, -0.45], "material": "brass", "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.06, 0.05], "at": [0.3182, 0.02, -0.3182], "material": "brass", "solid": false, "shape": "cylinder"}
+    ]},
+    "subway_shade_209": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+      {"size": [0.012, 2.09, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
+      {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
+    ]},
+    "subway_shade_289": {"merge": true, "script": "res://game/props/basement/subway/lamp.gd", "boxes": [
+      {"size": [0.012, 2.89, 0.012], "at": [0, 0.16, 0], "material": "#1b1714 r0.8", "solid": false, "shape": "cylinder"},
+      {"size": [0.4, 0.16, 0.4], "at": [0, 0, 0], "material": "#1f4a36 r0.25", "solid": false, "shape": "lathe", "points": [[0.05, 0.13], [0.195, 0], [0.2, 0], [0.07, 0.13], [0.04, 0.16]]}
+    ]},
     "subway_car_shell": {"merge": true, "seats": [{"at": [-1.05, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [-1.655, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [-2.26, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [-2.865, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [-3.47, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [-4.075, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [-4.68, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [-5.285, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [1.05, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [1.655, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [2.26, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [2.865, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [3.47, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [4.075, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [4.68, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [5.285, 1.56, -1.0], "yaw": 0, "size": [0.56, 2.0, 0.5]}, {"at": [-1.05, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [-1.655, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [-2.26, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [-2.865, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [-3.47, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [-4.075, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [-4.68, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [-5.285, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [1.05, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [1.655, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [2.26, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [2.865, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [3.47, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [4.075, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [4.68, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}, {"at": [5.285, 1.56, 1.0], "yaw": 180, "size": [0.56, 2.0, 0.5]}], "boxes": [
       {"size": [15.6, 0.16, 2.6], "at": [0, 0.94, 0], "material": "subway_slats"},
       {"size": [15.6, 0.3, 2.6], "at": [0, 0.64, 0], "material": "none"},

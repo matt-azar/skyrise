@@ -57,6 +57,9 @@ static var _when_complete: Array[Callable] = []
 ## gave the odd "Parameter "t" is null" in tests, so there it all happens in turn.
 static var reads_ahead := DisplayServer.get_name() != "headless"
 
+## The game is closing, so the reading thread gives up as soon as it can.
+static var _is_closing := false
+
 ## Compiled already. Kept, so that none is compiled twice.
 static var _compiled: Dictionary[String, Resource] = {}
 
@@ -137,6 +140,7 @@ func _ready() -> void:
 
 ## Leaves the floor that is coming as it is, because the game is closing.
 func halt() -> void:
+	_is_closing = true
 	if get_tree().process_frame.is_connected(_frame.emit):
 		get_tree().process_frame.disconnect(_frame.emit)
 	while _reader != null and _reader.is_alive():
@@ -458,6 +462,8 @@ static func _read(floor_id: String) -> Reading:
 			if path not in paths and ResourceLoader.exists(path):
 				paths.append(path)
 		found.kept = _read_together(paths)
+		if _is_closing:
+			return found
 	var lit := Building.lit_path(floor_id)
 	if ResourceLoader.exists(lit):
 		var scene := load(lit) as PackedScene
@@ -481,6 +487,8 @@ static func _read(floor_id: String) -> Reading:
 		found.holder = scene.instantiate() as Node3D
 		found.root = found.holder
 	for node: Node in found.root.find_children("*", "Node3D", true, false):
+		if _is_closing:
+			return found
 		if node.has_method(&"prepare"):
 			node.call(&"prepare")
 	found.take_apart()
@@ -501,7 +509,7 @@ static func compile(floor_id: String) -> void:
 
 
 static func _compile(id: String, what: Resource) -> void:
-	if not _compiled.has(id):
+	if not _compiled.has(id) and not _is_closing:
 		what.get_rid()
 		_compiled[id] = what
 		OS.delay_msec(10)
@@ -513,7 +521,7 @@ static func _read_together(paths: Array[String]) -> Array[Resource]:
 	var result: Array[Resource] = []
 	var asked: Array[String] = []
 	for i: int in paths.size() + READERS:
-		if i < paths.size() and ResourceLoader.load_threaded_request(paths[i]) == OK:
+		if i < paths.size() and not _is_closing and ResourceLoader.load_threaded_request(paths[i]) == OK:
 			asked.append(paths[i])
 		if asked.size() >= READERS or (i >= paths.size() and not asked.is_empty()):
 			result.append(ResourceLoader.load_threaded_get(asked.pop_front()))

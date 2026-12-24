@@ -74,7 +74,7 @@ def build(ramp):
         "garage_old_tire": prop(models=[{"scene": "res://art/models/old_tyre/old_tyre.gltf", "at": [0, .08, 0], "turn": [90, 0, 0]}], boxes=[hit(.6, .16, .6, 0, 0, 0)]),
         "garage_tire_stack": prop(models=[{"scene": "res://art/models/old_tyre/old_tyre.gltf", "at": [(-1) ** i * .02, .08 + .16 * i, .02 * (i % 3)], "turn": [90, 40 * i, 0]} for i in range(5)], boxes=[hit(.6, .8, .6, 0, 0, 0)]),
         "garage_barrel": prop(models=[model("Barrel_01")], boxes=[hit(.56, .87, .56, 0, 0, 0)]),
-        "garage_trash_can": prop(models=[model("metal_trash_can", only=["metal_trash_can", "metal_trash_can_handle_left", "metal_trash_can_handle_right"])], boxes=[hit(.6, .8, .6, 0, 0, 0)], script="waste_bin"),
+        "garage_trash_can": prop(models=[model("metal_trash_can", -.48, only=["metal_trash_can", "metal_trash_can_handle_left", "metal_trash_can_handle_right"])], boxes=[hit(.6, .8, .6, 0, 0, 0)], script="basement/garage/trash_can"),
         "garage_utility": prop(models=[model("utility_box_01")], boxes=[hit(.52, 1.12, .43, 0, 0, 0)]),
         "garage_welder": prop(models=[model("portable_welding_cart")], boxes=[hit(.8, 1.4, .6, 0, 0, -.05)]),
         "garage_tool_cart": prop(models=[model("tool_cart")], boxes=[hit(1.25, .96, .72, 0, 0, 0)]),
