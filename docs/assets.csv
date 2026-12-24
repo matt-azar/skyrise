@@ -3533,3 +3533,165 @@ data/grand_library/hall_dictionary.json.gz,"About 18,000 entries of Webster's Un
 art/sounds/lib_hall_*.ogg,Made by tools/audio/lib_hall.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_hall_radiator.ogg,Made by tools/audio/lib_hall.py,Made for Skyrise,Skyrise,Own work
 art/voices/lib_hall/,"The night reader's lines, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+data/grand_library/books/pride_and_prejudice.json.gz,"Pride and Prejudice, 1813",https://www.gutenberg.org/ebooks/1342,Jane Austen,Public domain in the US
+data/grand_library/books/jane_eyre.json.gz,"Jane Eyre, 1847",https://www.gutenberg.org/ebooks/1260,Charlotte Brontë,Public domain in the US
+data/grand_library/books/wuthering_heights.json.gz,"Wuthering Heights, 1847",https://www.gutenberg.org/ebooks/768,Emily Brontë,Public domain in the US
+data/grand_library/books/my_antonia.json.gz,"My Ántonia, 1918",https://www.gutenberg.org/ebooks/242,Willa Cather,Public domain in the US
+data/grand_library/books/maggie.json.gz,"Maggie: A Girl of the Streets, 1893",https://www.gutenberg.org/ebooks/447,Stephen Crane,Public domain in the US
+data/grand_library/books/tale_of_two_cities.json.gz,"A Tale of Two Cities, 1859",https://www.gutenberg.org/ebooks/98,Charles Dickens,Public domain in the US
+data/grand_library/books/white_nights.json.gz,"White Nights and Other Stories, 1918",https://www.gutenberg.org/ebooks/36034,Fyodor Dostoyevsky,Public domain in the US
+data/grand_library/books/great_gatsby.json.gz,"The Great Gatsby, 1925",https://www.gutenberg.org/ebooks/64317,F. Scott Fitzgerald,Public domain in the US
+data/grand_library/books/room_with_a_view.json.gz,"A Room with a View, 1908",https://www.gutenberg.org/ebooks/2641,E. M. Forster,Public domain in the US
+data/grand_library/books/diary_of_a_nobody.json.gz,"The Diary of a Nobody, 1892",https://www.gutenberg.org/ebooks/1026,George and Weedon Grossmith,Public domain in the US
+data/grand_library/books/scarlet_letter.json.gz,"The Scarlet Letter, 1850",https://www.gutenberg.org/ebooks/25344,Nathaniel Hawthorne,Public domain in the US
+data/grand_library/books/three_men_in_a_boat.json.gz,"Three Men in a Boat, 1889",https://www.gutenberg.org/ebooks/308,Jerome K. Jerome,Public domain in the US
+data/grand_library/books/bartleby.json.gz,"Bartleby, the Scrivener, 1853",https://www.gutenberg.org/ebooks/11231,Herman Melville,Public domain in the US
+data/grand_library/books/mrs_dalloway.json.gz,"Mrs. Dalloway, 1925",https://www.gutenberg.org/ebooks/71865,Virginia Woolf,Public domain in the US
+data/grand_library/books/age_of_innocence.json.gz,"The Age of Innocence, 1920",https://www.gutenberg.org/ebooks/541,Edith Wharton,Public domain in the US
+data/grand_library/books/ethan_frome.json.gz,"Ethan Frome, 1911",https://www.gutenberg.org/ebooks/4517,Edith Wharton,Public domain in the US
+data/grand_library/books/meditations.json.gz,"The Thoughts of Marcus Aurelius, 1862",https://www.gutenberg.org/ebooks/15877,Marcus Aurelius,Public domain in the US
+data/grand_library/books/songs_of_innocence.json.gz,"Songs of Innocence and of Experience, 1794",https://www.gutenberg.org/ebooks/1934,William Blake,Public domain in the US
+data/grand_library/books/rur.json.gz,"R.U.R. (Rossum's Universal Robots), 1920",https://www.gutenberg.org/ebooks/59112,Karel Čapek,Public domain in the US
+data/grand_library/books/dickinson.json.gz,"Poems by Emily Dickinson, 1896",https://www.gutenberg.org/ebooks/12242,Emily Dickinson,Public domain in the US
+data/grand_library/books/waste_land.json.gz,"The Waste Land, 1922",https://www.gutenberg.org/ebooks/1321,T. S. Eliot,Public domain in the US
+data/grand_library/books/mountain_interval.json.gz,"Mountain Interval, 1916",https://www.gutenberg.org/ebooks/29345,Robert Frost,Public domain in the US
+data/grand_library/books/the_elevator.json.gz,"The Elevator: A Farce, 1885",https://www.gutenberg.org/ebooks/3401,William Dean Howells,Public domain in the US
+data/grand_library/books/weary_blues.json.gz,"The Weary Blues, 1926",https://www.gutenberg.org/ebooks/74745,Langston Hughes,Public domain in the US
+data/grand_library/books/spoon_river.json.gz,"Spoon River Anthology, 1915",https://www.gutenberg.org/ebooks/1280,Edgar Lee Masters,Public domain in the US
+data/grand_library/books/raven.json.gz,"The Raven, 1884",https://www.gutenberg.org/ebooks/17192,Edgar Allan Poe,Public domain in the US
+art/grand_library/plates/raven/,25 pictures from The Raven (tools/library/books.py),https://www.gutenberg.org/ebooks/17192,The illustrators of that edition,Public domain in the US
+data/grand_library/books/sonnets.json.gz,"Sonnets, 1609",https://www.gutenberg.org/ebooks/1041,William Shakespeare,Public domain in the US
+data/grand_library/books/hamlet.json.gz,"Hamlet, Prince of Denmark, 1603",https://www.gutenberg.org/ebooks/1524,William Shakespeare,Public domain in the US
+data/grand_library/books/midsummer.json.gz,"A Midsummer Night's Dream, 1600",https://www.gutenberg.org/ebooks/1514,William Shakespeare,Public domain in the US
+data/grand_library/books/walden.json.gz,"Walden, 1854",https://www.gutenberg.org/ebooks/205,Henry David Thoreau,Public domain in the US
+data/grand_library/books/leaves_of_grass.json.gz,"Leaves of Grass, 1892",https://www.gutenberg.org/ebooks/1322,Walt Whitman,Public domain in the US
+data/grand_library/books/importance_of_being_earnest.json.gz,"The Importance of Being Earnest, 1895",https://www.gutenberg.org/ebooks/844,Oscar Wilde,Public domain in the US
+data/grand_library/books/salome.json.gz,"Salomé, 1894",https://www.gutenberg.org/ebooks/42704,Oscar Wilde,Public domain in the US
+art/grand_library/plates/salome/,13 pictures from Salomé (tools/library/books.py),https://www.gutenberg.org/ebooks/42704,The illustrators of that edition,Public domain in the US
+data/grand_library/books/flatland.json.gz,"Flatland: A Romance of Many Dimensions, 1884",https://www.gutenberg.org/ebooks/201,Edwin A. Abbott,Public domain in the US
+art/grand_library/plates/flatland/,11 pictures from Flatland: A Romance of Many Dimensions (tools/library/books.py),https://www.gutenberg.org/ebooks/201,The illustrators of that edition,Public domain in the US
+data/grand_library/books/king_in_yellow.json.gz,"The King in Yellow, 1895",https://www.gutenberg.org/ebooks/8492,Robert W. Chambers,Public domain in the US
+data/grand_library/books/father_brown.json.gz,"The Innocence of Father Brown, 1911",https://www.gutenberg.org/ebooks/204,G. K. Chesterton,Public domain in the US
+data/grand_library/books/roger_ackroyd.json.gz,"The Murder of Roger Ackroyd, 1926",https://www.gutenberg.org/ebooks/69087,Agatha Christie,Public domain in the US
+art/grand_library/plates/roger_ackroyd/,2 pictures from The Murder of Roger Ackroyd (tools/library/books.py),https://www.gutenberg.org/ebooks/69087,The illustrators of that edition,Public domain in the US
+data/grand_library/books/christmas_carol.json.gz,"A Christmas Carol, 1843",https://www.gutenberg.org/ebooks/46,Charles Dickens,Public domain in the US
+art/grand_library/plates/christmas_carol/,8 pictures from A Christmas Carol (tools/library/books.py),https://www.gutenberg.org/ebooks/46,The illustrators of that edition,Public domain in the US
+data/grand_library/books/sherlock_holmes.json.gz,"The Adventures of Sherlock Holmes, 1892",https://www.gutenberg.org/ebooks/48320,Arthur Conan Doyle,Public domain in the US
+art/grand_library/plates/sherlock_holmes/,21 pictures from The Adventures of Sherlock Holmes (tools/library/books.py),https://www.gutenberg.org/ebooks/48320,The illustrators of that edition,Public domain in the US
+data/grand_library/books/machine_stops.json.gz,"The Eternal Moment and Other Stories, 1928",https://www.gutenberg.org/ebooks/72890,E. M. Forster,Public domain in the US
+data/grand_library/books/yellow_wallpaper.json.gz,"The Yellow Wallpaper, 1892",https://www.gutenberg.org/ebooks/1952,Charlotte Perkins Gilman,Public domain in the US
+data/grand_library/books/sleepy_hollow.json.gz,"The Legend of Sleepy Hollow, 1820",https://www.gutenberg.org/ebooks/41,Washington Irving,Public domain in the US
+data/grand_library/books/ghost_stories_antiquary.json.gz,"Ghost Stories of an Antiquary, 1904",https://www.gutenberg.org/ebooks/8486,M. R. James,Public domain in the US
+data/grand_library/books/turn_of_the_screw.json.gz,"The Turn of the Screw, 1898",https://www.gutenberg.org/ebooks/209,Henry James,Public domain in the US
+data/grand_library/books/runaway_skyscraper.json.gz,"The Runaway Skyscraper, 1919",https://www.gutenberg.org/ebooks/17355,Murray Leinster,Public domain in the US
+data/grand_library/books/poe_tales.json.gz,"The Works of Edgar Allan Poe, Volume II, 1903",https://www.gutenberg.org/ebooks/2148,Edgar Allan Poe,Public domain in the US
+data/grand_library/books/frankenstein.json.gz,"Frankenstein; or, The Modern Prometheus, 1818",https://www.gutenberg.org/ebooks/84,Mary Shelley,Public domain in the US
+data/grand_library/books/jekyll_and_hyde.json.gz,"The Strange Case of Dr. Jekyll and Mr. Hyde, 1886",https://www.gutenberg.org/ebooks/43,Robert Louis Stevenson,Public domain in the US
+data/grand_library/books/dracula.json.gz,"Dracula, 1897",https://www.gutenberg.org/ebooks/345,Bram Stoker,Public domain in the US
+data/grand_library/books/time_machine.json.gz,"The Time Machine, 1895",https://www.gutenberg.org/ebooks/35,H. G. Wells,Public domain in the US
+data/grand_library/books/hull_house.json.gz,"Twenty Years at Hull-House, 1910",https://www.gutenberg.org/ebooks/1325,Jane Addams,Public domain in the US
+data/grand_library/books/loss_of_the_titanic.json.gz,"The Loss of the S. S. Titanic, 1912",https://www.gutenberg.org/ebooks/6675,Lawrence Beesley,Public domain in the US
+data/grand_library/books/pierre_curie.json.gz,"Pierre Curie, 1923",https://www.gutenberg.org/ebooks/69617,Marie Curie,Public domain in the US
+art/grand_library/plates/pierre_curie/,7 pictures from Pierre Curie (tools/library/books.py),https://www.gutenberg.org/ebooks/69617,The illustrators of that edition,Public domain in the US
+data/grand_library/books/voyage_of_the_beagle.json.gz,"The Voyage of the Beagle, 1839",https://www.gutenberg.org/ebooks/944,Charles Darwin,Public domain in the US
+data/grand_library/books/plague_year.json.gz,"A Journal of the Plague Year, 1722",https://www.gutenberg.org/ebooks/376,Daniel Defoe,Public domain in the US
+data/grand_library/books/opium_eater.json.gz,"Confessions of an English Opium-Eater, 1821",https://www.gutenberg.org/ebooks/2040,Thomas De Quincey,Public domain in the US
+data/grand_library/books/frederick_douglass.json.gz,"Narrative of the Life of Frederick Douglass, 1845",https://www.gutenberg.org/ebooks/23,Frederick Douglass,Public domain in the US
+data/grand_library/books/souls_of_black_folk.json.gz,"The Souls of Black Folk, 1903",https://www.gutenberg.org/ebooks/408,W. E. B. Du Bois,Public domain in the US
+data/grand_library/books/benjamin_franklin.json.gz,"Autobiography of Benjamin Franklin, 1791",https://www.gutenberg.org/ebooks/20203,Benjamin Franklin,Public domain in the US
+art/grand_library/plates/benjamin_franklin/,41 pictures from Autobiography of Benjamin Franklin (tools/library/books.py),https://www.gutenberg.org/ebooks/20203,The illustrators of that edition,Public domain in the US
+data/grand_library/books/houdini.json.gz,"Miracle Mongers and Their Methods, 1920",https://www.gutenberg.org/ebooks/435,Harry Houdini,Public domain in the US
+data/grand_library/books/helen_keller.json.gz,"The Story of My Life, 1903",https://www.gutenberg.org/ebooks/2397,Helen Keller,Public domain in the US
+data/grand_library/books/popular_delusions.json.gz,"Extraordinary Popular Delusions and the Madness of Crowds, 1841",https://www.gutenberg.org/ebooks/24518,Charles Mackay,Public domain in the US
+data/grand_library/books/first_summer_sierra.json.gz,"My First Summer in the Sierra, 1911",https://www.gutenberg.org/ebooks/32540,John Muir,Public domain in the US
+art/grand_library/plates/first_summer_sierra/,28 pictures from My First Summer in the Sierra (tools/library/books.py),https://www.gutenberg.org/ebooks/32540,The illustrators of that edition,Public domain in the US
+data/grand_library/books/south.json.gz,"South: The Story of Shackleton's Last Expedition, 1919",https://www.gutenberg.org/ebooks/5199,Ernest Shackleton,Public domain in the US
+art/grand_library/plates/south/,94 pictures from South: The Story of Shackleton's Last Expedition (tools/library/books.py),https://www.gutenberg.org/ebooks/5199,The illustrators of that edition,Public domain in the US
+data/grand_library/books/sailing_alone.json.gz,"Sailing Alone Around the World, 1900",https://www.gutenberg.org/ebooks/6317,Joshua Slocum,Public domain in the US
+art/grand_library/plates/sailing_alone/,66 pictures from Sailing Alone Around the World (tools/library/books.py),https://www.gutenberg.org/ebooks/6317,The illustrators of that edition,Public domain in the US
+data/grand_library/books/travels_with_a_donkey.json.gz,"Travels with a Donkey in the Cévennes, 1879",https://www.gutenberg.org/ebooks/535,Robert Louis Stevenson,Public domain in the US
+data/grand_library/books/how_to_live.json.gz,"How to Live on 24 Hours a Day, 1910",https://www.gutenberg.org/ebooks/2274,Arnold Bennett,Public domain in the US
+data/grand_library/books/devils_dictionary.json.gz,"The Devil's Dictionary, 1911",https://www.gutenberg.org/ebooks/972,Ambrose Bierce,Public domain in the US
+data/grand_library/books/enemies_of_books.json.gz,"The Enemies of Books, 1880",https://www.gutenberg.org/ebooks/1302,William Blades,Public domain in the US
+data/grand_library/books/patience.json.gz,"Illustrated Games of Patience, 1874",https://www.gutenberg.org/ebooks/21642,Lady Adelaide Cadogan,Public domain in the US
+art/grand_library/plates/patience/,47 pictures from Illustrated Games of Patience (tools/library/books.py),https://www.gutenberg.org/ebooks/21642,The illustrators of that edition,Public domain in the US
+data/grand_library/books/bookbinding.json.gz,"Bookbinding, and the Care of Books, 1901",https://www.gutenberg.org/ebooks/26672,Douglas Cockerell,Public domain in the US
+art/grand_library/plates/bookbinding/,"129 pictures from Bookbinding, and the Care of Books (tools/library/books.py)",https://www.gutenberg.org/ebooks/26672,The illustrators of that edition,Public domain in the US
+data/grand_library/books/origin_of_species.json.gz,"On the Origin of Species, 1859",https://www.gutenberg.org/ebooks/1228,Charles Darwin,Public domain in the US
+data/grand_library/books/canterbury_puzzles.json.gz,"The Canterbury Puzzles, 1907",https://www.gutenberg.org/ebooks/27635,Henry E. Dudeney,Public domain in the US
+art/grand_library/plates/canterbury_puzzles/,160 pictures from The Canterbury Puzzles (tools/library/books.py),https://www.gutenberg.org/ebooks/27635,The illustrators of that edition,Public domain in the US
+data/grand_library/books/candle.json.gz,"The Chemical History of a Candle, 1861",https://www.gutenberg.org/ebooks/14474,Michael Faraday,Public domain in the US
+data/grand_library/books/boston_cook_book.json.gz,"The Boston Cooking-School Cook Book, 1896",https://www.gutenberg.org/ebooks/65061,Fannie Merritt Farmer,Public domain in the US
+data/grand_library/books/vocabulum.json.gz,"Vocabulum; or, The Rogue's Lexicon, 1859",https://www.gutenberg.org/ebooks/52320,George W. Matsell,Public domain in the US
+data/grand_library/books/book_of_tea.json.gz,"The Book of Tea, 1906",https://www.gutenberg.org/ebooks/769,Kakuzo Okakura,Public domain in the US
+data/grand_library/books/etiquette.json.gz,"Etiquette, 1922",https://www.gutenberg.org/ebooks/14314,Emily Post,Public domain in the US
+art/grand_library/plates/etiquette/,31 pictures from Etiquette (tools/library/books.py),https://www.gutenberg.org/ebooks/14314,The illustrators of that edition,Public domain in the US
+data/grand_library/books/pleasures_of_the_telescope.json.gz,"Pleasures of the Telescope, 1901",https://www.gutenberg.org/ebooks/28752,Garrett P. Serviss,Public domain in the US
+art/grand_library/plates/pleasures_of_the_telescope/,48 pictures from Pleasures of the Telescope (tools/library/books.py),https://www.gutenberg.org/ebooks/28752,The illustrators of that edition,Public domain in the US
+data/grand_library/books/elements_of_style.json.gz,"The Elements of Style, 1918",https://www.gutenberg.org/ebooks/37134,William Strunk,Public domain in the US
+data/grand_library/books/knots.json.gz,"Knots, Splices and Rope Work, 1917",https://www.gutenberg.org/ebooks/13510,A. Hyatt Verrill,Public domain in the US
+art/grand_library/plates/knots/,"148 pictures from Knots, Splices and Rope Work (tools/library/books.py)",https://www.gutenberg.org/ebooks/13510,The illustrators of that edition,Public domain in the US
+data/grand_library/books/early_airplane.json.gz,"The Early History of the Airplane, 1922",https://www.gutenberg.org/ebooks/25420,Orville and Wilbur Wright,Public domain in the US
+art/grand_library/plates/early_airplane/,12 pictures from The Early History of the Airplane (tools/library/books.py),https://www.gutenberg.org/ebooks/25420,The illustrators of that edition,Public domain in the US
+data/grand_library/books/stories_from_andersen.json.gz,"Stories from Hans Andersen, 1911",https://www.gutenberg.org/ebooks/17860,Hans Christian Andersen,Public domain in the US
+art/grand_library/plates/stories_from_andersen/,29 pictures from Stories from Hans Andersen (tools/library/books.py),https://www.gutenberg.org/ebooks/17860,The illustrators of that edition,Public domain in the US
+data/grand_library/books/wizard_of_oz.json.gz,"The Wonderful Wizard of Oz, 1900",https://www.gutenberg.org/ebooks/43936,L. Frank Baum,Public domain in the US
+art/grand_library/plates/wizard_of_oz/,145 pictures from The Wonderful Wizard of Oz (tools/library/books.py),https://www.gutenberg.org/ebooks/43936,The illustrators of that edition,Public domain in the US
+data/grand_library/books/velveteen_rabbit.json.gz,"The Velveteen Rabbit, 1922",https://www.gutenberg.org/ebooks/11757,Margery Williams Bianco,Public domain in the US
+art/grand_library/plates/velveteen_rabbit/,7 pictures from The Velveteen Rabbit (tools/library/books.py),https://www.gutenberg.org/ebooks/11757,The illustrators of that edition,Public domain in the US
+data/grand_library/books/hand_shadows.json.gz,"Hand Shadows to Be Thrown upon the Wall, 1859",https://www.gutenberg.org/ebooks/12962,Henry Bursill,Public domain in the US
+art/grand_library/plates/hand_shadows/,18 pictures from Hand Shadows to Be Thrown upon the Wall (tools/library/books.py),https://www.gutenberg.org/ebooks/12962,The illustrators of that edition,Public domain in the US
+data/grand_library/books/house_that_jack_built.json.gz,"The House That Jack Built, 1878",https://www.gutenberg.org/ebooks/12109,Randolph Caldecott,Public domain in the US
+art/grand_library/plates/house_that_jack_built/,33 pictures from The House That Jack Built (tools/library/books.py),https://www.gutenberg.org/ebooks/12109,The illustrators of that edition,Public domain in the US
+data/grand_library/books/alice.json.gz,"Alice's Adventures in Wonderland, 1865",https://www.gutenberg.org/ebooks/11,Lewis Carroll,Public domain in the US
+art/grand_library/plates/alice/,41 pictures from Alice's Adventures in Wonderland (tools/library/books.py),https://www.gutenberg.org/ebooks/114,John Tenniel,Public domain in the US
+data/grand_library/books/looking_glass.json.gz,"Through the Looking-Glass, 1871",https://www.gutenberg.org/ebooks/12,Lewis Carroll,Public domain in the US
+data/grand_library/books/babys_own_aesop.json.gz,"The Baby's Own Aesop, 1887",https://www.gutenberg.org/ebooks/25433,Walter Crane,Public domain in the US
+art/grand_library/plates/babys_own_aesop/,60 pictures from The Baby's Own Aesop (tools/library/books.py),https://www.gutenberg.org/ebooks/25433,The illustrators of that edition,Public domain in the US
+data/grand_library/books/wind_in_the_willows.json.gz,"The Wind in the Willows, 1908",https://www.gutenberg.org/ebooks/27805,Kenneth Grahame,Public domain in the US
+art/grand_library/plates/wind_in_the_willows/,3 pictures from The Wind in the Willows (tools/library/books.py),https://www.gutenberg.org/ebooks/27805,The illustrators of that edition,Public domain in the US
+data/grand_library/books/under_the_window.json.gz,"Under the Window, 1879",https://www.gutenberg.org/ebooks/22888,Kate Greenaway,Public domain in the US
+art/grand_library/plates/under_the_window/,44 pictures from Under the Window (tools/library/books.py),https://www.gutenberg.org/ebooks/22888,The illustrators of that edition,Public domain in the US
+data/grand_library/books/grimm.json.gz,"Household Stories, 1882",https://www.gutenberg.org/ebooks/19068,Jacob and Wilhelm Grimm,Public domain in the US
+art/grand_library/plates/grimm/,113 pictures from Household Stories (tools/library/books.py),https://www.gutenberg.org/ebooks/19068,The illustrators of that edition,Public domain in the US
+data/grand_library/books/just_so.json.gz,"Just So Stories, 1902",https://www.gutenberg.org/ebooks/32488,Rudyard Kipling,Public domain in the US
+art/grand_library/plates/just_so/,61 pictures from Just So Stories (tools/library/books.py),https://www.gutenberg.org/ebooks/32488,The illustrators of that edition,Public domain in the US
+data/grand_library/books/nonsense.json.gz,"Nonsense Books, 1888",https://www.gutenberg.org/ebooks/13650,Edward Lear,Public domain in the US
+art/grand_library/plates/nonsense/,445 pictures from Nonsense Books (tools/library/books.py),https://www.gutenberg.org/ebooks/13650,The illustrators of that edition,Public domain in the US
+data/grand_library/books/winnie_the_pooh.json.gz,"Winnie-the-Pooh, 1926",https://www.gutenberg.org/ebooks/67098,A. A. Milne,Public domain in the US
+art/grand_library/plates/winnie_the_pooh/,112 pictures from Winnie-the-Pooh (tools/library/books.py),https://www.gutenberg.org/ebooks/67098,The illustrators of that edition,Public domain in the US
+data/grand_library/books/peter_rabbit.json.gz,"The Tale of Peter Rabbit, 1902",https://www.gutenberg.org/ebooks/14838,Beatrix Potter,Public domain in the US
+art/grand_library/plates/peter_rabbit/,28 pictures from The Tale of Peter Rabbit (tools/library/books.py),https://www.gutenberg.org/ebooks/14838,The illustrators of that edition,Public domain in the US
+data/grand_library/books/squirrel_nutkin.json.gz,"The Tale of Squirrel Nutkin, 1903",https://www.gutenberg.org/ebooks/14872,Beatrix Potter,Public domain in the US
+art/grand_library/plates/squirrel_nutkin/,28 pictures from The Tale of Squirrel Nutkin (tools/library/books.py),https://www.gutenberg.org/ebooks/14872,The illustrators of that edition,Public domain in the US
+data/grand_library/books/tailor_of_gloucester.json.gz,"The Tailor of Gloucester, 1903",https://www.gutenberg.org/ebooks/14868,Beatrix Potter,Public domain in the US
+art/grand_library/plates/tailor_of_gloucester/,29 pictures from The Tailor of Gloucester (tools/library/books.py),https://www.gutenberg.org/ebooks/14868,The illustrators of that edition,Public domain in the US
+data/grand_library/books/treasure_island.json.gz,"Treasure Island, 1883",https://www.gutenberg.org/ebooks/27780,Robert Louis Stevenson,Public domain in the US
+art/grand_library/plates/treasure_island/,15 pictures from Treasure Island (tools/library/books.py),https://www.gutenberg.org/ebooks/27780,The illustrators of that edition,Public domain in the US
+data/grand_library/books/ten_days_mad_house.json.gz,"Ten Days in a Mad-House, 1887",https://www.gutenberg.org/ebooks/59899,Nellie Bly,Public domain in the US
+art/grand_library/plates/ten_days_mad_house/,25 pictures from Ten Days in a Mad-House (tools/library/books.py),https://www.gutenberg.org/ebooks/59899,The illustrators of that edition,Public domain in the US
+art/grand_library/plates/birds_eye_new_york/,23 pictures from Views of New York: A Portfolio (tools/library/plates.py),https://www.metmuseum.org/art/collection,Various hands,Public domain in the US
+data/grand_library/books/four_million.json.gz,"The Four Million, 1906",https://www.gutenberg.org/ebooks/2776,O. Henry,Public domain in the US
+data/grand_library/books/nooks_and_corners.json.gz,"Nooks and Corners of Old New York, 1899",https://www.gutenberg.org/ebooks/39789,Charles Hemstreet,Public domain in the US
+art/grand_library/plates/nooks_and_corners/,33 pictures from Nooks and Corners of Old New York (tools/library/books.py),https://www.gutenberg.org/ebooks/39789,The illustrators of that edition,Public domain in the US
+data/grand_library/books/new_york_subway.json.gz,"The New York Subway: Its Construction and Equipment, 1904",https://www.gutenberg.org/ebooks/17569,Interborough Rapid Transit Company,Public domain in the US
+art/grand_library/plates/new_york_subway/,127 pictures from The New York Subway: Its Construction and Equipment (tools/library/books.py),https://www.gutenberg.org/ebooks/17569,The illustrators of that edition,Public domain in the US
+data/grand_library/books/brooklyn_bridge.json.gz,"Opening Ceremonies of the New York and Brooklyn Bridge, 1883",https://www.gutenberg.org/ebooks/28191,Various,Public domain in the US
+art/grand_library/plates/fifth_avenue/,33 pictures from Both Sides of Fifth Avenue (tools/library/plates.py),https://archive.org/details/collinsbothsides00newy,J. F. L. Collins,Public domain in the US
+data/grand_library/books/making_of_an_american.json.gz,"The Making of an American, 1901",https://www.gutenberg.org/ebooks/6125,Jacob A. Riis,Public domain in the US
+art/grand_library/plates/old_manhattan/,32 pictures from King's Views of New York (tools/library/plates.py),https://archive.org/details/kingsviewsnewyor00king,Moses King,Public domain in the US
+data/grand_library/books/old_new_york.json.gz,"Old New York, 1924",https://www.gutenberg.org/ebooks/61297,Edith Wharton,Public domain in the US
+art/grand_library/plates/birds_of_america/,40 pictures from The Birds of America (tools/library/plates.py),https://archive.org/details/birdsofamericafr01audu,John James Audubon,Public domain in the US
+data/grand_library/books/were_wolves.json.gz,"The Book of Were-Wolves, 1865",https://www.gutenberg.org/ebooks/5324,Sabine Baring-Gould,Public domain in the US
+data/grand_library/books/marriage_of_heaven_and_hell.json.gz,"The Marriage of Heaven and Hell, 1790",https://www.gutenberg.org/ebooks/45315,William Blake,Public domain in the US
+data/grand_library/books/urn_burial.json.gz,"Religio Medici and Hydriotaphia, 1658",https://www.gutenberg.org/ebooks/586,Sir Thomas Browne,Public domain in the US
+art/grand_library/plates/euclid/,34 pictures from The Elements of Euclid (tools/library/plates.py),https://archive.org/details/firstsixbooksofe00eucl,Oliver Byrne,Public domain in the US
+data/grand_library/books/culpeper.json.gz,"The Complete Herbal, 1653",https://www.gutenberg.org/ebooks/49513,Nicholas Culpeper,Public domain in the US
+art/grand_library/plates/ornamental_alphabets/,40 pictures from The Book of Ornamental Alphabets (tools/library/plates.py),https://www.gutenberg.org/ebooks/23450,F. Delamotte,Public domain in the US
+art/grand_library/plates/art_forms_in_nature/,39 pictures from Art Forms in Nature (tools/library/plates.py),https://archive.org/details/kunstformenderna01haec,Ernst Haeckel,Public domain in the US
+data/grand_library/books/dance_of_death.json.gz,"The Dance of Death, 1538",https://www.gutenberg.org/ebooks/21790,Hans Holbein,Public domain in the US
+art/grand_library/plates/dance_of_death/,49 pictures from The Dance of Death (tools/library/books.py),https://www.gutenberg.org/ebooks/21790,The illustrators of that edition,Public domain in the US
+art/grand_library/plates/micrographia/,38 pictures from Micrographia (tools/library/plates.py),https://www.gutenberg.org/ebooks/15491,Robert Hooke,Public domain in the US
+art/grand_library/plates/grammar_of_ornament/,39 pictures from The Grammar of Ornament (tools/library/plates.py),https://archive.org/details/gri_33125008700086,Owen Jones,Public domain in the US
+art/grand_library/plates/insects_of_surinam/,34 pictures from The Insects of Surinam (tools/library/plates.py),https://archive.org/details/Metamorphosisin00Meri,Maria Sibylla Merian,Public domain in the US
+art/grand_library/plates/historical_atlas/,37 pictures from Historical Atlas (tools/library/plates.py),https://archive.org/details/historicalatlas00shep_0,William R. Shepherd,Public domain in the US
