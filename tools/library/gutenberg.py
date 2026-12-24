@@ -18,8 +18,11 @@ PAUSE = 1.0 # Seconds between two requests.
 BLOCKS = {"p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "table", "pre", "blockquote", "ul", "ol", "li", "dl", "dt", "dd",
           "figure", "figcaption", "section", "hr", "center", "address", "body", "article", "header", "footer", "tr", "td", "th", "tbody", "thead", "caption"}
 GONE = re.compile(r"\b(pagenum\w*|pageno|pgnum|pgno|page-?num(ber)?|page|pb|ns|linenum\w*|lineno|linenumber|transnote\w*|trans-?notes?|tnotes?|tnbox|tn|transcriber\w*|pg-boilerplate|covernote|noshow|hidden|figtag)\b", re.I)
-MARK = re.compile(r"^\s*[\[({]?\s*(\d{1,3}|[A-Za-z]|[ivx]+|[*†‡§]+)\s*[\])}]?\.?\s*$")
+MARK = re.compile(r"^\s*[\[({]?\s*(\d{1,3}|[A-Za-z]|[ivx]+|[IVXL]+|[*†‡§]+)\.?\s*[\])}]?\.?\s*$")
 FRACTIONS = {"1/2": "½", "1/4": "¼", "3/4": "¾", "1/3": "⅓", "2/3": "⅔", "1/8": "⅛", "3/8": "⅜", "5/8": "⅝", "7/8": "⅞", "1/5": "⅕", "2/5": "⅖", "3/5": "⅗", "4/5": "⅘", "1/6": "⅙", "5/6": "⅚"}
+
+
+RAISED = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 
 def fetch(url, name):
@@ -43,6 +46,8 @@ def plain(number):
 
 
 def picture(number, src):
+    if src.startswith("https://"):
+        return fetch(src, f"pictures/{number}/{Path(src).name}")
     return fetch(f"{SITE}{number}/{src}", f"pictures/{number}/{src.replace('/', '_')}")
 
 
@@ -68,13 +73,14 @@ def plain_blocks(number):
 
 
 class Reader:
-    def __init__(self, number, gone=None, keep=None, lines=None, italic=None):
+    def __init__(self, number, gone=None, keep=None, lines=None, italic=None, notes=True, layout=None):
         """`gone` and `keep` are patterns for classes to leave out or in, `lines` for single lines of
-        verse, and `italic` lists classes for emphasis."""
+        verse, and `italic` lists classes for emphasis. `notes` is False where asterisks lead elsewhere."""
         self.number = number
         self.gone = re.compile(gone) if gone else None
         self.keep = re.compile(keep) if keep else None
         self.lines = re.compile(lines) if lines else None
+        self.layout = re.compile(layout) if layout else None # Classes of tables that only hold things in place.
         text = page(number)
         self.slanted = set(re.findall(r"\.([\w-]+)\s*\{[^}]*font-style:\s*italic", text)) if italic is None else set(italic)
         self.slanted -= {"caption", "stage", "poem"}
@@ -84,7 +90,8 @@ class Reader:
         self.in_caption = False
         self.notes = {} # Id of a reference: its words.
         self.clean()
-        self.find_notes()
+        if notes:
+            self.find_notes()
         body = self.root.find("body")
         self.walk(body, False)
         self.join_lines()
@@ -146,7 +153,7 @@ class Reader:
             if not href.startswith("#") or not MARK.match(text) or a in used:
                 continue
             target = ids.get(href[1:])
-            if re.fullmatch(r"(page|pg|p|chap\w*?|sect\w*?|book|link\w*?)[_-]?[\divxlcIVXLC]+[a-z]?", href[1:], re.I) and a.get("class") != "fnanchor":
+            if re.fullmatch(r"(?!linknote)(page|pg|p|chap\w*?|sect\w*?|book|link\w*?)[_-]?[\divxlcIVXLC]+[a-z]?", href[1:], re.I) and a.get("class") != "fnanchor":
                 continue
             if target is None or order.get(target, 0) <= order[a]:
                 continue
@@ -178,7 +185,9 @@ class Reader:
                 words = [b[-1] if b[0] != "h" else b[2] for b in self.blocks if b[0] in ("p", "h")]
                 self.blocks = saved
                 joined = ("\n" if any("\n" in w for w in words) else " ").join(words)
-                joined = re.sub(r"^\s*_?(Footnote|Note)?\s*[\[({]?(\d{1,3}|[A-Z]|[*†‡§]+)[\])}]?[.:]?_?\s+(?=\S)", "", joined) if MARK.match(joined.split(" ")[0]) or joined.startswith(("Footnote", "_Footnote", "[")) else joined
+                joined = re.sub(r"^\s*_?(Footnote|Note)?\s*[\[({]?(\d{1,3}|[A-Z](?=[\])}.:])|[IVXL]+(?=[\])}.:])|[*†‡§]+)[\])}]?[.:]*[\])}]?_?\s+(?=\S)", "", joined) if MARK.match(joined.split(" ")[0]) or joined.startswith(("Footnote", "_Footnote", "[")) else joined
+                joined = re.sub(r"^_\s*(\d+\s+\(\s*\).*?)_?\s*$", r"\1", joined, flags=re.S)
+                joined = re.sub(r"^\s*(\d+\s*)?\(\s*\)\s*\[?\s*(.*?)\]?\s*$", r"\2", joined, flags=re.S)
                 made[home] = re.sub(r"^[:.\])]\s*", "", joined).strip()
             key = f"\ue002{len(self.notes)}\ue003"
             self.notes[key] = made[home]
@@ -207,12 +216,14 @@ class Reader:
         if e.tag == "br":
             return "\n"
         if e.tag == "img":
-            alt = (e.get("alt") or "").strip()
-            return alt if len(alt.strip("“‘\"'")) == 1 else self.shown(e)
+            alt = re.sub(r"^block-([A-Za-z])$", lambda m: m.group(1).upper(), (e.get("alt") or "").strip())
+            return alt if len(alt.strip("“‘\"'")) == 1 or re.fullmatch(r"[A-Z]{2,5}", alt) and alt.lower() in (e.get("src") or "") else self.shown(e)
         if e.tag == "sup" or e.tag == "sub":
             return f"\ue006{e.tag}:{''.join(e.itertext())}\ue007"
         leans = e.tag in ("i", "em", "cite", "var", "dfn") or bool(self.slanted & set((e.get("class") or "").split()))
         inner = self.inline(e, slanted or leans)
+        if e.tag == "span" and re.search(r"\bi\d+\b", e.get("class") or ""): # A line of verse, set in.
+            inner = "\n" + "\u00a0" * self.indent(e) + inner.strip() + "\n"
         if leans and not slanted and inner.strip():
             return f"\ue00e{inner}\ue00f"
         return inner
@@ -225,6 +236,7 @@ class Reader:
     def finish(text):
         """Settles spaces, emphasis and fractions."""
         text = re.sub(r"(\d*)\s?\ue006sup:\s*(\d+)\s*\ue007\s*[/⁄]\s*\ue006sub:\s*(\d+)\s*\ue007", fraction, text)
+        text = re.sub(r"(?<=\S)\ue006sup:(\d{1,2})\ue007", lambda m: m.group(1).translate(RAISED), text)
         text = re.sub(r"\ue006sup:(.*?)\ue007", r"\1", text)
         text = re.sub(r"\ue006sub:(.*?)\ue007", r"\1", text)
         text = re.sub(r"(\d*)\b[ ]?(\d+)⁄(\d+)", fraction, text)
@@ -350,6 +362,8 @@ class Reader:
 
     def is_stanza(self, e):
         names = e.get("class") or ""
+        if re.search(r"\bpoem\b", names) and len(e) > 1 and all(c.tag == "p" and not c.find(".//br") is not None and len("".join(c.itertext())) < 140 for c in e): # One line in each paragraph.
+            return True
         if not re.search(r"\bstanza\w*|\blg\b|\bverse-?group", names, re.I):
             return False
         return not any(re.search(r"\bstanza\w*", c.get("class") or "", re.I) for c in e.iterdescendants() if isinstance(c.tag, str))
@@ -372,6 +386,13 @@ class Reader:
                 for child in td:
                     if isinstance(child.tag, str):
                         self.walk(child, leans)
+            return
+        whole = [tr for tr in e.iter("tr") if not any(up.tag == "table" and up is not e and e in up.iterancestors() for up in tr.iterancestors())]
+        full = [[td for td in tr if td.tag in ("td", "th") and "".join(td.itertext()).strip()] for tr in whole]
+        if self.layout and self.layout.search(e.get("class") or "") or full and max(map(len, full)) < 2 and any(td.find(".//br") is not None or td.find(".//table") is not None or any(self.is_stanza(c) for c in td.iter("div")) for row in full for td in row):
+            for tr in whole: # One that holds verses in place.
+                for td in tr:
+                    self.walk(td, leans)
             return
         rows = []
         pictures = []

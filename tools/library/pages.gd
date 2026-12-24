@@ -34,7 +34,7 @@ func _initialize() -> void:
 			counts.append(book.call(&"count"))
 			pictures = book.call(&"shapes")
 		out[id] = {"key": key, "counts": counts, "pictures": pictures}
-		print("%s: %d pages, set three times in %d ms" % [id, (counts[1] as Array).reduce(func(a: int, b: int) -> int: return a + b, 0), Time.get_ticks_msec() - from])
+		print("%s: %d pages, set three times in %d ms" % [id, (counts[1] as Array).reduce(func(sum: int, pieces: Array) -> int: return sum + int(pieces.reduce(func(a: int, b: Array) -> int: return a + int(b[1]), 0)), 0), Time.get_ticks_msec() - from])
 	var ids := out.keys()
 	ids.sort()
 	var lines := PackedStringArray()
