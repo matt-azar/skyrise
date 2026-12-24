@@ -21,25 +21,36 @@ func _ready() -> void:
 			failures += 1
 			printerr("FAIL  %s does not compile" % file)
 			continue
+		var asked := script.new() as TestSuite
 		for method: Dictionary in script.get_script_method_list():
-			var id := "%s.%s" % [file.get_basename(), method.name]
-			if not String(method.name).begins_with("test_") or (not only.is_empty() and only not in id):
+			if not String(method.name).begins_with("test_"):
 				continue
-			if listing:
-				print("test ", id)
-				continue
-			var suite := script.new() as TestSuite
-			suite.runner = self
-			add_child(suite)
-			_current = id
-			var before := failures
-			var started := Time.get_ticks_msec()
-			await suite.call(method.name)
-			await suite.clean_up()
-			suite.free()
-			ran += 1
-			print("%s  %s  (%d ms)" % ["ok  " if failures == before else "FAIL", id,
-					Time.get_ticks_msec() - started])
+			var parts := asked.parts(method.name)
+			for part: String in parts if not parts.is_empty() else [""] as Array[String]:
+				var id := "%s.%s" % [file.get_basename(), method.name]
+				if not part.is_empty():
+					id += "_" + part
+				if not only.is_empty() and only not in id:
+					continue
+				if listing:
+					print("test ", id)
+					continue
+				var suite := script.new() as TestSuite
+				suite.runner = self
+				add_child(suite)
+				_current = id
+				var before := failures
+				var started := Time.get_ticks_msec()
+				if part.is_empty():
+					await suite.call(method.name)
+				else:
+					await suite.call(method.name, part)
+				await suite.clean_up()
+				suite.free()
+				ran += 1
+				print("%s  %s  (%d ms)" % ["ok  " if failures == before else "FAIL", id,
+						Time.get_ticks_msec() - started])
+		asked.free()
 	# Sounds cut off by the end of a test are only let go after the next mix.
 	# Freeing a big floor makes one long frame, which must not count toward the wait.
 	for i: int in 2:

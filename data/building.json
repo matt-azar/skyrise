@@ -8,6 +8,8 @@
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
     { "level": 2, "label": "2", "name": "Mezzanine", "floor": "lobby", "storey": 1, "lift": 3.6 },
     { "level": 3, "label": "3", "name": "Food Court", "floor": "food_court" },
+    { "level": 4, "label": "4", "name": "Full Fathom Aquarium", "floor": "aquarium" },
+    { "level": 5, "label": "5", "name": "Full Fathom Aquarium", "floor": "aquarium", "storey": 1 },
     { "level": 6, "label": "6", "name": "Natural History Museum", "floor": "museum", "storey": 0 },
     { "level": 7, "label": "7", "name": "Natural History Museum", "floor": "museum", "storey": 1 },
     { "level": 8, "label": "8", "name": "The Eleventh Frame", "floor": "bowling" },
@@ -19,6 +21,8 @@
     { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" },
     { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
     { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
-    { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 }
+    { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },
+    { "level": 80, "label": "80", "name": "Penthouse", "floor": "penthouse" },
+    { "level": 81, "label": "81", "name": "Penthouse, upstairs", "floor": "penthouse", "storey": 1 }
   ]
 }

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/penthouse/salon_picture.gd" id="ext_1"]
+
+[node name="SalonPicture" type="StaticBody3D" unique_id=730560237]
+script = ExtResource("ext_1")

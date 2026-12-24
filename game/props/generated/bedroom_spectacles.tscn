@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/round_spectacles/round_spectacles.gltf" id="ext_1"]
+
+[node name="BedroomSpectacles" type="StaticBody3D" unique_id=785837539]
+
+[node name="RoundSpectacles0" parent="." unique_id=1057102305 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 0)

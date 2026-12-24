@@ -1,0 +1,181 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "bowling_photo_night_1962": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_photo_night_1962.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.55, 0.03, 0.03], "at": [0, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.55, 0.03, 0.03], "at": [0, 0.436, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.466, 0.03], "at": [-0.265, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.466, 0.03], "at": [0.265, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.5, 0.406, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.504, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.504, 0.004, 0.006], "at": [0, 0.432, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.406, 0.006], "at": [-0.25, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.406, 0.006], "at": [0.25, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_photo_night_1969": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_photo_night_1969.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.55, 0.03, 0.03], "at": [0, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.55, 0.03, 0.03], "at": [0, 0.436, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.466, 0.03], "at": [-0.265, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.466, 0.03], "at": [0.265, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.5, 0.406, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.504, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.504, 0.004, 0.006], "at": [0, 0.432, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.406, 0.006], "at": [-0.25, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.406, 0.006], "at": [0.25, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_photo_night_1976": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_photo_night_1976.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.55, 0.03, 0.03], "at": [0, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.55, 0.03, 0.03], "at": [0, 0.436, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.466, 0.03], "at": [-0.265, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.466, 0.03], "at": [0.265, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.5, 0.406, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.504, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.504, 0.004, 0.006], "at": [0, 0.432, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.406, 0.006], "at": [-0.25, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.406, 0.006], "at": [0.25, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_photo_night_1983": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_photo_night_1983.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.55, 0.03, 0.03], "at": [0, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.55, 0.03, 0.03], "at": [0, 0.436, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.466, 0.03], "at": [-0.265, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.466, 0.03], "at": [0.265, 0, 0.016], "material": "#141416 r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.5, 0.406, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.504, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.504, 0.004, 0.006], "at": [0, 0.432, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.406, 0.006], "at": [-0.25, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.406, 0.006], "at": [0.25, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_poster_pell": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_poster_pell.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0.93, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [-0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.6, 0.9, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.926, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [-0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_poster_highball": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_poster_highball.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0.93, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [-0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.6, 0.9, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.926, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [-0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_poster_dance": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_poster_dance.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0.93, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [-0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.6, 0.9, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.926, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [-0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_poster_eight": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_poster_eight.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0.93, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [-0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.6, 0.9, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.926, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [-0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_poster_perfect": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_poster_perfect.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.65, 0.03, 0.03], "at": [0, 0.93, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [-0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.96, 0.03], "at": [0.315, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.6, 0.9, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.604, 0.004, 0.006], "at": [0, 0.926, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [-0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.9, 0.006], "at": [0.3, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_shirt_pin_pals": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_shirt_pin_pals.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.67, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.67, 0.03, 0.03], "at": [0, 0.712, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.742, 0.03], "at": [-0.325, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.742, 0.03], "at": [0.325, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.62, 0.682, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.624, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.624, 0.004, 0.006], "at": [0, 0.708, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.682, 0.006], "at": [-0.31, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.682, 0.006], "at": [0.31, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_shirt_late_elevator": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_shirt_late_elevator.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [0.67, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.67, 0.03, 0.03], "at": [0, 0.712, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.742, 0.03], "at": [-0.325, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.742, 0.03], "at": [0.325, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.62, 0.682, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [0.624, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.624, 0.004, 0.006], "at": [0, 0.708, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.682, 0.006], "at": [-0.31, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.682, 0.006], "at": [0.31, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_art_kites": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_art_kites.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [1.25, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [1.25, 0.03, 0.03], "at": [0, 0.63, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.66, 0.03], "at": [-0.615, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.66, 0.03], "at": [0.615, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [1.2, 0.6, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [1.204, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [1.204, 0.004, 0.006], "at": [0, 0.626, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.6, 0.006], "at": [-0.6, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.6, 0.006], "at": [0.6, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_art_moons": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_art_moons.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [1.25, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [1.25, 0.03, 0.03], "at": [0, 0.63, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.66, 0.03], "at": [-0.615, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.66, 0.03], "at": [0.615, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [1.2, 0.6, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [1.204, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [1.204, 0.004, 0.006], "at": [0, 0.626, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.6, 0.006], "at": [-0.6, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.6, 0.006], "at": [0.6, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_art_skyline": {"merge": true, "node": {"scene": "res://game/props/bowling/decor_art_skyline.tscn", "at": [0, 0.03, 0.012]}, "boxes": [
+      {"size": [1.25, 0.03, 0.03], "at": [0, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [1.25, 0.03, 0.03], "at": [0, 0.63, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.66, 0.03], "at": [-0.615, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [0.03, 0.66, 0.03], "at": [0.615, 0, 0.016], "material": "bowling_walnut", "radius": 0.006, "solid": false},
+      {"size": [1.2, 0.6, 0.006], "at": [0, 0.03, 0.005], "material": "#efe2c6 r0.5", "solid": false},
+      {"size": [1.204, 0.004, 0.006], "at": [0, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [1.204, 0.004, 0.006], "at": [0, 0.626, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.6, 0.006], "at": [-0.6, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.004, 0.6, 0.006], "at": [0.6, 0.03, 0.022], "material": "#b08a3c r0.28 m1", "solid": false}
+    ]},
+    "bowling_pennant": {"script": "res://game/props/bowling/decor_pennant.gd", "boxes": [
+    ]},
+    "bowling_banner": {"script": "res://game/props/bowling/decor_banner.gd", "boxes": [
+    ]},
+    "bowling_signed_pins": {"merge": true, "script": "res://game/props/bowling/decor_signed_pins.gd", "boxes": [
+      {"size": [1.5, 0.03, 0.19], "at": [0, 0, 0.1], "material": "bowling_walnut", "radius": 0.008, "solid": false},
+      {"size": [1.5, 0.006, 0.01], "at": [0, 0.012, 0.197], "material": "#b08a3c r0.28 m1", "solid": false},
+      {"size": [0.03, 0.12, 0.14], "at": [-0.6, -0.12, 0.075], "material": "bowling_walnut", "solid": false},
+      {"size": [0.03, 0.12, 0.14], "at": [0.6, -0.12, 0.075], "material": "bowling_walnut", "solid": false}
+    ]},
+    "bowling_neon_billiards": {"script": "res://game/props/bowling/decor_neon.gd", "boxes": [
+      {"size": [2, 0.62, 0.05], "at": [0, 0, 0.025], "material": "#231512 r0.35", "radius": 0.012, "solid": false},
+      {"size": [1.96, 0.6, 0.104], "at": [0, 0, 0], "material": "#b08a3c r0.28 m1", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.98, 0.02, 0.052], [0.98, 0.02, 0.052], [0.98, 0.6, 0.052], [-0.98, 0.6, 0.052], [-0.98, 0.02, 0.052]], "sides": 8}
+    ]},
+    "bowling_neon_cocktails": {"script": "res://game/props/bowling/decor_neon.gd", "boxes": [
+      {"size": [1.7, 0.72, 0.05], "at": [0, 0, 0.025], "material": "#231512 r0.35", "radius": 0.012, "solid": false},
+      {"size": [1.66, 0.7, 0.104], "at": [0, 0, 0], "material": "#b08a3c r0.28 m1", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.83, 0.02, 0.052], [0.83, 0.02, 0.052], [0.83, 0.7, 0.052], [-0.83, 0.7, 0.052], [-0.83, 0.02, 0.052]], "sides": 8}
+    ]},
+    "bowling_neon_dancing": {"script": "res://game/props/bowling/decor_neon.gd", "boxes": [
+      {"size": [1.7, 0.42, 0.05], "at": [0, 0, 0.025], "material": "#231512 r0.35", "radius": 0.012, "solid": false},
+      {"size": [1.66, 0.4, 0.104], "at": [0, 0, 0], "material": "#b08a3c r0.28 m1", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-0.83, 0.02, 0.052], [0.83, 0.02, 0.052], [0.83, 0.4, 0.052], [-0.83, 0.4, 0.052], [-0.83, 0.02, 0.052]], "sides": 8}
+    ]}
+  }
+}

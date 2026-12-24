@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/bowling/office_picture.gd" id="1"]
+
+[node name="Picture" type="Node3D"]
+script = ExtResource("1")
+art = "photo_night_1962"
+size = Vector2(0.5, 0.406)
+title = "Look at the photograph"
+words = "Opening night. Ivy is on the end."

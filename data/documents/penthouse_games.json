@@ -1,0 +1,294 @@
+{
+ "tab": {
+  "name": "house tab",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.23
+  ],
+  "pages": [
+   [
+    {
+     "title": "House Tab"
+    }
+   ]
+  ]
+ },
+ "score": {
+  "name": "scorebook",
+  "style": "letter",
+  "size": [
+   0.16,
+   0.23
+  ],
+  "pages": [
+   [
+    {
+     "title": "Thursdays"
+    }
+   ]
+  ]
+ },
+ "recipes": {
+  "name": "recipe cards",
+  "style": "deco",
+  "size": [
+   0.21,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Nine-Forty",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "2",
+       "Pell Gin"
+      ],
+      [
+       "1",
+       "Violette Ashby"
+      ],
+      [
+       "1",
+       "Lemon"
+      ]
+     ]
+    },
+    {
+     "small": "Ice. Shake. A coupe."
+    }
+   ],
+   [
+    {
+     "title": "Last Good Party",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "2",
+       "Old Ferry Rye"
+      ],
+      [
+       "1",
+       "Corvo Vermouth"
+      ],
+      [
+       "½",
+       "Dunmore Bitters"
+      ]
+     ]
+    },
+    {
+     "small": "Ice. Shake. A coupe. Repeat for each guest."
+    }
+   ],
+   [
+    {
+     "title": "The Long Elevator",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "2",
+       "Santa Lumbre Rum"
+      ],
+      [
+       "1",
+       "Lemon"
+      ],
+      [
+       "1",
+       "Honey syrup"
+      ],
+      [
+       "2",
+       "Soda"
+      ]
+     ]
+    },
+    {
+     "small": "Ice. Shake. A highball."
+    }
+   ],
+   [
+    {
+     "title": "Counted Windows",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "1",
+       "Pell Gin"
+      ],
+      [
+       "1",
+       "Verdier No. 3"
+      ],
+      [
+       "1",
+       "Orange Ninety"
+      ],
+      [
+       "1",
+       "Lemon"
+      ]
+     ]
+    },
+    {
+     "small": "Ice. Shake. A coupe. Count them."
+    }
+   ],
+   [
+    {
+     "title": "Fog Over the Park",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "2",
+       "Santa Lumbre Rum"
+      ],
+      [
+       "1",
+       "Amaro Nocturne"
+      ],
+      [
+       "1",
+       "Orange Ninety"
+      ]
+     ]
+    },
+    {
+     "small": "Ice. Shake. A tumbler, by the window."
+    }
+   ],
+   [
+    {
+     "title": "On the Way Up",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "2",
+       "Pell Gin"
+      ],
+      [
+       "1",
+       "Verdier No. 3"
+      ],
+      [
+       "3",
+       "Soda"
+      ]
+     ]
+    },
+    {
+     "small": "Ice. Shake. A highball. This is I.'s."
+    }
+   ],
+   [
+    {
+     "title": "The Quiet Partner",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "2",
+       "Old Ferry Rye"
+      ],
+      [
+       "1",
+       "Amaro Nocturne"
+      ],
+      [
+       "1",
+       "Honey syrup"
+      ]
+     ]
+    },
+    {
+     "small": "Ice. Shake. A tumbler."
+    }
+   ],
+   [
+    {
+     "title": "Thursday",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "2",
+       "Corvo Vermouth"
+      ],
+      [
+       "1",
+       "Orange Ninety"
+      ],
+      [
+       "1",
+       "Soda"
+      ]
+     ]
+    },
+    {
+     "small": "Ice. Shake. A tumbler. Make two."
+    }
+   ]
+  ]
+ },
+ "club_rules": {
+  "name": "card",
+  "style": "letter",
+  "size": [
+   0.12,
+   0.09
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Your move, I.\nI have not touched a thing.",
+     "points": 78
+    },
+    {
+     "hand": "A.V.",
+     "points": 78
+    }
+   ]
+  ]
+ }
+}
