@@ -10,6 +10,9 @@ const TEXEL := "rendering/lightmapping/primitive_meshes/texel_size"
 ## Files that can change what a scene says. It only names its textures and sounds.
 const FOLLOWED: Array[String] = ["gd", "tscn", "scn", "gltf", "glb", "fbx", "obj"]
 
+## Build everything again, whatever is remembered.
+var fresh := false
+
 var _known: Dictionary = {} # Scene path to [hash of its inputs, hash of its text].
 var _always := "" # What every scene depends on.
 var _classes: Dictionary[String, String] = {}
@@ -22,9 +25,9 @@ var _name := RegEx.create_from_string("\\b[A-Z]\\w+")
 
 func _init() -> void:
 	if FileAccess.file_exists(PATH):
-		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
-		if saved is Dictionary:
-			_known = saved
+		var json := JSON.new()
+		if json.parse(FileAccess.get_file_as_string(PATH)) == OK and json.data is Dictionary:
+			_known = json.data
 	for entry: Dictionary in ProjectSettings.get_global_class_list():
 		_classes[entry.class] = entry.path
 	_always = "%s %s %s %s" % [Engine.get_version_info().string, Engine.get_version_info().hash,
@@ -40,16 +43,11 @@ func key(data: Variant) -> String:
 
 
 func is_current(path: String, inputs: String) -> bool:
-	return _known.get(path) == [inputs, FileAccess.get_md5(path)]
+	return not fresh and _known.get(path) == [inputs, FileAccess.get_md5(path)]
 
 
 func remember(path: String, inputs: String, text: String) -> void:
 	_known[path] = [inputs, text.md5_text()]
-
-
-## Makes the next build ignore everything remembered.
-func clear() -> void:
-	_known.clear()
 
 
 ## Call this after writing a scene that others may use.
