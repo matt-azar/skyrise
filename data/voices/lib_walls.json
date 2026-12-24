@@ -1,0 +1,69 @@
+{
+ "lines": {
+  "cylinder_1": {
+   "voice": "af_kore",
+   "effect": "tape",
+   "speed": 0.84,
+   "text": "Nineteen eleven. Opening night. The architect has put in a very handsome front door, and asked me what sort of lock I should like. I said, a hinge."
+  },
+  "cylinder_2": {
+   "voice": "af_kore",
+   "effect": "tape",
+   "speed": 0.84,
+   "text": "Nineteen nineteen. The trustees again. They say that nobody comes after midnight. I sat up and counted. There was one. She had a coat over her nightdress, and she wanted a book about the sea. I do not know how one would put that in a table."
+  },
+  "cylinder_3": {
+   "voice": "af_kore",
+   "effect": "tape",
+   "speed": 0.84,
+   "text": "Nineteen twenty-four. People ask me what the library is for. It is for the evening when you find that you cannot go home yet. It need not be a good reason."
+  },
+  "cylinder_4": {
+   "voice": "af_kore",
+   "effect": "tape",
+   "speed": 0.84,
+   "text": "This is the last of the wax. I have left them the money on one condition. They are not to close. Not for snow, not for grief, not for me. Somebody will need it, and nobody can say when. If that is you, well. Sit down. You are not late."
+  },
+  "you_hello": {
+   "voice": "af_nicole",
+   "speed": 0.95,
+   "text": "Hello?"
+  },
+  "you_anybody": {
+   "voice": "af_nicole",
+   "speed": 0.95,
+   "text": "Is anybody there?"
+  },
+  "you_reading": {
+   "voice": "af_nicole",
+   "speed": 0.95,
+   "text": "What are you reading?"
+  },
+  "you_shh": {
+   "voice": "af_nicole",
+   "speed": 0.95,
+   "text": "Shh.",
+   "say": "Shush."
+  },
+  "they_hello": {
+   "voice": "af_kore",
+   "speed": 0.85,
+   "text": "Hello. Use the lamp, dear. It is what they are for."
+  },
+  "they_anybody": {
+   "voice": "af_kore",
+   "speed": 0.85,
+   "text": "Not just now. Do go on."
+  },
+  "they_reading": {
+   "voice": "af_kore",
+   "speed": 0.85,
+   "text": "The same as you. I am a few pages ahead."
+  },
+  "they_shh": {
+   "voice": "af_kore",
+   "speed": 0.85,
+   "text": "I beg your pardon."
+  }
+ }
+}

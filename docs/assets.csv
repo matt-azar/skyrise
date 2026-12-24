@@ -3517,3 +3517,25 @@ art/fonts/garamond*.ttf,"EB Garamond, one weight (tools/library/type.py)",https:
 art/fonts/symbols*.ttf,"Signs from Noto Sans Symbols and Noto Sans Math (tools/library/type.py)",https://fonts.google.com/noto/specimen/Noto+Sans+Symbols,The Noto Project Authors,SIL OFL 1.1
 art/fonts/hebrew.ttf,Hebrew letters from Frank Ruhl Libre (tools/library/type.py),https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
 data/grand_library/hyphens.txt,"Hyphenation patterns for American English, the TeX project",https://github.com/hyphenation/tex-hyphen,Gerard D.C. Kuiken,"Copying and distribution allowed in any medium, with or without modification"
+art/grand_library/walls/portrait.webp,"James McNeill Whistler, Arrangement in Flesh Colour and Black: Portrait of Théodore Duret, 1883, toned by tools/assets/lib_walls.py",https://www.metmuseum.org/art/collection/search/13211,"James McNeill Whistler, The Metropolitan Museum of Art",CC0
+art/grand_library/walls/city_1911.webp,"New York skyscrapers from the Hudson River, 1911, cropped and tinted by tools/assets/lib_walls.py",https://www.loc.gov/item/2002712873/,"Library of Congress, Prints and Photographs Division",Public domain (published before 1931; no known restrictions)
+art/grand_library/walls/paper.webp,Drawn by tools/assets/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/grand_library/walls/print.webp,Drawn by tools/assets/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/materials/lib_walls_paper.tres,Wallpaper of the study between the walls,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_bell.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_chain.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_cover.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_creak.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_drawer.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_gas_on.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_grit.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_knock.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_knock_hollow.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_plate.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_push.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_roll.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_settle.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_sip.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_springs.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_walls_shaft.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/voices/lib_walls/,"Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0), aged or turned to whispers by tools/audio/lib_walls.py",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
