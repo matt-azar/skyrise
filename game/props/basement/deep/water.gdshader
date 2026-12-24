@@ -8,7 +8,7 @@ uniform vec3 box_min;
 uniform vec3 box_max;
 uniform sampler2D stones : source_color, repeat_enable, filter_linear_mipmap;
 uniform float stone_scale = 0.5;
-uniform vec3 stone_tint = vec3(0.52, 0.44, 0.4);
+uniform vec3 stone_tint = vec3(0.56, 0.63, 0.7);
 uniform vec4 columns = vec4(0.0); // First column, then the steps to the next.
 uniform float column_radius = 0.0;
 uniform vec4 lamps[16]; // Place and strength.
@@ -19,7 +19,7 @@ uniform float now = 0.0;
 uniform vec4 boat; // Place and heading. The water inside the hull is left out.
 uniform float boat_there = 0.0;
 uniform float murk = 0.9; // How fast things vanish below, per meter.
-uniform vec3 murk_color = vec3(0.012, 0.018, 0.014);
+uniform vec3 murk_color = vec3(0.006, 0.010, 0.009);
 uniform float calm = 1.0;
 uniform vec2 drift = vec2(0.05, 0.02);
 // The chamber at the bottom has windows, and a block in the middle.
@@ -84,6 +84,7 @@ void fragment() {
 	vec3 reach = (mix(box_min, box_max, step(0.0, ray)) - world) / (ray + vec3(0.00001) * sign(ray + 0.000001));
 	float t = min(reach.x, min(reach.y, reach.z));
 	vec3 facing = t == reach.x ? vec3(-sign(ray.x), 0.0, 0.0) : (t == reach.y ? vec3(0.0, -1.0, 0.0) : vec3(0.0, 0.0, -sign(ray.z)));
+	vec3 tint = stone_tint;
 	if (column_radius > 0.0) {
 		vec2 flat_way = ray.xz;
 		float a = dot(flat_way, flat_way);
@@ -98,6 +99,7 @@ void fragment() {
 					t = hit;
 					vec2 out_way = (o + flat_way * hit) / column_radius;
 					facing = vec3(out_way.x, 0.0, out_way.y);
+					tint = vec3(0.7, 1.0, 1.35);
 				}
 			}
 		}
@@ -127,7 +129,7 @@ void fragment() {
 		glow = window_glow * smoothstep(1.85, 1.75, along) * smoothstep(0.15, 0.25, high) * smoothstep(3.75, 3.65, high);
 	}
 	vec2 on = abs(facing.y) > 0.5 ? at.xz : (abs(facing.x) > abs(facing.z) ? at.zy : at.xy);
-	vec3 seen = textureLod(stones, on * stone_scale, 1.5 + far * 0.06).rgb * stone_tint * lit(at, facing) + glow;
+	vec3 seen = textureLod(stones, on * stone_scale, 1.5 + far * 0.06).rgb * tint * lit(at, facing) + glow;
 	for (int i = 0; i < lamp_count; i++) {
 		vec3 to = lamps[i].xyz - world;
 		float s = dot(to, ray);
@@ -137,12 +139,12 @@ void fragment() {
 			seen += flame * lamps[i].w * (5.0 * exp(-d * 260.0) + 0.35 * exp(-d * 12.0));
 		}
 	}
-	float mirror = 0.06 + 0.94 * pow(1.0 - clamp(-dot(way, up), 0.0, 1.0), 3.6);
+	float mirror = 0.09 + 0.91 * pow(1.0 - clamp(-dot(way, up), 0.0, 1.0), 2.9);
 	// How much water lies between here and what is behind.
 	vec4 behind_view = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depths, SCREEN_UV).r, 1.0);
 	float thick = max(length(behind_view.xyz / behind_view.w) - length(VERTEX), 0.0);
 	float veil = 1.0 - exp(-thick * murk);
-	vec3 body = murk_color * (0.4 + lit(world, vec3(0.0, 1.0, 0.0)) * 3.0);
+	vec3 body = murk_color * (0.4 + lit(world, vec3(0.0, 1.0, 0.0)) * 1.4);
 	float solid = 1.0 - (1.0 - veil) * (1.0 - mirror);
 	solid *= smoothstep(0.0, 0.03, thick);
 	ALBEDO = (body * veil * (1.0 - mirror) + seen * mirror) / max(1.0 - (1.0 - veil) * (1.0 - mirror), 0.001);

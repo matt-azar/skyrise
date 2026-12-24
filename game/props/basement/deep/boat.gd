@@ -143,7 +143,7 @@ func _on_finished() -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null or not is_inside_tree():
 		return
-	player.collision_layer = 1
+	player.collision_layer = 4
 	player.collision_mask = 1
 	if FloorManager.containing(self) == null or FloorManager.containing(self).floor_root == null or not _waters.is_inside_tree():
 		return

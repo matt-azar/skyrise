@@ -21,8 +21,8 @@ import basement_deep_props as kit
 
 BED, SUMP, WET = .95, 2.0, -.35          # Canal bed, how far the sump lies lower, the water.
 HIGH = 4.45
-BRICK, VAULT, STONE, FLAGS, DRY, ROCK = "deep_brick", "deep_vault", "deep_ashlar", "deep_flags", "deep_dry", "basement_rock"
-FLAME = "#ffab58"
+BRICK, VAULT, STONE, FLAGS, DRY, ROCK = "deep_brick", "deep_vault", "deep_ashlar", "deep_flags", "deep_dry", "deep_rock"
+FLAME = "#ffcb94"
 rooms, walls, props, lights, wells, flights, rails = [], [], [], [], [], [], []
 lamps, waters, solids, circles = [], [], [], []
 
@@ -85,7 +85,7 @@ def barrel(id, axis, r, spring, rise, step=4.0, ribs=True, mat=VAULT, y=0, store
         put(f"{id}_{i + 1}", kind, r[0] + s_ if axis == "x" else (r[0] + r[2]) / 2, (r[1] + r[3]) / 2 if axis == "x" else r[1] + s_, 90 if axis == "x" else 0, y, storey)
 
 
-def lamp(id, x, z, yaw=None, y=1.95, e=.62, r=9, storey=1, kind=None, c=FLAME):
+def lamp(id, x, z, yaw=None, y=1.95, e=.8, r=9, storey=1, kind=None, c=FLAME):
     """An oil lamp on the wall, or hanging if it has no yaw, with its baked light."""
     if yaw is None:
         put(f"lamp_{id}", kind or "deep_lamp_hanging", x, z, 0, y, storey)
@@ -93,7 +93,7 @@ def lamp(id, x, z, yaw=None, y=1.95, e=.62, r=9, storey=1, kind=None, c=FLAME):
     else:
         put(f"lamp_{id}", kind or "deep_lamp_wall", x, z, yaw, y, storey)
         a = math.radians(yaw); lx, lz = x + math.sin(a) * .42, z + math.cos(a) * .42
-    lights.append(on(storey, Lt(f"light_{id}", lx, lz, y + .12, (.1, .1), e, r, c, panel=False))[0])
+    lights.append(on(storey, Lt(f"light_{id}", lx, lz, y + .12, (.1, .1), e * 1.15, r, c, panel=False))[0])
     lamps.append([rn(lx), rn(y + .1 + (0 if storey else -4)), rn(lz), rn(e)])
 
 
@@ -246,8 +246,8 @@ lamp("far_a", 36.4, -27.9, None, 2.4, .6); lamp("far_b", 43, -27.9, None, 2.4, .
 lamp("porch", -9.4, 18.24, 180, 1.95, .55, 7); lamp("lodge_a", -9.2, 22.6, None, 2.05, .6, 8); lamp("lodge_b", -2.6, 23, None, 2.05, .6, 8)
 lamp("boat_a", 5.6, 21.5, None, 2.5, .7); lamp("boat_b", 16, 21.5, None, 2.5, .7)
 lamp("lock_a", 28.84, 19.6, -90, 1.95, .7); lamp("incline", 47.84, 19.5, -90, .9, .5, 7)
-lamp("sump_a", 30, 33.84, 180, -.1, .7, 11); lamp("sump_b", 47.84, 28, -90, -.1, .7, 10); lamp("cove", 34.16, 20.5, 90, .2, .6, 8)
-lamp("lost_a", -38.2, 32.8, 180, 1.8, .55, 9, c="#ff9d4a"); lamp("lost_b", -26, 32.8, 180, 1.8, .55, 9, c="#ff9d4a")
+lamp("sump_a", 30, 33.84, 180, -.1, .7, 11); lamp("sump_b", 47.84, 28, -90, -.1, .7, 10); lamp("cove", 34.16, 20.5, 90, .2, .9, 8); lamp("sump_c", 27, 23.76, 0, .1, .8, 9); lamp("sump_d", 22.16, 28, 90, -.2, .7, 9)
+lamp("lost_a", -38.2, 32.8, 180, 1.8, .55, 9, c="#ffb877"); lamp("lost_c", -24.16, 23, -90, 1.6, .6, 9); lamp("lost_b", -26, 32.8, 180, 1.8, .7, 9, c="#ffb877")
 
 # ---- B9, the footings
 

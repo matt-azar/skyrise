@@ -1,7 +1,12 @@
 [gd_scene format=4]
 
-[ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/deep_wood_own.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/deep_wood_own.tres" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_0211d5f5ad"]
+resource_name = "#7d6a45 r0.38 m0.7"
+albedo_color = Color(0.49019608, 0.41568628, 0.27058825, 1)
+metallic = 0.7
+roughness = 0.38
 
 [sub_resource type="StandardMaterial3D" id="paint_dbf3978391"]
 resource_name = "#1a2430 r0.2"
@@ -26,7 +31,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
-"material": ExtResource("ext_2"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,
@@ -37,7 +42,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": ExtResource("ext_1"),
+"material": SubResource("paint_0211d5f5ad"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

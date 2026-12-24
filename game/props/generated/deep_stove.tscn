@@ -6,15 +6,15 @@
 [sub_resource type="BoxShape3D" id="box_3"]
 size = Vector3(0.6, 0.86, 0.6)
 
-[sub_resource type="StandardMaterial3D" id="paint_29adc515d1"]
-resource_name = "#1c1f20 r0.55 m0.6"
-albedo_color = Color(0.10980392, 0.12156863, 0.1254902, 1)
-metallic = 0.6
-roughness = 0.55
+[sub_resource type="StandardMaterial3D" id="paint_6bde1bd20c"]
+resource_name = "#2b3131 r0.5 m0.35"
+albedo_color = Color(0.16862746, 0.19215687, 0.19215687, 1)
+metallic = 0.35
+roughness = 0.5
 
 [sub_resource type="CylinderMesh" id="box_1"]
 lightmap_size_hint = Vector2i(6, 27)
-material = SubResource("paint_29adc515d1")
+material = SubResource("paint_6bde1bd20c")
 add_uv2 = true
 top_radius = 0.065
 bottom_radius = 0.065

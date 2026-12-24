@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="Material" path="res://art/materials/basement_rock.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/deep_rock.tres" id="ext_1"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(326, 314)

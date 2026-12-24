@@ -6,7 +6,7 @@
 
 [resource]
 resource_name = "deep_brick"
-albedo_color = Color(0.74, 0.62, 0.55, 1)
+albedo_color = Color(0.78, 0.86, 0.92, 1)
 albedo_texture = ExtResource("1")
 normal_enabled = true
 normal_scale = 1.2

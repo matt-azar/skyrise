@@ -4,7 +4,7 @@ extends Prop
 ## farthest. The best run is chalked on the slate behind the heap.
 
 const ID := &"deep_stone"
-const SPEED := 9.5
+const SPEED := 11.0
 
 var best := 0
 var _slate: Label3D
@@ -95,10 +95,11 @@ class Skipper extends Node3D:
 		if velocity.y < 0.0 and not is_nan(level) and next.y <= level and global_position.y > level - 0.05:
 			waters.ripple(Vector2(next.x, next.z), 1.1)
 			var flat := Vector2(velocity.x, velocity.z).length()
-			if flat > 2.4 and -velocity.y < flat * 0.62:
+			if flat > 2.4 and -velocity.y < flat * 0.75:
 				skips += 1
 				Sounds.play(waters, "deep_skip", waters.to_local(next), -6.0, 0.9 + skips * 0.05)
-				velocity = Vector3(velocity.x * 0.84, maxf(-velocity.y * 0.62, 1.0), velocity.z * 0.84)
+				var kept := 0.93 + velocity.y / flat * 0.3 # A steep stone loses more.
+				velocity = Vector3(velocity.x * kept, maxf(-velocity.y * 0.62, 1.0), velocity.z * kept)
 				next.y = level + 0.01
 			else:
 				Sounds.play(waters, "deep_plop", waters.to_local(next), -6.0)

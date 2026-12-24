@@ -4,9 +4,9 @@ basement_deep.py imports it and calls write()."""
 from basement_kit import *
 
 K = {}
-IRON, RUST, BRASS = "#1c1f20 r0.55 m0.6", "#3b2a22 r0.8 m0.3", "brass"
+IRON, RUST, BRASS = "#2b3131 r0.5 m0.35", "#4a352b r0.8 m0.2", "#7d6a45 r0.38 m0.7"
 WOOD, OLDWOOD = "deep_wood_own", "deep_wood"
-BRICK, VAULT, STONE, FLAGS, DRY, ROCK, PALE = "deep_brick", "deep_vault", "deep_ashlar", "deep_flags", "deep_dry", "basement_rock", "deep_dressed"
+BRICK, VAULT, STONE, FLAGS, DRY, ROCK, PALE = "deep_brick", "deep_vault", "deep_ashlar", "deep_flags", "deep_dry", "deep_rock", "deep_dressed"
 WATERLINE = "#20261f r0.35"
 
 
@@ -98,9 +98,9 @@ def scripted(name, script, boxes=None, **k): return add("deep_" + name, boxes, s
 
 # ---- Lamps
 add("deep_lamp_wall", [b(.09, .26, .02, 0, -.2, .01, IRON), tube([[0, -.06, .02], [0, -.1, .16], [0, -.02, .27]], .009, IRON, sides=6),
-    lathe([[0, 0], [.06, 0], [.075, .03], [.07, .07], [.03, .08]], 0, -.04, .28, "brass", 12), lathe([[.035, .04], [.052, .09], [.045, .16], [.03, .22]], 0, 0, .28, "#fff0d0 r0.1 a0.22", 12),
+    lathe([[0, 0], [.06, 0], [.075, .03], [.07, .07], [.03, .08]], 0, -.04, .28, BRASS, 12), lathe([[.035, .04], [.052, .09], [.045, .16], [.03, .22]], 0, 0, .28, "#fff0d0 r0.1 a0.22", 12),
     lathe([[0, .05], [.017, .08], [.012, .12], [0, .165]], 0, 0, .28, "#ffb75c r1 g5", 10), lathe([[0, .3], [.09, .27], [.1, .262]], 0, 0, .28, IRON, 12), tube([[0, .28, .28], [0, .3, .1], [0, .05, .02]], .006, IRON, sides=5)], merge=True)
-add("deep_lamp_hanging", [lathe([[0, -.09], [.09, -.09], [.11, -.05], [.1, 0], [.04, .012]], 0, 0, 0, "brass", 14), lathe([[.045, 0], [.07, .07], [.06, .16], [.04, .24]], 0, 0, 0, "#fff0d0 r0.1 a0.22", 14),
+add("deep_lamp_hanging", [lathe([[0, -.09], [.09, -.09], [.11, -.05], [.1, 0], [.04, .012]], 0, 0, 0, BRASS, 14), lathe([[.045, 0], [.07, .07], [.06, .16], [.04, .24]], 0, 0, 0, "#fff0d0 r0.1 a0.22", 14),
     lathe([[0, .02], [.022, .06], [.015, .11], [0, .17]], 0, 0, 0, "#ffb75c r1 g5", 10), lathe([[.02, .4], [.05, .34], [.2, .27], [.21, .262]], 0, 0, 0, IRON, 18),
     tube([[-.11, -.04, 0], [-.13, .15, 0], [-.05, .36, 0]], .006, IRON, sides=5), tube([[.11, -.04, 0], [.13, .15, 0], [.05, .36, 0]], .006, IRON, sides=5), cyl(.014, 4, 0, .4, 0, IRON)], merge=True)
 K["deep_lamp_hanging"]["boxes"][-1]["size"][1] = 1.35

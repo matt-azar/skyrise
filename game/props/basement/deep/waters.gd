@@ -14,7 +14,7 @@ const LOW := -2.35
 const SWIM := 1.25 # How deep a wader's feet go in deep water.
 const RIPPLES := 16
 const LAMPS := 16
-const FLAME := Color("ffab58")
+const FLAME := Color("ffcb94")
 const CLIMB := 0.45 # Seconds to get out.
 
 static var _data: Dictionary = {}
@@ -416,6 +416,5 @@ func _come_back() -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	var at := Vector3(_under.at[0], _under.at[1], _under.at[2])
 	_under = {}
-	# Only when this is where the game was left, not on a later visit by elevator.
-	if player != null and Vector2(player.global_position.x - at.x, player.global_position.z - at.z).length() < 0.6 and not game.elevator.passenger_in_cab():
+	if player != null and Vector2(player.global_position.x - at.x, player.global_position.z - at.z).length() < 0.6:
 		player.place(at + Vector3.UP * 0.02)

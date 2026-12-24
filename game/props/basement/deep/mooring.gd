@@ -17,7 +17,7 @@ func _ready() -> void:
 	var along := Vector3(-edge.z, 0, edge.x)
 	var post := edge * 0.62 + along * 1.25
 	if landing == "island":
-		post = edge * 0.3 + along * 0.2
+		post = along * 0.75
 	Blocks.add_box(self, "Post", Vector3(0.16, 1.5, 0.16), post + Vector3(0, 0.75, 0), "deep_wood_own")
 	cylinder(0.1, 0.04, post + Vector3(0, 1.52, 0), "#1c1f20 r0.5 m0.6")
 	var ring: Array[Vector3] = []

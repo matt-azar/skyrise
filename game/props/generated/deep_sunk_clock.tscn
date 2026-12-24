@@ -10,11 +10,11 @@ resource_name = "#1c1a18 r0.6"
 albedo_color = Color(0.10980392, 0.101960786, 0.09411765, 1)
 roughness = 0.6
 
-[sub_resource type="StandardMaterial3D" id="paint_29adc515d1"]
-resource_name = "#1c1f20 r0.55 m0.6"
-albedo_color = Color(0.10980392, 0.12156863, 0.1254902, 1)
-metallic = 0.6
-roughness = 0.55
+[sub_resource type="StandardMaterial3D" id="paint_6bde1bd20c"]
+resource_name = "#2b3131 r0.5 m0.35"
+albedo_color = Color(0.16862746, 0.19215687, 0.19215687, 1)
+metallic = 0.35
+roughness = 0.5
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(66, 70)
@@ -46,7 +46,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_29adc515d1"),
+"material": SubResource("paint_6bde1bd20c"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,

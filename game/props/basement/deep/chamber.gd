@@ -101,7 +101,7 @@ func _build_doorway() -> void:
 	_slab.sync_to_physics = false
 	_slab.position = Vector3(0, SLAB.y / 2.0, 1.16)
 	add_child(_slab)
-	Blocks.add_box(_slab, "Slab", SLAB, Vector3.ZERO, "deep_dressed")
+	Blocks.add_box(_slab, "Slab", SLAB, Vector3.ZERO, "#8f8a7c r0.62")
 	for i: int in YEARS.size():
 		_dates.append(words(YEARS[i], 0.17, Vector3(0, 0.78 - i * 0.27, SLAB.z / 2.0 + 0.004), Color("171512"), "serif_bold", _slab))
 	var push := handle("Push the stone", Vector3(1.2, 2.2, 0.1), Vector3(0, 0, SLAB.z / 2.0 + 0.05), _on_push, _slab)
@@ -268,7 +268,7 @@ func _show() -> void:
 	_slab.position.y = -SLAB.y / 2.0 - 0.02 if open else SLAB.y / 2.0
 	var waters := DeepWaters.of(self)
 	for i: int in YEARS.size():
-		_dates[i].modulate = Color("171512") if waters.done.has("stone:" + YEARS[i]) else Color(0.09, 0.08, 0.07, 0.10)
+		_dates[i].modulate = Color("171512") if waters.done.has("stone:" + YEARS[i]) else Color(0.09, 0.08, 0.07, 0.16)
 	_light()
 
 
