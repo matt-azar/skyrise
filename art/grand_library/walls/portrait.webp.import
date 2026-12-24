@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ofkdfdmti8f6"
-path="res://.godot/imported/portrait.webp-3763bc13b0962bd04b0b727a1f724c7b.ctex"
+path.s3tc="res://.godot/imported/portrait.webp-3763bc13b0962bd04b0b727a1f724c7b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/walls/portrait.webp"
-dest_files=["res://.godot/imported/portrait.webp-3763bc13b0962bd04b0b727a1f724c7b.ctex"]
+dest_files=["res://.godot/imported/portrait.webp-3763bc13b0962bd04b0b727a1f724c7b.s3tc.ctex"]
 
 [params]
 

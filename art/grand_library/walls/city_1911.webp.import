@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i67joc2igrka"
-path="res://.godot/imported/city_1911.webp-567de7077ca80226fb4169fe6cab6aa6.ctex"
+path.s3tc="res://.godot/imported/city_1911.webp-567de7077ca80226fb4169fe6cab6aa6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/walls/city_1911.webp"
-dest_files=["res://.godot/imported/city_1911.webp-567de7077ca80226fb4169fe6cab6aa6.ctex"]
+dest_files=["res://.godot/imported/city_1911.webp-567de7077ca80226fb4169fe6cab6aa6.s3tc.ctex"]
 
 [params]
 

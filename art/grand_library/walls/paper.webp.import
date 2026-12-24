@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjnjvusc1ct4c"
-path="res://.godot/imported/paper.webp-7cd4efeedb0e6823881c9986f1ac0378.ctex"
+path.s3tc="res://.godot/imported/paper.webp-7cd4efeedb0e6823881c9986f1ac0378.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/grand_library/walls/paper.webp"
-dest_files=["res://.godot/imported/paper.webp-7cd4efeedb0e6823881c9986f1ac0378.ctex"]
+dest_files=["res://.godot/imported/paper.webp-7cd4efeedb0e6823881c9986f1ac0378.s3tc.ctex"]
 
 [params]
 
