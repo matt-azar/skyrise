@@ -1801,3 +1801,6 @@ art/models/stone_fire_pit/,stone_fire_pit,https://polyhaven.com/a/stone_fire_pit
 art/models/rome_*/,"Veiled marble figures and a covered bier made by tools/rome/statues.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_*.ogg,"Thunder and fire made by tools/audio/rome.py",Made for Skyrise,Skyrise,Own work
 data/julius_caesar/play.json,"Julius Caesar, cut into scenes by tools/rome/play.py",https://www.gutenberg.org/ebooks/1522,William Shakespeare,Public domain
+art/models/rome_street_cat/,"A sleeping cat made by tools/rome/street_cat.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_street_*.ogg,"Sounds of the street in Rome made by tools/audio/rome_street.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_street/,"Lines from Julius Caesar and one of our own, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
