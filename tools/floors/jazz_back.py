@@ -292,7 +292,7 @@ def pinned(id, x, z, yaw, y, text):
 # Photographs, posters and sheet music, from the `gallery` area: id, picture, x, z, yaw, height of the middle.
 PICTURES = [
     ("wings", "wpa_vaudeville", 8.108, -0.35, 90, 1.72), ("tuba", "wpa_tuba", 8.108, -5.35, 90, 1.72), ("ten_acts", "wpa_ten_acts", 9.892, -2.45, -90, 1.9), ("dancers", "dancers", 8.108, -3.1, 90, 1.95),
-    ("midnight", "wpa_midnight", 14.0, 9.392, 180, 2.3), ("banjo", "wpa_banjo", 9.95, 9.392, 180, 2.5), ("apollo", "apollo", 18.2, 9.392, 180, 1.95), ("nicks", "nicks", 18.75, 9.392, 180, 2.0), ("ellington", "ellington", 19.3, 9.392, 180, 1.95),
+    ("midnight", "wpa_midnight", 14.0, 9.392, 180, 2.3), ("banjo", "wpa_quartet", 9.95, 9.392, 180, 2.5), ("apollo", "apollo", 18.2, 9.392, 180, 1.95), ("nicks", "nicks", 18.75, 9.392, 180, 2.0), ("ellington", "ellington", 19.3, 9.392, 180, 1.95),
     ("music_1", "music_dog", 15.2, 9.392, 180, 1.95), ("music_2", "music_dusting", 15.62, 9.392, 180, 1.98), ("music_3", "music_wabash", 16.02, 9.392, 180, 1.94), ("rest", "wpa_swing", 8.108, 7.9, 90, 2.25), ("catlett", "catlett", 19.842, 5.85, -90, 2.1), ("pettiford", "pettiford", 18.6, 1.408, 0, 2.05),
     ("vaughan", "vaughan", 14.108, 10.25, 90, 2.0), ("holiday_mister", "holiday_mister", 14.108, 13.4, 90, 1.95), ("horne", "horne", 14.108, 14.0, 90, 2.1), ("williams_home", "williams_home", 19.842, 13.75, -90, 1.7), ("street_singer", "street_singer", 19.842, 11.05, -90, 1.8), ("down_hearted", "music_down_hearted", 19.0, 9.608, 0, 1.75), ("babies", "music_babies", 15.45, 9.608, 0, 1.75), ("ball", "wpa_ball", 16.6, 14.842, 180, 1.95),
 ]

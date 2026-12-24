@@ -44,7 +44,7 @@ func _ready() -> void:
 	put(dial, _wheel)
 	for i: int in NUMBERS.size(): # Scratched into the paint, by people with one hand free.
 		var spot: Vector3 = [Vector3(-0.3, 1.86, 0), Vector3(0.28, 1.8, 0), Vector3(-0.32, 1.62, 0), Vector3(0.31, 1.55, 0), Vector3(-0.31, 1.2, 0), Vector3(0.3, 1.24, 0)][i]
-		var mark := words("%d  %s" % [i + 1, NUMBERS[i].name], [0.034, 0.03, 0.036, 0.031, 0.033, 0.04][i], spot + Vector3(0, 0, 0.012), Color("e9e2c8"), ["typed", "hand", "hand", "typed", "hand", "hand"][i])
+		var mark := words("%d  %s" % [i + 1, NUMBERS[i].name], [0.034, 0.03, 0.036, 0.031, 0.033, 0.04][i], spot + Vector3(0, 0, 0.019), Color("e9e2c8"), ["typed", "hand", "hand", "typed", "hand", "hand"][i])
 		mark.rotation.z = deg_to_rad([2.0, -5.0, -3.0, 4.0, 6.0, -4.0][i])
 		mark.visibility_range_end = 6.0
 	_line = loop("loop_phone_ringback", WHEEL, -10.0, 4.0)
