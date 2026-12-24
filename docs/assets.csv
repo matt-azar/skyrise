@@ -12,6 +12,7 @@ art/films/subway.jpg,Stills from Interior New York Subway (1905),https://archive
 art/films/subway.ogv,"Interior New York Subway (1905), silent, converted by tools/theater/films.py",https://archive.org/details/new-york-city-subway-ride,G. W. Bitzer,"Public domain in the US (published 1905, before 1931)"
 art/films/usher.jpg,Stills from The Fall of the House of Usher (1928),https://archive.org/details/Fall_of_the_House_of_Usher_1928_Watson,J. S. Watson and Melville Webber,"Public domain in the US (published 1928, before 1931)"
 art/films/usher.ogv,"The Fall of the House of Usher (1928), silent, converted by tools/theater/films.py",https://archive.org/details/Fall_of_the_House_of_Usher_1928_Watson,J. S. Watson and Melville Webber,"Public domain in the US (published 1928, before 1931)"
+art/fun_house/,"The Topsy-Turvy House's painted sea, rug, clock face and cut-paper portraits, drawn by tools/assets/pier_fun_house.py",Made for Skyrise,Skyrise,Own work
 art/materials/*.tres,Plain grey-box materials,Made for Skyrise,Skyrise,Own work
 art/models/ArmChair_01/,ArmChair_01,https://polyhaven.com/a/ArmChair_01,Kirill Sannikov,CC0
 art/models/CashRegister_01/,CashRegister_01,https://polyhaven.com/a/CashRegister_01,Joe Seabuhr,CC0
@@ -111,6 +112,7 @@ art/textures/ceiling/,OfficeCeiling001,https://ambientcg.com/view?id=OfficeCeili
 art/textures/fabric/,poly_wool_herringbone,https://polyhaven.com/a/poly_wool_herringbone,colormass and Rico Cilliers,CC0
 art/textures/marble_black/,Marble016,https://ambientcg.com/view?id=Marble016,Lennart Demes,CC0
 art/textures/metal/,Metal009,https://ambientcg.com/view?id=Metal009,Lennart Demes,CC0
+art/textures/pier_fun_house_*/,Wallpaper of the Topsy-Turvy House drawn by tools/assets/pier_fun_house.py,Made for Skyrise,Skyrise,Own work
 art/textures/plaster/,painted_plaster_wall,https://polyhaven.com/a/painted_plaster_wall,Amal Kumar,CC0
 art/textures/stone/,marble_01,https://polyhaven.com/a/marble_01,Rob Tuytel,CC0
 art/textures/stone_dark/,granite_tile_03,https://polyhaven.com/a/granite_tile_03,Charlotte Baglioni,CC0

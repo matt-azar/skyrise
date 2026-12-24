@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/pier/fun_house_lean.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/pier_beadboard/color.jpg" id="2"]
+
+[resource]
+resource_name = "pier_fun_house_lean_plaster"
+shader = ExtResource("1")
+shader_parameter/picture = ExtResource("2")
+shader_parameter/size = 0.5
+shader_parameter/tint = Color(0.86, 0.79, 0.66, 1)
