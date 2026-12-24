@@ -73,6 +73,22 @@
     { "name": "vesper_ivy", "level": 27, "at": [18.5, 1.67, 1.8], "yaw": 70, "pitch": -10 },
     { "name": "vesper_microfilm", "level": 27, "at": [8.7, 1.67, 14], "yaw": -30, "pitch": -8 },
     { "name": "vesper_workroom", "level": 27, "at": [-7, 1.67, 9.8], "yaw": 215, "pitch": -8 },
+    { "name": "greenhouse_arrival", "level": 58, "at": [0, 1.67, 1.6], "yaw": 180, "pitch": 6 },
+    { "name": "greenhouse_palm_house", "level": 58, "at": [5.6, 1.67, 14.0], "yaw": 28, "pitch": 8 },
+    { "name": "greenhouse_propagation", "level": 58, "at": [-8.8, 1.67, 4.2], "yaw": 75, "pitch": -6 },
+    { "name": "greenhouse_racks", "level": 58, "at": [-13.4, 1.67, -2.2], "yaw": 180, "pitch": -8 },
+    { "name": "greenhouse_fernery", "level": 58, "at": [8.8, 1.67, 4.4], "yaw": -80, "pitch": -5 },
+    { "name": "greenhouse_herbarium", "level": 58, "at": [-17.6, 1.67, -6.4], "yaw": -40, "pitch": -6 },
+    { "name": "greenhouse_desert", "level": 58, "at": [1.2, 1.67, -9.0], "yaw": -80, "pitch": -5 },
+    { "name": "greenhouse_canopy", "level": 59, "at": [-5.6, 1.67, 4.2], "yaw": 215, "pitch": -4 },
+    { "name": "greenhouse_canopy_down", "level": 59, "at": [-4.0, 1.67, 8.4], "yaw": -90, "pitch": -35 },
+    { "name": "greenhouse_tea", "level": 59, "at": [-9.2, 1.67, 4.6], "yaw": 60, "pitch": -5 },
+    { "name": "greenhouse_study", "level": 59, "at": [9.0, 1.67, 5.6], "yaw": -65, "pitch": -8 },
+    { "name": "greenhouse_crown", "level": 60, "at": [5.4, 1.67, 4.2], "yaw": 140, "pitch": -2 },
+    { "name": "greenhouse_moon", "level": 60, "at": [-8.3, 1.67, 4.6], "yaw": 90, "pitch": -3 },
+    { "name": "greenhouse_moon_inside", "level": 60, "at": [-12.4, 1.67, 2.6], "yaw": 130, "pitch": -6 },
+    { "name": "greenhouse_bells", "level": 60, "at": [-14, 1.67, 1.2], "yaw": 0, "pitch": 0 },
+    { "name": "greenhouse_vault", "level": 60, "at": [9.2, 1.67, 3.0], "yaw": -50, "pitch": -5 },
     { "name": "theater_foyer", "level": 10, "at": [0, 1.67, 2.0], "yaw": 180, "pitch": -2, "elevator_open": true },
     { "name": "theater_foyer_back", "level": 10, "at": [6.5, 1.67, 13.8], "yaw": 35, "pitch": 0 },
     { "name": "theater_concession", "level": 10, "at": [-2, 1.67, 10], "yaw": 70, "pitch": -4 },
@@ -118,6 +134,12 @@
     { "name": "museum_office_mobile", "at": [-0.3, 1.65, -9.6], "yaw": 22, "pitch": -8, "level": 7 }
   ],
   "routes": [
+    {
+      "name": "greenhouse",
+      "level": 58,
+      "seconds": 16,
+      "path": [[0, 1.67, 2.4, 180], [-9, 1.67, 4.6, 80], [0, 1.67, 2.4, 180], [9, 1.67, 4.6, -80], [0, 1.67, 2.4, 180], [0, 5.67, 2.4, 180], [5.5, 5.67, 13.8, 30], [0, 9.67, 2.4, 180], [-9, 9.67, 4.6, 80]]
+    },
     {
       "name": "food_court",
       "level": 3,
