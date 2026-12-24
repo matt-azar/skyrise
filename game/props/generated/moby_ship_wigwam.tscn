@@ -1,0 +1,56 @@
+[gd_scene format=3]
+; built from 9afb70a323b04f33903ef41da4780b47 as 04fb708e28de11145cebb4eb726b139b
+
+[ext_resource type="PackedScene" path="res://art/models/moby_ship/wigwam.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 2, 0.1)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.54, 0.44, 0.52)
+
+[node name="MobyShipWigwam" type="StaticBody3D" unique_id=517042347]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 0.3804, 1, 0.8157)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(0.98162717, 0, -0.190809, 0, 1, 0, 0.190809, 0, 0.98162717, -0.1717, 1, 0.8835)
+shape = SubResource("box_1")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(0.6819984, 0, -0.7313537, 0, 1, 0, 0.7313537, 0, 0.6819984, -0.6582, 1, 0.6138)
+shape = SubResource("box_1")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(0.121869326, 0, -0.99254614, 0, 1, 0, 0.99254614, 0, 0.121869326, -0.8933, 1, 0.1097)
+shape = SubResource("box_1")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(-0.48480955, 0, -0.8746197, 0, 1, 0, 0.8746197, 0, -0.48480955, -0.7872, 1, -0.4363)
+shape = SubResource("box_1")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(-0.90630776, 0, -0.42261833, 0, 1, 0, 0.42261833, 0, -0.90630776, -0.3804, 1, -0.8157)
+shape = SubResource("box_1")
+
+[node name="Box7Shape" type="CollisionShape3D" parent="." unique_id=877938739]
+transform = Transform3D(-0.98162717, 0, 0.19080895, 0, 1, 0, -0.19080895, 0, -0.98162717, 0.1717, 1, -0.8835)
+shape = SubResource("box_1")
+
+[node name="Box8Shape" type="CollisionShape3D" parent="." unique_id=917074132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.22, 0)
+shape = SubResource("box_2")
+
+[node name="Wigwam8" parent="." unique_id=1712457126 instance=ExtResource("ext_1")]
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.27, 0.46, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.6, 0.9, 0.6)
+prompt = "Sit down"

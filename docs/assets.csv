@@ -1846,3 +1846,5 @@ art/sounds/moby_works_vice.ogg,Made by tools/audio/moby_works.py,Made for Skyris
 art/sounds/moby_works_water.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
 art/sounds/moby_works_wedge.ogg,Made by tools/audio/moby_works.py,Made for Skyrise,Skyrise,Own work
 art/voices/moby_works/,"Lines from Moby-Dick (public domain), read by Kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moby_ship_*.ogg,"The Pequod at her wharf, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_ship_*.ogg,"Her timber, water, wind and wake, by tools/audio/moby_ship.py",Made for Skyrise,Skyrise,Own work

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq7j14jt02et4"
-path="res://.godot/imported/planks_normal.jpg-c0d455de9cd5d252496a1e7ca50e86a7.ctex"
+path.s3tc="res://.godot/imported/planks_normal.jpg-c0d455de9cd5d252496a1e7ca50e86a7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_ship/planks_normal.jpg"
-dest_files=["res://.godot/imported/planks_normal.jpg-c0d455de9cd5d252496a1e7ca50e86a7.ctex"]
+dest_files=["res://.godot/imported/planks_normal.jpg-c0d455de9cd5d252496a1e7ca50e86a7.s3tc.ctex"]
 
 [params]
 

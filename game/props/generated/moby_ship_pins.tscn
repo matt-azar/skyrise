@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2e1ff6312e62183520ed3f1f64ec10e0 as 8cc89f65142412043fd796dd97538518
+
+[ext_resource type="Script" path="res://game/props/moby/ship_pins.gd" id="ext_1"]
+
+[node name="MobyShipPins" type="StaticBody3D" unique_id=45578937]
+script = ExtResource("ext_1")

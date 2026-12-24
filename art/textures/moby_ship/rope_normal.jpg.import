@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxpdmf7vq8hc3"
-path="res://.godot/imported/rope_normal.jpg-4be640b93ee438ead3d856e94b49d64c.ctex"
+path.s3tc="res://.godot/imported/rope_normal.jpg-4be640b93ee438ead3d856e94b49d64c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/moby_ship/rope_normal.jpg"
-dest_files=["res://.godot/imported/rope_normal.jpg-4be640b93ee438ead3d856e94b49d64c.ctex"]
+dest_files=["res://.godot/imported/rope_normal.jpg-4be640b93ee438ead3d856e94b49d64c.s3tc.ctex"]
 
 [params]
 
