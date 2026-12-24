@@ -58,8 +58,6 @@ def loop_haunted_table_murmur():
     for k in range(34):
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(lines[k % len(lines)]), "-f", "f32le", "-ac", "1", "-ar", str(int(RATE * (0.92 + 0.05 * (k * 5 % 4)))), "-"], check=True, capture_output=True).stdout
         x = band(np.frombuffer(raw, np.float32).astype(float), 140, 1100 + 250 * (k % 3))
-        if k % 3 == 2:
-            x = x[::-1]
         i = int((k * 0.53 % 14.5) * RATE)
         x = x[: len(out) - i] * (0.3 + 0.12 * (k % 4))
         out[i:i + len(x)] += x
