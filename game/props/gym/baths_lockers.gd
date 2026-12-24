@@ -17,6 +17,8 @@ const PAINTS: Dictionary[String, String] = {
 @export var first := 1
 ## One letter for each door, the upper row first: White, Green, Yellow, Orange, Sky or Cobalt.
 @export var paint := "WWWWWWWW"
+## The numbers of the doors that stand open when the player first comes, such as "28 30".
+@export var ajar := ""
 
 var is_open: Array[bool] = []
 var solved: Array[bool] = []
@@ -52,7 +54,10 @@ func _ready() -> void:
 		_handles.append(handle("", Vector3(DOOR.x, DOOR.y, 0.05), Vector3.ZERO, _use.bind(i)))
 		if contents(i).has("combination"):
 			_add_dial(i)
-		_place(_angles[i], i)
+		is_open[i] = str(number(i)) in ajar.split(" ")
+		if is_open[i]:
+			_fill(i)
+		_place(SWING if is_open[i] else 0.0, i)
 		_show(i)
 
 

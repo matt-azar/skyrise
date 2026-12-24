@@ -66,7 +66,7 @@ func _plan() -> void:
 		while at < along.length():
 			var spot := path[i] + way * at + Vector2(-way.y, way.x) * side * 0.09
 			var turn := atan2(-way.x, -way.y) + side * -0.08
-			_spots.append(Transform3D(Basis(Vector3.UP, turn), Vector3(spot.x, 0.004, spot.y)))
+			_spots.append(Transform3D(Basis(Vector3.UP, turn), Vector3(spot.x, 0.006, spot.y)))
 			side = -side
 			at += STRIDE
 		left = at - along.length()

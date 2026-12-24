@@ -53,7 +53,7 @@ func _ready() -> void:
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.visibility_range_end = 0.0
 	if hot:
-		_steam = GymBaths.steam(self, _water.position + Vector3(0, 0.02, 0), Vector3(across.x * 0.86, 1.25, across.z * 0.86), 14, {"round_space": true, "strength": 0.2, "card": 1.15, "speed": 0.09})
+		_steam = GymBaths.steam(self, _water.position + Vector3(0, 0.02, 0), Vector3(across.x * 0.86, 1.25, across.z * 0.86), 16, {"round_space": true, "strength": 0.36, "card": 1.15, "speed": 0.09})
 		_rumble = loop("loop_gym_baths_jets", _water.position, -7.0, 16.0)
 		_add_button()
 	for i: int in 6 if hot else 2:

@@ -3,7 +3,9 @@
 Fronts face +Z. The plunges' numbers are also in game/props/gym/baths_plunge.gd and
 the sauna's in baths_sauna.gd.
 """
+
 from gym_kit import *
+
 
 ENAMEL, DARK = "#ebe7dc r0.45", "#26282a r0.6"
 GLAZE, SNOW, TILES = "gym_tile_green", "gym_deck_tile", "gym_tile"
@@ -271,7 +273,7 @@ def sauna():
             at = i * 0.16
             if y < at < y + h:
                 q.append(b(w, 0.005, 0.022, x, at, z, GROOVE) if across else b(0.022, 0.005, w, x, at, z, GROOVE))
-    boards(2 * X, H, 0, 0, -Z + 0.012, True)
+    boards(2 * X, H, 0, 0, -Z + 0.075, True)  # Clear of the window behind it
     boards(2 * Z, H, -X + 0.012, 0, 0, False)
     boards(2 * Z, H, X - 0.012, 0, 0, False)
     f = Z - 0.012
@@ -286,7 +288,7 @@ def sauna():
         q += [b(2 * X - 0.05, 0.07, 0.025, 0, y - 0.1, z0 + depth / 2 - 0.02, OAK), hit(2 * X, y, depth, 0, 0, z0)]
         q += [b(0.05, y - 0.03, 0.05, x, 0, z0 + depth / 2 - 0.06, OAK) for x in (-1.8, -0.6, 0.6, 1.8)]
     q += [b(0.46, 0.03, 1.1, -X + 0.27, 0.43, -0.1, OAK, r=0.01), hit(0.46, 0.46, 1.1, -X + 0.27, 0, -0.1)] + [b(0.4, 0.43, 0.05, -X + 0.27, 0, z, OAK) for z in (-0.6, 0.4)]
-    q += [b(2 * X - 0.3, 0.05, 0.02, 0, y, -Z + 0.05 + 0.03 * i, OAK, r=0.008, turn=[-12, 0, 0]) for i, y in enumerate((1.42, 1.28, 1.14))]
+    q += [b(2 * X - 0.3, 0.05, 0.02, 0, y, -Z + 0.12 + 0.03 * i, OAK, r=0.008, turn=[-12, 0, 0]) for i, y in enumerate((1.42, 1.28, 1.14))]
     q += [b(2 * X - 0.4, 0.012, 0.02, 0, 0.84, -Z + 0.62, "#ffb060 r0.4 g1.6")]  # A warm strip under the upper bench
     # The stove, its guard, and the bucket
     q += [b(0.5, 0.66, 0.5, 1.28, 0.06, 1.12, "#2c2e31 r0.45 m0.4", r=0.02), b(0.36, 0.2, 0.01, 1.28, 0.14, 0.868, DARK), s(0.52, 0.8, 0.52, 1.28, 0, 1.12, "none")]
@@ -355,6 +357,17 @@ def graphics():
     add("sweep", q)
     for name, long in (("a", 9.8), ("b", 5.9), ("c", 4.2), ("d", 3.4)):
         add("lines_" + name, [b(long, 0.2, 0.006, 0, 0.26 * (2 - i), 0.003, color) for i, color in enumerate((GREEN, YELLOW, SKY))])
+    # The same three on the floor, from the lobby's door to the plunge. Points are x, and meters north of z = 4.4.
+    q = []
+    for i, color in enumerate((SKY, YELLOW, GREEN)):
+        o = (i - 1) * 0.15
+        path = [[-8.1, 0.45 + o]] + [[-9.6 - (0.8 - o) * math.sin(math.radians(a)), 1.25 - (0.8 - o) * math.cos(math.radians(a))] for a in range(0, 91, 9)]
+        path += [[-10.4 + o, 9.8]] + [[-11.2 + (0.8 + o) * math.cos(math.radians(a)), 9.8 + (0.8 + o) * math.sin(math.radians(a))] for a in range(9, 82, 9)]
+        pts = band(path, 0.11)
+        low, high = min(p[1] for p in pts), max(p[1] for p in pts)
+        tall = high - low
+        q.append(prism([[p[0] + 10, p[1] - low] for p in pts], 0.003, 0, 0.0016 - tall / 2, 4.4 - (low + high) / 2, color, turn=[-90, 0, 0]))
+    add("floor_lines", q)
     q = [prism(arc(0, 0.3, 0.3, 0, 360, 36)[:-1], 0.006, 0, 0, 0.003, GREEN), b(0.3, 0.06, 0.004, -0.03, 0.27, 0.007, WHITE), prism([[0.0, 0.0], [0.17, 0.13], [0.0, 0.26], [0.0, 0.18], [0.06, 0.13], [0.0, 0.08]], 0.004, 0.0, 0.17, 0.007, WHITE)]
     add("arrow", q)
 
@@ -388,8 +401,8 @@ def paper(id, x, z, y, yaw, standing=True):
 
 
 bank_z = (9.16, 10.68, 12.2, 13.72)
-PROPS = [P(f"baths_lockers_{1 + 8 * i}", K + "lockers", -8.335, bank_z[i], -90, first=1 + 8 * i, paint=A[0][i] + A[1][i]) for i in range(4)]
-PROPS += [P(f"baths_lockers_{33 + 8 * i}", K + "lockers", -11.765, bank_z[3 - i], 90, first=33 + 8 * i, paint=C[0][i] + C[1][i]) for i in range(4)]
+PROPS = [P(f"baths_lockers_{1 + 8 * i}", K + "lockers", -8.335, bank_z[i], -90, first=1 + 8 * i, paint=A[0][i] + A[1][i], **({"ajar": "28"} if i == 3 else {})) for i in range(4)]
+PROPS += [P(f"baths_lockers_{33 + 8 * i}", K + "lockers", -11.765, bank_z[3 - i], 90, first=33 + 8 * i, paint=C[0][i] + C[1][i], **({"ajar": "64"} if i == 3 else {})) for i in range(4)]
 PROPS += [P(f"baths_lockers_{65 + 8 * i}", K + "lockers", -12.235, bank_z[i], -90, first=65 + 8 * i, paint=D[0][i] + D[1][i]) for i in range(4)]
 PROPS += [
     # Locker room
@@ -416,7 +429,7 @@ PROPS += [
     P("baths_shower_stalls", K + "shower_stalls", -18.125, 2.3, 180),
     *[P(f"baths_private_{i + 1}", K + "shower", -19.275 + 1.15 * i, 2.9, 180, private=True) for i in range(3)], *[P(f"baths_curtain_{i + 1}", K + "curtain", -19.275 + 1.15 * i, 1.75, 180, width=1.04, drawn=i == 1) for i in range(3)],
     P("baths_mirror", K + "mirror", -14.15, 2.9, 180, y=1.62), P("baths_sink_a", K + "sink", -14.75, 2.64, 180), P("baths_sink_b", K + "sink", -13.55, 2.64, 180), P("baths_soap", K + "soap", -14.15, 2.9, 180, y=1.0),
-    P("baths_footprints", K + "footprints", 0, 0),
+    P("baths_footprints", K + "footprints", 0, 0), P("baths_floor_lines", K + "floor_lines", -10, 0),
     # The way in
     P("baths_foot_bath", K + "foot_bath", -10.4, 1.3), P("baths_fountain", K + "fountain", -8.3, -0.6, -90), P("baths_towels_b", K + "towels", -12.02, 1.3, 90), paper("rules", -8.095, 1.2, 1.55, -90),
     P("baths_lines_c", K + "lines_c", -12.197, 0.7, 90, y=2.45),
@@ -425,7 +438,7 @@ PROPS += [
     P("baths_cold", K + "cold", -14.1, -12.2, hot=False, across=[3.0, 0, 2.1], middle=[0, 0, -1.47]), paper("cold", -12.5, -12.167, 0.8, 0),
     P("baths_sauna", K + "sauna", -10, -13.075), P("baths_sauna_door", K + "door", -11.0, -11.2, style="maple", width=0.85), paper("sauna", -10.35, -11.09, 1.55, 0),
     P("baths_steam_room", K + "steam_room", -18.075, -13.075), P("baths_steam_door", K + "door", -17.1, -11.2, style="glass", width=0.85),
-    sign("sauna", "Sauna", -10, -11.094, 2.72, 0, 0.42, ORANGE), sign("steam", "Steam", -18.2, -11.094, 2.72, 0, 0.42), sign("cold", "Cold  50°", -14.1, -14.844, 1.55, 0, 0.3, COBALT),
+    sign("sauna", "Sauna", -10, -11.094, 2.72, 0, 0.42, ORANGE), sign("steam", "Steam", -18.2, -11.094, 2.72, 0, 0.42, WHITE), sign("cold", "Cold  50°", -14.1, -14.844, 1.55, 0, 0.3, COBALT),
     sign("showers", "Showers", -17.6, -1.706, 2.62, 180, 0.42, GREEN), P("baths_arrow_showers", K + "arrow", -15.5, -1.703, 180, y=2.4),
     P("baths_table", K + "table", -18.9, -9.0, 90), P("baths_heat_lamp", K + "heat_lamp", -19.6, -9.6, 90),
     *[P(f"baths_lounger_{i + 1}", K + "lounger", -18.95, -6.6 + 1.3 * i, 90) for i in range(3)],
@@ -449,6 +462,6 @@ def V(name, x, z, yaw, pitch=-8, y=1.6, **more):
 
 VIEWS = [
     V("hall", -9.0, -2.0, 48, -12), V("hot", -11.6, -6.9, 78, -28, 2.3), V("steam_doors", -15.0, -8.9, 0, -4), V("cold", -14.1, -10.9, 0, -32, 2.6), V("sauna", -11.0, -11.6, -28, -10), V("steam", -17.1, -11.6, 32, -8),
-    V("showers", -13.2, -0.2, 78), V("mirror", -14.4, 0.6, 180), V("rest", -17.2, -10.4, 150, -14), V("ivy", -10.6, 8.2, 68, -30),
+    V("showers", -13.2, -0.2, 78), V("mirror", -14.4, 0.6, 180), V("rest", -17.2, -10.4, 150, -14), V("ivy", -10.0, 9.2, 72, -30),
     V("lockers", -10.2, 6.0, 172, -6), V("lockers_west", -13.6, 7.4, 172), V("grooming", -13.6, 7.6, 25), V("entry", -9.2, 4.6, 75), V("wash", -17.2, 8.4, 168), V("way", -10.4, 4.5, 0),
 ]
