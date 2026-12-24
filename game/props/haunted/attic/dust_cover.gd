@@ -31,14 +31,14 @@ var _clock := 0.0
 func _ready() -> void:
 	remember()
 	_size = Vector3(covers[0], covers[1], covers[2])
-	_sheet = part(HotelCovered.drape(_size, Blocks.material("dust_sheet")), Vector3.ZERO)
+	_sheet = part(HotelCovered.drape(_size, Blocks.material("#b3a994 r1")), Vector3.ZERO)
 	_handle = handle("Pull off the sheet", _size + Vector3(0.1, 0.05, 0.1), Vector3(0, _size.y / 2.0, 0), func(_by: Player) -> void: pull())
 	set_process(false)
 	if what == "nothing":
 		_shoulders()
 		HauntedHouse.behind_back(self, 21.0, Vector3(0, 1.2, 0), _wander)
 		return
-	_heap = part(HotelCovered.drape(Vector3(0.6, 0.12, 0.42), Blocks.material("dust_sheet"), 3), Vector3(falls_to[0], falls_to[1], falls_to[2]))
+	_heap = part(HotelCovered.drape(Vector3(0.6, 0.12, 0.42), Blocks.material("#b3a994 r1"), 3), Vector3(falls_to[0], falls_to[1], falls_to[2]))
 	_hidden = pivot(Vector3.ZERO)
 	for child: Node in get_children(): # The thing itself is in the prop's data.
 		if child is MeshInstance3D and child != _sheet and child != _heap or child.scene_file_path != "":
@@ -50,7 +50,7 @@ func _ready() -> void:
 
 ## A head and shoulders under the cloth.
 func _shoulders() -> void:
-	var head := HotelCovered.drape(Vector3(0.24, 0.3, 0.26), Blocks.material("dust_sheet"), 5)
+	var head := HotelCovered.drape(Vector3(0.24, 0.3, 0.26), Blocks.material("#b3a994 r1"), 5)
 	part(head, Vector3(0, _size.y - 0.06, 0), _sheet)
 
 

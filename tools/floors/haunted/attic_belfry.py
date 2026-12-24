@@ -178,8 +178,8 @@ PLACED = [
 ]
 GLOW = "#ffb469"
 LIGHTS = on(ATTIC,
-    Lt("attic_belfry_light_bells", -3.7, 11.6, 2.2, e=0.5, r=6.5, c=GLOW, panel=False), Lt("attic_belfry_light_vane", 3.2, 12.6, 2.2, e=0.45, r=6.0, c=GLOW, panel=False),
-    Lt("attic_belfry_light_door", 9.6, 10.4, 2.2, e=0.4, r=5.0, c=GLOW, panel=False), Lt("attic_belfry_light_west", -9.6, 10.6, 2.4, e=0.3, r=4.5, c=GLOW, panel=False),
+    Lt("attic_belfry_light_bells", -3.7, 11.6, 2.2, e=0.68, r=6.5, c=GLOW, panel=False), Lt("attic_belfry_light_vane", 3.2, 12.6, 2.2, e=0.61, r=6.0, c=GLOW, panel=False),
+    Lt("attic_belfry_light_door", 9.6, 10.4, 2.2, e=0.54, r=5.0, c=GLOW, panel=False), Lt("attic_belfry_light_west", -9.6, 10.6, 2.4, e=0.41, r=4.5, c=GLOW, panel=False),
 )
 VIEWS = [{"name": "haunted_attic_belfry_rose", "level": 68, "at": [-0.6, 1.65, 9.6], "yaw": 180, "pitch": 2},
     {"name": "haunted_attic_belfry_bells", "level": 68, "at": [-3.6, 1.65, 10.4], "yaw": 112, "pitch": 6},

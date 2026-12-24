@@ -7,7 +7,8 @@ extends HauntedAtticProp
 
 ## Just outside the glass, so that no sash bar is in the way.
 const EYE := Vector3(0, 1.75, 1.4)
-const LIMIT := Vector2(0.62, 0.32)
+const LOW := Vector2(-0.62, -0.62)
+const HIGH := Vector2(0.62, 0.32)
 
 @export var balloon_at: Array = [-26.0, 8.0, 150.0]
 
@@ -77,7 +78,7 @@ func _build_balloon() -> void:
 
 
 func _steer(by: Vector2) -> void:
-	aim = (aim + by).clamp(-LIMIT, LIMIT)
+	aim = (aim + by).clamp(LOW, HIGH)
 	_tube.basis = Basis(Vector3.UP, -aim.x) * Basis(Vector3.RIGHT, -aim.y)
 	if _station.in_use():
 		var way := Vector3(-sin(aim.x), tan(aim.y), cos(aim.x))

@@ -2,8 +2,8 @@ class_name HauntedMutoscope
 extends HauntedAtticProp
 ## An iron peep show. Hold the crank and the cards fall, eighteen to a scene.
 
-const EYE := Vector3(0, 1.36, 0.42)
-const FACE := Vector3(0, 1.34, 0.05)
+const EYE := Vector3(0, 1.36, 0.58)
+const FACE := Vector3(0, 1.34, 0.205)
 
 var turned := 0.0
 

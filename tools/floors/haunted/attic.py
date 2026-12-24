@@ -95,9 +95,9 @@ def moth_case():
 def mutoscope():
     out = [s(0.42, 0.06, 0.42, 0, 0, 0, IRON, r=0.02), lathe([[0.17, 0.06], [0.1, 0.12], [0.08, 0.3], [0.075, 0.7], [0.13, 0.82], [0.15, 0.86]], 0, 0, 0, IRON, solid=True)]
     out += [b(0.36, 0.3, 0.26, 0, 0.86, -0.02, IRON, r=0.03), cyl(0.46, 0.3, 0, 1.19, -0.05, IRON, turn=[0, 0, 90]), cyl(0.36, 0.33, 0, 1.24, -0.05, BRASS, turn=[0, 0, 90])]
-    out += [b(0.28, 0.2, 0.05, 0, 1.24, 0.02, "#0c0a0a r0.6"), b(0.3, 0.02, 0.12, 0, 1.43, 0.1, IRON, turn=[14, 0, 0])]
+    out += [b(0.28, 0.2, 0.05, 0, 1.24, 0.175, "#0c0a0a r0.6"), b(0.3, 0.02, 0.16, 0, 1.44, 0.24, IRON, turn=[14, 0, 0])]
     for x in (-0.13, 0.13):
-        out.append(b(0.02, 0.2, 0.13, x, 1.24, 0.1, IRON))
+        out.append(b(0.02, 0.2, 0.13, x, 1.24, 0.24, IRON))
     for i in range(8):
         a = math.tau * i / 8
         out.append(sph(0.02, 0.02, 0.02, 0.15 * math.cos(a), 0.99 + 0.09 * math.sin(a), 0.112, BRASS, sides=8))
@@ -178,7 +178,7 @@ def stack_front():
     gear(m, q, "ClassicNightstand_01", 1.4, 0, -0.1, 0.56, 0.7, 0.42, 175)
     gear(m, q, "ClassicNightstand_01", 1.42, 0.7, -0.08, 0.56, 0.7, 0.42, 12)
     gear(m, q, "wooden_table_02", 0.15, 1.09, 0, 1.14, 0.8, 0.7, 3)
-    gear(m, q, "SchoolChair_01", -1.45, 1.21, 0, 0.56, 1.0, 0.68, 200)
+    q += ladder_back(-1.45, 1.21, 0, 200) + [hit(0.46, 1.0, 0.46, -1.45, 1.21, 0)]
     gear(m, q, "GreenChair_01", 0.0, 1.89, 0, 0.7, 1.0, 0.7, -14, solid=False)
     gear(m, q, "wooden_crate_01", -0.95, 1.21, 0.05, 0.8, 0.34, 0.4, 30, 0.9, solid=False)
     gear(m, q, "wooden_bucket_01", 1.42, 1.4, -0.08, 0.3, 0.5, 0.3, 40, solid=False)
@@ -193,7 +193,7 @@ def stack_back():
     gear(m, q, "GothicCabinet_01", -0.95, 0, 0.0, 1.72, 2.36, 0.9, 0, 0.98)
     gear(m, q, "vintage_wooden_drawer_01", 0.85, 0, 0.0, 1.7, 1.09, 0.88, 0)
     gear(m, q, "ArmChair_01", 0.45, 1.09, 0.05, 0.84, 1.06, 0.8, 20)
-    gear(m, q, "SchoolChair_01", 1.3, 1.09, 0.05, 0.56, 1.0, 0.68, -20)
+    q += ladder_back(1.3, 1.09, 0.05, -20) + [hit(0.46, 1.0, 0.46, 1.3, 1.09, 0.05)]
     gear(m, q, "Ottoman_01", 0.45, 2.1, 0.02, 0.88, 0.6, 0.6, 10, solid=False)
     gear(m, q, "wooden_crate_01", -1.0, 2.33, 0.0, 0.8, 0.34, 0.4, 5, solid=False)
     return q, m
@@ -203,7 +203,7 @@ def side_stack():
     m, q = [], []
     gear(m, q, "wine_barrel_01", 0, 0, 0, 0.74, 0.87, 0.74, 20)
     gear(m, q, "wooden_crate_01", 0.03, 0.87, 0, 0.8, 0.34, 0.4, 35)
-    gear(m, q, "mantel_clock_01", 0.02, 1.2, 0, 0.3, 0.2, 0.1, 10, solid=False)
+    q += [bottle(0.05, 1.21, 0.02, 0.26, 0.05, "#3a5a4a r0.1 a0.6"), bottle(-0.12, 1.21, -0.03, 0.2, 0.04, "#5a3a1a r0.1 a0.75")]
     return q, m
 
 
@@ -211,7 +211,12 @@ def den():
     """Somebody small's den: a tent of blankets over two chairs, a cushion, and a biscuit tin."""
     out = []
     for i, (x, tilt, c) in enumerate(((-0.42, 28, "#5a3a44 r0.95"), (0.42, -28, "#3e4a5a r0.95"))):
-        out.append(b(0.03, 1.25, 1.2, x, 0.02, 0, c, turn=[0, 0, -tilt]))
+        out.append(b(0.016, 1.25, 1.2, x, 0.02, 0, c, r=0.007, turn=[0, 0, -tilt]))
+        for k in range(20): # A patchwork, sewn by somebody patient.
+            up, along = 0.13 + 0.25 * (k // 4), -0.45 + 0.3 * (k % 4)
+            lean = math.radians(tilt)
+            mid = 0.645 + (up - 0.625) * math.cos(lean) - 0.1
+            out.append(b(0.022, 0.2, 0.25, x + (up - 0.625) * math.sin(lean), mid, along, ("#6a4a3c r1", "#4a5a4c r1", "#7a6a48 r1", "#4a3850 r1", "#3c4c62 r1", "#6c3a3a r1")[(k * 5 + k // 4 + i) % 6], r=0.008, turn=[0, 0, -tilt]))
     out += [cyl(0.03, 1.4, 0, 1.13, 0, WOOD, turn=[90, 0, 0])]
     for z in (-0.6, 0.6):
         out.append(cyl(0.035, 1.16, 0, 0, z, WOOD))
@@ -342,10 +347,10 @@ PLACED = [
 ]
 GLOW = "#ffb469"
 LIGHTS = on(ATTIC,
-    Lt("attic_light_west", -6.6, 4.9, 2.1, e=0.55, r=6.5, c=GLOW, panel=False), Lt("attic_light_east", 5.2, 5.0, 2.1, e=0.55, r=6.5, c=GLOW, panel=False),
-    Lt("attic_light_maze", -8.9, 7.75, 2.1, e=0.4, r=4.5, c=GLOW, panel=False), Lt("attic_light_stairs", 10.9, -1.6, 2.2, e=0.45, r=5.5, c=GLOW, panel=False),
-    Lt("attic_light_bench", 4.0, 3.5, 1.95, e=0.35, r=4.0, c=GLOW, panel=False), Lt("attic_light_door", 0, 3.0, 2.6, e=0.3, r=5.0, c=GLOW, panel=False),
-    Lt("attic_light_bed", 11.5, 7.2, 1.1, e=0.25, r=3.5, c=GLOW, panel=False),
+    Lt("attic_light_west", -6.6, 4.9, 2.1, e=0.74, r=6.5, c=GLOW, panel=False), Lt("attic_light_east", 5.2, 5.0, 2.1, e=0.74, r=6.5, c=GLOW, panel=False),
+    Lt("attic_light_maze", -8.9, 7.75, 2.1, e=0.54, r=4.5, c=GLOW, panel=False), Lt("attic_light_stairs", 10.9, -1.6, 2.2, e=0.61, r=5.5, c=GLOW, panel=False),
+    Lt("attic_light_bench", 4.0, 3.5, 1.95, e=0.47, r=4.0, c=GLOW, panel=False), Lt("attic_light_door", 0, 3.0, 2.6, e=0.41, r=5.0, c=GLOW, panel=False),
+    Lt("attic_light_bed", 11.5, 7.2, 1.1, e=0.34, r=3.5, c=GLOW, panel=False),
 )
 
 

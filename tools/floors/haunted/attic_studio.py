@@ -47,7 +47,7 @@ def darkroom():
             out.append(b(0.045, 0.045, 0.002, x, 1.29, -0.205 + 0.02 * (i % 2), "#e0d2ae r0.9"))
     out += [b(0.24, 0.26, 0.02, 0.86, 1.25, -0.16, "#1c1714 r0.9")] # A slate for the count.
     # The red lamp on its bracket.
-    out += [b(0.15, 0.2, 0.13, 0, 2.0, -0.18, IRON, r=0.01), b(0.11, 0.13, 0.01, 0, 2.03, -0.112, "#ff2c14 r0.2 g3"), cyl(0.05, 0.08, 0, 2.2, -0.18, IRON)]
+    out += [b(0.15, 0.2, 0.13, 0, 2.0, -0.18, IRON, r=0.01), b(0.11, 0.13, 0.01, 0, 2.03, -0.112, "#8a0a04 r0.4 g0.3"), cyl(0.05, 0.08, 0, 2.2, -0.18, IRON)]
     out += [lathe([[0, 0], [0.08, 0], [0.1, 0.14], [0.104, 0.15], [0.09, 0.15], [0.07, 0.01], [0, 0.01]], 0.92, 0.89, 0.05, "haunted_silver"), cyl(0.09, 0.32, -0.95, 0.29, 0.0, "#3a3028 r0.6"), cyl(0.12, 0.24, -0.6, 0.29, 0.02, "#6a4a2a r0.7"), b(0.3, 0.2, 0.3, 0.6, 0.29, 0, "#4a3a2c r0.9")]
     return out
 
@@ -141,9 +141,15 @@ def desk():
 
 def moon():
     """A paper moon to sit in."""
-    outer = arc(0, 0.95, 0.9, 118, 390, 40)
-    inner = arc(0.26, 1.2, 0.66, 372, 136, 36)
-    out = [prism(outer + inner, 0.12, 0, 0, 0, "#d8cfae r0.8")]
+    r, q, dx, dy = 0.9, 0.7, 0.27, 0.27
+    far = math.hypot(dx, dy)
+    a = (far * far + r * r - q * q) / (2 * far) # Where the two circles cross.
+    way, half = math.atan2(dy, dx), math.acos(a / r)
+    back = math.atan2(r * math.sin(half), a - far)
+    points = [[r * math.cos(t), 0.95 + r * math.sin(t)] for t in (way + half + (math.tau - 2 * half) * i / 40 for i in range(41))]
+    points += [[dx + q * math.cos(t), 0.95 + dy + q * math.sin(t)] for t in (way - back - (math.tau - 2 * back) * i / 36 for i in range(1, 36))]
+    low = min(p[1] for p in points)
+    out = [prism([[x, y - low] for x, y in points], 0.12, 0, low, 0, "#d8cfae r0.8")]
     out += [cyl(0.1, 0.006, -0.46, 0.96, 0.064, "#3a3024 r0.9", turn=[90, 0, 0]), prism([[-0.16, 0], [0, 0.03], [0.02, 0.09], [-0.1, 0.05]], 0.008, -0.36, 0.66, 0.064, "#8a3a2c r0.9"), prism([[0, 0], [0.09, 0.03], [0.02, 0.2]], 0.05, -0.24, 0.82, 0.05, "#d0c6a2 r0.8")]
     out += [b(0.7, 0.05, 0.42, 0.1, 0.44, 0.16, WOOD, r=0.02), b(0.08, 0.44, 0.08, 0.38, 0, 0.3, WOOD), b(0.08, 0.44, 0.08, -0.18, 0, 0.3, WOOD), b(0.1, 1.9, 0.05, 0.1, 0, -0.12, WOOD), b(0.9, 0.05, 0.6, 0.1, 0, 0.05, WOOD)]
     for x, y in ((0.75, 1.75), (0.95, 1.35), (0.55, 2.05)): # Stars on wires.
@@ -158,7 +164,7 @@ def pedestal():
 
 
 def reflector():
-    return [cyl(0.03, 1.9, 0, 0, 0, WOOD), b(0.7, 0.05, 0.06, 0, 0, 0, WOOD), b(0.06, 0.05, 0.6, 0, 0, 0, WOOD), b(1.0, 1.1, 0.02, 0, 1.0, 0.06, "#e8e2d2 r0.95", turn=[-12, 0, 0]), hit(0.8, 1.9, 0.2, 0, 0, 0)] + [b(1.04, 0.03, 0.04, 0, y, z, WOOD) for y, z in ((0.99, 0.17), (2.05, -0.05))]
+    return [cyl(0.03, 1.05, 0, 0, 0, WOOD), b(0.7, 0.05, 0.06, 0, 0, 0, WOOD), b(0.06, 0.05, 0.6, 0, 0, 0, WOOD), b(1.0, 1.1, 0.02, 0, 1.0, 0.06, "#e8e2d2 r0.95", turn=[-12, 0, 0]), hit(0.8, 1.9, 0.2, 0, 0, 0)] + [b(1.04, 0.03, 0.04, 0, y, z, WOOD) for y, z in ((0.99, 0.17), (2.05, -0.05))]
 
 
 def shelf():
@@ -182,7 +188,7 @@ PROPS = {
     K + "pedestal": prop(pedestal()),
     K + "reflector": prop(reflector()),
     K + "shelf": prop(shelf()),
-    K + "chair": prop([hit(0.5, 0.46, 0.56, 0, 0, 0)], [model("dining_chair_02")], seats=[{"at": [0, 0.46, 0.04], "size": [0.5, 0.95, 0.56]}]),
+    K + "chair": prop(ladder_back() + [hit(0.46, 0.46, 0.44, 0, 0, 0)], seats=[{"at": [0, 0.46, 0.04], "size": [0.5, 0.95, 0.56]}]),
 }
 
 
@@ -224,9 +230,9 @@ PLACED = [
 ]
 GLOW = "#ffb469"
 LIGHTS = on(ATTIC,
-    Lt("attic_studio_light", -15.6, 8.2, 2.1, e=0.55, r=6.5, c=GLOW, panel=False), Lt("attic_studio_light_window", -18.2, 12.2, 2.15, e=0.4, r=5.0, c=GLOW, panel=False),
-    Lt("attic_studio_light_door", -13.6, 5.0, 2.5, e=0.35, r=4.5, c=GLOW, panel=False), Lt("attic_studio_light_red", -17.5, 2.3, 2.0, e=0.4, r=3.0, c="#ff4a30", panel=False),
-    Lt("attic_studio_light_desk", -18.9, 7.5, 1.1, e=0.2, r=2.6, c=GLOW, panel=False),
+    Lt("attic_studio_light", -15.6, 8.2, 2.1, e=0.74, r=6.5, c=GLOW, panel=False), Lt("attic_studio_light_window", -18.2, 12.2, 2.15, e=0.54, r=5.0, c=GLOW, panel=False),
+    Lt("attic_studio_light_door", -13.6, 5.0, 2.5, e=0.47, r=4.5, c=GLOW, panel=False), Lt("attic_studio_light_red", -17.5, 2.3, 2.0, e=0.54, r=3.0, c="#ff4a30", panel=False),
+    Lt("attic_studio_light_desk", -18.9, 7.5, 1.1, e=0.27, r=2.6, c=GLOW, panel=False),
 )
 VIEWS = [{"name": "haunted_attic_studio", "level": 68, "at": [-18.6, 1.65, 9.6], "yaw": -110, "pitch": -5},
     {"name": "haunted_attic_studio_door", "level": 68, "at": [-13.0, 1.65, 6.0], "yaw": 100, "pitch": -5},

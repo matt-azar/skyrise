@@ -3,7 +3,7 @@ extends HauntedAtticProp
 ## A pigeon loft. Scatter some grain and they come down for it, and one of them
 ## has a message that has been on its way since the 1920s.
 
-const NESTS: Array[Vector3] = [Vector3(-0.5, 1.12, 0.16), Vector3(0.04, 1.56, 0.16), Vector3(0.5, 1.12, 0.16), Vector3(-0.44, 1.99, 0.16)]
+const NESTS: Array[Vector3] = [Vector3(-0.5, 1.05, 0.14), Vector3(0.04, 1.49, 0.14), Vector3(0.5, 1.05, 0.14), Vector3(-0.44, 1.92, 0.14)]
 const FEED := 7.0
 
 var letters := 0

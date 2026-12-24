@@ -156,8 +156,8 @@ PLACED = [
 ]
 GLOW = "#ffb469"
 LIGHTS = on(ATTIC,
-    Lt("attic_theater_light", 15.9, 4.5, 2.1, e=0.5, r=6.0, c=GLOW, panel=False), Lt("attic_theater_light_desk", 13.3, 10.9, 2.0, e=0.35, r=4.5, c=GLOW, panel=False),
-    Lt("attic_theater_light_house", 16.6, 8.8, 2.7, e=0.25, r=4.5, c=GLOW, panel=False),
+    Lt("attic_theater_light", 15.9, 4.5, 2.1, e=0.68, r=6.0, c=GLOW, panel=False), Lt("attic_theater_light_desk", 13.3, 10.9, 2.0, e=0.47, r=4.5, c=GLOW, panel=False),
+    Lt("attic_theater_light_house", 16.6, 8.8, 2.7, e=0.34, r=4.5, c=GLOW, panel=False),
 )
 VIEWS = [{"name": "haunted_attic_theater", "level": 68, "at": [15.0, 1.65, 6.0], "yaw": -172, "pitch": -4},
     {"name": "haunted_attic_theater_north", "level": 68, "at": [15.4, 1.65, 6.4], "yaw": -14, "pitch": -4}]

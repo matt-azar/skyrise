@@ -35,7 +35,7 @@ func _ready() -> void:
 		var strap := part(Shapes.prism(_grown(arch, 0.008), 0.045, Blocks.material("haunted_wood")), Vector3(x, 0, 0.27), _lid)
 		strap.rotation.y = PI / 2.0
 	rounded(Vector3(0.11, 0.09, 0.02), 0.008, Vector3(0, 0.02, 0.545), "haunted_brass", _lid)
-	box(Vector3(0.9, 0.004, 0.5), Vector3(0, 0.002, 0.27), "haunted_paper_red", _lid)
+	box(Vector3(0.9, 0.004, 0.5), Vector3(0, -0.003, 0.27), "haunted_paper_red", _lid)
 	_inside = pivot(Vector3(0, 0.1, 0))
 	_fill()
 	_latch = handle("Open the trunk", Vector3(0.98, 0.3, 0.6), Vector3(0, 0.5, 0), func(_by: Player) -> void: set_open(not is_open))

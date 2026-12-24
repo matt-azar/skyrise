@@ -107,7 +107,7 @@ func _empty_frame() -> void:
 		sheet(Vector2(0.48, 0.36), paint(Color("241b14")), Vector3(0, 0.08, 0.004), _portrait)
 	else:
 		sheet(Vector2(0.48, 0.36), HauntedFilm.face(picture, 0.1), Vector3(0, 0.08, 0.004), _portrait)
-		words("A. Finch", 0.05, Vector3(0.12, -0.03, 0.006), Color("f4e6c8"), "script", _portrait)
+		words("A. Finch", 0.05, Vector3(0.13, -0.15, 0.006), Color("3a2a20"), "script", _portrait)
 
 
 func capture() -> Variant:

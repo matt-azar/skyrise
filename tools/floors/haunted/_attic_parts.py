@@ -37,7 +37,8 @@ def slope(side, line, a, c, ceiling, hole=None):
         at = min(max(a + (c - a) * i / n, a + 0.04), c - 0.04)
         off = 0.08
         put(at - 0.035, at + 0.035, high + ny * off - 0.06, 0.12, middle + nx * off, long, WOOD, False, turn)
-        put(at - 0.035, at + 0.035, 0, KNEE_HIGH + 0.02, knee + sign * 0.03, 0.06, WOOD)
+        if not hole or abs(at - hole[0]) > hole[1] / 2 + 0.03:
+            put(at - 0.035, at + 0.035, 0, KNEE_HIGH + 0.02, knee + sign * 0.03, 0.06, WOOD)
     put(a, c, KNEE_HIGH - 0.04, 0.09, knee + sign * 0.04, 0.09, WOOD)
     outline = [(-0.42, 0), (0, 0), (0, KNEE_HIGH), (RUN, ceiling), (-0.42, ceiling)]
     if sign < 0:
@@ -103,3 +104,27 @@ def rug(w, d, field, border="#3a1a20 r1", line="#a8885a r1"):
 
 def bottle(x, y, z, h=0.18, r=0.03, mat="#3a5a4a r0.1 a0.6"):
     return lathe([[0, 0], [r, 0], [r, h * 0.62], [r * 0.4, h * 0.78], [r * 0.38, h * 0.95], [r * 0.5, h * 0.96], [r * 0.5, h], [0, h]], x, y, z, mat, sides=12)
+
+
+def ladder_back(x=0, y=0, z=0, yaw=0, mat=WOOD):
+    """A plain ladder-back chair with a rush seat, facing +z before it is turned."""
+    a = math.radians(yaw)
+
+    def at(px, pz):
+        return x + px * math.cos(a) + pz * math.sin(a), z - px * math.sin(a) + pz * math.cos(a)
+
+    out = []
+    for px in (-0.19, 0.19):
+        fx, fz = at(px, 0.18)
+        out.append(cyl(0.034, 0.46, fx, y, fz, mat))
+        bottom, top = at(px, -0.18), at(px, -0.25)
+        out.append(tube([[bottom[0], y, bottom[1]], [bottom[0], y + 0.46, bottom[1]], [top[0], y + 1.02, top[1]]], 0.017, mat, sides=8))
+    for k, h in enumerate((0.6, 0.75, 0.9)):
+        sx, sz = at(0, -0.2 - 0.02 * k)
+        out.append(b(0.38, 0.07, 0.014, sx, y + h, sz, mat, r=0.005, turn=[0, yaw, 0]))
+    for h, px, pz, w, d in ((0.18, 0, 0.18, 0.38, 0.018), (0.24, -0.19, 0, 0.018, 0.36), (0.24, 0.19, 0, 0.018, 0.36), (0.2, 0, -0.18, 0.38, 0.018)):
+        sx, sz = at(px, pz)
+        out.append(b(w, 0.018, d, sx, y + h, sz, mat, turn=[0, yaw, 0]))
+    sx, sz = at(0, 0)
+    out.append(b(0.43, 0.03, 0.4, sx, y + 0.44, sz, "#a08a58 r1", r=0.012, turn=[0, yaw, 0]))
+    return out
