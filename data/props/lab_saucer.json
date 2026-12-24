@@ -1,0 +1,7 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "lab_saucer_craft": {"script": "res://game/props/secret_lab/saucer_craft.gd", "boxes": [
+    ]}
+  }
+}

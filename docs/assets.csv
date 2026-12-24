@@ -3505,3 +3505,22 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_answer.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_beam.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_beat.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_breath.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_bump.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_burst.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_chord.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_land.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_lift.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_melt.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_petal.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_press.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_seat.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_touch.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_beam.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_drive.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_hum.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_thread.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_wind.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
