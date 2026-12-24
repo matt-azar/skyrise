@@ -121,7 +121,7 @@ func _item(id: String, key: String, at: Vector3, inside: Node3D) -> void:
 func _paper(id: String, at: Vector3, inside: Node3D) -> void:
 	if _taken.has(id):
 		return
-	var paper := OfficePaper.new()
+	var paper := PrintedForm.new()
 	paper.name = "Paper"
 	paper.text = id
 	paper.position = at

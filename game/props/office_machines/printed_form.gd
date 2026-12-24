@@ -1,4 +1,4 @@
-class_name OfficePaper
+class_name PrintedForm
 extends Document
 ## A document that can also be taken along, such as to the copier.
 
