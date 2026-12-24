@@ -8,12 +8,14 @@ const TOP := 1.09
 const PLACE := Vector3(-0.35, TOP, 0.10) # Where the tumbler stands.
 const TALL := 0.135
 const MARKS := 6
+const LIP := 0.262 # How tall the bottles are.
 const SECONDS := 4.2 # To pour a glass full.
 const BOTTLES: Array[Dictionary] = [
-	{"name": "Rum", "color": "#7a3210 r0.1", "glass": "#3d2514 r0.2", "taste": "Rum. It goes down like a lit match."},
-	{"name": "Gin and molasses", "color": "#160c06 r0.1", "glass": "#2c3a2a r0.2", "taste": "Gin and molasses. “A sovereign cure for all colds and catarrhs whatsoever.” It looks like pitch, and it is trying."},
-	{"name": "Peppermint", "color": "#a9c4a0 r0.1", "glass": "#54585a r0.25", "taste": "Peppermint. Nobody at the bar says a word about it."},
+	{"name": "Rum", "color": "#7a3210 r0.1", "model": "rum", "taste": "Rum. It goes down like a lit match."},
+	{"name": "Gin and molasses", "color": "#160c06 r0.1", "model": "molasses", "taste": "Gin and molasses. “A sovereign cure for all colds and catarrhs whatsoever.” It looks like pitch, and it is trying."},
+	{"name": "Peppermint", "color": "#a9c4a0 r0.1", "model": "peppermint", "taste": "Peppermint. Nobody at the bar says a word about it."},
 ]
+const SPARE: Array[String] = ["gin", "gin", "gin", "porter", "porter", "porter", "brandy", "madeira"]
 
 var bottle := 0
 var level := 0.0 ## How high the glass is filled, from 0 to 1.
@@ -43,12 +45,10 @@ func _ready() -> void:
 	_stream.hide()
 	for i: int in BOTTLES.size():
 		var stands := pivot(_home(i))
-		part(HotelParts.shared("moby_inn_bar_bottle_%d" % i, func() -> Array:
-			var out: Array = [HotelParts.lathe([Vector2(0, 0), Vector2(0.042, 0), Vector2(0.045, 0.012), Vector2(0.043, 0.13), Vector2(0.016, 0.18), Vector2(0.0145, 0.245), Vector2(0.019, 0.247), Vector2(0.019, 0.262), Vector2(0, 0.262)] as Array[Vector2], 0, 0, 0, String(BOTTLES[i].glass))]
-			out.append(HotelParts.cylinder(0.093, 0.055, 0, 0.05, 0, "#cfc4a4 r0.9"))
-			return out), Vector3.ZERO, stands)
-		words(String(BOTTLES[i].name).to_upper().replace(" ", "\n"), 0.0095, Vector3(0, 0.078, 0.0475), Color("2a2018"), "serif_bold", stands)
+		part(MobyInnShelf.bottle(String(BOTTLES[i].model)), Vector3.ZERO, stands)
 		_bottles.append(stands)
+	for i: int in SPARE.size(): # Jonah's shelf
+		part(MobyInnShelf.bottle(SPARE[i]), Vector3(-1.72 + i * 0.13 + i / 3 * 0.09, 0.58, -0.42)).rotation.y = sin(i * 5.0) * 0.6 + PI
 	_pouring = loop("loop_pour", PLACE, -10.0, 8.0)
 	_station = station("Take a tumbler", "[A] [D]  Bottle      Hold [Space]  Pour      [F]  Drink", Vector3(0.75, 0.42, 0.55), Vector3(-0.22, TOP + 0.18, 0.05), Vector3(-0.28, 1.50, 0.72), Vector3(-0.25, 1.17, 0.02))
 	_station.field_of_view = 46.0
@@ -127,7 +127,7 @@ func _process(delta: float) -> void:
 	if runs:
 		level = minf(level + delta / SECONDS, 1.0)
 		_fill()
-		var lip := held.transform * Vector3(0, 0.262, 0)
+		var lip := held.transform * Vector3(0, LIP, 0)
 		var foot := PLACE.y + 0.012 + level * TALL * 0.92
 		_stream.position = Vector3(PLACE.x + 0.006, (lip.y + foot) / 2.0, PLACE.z)
 		_stream.scale.y = maxf(lip.y - foot, 0.01)
