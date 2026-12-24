@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/reststop/dish.gd" id="ext_1"]
+
+[node name="ReststopDish" type="StaticBody3D" unique_id=1913420864]
+script = ExtResource("ext_1")

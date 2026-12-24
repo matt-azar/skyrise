@@ -1522,3 +1522,8 @@ art/pictures/school/maps.webp,Drawn by tools/school/pictures.py with coasts from
 art/pictures/school/notices.webp,Drawn by tools/school/pictures.py,Made for Skyrise,Skyrise,Own work
 art/pictures/school/signs.webp,Drawn by tools/school/pictures.py,Made for Skyrise,Skyrise,Own work
 art/pictures/school/slides.webp,Drawn by tools/school/pictures.py,Made for Skyrise,Skyrise,Own work
+art/textures/reststop_asphalt/,Asphalt012,https://ambientcg.com/view?id=Asphalt012,Lennart Demes,CC0
+art/textures/reststop_concrete/,Concrete034,https://ambientcg.com/view?id=Concrete034,Lennart Demes,CC0
+art/textures/reststop_grass/,Ground037,https://ambientcg.com/view?id=Ground037,Lennart Demes,CC0
+art/textures/reststop/,Drawn by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*reststop_*.ogg,Made by tools/audio/reststop.py,Made for Skyrise,Skyrise,Own work
