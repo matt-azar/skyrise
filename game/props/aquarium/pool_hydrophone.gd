@@ -186,8 +186,8 @@ func _build_desk() -> void:
 	for i: int in 3:
 		var a := TAU * i / 3.0
 		tube([Vector3(0, 0.004, 0), Vector3(sin(a) * 0.1, 0.012, cos(a) * 0.1)], 0.007, "aq_brass", spin)
-	lathe([Vector2(0, 0.022), Vector2(0.02, 0.02), Vector2(0.026, 0.008), Vector2(0.026, -0.015)], Vector3.ZERO, "aq_brass", spin)
-	lathe([Vector2(0, 0.05), Vector2(0.009, 0.048), Vector2(0.011, 0.03), Vector2(0.007, 0.012), Vector2(0.007, 0.0)], Vector3(0, 0.012, 0.105), "#15171a r0.3", spin)
+	lathe([Vector2(0.026, -0.015), Vector2(0.026, 0.008), Vector2(0.02, 0.02), Vector2(0, 0.022)], Vector3.ZERO, "aq_brass", spin)
+	lathe([Vector2(0.007, 0.0), Vector2(0.007, 0.012), Vector2(0.011, 0.03), Vector2(0.009, 0.048), Vector2(0, 0.05)], Vector3(0, 0.012, 0.105), "#15171a r0.3", spin)
 	_wheel = spin
 	_wheel.rotation.x = 0.0
 	# The band dial, with its skirt of marks.
@@ -195,7 +195,7 @@ func _build_desk() -> void:
 	_dial.rotation.x = 0.12
 	var knob := pivot(Vector3.ZERO, _dial)
 	lathe([Vector2(0.078, 0), Vector2(0.076, 0.008), Vector2(0.056, 0.013), Vector2(0.055, 0.014)], Vector3.ZERO, "aq_brass", knob)
-	lathe([Vector2(0, 0.05), Vector2(0.046, 0.05), Vector2(0.051, 0.045), Vector2(0.053, 0.012)], Vector3.ZERO, "#15171a r0.34", knob)
+	lathe([Vector2(0.053, 0.012), Vector2(0.051, 0.045), Vector2(0.046, 0.05), Vector2(0, 0.05)], Vector3.ZERO, "#15171a r0.34", knob)
 	for i: int in 24:
 		var a := TAU * i / 24.0
 		var ridge := box(Vector3(0.006, 0.03, 0.005), Vector3(sin(a) * 0.052, 0.03, cos(a) * 0.052), "#15171a r0.34", knob)
@@ -203,7 +203,7 @@ func _build_desk() -> void:
 	box(Vector3(0.004, 0.002, 0.03), Vector3(0, 0.051, -0.03), "#f0e8d0 r0.4", knob)
 	_dial = knob
 	_loud = pivot(Vector3(0.27, 0.8, 0.26))
-	lathe([Vector2(0, 0.032), Vector2(0.021, 0.032), Vector2(0.024, 0.028), Vector2(0.026, 0.0)], Vector3.ZERO, "#15171a r0.34", _loud)
+	lathe([Vector2(0.026, 0.0), Vector2(0.024, 0.028), Vector2(0.021, 0.032), Vector2(0, 0.032)], Vector3.ZERO, "#15171a r0.34", _loud)
 	box(Vector3(0.003, 0.002, 0.016), Vector3(0, 0.033, -0.013), "#f0e8d0 r0.4", _loud)
 	for spot: Array in [["MICROPHONES", -0.54, 0.385], ["BAND", 0.0, 0.35], ["VOLUME", 0.27, 0.32]]:
 		var label := words(spot[0], 0.018, Vector3(spot[1], 0.7925, spot[2]), Color("d9d2b8"), "sign")
@@ -221,8 +221,8 @@ func _build_phones() -> void:
 	for side: float in [-1.0, 1.0]:
 		var cup := pivot(Vector3(0, -0.095, side * 0.078), _phones)
 		cup.rotation.x = side * PI / 2.0
-		lathe([Vector2(0, 0.02), Vector2(0.024, 0.02), Vector2(0.036, 0.012), Vector2(0.038, 0.0)], Vector3.ZERO, "#15171a r0.3", cup)
-		lathe([Vector2(0.038, 0.0), Vector2(0.045, -0.006), Vector2(0.043, -0.02), Vector2(0.03, -0.025), Vector2(0.018, -0.016), Vector2(0, -0.016)], Vector3.ZERO, "leather", cup)
+		lathe([Vector2(0.038, 0.0), Vector2(0.036, 0.012), Vector2(0.024, 0.02), Vector2(0, 0.02)], Vector3.ZERO, "#15171a r0.3", cup)
+		lathe([Vector2(0, -0.016), Vector2(0.018, -0.016), Vector2(0.03, -0.025), Vector2(0.043, -0.02), Vector2(0.045, -0.006), Vector2(0.038, 0.0)], Vector3.ZERO, "leather", cup)
 		cylinder(0.009, 0.004, Vector3(0, 0.021, 0), "aq_brass", cup)
 	handle("Put on the headphones", Vector3(0.14, 0.28, 0.26), Vector3(-0.92, 1.02, 0.0), func(player: Player) -> void:
 		_station.use(player)

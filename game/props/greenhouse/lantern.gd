@@ -26,10 +26,10 @@ static func _body() -> ArrayMesh:
 		return Ironwork.kept(KEY)
 	var iron := Ironwork.IRON
 	var pieces: Array[Array] = [
-		[Ironwork.spun([Vector2(0, 0), Vector2(0.012, 0), Vector2(0.02, -0.03), Vector2(0.03, -0.05), Vector2(0.05, -0.06), Vector2(0.055, -0.075),
-				Vector2(RADIUS + 0.03, -0.12), Vector2(RADIUS + 0.03, -0.13), Vector2(0, -0.125)], Ironwork.COPPER, 6), Vector3.ZERO],
-		[Ironwork.spun([Vector2(0, -0.135 - TALL), Vector2(RADIUS + 0.02, -0.135 - TALL), Vector2(RADIUS + 0.02, -0.15 - TALL), Vector2(0.05, -0.175 - TALL),
-				Vector2(0.014, -0.19 - TALL), Vector2(0.018, -0.205 - TALL), Vector2(0, -0.225 - TALL)], iron, 6), Vector3.ZERO],
+		[Ironwork.spun([Vector2(0, -0.125), Vector2(RADIUS + 0.03, -0.13), Vector2(RADIUS + 0.03, -0.12), Vector2(0.055, -0.075), Vector2(0.05, -0.06),
+				Vector2(0.03, -0.05), Vector2(0.02, -0.03), Vector2(0.012, 0), Vector2(0, 0)], Ironwork.COPPER, 6), Vector3.ZERO],
+		[Ironwork.spun([Vector2(0, -0.225 - TALL), Vector2(0.018, -0.205 - TALL), Vector2(0.014, -0.19 - TALL), Vector2(0.05, -0.175 - TALL),
+				Vector2(RADIUS + 0.02, -0.15 - TALL), Vector2(RADIUS + 0.02, -0.135 - TALL), Vector2(0, -0.135 - TALL)], iron, 6), Vector3.ZERO],
 		[Shapes.sphere(Vector3(0.075, 0.13, 0.075), Blocks.material("#ffd9a0 g3.2"), 12), Vector3(0, -0.13 - TALL * 0.52, 0)],
 		[Ironwork.spun([Vector2(0.03, -0.135 - TALL), Vector2(0.03, -0.1 - TALL), Vector2(0, -0.1 - TALL)], Ironwork.BRASS, 12), Vector3.ZERO],
 	]

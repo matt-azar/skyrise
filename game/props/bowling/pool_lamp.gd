@@ -24,8 +24,8 @@ func _ready() -> void:
 	_body = pivot(Vector3(0, ceiling, 0))
 	var rim := -drop
 	var bar := rim + 0.36
-	lathe([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.075, -0.012), Vector2(0.05, -0.03), Vector2(0, -0.034)], Vector3(0.42, 0, 0), "#b08a3c r0.28 m1", _body)
-	lathe([Vector2(0, 0), Vector2(0.075, 0), Vector2(0.075, -0.012), Vector2(0.05, -0.03), Vector2(0, -0.034)], Vector3(-0.42, 0, 0), "#b08a3c r0.28 m1", _body)
+	lathe([Vector2(0, -0.034), Vector2(0.05, -0.03), Vector2(0.075, -0.012), Vector2(0.075, 0), Vector2(0, 0)], Vector3(0.42, 0, 0), "#b08a3c r0.28 m1", _body)
+	lathe([Vector2(0, -0.034), Vector2(0.05, -0.03), Vector2(0.075, -0.012), Vector2(0.075, 0), Vector2(0, 0)], Vector3(-0.42, 0, 0), "#b08a3c r0.28 m1", _body)
 	for x: float in [-0.42, 0.42]:
 		tube([Vector3(x, -0.02, 0), Vector3(x, bar, 0)], 0.007, "#b08a3c r0.28 m1", _body)
 		ball(0.017, Vector3(x, bar, 0), "#b08a3c r0.28 m1", _body)
@@ -35,10 +35,10 @@ func _ready() -> void:
 	for i: int in 3:
 		var at := Vector3((i - 1) * SHADES, rim, 0)
 		cylinder(0.006, 0.14, at + Vector3.UP * 0.29, "#b08a3c r0.28 m1", _body)
-		lathe([Vector2(0.026, 0.23), Vector2(0.03, 0.2), Vector2(0.045, 0.19)], at, "#b08a3c r0.28 m1", _body)
+		lathe([Vector2(0.045, 0.19), Vector2(0.03, 0.2), Vector2(0.026, 0.23)], at, "#b08a3c r0.28 m1", _body)
 		lathe([Vector2(0.2, 0.0), Vector2(0.2, 0.006), Vector2(0.17, 0.055), Vector2(0.11, 0.115), Vector2(0.055, 0.165), Vector2(0.043, 0.195), Vector2(0, 0.2)],
 				at, "#d4622a r0.3" if i == 1 else "#1d6b6e r0.3", _body)
-		lathe([Vector2(0.201, 0.012), Vector2(0.204, 0.006), Vector2(0.201, 0), Vector2(0.196, 0.002)], at, "#b08a3c r0.28 m1", _body)
+		lathe([Vector2(0.196, 0.002), Vector2(0.201, 0), Vector2(0.204, 0.006), Vector2(0.201, 0.012)], at, "#b08a3c r0.28 m1", _body)
 		_linings.append(lathe([Vector2(0, 0.188), Vector2(0.04, 0.186), Vector2(0.053, 0.158), Vector2(0.108, 0.108), Vector2(0.168, 0.049), Vector2(0.197, 0.001)], at, "#efe2c6 r0.5", _body))
 		_bulbs.append(ball(0.034, at + Vector3.UP * 0.095, "#fff1d8 r0.4", _body))
 	for x: float in [-0.62, 0.62]:

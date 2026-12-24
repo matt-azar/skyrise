@@ -18,7 +18,7 @@ func _ready() -> void:
 		var leaf := rounded(Vector3(0.62, 1.32, 0.05), 0.02, Vector3(0, 0.96, 0), "#6d726e r0.5 m0.5", blade)
 		leaf.rotation.y = 0.55
 	for i: int in 5: # A guard.
-		lathe([Vector2(0.35 * (i + 1) - 0.008, 0.0), Vector2(0.35 * (i + 1), 0.01), Vector2(0.35 * (i + 1) + 0.008, 0.0)], Vector3(0, 2.1, 0.42), "#2a2c2b r0.6 m0.5").rotation.x = PI / 2.0
+		lathe([Vector2(0.35 * (i + 1) + 0.008, 0.0), Vector2(0.35 * (i + 1), 0.01), Vector2(0.35 * (i + 1) - 0.008, 0.0)], Vector3(0, 2.1, 0.42), "#2a2c2b r0.6 m0.5").rotation.x = PI / 2.0
 	for i: int in 4:
 		var bar := box(Vector3(3.6, 0.03, 0.02), Vector3(0, 2.1, 0.42), "#2a2c2b r0.6 m0.5")
 		bar.rotation.z = PI * i / 4.0

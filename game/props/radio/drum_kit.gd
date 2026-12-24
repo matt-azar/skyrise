@@ -198,7 +198,7 @@ func _make_cymbal(id: String) -> void:
 	full = [Vector2(0, 0.024), Vector2(radius * 0.24, 0.005), Vector2(radius, -0.0145), Vector2(radius, -0.012), Vector2(radius * 0.6, 0.002), Vector2(radius * 0.24, 0.008), Vector2(radius * 0.18, 0.02), Vector2(0, 0.028)]
 	lathe(full, Vector3.ZERO, "#c89a48 r0.28 m0.85", disc)
 	for ring: float in [0.45, 0.62, 0.8]: # Lathe marks.
-		lathe([Vector2(radius * ring - 0.001, 0.0), Vector2(radius * ring, 0.0012), Vector2(radius * ring + 0.001, 0.0)], Vector3(0, lerpf(0.0068, -0.0055, (ring - 0.24) / 0.76) - 0.0002, 0), "#8a6428 r0.4 m0.8", disc)
+		lathe([Vector2(radius * ring + 0.001, 0.0), Vector2(radius * ring, 0.0012), Vector2(radius * ring - 0.001, 0.0)], Vector3(0, lerpf(0.0068, -0.0055, (ring - 0.24) / 0.76) - 0.0002, 0), "#8a6428 r0.4 m0.8", disc)
 	cylinder(0.009, 0.02, Vector3(0, 0.036, 0), "#2a2320 r0.9", disc)
 	_discs[id] = disc
 	if id == "hat":

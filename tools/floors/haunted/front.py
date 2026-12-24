@@ -179,7 +179,7 @@ def sign():
 def lantern():
     """The porch lantern, on a chain. Its glow is baked."""
     parts = [tube([[0, 0.27, 0], [0, 0.62, 0]], 0.006, IRON), lathe([[0, 0], [0.1, 0], [0.1, 0.012], [0.03, 0.03], [0, 0.03]], 0, -0.03, 0, IRON, sides=6),
-             lathe([[0, 0.12], [0.02, 0.1], [0.035, 0.07], [0.12, 0], [0, 0]], 0, 0.2, 0, IRON, sides=6)]
+             lathe([[0, 0], [0.12, 0], [0.035, 0.07], [0.02, 0.1], [0, 0.12]], 0, 0.2, 0, IRON, sides=6)]
     parts += [tube([[math.cos(k * math.pi / 3) * 0.085, 0, math.sin(k * math.pi / 3) * 0.085], [math.cos(k * math.pi / 3) * 0.1, 0.2, math.sin(k * math.pi / 3) * 0.1]], 0.005, IRON, sides=5) for k in range(6)]
     parts.append(lathe([[0.075, 0], [0.09, 0.19]], 0, 0.005, 0, "#ffd9a0 r0.3 g0.5 a0.3", sides=6))
     return parts

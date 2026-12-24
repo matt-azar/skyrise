@@ -13,7 +13,7 @@ func _ready() -> void:
 	_cord = pivot(Vector3(0, 0, 0.05))
 	part(HotelParts.shared("bell_cord", func() -> Array:
 		return [HotelParts.cylinder(0.016, LONG, 0, -LONG, 0, "hotel_velvet_red"),
-				HotelParts.lathe([Vector2(0.004, 0.09), Vector2(0.02, 0.075), Vector2(0.014, 0.05), Vector2(0.026, 0.0), Vector2(0, 0)], 0, -LONG - 0.07, 0, "hotel_gold")]),
+				HotelParts.lathe([Vector2(0, 0), Vector2(0.026, 0.0), Vector2(0.014, 0.05), Vector2(0.02, 0.075), Vector2(0.004, 0.09)], 0, -LONG - 0.07, 0, "hotel_gold")]),
 			Vector3.ZERO, _cord)
 	handle("Ring for the maid", Vector3(0.16, 0.6, 0.12), Vector3(0, -LONG + 0.18, 0.06), _on_pulled)
 

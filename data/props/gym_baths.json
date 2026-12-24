@@ -422,7 +422,7 @@
       {"size": [0.1, 0.1, 0.1], "at": [0.4, 0.6, 0.1], "material": "#f4f2ec r0.9", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
       {"size": [0.02, 0.05, 0.12], "at": [0.45, 0.66, 0.1], "material": "chrome", "solid": false},
       {"size": [0.4, 0.4, 0.4], "at": [0, 0, 0.14], "material": "#f2f0ea r0.15", "solid": false, "shape": "lathe", "points": [[0, 0], [0.11, 0], [0.1, 0.12], [0.13, 0.25], [0.19, 0.36], [0.2, 0.4], [0.15, 0.4], [0.12, 0.28], [0.05, 0.2], [0, 0.19]]},
-      {"size": [0.41, 0.025, 0.41], "at": [0, 0.4, 0.14], "material": "#1d1f24 r0.3", "solid": false, "shape": "lathe", "points": [[0.13, 0], [0.13, 0.02], [0.2, 0.025], [0.205, 0.012], [0.2, 0]]}
+      {"size": [0.41, 0.025, 0.41], "at": [0, 0.4, 0.14], "material": "#1d1f24 r0.3", "solid": false, "shape": "lathe", "points": [[0.2, 0], [0.205, 0.012], [0.2, 0.025], [0.13, 0.02], [0.13, 0]]}
     ]},
     "gym_baths_door": {"script": "res://game/props/gym/baths_door.gd", "boxes": [
     ]},

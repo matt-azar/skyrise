@@ -108,7 +108,7 @@ func _ready() -> void:
 		rounded(Vector3(0.043, 0.032, 0.026), 0.005, Vector3.ZERO, ["#d8d2c0 r0.35", "#d8d2c0 r0.35", "#8c2a20 r0.35", "#d8d2c0 r0.35"][i], key)
 		_keys.append(key)
 	_knob = pivot(Vector3(0.17, -0.185, 0.008), face)
-	var dial := lathe([Vector2(0, 0.022), Vector2(0.02, 0.022), Vector2(0.024, 0.017), Vector2(0.026, 0)], Vector3.ZERO, "#17191b r0.35", _knob)
+	var dial := lathe([Vector2(0.026, 0), Vector2(0.024, 0.017), Vector2(0.02, 0.022), Vector2(0, 0.022)], Vector3.ZERO, "#17191b r0.35", _knob)
 	dial.rotation.x = PI / 2.0
 	box(Vector3(0.003, 0.02, 0.002), Vector3(0, 0.012, 0.022), "#e9e1c8 r0.5", _knob)
 	words("3 3/4        7 1/2", 0.013, Vector3(0.17, -0.145, 0.0078), Color("2a2c2c"), "sign", face)

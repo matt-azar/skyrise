@@ -15,11 +15,11 @@ var _mallet: Node3D
 
 func _ready() -> void:
 	_plate = pivot(Vector3(0, TOP, 0))
-	var face := lathe([Vector2(0, 0.03), Vector2(0.07, 0.028), Vector2(0.09, 0.012), Vector2(0.2, 0.014), Vector2(0.36, 0.006), Vector2(0.4, 0), Vector2(SIZE, -0.05), Vector2(SIZE - 0.006, -0.05), Vector2(0.39, -0.004), Vector2(0, 0.006)],
+	var face := lathe([Vector2(0, 0.006), Vector2(0.39, -0.004), Vector2(SIZE - 0.006, -0.05), Vector2(SIZE, -0.05), Vector2(0.4, 0), Vector2(0.36, 0.006), Vector2(0.2, 0.014), Vector2(0.09, 0.012), Vector2(0.07, 0.028), Vector2(0, 0.03)],
 			Vector3(0, -0.6, 0), "#a9b0b8 r0.36 m1", _plate)
 	face.rotation.x = PI / 2.0
 	for i: int in 3: # Rings from the hammering.
-		var ring_mesh := lathe([Vector2(0.15 + i * 0.075, 0.0), Vector2(0.153 + i * 0.075, 0.0015), Vector2(0.156 + i * 0.075, 0.0)], Vector3(0, -0.6, 0.0135 - i * 0.0025), "#7f8790 r0.4 m1", _plate)
+		var ring_mesh := lathe([Vector2(0.156 + i * 0.075, 0.0), Vector2(0.153 + i * 0.075, 0.0015), Vector2(0.15 + i * 0.075, 0.0)], Vector3(0, -0.6, 0.0135 - i * 0.0025), "#7f8790 r0.4 m1", _plate)
 		ring_mesh.rotation.x = PI / 2.0
 	for side: float in [-1.0, 1.0]:
 		tube([Vector3(side * 0.24, 0, -0.02), Vector3(side * 0.2, -0.26, -0.03)], 0.004, "#e4572e r0.8", _plate)

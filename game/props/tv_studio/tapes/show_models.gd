@@ -77,7 +77,7 @@ func _build(i: int, mover: Node3D, stand: Node3D) -> void:
 			lathe([Vector2(0.041, 0.055), Vector2(0.0375, 0.095), Vector2(0.0385, 0.095), Vector2(0.042, 0.055)], Vector3(0, 0.05, 0), "#c9652a r0.6", stand)
 			cylinder(0.022, 0.03, Vector3(0, 0.215, 0), "#ffd9a0 g3", mover)
 			box(Vector3(0.018, 0.018, 0.05), Vector3(0, 0.215, 0.02), "#ffd9a0 g3", mover)
-			lathe([Vector2(0, 0.03), Vector2(0.036, 0)], Vector3(0, 0.25, 0), "#14213d r0.4", stand)
+			lathe([Vector2(0.036, 0), Vector2(0, 0.03)], Vector3(0, 0.25, 0), "#14213d r0.4", stand)
 		1:
 			var wheel := pivot(Vector3(0, 0.15, 0), mover)
 			for k: int in 12:
