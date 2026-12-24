@@ -22,8 +22,8 @@ const DANCING := Rect2(-3.1, 7.7, 5.6, 4.4)
 var is_open := false
 var gel := 0
 var iris := 3.6
-var pan := 1.28
-var tilt := 0.13
+var pan := 1.292
+var tilt := 0.055
 ## What it last got an answer from: "microphone", "floor", "ball" or "".
 var answered := ""
 
@@ -101,8 +101,7 @@ func _on_pressed(event: InputEvent) -> void:
 		var by := (event as InputEventMouseMotion).screen_relative * MOUSE * Settings.mouse_sensitivity
 		_swing(Vector2(-by.x, by.y))
 	elif event.is_action_pressed(&"interact") or (event is InputEventMouseButton and event.is_pressed() and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT):
-		if _station.is_held():
-			open_shutter(not is_open)
+		open_shutter(not is_open)
 	elif event.is_action_pressed(&"extra"):
 		gel = (gel + 1) % GELS.size()
 		sound("jazz_hall_gel", TRUNNION, -8.0)

@@ -156,7 +156,7 @@ PROPS["jazz_hall_north"] = prop([
     *[north.box(a, c, 1.05, 4.36, 0.008, PAPER_WALL) for a, c in spans(-19.85, 7.9, [KITCHEN, FOYER])], *[north.box(a, c, y, 4.36, 0.008, PAPER_WALL) for (a, c), y in ((KITCHEN, 2.1), (FOYER, 2.5))],
     *north.wainscot(spans(-19.85, 7.9, [KITCHEN, FOYER])), *north.cove(-19.85, 2.85),
     *[q for u in NORTH_PILASTERS for q in north.pilaster(u)],
-    *[q for u, w in ((-17.9, 1.9), (-12.35, 1.7), (-6.85, 1.7), (-4.25, 1.7), (-1.65, 1.7), (0.92, 1.7)) for q in north.mirror(u, w)],
+    *[q for u, w in ((-17.9, 1.9), (-12.35, 1.7), (-6.47, 1.25), (-4.25, 1.7), (-1.65, 1.7), (0.92, 1.7)) for q in north.mirror(u, w)],
     # Stepped heads over the way in from the foyer and the kitchen door.
     *[q for mid, wide, top in ((-9.5, 1.92, 2.5), (-15.2, 1.24, 2.1)) for k in range(3) for q in
       (north.box(mid - wide / 2 + k * 0.17, mid + wide / 2 - k * 0.17, top + k * 0.12, top + 0.1 + k * 0.12, 0.09 - k * 0.022, LACQUER), north.box(mid - wide / 2 + k * 0.17, mid + wide / 2 - k * 0.17, top + 0.1 + k * 0.12, top + 0.12 + k * 0.12, 0.1 - k * 0.022, COPPER))],
@@ -279,7 +279,7 @@ PROPS["jazz_hall_floor"] = {**prop(floor), "lods": False}
 PROPS["jazz_hall_ball"] = prop([], script=H + "ball")
 PROPS["jazz_hall_ball_switch"] = prop([b(0.13, 0.17, 0.012, 0, 0, 0.006, BRASS_PAINT, r=0.004), b(0.1, 0.1, 0.004, 0, 0.05, 0.013, BLACK)], script=H + "ball_switch")
 PROPS["jazz_hall_lesson"] = prop([lathe([[0, 0], [0.2, 0], [0.21, 0.015], [0.19, 0.03], [0.05, 0.05], [0.02, 0.08], [0.018, 0.82], [0, 0.82]], 0, 0, 0, BRASS_PAINT, sides=20), b(0.48, 0.7, 0.03, 0, 0.82, 0, LACQUER), *[b(w, 0.02, 0.045, 0, y, 0, COPPER_PAINT) for w, y in ((0.5, 0.81), (0.5, 1.52), (0.36, 1.555), (0.2, 1.59))],
-                                  *fan(0, 1.6, 0, 0.12, COPPER_PAINT, 7, 0.02), hit(0.4, 1.6, 0.2, 0, 0, 0)], script=H + "dance")
+                                  *fan(0, 1.6, 0, 0.12, COPPER_PAINT, 7, 0.02), hit(0.4, 1.6, 0.1, 0, 0, 0)], script=H + "dance")
 
 # --- The follow spot's perch, with its ladder to the east
 
@@ -344,9 +344,9 @@ def place():
             props.append(P(f"hall_chair_{n}_{k + 1}", "jazz_hall_chair", cx, cz, round(look + (7 if (n + k) % 2 else -9))))
     for n, x in BOOTHS.items():
         props.append(P(f"hall_table_{n}", "jazz_hall_table", x, BOOTH_Z - 0.08, turns[n], y=TIER_TOP, number=n))
-    props += [P("hall_ball", "jazz_hall_ball", *DOME, y=5.12), P("hall_ball_switch", "jazz_hall_ball_switch", -2.95 + 0.42, NORTH + 0.004, y=1.28),
+    props += [P("hall_ball", "jazz_hall_ball", *DOME, y=5.12), P("hall_ball_switch", "jazz_hall_ball_switch", -2.65, NORTH + 0.004, y=1.28),
               P("hall_lesson", "jazz_hall_lesson", -3.75, 7.2, -90, middle=[-0.3 + 3.75, 9.9 - 7.2]),
-              P("hall_spot", "jazz_hall_perch", -12.02, 6.32), P("hall_stand", "jazz_hall_stand", -7.55, 6.2), P("hall_exchange", "jazz_hall_exchange", -8.15 + 0.62, NORTH + 0.004, y=1.2),
+              P("hall_spot", "jazz_hall_perch", -12.02, 6.32), P("hall_stand", "jazz_hall_stand", -7.55, 6.2), P("hall_exchange", "jazz_hall_exchange", -7.56, NORTH + 0.004, y=1.2),
               P("hall_tray", "jazz_hall_tray", -5.55, 6.12, -4), P("hall_glove", "jazz_hall_glove", -1.62, 11.62, 25, y=0.014),
               paper("hall_seating", -7.72, 6.18, 0, 1.022, "jazz_hall/seating"), paper("hall_book", -7.36, 6.18, 0, 1.022, "jazz_hall/book")]
     for n, a, r, kind in ((3, 4, 0.27, "menu"), (7, 4, 0.27, "dance_card"), (5, 4, 0.27, "menu"), (9, 4, 0.27, "menu"), (12, 4, 0.27, "menu")): # On a table, clear of its telephone.

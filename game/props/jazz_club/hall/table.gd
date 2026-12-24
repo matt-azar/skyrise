@@ -72,7 +72,7 @@ func _ready() -> void:
 	_phone.transform = PHONE
 	add_child(_phone)
 	BarMesh.once("jazz_hall_phone", _phone, _make_phone)
-	part(BarMesh.shared("jazz_hall_dial", func() -> Mesh: return LullHallPrint.sheet("dial", Vector2(0.088, 0.088), [Transform3D.IDENTITY], true)), Vector3(0, 0.0635, 0.0665), _phone).rotation.x = deg_to_rad(-48)
+	part(BarMesh.shared("jazz_hall_dial", func() -> Mesh: return LullHallPrint.sheet("dial", Vector2(0.088, 0.088), [Transform3D.IDENTITY], true)), Vector3(0, 0.0665, 0.0685), _phone).rotation.x = deg_to_rad(-48)
 	_handset = pivot(REST, _phone)
 	BarMesh.once("jazz_hall_handset", _handset, _make_handset)
 	_jewel = part(BarMesh.shared("jazz_hall_jewel", func() -> Mesh: return Shapes.sphere(Vector3.ONE * 0.026, Blocks.material(JEWEL_OFF), 10)), Vector3(0, 0.2, 0), _phone)
@@ -200,7 +200,8 @@ func _hang_up() -> void:
 	is_lifted = false
 	_call += 1
 	_dial_wait = 0.0
-	_voice.quiet()
+	if get_tree().get_first_node_in_group(&"player") != null: # Not while the game is closing.
+		_voice.quiet()
 	_cord.visible = false
 	if _calling != null:
 		_calling.hush()

@@ -206,3 +206,31 @@ func test_jazz_hall_small_things() -> void:
 		if String(node.get_parent().name).begins_with("Hall"):
 			seats += 1
 	equal(seats, 28, "seats in the hall")
+
+
+## The whole hall is seen at once, so its share of triangles and lamps is kept small.
+func test_jazz_hall_is_cheap_to_draw() -> void:
+	await _enter("HallFloor")
+	var count := 0
+	var lamps := 0
+	var each: Dictionary[String, int] = {}
+	for prop: Node in game.floors.floor_root.get_node(^"Generated/Props").get_children():
+		if not String(prop.name).begins_with("Hall"):
+			continue
+		var before := count
+		for node: Node in prop.find_children("*", "", true, false):
+			if node is Light3D:
+				lamps += 1
+			var shown := node as MeshInstance3D
+			if shown == null or shown.mesh == null:
+				continue
+			for i: int in shown.mesh.get_surface_count():
+				var arrays := shown.mesh.surface_get_arrays(i)
+				var corners: int = (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() if arrays[Mesh.ARRAY_INDEX] == null else (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size()
+				@warning_ignore("integer_division")
+				count += corners / 3
+		var kind := String(prop.name).rstrip("0123456789_")
+		each[kind] = int(each.get(kind, 0)) + count - before
+	check(count < 200000, "%d triangles: %s" % [count, each])
+	check(lamps <= 3, "%d live lamps" % lamps)
+	print("hall triangles ", count, " ", each)

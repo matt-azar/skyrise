@@ -25,13 +25,13 @@ const DANCES: Array[Dictionary] = [
 ]
 const KEYS: Array[StringName] = [&"forward", &"left", &"right", &"back"]
 const LETTERS: Array[String] = ["W", "A", "D", "S"]
-const PLACES: Array[Vector2] = [Vector2(0, -0.36), Vector2(-0.4, 0), Vector2(0.4, 0), Vector2(0, 0.34)]
+const PLACES: Array[Vector2] = [Vector2(0, -0.5), Vector2(-0.52, 0), Vector2(0.52, 0), Vector2(0, 0.46)]
 const HINT := "[1]  The foxtrot      [2]  The Lindy hop      [Esc]  Sit this one out"
 const DANCING := "[W] [A] [S] [D]  Step as the prints light up      [Esc]  Thank them and leave"
 const EYE := 1.62
 const COUNT_IN := 4
 const EARLY := 0.2 # Seconds either side of the beat that count as on it.
-const PRINT_OFF := "#7a4a30 r0.5"
+const PRINT_OFF := "#d8a878 r0.5 g0.35"
 
 ## The middle of the dance floor, from the sign, on the plan.
 @export var middle: Array = [3.45, 2.7]
@@ -62,7 +62,7 @@ func _ready() -> void:
 	remember()
 	for id: String in ["dancing", "calisthenics"]:
 		_signs.append(part(LullHallPrint.sheet(id, Vector2(0.44, 0.66)), Vector3(0, 1.17, 0.0165)))
-	_station = station("Learn to dance", HINT, Vector3(0.46, 0.9, 0.12), Vector3(0, 1.1, 0.03), Vector3(0, 1.45, 0.95), Vector3(0, 1.15, 0))
+	_station = station("Learn to dance", HINT, Vector3(0.46, 0.9, 0.14), Vector3(0, 1.1, 0.06), Vector3(0, 1.45, 0.95), Vector3(0, 1.15, 0))
 	_station.began.connect(_offer)
 	_station.finished.connect(_leave)
 	_station.pressed.connect(_on_pressed)
@@ -74,8 +74,9 @@ func _ready() -> void:
 		var foot := pivot(Vector3(PLACES[i].x, 0, PLACES[i].y), _pad)
 		var pair := part(BarMesh.shared("jazz_hall_soles", _make_soles), Vector3.ZERO, foot)
 		pair.visibility_range_end = 0.0
+		pair.scale = Vector3(1.5, 1, 1.5)
 		_soles.append(pair)
-		var letter := words(LETTERS[i], 0.13, Vector3(PLACES[i].x + (0.2 if i in [0, 3] else signf(PLACES[i].x) * 0.2), 0.004, PLACES[i].y), Color("ffe2b0"), "deco", _pad)
+		var letter := words(LETTERS[i], 0.17, Vector3(PLACES[i].x + (0.26 if i in [0, 3] else signf(PLACES[i].x) * 0.26), 0.004, PLACES[i].y), Color("ffe2b0"), "deco", _pad)
 		letter.rotation.x = -PI / 2.0
 		_labels.append(letter)
 	_on_raided(false)
@@ -227,7 +228,7 @@ func _light_prints() -> void:
 	var near := clampf(1.0 - (_step_beat(steps_done) - _beat) / 1.2, 0.0, 1.0)
 	for i: int in 4:
 		var stage := roundi(near * 4.0) if i == next and not _hit else 0
-		_soles[i].material_override = Blocks.material(PRINT_OFF if stage == 0 else "#ffc870 g%.1f" % (0.4 + stage * 0.7))
+		_soles[i].material_override = Blocks.material(PRINT_OFF if stage == 0 else "#ff9a50 g%.1f" % (0.8 + stage * 0.8))
 		_labels[i].modulate = Color("ffe2b0") if stage > 0 else Color(0.75, 0.6, 0.45, 0.7)
 
 
@@ -243,7 +244,7 @@ func _move(delta: float) -> void:
 	_wobble = move_toward(_wobble, 0.0, delta * 2.0)
 	var home := (get_parent() as Node3D).global_transform * Transform3D(Basis.IDENTITY, Vector3(position.x + float(middle[0]), 0, position.z + float(middle[1])))
 	var ground := home * Transform3D(Basis(Vector3.UP, _pose.z), Vector3(_pose.x, 0.02, _pose.y))
-	_pad.global_transform = ground * Transform3D(Basis.IDENTITY, Vector3(0, 0, -1.25))
+	_pad.global_transform = ground * Transform3D(Basis.IDENTITY, Vector3(0, 0, -1.8))
 	var bounce := absf(sin(_beat * PI)) * float(about.bounce)
 	var roll := sin(_beat * PI * 0.5) * float(about.sway) + sin(_wobble * PI * 3.0) * 0.05 * _wobble
 	var floor_view := ground * Transform3D(Basis.from_euler(Vector3(-0.62, 0, roll)), Vector3(sin(_beat * PI * 0.5) * 0.03, EYE - bounce, 0))
@@ -315,7 +316,7 @@ func _leave() -> void:
 	if _music != null:
 		_music.queue_free()
 		_music = null
-	if is_inside_tree():
+	if is_inside_tree() and get_tree().get_first_node_in_group(&"player") != null: # Not while the game is closing.
 		Captions.offer(self, [])
 		_station.view.transform = _station.transform.affine_inverse() * Transform3D(Basis.looking_at(Vector3(0, -0.3, -0.95)), Vector3(0, 1.45, 0.95))
 	_station.hint = HINT
