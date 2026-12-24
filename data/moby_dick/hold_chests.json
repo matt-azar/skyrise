@@ -1,0 +1,703 @@
+{
+ "tashtego": {
+  "name": "Tashtego",
+  "paint": "#5d3022",
+  "keep": "Open the jar of clay",
+  "say": "A jar of clay from the cliffs at Gay Head: red, white and black, in layers, like home.",
+  "sound": "moby_hold_clink",
+  "things": [
+   [
+    "jar",
+    0.2,
+    0.02
+   ],
+   [
+    "pipe",
+    -0.12,
+    0.1
+   ],
+   [
+    "blanket",
+    -0.22,
+    -0.02,
+    "#7a2c22"
+   ],
+   [
+    "whale",
+    0.05,
+    -0.08
+   ]
+  ]
+ },
+ "daggoo": {
+  "name": "Daggoo",
+  "paint": "#2f3f35",
+  "keep": "Try the spare earring",
+  "say": "A spare gold hoop, heavy as a door knocker. It would go around your wrist.",
+  "sound": "moby_hold_clink",
+  "things": [
+   [
+    "hoop",
+    0.12,
+    0.06
+   ],
+   [
+    "cloth",
+    -0.2,
+    0,
+    "#c9c0a8"
+   ],
+   [
+    "razor",
+    0.02,
+    -0.06
+   ],
+   [
+    "cloth",
+    0.24,
+    -0.05,
+    "#31485c"
+   ]
+  ]
+ },
+ "queequeg": {
+  "name": "Queequeg",
+  "paint": "#3a2a1c",
+  "keep": "Look in the canvas bag",
+  "say": "Empty. His clothes are in the coffin, folded, in order. He has forgiven it.",
+  "sound": "moby_hold_rustle",
+  "things": [
+   [
+    "bag",
+    -0.18,
+    0
+   ],
+   [
+    "comb",
+    0.1,
+    0.05
+   ],
+   [
+    "cloth",
+    0.22,
+    -0.04,
+    "#7a6a45"
+   ]
+  ]
+ },
+ "ishmael": {
+  "name": "Ishmael",
+  "paint": "#4a4a42",
+  "keep": "Look through the carpet-bag",
+  "say": "A shirt or two, and a ferry ticket from New York. He has written on the back of it, and up the sides.",
+  "sound": "page",
+  "things": [
+   [
+    "bag",
+    -0.2,
+    0,
+    "#6e4a38"
+   ],
+   [
+    "book",
+    0.1,
+    0.04
+   ],
+   [
+    "inkwell",
+    0.27,
+    0.06
+   ],
+   [
+    "papers",
+    0.12,
+    -0.08
+   ]
+  ]
+ },
+ "pip": {
+  "name": "Pip",
+  "paint": "#6a5126",
+  "keep": "Count the jinglers",
+  "say": "Five brass jinglers in a twist of paper. He is saving them to mend it.",
+  "sound": "moby_hold_jingle",
+  "things": [
+   [
+    "jinglers",
+    0.1,
+    0.05
+   ],
+   [
+    "buttons",
+    -0.08,
+    0.06
+   ],
+   [
+    "cloth",
+    -0.24,
+    0,
+    "#7a5a2c"
+   ],
+   [
+    "star",
+    0.24,
+    -0.04
+   ]
+  ]
+ },
+ "ivy": {
+  "name": "Ivy",
+  "paint": "#7d8a86",
+  "keep": "Look at the brass button",
+  "say": "A brass elevator button. A thumb has rubbed the number off.",
+  "sound": "moby_hold_clink",
+  "things": [
+   [
+    "button",
+    0.05,
+    0.06
+   ],
+   [
+    "mittens",
+    -0.12,
+    0,
+    "#7a2c2c"
+   ],
+   [
+    "pencil",
+    0.16,
+    -0.02
+   ]
+  ]
+ },
+ "manx": {
+  "name": "The Old Manxman",
+  "paint": "#3b4a55",
+  "keep": "Stroke the wooden cat",
+  "say": "A wooden cat with no tail. It was not broken off. That is how they come.",
+  "sound": "moby_hold_wood",
+  "things": [
+   [
+    "cat",
+    0.12,
+    0.04
+   ],
+   [
+    "book",
+    -0.1,
+    0.05
+   ],
+   [
+    "net",
+    -0.24,
+    -0.04
+   ],
+   [
+    "bottle",
+    0.28,
+    -0.06
+   ]
+  ]
+ },
+ "nantucket": {
+  "name": "1st Nantucket Sailor",
+  "paint": "#4c5a4a",
+  "keep": "Shake the tonic",
+  "say": "One spoonful for the digestion. The spoon has never been used.",
+  "sound": "moby_hold_slosh",
+  "things": [
+   [
+    "bottle",
+    0.2,
+    0.05
+   ],
+   [
+    "spoon",
+    0.08,
+    0.07
+   ],
+   [
+    "song",
+    -0.1,
+    0
+   ],
+   [
+    "cloth",
+    -0.28,
+    -0.02,
+    "#5c5f5c"
+   ]
+  ]
+ },
+ "dutch": {
+  "name": "Dutch Sailor",
+  "paint": "#7a4a22",
+  "keep": "Look in the clean sock",
+  "say": "A tulip bulb. It has started to grow. Nobody has told it where it is.",
+  "sound": "moby_hold_rustle",
+  "things": [
+   [
+    "shoes",
+    -0.16,
+    0
+   ],
+   [
+    "bulb",
+    0.12,
+    0.05
+   ],
+   [
+    "tub",
+    0.28,
+    -0.03
+   ]
+  ]
+ },
+ "french": {
+  "name": "French Sailor",
+  "paint": "#46324a",
+  "keep": "Smell the cologne",
+  "say": "Oranges, faintly, and a street you have never been on.",
+  "sound": "moby_hold_cork",
+  "things": [
+   [
+    "pumps",
+    -0.18,
+    0.02
+   ],
+   [
+    "bottle",
+    0.08,
+    0.06
+   ],
+   [
+    "ribbon",
+    0.2,
+    0.02
+   ],
+   [
+    "cloth",
+    0.26,
+    -0.07,
+    "#5a2f45"
+   ]
+  ]
+ },
+ "iceland": {
+  "name": "Iceland Sailor",
+  "paint": "#5a6a70",
+  "keep": "Try on the mittens",
+  "say": "Two thumbs on each. When one palm is wet through, you turn it around and begin again.",
+  "sound": "moby_hold_rustle",
+  "things": [
+   [
+    "mittens",
+    -0.1,
+    0.02,
+    "#b8b0a0"
+   ],
+   [
+    "skates",
+    0.16,
+    0.03
+   ],
+   [
+    "wool",
+    -0.28,
+    -0.04
+   ]
+  ]
+ },
+ "maltese": {
+  "name": "Maltese Sailor",
+  "paint": "#6e2a22",
+  "keep": "Ask for this dance",
+  "say": "A broom with a ribbon on it. The name on the handle is Carmela. She is worn down on one side, from turning.",
+  "sound": "moby_hold_rustle",
+  "things": [
+   [
+    "broom",
+    0,
+    -0.06
+   ],
+   [
+    "ribbon",
+    0.18,
+    0.06
+   ],
+   [
+    "cap",
+    -0.2,
+    0.05
+   ]
+  ]
+ },
+ "sicilian": {
+  "name": "Sicilian Sailor",
+  "paint": "#7a5f22",
+  "keep": "Make the knight bow",
+  "say": "A tin knight with one string gone. He still bows, but only to people on the left.",
+  "sound": "moby_hold_clink",
+  "things": [
+   [
+    "knight",
+    0.12,
+    0.04
+   ],
+   [
+    "lemon",
+    -0.08,
+    0.06
+   ],
+   [
+    "lemon",
+    -0.02,
+    0.02
+   ],
+   [
+    "cloth",
+    -0.26,
+    -0.02,
+    "#6e2a22"
+   ]
+  ]
+ },
+ "long_island": {
+  "name": "Long Island Sailor",
+  "paint": "#5c5236",
+  "keep": "Unwrap the ear of corn",
+  "say": "Seed corn, wrapped like a watch. He takes it out to see what time of year it is.",
+  "sound": "moby_hold_rustle",
+  "things": [
+   [
+    "corn",
+    0.08,
+    0.05
+   ],
+   [
+    "hoe",
+    -0.05,
+    -0.08
+   ],
+   [
+    "cloth",
+    -0.25,
+    0.03,
+    "#4c5a4a"
+   ]
+  ]
+ },
+ "azore": {
+  "name": "Azore Sailor",
+  "paint": "#355a63",
+  "keep": "Float the stone",
+  "say": "Pumice from the island of Pico, gray and full of holes. It weighs nothing. It floats. He means to do the same.",
+  "sound": "moby_hold_wood",
+  "things": [
+   [
+    "pumice",
+    0.1,
+    0.05
+   ],
+   [
+    "flask",
+    -0.14,
+    0.04
+   ],
+   [
+    "cloth",
+    -0.26,
+    -0.05,
+    "#8a6a2c"
+   ],
+   [
+    "whale",
+    0.26,
+    0
+   ]
+  ]
+ },
+ "china": {
+  "name": "China Sailor",
+  "paint": "#6a2f28",
+  "keep": "Touch the abacus",
+  "say": "It clicks once. He will know.",
+  "sound": "moby_hold_bead",
+  "things": [
+   [
+    "abacus",
+    0.1,
+    0.02
+   ],
+   [
+    "tin",
+    -0.14,
+    0.04
+   ],
+   [
+    "cup",
+    -0.26,
+    0.05
+   ],
+   [
+    "brush",
+    -0.24,
+    -0.06
+   ]
+  ]
+ },
+ "lascar": {
+  "name": "Lascar Sailor",
+  "paint": "#7a3a2a",
+  "keep": "Pour from the brass lota",
+  "say": "Water, sweet and cold, from a pot no bigger than two hands. He fills it every night for whoever is up.",
+  "sound": "moby_hold_slosh",
+  "things": [
+   [
+    "lota",
+    0.14,
+    0.03
+   ],
+   [
+    "cloth",
+    -0.2,
+    0,
+    "#8a3a2a"
+   ],
+   [
+    "beads",
+    0,
+    0.07
+   ],
+   [
+    "cloth",
+    0.28,
+    -0.07,
+    "#31485c"
+   ]
+  ]
+ },
+ "tahitian": {
+  "name": "Tahitian Sailor",
+  "paint": "#5a5a32",
+  "keep": "Smooth the mat",
+  "say": "He wove it before he sailed. It was green the first day. It still smells of it, a little.",
+  "sound": "moby_hold_rustle",
+  "things": [
+   [
+    "mat",
+    0,
+    0
+   ],
+   [
+    "shell",
+    0.24,
+    0.04
+   ],
+   [
+    "comb",
+    -0.26,
+    0.05
+   ]
+  ]
+ },
+ "portuguese": {
+  "name": "Portuguese Sailor",
+  "paint": "#31507a",
+  "keep": "Turn the tile over",
+  "say": "One blue and white tile, from the kitchen he grew up in. There is a square on the wall at home where it goes.",
+  "sound": "moby_hold_clink",
+  "things": [
+   [
+    "tile",
+    0.1,
+    0.03
+   ],
+   [
+    "fish_tin",
+    -0.12,
+    0.05
+   ],
+   [
+    "cloth",
+    -0.26,
+    -0.04,
+    "#5c5f5c"
+   ]
+  ]
+ },
+ "danish": {
+  "name": "Danish Sailor",
+  "paint": "#6e3b2a",
+  "keep": "Hold the amber to the lamp",
+  "say": "A gnat, in amber, on its way somewhere. It has been nearly there for a very long time.",
+  "sound": "moby_hold_clink",
+  "things": [
+   [
+    "amber",
+    0.1,
+    0.06
+   ],
+   [
+    "bottle",
+    0.26,
+    -0.03
+   ],
+   [
+    "cloth",
+    -0.2,
+    0,
+    "#7a2c22"
+   ],
+   [
+    "shell",
+    -0.04,
+    0.07
+   ]
+  ]
+ },
+ "english": {
+  "name": "English Sailor",
+  "paint": "#2f3a52",
+  "keep": "Weigh the odd knife",
+  "say": "A Spanish knife with a tag on the handle: “To be returned to its owner in port, if he is still sorry.”",
+  "sound": "moby_hold_clink",
+  "things": [
+   [
+    "knife",
+    0.08,
+    0.06
+   ],
+   [
+    "ball",
+    0.24,
+    0.04
+   ],
+   [
+    "tin",
+    -0.1,
+    -0.03
+   ],
+   [
+    "cloth",
+    -0.28,
+    0.02,
+    "#5a2f2a"
+   ]
+  ]
+ },
+ "spanish": {
+  "name": "Spanish Sailor",
+  "paint": "#7a3420",
+  "keep": "Open the fan",
+  "say": "A lady's fan, painted with a bullfight. The bull is winning.",
+  "sound": "moby_hold_rustle",
+  "things": [
+   [
+    "fan",
+    0.1,
+    0.05
+   ],
+   [
+    "sheath",
+    -0.06,
+    0.06
+   ],
+   [
+    "cloth",
+    -0.25,
+    -0.02,
+    "#1f1a16"
+   ]
+  ]
+ },
+ "st_jago": {
+  "name": "St. Jago's Sailor",
+  "paint": "#4d6a63",
+  "keep": "Pinch the salt",
+  "say": "Sea salt from the flats at home, coarse as gravel. It has caught a grain of pink.",
+  "sound": "moby_hold_rustle",
+  "things": [
+   [
+    "bag",
+    -0.2,
+    0.02,
+    "#a39a82"
+   ],
+   [
+    "cards",
+    0.06,
+    0.06
+   ],
+   [
+    "cap",
+    0.24,
+    0
+   ]
+  ]
+ },
+ "belfast": {
+  "name": "Belfast Sailor",
+  "paint": "#41513a",
+  "keep": "Admire the good shirt",
+  "say": "The best linen, never worn. He is saving it for a quiet occasion.",
+  "sound": "moby_hold_tin",
+  "things": [
+   [
+    "shirt",
+    -0.12,
+    0.02
+   ],
+   [
+    "whistle",
+    0.14,
+    0.06
+   ],
+   [
+    "cloth",
+    0.27,
+    -0.04,
+    "#5c5f5c"
+   ]
+  ]
+ },
+ "bulkington": {
+  "name": "Bulkington",
+  "paint": "#1f2326",
+  "keep": "Look at the shoes",
+  "say": "A pair of shoes for walking on land. The soles are clean.",
+  "sound": "moby_hold_rustle",
+  "things": [
+   [
+    "shoes_new",
+    0.05,
+    0
+   ]
+  ]
+ },
+ "steelkilt": {
+  "name": "Steelkilt",
+  "paint": "#6a5a3a",
+  "keep": "Read the tag",
+  "say": "To be called for. It does not say when, or by which door.",
+  "sound": "moby_hold_clink",
+  "things": [
+   [
+    "lock_key",
+    0.05,
+    0.05
+   ],
+   [
+    "comb",
+    0.22,
+    0.05
+   ],
+   [
+    "cloth",
+    -0.22,
+    0,
+    "#2f4358"
+   ]
+  ]
+ }
+}
