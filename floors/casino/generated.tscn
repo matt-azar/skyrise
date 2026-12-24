@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a5223a4016e4d1a751efa01f0506ae48 as f1f1403b5c2582abf1ba38508bb8ea20
+; built from 47e9be8e8788e6e3664d279f75f2797b as f1f1403b5c2582abf1ba38508bb8ea20
 
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/casino_carpet.tres" id="ext_2"]
