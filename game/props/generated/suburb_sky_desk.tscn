@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/suburb/sky_desk.gd" id="ext_1"]
+
+[node name="SuburbSkyDesk" type="StaticBody3D" unique_id=915939717]
+script = ExtResource("ext_1")
