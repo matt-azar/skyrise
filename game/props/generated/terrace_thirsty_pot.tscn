@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/penthouse/terrace_thirsty.gd" id="ext_1"]
+
+[node name="TerraceThirstyPot" type="StaticBody3D" unique_id=896954948]
+script = ExtResource("ext_1")

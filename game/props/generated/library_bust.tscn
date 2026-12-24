@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/marble_bust_01/marble_bust_01.gltf" id="ext_1"]
+
+[node name="LibraryBust" type="StaticBody3D" unique_id=529609095]
+
+[node name="MarbleBust010" parent="." unique_id=2016368612 instance=ExtResource("ext_1")]
