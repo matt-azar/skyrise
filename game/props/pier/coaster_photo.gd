@@ -34,7 +34,7 @@ func _ready() -> void:
 	_count = words("", 0.036, Vector3(0, 1.085, 0.29), Color("e2d2aa"), "typed")
 	handle("Take the picture", Vector3(0.74, 1.0, 0.1), Vector3(0, 1.25, 0.32), _print)
 	_describe()
-	_set_up.call_deferred()
+	FloorManager.when_complete(_set_up)
 
 
 func capture() -> Variant:

@@ -21,7 +21,7 @@ func _ready() -> void:
 	watch.autostart = true
 	watch.timeout.connect(_listen)
 	add_child(watch)
-	_meet_pier.call_deferred()
+	FloorManager.when_complete(_meet_pier)
 
 
 func _meet_pier() -> void:

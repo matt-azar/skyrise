@@ -54,7 +54,7 @@ func _ready() -> void:
 	now_and_then.timeout.connect(_look_round)
 	add_child(now_and_then)
 	set_process(false)
-	_find_pier.call_deferred()
+	FloorManager.when_complete(_find_pier)
 
 
 func capture() -> Dictionary:

@@ -16,7 +16,7 @@ func _ready() -> void:
 		words(spec[0], 0.13, Vector3(spec[1], 0.69, 0.056), Color("d8c9a2"), "sign")
 	words(":", 0.24, Vector3(0.851, 0.43, 0.077), INK, "sign") # Between the minutes and the seconds
 	words("KEEP BOTH HANDS ON THE WHEEL", 0.07, Vector3(0, 0.1, 0.056), Color("c9a05a"), "sign_light")
-	_find.call_deferred()
+	FloorManager.when_complete(_find)
 
 
 func _find() -> void:

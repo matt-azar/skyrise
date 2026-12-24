@@ -6,7 +6,7 @@ extends Prop
 
 func _ready() -> void:
 	var row := PierBulbs.along(self, PackedVector3Array([Vector3(-length / 2.0, 0, 0), Vector3(length / 2.0, 0, 0)]), 0.17, Color("ffb860"), 0.0, 0.026)
-	_join.call_deferred(row)
+	FloorManager.when_complete(_join.bind(row))
 
 
 func _join(row: PierBulbs) -> void:

@@ -53,7 +53,7 @@ func _ready() -> void:
 	if pier != null:
 		pier.changed.connect(_show)
 		pier.restored.connect(_show)
-	_show.call_deferred()
+	FloorManager.when_complete(_show)
 
 
 func capture() -> Variant:
