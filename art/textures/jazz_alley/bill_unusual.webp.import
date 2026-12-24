@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cw1kbyo65mcrj"
-path="res://.godot/imported/bill_unusual.webp-8e2192642db1f208a55227d1b5e7e82e.ctex"
+path.s3tc="res://.godot/imported/bill_unusual.webp-8e2192642db1f208a55227d1b5e7e82e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_alley/bill_unusual.webp"
-dest_files=["res://.godot/imported/bill_unusual.webp-8e2192642db1f208a55227d1b5e7e82e.ctex"]
+dest_files=["res://.godot/imported/bill_unusual.webp-8e2192642db1f208a55227d1b5e7e82e.s3tc.ctex"]
 
 [params]
 

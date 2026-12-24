@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlif8gtex6yjr"
-path="res://.godot/imported/bill_amateur.webp-034f037a375eb7848d1282cd56c1ed57.ctex"
+path.s3tc="res://.godot/imported/bill_amateur.webp-034f037a375eb7848d1282cd56c1ed57.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_alley/bill_amateur.webp"
-dest_files=["res://.godot/imported/bill_amateur.webp-034f037a375eb7848d1282cd56c1ed57.ctex"]
+dest_files=["res://.godot/imported/bill_amateur.webp-034f037a375eb7848d1282cd56c1ed57.s3tc.ctex"]
 
 [params]
 

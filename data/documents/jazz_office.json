@@ -1,0 +1,652 @@
+{
+ "licence": {
+  "name": "the license",
+  "style": "deco",
+  "size": [
+   0.3,
+   0.38
+  ],
+  "paper": "efe6cc",
+  "ink": "26304a",
+  "accent": "26304a",
+  "pages": [
+   [
+    {
+     "title": "CABARET LICENSE",
+     "center": true,
+     "points": 62
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "Let it be known that",
+     "center": true
+    },
+    {
+     "title": "THE LULL",
+     "center": true,
+     "points": 80
+    },
+    {
+     "text": "A. Lull, proprietor",
+     "center": true
+    },
+    {
+     "text": "may keep music, dancing and a reasonable quiet.",
+     "center": true
+    },
+    {
+     "gap": 18
+    },
+    {
+     "text": "Established 1928",
+     "center": true,
+     "points": 46
+    },
+    {
+     "gap": 14
+    },
+    {
+     "small": "Persons admitted: one hundred and twelve. The proprietor has written in the margin.",
+     "center": true
+    },
+    {
+     "hand": "Or so. -G.",
+     "color": "7a2a22",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "count": {
+  "name": "the count of the house",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.27
+  ],
+  "paper": "ece4cc",
+  "pages": [
+   [
+    {
+     "title": "THE HOUSE, 1947",
+     "points": 56
+    },
+    {
+     "small": "Tickets by the roll. Heads by my own eye, from the periscope, twice. -A. Lull"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "",
+       "Tickets",
+       "Heads"
+      ],
+      [
+       "Tue June 3",
+       "96",
+       "97"
+      ],
+      [
+       "Wed June 4",
+       "71",
+       "72"
+      ],
+      [
+       "Thu June 5",
+       "80",
+       "81"
+      ],
+      [
+       "Fri June 6",
+       "112",
+       "113"
+      ],
+      [
+       "Sat June 7",
+       "112",
+       "113"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Doors locked. Counted again. 113."
+    }
+   ],
+   [
+    {
+     "title": "Second week",
+     "points": 56
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "",
+       "Tickets",
+       "Heads"
+      ],
+      [
+       "Tue June 10",
+       "88",
+       "89"
+      ],
+      [
+       "Wed June 11",
+       "64",
+       "65"
+      ],
+      [
+       "Thu June 12",
+       "79",
+       "80"
+      ],
+      [
+       "Fri June 13",
+       "40",
+       "41"
+      ],
+      [
+       "Sat June 14",
+       "112",
+       "113"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Tore up the roll and numbered every ticket myself."
+    },
+    {
+     "hand": "Did not help.",
+     "color": "7a2a22"
+    }
+   ],
+   [
+    {
+     "title": "Third week",
+     "points": 56
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "",
+       "Tickets",
+       "Heads"
+      ],
+      [
+       "Tue June 17",
+       "91",
+       "92"
+      ],
+      [
+       "Wed June 18",
+       "70",
+       "71"
+      ],
+      [
+       "Thu June 19",
+       "83",
+       "84"
+      ],
+      [
+       "Fri June 20",
+       "109",
+       "110"
+      ],
+      [
+       "Sat June 21",
+       "112",
+       "113"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Asked Dolly to count. She got the same and went home early."
+    },
+    {
+     "hand": "Asked Hatch. He got 114. He had counted himself."
+    }
+   ],
+   [
+    {
+     "title": "Tonight",
+     "points": 56
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "",
+       "Tickets",
+       "Heads"
+      ],
+      [
+       "On the break",
+       "0",
+       "1"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "gap": 30
+    },
+    {
+     "hand": "Everybody out for air at 1:47. House empty. Counted it to be sure."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "One.",
+     "color": "7a2a22",
+     "points": 90
+    }
+   ]
+  ]
+ },
+ "fish_note": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.12,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "hand": "In case I forget again:",
+     "points": 54
+    },
+    {
+     "hand": "KEYS. YEAR. FISH.",
+     "points": 84,
+     "color": "7a2a22"
+    },
+    {
+     "hand": "What it says, not what I say. -G.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "plain": {
+  "name": "card",
+  "style": "plain",
+  "size": [
+   0.13,
+   0.09
+  ],
+  "paper": "e6ecd8",
+  "pages": [
+   [
+    {
+     "hand": "Safe, for Dolly, because he WILL forget:",
+     "points": 54
+    },
+    {
+     "title": "31 - 28 - 19",
+     "center": true,
+     "points": 120
+    },
+    {
+     "hand": "There is nothing in it worth it. -D.",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "band": {
+  "name": "the band's file",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "BAND",
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "VANE, Cornelius. Piano. On time. Wants a piano with no A in it."
+    },
+    {
+     "text": "ELLERY, \"Smoke.\" Tenor. Doesn't smoke. Never asked."
+    },
+    {
+     "text": "HATCH, \"Little.\" Drums. Six foot four."
+    },
+    {
+     "text": "ODOM, Pearl. Bass. Carries it herself. Offer help once only."
+    },
+    {
+     "text": "MARSH, Teddy. Trumpet. Late 211 nights of 214."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "What happened the other three?"
+    }
+   ],
+   [
+    {
+     "title": "BAND, cont.",
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Clarinet: post vacant since spring. Do not advertise."
+    },
+    {
+     "text": "See: window, alley. Seems to have been filled."
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "Pays no rent. Asks no wages. Best on the stand and he isn't on it."
+    }
+   ]
+  ]
+ },
+ "landlord": {
+  "name": "the landlord's file",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "RE: 44th FLOOR",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Dear Mr. Lull,"
+    },
+    {
+     "text": "Our surveyor finds an alley on the forty-fourth floor. Our plans show offices."
+    },
+    {
+     "text": "Kindly explain the alley."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "For the Building,"
+    },
+    {
+     "text": "P. Gadge"
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "Told him it came with the lamp post."
+    }
+   ],
+   [
+    {
+     "title": "RE: ALLEY",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Dear Mr. Lull,"
+    },
+    {
+     "text": "Thank you for the drink. Our surveyor now recalls that there was always an alley."
+    },
+    {
+     "text": "He asks whether his umbrella was found."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "P. Gadge"
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "It was. It rained on him. Indoors. He laughed till he sat down."
+    }
+   ]
+  ]
+ },
+ "tuesdays": {
+  "name": "the file marked Tuesdays",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "TUESDAYS",
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "3 June. Table 9 paid, tipped, left. Nobody was seated at 9."
+    },
+    {
+     "text": "10 June. Somebody requested \"The Lull.\" Vane played it. No one had asked out loud."
+    },
+    {
+     "text": "17 June. Hat check: 88 hats in, 89 out."
+    },
+    {
+     "text": "24 June. Raining in the alley. Valve was off."
+    },
+    {
+     "gap": 12
+    },
+    {
+     "hand": "It's a good crowd, Tuesdays. Quiet."
+    }
+   ],
+   [
+    {
+     "title": "Rules, Tuesdays",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Leave table 9 its lamp."
+    },
+    {
+     "text": "2. Count, but don't point."
+    },
+    {
+     "text": "3. If someone thanks you and there's no one there, say \"Any time.\""
+    },
+    {
+     "gap": 14
+    },
+    {
+     "hand": "Any time. -G."
+    }
+   ]
+  ]
+ },
+ "paid": {
+  "name": "the paid file",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "PAID",
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Ice, 40 lbs ........... $1.20"
+    },
+    {
+     "text": "Reeds, 1 doz .......... $2.75"
+    },
+    {
+     "text": "Bulbs for stars, 60 ... $6.00"
+    },
+    {
+     "text": "Sardines, 1 case ...... $4.10"
+    },
+    {
+     "text": "Sardines, 1 case ...... $4.10"
+    },
+    {
+     "text": "Piano tuned ........... $5.00"
+    },
+    {
+     "text": "Piano un-tuned (Vane) . $5.00"
+    },
+    {
+     "stamp": "PAID"
+    },
+    {
+     "hand": "Who is eating the sardines?"
+    }
+   ]
+  ]
+ },
+ "extra": {
+  "name": "envelope",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.12
+  ],
+  "paper": "d9b98a",
+  "pages": [
+   [
+    {
+     "title": "Tuesdays",
+     "points": 70
+    },
+    {
+     "hand": "One ticket left in the drawer every Tuesday, after the last one's sold. Paid for. Never short.",
+     "points": 50
+    },
+    {
+     "hand": "Kept them all. 41 so far. Whoever you are, you're good for it.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "pillow": {
+  "name": "card",
+  "style": "note",
+  "size": [
+   0.13,
+   0.09
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Gus. Go home.",
+     "points": 70
+    },
+    {
+     "hand": "You HAVE a home. It has a bed in it.",
+     "points": 52
+    },
+    {
+     "hand": "-Dolly",
+     "points": 52,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "calendar_note": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.1,
+   0.08
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Tuesdays: order extra ice, one extra glass.",
+     "points": 62
+    }
+   ]
+  ]
+ },
+ "tray": {
+  "name": "tag",
+  "style": "note",
+  "size": [
+   0.1,
+   0.07
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Rye, ginger, water.",
+     "points": 64
+    },
+    {
+     "hand": "The water is for the plant.",
+     "points": 56
+    }
+   ]
+  ]
+ }
+}

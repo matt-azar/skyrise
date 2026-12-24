@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl5usa35ibmck"
-path="res://.godot/imported/bill_carmen.webp-356f2574aa4c1a0188a2d9be45c97216.ctex"
+path.s3tc="res://.godot/imported/bill_carmen.webp-356f2574aa4c1a0188a2d9be45c97216.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_alley/bill_carmen.webp"
-dest_files=["res://.godot/imported/bill_carmen.webp-356f2574aa4c1a0188a2d9be45c97216.ctex"]
+dest_files=["res://.godot/imported/bill_carmen.webp-356f2574aa4c1a0188a2d9be45c97216.s3tc.ctex"]
 
 [params]
 

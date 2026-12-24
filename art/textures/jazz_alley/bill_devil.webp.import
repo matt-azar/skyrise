@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccsog0edn8to6"
-path="res://.godot/imported/bill_devil.webp-b86bfb37298f8ffdfa66f3219c77c7b3.ctex"
+path.s3tc="res://.godot/imported/bill_devil.webp-b86bfb37298f8ffdfa66f3219c77c7b3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_alley/bill_devil.webp"
-dest_files=["res://.godot/imported/bill_devil.webp-b86bfb37298f8ffdfa66f3219c77c7b3.ctex"]
+dest_files=["res://.godot/imported/bill_devil.webp-b86bfb37298f8ffdfa66f3219c77c7b3.s3tc.ctex"]
 
 [params]
 

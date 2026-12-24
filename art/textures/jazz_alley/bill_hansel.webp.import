@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dt4pfecp6x76x"
-path="res://.godot/imported/bill_hansel.webp-138c4cd46f4df3cadbe7f24a6ce44ae8.ctex"
+path.s3tc="res://.godot/imported/bill_hansel.webp-138c4cd46f4df3cadbe7f24a6ce44ae8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_alley/bill_hansel.webp"
-dest_files=["res://.godot/imported/bill_hansel.webp-138c4cd46f4df3cadbe7f24a6ce44ae8.ctex"]
+dest_files=["res://.godot/imported/bill_hansel.webp-138c4cd46f4df3cadbe7f24a6ce44ae8.s3tc.ctex"]
 
 [params]
 

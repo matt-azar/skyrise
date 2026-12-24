@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce0mcmnqifyl"
-path="res://.godot/imported/bill_roof.webp-c6d5c33c1308a2b3bef1cf3a6bbd91ff.ctex"
+path.s3tc="res://.godot/imported/bill_roof.webp-c6d5c33c1308a2b3bef1cf3a6bbd91ff.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_alley/bill_roof.webp"
-dest_files=["res://.godot/imported/bill_roof.webp-c6d5c33c1308a2b3bef1cf3a6bbd91ff.ctex"]
+dest_files=["res://.godot/imported/bill_roof.webp-c6d5c33c1308a2b3bef1cf3a6bbd91ff.s3tc.ctex"]
 
 [params]
 

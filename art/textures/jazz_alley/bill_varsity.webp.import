@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ee18yh3uidom"
-path="res://.godot/imported/bill_varsity.webp-3c4e0001a7421ccf4d7b251d5d378dff.ctex"
+path.s3tc="res://.godot/imported/bill_varsity.webp-3c4e0001a7421ccf4d7b251d5d378dff.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_alley/bill_varsity.webp"
-dest_files=["res://.godot/imported/bill_varsity.webp-3c4e0001a7421ccf4d7b251d5d378dff.ctex"]
+dest_files=["res://.godot/imported/bill_varsity.webp-3c4e0001a7421ccf4d7b251d5d378dff.s3tc.ctex"]
 
 [params]
 

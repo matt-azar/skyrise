@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://day157paribly"
-path="res://.godot/imported/on_wet.png-0a03750d80dcc7a4a95ddb6b26d67362.ctex"
+path.s3tc="res://.godot/imported/on_wet.png-0a03750d80dcc7a4a95ddb6b26d67362.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_alley/on_wet.png"
-dest_files=["res://.godot/imported/on_wet.png-0a03750d80dcc7a4a95ddb6b26d67362.ctex"]
+dest_files=["res://.godot/imported/on_wet.png-0a03750d80dcc7a4a95ddb6b26d67362.s3tc.ctex"]
 
 [params]
 

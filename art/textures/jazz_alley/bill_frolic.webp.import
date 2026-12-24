@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhrcx8rugjm3p"
-path="res://.godot/imported/bill_frolic.webp-9a0605effdc0976cd0db142c335c80fe.ctex"
+path.s3tc="res://.godot/imported/bill_frolic.webp-9a0605effdc0976cd0db142c335c80fe.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/jazz_alley/bill_frolic.webp"
-dest_files=["res://.godot/imported/bill_frolic.webp-9a0605effdc0976cd0db142c335c80fe.ctex"]
+dest_files=["res://.godot/imported/bill_frolic.webp-9a0605effdc0976cd0db142c335c80fe.s3tc.ctex"]
 
 [params]
 
