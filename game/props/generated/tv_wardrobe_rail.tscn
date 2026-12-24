@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dressing/coat_rail.gd" id="ext_1"]
+
+[node name="TvWardrobeRail" type="StaticBody3D" unique_id=335990748]
+script = ExtResource("ext_1")

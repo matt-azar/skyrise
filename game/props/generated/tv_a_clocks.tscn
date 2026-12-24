@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/studio_a/studio_clock.gd" id="ext_1"]
+
+[node name="TvAClocks" type="StaticBody3D" unique_id=1115664222]
+script = ExtResource("ext_1")

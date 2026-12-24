@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/studio_a/letters.gd" id="ext_1"]
+
+[node name="TvALetters" type="StaticBody3D" unique_id=928077122]
+script = ExtResource("ext_1")

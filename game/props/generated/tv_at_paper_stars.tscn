@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/attic/paper_star.gd" id="ext_1"]
+
+[node name="TvAtPaperStars" type="StaticBody3D" unique_id=670503352]
+script = ExtResource("ext_1")

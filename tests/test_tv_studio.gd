@@ -30,3 +30,14 @@ func test_switching_keeps_program_and_preview_straight() -> void:
 	check(not net.has(&"cam1"), "a camera that is gone should leave the list")
 	equal(net.wanted(), [] as Array[StringName], "cameras drawn with no screens")
 	net.free()
+
+
+func test_every_source_is_wired_on_the_real_floor() -> void:
+	await start_game()
+	await ride_to(45)
+	var net := TvNet.of(game.floors.floor_root.get_node(^"Generated/Props").get_child(0))
+	await physics_frames(5)
+	for id: StringName in [&"cam1", &"cam2", &"cam3", &"cam4", &"cam5", &"cam6", &"card", &"weather", &"vtr", &"dish", &"slate"]:
+		check(net.has(id), "nothing sends " + id)
+	equal(net.key_of(&"cam3"), &"weather", "what fills the green wall")
+	equal(game.floors.floor_root.find_children("TvNet*", "", true, false).size(), 1, "wirings on the floor")

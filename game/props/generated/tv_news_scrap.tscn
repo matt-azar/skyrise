@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/wood.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/tv_studio/news/scrap_paper.gd" id="ext_2"]
+
+[sub_resource type="StandardMaterial3D" id="paint_9826017637"]
+resource_name = "#efe8d6 r0.9"
+albedo_color = Color(0.9372549, 0.9098039, 0.8392157, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(9, 9)
+material = SubResource("paint_9826017637")
+add_uv2 = true
+size = Vector3(0.22999999, 0.049999997, 0.29999998)
+
+[sub_resource type="StandardMaterial3D" id="paint_59fa6e18bb"]
+resource_name = "#e8dfc8 r0.9"
+albedo_color = Color(0.9098039, 0.8745098, 0.78431374, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(9, 8)
+material = SubResource("paint_59fa6e18bb")
+add_uv2 = true
+size = Vector3(0.22, 0.0039999997, 0.29)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(10, 9)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.26999998, 0.007999999, 0.34)
+
+[node name="TvNewsScrap" type="StaticBody3D" unique_id=52977204]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 0.008, 0.052, 0.006)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("box_3")

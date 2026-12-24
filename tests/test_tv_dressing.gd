@@ -98,10 +98,10 @@ func test_a_take_is_recorded_and_played_back() -> void:
 	equal(stage.get(&"state"), 2, "playing back")
 	equal(stage.get(&"landed"), 1.0, "marks met")
 	var props: Array = stage.get(&"_props")
-	var before: int = (props[2] as FoleyProp).struck
+	var before: int = (props[2] as TvFoleyProp).struck
 	stage.set(&"time", 9.0)
 	await get_tree().process_frame
-	check((props[2] as FoleyProp).struck > before, "the bell did not play back")
+	check((props[2] as TvFoleyProp).struck > before, "the bell did not play back")
 	stage.set(&"time", 40.0)
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -125,8 +125,8 @@ func test_foley_props_and_trays_sound() -> void:
 		for cue: Array in reel.cues:
 			check(float(cue[0]) > last and float(cue[0]) < float(reel.length) - 1.0 and int(cue[1]) in range(1, 7), "%s: a bad mark at %s" % [reel.title, cue])
 			last = cue[0]
-	for node: Node in game.floors.floor_root.find_children("*", "FoleyProp", true, false):
-		(node as FoleyProp).strike()
+	for node: Node in game.floors.floor_root.find_children("*", "TvFoleyProp", true, false):
+		(node as TvFoleyProp).strike()
 	for id: String in ["DoorWall", "FoleyConsole"]:
 		for each: Node in _prop(id).find_children("*", "Interactable", true, false):
 			if not each is ActivityStation:

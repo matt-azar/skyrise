@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dressing/makeup_tools.gd" id="ext_1"]
+
+[node name="TvMakeupTools" type="StaticBody3D" unique_id=1295698738]
+script = ExtResource("ext_1")

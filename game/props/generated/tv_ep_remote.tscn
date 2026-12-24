@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/tapes/remote.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_307e650510"]
+resource_name = "#a87044 r0.5"
+albedo_color = Color(0.65882355, 0.4392157, 0.26666668, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("paint_307e650510")
+add_uv2 = true
+size = Vector3(0.02, 0.0019999999, 0.02)
+
+[node name="TvEpRemote" type="StaticBody3D" unique_id=237245567]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+mesh = SubResource("box_1")

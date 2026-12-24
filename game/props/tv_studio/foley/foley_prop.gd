@@ -1,4 +1,4 @@
-class_name FoleyProp
+class_name TvFoleyProp
 extends Prop
 ## One thing on the sound effects stage that makes a noise that is not its own.
 ## Anything can `strike` it: the player's hand, or the stage playing back a take.
@@ -40,8 +40,8 @@ var _clock := 0.0
 var _water: MeshInstance3D
 
 
-static func make(new_piece: String) -> FoleyProp:
-	var made := FoleyProp.new()
+static func make(new_piece: String) -> TvFoleyProp:
+	var made := TvFoleyProp.new()
 	made.piece = new_piece
 	return made
 

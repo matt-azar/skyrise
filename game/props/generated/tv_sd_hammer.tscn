@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_hammer_01/wooden_hammer_01.gltf" id="ext_1"]
+
+[node name="TvSdHammer" type="StaticBody3D" unique_id=1181146383]
+
+[node name="WoodenHammer010" parent="." unique_id=1036602937 instance=ExtResource("ext_1")]
+transform = Transform3D(0.8660254, -0.5, 0, -2.1855694e-08, -3.7855173e-08, -1, 0.5, 0.8660254, -4.371139e-08, 0, 0.012, 0)

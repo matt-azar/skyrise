@@ -20,7 +20,7 @@ var landed := 0.0
 var time := 0.0
 
 var _film: NightPorter
-var _props: Array[FoleyProp] = []
+var _props: Array[TvFoleyProp] = []
 var _station: PropStation
 var _voice: Voice
 var _motor: AudioStreamPlayer3D
@@ -35,7 +35,7 @@ func _ready() -> void:
 	_film = NightPorter.new()
 	TvNet.of(self).add_picture(SOURCE, "Cartoon", _film)
 	for i: int in PROPS.size():
-		var thing := FoleyProp.make(PROPS[i])
+		var thing := TvFoleyProp.make(PROPS[i])
 		var x := (i - 2.5) * 0.42
 		thing.position = Vector3(x, 0.835, -0.02 + absf(x) * 0.08)
 		add_child(thing)

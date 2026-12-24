@@ -683,3 +683,85 @@ art/textures/bowling/,"Bowling posters, photographs and labels made by tools/flo
 art/textures/bowling_carpet/,Bowling alley carpets drawn by tools/floors/bowling_carpet.py,Made for Skyrise,Skyrise,Own work
 art/sounds/bowling_*.ogg,All other bowling sounds made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_bowling_*.ogg,All other bowling loops made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
+art/models/hand_truck/,hand_truck,https://polyhaven.com/a/hand_truck,Mutanzom3D,CC0
+art/models/Rockingchair_01/,Rockingchair_01,https://polyhaven.com/a/Rockingchair_01,Jorge Camacho,CC0
+art/models/wooden_crate_02/,wooden_crate_02,https://polyhaven.com/a/wooden_crate_02,James Ray Cock and Jurita Burger,CC0
+art/models/horse_head/,horse_head,https://polyhaven.com/a/horse_head,Tina,CC0
+art/models/vintage_suitcase/,vintage_suitcase,https://polyhaven.com/a/vintage_suitcase,Maximilian Schuster,CC0
+art/models/handsaw_wood/,handsaw_wood,https://polyhaven.com/a/handsaw_wood,Konrad Szałankiewicz,CC0
+art/models/wooden_hammer_01/,wooden_hammer_01,https://polyhaven.com/a/wooden_hammer_01,James Ray Cock,CC0
+art/models/bench_vice_01/,bench_vice_01,https://polyhaven.com/a/bench_vice_01,Yann Kervran and Antanas Kep,CC0
+art/models/metal_toolbox/,metal_toolbox,https://polyhaven.com/a/metal_toolbox,Mateusz Sadek,CC0
+art/models/lemon/,lemon,https://polyhaven.com/a/lemon,Kuutti Siitonen,CC0
+art/sounds/tv_theme.ogg,tv_theme,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/loop_tv_bed.ogg,loop_tv_bed,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/loop_tv_tone.ogg,loop_tv_tone,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/loop_tv_hum.ogg,loop_tv_hum,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/loop_tv_air.ogg,loop_tv_air,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_buzz.ogg,tv_buzz,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_gong.ogg,tv_gong,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_applause.ogg,tv_applause,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_thunder.ogg,tv_thunder,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/sounds/tv_hiss.ogg,tv_hiss,Made for Skyrise by tools/audio/tv_control.py,Skyrise,Own work
+art/voices/tv_control/,Synthetic speech,Made for Skyrise with Kokoro-82M (Apache 2.0),Skyrise,Own work
+art/models/throw_pillows_01/,throw_pillows_01,https://polyhaven.com/a/throw_pillows_01,Serhii Khromov,CC0
+art/models/round_spectacles/,round_spectacles,https://polyhaven.com/a/round_spectacles,Sean Buckley,CC0
+art/models/ceramic_vase_01/,ceramic_vase_01,https://polyhaven.com/a/ceramic_vase_01,James Ray Cock,CC0
+art/pictures/tv_manhattan.png,Made by tools/city/news_map.py from data/city,NYC Open Data and made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_dial.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_static.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_teletype.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_bell.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_carriage.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_copier.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_drawer.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_flick.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_handset.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_key.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_pour.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_ring.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_tear.ogg,Made by tools/audio/tv_news.py,Made for Skyrise,Skyrise,Own work
+art/voices/tv_news/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*tv_quiz_*.ogg,Made by tools/audio/tv_quiz.py; the laughs layer Kokoro synthetic voices,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_dial_tone.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_prompter.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_china.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_clapper.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_mic_tap.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_receiver.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_tea_pour.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_umbrella.ogg,Made by tools/audio/tv_studio_a.py,Made for Skyrise,Skyrise,Own work
+art/film/tv_clouds.ogv,"28 s cut from Know Your Clouds (1967, TF, PIN 29265), silent",https://archive.org/details/gov.dod.dimoc.29265,U.S. Air Force,Public domain (work of the U.S. government; marked CC0 by Public.Resource.Org)
+art/film/tv_antenna.ogv,"24 s cut from Radar Moon Experiment (1946, National Archives 111-ADC-9973), silent",https://archive.org/details/111-adc-9973,U.S. Army Signal Corps,Public domain (work of the U.S. government)
+art/film/tv_earth.ogv,"27 s cut from Air Force Global Weather Central (1971, TF 6139, PIN 27908), silent",https://archive.org/details/gov.dod.dimoc.27908,U.S. Air Force,Public domain (work of the U.S. government; marked CC0 by Public.Resource.Org)
+art/film/tv_airmail.ogv,"23 s cut from Watching the Weather Above (1925, National Archives 33-262), silent",https://archive.org/details/33-262-r1,U.S. Department of Agriculture,Public domain (work of the U.S. government; published before 1931)
+art/textures/tv_tape_labels.png,"Spine labels for the tape library, drawn by tools/assets/tv_tape_labels.py",Made for Skyrise,Skyrise,Own work
+art/voices/tv_tapes/,"Tape, note and console lines, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_roll.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_servo.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_snow.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_tape.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_anthem.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_clunk.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_cup.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_knife.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_plug.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_putt.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_thread.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_wind.ogg,"Synthesized by tools/audio/tv_tapes.py",Made for Skyrise,Skyrise,Own work
+art/textures/tv_posters.png,"Posters for Vesper shows, drawn by tools/assets/tv_posters.py",Made for Skyrise,Skyrise,Own work
+art/sounds/tv_attic_*.ogg,Made by tools/audio/tv_attic.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_attic_*.ogg,Made by tools/audio/tv_attic.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_foley_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_foley_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_makeup_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_makeup_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_star_*.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_star_radio.ogg,Made by tools/audio/tv_dressing.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_lamps.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_murmur.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_tv_zoom.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_dimmer.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_fader.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_desk_button.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
+art/sounds/tv_frame.ogg,Made by tools/audio/tv_cameras.py,Made for Skyrise,Skyrise,Own work
