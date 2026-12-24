@@ -151,3 +151,9 @@ class Balloon extends Held:
 			body.linear_velocity = Vector3.ZERO
 			body.axis_lock_angular_x = true
 			body.axis_lock_angular_z = true
+			_lower.call_deferred(body)
+
+	## Starts with the string near the ground, so there is room above it.
+	func _lower(body: RigidBody3D) -> void:
+		var player := get_tree().get_first_node_in_group(&"player") as Node3D
+		body.global_position.y = player.global_position.y + 0.3

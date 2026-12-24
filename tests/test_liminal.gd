@@ -5,7 +5,9 @@ const FLOORS: Array[String] = ["yellow", "airport", "school", "suburb", "reststo
 
 
 func parts(test: String) -> Array[String]:
-	return FLOORS if test == "test_liminal_balloon_has_places" else [] as Array[String]
+	if test == "test_liminal_balloon_has_places":
+		return FLOORS
+	return []
 
 
 func test_liminal_balloon_has_places(part: String) -> void:
