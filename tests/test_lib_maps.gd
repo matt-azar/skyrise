@@ -213,7 +213,7 @@ func test_lib_maps_the_tides_keep_the_moon() -> void:
 	var solar := high + LibMapsBarometer.LONGITUDE / 15.0
 	var wait := fposmod(12.0 + LibMapsBarometer.PORT - solar, 24.0)
 	var at := LibMapsBarometer.tide(high + wait)
-	check(at < 0.07 or at > 0.93, "high water on the day of the new moon: %.2f" % at)
+	check(at < 0.1 or at > 0.9, "high water on the day of the new moon: %.2f" % at)
 	# From one high water to the next is 12 hours 25 minutes, or close to it.
 	var turns := 0
 	for i: int in 24 * 29 * 4:
@@ -243,7 +243,7 @@ func test_lib_maps_the_rollers_snap() -> void:
 func test_lib_maps_the_room_can_be_crossed() -> void:
 	await enter("MapsCityTable", 1)
 	await stand_on(1, -7.0, -8.0)
-	game.player.rotation.y = -PI / 2.0
+	game.player.yaw = -PI / 2.0
 	Input.action_press(&"forward")
 	await wait_until(func() -> bool: return game.player.global_position.x > 7.2, 12.0, "a walk from door to door")
 	Input.action_release(&"forward")

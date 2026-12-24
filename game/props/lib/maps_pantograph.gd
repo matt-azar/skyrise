@@ -26,9 +26,9 @@ var _ink := ImmediateMesh.new()
 func _ready() -> void:
 	remember()
 	var paper := BoxMesh.new()
-	paper.size = Vector3(0.62, 0.002, 0.58)
+	paper.size = Vector3(0.7, 0.002, 0.58)
 	paper.material = Blocks.material("#e9dfc6 r0.95")
-	part(paper, Vector3(0.06, TOP + 0.001, 0))
+	part(paper, Vector3(0.02, TOP + 0.001, 0))
 	var small := ImmediateMesh.new()
 	_ribbon(small, PackedVector2Array(ISLAND), 0.0008)
 	part(small, _place(Vector2.ZERO, 0.0026)).material_override = Blocks.material("#22355c r0.8")
@@ -109,7 +109,7 @@ func move(by: Vector2) -> void:
 func _show() -> void:
 	var end := _at * 2.0
 	var high := sqrt(maxf(0.0, ARM * ARM - end.length_squared() / 4.0))
-	var elbow := _at + end.normalized().orthogonal() * -high
+	var elbow := _at + end.normalized().orthogonal() * high
 	_lay(0, Vector2.ZERO, elbow, 0.026)
 	_lay(1, elbow, end, 0.032)
 	_lay(2, elbow / 2.0, _at, 0.032)
@@ -138,7 +138,7 @@ func _ribbon(mesh: ImmediateMesh, points: PackedVector2Array, half: float) -> vo
 	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 	for i: int in points.size():
 		var side := (points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]).normalized().orthogonal() * half
-		for way: float in [1.0, -1.0]:
+		for way: float in [-1.0, 1.0]:
 			mesh.surface_set_normal(Vector3.UP)
 			mesh.surface_add_vertex(Vector3(points[i].x + side.x * way, 0, points[i].y + side.y * way))
 	mesh.surface_end()

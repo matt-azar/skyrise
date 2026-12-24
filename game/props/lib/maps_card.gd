@@ -23,12 +23,17 @@ func _init(width := 440.0) -> void:
 	paper.shadow_color = Color(0, 0, 0, 0.4)
 	paper.shadow_size = 8
 	_panel.add_theme_stylebox_override("panel", paper)
-	_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_panel.position = Vector2(36, -72)
+	_panel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_panel.size_flags_vertical = Control.SIZE_SHRINK_END
 	_panel.custom_minimum_size.x = width
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_panel)
+	var edges := MarginContainer.new() # Keeps the card's foot above the hint, however tall it is.
+	edges.set_anchors_preset(Control.PRESET_FULL_RECT)
+	edges.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	edges.add_theme_constant_override("margin_left", 36)
+	edges.add_theme_constant_override("margin_bottom", 90)
+	add_child(edges)
+	edges.add_child(_panel)
 	var rows := VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 5)
 	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -43,7 +48,6 @@ func write(new_title: String, new_about := "", new_note := "", new_more := "") -
 	for pair: Array in [[title, new_title], [about, new_about], [note, new_note], [more, new_more]]:
 		(pair[0] as Label).text = pair[1]
 		(pair[0] as Label).visible = not (pair[1] as String).is_empty()
-	_panel.reset_size()
 
 
 func fade_to(amount: float) -> void:

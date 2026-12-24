@@ -38,7 +38,7 @@ func _ready() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(1.0, 0.7)
 	plane.material = LibMaps.paint(_view.get_texture())
-	var paper := part(plane, Vector3(0, 0.965, -0.02))
+	var paper := part(plane, Vector3(0, 0.985, -0.02))
 	paper.rotation.x = LEAN
 	_make_screen()
 	_station = station("Draw a map", HINT, Vector3(1.15, 0.12, 0.8), Vector3(0, 0.99, -0.02), Vector3(0, 1.62, 0.32), Vector3(0, 0.96, -0.02))

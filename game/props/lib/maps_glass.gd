@@ -130,7 +130,9 @@ static func tide(hours: float) -> float:
 	var age := fposmod(hours / 24.0 - NEW_MOON / 86400.0, MONTH)
 	var solar := hours + LONGITUDE / 15.0 # By the sun over the harbor.
 	var moon_crossed := 12.0 + age * 24.0 / MONTH
-	return fposmod(solar - moon_crossed - PORT, TIDE) / TIDE
+	# The hours of a moon day, which is as long as two tides, not 24 hours.
+	var since := fposmod(solar - moon_crossed, 24.0) * TIDE * 2.0 / 24.0
+	return fposmod(since - PORT, TIDE) / TIDE
 
 
 static func tide_words(hours: float) -> String:

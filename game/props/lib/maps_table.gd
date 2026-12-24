@@ -56,7 +56,8 @@ func _ready() -> void:
 	_light = lamp(Vector3(0, 2.02, 0), Color("ffcf94"), 0.9, 3.4)
 	_card = LibMapsCard.new()
 	add_child(_card)
-	_station = station("Study the maps", HINT, Vector3(SIZE.x, 0.12, SIZE.y - 0.1), Vector3(0, TOP + 0.05, -0.05), Vector3(0, TOP, 0) + EYE, Vector3(0, TOP, 0))
+	_station = station("Study the maps", HINT, Vector3(SIZE.x, 0.12, SIZE.y - 0.1), Vector3(0, TOP + 0.05, 0.45), Vector3(0, TOP, 0) + EYE, Vector3(0, TOP, 0))
+	(_station.get_node(^"Shape") as Node3D).position.z = -0.5 # The station is by the near edge, and covers the whole top.
 	_station.field_of_view = 52.0
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
@@ -87,7 +88,7 @@ func _make_dial() -> void:
 	var plate := pivot(DIAL)
 	plate.rotation.x = 0.5
 	var pieces: Array[Array] = [
-		[Ironwork.spun([Vector2(0.0, -0.02), Vector2(0.17, -0.02), Vector2(0.18, -0.012), Vector2(0.178, 0.0), Vector2(0.165, 0.006), Vector2(0.158, 0.003), Vector2(0, 0.003)], Ironwork.BRASS, 40), Vector3.ZERO]]
+		[Ironwork.spun([Vector2(0.0, -0.02), Vector2(0.17, -0.02), Vector2(0.18, -0.012), Vector2(0.178, 0.0), Vector2(0.165, 0.006), Vector2(0.158, 0.003), Vector2(0, 0.003)], "#c8a866 r0.5 m0.25", 40), Vector3.ZERO]]
 	for i: int in _maps.size() * 4 - 3:
 		var way := _way(i / 4.0)
 		pieces.append([Ironwork.rod(way * 0.148 + Vector3(0, 0.004, 0), way * (0.138 if i % 4 == 0 else 0.143) + Vector3(0, 0.004, 0), 0.0009, "#2a221a r0.6", 4), Vector3.ZERO])
@@ -168,7 +169,7 @@ func _make_wheel() -> void:
 
 
 func _rest_wheel() -> void:
-	_wheel.transform = Transform3D(Basis(Vector3.RIGHT, 1.35), Vector3(0.36, TOP + 0.018, 1.2))
+	_wheel.transform = Transform3D(Basis(Vector3.UP, -PI / 2.0) * Basis(Vector3.RIGHT, 1.35), Vector3(0.5, TOP + 0.02, 1.19))
 
 
 ## A place on the sheet, from 0 to 1, in metres from the middle of the table.

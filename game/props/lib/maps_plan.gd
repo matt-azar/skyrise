@@ -92,8 +92,8 @@ func _draw_plan(floor_data: Dictionary, storey: int, middle: Vector3) -> void:
 	var core := middle + _at(CORE.get_center(), storey)
 	part(blank, core + Vector3(0, 0, 0.0008))
 	for room: Array in [["Reading Room", 0, 9], ["Stacks", -14, -7], ["Bindery", 0, -10], ["Children", 14, -10], ["Stair", 14, -1.6]] if storey == 0 else [["Gallery", 0, 2.7], ["Stacks", -14, -7], ["Maps", 0, -10], ["Rare books", 14, -10], ["Stair", 15.5, 0]]:
-		words(room[0], 0.026, middle + _at(Vector2(room[1], room[2]), storey), Color("2c2a3a"), "serif_italic")
-	words("Level %d" % (28 + storey), 0.021, middle + Vector3(0, HIGH / 2.0 - 0.062, INK_Z), Color("2c2a3a"), "serif")
+		words(room[0], 0.044, middle + _at(Vector2(room[1], room[2]), storey), Color("2c2a3a"), "serif_italic")
+	words("Level %d" % (28 + storey), 0.03, middle + Vector3(0, HIGH / 2.0 - 0.062, INK_Z), Color("2c2a3a"), "serif")
 	for x: float in [-1.0, 1.0]:
 		_pin(middle + Vector3(x * (WIDTH / 2.0 - 0.03), HIGH / 2.0 - 0.055, PAPER_Z), Ironwork.BRASS)
 
