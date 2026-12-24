@@ -1,0 +1,434 @@
+{
+ "rules": {
+  "name": "rules of the library",
+  "style": "plaque",
+  "size": [
+   0.42,
+   0.5
+  ],
+  "paper": "e4d8b8",
+  "ink": "2a2018",
+  "accent": "6e2a22",
+  "pages": [
+   [
+    {
+     "title": "Ship’s Library",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Books must be returned before the ship sinks."
+    },
+    {
+     "text": "The bar across each shelf is for weather. Lift it, and put it back."
+    },
+    {
+     "text": "Oil is for lamps. Butter is for bread. Neither is for pages."
+    },
+    {
+     "text": "Whales will be found in the order in which they were understood."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "The Sub-Sub-Librarian",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "essex": {
+  "name": "affidavit: first",
+  "style": "letter",
+  "size": [
+   0.27,
+   0.34
+  ],
+  "pages": [
+   [
+    {
+     "title": "First: the Essex",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "“In the year 1820 the ship Essex, Captain Pollard, of Nantucket, was cruising in the Pacific Ocean. One day she saw spouts, lowered her boats, and gave chase to a shoal of sperm whales. Ere long, several of the whales were wounded; when, suddenly, a very large whale escaping from the boats, issued from the shoal, and bore directly down upon the ship. Dashing his forehead against her hull, he so stove her in, that in less than “ten minutes” she settled down and fell over.”",
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Sworn before me, and I believed it."
+    }
+   ]
+  ]
+ },
+ "union": {
+  "name": "affidavit: secondly",
+  "style": "letter",
+  "size": [
+   0.27,
+   0.34
+  ],
+  "pages": [
+   [
+    {
+     "title": "Secondly: the Union",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "“The ship Union, also of Nantucket, was in the year 1807 totally lost off the Azores by a similar onset, but the authentic particulars of this catastrophe I have never chanced to encounter, though from the whale hunters I have now and then heard casual allusions to it.”",
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Sworn before me, and I believed it."
+    }
+   ]
+  ]
+ },
+ "commodore": {
+  "name": "affidavit: thirdly",
+  "style": "letter",
+  "size": [
+   0.27,
+   0.34
+  ],
+  "pages": [
+   [
+    {
+     "title": "Thirdly: the Commodore",
+     "points": 46
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "“But he was stopped on the way by a portly sperm whale, that begged a few moments’ confidential business with him. That business consisted in fetching the Commodore’s craft such a thwack, that with all his pumps going he made straight for the nearest port to heave down and repair.”",
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "Sworn before me, and I believed it."
+    }
+   ]
+  ]
+ },
+ "roll": {
+  "name": "member-roll",
+  "style": "letter",
+  "size": [
+   0.27,
+   0.36
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Honor and Glory of Whaling",
+     "center": true,
+     "points": 44
+    },
+    {
+     "small": "Members of the Order",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "PERSEUS\nST. GEORGE\nHERCULES (as a guest)\nJONAH (from the inside)\nVISHNOO, Grand Master",
+     "center": true,
+     "points": 36
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "“What club but the whaleman’s can head off like that?”",
+     "center": true,
+     "points": 30
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Subs. are overdue from all five.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "fossil": {
+  "name": "label",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "One bone of the back",
+     "points": 44
+    },
+    {
+     "text": "From Alabama. The doctors there named it Basilosaurus, king of the lizards. Professor Owen looked again and found that it was a whale.",
+     "points": 32
+    },
+    {
+     "text": "“Then the whole world was the whale’s; and, king of creation, he left his wake along the present lines of the Andes and the Himmalehs.”",
+     "points": 32
+    },
+    {
+     "hand": "I keep it by the door. It is good for perspective.",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "clock": {
+  "name": "label",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "text": "This clock stopped at the minute given in the eighty-fifth chapter: “fifteen and a quarter minutes past one o’clock P.M. of this sixteenth day of December, A.D. 1851.”",
+     "points": 36
+    },
+    {
+     "text": "It may be wound. It will think better of it.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "desk_1": {
+  "name": "note on the desk",
+  "style": "note",
+  "size": [
+   0.17,
+   0.19
+  ],
+  "paper": "e6dabb",
+  "pages": [
+   [
+    {
+     "hand": "Whales I have found in books: 4,306."
+    },
+    {
+     "hand": "Whales I have found: 0."
+    },
+    {
+     "hand": "Asked the mate if I might go up to the masthead. He said, what for? I said, for reference."
+    }
+   ]
+  ]
+ },
+ "desk_2": {
+  "name": "letter, not sent",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "text": "Sir,"
+    },
+    {
+     "text": "I have read your book. I am in it for two pages, at the front, where nobody will look."
+    },
+    {
+     "text": "You call me a poor devil, and a grub-worm. You also say that you sometimes love to sit with me, and feel poor-devilish too."
+    },
+    {
+     "text": "I have kept a second glass here since. It is quite clean."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "the Sub-Sub"
+    }
+   ]
+  ]
+ },
+ "desk_3": {
+  "name": "slip in a book",
+  "style": "note",
+  "size": [
+   0.13,
+   0.12
+  ],
+  "paper": "e6dabb",
+  "pages": [
+   [
+    {
+     "hand": "Do not look for the white one. It has no number, so I can’t have lost it."
+    },
+    {
+     "hand": "It is never where I find it."
+    }
+   ]
+  ]
+ },
+ "catalog": {
+  "name": "card on the catalog",
+  "style": "note",
+  "size": [
+   0.15,
+   0.13
+  ],
+  "paper": "e6dabb",
+  "pages": [
+   [
+    {
+     "hand": "Extracts, 80. I was told to find everything ever said about the whale."
+    },
+    {
+     "hand": "Began with Genesis. It seemed quickest."
+    }
+   ]
+  ]
+ },
+ "hammock": {
+  "name": "note by the hammock",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "paper": "e6dabb",
+  "pages": [
+   [
+    {
+     "hand": "Shelved to the letter W and lay down."
+    },
+    {
+     "hand": "When she rolls to leeward I read the backs of the Folios. When she rolls to windward, the Octavos. In a calm I sleep."
+    }
+   ]
+  ]
+ },
+ "borrower": {
+  "name": "borrower’s card",
+  "style": "plain",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "paper": "e4d8b8",
+  "accent": "6e2a22",
+  "pages": [
+   [
+    {
+     "title": "BORROWER’S CARD",
+     "points": 44
+    },
+    {
+     "text": "Ivy, ship’s boy"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Atlas of the Pacific",
+       "returned"
+      ],
+      [
+       "Same, again",
+       "returned"
+      ],
+      [
+       "Knots, and How to Leave Them",
+       "returned"
+      ],
+      [
+       "The lower half of the ladder",
+       "returned"
+      ],
+      [
+       "Something white, no title",
+       "out"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "She said it followed her up. I have written it down as a loan.",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "handling": {
+  "name": "card in the case",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "title": "Please touch",
+     "points": 48,
+     "center": true
+    },
+    {
+     "text": "A jaw, for its size. A tooth, for its weight. A blade of baleen, for its tune: run a thumb along the edge.",
+     "points": 32
+    },
+    {
+     "small": "All three were given back to the library by a whale who had done with them."
+    }
+   ]
+  ]
+ },
+ "horn": {
+  "name": "label by the horn",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "To hear the whale",
+     "points": 44
+    },
+    {
+     "text": "Put an ear to the horn and turn it slowly. The other end is through the planks.",
+     "points": 34
+    },
+    {
+     "hand": "It says in the eighty-fifth that he has no voice. I leave this here without comment.",
+     "points": 42
+    }
+   ]
+  ]
+ }
+}

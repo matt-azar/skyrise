@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4d08854e8e92bba7eaf34cad0299988e as 88286229553d083e008b4dfe64c97be4
+
+[ext_resource type="Script" path="res://game/props/moby/library_white.gd" id="ext_1"]
+
+[node name="MobyLibraryWhite" type="StaticBody3D" unique_id=728788193]
+script = ExtResource("ext_1")
