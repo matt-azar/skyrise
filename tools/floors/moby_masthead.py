@@ -24,6 +24,20 @@ def ring(r, y, x=0, z=0, rad=.012, mat=ROPE, turns=1):
     return tube([[x+r*math.cos(i*math.tau/14), y+i/n*rad*1.7*turns, z+r*math.sin(i*math.tau/14)] for i in range(n+1)], rad, mat, sides=6)
 
 
+def casks():
+    """A cask on end with a coil on it, and one on its side with a wedge."""
+    side = lambda r, h: [[0, 0], [r*.84, 0], [r*.93, h*.2], [r, h*.42], [r, h*.58], [r*.93, h*.8], [r*.84, h], [r*.79, h], [r*.79, h-.03], [0, h-.03]]
+    hoops = lambda r, h: [([[r*k, 0], [r*k+.006, .002], [r*k+.006, .036], [r*k, .038]], h*y) for k, y in ((.88, .07), (.955, .22), (.955, .735), (.88, .885))]
+    q = [lathe(side(.3, .82), -.3, 0, 0, "#6a4e38 r0.8", 20), *[lathe(p, -.3, y, 0, IRON, 20) for p, y in hoops(.3, .82)]]
+    q += [ring(.17-.02*k, .8+.004*k, x=-.3, rad=.011, turns=3) for k in range(4)]
+    q += [lathe(side(.24, .66), .3, .24, -.33, "#5f4531 r0.8", 20, turn=[90, 0, 0])]
+    q[-1]["at"] = [.3, -.09, 0] # Turned about its middle.
+    for p, y in hoops(.24, .66):
+        o = lathe(p, .3, 0, 0, IRON, 20, turn=[90, 0, 0]); o["at"] = [.3, rn(.24-.019), rn(y+.019-.33)]; q.append(o)
+    q += [b(.12, .06, .1, x, 0, .1, OAK, turn=[0, 0, t]) for x, t in ((.14, -20), (.46, 20))]
+    return prop(q+[hit(.6, .82, .6, -.3, 0, 0), hit(.48, .48, .66, .3, 0, 0)], merge=True)
+
+
 def lantern(out=.34):
     y = -.38 # From a bracket on the wall, by the bracket's foot.
     q = [b(.07, .3, .03, 0, -.15, .015, IRON), tube([[0, .1, .03], [0, .13, .2], [0, .1, out]], .012, IRON, sides=6), tube([[0, -.1, .03], [0, .0, .13], [0, .115, .22]], .009, IRON, sides=6),
@@ -72,7 +86,7 @@ def bench_body():
 
 
 def knot_board():
-    q = [b(1.86, 1.36, .03, 0, .94, .015, PINE), *[b(1.96, .06, .05, 0, y, .025, OAK) for y in (.89, 2.29)], *[b(.06, 1.46, .05, x, .89, .025, OAK) for x in (-.95, .95)], b(.13, .3, .025, 1.07, 1.47, .0125, PINE)]
+    q = [b(1.86, 1.36, .03, 0, .94, .015, PINE), *[b(1.96, .06, .05, 0, y, .025, OAK) for y in (.89, 2.29)], *[b(.06, 1.46, .05, x, .89, .025, OAK) for x in (-.95, .95)], b(.2, .34, .025, 1.14, 1.47, .0125, PINE)]
     q += [b(.012, 1.3, .012, x, .97, .035, OAK) for x in (-.28, .28)] + [b(1.8, .012, .012, 0, 1.62-.006, .035, OAK)]
     return prop(q, script="moby/masthead_knots", merge=True)
 
@@ -133,7 +147,7 @@ PROPS = {
     "moby_masthead_paper": prop(script="moby/masthead_paper"),
     "moby_masthead_feather": hawk_feather(),
     "moby_masthead_settle": bench(1.5), "moby_masthead_bracket": bracket(), "moby_masthead_lantern": lantern(), "moby_masthead_anchor": anchor(),
-    "moby_masthead_barrels": prop([hit(1.2, .9, .8, 0, 0, 0)], [model("wooden_barrels_01")]),
+    "moby_masthead_barrels": casks(),
     "moby_masthead_crate": prop([hit(.9, .45, .55, 0, 0, 0)], [model("wooden_crate_02", 0, .01, 0)]),
     "moby_masthead_stool": prop([], [model("wooden_stool_01")], seats=[{"at": [0, .42, 0], "size": [.45, .6, .45]}]),
     "moby_masthead_coil": prop([ring(.24-.022*k, .012+.004*k, rad=.012, turns=3) for k in range(6)], merge=True),
@@ -168,34 +182,36 @@ def place():
         m("print_yard", "paper", -11.9, WALL, y=1.72, picture="shipyard", height=.56),
         m("flags", "flags", 15.6, WALL), m("flag_board", "paper", 17.7, WALL, y=1.6, picture="flag_board", height=.66, framed=False),
         *[m(f"lean_{i}", "lean", x, 3.55) for i, x in enumerate((-12, 6.4))],
-        *[m(f"lantern_{i}", "lantern", x, WALL, y=2.45) for i, x in enumerate((-18.4, -7.9, -3.6, 1.6, 6.4, 12.9, 18.8))],
-        *[m(f"bracket_{i}", "bracket", x, WALL) for i, x in enumerate((-18.0, -13.2, -7.2, -2.0, 3.4, 8.6, 13.6))],
+        *[m(f"lantern_{i}", "lantern", x, WALL, y=2.45) for i, x in enumerate((-18.4, -13.2, -7.9, -3.6, 1.6, 6.4, 12.9, 18.8))],
+        *[m(f"bracket_{i}", "bracket", x, WALL) for i, x in enumerate((-18.0, -14.6, -7.2, -2.0, 3.4, 8.6, 13.6))],
         m("barrels", "barrels", -19.1, 1.95, 90), m("anchor", "anchor", 19.35, 2.5, 90), m("coil_1", "coil", -18.0, 1.85), m("coil_2", "coil", 19.4, 1.75), m("crate", "crate", 13.2, 1.75),
     ]
     loft = [
         m("sail", "berth", 15.0, -8.6, hammock=False), m("bench", "bench", 15.2, -4.9, 180), m("knots", "knots", 13.35, 1.2, 180), m("hammock", "berth", 17.9, .15),
-        m("stove", "stove", 19.4, -4.25, 270), m("stool", "stool", 18.3, -3.4, 30), m("green_locker", "locker", 19.62, -6.85, 270), m("bolts", "bolts", 8.43, -11.6, 90),
-        m("telescope", "telescope", 12.7, -14.1, 180), m("nest", "nest", 18.1, -13.1), m("vane", "vane", 15.3, -14.1), m("rods", "rods", 8.85, -14.62), m("tackle", "tackle", 13.9, -11.9),
+        m("stove", "stove", 19.4, -5.55, 270), m("stool", "stool", 18.3, -4.6, 30), m("green_locker", "locker", 19.62, -8.15, 270), m("bolts", "bolts", 8.43, -11.6, 90),
+        m("telescope", "telescope", 12.7, -14.1), m("nest", "nest", 18.1, -13.1), m("vane", "vane", 15.3, -14.1), m("rods", "rods", 8.85, -14.62), m("tackle", "tackle", 13.9, -11.9),
         m("curtain", "hung", 12.0, -11.0, 90, way="curtain", width=2.6, length=3.75, up=4.3), m("slung", "hung", 16.6, -6.6, 90, way="slung", width=3.2, length=6.0, up=3.95),
         m("sail_plan", "paper", 8.1, -8.4, 90, y=1.65, picture="sail_plan", height=.85, framed=False), doc("canvas", "canvas", 8.12, -7.45, 90, standing=True),
-        doc("nest_notice", "nest", 19.83, -12.05, 270, y=1.5, **up),
+        doc("nest_notice", "nest", 19.83, -10.75, 270, y=1.5, **up),
         *[m(f"tie_{i}", "tie", 14, z, y=4.35) for i, z in enumerate((-12.9, -9.3, -5.6, -1.9))],
         m("kite_1", "kite", 13.4, -3.4, 35, y=3.6), m("kite_2", "kite", 18.6, -9.9, -60, y=3.7),
-        m("spar", "spar", 14.4, -1.9), m("barrels_2", "barrels", 11.5, -14.4), m("coil_3", "coil", 16.6, -11.0), m("coil_4", "coil", 12.4, -5.6), m("crate_2", "crate", 19.4, -9.3, 90), m("stool_2", "stool", 12.45, .2, 10),
+        m("spar", "spar", 14.4, -1.9), m("barrels_2", "barrels", 11.5, -14.4), m("coil_3", "coil", 16.6, -11.0), m("coil_4", "coil", 12.4, -5.6), m("crate_2", "crate", 19.4, -9.75, 90), m("stool_2", "stool", 12.45, .2, 10),
     ]
     g = lambda id, x, z, y, e=.8, r=5.5, c=OIL: Lt("masthead_"+id, x, z, y, (.2, .2), e, r, c, panel=False)
-    glow = [g(f"gallery_{i}", x, 1.95, 2.35, .6, 4.6) for i, x in enumerate((-18.4, -7.9, -3.6, 1.6, 6.4, 12.9, 18.8))]
-    glow += [g("loft_1", 13.4, -.7, 3.0, .9, 6), g("loft_2", 15.0, -4.6, 3.1, 1.0, 6.5), g("loft_3", 10.3, -9.6, 3.2, .8, 6), g("loft_4", 17.4, -11.6, 3.2, .7, 6), g("loft_dusk", 14.0, -14.0, 2.6, .6, 6, DUSK), g("loft_dusk_east", 19.2, -8.6, 2.4, .5, 5.5, DUSK)]
+    glow = [g(f"gallery_{i}", x, 1.95, 2.35, .6, 4.6) for i, x in enumerate((-18.4, -13.2, -7.9, -3.6, 1.6, 6.4, 12.9, 18.8))]
+    glow += [g("loft_1", 13.4, -.7, 3.0, .9, 6), g("loft_2", 15.0, -4.6, 3.1, 1.0, 6.5), g("loft_3", 10.2, -11.4, 3.2, .9, 6.5), g("loft_5", 13.4, -9.6, 3.3, .6, 5.5), g("loft_4", 17.4, -11.6, 3.2, .7, 6), g("loft_dusk", 14.0, -14.0, 2.6, .3, 6, DUSK), g("loft_dusk_east", 19.2, -8.6, 2.4, .25, 5.5, DUSK)]
     return {"props": on(WHARF, P("masthead_rigging", "moby_masthead_rigging", *CLIMB)) + on(ALOFT, *gallery, *loft), "lights": on(ALOFT, *glow)}
 
 
 def V(name, x, z, yaw, pitch=0, y=1.67, level=56, **k): return {"name": name, "level": level, "at": [x, y, z], "yaw": yaw, "pitch": pitch, **k}
-def use(name, node, path="Station", **k): return {"name": name, "level": 56, "station": f"Generated/Props/Masthead{node}/{path}", "use": True, **k}
+def use(name, node, path="Station", **k): return {"name": name, "level": 56, "at": [0, 1.67, 2.4], "yaw": 180, "pitch": 0, "station": f"Generated/Props/Masthead{node}/{path}", "use": True, **k}
 
 
 VIEWS = [
     V("gallery", -9.5, 2.6, 262, -4), V("gallery_east", 8.5, 2.7, 270, -4), V("wall_west", -4.2, 3.2, 0), V("wall_east", 4.4, 3.2, 0), V("wall_far", 15.8, 3.3, 0), V("wall_inn", -14, 3.3, 0),
     V("loft", 11.2, .6, 330, -4), V("loft_north", 19.2, -1.2, 40, -4), V("loft_south", 12.6, -13.6, 205, -6), V("loft_east", 11.0, -8.0, 272, -8), V("nest", 15.8, -11.4, 318, 0), V("bolts", 10.9, -9.4, 60, -6),
-    V("plank", .6, 3.0, 180, -2), V("top", .6, 8.7, 200, 10, 2.05), V("sails", -14, 3.0, 230, 12),
-    use("bench", "Bench"), use("knots", "Knots"), use("flags", "Flags"), use("halyards", "Halyards"), use("links", "Corpusants"),
+    V("rods", 10.6, -12.2, 36, -12), V("nest_near", 16.7, -11.7, 315, 8), V("bench_near", 13.6, -2.9, 322, -22), V("stove", 17.5, -4.2, 306, -14), V("hats", 2.9, 2.6, 10, 0), V("hammock", 16.6, -2.0, 205, -8), V("board", 13.35, -.7, 180, -2),
+    V("deck", -1.0, 11.6, 25, 22, 1.67, 55), V("plank", .6, 3.0, 180, -2), V("top", .6, 8.7, 200, 10, 2.05), V("sails", -14, 3.0, 230, 12),
+    use("bench", "Bench"), use("knots", "Knots"), use("flags", "Flags"), use("halyards", "Halyards"), use("links", "Corpusants"), use("nest_in", "Nest", "Perch"), use("glass", "Telescope"), use("hammock_in", "Hammock", "Sling/Berth"), use("lean", "Lean1", "Perch"),
+    {**use("masthead", "Rigging", "Masthead")},
 ]

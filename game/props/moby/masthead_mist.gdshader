@@ -37,5 +37,5 @@ void fragment() {
 	float thin = texture(sheet, region.xy + clamp(uv + vec2(0.05 * sin(seed), 0.07), vec2(0.02), vec2(0.98)) * region.zw).a;
 	a *= mix(1.0, thin * (0.35 + 0.65 * up), gone) * (1.0 - gone * gone);
 	ALBEDO = tint.rgb;
-	ALPHA = clamp(a * tint.a * 1.25, 0.0, 1.0);
+	ALPHA = clamp(a * tint.a * 0.95, 0.0, 1.0);
 }

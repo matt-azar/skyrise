@@ -15,9 +15,9 @@ const GROUP := &"moby_masthead_whales"
 const LAYER := 2 # Outdoors, with the city.
 ## Where, with the way the street runs in degrees in the middle.
 const SOUTH: Array[Vector3] = [
-	Vector3(40, 0, 545), Vector3(50, 90, 431), Vector3(40, 180, 420), Vector3(-467, 90, 351), Vector3(-356, 270, 272), Vector3(-589, 90, 430),
-	Vector3(-609, 270, 271), Vector3(-752, 90, 430), Vector3(-1118, 270, 668), Vector3(-1057, 0, 985), Vector3(-1480, 20, 1140), Vector3(-1660, 180, 1410),
-	Vector3(-1840, 0, 1140), Vector3(-1750, 200, 780), Vector3(-2020, 0, 1500), Vector3(-1750, 160, 2220),
+	Vector3(-467, 90, 351), Vector3(-589, 270, 430), Vector3(-782, 0, 385), Vector3(-803, 90, 589), Vector3(-1057, 180, 781), Vector3(-1026, 270, 509),
+	Vector3(-783, 180, 1177), Vector3(-1480, 20, 1140), Vector3(-1480, 0, 690), Vector3(-1750, 200, 870), Vector3(-1750, 180, 1320), Vector3(-2110, 0, 1410),
+	Vector3(-2110, 160, 1050), Vector3(-2020, 0, 2580), Vector3(-1750, 160, 2220),
 ]
 const NORTH: Array[Vector3] = [
 	Vector3(490, 40, -330), Vector3(90, 90, -1230), Vector3(-20, 270, -1260), Vector3(170, 120, -1210), Vector3(500, 200, -320), Vector3(2100, 0, -2120), Vector3(2460, 180, -2240),
@@ -111,7 +111,7 @@ func _plan() -> void:
 	kind = randi() % 3 as Kind
 	if _facing == SOUTH and _count > 4 and randf() < 0.12: # The spirit-spout, off the Hudson shore.
 		kind = Kind.SPIRIT
-		spot = SOUTH[13]
+		spot = SOUTH[-1]
 	pause = randf_range(5.0, 12.0)
 
 
@@ -163,15 +163,18 @@ func _rise() -> void:
 func _pose() -> void:
 	var up := smoothstep(0.0, 2.2, age)
 	var roll := smoothstep(13.4, 18.0, age)
-	var on := _whale.basis.orthonormalized().z * age * 0.012 * length_of()
+	var on := _whale.basis.orthonormalized().z * age * 0.004 * length_of()
 	_whale.global_position = Vector3(spot.x + on.x, _whale.global_position.y, spot.z + on.z)
 	var back := _backs[mini(kind, 2)]
 	# It lifts its head, lies along the surface, then goes over like a wheel.
 	back.rotation.x = -0.16 * (1.0 - up) + 0.5 * roll
 	back.position = Vector3(0, -0.085 * (1.0 - up) - 0.028 + 0.02 * sin(age * 1.3) * up + 0.05 * sin(PI * minf(roll * 1.5, 1.0)) - 0.22 * smoothstep(0.35, 1.0, roll), 0.1 * roll)
 	var tail := smoothstep(15.6, 18.0, age) * (1.0 - smoothstep(18.4, 21.0, age))
-	_flukes.position = Vector3(0, -0.2 + 0.24 * tail, -0.22)
-	_flukes.rotation.x = lerpf(-0.9, 0.25, smoothstep(16.4, 19.6, age))
+	_flukes.position = Vector3(0, -0.34 + 0.4 * tail, -0.22)
+	# Broadside to whoever is watching, as nearly as it ever happens.
+	var way := atan2(-_whale.global_position.x, -_whale.global_position.z)
+	_flukes.rotation = Vector3(lerpf(-0.9, 0.25, smoothstep(16.4, 19.6, age)), way - _whale.rotation.y + 0.35, 0)
+	_flukes.scale = Vector3.ONE * 1.8
 	var since := -1.0
 	for at: float in BLOWS:
 		if age >= at and age < 13.4 + 1.5:

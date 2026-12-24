@@ -56,7 +56,12 @@ func _ready() -> void:
 	var steel := BowlingAssembly.new()
 	steel.lathe([Vector2(0, 0), Vector2(0.0016, 0.012), Vector2(0.0019, 0.05), Vector2(0.0013, 0.088), Vector2(0, 0.09)], Vector3.ZERO, "#b9bcbe r0.25 m0.9", Vector3.ZERO, 6)
 	# The palm: a strap of rawhide round the hand with an iron thimble in it.
-	steel.tube([Vector3(-0.045, 0.105, 0.02), Vector3(-0.02, 0.1, -0.03), Vector3(0.03, 0.1, -0.03), Vector3(0.055, 0.107, 0.02), Vector3(0.03, 0.115, 0.055), Vector3(-0.02, 0.115, 0.055), Vector3(-0.045, 0.105, 0.02)], 0.009, "#6b4a2c r0.8", 6)
+	for lift: float in [0.0, 0.007, 0.014]:
+		var strap: Array[Vector3] = []
+		for k: int in 19:
+			var a := TAU * k / 18.0
+			strap.append(Vector3(0.005 + 0.05 * sin(a), 0.1 + lift + 0.006 * cos(a), 0.012 + 0.042 * cos(a)))
+		steel.tube(strap, 0.006, "#6b4a2c r0.8", 6)
 	steel.cylinder(0.012, 0.006, Vector3(0.0, 0.094, 0.0), "#5a5c5e r0.4 m0.8")
 	part(steel.build(), Vector3.ZERO, _needle)
 	_thread = part(ImmediateMesh.new(), Vector3.ZERO)

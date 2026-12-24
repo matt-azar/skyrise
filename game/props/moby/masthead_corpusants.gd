@@ -80,19 +80,19 @@ func _make_flames() -> void:
 	for yard: Array in YARDS:
 		for side: float in [-1.0, 1.0]:
 			var tip := Vector3(float(yard[0]) + float(yard[3]), float(yard[1]) + 0.03, 0) + Basis(Vector3.UP, deg_to_rad(BRACE)) * Vector3(0, 0, side * float(yard[2]))
-			many.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(0.16, 0.5, 1)), from + tip))
+			many.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(0.26, 0.78, 1)), from + tip))
 			many.set_instance_custom_data(n, Color(float(n) * 0.37, 0, 0))
 			n += 1
 	for head: Vector3 in MASTHEADS:
 		for k: int in 3:
 			var lean := (k - 1) * 0.16
-			many.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(0.13, 0.36 if k != 1 else 0.48, 1)), from + head + Vector3(0.0 if k != 1 else -0.13, -absf(lean) * 0.3, lean)))
+			many.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(0.2, 0.5 if k != 1 else 0.7, 1)), from + head + Vector3(0.0 if k != 1 else -0.13, -absf(lean) * 0.3, lean)))
 			many.set_instance_custom_data(n, Color(float(n) * 0.37, 0, 0))
 			n += 1
 	_flames = MultiMeshInstance3D.new()
 	_flames.multimesh = many
 	_flames.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_flames.custom_aabb = AABB(from + Vector3(-13, 4, -4), Vector3(22, 7, 8))
+	_flames.custom_aabb = AABB(from + Vector3(-13, 3.5, -5.5), Vector3(22, 7, 11))
 	_flames.hide()
 	add_child(_flames)
 	_lamp = lamp(from + Vector3(0, 7.4, 0), COLD, 0.0, 13.0)

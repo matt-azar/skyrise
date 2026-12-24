@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-EYE = (0.6, 231.0, 9.4)
+EYE = (0.96, 230.9, 10.1)
 CELL, HALF = 2.0, 3000  # Meters.
 SILL = math.radians(52)  # The windows show nothing steeper than this.
 
@@ -40,6 +40,25 @@ def room(high, x, z, y=1.0):
     return float(np.min(line[ok] - high[j[ok], i[ok]]))
 
 
+def glass(x, y, z):
+    """How far from the nearest post or beam the line of sight goes through the hall's windows. The
+    panes are those of aloft_south, aloft_west and aloft_east in tools/floors/moby_dick.py, and the
+    wharf's below them. The walls are 0.3 m thick, so both faces count."""
+    dx, dy, dz = x - EYE[0], y - EYE[1], z - EYE[2]
+    west = abs(EYE[0] + dx * 5.2 / dz) > 20 if dz > 0 else True
+    least = 9.0
+    for face in (-0.15, 0.15):
+        if west:
+            t = (math.copysign(20 + face, dx) - EYE[0]) / dx
+            pane = (EYE[2] + dz * t - 2.35) % 3.0
+        else:
+            t = (15.0 + face - EYE[2]) / dz
+            pane = (EYE[0] + dx * t + 19.3) % 3.0
+        high = EYE[1] + dy * t - 222.4
+        least = min(least, pane, 2.6 - pane, max(min(high - 0.2, 3.7 - high), min(high - 4.4, 8.8 - high)))
+    return least
+
+
 def main():
     high = heights()
     found = []
@@ -61,7 +80,9 @@ def main():
         if z < 60 or abs(side) > 70 or far < 150 or far > 3300 or math.atan2(EYE[1], far) > SILL:
             continue
         seen = next((y for y in range(1, 30, 3) if room(high, x, z, y) > 1.5 and room(high, x + 6, z, y) > 0), None)
-        if seen is not None:
+        long = min(max(math.hypot(x, z) * 0.085, 46), 190)
+        clear = min(glass(x, 1, z), glass(x, long * 0.32, z))
+        if seen is not None and clear > 0.2 and seen < (9 if "RIVER" in name or name == "HUDSON" else 17):
             good.append((side, far, name, x, z, way, seen))
     good.sort()
     kept = []

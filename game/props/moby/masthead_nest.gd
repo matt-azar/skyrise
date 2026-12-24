@@ -17,7 +17,7 @@ const THINGS: Dictionary[StringName, String] = {
 var nips := 0
 var umbrella_up := false
 var locker_open := false
-var screen_yaw := 0.0
+var screen_yaw := PI
 
 var perch: MobyMastheadPerch
 var looking: StringName = &""
@@ -101,7 +101,7 @@ func _build() -> void:
 			var r := R - 0.055 + 0.075 * sin(PI * (0.12 + 0.76 * v)) + 0.0025 * (i * 7 % 3)
 			return Vector3(sin(b) * r, FLOOR + v * 1.26, cos(b) * r)
 		art.add(MobyMastheadKit.cloth(1, 7, stave, null), Vector3.ZERO, ["#6a4e38 r0.8", "#5f4531 r0.8", "#72563e r0.8"][i * 5 % 3])
-	for hoop: Array in [[0.08, 0.583], [0.3, 0.618], [0.95, 0.621], [1.17, 0.588]]:
+	for hoop: Array in [[0.08, 0.596], [0.3, 0.618], [0.95, 0.621], [1.17, 0.593]]:
 		art.lathe([Vector2(float(hoop[1]), 0), Vector2(float(hoop[1]) + 0.005, 0.002), Vector2(float(hoop[1]) + 0.005, 0.045), Vector2(float(hoop[1]), 0.047)], Vector3(0, FLOOR + float(hoop[0]), 0), iron, Vector3.ZERO, 32)
 	art.lathe([Vector2(0.545, 0), Vector2(0.545, 0.03), Vector2(0.605, 0.03), Vector2(0.605, 0), Vector2(0.545, 0)], Vector3(0, FLOOR + 1.245, 0), dark, Vector3.ZERO, 32)
 	art.cylinder(0.545, 0.04, Vector3(0, FLOOR + 0.02, 0), dark, Vector3.ZERO, 26)
@@ -145,7 +145,7 @@ func _build() -> void:
 	glass_.lathe([Vector2(0.022, 0), Vector2(0.012, 0.012), Vector2(0.012, 0.035), Vector2(0.015, 0.037), Vector2(0.015, 0.044), Vector2(0, 0.044)], Vector3(0, 0.128, 0), "#24382a r0.12 m0.1", Vector3.ZERO, 12)
 	glass_.cylinder(0.01, 0.022, Vector3(0, 0.18, 0), "#a07c50 r0.9")
 	glass_.box(Vector3(0.05, 0.05, 0.001), Vector3(0.0315, 0.07, 0), "#d8caa6 r0.9", Vector3(0, 90, 0))
-	glass_.text("Ink", 0.026, Vector3(0.0325, 0.07, 0), "#25356b r0.9", "hand", Vector3(0, 90, 0))
+	glass_.text("Ink", 0.026, Vector3(0.0325, 0.07, 0), "#25356b r0.9", "serif_bold", Vector3(0, 90, 0))
 	part(glass_.build(), Vector3.ZERO, _bottle)
 	_needle = pivot(Vector3(0.455, FLOOR + 1.026, 0.0))
 	box(Vector3(0.004, 0.0015, 0.07), Vector3.ZERO, "#2f4660 r0.3 m0.7", _needle)

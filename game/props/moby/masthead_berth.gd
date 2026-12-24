@@ -52,6 +52,7 @@ func _hang() -> void:
 		Blocks.add_shape(self, "Post%d" % int(side), Vector3(0.14, 2.6, 0.14), Vector3(side * 1.52, 1.3, -0.1))
 	part(art.build(), Vector3.ZERO)
 	_sling = pivot(Vector3(0, 2.1, 0))
+	_sling.name = "Sling"
 	var bed := func(u: float, v: float) -> Vector3:
 		var x := lerpf(-1.02, 1.02, u)
 		var sag := -1.36 + 0.42 * pow(absf(x) / 1.02, 2.2)
@@ -62,7 +63,7 @@ func _hang() -> void:
 	for side: float in [-1.0, 1.0]:
 		for i: int in 9:
 			lines.tube([Vector3(side * 1.02, -0.94 + 0.17 * pow((i - 4) / 4.0, 2.0), (i - 4) * 0.042), Vector3(side * 1.42, -0.01, 0)], 0.0035, "#8f7a55 r0.95", 4)
-	lines.rounded(Vector3(0.3, 0.09, 0.4), 0.04, Vector3(-0.72, -1.17, 0), "#7f8a92 r0.95", Vector3(0, 0, -20))
+	lines.rounded(Vector3(0.3, 0.09, 0.4), 0.04, Vector3(-0.72, -1.095, 0), "#7f8a92 r0.95", Vector3(0, 0, -30))
 	var blanket := func(u: float, v: float) -> Vector3:
 		var x := lerpf(-0.15, 0.95, u)
 		var z := (v - 0.5) * 2.0

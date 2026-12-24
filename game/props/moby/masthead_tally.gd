@@ -15,7 +15,7 @@ func _ready() -> void:
 		art.box(q[0], q[1], "#6d5a44 r0.85")
 	art.text("Raised from the masthead", 0.05, Vector3(0, 0.185, 0.021), CHALK, "serif_bold")
 	for i: int in ROWS.size():
-		art.text(String(ROWS[i][1]), 0.058, Vector3(-0.2, 0.08 - i * 0.12, 0.021), CHALK, "hand")
+		art.text(String(ROWS[i][1]), 0.05, Vector3(-0.175, 0.08 - i * 0.12, 0.021), CHALK, "serif_bold")
 	art.tube([Vector3(0.24, -0.25, 0.03), Vector3(0.24, -0.4, 0.035), Vector3(0.245, -0.44, 0.03)], 0.002, "#8f7a55 r0.95", 4)
 	art.cylinder(0.007, 0.05, Vector3(0.245, -0.465, 0.03), CHALK, Vector3.ZERO, 8)
 	part(art.build(), Vector3.ZERO)
@@ -37,7 +37,7 @@ func _show() -> void:
 		var count := int(tally.get(ROWS[i][0], 0))
 		var y := 0.075 - i * 0.12
 		if count > 25:
-			art.text(str(count), 0.07, Vector3(0.1, y, 0), CHALK, "hand")
+			art.text(str(count), 0.07, Vector3(0.1, y, 0), CHALK, "serif_bold")
 			any = true
 			continue
 		for k: int in count: # In fives, with a stroke through.

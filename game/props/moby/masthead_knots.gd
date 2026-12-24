@@ -102,7 +102,7 @@ static func cell(i: int) -> Vector3:
 
 ## The seventh, on a hook of its own beside the board. It has no ends.
 func _ivys(art: BowlingAssembly) -> void:
-	var at := Vector3(1.02, 1.62, 0.03)
+	var at := Vector3(1.14, 1.62, 0.03)
 	var path: Array[Vector3] = []
 	for i: int in 73:
 		var t := TAU * i / 72.0
@@ -110,7 +110,7 @@ func _ivys(art: BowlingAssembly) -> void:
 	art.tube(path, 0.0065, "#ddd2b8 r0.7", 7)
 	art.tube([at + Vector3(0, 0.02, -0.03), at + Vector3(0, 0.02, 0.012), at + Vector3(0, 0.035, 0.018)], 0.003, "#26282a r0.6 m0.6", 5)
 	art.box(Vector3(0.11, 0.036, 0.004), at + Vector3(0, -0.13, -0.026), "#d8caa6 r0.9", Vector3(0, 0, -3))
-	art.text("Ivy’s", 0.03, at + Vector3(0, -0.13, -0.0235), "#25356b r0.9", "hand", Vector3(0, 0, -3))
+	art.text("Ivy’s", 0.03, at + Vector3(0, -0.13, -0.0235), "#25356b r0.9", "serif_bold", Vector3(0, 0, -3))
 
 
 func capture() -> Variant:

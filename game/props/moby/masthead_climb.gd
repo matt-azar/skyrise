@@ -17,6 +17,7 @@ const NAMES: Array[String] = ["Sperm whale", "Right whale", "Fin-back"]
 const KEYS: Array[String] = ["sperm", "right", "fin"]
 const CLIMB_HINT := "[W]  Up      [S]  Down      [Esc]  Give it up"
 const WATCH_HINT := "[Mouse]  Look      [Space]  Sing out      [Q]  Spyglass      [Esc]  Come down"
+const WATCH := 0.8 # To the southwest, where the river is. Radians from south.
 const HERE := &"masthead"
 
 var stage := Stage.NONE
@@ -56,7 +57,7 @@ func _ready() -> void:
 		# Two places to take hold: the foot of the shrouds, and where they come up over the rim.
 		_add(side, "Climb the rigging", CLIMB_HINT, Vector3(1.4, 1.4, 0.4), Vector3(-0.9, 1.7, s * 3.6))
 		_add(StringName(side + "_top"), "Climb down to the deck", CLIMB_HINT, Vector3(0.8, 0.8, 0.5), Vector3(-0.6, TOP + 0.45, s * 0.92))
-	_paths[&"masthead"] = _curve([Vector3(-0.48, TOP + EYE, 0.62), Vector3(-0.25, TOP + EYE + 0.35, 0.64), Vector3(0.15, 7.6, 0.6), Vector3(0.33, 8.5, 0.42)])
+	_paths[&"masthead"] = _curve([Vector3(-0.48, TOP + EYE, 0.62), Vector3(-0.25, TOP + EYE + 0.35, 0.64), Vector3(0.15, 7.6, 0.72), Vector3(0.36, 8.5, 0.7)])
 	_add(&"masthead", "Climb to the masthead", WATCH_HINT, Vector3(0.5, 1.5, 0.5), Vector3(0.33, TOP + 1.75, 0))
 	_fence()
 	_furnish()
@@ -192,6 +193,7 @@ func _place(_delta: float) -> void:
 		tip = lerpf(0.05, 0.62, smoothstep(0.2, 0.45, t)) * (1.0 - smoothstep(0.7, 1.0, t))
 	else:
 		tip = 0.5 * sin(PI * t)
+		yaw = PI - WATCH * smoothstep(0.3, 1.0, t)
 	_eyes.position += Vector3(sway.x * 0.03, 0, sway.y * 0.05)
 	_eyes.basis = Basis.from_euler(Vector3(tip + absf(hand) * 0.02, yaw, hand * 0.03 + sway.y * 0.025))
 
@@ -219,7 +221,7 @@ func _watch(delta: float) -> void:
 	var tilt := 0.014 + 0.17 * reverie * reverie
 	var a := _time * 0.62
 	_eyes.position = _path.sample_baked(_path.get_baked_length()) + Vector3(sin(a * 0.7) * wide * 0.4, -0.12 * reverie, cos(a) * wide * 0.5)
-	_eyes.basis = Basis.from_euler(Vector3(sin(a * 0.7 + 0.6) * tilt * 0.5, PI, sin(a) * tilt))
+	_eyes.basis = Basis.from_euler(Vector3(sin(a * 0.7 + 0.6) * tilt * 0.5, PI - WATCH, sin(a) * tilt))
 	var wanted := GLASS if spyglass else 0.0
 	if wanted > 0.0:
 		_perch.field_of_view = lerpf(_perch.field_of_view if _perch.field_of_view > 0.0 else Settings.field_of_view, wanted, 1.0 - exp(-9.0 * delta))
