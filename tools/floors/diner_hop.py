@@ -164,7 +164,7 @@ def popcorn():
 
 
 kinds["diner_hop_popcorn"] = popcorn()
-wprops("diner_hop", kinds)
+wprops(apart=True, name="diner_hop", props=kinds)
 
 H = lambda id, kind, x, z, yaw=0, y=None, **k: P("hop_" + id, "diner_hop_" + kind, x, z, yaw, y, **k)
 PROPS = [

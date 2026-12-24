@@ -459,7 +459,7 @@ def shoe_shelf():
     return prop(parts, merge=True, lods=True)
 
 
-wprops("diner_juke", {
+wprops(apart=True, name="diner_juke", props={
     "diner_juke_box": jukebox(), "diner_juke_wall_box": wall_box(), "diner_juke_floor": dance_floor(), "diner_juke_stage": bandstand(), "diner_juke_drums": drums(),
     "diner_juke_bass": upright_bass(), "diner_juke_guitar": guitar_and_amplifier(), "diner_juke_mic": microphone(), "diner_juke_desk": band_desk(), "diner_juke_table": table(), "diner_juke_chair": chair(),
     "diner_juke_bins": record_counter(), "diner_juke_player": portable_player(), "diner_juke_hats": hat_rack(), "diner_juke_requests": chalkboard(), "diner_juke_photos": photographs(),

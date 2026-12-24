@@ -10,6 +10,8 @@ const FIELD := "#10231e r0.85"
 const TOWER_X := -0.215
 const FOOT := -0.53
 const TOP := 0.455
+const SHAFT := 0.11 # In proportion: the tower is 40 m wide and about 325 m tall.
+const CELLARS := 0.18 # The basement is wider than the tower, but not drawn to scale.
 
 var _lamp: MeshInstance3D
 var _floors: Array[Dictionary] = [] # Lowest first. Each has id, from and to.
@@ -26,15 +28,15 @@ func _ready() -> void:
 	made.block(Vector3(0, 0, 0.004), Vector3(SIZE.x, SIZE.y, 0.008), FIELD)
 	made.frame("brass", SIZE)
 	made.border(SIZE / 2.0 - Vector2.ONE * 0.022, SIZE / 2.0 - Vector2.ONE * 0.019, 0.0084, 0.0084, BRASS)
-	# The tower, narrower with every setback, and its mast.
-	var steps: Array[Vector2] = [Vector2(0.0, 0.2), Vector2(0.38, 0.165), Vector2(0.66, 0.13), Vector2(0.86, 0.09), Vector2(1.0, 0.0)]
-	for i: int in steps.size() - 1:
-		var low := lerpf(FOOT, TOP, steps[i].x)
-		var high := lerpf(FOOT, TOP, steps[i + 1].x) + (0.012 if i == steps.size() - 2 else 0.0)
-		made.block(Vector3(TOWER_X, (low + high) / 2.0, 0.009), Vector3(steps[i].y + 0.008, high - low + 0.004, 0.002), BRASS)
-		made.block(Vector3(TOWER_X, (low + high) / 2.0, 0.01), Vector3(steps[i].y, high - low - 0.002, 0.002), "#1b352e r0.4")
-	made.block(Vector3(TOWER_X, TOP + 0.05, 0.009), Vector3(0.004, 0.08, 0.002), BRASS)
-	made.block(Vector3(TOWER_X, _height(0.5) - 0.002, 0.0125), Vector3(0.26, 0.004, 0.002), BRASS)
+	# The tower runs straight up from the street. Its crown steps in to the mast.
+	var street := _height(0.5) if _lowest < 1 else FOOT
+	if _lowest < 1:
+		_outline(made, CELLARS, FOOT, street)
+	_outline(made, SHAFT, street, TOP + 0.006)
+	_outline(made, SHAFT * 0.68, TOP + 0.01, TOP + 0.024)
+	_outline(made, SHAFT * 0.36, TOP + 0.028, TOP + 0.042)
+	made.block(Vector3(TOWER_X, TOP + 0.08, 0.009), Vector3(0.004, 0.076, 0.002), BRASS)
+	made.block(Vector3(TOWER_X, street - 0.002, 0.0125), Vector3(CELLARS + 0.02, 0.004, 0.002), BRASS)
 	for stop: Dictionary in stops:
 		if _floors.is_empty() or _floors[-1].id != stop.floor:
 			_floors.append({"id": stop.floor, "from": stop, "to": stop})
@@ -47,10 +49,7 @@ func _ready() -> void:
 		var low := _height(int(about.from.level) - 0.5)
 		var high := _height(int(about.to.level) + 0.5)
 		var middle := (low + high) / 2.0
-		var wide := 0.2
-		for part_step: Vector2 in steps:
-			if middle >= lerpf(FOOT, TOP, part_step.x) and part_step.y > 0.0:
-				wide = part_step.y
+		var wide := SHAFT if middle > street else CELLARS
 		made.block(Vector3(TOWER_X, middle, 0.0115), Vector3(wide - 0.012, maxf(high - low - 0.002, 0.007), 0.002), "#e2bd74 r0.3 m0.45")
 		# A line from the band to its row in the list.
 		var row := lift + i * step
@@ -82,6 +81,13 @@ func _show_names() -> void:
 	for about: Dictionary in _floors:
 		names.insert(0, String(called.get(about.id, about.from.name)) if Visited.has_floor(about.id) else Visited.UNKNOWN)
 	_names.text = "\n".join(names)
+
+
+## A part of the tower: its field with a brass edge.
+func _outline(made: ArtMesh, wide: float, low: float, high: float) -> void:
+	var middle := (low + high) / 2.0
+	made.block(Vector3(TOWER_X, middle, 0.009), Vector3(wide + 0.008, high - low + 0.004, 0.002), BRASS)
+	made.block(Vector3(TOWER_X, middle, 0.01), Vector3(wide, high - low - 0.002, 0.002), "#1b352e r0.4")
 
 
 func _height(level: float) -> float:
