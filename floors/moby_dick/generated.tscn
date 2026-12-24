@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 05509d6e72984462b5cad7e9324e7a48 as 8a816781135bea5d3025394c22699929
+; built from cde180d781e55449f0b395e0e6ad5626 as 84b9e7797a14bb23ae3d55577a624c7b
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -314,7 +314,7 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/moby_inn_sconce.tscn" id="ext_311"]
 [ext_resource type="PackedScene" path="res://game/props/generated/moby_inn_sea_chest.tscn" id="ext_312"]
 [ext_resource type="PackedScene" path="res://game/props/generated/moby_inn_sea_chest_crew.tscn" id="ext_313"]
-[ext_resource type="PackedScene" path="res://game/props/generated/moby_inn_sea_chest_plain.tscn" id="ext_314"]
+[ext_resource type="PackedScene" path="res://game/props/generated/moby_inn_sea_chest_linen.tscn" id="ext_314"]
 [ext_resource type="PackedScene" path="res://game/props/generated/moby_inn_settle.tscn" id="ext_315"]
 [ext_resource type="PackedScene" path="res://game/props/generated/moby_inn_shutter.tscn" id="ext_316"]
 [ext_resource type="PackedScene" path="res://game/props/generated/moby_inn_sign.tscn" id="ext_317"]
@@ -12076,11 +12076,11 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5
 who = "daggoo"
 
 [node name="HoldChestBulkington" parent="Props" unique_id=1724658435 instance=ExtResource("ext_221")]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11.6, 6, 4.35)
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11.52, 6, 4.35)
 who = "bulkington"
 
 [node name="HoldChestSteelkilt" parent="Props" unique_id=192245495 instance=ExtResource("ext_221")]
-transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11.6, 6, 3.3)
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 11.52, 6, 3.3)
 who = "steelkilt"
 
 [node name="HoldBowsPort" parent="Props" unique_id=1229247215 instance=ExtResource("ext_214")]
@@ -12594,6 +12594,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 10.4, -14.85)
 
 [node name="InnBarShelfWest" parent="Props" unique_id=1602703127 instance=ExtResource("ext_264")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.85, 10.4, -13.35)
+wide = 2.0
+arrangement = 2
 
 [node name="InnBarKeg" parent="Props" unique_id=1840288249 instance=ExtResource("ext_293")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.45, 10.4, -14.72)
@@ -13062,6 +13064,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.45, 14.6, -5)
 
 [node name="InnUpChest" parent="Props" unique_id=2047876649 instance=ExtResource("ext_314")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.4, 14.6, -13.7)
+line = "Blankets and sheets for the rooms."
 
 [node name="InnUpRules" parent="Props" unique_id=2066139805 instance=ExtResource("ext_19")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12, 16.15, -12.2)

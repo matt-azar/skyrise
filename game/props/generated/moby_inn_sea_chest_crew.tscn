@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b971151b5f617c1b7d9050c2ffdcef0d as 7a3154d18fd884972665cb377146be47
+; built from 9c7a46feb5eaae8efa76a3b1d84c8fc2 as 7a3154d18fd884972665cb377146be47
 
 [ext_resource type="Material" path="res://art/materials/moby_beam.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/moby_board.tres" id="ext_2"]

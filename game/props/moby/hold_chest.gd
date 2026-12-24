@@ -8,6 +8,7 @@ const FILE := "res://data/moby_dick/hold_chests.json"
 const SIZE := Vector3(0.84, 0.36, 0.42) ## Without the lid.
 const FLOOR := 0.24 ## Where the belongings lie.
 const LID := 0.05
+const OPENED := 1.6 ## Just past upright, so that the lid clears the wall behind it.
 const COLUMNS := 8
 
 @export var who := "ishmael"
@@ -114,7 +115,7 @@ func open(now: bool) -> void:
 	if _tween != null:
 		_tween.kill()
 	_tween = create_tween()
-	_tween.tween_method(_show, -_lid.rotation.x, 1.92 if now else 0.0, 0.7).set_trans(Tween.TRANS_SINE)
+	_tween.tween_method(_show, -_lid.rotation.x, OPENED if now else 0.0, 0.7).set_trans(Tween.TRANS_SINE)
 	if not now:
 		_tween.tween_callback(_empty)
 
