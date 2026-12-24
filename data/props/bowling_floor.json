@@ -1,0 +1,1590 @@
+{
+ "$schema": "../schema/props.schema.json",
+ "props": {
+  "bowling_cove": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      11.6,
+      0.28,
+      0.9
+     ],
+     "at": [
+      0,
+      0.07,
+      0
+     ],
+     "material": "#d8c9a8 r0.8",
+     "solid": false
+    },
+    {
+     "size": [
+      11.6,
+      0.05,
+      0.62
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "bowling_walnut",
+     "solid": false
+    },
+    {
+     "size": [
+      11.5,
+      0.03,
+      0.05
+     ],
+     "at": [
+      0,
+      0.035,
+      0.36
+     ],
+     "material": "#ff9a50 r0.5 g1.6",
+     "solid": false
+    },
+    {
+     "size": [
+      11.5,
+      0.03,
+      0.05
+     ],
+     "at": [
+      0,
+      0.035,
+      -0.36
+     ],
+     "material": "#ff9a50 r0.5 g1.6",
+     "solid": false
+    }
+   ]
+  },
+  "bowling_lane_edge": {
+   "boxes": [
+    {
+     "size": [
+      0.65,
+      0.18,
+      20.8
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "bowling_walnut"
+    },
+    {
+     "size": [
+      0.02,
+      0.012,
+      20.8
+     ],
+     "at": [
+      -0.3,
+      0.18,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "solid": false
+    }
+   ]
+  },
+  "bowling_burst": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      0.24,
+      0.05,
+      0.24
+     ],
+     "at": [
+      0,
+      0.725,
+      0.05
+     ],
+     "material": "#d4622a r0.4",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.01,
+      1.5,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0.855,
+       0.05
+      ],
+      [
+       0,
+       1.5,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      1.475,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.4592,
+      1.3043,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0402,
+       0.847,
+       0.05
+      ],
+      [
+       0.2296,
+       1.3043,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.2296,
+      1.2793,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.6576,
+      1.0788,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0742,
+       0.8242,
+       0.05
+      ],
+      [
+       0.3288,
+       1.0788,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.3288,
+      1.0538,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      1.1087,
+      0.9796,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.097,
+       0.7902,
+       0.05
+      ],
+      [
+       0.5543,
+       0.9796,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.5543,
+      0.9546,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      1.5,
+      0.75,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.105,
+       0.75,
+       0.05
+      ],
+      [
+       0.75,
+       0.75,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.75,
+      0.725,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      1.1087,
+      0.7098,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.097,
+       0.7098,
+       0.05
+      ],
+      [
+       0.5543,
+       0.5204,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.5543,
+      0.4954,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.6576,
+      0.6758,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0742,
+       0.6758,
+       0.05
+      ],
+      [
+       0.3288,
+       0.4212,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.3288,
+      0.3962,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.4592,
+      0.653,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0402,
+       0.653,
+       0.05
+      ],
+      [
+       0.2296,
+       0.1957,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.2296,
+      0.1707,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.01,
+      0.645,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0.645,
+       0.05
+      ],
+      [
+       0,
+       0,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      -0.025,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.4592,
+      0.653,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0402,
+       0.653,
+       0.05
+      ],
+      [
+       -0.2296,
+       0.1957,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.2296,
+      0.1707,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.6576,
+      0.6758,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0742,
+       0.6758,
+       0.05
+      ],
+      [
+       -0.3288,
+       0.4212,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.3288,
+      0.3962,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      1.1087,
+      0.7098,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.097,
+       0.7098,
+       0.05
+      ],
+      [
+       -0.5543,
+       0.5204,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.5543,
+      0.4954,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      1.5,
+      0.75,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.105,
+       0.75,
+       0.05
+      ],
+      [
+       -0.75,
+       0.75,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.75,
+      0.725,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      1.1087,
+      0.9796,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.097,
+       0.7902,
+       0.05
+      ],
+      [
+       -0.5543,
+       0.9796,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.5543,
+      0.9546,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.6576,
+      1.0788,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0742,
+       0.8242,
+       0.05
+      ],
+      [
+       -0.3288,
+       1.0788,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.3288,
+      1.0538,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.4592,
+      1.3043,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0402,
+       0.847,
+       0.05
+      ],
+      [
+       -0.2296,
+       1.3043,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.2296,
+      1.2793,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    }
+   ]
+  },
+  "bowling_burst_small": {
+   "merge": true,
+   "boxes": [
+    {
+     "size": [
+      0.144,
+      0.05,
+      0.144
+     ],
+     "at": [
+      0,
+      0.425,
+      0.05
+     ],
+     "material": "#d4622a r0.4",
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "solid": false,
+     "shape": "cylinder"
+    },
+    {
+     "size": [
+      0.01,
+      0.9,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0.513,
+       0.05
+      ],
+      [
+       0,
+       0.9,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      0.875,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.2755,
+      0.7826,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0241,
+       0.5082,
+       0.05
+      ],
+      [
+       0.1378,
+       0.7826,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.1378,
+      0.7576,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.3946,
+      0.6473,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0445,
+       0.4945,
+       0.05
+      ],
+      [
+       0.1973,
+       0.6473,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.1973,
+      0.6223,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.6652,
+      0.5878,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0582,
+       0.4741,
+       0.05
+      ],
+      [
+       0.3326,
+       0.5878,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.3326,
+      0.5628,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.9,
+      0.45,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.063,
+       0.45,
+       0.05
+      ],
+      [
+       0.45,
+       0.45,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.45,
+      0.425,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.6652,
+      0.4259,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0582,
+       0.4259,
+       0.05
+      ],
+      [
+       0.3326,
+       0.3122,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.3326,
+      0.2872,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.3946,
+      0.4055,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0445,
+       0.4055,
+       0.05
+      ],
+      [
+       0.1973,
+       0.2527,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.1973,
+      0.2277,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.2755,
+      0.3918,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0.0241,
+       0.3918,
+       0.05
+      ],
+      [
+       0.1378,
+       0.1174,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0.1378,
+      0.0924,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.01,
+      0.387,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       0,
+       0.387,
+       0.05
+      ],
+      [
+       0,
+       0,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      -0.025,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.2755,
+      0.3918,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0241,
+       0.3918,
+       0.05
+      ],
+      [
+       -0.1378,
+       0.1174,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.1378,
+      0.0924,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.3946,
+      0.4055,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0445,
+       0.4055,
+       0.05
+      ],
+      [
+       -0.1973,
+       0.2527,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.1973,
+      0.2277,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.6652,
+      0.4259,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0582,
+       0.4259,
+       0.05
+      ],
+      [
+       -0.3326,
+       0.3122,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.3326,
+      0.2872,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.9,
+      0.45,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.063,
+       0.45,
+       0.05
+      ],
+      [
+       -0.45,
+       0.45,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.45,
+      0.425,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.6652,
+      0.5878,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0582,
+       0.4741,
+       0.05
+      ],
+      [
+       -0.3326,
+       0.5878,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.3326,
+      0.5628,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.3946,
+      0.6473,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0445,
+       0.4945,
+       0.05
+      ],
+      [
+       -0.1973,
+       0.6473,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.1973,
+      0.6223,
+      0.05
+     ],
+     "material": "#1d6b6e r0.4",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    },
+    {
+     "size": [
+      0.2755,
+      0.7826,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "#b08a3c r0.28 m1",
+     "radius": 0.009,
+     "solid": false,
+     "shape": "tube",
+     "points": [
+      [
+       -0.0241,
+       0.5082,
+       0.05
+      ],
+      [
+       -0.1378,
+       0.7826,
+       0.05
+      ]
+     ],
+     "sides": 6
+    },
+    {
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      -0.1378,
+      0.7576,
+      0.05
+     ],
+     "material": "#efe2c6 r0.5",
+     "solid": false,
+     "shape": "sphere",
+     "sides": 10
+    }
+   ]
+  },
+  "bowling_piano": {
+   "scene": "res://game/music/upright_piano.tscn"
+  }
+ }
+}

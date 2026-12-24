@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/greenhouse/sign.gd" id="ext_1"]
+
+[node name="GreenhouseSignStake" type="StaticBody3D" unique_id=606128146]
+script = ExtResource("ext_1")

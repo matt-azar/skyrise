@@ -9,14 +9,25 @@
   ],
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },
+    { "level": 4, "label": "4", "name": "Full Fathom Aquarium", "floor": "aquarium" },
+    { "level": 5, "label": "5", "name": "Full Fathom Aquarium", "floor": "aquarium", "storey": 1 },
     { "level": 6, "label": "6", "name": "Natural History Museum", "floor": "museum", "storey": 0 },
     { "level": 7, "label": "7", "name": "Natural History Museum", "floor": "museum", "storey": 1 },
+    { "level": 8, "label": "8", "name": "The Eleventh Frame", "floor": "bowling" },
+    { "level": 9, "label": "9", "name": "The Lounge", "floor": "bowling", "storey": 1 },
     { "level": 10, "label": "10", "name": "Movie theater", "floor": "theater" },
     { "level": 12, "label": "12", "name": "Arcade", "floor": "arcade" },
     { "level": 14, "label": "14", "name": "Perpetua Food Court", "floor": "mall" },
     { "level": 15, "label": "15", "name": "Perpetua Galleria", "floor": "mall", "storey": 1 },
     { "level": 16, "label": "16", "name": "Perpetua Galleria", "floor": "mall", "storey": 2 },
     { "level": 17, "label": "17", "name": "Perpetua Galleria", "floor": "mall", "storey": 3 },
-    { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" }
+    { "level": 26, "label": "26", "name": "Vesper Mutual, 1986", "floor": "office80", "storey": 0 },
+    { "level": 27, "label": "27", "name": "Records Archive", "floor": "office80", "storey": 1 },
+    { "level": 30, "label": "30", "name": "Corporate office", "floor": "office" },
+    { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
+    { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
+    { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },
+    { "level": 80, "label": "80", "name": "Penthouse", "floor": "penthouse" },
+    { "level": 81, "label": "81", "name": "Penthouse, upstairs", "floor": "penthouse", "storey": 1 }
   ]
 }

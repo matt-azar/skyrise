@@ -1,0 +1,30 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://game/props/greenhouse/palm.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_727ba2f633"]
+resource_name = "#2a1f18 r0.95"
+albedo_color = Color(0.16470589, 0.12156863, 0.09411765, 1)
+roughness = 0.95
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(14, 14)
+_surfaces = [{
+"aabb": AABB(-0.3, -0.0225, -0.3, 0.6, 0.045, 0.6),
+"attribute_data": PackedByteArray("JUkSPWWkFz9Lblg+jl8xP/7m2T3CU0M/N1ojPmtWET/mQJ0+beRJPwCxcj4hw2Q/KlPdPnIpVz85t9A+btt2P2tWET9yKVc/ZaQXP27bdj+OXzE/beRJP8JTQz8gw2Q/beRJP41fMT8hw2Q/v1NDP3IpVz9rVhE/btt2P2WkFz9yKVc/KFPdPm7bdj83t9A+beRJP+VAnT4gw2Q/+7ByPo1fMT9Kblg+v1NDP/fm2T1rVhE/N1ojPmWkFz8lSRI9KFPdPjdaIz43t9A+JUkSPeVAnT5Lblg++7ByPv7m2T1Kblg+5kCdPvfm2T0AsXI+N1ojPipT3T4lSRI9ObfQPjdaIz5rVhE/JUkSPWWkFz9A07w+QHEWPw3DsD534Qc/gB3TPmCWIT8TPfA+ep4nP3fhBz96nic/QHEWP2CWIT9gliE/QHEWP3qeJz934Qc/ep4nPxI98D5gliE/gB3TPkBxFj9A07w+d+EHPw3DsD4SPfA+DcOwPoAd0z5A07w+QNO8PoAd0z4Nw7A+Ez3wPg3DsD534Qc/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8="),
+"format": 34359742503,
+"index_count": 240,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgAEAAUAAgABAAQABQAGAAcABQAEAAYABwAIAAkABwAGAAgACQAKAAsACQAIAAoACwAMAA0ACwAKAAwADQAOAA8ADQAMAA4ADwAQABEADwAOABAAEQASABMAEQAQABIAEwAUABUAEwASABQAFQAWABcAFQAUABYAFwAYABkAFwAWABgAGQAaABsAGQAYABoAGwAcAB0AGwAaABwAHQAeAB8AHQAcAB4AHwAgACEAHwAeACAAAwAiAAEAAwAjACIAAQAkAAQAAQAiACQABAAlAAYABAAkACUABgAmAAgABgAlACYACAAnAAoACAAmACcACgAoAAwACgAnACgADAApAA4ADAAoACkADgAqABAADgApACoAEAArABIAEAAqACsAEgAsABQAEgArACwAFAAtABYAFAAsAC0AFgAuABgAFgAtAC4AGAAvABoAGAAuAC8AGgAwABwAGgAvADAAHAAxAB4AHAAwADEAHgAyACAAHgAxADIAIwAzACIAIgAzACQAJAAzACUAJQAzACYAJgA0ACcAJwA0ACgAKAA0ACkAKQA0ACoAKgA1ACsAKwA1ACwALAA1AC0ALQA1AC4ALgA2AC8ALwA2ADAAMAA2ADEAMQA2ADIA"),
+"material": SubResource("paint_727ba2f633"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 55,
+"vertex_data": PackedByteArray("AAAAAOxRuLyamZk+/musPYzC9TuvIVA+5x7rPexRuLxs6I0+AAAAAIzC9TuuR2E+CUwfPozC9TsJTB8+JDlZPuxRuLwkOVk+ryFQPozC9Tv+a6w9bOiNPuxRuLznHus9rkdhPozC9TuLf3gjmpmZPuxRuLw8bqkjryFQPozC9Tv+a6y9bOiNPuxRuLznHuu9CUwfPozC9TsJTB++JDlZPuxRuLwkOVm+/musPYzC9TuvIVC+5x7rPexRuLxs6I2+i3/4I4zC9TuuR2G+PG4pJOxRuLyamZm+/musvYzC9TuvIVC+5x7rvexRuLxs6I2+CUwfvozC9TsJTB++JDlZvuxRuLwkOVm+ryFQvozC9Tv+a6y9bOiNvuxRuLznHuu9rkdhvozC9TunXzqkmpmZvuxRuLxZJX6kryFQvozC9Tv+a6w9bOiNvuxRuLznHus9CUwfvozC9TsJTB8+JDlZvuxRuLwkOVk+/musvYzC9TuvIVA+5x7rvexRuLxs6I0+i394pIzC9TuuR2E+PG6ppOxRuLyamZk+RL8cPexRuDzlNb09AAAAAOxRuDzNzMw9w9CQPexRuDzD0JA95TW9PexRuDxEvxw9zczMPexRuDxQ6OEi5TW9PexRuDxEvxy9w9CQPexRuDzD0JC9RL8cPexRuDzlNb29UOhhI+xRuDzNzMy9RL8cvexRuDzlNb29w9CQvexRuDzD0JC95TW9vexRuDxEvxy9zczMvexRuDw7bqmj5TW9vexRuDxEvxw9w9CQvexRuDzD0JA9RL8cvexRuDzlNb09UOjho+xRuDzNzMw9AAAAAOxRuDwAAAAAAAAAAOxRuDwAAACAAAAAgOxRuDwAAACAAAAAgOxRuDwAAAAA/38W3YsrD7ogidPgdRsWwlOM59W0IgrB/3+x5hEeBr2IkOzeVyCsxi2Wo9NoKsnHCZbT4K4hGMrCnefVBi64zEyZseYSHg/M6KIW3Ysr1M8qn/TplBZ7zRaqO+IXIDPREqF176QOpM5arNHp5xLm0iqf3fZiBHvNFqqq808CM9FMmf//8QX2sOii///gCzmq1GDd9n0NJ6/nVarzkxT7qOxede/9EtKvo1PR6dMayqrUYPTpRhdEsuhVO+KeIKSusmax5hEe77MVXRbdiyspsPVp0+D6I+C0PGLn1Q4zI7F2b+ze+yWAttFpo9OmNZWy3nbT4PojILmrc+fVDjNUtf9/seYRHga9/38W3YsrD7rRgl72UAk2wf9/fvjwB8O/LYWj9VYKd8LOhl726Qlaw3+HfvjwB7vDoIkw+cYGmcRbitH6+gT5xKCJLf1wAprEfof//3cABrxddi39MgMKu6J10fplBdO6XnYw+eIGVrt/eH747wdCvDB5XvYPCpG80Xqj9csKTL0tfV72Dwplvv9/fvjwB8O/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78=")
+}]
+
+[node name="GreenhousePalm" type="StaticBody3D" unique_id=160412851]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0225, 0)
+mesh = SubResource("box_1")

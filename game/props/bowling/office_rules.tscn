@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/stations/document.gd" id="1"]
+
+[node name="Document" type="Area3D"]
+script = ExtResource("1")
+text = "bowling/house_rules"
+lying = false
+fixed = true
+title = "the house rules"

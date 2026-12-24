@@ -6,4 +6,11 @@ source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 # Old scenes can name a prop that is gone, and generating is what fixes that.
 import_project 2>/dev/null || true
-timeout 120 "$godot" --headless --path "$root" res://tools/generate.tscn -- "$@"
+# Unwrapping meshes sometimes freezes for good inside Godot, so a stuck run starts again.
+for attempt in 1 2 3; do
+	status=0
+	timeout 300 "$godot" --headless --path "$root" res://tools/generate.tscn -- "$@" || status=$?
+	[[ $status -eq 124 ]] || exit "$status"
+	echo "generate: stuck, trying again" >&2
+done
+exit 124

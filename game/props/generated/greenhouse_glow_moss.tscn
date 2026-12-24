@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/greenhouse/glow_moss.gd" id="ext_1"]
+
+[node name="GreenhouseGlowMoss" type="StaticBody3D" unique_id=121734692]
+script = ExtResource("ext_1")

@@ -19,10 +19,9 @@ const SHADE := "#24262c r0.5 m0.6"
 
 var running := true
 
-var _belt := StaticBody3D.new()
-var _landing := StaticBody3D.new()
-var _steps := MultiMesh.new()
-var _shown := MultiMeshInstance3D.new()
+var _belt: StaticBody3D
+var _landing: StaticBody3D
+var _steps: MultiMesh
 var _travelled := 0.0
 var _speed := 0.0
 var _hum: AudioStreamPlayer3D
@@ -31,15 +30,19 @@ var _buttons: Array[Interactable] = []
 
 func _ready() -> void:
 	remember()
+	_belt = StaticBody3D.new()
+	_landing = StaticBody3D.new()
 	_build_way()
 	_build_sides()
+	_steps = MultiMesh.new()
 	_steps.transform_format = MultiMesh.TRANSFORM_3D
 	_steps.mesh = _step_mesh()
 	_steps.instance_count = ceili((FOOT + RUN + LANDING) / DEEP) + 1
-	_shown.multimesh = _steps
-	_shown.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-	_shown.custom_aabb = AABB(Vector3(-0.5, -0.4, -RUN - LANDING), Vector3(1, RISE + 0.5, RUN + LANDING + FOOT + 0.4))
-	add_child(_shown)
+	var shown := MultiMeshInstance3D.new()
+	shown.multimesh = _steps
+	shown.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	shown.custom_aabb = AABB(Vector3(-0.5, -0.4, -RUN - LANDING), Vector3(1, RISE + 0.5, RUN + LANDING + FOOT + 0.4))
+	add_child(shown)
 	_hum = loop("loop_escalator", Vector3(0, 1.5, -RUN / 2), -20.0, 12.0)
 	for at: Vector3 in [Vector3(0.62, 0.42, FOOT + 0.02), Vector3(0.62, RISE + 0.42, -RUN - LANDING - 0.42)]:
 		var front := 1.0 if at.y < 1.0 else -1.0

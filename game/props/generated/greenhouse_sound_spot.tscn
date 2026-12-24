@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/greenhouse/sound_spot.gd" id="ext_1"]
+
+[node name="GreenhouseSoundSpot" type="StaticBody3D" unique_id=1685905496]
+script = ExtResource("ext_1")

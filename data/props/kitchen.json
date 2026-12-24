@@ -1,0 +1,175 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "kitchen_chair": {"scene": "res://game/props/kitchen/chair.tscn"},
+    "kitchen_tap": {
+      "script": "res://game/props/kitchen/sink_tap.gd",
+      "boxes": [
+        {"size": [0.28, 0.008, 0.05], "at": [0, 0, -0.23], "material": "chrome", "solid": false, "radius": 0.003}
+      ]
+    },
+    "kitchen_coffee_machine": {
+      "merge": true,
+      "script": "res://game/props/kitchen/coffee_machine.gd",
+      "boxes": [
+        {"size": [0.3, 0.03, 0.36], "at": [0, 0, 0.01], "material": "#1b1d1f r0.35", "radius": 0.008},
+        {"size": [0.3, 0.2, 0.2], "at": [0, 0.03, -0.07], "material": "#1b1d1f r0.35"},
+        {"size": [0.3, 0.2, 0.36], "at": [0, 0.215, 0.01], "material": "#1b1d1f r0.35", "radius": 0.012},
+        {"size": [0.2, 0.004, 0.13], "at": [0, 0.03, 0.115], "material": "chrome", "solid": false},
+        {"size": [0.06, 0.025, 0.05], "at": [0, 0.2, 0.115], "material": "chrome", "solid": false, "radius": 0.008},
+        {"size": [0.286, 0.034, 0.004], "at": [0, 0.361, 0.191], "material": "#0a0b0c r0.1", "solid": false},
+        {"size": [0.26, 0.17, 0.004], "at": [0, 0.036, 0.031], "material": "steel", "solid": false},
+        {"size": [0.3, 0.012, 0.36], "at": [0, 0.413, 0.01], "material": "chrome", "solid": false, "radius": 0.004},
+        {"size": [0.2, 0.095, 0.2], "at": [0, 0.425, -0.04], "material": "#c8b8a0 r0.1 a0.35", "solid": false, "shape": "lathe", "points": [[0.07, 0], [0.1, 0.09], [0.1, 0.095]]},
+        {"size": [0.176, 0.065, 0.176], "at": [0, 0.427, -0.04], "material": "#3a2010 r0.6", "solid": false, "shape": "lathe", "points": [[0, 0], [0.068, 0], [0.088, 0.055], [0, 0.065]]},
+        {"size": [0.21, 0.012, 0.21], "at": [0, 0.52, -0.04], "material": "#1b1d1f r0.35", "solid": false, "shape": "cylinder"},
+        {"size": [0.19, 0.002, 0.005], "at": [0, 0.0345, 0.06], "material": "plastic_black", "solid": false},
+        {"size": [0.19, 0.002, 0.005], "at": [0, 0.0345, 0.0735], "material": "plastic_black", "solid": false},
+        {"size": [0.19, 0.002, 0.005], "at": [0, 0.0345, 0.087], "material": "plastic_black", "solid": false},
+        {"size": [0.19, 0.002, 0.005], "at": [0, 0.0345, 0.1005], "material": "plastic_black", "solid": false},
+        {"size": [0.19, 0.002, 0.005], "at": [0, 0.0345, 0.114], "material": "plastic_black", "solid": false},
+        {"size": [0.19, 0.002, 0.005], "at": [0, 0.0345, 0.1275], "material": "plastic_black", "solid": false},
+        {"size": [0.19, 0.002, 0.005], "at": [0, 0.0345, 0.141], "material": "plastic_black", "solid": false},
+        {"size": [0.19, 0.002, 0.005], "at": [0, 0.0345, 0.1545], "material": "plastic_black", "solid": false},
+        {"size": [0.19, 0.002, 0.005], "at": [0, 0.0345, 0.168], "material": "plastic_black", "solid": false}
+      ]
+    },
+    "kitchen_vending": {
+      "merge": true,
+      "script": "res://game/props/kitchen/vending_machine.gd",
+      "boxes": [
+        {"size": [1.0, 1.9, 0.75], "at": [0, 0.0, -0.025], "material": "none"},
+        {"size": [1.0, 0.1, 0.72], "at": [0, 0, -0.03], "material": "plastic_black", "solid": false},
+        {"size": [0.05, 1.8, 0.78], "at": [-0.475, 0.1, -0.01], "material": "#1b1d1f r0.4", "solid": false, "radius": 0.008},
+        {"size": [0.2, 1.8, 0.78], "at": [0.4, 0.1, -0.01], "material": "#1b1d1f r0.4", "solid": false, "radius": 0.008},
+        {"size": [1.0, 0.2, 0.78], "at": [0, 1.7, -0.01], "material": "#1b1d1f r0.4", "solid": false, "radius": 0.008},
+        {"size": [0.96, 0.14, 0.006], "at": [0, 1.73, 0.381], "material": "#ffae42 g1.3", "solid": false},
+        {"size": [0.75, 1.6, 0.02], "at": [-0.075, 0.1, -0.38], "material": "#d8d6cf r0.7", "solid": false},
+        {"size": [0.76, 0.12, 0.78], "at": [-0.075, 0.09, -0.01], "material": "#1b1d1f r0.4", "solid": false},
+        {"size": [0.76, 0.03, 0.05], "at": [-0.075, 0.4, 0.355], "material": "#1b1d1f r0.4", "solid": false},
+        {"size": [0.7, 0.01, 0.5], "at": [-0.09, 0.21, 0.1], "material": "#3a3d40 r0.5", "solid": false},
+        {"size": [0.72, 1.27, 0.006], "at": [-0.09, 0.43, 0.345], "material": "#dcecf0 r0.03 a0.1", "solid": false},
+        {"size": [0.7, 0.008, 0.03], "at": [-0.09, 1.685, 0.3], "material": "#fff0d8 g3.0", "solid": false},
+        {"size": [0.16, 0.05, 0.006], "at": [0.405, 1.315, 0.382], "material": "#0a0b0c r0.1", "solid": false},
+        {"size": [0.16, 0.2, 0.006], "at": [0.405, 1.1, 0.382], "material": "#2a2d30 r0.4", "solid": false},
+        {"size": [0.7, 0.01, 0.62], "at": [-0.09, 1.438, -0.02], "material": "#c9cbcb r0.4", "solid": false},
+        {"size": [0.7, 0.034, 0.006], "at": [-0.09, 1.411, 0.306], "material": "#c9cbcb r0.4", "solid": false},
+        {"size": [0.7, 0.01, 0.62], "at": [-0.09, 1.148, -0.02], "material": "#c9cbcb r0.4", "solid": false},
+        {"size": [0.7, 0.034, 0.006], "at": [-0.09, 1.121, 0.306], "material": "#c9cbcb r0.4", "solid": false},
+        {"size": [0.7, 0.01, 0.62], "at": [-0.09, 0.858, -0.02], "material": "#c9cbcb r0.4", "solid": false},
+        {"size": [0.7, 0.034, 0.006], "at": [-0.09, 0.831, 0.306], "material": "#c9cbcb r0.4", "solid": false},
+        {"size": [0.7, 0.01, 0.62], "at": [-0.09, 0.568, -0.02], "material": "#c9cbcb r0.4", "solid": false},
+        {"size": [0.7, 0.034, 0.006], "at": [-0.09, 0.541, 0.306], "material": "#c9cbcb r0.4", "solid": false}
+      ]
+    },
+    "kitchen_water_cooler": {
+      "merge": true,
+      "script": "res://game/props/kitchen/water_cooler.gd",
+      "boxes": [
+        {"size": [0.32, 0.98, 0.32], "at": [0, 0, 0], "material": "white_gloss", "radius": 0.015},
+        {"size": [0.26, 0.2, 0.012], "at": [0, 0.76, 0.158], "material": "#24272a r0.4", "solid": false},
+        {"size": [0.2, 0.012, 0.1], "at": [0, 0.755, 0.2], "material": "chrome", "solid": false},
+        {"size": [0.29, 0.03, 0.29], "at": [0, 0.98, 0], "material": "#24272a r0.4", "solid": false, "shape": "cylinder"},
+        {"size": [0.27, 0.375, 0.27], "at": [0, 1.0, 0], "material": "#a8c8d8 r0.05 a0.35", "solid": false, "shape": "lathe", "points": [[0.05, 0], [0.06, 0.02], [0.13, 0.06], [0.135, 0.1], [0.13, 0.12], [0.135, 0.14], [0.135, 0.34], [0.12, 0.37], [0, 0.375]]},
+        {"size": [0.25, 0.27, 0.25], "at": [0, 1.0, 0], "material": "#c0dce8 r0.05 a0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.055, 0.01], [0.125, 0.06], [0.125, 0.27], [0, 0.27]]},
+        {"size": [0.3, 0.36, 0.3], "at": [0, 1.0, 0], "material": "none"},
+        {"size": [0.06, 0.34, 0.06], "at": [0.205, 0.76, 0.04], "material": "#d8dcdc r0.1 a0.3", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 0.05, 0.05], "at": [0.18, 0.9, 0.04], "material": "chrome", "solid": false},
+        {"size": [0.066, 0.008, 0.066], "at": [0.205, 1.1, 0.04], "material": "chrome", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 0.012, 0.05], "at": [0.205, 0.775, 0.04], "material": "#f1eee6 r0.8", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 0.012, 0.05], "at": [0.205, 0.815, 0.04], "material": "#f1eee6 r0.8", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 0.012, 0.05], "at": [0.205, 0.855, 0.04], "material": "#f1eee6 r0.8", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 0.012, 0.05], "at": [0.205, 0.895, 0.04], "material": "#f1eee6 r0.8", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 0.012, 0.05], "at": [0.205, 0.935, 0.04], "material": "#f1eee6 r0.8", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 0.012, 0.05], "at": [0.205, 0.975, 0.04], "material": "#f1eee6 r0.8", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 0.012, 0.05], "at": [0.205, 1.015, 0.04], "material": "#f1eee6 r0.8", "solid": false, "shape": "cylinder"},
+        {"size": [0.046, 0.3, 0.046], "at": [0.205, 0.77, 0.04], "material": "#e8e4da r0.8", "solid": false, "shape": "cylinder"},
+        {"size": [0.022, 0.03, 0.05], "at": [-0.07, 0.93, 0.18], "material": "chrome", "solid": false, "radius": 0.006},
+        {"size": [0.022, 0.03, 0.05], "at": [0.07, 0.93, 0.18], "material": "chrome", "solid": false, "radius": 0.006}
+      ]
+    },
+    "kitchen_noticeboard": {
+      "merge": true,
+      "script": "res://game/props/kitchen/noticeboard.gd",
+      "boxes": [
+        {"size": [1.6, 1.0, 0.016], "at": [0, -0.5, 0.008], "material": "#b08a5c r1", "solid": false},
+        {"size": [1.64, 0.02, 0.028], "at": [0, -0.52, 0.014], "material": "chrome", "solid": false},
+        {"size": [1.64, 0.02, 0.028], "at": [0, 0.5, 0.014], "material": "chrome", "solid": false},
+        {"size": [0.02, 1.02, 0.028], "at": [-0.81, -0.51, 0.014], "material": "chrome", "solid": false},
+        {"size": [0.02, 1.02, 0.028], "at": [0.81, -0.51, 0.014], "material": "chrome", "solid": false}
+      ]
+    },
+    "kitchen_bin": {
+      "merge": true,
+      "script": "res://game/props/waste_bin.gd",
+      "boxes": [
+        {"size": [0.5, 1.16, 0.46], "at": [0, 0.04, 0], "material": "laminate", "radius": 0.01},
+        {"size": [0.46, 0.05, 0.42], "at": [0, 0, 0], "material": "trim", "solid": false},
+        {"size": [0.4, 0.22, 0.006], "at": [0, 0.89, 0.231], "material": "plastic_black", "solid": false},
+        {"size": [0.5, 0.02, 0.46], "at": [0, 1.2, 0], "material": "marble_black", "solid": false},
+        {"size": [0.4, 0.014, 0.006], "at": [0, 0.74, 0.232], "material": "#d88a28 r0.5", "solid": false}
+      ]
+    },
+    "kitchen_window_bar": {
+      "merge": true,
+      "boxes": [
+        {"size": [5.6, 0.045, 0.42], "at": [0, 1.02, 0], "material": "marble_black", "radius": 0.01},
+        {"size": [5.6, 0.03, 0.03], "at": [0, 0.99, 0.15], "material": "chrome", "solid": false},
+        {"size": [0.05, 1.0, 0.05], "at": [-2.7, 0.01, -0.1], "material": "chrome", "shape": "cylinder"},
+        {"size": [0.3, 0.014, 0.3], "at": [-2.7, 0, -0.1], "material": "chrome", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 1.0, 0.05], "at": [-0.9, 0.01, -0.1], "material": "chrome", "shape": "cylinder"},
+        {"size": [0.3, 0.014, 0.3], "at": [-0.9, 0, -0.1], "material": "chrome", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 1.0, 0.05], "at": [0.9, 0.01, -0.1], "material": "chrome", "shape": "cylinder"},
+        {"size": [0.3, 0.014, 0.3], "at": [0.9, 0, -0.1], "material": "chrome", "solid": false, "shape": "cylinder"},
+        {"size": [0.05, 1.0, 0.05], "at": [2.7, 0.01, -0.1], "material": "chrome", "shape": "cylinder"},
+        {"size": [0.3, 0.014, 0.3], "at": [2.7, 0, -0.1], "material": "chrome", "solid": false, "shape": "cylinder"}
+      ]
+    },
+    "kitchen_stool": {
+      "merge": true,
+      "seats": [{"at": [0, 0.72, 0], "yaw": 180, "size": [0.42, 0.76, 0.42]}],
+      "boxes": [
+        {"size": [0.36, 0.06, 0.36], "at": [0, 0.665, 0], "material": "#d88a28 r0.55", "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.175, 0.02], [0.18, 0.045], [0.165, 0.06], [0, 0.055]]},
+        {"size": [0.05, 0.66, 0.05], "at": [0, 0.02, 0], "material": "chrome", "shape": "cylinder"},
+        {"size": [0.4, 0.03, 0.4], "at": [0, 0, 0], "material": "chrome", "solid": false, "shape": "lathe", "points": [[0, 0], [0.2, 0], [0.2, 0.008], [0.05, 0.03], [0, 0.03]]},
+        {"size": [0.26, 0.01, 0.26], "at": [0, 0.26, 0], "material": "chrome", "solid": false, "shape": "tube", "radius": 0.009, "points": [[0.13, 0, 0], [0.092, 0, 0.092], [0, 0, 0.13], [-0.092, 0, 0.092], [-0.13, 0, 0], [-0.092, 0, -0.092], [0, 0, -0.13], [0.092, 0, -0.092], [0.13, 0, 0]]},
+        {"size": [0.25, 0.01, 0.012], "at": [0, 0.255, 0], "material": "chrome", "solid": false}
+      ]
+    },
+    "kitchen_pendant": {
+      "merge": true,
+      "boxes": [
+        {"size": [0.09, 0.025, 0.09], "at": [0, 2.975, 0], "material": "plastic_black", "solid": false, "shape": "cylinder"},
+        {"size": [0.008, 0.8, 0.008], "at": [0, 2.2, 0], "material": "plastic_black", "solid": false, "shape": "cylinder"},
+        {"size": [0.42, 0.235, 0.42], "at": [0, 1.98, 0], "material": "plastic_black", "solid": false, "shape": "lathe", "points": [[0.21, 0], [0.2, 0.03], [0.13, 0.12], [0.05, 0.19], [0.03, 0.23], [0, 0.235]]},
+        {"size": [0.416, 0.17, 0.416], "at": [0, 1.98, 0], "material": "#ffb044 g0.7", "solid": false, "shape": "lathe", "points": [[0.208, 0.001], [0.195, 0.026], [0.125, 0.112], [0.045, 0.17]]},
+        {"size": [0.08, 0.08, 0.08], "at": [0, 2.03, 0], "material": "#ffe2b0 g4", "solid": false, "shape": "sphere"}
+      ]
+    },
+    "kitchen_radio": {
+      "merge": true,
+      "script": "res://game/props/kitchen/radio.gd",
+      "boxes": [
+        {"size": [0.26, 0.15, 0.08], "at": [0, 0.008, 0], "material": "#ece8dc r0.35", "solid": false, "radius": 0.015},
+        {"size": [0.1, 0.1, 0.004], "at": [-0.065, 0.033, 0.04], "material": "#26282a r0.8", "solid": false},
+        {"size": [0.106, 0.028, 0.002], "at": [0.055, 0.1, 0.0405], "material": "#3a2a12 r0.3", "solid": false},
+        {"size": [0.03, 0.03, 0.02], "at": [0.03, 0.05, 0.045], "material": "chrome", "solid": false, "shape": "cylinder", "turn": [90, 0, 0]},
+        {"size": [0.03, 0.03, 0.02], "at": [0.08, 0.05, 0.045], "material": "chrome", "solid": false, "shape": "cylinder", "turn": [90, 0, 0]},
+        {"size": [0.2, 0.035, 0.01], "at": [0, 0.155, 0], "material": "#d88a28 r0.5", "solid": false, "shape": "tube", "radius": 0.005, "points": [[-0.1, 0, 0], [-0.1, 0.035, 0], [0.1, 0.035, 0], [0.1, 0, 0]]},
+        {"size": [0.2, 0.01, 0.06], "at": [0, 0, 0], "material": "plastic_black", "solid": false}
+      ]
+    },
+    "kitchen_napkins": {
+      "merge": true,
+      "script": "res://game/props/kitchen/napkins.gd",
+      "boxes": [
+        {"size": [0.15, 0.008, 0.08], "at": [0, 0, 0], "material": "chrome", "solid": false, "radius": 0.003},
+        {"size": [0.14, 0.1, 0.004], "at": [0, 0.008, 0.026], "material": "#d88a28 r0.4", "solid": false},
+        {"size": [0.14, 0.1, 0.004], "at": [0, 0.008, -0.026], "material": "#d88a28 r0.4", "solid": false},
+        {"size": [0.13, 0.11, 0.04], "at": [0, 0.008, 0], "material": "#f4f1e8 r0.95", "solid": false},
+        {"size": [0.044, 0.064, 0.044], "at": [0.13, 0, 0.02], "material": "chrome", "solid": false, "shape": "lathe", "points": [[0, 0], [0.02, 0], [0.022, 0.045], [0.016, 0.06], [0, 0.064]]},
+        {"size": [0.044, 0.064, 0.044], "at": [0.13, 0, -0.03], "material": "#26282a r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.02, 0], [0.022, 0.045], [0.016, 0.06], [0, 0.064]]}
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/penthouse/kitchen_cabinet.gd" id="ext_1"]
+
+[node name="PkSinkDoors" type="StaticBody3D" unique_id=1882753003]
+script = ExtResource("ext_1")

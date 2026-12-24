@@ -1,0 +1,378 @@
+{
+ "snacks": [
+  {
+   "slot": "A1",
+   "name": "Zonkers",
+   "shape": "bag",
+   "kind": "puffs",
+   "colors": [
+    "#f28a1c",
+    "#ffd23c",
+    "#5a1470"
+   ],
+   "pattern": "rays",
+   "food": "#ff9a20 r0.8",
+   "what": "CHEESE PUFFS",
+   "line": "Cheese, as remembered by an orange.",
+   "font": "round",
+   "burst": "NEW!"
+  },
+  {
+   "slot": "A2",
+   "name": "Ridge Runners",
+   "shape": "bag",
+   "kind": "chips",
+   "colors": [
+    "#2f8a4a",
+    "#8fd060",
+    "#10381c"
+   ],
+   "pattern": "bands",
+   "food": "#f0cc70 r0.7",
+   "what": "SOUR CREAM & ONION",
+   "line": "Crisp. They have been waiting for this.",
+   "font": "bold",
+   "burst": "50¢"
+  },
+  {
+   "slot": "A3",
+   "name": "Pretzel Pete",
+   "shape": "bag",
+   "kind": "pretzel",
+   "colors": [
+    "#ecd9a8",
+    "#d8b870",
+    "#6a2e14"
+   ],
+   "pattern": "checks",
+   "food": "#a85a20 r0.6",
+   "what": "TWISTED BY HAND",
+   "line": "Mostly salt. Pete meant well.",
+   "font": "serif_bold",
+   "burst": "PETE!"
+  },
+  {
+   "slot": "A4",
+   "name": "Corn Bolts",
+   "shape": "bag",
+   "kind": "corn",
+   "colors": [
+    "#d8281e",
+    "#ffcf1e",
+    "#1c1820"
+   ],
+   "pattern": "bolts",
+   "food": "#ffc030 r0.7",
+   "what": "NACHO FLAVOR",
+   "line": "Loud. The whole floor heard that.",
+   "font": "bold",
+   "burst": "ZAP!"
+  },
+  {
+   "slot": "B1",
+   "name": "Salty Dan",
+   "shape": "bag",
+   "kind": "chips",
+   "colors": [
+    "#1e4fa0",
+    "#f0f0e8",
+    "#0c2050"
+   ],
+   "pattern": "split",
+   "food": "#f4d47c r0.7",
+   "what": "POTATO CHIPS",
+   "line": "Salt, oil, and a sailor's promise.",
+   "font": "script",
+   "burst": "AHOY!"
+  },
+  {
+   "slot": "B2",
+   "name": "Movie Night",
+   "shape": "bag",
+   "kind": "puffs",
+   "colors": [
+    "#f4ece0",
+    "#d03028",
+    "#a01818"
+   ],
+   "pattern": "stripes",
+   "food": "#fff0b8 r0.9",
+   "what": "BUTTERED POPCORN",
+   "line": "Still warm. The bag is not.",
+   "font": "deco",
+   "burst": "POP!"
+  },
+  {
+   "slot": "B3",
+   "name": "Volcano Twists",
+   "shape": "bag",
+   "kind": "corn",
+   "colors": [
+    "#241c20",
+    "#e0481c",
+    "#e0481c"
+   ],
+   "pattern": "rings",
+   "food": "#c84818 r0.7",
+   "what": "HOT BARBECUE",
+   "line": "Not hot. Then, a minute later, hot.",
+   "font": "bold",
+   "burst": "HOT!"
+  },
+  {
+   "slot": "B4",
+   "name": "Trail Boss",
+   "shape": "bag",
+   "kind": "nuts",
+   "colors": [
+    "#c89858",
+    "#8a5a28",
+    "#3a2010"
+   ],
+   "pattern": "sunset",
+   "food": "#b87838 r0.6",
+   "what": "PEANUTS & RAISINS",
+   "line": "Every handful is all raisins.",
+   "font": "serif_bold",
+   "burst": "YUP!"
+  },
+  {
+   "slot": "C1",
+   "name": "Choc-O-Disk",
+   "shape": "pack",
+   "kind": "cookie",
+   "colors": [
+    "#6a3a1c",
+    "#f0c878",
+    "#2a1408"
+   ],
+   "pattern": "dots",
+   "food": "#c08848 r0.8",
+   "what": "CREME COOKIES",
+   "line": "The creme is structural.",
+   "font": "round",
+   "burst": "2 PACK"
+  },
+  {
+   "slot": "C2",
+   "name": "Cinna-Whirl",
+   "shape": "pack",
+   "kind": "swirl",
+   "colors": [
+    "#e8c8a0",
+    "#c87840",
+    "#7a3414"
+   ],
+   "pattern": "rays",
+   "food": "#c88448 r0.6",
+   "what": "BREAKFAST BUN",
+   "line": "Best before October 1986. So it is fine.",
+   "font": "script",
+   "burst": "SOFT!"
+  },
+  {
+   "slot": "C3",
+   "name": "Cheddar Squares",
+   "shape": "pack",
+   "kind": "square",
+   "colors": [
+    "#f0b818",
+    "#e06a18",
+    "#8a1c14"
+   ],
+   "pattern": "checks",
+   "food": "#e88a20 r0.7",
+   "what": "PEANUT BUTTER CRACKERS",
+   "line": "The orange comes off on everything.",
+   "font": "bold",
+   "burst": "6 CT."
+  },
+  {
+   "slot": "C4",
+   "name": "Figgy Dears",
+   "shape": "pack",
+   "kind": "square",
+   "colors": [
+    "#7a3a6a",
+    "#c890b8",
+    "#381430"
+   ],
+   "pattern": "stars",
+   "food": "#8a5a3a r0.8",
+   "what": "FIG BARS",
+   "line": "Your grandmother would approve.",
+   "font": "serif_bold",
+   "burst": "FIGS!"
+  },
+  {
+   "slot": "C5",
+   "name": "Moon Puffs",
+   "shape": "pack",
+   "kind": "cookie",
+   "colors": [
+    "#1c2c58",
+    "#e8e8f8",
+    "#101a38"
+   ],
+   "pattern": "stars",
+   "food": "#e8d8c0 r0.9",
+   "what": "MARSHMALLOW PIE",
+   "line": "Light. You feel slightly lighter.",
+   "font": "round",
+   "burst": "WOW!"
+  },
+  {
+   "slot": "D1",
+   "name": "Big Deal",
+   "shape": "bar",
+   "kind": "bar",
+   "colors": [
+    "#c82020",
+    "#f0c030",
+    "#601010"
+   ],
+   "pattern": "bands",
+   "food": "#5a3018 r0.5",
+   "what": "CARAMEL & NOUGAT",
+   "line": "It is a medium deal.",
+   "font": "bold",
+   "burst": "NEW!"
+  },
+  {
+   "slot": "D2",
+   "name": "Lunar",
+   "shape": "bar",
+   "kind": "bar",
+   "colors": [
+    "#28306a",
+    "#c8d0e8",
+    "#101430"
+   ],
+   "pattern": "stars",
+   "food": "#4a2814 r0.5",
+   "what": "MILK CHOCOLATE",
+   "line": "Melts at the exact speed of a meeting.",
+   "font": "deco",
+   "burst": "NEW!"
+  },
+  {
+   "slot": "D3",
+   "name": "Nut Case",
+   "shape": "bar",
+   "kind": "nuts",
+   "colors": [
+    "#e8a030",
+    "#a85818",
+    "#4a1c08"
+   ],
+   "pattern": "stripes",
+   "food": "#7a4820 r0.6",
+   "what": "PEANUT BRITTLE BAR",
+   "line": "Your dentist sits up in bed somewhere.",
+   "font": "round",
+   "burst": "NEW!"
+  },
+  {
+   "slot": "D4",
+   "name": "Wafer-Thin",
+   "shape": "bar",
+   "kind": "square",
+   "colors": [
+    "#f0e0d0",
+    "#e08098",
+    "#8a2848"
+   ],
+   "pattern": "checks",
+   "food": "#e8c898 r0.8",
+   "what": "STRAWBERRY WAFERS",
+   "line": "Gone before you noticed it arrive.",
+   "font": "serif_bold",
+   "burst": "NEW!"
+  },
+  {
+   "slot": "D5",
+   "name": "Coco Cabana",
+   "shape": "bar",
+   "kind": "bar",
+   "colors": [
+    "#1c8a8a",
+    "#f0e8c0",
+    "#0a4048"
+   ],
+   "pattern": "sunset",
+   "food": "#f0e8dc r0.8",
+   "what": "TOASTED COCONUT",
+   "line": "A vacation, one inch long.",
+   "font": "script",
+   "burst": "NEW!"
+  },
+  {
+   "slot": "E1",
+   "name": "Frost",
+   "shape": "roll",
+   "kind": "mint",
+   "colors": [
+    "#e8f4f0",
+    "#60c0b8",
+    "#186860"
+   ],
+   "pattern": "split",
+   "food": "#f0f8f8 r0.5",
+   "what": "PEPPERMINTS",
+   "line": "You can feel your teeth. All of them.",
+   "font": "bold",
+   "burst": "NEW!"
+  },
+  {
+   "slot": "E2",
+   "name": "Popsy",
+   "shape": "roll",
+   "kind": "mint",
+   "colors": [
+    "#f078a8",
+    "#ffd0e0",
+    "#a01858"
+   ],
+   "pattern": "dots",
+   "food": "#f090b8 r0.5",
+   "what": "BUBBLE GUM",
+   "line": "Nine good seconds. Then work.",
+   "font": "round",
+   "burst": "NEW!"
+  },
+  {
+   "slot": "E3",
+   "name": "Pucker Ups",
+   "shape": "roll",
+   "kind": "mint",
+   "colors": [
+    "#b8d828",
+    "#f0f060",
+    "#385808"
+   ],
+   "pattern": "rings",
+   "food": "#c0e040 r0.5",
+   "what": "SOUR DROPS",
+   "line": "Your face does something private.",
+   "font": "round",
+   "burst": "NEW!"
+  },
+  {
+   "slot": "E4",
+   "name": "Rum Buttons",
+   "shape": "roll",
+   "kind": "mint",
+   "colors": [
+    "#c87820",
+    "#f0c060",
+    "#5a2408"
+   ],
+   "pattern": "stripes",
+   "food": "#d89040 r0.4",
+   "what": "BUTTER RUM",
+   "line": "They taste like someone's desk drawer.",
+   "font": "serif_bold",
+   "burst": "NEW!"
+  }
+ ]
+}

@@ -55,7 +55,8 @@ func test_everything_can_be_pointed_at() -> void:
 	_expect(picker, eye, Vector3.UP, "Reception: Ceiling", "data/floors/office.json")
 	_expect(picker, eye, Vector3.DOWN, "Reception: Floor", "data/floors/office.json")
 	_expect(picker, eye, Vector3(0, -0.1, -1), "Elevator: Landing Door", "game/core/elevator.gd")
-	_expect(picker, up + Vector3(16, 1.67, -9), Vector3(0, -0.55, -1), "Office", "data/floors/office.json")
+	# Rugs count too, so this looks at bare carpet.
+	_expect(picker, up + Vector3(12.5, 1.67, -9), Vector3(0, -0.9, -0.5), "Office", "data/floors/office.json")
 	# A repeated prop says which copy it is.
 	var cubicle := game.floors.floor_root.get_node(^"Generated/Props/Cubicles_2_3") as Node3D
 	var hits := picker.pick(cubicle.global_position + Vector3(0, 2.5, 0), Vector3.DOWN)

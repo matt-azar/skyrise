@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/fabric/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/fabric/normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/fabric/arm.jpg" id="3"]
+
+[resource]
+resource_name = "rug_tan"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true
+albedo_color = Color(0.72, 0.6, 0.42, 1)

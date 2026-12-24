@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/marble_green.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/potted_plant_02/potted_plant_02.gltf" id="ext_3"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(37, 44)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.8, 0.5, 0.59999996)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(2.8, 0.5, 0.59999996)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(36, 33)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(2.7, 0.02, 0.5)
+
+[node name="LongPlanter" type="StaticBody3D" unique_id=1520079002]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.495, 0)
+mesh = SubResource("box_2")
+
+[node name="PottedPlant023" parent="." unique_id=1161555942 instance=ExtResource("ext_3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.2, 0)
+
+[node name="PottedPlant024" parent="." unique_id=1161555943 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.7392058, 0, 0.8809511, 0, 1.15, 0, -0.8809511, 0, -0.7392058, 0, 0.2, 0)
+
+[node name="PottedPlant025" parent="." unique_id=1161555944 instance=ExtResource("ext_3")]
+transform = Transform3D(-0.32491904, 0, -0.892708, 0, 0.95, 0, 0.892708, 0, -0.32491904, 0.95, 0.2, 0)

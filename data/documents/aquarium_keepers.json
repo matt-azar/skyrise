@@ -1,0 +1,94 @@
+{
+  "rota": {
+    "name": "rota", "style": "plain", "size": [0.42, 0.33],
+    "pages": [[
+      { "title": "Pump Room Rota" },
+      { "columns": [["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], ["Early", "Walt", "Walt", "June", "June", "Walt", "June", "-"], ["Late", "June", "Osei", "Osei", "Walt", "Osei", "Osei", "-"], ["Night", "-", "-", "-", "-", "-", "-", "-"]] },
+      { "gap": 6 },
+      { "hand": "Night looks after itself. Leave it a cup of tea.  W." }
+    ]]
+  },
+  "pump_log": {
+    "name": "pump log", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Pump Log" }, { "line": true },
+      { "columns": [["Hour", "Sea", "Fresh", "Return"], ["6 AM", "58", "58", "58"], ["Noon", "58", "57", "58"], ["6 PM", "58", "58", "58"], ["Mid", "58", "58", "58"]] },
+      { "gap": 10 },
+      { "hand": "All three in the green, you can hear it before you see it. June" }
+    ], [
+      { "title": "Pump Log" }, { "line": true },
+      { "columns": [["Hour", "Sea", "Fresh", "Return"], ["6 AM", "58", "58", "58"], ["Noon", "58", "58", "58"], ["6 PM", "58", "58", "58"], ["Mid", "58", "58", "58"]] },
+      { "gap": 10 },
+      { "hand": "Who is filling in midnight? It's neat work. Thank you.  W." }
+    ], [
+      { "title": "Pump Log" }, { "line": true },
+      { "columns": [["Hour", "Sea", "Fresh", "Return"], ["6 AM", "12", "77", "31"], ["Noon", "12", "77", "31"], ["6 PM", "12", "77", "31"], ["Mid", "58", "58", "58"]] },
+      { "gap": 10 },
+      { "hand": "Bumped the wheels moving the ladder. Will set them right in the morning. June" }
+    ]]
+  },
+  "handover": {
+    "name": "handover note", "style": "note", "size": [0.15, 0.17],
+    "pages": [[
+      { "title": "For the morning" },
+      { "text": "Chart's wiped, buckets full. Lights as you like them. Don't bother with the switch for 10.", "points": 46 },
+      { "text": "Back at eight. June", "points": 46 }
+    ]]
+  },
+  "log": {
+    "name": "keepers' log", "style": "letter", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Keepers' Log" }, { "line": true },
+      { "text": "Tuesday. Prospera out of the Den again, and back before I'd fetched the net. She shut the lid herself." },
+      { "gap": 8 },
+      { "text": "Wednesday. Counted the sardines. Counted them again. Wrote down the first number." },
+      { "gap": 8 },
+      { "text": "Thursday. Greens for 9. Bowl came back washed." }
+    ], [
+      { "title": "Keepers' Log" }, { "line": true },
+      { "text": "Friday. A visitor asked which floor the Well goes down to. Told them we'd ask it." },
+      { "gap": 8 },
+      { "text": "Saturday. Quiet. Glass polished on both sides." },
+      { "gap": 8 },
+      { "text": "Sunday. Closed. Somebody moved my checker. It was a better move." }
+    ]]
+  },
+  "nine_care": {
+    "name": "care card", "style": "plain", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Exhibit 9" }, { "line": true },
+      { "columns": [["Food", "Greens"], ["Lights", "Low"], ["Glass", "Leave it be"], ["Animal", "See chart"]] },
+      { "gap": 10 },
+      { "text": "Resting. It has been a good sleeper since 1962." },
+      { "gap": 6 },
+      { "hand": "It's not on the chart, Walt." },
+      { "hand": "It was on Tuesday.", "color": "7a2a22" }
+    ]]
+  },
+  "lamp_card": {
+    "name": "lighting card", "style": "typed", "size": [0.15, 0.2],
+    "pages": [[
+      { "title": "Lights" }, { "line": true },
+      { "text": "Opening: day, all tanks." },
+      { "text": "Closing: dusk, slowly." },
+      { "text": "Night walk: moon. The deep ones off." },
+      { "text": "10: leave on." },
+      { "gap": 8 },
+      { "small": "The dial does what the sun does. Be kind and go the right way round." }
+    ]]
+  },
+  "slides": {
+    "name": "slide list", "style": "note", "size": [0.13, 0.15],
+    "pages": [[
+      { "title": "Slides", "points": 70 },
+      { "text": "1 Harbor\n2 Reef\n3 Tap, level 30\n4 The Well (flashes, let your eyes settle)\n5 Not mine. Whose is this?", "points": 44 }
+    ]]
+  },
+  "photo": {
+    "name": "staff photo", "style": "letter", "size": [0.15, 0.11],
+    "pages": [[
+      { "gap": 70 },
+      { "hand": "Opening day, 1962. All of us, and one more in the reflection.", "points": 58 }
+    ]]
+  }
+}

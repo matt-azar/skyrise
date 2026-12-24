@@ -44,7 +44,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 All storeys are one scene, loaded once. The hotel is the example: a well through four storeys with stairs in it.
 
 - In `data/building.json`, give each storey a stop on consecutive levels, all naming the same floor, with `"storey"` counting from 0. Storeys are 4.0 m apart (8.0 above the lobby). `"lift"` sets another height, such as a mezzanine inside a tall hall.
-- In the floor's data, a room, wall, prop or light takes `"storey": 1`. Its heights then count from that storey's floor. Ceilings are at most 3.8, but a wall or room may be taller where nothing is above it.
+- In the floor's data, a room, wall, prop or light takes `"storey": 1`. Its heights then count from that storey's floor. Ceilings are at most 3.75, or they show through the floor above, but a wall or room may be taller where nothing is above it.
 - Every storey needs its own walls and the elevator opening at z = 1.3.
 - `wells` cut the ceilings and floors between two storeys. `stairs` are straight flights, `landings` join flights that turn, and `rails` guard edges. The schema describes each value. Leave the rail out where a flight arrives.
 - About 0.19 to 0.22 m of run for each 0.178 m of rise is steep, and 0.28 m is comfortable: 6.2 m of run for a whole storey, 2.8 to 3.2 m for half.
@@ -52,6 +52,14 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - The elevator comes to whichever storey calls it. `FloorManager.level` follows the player up the stairs, and saves are kept once for the whole floor, under `FloorManager.base`.
 - Walls and slabs hide what is behind them on these floors, so closed rooms cost little to draw.
 - `tools/floor_kit.py` has `on(storey, ...)`, `well`, `stairs`, `landing` and `rail`.
+
+## 1980s office
+
+- Floor `office80`, levels 26 and 27. Its props are split by area in `data/props/office80*.json`, scripts are in `game/props/office80/`, and words and tables in `data/office80/`, `data/documents/office80_*.json` and `data/voices/`.
+- Anything made of paper goes through `Office80Sheets.hold(sheet)`, so every machine can take it. A sheet has the form of an entry in `data/documents`.
+- Aisles 1 to 8 each need shelves with bays A and G, because cards name them. A tube run `serves` the letters of the stations beyond its last point.
+- `tools/audio/office80_voices.py` records this floor's telephone and tape voices, with real pauses. Don't use `voices.py` for `office80_voice`.
+- `tools/assets/office80_*.py` and `tools/office80/` draw its textures.
 
 ## City
 
@@ -74,13 +82,19 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Matt wants everything with an obvious use to work. Give a box prop places to sit with a `"seats"` list in its data, and a downloaded model a `Seat` node in its scene. Seated players can still use whatever is in reach.
 - A station's camera follows its `view` while in use, and `field_of_view` can zoom it. Its `hint` shows for a few seconds along the bottom of the screen.
 
+## Computers
+
+- Every desk computer runs SkyOS (`game/skyos/`). A program is one script in `game/skyos/programs/` and one entry in `data/skyos/programs.json`. Mail, files and photos are in `data/skyos/`.
+- `data/skyos/profiles.json` says whose computer each is, by floor and node name, such as `office/FrontComputer`.
+- A `security_camera` prop with a `feed` name shows up on the lobby's security desk.
+
 ## Sound
 
 - `Sounds.play(node, "door_open")` plays a file from `art/sounds/` with the echo of the room. Names starting with `loop_` repeat.
 - `game/core/ambience.gd` plays the vents, the city and footsteps on every floor, from the floor's rooms. Add new soft floor materials to its `SOFT_FLOORS`.
 - `tools/assets/fetch.py` lists where each recording comes from and how it is cut.
 
-- `tools/audio/sounds.py` makes the sounds that aren't recordings. Add a function named after the file.
+- `tools/audio/sounds.py` makes the sounds that aren't recordings. Add a function named after the file. SkyOS, the kitchen and the office machines keep theirs beside their scripts.
 
 ## Voices and notes
 
@@ -100,6 +114,11 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
 - `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
 
+## Aquarium
+
+- Levels 4 and 5. Read `docs/aquarium.md` before changing it. A prop with `game/props/aquarium/tank.gd` becomes the tank in `data/aquarium/tanks.json` that its `tank_id` names, and everything in the water uses a material from `tank.wet()`.
+- Framed pictures and posters are `aq_print`. `tools/aquarium/prints.py` makes the sheet they come from.
+
 ## Arcade
 
 - To add a machine, add it to `data/arcade.json`, copy a scene in `game/props/arcade/`, and give it an entry in `data/props.json`.
@@ -115,9 +134,22 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
 - `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
 
+## Bowling
+
+- `tools/floors/bowling_floor.py` lays out levels 8 and 9, and `bowling_lanes.py`, `_tables.py`, `_bar.py`, `_music.py`, `_concourse.py` and `_decor.py` write the props. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/bowling/`.
+- The lane hall's floor drops 0.16 m past the foul line to make room for the gutters. Lanes stand at the foul line, 1.75 m apart, lane 1 to the west.
+- Lights that follow the shoe counter's switches join `bowling_cosmic`, `bowling_mirror_ball` or `bowling_sign`.
+- Jukebox records are in `data/bowling_records.json`. Both the tune and the recording must be public domain or CC0.
+
+## Penthouse
+
+- Levels 80 and 81. Edit `data/floors/penthouse.json` and `data/props/penthouse_<area>.json`. Scripts are in `game/props/penthouse/`, and the tests start with `enter("Prop")` from `tests/penthouse_suite.gd`.
+- Pictures are `salon_picture` with a `texture`, `title`, `width` and `height`. The museum pictures come from `tools/assets/penthouse_collection.py`, CC0 only.
+
 ## Checking
 
 - Run `scripts/test` after every change. It takes about 20 seconds and tests real walking, riding, saving and reachability of every room.
+- A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.
 - `scripts/test`, `shots`, `bench`, `bake` and `generate` use their own data folder and never touch Matt's save. `./play` uses the real one.
 - dellpc's card is shared with other projects. Run anything that uses it under `flock ~/.cache/dinopark-agents/gpu.lock`. `SKYRISE_GPU=0` uses the built-in Intel graphics instead, which is fine for pictures but not for speed.

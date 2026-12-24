@@ -1,0 +1,71 @@
+{
+	"ocean": {
+		"name": "Open Ocean", "from": [-7.88, 0.12, 6.92], "to": [7.88, 7.36, 14.84],
+		"hollows": [{"from": [-8.1, -0.1, 10.6], "to": [8.1, 2.36, 13.0]}],
+		"glass": ["north"], "sill": 0.12, "color": "#0b5f8c", "murk": 0.085, "light": "#d5f4ff", "power": 1.3, "caustics": 0.55,
+		"scenery": "ocean", "glow_at": [[-4.5, 5.9, 6.0], [4.5, 5.9, 6.0], [0, 1.9, 6.0], [0, 1.6, 11.8]], "food": ["squid", "sardines"],
+		"shoals": [{"species": "sardine", "count": 150}, {"species": "sand_tiger", "count": 2}, {"species": "cownose_ray", "count": 5}, {"species": "green_turtle", "count": 1}, {"species": "sunfish", "count": 1}]
+	},
+	"harbor": {
+		"name": "New York Harbor", "from": [-19.8, 4.45, 4.0], "to": [-17.4, 7.1, 14.0],
+		"glass": ["east", "west"], "sill": 0.45, "color": "#33584a", "murk": 0.13, "light": "#e8f2d8", "power": 1.05, "caustics": 0.3, "see_out": true,
+		"scenery": "harbor", "glow_at": [[-16.2, 5.8, 9.0]], "food": ["shrimp", "sardines"],
+		"shoals": [{"species": "menhaden", "count": 45}, {"species": "striped_bass", "count": 4}, {"species": "tautog", "count": 5}, {"species": "horseshoe_crab", "count": 3}],
+		"homes": {"tautog": [[-18.6, 4.95, 5.4], [-18.7, 5.0, 7.7], [-18.6, 4.95, 10.7], [-18.5, 5.0, 12.9], [-18.6, 5.0, 9.2]]}
+	},
+	"reef": {
+		"name": "Coral Reef", "from": [-19.8, 4.4, -4.75], "to": [-17.2, 7.2, 1.35],
+		"glass": ["east"], "sill": 0.4, "color": "#0e7f98", "murk": 0.07, "light": "#eafaff", "power": 1.35, "caustics": 0.7,
+		"scenery": "reef", "glow_at": [[-16.0, 5.8, -1.7]], "food": ["greens", "shrimp"],
+		"shoals": [{"species": "chromis", "count": 60}, {"species": "yellow_tang", "count": 9}, {"species": "moorish_idol", "count": 5}, {"species": "clownfish", "count": 6}, {"species": "moray", "count": 1}],
+		"homes": {"clownfish": [[-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.1, 5.2, -0.3], [-18.0, 5.15, -0.05], [-18.0, 5.15, -0.05]], "moray": [[-18.52, 4.98, -3.62]]}
+	},
+	"kelp": {
+		"name": "Kelp Forest", "from": [-7.9, 0.25, -4.7], "to": [-4.6, 7.36, 0.9],
+		"glass": ["west"], "sill": 0.25, "color": "#2f6a4e", "murk": 0.12, "light": "#fff3c8", "power": 1.1, "caustics": 0.5,
+		"scenery": "kelp", "glow_at": [[-9.2, 5.8, -1.9], [-9.2, 1.8, -1.9]], "food": ["shrimp", "squid"],
+		"shoals": [{"species": "garibaldi", "count": 6}, {"species": "leopard_shark", "count": 2}]
+	},
+	"nine": {
+		"name": "Exhibit 9", "from": [-16.6, 4.5, 13.35], "to": [-10.4, 6.9, 14.8],
+		"glass": ["north"], "sill": 0.5, "color": "#28564c", "murk": 0.16, "light": "#d8f0c8", "power": 0.7, "caustics": 0.3,
+		"scenery": "nine", "glow_at": [[-13.5, 5.8, 12.5]], "food": ["greens"],
+		"shoals": []
+	},
+	"den": {
+		"name": "The Den", "from": [5.2, 4.85, -4.3], "to": [7.88, 6.5, -1.2],
+		"glass": ["east"], "sill": 0.85, "color": "#1d4a5e", "murk": 0.14, "light": "#ffe6c4", "power": 0.7, "caustics": 0.25,
+		"scenery": "den", "glow_at": [[8.8, 5.8, -2.7]], "food": ["shrimp", "squid"],
+		"shoals": []
+	},
+	"anglerfish": {
+		"name": "Porthole 1", "from": [-4.4, 0.6, -4.88], "to": [-2.3, 2.7, -2.3],
+		"glass": [], "color": "#03070d", "murk": 0.5, "light": "#5a80b8", "power": 0.10, "caustics": 0.0,
+		"scenery": "midnight", "glow_at": [], "food": ["squid"], "shoals": []
+	},
+	"gulper_eel": {
+		"name": "Porthole 2", "from": [-2.2, 0.6, -4.88], "to": [-0.1, 2.7, -2.3],
+		"glass": [], "color": "#03070d", "murk": 0.5, "light": "#5a80b8", "power": 0.10, "caustics": 0.0,
+		"scenery": "midnight", "glow_at": [], "food": ["squid"], "shoals": []
+	},
+	"vampire_squid": {
+		"name": "Porthole 3", "from": [0.1, 0.6, -4.88], "to": [2.2, 2.7, -2.3],
+		"glass": [], "color": "#070309", "murk": 0.5, "light": "#8060a8", "power": 0.10, "caustics": 0.0,
+		"scenery": "midnight", "glow_at": [], "food": ["shrimp"], "shoals": []
+	},
+	"hatchetfish": {
+		"name": "Porthole 4", "from": [2.3, 0.6, -4.88], "to": [4.4, 2.7, -2.3],
+		"glass": [], "color": "#03070d", "murk": 0.5, "light": "#5a80b8", "power": 0.10, "caustics": 0.0,
+		"scenery": "midnight", "glow_at": [], "food": ["shrimp"], "shoals": [{"species": "hatchetfish", "count": 14}]
+	},
+	"jellies": {
+		"name": "Jelly Columns", "from": [-19.0, 0.6, 3.6], "to": [-9.4, 2.95, 13.2],
+		"glass": [], "color": "#0a2f86", "murk": 0.1, "light": "#d8e8ff", "power": 1.0, "caustics": 0.0,
+		"scenery": "", "glow_at": [], "food": [], "shoals": []
+	},
+	"well": {
+		"name": "The Well", "from": [11.0, -46.0, -13.0], "to": [17.0, 3.65, -7.6],
+		"glass": [], "open": ["north", "south", "east", "west"], "color": "#0a3a48", "murk": 0.11, "gloom": 0.12, "light": "#bfe6f2", "power": 0.8, "caustics": 0.3,
+		"scenery": "", "glow_at": [[10.0, 1.7, -10.3], [14.0, 1.7, -6.7]], "food": ["squid", "sardines"], "shoals": []
+	}
+}

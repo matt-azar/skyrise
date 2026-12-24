@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/bowling_walnut.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(218, 217)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.65, 0.17999999, 20.8)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.65, 0.17999999, 20.8)
+
+[sub_resource type="StandardMaterial3D" id="paint_80b68c77e2"]
+resource_name = "#b08a3c r0.28 m1"
+albedo_color = Color(0.6901961, 0.5411765, 0.23529412, 1)
+metallic = 1.0
+roughness = 0.28
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(212, 214)
+material = SubResource("paint_80b68c77e2")
+add_uv2 = true
+size = Vector3(0.02, 0.012, 20.8)
+
+[node name="BowlingLaneEdge" type="StaticBody3D" unique_id=1955241019]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.186, 0)
+mesh = SubResource("box_2")
