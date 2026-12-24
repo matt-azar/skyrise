@@ -21,6 +21,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 9 | 1980s office and archive (two stories) | Text adventure, pneumatic tubes, microfilm, case files |
 | 10 | Bowling alley and lounge | Real bowling, pool, darts, a jukebox and a cocktail bar |
 | 11 | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
+| 12 | Grand hotel, The Evenholm (four stories) | Check in, keys, room service cooked and delivered, a switchboard shift, chess, cocktails, blackjack and roulette, a waltz, thirteen guests' rooms |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 

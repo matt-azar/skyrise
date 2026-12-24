@@ -1,0 +1,43 @@
+{
+  "bottles": [
+    { "id": "gin", "name": "Hollis Dry Gin", "color": "#dfe9e4", "tint": 0.2, "glass": "#5d8f7c", "label": "#e8e2cc", "kind": "spirit" },
+    { "id": "vodka", "name": "Norrland Vodka", "color": "#eef2f2", "tint": 0.15, "glass": "#a9c4cc", "label": "#24466a", "kind": "spirit" },
+    { "id": "rum", "name": "Cay Lantern Rum", "color": "#c98b3a", "tint": 0.8, "glass": "#b0702a", "label": "#efe0b0", "kind": "spirit" },
+    { "id": "rye", "name": "Old Meridian Rye", "color": "#b5601c", "tint": 1.0, "glass": "#9c4c14", "label": "#1d1a16", "kind": "spirit" },
+    { "id": "brandy", "name": "Verreaux Brandy", "color": "#8f3d14", "tint": 1.1, "glass": "#6a2a10", "label": "#c9a24a", "kind": "spirit" },
+    { "id": "dry", "name": "Bellaro Dry Vermouth", "color": "#e6e0b0", "tint": 0.5, "glass": "#7f9a4c", "label": "#f0ead8", "kind": "wine" },
+    { "id": "sweet", "name": "Bellaro Rosso Vermouth", "color": "#7a1a12", "tint": 1.6, "glass": "#5a1410", "label": "#f0ead8", "kind": "wine" },
+    { "id": "brut", "name": "Evenholm Brut", "color": "#ead48a", "tint": 0.6, "glass": "#2c4a30", "label": "#d8b25a", "kind": "wine", "fizz": true },
+    { "id": "unlabeled", "name": "No label", "color": "#4a2f52", "tint": 1.8, "glass": "#17131a", "label": "#17131a", "kind": "odd" },
+    { "id": "orange", "name": "Orangerie No. 9", "color": "#e08a20", "tint": 1.2, "glass": "#c8741a", "label": "#f4ead0", "kind": "sweet" },
+    { "id": "verdane", "name": "Verdane", "color": "#8fae2c", "tint": 1.6, "glass": "#6f9a26", "label": "#e9e0a8", "kind": "sweet" },
+    { "id": "violane", "name": "Violane", "color": "#6a4aa8", "tint": 2.2, "glass": "#5a3c98", "label": "#e6dcea", "kind": "sweet" },
+    { "id": "tessera", "name": "Amaro Tessera", "color": "#d02418", "tint": 2.0, "glass": "#c0201a", "label": "#f0e4d0", "kind": "bitter" },
+    { "id": "lemon", "name": "Lemon juice", "color": "#f0e288", "tint": 1.0, "glass": "#efe08a", "label": "#f6f0dc", "kind": "sour", "cloudy": true },
+    { "id": "lime", "name": "Lime juice", "color": "#cfe08a", "tint": 1.0, "glass": "#bcd070", "label": "#f6f0dc", "kind": "sour", "cloudy": true },
+    { "id": "syrup", "name": "Sugar syrup", "color": "#f4f0e4", "tint": 0.2, "glass": "#efe9d8", "label": "#f6f0dc", "kind": "sugar" },
+    { "id": "grenadine", "name": "Grenadine", "color": "#b01028", "tint": 3.0, "glass": "#a81026", "label": "#f6f0dc", "kind": "sugar" },
+    { "id": "bitters", "name": "Fennimore Bitters", "color": "#5a1c10", "tint": 6.0, "glass": "#2a140c", "label": "#f6f0dc", "kind": "dash" }
+  ],
+  "soda": { "id": "soda", "name": "Soda water", "color": "#eef4f4", "tint": 0.1, "kind": "soft", "fizz": true },
+  "glasses": {
+    "coupe": { "name": "coupe", "ounces": 5.0 },
+    "rocks": { "name": "short glass", "ounces": 8.0 },
+    "tall": { "name": "tall glass", "ounces": 11.0 },
+    "flute": { "name": "flute", "ounces": 6.5 }
+  },
+  "garnishes": { "olive": "Olive", "cherry": "Cherry", "twist": "Lemon twist", "orange": "Orange slice", "mint": "Mint" },
+  "recipes": [
+    { "name": "The Long Hour", "parts": { "rye": 2, "sweet": 1, "bitters": 0.1 }, "method": "stirred", "glass": "coupe", "ice": false, "garnish": "cherry", "line": "The Long Hour, exactly right. You have time for another." },
+    { "name": "Seven Bells", "parts": { "gin": 2, "dry": 0.5 }, "method": "stirred", "glass": "coupe", "ice": false, "garnish": "olive", "line": "Seven Bells. Cold enough to hear." },
+    { "name": "Wet Umbrella", "parts": { "gin": 1.5, "violane": 0.75, "lemon": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "twist", "line": "Wet Umbrella. It tastes like a coat room in April." },
+    { "name": "Night Porter", "parts": { "brandy": 2, "orange": 1, "lemon": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "twist", "line": "Night Porter. It knows where everything is." },
+    { "name": "Paper Moth", "parts": { "gin": 1, "verdane": 1, "lime": 1 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "cherry", "line": "Paper Moth. Bright, then gone." },
+    { "name": "Second Elevator", "parts": { "gin": 1, "tessera": 1, "sweet": 1 }, "method": "stirred", "glass": "rocks", "ice": true, "garnish": "orange", "line": "Second Elevator. Bitter all the way down." },
+    { "name": "Room Service", "parts": { "rum": 2, "lime": 1, "syrup": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "", "line": "Room Service. It arrived before you wanted it." },
+    { "name": "Brass Button", "parts": { "rye": 2, "lemon": 0.75, "syrup": 0.75 }, "method": "shaken", "glass": "rocks", "ice": true, "garnish": "cherry", "line": "Brass Button. Polished." },
+    { "name": "Twenty-Second Floor", "parts": { "vodka": 2, "lime": 0.75, "syrup": 0.5, "soda": 3 }, "method": "shaken", "glass": "tall", "ice": true, "garnish": "mint", "line": "Twenty-Second Floor. A long drink with a view." },
+    { "name": "Late Checkout", "parts": { "brandy": 0.5, "orange": 0.5, "brut": 4 }, "method": "", "glass": "flute", "ice": false, "garnish": "twist", "line": "Late Checkout. Nobody has ever regretted one." },
+    { "name": "The Usual", "parts": { "unlabeled": 2 }, "method": "", "glass": "rocks", "ice": false, "garnish": "", "line": "The Usual. You remember this. You can't think why.", "secret": true }
+  ]
+}

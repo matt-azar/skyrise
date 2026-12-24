@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_cutting_board/wooden_cutting_board.gltf" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/yellow_onion/yellow_onion.gltf" id="ext_2"]
+
+[node name="HotelKitVeg" type="StaticBody3D" unique_id=1183231706]
+
+[node name="WoodenCuttingBoard0" parent="." unique_id=1623402148 instance=ExtResource("ext_1")]
+
+[node name="YellowOnion1" parent="." unique_id=950929874 instance=ExtResource("ext_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.03, 0.03)
+
+[node name="YellowOnion2" parent="." unique_id=950929875 instance=ExtResource("ext_2")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -0.05, 0.03, -0.04)
+
+[node name="YellowOnion3" parent="." unique_id=950929876 instance=ExtResource("ext_2")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -0.33, 0, 0.05)

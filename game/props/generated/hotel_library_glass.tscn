@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/magnifying_glass_01/magnifying_glass_01.gltf" id="ext_1"]
+
+[node name="HotelLibraryGlass" type="StaticBody3D" unique_id=410361087]
+
+[node name="MagnifyingGlass010" parent="." unique_id=1754435894 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

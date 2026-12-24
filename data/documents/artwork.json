@@ -1,0 +1,12 @@
+{
+  "fair_wind": {
+    "name": "card", "style": "letter", "size": [0.13, 0.1],
+    "pages": [[
+      { "hand": "Margaret -", "points": 40 },
+      { "hand": "For the first good year. Two glasses, no meetings.", "points": 40 },
+      { "gap": 6 },
+      { "hand": "Roland", "points": 44 },
+      { "small": "Halvorsen Tate, Level 30", "center": true }
+    ]]
+  }
+}

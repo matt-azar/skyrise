@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "artwork": {"script": "res://game/props/artwork/picture.gd", "boxes": []},
+    "artwork_cabinet": {"script": "res://game/props/artwork/picture_cabinet.gd", "boxes": []},
+    "artwork_pinned": {"script": "res://game/props/artwork/pinned.gd", "boxes": []},
+    "artwork_desk_thing": {"script": "res://game/props/artwork/desk_thing.gd", "boxes": []},
+    "artwork_city_relief": {"script": "res://game/props/artwork/city_relief.gd", "boxes": []},
+    "artwork_sculpture": {"merge": true, "script": "res://game/props/artwork/sculpture.gd", "boxes": [
+      {"size": [0.44, 0.06, 0.44], "at": [0, 0, 0], "material": "#a9854a r0.32 m1"},
+      {"size": [0.4, 0.84, 0.4], "at": [0, 0.06, 0], "material": "marble_green"},
+      {"size": [0.42, 0.02, 0.42], "at": [0, 0.9, 0], "material": "#a9854a r0.32 m1"}
+    ]}
+  }
+}

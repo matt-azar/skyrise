@@ -242,6 +242,15 @@ art/sounds/office80_wrapper.ogg,Made by tools/audio/sounds.py,Made for Skyrise,S
 art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/textures/aq_glaze/,"Glazed tile for the aquarium, drawn by a script",Made for Skyrise,Skyrise,Own work
 data/music/*.json,"Piano rolls of public domain works, typed in by tools/music/rolls.py",Made for Skyrise,Skyrise,Own work
+art/textures/hotel_parquet/,herringbone_parquet,https://polyhaven.com/a/herringbone_parquet,Jenelle van Heerden and Sergej Majboroda,CC0
+art/textures/hotel_velvet/,velour_velvet,https://polyhaven.com/a/velour_velvet,colormass and Rico Cilliers,CC0
+art/textures/hotel_marble_white/,Marble012,https://ambientcg.com/view?id=Marble012,Lennart Demes,CC0
+art/textures/hotel_marble_cream/,Marble014,https://ambientcg.com/view?id=Marble014,Lennart Demes,CC0
+art/textures/hotel_wall/,Drawn by tools/assets/hotel.py,Made for Skyrise,Skyrise,Own work
+art/textures/hotel_wall_room/,Drawn by tools/assets/hotel.py,Made for Skyrise,Skyrise,Own work
+art/textures/hotel_marble/,Drawn by tools/assets/hotel.py,Made for Skyrise,Skyrise,Own work
+art/textures/hotel_carpet/,Drawn by tools/assets/hotel.py,Made for Skyrise,Skyrise,Own work
+art/textures/hotel_carpet_room/,Drawn by tools/assets/hotel.py,Made for Skyrise,Skyrise,Own work
 art/textures/greenhouse_bark/,tree_bark_03,https://polyhaven.com/a/tree_bark_03,Rob Tuytel,CC0
 art/textures/greenhouse_palm_bark/,palm_tree_bark,https://polyhaven.com/a/palm_tree_bark,Dimitrios Savva and Rico Cilliers,CC0
 art/sounds/loop_greenhouse_tree.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
@@ -780,6 +789,256 @@ art/theater_decor/cards_bat_whispers.jpg,"Lobby cards with stills from The Bat W
 art/theater_decor/strip.jpg,"Twelve frames of The Bat Whispers (1930) on a light table, made by tools/theater/decor.py",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US since January 1, 2026 (published 1930, before 1931)"
 art/theater_decor/papers.jpg,"Usher rules, programs and tickets",Made by tools/theater/decor.py,Skyrise,Own work
 art/theater_decor/clock.jpg,Clock face,Made by tools/theater/decor.py,Skyrise,Own work
+art/mezzanine/globe.jpg,Globe map drawn from Natural Earth 1:110m land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
+art/mezzanine/,Slides made from views of the game itself by game/props/mezzanine/make_slides.gd and make_art.py,Made for Skyrise,Skyrise,Own work
+art/sounds/mezzanine/,Made in code; the jukebox tunes are public domain works,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_fire.ogg,Made in code,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_projector.ogg,Made in code,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_curtain.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_drawer.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_flap.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_knock.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_knock_back.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_letter_fall.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_letter_land.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_match.ogg,"A match, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_rattle.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_brushes.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_vacuum.ogg,Made by tools/audio/hotel_common.py,Made for Skyrise,Skyrise,Own work
+art/models/vintage_suitcase/,vintage_suitcase,https://polyhaven.com/a/vintage_suitcase,Maximilian Schuster,CC0
+art/models/antique_ceramic_vase_01/,antique_ceramic_vase_01,https://polyhaven.com/a/antique_ceramic_vase_01,James Ray Cock,CC0
+art/sounds/hotel_bell.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_case.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_coin.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_doorbell.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_key.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_locked.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_pen.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_scale.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_stand.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_strike.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_umbrella.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_unlock.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_wind.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_fire.ogg,"A log fire, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_fountain.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_tick.ogg,Made by tools/audio/hotel_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_dial.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_flag.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_line.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_owl.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_plug.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_receiver_down.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_receiver_up.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_relay.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_ring.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_ringback.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_safe.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_slide.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_tumbler.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_unplug.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_spool.ogg,Made by tools/audio/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/textures/hotel_phones/,Drawn by tools/assets/hotel_phones.py,Made for Skyrise,Skyrise,Own work
+art/models/brass_pot_01/,brass_pot_01,https://polyhaven.com/a/brass_pot_01,Rico Cilliers,CC0
+art/models/vintage_electric_kettle/,vintage_electric_kettle,https://polyhaven.com/a/vintage_electric_kettle,SV Garip,CC0
+art/models/wooden_cutting_board/,wooden_cutting_board,https://polyhaven.com/a/wooden_cutting_board,Kuutti Siitonen,CC0
+art/models/lemon/,lemon,https://polyhaven.com/a/lemon,Kuutti Siitonen,CC0
+art/models/yellow_onion/,yellow_onion,https://polyhaven.com/a/yellow_onion,Kuutti Siitonen,CC0
+art/models/wooden_spoon/,wooden_spoon,https://polyhaven.com/a/wooden_spoon,Ronnie Barter,CC0
+art/models/strawberry_chocolate_cake/,strawberry_chocolate_cake,https://polyhaven.com/a/strawberry_chocolate_cake,Kuutti Siitonen,CC0
+art/models/wicker_basket_01/,wicker_basket_01,https://polyhaven.com/a/wicker_basket_01,Kuutti Siitonen,CC0
+art/models/metal_jug/,metal_jug,https://polyhaven.com/a/metal_jug,Anzor Lezhava,CC0
+art/sounds/hotel_china.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_chute.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_cloche.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_gas_on.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_hatch.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_pan.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_pour.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_press.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_stamp.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_toast.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_dumbwaiter.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_gas.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_kettle.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_simmer.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_washer.ogg,Made by tools/audio/hotel_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/models/brass_candleholders/,brass_candleholders,https://polyhaven.com/a/brass_candleholders,Tina,CC0
+art/models/wine_bottles_01/,wine_bottles_01,https://polyhaven.com/a/wine_bottles_01,Rico Cilliers and Jurita Burger,CC0
+art/sounds/loop_hotel_shaker.ogg,"A cocktail shaker, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_clink.ogg,"Glass on glass, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_silver.ogg,"A silver dish cover, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_snuff.ogg,"A flame going out, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_cork.ogg,"A champagne cork, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_microphone.ogg,"A microphone tapped, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_static.ogg,"Radio static, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_dance_band.ogg,"A slow dance tune on an old radio, made by tools/audio/hotel_bar.py",Made for Skyrise,Skyrise,Own work
+art/models/BarberShopChair_01/,BarberShopChair_01,https://polyhaven.com/a/BarberShopChair_01,Fernando Quinn,CC0
+art/models/chess_set/,chess_set,https://polyhaven.com/a/chess_set,Riley Queen,CC0
+art/sounds/hotel_lib_bell.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_dial.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_drawer.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_globe.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_key_0.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_key_1.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_key_2.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_log.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_piece.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_ratchet.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_return.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_shelf.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_slot.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_squeak.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_steam.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_sweep.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_tick.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_lib_tube.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_lib_band.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_lib_fire.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_lib_roll.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_lib_static.ogg,Made by tools/audio/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/textures/hotel_library/,Globe and postcards drawn by tools/assets/hotel_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_waltz.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_foxtrot.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_tango.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_blank.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_needle.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_crank.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_note_trumpet.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_note_clarinet.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_note_violin.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_note_bass.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_drum.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_cymbal.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_balloon_pop.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_mic_tap.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_mic_squeal.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_dimmer.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_glass.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_card.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_card_flip.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_shuffle.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_chips.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_ball_roll.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_ball_hop.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_coat_rail.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_coat.ogg,Made by tools/audio/hotel_ballroom.py,Made for Skyrise,Skyrise,Own work
+art/textures/hotel_cards/,Drawn by tools/assets/hotel_cards.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_bell_far.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_drain.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_flush.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_safe_door.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_safe_tick.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_sheets.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_splash.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_tap_squeak.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_wipe.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_bath.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_hearth.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_radio_music.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_radio_numbers.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_radio_serial.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_radio_weather.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_shower.ogg,Made by tools/audio/hotel_rooms.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_bell_1.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_bell_2.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_bell_3.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_bell_4.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_bell_5.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_bell_6.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_bell_7.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_bell_8.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_clocks.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_tock.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_shutter.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_slosh.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_sheet.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_cards.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_rings.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_flourish.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_scribble.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_wire.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_purr.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_cat_bell.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_crunch.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_applause.ogg,Made by tools/audio/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/textures/hotel/,Pictures in the hotel's rooms: made by tools/assets/hotel_stories.py,Made for Skyrise,Skyrise,Own work
+art/models/Rockingchair_01/,Rockingchair_01,https://polyhaven.com/a/Rockingchair_01,Jorge Camacho,CC0
+art/models/rock_moss_set_01/,rock_moss_set_01,https://polyhaven.com/a/rock_moss_set_01,Kless Gyzen,CC0
+art/models/tree_stump_01/,tree_stump_01,https://polyhaven.com/a/tree_stump_01,Rob Tuytel,CC0
+art/textures/odd_bark/,pine_bark,https://polyhaven.com/a/pine_bark,Dimitrios Savva,CC0
+art/textures/odd_forest/,forrest_ground_01,https://polyhaven.com/a/forrest_ground_01,Rob Tuytel,CC0
+art/textures/odd_moss/,Moss002,https://ambientcg.com/view?id=Moss002,Lennart Demes,CC0
+art/sounds/loop_hotel_odd_bed.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/textures/hotel_odd/,Drawn by tools/assets/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_blinds.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_cap.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_coin.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_flip.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_match.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_owl.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_paper.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_rustle.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_splash.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_thump.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/hotel_odd_whistle.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_aircon.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_fire.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_morning.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_murmur.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_night.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_rain.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_road.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_static.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_stream.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_tone.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_truck.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_hotel_odd_waltz.ogg,Made by tools/audio/hotel_odd.py,Made for Skyrise,Skyrise,Own work
+art/pictures/hotel/oxbow.jpg,"View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm—The Oxbow, 1836",https://www.metmuseum.org/art/collection/search/10497,Thomas Cole,CC0
+art/pictures/hotel/landers_peak.jpg,"The Rocky Mountains, Lander's Peak, 1863",https://www.metmuseum.org/art/collection/search/10154,Albert Bierstadt,CC0
+art/pictures/hotel/aegean.jpg,"The Aegean Sea, ca. 1877",https://www.metmuseum.org/art/collection/search/10480,Frederic Edwin Church,CC0
+art/pictures/hotel/andes.jpg,"Heart of the Andes, 1859",https://www.metmuseum.org/art/collection/search/10481,Frederic Edwin Church,CC0
+art/pictures/hotel/goblet.jpg,"The Titan's Goblet, 1833",https://www.metmuseum.org/art/collection/search/10499,Thomas Cole,CC0
+art/pictures/hotel/madame_x.jpg,"Madame X, 1883–84",https://www.metmuseum.org/art/collection/search/12127,John Singer Sargent,CC0
+art/pictures/hotel/dance_class.jpg,"The Dance Class, 1874",https://www.metmuseum.org/art/collection/search/438817,Edgar Degas,CC0
+art/pictures/hotel/water_pitcher.jpg,"Young Woman with a Water Pitcher, ca. 1662",https://www.metmuseum.org/art/collection/search/437881,Johannes Vermeer,CC0
+art/pictures/hotel/wheat_field.jpg,"Wheat Field with Cypresses, 1889",https://www.metmuseum.org/art/collection/search/436535,Vincent van Gogh,CC0
+art/pictures/hotel/card_players.jpg,"The Card Players, 1890–92",https://www.metmuseum.org/art/collection/search/435868,Paul Cézanne,CC0
+art/pictures/hotel/musicians.jpg,"The Musicians, 1597",https://www.metmuseum.org/art/collection/search/435844,Caravaggio,CC0
+art/pictures/hotel/sideshow.jpg,"Circus Sideshow, 1887–88",https://www.metmuseum.org/art/collection/search/437654,Georges Seurat,CC0
+art/pictures/hotel/horse_fair.jpg,"The Horse Fair, 1852–55",https://www.metmuseum.org/art/collection/search/435702,Rosa Bonheur,CC0
+art/pictures/hotel/thunder_storm.jpg,"Approaching Thunder Storm, 1859",https://www.metmuseum.org/art/collection/search/11050,Martin Johnson Heade,CC0
+art/pictures/hotel/fortune_teller.jpg,"The Fortune-Teller, probably 1630s",https://www.metmuseum.org/art/collection/search/436838,Georges de La Tour,CC0
+art/pictures/hotel/great_wave.jpg,"Under the Wave off Kanagawa, ca. 1830–32",https://www.metmuseum.org/art/collection/search/45434,Katsushika Hokusai,CC0
+art/pictures/hotel/whalers.jpg,"Whalers, ca. 1845",https://www.metmuseum.org/art/collection/search/437854,Joseph Mallord William Turner,CC0
+art/pictures/hotel/lion.jpg,"The Repast of the Lion, ca. 1907",https://www.metmuseum.org/art/collection/search/438822,Henri Rousseau,CC0
+art/pictures/hotel/island.jpg,"Island of the Dead, 1880",https://www.metmuseum.org/art/collection/search/435683,Arnold Böcklin,CC0
+art/pictures/hotel/skull.jpg,"Still Life with a Skull and a Writing Quill, 1628",https://www.metmuseum.org/art/collection/search/435904,Pieter Claesz,CC0
+art/pictures/hotel/flowers.jpg,"A Vase of Flowers, 1716",https://www.metmuseum.org/art/collection/search/436634,Margareta Haverman,CC0
+art/pictures/hotel/moon_gazers.jpg,"Two Men Contemplating the Moon, ca. 1825–30",https://www.metmuseum.org/art/collection/search/438417,Caspar David Friedrich,CC0
+art/pictures/hotel/moonlight.jpg,"Moonlight, Strandgade 30, 1900–1906",https://www.metmuseum.org/art/collection/search/441933,Vilhelm Hammershøi,CC0
+art/pictures/hotel/gulf_stream.jpg,"The Gulf Stream, 1899; reworked by 1906",https://www.metmuseum.org/art/collection/search/11122,Winslow Homer,CC0
+art/pictures/hotel/northeaster.jpg,"Northeaster, 1895; reworked by 1901",https://www.metmuseum.org/art/collection/search/11130,Winslow Homer,CC0
+art/pictures/hotel/berceuse.jpg,"La Berceuse, 1889",https://www.metmuseum.org/art/collection/search/437984,Vincent van Gogh,CC0
+art/pictures/hotel/straw_hat.jpg,"Self-Portrait with a Straw Hat, 1887",https://www.metmuseum.org/art/collection/search/436532,Vincent van Gogh,CC0
+art/pictures/hotel/orion.jpg,"Blind Orion Searching for the Rising Sun, 1658",https://www.metmuseum.org/art/collection/search/437326,Nicolas Poussin,CC0
+art/pictures/hotel/saddle_horse.jpg,"Saddle Horse in Farm Yard, ca. 1870–75",https://www.metmuseum.org/art/collection/search/11135,Winslow Homer,CC0
+art/pictures/hotel/beeches.jpg,"The Beeches, 1845",https://www.metmuseum.org/art/collection/search/10786,Asher Brown Durand,CC0
+art/pictures/hotel/delaware.jpg,"Washington Crossing the Delaware, 1851",https://www.metmuseum.org/art/collection/search/11417,Emanuel Leutze,CC0
+art/pictures/hotel/twilight.jpg,"Twilight in the Wilderness, 1860",https://clevelandart.org/art/1965.233,Frederic Edwin Church,CC0
+art/pictures/hotel/race_track.jpg,"The Race Track, c. 1896–1908",https://clevelandart.org/art/1928.8,Albert Pinkham Ryder,CC0
+art/pictures/hotel/tiger.jpg,"Fight Between a Tiger and a Buffalo, 1908",https://clevelandart.org/art/1949.186,Henri Rousseau,CC0
+art/pictures/hotel/schroon.jpg,"View of Schroon Mountain, Essex County, New York, After a Storm, 1838",https://clevelandart.org/art/1917.1335,Thomas Cole,CC0
+art/pictures/hotel/redon_flowers.jpg,"Vase of Flowers, c. 1905",https://clevelandart.org/art/1935.233,Odilon Redon,CC0
+art/pictures/hotel/paris_street.jpg,"Paris Street; Rainy Day, 1877",https://www.artic.edu/artworks/20684,Gustave Caillebotte,CC0
+art/pictures/hotel/moulin_rouge.jpg,"At the Moulin Rouge, 1892–95",https://www.artic.edu/artworks/61128,Henri de Toulouse-Lautrec,CC0
+art/pictures/hotel/bedroom.jpg,"The Bedroom, 1889",https://www.artic.edu/artworks/28560,Vincent van Gogh,CC0
+art/pictures/hotel/nocturne.jpg,"Nocturne: Blue and Gold—Southampton Water, 1872",https://www.artic.edu/artworks/56905,James McNeill Whistler,CC0
+art/pictures/hotel/herring_net.jpg,"The Herring Net, 1885",https://www.artic.edu/artworks/25865,Winslow Homer,CC0
+art/pictures/hotel/two_sisters.jpg,"Two Sisters, 1881",https://www.artic.edu/artworks/14655,Pierre-Auguste Renoir,CC0
+art/pictures/hotel/harvesters.jpg,"The Harvesters, 1565",https://www.metmuseum.org/art/collection/search/435809,Pieter Bruegel the Elder,CC0
+art/pictures/hotel/venice.jpg,"Venice, from the Porch of Madonna della Salute, ca. 1835",https://www.metmuseum.org/art/collection/search/437853,Joseph Mallord William Turner,CC0
+art/pictures/hotel/boulevard.jpg,"The Boulevard Montmartre on a Winter Morning, 1897",https://www.metmuseum.org/art/collection/search/437310,Camille Pissarro,CC0
 art/textures/pent_walnut/,black_walnut_veneer_01,https://polyhaven.com/a/black_walnut_veneer_01,Jenelle van Heerden,CC0
 art/textures/pent_parquet/,herringbone_parquet,https://polyhaven.com/a/herringbone_parquet,Jenelle van Heerden and Sergej Majboroda,CC0
 art/textures/pent_velvet/,velour_velvet,https://polyhaven.com/a/velour_velvet,colormass and Rico Cilliers,CC0
@@ -826,15 +1085,8 @@ art/sounds/penthouse_sip.ogg,Made by tools/audio/penthouse_listening.py,Made for
 art/sounds/penthouse_wind.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
 art/textures/pent_records/,Record sleeves and labels drawn by tools/assets/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
 art/models/brass_pan_01/,brass_pan_01,https://polyhaven.com/a/brass_pan_01,Rico Cilliers,CC0
-art/models/brass_pot_01/,brass_pot_01,https://polyhaven.com/a/brass_pot_01,Rico Cilliers,CC0
 art/models/brass_pot_02/,brass_pot_02,https://polyhaven.com/a/brass_pot_02,Rico Cilliers,CC0
-art/models/wine_bottles_01/,wine_bottles_01,https://polyhaven.com/a/wine_bottles_01,Rico Cilliers and Jurita Burger,CC0
-art/models/wooden_cutting_board/,wooden_cutting_board,https://polyhaven.com/a/wooden_cutting_board,Kuutti Siitonen,CC0
-art/models/lemon/,lemon,https://polyhaven.com/a/lemon,Kuutti Siitonen,CC0
 art/models/food_pears_asian_01/,food_pears_asian_01,https://polyhaven.com/a/food_pears_asian_01,Amal Kumar,CC0
-art/models/yellow_onion/,yellow_onion,https://polyhaven.com/a/yellow_onion,Kuutti Siitonen,CC0
-art/models/strawberry_chocolate_cake/,strawberry_chocolate_cake,https://polyhaven.com/a/strawberry_chocolate_cake,Kuutti Siitonen,CC0
-art/models/wooden_spoon/,wooden_spoon,https://polyhaven.com/a/wooden_spoon,Ronnie Barter,CC0
 art/textures/penthouse_kitchen/,The dining room's painting drawn by tools/assets/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_penthouse_kitchen_gas.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_penthouse_kitchen_mixer.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
@@ -860,7 +1112,6 @@ art/sounds/penthouse_kitchen_pot.ogg,Made by tools/audio/penthouse_kitchen.py,Ma
 art/sounds/penthouse_kitchen_pour.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
 art/sounds/penthouse_kitchen_steam.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
 art/sounds/penthouse_kitchen_tube.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
-art/models/chess_set/,chess_set,https://polyhaven.com/a/chess_set,Riley Queen,CC0
 art/models/dartboard/,dartboard,https://polyhaven.com/a/dartboard,Satyaki Mandal,CC0
 art/sounds/loop_penthouse_pour.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_penthouse_shaker.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
@@ -992,3 +1243,38 @@ art/textures/pent_collection/nocturne.jpg,Nocturne: Blue and Gold—Southampton 
 art/textures/pent_collection/bedroom.jpg,The Bedroom (1889),https://www.artic.edu/artworks/28560,Vincent van Gogh,CC0 1.0
 art/textures/pent_collection/closed_eyes.jpg,Closed Eyes (1890),https://clevelandart.org/art/1927.306,"Odilon Redon (French, 1840–1916)",CC0 1.0
 art/textures/pent_collection/flower_clouds.jpg,Flower Clouds (c. 1903),https://www.artic.edu/artworks/76395,Odilon Redon,CC0 1.0
+art/artwork/blue_morning.jpg,Blue Morning (1909),https://www.nga.gov/artworks/46557,George Bellows,"CC0 (National Gallery of Art, open access)"
+art/artwork/lone_tenement.jpg,The Lone Tenement (1909),https://www.nga.gov/artworks/46558,George Bellows,"CC0 (National Gallery of Art, open access)"
+art/artwork/rio_de_luz.jpg,El Rio de Luz (The River of Light) (1877),https://www.nga.gov/artworks/50299,Frederic Edwin Church,"CC0 (National Gallery of Art, open access)"
+art/artwork/sunset_woods.jpg,Sunset in the Woods (1891),https://www.nga.gov/artworks/166496,George Inness,"CC0 (National Gallery of Art, open access)"
+art/artwork/snow_new_york.jpg,Snow in New York (1902),https://www.nga.gov/artworks/42929,Robert Henri,"CC0 (National Gallery of Art, open access)"
+art/artwork/in_an_elevator.jpg,In an Elevator (1916),https://www.nga.gov/artworks/41290,George Bellows,"CC0 (National Gallery of Art, open access)"
+art/artwork/flat_iron.jpg,The Flat Iron New York (1908),https://www.nga.gov/artworks/147457,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/statue.jpg,"The Statue, New York Bay (1910)",https://www.nga.gov/artworks/9759,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/from_brooklyn.jpg,New York from Brooklyn (1910),https://www.nga.gov/artworks/9695,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/concourse.jpg,"Concourse, Grand Central, New York (1919)",https://www.nga.gov/artworks/32911,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/marble_hall.jpg,"The Marble Hall, Pennsylvania Station (1919)",https://www.nga.gov/artworks/32913,Joseph Pennell,"CC0 (National Gallery of Art, open access)"
+art/artwork/sky_north.jpg,The Northern Celestial Hemisphere (1515),https://www.nga.gov/artworks/43181,Albrecht Dürer,"CC0 (National Gallery of Art, open access)"
+art/artwork/sky_south.jpg,The Southern Celestial Hemisphere (1515),https://www.nga.gov/artworks/43182,Albrecht Dürer,"CC0 (National Gallery of Art, open access)"
+art/artwork/gladiolus.jpg,Gladiolus ringens (1802/1816),https://www.nga.gov/artworks/205896,Pierre Joseph Redouté,"CC0 (National Gallery of Art, open access)"
+art/artwork/iris_swertii.jpg,Iris Swertii (1802/1816),https://www.nga.gov/artworks/205898,Pierre Joseph Redouté,"CC0 (National Gallery of Art, open access)"
+art/artwork/tradescantia.jpg,Tradescantia virginica (1802/1816),https://www.nga.gov/artworks/205902,Pierre Joseph Redouté,"CC0 (National Gallery of Art, open access)"
+art/artwork/iris_ochroleuca.jpg,Iris ochroleuca (1802/1816),https://www.nga.gov/artworks/227489,Pierre Joseph Redouté,"CC0 (National Gallery of Art, open access)"
+art/artwork/breezing_up.jpg,Breezing Up (A Fair Wind) (1873-1876),https://www.nga.gov/artworks/30228,Winslow Homer,"CC0 (National Gallery of Art, open access)"
+art/artwork/tightrope.jpg,The Tight Rope Walker (1923),https://www.nga.gov/artworks/8106,Paul Klee,"CC0 (National Gallery of Art, open access)"
+art/artwork/take_your_choice.jpg,Take Your Choice (1885),https://www.nga.gov/artworks/126162,John Frederick Peto,"CC0 (National Gallery of Art, open access)"
+art/artwork/street.jpg,Perspective View of a Street (1560),https://www.nga.gov/artworks/205782,Lucas and Johannes van Doetechum,"CC0 (National Gallery of Art, open access)"
+art/artwork/town_square.jpg,Town Square with a Colonnade at Left (1560),https://www.nga.gov/artworks/205790,Lucas and Johannes van Doetechum,"CC0 (National Gallery of Art, open access)"
+art/artwork/improvisation_30.jpg,Improvisation No. 30 (Cannons) (1913),https://www.artic.edu/artworks/8991,Vasily Kandinsky,"CC0 (Art Institute of Chicago, public domain)"
+art/artwork/green_center.jpg,Painting with Green Center (1913),https://www.artic.edu/artworks/8987,Vasily Kandinsky,"CC0 (Art Institute of Chicago, public domain)"
+art/artwork/pins.jpg#bridge,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147753,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#arch,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147970,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#hudson,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147963,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#elevated,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147972,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#library,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147962,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg#liberty,Postcard on the sheet of pinned-up things,https://www.nga.gov/artworks/147922,Rachael Robinson Elmer,"CC0 (National Gallery of Art, open access)"
+art/artwork/pins.jpg,"The rest of that sheet, drawn by game/props/artwork/make_art.py",Made for Skyrise,Skyrise,Own work
+art/artwork/hour_*.jpg,Screenprints drawn by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
+art/artwork/thirtieth_floor.jpg,Screenprint drawn by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
+art/artwork/city_*.jpg,Relief map drawn from data/city by game/props/artwork/make_art.py,https://data.cityofnewyork.us/d/5zhs-2jue,City of New York; drawn for Skyrise,Public domain
+art/artwork/staff_board.jpg,Made from a view of the game by game/props/artwork/make_art.py,Made for Skyrise,Skyrise,Own work
