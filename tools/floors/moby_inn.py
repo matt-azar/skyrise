@@ -378,7 +378,7 @@ def place():
           say=["“One young fellow in a green box coat, addressed himself to these dumplings in a most direful manner.”", "One pocket has a dumpling in it, wrapped in a letter. The letter says to eat properly."]),
         {**P("inn_supper_notice", "document", -13.95, -4.54, 0, 1.55, text="moby_inn/fire", standing=True)},
     ]
-    X, Z = -20.0, -3.75 # The head of the bed
+    X, Z = -19.90, -3.75 # The head of the bed
     upper = [
         ceiling("up_beams_passage", -20, -15, -8, -12.1, 3.0, "z", 2.0, 6, size=(0.14, 0.16), slab=False),
         ceiling("up_beams_east", -9.9, -12.1, -8, -5.95, 3.0, "x", 1.5, 7, size=(0.14, 0.16), slab=False), ceiling("up_beams_middle", -20, -7.3, -9.9, -5.95, 3.0, "z", 1.9, 8, size=(0.14, 0.16), slab=False), ceiling("up_beams_front", -10.9, -5.95, -8, 1.3, 3.0, "x", 1.5, 9, size=(0.14, 0.16), slab=False),
@@ -389,7 +389,7 @@ def place():
         I("bedroom_chair", "grego_chair", -16.45, 0.55, 215), I("bedroom_bag", "bag", -19.55, 0.75, 60), I("bedroom_mat", "mat", -15.87, -5.12, -90), I("bedroom_hat", "hat", -15.87, -5.68, -90),
         I("bedroom_hammock", "things", -19.55, -0.55, 82, things=[T_("hammock", (0, 0, 0))], hit=[[1.3, 0.3, 0.35], [0, 0.15, 0]], look="Try the hammock", say=["“There was a hammock lashed up, and thrown upon the floor in one corner.” Seven turns, all the same. He doesn't sleep in it here. He says it would be rude to the bed."]),
         I("bedroom_book", "book", -17.88, -0.30, 0, 0.49), I("bedroom_wallet", "wallet", -18.12, -0.22, 0, 0.49), I("bedroom_pipe", "pipe", -18.05, -0.50, 0, 0.49), I("bedroom_rug", "rug", -17.2, Z, 90),
-        I("bedroom_white", "white", X - 0.15, -2.2, 0), I("bedroom_lantern", "sconce", -17.95, -5.88, 0, 1.8),
+        I("bedroom_white", "white", -20.15, -2.2, 0), I("bedroom_lantern", "sconce", -17.95, -5.88, 0, 1.8),
         P("inn_bedroom_note", "document", -17.48, -5.88, 0, 1.52, text="moby_inn/room", standing=True),
         # Bulkington's, who has gone
         I("bulkington_cot", "cot", -15.35, -1.9, 0), I("bulkington_stand", "wash_stand", -11.25, -3.2, -90), I("bulkington_chair", "chair", -13.2, 0.75, 200), I("bulkington_bag", "things", -14.5, 0.75, 0, things=[T_("bag", (0, 0, 0), (0, 40, 0), "#b9a98a")], hit=[[0.5, 0.9, 0.5], [0, 0.45, 0]], look="Look at the bag", say=["Packed, and the cord drawn tight. He landed this evening, after four years. The ship outside sails tomorrow.", "“The land seemed scorching to his feet.”"]),

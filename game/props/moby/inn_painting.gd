@@ -54,6 +54,8 @@ func _ready() -> void:
 	for id: String in ["oil", "soot"]:
 		_look.set_shader_parameter(id, load(MobyInnParts.PICTURES + id + ".jpg"))
 	_look.set_shader_parameter(&"strokes", load(MobyInnParts.PICTURES + "oil_normal.jpg"))
+	for part_: StringName in [&"known", &"dawn", &"guessing"]:
+		_look.set_shader_parameter(part_, 0.0)
 	_smoke = Image.create_empty(GRID.x, GRID.y, false, Image.FORMAT_L8)
 	_smoke_texture = ImageTexture.create_from_image(_smoke)
 	_look.set_shader_parameter(&"wiped", _smoke_texture)
@@ -142,7 +144,7 @@ func _on_began() -> void:
 
 
 func _on_finished() -> void:
-	if not is_inside_tree(): # The floor is being left.
+	if not _voice.is_inside_tree(): # The floor is being left.
 		return
 	_cloth.hide()
 	_voice.quiet()

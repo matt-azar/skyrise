@@ -18,6 +18,11 @@ func _start(prop: Node3D, at: Vector3) -> PropStation:
 	return station
 
 
+func _leave(station: PropStation) -> void:
+	station.leave()
+	await get_tree().create_timer(0.8).timeout # The camera comes back.
+
+
 func _handle(prop: Node, prompt: String) -> Interactable:
 	for node: Node in prop.find_children("*", "Area3D", true, false) + prop.find_children("*", "StaticBody3D", true, false):
 		if node is Interactable and (node as Interactable).prompt == prompt and (node as Interactable).collision_layer != 0:
@@ -50,8 +55,7 @@ func test_the_painting_is_worked_out() -> void:
 	await wait_until(func() -> bool: return painting.had >= 3, 10, "the blasted heath")
 	await get_tree().create_timer(4.0).timeout
 	equal(painting.had, 3, "the winter scene needs the window")
-	station.leave()
-	await physics_frames(3)
+	await _leave(station)
 	await stand(shutter, Vector3(0, 0, 0.9))
 	await use(_handle(shutter, "Open the little window"), "the little window")
 	check(painting.is_window_open, "the window should light the painting")
@@ -78,7 +82,7 @@ func test_a_drink_goes_on_the_slate() -> void:
 	equal(int(ship().memory.get("inn_pence", 0)), cost, "the pence on the slate")
 	await _hold(5.5)
 	equal(bar.price(), 12, "the Cape Horn measure")
-	station.leave()
+	await _leave(station)
 	var desk := await enter("InnDesk", 2)
 	check("You   %dd" % cost in String((desk.get("_slate") as Label3D).text), "the slate should show it")
 	await stand(desk, Vector3(0, 0, 0.8))
@@ -97,8 +101,7 @@ func test_the_bench_and_its_shavings() -> void:
 		await get_tree().create_timer(0.7).timeout
 		Input.action_release(&"left")
 	check(bool(bench.get("has_hit_knot")), "the plane should meet the knot after %d strokes" % int(bench.get("strokes")))
-	station.leave()
-	await physics_frames(3)
+	await _leave(station)
 	await use(_handle(bench, "Gather the shavings"), "the shavings")
 	check(Hands.has(self, "shavings"), "the shavings should be in hand")
 	await _feed_the_fire()
@@ -159,6 +162,7 @@ func test_a_night_in_the_bed() -> void:
 
 ## Like use(), from where a sleeper's eyes are.
 func _use_from_bed(thing: Interactable) -> void:
+	await get_tree().create_timer(0.8).timeout
 	var way := (thing.global_position - game.player.camera.global_position).normalized()
 	game.player.yaw = atan2(-way.x, -way.z)
 	game.player.pitch = asin(way.y)
@@ -187,7 +191,7 @@ func test_queequegs_things() -> void:
 	book.counted = 46
 	await _hold(1.4)
 	check(book.counted == 50, "he stops at fifty, not %d" % book.counted)
-	station.leave()
+	await _leave(station)
 	var wallet := await enter("InnBedroomWallet", 3) as MobyInnWallet
 	await stand(wallet, Vector3(0, 0, 0.8))
 	await use(_handle(wallet, "Open the wallet"), "the wallet")
@@ -206,6 +210,7 @@ func test_queequegs_things() -> void:
 	await _start(glass, Vector3(0, 0, 0.8))
 	Input.action_press(&"fire")
 	Input.action_press(&"right")
+	await wait_until(func() -> bool: return glass.is_lathered or glass.left() == 0, 2, "lather")
 	await wait_until(func() -> bool: return glass.left() == 0, 6, "a smooth chin")
 	Input.action_release(&"right")
 	Input.action_release(&"fire")

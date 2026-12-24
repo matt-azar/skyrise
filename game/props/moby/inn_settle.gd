@@ -7,8 +7,9 @@ const WIDE := 0.30
 const AT := Vector3(0.62, 0.98, -0.195)
 const LENGTH := 9.0 # Seconds of carving.
 
-## The ship, in strokes. Each is a list of points from the top left corner.
-const STROKES: Array[PackedVector2Array] = [
+## The ship, in strokes. Each is a list of points from the top left corner. Plain arrays:
+## Godot 4.7 sometimes fills a constant list of packed ones with garbage.
+const STROKES: Array[Array] = [
 	[Vector2(0.14, 0.72), Vector2(0.20, 0.82), Vector2(0.78, 0.82), Vector2(0.88, 0.68)],
 	[Vector2(0.14, 0.72), Vector2(0.50, 0.75), Vector2(0.88, 0.68)],
 	[Vector2(0.88, 0.68), Vector2(0.98, 0.60)],
@@ -38,11 +39,13 @@ var _scratch := 0.0
 func _ready() -> void:
 	remember()
 	MobyInnParts.panel(self, Vector2(1.72, 0.86), Vector3(0, 1.03, -0.207), MobyInnParts.picture("carving", 0.72))
-	for stroke: PackedVector2Array in STROKES:
+	for stroke: Array in STROKES:
 		for i: int in stroke.size() - 1:
-			var steps := ceili(stroke[i].distance_to(stroke[i + 1]) * 110.0)
+			var from := stroke[i] as Vector2
+			var to := stroke[i + 1] as Vector2
+			var steps := ceili(from.distance_to(to) * 110.0)
 			for k: int in steps:
-				_path.append(stroke[i].lerp(stroke[i + 1], float(k) / steps))
+				_path.append(from.lerp(to, float(k) / steps))
 	var plank := pivot(AT)
 	box(Vector3(WIDE + 0.03, WIDE + 0.03, 0.014), Vector3(0, 0, -0.002), "moby_board_loose", plank)
 	_cuts = Image.create_empty(DOTS.x, DOTS.y, false, Image.FORMAT_RGBA8)
