@@ -434,11 +434,11 @@ class Car:
         # Dashboard: a padded top, a face that leans back, and a hood over the dials.
         top = float(self.deck(self.cowl)) - 0.005 + c.get("dash_up", 0.0)
         half = self.section(dash_z)[0][-1, 0] - 0.095
-        shape = [(self.wind[0] - 0.03, top - 0.01), (dash_z + 0.12, top + 0.0), (dash_z + 0.02, top - 0.015), (dash_z, top - 0.045), (dash_z + 0.015, top - 0.09), (dash_z + 0.05, top - 0.27), (dash_z + 0.1, top - 0.31), (dash_z + 0.3, top - 0.3)]
+        shape = [(self.wind[0] - 0.03, top - 0.01), (dash_z + 0.12, top + 0.0), (dash_z + 0.02, top - 0.015), (dash_z, top - 0.045), (dash_z + 0.035, top - 0.09), (dash_z + 0.001, top - 0.27), (dash_z + 0.05, top - 0.31), (dash_z + 0.3, top - 0.3)]
         b.grid([[[x, y, z] for z, y in shape] for x in np.linspace(-half, half, 9)], skin, 45.0)
         lean = 0.19 # Of the face.
         def face(x, y, out=0.004): # A point on the dashboard's face, y below its top.
-            return [x, top - y, dash_z + 0.015 + (y - 0.09) * lean - out]
+            return [x, top - y, dash_z + 0.035 - (y - 0.09) * lean - out]
         turn = np.array([[1, 0, 0], [0, np.cos(lean), -np.sin(lean)], [0, np.sin(lean), np.cos(lean)]])
         b.box((half * 2 - 0.1, 0.012, 0.012), face(0, 0.095, 0.006), CHROME, 0.004, turn)
         b.box((half * 2 - 0.1, 0.008, 0.01), face(0, 0.255, 0.006), CHROME, 0.003, turn)

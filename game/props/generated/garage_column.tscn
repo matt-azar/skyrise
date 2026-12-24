@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(15, 86)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.56, 3.75, 0.56)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.56, 3.75, 0.56)
+
+[node name="GarageColumn" type="StaticBody3D" unique_id=478098249]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 0)
+shape = SubResource("box_2")

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/props/basement/garage/rates.tscn" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_2bb0bd2ed7"]
+resource_name = "#6b4322 r0.6"
+albedo_color = Color(0.41960785, 0.2627451, 0.13333334, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(15, 38)
+material = SubResource("paint_2bb0bd2ed7")
+add_uv2 = true
+size = Vector3(1.14, 1.06, 0.03)
+
+[node name="GarageRates" type="StaticBody3D" unique_id=682534330]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49999997, 0.015)
+mesh = SubResource("box_1")
+
+[node name="Rates" parent="." unique_id=1281098401 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.034)

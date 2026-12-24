@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/emergency_lamp.gd" id="ext_1"]
+
+[node name="BasementEmergency" type="StaticBody3D" unique_id=1984434530]
+script = ExtResource("ext_1")
