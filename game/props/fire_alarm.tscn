@@ -1,7 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://game/props/lobby/fire_alarm.gd" id="2_script"]
 [ext_resource type="PackedScene" path="res://art/models/fire_alarm/fire_alarm.gltf" id="1_r68n8"]
 
 [node name="FireAlarm" type="StaticBody3D" unique_id=736954551]
+script = ExtResource("2_script")
 
 [node name="FireAlarm" parent="." unique_id=764181284 instance=ExtResource("1_r68n8")]

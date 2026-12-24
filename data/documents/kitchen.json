@@ -1,0 +1,79 @@
+{
+  "fridge_rules": {
+    "name": "note on the freezer", "style": "note", "size": [0.12, 0.12],
+    "pages": [[
+      { "title": "LABEL YOUR FOOD", "points": 64 },
+      { "text": "No name, no mercy.\nCleared out every Friday." }
+    ]]
+  },
+  "fridge_reply": {
+    "name": "smaller note", "style": "note", "size": [0.1, 0.1], "paper": "f3f1ea",
+    "pages": [[
+      { "text": "By who?\n\nThe food is newer every Friday. I marked the milk.\n- Pat H." }
+    ]]
+  },
+  "coffee_rota": {
+    "name": "cleaning rota", "style": "plain", "size": [0.24, 0.2], "accent": "b06a10",
+    "pages": [[
+      { "title": "Kitchen Rota" }, { "line": true },
+      { "columns": [["Week", "Dishes", "Coffee"], ["1", "Linda", "Dennis"], ["2", "Pat H.", "Pat R."], ["3", "Pat M.", "Pat H."], ["4", "nobody", "nobody"], ["5", "nobody", "nobody"]] },
+      { "hand": "Then who is doing it?", "points": 44 }
+    ]]
+  },
+  "microwave_memo": {
+    "name": "microwave memo", "style": "typed", "size": [0.21, 0.28], "accent": "b06a10",
+    "pages": [[
+      { "title": "Microwave" }, { "line": true },
+      { "text": "1. Twenty seconds is plenty. Press once." },
+      { "text": "2. No cans. It knows." },
+      { "text": "3. No fish. We all know." },
+      { "text": "4. If it dings and you did not start it, please take whatever is inside. It was made for you." },
+      { "gap": 8 }, { "small": "Facilities, Level 30" }
+    ]]
+  },
+  "vending_memo": {
+    "name": "vending notice", "style": "plain", "size": [0.2, 0.24], "accent": "b06a10",
+    "pages": [[
+      { "title": "It's Free" }, { "line": true },
+      { "text": "The coin slot was removed after it began giving money back." },
+      { "text": "If a snack gets stuck, give the glass a shove. It expects this." },
+      { "hand": "11 and 12 should NOT be eaten together", "points": 44 }
+    ]]
+  },
+  "lost_mug": {
+    "name": "lost mug poster", "style": "letter", "size": [0.18, 0.22], "accent": "b06a10",
+    "pages": [[
+      { "title": "LOST MUG", "center": true }, { "line": true },
+      { "text": "White. Says IVY. Not mine, but it was always next to mine and now I notice it gone.", "center": true },
+      { "gap": 10 }, { "hand": "Found it! Third cupboard, still warm." }
+    ]]
+  },
+  "potluck": {
+    "name": "potluck list", "style": "plain", "size": [0.22, 0.28], "accent": "b06a10",
+    "pages": [[
+      { "title": "Friday Potluck" }, { "line": true },
+      { "columns": [["Linda", "Salad"], ["Dennis", "Curry (hands off)"], ["Pat H.", "Egg sandwiches"], ["Pat M.", "Egg sandwiches"], ["Pat R.", "Egg sandwiches"], ["Dr. Voss", "Ice"], ["You", "Yourself"]] },
+      { "gap": 6 }, { "hand": "Everything was eaten. Nobody came.", "points": 46 }
+    ]]
+  },
+  "bike": {
+    "name": "for sale card", "style": "letter", "size": [0.15, 0.11], "accent": "b06a10",
+    "pages": [[
+      { "title": "FOR SALE: bicycle", "points": 48 },
+      { "hand": "Ridden once, down. Buyer must collect from Level 30.", "points": 54 }
+    ]]
+  },
+  "exit_poem": {
+    "name": "torn page", "style": "typed", "size": [0.14, 0.15],
+    "pages": [[
+      { "text": "The kettle was taken away because it kept being the last thing anyone heard." },
+      { "hand": "Can we have a kettle?", "points": 54 }
+    ]]
+  },
+  "table_note": {
+    "name": "note under the napkins", "style": "note", "size": [0.09, 0.09],
+    "pages": [[
+      { "text": "Saved you a seat.\n\n(the one by the window, you can see the lights go off)" }
+    ]]
+  }
+}

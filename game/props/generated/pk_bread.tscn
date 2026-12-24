@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_cutting_board/wooden_cutting_board.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/penthouse/kitchen_bread.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.44, 0.04, 0.24)
+
+[node name="PkBread" type="StaticBody3D" unique_id=1753146861]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("box_1")
+
+[node name="WoodenCuttingBoard1" parent="." unique_id=1623402149 instance=ExtResource("ext_1")]

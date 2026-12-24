@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/fern_02/fern_02.gltf" id="ext_1"]
+
+[node name="TerraceFern" type="StaticBody3D" unique_id=1571703013]
+
+[node name="Fern020" parent="." unique_id=1088462943 instance=ExtResource("ext_1")]
+
+[node name="fern_02_c" parent="Fern020" index="1" unique_id=977418463]
+visible = false
+
+[node name="fern_02_a" parent="Fern020" index="2" unique_id=977418461]
+visible = false
+
+[node name="fern_02_d" parent="Fern020" index="3" unique_id=977418464]
+visible = false
+
+[editable path="Fern020"]

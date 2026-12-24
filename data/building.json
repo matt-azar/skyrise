@@ -22,6 +22,8 @@
     { "level": 46, "label": "46", "name": "Vesper Television, upper", "floor": "tv_studio", "storey": 1 },
     { "level": 58, "label": "58", "name": "Conservatory", "floor": "greenhouse" },
     { "level": 59, "label": "59", "name": "Canopy Walk", "floor": "greenhouse", "storey": 1 },
-    { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 }
+    { "level": 60, "label": "60", "name": "Moon Garden", "floor": "greenhouse", "storey": 2 },
+    { "level": 80, "label": "80", "name": "Penthouse", "floor": "penthouse" },
+    { "level": 81, "label": "81", "name": "Penthouse, upstairs", "floor": "penthouse", "storey": 1 }
   ]
 }

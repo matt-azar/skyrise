@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/SchoolChair_01/SchoolChair_01.gltf" id="1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="seat"]
+[ext_resource type="Script" path="res://game/props/kitchen/repaint.gd" id="paint"]
+[ext_resource type="Texture2D" path="res://art/textures/kitchen_chair/color.jpg" id="color"]
+[ext_resource type="Texture2D" path="res://art/models/SchoolChair_01/textures/SchoolChair_01_arm_1k.jpg" id="arm"]
+[ext_resource type="Texture2D" path="res://art/models/SchoolChair_01/textures/SchoolChair_01_nor_gl_1k.jpg" id="normal"]
+
+[sub_resource type="StandardMaterial3D" id="amber"]
+resource_name = "kitchen_chair"
+albedo_texture = ExtResource("color")
+metallic = 1.0
+metallic_texture = ExtResource("arm")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("arm")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("normal")
+
+[sub_resource type="BoxShape3D" id="solid"]
+size = Vector3(0.46, 0.8, 0.5)
+
+[node name="KitchenChair" type="StaticBody3D"]
+script = ExtResource("paint")
+material = SubResource("amber")
+
+[node name="SchoolChair01" parent="." instance=ExtResource("1")]
+transform = Transform3D(-0.85, 0, -7.430936e-08, 0, 0.85, 0, 7.430936e-08, 0, -0.85, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("solid")
+
+[node name="Seat1" type="Area3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.43, 0)
+script = ExtResource("seat")
+size = Vector3(0.5, 0.9, 0.62)

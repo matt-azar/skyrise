@@ -1,14 +1,36 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://art/models/metal_office_desk/metal_office_desk.gltf" id="1_wlo1j"]
+[ext_resource type="Script" path="res://game/props/office_machines/steel_desk.gd" id="2_drawers"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kxr5v"]
 size = Vector3(2, 0.79, 0.92)
 
 [node name="SteelDesk" type="StaticBody3D" unique_id=173770355]
+script = ExtResource("2_drawers")
 
 [node name="MetalOfficeDesk" parent="." unique_id=655228426 instance=ExtResource("1_wlo1j")]
+
+[node name="metal_office_desk_drawer_06" parent="MetalOfficeDesk" index="0"]
+gi_mode = 2
+
+[node name="metal_office_desk_drawer_04" parent="MetalOfficeDesk" index="3"]
+gi_mode = 2
+
+[node name="metal_office_desk_drawer_03" parent="MetalOfficeDesk" index="4"]
+gi_mode = 2
+
+[node name="metal_office_desk_drawer_05" parent="MetalOfficeDesk" index="5"]
+gi_mode = 2
+
+[node name="metal_office_desk_drawer_02" parent="MetalOfficeDesk" index="6"]
+gi_mode = 2
+
+[node name="metal_office_desk_drawer_01" parent="MetalOfficeDesk" index="7"]
+gi_mode = 2
 
 [node name="Shape" type="CollisionShape3D" parent="." unique_id=1278446115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.395, 0)
 shape = SubResource("BoxShape3D_kxr5v")
+
+[editable path="MetalOfficeDesk"]

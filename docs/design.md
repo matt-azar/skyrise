@@ -11,11 +11,11 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | Order | Floor | Main activity |
 |---|---|---|
 | 1 | Lobby | Directory, security desk CCTV |
-| 2 | Corporate office | SkyOS: mail, files, notes, calculator, photos |
+| 2 | Corporate office | SkyOS computers, a working kitchen, phones, copier, whiteboard, slides |
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
 | 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth |
 | 5 | Food court | Order from four stalls or cook it yourself, photo booth, rocket ride, a party nobody came to |
-| 6 | Penthouse | Piano, telescope, record player |
+| 6 | Penthouse (two stories and a terrace) | Grand piano, telescope, record player, cooking and dinner, billiards, a safe, a dollhouse of the floor, painting, a bath |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
 | 8 | Aquarium (two stories) | Diving bell, feeding and lighting eight tanks, touch pool, hydrophones, jellyfish that play notes, scraping Exhibit 9 clear, spotter's card |
 | 9 | 1980s office and archive (two stories) | Text adventure, pneumatic tubes, microfilm, case files |
@@ -35,6 +35,13 @@ The time is always overcast blue hour, which suits the mood, hides distant detai
 | Max | 1080p with every effect, 30 fps or more |
 
 Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a time.
+
+Each floor has one look, and new things on it keep to that.
+
+| Floor | Look |
+|---|---|
+| Lobby | A grand 1970s corporate lobby: grey stone, travertine, walnut, brass and cognac leather, with deep green as the accent |
+| Corporate office | Halvorsen Tate, a comfortable firm in decline: navy carpet, warm white walls, walnut slats, black leather, with amber as the accent |
 
 ## How it fits together
 
@@ -60,6 +67,8 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 
 **The Eleventh Frame.** Levels 8 and 9 are one floor: six lanes and a billiard hall below, and a lounge on a balcony over the lanes. The balls and pins are real physics, stepped 240 times a second only while a ball rolls, and pool and shuffleboard share their own simulation in `table_sim.gd`. The score sheets are penciled in by nobody. IVY bowled on lane four every Tuesday and always stopped after nine frames. Lane six sends back a ball nobody threw. The owner, Mr. Pell, the counter's Dot, Sal at the bar and Walt in the workshop left the notes.
 
+**The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
+
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 
 ## Milestones
@@ -74,4 +83,4 @@ Graphics memory should stay under about 4.5 GB. Only one floor is loaded at a ti
 
 ## Stand-ins
 
-These are temporary: the computer's single notepad. The building has no outside shell yet.
+The building has no outside shell yet.

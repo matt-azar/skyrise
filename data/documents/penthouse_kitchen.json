@@ -1,0 +1,61 @@
+{
+  "groceries": {
+    "name": "grocery list", "style": "note", "paper": "efe6cc", "size": [0.12, 0.2],
+    "pages": [[
+      { "hand": "Thursday", "points": 72 }, { "line": true },
+      { "hand": "Eggs. Two, no, four." }, { "hand": "Butter" }, { "hand": "Lemons (Ivy)" }, { "hand": "Candles, ten" },
+      { "hand": "Milk, if it still comes" }, { "hand": "Lilies" }, { "hand": "Something to talk about" },
+      { "gap": 10 }, { "hand": "Do NOT buy bread. There is always bread.", "color": "8a2a20" },
+      { "gap": 10 }, { "hand": "A.V." }
+    ]]
+  },
+  "recipes": {
+    "name": "recipe cards", "style": "typed", "size": [0.2, 0.135],
+    "pages": [[
+      { "title": "Eggs for One" }, { "line": true },
+      { "text": "Butter the pan. Light the burner. Crack an egg on the edge, not the bottom." },
+      { "text": "Wait until the white is white. The yolk should still move when you walk." },
+      { "hand": "Later: eggs for two?", "points": 44 }
+    ], [
+      { "title": "Tea, Properly" }, { "line": true },
+      { "text": "Fresh water, from the tap by the window. Let the kettle whistle. It likes to be heard." },
+      { "text": "Pour at once. Four minutes." },
+      { "hand": "Every clock says four minutes is over.", "points": 42 }
+    ], [
+      { "title": "Rising Buns" }, { "line": true },
+      { "text": "Six to a tray, middle shelf. Close the door and leave them be. Half a minute more and they burn." },
+      { "hand": "Made six. Ate one. Found none.", "points": 44 }
+    ], [
+      { "title": "Whipped Cream" }, { "line": true },
+      { "text": "Cold cream, a spoon of sugar. Stop when it holds a peak." },
+      { "text": "If you go to look at the windows, you will come back to butter." },
+      { "hand": "(I went to look at the windows.)", "points": 42 }
+    ]]
+  },
+  "dumbwaiter": {
+    "name": "dumbwaiter card", "style": "plaque", "size": [0.13, 0.17],
+    "pages": [[
+      { "title": "Service Lift", "center": true }, { "line": true },
+      { "text": "1.  Place the dish inside." }, { "text": "2.  Press the button." }, { "text": "3.  Wait for the bell." },
+      { "gap": 8 }, { "text": "Breathe into the tube to speak to the Kitchen, Level 23." },
+      { "gap": 8 }, { "small": "Do not send persons.", "center": true }
+    ]]
+  },
+  "menu": {
+    "name": "menu card", "style": "deco", "size": [0.13, 0.2],
+    "pages": [[
+      { "small": "Level 80", "center": true }, { "title": "Supper for Two", "center": true }, { "line": true },
+      { "text": "Clear soup", "center": true }, { "text": "A small bird, hot", "center": true }, { "text": "Something green", "center": true },
+      { "text": "Lemon ice", "center": true }, { "text": "Coffee, by the window", "center": true },
+      { "line": true }, { "title": "Thursday, 9:40", "center": true },
+      { "small": "The city will be on view until the last light.", "center": true }
+    ]]
+  },
+  "tray": {
+    "name": "slip of paper", "style": "note", "paper": "efe6cc", "size": [0.12, 0.12],
+    "pages": [[
+      { "hand": "Mon   eggs" }, { "hand": "Tue   eggs" }, { "hand": "Wed   soup" }, { "hand": "Thu   nothing yet. Waiting." }, { "gap": 8 },
+      { "hand": "I eat here so the table stays ready." }
+    ]]
+  }
+}

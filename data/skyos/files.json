@@ -1,0 +1,79 @@
+{
+  "office": [
+    {"folder": "Shared", "name": "Phone list", "heading": "Level 30 phone list", "table": [["Name", "Desk", "Ext."], ["Colette Barnes", "Reception", 3001], ["Ruth Carmody", "Office 1", 3002], ["Alan Pryce", "Office 2", 3003], ["Vivian Stroud", "Office 3", 3004], ["Margaret Tate", "Corner office", 3005], ["Dana Whitlock", "Desk 1", 3006], ["Theo Marsh", "Desk 2", 3007], ["Priya Raman", "Desk 3", 3008], ["Gordon Pell", "Desk 4", 3009], ["Lucia Ferrante", "Desk 5", 3010], ["Walt Hennessy", "Desk 6", 3011], ["June Okada", "Desk 7", 3012], ["Martin Sayers", "Desk 8", 3013], ["Bea Lindqvist", "Desk 9", 3014], ["Omar Haddad", "Desk 10", 3015], ["Frances Doyle", "Desk 11", 3016], ["Kit Moreau", "Desk 12", 3017], ["Stanley Voss", "Desk 13", 3018], ["Rosa Delgado", "Desk 14", 3019], ["Neil Abara", "Desk 15", 3020], ["Winnie Cho", "Desk 16", 3021], ["Carl Jessup", "Desk 17", 3022], ["Anita Bose", "Desk 18", 3023], ["Peter Lund", "Desk 19", 3024], ["Gwen Tilly", "Desk 20", 3025], ["Hector Ruiz", "Desk 21", 3026], ["Maud Ellery", "Desk 22", 3027], ["Sam Kowalski", "Desk 23", 3028], ["Desk 24", "Desk 24", 3029], ["E. Halvorsen", "", "3000"]]},
+    {"folder": "Shared", "name": "House rules", "heading": "Living together on level 30", "text": "1.  Put your cup in the dishwasher, not near it.\n\n2.  The meeting room is first come, first served, whoever they are.\n\n3.  Please don't lean on the windows. They're strong, but it worries people across the street.\n\n4.  If the elevator is already waiting, be polite and take it.\n\n5.  Last one out does not need to switch off the lights."},
+    {"folder": "Shared", "name": "Birthday list", "heading": "Birthdays", "table": [["Month", "Who"], ["January", "Omar, Gwen"], ["March", "Dana, Peter, Alan"], ["April", "Kit"], ["June", "June (of course)"], ["August", "Rosa, Walt"], ["October", "See card"], ["November", "Maud, Theo"], ["December", "Colette"]], "after": "Cake money is in the tin. The tin is always full, so thank you."},
+    {"folder": "Shared", "name": "Coffee machine", "style": "typed", "text": "HOW TO MAKE COFFEE\n\nFill the back with water.\nPut a filter in.\nFour scoops. Not five.\nPress the button once.\n\nIf it has already been made, enjoy it."}
+  ],
+  "accounts": [
+    {"folder": "Accounts", "name": "September", "heading": "September", "table": [["Item", "Budget", "Spent"], ["Paper", "$220", "$1,980"], ["Coffee", "$300", "$302"], ["Stamps", "$10", "$41"], ["Plants", "$60", "$60"], ["Light bulbs", "$90", "$0"], ["Cake", "$45", "$45"], ["Seven cents", "$0.00", "$0.07"]], "after": "Paper is with Records. Light bulbs: none have failed."},
+    {"folder": "Accounts", "name": "Brandt account", "style": "typed", "text": "BRANDT\n\nOpened: before our records\nBalance: correct\nLast letter from client: March\nLast letter to client: weekly\n\nNote: do not close. Asked and asked again. The answer was \"not yet\"."}
+  ],
+  "records": [
+    {"folder": "Records", "name": "Shelf list", "heading": "Shelf list", "table": [["Box", "Holds", "Where"], ["111", "Leases", "Shelf 4"], ["112", "Letters in", "Shelf 4"], ["113", "Letters out", "Shelf 4"], ["114", "Box 114", "Varies"], ["115", "Letters, not sent", "Shelf 5"], ["116", "Keys", "Shelf 5"], ["117", "Labels for boxes", "Shelf 5"]]},
+    {"folder": "Records", "name": "How to file", "text": "File by year, then by name, then by how sure you are.\n\nPapers with no date go under the year they feel like. You will be right more often than you expect.\n\nNever throw away an envelope."}
+  ],
+  "planning": [
+    {"folder": "Planning", "name": "The plan", "heading": "The plan", "text": "Phase 1.  Agree on what the drawing shows.\n\nPhase 2.  Do that.\n\nPhase 3.  Review.\n\nWe are in Phase 3.", "after": "V. Stroud"},
+    {"folder": "Planning", "name": "Room bookings", "heading": "Meeting room, this week", "table": [["When", "Who", "For"], ["Mon 10:00", "Vivian", "Planning"], ["Tue 14:00", "Alan", "Records"], ["Wed 11:00", "(fire drill)", ""], ["Thu 15:00", "Peter?", "?"], ["Fri 09:00", "Ruth", "Accounts"], ["Every night 03:15", "E.H.", "Usual"]]}
+  ],
+  "building": [
+    {"folder": "Building", "name": "Lobby checklist", "heading": "Every morning", "text": "Unlock the front doors, if they are locked.\n\nTurn on the lamps, if they are off.\n\nWater the plants. If the soil is wet, thank whoever it was.\n\nStraighten the magazines.\n\nBring in the wet floor sign."},
+    {"folder": "Building", "name": "Elevator notes", "heading": "Elevators", "table": [["Car", "Serves", "Notes"], ["1", "All stops", "Slow in the cold"], ["2", "All stops", "Goes up at 3:10 AM"], ["3", "All stops", "Fine"], ["4", "All stops", "Fine"], ["5", "L, 12, 30", "The one people use"]]}
+  ],
+  "security_desk": [
+    {"folder": "Rounds", "name": "Night log", "style": "hand", "text": "10 PM   All quiet.\n11 PM   All quiet.\n12 AM   Phone rang at the front desk. Stopped when I stood up.\n1 AM    All quiet.\n2 AM    Service hall locked. Both locks.\n3 AM    Elevator 2, up. Usual.\n3:25    Elevator 2, down. Doors opened, nobody, doors closed. Said good night anyway.\n4 AM    All quiet.\n5 AM    Getting light. Or it was, for a bit."},
+    {"folder": "Rounds", "name": "Camera list", "heading": "Cameras", "table": [["No.", "Shows", "Notes"], ["1", "Front doors", ""], ["2", "Elevators", ""], ["3", "Mail room", ""], ["4", "West wing", ""], ["5", "East wing", ""], ["6", "Service hall", "If you see it, look again first"]]},
+    {"folder": "Mine", "name": "Chili", "style": "hand", "text": "Marisol's chili\n\nBrown the beef. Two onions. Four of the small peppers, not the big ones.\nTomatoes, beans, one square of dark chocolate.\nThree hours. Go for a walk.\nStir it when you get back, even if it looks stirred."}
+  ],
+  "concierge": [
+    {"folder": "Front desk", "name": "Visitors", "heading": "Visitor book, October", "table": [["Day", "Name", "Going to", "In", "Out"], ["Oct 5", "Copier repair", "30", "9:10", "10:40"], ["Oct 9", "Flowers", "30", "11:00", "11:05"], ["Oct 12", "(hat)", "30", "12:02", ""], ["Oct 14", "Piano tuner", "?", "2:15", "4:00"], ["Oct 15", "Window cleaners", "Outside", "9:00", "12:00"]], "after": "We don't have a piano, but the tuner said it was in good shape."}
+  ],
+  "reception": [
+    {"folder": "Front desk", "name": "Lines I use", "heading": "On the phone", "text": "\"Halvorsen Tate, this is Colette.\"\n\n\"I'm afraid everybody has stepped out.\"\n\n\"I'll tell them you called again.\"\n\n\"No, it's no trouble. It's nice to hear a voice.\""},
+    {"folder": "Front desk", "name": "Badges", "heading": "Badges not picked up", "table": [["No.", "Name", "Since"], ["24", "Desk 24", "Sep 14"], ["31", "(no photo)", "-"]]}
+  ],
+  "carmody": [
+    {"folder": "Mine", "name": "Headcount", "style": "hand", "text": "Offices 4\nReception 1\nAccounts 8\nRecords 8\nPlanning 8\n\n= 29.  Payroll says 31. Sidewalk says 31.\n\nCount again Monday."}
+  ],
+  "pryce": [
+    {"folder": "Mine", "name": "Speech for Stanley", "style": "hand", "text": "Stanley started here before the filing cabinets did.\n\nPause for laugh.\n\nHe has never missed a day, and I don't expect he'll start now."}
+  ],
+  "stroud": [
+    {"folder": "Mine", "name": "Office move", "style": "hand", "text": "Things that are different since Monday:\n\n- nothing\n- the door opens the other way\n- nothing"}
+  ],
+  "tate": [
+    {"folder": "Mine", "name": "Letter", "style": "typed", "text": "Dear Edmund,\n\nIn the thirty years we've run this firm I have never thanked you in person, and it struck me today that I can't think why.\n\nYour notes have always been kind, and always on time. I've kept them all. They're in the cabinet under the window, and there are more of them than I remember getting."},
+    {"folder": "Mine", "name": "The park", "photo": "park"}
+  ],
+  "voss": [
+    {"folder": "Mine", "name": "Things to do now", "style": "hand", "text": "1. Fish\n2. Paint the fence\n3. See my brother\n4. Sleep in\n\n(from Monday)"}
+  ],
+  "doyle": [
+    {"folder": "Mine", "name": "Sevens", "style": "hand", "text": "7 7 7 7 7\n\nMine.\n\n7 7 7 7 7\n\nFrom the 1962 folder. I traced one to check. I didn't need to trace it."}
+  ],
+  "lund": [
+    {"folder": "Mine", "name": "Meeting notes", "style": "hand", "text": "Present: all\n\nAgreed: yes\n\nActions: none left\n\nNext meeting: this one"}
+  ],
+  "tilly": [
+    {"folder": "Mine", "name": "Chair count", "table": [["Day", "9 AM", "1 PM"], ["Mon", "24", "24"], ["Tue", "24", "24"], ["Wed", "25", "24"], ["Thu", "25", "24"], ["Fri", "25", "25"]]}
+  ],
+  "ferrante": [
+    {"folder": "Mine", "name": "Poem, first go", "style": "hand", "text": "From here the taxis look like toys,\nthe river like a road.\nThe lights come on across the way.\nI never see them being switched on.\n\n(does \"switched on\" scan?)"}
+  ],
+  "moreau": [
+    {"folder": "Mine", "name": "Airplane, best one yet", "style": "hand", "text": "Fold in half. Open.\nCorners to the middle.\nPoint down to the line.\nCorners again. Wings.\n\nFlies 11 desks. Always lands on 16."}
+  ],
+  "okada": [
+    {"folder": "Mine", "name": "31 across", "style": "hand", "text": "Clue: \"Where you are when you are not at home (6)\"\n\nO F F I C E  fits.\nS T I L L .  doesn't, but somebody has written it in."}
+  ],
+  "abara": [
+    {"folder": "Mine", "name": "Stairs", "style": "hand", "text": "Up from 30: door, door, extinguisher, door, extinguisher, door.\nDown from 30: the same.\n\nTook the elevator."}
+  ],
+  "desk_24": [
+    {"folder": "Mine", "name": "New file", "text": ""}
+  ],
+  "guest": [
+    {"folder": "Shared", "name": "Welcome", "heading": "Welcome to SkyOS", "text": "Everything you do here is kept on this computer.\n\nMake yourself at home."}
+  ]
+}
