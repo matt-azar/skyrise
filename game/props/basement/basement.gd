@@ -35,6 +35,7 @@ static func of(node: Node) -> Basement:
 
 func _ready() -> void:
 	_game.floors.changed.connect(_on_floor_changed)
+	_game.floors.added.connect(_on_added)
 	_on_floor_changed.call_deferred()
 
 
@@ -69,7 +70,8 @@ func prepare(level: int) -> void:
 
 
 ## Swaps in the section that holds `level`. The caller makes sure that nothing
-## but itself is in view, and stands at the same place in both sections.
+## but itself is in view, and stands at the same place in both sections. It is
+## there at once, and the section around it follows within a second or two.
 func cross(level: int) -> void:
 	if crossing or _game.floors.holds(level):
 		return
@@ -80,12 +82,19 @@ func cross(level: int) -> void:
 	var path := _path(level)
 	while _coming.get(path) == null and _coming.has(path):
 		await get_tree().process_frame
-	if await _game.floors.load_floor(level, false, true):
+	var from := _game.floors.base
+	if await _game.floors.load_floor(level, false, _is_stair_to.bind(from)):
 		_game.elevator.close_doors()
 		_game.elevator.place_at(level)
 		_game.floors.announce()
 		crossed.emit(level)
 	crossing = false
+
+
+## Whether a prop is the stairs to the section with a level. It may be outside the tree.
+static func _is_stair_to(node: Node, level: int) -> bool:
+	var stair := node as BasementStair
+	return stair != null and Building.stop_at(stair.leads_to).floor == Building.stop_at(level).floor
 
 
 func _process(delta: float) -> void:
@@ -103,6 +112,14 @@ func _path(level: int) -> String:
 	var id := String(Building.stop_at(level).floor)
 	var lit := Building.lit_path(id)
 	return lit if ResourceLoader.exists(lit) else Building.scene_path(id)
+
+
+## Lights shine through walls. Keeps those of a section off the stairs, or they would
+## change as the sections do. Whoever is on them sees the new lights come in.
+func _on_added(piece: Node, _microseconds: int) -> void:
+	var light := piece as Light3D
+	if light != null and _game.floors.level < 0:
+		light.light_cull_mask &= ~(1 << (BasementStair.ONLY_STAIRS - 1))
 
 
 func _on_floor_changed() -> void:

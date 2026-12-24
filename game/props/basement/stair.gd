@@ -17,6 +17,7 @@ const DEEP := LANDING * 2.0 + RUN
 const THICK := 0.12
 const TALL := 2.6
 const NEAR := 10.0
+const ONLY_STAIRS := 13 ## The render layer of what is behind the doors. The section's lights leave it out.
 
 ## A level of the section at the other end.
 @export var leads_to := 0
@@ -38,7 +39,10 @@ func _ready() -> void:
 	upper = leads_to < floors.base
 	_build()
 	for node: Node in find_children("*", "MeshInstance3D", true, false):
-		(node as MeshInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DISABLED # The same in both sections.
+		var shape := node as MeshInstance3D
+		shape.gi_mode = GeometryInstance3D.GI_MODE_DISABLED # The same in both sections.
+		if to_local(shape.global_position).z < -0.2:
+			shape.layers = 1 << (ONLY_STAIRS - 1)
 
 
 ## True while the player is somewhere on the stairs.
@@ -87,6 +91,7 @@ func _build() -> void:
 	_flight(Vector3(-HALF / 2.0 - 0.025, 0.0, -LANDING), -1.0)
 	_flight(Vector3(HALF / 2.0 + 0.025, -DROP, -LANDING), 1.0)
 	_door = _door_at(0.0 if upper else -DROP)
+	_door.remove_from_group(FloorManager.PERSIST) # It falls shut behind everybody.
 	_shut_leaf(-DROP if upper else 0.0)
 	for at: Vector3 in [Vector3(0, TALL - 0.25, -0.35), Vector3(0, -DROP / 2.0 + 2.2, -DEEP + 0.1), Vector3(0, -DROP + 2.75, -0.35)]:
 		rounded(Vector3(0.24, 0.13, 0.1), 0.03, at, "#fff0cf r0.4 g2.4")
