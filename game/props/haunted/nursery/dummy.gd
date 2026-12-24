@@ -23,6 +23,8 @@ func _ready() -> void:
 		_voice.speak("haunted_nursery/dummy_hello" if asked.is_empty() else "haunted_nursery/dummy_again")
 		_offer())
 	_station.finished.connect(func() -> void:
+		if not is_inside_tree():
+			return
 		Captions.offer(self, [])
 		_part_well())
 	_station.pressed.connect(func(event: InputEvent) -> void:

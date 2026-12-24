@@ -31,32 +31,13 @@ def shelves(wide, boards, top):
 
 
 def bench():
-    """The hospital's workbench, 0.8 m high: spare arms, eyes in a tray and wigs on blocks, with a board behind."""
+    """The hospital's workbench, 0.8 m high, with a board behind."""
     out = [s(1.6, 0.035, 0.55, 0, 0.765, 0, WOOD, r=0.008), b(1.5, 0.1, 0.45, 0, 0.665, 0, WOOD, r=0.006), hit(1.6, 0.8, 0.55, 0, 0, 0), b(1.5, 0.02, 0.45, 0, 0.18, 0, WOOD, r=0.006), *legs(1.42, 0.4, 0.68, 0.07)]
     out += [b(1.6, 0.62, 0.02, 0, 0.8, -0.265, "#c8c0a8 r0.8"), b(1.64, 0.03, 0.05, 0, 1.42, -0.255, WOOD, r=0.008), b(0.6, 0.002, 0.3, 0.05, 0.801, 0.1, "#e4dcc8 r1")]
-    skin = "#ecceBc r0.32"
-    out.append(b(0.32, 0.02, 0.18, -0.56, 0.8, 0.12, "#8a7a5a r0.9", r=0.004)) # A tray of arms,
-    for i in range(6):
-        x = -0.68 + i * 0.047
-        out += [tube([[x, 0.829, 0.05], [x + 0.004, 0.83, 0.12], [x, 0.829, 0.17]], 0.0085, skin), sph(0.018, 0.012, 0.024, x, 0.822, 0.185, skin, sides=8)]
-    out += [b(0.22, 0.012, 0.15, 0.58, 0.8, 0.16, WOOD, r=0.004)] # a tray of eyes,
-    for i in range(15):
-        x, z = 0.5 + (i % 5) * 0.04, 0.12 + (i // 5) * 0.04
-        glass = ["#3a62a0 r0.05", "#5a3a20 r0.05", "#3a6a48 r0.05", "#6a7078 r0.05"][(i * 7) % 4]
-        out += [sph(0.02, 0.02, 0.02, x, 0.81, z, "#efece4 r0.05", sides=10), sph(0.011, 0.006, 0.011, x + 0.001 * (i % 3), 0.826, z, glass, sides=8), sph(0.005, 0.004, 0.005, x + 0.001 * (i % 3), 0.8295, z, "#050505 r0.05", sides=6)]
-    for i, hair in enumerate(("#8a4422 r0.6", "#c8a050 r0.6", "#241a16 r0.6")): # and three wigs on blocks.
-        x = 0.36 + i * 0.14
-        out += [lathe([[0, 0], [0.045, 0], [0.045, 0.01], [0.014, 0.018], [0.012, 0.08], [0.02, 0.09], [0, 0.09]], x, 0.8, -0.14, WOOD, sides=14), sph(0.09, 0.11, 0.1, x, 0.88, -0.14, "#c8b08a r0.7"), sph(0.104, 0.085, 0.112, x, 0.915, -0.148, hair)]
-        for k in range(7):
-            a = math.radians(70 + k * 36.6)
-            out.append(sph(0.028, 0.1, 0.028, x + 0.05 * math.cos(a) * 0.98, 0.842, -0.146 - 0.052 * math.sin(a), hair, sides=8))
-    # On the board: tools on hooks, two spare legs, and heads that are not finished.
+    # On the board: tools on hooks. The heads, arms, eyes and wigs are the script's.
     for i in range(4):
-        x = -0.68 + i * 0.1
+        x = 0.4 + i * 0.1
         out += [tube([[x, 1.32, -0.25], [x, 1.2, -0.245]], 0.007, WOOD), tube([[x, 1.2, -0.245], [x + (0.02 if i % 2 else 0), 1.08, -0.24]], 0.003, IRON), cyl(0.012, 0.012, x, 1.325, -0.248, BRASS, turn=[90, 0, 0])]
-    for i in range(3):
-        x = 0.42 + i * 0.13
-        out += [sph(0.085, 0.105, 0.09, x, 1.24, -0.215, "#ecd8ca r0.35"), sph(0.02, 0.014, 0.01, x - 0.018, 1.292, -0.173, "#1a1210 r1", sides=8), sph(0.02, 0.014, 0.01, x + 0.018, 1.292, -0.173, "#1a1210 r1", sides=8), sph(0.012, 0.014, 0.014, x, 1.27, -0.168, "#ecd8ca r0.35", sides=8), b(0.12, 0.012, 0.09, x, 1.228, -0.215, WOOD)]
     # Below: a basket of odd shoes and a box of sawdust.
     out += [b(0.4, 0.22, 0.32, -0.45, 0.2, 0, "#8a7250 r1", r=0.02), b(0.36, 0.01, 0.28, -0.45, 0.415, 0, "#b09468 r1"), lathe([[0, 0], [0.14, 0], [0.19, 0.18], [0.195, 0.2], [0.17, 0.2], [0.0, 0.1]], 0.35, 0.2, 0, "#7a6038 r1")]
     for i in range(7):
@@ -125,7 +106,7 @@ PROPS = {
     "haunted_nursery_dolls_writer": prop(automaton_case(), script="haunted/nursery/automaton"),
     "haunted_nursery_dolls_pram": prop(script="haunted/nursery/pram"),
     "haunted_nursery_dolls_rug": prop(rug(3.6, 3.2, "#4a2430 r1", "#a89060 r1", "#2c2a30 r1")),
-    "haunted_nursery_dolls_armchair": prop(models=[model("ArmChair_01")], boxes=[hit(0.7, 0.42, 0.66, 0, 0, 0), hit(0.7, 0.6, 0.12, 0, 0.42, -0.3)], seats=[{"at": [0, 0.46, 0.05], "size": [0.55, 0.8, 0.5]}]),
+    "haunted_nursery_dolls_armchair": prop(models=[model("GreenChair_01")], boxes=[hit(0.7, 0.42, 0.66, 0, 0, 0), hit(0.7, 0.6, 0.12, 0, 0.42, -0.3)], seats=[{"at": [0, 0.46, 0.05], "size": [0.55, 0.8, 0.5]}]),
     "haunted_nursery_dolls_tall_table": prop(models=[model("side_table_tall_01")], boxes=[hit(0.34, 0.76, 0.34, 0, 0, 0)]),
     "haunted_nursery_dolls_cards": prop(card_house()),
 }

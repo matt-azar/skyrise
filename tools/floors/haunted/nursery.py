@@ -207,6 +207,21 @@ def toy_chest():
     return out
 
 
+def post():
+    """The counting post: an old newel, padded at the height of a forehead. Its tallies go on the front."""
+    out = [s(0.15, 1.72, 0.15, 0, 0.12, 0, WOOD, r=0.008), s(0.42, 0.07, 0.42, 0, 0, 0, WOOD, r=0.02), b(0.3, 0.06, 0.3, 0, 0.065, 0, WOOD, r=0.02), b(0.21, 0.03, 0.21, 0, 1.82, 0, WOOD, r=0.01), b(0.18, 0.02, 0.18, 0, 1.85, 0, WOOD, r=0.008),
+           lathe([[0, 0], [0.05, 0], [0.035, 0.02], [0.06, 0.05], [0.078, 0.1], [0.06, 0.15], [0.02, 0.175], [0, 0.18]], 0, 1.86, 0, WOOD), b(0.158, 0.22, 0.03, 0, 1.42, 0.078, "haunted_velvet_plum", r=0.014), b(0.17, 0.012, 0.17, 0, 1.4, 0, BRASS, r=0.004), b(0.17, 0.012, 0.17, 0, 1.65, 0, BRASS, r=0.004)]
+    for x in (-0.055, 0.055):
+        out.append(b(0.012, 0.9, 0.004, x, 0.3, 0.0755, "#120c0a r0.5"))
+    for i, (x, y) in enumerate(((-0.04, 0.62), (0.03, 0.75), (-0.02, 0.84))): # Lilies cut with a pocket knife.
+        out.append(prism([[0, 0], [0.012, 0.016], [0.02, 0.034], [0.006, 0.026], [0, 0.04], [-0.006, 0.026], [-0.02, 0.034], [-0.012, 0.016]], 0.002, x * 0.6, y, 0.0755, "#9a7448 r0.8"))
+    return out
+
+
+def marble_frame():
+    return [q for side in (-1, 1) for q in (b(0.05, 1.5, 0.035, side * 0.65, -0.75, 0.0175, WOOD, r=0.008), b(1.35, 0.05, 0.04, 0, side * 0.725 - 0.025, 0.02, WOOD, r=0.008), sph(0.06, 0.06, 0.04, side * 0.65, 0.68, 0.03, BRASS))]
+
+
 def small_chair():
     """A child's ladder-back chair. A grown person can just sit on it."""
     out = [s(0.34, 0.03, 0.32, 0, 0.32, 0, WOOD, r=0.012), hit(0.32, 0.32, 0.3, 0, 0, 0)]
@@ -244,7 +259,7 @@ PROPS = {
     "haunted_nursery_wardrobe": prop(wardrobe()),
     "haunted_nursery_heights": prop(script="haunted/nursery/height_marks"),
     "haunted_nursery_horse": prop(script="haunted/nursery/rocking_horse"),
-    "haunted_nursery_marbles": prop(script="haunted/nursery/marble_run"),
+    "haunted_nursery_marbles": prop(marble_frame(), script="haunted/nursery/marble_run"),
     "haunted_nursery_window_seat": prop(window_seat(), seats=[{"at": [0, 0.5, 0.02], "size": [1.2, 0.7, 0.42]}]),
     "haunted_nursery_chalkboard": prop(script="haunted/nursery/chalkboard"),
     "haunted_nursery_rocker": prop(models=[model("Rockingchair_01", y=-0.1)], boxes=[hit(0.6, 0.4, 0.6, 0, 0, 0), b(0.44, 0.05, 0.42, 0, 0.405, 0.03, "#5a4a62 r1", r=0.022)], seats=[{"at": [0, 0.45, 0.05], "size": [0.55, 0.8, 0.5]}]),
@@ -255,7 +270,7 @@ PROPS = {
     "haunted_nursery_low_table": prop(table(1.05, 0.6, 0.5)),
     "haunted_nursery_small_chair": prop(small_chair(), seats=[{"at": [0, 0.36, 0], "size": [0.34, 0.5, 0.32]}]),
     "haunted_nursery_blocks": prop(script="haunted/nursery/blocks"),
-    "haunted_nursery_post": prop(script="haunted/nursery/hide_seek"),
+    "haunted_nursery_post": prop(post(), script="haunted/nursery/hide_seek"),
     "haunted_nursery_silhouette": prop(script="haunted/nursery/silhouette"),
     "haunted_nursery_veiled": prop(script="haunted/nursery/veiled"),
     "haunted_nursery_curtains": prop(script="hotel/curtains"),
@@ -309,7 +324,7 @@ PLACED = on(2,
     P("nursery_low_table", "haunted_nursery_low_table", -16.1, 12.0),
     P("nursery_small_chair_1", "haunted_nursery_small_chair", -16.35, 11.5, 8),
     P("nursery_small_chair_2", "haunted_nursery_small_chair", -15.6, 12.55, 196),
-    P("nursery_blocks", "haunted_nursery_blocks", -16.1, 12.05, 180, y=0.5),
+    P("nursery_blocks", "haunted_nursery_blocks", -16.1, 12.05, y=0.5),
     P("nursery_post", "haunted_nursery_post", -14.2, 10.6),
     *[P(f"nursery_curtain_{i + 1}", "haunted_nursery_curtains", x, z, yaw, width=1.75, height=3.0, material="haunted_velvet_plum", shut=shut) for i, (x, z, yaw, shut) in enumerate(((W, 8.0, 90, False), (W, 12.0, 90, False), (-18.0, S, 180, False), (-14.0, S, 180, False)))],
     P("nursery_bracket_1", "haunted_house_bracket", E, 7.35, -90, y=1.8, lit=True),
@@ -318,6 +333,7 @@ PLACED = on(2,
     P("nursery_mantel_candle", "haunted_house_candle", E - 0.12, 9.62, y=1.14, height=0.09),
     P("nursery_web_1", "haunted_nursery_web_big", W + 0.01, N + 0.01, y=CEILING - 0.14),
     P("nursery_web_2", "haunted_nursery_web", E - 0.01, S - 0.01, 180, y=CEILING - 0.14),
+    P("nursery_picture", "hotel_painting", BED[0], N, y=1.75, work="saddle_horse", long=0.72),
     P("nursery_veiled_words", "haunted_nursery_veiled", W, 6.9, 90, y=1.15, text="I am never\nunder the bed twice", height=0.075),
     P("nursery_veiled_hands", "haunted_nursery_veiled", E, 7.0, -90, y=0.95, hands=6),
 )

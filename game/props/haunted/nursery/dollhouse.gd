@@ -190,6 +190,8 @@ func build() -> void:
 		for one: Dictionary in data.walls:
 			if int(one.get("storey", 0)) == storey:
 				_wall(tools, one, 3.1)
+		if storey == 3: # The attic is only over the front of the house. Behind it is a lead roof.
+			_brick(tools, "343842", _small(0.0, -7.0) - Vector3(0, 0.007, 0), Vector3(40.8, 0.0, 16.6) * SCALE + Vector3(0, 0.005, 0), 0.0)
 		_commit(tools, _trays[storey])
 		if not await pause(0.05):
 			return
@@ -206,10 +208,17 @@ func _wall(tools: Dictionary[String, SurfaceTool], one: Dictionary, high: float)
 	var paint := _paint(one.material)
 	var holes: Array = one.get("openings", [])
 	holes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.at < b.at)
+	var outside := String(one.id).contains("facade")
+	var out := Vector2(way.y, -way.x)
+	if out.dot(from + to) < 0.0:
+		out = -out
 	var put := func(a: float, b: float, low: float, top: float, color: String, slim: float) -> void:
 		if b - a < 0.02 or top - low < 0.02:
 			return
 		var middle := from + way * (a + b) / 2.0
+		if outside and slim == 1.0: # Clapboard over whatever paper is inside.
+			var skin := middle + out * thick * 0.6
+			_brick(tools, PAINTS.siding, _small(skin.x, skin.y, low), Vector3((b - a) * SCALE, (top - low) * SCALE, thick * 0.5 * SCALE), -way.angle())
 		_brick(tools, color, _small(middle.x, middle.y, low), Vector3((b - a) * SCALE, (top - low) * SCALE, thick * slim * SCALE), -way.angle())
 	var at := 0.0
 	for hole: Dictionary in holes:
@@ -223,6 +232,9 @@ func _wall(tools: Dictionary[String, SurfaceTool], one: Dictionary, high: float)
 			put.call(left, right, sill, minf(sill + float(hole.height), high), "8a7448 g0.35", 0.4)
 		at = right
 	put.call(at, long, 0.0, high, paint, 1.0)
+	if outside: # A string course hides the join between the trays.
+		var middle := (from + to) / 2.0 + out * thick * 0.75
+		_brick(tools, "4a4c48", _small(middle.x, middle.y, high - 0.1), Vector3((long + 0.6) * SCALE, 0.96 * SCALE, 0.4 * SCALE), -way.angle())
 
 
 func _paint(material: String) -> String:
