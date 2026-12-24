@@ -25,7 +25,7 @@ func _ready() -> void:
 				list.append([uv, Vector2(0.112, 0.168), Transform3D(turn * Basis(Vector3.RIGHT, -0.15), at)])
 				wires.append([Vector3(0.12, 0.006, 0.02), at + turn * Vector3(0, -0.088, 0.004), "chrome", turn])
 	boxes(wires, _rack)
-	part(cards(list, paper("travel_posters", 0.14, 0.3)), Vector3.ZERO, _rack)
+	part(cards(list, paper("travel_places", 0.14, 0.3)), Vector3.ZERO, _rack)
 	cylinder(0.2, 0.03, Vector3(0, 0.015, 0), "#1d1f24 r0.4 m0.4")
 	words("POSTCARDS", 0.07, Vector3(0, 1.7, 0), Color("c84a78"), "round").billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	handle("Take a postcard", Vector3(0.36, 0.72, 0.36), Vector3(0, 1.05, 0), _take)
@@ -49,7 +49,7 @@ func _take(player: Player) -> void:
 	var place: Dictionary = Places.all()[number]
 	var card := Held.new(StringName("postcard:" + String(place.id)), "Postcard", Vector3(0.112, 0.003, 0.168))
 	Blocks.add_mesh(card, "Card", Blocks.box_mesh(Vector3(0.112, 0.001, 0.168), "#f6ecd4 r0.7"), Vector3(0, 0.001, 0))
-	Blocks.add_mesh(card, "Front", cards([[Art.cell(number, Places.COLUMNS, Places.ROWS), Vector2(0.112, 0.168), Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, 0.0017, 0))]], paper("travel_posters", 0.14, 0.3)), Vector3.ZERO)
+	Blocks.add_mesh(card, "Front", cards([[Art.cell(number, Places.COLUMNS, Places.ROWS), Vector2(0.112, 0.168), Transform3D(Basis(Vector3.RIGHT, -PI / 2.0), Vector3(0, 0.0017, 0))]], paper("travel_places", 0.14, 0.3)), Vector3.ZERO)
 	canvas(Vector2i(672, 448), Vector2(0.168, 0.112), Vector3(0, -0.0002, 0), func(on: CanvasItem) -> void:
 		on.draw_rect(Rect2(0, 0, 672, 448), Color("f6ecd4"))
 		on.draw_line(Vector2(400, 40), Vector2(400, 410), Color("b8a890"), 2.0)

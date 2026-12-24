@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 3b61ca1de752fc1a473ab3ada932cecb as 4f3cd6b37d04ed40f93448692f0a0414
+; built from 0138433f50f6b6127a1bd9ed79430f05 as 2ee4b91503a08790f6f36dbdf51e89b7
 
 [ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -4778,28 +4778,29 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4
 [node name="Bin" parent="Props" unique_id=2085532609 instance=ExtResource("ext_75")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, 10.45)
 
-[node name="PosterLastAudience" parent="Props" unique_id=301877623 instance=ExtResource("ext_64")]
+[node name="PosterMetropolis" parent="Props" unique_id=2090300659 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 1.41)
+film = "metropolis"
 
-[node name="PosterRowF" parent="Props" unique_id=1678435875 instance=ExtResource("ext_64")]
+[node name="PosterPhantom" parent="Props" unique_id=842895772 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 1.41)
-film = "row_f"
+film = "phantom"
 
-[node name="PosterProjectionistsWife" parent="Props" unique_id=1903238416 instance=ExtResource("ext_64")]
+[node name="PosterCaligari" parent="Props" unique_id=2030515553 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 1.41)
-film = "projectionists_wife"
+film = "caligari"
 
-[node name="PosterMidnight" parent="Props" unique_id=152949433 instance=ExtResource("ext_64")]
+[node name="PosterPilgrim" parent="Props" unique_id=894822361 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 1.41)
-film = "midnight"
+film = "pilgrim"
 
-[node name="PosterQuietReel" parent="Props" unique_id=2122327509 instance=ExtResource("ext_64")]
+[node name="PosterLostWorld" parent="Props" unique_id=1364069647 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 0, 8.62)
-film = "quiet_reel"
+film = "lost_world"
 
-[node name="PosterIntermission" parent="Props" unique_id=1388808841 instance=ExtResource("ext_64")]
+[node name="PosterWings" parent="Props" unique_id=1706998061 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0, 8.62)
-film = "intermission"
+film = "wings"
 
 [node name="RopeA" parent="Props" unique_id=1273991199 instance=ExtResource("ext_69")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.6, 0, 5.4)
@@ -5456,29 +5457,29 @@ picture = "canton"
 height = 1.65
 frame = "brass"
 
-[node name="PosterGreenGuest" parent="Props" unique_id=148985022 instance=ExtResource("ext_64")]
+[node name="PosterBenHur" parent="Props" unique_id=1817224297 instance=ExtResource("ext_64")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 0, 3.2)
-film = "green_guest"
+film = "ben_hur"
 
-[node name="PosterMoonLocal" parent="Props" unique_id=52119689 instance=ExtResource("ext_64")]
+[node name="PosterZeppelin" parent="Props" unique_id=1890364300 instance=ExtResource("ext_64")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 0, 4.3)
-film = "moon_local"
+film = "zeppelin"
 
-[node name="PosterSamePopcorn" parent="Props" unique_id=473163468 instance=ExtResource("ext_64")]
+[node name="PosterNightClub" parent="Props" unique_id=2063056581 instance=ExtResource("ext_64")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.84, 0, 8.7)
-film = "same_popcorn"
+film = "night_club"
 
-[node name="PosterGullRock" parent="Props" unique_id=767969064 instance=ExtResource("ext_64")]
+[node name="PosterNibelungen" parent="Props" unique_id=1184373484 instance=ExtResource("ext_64")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.84, 0, 10.9)
-film = "gull_rock"
+film = "nibelungen"
 
-[node name="PosterThirteenthStop" parent="Props" unique_id=840415114 instance=ExtResource("ext_64")]
+[node name="PosterGreene" parent="Props" unique_id=2028026139 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.65, 4, 12.11)
-film = "thirteenth_stop"
+film = "greene"
 
-[node name="PosterColdCoffee" parent="Props" unique_id=1653742703 instance=ExtResource("ext_64")]
+[node name="PosterInhumaine" parent="Props" unique_id=1018280259 instance=ExtResource("ext_64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4, 12.11)
-film = "cold_coffee"
+film = "inhumaine"
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

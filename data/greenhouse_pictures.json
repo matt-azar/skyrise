@@ -22,10 +22,10 @@
   "tulip": { "files": ["tulip_a", "tulip_b"], "lines": ["\"Study of a Tulip.\" Pieter Holsteyn, about 1645.", "You could swear it had a different tulip in it last time."] },
   "turban": { "lines": ["\"Turban Lily.\" From Redouté's Les Liliacées, about 1810.", "The bulb is drawn beside it, in case you want to start again."] },
   "yucca": { "lines": ["\"Yucca.\" After Georg Dionysius Ehret, about 1750.", "It took the artist nine days. The yucca took thirty years."] },
-  "poster_seeds": { "lines": ["Verdigris seeds. They remember where they were planted, and who forgot.", "The offer ends in 1961."] },
-  "poster_morning_glory": { "lines": ["Morning glory, on the top level. Bring a coat. It is always night if you ask."] },
-  "poster_fern_food": { "lines": ["Mother Hale's Fern Food. \"They ask for it by name.\"", "The small print says the name is not Mother Hale's."] },
-  "poster_desert": { "lines": ["The Desert House. The watering is already done for this year."] },
-  "poster_flower_show": { "lines": ["The Annual Flower Show, judged by the flowers.", "The people came last again."] },
-  "poster_crown": { "lines": ["The Crown Imperial. Please do not bow."] }
+  "poster_seeds": { "lines": ["Suttons Seeds, of Reading. This one is from 1886."] },
+  "poster_morning_glory": { "lines": ["Pansies, from seeds put up by D. M. Ferry of Detroit, 1889.", "They all have faces. None of them will look away first."] },
+  "poster_fern_food": { "lines": ["Flower and vegetable seeds from the Chase Brothers.", "The vegetables were never that size. They are now."] },
+  "poster_desert": { "lines": ["Sutton's Unadulterated Grass Seeds, 1887. In use throughout the world."] },
+  "poster_flower_show": { "lines": ["The Du Page County Centennial Flower Show, 1939.", "The government paid artists to paint it, and the flowers did the rest."] },
+  "poster_crown": { "lines": ["Gooseberries, blackberries and strawberries, for E. W. Reid's nursery in Ohio, 1894."] }
 }

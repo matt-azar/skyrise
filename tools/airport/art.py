@@ -6,6 +6,8 @@
 
 Writes art/textures/airport/ and the places on the sheets to data/airport/sheets.json.
 Needs Pillow and numpy. Run tools/assets/compress.py art/textures/airport after adding a file.
+
+Run tools/assets/vintage_posters.py after this: it hangs real posters over some of these.
 """
 import json
 import math
