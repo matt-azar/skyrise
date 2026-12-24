@@ -32,7 +32,8 @@ void fragment() {
 	}
 	if (wear > 0.0) {
 		seen *= 0.93 + 0.1 * hash(vec2(frame, 3.0));
-		seen += (hash(floor(at * vec2(420.0, 315.0)) + frame) - 0.5) * 0.09;
+		seen = pow(seen, vec3(0.88)) - 0.005; // Old stock is soft in the shadows.
+		seen += (hash(floor(at * vec2(420.0, 315.0)) + frame) - 0.5) * (0.012 + 0.16 * seen);
 		for (int i = 0; i < 4; i++) { // Scratches, which stay a while and wander
 			float turn = floor(frame / (7.0 + float(i) * 9.0));
 			float x = hash(vec2(turn, float(i) + 10.0)) + 0.002 * sin(at.y * 9.0 + frame);

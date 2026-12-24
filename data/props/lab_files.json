@@ -1027,7 +1027,7 @@
     ]},
     "lab_files_desk": {"merge": true, "script": "res://game/props/secret_lab/files_desk.gd", "boxes": [
       {"size": [1.7, 0.045, 0.86], "at": [0, 0.72, 0], "material": "lab_files_walnut", "radius": 0.012},
-      {"size": [1.62, 0.5, 0.025], "at": [0, 0.2, 0.36], "material": "lab_files_walnut", "solid": false},
+      {"size": [1.62, 0.66, 0.025], "at": [0, 0.05, 0.36], "material": "lab_files_walnut", "solid": false},
       {"size": [1.6, 0.72, 0.5], "at": [0, 0, 0.12], "material": "none"},
       {"size": [0.022, 0.66, 0.74], "at": [-0.79, 0.06, 0], "material": "lab_files_walnut", "solid": false},
       {"size": [0.022, 0.66, 0.74], "at": [-0.36, 0.06, 0], "material": "lab_files_walnut", "solid": false},

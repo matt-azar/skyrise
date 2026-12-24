@@ -211,7 +211,7 @@ def flag_stand():
 
 def desk():
     """The front, where a visitor stands, is +Z. Its drawers are on the other side."""
-    p = [b(1.7, 0.045, 0.86, 0, 0.72, 0, WALNUT, r=0.012, solid=True), b(1.62, 0.5, 0.025, 0, 0.2, 0.36, WALNUT), hit(1.6, 0.72, 0.5, 0, 0, 0.12)]
+    p = [b(1.7, 0.045, 0.86, 0, 0.72, 0, WALNUT, r=0.012, solid=True), b(1.62, 0.66, 0.025, 0, 0.05, 0.36, WALNUT), hit(1.6, 0.72, 0.5, 0, 0, 0.12)]
     for k in (-1, 1): # Pedestals, open at the back where the drawers go in
         p += [b(0.022, 0.66, 0.74, k * 0.79, 0.06, 0, WALNUT), b(0.022, 0.66, 0.74, k * 0.36, 0.06, 0, WALNUT), b(0.45, 0.02, 0.74, k * 0.575, 0.06, 0, WALNUT), b(0.45, 0.06, 0.7, k * 0.575, 0, 0, "#22170f r0.6"), s(0.43, 0.6, 0.42, k * 0.575, 0.08, 0.14, "#22170f r0.9")]
         p += [b(0.36, 0.4, 0.012, k * 0.575, 0.22, 0.378, "#5f4630 r0.5", r=0.004)]

@@ -53,6 +53,7 @@ func _ready() -> void:
 	_body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_body.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_body.width = 0.335 / _body.pixel_size
+	_card.scale = Vector3.ONE * 1.25
 	_card.hide()
 	_station = station("Read the pins", "[A] [D]  Next pin      [W] [S]  Country or building      [Esc]  Step away", Vector3(3.9, 1.9, 0.06), Vector3(0, 1.03, 0.04), Vector3(0, 1.06, 1.7), Vector3(0, 1.03, 0))
 	_station.field_of_view = 55.0
@@ -193,7 +194,7 @@ func _pick(to: int, quietly := false) -> void:
 	_stamp.text = "" if int(pin.level) == 0 else "NOT YET" if times == 0 else "CONFIRMED" if times == 1 else "CONFIRMED x%d" % times
 	_stamp.modulate = Color("7a2a22") if times > 0 else Color("8a8270")
 	var side := -1.0 if at.x > 0.9 else 1.0
-	_card.position = Vector3(at.x + side * 0.23, clampf(at.y + 0.02, 0.2, 1.85), 0.045)
+	_card.position = Vector3(at.x + side * 0.28, clampf(at.y + 0.02, 0.25, 1.8), 0.045)
 	if not quietly:
 		sound("page", at, -14.0, randf_range(1.1, 1.3))
 	var eye := Vector3(clampf(at.x + side * 0.12, -1.65, 1.65), clampf(at.y, 0.45, 1.6), 0.78)
