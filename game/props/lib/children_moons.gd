@@ -9,10 +9,10 @@ const PHASES := 8
 const NAMES: Array[String] = ["No moon tonight. She is resting.", "A new moon, thin as a page.", "Half a moon.", "Nearly there.", "A full moon. Five of them.", "She is on her way out.", "Half a moon, the other half.", "The last thin one."]
 const CORD := Vector3(-3.6, 0, 1.9)
 
-@export var phase := 4
+@export var phase := 3
 
 var _paints: Array[ShaderMaterial] = []
-var _now := 4.0
+var _now := 3.0
 var _star: Node3D
 
 

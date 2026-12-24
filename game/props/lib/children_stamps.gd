@@ -14,7 +14,7 @@ const PAPER := Vector2(0.42, 0.3)
 const LINE := Vector3(0, 1.58, -0.6) ## The middle of the string.
 const KEPT := 6
 const MOST := 60 ## Stamps on one sheet.
-const HINT := "[Mouse] or [W A S D]  Move      [Space]  Stamp      [Wheel] or [Q] [E]  Choose      [C]  Ink      [R]  Turn      [Z]  Take one back      [H]  Hang it up"
+const HINT := "[Mouse] or [W A S D]  Move      [Space]  Stamp      [Wheel] or [Z] [X]  Choose      [C]  Ink      [R]  Turn      [Backspace]  Take one back      [H]  Hang it up"
 
 ## Each is [stamp, ink, x, z, turn, size], with x and z from the paper's middle.
 var marks: Array = []
@@ -93,9 +93,9 @@ func _on_pressed(event: InputEvent) -> void:
 		press()
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo():
 		match (event as InputEventKey).physical_keycode:
-			KEY_Q:
+			KEY_Z:
 				_pick(stamp - 1)
-			KEY_E:
+			KEY_X:
 				_pick(stamp + 1)
 			KEY_C:
 				ink = (ink + 1) % INKS.size()
@@ -103,7 +103,7 @@ func _on_pressed(event: InputEvent) -> void:
 				_pick(stamp)
 			KEY_R:
 				turn_by = fposmod(turn_by + PI / 8, TAU)
-			KEY_Z, KEY_BACKSPACE:
+			KEY_BACKSPACE:
 				if not marks.is_empty():
 					marks.pop_back()
 					sound("lib_children_slide", Vector3(0, TOP, 0), -14.0, 1.4)

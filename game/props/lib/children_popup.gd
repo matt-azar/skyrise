@@ -49,6 +49,7 @@ var _reader: Player
 var _last := Vector3.INF
 var _rustled := 0.0
 var _clock := 0.0
+var _stood := false # On the pages, since they last turned.
 
 
 func prepare() -> void:
@@ -241,6 +242,8 @@ func _brush(delta: float) -> bool:
 	var pace := 0.0
 	var here := Vector3.INF
 	if _reader != null and is_instance_valid(_reader):
+		if _step == 0 and not _stood:
+			_welcome()
 		pace = (_reader.global_position - _last).length() / maxf(delta, 0.001)
 		here = to_local(_reader.global_position)
 		_last = _reader.global_position
@@ -268,6 +271,9 @@ func _brush(delta: float) -> bool:
 
 ## Everything as it is with no page turning.
 func _settle() -> void:
+	_stood = false
+	if _window != null:
+		_window.visible = pulled.get("city", false)
 	_leaf.visible = false
 	_left.material_override = _page[spread]
 	_right.material_override = _page[spread]
@@ -355,7 +361,7 @@ func _fold(halves: Array[Node3D], h: float, z: float, lean: float, sway: float, 
 				stand = Basis(Vector3.UP, x * 0.95 * by) * stand * Basis(Vector3.RIGHT, 0.55 * by)
 				at += Vector3(x * 0.75 * by, -0.02 * by, 0)
 			"dive": # The tail starts below the page.
-				at += crease * (-0.62 * (1.0 - by) + 0.05 * sin(_clock * 2.0) * by)
+				at += crease * (-0.62 * (1.0 - by) + 0.05 * sin(_clock * 2.0) * by) * sin(h)
 		halves[side].transform = Transform3D(stand, at)
 
 
@@ -386,6 +392,7 @@ func pull(index: int) -> void:
 
 func _welcome() -> void:
 	if _reader != null and _step == 0 and to_local(_reader.global_position).z < 0.9:
+		_stood = true
 		Lanthorn.stamp(self, "popup")
 
 

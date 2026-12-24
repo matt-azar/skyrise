@@ -99,7 +99,7 @@ func _make_screen(facing: Basis) -> void:
 
 ## The magic lantern: japanned tin, a brass lens and a chimney, on a stool.
 func _make_lantern() -> void:
-	var stand := pivot(Vector3(-0.98, 0, 1.12))
+	var stand := pivot(Vector3(-1.5, 0, -0.3))
 	var way := SCREEN - (stand.position + Vector3(0, 0.98, 0))
 	stand.rotation.y = atan2(way.x, way.z)
 	for i: int in 3:
@@ -225,7 +225,7 @@ func _show(index: int) -> void:
 		return
 	var slide := load(SLIDE % [_tales[_tale].id, index]) as Texture2D
 	if _picture >= 0:
-		sound("lib_children_slide", Vector3(-0.98, 0.9, 1.12), -16.0, 1.3)
+		sound("lib_children_slide", Vector3(-1.5, 0.9, -0.3), -16.0, 1.3)
 		_screen.set_shader_parameter(&"now", _screen.get_shader_parameter(&"next"))
 		_screen.set_shader_parameter(&"now_shape", _screen.get_shader_parameter(&"next_shape"))
 	else:

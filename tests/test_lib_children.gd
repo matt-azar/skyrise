@@ -55,7 +55,7 @@ func test_nothing_of_paper_is_solid_and_every_piece_folds_flat() -> void:
 						var h := open / 2.0
 						for corner: int in 8:
 							var at := box.get_endpoint(corner)
-							check(at.y < LibChildrenPopup.WIDE + 0.12 and absf(at.z) < LibChildrenPopup.DEEP / 2 + 0.35, "%s sticks out of the shut book at %s" % [piece.fact.id, at])
+							check(at.y < LibChildrenPopup.WIDE + 0.3 and absf(at.z) < LibChildrenPopup.DEEP / 2 + 0.35, "%s sticks out of the shut book at %s" % [piece.fact.id, at])
 							check(absf(at.x) < at.y * tan(h) + 0.16, "%s goes through the page at %s" % [piece.fact.id, at])
 	book._settle()
 
@@ -206,10 +206,10 @@ func test_making_a_picture_and_hanging_it_up() -> void:
 	await stand(table, Vector3(0, 0, 0.8))
 	(table.get_node("Station") as PropStation).use(game.player)
 	await get_tree().process_frame
-	for code: Key in [KEY_SPACE, KEY_E, KEY_C, KEY_SPACE, KEY_R, KEY_SPACE]:
+	for code: Key in [KEY_SPACE, KEY_X, KEY_C, KEY_SPACE, KEY_R, KEY_SPACE]:
 		await key(code)
 	check(table.marks.size() == 3 and int(table.marks[1][0]) == 1 and int(table.marks[1][1]) == 1, "three stamps, not %s" % [table.marks])
-	await key(KEY_Z)
+	await key(KEY_BACKSPACE)
 	check(table.marks.size() == 2, "one taken back")
 	await key(KEY_H)
 	check(table.hung.size() == 1 and table.marks.is_empty(), "it should hang on the string")

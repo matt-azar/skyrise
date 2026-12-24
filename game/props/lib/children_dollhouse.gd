@@ -172,8 +172,8 @@ func find(at: Vector3) -> Dictionary:
 		var is_hall: bool = one.id == "hall"
 		if (up != int(one.up) and not is_hall) or at.x < rect[0] or at.x > rect[2] or at.z < rect[1] or at.z > rect[3]:
 			continue
-		var across := (at.x - rect[0]) / (rect[2] - rect[0])
-		var deep := (at.z - rect[1]) / (rect[3] - rect[1])
+		var across: float = (at.x - rect[0]) / (rect[2] - rect[0])
+		var deep: float = (at.z - rect[1]) / (rect[3] - rect[1])
 		if is_hall: # The building's back wall is the north. In the Reading Room that is the way in.
 			deep = clampf(deep, 0.0, 0.12) if up == 1 else deep
 		return {"id": one.id, "at": Vector3(lerpf(float(one.x[0]) + 0.03, float(one.x[1]) - 0.03, across), BASE + 0.006 + FLOOR * maxi(int(one.up), up if is_hall else 0), lerpf(BACK + 0.04, FRONT - 0.05, deep))}

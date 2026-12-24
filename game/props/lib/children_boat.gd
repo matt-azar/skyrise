@@ -104,7 +104,7 @@ func _planks(inside: bool) -> ArrayMesh:
 
 
 func _quad(tool: SurfaceTool, corners: Array[Vector3], flipped: bool) -> void:
-	for i: int in ([0, 2, 1, 0, 3, 2] if flipped else [0, 1, 2, 0, 2, 3]):
+	for i: int in ([0, 1, 2, 0, 2, 3] if flipped else [0, 2, 1, 0, 3, 2]):
 		tool.set_smooth_group(-1)
 		tool.add_vertex(corners[i])
 
