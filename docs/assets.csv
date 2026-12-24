@@ -1799,3 +1799,8 @@ art/models/treasure_chest/,treasure_chest,https://polyhaven.com/a/treasure_chest
 art/models/jug_01/,jug_01,https://polyhaven.com/a/jug_01,Kuutti Siitonen,CC0
 art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
 data/moby_dick/book.json,"Moby-Dick; or, The Whale, complete, converted by tools/moby/book.py",https://www.gutenberg.org/ebooks/2701,Herman Melville,Public domain (published 1851)
+art/fonts/serif_italic.ttf,Old Standard TT Italic,https://fonts.google.com/specimen/Old+Standard+TT,Alexey Kryukov,SIL OFL 1.1
+art/fonts/serif_greek.ttf,"Six Greek letters from GFS Didot, renamed",https://fonts.google.com/specimen/GFS+Didot,Greek Font Society,SIL OFL 1.1
+art/fonts/serif_hebrew.ttf,Two Hebrew letters from Frank Ruhl Libre,https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
+data/moby_dick/hyphens.json,"Where the novel's words may be parted, by the TeX patterns for American English (tools/moby/book.py)",https://github.com/hyphenation/tex-hyphen,Gerard D.C. Kuiken,"Copying permitted with this notice: Copyright (C) 1990, 2004, 2005 Gerard D.C. Kuiken"
+art/textures/moby_library/paper.jpg,Old paper (tools/assets/moby_library_paper.py),Made for Skyrise,Skyrise,Own work
