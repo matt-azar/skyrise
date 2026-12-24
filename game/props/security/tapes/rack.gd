@@ -24,7 +24,7 @@ func _ready() -> void:
 		_across = 6
 	_entries = SecurityTapes.lost() if lost else SecurityTapes.floors(self)
 	if not lost:
-		words("LAST NIGHT", 0.13, Vector3(0, 2.355, 0.037), Color("e0a040"), "sign")
+		words("LAST NIGHT", 0.13, Vector3(0, 2.4, 0.037), Color("e0a040"), "sign")
 	for i: int in _entries.size():
 		_make_hole(i)
 	_check.call_deferred()

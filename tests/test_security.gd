@@ -21,6 +21,7 @@ func test_security_every_floor_has_cameras() -> void:
 			check(stills.has(camera.id), "no still from %s: run scripts/cctv record %s" % [camera.key, stop.floor])
 
 
+# At real speed: the stills are unpacked in the background.
 func test_security_wall_shows_every_camera() -> void:
 	await start_game()
 	await game.floors.load_floor(47)

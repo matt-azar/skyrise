@@ -62,7 +62,7 @@ for t in range(TIERS):
         elif i!=3: RAILS+=on(t,rail(f"{n}tower_rail_{i}",rnd(a),rnd(c),IRON))
     if t:
         DECKS+=on(t,deck(n+"tower",F,ring=(3.3,TOWER+.12,12),y=.004,thickness=.3),deck(n+"gallery",F,ring=(GALLERY,BACK+.1,SIDES),y=.004,thickness=.3),
-          deck(n+"bridge",IRON,[[-1,TOWER+.05],[1,TOWER+.05],[1,GALLERY+.03],[-1,GALLERY+.03]],y=.002,thickness=.22))
+          deck(n+"bridge",F,[[-1,TOWER+.05],[1,TOWER+.05],[1,GALLERY+.03],[-1,GALLERY+.03]],y=.002,thickness=.22))
         for i in range(SIDES):
             a,c=side(GALLERY+.07,i,SIDES)
             if i!=6: RAILS+=on(t,rail(f"{n}rail_{i}",rnd(a),rnd(c),IRON))

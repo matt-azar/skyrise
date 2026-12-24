@@ -2,6 +2,7 @@ extends TestSuite
 ## The Eye and the print room, inside the security floor's tower.
 
 
+# At real speed: the stills are unpacked in the background.
 func test_security_eye_shows_any_camera() -> void:
 	await _go(Vector3(0, 8.02, -2.4))
 	var net := SecurityNet.of(game)
@@ -23,6 +24,7 @@ func test_security_eye_shows_any_camera() -> void:
 	watch.leave()
 
 
+# At real speed: the stills are unpacked in the background.
 func test_security_print_is_pinned_and_kept() -> void:
 	await _go(Vector3(0, 4.02, -2.8))
 	var net := SecurityNet.of(game)
