@@ -13,7 +13,7 @@ Step-by-step instructions for common jobs are skills in `.claude/skills/`: `clou
 - Posters are real vintage ones wherever a public domain one fits (Matt asked for this). `tools/assets/vintage_posters.py` fetches them and puts them into the floors' pictures; run it again after any tool that redraws one of those pictures. A poster is invented only when it belongs to a floor's own story. Other brands and games are invented.
 - Player text uses American English and stays short.
 - Writing in the game is direct and minimalist, in full sentences. Matt's words: "Avoid the constant sentence fragments that aim to mimic a "casual" writing/conversation style. Make all writing direct and minimalist. Let the intrigue come from the situation, not the writing. "Show dont tell"". This covers everything read or heard: documents, voices, signs, prompts, mail and magazines.
-- Eeriness is subtle. Matt's words: "in general I want the eeriness to be subtle. A lot of it is very heavy-handed and obvious."
+- Eeriness is subtle. Matt's words: "in general I want the eeriness to be subtle. A lot of it is very heavy-handed and obvious." Read [docs/writing.md](docs/writing.md) before writing any text or adding anything strange. It has examples.
 
 ## Dev notes
 
@@ -265,7 +265,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - Every endless stretch jumps the player back over identical bays, so anything added there must repeat too: `yellow` corridor (four alike turns), `airport` jet bridge and carousel 3, `school` North Hall (every 2.4 m), `reststop` road (every 4 m past x = ±12), `waiting` corridor (every 3.6 m, lit by `corridor.gdshader`).
 - `yellow` (13): `yellow_plan.py` has the walls and movable panels, and `yellow.py --check` proves every arrangement leaves a way out. `YellowLight`'s own map lights it, so use `yellow_*` materials or plain paint, and call `YellowLook.convert_all` on things made later.
 - `airport` (40, 41): board text is in `data/airport/flights.json`, suitcases in `cases.json`. `Airport.of(node)` holds `memory`, `news` and `announce(line)`. `tools/airport/art.py` draws signs.
-- `school` (42, 43): pictures come from `tools/school/pictures.py` and are shown with `school_papers`. `School.of(node)` holds the clock, bells and `memory`. Locker codes are in `data/school/lockers.json`.
+- `school` (42, 43): pictures come from `tools/school/pictures.py` and are shown with `school_papers`. `School.of(node)` holds the clock and bells. Locker codes are in `data/school/lockers.json`.
 - `suburb` (70, 71): don't bake it, because its light is live and the hour changes. `house()` in `suburb.py` writes both houses. `SuburbTown.of(node)` holds the hour, lamps and `memory`. `SuburbStill` joins parts at load, so keep a part in a script variable if it moves.
 - `reststop` (72, 73): `RestStop.of(node)` holds the night, quarters and `memory`. Wet ground mirrors its `LAMPS` list, so move a lamp in both places.
 - `waiting` (74): `WaitingBureau` in `floor.tscn` holds the errand. Its forms, clerks and drawers are in `data/waiting.json`.
