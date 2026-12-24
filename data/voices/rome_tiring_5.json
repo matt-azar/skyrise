@@ -1,0 +1,97 @@
+{
+	"lines": {
+		"5_1_1": {
+			"voice": "bm_lewis",
+			"text": "Words before blows: is it so, countrymen?"
+		},
+		"5_1_2": {
+			"voice": "am_michael",
+			"text": "Not that we love words better, as you do."
+		},
+		"5_1_3": {
+			"voice": "bm_lewis",
+			"text": "Good words are better than bad strokes, Octavius."
+		},
+		"5_1_4": {
+			"voice": "bm_fable",
+			"text": "In your bad strokes, Brutus, you give good words;\nWitness the hole you made in Caesar’s heart",
+			"say": "In your bad strokes, Brutus, you give good words; Witness the hole you made in Caesar's heart"
+		},
+		"5_1_5": {
+			"voice": "bm_lewis",
+			"text": "If we do meet again, why, we shall smile;\nIf not, why then this parting was well made.",
+			"say": "If we do meet again, why, we shall smile; If not, why then this parting was well made."
+		},
+		"5_2_1": {
+			"voice": "bm_lewis",
+			"text": "Ride, ride, Messala, ride, and give these bills\nUnto the legions on the other side.",
+			"say": "Ride, ride, Messala, ride, and give these bills Unto the legions on the other side."
+		},
+		"5_2_2": {
+			"voice": "bm_lewis",
+			"text": "Ride, ride, Messala; let them all come down."
+		},
+		"5_3_1": {
+			"voice": "bm_daniel",
+			"text": "Go, Pindarus, get higher on that hill,\nMy sight was ever thick.",
+			"say": "Go, Pindarus, get higher on that hill, My sight was ever thick."
+		},
+		"5_3_2": {
+			"voice": "am_liam",
+			"text": "O my lord!"
+		},
+		"5_3_3": {
+			"voice": "bm_daniel",
+			"text": "Caesar, thou art reveng’d,\nEven with the sword that kill’d thee.",
+			"say": "Caesar, thou art revenged, Even with the sword that killed thee."
+		},
+		"5_3_4": {
+			"voice": "am_eric",
+			"text": "Alas, thou hast misconstrued everything!"
+		},
+		"5_3_5": {
+			"voice": "bm_lewis",
+			"text": "The last of all the Romans, fare thee well!"
+		},
+		"5_4_1": {
+			"voice": "am_michael",
+			"text": "And I am Brutus, Marcus Brutus, I;"
+		},
+		"5_4_2": {
+			"voice": "bm_fable",
+			"text": "This is not Brutus, friend; but, I assure you,\nA prize no less in worth.",
+			"say": "This is not Brutus, friend; but, I assure you, A prize no less in worth."
+		},
+		"5_4_3": {
+			"voice": "am_michael",
+			"text": "When you do find him, or alive or dead,\nHe will be found like Brutus, like himself.",
+			"say": "When you do find him, or alive or dead, He will be found like Brutus, like himself."
+		},
+		"5_5_1": {
+			"voice": "bm_lewis",
+			"text": "Come, poor remains of friends, rest on this rock."
+		},
+		"5_5_2": {
+			"voice": "bm_lewis",
+			"text": "The ghost of Caesar hath appear’d to me\nTwo several times by night;",
+			"say": "The ghost of Caesar hath appeared to me Two several times by night;"
+		},
+		"5_5_3": {
+			"voice": "am_adam",
+			"text": "Give me your hand first. Fare you well, my lord."
+		},
+		"5_5_4": {
+			"voice": "bm_lewis",
+			"text": "Caesar, now be still:\nI kill’d not thee with half so good a will.",
+			"say": "Caesar, now be still: I killed not thee with half so good a will."
+		},
+		"5_5_5": {
+			"voice": "bm_fable",
+			"text": "This was the noblest Roman of them all."
+		},
+		"5_5_6": {
+			"voice": "bm_fable",
+			"text": "This was a man!"
+		}
+	}
+}

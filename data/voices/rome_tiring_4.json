@@ -1,0 +1,75 @@
+{
+	"lines": {
+		"4_1_1": {
+			"voice": "bm_fable",
+			"text": "These many then shall die; their names are prick’d.",
+			"say": "These many then shall die; their names are pricked."
+		},
+		"4_1_2": {
+			"voice": "am_michael",
+			"text": "Your brother too must die; consent you, Lepidus?"
+		},
+		"4_1_3": {
+			"voice": "am_adam",
+			"text": "I do consent"
+		},
+		"4_1_4": {
+			"voice": "bm_fable",
+			"text": "He shall not live; look, with a spot I damn him."
+		},
+		"4_1_5": {
+			"voice": "bm_fable",
+			"text": "This is a slight unmeritable man,\nMeet to be sent on errands.",
+			"say": "This is a slight unmeritable man, Meet to be sent on errands."
+		},
+		"4_2_1": {
+			"voice": "bm_lewis",
+			"text": "Thou hast describ’d\nA hot friend cooling.",
+			"say": "Thou hast described A hot friend cooling."
+		},
+		"4_2_2": {
+			"voice": "bm_daniel",
+			"text": "Most noble brother, you have done me wrong."
+		},
+		"4_2_3": {
+			"voice": "bm_lewis",
+			"text": "Judge me, you gods; wrong I mine enemies?\nAnd if not so, how should I wrong a brother?",
+			"say": "Judge me, you gods; wrong I mine enemies? And if not so, how should I wrong a brother?"
+		},
+		"4_2_4": {
+			"voice": "bm_lewis",
+			"text": "Speak your griefs softly"
+		},
+		"4_3_1": {
+			"voice": "bm_lewis",
+			"text": "Remember March, the Ides of March remember"
+		},
+		"4_3_2": {
+			"voice": "bm_daniel",
+			"text": "There is my dagger,\nAnd here my naked breast;",
+			"say": "There is my dagger, And here my naked breast;"
+		},
+		"4_3_3": {
+			"voice": "bm_lewis",
+			"text": "No man bears sorrow better. Portia is dead."
+		},
+		"4_3_4": {
+			"voice": "bm_lewis",
+			"text": "This is a sleepy tune."
+		},
+		"4_3_5": {
+			"voice": "bm_lewis",
+			"text": "Ha! who comes here?"
+		},
+		"4_3_6": {
+			"voice": "bm_george",
+			"text": "Thy evil spirit, Brutus.",
+			"effect": "slow"
+		},
+		"4_3_7": {
+			"voice": "bm_george",
+			"text": "To tell thee thou shalt see me at Philippi.",
+			"effect": "slow"
+		}
+	}
+}
