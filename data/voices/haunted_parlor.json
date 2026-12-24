@@ -1,0 +1,17 @@
+{ "lines": {
+  "josiah_1": {"voice": "bm_george", "effect": "radio", "text": "Is it going? Do I speak into the hat? Ah."},
+  "josiah_2": {"voice": "bm_george", "effect": "radio", "text": "This is Josiah Merrow, of Merrow and Daughter. In eighteen years we have not had one complaint."},
+  "advert_1": {"voice": "am_michael", "effect": "radio", "text": "Are you dying? Then you will want a firm with experience."},
+  "advert_2": {"voice": "am_michael", "effect": "radio", "text": "Merrow and Daughter. Handles in brass or silver. Moths at no extra charge."},
+  "odile_practice": {"voice": "ff_siwis", "effect": "radio", "text": "No. No, no. Again."},
+  "pip_1": {"voice": "af_bella", "effect": "radio", "text": "Hello, box. Adelaide says you keep voices.", "speed": 0.88},
+  "pip_2": {"voice": "af_bella", "effect": "radio", "text": "You can keep mine. I have another one. Count to a hundred now. No peeking.", "speed": 0.88},
+  "vervain_1": {"voice": "af_nicole", "effect": "radio", "text": "My name is not Vervain. It is Mabel Stoat, of Hoboken. The raps are my left foot. The cold air is a bellows."},
+  "vervain_2": {"voice": "af_nicole", "effect": "radio", "text": "The levers are in my cabinet, behind the panel on the right. I am so tired of the levers."},
+  "vervain_3": {"voice": "af_nicole", "effect": "radio", "text": "But I never touched the trumpet. I want that written down. I never once touched the trumpet."},
+  "blank_1": {"voice": "af_nicole", "effect": "far", "text": "Shh. Someone has just put this one on."},
+  "blank_2": {"voice": "af_nicole", "effect": "far", "text": "Look, they are turning round."},
+  "odile_no": {"voice": "ff_siwis", "text": "No. That is not where it goes.", "speed": 0.88},
+  "odile_piece": {"voice": "ff_siwis", "text": "Ah. That is mine.", "speed": 0.88},
+  "odile_goodbye": {"voice": "ff_siwis", "text": "Ah. So that is how it ends.", "speed": 0.88}
+} }
