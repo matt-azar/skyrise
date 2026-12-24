@@ -1,0 +1,29 @@
+{
+	"lines": {
+		"hatch_hello": {"voice": "am_puck", "text": "Is that taps I hear? I’ve got the pad. I’ll take four, you take four."},
+		"hatch_again": {"voice": "am_puck", "text": "There you are. Four and four, same as before."},
+		"hatch_rest_1": {"voice": "am_puck", "text": "That was a rest. I like a good rest."},
+		"hatch_rest_2": {"voice": "am_puck", "text": "Take your time. It’s only one forty-seven."},
+		"hatch_few": {"voice": "am_puck", "text": "Not many notes. That’s the whole secret, right there."},
+		"hatch_busy": {"voice": "am_puck", "text": "Somebody found the coffee!"},
+		"hatch_steady": {"voice": "am_puck", "text": "You could set a clock by that. We did."},
+		"hatch_around": {"voice": "am_puck", "text": "Oh, you went around the back. Meet you there."},
+		"hatch_same": {"voice": "am_puck", "text": "That’s my line! Say it again."},
+		"hatch_good_1": {"voice": "am_puck", "text": "Mm-hm. I’m keeping that one."},
+		"hatch_good_2": {"voice": "am_puck", "text": "All right, all right. How about this?"},
+		"hatch_break": {"voice": "am_puck", "text": "A break! Look at you, a break!"},
+		"hatch_daring": {"voice": "am_puck", "text": "Okay. Hold on to something."},
+		"hatch_jacket": {"voice": "am_puck", "text": "I can hear that jacket from here. If there’s gravy on it, it’s mine."},
+		"hatch_band": {"voice": "am_puck", "text": "Hear that? They’re leaning in."},
+		"hatch_bye": {"voice": "am_puck", "text": "Leave the shoes on. You never know."},
+		"phone_operator_1": {"voice": "bf_emma", "effect": "phone", "text": "Operator. I can connect you to the stage. The line’s open. It’s always open. Nobody’s picked up."},
+		"phone_operator_2": {"voice": "bf_emma", "effect": "phone", "text": "Operator. You again. I like a caller who comes back."},
+		"phone_time": {"voice": "bf_emma", "effect": "phone", "speed": 0.92, "text": "At the tone, the time will be one forty-seven. At the tone, the time will be one forty-seven. At the tone..."},
+		"phone_sal_1": {"voice": "am_adam", "effect": "phone", "text": "Bar. You’re calling from the band room? You don’t need a nickel, you need legs."},
+		"phone_sal_2": {"voice": "am_adam", "effect": "phone", "text": "Bar. It’s poured. It’s been poured. Come and get it."},
+		"phone_tibbs_1": {"voice": "af_sarah", "effect": "phone", "text": "Kitchen. If this is Hatch, the answer is no. If it isn’t, come eat."},
+		"phone_tibbs_2": {"voice": "af_sarah", "effect": "phone", "text": "Kitchen. Did somebody stir my beans? Then somebody hang up and stir my beans."},
+		"phone_landlady_1": {"voice": "bf_isabella", "effect": "phone", "text": "Teddy? He left for work. He said he’d be ten minutes."},
+		"phone_landlady_2": {"voice": "bf_isabella", "effect": "phone", "text": "He’s still on his way, dear. He’s always on his way."}
+	}
+}
