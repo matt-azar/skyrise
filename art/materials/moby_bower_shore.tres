@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/moby/bower_shore.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/moby_sand/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/moby_sand/normal.jpg" id="3"]
+
+[resource]
+resource_name = "moby_bower_shore"
+shader = ExtResource("1")
+shader_parameter/sand = ExtResource("2")
+shader_parameter/relief = ExtResource("3")

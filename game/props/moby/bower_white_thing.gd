@@ -203,14 +203,12 @@ func _flowers() -> void:
 func _stones() -> void:
 	remember()
 	_mesh("stand", _paint("marble_basin", {"gloss": 0.8}))
-	_mesh("bowl", null, Vector3(-0.42 * 0.0, 0.95, 0))
+	_mesh("bowl", null, Vector3(0, 0.95, 0))
 	for i: int in 12: # Laid along the rail beside it, one for each such day
-		var stone := _mesh("pebble", null, Vector3(-0.62 - 0.052 * (i % 6), 0.905, 0.045 - 0.09 * (i / 6)))
+		var stone := _mesh("pebble", null, Vector3(-0.62 - 0.052 * (i % 6), 0.885, 0.045 - 0.09 * (i / 6)))
 		stone.hide()
 		_dish.append(stone)
-	box(Vector3(0.44, 0.03, 0.26), Vector3(-0.75, 0.88, 0), "#ffffff").material_override = _paint("foot", {"flat_color": 0.75})
-	for x: float in [-0.93, -0.57]:
-		box(Vector3(0.03, 0.87, 0.2), Vector3(x, 0.435, 0), "#ffffff").material_override = _paint("foot", {"flat_color": 0.75})
+	_mesh("table", null, Vector3(-0.75, 0, 0)).scale = Vector3(0.85, 1.47, 0.85)
 	handle("Mark a joyful day", Vector3(0.4, 0.25, 0.4), Vector3(0, 1.05, 0), func(_player: Player) -> void:
 		count += 1
 		_show_days()
@@ -255,7 +253,7 @@ func _globe() -> void:
 	hold.field_of_view = 40.0
 	hold.began.connect(func() -> void:
 		set_process(true)
-		Captions.say(self, "The White Hills, in New Hampshire: “that gigantic ghostliness over the soul at the bare mention of that name”.", 5.5))
+		Captions.say(self, "The White Mountains of New Hampshire, whence “comes that gigantic ghostliness over the soul at the bare mention of that name”", 5.5))
 	hold.pressed.connect(func(event: InputEvent) -> void:
 		if event.is_action_pressed(&"fire") and hold._armed:
 			storm())

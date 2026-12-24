@@ -27,7 +27,7 @@ func _ready() -> void:
 	var ring: Array[Vector3] = []
 	for i: int in 33:
 		ring.append(Vector3(cos(TAU * i / 32.0) * RING, 0.022 + 0.004 * sin(i * 2.6), sin(TAU * i / 32.0) * RING) * Vector3(1 + 0.02 * sin(i * 1.7), 1, 1 + 0.02 * cos(i * 2.3)))
-	cylinder(FIELD + 0.03, 0.02, Vector3(0, 0.01, 0), "#8a7350 r0.95") # Sand, raked smooth
+	cylinder(FIELD + 0.03, 0.02, Vector3(0, 0.01, 0), "moby_sand_loose") # Sand, raked smooth
 	tube(ring, 0.007, "#5f7f30 r0.7")
 	for i: int in COUNT:
 		_balls.append(ball(BONE if i else BONE * 1.35, Vector3.ZERO, "#ddd2b8 r0.35" if i else "#8a3a2a r0.35"))
@@ -135,6 +135,7 @@ func _roll(delta: float) -> void:
 func _show() -> void:
 	for i: int in COUNT:
 		var moved := Vector3(at[i].x, 0.02 + BONE * (1.0 if i else 1.35), at[i].y) - _balls[i].position
+		moved.y = 0.0
 		if moved.length() > 0.0005 and moved.length() < 0.2:
 			_balls[i].global_rotate(global_basis * Vector3(moved.z, 0, -moved.x).normalized(), moved.length() / BONE)
 		_balls[i].position = Vector3(at[i].x, 0.02 + BONE * (1.0 if i else 1.35), at[i].y)

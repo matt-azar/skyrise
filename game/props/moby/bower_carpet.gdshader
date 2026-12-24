@@ -17,5 +17,5 @@ void fragment() {
 	ALBEDO = color * 1.15;
 	ROUGHNESS = 0.9;
 	SPECULAR = 0.15;
-	EMISSION = color * (SUN_COLOR * sunlight(world, 0.0) * 1.5 + 0.05);
+	EMISSION = color * (SUN_COLOR * sunlight(world, 0.0) * 2.4 + 0.09);
 }

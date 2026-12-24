@@ -46,10 +46,10 @@ func _ready() -> void:
 	_cloth = _sheet(FOOT, HEAD)
 	_shuttle = MobyBower.add(self, "green/shuttle", MobyBower.timber(0.12))
 	_sword = MobyBower.add(self, "green/sword", MobyBower.timber(0.12))
-	# The last mat finished hangs over a bar behind, where visitors to the bower see it.
-	for x: float in [-0.8, 0.8]:
-		cylinder(0.025, 1.9, Vector3(x, 0.95, -0.62), "#5a4630 r0.8")
-	cylinder(0.022, 1.8, Vector3(0, 1.86, -0.62), "#6a5238 r0.8").rotation.z = PI / 2.0
+	# The last mat finished hangs over a bar beside it.
+	for x: float in [-2.42, -1.12]:
+		cylinder(0.025, 1.9, Vector3(x, 0.95, -0.42), "#5a4630 r0.8")
+	cylinder(0.022, 1.5, Vector3(-1.77, 1.86, -0.42), "#6a5238 r0.8").rotation.z = PI / 2.0
 	for i: int in 5:
 		var roll := cylinder(0.055, 1.0, Vector3(1.12 + 0.12 * (i % 3) + (0.06 if i > 2 else 0.0), 0.055 + (0.095 if i > 2 else 0.0), 0.0), "#%s r0.95" % YARNS[[1, 0, 2, 3, 1][i]].darkened(0.2).to_html(false))
 		roll.rotation.x = PI / 2.0
@@ -63,15 +63,15 @@ func _ready() -> void:
 		rows.append(_own_row(i))
 	for i: int in ROWS:
 		finished.append(_own_row(i))
-	_hung = _sheet(Vector3(0, 0.72, -0.58), Vector3(0, 1.86, -0.60))
+	_hung = _sheet(Vector3(-1.77, 0.72, -0.38), Vector3(-1.77, 1.86, -0.40), 1.12)
 	_draw()
 	_rest()
 	MobyBower.every(self, ALONE, _alone)
 
 
-func _sheet(from: Vector3, to: Vector3) -> ShaderMaterial:
+func _sheet(from: Vector3, to: Vector3, width := WIDE) -> ShaderMaterial:
 	var quad := QuadMesh.new()
-	quad.size = Vector2(WIDE, from.distance_to(to))
+	quad.size = Vector2(width, from.distance_to(to))
 	var node := part(quad, (from + to) / 2.0)
 	node.rotation.x = -atan2(from.z - to.z, to.y - from.y)
 	var made := MobyBower.sunny("cloth", self, {"count": float(ROWS), "yarns": PackedColorArray(YARNS)})
@@ -91,7 +91,9 @@ static func _own_row(i: int) -> Array:
 	if t < 0.16:
 		half = lerpf(0.17, 0.035, smoothstep(0.02, 0.16, t))
 	else:
-		half = 0.035 + 0.125 * sin(PI * 0.5 * clampf((t - 0.16) / 0.5, 0.0, 1.0)) * (1.0 if t < 0.93 else 0.82)
+		half = 0.035 + 0.075 * smoothstep(0.16, 0.62, t) * (1.0 if t < 0.95 else 0.8)
+		if t > 0.56 and t < 0.66: # The fins
+			half += 0.055 * (1.0 - absf(t - 0.58) / 0.08)
 	var at := 0.40 + 0.20 * t - 0.05 * sin(t * PI)
 	return [1, 3, _chance(i), at - half, at + half]
 
@@ -167,7 +169,7 @@ func weave() -> void:
 		Captions.say(self, SAYINGS[_thrown], 5.0)
 	if rows.size() >= ROWS:
 		_cut_off()
-		Captions.say(self, "The mat is done. It hangs behind the loom, and the warp is already strung for the next.", 5.0)
+		Captions.say(self, "The mat is done. It hangs beside the loom, and the warp is already strung for the next.", 5.0)
 		fact("moby_bower_mat")
 	_describe()
 	if not _station.in_use():

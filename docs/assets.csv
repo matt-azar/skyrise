@@ -1799,3 +1799,62 @@ art/models/treasure_chest/,treasure_chest,https://polyhaven.com/a/treasure_chest
 art/models/jug_01/,jug_01,https://polyhaven.com/a/jug_01,Kuutti Siitonen,CC0
 art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
 data/moby_dick/book.json,"Moby-Dick; or, The Whale, complete, converted by tools/moby/book.py",https://www.gutenberg.org/ebooks/2701,Herman Melville,Public domain (published 1851)
+art/sounds/loop_moby_bower_armada.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_bower_hum.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_bower_lap.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_bower_scratch.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moby_bower_white.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_answer.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_blow.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_brush.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_click.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_cut.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_dip.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_globe.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_halyard.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_hooves.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_hum.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_jaw.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_knock.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_ladder.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_lamp.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_leaves.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_marble.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_milk.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_music_1.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_music_2.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_pat.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_pebble.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_rattle.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_rise.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_robe.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_rod.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_salt.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_scrape.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_shuttle.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_snort.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_spout.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_sword.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_tap.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_veil.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_voices.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_whisper.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_wind.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_wing.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_yardsticks.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moby_bower_yarn.ogg,Made by tools/audio/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/annals.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/armada.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/band.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/carpet.jpg,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/dapple.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/roof.jpg,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/shadows.png,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/textures/moby_bower/thicket.jpg,Drawn by tools/assets/moby_bower.py,Made for Skyrise,Skyrise,Own work
+art/materials/moby_bower_carpet.tres,Material,Made for Skyrise,Skyrise,Own work
+art/materials/moby_bower_shore.tres,Material,Made for Skyrise,Skyrise,Own work
+game/props/moby/bower_skeleton.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
+game/props/moby/bower_green.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
+game/props/moby/bower_whales.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
+game/props/moby/bower_white.glb,Made by tools/assets/moby_bower_models.py,Made for Skyrise,Skyrise,Own work
+art/voices/moby_bower/,"Priests and the voice in the spine, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work

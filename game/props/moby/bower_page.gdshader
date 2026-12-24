@@ -18,7 +18,7 @@ void vertex() {
 void fragment() {
 	float ink = 1.0 - texture(words, UV).r;
 	float square = abs(dot(normalize(facing), normalize(CAMERA_POSITION_WORLD - at)));
-	float seen = mix(0.62, smoothstep(0.82, 0.52, square), slant);
-	vec3 color = vec3(0.83) * (1.0 - ink * (0.012 + 0.75 * seen));
+	float seen = mix(0.95, smoothstep(0.82, 0.52, square), slant);
+	vec3 color = vec3(0.83) * (1.0 - ink * (0.012 + 0.90 * seen));
 	ALBEDO = white(color, normalize(facing), at);
 }

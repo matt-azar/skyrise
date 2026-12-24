@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e2a0487d3d74a8ec31c9731c33b534d0 as d832ff24ddf18b45982538681f21eb78
+
+[ext_resource type="Script" path="res://game/props/moby/bower_armada.gd" id="ext_1"]
+
+[node name="MobyBowerArmada" type="StaticBody3D" unique_id=871570736]
+script = ExtResource("ext_1")

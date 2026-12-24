@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 1e2c0b1d56fc1f2761bd91ddfc09cabe as 4638e667bd872f3008aa81c90bd4efde
+
+[ext_resource type="Material" path="res://art/materials/moby_bower_carpet.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(258, 163)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(15.74, 0.012, 9.66)
+
+[node name="MobyBowerCarpet" type="StaticBody3D" unique_id=929876937]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")

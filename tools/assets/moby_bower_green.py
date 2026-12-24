@@ -9,7 +9,7 @@ import moby_bower_models as whale
 from moby_bower_kit import *
 
 rng = np.random.default_rng(102)
-WEST, EAST, NORTH, SOUTH, HIGH = -7.86, 7.86, -3.46, 6.24, 5.5 # The walls' faces from the skeleton
+WEST, EAST, NORTH, SOUTH, HIGH = -7.86, 7.86, -3.42, 6.24, 5.5 # The walls' faces from the skeleton
 GREENS = [tint(c) for c in ("#3f6a22", "#58852c", "#2f5a2a", "#6f9a38", "#456f1f")]
 FLOWERS = [tint(c) for c in ("#c4492f", "#d98a2e", "#8a3f7a", "#c96a78")]
 STEM = tint("#4a4a22")
@@ -380,5 +380,7 @@ def make():
     trunks, fronds = palms()
     skin_, hand = arm()
     shuttle, sword, stick = tools()
-    write(whale.OUT / "bower_green.glb", {"vines": on_bones(), "trunks": trunks, "fronds": fronds, "ferns": ferns(), "creepers": wall_hangings(), "walls": walls, "sky": sky, "ground": ground,
-                                          "canoe": canoe(), "loom": loom(), "shuttle": shuttle, "sword": sword, "rod": stick, "clump": clump(), "arm": skin_, "hand": hand}, {"walls", "sky", "ground", "arm"})
+    parts = {"vines": on_bones(), "trunks": trunks, "fronds": fronds, "ferns": ferns(), "creepers": wall_hangings()}
+    for name, (p, *rest) in parts.items(): # No leaf goes through a wall into the next room.
+        parts[name] = (np.clip(p, (WEST - 0.03, -1, NORTH + 0.005), (EAST + 0.03, HIGH, SOUTH + 0.03)), *rest)
+    write(whale.OUT / "bower_green.glb", {**parts, "walls": walls, "sky": sky, "canoe": canoe(), "loom": loom(), "shuttle": shuttle, "sword": sword, "rod": stick, "clump": clump(), "arm": skin_, "hand": hand}, {"walls", "sky", "arm"})

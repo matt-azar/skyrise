@@ -48,12 +48,17 @@ func _ready() -> void:
 	for i: int in RINGS:
 		rings.append(Vector4(0, 0, 99, 0))
 	MobyBower.add(self, "whales/rim", MobyBower.timber(0.03))
+	lathe([Vector2(3.38, 0.02), Vector2(3.38, 0.42), Vector2(3.08, 0.42), Vector2(3.08, 0.02)], Vector3.ZERO, "#0d0b08 r0.9") # So that no light shows between the staves.
 	var words := StandardMaterial3D.new()
 	words.albedo_texture = MobyBower.picture("band.png")
 	words.roughness = 0.8
+	words.uv1_scale = Vector3(-1, 1, 1)
+	words.emission_enabled = true
+	words.emission_texture = words.albedo_texture
+	words.emission_energy_multiplier = 0.35
 	words.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	MobyBower.add(self, "whales/band", words)
-	var bowl := lathe([Vector2(0, 0.02), Vector2(3.36, 0.02), Vector2(3.36, 0.47)], Vector3.ZERO, "#041012")
+	var bowl := lathe([Vector2(0, 0.02), Vector2(3.07, 0.02), Vector2(3.07, 0.46)], Vector3.ZERO, "#041012")
 	bowl.material_override = _wet("deep")
 	# The bowl is seen from inside.
 	bowl.mesh = _inside_out(bowl.mesh)
@@ -113,7 +118,7 @@ func _make_hand() -> void:
 	_hand = pivot(hand)
 	var skin := MobyBower.add(self, "green/hand", MobyBower.timber(0.10), Vector3(-0.72, 0, 0), _hand)
 	skin.scale = Vector3.ONE * 0.66
-	var cuff := lathe([Vector2(0.030, 0), Vector2(0.044, 0.0), Vector2(0.046, 0.05), Vector2(0.052, 0.06), Vector2(0.060, 0.45)], Vector3(-0.10, 0, 0), "#2c3440 r0.95", _hand)
+	var cuff := lathe([Vector2(0.030, 0), Vector2(0.044, 0.0), Vector2(0.046, 0.05), Vector2(0.052, 0.06), Vector2(0.058, 0.34)], Vector3(-0.10, 0, 0), "#2c3440 r0.95", _hand)
 	cuff.rotation.z = PI / 2.0
 	_hand.hide()
 	_pole = pivot(hand)
@@ -205,7 +210,7 @@ func _place(delta: float) -> void:
 	hand = hand.lerp(goal, 1.0 - exp(-8.0 * delta))
 	_speed = lerpf(_speed, (hand - before).length() / maxf(delta, 0.001), 1.0 - exp(-10.0 * delta))
 	var facing := Basis(-_side, Vector3.UP, right * -1.0).orthonormalized()
-	_hand.transform = Transform3D(facing * Basis(Vector3.BACK, -0.28), hand + Vector3(0, 0.02, 0))
+	_hand.transform = Transform3D(Basis(Vector3.UP, 0.6) * facing * Basis(Vector3.BACK, -0.28), hand + Vector3(0, 0.02, 0))
 	_pole.transform = Transform3D(Basis.looking_at((-_side + Vector3(0, -0.42, 0)).normalized(), Vector3.UP), hand)
 
 
@@ -345,7 +350,7 @@ func _place_at_edge() -> Transform3D:
 	var calf := visitor.is_calf
 	var up := 0.20 if calf else 0.42
 	var ahead := (_side + Vector3(0, up, 0)).normalized()
-	var roll := visitor.showing * (0.72 if calf else 0.62) + 0.05 * sin(_clock * 0.9)
+	var roll := visitor.showing * (1.15 if calf else 0.95) + 0.05 * sin(_clock * 0.9)
 	var facing := Basis.looking_at(ahead, Vector3.UP) * Basis(Vector3.BACK, roll)
 	var right := Vector3.UP.cross(_side)
 	var nose := _side * (2.62 if calf else 2.60) + right * (_goal.x * (0.7 if calf else 0.2))

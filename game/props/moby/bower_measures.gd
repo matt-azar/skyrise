@@ -98,7 +98,7 @@ func _object() -> void:
 
 
 func capture() -> Dictionary:
-	return {"found": found}
+	return {"found": found.duplicate()}
 
 
 func restore(state: Dictionary) -> void:

@@ -1,0 +1,56 @@
+{
+  "notebook": {
+    "name": "the notebook", "style": "letter", "size": [0.17, 0.225],
+    "pages": [
+      [{"gap": 120}, {"title": "THE BONES AT TRANQUE", "center": true, "points": 52}, {"gap": 20}, {"line": true}, {"gap": 20}, {"text": "To be measured with a green rod, cut on the spot, and copied on the arm.", "center": true}, {"gap": 40}, {"small": "Paper arms are provided for visitors who mean to go home.", "center": true}],
+      [{"title": "ADMEASUREMENTS", "center": true, "points": 44}],
+      [{"gap": 60}, {"hand": "This page is wanted for a poem I am composing.", "points": 54}, {"gap": 520}, {"hand": "Not yet.", "points": 42}]
+    ]
+  },
+  "prices": {
+    "name": "the price list", "style": "letter", "size": [0.30, 0.40], "paper": "d8caa6",
+    "pages": [[
+      {"title": "THE WHALE", "center": true, "points": 72}, {"small": "after the plan of Sir Clifford Constable, of Burton Constable, Yorkshire", "center": true}, {"line": true}, {"gap": 14},
+      {"text": "A peep at the whispering gallery in the spinal column", "center": true, "points": 34}, {"title": "2d.", "center": true, "points": 48},
+      {"text": "To hear the echo in the hollow of his cerebellum", "center": true, "points": 34}, {"title": "3d.", "center": true, "points": 48},
+      {"text": "The unrivalled view from his forehead", "center": true, "points": 34}, {"title": "6d.", "center": true, "points": 48}, {"line": true}, {"gap": 10},
+      {"hand": "All free here. He was not anybody’s to charge for.", "points": 48, "center": true}
+    ]]
+  },
+  "minutes": {
+    "name": "the minutes of the measuring", "style": "letter", "size": [0.19, 0.26], "paper": "dccfa8",
+    "pages": [[
+      {"title": "Minutes of the Measuring", "points": 48}, {"line": true},
+      {"text": "Moved, that he is seventy feet.", "points": 32}, {"text": "Moved, that he is ninety, and always has been.", "points": 32},
+      {"text": "The two yard-sticks were compared. One was found to be shorter. Neither side would say which.", "points": 32},
+      {"text": "Both were broken, in fairness.", "points": 32}, {"text": "A visitor was seen measuring while the chapel debated. He seemed very quick about it.", "points": 32},
+      {"text": "Carried, by all: that he is long.", "points": 32}, {"gap": 10}, {"small": "The children are asked once more to bring back the end of the tail."}
+    ]]
+  },
+  "lake": {
+    "name": "the card by the pool", "style": "letter", "size": [0.30, 0.38], "paper": "cfc9ae",
+    "pages": [[
+      {"title": "THE LAKE", "center": true, "points": 68}, {"small": "in the middle of the herd", "center": true}, {"line": true}, {"gap": 10},
+      {"text": "Kneel anywhere. Keep a hand still in the water and somebody small will come to it.", "points": 34},
+      {"text": "The long cords you may see far down belong to the newest ones. Tie nothing to anything.", "points": 34},
+      {"text": "They like humming. If you knock, they will knock back, and add one.", "points": 34},
+      {"text": "All irons have been put away for good. The lance is for backs that itch.", "points": 34}, {"gap": 8}, {"line": true},
+      {"small": "“Some of the subtlest secrets of the seas seemed divulged to us in this enchanted pond.”", "center": true}
+    ]]
+  },
+  "white_cards": {
+    "name": "the cards in the white room", "pages": [[]],
+    "cards": [
+      {"at": [-3.05, 0.8, -2.45], "yaw": 35, "points": 32, "text": "“invested him with housings more resplendent than gold and silver-beaters could have furnished him”"},
+      {"at": [0.55, 0.8, 1.5], "yaw": 15, "points": 40, "text": "“a midnight sea of milky whiteness”"},
+      {"at": [-1.5, 0.8, 0.5], "yaw": -75, "points": 38, "text": "“in which that white phantom sails in all imaginations”"},
+      {"at": [-0.15, 0.8, -3.65], "yaw": 0, "points": 38, "text": "“there is a higher horror in this whiteness of her woe”"},
+      {"at": [1.65, 0.8, -3.75], "yaw": 0, "points": 42, "text": "“such an eyeless statue in the soul”"},
+      {"at": [2.3, 0.8, -2.3], "yaw": -10, "points": 36, "text": "“this strong young colt, foaled in some peaceful valley of Vermont”"},
+      {"at": [4.3, 0.8, -1.35], "yaw": -70, "points": 38, "text": "“if you but shake a fresh buffalo robe behind him”"},
+      {"at": [-4.5, 0.8, 3.3], "yaw": 150, "points": 42, "text": "“as in marbles, japonicas, and pearls”"},
+      {"at": [0.0, 0.8, 3.95], "yaw": 180, "points": 38, "text": "“among the Romans a white stone marked a joyful day”"},
+      {"at": [-4.45, 0.8, -3.75], "yaw": 25, "points": 40, "text": "“a white flag hung out from a craven soul”"}
+    ]
+  }
+}

@@ -52,8 +52,8 @@ func _ready() -> void:
 	var face := part(open, Vector3(0, 0.0295, 0), _book)
 	var values := {"words": _sheet.get_texture(), "slant": 1.0}
 	face.material_override = _room.paint("book", values, "page") if _room != null else MobyBower.paint("page", values)
-	_station = station("Read the white book", "[W] [S]  Tilt the book      [A] [D]  Turn pages", Vector3(0.6, 0.3, 0.45), Vector3(0, 1.12, 0.02), Vector3(0, 1.46, 0.50), Vector3(0, 1.10, 0.01))
-	_station.field_of_view = 48.0
+	_station = station("Read the white book", "[W] [S]  Tilt the book      [A] [D]  Turn pages", Vector3(0.6, 0.3, 0.45), Vector3(0, 1.12, 0.02), Vector3(0, 1.39, 0.37), Vector3(0, 1.10, 0.01))
+	_station.field_of_view = 44.0
 	_station.began.connect(func() -> void: _goal = _tilt)
 	_station.finished.connect(func() -> void: _goal = REST)
 	_station.pressed.connect(_on_pressed)

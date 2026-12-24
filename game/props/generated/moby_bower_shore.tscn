@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from bbd7d89b8aae3be385fe497a0813d12e as 2c1360231c3116ef3037527a4e36feb6
+
+[ext_resource type="Material" path="res://art/materials/moby_bower_shore.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(281, 166)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(11.74, 0.012, 16)
+
+[node name="MobyBowerShore" type="StaticBody3D" unique_id=1674282731]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")

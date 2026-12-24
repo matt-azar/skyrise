@@ -21,7 +21,7 @@ var _look := Vector2.ZERO
 func _ready() -> void:
 	_voice = Voice.add_to(self, HEAD, -6.0)
 	_voice.earshot = 16.0
-	handle("Whisper into the spine", Vector3(0.3, 0.45, 0.4), TAIL + Vector3(0.2, 0.0, 0.0), _whisper)
+	handle("Whisper into the spine", Vector3(0.3, 0.45, 0.62), TAIL, _whisper)
 	handle("Knock on the back of the skull", Vector3(0.35, 0.6, 0.7), HEAD + Vector3(-0.1, -0.45, 0), _knock)
 	# A ladder against the skull, and the view from the top of it
 	for x: float in [-0.19, 0.19]:

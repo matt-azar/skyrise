@@ -38,7 +38,7 @@ void fragment() {
 	float light = 0.34 + 0.66 * clamp(up.y * 0.55 + 0.45, 0.0, 1.0);
 	float depth = max(top - at.y, 0.0);
 	light += net(at.xz * 1.3 + at.y * 0.3, TIME) * clamp(up.y, 0.0, 1.0) * 1.1 * exp(-depth * 0.22) * step(0.02, depth);
-	vec3 color = COLOR.rgb * light * 1.45 * lit;
+	vec3 color = COLOR.rgb * light * 0.55 * lit;
 	float rim = pow(1.0 - clamp(dot(up, back), 0.0, 1.0), 3.0);
 	color += vec3(0.05, 0.11, 0.11) * rim * exp(-depth * 0.2);
 	vec3 half_way = normalize(back + normalize(vec3(0.25, 1.0, 0.2)));

@@ -30,7 +30,7 @@ void fragment() {
 	float high = UV.y / 5.5;
 	vec3 color = mix(vec3(0.004, 0.018, 0.022), vec3(0.020, 0.085, 0.090), smoothstep(0.05, 0.75, high));
 	color *= 1.0 - 0.75 * smoothstep(0.72, 1.0, high); // The top is lost in the dark.
-	color += vec3(0.012, 0.040, 0.040) * net(vec2(UV.x * 0.55, UV.y * 0.9), TIME) * (1.0 - high);
+	color += vec3(0.012, 0.040, 0.040) * net(vec2((at.x + at.z) * 0.55, UV.y * 0.9), TIME) * (1.0 - high);
 	float far = pod(UV, 5.0, 0.55, 1.9, 4.5);
 	float mid = pod(UV + vec2(3.0, 0.0), 4.0, 0.8, 1.0, 4.2);
 	float near = pod(UV + vec2(11.0, 0.0), 3.0, 1.15, 0.1, 4.0);

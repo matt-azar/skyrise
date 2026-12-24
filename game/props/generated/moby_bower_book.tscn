@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from fc374d65a0ba04b73a0a8c7246233d8c as 970216ec4be90b54046274e6e7d9f34d
+
+[ext_resource type="Script" path="res://game/props/moby/bower_book.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 1.02, 0.42)
+
+[node name="MobyBowerBook" type="StaticBody3D" unique_id=831035669]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+shape = SubResource("box_1")

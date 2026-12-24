@@ -1,0 +1,33 @@
+[gd_scene format=3]
+; built from 2ca8f1730d9e814cf4243af9fcc43541 as 46f82aa2046629a257c6c3f87ef70033
+
+[sub_resource type="StandardMaterial3D" id="paint_9ad90b03b4"]
+resource_name = "#4a3524 r0.75"
+albedo_color = Color(0.2901961, 0.20784314, 0.14117648, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 14)
+material = SubResource("paint_9ad90b03b4")
+add_uv2 = true
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.02
+radial_segments = 32
+rings = 0
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("paint_9ad90b03b4")
+add_uv2 = true
+size = Vector3(0.089999996, 0.03, 0.089999996)
+
+[node name="MobyBowerPost" type="StaticBody3D" unique_id=831538928]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.015, 0)
+mesh = SubResource("box_2")

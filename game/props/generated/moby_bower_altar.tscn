@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c57320cc58f314db84b7c2acf6d73199 as 3ad1b8762dfdfbaefff6b498760f3f58
+
+[ext_resource type="Script" path="res://game/props/moby/bower_altar.gd" id="ext_1"]
+
+[node name="MobyBowerAltar" type="StaticBody3D" unique_id=1653084798]
+script = ExtResource("ext_1")

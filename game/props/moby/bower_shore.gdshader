@@ -17,12 +17,12 @@ float net(vec2 p, float time) {
 }
 
 void fragment() {
-	vec3 color = texture(sand, at.xz * 0.35).rgb * vec3(0.62, 0.78, 0.82);
+	vec3 color = texture(sand, at.xz * 0.35).rgb * vec3(1.25, 1.5, 1.5);
 	ALBEDO = color;
 	NORMAL_MAP = texture(relief, at.xz * 0.35).rgb;
 	ROUGHNESS = 0.9;
 	SPECULAR = 0.2;
 	float away = length(at.xz - vec2(-14.0, -8.0));
-	float glow = exp(-max(away - 3.3, 0.0) * 0.42);
+	float glow = exp(-max(away - 3.3, 0.0) * 0.42) * smoothstep(3.42, 3.7, away);
 	EMISSION = color * vec3(0.30, 0.75, 0.72) * (net(at.xz * 1.1, TIME) * 0.9 + 0.12) * glow;
 }

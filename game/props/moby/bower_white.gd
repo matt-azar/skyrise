@@ -22,16 +22,16 @@ const SHADES: Array[Array] = [
 	[Vector3(-3.7, 0, -1.75), Vector2(1.7, 1.7), -0.5, 0], # The saddle's is a horse
 	[Vector3(0.2, 0, 2.45), Vector2(2.4, 2.4), 0.35, 1], # The bird's is a ship
 	[Vector3(-0.65, 0, -2.75), Vector2(1.5, 2.6), 0.3, 2], # The veil's is a tall pale man
-	[Vector3(-4.35, 0, 1.0), Vector2(1.2, 1.3), -0.4, 3], # The flowers' are flukes
+	[Vector3(-4.2, 0, 2.95), Vector2(1.2, 1.3), 0.5, 3], # The flowers' are flukes
 	[Vector3(4.35, 0, -1.9), Vector2(1.9, 2.1), 0.9, 4], # The robe's stands up
 	[Vector3(2.65, 0, -2.1), Vector2(1.7, 1.7), 0.5, 5], # The colt's has gone already
-	[Vector3(4.35, 0, 2.55), Vector2(1.0, 1.2), -0.7, 6], # The easel's is a hand
+	[Vector3(3.5, 0, 3.35), Vector2(1.0, 1.2), -1.2, 6], # The easel's is a hand
 	[Vector3(1.95, 0, -3.45), Vector2(1.8, 1.8), 0.2, 7], # The bust's
 ]
 ## Where the one black thing has been seen: place, size, and how it lies.
 const HAUNTS: Array[Array] = [
 	["sea", Vector3(0, 0.56, 0), 1.0], ["globe", Vector3(4.75, 0.695, 0.72), 0.33], ["stones", Vector3(-0.42, 1.045, 4.22), 0.6],
-	["flowers", Vector3(-5.05, 1.42, 1.32), 0.42], ["saddle", Vector3(-3.8, 1.205, -2.92), 1.0],
+	["flowers", Vector3(-4.93, 1.42, 3.92), 0.42], ["saddle", Vector3(-3.8, 1.205, -2.92), 1.0],
 ]
 
 var blank := 0.0
@@ -69,6 +69,7 @@ func _ready() -> void:
 	_make_shades()
 	_make_track()
 	_make_cards()
+	MobyBower.add(self, "white/stand", paint("marble_basin", {"gloss": 0.8}), Vector3(2.15, 0, -4.15))
 	_bust = pivot(Vector3(2.15, 0.96, -4.15))
 	var head := (load("res://art/models/marble_bust_01/marble_bust_01.gltf") as PackedScene).instantiate() as Node3D
 	head.scale = Vector3.ONE * 1.15
@@ -219,7 +220,6 @@ func _make_cards() -> void:
 		var half := Vector2(0.15, 0.075)
 		for q: Vector2 in [Vector2(0, 1), Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 0), Vector2(1, 1)]:
 			tool.set_normal(turn * Vector3.BACK)
-			tool.set_uv(low.lerp(high, q.x) * Vector2(1, 0) + low.lerp(high, q.y) * Vector2(0, 1))
 			tool.set_uv(Vector2(lerpf(low.x, high.x, q.x), lerpf(low.y, high.y, q.y)))
 			tool.add_vertex(at + turn * Vector3((q.x * 2.0 - 1.0) * half.x, (1.0 - q.y) * 2.0 * half.y, 0))
 		if at.y < 0.9 and not bool(all[i].get("lies", false)): # Its little foot
