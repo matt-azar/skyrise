@@ -23,7 +23,7 @@ func _ready() -> void:
 	var case := lathe([Vector2(0.0, 0.0), Vector2(RADIUS + 0.014, 0.0), Vector2(RADIUS + 0.02, 0.012), Vector2(RADIUS + 0.02, 0.036), Vector2(RADIUS + 0.014, 0.046),
 			Vector2(RADIUS + 0.003, 0.048), Vector2(RADIUS, 0.03)], Vector3.ZERO, "#45443f r0.4 m0.3")
 	case.rotation.x = PI / 2.0
-	part(LabPrintsMade.mesh("clock"), Vector3(0, 0, 0.031))
+	part(LabPrintsMade.disc("clock", RADIUS + 0.002), Vector3(0, 0, 0.031))
 	_hour = _hand(0.088, 0.013, 0.036)
 	_minute = _hand(0.135, 0.009, 0.039)
 	_second = _hand(0.145, 0.0022, 0.042)

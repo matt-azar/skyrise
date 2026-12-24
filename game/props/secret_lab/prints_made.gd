@@ -48,3 +48,33 @@ static func mesh(id: String, kind := "paper", scale := 1.0) -> ArrayMesh:
 	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	made.surface_set_material(0, paint(kind))
 	return made
+
+
+## The round middle of a piece, for a dial, which would show its corners as a square.
+static func disc(id: String, radius: float) -> ArrayMesh:
+	const SIDES := 40
+	var place: Dictionary = places()[id]
+	var sheet := Vector2(place.of[0], place.of[1])
+	var over := Vector2(place.at[2], place.at[3]) / sheet
+	var middle := Vector2(place.at[0], place.at[1]) / sheet + over / 2.0
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var places_on := PackedVector2Array()
+	var corners := PackedInt32Array()
+	for i: int in SIDES:
+		var way := Vector2.from_angle(TAU * i / SIDES) * radius
+		points.append(Vector3(way.x, -way.y, 0))
+		normals.append(Vector3.BACK)
+		places_on.append(middle + way / size_of(id) * over)
+		if i >= 2:
+			corners.append_array([0, i - 1, i])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = places_on
+	arrays[Mesh.ARRAY_INDEX] = corners
+	var made := ArrayMesh.new()
+	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	made.surface_set_material(0, paint())
+	return made

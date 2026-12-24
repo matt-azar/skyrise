@@ -16,7 +16,7 @@ func test_lab_prints_every_picture_is_known() -> void:
 
 
 func test_lab_prints_poster_can_be_read_closely() -> void:
-	var poster := await enter("PrintsSilence") as LabPrintsPoster
+	var poster := await enter("PrintsFinger") as LabPrintsPoster
 	await stand(poster, Vector3(0, -1.55, 1.2))
 	await use(poster._look, "the poster")
 	check(poster._look.in_use(), "looking closely does not hold the camera")
@@ -53,7 +53,7 @@ func test_lab_prints_poster_hides_a_note() -> void:
 
 
 func test_lab_prints_clocks_stop_together() -> void:
-	var clock := await enter("PrintsClockOffice") as LabPrintsClock
+	var clock := await enter("PrintsClockPhysics") as LabPrintsClock
 	var other := await enter("PrintsClockHangar") as LabPrintsClock
 	var broken := await enter("PrintsClockColonel") as LabPrintsClock
 	check(absf(clock.time() - other.time()) < 2.0, "the clocks do not agree")
@@ -93,7 +93,7 @@ func test_lab_prints_notices_can_be_moved() -> void:
 
 
 func test_lab_prints_calendar_runs_out() -> void:
-	var calendar := await enter("PrintsCalendarOffice") as LabPrintsCalendar
+	var calendar := await enter("PrintsCalendarAirlock") as LabPrintsCalendar
 	equal(calendar.day, 16, "the day on top")
 	equal(calendar.weekday(), "Friday", "November 16, 1962")
 	await stand(calendar, Vector3(0, -1.55, 1.0))
@@ -111,7 +111,7 @@ func test_lab_prints_calendar_runs_out() -> void:
 
 
 func test_lab_prints_extinguisher_and_sign() -> void:
-	var bottle := await enter("PrintsExtinguisherEastPassage") as LabPrintsExtinguisher
+	var bottle := await enter("PrintsExtinguisherPhysics") as LabPrintsExtinguisher
 	await stand(bottle, Vector3(0, -1.15, 1.2))
 	await use(bottle._touch, "the extinguisher")
 	check(Hands.has(bottle, LabPrintsExtinguisher.ID) and not bottle._here.visible, "it is not in the player's hands")
