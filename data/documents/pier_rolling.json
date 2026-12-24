@@ -1,0 +1,53 @@
+{
+ "rules": {
+  "name": "the house rules",
+  "style": "plain",
+  "paper": "e6d8b4",
+  "ink": "3a2f28",
+  "accent": "8d3b2a",
+  "size": [
+   0.3,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "House Rules",
+     "center": true,
+     "points": 66
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Every game is free. Aim is extra."
+    },
+    {
+     "text": "2. The gulls started it."
+    },
+    {
+     "text": "3. Pistols are for clowns only."
+    },
+    {
+     "text": "4. Do not rock the Dredger."
+    },
+    {
+     "text": "5. Tickets never go out of date."
+    },
+    {
+     "text": "6. There is one bear."
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "L. Pruitt, Midway"
+    },
+    {
+     "hand": "Who keeps dusting him?  L.P.",
+     "points": 46
+    }
+   ]
+  ]
+ }
+}
