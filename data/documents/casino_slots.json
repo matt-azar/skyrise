@@ -1,0 +1,32 @@
+{
+  "how_to": {
+    "name": "card", "style": "deco", "size": [0.24, 0.3],
+    "pages": [[
+      { "title": "How to play", "center": true, "points": 62 }, { "line": true },
+      { "text": "Sit down at any machine. One coin, two or three. Pull the arm." }, { "gap": 6 },
+      { "text": "The table on the glass says what each line pays, and how much the machine gives back. Both are true." }, { "gap": 6 },
+      { "text": "The counter says how many pulls are left before the jackpot must come. It never lies and it never waits." }, { "gap": 6 },
+      { "small": "The Comet is a game of skill. You stop the reels.", "center": true }, { "small": "G. Marlowe, prop.", "center": true }
+    ]]
+  },
+  "mechanic": {
+    "name": "service log", "style": "typed", "size": [0.2, 0.27],
+    "pages": [[
+      { "title": "Machine log", "points": 46 }, { "line": true },
+      { "small": "No. 9. Reel two sticks on the turnip. Oiled." },
+      { "small": "No. 23. Pete's mustache fell off the glass. Glued." },
+      { "small": "No. 31. Pays honestly. Checked twice at the owner's request." },
+      { "small": "No. 16. Heard it run overnight. Nobody at it. Arm cold, seat warm." },
+      { "small": "No. 16. Took the back off. Nothing wrong with it. Somebody has polished the works." },
+      { "small": "No. 16. Left it alone." }, { "gap": 10 },
+      { "hand": "The plate on 16 stays. L.Q.", "points": 46 }
+    ]]
+  },
+  "ivy": {
+    "name": "note on a coin wrapper", "style": "note", "size": [0.15, 0.12],
+    "pages": [[
+      { "hand": "Walk before you sit. The low numbers are the ones that want to pay.", "points": 58 },
+      { "hand": "I'll match you, pull for pull.   I.", "points": 58 }
+    ]]
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "craps": {
+    "name": "guide to craps",
+    "style": "menu",
+    "size": [
+      0.3,
+      0.42
+    ],
+    "pages": [
+      [
+        {
+          "title": "Craps",
+          "center": true,
+          "points": 84
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Put a chip on the PASS LINE. Pick up the dice. Throw them at the far wall."
+        },
+        {
+          "text": "First roll, 7 or 11 wins. 2, 3 or 12 loses. Anything else is your point."
+        },
+        {
+          "text": "Throw until the point comes back and you win. If a 7 comes first, you don't."
+        },
+        {
+          "gap": 10
+        },
+        {
+          "text": "Once there is a point, put odds behind your line. It is the only bet in the house that is perfectly fair, so we don't mention it much."
+        },
+        {
+          "small": "Turn over for the rest of the cloth.",
+          "center": true
+        }
+      ],
+      [
+        {
+          "title": "The rest",
+          "points": 60
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Come",
+              "A pass line of its own, started late"
+            ],
+            [
+              "Don't pass",
+              "The same bet, from the other side"
+            ],
+            [
+              "Field",
+              "One roll. 5, 6, 7 and 8 lose"
+            ],
+            [
+              "Place",
+              "Your number before a 7"
+            ],
+            [
+              "Hardways",
+              "Doubles, before the easy way or a 7"
+            ],
+            [
+              "Center",
+              "One roll, long odds, short lives"
+            ]
+          ]
+        },
+        {
+          "gap": 8
+        },
+        {
+          "small": "Place bets and hardways are off until there is a point."
+        }
+      ]
+    ]
+  },
+  "strategy": {
+    "name": "basic strategy",
+    "style": "plain",
+    "size": [
+      0.14,
+      0.196
+    ],
+    "pages": [
+      [
+        {
+          "title": "Basic strategy",
+          "points": 52
+        },
+        {
+          "small": "Worked out by four men with adding machines. Lena checked it."
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "You hold",
+              "What to do"
+            ],
+            [
+              "8 or less",
+              "Hit"
+            ],
+            [
+              "9",
+              "Double on 3 to 6"
+            ],
+            [
+              "10, 11",
+              "Double, unless the dealer shows as much"
+            ],
+            [
+              "12 to 16",
+              "Stand on 2 to 6, hit on 7 and up"
+            ],
+            [
+              "17 and up",
+              "Stand"
+            ]
+          ]
+        },
+        {
+          "small": "12 is the exception: hit it on 2 and 3 too."
+        }
+      ],
+      [
+        {
+          "title": "Soft hands and pairs",
+          "points": 52
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "You hold",
+              "What to do"
+            ],
+            [
+              "Soft 17 or less",
+              "Hit"
+            ],
+            [
+              "Soft 18",
+              "Stand, but hit on 9, 10"
+            ],
+            [
+              "Soft 19, 20",
+              "Stand"
+            ],
+            [
+              "Aces, eights",
+              "Always split"
+            ],
+            [
+              "Fives, tens",
+              "Never split"
+            ],
+            [
+              "Other pairs",
+              "Split on 2 to 6"
+            ]
+          ]
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Insurance is a bet that somebody else is lucky. Decline it."
+        },
+        {
+          "small": "Keep this card. You may use it at the table."
+        }
+      ]
+    ]
+  },
+  "ledger": {
+    "name": "pit ledger",
+    "style": "typed",
+    "size": [
+      0.2,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "Players' ledger",
+          "points": 50
+        },
+        {
+          "small": "Pit, main floor. L. Quill"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Player",
+              "Game",
+              "Result"
+            ],
+            [
+              "Mr. Abbott",
+              "craps",
+              "-400"
+            ],
+            [
+              "The Hansens",
+              "roulette",
+              "-60"
+            ],
+            [
+              "Dr. Okafor",
+              "blackjack",
+              "+45"
+            ],
+            [
+              "Mr. Pickett",
+              "craps",
+              "-15"
+            ],
+            [
+              "Miss Vale",
+              "none",
+              "tips well"
+            ]
+          ]
+        },
+        {
+          "gap": 8
+        },
+        {
+          "small": "Hob, that is your lunch money. L.Q."
+        }
+      ],
+      [
+        {
+          "title": "The one night",
+          "points": 50
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Player",
+              "Table",
+              "Result"
+            ],
+            [
+              "Ivy",
+              "blackjack",
+              "+650"
+            ],
+            [
+              "Ivy",
+              "roulette",
+              "+1,400"
+            ],
+            [
+              "Ivy",
+              "craps",
+              "+975"
+            ],
+            [
+              "Ivy",
+              "all others",
+              "won"
+            ]
+          ]
+        },
+        {
+          "gap": 8
+        },
+        {
+          "text": "Asked for her surname. She said there was only the one of her."
+        },
+        {
+          "text": "Cashed nothing. Left every chip on the corner table but one, thanked each machine, and went up in the elevator."
+        }
+      ],
+      [
+        {
+          "title": "Since",
+          "points": 50
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Player",
+              "Table",
+              "Result"
+            ],
+            [
+              "Ivy",
+              "corner",
+              "held"
+            ],
+            [
+              "Ivy",
+              "corner",
+              "held"
+            ],
+            [
+              "Ivy",
+              "corner",
+              "+25"
+            ],
+            [
+              "Ivy",
+              "corner",
+              "+25"
+            ],
+            [
+              "Ivy",
+              "corner",
+              "+25"
+            ]
+          ]
+        },
+        {
+          "gap": 8
+        },
+        {
+          "text": "G.M. says to stop entering these. Entered."
+        }
+      ]
+    ]
+  },
+  "memo": {
+    "name": "memo from Mr. Marlowe",
+    "style": "letter",
+    "size": [
+      0.16,
+      0.21
+    ],
+    "pages": [
+      [
+        {
+          "title": "The Desert Comet",
+          "center": true,
+          "points": 52
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Lena,",
+          "points": 34
+        },
+        {
+          "text": "The machines never tire, never steal and never fall for a sad story. That leaves three things only you can do. Put them on the tape as well.",
+          "points": 34
+        },
+        {
+          "text": "Read everything twice. If you run out of script, keep talking. The tape is cheap.",
+          "points": 34
+        },
+        {
+          "hand": "Gus",
+          "points": 60
+        },
+        {
+          "small": "P.S. The ivory dice in the drawer are evidence. Do not play with them."
+        }
+      ]
+    ]
+  },
+  "kept": {
+    "name": "card",
+    "style": "deco",
+    "size": [
+      0.16,
+      0.1
+    ],
+    "pages": [
+      [
+        {
+          "gap": 10
+        },
+        {
+          "title": "Kept for Ivy",
+          "center": true,
+          "points": 88
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "The house remembers.",
+          "center": true,
+          "points": 42
+        }
+      ]
+    ]
+  },
+  "limits": {
+    "name": "house rules",
+    "style": "menu",
+    "size": [
+      0.3,
+      0.38
+    ],
+    "pages": [
+      [
+        {
+          "title": "On this floor",
+          "center": true,
+          "points": 72
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "There are no clocks, because nobody here is late."
+        },
+        {
+          "text": "There are no windows, because it is always about nine in the evening."
+        },
+        {
+          "text": "Every table deals itself. Please don't help."
+        },
+        {
+          "text": "If you run short, sit down. Somebody will have signed for you."
+        },
+        {
+          "gap": 12
+        },
+        {
+          "small": "G. Marlowe, proprietor",
+          "center": true
+        }
+      ]
+    ]
+  }
+}

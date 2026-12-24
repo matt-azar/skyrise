@@ -1,0 +1,184 @@
+{
+ "lines": {
+  "welcome": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Good evening, and welcome to the Chapel of the Eleven Minutes. I'm the Reverend Bev Lark. I'm on tape, dear, but I mean every word."
+  },
+  "again": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Back so soon? Good. I never do get tired of this one."
+  },
+  "quick": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Good evening, dears. Bev Lark. We'll be brief, and we'll mean it."
+  },
+  "gather": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "We're here, somewhere between the elevator and the bar, to join two parties in matrimony. Which two is their own business."
+  },
+  "candle": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Would somebody light the candle? It's real. The flowers are whatever you picked."
+  },
+  "candle_done": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "There. Now it's a wedding."
+  },
+  "comet": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "A comet goes a long way out, and it's dark, and it's cold, and it comes back anyway. That's all I know about marriage."
+  },
+  "vows_short": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Do you each promise to be kind, to be on time, and to leave the last of the coffee?"
+  },
+  "vows_long": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Do you promise to stay when it's dull, to laugh when it isn't funny, and to hold the elevator, for as long as the lights are on?"
+  },
+  "vows_honest": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Nobody knows how this goes. Do you promise to find out together?"
+  },
+  "ask_left": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "You, on the left. If you do, say so."
+  },
+  "ask_right": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "And you, on the right. Take your time. I have plenty of tape."
+  },
+  "nudge": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "If the party is shy, or a hat, a friend may answer."
+  },
+  "rings": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "The rings, please. They're on the cushion."
+  },
+  "rings_done": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Lovely. A perfect fit, or near enough."
+  },
+  "pronounce": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Then by the power vested in me by the State of Nevada, and a very good correspondence course, I pronounce you married."
+  },
+  "kiss": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "You may kiss, shake hands, or stand near each other."
+  },
+  "bell": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Mind the rice. Now, somebody pull the bell. Everybody ought to pull it once."
+  },
+  "desk_hello": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "Front desk. How may I direct you?"
+  },
+  "desk_show": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "West, through the gold sign. Miss Vale goes on at midnight, whenever that is."
+  },
+  "desk_bar": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "East, through the blue one. Sit facing the glass."
+  },
+  "desk_chapel": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "How lovely. East to the bar, then north, past the stairs. Look for the heart."
+  },
+  "desk_suite": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "A round bed, a heart-shaped bath, and the only windows in the house. It's open. The last guest asked us to leave it that way."
+  },
+  "desk_time": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "We don't keep one, I'm afraid. Will there be anything else?"
+  },
+  "rs_hello": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "Room service. The kitchen never closed."
+  },
+  "rs_sandwich": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "One club sandwich, four corners. Watch for the bell."
+  },
+  "rs_shrimp": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "One shrimp cocktail. Forty-nine cents since nineteen sixty-two. Watch for the bell."
+  },
+  "rs_alaska": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "One baked Alaska. Please don't tilt it."
+  },
+  "rs_surprise": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "Surprise you. Yes. We've been hoping somebody would say that."
+  },
+  "rs_busy": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "It's on its way up. The dumbwaiter is honest, but it isn't fast."
+  }
+ }
+}

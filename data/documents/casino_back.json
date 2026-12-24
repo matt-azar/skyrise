@@ -1,0 +1,84 @@
+{
+  "ledger": {
+    "name": "the cage's ledger", "style": "typed", "size": [0.26, 0.34],
+    "pages": [
+      [
+        {"title": "Cage ledger", "points": 52}, {"small": "Kept by F. Toll. If it isn't in here it didn't happen."}, {"line": true},
+        {"text": "April 1. Opened the window at six. First customer cashed one chip, to see if we would. We did."},
+        {"text": "April 1, later. Mr. Marlowe asked how we stood. I said ahead. He said that wasn't what he asked, and looked at the ceiling."},
+        {"text": "April 2. Took down the clock in the cage. House rule. I keep listening for it."},
+        {"hand": "Balanced, first try."}
+      ],
+      [
+        {"title": "A lady, alone", "points": 52}, {"small": "I have written this one out in full."}, {"line": true},
+        {"text": "Name given: Ivy. Gray gloves. Bought in for 35, all of it in ones, and thanked me."},
+        {"columns": [["Blackjack", "up 140"], ["Craps", "up 910"], ["Roulette", "up 1,750"], ["Baccarat", "up 2,300"], ["Poker", "up 2,786"]]},
+        {"text": "Every table, one night. Lena watched all of it from above. There was nothing to see, she said, and it was the best thing she ever saw."}
+      ],
+      [
+        {"title": "Near morning", "points": 52}, {"line": true},
+        {"text": "She pushed the lot back under my bars. All but one chip, which she put in her glove."},
+        {"text": "I said, \"Miss, that's yours.\" She said, \"I know. Would you mind it for me?\""},
+        {"text": "I asked for how long. She said she had liked the chair."},
+        {"text": "Gave her a drawer of her own. Painted the leaf on myself."},
+        {"hand": "One chip out. Not an error. Do not correct."}
+      ]
+    ]
+  },
+  "memo": {
+    "name": "Toll's memo", "style": "note", "size": [0.17, 0.2],
+    "pages": [
+      [
+        {"hand": "If I'm late, open up without me.", "points": 56},
+        {"text": "Left 4 times, to what Ivy bought in with. It's in the ledger.", "points": 45},
+        {"text": "Right 3 times, to what the red bag weighs.", "points": 45},
+        {"text": "Left twice, to her drawer. Look for the leaf.", "points": 45},
+        {"hand": "Then the big wheel.  F.T.", "points": 50}
+      ]
+    ]
+  },
+  "plate": {
+    "name": "the plate by the vault", "style": "plaque", "size": [0.3, 0.3],
+    "pages": [
+      [
+        {"title": "To open", "center": true, "points": 62}, {"line": true},
+        {"text": "LEFT, until the first number has come up four times.", "points": 38},
+        {"text": "RIGHT, until the second has come up three times.", "points": 38},
+        {"text": "LEFT, until the third has come up twice.", "points": 38},
+        {"text": "Then the wheel.", "points": 38},
+        {"small": "Lost the numbers? Watch the window. Each brass ring has one notch.", "center": true}
+      ]
+    ]
+  },
+  "log": {
+    "name": "the watch log", "style": "typed", "size": [0.22, 0.29],
+    "pages": [
+      [
+        {"title": "Watch log", "points": 52}, {"small": "No hours, please. There aren't any. L.Q."}, {"line": true},
+        {"text": "Glass 3. Slots busy. Nobody at them, but busy."},
+        {"text": "Glass 4. Dice came back up the table by themselves. That's normal. Put it down anyway."},
+        {"text": "Glass 1. Rehearsal. Caught the Professor with blue fingers. He said it was ink. I said so did I."},
+        {"hand": "Coffee: no better."}
+      ],
+      [
+        {"text": "Glass 2. Toll counting. Toll counting again."},
+        {"text": "Glass 5. The empty chair at blackjack got dealt in. Hand stood on nineteen and won. House paid. Nobody took the chips."},
+        {"text": "Told Mr. Marlowe. He said, \"Good. She's ahead.\""},
+        {"line": true},
+        {"text": "New watchers: read the book of tricks, know the seven faces, then sit at glass 1 and call three."},
+        {"hand": "They never look up."}
+      ]
+    ]
+  },
+  "rules": {
+    "name": "the rules of the Eye", "style": "plain", "size": [0.3, 0.38],
+    "pages": [
+      [
+        {"title": "The Eye", "center": true, "points": 66}, {"line": true},
+        {"text": "1. Walk softly."}, {"text": "2. Watch the hands. If there are no hands, watch the chips."}, {"text": "3. Lucky is not a crime."},
+        {"text": "4. Be sure. Then be sure again. Then call it."}, {"text": "5. What you see up here you didn't."}, {"gap": 14},
+        {"small": "The glass goes one way. So do we.", "center": true}
+      ]
+    ]
+  }
+}

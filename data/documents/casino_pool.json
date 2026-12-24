@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "name": "drinks menu", "style": "deco", "size": [0.15, 0.24], "pages": [[
+      { "title": "The Porthole", "center": true, "points": 66 }, { "small": "Three parts and a mug. Blend, and don't argue.", "center": true }, { "line": true },
+      { "text": "Tail Wind", "points": 34 }, { "small": "White rum, pineapple, coconut cream. In a coconut." },
+      { "text": "Drowned Comet", "points": 34 }, { "small": "White rum, lime, blue curaçao. In a shell." },
+      { "text": "Marlowe's Regret", "points": 34 }, { "small": "Dark rum, lime, pineapple. In the grinning one." },
+      { "text": "The Usual", "points": 34 }, { "small": "Pineapple, coconut cream, lime. In a coconut. No rum. For Ivy, who was working." },
+      { "line": true }, { "small": "Make all four and the house will notice.", "center": true }
+    ]]
+  },
+  "contract": {
+    "name": "typed letter", "style": "typed", "pages": [[
+      { "title": "Desert Comet Hotel and Casino" }, { "small": "March 2, 1962" }, { "gap": 12 },
+      { "text": "Dear Mr. Toll," },
+      { "text": "You ask what the mermaid costs. The other houses pay four girls to hold their breath in shifts, and every winter all four have colds." },
+      { "text": "Marina has one key and no lungs. She needs winding on Sundays. She does five turns, and does them on the beat, provided somebody works the panel." },
+      { "text": "Put her under Equipment, not under Payroll. But leave her a locker. She looked at me when I said Equipment." },
+      { "gap": 10 }, { "hand": "G. Marlowe" }
+    ]]
+  },
+  "booth": {
+    "name": "coaster", "style": "note", "size": [0.12, 0.12], "pages": [[
+      { "hand": "It went down by the comet's heart. I saw it shine from here." },
+      { "hand": "I'd go, but I've just had my hair done." }, { "hand": "D." }
+    ]]
+  },
+  "cues": {
+    "name": "panel card", "style": "plain", "size": [0.3, 0.3], "pages": [[
+      { "title": "To run the mermaid", "center": true }, { "line": true },
+      { "text": "Pull any lever, any time. She likes it." },
+      { "text": "For the show: start the waltz. When a lamp lights, pull the lever under it before the lamp goes out." },
+      { "text": "Ten cues to a show." },
+      { "small": "If you miss one she will do it by herself. Do not take it personally." }
+    ]]
+  },
+  "rules": {
+    "name": "pool rules", "style": "plain", "size": [0.4, 0.56], "pages": [[
+      { "title": "Oasis Deck", "center": true }, { "line": true },
+      { "text": "No running." }, { "text": "No glass near the water." }, { "text": "No asking the time. We don't have it." },
+      { "text": "Diving from the board only, or from anywhere else if you must." },
+      { "text": "Red Dog on the raft: swimmers only. Lena won't deal to dry hands." },
+      { "line": true }, { "title": "The gold chip", "center": true, "points": 52 },
+      { "text": "There is one on the bottom. Bring it up and it's yours. We'll put down another." }, { "small": "G. Marlowe, Prop." }
+    ]]
+  },
+  "lounger": {
+    "name": "note under a glass", "style": "note", "size": [0.14, 0.14], "pages": [[
+      { "hand": "Whoever has the third lounger:" }, { "hand": "you left wet feet all the way here and none going back. How did you leave?" },
+      { "hand": "Not a complaint. Housekeeping would like to learn it." }
+    ]]
+  },
+  "scope": {
+    "name": "observing notes", "style": "letter", "size": [0.16, 0.22], "pages": [[
+      { "title": "For the telescope", "points": 48 },
+      { "text": "Six things worth holding still for:", "points": 30 },
+      { "text": "The comet, where it starts. Saturn, right and up. Jupiter, left and up. The Moon, right and down. A pair of stars, left and down.", "points": 30 },
+      { "text": "The sixth is straight above the comet. I haven't told Lena about that one. She'd want to know who is in the window.", "points": 30 },
+      { "hand": "Gus" }
+    ]]
+  }
+}

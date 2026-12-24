@@ -1,0 +1,26 @@
+[gd_scene format=3]
+; built from 532370bf3ce5d082a4aa6d5fc7118f74 as 725e3b3e309c41d6cd2d357ed622251f
+
+[ext_resource type="Script" path="res://game/props/casino/lounge_usual.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_6cc7641804"]
+resource_name = "#c8452f r0.8"
+albedo_color = Color(0.78431374, 0.27058825, 0.18431373, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 5)
+material = SubResource("paint_6cc7641804")
+add_uv2 = true
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.003
+radial_segments = 32
+rings = 0
+
+[node name="CasinoLoungeUsual" type="StaticBody3D" unique_id=578363653]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0015, 0)
+mesh = SubResource("box_1")

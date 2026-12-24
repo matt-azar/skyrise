@@ -1,0 +1,73 @@
+{
+  "histories": {
+    "name": "the histories", "style": "plain", "size": [0.56, 0.74], "paper": "e9dfc4", "ink": "2a2018", "accent": "8e2630",
+    "pages": [
+      [
+        { "title": "The Sign Yard", "center": true, "points": 66 }, { "line": true },
+        { "text": "Mr. Marlowe never threw a sign away. When a place closed, he sent a truck.", "points": 38 },
+        { "text": "Every one of these has a switch. Most of them still do something.", "points": 38 },
+        { "text": "Turn over for who they were.", "points": 38 }, { "gap": 14 },
+        { "hand": "Don't lean on them. They're already leaning.  H.P.", "points": 54 }
+      ],
+      [
+        { "title": "The Slipper, 1951" }, { "line": true },
+        { "text": "From the Glass Heel, a wedding shop with a bar in it, or the other way around." },
+        { "text": "The sparkles were added after the owner's own wedding, which was the same night." },
+        { "gap": 16 }, { "title": "The Rearing Horse, 1949" }, { "line": true },
+        { "text": "From the Bronco Room. He was meant to buck. The flasher only ever learned two steps, so he has been startled for years." }
+      ],
+      [
+        { "title": "The Tipsy Martini, 1955" }, { "line": true },
+        { "text": "From the Second Olive. There was no first one. People asked." },
+        { "gap": 16 }, { "title": "The Last Leg Motel, 1948" }, { "line": true },
+        { "text": "Twelve rooms and an ice machine. The NO went dark its first winter and was never mended, because a sign that says yes to everyone is worth more than the glass." }
+      ],
+      [
+        { "title": "The Duck in the Hat, 1953" }, { "line": true },
+        { "text": "From Drake's Dress Rentals. He tips it about forty thousand times a night." },
+        { "gap": 16 }, { "title": "Aladdin's Other Lamp, 1957" }, { "line": true },
+        { "text": "From a cocktail room that ran out of money before it ran out of smoke. The four curls are four separate tubes. Violet, blue, violet, blue." }
+      ],
+      [
+        { "title": "Miss Marjorie, 1952" }, { "line": true },
+        { "text": "From the Lido Pines, a motor court with the only high board for two hundred miles. Marjorie was real. She dove at eight, nine and ten, and kept the books." },
+        { "gap": 16 }, { "title": "The Launch Pad, 1958" }, { "line": true },
+        { "text": "Counted down from ten every night at closing. Nobody ever stayed on their stool for it." }
+      ],
+      [
+        { "title": "The First Sign, 1961" }, { "line": true },
+        { "text": "Ours. It stood on the highway nine miles out, before there was anything here to point at. The desert, a comet, and an arrow of light a hundred feet up the road." },
+        { "text": "It came in when the big one went up over the door. It hasn't been lit since." },
+        { "gap": 10 }, { "hand": "Four things wrong with it, last I looked. None of them serious. I just never got to it.  H.P.", "points": 54 }
+      ]
+    ]
+  },
+  "bending": {
+    "name": "Hob's rules", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "How to Bend", "points": 48 }, { "line": true },
+      { "text": "1. Hold it in the fire till it glows orange. Not red. Not yellow." },
+      { "text": "2. Out of the fire, onto the paper. You have about four seconds." },
+      { "text": "3. Bend it to the line. Blow, or it goes flat." },
+      { "text": "4. If it sets wrong, warm it again. Glass forgives. It's the only thing that does." },
+      { "text": "5. Weld both ends. Pump it empty. Fill it." },
+      { "text": "6. Now look at it." },
+      { "gap": 6 }, { "hand": "7. Hang it up. What else were you going to do with it.", "points": 46 }
+    ]]
+  },
+  "painter": {
+    "name": "note to the painter", "style": "note", "size": [0.15, 0.13],
+    "pages": [[ { "hand": "The panel on the easel has been sketched since spring. Any colors. Gus says the sky can be red if you mean it.", "points": 58 }, { "hand": "H.", "points": 58 } ]]
+  },
+  "old_sign": {
+    "name": "work order", "style": "typed", "size": [0.21, 0.28], "accent": "8e2630",
+    "pages": [[
+      { "title": "Work Order", "points": 48 }, { "small": "Highway sign, first. In the yard, dark." }, { "line": true },
+      { "text": "( )  Transformer. Dead. Good ones on this shelf." },
+      { "text": "( )  The O. Broken in the move. Bend one, or take the spare up there." },
+      { "text": "( )  Flasher. Somebody cleaned it and put the tabs back anyhow. It wants C, O, M, E, T, and then the star." },
+      { "text": "( )  No power to the star. There is a bird living on the reason. Ladder. Be civil." },
+      { "line": true }, { "hand": "Then throw the red switch, and stand back a little. You want to see all of it.", "points": 48 }
+    ]]
+  }
+}

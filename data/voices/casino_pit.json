@@ -1,0 +1,244 @@
+{
+  "lines": {
+    "two": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.05,
+      "text": "Aces. Craps two."
+    },
+    "three": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.05,
+      "text": "Ace-deuce. Craps three."
+    },
+    "four": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Four, easy four."
+    },
+    "five": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Five. No field, five."
+    },
+    "six": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Six, easy six."
+    },
+    "seven": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Seven! Winner on the front line."
+    },
+    "eight": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Eight, easy eight."
+    },
+    "nine": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Nine. Center field, nine."
+    },
+    "ten": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Ten, easy ten."
+    },
+    "eleven": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Yo, eleven!"
+    },
+    "twelve": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.05,
+      "text": "Boxcars. Craps twelve."
+    },
+    "hard4": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Four, the hard way."
+    },
+    "hard6": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hard six!"
+    },
+    "hard8": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hard eight!"
+    },
+    "hard10": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Ten, the hard way."
+    },
+    "mark": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "That's your point."
+    },
+    "made": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Winner! Pay the line."
+    },
+    "seven_out": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Seven out. Line away."
+    },
+    "floor": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Dice on the floor. No roll."
+    },
+    "dice_out": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Dice are out."
+    },
+    "loaded": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 0.95,
+      "text": "Those two are from my drawer, honey. I'll take them back now."
+    },
+    "bj_blackjack": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Blackjack. Nicely done."
+    },
+    "bj_insurance": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Insurance?"
+    },
+    "bj_dealer_bust": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Dealer's over. Pay the table."
+    },
+    "bj_bust": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Too many."
+    },
+    "bj_push": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Push."
+    },
+    "bj_shuffle": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Shuffling."
+    },
+    "bj_house": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Dealer has blackjack."
+    },
+    "ro_no_more": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "No more bets."
+    },
+    "ro_red": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Red."
+    },
+    "ro_black": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Black."
+    },
+    "ro_zero": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Zero."
+    },
+    "ro_double_zero": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Double zero."
+    },
+    "extra_1": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 0.92,
+      "text": "Evening, Ivy. Your seat's warm."
+    },
+    "extra_2": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 0.95,
+      "text": "I read that one forty times, and they still cut it."
+    },
+    "extra_3": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 0.9,
+      "text": "Ivy, honey, you only took the one. The rest is still here."
+    },
+    "extra_4": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 0.95,
+      "text": "Gus says nobody walks out of here that far ahead. She held the door for me."
+    },
+    "extra_5": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 0.92,
+      "text": "If you are hearing this, somebody turned the last switch. Hello. Stay as long as you like."
+    },
+    "ivy_kept": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 0.93,
+      "text": "That chair's kept, sweetheart. Keep it warm."
+    },
+    "comet": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 0.9,
+      "text": "There she is. Right on time."
+    }
+  }
+}

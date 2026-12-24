@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 90b4eda223c5ca4a7e4527839a951480 as e697a8a696880f060e5827ec7233c69c
+
+[ext_resource type="Script" path="res://game/props/casino/back_flip.gd" id="ext_1"]
+
+[node name="CasinoBackFlip" type="StaticBody3D" unique_id=425575661]
+script = ExtResource("ext_1")

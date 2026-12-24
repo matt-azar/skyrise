@@ -1,0 +1,24 @@
+[gd_scene format=4]
+; built from 1f3e1201efc0c63adafd3463fd36c027 as 237a78f62186dd7721d42abdecd81183
+
+[ext_resource type="Material" path="res://art/materials/casino_neon_dusk.tres" id="ext_1"]
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(214, 174)
+_surfaces = [{
+"aabb": AABB(-3.8999999, 0, -0.01, 7.7999997, 5.18, 0.02),
+"attribute_data": PackedByteArray("4WZ/P2G5Zz/hZn8/ZFI8O13LAT9huWc/XcsBP2RSPDtFafw+ZFI8O0Vp/D5huWc/Gh8ZO2RSPDsaHxk7YblnPwyxIj0aYXk/DLEiPXbodz+Uxgc/GmF5P5TGBz926Hc/nP0CPwnLfT+c/QI/rkN/P/5CrDwJy30//kKsPK5Dfz8+MkE/h35zP/5CrDyHfnM/PjJBP+MFcj/+Qqw84wVyP0VpPD/0m20/Gh8ZO/SbbT9FaTw/TyNsPxofGTtPI2w/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("mZl5wI/CpUAK1yM8mZl5QI/CpUAK1yM8mZl5wAAAAAAK1yM8mZl5QAAAAAAK1yM8mZl5QI/CpUAK1yO8mZl5wI/CpUAK1yO8mZl5QAAAAAAK1yO8mZl5wAAAAAAK1yO8mZl5QI/CpUAK1yM8mZl5QI/CpUAK1yO8mZl5QAAAAAAK1yM8mZl5QAAAAAAK1yO8mZl5wI/CpUAK1yO8mZl5wI/CpUAK1yM8mZl5wAAAAAAK1yO8mZl5wAAAAAAK1yM8mZl5QI/CpUAK1yM8mZl5wI/CpUAK1yM8mZl5QI/CpUAK1yO8mZl5wI/CpUAK1yO8mZl5wAAAAAAK1yM8mZl5QAAAAAAK1yM8mZl5wAAAAAAK1yO8mZl5QAAAAAAK1yO8/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="CasinoNeonDuskLane" type="StaticBody3D" unique_id=1302115928]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

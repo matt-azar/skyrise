@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 4c7fbe1d7b152f4461cfd153e2a15f14 as 304d26091acc6ca1238a78d14146c255
+
+[ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(15, 17)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.1, 0.006, 0.049999997)
+
+[node name="CasinoPokerFoulLine" type="StaticBody3D" unique_id=1133092752]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("box_1")

@@ -1,0 +1,255 @@
+{
+ "bev_letter": {
+  "name": "note from Bev",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "To whoever runs the tape",
+     "points": 44
+    },
+    {
+     "hand": "The reels want a drop of oil at Easter. Keep the candle dry and the rice drier.",
+     "points": 44
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "I have said the words 11,062 times and I meant them each time, so you needn't worry that the machine doesn't.",
+     "points": 44
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "If two of them only want to sit in a pew a while, that counts too.",
+     "points": 44
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Bev",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "chapel notice",
+  "style": "plain",
+  "size": [
+   0.3,
+   0.36
+  ],
+  "paper": "f4ecd6",
+  "accent": "c8452f",
+  "pages": [
+   [
+    {
+     "title": "To Be Married",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1.  Type a license at the counter. Any two names. Any two things."
+    },
+    {
+     "text": "2.  Pick rings, flowers, music and vows. Or don't. Bev will."
+    },
+    {
+     "text": "3.  Bring somebody. If there's nobody, bring something. The hats are always willing."
+    },
+    {
+     "text": "4.  Press the pink button."
+    },
+    {
+     "text": "5.  Ring the bell. That's the part that takes."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "No waiting. No blood test. No refunds, as there is no charge.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "foyer_card": {
+  "name": "table card",
+  "style": "menu",
+  "size": [
+   0.12,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "title": "Tonight",
+     "center": true,
+     "points": 80
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Showroom, west",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "Porthole bar, east",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "Chapel, east and north",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "The Apogee Suite, ahead",
+     "center": true,
+     "points": 46
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "There is no clock on this floor either. Please don't ask the bellhop.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "welcome": {
+  "name": "welcome letter",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Apogee Suite"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Apogee: the farthest point of an orbit. After it, everything is on its way back."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "The control panel works what can be worked. The bed turns once in a minute and a half. The bath holds two. Room service comes up the shaft."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "You have the only windows in the house. I argued against them. Guests lose track of the hour with a curtain, and find it again with a view."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "G. Marlowe"
+    }
+   ],
+   [
+    {
+     "title": "Guests of the suite"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "1962",
+       "The opening night party, all nineteen"
+      ],
+      [
+       "1962",
+       "A man with one very good hat"
+      ],
+      [
+       "1963",
+       "Mr. and Mrs. Encore"
+      ],
+      [
+       "1964",
+       "Miss Vale, resting"
+      ],
+      [
+       "1964",
+       "Nobody. The bed was slept in"
+      ],
+      [
+       "1971",
+       "Ivy, one night. Paid in one chip"
+      ],
+      [
+       "",
+       "Kept ready"
+      ]
+     ]
+    },
+    {
+     "gap": 14
+    },
+    {
+     "small": "Do not strike the last line.  L. Q."
+    }
+   ]
+  ]
+ },
+ "red_dog": {
+  "name": "table card",
+  "style": "menu",
+  "size": [
+   0.12,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "title": "Red Dog",
+     "center": true,
+     "points": 76
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Two cards. The third must fall between.",
+     "points": 42,
+     "center": true
+    },
+    {
+     "text": "Aces are high. Raise once, after you see the gap.",
+     "points": 42,
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "The narrower the gap, the better it pays. That is not a hint.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}
