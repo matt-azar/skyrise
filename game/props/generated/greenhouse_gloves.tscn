@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/garden_gloves_01/garden_gloves_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/greenhouse/tool.gd" id="ext_2"]
+
+[node name="GreenhouseGloves" type="StaticBody3D" unique_id=404366905]
+script = ExtResource("ext_2")
+
+[node name="GardenGloves010" parent="." unique_id=456626196 instance=ExtResource("ext_1")]
