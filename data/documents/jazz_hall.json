@@ -1,0 +1,63 @@
+{
+  "seating": {
+    "name": "seating plan", "style": "deco", "size": [0.26, 0.34],
+    "pages": [[
+      { "title": "TONIGHT", "center": true }, { "line": true },
+      { "columns": [["1", "Mr. Lull, counting"], ["2", "Party of two, or one"], ["3", "The hopeful one"], ["4", "S. Ellery, between sets"], ["5", "Miss Voss and guests"], ["6", "The same again"], ["7", "Reserved"], ["8", "B. Kane, camera"], ["9", "The laugh"], ["10", "Hatch's sticks"], ["11", "Mr. Vane"], ["12", "Nobody"]] },
+      { "gap": 8 }, { "small": "Banquettes are 9 to 12. Every table has a telephone. Please don't ring twelve.", "center": true }
+    ]]
+  },
+  "book": {
+    "name": "reservation book", "style": "letter", "size": [0.24, 0.3], "paper": "e6dabd",
+    "pages": [
+      [
+        { "title": "Saturday", "center": true }, { "line": true },
+        { "hand": "8:00  Voss, five, wants a banquette, wants THE banquette" },
+        { "hand": "9:30  Two gentlemen, one name between them" },
+        { "hand": "11:00  Anniversary. Which one, they disagree" },
+        { "hand": "1:47  Everybody. All at once. Then nobody", "color": "7a2a22" }
+      ],
+      [
+        { "title": "Tuesday", "center": true }, { "line": true },
+        { "hand": "Table 7, one. I. Never orders. Never pays. Leave the lamp on." }, { "gap": 10 },
+        { "hand": "Same next week." },
+        { "hand": "Same next week." },
+        { "hand": "Same next week, and she says thank you." }
+      ]
+    ]
+  },
+  "menu": {
+    "name": "supper card", "style": "deco", "size": [0.14, 0.23],
+    "pages": [
+      [
+        { "title": "THE LULL", "center": true }, { "small": "Supper until the band stops", "center": true }, { "line": true }, { "gap": 6 },
+        { "columns": [["Chicken and waffles", ".85"], ["Oysters, six", ".60"], ["Welsh rabbit", ".45"], ["Club sandwich", ".50"], ["Deviled eggs", ".25"], ["Celery and olives", ".20"], ["Lemon pie", ".20"], ["Coffee", ".10"]] },
+        { "gap": 8 }, { "small": "Mrs. Tibbs is cooking. Clean plates are noticed.", "center": true }
+      ],
+      [
+        { "title": "DRINKS", "center": true }, { "line": true }, { "gap": 6 },
+        { "text": "Ask Sal. He knows what you want. He knew when you came in.", "center": true }, { "gap": 20 },
+        { "title": "HOUSE RULES", "center": true, "points": 44 }, { "line": true },
+        { "text": "No requests in A." }, { "text": "Tap your glass, not the waiter." }, { "text": "Clap for the bass. Nobody claps for the bass." }
+      ]
+    ]
+  },
+  "dance_card": {
+    "name": "dance card", "style": "letter", "size": [0.1, 0.15], "paper": "e8dcc0",
+    "pages": [[
+      { "title": "Dances", "center": true, "points": 80 }, { "line": true },
+      { "hand": "1. Foxtrot: Teddy (late)" }, { "hand": "2. Lindy: Hatch" }, { "hand": "3. Slow: Smoke" }, { "hand": "4. Lindy: Hatch, again" }, { "hand": "5. Slow:", "color": "7a2a22" },
+      { "gap": 14 }, { "small": "The last line has been left for somebody.", "center": true }
+    ]]
+  },
+  "minutes": {
+    "name": "minutes of the circle", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "The Lull Reading Circle", "points": 44 }, { "line": true },
+      { "text": "Present: everyone. Apologies: the trombone." }, { "gap": 6 },
+      { "text": "Mr. Vane read a paper on hedges. It was agreed that it was about hedges." }, { "gap": 6 },
+      { "text": "Mr. Lull reported funds of $4.10 and asked who had the ten cents." }, { "gap": 6 },
+      { "text": "Any other business: none, officer." }
+    ]]
+  }
+}
