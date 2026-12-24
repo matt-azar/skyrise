@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "haunted_under_coal"
+albedo_color = Color(0.022, 0.022, 0.026, 1)
+metallic = 0.15
+metallic_specular = 0.75
+roughness = 0.34
