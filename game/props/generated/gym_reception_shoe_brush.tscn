@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 5544725216dcf3b60869e8306eb9e89a as 58432a09592408f1298f329424a0d7e4
 
 [ext_resource type="Script" path="res://game/props/gym/reception_shoe_brush.gd" id="ext_1"]
 

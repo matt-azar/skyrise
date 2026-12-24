@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b7ec29017e8a6282c045ac376aa5e537 as c2adb46cea98947023992844fb877667
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/pool_pump.gd" id="ext_2"]

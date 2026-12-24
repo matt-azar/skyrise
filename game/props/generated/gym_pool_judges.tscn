@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 30f969fa2e5e88e6d8b29951feb6bd65 as 97fb389eff99176514b72929424f7008
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/pool_judges.gd" id="ext_2"]

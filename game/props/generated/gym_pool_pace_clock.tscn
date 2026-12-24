@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ff0d5cb53caeadf6e09f056ac5e11123 as c1025576fe7d032d9d2043286270d727
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/pool_pace_clock.gd" id="ext_2"]

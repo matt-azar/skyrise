@@ -1,4 +1,0 @@
-art/textures/gym_baths/,"Waves, light on a pool floor, digits and a footprint drawn by tools/gym/baths_textures.py",Made for Skyrise,Skyrise,Own work
-art/sounds/gym_baths_*.ogg,Made by tools/audio/gym_baths.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_gym_baths_*.ogg,"Made by tools/audio/gym_baths.py; the tape's tune was written for Skyrise",Made for Skyrise,Skyrise,Own work
-art/voices/gym_baths/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work

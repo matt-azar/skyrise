@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 07df077178d2ac213f011d6a879200d6 as d68c6830dab3f4a5df54e22f3221a44a
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/gym_baths_cold.tres" id="ext_2"]

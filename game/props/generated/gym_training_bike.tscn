@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a96e0f1b202623f342b544d4a0c320e9 as 268b6333d3f8a8f3c02dfa412ed99e2c
 
 [ext_resource type="Script" path="res://game/props/gym/training_bike.gd" id="ext_1"]
 

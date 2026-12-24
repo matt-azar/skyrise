@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 8bc6119f277e8c293b329d5012600230 as 1fb7051a691f85295b69b2e80f8ccec1
 
 [ext_resource type="Script" path="res://game/props/gym/training_stopwatch.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 308ceebf9f357a30cf114a40a4cd7fc5 as d7e7462d7e1c7d237c77ea73719dc521
 
 [ext_resource type="Script" path="res://game/props/gym/training_treadmill.gd" id="ext_1"]
 

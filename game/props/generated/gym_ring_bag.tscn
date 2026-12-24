@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 604f5b11d9d2e4313c4022324ad1338b as a6ce3273dc2ffb34c02c5a71e449dd33
 
 [ext_resource type="Script" path="res://game/props/gym/ring_bag.gd" id="ext_1"]
 

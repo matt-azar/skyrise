@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from baf069d4ea3fd8610db9c27368448069 as d028881aa3332004510fe81ad8779bdf
 
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/ring_bowls.gd" id="ext_2"]

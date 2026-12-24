@@ -1,5 +1,0 @@
-art/textures/gym_pool/net.png,Net of light on the bottom of a pool worked out by tools/gym/pool_water.py,Made for Skyrise,Skyrise,Own work
-art/textures/gym_pool/waves.png,Slopes and height of a rippled surface worked out by tools/gym/pool_water.py,Made for Skyrise,Skyrise,Own work
-art/sounds/gym_pool_*.ogg,Pool sounds made by tools/audio/gym_pool.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_gym_pool_*.ogg,Pool and pump room sounds that repeat; made by tools/audio/gym_pool.py,Made for Skyrise,Skyrise,Own work
-art/voices/gym_pool/,Loudspeaker and megaphone lines spoken by the synthetic voice Kokoro-82M and recorded by tools/audio/voices.py,https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work

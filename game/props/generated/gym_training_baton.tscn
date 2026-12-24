@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 1864b1b9d29c139aba37b402ca98d063 as faf3dd12c2d17f9689c25a8fe767e80b
 
 [ext_resource type="Script" path="res://game/props/gym/training_baton.gd" id="ext_1"]
 

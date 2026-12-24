@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f8ace18c346efe18d4f09a7d72a3ffb5 as 8dfe6fa291112a37e76ef4ddc2bc075f
 
 [ext_resource type="Script" path="res://game/props/gym/graphics_late_runner.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 78bf8243d249a9e38ef0c1c454016c76 as ea8ea242115eac2177f040651463bbcc
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]

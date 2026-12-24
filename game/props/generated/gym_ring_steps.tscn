@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from f75e287ff768a755e86e3411910e4f73 as 2a931b1302c34f4506b767bc45ed7927
 
 [ext_resource type="Script" path="res://game/props/gym/ring_steps.gd" id="ext_1"]
 

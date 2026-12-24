@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 931bf0106bff648449d9019f188dd3f0 as 0789c14872bc9ecca4e37ee8776029ff
 
 [ext_resource type="Script" path="res://game/props/gym/training_radio.gd" id="ext_1"]
 

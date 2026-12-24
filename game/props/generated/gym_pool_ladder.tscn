@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e8d98f5ade81d7f7a040dd4311a6e21a as cec00c448325de4c529a1716f0bf499b
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/pool_ladder.gd" id="ext_2"]

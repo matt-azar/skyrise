@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 590d214a71e99be0e85abeb9513c7153 as 1d830a9e73c6b9ac0c8194b1e37f7498
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/baths_shine.gd" id="ext_2"]

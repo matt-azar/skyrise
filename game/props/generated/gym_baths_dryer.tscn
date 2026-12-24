@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d35aaecefb1d569780aed68f0a262680 as 4f3403bd79c6fd0ef01e5011e5603c0a
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hand_dryer.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c3a92bf1173db45c304f5cccedace4c6 as 4720fc2c86f95500691715df42e18814
 
 [ext_resource type="Script" path="res://game/props/gym/training_rack.gd" id="ext_1"]
 

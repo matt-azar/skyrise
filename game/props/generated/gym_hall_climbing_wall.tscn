@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 83c59ca9e021e3050223060feb3d0466 as 8c18c74ff8b664d3dbbd04f448b32711
 
 [ext_resource type="Script" path="res://game/props/gym/hall_climbing_wall.gd" id="ext_1"]
 

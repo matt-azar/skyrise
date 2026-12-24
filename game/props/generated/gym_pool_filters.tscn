@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from ae2a97e1f103d58466aa4cc7d8f5ca4d as 29290afb018ec555b1c20bee773d46bd
 
 [ext_resource type="Script" path="res://game/props/gym/pool_filters.gd" id="ext_1"]
 

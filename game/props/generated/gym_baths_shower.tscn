@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c11f23cdf83f1c00ae6940bb1fbb7998 as 4a0d477c73c2ada7fc62fe59aa32f8ea
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/baths_shower.gd" id="ext_2"]

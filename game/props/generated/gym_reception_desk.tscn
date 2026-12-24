@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 847c67c27e33d5281f4098a63d25036f as f69eb558b3afabe73458f42122940d9b
 
 [ext_resource type="Script" path="res://game/props/gym/reception_desk.gd" id="ext_1"]
 

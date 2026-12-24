@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from bc315614ce6f1e1d4e4da847c4ff2017 as 9464ca5643416e80d5ead91c022d7903
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/gym_deck_tile.tres" id="ext_2"]

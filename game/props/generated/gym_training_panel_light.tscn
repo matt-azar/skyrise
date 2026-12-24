@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from fda999b76b785ee69beea3e1c068525c as e74272f2db72a1a74d76175790d1d445
 
 [ext_resource type="Material" path="res://art/materials/light_panel.tres" id="ext_1"]
 

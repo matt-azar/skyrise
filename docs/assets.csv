@@ -1404,3 +1404,129 @@ art/sounds/radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own
 art/sounds/loop_radio_*.ogg,Made by tools/audio/radio.py,Made for Skyrise,Skyrise,Own work
 art/textures/radio_prints.webp,"The radio station's posters and stickers, drawn by tools/floors/radio/prints.py",Made for Skyrise,Skyrise,Own work
 art/textures/gym_rubber/,Rubber004,https://ambientcg.com/view?id=Rubber004,Lennart Demes,CC0
+art/textures/gym_baths/,"Waves, light on a pool floor, digits and a footprint drawn by tools/gym/baths_textures.py",Made for Skyrise,Skyrise,Own work
+art/sounds/gym_baths_*.ogg,Made by tools/audio/gym_baths.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_baths_*.ogg,"Made by tools/audio/gym_baths.py; the tape's tune was written for Skyrise",Made for Skyrise,Skyrise,Own work
+art/voices/gym_baths/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/gym_court/,The basketball's skin drawn by tools/gym/court_ball.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_court_bounce_*.ogg,Basketball bounces cut from a recording of two people playing and mixed with a made-up wooden floor by tools/audio/gym_court.py,https://archive.org/details/aporee_55183_63073,kaoss012,Public domain
+art/sounds/gym_court_far_*.ogg,"Basketball bounces in an underpass, cut by tools/audio/gym_court.py",https://archive.org/details/aporee_16824_19571,M.V. and Robert Palkovič,Public domain
+art/sounds/gym_court_*.ogg,"Rim, net, board, horn, whistle, lamps and other court sounds made by tools/audio/gym_court.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_court_*.ogg,Vacuum and dust mop made by tools/audio/gym_court.py,Made for Skyrise,Skyrise,Own work
+art/textures/gym_graphics/posters.webp,"Eighteen posters for the Lapwing Athletic Club, drawn by tools/gym/graphics_sheets.py",Made for Skyrise,Skyrise,Own work
+art/textures/gym_graphics/signs.webp,"Signs, directories and rules for the Lapwing Athletic Club, drawn by tools/gym/graphics_sheets.py",Made for Skyrise,Skyrise,Own work
+art/textures/gym_graphics/mosaic.webp,"The club's lapwing in tiles, drawn by tools/gym/graphics_sheets.py",Made for Skyrise,Skyrise,Own work
+art/textures/gym_graphics/photos.webp,"Five team photographs, drawn by tools/gym/graphics_sheets.py",Made for Skyrise,Skyrise,Own work
+art/textures/gym_graphics/photos.webp,"High dive: F.A. Mullen - diving, 1913 (cropped, printed in two colors)",https://www.loc.gov/item/2014694141/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
+art/textures/gym_graphics/photos.webp,"Hurdles: J.J. Eller wins 120 yd. Hurdle, 1911 (cropped, printed in two colors)",https://www.loc.gov/item/2014689659/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
+art/textures/gym_graphics/photos.webp,"Pole vault: G. Dukes, Y.M.C.A., Brooklyn, 1908 (cropped, printed in two colors)",https://www.loc.gov/item/2014682154/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
+art/textures/gym_graphics/photos.webp,"Rowing machines: Columbia Squad at rowing machines, about 1910 to 1915 (cropped, printed in two colors)",https://www.loc.gov/item/2014690021/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
+art/textures/gym_graphics/photos.webp,"Fencing lesson: Women fencing, 1908 (cropped, printed in two colors)",https://www.loc.gov/item/2014681329/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
+art/textures/gym_graphics/photos.webp,"High jump: G.A. Pelletier, about 1915 to 1920 (cropped, printed in two colors)",https://www.loc.gov/item/2014702703/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
+art/textures/gym_graphics/photos.webp,"Women's swimming races, Sheepshead Bay, about 1910 to 1915 (cropped, printed in two colors)",https://www.loc.gov/item/2014699712/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
+art/sounds/gym_hall_bar.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_beam.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_bed_down.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_bed_up.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_bell.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_board.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_box.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_brush.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_card.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_chalk.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_clap.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_clip.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_club.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_clubs_fall.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_desk_bell.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_foam.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_grab.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_hoop_drop.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_knock.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_mat.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_music_floor.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_music_ribbon.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_ribbon.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_roll.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_rope_hand.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_rope_slide.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_run.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_slip.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_strap.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_tape_key.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_tape_reel.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_whoosh.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_hall_wood.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_hall_belay.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
+art/textures/gym_pool/net.png,Net of light on the bottom of a pool worked out by tools/gym/pool_water.py,Made for Skyrise,Skyrise,Own work
+art/textures/gym_pool/waves.png,Slopes and height of a rippled surface worked out by tools/gym/pool_water.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_pool_*.ogg,Pool sounds made by tools/audio/gym_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_pool_*.ogg,Pool and pump room sounds that repeat; made by tools/audio/gym_pool.py,Made for Skyrise,Skyrise,Own work
+art/voices/gym_pool/,Loudspeaker and megaphone lines spoken by the synthetic voice Kokoro-82M and recorded by tools/audio/voices.py,https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/sounds/gym_reception_*.ogg,Sounds of the athletic club's lobby made by tools/audio/gym_reception.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_reception_*.ogg,"Blender, brushes and two lounge tunes made by tools/audio/gym_reception.py",Made for Skyrise,Skyrise,Own work
+art/textures/gym_reception/,Letters of the record board drawn by tools/gym/reception_flaps.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_bell.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_bounce.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_bowl.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_canvas.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_chain.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_clapper.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_coin.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_gong.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_hoop.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_key.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_mat.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_punch_0.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_punch_1.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_punch_2.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_punch_big.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_rope.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_scale.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_skip.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_slap.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_speed_0.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_speed_1.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_spit.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_step.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_stopwatch.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_swing.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_tick.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_trip.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/gym_ring_whoosh.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_ring_bowl.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_ring_fountain.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_ring_reel_last.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_ring_reel_morning.ogg,Made by tools/audio/gym_ring.py,Made for Skyrise,Skyrise,Own work
+art/textures/gym_ring/fight_gerald.jpg,Drawn by tools/assets/gym_ring_posters.py,Made for Skyrise,Skyrise,Own work
+art/textures/gym_ring/fight_stairs.jpg,Drawn by tools/assets/gym_ring_posters.py,Made for Skyrise,Skyrise,Own work
+art/textures/gym_ring/fight_tuesday.jpg,Drawn by tools/assets/gym_ring_posters.py,Made for Skyrise,Skyrise,Own work
+art/textures/gym_ring/studio_bend.jpg,Drawn by tools/assets/gym_ring_posters.py,Made for Skyrise,Skyrise,Own work
+art/textures/gym_ring/studio_breathe.jpg,Drawn by tools/assets/gym_ring_posters.py,Made for Skyrise,Skyrise,Own work
+art/voices/gym_ring/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/sounds/gym_training_bar.ogg,"The bar drops back into its hooks: one end, then the other",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_beam.ogg,"Gym beam sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_bell.ogg,"The interval bell: one clean stroke",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_breath.ogg,"Out, with effort",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_buzz.ogg,"The lap clock's buzzer",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_card.ogg,"Gym card sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_catch.ogg,"Gym catch sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_chalk.ogg,"Gym chalk sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_flip.ogg,"A folding seat",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_lever.ogg,"Gym lever sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_pin.ogg,"Gym pin sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_plate.ogg,"An iron plate slides onto the sleeve and meets the one before",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_slide.ogg,"The seat rolls back down its rail",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_split.ogg,"Gym split sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_spray.ogg,"Gym spray sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_stack.ogg,"Gym stack sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_step.ogg,"One tread of the climber sinks on its piston",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_stroke.ogg,"A pull on the rowing machine: chain, then the wheel takes the air",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_thud.ogg,"A heavy leather ball on rubber",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_tick.ogg,"Gym tick sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_wipe.ogg,"Gym wipe sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/loop_gym_training_belt.ogg,"A treadmill's motor, its belt and the seam coming round",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/loop_gym_training_fan.ogg,"The bicycle's wheel is a fan. This is most of the wind indoors",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/loop_gym_training_radio.ogg,"Lap of Honor: an upbeat tune for flutes that are not there. Original, for Skyrise",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/loop_gym_training_shaker.ogg,"The belt machine, which has never helped anybody",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/textures/gym_training/track_paint.png,"Stencils for the running track, lettered with Righteous",Made for Skyrise with tools/assets/gym_training.py,Skyrise,Own work

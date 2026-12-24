@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 88c7bb81246ac2d1be14a2f8b310a5de as 67788bce0ffede43ab8b8c539ad53da9
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/hall_trampoline.gd" id="ext_2"]

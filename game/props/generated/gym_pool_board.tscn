@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 7abbce61a7733122f677399acb526756 as 9428052ddaf3619e8724200cc08a6571
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/pool_board.gd" id="ext_2"]

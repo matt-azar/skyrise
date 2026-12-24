@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 223b98b931984ae5ecf5fb3bd061541d as 9432254406ea3d78d5b41d5e783a58d3
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/hall_bars.gd" id="ext_2"]

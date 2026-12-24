@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f470068e1e3cb8c0c154c0c124bf37cd as 728f7e1bdbf791cd7208558475aa03e0
 
 [ext_resource type="Material" path="res://art/materials/gym_tile.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/pool_test_kit.gd" id="ext_2"]

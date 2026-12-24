@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e1ba35df85e07bcbe5b37f9edd097333 as 81822b0c14cd9711e036f24c809ab44d
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/baths_hair_dryer.gd" id="ext_2"]

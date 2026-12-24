@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from cccad934e3a02ae8f01052743c65dc35 as a3caaee3323fb7d774629079ac750e6c
 
 [ext_resource type="Script" path="res://game/props/gym/training_fountain.gd" id="ext_1"]
 

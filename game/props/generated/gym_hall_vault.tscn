@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from f0b6b995d7a027aa3eb8506b6a3390cf as 8d98176c557d6e5897b07fdcd45a3d80
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/hall_vault.gd" id="ext_2"]

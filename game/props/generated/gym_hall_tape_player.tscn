@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6fdc78509fa31cf2f8ef65804ffe424f as dcba029a202ba0fadeff85383b32bd4d
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/hall_tape_player.gd" id="ext_2"]

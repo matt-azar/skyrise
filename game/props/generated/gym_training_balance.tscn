@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 94a38f2bacf9e6ab4c7f8974dc0984ef as ae140c84ad59ef75ad16c78b6121dc0b
 
 [ext_resource type="Script" path="res://game/props/gym/training_balance.gd" id="ext_1"]
 

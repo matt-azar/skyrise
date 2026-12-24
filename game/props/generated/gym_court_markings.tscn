@@ -1,6 +1,5 @@
 [gd_scene format=4]
-
-[ext_resource type="Script" path="res://game/props/gym/court_badge.gd" id="ext_1"]
+; built from e374571da7d328c3ac1b9c5b9ec44f8d as eb3ec1e1a73d3896e1917471befa2276
 
 [sub_resource type="StandardMaterial3D" id="paint_a3d0da5b03"]
 resource_name = "#f4f0e4 r0.26"
@@ -55,7 +54,6 @@ _surfaces = [{
 }]
 
 [node name="GymCourtMarkings" type="StaticBody3D" unique_id=189154954]
-script = ExtResource("ext_1")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

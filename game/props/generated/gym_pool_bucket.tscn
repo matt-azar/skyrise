@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 56e89934b96e70023e57e20b7b2a8c34 as fd479852b3907f7a6c8d2904eb333e9a
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/pool_rings.gd" id="ext_2"]

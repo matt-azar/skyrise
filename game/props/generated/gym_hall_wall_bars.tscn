@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from efb3c54f01baf9816080b6db09bc4a93 as 99a55be6cb4e45a9d2daaff340145105
 
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/hall_wall_bars.gd" id="ext_2"]

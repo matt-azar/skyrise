@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from dffe04b4b1be42a04530d9396d510ef7 as fb908876ece8d7227c6ffe8442aa5281
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/pool_caps.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 0e8bf1bb2364adfc09448e2842e428a4 as fd6857fd5485835faa10ce49d9a9b813
 
 [ext_resource type="Script" path="res://game/props/gym/reception_juice.gd" id="ext_1"]
 

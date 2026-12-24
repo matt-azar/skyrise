@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 536cd4d60b25feac62ab477c04250256 as 2946059c8326add9d6af670d761d49f5
 
 [ext_resource type="Script" path="res://game/props/gym/pool_switches.gd" id="ext_1"]
 

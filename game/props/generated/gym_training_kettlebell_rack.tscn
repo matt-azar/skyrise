@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 2ed1a596fcc8b2c67513cfb513e0e57b as ed34e7e0ef7bf2bcfffa30c80aacafc2
 
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/training_rack.gd" id="ext_2"]

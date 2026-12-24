@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d721ad138fbe7d1c2b91d193f856ca16 as 2a2cab91d9756443162b4768f6dc2ade
 
 [ext_resource type="Script" path="res://game/props/gym/pool_diagram.gd" id="ext_1"]
 

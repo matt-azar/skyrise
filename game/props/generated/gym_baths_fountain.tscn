@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from c8d21db4166528e026f8414d7c9b5de0 as 4478c62248aa18d363c6597516e44840
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/gym_tile_green.tres" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 14fd10a27efebcce3b2327425cea9222 as 31f0cb1d88c3030264e849a8ddfe3729
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/court_banner.gd" id="ext_2"]

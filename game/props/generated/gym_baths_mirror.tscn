@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from a372f7391931182cac873be0cef71637 as 51e782505514479bee7bccb3840f5dd6
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/baths_mirror.gd" id="ext_2"]

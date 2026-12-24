@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e66f524856ecf68bf99d6852e89f593b as bb7ecce547e5e547b91b4a21b9e13e3c
 
 [ext_resource type="Script" path="res://game/props/gym/reception_phone.gd" id="ext_1"]
 

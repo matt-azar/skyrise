@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 544c9f6c2355254a3ce6d47ad558dbd5 as 3535d6287baf80807e06fc665d6c0df7
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/ring_reels.gd" id="ext_2"]

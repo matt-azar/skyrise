@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 38fc323caa5dcf5cf5773d5bae2f8af0 as 0f696db1e16a7179cd41299caeeee4e6
 
 [ext_resource type="Script" path="res://game/props/gym/reception_bell.gd" id="ext_1"]
 

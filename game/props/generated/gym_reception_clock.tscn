@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 6b20df05c7417ee612692f072b9cf70e as be41f97f8beb961f48000bda27aecb54
 
 [ext_resource type="Script" path="res://game/props/gym/reception_clock.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 3e7491c24a37c868dac40bdfdde98178 as cb27183cbfe473fac43ccad068ba740d
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/pool_block.gd" id="ext_2"]

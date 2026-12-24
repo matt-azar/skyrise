@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 06312f5b84f0ab4d8a1ac942cf3d8037 as b3b027e721e02d7e1ee26742c042bf2d
 
 [ext_resource type="Script" path="res://game/props/gym/reception_sign.gd" id="ext_1"]
 

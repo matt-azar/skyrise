@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from b6d765c33d75d9f0e0f38bf51151cdbe as 351adb3728f32ca18557d305049eb55b
 
 [ext_resource type="Material" path="res://art/materials/gym_rubber.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/maple.tres" id="ext_2"]

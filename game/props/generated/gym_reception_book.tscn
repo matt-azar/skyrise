@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 38030719a564a7f90b0deb21312a009e as f22f719f013463f60742cf54235be7b5
 
 [ext_resource type="Script" path="res://game/props/gym/reception_book.gd" id="ext_1"]
 

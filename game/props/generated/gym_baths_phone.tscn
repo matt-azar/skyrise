@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 4ce9c6c996d5c88c55d0a472cd9d8b84 as 746e4e139e50c4428723ca7a6806feda
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/baths_phone.gd" id="ext_2"]

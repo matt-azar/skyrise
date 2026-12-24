@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 72299b89f22f1e13b8ce7a378f330e80 as 7c9e61a1039d073306ec4dd99142bbf6
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/hall_judge_table.gd" id="ext_2"]

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from d39b5f2a3d9cef412bf49ac713bb309f as 5b536207667691d3160c4f561ccb5cc8
 
 [ext_resource type="Script" path="res://game/props/gym/ring_metronome.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 950ab4c3ec2506d0f4014470a697f954 as 8fb769c072832979e4cca3644405b4b7
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/gym/baths_dispenser.gd" id="ext_2"]

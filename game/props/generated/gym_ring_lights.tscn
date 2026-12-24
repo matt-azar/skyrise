@@ -1,4 +1,5 @@
 [gd_scene format=3]
+; built from 4d8f761ff2e8520714a8cbbec3b6e131 as 9445974fb67254b181bbc0110996d877
 
 [ext_resource type="Script" path="res://game/props/gym/ring_lights.gd" id="ext_1"]
 

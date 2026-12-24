@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from 35f2c49efbe085035f0b47b5760b4440 as dec8339cfb802d9a168d99ccff09bbe4
 
 [ext_resource type="Script" path="res://game/props/gym/pool_boiler.gd" id="ext_1"]
 

@@ -1,4 +1,5 @@
 [gd_scene format=4]
+; built from e62513703ae303955ae6f7b79947e2ae as 21746d374a38716e160319f17c77333b
 
 [ext_resource type="Script" path="res://game/props/gym/ring_fountain.gd" id="ext_1"]
 
