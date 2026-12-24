@@ -1,0 +1,13 @@
+{
+  "cues": {
+    "name": "lighting cue sheet", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "Studio A Lighting" }, { "small": "Evening Edition. Air 6:00." }, { "line": true },
+      { "columns": [["Cue", "Call", "Do"], ["1", "Stand by", "Scene 1"], ["2", "Weather", "Scene 2"], ["3", "Guest", "Scene 3"], ["4", "Good night", "Scene 4"], ["5", "Six o'clock", "See below"]] },
+      { "gap": 10 },
+      { "text": "Scene 5 is not to be used in rehearsal. It is not one of ours." },
+      { "gap": 8 },
+      { "hand": "The follow spot finds the chair by itself. Let it.   - Ivy" }
+    ]]
+  }
+}

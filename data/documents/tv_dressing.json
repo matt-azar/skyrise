@@ -1,0 +1,95 @@
+{
+  "call_sheet": {
+    "name": "call sheet", "style": "plain", "size": [0.3, 0.36],
+    "pages": [[
+      { "title": "Makeup Call" }, { "small": "Vesper Television, channel 45" }, { "line": true },
+      { "columns": [["4:15", "Weather", "Chair 1"], ["4:40", "Sports", "Chair 3"], ["5:00", "Anchor", "Chair 2"], ["5:20", "Tonight's guest", "Chair 1"], ["5:59", "You", "Any chair"]] },
+      { "gap": 16 },
+      { "text": "Powder everyone twice. The lights find everything." },
+      { "gap": 8 },
+      { "hand": "Who added the last line? It isn't my writing. It isn't anybody's." }
+    ]]
+  },
+  "face_notes": {
+    "name": "makeup notes", "style": "note", "size": [0.16, 0.2], "paper": "f0e8d8",
+    "pages": [[
+      { "title": "Chair 2" },
+      { "text": "Orange lip, never red." },
+      { "text": "Hair off the left ear." },
+      { "text": "Don't mention the time." },
+      { "gap": 8 },
+      { "small": "If the glass looks wrong, sit in chair 3." }
+    ]]
+  },
+  "wig_list": {
+    "name": "wig list", "style": "typed", "size": [0.16, 0.21],
+    "pages": [[
+      { "title": "Wigs and Hats", "points": 46 }, { "line": true },
+      { "columns": [["Copper bob", "1"], ["Honey wave", "1"], ["Silver set", "1"], ["Black fringe", "1"], ["Hats", "3"], ["Glasses", "3 pr."], ["Heads", "5"]] },
+      { "gap": 10 }, { "hand": "Counted 6 heads on Tuesday.", "points": 46 }
+    ]]
+  },
+  "telegram": {
+    "name": "telegram", "style": "typed", "size": [0.21, 0.14], "paper": "e8d29a",
+    "pages": [[
+      { "title": "TELEGRAM", "points": 44 }, { "line": true },
+      { "text": "WONDERFUL AS ALWAYS STOP WATCHED FROM ACROSS THE STREET STOP YOUR LIGHT IS STILL ON STOP" }
+    ]]
+  },
+  "letter_1": {
+    "name": "fan letter", "style": "letter", "size": [0.17, 0.21],
+    "pages": [[
+      { "hand": "Dear Evening Edition,", "points": 46 },
+      { "hand": "My mother and I have watched you every night since we got the set. When you say good night, she says it back. So does the set, sometimes, after it's off.", "points": 44 },
+      { "hand": "Your friend on Tenth Avenue", "points": 44 }
+    ]]
+  },
+  "letter_2": {
+    "name": "fan letter", "style": "letter", "size": [0.17, 0.21], "paper": "dfe6ea",
+    "pages": [[
+      { "hand": "To whoever reads the news,", "points": 46, "color": "7a2a22" },
+      { "hand": "I am eight. My dad says there is nobody in the TV. I said there is so, because you looked at me. Please wave on Thursday.", "points": 46, "color": "7a2a22" },
+      { "gap": 10 },
+      { "small": "(In pencil, below: Waved. Thurs.)" }
+    ]]
+  },
+  "letter_3": {
+    "name": "letter from the floor", "style": "letter", "size": [0.17, 0.21], "paper": "ead0b8",
+    "pages": [[
+      { "hand": "Hello,", "points": 46 },
+      { "hand": "I tried your floor again but nobody was in. I sat in your chair a minute. I hope that's all right. The view is so good from there.", "points": 44 },
+      { "hand": "Yours, Ivy", "points": 50 }
+    ]]
+  },
+  "diary": {
+    "name": "engagement diary", "style": "letter", "size": [0.16, 0.2],
+    "pages": [
+      [{ "title": "This Week", "center": true }, { "line": true }, { "columns": [["Mon", "6:00  Evening Edition"], ["Tue", "6:00  Evening Edition"], ["Wed", "6:00  Evening Edition"], ["Thu", "6:00  Evening Edition"], ["Fri", "6:00  Evening Edition"], ["Sat", "6:00  Evening Edition"], ["Sun", "6:00  Evening Edition"]] }],
+      [{ "title": "Holidays", "center": true }, { "line": true }, { "columns": [["New Year", "6:00  Evening Edition"], ["Easter", "6:00  Evening Edition"], ["July 4", "6:00  Evening Edition"], ["Birthday", "6:00  Evening Edition"], ["Christmas", "6:00  Evening Edition"]] }],
+      [{ "title": "Next Year", "center": true }, { "line": true }, { "gap": 60 }, { "hand": "6:00  Evening Edition", "center": true }, { "gap": 30 }, { "small": "The rest of the pages have been cut out, very neatly.", "center": true }]
+    ]
+  },
+  "cue_sheet": {
+    "name": "cue sheet", "style": "typed", "size": [0.22, 0.28],
+    "pages": [[
+      { "title": "The Night Porter" }, { "small": "Three reels, no sound. The rest is up to you." }, { "line": true },
+      { "columns": [["1  Shoes", "Walking"], ["2  Door", "Any door"], ["3  Bell", "Ding"], ["4  Keys", "Pockets"], ["5  Water", "Drips, tubs"], ["6  Tin", "Weather"]] },
+      { "gap": 14 }, { "text": "Watch the ring. Then stop watching it and listen." }
+    ], [
+      { "title": "Notes" }, { "line": true },
+      { "text": "Reel 1. He is not in a hurry. Neither are you." },
+      { "text": "Reel 2. The cab is empty. Play it empty." },
+      { "text": "Reel 3. Don't look at the table on the screen while you do the table in the room." },
+      { "gap": 10 }, { "hand": "He never gets a day off, does he?" }
+    ]]
+  },
+  "foley_rules": {
+    "name": "stage rules", "style": "plaque", "size": [0.3, 0.36],
+    "pages": [[
+      { "title": "Quiet Stage", "center": true }, { "line": true },
+      { "text": "Shoes off, unless you are being someone." },
+      { "text": "Put the thunder back where you found it." },
+      { "text": "If you hear a sound you did not make, write it down. We may need it." }
+    ]]
+  }
+}

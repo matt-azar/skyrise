@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/vintage_suitcase/vintage_suitcase.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.46, 0.36, 0.2)
+
+[node name="TvSuitcase" type="StaticBody3D" unique_id=827410207]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("box_1")
+
+[node name="VintageSuitcase1" parent="." unique_id=1325348866 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0, 0)
+
+[node name="vintage_suitcase_02_bottom" parent="VintageSuitcase1" index="4" unique_id=506101143]
+visible = false
+
+[node name="vintage_suitcase_02_clasp" parent="VintageSuitcase1" index="5" unique_id=1122673237]
+visible = false
+
+[node name="vintage_suitcase_02_handle" parent="VintageSuitcase1" index="6" unique_id=724077454]
+visible = false
+
+[node name="vintage_suitcase_02_top" parent="VintageSuitcase1" index="7" unique_id=2124869461]
+visible = false
+
+[editable path="VintageSuitcase1"]

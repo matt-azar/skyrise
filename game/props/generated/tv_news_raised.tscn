@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/news/raised.gd" id="ext_1"]
+
+[node name="TvNewsRaised" type="StaticBody3D" unique_id=1706436403]
+script = ExtResource("ext_1")

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dock/understudies.gd" id="ext_1"]
+
+[node name="TvSdUnderstudies" type="StaticBody3D" unique_id=1630979700]
+script = ExtResource("ext_1")

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/studio_a/carry.gd" id="ext_1"]
+
+[node name="TvAThing" type="StaticBody3D" unique_id=1941001337]
+script = ExtResource("ext_1")

@@ -22,6 +22,7 @@ The mood is quiet and a little uneasy. A few windows are lit, the traffic signal
 | 10 | Bowling alley and lounge | Real bowling, pool, darts, a jukebox and a cocktail bar |
 | 11 | Greenhouse, three storeys | Planting that grows between visits, bells, tea, a microscope, a sand garden, night at a switch |
 | 12 | Grand hotel, The Evenholm (four stories) | Check in, keys, room service cooked and delivered, a switchboard shift, chess, cocktails, blackjack and roulette, a waltz, thirteen guests' rooms |
+| 13 | TV studio, two storeys | Read the news, work cameras, switch the show, light the set, win a quiz, puppets, sound effects, tapes, a satellite dish |
 | Later | Auditorium | Lighting desk, microphone, slides |
 | Later | Mechanical floor | Breakers |
 
@@ -67,6 +68,8 @@ Each floor has one look, and new things on it keep to that.
 **Movie theater.** The Halcyon is oxblood velvet, walnut and brass. The machine in the box office only ever prints Row F, seat 9, and a film can with no label lies on that seat. The projector works by hand: hang a reel, thread it, open the curtain, strike the lamp, start the motor, focus. A film left still in front of the lamp burns. Silent films are accompanied by the player piano. The cutting room makes a reel from pieces of the others, and the foley room makes a soundtrack for one. The film with no label shows the seats as they are now, except that every cushion is down. Upstairs are a balcony under a night sky, a locker with a feature film to download, a museum of the machines that came before film, and a stage where the player animates a monster and then shows the result on the big screen. The manager's safe opens with the seat and the time of the last show. The ledger has sold one ticket a night since 1927, always for Row F, seat 9.
 
 **The Eleventh Frame.** Levels 8 and 9 are one floor: six lanes and a billiard hall below, and a lounge on a balcony over the lanes. The balls and pins are real physics, stepped 240 times a second only while a ball rolls, and pool and shuffleboard share their own simulation in `table_sim.gd`. The score sheets are penciled in by nobody. IVY bowled on lane four every Tuesday and always stopped after nine frames. Lane six sends back a ball nobody threw. The owner, Mr. Pell, the counter's Dot, Sal at the bar and Walt in the workshop left the notes.
+
+**The TV studio.** Levels 45 and 46 are Vesper Television, Channel 45, whose slogan is "Stay with us." Two studios open through both storeys, with the control room and a lighting catwalk above. Its live feeds share one wiring, `TvNet`, so what the player films, lights and switches is what every set shows. Every clock reads 5:59, a minute before Evening Edition. Cameras and mirrors never show the player, and Ivy is a very good quiz contestant.
 
 **The penthouse.** Levels 80 and 81 are the home of A. Voss, left as it was on the last good night of 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss counted the city's lit windows every night, from 4,112 down to "1. It is ours." Ivy was expected on Thursday, and every clock stopped at 9:40. The model room is behind a bookcase in the library.
 

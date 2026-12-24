@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dock/breakaway_chair.gd" id="ext_1"]
+
+[node name="TvSdChair" type="StaticBody3D" unique_id=1982358940]
+script = ExtResource("ext_1")

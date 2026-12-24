@@ -114,6 +114,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - Levels 6 and 7. Each gallery has its own files: `game/props/museum/<gallery>/`, and `museum_<gallery>.json` in `data/props`, `data/documents` and `data/voices`. Its props' ids on the floor start with the gallery's name.
 - `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
+- `museum_print` is a framed picture. `"set": {"picture": "rhinoceros"}` names one from `tools/museum/prints.py`, which fetches the prints, writes their captions and packs them into sheets. `tools/museum/posters.py` paints the exhibition posters.
 - `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
 
 ## Aquarium
@@ -135,6 +136,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - A new game extends `ArcadeGame` and lives in `game/arcade/games/`. Override `_setup`, `_start`, `_tick` and `_paint`. It ticks 60 times a second, reads `stick`, `fire` and the rest instead of `Input`, and draws in its own dots.
 - Sprites are rows of letters (`PixelArt`), words use `PixelFont`, and sounds are arithmetic (`ArcadeSound`), so games need no asset files.
 - CHIP-8 programs must be CC0. Each needs a line in `docs/assets.csv` and its author on the title page.
+- `tools/arcade/art.py` paints the posters, box art, cartridge labels and signs. `ArcadeArt.panel("poster/moth_hour", height)` shows one, and the prop `arcade_poster` hangs a framed one. The collector's things are in `game/props/arcade/decor/`, with their facts in `data/arcade_decor.json`.
 
 ## Theater
 
@@ -158,6 +160,21 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - Levels 80 and 81. Edit `data/floors/penthouse.json` and `data/props/penthouse_<area>.json`. Scripts are in `game/props/penthouse/`, and the tests start with `enter("Prop")` from `tests/penthouse_suite.gd`.
 - Pictures are `salon_picture` with a `texture`, `title`, `width` and `height`. The museum pictures come from `tools/assets/penthouse_collection.py`, CC0 only.
+
+## TV studio
+
+- Vesper Television is one floor, `tv_studio`, on levels 45 and 46. Its props are in `data/props/tv_*.json`, one file for each group of rooms, and its scripts in `game/props/tv_studio/`.
+- `TvNet.of(self)` is the station's wiring: `add_camera` and `add_picture` make sources, `cut` and `take` choose what is on air, and `TvScreen.make("cam1", size)` shows one. "program" and "preview" are sources too.
+- A camera draws the scene again, so only cameras on a screen in view are drawn, one in each frame. Don't add another 3D `SubViewport`: the makeup mirrors are the one exception.
+- Studio A's show lights are script lamps worked by the lighting desk. Keep the baked ones there low, or the desk can't darken the set.
+
+## Mall
+
+- Levels 14 to 17, one floor with four storeys. The food court is the bottom one. Scripts are in `game/props/mall/<area>/`, with `mall_<area>.json` in `data/props`, `data/documents` and `data/voices`. The food court keeps its own names (`food_*`, `game/props/food_court/`).
+- The areas are `west15`, `east15` and `beds` on 15, `west16`, `east16` and `magic` on 16 and `golf` and `video` on 17.
+- An `escalator` carries whoever stands on it. Footsteps leave out the speed of whatever the player stands on.
+- The food court was on level 3. `"moved"` in `data/building.json` sends old saves and dev notes to its new place. Add a line there whenever a floor changes level or name.
+- `tools/mall/` draws the posters and pictures, and `tools/audio/mall/` makes the sounds.
 
 ## Checking
 

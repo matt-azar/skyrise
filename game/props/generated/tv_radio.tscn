@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dressing/radio.gd" id="ext_1"]
+
+[node name="TvRadio" type="StaticBody3D" unique_id=925420109]
+script = ExtResource("ext_1")
