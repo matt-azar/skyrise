@@ -2,6 +2,7 @@
   "$schema": "../schema/floor.schema.json",
   "id": "haunted_house",
   "height": 3.6,
+  "light_detail": 0.8,
   "rooms": [
     {"id": "cellar", "rect": [-12, 1.3, 12, 7.5], "floor": "haunted_flags", "ceiling": "haunted_brick", "height": 3.0},
     {"id": "laboratory", "rect": [-20, 1.3, -12, 15], "floor": "haunted_tile", "ceiling": "haunted_plaster", "height": 3.2},

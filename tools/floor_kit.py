@@ -62,9 +62,10 @@ def wprops(name,props):
         L.append('    ]}'+(',' if i<len(it)-1 else ''))
     L+=['  }','}']
     (R/'data/props').mkdir(exist_ok=True); (R/f'data/props/{name}.json').write_text('\n'.join(L)+'\n')
-def wfloor(id,height,rooms,walls,props,lights,baseboard=None,**more): # more: wells, stairs, landings and rails
+def wfloor(id,height,rooms,walls,props,lights,baseboard=None,light_detail=None,**more): # more: wells, stairs, landings and rails
     L=['{','  "$schema": "../schema/floor.schema.json",',f'  "id": "{id}",',f'  "height": {height},']
     if baseboard:L.append(f'  "baseboard": "{baseboard}",')
+    if light_detail:L.append(f'  "light_detail": {light_detail},')
     lists=[("rooms",rooms),("walls",walls),("props",props),("lights",lights)]+list(more.items())
     for n,l in lists:
         ids=[q['id'] for q in l]; assert len(ids)==len(set(ids)),[q for q in ids if ids.count(q)>1]
