@@ -100,6 +100,8 @@ art/sounds/step_soft_4.ogg,RPG sounds: footstep04,https://opengameart.org/conten
 art/sounds/step_soft_5.ogg,RPG sounds: footstep05,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/step_soft_6.ogg,RPG sounds: footstep06,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
 art/sounds/step_soft_7.ogg,RPG sounds: footstep07,https://opengameart.org/content/50-rpg-sound-effects,Kenney,CC0
+art/textures/office80_archive/,Boxes and ledgers drawn by tools/office80/archive_art.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_posters/,"Posters, a wall calendar and desk photos drawn by tools/assets/office80_posters.py",Made for Skyrise,Skyrise,Own work
 art/sounds/switch.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/tile.ogg,Made by tools/theater/sounds.py,Made for Skyrise,Skyrise,Own work
 art/textures/arcade_carpet/,Arcade carpet drawn by tools/arcade/carpet.py,Made for Skyrise,Skyrise,Own work
@@ -202,7 +204,43 @@ art/sounds/phone_star.ogg,Made by game/props/office_machines/make_sounds.py,Made
 art/sounds/screen_pull.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/slide_click.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/stapler.ogg,Made by game/props/office_machines/make_sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_flap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_send.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_arrive.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_thud.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_bell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_open.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_key.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_tear.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_pencil.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_tube_run.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_mail_cart.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_blinds.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_brew.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_fan.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_toaster.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_blinds_stop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_bump.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_button.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_can.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_ceramic.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_chew.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_coin.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_coin_return.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_glug.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_pour.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_punch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_scale.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_scoop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_slats.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_spiral.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_thump.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tick.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_toaster_down.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_toaster_pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_wrapper.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/voices/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/aq_glaze/,"Glazed tile for the aquarium, drawn by a script",Made for Skyrise,Skyrise,Own work
 data/music/*.json,"Piano rolls of public domain works, typed in by tools/music/rolls.py",Made for Skyrise,Skyrise,Own work
 art/textures/greenhouse_bark/,tree_bark_03,https://polyhaven.com/a/tree_bark_03,Rob Tuytel,CC0
 art/textures/greenhouse_palm_bark/,palm_tree_bark,https://polyhaven.com/a/palm_tree_bark,Dimitrios Savva and Rico Cilliers,CC0
@@ -314,6 +352,205 @@ art/sounds/loop_greenhouse_hose.ogg,Made by tools/audio/sounds.py,Made for Skyri
 art/sounds/flush.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_dryer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/aq_sea/,"Rock, coral and sand height maps for the aquarium, drawn by tools/aquarium/detail.py",Made for Skyrise,Skyrise,Own work
+game/props/aquarium/generated/,"Rocks, corals, kelp and lost things, sculpted by scripts/scenery",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_jar_pop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_jar_twist.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_jelly_touch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_suckers.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_jelly.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+game/props/aquarium/soft_*.obj,"Octopus, anglerfish and vampire squid bodies made by tools/aquarium/soft_shapes.py",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_creak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_drip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_knock.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_song.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_splash.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_stop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_well_tap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_well_deep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_well_winch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_chop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_chord.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_dial.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_hatch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_knock.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_phone_bell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_plop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_ringing.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_shutter.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_thunder.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_valve.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_hum.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_pump.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_squeak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/aq_algae/,"Algae and a handprint for Exhibit 9, drawn by a script",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_stamp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_token.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_till.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_ratchet.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_tear.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_squeak.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_ship_bell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_shell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_drip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_flap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_crank.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_wind.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_drawer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_chime.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_helmet_knock.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_dip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_tape.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_bubbles.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_counting.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_deep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_dolphins.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_drips.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_ferry.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_filter.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_heart.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_ice.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_lap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_lift.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_piano.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_rain.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_sea.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_shrimp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_aquarium_whale.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+game/props/aquarium/pool_models.glb,"Touch pool, sea life, hand and model of midtown, made by tools/assets/aquarium_pool.py. Midtown is cut from data/city (NYC Open Data)",Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_pool_drip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/aquarium_pool_ratchet.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_term_key.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_term_return.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_term_beep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_toggle.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_panel_button.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_cabinet_latch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tape_load.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_tape_run.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_tape_rewind.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_tape_music.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_tape_voices.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_mainframe.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_printer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_form_feed.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tear.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_disk_start.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_disk.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_keys.png,Key legends for the 1986 terminals,Made for Skyrise,Skyrise,Own work
+art/office80/key_legends.png,Words on the 1980s keys (tools/office80/key_art.py with Barlow Condensed),Made for Skyrise,Skyrise,Own work
+art/office80/type_ball.png,Letters on the typewriter's type ball (tools/office80/key_art.py with Special Elite),Made for Skyrise,Skyrise,Own work
+art/office80/copy_*.png,Hands on the copier's glass (tools/office80/hand_art.py with Caveat),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_motor.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_shredder.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_feed.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_jam.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_margin_bell.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_ratchet.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_return.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_scan.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_slide.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_space.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_stamp.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_staple.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_strike.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tally.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_drawer_open.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_drawer_close.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_card_flip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_box_slide.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_box_lid.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tube_start.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_relay_clack.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_tube_hum.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_carriage_roll.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_carriage_stop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_ladder_step.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_film_wind.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_projector_fan.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_reader_fan.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_film_box.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_film_drawer_open.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_film_drawer_shut.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_film_end.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_film_print.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_film_thread.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_projector_switch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_reader_switch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_slide_beep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_slide_change.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_dial_tone.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_pop.ogg,"Made by tools/audio/office80_music.py, an original tune",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_rewind.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_static.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_strings.ogg,"Made by tools/audio/office80_music.py, an original tune",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_tape.ogg,"Made by tools/audio/office80_music.py, an original tune",Made for Skyrise,Skyrise,Own work
+art/sounds/office80_beep.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_busy.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_buzzer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_chimes.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_connect.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_glass_tap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_hook.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_line_key.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_phone_ring.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_reorder.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_ringback.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_room_archive.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_room_brandt.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_room_computer.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_room_here.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_room_reception.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_room_typing.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_someone.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tape_in.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tape_key.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tape_stop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/models/boombox/,boombox,https://polyhaven.com/a/boombox,Thomas Paul Mouilleron,CC0
+art/sounds/loop_office80_cassette_run.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_ratchet_tick.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_putt.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_cup_drop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_cup_lip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_ball_tock.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_ball_return.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_ball_roll.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_dial_tick.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_dial_catch.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_safe_locked.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_safe_bolts.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_safe_door.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_cradle.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_pull_chain.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_glass.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_tongs_ice.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_siphon.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_club_swing.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_clock_tick.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_clock_wind.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_clock_stop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_crumple.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_paper_hit.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_paper_in.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_steel_roll.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_steel_tick.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_maze_drop.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_slosh.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_office80_globe.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_chalk.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_brandt/founder*.jpg,Painted by tools/assets/office80_paintings.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_brandt/golf*.jpg,Painted by tools/assets/office80_paintings.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_brandt/globe.jpg,Drawn by tools/assets/office80_globe.py from Natural Earth countries,https://www.naturalearthdata.com/,Natural Earth and Skyrise,Public domain
+data/office80/globe.json,Country grid made by tools/assets/office80_globe.py,https://www.naturalearthdata.com/,Natural Earth and Skyrise,Public domain
+art/sounds/office80_desk_card_flip.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_desk_drawer_close.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_desk_drawer_open.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_desk_glass_tap.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/sounds/office80_desk_pour.ogg,Made by tools/audio/sounds.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_loop/,Carpet016,https://ambientcg.com/view?id=Carpet016,Lennart Demes,CC0
+art/textures/office80_carpet/,Drawn by tools/assets/office80_floors.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_lino/,Drawn by tools/assets/office80_floors.py,Made for Skyrise,Skyrise,Own work
+art/textures/office80_concrete/,Drawn by tools/assets/office80_floors.py,Made for Skyrise,Skyrise,Own work
 art/theater/flipbooks/supper.jpg,Cards cut from The Haunted House (1908) by tools/theater/flipbooks.py,https://archive.org/details/NawiedzonyDom1908ReSegundoDeChomon,Segundo de Chomón,"Public domain in the US (published 1908, before 1931)"
 art/theater/flipbooks/voyage.jpg,Cards cut from A Trip to the Moon (1902) by tools/theater/flipbooks.py,https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,"Public domain in the US (published 1902, before 1931)"
 art/models/museum_triceratops/,"Triceratops horridus Marsh, 1889",https://3d.si.edu/object/3d/d8c623be-4ebc-11ea-b77f-2e728ce88125,Smithsonian Institution,CC0
@@ -450,3 +687,275 @@ art/sounds/cupboard_close.ogg,Made by game/props/kitchen/sounds.py,Made for Skyr
 art/sounds/fridge_open.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
 art/sounds/fridge_close.ogg,Made by game/props/kitchen/sounds.py,Made for Skyrise,Skyrise,Own work
 art/textures/kitchen_chair/color.jpg,SchoolChair_01 color texture repainted amber,https://polyhaven.com/a/SchoolChair_01,Ethan Place; repainted for Skyrise,CC0
+art/pictures/greenhouse/anona.jpg,Plantae Selectae: Anona,https://www.clevelandart.org/art/1957.191,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/auriculas.jpg,A Group of Auriculas from The Temple of Flora,https://www.clevelandart.org/art/1949.415,Robert John Thornton,CC0
+art/pictures/greenhouse/cabbage_rose.jpg,Cabbage Rose,https://www.clevelandart.org/art/1959.14,Pierre-Joseph Redoute,CC0
+art/pictures/greenhouse/cactus.jpg,Giant Cactus - Arizona Desert,https://www.artic.edu/artworks/93611,Wallace L. DeWolf,CC0
+art/pictures/greenhouse/dragon_arum.jpg,The Dragon Arum from The Temple of Flora,https://www.clevelandart.org/art/1939.291,Robert John Thornton,CC0
+art/pictures/greenhouse/ficus.jpg,Plantae Selectae: Ficus,https://www.clevelandart.org/art/1957.197,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/fritillary.jpg,Crown Imperial Fritillary,https://www.clevelandart.org/art/1939.287,Henri Joseph Redoute,CC0
+art/pictures/greenhouse/guaiaba.jpg,Plantae Selectae: Guaiaba,https://www.clevelandart.org/art/1957.195,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/lily.jpg,Plantae Selectae: Lily,https://www.clevelandart.org/art/1955.332,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/martynia.jpg,Plantae et Papiliones rariores: Martynia,https://www.clevelandart.org/art/1949.414,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/moonwort.jpg,Nature Print of Moonwort and Adder's Tongue Ferns,https://www.artic.edu/artworks/13634,Henry Bradbury,CC0
+art/pictures/greenhouse/morning_glory.jpg,Star-glory Morning-glory,https://www.clevelandart.org/art/1939.292,Henri Joseph Redoute,CC0
+art/pictures/greenhouse/mushrooms.jpg,Mushrooms,https://www.clevelandart.org/art/1975.257,Georg Wilhelm Baurenfeind,CC0
+art/pictures/greenhouse/palm_house.jpg,View of the Palm House on the Peacock-Island,https://www.artic.edu/artworks/207316,Friedrich Julius Tempeltei,CC0
+art/pictures/greenhouse/passion.jpg,The Blue Passion Flower from The Temple of Flora,https://www.clevelandart.org/art/1952.442,Robert John Thornton,CC0
+art/pictures/greenhouse/polypodium.jpg,Ferns of Great Britain and Ireland: Polypodium Phegopteris,https://www.clevelandart.org/art/1993.45,Henry Bradbury,CC0
+art/pictures/greenhouse/rhododendron.jpg,Plantae Selectae: Rhododendron,https://www.clevelandart.org/art/1955.336,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/scolopendrium.jpg,Scolopendrium Vulgare,https://www.clevelandart.org/art/1995.26,Anna Atkins,CC0
+art/pictures/greenhouse/superb_lily.jpg,The Superb Lily from The Temple of Flora,https://www.artic.edu/artworks/22459,Richard Earlom,CC0
+art/pictures/greenhouse/tradescantia.jpg,Les Liliacees: Tradescantia discolor,https://www.clevelandart.org/art/1955.329,Henri Joseph Redoute,CC0
+art/pictures/greenhouse/tulip_a.jpg,Study of a Tulip ('t roosje),https://www.clevelandart.org/art/2020.132,Pieter Holsteyn II,CC0
+art/pictures/greenhouse/tulip_b.jpg,Study of a Tulip (Wit en root boode),https://www.clevelandart.org/art/2020.130,Pieter Holsteyn II,CC0
+art/pictures/greenhouse/turban.jpg,Lilium Pomponium from Les Liliacees,https://www.clevelandart.org/art/2020.164,De Gouy after Redoute,CC0
+art/pictures/greenhouse/yucca.jpg,Plantae Selectae: Yucca,https://www.clevelandart.org/art/1957.192,Georg Dionysius Ehret,CC0
+art/pictures/greenhouse/poster_*.jpg,Seed posters drawn by tools/greenhouse/pictures.py around the plates above,Made for Skyrise,Skyrise,Own work
+art/textures/aq_prints.webp,"Sixteen plates from Kunstformen der Natur (1904) and eight posters, by tools/aquarium/prints.py",https://www.loc.gov/photos/?q=kunstformen+der+natur+haeckel,Ernst Haeckel and Adolf Giltsch (plates); Skyrise (posters),"Public domain (published 1904, scans by the Library of Congress); posters are own work"
+art/textures/maple/,WoodFloor051,https://ambientcg.com/view?id=WoodFloor051,Lennart Demes,CC0
+art/sounds/bowling_ball_down.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_bar.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/bowling_hit_0.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_hit_1.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_hit_2.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_return.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_strike_0.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_strike_1.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_strike_2.ogg,"Lynnwood Bowl - Bowling Alley, cut",https://archive.org/details/aporee_50788_57922,rcarlberg,Public Domain Mark 1.0
+art/sounds/bowling_sweep.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/bowling_table.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/loop_bowling_machine.ogg,"Le Colisée - Bowling machine room, cut",https://archive.org/details/aporee_52897_60444,Piotrek Zyla,Public Domain Mark 1.0
+art/sounds/loop_bowling_return.ogg,"Bowling Ball Rolling, cut",https://opengameart.org/content/bowling-ball-rolling,qubodup,CC0
+art/sounds/loop_bowling_roll.ogg,"Bowling Ball Rolling, cut",https://opengameart.org/content/bowling-ball-rolling,qubodup,CC0
+art/sounds/bowling_music_see_you.ogg,"I'll See You in My Dreams (Gus Kahn, Isham Jones), Brunswick 2788",https://archive.org/details/ill-see-you-in-my-dreams-t-0-ezkz-piz-fa,Isham Jones with Ray Miller's Orchestra,"Public domain (US, published 1925)"
+art/sounds/bowling_music_rhapsody.ogg,"Rhapsody in Blue part 2, Victor 55225",https://www.loc.gov/item/jukebox-70335/,George Gershwin with the Paul Whiteman Concert Orchestra,"Public domain (US, published 1924)"
+art/sounds/bowling_music_tin_roof.ogg,"Tin Roof Blues, Gennett 5105",https://archive.org/details/78_tin-root-blues_new-orleans-rhythm-kings_gbia0243728a,New Orleans Rhythm Kings,"Public domain (US, published 1923)"
+art/sounds/bowling_music_down_hearted.ogg,"Down Hearted Blues (Alberta Hunter, Lovie Austin), Columbia A3844",https://www.loc.gov/item/jukebox-670189/,Bessie Smith,"Public domain (US, published 1923)"
+art/sounds/bowling_music_wailana.ogg,"Wailana (Drowsy Waters), Silvertone 2001",https://archive.org/details/78_wailana-drowsy-waters_ferera-franchini_gbia0105610a,Ferera & Franchini,"Public domain (US, published 1922)"
+art/sounds/bowling_music_martini.ogg,Dans le verre de Martini,https://freemusicarchive.org/music/Frederic_Lardon_feat_Laura_Palme/Jazz__la_cool_pour_les_vacances__la_messe_comme_si_on_tait__ct_de_toi/Frederic_Lardon_feat_Laura_Palme_-__09_Dans_le_verre_de_Martini/,Frederic Lardon feat Laura Palmée,CC0
+art/sounds/bowling_music_balade.ogg,Dans la petite balade sous la pluie,https://freemusicarchive.org/music/Frederic_Lardon_feat_Laura_Palme/Jazz__la_cool_pour_les_vacances__la_messe_comme_si_on_tait__ct_de_toi/Frederic_Lardon_feat_Laura_Palme_-__03_Dans_la_petite_balade_sous_la_pluie/,Frederic Lardon feat Laura Palmée,CC0
+art/sounds/bowling_music_nova_serenade.ogg,Nova Serenade,https://freemusicarchive.org/music/John_Bartmann/picnic-on-the-seine-euro-vacation-sounds/nova-serenade/,John Bartmann,CC0
+art/sounds/bowling_music_mellow_cafe.ogg,Mellow Cafe Vibe,https://freemusicarchive.org/music/John_Bartmann/picnic-on-the-seine-euro-vacation-sounds/mellow-cafe-vibe/,John Bartmann,CC0
+art/sounds/bowling_music_ss_tipsy.ogg,SS Tipsy,https://archive.org/details/CallItDone,David-Sky Marchant,CC0
+art/sounds/bowling_music_tequila_moonrise.ogg,Tequila Moonrise,https://archive.org/details/TequilaMoonrise-IHateMyselfAndIWantToTieAndDye,Tequila Moonrise (Loyalty Freak Music),CC0
+art/sounds/bowling_music_paper_lagoon.ogg,The Paper Lagoon,tools/audio/bowling_music.py,Skyrise,Own work
+art/sounds/bowling_music_tuesday.ogg,"Tuesday: dinner party, R08-14; walla with dishes, S15-03; barroom walla, S11-16; crowd in barroom, S12-20; cocktail party walla, S06-13; bowling, S02-17; laughing, R15-85; laughing in waves, R07-48; men laughing, R15-82; glass toast",https://freesound.org/people/craigsmith/sounds/480724/; https://freesound.org/people/craigsmith/sounds/675070/; https://freesound.org/people/craigsmith/sounds/675184/; https://freesound.org/people/craigsmith/sounds/675182/; https://freesound.org/people/craigsmith/sounds/675041/; https://freesound.org/people/craigsmith/sounds/675333/; https://freesound.org/people/craigsmith/sounds/486183/; https://freesound.org/people/craigsmith/sounds/486177/; https://freesound.org/people/craigsmith/sounds/480806/; https://freesound.org/people/Flip_Book/sounds/850373/,craigsmith and Flip_Book,CC0
+art/textures/bowling_walnut/,dark_wood,https://polyhaven.com/a/dark_wood,Dario Barresi and Dimitrios Savva and Rico Cilliers,CC0
+art/models/bowling/,"Bowling seats, shoes, pins, trophies and popcorn made by tools/floors/bowling_concourse_meshes.py",Made for Skyrise,Skyrise,Own work
+art/textures/bowling/,"Bowling posters, photographs and labels made by tools/floors/bowling_concourse_art.py and bowling_bar_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/bowling_carpet/,Bowling alley carpets drawn by tools/floors/bowling_carpet.py,Made for Skyrise,Skyrise,Own work
+art/sounds/bowling_*.ogg,All other bowling sounds made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_bowling_*.ogg,All other bowling loops made by tools/audio/bowling_*.py,Made for Skyrise,Skyrise,Own work
+art/textures/pent_walnut/,black_walnut_veneer_01,https://polyhaven.com/a/black_walnut_veneer_01,Jenelle van Heerden,CC0
+art/textures/pent_parquet/,herringbone_parquet,https://polyhaven.com/a/herringbone_parquet,Jenelle van Heerden and Sergej Majboroda,CC0
+art/textures/pent_velvet/,velour_velvet,https://polyhaven.com/a/velour_velvet,colormass and Rico Cilliers,CC0
+art/textures/pent_deck/,wood_floor_deck,https://polyhaven.com/a/wood_floor_deck,Dimitrios Savva,CC0
+art/textures/pent_wallpaper/,Deco wallpaper drawn by tools/assets/penthouse.py,Made for Skyrise,Skyrise,Own work
+art/textures/pent_rug/,Deco rug drawn by tools/assets/penthouse.py,Made for Skyrise,Skyrise,Own work
+art/models/horse_head/,horse_head,https://polyhaven.com/a/horse_head,Tina,CC0
+art/models/brass_vase_03/,brass_vase_03,https://polyhaven.com/a/brass_vase_03,Rico Cilliers,CC0
+art/sounds/loop_penthouse_fire.ogg,A gas fire (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_fire_light.ogg,Gas catching light (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_shade.ogg,Motorized window shades (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_clock_tick.ogg,Grandfather clock ticking (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_clock_wind.ogg,Winding a clock (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_clock_strike.ogg,Clock striking once (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_piano_lid.ogg,Piano lid closing (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_umbrella.ogg,Umbrella opening (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_pen.ogg,Pen on paper (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_switch.ogg,Brass wall switch (made by tools/audio/penthouse_salon.py),Made for Skyrise,Skyrise,Own work
+art/textures/pent_paintings/,Abstract Deco paintings drawn by tools/assets/penthouse_salon.py,Made for Skyrise,Skyrise,Own work
+art/music/penthouse/flaxen_hair.ogg,"Debussy, La fille aux cheveux de lin, played by Alfred Cortot; Victrola disc of 1919",https://archive.org/details/78_a-la-fille-aux-cheveux-de-lin-the-maiden-with-flaxen-hair-b-mnestrels-mins_gbia0519434a,Alfred Cortot,Public domain (published 1919)
+art/music/penthouse/arabesque.ogg,"Debussy, First Arabesque, played by Ada Sassoli on harp; recorded 14 December 1920",https://archive.org/details/loc-jukebox-131743-first-arabesque,Ada Sassoli,Public domain (published 1920)
+art/music/penthouse/sarabande.ogg,"Bach, Sarabande in C, played by Pablo Casals on cello; recorded 23 April 1915",https://www.loc.gov/item/jukebox-751266/,Pablo Casals,Public domain (published 1915)
+art/music/penthouse/reverie.ogg,"Schumann, Traumerei, played by Mischa Elman and Josef Bonime; Victrola disc recorded 17 May 1911",https://archive.org/details/78_traumerei-reverie_mischa-elman-schumann-josef-bonime_gbia0010554a,Mischa Elman,Public domain (published 1911)
+art/music/penthouse/mazurka.ogg,"Chopin, Mazurka op. 63 no. 3, played by Sergei Rachmaninoff; recorded 27 December 1923",https://archive.org/details/loc-jukebox-38676-mazurka-in-c-sharp-minor-op-63-no-3,Sergei Rachmaninoff,Public domain (published 1923)
+art/music/penthouse/all_alone.ogg,"Irving Berlin, All Alone, waltz without words; recorded 12 September 1924",https://archive.org/details/loc-jukebox-71232-all-alone-waltz,Paul Whiteman Orchestra,Public domain (published 1924)
+art/music/penthouse/tin_roof.ogg,Tin Roof Blues; recorded 4 October 1923,https://archive.org/details/loc-jukebox-68232-tin-roof-blues,Original Memphis Five,Public domain (published 1923)
+art/music/penthouse/dinner_for_two.ogg,A waltz made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/music/penthouse/the_room.ogg,"A room being listened to, made by tools/audio/penthouse_listening.py from our own sounds and All Alone",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_band.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_carrier.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_crackle.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_music_box.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_static.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_box_lid.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_cello_a.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_cello_c.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_cello_d.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_cello_g.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_hum_answer.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_metronome.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_needle_down.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_needle_up.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_sip.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_wind.ogg,Made by tools/audio/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/textures/pent_records/,Record sleeves and labels drawn by tools/assets/penthouse_listening.py,Made for Skyrise,Skyrise,Own work
+art/models/brass_pan_01/,brass_pan_01,https://polyhaven.com/a/brass_pan_01,Rico Cilliers,CC0
+art/models/brass_pot_01/,brass_pot_01,https://polyhaven.com/a/brass_pot_01,Rico Cilliers,CC0
+art/models/brass_pot_02/,brass_pot_02,https://polyhaven.com/a/brass_pot_02,Rico Cilliers,CC0
+art/models/wine_bottles_01/,wine_bottles_01,https://polyhaven.com/a/wine_bottles_01,Rico Cilliers and Jurita Burger,CC0
+art/models/wooden_cutting_board/,wooden_cutting_board,https://polyhaven.com/a/wooden_cutting_board,Kuutti Siitonen,CC0
+art/models/lemon/,lemon,https://polyhaven.com/a/lemon,Kuutti Siitonen,CC0
+art/models/food_pears_asian_01/,food_pears_asian_01,https://polyhaven.com/a/food_pears_asian_01,Amal Kumar,CC0
+art/models/yellow_onion/,yellow_onion,https://polyhaven.com/a/yellow_onion,Kuutti Siitonen,CC0
+art/models/strawberry_chocolate_cake/,strawberry_chocolate_cake,https://polyhaven.com/a/strawberry_chocolate_cake,Kuutti Siitonen,CC0
+art/models/wooden_spoon/,wooden_spoon,https://polyhaven.com/a/wooden_spoon,Ronnie Barter,CC0
+art/textures/penthouse_kitchen/,The dining room's painting drawn by tools/assets/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_kitchen_gas.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_kitchen_mixer.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_kitchen_shaft.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_kitchen_tick.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_kitchen_whistle.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_bell.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_blow.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_butter.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_buzzer.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_chair.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_china.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_cut.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_dome.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_drawer.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_espresso.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_gong.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_ignite.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_latch.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_match.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_pop.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_pot.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_pour.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_steam.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_kitchen_tube.ogg,Made by tools/audio/penthouse_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/models/chess_set/,chess_set,https://polyhaven.com/a/chess_set,Riley Queen,CC0
+art/models/dartboard/,dartboard,https://polyhaven.com/a/dartboard,Satyaki Mandal,CC0
+art/sounds/loop_penthouse_pour.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_shaker.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_ball.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_card.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_chess.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_cue.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_cushion.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_dart.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_dart_pull.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_dart_throw.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_glass.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_pocket.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_rack.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_shuffle.ogg,Made by tools/audio/penthouse_games.py,Made for Skyrise,Skyrise,Own work
+art/textures/penthouse_games/,Photograph of an empty club drawn for the game room,Made for Skyrise,Skyrise,Own work
+art/models/round_spectacles/,round_spectacles,https://polyhaven.com/a/round_spectacles,Sean Buckley,CC0
+art/models/Ottoman_01/,Ottoman_01,https://polyhaven.com/a/Ottoman_01,Caspian Fortune,CC0
+art/models/bronze_whale_statue/,bronze_whale_statue,https://polyhaven.com/a/bronze_whale_statue,Tina,CC0
+art/models/vintage_pocket_watch/,vintage_pocket_watch,https://polyhaven.com/a/vintage_pocket_watch,Tal Swicegood,CC0
+art/textures/penthouse_globe/,Globe map drawn by tools/assets/penthouse_library.py from Natural Earth coastlines (public domain),https://www.naturalearthdata.com,Skyrise,Own work
+art/textures/penthouse_tower_painting/,Painting of the tower drawn by tools/assets/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_study_hiss.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_study_tone.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_library_drawer.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_library_globe.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_library_roll.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_library_swing.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_library_tilt.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_library_umbrella.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_bell.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_city.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_dial.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_key.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_paper.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_pip.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_receiver.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_return.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_ringing.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_tap.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_ticker.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_tumbler.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_study_vault.ogg,Made by tools/audio/penthouse_library.py,Made for Skyrise,Skyrise,Own work
+art/models/bench_vice_01/,bench_vice_01,https://polyhaven.com/a/bench_vice_01,Yann Kervran and Antanas Kep,CC0
+art/models/cross_pein_hammer/,cross_pein_hammer,https://polyhaven.com/a/cross_pein_hammer,Tics,CC0
+art/models/seadogs_compass/,seadogs_compass,https://polyhaven.com/a/seadogs_compass,Benny Weimer,CC0
+art/models/hand_plane_no4/,hand_plane_no4,https://polyhaven.com/a/hand_plane_no4,Satyaki Mandal,CC0
+art/models/screwdrivers_02/,screwdrivers_02,https://polyhaven.com/a/screwdrivers_02,BKS,CC0
+art/textures/penthouse_moon/,Moon drawn by tools/assets/penthouse_moon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_gears.ogg,Made by tools/audio/penthouse_model.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_orrery.ogg,Made by tools/audio/penthouse_model.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_projector.ogg,Made by tools/audio/penthouse_model.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_chalk.ogg,Made by tools/audio/penthouse_model.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_dial.ogg,Made by tools/audio/penthouse_model.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_mini_clock.ogg,Made by tools/audio/penthouse_model.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_mini_tap.ogg,Made by tools/audio/penthouse_model.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_pencil.ogg,Made by tools/audio/penthouse_model.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_tally.ogg,Made by tools/audio/penthouse_model.py,Made for Skyrise,Skyrise,Own work
+art/models/ceramic_vase_01/,ceramic_vase_01,https://polyhaven.com/a/ceramic_vase_01,James Ray Cock,CC0
+art/models/rubber_duck_toy/,rubber_duck_toy,https://polyhaven.com/a/rubber_duck_toy,Plat251,CC0
+art/models/wicker_basket_02/,wicker_basket_02,https://polyhaven.com/a/wicker_basket_02,Kuutti Siitonen,CC0
+art/models/calathea_orbifolia_01/,calathea_orbifolia_01,https://polyhaven.com/a/calathea_orbifolia_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/penthouse_bedroom/,Drawn by tools/assets/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_bedroom_alarm.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_bedroom_bath.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_bedroom_belt.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_bedroom_clock_tick.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_bedroom_music_box.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_bedroom_shower.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_bed.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_bell_far.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_bell_near.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_card_slide.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_clock_wind.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_cloth.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_curtain.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_drain.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_drawer_close.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_drawer_open.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_dream.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_duck.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_flush.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_glass.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_hairbrush.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_hangers.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_lamp_click.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_piece_fits.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_piece_up.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_puzzle_done.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_scale.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_spritz.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_tap.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_bedroom_wipe.ogg,Made by tools/audio/penthouse_bedroom.py,Made for Skyrise,Skyrise,Own work
+art/models/watering_can_metal_01/,watering_can_metal_01,https://polyhaven.com/a/watering_can_metal_01,Charles Nderitu,CC0
+art/sounds/loop_penthouse_terrace_clockwork.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_terrace_fire.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_terrace_fountain.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_terrace_tub.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_terrace_wheel.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_penthouse_terrace_wind.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_bird.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_chime.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_coin.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_creak.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_cup.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_kiln.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_match.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_plop.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_pour.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_putt.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_stroke.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_throw.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/sounds/penthouse_terrace_wind_up.ogg,Made by tools/audio/penthouse_terrace.py,Made for Skyrise,Skyrise,Own work
+art/textures/pent_collection/tightrope.jpg,Tight-Rope Walker (c. 1885),https://www.artic.edu/artworks/110867,Jean Louis Forain,CC0 1.0
+art/textures/pent_collection/paris_rain.jpg,Paris Street; Rainy Day (1877),https://www.artic.edu/artworks/20684,Gustave Caillebotte,CC0 1.0
+art/textures/pent_collection/orpheus.jpg,Orpheus (c. 1903–10),https://clevelandart.org/art/1926.25,"Odilon Redon (French, 1840–1916)",CC0 1.0
+art/textures/pent_collection/eye_balloon.jpg,"The Eye, Like a Strange Balloon Moves Towards Infinity, plate one from To Edgar Poe (1882)",https://www.artic.edu/artworks/79332,Odilon Redon,CC0 1.0
+art/textures/pent_collection/monks_stairs.jpg,Monks on the Staircase of the Villa of Maecenas at Tivoli (c. 1826),https://www.artic.edu/artworks/203323,François Marius Granet,CC0 1.0
+art/textures/pent_collection/poppies.jpg,Flowers: Poppies and Daisies (c. 1867),https://www.artic.edu/artworks/94240,Odilon Redon,CC0 1.0
+art/textures/pent_collection/parliament.jpg,"Houses of Parliament, London (1900–1)",https://www.artic.edu/artworks/16584,Claude Monet,CC0 1.0
+art/textures/pent_collection/inness_moonrise.jpg,Moonrise (1891),https://www.artic.edu/artworks/64754,George Inness,CC0 1.0
+art/textures/pent_collection/kanazawa_moon.jpg,"Full Moon on Kanazawa, Musashi (1857)",https://clevelandart.org/art/1924.967.b,"Utagawa Hiroshige (Japanese, 1797–1858)",CC0 1.0
+art/textures/pent_collection/point_judith.jpg,"Point Judith, Rhode Island (1867–68)",https://clevelandart.org/art/1970.161,"Martin Johnson Heade (American, 1819–1904)",CC0 1.0
+art/textures/pent_collection/dow_moonrise.jpg,Moonrise (c. 1915),https://clevelandart.org/art/1999.324,"Arthur Wesley Dow (American, 1857–1922)",CC0 1.0
+art/textures/pent_collection/strange_flower.jpg,Strange Flower (Little Sister of the Poor) (1880),https://www.artic.edu/artworks/90326,Odilon Redon,CC0 1.0
+art/textures/pent_collection/girl_window.jpg,The Girl by the Window (1893),https://www.artic.edu/artworks/154235,Edvard Munch,CC0 1.0
+art/textures/pent_collection/street_evening.jpg,Street at Evening in the Rain (1899),https://clevelandart.org/art/1948.156.11,"Pierre Bonnard (French, 1867–1947)",CC0 1.0
+art/textures/pent_collection/nocturne.jpg,Nocturne: Blue and Gold—Southampton Water (1872),https://www.artic.edu/artworks/56905,James McNeill Whistler,CC0 1.0
+art/textures/pent_collection/bedroom.jpg,The Bedroom (1889),https://www.artic.edu/artworks/28560,Vincent van Gogh,CC0 1.0
+art/textures/pent_collection/closed_eyes.jpg,Closed Eyes (1890),https://clevelandart.org/art/1927.306,"Odilon Redon (French, 1840–1916)",CC0 1.0
+art/textures/pent_collection/flower_clouds.jpg,Flower Clouds (c. 1903),https://www.artic.edu/artworks/76395,Odilon Redon,CC0 1.0

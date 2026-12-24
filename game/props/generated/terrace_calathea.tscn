@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/calathea_orbifolia_01/calathea_orbifolia_01.gltf" id="ext_1"]
+
+[node name="TerraceCalathea" type="StaticBody3D" unique_id=610988845]
+
+[node name="CalatheaOrbifolia010" parent="." unique_id=2055611389 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="calathea_orbifolia_01_b" parent="CalatheaOrbifolia010" index="1" unique_id=957702713]
+visible = false
+
+[node name="calathea_orbifolia_01_c" parent="CalatheaOrbifolia010" index="2" unique_id=957702714]
+visible = false
+
+[node name="calathea_orbifolia_01_d" parent="CalatheaOrbifolia010" index="3" unique_id=957702715]
+visible = false
+
+[node name="calathea_orbifolia_01_e" parent="CalatheaOrbifolia010" index="4" unique_id=957702716]
+visible = false
+
+[editable path="CalatheaOrbifolia010"]

@@ -91,7 +91,7 @@ func test_papers_can_be_read_or_taken_along() -> void:
 	for i: int in 3:
 		if desk._find_in(i).begins_with("office_machines/"):
 			desk.slide(i, true, true)
-	var paper := desk.find_children("*", "Document", true, false)[0] as OfficePaper
+	var paper := desk.find_children("*", "Document", true, false)[0] as PrintedForm
 	var text := paper.text
 	paper.use(game.player)
 	equal(game.player.station, paper, "station while reading")

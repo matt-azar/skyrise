@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/wicker_basket_02/wicker_basket_02.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.44, 0.42, 0.44)
+
+[node name="BathroomBasket" type="StaticBody3D" unique_id=1872048906]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+shape = SubResource("box_1")
+
+[node name="WickerBasket021" parent="." unique_id=384754356 instance=ExtResource("ext_1")]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 0, 0, 0)
+
+[node name="wicker_basket_02_lid" parent="WickerBasket021" index="1" unique_id=607914557]
+visible = false
+
+[node name="WickerBasket022" parent="." unique_id=384754357 instance=ExtResource("ext_1")]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, -0.34, 0.24, 0.08)
+
+[node name="wicker_basket_02_base" parent="WickerBasket022" index="0" unique_id=1944933664]
+visible = false
+
+[editable path="WickerBasket021"]
+[editable path="WickerBasket022"]

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/brass_vase_03/brass_vase_03.gltf" id="ext_1"]
+
+[node name="SalonVase" type="StaticBody3D" unique_id=1096707072]
+
+[node name="BrassVase030" parent="." unique_id=177357919 instance=ExtResource("ext_1")]

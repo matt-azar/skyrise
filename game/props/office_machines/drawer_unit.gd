@@ -200,7 +200,7 @@ func _lay_item(id: String, inside: Node3D, room: Vector3, drawer: int) -> void:
 
 
 func _lay_paper(id: String, inside: Node3D, room: Vector3, drawer: int) -> void:
-	var paper := OfficePaper.new()
+	var paper := PrintedForm.new()
 	paper.name = "Paper"
 	paper.text = id
 	inside.add_child(paper)

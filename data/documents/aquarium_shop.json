@@ -1,0 +1,121 @@
+{
+	"visitors": {
+		"name": "visitors' book", "style": "letter", "size": [0.36, 0.25],
+		"pages": [[
+			{"title": "Visitors", "points": 44}, {"line": true},
+			{"hand": "Lovely. The turtle remembered us.   - The Hales", "points": 33},
+			{"hand": "Second visit. Same as the first.   - R.", "points": 33},
+			{"hand": "We counted 25.   - Class 4B", "points": 33, "color": "7a2f1c"},
+			{"hand": "Third visit. Same as the first.   - R.", "points": 33},
+			{"hand": "Very quiet. Nobody hurried us.   - D. Marsh", "points": 33, "color": "2c4a3a"},
+			{"hand": "Thank you for finding my coat.", "points": 33, "color": "2a2622"}
+		]]
+	},
+	"leaflet": {
+		"name": "leaflet", "style": "plain", "size": [0.105, 0.21], "paper": "e6efe4", "accent": "14504e",
+		"pages": [[
+			{"title": "Full Fathom", "center": true, "points": 86}, {"line": true},
+			{"text": "The aquarium at the top of the city. Two floors, ten depths, twenty-four animals.", "points": 44},
+			{"gap": 12},
+			{"text": "Start at the surface. Every room is deeper than the last. Take your time. The water does.", "points": 44},
+			{"gap": 12},
+			{"text": "Take a spotter's card from the desk. Look at an animal, press F.", "points": 44},
+			{"gap": 12},
+			{"text": "Feeding times are on the Today board. You may help.", "points": 44}
+		], [
+			{"title": "Good to know", "points": 66}, {"line": true},
+			{"text": "You may tap the glass, softly.", "points": 44},
+			{"text": "You may use the lights.", "points": 44},
+			{"text": "Your coat will be dry when you come back for it.", "points": 44},
+			{"text": "The stairs in the shop come up. The stairs in the hall go down.", "points": 44},
+			{"text": "The Well is open. Please keep one hand on the rail.", "points": 44},
+			{"gap": 16},
+			{"small": "Opened 1962. The water has been changed since, mostly.", "points": 44}
+		]]
+	},
+	"map": {
+		"name": "floor map", "style": "plain", "size": [0.24, 0.27], "paper": "efe8d2", "accent": "14504e",
+		"pages": [[
+			{"title": "Level 5, the surface", "points": 56, "center": true}, {"line": true},
+			{"text": "Stairs are marked in gold.", "center": true, "points": 28},
+			{"picture": "map_5"}
+		], [
+			{"title": "Level 4, below", "points": 56, "center": true}, {"line": true},
+			{"text": "Come up by the Tide Room.", "center": true, "points": 28},
+			{"picture": "map_4"}
+		]]
+	},
+	"card_tower": {
+		"name": "postcard", "style": "letter", "size": [0.15, 0.1],
+		"pages": [[{"picture": "card_tower"}], [{"small": "Full Fathom, level 5. View from the water.", "center": true}, {"gap": 300}, {"small": "Place stamp here, or do not."}]]
+	},
+	"card_whale": {
+		"name": "written postcard", "style": "letter", "size": [0.15, 0.1],
+		"pages": [[{"picture": "card_whale"}], [
+			{"hand": "Dear you,", "points": 39},
+			{"hand": "The weather is the same at every depth. I have been to look at the Well and am still deciding. They keep your coat for you. The whale has no name either. Come down when you get this.", "points": 39},
+			{"small": "No stamp. It was in the rack.", "center": true}
+		]]
+	},
+	"card_well": {
+		"name": "postcard", "style": "letter", "size": [0.15, 0.1],
+		"pages": [[{"picture": "card_well"}], [{"small": "The Well. Depth: ask again.", "center": true}, {"gap": 300}, {"small": "Printed from memory."}]]
+	},
+	"card_octopus": {
+		"name": "postcard", "style": "letter", "size": [0.15, 0.1],
+		"pages": [[{"picture": "card_octopus"}], [{"small": "Prospera, giant Pacific octopus. She chose this picture.", "center": true}]]
+	},
+	"menu": {
+		"name": "cafe card", "style": "menu", "size": [0.16, 0.22], "paper": "12302e", "accent": "d9b46a",
+		"pages": [[
+			{"title": "Cafe at 0 m", "center": true}, {"line": true},
+			{"columns": [["Tea", "help yourself"], ["Coffee", "help yourself"], ["Cocoa", "help yourself"], ["Croissant", "fresh"], ["Fish", "not here"]]},
+			{"gap": 16},
+			{"text": "Tables by the window have the best view of the rain."},
+			{"gap": 10},
+			{"small": "The table for two is taken. They will not be long.", "center": true}
+		]]
+	},
+	"guide": {
+		"name": "The Keeper's Handbook", "style": "letter", "size": [0.16, 0.22],
+		"pages": [[
+			{"title": "The Keeper's Handbook", "center": true}, {"small": "Eleventh printing, with corrections", "center": true}, {"line": true},
+			{"text": "1. Say good morning to the tanks before you turn on the lights. They have been up for hours."},
+			{"text": "2. Feed from the surface down. By the time you reach Midnight, bring squid."},
+			{"text": "3. Count the animals at closing."}
+		], [
+			{"text": "4. If the count is one short, count again."},
+			{"text": "5. If the count is one over, write down twenty-four and go home."},
+			{"text": "6. The octopus is allowed in the kitchen. She is not allowed the keys."},
+			{"text": "7. An empty tank is still an exhibit. Keep the glass clean."},
+			{"text": "8. Nobody has ever fallen into the Well. Keep it that way, or keep it quiet."}
+		]]
+	},
+	"song": {
+		"name": "book of sea songs", "style": "letter", "size": [0.15, 0.21], "paper": "e8e0c8",
+		"pages": [[
+			{"title": "Ariel's Song", "center": true}, {"line": true},
+			{"text": "Full fathom five thy father lies;"}, {"text": "Of his bones are coral made;"}, {"text": "Those are pearls that were his eyes:"}, {"text": "Nothing of him that doth fade"},
+			{"text": "But doth suffer a sea-change"}, {"text": "Into something rich and strange."}, {"text": "Sea-nymphs hourly ring his knell:"},
+			{"gap": 10}, {"small": "W. Shakespeare, The Tempest"}, {"gap": 10},
+			{"hand": "One line for each room. Where is the last one?", "points": 40}
+		]]
+	},
+	"chart_harbor": {
+		"name": "harbor chart", "style": "plain", "size": [0.5, 0.36],
+		"pages": [[{"picture": "chart_harbor"}]]
+	},
+	"chart_well": {
+		"name": "drawing of the Well", "style": "blueprint", "size": [0.3, 0.42],
+		"pages": [[{"picture": "chart_well"}]]
+	},
+	"ledger": {
+		"name": "specimen ledger", "style": "typed", "size": [0.24, 0.3],
+		"pages": [[
+			{"title": "Specimens"}, {"line": true},
+			{"columns": [["11", "Lancelet", "1931"], ["12", "Sea potato", "1931"], ["13", "Bristle worm", "1948"], ["14", "Ribbon weed", "1948"], ["15", "Pipefish", "1962"], ["16", "Glass squid", "1962"], ["17", "Not opened", "1962"], ["18", "Returned", "-"]]},
+			{"gap": 12},
+			{"hand": "Whale: arrived in 214 crates. 213 on the list.", "points": 44}
+		]]
+	}
+}

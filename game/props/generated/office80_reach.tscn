@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/office80/reach.gd" id="ext_1"]
+
+[node name="Office80Reach" type="StaticBody3D" unique_id=1184099883]
+script = ExtResource("ext_1")

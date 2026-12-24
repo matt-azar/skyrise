@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/penthouse/dining_bell.gd" id="ext_1"]
+
+[node name="PkBell" type="StaticBody3D" unique_id=1745068558]
+script = ExtResource("ext_1")

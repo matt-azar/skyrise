@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/bowling/table_score_beads.gd" id="ext_1"]
+
+[node name="BowlingScoreBeads" type="StaticBody3D" unique_id=1679364641]
+script = ExtResource("ext_1")

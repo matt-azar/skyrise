@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/penthouse/library_ladder.gd" id="ext_1"]
+
+[node name="LibraryLadderRail" type="StaticBody3D" unique_id=552607581]
+script = ExtResource("ext_1")
