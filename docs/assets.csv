@@ -1808,3 +1808,7 @@ art/sounds/*rome_street_*.ogg,"Sounds of the street in Rome made by tools/audio/
 art/voices/rome_street/,"Lines from Julius Caesar and one of our own, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
 art/models/rome_tiber_*/,"Scarfs, reliefs, garlands, a coronet, reeds and a boat made by tools/rome/tiber_models.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_tiber_*.ogg,"The river, the crowd and the race made by tools/audio/rome_tiber.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_brutus/,"Fruit trees, grass, ivy, cloaks, hats and fruit grown by tools/rome/brutus_models.py",Made for Skyrise,Skyrise,Own work
+art/pictures/rome_brutus/,"Letters in several hands written by tools/rome/brutus_letters.py, and the garden table and calendar drawn by brutus_boards.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_brutus_*.ogg,"The orchard, the clock and the street behind the door, made by tools/audio/rome_brutus.py",Made for Skyrise,Skyrise,Own work
+art/voices/rome_brutus/,"Lines of the play, spoken by kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
