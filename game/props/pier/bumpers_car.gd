@@ -9,8 +9,9 @@ const SQUARE := 2.5
 const COCKPIT := Vector2(0.335, 0.385)
 const COCKPIT_BACK := 0.15
 const SHOULDER := 0.42 # Where the sides begin to curve in.
-const AROUND := 56
+const AROUND := 44
 const EYE := Vector3(0, 1.1, 0.27)
+const COUNTER := Vector3(0, 0.785, -0.265)
 const WHEEL_AT := Vector3(0, 0.79, -0.045)
 
 static var _body_mesh: ArrayMesh
@@ -160,7 +161,7 @@ static func _build_body(pole: float) -> ArrayMesh:
 		m.block(Vector3(0.5, 0.008, 0.012), Vector3(0, 0.243, -0.16 + i * 0.04), "gray")
 	# The rubber ring, a steel band in its groove, and what is left of its white line.
 	for spec: Array in [[0.0, 0.205, 0.05], [0.028, 0.265, 0.062], [0.0, 0.325, 0.045]]:
-		m.rod(_loop(HALF + Vector2.ONE * float(spec[0]), spec[1]), spec[2], "rubber", 10)
+		m.rod(_loop(HALF + Vector2.ONE * float(spec[0]), spec[1]), spec[2], "rubber", 8)
 	m.rod(_loop(HALF + Vector2.ONE * 0.089, 0.292), 0.0065, "tape", 5)
 	m.rod(_loop(HALF + Vector2.ONE * 0.004, 0.372), 0.008, "chrome", 6)
 	for i: int in 14: # Bolts
@@ -245,16 +246,16 @@ static func _add_sides(m: PierBumpersMesh) -> void:
 		var tail := Vector3.ZERO
 		for i: int in 11: # Each row goes up one side, over the edge and down the other.
 			var t := i / 10.0
-			var back := lerpf(0.0, 0.655, t)
+			var back := lerpf(0.08, 0.66, t)
 			var foot := _side(minf(back, 0.63), 0.575)
-			var top := lerpf(0.6, 0.79, pow(t, 1.3))
-			var x := foot.x * lerpf(0.97, 0.93, t)
+			var top := lerpf(0.62, 0.92, pow(t, 1.25))
+			var x := foot.x * lerpf(0.96, 0.99, t)
 			var thick := 0.01 + 0.024 * t
 			var row := PackedVector3Array()
 			for one: Vector2 in [Vector2(1.7, 0), Vector2(1.1, 0.4), Vector2(0.8, 0.85), Vector2(0, 1), Vector2(-0.8, 0.85), Vector2(-1.2, 0.4), Vector2(-2.2, 0)] as Array[Vector2]:
 				row.append(Vector3(side * (x + one.x * thick), lerpf(foot.y - 0.02, top, one.y), back))
 			fin.append(row)
-			tail = Vector3(side * x, top - 0.055, back)
+			tail = Vector3(side * x, top - 0.12, back)
 		m.sheet(fin, "trim", side < 0.0)
 		m.limb([tail + Vector3(0, 0, -0.16), tail + Vector3(0, 0, -0.03), tail + Vector3(0, 0, 0.012)], [0.012, 0.04, 0.043], "trim", 14)
 		m.limb([tail + Vector3(0, 0, 0.005), tail + Vector3(0, 0, 0.03), tail + Vector3(0, 0, 0.05)], [0.034, 0.032, 0.012], "red_lens", 14)
@@ -271,6 +272,8 @@ static func _add_cabin(m: PierBumpersMesh) -> void:
 	# Dashboard with one dial and a slot.
 	m.block(Vector3(0.5, 0.12, 0.03), Vector3(0, 0.655, -0.17), "trim", 0.012, Vector3(-0.25, 0, 0))
 	m.turned([Vector2(0.034, 0), Vector2(0.036, 0.012), Vector2(0.028, 0.014), Vector2(0, 0.01)], Vector3(0.17, 0.66, -0.158), "chrome", Vector3(0, 0.25, 1), 16)
+	m.block(Vector3(0.17, 0.062, 0.07), COUNTER, "iron", 0.014, Vector3(-0.35, 0, 0)) # Counts the driver's hits
+	m.block(Vector3(0.142, 0.044, 0.004), COUNTER + Vector3(0, 0.0115, 0.0335), "dark", 0.0, Vector3(-0.35, 0, 0))
 	m.block(Vector3(0.05, 0.006, 0.006), Vector3(-0.17, 0.665, -0.153), "dark", 0.0, Vector3(-0.25, 0, 0))
 	m.rod([Vector3(0, 0.5, -0.24), WHEEL_AT + Vector3(0, -0.03, -0.045)], 0.019, "iron", 10)
 	m.block(Vector3(0.1, 0.02, 0.15), Vector3(0.12, 0.29, -0.14), "gray", 0.008, Vector3(0.55, 0, 0))
@@ -293,7 +296,7 @@ static func _build_wheel() -> ArrayMesh:
 	var m := PierBumpersMesh.new()
 	m.ring(0.158, 0.0125, Transform3D.IDENTITY, "cream", 32, 10)
 	for i: int in 3:
-		var turn := TAU * i / 3.0 + PI / 6.0
+		var turn := TAU * i / 3.0 + PI / 2.0
 		var out := Vector3(cos(turn), 0, sin(turn))
 		m.limb([out * 0.02 + Vector3.DOWN * 0.03, out * 0.09 + Vector3.DOWN * 0.018, out * 0.155], [0.012, 0.008, 0.007], "chrome", 6)
 	m.turned([Vector2(0.018, -0.05), Vector2(0.034, -0.04), Vector2(0.036, -0.022), Vector2(0.02, -0.008), Vector2(0, -0.004)], Vector3.ZERO, "coral", Vector3.UP, 18)

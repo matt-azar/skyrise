@@ -7,7 +7,7 @@ extends RefCounted
 enum Pattern { ROSES, WILLOW, DOTS, HARLEQUIN, SWAGS, SPRIGS, POT, PLAIN }
 
 const GLAZE := Color("d9cdb0")
-const GILT := Color("9a7a3e")
+const GILT := Color("91733c")
 const PRINT := Color(0, 0, 0, 0) # Stands for the pattern.
 const DOOR := 0.36 # Half the angle of the doorway in a cup that people ride.
 const SILL := 0.3 # The doorway's foot.
@@ -232,7 +232,7 @@ func _put(tint: Color, uv: Vector2, around: float) -> void:
 	var color := tint.srgb_to_linear()
 	color.a = 1.0 if tint.a == 0.0 else 0.0
 	_colors.append(color)
-	_uv.append(uv)
+	_uv.append(uv if tint != GILT else Vector2(0, 5)) # Which the shader makes metal.
 	# Parts without the pattern have no place in the picture of the cracks, except the foot, which has none.
 	_once.append(Vector2(around, uv.y if tint.a == 0.0 else 0.93))
 

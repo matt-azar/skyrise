@@ -19,7 +19,7 @@ const COUNTER := -1.55 # How fast a saucer turns for each turn of the table.
 const MOST_SPIN := 3.4
 const PULL := 2.3 # What arms can add, in radians a second each second.
 const DRAG := 0.42
-const EYE := Vector3(0, 1.13, 0.43)
+const EYE := Vector3(0, 1.15, 0.44)
 const FIRST := deg_to_rad(20) # The way out of the first cup.
 
 var seat: PierSeat
@@ -117,6 +117,7 @@ func _get_in() -> void:
 			mine = i
 	_ridden = 0.0
 	_take_cup()
+	seat._turn(Vector2(0, -0.36)) # Down at the wheel
 	start()
 	seat.say_hint("Hold [A] or [D]  Turn the wheel      Mouse  Look      [Q]  Another cup      [Esc]  Get out")
 
@@ -249,7 +250,7 @@ func _build_cup(i: int) -> void:
 	var bench := part(_bench(), Vector3.ZERO, cup)
 	bench.set_instance_shader_parameter(&"trim", Color(["6d2f28", "2f4a55", "7a5a35", "2b2d3a", "5d2a2a", "3c5648"][i]))
 	bench.set_instance_shader_parameter(&"luck", i * 0.8)
-	var wheel := pivot(Vector3(0, 0.69, 0), saucer)
+	var wheel := pivot(Vector3(0, 0.77, 0), saucer)
 	_wheels.append(wheel)
 	part(_wheel(), Vector3.ZERO, wheel)
 	spins.append(0.0)
@@ -269,7 +270,7 @@ func _bench() -> ArrayMesh:
 			cushion.append(_arc(point, gap))
 		for point: Vector2 in [Vector2(0.42, 0.1), Vector2(0.42, 0.34)] as Array[Vector2]:
 			front.append(_arc(point, gap))
-		m.sheet(cushion, "trim", true)
+		m.sheet(cushion, "vinyl", true)
 		m.sheet(front, "cream", true)
 		for side: float in [-1.0, 1.0]: # Ends beside the doorway
 			var turn := -PI / 2.0 + side * gap
@@ -281,8 +282,8 @@ func _bench() -> ArrayMesh:
 		for i: int in 11: # The back rest is a padded band.
 			var turn := -PI / 2.0 + gap + (TAU - 2.0 * gap) * (i + 0.5) / 11.0
 			var out := Vector3(cos(turn), 0, sin(turn))
-			m.block(Vector3(0.34, 0.2, 0.045), out * 0.672 + Vector3.UP * 0.61, "trim", 0.02, Vector3(0, PI / 2.0 - turn, 0))
-		m.rod([Vector3(0, 0.1, 0), Vector3(0, 0.66, 0)] as Array[Vector3], 0.032, "iron", 12)
+			m.block(Vector3(0.34, 0.2, 0.045), out * 0.672 + Vector3.UP * 0.61, "vinyl", 0.02, Vector3(0, PI / 2.0 - turn, 0))
+		m.rod([Vector3(0, 0.1, 0), Vector3(0, 0.74, 0)] as Array[Vector3], 0.032, "iron", 12)
 		m.turned([Vector2(0.11, 0.1), Vector2(0.1, 0.125), Vector2(0.05, 0.14), Vector2(0.04, 0.2)] as Array[Vector2], Vector3.ZERO, "iron", Vector3.UP, 16)
 		return m.commit()) as ArrayMesh
 

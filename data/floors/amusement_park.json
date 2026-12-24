@@ -160,7 +160,8 @@
     {"id": "bumpers_arena", "at": [-3.3, -11.55], "y": 2.8, "size": [0.3, 0.3], "energy": 1.5, "range": 6.5, "color": "#ffc58a", "panel": false, "repeat": {"count": [2, 1], "step": [6.6, 0]}, "storey": 1},
     {"id": "bumpers_walk", "at": [-3.6, -6.5], "y": 3.2, "size": [0.2, 0.2], "energy": 0.9, "range": 5.5, "color": "#ffc58a", "panel": false, "repeat": {"count": [2, 1], "step": [7.2, 0]}, "storey": 1},
     {"id": "bumpers_tea_pot", "at": [0, -10.6], "y": 3.8, "size": [0.4, 0.4], "energy": 1.5, "range": 6.0, "color": "#ffc58a", "panel": false, "storey": 3},
-    {"id": "bumpers_tea_corners", "at": [-6.4, -13.2], "y": 3.3, "size": [0.3, 0.3], "energy": 0.9, "range": 5.0, "color": "#ff9a7c", "panel": false, "repeat": {"count": [2, 2], "step": [12.8, 7]}, "storey": 3}
+    {"id": "bumpers_tea_corners", "at": [-6.4, -13.2], "y": 3.3, "size": [0.3, 0.3], "energy": 1.2, "range": 5.5, "color": "#ffc58a", "panel": false, "repeat": {"count": [2, 2], "step": [12.8, 7]}, "storey": 3},
+    {"id": "bumpers_tea_walk", "at": [0, -5.9], "y": 3.7, "size": [0.3, 0.3], "energy": 0.9, "range": 5.0, "color": "#ff9a7c", "panel": false, "storey": 3}
   ],
   "wells": [
     {"id": "coaster_well", "rect": [-19.85, -14.85, -10.4, 14.85], "from": 0, "to": 3, "material": "pier_iron_cream"},

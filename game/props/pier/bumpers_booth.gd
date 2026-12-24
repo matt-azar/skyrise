@@ -25,26 +25,32 @@ func _ready() -> void:
 		box(Vector3(0.016, 0.17, 0.006), Vector3(x, 0.085, 0), "#96663c r0.35 m0.9", _blade)
 	rounded(Vector3(0.13, 0.03, 0.022), 0.008, Vector3(0, 0.165, 0), "#1f1a18 r0.5", _blade)
 	cylinder(0.016, 0.1, Vector3(0, 0.215, 0), "#7d2b22 r0.45", _blade)
+	BarMesh.merge(_blade)
 	switch = handle("Run a round", Vector3(0.24, 0.36, 0.2), Vector3(-0.42, 0.04, 0.05), _throw, desk)
 	_toggle = pivot(Vector3(-0.17, -0.02, 0.02), desk)
 	cylinder(0.009, 0.06, Vector3(0, 0.03, 0), "#a8874a r0.4 m0.7", _toggle)
 	ball(0.014, Vector3(0, 0.062, 0), "#1f1a18 r0.4", _toggle)
 	handle("Switch the bulbs", Vector3(0.14, 0.2, 0.14), Vector3(-0.17, 0.0, 0.05), _light, desk)
-	_dial(Vector3(0.04, 0.0, 0.0), 0.075, desk)
-	_dial(Vector3(0.28, 0.035, 0.0), 0.1, desk)
+	var still := pivot(Vector3.ZERO, desk)
+	_dial(Vector3(0.04, 0.0, 0.0), 0.075, still)
+	_dial(Vector3(0.28, 0.035, 0.0), 0.1, still)
 	for i: int in 7:
 		var turn := lerpf(-0.95, 0.95, i / 6.0)
-		box(Vector3(0.003, 0.012, 0.001), Vector3(0.04 - sin(turn) * 0.062, -0.005 + cos(turn) * 0.062, 0.0335), "#26211d r0.6", desk).rotation.z = turn
+		box(Vector3(0.003, 0.012, 0.001), Vector3(0.04 - sin(turn) * 0.062, -0.005 + cos(turn) * 0.062, 0.0335), "#26211d r0.6", still).rotation.z = turn
 	for i: int in 9:
 		var turn := -TAU * i / 9.0
-		words(str(i * 10), 0.017, Vector3(0.28 - sin(turn) * 0.076, 0.035 + cos(turn) * 0.076, 0.0338), Color("26211d"), "sign", desk)
+		if i % 3 != 0:
+			box(Vector3(0.003, 0.014, 0.001), Vector3(0.28 - sin(turn) * 0.082, 0.035 + cos(turn) * 0.082, 0.0335), "#26211d r0.6", still).rotation.z = turn
+			continue
+		words(str(i * 10), 0.021, Vector3(0.28 - sin(turn) * 0.076, 0.035 + cos(turn) * 0.076, 0.0338), Color("26211d"), "sign", desk)
 	words("VOLTS", 0.014, Vector3(0.04, -0.035, 0.0338), Color("26211d"), "sign", desk)
 	words("ROUND, SECONDS", 0.017, Vector3(0.28, -0.085, 0.0145), Color("d9ccaa"), "sign", desk)
 	words("CARS", 0.024, Vector3(-0.42, -0.135, 0.0145), Color("d9ccaa"), "sign", desk)
 	words("BULBS", 0.02, Vector3(-0.17, -0.085, 0.0145), Color("d9ccaa"), "sign", desk)
 	for y: float in [-0.06, 0.1]: # The switch's hinge and jaws
 		for x: float in [-0.045, 0.045]:
-			box(Vector3(0.026, 0.028, 0.03), Vector3(-0.42 + x, y, 0.02), "#96663c r0.4 m0.8", desk)
+			box(Vector3(0.026, 0.028, 0.03), Vector3(-0.42 + x, y, 0.02), "#96663c r0.35 m0.9", still)
+	BarMesh.merge(still)
 	_needle = pivot(Vector3(0.04, -0.005, 0.034), desk)
 	box(Vector3(0.004, 0.075, 0.002), Vector3(0, 0.034, 0), "#7d2b22 r0.6", _needle)
 	_hand = pivot(Vector3(0.28, 0.035, 0.034), desk)

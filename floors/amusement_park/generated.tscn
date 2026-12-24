@@ -10314,33 +10314,46 @@ omni_attenuation = 0.8
 
 [node name="BumpersTeaCorners_1_1" type="OmniLight3D" parent="Lights" unique_id=153486707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 15.3, -13.2)
-light_color = Color(1, 0.6039216, 0.4862745, 1)
-light_energy = 2.34
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 3.12
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
+omni_range = 5.5
 omni_attenuation = 0.8
 
 [node name="BumpersTeaCorners_1_2" type="OmniLight3D" parent="Lights" unique_id=153486708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 15.3, -6.2)
-light_color = Color(1, 0.6039216, 0.4862745, 1)
-light_energy = 2.34
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 3.12
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
+omni_range = 5.5
 omni_attenuation = 0.8
 
 [node name="BumpersTeaCorners_2_1" type="OmniLight3D" parent="Lights" unique_id=153487796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 15.3, -13.2)
-light_color = Color(1, 0.6039216, 0.4862745, 1)
-light_energy = 2.34
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 3.12
 light_size = 0.3
 light_specular = 0.0
 light_bake_mode = 1
+omni_range = 5.5
 omni_attenuation = 0.8
 
 [node name="BumpersTeaCorners_2_2" type="OmniLight3D" parent="Lights" unique_id=153487797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 15.3, -6.2)
+light_color = Color(1, 0.77254903, 0.5411765, 1)
+light_energy = 3.12
+light_size = 0.3
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 5.5
+omni_attenuation = 0.8
+
+[node name="BumpersTeaWalk" type="OmniLight3D" parent="Lights" unique_id=403946022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.7, -5.9)
 light_color = Color(1, 0.6039216, 0.4862745, 1)
 light_energy = 2.34
 light_size = 0.3

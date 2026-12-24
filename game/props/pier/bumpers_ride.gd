@@ -74,8 +74,8 @@ func _ready() -> void:
 	seat.pressed.connect(_on_pressed)
 	_hum = loop("loop_pier_bumpers_cars", Vector3(0, 0.6, 0), -7.0, 22.0)
 	_own = loop("loop_pier_bumpers_own", Vector3.ZERO, -14.0, 8.0)
-	_dash = words("000", 0.052, Vector3(0, 0.735, -0.135), Color("e9d9a8"), "sign", cars[0].body)
-	_dash.rotation.x = -0.6
+	_dash = words("000", 0.046, PierBumpersCar.COUNTER + Vector3(0, 0.0125, 0.0365), Color("e9d9a8"), "sign", cars[0].body)
+	_dash.rotation.x = -0.35
 	_dash.hide()
 	set_process(false)
 
@@ -159,6 +159,7 @@ func _get_in() -> void:
 	_ridden = 0.0
 	hits = 0
 	_take_seat()
+	seat._turn(Vector2(0, -0.14)) # A little down, to see the wheel
 	start()
 	seat.say_hint("[W] [S]  Drive      [A] [D]  Steer      Mouse  Look      [Q]  Another car      [Esc]  Get out")
 

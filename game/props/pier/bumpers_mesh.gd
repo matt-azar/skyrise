@@ -6,8 +6,9 @@ extends RefCounted
 ## Color, roughness, metal, rust and glow. "paint" and "trim" take the owner's colors.
 const LOOKS: Dictionary[String, Array] = {
 	"paint": ["ffffff", 0.62, 0.0, 0.3, 0.0],
+	"vinyl": ["ffffff", 0.6, 0.0, 0.0, 0.0], # In the second color
 	"trim": ["ffffff", 0.62, 0.0, 0.4, 0.0],
-	"chrome": ["a9a59c", 0.34, 0.85, 0.34, 0.0],
+	"chrome": ["b9b2a4", 0.36, 0.5, 0.34, 0.0],
 	"rubber": ["24211f", 0.93, 0.0, 0.0, 0.0],
 	"gray": ["5b5751", 0.9, 0.0, 0.0, 0.0],
 	"dark": ["1b1816", 0.95, 0.0, 0.1, 0.0],
@@ -180,7 +181,7 @@ func _put_sheet(rows: Array[PackedVector3Array], look: String, inside: bool, clo
 func _put(points: PackedVector3Array, normals: PackedVector3Array, look: String) -> void:
 	var spec := LOOKS[look]
 	var color := Color(String(spec[0])).srgb_to_linear()
-	color.a = 0.5 if look == "paint" else 0.0 if look == "trim" else 1.0
+	color.a = 0.5 if look == "paint" else 0.0 if look in ["trim", "vinyl"] else 1.0
 	var colors := PackedColorArray()
 	var surface := PackedVector2Array()
 	var wear := PackedVector2Array()

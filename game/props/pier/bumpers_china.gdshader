@@ -24,7 +24,8 @@ void fragment() {
 	float staple = smoothstep(0.35, 0.65, hurt.g);
 	color = mix(color, vec3(0.34, 0.29, 0.22), staple);
 	ALBEDO = color;
-	METALLIC = staple * 0.8;
-	ROUGHNESS = mix(mix(0.24, 0.45, staple), 0.95, smoothstep(0.35, 0.6, hurt.b));
+	float gilt = step(4.0, UV.y);
+	METALLIC = max(staple * 0.8, gilt * 0.45);
+	ROUGHNESS = mix(mix(mix(0.24, 0.42, gilt), 0.45, staple), 0.95, smoothstep(0.35, 0.6, hurt.b));
 	SPECULAR = 0.5;
 }

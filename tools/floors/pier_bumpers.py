@@ -231,15 +231,12 @@ def parlor_chair(x, z, yaw, small=1.0, pushed=0.0):
 def tea_table(chairs, r=0.36, h=0.74, small=1.0):
     """A little round table on one iron leg, under a cloth that has been washed too often."""
     cloth, trim = "#c9bda0 r0.98", "#9c5a4c r0.98"
-    parts = [lathe([[0.0, 0.0], [r, 0.0], [r + 0.012, -0.008 + 0.0]][::-1] if False else [[r + 0.014, 0], [r + 0.012, 0.012], [r, 0.02], [0, 0.021]], 0, h - 0.021, 0, cloth, sides=36), cyl(0.05, h - 0.03, 0, 0, 0, RUSTY["cream"]), hit(r * 1.5, h, r * 1.5, 0, 0, 0)]
-    flaps = 14
-    for i in range(flaps): # The cloth hangs in folds, longer at the corners.
-        a = 360 * i / flaps
-        drop = 0.2 + 0.05 * (i % 2)
-        w = 2 * (r + 0.02) * sin(pi / flaps) + 0.02
-        x, z = (r + 0.018 + 0.008 * (i % 2)) * sin(radians(a)), (r + 0.018 + 0.008 * (i % 2)) * cos(radians(a))
-        parts += [prism([[-w / 2, drop], [w / 2, drop], [w / 2 + 0.012, 0.03], [w / 4, 0], [-w / 4, 0], [-w / 2 - 0.012, 0.03]], 0.004, x, h - drop - 0.004, z, cloth, turn=[0, a, 0]),
-                  b(w * 0.9, 0.012, 0.005, x * 1.003, h - drop + 0.035, z * 1.003, trim, turn=[0, a, 0])]
+    drop = 0.24 * small
+    parts = [ # Few sides, so it hangs in folds
+        lathe([[r + 0.075, 0], [r + 0.05, drop * 0.45], [r + 0.022, drop - 0.02], [r + 0.008, drop - 0.004], [r - 0.01, drop], [0, drop]], 0, h - drop, 0, cloth, sides=15),
+        lathe([[r + 0.0745, 0.018], [r + 0.071, 0.034]], 0, h - drop, 0, trim, sides=15), lathe([[r + 0.0675, 0.044], [r + 0.0655, 0.05]], 0, h - drop, 0, trim, sides=15),
+        cyl(r * 1.9, 0.02, 0, h - 0.035, 0, WOOD),
+        cyl(0.05, h - 0.03, 0, 0, 0, RUSTY["cream"]), hit(r * 1.5, h, r * 1.5, 0, 0, 0)]
     for i in range(3):
         a = radians(120 * i + 20)
         parts.append(tube([[0.02 * sin(a), 0.2, 0.02 * cos(a)], [0.1 * sin(a), 0.16, 0.1 * cos(a)], [0.18 * sin(a), 0.05, 0.18 * cos(a)], [0.27 * sin(a), 0.012, 0.27 * cos(a)]], 0.014, RUSTY["cream"], sides=6))
@@ -270,7 +267,7 @@ def cake():
             parts[-1]["at"][1] = 0.04
     parts += [tube([[0, 0, -0.22], [0.1, 0.08, -0.22], [0.1, 0.08, 0.22], [0, 0, 0.22]], 0.012, GOLD, x=0.66, y=0.88)]
     # The stand and three tiers that have slumped to one side.
-    stand, icing, shade, rose = "#cfc6ac r0.35", "#cbbd9a r0.9", "#a8946c r0.95", "#a56a5e r0.95"
+    stand, icing, shade, rose = "#cfc6ac r0.35", "#bfae84 r0.95", "#97825a r0.95", "#a56a5e r0.95"
     parts += [lathe([[0.1, 0], [0.095, 0.012], [0.03, 0.03], [0.025, 0.05], [0.06, 0.062], [0.215, 0.07], [0.222, 0.078], [0.0, 0.076]], 0, 0.9, 0, stand, sides=32)]
     y = 0.976
     for tier, (r, h, dx) in enumerate(((0.165, 0.085, 0.0), (0.115, 0.08, 0.008), (0.07, 0.07, 0.02))):
@@ -288,11 +285,11 @@ def cake():
                 continue
             rx, rz = dx + (r - 0.016) * cos(a), (r - 0.016) * sin(a)
             if tier < 2:
-                parts += [sph(0.032, 0.022, 0.032, rx, y + h, rz, rose, sides=8), sph(0.017, 0.016, 0.017, rx, y + h + 0.012, rz, "#8a5148 r0.95", sides=6)]
+                parts += [sph(0.032, 0.022, 0.032, rx, y + h, rz, rose, sides=8), sph(0.017, 0.016, 0.017, rx, y + h + 0.012, rz, "#a56a5e r0.95", sides=6)]
         y += h
     # Two small candles and a crack where the top slid
-    parts += [cyl(0.006, 0.05, 0.03, y, 0.012, "#b39a8a r0.7"), cyl(0.006, 0.034, 0.008, y, -0.018, "#8c9a94 r0.7"), b(0.09, 0.0015, 0.004, 0.03, y + 0.0015, 0.0, "#4d3c28 r1", turn=[0, 34, 0])]
-    parts += [b(0.16, 0.004, 0.022, 0.42, 0.901, 0.1, STEEL, turn=[0, 24, 0]), b(0.09, 0.012, 0.018, 0.52, 0.9, 0.055, "#3a2c22 r0.6", turn=[0, 24, 0]), b(0.3, 0.012, 0.3, 0.05, 0.36, 0, "#b9ad92 r0.95"), b(0.28, 0.01, 0.29, 0.06, 0.372, 0.01, "#c5b99c r0.95", turn=[0, 5, 0])]
+    parts += [cyl(0.006, 0.05, 0.03, y, 0.012, rose), cyl(0.006, 0.034, 0.008, y, -0.018, shade), b(0.09, 0.0015, 0.004, 0.03, y + 0.0015, 0.0, WOOD, turn=[0, 34, 0])]
+    parts += [b(0.16, 0.004, 0.022, 0.42, 0.901, 0.1, STEEL, turn=[0, 24, 0]), b(0.09, 0.012, 0.018, 0.52, 0.9, 0.055, RUBBER, turn=[0, 24, 0]), b(0.3, 0.012, 0.3, 0.05, 0.36, 0, icing), b(0.28, 0.01, 0.29, 0.06, 0.372, 0.01, icing, turn=[0, 5, 0])]
     return prop(parts, merge=True, script="pier/bumpers_cake")
 
 
@@ -341,7 +338,7 @@ def place():
         P("bumpers_tea_note", "document", 7.9, -12.75, -90, 1.5, text="pier_bumpers/cups", standing=True),
     ]
     lights = on(1, Lt("bumpers_arena", -3.3, z, 2.8, (0.3, 0.3), 1.5, 6.5, WARM, panel=False, rep=(2, 1, 6.6, 0)), Lt("bumpers_walk", -3.6, -6.5, 3.2, (0.2, 0.2), 0.9, 5.5, WARM, panel=False, rep=(2, 1, 7.2, 0)))
-    lights += on(3, Lt("bumpers_tea_pot", 0, tz, 3.8, (0.4, 0.4), 1.5, 6.0, WARM, panel=False), Lt("bumpers_tea_corners", -6.4, -13.2, 3.3, (0.3, 0.3), 0.9, 5.0, ROSE, panel=False, rep=(2, 2, 12.8, 7.0)))
+    lights += on(3, Lt("bumpers_tea_pot", 0, tz, 3.8, (0.4, 0.4), 1.5, 6.0, WARM, panel=False), Lt("bumpers_tea_corners", -6.4, -13.2, 3.3, (0.3, 0.3), 1.2, 5.5, WARM, panel=False, rep=(2, 2, 12.8, 7.0)), Lt("bumpers_tea_walk", 0, -5.9, 3.7, (0.3, 0.3), 0.9, 5.0, ROSE, panel=False))
     return {"props": on(1, *cars) + on(3, *cups), "lights": lights}
 
 
@@ -350,13 +347,15 @@ VIEWS = [
     {"name": "walk", "level": 36, "at": [4.4, 1.67, -7.0], "yaw": 48, "pitch": -10},
     {"name": "cars", "level": 36, "at": [-1.2, 1.67, -7.95], "yaw": 6, "pitch": -26},
     {"name": "face", "level": 36, "at": [-3.0, 1.15, -11.2], "yaw": -78, "pitch": -14, "fov": 60},
+    {"name": "gate", "level": 36, "at": [1.05, 1.35, -7.5], "yaw": 6, "pitch": -12},
+    {"name": "front", "level": 36, "at": [3.3, 1.0, -11.0], "yaw": -48, "pitch": -12, "fov": 50},
     {"name": "booth", "level": 36, "at": [4.8, 1.67, -7.1], "yaw": 184, "pitch": -12},
     {"name": "board", "level": 36, "at": [-1.4, 1.67, -7.9], "yaw": 196, "pitch": 3},
     {"name": "driving", "level": 36, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/BumpersRink/Seat", "use": True},
     {"name": "tea_east", "level": 38, "at": [7.6, 1.67, -8.6], "yaw": 78, "pitch": 4},
     {"name": "tea_gate", "level": 38, "at": [3.7, 1.67, -7.1], "yaw": 38, "pitch": -6},
-    {"name": "tea_corner", "level": 38, "at": [-5.2, 1.67, -12.3], "yaw": 52, "pitch": -26},
-    {"name": "tea_table", "level": 38, "at": [-5.7, 1.5, -7.0], "yaw": 134, "pitch": -28},
+    {"name": "tea_corner", "level": 38, "at": [-5.7, 1.5, -12.6], "yaw": 48, "pitch": -38},
+    {"name": "tea_table", "level": 38, "at": [-5.9, 1.5, -6.7], "yaw": 134, "pitch": -34},
     {"name": "tea_cake", "level": 38, "at": [6.4, 1.6, -11.2], "yaw": -90, "pitch": -28},
     {"name": "tea_shelf", "level": 38, "at": [1.6, 1.67, -6.1], "yaw": 160, "pitch": 6},
     {"name": "tea_riding", "level": 38, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/BumpersTea/Seat", "use": True},
