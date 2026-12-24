@@ -1,12 +1,12 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://art/textures/moby_brick/color.jpg" id="1"]
-[ext_resource type="Texture2D" path="res://art/textures/moby_brick/normal.jpg" id="2"]
-[ext_resource type="Texture2D" path="res://art/textures/moby_brick/arm.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_brick/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_brick/normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/deep_brick/arm.jpg" id="3"]
 
 [resource]
 resource_name = "moby_brick"
-albedo_color = Color(1.3, 0.95, 0.85, 1)
+albedo_color = Color(0.8, 0.76, 0.76, 1)
 albedo_texture = ExtResource("1")
 roughness_texture = ExtResource("3")
 roughness_texture_channel = 1

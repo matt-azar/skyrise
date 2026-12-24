@@ -22,7 +22,7 @@ MATERIALS = [
     ("moby_cobble", "moby_cobble", 0.45, (0.55, 0.58, 0.62)), # The town's street
     ("moby_snow", "moby_snow", 0.4, (0.85, 0.9, 1.0)),
     ("moby_plaster", "moby_plaster", 0.4, (0.9, 0.87, 0.8)), # Old whitewash
-    ("moby_brick", "moby_brick", 0.5, (1.3, 0.95, 0.85)), # Hearths, the try-works, the forge
+    ("moby_brick", "deep_brick", 0.5, (0.8, 0.76, 0.76)), # Hearths, the try-works, the forge
     ("moby_sand", "moby_sand", 0.35, (1.5, 1.65, 1.8)), # The sea floor
     ("moby_rock", "moby_rock", 0.35, (1.2, 1.3, 1.4)),
     ("moby_canvas", "moby_canvas", 0.8, (0.86, 0.8, 0.68)), # Sails, hammocks, bedding
