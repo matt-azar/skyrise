@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/models/wooden_crate_02/wooden_crate_02.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.55, 0.45, 1.2)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.45, 0.45, 1.05)
+
+[node name="TvSdCrates" type="StaticBody3D" unique_id=1005206455]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67499995, 0)
+shape = SubResource("box_2")
+
+[node name="WoodenCrate022" parent="." unique_id=1966587089 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+
+[node name="WoodenCrate023" parent="." unique_id=1966587090 instance=ExtResource("ext_1")]
+transform = Transform3D(0.9110466, 0, 0.12803926, 0, 0.92, 0, -0.12803926, 0, 0.9110466, 0.02, 0.46, 0)

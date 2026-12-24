@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/theater/decor_portraits.gd" id="ext_1"]
+
+[node name="DecorPortraits" type="StaticBody3D" unique_id=1687075049]
+script = ExtResource("ext_1")
+faces = PackedStringArray("Viola Dana", "Valentino", "Lillian Gish")

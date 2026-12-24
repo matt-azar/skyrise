@@ -68,6 +68,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - `tools/city/fetch.py` downloads building outlines and streets from NYC Open Data into `data/city/`. `scripts/city` turns them into `game/city/generated/blocks.scn`. Both are committed, so neither is needed to play.
 - The city is on render layer 2, and its sky light only reaches that layer.
+- Run `tools/assets/compress.py FOLDER` on new pictures. Godot imports them uncompressed, which takes four to eight times the memory.
 - `tools/assets/fetch.py` downloads the textures, models and sounds listed in `docs/assets.csv`.
 
 ## Code
@@ -115,6 +116,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - Levels 6 and 7. Each gallery has its own files: `game/props/museum/<gallery>/`, and `museum_<gallery>.json` in `data/props`, `data/documents` and `data/voices`. Its props' ids on the floor start with the gallery's name.
 - `museum_plaque_wall` and `museum_plaque_stand` show a document and a button for the audio guide. A voice line with a two-digit `"stop"` can be dialed anywhere while wearing the guide (`MuseumGuide`).
+- `museum_print` is a framed picture. `"set": {"picture": "rhinoceros"}` names one from `tools/museum/prints.py`, which fetches the prints, writes their captions and packs them into sheets. `tools/museum/posters.py` paints the exhibition posters.
 - `tools/assets/scan.py` fetches Smithsonian scans, CC0 only. Sounds are made in `tools/audio/museum/`, and painted pictures in `tools/museum/`.
 
 ## Aquarium
@@ -122,19 +124,31 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Levels 4 and 5. Read `docs/aquarium.md` before changing it. A prop with `game/props/aquarium/tank.gd` becomes the tank in `data/aquarium/tanks.json` that its `tank_id` names, and everything in the water uses a material from `tank.wet()`.
 - Framed pictures and posters are `aq_print`. `tools/aquarium/prints.py` makes the sheet they come from.
 
+## Hotel
+
+- Levels 22 to 25, one floor with four storeys. Everything's id starts with its area: `hall`, `bar`, `dining`, `kitchen`, `phones`, `library`, `ballroom`, `common` (galleries and corridors), `rooms` (furniture), `stories` (what the guests left) and `odd` (2508 and 2513). Sounds are made in `tools/audio/hotel_<area>.py`.
+- `Hotel.of(node)` joins the areas: guests, locks and keys, `memory`, and `tell(&"bell")` for news others can listen to through `news`. The guests are in `data/hotel.json`.
+- Things there change only unwatched. Use `HotelBehindBack.whenever(...)` or `Hotel.is_watched(at)`.
+- Paintings are `hotel_painting` with a `work` from `data/hotel_paintings.json`. `tools/assets/hotel_paintings.py` fetches them from museums.
+- Every room has a telephone, `hotel_telephone` with its `extension`. The news `ring` with `to` and `say` makes one ring.
+
 ## Arcade
 
 - To add a machine, add it to `data/arcade.json`, copy a scene in `game/props/arcade/`, and give it an entry in `data/props.json`.
 - A new game extends `ArcadeGame` and lives in `game/arcade/games/`. Override `_setup`, `_start`, `_tick` and `_paint`. It ticks 60 times a second, reads `stick`, `fire` and the rest instead of `Input`, and draws in its own dots.
 - Sprites are rows of letters (`PixelArt`), words use `PixelFont`, and sounds are arithmetic (`ArcadeSound`), so games need no asset files.
 - CHIP-8 programs must be CC0. Each needs a line in `docs/assets.csv` and its author on the title page.
+- `tools/arcade/art.py` paints the posters, box art, cartridge labels and signs. `ArcadeArt.panel("poster/moth_hour", height)` shows one, and the prop `arcade_poster` hangs a framed one. The collector's things are in `game/props/arcade/decor/`, with their facts in `data/arcade_decor.json`.
 
 ## Theater
 
 - Everything in `game/theater/` finds the auditorium through `Theater.of(node)`, which holds the reel, lamp, motor, focus, curtain and house lights and emits `changed`.
 - To add a film, check the rights of the exact print, add it to `tools/theater/films.py` and run that. It writes the Theora file, a sheet of stills and `data/theater/films.json`. Then add its id to the reel rack in `data/floors/theater.json`, its music to `Theater.MUSIC` and its rows to `docs/assets.csv`.
+- A film too big for the repository is a release file (tag `films-1`) with its `url`, size and `sha256` in `data/theater/films.json`. The feature locker downloads it once to `user://films/`.
+- The projector's lens, the screen and the balcony rail are lined up so the beam clears the rail. People standing in it throw a shadow (`Theater.shade`).
 - Render layer 6 (`Theater.ONLY_ON_FILM`) is seen by the camera behind the screen and never by the player.
 - A new noise for the foley room is a `foley_maker` with a sound from `art/sounds/`. Whatever is recorded there plays with The Haunted House.
+- For another poster, add its words to `data/theater/posters.json` and a function of the same name to `poster_art.gd`, then hang a `poster_case` with that `film`. Lobby cards, portraits, photographs, display cases and the clock are the `decor_*` props. `tools/theater/decor.py` makes their pictures.
 - `tools/theater/sounds.py`, `patterns.py` and `flipbooks.py` make the theater's sounds, wallpaper, carpet and flip books.
 
 ## Bowling
@@ -148,6 +162,13 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 - Levels 80 and 81. Edit `data/floors/penthouse.json` and `data/props/penthouse_<area>.json`. Scripts are in `game/props/penthouse/`, and the tests start with `enter("Prop")` from `tests/penthouse_suite.gd`.
 - Pictures are `salon_picture` with a `texture`, `title`, `width` and `height`. The museum pictures come from `tools/assets/penthouse_collection.py`, CC0 only.
+
+## TV studio
+
+- Vesper Television is one floor, `tv_studio`, on levels 45 and 46. Its props are in `data/props/tv_*.json`, one file for each group of rooms, and its scripts in `game/props/tv_studio/`.
+- `TvNet.of(self)` is the station's wiring: `add_camera` and `add_picture` make sources, `cut` and `take` choose what is on air, and `TvScreen.make("cam1", size)` shows one. "program" and "preview" are sources too.
+- A camera draws the scene again, so only cameras on a screen in view are drawn, one in each frame. Don't add another 3D `SubViewport`: the makeup mirrors are the one exception.
+- Studio A's show lights are script lamps worked by the lighting desk. Keep the baked ones there low, or the desk can't darken the set.
 
 ## Checking
 

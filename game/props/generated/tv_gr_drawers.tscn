@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/green/tv_drawer.gd" id="ext_1"]
+
+[node name="TvGrDrawers" type="StaticBody3D" unique_id=2079452431]
+script = ExtResource("ext_1")

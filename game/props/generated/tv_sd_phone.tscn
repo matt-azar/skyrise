@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dock/prop_phone.gd" id="ext_1"]
+
+[node name="TvSdPhone" type="StaticBody3D" unique_id=1997791311]
+script = ExtResource("ext_1")

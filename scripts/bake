@@ -10,3 +10,8 @@ import_project
 "$root/scripts/offscreen" "$godot" --editor --path "$root" ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} \
 	-- --bake="$1" "${@:2}" 2> >(grep -vE 'Parameter "scenario" is null|_render_reflection_probe_step' >&2)
 # The hidden errors are reflection probes waiting for the editor to show the floor.
+# Godot compresses the light for the graphics card, which takes minutes for each
+# floor on every computer that pulls it. Only one floor is loaded at a time, so it
+# can stay as it is.
+sed -i 's/^compress\/mode=2$/compress\/mode=3/' "$root/floors/$1/light.exr.import"
+"$godot" --headless --path "$root" --import >/dev/null 2>&1 || true

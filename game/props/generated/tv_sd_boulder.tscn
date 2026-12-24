@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/dock/foam_boulder.gd" id="ext_1"]
+
+[node name="TvSdBoulder" type="StaticBody3D" unique_id=1721597282]
+script = ExtResource("ext_1")

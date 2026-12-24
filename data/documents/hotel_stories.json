@@ -1,0 +1,85 @@
+{
+  "orders": {
+    "name": "Mr. Pell's order book", "style": "letter", "size": [0.2, 0.27],
+    "pages": [
+      [
+        { "title": "Orders" }, { "small": "A. Pell, Doorbells for Every Door" }, { "line": true },
+        { "columns": [["2", "The Regent", "Paid"], ["1", "The Cathedral", "Paid"], ["6", "The Attention", "Returned"], ["1", "The Quarter Turn", "Paid"], ["1", "The Aviary", "To a cat"], ["1", "The Discretion", "Paid"]] },
+        { "gap": 10 },
+        { "hand": "The lady with the six Attentions says she could still hear them after she took them down." }
+      ],
+      [
+        { "title": "No. 9" }, { "line": true },
+        { "text": "One button. No bell." },
+        { "text": "The customer asked what it rings. I said I did not know, but somebody always comes." },
+        { "gap": 16 },
+        { "hand": "He bought it on the spot. It was back in the case on Monday." }
+      ]
+    ]
+  },
+  "orders_after": {
+    "name": "Mr. Pell's order book", "style": "letter", "size": [0.2, 0.27],
+    "pages": [
+      [
+        { "title": "Orders" }, { "small": "A. Pell, Doorbells for Every Door" }, { "line": true },
+        { "columns": [["2", "The Regent", "Paid"], ["1", "The Cathedral", "Paid"], ["6", "The Attention", "Returned"], ["1", "The Quarter Turn", "Paid"], ["1", "The Aviary", "To a cat"], ["1", "The Discretion", "Paid"]] },
+        { "gap": 10 },
+        { "hand": "The lady with the six Attentions says she could still hear them after she took them down." }
+      ],
+      [
+        { "title": "No. 9" }, { "line": true },
+        { "text": "One button. No bell." },
+        { "text": "The customer asked what it rings. I said I did not know, but somebody always comes." },
+        { "gap": 16 },
+        { "hand": "He bought it on the spot. It was back in the case on Monday." }
+      ],
+      [
+        { "title": "Today" }, { "line": true },
+        { "columns": [["1", "No. 9", "On trial"]] },
+        { "gap": 16 },
+        { "hand": "Rang it four times in room 2402. Did not wait for the door." }
+      ]
+    ]
+  },
+  "missed": {
+    "name": "calling card", "style": "letter", "size": [0.14, 0.09],
+    "pages": [[
+      { "title": "Sorry we missed you.", "points": 58 },
+      { "hand": "You rang. We came up. We could hear you in there.", "points": 58 }
+    ]]
+  },
+  "vance_note": {
+    "name": "Miss Vance's note", "style": "note", "size": [0.13, 0.13],
+    "pages": [[
+      { "title": "To whoever borrows it", "points": 58 },
+      { "text": "Six to a roll. Rock the tray till it comes up, then get it out fast. Red light only. If a picture is not one of yours, hang it anyway." }
+    ]]
+  },
+  "lomax_bill": {
+    "name": "playbill", "style": "deco", "size": [0.24, 0.32],
+    "pages": [[
+      { "small": "One night only", "center": true },
+      { "title": "THE GREAT LOMAX", "center": true, "points": 66 }, { "line": true },
+      { "text": "The Card You Are Thinking Of", "center": true }, { "text": "The Bottomless Hat", "center": true }, { "text": "The Obedient Rings", "center": true }, { "text": "The Cabinet", "center": true },
+      { "gap": 20 }, { "line": true },
+      { "small": "Anything mislaid in the cabinet may be collected from the hat. The management has never lost a guest for long.", "center": true }
+    ]]
+  },
+  "oriel_note": {
+    "name": "Mr. Oriel's note", "style": "typed", "size": [0.16, 0.2],
+    "pages": [[
+      { "title": "To the maid", "points": 48 },
+      { "text": "They stop when anybody comes in. It is only manners. Wind the one on the bench and they will all go on." },
+      { "text": "Please do not touch the tall one. It is not mine and it is not wrong." },
+      { "hand": "T. Oriel" }
+    ]]
+  },
+  "quill_note": {
+    "name": "Dr. Quill's notes", "style": "plain", "size": [0.18, 0.2],
+    "pages": [[
+      { "title": "Method" }, { "line": true },
+      { "text": "1. The subject stands or lies near the pen." }, { "text": "2. The subject keeps still." }, { "text": "3. The pen settles. Wait." }, { "text": "4. Wait longer than is comfortable." },
+      { "gap": 12 }, { "hand": "Everyone draws the same thing in the end." }
+    ]]
+  }
+}

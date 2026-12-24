@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c2oq36x6tkiyw"]
+
+[ext_resource type="PackedScene" path="res://floors/penthouse/floor.tscn" id="1_j4i72"]
+[ext_resource type="LightmapGIData" uid="uid://byf5filxfk142" path="res://floors/penthouse/light.lmbake" id="2_c2u14"]
+
+[node name="Penthouse" type="Node3D" unique_id=292524046]
+metadata/bake_key = "abd4e559edf2bc9ddca89eb46038608f"
+
+[node name="Floor" parent="." unique_id=979031965 instance=ExtResource("1_j4i72")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=150647516]
+quality = 2
+light_data = ExtResource("2_c2u14")

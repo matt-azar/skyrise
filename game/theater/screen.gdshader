@@ -10,6 +10,21 @@ uniform float blur = 0.0;
 uniform float burn = 0.0;
 uniform float threaded = 0.0;
 uniform float power = 1.5;
+uniform vec4 shade = vec4(0.0); // Somebody in the beam: top of the head (x, y), feet (y), and the width of the head.
+uniform float shaded = 0.0;
+
+// 1 inside the outline of a person, in picture heights.
+float person(vec2 at) {
+	vec2 from = (at - shade.xy) * vec2(1.333, 1.0);
+	float wide = shade.w;
+	float head = length((from - vec2(0.0, wide * 0.62)) * vec2(1.0, 0.8)) - wide * 0.5;
+	vec2 body = abs(from - vec2(0.0, wide * 1.55 + 3.0)) - vec2(wide * 0.82, 3.0) + wide * 0.5;
+	float torso = length(max(body, 0.0)) + min(max(body.x, body.y), 0.0) - wide * 0.5;
+	float neck = max(abs(from.x) - wide * 0.22, abs(from.y - wide * 1.3) - wide * 0.4);
+	float below = from.y - (shade.z - shade.y);
+	float edge = max(min(min(head, torso), neck), below);
+	return smoothstep(wide * 0.12, -wide * 0.12, edge);
+}
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -56,5 +71,6 @@ void fragment() {
 	vec2 edge = smoothstep(vec2(0.0), vec2(0.012 + blur * 0.03), UV) * smoothstep(vec2(0.0), vec2(0.012 + blur * 0.03), 1.0 - UV);
 	float falloff = 1.0 - 0.28 * dot(UV - 0.5, UV - 0.5) * 2.0;
 	float flicker = 1.0 - 0.05 * hash(vec2(beat, 3.0)) * running;
+	picture *= 1.0 - shaded * person(UV);
 	ALBEDO = picture * edge.x * edge.y * falloff * flicker * lamp * power;
 }

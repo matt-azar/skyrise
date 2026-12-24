@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/tv_studio/cameras/light_rig.gd" id="ext_1"]
+
+[node name="TvLightRig" type="StaticBody3D" unique_id=441398776]
+script = ExtResource("ext_1")
