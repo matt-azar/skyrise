@@ -3532,7 +3532,6 @@ art/grand_library/hall/papers/times_1930*.webp,"Front page of The New York Times
 data/grand_library/hall_dictionary.json.gz,"About 18,000 entries of Webster's Unabridged Dictionary, packed by tools/assets/lib_hall_dictionary.py",https://www.gutenberg.org/ebooks/29765,"G. & C. Merriam Co., edited by Noah Porter",Public domain in the US (published 1913)
 art/sounds/lib_hall_*.ogg,Made by tools/audio/lib_hall.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_hall_radiator.ogg,Made by tools/audio/lib_hall.py,Made for Skyrise,Skyrise,Own work
-art/voices/lib_hall/,"The night reader's lines, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
 data/grand_library/books/pride_and_prejudice.json.gz,"Pride and Prejudice, 1813",https://www.gutenberg.org/ebooks/1342,Jane Austen,Public domain in the US
 data/grand_library/books/jane_eyre.json.gz,"Jane Eyre, 1847",https://www.gutenberg.org/ebooks/1260,Charlotte Brontë,Public domain in the US
 data/grand_library/books/wuthering_heights.json.gz,"Wuthering Heights, 1847",https://www.gutenberg.org/ebooks/768,Emily Brontë,Public domain in the US

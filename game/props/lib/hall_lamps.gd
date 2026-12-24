@@ -1,8 +1,7 @@
 class_name LibHallLamps
 extends Prop
 ## Every reading lamp on the long tables. Each has a chain that works. The light in the
-## glass is only paint: the last lamp touched is the one that really shines, and until
-## then it is the night reader's.
+## glass is only paint: the last lamp touched is the one that really shines.
 
 const GROUP := &"lib_hall_lamps"
 const TOP := 0.385 ## The top of the glass, above the table's spine.
@@ -14,8 +13,8 @@ const PULL_SECONDS := 0.16
 @export var places: Array = []
 ## The lamps that are out to begin with.
 @export var dark: Array = []
-## The night reader's.
-@export var reader := 12
+## The one whose light is real to begin with.
+@export var first := 4
 
 var lit: Array[bool] = []
 
@@ -39,7 +38,7 @@ func _ready() -> void:
 	_light = lamp(Vector3.ZERO, Color("ffcf94"), 1.5, 3.4)
 	for i: int in many:
 		_glass.set_instance_custom_data(i, Color(1.0 if lit[i] else 0.0, 0, 0))
-	_shine(reader)
+	_shine(first)
 
 
 ## Where a lamp stands, from the prop.
@@ -78,7 +77,7 @@ func restore(state: Variant) -> void:
 	for i: int in mini(list.size(), lit.size()):
 		lit[i] = bool(list[i])
 		_glass.set_instance_custom_data(i, Color(1.0 if lit[i] else 0.0, 0, 0))
-	_shine(reader)
+	_shine(first)
 
 
 func _copies(mesh: Mesh, many: int, custom: bool) -> MultiMesh:

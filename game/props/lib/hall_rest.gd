@@ -26,11 +26,11 @@ func _use(player: Player) -> void:
 		volume.transform = SLOPE.translated_local(Vector3(0, 0, -volume.size.z / 2.0))
 		Blocks.light_from_probes(volume)
 	else:
-		Captions.say(self, "A rest for a heavy book.", 2.0)
+		Captions.say(self, "You have no book to put on the rest.", 2.0)
 		return
 	sound("moby_library_shelve", Vector3.ZERO, -12.0, randf_range(0.9, 1.1))
 	_tell()
 
 
 func _tell() -> void:
-	_put.prompt = "Take %s" % volume.title if volume != null else "Use the book rest"
+	_put.prompt = "Take %s" % volume.title if volume != null else "Put a book on the rest"

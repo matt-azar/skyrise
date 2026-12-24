@@ -3,8 +3,8 @@ extends Prop
 
 const FOLDER := "res://art/grand_library/hall/%s.jpg"
 const WORKS: Dictionary[String, String] = {
-	"reader": "Jean-Honoré Fragonard, Young Girl Reading, about 1769. She has not looked up.",
-	"librarian": "Giuseppe Arcimboldo, The Librarian, about 1566. Mr. Pym says any likeness is the painter’s fault.",
+	"reader": "Jean-Honoré Fragonard, Young Girl Reading, about 1769.",
+	"librarian": "Giuseppe Arcimboldo, The Librarian, about 1566.",
 }
 
 @export var work := "reader"

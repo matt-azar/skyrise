@@ -1,5 +1,5 @@
 extends Prop
-## A marble head on a pedestal. No one is sure whose.
+## A marble head on a pedestal.
 
 @export var says := ""
 @export var remark := ""

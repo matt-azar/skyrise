@@ -4,55 +4,55 @@
    "id": "times_1886",
    "name": "The New York Times",
    "date": "October 29, 1886",
-   "about": "The Statue of Liberty is unveiled."
+   "about": "The Statue of Liberty was dedicated on October 28."
   },
   {
    "id": "times_1910",
    "name": "The New York Times",
    "date": "May 30, 1910",
-   "about": "Albany to New York, by air."
+   "about": "Glenn Curtiss flew from Albany to New York."
   },
   {
    "id": "times_1912",
    "name": "The New York Times",
    "date": "April 16, 1912",
-   "about": "The Titanic is lost."
+   "about": "The Titanic sank on April 15."
   },
   {
    "id": "times_1914",
    "name": "The New York Times",
    "date": "July 29, 1914",
-   "about": "The week it began."
+   "about": "Austria-Hungary declared war on Serbia."
   },
   {
    "id": "times_1918",
    "name": "The New York Times",
    "date": "November 11, 1918",
-   "about": "The morning it ended."
+   "about": "Germany signed the armistice."
   },
   {
    "id": "times_1925",
    "name": "The New York Times",
    "date": "January 25, 1925",
-   "about": "An eclipse over the city."
+   "about": "An eclipse of the sun was seen over New York."
   },
   {
    "id": "times_1926",
    "name": "The New York Times",
    "date": "August 7, 1926",
-   "about": "Gertrude Ederle swims the Channel."
+   "about": "Gertrude Ederle swam the English Channel."
   },
   {
    "id": "times_1927",
    "name": "The New York Times",
    "date": "May 21, 1927",
-   "about": "Lindbergh is over the ocean."
+   "about": "Charles Lindbergh was flying across the Atlantic."
   },
   {
    "id": "times_1930",
    "name": "The New York Times",
    "date": "March 14, 1930",
-   "about": "A ninth planet, not yet named."
+   "about": "Astronomers announced a ninth planet, later named Pluto."
   }
  ]
 }

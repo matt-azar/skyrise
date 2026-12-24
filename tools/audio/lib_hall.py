@@ -4,13 +4,6 @@ import numpy as np
 from synth import RATE, band, decay, dice, mix, noise, ring, room, save, seamless, shape, sine, slide, times, METAL, WOOD
 
 
-def shh(): # Breath through teeth, close to the ear
-    x = band(noise(1.1), 2200, 8500, 3) + band(noise(1.1), 4200, 6800, 2) * 0.8
-    t = times(1.1)
-    x *= np.interp(t, [0, 0.09, 0.3, 0.62, 1.1], [0, 0.75, 1.0, 0.55, 0]) * (1 + 0.12 * np.sin(2 * np.pi * 11 * t))
-    save("lib_hall_shh", room(x, 1.6, 0.22, 5000), 0.5)
-
-
 def thud():
     x = mix(0.6, (0, decay(sine(slide(115, 58, 0.4, 0.5), 0.4), 0.16), 1.0), (0, decay(band(noise(0.2), 120, 1500), 0.05), 0.9), (0.07, decay(band(noise(0.2), 200, 1800), 0.04), 0.4))
     save("lib_hall_thud", room(x, 1.8, 0.4, 2500), 0.7)
@@ -34,14 +27,6 @@ def wind():
     save("lib_hall_clock_wind", room(mix(t + 0.6, *parts), 1.6, 0.3, 4000), 0.65)
 
 
-def breath(): # The strike train is let go, whirrs, and is caught again
-    seconds = 2.6
-    t = times(seconds)
-    whirr = band(noise(seconds), 300, 2200) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(slide(14, 46, seconds, 0.6)) / RATE))) * np.interp(t, [0, 0.3, 2.1, 2.3, 2.6], [0, 0.5, 1, 0, 0])
-    x = mix(3.4, (0, ring(300, WOOD, 0.3), 0.8), (0.15, whirr, 0.35), (2.45, ring(240, WOOD, 0.4), 1.1), (2.5, ring(176, [(1, 1, 1.6), (2.4, 0.3, 0.8), (3.9, 0.15, 0.4)], 0.9), 0.06))
-    save("lib_hall_clock_breath", room(x, 2.0, 0.35, 3000), 0.6)
-
-
 def clap():
     x = np.zeros(int(0.2 * RATE))
     for at, loud in ((0, 1), (0.004, 0.7), (0.009, 0.5)):
@@ -62,5 +47,5 @@ def radiator():
     save("loop_lib_hall_radiator", seamless(hiss, 1.0), 0.4)
 
 
-for make in (shh, thud, tick, wind, breath, clap, radiator):
+for make in (thud, tick, wind, clap, radiator):
     make()

@@ -36,7 +36,7 @@ func _ready() -> void:
 		var numeral := words(NUMERALS[i], 0.13, MIDDLE + Vector3(sin(turn) * 0.43, cos(turn) * 0.43, 0.1235), Color("1b1a19"), "serif_bold")
 		numeral.rotation.z = -turn
 		numeral.visibility_range_end = 30.0
-	words("OPEN TO WHOEVER IS AWAKE", 0.085, Vector3(0, -0.2, 0.167), Color("d8b15a"), "serif_bold")
+	words("THE LANTHORN LIBRARY", 0.085, Vector3(0, -0.2, 0.167), Color("d8b15a"), "serif_bold")
 	# The works, for whoever is on the gallery
 	for one: Array in [[Vector3(-0.2, 0.68, -0.09), 0.2, 30, "#b08c46 r0.35 m0.85"], [Vector3(0.105, 0.8, -0.09), 0.12, 18, "#c9a050 r0.35 m0.85"], [Vector3(0.18, 0.46, -0.09), 0.23, 34, "#a07c3a r0.35 m0.85"], [Vector3(-0.21, 0.35, -0.09), 0.1, 15, "#c9a050 r0.35 m0.85"], [Vector3(0.0, 0.6, -0.125), 0.075, 12, "#8f9296 r0.3 m0.9"]]:
 		var wheel := pivot(one[0])
@@ -72,7 +72,7 @@ func wind() -> void:
 	sound("lib_hall_clock_wind", _crank.position, -5.0)
 	create_tween().tween_property(_crank, "rotation:z", TAU * 3.0, 2.0).as_relative().set_trans(Tween.TRANS_SINE)
 	if going:
-		Captions.say(self, "Fully wound.", 2.0)
+		Captions.say(self, "The clock is wound.", 2.0)
 		return
 	going = true
 	_beat.start()
@@ -94,11 +94,7 @@ func _tick() -> void:
 	var away := player.global_position.distance_to(global_position) if player != null else 99.0
 	if away < HEARD:
 		sound("lib_hall_clock_tick", MIDDLE, -15.0, 1.0 if _beats % 2 == 0 else 0.93)
-	if minute == LAST and was < LAST:
-		sound("lib_hall_clock_breath", MIDDLE, -4.0)
-		if away < HEARD:
-			Captions.say(self, "It gathers itself to strike, and thinks better of it.", 3.5)
-	elif minute == LAST:
+	if minute == LAST and was == LAST:
 		var library := Lanthorn.of(self)
 		if away > 25.0 or (library != null and not library.is_watched(to_global(MIDDLE + Vector3(0, 0, 0.2))) and _beats % 8 == 0):
 			fall_back()
@@ -107,10 +103,8 @@ func _tick() -> void:
 
 
 func _set_hands() -> void:
-	# At the last it trembles on the spot.
-	var shown := minute + (0.03 if minute == LAST and _beats % 2 == 0 else 0.0)
-	_hands[0].rotation.z = -TAU * (12.0 + shown / 60.0) / 12.0
-	_hands[1].rotation.z = -TAU * shown / 60.0
+	_hands[0].rotation.z = -TAU * (12.0 + minute / 60.0) / 12.0
+	_hands[1].rotation.z = -TAU * minute / 60.0
 	for i: int in _wheels.size():
 		_wheels[i].rotation.z = _beats * (0.06 if i % 2 == 0 else -0.09)
 

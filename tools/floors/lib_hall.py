@@ -170,7 +170,6 @@ chair += [b(0.36, 0.02, 0.025, 0, 0.2, 0.18, "lib_oak"), b(0.06, 0.004, 0.04, 0,
 BAG["lib_hall_chair"] = prop(chair, seats=[{"at": [0, 0.49, 0], "size": [0.46, 0.95, 0.46]}])
 BAG["lib_hall_lamps"] = prop(script="lib/hall_lamps")
 BAG["lib_hall_night"] = prop(script="lib/hall_night")
-BAG["lib_hall_shh"] = prop(script="lib/hall_shh")
 
 # Left things
 BAG["lib_hall_spectacles"] = prop([hit(0.14, 0.03, 0.12, 0, 0, 0)], models=[model("round_spectacles", 0, 0, 0)])
@@ -324,10 +323,9 @@ def place():
             if seat != NIGHT and i < 4 and not (n == 3):
                 lights += [glow(f"hall_table_{n + 1}_{i + 1}", x, TABLE_Z + SEATS[i], 1.16, 0.45, 2.6)]
     low("rug_west", "rug_tables", -12.3, TABLE_Z); low("rug_east", "rug_tables", 12.3, TABLE_Z)
-    low("lamps", "lamps", 0, TABLE_Z, y=0.82, tables=TABLES, places=SEATS, dark=[2, 7, 12, 13, 14, 15, 21], reader=12)
+    low("lamps", "lamps", 0, TABLE_Z, y=0.82, tables=TABLES, places=SEATS, dark=[2, 7, 12, 13, 14, 15, 21], first=4)
     night = TABLES[3]
     low("night", "night", night + 0.37, TABLE_Z + SEATS[0], 90, y=0.765)
-    low("shh", "shh", 0, TABLE_Z)
     def on_table(id, kind, seat, dx=0.0, dz=0.0, yaw=0, **k):
         n, i = divmod(seat - 1, 8)
         side = -1 if i < 4 else 1
@@ -354,8 +352,8 @@ def place():
     high("clock", "clock", 0, 4.17, y=0.12)
     low("radiator", "radiator", WINDOWS[0], 14.62, 180, rep=(9, 1, 4, 0))
     low("newspapers", "newspapers", -3.9, 13.95, 180); low("dictionary", "dictionary", 0, 13.2, 180)
-    low("bench_1", "bench", 3.9, 13.2); low("bust_1", "bust", 6.05, 14.1, 180, says="A Reader", remark="A reader, unnamed. Her nose is worn smooth from being patted for luck."); low("bust_2", "bust_veiled", -6.05, 14.1, 180, says="A Listener", remark="A veil, cut from the same stone as the face behind it.")
-    low("bust_3", "bust_veiled", 18.0, 14.2, 180, says="A Listener", remark="A veil, cut from the same stone as the face behind it."); low("bust_4", "bust", -18.0, 14.2, 180, says="A Reader", remark="A reader, unnamed. Her nose is worn smooth from being patted for luck.")
+    low("bench_1", "bench", 3.9, 13.2); low("bust_1", "bust", 6.05, 14.1, 180, says="The Reader", remark="The sculptor of this bust is not known."); low("bust_2", "bust_veiled", -6.05, 14.1, 180, says="Veiled Head", remark="The veil and the face are carved from one block of marble.")
+    low("bust_3", "bust_veiled", 18.0, 14.2, 180, says="Veiled Head", remark="The veil and the face are carved from one block of marble."); low("bust_4", "bust", -18.0, 14.2, 180, says="The Reader", remark="The sculptor of this bust is not known.")
     high("runner_north", "runner_long", 0, 2.75); high("runner_west", "runner_side", -18.25, 8.0, 90); high("runner_east", "runner_side", 18.25, 8.0, 90)
     high("bench_west", "bench", -18.4, 14.3, 180); high("bench_east", "bench", 18.4, 14.3, 180)
     high("echo", "echo", -18.25, 12.9)
@@ -379,6 +377,6 @@ VIEWS = [
     {"name": "case_west", "level": 28, "at": [-16.4, 1.67, 9.2], "yaw": 90, "pitch": 4}, {"name": "frieze", "level": 29, "at": [0, 1.67, 3.4], "yaw": 180, "pitch": 18},
     {"name": "papers_near", "level": 28, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/HallNewspapers/Station", "use": False, "call": ["read", 6]},
     {"name": "dictionary_near", "level": 28, "at": [0, 0, 0], "yaw": 0, "pitch": 0, "station": "Generated/Props/HallDictionary/Station", "use": True},
-    {"name": "note_word", "level": 28, "at": [0.62, 1.6, 13.9], "yaw": 180, "pitch": -50}, {"name": "slip", "level": 28, "at": [9.75, 1.3, 7.15], "yaw": 100, "pitch": -50},
+    {"name": "note_word", "level": 28, "at": [0.62, 1.6, 13.9], "yaw": 180, "pitch": -50},
     {"name": "echo", "level": 29, "at": [-18.3, 1.67, 11.0], "yaw": 180, "pitch": -20}, {"name": "gallery_case", "level": 29, "at": [-17.3, 1.67, 8.6], "yaw": 90, "pitch": 8},
 ]

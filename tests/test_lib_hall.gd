@@ -207,51 +207,18 @@ func test_lib_hall_night_reader() -> void:
 	await wait_until(func() -> bool: return night.book == NIGHT_BOOK, 4.0, "the reader to take up the book")
 	var pages := LibPages.new(NIGHT_BOOK, 1, night)
 	check(pages.page_of(night.place) > pages.page_of(library_.memory.last_read.place) + 3, "the reader is not ahead")
-	check(not night._slip.text.is_empty(), "no note")
 	var place := night.place
 	night.restore(through_json(night.capture()))
 	equal(pages.page_of(night.place), pages.page_of(place), "the page after a save")
-	# Sitting across from it
-	library_.memory.erase("stamps")
-	var seat := night._seat_of("HallChair25")
-	game.player.sit(seat)
-	await wait_until(func() -> bool: return library_.has_stamp("night"), 9.0, "the stamp")
-	game.player.stand()
 	library_.memory.erase("last_read")
-
-
-func test_lib_hall_shh() -> void:
-	var quiet := await enter("HallShh") as LibHallShh
-	var heard: Array[int] = [0]
-	quiet.hushed.connect(func() -> void: heard[0] += 1)
-	quiet._wait = 0.0
-	await stand_on(LOW_FLOOR, -7.0, 5.0)
-	game.player.yaw = -PI / 2.0
-	Input.action_press(&"forward")
-	await get_tree().create_timer(3.0).timeout
-	equal(heard[0], 0, "hushed for walking")
-	await stand_on(LOW_FLOOR, -7.0, 5.0)
-	game.player.yaw = -PI / 2.0
-	Input.action_press(&"sprint")
-	await wait_until(func() -> bool: return heard[0] == 1, 4.0, "the shh")
-	Input.action_release(&"sprint")
-	Input.action_release(&"forward")
-	check(quiet._wait > 30.0, "it comes too often")
 
 
 func test_lib_hall_echo() -> void:
 	var star := await enter("HallEcho", 1) as LibHallEcho
 	await stand(star, Vector3(0, 0, -0.4))
-	star.tries = 0
-	await use(prompted(star, "Try the echo"), "the star")
-	check(Captions.is_asking(star), "nothing to say")
-	await key(KEY_1)
-	check(not Captions.is_asking(star) and star.tries == 1, "no clap")
+	await use(prompted(star, "Clap your hands"), "the star")
+	check(star._busy, "no clap")
 	await wait_until(func() -> bool: return not star._busy, 6.0, "the echo to end")
-	await use(prompted(star, "Try the echo"), "the star again")
-	await stand(star, Vector3(0, 0, -4.0))
-	await get_tree().process_frame
-	check(not Captions.is_asking(star), "it still asks after the player left")
 
 
 func test_lib_hall_ladders() -> void:

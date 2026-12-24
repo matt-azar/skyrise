@@ -55,7 +55,7 @@ func set_lit(now: bool, heard := false) -> void:
 func feed() -> void:
 	sound("hotel_lib_log", HEARTH, -4.0, randf_range(0.94, 1.06))
 	if not lit:
-		Captions.say(self, "Laid. It wants a match.", 2.0)
+		Captions.say(self, "The fire is not lit.", 2.0)
 		return
 	_blaze = HIGH
 	set_process(true)
