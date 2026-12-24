@@ -242,7 +242,7 @@ parts = {"rooms": rooms, "walls": walls, "props": stonework(), "lights": lights,
 kits, changes = {"shell": SHELL}, {}
 shots = [{"name": f"cathedral_{LEVEL[n]}_{id}", "level": LEVEL[n], "at": [x, 1.67, z], "yaw": yaw, "pitch": pitch}
     for n in range(5) for id, x, z, yaw, pitch in (("arrival", 0, 2.0, 180, 4), ("stairs", -11.4, 0.6, -20, 2))]
-shots += [{"name": "cathedral_nave_east", "level": 76, "at": [-14.5, 1.67, 8.15], "yaw": 270, "pitch": 12}, {"name": "cathedral_nave_west", "level": 76, "at": [12.4, 1.67, 8.15], "yaw": 90, "pitch": 14}, {"name": "cathedral_loft_view", "level": 77, "at": [-14.2, 1.67, 8.15], "yaw": 270, "pitch": -6},
+shots += [{"name": "cathedral_loft_view", "level": 77, "at": [-14.2, 1.67, 8.15], "yaw": 270, "pitch": -6},
     {"name": "cathedral_transept", "level": 76, "at": [12.4, 1.67, 6], "yaw": 0, "pitch": 14}, {"name": "cathedral_roof_walk", "level": 78, "at": [-17, 1.67, 13.2], "yaw": 265, "pitch": 4}, {"name": "cathedral_passage", "level": 78, "at": [-4, 1.67, 4.2], "yaw": 215, "pitch": -14},
     {"name": "cathedral_north_gallery", "level": 77, "at": [-10, 1.67, 3.2], "yaw": 270, "pitch": 2}, {"name": "cathedral_attic", "level": 79, "at": [-16, 1.67, 8.15], "yaw": 270, "pitch": -4}, {"name": "cathedral_crypt", "level": 75, "at": [-7, 1.67, 14], "yaw": 300, "pitch": 2},
     {"name": "cathedral_aisle", "level": 76, "at": [-12, 1.67, 13.2], "yaw": 270, "pitch": 4}, {"name": "cathedral_glass_loft", "level": 77, "at": [16.5, 1.67, 4], "yaw": 340, "pitch": 10}]

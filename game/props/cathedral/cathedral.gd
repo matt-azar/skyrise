@@ -43,6 +43,10 @@ const ROUND: Dictionary[String, String] = {
 	"carving": "Carve a stone for the roof.",
 }
 
+## Things in rooms this deep, by the start of their names, are not drawn from farther away.
+## Walls hide most of them, but the galleries and the organ loft are open to the nave.
+const REACH: Dictionary[String, float] = {"Organ": 24.0, "School": 28.0, "Bells": 20.0, "Cloister": 24.0, "Crypt": 26.0}
+
 var memory: Dictionary = {}
 var is_restored := false
 
@@ -76,9 +80,20 @@ func _ready() -> void:
 
 
 func _start() -> void:
+	_limit_reach()
 	if not is_restored: # Nothing was saved yet.
 		is_restored = true
 		restored.emit()
+
+
+func _limit_reach() -> void:
+	for prop: Node in get_node(^"../Generated/Props").get_children():
+		for start: String in REACH:
+			if prop.name.begins_with(start):
+				for part: Node in prop.find_children("*", "GeometryInstance3D", true, false):
+					var drawn := part as GeometryInstance3D
+					if is_zero_approx(drawn.visibility_range_end):
+						drawn.visibility_range_end = REACH[start]
 
 
 func capture() -> Variant:

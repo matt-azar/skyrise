@@ -18,7 +18,7 @@ FRONT = -2.3 # x of the front pew
 NORTH_ROWS = [rn(FRONT - PITCH * i) for i in range(6)]
 SOUTH_ROWS = NORTH_ROWS[2:] # The pulpit's stair stands where the first two would be.
 NORTH_PEWS, SOUTH_PEWS = 7.4 - PEW / 2, 8.9 + PEW / 2
-CORONAS, CORONA_Y, CORONA_R = [-11.4, -7.6, -3.8], 4.15, 0.92
+CORONAS, CORONA_Y, CORONA_R = [-11.4, -7.6, -3.8], 6.4, 0.92 # High enough to see the organ and the rose under them
 FONT, FONT_BOOK = (-18.15, 13.15), (-16.35, 14.25)
 PULPIT, DECK = (-1.95, 10.0), 1.3
 
@@ -287,7 +287,7 @@ def tablet(w, h, top="square", mat="#e4dfd1 r0.35"):
 
 
 PROPS = {
-    C + "pew": pew(), C + "pew_front": pew_front(), C + "pricket": pricket(), C + "corona": corona(9.6), C + "corona_low": corona(1.7),
+    C + "pew": pew(), C + "pew_front": pew_front(), C + "pricket": pricket(), C + "corona": corona(13.75 - CORONA_Y), C + "corona_low": corona(1.7),
     C + "pew_things": prop([], script=SCRIPTS + "pew_things"), C + "flames": prop([], script=SCRIPTS + "flame_set"), C + "boats": prop([], script=SCRIPTS + "boats"),
     C + "labyrinth": prop([], script=SCRIPTS + "labyrinth"),
     C + "winch": prop([b(.16, .95, .22, 0, 0, .0, DARKOAK), hit(.2, 1.1, .24, 0, 0, 0), b(.20, .06, .26, 0, 0, 0, IRON), b(.05, .34, .025, -.0, .92, -.11, IRON), b(.05, .34, .025, -.0, .92, .11, IRON), b(.03, .03, .03, 0, 3.52, 0, BRASS), lathe([[.02, 0], [.04, 0], [.04, .03], [.02, .03]], 0, 3.50, 0, BRASS, 12)], script=SCRIPTS + "winch"),
