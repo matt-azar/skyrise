@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paint_37b84c75a2"]
+resource_name = "#3a3c44 r0.7"
+albedo_color = Color(0.22745098, 0.23529412, 0.26666668, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(13, 31)
+material = SubResource("paint_37b84c75a2")
+add_uv2 = true
+size = Vector3(0.5, 1, 0.39999998)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.5, 1, 0.39999998)
+
+[sub_resource type="StandardMaterial3D" id="paint_933d7846d1"]
+resource_name = "#8a8c94 r0.35 m0.6"
+albedo_color = Color(0.5411765, 0.54901963, 0.5803922, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("paint_933d7846d1")
+add_uv2 = true
+size = Vector3(0.02, 0.02, 0.02)
+
+[node name="MallPhotoShelfSmall" type="StaticBody3D" unique_id=1829823247]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.51, 0.2)
+mesh = SubResource("box_2")

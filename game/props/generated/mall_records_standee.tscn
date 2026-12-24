@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/mall/west16/standee.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.7, 1.8, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="paint_2be514b61b"]
+resource_name = "#8a6a48 r0.9"
+albedo_color = Color(0.5411765, 0.41568628, 0.28235295, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(12, 11)
+material = SubResource("paint_2be514b61b")
+add_uv2 = true
+size = Vector3(0.5, 0.02, 0.35999998)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(7, 29)
+material = SubResource("paint_2be514b61b")
+add_uv2 = true
+size = Vector3(0.04, 1, 0.29999998)
+
+[node name="MallRecordsStandee" type="StaticBody3D" unique_id=2072350128]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.1)
+mesh = SubResource("box_1")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -0.16)
+mesh = SubResource("box_2")
