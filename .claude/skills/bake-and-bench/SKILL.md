@@ -22,7 +22,9 @@ Both need dellpc's graphics card. In the cloud, don't try: list the floor as sti
 
 A floor needs baking again after a change to its data, to `floor.tscn`, or to any prop scene it uses. The game warns "Floor X changed since it was baked" and shows it without baked light. After changing only a material's color there is no warning, but bake it anyway.
 
-If the bake says it made no lightmap, run it once more before looking further.
+- A new floor's first bake often crashes or makes no lightmap, and leaves `light.lmbake` with under 1 KB. Run it again before looking further.
+- A bake takes 1 to 7 minutes. Set `SKYRISE_TIMEOUT=2400` (seconds) for a floor of several storeys, or the time limit cuts it off.
+- Baked light stays in the public repository for good. If `light.exr` is over about 40 MB, set `"light_detail"` below 1 in the floor's data and bake again. 0.7 took the hotel from 86 MB to 36 MB.
 
 ## Measure
 
@@ -30,6 +32,7 @@ If the bake says it made no lightmap, run it once more before looking further.
 
 - The target is High at 60 fps: `median_gpu_ms` and `slowest_1_percent_ms` under 16.7, with `graphics_memory_mb` under about 4500.
 - Bake first, since an unbaked floor lights everything live and measures slower.
+- The first run after new floors, or after a driver update, compiles shaders and shows single frames of seconds. Run it twice and use the second.
 - Close other heavy programs. Check with `nvidia-smi` that nothing else is using the card.
 
 If a route is too slow, look at these first:

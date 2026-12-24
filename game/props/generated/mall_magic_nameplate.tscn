@@ -1,0 +1,27 @@
+[gd_scene format=3]
+; built from 1d2744fd5105c28fb0d37983d0701c1e as eb4d44a0419978dda9abda7d85451ee4
+
+[ext_resource type="Material" path="res://art/materials/brass.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(7, 9)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.29999998, 0.049999997, 0.049999997)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(6, 9)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.26999998, 0.035, 0.0039999997)
+
+[node name="MallMagicNameplate" type="StaticBody3D" unique_id=217277650]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0255, 0.027)
+mesh = SubResource("box_2")

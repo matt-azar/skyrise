@@ -74,5 +74,6 @@ func _frames(count: int) -> void:
 
 func _view_of_note(id: String) -> Dictionary:
 	var note := Building.read_json(NoteStore.new().folder_of(id).path_join("note.json"))
+	NoteStore._follow_moves(note)
 	var view: Dictionary = (note.camera as Dictionary).duplicate()
 	return view.merged({"name": "note_" + id, "level": note.level})

@@ -2,7 +2,7 @@ extends Prop
 ## The manager's monitor. Four cameras, one of which is on a floor below this
 ## one that the elevator does not mention.
 
-const CAMERAS: Array[Array] = [["CAM 1  HALL", Vector3(-7.6, 3.3, 14.4), Vector3(6, 0.5, 5)], ["CAM 2  STALLS", Vector3(7.4, 3.3, 5.5), Vector3(14, 0.8, -1)], ["CAM 3  FREEZER", Vector3(19.4, 2.5, -7.8), Vector3(15.4, 0.5, -14)], ["CAM 4  LEVEL 3B", Vector3.ZERO, Vector3.ZERO]]
+const CAMERAS: Array[Array] = [["CAM 1  HALL", Vector3(-7.6, 3.3, 14.4), Vector3(6, 0.5, 5)], ["CAM 2  STALLS", Vector3(7.4, 3.3, 5.5), Vector3(14, 0.8, -1)], ["CAM 3  FREEZER", Vector3(19.4, 2.5, -7.8), Vector3(15.4, 0.5, -14)], ["CAM 4  LEVEL 13", Vector3.ZERO, Vector3.ZERO]]
 const EVERY := 0.2
 
 var _which := 0
@@ -44,7 +44,7 @@ func _ready() -> void:
 		sound("click", Vector3(0.2, 0.1, 0.2), -8.0)
 		show_camera((_which + 1) % CAMERAS.size())
 		if _which == 3:
-			Captions.say(self, "There is no 3B in the elevator."))
+			Captions.say(self, "There is no 13 in the elevator."))
 	show_camera(0)
 
 

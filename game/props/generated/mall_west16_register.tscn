@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 3046bbf48640fb84e923ac4d6fa0fca6 as 6be01609a713795047789a586b3bb34e
+
+[ext_resource type="Script" path="res://game/props/mall/west16/register.gd" id="ext_1"]
+
+[node name="MallWest16Register" type="StaticBody3D" unique_id=807235849]
+script = ExtResource("ext_1")
+totals = PackedStringArray("$0.00")

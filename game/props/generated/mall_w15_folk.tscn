@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 55aa6c2240b6b5d638dda9a148f26ae9 as 4a009a33d63b3214f2de3550fdef3acd
+
+[ext_resource type="Script" path="res://game/props/mall/west15/mannequins.gd" id="ext_1"]
+
+[node name="MallW15Folk" type="StaticBody3D" unique_id=1773711075]
+script = ExtResource("ext_1")

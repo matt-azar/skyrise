@@ -34,6 +34,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Ids become node names. Hand edits and saves refer to them, so renaming one breaks both.
 - To replace a grey-box prop with a finished model, give its entry in `data/props.json` a `scene`.
 - After changing a floor or `data/props.json`, run `scripts/bake FLOOR` for each floor affected and commit `lit.tscn`, `light.lmbake`, `light.exr` and `light.exr.import`. Until then the game warns and shows that floor without baked light. Changing only a material's color doesn't trigger the warning, but the bounced light will be out of date.
+- Baked light stays in the public repository for good, so bake a floor once its data is finished. A floor whose `light.exr` is over about 40 MB should set `"light_detail"` below 1.
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
@@ -171,6 +172,14 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `TvNet.of(self)` is the station's wiring: `add_camera` and `add_picture` make sources, `cut` and `take` choose what is on air, and `TvScreen.make("cam1", size)` shows one. "program" and "preview" are sources too.
 - A camera draws the scene again, so only cameras on a screen in view are drawn, one in each frame. Don't add another 3D `SubViewport`: the makeup mirrors are the one exception.
 - Studio A's show lights are script lamps worked by the lighting desk. Keep the baked ones there low, or the desk can't darken the set.
+
+## Mall
+
+- Levels 14 to 17, one floor with four storeys. The food court is the bottom one. Scripts are in `game/props/mall/<area>/`, with `mall_<area>.json` in `data/props`, `data/documents` and `data/voices`. The food court keeps its own names (`food_*`, `game/props/food_court/`).
+- The areas are `west15`, `east15` and `beds` on 15, `west16`, `east16` and `magic` on 16 and `golf` and `video` on 17.
+- An `escalator` carries whoever stands on it. Footsteps leave out the speed of whatever the player stands on.
+- The food court was on level 3. `"moved"` in `data/building.json` sends old saves and dev notes to its new place. Add a line there whenever a floor changes level or name.
+- `tools/mall/` draws the posters and pictures, and `tools/audio/mall/` makes the sounds.
 
 ## Radio station
 
