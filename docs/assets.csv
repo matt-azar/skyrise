@@ -3491,6 +3491,139 @@ art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for 
 art/sounds/loop_haunted_table_breath.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_salon_boil.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_salon_glass.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_salon_scratch.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_salon_cat.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_salon_draw.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_salon_fan.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_salon_mist.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_salon_nightingale.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_salon_slot.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_kitchen_butter.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_kitchen_hearth.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_baste.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_flick.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_knife.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_pestle.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_rub.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_scrub.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_sharp.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_spring_bell.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_squeak.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_swing.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_ticket.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_kitchen_whisk.ogg,Made by tools/audio/restaurant_kitchen.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_pastry_oven.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_pastry_scrape.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_pastry_threads.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_pastry_whisk.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_bird.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_creak.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_door.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_drop.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_fold.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_glint.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_knock.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_pipe.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_pull.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_rim.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_set.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_sift.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_sigh.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_pastry_tink.ogg,Made by tools/audio/restaurant_pastry.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_dining_bell.ogg,"A small table bell, made by tools/audio/restaurant_dining.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_dining_pluck.ogg,"A violin's D string, plucked, made by tools/audio/restaurant_dining.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_dining_cloth.ogg,"Linen shaken out, made by tools/audio/restaurant_dining.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_dining_crease.ogg,"A thumb along a fold, made by tools/audio/restaurant_dining.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_dining_true.ogg,"A piece set exactly in place, made by tools/audio/restaurant_dining.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_dining_scrape.ogg,"A silver crumb scraper on linen, made by tools/audio/restaurant_dining.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_dining_dip.ogg,"Fingers in a bowl of water, made by tools/audio/restaurant_dining.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_dining_pencil.ogg,"A pencil on card, made by tools/audio/restaurant_dining.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_larder_churn.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_larder_hiss.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_larder_saw.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_larder_scrape.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_larder_shave.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_brush.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_catch.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_creak.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_cut.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_draft.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_drip.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_eggs.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_hook.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_ice.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_latch.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_pearl.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_ping.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_pop.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_salt.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_scoop.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_shell.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_slicer.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_slip.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_squeeze.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_steel.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_tap_glass.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_larder_thud.ogg,Made by tools/audio/restaurant_larder.py,Made for Skyrise,Skyrise,Own work
+art/textures/rest_cellar/map.jpg,"A map of France's wine regions, made by tools/restaurant/cellar_map.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_cellar_saber.ogg,"A saber opening champagne, made by tools/audio/restaurant_cellar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_cellar_ting.ogg,"A blade that doesn't, made by tools/audio/restaurant_cellar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_cellar_collar.ogg,"A ring of glass on stone, made by tools/audio/restaurant_cellar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_cellar_riddle.ogg,"Bottles turned in a rack, made by tools/audio/restaurant_cellar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_cellar_swirl.ogg,"Wine in a glass, made by tools/audio/restaurant_cellar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_cellar_tambour.ogg,"A roll-top desk, made by tools/audio/restaurant_cellar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/restaurant_cellar_knock_back.ogg,"Two knocks from a barrel, made by tools/audio/restaurant_cellar.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_restaurant_cellar_foam.ogg,"Champagne foam, made by tools/audio/restaurant_cellar.py",Made for Skyrise,Skyrise,Own work
+art/voices/restaurant_cellar/*.ogg,"Lucien and Odile, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/textures/rest_prints/front.webp#chat_noir,"Tournée du Chat Noir (1896), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200463545,Théophile Alexandre Steinlen,Public domain (Public Domain Mark)
+art/textures/rest_prints/front.webp#absinthe,"Absinthe J. Édouard Pernot (about 1902), Library of Congress",https://www.loc.gov/pictures/item/2004666053/,Leonetto Cappiello,Public domain (no known restrictions on publication)
+art/textures/rest_prints/front.webp#moulin_rouge,"Moulin Rouge, La Goulue (1891), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200438286,Henri de Toulouse-Lautrec,Public domain (Public Domain Mark)
+art/textures/rest_prints/front.webp#divan_japonais,"Divan Japonais (1893), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200398741,Henri de Toulouse-Lautrec,Public domain (Public Domain Mark)
+art/textures/rest_prints/folder_1.webp#bruant,"Bruant au Mirliton (1893), Art Institute of Chicago",https://www.artic.edu/artworks/13598,Henri de Toulouse-Lautrec,CC0 (public domain)
+art/textures/rest_prints/front.webp#zodiaque,"Zodiaque (1896), Art Institute of Chicago",https://www.artic.edu/artworks/111986,Alphonse Mucha,CC0 (public domain)
+art/textures/rest_prints/front.webp#france_champagne,"France-Champagne (1891), Art Institute of Chicago",https://www.artic.edu/artworks/116238,Pierre Bonnard,CC0 (public domain)
+art/textures/rest_prints/front.webp#jardin_de_paris,"Jardin de Paris (1890), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200438295,Jules Chéret,Public domain (Public Domain Mark)
+art/textures/rest_prints/guests.webp#palais_de_glace,"Palais de Glace (1893), Art Institute of Chicago",https://www.artic.edu/artworks/218856,Jules Chéret,CC0 (public domain)
+art/textures/rest_prints/guests.webp#odette_dulac,"Odette Dulac (1903), Library of Congress",https://www.loc.gov/pictures/item/2004675144/,Leonetto Cappiello,Public domain (no known restrictions on publication)
+art/textures/rest_prints/guests.webp#diaphane,"La Diaphane (1890), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200438290,Jules Chéret,Public domain (Public Domain Mark)
+art/textures/rest_prints/guests.webp#boldoot,"J.C. Boldoot, Eau de Cologne (about 1899), Art Institute of Chicago",https://www.artic.edu/artworks/16876,Privat-Livemont,CC0 (public domain)
+art/textures/rest_prints/guests.webp#heure_du_silence,"L'Heure du silence (1897), Cleveland Museum of Art",https://clevelandart.org/art/2016.222,Henri Meunier,CC0
+art/textures/rest_prints/guests.webp#van_houten,"Van Houten's Cocoa (1897), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200445344,Privat-Livemont,Public domain (Public Domain Mark)
+art/textures/rest_prints/guests.webp#amandines,"Amandines de Provence (about 1900), Library of Congress",https://www.loc.gov/pictures/item/2004665774/,Leonetto Cappiello,Public domain (no known restrictions on publication)
+art/textures/rest_prints/back.webp#marquet,"Encre L. Marquet (1892), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200438288,Eugène Grasset,Public domain (Public Domain Mark)
+art/textures/rest_prints/back.webp#etendard,"L'Étendard Français, bicycles (1891), Library of Congress",https://www.loc.gov/pictures/item/2004675012/,Jules Chéret,Public domain (no known restrictions on publication)
+art/textures/rest_prints/back.webp#consomme,"L'Excellent, beef consommé (1895), Library of Congress",https://www.loc.gov/pictures/item/2004665789/,Georges Meunier,Public domain (no known restrictions on publication)
+art/textures/rest_prints/back.webp#ferrari,"Ferrari, noodles and macaroni (about 1902), Library of Congress",https://www.loc.gov/pictures/item/2004665779/,Leonetto Cappiello,Public domain (no known restrictions on publication)
+art/textures/rest_prints/back.webp#lait,"Lait pur stérilisé (1894), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200541743,Théophile Alexandre Steinlen,Public domain (Public Domain Mark)
+art/textures/rest_prints/back.webp#klaus,"Chocolat Klaus (1903), Library of Congress",https://www.loc.gov/pictures/item/2005693044/,Leonetto Cappiello,Public domain (no known restrictions on publication)
+art/textures/rest_prints/back.webp#petit_coquin,"Le Petit Coquin (about 1900), Library of Congress",https://www.loc.gov/pictures/item/2004665790/,Leonetto Cappiello,Public domain (no known restrictions on publication)
+art/textures/rest_prints/back.webp#chocolats,"Compagnie Française des Chocolats (1895), Cleveland Museum of Art",https://clevelandart.org/art/1946.194,Théophile Alexandre Steinlen,CC0
+art/textures/rest_prints/back.webp#bodiniere,"Exposition à la Bodinière (1894), Art Institute of Chicago",https://www.artic.edu/artworks/16858,Théophile Alexandre Steinlen,CC0 (public domain)
+art/textures/rest_prints/back.webp#assommoir,"L'Assommoir (1900), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200415540,Théophile Alexandre Steinlen,Public domain (Public Domain Mark)
+art/textures/rest_prints/back.webp#shells,"Acephala (1904), Kunstformen der Natur, Internet Archive",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/rest_prints/back.webp#decapoda,"Decapoda (1904), Kunstformen der Natur, Internet Archive",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/rest_prints/back.webp#fishes,"Teleostei (1904), Kunstformen der Natur, Internet Archive",https://archive.org/details/kunstformenderna00haec,Ernst Haeckel,"Public domain (published 1904, author died 1919)"
+art/textures/rest_prints/folder_1.webp#vin_mariani,"Vin Mariani (1894), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200438292,Jules Chéret,Public domain (Public Domain Mark)
+art/textures/rest_prints/folder_1.webp#dubonnet,"Quinquina Dubonnet (1895), Library of Congress",https://www.loc.gov/pictures/item/2004665793/,Jules Chéret,Public domain (no known restrictions on publication)
+art/textures/rest_prints/folder_1.webp#pantomimes,"Pantomimes Lumineuses (1892), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200438291,Jules Chéret,Public domain (Public Domain Mark)
+art/textures/rest_prints/folder_1.webp#magie_noire,"Musée Grévin, Magie Noire (1887), Cleveland Museum of Art",https://clevelandart.org/art/1987.1065,Jules Chéret,CC0
+art/textures/rest_prints/folder_1.webp#saxoleine,"Saxoléine (1895), Cleveland Museum of Art",https://clevelandart.org/art/2009.555,Jules Chéret,CC0
+art/textures/rest_prints/folder_1.webp#poncelet,"Pastilles Poncelet (1896), Cleveland Museum of Art",https://clevelandart.org/art/1987.1064,Jules Chéret,CC0
+art/textures/rest_prints/folder_1.webp#casino,"Casino de Paris (1891), Library of Congress",https://www.loc.gov/pictures/item/2004675146/,Jules Chéret,Public domain (no known restrictions on publication)
+art/textures/rest_prints/folder_1.webp#jane_avril,"Jane Avril (1893), Art Institute of Chicago",https://www.artic.edu/artworks/67170,Henri de Toulouse-Lautrec,CC0 (public domain)
+art/textures/rest_prints/folder_1.webp#revue_blanche,"La Revue blanche (1895), Art Institute of Chicago",https://www.artic.edu/artworks/13606,Henri de Toulouse-Lautrec,CC0 (public domain)
+art/textures/rest_prints/folder_2.webp#sescau,"P. Sescau, Photographer (1896), Art Institute of Chicago",https://www.artic.edu/artworks/11136,Henri de Toulouse-Lautrec,CC0 (public domain)
+art/textures/rest_prints/folder_2.webp#revue_bonnard,"La Revue blanche (1894), Cleveland Museum of Art",https://clevelandart.org/art/2009.556,Pierre Bonnard,CC0
+art/textures/rest_prints/folder_2.webp#salon_des_cent,"Salon des Cent (1896), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200280592,Pierre Bonnard,Public domain (Public Domain Mark)
+art/textures/rest_prints/folder_2.webp#cheron,"Clinique Chéron (1905), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200415541,Théophile Alexandre Steinlen,Public domain (Public Domain Mark)
+art/textures/rest_prints/folder_2.webp#guilbert,"Yvette Guilbert (1894), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200417502,Théophile Alexandre Steinlen,Public domain (Public Domain Mark)
+art/textures/rest_prints/folder_2.webp#menu_tarnais,"Menu, Dîner des Tarnais (1896), Cleveland Museum of Art",https://clevelandart.org/art/2016.251,Henri de Toulouse-Lautrec,CC0
+art/textures/rest_prints/folder_2.webp#menu_angelus,"Menu, Angelus (1911), Cleveland Museum of Art",https://clevelandart.org/art/2016.149,Leonetto Cappiello,CC0
+art/textures/rest_prints/folder_2.webp#menu_haarzuylens,"Menu, Château de Haarzuylens (1896), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200277975,Joseph Cuypers,Public domain (Public Domain Mark)
+art/textures/rest_prints/folder_2.webp#menu_chess,"Menu with chess pieces (about 1905), Rijksmuseum, Amsterdam",https://id.rijksmuseum.nl/200810205,Artist unknown,Public domain (Public Domain Mark)
+art/textures/rest_prints/guests.webp#sagot,"Librairie Ed. Sagot (1891), Cleveland Museum of Art",https://clevelandart.org/art/1976.1072,Jules Chéret,CC0
 art/textures/diner/checker.jpg,Checked linoleum drawn for the Comet Diner,Made for Skyrise,Skyrise,Own work
 art/textures/diner/flutes.png,Fluted steel drawn for the Comet Diner,Made for Skyrise,Skyrise,Own work
 art/sounds/diner_yard_beep.ogg,Made by tools/audio/diner_yard.py,Made for Skyrise,Skyrise,Own work

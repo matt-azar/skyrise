@@ -277,6 +277,13 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `Rome.of(node)` holds `memory`, `tell` and `news`, the storm and `when_unseen`. `Rome.play(self, "3.2")` marks a scene as played, and `Rome.speeches("3.2")` gives its words.
 - The painted sky and horizon are shaders, `rome_sky` and `rome_horizon`. Veiled statues are draped by `tools/rome/statues.py`.
 
+## Restaurant
+
+- Personne, level 3, floor `restaurant`. Read `docs/restaurant.md` before changing it: it has the look, the story, the seven courses and the news.
+- `python3 tools/floors/restaurant/build.py` puts the floor together from the file for each area beside it and runs `scripts/generate`. Edit those, not the JSON. Scripts are in `game/props/restaurant/<area>/`, and tests start from `tests/restaurant_suite.gd`.
+- A plate is `RestDish.held(course, quality)`, and `RestPlace` is anywhere one can be set down. Serving all seven brings the third star.
+- Pictures are real prints, hung with `rest_prints_poster`. `tools/restaurant/prints.py` fetches them.
+
 ## 1957 diner and drive-in
 
 - Level 57, floor `diner`. Read `docs/diner.md` before changing it: it has the look, the plan and who tells what.

@@ -1,0 +1,48 @@
+{
+  "jars": [
+    {"id": "butter", "name": "Butter", "color": "#f1d878 r0.4"},
+    {"id": "flour", "name": "Flour", "color": "#f4efe4 r0.95"},
+    {"id": "milk", "name": "Milk", "color": "#f8f5ec r0.3"},
+    {"id": "white_stock", "name": "White stock", "color": "#dcc690 r0.2"},
+    {"id": "brown_stock", "name": "Brown stock", "color": "#54290f r0.2"},
+    {"id": "tomato", "name": "Tomatoes", "color": "#b8321c r0.3"},
+    {"id": "yolks", "name": "Egg yolks", "color": "#eba321 r0.2"},
+    {"id": "cream", "name": "Cream", "color": "#fbf4e2 r0.3"},
+    {"id": "lemon", "name": "Lemon", "color": "#e8cf3e r0.4"},
+    {"id": "cheese", "name": "Gruyère", "color": "#ecc766 r0.5"},
+    {"id": "mushrooms", "name": "Mushrooms", "color": "#cdb898 r0.7"},
+    {"id": "onion", "name": "Onions", "color": "#e4d6bf r0.5"},
+    {"id": "white_wine", "name": "White wine", "color": "#dccf82 r0.1"},
+    {"id": "red_wine", "name": "Red wine", "color": "#4d0f1c r0.1"},
+    {"id": "shallots", "name": "Shallots", "color": "#a7596a r0.5"},
+    {"id": "tarragon", "name": "Tarragon", "color": "#4d7a34 r0.8"},
+    {"id": "mustard", "name": "Mustard", "color": "#c2922a r0.5"},
+    {"id": "paprika", "name": "Paprika", "color": "#b03a1c r0.9"}
+  ],
+  "sauces": [
+    {"id": "bechamel", "name": "Béchamel", "mother": "", "parts": ["butter", "flour", "milk"], "color": "#f5eedd", "verdict": "This white sauce is the base for many others."},
+    {"id": "veloute", "name": "Velouté", "mother": "", "parts": ["butter", "flour", "white_stock"], "color": "#e6d3a2", "verdict": "It is used with poultry and fish."},
+    {"id": "espagnole", "name": "Espagnole", "mother": "", "parts": ["butter", "flour", "brown_stock", "tomato"], "color": "#6b3315", "verdict": "This brown sauce is the base for sauces for meat."},
+    {"id": "tomate", "name": "Tomate", "mother": "", "parts": ["butter", "flour", "tomato"], "color": "#c0452a", "verdict": "It is used with eggs and pasta."},
+    {"id": "hollandaise", "name": "Hollandaise", "mother": "", "parts": ["butter", "yolks", "lemon"], "color": "#f2c94c", "verdict": "It is served warm with fish and asparagus."},
+    {"id": "mornay", "name": "Mornay", "mother": "bechamel", "parts": ["butter", "flour", "milk", "cheese"], "color": "#f0d894", "verdict": "It is a béchamel with cheese."},
+    {"id": "soubise", "name": "Soubise", "mother": "bechamel", "parts": ["butter", "flour", "milk", "onion"], "color": "#efe2c4", "verdict": "It is a béchamel with onions."},
+    {"id": "creme", "name": "Crème", "mother": "bechamel", "parts": ["butter", "flour", "milk", "cream"], "color": "#faf3e4", "verdict": "It is a béchamel with cream."},
+    {"id": "moutarde", "name": "Moutarde", "mother": "bechamel", "parts": ["butter", "flour", "milk", "mustard"], "color": "#e2bf62", "verdict": "It is a béchamel with mustard."},
+    {"id": "supreme", "name": "Suprême", "mother": "veloute", "parts": ["butter", "flour", "white_stock", "cream"], "color": "#f1e4c2", "verdict": "It is a velouté with cream, for poultry."},
+    {"id": "allemande", "name": "Allemande", "mother": "veloute", "parts": ["butter", "flour", "white_stock", "yolks", "lemon"], "color": "#ecce7a", "verdict": "It is a velouté with egg yolks and lemon."},
+    {"id": "aurore", "name": "Aurore", "mother": "veloute", "parts": ["butter", "flour", "white_stock", "tomato"], "color": "#e39a72", "verdict": "It is a velouté with tomatoes."},
+    {"id": "bercy", "name": "Bercy", "mother": "veloute", "parts": ["butter", "flour", "white_stock", "shallots", "white_wine"], "color": "#dcc58c", "verdict": "It is a velouté with shallots and white wine, for fish."},
+    {"id": "hongroise", "name": "Hongroise", "mother": "veloute", "parts": ["butter", "flour", "white_stock", "onion", "paprika"], "color": "#d8825a", "verdict": "It is a velouté with onions and paprika."},
+    {"id": "bordelaise", "name": "Bordelaise", "mother": "espagnole", "parts": ["butter", "flour", "brown_stock", "tomato", "red_wine", "shallots"], "color": "#4a1a16", "verdict": "It is a brown sauce with red wine and shallots, for steak."},
+    {"id": "chasseur", "name": "Chasseur", "mother": "espagnole", "parts": ["butter", "flour", "brown_stock", "tomato", "mushrooms", "shallots", "white_wine"], "color": "#7a4a26", "verdict": "It is a brown sauce with mushrooms and white wine, for chicken."},
+    {"id": "robert", "name": "Robert", "mother": "espagnole", "parts": ["butter", "flour", "brown_stock", "tomato", "onion", "mustard", "white_wine"], "color": "#8a5a26", "verdict": "It is a brown sauce with onions and mustard, for pork."},
+    {"id": "bearnaise", "name": "Béarnaise", "mother": "hollandaise", "parts": ["butter", "yolks", "lemon", "shallots", "tarragon"], "color": "#e2c558", "verdict": "It is a hollandaise with shallots and tarragon, for steak."},
+    {"id": "mousseline", "name": "Mousseline", "mother": "hollandaise", "parts": ["butter", "yolks", "lemon", "cream"], "color": "#f7e08c", "verdict": "It is a hollandaise with cream."}
+  ],
+  "odd": "This is not one of the sauces on the chart. Tip it out and start again.",
+  "plain": {
+    "butter": "This is only melted butter.",
+    "flour": "This is only flour."
+  }
+}

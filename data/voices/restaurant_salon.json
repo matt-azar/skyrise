@@ -1,0 +1,28 @@
+{
+ "lines": {
+  "bell_1": {
+   "voice": "bm_george",
+   "text": "Anselme here. A waiter will be with you shortly.",
+   "effect": "phone",
+   "speed": 0.92
+  },
+  "bell_2": {
+   "voice": "bm_george",
+   "text": "Twelve of the thirteen guests have sent regrets. Please leave the table laid.",
+   "effect": "phone",
+   "speed": 0.92
+  },
+  "bell_3": {
+   "voice": "bm_george",
+   "text": "The wooden cat is the fourteenth guest. Please seat him before dinner is served.",
+   "effect": "phone",
+   "speed": 0.92
+  },
+  "seated": {
+   "voice": "bm_george",
+   "text": "Thank you. That makes fourteen at table.",
+   "effect": "phone",
+   "speed": 0.92
+  }
+ }
+}
