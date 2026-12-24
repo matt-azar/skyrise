@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 40390b0b3b4e2e9859dbfbed8b583fa4 as 8233fde2858f98dc67d4fa976e041c3b
+
+[ext_resource type="Script" path="res://game/props/security/gate/intercom.gd" id="ext_1"]
+
+[node name="SecGateIntercom" type="StaticBody3D" unique_id=1804957745]
+script = ExtResource("ext_1")

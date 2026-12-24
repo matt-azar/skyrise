@@ -50,7 +50,7 @@ func _ready() -> void:
 	if not path.is_empty():
 		DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 		FileAccess.open(path, FileAccess.WRITE).store_string(text + "\n")
-	get_tree().quit()
+	_game.quit()
 
 
 func _fly(route: Dictionary, screen: RID) -> Dictionary:

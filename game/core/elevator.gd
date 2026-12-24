@@ -39,6 +39,7 @@ var _motor: AudioStreamPlayer3D
 var _is_preparing := false
 var _is_loaded := false
 var _landings: Dictionary[int, Node3D] = {}
+var _recorder := CctvRecorder.new()
 
 
 func _ready() -> void:
@@ -54,6 +55,7 @@ func _ready() -> void:
 	_motor.position.y = CAB_HEIGHT
 	add_child(_motor)
 	floors.changed.connect(_build_landings)
+	add_child(_recorder)
 
 
 func _physics_process(delta: float) -> void:
@@ -134,6 +136,12 @@ func call_to(new_level: int) -> void:
 	open_doors()
 
 
+## Lets the security cameras take their stills of the floor before it goes away.
+func record_floor(patience := CctvRecorder.PATIENCE) -> void:
+	if not Args.has("shots") and not Args.has("bench"):
+		await _recorder.record(floors, Cctv.our_folder(), patience)
+
+
 ## Rides to a level. Stays put if the passenger steps out as the doors close.
 func ride_to(new_level: int) -> void:
 	if destination != 0:
@@ -176,6 +184,7 @@ func ride_to(new_level: int) -> void:
 func _prepare(new_level: int) -> void:
 	_is_preparing = true
 	if not floors.holds(new_level):
+		await record_floor() # Nobody can see the floor any more.
 		await floors.clear_floor()
 	_is_loaded = await floors.load_floor(new_level, true)
 	_is_preparing = false

@@ -47,6 +47,7 @@ Use the `add-prop` skill for things to use, and `add-art` for textures, models, 
 - [ ] You looked at pictures of every room, and fixed what was wrong
 - [ ] `docs/design.md` has the floor in its table and a short paragraph on how it fits together
 - [ ] CLAUDE.md has a short section only if later work needs to know something that isn't obvious
+- [ ] It has security cameras, at most one in each room: `scripts/cctv suggest FLOOR`, correct `data/cameras/FLOOR.json`, `scripts/cctv record FLOOR`, and look at the stills
 - [ ] Every asset is in `docs/assets.csv`
 - [ ] Tests pass (`check-work`), and it is merged (`land-changes`)
 - [ ] The light is baked and the speed measured on dellpc (`bake-and-bench`), or you told Matt that both are still to do

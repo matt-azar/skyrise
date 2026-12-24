@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "ticket_hall", "name": "Ticket hall", "look": "wall", "yaw": 90.0, "at": [-13.9, 3.1, 12.55], "aim": [0.0, 1.1, 7.15]},
+    {"id": "gallery", "name": "Gallery", "at": [13.55, 3.4, 13.45], "aim": [0.0, 1.1, 15.0]},
+    {"id": "waiting_room", "name": "Waiting room", "look": "wall", "yaw": -90.0, "at": [-14.1, 3.1, -5.55], "aim": [-24.0, 1.1, 3.5]},
+    {"id": "parcels", "name": "Parcels", "at": [-13.55, 3.2, -5.05], "aim": [-11.0, 1.1, -2.1]},
+    {"id": "ticket_office", "name": "Ticket office", "at": [8.45, 3.2, -5.05], "aim": [11.0, 1.1, -2.1]},
+    {"id": "dispatcher", "name": "Dispatcher's room", "at": [9.55, 3.8, -5.95], "aim": [0.0, 1.1, -11.0]},
+    {"id": "street_foot", "name": "Foot of the street stairs", "at": [-33.55, 3.6, -29.55], "aim": [-30.0, 1.1, -25.0]},
+    {"id": "owners_parlor", "name": "Owner's parlor", "at": [14.45, 4.0, -14.45], "aim": [22.0, 1.1, -20.0]},
+    {"id": "carriage_court", "name": "Carriage court", "look": "wall", "yaw": 90.0, "at": [14.1, 3.1, -13.55], "aim": [28.0, 1.1, -0.5]},
+    {"id": "map_lobby", "name": "Map lobby", "at": [33.45, 4.0, -14.45], "aim": [38.0, 1.1, -22.0]},
+    {"id": "relay_room", "name": "Relay room", "at": [41.55, 3.2, 16.55], "aim": [35.0, 1.1, 15.0]},
+    {"id": "signal_tower", "name": "Signal tower", "at": [42.45, 3.2, 20.55], "aim": [46.0, 1.1, 17.0]},
+    {"id": "porters_room", "name": "Porters' room", "at": [-41.55, 3.2, 13.45], "aim": [-34.0, 1.1, 15.0]},
+    {"id": "platform_north", "name": "Platform north", "at": [-20, -0.05, 17.45], "aim": [2, -1.9, 24]},
+    {"id": "platform_south", "name": "Platform south", "at": [24, -0.05, 34.55], "aim": [2, -1.9, 27]},
+    {"id": "barber", "name": "Barber", "at": [-11.55, -0.65, 35.45], "aim": [-6, -1.9, 38.5]},
+    {"id": "lantern_room", "name": "Lantern room", "at": [8.45, -0.65, 35.45], "aim": [15, -1.9, 38.5]},
+    {"id": "workshop_north", "name": "Workshop north", "at": [-42.45, -0.4, 13.45], "aim": [-60, -3, 22]},
+    {"id": "workshop_south", "name": "Workshop south", "at": [-77.55, -0.4, 36.5], "aim": [-60, -3, 29]},
+    {"id": "junction", "name": "Junction", "at": [42.45, -0.6, 21.45], "aim": [56, -3, 26]},
+    {"id": "ghost_platform", "name": "Ghost platform", "at": [170.45, -0.65, 37.45], "aim": [185, -1.9, 41]},
+    {"id": "crossing", "name": "Tunnel crossing", "look": "wall", "yaw": 0.0, "at": [200.45, 3.1, 42.1], "aim": [213.0, 1.1, 44.75]},
+    {"id": "terminus", "name": "Terminus", "at": [244.45, -0.05, 34.45], "aim": [267, -1.9, 41]},
+    {"id": "rotunda", "name": "Rotunda", "look": "wall", "yaw": 90.0, "at": [259.1, 3.1, 19.45], "aim": [267.0, 1.1, 26.5]}
+  ]
+}

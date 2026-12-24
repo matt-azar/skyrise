@@ -1,0 +1,11 @@
+{
+  "round": {"name": "the round", "style": "typed", "size": [0.17, 0.23], "pages": [[
+    {"title": "THE ROUND"}, {"line": true}, {"small": "Carry the clock. Turn each key once."}, {"columns": [["1", "Yard, south"], ["2", "Yard, north"], ["3", "Tier 2, by tapes"], ["4", "Tier 3, by stairs"], ["5", "Tier 3, north"], ["6", "Tier 4, south"]]}, {"small": "Then hang up the disc. Any order. No hurry."}]]},
+  "log": {"name": "night log", "style": "typed", "size": [0.21, 0.27], "pages": [[
+    {"title": "NIGHT LOG"}, {"line": true}, {"hand": "Quiet. Round done.  R. Oakes", "points": 40}, {"hand": "Quiet. Kettle was warm when I came on.  D. Lund", "points": 40}, {"hand": "Quiet. Round done.  M. Abara", "points": 40}, {"hand": "Very quiet. Lovely, really.  IVY", "points": 40, "color": "7a2a22"}],
+    [{"title": "NOTICE"}, {"line": true}, {"text": "Every disc has the same gap: 3:10 to 3:45. The clock has been to the repair shop twice. The shop's clock now has it too."}, {"small": "Watch staff need not explain the gap. Watch staff need not be there for it."}, {"small": "E. Pruitt, Warden"}]]},
+  "drawer": {"name": "letter from the drawer", "style": "letter", "size": [0.18, 0.24], "pages": [[
+    {"text": "To whoever has the watch,"}, {"text": "I waited up for the gap. At 3:10 the screens all show their floors with the lights on and the tables laid."}, {"text": "It is quite nice. I sat down."}, {"text": "Then it was 3:45 and my tea was still hot."}, {"small": "Please lock this up again."}]]},
+  "crossword": {"name": "crossword", "style": "newspaper", "size": [0.2, 0.26], "pages": [[
+    {"title": "THE NIGHT OWL PUZZLE", "points": 50, "center": true}, {"line": true}, {"text": "ACROSS"}, {"text": "1. Climbing plant (3)"}, {"hand": "IVY", "points": 40}, {"text": "4. Who's there? (3)"}, {"hand": "IVY", "points": 40}, {"text": "DOWN"}, {"text": "2. Ten past three (5)"}, {"hand": "AGAIN", "points": 40}, {"small": "Answers: yesterday's paper."}]]}
+}

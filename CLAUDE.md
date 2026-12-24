@@ -90,6 +90,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - `Hands` items with `data["water"]` can be filled at a tap.
 - Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Where the player walks from one floor to another, give `load_floor` its `underfoot`: it swaps what the player is shut in within one frame and brings the rest in behind it, so nothing may open or be seen through until `is_complete`.
 - Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
+- Close the game with `Game.quit()`, never `get_tree().quit()`. Godot can wait forever if shaders or files are still queued, so `quit` lets that work run out first.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
 - Give every variable, argument and return value a type. Tabs for indentation.
 
@@ -269,6 +270,21 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `python3 tools/floors/julius_caesar.py` puts the floor together from `tools/floors/rome_<area>.py`, one file for each area. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/rome/`.
 - `Rome.of(node)` holds `memory`, `tell` and `news`, the storm and `when_unseen`. `Rome.play(self, "3.2")` marks a scene as played, and `Rome.speeches("3.2")` gives its words.
 - The painted sky and horizon are shaders, `rome_sky` and `rome_horizon`. Veiled statues are draped by `tools/rome/statues.py`.
+
+## Security cameras
+
+- Every floor's cameras are in `data/cameras/<floor>.json` (`data/schema/cameras.schema.json`), at most one for each room, high in a corner. `Cctv` hangs them when the floor loads, so they need no `scripts/generate` and no bake. Leave bathrooms and changing rooms out.
+- For a new or changed floor: `scripts/cctv suggest FLOOR` writes a camera for each room, then correct names, drop poor ones, and run `scripts/cctv record FLOOR`, which takes the stills in `art/cctv/<floor>.zip` that the security floor shows until the player has been there. Look at them. Don't edit `scripts/cctv` while it runs.
+- `CctvRecorder` takes new stills behind the elevator's shut doors when the player leaves a floor. Anything else that swaps floors should await `Elevator.record_floor()` first.
+- The stills are read as files, so an export needs `art/cctv/*.zip` in its include filter.
+
+## Security floor
+
+- Levels 47 to 50, floor `security`. `python3 tools/floors/security/build.py` writes the floor, its props and its views and runs `scripts/generate`. `base.py` is the shell and the cells, and each `room_<name>.py` one place. Edit those, not the JSON. Scripts are in `game/props/security/<name>/`.
+- `sec_net` must stay the first prop, because others ask for it in their `_ready`.
+- `SecurityNet.of(node)` deals every camera in the building into cells, nine to a cell or up to twelve when cells run short, each floor in its own, and loads the stills in the background. It has 88 cells of twelve screens, and when they run out, neighboring floors with few cameras share one. The screens are one mesh drawn many times (`screen_wall.gd`), and `add_screens` puts more of them anywhere.
+- `SecurityPicture` (interfaces) and `SecurityView` (in the world) show one camera large, with turning and zoom inside its wide still. Only this floor's and the elevator's cameras are live, and only while somebody looks.
+- Shared parts from `game/props/security/intake/`: `SecurityThings` (small things to carry), `SecurityShelf`, `SecurityCabinet` and `SecurityPrint`.
 
 ## Checking
 

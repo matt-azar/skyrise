@@ -135,6 +135,14 @@ func _ready() -> void:
 	get_tree().process_frame.connect(_frame.emit)
 
 
+## Leaves the floor that is coming as it is, because the game is closing.
+func halt() -> void:
+	if get_tree().process_frame.is_connected(_frame.emit):
+		get_tree().process_frame.disconnect(_frame.emit)
+	while _reader != null and _reader.is_alive():
+		await get_tree().process_frame
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE: # Closed in the middle of a ride.
 		if _reader != null and _reader.is_started():
@@ -335,6 +343,8 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 		await _add(_to_come.pop_front())
 	while _waiting > 0:
 		await _frame
+	_doing = "hanging cameras"
+	await Cctv.install(floor_root, stop.floor, _breathe)
 	_doing = "restoring"
 	var saved: Dictionary = Save.section("floors").get(str(base), {})
 	for node: Node in _persistent():

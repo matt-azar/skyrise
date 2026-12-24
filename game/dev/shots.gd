@@ -39,6 +39,9 @@ func _ready() -> void:
 			await game.floors.load_floor(level)
 			game.elevator.place_at(level)
 			await _frames(REFLECTION_FRAMES)
+			var net := SecurityNet.of(game)
+			while net != null and not net.is_loaded: # Its screens fill up over some seconds.
+				await get_tree().process_frame
 		if view.get("elevator_open", false):
 			game.elevator.open_doors()
 			while not game.elevator.is_open():
@@ -67,7 +70,7 @@ func _ready() -> void:
 			print("shot %s  %d draws, %d triangles" % [path, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 	if taken == 0:
 		printerr("shots: no such view")
-	get_tree().quit(1 if failures > 0 or taken == 0 else 0)
+	game.quit(1 if failures > 0 or taken == 0 else 0)
 
 
 func _frames(count: int) -> void:

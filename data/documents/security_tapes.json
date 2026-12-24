@@ -1,0 +1,27 @@
+{
+  "how_to": {"name": "playback instructions", "style": "typed", "size": [0.16, 0.2], "pages": [[
+    {"title": "PLAYBACK", "center": true}, {"line": true},
+    {"text": "1. Take a tape from LAST NIGHT."}, {"text": "2. Load it in the door on the left."}, {"text": "3. Turn the dial. Left goes back."}, {"text": "4. If you see something, write down the time."},
+    {"text": "5. If it is gone when you look again, cross out the time."}, {"small": "Building Security, Form 9"}]]},
+  "eraser": {"name": "eraser notice", "style": "typed", "size": [0.17, 0.13], "pages": [[
+    {"title": "RED ERASES.", "points": 60, "center": true}, {"text": "Gray rewinds. Watches, bank cards and pacemakers stay on the gray side."}, {"hand": "it leaves the chairs", "center": true}]]},
+  "label_rules": {"name": "label rules", "style": "typed", "size": [0.18, 0.18], "pages": [[
+    {"title": "LABELS"}, {"line": true}, {"text": "Label what is on the tape."}, {"text": "Do not label what you think is on the tape."}, {"text": "Do not label other people's lunches."}, {"hand": "or doors.  IVY"}]]},
+  "lost": {"name": "shelf card", "style": "plain", "size": [0.2, 0.13], "pages": [[
+    {"title": "FLOORS NOT IN THE BUILDING", "points": 44, "center": true}, {"line": true}, {"text": "These come up with the mail. Shelve them. Do not log them.", "center": true}, {"small": "E. Pruitt, Warden", "center": true}]]},
+  "chair_notes": {"name": "viewing notes", "style": "note", "size": [0.16, 0.2], "pages": [[
+    {"hand": "Mon.  chair, 2 min"}, {"hand": "Tues.  light under a door"}, {"hand": "Wed.  same chair, nearer"}, {"hand": "Thurs.  nothing"}, {"hand": "Fri.  I sat in it."}, {"hand": "Comfortable.", "color": "a03028"}],
+    [{"hand": "Tell Pruitt?"}, {"hand": "No. They would only file it."}]]},
+  "card_chairs": {"name": "card, CHAIRS", "style": "typed", "size": [0.2, 0.13], "pages": [[
+    {"title": "CHAIRS", "points": 44}, {"line": true}, {"columns": [["Levels", "all"], ["Seen", "214 times"], ["Found", "never"], ["Color", "no agreement"]]}, {"small": "See also: LIGHTS. See also: SITTING."}]]},
+  "card_doors": {"name": "card, DOORS", "style": "typed", "size": [0.2, 0.13], "pages": [[
+    {"title": "DOORS", "points": 44}, {"line": true}, {"text": "Shadow of a door, no door. Level 17, 26, 80. Shut each time."}, {"small": "Open once. That tape is on loan."}]]},
+  "card_lights": {"name": "card, LIGHTS", "style": "typed", "size": [0.2, 0.13], "pages": [[
+    {"title": "LIGHTS", "points": 44}, {"line": true}, {"text": "One, warm, about lamp size. Goes out if you stop the tape."}, {"small": "Electrician says it is not on the meter."}]]},
+  "card_weather": {"name": "card, WEATHER", "style": "typed", "size": [0.2, 0.13], "pages": [[
+    {"title": "WEATHER, INDOOR", "points": 44}, {"line": true}, {"text": "Fog: aquarium, twice. Snow: every tape, a little."}, {"small": "Rain in the elevator. Withdrawn."}]]},
+  "card_ivy": {"name": "card, IVY", "style": "typed", "size": [0.2, 0.13], "pages": [[
+    {"title": "IVY", "points": 44}, {"line": true}, {"text": "Night watch. Signs in. Does not sign out. No complaints."}, {"hand": "thank you", "points": 40}]]},
+  "card_other": {"name": "card, OTHER", "style": "typed", "size": [0.2, 0.13], "pages": [[
+    {"title": "OTHER", "points": 44}, {"line": true}, {"text": "See CHAIRS."}, {"stamp": "OVERDUE", "points": 52}]]}
+}

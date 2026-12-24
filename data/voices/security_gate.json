@@ -1,0 +1,15 @@
+{
+  "lines": {
+    "watch_1": {"voice": "af_alloy", "effect": "speaker", "text": "Watch room. We saw you come in. You looked fine."},
+    "watch_2": {"voice": "af_alloy", "effect": "speaker", "text": "Watch room. If you turn around slowly, you'll see nobody. We checked."},
+    "lamp_1": {"voice": "af_kore", "effect": "speaker", "text": "Lamp deck. Mind your eyes, I'm about to swing round."},
+    "lamp_2": {"voice": "af_kore", "effect": "speaker", "text": "Lamp deck. From up here you're about the size of a thumbtack. A nice one."},
+    "warden_1": {"voice": "af_river", "effect": "speaker", "text": "Pruitt. Have they signed the book? Then they're welcome."},
+    "warden_2": {"voice": "af_river", "effect": "speaker", "text": "Pruitt. I'm in the middle of a move. Tell them to go up and have a look round."},
+    "time": {"voice": "bf_isabella", "effect": "phone", "text": "At the tone, the time will be nine-forty. It has been nine-forty for some while. Thank you for calling."},
+    "lost": {"voice": "am_puck", "effect": "phone", "text": "Lost property. We have one glove, one glove, and one glove. They're not a set."},
+    "complaints": {"voice": "bm_george", "effect": "phone", "text": "Complaints. You are first in the queue. You have always been first in the queue. Please hold."},
+    "canteen": {"voice": "af_jessica", "effect": "phone", "text": "Canteen. It's soup. No, I can't see what kind from here. Can you?"},
+    "ivy": {"voice": "af_nicole", "effect": "phone", "text": "You took the stairs in your head just now. Fifty-one is on the way. Come and sit down some time."}
+  }
+}

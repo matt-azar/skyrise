@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from de2aa8d5bc5ecc88f71aa4f2f376764c as fc51947f1a6eb5976e8272fae278b0de
+
+[ext_resource type="Script" path="res://game/props/security/gate/book.gd" id="ext_1"]
+
+[node name="SecGateBook" type="StaticBody3D" unique_id=2107498011]
+script = ExtResource("ext_1")

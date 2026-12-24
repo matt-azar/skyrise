@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 50be91b5a688bd81ca38ff1d1cda8761 as 7f815c4da3de5f5db5460b6034726317
+
+[ext_resource type="Script" path="res://game/props/security/warden/portrait.gd" id="ext_1"]
+
+[node name="SecWardenPortrait" type="StaticBody3D" unique_id=779477669]
+script = ExtResource("ext_1")

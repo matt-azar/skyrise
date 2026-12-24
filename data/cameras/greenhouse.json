@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id":"palm_house","name":"Palm House","at":[-7.55,3.75,1.75],"aim":[0.0,1.1,8.15]},
+    {"id":"propagation","name":"Propagation","at":[-8.45,3.75,14.55],"aim":[-14.0,1.1,5.0]},
+    {"id":"fernery","name":"Fernery","at":[8.45,3.75,14.55],"aim":[14.0,1.1,5.0]},
+    {"id":"herbarium","name":"Herbarium","at":[-0.45,3.75,-14.55],"aim":[-10.0,1.1,-10.0]},
+    {"id":"desert_house","name":"Desert House","at":[19.55,3.75,-14.55],"aim":[10.0,1.1,-10.0]},
+    {"id":"canopy_walk","name":"Canopy Walk","storey":1,"at":[7.55,3.75,1.75],"aim":[0.0,1.1,8.15]},
+    {"id":"tea_room","name":"Tea Room","storey":1,"at":[-19.55,3.75,-4.55],"aim":[-14.0,1.1,5.0]},
+    {"id":"study","name":"Study","storey":1,"at":[19.55,3.75,-4.55],"aim":[14.0,1.1,5.0]},
+    {"id":"crown_walk","name":"Crown Walk","storey":2,"at":[-7.55,3.75,1.75],"aim":[0.0,1.1,8.15]},
+    {"id":"moon_garden","name":"Moon Garden","storey":2,"at":[-19.55,3.75,14.55],"aim":[-14.0,1.1,5.0]},
+    {"id":"seed_room","name":"Seed Room","storey":2,"at":[19.55,3.75,-4.55],"aim":[14.0,1.1,5.0]}
+  ]
+}

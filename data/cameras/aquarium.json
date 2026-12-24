@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/cameras.schema.json",
+  "finish": "#d9d6cc r0.5",
+  "cameras": [
+    {"id": "blue_hour", "name": "Blue hour", "at": [-7.55, 3.5, 1.75], "aim": [0.0, 1.1, 4.05]},
+    {"id": "twilight", "name": "Twilight", "at": [-19.55, 3.5, 2.05], "aim": [-14.0, 1.1, 8.3]},
+    {"id": "holdfast", "name": "Holdfast", "at": [-8.45, 3.5, -4.55], "aim": [-14.0, 1.1, -1.7]},
+    {"id": "descent", "name": "Descent", "at": [-11.05, 3.5, -14.55], "aim": [-9.75, 1.1, -10.0]},
+    {"id": "pumps", "name": "Pumps", "at": [-11.95, 3.5, -5.45], "aim": [-15.75, 1.1, -10.0]},
+    {"id": "midnight", "name": "Midnight", "at": [-7.55, 3.5, -14.55], "aim": [0.0, 1.1, -10.0]},
+    {"id": "undertow_west", "name": "Tunnel, west", "at": [8.45, 3.5, -5.45], "aim": [9.5, 1.1, -10.0]},
+    {"id": "undertow_east", "name": "Tunnel, east", "at": [19.55, 3.5, -14.55], "aim": [18.5, 1.1, -10.0]},
+    {"id": "undertow_north", "name": "Tunnel, north", "at": [14.0, 3.5, -14.55], "aim": [14.0, 1.1, -14.0]},
+    {"id": "undertow_south", "name": "Tunnel, south", "at": [11.45, 3.5, -7.15], "aim": [14.0, 1.1, -6.3]},
+    {"id": "listening", "name": "Listening room", "at": [19.55, 3.5, -4.55], "aim": [14.0, 1.1, -1.7]},
+    {"id": "tide", "name": "Tide hall", "at": [8.45, 3.5, 2.05], "aim": [14.0, 1.1, 8.3]},
+    {"id": "hall", "name": "Hall", "storey": 1, "at": [7.55, 3.5, 6.35], "aim": [0.0, 1.1, 4.05]},
+    {"id": "harbor", "name": "Harbor", "storey": 1, "at": [-8.45, 3.5, 2.05], "aim": [-14.0, 1.1, 8.3]},
+    {"id": "reef", "name": "Reef", "storey": 1, "at": [-16.77, 3.5, -4.55], "aim": [-14.0, 1.1, -1.7]},
+    {"id": "shallows", "name": "Shallows", "storey": 1, "at": [-8.45, 3.5, -5.45], "aim": [-14.0, 1.1, -10.0]},
+    {"id": "bones", "name": "Bone room", "storey": 1, "at": [-7.55, 3.5, -5.45], "aim": [0.0, 1.1, -10.0]},
+    {"id": "well", "name": "Diving well", "storey": 1, "at": [8.45, 3.5, -14.55], "aim": [14.0, 1.1, -10.0]},
+    {"id": "keepers", "name": "Keepers' room", "storey": 1, "at": [8.45, 3.5, 1.15], "aim": [14.0, 1.1, -1.7]},
+    {"id": "shop", "name": "Shop", "storey": 1, "at": [19.55, 3.5, 14.55], "aim": [14.0, 1.1, 8.3]}
+  ]
+}
