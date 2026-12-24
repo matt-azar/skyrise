@@ -8,7 +8,7 @@ const Clocks := preload("res://game/props/mall/east16/clocks.gd")
 const Bench := preload("res://game/props/mall/east16/bench.gd")
 const BallBox := preload("res://game/props/mall/east16/ball_box.gd")
 const Habitat := preload("res://game/props/mall/east16/habitat.gd")
-const Tank := preload("res://game/props/mall/east16/tank.gd")
+const FishTank := preload("res://game/props/mall/east16/tank.gd")
 const Metronomes := preload("res://game/props/mall/east16/metronomes.gd")
 const Hourglasses := preload("res://game/props/mall/east16/hourglasses.gd")
 const Spread := preload("res://game/props/mall/east16/spread.gd")
@@ -219,7 +219,7 @@ func test_nobody_in_the_pet_shop() -> void:
 	cage.scurry()
 	await get_tree().create_timer(1.0).timeout
 	check(cage.along > 0.05, "nothing went up the pipe")
-	var tank := _prop("SitStayTank") as Tank
+	var tank := _prop("SitStayTank") as FishTank
 	tank.feed(0.3)
 	await wait_until(func() -> bool: return tank.eaten >= 9, 12.0, "the food to go")
 	var bowls := _prop("SitStayBowls") as Bowls
