@@ -10,5 +10,5 @@
     {"hand": "Small table laid again this morning. Washed the cup, put it back.  W.O. 1974"},
     {"hand": "Laid again. Left it.  W.O. 1975", "color": "3a3a3a"}]]},
   "place": {"name": "the place card", "style": "note", "size": [0.11, 0.068], "paper": "e6dcc4", "pages": [[
-    {"gap": 60}, {"hand": "Ivy", "points": 230, "center": true}]]}
+    {"gap": 20}, {"hand": "Ivy", "points": 210, "center": true}]]}
 }

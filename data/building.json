@@ -14,7 +14,8 @@
     "office80": "Vesper Mutual",
     "office": "Corporate Office",
     "radio": "Halflight Radio",
-    "greenhouse": "Conservatory"
+    "greenhouse": "Conservatory",
+    "amusement_park": "Amusement Park"
   },
   "stops": [
     { "level": 1, "label": "L", "name": "Lobby", "floor": "lobby" },

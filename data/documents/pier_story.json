@@ -132,7 +132,7 @@
       [
        "Hazel Moss",
        "3",
-       "Two of him",
+       "There are two",
        "Mother, cross"
       ],
       [
@@ -224,7 +224,7 @@
       [
        "Ivy",
        "about 7",
-       "Knew where the toys were",
+       "Found the toys",
        "-"
       ],
       [
@@ -367,7 +367,7 @@
       [
        "Harold Moss",
        "9",
-       "Says he is a horse",
+       "Is a horse now",
        "Both parents"
       ],
       [
@@ -453,25 +453,25 @@
       [
        "Linda Doyle",
        "5",
-       "Says he is a horse",
+       "Is a horse now",
        "Father, crying"
       ],
       [
        "Mabel Farrow",
        "5",
-       "Says he is a horse",
+       "Is a horse now",
        "Grandmother"
       ],
       [
        "June Bell",
        "6",
-       "Two of him",
+       "There are two",
        "Father"
       ],
       [
        "Ivy",
        "about 7",
-       "Not worried. Same dress",
+       "Same dress",
        "-"
       ]
      ],
@@ -557,7 +557,7 @@
       [
        "Pearl Roy",
        "8",
-       "Says he is a horse",
+       "Is a horse now",
        "Aunt"
       ],
       [
@@ -592,13 +592,13 @@
       [
        "Norman Ostrow",
        "8",
-       "Says he is a horse",
+       "Is a horse now",
        "Father"
       ],
       [
        "Mabel Lind",
        "8",
-       "Two of him",
+       "There are two",
        "Father, crying"
       ],
       [
@@ -610,7 +610,7 @@
       [
        "Donald Farrow",
        "4",
-       "Two of him",
+       "There are two",
        "Mother"
       ]
      ],
@@ -637,7 +637,7 @@
       [
        "Norman Haas",
        "3",
-       "Two of him",
+       "There are two",
        "Grandmother"
       ],
       [
@@ -776,13 +776,13 @@
       [
        "Ivy",
        "about 7",
-       "Said the camera man was kind",
+       "Liked the camera man",
        "-"
       ],
       [
        "Shirley Sills",
        "4",
-       "Two of him",
+       "There are two",
        "Mother, cross"
       ],
       [
@@ -960,7 +960,7 @@
       [
        "Clarence Moss",
        "6",
-       "Says he is a horse",
+       "Is a horse now",
        "Both parents"
       ],
       [
@@ -1058,7 +1058,7 @@
       [
        "Roger Weiss",
        "9",
-       "Two of him",
+       "There are two",
        "Father"
       ],
       [
@@ -1162,7 +1162,7 @@
       [
        "Stanley Bell",
        "9",
-       "Says he is a horse",
+       "Is a horse now",
        "Grandmother"
       ]
      ],
@@ -1189,7 +1189,7 @@
       [
        "June Doyle",
        "9",
-       "Two of him",
+       "There are two",
        "Mother"
       ],
       [
@@ -1287,7 +1287,7 @@
       [
        "Roger Tran",
        "6",
-       "Says he is a horse",
+       "Is a horse now",
        "Grandmother"
       ],
       [
@@ -1346,7 +1346,7 @@
       [
        "Carol Roy",
        "4",
-       "Two of him",
+       "There are two",
        "Mother"
       ]
      ],
@@ -1483,7 +1483,7 @@
       [
        "Eugene Moss",
        "5",
-       "Says he is a horse",
+       "Is a horse now",
        "Mother"
       ]
      ],
@@ -2255,33 +2255,33 @@
    [
     {
      "title": "CLOUD PIER NO. 2",
-     "points": 64
+     "points": 50
     },
     {
      "text": "Proposed for the 60th floor. O. Marchbanks, 1959.",
-     "points": 30
+     "points": 24
     },
     {
      "line": true
     },
     {
      "text": "Roller coaster to leave the building at the north side and come back at the south.",
-     "points": 30
+     "points": 24
     },
     {
      "text": "Wheel, 200 ft. Remove ceilings as needed. Sea: real, 4 in. deep.",
-     "points": 30
+     "points": 24
     },
     {
      "text": "Gulls to be supplied by the city.",
-     "points": 30
+     "points": 24
     },
     {
      "gap": 4
     },
     {
      "stamp": "NO",
-     "points": 80
+     "points": 58
     },
     {
      "small": "Building Management"
@@ -2403,7 +2403,7 @@
    [
     {
      "title": "WHAT CAN BE SEEN",
-     "points": 58
+     "points": 34
     },
     {
      "line": true

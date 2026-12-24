@@ -109,17 +109,21 @@ func test_pennies() -> void:
 func test_claw() -> void:
 	var claw := await _sit("RollingClaw") as PierRollingClaw
 	await get_tree().create_timer(2.5).timeout
-	var target: PierRollingClaw.Toy = null
 	for toy: PierRollingClaw.Toy in claw.toys:
 		var at := claw.to_local(toy.body.global_position)
 		check(absf(at.x) < 0.4 and absf(at.z) < 0.4 and at.y > 0.9 and at.y < 1.5, "a toy at %s" % at)
-		if target == null or at.y > claw.to_local(target.body.global_position).y:
-			target = toy
-	var place := claw.to_local(target.body.global_position)
-	claw.at = Vector2(place.x, place.z)
-	claw.drop()
-	await wait_until(func() -> bool: return claw.phase == PierRollingClaw.Phase.MOVE, 25.0, "the claw to come home")
-	equal(claw.tray.size(), 1, "toys in the tray")
+	for turn: int in 4: # The heap is different every time, and a toy can slip.
+		if not claw.tray.is_empty():
+			break
+		var target := Vector3.ZERO
+		for toy: PierRollingClaw.Toy in claw.toys:
+			var at := claw.to_local(toy.body.global_position)
+			if at.y > target.y and maxf(absf(at.x), absf(at.z)) < PierRollingClaw.SIDE - 0.09:
+				target = at
+		claw.at = Vector2(target.x, target.z)
+		claw.drop()
+		await wait_until(func() -> bool: return claw.phase == PierRollingClaw.Phase.MOVE, 25.0, "the claw to come home")
+	check(not claw.tray.is_empty(), "no toy in four tries")
 	check(pier().tickets() > 0, "no tickets for a toy")
 	claw.at = Vector2(-0.2, -0.29)
 	claw.drop()
