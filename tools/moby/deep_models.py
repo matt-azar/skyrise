@@ -799,14 +799,14 @@ if __name__ == "__main__":
     made = {
         "sand": sand(),
         "cliffs": join([cliff((-20, 1.3), (8.1, 1.3), (0, 1), [(4.72, 7.28, 2.86), (19.28, 20.72, 2.32)], 0.26, 101), cliff((8, -5), (20, -5), (0, 1), [(6.72, 8.28, 2.46)], 0.24, 107), cliff((8, -5), (8, 1.4), (1, 0), [], 0.035, 109)]),
-        "hull": hull(), "link": link(), "anchor": anchor(), "ribs": ribs(), "skull": skull(), "jaw": jaw(),
+        "hull": hull(), "link": link(), "anchor": anchor(), "ribs": ribs(), "skull": thin(skull(), 0.42), "jaw": jaw(),
         "boat": boat(), "oar": oar(), "tub": tub(), "line": run_line(LINE), "iron": iron(), "bent_iron": bent_iron(),
         "table": table(), "chair": chair(), "lamp": lamp(), "flame": flame(), "street_lamp": street_lamp(), "lamp_glass": lamp_glass(),
         "bell_frame": bell_frame(), "bell": bell(), "clapper": clapper(), "chest": chest(), "chest_lid": chest_lid(), "hoard": hoard(),
-        "crockery": crockery(), "bottle": bottle(), "board": board(), "hat": hat(), "crab": crab(), "shell": shell(),
-        "figurehead": figurehead(), "billethead": billethead(), "orb": orb(), "loom": loom(), "treadle": treadle(), "post": post(),
-        "rocks": rocks(), "rock_3": boulder(3, (0.42, 0.62, 0.45)),
-        "kelp_1": kelp(1), "kelp_2": kelp(2), "grass": grass(1), "sea_pen": sea_pen(1), "star": star(1),
+        "crockery": crockery(), "bottle": bottle(), "board": board(), "hat": hat(), "crab": thin(crab(), 0.3), "shell": shell(),
+        "figurehead": thin(figurehead(), 0.34), "billethead": billethead(), "orb": thin(orb(), 0.55), "loom": loom(), "treadle": treadle(), "post": post(),
+        "rocks": thin(rocks(), 0.4), "rock_3": boulder(3, (0.42, 0.62, 0.45)),
+        "kelp_1": kelp(1), "kelp_2": kelp(2), "grass": grass(1), "sea_pen": sea_pen(1), "star": thin(star(1), 0.4),
     }
     target = ROOT / "game/props/moby/deep_models.glb"
     save(target, made)

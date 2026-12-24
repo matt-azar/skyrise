@@ -10,7 +10,7 @@ const WEST_EAST := 19.83 # Just inside the outer walls
 const SOUTH := 14.83
 const STEPS := 8
 const KEEL := 9.4 # The line of it, on the plan
-const WATER := Color(0.036, 0.081, 0.094) # As far off as anyone can see
+const WATER := Color(0.056, 0.132, 0.165) # As far off as anyone can see
 const THICK := 0.13 # As in deep_water.gdshaderinc
 const RING_SPEED := 4.5
 const EASE := 2.2
@@ -223,7 +223,7 @@ func _breathe(camera: Camera3D) -> void:
 	_air.fog_density = lerpf(_dry.fog_density, THICK, wet)
 	_air.fog_light_color = _dry.fog_light_color.lerp(WATER, sqrt(wet))
 	_air.ambient_light_color = Color(0.36, 0.43, 0.55).lerp(Color(0.30, 0.55, 0.58), wet)
-	_air.ambient_light_energy = lerpf(_dry.ambient_light_energy, 0.16, wet)
+	_air.ambient_light_energy = lerpf(_dry.ambient_light_energy, 0.34, wet)
 
 
 func _give_back_air() -> void:

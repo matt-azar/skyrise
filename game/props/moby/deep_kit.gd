@@ -68,6 +68,7 @@ static func tell(key: StringName, value: Variant) -> void:
 
 ## Lets go of the floor's materials when it is unloaded.
 static func forget() -> void:
+	_meshes.clear()
 	_waters.clear()
 	_things.clear()
 	_values.clear()

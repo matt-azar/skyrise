@@ -277,6 +277,15 @@ def curve(points, steps=8):
     return np.array(out + [p[-2]])
 
 
+def thin(s, keep):
+    """Keeps this share of the triangles. Needs the packages fast-simplification and scipy."""
+    import fast_simplification
+    from scipy.spatial import cKDTree
+    p, f = fast_simplification.simplify(s.p.astype("f4"), s.f.astype("i4"), 1 - keep)
+    near = cKDTree(s.p).query(p)[1]
+    return Shape(p, s.n[near], s.c[near], f)
+
+
 def save(path, shapes):
     """Writes named shapes to one GLB."""
     blobs, views, accessors, meshes, nodes = [], [], [], [], []
