@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/office80_concrete/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/office80_concrete/normal.jpg" id="2"]
+
+[resource]
+resource_name = "haunted_under_carved"
+albedo_color = Color(0.7, 0.645, 0.56, 1)
+metallic = 0.0
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+roughness = 0.85
+vertex_color_use_as_albedo = true
