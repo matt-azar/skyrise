@@ -33,6 +33,7 @@ func test_the_desk_lets_channels_through() -> void:
 	await press(&"leave")
 
 
+# At real speed: records keep the time of the sound.
 func test_records_play_stop_and_turn_backward() -> void:
 	await _arrive()
 	var player := game.player
