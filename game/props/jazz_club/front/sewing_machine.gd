@@ -9,7 +9,7 @@ const STITCHES := 40 # On each side.
 const SPEED := 11.0 # Stitches a second.
 const STRAY := 0.011
 const THREADS: Array[Array] = [["coral", "#d9694f r0.8"], ["navy", "#22305c r0.8"], ["copper", "#b8683f r0.8"], ["green", "#50694a r0.8"], ["black", "#17161a r0.8"]]
-const PRAISE: Array[String] = ["Straight as a ruler. Nobody will believe you made it.", "A good plain hem. It would pass in church.", "It wanders, but it gets there.", "A handkerchief with opinions."]
+const PRAISE: Array[String] = ["The hem is straight.", "The hem is nearly straight.", "The hem wanders a little.", "The hem is crooked."]
 
 var thread := 0
 var stitches := 0

@@ -18,7 +18,7 @@ func _ready() -> void:
 		sound("creak", Vector3(0, 1, 0), -12.0, 1.2)
 		await get_tree().create_timer(0.8, false).timeout
 		if is_inside_tree() and _station.in_use():
-			Captions.say(self, "The top shelf: a second door sign, both sides CLOSED. A horn, wrapped in calico. Forty-three hat boxes’ worth of dust, and one clean square.", 7.0))
+			Captions.say(self, "On the top shelf are a spare door sign, some hat boxes and a horn wrapped in calico.", 7.0))
 
 
 func capture() -> int:

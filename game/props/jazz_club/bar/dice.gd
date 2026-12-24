@@ -100,7 +100,7 @@ func _verdict(faces: Array[int]) -> String:
 	if int(mine[0]) > int(house[0]):
 		_won += 1
 		return "%s. The house has %s. The house pays." % [String(mine[1]).capitalize() if String(mine[1]).length() < 5 else String(mine[1])[0].to_upper() + String(mine[1]).substr(1), house[1]]
-	return "%s. The house has %s. You pay, in theory." % [String(mine[1])[0].to_upper() + String(mine[1]).substr(1), house[1]]
+	return "%s. The house has %s. You pay." % [String(mine[1])[0].to_upper() + String(mine[1]).substr(1), house[1]]
 
 
 ## A hand's worth and its name.
@@ -126,4 +126,4 @@ func _hand(faces: Array[int]) -> Array:
 			return [300 + best, "two pair, %ss up" % name_of] if counts.count(2) == 2 else [200 + best, "a pair of %ss" % name_of]
 	if sorted == [0, 1, 2, 3, 4] or sorted == [1, 2, 3, 4, 5]:
 		return [500 + best, "a straight"]
-	return [best, "%s high, and nothing else" % name_of]
+	return [best, "%s high" % name_of]

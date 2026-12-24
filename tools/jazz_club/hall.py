@@ -73,9 +73,9 @@ def prints():
     draw.pieslice([x + w / 2 - 34, y + 136, x + w / 2 + 34, y + 204], 180, 360, fill=CORAL)
     middle(draw, box, 200, "THE LULL", ("deco", 54), CREAM)
     middle(draw, box, 244, "behind the dry goods", ("script", 30), COPPER)
-    middle(draw, box, 284, "Close cover before midnight", ("sign", 15), CREAM)
-    for name, title, lines, foot in (("dancing", "DANCING", ("The Foxtrot", "The Lindy Hop"), "Stand here. Somebody will be along."),
-                                     ("calisthenics", "HEALTH", ("Calisthenics", "for Quiet Minds"), "Flat shoes. No talking.")):
+    middle(draw, box, 284, "Close cover before striking", ("sign", 15), CREAM)
+    for name, title, lines, foot in (("dancing", "DANCING", ("The Foxtrot", "The Lindy Hop"), "Follow the lighted steps."),
+                                     ("calisthenics", "HEALTH", ("Calisthenics", "for Quiet Minds"), "Flat shoes, please.")):
         box = CELLS[name]
         x, y, w, h = box
         night = name == "dancing"

@@ -3,8 +3,6 @@ extends Prop
 ## A tear-off calendar. It is Tuesday. Under it is another one.
 ## The origin is its middle, on the wall, and it faces +Z.
 
-const SAID: Array[String] = ["Tuesday. And under it, Tuesday.", "Tuesday again.", "This one is a little thicker. No: Tuesday.", "Whoever printed these was very sure."]
-
 var torn := 0
 
 var _leaf: Node3D
@@ -36,7 +34,6 @@ func _tear() -> void:
 	_busy = true
 	torn += 1
 	sound("jazz_front_paper", Vector3.ZERO, -8.0, 1.5)
-	Captions.say(self, SAID[(torn - 1) % SAID.size()])
 	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tween.tween_property(_leaf, "rotation:x", -1.1, 0.3)
 	tween.tween_property(_leaf, "position", Vector3(0.1, -1.2, 0.35), 0.8)

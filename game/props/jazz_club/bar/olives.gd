@@ -29,8 +29,8 @@ func _take(player: Player) -> void:
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "bite", Vector3(0, -0.1, -0.3), -14.0, 1.3)
 		_eaten += 1
-		if _eaten in [1, 3, 6]:
-			Captions.say(by, {1: "Salt, and a good reason to order something.", 3: "That is supper, by some standards.", 6: "Gus counts these too."}[_eaten])
+		if _eaten == 1:
+			Captions.say(by, "It is salty.")
 		Hands.of(by).discard()
 	Hands.of(player).take(held)
 	sound("splat", Vector3(0, 0.1, 0), -26.0, 1.8)

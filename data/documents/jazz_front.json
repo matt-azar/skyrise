@@ -2,17 +2,17 @@
   "specials": {
     "name": "card", "style": "deco", "size": [0.3, 0.4], "paper": "e9dfc4", "ink": "1e2546", "accent": "a8483a",
     "pages": [[
-      { "title": "DAILY SPECIALS", "center": true, "points": 72 }, { "small": "Ask for them by name", "center": true }, { "line": true },
+      { "title": "DAILY SPECIALS", "center": true, "points": 72 }, { "small": "Changed every day", "center": true }, { "line": true },
       { "text": "Mon.  .  .  .  Nine patch" }, { "text": "Tue.  .  .  .  Cut on the bias" }, { "text": "Wed.  .  .  .  Blind hem" },
-      { "text": "Thu.  .  .  .  Selvage" }, { "text": "Fri.  .  .  .  French seam" }, { "text": "Sat.  .  .  .  Loose thread" }, { "text": "Sun.  .  .  .  We know you’re out there" },
-      { "line": true }, { "small": "Not available at the counter.", "center": true }
+      { "text": "Thu.  .  .  .  Selvage" }, { "text": "Fri.  .  .  .  French seam" }, { "text": "Sat.  .  .  .  Loose thread" }, { "text": "Sun.  .  .  .  Closed" },
+      { "line": true }, { "small": "Not sold at the counter.", "center": true }
     ]]
   },
   "counter_note": {
     "name": "note on the counter", "style": "note", "size": [0.15, 0.17],
     "pages": [[
-      { "hand": "Dust the bolts. NOT the velvet, it stays clean by itself.", "points": 60 }, { "gap": 14 },
-      { "hand": "If anyone buys anything, call me.", "points": 60 }, { "gap": 14 },
+      { "hand": "Please dust the bolts, but not the velvet.", "points": 60 }, { "gap": 14 },
+      { "hand": "Call me if there is a customer.", "points": 60 }, { "gap": 14 },
       { "hand": "G.L.", "points": 60 }
     ]]
   },
@@ -21,18 +21,18 @@
     "pages": [
       [
         { "title": "Sales, 1928 to date", "center": true }, { "line": true },
-        { "text": "March 3, 1928. Opened. One spool, white, to a lady who was lost.  $0.04" },
-        { "text": "April. Nothing. Velvet asked for 212 times." },
-        { "text": "May. Nothing. Velvet, 340." },
-        { "text": "December 5, 1933. It is legal again. Took a vote. The wall stays." },
-        { "gap": 10 }, { "hand": "Three buttons short. Count them again. G.L.", "color": "8c2c2a" }
+        { "text": "March 3, 1928. Opened. One spool of white thread.  $0.04" },
+        { "text": "April 1928. No sales." },
+        { "text": "May 1928. No sales." },
+        { "text": "December 5, 1933. Prohibition ended. The staff voted to keep the wall." },
+        { "gap": 10 }, { "hand": "Three cards of buttons are missing. Please count them again. G.L.", "color": "8c2c2a" }
       ],
       [
-        { "text": "1936. A man bought a yard of calico. He seemed to want it. We have written to him." },
-        { "text": "1941. Inventory: 118 bolts, dust to a depth of 1/8 inch, evenly applied." },
-        { "text": "1945. Second customer." },
-        { "text": "1947, Tuesday. Everyone in. Band on at nine." },
-        { "gap": 10 }, { "hand": "Total to date $0.23. The front has never lost money. Leave it exactly as it is. G.L.", "color": "8c2c2a" }
+        { "text": "June 1936. One yard of calico.  $0.19" },
+        { "text": "January 1941. Inventory: 118 bolts." },
+        { "text": "1945. No sales." },
+        { "text": "October 14, 1947. No sales." },
+        { "gap": 10 }, { "hand": "Total to date $0.23. Please leave the shop as it is. G.L.", "color": "8c2c2a" }
       ]
     ]
   },
@@ -40,91 +40,88 @@
     "name": "card", "style": "letter", "size": [0.16, 0.12], "paper": "e9dfc4",
     "pages": [[
       { "title": "Lull Social & Needlework Society", "center": true, "points": 54 }, { "line": true },
-      { "text": "New members welcome. Bring something with a hole in it.", "center": true }
+      { "text": "New members welcome. Please bring your own needles.", "center": true }
     ]]
   },
   "charter": {
     "name": "charter", "style": "letter", "size": [0.42, 0.54], "paper": "e8ddbf", "accent": "1e2546",
     "pages": [[
       { "title": "Charter", "center": true, "points": 86 }, { "small": "of the LULL SOCIAL & NEEDLEWORK SOCIETY, founded 1928", "center": true }, { "line": true },
-      { "text": "1. The Society meets to sew. It meets late.", "points": 30 },
-      { "text": "2. Members may bring a guest, a thimble, or a clarinet.", "points": 30 },
-      { "text": "3. Should the Law attend, it will be offered tea.", "points": 30 },
-      { "text": "4. Work in progress must be visible at all times. The same sampler will do.", "points": 30 },
-      { "text": "5. No member shall ask another what they are making.", "points": 30 },
-      { "text": "6. The key of A is not permitted. (Added by C. Vane.)", "points": 30 }, { "line": true },
-      { "hand": "Augustus Lull, President", "points": 46 }, { "hand": "D. Prewitt, Secretary, and Hats", "points": 46 }
+      { "text": "1. The Society meets in the evening to sew.", "points": 30 },
+      { "text": "2. Members may bring one guest.", "points": 30 },
+      { "text": "3. Officers of the law are to be offered tea.", "points": 30 },
+      { "text": "4. Members must keep their sewing on the table.", "points": 30 },
+      { "text": "5. Dues are twenty-five cents a month.", "points": 30 }, { "line": true },
+      { "hand": "Augustus Lull, President", "points": 46 }, { "hand": "D. Prewitt, Secretary", "points": 46 }
     ]]
   },
   "house_rules": {
     "name": "sign", "style": "deco", "size": [0.26, 0.34],
     "pages": [[
       { "title": "HATS & COATS", "center": true, "points": 78 }, { "line": true },
-      { "text": "One tag for each hat.", "center": true }, { "text": "Two for each trombone.", "center": true }, { "gap": 10 },
-      { "text": "We are not responsible for umbrellas. Nobody is.", "center": true }, { "gap": 10 },
-      { "text": "Tips are never expected and always counted.", "center": true }
+      { "text": "One tag for each hat or coat.", "center": true }, { "text": "Instruments go behind the counter.", "center": true }, { "gap": 10 },
+      { "text": "We are not responsible for umbrellas.", "center": true }
     ]]
   },
   "dolly_book": {
     "name": "Dolly’s book", "style": "letter", "size": [0.16, 0.22], "paper": "e6dab8",
     "pages": [
       [
-        { "title": "Regulars", "center": true }, { "small": "D. Prewitt. Not for reading. That means you, Hatch.", "center": true }, { "line": true },
-        { "hand": "Mr. Vane. Never checks his hat. Says it has the music in it.", "points": 48 },
-        { "hand": "The gray coral band: tips a quarter, tells the same story. Laugh at the ferry part.", "points": 48 },
-        { "hand": "Navy fedora, navy band: nobody. He is very particular about it.", "points": 48 }
+        { "title": "Regulars", "center": true }, { "small": "D. Prewitt", "center": true }, { "line": true },
+        { "hand": "Mr. Vane: keeps his hat with him.", "points": 48 },
+        { "hand": "Gray fedora, coral band: tips a quarter.", "points": 48 },
+        { "hand": "Navy fedora, navy band: does not want his name used.", "points": 48 }
       ],
       [
-        { "hand": "Plum cloche: here opening night. Danced till the milk came.", "points": 48 },
-        { "hand": "Smoke: horn case, no hat. Put the case UPRIGHT.", "points": 48 },
-        { "hand": "Teddy M.: comes in late, in somebody else’s coat.", "points": 48 },
-        { "hand": "The two toppers are brothers. They don’t speak. Hang them apart.", "points": 48 }
+        { "hand": "Plum cloche: has come since opening night.", "points": 48 },
+        { "hand": "Smoke: saxophone case, no hat. Stand the case up.", "points": 48 },
+        { "hand": "Teddy M.: comes in late. Keep a hook free.", "points": 48 },
+        { "hand": "The two top hats are brothers. Hang them apart.", "points": 48 }
       ],
       [
         { "title": "Left behind", "center": true }, { "line": true },
-        { "hand": "1 glove, left. 1 glove, right. Not a pair.", "points": 48 },
-        { "hand": "Trombone slide. He hasn’t noticed.", "points": 48 },
-        { "hand": "Set of teeth (returned).", "points": 48 },
-        { "hand": "A small dog (returned, twice).", "points": 48 }
+        { "hand": "2 gloves, not a pair.", "points": 48 },
+        { "hand": "1 trombone slide.", "points": 48 },
+        { "hand": "1 set of teeth (returned).", "points": 48 },
+        { "hand": "1 small dog (returned).", "points": 48 }
       ],
       [
         { "title": "44", "center": true, "points": 90 }, { "line": true },
-        { "hand": "Dove gray, blue band. Checked the first Tuesday we opened. Tag never came back.", "points": 48 },
-        { "hand": "I brush it Tuesdays. It’s never dusty.", "points": 48 },
-        { "hand": "Gus says let it go. Gus can hang up his own hat.", "points": 48 }
+        { "hand": "Dove gray fedora, blue band. Checked in March 1928. Tag not returned.", "points": 48 },
+        { "hand": "Please don’t give this one out.", "points": 48 }
       ]
     ]
   },
   "break_sign": {
     "name": "card", "style": "note", "size": [0.13, 0.1], "paper": "efe6cc",
-    "pages": [[ { "hand": "Gone up to hear the slow one. Work the counter if you like, you’ve a kind face.", "points": 62 }, { "hand": "Dolly", "points": 70 } ]]
+    "pages": [[ { "hand": "I am on my break. Please help yourself at the counter. The bell calls the next tag.", "points": 62 }, { "hand": "Dolly", "points": 70 } ]]
   },
   "deliveries": {
     "name": "delivery ledger", "style": "typed", "size": [0.22, 0.29],
     "pages": [
       [
         { "title": "DELIVERIES" }, { "line": true },
-        { "text": "Oct 6   Thread, 4 cases. Heavy." }, { "text": "Oct 7   Thread, 2 cases. One dripping." }, { "text": "Oct 9   Thread, soda, limes." },
-        { "text": "Oct 10  Piano tuner. Signed for himself." }, { "text": "Oct 11  Ice, 200 lb. Marked “cotton.”" }, { "text": "Oct 14  Needles, 1 gross (gramophone)." },
-        { "gap": 10 }, { "hand": "Who signed for a cat?", "color": "8c2c2a" }
+        { "text": "Oct 6   Thread, 4 cases." }, { "text": "Oct 7   Thread, 2 cases. One leaking." }, { "text": "Oct 9   Thread, soda water, limes." },
+        { "text": "Oct 10  Piano tuner." }, { "text": "Oct 11  Ice, 200 lb." }, { "text": "Oct 14  Gramophone needles, 1 gross." },
+        { "gap": 10 }, { "hand": "There was a cat in one of the crates on the 7th. Who signed for it? G.L.", "color": "8c2c2a" }
       ],
       [
         { "title": "RETURNS" }, { "line": true },
-        { "text": "Mar 1928  One gross buttons. Were buttons." }, { "text": "Jul 1931  Bolt, muslin. Contained muslin." }, { "text": "Dec 1933  All bottles marked THREAD to be relabeled." },
-        { "gap": 10 }, { "hand": "No. I like them. G.L.", "color": "8c2c2a" }
+        { "text": "Mar 1928  Buttons, 1 gross. Ordered in error." }, { "text": "Jul 1931  Muslin, 1 bolt. Not needed." }, { "text": "Dec 1933  All bottles marked THREAD to be relabeled." },
+        { "gap": 10 }, { "hand": "Please leave the labels as they are. G.L.", "color": "8c2c2a" }
       ]
     ]
   },
   "stock_note": {
     "name": "note", "style": "note", "size": [0.16, 0.14],
-    "pages": [[ { "hand": "BAND: this is the stock room. It is not a short cut.", "points": 62 }, { "gap": 10 }, { "hand": "It is a short cut. T.M.", "points": 62, "color": "a03028" } ]]
+    "pages": [[ { "hand": "Band: please do not use the stock room as a short cut. D.P.", "points": 62 } ]]
   },
   "tea_notice": {
     "name": "notice", "style": "plain", "size": [0.3, 0.4], "paper": "eee6d2",
     "pages": [[
       { "title": "TONIGHT", "center": true, "points": 86 }, { "line": true },
-      { "text": "The hem: a discussion", "center": true }, { "text": "Tea", "center": true }, { "text": "The hem, continued", "center": true }, { "line": true },
-      { "small": "Officers of the law are asked to wipe their feet.", "center": true }
+      { "text": "Hemming: a talk", "center": true }, { "text": "Tea and cake", "center": true }, { "line": true },
+      { "small": "Please wipe your feet.", "center": true }
     ]]
   }
 }

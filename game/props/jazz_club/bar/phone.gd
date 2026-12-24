@@ -7,7 +7,7 @@ var _on_line: Voice
 func _init() -> void:
 	own = "2740147"
 	paint = "#0e0d10 r0.2"
-	answers = ["phone_2", "phone_1", "phone_4", "phone_3"]
+	answers = ["phone_2", "phone_1", "phone_3"]
 
 
 func _say(line: String) -> void:

@@ -5,8 +5,8 @@ extends Prop
 ## lit lamp is nearest.
 
 const GROUP := &"jazz_hall_exchange"
-const CALLERS: Array[String] = ["call_hat", "call_bar", "call_dolly", "call_gus", "call_slow"]
-const QUIET_SECONDS := 150.0
+const CALLERS: Array[String] = ["call_bar", "call_dolly", "call_gus"]
+const QUIET_SECONDS := 600.0
 const NEAR := 2.4
 const LIGHT := 0.9
 

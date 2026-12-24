@@ -4,11 +4,11 @@ extends Prop
 ## The still parts are the prop's boxes. The origin is on the floor, and it faces +Z.
 
 const GOODS: Array[Array] = [
-	["Downbeat Gum", "#d9694f r0.5", "Chew", "It lasts four bars."],
-	["Violet Mints", "#7a5c8e r0.5", "Have one", "Violets. Then soap. Then violets."],
-	["Blue Note Gum", "#2f4a86 r0.5", "Chew", "Peppermint, a little flat."],
-	["Lull Matches", "#18203f r0.5", "Look inside", "Eleven left. A telephone number, with a letter missing."],
-	["Hush Drops", "#c7a052 r0.5", "Have one", "For talkers. Honey and something stern."],
+	["Downbeat Gum", "#d9694f r0.5", "Chew", "Spearmint."],
+	["Violet Mints", "#7a5c8e r0.5", "Have one", "They taste of violets."],
+	["Blue Note Gum", "#2f4a86 r0.5", "Chew", "Peppermint."],
+	["Lull Matches", "#18203f r0.5", "Look inside", "Eleven matches are left."],
+	["Hush Drops", "#c7a052 r0.5", "Have one", "Honey and menthol."],
 ]
 const KNOB_Y := 0.86
 
@@ -50,7 +50,7 @@ func _vend(i: int) -> void:
 	if _busy:
 		return
 	if _waiting >= 0:
-		Captions.say(self, "There is something in the tray already.")
+		Captions.say(self, "There is already something in the tray.")
 		return
 	_busy = true
 	sound("jazz_front_knob", Vector3(0, 0.9, 0.15), -4.0)

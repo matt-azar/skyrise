@@ -67,8 +67,8 @@ func _wash(by: Player) -> void:
 		held.data["water"] = 1.0
 		held.data["filled"] = true
 		Hands.of(by).describe()
-		Captions.say(self, "Filled to the top.")
+		Captions.say(self, "It is full.")
 		return
 	washed += 1
-	Captions.say(self, "Clean. There are towels on the tray." if hot else "Clean, and cold.")
+	Captions.say(self, "Your hands are clean. There are towels on the tray." if hot else "Your hands are clean.")
 	fact("jazz_sink")

@@ -60,59 +60,58 @@ def recipe(id, name, glass, method, parts, garnish, tint, stops, says, taste, ic
 
 
 RECIPES = [
-    recipe("manhattan", "Manhattan", "coupe", "stir", {"rye": 2, "sweet": 1, "bitters": .25}, {"cherry": 1}, "#a0401a", .6, "Stir it. It isn't angry.", "Rye, wine and a streetcar at the end of the block."),
-    recipe("sidecar", "Sidecar", "coupe", "shake", {"cognac": 2, "curacao": .75, "lemon": .75}, {"twist": 1}, "#dc9a3c", .45, "Named for the seat, not the driver.", "Orange, then lemon, then a warm hand on the shoulder."),
-    recipe("french_75", "French 75", "flute", "shake", {"gin": 1, "lemon": .5, "sugar": .5, "champagne": 3}, {"twist": 1}, "#efe0a0", .14, "Shake the first three. Champagne goes in last, in the glass.", "Bright as a brass section. You stand up straighter."),
-    recipe("gimlet", "Gimlet", "coupe", "shake", {"gin": 2, "cordial": .75}, {"lime": 1}, "#d6e2a4", .35, "Two bottles. No excuses.", "Cold, green, and it bites back."),
-    recipe("last_word", "Last Word", "coupe", "shake", {"gin": .75, "green": .75, "maraschino": .75, "lime_juice": .75}, {"cherry": 1}, "#cfdc8c", .42, "Four equal parts. Nobody gets the last one.", "Sixty herbs all talking, and then agreement."),
-    recipe("bees_knees", "Bee's Knees", "coupe", "shake", {"gin": 2, "lemon": .75, "honey": .75}, {"twist": 1}, "#eccb6a", .42, "The honey hid the bathtub, once.", "Honey first. The gin comes in by the side door."),
-    recipe("rickey", "Gin Rickey", "highball", "build", {"gin": 2, "lime_juice": .5, "seltzer": 4}, {"lime": 1}, "#eaf2dc", .1, "Straight into the glass, over ice. No sugar. Not even if they ask.", "Like opening a window in August."),
-    recipe("old_fashioned", "Old Fashioned", "rocks", "stir", {"rye": 2, "sugar": .25, "bitters": .25}, {"orange": 1}, "#b45c1e", .5, "A dash of each. The rye does the talking.", "Slow. It has nowhere to be."),
-    recipe("aviation", "Aviation", "coupe", "shake", {"gin": 2, "maraschino": .5, "violette": .25, "lemon": .75}, {"cherry": 1}, "#b4a6dc", .4, "Easy on the violet. It should look like four in the morning.", "Flowers, then height. Then nothing under you at all."),
-    recipe("southside", "Southside", "coupe", "shake", {"gin": 2, "lemon": .75, "sugar": .75}, {"mint": 1}, "#dfe6b8", .36, "Clap the mint. Once.", "A garden, with the lights off."),
-    recipe("lull", "The Lull", "coupe", "stir", {"cognac": 1.5, "sweet": .75, "maraschino": .25, "bitters": .25}, {"twist": 1}, "#a84a1c", .55, "The house drink. For between sets.", "Everything goes quiet for the length of one breath."),
+    recipe("manhattan", "Manhattan", "coupe", "stir", {"rye": 2, "sweet": 1, "bitters": .25}, {"cherry": 1}, "#a0401a", .6, "", "Rye and vermouth, a little bitter."),
+    recipe("sidecar", "Sidecar", "coupe", "shake", {"cognac": 2, "curacao": .75, "lemon": .75}, {"twist": 1}, "#dc9a3c", .45, "", "Orange and lemon, with cognac."),
+    recipe("french_75", "French 75", "flute", "shake", {"gin": 1, "lemon": .5, "sugar": .5, "champagne": 3}, {"twist": 1}, "#efe0a0", .14, "Shake the first three. Add the champagne in the glass.", "Bright, dry and full of bubbles."),
+    recipe("gimlet", "Gimlet", "coupe", "shake", {"gin": 2, "cordial": .75}, {"lime": 1}, "#d6e2a4", .35, "", "Cold, sharp and limey."),
+    recipe("last_word", "Last Word", "coupe", "shake", {"gin": .75, "green": .75, "maraschino": .75, "lime_juice": .75}, {"cherry": 1}, "#cfdc8c", .42, "Use equal parts.", "Sour, strong and full of herbs."),
+    recipe("bees_knees", "Bee's Knees", "coupe", "shake", {"gin": 2, "lemon": .75, "honey": .75}, {"twist": 1}, "#eccb6a", .42, "", "Honey first, then lemon and gin."),
+    recipe("rickey", "Gin Rickey", "highball", "build", {"gin": 2, "lime_juice": .5, "seltzer": 4}, {"lime": 1}, "#eaf2dc", .1, "No sugar.", "Light and sour, with plenty of fizz."),
+    recipe("old_fashioned", "Old Fashioned", "rocks", "stir", {"rye": 2, "sugar": .25, "bitters": .25}, {"orange": 1}, "#b45c1e", .5, "", "Rye, with a little sugar and orange."),
+    recipe("aviation", "Aviation", "coupe", "shake", {"gin": 2, "maraschino": .5, "violette": .25, "lemon": .75}, {"cherry": 1}, "#b4a6dc", .4, "Use only a dash of the Petite Nuit.", "Violet, cherry and lemon."),
+    recipe("southside", "Southside", "coupe", "shake", {"gin": 2, "lemon": .75, "sugar": .75}, {"mint": 1}, "#dfe6b8", .36, "Clap the mint before it goes in.", "Lemon and fresh mint."),
+    recipe("lull", "The Lull", "coupe", "stir", {"cognac": 1.5, "sweet": .75, "maraschino": .25, "bitters": .25}, {"twist": 1}, "#a84a1c", .55, "The house drink.", "Smooth and warm, with a little cherry."),
 ]
 FOUNTAIN_RECIPES = [
-    recipe("cherry_phosphate", "Cherry Phosphate", "highball", "stir", {"cherry_syrup": 1, "phosphate": .25, "seltzer": 5}, {"cherry": 1}, "#e23a50", .35, "Respectable, and loud.", "Sharp, sweet and gone up your nose.", False),
-    recipe("lemon_phosphate", "Lemon Phosphate", "highball", "stir", {"lemon_syrup": 1, "phosphate": .25, "seltzer": 5}, {}, "#f2e69a", .22, "For the serious reader.", "So sour it is almost a point of view.", False),
-    recipe("egg_cream", "Egg Cream", "fountain", "stir", {"chocolate_syrup": 1, "milk": 2, "seltzer": 4}, {}, "#a8785a", 1.1, "No egg. No cream. Nobody knows.", "Chocolate, fizz and a corner store.", False),
-    recipe("black_cow", "Black Cow", "fountain", "build", {"sarsaparilla": 1.5, "seltzer": 5}, {"scoop_vanilla": 1}, "#5a2c14", .9, "Float it. Don't stir.", "Two seasons in one glass.", False),
-    recipe("reading_circle", "The Reading Circle", "fountain", "stir", {"vanilla_syrup": 1, "milk": 1, "seltzer": 4}, {"scoop_strawberry": 1, "whip": 1}, "#ecd8a8", .7, "The house soda. Two straws, two chapters.", "Pink at the top, and it ends well.", False),
-    recipe("long_chapter", "The Long Chapter", "dish", "build", {"chocolate_syrup": 1}, {"scoop_vanilla": 2, "whip": 1, "cherry": 1}, "#3e1e10", 2.2, "Two scoops, then the syrup, then the rest.", "You lose your place, and don't mind.", False),
+    recipe("cherry_phosphate", "Cherry Phosphate", "highball", "stir", {"cherry_syrup": 1, "phosphate": .25, "seltzer": 5}, {"cherry": 1}, "#e23a50", .35, "", "Sharp and sweet.", False),
+    recipe("lemon_phosphate", "Lemon Phosphate", "highball", "stir", {"lemon_syrup": 1, "phosphate": .25, "seltzer": 5}, {}, "#f2e69a", .22, "", "Very sour.", False),
+    recipe("egg_cream", "Egg Cream", "fountain", "stir", {"chocolate_syrup": 1, "milk": 2, "seltzer": 4}, {}, "#a8785a", 1.1, "There is no egg or cream in it.", "Chocolate and fizz.", False),
+    recipe("black_cow", "Black Cow", "fountain", "build", {"sarsaparilla": 1.5, "seltzer": 5}, {"scoop_vanilla": 1}, "#5a2c14", .9, "Don't stir.", "Sarsaparilla and melting vanilla.", False),
+    recipe("reading_circle", "The Reading Circle", "fountain", "stir", {"vanilla_syrup": 1, "milk": 1, "seltzer": 4}, {"scoop_strawberry": 1, "whip": 1}, "#ecd8a8", .7, "The house soda.", "Vanilla, with strawberry on top.", False),
+    recipe("long_chapter", "The Long Chapter", "dish", "build", {"chocolate_syrup": 1}, {"scoop_vanilla": 2, "whip": 1, "cherry": 1}, "#3e1e10", 2.2, "Ice cream first, then the syrup, then the rest.", "Cold, thick and very sweet.", False),
 ]
 
 INVENTED = {
     "first": {
-        "gin": ["Juniper", "Unlicensed", "Dry"], "own": ["Homemade", "Downstairs", "Unlicensed"], "rye": ["Straight-Faced", "Second Set", "Overcoat"], "cognac": ["Velvet", "Borrowed", "Lamplit"],
-        "sweet": ["Widowed", "Upholstered", "Crimson"], "curacao": ["Overdressed", "Citrus", "Matinee"], "maraschino": ["Blushing", "Bow-Tied", "Pretty"], "green": ["Cloistered", "Emerald", "Whispering"],
-        "violette": ["Lavender", "Four A.M.", "Swooning"], "champagne": ["Expensive", "Applauding", "Tuxedo"], "lemon": ["Puckered", "Frank", "Bitter Little"], "lime_juice": ["Squinting", "Seagoing", "Green"],
-        "cordial": ["Seasick", "Well-Meaning", "Nautical"], "honey": ["Drowsy", "Golden", "Sticky"], "sugar": ["Hopeful", "Sentimental", "Candied"], "bitters": ["Medicinal", "Unforgiving", "Grave"], "seltzer": ["Weightless", "Nervous", "Barely There"],
-        "cherry_syrup": ["Rosy", "Sunday", "Blushing"], "lemon_syrup": ["Prim", "Yellow", "Starched"], "vanilla_syrup": ["Polite", "Lace", "Quiet"], "chocolate_syrup": ["Midnight", "Hushed", "Plush"],
-        "sarsaparilla": ["Rootbound", "Barefoot", "Porch"], "phosphate": ["Alarming", "Startled", "Electric"], "milk": ["Innocent", "Early", "Bedtime"]},
+        "gin": ["Juniper", "Dry", "London"], "own": ["Homemade", "Cellar", "House"], "rye": ["Rye", "Amber", "Uptown"], "cognac": ["Velvet", "French", "Brandy"],
+        "sweet": ["Crimson", "Torino", "Ruby"], "curacao": ["Orange", "Citrus", "Matinee"], "maraschino": ["Cherry", "Pretty", "Blushing"], "green": ["Emerald", "Green", "Abbey"],
+        "violette": ["Lavender", "Violet", "Evening"], "champagne": ["Sparkling", "Tuxedo", "Golden"], "lemon": ["Lemon", "Yellow", "Tart"], "lime_juice": ["Lime", "Seaside", "Tart"],
+        "cordial": ["Nautical", "Lime", "Island"], "honey": ["Honey", "Golden", "Clover"], "sugar": ["Candied", "Sugar", "Sweet"], "bitters": ["Bitter", "Aromatic", "Copper"], "seltzer": ["Fizzy", "Silver", "Light"],
+        "cherry_syrup": ["Cherry", "Sunday", "Rosy"], "lemon_syrup": ["Lemon", "Yellow", "Summer"], "vanilla_syrup": ["Vanilla", "Lace", "Quiet"], "chocolate_syrup": ["Chocolate", "Midnight", "Plush"],
+        "sarsaparilla": ["Porch", "Prairie", "Country"], "phosphate": ["Electric", "Tingling", "Sharp"], "milk": ["Milk", "Early", "Creamy"]},
     "second": {
-        "gin": ["Alibi", "Understudy", "Side Door"], "own": ["Secret", "Bathtub", "Cousin"], "rye": ["Handshake", "Trombone", "Uncle"], "cognac": ["Armchair", "Confession", "Encore"],
-        "sweet": ["Curtain", "Valentine", "Encore"], "curacao": ["Boutonniere", "Sunrise", "Spotlight"], "maraschino": ["Garter", "Chorus Line", "Wink"], "green": ["Monk", "Hedge", "Rumor"],
-        "violette": ["Letter", "Corsage", "Sigh"], "champagne": ["Mistake", "Ovation", "Toast"], "lemon": ["Opinion", "Landlady", "Review"], "lime_juice": ["Sailor", "Remark", "Parrot"],
-        "cordial": ["Admiral", "Voyage", "Lagoon"], "honey": ["Lullaby", "Bee", "Slow Dance"], "sugar": ["Promise", "Cheek", "Postcard"], "bitters": ["Audit", "Verdict", "Aunt"], "seltzer": ["Echo", "Second Thought", "Hiccup"],
-        "cherry_syrup": ["Cardigan", "Picnic", "Chapter"], "lemon_syrup": ["Librarian", "Glove", "Footnote"], "vanilla_syrup": ["Doily", "Index", "Pew"], "chocolate_syrup": ["Mystery", "Bookmark", "Velvet"],
-        "sarsaparilla": ["Porch Swing", "Almanac", "Fiddle"], "phosphate": ["Exclamation", "Spark", "Surprise Ending"], "milk": ["Primer", "Nap", "Bonnet"]},
-    "single": {"lemon": "A Glass of Lemon", "lime_juice": "A Glass of Lime", "sugar": "Syrup, Somehow", "honey": "Honey, in a Glass", "seltzer": "Bubbles, Nothing Else", "bitters": "A Mistake",
-               "milk": "Milk", "phosphate": "A Chemistry Lesson"},
-    "neat": "%s, Neat", "rocks": "%s, Over Ice", "everything": "The Whole Shelf", "ice": "Cold Water, Eventually", "bare": "Garnish, Alone",
-    "extra": ["", "", "", " in B-flat", " No. 2", ", Reprise"],
+        "gin": ["Side Door", "Terrace", "Cooler"], "own": ["Cousin", "Special", "Batch"], "rye": ["Trombone", "Uncle", "Local"], "cognac": ["Armchair", "Encore", "Parlor"],
+        "sweet": ["Curtain", "Valentine", "Encore"], "curacao": ["Boutonniere", "Sunrise", "Spotlight"], "maraschino": ["Garter", "Chorus Line", "Ribbon"], "green": ["Monk", "Hedge", "Garden"],
+        "violette": ["Letter", "Corsage", "Hour"], "champagne": ["Toast", "Ovation", "Gala"], "lemon": ["Sour", "Review", "Drop"], "lime_juice": ["Sailor", "Harbor", "Parrot"],
+        "cordial": ["Admiral", "Voyage", "Lagoon"], "honey": ["Lullaby", "Bee", "Slow Dance"], "sugar": ["Cube", "Cheek", "Postcard"], "bitters": ["Tonic", "Stirrup", "Aunt"], "seltzer": ["Fizz", "Fountain", "Splash"],
+        "cherry_syrup": ["Cardigan", "Picnic", "Smash"], "lemon_syrup": ["Glove", "Shake", "Fizz"], "vanilla_syrup": ["Doily", "Cloud", "Cream"], "chocolate_syrup": ["Velvet", "Bookmark", "Malt"],
+        "sarsaparilla": ["Porch Swing", "Almanac", "Fiddle"], "phosphate": ["Spark", "Fizz", "Tonic"], "milk": ["Primer", "Shake", "Bonnet"]},
+    "single": {"lemon": "Lemon Juice", "lime_juice": "Lime Juice", "sugar": "Sugar Syrup", "honey": "Honey Syrup", "seltzer": "Plain Seltzer", "bitters": "Bitters", "milk": "Milk", "phosphate": "Plain Phosphate"},
+    "neat": "%s, Neat", "rocks": "%s, Over Ice", "everything": "Mixed Bottles", "ice": "Ice Water", "bare": "A Garnish",
+    "extra": ["", "", "", " No. 2", " No. 3", " No. 4"],
 }
 # What an unknown mixture tastes of: the first line whose taste is at least this strong.
 TASTES = [
-    ["bitter", .5, ["That is not how much a dash is.", "It tastes like the end of a contract."]],
-    ["sour", 1.0, ["Your face closes for the night.", "It could take the varnish off the piano."]],
-    ["floral", .7, ["Like being kissed by somebody's aunt.", "Violets. All of them."]],
-    ["sweet", .95, ["Somewhere a dentist sits up in bed.", "It sticks to the story."]],
-    ["herbal", .8, ["A meadow, with opinions.", "Somebody boiled a hillside."]],
-    ["strong", .85, ["Strong. The room leans in a little.", "It goes down like a dropped tray."]],
-    ["creamy", .4, ["Soft all the way through.", "It wants a bib and a nap."]],
-    ["bubbly", .5, ["Mostly air, and proud of it.", "It says a good deal and means very little."]],
-    ["warm", .4, ["Warm in the middle, like a coat you sat on.", "Not on the card. It has manners, though."]],
-    ["", 0, ["You have invented something. Don't tell Gus.", "Not on the card. It could be.", "It is wet, and it is cold.", "Sal would have wiped the bar and said nothing."]],
+    ["bitter", .5, ["It is very bitter."]],
+    ["sour", 1.0, ["It is very sour."]],
+    ["floral", .7, ["It tastes strongly of violets."]],
+    ["sweet", .95, ["It is very sweet."]],
+    ["herbal", .8, ["It tastes strongly of herbs."]],
+    ["strong", .85, ["It is very strong."]],
+    ["creamy", .4, ["It is mild and creamy."]],
+    ["bubbly", .5, ["It is mostly bubbles."]],
+    ["warm", .4, ["It is warming, and not bad."]],
+    ["", 0, ["It is not on the card, but it is drinkable."]],
 ]
 
 
@@ -122,40 +121,39 @@ def order(id, says, drinks, near, right, tip=50):
 
 # near: tastes that will do as well: [taste, at least, at most].
 ORDERS = [
-    order("bites", "Something cold that bites back.", ["gimlet", "last_word", "rickey"], [["sour", .35, 1.2], ["strong", .4, 1]], "It bit back. Good.", 75),
-    order("window", "Whatever is most like opening a window.", ["rickey", "french_75"], [["bubbly", .4, .9]], "Much better. You can hear the street."),
-    order("warm", "Brown, warm and not in a hurry.", ["old_fashioned", "manhattan", "lull"], [["warm", .45, 9], ["strong", .5, 1]], "I have missed my train and don't mind.", 75),
-    order("celebrate", "We are celebrating. We forget what.", ["french_75"], [["bubbly", .4, 1]], "We remembered! Then we forgot again.", 100),
-    order("flowers", "Flowers. But make it a drink.", ["aviation"], [["floral", .1, .7]], "I put the cherry behind my ear."),
-    order("honey", "The one with the bees.", ["bees_knees"], [["sweet", .3, .9], ["sour", .3, 1.2]], "Bzz."),
-    order("garden", "Something with a leaf in it.", ["southside"], [["herbal", .25, .9]], "I kept the leaf."),
-    order("quarrel", "She wants the last word. So do I.", ["last_word"], [["herbal", .4, 1.2]], "We are not speaking. It's lovely.", 75),
-    order("motor", "Named after part of a motorcycle.", ["sidecar"], [["fruit", .15, 1], ["warm", .3, 9]], "Vroom."),
-    order("city", "The whole borough in a glass, with a cherry on it.", ["manhattan"], [["warm", .5, 9], ["bitter", .1, .9]], "Correct. I live there."),
-    order("house", "What does the house drink when the house is tired?", ["lull"], [["warm", .4, 9]], "Oh. That's what the room sounds like.", 75),
-    order("grandfather", "What my grandfather had. In the same glass.", ["old_fashioned"], [["warm", .6, 9], ["strong", .6, 1]], "He would have said it was too small.", 75),
-    order("sailor", "Two things only, and one of them went to sea.", ["gimlet"], [["sour", .2, .9], ["strong", .5, 1]], "Aye."),
-    order("sunrise", "Orange, and serious about it.", ["sidecar"], [["fruit", .2, 1]], "As serious as an orange can be."),
-    order("awake", "I play third set. Keep me awake and out of trouble.", ["rickey"], [["bubbly", .5, 1]], "Awake. The other thing I can't promise."),
-    order("photograph", "Something pretty. She is taking a picture of it.", ["aviation", "french_75", "southside"], [["floral", .1, .8], ["bubbly", .4, 1]], "It came out better than we did.", 75),
-    order("lemon", "Lemon, honey, and whatever the doctor didn't say.", ["bees_knees"], [["sour", .3, 1.2], ["strong", .4, 1]], "My throat thanks you. I'm on in ten minutes."),
-    order("stairs", "Strong enough for the stairs. There are forty-four floors of them.", ["old_fashioned", "manhattan", "last_word", "lull"], [["strong", .6, 1.1]], "I took the elevator."),
-    order("beer", "A beer. I'm not difficult.", ["beer"], [["bubbly", .3, 1]], "See? Easy.", 25),
-    order("critic", "Surprise me. I review for the late edition.", [], [["", 0, 9]], "\"The bar, at least, was awake.\"", 100),
-    order("sour", "Not sweet. If it's sweet I'll know.", ["rickey", "gimlet", "manhattan"], [["sour", .25, 1.4], ["strong", .5, 1.1]], "It wasn't sweet. I'd have known.", 75),
-    order("quiet", "Something to hold while I listen.", ["old_fashioned", "lull", "rickey"], [["", 0, 9]], "I never drank it. The solo was too good.", 75),
+    order("bites", "Something cold and sour, but strong.", ["gimlet", "last_word", "rickey"], [["sour", .35, 1.2], ["strong", .4, 1]], "Just right. Thank you.", 75),
+    order("window", "Something light, with bubbles.", ["rickey", "french_75"], [["bubbly", .4, .9]], "Very refreshing. Thank you."),
+    order("warm", "Something brown and warming. No fruit juice.", ["old_fashioned", "manhattan", "lull"], [["warm", .45, 9], ["strong", .5, 1]], "Very good.", 75),
+    order("celebrate", "Something with champagne. It is our anniversary.", ["french_75"], [["bubbly", .4, 1]], "Thank you from both of us.", 100),
+    order("flowers", "The one that tastes of violets.", ["aviation"], [["floral", .1, .7]], "Lovely. Thank you."),
+    order("honey", "The gin drink with honey in it.", ["bees_knees"], [["sweet", .3, .9], ["sour", .3, 1.2]], "Very good."),
+    order("garden", "The gin drink with mint.", ["southside"], [["herbal", .25, .9]], "Thank you."),
+    order("quarrel", "Gin with the green cordial, please.", ["last_word"], [["herbal", .4, 1.2]], "That was the one.", 75),
+    order("motor", "Cognac with orange and lemon.", ["sidecar"], [["fruit", .15, 1], ["warm", .3, 9]], "Thank you."),
+    order("city", "Rye and vermouth, with a cherry.", ["manhattan"], [["warm", .5, 9], ["bitter", .1, .9]], "Very good."),
+    order("house", "The house drink, please.", ["lull"], [["warm", .4, 9]], "I can see why. Thank you.", 75),
+    order("grandfather", "Rye with sugar and bitters, in a short glass.", ["old_fashioned"], [["warm", .6, 9], ["strong", .6, 1]], "Just how I like it.", 75),
+    order("sailor", "Gin and lime cordial. Nothing else.", ["gimlet"], [["sour", .2, .9], ["strong", .5, 1]], "Thank you."),
+    order("sunrise", "Something with orange in it, not too sweet.", ["sidecar"], [["fruit", .2, 1]], "Very good."),
+    order("awake", "A tall drink with plenty of seltzer.", ["rickey"], [["bubbly", .5, 1]], "Thank you."),
+    order("photograph", "Something that will look good in a photograph.", ["aviation", "french_75", "southside"], [["floral", .1, .8], ["bubbly", .4, 1]], "It came out well. Thank you.", 75),
+    order("lemon", "Gin with lemon and honey. I have a sore throat.", ["bees_knees"], [["sour", .3, 1.2], ["strong", .4, 1]], "That helped. Thank you."),
+    order("stairs", "Something strong, please.", ["old_fashioned", "manhattan", "last_word", "lull"], [["strong", .6, 1.1]], "That was strong. Thank you."),
+    order("beer", "A beer, please.", ["beer"], [["bubbly", .3, 1]], "Thank you.", 25),
+    order("critic", "Whatever you like to make.", [], [["", 0, 9]], "I enjoyed it. Thank you.", 100),
+    order("sour", "Something dry. Nothing sweet, please.", ["rickey", "gimlet", "manhattan"], [["sour", .25, 1.4], ["strong", .5, 1.1]], "Just right.", 75),
+    order("quiet", "A drink I can take slowly.", ["old_fashioned", "lull", "rickey"], [["", 0, 9]], "Thank you.", 75),
 ]
 NINE = {
-    "id": "nine", "says": ["The violet one, please.", "The same, please.", "The same.", "Same.", "You know."], "drinks": ["aviation"], "near": [["floral", .1, .8]], "tip": 100,
-    "right": ["Thank you, Sal.", "Perfect, as ever. Is it Tuesday already?", "I'd know it in the dark.", "Tell them I'll sit in on the next one.", "Back in ten minutes."],
+    "id": "nine", "says": ["An Aviation, please.", "Another Aviation, please.", "The same, please."], "drinks": ["aviation"], "near": [["floral", .1, .8]], "tip": 100,
+    "right": ["Thank you, Sal."],
 }
-SERGEANT = {"id": "sergeant", "says": "The Sergeant wouldn't say no to a phosphate.", "drinks": [r["id"] for r in FOUNTAIN_RECIPES], "near": [["bubbly", .3, 1], ["creamy", .2, 9]],
-            "right": "On duty. Very refreshing. Saw nothing. Sgt. M.", "tip": 10}
+SERGEANT = {"id": "sergeant", "says": "A phosphate for the Sergeant, please.", "drinks": [r["id"] for r in FOUNTAIN_RECIPES], "near": [["bubbly", .3, 1], ["creamy", .2, 9]],
+            "right": "Thank you. Sgt. M.", "tip": 10}
 REMARKS = {
-    "near": ["Not what I asked for. I'd have it again.", "Close. I closed my eyes and it was closer.", "Nearly. The band says that too.", "I'll allow it."],
-    "wrong": ["This is somebody else's drink. I hope they got mine.", "I asked the wrong table, clearly.", "Bold.", "I watered the fern with it. The fern is fine.", "Interesting. Please don't explain.",
-              "It was wet. I'll give it that.", "I have had worse, but not on purpose."],
-    "empty": ["There was nothing in this. I drank it anyway."],
+    "near": ["This isn't quite what I asked for, but I like it.", "Close enough. Thank you."],
+    "wrong": ["This isn't what I ordered.", "I think this was meant for another table.", "This is the wrong drink."],
+    "empty": ["The glass was empty."],
 }
 
 
@@ -177,7 +175,7 @@ def card(r, bottles, glasses, garnishes):
     trim = ", ".join((("" if n == 1 else "two ") + (garnishes[g] if n == 1 else garnishes[g].replace("scoop", "scoops"))) for g, n in r["garnish"].items())
     how = (HOW if r["ice"] else DRY_HOW)[r["method"]]
     line = f"{how} {glasses[r['glass']].capitalize()}." + (f" {trim.capitalize()}." if trim else "")
-    return [{"title": r["name"], "points": 84}, {"line": True}, {"gap": 4}, {"columns": [[amount(r["parts"], id), names[id]] for id in r["parts"]], "points": 50}, {"gap": 6}, {"text": line, "points": 44}, {"gap": 4}, {"hand": r["says"], "points": 56, "color": "8a3a28"}]
+    return [{"title": r["name"], "points": 84}, {"line": True}, {"gap": 4}, {"columns": [[amount(r["parts"], id), names[id]] for id in r["parts"]], "points": 50}, {"gap": 6}, {"text": line, "points": 44}] + ([{"gap": 4}, {"hand": r["says"], "points": 56, "color": "8a3a28"}] if r["says"] else [])
 
 
 PAPER = {"style": "letter", "size": [.15, .2], "paper": "efe4c8", "ink": "18203f", "accent": "b4532f"}
@@ -187,23 +185,23 @@ DOCUMENTS = {
     "menu": {"name": "drinks card", "style": "deco", "size": [.13, .21], "paper": "14203f", "ink": "e6dabd", "accent": "e08a68", "pages": [[
         {"title": "The Lull", "points": 120, "center": True}, {"line": True}, {"gap": 10},
         *[{"text": r["name"], "points": 50, "center": True} for r in RECIPES], {"gap": 10}, {"line": True},
-        {"small": "Beer, by the glass. Seltzer, by the squirt. The kitchen is open when Mrs. Tibbs says so.", "points": 46, "center": True}]]},
+        {"small": "Beer and seltzer by the glass. Supper is served at the tables.", "points": 46, "center": True}]]},
     "sal": {"name": "note from Sal", "style": "note", "size": [.14, .18], "pages": [[
-        {"hand": "New man, read this.", "points": 70, "color": "8a3a28"},
-        {"hand": "1. Slips come up on the spike. Read what they say, not what they mean. Then the other way.", "points": 46},
-        {"hand": "2. Table nine has the same thing. Always. Don't suggest.", "points": 46},
-        {"hand": "3. If the buzzer goes, pull the coat hook. Stand back from the shelves. Don't try to save the cognac. I tried.", "points": 46},
-        {"hand": "4. You are now a soda jerk. Smile.", "points": 46},
+        {"hand": "For the new man", "points": 70, "color": "8a3a28"},
+        {"hand": "1. Orders come up on the spike. Make the drink and take it to the table on the slip.", "points": 46},
+        {"hand": "2. Table nine always has an Aviation.", "points": 46},
+        {"hand": "3. If the buzzer goes, pull the coat hook and stand back from the shelves.", "points": 46},
+        {"hand": "4. While we are hidden, serve sodas. The recipes are on the fountain cards.", "points": 46},
         {"hand": "Sal", "points": 64}]]},
     "breakage": {"name": "breakage list", "style": "typed", "size": [.16, .22], "paper": "e9dfc4", "pages": [[
-        {"title": "BREAKAGE", "points": 58}, {"small": "Kept by A. Lull. Every bottle is somebody's supper."}, {"line": True},
-        {"columns": [["Mar. 1929", "51 bottles", "Raid"], ["Nov. 1930", "58 bottles", "Raid"], ["Nov. 1930", "58 bottles", "Practice"], ["Feb. 1932", "1 bottle", "Teddy"], ["Dec. 1933", "60 bottles", "Repeal. Joy."],
-                     ["July 1941", "44 bottles", "Hatch leaned"], ["Aug. 1945", "71 bottles", "Joy again"], ["Tonight", "", ""]], "points": 32},
-        {"gap": 14}, {"hand": "The chute goes to the cellar. The rags at the bottom need changing. G.L.", "points": 44}]]},
+        {"title": "BREAKAGE", "points": 58}, {"small": "Kept by A. Lull."}, {"line": True},
+        {"columns": [["Mar. 1929", "51 bottles", "Raid"], ["Nov. 1930", "58 bottles", "Raid"], ["Nov. 1930", "58 bottles", "Raid drill"], ["Feb. 1932", "1 bottle", "Dropped"], ["Dec. 1933", "60 bottles", "Repeal party"],
+                     ["July 1941", "44 bottles", "Shelf fell"], ["Aug. 1945", "71 bottles", "V-J night"]], "points": 32},
+        {"gap": 14}, {"hand": "The bottles go down the chute to the cellar. Please change the rags at the bottom. G.L.", "points": 44}]]},
     "house_rules": {"name": "rules of the bar", "style": "deco", "size": [.36, .46], "paper": "14203f", "ink": "e6dabd", "accent": "e08a68", "pages": [[
         {"title": "House rules", "points": 130, "center": True}, {"line": True}, {"gap": 6},
-        {"text": "No requests during a ballad.", "points": 50, "center": True}, {"text": "No ballads by request.", "points": 50, "center": True}, {"text": "Credit is a kind of music. We don't play it.", "points": 50, "center": True},
-        {"text": "If you must weep, there is a booth.", "points": 50, "center": True}, {"text": "The clock is right.", "points": 50, "center": True}, {"gap": 6}, {"small": "A. Lull, proprietor", "center": True}]]},
+        {"text": "No requests during a ballad.", "points": 50, "center": True}, {"text": "Please pay when served.", "points": 50, "center": True}, {"text": "No credit.", "points": 50, "center": True},
+        {"text": "The telephone is for short calls.", "points": 50, "center": True}, {"gap": 6}, {"small": "A. Lull, proprietor", "center": True}]]},
 }
 
 

@@ -8,8 +8,8 @@ const PIXELS := Vector2i(720, 900)
 const CELL := 60.0
 ## Word, column, row, and whether it runs down. They cross where the letters agree.
 const WORDS: Array[Array] = [
-	["STITCH", 0, 3, false, "One of these in time (6)"], ["TENOR", 1, 3, true, "Smoke’s horn, or his voice on Sundays (5)"], ["HAT", 5, 3, true, "44 has one nobody asks for (3)"],
-	["TULLE", 5, 5, false, "Net for a veil. Aisle one, dusty (5)"], ["LULL", 7, 2, true, "What comes between the numbers (4)"], ["RIFF", 1, 7, false, "Play it twice and it is one of these (4)"],
+	["STITCH", 0, 3, false, "A single loop of thread (6)"], ["TENOR", 1, 3, true, "A saxophone, or a high male voice (5)"], ["HAT", 5, 3, true, "It has a brim and a crown (3)"],
+	["TULLE", 5, 5, false, "Net used for veils (5)"], ["LULL", 7, 2, true, "A quiet spell (4)"], ["RIFF", 1, 7, false, "A short repeated phrase in jazz (4)"],
 ]
 const INK := Color("2a3a7a")
 
@@ -103,7 +103,7 @@ func write(letter: String) -> void:
 		if letters.get(cell, "") != _cells[cell]:
 			return
 	done = true
-	Captions.say(self, "Finished. By morning Dolly will say she did it.")
+	Captions.say(self, "The crossword is finished.")
 	fact("jazz_front_crossword")
 
 

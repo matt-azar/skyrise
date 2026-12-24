@@ -134,7 +134,7 @@ func _show_slip() -> void:
 	var spike := _service()
 	var top: Dictionary = spike.top_slip() if spike != null else {}
 	_slip_table.text = String(top.get("place", "")).to_upper()
-	_slip_words.text = String(top.get("says", "Nobody is asking for anything."))
+	_slip_words.text = String(top.get("says", "There are no orders."))
 
 
 func _act() -> void:

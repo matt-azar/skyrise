@@ -2,8 +2,8 @@ extends Prop
 ## The cigarette girl's tray, which holds only sweets.
 
 const KINDS: Array[Array] = [
-	["Violet drops", "Soap, and then flowers, and then, somehow, 1928."], ["Chocolate bar", "Dark, and a little salt."],
-	["Peppermints", "Cold all the way up."], ["Clove gum", "It tastes like a dentist who can dance."],
+	["Violet drops", "They taste of violets."], ["Chocolate bar", "Dark chocolate."],
+	["Peppermints", "Peppermint."], ["Clove gum", "Cloves."],
 ]
 
 var taken := 0
@@ -35,9 +35,8 @@ func _take(player: Player) -> void:
 	held.on_use = func(by: Player) -> void:
 		held.data.left = int(held.data.left) - 1
 		Sounds.play(by.camera, "crunch", Vector3(0, -0.1, -0.2), -16.0, 1.2)
-		Captions.say(by, kind[1] if int(held.data.left) == 3 else ["The last one.", "One more.", "Another."][int(held.data.left)], 3.5)
+		Captions.say(by, kind[1] if int(held.data.left) == 3 else ["That was the last one.", "One is left.", "Two are left."][int(held.data.left)], 3.5)
 		if int(held.data.left) <= 0:
 			Hands.of(by).discard()
 	Hands.of(player).take(held)
 	sound("freight_shelf_take", Vector3(0, 0.8, 0), -12.0, 1.3)
-	Captions.say(self, "A coin's worth. Nobody to give the coin to.", 2.5)

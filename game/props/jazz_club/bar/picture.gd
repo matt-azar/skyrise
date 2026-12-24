@@ -5,8 +5,8 @@ extends Prop
 const SHEET := "res://art/textures/jazz_bar/pictures.jpg"
 const SIZE := Vector2(0.44, 0.64)
 const PHOTOS: PackedStringArray = [
-	"Gilbert J. Pinkus, doorman, outside the Three Deuces, about 1946.", "A cellar with a door that doesn't look like one. New York, about 1948.", "Joe Marsala, Adele Girard, Toots Thielemans and friends on 52nd Street, about 1948.",
-	"A painter and his company, 52nd Street, about 1948.", "52nd Street at night, about 1948.", "A singer, and people not looking at the camera. 52nd Street, about 1948."]
+	"Gilbert J. Pinkus, doorman, outside the Three Deuces, about 1946.", "A cellar door. New York, about 1948.", "Joe Marsala, Adele Girard, Toots Thielemans and friends on 52nd Street, about 1948.",
+	"A painter and friends, 52nd Street, about 1948.", "52nd Street at night, about 1948.", "A singer in a club on 52nd Street, about 1948."]
 const POSTERS: PackedStringArray = ["In March.", "Be Kind to Books Club.", "January.", "September.", "For greater knowledge.", "Public Library Week."]
 
 @export_range(0, 5) var number := 0

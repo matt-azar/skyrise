@@ -26,8 +26,8 @@ const DANCES: Array[Dictionary] = [
 const KEYS: Array[StringName] = [&"forward", &"left", &"right", &"back"]
 const LETTERS: Array[String] = ["W", "A", "D", "S"]
 const PLACES: Array[Vector2] = [Vector2(0, -0.5), Vector2(-0.52, 0), Vector2(0.52, 0), Vector2(0, 0.46)]
-const HINT := "[1]  The foxtrot      [2]  The Lindy hop      [Esc]  Sit this one out"
-const DANCING := "[W] [A] [S] [D]  Step as the prints light up      [Esc]  Thank them and leave"
+const HINT := "[1]  The foxtrot      [2]  The Lindy hop      [Esc]  Leave"
+const DANCING := "[W] [A] [S] [D]  Step as the prints light up      [Esc]  Stop"
 const EYE := 1.62
 const COUNT_IN := 4
 const EARLY := 0.2 # Seconds either side of the beat that count as on it.
@@ -111,7 +111,7 @@ func begin(which: int) -> void:
 	_pose = _pose_after(0)
 	_pad.visible = true
 	_station.say_hint(DANCING)
-	Captions.say(self, String(about.say) if not _hiding else "Calisthenics. " + String(about.say), 5.0)
+	Captions.say(self, String(about.say), 5.0)
 	sound("jazz_hall_swish", Vector3.ZERO, -14.0)
 	set_process(true)
 
@@ -206,16 +206,16 @@ func _finish_step() -> void:
 		_wobble = 1.0
 	_hit = false
 	steps_done += 1
-	# The partner answers every step, from just ahead.
+	# Somebody steps along, from just ahead, almost too quiet to hear.
 	var ahead := Vector3(0, 0, -0.7).rotated(Vector3.UP, _pose.z)
-	Sounds.play(_pad, "step_hard_%d" % randi_range(0, 7), Vector3(0, 0, -0.7), -19.0, 1.3)
+	Sounds.play(_pad, "step_hard_%d" % randi_range(0, 7), Vector3(0, 0, -0.7), -31.0, 1.3)
 	if dance == 1 and steps_done % 8 == 6 or dance == 0 and steps_done % 4 == 3:
-		Sounds.play(_pad, "jazz_hall_swish", ahead.normalized() * 0.5, -15.0 if dance == 1 else -20.0, randf_range(0.95, 1.1))
+		Sounds.play(_pad, "jazz_hall_swish", ahead.normalized() * 0.5, -28.0 if dance == 1 else -32.0, randf_range(0.95, 1.1))
 
 
 func _on_beat(number: int) -> void:
 	if number < 0 and number >= -COUNT_IN:
-		Captions.say(self, ["One.", "Two.", "One, two, three...", "Four."][COUNT_IN + number] if dance == 0 else ["Five.", "Six.", "Five, six, seven...", "Eight!"][COUNT_IN + number], 0.8)
+		Captions.say(self, ["One.", "Two.", "Three.", "Four."][COUNT_IN + number] if dance == 0 else ["Five.", "Six.", "Seven.", "Eight."][COUNT_IN + number], 0.8)
 		sound("bowling_music_rim", Vector3.ZERO, -16.0)
 	if number == 0 and _music != null and _band_from == -INF:
 		_music.play()
@@ -283,17 +283,8 @@ func _end() -> void:
 	var about := DANCES[dance]
 	var total := (about.steps as Array).size() * int(about.figures)
 	var share := float(hits) / total
-	var line := "They squeeze your hand and go to find some liniment."
-	if share > 0.9:
-		line = "Somebody laughs, out of breath. “Again?”" if dance == 1 else "A cheek against yours, for one bar. Then only the scent."
-	elif share > 0.7:
-		line = "“You've done this before.” It isn't quite a voice."
-	elif share > 0.4:
-		line = "A light pat on the arm. Your toes and theirs will recover."
-	if _hiding:
-		line = "Very healthful."
 	best[about.id] = maxi(int(best.get(about.id, 0)), hits)
-	Captions.say(self, "%s  %d of %d in time." % [line, hits, total], 7.0)
+	Captions.say(self, "%d of %d steps in time." % [hits, total], 5.0)
 	fact("jazz_hall_" + String(about.id))
 	var club := Lull.of(self)
 	if club != null:

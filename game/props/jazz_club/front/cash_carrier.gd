@@ -1,14 +1,12 @@
 class_name LullFrontCashCarrier
 extends Prop
-## A cash carrier: a cup on a wire that flies to the office and comes back with a slip.
-## The office is through the wall, and answers. The origin is on the counter's top.
+## A cash carrier: a cup on a wire that flies to the office and comes back. The first times it brings a slip.
+## The office is through the wall. The origin is on the counter's top.
 
 const LOW := Vector3(0, 0.62, 0)
 const SLIPS: Array[Array] = [
-	["RECEIVED", "one empty cup", "Change: none"], ["RECEIVED", "one empty cup, again", "Change: patience"],
-	["TO THE COUNTER", "We close at six. We open at nine. Same night.", "A.L."], ["CREDIT", "2 yds. moonlight, returned, too long", "$0.00"],
-	["MEMO", "Velvet is not for sale. Velvet is a door.", "Burn this"], ["RECEIPT", "one tune, whistled", "Paid in full"],
-	["TO THE COUNTER", "Who is this?", "A.L."],
+	["RECEIVED", "The carrier was empty. Please send the sales slip with the money.", "Office"],
+	["TO THE COUNTER", "Please send the day's receipts by six.", "Office"],
 ]
 
 @export var far := Vector3(-2.6, 1.55, 0.35) # From the origin, where the wire goes through the wall.
@@ -65,13 +63,13 @@ func _use(player: Player) -> void:
 	tween.tween_interval(2.4)
 	tween.tween_callback(func() -> void:
 		_cup.show()
-		_slip.show()
+		_slip.visible = sent <= SLIPS.size()
 		sound("jazz_front_carrier", far, -4.0, 1.1))
 	tween.tween_property(_cup, "position", LOW, 1.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(func() -> void:
 		_busy = false
 		_handle.enabled = true
-		_handle.prompt = "Take the slip")
+		_handle.prompt = "Take the slip" if _slip.visible else "Pull the cord")
 
 
 func _paper(number: int) -> Held:

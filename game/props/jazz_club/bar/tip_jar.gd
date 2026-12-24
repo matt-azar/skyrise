@@ -15,7 +15,7 @@ func _ready() -> void:
 	handle("Rattle the tip jar", Vector3(0.14, 0.17, 0.14), Vector3(0, 0.08, 0), func(_player: Player) -> void:
 		sound("bowling_bar_coin", Vector3(0, 0.05, 0), -8.0)
 		var cents := int(LullBarDrinks.memory(self).get("cents", 0))
-		Captions.say(self, "One nickel, glued down for luck." if cents == 0 else "%s, and the lucky nickel." % LullBarService.money(cents)))
+		Captions.say(self, "There is one nickel in the jar." if cents == 0 else "Tips: %s." % LullBarService.money(cents)))
 	var club := Lull.of(self)
 	if club != null:
 		club.restored.connect(_fill)

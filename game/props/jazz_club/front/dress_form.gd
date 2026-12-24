@@ -3,7 +3,6 @@ extends Prop
 ## A dress form. Cloth can be pinned on it. Whenever nobody is looking it turns to face
 ## the shelves, as if there were something there.
 
-const PLACES: Array[String] = ["It suits them.", "A little long in the hem. Then again, no feet.", "It turns out they had the figure for it."]
 
 ## The way it turns when unwatched, as its own angle.
 @export var toward := -70.0
@@ -57,7 +56,8 @@ func _use(player: Player) -> void:
 			Hands.of(player).take(old)
 		sound("jazz_front_fold", Vector3(0, 1.2, 0), -5.0)
 		_dress()
-		Captions.say(self, PLACES[quarters % PLACES.size()] if quarters > 3 else "Less than a yard. It makes a statement.")
+		if quarters < 4:
+			Captions.say(self, "Less than a yard is too short for a dress.")
 	elif dressed >= 0:
 		Hands.of(player).take(LullFront.cloth(self, dressed, quarters))
 		dressed = -1

@@ -13,7 +13,6 @@ const LEFT := -1.6 # The middle of the first column.
 const DEEP := 0.2 # Where the hats sit.
 const COUNTER := Vector3(0.1, 1.06, 1.38)
 const NAIL := Vector3(-1.93, 1.92, 0.12) # Beside the rack: number 45.
-const FORTY_FOUR := 43
 const HATS: Array[String] = [
 	"fedora/gray/black", "homburg/black/gray", "cloche/plum/cream", "fedora/navy/coral", "boater/straw/red", "bowler/black/black", "picture/cream/navy", "fedora/brown/tan", "porkpie/black/red", "beret/navy/navy", "fedora/green/brown",
 	"topper/black/black", "fedora/tan/brown", "pillbox/coral/navy", "homburg/gray/black", "fedora/black/white", "picture/black/coral", "porkpie/tan/black", "fedora/gray/coral", "cloche/copper/black", "bowler/brown/black", "boater/straw/blue",
@@ -22,9 +21,16 @@ const HATS: Array[String] = [
 ]
 ## What the tags say, the hat they mean, and cents left in the dish.
 const ORDERS: Array[Array] = [
-	["Straw, red band. I know what month it is.", 4, 10], ["Gray fedora. The band matches the lamps.", 18, 25], ["Pillbox, coral. It goes on at an angle and so do I.", 13, 25],
-	["The gray topper. I came with the black one but I have reconsidered.", 29, 50], ["Porkpie, black, red band. Careful, it is still thinking.", 8, 15], ["Plum cloche. It has been here since cloches.", 2, 25],
-	["A bowler. Not black, not gray.", 20, 10], ["Wide brim, black, coral band. Two hands, please.", 16, 35], ["Navy fedora, navy band. I would rather not be noticed.", 40, 25], ["Green porkpie. No, I will not be explaining it.", 39, 20],
+	["Straw boater with a red band.", 4, 10],
+	["Gray fedora. The band is the color of the lamps.", 18, 25],
+	["Coral pillbox.", 13, 25],
+	["Gray top hat.", 29, 50],
+	["Black porkpie with a red band.", 8, 15],
+	["Plum cloche.", 2, 25],
+	["Brown bowler.", 20, 10],
+	["Wide-brimmed black hat with a coral band.", 16, 35],
+	["Navy fedora with a navy band.", 40, 25],
+	["Green porkpie.", 39, 20],
 ]
 
 var order := -1 # On the counter now, or -1.
@@ -115,7 +121,7 @@ func _make_dish() -> void:
 	add_child(coins)
 	handle("Count the tips", Vector3(0.2, 0.1, 0.2), at + Vector3(0, 0.04, 0), func(_player: Player) -> void:
 		sound("jazz_front_tag", at, -10.0, 1.2)
-		Captions.say(self, "$%d.%02d. Dolly counts it twice and splits it with the kitchen." % [tips / 100, tips % 100] if tips > 0 else "One button and a peppermint. A slow night."))
+		Captions.say(self, "Tips: $%d.%02d." % [tips / 100, tips % 100] if tips > 0 else "There are no tips yet."))
 
 
 # --- Behind the counter
@@ -133,18 +139,12 @@ func _use_peg(player: Player, i: int) -> void:
 		item.data["peg"] = i
 		Hands.of(player).take(item)
 		sound("jazz_front_fold", spot(i), -14.0, 1.4)
-		if i == FORTY_FOUR:
-			Captions.say(self, "Hat 44. Never collected. There is no dust on it, and a leaf of ivy inside the band.", 6.0)
-			await get_tree().create_timer(4.5, false).timeout
-			if is_inside_tree() and not _here[FORTY_FOUR]:
-				_voice.speak("jazz_front/dolly_44")
-		else:
-			Captions.say(self, item.title + ".")
+		Captions.say(self, item.title + ".")
 	elif id == HATS[i] and held.data.has("peg"):
 		Hands.of(player).discard()
 		_put_back(i)
 	else:
-		Captions.say(self, "Out dancing.")
+		Captions.say(self, "That hat is out.")
 	_describe()
 
 
@@ -161,7 +161,7 @@ func _ring(_player: Player) -> void:
 	if order >= 0:
 		_read()
 	elif not _waiting:
-		Captions.say(self, "They never send one up while you are looking.")
+		Captions.say(self, "There is no tag yet. Check the counter again in a moment.")
 		_call_next()
 
 
@@ -182,7 +182,7 @@ func _call_next(wait := 1.0) -> void:
 
 
 func _read() -> void:
-	Captions.say(self, "The number is worn off. It says: “%s”" % ORDERS[order][0], 7.0)
+	Captions.say(self, "The number is worn off. Written on the back: “%s”" % ORDERS[order][0], 7.0)
 
 
 # --- The counter
@@ -190,7 +190,7 @@ func _read() -> void:
 func _use_tray(player: Player) -> void:
 	var held := Hands.carried(self)
 	if _handed >= 0:
-		Captions.say(self, "It is on its way out. Look somewhere else.")
+		Captions.say(self, "It has not been collected yet.")
 	elif held == null:
 		if order >= 0:
 			_read()
@@ -208,7 +208,7 @@ func _use_tray(player: Player) -> void:
 		if order >= 0:
 			_hand_over(player)
 		else:
-			Captions.say(self, "Nobody has asked for that one.")
+			Captions.say(self, "No tag asks for that one.")
 	else:
 		_check(player)
 
@@ -217,10 +217,6 @@ func _hand_over(player: Player) -> void:
 	var held := Hands.of(player).give()
 	var peg := int(held.data.peg)
 	held.queue_free()
-	if peg == FORTY_FOUR:
-		_voice.speak("jazz_front/dolly_not_that")
-		_put_back(peg)
-		return
 	_handed = peg
 	var hat := LullFrontHats.node(HATS[peg])
 	hat.position = COUNTER + Vector3(0, 0.012, -0.03)
@@ -229,7 +225,6 @@ func _hand_over(player: Player) -> void:
 	sound("jazz_front_fold", COUNTER, -8.0, 1.2)
 	_tag.hide()
 	_describe()
-	Captions.say(self, "You set it on the counter.")
 	await get_tree().create_timer(0.8, false).timeout
 	if not is_inside_tree():
 		return
@@ -240,7 +235,7 @@ func _hand_over(player: Player) -> void:
 			_paid(peg)
 		else:
 			_put_back(peg)
-			_voice.speak("jazz_front/dolly_wrong_%d" % (served % 2 + 1))
+			_voice.speak("jazz_front/dolly_wrong")
 			_describe())
 
 
@@ -251,18 +246,18 @@ func _paid(peg: int) -> void:
 	sound("jazz_front_tip", COUNTER + Vector3(-0.52, 0, 0), -2.0)
 	Lull.mark(self, "hat")
 	_describe()
-	if served % 3 == 1:
-		_voice.speak("jazz_front/dolly_good_%d" % (floori(served / 3.0) % 2 + 1))
+	if served % 5 == 1:
+		_voice.speak("jazz_front/dolly_good")
 	_call_next(4.0)
 	await get_tree().create_timer(45.0, false).timeout
-	if is_inside_tree() and not _here[peg]: # They come back. They always do.
+	if is_inside_tree() and not _here[peg]:
 		LullFront.unseen(self, spot(peg), func() -> void: _put_back(peg))
 
 
 ## Takes in whatever the player hands over the counter.
 func _check(player: Player) -> void:
 	if mine != "":
-		Captions.say(self, "One nail to a customer.")
+		Captions.say(self, "You have already checked something.")
 		return
 	_my_thing = Hands.of(player).give()
 	mine = "?"

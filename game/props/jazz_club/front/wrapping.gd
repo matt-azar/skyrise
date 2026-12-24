@@ -3,8 +3,7 @@ extends Prop
 ## Brown paper and string. It makes a parcel of whatever is in the player's hands, and the
 ## parcel can be opened again. The origin is on the counter's top, and +Z is the customer's side.
 
-const STEPS: Array[String] = ["[Space]  Tear off some paper", "[Space]  Fold it over", "[Space]  Tie it", "[Space]  And a bow"]
-const TAGS: Array[String] = ["Paid.", "To be called for.", "Not to be called for.", "This way up, for now.", "For whoever asks."]
+const STEPS: Array[String] = ["[Space]  Tear off some paper", "[Space]  Fold it over", "[Space]  Tie it", "[Space]  Tie a bow"]
 
 var step := 0
 var tied := 0
@@ -146,7 +145,6 @@ func _give() -> void:
 	var player := _station.player
 	_station.leave()
 	Hands.of(player).take(held)
-	Captions.say(self, "He would write on it: “%s”" % TAGS[tied % TAGS.size()])
 	fact("jazz_front_parcel")
 
 
@@ -159,7 +157,7 @@ static func _open(player: Player, held: Held, thing: Held) -> void:
 		thing.show()
 		hands.take(thing)
 	else:
-		Captions.say(player, "Nothing, neatly wrapped. The string is good, though.")
+		Captions.say(player, "The parcel is empty.")
 	held.queue_free()
 
 

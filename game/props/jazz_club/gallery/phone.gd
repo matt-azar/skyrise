@@ -15,12 +15,11 @@ const REST := Transform3D(Basis(Vector3.UP, Vector3.LEFT, Vector3.BACK), Vector3
 const LIFTED := Transform3D(Basis(Vector3(0.3, 0.94, 0.16), Vector3(-0.9, 0.24, 0.36), Vector3(0.3, -0.25, 0.92)), Vector3(-0.2, -0.05, 0.25))
 ## Who answers, a different thing each time until they run out.
 const NUMBERS: Dictionary[String, Array] = {
-	"8463": [["time_1"], ["time_2"], ["time_3"]], # TIME
+	"8463": [["time_1"]], # TIME
 	"7246": [["weather"]], # RAIN
 	"5825": [["book_1", 0.7, "book_2"]], # LUCK. The winners are the number to dial next.
-	"4287": [["hats_1"], ["hats_2"]], # HATS
+	"4287": [["hats_1"]], # HATS
 	"2580": [["wrong"]],
-	"8837": [["*hum"]], # TUES
 	"4467": [["gin"]], # GINS
 }
 const SECRET := "4467"
@@ -40,7 +39,6 @@ var _handset: Node3D
 var _wheel: Node3D
 var _cords: Array[MeshInstance3D] = []
 var _tone: AudioStreamPlayer3D
-var _hum: AudioStreamPlayer3D
 var _voice: Voice
 var _call := 0
 var _tween: Tween
@@ -53,10 +51,6 @@ func _ready() -> void:
 	_build()
 	var ear := Vector3(-0.1, 0.05, 0.3)
 	_tone = loop("loop_jazz_gallery_tone", ear, -24.0, 3.0)
-	_hum = loop("jazz_gallery_hum", ear, -6.0, 3.0)
-	_hum.finished.connect(func() -> void:
-		if is_lifted and reached == "8837":
-			_dead())
 	_voice = Voice.add_to(self, ear, -2.0)
 	_station = station("Pick up the telephone", HINT, Vector3(0.42, 0.34, 0.16), Vector3(0, 0.05, 0.09), Vector3(0, 0.06, 0.47), Vector3(0, 0.0, 0.05))
 	_station.began.connect(_pick_up)
@@ -91,7 +85,6 @@ func _put_back() -> void:
 	is_lifted = false
 	_call += 1
 	_tone.stop()
-	_hum.stop()
 	_voice.quiet()
 	Captions.hush(self)
 	if not is_inside_tree():
@@ -176,7 +169,7 @@ func _connect_to(number: String) -> void:
 	if not paid:
 		_run([0.3, func() -> void:
 			dialed = ""
-			_station.say_hint("It wants a nickel.     " + HINT)])
+			_station.say_hint("Drop a nickel first.     " + HINT)])
 		return
 	var ring := func() -> void: sound("hotel_ringback", Vector3(-0.1, 0.05, 0.3), -12.0)
 	if not NUMBERS.has(number):
@@ -190,11 +183,6 @@ func _connect_to(number: String) -> void:
 	var steps: Array = (said[turn % said.size()] as Array).duplicate()
 	if number == SECRET and not second:
 		steps = ["gin_wrong"]
-	if steps[0] == "*hum":
-		_run([0.4, ring, 3.0, func() -> void:
-			_hum.play()
-			Captions.say(self, "(Somebody is humming.)", 8.0)])
-		return
 	_run([0.4, ring, 2.4] + steps + [0.6, _dead])
 
 

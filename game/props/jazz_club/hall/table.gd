@@ -12,6 +12,8 @@ const LINES := "jazz_hall/"
 const RINGS := 5
 const RING_SECONDS := 2.4
 const HINT := "[0]-[9]  Dial a table      [Q]  Hang up"
+## The tables where somebody picks up.
+const ANSWERING: Array[int] = [1, 4, 8, 10, 11]
 const CHECKERS: Array[int] = [2, 6]
 const KNITTING: Array[int] = [4, 8, 11]
 const PHONE := Transform3D(Basis(Vector3.UP, PI), Vector3(0.03, TOP + 0.008, -0.245))
@@ -265,16 +267,15 @@ func _place_call(to: int) -> void:
 	await get_tree().create_timer(RING_SECONDS * 2.0 - 0.4, false).timeout
 	if call_ != _call or _calling == null:
 		return
-	_calling.hush() # Somebody has it.
+	_calling.hush()
+	if to not in ANSWERING:
+		_calling = null
+		_station.say_hint(HINT)
+		_say_soon("op_none", 0.4)
+		return
 	_calling.sound("hotel_receiver_up", PHONE.origin, -6.0)
 	_calling = null
 	_station.say_hint(HINT)
-	if to == 7:
-		await get_tree().create_timer(0.8, false).timeout
-		if call_ == _call:
-			sound("jazz_hall_hum", PHONE.origin + Vector3(0, 0.3, -0.2), -14.0)
-			Captions.say(self, "Nobody speaks. Somebody is humming, very close to the telephone.", 6.0)
-		return
 	_say_soon("table_%d" % to, 0.7)
 
 
@@ -297,16 +298,16 @@ func _move_handset(to: Transform3D) -> void:
 func _sip(_by: Player) -> void:
 	sound("bowling_bar_sip", _drink.position, -10.0)
 	if _hiding:
-		Captions.say(self, "Tea. Mostly tea.", 3.0)
+		Captions.say(self, "Black tea.", 3.0)
 		return
-	Captions.say(self, ["Whiskey sour. The ice hasn't melted.", "Still cold.", "Gin, and something violet.", "Somebody's ginger ale. Still fizzing."][number % 4], 3.0)
+	Captions.say(self, ["A whiskey sour.", "A gin rickey.", "Gin and lemon.", "Ginger ale."][number % 4], 3.0)
 
 
 func _knit(_by: Player) -> void:
 	rows += 1
 	for i: int in 3:
 		sound("click", _yarn.position, -20.0, 2.0 + i * 0.1)
-	Captions.say(self, ["Knit one.", "Purl one.", "Knit two together. Nobody looks at a person who is knitting.", "It is getting longer. It isn't getting to be anything."][(rows - 1) % 4], 3.0)
+	Captions.say(self, "%d row%s." % [rows, "" if rows == 1 else "s"], 3.0)
 
 
 func _rest_prompt() -> String:

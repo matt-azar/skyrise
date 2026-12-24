@@ -1,6 +1,6 @@
 class_name LullFrontBell
 extends Prop
-## The bell on the shop's counter. Someone behind the wall would rather you didn't.
+## The bell on the shop's counter. Someone behind the wall answers it once.
 
 @export var answers := true
 
@@ -29,7 +29,7 @@ func ring() -> void:
 	var tween := create_tween()
 	tween.tween_property(_dome, "position:y", 0.011, 0.04)
 	tween.tween_property(_dome, "position:y", 0.014, 0.12)
-	if answers and rung % 3 == 0 and not _voice.is_speaking():
+	if answers and rung == 3 and not _voice.is_speaking():
 		await get_tree().create_timer(1.1, false).timeout
 		if is_inside_tree():
-			_voice.speak("jazz_front/bell_%d" % (floori(rung / 3.0 - 1.0) % 3 + 1))
+			_voice.speak("jazz_front/bell")

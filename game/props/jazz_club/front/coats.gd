@@ -6,12 +6,12 @@ extends Prop
 const RAIL := 1.72
 ## Cloth, what is in the pocket, and how long the coat is.
 const COATS: Array[Array] = [
-	["#2f3a52 r0.95", "Navy overcoat. In the pocket: two ticket stubs and a wishbone.", 1.0],
-	["#6b4c33 r0.95", "Camel hair. In the pocket: a list. Eggs, lamp oil, reeds.", 0.96],
-	["#1d1c20 r0.95", "Chesterfield. In the pocket: a tuning fork. It says A. Someone has scratched “no.”", 1.04],
-	["#73303a r0.9", "Lady’s red wool. In the pocket: one long glove, right hand.", 0.98],
-	["#4b5442 r0.95", "Loden. In the pocket: a map of this floor. It has one more door on it.", 1.0],
-	["#a7a297 r0.95", "Raincoat. It is wet. It has not rained up here.", 1.02],
+	["#2f3a52 r0.95", "Navy overcoat. There are two ticket stubs in the pocket.", 1.0],
+	["#6b4c33 r0.95", "Camel hair coat. There is a shopping list in the pocket: eggs, lamp oil, reeds.", 0.96],
+	["#1d1c20 r0.95", "Chesterfield. There is a tuning fork in the pocket.", 1.04],
+	["#73303a r0.9", "Red wool coat. There is a glove in the pocket.", 0.98],
+	["#4b5442 r0.95", "Loden coat. There is a subway map in the pocket.", 1.0],
+	["#a7a297 r0.95", "Raincoat. The pockets are empty.", 1.02],
 ]
 
 var searched: Array[int] = []

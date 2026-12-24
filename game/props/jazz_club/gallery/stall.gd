@@ -125,15 +125,15 @@ func _write() -> void:
 	var chart: Array[Array] = [
 		["Blues for Nobody", 0.05, Vector3(0, 1.42, 0), 0.03],
 		["F7      Bb7     F7      F7\nBb7   Bdim   F7      D7\nGm7   C7      F7      C7", 0.036, Vector3(0, 1.26, 0), -0.02],
-		["wrong!  bar 6 is B dim", 0.03, Vector3(-0.06, 1.12, 0), 0.05],
-		["it IS B dim", 0.034, Vector3(0.1, 1.05, 0), -0.06],
-		["never in A.   C.V.", 0.034, Vector3(-0.08, 0.9, 0), 0.02],
+		["bar 6 is B dim7?", 0.03, Vector3(-0.06, 1.12, 0), 0.05],
+		["B dim is right", 0.034, Vector3(0.1, 1.05, 0), -0.06],
+		["key of F   C.V.", 0.034, Vector3(-0.08, 0.9, 0), 0.02],
 	]
 	var names: Array[Array] = [
-		["Teddy was here late", 0.04, Vector3(-0.05, 1.4, 0), 0.04],
-		["for a good time\nplay it slower", 0.042, Vector3(0.06, 1.22, 0), -0.05],
+		["Teddy M.  1946", 0.04, Vector3(-0.05, 1.4, 0), 0.04],
+		["J.O. + R.F.", 0.042, Vector3(0.06, 1.22, 0), -0.05],
 		["8 bars rest", 0.05, Vector3(-0.08, 1.02, 0), 0.03],
-		["12 bars. 11 if Hatch counts", 0.03, Vector3(0.09, 0.88, 0), -0.08],
+		["Hatch", 0.03, Vector3(0.09, 0.88, 0), -0.08],
 	]
 	for note: Array in chart if written == "chart" else names:
 		var label := words(note[0], note[1], note[2], ink, "hand", inside)

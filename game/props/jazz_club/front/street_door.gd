@@ -64,8 +64,7 @@ func _ready() -> void:
 	handle("Turn the sign", Vector3(0.34, 0.24, 0.05), Vector3(0, 0.03, 0.02), func(_player: Player) -> void:
 		says_open = not says_open
 		sound("page", Vector3(0, 1.4, 0.1), -8.0, 1.3)
-		create_tween().tween_property(_sign, "rotation:y", 0.0 if says_open else PI, 0.45).set_trans(Tween.TRANS_BACK)
-		Captions.say(self, "Open. Nothing happens at once." if says_open else "Closed. Business continues."), _sign)
+		create_tween().tween_property(_sign, "rotation:y", 0.0 if says_open else PI, 0.45).set_trans(Tween.TRANS_BACK), _sign)
 	_pull = handle("Raise the blind", Vector3(0.1, 0.12, 0.06), Vector3(0.24, -0.02, 0.03), func(_player: Player) -> void:
 		sound("curtain", Vector3(0, 1.6, 0.1), -10.0, 1.6)
 		_show_blind(not blind_up, false), _hem)
@@ -106,7 +105,7 @@ func _swing(opening: bool, instant := false) -> void:
 	tween.tween_callback(func() -> void:
 		_solid.collision_layer = 0 if is_open else 1
 		if is_open:
-			Captions.say(self, "The street is out. It has been out since 1928."))
+			Captions.say(self, "The street is painted on a brick wall."))
 
 
 func capture() -> Dictionary:

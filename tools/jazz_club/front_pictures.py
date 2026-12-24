@@ -216,7 +216,7 @@ def street():
 
 
 def sampler():
-    """Needlework in cross-stitch. It gives the hours of the shop, which are not the hours of a shop."""
+    """Needlework in cross-stitch."""
     w, h, s = 118, 150, 8
     cell = Image.new("RGB", (w, h), (226, 214, 186))
     d = ImageDraw.Draw(cell)
@@ -231,7 +231,7 @@ def sampler():
         for x in (2, w - 4):
             for dx, dy in ((0, 0), (1, 1), (1, -1), (2, 0)):
                 cell.putpixel((min(x + dx, w - 1), j + dy), coral)
-    for i, (text, color, f) in enumerate((("A STITCH", blue, tall), ("IN TIME", blue, tall), ("IS EIGHT", blue, tall), ("BARS REST", blue, tall))):
+    for i, (text, color, f) in enumerate((("A STITCH", blue, tall), ("IN TIME", blue, tall), ("SAVES", blue, tall), ("NINE", blue, tall))):
         d.text((w // 2, 20 + i * 17), text, font=f, fill=color, anchor="mm")
         if "M" in text: # The font's own is too narrow to tell from an N.
             x0 = round(w / 2 - f.getlength(text) / 2 + f.getlength(text[:text.index("M")]))

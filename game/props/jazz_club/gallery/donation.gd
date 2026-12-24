@@ -1,7 +1,7 @@
 extends Prop
 ## A box for nickels. It goes to film.
 
-const SAID: Array[String] = ["Thank you. It goes to film.", "Another frame.", "Somebody will be glad of it.", "The box is nearly heavy now."]
+const SAID: Array[String] = ["Thank you."]
 
 var given := 0
 

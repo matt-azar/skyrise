@@ -50,26 +50,6 @@ def jazz_hall_shimmer():
     return room(shape(out, 0.02, 0.4), 1.0, 0.3, 9000)
 
 
-def jazz_hall_hum():
-    """Somebody humming four bars close to the mouthpiece, lips shut."""
-    tune = [(0, 62, 1.4), (1.5, 65, 0.7), (2.25, 64, 0.7), (3.0, 60, 2.0), (5.2, 62, 1.2), (6.5, 57, 2.6)]
-    n = int(9.8 * RATE)
-    pitch, loud = np.zeros(n), np.zeros(n)
-    for at, note, long in tune:
-        i, j = int(at * RATE), int((at + long) * RATE)
-        pitch[i:] = 440 * 2 ** ((note - 69) / 12)
-        m = j - i
-        loud[i:j] = np.minimum(np.linspace(0, 6, m), 1) * np.minimum(np.linspace(4, 0, m), 1)
-    pitch[: int(0.01 * RATE)] = pitch[int(0.02 * RATE)]
-    pitch = lfilter([0.0012], [1, -0.9988], pitch - pitch[0]) + pitch[0] # Slides from note to note.
-    t = np.arange(n) / RATE
-    pitch = pitch * (1 + 0.008 * np.sin(2 * np.pi * 5.1 * t) * np.minimum(loud * 1.2, 1))
-    phase = 2 * np.pi * np.cumsum(pitch) / RATE
-    x = sum(np.sin(phase * k) / k ** 2.1 for k in range(1, 9))
-    x = band(x, 170, 1100) * loud + band(noise(n / RATE + 0.001)[:n], 300, 1800) * 0.035
-    return band(x, 280, 3000)
-
-
 def jazz_hall_swish():
     """A full skirt going round."""
     x = band(noise(0.75), 500, 5200) * np.interp(times(0.75), [0, 0.22, 0.4, 0.75], [0, 1, 0.7, 0])

@@ -27,7 +27,7 @@ func _ready() -> void:
 				item.data.read = true
 				item.verb = "Strike a match"
 				Sounds.play(by.camera, "page", Vector3(0, -0.1, -0.3), -16.0, 1.6)
-				Captions.say(item, "Inside the cover: \"If found, you were never here.\" Nine matches.")
+				Captions.say(item, "Inside the cover: \"BRyant 4-0147.\" Nine matches are left.")
 			elif not item.data.burning and int(item.data.left) > 0:
 				BarMatches._strike(item, by)
 			Hands.of(by).describe()

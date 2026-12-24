@@ -519,7 +519,7 @@ func _on_beat(now: float) -> void:
 ## From the tables, where nobody is sitting.
 func applaud() -> void:
 	Sounds.play(self, "radio_applause_polite", Vector3(-5.0, 0.8, 0.5), -13.0)
-	Captions.say(self, "(Applause, from the tables. Not much. Well meant.)", 4.0)
+	Captions.say(self, "(Applause)", 4.0)
 	applauded.emit(sitting)
 
 

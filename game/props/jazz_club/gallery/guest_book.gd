@@ -2,10 +2,10 @@ extends Prop
 ## The guest book, open at tonight. The player can sign it.
 
 const BEFORE: Array[String] = [
-	"The Pells, Larkspur St. - Lovely", "J. Oates - Which one is you, dear?", "T. Marsh - Got here late", "Finch - I know that dog",
-	"B. Kane - Hung these myself", "Mrs. Tibbs - Needs a cake in it", "S. Ellery - No picture of me", "T. Marsh - Got here later",
+	"The Pells, Larkspur St. - Lovely", "J. Oates - Very good", "T. Marsh", "Finch - I liked the dog",
+	"B. Kane", "Mrs. Tibbs - Very nice", "S. Ellery", "R. Adler - Enjoyed the show",
 ]
-const OURS: Array[String] = ["A friend of the band - 1:47", "The same friend - Still 1:47", "Just looking again"]
+const OURS: Array[String] = ["A guest", "A guest - Second visit", "A guest - Third visit"]
 const LINE := 0.031
 
 var signed := 0

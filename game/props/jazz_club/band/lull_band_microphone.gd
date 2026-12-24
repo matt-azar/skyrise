@@ -83,7 +83,7 @@ func _finish() -> void:
 func _rest() -> void:
 	_title.text = "For the singer"
 	_before.text = ""
-	_now.text = "Step up. Nobody's listening."
+	_now.text = "Sing with the band"
 	_lit.text = ""
 	_after.text = ""
 	_foot.text = "Low lights, please.  I."
@@ -142,7 +142,7 @@ func _process(_delta: float) -> void:
 		return
 	var band := LullBand.of(self)
 	if band == null or not band.playing:
-		_title.text = "What'll it be?"
+		_title.text = "Choose a tune"
 		_before.text = ""
 		_now.text = "Counting in..." if band != null and band.counting else ""
 		_lit.text = ""
@@ -220,7 +220,7 @@ func _show(band: LullBand, beat: float) -> void:
 	if line < 0:
 		for label: Label3D in [_before, _now, _lit, _after]:
 			_put(label, "")
-		_put(_foot, "That's all the words there are. The band has it.")
+		_put(_foot, "There are no more words.")
 		if _verse >= 12:
 			band.applaud()
 		_verse = 0
@@ -238,7 +238,7 @@ func _show(band: LullBand, beat: float) -> void:
 			reached += 1
 	_put(_lit, LullTunes.text_of((lines[line] as Array).slice(0, reached)).trim_suffix(" "))
 	var wait := starts - beat
-	_put(_foot, "You're in in %d bars" % ceili(wait / 4.0) if wait > 8.0 else "Ready... %d" % ceili(wait) if wait > 0.0 else "Hum anything" if humming else "Hold a key and sing")
+	_put(_foot, "Your line in %d bars" % ceili(wait / 4.0) if wait > 8.0 else "Ready... %d" % ceili(wait) if wait > 0.0 else "Hum anything" if humming else "Hold a key and sing")
 
 
 func _put(label: Label3D, text: String) -> void:
