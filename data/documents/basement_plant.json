@@ -1,0 +1,1000 @@
+{
+ "directory": {
+  "name": "directory",
+  "style": "deco",
+  "size": [
+   0.42,
+   0.56
+  ],
+  "pages": [
+   [
+    {
+     "title": "MACHINE HALLS",
+     "center": true
+    },
+    {
+     "small": "LEVELS B4 AND B5",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "B5",
+       "Generators",
+       "East"
+      ],
+      [
+       "",
+       "Boilers, coal",
+       "West"
+      ],
+      [
+       "",
+       "Cold water",
+       "Northwest"
+      ],
+      [
+       "",
+       "Workshop, stores",
+       "Northeast"
+      ],
+      [
+       "",
+       "No. 6 room",
+       "Far east"
+      ],
+      [
+       "",
+       "Batteries",
+       "Southeast"
+      ],
+      [
+       "B4",
+       "Switchboard",
+       "East"
+      ],
+      [
+       "",
+       "Control room",
+       "West"
+      ],
+      [
+       "",
+       "Elevator hoists",
+       "North"
+      ],
+      [
+       "",
+       "Mess and bunks",
+       "Northeast"
+      ]
+     ],
+     "points": 31
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "KEEP THE WHEELS TURNING",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "model": {
+  "name": "maker's card",
+  "style": "typed",
+  "size": [
+   0.16,
+   0.11
+  ],
+  "pages": [
+   [
+    {
+     "title": "SET NO. 1",
+     "points": 40
+    },
+    {
+     "text": "One to twenty. Built by the shop on night shifts, from scrap. It runs if you turn the hall lights off and wait. We have not found out what on.",
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "tune": {
+  "name": "chalked numbers",
+  "style": "typed",
+  "size": [
+   0.24,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "PIPE GALLERY VALVES"
+    },
+    {
+     "text": "One to eight, low to high. Open for no more than a breath."
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Dutch plays this at the end of every shift:",
+     "points": 42
+    },
+    {
+     "hand": "5  3  1  3  5  8",
+     "points": 84,
+     "center": true,
+     "color": "7a2a22"
+    },
+    {
+     "hand": "Do it right and something in the wall joins in.",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "firing": {
+  "name": "firing rules",
+  "style": "plaque",
+  "size": [
+   0.42,
+   0.5
+  ],
+  "pages": [
+   [
+    {
+     "title": "TO THE FIREMAN",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Look at the glass before you open the door."
+    },
+    {
+     "text": "2. Stand to one side."
+    },
+    {
+     "text": "3. Four shovels, spread thin. Close the door."
+    },
+    {
+     "text": "4. Watch the pressure, not the clock."
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "Coal is through the west arch. Shovels hang by the heap.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "coal_ticket": {
+  "name": "coal ticket",
+  "style": "typed",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "HARLOW & PRICE COAL"
+    },
+    {
+     "small": "DELIVERED TO THE TOWER, BUNKER B5"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Mon",
+       "40 tons"
+      ],
+      [
+       "Tue",
+       "40 tons"
+      ],
+      [
+       "Wed",
+       "40 tons"
+      ],
+      [
+       "Thu",
+       "40 tons"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Burned to date: 11 tons."
+    },
+    {
+     "hand": "The heap is no bigger. Who else is using it?",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "battery": {
+  "name": "battery log",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "BATTERIES"
+    },
+    {
+     "small": "Emergency lamps, both halls and everything under"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Lamps rated",
+       "4 hours"
+      ],
+      [
+       "March test",
+       "4 hours"
+      ],
+      [
+       "June test",
+       "9 hours"
+      ],
+      [
+       "Sept. test",
+       "26 hours"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Stopped the December test after six days. They were still on. Disconnected them to make sure.",
+     "points": 42
+    },
+    {
+     "hand": "Still on.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "unknown": {
+  "name": "report",
+  "style": "typed",
+  "size": [
+   0.26,
+   0.34
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE MACHINE IN 5-E"
+    },
+    {
+     "small": "Report to the owners, 1931"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Maker: no plate."
+    },
+    {
+     "text": "Purpose: not known."
+    },
+    {
+     "text": "Steam, current, belts: none connected. It runs."
+    },
+    {
+     "text": "It was here when we broke through the wall. The room was built around it. The dust was not disturbed."
+    },
+    {
+     "text": "Recommendation: leave it alone. It has not missed a turn since we began to count."
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "If you hold the brass wheel it will wait for you. Don't make it wait long.",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "starting": {
+  "name": "starting card",
+  "style": "deco",
+  "size": [
+   0.36,
+   0.46
+  ],
+  "pages": [
+   [
+    {
+     "title": "STARTING THE SETS",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. Hold the steam valve until the lamp shows green."
+    },
+    {
+     "text": "2. Bring the wheel up to speed. Stop in the green."
+    },
+    {
+     "text": "3. The needle shows how far the set is from the line. Fast or slow, trim it until it creeps. Close the breaker as it passes the top."
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "In a hurry, pull SELF START beside the board. It is not pretty, but it works."
+    },
+    {
+     "small": "The emergency lamps come up by themselves.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "crane": {
+  "name": "crane card",
+  "style": "plaque",
+  "size": [
+   0.34,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "20 TON CRANE",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Line up the ring. Lower to it. Hook on."
+    },
+    {
+     "text": "Lift before you travel."
+    },
+    {
+     "text": "Set nothing down on the walks, the engines or a man."
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "The painted square is the place for spares.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "notices": {
+  "name": "notices",
+  "style": "typed",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "NOTICES"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Whistle at seven, noon and seven. Nobody else is to blow it."
+    },
+    {
+     "text": "Oil every squeak you hear. There are five."
+    },
+    {
+     "text": "A tag for every coat hook. Stamp your own at the bench."
+    },
+    {
+     "text": "Voice pipes carry both ways. Mind what you say near them."
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Which seven?",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "roster": {
+  "name": "roster",
+  "style": "typed",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "NIGHT SHIFT"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "Fires",
+       "Dutch, Abel"
+      ],
+      [
+       "Sets",
+       "Brannigan"
+      ],
+      [
+       "Board",
+       "Czerny"
+      ],
+      [
+       "Oil",
+       "Duffy"
+      ],
+      [
+       "Cold side",
+       "Elias, Faust"
+      ],
+      [
+       "Hoists 1-5",
+       "Gruber"
+      ],
+      [
+       "Hoist 6",
+       "no man"
+      ],
+      [
+       "Office",
+       "Ivy (temp.)"
+      ]
+     ],
+     "points": 34
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Six fires, ten men, eleven cups. Count again.",
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "log": {
+  "name": "log book",
+  "style": "letter",
+  "size": [
+   0.42,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "ENGINEER'S LOG",
+     "points": 44
+    },
+    {
+     "columns": [
+      [
+       "6:00",
+       "Sets 1 and 2 on the board. 118 pounds."
+      ],
+      [
+       "7:58",
+       "Clerk came down to say good morning."
+      ],
+      [
+       "12:00",
+       "Whistle."
+      ],
+      [
+       "3:10",
+       "All needles dipped together."
+      ],
+      [
+       "3:11",
+       "All needles back."
+      ]
+     ],
+     "points": 26
+    },
+    {
+     "hand": "B10 did not dip. It went up.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "ENGINEER'S LOG",
+     "points": 44
+    },
+    {
+     "columns": [
+      [
+       "6:00",
+       "As yesterday."
+      ],
+      [
+       "7:58",
+       "Clerk came down to say good morning."
+      ],
+      [
+       "3:10",
+       "Opened the main to see. All dark."
+      ],
+      [
+       "3:12",
+       "Heard it turning over in 5-E, as always."
+      ],
+      [
+       "3:15",
+       "Started up again."
+      ]
+     ],
+     "points": 26
+    },
+    {
+     "hand": "Hoist 6 ran while the main was open.",
+     "points": 36
+    }
+   ],
+   [
+    {
+     "title": "ENGINEER'S LOG",
+     "points": 44
+    },
+    {
+     "columns": [
+      [
+       "6:00",
+       "As yesterday."
+      ],
+      [
+       "7:58",
+       "As yesterday."
+      ],
+      [
+       "3:10",
+       "As yesterday."
+      ]
+     ],
+     "points": 26
+    },
+    {
+     "hand": "I have been writing today's entry since Tuesday.",
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "gauge_note": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.15,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Czerny,",
+     "points": 60
+    },
+    {
+     "hand": "Seventeen floors on the wall, eighteen gauges. The last one is not a joke of ours. The pipe behind it goes down.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "hoists": {
+  "name": "hoist card",
+  "style": "plaque",
+  "size": [
+   0.38,
+   0.46
+  ],
+  "pages": [
+   [
+    {
+     "title": "HOISTS",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "1 to 5",
+       "Passenger cars. In use when they turn."
+      ],
+      [
+       "3",
+       "The car you came in."
+      ],
+      [
+       "6",
+       "Not in use."
+      ]
+     ],
+     "points": 31
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Keep hands and sleeves off the ropes. Let a brake off only to test it."
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Do not oil No. 6. It doesn't need it."
+    }
+   ]
+  ]
+ },
+ "section": {
+  "name": "drawing",
+  "style": "blueprint",
+  "size": [
+   0.6,
+   0.42
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE TOWER, SECTION A-A",
+     "points": 44
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "SHAFT",
+       "TOP",
+       "PIT"
+      ],
+      [
+       "1 to 4",
+       "roof",
+       "B1"
+      ],
+      [
+       "5",
+       "80",
+       "B1"
+      ],
+      [
+       "6",
+       "-",
+       "continues"
+      ]
+     ],
+     "points": 34
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "The north wall of shaft 6 is older than the drawing. The drafting office has traced it from the building before.",
+     "points": 28
+    },
+    {
+     "small": "Sheet 31 of 30"
+    }
+   ]
+  ]
+ },
+ "chief": {
+  "name": "note",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "To the next man",
+     "points": 46
+    },
+    {
+     "text": "The job is simple. Keep the pressure up and the lamps lit. Oil what complains.",
+     "points": 30
+    },
+    {
+     "text": "You will be told there are five shafts. Say yes.",
+     "points": 30
+    },
+    {
+     "text": "Cut the power once a year, so you know you can. Listen while it is off. Then put it back, and don't write down what you heard.",
+     "points": 30
+    },
+    {
+     "hand": "Halloran, chief engineer",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "landlord": {
+  "name": "letter",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.27
+  ],
+  "pages": [
+   [
+    {
+     "title": "Office of the owners",
+     "points": 42
+    },
+    {
+     "small": "March 2, 1932"
+    },
+    {
+     "text": "Mr. Halloran, you ask again who ordered the sixth hoist.",
+     "points": 30
+    },
+    {
+     "text": "Our records show it was not ordered. It was listed among the things that came with the land.",
+     "points": 30
+    },
+    {
+     "text": "Kindly keep it turning.",
+     "points": 30
+    },
+    {
+     "stamp": "NO REPLY NEEDED",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "shaft": {
+  "name": "framed page",
+  "style": "blueprint",
+  "size": [
+   0.46,
+   0.36
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE SAME SHAFT",
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "1931",
+       "This tower"
+      ],
+      [
+       "1888",
+       "Hotel, nine floors"
+      ],
+      [
+       "1840",
+       "Ice house"
+      ],
+      [
+       "1790",
+       "Well house"
+      ],
+      [
+       "Before",
+       "The well"
+      ]
+     ],
+     "points": 34
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Every building that stood here kept the same shaft in the same place.",
+     "points": 30
+    }
+   ]
+  ]
+ },
+ "menu": {
+  "name": "menu",
+  "style": "menu",
+  "size": [
+   0.3,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "TODAY",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Coffee",
+     "center": true
+    },
+    {
+     "text": "Soup, if Abel remembered",
+     "center": true
+    },
+    {
+     "text": "Bread",
+     "center": true
+    },
+    {
+     "text": "Coffee",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "small": "One chair stays empty. He knows which one is his.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "bunk_rules": {
+  "name": "bunk rules",
+  "style": "plain",
+  "size": [
+   0.24,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "BUNKS"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Boots off."
+    },
+    {
+     "text": "Four hours a man."
+    },
+    {
+     "text": "Don't wake a man who is counting."
+    },
+    {
+     "text": "If the hum stops, everybody up."
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "It never stops. I'd sleep better if it did.",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "ivy": {
+  "name": "postcard",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "hand": "They let me have the bunk by the wall, for one night only. You can hear the elevator all night. It is a comfort to know somebody is still going up.",
+     "points": 44
+    },
+    {
+     "hand": "Ivy",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "counts": {
+  "name": "tally",
+  "style": "typed",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "TURNS PER MINUTE"
+    },
+    {
+     "small": "Machine in 5-E, counted from this rail"
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "1931",
+       "41"
+      ],
+      [
+       "1938",
+       "41"
+      ],
+      [
+       "1952",
+       "41"
+      ],
+      [
+       "1966",
+       "41"
+      ],
+      [
+       "1981",
+       "41"
+      ],
+      [
+       "Last night",
+       "40"
+      ]
+     ]
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Counted twice.",
+     "points": 50
+    }
+   ]
+  ]
+ }
+}

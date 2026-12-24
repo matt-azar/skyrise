@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/props/basement/plant/oil_can.gd" id="ext_1"]
+
+[node name="PlantOilCan" type="StaticBody3D" unique_id=2139263625]
+script = ExtResource("ext_1")
