@@ -14,8 +14,13 @@ varying float near;
 varying float shown;
 varying vec3 look;
 
-float chance(vec2 q) {
-	return fract(sin(dot(q, vec2(12.99, 78.23))) * 43758.55);
+// Worked out in whole numbers, so that neighboring cells agree on every card. Whoever is inside the cloud sees each
+// cell as large as a hand.
+float chance(vec2 p) {
+	uvec2 q = uvec2(ivec2(p)) * uvec2(1597334677u, 3812015801u);
+	uint n = (q.x ^ q.y) * 1597334677u;
+	n = (n ^ (n >> 15u)) * 2246822519u;
+	return float((n ^ (n >> 13u)) >> 8u) / 16777216.0;
 }
 
 float cloud(vec2 q) {
@@ -52,5 +57,6 @@ void fragment() {
 	vec3 film = 0.5 + 0.5 * cos(6.2832 * (body * 1.3 + own + look.y * 0.7 + vec3(0.0, 0.36, 0.64)));
 	vec3 color = mix(vec3(0.33, 0.4, 0.66), vec3(1.02, 1.02, 1.0), lit) * mix(vec3(1.0), film + 0.45, 0.16);
 	ALBEDO = color * near;
-	ALPHA = clamp(smoothstep(1.0, 0.1, r + (0.5 - body) * 0.75) * shown, 0.0, 1.0);
+	// Bright parts reach past the round shape, so it also ends before the sheet does.
+	ALPHA = clamp(smoothstep(1.0, 0.1, r + (0.5 - body) * 0.75) * smoothstep(1.0, 0.8, r) * shown, 0.0, 1.0);
 }

@@ -28,9 +28,11 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 n = normalize(FRONT_FACING ? own_facing : -own_facing);
-	vec3 smooth_ = normalize(FRONT_FACING ? facing : -facing);
-	float open = COLOR.r;
+	// Where two sides of a thin edge meet, their normals can cancel each other.
+	bool sound = length(own_facing) > 0.001 && length(facing) > 0.001;
+	vec3 n = sound ? normalize(FRONT_FACING ? own_facing : -own_facing) : vec3(0.0, 1.0, 0.0);
+	vec3 smooth_ = sound ? normalize(FRONT_FACING ? facing : -facing) : vec3(0.0, 1.0, 0.0);
+	float open = clamp(COLOR.r, 0.0, 1.0);
 	float seed = fract(dot(turned.xz, vec2(3.17, 7.31)));
 	float cloud = d93_cloud(at * 2.3) * 0.45 + d93_cloud(at * 9.0) * 0.35 + d93_cloud(at * 31.0) * 0.2;
 	vec3 w = abs(n);
