@@ -26,26 +26,29 @@
 			"meters": 2,
 			"depth": 0.2,
 			"shine": 0.6,
-			"tint": "#8c1a1c",
-			"second_tint": "#430a1c",
+			"bright": 1.6,
+			"gold": "#ffc268",
+			"tint": "#a02420",
+			"second_tint": "#5a1024",
 			"shader": "res://game/props/finale/paradiso/d91_land.gdshader",
 			"rock": "moby_rock"
 		},
 		{
 			"model": "d91_crown_top",
 			"meters": 2,
-			"depth": 0.12,
-			"shine": 0.85,
-			"solid": false,
-			"tint": "#8c1a1c",
-			"second_tint": "#430a1c",
+			"depth": 0.1,
+			"shine": 0.7,
+			"bright": 1.6,
+			"gold": "#ffc268",
+			"tint": "#a02420",
+			"second_tint": "#5a1024",
 			"shader": "res://game/props/finale/paradiso/d91_land.gdshader",
 			"rock": "moby_rock"
 		}
 	],
 	"above": [
-		"#5a4a9c",
-		0.8
+		"#6a56b0",
+		1.0
 	],
 	"below": [
 		"#6a1834",
@@ -62,7 +65,7 @@
 		],
 		"reach": 118,
 		"color": "#ffe6dc",
-		"energy": 2.9
+		"energy": 3.7
 	},
 	"key_b": {
 		"sun": true,

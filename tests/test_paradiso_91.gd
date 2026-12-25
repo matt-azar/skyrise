@@ -24,7 +24,7 @@ func test_paradiso_mars() -> void:
 	await wait_until(func() -> bool: return mars.joining >= 0.0, 8.0, "the light to leave")
 	await wait_until(func() -> bool: return Finale.act_is_done(91), 12.0, "the light to join the rest")
 	check(gate_to(92).is_open(), "the way on is still shut")
-	await wait_until(func() -> bool: return mars.lifting == 0 and mars.player_at().y > 43.0, 16.0, "the beam to lift the player")
+	await wait_until(func() -> bool: return mars.lifting == 0 and mars.player_at().y > 67.0, 20.0, "the beam to lift the player")
 	await wait_until(func() -> bool: return game.player.is_on_floor(), 3.0, "the player to stand at the top")
 	check(not game.player.frozen, "the player can't move at the top")
 	await wait_until(func() -> bool: return mars.joining < 0.0, 16.0, "the dusk to settle")
@@ -34,7 +34,7 @@ func test_paradiso_mars() -> void:
 	await physics_frames(30)
 	check(game.player.is_on_floor() and mars.lifting == 0, "the player is lifted again at once")
 	await _walk_to(mars, Vector3(0, 0, -4), 4.0, func() -> bool: return mars.lifting != 0)
-	await wait_until(func() -> bool: return mars.lifting == 0 and mars.player_at().y > 43.0, 16.0, "the beam to lift the player again")
+	await wait_until(func() -> bool: return mars.lifting == 0 and mars.player_at().y > 67.0, 20.0, "the beam to lift the player again")
 	await walk_through(gate_to(92))
 	await end_finale()
 
@@ -46,12 +46,12 @@ func test_paradiso_mars_stays_joined() -> void:
 	await go_to(91)
 	var mars := act() as D91Mars
 	check(gate_to(92).is_open(), "the way on is shut again")
-	check(mars.player_at().y > 43.0, "the player doesn't come out at the top")
+	check(mars.player_at().y > 67.0, "the player doesn't come out at the top")
 	var own := mars.get("_own") as FinaleSouls
-	check(own.places[0].distance_to(D91Mars.MEET) < 12.0, "the player's light is gone")
+	check(own.places[0].distance_to(D91Mars.MEET) < 21.0, "the player's light is gone")
 	# Over the edge at the side, and down gently, without harm.
-	game.player.place(mars.to_global(Vector3(6, 43, -8)))
-	await wait_until(func() -> bool: return game.player.is_on_floor(), 25.0, "a gentle fall")
+	game.player.place(mars.to_global(Vector3(9, 68, -8)))
+	await wait_until(func() -> bool: return game.player.is_on_floor(), 35.0, "a gentle fall")
 	check(not game.player.frozen and game.player.gravity == Player.GRAVITY, "the player stays light")
 	await end_finale()
 

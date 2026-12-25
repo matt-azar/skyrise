@@ -166,7 +166,13 @@ void fragment() {
 			+ mirror * mix(vec3(1.0, 0.8, 0.78) * mix(fresnel, 0.5 * fresnel + 0.02, 1.0 - shine), gold * 0.75, metal) * polish * COLOR.r
 			+ (color * 2.2 + cross_light * 0.05 + gold * metal) * ran * COLOR.r * (0.4 + 0.6 * max(dot(bent, normalize(cross_at.xyz - place)), 0.0));
 	// White dust lies on the way up, under the lower beam.
-	float on_way = step(1.5, place.z) * smoothstep(33.5, 27.0, place.z) * laid * step(-0.5, high);
-	float dust = exp(-place.x * place.x * 0.42) * on_way * max(n.y, 0.5);
+	float on_way = step(1.5, place.z) * smoothstep(50.0, 24.0, place.z) * laid * step(-0.5, high);
+	float dust = (exp(-place.x * place.x * 0.42) + 0.22 * exp(-place.x * place.x * 0.05)) * on_way * max(n.y, 0.5);
+	// The arms lay a pale pool on the floor below them, and an edge of white on rock that turns to them.
+	vec2 plan = place.xz - cross_at.xz;
+	float pool = (exp(-plan.y * plan.y / 60.0) * exp(-plan.x * plan.x / 1700.0) + 0.7 * exp(-dot(plan, plan) / 900.0)) * smoothstep(0.5, 1.0, n.y) * laid * step(high, 6.0);
+	EMISSION += mix(cross_light, vec3(1.0, 0.6, 0.55), 0.5) * cross_energy * pool * (0.08 + 0.1 * soft) * COLOR.r * (1.0 - metal * 0.5);
+	float edge = pow(1.0 - facing_us, 2.5) * smoothstep(-0.2, 0.6, dot(bent, normalize(cross_at.xyz - place))) * (1.0 - laid) * (1.0 - shine);
+	EMISSION += cross_light * cross_energy * edge * COLOR.r * reaches.x * 0.5 / (1.0 + dot(plan, plan) * 0.0002);
 	EMISSION += cross_light * cross_energy * dust * (0.13 + 0.12 * soft + 0.3 * step(0.86, grain(floor(place * 190.0)).x) * clamp(1.4 - far * 0.35, 0.0, 1.0)) * (1.0 - metal * 0.4);
 }

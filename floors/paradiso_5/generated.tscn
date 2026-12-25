@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 060c402744b8e2b0af67ee9b347c3395 as 16514975499b48feda73a8ad66b8c6dc
+; built from 66077c15b84d42f04cc13e20511284ce as c7b59aa354290c0d0466cbf7cc8aedd1
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d91_company.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d91_mars.tscn" id="ext_2"]
@@ -27,7 +27,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5
 leads_to = 90
 
 [node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 44, -9.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 68, -9)
 leads_to = 92
 
 [node name="Florence" parent="Props" unique_id=1295881110 instance=ExtResource("ext_3")]

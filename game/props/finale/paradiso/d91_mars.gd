@@ -10,27 +10,27 @@ extends FinaleAct
 ## The other props of the level come after this one and find it with `D91Mars.of(self)`.
 
 const BEAM := preload("res://game/props/finale/paradiso/d91_beam.gdshader")
-const WITHIN := preload("res://game/props/finale/paradiso/d91_beam_within.gdshader")
 const SPARK := preload("res://game/props/finale/paradiso/d91_spark.gdshader")
 const THREAD := preload("res://game/props/finale/paradiso/d91_thread.gdshader")
 const HALO := preload("res://game/props/finale/paradiso/d91_halo.gdshader")
 const LAND := preload("res://game/props/finale/paradiso/d91_land.gdshader")
 const DUST := preload("res://art/textures/d91/dust.webp")
 const MEET := Vector3(0, 19.4, -4) # These are the same as in tools/finale/land/d91.py.
-const REACH := 27.0
+const REACH := 54.0
 const KNEE := Vector3(0, -0.1, 6.2) # From where they meet: over the first step, and down at the foot of the stair.
 const FOOT := Vector3(0, -18.4, 35.0)
+const NEAR_GATE := Vector3(0, -14.0, 53.5) # The lower arm goes on over the floor, to just before the gate.
 const TOP := 18.0
-const CROWN := Vector3(0, 44.05, -6.4) ## Where the upright beam sets the player down.
+const CROWN := Vector3(0, 68.05, -6.6) ## Where the upright beam sets the player down.
 const LANDING := Vector3(0, 18.05, -1.5) ## And below.
 const ROOM := 1.9 ## So near to the middle, the sparks gather.
 const HOLD := 1.15 ## And so near, the beam lifts.
 const BREATHS := 4.2 ## Seconds to stand still.
-const SPARKS := 5600
+const SPARKS := 13000
 const OWN := Color(1.0, 0.6, 0.16)
-const OWN_SIZE := 1.05
-const PLACE := 9.5 ## Meters from the middle, on the right beam: where the player's light stays.
-const LIFT_SECONDS := 10.0
+const OWN_SIZE := 2.4
+const PLACE := 19.0 ## Meters from the middle, on the right beam: where the player's light stays.
+const LIFT_SECONDS := 13.0
 const JOIN_SECONDS := 17.0
 const TRAIL := 16
 
@@ -38,9 +38,7 @@ var stillness := 0.0 ## From 0 to 1.
 var joining := -1.0 ## Seconds since the light left, or -1.
 var lifting := 0 ## 1 up, -1 down.
 
-var _beams: Array[MeshInstance3D] = []
-var _outside: Array[ShaderMaterial] = []
-var _inside: Array[ShaderMaterial] = []
+var _beams: Array[ShaderMaterial] = []
 var _worn: Array[ShaderMaterial] = [] # Everything that mirrors the beams.
 var _sparks: ShaderMaterial
 var _thread: ShaderMaterial
@@ -120,11 +118,12 @@ func _build() -> void:
 	for model: String in ["d91", "d91_steps", "d91_crown", "d91_crown_top"]:
 		_dress(ground.material_of(model))
 	ground.material_of("d91_steps").set_shader_parameter(&"laid", 1.0)
-	_add_beam(MEET, MEET + Vector3(REACH, 0, 0), Vector3(0, 0, 1))
-	_add_beam(MEET, MEET - Vector3(REACH, 0, 0), Vector3(0, 0, 1))
-	_add_beam(MEET, MEET + Vector3(0, REACH, 0), Vector3(0, 0, 1))
-	_add_beam(MEET, MEET + KNEE, Vector3.UP, 1.2, true)
-	_add_beam(MEET + KNEE, MEET + FOOT, Vector3.UP, 1.2, true)
+	for way: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.UP]:
+		_add_beam(MEET, MEET + way * REACH, 0.0, REACH)
+	var down := _lower()
+	_add_beam(MEET, MEET + KNEE, 0.0, down, true)
+	_add_beam(MEET + KNEE, MEET + FOOT, KNEE.length(), down, true)
+	_add_beam(MEET + FOOT, MEET + NEAR_GATE, KNEE.length() + KNEE.distance_to(FOOT), down)
 	_add_sparks()
 	_add_circle()
 	var halo := part(QuadMesh.new(), MEET)
@@ -132,7 +131,7 @@ func _build() -> void:
 	_halo = ShaderMaterial.new()
 	_halo.shader = HALO
 	halo.material_override = _halo
-	halo.custom_aabb = AABB(Vector3.ONE * -14.0, Vector3.ONE * 28.0)
+	halo.custom_aabb = AABB(Vector3.ONE * -60.0, Vector3.ONE * 120.0)
 	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(FinaleMotes.new())
 	_own = _comet(OWN, OWN_SIZE, _own_way)
@@ -170,19 +169,18 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	var at := player_at()
 	var time := Time.get_ticks_msec() / 1000.0
-	_look_through()
 	_greet(at, delta, time)
 	_stand(at, delta, time)
 	_join(delta, time)
 	_run_splendor(delta)
-	_draw_comet(_own, _own_way, OWN_SIZE * (0.6 + 0.9 * _dusk), OWN, _shown) # It grows with the rest.
+	_draw_comet(_own, _own_way, OWN_SIZE * (0.27 + 0.73 * _dusk), OWN, _shown) # It grows with the rest.
 	_draw_comet(_greeter, _greeter_way, 0.85, Color(1.0, 0.93, 0.9), 1.0)
 	if _pulse >= 0.0:
-		_pulse += delta * 11.0
+		_pulse += delta * 17.0
 		if _pulse > REACH + 6.0:
 			_pulse = -10.0
 	if _wave >= 0.0:
-		_wave += delta * 15.0
+		_wave += delta * 17.0
 		if _wave > 110.0:
 			_wave = -10.0
 	_shine()
@@ -199,7 +197,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var aside := Vector2(at.x - MEET.x, at.z - MEET.z).length()
 	# Whoever falls from the high place comes down slowly.
-	who.gravity = 1.6 if at.y > TOP + 2.5 and aside < 18.0 and not who.is_on_floor() else Player.GRAVITY
+	who.gravity = 1.6 if at.y > TOP + 2.5 and aside < 45.0 and not who.is_on_floor() else Player.GRAVITY
 	if who.gravity < 2.0:
 		who.velocity.y = maxf(who.velocity.y, -5.0)
 	if not is_done():
@@ -401,14 +399,14 @@ func _shine() -> void:
 		worn.set_shader_parameter(&"cross_energy", glow)
 		worn.set_shader_parameter(&"wave", _wave)
 		worn.set_shader_parameter(&"together", _burst)
-	for beams: Array[ShaderMaterial] in [_outside, _inside]:
-		for i: int in beams.size():
-			beams[i].set_shader_parameter(&"energy", (glow - 0.75 * _burst) * (1.0 - 0.6 * _gather)) # The sparks have left them, or make room.
-			beams[i].set_shader_parameter(&"own", mine)
-			beams[i].set_shader_parameter(&"pulse", _pulse - (KNEE.length() if i == 4 else 0.0))
-			beams[i].set_shader_parameter(&"who", who)
+	for beam: ShaderMaterial in _beams:
+		beam.set_shader_parameter(&"energy", (glow - 0.75 * _burst) * (1.0 - 0.6 * _gather)) # The sparks have left them, or make room.
+		beam.set_shader_parameter(&"own", mine)
+		beam.set_shader_parameter(&"pulse", _pulse)
+		beam.set_shader_parameter(&"who", who)
 	_sparks.set_shader_parameter(&"energy", 1.0 + 0.2 * _dusk + 0.5 * _burst)
 	_sparks.set_shader_parameter(&"pulse", _pulse)
+	_sparks.set_shader_parameter(&"mine", mine)
 	_sparks.set_shader_parameter(&"burst", _burst)
 	_sparks.set_shader_parameter(&"gather", _gather)
 	_sparks.set_shader_parameter(&"who", who)
@@ -422,48 +420,36 @@ func _dress(material: ShaderMaterial) -> void:
 	_worn.append(material)
 
 
-## The box round a beam is drawn from outside as long as the eye is outside.
-func _look_through() -> void:
-	var camera := get_viewport().get_camera_3d()
-	if camera == null:
-		return
-	for i: int in _beams.size():
-		var beam := _beams[i]
-		var box := (beam.mesh as BoxMesh).get_aabb().grow(0.12)
-		var inside := box.has_point(beam.to_local(camera.global_position))
-		beam.material_override = _inside[i] if inside else _outside[i]
+## How long the lower arm is, down the stair and over the floor.
+func _lower() -> float:
+	return KNEE.length() + KNEE.distance_to(FOOT) + FOOT.distance_to(NEAR_GATE)
 
 
-## From where they meet out to an end. `up` is the side that `low` belongs to: below the beam its box
-## ends that near, so that the ground isn't in it.
-func _add_beam(from: Vector3, to: Vector3, up: Vector3, low := 4.0, open_end := false) -> void:
+## A piece of an arm. It begins `begin` meters from where they meet, and the whole arm is `whole` long.
+func _add_beam(from: Vector3, to: Vector3, begin: float, whole: float, goes_on := false) -> void:
 	var way := (to - from).normalized()
 	var size := from.distance_to(to)
-	var right := way.cross(up).normalized()
-	var z := right.cross(way).normalized()
+	var z := Vector3.BACK if absf(way.z) < 0.5 else Vector3.UP
+	var right := way.cross(z).normalized()
 	var node := MeshInstance3D.new()
 	var box := BoxMesh.new()
-	var half := Vector3(4.0, size / 2.0, (4.0 + low) / 2.0)
-	box.size = half * 2.0
+	box.size = Vector3(28.0, size + 5.0, 28.0)
 	node.mesh = box
-	var middle := Vector3(0, 0, (4.0 - low) / 2.0)
-	var frame := Basis(right, way, z)
-	node.transform = Transform3D(frame, (from + to) / 2.0 + frame * middle)
+	node.transform = Transform3D(Basis(right, way, right.cross(way)), (from + to) / 2.0)
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.sorting_offset = -20.0
 	add_child(node)
-	_beams.append(node)
-	for within: bool in [false, true]:
-		var paint := ShaderMaterial.new()
-		paint.shader = WITHIN if within else BEAM
-		paint.set_shader_parameter(&"dust", DUST)
-		paint.set_shader_parameter(&"half_size", half)
-		paint.set_shader_parameter(&"half_long", size / 2.0)
-		paint.set_shader_parameter(&"off_middle", middle)
-		paint.set_shader_parameter(&"near_gain", 0.75 if low < 2.0 else 0.34)
-		paint.set_shader_parameter(&"open_end", 1.0 if open_end else 0.0)
-		paint.set_shader_parameter(&"endless", 1.0 if open_end and size < 10.0 else 0.0)
-		(_inside if within else _outside).append(paint)
+	var paint := ShaderMaterial.new()
+	paint.shader = BEAM
+	paint.set_shader_parameter(&"dust", DUST)
+	paint.set_shader_parameter(&"half_long", size / 2.0)
+	paint.set_shader_parameter(&"begin", begin)
+	paint.set_shader_parameter(&"whole", whole)
+	paint.set_shader_parameter(&"core_gain", 0.3 if begin > 30.0 else 1.0) # Over the floor it is only dust.
+	paint.set_shader_parameter(&"ground", 1.2 if goes_on or begin > 0.0 else 1000.0)
+	paint.set_shader_parameter(&"goes_on", 1.0 if goes_on else 0.0)
+	node.material_override = paint
+	_beams.append(paint)
 
 
 func _add_sparks() -> void:
@@ -479,9 +465,9 @@ func _add_sparks() -> void:
 	many.instance_count = SPARKS
 	for i: int in SPARKS:
 		many.set_instance_transform(i, Transform3D.IDENTITY)
-		var aside := absf(dice.randfn(0.0, 0.62))
-		many.set_instance_custom_data(i, Color(dice.randf(), dice.randf(), minf(aside, 1.9), dice.randf()))
-		var large := dice.randf() < 0.03
+		var aside := absf(dice.randfn(0.0, 0.8)) * (dice.randf_range(2.0, 4.0) if dice.randf() < 0.09 else 1.0) # Some stray.
+		many.set_instance_custom_data(i, Color(dice.randf(), dice.randf(), minf(aside, 4.5), dice.randf()))
+		var large := dice.randf() < 0.022
 		many.set_instance_color(i, Color(float(i % 2), dice.randf(), dice.randf_range(0.94, 1.0) if large else pow(dice.randf(), 2.0) * 0.9, dice.randf()))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
@@ -491,29 +477,28 @@ func _add_sparks() -> void:
 	_sparks.set_shader_parameter(&"ground", global_position.y)
 	node.material_override = _sparks
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	node.custom_aabb = AABB(Vector3(-70, -5, -70), Vector3(140, 60, 140))
+	node.custom_aabb = AABB(Vector3(-75, -5, -75), Vector3(150, 95, 150))
 	add_child(node)
 
 
-## The circle that the four beams stand in. Its lower half leans forward with the stair, so that from the
-## gate it is round.
+## The great circle that the beams reach. It stands in the land, and the floor hides its lowest part.
 func _add_circle() -> void:
 	_thread = ShaderMaterial.new()
 	_thread.shader = THREAD
 	var stars: Array[Vector3] = []
-	for ring: Vector3 in [Vector3(REACH + 0.2, 0.06, 0), Vector3(REACH + 1.5, 0.035, 0)]:
+	for ring: Vector3 in [Vector3(REACH + 0.2, 0.24, 0), Vector3(REACH + 2.8, 0.1, 0)]:
 		var line := part(_hoop(ring.x, ring.y), Vector3.ZERO)
 		line.material_override = _thread
 		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for i: int in 72:
-		if i % 18 != 0:
-			stars.append(_on_circle(TAU * i / 72.0, REACH + 0.85))
+	for i: int in 96:
+		if i % 24 != 0:
+			stars.append(_on_circle(TAU * i / 96.0, REACH + 1.5))
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.mesh = _star()
 	many.instance_count = stars.size()
 	for i: int in stars.size():
-		many.set_instance_transform(i, Transform3D(Basis(Vector3.RIGHT, -0.5 if stars[i].y < MEET.y else 0.0).scaled(Vector3.ONE * (0.5 if i % 2 == 0 else 0.33) * clampf((MEET.z + 40.0 - stars[i].z) / 26.0, 0.25, 1.0)), stars[i]))
+		many.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * (0.95 if i % 2 == 0 else 0.6)), stars[i]))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
 	node.material_override = _thread
@@ -522,16 +507,13 @@ func _add_circle() -> void:
 
 
 func _on_circle(a: float, out: float) -> Vector3:
-	var down := -sin(a)
-	if down <= 0.0:
-		return MEET + Vector3(cos(a) * out, sin(a) * out, 0)
-	return MEET + Vector3(cos(a) * out, FOOT.y * down * out / REACH * 0.985, FOOT.z * down * out / REACH * 0.985)
+	return MEET + Vector3(cos(a) * out, sin(a) * out, 0)
 
 
 func _hoop(out: float, thick: float) -> Mesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var steps := 200
+	var steps := 280
 	for i: int in steps + 1:
 		var a := TAU * i / steps
 		var at := _on_circle(a, out)
@@ -543,7 +525,7 @@ func _hoop(out: float, thick: float) -> Mesh:
 			var normal := side * cos(turn) + over * sin(turn)
 			tool.set_uv(Vector2(i / float(steps), 0))
 			tool.set_normal(normal)
-			tool.add_vertex(at + normal * thick * (1.0 - 0.75 * smoothstep(0.55, 1.0, -sin(a)))) # Thinner where one stands beside it.
+			tool.add_vertex(at + normal * thick)
 	for i: int in steps:
 		for k: int in 6:
 			var a := i * 7 + k

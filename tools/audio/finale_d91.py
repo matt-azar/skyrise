@@ -77,11 +77,11 @@ def d91_join():
 
 
 def d91_lift():
-    long = 10.0
+    long = 13.0
     t = times(long)
     x = silence(long)
     for i, note in enumerate((50, 57, 62, 66, 69, 74, 76, 78, 81)):
-        x += bowed(note, long) * np.interp(t, [0, i * 0.8, i * 0.8 + 2, 10], [0, 0, 1, 0]) ** 1.5 * 0.2
+        x += bowed(note, long) * np.interp(t, [0, i * 0.8, i * 0.8 + 2, 13], [0, 0, 1, 0]) ** 1.5 * 0.2
     x += band(noise(long), 250, 1600) * np.sin(np.pi * t / long) ** 2 * 0.12
     return shape(room(x, 3.0, 0.4, 3600, False), 0.1, 1.2), 0.45
 

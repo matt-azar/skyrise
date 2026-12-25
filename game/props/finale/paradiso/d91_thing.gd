@@ -5,6 +5,7 @@ extends Prop
 @export var what := "horn"
 
 const FLORENCE_BELL := Vector3(0.4, 1.46, -0.12) # The tower that struck the hours.
+const PANES := 4 # To each house, and they go right through it.
 const LOAF := Vector3(0, 3.96, 0)
 
 var quarters: Array[Node3D] = [] ## What is left of the bread.
@@ -99,10 +100,10 @@ func _add_sword() -> void:
 
 ## "How savoureth of salt the bread of others, and how hard a road the going down and up another's stairs."
 func _add_bread() -> void:
-	_put("d91_others", {"tint": Color("#b0483c"), "second_tint": Color("#74283c"), "meters": 1.8, "depth": 0.8, "bright": 1.3}, false)
+	_put("d91_others", {"tint": Color("#e0917c"), "second_tint": Color("#b0605c"), "meters": 1.8, "depth": 0.45, "bright": 1.9, "shine": 0.2}, false)
 	_stop((D91Company.carved("d91_others_way", true)).create_trimesh_shape())
 	var pillar := CylinderShape3D.new()
-	pillar.radius = 0.55
+	pillar.radius = 0.45
 	pillar.height = 3.9
 	_stop(pillar, Vector3(0, 1.95, 0))
 	var plate := _put("d91_plate", {"tint": Color("#cfc6c0"), "second_tint": Color("#9d9290"), "meters": 0.5, "depth": 0.1}, false)
@@ -143,12 +144,12 @@ func _add_florence() -> void:
 	var pane := BoxMesh.new()
 	pane.size = Vector3.ONE
 	many.mesh = pane
-	many.instance_count = _rows.size() * 2
+	many.instance_count = _rows.size() * PANES
 	_windows = MultiMeshInstance3D.new()
 	_windows.multimesh = many
 	var glow := StandardMaterial3D.new()
 	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	glow.albedo_color = Color(2.6, 1.35, 0.45)
+	glow.albedo_color = Color(4.2, 2.1, 0.6)
 	glow.vertex_color_use_as_albedo = true
 	_windows.material_override = glow
 	_windows.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -165,9 +166,12 @@ func _show_windows() -> void:
 		var row: Array = _rows[i]
 		var at := Vector3(row[0], row[1], row[2])
 		var far := Vector2(at.x - FLORENCE_BELL.x, at.z - FLORENCE_BELL.z).length()
-		var on := smoothstep(far * 0.55, far * 0.55 + 0.1, lit)
-		for k: int in 2:
-			var wide: float = float(row[3]) * 2.0 + 0.004
-			var size := Vector3(wide, 0.016, 0.009) if k == 0 else Vector3(0.009, 0.016, wide)
-			_windows.multimesh.set_instance_transform(i * 2 + k, Transform3D(Basis.from_scale(size * maxf(on, 0.001)), at + Vector3(0, 0.012 * k, 0)))
-			_windows.multimesh.set_instance_color(i * 2 + k, Color(on, on, on))
+		var before := 1.0 if (i * 7) % 10 < 4 else 0.0 # Some lamps are lit already.
+		var on := maxf(before * 0.8, smoothstep(far * 0.55, far * 0.55 + 0.1, lit))
+		for k: int in PANES:
+			var through := Vector2(float(row[3]), float(row[4])) # Half as wide as the house, both ways.
+			var aside := (0.45 if k < 2 else -0.45)
+			var size := Vector3(through.x * 2.0 + 0.022, 0.024, 0.015) if k % 2 == 0 else Vector3(0.015, 0.024, through.y * 2.0 + 0.022)
+			var off := Vector3(0, 0, aside * through.y) if k % 2 == 0 else Vector3(aside * through.x, 0, 0)
+			_windows.multimesh.set_instance_transform(i * PANES + k, Transform3D(Basis.from_scale(size * maxf(on, 0.001)), at + off))
+			_windows.multimesh.set_instance_color(i * PANES + k, Color(on, on, on))

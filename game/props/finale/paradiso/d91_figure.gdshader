@@ -58,7 +58,7 @@ void fragment() {
 	SPECULAR = 0.2;
 	AO = openness;
 	AO_LIGHT_AFFECT = 0.6;
-	EMISSION = stone * light + cross_light * cross_energy * edge_light * openness * (rim * 0.85 + stone * full * 1.5 + glint * 0.16)
+	EMISSION = stone * light + cross_light * cross_energy * edge_light * openness * (rim * 1.25 + stone * full * 2.1 + glint * 0.22)
 			+ shadow * turned * openness * (0.10 + 0.5 * pow(side, 2.0)) + stone * finale_sky.rgb * 0.4
 			+ (stone * 3.0 + cross_light * (rim + 0.06)) * ran * openness + (color * 1.6 + cross_light * rim * 0.8) * named * openness
 			+ (stone * 1.7 + cross_light * pow(side, 3.0) * 0.5) * together * openness;

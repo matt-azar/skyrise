@@ -11,7 +11,7 @@
     {"id": "act", "kind": "d91_mars", "at": [0, 0]},
     {"id": "company", "kind": "d91_company", "at": [0, 0]},
     {"id": "back", "kind": "finale_gate", "at": [0, 56], "y": 5.04, "yaw": 180, "set": {"leads_to": 90}},
-    {"id": "on", "kind": "finale_gate", "at": [0, -9.7], "y": 44, "set": {"leads_to": 92}},
+    {"id": "on", "kind": "finale_gate", "at": [0, -9], "y": 68, "set": {"leads_to": 92}},
     {"id": "florence", "kind": "d91_thing", "at": [15, 22], "set": {"what": "florence"}},
     {"id": "horn", "kind": "d91_thing", "at": [-29.4, 0.6], "yaw": 70, "set": {"what": "horn"}},
     {"id": "sword", "kind": "d91_thing", "at": [3, -31], "yaw": 160, "set": {"what": "sword"}},
