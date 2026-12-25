@@ -99,6 +99,7 @@ float p82_shade(vec3 p, inout float foot) {
 for name, (source, where, color, normal) in OF.items():
     text = source.read_text()
     text = re.sub(r'#include "(res://game/finale/)?finale_light.gdshaderinc"', '#include "res://game/finale/finale_light.gdshaderinc"\n#include "p82_smoke.gdshaderinc"', text)
+    text = text.replace('#include "figure_carving', '#include "res://game/finale/figure_carving')
     if name == "p82_marble":
         seam = "second_tint.rgb, second);\n"
         assert seam in text

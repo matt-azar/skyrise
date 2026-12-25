@@ -133,10 +133,12 @@ func _add_reliefs() -> void:
 		# A slab of colored marble behind them, red and green in turn, in a gilded edge.
 		var slab := FinaleFigures.stone(Color("#4a1712") if i % 2 == 0 else Color("#12301f"), 0.25, 0.0, 0.35)
 		slab.shader = P82Smoke.STONE
+		FinaleFigures.carve(slab)
 		slab.set_shader_parameter(&"shine", 0.10)
 		slab.set_shader_parameter(&"seen", Vector2(0.45, 1.0))
 		var edge := FinaleFigures.stone(Color("#a8752a"), 0.35, 0.8, 0.0)
 		edge.shader = P82Smoke.STONE
+		FinaleFigures.carve(edge)
 		edge.set_shader_parameter(&"shine", 0.5)
 		edge.set_shader_parameter(&"seen", Vector2(0.6, 1.0))
 		var back := pivot(Vector3(-6.82, 0.80, PANELS[i]))

@@ -268,6 +268,7 @@ func _add_cypresses() -> void:
 	P82Smoke.of(self).share(leaves)
 	var bark := FinaleFigures.stone(Color("#5a4a3a"), 0.95, 0.0, 0.0)
 	bark.shader = P82Smoke.STONE
+	FinaleFigures.carve(bark)
 	P82Smoke.of(self).share(bark)
 	for i: int in CYPRESSES.size():
 		var tree := CYPRESSES[i]
