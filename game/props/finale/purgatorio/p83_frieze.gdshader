@@ -3,6 +3,7 @@ shader_type spatial;
 // the relief, which was painted blue once, as such walls were.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p83_light.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -21,14 +22,10 @@ void vertex() {
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 void fragment() {
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 stone = three(rock_color, at / meters, w);
 	vec3 wide = three(rock_color, at.zxy / meters * 0.19 + 0.43, w.zxy);
 	vec3 color = stone * mix(0.8, 1.22, wide.g) * tint.rgb * bright;

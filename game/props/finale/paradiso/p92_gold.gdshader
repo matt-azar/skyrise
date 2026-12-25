@@ -3,6 +3,7 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p92_heaven.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -18,10 +19,6 @@ uniform vec4 words[5]; // The same for the five words in the margin.
 varying vec3 place;
 varying vec3 facing;
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 void vertex() {
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
@@ -31,7 +28,7 @@ void fragment() {
 	vec3 n = normalize(facing);
 	n *= dot(n, normalize(CAMERA_POSITION_WORLD - place)) < turn_at ? -1.0 : 1.0; // Thin things have two sides.
 	vec3 w = pow(abs(n), vec3(4.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	float cloud = three(rock_color, place * 0.31, w).g;
 	float fine = three(rock_color, place * 1.9 + 0.4, w).g;
 	vec3 bump = three(rock_normal, place * 0.9, w) * 2.0 - 1.0;

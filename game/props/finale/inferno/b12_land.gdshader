@@ -1,6 +1,7 @@
 shader_type spatial;
 // Rock and mud in the rain: finale_rock.gdshader, but wet. Where the paint is 0 lies dirty snow and hail.
 #include "b12_wet.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -18,10 +19,6 @@ uniform float water = -100.0; // How high the puddles stand, in the world. It is
 varying vec3 place;
 varying vec3 facing;
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 void vertex() {
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
@@ -30,16 +27,13 @@ void vertex() {
 void fragment() {
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 p = place / meters;
 	float far = distance(CAMERA_POSITION_WORLD, place);
 	vec3 near = three(rock_color, p, w);
 	vec3 wide = three(rock_color, p.zxy * 0.23 + 0.37, w.zxy);
 	vec3 color = near * mix(vec3(0.6), vec3(1.4), dot(wide, vec3(0.333)) * 1.6) * tint.rgb * bright;
-	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
-	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
-	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
-	vec3 bump = vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z;
+	vec3 bump = three_bump(rock_normal, p, w);
 	float level = smoothstep(0.75, 0.97, n.y);
 	// How much water stands or runs on it.
 	float low = smoothstep(0.32, 0.0, place.y - water) * level;

@@ -3,6 +3,7 @@ shader_type spatial;
 // lay before it moved, so that its grain goes along with it. Fine veins in it take the light when the sun comes.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p81_livid.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -26,10 +27,6 @@ varying vec3 place;
 varying vec3 facing;
 varying vec3 grown;
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	place = VERTEX + home;
@@ -44,7 +41,7 @@ void fragment() {
 	plain *= sign(dot(plain, n));
 	n = normalize(mix(n, plain, smoothstep(0.99, 0.93, dot(plain, n))));
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 p = place / meters;
 	vec3 near = three(rock_color, p, w);
 	float dist = distance(CAMERA_POSITION_WORLD, at);
@@ -80,13 +77,10 @@ void fragment() {
 	// Pale lichen in rounds.
 	float round_ = level(texture(rock_color, (w.y > 0.5 ? place.xz : run) * 0.9).rgb);
 	color = mix(color, mix(vec3(0.62, 0.64, 0.58), vec3(0.85, 0.72, 0.45), sunlit) * bright * 0.8, smoothstep(0.62, 0.7, wide) * smoothstep(0.6, 0.8, round_) * 0.35);
-	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
-	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
-	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
 	float creep = 0.5 * (joint * 0.4 + (0.5 - wide) * 0.4);
 	float second = 1.0 - smoothstep(0.30, 0.70, COLOR.a + (gray - 0.5) * 0.5 - creep);
 	second *= smoothstep(0.3, 0.7, n.y);
-	vec3 bent = depth * mix(1.0, second_depth, second) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z);
+	vec3 bent = depth * mix(1.0, second_depth, second) * three_bump(rock_normal, p, w);
 	bent = normalize(normalize(facing) + bent - vec3(0.0, joint * 0.4, 0.0));
 	color = mix(color, mix(three(second_color, place / second_meters, w), vec3(dot(three(second_color, place / second_meters, w), vec3(0.4, 0.5, 0.1))), 0.45 * (1.0 - sunlit * 0.6)) * second_tint.rgb * mix(1.0, 1.35, sunlit), second);
 	vec2 chip = texture(rock_normal, (w.y > 0.5 ? place.xz : run) / 0.62).xy * 2.0 - 1.0;

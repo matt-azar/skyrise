@@ -3,6 +3,7 @@ shader_type spatial;
 // 36 bays need one mesh of each kind. Points are across, up and out from the middle of the hall.
 render_mode ambient_light_disabled;
 #include "d93_light.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2DArray strips : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D stone_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -27,10 +28,6 @@ void vertex() {
 	world_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
-vec3 triple(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 float near_to(float x, float middle, float half_) {
 	float soft = max(fwidth(x), 0.002);
 	return 1.0 - smoothstep(half_ - soft, half_ + soft, abs(x - middle));
@@ -43,10 +40,10 @@ void fragment() {
 	float u = at.x;
 	float y = at.y;
 	vec3 w = pow(abs(normalize(d93_turned(n, turned))), vec3(4.0));
-	w /= w.x + w.y + w.z;
-	vec3 stone = triple(stone_color, world_at * 0.33, w);
+	w = sides_that_count(w);
+	vec3 stone = three(stone_color, world_at * 0.33, w);
 	stone = d93_ivory(stone);
-	vec3 bump = triple(stone_normal, world_at * 0.45, w) * 2.0 - 1.0;
+	vec3 bump = three(stone_normal, world_at * 0.45, w) * 2.0 - 1.0;
 	float cloud = d93_cloud(world_at * 1.1) * 0.6 + d93_cloud(world_at * 6.1) * 0.4;
 	float gold = 0.0;
 	float lapis = 0.0;
