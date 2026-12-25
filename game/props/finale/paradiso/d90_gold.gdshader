@@ -94,7 +94,9 @@ void fragment() {
 	vec2 flat_ = w.z > w.x && w.z > w.y ? at.xy : w.x > w.y ? at.zy : at.xz;
 	float dot_ = length(fwidth(flat_)) * 0.7;
 	float fine = clamp(1.5 - dot_ * 60.0, 0.0, 1.0);
-	float soft = cloud(flat_ * 2.3) * 0.5 + cloud(flat_ * 9.0) * 0.3 + cloud(flat_ * 37.0) * 0.2;
+	float broad = cloud(flat_ * 2.3);
+	float lesser = cloud(flat_ * 9.0);
+	float soft = broad * 0.5 + lesser * 0.3 + (finale_detail > 0.25 && fine > 0.0 ? cloud(flat_ * 37.0) : 0.5) * 0.2;
 	vec3 color = METAL;
 	float metal = 1.0;
 	float rough = 0.42;
@@ -102,7 +104,9 @@ void fragment() {
 	vec3 filled = vec3(0.05, 0.025, 0.02);
 	if (kind == 1) {
 		color = mix(vec3(0.010, 0.030, 0.20), vec3(0.03, 0.10, 0.46), smoothstep(0.3, 0.72, soft));
-		color = mix(color, vec3(0.85, 0.6, 0.25), step(0.985, grain(floor(flat_ * 140.0))) * fine * 0.8);
+		vec2 fleck = flat_ * 90.0;
+		float chance = grain(floor(fleck));
+		color = mix(color, vec3(0.85, 0.6, 0.25), step(0.985, chance) * (1.0 - smoothstep(0.12, 0.34, length(fract(fleck) - 0.5))) * fine * 0.8);
 	} else if (kind == 2) {
 		color = mix(vec3(0.80, 0.74, 0.62), vec3(0.93, 0.89, 0.80), soft);
 	} else if (kind == 3) {
@@ -118,15 +122,16 @@ void fragment() {
 	}
 	metal = kind == 0 || kind == 7 ? 1.0 : 0.0;
 	rough = metal > 0.5 ? 0.42 : kind == 1 || kind == 3 ? 0.22 : 0.4;
-	if (metal > 0.5) {
+	if (metal > 0.5 && !(figure && figure_metal < 0.5)) {
 		// Leaf laid in squares, with its edges showing, and rubbed to the red clay where it stands out.
 		vec2 leaf = flat_ / 0.17;
 		leaf.x += floor(leaf.y) * 0.37;
 		float each = grain(floor(leaf) + 7.0);
 		float seam = max(step(fract(leaf.x), 0.045), step(fract(leaf.y), 0.045)) * fine;
-		color *= mix(vec3(1.0), vec3(0.90, 0.84, 0.76), clamp(each * 0.9 * fine + soft * 0.35 + seam * 0.5, 0.0, 1.0));
-		color = mix(color, vec3(0.45, 0.13, 0.05), smoothstep(0.66, 0.9, soft + seam * 0.12) * 0.3);
-		n = normalize(n + (vec3(each, grain(floor(leaf) + 19.0), grain(floor(leaf) + 31.0)) - 0.5) * 0.07 * fine + (soft - 0.5) * 0.05);
+		color *= mix(vec3(1.0), vec3(0.92, 0.87, 0.80), clamp(each * 0.45 * fine + soft * 0.35 + seam * 0.4, 0.0, 1.0));
+		color = mix(color, vec3(0.45, 0.13, 0.05), smoothstep(0.66, 0.9, soft + seam * 0.12) * 0.25);
+		// It lies almost flat: gold is broad, soft reflections, and any finer bend of it reads as the grain of wood.
+		n = normalize(n + vec3(broad - 0.5, lesser - 0.5, 0.5 - broad) * 0.05 + (each - 0.5) * 0.012 * fine);
 	}
 	if (figure) {
 		color *= figure_metal > 0.5 ? vec3(1.0) : figure_color / METAL;
@@ -160,11 +165,11 @@ void fragment() {
 		// Its sheen lies in two fans, as on anything turned.
 		vec3 along = normalize(about);
 		float across = dot(n, along);
-		vec3 groove = normalize(n + normalize(cross(along, n) + vec3(1e-12)) * (cloud(vec2(r * 90.0, 1.0)) - 0.5) * 0.24);
-		n = normalize(mix(n, groove, 0.8 * clamp(1.6 - e * 40.0, 0.25, 1.0)));
-		rough = 0.35;
+		// Between two lines the turner left it a little hollow, so that each band holds one soft light.
+		n = normalize(n + normalize(cross(along, n) + vec3(1e-12)) * (0.5 - fract(r * 1.6 + 0.53)) * 0.15);
+		rough = 0.5;
 		vec3 lamp_ = normalize(vec3(0.25, 0.9, 0.5));
-		float fan = pow(abs(1.0 - abs(dot(normalize(view + lamp_), along))), 14.0);
+		float fan = pow(abs(1.0 - abs(dot(normalize(view + lamp_), along))), 7.0) * 0.4;
 		made = METAL * fan;
 	} else if (ornament == 2) { // A net of lozenges with a flower in each.
 		vec2 q = place.xy * 1.35;
@@ -248,6 +253,10 @@ void fragment() {
 	float day = d90_day(at, crest);
 	vec3 sent = d90_shade(at, n, view, color, metal, rough, open);
 	sent += made * mix(0.05, 0.5, day) * open * (1.0 - ink * 0.6);
+	if (figure && figure_metal < 0.5) { // The flame shines through marble, also where it is turned from it.
+		float far = distance(taper.xyz, at);
+		sent += color * CANDLE * taper.w * (0.55 / (1.0 + far * far * 1.6) + 0.10) * mix(0.35, 1.0, open);
+	}
 	if (kind == 5) { // Light stands in crystal and alabaster.
 		float bright;
 		int id = int(round(own.z)) - 1;
