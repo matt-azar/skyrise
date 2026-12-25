@@ -21,6 +21,21 @@ func test_a_copy_gives_the_same_scene() -> void:
 	after.free()
 
 
+func test_a_copy_can_be_asked_for() -> void:
+	QuickScenes.start()
+	QuickScenes.keep(SCENE, _read_text())
+	QuickScenes.missed()
+	for time: String in ["first", "second"]: # The second time it is known already.
+		equal(QuickScenes.ask(SCENE), OK, "asking the %s time" % time)
+		var scene := QuickScenes.take(SCENE) as PackedScene
+		check(SCENE not in QuickScenes.missed(), "the text was read the %s time" % time)
+		equal(scene.resource_path, SCENE, "the scene's own file the %s time" % time)
+		check(load(SCENE) == scene, "it is read again the %s time" % time)
+		var chair := scene.instantiate()
+		equal(chair.scene_file_path, SCENE, "the prop's file the %s time" % time)
+		chair.free()
+
+
 func test_a_missing_copy_falls_back_to_the_text() -> void:
 	QuickScenes.start()
 	var copy := QuickScenes.copy_of(SCENE)

@@ -105,6 +105,8 @@ func test_dollhouse_follows_the_player() -> void:
 	await stand(house, Vector3(0.5, 0, 2.2))
 	await wait_until(house.is_built, 20.0, "the dollhouse")
 	await physics_frames(3)
+	for i: int in 2: # On a busy computer, all three can fall in one drawn frame, and the figure moves once in each.
+		await get_tree().process_frame
 	check(house.storeys.size() >= 2, "only one storey")
 	check(house.storeys[0].rooms.has("salon"), "no salon in the dollhouse")
 	var figure := house.get(&"_figure") as Node3D
