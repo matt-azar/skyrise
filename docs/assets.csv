@@ -5904,3 +5904,17 @@ art/sounds/loop_b10_wind.ogg,"Wind in stone trees, made by tools/audio/finale_b1
 art/sounds/loop_b10_sighs.ogg,"Sighs of a crowd, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_fire.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_monks.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_pit.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_pitch.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b17_*.glb,"The land of B17 and the things in it, made by tools/finale/land/b17.py and tools/finale/b17_things.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b17_cloak_on.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_crash.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_creak_a.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_creak_b.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_flame_speaks.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_horn.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_leaf.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_plunge.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_scrape.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work

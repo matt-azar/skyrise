@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from df600183d756d49ef30823ad9da6964e as 97a90af38544a7de31019ececb305d92
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b17_ulysses.gd" id="ext_1"]
+
+[node name="B17Ulysses" type="StaticBody3D" unique_id=334545430]
+script = ExtResource("ext_1")

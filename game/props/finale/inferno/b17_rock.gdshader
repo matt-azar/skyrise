@@ -1,0 +1,68 @@
+shader_type spatial;
+// The stone of Malebolge, "of an iron color", with gilding where the points' alpha is low.
+#include "res://game/finale/finale_light.gdshaderinc"
+#include "b17_ditch.gdshaderinc"
+
+uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D second_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D second_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform vec4 tint : source_color = vec4(1.0);
+uniform vec4 second_tint : source_color = vec4(1.0);
+uniform float bright = 1.0;
+uniform float meters = 3.0;
+uniform float second_meters = 2.0;
+uniform float depth = 1.0;
+uniform float second_depth = 1.0;
+uniform float roughness : hint_range(0.0, 1.0) = 0.9;
+uniform float second_roughness : hint_range(0.0, 1.0) = 0.9;
+uniform float shine = 0.0;
+
+varying vec3 place;
+varying vec3 facing;
+
+vec3 three(sampler2D from, vec3 p, vec3 w) {
+	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
+}
+
+void vertex() {
+	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
+}
+
+void fragment() {
+	vec3 n = normalize(facing);
+	vec3 w = pow(abs(n), vec3(5.0));
+	w /= w.x + w.y + w.z;
+	vec3 p = place / meters;
+	vec3 near = three(rock_color, p, w);
+	vec3 wide = three(rock_color, p.zxy * 0.19 + 0.37, w.zxy);
+	float gray = dot(near, vec3(0.333));
+	vec3 color = mix(vec3(gray), near, 0.35) * mix(vec3(0.6), vec3(1.5), dot(wide, vec3(0.333))) * tint.rgb * bright;
+	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
+	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
+	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
+	// Leaf holds on in patches, and shows the grain of the stone under it.
+	vec3 q = place / second_meters;
+	vec3 old = three(second_color, q, w);
+	float worn = dot(old, vec3(0.333));
+	float gilt = 1.0 - smoothstep(0.30, 0.72, COLOR.a + (0.45 - worn) * 0.55 + (gray - 0.25) * 0.7);
+	vec3 bent = normalize(n + depth * mix(1.0, second_depth, gilt) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z));
+	color = mix(color, second_tint.rgb * mix(0.35, 1.25, worn), gilt);
+	vec3 low = ditch_light(place, bent);
+	float open = COLOR.r;
+	vec3 light = finale_light(place, bent, open, COLOR.gb, 0.10) + low * open;
+	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
+	float far = distance(CAMERA_POSITION_WORLD, place);
+	vec3 way_a = normalize(finale_key_a.xyz - place);
+	vec3 way_b = normalize(finale_key_b.xyz - place);
+	float glint = pow(max(dot(bent, normalize(view + way_a)), 0.0), mix(26.0, 22.0, gilt)) * COLOR.g * mix(shine, 0.9, gilt) * exp(-far * 0.02);
+	float glint_b = pow(max(dot(bent, normalize(view + way_b)), 0.0), 18.0) * COLOR.b * gilt * exp(-far * 0.03);
+	ALBEDO = color * 0.6;
+	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
+	ROUGHNESS = mix(roughness, second_roughness, gilt);
+	SPECULAR = 0.3;
+	AO = open;
+	AO_LIGHT_AFFECT = 0.5;
+	EMISSION = color * light + mix(vec3(0.5), second_tint.rgb * 1.6, gilt) * (finale_key_a_color.rgb * glint + finale_key_b_color.rgb * glint_b + low * gilt * open * 0.8 * pow(max(dot(reflect(-view, bent), vec3(0.0, -1.0, 0.0)) + 0.4, 0.0), 2.0));
+}

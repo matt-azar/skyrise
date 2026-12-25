@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 14fb38ed3a2579e147c062ee6c2c672d as c27b925a3c37358f776cc451c25359d5
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b17_pit.gd" id="ext_1"]
+
+[node name="B17Pit" type="StaticBody3D" unique_id=1127971371]
+script = ExtResource("ext_1")
