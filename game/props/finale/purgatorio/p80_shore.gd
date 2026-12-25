@@ -11,7 +11,7 @@ const PILOT := preload("res://game/props/finale/purgatorio/p80_pilot.gdshader")
 const STONE := preload("res://game/props/finale/purgatorio/p80_stone.gdshader")
 const GLOW := preload("res://game/props/finale/purgatorio/purgatorio_glow.gdshader")
 const DEW := preload("res://game/props/finale/purgatorio/p80_dew.gdshader")
-const THINGS := preload("res://art/models/finale_rock/p80_things.glb")
+const THINGS := "res://art/models/finale_rock/p80_things.glb" ## Not preloaded: see "Code" in CLAUDE.md.
 const DATA := "res://data/finale/p80.json"
 const PATCH := 9.0 # Plants are drawn by the patch.
 const PLANTS_FAR := {"grass": 24.0, "grass_long": 34.0, "flowers_a": 20.0, "flowers_b": 16.0, "reeds": 0.0, "pebbles": 26.0}
@@ -45,13 +45,18 @@ var _washing := false
 var _day := 0.0
 
 
+static var _things: PackedScene
+
+
 static func of(node: Node) -> P80Shore:
 	return node.get_tree().get_first_node_in_group(&"p80_shore") as P80Shore
 
 
 ## One of the loose things from tools/finale/p80_loose.py.
 static func thing(name_: String) -> ArrayMesh:
-	var scene := THINGS.instantiate()
+	if _things == null:
+		_things = load(THINGS) as PackedScene
+	var scene := _things.instantiate()
 	var found := (scene.get_node(name_) as MeshInstance3D).mesh as ArrayMesh
 	scene.free()
 	return found

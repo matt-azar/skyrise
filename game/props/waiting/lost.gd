@@ -3,7 +3,7 @@ extends Prop
 
 @export var thing := "umbrella"
 
-const SHELL: PackedScene = preload("res://art/models/lambis_shell/lambis_shell.gltf")
+const SHELL := "res://art/models/lambis_shell/lambis_shell.gltf"
 
 const THINGS: Dictionary[String, Array] = {
 	"umbrella": ["Umbrella", ["(A green umbrella. The tag says: Elevator, March 3.)", "(It is dry.)"]],
@@ -61,7 +61,7 @@ func _take(player: Player) -> void:
 func _mesh() -> Mesh:
 	if thing != "shell":
 		return WaitingKit.model("lost/" + thing, thing)
-	var scan := SHELL.instantiate()
+	var scan := (load(SHELL) as PackedScene).instantiate()
 	var found := scan.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 	var mesh := found.mesh
 	scan.free()

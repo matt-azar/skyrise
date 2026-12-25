@@ -94,7 +94,7 @@ void fragment() {
 
 	float cover = mix(0.42, 1.0, smoothstep(lap + 0.05, lap - 0.22, u)); // Behind its neighbor's edge.
 	float open = COLOR.r * mix(cover, 1.0, lip * 0.6);
-	vec3 light = finale_light(at, n, sqrt(open), vec2(open, COLOR.g * cover), 0.35);
+	vec3 light = finale_light(at, n, sqrt(max(open, 0.0)), vec2(open, COLOR.g * cover), 0.35);
 	light *= mix(vec3(0.22, 0.13, 0.52), vec3(1.0), smoothstep(0.25, 1.0, open)); // Lapis and wine in the shade.
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 mirrored = surroundings(reflect(-view, n));

@@ -11,7 +11,7 @@ extends Node3D
 
 signal done
 
-const HAND := preload("res://art/models/finale_rock/purgatorio_hand.glb")
+const HAND := "res://art/models/finale_rock/purgatorio_hand.glb" ## Not preloaded: see "Code" in CLAUDE.md.
 const LINE := preload("res://game/props/finale/purgatorio/purgatorio_mark.gdshader")
 const GLOW := preload("res://game/props/finale/purgatorio/purgatorio_glow.gdshader")
 const SKIN := Color("#c99a7c")
@@ -58,7 +58,7 @@ func _build(count: int) -> void:
 	add_child(_hand)
 	_hand.position = DOWN
 	_hand.rotation = TILT
-	var model := HAND.instantiate()
+	var model := (load(HAND) as PackedScene).instantiate()
 	for piece: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var from := piece as MeshInstance3D
 		var id := String(from.name)
