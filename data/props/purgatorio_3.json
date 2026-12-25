@@ -1,5 +1,17 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "p82_smoke": {"script": "res://game/props/finale/purgatorio/p82_smoke.gd", "boxes": [
+    ]},
+    "p82_people": {"script": "res://game/props/finale/purgatorio/p82_people.gd", "boxes": [
+    ]},
+    "p82_view": {"script": "res://game/props/finale/purgatorio/p82_view.gd", "boxes": [
+    ]},
+    "p82_finds": {"script": "res://game/props/finale/purgatorio/p82_finds.gd", "boxes": [
+    ]},
+    "p82_release": {"script": "res://game/props/finale/purgatorio/p82_release.gd", "boxes": [
+    ]},
+    "p82_angel": {"script": "res://game/props/finale/purgatorio/p82_angel.gd", "boxes": [
+    ]}
   }
 }
