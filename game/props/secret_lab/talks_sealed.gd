@@ -1,18 +1,6 @@
 class_name LabTalksSealed
 extends Prop
-## Dr. Halasz's guess at how the interview would go, sealed before it began. It is
-## always right.
-
-const GUESSES: Dictionary[String, Dictionary] = {
-	"name": {"0": "It says its name is long.", "1": "It would rather not say its name.", "2": "It asks the Colonel's name first. He tells it.", "silent": "Asked its name, it says nothing."},
-	"arrive": {"0": "It says it came by elevator.", "1": "It says it was always here.", "2": "Asked how it came, it says, which time?", "silent": "It does not say how it came."},
-	"tray": {"apple": "From the tray it takes the apple.", "duck": "From the tray it takes the duck. Dell will be hurt.", "key": "From the tray it takes the key.", "stone": "From the tray it takes the stone. Of course.",
-		"photo": "From the tray it takes June's photograph.", "glove": "From the tray it takes the glove.", "silent": "It takes nothing from the tray."},
-	"button": {"pressed": "It presses the button.", "left": "It leaves the button alone.", "early": "It presses the button before it is asked not to."},
-	"hush": {"kept": "It manages ten seconds.", "broken": "It does not manage ten seconds."},
-	"word": {"0": "Home: light.", "1": "Home: far.", "2": "Home: which one?", "silent": "Home: it has to think."},
-	"stay": {"0": "It says it will stay.", "1": "It says it won't stay.", "2": "It says it will come back.", "silent": "Asked if it will stay, it is quiet. So am I."},
-}
+## The answers Dr. Halasz expected, worked out from the practice interviews.
 
 var opened := false
 
@@ -41,30 +29,20 @@ func restore(state: Variant) -> void:
 
 func _show() -> void:
 	_flap.rotation.x = -2.7 if opened else 0.0
-	_handle.prompt = "Read what was in the envelope" if opened else "Open the envelope"
+	_handle.prompt = "Read the expected answers" if opened else "Open the envelope"
 
 
 func _open(player: Player) -> void:
-	var interview := LabTalksInterview.of(self)
-	if interview == null or not interview.done:
-		sound("lab_talks_card", Vector3.ZERO, -8.0)
-		Captions.say(self, "It says after the interview. You can wait.", 3.0)
-		return
 	if not opened:
 		opened = true
 		sound("lab_talks_wrapper", Vector3.ZERO, -10.0, 0.8)
 		create_tween().tween_property(_flap, "rotation:x", -2.7, 0.35)
 	_show()
-	Hands.of(player).take(OfficePaper.make(sheet(interview.answers)))
-	Captions.say(self, "Dated the week before.", 2.5)
+	Hands.of(player).take(OfficePaper.make(sheet()))
 
 
-## The page, made to fit what happened.
-static func sheet(answers: Dictionary) -> Dictionary:
-	var page: Array = [{"title": "What it will do", "points": 54}, {"small": "I. Halasz, October 26, 1962. Sealed.\nTo be opened after the interview."}, {"line": true}]
-	for id: String in GUESSES:
-		var key := String(answers.get(id, "silent")) if answers.get(id) is String else str(int(answers.get(id, 0)))
-		if (GUESSES[id] as Dictionary).has(key):
-			page.append({"text": GUESSES[id][key], "points": 34})
-	page.append_array([{"gap": 8}, {"hand": "Then it opens this, to see.", "points": 50}])
-	return {"name": "Halasz's guess", "style": "typed", "size": [0.21, 0.27], "pages": [page]}
+static func sheet() -> Dictionary:
+	return {"name": "expected answers", "style": "typed", "size": [0.21, 0.27], "pages": [[
+		{"title": "EXPECTED ANSWERS", "points": 46}, {"small": "Interview 1. From twelve practice interviews.\nI. Halasz, November 13, 1962."}, {"line": true},
+		{"text": "Comfortable: yes, 9 of 12.\nAlone: yes, 12 of 12.\nArrived by elevator: 11 of 12.\nObject recognized: the apple, 7 of 12.\nPressed the button: 8 of 12.\nKept silent for ten seconds: 5 of 12.\nExpects to come back: yes, 12 of 12.", "points": 34}, {"gap": 10},
+		{"text": "Average time to answer: 2.1 seconds.", "points": 34}]]}

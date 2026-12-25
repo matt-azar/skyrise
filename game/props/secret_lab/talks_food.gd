@@ -4,21 +4,21 @@ extends Held
 ## goes on the tray. What it came in can be washed up.
 
 const FOODS: Dictionary[String, Dictionary] = {
-	"coffee": {"name": "Coffee", "bites": 4, "drink": true, "dish": "mug", "taste": "Hot, black, and stronger than it needs to be."},
-	"soup": {"name": "Tomato soup", "bites": 4, "drink": true, "dish": "bowl", "taste": "Tomato. There's something else in it, and it's kindness, or celery."},
-	"water": {"name": "Glass of water", "bites": 3, "drink": true, "dish": "glass", "taste": "Cold."},
-	"milk": {"name": "Milk", "bites": 3, "drink": true, "dish": "bottle", "taste": "Tuesday's. It hardly shows."},
-	"jelly": {"name": "Lime gelatin", "bites": 3, "dish": "cup", "taste": "It moves a little before you do."},
-	"cherry": {"name": "Cherry pie", "bites": 4, "dish": "plate", "taste": "Cherry. He pitted every one by hand. He missed none."},
-	"apple": {"name": "Apple pie", "bites": 4, "dish": "plate", "taste": "Apple, and cinnamon, and somebody who was hoping you'd like it."},
-	"lemon": {"name": "Lemon pie", "bites": 4, "dish": "plate", "taste": "Sharp, then soft. The top is like eating a cloud."},
-	"toast": {"name": "Toast", "bites": 3, "taste": "Toast."},
-	"sandwich": {"name": "Grilled cheese", "bites": 4, "dish": "plate", "taste": "Crisp outside and slow in the middle."},
-	"moon": {"name": "Moon Mallow", "bites": 3, "wrap": "w_moon", "taste": "Marshmallow, mostly. The rest is air from 1962."},
-	"choc": {"name": "Choc-O-Yes", "bites": 4, "wrap": "w_choc", "taste": "Yes."},
-	"nut": {"name": "Peanuts", "bites": 3, "wrap": "w_nut", "taste": "Salt with nuts on."},
-	"mint": {"name": "Strong mints", "bites": 4, "wrap": "w_mint", "taste": "Your ears feel cold."},
-	"gum": {"name": "Gum", "bites": 1, "wrap": "w_gum", "taste": "Pink. It lasts about as long as you'd think."},
+	"coffee": {"name": "Coffee", "bites": 4, "drink": true, "dish": "mug", "taste": "The coffee is hot and strong."},
+	"soup": {"name": "Tomato soup", "bites": 4, "drink": true, "dish": "bowl", "taste": "Tomato soup with a little celery."},
+	"water": {"name": "Glass of water", "bites": 3, "drink": true, "dish": "glass", "taste": "Cold tap water."},
+	"milk": {"name": "Milk", "bites": 3, "drink": true, "dish": "bottle", "taste": "Cold milk."},
+	"jelly": {"name": "Lime gelatin", "bites": 3, "dish": "cup", "taste": "Lime gelatin."},
+	"cherry": {"name": "Cherry pie", "bites": 4, "dish": "plate", "taste": "Cherry pie. The cherries are tart."},
+	"apple": {"name": "Apple pie", "bites": 4, "dish": "plate", "taste": "Apple pie with cinnamon."},
+	"lemon": {"name": "Lemon pie", "bites": 4, "dish": "plate", "taste": "Lemon pie with meringue on top."},
+	"toast": {"name": "Toast", "bites": 3, "taste": "Plain toast."},
+	"sandwich": {"name": "Grilled cheese", "bites": 4, "dish": "plate", "taste": "The bread is crisp and the cheese has melted."},
+	"moon": {"name": "Moon Mallow", "bites": 3, "wrap": "w_moon", "taste": "Marshmallow with a thin sugar coat."},
+	"choc": {"name": "Cocoa bar", "bites": 4, "wrap": "w_choc", "taste": "Milk chocolate."},
+	"nut": {"name": "Peanuts", "bites": 3, "wrap": "w_nut", "taste": "Salted peanuts."},
+	"mint": {"name": "Peppermints", "bites": 4, "wrap": "w_mint", "taste": "Strong peppermint."},
+	"gum": {"name": "Gum", "bites": 1, "wrap": "w_gum", "taste": "Sweet pink bubble gum."},
 }
 const TOASTED: Array[Color] = [Color("e9d7b0"), Color("c98f4a"), Color("6b3a1c"), Color("231710")]
 
@@ -74,9 +74,9 @@ func bite(player: Player) -> void:
 func _taste() -> String:
 	var brown: float = data.brown
 	if kind == "toast":
-		return "Bread, still." if brown < 0.5 else ("Toast. Exactly toast." if brown < 1.6 else "Charcoal, with a memory of toast.")
+		return "The bread is barely toasted." if brown < 0.5 else ("The toast is golden and crisp." if brown < 1.6 else "The toast is burned.")
 	if kind == "sandwich":
-		return "The cheese never found out." if brown < 0.5 else (FOODS[kind].taste if brown < 1.7 else "Black at the edges. You've earned it.")
+		return "The cheese has not melted." if brown < 0.5 else (FOODS[kind].taste if brown < 1.7 else "The bread is burned at the edges.")
 	return FOODS[kind].taste
 
 

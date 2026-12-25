@@ -48,11 +48,11 @@ func _ready() -> void:
 	handle("Feel in the coin return", Vector3(0.11, 0.11, 0.07), Vector3(0.31, 0.5, FRONT + 0.03), func(_player: Player) -> void:
 		sound("lab_talks_stopwatch", Vector3(0.31, 0.5, FRONT), -12.0, 0.6)
 		if nickels + credit > 0:
-			Captions.say(self, "Empty. You have a nickel already.", 2.0)
+			Captions.say(self, "The coin return is empty.", 2.0)
 			return
 		nickels += 1
 		sound("lab_talks_coin", Vector3(0.31, 0.5, FRONT), -8.0)
-		Captions.say(self, "A nickel. It's warm.", 2.0)
+		Captions.say(self, "You take a nickel from the coin return.", 2.0)
 		_show())
 	_show()
 
@@ -71,11 +71,11 @@ func restore(state: Variant) -> void:
 
 func insert() -> void:
 	if credit > 0:
-		Captions.say(self, "It has your nickel. Pull something.", 2.0)
+		Captions.say(self, "There is already a nickel in the machine. Pull a knob.", 2.0)
 		return
 	if nickels == 0:
 		sound("lab_talks_stopwatch", Vector3(0.31, 0.75, FRONT), -10.0, 0.7)
-		Captions.say(self, "No nickels. Someone always leaves one in the return.", 2.5)
+		Captions.say(self, "You have no nickels. There may be one in the coin return.", 2.5)
 		return
 	nickels -= 1
 	credit = 1
@@ -93,10 +93,10 @@ func pull(which: int) -> void:
 	tug.tween_property(_knobs[which], "position:z", FRONT + 0.004, 0.15)
 	if free:
 		sound("lab_talks_thing_down", _knobs[which].position, -6.0, 0.7)
-		Captions.say(self, "It won't come without a nickel.", 1.8)
+		Captions.say(self, "Put in a nickel first.", 1.8)
 		return
 	if not fallen.is_empty():
-		Captions.say(self, "There's something in the hatch already.", 2.0)
+		Captions.say(self, "Take the last item out of the hatch first.", 2.0)
 		return
 	_busy = true
 	credit = 0

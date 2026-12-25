@@ -17,7 +17,6 @@ var _levers: Array[Node3D] = []
 var _lights: Array[MeshInstance3D] = []
 var _handles: Array[Interactable] = []
 var _room: AudioStreamPlayer3D
-var _wait := 8.0
 var _phones: Node3D
 var _phones_handle: Interactable
 var _hand: Node3D
@@ -97,9 +96,6 @@ func _flip(_player: Player, which: int) -> void:
 				pendant.switch(not pendant.lit)
 		1:
 			hears = not hears
-			_wait = 7.0
-			if hears:
-				Captions.say(self, "(The other room. A clock, and somebody not saying anything.)", 3.0)
 		2:
 			glow = not glow
 	_show()
@@ -108,7 +104,7 @@ func _flip(_player: Player, which: int) -> void:
 func _show() -> void:
 	var pendant := _pendant()
 	var states: Array[bool] = [pendant != null and pendant.lit, hears, glow]
-	var prompts: Array[Array] = [["Light the lamp in there", "Put out the lamp in there"], ["Listen to the other room", "Stop listening"], ["Light the desk lamp", "Put out the desk lamp"]]
+	var prompts: Array[Array] = [["Turn on the interview lamp", "Turn off the interview lamp"], ["Turn on the room speaker", "Turn off the room speaker"], ["Turn on the desk lamp", "Turn off the desk lamp"]]
 	for i: int in 3:
 		_levers[i].rotation.x = -0.4 if states[i] else 0.4
 		_lights[i].mesh.surface_set_material(0, Blocks.material("#ffb347 g2" if states[i] else "#4a3412 r0.3"))
@@ -162,7 +158,7 @@ func _make_watch() -> void:
 			_seconds = 0.0
 		else:
 			times += 1
-			Captions.say(self, "%.1f seconds. %s" % [_seconds, "Nobody spoke." if _seconds > 9.95 else "Not quite ten."], 3.0)
+			Captions.say(self, "%.1f seconds." % _seconds, 3.0)
 		_watch.prompt = "Stop the stopwatch" if _running else "Start the stopwatch")
 
 
@@ -181,13 +177,12 @@ func _make_ashtray() -> void:
 	_pipe = pivot(at + Vector3(0.045, 0.026, 0))
 	part(LabTalksKit.join([[LabTalksKit.lathe([[0, -0.012], [0.013, -0.008], [0.016, 0.004], [0.015, 0.024], [0.01, 0.024], [0.009, 0.006], [0, 0.004]], "walnut", 14), Vector3(-0.03, 0.004, 0)],
 		[LabTalksKit.tube([Vector3(-0.02, 0.0, 0), Vector3(0.02, 0.006, 0), Vector3(0.07, 0.016, 0)], 0.0045, LabTalksKit.BAKELITE, 8), Transform3D.IDENTITY]]), Vector3.ZERO, _pipe)
-	handle("Knock out the pipe", Vector3(0.2, 0.1, 0.15), at + Vector3(0.02, 0.04, 0), func(_player: Player) -> void:
+	handle("Tap the pipe", Vector3(0.2, 0.1, 0.15), at + Vector3(0.02, 0.04, 0), func(_player: Player) -> void:
 		var tap := create_tween()
 		for i: int in 3:
 			tap.tween_property(_pipe, "rotation:z", 0.35, 0.08)
 			tap.tween_property(_pipe, "rotation:z", 0.0, 0.07)
-			tap.tween_callback(func() -> void: sound("lab_talks_ash", at, -10.0, randf_range(0.95, 1.05)))
-		Captions.say(self, "Still warm.", 1.6))
+			tap.tween_callback(func() -> void: sound("lab_talks_ash", at, -10.0, randf_range(0.95, 1.05))))
 
 
 func _process(delta: float) -> void:
@@ -207,8 +202,3 @@ func _process(delta: float) -> void:
 			_room.play()
 		else:
 			_room.stop()
-	if near:
-		_wait -= delta
-		if _wait <= 0.0: # Nobody is in there. The chair creaks all the same.
-			_wait = randf_range(9.0, 21.0)
-			sound("lab_talks_creak", _room.position, -14.0, randf_range(0.9, 1.1))

@@ -74,8 +74,6 @@ func _take(player: Player, pie: String) -> void:
 	sound("lab_talks_plate", Vector3(0, 0.2, 0.1), -8.0)
 	LabTalksFood.serve(player, LabTalksFood.new(pie))
 	_show()
-	if KINDS.all(func(one: String) -> bool: return int(left[one]) == 0): # He was ready for this.
-		Captions.say(self, "All gone. There's a note under the last tin: \"Good.\"", 4.0)
 
 
 func _show() -> void:

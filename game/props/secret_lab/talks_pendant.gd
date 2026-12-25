@@ -46,13 +46,10 @@ func switch(now: bool) -> void:
 	pull.tween_property(_cord, "position:y", 0.04, 0.06)
 	pull.tween_property(_cord, "position:y", 0.06, 0.12)
 	_show()
-	var interview := LabTalksInterview.of(self)
-	if interview != null:
-		interview.lamp_changed(lit)
 
 
 func _show() -> void:
 	_light.visible = lit
 	_glow.mesh.surface_set_material(0, Blocks.material("#fff0d0 g3" if lit else "#d8d2c0 r0.3"))
-	_pull.prompt = "Put out the lamp" if lit else "Light the lamp"
+	_pull.prompt = "Turn off the lamp" if lit else "Turn on the lamp"
 	changed.emit(lit)

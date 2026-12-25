@@ -3,7 +3,7 @@ extends Prop
 ## "griddle", "toaster", "trays", "sink" or "bell".
 
 const GOLD := 7.0 # Seconds for one side of a sandwich or a slice of toast.
-const SHADES: Array[Array] = [["pale", 0.7], ["gold", 1.0], ["brown", 1.7], ["Sergeant's own", 2.8]]
+const SHADES: Array[Array] = [["light", 0.7], ["medium", 1.0], ["dark", 1.7], ["very dark", 2.8]]
 
 @export var machine := "urn"
 
@@ -111,8 +111,6 @@ func _pour(player: Player) -> void:
 	cups += 1
 	_busy = false
 	LabTalksFood.serve(player, LabTalksFood.new("coffee"))
-	if cups % 6 == 0:
-		Captions.say(self, "The glass on the side hasn't gone down.", 3.0)
 	_show()
 
 
@@ -307,7 +305,7 @@ func _use_slots(player: Player) -> void:
 func _push() -> void:
 	sound("lab_talks_toast_down", Vector3(0, 0.12, 0), -5.0)
 	if slices.is_empty():
-		Captions.say(self, "It won't stay down. There's nothing to stay down for.", 2.5)
+		Captions.say(self, "There is no bread in the toaster.", 2.5)
 		create_tween().tween_property(_parts[1], "position:y", 0.14, 0.15).from(0.09)
 		return
 	down = true
@@ -347,7 +345,7 @@ func _show_toaster() -> void:
 	_glow.visible = down
 	_handles[0].enabled = not down
 	_handles[0].prompt = "Take the toast" if not slices.is_empty() and float(slices[0]) > 0.1 else ("Put in some bread" if slices.size() < 2 else "Take the bread out")
-	_handles[1].prompt = "Pop it up" if down else "Push down the lever"
+	_handles[1].prompt = "Lift the lever" if down else "Push down the lever"
 	_handles[2].prompt = "Turn the dial"
 
 
@@ -402,8 +400,6 @@ func _use_sink(player: Player) -> void:
 		sound("lab_talks_plate", Vector3(0, 0.05, 0), -8.0)
 		await get_tree().create_timer(1.8, false).timeout
 		_run(false)
-		if washed == 0:
-			Captions.say(self, "Clean. The Sergeant would be moved.", 2.5)
 		washed += many
 	elif hands.item != null and hands.item.data.has("water"):
 		hands.item.data["water"] = 1.0
@@ -460,13 +456,13 @@ func _physics_process(_delta: float) -> void:
 		_handles[0].prompt = "Turn off the tap" if running else "Turn on the tap"
 
 
-# --- The bell, and Sgt. Dell
+# --- The bell
 
 func _make_bell() -> void:
 	part(LabTalksKit.join([[LabTalksKit.lathe([[0, 0], [0.042, 0], [0.042, 0.008], [0.036, 0.012], [0, 0.012]], LabTalksKit.DARK, 20), Vector3.ZERO],
 		[LabTalksKit.lathe([[0.037, 0.014], [0.034, 0.03], [0.02, 0.044], [0, 0.048]], "chrome", 22), Vector3.ZERO]]), Vector3.ZERO)
 	_parts.append(part(LabTalksKit.pipe(0.012, 0.014, "chrome", 10), Vector3(0, 0.054, 0)))
-	_handles.append(handle("Ring for the Sergeant", Vector3(0.13, 0.11, 0.13), Vector3(0, 0.04, 0), func(_player: Player) -> void:
+	_handles.append(handle("Ring the bell", Vector3(0.13, 0.11, 0.13), Vector3(0, 0.04, 0), func(_player: Player) -> void:
 		sound("lab_talks_bell", Vector3(0, 0.04, 0), -6.0)
 		create_tween().tween_property(_parts[0], "position:y", 0.054, 0.12).from(0.048)
 		if _voice.is_speaking() or _busy:
@@ -475,8 +471,8 @@ func _make_bell() -> void:
 		await get_tree().create_timer(1.1, false).timeout
 		_busy = false
 		rings += 1
-		_voice.speak("lab_talks/d_bell_%d" % (1 + (rings - 1) % 4))))
-	# He left his answers in the loudspeaker over the counter.
+		_voice.speak("lab_talks/d_bell_%d" % (1 + (rings - 1) % 3))))
+	# The bell plays the canteen's recorded instructions over the loudspeaker.
 	var horn := Vector3(0, 1.32, -0.485) # On the wall behind the counter.
 	part(LabTalksKit.join([[LabTalksKit.soft(Vector3(0.24, 0.24, 0.1), 0.012, LabTalksKit.IVORY), horn], [LabTalksKit.pipe(0.17, 0.004, "#35322b r0.95", 22), LabTalksKit.at(horn.x, horn.y, horn.z + 0.051, Vector3(PI / 2.0, 0, 0))],
 		[LabTalksKit.box(Vector3(0.17, 0.004, 0.005), LabTalksKit.ALUMINUM), horn + Vector3(0, 0.03, 0.054)], [LabTalksKit.box(Vector3(0.17, 0.004, 0.005), LabTalksKit.ALUMINUM), horn + Vector3(0, 0, 0.054)], [LabTalksKit.box(Vector3(0.17, 0.004, 0.005), LabTalksKit.ALUMINUM), horn + Vector3(0, -0.03, 0.054)]]), Vector3.ZERO)

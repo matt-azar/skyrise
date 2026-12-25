@@ -80,16 +80,10 @@ func _draw(down: float) -> void:
 	_pull.prompt = "Raise the blind" if is_down else "Pull down the blind"
 
 
-## Somebody knocks from one side, 1 for the interview room. Now and then, after a
-## while, somebody knocks back.
+## Knocks from one side, 1 for the interview room.
 func knock(side: float) -> void:
 	_knocks += 1
 	sound("lab_talks_knock", MIDDLE + Vector3(0, 0, side * 0.1), -4.0)
-	if _knocks % 3 != 2:
-		return
-	await get_tree().create_timer(2.6, false).timeout
-	sound("lab_talks_knock", MIDDLE + Vector3(0.6, 0.1, -side * 0.4), -9.0, 0.9)
-	Captions.say(self, "(Somebody knocks back.)", 2.5)
 
 
 func _tint(alpha: float) -> StandardMaterial3D:

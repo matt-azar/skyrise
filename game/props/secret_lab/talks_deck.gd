@@ -1,7 +1,7 @@
 class_name LabTalksDeck
 extends Prop
 ## The reel-to-reel on the interview table. It has the staff's questions on one reel
-## and room for the answers on the other. Stopping it is not what anyone expected.
+## and room for the answers on the other.
 
 signal stopped_by_hand
 signal started_by_hand

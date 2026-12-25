@@ -1,4 +1,4 @@
-"""The interview room, the observation room behind its glass, and Sgt. Dell's canteen."""
+"""The interview room, the observation room behind its glass, and the canteen."""
 from lab_kit import *
 
 S = "secret_lab/talks_"
@@ -46,7 +46,7 @@ def interview_table():
              b(1.86, 0.07, 0.78, 0, 0.642, 0, SAND, r=0.004), *legs(1.8, 0.72, 0.645, STEEL, 0.045), hit(1.86, 0.6, 0.74, 0, 0.05, 0)]
     for z in (-0.36, 0.36):
         parts.append(b(1.8, 0.02, 0.02, 0, 0.16, z, STEEL))
-    # A drawer that was locked and labeled NOTHING, and is.
+    # A drawer.
     parts += [b(0.34, 0.055, 0.012, 0, 0.648, 0.392, "#a8946f r0.45", r=0.003), cyl(0.014, 0.012, 0, 0.67, 0.404, "chrome", turn=[90, 0, 0])]
     # The visitor's chair faces the glass. The colonel's faces the visitor.
     visitor = side_chair("#6f4a3a r0.55", 0.95, 180)
@@ -128,7 +128,7 @@ def swivel():
 
 
 def tape_rack():
-    return prop([s(1.06, 0.02, 0.16, 0, 0, 0, "walnut", r=0.004), b(1.06, 0.2, 0.012, 0, 0.01, -0.074, "walnut"), b(1.06, 0.03, 0.01, 0, 0.012, 0.072, "walnut"), *[b(0.008, 0.12, 0.14, x, 0.01, 0, "walnut") for x in (-0.526, -0.3, -0.1, 0.1, 0.3, 0.526)]], script=S + "tapes")
+    return prop([s(0.86, 0.02, 0.16, 0, 0, 0, "walnut", r=0.004), b(0.86, 0.2, 0.012, 0, 0.01, -0.074, "walnut"), b(0.86, 0.03, 0.01, 0, 0.012, 0.072, "walnut"), *[b(0.008, 0.12, 0.14, x, 0.01, 0, "walnut") for x in (-0.426, -0.2, 0, 0.2, 0.426)]], script=S + "tapes")
 
 
 def cabinets():
@@ -210,7 +210,7 @@ def snackery():
 
 def cork():
     return prop([b(1.2, 0.74, 0.02, 0, -0.37, 0, "school_cork"), *[b(1.26, 0.03, 0.035, 0, y, 0.006, "walnut", r=0.006) for y in (-0.4, 0.37)], *[b(0.03, 0.74, 0.035, x, -0.37, 0.006, "walnut", r=0.006) for x in (-0.615, 0.615)],
-                 *[sph(0.014, 0.014, 0.014, x, y, 0.026, c, 8) for x, y, c in ((-0.42, 0.245, "#a03028 r0.3"), (-0.13, 0.275, "#c8902c r0.3"), (0.13, 0.215, "#a03028 r0.3"), (0.42, 0.275, "#3f5468 r0.3"))]])
+                 *[sph(0.014, 0.014, 0.014, x, y, 0.026, c, 8) for x, y, c in ((-0.42, 0.245, "#a03028 r0.3"), (0.13, 0.215, "#a03028 r0.3"), (0.42, 0.275, "#3f5468 r0.3"))]])
 
 
 def panels(w, h):
@@ -309,13 +309,12 @@ def place():
     for id, x, z, yaw in (("north", 8.5, 3.11, 0), ("south", 8.5, 4.89, 180), ("west", 7.86, 4.0, 90)):
         put("chair_" + id, "+chair", x, z, yaw)
     put("cork", "+cork", 8.888, 4.0, -90, 1.55)
-    for id, dz, y in (("hours", -0.42, 1.715), ("glove", -0.13, 1.77), ("roster", 0.13, 1.67), ("chess", 0.42, 1.78)):
+    for id, dz, y in (("hours", -0.42, 1.715), ("roster", 0.13, 1.67), ("chess", 0.42, 1.78)):
         paper("board_" + id, 8.873, y, 4.0 + dz, -90, id, lying=False)
     put("chess", "+chess", 8.02, 7.195, 180, 1.6)
     put("bin", "waste_bin", 8.7, 6.95)
     put("cards", "+cards", 5.06, 6.72, 90)
     put("chair_cards", "+chair", 5.64, 6.72, -90)
-    paper("poker", 5.24, 0.7355, 6.42, 60, "poker")
     lights = [desk_glow("talks_booth_glow", 0.2, 9.7, 1.25, 0.35, 2.2, "#ff9a78"), desk_glow("talks_counter_glow", 5.0, 3.2, 1.45, 0.4, 2.4)]
     return {"props": props, "lights": lights}
 

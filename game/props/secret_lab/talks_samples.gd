@@ -1,13 +1,13 @@
 extends Prop
-## Sgt. Dell's tray for a guest whose tastes are not known: ten dishes, labeled by guess.
-## He marks what was tried, and has a sheet that adds it up.
+## Ten small taste samples on a tray. Each is marked when it is tried, and a sheet adds
+## the marks up.
 
 const DISHES: Array[Array] = [
-	["s_salt", "salty", "A pretzel. It's salty. He's sure of that one."], ["s_sour", "sour", "A pickle slice. Everything in your face goes to one side."],
-	["s_warm", "warm", "It doesn't taste of anything. It's just warm. You feel better."], ["s_horse", "what a horse likes", "Oats, and a lump of sugar. You see the horse's point."],
-	["s_penny", "pennies", "You lick one. 1947. You put it back clean."], ["s_rain", "rain", "It tastes like a street in June, with nobody on it."],
-	["s_red", "red", "It's exactly the flavor of red."], ["s_button", "a button", "Four holes. It clicks on your teeth."],
-	["s_light", "light", "The dish is empty, but it's under the lamp. You hold it up. Bright."], ["s_pie", "small pie", "Pie. He couldn't help it."]]
+	["s_salt", "pretzel", "A pretzel. It is salty."], ["s_sour", "pickle", "A slice of dill pickle. It is sour."],
+	["s_warm", "warm roll", "A small roll, kept warm."], ["s_horse", "oats", "Raw oats and a lump of sugar."],
+	["s_penny", "copper", "Three clean cents. They taste of copper."], ["s_rain", "rainwater", "Rainwater."],
+	["s_red", "red gelatin", "Plain gelatin with red dye. It has no other flavor."], ["s_button", "button", "A shirt button. It has no taste."],
+	["s_light", "wafer", "A thin rice wafer."], ["s_pie", "pie", "A small piece of cherry pie."]]
 const PITCH := Vector2(0.125, 0.15)
 
 ## How often each dish was tried.
@@ -38,9 +38,9 @@ func _ready() -> void:
 	parts.append([LabTalksKit.box(Vector3(0.14, 0.17, 0.002), "#e6dfc9 r0.9"), Transform3D(Basis(Vector3.RIGHT, -0.3), Vector3(0.17, 0.109, -0.2))])
 	parts.append([LabTalksKit.soft(Vector3(0.07, 0.022, 0.014), 0.004, "chrome"), Transform3D(Basis(Vector3.RIGHT, -0.3), Vector3(0.17, 0.2, -0.226))])
 	part(LabTalksKit.join(parts), Vector3.ZERO)
-	var scrawl := words("GUEST LIKES", 0.02, Vector3(0.17, 0.158, -0.211), Color("28365e"), "hand")
+	var scrawl := words("SAMPLES TAKEN", 0.016, Vector3(0.17, 0.158, -0.211), Color("28365e"), "hand")
 	scrawl.rotation.x = -0.3
-	handle("Read Dell's sheet", Vector3(0.18, 0.2, 0.06), Vector3(0.17, 0.12, -0.19), func(player: Player) -> void:
+	handle("Read the sample sheet", Vector3(0.18, 0.2, 0.06), Vector3(0.17, 0.12, -0.19), func(player: Player) -> void:
 		sound("page", Vector3(0.17, 0.12, -0.2), -10.0)
 		Hands.of(player).take(OfficePaper.make(sheet())))
 	_show()
@@ -77,7 +77,7 @@ func _morsel(i: int) -> ArrayMesh:
 			return LabTalksKit.join([[LabTalksKit.lathe([[0, 0], [0.015, 0], [0.016, 0.003], [0.012, 0.004], [0.011, 0.0028], [0, 0.0028]], "#2f4a6a r0.25", 18), LabTalksKit.at(0, 0.001, 0)], [LabTalksKit.box(Vector3(0.003, 0.0004, 0.003), "#121820 r0.9"), Vector3(0.003, 0.004, 0.003)], [LabTalksKit.box(Vector3(0.003, 0.0004, 0.003), "#121820 r0.9"), Vector3(-0.003, 0.004, -0.003)],
 				[LabTalksKit.box(Vector3(0.003, 0.0004, 0.003), "#121820 r0.9"), Vector3(-0.003, 0.004, 0.003)], [LabTalksKit.box(Vector3(0.003, 0.0004, 0.003), "#121820 r0.9"), Vector3(0.003, 0.004, -0.003)]])
 		8:
-			return LabTalksKit.join([[LabTalksKit.pipe(0.04, 0.0006, "#fff4d0 g0.7", 16), Vector3(0, 0.0005, 0)]])
+			return LabTalksKit.join([[LabTalksKit.pipe(0.034, 0.002, "#f2ead4 r0.9", 16), Vector3(0, 0.0005, 0)]])
 	var pie := LabTalksFood.wedge("cherry")
 	return LabTalksKit.join([[pie, Transform3D(Basis.from_scale(Vector3.ONE * 0.38), Vector3(0, 0.001, 0))]])
 
@@ -95,7 +95,7 @@ func restore(state: Variant) -> void:
 func _taste(player: Player, i: int) -> void:
 	tried[i] = int(tried[i]) + 1
 	Sounds.play(player.camera, ["bite", "bite", "slurp", "bite", "lab_talks_stopwatch", "slurp", "bite", "lab_talks_stopwatch", "lab_talks_cup", "bite"][i], Vector3(0, -0.1, -0.3), -10.0, randf_range(0.95, 1.1))
-	Captions.say(self, DISHES[i][2] if tried[i] == 1 else ["Again.", "You've had a lot of this now.", "He'll have to make more."][mini(int(tried[i]) - 2, 2)], 3.2)
+	Captions.say(self, DISHES[i][2], 3.2)
 	var dip := create_tween()
 	dip.tween_property(_food[i], "scale", Vector3.ONE * 0.6, 0.15)
 	dip.tween_property(_food[i], "scale", Vector3.ONE, 1.2)
@@ -108,20 +108,15 @@ func _show() -> void:
 		_ticks[i].visible = int(tried[i]) > 0
 
 
-## What he makes of it.
+## The tally, most taken first.
 func sheet() -> Dictionary:
 	var order: Array[int] = []
 	for i: int in tried.size():
 		order.append(i)
 	order.sort_custom(func(a: int, b: int) -> bool: return int(tried[a]) > int(tried[b]) or (tried[a] == tried[b] and a < b))
-	var page: Array = [{"title": "GUEST LIKES", "points": 50}, {"small": "Sgt. Dell. Filled in as we go."}, {"line": true}]
+	var page: Array = [{"title": "SAMPLES TAKEN", "points": 50}, {"small": "One mark for each time a sample is taken."}, {"line": true}]
 	var many := tried.filter(func(times: Variant) -> bool: return int(times) > 0).size()
 	for i: int in order:
 		page.append({"text": "%s %s" % [String(DISHES[i][1]).capitalize().rpad(22, "."), "|".repeat(mini(int(tried[i]), 12)) if int(tried[i]) > 0 else "-"], "points": 30})
-	var say := "Hasn't tried any. Maybe it ate before it came."
-	if many == tried.size():
-		say = "Tried them ALL. Best customer I ever had. More %s." % DISHES[order[0]][1]
-	elif many > 0:
-		say = "Order more %s. Don't stare." % DISHES[order[0]][1]
-	page.append_array([{"line": true}, {"hand": say, "points": 46}])
-	return {"name": "Dell's sheet", "style": "typed", "size": [0.18, 0.24], "pages": [page]}
+	page.append_array([{"line": true}, {"small": "Samples tried: %d of %d." % [many, tried.size()]}])
+	return {"name": "sample sheet", "style": "typed", "size": [0.18, 0.24], "pages": [page]}

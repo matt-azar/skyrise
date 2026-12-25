@@ -1,7 +1,7 @@
 class_name LabTalksCards
 extends Prop
 ## The staff's card table. They left in the middle of a game of draw poker, played for
-## matches, and dealt the visitor in. Keep what you like, draw the rest, and turn over
+## matches. Keep what you like, draw the rest, and turn over
 ## what the others had. The deal goes on when the player does.
 
 const TOP := 0.735
@@ -58,7 +58,7 @@ func _ready() -> void:
 	for i: int in 3:
 		var label := words(WHO[i + 1], 0.026, _seat_place(i + 1) + Vector3(0, 0.0012, 0) + _seat_turn(i + 1) * Vector3(0, 0, 0.066), Color("e8dfc6"), "hand")
 		label.basis = _seat_turn(i + 1) * Basis(Vector3.RIGHT, -PI / 2.0)
-	var yours := words("(you)", 0.026, Vector3(-0.235, TOP + 0.0012, 0.27), Color("e8dfc6"), "hand")
+	var yours := words("Vail", 0.026, Vector3(-0.235, TOP + 0.0012, 0.27), Color("e8dfc6"), "hand")
 	yours.rotation.x = -PI / 2.0
 	_station = station("Pick up your hand", "", Vector3(0.6, 0.12, 0.6), Vector3(0, TOP + 0.06, 0), Vector3(0, TOP + 0.52, 0.42), Vector3(0, TOP, 0.03))
 	_station.pressed.connect(_on_pressed)
@@ -176,10 +176,10 @@ func draw_cards() -> void:
 	var having := RANKS[int(worth(hands[best])[0])]
 	if best == 0:
 		sound("lab_talks_matches", Vector3(0.1, TOP, 0.1), -6.0)
-		Captions.say(self, "You have %s. Three matches, and nobody to be sorry for." % having, 4.0)
+		Captions.say(self, "You have %s. You win three matches." % having, 4.0)
 		fact("lab_talks.poker")
 	else:
-		Captions.say(self, "%s had %s. %s" % [WHO[best], having, "You push a match over." if matches > 0 else "Your last match. Somebody has left you ten more."], 4.0)
+		Captions.say(self, "%s has %s and wins. %s" % [WHO[best], having, "You lose one match." if matches > 0 else "You take ten more matches from the box."], 4.0)
 		if matches == 0:
 			matches = 10
 	_show()

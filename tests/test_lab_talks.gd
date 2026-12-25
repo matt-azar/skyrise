@@ -99,18 +99,19 @@ func test_whole_interview() -> void:
 	await physics_frames(10)
 	await move_head(true)
 	equal(interview.answers.get("comfortable"), 0, "a nod is a yes")
-	await asked(interview, "name")
-	await number(1)
-	equal(interview.answers.get("name"), 1, "a number key answers")
 	await asked(interview, "alone")
 	await physics_frames(10)
 	await move_head(false)
 	equal(interview.answers.get("alone"), 1, "shaking the head is a no")
+	check(not interview.answers.has("height"), "nobody comfortable is asked about the seat")
+	await asked(interview, "party")
+	await number(1)
+	equal(interview.answers.get("party"), 1, "a number key answers")
 	await asked(interview, "arrive")
 	await wait_until(func() -> bool: return interview.answers.has("arrive"), 20.0, "silence to count as an answer")
 	equal(interview.answers.get("arrive"), "silent", "saying nothing")
 	# Leaving in the middle, and coming back to the same question.
-	await asked(interview, "notes")
+	await asked(interview, "floors")
 	await get_up()
 	await wait_until(func() -> bool: return interview.phase == LabTalksInterview.AWAY, 3.0, "the voice to stop")
 	check(not deck.running, "the tape stops when the visitor gets up")
@@ -118,18 +119,18 @@ func test_whole_interview() -> void:
 	interview.restore({})
 	equal(interview.step, -1, "nothing on the tape")
 	interview.restore(saved)
-	equal(interview.question().id, "notes", "the place after loading")
+	equal(interview.question().id, "floors", "the place after loading")
 	await sit(interview)
-	if not await asked(interview, "notes"):
+	if not await asked(interview, "floors"):
 		return
 	await number(0)
-	await asked(interview, "chairs")
+	await asked(interview, "chair")
+	await number(1)
+	await asked(interview, "clock")
 	await number(2)
 	await asked(interview, "tray")
-	await use_on(interview, "Touch the warm stone")
+	await use_on(interview, "Touch the stone")
 	equal(interview.answers.get("tray"), "stone", "touching an object")
-	await asked(interview, "word")
-	await number(0)
 	await asked(interview, "button")
 	await use_on(interview, "Press the button")
 	equal(interview.answers.get("button"), "pressed", "pressing the button")
@@ -140,13 +141,13 @@ func test_whole_interview() -> void:
 	await asked(interview, "hush")
 	await wait_until(func() -> bool: return interview.answers.has("hush"), 14.0, "ten seconds of silence")
 	equal(interview.answers.get("hush"), "kept", "saying nothing when asked to")
-	for id: String in ["sum", "lie", "pie", "afraid", "ask", "stay"]:
+	for id: String in ["eaten", "return"]:
 		await asked(interview, id)
 		await number(1)
 	await wait_until(func() -> bool: return interview.done, 60.0, "the end")
 	check(Facts.has("device_used:lab_talks.interview"), "the interview is remembered")
 	check(lab().has_stamp("interview"), "the card is stamped")
-	equal(interview.answers.size(), interview.questions().size(), "every question has an answer")
+	equal(interview.answers.size(), 13, "twelve questions and one that follows")
 	await get_up()
 
 
@@ -176,13 +177,11 @@ func test_things_on_the_table() -> void:
 	await use_on(glass, "Knock on the glass")
 
 
-func test_other_chairs_are_noticed() -> void:
-	var interview := await enter("TalksTable") as LabTalksInterview
-	interview.restore({})
+func test_other_chairs() -> void:
 	var chair := await enter("TalksChairC")
 	await stand(chair, Vector3(0, 0, 0.75))
 	await use(chair.get_node(^"Seat1") as Seat, "the stool")
-	await wait_until(func() -> bool: return interview.sat.has("C"), 3.0, "the stool to be noticed")
+	await wait_until(func() -> bool: return (chair.get_node(^"Seat1") as Seat).sitter == game.player, 3.0, "sitting on the stool")
 	await get_up()
 
 
@@ -190,7 +189,7 @@ func test_observers_hear_it_again() -> void:
 	var recorder := await enter("TalksRecorder") as LabTalksRecorder
 	var typist := await enter("TalksTypist") as LabTalksTypist
 	var interview := await enter("TalksTable") as LabTalksInterview
-	interview.restore({"record": [["t_comfortable"], ["", "(Nods.)"], ["t_end_off"]], "answers": {"comfortable": 0, "button": "pressed"}, "step": 17, "done": true})
+	interview.restore({"record": [["t_comfortable"], ["", "(Nods.)"], ["t_end"]], "answers": {"comfortable": 0, "button": "pressed"}, "step": 14, "done": true})
 	recorder.restore({"tape": "visitor"})
 	await stand(recorder, Vector3(0, -0.745, 0.85))
 	await use_on(recorder, "Play")
@@ -210,7 +209,7 @@ func test_observers_hear_it_again() -> void:
 	await wait_until(func() -> bool: return game.player.station == null, 3.0, "stepping away")
 	await physics_frames(60)
 	await use_on(typist, "Feed the paper")
-	# The envelope gets it right.
+	# What the observers expected.
 	var sealed := await enter("TalksSealed")
 	await stand(sealed, Vector3(-0.55, -0.745, 0.6))
 	await use_on(sealed, "Open the envelope")
@@ -244,12 +243,12 @@ func test_booth() -> void:
 	var pendant := await enter("TalksPendant") as LabTalksPendant
 	await stand(booth, Vector3(0, 0, 0.75))
 	var lit := pendant.lit
-	await use_on(booth, "Put out the lamp in there" if lit else "Light the lamp in there")
+	await use_on(booth, "Turn off the interview lamp" if lit else "Turn on the interview lamp")
 	equal(pendant.lit, not lit, "the lamp in the interview room")
-	await use_on(booth, "Light the lamp in there" if lit else "Put out the lamp in there")
-	await use_on(booth, "Listen to the other room")
+	await use_on(booth, "Turn on the interview lamp" if lit else "Turn off the interview lamp")
+	await use_on(booth, "Turn on the room speaker")
 	check(booth.hears, "the speaker is on")
-	await use_on(booth, "Stop listening")
+	await use_on(booth, "Turn off the room speaker")
 	await stand(booth, Vector3(-0.42, 0, 0.75))
 	await use_on(booth, "Put on the headphones")
 	check(booth.wearing, "the headphones are on")
@@ -325,7 +324,7 @@ func test_grill_and_toast() -> void:
 	check(holding("toast"), "toast")
 	empty_hands()
 	var bell := await enter("TalksBell")
-	await use_on(bell, "Ring for the Sergeant")
+	await use_on(bell, "Ring the bell")
 
 
 func test_cold_things() -> void:
@@ -366,7 +365,7 @@ func test_radio_and_samples() -> void:
 	var kept: Variant = JSON.parse_string(JSON.stringify(samples.call("capture")))
 	samples.call("restore", kept)
 	equal((samples.get("tried") as Array).max(), 1, "it is remembered")
-	await use_on(samples, "Read Dell's sheet")
+	await use_on(samples, "Read the sample sheet")
 	check(hands().item != null, "the sheet")
 	empty_hands()
 
@@ -375,7 +374,7 @@ func test_chess_by_mail() -> void:
 	var board := await enter("TalksChess") as LabTalksChess
 	board.new_game()
 	await stand(board, Vector3(0, -1.6, 1.0))
-	await use_on(board, "Move for the Sergeant")
+	await use_on(board, "Play White")
 	check(game.player.station != null, "at the board")
 	check(board.play_white(0x11 + 2, 0x21 + 2), "a pawn moves") # d2 to d3
 	check(not board.play_white(0x10, 0x20), "not twice in a row")

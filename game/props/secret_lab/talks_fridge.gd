@@ -32,8 +32,8 @@ func _ready() -> void:
 	parts.append([LabTalksKit.lathe([[0, 0], [0.05, 0], [0.052, 0.09], [0.04, 0.1], [0.04, 0.12], [0, 0.122]], "#8b8f58 r0.2", 16), Vector3(0.24, 0.563, 0.1)])
 	parts.append([LabTalksKit.lathe([[0, 0], [0.045, 0], [0.047, 0.08], [0.036, 0.09], [0.036, 0.105], [0, 0.107]], "#a34a34 r0.2", 16), Vector3(0.13, 0.563, 0.12)])
 	part(LabTalksKit.join(parts), Vector3.ZERO)
-	words("DELL'S.\nNOT A TEST.", 0.018, Vector3(0.2, 1.105, 0.147), Color("f1ead4"), "hand")
-	words("For Specimen 9.\nIt likes the crust.", 0.02, Vector3(0.05, 1.35, 0.162), Color("28365e"), "hand")
+	words("Sgt. Dell", 0.018, Vector3(0.2, 1.105, 0.147), Color("f1ead4"), "hand")
+	words("Pie crust for\nSpecimen 9", 0.02, Vector3(0.05, 1.35, 0.162), Color("28365e"), "hand")
 	_light = part(LabTalksKit.box(Vector3(0.3, 0.02, 0.05), "#fff6dc g2"), Vector3(0, 1.505, 0.1))
 	for i: int in STOCK.size():
 		var at: Vector3 = STOCK[i][1]
@@ -41,12 +41,12 @@ func _ready() -> void:
 		_handles.append(handle("Take the " + ("milk" if STOCK[i][0] == "milk" else "gelatin"), Vector3(0.1, 0.17, 0.12), at + Vector3(0, 0.07, 0), _take.bind(i)))
 	_handles.append(handle("Look at the lunch box", Vector3(0.18, 0.12, 0.14), Vector3(0.2, 1.11, 0.1), func(_player: Player) -> void:
 		sound("lab_talks_lid", Vector3(0.2, 1.1, 0.1), -14.0, 1.3)
-		Captions.say(self, "Half a sandwich, and a note. \"I knew it.\"" if not looked else "Still half a sandwich.", 3.5)
+		Captions.say(self, "The lunch box holds half a ham sandwich.", 3.5)
 		looked = true))
 	_handles.append(handle("Take some crust", Vector3(0.3, 0.12, 0.2), Vector3(0.05, 1.37, 0.08), func(player: Player) -> void:
 		sound("lab_talks_card", Vector3(0, 1.3, 0.1), -10.0, 0.6)
 		var crust := LabTalksFood.new("toast", 0.9)
-		crust.title = "Pie crust, for somebody"
+		crust.title = "Pie crust"
 		player_takes(player, crust)))
 	_door = pivot(Vector3(-half.x, 0.56, half.z - 0.06))
 	var middle := Vector3(half.x, 0.5, 0.035)
@@ -83,7 +83,7 @@ func _take(player: Player, which: int) -> void:
 
 func _swing(now: bool) -> void:
 	is_open = now
-	if now and gone.size() == STOCK.size(): # Filled again, as refrigerators in offices are not.
+	if now and gone.size() == STOCK.size(): # Filled again.
 		gone = []
 	sound("lab_talks_fridge_open" if now else "lab_talks_fridge_shut", Vector3(0, 1.1, 0.3), -5.0)
 	var turn := _door.rotation.y

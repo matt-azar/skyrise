@@ -194,15 +194,14 @@
       {"size": [0.05, 0.05, 0.05], "at": [-0.2283, 0, 0.0742], "material": "#1a1a1b r0.9", "solid": false, "shape": "sphere", "sides": 10}
     ]},
     "lab_talks_tapes": {"merge": true, "script": "res://game/props/secret_lab/talks_tapes.gd", "boxes": [
-      {"size": [1.06, 0.02, 0.16], "at": [0, 0, 0], "material": "walnut"},
-      {"size": [1.06, 0.2, 0.012], "at": [0, 0.01, -0.074], "material": "walnut", "solid": false},
-      {"size": [1.06, 0.03, 0.01], "at": [0, 0.012, 0.072], "material": "walnut", "solid": false},
-      {"size": [0.008, 0.12, 0.14], "at": [-0.526, 0.01, 0], "material": "walnut", "solid": false},
-      {"size": [0.008, 0.12, 0.14], "at": [-0.3, 0.01, 0], "material": "walnut", "solid": false},
-      {"size": [0.008, 0.12, 0.14], "at": [-0.1, 0.01, 0], "material": "walnut", "solid": false},
-      {"size": [0.008, 0.12, 0.14], "at": [0.1, 0.01, 0], "material": "walnut", "solid": false},
-      {"size": [0.008, 0.12, 0.14], "at": [0.3, 0.01, 0], "material": "walnut", "solid": false},
-      {"size": [0.008, 0.12, 0.14], "at": [0.526, 0.01, 0], "material": "walnut", "solid": false}
+      {"size": [0.86, 0.02, 0.16], "at": [0, 0, 0], "material": "walnut"},
+      {"size": [0.86, 0.2, 0.012], "at": [0, 0.01, -0.074], "material": "walnut", "solid": false},
+      {"size": [0.86, 0.03, 0.01], "at": [0, 0.012, 0.072], "material": "walnut", "solid": false},
+      {"size": [0.008, 0.12, 0.14], "at": [-0.426, 0.01, 0], "material": "walnut", "solid": false},
+      {"size": [0.008, 0.12, 0.14], "at": [-0.2, 0.01, 0], "material": "walnut", "solid": false},
+      {"size": [0.008, 0.12, 0.14], "at": [0, 0.01, 0], "material": "walnut", "solid": false},
+      {"size": [0.008, 0.12, 0.14], "at": [0.2, 0.01, 0], "material": "walnut", "solid": false},
+      {"size": [0.008, 0.12, 0.14], "at": [0.426, 0.01, 0], "material": "walnut", "solid": false}
     ]},
     "lab_talks_cabinets": {"merge": true, "boxes": [
       {"size": [1.7, 0.86, 0.36], "at": [0, 0.06, 0], "material": "#b7a27c r0.45"},
@@ -427,7 +426,6 @@
       {"size": [0.03, 0.74, 0.035], "at": [-0.615, -0.37, 0.006], "material": "walnut", "solid": false},
       {"size": [0.03, 0.74, 0.035], "at": [0.615, -0.37, 0.006], "material": "walnut", "solid": false},
       {"size": [0.014, 0.014, 0.014], "at": [-0.42, 0.245, 0.026], "material": "#a03028 r0.3", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.014, 0.014, 0.014], "at": [-0.13, 0.275, 0.026], "material": "#c8902c r0.3", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.014, 0.014, 0.014], "at": [0.13, 0.215, 0.026], "material": "#a03028 r0.3", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.014, 0.014, 0.014], "at": [0.42, 0.275, 0.026], "material": "#3f5468 r0.3", "solid": false, "shape": "sphere", "sides": 8}
     ]}
