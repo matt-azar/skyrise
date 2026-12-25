@@ -1,0 +1,74 @@
+{
+ "book_week": {
+  "title": "Children’s Book Week, 1920",
+  "by": "Jessie Willcox Smith",
+  "wide": 0.74,
+  "shape": 0.6338
+ },
+ "fairy_tales": {
+  "title": "Fairy Tales, about 1908",
+  "by": "Jessie Willcox Smith",
+  "wide": 0.56,
+  "shape": 0.6738
+ },
+ "aesop_lion": {
+  "title": "The Mouse and the Lion, from The Baby’s Own Aesop, 1887",
+  "by": "Walter Crane",
+  "wide": 0.5,
+  "shape": 0.9835
+ },
+ "aesop_fox": {
+  "title": "The Fox and the Grapes, from The Baby’s Own Aesop, 1887",
+  "by": "Walter Crane",
+  "wide": 0.5,
+  "shape": 0.9835
+ },
+ "farmers_boy": {
+  "title": "The Farmer’s Boy, 1881",
+  "by": "Randolph Caldecott",
+  "wide": 0.48,
+  "shape": 0.8553
+ },
+ "queen_of_hearts": {
+  "title": "The Queen of Hearts, 1881",
+  "by": "Randolph Caldecott",
+  "wide": 0.48,
+  "shape": 0.8432
+ },
+ "apple_tree": {
+  "title": "The Pied Piper of Hamelin, 1888",
+  "by": "Kate Greenaway",
+  "wide": 0.62,
+  "shape": 1.124
+ },
+ "steps": {
+  "title": "Out Came the Children, from The Pied Piper of Hamelin, 1888",
+  "by": "Kate Greenaway",
+  "wide": 0.62,
+  "shape": 1.0813
+ },
+ "lion_in_wood": {
+  "title": "“You ought to be ashamed of yourself!” from The Wonderful Wizard of Oz, 1900",
+  "by": "W. W. Denslow",
+  "wide": 0.46,
+  "shape": 0.7441
+ },
+ "snow_queen": {
+  "title": "The Snow Queen, 1911",
+  "by": "Edmund Dulac",
+  "wide": 0.46,
+  "shape": 0.7995
+ },
+ "night": {
+  "title": "The Sleeping Beauty and Other Fairy Tales, 1910",
+  "by": "Edmund Dulac",
+  "wide": 0.5,
+  "shape": 0.8047
+ },
+ "fir_tree": {
+  "title": "Puss in Boots, from The Sleeping Beauty and Other Fairy Tales",
+  "by": "Edmund Dulac",
+  "wide": 0.5,
+  "shape": 0.8096
+ }
+}

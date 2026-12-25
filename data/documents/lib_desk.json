@@ -1,0 +1,432 @@
+{
+ "rules": {
+  "name": "rules of the house",
+  "style": "letter",
+  "size": [
+   0.5,
+   0.68
+  ],
+  "paper": "e8dfc6",
+  "ink": "26231f",
+  "accent": "22355c",
+  "pages": [
+   [
+    {
+     "title": "Rules of the House",
+     "center": true,
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. The Library is open at all hours.",
+     "points": 32
+    },
+    {
+     "text": "2. Please be quiet in the Reading Room.",
+     "points": 32
+    },
+    {
+     "text": "3. Return each book to its place on the shelf. The mark is on the spine.",
+     "points": 32
+    },
+    {
+     "text": "4. Books are lent for one day.",
+     "points": 32
+    },
+    {
+     "text": "5. The fine for a late book is two cents a day.",
+     "points": 32
+    },
+    {
+     "text": "6. Food is allowed only in the Children’s Room.",
+     "points": 32
+    },
+    {
+     "text": "7. Children under ten may not use the ladders alone.",
+     "points": 32
+    },
+    {
+     "text": "8. Do not fold the corners of pages.",
+     "points": 32
+    },
+    {
+     "text": "9. Leave call slips in the book lift at the desk.",
+     "points": 32
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "A. Lanthorn, 1911",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "cases": {
+  "name": "where the books are",
+  "style": "letter",
+  "size": [
+   0.42,
+   0.52
+  ],
+  "paper": "e8dfc6",
+  "ink": "26231f",
+  "accent": "22355c",
+  "pages": [
+   [
+    {
+     "title": "Where the Books Are",
+     "center": true,
+     "points": 48
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "A",
+       "Novels",
+       "Reading Room, west"
+      ],
+      [
+       "B",
+       "Poems and plays",
+       "Reading Room, east"
+      ],
+      [
+       "C",
+       "Ghosts and detection",
+       "Gallery"
+      ],
+      [
+       "D",
+       "History and travel",
+       "Lower stacks"
+      ],
+      [
+       "E",
+       "Science, useful arts",
+       "Upper stacks"
+      ],
+      [
+       "F",
+       "Children’s books",
+       "Children’s room"
+      ],
+      [
+       "G",
+       "Maps and the city",
+       "Map room"
+      ],
+      [
+       "H",
+       "Rare and curious",
+       "Rare books"
+      ]
+     ]
+    },
+    {
+     "text": "The card catalog is below. To have a book sent to the desk, fill in a call slip and put it in the book lift.",
+     "points": 28
+    }
+   ]
+  ]
+ },
+ "to_pym": {
+  "name": "note to Mr. Pym",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "e6dcc0",
+  "pages": [
+   [
+    {
+     "hand": "Mr. Pym,"
+    },
+    {
+     "hand": "A reader reported a wrong year on a card. I checked it, and the card is right.",
+     "points": 46
+    },
+    {
+     "hand": "F. Adeyemi",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "to_adeyemi": {
+  "name": "note to Mrs. Adeyemi",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "dfe4d2",
+  "ink": "1d1a18",
+  "pages": [
+   [
+    {
+     "hand": "Mrs. Adeyemi,",
+     "color": "1d1a18"
+    },
+    {
+     "hand": "The boat in the Children’s Room is repaired. It holds eight children.",
+     "points": 46,
+     "color": "1d1a18"
+    },
+    {
+     "hand": "T. Wren",
+     "points": 46,
+     "color": "1d1a18"
+    }
+   ]
+  ]
+ },
+ "to_wren": {
+  "name": "note to Tobias Wren",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Mr. Wren,"
+    },
+    {
+     "hand": "The 1911 rules were bound with the pages upside down. Please bind them again.",
+     "points": 44
+    },
+    {
+     "hand": "P. Pym",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "to_halloran": {
+  "name": "note to Dr. Halloran",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "e4d8b8",
+  "ink": "4a4038",
+  "pages": [
+   [
+    {
+     "hand": "Dr. Halloran,",
+     "color": "4a4038"
+    },
+    {
+     "hand": "Your window was open last night and rain came in. I shut it. The maps are dry.",
+     "points": 46,
+     "color": "4a4038"
+    },
+    {
+     "hand": "E. Sorrel",
+     "points": 46,
+     "color": "4a4038"
+    }
+   ]
+  ]
+ },
+ "to_sorrel": {
+  "name": "note to Miss Sorrel",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "e0e2da",
+  "ink": "2a4a3a",
+  "pages": [
+   [
+    {
+     "hand": "Miss Sorrel,",
+     "color": "2a4a3a"
+    },
+    {
+     "hand": "I measured the wall between your room and the elevator for the new plan. It is four feet thick.",
+     "points": 46,
+     "color": "2a4a3a"
+    },
+    {
+     "hand": "Halloran",
+     "points": 46,
+     "color": "2a4a3a"
+    }
+   ]
+  ]
+ },
+ "to_lanthorn": {
+  "name": "notice to Miss Lanthorn",
+  "style": "typed",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "title": "OVERDUE",
+     "points": 52,
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The Lanthorn Book",
+     "points": 30
+    },
+    {
+     "text": "Due March 4, 1931",
+     "points": 30
+    },
+    {
+     "text": "Second notice",
+     "points": 30
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "P. Pym",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "to_night": {
+  "name": "note to the night desk",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Night desk,"
+    },
+    {
+     "hand": "Thank you for shelving the returns.",
+     "points": 44
+    },
+    {
+     "hand": "P. Pym",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "to_you": {
+  "name": "note to the reader",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "text": "Reader:",
+     "points": 34
+    },
+    {
+     "text": "You do not have a ticket yet. The form is on the desk.",
+     "points": 34
+    },
+    {
+     "stamp": "CIRCULATION DESK",
+     "points": 44,
+     "color": "5a2a7a"
+    }
+   ]
+  ]
+ },
+ "to_you_ticket": {
+  "name": "note to the reader",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "text": "Reader:",
+     "points": 34
+    },
+    {
+     "text": "Your ticket is stamped as you use the library. You may borrow books for one day.",
+     "points": 34
+    },
+    {
+     "stamp": "CIRCULATION DESK",
+     "points": 44,
+     "color": "5a2a7a"
+    }
+   ]
+  ]
+ },
+ "to_you_borrowed": {
+  "name": "note to the reader",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "text": "Reader:",
+     "points": 34
+    },
+    {
+     "text": "Your book was returned on time. Nothing is owed.",
+     "points": 34
+    },
+    {
+     "stamp": "CIRCULATION DESK",
+     "points": 44,
+     "color": "5a2a7a"
+    }
+   ]
+  ]
+ },
+ "to_you_overdue": {
+  "name": "note to the reader",
+  "style": "typed",
+  "size": [
+   0.15,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "text": "Reader:",
+     "points": 34
+    },
+    {
+     "text": "The Lanthorn Book was received. The fine is canceled.",
+     "points": 34
+    },
+    {
+     "stamp": "CIRCULATION DESK",
+     "points": 44,
+     "color": "5a2a7a"
+    }
+   ]
+  ]
+ }
+}

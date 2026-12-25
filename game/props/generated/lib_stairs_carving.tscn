@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2316c694309267b583453782c3201832 as 99c92f443a39a5a5c730c9621df0f4a2
+
+[ext_resource type="Script" path="res://game/props/lib/stairs_carving.gd" id="ext_1"]
+
+[node name="LibStairsCarving" type="StaticBody3D" unique_id=1602384843]
+script = ExtResource("ext_1")

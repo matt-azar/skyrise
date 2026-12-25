@@ -3421,6 +3421,292 @@ art/sounds/haunted_table_scurry.ogg,Made by tools/audio/haunted_table.py,Made fo
 art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/lib_oak/,oak_veneer_01,https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
+art/textures/lib_brick/,brick_wall_02,https://polyhaven.com/a/brick_wall_02,Dimitrios Savva,CC0
+art/textures/lib_parquet/,herringbone_parquet,https://polyhaven.com/a/herringbone_parquet,Jenelle van Heerden and Sergej Majboroda,CC0
+art/textures/lib_leather/,brown_leather,https://polyhaven.com/a/brown_leather,Rob Tuytel,CC0
+art/textures/lib_floor/,Cream and slate marble floor (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/textures/lib_stone/,Limestone courses (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/textures/lib_carpet/,Lapis carpet with gold stars (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/textures/lib_glass/,Glass lenses in an iron floor (tools/assets/grand_library_shell.py),Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_bell.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_blind.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_bulb_off.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_bulb_on.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_clank.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_ding.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_kick.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_rope.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_snap.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_tube.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_stacks_wind.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_finger.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_gas.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_lift.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_press.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_tick.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stacks_whistle.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/grand_library/desk/eisendrath.webp,"Bookplate: Joseph and Rose Eisendrath, 1892–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1335,"Unknown",CC0
+art/grand_library/desk/hinkley.webp,"Bookplate: Charles W. Hinkley, 1820–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1352,"Unknown",CC0
+art/grand_library/desk/hermits.webp,"Bookplate: The Hermits, 1904–20 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1351,"Unknown",CC0
+art/grand_library/desk/truesdell.webp,"Bookplate: Amy Ivers Truesdell, 1901 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1413,"Unknown",CC0
+art/grand_library/desk/deane.webp,"Bookplate: Ruthven Deane, 1901 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1331,"Unknown",CC0
+art/grand_library/desk/anderle.webp,"Bookplate: Anna Anderle, c. 1879–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1316,"Alfred Roller (German, 1864–1935)",CC0
+art/grand_library/desk/gillette.webp,"Bookplate: Lucia Sill Gillette, 1890–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1342,"Unknown",CC0
+art/grand_library/desk/brooks.webp,"Bookplate: Arthur Dewitt Brooks, 1892–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1323,"Unknown",CC0
+art/grand_library/desk/davidson.webp,"Bookplate: Alice Reed Davidson, 1820–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1329,"Unknown",CC0
+art/grand_library/desk/marvin.webp,"Bookplate: Dwight Edwards Marvin, 1861–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1373,"Unknown",CC0
+art/sounds/lib_desk_bell.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_book_down.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_book_up.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_card.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_cloth.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_coin.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_crank.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_cupboard.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_dip.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_drawer_open.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_drawer_shut.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_flap.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_leaf.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_lift_bell.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_lift_door.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_pen.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_rock.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_roller.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_rope.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_skate.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_slide.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_stamp.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_teeth.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_till.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_umbrella.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/grand_library/children/popup_wood.webp,Pop-up wood cut from Little Red Riding Hood 1875,https://archive.org/details/LittleRedRiding00Cran,Walter Crane,Public domain
+art/grand_library/children/popup_court.webp,Pop-up court cut from The Nursery Alice 1890,https://archive.org/details/the-nursery-alice,John Tenniel,Public domain
+art/grand_library/children/popup_briar.webp,Pop-up castle cut from The Sleeping Beauty 1920,https://www.gutenberg.org/ebooks/25451,Arthur Rackham,Public domain
+art/grand_library/children/popup_sea.webp,Pop-up sea cut from Sindbad the Sailor 1914,https://www.gutenberg.org/ebooks/47285,Edmund Dulac,Public domain
+art/grand_library/children/popup_city.webp,Pop-up city cut from the etchings New York from Brooklyn Bridge and Hail America 1908 with a tower of our own,https://www.artic.edu/artworks/35477 and https://www.artic.edu/artworks/104168,Joseph Pennell,CC0
+art/grand_library/children/popup_*_page.webp,The pop-up book's pages with words from the same books and from Gutenberg 11 and 19068 and 27000,Made for Skyrise,Skyrise,Own work; words public domain
+art/grand_library/children/story_peter_*.webp,Slides from The Tale of Peter Rabbit 1902,https://www.gutenberg.org/ebooks/14838,Beatrix Potter,Public domain
+art/grand_library/children/story_jack_*.webp,Slides from The House that Jack Built 1878,https://www.gutenberg.org/ebooks/20777,Randolph Caldecott,Public domain
+art/grand_library/children/story_princess_*.webp,Slides from Stories from Hans Andersen 1911,https://www.gutenberg.org/ebooks/17860,Edmund Dulac,Public domain
+art/grand_library/children/story_velveteen_*.webp,Slides from The Velveteen Rabbit 1922,https://www.gutenberg.org/ebooks/11757,William Nicholson,Public domain
+art/grand_library/children/wall_book_week.webp,Children's Book Week poster 1920,"https://commons.wikimedia.org/wiki/File:Children%27s_book_week,_November_15th_to_20th_1920._More_books_in_the_home!_-_DPLA_-_48cd3747e3dc7047bcc70d271e164c18.jpg",Jessie Willcox Smith,Public domain
+art/grand_library/children/wall_fairy_tales.webp,Fairy Tales print about 1908 from the Boston Public Library,https://commons.wikimedia.org/wiki/File:Fairy_Tales_(Boston_Public_Library).jpg,Jessie Willcox Smith,Public domain
+art/grand_library/children/wall_aesop_*.webp,Two pages of The Baby's Own Aesop 1887,https://www.gutenberg.org/ebooks/25433,Walter Crane,Public domain
+art/grand_library/children/wall_farmers_boy.webp,Plate from The Farmer's Boy 1881,https://www.gutenberg.org/ebooks/20777,Randolph Caldecott,Public domain
+art/grand_library/children/wall_queen_of_hearts.webp,Plate from The Queen of Hearts 1881,https://www.gutenberg.org/ebooks/20777,Randolph Caldecott,Public domain
+art/grand_library/children/wall_apple_tree.webp,Picture from The Pied Piper of Hamelin 1888,https://www.gutenberg.org/ebooks/18343,Kate Greenaway,Public domain
+art/grand_library/children/wall_steps.webp,Picture from The Pied Piper of Hamelin 1888,https://www.gutenberg.org/ebooks/18343,Kate Greenaway,Public domain
+art/grand_library/children/frieze_*.webp,Frieze of children after The Pied Piper of Hamelin 1888,https://www.gutenberg.org/ebooks/18343,Kate Greenaway,Public domain
+art/grand_library/children/wall_lion_in_wood.webp,Plate from The Wonderful Wizard of Oz 1900,https://www.gutenberg.org/ebooks/43936,W. W. Denslow,Public domain
+art/grand_library/children/wall_snow_queen.webp,Plate from Stories from Hans Andersen 1911,https://www.gutenberg.org/ebooks/17860,Edmund Dulac,Public domain
+art/grand_library/children/wall_night.webp,Plate from The Sleeping Beauty and Other Fairy Tales 1910,https://www.gutenberg.org/ebooks/51275,Edmund Dulac,Public domain
+art/grand_library/children/wall_fir_tree.webp,Plate from The Sleeping Beauty and Other Fairy Tales 1910,https://www.gutenberg.org/ebooks/51275,Edmund Dulac,Public domain
+art/grand_library/children/hands_*.webp,Hand shadows from Hand Shadows to Be Thrown Upon the Wall 1859,https://www.gutenberg.org/ebooks/12962,Henry Bursill,Public domain
+art/grand_library/children/stamps.webp,Rubber stamps after silhouettes in The Sleeping Beauty 1920 and four of our own,https://www.gutenberg.org/ebooks/25451,Arthur Rackham,Public domain
+art/grand_library/children/quilt.webp,Crazy Quilt,https://www.clevelandart.org/art/161699,Cleveland Museum of Art,CC0
+art/grand_library/children/flip.webp,Ned's flip-book,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_children_*.ogg,Sounds of the children's room,Made for Skyrise,Skyrise,Own work
+art/voices/lib_children/*.ogg,Four tales read aloud with Kokoro 82M (Apache 2.0),Made for Skyrise,Skyrise,Own work; words public domain
+art/grand_library/bindery/ornaments/anchor.webp,"Device of Aldus Manutius, Venice, 1502",https://www.gutenberg.org/ebooks/25663,Aldus Manutius,Public domain
+art/grand_library/bindery/ornaments/olive.webp,"Device of Robert Estienne, Paris, 16th century",https://www.gutenberg.org/ebooks/25663,Robert Estienne,Public domain
+art/grand_library/bindery/ornaments/vine.webp,"Device of the Elzevirs, Leiden, 17th century",https://www.gutenberg.org/ebooks/25663,Isaac Elzevir,Public domain
+art/grand_library/bindery/ornaments/compasses.webp,"Device of Christopher Plantin, Antwerp, 16th century",https://www.gutenberg.org/ebooks/25663,Christopher Plantin,Public domain
+art/grand_library/bindery/ornaments/sunrise.webp,"Device of John Day, London, 16th century",https://www.gutenberg.org/ebooks/25663,John Day,Public domain
+art/grand_library/bindery/ornaments/caxton.webp,"Device of William Caxton, Westminster, 1487",https://www.gutenberg.org/ebooks/25663,William Caxton,Public domain
+art/grand_library/bindery/ornaments/time.webp,"Device of Guillaume Chaudiere, Paris, 16th century",https://www.gutenberg.org/ebooks/25663,Guillaume Chaudiere,Public domain
+art/grand_library/bindery/ornaments/squirrel.webp,"Device of David Nutt, London, 19th century",https://www.gutenberg.org/ebooks/25663,David Nutt,Public domain
+art/grand_library/bindery/ornaments/cat.webp,"Cat under a kitchen table, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/grand_library/bindery/ornaments/hedgehog.webp,"Hedgehog on a map, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/grand_library/bindery/ornaments/angler.webp,"Man by a river, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/grand_library/bindery/ornaments/crow.webp,"Crow before a cottage, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/grand_library/bindery/marble_peacock.webp,"Peacock marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_autumn.webp,"Peacock marble in red, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_bouquet.webp,"Bouquet marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_american.webp,"American marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_fancy.webp,"Fancy marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_vein.webp,"Gray vein marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_garnet.webp,"Dark red marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/marble_stone.webp,"Olive marble, 1893",https://www.gutenberg.org/ebooks/41241,Josef Halfer,Public domain
+art/grand_library/bindery/print_plain.webp,"Page of The Story of the Glittering Plain, Kelmscott Press, 1894",https://www.gutenberg.org/ebooks/40250,William Morris and Walter Crane,Public domain
+art/grand_library/bindery/print_title.webp,"Title of The Story of the Glittering Plain, Kelmscott Press, 1894",https://www.gutenberg.org/ebooks/40250,William Morris,Public domain
+art/grand_library/bindery/print_troy.webp,"Title of The Recuyell of the Historyes of Troye, Kelmscott Press, 1892",https://www.gutenberg.org/ebooks/54476,William Morris,Public domain
+art/grand_library/bindery/print_caslon.webp,"Specimen of W. Caslon and Son, 1764",https://www.gutenberg.org/ebooks/54476,William Caslon,Public domain
+art/grand_library/bindery/print_alphabet.webp,"Alphabets of Caslon Oldstyle, 1917",https://www.gutenberg.org/ebooks/54476,Edmund G. Gress,Public domain
+art/grand_library/bindery/print_exhibition.webp,"Poster for an exhibition of American printing, 1916",https://www.gutenberg.org/ebooks/54476,Frederic W. Goudy,Public domain
+art/grand_library/bindery/print_printers.webp,"The printers, woodcut, 1564",https://www.gutenberg.org/ebooks/51034,Jost Amman,Public domain
+art/grand_library/bindery/print_press.webp,"Presswork and composition, woodcut, 1520",https://www.gutenberg.org/ebooks/51034,Jodocus Badius,Public domain
+art/grand_library/bindery/print_binder.webp,"The bookbinder, woodcut, 16th century",https://www.gutenberg.org/ebooks/44890,Jost Amman,Public domain
+art/grand_library/bindery/print_foundry.webp,"Caslon's type foundry, engraving, 1750",https://www.gutenberg.org/ebooks/54365,Unknown,Public domain
+art/grand_library/bindery/print_upper.webp,"Plan of the upper case, 1866",https://www.gutenberg.org/ebooks/56817,Thomas MacKellar,Public domain
+art/grand_library/bindery/print_lower.webp,"Plan of the lower case, 1866",https://www.gutenberg.org/ebooks/56817,Thomas MacKellar,Public domain
+art/grand_library/bindery/print_thumb.webp,"Thomas Bewick his mark, wood engraving",https://www.gutenberg.org/ebooks/60075,Thomas Bewick,Public domain
+art/sounds/lib_bindery_back.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_bar.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_bed.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_brush.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_chop.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_comb.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_crease.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_drawer.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_drop.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_knock.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_latch.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_lever.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_lid.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_needle.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_peg.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_roll.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_rub.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_screw.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_sheet.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_sort_0.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_sort_1.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_sort_2.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_bindery_stamp.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_bindery_stove.ogg,Made by tools/audio/lib_bindery.py,Made for Skyrise,Skyrise,Own work
+art/grand_library/stairs/poster_books_wanted.webp,"Poster: Books Wanted, 1918","https://commons.wikimedia.org/wiki/File:""Books_wanted_for_our_men_in_camp_and_over_there;_take_your_gifts_to_the_public_library""_-_DPLA_-_21536b5042b9d61197815252ddea7c51.jpg",C. B. Falls,"Public domain in the US (published 1918, before 1931); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_camp_library.webp,"Poster: The Camp Library Is Yours, 1917",https://commons.wikimedia.org/wiki/File:The_camp_library_is_yours_-_Read_to_win_the_war_LCCN2002709066.jpg,C. B. Falls,"Public domain in the US (published 1917, before 1931); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_lonely_hours.webp,"Poster: Banish Lonely Hours in Camp!, 1917",https://commons.wikimedia.org/wiki/File:Banish_lonely_hours_in_camp!_Help_provide_libraries_filled_with_books_for_soldiers_LCCN2001700122.jpg,Massachusetts Library War Council,"Public domain in the US (published 1917, before 1931); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_war_service.webp,"Poster: Library War Service, 1918",https://commons.wikimedia.org/wiki/File:1918_AmericanLibraryAssoc_LibraryWarService_LC.jpg,American Library Association,"Public domain in the US (published 1918, before 1931); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_january.webp,"Poster: A Year of Good Reading Ahead, 1941",https://commons.wikimedia.org/wiki/File:January-A_year_of_good_reading_ahead_LCCN98510133.jpg,"Hazlett, WPA Illinois","Public domain in the US (work of the federal government, Work Projects Administration); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_march.webp,"Poster: In March Read the Books You've Always Meant to Read, 1941",https://commons.wikimedia.org/wiki/File:In_March_read_the_books_you've_always_meant_to_read_LCCN98507722.jpg,WPA Illinois,"Public domain in the US (work of the federal government, Work Projects Administration); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_september.webp,"Poster: Back to Books, 1940","https://commons.wikimedia.org/wiki/File:September._Back_to_work-back_to_school,_back_to_books_LCCN98509570.jpg",WPA Illinois,"Public domain in the US (work of the federal government, Work Projects Administration); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_october.webp,"Poster: October's Bright Blue Weather, 1940","https://commons.wikimedia.org/wiki/File:October's_""bright_blue_weather""_LCCN98509532.jpg","Albert M. Bender, WPA Illinois","Public domain in the US (work of the federal government, Work Projects Administration); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_passports.webp,"Poster: Passports to Adventure, 1939",https://commons.wikimedia.org/wiki/File:Passports_to_adventure_LCCN98517816.jpg,WPA Illinois,"Public domain in the US (work of the federal government, Work Projects Administration); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_curb.webp,"Poster: Curb Service, about 1940",https://commons.wikimedia.org/wiki/File:ChicagoPublicLibraryCurbServicePoster.jpg,WPA Illinois,"Public domain in the US (work of the federal government, Work Projects Administration); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_thanksgiving.webp,"Poster: The Chap-Book, Thanksgiving Number, 1895",https://commons.wikimedia.org/wiki/File:The_Chap_Book-Thanksgiving_no._-_Will_H_Bradley._LCCN97507377.jpg,Will H. Bradley,"Public domain in the US (published 1895, before 1931); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_harper_may98.webp,"Poster: Harper's for May, 1898",https://commons.wikimedia.org/wiki/File:Harper's_(for)_May_LCCN2015646465.jpg,Edward Penfield,"Public domain in the US (published 1898, before 1931); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_harper_may99.webp,"Poster: Harper's for May, 1899",https://commons.wikimedia.org/wiki/File:Harper's_(for)_May_LCCN2015646469.jpg,Edward Penfield,"Public domain in the US (published 1899, before 1931); Library of Congress: no known restrictions"
+art/grand_library/stairs/augusta.webp,"Portrait of a Woman, c. 1875-80. The sitter's name is not known; here she is Augusta Lanthorn",https://www.clevelandart.org/art/1980.267,Jean-Jacques Henner / Cleveland Museum of Art,CC0
+art/grand_library/stairs/found_ticket.webp,"Ticket to a concert by Jenny Lind, October 18, 1850, signed P. T. Barnum",https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2016q046387,"National Museum of American History, Smithsonian Institution",CC0
+art/grand_library/stairs/found_five.webp,"Five-dollar note, Farmers and Mechanics Bank of Cincinnati, 1816",https://ids.si.edu/ids/deliveryService?id=NMAH-RWS2014-02142-000002,"National Museum of American History, Smithsonian Institution",CC0
+art/grand_library/stairs/found_violet.webp,"Pressed violet (Viola sororia var. affinis), April 25, 1900",http://n2t.net/ark:/65665/m3d8d4d1eb5fed46968351b96200ac9eb0,"National Museum of Natural History, Smithsonian Institution",CC0
+art/grand_library/stairs/found_readers.webp,"Cabinet card of two men, one with a book, 1880s-90s",https://www.clevelandart.org/art/2022.351,A. H. Fell / Cleveland Museum of Art,CC0
+art/grand_library/stairs/found_sitter.webp,"Tintype portrait of a woman, 1860s",https://www.clevelandart.org/art/2022.13,Unknown photographer / Cleveland Museum of Art,CC0
+art/grand_library/stairs/found_children.webp,"Two Children with Toys, daguerreotype, c. 1855",https://www.clevelandart.org/art/2002.32,Unknown photographer / Cleveland Museum of Art,CC0
+art/grand_library/stairs/owls.glb,The library's two stone owls (tools/assets/lib_stairs_owls.py),Made for Skyrise,Skyrise,Own work
+art/models/lib_bust_keller/,Helen Adams Keller (1916),https://3d.si.edu/object/3d/d8c64ccc-4ebc-11ea-b77f-2e728ce88125,"Onorio Ruotolo / Smithsonian Institution, National Portrait Gallery",CC0
+art/models/lib_bust_lincoln/,"Abraham Lincoln (1860, cast 1917)",https://3d.si.edu/object/3d/2b4a081a-9ea1-4b0c-b1c3-6f5389da3244,"Leonard Wells Volk / Smithsonian Institution, National Portrait Gallery",CC0
+art/grand_library/stairs/voices/annie.ogg,"Little Orphant Annie by James Whitcomb Riley, Victor disc, 1912, from the National Jukebox",https://archive.org/details/loc-jukebox-131797-little-orphant-annie,James Whitcomb Riley (reader),"Public domain in the US (recording published 1912, before 1923)"
+art/grand_library/stairs/voices/hamlet.ogg,"To Be, or Not to Be by William Shakespeare, Victor disc, 1912, from the National Jukebox",https://archive.org/details/loc-jukebox-130613-hamlet-s-soliloquy,Frank Burbeck (reader),"Public domain in the US (recording published 1912, before 1923)"
+art/grand_library/stairs/voices/ages.ogg,"The Seven Ages of Man by William Shakespeare, Victor disc, 1912, from the National Jukebox",https://archive.org/details/loc-jukebox-424776-the-seven-ages-of-man,Frank Burbeck (reader),"Public domain in the US (recording published 1912, before 1923)"
+art/grand_library/stairs/voices/hoe.ogg,"The Man with the Hoe by Edwin Markham, Victor disc, 1913, from the National Jukebox",https://archive.org/details/loc-jukebox-133684-the-man-with-the-hoe,Harry E. Humphrey (reader),"Public domain in the US (recording published 1913, before 1923)"
+art/grand_library/stairs/voices/psalm.ogg,"A Psalm of Life by Henry Wadsworth Longfellow, Victor disc, 1916, from the National Jukebox",https://archive.org/details/loc-jukebox-19374-a-psalm-of-life,Harry E. Humphrey (reader),"Public domain in the US (recording published 1916, before 1923)"
+art/grand_library/stairs/voices/sugar_plum.ogg,"The Sugar-Plum Tree by Eugene Field, Victor disc, 1918, from the National Jukebox",https://archive.org/details/loc-jukebox-28337-the-sugar-plum-tree,"Sally Hamlin, with a harp (reader)","Public domain in the US (recording published 1918, before 1923)"
+art/grand_library/stairs/voices/astronomer.ogg,"When I Heard the Learn'd Astronomer by Walt Whitman, read for LibriVox, February 2007",https://archive.org/details/shortpoetry_021_librivox,Peter Bobbe (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/death.ogg,"Because I Could Not Stop for Death by Emily Dickinson, read for LibriVox, November 2009",https://archive.org/details/short_poetry_083_librivox_0911,Anita Fleming (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/eyes.ogg,"The Night Has a Thousand Eyes by Francis William Bourdillon, read for LibriVox, July 2007",https://archive.org/details/shortpoetry_034_librivox,Karen Savage (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/fog.ogg,"Fog by Carl Sandburg, read for LibriVox, April 2011",https://archive.org/details/short_poetry_095_librivox,Richard Kilmer (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/owl.ogg,"The Owl by Edward Thomas, read for LibriVox, October 2007",https://archive.org/details/shortpoetry_051_librivox,Emily White (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/owl_cat.ogg,"The Owl and the Pussy-Cat by Edward Lear, read for LibriVox, March 2008",https://archive.org/details/short_poetry_061_0803_librivox1,Clarica (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/in_library.ogg,"In a Library by Emily Dickinson, read for LibriVox, December 2007",https://archive.org/details/shortpoetry_055_librivox,Jerome Lawsen (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/books_go.ogg,"Where My Books Go by William Butler Yeats, read for LibriVox, February 2007",https://archive.org/details/shortpoetry_020_librivox,Sean McKinley (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/nobody.ogg,"I'm Nobody! Who Are You? by Emily Dickinson, read for LibriVox, November 2013",https://archive.org/details/shortpoetry125_1310_librivox,Anna Gouldsmith (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/jabberwocky.ogg,"Jabberwocky by Lewis Carroll, read for LibriVox, February 2019",https://archive.org/details/spc188_1902_librivox,Josh Kibbey (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/mask.ogg,"We Wear the Mask by Paul Laurence Dunbar, read for LibriVox, February 2019",https://archive.org/details/spc188_1902_librivox,Daryl Horton (reader),Public domain (dedicated by LibriVox)
+art/grand_library/stairs/voices/ozymandias.ogg,"Ozymandias by Percy Bysshe Shelley, read for LibriVox, August 2010",https://archive.org/details/short_poetry_089_librivox,Miss Avarice (reader),Public domain (dedicated by LibriVox)
+art/sounds/lib_stairs_*.ogg,The stair hall's sounds (tools/audio/lib_stairs.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_stairs_horn.ogg,A brass horn with nobody speaking (tools/audio/lib_stairs.py),Made for Skyrise,Skyrise,Own work
+art/grand_library/stairs/poster_twins.webp,"Poster: The Chap-Book, The Twins, 1894","https://commons.wikimedia.org/wiki/File:The_Chap-book._No._1,_the_twins_LCCN2014647783.tif",Will H. Bradley,"Public domain in the US (published 1894, before 1931); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_his_book.webp,"Poster: Bradley, His Book, 1896",https://commons.wikimedia.org/wiki/File:Bradley_his_book_-_Bradley._LCCN93500964.tif,Will H. Bradley,"Public domain in the US (published 1896, before 1931); Library of Congress: no known restrictions"
+art/grand_library/stairs/poster_hey_fellows.webp,"Poster: Hey Fellows!, 1918",https://commons.wikimedia.org/wiki/File:Hey_fellows!_Your_money_brings_the_book_we_need_when_we_want_it_-_American_Library_Association_-_DPLA_-_eb046fddba736b988fec534ff4f8b3ec.jpg,John E. Sheridan,"Public domain in the US (published 1918, before 1931); Library of Congress: no known restrictions"
+art/grand_library/maps/table/1660.webp,"Castello Plan redraft of New Amsterdam 1660, published 1916 (bent to fit the city table by tools/assets/lib_maps.py)",https://digitalcollections.nypl.org/search/index?keywords=54683,"John Wolcott Adams and I. N. Phelps Stokes, New York Public Library",Public domain
+art/grand_library/maps/table/1767.webp,"Plan of the City of New York, 1767 (bent to fit the city table by tools/assets/lib_maps.py)",https://digitalcollections.nypl.org/search/index?keywords=1711410,"Bernard Ratzer, New York Public Library",Public domain
+art/grand_library/maps/table/1782.webp,"British Headquarters Map about 1782, facsimile of 1900 in 24 sheets (bent to fit the city table by tools/assets/lib_maps.py)",https://collections.leventhalmap.org/search/commonwealth:4m90fn29f,"B. F. Stevens, Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/table/1811.webp,"Map of the City of New York and Island of Manhattan, 1811 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/2005625335/,"William Bridges and Peter Maverick, Library of Congress",Public domain
+art/grand_library/maps/table/1836.webp,"Topographical Map of the City and County of New-York, 1836 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/2007627512/,"J. H. Colton, Library of Congress",Public domain
+art/grand_library/maps/table/1865.webp,"Topographical Map of the City of New York Showing Original Water Courses, 1865 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/2006629795/,"Egbert L. Viele, Library of Congress",Public domain
+art/grand_library/maps/table/1898.webp,"New Map of the Borough of Manhattan, 1898 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/2020587058/,"Colton, Ohman and Co., Library of Congress",Public domain
+art/grand_library/maps/table/1921.webp,"Aerial survey of Manhattan Island, August 4, 1921 (bent to fit the city table by tools/assets/lib_maps.py)",https://www.loc.gov/item/90680339/,"Fairchild Aerial Camera Corporation, Library of Congress",Public domain
+art/grand_library/maps/drawers/marina.webp,"Carta Marina, printing of 1572",https://www.loc.gov/item/2021668418/,"Olaus Magnus, Library of Congress",Public domain
+art/grand_library/maps/drawers/marina_small.webp,"Carta Marina, printing of 1572",https://www.loc.gov/item/2021668418/,"Olaus Magnus, Library of Congress",Public domain
+art/grand_library/maps/drawers/cordiform.webp,"Double cordiform map of the world, 1538",https://www.loc.gov/item/2021668435/,"Gerard Mercator, through the World Digital Library",Public domain
+art/grand_library/maps/drawers/cordiform_small.webp,"Double cordiform map of the world, 1538",https://www.loc.gov/item/2021668435/,"Gerard Mercator, through the World Digital Library",Public domain
+art/grand_library/maps/drawers/waldseemuller.webp,"Universalis Cosmographia, 1507",https://www.loc.gov/item/2003626426/,"Martin Waldseemüller, Library of Congress",Public domain
+art/grand_library/maps/drawers/waldseemuller_small.webp,"Universalis Cosmographia, 1507",https://www.loc.gov/item/2003626426/,"Martin Waldseemüller, Library of Congress",Public domain
+art/grand_library/maps/drawers/ortelius.webp,"Typus Orbis Terrarum, 1579",https://www.loc.gov/item/2017585794/,"Abraham Ortelius, Library of Congress",Public domain
+art/grand_library/maps/drawers/ortelius_small.webp,"Typus Orbis Terrarum, 1579",https://www.loc.gov/item/2017585794/,"Abraham Ortelius, Library of Congress",Public domain
+art/grand_library/maps/drawers/california.webp,"America with California as an island, about 1650",https://www.loc.gov/item/2021668303/,"Nicolaes Visscher, through the World Digital Library",Public domain
+art/grand_library/maps/drawers/california_small.webp,"America with California as an island, about 1650",https://www.loc.gov/item/2021668303/,"Nicolaes Visscher, through the World Digital Library",Public domain
+art/grand_library/maps/drawers/lion.webp,"Leo Belgicus, 1611",https://www.loc.gov/item/97683562/,Library of Congress,Public domain
+art/grand_library/maps/drawers/lion_small.webp,"Leo Belgicus, 1611",https://www.loc.gov/item/97683562/,Library of Congress,Public domain
+art/grand_library/maps/drawers/roads.webp,"Tabula Peutingeriana, printing of 1598",https://collections.leventhalmap.org/search/commonwealth:b564f009k,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/drawers/roads_small.webp,"Tabula Peutingeriana, printing of 1598",https://collections.leventhalmap.org/search/commonwealth:b564f009k,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/drawers/heavens.webp,"Planisphaerium Coeleste, 1772",https://www.loc.gov/item/2012589701/,"Tobias Conrad Lotter, Library of Congress",Public domain
+art/grand_library/maps/drawers/heavens_small.webp,"Planisphaerium Coeleste, 1772",https://www.loc.gov/item/2012589701/,"Tobias Conrad Lotter, Library of Congress",Public domain
+art/grand_library/maps/drawers/aratus.webp,"Planisphaerium Arateum, 1708",https://www.loc.gov/item/2013593140/,"Andreas Cellarius, Library of Congress",Public domain
+art/grand_library/maps/drawers/aratus_small.webp,"Planisphaerium Arateum, 1708",https://www.loc.gov/item/2013593140/,"Andreas Cellarius, Library of Congress",Public domain
+art/grand_library/maps/drawers/comets.webp,"Solar system with comets, 1747",https://www.loc.gov/item/2013593161/,Library of Congress,Public domain
+art/grand_library/maps/drawers/comets_small.webp,"Solar system with comets, 1747",https://www.loc.gov/item/2013593161/,Library of Congress,Public domain
+art/grand_library/maps/drawers/moon.webp,"Mappa Selenographica, 1834 (contrast raised)",https://www.loc.gov/item/79693572/,"Wilhelm Beer and Johann Mädler, Library of Congress",Public domain
+art/grand_library/maps/drawers/moon_small.webp,"Mappa Selenographica, 1834 (contrast raised)",https://www.loc.gov/item/79693572/,"Wilhelm Beer and Johann Mädler, Library of Congress",Public domain
+art/grand_library/maps/drawers/birds_eye.webp,"The City of New York, bird's-eye view, 1879",https://www.loc.gov/item/75694818/,"Will L. Taylor, for Galt and Hoy, Library of Congress",Public domain
+art/grand_library/maps/drawers/birds_eye_small.webp,"The City of New York, bird's-eye view, 1879",https://www.loc.gov/item/75694818/,"Will L. Taylor, for Galt and Hoy, Library of Congress",Public domain
+art/grand_library/maps/drawers/subway.webp,"Rapid transit map of New York, 1908",https://www.loc.gov/item/00554816/,Library of Congress,Public domain
+art/grand_library/maps/drawers/subway_small.webp,"Rapid transit map of New York, 1908",https://www.loc.gov/item/00554816/,Library of Congress,Public domain
+art/grand_library/maps/drawers/korea.webp,"Cheonsang yeolcha bunyajido, star map, 1687",https://collections.leventhalmap.org/search/commonwealth:2z116036n,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/drawers/korea_small.webp,"Cheonsang yeolcha bunyajido, star map, 1687",https://collections.leventhalmap.org/search/commonwealth:2z116036n,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/frames/gores.webp,"Globe gores, about 1615",https://www.loc.gov/resource/g3201b.ct000726/,Library of Congress,Public domain
+art/grand_library/maps/frames/cook.webp,"Chart of the World according to Mercator's Projection, 1799",https://collections.leventhalmap.org/search/commonwealth:9s161c696,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/drawers/cook_small.webp,"Chart of the World according to Mercator's Projection, 1799",https://collections.leventhalmap.org/search/commonwealth:9s161c696,"Boston Public Library, Leventhal Map Center",Public domain
+art/grand_library/maps/globe/earth.webp,"Twelve-inch globe gores, 1887, unwrapped (tools/assets/lib_maps.py)",https://www.loc.gov/resource/g3201b.ct001417/,"Rand, McNally and Co., Library of Congress",Public domain
+art/grand_library/maps/globe/stars.webp,"A Mercator Map of the Starry Heavens, 1810, unwrapped and recolored (tools/assets/lib_maps.py)",https://www.loc.gov/item/2009575940/,"William Croswell, Library of Congress",Public domain
+art/grand_library/maps/table/1931.webp,The city's streets going on into the rivers (tools/assets/lib_maps.py),https://data.cityofnewyork.us/d/inkn-q76z,"Skyrise, from NYC Open Data street centerlines",Own work; NYC Open Data
+art/grand_library/maps/stereo/chatham_square.webp,"Stereograph: Chatham Square, 1865",https://www.loc.gov/pictures/resource/stereo.1s04930/,Library of Congress,Public domain
+art/grand_library/maps/stereo/chatham_square_near.webp,"Stereograph: Chatham Square, 1865 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s04930/,Library of Congress,Public domain
+art/grand_library/maps/stereo/chatham_square_card.webp,"Stereograph: Chatham Square, 1865",https://www.loc.gov/pictures/resource/stereo.1s04930/,Library of Congress,Public domain
+art/grand_library/maps/stereo/olympic_theatre.webp,"Stereograph: Broadway, at the Olympic Theatre, 1865",https://www.loc.gov/pictures/resource/stereo.1s04932/,Library of Congress,Public domain
+art/grand_library/maps/stereo/olympic_theatre_near.webp,"Stereograph: Broadway, at the Olympic Theatre, 1865 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s04932/,Library of Congress,Public domain
+art/grand_library/maps/stereo/olympic_theatre_card.webp,"Stereograph: Broadway, at the Olympic Theatre, 1865",https://www.loc.gov/pictures/resource/stereo.1s04932/,Library of Congress,Public domain
+art/grand_library/maps/stereo/hamilton_ferry.webp,"Stereograph: The Hamilton Ferry House, 1870",https://www.loc.gov/pictures/resource/stereo.1s04973/,Library of Congress,Public domain
+art/grand_library/maps/stereo/hamilton_ferry_near.webp,"Stereograph: The Hamilton Ferry House, 1870 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s04973/,Library of Congress,Public domain
+art/grand_library/maps/stereo/hamilton_ferry_card.webp,"Stereograph: The Hamilton Ferry House, 1870",https://www.loc.gov/pictures/resource/stereo.1s04973/,Library of Congress,Public domain
+art/grand_library/maps/stereo/broadway_grand.webp,"Stereograph: Broadway near Grand Street, 1870",https://www.loc.gov/pictures/resource/stereo.1s06734/,Library of Congress,Public domain
+art/grand_library/maps/stereo/broadway_grand_near.webp,"Stereograph: Broadway near Grand Street, 1870 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s06734/,Library of Congress,Public domain
+art/grand_library/maps/stereo/broadway_grand_card.webp,"Stereograph: Broadway near Grand Street, 1870",https://www.loc.gov/pictures/resource/stereo.1s06734/,Library of Congress,Public domain
+art/grand_library/maps/stereo/south_street.webp,"Stereograph: South Street, 1892",https://www.loc.gov/pictures/resource/stereo.1s07726/,Library of Congress,Public domain
+art/grand_library/maps/stereo/south_street_near.webp,"Stereograph: South Street, 1892 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07726/,Library of Congress,Public domain
+art/grand_library/maps/stereo/south_street_card.webp,"Stereograph: South Street, 1892",https://www.loc.gov/pictures/resource/stereo.1s07726/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elevated.webp,"Stereograph: The Elevated Railroad, 1896",https://www.loc.gov/pictures/resource/stereo.1s07423/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elevated_near.webp,"Stereograph: The Elevated Railroad, 1896 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07423/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elevated_card.webp,"Stereograph: The Elevated Railroad, 1896",https://www.loc.gov/pictures/resource/stereo.1s07423/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elizabeth_street.webp,"Stereograph: Carts on Elizabeth Street, 1902",https://www.loc.gov/pictures/resource/stereo.1s07668/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elizabeth_street_near.webp,"Stereograph: Carts on Elizabeth Street, 1902 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07668/,Library of Congress,Public domain
+art/grand_library/maps/stereo/elizabeth_street_card.webp,"Stereograph: Carts on Elizabeth Street, 1902",https://www.loc.gov/pictures/resource/stereo.1s07668/,Library of Congress,Public domain
+art/grand_library/maps/stereo/flatiron.webp,"Stereograph: Broadway and the Flatiron, 1903",https://www.loc.gov/pictures/resource/stereo.1s06728/,Library of Congress,Public domain
+art/grand_library/maps/stereo/flatiron_near.webp,"Stereograph: Broadway and the Flatiron, 1903 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s06728/,Library of Congress,Public domain
+art/grand_library/maps/stereo/flatiron_card.webp,"Stereograph: Broadway and the Flatiron, 1903",https://www.loc.gov/pictures/resource/stereo.1s06728/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bowery.webp,"Stereograph: The Bowery, from Grand Street, 1903",https://www.loc.gov/pictures/resource/stereo.1s06537/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bowery_near.webp,"Stereograph: The Bowery, from Grand Street, 1903 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s06537/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bowery_card.webp,"Stereograph: The Bowery, from Grand Street, 1903",https://www.loc.gov/pictures/resource/stereo.1s06537/,Library of Congress,Public domain
+art/grand_library/maps/stereo/orphans_outing.webp,"Stereograph: The Orphans' Automobile Outing, 1906",https://www.loc.gov/pictures/resource/stereo.1s07676/,Library of Congress,Public domain
+art/grand_library/maps/stereo/orphans_outing_near.webp,"Stereograph: The Orphans' Automobile Outing, 1906 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07676/,Library of Congress,Public domain
+art/grand_library/maps/stereo/orphans_outing_card.webp,"Stereograph: The Orphans' Automobile Outing, 1906",https://www.loc.gov/pictures/resource/stereo.1s07676/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bridge_rush.webp,"Stereograph: Brooklyn Bridge Terminal, Six O'Clock, 1907",https://www.loc.gov/pictures/resource/stereo.1s07662/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bridge_rush_near.webp,"Stereograph: Brooklyn Bridge Terminal, Six O'Clock, 1907 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07662/,Library of Congress,Public domain
+art/grand_library/maps/stereo/bridge_rush_card.webp,"Stereograph: Brooklyn Bridge Terminal, Six O'Clock, 1907",https://www.loc.gov/pictures/resource/stereo.1s07662/,Library of Congress,Public domain
+art/grand_library/maps/stereo/curb_brokers.webp,"Stereograph: The Curb Brokers, Broad Street, 1909",https://www.loc.gov/pictures/resource/stereo.1s07684/,Library of Congress,Public domain
+art/grand_library/maps/stereo/curb_brokers_near.webp,"Stereograph: The Curb Brokers, Broad Street, 1909 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07684/,Library of Congress,Public domain
+art/grand_library/maps/stereo/curb_brokers_card.webp,"Stereograph: The Curb Brokers, Broad Street, 1909",https://www.loc.gov/pictures/resource/stereo.1s07684/,Library of Congress,Public domain
+art/grand_library/maps/stereo/cortlandt_ferry.webp,"Stereograph: New York from the Cortlandt Street Ferry, 1909",https://www.loc.gov/pictures/resource/stereo.1s07603/,Library of Congress,Public domain
+art/grand_library/maps/stereo/cortlandt_ferry_near.webp,"Stereograph: New York from the Cortlandt Street Ferry, 1909 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07603/,Library of Congress,Public domain
+art/grand_library/maps/stereo/cortlandt_ferry_card.webp,"Stereograph: New York from the Cortlandt Street Ferry, 1909",https://www.loc.gov/pictures/resource/stereo.1s07603/,Library of Congress,Public domain
+art/grand_library/maps/stereo/from_the_flatiron.webp,"Stereograph: From the Top of the Flatiron, 1920",https://www.loc.gov/pictures/resource/stereo.1s07794/,Library of Congress,Public domain
+art/grand_library/maps/stereo/from_the_flatiron_near.webp,"Stereograph: From the Top of the Flatiron, 1920 (depth worked out from it)",https://www.loc.gov/pictures/resource/stereo.1s07794/,Library of Congress,Public domain
+art/grand_library/maps/stereo/from_the_flatiron_card.webp,"Stereograph: From the Top of the Flatiron, 1920",https://www.loc.gov/pictures/resource/stereo.1s07794/,Library of Congress,Public domain
+art/sounds/lib_maps_*.ogg,Sounds of the map room (tools/audio/lib_maps.py),Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_maps_globe.ogg,The globe turning (tools/audio/lib_maps.py),Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/jeanne.zip,"The Hours of Jeanne d'Evreux, about 1324-28: 14 openings (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/470309,Jean Pucelle,CC0
+art/grand_library/rare/belles.zip,"The Belles Heures of Jean de France, duc de Berry, 1405-1409: 40 pages (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/470306,The Limbourg Brothers,CC0
+art/grand_library/rare/shahnama.zip,"Leaves from the Shahnama of Shah Tahmasp, about 1525: 32 pages (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/452111,Workshop of Shah Tahmasp,CC0
+art/grand_library/rare/apocalypse.zip,"The Cloisters Apocalypse, about 1330: 48 pages (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/471869,"Unknown, French",CC0
+art/grand_library/rare/voynich.zip,"The Voynich manuscript, Beinecke MS 408, early 15th century: 78 pages and 8 foldouts (tools/assets/lib_rare.py)",https://collections.library.yale.edu/catalog/2002046,Unknown,Public domain
+art/fonts/garamond*.ttf,"EB Garamond, one weight (tools/library/type.py)",https://fonts.google.com/specimen/EB+Garamond,Georg Duffner and Octavio Pardo,SIL OFL 1.1
+art/fonts/symbols*.ttf,"Signs from Noto Sans Symbols and Noto Sans Math (tools/library/type.py)",https://fonts.google.com/noto/specimen/Noto+Sans+Symbols,The Noto Project Authors,SIL OFL 1.1
+art/fonts/hebrew.ttf,Hebrew letters from Frank Ruhl Libre (tools/library/type.py),https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
+data/grand_library/hyphens.txt,"Hyphenation patterns for American English, the TeX project",https://github.com/hyphenation/tex-hyphen,Gerard D.C. Kuiken,"Copying and distribution allowed in any medium, with or without modification"
 art/textures/hospital_tile/,Glazed wall tile; drawn by tools/hospital/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/hospital_hex/,Hexagonal floor tile with cobalt flowers; drawn by tools/hospital/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/hospital_lino/,Marbled oxblood linoleum; drawn by tools/hospital/textures.py,Made for Skyrise,Skyrise,Own work
@@ -5024,3 +5310,243 @@ art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936
 art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
+art/grand_library/hall/sky.jpg,"The Reading Room's painted sky, cut from Allegory of the Planets and Continents (1752) by tools/assets/lib_hall_pictures.py",https://www.metmuseum.org/art/collection/search/437790,Giovanni Battista Tiepolo,CC0 1.0 (The Met Open Access)
+art/grand_library/hall/reader.jpg,"Young Girl Reading (about 1769), National Gallery of Art, Washington, resized by tools/assets/lib_hall_pictures.py","https://commons.wikimedia.org/wiki/File:Fragonard,_The_Reader.jpg",Jean-Honoré Fragonard,Public domain
+art/grand_library/hall/librarian.jpg,"The Librarian (about 1566), resized by tools/assets/lib_hall_pictures.py",https://commons.wikimedia.org/wiki/File:Bibliotekarien_konserverad_-_Skoklosters_slott_-_97136.tif,"Giuseppe Arcimboldo, Skokloster Castle",Public domain
+art/grand_library/hall/papers/times_1886*.webp,"Front page of The New York Times, October 29, 1886, by tools/assets/lib_hall_pictures.py",https://archive.org/details/sim_new-york-times_1886-10-29_36_10970,The New York Times,Public domain in the US (published before 1931)
+art/grand_library/hall/papers/times_1910*.webp,"Front page of The New York Times, May 30, 1910, by tools/assets/lib_hall_pictures.py",https://archive.org/details/sim_new-york-times_the-new-york-times_1910-05-30_59_19119,The New York Times,Public domain in the US (published before 1931)
+art/grand_library/hall/papers/times_1912*.webp,"Front page of The New York Times, April 16, 1912, by tools/assets/lib_hall_pictures.py",https://archive.org/details/sim_new-york-times_the-new-york-times_1912-04-16_61_19806,The New York Times,Public domain in the US (published before 1931)
+art/grand_library/hall/papers/times_1914*.webp,"Front page of The New York Times, July 29, 1914, by tools/assets/lib_hall_pictures.py",https://commons.wikimedia.org/wiki/File:New_York_Times_Frontpage_1914-07-29.png,The New York Times,Public domain in the US (published before 1931)
+art/grand_library/hall/papers/times_1918*.webp,"Front page of The New York Times, November 11, 1918, by tools/assets/lib_hall_pictures.py",https://commons.wikimedia.org/wiki/File:NYTimes-Page1-11-11-1918.jpg,The New York Times,Public domain in the US (published before 1931)
+art/grand_library/hall/papers/times_1925*.webp,"Front page of The New York Times, January 25, 1925, by tools/assets/lib_hall_pictures.py",https://archive.org/details/sim_new-york-times_1925-01-25_74_24473,The New York Times,Public domain in the US (published before 1931)
+art/grand_library/hall/papers/times_1926*.webp,"Front page of The New York Times, August 7, 1926, by tools/assets/lib_hall_pictures.py",https://archive.org/details/sim_new-york-times_1926-08-07_75_25032,The New York Times,Public domain in the US (published before 1931)
+art/grand_library/hall/papers/times_1927*.webp,"Front page of The New York Times, May 21, 1927, by tools/assets/lib_hall_pictures.py",https://archive.org/details/sim_new-york-times_1927-05-21_76_25319,The New York Times,Public domain in the US (published before 1931)
+art/grand_library/hall/papers/times_1930*.webp,"Front page of The New York Times, March 14, 1930, by tools/assets/lib_hall_pictures.py",https://archive.org/details/sim_new-york-times_1930-03-14_79_26347,The New York Times,Public domain in the US (published before 1931)
+data/grand_library/hall_dictionary.json.gz,"About 18,000 entries of Webster's Unabridged Dictionary, packed by tools/assets/lib_hall_dictionary.py",https://www.gutenberg.org/ebooks/29765,"G. & C. Merriam Co., edited by Noah Porter",Public domain in the US (published 1913)
+art/sounds/lib_hall_*.ogg,Made by tools/audio/lib_hall.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_hall_radiator.ogg,Made by tools/audio/lib_hall.py,Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/a.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/d.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/e.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/l.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/m.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/models.jpg,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/o.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/q.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/s.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/t.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/flowers.png,"Five pressed flowers, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/folio.webp,"Title page of Shakespeare's First Folio, 1623",https://commons.wikimedia.org/wiki/File:Title_page_William_Shakespeare%27s_First_Folio_1623.jpg,Martin Droeshout,Public domain
+art/grand_library/rare/glyphs.png,"Letters of the cipher manuscript, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/gutenberg.webp,"The Epistle of St. Jerome from the Gutenberg Bible, about 1455",https://commons.wikimedia.org/wiki/File:Gutenberg_bible_Old_Testament_Epistle_of_St_Jerome.jpg,Johannes Gutenberg,Public domain
+art/grand_library/rare/letter.webp,"A letter in handwriting (Homemade Apple, Apache 2.0), drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_1.png,"A palimpsest's inks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_2.png,"A palimpsest's inks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_3.png,"A palimpsest's inks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_4.png,"A palimpsest's inks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_dry_1.png,"A palimpsest's scored lines, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_dry_2.png,"A palimpsest's scored lines, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_dry_3.png,"A palimpsest's scored lines, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_dry_4.png,"A palimpsest's scored lines, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/seals.png,"Six seals, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/watermarks.png,"Seven watermarks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+data/grand_library/rare_counts.json,"How often letters come in four languages and in the Voynich manuscript, counted by tools/assets/lib_rare_art.py from the ZL transliteration",https://www.voynich.nu/data/ZL3b-n.txt,Counted for Skyrise,Own work
+art/sounds/lib_rare_breath.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_chain.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_click.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_drawer.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_gate.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_leaf.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_parchment.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_paste.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_pen.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_post.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_pour.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_press.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_wax.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_rare_brush.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_rare_burnish.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/grand_library/walls/portrait.webp,"James McNeill Whistler, Arrangement in Flesh Colour and Black: Portrait of Théodore Duret, 1883, toned by tools/assets/lib_walls.py",https://www.metmuseum.org/art/collection/search/13211,"James McNeill Whistler, The Metropolitan Museum of Art",CC0
+art/grand_library/walls/city_1911.webp,"New York skyscrapers from the Hudson River, 1911, cropped and tinted by tools/assets/lib_walls.py",https://www.loc.gov/item/2002712873/,"Library of Congress, Prints and Photographs Division",Public domain (published before 1931; no known restrictions)
+art/grand_library/walls/paper.webp,Drawn by tools/assets/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/grand_library/walls/print.webp,Drawn by tools/assets/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/materials/lib_walls_paper.tres,Wallpaper of the study between the walls,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_bell.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_chain.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_cover.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_creak.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_drawer.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_gas_on.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_grit.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_knock.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_knock_hollow.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_plate.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_push.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_roll.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_settle.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_sip.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_walls_springs.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_walls_shaft.ogg,Made by tools/audio/lib_walls.py,Made for Skyrise,Skyrise,Own work
+art/voices/lib_walls/,"Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0), aged by tools/audio/lib_walls.py",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+data/grand_library/books/pride_and_prejudice.json.gz,"Pride and Prejudice, 1813",https://www.gutenberg.org/ebooks/1342,Jane Austen,Public domain in the US
+data/grand_library/books/jane_eyre.json.gz,"Jane Eyre, 1847",https://www.gutenberg.org/ebooks/1260,Charlotte Brontë,Public domain in the US
+data/grand_library/books/wuthering_heights.json.gz,"Wuthering Heights, 1847",https://www.gutenberg.org/ebooks/768,Emily Brontë,Public domain in the US
+data/grand_library/books/my_antonia.json.gz,"My Ántonia, 1918",https://www.gutenberg.org/ebooks/242,Willa Cather,Public domain in the US
+data/grand_library/books/maggie.json.gz,"Maggie: A Girl of the Streets, 1893",https://www.gutenberg.org/ebooks/447,Stephen Crane,Public domain in the US
+data/grand_library/books/tale_of_two_cities.json.gz,"A Tale of Two Cities, 1859",https://www.gutenberg.org/ebooks/98,Charles Dickens,Public domain in the US
+data/grand_library/books/white_nights.json.gz,"White Nights and Other Stories, 1918",https://www.gutenberg.org/ebooks/36034,Fyodor Dostoyevsky,Public domain in the US
+data/grand_library/books/great_gatsby.json.gz,"The Great Gatsby, 1925",https://www.gutenberg.org/ebooks/64317,F. Scott Fitzgerald,Public domain in the US
+data/grand_library/books/room_with_a_view.json.gz,"A Room with a View, 1908",https://www.gutenberg.org/ebooks/2641,E. M. Forster,Public domain in the US
+data/grand_library/books/diary_of_a_nobody.json.gz,"The Diary of a Nobody, 1892",https://www.gutenberg.org/ebooks/1026,George and Weedon Grossmith,Public domain in the US
+data/grand_library/books/scarlet_letter.json.gz,"The Scarlet Letter, 1850",https://www.gutenberg.org/ebooks/25344,Nathaniel Hawthorne,Public domain in the US
+data/grand_library/books/three_men_in_a_boat.json.gz,"Three Men in a Boat, 1889",https://www.gutenberg.org/ebooks/308,Jerome K. Jerome,Public domain in the US
+data/grand_library/books/bartleby.json.gz,"Bartleby, the Scrivener, 1853",https://www.gutenberg.org/ebooks/11231,Herman Melville,Public domain in the US
+data/grand_library/books/mrs_dalloway.json.gz,"Mrs. Dalloway, 1925",https://www.gutenberg.org/ebooks/71865,Virginia Woolf,Public domain in the US
+data/grand_library/books/age_of_innocence.json.gz,"The Age of Innocence, 1920",https://www.gutenberg.org/ebooks/541,Edith Wharton,Public domain in the US
+data/grand_library/books/ethan_frome.json.gz,"Ethan Frome, 1911",https://www.gutenberg.org/ebooks/4517,Edith Wharton,Public domain in the US
+data/grand_library/books/meditations.json.gz,"The Thoughts of Marcus Aurelius, 1862",https://www.gutenberg.org/ebooks/15877,Marcus Aurelius,Public domain in the US
+data/grand_library/books/songs_of_innocence.json.gz,"Songs of Innocence and of Experience, 1794",https://www.gutenberg.org/ebooks/1934,William Blake,Public domain in the US
+data/grand_library/books/rur.json.gz,"R.U.R. (Rossum's Universal Robots), 1920",https://www.gutenberg.org/ebooks/59112,Karel Čapek,Public domain in the US
+data/grand_library/books/dickinson.json.gz,"Poems by Emily Dickinson, 1896",https://www.gutenberg.org/ebooks/12242,Emily Dickinson,Public domain in the US
+data/grand_library/books/waste_land.json.gz,"The Waste Land, 1922",https://www.gutenberg.org/ebooks/1321,T. S. Eliot,Public domain in the US
+data/grand_library/books/mountain_interval.json.gz,"Mountain Interval, 1916",https://www.gutenberg.org/ebooks/29345,Robert Frost,Public domain in the US
+data/grand_library/books/the_elevator.json.gz,"The Elevator: A Farce, 1885",https://www.gutenberg.org/ebooks/3401,William Dean Howells,Public domain in the US
+data/grand_library/books/weary_blues.json.gz,"The Weary Blues, 1926",https://www.gutenberg.org/ebooks/74745,Langston Hughes,Public domain in the US
+data/grand_library/books/spoon_river.json.gz,"Spoon River Anthology, 1915",https://www.gutenberg.org/ebooks/1280,Edgar Lee Masters,Public domain in the US
+data/grand_library/books/raven.json.gz,"The Raven, 1884",https://www.gutenberg.org/ebooks/17192,Edgar Allan Poe,Public domain in the US
+art/grand_library/plates/raven/,25 pictures from The Raven (tools/library/books.py),https://www.gutenberg.org/ebooks/17192,The illustrators of that edition,Public domain in the US
+data/grand_library/books/sonnets.json.gz,"Sonnets, 1609",https://www.gutenberg.org/ebooks/1041,William Shakespeare,Public domain in the US
+data/grand_library/books/hamlet.json.gz,"Hamlet, Prince of Denmark, 1603",https://www.gutenberg.org/ebooks/1524,William Shakespeare,Public domain in the US
+data/grand_library/books/midsummer.json.gz,"A Midsummer Night's Dream, 1600",https://www.gutenberg.org/ebooks/1514,William Shakespeare,Public domain in the US
+data/grand_library/books/walden.json.gz,"Walden, 1854",https://www.gutenberg.org/ebooks/205,Henry David Thoreau,Public domain in the US
+data/grand_library/books/leaves_of_grass.json.gz,"Leaves of Grass, 1892",https://www.gutenberg.org/ebooks/1322,Walt Whitman,Public domain in the US
+data/grand_library/books/importance_of_being_earnest.json.gz,"The Importance of Being Earnest, 1895",https://www.gutenberg.org/ebooks/844,Oscar Wilde,Public domain in the US
+data/grand_library/books/salome.json.gz,"Salomé, 1894",https://www.gutenberg.org/ebooks/42704,Oscar Wilde,Public domain in the US
+art/grand_library/plates/salome/,13 pictures from Salomé (tools/library/books.py),https://www.gutenberg.org/ebooks/42704,The illustrators of that edition,Public domain in the US
+data/grand_library/books/flatland.json.gz,"Flatland: A Romance of Many Dimensions, 1884",https://www.gutenberg.org/ebooks/201,Edwin A. Abbott,Public domain in the US
+art/grand_library/plates/flatland/,11 pictures from Flatland: A Romance of Many Dimensions (tools/library/books.py),https://www.gutenberg.org/ebooks/201,The illustrators of that edition,Public domain in the US
+data/grand_library/books/king_in_yellow.json.gz,"The King in Yellow, 1895",https://www.gutenberg.org/ebooks/8492,Robert W. Chambers,Public domain in the US
+data/grand_library/books/father_brown.json.gz,"The Innocence of Father Brown, 1911",https://www.gutenberg.org/ebooks/204,G. K. Chesterton,Public domain in the US
+data/grand_library/books/roger_ackroyd.json.gz,"The Murder of Roger Ackroyd, 1926",https://www.gutenberg.org/ebooks/69087,Agatha Christie,Public domain in the US
+art/grand_library/plates/roger_ackroyd/,2 pictures from The Murder of Roger Ackroyd (tools/library/books.py),https://www.gutenberg.org/ebooks/69087,The illustrators of that edition,Public domain in the US
+data/grand_library/books/christmas_carol.json.gz,"A Christmas Carol, 1843",https://www.gutenberg.org/ebooks/46,Charles Dickens,Public domain in the US
+art/grand_library/plates/christmas_carol/,8 pictures from A Christmas Carol (tools/library/books.py),https://www.gutenberg.org/ebooks/46,The illustrators of that edition,Public domain in the US
+data/grand_library/books/sherlock_holmes.json.gz,"The Adventures of Sherlock Holmes, 1892",https://www.gutenberg.org/ebooks/48320,Arthur Conan Doyle,Public domain in the US
+art/grand_library/plates/sherlock_holmes/,21 pictures from The Adventures of Sherlock Holmes (tools/library/books.py),https://www.gutenberg.org/ebooks/48320,The illustrators of that edition,Public domain in the US
+data/grand_library/books/machine_stops.json.gz,"The Eternal Moment and Other Stories, 1928",https://www.gutenberg.org/ebooks/72890,E. M. Forster,Public domain in the US
+data/grand_library/books/yellow_wallpaper.json.gz,"The Yellow Wallpaper, 1892",https://www.gutenberg.org/ebooks/1952,Charlotte Perkins Gilman,Public domain in the US
+data/grand_library/books/sleepy_hollow.json.gz,"The Legend of Sleepy Hollow, 1820",https://www.gutenberg.org/ebooks/41,Washington Irving,Public domain in the US
+data/grand_library/books/ghost_stories_antiquary.json.gz,"Ghost Stories of an Antiquary, 1904",https://www.gutenberg.org/ebooks/8486,M. R. James,Public domain in the US
+data/grand_library/books/turn_of_the_screw.json.gz,"The Turn of the Screw, 1898",https://www.gutenberg.org/ebooks/209,Henry James,Public domain in the US
+data/grand_library/books/runaway_skyscraper.json.gz,"The Runaway Skyscraper, 1919",https://www.gutenberg.org/ebooks/17355,Murray Leinster,Public domain in the US
+data/grand_library/books/poe_tales.json.gz,"The Works of Edgar Allan Poe, Volume II, 1903",https://www.gutenberg.org/ebooks/2148,Edgar Allan Poe,Public domain in the US
+data/grand_library/books/frankenstein.json.gz,"Frankenstein; or, The Modern Prometheus, 1818",https://www.gutenberg.org/ebooks/84,Mary Shelley,Public domain in the US
+data/grand_library/books/jekyll_and_hyde.json.gz,"The Strange Case of Dr. Jekyll and Mr. Hyde, 1886",https://www.gutenberg.org/ebooks/43,Robert Louis Stevenson,Public domain in the US
+data/grand_library/books/dracula.json.gz,"Dracula, 1897",https://www.gutenberg.org/ebooks/345,Bram Stoker,Public domain in the US
+data/grand_library/books/time_machine.json.gz,"The Time Machine, 1895",https://www.gutenberg.org/ebooks/35,H. G. Wells,Public domain in the US
+data/grand_library/books/hull_house.json.gz,"Twenty Years at Hull-House, 1910",https://www.gutenberg.org/ebooks/1325,Jane Addams,Public domain in the US
+data/grand_library/books/loss_of_the_titanic.json.gz,"The Loss of the S. S. Titanic, 1912",https://www.gutenberg.org/ebooks/6675,Lawrence Beesley,Public domain in the US
+data/grand_library/books/pierre_curie.json.gz,"Pierre Curie, 1923",https://www.gutenberg.org/ebooks/69617,Marie Curie,Public domain in the US
+art/grand_library/plates/pierre_curie/,7 pictures from Pierre Curie (tools/library/books.py),https://www.gutenberg.org/ebooks/69617,The illustrators of that edition,Public domain in the US
+data/grand_library/books/voyage_of_the_beagle.json.gz,"The Voyage of the Beagle, 1839",https://www.gutenberg.org/ebooks/944,Charles Darwin,Public domain in the US
+data/grand_library/books/plague_year.json.gz,"A Journal of the Plague Year, 1722",https://www.gutenberg.org/ebooks/376,Daniel Defoe,Public domain in the US
+data/grand_library/books/opium_eater.json.gz,"Confessions of an English Opium-Eater, 1821",https://www.gutenberg.org/ebooks/2040,Thomas De Quincey,Public domain in the US
+data/grand_library/books/frederick_douglass.json.gz,"Narrative of the Life of Frederick Douglass, 1845",https://www.gutenberg.org/ebooks/23,Frederick Douglass,Public domain in the US
+data/grand_library/books/souls_of_black_folk.json.gz,"The Souls of Black Folk, 1903",https://www.gutenberg.org/ebooks/408,W. E. B. Du Bois,Public domain in the US
+data/grand_library/books/benjamin_franklin.json.gz,"Autobiography of Benjamin Franklin, 1791",https://www.gutenberg.org/ebooks/20203,Benjamin Franklin,Public domain in the US
+art/grand_library/plates/benjamin_franklin/,41 pictures from Autobiography of Benjamin Franklin (tools/library/books.py),https://www.gutenberg.org/ebooks/20203,The illustrators of that edition,Public domain in the US
+data/grand_library/books/houdini.json.gz,"Miracle Mongers and Their Methods, 1920",https://www.gutenberg.org/ebooks/435,Harry Houdini,Public domain in the US
+data/grand_library/books/helen_keller.json.gz,"The Story of My Life, 1903",https://www.gutenberg.org/ebooks/2397,Helen Keller,Public domain in the US
+data/grand_library/books/popular_delusions.json.gz,"Extraordinary Popular Delusions and the Madness of Crowds, 1841",https://www.gutenberg.org/ebooks/24518,Charles Mackay,Public domain in the US
+data/grand_library/books/first_summer_sierra.json.gz,"My First Summer in the Sierra, 1911",https://www.gutenberg.org/ebooks/32540,John Muir,Public domain in the US
+art/grand_library/plates/first_summer_sierra/,28 pictures from My First Summer in the Sierra (tools/library/books.py),https://www.gutenberg.org/ebooks/32540,The illustrators of that edition,Public domain in the US
+data/grand_library/books/south.json.gz,"South: The Story of Shackleton's Last Expedition, 1919",https://www.gutenberg.org/ebooks/5199,Ernest Shackleton,Public domain in the US
+art/grand_library/plates/south/,94 pictures from South: The Story of Shackleton's Last Expedition (tools/library/books.py),https://www.gutenberg.org/ebooks/5199,The illustrators of that edition,Public domain in the US
+data/grand_library/books/sailing_alone.json.gz,"Sailing Alone Around the World, 1900",https://www.gutenberg.org/ebooks/6317,Joshua Slocum,Public domain in the US
+art/grand_library/plates/sailing_alone/,66 pictures from Sailing Alone Around the World (tools/library/books.py),https://www.gutenberg.org/ebooks/6317,The illustrators of that edition,Public domain in the US
+data/grand_library/books/travels_with_a_donkey.json.gz,"Travels with a Donkey in the Cévennes, 1879",https://www.gutenberg.org/ebooks/535,Robert Louis Stevenson,Public domain in the US
+data/grand_library/books/how_to_live.json.gz,"How to Live on 24 Hours a Day, 1910",https://www.gutenberg.org/ebooks/2274,Arnold Bennett,Public domain in the US
+data/grand_library/books/devils_dictionary.json.gz,"The Devil's Dictionary, 1911",https://www.gutenberg.org/ebooks/972,Ambrose Bierce,Public domain in the US
+data/grand_library/books/enemies_of_books.json.gz,"The Enemies of Books, 1880",https://www.gutenberg.org/ebooks/1302,William Blades,Public domain in the US
+data/grand_library/books/patience.json.gz,"Illustrated Games of Patience, 1874",https://www.gutenberg.org/ebooks/21642,Lady Adelaide Cadogan,Public domain in the US
+art/grand_library/plates/patience/,47 pictures from Illustrated Games of Patience (tools/library/books.py),https://www.gutenberg.org/ebooks/21642,The illustrators of that edition,Public domain in the US
+data/grand_library/books/bookbinding.json.gz,"Bookbinding, and the Care of Books, 1901",https://www.gutenberg.org/ebooks/26672,Douglas Cockerell,Public domain in the US
+art/grand_library/plates/bookbinding/,"129 pictures from Bookbinding, and the Care of Books (tools/library/books.py)",https://www.gutenberg.org/ebooks/26672,The illustrators of that edition,Public domain in the US
+data/grand_library/books/origin_of_species.json.gz,"On the Origin of Species, 1859",https://www.gutenberg.org/ebooks/1228,Charles Darwin,Public domain in the US
+data/grand_library/books/canterbury_puzzles.json.gz,"The Canterbury Puzzles, 1907",https://www.gutenberg.org/ebooks/27635,Henry E. Dudeney,Public domain in the US
+art/grand_library/plates/canterbury_puzzles/,160 pictures from The Canterbury Puzzles (tools/library/books.py),https://www.gutenberg.org/ebooks/27635,The illustrators of that edition,Public domain in the US
+data/grand_library/books/candle.json.gz,"The Chemical History of a Candle, 1861",https://www.gutenberg.org/ebooks/14474,Michael Faraday,Public domain in the US
+data/grand_library/books/boston_cook_book.json.gz,"The Boston Cooking-School Cook Book, 1896",https://www.gutenberg.org/ebooks/65061,Fannie Merritt Farmer,Public domain in the US
+data/grand_library/books/vocabulum.json.gz,"Vocabulum; or, The Rogue's Lexicon, 1859",https://www.gutenberg.org/ebooks/52320,George W. Matsell,Public domain in the US
+data/grand_library/books/book_of_tea.json.gz,"The Book of Tea, 1906",https://www.gutenberg.org/ebooks/769,Kakuzo Okakura,Public domain in the US
+data/grand_library/books/etiquette.json.gz,"Etiquette, 1922",https://www.gutenberg.org/ebooks/14314,Emily Post,Public domain in the US
+art/grand_library/plates/etiquette/,31 pictures from Etiquette (tools/library/books.py),https://www.gutenberg.org/ebooks/14314,The illustrators of that edition,Public domain in the US
+data/grand_library/books/pleasures_of_the_telescope.json.gz,"Pleasures of the Telescope, 1901",https://www.gutenberg.org/ebooks/28752,Garrett P. Serviss,Public domain in the US
+art/grand_library/plates/pleasures_of_the_telescope/,48 pictures from Pleasures of the Telescope (tools/library/books.py),https://www.gutenberg.org/ebooks/28752,The illustrators of that edition,Public domain in the US
+data/grand_library/books/elements_of_style.json.gz,"The Elements of Style, 1918",https://www.gutenberg.org/ebooks/37134,William Strunk,Public domain in the US
+data/grand_library/books/knots.json.gz,"Knots, Splices and Rope Work, 1917",https://www.gutenberg.org/ebooks/13510,A. Hyatt Verrill,Public domain in the US
+art/grand_library/plates/knots/,"148 pictures from Knots, Splices and Rope Work (tools/library/books.py)",https://www.gutenberg.org/ebooks/13510,The illustrators of that edition,Public domain in the US
+data/grand_library/books/early_airplane.json.gz,"The Early History of the Airplane, 1922",https://www.gutenberg.org/ebooks/25420,Orville and Wilbur Wright,Public domain in the US
+art/grand_library/plates/early_airplane/,12 pictures from The Early History of the Airplane (tools/library/books.py),https://www.gutenberg.org/ebooks/25420,The illustrators of that edition,Public domain in the US
+data/grand_library/books/stories_from_andersen.json.gz,"Stories from Hans Andersen, 1911",https://www.gutenberg.org/ebooks/17860,Hans Christian Andersen,Public domain in the US
+art/grand_library/plates/stories_from_andersen/,29 pictures from Stories from Hans Andersen (tools/library/books.py),https://www.gutenberg.org/ebooks/17860,The illustrators of that edition,Public domain in the US
+data/grand_library/books/wizard_of_oz.json.gz,"The Wonderful Wizard of Oz, 1900",https://www.gutenberg.org/ebooks/43936,L. Frank Baum,Public domain in the US
+art/grand_library/plates/wizard_of_oz/,145 pictures from The Wonderful Wizard of Oz (tools/library/books.py),https://www.gutenberg.org/ebooks/43936,The illustrators of that edition,Public domain in the US
+data/grand_library/books/velveteen_rabbit.json.gz,"The Velveteen Rabbit, 1922",https://www.gutenberg.org/ebooks/11757,Margery Williams Bianco,Public domain in the US
+art/grand_library/plates/velveteen_rabbit/,7 pictures from The Velveteen Rabbit (tools/library/books.py),https://www.gutenberg.org/ebooks/11757,The illustrators of that edition,Public domain in the US
+data/grand_library/books/hand_shadows.json.gz,"Hand Shadows to Be Thrown upon the Wall, 1859",https://www.gutenberg.org/ebooks/12962,Henry Bursill,Public domain in the US
+art/grand_library/plates/hand_shadows/,18 pictures from Hand Shadows to Be Thrown upon the Wall (tools/library/books.py),https://www.gutenberg.org/ebooks/12962,The illustrators of that edition,Public domain in the US
+data/grand_library/books/house_that_jack_built.json.gz,"The House That Jack Built, 1878",https://www.gutenberg.org/ebooks/12109,Randolph Caldecott,Public domain in the US
+art/grand_library/plates/house_that_jack_built/,33 pictures from The House That Jack Built (tools/library/books.py),https://www.gutenberg.org/ebooks/12109,The illustrators of that edition,Public domain in the US
+data/grand_library/books/alice.json.gz,"Alice's Adventures in Wonderland, 1865",https://www.gutenberg.org/ebooks/11,Lewis Carroll,Public domain in the US
+art/grand_library/plates/alice/,41 pictures from Alice's Adventures in Wonderland (tools/library/books.py),https://www.gutenberg.org/ebooks/114,John Tenniel,Public domain in the US
+data/grand_library/books/looking_glass.json.gz,"Through the Looking-Glass, 1871",https://www.gutenberg.org/ebooks/12,Lewis Carroll,Public domain in the US
+data/grand_library/books/babys_own_aesop.json.gz,"The Baby's Own Aesop, 1887",https://www.gutenberg.org/ebooks/25433,Walter Crane,Public domain in the US
+art/grand_library/plates/babys_own_aesop/,60 pictures from The Baby's Own Aesop (tools/library/books.py),https://www.gutenberg.org/ebooks/25433,The illustrators of that edition,Public domain in the US
+data/grand_library/books/wind_in_the_willows.json.gz,"The Wind in the Willows, 1908",https://www.gutenberg.org/ebooks/27805,Kenneth Grahame,Public domain in the US
+art/grand_library/plates/wind_in_the_willows/,3 pictures from The Wind in the Willows (tools/library/books.py),https://www.gutenberg.org/ebooks/27805,The illustrators of that edition,Public domain in the US
+data/grand_library/books/under_the_window.json.gz,"Under the Window, 1879",https://www.gutenberg.org/ebooks/22888,Kate Greenaway,Public domain in the US
+art/grand_library/plates/under_the_window/,44 pictures from Under the Window (tools/library/books.py),https://www.gutenberg.org/ebooks/22888,The illustrators of that edition,Public domain in the US
+data/grand_library/books/grimm.json.gz,"Household Stories, 1882",https://www.gutenberg.org/ebooks/19068,Jacob and Wilhelm Grimm,Public domain in the US
+art/grand_library/plates/grimm/,113 pictures from Household Stories (tools/library/books.py),https://www.gutenberg.org/ebooks/19068,The illustrators of that edition,Public domain in the US
+data/grand_library/books/just_so.json.gz,"Just So Stories, 1902",https://www.gutenberg.org/ebooks/32488,Rudyard Kipling,Public domain in the US
+art/grand_library/plates/just_so/,61 pictures from Just So Stories (tools/library/books.py),https://www.gutenberg.org/ebooks/32488,The illustrators of that edition,Public domain in the US
+data/grand_library/books/nonsense.json.gz,"Nonsense Books, 1888",https://www.gutenberg.org/ebooks/13650,Edward Lear,Public domain in the US
+art/grand_library/plates/nonsense/,444 pictures from Nonsense Books (tools/library/books.py),https://www.gutenberg.org/ebooks/13650,The illustrators of that edition,Public domain in the US
+data/grand_library/books/winnie_the_pooh.json.gz,"Winnie-the-Pooh, 1926",https://www.gutenberg.org/ebooks/67098,A. A. Milne,Public domain in the US
+art/grand_library/plates/winnie_the_pooh/,112 pictures from Winnie-the-Pooh (tools/library/books.py),https://www.gutenberg.org/ebooks/67098,The illustrators of that edition,Public domain in the US
+data/grand_library/books/peter_rabbit.json.gz,"The Tale of Peter Rabbit, 1902",https://www.gutenberg.org/ebooks/14838,Beatrix Potter,Public domain in the US
+art/grand_library/plates/peter_rabbit/,28 pictures from The Tale of Peter Rabbit (tools/library/books.py),https://www.gutenberg.org/ebooks/14838,The illustrators of that edition,Public domain in the US
+data/grand_library/books/squirrel_nutkin.json.gz,"The Tale of Squirrel Nutkin, 1903",https://www.gutenberg.org/ebooks/14872,Beatrix Potter,Public domain in the US
+art/grand_library/plates/squirrel_nutkin/,28 pictures from The Tale of Squirrel Nutkin (tools/library/books.py),https://www.gutenberg.org/ebooks/14872,The illustrators of that edition,Public domain in the US
+data/grand_library/books/tailor_of_gloucester.json.gz,"The Tailor of Gloucester, 1903",https://www.gutenberg.org/ebooks/14868,Beatrix Potter,Public domain in the US
+art/grand_library/plates/tailor_of_gloucester/,29 pictures from The Tailor of Gloucester (tools/library/books.py),https://www.gutenberg.org/ebooks/14868,The illustrators of that edition,Public domain in the US
+data/grand_library/books/treasure_island.json.gz,"Treasure Island, 1883",https://www.gutenberg.org/ebooks/27780,Robert Louis Stevenson,Public domain in the US
+art/grand_library/plates/treasure_island/,15 pictures from Treasure Island (tools/library/books.py),https://www.gutenberg.org/ebooks/27780,The illustrators of that edition,Public domain in the US
+data/grand_library/books/ten_days_mad_house.json.gz,"Ten Days in a Mad-House, 1887",https://www.gutenberg.org/ebooks/59899,Nellie Bly,Public domain in the US
+art/grand_library/plates/ten_days_mad_house/,25 pictures from Ten Days in a Mad-House (tools/library/books.py),https://www.gutenberg.org/ebooks/59899,The illustrators of that edition,Public domain in the US
+art/grand_library/plates/birds_eye_new_york/,23 pictures from Views of New York: A Portfolio (tools/library/plates.py),https://www.metmuseum.org/art/collection,Various hands,Public domain in the US
+data/grand_library/books/four_million.json.gz,"The Four Million, 1906",https://www.gutenberg.org/ebooks/2776,O. Henry,Public domain in the US
+data/grand_library/books/nooks_and_corners.json.gz,"Nooks and Corners of Old New York, 1899",https://www.gutenberg.org/ebooks/39789,Charles Hemstreet,Public domain in the US
+art/grand_library/plates/nooks_and_corners/,33 pictures from Nooks and Corners of Old New York (tools/library/books.py),https://www.gutenberg.org/ebooks/39789,The illustrators of that edition,Public domain in the US
+data/grand_library/books/new_york_subway.json.gz,"The New York Subway: Its Construction and Equipment, 1904",https://www.gutenberg.org/ebooks/17569,Interborough Rapid Transit Company,Public domain in the US
+art/grand_library/plates/new_york_subway/,127 pictures from The New York Subway: Its Construction and Equipment (tools/library/books.py),https://www.gutenberg.org/ebooks/17569,The illustrators of that edition,Public domain in the US
+data/grand_library/books/brooklyn_bridge.json.gz,"Opening Ceremonies of the New York and Brooklyn Bridge, 1883",https://www.gutenberg.org/ebooks/28191,Various,Public domain in the US
+art/grand_library/plates/fifth_avenue/,33 pictures from Both Sides of Fifth Avenue (tools/library/plates.py),https://archive.org/details/collinsbothsides00newy,J. F. L. Collins,Public domain in the US
+data/grand_library/books/making_of_an_american.json.gz,"The Making of an American, 1901",https://www.gutenberg.org/ebooks/6125,Jacob A. Riis,Public domain in the US
+art/grand_library/plates/old_manhattan/,32 pictures from King's Views of New York (tools/library/plates.py),https://archive.org/details/kingsviewsnewyor00king,Moses King,Public domain in the US
+data/grand_library/books/old_new_york.json.gz,"Old New York, 1924",https://www.gutenberg.org/ebooks/61297,Edith Wharton,Public domain in the US
+art/grand_library/plates/birds_of_america/,40 pictures from The Birds of America (tools/library/plates.py),https://archive.org/details/birdsofamericafr01audu,John James Audubon,Public domain in the US
+data/grand_library/books/were_wolves.json.gz,"The Book of Were-Wolves, 1865",https://www.gutenberg.org/ebooks/5324,Sabine Baring-Gould,Public domain in the US
+data/grand_library/books/marriage_of_heaven_and_hell.json.gz,"The Marriage of Heaven and Hell, 1790",https://www.gutenberg.org/ebooks/45315,William Blake,Public domain in the US
+data/grand_library/books/urn_burial.json.gz,"Religio Medici and Hydriotaphia, 1658",https://www.gutenberg.org/ebooks/586,Sir Thomas Browne,Public domain in the US
+art/grand_library/plates/euclid/,34 pictures from The Elements of Euclid (tools/library/plates.py),https://archive.org/details/firstsixbooksofe00eucl,Oliver Byrne,Public domain in the US
+data/grand_library/books/culpeper.json.gz,"The Complete Herbal, 1653",https://www.gutenberg.org/ebooks/49513,Nicholas Culpeper,Public domain in the US
+art/grand_library/plates/ornamental_alphabets/,40 pictures from The Book of Ornamental Alphabets (tools/library/plates.py),https://www.gutenberg.org/ebooks/23450,F. Delamotte,Public domain in the US
+art/grand_library/plates/art_forms_in_nature/,39 pictures from Art Forms in Nature (tools/library/plates.py),https://archive.org/details/kunstformenderna01haec,Ernst Haeckel,Public domain in the US
+data/grand_library/books/dance_of_death.json.gz,"The Dance of Death, 1538",https://www.gutenberg.org/ebooks/21790,Hans Holbein,Public domain in the US
+art/grand_library/plates/dance_of_death/,49 pictures from The Dance of Death (tools/library/books.py),https://www.gutenberg.org/ebooks/21790,The illustrators of that edition,Public domain in the US
+art/grand_library/plates/micrographia/,38 pictures from Micrographia (tools/library/plates.py),https://www.gutenberg.org/ebooks/15491,Robert Hooke,Public domain in the US
+art/grand_library/plates/grammar_of_ornament/,39 pictures from The Grammar of Ornament (tools/library/plates.py),https://archive.org/details/gri_33125008700086,Owen Jones,Public domain in the US
+art/grand_library/plates/insects_of_surinam/,34 pictures from The Insects of Surinam (tools/library/plates.py),https://archive.org/details/Metamorphosisin00Meri,Maria Sibylla Merian,Public domain in the US
+art/grand_library/plates/historical_atlas/,37 pictures from Historical Atlas (tools/library/plates.py),https://archive.org/details/historicalatlas00shep_0,William R. Shepherd,Public domain in the US

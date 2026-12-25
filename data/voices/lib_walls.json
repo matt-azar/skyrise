@@ -1,0 +1,28 @@
+{
+ "lines": {
+  "cylinder_1": {
+   "voice": "af_kore",
+   "effect": "tape",
+   "speed": 0.84,
+   "text": "November 1911. The library opened tonight. I asked for a front door without a lock. The architect thought it was a mistake in the drawings."
+  },
+  "cylinder_2": {
+   "voice": "af_kore",
+   "effect": "tape",
+   "speed": 0.84,
+   "text": "January 1919. The trustees want to close at six o'clock. I stayed in the Reading Room on Tuesday night and counted eleven readers after midnight. I will send them the number."
+  },
+  "cylinder_3": {
+   "voice": "af_kore",
+   "effect": "tape",
+   "speed": 0.84,
+   "text": "October 1924. We have two hundred thousand volumes. Mr. Pym has started the catalog again from the letter A."
+  },
+  "cylinder_4": {
+   "voice": "af_kore",
+   "effect": "tape",
+   "speed": 0.84,
+   "text": "February 1931. I signed the will this morning. The money goes to the library on the condition that it never closes. Mr. Pym was the witness."
+  }
+ }
+}

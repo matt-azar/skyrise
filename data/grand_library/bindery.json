@@ -1,0 +1,297 @@
+{
+	"faces": [
+		{
+			"font": "serif",
+			"name": "Old Face"
+		},
+		{
+			"font": "serif_bold",
+			"name": "Old Face Bold"
+		},
+		{
+			"font": "serif_italic",
+			"name": "Italic"
+		},
+		{
+			"font": "masthead",
+			"name": "Black Letter"
+		},
+		{
+			"font": "deco",
+			"name": "Limelight"
+		},
+		{
+			"font": "bold",
+			"name": "Playbill"
+		},
+		{
+			"font": "typed",
+			"name": "Typewriter"
+		},
+		{
+			"font": "round",
+			"name": "Fat Face"
+		}
+	],
+	"ornaments": [
+		{
+			"id": "anchor",
+			"name": "The anchor and dolphin of Aldus, Venice, 1502"
+		},
+		{
+			"id": "olive",
+			"name": "The olive tree of Robert Estienne, Paris"
+		},
+		{
+			"id": "vine",
+			"name": "The elm and vine of the Elzevirs, Leiden"
+		},
+		{
+			"id": "compasses",
+			"name": "The compasses of Plantin, Antwerp"
+		},
+		{
+			"id": "sunrise",
+			"name": "The sunrise of John Day, London"
+		},
+		{
+			"id": "caxton",
+			"name": "The mark of William Caxton, Westminster"
+		},
+		{
+			"id": "time",
+			"name": "Old Time, for Guillaume Chaudière, Paris"
+		},
+		{
+			"id": "squirrel",
+			"name": "The squirrel of David Nutt, London"
+		},
+		{
+			"id": "cat",
+			"name": "Bewick's cat"
+		},
+		{
+			"id": "hedgehog",
+			"name": "Bewick's hedgehog"
+		},
+		{
+			"id": "angler",
+			"name": "Bewick's angler"
+		},
+		{
+			"id": "crow",
+			"name": "Bewick's crow"
+		},
+		{
+			"id": "none",
+			"name": "None"
+		}
+	],
+	"papers": [
+		{
+			"id": "marble_peacock",
+			"name": "Peacock"
+		},
+		{
+			"id": "marble_autumn",
+			"name": "Autumn peacock"
+		},
+		{
+			"id": "marble_bouquet",
+			"name": "Bouquet"
+		},
+		{
+			"id": "marble_american",
+			"name": "American"
+		},
+		{
+			"id": "marble_fancy",
+			"name": "Fancy"
+		},
+		{
+			"id": "marble_vein",
+			"name": "Gray vein"
+		},
+		{
+			"id": "marble_garnet",
+			"name": "Garnet"
+		},
+		{
+			"id": "marble_stone",
+			"name": "Olive stone"
+		}
+	],
+	"starts": [
+		{
+			"name": "A diary",
+			"title": "My Diary",
+			"text": "# Monday\n\nToday I\n\n# Tuesday\n\n"
+		},
+		{
+			"name": "A letter",
+			"title": "A Letter",
+			"text": "Dear \n\nI am writing to you from the library on the twenty-eighth floor.\n\nYours,\n"
+		},
+		{
+			"name": "A family history",
+			"title": "A Family History",
+			"text": "# My grandparents\n\nMy grandparents were born in\n\n# My parents\n\n\n\n# Our home\n\n"
+		},
+		{
+			"name": "A recipe book",
+			"title": "Recipes",
+			"text": "# Pancakes\n\n1 cup of flour\n1 cup of milk\n1 egg\n\nMix the batter and let it stand for ten minutes. Fry it in butter.\n\n# "
+		},
+		{
+			"name": "A travel journal",
+			"title": "A Journey",
+			"text": "# Setting out\n\nI left home at\n\n# Arriving\n\n"
+		},
+		{
+			"name": "A story",
+			"title": "A Story",
+			"text": "# Chapter 1\n\nThe night train left the city at ten past eleven with four passengers.\n\n# Chapter 2\n\n"
+		},
+		{
+			"name": "Poems",
+			"title": "Poems",
+			"text": "# First poem\n\n\n\n# Second poem\n\n"
+		}
+	],
+	"card_lines": [
+		[
+			"Your name",
+			"Please return this book."
+		],
+		[
+			"The Lanthorn Library",
+			"28th floor"
+		],
+		[
+			"Reading",
+			"Please do not disturb."
+		]
+	],
+	"prints": {
+		"plain": [
+			"A page of The Story of the Glittering Plain. William Morris, Kelmscott Press, 1894.",
+			"Morris designed the type and the borders."
+		],
+		"title": [
+			"The Story of the Glittering Plain. Kelmscott Press, 1894.",
+			"Morris designed the title page himself."
+		],
+		"troy": [
+			"The Recuyell of the Historyes of Troye. Kelmscott Press, 1892.",
+			"Caxton printed the first edition in about 1473. It was the first book printed in English."
+		],
+		"caslon": [
+			"A specimen of W. Caslon and Son, London, 1764.",
+			"Caslon's type was used across Britain and its colonies."
+		],
+		"alphabet": [
+			"Caslon Oldstyle, roman and italic.",
+			"The long s was used inside words until about 1800."
+		],
+		"exhibition": [
+			"A poster by Frederic Goudy, New York, 1916.",
+			"Goudy designed more than a hundred typefaces."
+		],
+		"printers": [
+			"The printers. Woodcut by Jost Amman, 1564.",
+			"One man inks the type while the other changes the sheet."
+		],
+		"press": [
+			"The press of Badius, Paris. Woodcut, 1520.",
+			"It is one of the earliest pictures of a printing press."
+		],
+		"binder": [
+			"The bookbinder. Woodcut by Jost Amman, 16th century.",
+			"The man at the back is sewing a book on a frame."
+		],
+		"foundry": [
+			"Caslon's type foundry. Engraving, 1750.",
+			"The men are casting type by hand."
+		],
+		"upper": [
+			"The upper case, 1866.",
+			"Printers kept capitals in the upper of two cases."
+		],
+		"lower": [
+			"The lower case, 1866.",
+			"The most used letters have the largest boxes."
+		],
+		"thumb": [
+			"Thomas Bewick his mark.",
+			"Bewick printed his thumbprint on his receipts."
+		]
+	},
+	"drawers": [
+		"OLD FACE 24",
+		"OLD FACE 18",
+		"ITALIC 18",
+		"BLACK LETTER 24",
+		"MIXED TYPE, TO SORT",
+		"LIMELIGHT 36",
+		"PLAYBILL 60, WOOD",
+		"ORNAMENTS",
+		"SPACES",
+		"STRING AND TOOLS"
+	],
+	"quotes": [
+		{"book": "pride_and_prejudice", "words": "IT is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife."},
+		{"book": "jane_eyre", "words": "“I am no bird; and no net ensnares me; I am a free human being with an independent will, which I now exert to leave you.”"},
+		{"book": "walden", "words": "I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived."},
+		{"book": "walden", "words": "Why should we be in such desperate haste to succeed, and in such desperate enterprises? If a man does not keep pace with his companions, perhaps it is because he hears a different drummer. Let him step to the music which he hears, however measured or far away."},
+		{"book": "walden", "words": "The mass of men lead lives of quiet desperation. What is called resignation is confirmed desperation."},
+		{"book": "room_with_a_view", "words": "“Then make my boy think like us. Make him realize that by the side of the everlasting Why there is a Yes—a transitory Yes if you like, but a Yes.”"},
+		{"book": "sonnets", "words": "Shall I compare thee to a summer’s day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer’s lease hath all too short a date:\nSometime too hot the eye of heaven shines,\nAnd often is his gold complexion dimm’d,\nAnd every fair from fair sometime declines,\nBy chance, or nature’s changing course untrimm’d:\nBut thy eternal summer shall not fade,\nNor lose possession of that fair thou ow’st,\nNor shall death brag thou wander’st in his shade,\nWhen in eternal lines to time thou grow’st,\n    So long as men can breathe, or eyes can see,\n    So long lives this, and this gives life to thee."},
+		{"book": "sonnets", "words": "Let me not to the marriage of true minds\nAdmit impediments. Love is not love\nWhich alters when it alteration finds,\nOr bends with the remover to remove:\nO, no! it is an ever-fixed mark,\nThat looks on tempests and is never shaken;\nIt is the star to every wandering bark,\nWhose worth’s unknown, although his height be taken.\nLove’s not Time’s fool, though rosy lips and cheeks\nWithin his bending sickle’s compass come;\nLove alters not with his brief hours and weeks,\nBut bears it out even to the edge of doom.\n    If this be error and upon me prov’d,\n    I never writ, nor no man ever lov’d."},
+		{"book": "dickinson", "words": "Hope is the thing with feathers\nThat perches in the soul,\nAnd sings the tune without the words,\nAnd never stops at all,"},
+		{"book": "dickinson", "words": "There is no frigate like a book\n  To take us lands away,\nNor any coursers like a page\n  Of prancing poetry.\nThis traverse may the poorest take\n  Without oppress of toll;\nHow frugal is the chariot\n  That bears a human soul!"},
+		{"book": "dickinson", "words": "I'm nobody! Who are you?\nAre you nobody, too?\nThen there 's a pair of us — don't tell!\nThey 'd banish us, you know."},
+		{"book": "raven", "words": "Once upon a midnight dreary, while I pondered, weak and weary,\nOver many a quaint and curious volume of forgotten lore,\nWhile I nodded, nearly napping, suddenly there came a tapping,\nAs of some one gently rapping, rapping at my chamber door.\n\"'T is some visiter,\" I muttered, \"tapping at my chamber door—\n          Only this, and nothing more.\""},
+		{"book": "sherlock_holmes", "words": "You see, but you do not observe."},
+		{"book": "alice", "words": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”"},
+		{"book": "alice", "words": "“Oh, you can’t help that,” said the Cat: “we’re all mad here. I’m mad. You’re mad.”"},
+		{"book": "looking_glass", "words": "“I daresay you haven’t had much practice,” said the Queen. “When I was your age, I always did it for half-an-hour a day. Why, sometimes I’ve believed as many as six impossible things before breakfast. There goes the shawl again!”"},
+		{"book": "looking_glass", "words": "“A slow sort of country!” said the Queen. “Now, _here_, you see, it takes all the running _you_ can do, to keep in the same place. If you want to get somewhere else, you must run at least twice as fast as that!”"},
+		{"book": "wind_in_the_willows", "words": "\"Nice? It's the _only_ thing,\" said the Water Rat solemnly as he leant forward for his stroke. \"Believe me, my young friend, there is _nothing_—absolute nothing—half so much worth doing as simply messing about in boats. Simply messing,\" he went on dreamily: \"messing—about—in—boats; messing—\""},
+		{"book": "dracula", "words": "“Listen to them—the children of the night. What music they make!”"},
+		{"book": "time_machine", "words": "There is no intelligence where there is no change and no need of change."},
+		{"book": "meditations", "words": "27. The Pythagoreans bid us in the morning look to the heavens that we may be reminded of those bodies which continually do the same things and in the same manner perform their work, and also be reminded of their purity and nudity. For there is no veil over a star."},
+		{"book": "christmas_carol", "words": "Marley was dead: to begin with. There is no doubt whatever about that. The register of his burial was signed by the clergyman, the clerk, the undertaker, and the chief mourner. Scrooge signed it: and Scrooge’s name was good upon ’Change, for anything he chose to put his hand to. Old Marley was as dead as a door-nail."},
+		{"book": "leaves_of_grass", "words": "I celebrate myself, and sing myself,\nAnd what I assume you shall assume,\nFor every atom belonging to me as good belongs to you."},
+		{"book": "leaves_of_grass", "words": "Do I contradict myself?\nVery well then I contradict myself,\n(I am large, I contain multitudes.)"},
+		{"book": "frederick_douglass", "words": "You have seen how a man was made a slave; you shall see how a slave was made a man."},
+		{"book": "helen_keller", "words": "I knew then that \"w-a-t-e-r\" meant the wonderful cool something that was flowing over my hand."},
+		{"book": "great_gatsby", "words": "So we beat on, boats against the current, borne back ceaselessly into the past."},
+		{"book": "mrs_dalloway", "words": "Mrs. Dalloway said she would buy the flowers herself."},
+		{"book": "ethan_frome", "words": "I had the story, bit by bit, from various people, and, as generally happens in such cases, each time it was a different story."},
+		{"book": "three_men_in_a_boat", "words": "It always does seem to me that I am doing more work than I should do. It is not that I object to the work, mind you; I like work: it fascinates me. I can sit and look at it for hours. I love to keep it by me: the idea of getting rid of it nearly breaks my heart."},
+		{"book": "scarlet_letter", "words": "“Be true! Be true! Be true! Show freely to the world, if not your worst, yet some trait whereby the worst may be inferred!”"},
+		{"book": "importance_of_being_earnest", "words": "The truth is rarely pure and never simple. Modern life would be very tedious if it were either, and modern literature a complete impossibility!"},
+		{"book": "devils_dictionary", "words": "ALONE, adj. In bad company."},
+		{"book": "elements_of_style", "words": "Vigorous writing is concise. A sentence should contain no unnecessary words, a paragraph no unnecessary sentences, for the same reason that a drawing should have no unnecessary lines and a machine no unnecessary parts. This requires not that the writer make all his sentences short, or that he avoid all detail and treat his subjects only in outline, but that he make every word tell."},
+		{"book": "enemies_of_books", "words": "Your bookworm is a shy, lazy beast, and takes a day or two to recover his appetite after being \"evicted.\""},
+		{"book": "mountain_interval", "words": "_I shall be telling this with a sigh_\n_Somewhere ages and ages hence:_\n_Two roads diverged in a wood, and I––_\n_I took the one less traveled by,_\n_And that has made all the difference._"},
+		{"book": "wizard_of_oz", "words": "There is no place like home."},
+		{"book": "candle", "words": "The candle itself is now made to light up the dark places of nature; the blowpipe and the prism are adding to our knowledge of the earth’s crust; but the torch must come first."},
+		{"book": "sailing_alone", "words": "To face the elements is, to be sure, no light matter when the sea is in its grandest mood. You must then know the sea, and know that you know it, and not forget that it was made to be sailed over."},
+		{"book": "book_of_tea", "words": "Tea began as a medicine and grew into a beverage. In China, in the eighth century, it entered the realm of poetry as one of the polite amusements. The fifteenth century saw Japan ennoble it into a religion of aestheticism—Teaism. Teaism is a cult founded on the adoration of the beautiful among the sordid facts of everyday existence."},
+		{"book": "wuthering_heights", "words": "I lingered round them, under that benign sky: watched the moths fluttering among the heath and harebells, listened to the soft wind breathing through the grass, and wondered how any one could ever imagine unquiet slumbers for the sleepers in that quiet earth."},
+		{"book": "hamlet", "words": "There are more things in heaven and earth, Horatio,\nThan are dreamt of in your philosophy."},
+		{"book": "hamlet", "words": "To be, or not to be, that is the question:\nWhether ’tis nobler in the mind to suffer\nThe slings and arrows of outrageous fortune,\nOr to take arms against a sea of troubles,\nAnd by opposing end them?"},
+		{"book": "midsummer", "words": "The course of true love never did run smooth."},
+		{"book": "machine_stops", "words": "Man, the flower of all flesh, the noblest of all creatures visible, man who had once made god in his image, and had mirrored his strength on the constellations, beautiful naked man was dying, strangled in the garments that he had woven."},
+		{"book": "origin_of_species", "words": "There is grandeur in this view of life, with its several powers, having been originally breathed into a few forms or into one; and that, whilst this planet has gone cycling on according to the fixed law of gravity, from so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved."},
+		{"book": "popular_delusions", "words": "Men, it has been well said, think in herds; it will be seen that they go mad in herds, while they only recover their senses slowly, and one by one."},
+		{"book": "first_summer_sierra", "words": "When we try to pick out anything by itself, we find it hitched to everything else in the universe. One fancies a heart like our own must be beating in every crystal and cell, and we feel like stopping to speak to the plants and animals as friendly fellow mountaineers. Nature as a poet, an enthusiastic workingman, becomes more and more visible the farther and higher we go; for the mountains are fountains—beginning places, however related to sources beyond mortal ken."},
+		{"book": "velveteen_rabbit", "words": "\"Real isn't how you are made,\" said the Skin Horse. \"It's a thing that happens to you. When a child loves you for a long, long time, not just to play with, but REALLY loves you, then you become Real.\""},
+		{"book": "how_to_live", "words": "You wake up in the morning, and lo! your purse is magically filled with twenty-four hours of the unmanufactured tissue of the universe of your life! It is yours. It is the most precious of possessions. A highly singular commodity, showered upon you in a manner as singular as the commodity itself!"},
+		{"book": "travels_with_a_donkey", "words": "For my part, I travel not to go anywhere, but to go. I travel for travel’s sake. The great affair is to move; to feel the needs and hitches of our life more nearly; to come down off this feather-bed of civilisation, and find the globe granite underfoot and strewn with cutting flints. Alas, as we get up in life, and are more preoccupied with our affairs, even a holiday is a thing that must be worked for. To hold a pack upon a pack-saddle against a gale out of the freezing north is no high industry, but it is one that serves to occupy and compose the mind. And when the present is so exacting, who can annoy himself about the future?"},
+		{"book": "songs_of_innocence", "words": "Tiger, tiger, burning bright\nIn the forests of the night,\nWhat immortal hand or eye\nCould frame thy fearful symmetry?"},
+		{"book": "tale_of_two_cities", "words": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair"},
+		{"book": "souls_of_black_folk", "words": "I sit with Shakespeare and he winces not. Across the color line I move arm in arm with Balzac and Dumas, where smiling men and welcoming women glide in gilded halls. From out the caves of evening that swing between the strong-limbed earth and the tracery of the stars, I summon Aristotle and Aurelius and what soul I will, and they come all graciously with no scorn nor condescension. So, wed with Truth, I dwell above the Veil. Is this the life you grudge us, O knightly America? Is this the life you long to change into the dull red hideousness of Georgia? Are you so afraid lest peering from this high Pisgah, between Philistine and Amalekite, we sight the Promised Land?"}
+	]
+}

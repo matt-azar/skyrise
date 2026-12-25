@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d305d1d49207eac56dce2385dc8224b6 as 6fa7bfef5cdbc6bb84958c28911ea695
+
+[ext_resource type="Script" path="res://game/props/lib/rare_gate.gd" id="ext_1"]
+
+[node name="LibRareGate" type="StaticBody3D" unique_id=367989814]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2d202c84c4c9259e4682c22d7bc863f5 as e5b6c746ead2184df00bb6c38d3886f3
+
+[ext_resource type="Script" path="res://game/props/lib/stacks_ceiling.gd" id="ext_1"]
+
+[node name="LibStacksCeiling" type="StaticBody3D" unique_id=545800239]
+script = ExtResource("ext_1")
