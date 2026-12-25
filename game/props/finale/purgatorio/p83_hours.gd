@@ -22,7 +22,7 @@ const EVERY: Array[Dictionary] = [
 			"moon_color": "#ffa860", "moon_bright": 1.0, "stars": 0.55, "cirrus": 0.5, "heaps": 0.45, "cloud_light": "#9a78a8", "cloud_shade": "#2f2d5c", "water": "#0e1631"},
 		"key_a": ["#ff6a3a", 0.0], "key_b": ["#ffb478", 0.75], "above": ["#6a6bbb", 0.52], "below": ["#4c3c6c", 0.34], "fog": ["#5d4678", 0.7]},
 	{"at": 1.0, "sky": {"high": "#0b1238", "middle": "#292c62", "low": "#5d4b80", "band": "#c42a28", "band_bright": 0.42, "band_high": 0.07, "bright": 1.0, "sun_color": "#ff6a30", "sun_bright": 0.0,
-			"moon_color": "#fff0d2", "moon_bright": 1.35, "stars": 0.9, "cirrus": 0.42, "heaps": 0.42, "cloud_light": "#8d86b8", "cloud_shade": "#23264f", "water": "#0a1230"},
+			"moon_color": "#fff0d2", "moon_bright": 1.35, "stars": 0.9, "cirrus": 0.6, "heaps": 0.85, "cloud_light": "#8d86b8", "cloud_shade": "#23264f", "water": "#13265c"},
 		"key_a": ["#ff6a3a", 0.0], "key_b": ["#ffeccd", 1.55], "above": ["#6673c4", 0.50], "below": ["#3c3a6c", 0.30], "fog": ["#3f3a6c", 0.6]},
 ]
 
