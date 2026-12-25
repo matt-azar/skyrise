@@ -1,15 +1,8 @@
 [gd_scene format=4]
-; built from 142a681ad159f05deca4793f483c4069 as 8c172e5f80dc79bbbd4dfd8525f79eda
+; built from e325b5b68bddd07c6def8a3584ff2e28 as 66e891bc309526fad05708901a76c2e4
 
-[sub_resource type="StandardMaterial3D" id="paint_8289e5566a"]
-resource_name = "#3b271a r0.7"
-albedo_color = Color(0.23137255, 0.15294118, 0.101960786, 1)
-roughness = 0.7
-
-[sub_resource type="StandardMaterial3D" id="paint_a66e77ef92"]
-resource_name = "#6b4a2f r0.75"
-albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
-roughness = 0.75
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 _surfaces = [{
@@ -18,8 +11,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
-"material": SubResource("paint_8289e5566a"),
-"name": "#3b271a r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,
@@ -30,8 +23,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_a66e77ef92"),
-"name": "#6b4a2f r0.75",
+"material": ExtResource("ext_2"),
+"name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 79bec6a9f6a205cbaa723632f18eb40e as 55e74570fb51c164d243c06774761d79
+
+[ext_resource type="Script" path="res://game/props/hospital/pharmacy_label.gd" id="ext_1"]
+
+[node name="HospitalPharmacyLabel" type="StaticBody3D" unique_id=1907206029]
+script = ExtResource("ext_1")

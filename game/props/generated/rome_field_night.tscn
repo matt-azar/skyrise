@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from 24cbb461f8fe7df507c1b6d37948feda as 92cbcdcbce3645e99f538c6a5227be0e
+; built from 0e8ec93f5279f4771b6e32ae9083622a as 873d1081a836b7feea8d82cef1804f02
 
 [ext_resource type="Material" path="res://art/materials/rome_canvas.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/rome/field_night.gd" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_a66e77ef92"]
-resource_name = "#6b4a2f r0.75"
-albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
-roughness = 0.75
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/rome/field_night.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_2be4a9fda8"]
 resource_name = "#7a5a30 r0.42 m0.85"
@@ -43,8 +39,8 @@ _surfaces = [{
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAkAAAAJAAoAAAAKAAsAAAALAAwAAAAMAA0ADgAPABAADgARAA8AEgATABQAEgAVABMAFAAWABcAFAATABYAFwAYABkAFwAWABgAGgAbABwAGgAdABsAHAAeAB8AHAAbAB4AHwAgACEAHwAeACAAIgAjACQAIgAlACMAJAAmACcAJAAjACYAJwAoACkAJwAmACgAKgArACwAKgAtACsALAAuAC8ALAArAC4AMAAxADIAMgAxADMAMwAxADQANAAxADUANQAxADYANgAxADcANwAxADgAOAAxADkAOQAxADoAOgAxADsAOwAxADwAPAAxAD0APgA/AEAAPwBBAEAAQgBDAEQAQwBFAEQARgBHAEgARwBJAEgASgBLAEwASwBNAEwATgBPAFAATwBRAFAAUgBTAFQAUwBVAFQA"),
 "lods": [0.22228926, PackedByteArray("AAABAAIAAAACAAUAAAAFAAgAAAAIAAsAAAALAA0ADgAPABAADgARAA8AEgAVABkAGQAVABgAGgAdACEAIQAdACAAIgAlACkAKQAlACgAKgAtAC8ALwAtAC4AMAAxADIAMgAxADUANQAxADgAOAAxADsAOwAxAD0A")],
-"material": SubResource("paint_a66e77ef92"),
-"name": "#6b4a2f r0.75",
+"material": ExtResource("ext_2"),
+"name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 86,
@@ -136,7 +132,7 @@ size = Vector3(0.3, 1, 0.2)
 size = Vector3(0.5, 0.9, 0.3)
 
 [node name="RomeFieldNight" type="StaticBody3D" unique_id=1840744165]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7f2c9d03e22609bbc66b409b92c8b2b8 as 379c6e13e7e74ead2409fb8c08a19d15
+
+[ext_resource type="Script" path="res://game/props/secret_lab/files_crate.gd" id="ext_1"]
+
+[node name="LabFilesCrate" type="StaticBody3D" unique_id=348573189]
+script = ExtResource("ext_1")

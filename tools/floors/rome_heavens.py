@@ -6,7 +6,7 @@ the northwest. The still parts are here. What moves is in game/props/rome/heaven
 from rome_kit import *
 
 S = 3
-ROPE, OLD, CHALK = "#9a835c r0.95", "#5a3a22 r0.7", "#d8d3c4 r0.95"
+ROPE, OLD, CHALK = "#9a835c r0.95", DARKWOOD, "#d8d3c4 r0.95"
 WARM = "#ffc98e" # Lanterns, paler than the torches, or everything here is orange.
 CANVASY = "#c9b690 r0.95"
 LIFT = [7.25, 14.1]
@@ -149,7 +149,7 @@ def flash_box():
     return [s(0.5, 0.05, 0.5, 0, 0, 0, OLD, r=0.01), *[bar([x, 0, z], [x * 0.35, 1.05, z * 0.35], 0.05, 0.05, PLANK) for x in (-0.22, 0.22) for z in (-0.22, 0.22)], s(0.95, 0.05, 0.4, 0.12, 1.05, 0, PLANK, r=0.01),
             b(0.5, 0.42, 0.012, -0.02, 1.1, -0.2, "#6d6f6c r0.5 m0.7"), *[b(0.012, 0.42, 0.16, x, 1.1, -0.12, "#6d6f6c r0.5 m0.7") for x in (-0.27, 0.23)], b(0.52, 0.02, 0.17, -0.02, 1.52, -0.12, "#4e4f4d r0.6 m0.6"),
             cyl(0.05, 0.28, 0, 1.12, 0, "#e8dcc0 r0.6"), cyl(0.12, 0.02, 0, 1.1, 0, IRON), # The candle.
-            lathe([[0, 0], [0.05, 0], [0.06, 0.05], [0.055, 0.09], [0.045, 0.09], [0, 0.07]], 0.48, 1.1, -0.1, CLAY, sides=14), sph(0.08, 0.05, 0.08, 0.48, 1.15, -0.1, "#c98a2e r0.8", sides=10), hit(0.9, 1.5, 0.45, 0.1, 0, 0)]
+            find("bowl_clay", 0.48, 1.1, -0.1, scale=0.7), sph(0.07, 0.03, 0.07, 0.48, 1.106, -0.1, "#c98a2e r0.8", sides=10), hit(0.9, 1.5, 0.45, 0.1, 0, 0)]
 
 
 def fog_pot():
@@ -200,7 +200,7 @@ def bench():
     return [s(1.9, 0.08, 0.62, 0, 0.79, 0, PLANK, r=0.008), *[s(0.11, 0.79, 0.11, x, 0, z, PLANK) for x in (-0.8, 0.8) for z in (-0.22, 0.22)], b(1.6, 0.05, 0.5, 0, 0.2, 0, PLANK), b(1.7, 0.1, 0.03, 0, 0.66, 0.24, OLD), b(0.3, 0.16, 0.05, -0.66, 0.66, 0.36, PLANK), cyl(0.045, 0.2, -0.66, 0.66, 0.36, OLD, turn=[90, 0, 0]), b(0.22, 0.02, 0.02, -0.66, 0.73, 0.47, OLD),
             # A star cut out and half painted, a glue pot, and boards on the shelf under it.
             prism([[0.13 * (1 if i % 2 == 0 else 0.45) * math.sin(math.pi * i / 5), 0.13 * (1 if i % 2 == 0 else 0.45) * math.cos(math.pi * i / 5) + 0.13] for i in range(10)], 0.018, 0.78, 0.75, -0.12, GOLD, turn=[90, 0, 0]), *[b(1.4 - 0.1 * i, 0.03, 0.16, 0.05 * i, 0.25 + 0.035 * i, -0.08 + 0.06 * i, PLANK) for i in range(4)],
-            lathe([[0, 0], [0.05, 0], [0.055, 0.09], [0.05, 0.09], [0, 0.07]], 0.62, 0.87, 0.16, IRON, sides=14), tube([[0.62, 0.93, 0.16], [0.69, 1.05, 0.17]], 0.007, WOOD),
+            find("pot_cooking", 0.62, 0.87, 0.16, scale=0.55), tube([[0.62, 0.93, 0.16], [0.69, 1.05, 0.17]], 0.007, WOOD),
             *[sph(0.05 + 0.03 * (i % 3), 0.02, 0.05, -0.8 + 0.13 * i, 0, 0.5 + 0.12 * (i * 7 % 4), "#d6b684 r0.95", sides=6) for i in range(13)], hit(1.9, 0.87, 0.62, 0, 0, 0)]
 
 
@@ -238,7 +238,7 @@ def nest():
 
 def supper():
     return [s(1.1, 0.05, 0.62, 0, 0.69, 0, PLANK, r=0.01), *[s(0.07, 0.69, 0.07, x, 0, z, PLANK) for x in (-0.46, 0.46) for z in (-0.24, 0.24)],
-            lathe([[0, 0], [0.05, 0], [0.052, 0.02], [0.045, 0.12], [0.04, 0.12], [0.044, 0.02], [0, 0.015]], 0.33, 0.74, -0.06, "#7d6a4c r0.6", sides=16), lathe([[0, 0], [0.09, 0], [0.11, 0.08], [0.09, 0.2], [0.06, 0.24], [0.075, 0.28], [0.06, 0.28], [0, 0.2]], 0.42, 0.74, -0.2, CLAY, sides=16), b(0.42, 0.006, 0.28, -0.1, 0.74, 0.06, "#d9d0bd r0.95"), b(0.2, 0.012, 0.022, -0.02, 0.747, 0.17, "#8d9094 r0.35 m0.9"), b(0.09, 0.02, 0.026, -0.16, 0.747, 0.17, OLD),
+            find("mug", 0.33, 0.74, -0.06, scale=0.75), find("jug_clay", 0.41, 0.74, -0.2, 190, 0.85), find("onion", -0.36, 0.74, -0.12, 30), b(0.42, 0.006, 0.28, -0.1, 0.74, 0.06, "#d9d0bd r0.95"), b(0.2, 0.012, 0.022, -0.02, 0.747, 0.17, "#8d9094 r0.35 m0.9"), b(0.09, 0.02, 0.026, -0.16, 0.747, 0.17, OLD),
             hit(1.1, 0.74, 0.62, 0, 0, 0)]
 
 
@@ -318,7 +318,7 @@ def shelf():
             if kind < 0.6:
                 c = dice.choice(("#4d6f8a r0.5", "#7c2f25 r0.5", "#b8923f r0.5", "#e6ddc8 r0.5", "#2f3a4e r0.5", "#56704f r0.5"))
                 h = r * dice.uniform(1.5, 2.3)
-                parts += [lathe([[0, 0], [r * 0.9, 0], [r, h * 0.5], [r * 0.93, h], [r * 0.8, h], [0, h * 0.82]], x, y, 0.17, CLAY, sides=12), cyl(r * 1.55, 0.006, x, y + h * 0.84, 0.17, c), b(0.012, 0.05, 0.004, x + r * 0.5, y + h * 0.5, 0.17 + r * 0.88, c)]
+                parts += [find("pot_cooking", x, y, 0.17, 61 * len(parts), r / 0.11), cyl(r * 1.4, 0.006, x, y + r * 1.3, 0.17, c), b(0.012, 0.05, 0.004, x + r * 0.3, y + r * 0.75, 0.17 + r * 0.95, c)]
             elif kind < 0.8:
                 star = [[r * 1.5 * (1 if i % 2 == 0 else 0.42) * math.sin(math.pi * i / 5), r * 1.5 * (1 + (1 if i % 2 == 0 else 0.42) * math.cos(math.pi * i / 5))] for i in range(10)]
                 parts.append(prism(star, 0.014, x, y, 0.1, GOLD, turn=[-8, 0, 0]))
@@ -366,7 +366,7 @@ PROPS = {
     "rome_heavens_moon_box": prop(moon_box(), script="rome/heavens_moon_box"), "rome_heavens_comet": prop(post(2.3) + [tube([[0, 1.66, 0.07], [0, 1.68, 0.17]], 0.012, IRON), tube([[0, 2.25, 0.16], [0, 5.1, 0.16]], 0.006, ROPE)], script="rome/heavens_comet"),
     "rome_heavens_trumpet": prop([s(0.3, 0.05, 0.3, 0, 0, 0, OLD, r=0.01), cyl(0.04, 0.95, 0, 0.05, 0, IRON), tube([[0, 0.98, -0.07], [0, 0.95, 0], [0, 0.98, 0.07]], 0.012, IRON), hit(0.2, 0.95, 0.2, 0, 0, 0)], script="rome/heavens_trumpet"),
     "rome_heavens_bench": prop(bench(), script="rome/heavens_bench", models=[model("handsaw_wood", 0.45, 0.895, -0.18, 95, turn=[0, 95, 90]), model("wooden_hammer_01", -0.75, 0.885, -0.14, turn=[90, 30, 0])]),
-    "rome_heavens_supper": prop(supper(), script="rome/heavens_supper", models=[model("yellow_onion", -0.36, 0.742, -0.12)]),
+    "rome_heavens_supper": prop(supper(), script="rome/heavens_supper", merge=True),
     "rome_heavens_nest": prop(nest(), script="rome/heavens_nest"),
     "rome_heavens_hoist": prop([s(1.2, 0.09, 1.0, 0, 0, 0, PLANK), hit(0.9, 1.1, 0.7, 0, 0, -0.05), *[tube([[x, 5.12, z], [-0.95, 5.05, -0.3]], 0.009, ROPE) for x in (-0.44, 0.44) for z in (-0.34, 0.34)]], script="rome/heavens_hoist"),
     "rome_heavens_drop": prop([s(0.1, 1.3, 0.1, 3.0, 0, -0.1, PLANK), b(0.5, 0.06, 0.4, 3.0, 0, -0.1, OLD), cyl(0.034, 0.36, 3.0, 0.95, 0, "#8a5a34 r0.5"), b(0.3, 0.09, 0.09, 3.0, 1.06, -0.06, PLANK),

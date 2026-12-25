@@ -1,13 +1,10 @@
 [gd_scene format=4]
-; built from 9e3b78b182111629da1f4635bec0946a as 8161501179c47fa898f6ee8f2419512a
+; built from d37a8a19e12b9d82a42e53900b920ce0 as cefe2ce3f7805af73d5c6a0b496676c0
 
-[ext_resource type="PackedScene" path="res://art/models/rome_camp/screen.glb" id="ext_1"]
-[ext_resource type="PackedScene" path="res://art/models/wooden_bucket_01/wooden_bucket_01.gltf" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/rome/camp_horses.gd" id="ext_3"]
-
-[sub_resource type="StandardMaterial3D" id="paint_615153c474"]
-resource_name = "#43331f r1"
-albedo_color = Color(0.2627451, 0.2, 0.12156863, 1)
+[ext_resource type="Material" path="res://art/materials/rome_bark.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/rome_camp/screen.glb" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/wooden_bucket_01/wooden_bucket_01.gltf" id="ext_3"]
+[ext_resource type="Script" path="res://game/props/rome/camp_horses.gd" id="ext_4"]
 
 [sub_resource type="StandardMaterial3D" id="paint_38daf98051"]
 resource_name = "#8a7550 r1"
@@ -25,8 +22,8 @@ _surfaces = [{
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAkAAAAJAAoAAAAKAAsAAAALAAwAAAAMAAEADQAOAA8ADQAQAA4ADwARABIADwAOABEAEwAUABUAEwAWABQAFQAXABgAFQAUABcAGAAZABoAGAAXABkAGwAcAB0AGwAeABwAHQAfACAAHQAcAB8AIAAhACIAIAAfACEAIwAkACUAIwAmACQAJQAnACgAJQAkACcAKQAqACsAKQAsACoAKwAQAA0AKwAqABAALQAuAC8ALwAuADAAMAAuADEAMQAuADIAMgAuADMAMwAuADQANAAuADUANQAuADYANgAuADcANwAuADgAOAAuADkAOQAuAC0AOgA7ADwAOgA8AD0AOgA9AD4AOgA+AD8AOgA/AEAAOgBAAEEAOgBBAEIAOgBCAEMAOgBDAEQAOgBEAEUAOgBFAEYAOgBGADsARwBIAEkARwBKAEgASwBMAE0ASwBOAEwATQBPAFAATQBMAE8AUABRAFIAUABPAFEAUwBUAFUAUwBWAFQAVQBXAFgAVQBUAFcAWABZAFoAWABXAFkAWwBcAF0AWwBeAFwAXQBfAGAAXQBcAF8AYABhAGIAYABfAGEAYwBkAGUAYwBmAGQAZQBKAEcAZQBkAEoAZwBoAGkAaQBoAGoAagBoAGsAawBoAGwAbABoAG0AbQBoAG4AbgBoAG8AbwBoAHAAcABoAHEAcQBoAHIAcgBoAHMAcwBoAGcA"),
 "lods": [0.05275427, PackedByteArray("AwAFAAYAAwAGAAgAAwAIAAkAAwAJAAsAAwALAAEADQAQABIAEgAQABEAEwAWABgAGAAWABkAGAAZABoAGwAeACAAIAAeACEAIAAhACIAIwAmACgAKAAmACcAKQAsAA0ADQAsABAAMAAtADMAMwAtADYANgAtADgAPAA+AD8APAA/AEAAPABAAEIAPABCAEQAPABEAEUAPABFADsARwBIAEkARwBkAEgASwBMAFAASwBOAEwAUABRAFIAUABMAFEAUwBWAFUAVQBXAFoAVQBWAFcAWgBXAFkAWwBeAGAAYABeAF8AYABhAGIAYABfAGEAYwBkAEcAYwBmAGQAagBpAGwAbABpAG4AbgBpAG8AbwBpAHEAcQBpAHIAcgBpAHMA"), 0.17298158, PackedByteArray("AwAGAAkAAwAJAAsAKQARABIAEwAWABoAGgAWABkAGwAeACIAIgAeACEAIwAmACgAKAAmACcAKQAsABEAMwAwADYANgAwADgAPAA/AEIAPABCAEUASQBmAEgASwBOAFIAUgBOAFEAUwBWAFoAWgBWAFkAWwBeAGIAYgBeAGEAYwBmAEkAbABpAG8AbwBpAHIA")],
-"material": SubResource("paint_615153c474"),
-"name": "#43331f r1",
+"material": ExtResource("ext_1"),
+"name": "rome_bark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 116,
@@ -64,7 +61,7 @@ blend_shape_mode = 0
 size = Vector3(2.7, 2.3, 0.12)
 
 [node name="RomeCampPicket" type="StaticBody3D" unique_id=652874984]
-script = ExtResource("ext_3")
+script = ExtResource("ext_4")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
@@ -73,7 +70,7 @@ mesh = SubResource("box_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.06)
 shape = SubResource("box_2")
 
-[node name="Screen2" parent="." unique_id=619142836 instance=ExtResource("ext_1")]
+[node name="Screen2" parent="." unique_id=619142836 instance=ExtResource("ext_2")]
 
-[node name="WoodenBucket013" parent="." unique_id=1905504704 instance=ExtResource("ext_2")]
+[node name="WoodenBucket013" parent="." unique_id=1905504704 instance=ExtResource("ext_3")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -0.75, 0, 0.42)

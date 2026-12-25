@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c3e02f2050730c1a9be236dee593640c as 09edc2dd4b1957d02deb2144b271c9d0
+
+[ext_resource type="Script" path="res://game/props/secret_lab/signals_net.gd" id="ext_1"]
+
+[node name="LabSignalsNet" type="StaticBody3D" unique_id=968651291]
+script = ExtResource("ext_1")

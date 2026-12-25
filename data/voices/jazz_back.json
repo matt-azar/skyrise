@@ -1,0 +1,28 @@
+{
+	"lines": {
+		"hatch_hello": {"voice": "am_puck", "text": "I play four bars, and then you dance four."},
+		"hatch_again": {"voice": "am_puck", "text": "Four bars each, same as before."},
+		"hatch_rest_1": {"voice": "am_puck", "text": "You can come in any time."},
+		"hatch_rest_2": {"voice": "am_puck", "text": "Take your time. I’ll play it again."},
+		"hatch_few": {"voice": "am_puck", "text": "That was good. You left some space."},
+		"hatch_busy": {"voice": "am_puck", "text": "That was a lot of notes."},
+		"hatch_steady": {"voice": "am_puck", "text": "Your time is good. Every step was on the beat."},
+		"hatch_around": {"voice": "am_puck", "text": "You stayed off the beat the whole way. I like that."},
+		"hatch_same": {"voice": "am_puck", "text": "You played mine back to me. You have a good ear."},
+		"hatch_good_1": {"voice": "am_puck", "text": "I like that. I’m going to use it."},
+		"hatch_good_2": {"voice": "am_puck", "text": "That was good. Now try this one."},
+		"hatch_break": {"voice": "am_puck", "text": "That was a good break."},
+		"hatch_daring": {"voice": "am_puck", "text": "This one is harder."},
+		"hatch_band": {"voice": "am_puck", "text": "The band is playing. Stay with them."},
+		"hatch_bye": {"voice": "am_puck", "text": "Thank you. Come back any time."},
+		"phone_operator_1": {"voice": "bf_emma", "effect": "phone", "text": "Operator. All the long distance lines are busy. Please try again later."},
+		"phone_operator_2": {"voice": "bf_emma", "effect": "phone", "text": "Operator. The long distance lines are still busy, I’m afraid."},
+		"phone_time": {"voice": "bf_emma", "effect": "phone", "text": "The time is one forty-seven a.m."},
+		"phone_sal_1": {"voice": "am_adam", "effect": "phone", "text": "This is Sal at the bar. The band’s drinks are ready. Can you come and get them?"},
+		"phone_sal_2": {"voice": "am_adam", "effect": "phone", "text": "This is Sal. The drinks are on the end of the bar."},
+		"phone_tibbs_1": {"voice": "af_sarah", "effect": "phone", "text": "Kitchen. We have chicken and waffles until closing."},
+		"phone_tibbs_2": {"voice": "af_sarah", "effect": "phone", "text": "Kitchen. Would you stir the beans in the band room for me?"},
+		"phone_landlady_1": {"voice": "bf_isabella", "effect": "phone", "text": "Teddy left for work at eight. Can I take a message?"},
+		"phone_landlady_2": {"voice": "bf_isabella", "effect": "phone", "text": "He isn’t home yet. I’ll tell him you called."}
+	}
+}

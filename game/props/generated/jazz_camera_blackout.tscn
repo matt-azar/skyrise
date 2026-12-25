@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 12053b52fdd1cf2b261e33d670a30e98 as ef46b1968ceb3a6492f479ba476e4ad8
+
+[ext_resource type="Script" path="res://game/props/jazz_club/camera/blackout.gd" id="ext_1"]
+
+[node name="JazzCameraBlackout" type="StaticBody3D" unique_id=166189713]
+script = ExtResource("ext_1")

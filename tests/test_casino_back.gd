@@ -295,3 +295,36 @@ func test_casino_back_eye_small_things() -> void:
 	for i: int in 4:
 		cup.on_use.call(game.player)
 	check(Captions.showing(coffee).contains("Empty"), "the cup never empties")
+
+
+func test_casino_back_eye_leaves_nothing_on_the_screen() -> void:
+	var glass := await enter("BackGlassRehearsal") as CasinoBackGlass
+	if glass == null:
+		return
+	game.elevator.place_at(62)
+	await stand(glass, Vector3(0, 0.45, 1.0))
+	# Out again before the camera is through, then in and out twice without a pause.
+	glass._station.use(game.player)
+	await get_tree().create_timer(Player.STATION_SECONDS * 0.75 + 0.1).timeout
+	glass._station.leave()
+	check(not glass._cover.visible, "the border stays after leaving early")
+	for i: int in 2:
+		glass._station.use(game.player)
+		await wait_until(func() -> bool: return glass._through, 3.0, "the view down")
+		await get_tree().create_timer(1.0).timeout
+		check(glass._cover.visible, "the border is gone while looking through, visit %d" % i)
+		glass._ask()
+		check(Captions.is_asking(glass), "nothing to call")
+		glass._station.leave()
+		check(not Captions.is_asking(glass), "the calls stay on the screen")
+	await get_tree().create_timer(1.5).timeout
+	check(not glass._cover.visible, "the border stays")
+	equal(Captions.showing(glass), "", "the words on the screen")
+	# The floor goes away while somebody looks through.
+	glass._station.use(game.player)
+	await wait_until(func() -> bool: return glass._through, 3.0, "the view down")
+	glass._ask()
+	await game.floors.load_floor(1)
+	check(game.player.station == null, "the player still looks through a glass that is gone")
+	check(not Captions.is_asking(game.player), "the calls stay after the floor")
+	check(not is_instance_valid(glass) or not glass._cover.is_inside_tree(), "the border stays after the floor")

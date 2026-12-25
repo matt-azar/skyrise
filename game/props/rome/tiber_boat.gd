@@ -33,7 +33,7 @@ func _ready() -> void:
 	_oar = pivot(Vector3(0.56, 0.36, 0.10), hull)
 	var shaft := pivot(Vector3.ZERO, _oar)
 	shaft.rotation = Vector3(0, 0.25, -0.42)
-	cylinder(0.018, 1.9, Vector3(0.28, 0, 0), "#6b4a2f r0.75", shaft).rotation.z = PI / 2.0
+	cylinder(0.018, 1.9, Vector3(0.28, 0, 0), "rome_timber_moving", shaft).rotation.z = PI / 2.0
 	rounded(Vector3(0.48, 0.02, 0.13), 0.008, Vector3(1.36, 0, 0), "#7a5836 r0.75", shaft)
 	cylinder(0.026, 0.05, Vector3.ZERO, "#2a211a r1", _oar)
 	var ways: Array[Vector3] = [Vector3(0, 0.70, -1.55), Vector3(0, 0.82, -1.62), Vector3(0, 0.78, -1.72)]
@@ -51,7 +51,7 @@ func _ready() -> void:
 			var a := TAU * k / 12.0
 			loop_ways.append(Vector3(cos(a) * (0.17 + 0.03 * sin(k * 2.1 + i)) + 0.03 * i, -0.04 + 0.022 * i, -0.42 + sin(a) * (0.15 + 0.02 * cos(k * 1.7 + i * 2))))
 		tube(loop_ways, 0.013, "#7d6b4c r1", hull)
-	rounded(Vector3(0.22, 0.05, 0.13), 0.02, Vector3(-0.28, 0.20, -0.05), "#8a5c30 r0.95", hull) # Bread
+	part(RomeFinds.mesh("loaf_long"), Vector3(-0.28, 0.175, -0.05), hull).scale = Vector3.ONE * 0.7
 	handle("Dip the oar", Vector3(0.5, 0.35, 0.7), Vector3(0.72, 0.30, 0.0), func(_player: Player) -> void: _row(), hull)
 
 

@@ -11,6 +11,7 @@ const GOODS: Array[Array] = [
 	["fish sauce", "#4a2a12 r0.2", "#3e2410"], ["honey", "#d89a2c r0.2", "#a8691e"], ["pepper", "#221c18 r0.8", "#5a3c1e"],
 ]
 const FULL := 3
+const LEVEL := 0.3 # The stew, above the foot of the pot.
 
 ## Which goods are in it, by number, each once.
 var inside: Array[int] = [1]
@@ -33,14 +34,14 @@ func _ready() -> void:
 	for i: int in GOODS.size():
 		var at := Vector3(0.42 + (i % 3) * 0.3, 1.02 if i < 3 else 1.42, 0.0)
 		_shelf.append(handle("Add the " + String(GOODS[i][0]), Vector3(0.26, 0.3, 0.3), at + Vector3(0, 0.12, 0.02), func(_player: Player) -> void: add(i)))
-	_soup = cylinder(0.215, 0.01, POT + Vector3(0, 0.235, 0), "#7a4a20 r0.3")
-	_bits = pivot(POT + Vector3(0, 0.243, 0))
+	_soup = cylinder(0.195, 0.01, POT + Vector3(0, LEVEL, 0), "#7a4a20 r0.3")
+	_bits = pivot(POT + Vector3(0, LEVEL + 0.008, 0))
 	_spoon = pivot(POT + Vector3(0, 0.1, 0))
 	var made := BowlingAssembly.new()
-	made.tube([Vector3(0.05, 0, 0), Vector3(0.12, 0.25, 0), Vector3(0.21, 0.5, 0)], 0.011, "#8a6238 r0.7")
+	made.tube([Vector3(0.03, 0, 0), Vector3(0.08, 0.25, 0), Vector3(0.14, 0.54, 0)], 0.011, "#8a6238 r0.7")
 	part(made.build(), Vector3.ZERO, _spoon)
-	handle("Stir the stew", Vector3(0.5, 0.45, 0.5), POT + Vector3(0, 0.25, 0.02), func(_player: Player) -> void: stir())
-	RomeStreet.steam(self, POT + Vector3(0, 0.27, 0), 0.16, 10)
+	handle("Stir the stew", Vector3(0.5, 0.45, 0.5), POT + Vector3(0, 0.3, 0.02), func(_player: Player) -> void: stir())
+	RomeStreet.steam(self, POT + Vector3(0, LEVEL + 0.04, 0), 0.15, 10)
 	var bubbling := loop("loop_rome_street_simmer", POT, -14.0, 9.0)
 	bubbling.autoplay = true
 	bubbling.play()
@@ -61,7 +62,7 @@ func add(which: int) -> void:
 	for i: int in 4:
 		ball(0.016, Vector3(randf_range(-0.03, 0.03), randf_range(-0.02, 0.02), randf_range(-0.03, 0.03)), GOODS[which][1], bit)
 	var from := bit.position
-	var to := POT + Vector3(0, 0.25, 0)
+	var to := POT + Vector3(0, LEVEL, 0)
 	var tween := create_tween()
 	tween.tween_method(func(t: float) -> void: bit.position = from.lerp(to, t) + Vector3.UP * sin(t * PI) * 0.25, 0.0, 1.0, 0.45)
 	tween.tween_callback(func() -> void:
@@ -124,7 +125,7 @@ func _show() -> void:
 	dice.seed = 11
 	var bits: Array = recipe().bits
 	for i: int in 26:
-		var at := Vector2.from_angle(dice.randf() * TAU) * sqrt(dice.randf()) * 0.19
+		var at := Vector2.from_angle(dice.randf() * TAU) * sqrt(dice.randf()) * 0.17
 		made.ball(Vector3(0.032, 0.014, 0.026) * dice.randf_range(0.6, 1.1), Vector3(at.x, 0, at.y), bits[i % bits.size()], Vector3(0, dice.randf() * 180, 0), 8)
 	part(made.build(), Vector3.ZERO, _bits)
 	Blocks.light_from_probes(_bits)

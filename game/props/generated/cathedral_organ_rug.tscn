@@ -1,0 +1,41 @@
+[gd_scene format=3]
+; built from d2a1f312458b6db9cef8a6e2c43e73e4 as cce46a14e6c75e16f37029f2bc9456fa
+
+[ext_resource type="Material" path="res://art/materials/cathedral_cobalt.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(49, 31)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.5, 0.007999999, 2.05)
+
+[sub_resource type="StandardMaterial3D" id="paint_b5213ea1ba"]
+resource_name = "#a5833f r0.95"
+albedo_color = Color(0.64705884, 0.5137255, 0.24705882, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(45, 29)
+material = SubResource("paint_b5213ea1ba")
+add_uv2 = true
+size = Vector3(2.3, 0.0015, 1.8499999)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(44, 28)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.24, 0.0015, 1.79)
+
+[node name="CathedralOrganRug" type="StaticBody3D" unique_id=1489696609]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00875, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00995, 0)
+mesh = SubResource("box_3")

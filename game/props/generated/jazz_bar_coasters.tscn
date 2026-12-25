@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9e3014a77c8d1af1a61c5642c0025fd7 as f7a429f8985e5c6ef0c3d2569329201e
+
+[ext_resource type="Script" path="res://game/props/jazz_club/bar/coasters.gd" id="ext_1"]
+
+[node name="JazzBarCoasters" type="StaticBody3D" unique_id=847373260]
+script = ExtResource("ext_1")

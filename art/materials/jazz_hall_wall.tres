@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/plaster/normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/jazz_hall/paper.jpg" id="3"]
+
+[resource]
+resource_name = "jazz_hall_wall"
+normal_enabled = true
+normal_texture = ExtResource("2")
+albedo_texture = ExtResource("3")
+roughness = 0.62
+uv1_scale = Vector3(0.8333, 0.8333, 0.8333)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true
+albedo_color = Color(0.95, 0.95, 1, 1)
+normal_scale = 0.2

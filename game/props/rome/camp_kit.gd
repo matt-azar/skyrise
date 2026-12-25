@@ -7,8 +7,8 @@ const CLOTH := "res://art/models/rome_camp/%s.glb"
 const BRONZE := "#7a5a30 r0.42 m0.85"
 const IRON := "#34322f r0.6 m0.6"
 const STEEL := "#8d9294 r0.3 m0.85"
-const WOOD := "#6b4a2f r0.75"
-const DARKWOOD := "#3b271a r0.7"
+const WOOD := "rome_timber_moving"
+const DARKWOOD := "rome_oak"
 
 var _merged: Dictionary[String, Mesh] = {}
 

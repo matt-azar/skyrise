@@ -1,0 +1,46 @@
+class_name LullBoothScrap
+extends Prop
+## The barrel for discs that didn't come out. It asks once.
+
+var _asked := -1
+var _handle: Interactable
+var _look := 0.0
+
+
+func _ready() -> void:
+	words("SCRAP", 0.04, Vector3(0, 0.306, 0.157), Color("7a2f26"), "bold").rotation.x = -0.05
+	_handle = handle("", Vector3(0.34, 0.3, 0.34), Vector3(0, 0.42, 0), _use)
+	_show()
+
+
+func _process(delta: float) -> void:
+	_look -= delta
+	if _look <= 0.0:
+		_look = 0.3
+		_show()
+
+
+func _show() -> void:
+	var held := LullBooth.of_held(Hands.carried(self)) if get_tree().get_first_node_in_group(&"player") != null else {}
+	if held.is_empty():
+		_asked = -1
+		_handle.prompt = "Look in the barrel"
+	else:
+		_handle.prompt = "Break the record" if _asked == int(held.id) else "Scrap the record"
+
+
+func _use(player: Player) -> void:
+	var held := LullBooth.of_held(Hands.of(player).item)
+	if held.is_empty():
+		Captions.say(self, "Broken discs.")
+	elif int(held.id) == 0 or int(held.id) > 100:
+		Captions.say(self, "This disc belongs to the club.")
+	elif _asked != int(held.id):
+		_asked = int(held.id)
+		Captions.say(self, "There is no other copy of “%s.”" % held.title)
+	else:
+		Hands.of(player).discard()
+		LullBooth.scrap(self, int(held.id))
+		sound("jazz_booth_break", Vector3(0, 0.4, 0), -4.0)
+		_asked = -1
+	_show()

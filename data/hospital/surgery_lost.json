@@ -1,0 +1,80 @@
+{
+  "about": "The cards in Dr. Amsel's drawers: patients who missed an appointment, and where each was found. The locked drawer holds the practice patient's record.",
+  "drawers": [
+    {
+      "label": "A TO F",
+      "cards": [
+        {
+          "name": "FINCH, Abel",
+          "lost": "Missed X-ray, March 4, 1951, 11:30 a.m.",
+          "found": "Found in the cafeteria at 1:20. X-ray taken at 2."
+        },
+        {
+          "name": "ELLERY, James and John",
+          "lost": "One brother missing at 9 p.m. rounds.",
+          "found": "John was in bed. James was counted twice."
+        }
+      ]
+    },
+    {
+      "label": "G TO L",
+      "cards": [
+        {
+          "name": "HASK, Otto",
+          "lost": "Went to the bath at 2 p.m. Not back by 5.",
+          "found": "Found reading in the bath. Returned to the ward."
+        },
+        {
+          "name": "IVERS, Mabel",
+          "lost": "Not in bed at 4:10 a.m.",
+          "found": "Found at the telephone, calling her sister."
+        }
+      ]
+    },
+    {
+      "label": "M TO R",
+      "cards": [
+        {
+          "name": "NOLAN, Percy",
+          "lost": "Missing overnight, June 11.",
+          "found": "Found asleep in the linen room at 7 a.m."
+        },
+        {
+          "name": "ORLOV, Rose",
+          "lost": "Late for discharge, August 2.",
+          "found": "Found in the children's ward, reading aloud."
+        }
+      ]
+    },
+    {
+      "label": "S TO Z",
+      "cards": [
+        {
+          "name": "STROUD, Lionel",
+          "lost": "Discharged at noon. His wife reported him missing at 3.",
+          "found": "Found in the lobby, asleep in a chair."
+        }
+      ]
+    },
+    {
+      "label": "DUTY HOURS",
+      "cards": [
+        {
+          "name": "AMSEL, Ruth, M.D.",
+          "lost": "Week of October 8, 1951.",
+          "found": "Nights, midnight to 8. Off Thursday."
+        }
+      ]
+    },
+    {
+      "label": "PEMBERTON",
+      "cards": [
+        {
+          "name": "PRACTICE PATIENT",
+          "lost": "Maple, canvas and brass. Built 1889 for the teaching of surgery.",
+          "found": "Contents: frog, teaspoon, butterfly, moth, key. Return all items after each lesson."
+        }
+      ]
+    }
+  ]
+}

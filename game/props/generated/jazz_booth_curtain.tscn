@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b2f6880b476e39ee94e205c059ff1e6b as f1f3364aa79440feaf7937efc066e632
+
+[ext_resource type="Script" path="res://game/props/penthouse/bedroom_curtains.gd" id="ext_1"]
+
+[node name="JazzBoothCurtain" type="StaticBody3D" unique_id=384849061]
+script = ExtResource("ext_1")

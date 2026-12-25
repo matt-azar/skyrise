@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cc694b17d3b0e0d8db23bec1da8473b8 as 0e49a26d0b071ad030b6d82b600d5f30
+
+[ext_resource type="Script" path="res://game/props/lib/hall_night.gd" id="ext_1"]
+
+[node name="LibHallNight" type="StaticBody3D" unique_id=166639846]
+script = ExtResource("ext_1")

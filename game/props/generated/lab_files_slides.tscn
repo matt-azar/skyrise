@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 15b0c15976560a48c29659c31c3202ef as 1969e9be582e47298ba771262874dc5c
+
+[ext_resource type="Script" path="res://game/props/secret_lab/files_slide_projector.gd" id="ext_1"]
+
+[node name="LabFilesSlides" type="StaticBody3D" unique_id=1384817946]
+script = ExtResource("ext_1")

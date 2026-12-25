@@ -1,21 +1,17 @@
 [gd_scene format=3]
-; built from 149a72debb90e9d5bab5ff4de8e68f8e as fe0fc2ffcc8cf8a6453da60efaacc516
+; built from 9ba7b306dc4f40e0b90205d4797163f3 as 1300e8748923854a2bb9b1a727b97f1d
 
-[ext_resource type="Script" path="res://game/props/rome/street_door.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_7133eadeaa"]
-resource_name = "#4a3222 r0.8"
-albedo_color = Color(0.2901961, 0.19607843, 0.13333334, 1)
-roughness = 0.8
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/street_door.gd" id="ext_2"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(16, 18)
-material = SubResource("paint_7133eadeaa")
+material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(1.1, 0.06, 0.19999999)
 
 [node name="RomeStreetDoor" type="StaticBody3D" unique_id=218794866]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.16, 0)

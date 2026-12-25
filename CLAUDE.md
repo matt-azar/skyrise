@@ -44,9 +44,16 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
 - A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
 - A prop's `models` places downloaded models beside its boxes, with `at`, `turn`, `scale` and `only` (one node of the file). The material `"none"` makes a box solid but unseen, for the shape of a model.
+- The shape `model` puts one part of a downloaded model (`scene` and `only`) among a prop's boxes, and merges it with them. Parts that share a material are drawn as one, so many small things cost little. `tools/rome/finds.py` packs scans that way, and is worth copying for another floor.
 - `tools/floor_kit.py` has short names for writing a floor's data from Python. `tools/assets/get.py` fetches one texture or model and records it.
 - A floor can have several storeys. See "Floors with several storeys" below.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
+
+## Sculpted models
+
+- `tools/blender/kit.py` makes models with Blender: bevels, spun and cut-out shapes, draped cloth, darkened seams. Its opening comment says how to install Blender as a Python module, and `tools/reststop/models/` has examples. It works in the cloud.
+- Color is kept in the points of the mesh, so everything of one roughness draws as one. Round the finishes to a few values.
+- Put the model in a prop's `models`, or take its nodes from a script when parts move, and give the prop solid boxes of `"none"` that fit what is seen. A gap that looks wide enough must let the player through, and an edge over about 0.08 m stops them unless it has an unseen slope beside it.
 
 ## Floors with several storeys
 
@@ -72,7 +79,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 ## Elevator
 
-- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad and typed floor numbers. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a display for typed floor numbers and a "?" button that goes to a floor not visited yet. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
 - The player only learns a level's name by going there. Anything that shows the name of a stop takes it from `Visited` (`name_of`, `title_of` or `line_of`), never from `stop.name`. `Visited.whenever(node, show)` calls again when a level is entered. `tests/test_visited.gd` looks for names given away.
 - Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
 
@@ -96,6 +103,8 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Where the player walks from one floor to another, give `load_floor` its `underfoot`: it swaps what the player is shut in within one frame and brings the rest in behind it, so nothing may open or be seen through until `is_complete`.
 - On Medium and Low, `LampLight` (`game/core/lamp_light.gd`) lights whatever the bake left out from a grid, and the floor's baked lamps aren't drawn. If a script switches or dims lamps from the floor's data, add the floor to its `SWITCHED`. Make big loose things in patches of a few meters: one longer than `lamps_from` in `Settings.GRAPHICS` keeps every lamp near it.
 - Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
+- Give a sun or skylight of your own `sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY`. Otherwise it is part of the sky, and Godot draws the sky's light again for every room's reflection, which holds up a frame by about 50 ms on Intel graphics. `tests/test_data.gd` checks that `sky_mode` is set.
+- `game/start.gd` is the loading screen. It must not name the game's larger classes, or Godot reads them all before drawing it. Behind it the 3D view is off until `Game._look_around` draws the first view on every side. `scripts/bench --startup [LEVEL]` measures starting.
 - Close the game with `Game.quit()`, never `get_tree().quit()`. Godot can wait forever if shaders or files are still queued, so `quit` lets that work run out first.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
 - Give every variable, argument and return value a type. Tabs for indentation.
@@ -269,6 +278,8 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `suburb` (70, 71): don't bake it, because its light is live and the hour changes. `house()` in `suburb.py` writes both houses. `SuburbTown.of(node)` holds the hour, lamps and `memory`. `SuburbStill` joins parts at load, so keep a part in a script variable if it moves.
 - `reststop` (72, 73): `RestStop.of(node)` holds the night, quarters and `memory`. Wet ground mirrors its `LAMPS` list, so move a lamp in both places.
 - `waiting` (74): `WaitingBureau` in `floor.tscn` holds the errand. Its forms, clerks and drawers are in `data/waiting.json`.
+- Their models are sculpted by `tools/<id>/models/*.py` with Blender. See "Sculpted models" below.
+- `reststop`'s motel props are in `reststop_motel.py`. The walls and sky are `night.gdshader`, which draws the land past the edges by where the eye looks, so anything seen out there is added in the shader.
 - `liminal_balloon` is on all six. Its `spots` are `[x, z, storey]`, and `tests/test_liminal.gd` checks there is room at each.
 
 ## Julius Caesar
@@ -292,6 +303,14 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
 - `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
 
+## The Lull
+
+- The jazz club, floor `jazz_club`, level 44. Read `docs/jazz_club.md` before changing it.
+- `python3 tools/floors/jazz_club.py` puts it together from `jazz_<area>.py` beside it: `front`, `bar`, `hall`, `band`, `kitchen`, `gallery`, `camera`, `cellar`, `alley`, `office`, `back`, `booth` and `desk`. Edit those, not the JSON, then run `scripts/generate`. It writes the floor's views too. Scripts are in `game/props/jazz_club/<area>/`.
+- `LullBand.of(node)` is the band. `tools/audio/jazz_club_band.py` arranges and renders the tunes, one recording for each part, all of one length. Tunes must have been published by 1930, and old recordings released by 1925.
+- `Lull.of(node).raided` tells the areas to hide or show the club. It comes again after a load.
+- `jazz_picture` hangs any picture in `data/jazz_club/pictures.json`.
+
 ## Casino
 
 - The Desert Comet, levels 61 to 64, floor `casino`. Read `docs/casino.md` before changing it: it has the look, the plan, the rules for chips and how the words are written.
@@ -300,11 +319,59 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `CasinoSign.fit(label, width)` keeps words inside their board. A label's own box is empty in the frame it is made.
 - Posters are real ones from the Library of Congress. `tools/casino/posters.py` fetches them.
 
+## The Lanthorn Library
+
+- Levels 28 and 29, floor `grand_library`. Read `docs/grand_library.md` before changing it: it has the look, the plan, the news and the format of a book.
+- `python3 tools/floors/grand_library.py` puts the floor together from `tools/floors/lib_<area>.py`: `core`, `hall`, `desk`, `stacks`, `children`, `bindery`, `stairs`, `maps`, `rare` and `walls`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/lib/` and start with their area.
+- `LibReader.open(player, "walden")` opens a book. Any floor can use it: `LibBooks.others` takes books from elsewhere.
+- Books are in `data/grand_library/`, prepared by `tools/library/`. After changing a book's words or `LibPages`, run `godot --headless --path . --script res://tools/library/pages.gd`, which counts the pages again.
+- `Lanthorn.of(node)` holds `memory`, `tell` and `news`, and `Lanthorn.stamp(self, "map")` stamps the reader's ticket. A new bookcase needs its place in words under `cases` in `data/grand_library/desk.json`.
+- An export needs `art/grand_library/rare/*.zip`, `data/grand_library/*.json.gz` and the books' texts in its include filter.
+
+## Moon base
+
+- Stillwater Station, level 69, floor `moon_base`. Read `docs/moon_base.md` before changing it: it has the story, the look, the plan and the news.
+- `python3 tools/floors/moon_base.py` puts the floor together from `tools/floors/moon_<area>.py`: `suits` (with the works), `rover`, `lander`, `lab`, `control` (with the observatory), `living` and `surface`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/moon/` and start with their area.
+- `MoonBase.of(node)` holds `memory`, `news`, the suit, and the sky and gravity, which end when the player leaves. Physics of your own uses `MoonBase.GRAVITY`.
+- Props outdoors stand with `O(...)` and call `MoonBase.outdoors(self)`, or they stay dark. `MoonGround.height(at)` is the ground. The land is made by `tools/moon/terrain.py`.
+- `MoonSight` hides whatever the camera can't see, by room. A new opening between rooms has to be in the floor's data for it to be looked through.
+
+## Secret lab
+
+- Weights and Measures, level 51, floor `secret_lab`. Read `docs/secret_lab.md` before changing it: it has the story, the look, the plan, the areas and the news.
+- `python3 tools/floors/secret_lab.py` puts the floor together from `tools/floors/lab_<area>.py`: `front`, `hangar`, `saucer`, `physics`, `signals`, `life`, `files`, `talks` and `prints`. Edit those, not the JSON, then run the whole `scripts/generate`, because only scripts use some `lab_physics_*` props. It also writes the floor's views. Scripts are in `game/props/secret_lab/` and start with their area.
+- `SecretLab.of(node)` holds `memory`, `tell` and `news`, and `when_unseen`. `SecretLab.stamp(self, "field")` stamps the clearance card.
+- `signals_net` must stay the first prop of its area.
+- The saucer's shape is in `saucer_mesh.gd`, and its hatch is also cut in `saucer_hull.gdshader` and `saucer_cabin.gdshader`. It moves, so keep it out of the bake.
+- Specimen 9's home is laid out in both `lab_life.py` and `life_nine.gd`. The knobs of the signals desks are placed in both `tools/assets/lab_signals.py` and `tools/floors/lab_signals.py`.
+- The interview's words are in `data/secret_lab/talks_interview.json` and `data/voices/lab_talks.json`.
+- Posters are hung by the list `HUNG` in `lab_prints.py`. `tools/assets/lab_prints_made.py` draws the notices and signs.
+
+## Cathedral
+
+- Levels 75 to 79, floor `cathedral`. Read `docs/cathedral.md` before changing it: it has the look, story, plan, areas and the news between them.
+- `python3 tools/floors/cathedral.py` lays out the shell and puts in `tools/floors/cathedral_<area>.py`: `organ`, `pipes`, `nave`, `choir`, `transept`, `cloister`, `crypt`, `bells`, `glass`, `school`, `roof` and `bible`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/cathedral/` and start with their area.
+- `Cathedral.of(node)` holds `memory`, `tell` and `news`. `Cathedral.keep(self, "candle")` ticks a duty from `ROUND`, and lights a candle at the crossing.
+- The stonework is cut by `tools/cathedral/stone.py`, with `tools/cathedral/mesh.py`. `cathedral_*` materials are fixed to the world; anything that moves uses the one ending in `_loose`.
+- The organ's pipes are made by `tools/audio/cathedral_organ.py` (`--check` measures them), its pieces by `tools/cathedral/organ_music.py` and its printed book by `organ_pages.py`.
+- Windows are painted by `tools/cathedral/glass_windows.py`. Then run `glass_workshop.py light` and `tools/assets/compress.py art/pictures/cathedral_glass`, and set `shop/easel_kept.png.import` back to uncompressed without mipmaps.
+- The choir's stalls and desk are also listed in `PLACES` in `choir_desk.gd`.
+- The Bible's text comes from `tools/cathedral/bible_text.py`. It opens in the library's reader, `game/props/lib/`. When that sets pages differently, raise `LibPages.VERSION` and run `tools/cathedral/bible_pages.gd`.
+
+## Hospital
+
+- Level 39, floor `hospital`. Read `docs/hospital.md` before changing it: it has the look, the plan and what each room gives the others.
+- `python3 tools/floors/hospital.py` puts the floor together from `tools/floors/hospital_<area>.py`: `front`, `night`, `ward`, `children`, `pharmacy`, `xray`, `consulting`, `lab`, `surgery`, `theater` and `prints`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/hospital/` and start with their area.
+- `Hospital.of(node)` holds the visitor's chart (`record`, `result`), `patient`, `medicine`, `tell` and `news`, and the clock. Patients and medicines are in `data/hospital/patients.json`, which every room reads.
+- `tools/hospital/prints.py` fetches the posters and plates and packs them into sheets.
+- A prop generated while its script is broken keeps no script until its scene is deleted and generated again. `grep -rl "^script = null" floors game/props/generated` finds them.
+
 ## Security cameras
 
 - Every floor's cameras are in `data/cameras/<floor>.json` (`data/schema/cameras.schema.json`), at most one for each room, high in a corner. `Cctv` hangs them when the floor loads, so they need no `scripts/generate` and no bake. Leave bathrooms and changing rooms out.
 - For a new or changed floor: `scripts/cctv suggest FLOOR` writes a camera for each room, then correct names, drop poor ones, and run `scripts/cctv record FLOOR`, which takes the stills in `art/cctv/<floor>.zip` that the security floor shows until the player has been there. Look at them. Don't edit `scripts/cctv` while it runs.
 - `CctvRecorder` takes new stills behind the elevator's shut doors when the player leaves a floor. Anything else that swaps floors should await `Elevator.record_floor()` first.
+- A floor that hides what the player can't see joins the group `CctvRecorder.SPARING` and shows everything on `all_drawn(true)`.
 - The stills are read as files, so an export needs `art/cctv/*.zip` in its include filter.
 
 ## Security floor

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+; built from 5a40b0f2155cb25f4571feb9784b4c45 as bf9d073a196eac00c46c711606710e05
+
+[ext_resource type="Material" path="res://art/materials/rug_tan.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(41, 27)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(2.1, 0.01, 1.6999999)
+
+[sub_resource type="StandardMaterial3D" id="paint_712a1554df"]
+resource_name = "#6b4a30 r0.95"
+albedo_color = Color(0.41960785, 0.2901961, 0.1882353, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(25, 27)
+material = SubResource("paint_712a1554df")
+add_uv2 = true
+size = Vector3(2.1, 0.011, 0.049999997)
+
+[node name="LabSignalsRug" type="StaticBody3D" unique_id=968656162]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.005, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0055, 0.82)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0055, -0.82)
+mesh = SubResource("box_2")

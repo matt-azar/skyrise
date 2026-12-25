@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 302ee0a441283f84bf33e6da9690fbbf as d0217417c073cd7c26d70a983e35c13b
+
+[ext_resource type="Script" path="res://game/props/jazz_club/alley/puddle.gd" id="ext_1"]
+
+[node name="JazzAlleyPuddle" type="StaticBody3D" unique_id=1504124296]
+script = ExtResource("ext_1")

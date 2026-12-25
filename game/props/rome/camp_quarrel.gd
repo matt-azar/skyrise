@@ -43,18 +43,19 @@ signal went_on
 
 
 func _ready() -> void:
-	var gold := "#a8823c r0.32 m0.9"
-	var bowl: Array[Vector2] = [Vector2(0, 0), Vector2(0.042, 0), Vector2(0.04, 0.008), Vector2(0.012, 0.018), Vector2(0.011, 0.05), Vector2(0.03, 0.062), Vector2(0.052, 0.088), Vector2(0.056, 0.13), Vector2(0.052, 0.13), Vector2(0.047, 0.09), Vector2(0.0, 0.07)]
-	var other := lathe(bowl, Vector3(0.16, TABLE, -0.17), gold)
+	var cup := RomeFinds.mesh("cup_tall")
+	var other := part(cup, Vector3(0.16, TABLE, -0.17))
+	other.scale = Vector3.ONE * 0.9
 	other.rotation.y = 0.4
 	_cup = pivot(Vector3(0.1, TABLE, 0.14))
-	lathe(bowl, Vector3.ZERO, gold, _cup)
+	part(cup, Vector3.ZERO, _cup).scale = Vector3.ONE * 0.9
 	_surface = cylinder(0.046, 0.003, Vector3(0, 0.075, 0), "#3d0a10 r0.08", _cup)
 	part(_surface.mesh, Vector3(0.16, TABLE + 0.122, -0.17))
 	_spill = cylinder(0.11, 0.002, Vector3(0.1, TABLE + 0.001, 0.14), "#3d0a10 r0.08")
 	_jug = pivot(Vector3(0.33, TABLE, 0.02))
-	lathe([Vector2(0, 0), Vector2(0.045, 0), Vector2(0.075, 0.05), Vector2(0.078, 0.1), Vector2(0.045, 0.17), Vector2(0.032, 0.2), Vector2(0.044, 0.235), Vector2(0.038, 0.235), Vector2(0.026, 0.2), Vector2(0, 0.19)], Vector3.ZERO, "#8f5236 r0.6", _jug)
-	tube([Vector3(0.034, 0.215, 0), Vector3(0.085, 0.215, 0), Vector3(0.1, 0.16, 0), Vector3(0.076, 0.1, 0)], 0.008, "#8f5236 r0.6", _jug)
+	var jug := part(RomeFinds.mesh("jug_round"), Vector3.ZERO, _jug)
+	jug.scale = Vector3.ONE * 0.95
+	jug.rotation.y = -0.48 # The handle is on the right.
 	_stream = cylinder(0.004, 1.0, Vector3.ZERO, "#4a0c14 r0.1")
 	_stream.visible = false
 	# The taper between them
@@ -217,7 +218,7 @@ func _pouring(delta: float) -> void:
 	var pours := held and _jug.position.y > TABLE + 0.2
 	_stream.visible = pours
 	if pours:
-		var from := _jug.transform * Vector3(-0.03, 0.235, 0)
+		var from := _jug.transform * Vector3(-0.027, 0.224, 0)
 		var to := Vector3(0.1, TABLE + 0.075 + minf(wine, BRIM) * 0.05, 0.14)
 		var along := to - from
 		_stream.transform = Transform3D(Basis(Quaternion(Vector3.UP, along.normalized())).scaled_local(Vector3(1, along.length(), 1)), (from + to) / 2.0)
@@ -242,7 +243,7 @@ func _show_wine() -> void:
 	var full := minf(wine, BRIM)
 	_surface.visible = wine > 0.01
 	_surface.position.y = 0.072 + full * 0.055
-	_surface.scale = Vector3(lerpf(0.5, 1.13, sqrt(full)), 1, lerpf(0.5, 1.13, sqrt(full)))
+	_surface.scale = Vector3(lerpf(0.5, 1.04, sqrt(full)), 1, lerpf(0.5, 1.04, sqrt(full)))
 	var over := clampf((wine - BRIM) / (OVER - BRIM), 0.0, 1.0)
 	_spill.visible = over > 0.0
 	_spill.scale = Vector3(over, 1, over * 1.3)

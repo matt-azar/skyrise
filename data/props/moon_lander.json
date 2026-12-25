@@ -1,0 +1,9 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "moon_lander_katydid": {"script": "res://game/props/moon/lander_ship.gd", "boxes": [
+    ]},
+    "moon_lander_pad": {"script": "res://game/props/moon/lander_pad.gd", "boxes": [
+    ]}
+  }
+}

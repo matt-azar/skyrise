@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 5da8820ae6d177145e5f200de52c8f14 as 6114e4e7038eb0cc822279a46ebc924f
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/great_pier.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.98, 14, 0.98)
+
+[node name="CathedralGreatPier" type="StaticBody3D" unique_id=884812127]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+shape = SubResource("box_1")
+
+[node name="GreatPier1" parent="." unique_id=335464694 instance=ExtResource("ext_1")]

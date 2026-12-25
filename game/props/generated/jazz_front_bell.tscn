@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5526c73be45ea6ad84f83062d8a20475 as f0944d2f68cd08bef1e3e24c3a1409fe
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/bell.gd" id="ext_1"]
+
+[node name="JazzFrontBell" type="StaticBody3D" unique_id=1591722203]
+script = ExtResource("ext_1")

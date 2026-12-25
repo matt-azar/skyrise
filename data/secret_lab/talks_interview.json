@@ -1,0 +1,218 @@
+{
+ "intro": [
+  "t_open",
+  "o_open",
+  "o_open_how",
+  "o_open_leave"
+ ],
+ "back": [
+  "o_back"
+ ],
+ "again": [
+  "t_again"
+ ],
+ "thanks": [
+  "t_thanks"
+ ],
+ "none": [
+  "t_no_answer"
+ ],
+ "questions": [
+  {
+   "id": "comfortable",
+   "ask": [
+    "t_comfortable"
+   ],
+   "answers": [
+    "Yes",
+    "No"
+   ],
+   "nod": 0,
+   "shake": 1
+  },
+  {
+   "id": "height",
+   "ask": [
+    "o_height"
+   ],
+   "answers": [
+    "Too high",
+    "Too low",
+    "Neither"
+   ],
+   "when": [
+    "comfortable",
+    1
+   ]
+  },
+  {
+   "id": "alone",
+   "ask": [
+    "t_alone"
+   ],
+   "answers": [
+    "Yes",
+    "No"
+   ],
+   "nod": 0,
+   "shake": 1
+  },
+  {
+   "id": "party",
+   "ask": [
+    "t_party"
+   ],
+   "answers": [
+    "One",
+    "Two",
+    "More than two"
+   ],
+   "when": [
+    "alone",
+    1
+   ]
+  },
+  {
+   "id": "arrive",
+   "ask": [
+    "t_arrive"
+   ],
+   "answers": [
+    "By elevator",
+    "By another way"
+   ]
+  },
+  {
+   "id": "floors",
+   "ask": [
+    "t_floors"
+   ],
+   "answers": [
+    "Fewer than fifty",
+    "Fifty",
+    "I came down"
+   ]
+  },
+  {
+   "id": "chair",
+   "ask": [
+    "t_chair"
+   ],
+   "answers": [
+    "Chair A",
+    "Another chair"
+   ]
+  },
+  {
+   "id": "clock",
+   "ask": [
+    "t_clock"
+   ],
+   "answers": [
+    "Yes",
+    "No",
+    "I don't know"
+   ],
+   "nod": 0,
+   "shake": 1
+  },
+  {
+   "id": "tray",
+   "ask": [
+    "o_tray"
+   ],
+   "kind": "touch",
+   "wait": 16
+  },
+  {
+   "id": "button",
+   "ask": [
+    "o_button"
+   ],
+   "kind": "button",
+   "wait": 10
+  },
+  {
+   "id": "glass",
+   "ask": [
+    "o_glass"
+   ],
+   "kind": "look",
+   "wait": 12
+  },
+  {
+   "id": "hush",
+   "ask": [
+    "o_hush"
+   ],
+   "kind": "hush",
+   "wait": 10
+  },
+  {
+   "id": "eaten",
+   "ask": [
+    "t_eaten"
+   ],
+   "answers": [
+    "Yes",
+    "No"
+   ],
+   "replies": [
+    [
+     "t_thanks"
+    ],
+    [
+     "t_thanks",
+     "o_canteen"
+    ]
+   ],
+   "nod": 0,
+   "shake": 1
+  },
+  {
+   "id": "return",
+   "ask": [
+    "t_return"
+   ],
+   "answers": [
+    "Yes",
+    "No",
+    "I don't know"
+   ],
+   "nod": 0,
+   "shake": 1
+  }
+ ],
+ "end": [
+  "t_end",
+  "o_end"
+ ],
+ "tapes": {
+  "dell": [
+   "t_dell_open",
+   "t_comfortable",
+   "d_dell_1",
+   "t_arrive",
+   "d_dell_2",
+   "t_eaten",
+   "d_dell_3",
+   "t_dell_end"
+  ],
+  "crane": [
+   "t_crane_open",
+   "t_floors",
+   "c_crane_1",
+   "t_chair",
+   "c_crane_2",
+   "t_clock",
+   "c_crane_3",
+   "t_crane_end"
+  ],
+  "nobody": [
+   "o_level_open",
+   "t_comfortable",
+   "t_no_answer",
+   "o_level_end"
+  ]
+ }
+}

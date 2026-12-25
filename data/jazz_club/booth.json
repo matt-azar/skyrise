@@ -1,0 +1,20 @@
+{
+  "masters": [
+    {"id": 101, "title": "St. Louis Blues, take 4", "tune": "st_louis_blues", "mix": [["trumpet", -80]], "sleeve": ["ST. LOUIS BLUES", "Handy, 1914. Take 4.", "Recorded without a trumpet. Teddy was late.", "Approved. C.V."]},
+    {"id": 102, "title": "St. Louis Blues, take 5", "tune": "st_louis_blues", "mix": [["piano", -80], ["bass", -80], ["drums", -80], ["guitar", -80], ["tenor", -80], ["clarinet", -80], ["trombone", -80]], "sleeve": ["ST. LOUIS BLUES", "Handy, 1914. Take 5.", "Trumpet alone, recorded after the others had gone home.", "To be played along with take 4."]},
+    {"id": 103, "title": "After You've Gone, take 2", "tune": "after_youve_gone", "mix": [["piano", 3], ["clarinet", 4], ["drums", -14]], "sleeve": ["AFTER YOU'VE GONE", "Layton and Creamer, 1918. Take 2.", "The drums are too far from the microphone and the clarinet is too close.", "Do not use. C.V."]},
+    {"id": 104, "title": "After You've Gone, take 3", "tune": "after_youve_gone", "mix": [["trumpet", -80], ["tenor", -80], ["clarinet", -80], ["trombone", -80]], "sleeve": ["AFTER YOU'VE GONE", "Layton and Creamer, 1918. Take 3.", "Rhythm section only, for practice.", "Ask before you borrow it. C.V."]},
+    {"id": 105, "title": "Royal Garden, take 1", "tune": "royal_garden_blues", "mix": [], "sleeve": ["ROYAL GARDEN BLUES", "Clarence and Spencer Williams, 1919. Take 1.", "The first record cut on this machine.", "The hum is the ice box behind the bar."]},
+    {"id": 106, "title": "Royal Garden, take 6", "tune": "royal_garden_blues", "mix": [["trombone", 5], ["tenor", -6], ["trumpet", -6]], "sleeve": ["ROYAL GARDEN BLUES", "Clarence and Spencer Williams, 1919. Take 6.", "The trombone stood closest to the microphone.", "Move him back two feet next time."]},
+    {"id": 107, "title": "The Saints, take 1", "tune": "saints", "mix": [["drums", 5], ["bass", 4]], "sleeve": ["WHEN THE SAINTS GO MARCHING IN", "Traditional. Take 1.", "Cut at four on Sunday morning.", "The bass and drums are louder than on the others."]},
+    {"id": 108, "title": "Nobody in Particular, take 11", "tune": "nobody_blues", "mix": [["guitar", 6], ["trumpet", -12], ["trombone", -12]], "sleeve": ["BLUES FOR NOBODY IN PARTICULAR", "C. Vane. Take 11.", "The guitar is louder. The trumpet and trombone are quieter.", "The riff chorus still needs a new riff. C.V."]},
+    {"id": 109, "title": "The Lull, take 9", "tune": "the_lull", "mix": [["drums", -10], ["trumpet", -8]], "sleeve": ["THE LULL", "C. Vane. Take 9.", "All eight players.", "Mr. Lull wants copies to sell at the hat check."]},
+    {"id": 110, "title": "The Lull, piano", "tune": "the_lull", "mix": [["bass", -80], ["drums", -80], ["guitar", -80], ["trumpet", -80], ["tenor", -80], ["clarinet", -80], ["trombone", -80]], "sleeve": ["THE LULL", "C. Vane. No take number.", "Piano only, cut to test a new microphone.", "Keep this one."]}
+  ],
+  "wires": [
+    {"title": "Rehearsal, Thursday", "say": "vane"},
+    {"title": "S. Ellery", "say": "smoke"},
+    {"title": "Advertisement", "say": "sal"},
+    {"title": "Mrs. Tibbs", "say": "tibbs"}
+  ]
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 23cf62b5056e0b09738d757a61f32315 as cb7fcecf3ee0d68438268fc274d40e81
+
+[ext_resource type="Script" path="res://game/props/cathedral/school_gone.gd" id="ext_1"]
+
+[node name="CathedralSchoolGone" type="StaticBody3D" unique_id=441040237]
+script = ExtResource("ext_1")

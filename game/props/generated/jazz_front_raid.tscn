@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8590597e6dfe09677b71382774b490d5 as 2f3212d51bbeb75ddf11df1c08441785
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/raid.gd" id="ext_1"]
+
+[node name="JazzFrontRaid" type="StaticBody3D" unique_id=1592292732]
+script = ExtResource("ext_1")

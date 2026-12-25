@@ -4,14 +4,14 @@ extends Prop
 
 @export var lost := false
 
-const ROWS := 5
+const ROWS := 5 # As in tools/floors/security/room_tapes.py, like the columns.
 const PITCH := 0.33
 const ROW := 0.4
 
 ## Punched labels, kept with their reels.
 var labels: Dictionary = {}
 
-var _across := 8
+var _across := 10
 var _entries: Array[Dictionary] = []
 var _reels: Dictionary[String, Node3D] = {}
 var _holes: Dictionary[String, Interactable] = {}

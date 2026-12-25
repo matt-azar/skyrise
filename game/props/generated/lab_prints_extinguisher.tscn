@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2cd76c60765968cdcf496542b9738482 as 45df583ee8c12812bce68318dd13e985
+
+[ext_resource type="Script" path="res://game/props/secret_lab/prints_extinguisher.gd" id="ext_1"]
+
+[node name="LabPrintsExtinguisher" type="StaticBody3D" unique_id=1487780194]
+script = ExtResource("ext_1")

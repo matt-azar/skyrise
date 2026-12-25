@@ -16,10 +16,9 @@ def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers={"Use
 def save(b,p,q=82):
     im=Image.open(io.BytesIO(b)).convert('RGB'); im.thumbnail((1024,1024)); im.save(p,quality=q,optimize=True)
 def row(path,desc,src,auth):
-    t=R/'docs/assets.csv'; rows={r['path']:r for r in csv.DictReader(t.open())}
-    rows[path]=dict(path=path,description=desc,source=src,author=auth,licence='CC0')
-    with t.open('w',newline='') as f:
-        w=csv.DictWriter(f,["path","description","source","author","licence"],lineterminator="\n"); w.writeheader(); w.writerows(rows.values())
+    t=R/'docs/assets.csv'; have=t.read_text() # Lines are only added: some paths have several, one for each picture
+    if any(l.startswith(path+',') for l in have.splitlines()): return
+    with t.open('a',newline='') as f: csv.writer(f,lineterminator="\n").writerow([path,desc,src,auth,'CC0'])
 def tex(name,asset):
     d=R/'art/textures'/name; d.mkdir(parents=True,exist_ok=True)
     if asset.startswith('ph:'):

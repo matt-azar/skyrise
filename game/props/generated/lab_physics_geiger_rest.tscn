@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from fa5358d2a690d454672ab06e052cf4f3 as 3ae1a97ef11a6b6d86667ed94cf90dd4
+
+[ext_resource type="Script" path="res://game/props/secret_lab/physics_geiger_rest.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_6e93b30824"]
+resource_name = "#96693c r0.55"
+albedo_color = Color(0.5882353, 0.4117647, 0.23529412, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(9, 9)
+material = SubResource("paint_6e93b30824")
+add_uv2 = true
+size = Vector3(0.24, 0.02, 0.34)
+
+[node name="LabPhysicsGeigerRest" type="StaticBody3D" unique_id=1951313463]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("box_1")

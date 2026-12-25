@@ -80,12 +80,12 @@ func _use(player: Player) -> void:
 func _ladle_out(player: Player) -> void:
 	var held := Held.new(BOWL, "Bowl of supper", Vector3(0.18, 0.08, 0.18))
 	var bowl := MeshInstance3D.new()
-	bowl.mesh = Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.085, 0.045), Vector2(0.09, 0.07), Vector2(0.083, 0.07), Vector2(0.0, 0.03)]), Blocks.material(RomeCampKit.WOOD))
+	bowl.mesh = RomeFinds.mesh("bowl_clay")
 	held.add_child(bowl)
 	var soup := MeshInstance3D.new()
-	soup.mesh = Shapes.lathe(PackedVector2Array([Vector2(0.081, 0), Vector2(0, 0.001)]), Blocks.material("#ffffff"), 18)
+	soup.mesh = Shapes.lathe(PackedVector2Array([Vector2(0.072, 0), Vector2(0, 0.001)]), Blocks.material("#ffffff"), 18)
 	soup.material_override = _paint.duplicate() as Material
-	soup.position.y = 0.06
+	soup.position.y = 0.046
 	held.add_child(soup)
 	held.verb = "Eat"
 	held.data = {"bites": 4, "taste": verdict()}
@@ -94,7 +94,7 @@ func _ladle_out(player: Player) -> void:
 		held.data.bites = int(held.data.bites) - 1
 		var left := int(held.data.bites)
 		Sounds.play(eater, "rome_camp_slurp", Vector3(0, 1.5, 0), -8.0, randf_range(0.95, 1.05))
-		soup.position.y = 0.034 + 0.0065 * left
+		soup.position.y = 0.022 + 0.006 * left
 		soup.scale = Vector3.ONE * (0.35 + 0.1625 * left)
 		if left == 3:
 			Captions.say(eater, held.data.taste)

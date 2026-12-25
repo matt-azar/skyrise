@@ -15,7 +15,7 @@ func _ready() -> void:
 		swell.tween_property(_hum, ^"volume_db", -17.0, 1.2))
 	handle("Take some honeycomb", Vector3(0.24, 0.16, 0.24), Vector3(0.5, 0.62, 0.02), _honey)
 	for i: int in 3:
-		rounded(Vector3(0.05, 0.02, 0.035), 0.004, Vector3(0.48 + 0.035 * (i % 2), 0.6 + 0.017 * i, 0.03 * (i - 1)), "#c98a25 r0.3").rotation.y = i * 0.9
+		rounded(Vector3(0.05, 0.02, 0.035), 0.004, Vector3(0.48 + 0.035 * (i % 2), 0.632 + 0.018 * i, 0.02 + 0.022 * (i - 1)), "#c98a25 r0.3").rotation.y = i * 0.9
 
 
 func _honey(player: Player) -> void:

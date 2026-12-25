@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 8b330bbe0c437bc456b3b08362192049 as fd26f2983dd6b2621704e9a4091bf795
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/rose.glb" id="ext_1"]
+
+[node name="CathedralRose" type="StaticBody3D" unique_id=1105717461]
+
+[node name="Rose0" parent="." unique_id=1281600363 instance=ExtResource("ext_1")]

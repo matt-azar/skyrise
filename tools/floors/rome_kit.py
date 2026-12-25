@@ -2,6 +2,7 @@
 
   from rome_kit import *      (which brings in all of floor_kit too)
 """
+import random
 import sys
 from pathlib import Path
 
@@ -12,12 +13,12 @@ from floor_kit import *
 RED, OCHRE, LIME = "rome_red", "rome_ochre", "rome_cream" # Plaster walls. Red below, lime or ochre above.
 PAVING, EARTH, GRASS, MOSAIC, SLABS = "rome_paving", "rome_earth", "rome_grass", "rome_mosaic", "rome_marble_floor" # Floors
 MARBLE, BLOCKS, ROOF, TIMBER = "rome_marble", "rome_blocks", "rome_roof", "rome_timber" # Fixed to the world: for still things.
-CARVED, PLANK = "rome_marble_carved", "rome_timber_moving" # The same for anything small or moving.
+CARVED, PLANK, LOG = "rome_marble_carved", "rome_timber_moving", "rome_bark" # The same for anything small or moving.
 CANVAS, CRIMSON = "rome_canvas", "rome_crimson" # Cloth. Crimson is the accent: use a little of it, where it matters.
 SKY, HORIZON = "rome_sky", "rome_horizon"
 BRONZE, GOLD, IRON = "#7a5a30 r0.42 m0.85", "#b8923f r0.35 m0.9", "#34322f r0.6 m0.6"
 CLAY, WAX, INK = "#a5613c r0.85", "#8a2a20 r0.4", "#1b1613 r0.9"
-WOOD, DARKWOOD, STRAW = "#6b4a2f r0.75", "#3b271a r0.7", "#b79a5c r0.95"
+WOOD, DARKWOOD, STRAW = PLANK, "rome_oak", "#b79a5c r0.95"
 FIRE, MOON, DUSK = "#ffae62", "#a9bfe6", "#8fa3cf" # Colors of light: flames, windows, the open sky.
 STOREY = 4.0
 
@@ -38,6 +39,38 @@ def _thin(q):
         return q
     r, h = q["size"][0] / 2, q["size"][1]
     return {**{a: c for a, c in q.items()}, "shape": "lathe", "points": [[0, 0], [rn(r), 0], [rn(r), h], [0, h]], "sides": 8 if r < 0.012 else 12 if r < 0.05 else 18}
+
+
+FINDS = {}
+for _kit in ("rome_pots", "rome_food"): # See tools/rome/finds.py. Each find's kit, and how large it is.
+    _file = json.loads((Path(__file__).resolve().parents[2] / "art" / "models" / _kit / f"{_kit}.gltf").read_text())
+    for _node in _file["nodes"]:
+        _spots = _file["accessors"][_file["meshes"][_node["mesh"]]["primitives"][0]["attributes"]["POSITION"]]
+        FINDS[_node["name"]] = (_kit, [_h - _l for _l, _h in zip(_spots["min"], _spots["max"])])
+
+
+def find(name, x, y, z, yaw=0, scale=1.0, tip=None, solid=False):
+    """A scanned pot, loaf or fruit, to use among a prop's boxes. It stands on y. `tip` (degrees about x and z)
+    leans it about its middle. All finds of a kit in one prop are drawn as one thing."""
+    kit, size = FINDS[name]
+    w, h, d = (q * scale for q in size)
+    turn = [tip[0], yaw, tip[1]] if tip else [0, yaw, 0] if yaw else None
+    return b(max(w, d), h, max(w, d), x, y, z, "none", turn=turn, solid=solid, shape="model", scene=f"res://art/models/{kit}/{kit}.gltf", only=name)
+
+
+def heap(names, count, x, y, z, w, d, seed=1, scale=1.0, layers=2):
+    """Fruit, onions or loaves piled on y, inside w by d. Each layer lies in the hollows of the one below."""
+    dice = random.Random(seed)
+    wide = max(max(FINDS[n][1][0], FINDS[n][1][2]) for n in names) * scale * 0.94
+    high = max(FINDS[n][1][1] for n in names) * scale
+    parts = []
+    for layer in range(layers):
+        nx, nz = max(1, int(w / wide) - layer), max(1, int(d / wide) - layer)
+        spots = [((i - (nx - 1) / 2) * w / max(nx, w / wide), (j - (nz - 1) / 2) * d / max(nz, d / wide)) for i in range(nx) for j in range(nz)]
+        dice.shuffle(spots)
+        for i, (px, pz) in enumerate(spots[:count - len(parts)]):
+            parts.append(find(names[(i * 5 + layer) % len(names)], x + px + dice.uniform(-0.06, 0.06) * wide, y + layer * high * 0.68, z + pz + dice.uniform(-0.06, 0.06) * wide, dice.uniform(0, 360), scale * dice.uniform(0.9, 1.0), (dice.uniform(-28, 28), dice.uniform(-28, 28))))
+    return parts
 
 
 def ngon(radius, sides, flute=0.0):

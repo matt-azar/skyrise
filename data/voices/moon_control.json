@@ -1,0 +1,16 @@
+{
+  "lines": {
+    "loop_1": {
+      "voice": "af_bella",
+      "effect": "radio",
+      "speed": 0.95,
+      "text": "This is Stillwater Station. The crew is on Supper Hill until the Earth rises. This message repeats."
+    },
+    "houston_1": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 0.92,
+      "text": "Stillwater, Houston. We received your signal. Stay off the air until further orders. Houston out."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0d9a8641102d85594335943c9f86ad65 as 007c034f03b2c43f9b964ea271d71e05
+
+[ext_resource type="Script" path="res://game/props/hospital/lab_centrifuge.gd" id="ext_1"]
+
+[node name="HospitalLabCentrifuge" type="StaticBody3D" unique_id=247729523]
+script = ExtResource("ext_1")

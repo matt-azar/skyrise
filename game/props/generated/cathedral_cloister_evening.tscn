@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 82db5053af0ad4c543759a0989676b38 as 4e004c4bac0b7b5e7c09754e48c4bae7
+
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_evening.gd" id="ext_1"]
+
+[node name="CathedralCloisterEvening" type="StaticBody3D" unique_id=804405965]
+script = ExtResource("ext_1")

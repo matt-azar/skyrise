@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cathedral_pipes_dark"
+albedo_color = Color(0.03, 0.026, 0.024, 1)
+roughness = 0.95

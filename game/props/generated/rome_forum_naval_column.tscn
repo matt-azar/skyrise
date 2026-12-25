@@ -1,19 +1,15 @@
 [gd_scene format=4]
-; built from bd5e6350d507ae0eb40e5324db697e8c as 955c997d68df13d620f226215ee05b6e
+; built from 1507018fd39c1d500c9c15daeec46edc as 504ba76041d7bdf11d5c1d1aaa1a7c89
 
 [ext_resource type="Material" path="res://art/materials/rome_blocks.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_marble.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_f8f1fbd523"]
 resource_name = "#a37c46 r0.38 m0.45"
 albedo_color = Color(0.6392157, 0.4862745, 0.27450982, 1)
 metallic = 0.45
 roughness = 0.38
-
-[sub_resource type="StandardMaterial3D" id="paint_8289e5566a"]
-resource_name = "#3b271a r0.7"
-albedo_color = Color(0.23137255, 0.15294118, 0.101960786, 1)
-roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="paint_2be4a9fda8"]
 resource_name = "#7a5a30 r0.42 m0.85"
@@ -66,8 +62,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYAqACpAKoAqQCrAKoArACtAK4ArQCvAK4AsACxALIAsQCzALIAtAC1ALYAtQC3ALYAuAC5ALoAuQC7ALoAvAC9AL4AvQC/AL4A"),
-"material": SubResource("paint_8289e5566a"),
-"name": "#3b271a r0.7",
+"material": ExtResource("ext_3"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 192,

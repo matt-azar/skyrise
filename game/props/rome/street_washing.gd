@@ -23,8 +23,8 @@ func _ready() -> void:
 	for side: float in [-1.0, 1.0]:
 		var wheel := pivot(Vector3(side * wide / 2.0, HIGH, 0))
 		var made := BowlingAssembly.new()
-		made.cylinder(0.07, 0.03, Vector3.ZERO, "#6b4a2f r0.7", Vector3(90, 0, 0), 18)
-		made.box(Vector3(0.1, 0.012, 0.034), Vector3.ZERO, "#3b271a r0.7")
+		made.cylinder(0.07, 0.03, Vector3.ZERO, "rome_timber_moving", Vector3(90, 0, 0), 18)
+		made.box(Vector3(0.1, 0.012, 0.034), Vector3.ZERO, "rome_oak")
 		part(made.build(), Vector3.ZERO, wheel)
 		_wheels.append(wheel)
 	tube(_sagging(0.065), 0.006, "#b79a5c r0.95")

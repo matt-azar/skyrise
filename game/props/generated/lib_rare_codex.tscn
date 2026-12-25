@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e0a27cae33eaf9ea938c531b0c9f8916 as 2ffcf19c76275524fd35ee6782c292d7
+
+[ext_resource type="Script" path="res://game/props/lib/rare_codex.gd" id="ext_1"]
+
+[node name="LibRareCodex" type="StaticBody3D" unique_id=1401987752]
+script = ExtResource("ext_1")

@@ -33,6 +33,8 @@ func _ready() -> void:
 	_smoke = RomeStreet.steam(self, FLOOR + Vector3(0, 0.25, 0.1), 0.2, 10, Color(0.15, 0.13, 0.12, 0.25))
 	_smoke.emitting = false
 	set_process(false)
+	await FloorManager.breathe(self)
+	RomeStreetLoaf.sliced() # So that the first loaf doesn't hold up a frame.
 
 
 ## Slides in a loaf from the table. Returns false if the oven is full.

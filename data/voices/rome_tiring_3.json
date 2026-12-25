@@ -2,7 +2,8 @@
 	"lines": {
 		"3_1_1": {
 			"voice": "bm_george",
-			"text": "The Ides of March are come."
+			"text": "The Ides of March are come.",
+			"say": "The eyeds of March are come."
 		},
 		"3_1_2": {
 			"voice": "am_onyx",

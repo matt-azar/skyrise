@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5040f7f1e620d3e60bdb40dbbfe4db22 as 21d332d914e59e7e0f1228cd56fc7c3c
+
+[ext_resource type="Script" path="res://game/props/secret_lab/physics_sign.gd" id="ext_1"]
+
+[node name="LabPhysicsSign" type="StaticBody3D" unique_id=2114544919]
+script = ExtResource("ext_1")

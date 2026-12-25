@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0620f941d89f9cfae52d362d2c77c7ad as bfbe18fa1db275f384adaac512594a58
+
+[ext_resource type="Script" path="res://game/props/jazz_club/kitchen/tuesday.gd" id="ext_1"]
+
+[node name="JazzKitchenTuesday" type="StaticBody3D" unique_id=1728226136]
+script = ExtResource("ext_1")

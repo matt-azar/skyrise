@@ -1,0 +1,621 @@
+{
+ "licence": {
+  "name": "the license",
+  "style": "deco",
+  "size": [
+   0.3,
+   0.38
+  ],
+  "paper": "efe6cc",
+  "ink": "26304a",
+  "accent": "26304a",
+  "pages": [
+   [
+    {
+     "title": "CABARET LICENSE",
+     "center": true,
+     "points": 62
+    },
+    {
+     "line": true
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "The city certifies that",
+     "center": true
+    },
+    {
+     "title": "THE LULL",
+     "center": true,
+     "points": 80
+    },
+    {
+     "text": "A. Lull, proprietor",
+     "center": true
+    },
+    {
+     "text": "is licensed for music, dancing and refreshments.",
+     "center": true
+    },
+    {
+     "gap": 18
+    },
+    {
+     "text": "Established 1928",
+     "center": true,
+     "points": 46
+    },
+    {
+     "gap": 14
+    },
+    {
+     "small": "Persons admitted: 112",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "count": {
+  "name": "the count of the house",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.27
+  ],
+  "paper": "ece4cc",
+  "pages": [
+   [
+    {
+     "title": "THE HOUSE, JUNE 1947",
+     "points": 56
+    },
+    {
+     "small": "Tickets are counted from the roll at closing. Heads are counted from the periscope at midnight."
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "",
+       "Tickets",
+       "Heads"
+      ],
+      [
+       "Tue June 3",
+       "96",
+       "97"
+      ],
+      [
+       "Wed June 4",
+       "71",
+       "71"
+      ],
+      [
+       "Thu June 5",
+       "80",
+       "80"
+      ],
+      [
+       "Fri June 6",
+       "112",
+       "112"
+      ],
+      [
+       "Sat June 7",
+       "112",
+       "112"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Tickets for the week: 471"
+    }
+   ],
+   [
+    {
+     "title": "Second week",
+     "points": 56
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "",
+       "Tickets",
+       "Heads"
+      ],
+      [
+       "Tue June 10",
+       "88",
+       "89"
+      ],
+      [
+       "Wed June 11",
+       "64",
+       "64"
+      ],
+      [
+       "Thu June 12",
+       "79",
+       "79"
+      ],
+      [
+       "Fri June 13",
+       "40",
+       "40"
+      ],
+      [
+       "Sat June 14",
+       "112",
+       "112"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Tickets for the week: 383"
+    },
+    {
+     "hand": "Friday was slow because of the storm."
+    }
+   ],
+   [
+    {
+     "title": "Third week",
+     "points": 56
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "",
+       "Tickets",
+       "Heads"
+      ],
+      [
+       "Tue June 17",
+       "91",
+       "92"
+      ],
+      [
+       "Wed June 18",
+       "70",
+       "70"
+      ],
+      [
+       "Thu June 19",
+       "83",
+       "83"
+      ],
+      [
+       "Fri June 20",
+       "109",
+       "109"
+      ],
+      [
+       "Sat June 21",
+       "112",
+       "112"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Tickets for the week: 465"
+    }
+   ],
+   [
+    {
+     "title": "Fourth week",
+     "points": 56
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "",
+       "Tickets",
+       "Heads"
+      ],
+      [
+       "Tue June 24",
+       "90",
+       "91"
+      ],
+      [
+       "Wed June 25",
+       "68",
+       "68"
+      ],
+      [
+       "Thu June 26",
+       "85",
+       "85"
+      ],
+      [
+       "Fri June 27",
+       "107",
+       "107"
+      ],
+      [
+       "Sat June 28",
+       "112",
+       "112"
+      ]
+     ],
+     "points": 30
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Tickets for the week: 462"
+    },
+    {
+     "hand": "Tickets for June: 1,781"
+    }
+   ]
+  ]
+ },
+ "fish_note": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.12,
+   0.1
+  ],
+  "pages": [
+   [
+    {
+     "hand": "The safe, in order:",
+     "points": 54
+    },
+    {
+     "hand": "The number of keys on the board. The year on the license. The weight of the fish.",
+     "points": 50
+    }
+   ]
+  ]
+ },
+ "plain": {
+  "name": "card",
+  "style": "plain",
+  "size": [
+   0.13,
+   0.09
+  ],
+  "paper": "e6ecd8",
+  "pages": [
+   [
+    {
+     "hand": "Safe combination:",
+     "points": 54
+    },
+    {
+     "title": "31 - 28 - 19",
+     "center": true,
+     "points": 120
+    },
+    {
+     "hand": "Please leave this card in the drawer. Dolly",
+     "points": 44
+    }
+   ]
+  ]
+ },
+ "band": {
+  "name": "the band's file",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "BAND",
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "VANE, Cornelius. Piano and leader. $75 a week."
+    },
+    {
+     "text": "ELLERY, \"Smoke.\" Tenor saxophone. $55 a week."
+    },
+    {
+     "text": "HATCH, \"Little.\" Drums. $55 a week."
+    },
+    {
+     "text": "ODOM, Pearl. Bass. $55 a week."
+    },
+    {
+     "text": "MARSH, Teddy. Trumpet. $55 a week. Late on eleven nights in May."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Speak to Teddy about the time."
+    }
+   ],
+   [
+    {
+     "title": "Terms",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Six nights a week, nine o'clock to three. Closed on Mondays."
+    },
+    {
+     "text": "Supper from the kitchen is included."
+    },
+    {
+     "text": "One break of ten minutes in each set."
+    }
+   ]
+  ]
+ },
+ "landlord": {
+  "name": "the landlord's file",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "RE: 44th FLOOR",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "April 14, 1947"
+    },
+    {
+     "text": "Dear Mr. Lull,"
+    },
+    {
+     "text": "Our surveyor found an alley on the forty-fourth floor, with a street lamp and running water. Our plans show offices there."
+    },
+    {
+     "text": "Please send us your drawings of the alley."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "P. Gadge, Building Office"
+    }
+   ],
+   [
+    {
+     "title": "RE: ALLEY",
+     "points": 54
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "May 2, 1947"
+    },
+    {
+     "text": "Dear Mr. Lull,"
+    },
+    {
+     "text": "Thank you for the drawings. The alley may stay. Please keep the drain and the fire escape clear."
+    },
+    {
+     "text": "Our surveyor left an umbrella with you. He will call for it this week."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "text": "P. Gadge, Building Office"
+    }
+   ]
+  ]
+ },
+ "paid": {
+  "name": "the paid file",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "PAID, JUNE",
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Ice, 40 lbs ........... $1.20"
+    },
+    {
+     "text": "Reeds, 1 doz .......... $2.75"
+    },
+    {
+     "text": "Bulbs, 60 ............. $6.00"
+    },
+    {
+     "text": "Sardines, 1 case ...... $4.10"
+    },
+    {
+     "text": "Piano tuned ........... $5.00"
+    },
+    {
+     "stamp": "PAID"
+    }
+   ]
+  ]
+ },
+ "pillow": {
+  "name": "card",
+  "style": "note",
+  "size": [
+   0.13,
+   0.09
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Gus, please sleep at home tonight. I will lock up.",
+     "points": 56
+    },
+    {
+     "hand": "Dolly",
+     "points": 52,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "calendar_note": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.1,
+   0.08
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Payday is the 1st and the 15th. Ice comes on Tuesday and Friday.",
+     "points": 58
+    }
+   ]
+  ]
+ },
+ "tray": {
+  "name": "tag",
+  "style": "note",
+  "size": [
+   0.1,
+   0.07
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Please use the water for the plant.",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "board": {
+  "name": "the note on the board",
+  "style": "note",
+  "size": [
+   0.12,
+   0.16
+  ],
+  "paper": "e8dfc6",
+  "ink": "26304a",
+  "pages": [
+   [
+    {
+     "title": "TO ORDER",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Highball glasses, 4 dozen\nCoasters, 500\nBulbs for the alley, 60\nSardines, 1 case\nTicket rolls, 3"
+    }
+   ]
+  ]
+ },
+ "staff": {
+  "name": "the staff file",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "STAFF",
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "PREWITT, Dolly. Hat check. Off on Mondays and the first Sunday."
+    },
+    {
+     "text": "KANE, Birdie. Photographs. Keeps half of each sale."
+    },
+    {
+     "text": "TIBBS, Mrs. Kitchen. Starts at four."
+    },
+    {
+     "text": "SAL. Bar. Starts at six."
+    },
+    {
+     "text": "FENN, Otis. Stage door, and repairs in the alley."
+    }
+   ]
+  ]
+ },
+ "christmas": {
+  "name": "envelope",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.12
+  ],
+  "paper": "d9b98a",
+  "pages": [
+   [
+    {
+     "title": "Christmas money",
+     "points": 64
+    },
+    {
+     "hand": "$25 each for Vane, Ellery, Hatch, Odom and Marsh.",
+     "points": 50
+    },
+    {
+     "hand": "To be paid on December 20.",
+     "points": 50
+    }
+   ]
+  ]
+ }
+}

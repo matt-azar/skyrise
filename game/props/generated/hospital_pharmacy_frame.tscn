@@ -1,0 +1,31 @@
+[gd_scene format=3]
+; built from 1f7b8ee633b134e5634fe3f87688bd96 as 316960c76cb28bae75ab8c165fcf1fdc
+
+[ext_resource type="Material" path="res://art/materials/hospital_birch.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(8, 20)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.42, 0.53999996, 0.015)
+
+[sub_resource type="StandardMaterial3D" id="paint_ffeecdb11b"]
+resource_name = "#ece4cc r0.9"
+albedo_color = Color(0.9254902, 0.89411765, 0.8, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(7, 19)
+material = SubResource("paint_ffeecdb11b")
+add_uv2 = true
+size = Vector3(0.35999998, 0.48, 0.0039999997)
+
+[node name="HospitalPharmacyFrame" type="StaticBody3D" unique_id=1900700600]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0075)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0145)
+mesh = SubResource("box_2")

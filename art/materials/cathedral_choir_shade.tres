@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cathedral_choir_shade"
+albedo_color = Color(0.105, 0.062, 0.036, 1)
+roughness = 0.75

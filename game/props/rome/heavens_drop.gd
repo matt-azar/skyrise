@@ -42,7 +42,7 @@ func _ready() -> void:
 	sheet = tool.commit()
 	part(sheet, Vector3.ZERO, _cloth)
 	for y: float in [0.03, tall + 0.05]:
-		cylinder(0.026, width + 0.16, Vector3(0, y, 0), "#6b4a2f r0.75", _cloth).rotation.z = PI / 2.0
+		cylinder(0.026, width + 0.16, Vector3(0, y, 0), "rome_timber_moving", _cloth).rotation.z = PI / 2.0
 	for x: float in [-0.42, 0.0, 0.42]:
 		cylinder(0.008, 2.4, Vector3(x * width, tall + 1.25, 0), "#9a835c r0.95", _cloth)
 	_bag = pivot(pin + Vector3(0, 2.0, 0.0))

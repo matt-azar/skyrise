@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 408dcc71007c114c96ba0f50e09df9e2 as 9c1dd597dc7c6c05ba958548bee73df8
+
+[ext_resource type="Script" path="res://game/props/moon/lander_pad.gd" id="ext_1"]
+
+[node name="MoonLanderPad" type="StaticBody3D" unique_id=874092856]
+script = ExtResource("ext_1")
