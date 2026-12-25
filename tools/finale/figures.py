@@ -300,6 +300,7 @@ def carve(name, how):
     places += [(body.at["wrist" + mark] * 0.3 + body.at["finger3-1" + mark] * 0.7 - sink, 0.10, 1.5) for mark in (".L", ".R")]
     lens = sculpt.Lens(places)
     lens.of_hair = of_hair # Which faces are hair.
+    lens.favor = how.get("favor", 1.0) # How far the face and hands are finer than the rest.
     ahead = body.turned["head"] @ np.array([0, 0, 1.0])
     lens.yaw = float(np.degrees(np.arctan2(ahead[0], ahead[2]))) # Which way it looks.
     return whole, tone, lens
@@ -346,7 +347,7 @@ def thinned(whole, tone, lens, want):
         hair = whole.submesh([np.flatnonzero(lens.of_hair)], append=True, repair=False) if lens.of_hair.any() else None
         for_hair = min(int(want * np.interp(want, [700, 3000, 9000], [0.13, 0.24, 0.32])), len(hair.faces)) if hair is not None else 0
         rest = whole.submesh([np.flatnonzero(~lens.of_hair)], append=True, repair=False)
-        near = lens.eased(np.interp(want, [900, 4000, 9000], [0.12, 0.6, 1.0]))
+        near = lens.eased(np.interp(want, [900, 4000, 9000], [0.12, 0.6, 1.0]) * lens.favor)
         rest = trimesh.Trimesh(near.swell(rest.vertices), rest.faces, process=False).simplify_quadric_decimation(face_count=want - for_hair)
         thin = trimesh.Trimesh(near.shrink(rest.vertices), rest.faces, process=False)
         if hair is not None:
