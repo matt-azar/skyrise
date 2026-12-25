@@ -85,7 +85,7 @@ def arcade(u, y, w):
     edge = w * BAY / 2
     pair = np.abs(u)
     hole = arch(pair - 0.80, y, 0.655, 2.17)
-    hole = np.maximum(hole, 0.55 - y)
+    hole = np.maximum(np.minimum(hole, np.maximum(pair - 1.455, y - 2.17)), 0.55 - y)
     # Round every arch three rolls, each a little farther in.
     ring = np.where(y > 2.17, np.hypot(pair - 0.80, y - 2.17), np.abs(pair - 0.80))
     out = np.minimum(w - INNER, ARCADE - w)
@@ -233,7 +233,7 @@ def window(u, y, w):
     ring = np.where(y > 2.30, np.hypot(u, y - 2.30), np.abs(u))
     for at in (WALL, OUTER):
         d = np.minimum(d, np.maximum(np.hypot(ring - 1.37, w - at) - 0.05, 0.72 - y))
-    light = np.maximum(arch(pair - 0.665, y, 0.555, 1.95), 0.72 - y)
+    light = np.maximum(np.minimum(arch(pair - 0.665, y, 0.555, 1.95), np.maximum(pair - 1.22, y - 1.96)), 0.72 - y)
     d = np.maximum(d, -light)
     far, around = np.hypot(u, y - 2.93), np.arctan2(u, y - 2.93)
     d = np.maximum(d, -(far - 0.255 - 0.10 * np.abs(np.cos(around * 2.5))) * 0.8)
@@ -250,14 +250,8 @@ def window(u, y, w):
 def doorway(u, y, w):
     """The wall round a gate."""
     d = bare_wall(y, w)
-    d = np.maximum(d, -np.maximum(arch(u, y, 1.30, 2.05), -0.6 - y))
-    d = np.minimum(shell(d, u, y, w), 9)
-    d = np.maximum(d, -np.maximum(np.abs(u) - 1.30, slab(y, -0.7, 2.0)))
-    ring = np.where(y > 2.05, np.hypot(u, y - 2.05), np.abs(u))
-    for at, r in ((1.36, 0.06), (1.56, 0.03)):
-        d = np.minimum(d, np.hypot(ring - at, w - WALL) - r)
-    bead = (np.where(y > 2.05, np.arctan2(u, y - 2.05) * 1.47, y - 2.05) / 0.154 + 0.5) % 1 - 0.5
-    return np.minimum(d, np.sqrt((bead * 0.154) ** 2 + (ring - 1.47) ** 2 + (w - WALL) ** 2) - 0.045)
+    d = shell(d, u, y, w)
+    return np.maximum(d, -np.maximum(arch(u, y, 1.40, 1.70), -0.7 - y))
 
 
 @piece("cell", ((-2.4, -0.5, 25.1), (2.4, 5.4, 29.0)), 0.026, 5200, 420, True)
@@ -282,7 +276,7 @@ def cell(u, y, w):
 
 # The ladder. Here points are (across, up, toward the climber).
 
-@piece("beam", ((-0.27, -0.03, -0.22), (0.27, 2.55, 0.22)), 0.0085, 11000)
+@piece("beam", ((-0.27, -0.03, -0.22), (0.27, 2.55, 0.22)), 0.0085, 8000)
 def beam(u, y, w):
     """2.52 m of an upright. Its face is a vine that climbs, with a bird or a leaf in every turn."""
     d = np.maximum(np.maximum(np.abs(u) - 0.145, np.abs(w) - 0.115) + 0.012, -9)
@@ -320,7 +314,7 @@ def beam(u, y, w):
     return d
 
 
-@piece("rung", ((-0.86, -0.09, -0.09), (0.86, 0.09, 0.09)), 0.0065, 5200)
+@piece("rung", ((-0.86, -0.09, -0.09), (0.86, 0.09, 0.09)), 0.0065, 3000)
 def rung(u, y, w):
     """1.6 m, turned, twisted, and worn thin in the middle by hands."""
     x = np.abs(u)
@@ -331,27 +325,32 @@ def rung(u, y, w):
     return (np.hypot(y, w) - r - twist) * 0.8
 
 
-@piece("halo", ((-3.3, -0.15, -0.35), (3.3, 5.4, 0.30)), 0.022, 24000, 300)
+PIECES["beam_far"] = (beam, ((-0.27, -0.03, -0.22), (0.27, 2.55, 0.22)), 0.018, 700, 0, False) # For high up.
+PIECES["rung_far"] = (rung, ((-0.86, -0.09, -0.09), (0.86, 0.09, 0.09)), 0.009, 340, 0, False)
+
+
+@piece("halo", ((-4.5, -0.15, -0.35), (4.5, 6.3, 0.30)), 0.026, 26000, 300)
 def halo(u, y, w):
     """What the gate above stands in: rings within rings, and flames round them. Its face is +w."""
-    cy = 2.0
+    cy = 1.7
     far, turn = np.hypot(u, y - cy), np.arctan2(u, y - cy)
-    d = np.maximum(far - 2.55, np.abs(w) - 0.10)
-    for at, r in ((1.60, 0.07), (1.86, 0.03), (2.16, 0.03), (2.42, 0.075), (2.60, 0.05)):
-        d = np.minimum(d, np.hypot(far - at, np.abs(w) - 0.10) - r)
-    bead = (turn / np.radians(7.5) + 0.5) % 1 - 0.5
-    d = np.minimum(d, np.sqrt((bead * np.radians(7.5) * 2.01) ** 2 + (far - 2.01) ** 2 + (np.abs(w) - 0.11) ** 2) - 0.075)
-    star = (turn / np.radians(15)) % 1 - 0.5
-    d = np.minimum(d, np.sqrt((star * np.radians(15) * 2.29) ** 2 + (far - 2.29) ** 2 + (np.abs(w) - 0.10) ** 2) - 0.05)
+    d = np.maximum(far - 3.25, np.abs(w) - 0.09)
+    for at, r in ((2.22, 0.055), (2.42, 0.03), (2.98, 0.03), (3.20, 0.08), (3.36, 0.05)):
+        d = np.minimum(d, np.hypot(far - at, np.abs(w) - 0.09) - r)
+    # Seven large pearls for the seven heavens below, and small ones between.
+    one = (turn / np.radians(20) + 0.5) % 1 - 0.5
+    d = np.minimum(d, np.sqrt((one * np.radians(20) * 2.70) ** 2 + (far - 2.70) ** 2 + (np.abs(w) - 0.09) ** 2) - 0.17)
+    d = np.minimum(d, np.hypot(np.hypot(one * np.radians(20) * 2.70, far - 2.70) - 0.215, np.abs(w) - 0.09) - 0.018)
+    small = (turn / np.radians(20)) % 1 - 0.5
+    d = np.minimum(d, np.sqrt((small * np.radians(20) * 2.70) ** 2 + (far - 2.70) ** 2 + (np.abs(w) - 0.09) ** 2) - 0.06)
     # Flames, long and short by turns.
-    k = turn / np.radians(10)
-    one = np.abs(k % 1 - 0.5) * np.radians(10) * far
-    long = np.where(np.floor(k) % 2 == 0, 0.72, 0.46)
-    t = np.clip((far - 2.5) / long, 0, 1)
-    sway = 0.045 * np.sin(t * 6.0) * t
-    one = np.abs((k % 1 - 0.5) * np.radians(10) * far - sway)
-    d = np.minimum(d, np.maximum(np.maximum((one - 0.20 * (1 - t) ** 0.75) * 0.8, np.abs(w) - 0.085 * (1 - 0.6 * t) + one * 0.25), slab(far, 2.5, 2.5 + long)))
-    d = np.maximum(d, -np.maximum(arch(u, y, 1.31, 1.72), -0.5 - y)) # The gate's own place.
+    k = turn / np.radians(7.5)
+    long = np.where(np.floor(k) % 2 == 0, 0.95, 0.55)
+    t = np.clip((far - 3.25) / long, 0, 1)
+    sway = 0.055 * np.sin(t * 6.0) * t
+    one = np.abs((k % 1 - 0.5) * np.radians(7.5) * far - sway)
+    d = np.minimum(d, np.maximum(np.maximum((one - 0.19 * (1 - t) ** 0.75) * 0.8, np.abs(w) - 0.08 * (1 - 0.6 * t) + one * 0.25), slab(far, 3.25, 3.25 + long)))
+    d = np.maximum(d, -np.maximum(arch(u, y, 1.40, 1.70), -0.5 - y)) # The gate's own place.
     return np.maximum(d, -0.1 - y)
 
 
@@ -517,6 +516,9 @@ def make(name):
     import fast_simplification
     shape, bounds, cell, faces, solid, wedge = PIECES[name]
     low, high = np.array(bounds[0], float), np.array(bounds[1], float)
+    if wedge or name == "halo": # Cut by hand, so nowhere quite flat. It also spreads the points that hold the shade.
+        true = shape
+        shape = lambda u, y, w: true(u, y, w) + 0.0045 * noise(np.stack([u, y, w], 1), 0.42, 93, 1)
     v, f = marched(shape, low, high, cell)
     turns = {"coping": np.radians(15)}.get(name, BAY) * 1.004 # A hair over, which hides the seam.
     if wedge: # Cut along both sides of the bay, so that the next one fits.
@@ -526,7 +528,7 @@ def make(name):
     def thin(target):
         if len(f) <= target:
             return v, f
-        a, b = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=1 - target / len(f), agg=3)
+        a, b = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=1 - target / len(f), agg=9 if "far" in name else 3)
         return a.astype(float), b
 
     def normals(p):
@@ -541,7 +543,7 @@ def make(name):
         a, b, c = (p[q[:, i]] for i in range(3))
         if (np.einsum("ij,ij->i", np.cross(b - a, c - a), n[q[:, 0]]) > 0).mean() < 0.5:
             q = q[:, ::-1]
-        size = 1.0 if name in ("beam", "rung", "bell", "basin", "lectern", "bowl") else 2.5
+        size = 1.0 if name in ("beam", "rung", "beam_far", "rung_far", "bell", "basin", "lectern", "bowl") else 2.5
         open_ = np.ones(len(p))
         for reach, amount in ((0.02, 0.16), (0.06, 0.2), (0.16, 0.24), (0.4, 0.22), (0.9, 0.18)):
             reach *= size
