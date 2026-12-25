@@ -79,9 +79,23 @@ def bar():
     return q
 
 
-def bottle(x, y, z, tall, r, glass, label):
-    return [lathe([[0, 0], [r, 0], [r, tall], [r * .4, tall + r], [.012, tall + r + .06], [0, tall + r + .06]], x, y, z, glass, sides=9),
-            lathe([[r + .001, tall * .25], [r + .001, tall * .8]], x, y, z, label, sides=9)]
+def bottle(x, y, z, tall, r, glass, label, kind=0):
+    """One of five shapes: round shoulders, long neck, squat flask, sloped wine and decanter. `tall` is where the shoulder begins."""
+    n, top = .0125, tall + r + .06
+    body = [
+        [[r * .9, 0], [r, .006], [r, tall], [r * .93, tall + r * .3], [r * .7, tall + r * .6], [n * 1.5, tall + r * .82], [n, tall + r], [n, top - .014]],
+        [[r * .92, 0], [r, .006], [r * .97, tall * .8], [r * .8, tall * .98], [r * .45, tall + r * .5], [n * 1.1, tall + r * 1.1], [n, top - .014]],
+        [[r * 1.0, 0], [r * 1.1, .008], [r * 1.12, tall * .5], [r * 1.02, tall * .86], [r * .6, tall + r * .3], [n * 1.3, tall + r * .5], [n, tall + r * .7], [n, top - .014]],
+        [[r * .92, 0], [r, .005], [r, tall * .78], [r * .86, tall], [r * .55, tall + r * .6], [n * 1.25, tall + r * 1.2], [n * 1.1, top - .014]],
+        [[r * .7, 0], [r * .8, .01], [r * 1.12, tall * .28], [r * 1.1, tall * .5], [r * .72, tall * .85], [n * 1.7, tall + r * .3], [n * 1.2, tall + r * .8], [n * 1.6, top - .016]],
+    ][kind]
+    cap = [[n * 1.18, top - .016], [n * 1.25, top - .012], [n * 1.25, top + .012], [n, top + .016], [0, top + .017]] if kind != 4 else [[n * .8, top - .016], [n * .8, top], [n * 1.9, top + .012], [n * 2.1, top + .028], [n * 1.2, top + .044], [0, top + .048]]
+    q = [lathe([[0, 0], *body, [0, top - .014]], x, y, z, glass, sides=12), lathe([[0, cap[0][1]], *cap], x, y, z, ("#1c1a18 r0.5", BRASS, "#7c1e26 r0.4", "#1c1a18 r0.5", glass)[kind], sides=10)]
+    if kind != 4: # A paper label with a band of its own color round the neck.
+        low, high, wide = (.2, .74, 1.0) if kind != 2 else (.16, .5, 1.12)
+        q.append(lathe([[r * wide + .0012, tall * low], [r * wide + .0012, tall * high]], x, y, z, label, sides=12))
+        q.append(lathe([[n * 1.12, top - .034], [n * 1.12, top - .018]], x, y, z, label, sides=8))
+    return q
 
 
 def backbar():
@@ -98,7 +112,7 @@ def backbar():
         count = 17 - k * 2
         for i in range(count):
             m = (i * 7 + k * 5)
-            q += bottle((i - (count - 1) / 2) * (wide - .3) / count, y + .02, .14, (.17, .13, .2, .15, .11)[m % 5], (.034, .042, .03, .038, .046)[m % 5], glasses[(m * 3 + k) % 8], papers[(m + k) % 4])
+            q += bottle((i - (count - 1) / 2) * (wide - .3) / count, y + .02, .14, (.17, .13, .2, .15, .11)[m % 5], (.034, .042, .03, .038, .046)[m % 5], glasses[(m * 3 + k) % 8], papers[(m + k) % 4], (0, 3, 1, 2, 4)[(i * 3 + k) % 5])
     # Two fins, back to back, with tail lights: the lounge's mark.
     for sx in (-1, 1):
         q += [fin(.55, 1.65, .05, sx * 1.93, 1.0, .1, CORAL_VINYL, flip=sx < 0), fin(.5, 1.5, .06, sx * 1.93, 1.03, .1, RED, flip=sx < 0)]
@@ -417,15 +431,11 @@ def wheel_lamp():
 
 
 def cactus(h=1.3):
-    G = "#3f7a4a r0.8"
-    q = [lathe([[0, 0], [.19, 0], [.24, .3], [.25, .34], [.22, .34], [0, .32]], 0, 0, 0, CORAL_VINYL, sides=16), hit(.4, h, .4, 0, 0, 0),
-         lathe([[0, 0], [.09, 0], [.1, .3], [.095, h - .5], [.06, h - .38], [0, h - .34]], 0, .32, 0, G, sides=10), tube([[.05, .7, 0], [.22, .72, 0], [.24, .8, 0], [.24, 1.05, 0]], .05, G, sides=8), tube([[-.05, .55, 0], [-.2, .57, 0], [-.22, .64, 0], [-.22, .86, 0]], .045, G, sides=8),
-         sph(.1, .1, .1, .24, 1.0, 0, G, sides=10), sph(.09, .09, .09, -.22, .82, 0, G, sides=10)]
+    q = [lathe([[0, 0], [.19, 0], [.24, .3], [.25, .34], [.22, .34], [0, .32]], 0, 0, 0, CORAL_VINYL, sides=24), hit(.4, h, .4, 0, 0, 0)]
     for i in range(10):
         a = i * 2.4
         q.append(sph(.05, .035, .05, .17 * math.cos(a), .32, .17 * math.sin(a), "#b8a888 r0.9", sides=6))
-    q.append(lathe([[0, 0], [.03, .01], [.05, .04], [0, .02]], 0, h - .04, 0, "#ff8f78 r0.6", sides=8))
-    return q
+    return prop(q, models=[model("saguaro", 0, .31, 0, scale=rn((h - .3) / 1.0 * .89))], merge=True)
 
 
 # --- The kitchen
@@ -529,8 +539,8 @@ PROPS |= {
     "casino_lounge_mural": prop(mural()),
     "casino_lounge_cactus_neon": prop(cactus_neon()),
     "casino_lounge_wheel_lamp": prop(wheel_lamp()),
-    "casino_lounge_cactus": prop(cactus()),
-    "casino_lounge_cactus_small": prop(cactus(1.0)),
+    "casino_lounge_cactus": cactus(),
+    "casino_lounge_cactus_small": cactus(1.0),
     "casino_lounge_griddle": prop(griddle(), script="casino/lounge_griddle"),
     "casino_lounge_dish_pit": prop(dish_pit(), script="casino/lounge_dish_pit"),
     "casino_lounge_cooler": prop(cooler(), script="casino/lounge_cooler"),

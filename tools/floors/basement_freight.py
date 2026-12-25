@@ -453,16 +453,16 @@ file = R / "data/props/freight.json"
 text = json.loads(file.read_text())
 text["props"].update({
     "freight_sort_stand": prop([s(.5, .9, .4, 0, 0, 0, kit.GREEN), b(.54, .03, .44, 0, .9, 0, kit.OAK)]),
-    "freight_umbrella_stand": prop([lathe([[.15, 0], [.17, .02], [.17, .55], [.155, .55], [.15, .06], [0, .06]], 0, 0, 0, kit.BRASS)] + [cyl(.05, .8, .07 * (i % 3 - 1), .1, .06 * (i // 3 - .5), ["#2b2a2a r.9", "#6b2f2a r.9", "#3c4a58 r.9"][i % 3].replace("r.", "r0."), turn=[7 * (i % 3 - 1), 0, -8 * (i % 2)]) for i in range(5)] + [hit(.34, .6, .34, 0, 0, 0)], merge=True),
+    "freight_umbrella_stand": prop([lathe([[.15, 0], [.17, .02], [.17, .55], [.155, .55], [.15, .06], [0, .06]], 0, 0, 0, kit.BRASS)] + [hit(.34, .6, .34, 0, 0, 0)], [thing("umbrella_" + ["black", "red", "green"][i % 3], .07 * (i % 3 - 1), .52, .06 * (i // 3 - .5), turn=[6 * (i // 3 * 2 - 1), i * 70, 90 + 5 * (i % 3 - 1)]) for i in range(5)], merge=True),
     "freight_oversize_mirror": prop([b(.98, 1.5, .03, 0, .55, .0, "#7a5a34 r0.5 m0.3"), b(.84, 1.36, .035, 0, .62, .0, "#aab4b2 r0.04 m1")]),
     "freight_oversize_bust": prop([hit(.45, 1.3, .45, 0, 0, 0), b(.4, .9, .4, 0, 0, 0, "#d8cfb8 r0.8"), b(.46, .05, .46, 0, .9, 0, "#d8cfb8 r0.8")], [model("marble_bust_01", 0, .97, 0)]),
-    "freight_suitcases": prop([b(.8, .28, .5, 0, 0, 0, "#5b3420 r0.55"), b(.7, .24, .46, .03, .28, .02, "#2f3a44 r0.55", turn=[0, 9, 0]), b(.56, .2, .4, -.02, .52, 0, "#7a5230 r0.55", turn=[0, -12, 0]), *[b(.03, h, .505, x, y, 0, "#c0a060 r0.4 m0.7") for x, y, h in ((-.3, 0, .285), (.3, 0, .285))], b(.18, .03, .03, 0, .62, .21, kit.BLACK), hit(.8, .74, .5, 0, 0, 0)], merge=True),
-    "freight_cellos": prop([hit(1.7, 1.2, .4, 0, 0, 0)] + [prism([[-.09, 1.25], [.09, 1.25], [.1, .8], [.19, .72], [.2, .56], [.15, .46], [.23, .3], [.24, .12], [.14, 0], [-.14, 0], [-.24, .12], [-.23, .3], [-.15, .46], [-.2, .56], [-.19, .72], [-.1, .8]], .25, -.56 + .56 * i, 0.01, 0, ["#2a2320 r0.5", "#5b3420 r0.5", "#3a2a2c r0.5"][i], turn=[-7, 6 * i - 6, 0]) for i in range(3)], merge=True),
+    "freight_suitcases": prop([hit(.8, .74, .5, 0, 0, 0)], [thing("trunk_brown", scale=.95), thing("suitcase_blue", .03, .52, .19, turn=[-90, 9, 0], scale=1.05), thing("suitcase_tan", -.02, .7, .17, turn=[-90, -12, 0])], merge=True),
+    "freight_cellos": prop([hit(1.7, 1.2, .4, 0, 0, 0)], [thing(["cello_case", "cello_case_brown", "cello_case"][i], -.56 + .56 * i, 0.0, 0.06, turn=[-7, 6 * i - 6, 0]) for i in range(3)], merge=True),
     "freight_step_ladder": prop([tube([[x, 0, .3], [x, 1.5, -.05]], .02, kit.OAK) for x in (-.24, .24)] + [tube([[x, 0, -.45], [x, 1.5, -.08]], .018, kit.OAK) for x in (-.22, .22)] + [b(.48, .025, .12, 0, .27 * i, .3 - .063 * i, kit.OAK) for i in range(1, 6)] + [hit(.5, 1.4, .6, 0, 0, 0)], merge=True),
     "freight_mezz_post": prop([s(.16, 3.65, .16, 0, 0, 0, kit.GREEN), b(.3, .02, .3, 0, 0, 0, kit.DARK), *[b(.17, .15, .17, 0, .02 + i * .3, 0, kit.ORANGE) for i in range(4)]], merge=True),
     "freight_mezz_beam": prop([b(13.8, .16, .14, 0, 3.46, 0, kit.GREEN)]),
     "freight_drum_side": prop([cyl(.5, .6, 0, 0, 0, kit.OAK, solid=True)]),
-    "freight_holiday_tree": prop([cyl(.4, .3, 0, 0, 0, "#7a2a22 r0.7"), *[lathe([[.72 - .13 * i, 0], [.3 - .05 * i, .5], [0, .62]], 0, .3 + i * .36, 0, "#2c4a34 r0.95", sides=14) for i in range(5)], *[sph(.07, .07, .07, (.66 - .13 * (i // 4)) * math.cos(i * 1.7), .33 + .36 * (i // 4), (.66 - .13 * (i // 4)) * math.sin(i * 1.7), ["#b0402e r0.2 m0.3", "#c2a040 r0.2 m0.5", "#8aa4b0 r0.2 m0.4"][i % 3], sides=8) for i in range(20)], hit(1.0, 2.0, 1.0, 0, 0, 0)], merge=True),
+    "freight_holiday_tree": prop([hit(1.0, 2.0, 1.0, 0, 0, 0)], [thing("tree", scale=1.18)], merge=True),
 })
 wprops("freight", text["props"], apart=True)
 props = [p for p in props if p]

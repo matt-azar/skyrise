@@ -2,6 +2,7 @@ extends Prop
 ## Clean towels and the spray bottle. Spray leaves drops on whatever it hits, and
 ## a towel wipes them off again.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const MARKS := &"gym_drops"
 const MOST := 14
 const BOTTLE := Vector3(0.3, 0.92, 0.02)
@@ -16,7 +17,7 @@ var _pile: Array[MeshInstance3D] = []
 func _ready() -> void:
 	_bottle = part(_bottle_mesh(), BOTTLE)
 	for i: int in 6:
-		_pile.append(part(_towel_mesh(i), TOWELS + Vector3((i % 3 - 1) * 0.15, 0.065 + (i / 3) * 0.115, 0)))
+		_pile.append(part(Pieces.of("gym_towels", "Rolled"), TOWELS + Vector3((i % 3 - 1) * 0.15, 0.065 + (i / 3) * 0.115, 0)))
 	GymOffer.add(self, Vector3(0.16, 0.34, 0.2), BOTTLE + Vector3(0, 0.13, 0.02),
 			func() -> String: return "Take the spray bottle" if _bottle.visible else ("Put back the spray bottle" if Hands.has(self, "gym_spray") else ""), _use_bottle)
 	GymOffer.add(self, Vector3(0.5, 0.32, 0.34), TOWELS + Vector3(0, 0.12, 0.02),
@@ -50,7 +51,7 @@ func _use_towels(player: Player) -> void:
 				_pile[i].hide()
 				break
 		var held := Held.new(&"gym_towel", "Towel", Vector3(0.3, 0.05, 0.2))
-		part(_folded_mesh(), Vector3(0, 0.02, 0), held)
+		part(Pieces.of("gym_towels", "Yellow"), Vector3.ZERO, held)
 		held.verb = "Wipe"
 		held.pose = Transform3D(Basis.from_euler(Vector3(0.5, -0.2, 0.06)), Vector3(0.16, -0.27, -0.45))
 		held.on_use = _wipe
@@ -131,22 +132,4 @@ func _bottle_mesh() -> Mesh:
 	made.cylinder(0.018, 0.02, Vector3(0, 0.192, 0), "#e4572e r0.5")
 	made.rounded(Vector3(0.024, 0.03, 0.085), 0.008, Vector3(0, 0.215, -0.012), "#e4572e r0.5")
 	made.rounded(Vector3(0.012, 0.05, 0.012), 0.005, Vector3(0, 0.185, -0.034), "#e4572e r0.5", Vector3(-20, 0, 0))
-	return made.build()
-
-
-## Rolled, with the club's stripe on it.
-func _towel_mesh(i: int) -> Mesh:
-	var made := BowlingAssembly.new()
-	made.cylinder(0.064, 0.3, Vector3.ZERO, "#f1ece0 r0.95", Vector3(90, 0, i * 31.0), 18)
-	made.cylinder(0.0646, 0.03, Vector3(0, 0, 0.08), "#f2b632 r0.95", Vector3(90, 0, i * 31.0), 18)
-	for ring: int in 3:
-		made.lathe([Vector2(0.018 + ring * 0.016, 0), Vector2(0.022 + ring * 0.016, 0)] as Array[Vector2], Vector3(0, 0, 0.1504), "#c9c2b2 r0.95", Vector3(90, 0, 0))
-	return made.build()
-
-
-func _folded_mesh() -> Mesh:
-	var made := BowlingAssembly.new()
-	for i: int in 3:
-		made.rounded(Vector3(0.3 - i * 0.006, 0.016, 0.2 - i * 0.004), 0.007, Vector3(0, i * 0.015 - 0.012, 0), "#f1ece0 r0.95")
-	made.box(Vector3(0.03, 0.0008, 0.197), Vector3(0.09, 0.0266, 0), "#f2b632 r0.95")
 	return made.build()

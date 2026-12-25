@@ -181,14 +181,8 @@
       {"size": [0.3, 0.03, 0.2], "at": [0.46, 0.735, -0.15], "material": "#f1ece0 r0.7", "radius": 0.012, "solid": false},
       {"size": [0.3, 0.03, 0.196], "at": [0.46, 0.762, -0.15], "material": "#e4572e r0.5", "radius": 0.012, "solid": false}
     ]},
-    "gym_ring_chair": {"merge": true, "seats": [{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.95, 0.5]}], "boxes": [
-      {"size": [0.44, 0.05, 0.42], "at": [0, 0.42, 0.01], "material": "#e4572e r0.5", "radius": 0.022},
-      {"size": [0.42, 0.3, 0.04], "at": [0, 0.58, -0.225], "material": "#e4572e r0.5", "radius": 0.018, "turn": [-9, 0, 0]},
-      {"size": [0.38, 0.42, 0.38], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.01, 0.86, 0.51], "at": [-0.2, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.012, 0.2], [0, 0.4, 0.17], [0, 0.415, 0.1], [0, 0.415, -0.17], [0, 0.44, -0.2], [0, 0.86, -0.255]], "sides": 8},
-      {"size": [0.01, 0.415, 0.46], "at": [-0.2, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.012, -0.23], [0, 0.415, -0.14]], "sides": 8},
-      {"size": [0.01, 0.86, 0.51], "at": [0.2, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.012, 0.2], [0, 0.4, 0.17], [0, 0.415, 0.1], [0, 0.415, -0.17], [0, 0.44, -0.2], [0, 0.86, -0.255]], "sides": 8},
-      {"size": [0.01, 0.415, 0.46], "at": [0.2, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.012, -0.23], [0, 0.415, -0.14]], "sides": 8}
+    "gym_ring_chair": {"models": [{"scene": "res://art/models/gym_chair/gym_chair.gltf", "at": [0, 0, 0], "only": ["Orange", "Legs"]}], "seats": [{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.95, 0.5]}], "boxes": [
+      {"size": [0.38, 0.42, 0.38], "at": [0, 0, 0], "material": "none"}
     ]},
     "gym_ring_jar": {"script": "res://game/props/gym/ring_jar.gd", "boxes": [
       {"size": [0.112, 0.17, 0.112], "at": [0, 0, 0], "material": "#cfe3ea r0.08 a0.28", "solid": false, "shape": "lathe", "points": [[0, 0], [0.052, 0], [0.056, 0.012], [0.056, 0.13], [0.046, 0.155], [0.046, 0.17]], "sides": 28},

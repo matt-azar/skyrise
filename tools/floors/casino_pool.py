@@ -368,19 +368,9 @@ def fire():
         + [b(0.11, 0.004, 0.11, 0.56 * math.cos(a), 0.421, 0.56 * math.sin(a), (TURQUOISE, GOLD)[i % 2], turn=[0, rn(-math.degrees(a)), 0]) for i, a in enumerate([math.tau * i / 16 for i in range(16)])]
 
 
-def cactus(tall, arms, bloom=None):
+def cactus(kind, tall):
     """A saguaro in a round pot."""
-    green = "#3d6b45 r0.8"
-    def rib(h, r):
-        return [[r * 0.8, 0], [r, 0.08], [r, h - r], [r * 0.8, h - r * 0.4], [0, h]]
-    q = [lathe([[0.2, 0], [0.27, 0.3], [0.29, 0.31], [0.29, 0.36], [0.25, 0.36], [0.24, 0.32], [0, 0.32]], 0, 0, 0, ADOBE), hit(0.45, tall * 0.9, 0.45, 0, 0, 0), cyl(0.5, 0.01, 0, 0.32, 0, SAND), lathe(rib(tall, 0.12), 0, 0.3, 0, green, sides=12)]
-    for side, at, up in arms:
-        q += [tube([[side * 0.08, 0, 0], [side * 0.22, 0.02, 0], [side * 0.29, 0.1, 0], [side * 0.3, 0.2, 0]], 0.075, green, 0, at, 0, sides=10), lathe(rib(up, 0.078), side * 0.3, at + 0.15, 0, green, sides=10)]
-        if bloom:
-            q += [sph(0.07, 0.05, 0.07, side * 0.3 + 0.05 * math.cos(k * 2.1), at + 0.13 + up, 0.05 * math.sin(k * 2.1), bloom, sides=8) for k in range(3)]
-    if bloom:
-        q += [sph(0.08, 0.06, 0.08, 0.07 * math.cos(k * 1.6), 0.27 + tall, 0.07 * math.sin(k * 1.6), bloom, sides=8) for k in range(4)]
-    return q
+    return dict(boxes=[lathe([[0.2, 0], [0.27, 0.3], [0.29, 0.31], [0.29, 0.36], [0.25, 0.36], [0.24, 0.32], [0, 0.32]], 0, 0, 0, ADOBE), hit(0.45, tall * 0.9, 0.45, 0, 0, 0), cyl(0.5, 0.01, 0, 0.32, 0, SAND)], models=[model(kind, 0, 0.31, 0)])
 
 
 add("desert", desert())
@@ -390,8 +380,8 @@ add("cabana", cabana(), script="casino/pool_cabana", seats=[{"at": [-0.55, 0.45,
 add("table", table())
 add("bench", bench(), seats=[{"at": [rn(1.6 * math.cos(math.radians(a))), 0.52, rn(1.6 * math.sin(math.radians(a)))], "yaw": rn(270 - a), "size": [0.62, 0.8, 0.62]} for a in (25, 65)])
 add("fire", fire(), script="casino/pool_fire")
-add("cactus_tall", cactus(1.75, [(1, 0.95, 0.55), (-1, 1.15, 0.45)], "#f3e6c8 r0.7"))
-add("cactus_small", cactus(0.8, [(1, 0.62, 0.22)], "#e0567a r0.7"))
+add("cactus_tall", **cactus("saguaro_tall", 1.75))
+add("cactus_small", **cactus("saguaro_small", 0.8))
 add("palm", [], script="casino/pool_palm")
 add("umbrella", [lathe([[0.26, 0], [0.26, 0.05], [0.06, 0.09], [0.04, 0.12]], 0, 0, 0, "#ecdcb6 r0.5"), cyl(0.045, 2.35, 0, 0.05, 0, "#ecdcb6 r0.5"), hit(0.14, 2.0, 0.14, 0, 0, 0)], script="casino/pool_umbrella")
 add("springboard", [hit(0.5, 0.42, 0.9, 0, 0, 0.75)] + [q for x in (-0.2, 0.2) for q in (tube([[0, 0.02, 1.15], [0, 0.42, 1.1]], 0.026, BRASS, x), tube([[0, 0.02, 0.1], [0, 0.42, 0.3], [0, 0.02, 0.5]], 0.026, BRASS, x), b(0.1, 0.012, 0.6, x, 0, 0.3, BRASS), b(0.1, 0.012, 0.12, x, 0, 1.15, BRASS))]

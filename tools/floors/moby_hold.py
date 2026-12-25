@@ -169,13 +169,13 @@ pot = [q for q in (lathe([[0.02, 0], [0.13, 0.03], [0.17, 0.12], [0.16, 0.22], [
 pot += [b(0.05, 0.03, 0.045, 0.07 * math.cos(a), 0.17, 0.07 * math.sin(a), "#b8431a g1.4" if i % 2 else "#2a1a14 r1", turn=[0, i * 40, 12]) for i, a in enumerate([k * 1.05 for k in range(6)])]
 pot += [tube([[0.17 * math.cos(a), 0, 0.17 * math.sin(a)], [0.18 * math.cos(a), 0.2, 0.18 * math.sin(a)]], 0.009, IRON, 0, 0.1, 0, 5) for a in (0.5, 2.6, 4.7)]
 pot += [tube([[-0.17, 0, 0], [-0.13, 0.13, 0], [0, 0.19, 0], [0.13, 0.13, 0], [0.17, 0, 0]], 0.007, IRON, 0, 0.5, 0, 5)]
-oakum = [b(0.34, 0.2, 0.26, 0, 0, 0, OAK, solid=True), *[sph(0.15, 0.1, 0.12, -0.08 + 0.08 * (i % 3), 0.15 + 0.02 * (i % 2), -0.05 + 0.05 * (i // 2), "#a08a5c r1", 9) for i in range(5)]]
+oakum = [b(0.34, 0.2, 0.26, 0, 0, 0, OAK, solid=True)]
 tools = [s(0.8, 0.34, 0.38, 0, 0, 0, BEAM, r=0.01), b(0.84, 0.04, 0.42, 0, 0.34, 0, BEAM), *[b(0.05, 0.3, 0.02, x, 0.02, 0.2, IRON) for x in (-0.3, 0.3)],
     b(0.3, 0.02, 0.024, -0.2, 0.38, 0.05, "#8d9092 r0.3 m0.8"), cyl(0.026, 0.12, -0.0, 0.38, 0.05, PINE, turn=[0, 0, 90]), b(0.13, 0.05, 0.05, 0.2, 0.38, -0.02, IRON), tube([[0, 0, 0], [0.02, 0.0, 0.2]], 0.011, PINE, 0.2, 0.4, 0.0, 6),
     b(0.44, 0.006, 0.1, -0.06, 0.381, -0.12, "#8d9092 r0.3 m0.8", turn=[0, 8, 0]), b(0.1, 0.03, 0.1, 0.2, 0.376, -0.12, PINE, turn=[0, 8, 0])]
 PROPS.update({
     "moby_hold_lifebuoy": prop(tub(-0.62, 0) + tub(0.62, 0), merge=True, script=SCRIPT + "lifebuoy"),
-    "moby_hold_pitch": prop(pot, merge=True), "moby_hold_oakum": prop(oakum, merge=True), "moby_hold_tools": prop(tools, merge=True),
+    "moby_hold_pitch": prop(pot, merge=True), "moby_hold_oakum": prop(oakum, merge=True, models=[model("moby_oakum", 0, 0.19, 0, scale=0.85)]), "moby_hold_tools": prop(tools, merge=True),
     "moby_hold_leak": prop(script=SCRIPT + "leak"), "moby_hold_casks": prop(script=SCRIPT + "casks"),
     "moby_hold_lamp": prop(script=SCRIPT + "lamp"), "moby_hold_hammock": prop(script=SCRIPT + "hammock"), "moby_hold_overhead": prop(script=SCRIPT + "overhead"),
     "moby_hold_chest": prop([hit(0.88, 0.36, 0.42, 0, 0, 0)], script=SCRIPT + "chest"), "moby_hold_thing": prop(script=SCRIPT + "thing"),
@@ -212,13 +212,13 @@ for i in range(5):
     oars += [cyl(0.042, 3.4, -0.3, y - 1.7 + 0.02, z, PINE, turn=[0, 0, 90]), b(1.0, 0.02, 0.13, 1.7, y + 0.008, z, PINE, r=0.008, turn=[24, 0, 0])]
 dunnage = [b(2.2, 0.1, 0.12, 0.03 * (i % 3), 0.105 * (i // 3), -0.14 + 0.14 * (i % 3), "#8d744f r0.85" if i % 2 else "#7a6243 r0.85", turn=[0, (i % 3 - 1) * 1.6, 0]) for i in range(8)] + [hit(2.2, 0.3, 0.42, 0, 0, 0)]
 bread = upright(-1.2, 0.0) + upright(-0.58, 0.08, 0.86) + upright(-0.88, -0.02, 0.72, 0.23, y=0.86) + upright(0.1, 0.02, 0.8, 0.27, lid=False, full="#a88653 r1") + upright(0.78, 0.05, 0.86) + upright(1.38, 0.0, 0.6, 0.23, lid=False, full="#14201f r0.08")
-bread += [cyl(0.5, 0.025, 0.1, 0.225, 0.365, "#5f4c35 r0.9", turn=[74, 0, 0])] + [b(0.085, 0.014, 0.085, 0.1 + 0.09 * math.cos(i * 1.9), 0.645 + 0.006 * i, 0.02 + 0.1 * math.sin(i * 1.9), "#a88653 r1", r=0.005, turn=[8 * (i % 3), i * 40, 6]) for i in range(8)]
+bread += [cyl(0.5, 0.025, 0.1, 0.225, 0.365, "#5f4c35 r0.9", turn=[74, 0, 0])]
 bread += [lathe([[0.035, 0], [0.04, 0.06], [0.036, 0.06], [0.03, 0.01]], 1.38, 0.6, 0.16, "#8f9290 r0.45 m0.7", 12), tube([[0.04, 0.05, 0], [0.07, 0.03, 0], [0.04, 0.012, 0]], 0.004, "#8f9290 r0.45 m0.7", 1.38, 0.6, 0.16, 5)]
 spares = [q for x, z, r in ((-0.55, 0, 0.27), (0.1, 0.05, 0.24)) for q in coil(x, 0, z, r, 6)] + bucket(0.62, 0.0) + bucket(0.62, 0.0, 0.05, 0.128) + [hit(1.6, 0.24, 0.5, 0, 0, 0)]
 harpoons = [b(1.9, 0.06, 0.1, 0, y, 0, BEAM) for y in (0.55, 1.5)] + [q for i in range(7) for q in (tube([[0, 0, 0], [0.01, 1.35, -0.03]], 0.016, "#6b4c33 r0.8", -0.78 + i * 0.26, 0.12, 0.1, 6), tube([[0, 0, 0], [0, 0.5, -0.01]], 0.007, "#8d9092 r0.35 m0.8", -0.77 + i * 0.26, 1.46, 0.07, 5), prism([[-0.03, 0], [0.012, 0], [0, 0.09]], 0.008, -0.77 + i * 0.26, 1.94, 0.06, "#8d9092 r0.35 m0.8"))]
 PROPS.update({
     "moby_hold_staves": prop(staves, merge=True), "moby_hold_hoops": prop(hoops, merge=True), "moby_hold_oars": prop(oars, merge=True), "moby_hold_dunnage": prop(dunnage, merge=True),
-    "moby_hold_bread": prop(bread, merge=True), "moby_hold_spares": prop(spares, merge=True), "moby_hold_harpoons": prop(harpoons, merge=True),
+    "moby_hold_bread": prop(bread, merge=True, models=[model("moby_biscuits", 0.1, 0.64, 0.02, scale=1.1, only=["Round"])]), "moby_hold_spares": prop(spares, merge=True), "moby_hold_harpoons": prop(harpoons, merge=True),
 })
 
 # The forecastle. Her bows close in from both sides to the stem, with bunks along them.
@@ -244,20 +244,13 @@ ladder = [tube([[0, 0, 0], [0, 2.0, 0]], 0.02, ROPE, x, 0.7, 0, 6) for x in (-0.
 table = [s(1.7, 0.045, 0.78, 0, 0.7, 0, STRAKE), *[b(1.7, 0.035, 0.03, 0, 0.745, z, STRAKE) for z in (-0.375, 0.375)], *[b(0.03, 0.035, 0.78, x, 0.745, 0, STRAKE) for x in (-0.835, 0.835)],
     *[b(0.07, 0.7, 0.6, x, 0, 0, BEAM) for x in (-0.6, 0.6)], b(1.2, 0.07, 0.06, 0, 0.3, 0, BEAM), hit(1.6, 0.7, 0.6, 0, 0, 0)]
 barge = [prism([[-0.17, 0], [0.17, 0], [0.21, 0.09], [0.2, 0.09], [0.165, 0.012], [-0.165, 0.012], [-0.2, 0.09], [-0.21, 0.09]], 0.17, 0, 0, 0, "#6f5337 r0.8")] + [b(0.4, 0.085, 0.014, 0, 0.004, z, "#6f5337 r0.8") for z in (-0.09, 0.09)]
-barge += [b(0.085, 0.013, 0.085, -0.11 + 0.075 * (i % 4), 0.02 + 0.013 * (i // 4), -0.01 + 0.02 * (i % 3), "#a88653 r1", r=0.005, turn=[5 * (i % 3), i * 37, 0]) for i in range(11)]
 settle = [s(1.5, 0.05, 0.28, 0, 0.4, 0, STRAKE), *[b(0.05, 0.4, 0.24, x, 0, 0, BEAM) for x in (-0.6, 0.6)], b(1.2, 0.05, 0.04, 0, 0.16, 0, BEAM), hit(1.4, 0.4, 0.24, 0, 0, 0)]
-boots = []
-for i in range(9): # Nine pairs, and one that has lost its friend
-    for k in ((-0.048, 0.048) if i < 9 else (0,)):
-        x, t = -0.93 + i * 0.2 + k, (i * 37 % 13 - 6)
-        boots += [b(0.085, 0.06, 0.25, x, 0, 0.03, "#3a2f25 r0.5", r=0.02, turn=[0, t, 0]), lathe([[0.042, 0], [0.045, 0.1], [0.052, 0.24 + 0.012 * (i % 3)], [0.046, 0.24 + 0.012 * (i % 3)], [0.04, 0.06]], x, 0.045, -0.05, "#3a2f25 r0.55" if i % 3 else "#32241b r0.55", 10)]
-boots += [b(0.085, 0.06, 0.25, 0.93, 0, 0.05, "#32241b r0.45", r=0.02, turn=[0, 24, 0]), lathe([[0.042, 0], [0.045, 0.1], [0.052, 0.25], [0.046, 0.25], [0.04, 0.06]], 0.95, 0.045, -0.02, "#32241b r0.55", 10)]
+# Nine pairs, and one that has lost its friend
+boots = [model("moby_shoes", -0.93 + i * 0.2, 0, 0.0, (i * 37 % 13 - 6), (0.8, 0.86, 0.83)[i % 3], ["Boots"]) for i in range(9)] + [model("moby_shoes", 0.93, 0, 0.03, 24, 0.86, ["Boot"])]
 skins = [b(1.9, 0.09, 0.03, 0, 1.66, -0.03, STRAKE)]
-for i in range(5):
-    x, c = -0.76 + i * 0.38, ("#5a4a24 r0.5", "#1c1a16 r0.35", "#61522b r0.5", "#4e4224 r0.4", "#26221a r0.35")[i]
-    skins += [cyl(0.024, 0.1, x, 1.67, 0.02, PINE, turn=[70, 0, 0]), prism([[-0.05, 0.86], [-0.16, 0.76], [-0.19, 0.42], [-0.17 - 0.02 * (i % 2), 0.02], [-0.06, 0], [0.05, 0.025], [0.18, 0.0], [0.2, 0.4], [0.165, 0.76], [0.05, 0.86]], 0.07, x, 0.8, 0.03, c), b(0.09, 0.5, 0.075, x - 0.18, 0.98, 0.05, c, r=0.035, turn=[4, 0, -5]), b(0.09, 0.5, 0.075, x + 0.18, 0.98, 0.05, c, r=0.035, turn=[4, 0, 5])]
-    if i in (1, 3):
-        skins += [lathe([[0.17, 0.0], [0.15, 0.02], [0.09, 0.03], [0.085, 0.09], [0.0, 0.12]], x, 1.7, 0.05, c, 14, turn=[-14, 0, 6])]
+skins += [cyl(0.024, 0.1, -0.76 + i * 0.38, 1.67, 0.02, PINE, turn=[70, 0, 0]) for i in range(5)]
+hung_skins = [model("moby_oilskins", -0.76 + i * 0.38, 1.69, 0.03, (4, -6, 3, -3, 6)[i], (0.86, 0.9, 0.88, 0.84, 0.9)[i], [("Ochre", "Black", "Yellow", "Ochre", "Black")[i]]) for i in range(5)]
+hung_skins += [model("moby_oilskins", x, 1.75, 0.09, 6, 0.95, ["Hat"]) for x in (-0.38, 0.38)]
 bowl = [lathe([[0.05, 0], [0.085, 0.035], [0.08, 0.035], [0.045, 0.008], [0, 0.008]], 0, 0, 0, "#8a4630 r0.7", 18), cyl(0.13, 0.002, 0, 0.022, 0, "#d9d6cc r0.3"), b(0.5, 0.006, 0.3, 0.05, 0, -0.02, "#5b3029 r1", turn=[0, 9, 0])]
 ditty = [q for x, c in ((-0.17, "#7a5a3c r0.6"), (0.17, "#54402f r0.55")) for q in (b(0.26, 0.11, 0.17, x, 0, 0, c, r=0.006), b(0.268, 0.025, 0.178, x, 0.112, 0, c, r=0.006), b(0.03, 0.03, 0.004, x, 0.095, 0.087, BRASS))] + [lathe([[0.02, 0], [0.028, 0.02], [0.02, 0.04], [0, 0.042]], 0.17, 0.137, 0, BONE, 10)]
 half = [[0.0, 0.0], [0.07, 0.004], [0.1, 0.04], [0.098, 0.09], [0.066, 0.13], [0.06, 0.17], [0.078, 0.205], [0.078, 0.26], [0.05, 0.3], [0.022, 0.31]]
@@ -268,7 +261,7 @@ fiddle = [prism(half + [[-x, y] for x, y in reversed(half[1:])], 0.04, 0, 0, 0, 
 PROPS.update({
     "moby_hold_bows": prop(bows, merge=True), "moby_hold_bunks": prop(bunk, merge=True, script=SCRIPT + "bunks"), "moby_hold_stem": prop(stem, merge=True), "moby_hold_pip": prop([{**q, "at": [q["at"][0], rn(q["at"][1] - 0.5), q["at"][2]]} for q in pip], merge=True, script=SCRIPT + "pip"),
     "moby_hold_forecastle": frame(16, 8, fbeams + fposts), "moby_hold_table": prop(table, merge=True), "moby_hold_settle": prop(settle, merge=True, seats=[{"at": [x, 0.45, 0], "yaw": 0, "size": [0.6, 0.6, 0.34]} for x in (-0.4, 0.4)]),
-    "moby_hold_barge": prop(barge, merge=True, script=SCRIPT + "thing"), "moby_hold_boots": prop(boots, merge=True, script=SCRIPT + "thing"), "moby_hold_oilskins": prop(skins, merge=True, script=SCRIPT + "thing"),
+    "moby_hold_barge": prop(barge, merge=True, models=[model("moby_biscuits", 0, 0.012, 0, only=["Heap"])], script=SCRIPT + "thing"), "moby_hold_boots": prop([], models=boots, merge=True, script=SCRIPT + "thing"), "moby_hold_oilskins": prop(skins, models=hung_skins, merge=True, script=SCRIPT + "thing"),
     "moby_hold_bowl": prop(bowl, merge=True, script=SCRIPT + "thing"), "moby_hold_ditty": prop(ditty, merge=True, script=SCRIPT + "thing"), "moby_hold_fiddle": prop(fiddle, merge=True, script=SCRIPT + "thing"),
     "moby_hold_shelf": prop([b(1.2, 0.03, 0.2, 0, 0, 0, OAK), *[prism([[0, 0], [0.16, 0.14], [0, 0.14]], 0.025, x, -0.14, -0.09, OAK, turn=[0, -90, 0]) for x in (-0.45, 0.45)]], merge=True),
     "moby_hold_rod": prop([tube([[0, 0, 0], [0, 1.9, -0.12]], 0.009, IRON, 0, 0, 0.1, 6), tube([[0, 0, 0], [0.05, -0.2, 0.02], [0.02, -0.5, 0.03], [0.08, -0.8, 0.02]], 0.006, ROPE, 0, 1.9, -0.02, 5)], merge=True, script=SCRIPT + "thing"),
@@ -308,9 +301,9 @@ cooper += [lathe(ring(k - 0.004, k + 0.008, 0.04), 0, y, 0, IRON, 20) for y, k i
 cooper += [lathe([[0.17, 0], [0.18, 0.2], [0.17, 0.4], [0, 0.4]], 0.62, 0, 0.2, BEAM, 14, solid=False), hit(0.3, 0.4, 0.3, 0.62, 0, 0.2), b(0.09, 0.02, 0.19, 0.6, 0.4, 0.17, "#8d9092 r0.4 m0.8", turn=[0, 30, 0]), tube([[0, 0, 0], [0.1, 0.04, 0.17], [0.13, 0.05, 0.24]], 0.014, PINE, 0.62, 0.42, 0.2, 6)]
 cooper += [b(0.05 + 0.02 * (i % 3), 0.006, 0.03, 0.55 * math.sin(i * 2.4) * (0.5 + 0.05 * (i % 9)) + 0.3, 0.002 + 0.0015 * i, 0.5 * math.cos(i * 2.4) * (0.5 + 0.05 * (i % 9)) + 0.2, "#b99a6c r0.9", turn=[5 * (i % 3), i * 47, 0]) for i in range(16)]
 cooper += [b(0.09, 0.86, 0.02, 0.33 + 0.012 * i, 0.02, -0.12 + 0.05 * i, "#8a6a48 r0.8", turn=[0, 80, -14]) for i in range(3)]
-gear = [q for z in (-0.17, 0.2) for q in coil(0.0, 0.0, z * 1.5, 0.21, 4)] + bucket(0.36, 0.05) + [sph(0.62, 0.3, 0.46, -0.44, 0, 0.0, "#a39a82 r1", 12), sph(0.4, 0.2, 0.36, -0.52, 0.17, 0.08, "#958c74 r1", 10), hit(1.0, 0.25, 0.7, -0.1, 0, 0)]
+gear = [q for z in (-0.17, 0.2) for q in coil(0.0, 0.0, z * 1.5, 0.21, 4)] + bucket(0.36, 0.05) + [hit(1.0, 0.25, 0.7, -0.1, 0, 0)]
 PROPS["moby_hold_cooper"] = prop(cooper, merge=True)
-PROPS["moby_hold_gear"] = prop(gear, merge=True)
+PROPS["moby_hold_gear"] = prop(gear, merge=True, models=[model("moby_sails", -0.47, 0, 0.0, 78, 0.88)])
 PROPS["moby_hold_bulkhead_east"] = prop(stiff(13.2, [(-3.05, -1.65), (3.45, 4.85)], step=1.1) + hung(-1.2, 1.7) + hung(-0.72, 1.7, 0.16, TAR) + block(2.62, 1.78) + hung(3.05, 1.7, 0.17), merge=True)
 PROPS["moby_hold_bulkhead_fore"] = prop(stiff(13.2, [(-4.85, -3.45), (1.65, 3.05)], step=1.1), merge=True)
 

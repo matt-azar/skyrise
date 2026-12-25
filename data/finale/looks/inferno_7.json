@@ -1,0 +1,127 @@
+{
+	"models": [
+		{
+			"model": "b16",
+			"meters": 3.6,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/inferno/b16_land.gdshader",
+			"tint": "#a39c98",
+			"second_tint": "#7f7a75",
+			"second_meters": 2.2,
+			"depth": 1.0,
+			"second_depth": 0.7,
+			"bright": 1.3,
+			"shine": 0.02
+		},
+		{
+			"model": "b16_west",
+			"meters": 5,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/inferno/b16_land.gdshader",
+			"tint": "#a39c98",
+			"second_tint": "#7f7a75",
+			"second_meters": 2.2,
+			"depth": 1.0,
+			"second_depth": 0.7,
+			"bright": 1.3,
+			"shine": 0.02
+		},
+		{
+			"model": "b16_east",
+			"meters": 5,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/inferno/b16_land.gdshader",
+			"tint": "#a39c98",
+			"second_tint": "#7f7a75",
+			"second_meters": 2.2,
+			"depth": 1.0,
+			"second_depth": 0.7,
+			"bright": 1.3,
+			"shine": 0.02
+		},
+		{
+			"model": "b16_far",
+			"meters": 5,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/inferno/b16_land.gdshader",
+			"tint": "#a39c98",
+			"second_tint": "#7f7a75",
+			"second_meters": 2.2,
+			"depth": 1.0,
+			"second_depth": 0.7,
+			"bright": 1.3,
+			"shine": 0.02
+		},
+		{
+			"model": "b16_deep",
+			"meters": 7,
+			"shader": "res://game/props/finale/inferno/b16_land.gdshader",
+			"second": "greenhouse_sand",
+			"rock": "moby_rock",
+			"tint": "#a39c98",
+			"depth": 1.0,
+			"bright": 1.7,
+			"shine": 0.03
+		},
+		{
+			"model": "b16_shelf",
+			"meters": 4,
+			"shader": "res://game/props/finale/inferno/b16_land.gdshader",
+			"second": "greenhouse_sand",
+			"rock": "moby_rock",
+			"tint": "#a39c98",
+			"depth": 1.0,
+			"bright": 1.7,
+			"shine": 0.03
+		}
+	],
+	"above": [
+		"#645e5a",
+		0.24
+	],
+	"below": [
+		"#3c2c25",
+		0.18
+	],
+	"air": "#0a0402",
+	"low": {
+		"at": [
+			0,
+			-196,
+			-112
+		],
+		"reach": 200,
+		"color": "#ff9350",
+		"energy": 9
+	},
+	"glow": 0.7,
+	"key_a": {
+		"at": [
+			0,
+			46,
+			-112
+		],
+		"reach": 260,
+		"color": "#ffb587",
+		"energy": 7.5
+	},
+	"key_b": {
+		"at": [
+			0,
+			3.0,
+			19
+		],
+		"reach": 46,
+		"color": "#ff6430",
+		"energy": 0.5
+	},
+	"fog": {
+		"color": "#443229",
+		"density": 0.0085,
+		"energy": 0.3
+	}
+}

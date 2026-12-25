@@ -12,7 +12,7 @@ const REPLACED := "penthouse"
 static var with_finale := Args.has("finale"):
 	set(on):
 		with_finale = on
-		_counted = 0
+		_counted = 0 # So that the stops are looked through again.
 
 static var _data: Dictionary = {}
 ## The stop at each level, and the storeys of each floor asked about so far.
@@ -72,15 +72,15 @@ static func stop_at(level: int) -> Dictionary:
 
 
 ## Every frame asks for stops many times, so they are not searched for each time.
-## A test may add a stop.
+## A test may add a stop. The penthouse comes before the finale.
 static func _index() -> void:
-	var count: int = data().stops.size()
-	if count == _counted:
+	var all: Array = data().stops
+	if all.size() == _counted:
 		return
-	_counted = count
+	_counted = all.size()
 	_at.clear()
 	_storeys.clear()
-	for stop: Dictionary in stops() + finale(): # The penthouse comes before the finale.
+	for stop: Dictionary in stops() + finale():
 		if not _at.has(int(stop.level)):
 			_at[int(stop.level)] = stop
 

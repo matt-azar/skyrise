@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 67f216c14f5b7a9181e091737134aa95 as b14aa87bcb5a973708453dbf129f578e
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b15_writing.gd" id="ext_1"]
+
+[node name="B15Writing" type="StaticBody3D" unique_id=1648320640]
+script = ExtResource("ext_1")

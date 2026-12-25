@@ -2,6 +2,7 @@ extends Prop
 ## A desk phone. Each time it is picked up, the next call from the list is on it.
 
 @export var first := 0
+@export var color := "#b8532a"
 
 var lifted := false
 
@@ -14,10 +15,9 @@ var _calls := 0
 
 func _ready() -> void:
 	_next = first
-	_handset = pivot(Vector3(-0.055, 0.086, 0.0))
-	rounded(Vector3(0.042, 0.022, 0.2), 0.01, Vector3(0, 0.012, 0), "#e8dcc0 r0.35", _handset)
-	for z: float in [-0.082, 0.082]:
-		rounded(Vector3(0.05, 0.03, 0.05), 0.012, Vector3(0, -0.002, z), "#e8dcc0 r0.35", _handset)
+	TelephoneParts.body(self, "office", color)
+	_handset = pivot(TelephoneParts.OFFICE_REST.origin)
+	TelephoneParts.handset(_handset, color, Transform3D(TelephoneParts.OFFICE_REST.basis))
 	_voice = Voice.add_to(self, Vector3(0, 0.2, 0), -5.0)
 	_voice.earshot = 4.0
 	_handle = handle("Pick up the phone", Vector3(0.24, 0.16, 0.24), Vector3(0, 0.07, 0), func(_player: Player) -> void: _lift(not lifted))
@@ -29,7 +29,7 @@ func _lift(now: bool) -> void:
 	_handle.prompt = "Hang up" if now else "Pick up the phone"
 	sound("radio_receiver", Vector3(0, 0.1, 0), -8.0, 1.0 if now else 0.85)
 	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	tween.tween_property(_handset, "position", Vector3(-0.075, 0.21, 0.09) if now else Vector3(-0.055, 0.086, 0.0), 0.25)
+	tween.tween_property(_handset, "position", Vector3(-0.075, 0.21, 0.09) if now else TelephoneParts.OFFICE_REST.origin, 0.25)
 	tween.tween_property(_handset, "rotation", Vector3(-0.9, 0.5, 0.3) if now else Vector3.ZERO, 0.25)
 	if not now:
 		_voice.quiet()

@@ -1,5 +1,15 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "b15_field": {"script": "res://game/props/finale/inferno/b15_field.gd", "boxes": [
+    ]},
+    "b15_burial": {"script": "res://game/props/finale/inferno/b15_burial.gd", "boxes": [
+    ]},
+    "b15_farinata": {"script": "res://game/props/finale/inferno/b15_farinata.gd", "boxes": [
+    ]},
+    "b15_writing": {"script": "res://game/props/finale/inferno/b15_writing.gd", "boxes": [
+    ]},
+    "b15_pushed": {"script": "res://game/props/finale/inferno/b15_pushed.gd", "boxes": [
+    ]}
   }
 }

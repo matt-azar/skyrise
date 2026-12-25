@@ -862,15 +862,12 @@
       {"size": [1.5, 0.012, 0.9], "at": [0, 0, 0], "material": "#2c2a24 r1", "solid": false},
       {"size": [1.4, 0.014, 0.8], "at": [0, 0, 0], "material": "#4a5a44 r1", "solid": false}
     ]},
-    "sec_gate_hooks": {"merge": true, "boxes": [
+    "sec_gate_hooks": {"merge": true, "models": [{"scene": "res://art/models/basement_coat_navy/basement_coat_navy.gltf", "at": [-0.33, 1.8, 0.09]}, {"scene": "res://art/models/basement_guard_cap_navy/basement_guard_cap_navy.gltf", "at": [0.11, 1.71, 0.13]}], "boxes": [
       {"size": [0.9, 0.1, 0.025], "at": [0, 1.72, 0.012], "material": "#3a2a1e r0.5", "radius": 0.006, "solid": false},
       {"size": [0.66, 1.8, 0.22], "at": [0, 0, 0], "material": "hotel_brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[-0.33, 1.76, 0.02], [-0.33, 1.75, 0.09], [-0.33, 1.8, 0.11]], "sides": 8},
       {"size": [0.22, 1.8, 0.22], "at": [0, 0, 0], "material": "hotel_brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[-0.11, 1.76, 0.02], [-0.11, 1.75, 0.09], [-0.11, 1.8, 0.11]], "sides": 8},
       {"size": [0.22, 1.8, 0.22], "at": [0, 0, 0], "material": "hotel_brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0.11, 1.76, 0.02], [0.11, 1.75, 0.09], [0.11, 1.8, 0.11]], "sides": 8},
-      {"size": [0.66, 1.8, 0.22], "at": [0, 0, 0], "material": "hotel_brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0.33, 1.76, 0.02], [0.33, 1.75, 0.09], [0.33, 1.8, 0.11]], "sides": 8},
-      {"size": [0.34, 0.66, 0.12], "at": [-0.33, 1.08, 0.1], "material": "#33415a r0.95", "radius": 0.045, "solid": false},
-      {"size": [0.28, 0.2, 0.06], "at": [-0.33, 1.62, 0.1], "material": "#3b4a66 r0.95", "radius": 0.03, "solid": false},
-      {"size": [0.28, 0.1, 0.28], "at": [0.11, 1.71, 0.13], "material": "#22304a r0.85", "solid": false, "shape": "lathe", "points": [[0.09, 0], [0.14, 0.01], [0.09, 0.02], [0.088, 0.08], [0.05, 0.1], [0, 0.1]], "sides": 20}
+      {"size": [0.66, 1.8, 0.22], "at": [0, 0, 0], "material": "hotel_brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0.33, 1.76, 0.02], [0.33, 1.75, 0.09], [0.33, 1.8, 0.11]], "sides": 8}
     ]},
     "sec_gate_frame": {"merge": true, "boxes": [
       {"size": [0.7, 0.88, 0.02], "at": [0, -0.44, 0.008], "material": "security_iron", "radius": 0.006, "solid": false},
@@ -4549,30 +4546,14 @@
       {"size": [0.28, 0.045, 0.006], "at": [0, 1.445, 0.121], "material": "#e6dcbc r0.6", "solid": false},
       {"size": [0.12, 0.02, 0.12], "at": [0, 0.91, 0.24], "material": "#1a1c1b r0.45", "radius": 0.006, "solid": false}
     ]},
-    "sec_training_hooks": {"merge": true, "boxes": [
+    "sec_training_hooks": {"merge": true, "models": [{"scene": "res://art/models/basement_coat_green/basement_coat_green.gltf", "at": [-0.51, 1.69, 0.09]}, {"scene": "res://art/models/basement_coat_navy/basement_coat_navy.gltf", "at": [0.17, 1.69, 0.09]}, {"scene": "res://art/models/basement_guard_cap_green/basement_guard_cap_green.gltf", "at": [0.85, 1.67, 0.12]}], "boxes": [
       {"size": [2, 0.12, 0.025], "at": [0, 1.6, 0.012], "material": "#7a4e2e r0.45", "radius": 0.006, "solid": false},
       {"size": [0.01, 0.03, 0.15], "at": [-0.85, 1.66, 0.025], "material": "brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, -0.02, 0.05], [0, 0.03, 0.075]], "sides": 6},
       {"size": [0.01, 0.03, 0.15], "at": [-0.51, 1.66, 0.025], "material": "brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, -0.02, 0.05], [0, 0.03, 0.075]], "sides": 6},
       {"size": [0.01, 0.03, 0.15], "at": [-0.17, 1.66, 0.025], "material": "brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, -0.02, 0.05], [0, 0.03, 0.075]], "sides": 6},
       {"size": [0.01, 0.03, 0.15], "at": [0.17, 1.66, 0.025], "material": "brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, -0.02, 0.05], [0, 0.03, 0.075]], "sides": 6},
       {"size": [0.01, 0.03, 0.15], "at": [0.51, 1.66, 0.025], "material": "brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, -0.02, 0.05], [0, 0.03, 0.075]], "sides": 6},
-      {"size": [0.01, 0.03, 0.15], "at": [0.85, 1.66, 0.025], "material": "brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, -0.02, 0.05], [0, 0.03, 0.075]], "sides": 6},
-      {"size": [0.3, 0.87, 0.3], "at": [-0.51, 0.76, 0.1], "material": "#26352f r0.95", "solid": false, "shape": "lathe", "points": [[0.13, 0], [0.15, 0.02], [0.12, 0.5], [0.13, 0.72], [0.06, 0.84], [0.02, 0.87]], "sides": 16},
-      {"size": [0.09, 0.6, 0.08], "at": [-0.68, 0.86, 0.1], "material": "#26352f r0.95", "radius": 0.03, "turn": [0, 0, -5], "solid": false},
-      {"size": [0.09, 0.6, 0.08], "at": [-0.34, 0.86, 0.1], "material": "#26352f r0.95", "radius": 0.03, "turn": [0, 0, 5], "solid": false},
-      {"size": [0.014, 0.014, 0.008], "at": [-0.51, 1, 0.225], "material": "brass", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.014, 0.014, 0.008], "at": [-0.51, 1.12, 0.225], "material": "brass", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.014, 0.014, 0.008], "at": [-0.51, 1.24, 0.225], "material": "brass", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.014, 0.014, 0.008], "at": [-0.51, 1.36, 0.225], "material": "brass", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.3, 0.87, 0.3], "at": [0.17, 0.76, 0.1], "material": "#2c3140 r0.95", "solid": false, "shape": "lathe", "points": [[0.13, 0], [0.15, 0.02], [0.12, 0.5], [0.13, 0.72], [0.06, 0.84], [0.02, 0.87]], "sides": 16},
-      {"size": [0.09, 0.6, 0.08], "at": [0, 0.86, 0.1], "material": "#2c3140 r0.95", "radius": 0.03, "turn": [0, 0, -5], "solid": false},
-      {"size": [0.09, 0.6, 0.08], "at": [0.34, 0.86, 0.1], "material": "#2c3140 r0.95", "radius": 0.03, "turn": [0, 0, 5], "solid": false},
-      {"size": [0.014, 0.014, 0.008], "at": [0.17, 1, 0.225], "material": "brass", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.014, 0.014, 0.008], "at": [0.17, 1.12, 0.225], "material": "brass", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.014, 0.014, 0.008], "at": [0.17, 1.24, 0.225], "material": "brass", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.014, 0.014, 0.008], "at": [0.17, 1.36, 0.225], "material": "brass", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.25, 0.08, 0.25], "at": [0.85, 1.68, 0.11], "material": "#26352f r0.9", "solid": false, "shape": "lathe", "points": [[0.1, 0], [0.12, 0.01], [0.125, 0.05], [0.1, 0.075], [0, 0.08]], "sides": 20},
-      {"size": [0.28, 0.012, 0.28], "at": [0.85, 1.675, 0.15], "material": "#1a1c1b r0.45", "solid": false, "shape": "lathe", "points": [[0.02, 0], [0.14, 0.004], [0.14, 0.01], [0, 0.012]], "sides": 20}
+      {"size": [0.01, 0.03, 0.15], "at": [0.85, 1.66, 0.025], "material": "brass", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, -0.02, 0.05], [0, 0.03, 0.075]], "sides": 6}
     ]},
     "sec_training_cupboard": {"merge": true, "script": "res://game/props/security/training/cupboard.gd", "boxes": [
       {"size": [1.1, 1.9, 0.02], "at": [0, 0, -0.2015], "material": "#54331e r0.4"},
@@ -5762,24 +5743,13 @@
       {"size": [0.01, 0.03, 0.01], "at": [-0.03, 0, 0], "material": "#b08d57 r0.35 m0.9", "solid": false, "shape": "cylinder"},
       {"size": [0.01, 0.03, 0.01], "at": [0.03, 0, 0], "material": "#b08d57 r0.35 m0.9", "solid": false, "shape": "cylinder"}
     ]},
-    "sec_watch_coats": {"merge": true, "script": "res://game/props/security/watch/coats.gd", "boxes": [
+    "sec_watch_coats": {"merge": true, "script": "res://game/props/security/watch/coats.gd", "models": [{"scene": "res://art/models/basement_coat_olive/basement_coat_olive.gltf", "at": [-0.38, 1.72, 0.075]}, {"scene": "res://art/models/basement_guard_cap_green/basement_guard_cap_green.gltf", "at": [0.25, 1.66, 0.13]}, {"scene": "res://art/models/basement_boots_black/basement_boots_black.gltf", "at": [-0.43, 0, 0.16]}], "boxes": [
       {"size": [1.3, 0.12, 0.025], "at": [0, 1.66, 0.014], "material": "office80_oak", "radius": 0.006, "solid": false},
       {"size": [0.01, 0.04, 0.15], "at": [-0.5, 1.69, 0], "material": "#b08d57 r0.35 m0.9", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0.02], [0, 0, 0.06], [0, 0.04, 0.075]], "sides": 8},
       {"size": [0.01, 0.04, 0.15], "at": [-0.25, 1.69, 0], "material": "#b08d57 r0.35 m0.9", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0.02], [0, 0, 0.06], [0, 0.04, 0.075]], "sides": 8},
       {"size": [0.01, 0.04, 0.15], "at": [0, 1.69, 0], "material": "#b08d57 r0.35 m0.9", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0.02], [0, 0, 0.06], [0, 0.04, 0.075]], "sides": 8},
       {"size": [0.01, 0.04, 0.15], "at": [0.25, 1.69, 0], "material": "#b08d57 r0.35 m0.9", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0.02], [0, 0, 0.06], [0, 0.04, 0.075]], "sides": 8},
-      {"size": [0.01, 0.04, 0.15], "at": [0.5, 1.69, 0], "material": "#b08d57 r0.35 m0.9", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0.02], [0, 0, 0.06], [0, 0.04, 0.075]], "sides": 8},
-      {"size": [0.4, 0.9, 0.12], "at": [-0.38, 0.74, 0.09], "material": "#8f8248 r0.7", "radius": 0.05, "solid": false},
-      {"size": [0.13, 0.72, 0.1], "at": [-0.6, 0.86, 0.08], "material": "#877a42 r0.7", "radius": 0.045, "turn": [0, 0, -5], "solid": false},
-      {"size": [0.13, 0.72, 0.1], "at": [-0.16, 0.86, 0.08], "material": "#877a42 r0.7", "radius": 0.045, "turn": [0, 0, 5], "solid": false},
-      {"size": [0.24, 0.1, 0.13], "at": [-0.38, 1.6, 0.09], "material": "#7a6e3a r0.7", "radius": 0.04, "solid": false},
-      {"size": [0.012, 0.8, 0.004], "at": [-0.38, 0.78, 0.152], "material": "#5f562d r0.8", "solid": false},
-      {"size": [0.23, 0.07, 0.23], "at": [0.25, 1.66, 0.13], "material": "#26332f r0.7", "solid": false, "shape": "lathe", "points": [[0, 0], [0.1, 0], [0.115, 0.045], [0.1, 0.068], [0, 0.07]]},
-      {"size": [0.18, 0.012, 0.08], "at": [0.25, 1.655, 0.245], "material": "#151817 r0.4", "radius": 0.005, "turn": [14, 0, 0], "solid": false},
-      {"size": [0.1, 0.3, 0.12], "at": [-0.5, 0, 0.12], "material": "#1b1e1d r0.35", "radius": 0.03, "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [-0.5, 0, 0.18], "material": "#1b1e1d r0.35", "radius": 0.035, "solid": false},
-      {"size": [0.1, 0.3, 0.12], "at": [-0.36, 0, 0.12], "material": "#1b1e1d r0.35", "radius": 0.03, "solid": false},
-      {"size": [0.1, 0.09, 0.26], "at": [-0.36, 0, 0.18], "material": "#1b1e1d r0.35", "radius": 0.035, "solid": false}
+      {"size": [0.01, 0.04, 0.15], "at": [0.5, 1.69, 0], "material": "#b08d57 r0.35 m0.9", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0.02], [0, 0, 0.06], [0, 0.04, 0.075]], "sides": 8}
     ]},
     "sec_watch_rug": {"boxes": [
       {"size": [3, 0.01, 2.1], "at": [0, 0, 0], "material": "#3d5a4e r0.98", "radius": 0.004, "solid": false},
@@ -6233,13 +6203,8 @@
       {"size": [0.5, 0.26, 0.4], "at": [0, 0.34, 0], "material": "#b08a58 r0.9", "radius": 0.006},
       {"size": [0.25, 0.104, 0.004], "at": [0, 0.418, 0.201], "material": "#e6dcbc r0.8", "solid": false}
     ]},
-    "sec_workshop_extinguisher": {"merge": true, "boxes": [
-      {"size": [0.18, 0.6, 0.18], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.15, 0.5, 0.15], "at": [0, 0, 0], "material": "#a82a1c r0.3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.07, 0], [0.075, 0.02], [0.075, 0.38], [0.055, 0.44], [0.025, 0.47], [0.025, 0.5], [0, 0.5]]},
-      {"size": [0.05, 0.05, 0.05], "at": [0, 0.5, 0], "material": "brass", "radius": 0.008, "solid": false},
-      {"size": [0.03, 0.02, 0.16], "at": [0, 0.55, 0.03], "material": "#1a1c1b r0.45", "radius": 0.006, "solid": false},
-      {"size": [0.23, 0.52, 0.01], "at": [0, 0, 0], "material": "#1a1c1b r0.45", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.02, 0.52, 0], [0.1, 0.48, 0], [0.115, 0.3, 0], [0.1, 0.12, 0]], "sides": 8},
-      {"size": [0.1, 0.12, 0.004], "at": [0, 0.2, 0.074], "material": "#d8cfb4 r0.5", "solid": false}
+    "sec_workshop_extinguisher": {"models": [{"scene": "res://art/models/basement_extinguisher/basement_extinguisher.gltf", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.18, 0.6, 0.18], "at": [0, 0, 0], "material": "none"}
     ]},
     "sec_workshop_map": {"script": "res://game/props/security/workshop/map.gd", "boxes": [
       {"size": [1.45, 1.75, 0.02], "at": [0, -0.875, 0.012], "material": "#24423a r0.4", "radius": 0.006, "solid": false}

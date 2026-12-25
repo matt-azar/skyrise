@@ -1,0 +1,100 @@
+{
+	"models": [
+		{
+			"model": "b17_cliff",
+			"meters": 4.5,
+			"rock": "basement_rock",
+			"second": "basement_rust",
+			"shader": "res://game/props/finale/inferno/b17_rock.gdshader",
+			"tint": "#c9ccd2",
+			"second_tint": "#d9a244",
+			"second_meters": 1.4,
+			"depth": 0.8,
+			"second_depth": 0.7,
+			"second_roughness": 0.45,
+			"bright": 3.6,
+			"shine": 0.1
+		},
+		{
+			"model": "b17_bridges",
+			"meters": 3.5,
+			"rock": "basement_rock",
+			"second": "basement_rust",
+			"shader": "res://game/props/finale/inferno/b17_rock.gdshader",
+			"tint": "#c9ccd2",
+			"second_tint": "#d9a244",
+			"second_meters": 1.4,
+			"depth": 0.8,
+			"second_depth": 0.7,
+			"second_roughness": 0.45,
+			"bright": 3.6,
+			"shine": 0.1
+		},
+		{
+			"model": "b17_road",
+			"meters": 3.0,
+			"rock": "basement_rock",
+			"second": "basement_rust",
+			"shader": "res://game/props/finale/inferno/b17_rock.gdshader",
+			"tint": "#c9ccd2",
+			"second_tint": "#d9a244",
+			"second_meters": 1.4,
+			"depth": 0.8,
+			"second_depth": 0.7,
+			"second_roughness": 0.45,
+			"bright": 3.6,
+			"shine": 0.1
+		},
+		{
+			"model": "b17_far",
+			"meters": 7,
+			"rock": "basement_rock",
+			"second": "basement_rust",
+			"shader": "res://game/props/finale/inferno/b17_rock.gdshader",
+			"tint": "#c9ccd2",
+			"second_tint": "#d9a244",
+			"second_meters": 1.4,
+			"depth": 0.8,
+			"second_depth": 0.7,
+			"second_roughness": 0.45,
+			"bright": 3.6,
+			"shine": 0.1
+		}
+	],
+	"above": [
+		"#8c97a6",
+		0.5
+	],
+	"below": [
+		"#3a322c",
+		0.25
+	],
+	"air": "#14161a",
+	"sky": "res://game/props/finale/inferno/b17_sky.gdshader",
+	"key_a": {
+		"at": [
+			-26,
+			72,
+			-58
+		],
+		"reach": 230,
+		"color": "#d9e2ee",
+		"energy": 6.5
+	},
+	"key_b": {
+		"at": [
+			30,
+			6,
+			30
+		],
+		"reach": 46,
+		"color": "#ffcf8c",
+		"energy": 2.5
+	},
+	"fog": {
+		"color": "#565b64",
+		"density": 0.0042,
+		"energy": 0.32,
+		"sky": 0.35
+	}
+}

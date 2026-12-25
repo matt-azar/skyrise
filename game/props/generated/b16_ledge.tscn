@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9fc5b8f9a8081f7a8624c919a035e62d as 28f36f381f082643e6ad916bb6c72e2e
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b16_ledge.gd" id="ext_1"]
+
+[node name="B16Ledge" type="StaticBody3D" unique_id=2103623262]
+script = ExtResource("ext_1")

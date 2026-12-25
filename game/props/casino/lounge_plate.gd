@@ -25,9 +25,16 @@ const DISHES: Dictionary[String, Array] = {
 	"rolls": ["dinner rolls", 1.7, "round", "The roll is warm."],
 }
 const INCH := 0.0254
+## How high each model of food stands.
+const MODELS: Dictionary[String, float] = {
+	"flapjacks": 0.033, "cornbread": 0.0432, "steak": 0.0254, "rib": 0.0229, "pie": 0.0406, "pie_lemon": 0.0406, "pie_berry": 0.0406, "mash": 0.0406, "chili": 0.0203, "beans": 0.0203,
+	"mac": 0.0305, "slaw": 0.0254, "corn": 0.0381, "chicken": 0.0457, "meatballs": 0.0356, "roll": 0.0432,
+}
 const STEADY := 9.0 ## The lean a low pile takes.
 const EACH_INCH := 0.35 ## How much less for each inch.
 const LOST := 3 ## How many come off when it goes.
+
+static var _models: Dictionary[String, PackedScene] = {}
 
 var pile: Array[String] = []
 
@@ -114,75 +121,29 @@ func height() -> float:
 
 static func draw(to: Node3D, id: String, tall: float) -> void:
 	match id:
-		"flapjacks":
-			for i: int in 3:
-				HotelFood.disc(to, 0.088 - 0.004 * (i % 2), tall / 3.0 - 0.001, Vector3(0.004 * i, tall * (i + 0.5) / 3.0, 0), "#d09a4e r0.8" if i % 2 == 0 else "#b87f3a r0.8")
-			HotelFood.soft(to, Vector3(0.024, 0.008, 0.024), 0.003, Vector3(0.01, tall + 0.002, 0), "#f8e08a r0.4")
-		"cornbread":
-			HotelFood.soft(to, Vector3(0.12, tall, 0.12), 0.007, Vector3(0, tall / 2.0, 0), "#e2b04a r0.9")
-			HotelFood.soft(to, Vector3(0.116, 0.004, 0.116), 0.002, Vector3(0, tall - 0.0005, 0), "#b8762c r0.8")
-		"steak":
-			HotelFood.ball(to, Vector3(0.17, tall * 1.1, 0.125), Vector3(0, tall / 2.0, 0), "#5e3420 r0.6")
-			HotelFood.ball(to, Vector3(0.125, 0.008, 0.085), Vector3(0, tall, 0), "#8a5630 r0.25", 12)
-		"rib":
-			HotelFood.soft(to, Vector3(0.18, tall, 0.13), 0.01, Vector3(0, tall / 2.0, 0), "#7a4a30 r0.6")
-			HotelFood.soft(to, Vector3(0.155, tall + 0.002, 0.105), 0.01, Vector3(0, tall / 2.0, 0), "#b85a50 r0.45")
-		"pie":
-			_wedge(to, 0.15, tall, "#a81c2a r0.3", "#d8a050 r0.85")
 		"eggs":
 			for i: int in 2:
 				HotelFood.egg(to, 1.0).position = Vector3(0.045 * (i * 2 - 1), 0, 0.01 * i)
-		"mash":
-			HotelFood.turned(to, [0.0, 0.0, 0.085, 0.0, 0.09, tall * 0.3, 0.07, tall * 0.8, 0.045, tall, 0.03, tall * 0.82, 0.0, tall * 0.8], Vector3.ZERO, "#f2e6bc r0.8", 14)
-			HotelFood.disc(to, 0.034, 0.002, Vector3(0, tall * 0.88, 0), "#7a4a22 r0.2")
-		"chili", "beans":
-			var hot := id == "chili"
-			HotelFood.ball(to, Vector3(0.17, tall * 1.7, 0.16), Vector3(0, tall * 0.4, 0), "#8e2a14 r0.35 g0.25" if hot else "#6a3418 r0.35", 14)
-			for i: int in 11:
-				HotelFood.ball(to, Vector3(0.018, 0.011, 0.012), Vector3(cos(i * 2.4) * 0.016 * sqrt(i), tall * (1.18 - 0.03 * i), sin(i * 2.4) * 0.016 * sqrt(i)), "#c0502a r0.3" if hot else "#a8683a r0.3", 7)
-		"mac":
-			HotelFood.ball(to, Vector3(0.16, tall * 1.3, 0.15), Vector3(0, tall * 0.4, 0), "#e88a1c r0.4", 12)
-			for i: int in 14:
-				var tube := HotelFood.mesh(to, Shapes.tube(PackedVector3Array([Vector3(-0.012, 0, 0), Vector3(0, 0.006, 0), Vector3(0.012, 0, 0)]), 0.0055, Blocks.material("#f4a83a r0.4"), 6), Vector3(cos(i * 2.4) * 0.017 * sqrt(i), tall * (1.0 - 0.035 * i), sin(i * 2.4) * 0.017 * sqrt(i)))
-				tube.rotation = Vector3(i, i * 1.7, 0)
-		"slaw":
-			HotelFood.ball(to, Vector3(0.15, tall * 1.3, 0.14), Vector3(0, tall * 0.4, 0), "#dfe6b4 r0.6", 12)
-			for i: int in 14:
-				HotelFood.box(to, Vector3(0.034, 0.002, 0.004), Vector3(cos(i * 2.4) * 0.015 * sqrt(i), tall * (1.03 - 0.03 * i), sin(i * 2.4) * 0.015 * sqrt(i)), ["#eef0cc r0.6", "#a8c878 r0.6", "#e07a34 r0.6"][i % 3]).rotation = Vector3(0.3 * sin(i), i, 0.3 * cos(i))
 		"jello":
 			_jello(to, tall)
-		"corn":
-			for i: int in 2:
-				var cob := HotelFood.ball(to, Vector3(0.19, tall * 0.95, tall * 0.95), Vector3(0, tall / 2.0, 0.03 * (i * 2 - 1)), "#f2c83a r0.45", 14)
-				cob.rotation.y = 0.1
-				HotelFood.ball(to, Vector3(0.02, 0.012, 0.018), Vector3(0.02, tall * 0.95, 0.03 * (i * 2 - 1)), "#f8e8a8 r0.3", 8)
-		"chicken":
-			for i: int in 3:
-				var way := TAU * i / 3.0
-				var leg := Node3D.new()
-				leg.position = Vector3(cos(way) * 0.03, tall / 2.0, sin(way) * 0.03)
-				leg.rotation.y = -way
-				to.add_child(leg)
-				HotelFood.ball(leg, Vector3(0.075, tall * 0.95, 0.052), Vector3.ZERO, "#b06a24 r0.85", 9)
-				HotelFood.bar(leg, [Vector3(0.03, 0, 0), Vector3(0.075, 0.004, 0)], 0.006, "#efe6cc r0.6")
-		"meatballs":
-			for i: int in 5:
-				var way := TAU * i / 5.0
-				HotelFood.ball(to, Vector3.ONE * tall, Vector3(cos(way) * 0.045, tall / 2.0, sin(way) * 0.045), "#6a2f18 r0.4", 10)
-			HotelFood.disc(to, 0.08, 0.004, Vector3(0, 0.003, 0), "#a02a14 r0.25")
 		"rolls":
 			for i: int in 3:
 				var way := TAU * i / 3.0
-				HotelFood.ball(to, Vector3(0.078, tall, 0.078), Vector3(cos(way) * 0.036, tall / 2.0, sin(way) * 0.036), "#d49a4a r0.7", 12)
+				var bun := food(to, "roll", tall)
+				bun.position = Vector3(cos(way) * 0.036, 0, sin(way) * 0.036)
+				bun.rotation.y = i * 1.9
+		_:
+			food(to, id, tall)
 
 
-static func _wedge(to: Node3D, size: float, tall: float, filling: String, crust: String) -> void:
-	for layer: Array in [[0.0, 0.2, crust, 1.0], [0.2, 0.8, filling, 0.97], [0.8, 1.0, crust, 1.0]]:
-		var points := PackedVector2Array([Vector2.ZERO])
-		for i: int in 6:
-			points.append(Vector2.from_angle(1.0 * (i / 5.0) - 0.5) * size * layer[3])
-		var piece := HotelFood.mesh(to, Shapes.prism(points, tall * (layer[1] - layer[0]), Blocks.material(layer[2])), Vector3(-size * 0.5, tall * (layer[0] + layer[1]) / 2.0, 0))
-		piece.rotation.x = -PI / 2.0
+## One of the models of food, as high as asked. They are kept, as the buffet and the plates share them.
+static func food(to: Node3D, id: String, tall: float, wide := 1.0) -> Node3D:
+	if not _models.has(id):
+		_models[id] = load("res://art/models/food_%s/food_%s.gltf" % [id, id]) as PackedScene
+	var made := _models[id].instantiate() as Node3D
+	made.scale = Vector3(wide, tall / float(MODELS[id]), wide)
+	to.add_child(made)
+	return made
 
 
 static func _jello(to: Node3D, tall: float) -> void:

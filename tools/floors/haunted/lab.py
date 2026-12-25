@@ -285,12 +285,8 @@ def stool():
 
 
 def coat():
-    """His coat and goggles on a peg rail."""
+    """A peg rail for his coat."""
     p = [b(.7, .08, .02, 0, 1.72, .01, WOOD, .006)] + [tube([[x, 1.75, .02], [x, 1.74, .08], [x, 1.78, .1]], .008, BRASS) for x in (-.25, 0, .25)]
-    p += [prism([[-.08, 0], [.08, 0], [.19, -.12], [.23, -.6], [.27, -.98], [-.27, -.98], [-.23, -.6], [-.19, -.12]], .07, -.12, 1.7, .07, "#d8d0bc r0.95")]
-    p += [tube([[-.17, 1.56, 0], [-.23, 1.2, .03], [-.21, .96, .05]], .045, "#d0c8b4 r0.95", -.12, 0, .07), tube([[.17, 1.56, 0], [.23, 1.2, .03], [.22, .96, .05]], .045, "#d0c8b4 r0.95", -.12, 0, .07)]
-    p += [tube([[0, 1.68, .037], [0, .74, .037]], .003, "#8a806c r1", -.12, 0, .07, sides=5)] + [cyl(.02, .006, -.1, 1.5 - i * .16, .11, "#3a3026 r0.4", turn=[90, 0, 0]) for i in range(4)]
-    p += [b(.09, .1, .008, -.2, 1.08, .108, "#c4bca8 r0.95", .003), b(.06, .04, .004, -.02, 1.42, .11, "#5a3a24 r0.9 a0.7")]
     return p
 
 
@@ -331,7 +327,7 @@ PROPS = {
     "haunted_lab_armchair": prop(armchair(), models=[model("GreenChair_01")], seats=[{"at": [0, .46, .02], "size": [.66, 1.0, .62]}]),
     "haunted_lab_side_table": prop(side_table(), merge=True),
     "haunted_lab_stool": prop(stool(), merge=True, seats=[{"at": [0, .54, 0], "size": [.4, .5, .4]}]),
-    "haunted_lab_coat": prop(coat(), merge=True),
+    "haunted_lab_coat": prop(coat(), merge=True, models=[model("haunted_coats", 0, 1.77, .09, only=["Laboratory"])]),
     "haunted_lab_rug": prop([b(2.0, .012, 1.4, 0, 0, 0, "#3a1820 r1", .005), b(1.8, .013, 1.2, 0, 0, 0, "#6a4a2c r1", .005), b(1.7, .014, 1.1, 0, 0, 0, "#42202a r1", .005), b(.9, .015, .5, 0, 0, 0, "#6a4a2c r1", .005), b(.8, .016, .4, 0, 0, 0, "#2c1820 r1", .005)], merge=True),
 }
 

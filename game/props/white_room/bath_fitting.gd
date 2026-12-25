@@ -136,6 +136,25 @@ static func steam(parent: Node3D, at: Vector3, spread: Vector3, count: int, larg
 	return dots
 
 
+## One part of a model from art/models as a mesh, for `merge_parts`. `dyes` colors
+## the materials it names, and light parts of the model take the color best.
+static func soft(id: String, only: String, dyes: Dictionary[String, String] = {}) -> ArrayMesh:
+	var whole := (load("res://art/models/%s/%s.gltf" % [id, id]) as PackedScene).instantiate()
+	var mesh := (whole.get_node(only) as MeshInstance3D).mesh
+	var made := ArrayMesh.new()
+	for surface: int in mesh.get_surface_count():
+		var material := mesh.surface_get_material(surface) as BaseMaterial3D
+		var arrays := mesh.surface_get_arrays(surface)
+		var dye: String = dyes.get(material.resource_name, dyes.get("", ""))
+		if not dye.is_empty():
+			material = material.duplicate() as BaseMaterial3D
+			material.albedo_color = Color(dye.get_slice(" ", 0))
+		made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		made.surface_set_material(surface, material)
+	whole.free()
+	return made
+
+
 ## Draws all the meshes below a node as one, which is much quicker. Shapes with
 ## and without an index can be mixed.
 static func merge_parts(root: Node3D) -> void:

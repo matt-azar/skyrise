@@ -1,7 +1,9 @@
 [gd_resource type="ShaderMaterial" format=3]
 
 [ext_resource type="Shader" path="res://art/materials/freight_thing.gdshader" id="1"]
+[ext_resource type="Texture2DArray" path="res://art/models/freight_finds/cloths.webp" id="2"]
 
 [resource]
 resource_name = "freight_thing"
 shader = ExtResource("1")
+shader_parameter/cloths = ExtResource("2")
