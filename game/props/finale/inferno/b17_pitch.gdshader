@@ -20,7 +20,7 @@ float smooth_noise(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(rand(i).x, rand(i + vec2(1, 0)).x, f.x), mix(rand(i + vec2(0, 1)).x, rand(i + vec2(1, 1)).x, f.x), f.y);
+	return mix(mix(rand(i).x, rand(floor(i + vec2(1, 0) + 0.5)).x, f.x), mix(rand(floor(i + vec2(0, 1) + 0.5)).x, rand(floor(i + vec2(1, 1) + 0.5)).x, f.x), f.y);
 }
 
 // How high the surface stands: slow folds, and domes that grow and burst.
