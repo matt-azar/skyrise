@@ -138,7 +138,7 @@ def main():
     s, out = land.back(middle[:, 0], middle[:, 2])
     level = (n[:, 1] > 0.55) & (middle[:, 1] > 1.6) & (middle[:, 1] < 24) & (np.abs(s) < 36) & (np.hypot(middle[:, 0] - lx, middle[:, 2] - lz) > land.LEDGE_R - 0.5) & (out < 24)
     chance = area * level * np.clip(0.4 + 1.5 * noise_(middle, 5.0), 0, 1)
-    pick = dice.choice(len(middle), 420, p=chance / chance.sum())
+    pick = dice.choice(len(middle), 950, p=chance / chance.sum())
     at, way, face, cell, size = [], [], [], [], []
     for i in pick:
         outward = unit(np.array([n[i, 0], 0, n[i, 2]]) + unit(np.array([-(land.MIDDLE_X - middle[i, 0]) * 1.0, 0, middle[i, 2]])) * 0.7)
@@ -146,18 +146,42 @@ def main():
         for k in range(dice.integers(3, 8)):
             q = middle[i] + dice.normal(0, 0.22, 3) * [1, 0.15, 1] - [0, 0.05, 0]
             w = unit(outward * 0.7 + dice.normal(0, 0.45, 3) + [0, -0.9 if ivy else 0.8, 0])
-            for m in range(dice.integers(2, 5) if ivy else 1):
+            for m in range(dice.integers(3, 8) if ivy else 1):
                 at.append(q)
                 way.append(w)
                 face.append(unit(outward + dice.normal(0, 0.3, 3) + [0, 0.4, 0]))
                 cell.append(dice.choice([4, 5, 6]) if ivy else dice.choice([8, 9, 10, 0]))
-                size.append(dice.uniform(0.30, 0.48))
+                size.append(dice.uniform(0.34, 0.62))
                 q = q + w * 0.27 + outward * 0.02
                 w = unit(w + [0, -0.35, 0])
     herbs = rows(np.array(at), frame(np.array(way), np.array(face)), np.array(size), np.stack([np.array(cell, float), dice.uniform(0.6, 1, len(at)), dice.random(len(at)), np.zeros(len(at))], 1))
     save("herbs", leaves=herbs[dice.permutation(len(herbs))])
     print("herbs", len(herbs), "crowd", len(made["crowd"]))
+    forest(land, rows, save, frame, dice)
     (land.ROOT / "data/finale/p85.json").write_text(json.dumps(made) + "\n")
+
+
+def forest(land, rows, save, frame, dice):
+    """Pines and cypresses on the terraces of the mountain, seen only from afar."""
+    import trimesh
+    scene = trimesh.load(land.ROOT / "art/models/finale_rock/p85_far.glb")
+    faces = np.concatenate([g.triangles for n, g in scene.geometry.items() if "solid" not in n])
+    middle = faces.mean(1)
+    cross = np.cross(faces[:, 1] - faces[:, 0], faces[:, 2] - faces[:, 0])
+    area = np.linalg.norm(cross, axis=1) / 2
+    n = cross / np.maximum(area[:, None] * 2, 1e-9)
+    s, _ = land.back(middle[:, 0], middle[:, 2])
+    fits = (n[:, 1] > 0.62) & (middle[:, 1] > -50) & ~((np.abs(s) < 39) & (np.abs(middle[:, 1]) < 24)) & (middle[:, 0] < 75)
+    chance = area * fits * np.clip(0.35 + 2.0 * noise_(middle, 22.0), 0.02, 1)
+    for kind, count, low, high in (("pine", 1150, 3.6, 7.5), ("cypress", 700, 5.0, 10.0)):
+        some = chance * ((np.abs(s) > 60) | (np.abs(middle[:, 1]) > 24) | (kind == "cypress")) # Pines are too plain to be seen near.
+        pick = dice.choice(len(middle), count, p=some / some.sum())
+        w = dice.dirichlet([1, 1, 1], count)
+        at = (faces[pick] * w[..., None]).sum(1)
+        t = dice.uniform(0, 6.3, count)
+        turned = frame(np.broadcast_to([0.0, 1, 0], (count, 3)), np.stack([np.sin(t), np.zeros(count), np.cos(t)], 1))
+        save(kind, places=rows(at - [0, 0.3, 0], turned, dice.uniform(low, high, count), np.stack([dice.random(count), np.ones(count), dice.random(count), np.zeros(count)], 1)))
+        print(kind, count)
 
 
 def noise_(p, wide):

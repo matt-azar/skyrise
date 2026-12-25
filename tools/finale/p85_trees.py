@@ -467,6 +467,7 @@ def grown():
     trunk = bones.line([[0.10 * np.sin(k * 7), -0.3 + 11.3 * k, 0.12 * np.sin(k * 5 + 2)] for k in t], np.interp(t, [0, 0.08, 0.3, 0.75, 1], [0.95, 0.78, 0.64, 0.56, 0.44]), births=list(0.02 + 0.52 * t))
     # Great limbs, then boughs that reach for the light, but not down onto the stair.
     ends = [trunk[-1]]
+    end = np.arctan2(way[-1, 2], way[-1, 0]) # Where the stair leaves for the ledge.
     for i in range(7):
         a = 2 * np.pi * (i + dice.uniform(-0.2, 0.2)) / 7
         q, parent = bones.p[trunk[-1 - i % 4]].copy(), trunk[-1 - i % 4]
@@ -476,8 +477,11 @@ def grown():
             w = unit(w + [0, 0.05, 0] + dice.normal(0, 0.10, 3))
             parent = bones.add(q, parent)
             ends.append(parent)
-    goals = ball_goals(dice, 2100, np.array([0, 13.6, 0]), (6.6, 3.7, 6.6), 0.45, -0.72)
-    goals = goals[goals[:, 1] > 11.1 + 0.0 * goals[:, 0]]
+    goals = ball_goals(dice, 3300, np.array([0, 13.2, 0]), (7.2, 4.4, 7.2), 0.42, -0.95)
+    # The crown hangs lower outside the stair, but not where the stair goes over to the ledge.
+    r = np.hypot(goals[:, 0], goals[:, 2])
+    aside = np.abs((np.arctan2(goals[:, 2], goals[:, 0]) - end + np.pi) % (2 * np.pi) - np.pi)
+    goals = goals[goals[:, 1] > 11.2 - 2.7 * np.clip((r - 3.9) / 2.2, 0, 1) * np.clip((aside - 0.55) / 0.4, 0, 1)]
     colonize(bones, ends, goals, step=0.27, sees=2.6, takes=0.55)
     thicken(bones, 0.008, 2.35, 0.34)
     # A bough comes out when the one it stands on has.
@@ -489,9 +493,25 @@ def grown():
     most = long.max()
     for i in range(len(bones.p)):
         if i not in first:
-            bones.birth[i] = 0.50 + 0.30 * (long[i] - 9) / (most - 9)
+            bones.birth[i] = 0.44 + 0.30 * (long[i] - 9) / (most - 9)
     crown = len(bones.p)
+    # Shoots all the way up the stem, in leaf from its first days. They stay inside the turns of the stair.
+    shoots = Bones()
+    for i in range(76):
+        up = 0.35 + 10.2 * (i + dice.uniform(0, 0.8)) / 76
+        a = i * 2.4 + dice.uniform(-0.3, 0.3)
+        birth = 0.02 + 0.52 * (up + 0.3) / 11.3
+        q = np.array([np.interp(up, [bones.p[j][1] for j in trunk], [bones.p[j][k] for j in trunk]) if k != 1 else up for k in range(3)])
+        w = unit([np.cos(a), 0.55, np.sin(a)])
+        u = shoots.add(q, -1, 0.026, birth)
+        reach = dice.uniform(0.95, 1.38) if up < 9.4 else dice.uniform(1.2, 2.0)
+        for k in range(6):
+            q = q + w * reach / 6
+            w = unit(w + [0, -0.06, 0] + dice.normal(0, 0.14, 3))
+            u = shoots.add(q, u, 0.022 - 0.003 * k, birth + 0.012 * k)
     mesh = bark(bones, 0.0135, lambda p: np.clip(0.55 + 0.07 * np.hypot(p[:, 0], p[:, 2]) + 0.03 * np.clip(3 - p[:, 1], 0, 3), 0.45, 1), flare=0.35, gnarl=0.12, bark_=1.3)
+    for run in chains(shoots):
+        tube(mesh, [shoots.p[j] for j in run], [shoots.r[j] for j in run], [shoots.birth[j] for j in run], 4, bark=0.9, open_=0.8)
     for i in range(9): # Roots over the marble curb.
         a = 2 * np.pi * (i + dice.uniform(-0.2, 0.2)) / 9
         k = np.linspace(0, 1, 9)[:, None]
@@ -502,7 +522,7 @@ def grown():
     # The stair: three stems wound together, with side stems for a rail.
     n = len(way)
     k = np.linspace(0, 1, n)
-    births = 0.22 + 0.58 * k
+    births = 0.60 + 0.36 * k # When the crown is already in leaf.
     left, right, side = strip(way, 1.0)
     for j, (off, thick) in enumerate([(-0.52, 0.24), (0.0, 0.28), (0.52, 0.24)]):
         turn_ = k * 15 + j * 2.1
@@ -534,17 +554,28 @@ def grown():
     a = dice.uniform(-0.10, 0.10, count)
     ahead = np.stack([ahead[:, 0] * np.cos(a) - ahead[:, 2] * np.sin(a), np.zeros(count), ahead[:, 0] * np.sin(a) + ahead[:, 2] * np.cos(a)], 1)
     turned = np.stack([np.cross([0, 1, 0], ahead), np.broadcast_to([0.0, 1, 0], ahead.shape), ahead], -1)
-    steps = rows(spot + [0, 0.012, 0], turned, dice.uniform(0.95, 1.05, count), np.stack([dice.random(count), np.full(count, 0.9), dice.random(count), 0.22 + 0.58 * at / far[-1] + 0.05], 1))
+    steps = rows(spot + [0, 0.012, 0], turned, dice.uniform(0.95, 1.05, count), np.stack([dice.random(count), np.full(count, 0.9), dice.random(count), (0.60 + 0.36 * at / far[-1]) / 1.32 + 0.10], 1))
     middle = np.array([0, 10.5, 0])
-    leaves = sprays(bones, [0, 1, 2], 0.60, 7.0, dice, thick=0.036, middle=middle, up=0.3, radii=(6, 4, 6), flat=0.6)
-    along = sprays(leafy, [0, 1, 2], 0.34, 3.2, dice, middle=[0, 5, 0], up=0.3, late=0.05)
-    bloom = sprays(bones, [3], 0.55, 1.5, dice, thick=0.034, middle=middle, up=0.3, radii=(6, 4, 6), flat=0.3, late=0.0)
-    bloom2 = sprays(leafy, [3], 0.34, 0.9, dice, middle=[0, 5, 0], up=0.3, late=0.0)
-    leaves, bloom = np.concatenate([leaves, along]), np.concatenate([bloom, bloom2])
+    leaves = sprays(bones, [0, 1, 2], 0.68, 6.2, dice, thick=0.036, middle=middle, up=0.3, radii=(6, 4, 6), flat=0.6)
+    leaves[:, 15] = (leaves[:, 15] + 0.05) / 1.32 + 0.02 # The wood's time runs a third faster than the leaves'.
+    along = sprays(leafy, [0, 1, 2], 0.36, 4.6, dice, middle=[0, 5, 0], up=0.3, late=0.0)
+    # And under it, where they hang.
+    beneath = Bones()
+    for off in (-0.74, 0.70):
+        beneath.line((way + side * off + [0, -0.22, 0])[8:-10], [0.01] * (n - 18), births=list(births[8:-10] + 0.05))
+    hanging = sprays(beneath, [0, 1, 2], 0.42, 5.0, dice, middle=[0, 5, 0], up=-1.5, late=0.0)
+    young = sprays(shoots, [0, 1, 2], 0.54, 6.5, dice, thick=0.0225, middle=[0, 5, 0], up=0.35, late=0.0)
+    young[:, 15] = (young[:, 15] + 0.05) / 1.32 + 0.03
+    buds = sprays(shoots, [3], 0.34, 1.1, dice, thick=0.0195, middle=[0, 5, 0], up=0.35, late=0.0)
+    buds[:, 15] = (buds[:, 15] + 0.05) / 1.32 + 0.09
+    bloom = sprays(bones, [3], 0.55, 1.6, dice, thick=0.034, middle=middle, up=0.3, radii=(6, 4, 6), flat=0.3, late=0.0)
+    bloom2 = np.concatenate([sprays(leafy, [3], 0.34, 1.5, dice, middle=[0, 5, 0], up=0.3, late=0.0), sprays(beneath, [3], 0.36, 1.6, dice, middle=[0, 5, 0], up=-1.0, late=0.0)])
+    leaves, bloom = np.concatenate([leaves, along, hanging, young]), np.concatenate([bloom, bloom2])
     leaves, bloom = leaves[dice.permutation(len(leaves))], bloom[dice.permutation(len(bloom))]
     bloom[:, 15] = dice.uniform(0.78, 0.92, len(bloom))
-    fruits = hang(bones, 150, dice, 1.35, 0.14, 0.9, thick=0.03)
-    low = hang(leafy, 16, dice, 1.0, 0.08, 1.1, thick=0.03)
+    bloom = np.concatenate([bloom, buds])[dice.permutation(len(bloom) + len(buds))]
+    fruits = hang(bones, 260, dice, 1.7, 0.15, 0.75, thick=0.03)
+    low = hang(leafy, 34, dice, 1.0, 0.08, 1.1, thick=0.03)
     fruits = np.concatenate([fruits, low])
     fruits[:, 15] = dice.uniform(0.92, 0.97, len(fruits))
     a, b, _ = strip(way, WALK + 0.1)

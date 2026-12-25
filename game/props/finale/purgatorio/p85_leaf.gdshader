@@ -70,7 +70,7 @@ void fragment() {
 	float toward = pow(clamp(dot(-view, sun_way), 0.0, 1.0), 3.0);
 	light += through * sun * max(-onto * 0.8 + 0.2, 0.0) * tilt.b * glow * (0.55 + 0.9 * toward);
 	// Even in the shade some of it comes through.
-	light += through * finale_key_a_color.rgb * 0.05 * open * open * (1.0 + toward);
+	light += through * finale_key_a_color.rgb * (0.05 + 0.07 * mine.z * (glow - 1.0)) * open * open * (1.0 + toward);
 	float glint = pow(max(dot(n, normalize(view + sun_way)), 0.0), 26.0) * (1.0 - mine.z);
 	light += finale_key_a_color.rgb * vec3(1.0, 0.95, 0.85) * glint * seen * 0.13;
 	ALBEDO = color * 0.6;

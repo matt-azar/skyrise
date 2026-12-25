@@ -5,6 +5,7 @@ extends Prop
 
 const GRASS := preload("res://game/props/finale/purgatorio/p85_grass.gdshader")
 const WATER := preload("res://game/props/finale/purgatorio/p85_water.gdshader")
+const FAR_TREE := preload("res://game/props/finale/purgatorio/p85_far_tree.gdshader")
 const SPREAD := {"apple": "apple", "orange": "orange", "pomegranate": "pomegranate", "fig": "fig", "old": "apple"} ## The fruit of each kind.
 const FAR := 15.0 ## Where plainer leaves take over.
 const PATCH := 7.0 ## Grass is drawn by the patch.
@@ -64,11 +65,13 @@ func bare(kind: String, share: float) -> void:
 
 func _light_land() -> void:
 	var ground := FinaleGround.of(self)
-	for model: String in ["p85_ground", "p85_cliff", "p85_far"]:
+	for model: String in ["p85_ground", "p85_cliff", "p85_far", "p85_low"]:
 		var made := ground.material_of(model)
 		made.set_shader_parameter(&"marble", load("res://art/textures/hotel_marble_cream/color.jpg"))
 		made.set_shader_parameter(&"paving", 1.0 if model == "p85_ground" else 0.0)
-		made.set_shader_parameter(&"distant", 1.0 if model == "p85_far" else 0.0)
+		made.set_shader_parameter(&"distant", 1.0 if model in ["p85_far", "p85_low"] else 0.0)
+		for value: StringName in [&"low", &"band", &"band_bright"]:
+			made.set_shader_parameter(value, PurgatorioHeavens.of(self).values[String(value)])
 		if model == "p85_ground":
 			made.set_shader_parameter(&"hollow", Vector3(_data.ring[0], _data.ring[2], 2.1))
 		P85.give_sun(made, self)
@@ -116,6 +119,22 @@ func _grow_dante() -> void:
 	_post(at.origin, TRUNKS["dante"], 8.0)
 	leaves["herbs"] = P85.leaf(self, {"sway": 0.5})
 	P85.strew(P85.cloud("herbs_leaves", P85.mesh("spray", "far")), leaves["herbs"], self)
+	var woods := P85.material(FAR_TREE, self)
+	for value: StringName in [&"low", &"band", &"band_bright"]:
+		woods.set_shader_parameter(value, PurgatorioHeavens.of(self).values[String(value)])
+	for kind: String in ["pine", "cypress"]:
+		_plant_far(kind, woods)
+
+
+## In three parts, so that those behind the player aren't drawn.
+func _plant_far(kind: String, woods: ShaderMaterial) -> void:
+	var from := (load(P85.CLOUDS % (kind + "_places")) as P85Cloud).buffer
+	var parts: Array[PackedFloat32Array] = [PackedFloat32Array(), PackedFloat32Array(), PackedFloat32Array()]
+	for i: int in range(0, from.size(), 16):
+		var z := from[i + 11]
+		parts[0 if z < -30.0 else (2 if z > 30.0 else 1)].append_array(from.slice(i, i + 16))
+	for part_: PackedFloat32Array in parts:
+		P85.strew(P85.many(part_, P85.mesh("spray", kind)), woods, self)
 
 
 func _grow_grass() -> void:
@@ -159,7 +178,7 @@ func _set_marble() -> void:
 	for basin: Array in _data.basins:
 		P85.carved("basin", white, self, P85.turned(P85.place(basin), basin[3]))
 		_post(P85.place(basin), 0.5, 1.0)
-		var water := P85.material(WATER, self, {"middle": P85.place(basin), "deep": Color("#3c5148")})
+		var water := P85.material(WATER, self, {"center": P85.place(basin), "deep": Color("#3c5148")})
 		var disc := CylinderMesh.new()
 		disc.top_radius = 0.545
 		disc.bottom_radius = 0.545
@@ -167,6 +186,7 @@ func _set_marble() -> void:
 		disc.rings = 0
 		disc.radial_segments = 24
 		disc.cap_bottom = false
+		_mirror(water)
 		P85.shown(disc, water, self, Transform3D(Basis.IDENTITY, P85.place(basin) + Vector3.UP * 0.885))
 		basins.append(water)
 	P85.carved("dial", white, self, P85.turned(P85.place(_data.dial), 0.0), self)
@@ -174,7 +194,8 @@ func _set_marble() -> void:
 
 
 func _pour() -> void:
-	pool = P85.material(WATER, self, {"middle": P85.place(_data.tree), "rings": 1.0})
+	pool = P85.material(WATER, self, {"center": P85.place(_data.tree), "rings": 1.0})
+	_mirror(pool)
 	var surface := CylinderMesh.new()
 	surface.top_radius = float(_data.pool_r) + 0.04
 	surface.bottom_radius = surface.top_radius
@@ -184,6 +205,7 @@ func _pour() -> void:
 	surface.cap_bottom = false
 	P85.shown(surface, pool, self, Transform3D(Basis.IDENTITY, P85.place(_data.tree) + Vector3.UP * 0.335))
 	var runs := P85.material(WATER, self, {"flows": 1.0})
+	_mirror(runs)
 	for i: int in 3:
 		P85.shown(P85.mesh("rills", "rill_%d" % i), runs, self)
 		P85.add_solid(self, P85.mesh("rills", "over_%d" % i), Transform3D.IDENTITY)
@@ -193,13 +215,19 @@ func _pour() -> void:
 	rising.build(self, P85.place(_data.mouth) - P85.place(_data.tree))
 
 
+## Water gives back the level's own sky.
+func _mirror(water: ShaderMaterial) -> void:
+	water.set_shader_parameter(&"sky_sun_way", P85.place(_data.sun))
+	PurgatorioHeavens.of(self).mirror(water)
+
+
 func _stand_people() -> void:
 	var pale := P85.marble(self, Color("#d3bd9b"), 0.55, {"weather": 0.2, "veins": 0.3})
 	for one: Array in _data.begging:
 		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
 		begging.append(P85.shown(FinaleFigures.mesh(one[0]), pale, self, at))
-		begging[-1].visibility_range_end = 9.0
-		P85.shown(FinaleFigures.mesh(String(one[0]) + "_far"), pale, self, at).visibility_range_begin = 9.0
+		begging[-1].visibility_range_end = 6.0
+		P85.shown(FinaleFigures.mesh(String(one[0]) + "_far"), pale, self, at).visibility_range_begin = 6.0
 		_post(at.origin, 0.3, 1.7)
 	forese = P85.shown(FinaleFigures.mesh("p85_forese"), P85.marble(self, Color("#d3bd9b"), 0.55, {"weather": 0.12, "veins": 0.3}), self, P85.turned(P85.place(_data.forese), _data.forese[3]))
 	_post(P85.place(_data.forese), 0.3, 1.7)
@@ -213,8 +241,8 @@ func _stand_people() -> void:
 		var every: Array[Transform3D] = []
 		every.assign(places[who])
 		for at: Transform3D in every:
-			P85.shown(FinaleFigures.mesh(who), gray, self, at).visibility_range_end = 15.0
-			P85.shown(FinaleFigures.mesh(who + "_far"), gray, self, at).visibility_range_begin = 15.0
+			P85.shown(FinaleFigures.mesh(who), gray, self, at).visibility_range_end = 11.0
+			P85.shown(FinaleFigures.mesh(who + "_far"), gray, self, at).visibility_range_begin = 11.0
 
 
 ## The doorways and the stones with the cantos belong to every level. Here the sun falls on them.

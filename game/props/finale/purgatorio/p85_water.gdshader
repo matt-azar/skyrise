@@ -4,7 +4,12 @@ render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p85_sun.gdshaderinc"
 
-uniform vec3 middle = vec3(0.0); // From the floor.
+// It mirrors the sky that PurgatorioHeavens gives it. Both files know the sun's way, so one of them goes by another name.
+#define sun_way sky_sun_way
+#include "purgatorio_sky.gdshaderinc"
+#undef sun_way
+
+uniform vec3 center = vec3(0.0); // From the floor.
 uniform float rings = 0.0;
 uniform float flows = 0.0; // Along V, for the rills.
 uniform vec3 deep : source_color = vec3(0.10, 0.17, 0.13);
@@ -29,7 +34,7 @@ float height(vec2 p, vec2 uv) {
 	h = mix(h, cloud(vec2(uv.x * 4.0, uv.y * 2.6 - TIME * 1.1)) * 0.8 + cloud(vec2(uv.x * 9.0, uv.y * 6.0 - TIME * 1.9)) * 0.4, flows);
 	float far = length(p);
 	h += rings * sin(far * 17.0 + TIME * 3.4) * 0.16 * smoothstep(2.9, 0.6, far) * (0.6 + 0.4 * sin(TIME * 0.7 + far));
-	float near = length(p + middle.xz - touch.xz);
+	float near = length(p + center.xz - touch.xz);
 	h += stirred * sin(near * 40.0 - TIME * 11.0) * 0.35 * exp(-near * 3.5);
 	return h;
 }
@@ -39,7 +44,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 p = (at - sun_origin - middle).xz;
+	vec2 p = (at - sun_origin - center).xz;
 	float e = 0.025;
 	float h = height(p, UV);
 	vec2 slope = flows > 0.5 ? vec2(height(p, UV + vec2(e, 0.0)) - h, height(p, UV + vec2(0.0, e)) - h) : vec2(height(p + vec2(e, 0.0), UV) - h, height(p + vec2(0.0, e), UV) - h);
@@ -49,9 +54,8 @@ void fragment() {
 	float facing = clamp(dot(n, view), 0.0, 1.0);
 	float fresnel = 0.05 + 0.95 * pow(1.0 - facing, 4.0);
 	float seen = sunlight(at, 0.06, 1);
-	// The evening sky: gold low in the west, and blue above.
-	float toward = max(dot(normalize(back * vec3(1.0, 0.0, 1.0) + 1e-4), normalize(sun_way * vec3(1.0, 0.0, 1.0))), 0.0);
-	vec3 sky = mix(finale_sky.rgb * 1.5, finale_key_a_color.rgb * 0.42, smoothstep(0.5, 0.0, back.y) * (0.25 + 0.75 * toward));
+	back.y = abs(back.y) + 0.02;
+	vec3 sky = purgatorio_sky(normalize(back), 0.0) * 0.9;
 	// Under the leaves it mirrors leaves.
 	sky = mix(sky, vec3(0.16, 0.17, 0.05), rings * 0.55 * smoothstep(0.1, 0.7, back.y));
 	float glint = pow(max(dot(back, sun_way), 0.0), 260.0) * 4.0 + pow(max(dot(back, sun_way), 0.0), 30.0) * 0.10;

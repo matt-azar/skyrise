@@ -145,6 +145,42 @@
 		"pitch": 25.4
 	},
 	{
+		"name": "purgatorio_6_south",
+		"level": 85,
+		"finale": true,
+		"at": [
+			-5.124,
+			1.67,
+			17.852
+		],
+		"yaw": -149.9,
+		"pitch": 5.4
+	},
+	{
+		"name": "purgatorio_6_north",
+		"level": 85,
+		"finale": true,
+		"at": [
+			-0.426,
+			1.67,
+			-21.502
+		],
+		"yaw": -29.1,
+		"pitch": 5.7
+	},
+	{
+		"name": "purgatorio_6_pool",
+		"level": 85,
+		"finale": true,
+		"at": [
+			6.68,
+			1.67,
+			-7.553
+		],
+		"yaw": 127.4,
+		"pitch": -3.6
+	},
+	{
 		"name": "purgatorio_6_plant_dig",
 		"level": 85,
 		"finale": true,

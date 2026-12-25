@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from cd8644a2ef9335c0b1bf5b7a040f127d as 96240ef41fe84173a18851a0affb1205
+; built from 86755d1a1115c975ff91cd474e49ffe9 as 18bf41d83afba7bd263f734a6e17f017
 
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_2"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://game/props/generated/p85_finds.tscn" id="ext_4"]
 [ext_resource type="PackedScene" path="res://game/props/generated/p85_orchard.tscn" id="ext_5"]
 [ext_resource type="PackedScene" path="res://game/props/generated/p85_planting.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/purgatorio_heavens.tscn" id="ext_7"]
 
 [node name="Purgatorio6" type="Node3D" unique_id=176503062]
 
@@ -17,6 +18,8 @@
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
 [node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_3")]
+
+[node name="Heavens" parent="Props" unique_id=1811196082 instance=ExtResource("ext_7")]
 
 [node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_2")]
 transform = Transform3D(0.95731956, 0, -0.2890316, 0, 1, 0, 0.2890316, 0, 0.95731956, 8.047, 0, -30.787)

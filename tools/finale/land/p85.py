@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import rock
 from rock import *
 
 SUN = np.array([-0.735, 0.30, 0.61]) / np.linalg.norm([-0.735, 0.30, 0.61])
@@ -104,7 +105,7 @@ def ground(s, out):
     """The height of the terrace."""
     path = from_way(s, out)
     level = np.clip(path / 2.5, 0, 1)
-    h = 0.34 * flat_noise(s, out, 9.0, 5) * level + 0.10 * level
+    h = (0.34 * flat_noise(s, out, 9.0, 5) + 0.10) * level * (1 - 0.75 * ease(14.0, 18.5, out))
     h += 0.16 * np.clip((1.8 - out) / 1.8, 0, 1) ** 2 * 3 # Rubble at the foot of the cliff.
     # Slabs of the pavement, a little higher and lower.
     slabs = flat_noise(np.floor(s / 1.7 + 0.35 * np.floor(out / 1.3)) * 5.3, np.floor(out / 1.3) * 3.7, 1.0, 9, 1)
@@ -115,33 +116,54 @@ def ground(s, out):
         near = np.clip(near * 1.3, 0, 1)
         h = h * (1 - near)
     rill = from_rills(s, out)
+    h -= 1.15 * ease(15.5, EDGE - 0.5, out) # Toward the sea it falls away a little.
     h -= 0.21 * np.clip(1 - (rill / 0.33) ** 4, 0, 1) * (np.hypot(s - RING[0], out - RING[1]) > RING_R + 0.2)
     return h
 
 
+def steps(high):
+    """The same height in beds, each with a tread and a rounded brow."""
+    b = high / BED
+    return (np.floor(b) + ease(0.55, 1.0, b - np.floor(b))) * BED
+
+
+def ease(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def stands_out(which, along, wide, seed):
+    """From 0 to 1, how far each bed stands out, changing softly along it."""
+    q = along / wide + which * 0.37
+    i = np.floor(q)
+    f = ease(0.25, 0.75, q - i)
+    hash_ = lambda k: rock._hash(np.column_stack([which, k, np.zeros_like(k)]).astype(np.int64), seed)
+    return hash_(i) * (1 - f) + hash_(i + 1) * f
+
+
+BED = 1.45 # How thick the beds of the cliff are.
+
+
+def bed(s, y):
+    """Which layer of the marble a place is in. The beds slope gently, and swell. Also in p85_land.gdshader."""
+    return y + 0.085 * s + 0.45 * flat_noise(s, y * 0.3, 10.0, 41, 2)
+
+
 def cliff_face(s, y):
     """How far out the cliff stands at a height."""
-    big = 1.5 * flat_noise(s, y * 0.25, 11.0, 21, 2)
-    lean = -0.05 * y - 0.35 * np.clip(y - 6, 0, 30) * 0.12
-    # Beds of marble that dip gently, each a little farther out or in than the next.
-    q = y + 0.055 * s + 0.5 * flat_noise(s, y * 0.1, 14.0, 23, 2)
-    thick = 2.1
-    i = np.floor(q / thick)
-    f = q / thick - i
-    step = lambda k: (np.modf(np.abs(np.sin(k * 127.1 + 3.7)) * 43758.5)[0] - 0.5)
-    ease = np.clip((f - 0.86) / 0.14, 0, 1)
-    beds = step(i) * (1 - ease) + step(i + 1) * ease
-    joint = -0.26 * np.exp(-((f - 0.93) / 0.06) ** 2)
-    # Blocks between upright joints, some of them fallen out.
-    wide = 2.6 + 1.4 * step(i * 3 + 1)
-    c = s / wide + step(i * 5 + 2) * 3 + 0.12 * flat_noise(s, y, 1.5, 27, 2)
-    j, g = np.floor(c), c - np.floor(c)
-    here, beyond = step(j * 7 + i * 13), step((j + 1) * 7 + i * 13)
-    turn = np.clip((g - 0.88) / 0.12, 0, 1)
-    blocks = (here * (1 - turn) + beyond * turn) * 0.75
-    blocks -= 0.9 * np.clip(-here - 0.42, 0, 0.08) / 0.08 * (1 - ease)
-    crack = -0.20 * np.exp(-((g - 0.94) / 0.045) ** 2) * (1 - ease)
-    return big + lean + beds * 1.0 + joint + blocks + crack
+    b = bed(s, y) / BED
+    which = np.floor(b)
+    layer = b - which
+    each = stands_out(which, s, 6.5, 12)
+    # Each bed stands out by its own amount, is undercut below and round above.
+    ledge = 0.95 * each - 0.42 * ease(0.20, 0.02, layer) - 0.30 * ease(0.72, 1.0, layer) ** 2
+    folds = 1.5 * np.abs(np.sin(s * 0.15 + 0.6 + 0.02 * y)) + 0.8 * np.abs(np.sin(s * 0.37 + 0.12 * y + 2.0)) + 0.5 * flat_noise(s, y, 4.0, 13, 3)
+    folds = folds * (0.45 + 0.55 * ease(2.0, 6.0, y))
+    # Two long ledges where things grow, and the cliff stands back above them.
+    t = y + 0.05 * s + 0.6 * flat_noise(s, s * 0, 8.0, 15, 2)
+    back = 0.13 * np.maximum(y, 0) + 1.5 * ease(5.6, 6.5, t) + 1.7 * ease(12.4, 13.5, t) + 1.6 * ease(18.6, 19.6, t)
+    brow = 0.9 * ease(3.4, 5.0, t) * ease(6.2, 5.6, t) + 0.8 * ease(9.8, 11.8, t) * ease(13.0, 12.3, t)
+    return -0.55 + ledge + folds * 0.62 - back + brow
 
 
 def land(p, fine=True):
@@ -149,7 +171,7 @@ def land(p, fine=True):
     s, out = back(x, z)
     q = np.column_stack([out, y, s]) # The ring, laid straight.
     cliff = (out - cliff_face(s, y)) * 0.8
-    cliff = np.maximum(cliff, (y - 24 - 0.6 * np.sin(s * 0.3)) * 0.9)
+    cliff = np.maximum(cliff, (y - 24 - 0.9 * np.sin(s * 0.3) - 0.6 * flat_noise(s, out, 4.0, 17, 2)) * 0.9)
     # The rock that leans over the tree, and the mouth the water goes back into.
     beak = tube(q, [(-3, 14.5, TREE[0] - 0.5), (2.5, 17.0, TREE[0]), (LIP[0] + 0.6, 17.9, TREE[0])], [4.2, 3.6, 1.9])
     cliff = join(cliff, beak, k=1.6)
@@ -164,24 +186,27 @@ def land(p, fine=True):
     buttress = np.minimum(buttress, behind)
     cliff = join(cliff, buttress * 0.9, k=0.5)
     # Spurs that end the terrace at both sides.
-    north = np.maximum(s + 30.2 + 2.0 * np.sin(out * 0.31 + 1) + 0.12 * y, out - 25.5 + 0.35 * np.maximum(y, 0))
-    north = np.maximum(north, y - 13 + 0.42 * out)
-    south = np.maximum(31.5 - s + 1.8 * np.sin(out * 0.27) + 0.13 * y, out - 26.0 + 0.4 * np.maximum(y, 0))
-    south = np.maximum(south, y - 15 + 0.5 * out)
+    north = np.maximum(s + 30.2 + 2.0 * np.sin(out * 0.31 + 1) + 0.12 * y, out - 21.5 + 0.35 * np.maximum(y, 0))
+    north = np.maximum(north, y - steps(8.6 - 0.52 * out + 1.6 * flat_noise(s, out, 4.5, 18, 2)))
+    north = north + 0.9 * (0.5 - stands_out(np.floor(bed(s, y) / BED), out, 5.0, 19)) * ease(0.5, 2.5, y)
+    south = np.maximum(31.5 - s + 1.8 * np.sin(out * 0.27) + 0.13 * y, out - 20.0 + 0.4 * np.maximum(y, 0))
+    south = np.maximum(south, y - steps(8.4 - 0.50 * out + 1.8 * flat_noise(s, out, 4.5, 22, 2)))
+    south = south + 0.9 * (0.5 - stands_out(np.floor(bed(s, y) / BED), out, 5.0, 23)) * ease(0.5, 2.5, y)
     cliff = join(cliff, north * 0.85, south * 0.85, k=1.2)
-    d = rough(q, cliff, 0.34, 1.7, 31, 4, beds=0.7)
+    d = rough(q, cliff, 0.26, 1.7, 31, 4)
     # The terrace, and the drop beyond its edge.
     edge = EDGE + 1.1 * flat_noise(s, s * 0, 7.0, 41, 3)
     drop = out - edge - 0.18 * np.maximum(-y, 0) - 0.5 * flat_noise(s, y, 3.0, 43, 3)
     floor_ = np.maximum(y - ground(s, out), drop * 0.8)
-    # A broken rim.
-    high = 0.25 + 0.75 * np.clip(flat_noise(s, s * 0, 4.2, 47, 2) + 0.35, 0, 1)
+    # What is left of a rim: low stones, and long open places where the sea shows.
+    high = -1.2 + 1.05 * np.clip(flat_noise(s, s * 0, 3.4, 47, 2) * 1.6 + 0.35, 0, 1)
     rim = np.maximum(np.abs(out - edge + 0.75) - 0.55, y - high)
     rim = rough(q, rim, 0.28, 1.3, 49, 3)
-    d = np.minimum(np.minimum(d, floor_), np.maximum(rim, -0.8 - y))
+    d = np.minimum(np.minimum(d, floor_), np.maximum(rim, -1.4 - y))
     # Stones that fell long ago.
     for i, (a, o, r) in enumerate([(-22, 2.6, 0.9), (-9.5, 2.2, 0.8), (-7.6, 1.7, 1.1), (2.2, 2.0, 1.0), (10.2, 2.0, 0.8), (27.5, 5.0, 1.2), (29, 9.5, 1.4), (-28.2, 16.5, 1.1), (-27.2, 18.7, 0.8), (12.2, 21.6, 0.6)]):
-        stone = (np.linalg.norm((q - [o, 0.12 * r, a]) / [1.2, 0.72, 0.95], axis=1) - r) * 0.72
+        low = ground(np.array([float(a)]), np.array([float(o)]))[0]
+        stone = (np.linalg.norm((q - [o, low + 0.12 * r, a]) / [1.2, 0.72, 0.95], axis=1) - r) * 0.72
         d = np.minimum(d, rough(q, stone, 0.3, 1.4, 60 + i, 3))
     # Doorways.
     bx, bz = on(*GATE_BACK)
@@ -229,26 +254,31 @@ def paint(v, n):
 
 
 def far(p):
-    """The mountain itself: its flanks below and above, and the capes to either side."""
+    """The mountain itself: terrace over terrace above and below, and the capes to either side, down into the sea."""
     x, y, z = p.T
     r, a = np.hypot(MIDDLE_X - x, z), np.arctan2(z, MIDDLE_X - x)
-    capes = 58 * np.exp(-((a - 1.15) / 0.20) ** 2) + 46 * np.exp(-((a + 1.05) / 0.17) ** 2) + 30 * np.exp(-((a - 0.72) / 0.10) ** 2)
-    rise = y + 5 * flat_noise(x, z, 60.0, 81, 2)
-    level = np.floor((rise + 1.5) / 26.0)
-    f = (rise + 1.5) / 26.0 - level
-    # Terraces: a wall, then a step.
-    wall = level + np.clip((f - 0.12) / 0.1, 0, 1) * 0.0
-    out = 122 - wall * 21 - f * 6 + capes * (1 - np.clip(y / 170, 0, 1))
-    d = (r - out) * 0.75
-    d = rough(p, d, 6.5, 30.0, 83, 4, beds=9.0)
+    s = a * ALONG_R
+    capes = 50 * np.exp(-((a - 1.22) / 0.19) ** 2) + 44 * np.exp(-((a + 1.10) / 0.17) ** 2) + 17 * np.exp(-((a - 0.74) / 0.10) ** 2) + 12 * np.exp(-((a + 0.66) / 0.10) ** 2)
+    t = y + 1.5 + ease(38, 60, np.abs(s)) * (3.5 * flat_noise(x, z, 55.0, 81, 2))
+    level = np.floor(t / 26.0)
+    f = t / 26.0 - level
+    up = np.maximum(level + 1, 0)
+    wall = 122 - up * 20 - np.where(level >= 0, f * 6, 0) + np.where(level < 0, (-1 - level) * 10 + (1 - f) * 7, 0)
+    b = (y + 0.085 * s + 4 * noise(p, 45.0, 85, 2)) / 5.4
+    which = np.floor(b)
+    layer = b - which
+    ledge = 3.4 * stands_out(which, s, 26.0, 87) - 1.5 * ease(0.22, 0.02, layer) - 1.0 * ease(0.7, 1.0, layer)
+    gullies = 5.0 * np.abs(np.sin(a * 9 + 0.7 + y * 0.004)) ** 0.8 + 2.6 * np.abs(np.sin(a * 24 + y * 0.012)) - 4.5
+    d = (r - (wall + ledge + gullies + capes * (1 - np.clip(y / 170, 0, 1)))) * 0.72
+    d = rough(p, d, 2.4, 15.0, 83, 4)
     # Hollow where the near models are.
-    hole = np.maximum(np.maximum(np.abs(np.arctan2(z, MIDDLE_X - x)) * 104 - 35.0, 97 - 12 - r), np.maximum(-11.5 - y, y - 20.0))
+    hole = np.maximum(np.maximum(np.abs(s) - 35.0, 97 - 12 - r), np.maximum(-11.5 - y, y - 26.0))
     return np.maximum(d, -hole)
 
 
 def far_paint(v, n):
     blot = noise(v, 14.0, 91, 3)
-    return 1 - np.clip((n[:, 1] - 0.62 + blot * 0.35) / 0.2, 0, 1)
+    return 1 - np.clip((n[:, 1] - 0.52 + blot * 0.35) / 0.25, 0, 1)
 
 
 if __name__ == "__main__":
@@ -256,8 +286,9 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     keys = [Key(tuple(SUN), 60, 0.05, sun=True)]
     if "ground" in wanted:
-        carve("p85_ground", lambda p: np.maximum(land(p), is_ground(p)), ((-17, -1.5, -31), (13, 1.1, 32)), cell=0.13, keys=keys, faces=90000, solid=60000, chunk=12, paint=paint, stands=crowns)
+        carve("p85_ground", lambda p: np.maximum(land(p), is_ground(p)), ((-17, -1.5, -31), (13, 1.1, 32)), cell=0.13, keys=keys, faces=60000, solid=60000, chunk=12, paint=paint, stands=crowns)
     if "cliff" in wanted:
-        carve("p85_cliff", lambda p: np.maximum(land(p), -is_ground(p, -0.35)), ((-20, -16, -42), (24, 25, 42)), cell=0.24, keys=keys, faces=140000, solid=60000, chunk=20, paint=paint, stands=crowns)
+        carve("p85_cliff", lambda p: np.maximum(land(p), -is_ground(p, -0.35)), ((-20, -16, -42), (24, 25, 42)), cell=0.24, keys=keys, faces=122000, solid=60000, chunk=20, paint=paint, stands=crowns)
     if "far" in wanted:
-        carve("p85_far", far, ((-150, -206, -260), (125, 120, 260)), cell=3.6, keys=keys, faces=45000, solid=300, chunk=130, paint=far_paint)
+        carve("p85_far", far, ((-110, -62, -205), (125, 118, 205)), cell=2.4, keys=keys, faces=40000, solid=300, chunk=70, paint=far_paint)
+        carve("p85_low", far, ((-220, -312, -330), (125, -54, 330)), cell=8.0, keys=keys, faces=6000, solid=300, chunk=200, paint=far_paint)

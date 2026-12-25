@@ -31,9 +31,20 @@
 			"second": "odd_moss",
 			"shader": "res://game/props/finale/purgatorio/p85_land.gdshader",
 			"second_tint": "#b8a878",
-			"tint": "#dccdb8",
-			"meters": 34.0,
-			"second_meters": 20.0,
+			"tint": "#e6d8c4",
+			"meters": 16.0,
+			"second_meters": 14.0,
+			"depth": 1.0
+		},
+		{
+			"model": "p85_low",
+			"rock": "basement_rock",
+			"second": "odd_moss",
+			"shader": "res://game/props/finale/purgatorio/p85_land.gdshader",
+			"second_tint": "#b8a878",
+			"tint": "#e6d8c4",
+			"meters": 40.0,
+			"second_meters": 30.0,
 			"depth": 1.0
 		}
 	],
@@ -45,9 +56,34 @@
 		"#c99a6a",
 		0.34
 	],
-	"air": "#f7dcb4",
+	"air": "#e9a86c",
 	"exposure": 1.0,
 	"glow": 0.55,
+	"heavens": {
+		"sea": -300,
+		"sun_way": [
+			-0.73415,
+			0.29965,
+			0.60929
+		],
+		"high": "#26407c",
+		"middle": "#a88a94",
+		"low": "#eda660",
+		"band": "#ff8428",
+		"band_bright": 0.95,
+		"band_high": 0.26,
+		"bright": 1.0,
+		"sun_color": "#ffcf86",
+		"sun_bright": 1.0,
+		"cirrus": 0.5,
+		"heaps": 0.72,
+		"heaps_high": 0.15,
+		"cloud_light": "#ffd294",
+		"cloud_shade": "#8d7191",
+		"water": "#0c3f52",
+		"glitter": 2.4,
+		"haze": 3.5e-05
+	},
 	"key_a": {
 		"sun": true,
 		"at": [
@@ -69,9 +105,9 @@
 		"energy": 0.42
 	},
 	"fog": {
-		"color": "#f4c792",
-		"density": 0.0035,
-		"energy": 0.9,
+		"color": "#e8a870",
+		"density": 0.0012,
+		"energy": 0.8,
 		"sky": 0.0
 	}
 }

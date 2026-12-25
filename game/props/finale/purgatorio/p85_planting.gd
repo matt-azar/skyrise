@@ -214,15 +214,7 @@ func _skin() -> ShaderMaterial:
 
 ## Linen from the wrist to beyond what the player sees.
 func _sleeve(hand: MeshInstance3D) -> void:
-	var cloth := CylinderMesh.new()
-	cloth.bottom_radius = 0.063
-	cloth.top_radius = 0.105
-	cloth.height = 0.62
-	cloth.radial_segments = 18
-	cloth.rings = 6
-	cloth.cap_top = false
-	var made := P85.marble(self, Color("#978669"), 0.95, {"weather": 0.0, "veins": 0.0})
-	P85.shown(cloth, made, hand, Transform3D(Basis(Vector3.RIGHT, PI / 2.0 - 0.05), Vector3(0.0, 0.0, 0.425)))
+	P85.shown(P85.mesh("sleeve", "sleeve"), P85.marble(self, Color("#8f8677"), 0.95, {"weather": 0.0, "veins": 0.0}), hand)
 
 
 func _leave() -> void:
@@ -318,7 +310,7 @@ func _put_hands(near: float, high: float, apart: float, tip: float, turn := 0.0,
 
 func _dig(done: float, held: bool) -> void:
 	var stroke := absf(sin(done * PI * 3.0)) if held or done > 0.0 else 0.0
-	_put_hands(0.20 + 0.12 * stroke, 0.10 + 0.09 * stroke, 0.06 + 0.13 * stroke, -0.55 + 0.4 * stroke, 0.30, 2, PI - 0.5)
+	_put_hands(0.20 + 0.12 * stroke, 0.10 + 0.09 * stroke, 0.06 + 0.13 * stroke, -0.55 + 0.4 * stroke, 0.48, 2, PI - 0.5)
 
 
 func _close(done: float, held: bool) -> void:
@@ -340,12 +332,12 @@ func _lay() -> void:
 	_busy = true
 	Hands.of(player()).discard()
 	_seed.show()
-	_put_hands(0.10, 0.20, 0.045, 0.1, 0.0)
-	var from := _ring + Vector3.UP * 0.30 + _toward * 0.06
+	_put_hands(0.12, 0.20, 0.085, 0.1, 0.44)
+	var from := _ring + Vector3.UP * 0.31 + _toward * 0.06
 	var fall := create_tween()
 	fall.tween_method(func(t: float) -> void:
 		_seed.position = from.lerp(_ring + Vector3.DOWN * 0.03, t)
-		_put_hands(0.10 + 0.10 * t, 0.23 - 0.17 * t + 0.10 * maxf(0.0, t - 0.8) * 5.0, 0.045 + 0.10 * maxf(0.0, t - 0.7), 0.1, 0.0), 0.0, 1.0, 1.5).set_trans(Tween.TRANS_SINE)
+		_put_hands(0.12 + 0.10 * t, 0.23 - 0.17 * t + 0.10 * maxf(0.0, t - 0.8) * 5.0, 0.085 + 0.16 * maxf(0.0, t - 0.7), 0.1, 0.44), 0.0, 1.0, 1.5).set_trans(Tween.TRANS_SINE)
 	fall.tween_callback(func() -> void:
 		sound("greenhouse_soil", _ring, -12.0, 1.2)
 		_busy = false
@@ -353,9 +345,16 @@ func _lay() -> void:
 		_tell())
 
 
+## Nothing of the tree stays in the player's hands once the planting is over.
+func _empty_hands() -> void:
+	if Hands.has(self, "p85_fruit"):
+		Hands.of(player()).discard()
+
+
 ## For pictures: a moment of the planting, or of the growing.
 func show_at(what: String, much := 0.45) -> void:
 	_busy = true
+	_empty_hands()
 	match what:
 		"dig":
 			_earth.set_shader_parameter(&"hole", much * 1.4)
@@ -363,8 +362,8 @@ func show_at(what: String, much := 0.45) -> void:
 		"lay":
 			_earth.set_shader_parameter(&"hole", 1.0)
 			_seed.show()
-			_seed.position = _ring + Vector3.UP * 0.16 + _toward * 0.04
-			_put_hands(0.13, 0.12, 0.045, 0.1)
+			_seed.position = _ring + Vector3.UP * 0.17 + _toward * 0.045
+			_put_hands(0.15, 0.11, 0.085, 0.1, 0.44)
 		"close":
 			_seed.hide()
 			_earth.set_shader_parameter(&"hole", 0.4)
@@ -395,8 +394,8 @@ func _stand_grown() -> void:
 	_bark = P85.bark(self, false, {"bright": 0.85, "gray": 0.35, "tint": Color("#d9bd97"), "mossy": 0.25, "grow": 0.0})
 	_steps = P85.bark(self, false, {"bright": 1.05, "gray": 0.3, "tint": Color("#e2c69c"), "mossy": 0.5, "many": true, "grow": 0.0})
 	_leaves = P85.leaf(self, {"glow": 1.15, "grow": 0.0})
-	_blossom = P85.leaf(self, {"grow": 0.0})
-	_fruit = P85.fruit(self, "dante", {"grow": 0.0})
+	_blossom = P85.leaf(self, {"grow": 0.0, "larger": 1.55, "glow": 2.2})
+	_fruit = P85.fruit(self, "dante", {"grow": 0.0, "larger": 1.45, "gold": 0.3})
 	P85.shown(P85.mesh("grown", "bark"), _bark, _grown)
 	P85.strew(P85.cloud("grown_steps", P85.mesh("step", "step")), _steps, _grown)
 	P85.strew(P85.cloud("grown_leaves", P85.mesh("spray", "near")), _leaves, _grown, Transform3D.IDENTITY, 0.0, 24.0)
@@ -451,16 +450,19 @@ func _post(radius: float, high: float) -> CollisionShape3D:
 	return node
 
 
-## The first leaves, which ride on the tip of the stem until the boughs come out.
+## The young crown, which rides on the tip of the stem until the boughs come out: leaves, and buds among them.
 func _tuft() -> MultiMesh:
 	var buffer := PackedFloat32Array()
-	for i: int in 26:
-		var up := 0.15 + 0.8 * float(i) / 26.0
+	for i: int in 96:
+		var up := (i + 0.5) / 96.0
 		var a := i * 2.4
-		var way := Vector3(cos(a) * (1.1 - up * 0.7), up, sin(a) * (1.1 - up * 0.7)).normalized()
-		var turned := Basis(way.cross(Vector3.UP).normalized(), way, way.cross(Vector3.UP).normalized().cross(way)).scaled(Vector3.ONE * (0.62 - 0.2 * up))
-		var at := Vector3.UP * (up - 0.75) * 0.7
-		buffer.append_array([turned.x.x, turned.y.x, turned.z.x, at.x, turned.x.y, turned.y.y, turned.z.y, at.y, turned.x.z, turned.y.z, turned.z.z, at.z, [11.0, 14.0, 15.0][i % 3], 0.9, fposmod(i * 0.37, 1.0), 0.0])
+		var wide := sin(PI * pow(up, 0.75)) * 0.62 + 0.05
+		var from := Vector3(cos(a) * wide * 0.55, (up - 0.62) * 1.5, sin(a) * wide * 0.55)
+		var way := Vector3(cos(a) * (1.0 - up * 0.6), 0.25 + up, sin(a) * (1.0 - up * 0.6)).normalized()
+		var side := way.cross(Vector3.UP).normalized()
+		var bud := i % 9 == 4
+		var turned := Basis(side, way, side.cross(way)).scaled(Vector3.ONE * (0.30 if bud else 0.44 - 0.12 * up))
+		buffer.append_array([turned.x.x, turned.y.x, turned.z.x, from.x, turned.x.y, turned.y.y, turned.z.y, from.y, turned.x.z, turned.y.z, turned.z.z, from.z, 3.0 if bud else [0.0, 1.0, 2.0][i % 3], 0.65 + 0.35 * up, fposmod(i * 0.37, 1.0), 0.0])
 	return P85.many(buffer, P85.mesh("spray", "near"))
 
 
@@ -468,6 +470,7 @@ func _grow() -> void:
 	stage = Stage.GROWING
 	planting.enabled = false
 	_seed.hide()
+	_empty_hands()
 	if planting.in_use():
 		planting.leave()
 	_keep_off()
@@ -480,7 +483,8 @@ func _grow() -> void:
 	up.tween_callback(func() -> void:
 		_end_growth()
 		if not is_done():
-			finish())
+			finish()
+			get_tree().create_timer(1.4, false).timeout.connect(func() -> void: PurgatorioMark.release(player(), Finale.marks())))
 	var ground := FinaleGround.of(self)
 	var sun: Dictionary = ground.look.key_a
 	var glow := create_tween()
@@ -505,15 +509,15 @@ func _show_growth(done: float) -> void:
 	_bark.set_shader_parameter(&"grow", wood if wood < 1.3 else 9.0)
 	_steps.set_shader_parameter(&"grow", wood if wood < 1.3 else 9.0)
 	_leaves.set_shader_parameter(&"grow", wood * 0.98 if done < 1.0 else 9.0)
-	_blossom.set_shader_parameter(&"grow", 0.74 + (done - 0.70) * 1.5 if done > 0.6 else 0.0)
-	_blossom.set_shader_parameter(&"ends", 99.0 if done < 0.86 else lerpf(0.12, 0.05, (done - 0.86) / 0.12))
+	# Some of the blossom falls when the fruit sets, and most of it stays.
+	_blossom.set_shader_parameter(&"grow", maxf(wood * 0.98 if done < 0.6 else 0.735, 0.74 + (done - 0.70) * 1.5 if done > 0.6 else 0.0) if done < 1.0 else 9.0)
+	_blossom.set_shader_parameter(&"bare", 0.3 * smoothstep(0.86, 0.98, done))
 	_fruit.set_shader_parameter(&"grow", 0.90 + (done - 0.88) * 1.1 if done < 1.0 else 9.0)
-	_grown.get_node(^"Blossom").visible = done > 0.66 and done < 0.99
 	if done > 0.84 and done < 0.95 and not _petals.emitting and stage == Stage.GROWING:
 		_petals.emitting = true
 	# The stem's tip, and the leaves on it.
 	var tip := clampf((1.32 * wood - 0.05) / 0.52, 0.0, 1.0)
-	var size := (0.22 + 2.6 * smoothstep(0.0, 0.6, tip)) * smoothstep(0.004, 0.05, done) * smoothstep(0.52, 0.40, done)
+	var size := (0.55 + 1.75 * smoothstep(0.0, 0.7, tip)) * smoothstep(0.002, 0.035, done) * smoothstep(0.68, 0.52, done)
 	_shoot.visible = size > 0.01
 	_shoot.transform = Transform3D(Basis.from_scale(Vector3.ONE * maxf(size, 0.01)), Vector3(0.10 * sin(tip * 7.0), 0.05 + 11.0 * tip, 0.12 * sin(tip * 5.0 + 2.0)))
 	_earth.set_shader_parameter(&"heave", smoothstep(0.02, 0.5, done))

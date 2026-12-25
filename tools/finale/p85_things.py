@@ -271,7 +271,18 @@ def small_shapes():
     near = [p, n, np.stack([x + 0.5, 1 - y], -1).reshape(-1, 2), None, np.ones((9, 4)), f]
     q = np.array([[-0.5, 0, -0.05], [0.5, 0, -0.05], [0.5, 1, -0.16], [-0.5, 1, -0.16]])
     plain = [q, np.broadcast_to(unit([0, 0.1, 1]), q.shape).copy(), np.array([[0, 1], [1, 1], [1, 0], [0, 0.0]]), None, np.ones((4, 4)), np.array([[0, 1, 2], [0, 2, 3]])]
-    write("spray", {"near": near, "far": plain})
+    # Trees of the far mountain, one meter high: a pine, whose crown is a few clumps, and a cypress.
+    def clump(at, wide, tall, seed):
+        k = np.array([0.03, 0.9, 1.75, 2.6])
+        made = spun(np.stack([np.sin(k), np.cos(k)], 1), 5, lambda p, a: p * (1 + 0.34 * noise(p.reshape(-1, 3) + seed, 0.8, seed, 2)).reshape(p.shape[:2])[..., None])
+        made[0] = made[0] * [wide, tall, wide] + at
+        made[4][:, 0] = np.clip(0.62 + 0.38 * (made[0][:, 1] - at[1]) / tall, 0.3, 1)
+        return made
+    trunk = lambda high: tinted(spun([[0.030, -0.1], [0.022, high]], 4), 0)
+    k = np.array([0.0, 0.16, 0.5, 0.8, 1.0])
+    cypress = spun(np.stack([0.135 * np.sin(np.pi * np.clip(k * 0.93 + 0.07, 0, 1)) ** 0.75, k], 1), 5, lambda p, a: p * (1 + 0.20 * noise(p.reshape(-1, 3) * [5, 5, 5], 1.0, 9, 2)).reshape(p.shape[:2])[..., None] ** np.array([1, 0, 1]))
+    pine = merged(clump([0.06, 0.80, 0], 0.32, 0.19, 1), clump([-0.15, 0.64, 0.08], 0.29, 0.16, 2))
+    write("spray", {"near": near, "far": plain, "pine": pine, "cypress": cypress})
     write("grass", {"near": tuft(9, 3, 0.15, 0.055), "far": tuft(5, 1, 0.19, 0.08), "flower": bloom()})
     # A step: a burl flattened by growing under a foot.
     k = np.linspace(0, np.pi, 8)
@@ -295,6 +306,55 @@ def small_shapes():
     for c in range(3):
         np.add.at(n, f[:, c], cross)
     write("earth", {"earth": [p, unit(n), None, None, np.ones((len(p), 4)), f]})
+
+
+def sleeve():
+    """A linen sleeve on the player's forearm, which lies along +Z from the wrist, and hangs below it in folds."""
+    rows_, sides = 46, 40
+    t = np.linspace(0, 1, rows_)[:, None]
+    a = np.linspace(0, 2 * np.pi, sides + 1)[None]
+    z = 0.115 + 0.50 * t
+    under = np.clip(-np.sin(a), 0, 1) # 1 beneath the arm.
+    # The cloth is pushed back a little: rings of it lie over one another, slanting, and run together above.
+    slant = z + 0.030 * np.sin(a + 0.7) + 0.012 * np.sin(2 * a + 2.0)
+    ring_ = lambda at, wide: np.exp(-((slant - at) / wide) ** 2)
+    folds = np.zeros((rows_, sides + 1))
+    for at, wide, high, turn in ((0.150, 0.010, 0.0075, 0.4), (0.183, 0.012, 0.0100, 2.4), (0.222, 0.014, 0.0110, 4.4), (0.270, 0.016, 0.0120, 1.2), (0.330, 0.020, 0.0125, 3.3), (0.405, 0.024, 0.0130, 5.4), (0.50, 0.03, 0.014, 2.0)):
+        folds += high * ring_(at, wide) * (0.62 + 0.38 * np.sin(a * 1.0 + turn)) + 0.35 * high * ring_(at + wide * 1.5, wide * 0.6) * np.clip(np.sin(a * 2 + turn), 0, 1)
+    long_ = 0.0035 * np.sin(a * 7 + 6 * t) * t + 0.0025 * np.sin(a * 11 - 9 * t + 1)
+    wide = 0.061 + 0.014 * t + 0.006 * np.exp(-t / 0.05) + folds * 1.55 + long_
+    hem = 0.004 * np.exp(-((z - 0.121) / 0.004) ** 2)
+    wide = wide + hem
+    x = np.cos(a) * wide * 0.94
+    y = np.sin(a) * wide - under ** 1.4 * (0.016 + 0.040 * np.exp(-((t - 0.16) / 0.20) ** 2) + 0.03 * t)
+    y = y + 0.013 + 0.012 * np.clip(t / 0.14, 0, 1) - 0.11 * t ** 2
+    x = x - 0.010
+    # The first rows turn in, so that the opening has a thickness.
+    p = np.stack([x, y, np.broadcast_to(z, x.shape)], -1)
+    lip = p[:1] * [0.95, 0.95, 1] + [0, 0, 0.005]
+    deep = p[:1] * [0.93, 0.93, 1] + [0, 0, 0.05]
+    p = np.concatenate([deep, lip, p])
+    n_ = len(p)
+    grid = np.arange(n_ * (sides + 1)).reshape(n_, -1)
+    f = np.concatenate([np.stack([grid[:-1, :-1], grid[1:, :-1], grid[1:, 1:]], -1).reshape(-1, 3), np.stack([grid[:-1, :-1], grid[1:, 1:], grid[:-1, 1:]], -1).reshape(-1, 3)])
+    q = p.reshape(-1, 3)
+    cross = np.cross(q[f[:, 1]] - q[f[:, 0]], q[f[:, 2]] - q[f[:, 0]])
+    n = np.zeros_like(q)
+    for i in range(3):
+        np.add.at(n, f[:, i], cross)
+    n = n.reshape(p.shape)
+    n[:, 0] = n[:, -1] = n[:, 0] + n[:, -1]
+    n = unit(n)
+    if (n[20] * np.stack([np.cos(a[0]), np.sin(a[0]), 0 * a[0]], -1)).sum() < 0:
+        n, f = -n, f[:, ::-1]
+    f = f if (np.cross(q[f[:, 1]] - q[f[:, 0]], q[f[:, 2]] - q[f[:, 0]]) * n.reshape(-1, 3)[f[:, 0]]).sum() > 0 else f[:, ::-1]
+    # Darker between the folds and beneath.
+    from scipy.ndimage import gaussian_filter
+    shade = np.clip(0.95 + 75 * (wide - gaussian_filter(wide, (3, 4), mode=("nearest", "wrap"))), 0.28, 1) * (1 - 0.35 * under)
+    c = np.ones((n_, sides + 1, 4))
+    c[2:, :, 0] = shade
+    c[:2, :, 0] = [[0.12], [0.6]]
+    write("sleeve", {"sleeve": [q, n.reshape(-1, 3), None, None, c.reshape(-1, 4), f]})
 
 
 def small_beasts():
@@ -435,7 +495,7 @@ THINGS = {
     "bench": lambda: carved("bench", bench, (-1.02, -0.1, -0.34), (1.02, 0.52, 0.34), 0.013, 6000, solid=300),
     "hollow": lambda: carved("hollow", hollow, (-1.0, -0.35, -1.0), (1.0, 2.2, 1.0), 0.018, 20000, comb_paint, solid=1500),
     "shell": lambda: carved("shell", shell, (-0.2, -0.08, -0.12), (0.2, 0.08, 0.14), 0.0035, 3500, solid=50),
-    "small": small_shapes, "beasts": small_beasts, "waters": waters,
+    "small": small_shapes, "sleeve": sleeve, "beasts": small_beasts, "waters": waters,
 }
 
 if __name__ == "__main__":

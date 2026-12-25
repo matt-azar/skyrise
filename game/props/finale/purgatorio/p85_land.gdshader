@@ -21,6 +21,9 @@ uniform sampler2D marble : source_color, repeat_enable, filter_linear_mipmap_ani
 uniform float paving = 0.0; // Slabs trodden flat, which are in rock_color, rather than cliff.
 uniform float distant = 0.0; // The far mountain: wide shapes only, and no picture of the sun.
 
+uniform vec3 low : source_color = vec3(0.9, 0.7, 0.5); // The air at the horizon, as in purgatorio_sky.gdshaderinc,
+uniform vec3 band : source_color = vec3(1.0, 0.6, 0.3); // and what the sun adds to it on its side.
+uniform float band_bright = 0.5;
 uniform vec3 hollow = vec3(0.0); // A round hole: x, z and radius. The open earth lies in it.
 
 varying vec3 place;
@@ -90,9 +93,10 @@ void fragment() {
 	AO = open;
 	AO_LIGHT_AFFECT = 0.5;
 	vec3 lit = color * light + finale_key_a_color.rgb * glint;
-	if (distant > 0.5) { // Air lies before the far mountain, gold where the sun stands in it.
-		float far = distance(place, CAMERA_POSITION_WORLD);
-		lit = mix(lit, finale_sky.rgb * 0.55 + finale_key_a_color.rgb * 0.09, 0.62 * (1.0 - exp(-far / 90.0)));
-	}
+	// Air lies before whatever is far off, gold where the sun stands in it.
+	float far = distance(place, CAMERA_POSITION_WORLD);
+	float toward = dot(normalize(-view.xz + vec2(0.0001)), normalize(sun_way.xz)) * 0.5 + 0.5;
+	vec3 air = low + band * band_bright * (0.12 + 0.88 * toward * toward * toward);
+	lit = mix(lit, air * 0.86, 0.72 * (1.0 - exp(-max(far - 22.0, 0.0) / 170.0)));
 	EMISSION = lit;
 }

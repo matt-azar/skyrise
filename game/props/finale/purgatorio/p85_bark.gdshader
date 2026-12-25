@@ -25,7 +25,7 @@ void vertex() {
 	float size = smoothstep(0.0, 0.30, grow * 1.32 - UV2.x);
 	unborn = grow < 8.0 && size < 0.002 ? 1.0 : 0.0;
 	if (grow < 8.0) { // Slender at first.
-		size *= mix(0.2, 1.0, smoothstep(0.10, 0.62, grow));
+		size *= UV2.y > 0.03 ? mix(0.13, 1.0, smoothstep(0.16, 0.85, grow)) : 1.0;
 	}
 	VERTEX -= NORMAL * UV2.y * (1.0 - size) * step(grow, 8.0);
 	fresh = grow > 8.0 ? 0.0 : 1.0 - size;
