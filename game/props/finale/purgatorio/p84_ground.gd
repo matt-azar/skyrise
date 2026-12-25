@@ -8,6 +8,8 @@ static var _made: P84Ground
 var people: Array = []
 var cypresses: Array = []
 var growing: Dictionary = {}
+var picture: Image ## The heights, for a shader.
+var corner := Vector4.ZERO ## Where the picture lies: its corner, and how wide and deep it is.
 
 var _west := 0.0
 var _north := 0.0
@@ -34,6 +36,12 @@ func _init() -> void:
 	people = data.people
 	cypresses = data.cypresses
 	growing = data.growing
+	var high := PackedFloat32Array()
+	high.resize(_wide * _deep)
+	for i: int in high.size():
+		high[i] = _at(i)
+	picture = Image.create_from_data(_wide, _deep, false, Image.FORMAT_RF, high.to_byte_array())
+	corner = Vector4(_west - _step / 2.0, _north - _step / 2.0, _wide * _step, _deep * _step)
 
 
 func height(x: float, z: float) -> float:

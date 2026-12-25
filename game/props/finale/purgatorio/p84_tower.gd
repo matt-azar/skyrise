@@ -130,8 +130,17 @@ func show_name(one: Lit, eye: Vector3) -> void:
 	fade.parallel().tween_property(_name, "outline_modulate:a", 0.8, 0.7)
 
 
+## The rows, and below them how warm they make the dust at each, from four rows before the first to three after the last.
 func _image() -> Image:
-	return Image.create_from_data(128, 1, false, Image.FORMAT_RGBAF, _rows.to_byte_array())
+	var both := _rows.duplicate()
+	both.resize(128 * 4 * 2)
+	for row: int in range(-4, ROWS + 4):
+		var warm := 0.0
+		for i: int in range(maxi(-3, -row), mini(3, ROWS - 1 - row) + 1):
+			var bright := _rows[(row + i) * 4]
+			warm += bright * bright * (1.0 - _rows[(row + i) * 4 + 3]) * exp(-i * i * 0.16)
+		both[(128 + row + 4) * 4] = warm
+	return Image.create_from_data(128, 2, false, Image.FORMAT_RGBAF, both.to_byte_array())
 
 
 func _light_floors(ids: Array[String], given: String) -> void:

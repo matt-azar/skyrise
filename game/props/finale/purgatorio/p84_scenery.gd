@@ -19,6 +19,8 @@ const PANEL_Z := -11.62
 const TOUCHES := {"relief_midas": Vector3(-0.35, 1.62, 0.2), "relief_crassus": Vector3(0.12, 1.42, 0.2)} ## Where gold begins: at his apple, and at his mouth.
 const SPREAD := 2.3
 const CHUNK := 14.0
+const SHEET_PARTS := 20
+const ON_LOW := 0.25 ## How soon the land, the reliefs and the people are drawn with fewer points on Low. 1 is as on High.
 
 var embers := 1.0:
 	set(to):
@@ -35,6 +37,7 @@ var gate_light: OmniLight3D
 
 var _materials: Array[ShaderMaterial] = []
 var _meshes: Dictionary[String, Mesh] = {}
+var _reliefs: Array[MeshInstance3D] = []
 var _golds: Dictionary[String, Tween] = {}
 
 
@@ -52,6 +55,10 @@ func _ready() -> void:
 	for land: String in ["p84", "p84_dust", "p84_near", "p84_far"]:
 		keep(FinaleGround.of(self).material_of(land))
 	FinaleGround.of(self).material_of("p84_dust").set_shader_parameter(&"drawn", 1.0)
+	var stones := FinaleGround.of(self).material_of("p84_near")
+	stones.set_shader_parameter(&"heights", ImageTexture.create_from_image(P84Ground.of().picture))
+	stones.set_shader_parameter(&"heights_at", P84Ground.of().corner)
+	stones.set_shader_parameter(&"settles", 1.0)
 	var scene := (load(THINGS) as PackedScene).instantiate()
 	for node: Node in scene.get_children():
 		_meshes[String(node.name)] = (node as MeshInstance3D).mesh
@@ -59,6 +66,8 @@ func _ready() -> void:
 	FloorManager.when_complete(_shade_gates)
 	FloorManager.when_complete(_light_sea)
 	_hang_reliefs()
+	_simplify()
+	Settings.graphics_changed.connect(_simplify)
 	_lay_steps("steps_down", Vector3(-5.6, 0, -8.35), true, 13.0, 6.5, 2.9)
 	_lay_steps("steps_up", Vector3(20.4, 0, -6.6), false, 8.6, 4.7, 4.1)
 	_stand_lamps()
@@ -71,6 +80,20 @@ func _ready() -> void:
 	var wind := loop("loop_p84_dust", Vector3(4, 2, 4), -9.0, 200.0)
 	wind.unit_size = 30.0
 	wind.play()
+
+
+## On Low the land and the reliefs are drawn with fewer points.
+func _simplify() -> void:
+	var bias := ON_LOW if is_low() else 1.0
+	for piece: Node in FinaleGround.of(self).find_children("*", "MeshInstance3D", true, false):
+		if (piece as MeshInstance3D).material_override in _materials:
+			(piece as MeshInstance3D).lod_bias = bias
+	for relief: MeshInstance3D in _reliefs:
+		relief.lod_bias = bias
+
+
+static func is_low() -> bool:
+	return float(Settings.in_use().finale_detail) < 0.25
 
 
 ## The boat's light far below, and its road on the water.
@@ -190,6 +213,7 @@ func _hang_reliefs() -> void:
 		var marble := paint("figure", {"color": MARBLE, "dusty": 0.45, "roughness": 0.55, "seen": Vector2(1.0, 0.75), "rim": 0.2})
 		var panel := put(id, marble, Vector3(PANELS[id], 0.42, PANEL_Z))
 		panel.name = id
+		_reliefs.append(panel)
 		if not TOUCHES.has(id):
 			continue
 		var from: Vector3 = TOUCHES[id]
@@ -306,12 +330,35 @@ func _crowd(mesh: Mesh, entries: Array, material: Material) -> MultiMeshInstance
 func _blow() -> void:
 	var dust := paint("drift", {"thick": 0.34})
 	for i: int in 13:
-		var quad := QuadMesh.new()
-		quad.size = Vector2(17.0, 1.1 + 0.4 * (i % 3))
+		var size := Vector2(17.0, 1.1 + 0.4 * (i % 3))
 		var sheet := MeshInstance3D.new()
-		sheet.mesh = quad
 		sheet.material_override = dust
 		sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		sheet.position = Vector3(-10.0 + (i * 7) % 13 * 3.1, quad.size.y * 0.5 - 0.1, -8.5 + i * 1.6)
+		sheet.position = Vector3(-10.0 + (i * 7) % 13 * 3.1, size.y * 0.5 - 0.1, -8.5 + i * 1.6)
 		sheet.rotation.y = 0.62 + 0.12 * sin(i * 2.0)
+		sheet.mesh = _sheet(size, sheet.transform)
 		add_child(sheet)
+
+
+## A sheet whose foot follows the ground, so that it fades before it meets it.
+func _sheet(size: Vector2, stands: Transform3D) -> ArrayMesh:
+	var points := PackedVector3Array()
+	var places := PackedVector2Array()
+	var corners := PackedInt32Array()
+	for i: int in SHEET_PARTS + 1:
+		var u := float(i) / SHEET_PARTS
+		var top := Vector3((u - 0.5) * size.x, size.y / 2.0, 0.0)
+		var foot := stands * top
+		foot.y = minf(P84Ground.of().height(foot.x, foot.z), foot.y - 0.3)
+		points.append_array([top, stands.affine_inverse() * foot])
+		places.append_array([Vector2(u, 0.0), Vector2(u, 1.0)])
+		if i < SHEET_PARTS:
+			corners.append_array([i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_TEX_UV] = places
+	arrays[Mesh.ARRAY_INDEX] = corners
+	var made := ArrayMesh.new()
+	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return made

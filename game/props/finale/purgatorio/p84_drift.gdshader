@@ -14,7 +14,7 @@ void fragment() {
 	vec2 along = vec2(dot(at.xz, vec2(0.81, -0.58)), dot(at.xz, vec2(0.58, 0.81)));
 	float veil = p84_clouds(vec2(along.x * 0.22 - TIME * 0.32, along.y * 0.9 + UV.y * 1.6)) * 0.6 + p84_clouds(vec2(along.x * 0.75 - TIME * 0.75, along.y * 2.0 + UV.y * 4.0)) * 0.4;
 	veil = smoothstep(0.42, 0.85, veil);
-	float edges = smoothstep(0.0, 0.25, UV.x) * smoothstep(1.0, 0.75, UV.x) * pow(clamp(UV.y, 0.0, 1.0), 1.5) * smoothstep(1.0, 0.86, UV.y);
+	float edges = smoothstep(0.0, 0.25, UV.x) * smoothstep(1.0, 0.75, UV.x) * pow(clamp(UV.y, 0.0, 1.0), 1.5) * smoothstep(1.0, 0.6, UV.y); // It is gone before it meets the ground, where its foot would show as a straight line.
 	float near = smoothstep(1.2, 4.5, distance(CAMERA_POSITION_WORLD, at));
 	vec3 view = normalize(at - CAMERA_POSITION_WORLD);
 	vec3 a = finale_key_a_color.rgb * (0.16 + 0.5 * pow(max(dot(view, normalize(finale_key_a.xyz)), 0.0), 4.0));
