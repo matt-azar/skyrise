@@ -38,7 +38,7 @@ void fragment() {
 	n = normalize(n + (fine - 0.5) * 0.10 + dFdx(cloud) * 0.0 + COLOR.b * sharp * vec3(0.0, (barb - 0.5) * 0.35, 0.0));
 	float green = smoothstep(0.35, 0.75, COLOR.a * 0.9 + (fine - 0.5) * 0.7 + (1.0 - COLOR.r) * 0.35 - 0.12);
 	float golden = max(COLOR.g, quill * COLOR.b);
-	vec3 metal = mix(copper, gold, golden) * mix(0.86, 1.1, cloud);
+	vec3 metal = mix(copper, gold, golden) * mix(0.70, 1.12, smoothstep(0.35, 0.65, cloud * 0.6 + fine * 0.4));
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 mirrored = surroundings(reflect(-view, n));
 	vec3 light = finale_light(at, n, COLOR.r, vec2(1.0), 0.25);

@@ -2,7 +2,7 @@ shader_type sky;
 // The sky over the rose: lapis laid on with a brush, stars of gold leaf, and the morning star
 // with circles round it, as Giovanni di Paolo drew the heavens.
 
-uniform vec3 star_at = vec3(0.0, 0.609, -0.793); // The heart of the figure in the air, seen from the instrument.
+uniform vec3 star_at = vec3(0.0, 0.634, -0.773); // The heart of the figure in the air, seen from the instrument.
 uniform float bright = 1.0;
 
 float luck(vec2 p) {
@@ -25,15 +25,15 @@ float painted(vec2 p, float size, float points, float lean) {
 	return smoothstep(arm + 0.04, arm - 0.16, r);
 }
 
-vec3 stars(vec2 q, float cells, float least) {
+vec4 stars(vec2 q, float cells, float least) {
 	vec2 cell = floor(q * cells);
 	float chance = luck(cell);
-	if (chance < least) return vec3(0.0);
+	if (chance < least) return vec4(0.0);
 	vec2 off = vec2(luck(cell + 3.1), luck(cell + 7.7)) - 0.5;
 	vec2 p = fract(q * cells) - 0.5 - off * 0.5;
 	float size = mix(0.08, 0.27, pow(luck(cell + 11.0), 2.0));
 	float one = painted(p, size, chance > 0.86 ? 8.0 : 6.0, off.x);
-	return mix(vec3(1.0, 0.48, 0.13), vec3(1.0, 0.72, 0.36), luck(cell + 5.0)) * one * mix(0.55, 1.2, luck(cell + 2.0));
+	return vec4(mix(vec3(0.95, 0.40, 0.075), vec3(0.98, 0.60, 0.22), luck(cell + 5.0)) * mix(0.5, 0.95, luck(cell + 2.0)), one);
 }
 
 void sky() {
@@ -64,8 +64,11 @@ void sky() {
 		vec2 p = vec2((fract(turn) - 0.5) / count * 6.2831853 * sin(size), apart - size);
 		hoops += painted(p, 0.0125, 8.0, 0.0) * 1.3;
 	}
-	color += vec3(1.0, 0.52, 0.16) * 0.8 * hoops * smoothstep(0.02, 0.2, up);
-	color += stars(q, 13.0, 0.45) + stars(q * 1.0 + 4.3, 29.0, 0.6) * 0.6;
+	color = mix(color, vec3(0.95, 0.42, 0.085) * 0.75, clamp(hoops, 0.0, 1.0) * smoothstep(0.02, 0.2, up)); // Laid over the blue, as leaf is.
+	vec4 large = stars(q, 13.0, 0.45);
+	vec4 small = stars(q + 4.3, 29.0, 0.6);
+	color = mix(color, small.rgb * 0.8, small.a);
+	color = mix(color, large.rgb, large.a);
 
 	// The star: a disc, eight long rays and sixteen short, and a glow the color of dawn.
 	float turn = a + 0.03 * sin(TIME * 0.2);

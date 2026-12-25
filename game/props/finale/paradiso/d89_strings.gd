@@ -86,6 +86,8 @@ func _build() -> void:
 		for note: int in before:
 			_put(note)
 		_hall.open(0.0)
+		if played.size() == NOTES: # Whoever left while the rose sang hears it now.
+			_complete()
 
 
 func _show_done() -> void:
@@ -125,6 +127,8 @@ func pluck(string: int) -> void:
 		_dance.calm(NOTES + 2 + ring % 4, 1.6))
 	tween.tween_interval(0.75)
 	tween.tween_callback(_dance.gather.bind(ring, pitch_of(string), 1 + string % 4))
+	tween.tween_interval(D89Dance.COMING * 0.8)
+	tween.tween_callback(_hall.dye.bind(ring, HUES[string]))
 	if played.size() == NOTES:
 		_complete()
 
@@ -140,6 +144,7 @@ func _put(string: int) -> void:
 	_dance.color[ring] = D89Dance.linear(HUES[string], 1.0)
 	_dance.gather(ring, pitch_of(string), 1 + string % 4, true)
 	_dance.draw_circles(true)
+	_hall.dye(ring, HUES[string], true)
 
 
 ## When the rose is whole, a note stirs every petal of its color, and the rings that still turn.

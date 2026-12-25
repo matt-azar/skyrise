@@ -13,9 +13,9 @@ func _ready() -> void:
 	var hall := D89Hall.of(self)
 	part(D89Hall.mesh("d89_things", "plinth"), Vector3.ZERO).material_override = hall.metal()
 	_paint = hall.metal(Color("#e8845c"))
-	_shell = part(D89Hall.mesh("d89_things", "conch"), Vector3(0.02, 1.24, 0))
+	_shell = part(D89Hall.mesh("d89_things", "conch"), Vector3(0.0, 1.27, 0))
 	_shell.scale = Vector3.ONE * 1.15
-	_shell.rotation = Vector3(0.0, -0.5, 0.12)
+	_shell.rotation = Vector3(0.0, 0.25, 0.5)
 	_shell.material_override = _paint
 	var solid := CollisionShape3D.new()
 	var shape := BoxShape3D.new()

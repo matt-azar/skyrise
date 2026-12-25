@@ -31,14 +31,14 @@ void fragment() {
 	float s = UV.y;
 	float along = UV.x;
 	float ribs = line((fract(along * 24.0) - 0.5) / 24.0 * (0.2 + s) * 9.0, 0.016) * smoothstep(0.30, 0.45, s) * step(s, 0.80);
-	float gold = max(max(line(s - 0.86, 0.012), line(s - 0.80, 0.005)), max(line(s - 0.42, 0.012), ribs * 0.75));
+	float gold = max(max(line(s - 0.86, 0.012), line(s - 0.80, 0.005)), max(line(s - 0.42, 0.012), ribs * 0.4));
 	vec2 bead = vec2((fract(along * 40.0) - 0.5) / 40.0 * 14.0, (s - 0.92) * 1.6);
 	gold = max(gold, smoothstep(0.075, 0.05, length(bead)));
 	vec3 deep = tone.rgb * tone.rgb;
-	vec3 color = mix(tone.rgb * 0.95, deep * 0.55, smoothstep(0.1, 0.95, s));
+	vec3 color = mix(tone.rgb * 0.72, deep * 0.40, smoothstep(0.1, 0.95, s));
 	color *= 0.92 + 0.12 * sin(along * TURN * 6.0 + s * 9.0);
 	color = mix(color, vec3(1.0, 0.70, 0.40) * 1.1, step(s, 0.42) * 0.30 * (1.0 - s));
-	color = mix(color, vec3(1.0, 0.58, 0.20) * 1.2, gold);
+	color = mix(color, vec3(1.0, 0.50, 0.13) * 0.95, gold);
 	ALBEDO = color * (1.0 + beat * 1.2 + rose_beat * 0.35);
 	ALPHA = tone.a * mix(0.93, 1.0, gold);
 }

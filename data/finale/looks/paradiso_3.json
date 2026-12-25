@@ -17,6 +17,7 @@
 	"air": "#16244d",
 	"sky": "res://game/props/finale/paradiso/d89_sky.gdshader",
 	"glow": 0.5,
+	"exposure": 0.94,
 	"key_a": {
 		"at": [
 			0,

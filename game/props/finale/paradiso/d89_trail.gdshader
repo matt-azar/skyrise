@@ -31,8 +31,8 @@ void vertex() {
 	if (tails > 0.5) {
 		tone.a *= (1.0 - t) * (1.0 - t) * 0.55 * (1.0 - smoothstep(0.0, 0.3, set_)) + 0.0;
 	} else {
-		tone.rgb = mix(vec3(1.0, 0.66, 0.30), mix(tone.rgb, vec3(1.0, 0.72, 0.34), 0.55), set_);
-		tone.a = mix(0.30 + 0.7 * ring_state[ring].z, 1.25, set_);
+		tone.rgb = mix(vec3(1.0, 0.66, 0.30), mix(tone.rgb, vec3(1.0, 0.50, 0.15), 0.6), set_);
+		tone.a = mix(0.30 + 0.7 * ring_state[ring].z, 0.8, set_);
 	}
 	tone.a *= half_wide / drawn * 0.5 + 0.5;
 	VERTEX = at + aside * side * drawn;

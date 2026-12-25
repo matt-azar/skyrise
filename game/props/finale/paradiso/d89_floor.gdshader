@@ -5,8 +5,8 @@ render_mode ambient_light_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "res://game/props/finale/paradiso/d89_air.gdshaderinc"
 
-uniform vec3 stone : source_color = vec3(0.80, 0.58, 0.50);
-uniform vec3 stone_two : source_color = vec3(0.66, 0.38, 0.38);
+uniform vec3 stone : source_color = vec3(0.88, 0.74, 0.66);
+uniform vec3 stone_two : source_color = vec3(0.72, 0.47, 0.46);
 uniform vec3 porphyry : source_color = vec3(0.42, 0.05, 0.12);
 uniform vec3 lapis : source_color = vec3(0.045, 0.10, 0.42);
 uniform vec3 malachite : source_color = vec3(0.09, 0.36, 0.33);
@@ -14,7 +14,7 @@ uniform vec3 copper : source_color = vec3(0.80, 0.33, 0.17);
 uniform vec3 leaf : source_color = vec3(1.0, 0.72, 0.34);
 uniform vec3 patina : source_color = vec3(0.26, 0.60, 0.53);
 uniform vec4 glass[12]; // The figure in the air: each petal's color, and how much of it is there.
-uniform vec3 glass_at = vec3(0.0, 16.5, -19.0);
+uniform vec3 glass_at = vec3(0.0, 17.5, -19.0);
 
 varying vec3 at;
 varying vec3 facing;
@@ -179,6 +179,7 @@ void fragment() {
 	vec3 bent = normalize(n + vec3(fine.r - 0.5, 0.0, wide.g - 0.5) * 0.035);
 	vec3 light = finale_light(at, bent, COLOR.r, vec2(COLOR.r), 0.3);
 	light *= mix(vec3(0.42, 0.26, 0.72), vec3(1.0), smoothstep(0.2, 0.9, COLOR.r));
+	light *= mix(1.12, 0.72, smoothstep(8.0, 25.0, r)); // It is brightest under the turning lights.
 	light *= mix(vec3(1.0), vec3(0.16, 0.24, 0.80), shade);
 
 	vec3 back = reflect(-view, bent);
@@ -187,7 +188,7 @@ void fragment() {
 	// The figure in the air is seen in the floor.
 	if (back.z < -0.02) {
 		vec2 q = (at + back * ((glass_at.z - at.z) / back.z)).xy - glass_at.xy;
-		q /= 1.28;
+		q /= 1.12;
 		float far = length(q);
 		float slot = mod(atan(q.x, q.y) / TURN * 12.0 + 0.5, 12.0);
 		vec4 pane = glass[int(slot)];

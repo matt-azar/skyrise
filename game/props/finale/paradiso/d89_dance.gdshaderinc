@@ -11,7 +11,7 @@ uniform vec4 ring_state[18]; // How far it has turned, how much of it is in the 
 uniform vec4 ring_color[18]; // And how bright.
 uniform vec4 ring_goal[18]; // In the rose: 0 a petal or 1 a circle, the petal's number or the radius, the pitch 0 to 1, leaves.
 uniform vec4 ring_answer[18]; // Tightens, lifts, blooms, spins: how much of each while it answers.
-uniform vec3 rose_at = vec3(0.0, 16.5, -19.0);
+uniform vec3 rose_at = vec3(0.0, 17.5, -19.0);
 uniform float rose_beat = 0.0;
 
 vec3 turned(vec4 q, vec3 p) {
@@ -20,7 +20,7 @@ vec3 turned(vec4 q, vec3 p) {
 
 // A place in the plane of the rose, which leans a little toward the instrument.
 vec3 in_rose(vec2 p) {
-	p *= 1.28;
+	p *= 1.12;
 	return rose_at + vec3(p.x, p.y * 0.985, p.y * 0.17);
 }
 
@@ -29,8 +29,8 @@ vec2 petal_edge(float number, float pitch, float leaves, float along) {
 	float low = 2.35;
 	float high = 7.1 + pitch * 1.75;
 	float y = 0.5 - 0.5 * cos(along * TURN);
-	float x = sin(along * TURN) * mix(1.42, 1.10, pitch) * (0.42 + 0.75 * y);
-	x *= 1.0 + 0.10 * cos(y * leaves * TURN);
+	float x = sin(along * TURN) * mix(1.60, 1.28, pitch) * (0.36 + 0.84 * y);
+	x *= 1.0 + 0.055 * cos(y * leaves * TURN);
 	y = mix(low, high, y);
 	float a = number / 12.0 * TURN;
 	return vec2(x * cos(a) + y * sin(a), y * cos(a) - x * sin(a));

@@ -28,7 +28,7 @@ void vertex() {
 	if (hue.w >= 0.0) swing = exp(-hue.w * 1.7) * 0.055 * (sin(along * 3.14159) * sin(TIME * 91.0) + 0.5 * sin(along * 6.28318) * sin(TIME * 143.0) + 0.35 * sin(along * 9.42478) * sin(TIME * 207.0));
 	if (along > 1.0) swing = 0.0;
 	float thick = along > 1.0 ? 0.05 : mix(0.010, 0.0045, UV2.x / 12.0) * 3.0;
-	thick = max(thick, far * 0.0016);
+	thick = max(thick, far * 0.0026);
 	at += aside * (swing + (UV.x * 2.0 - 1.0) * thick);
 	VERTEX = at;
 	POSITION = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(at, 1.0));
@@ -37,7 +37,7 @@ void vertex() {
 void fragment() {
 	float across = abs(UV.x * 2.0 - 1.0);
 	float body = smoothstep(0.42, 0.24, across) * step(along, 1.0);
-	vec3 color = vec3(1.0, 0.76, 0.42) * (0.75 + 0.35 * pick) * body;
+	vec3 color = mix(vec3(1.0, 0.62, 0.26), hue.rgb, 0.45) * (0.70 + 0.45 * pick) * body; // Gilded, each with a little of its own color.
 	float halo = smoothstep(1.0, 0.0, across);
 	float glow = 0.0;
 	if (hue.w >= 0.0) {

@@ -30,7 +30,7 @@ void fragment() {
 	float off = slot - floor(slot + 0.5);
 	vec3 mine = panes[int(number)].rgb;
 	vec3 next = panes[int(mod(number + (off > 0.0 ? 1.0 : 11.0), 12.0))].rgb;
-	vec3 gold = vec3(1.0, 0.56, 0.19);
+	vec3 gold = vec3(1.0, 0.46, 0.11);
 
 	// The lapis, with stars between the petals.
 	vec3 color = mix(vec3(0.018, 0.05, 0.30), vec3(0.008, 0.02, 0.13), smoothstep(2.0, 9.4, r));
@@ -48,23 +48,23 @@ void fragment() {
 	vec2 inner_at = vec2(sin(between) * r, cos(between) * r - 5.9);
 	float tiny = length(inner_at);
 	lines = max(lines, line(tiny - 0.20, 0.02) * whole);
-	color = mix(color, both * 0.9, smoothstep(0.60, 0.56, small) + smoothstep(0.19, 0.16, tiny));
+	color = mix(color, both * 0.6, smoothstep(0.60, 0.56, small) + smoothstep(0.19, 0.16, tiny));
 	float star_a = atan(q.x, q.y);
 	lines = max(lines, smoothstep(0.03, 0.0, small / 0.42 - mix(0.3, 1.0, pow(abs(cos(star_a * 4.0)), 5.0))) * whole);
 	// The heart: twelve small petals of the same colors, turned in between.
 	float leaf = 0.75 + 1.15 * pow(abs(cos((slot - 0.0) * 3.14159)), 0.7);
 	float heart = smoothstep(leaf + 0.02, leaf - 0.02, r);
-	color = mix(color, mine * mix(1.35, 0.7, r / 1.9), heart);
+	color = mix(color, mine * mix(1.0, 0.5, r / 1.9), heart);
 	lines = max(lines, max(line(r - leaf, 0.028), max(line(r - 0.72, 0.03), line(r - 0.60, 0.012))) * whole);
 	color = mix(color, vec3(1.0, 0.86, 0.68) * 1.7, smoothstep(0.60, 0.30, r));
 	// Rays beyond it, long and short by turns.
 	float beam = fract(a / TURN * 48.0 + 0.5) - 0.5;
 	float kind = mod(floor(a / TURN * 48.0 + 0.5) + 48.0, 4.0);
-	float long_ = kind < 0.5 ? 14.6 : kind == 2.0 ? 12.6 : 11.2;
+	float long_ = kind < 0.5 ? 12.0 : kind == 2.0 ? 11.4 : 10.9;
 	float k = clamp((r - 9.95) / (long_ - 9.95), 0.0, 1.0);
 	float ray = line(beam / 48.0 * TURN * r + (mod(kind, 2.0) > 0.5 ? 0.07 * sin(r * 5.0) * (1.0 - k) : 0.0), 0.055 * (1.0 - k)) * step(9.95, r) * step(k, 0.999);
 	float shown = max(lines * max(drawn * 0.55, whole), ray * whole * (0.75 + 0.25 * beat));
-	color = mix(color, gold * (1.2 + beat * 0.6), shown);
+	color = mix(color, gold * (0.85 + beat * 0.6), shown);
 	color += gold * exp(-pow((r - 9.8) * 0.5, 2.0)) * whole * 0.10 * step(9.8, r);
 	ALBEDO = color * (1.0 + beat * 0.3);
 	ALPHA = clamp(max(cover, shown), 0.0, 1.0) * smoothstep(size, size - 0.5, r);

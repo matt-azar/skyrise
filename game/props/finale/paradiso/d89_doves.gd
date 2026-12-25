@@ -4,6 +4,7 @@ extends Prop
 ## comes near. One that is touched flies once round and comes back to its twig.
 
 const PERCHES: Array[Vector3] = [Vector3(0.485, 1.202, 0.15), Vector3(0.153, 1.434, 0.674), Vector3(-0.285, 1.668, 0.266), Vector3(-0.726, 1.327, -0.224), Vector3(-0.102, 1.55, -0.451), Vector3(0.58, 1.21, -0.538)] ## As tools/finale/land/d89.py prints them.
+const SPREAD := Vector3(1.4, 1.05, 1.4)
 const NEAR := 11.0
 
 var birds: Array[Node3D] = []
@@ -15,13 +16,16 @@ var _wait: Array[float] = []
 
 func _ready() -> void:
 	var hall := D89Hall.of(self)
-	part(D89Hall.mesh("d89_things", "branch"), Vector3.ZERO).material_override = hall.metal()
+	var tree := part(D89Hall.mesh("d89_things", "branch"), Vector3.ZERO)
+	tree.material_override = hall.metal()
+	tree.scale = SPREAD
 	var body := D89Hall.mesh("d89_dove", "part_0_0")
 	var wing := D89Hall.mesh("d89_things", "wing")
-	var paints: Array[ShaderMaterial] = [hall.metal(Color("#f0b48c")), hall.metal(Color("#e79a6a")), hall.metal(Color("#f6cfae"))]
+	var paints: Array[ShaderMaterial] = [hall.metal(Color("#fff1e4")), hall.metal(Color("#ffdccb")), hall.metal(Color("#fbe6da"))]
 	for i: int in PERCHES.size():
-		var bird := pivot(PERCHES[i] + Vector3.UP * 0.012)
+		var bird := pivot(PERCHES[i] * SPREAD + Vector3.UP * 0.02)
 		bird.rotation.y = i * 2.1
+		bird.scale = Vector3.ONE * 1.2
 		part(body, Vector3.ZERO, bird).material_override = paints[i % 3]
 		var pair: Array[Node3D] = []
 		for side: float in [1.0, -1.0]:
@@ -69,8 +73,8 @@ func _fold(i: int, much: float, lift := 0.0) -> void:
 	for k: int in 2:
 		var side := 1.0 if k == 0 else -1.0
 		var wing := _wings[i][k] as Node3D
-		wing.rotation = Vector3(0.10 * much, side * 1.05 * much, side * (lift - 1.05 * much))
-		wing.scale = Vector3.ONE * lerpf(1.25, 0.95, much)
+		wing.rotation = Vector3(0.12 * much, 0.0, side * (lift - 1.25 * much)) # Folded, it lies along the flank.
+		wing.scale = Vector3(lerpf(1.25, 0.42, much), 1.0, lerpf(1.25, 0.85, much))
 
 
 func _fly(i: int) -> void:

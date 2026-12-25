@@ -10,6 +10,7 @@ uniform float ornament = 1.0; // The size of what is engraved.
 uniform float lap = 0.73; // Where the next petal's edge lies over this one.
 uniform float bloom = 0.0; // The whole rose opens by this.
 uniform float swing = 2.4; // How far its tip then goes out, in meters.
+uniform vec4 own[12]; // Each petal takes the color of one note, in their order, and by how much.
 uniform float inner = 1.0; // Light from inside the stone.
 uniform float wide = 8.0; // Half its width, in meters.
 uniform float tall = 7.0;
@@ -22,6 +23,7 @@ uniform vec3 leaf : source_color = vec3(1.0, 0.70, 0.30);
 varying vec3 at;
 varying vec3 facing;
 varying float chance;
+varying vec4 mine;
 
 float line(float x, float half_wide) {
 	float soft = max(fwidth(x), 0.0005);
@@ -31,6 +33,7 @@ float line(float x, float half_wide) {
 void vertex() {
 	float h = clamp(COLOR.a, 0.0, 1.0);
 	chance = INSTANCE_CUSTOM.x;
+	mine = own[int(INSTANCE_CUSTOM.y * 12.0 + 0.5) % 12];
 	VERTEX.z -= bloom * swing * h * h;
 	VERTEX.y -= bloom * swing * 0.25 * h * h;
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -71,7 +74,7 @@ void fragment() {
 	// The border: a line, beads, a line, and small flames that point inward.
 	float along = UV2.y / ornament;
 	float e = d / ornament;
-	float border = max(line(e - 0.30, 0.016), line(e - 0.60, 0.010));
+	float border = max(line(e - 0.29, 0.012), line(e - 0.62, 0.022));
 	vec2 bead = vec2((fract(along / 0.21) - 0.5) * 0.21, e - 0.45);
 	float soft = max(fwidth(e), 0.001) * 1.2;
 	float pearl = smoothstep(0.060 + soft, 0.060 - soft, length(bead));
@@ -80,6 +83,10 @@ void fragment() {
 	float tongue = smoothstep(soft, -soft, abs(beside + 0.02 * sin(flame * 22.0)) - 0.045 * (1.0 - flame / 0.36)) * step(0.0, flame) * step(flame, 0.36);
 	float far_blur = clamp(1.6 - soft * 12.0, 0.0, 1.0);
 	float gilt = max(max(border, max(pearl, tongue) * far_blur), lip) * step(0.02, v);
+	gilt = max(gilt, smoothstep(0.15 + soft, 0.15 - soft, e) * step(0.02, v)); // The edge itself.
+	float band = smoothstep(0.62 + soft, 0.62 - soft, e) * (1.0 - gilt);
+	stone = mix(stone, mix(deep, rose, 0.35), band * 0.8); // Wine behind the gold, so that it can be read from afar.
+	thin *= 1.0 - band * 0.8;
 	gilt = max(gilt, vein * 0.55 * smoothstep(0.1, 0.5, v));
 
 	// Engraving catches light on one side.
@@ -88,18 +95,20 @@ void fragment() {
 	float cover = mix(0.42, 1.0, smoothstep(lap + 0.05, lap - 0.22, u)); // Behind its neighbor's edge.
 	float open = COLOR.r * mix(cover, 1.0, lip * 0.6);
 	vec3 light = finale_light(at, n, sqrt(open), vec2(open, COLOR.g * cover), 0.35);
-	light *= mix(vec3(0.40, 0.24, 0.72), vec3(1.0), smoothstep(0.25, 0.95, open)); // Lapis and wine in the shade.
+	light *= mix(vec3(0.22, 0.13, 0.52), vec3(1.0), smoothstep(0.25, 1.0, open)); // Lapis and wine in the shade.
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 mirrored = surroundings(reflect(-view, n));
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 3.0);
 
-	vec3 through = stone * stone * inner * (0.06 + 0.70 * thin + 0.16 * smoothstep(0.35, 0.9, v)) * (1.0 - vein * 0.6 - hair * 0.5) * mix(0.55, 1.0, cover);
+	vec3 through = stone * stone * inner * (0.04 + 0.80 * thin + 0.30 * smoothstep(0.45, 1.0, v)) * (1.0 - vein * 0.6 - hair * 0.5) * mix(0.55, 1.0, cover);
+	light *= 0.72 + 0.5 * v; // More comes from the open sky than from below.
 	vec3 body = stone * light * (1.0 - vein * 0.35 - hair * 0.4) * (1.0 - mid * 0.18) + through + mirrored * edge * 0.12 * open;
 	vec3 metal = leaf * mix(0.85, 1.1, fine) * (mirrored * 0.55 + light * 0.5) * mix(0.45, 1.0, open) + leaf * inner * (0.35 * lip + 0.12);
 
 	float far = length(at.xz) + max(at.y - 4.0, 0.0) * 0.8;
 	vec3 note = waves_at(far);
 	vec3 color = mix(body, metal, gilt);
+	color += mine.rgb * mine.a * inner * (0.42 * thin + 0.10 * vein + 0.035 + 0.10 * band) * mix(0.3, 1.0, open);
 	color += note * (stone * (0.22 + 0.9 * thin) + vein * 0.5 + gilt * 0.8) * mix(0.35, 1.0, open);
 	ALBEDO = mix(stone * 0.5, leaf * 0.3, gilt);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);

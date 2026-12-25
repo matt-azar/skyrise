@@ -10,10 +10,10 @@ const GLASS := preload("res://game/props/finale/paradiso/d89_glass.gdshader")
 const ROSE := preload("res://game/props/finale/paradiso/d89_rose.gdshader")
 const PETALS := 12 ## Notes in the figure.
 const RINGS := 18
-const ROSE_AT := Vector3(0, 16.5, -19.0)
-const SIZE := 1.28 ## Of the rose. Also in d89_dance.gdshaderinc and d89_floor.gdshader.
+const ROSE_AT := Vector3(0, 17.5, -19.0)
+const SIZE := 1.12 ## Of the rose. Also in d89_dance.gdshaderinc and d89_floor.gdshader.
 const HEART := Vector3(0, 14.5, 0)
-const CALM := Color("#ffb070")
+const CALM := Color("#ff9c58")
 ## Radius, tilt about x and z in degrees, height, speed and souls of the wheels that stay. The first
 ## two become the frame and the heart of the rose.
 const WHEELS: Array[Array] = [[12.6, 5.0, -4.0, 0.6, 0.16, 48], [2.6, 20.0, 10.0, 0.0, -0.7, 20], [14.6, -7.0, 6.0, 1.6, -0.12, 58], [17.6, 9.0, 5.0, 3.2, 0.10, 66], [20.5, -4.0, -6.0, 5.6, -0.075, 76], [10.6, 74.0, 24.0, 1.0, 0.2, 44]]

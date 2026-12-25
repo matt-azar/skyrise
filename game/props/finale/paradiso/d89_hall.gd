@@ -16,10 +16,10 @@ const EDGE := 26.3 ## Meters from the middle to the wall that nobody sees.
 ## where the next one covers it, how far it opens, half its width, its height, and its colors from
 ## the root up. The innermost are the deepest, as in a real rose.
 const TIERS: Array[Array] = [
-	["tier_1", 0.0, 0.85, 0.80, 0.9, 7.7, 8.4, "#4a0a22", "#a81e36", "#dc5a52", "#ffb48e"],
+	["tier_1", 0.0, 0.85, 0.80, 0.9, 7.7, 8.4, "#3c0720", "#98162f", "#dc5a52", "#ffb48e"],
 	["tier_2", 15.0, 1.15, 0.74, 2.2, 8.8, 15.0, "#560e2c", "#bd3a48", "#e87a6c", "#ffc6a4"],
-	["tier_3", 0.0, 1.5, 0.69, 4.0, 9.9, 22.0, "#61163c", "#cc5a60", "#ef9c8a", "#ffd8ba"],
-	["tier_4", 15.0, 1.9, 0.62, 6.5, 11.2, 30.0, "#6a2450", "#d67c7e", "#f3b8a4", "#ffe6cf"],
+	["tier_3", 0.0, 1.5, 0.69, 4.0, 9.9, 22.0, "#55123c", "#c95a62", "#f2a894", "#ffe0c6"],
+	["tier_4", 15.0, 1.9, 0.62, 6.5, 11.2, 30.0, "#5c2050", "#d4808a", "#f7cdbb", "#fff0de"],
 ]
 const PETALS := 12 ## In each ring.
 const RELIEFS: Array[Array] = [["d89_lutist"], ["d89_he", "d89_she"], ["d89_cunizza"], ["d89_harper"], ["d89_folco"], ["d89_rahab"], ["d89_harper"], ["d89_she", "d89_he"], ["d89_lutist"], ["d89_cunizza"]]
@@ -28,6 +28,7 @@ var opened := 0.0 ## 0 closed, 1 the rose and the way on stand open.
 
 var _waves: Array[Vector4] = []
 var _next := 0
+var _own: Array[Vector4] = []
 var _painted: Array[ShaderMaterial] = []
 var _petals: Array[ShaderMaterial] = []
 var _doors: Array[Node3D] = []
@@ -50,6 +51,8 @@ func _ready() -> void:
 	add_to_group(&"d89_hall")
 	for i: int in WAVES:
 		_waves.append(Vector4(0, 0, 0, -1))
+	for i: int in PETALS:
+		_own.append(Vector4.ZERO)
 	hear(FinaleGround.of(self).material_of("d89_floor"))
 	_grow()
 	_add_doors()
@@ -84,6 +87,19 @@ func sing(color: Color, much := 1.0) -> void:
 	set_process(true)
 
 
+## Gives the petals of one hour of the ring the color of a note, for good.
+func dye(hour: int, color: Color, now := false) -> void:
+	var linear := color.srgb_to_linear()
+	var to := func(much: float) -> void:
+		_own[hour] = Vector4(linear.r, linear.g, linear.b, much)
+		for petal: ShaderMaterial in _petals:
+			petal.set_shader_parameter(&"own", _own)
+	if now:
+		to.call(1.0)
+	else:
+		create_tween().tween_method(to, 0.0, 1.0, 2.0)
+
+
 func open(amount: float) -> void:
 	opened = amount
 	for i: int in _petals.size():
@@ -93,7 +109,7 @@ func open(amount: float) -> void:
 	for side: int in 2:
 		var turn := -1.0 if side == 0 else 1.0
 		_doors[side].rotation = Vector3(-0.30 * way, 0.0, -turn * way * 1.12)
-		_doors[side].position = DOOR + Vector3(turn * (2.5 + 1.1 * way), D89Strings.bowl(23.7) - 1.7 * way, side * 0.28)
+		_doors[side].position = DOOR + Vector3(turn * (2.5 + 1.1 * way), D89Strings.bowl(23.7) - 1.2 * way, side * 0.28 + 1.0 * way)
 	_door_solid.disabled = amount > 0.55
 
 
@@ -117,6 +133,7 @@ func _petal(tier: Array) -> ShaderMaterial:
 		material.set_shader_parameter([&"ornament", &"lap", &"swing", &"wide", &"tall"][i] as StringName, tier[2 + i])
 	for i: int in 4:
 		material.set_shader_parameter([&"deep", &"rose", &"blush", &"pale"][i] as StringName, Color(tier[7 + i] as String))
+	material.set_shader_parameter(&"own", _own)
 	_petals.append(material)
 	return hear(material)
 
@@ -126,11 +143,13 @@ func _grow() -> void:
 	dice.seed = 89
 	for tier: Array in TIERS:
 		var places: Array[Transform3D] = []
+		var hours: Array[int] = []
 		for i: int in PETALS:
 			var turn := deg_to_rad(float(tier[1]) + i * 360.0 / PETALS)
 			if tier[0] == "tier_1" and i % 6 == 0: # The two gates stand there.
 				continue
 			places.append(Transform3D(Basis(Vector3.UP, -turn), Vector3.ZERO))
+			hours.append(i)
 		var many := MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
 		many.use_custom_data = true
@@ -138,7 +157,7 @@ func _grow() -> void:
 		many.instance_count = places.size()
 		for i: int in places.size():
 			many.set_instance_transform(i, places[i])
-			many.set_instance_custom_data(i, Color(dice.randf(), 0, 0))
+			many.set_instance_custom_data(i, Color(dice.randf(), hours[i] / float(PETALS), 0))
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = many
 		node.material_override = _petal(tier)
@@ -203,8 +222,8 @@ func _add_reliefs() -> void:
 			figure.position = Vector3(0.0, 0.4, -0.12)
 			if who.size() == 2:
 				var he: bool = who[k] == "d89_he"
-				figure.position = Vector3(-0.42 if he else 0.40, 0.4, -0.16 if he else -0.02)
-				figure.scale = Vector3(1.35, 1.35, 0.55)
+				figure.position = Vector3(-0.36 if he else 0.34, 0.4, -0.16 if he else -0.02)
+				figure.scale = Vector3(1.12, 1.35, 0.55)
 			elif who[k] == "d89_cunizza":
 				figure.position.x = 0.52
 				figure.scale = Vector3(1.28, 1.28, 0.6)

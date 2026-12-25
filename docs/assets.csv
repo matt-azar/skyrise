@@ -5906,3 +5906,37 @@ art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audi
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_bloom.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_coo.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_00.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_01.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_02.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_03.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_04.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_05.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_06.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_07.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_08.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_09.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_10.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_11.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_12.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_00.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_01.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_02.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_03.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_04.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_05.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_06.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_07.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_08.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_09.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_10.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_11.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_12.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_tick.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_wings.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d89_spin.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d89_wheels.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d89*.glb,"The petals, floor, shells, instrument and small things of 89. Made by tools/finale/land/d89.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale/d89_page.webp,"Two pages of a songbook, drawn by tools/finale/d89_page.py",Made for Skyrise,Skyrise,Own work

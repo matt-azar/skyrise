@@ -262,7 +262,10 @@ def floor():
     v, n, uv, c, f = spun(outline, 180)
     r = np.hypot(v[:, 0], v[:, 2])
     n = np.where((n[:, 1:2] < -0.01), -n, n)
-    f = np.where((np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])[:, 1:2] < -1e-9), f[:, ::-1], f)
+    out = v * [1, 0, 1] / np.maximum(r, 1e-6)[:, None]
+    n = np.where(((np.abs(n[:, 1]) < 0.3) & ((n * out).sum(1) < 0))[:, None], -n, n)
+    face = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    f = np.where((face * n[f].sum(1)).sum(1)[:, None] < 0, f[:, ::-1], f)
     c[:, 0] = np.clip(np.minimum(0.55 + (r - 4.37) / 1.2 * 0.45 + (r < 4.36), 1) - np.clip((r - 24.5) / 6, 0, 0.6), 0.2, 1)
     ramp = [(0.01, 0.32), (3.45, 0.32), (4.9, 0.016)] + [(x, float(bowl(x))) for x in np.linspace(6, 40, 14)]
     sv, _, _, _, sf = spun(ramp, 60)
@@ -281,7 +284,7 @@ def shell():
     wave = np.abs(np.cos((a / (256 * DEG) + 0.5) * ribs * np.pi)) # 0 in each furrow, 1 on each rib.
     wave = wave ** 0.7
     inner = 1.62
-    outer = 5.3 + 0.38 * wave - 1.0 * (np.abs(a) / (128 * DEG)) ** 3
+    outer = 5.3 + 0.38 * wave - 2.3 * (np.abs(a) / (128 * DEG)) ** 3
     r = inner + (outer - inner) * k
     z = -0.35 - 1.15 * np.sin(np.pi * k ** 0.8) + 1.5 * k ** 2.2 + 0.26 * k ** 0.8 * wave
     p = np.stack([r * np.sin(a), 1.55 + r * np.cos(a), np.broadcast_to(z, r.shape)], -1)
@@ -424,20 +427,20 @@ def plinth(tall, wide=0.42):
 
 def conch():
     """A sea shell of copper, lying on its side with its mouth to the front."""
-    turns, m, n = 5.2, 420, 40
+    turns, m, n = 7.0, 460, 40
     t = np.linspace(0, turns, m)
-    grow = 0.52 ** (turns - t) # Each turn is about twice as large as the one before.
-    a = t * 2 * np.pi
+    grow = 0.64 ** (turns - t)
+    a = t * 2 * np.pi + 1.25
     b = np.linspace(0, 2 * np.pi, n + 1)
     knobs = 1 + 0.18 * np.maximum(np.cos(a * 4.5), 0)[:, None] ** 4 * np.exp(-((b[None] - 0.9) / 0.42) ** 2)
     lines = 1 + 0.018 * np.cos(b[None] * 16)
-    flare = 1 + 0.5 * np.clip((t - turns + 0.3) / 0.3, 0, 1)[:, None] ** 2
-    r = 0.115 * grow[:, None] * knobs * lines * flare
-    far = (0.13 * grow)[:, None] + r * np.cos(b[None])
-    high = (-0.42 * grow)[:, None] + r * np.sin(b[None]) * 1.35
+    flare = 1 + 0.75 * np.clip((t - turns + 0.28) / 0.28, 0, 1)[:, None] ** 2
+    r = 0.105 * grow[:, None] * knobs * lines * flare
+    far = (0.105 * grow)[:, None] + r * np.cos(b[None])
+    high = (-0.50 * grow)[:, None] + r * np.sin(b[None]) * 1.45
     p = np.stack([high + 0.2, far * np.cos(a)[:, None], far * np.sin(a)[:, None]], -1)
     v, nn, f = sheet(p)
-    middle = np.stack([(-0.42 * grow) + 0.2, 0.13 * grow * np.cos(a), 0.13 * grow * np.sin(a)], -1)
+    middle = np.stack([(-0.50 * grow) + 0.2, 0.105 * grow * np.cos(a), 0.105 * grow * np.sin(a)], -1)
     if ((v - np.repeat(middle, n + 1, 0)) * nn).sum() < 0:
         nn, f = -nn, f[:, ::-1]
     uv = np.stack(np.broadcast_arrays(b[None] / (2 * np.pi), t[:, None]), -1).reshape(-1, 2)
@@ -505,7 +508,7 @@ def niche():
         way = way / np.linalg.norm(way)
         at = line[i] * [1.12, 1.045]
         parts.append(swept(curve([(*at, -0.05), (*(at + way * 0.16 + [0.03, 0]), -0.05), (*(at + way * 0.34), -0.05)], 8), np.linspace(0.05, 0.004, 8), np.linspace(0.06, 0.004, 8), 8))
-    parts.append(spun([(0.001, 0), (1.72, 0), (1.72, 0.1), (1.66, 0.14), (1.55, 0.16), (1.5, 0.28), (1.56, 0.32), (1.56, 0.4), (0.001, 0.4)], 48, (1, 0.0, 0, 0.3), arc=(90, 270)))
+    parts.append(spun([(0.001, 0), (1.72, 0), (1.72, 0.1), (1.66, 0.14), (1.55, 0.16), (1.5, 0.28), (1.56, 0.32), (1.56, 0.4), (0.001, 0.4)], 160, (1, 0.0, 0, 0.3), lambda a, k: 1 + 0.018 * np.cos(a * 72) * ((k > 0.555) & (k < 0.6)), arc=(90, 270)))
     x = merged(*parts)
     rows = np.linspace(0, 1, 12)[:, None, None]
     centre = np.column_stack([np.zeros(len(line)), np.minimum(line[:, 1], 2.0)])

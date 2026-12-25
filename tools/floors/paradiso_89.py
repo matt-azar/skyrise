@@ -12,7 +12,7 @@ def build():
     ground = look(89, [{"model": "d89_floor", "rock": "hotel_marble_white", "shader": "res://game/props/finale/paradiso/d89_floor.gdshader"}],
                   above=("#c49ad8", 0.42), below=("#d86050", 0.26), key_a={"at": [0, 27, -3], "reach": 75, "color": "#ffd8b4", "energy": 1.0},
                   key_b={"at": [0, 9, 0], "reach": 48, "color": "#ff9a78", "energy": 0.6},
-                  fog={"color": "#6a3f86", "density": 0.0035, "energy": 0.8}, air="#16244d", sky="res://game/props/finale/paradiso/d89_sky.gdshader", glow=0.5)
+                  fog={"color": "#6a3f86", "density": 0.0035, "energy": 0.8}, air="#16244d", sky="res://game/props/finale/paradiso/d89_sky.gdshader", glow=0.5, exposure=0.94)
 
     def on(degrees, r):
         a = math.radians(degrees) # From north by east.
@@ -35,8 +35,8 @@ def build():
 
     done = {"done": True}
     looks(89, seen("start", 180, 24.4, 0, 9), seen("near", 172, 9, 0, 16), seen("within", 180, 0.5, 0, 22, 1.99), seen("side", 100, 21, 75, 6), seen("up", 180, 5.5, 0, 62),
-          seen("down", 200, 13, -20, -24), toward(60, 24.9, 3.4, 6, "relief"), toward(330, 24.9, 5.0, 4, "relief_b"), toward(128, 12, 1.5, -28, "book", 6), toward(62, 13.5, 1.7, 0, "wheel"), toward(298, 13.5, 2.2, -2, "doves"),
-          toward(232, 12, 1.4, -14, "conch", -6), toward(155, 19, 3.2, -3, "canto", 6),
+          seen("down", 200, 13, -20, -24), toward(60, 24.9, 3.4, 6, "relief"), toward(330, 24.9, 5.0, 4, "relief_b"), toward(128, 12, 0.85, -42, "book", 6), toward(62, 13.5, 1.7, 0, "wheel"), toward(298, 13.5, 1.7, -4, "doves"),
+          toward(232, 12, 1.0, -22, "conch", -5), toward(155, 19, 3.2, -3, "canto", 6),
           seen("done", 180, 24.4, 0, 9, **done), seen("done_within", 180, 0.5, 0, 26, 1.99, **done), seen("done_side", 130, 17, 40, 14, **done), seen("done_way", 0, 14, 0, 8, **done), seen("done_back", 0, 22, 180, 10, **done))
     kinds = {id: {"script": f"res://game/props/finale/paradiso/{id}.gd", "boxes": []} for id in ("d89_hall", "d89_strings", "d89_songbook", "d89_conch", "d89_doves", "d89_wheel")}
     level(89, 60, [], [], [ground, P("hall", "d89_hall", 0, 0), gate(89, -1, (0, 25.8), 180, round(bowl(25.8), 3)), gate(89, 1, (0, -25.8), 0, round(bowl(25.8), 3)), P("act", "d89_strings", 0, 0)] + things, [], kinds=kinds)
