@@ -12,6 +12,9 @@ const WATCHED := 9.0 # Farther off than this counts as not looking.
 const NAMES := {"game_room": "The game room", "model_room": "This room"}
 
 var storeys: Array[PenthouseMini.Storey] = []
+## Kept for the next visit, since reading them takes about a second.
+static var _kept: Array[PenthouseMini.Storey] = []
+static var _kept_paths := PackedStringArray()
 ## Where the green figure is: storey and room.
 var other_storey := 0
 var other_room := ""
@@ -62,13 +65,20 @@ func _ready() -> void:
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_begin)
 	_station.finished.connect(func() -> void: _lens.show())
-	_task = WorkerThreadPool.add_task(func() -> void: _paths = PenthouseMini.models())
+	if _kept.is_empty():
+		_task = WorkerThreadPool.add_task(func() -> void: _paths = _kept_paths if not _kept_paths.is_empty() else PenthouseMini.models())
+	else:
+		FloorManager.when_complete(func() -> void:
+			storeys = _kept
+			_build())
 
 
 func _exit_tree() -> void:
 	if _task >= 0:
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
+		_kept_paths = _paths # Whoever leaves early finds this much done next time.
+		_kept = _fresh
 
 
 func capture() -> Variant:
@@ -131,6 +141,7 @@ func _next_step() -> void:
 			found.append_array(PenthouseMini.read(_sizes))
 			_fresh.assign(found))
 	else:
+		_kept = _fresh
 		storeys = _fresh
 		_build()
 

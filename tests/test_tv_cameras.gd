@@ -21,8 +21,7 @@ func _seconds(count: float) -> void:
 
 
 func test_a_camera_can_be_operated() -> void:
-	await start_game()
-	await game.floors.load_floor(45)
+	await start_on(45)
 	var camera := _prop("Cam1") as PedestalCamera
 	var net := TvNet.of(camera)
 	await get_tree().process_frame
@@ -62,8 +61,7 @@ func _facing(camera: Node3D) -> Vector3:
 
 
 func test_the_tally_burns_only_on_the_air() -> void:
-	await start_game()
-	await game.floors.load_floor(45)
+	await start_on(45)
 	var net := TvNet.of(_prop("Cam2"))
 	var tally := _prop("Cam2").find_children("*", "TvTally", true, false)[0] as TvTally
 	net.cut(&"cam2")
@@ -77,8 +75,7 @@ func test_the_tally_burns_only_on_the_air() -> void:
 
 
 func test_only_one_camera_is_drawn_in_a_frame() -> void:
-	await start_game()
-	await game.floors.load_floor(45)
+	await start_on(45)
 	var net := TvNet.of(_prop("Cam1"))
 	await get_tree().process_frame
 	var views: Array[SubViewport] = []
@@ -105,8 +102,7 @@ func test_only_one_camera_is_drawn_in_a_frame() -> void:
 
 
 func test_the_lighting_desk_works_the_lamps() -> void:
-	await start_game()
-	await game.floors.load_floor(46)
+	await start_on(46)
 	var rig := _prop("LightRig") as LightRig
 	var key := rig.get_node(^"Key") as SpotLight3D
 	check(key.light_energy > 5.0, "the studio starts dark")
@@ -151,8 +147,7 @@ func _press_key(code: Key) -> void:
 
 
 func test_the_desk_can_be_worked_with_the_mouse() -> void:
-	await start_game()
-	await game.floors.load_floor(46)
+	await start_on(46)
 	var rig := _prop("LightRig") as LightRig
 	_station("LightingDesk").use(game.player)
 	await _seconds(0.7)
@@ -172,8 +167,7 @@ func test_the_desk_can_be_worked_with_the_mouse() -> void:
 
 
 func test_the_follow_spot_takes_a_gel() -> void:
-	await start_game()
-	await game.floors.load_floor(46)
+	await start_on(46)
 	var spot := _prop("FollowSpot") as AimLamp
 	(_prop("GelRack").get_node(^"Slot2") as Interactable).use(game.player)
 	check(Hands.has(spot, "gel:teal"), "no gel in hand")
@@ -198,8 +192,7 @@ func test_the_follow_spot_takes_a_gel() -> void:
 
 
 func test_the_catwalk_props_give_and_take() -> void:
-	await start_game()
-	await game.floors.load_floor(46)
+	await start_on(46)
 	var thermos := _prop("Thermos")
 	var pour := thermos.find_children("*", "Interactable", true, false)[0] as Interactable
 	pour.use(game.player)

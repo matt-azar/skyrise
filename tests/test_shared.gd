@@ -2,8 +2,28 @@ extends TestSuite
 ## The shared pieces floors are made of: scripts, notes, voices and props.
 
 
-func test_every_script_loads() -> void:
-	for path: String in _files_in("res://game/", ".gd"):
+## A part for the props of each area, which the game that tests that area has mostly
+## loaded already, and one for everything else.
+func parts(test: String) -> Array[String]:
+	var made: Array[String] = []
+	if test == "test_every_script_loads":
+		made.append("game_core")
+		for area: String in DirAccess.get_directories_at("res://game/props"):
+			if not _files_in("res://game/props/%s/" % area, ".gd").is_empty():
+				made.append("props_" + area)
+	return made
+
+
+func test_every_script_loads(part: String) -> void:
+	var files: Array[String] = []
+	if part == "game_core":
+		var areas := Array(DirAccess.get_directories_at("res://game/props"))
+		files = _files_in("res://game/", ".gd").filter(func(path: String) -> bool:
+			return path.trim_prefix("res://game/props/").get_slice("/", 0) not in areas)
+	else:
+		files = _files_in("res://game/props/%s/" % part.trim_prefix("props_"), ".gd")
+	check(not files.is_empty(), "no scripts in " + part)
+	for path: String in files:
 		var script := load(path) as GDScript
 		check(script != null and script.can_instantiate() or path.contains("/dev/"), path + " does not load")
 

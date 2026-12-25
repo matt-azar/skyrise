@@ -98,8 +98,7 @@ func test_hotel_rooms_rest() -> void:
 
 
 func _check_in() -> Node:
-	await start_game()
-	await game.floors.load_floor(24)
+	await start_on(24)
 	var props := game.floors.floor_root.get_node(^"Generated/Props")
 	game.player.place(props.get_node(^"Rooms2401Rug").global_position as Vector3 + Vector3(0.8, 0.05, 0))
 	await physics_frames(2)

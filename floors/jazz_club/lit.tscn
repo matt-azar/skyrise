@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://nmkviu1jhmu"]
+
+[ext_resource type="PackedScene" path="res://floors/jazz_club/floor.tscn" id="1_2n3xl"]
+[ext_resource type="LightmapGIData" path="res://floors/jazz_club/light.lmbake" id="2_eqpa5"]
+
+[node name="JazzClub" type="Node3D" unique_id=326747630]
+metadata/bake_key = "fe41027cfd7ffb2b62079c34b221a3d2"
+
+[node name="Floor" parent="." unique_id=919374266 instance=ExtResource("1_2n3xl")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=530237237]
+quality = 2
+texel_scale = 0.8
+light_data = ExtResource("2_eqpa5")

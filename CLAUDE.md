@@ -41,6 +41,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh, and `"lods": true` too if its shapes are round or fine, which adds plainer versions for far away. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A lathe is drawn from one side only: its outline must run upward on the outside, or the shape is inside out. A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
+- A script must leave the prop's own boxes where they are, because they carry baked light. To merge what the script made, give it a node of its own first. If the boxes themselves must move, put `"moves": true` in the prop's data, which keeps them out of the bake.
 - A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
 - A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
 - A prop's `models` places downloaded models beside its boxes, with `at`, `turn`, `scale` and `only` (one node of the file). The material `"none"` makes a box solid but unseen, for the shape of a model.
@@ -226,7 +227,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Levels 18 to 20, floor `gym`. `python3 tools/floors/gym_floor.py` lays it out from the `gym_<area>.py` files beside it: `reception`, `graphics` (paint, signs and prints), `pool`, `court`, `baths`, `training` (weights, cardio and the track), `hall` (climbing and gymnastics) and `ring` (boxing and the studio). Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/gym/`.
 - Each area has a stripe color, in `gym_kit.py` and `GymClub`. `GymClub.post(self, "free_throws", value)` hands a result to the record board, whose list is `data/gym/records.json`, and `GymClub.tell` sends news to the group `gym_listeners`.
 - `Water` (`game/core/water.gd`) makes any volume swimmable. The pool's basin hangs into level 18, with windows into it.
-- A static function that returns its own class can leak scripts at exit and fail the tests. See `ring_lights.gd`.
+- A static function that returns its own class can leak scripts at exit. See `ring_lights.gd`.
 
 ## Amusement park
 
@@ -377,7 +378,10 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 
 ## Checking
 
-- Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 10 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
+- Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 16 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
+- A test on a floor begins with `start_on(level)`, which starts the game in the elevator there. `start_game()` starts in the lobby, and loading a floor after it costs a second for nothing.
+- What another thread reads or works out takes real time: wait for it with `wait_for_work`, not `wait_until`.
+- Tests read the generated scenes from binary copies in `.godot/test_scenes` (`tests/quick_scenes.gd`), made as they are needed.
 - Tests run on a fast clock, many in one game. One that depends on real time needs `# At real speed: why.` above its `func`.
 - A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so that they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.

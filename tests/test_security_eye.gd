@@ -54,9 +54,7 @@ func test_security_switches_darken_a_tier() -> void:
 
 
 func _go(at: Vector3) -> void:
-	await start_game()
-	await game.floors.load_floor(49)
-	game.elevator.place_at(49)
+	await start_on(49)
 	game.player.place(game.floors.floor_root.global_transform * at)
 	await settle()
 

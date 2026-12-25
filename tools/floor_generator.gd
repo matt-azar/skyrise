@@ -287,6 +287,9 @@ func _build_prop(kind: String, prop: Dictionary) -> Node3D:
 		_part(root, "Box%d" % number, box)
 	if prop.get("merge", false):
 		_merge(root, kind, prop.get("lods", false))
+	if prop.get("moves", false):
+		for mesh: Node in root.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	for model: Dictionary in prop.get("models", []):
 		_add_model(root, model)
 	number = 0

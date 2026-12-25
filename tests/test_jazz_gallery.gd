@@ -4,10 +4,7 @@ extends TestSuite
 
 func _enter(id: String) -> Node3D:
 	if game == null:
-		await start_game()
-		await game.floors.load_floor(44)
-		game.elevator.place_at(44)
-		await physics_frames(3)
+		await start_on(44)
 	var found := game.floors.floor_root.get_node_or_null("Generated/Props/Gallery" + id) as Node3D
 	check(found != null, "no prop called Gallery" + id)
 	return found

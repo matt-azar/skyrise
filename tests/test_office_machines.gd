@@ -300,9 +300,7 @@ func test_paper_thrown_in_the_bin_counts() -> void:
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	game.player.place(game.elevator.global_position + Vector3(0, 0.02, 3.0), PI, 0.0)
 	await physics_frames(2)
 

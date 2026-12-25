@@ -5,8 +5,7 @@ var _news: Array[Dictionary] = []
 
 
 func _enter() -> void:
-	await start_game()
-	await ride_to(19)
+	await start_on(19)
 	_news.clear()
 
 

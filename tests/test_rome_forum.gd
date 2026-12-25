@@ -44,6 +44,7 @@ func perform(rostra: RomeForumRostra, side: Key, choose: Callable, well: bool) -
 	var limit := Engine.get_physics_frames() + 300 * Engine.physics_ticks_per_second
 	await key(side)
 	var stressed := false
+	Engine.time_scale = 2.0 if well else 4.0 # A stress may be a quarter of a second off.
 	while rostra.doing != RomeForumRostra.Doing.END and Engine.get_physics_frames() < limit:
 		match rostra.doing:
 			RomeForumRostra.Doing.ASK:
@@ -59,6 +60,7 @@ func perform(rostra: RomeForumRostra, side: Key, choose: Callable, well: bool) -
 				if rostra._clock > (4.5 if well else 1.2):
 					await press(&"fire")
 		await get_tree().physics_frame
+	Engine.time_scale = 1.0
 	equal(rostra.doing, RomeForumRostra.Doing.END, "how the speech stands")
 
 

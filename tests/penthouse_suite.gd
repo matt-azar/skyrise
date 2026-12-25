@@ -6,7 +6,7 @@ extends TestSuite
 ## Loads the penthouse and returns the prop with this node name, such as "GrandPiano".
 func enter(prop: String) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(int(Building.storeys("penthouse")[0].level))
 	for stop: Dictionary in Building.stops():
 		if not String(stop.floor).begins_with("penthouse"):
 			continue

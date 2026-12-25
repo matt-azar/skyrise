@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ddi1fs3dk6hmk"]
+
+[ext_resource type="PackedScene" path="res://floors/secret_lab/floor.tscn" id="1_xwfcp"]
+[ext_resource type="LightmapGIData" path="res://floors/secret_lab/light.lmbake" id="2_ceprb"]
+
+[node name="SecretLab" type="Node3D" unique_id=472315481]
+metadata/bake_key = "bab2173738df306f374e70b75bcb7618"
+
+[node name="Floor" parent="." unique_id=1846465025 instance=ExtResource("1_xwfcp")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=726941997]
+quality = 2
+light_data = ExtResource("2_ceprb")
