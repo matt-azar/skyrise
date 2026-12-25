@@ -399,9 +399,10 @@ def bowl(u, y, w):
 CROWN_IN, CROWN_OUT = 4.6, 14.0
 
 
-@piece("coping", ((-1.0, -0.8, 4.0), (1.0, 0.75, 5.35)), 0.017, 3200, 60, True)
+@piece("coping", ((-1.0, -0.8, 4.0), (1.0, 0.75, 5.35)), 0.017, 3600, 60, True)
 def coping(u, y, w):
     """The low edge round the opening, 24 of them. One looks down over it."""
+    w = np.hypot(u, w)
     d = np.maximum(slab(w, CROWN_IN, CROWN_IN + 0.34), slab(y, -0.7, 0.36))
     d = np.minimum(d, np.hypot(np.maximum(np.abs(w - CROWN_IN - 0.17) - 0.14, 0), y - 0.38) - 0.055)
     d = np.minimum(d, np.hypot(np.maximum(np.abs(w - CROWN_IN - 0.17) - 0.24, 0), y - 0.03) - 0.05)

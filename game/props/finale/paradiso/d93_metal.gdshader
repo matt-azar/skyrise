@@ -13,6 +13,7 @@ uniform float under = 0.0; // It stands beneath the vault.
 uniform sampler2DArray strips : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float frieze = -1.0; // For the uprights high up: which of the friezes climbs them.
 uniform vec3 round_frieze = vec3(0.0); // From and to, in meters from the middle, and which: set into what faces up.
+uniform bool book = false;
 uniform bool by_alpha = false; // Lapis, with gold where the points' alpha is 1.
 uniform bool halo = false; // Rings of gold on lapis with stars, round 1.7 m up.
 uniform vec3 worn_at = vec3(0.0); // Half of how far along X hands have rubbed it, or 0.
@@ -59,6 +60,44 @@ void fragment() {
 		gold = mix(gold, inlay.a, set_in);
 		color = mix(color, mix(vec3(0.030, 0.075, 0.33), gold_, inlay.a), set_in);
 		open *= mix(1.0, inlay.b * 1.15, set_in);
+	}
+	if (round_frieze.y > 0.0 && n.y < 0.4 && own.y > -0.64 && own.y < -0.06) { // The inner side of the same edge: a vine on lapis.
+		vec2 from = at.xz - NODE_POSITION_WORLD.xz;
+		if (length(from) < round_frieze.x + 0.07) {
+			float a = atan(from.x, from.y) / 6.2831853;
+			vec2 along = vec2(dFdx(a), dFdy(a));
+			along -= round(along);
+			float high = (own.y + 0.64) / 0.58;
+			vec4 vine = textureGrad(strips, vec3(a * 13.0, high, 2.0), vec2(along.x * 13.0, dFdx(high)), vec2(along.y * 13.0, dFdy(high)));
+			gold = vine.a;
+			color = mix(vec3(0.030, 0.075, 0.33), gold_, gold);
+			open = max(open, 0.6) * vine.b * 1.15;
+			vec2 lean = (vine.rg - 0.5) / 0.30;
+			n = normalize(n + normalize(vec3(from.y, 0.0, -from.x)) * lean.x * 0.8 + vec3(0.0, lean.y * 0.8, 0.0));
+		}
+	}
+	if (book && own_facing.y > 0.2) { // The Rule: two columns of writing, red headings and one great letter.
+		vec2 leaf_ = vec2(own.x, own.z * 0.8776 - (own.y - 1.07) * 0.4794); // Across the desk and down it.
+		if (abs(leaf_.x) < 0.272 && abs(leaf_.y) < 0.190) {
+			gold = 0.0;
+			color = vec3(0.90, 0.83, 0.67) * mix(0.86, 1.05, cloud);
+			vec2 in_ = vec2(abs(leaf_.x) - 0.145, leaf_.y);
+			float row = (in_.y + 0.150) / 0.0145;
+			float line_ = floor(row);
+			float word = d93_grain(vec3(floor((leaf_.x + line_ * 0.013) / 0.011), line_, 3.0));
+			float stroke = 0.55 + 0.45 * d93_grain(vec3(floor(leaf_.x / 0.0028), line_, 9.0));
+			float ink = step(abs(in_.x), 0.092) * step(0.0, row) * step(row, 20.0) * smoothstep(0.30, 0.22, abs(fract(row) - 0.5)) * step(0.16, word) * stroke;
+			vec3 tone = d93_grain(vec3(line_, sign(leaf_.x), 5.0)) > 0.86 ? vec3(0.42, 0.045, 0.02) : vec3(0.075, 0.045, 0.035);
+			vec2 first = leaf_ - vec2(-0.209, -0.118);
+			if (max(abs(first.x), abs(first.y)) < 0.034) {
+				float letter = min(abs(length(first * vec2(1.0, 0.9)) - 0.019), max(abs(first.x + 0.017) - 0.001, abs(first.y) - 0.024));
+				gold = max(smoothstep(0.0055, 0.0040, letter), step(0.030, max(abs(first.x), abs(first.y))));
+				color = mix(vec3(0.030, 0.075, 0.33), gold_, gold);
+				ink = 0.0;
+			}
+			color = mix(color, tone, ink * 0.85);
+			open = max(open, 0.75);
+		}
 	}
 	if (halo) {
 		vec2 from = own.xy - vec2(0.0, 1.7);

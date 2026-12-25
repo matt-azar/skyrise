@@ -11,6 +11,7 @@ func prepare() -> void:
 func _ready() -> void:
 	var wood := D93Hall.of(self).metal(0.35, Color("#d9c7a2"), 0.5)
 	wood.set_shader_parameter(&"under", 1.0)
+	wood.set_shader_parameter(&"book", true)
 	part(D93Hall.model("lectern"), Vector3.ZERO).material_override = wood
 	var solid := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
