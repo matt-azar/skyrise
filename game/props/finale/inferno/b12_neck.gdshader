@@ -27,6 +27,10 @@ void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	one = vec4(1.0);
+	carved_at = inside;
+	carved_normal = NORMAL;
+	shape = 0.0;
+	turn = mat3(1.0);
 }
 
 void fragment() {
