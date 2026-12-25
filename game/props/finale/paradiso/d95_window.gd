@@ -23,7 +23,7 @@ var seat := Seat.new()
 var is_open := false
 
 var _sash: Node3D
-var _name := Label3D.new()
+var _name: Label3D # Made with the room: this script starts on the reading thread.
 var _lamp: OmniLight3D
 var _shade: MeshInstance3D
 var _glow := StandardMaterial3D.new()
@@ -239,6 +239,7 @@ func _build_things() -> void:
 	tower.rotation.y = PI
 	add_child(tower)
 	tower.strength = 2.6
+	_name = Label3D.new()
 	_name.font = Lettering.font("garamond_italic")
 	_name.font_size = 96
 	_name.pixel_size = 0.00055
