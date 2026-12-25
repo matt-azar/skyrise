@@ -28,6 +28,7 @@ const HOLD := 1.15 ## And so near, the beam lifts.
 const BREATHS := 4.2 ## Seconds to stand still.
 const SPARKS := 5600
 const OWN := Color(1.0, 0.6, 0.16)
+const OWN_SIZE := 1.05
 const PLACE := 9.5 ## Meters from the middle, on the right beam: where the player's light stays.
 const LIFT_SECONDS := 10.0
 const JOIN_SECONDS := 17.0
@@ -134,7 +135,7 @@ func _build() -> void:
 	halo.custom_aabb = AABB(Vector3.ONE * -14.0, Vector3.ONE * 28.0)
 	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(FinaleMotes.new())
-	_own = _comet(OWN, 0.75, _own_way)
+	_own = _comet(OWN, OWN_SIZE, _own_way)
 	_own.value(&"rays", 0.9)
 	_own.value(&"ring", 0.5)
 	_greeter = _comet(Color(1.0, 0.93, 0.9), 0.85, _greeter_way)
@@ -167,8 +168,6 @@ func _exit_tree() -> void:
 
 
 func _process(delta: float) -> void:
-	if joining < 0.0 and OS.has_environment("D91_AT"): #TMP
-		joining = float(OS.get_environment("D91_AT")); _pulse = (joining - 3.3) * 11.0; _wave = (joining - 3.3) * 15.0 #TMP
 	var at := player_at()
 	var time := Time.get_ticks_msec() / 1000.0
 	_look_through()
@@ -176,7 +175,7 @@ func _process(delta: float) -> void:
 	_stand(at, delta, time)
 	_join(delta, time)
 	_run_splendor(delta)
-	_draw_comet(_own, _own_way, 0.75, OWN, _shown)
+	_draw_comet(_own, _own_way, OWN_SIZE * (0.6 + 0.9 * _dusk), OWN, _shown) # It grows with the rest.
 	_draw_comet(_greeter, _greeter_way, 0.85, Color(1.0, 0.93, 0.9), 1.0)
 	if _pulse >= 0.0:
 		_pulse += delta * 11.0
@@ -396,13 +395,16 @@ func _shine() -> void:
 	var glow := 1.0 + 0.15 * _dusk + 0.35 * _burst
 	var camera := get_viewport().get_camera_3d()
 	var who := camera.global_position + Vector3.DOWN * 0.35 if camera != null else Vector3.DOWN * 100.0
+	var own := to_global(_own_way[0])
+	var mine := Vector4(own.x, own.y, own.z, _shown)
 	for worn: ShaderMaterial in _worn:
 		worn.set_shader_parameter(&"cross_energy", glow)
 		worn.set_shader_parameter(&"wave", _wave)
 		worn.set_shader_parameter(&"together", _burst)
 	for beams: Array[ShaderMaterial] in [_outside, _inside]:
 		for i: int in beams.size():
-			beams[i].set_shader_parameter(&"energy", glow - 0.75 * _burst) # The sparks have left them.
+			beams[i].set_shader_parameter(&"energy", (glow - 0.75 * _burst) * (1.0 - 0.6 * _gather)) # The sparks have left them, or make room.
+			beams[i].set_shader_parameter(&"own", mine)
 			beams[i].set_shader_parameter(&"pulse", _pulse - (KNEE.length() if i == 4 else 0.0))
 			beams[i].set_shader_parameter(&"who", who)
 	_sparks.set_shader_parameter(&"energy", 1.0 + 0.2 * _dusk + 0.5 * _burst)
@@ -410,7 +412,7 @@ func _shine() -> void:
 	_sparks.set_shader_parameter(&"burst", _burst)
 	_sparks.set_shader_parameter(&"gather", _gather)
 	_sparks.set_shader_parameter(&"who", who)
-	_halo.set_shader_parameter(&"energy", glow + 1.6 * exp(-absf(_pulse) * 0.3) * float(_pulse >= 0.0))
+	_halo.set_shader_parameter(&"energy", (glow + 1.6 * exp(-absf(_pulse) * 0.3) * float(_pulse >= 0.0)) * (1.0 - 0.5 * _gather))
 	_thread.set_shader_parameter(&"energy", 0.95 + 0.35 * _dusk + 0.8 * _burst)
 
 

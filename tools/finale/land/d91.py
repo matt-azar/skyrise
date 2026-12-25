@@ -416,7 +416,7 @@ def carve_florence():
         r = np.hypot(x, z)
         river = np.abs(z - 1.13 - 0.05 * np.sin(x * 4)) < 0.06
         roof = np.hypot(x - 0.05, z + 0.25) < 0.13
-        return (((r > 0.93) & (r < 1.05) & (y > 0.01)) | (r < 1.3) & river & (y > -0.05) | roof & (y > 0.12) | (np.hypot(x - 0.4, z + 0.12) < 0.06) & (y > 0.4) | (r > 1.31) & (y > -0.08)).astype(float)
+        return (((r > 0.93) & (r < 1.05) & (y > 0.01)) | (r < 1.33) & river & (y < -0.012) & (y > -0.05) | roof & (y > 0.12) | (np.hypot(x - 0.4, z + 0.12) < 0.06) & (y > 0.4) | (r > 1.31) & (n[:, 1] < 0.7) & (y > -0.08)).astype(float)
 
     carve("d91_florence", shape, ((-1.42, -0.05, -1.42), (1.42, 1.72, 1.42)), cell=0.0125, faces=95000, solid=600, chunk=1000, paint=gilded)
     import json

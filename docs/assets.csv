@@ -5906,3 +5906,14 @@ art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audi
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d91*.glb,"The crater, stairs, stones and things of Mars, carved by tools/finale/land/d91.py",Made for Skyrise,Skyrise,Own work
+art/textures/d91/dust.webp,Dust for the beams. Made by tools/finale/land/d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d91_strings.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_run.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_own.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_join.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_lift.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_horn.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_sword.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_bell.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_name.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work

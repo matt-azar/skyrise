@@ -70,11 +70,11 @@ void fragment() {
 	vec3 q = place * 44.0 + (cloud(place * 9.0) - 0.5) * 1.5;
 	vec3 own = grain(floor(q));
 	vec3 inside = abs(fract(q) - 0.5 - (own - 0.5) * 0.4);
-	float crystal = step(0.78, own.x) * smoothstep(0.34, 0.2, max(inside.x, max(inside.y, inside.z))) * clamp(1.15 - length(fwidth(q)) * 2.2, 0.0, 1.0);
+	float crystal = step(0.78, own.x) * smoothstep(0.34, 0.2, max(inside.x, max(inside.y, inside.z))) * clamp(1.15 - length(fwidth(q)) * 3.5, 0.0, 1.0);
 	stone = mix(stone, mix(vec3(0.5, 0.2, 0.2), vec3(0.75, 0.5, 0.45), own.y), crystal * 0.17);
 	stone += tint.rgb * 0.07 * clamp(far * 0.13 - 0.25, 0.0, 1.0); // From afar the crystals only lighten it.
 
-	float leaf = COLOR.a;
+	float leaf = smoothstep(0.35, 0.65, COLOR.a);
 	float joint = 0.0;
 	float plate = 0.5;
 	if (laid > 0.5) {

@@ -13,6 +13,8 @@ uniform float energy = 1.0;
 uniform float pulse = -10.0; // How far along a wave of light is.
 uniform float open_end = 0.0; // 1 where the beam has no end to fade at the middle.
 uniform vec3 who = vec3(0.0, -100.0, 0.0); // The player, in the world. The dust leaves them room.
+uniform vec4 own = vec4(0.0, -100.0, 0.0, 0.0); // The player's own light, in the world, and how bright it is.
+uniform vec3 gold : source_color = vec3(1.0, 0.5, 0.1);
 
 varying vec3 there;
 
@@ -35,6 +37,8 @@ void fragment() {
 	float size = max(last - first, 0.0) / float(STEPS);
 	float shake = fract(52.9829 * fract(dot(FRAGCOORD.xy, vec2(0.06711, 0.00584))));
 	vec3 me = (back * vec4(who, 1.0)).xyz + off_middle;
+	vec3 mine = (back * vec4(own.xyz, 1.0)).xyz + off_middle;
+	float warm = 0.0;
 	float t = TIME;
 	float core = 0.0;
 	float around = 0.0;
@@ -54,6 +58,10 @@ void fragment() {
 		float near = smoothstep(0.3, 5.0, k);
 		float bright = 1.0 + 0.8 * exp(-s * 0.22) + 3.0 * exp(-pow((s - pulse) * 0.45, 2.0)) * step(0.0, pulse);
 		float all = ends * near * bright * size * mix(near_gain, 1.0, smoothstep(5.0, 32.0, k)); // Seen from near it must leave room for the rest.
+		// Round that light the white gives way, and the dust is gold.
+		float close = distance(p, mine);
+		warm += exp(-close * close * 0.4) * own.w * all;
+		all *= 1.0 - own.w * exp(-close * close * 0.24);
 		core += exp(-r * r * 1.25) * threads * (0.7 + 0.6 * c) * all * mix(0.35, 1.0, room);
 		around += exp(-r * 1.5) * (0.5 + c) * all;
 	}
@@ -61,6 +69,6 @@ void fragment() {
 	core = 1.0 - exp(-core * 0.42);
 	around = 1.0 - exp(-around * 0.075);
 	// Thin light takes the red of the air behind it.
-	ALBEDO = (mix(halo * vec3(0.9, 0.75, 0.8), white, smoothstep(0.02, 0.42, core)) * core * 1.9 + halo * around * 0.4) * energy;
+	ALBEDO = (mix(halo * vec3(0.9, 0.75, 0.8), white, smoothstep(0.02, 0.42, core)) * core * 1.9 + halo * around * 0.4 + gold * (1.0 - exp(-warm * 1.5)) * 1.9) * energy;
 	ALPHA = 1.0;
 }

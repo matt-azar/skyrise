@@ -64,12 +64,39 @@
 		"level": 91,
 		"finale": true,
 		"at": [
-			0,
-			19.67,
-			-3.8
+			0.5,
+			19.6,
+			-3.4
 		],
-		"yaw": 170,
-		"pitch": -8
+		"yaw": 28,
+		"pitch": 0,
+		"as_player": true
+	},
+	{
+		"name": "paradiso_5_within_south",
+		"level": 91,
+		"finale": true,
+		"at": [
+			0,
+			19.6,
+			-4.2
+		],
+		"yaw": 180,
+		"pitch": -10,
+		"as_player": true
+	},
+	{
+		"name": "paradiso_5_own",
+		"level": 91,
+		"finale": true,
+		"at": [
+			1.5,
+			19.67,
+			0.6
+		],
+		"yaw": -62,
+		"pitch": 6,
+		"done": true
 	},
 	{
 		"name": "paradiso_5_back_down",
