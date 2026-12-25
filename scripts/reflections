@@ -9,4 +9,4 @@ source "$(dirname "$(readlink -f "$0")")/common.sh"
 isolate
 import_project
 chosen="$(IFS=,; echo "$*")"
-SKYRISE_TIMEOUT="${SKYRISE_TIMEOUT:-3000}" "$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --reflections="$chosen" | grep -E '^reflections|^broken|^   cause|SCRIPT ERROR|^ERROR: S'
+SKYRISE_TIMEOUT="${SKYRISE_TIMEOUT:-3000}" "$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --reflections="$chosen" 2>&1 | tee "${SKYRISE_LOG:-/dev/null}" | grep -E '^reflections|^broken|^   cause|SCRIPT ERROR|^ERROR: S'
