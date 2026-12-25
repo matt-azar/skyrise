@@ -225,7 +225,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Levels 18 to 20, floor `gym`. `python3 tools/floors/gym_floor.py` lays it out from the `gym_<area>.py` files beside it: `reception`, `graphics` (paint, signs and prints), `pool`, `court`, `baths`, `training` (weights, cardio and the track), `hall` (climbing and gymnastics) and `ring` (boxing and the studio). Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/gym/`.
 - Each area has a stripe color, in `gym_kit.py` and `GymClub`. `GymClub.post(self, "free_throws", value)` hands a result to the record board, whose list is `data/gym/records.json`, and `GymClub.tell` sends news to the group `gym_listeners`.
 - `Water` (`game/core/water.gd`) makes any volume swimmable. The pool's basin hangs into level 18, with windows into it.
-- A static function that returns its own class can leak scripts at exit and fail the tests. See `ring_lights.gd`.
+- A static function that returns its own class can leak scripts at exit. See `ring_lights.gd`.
 
 ## Amusement park
 
@@ -376,7 +376,10 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 
 ## Checking
 
-- Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 10 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
+- Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 16 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
+- A test on a floor begins with `start_on(level)`, which starts the game in the elevator there. `start_game()` starts in the lobby, and loading a floor after it costs a second for nothing.
+- What another thread reads or works out takes real time: wait for it with `wait_for_work`, not `wait_until`.
+- Tests read the generated scenes from binary copies in `.godot/test_scenes` (`tests/quick_scenes.gd`), made as they are needed.
 - Tests run on a fast clock, many in one game. One that depends on real time needs `# At real speed: why.` above its `func`.
 - A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so that they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.
