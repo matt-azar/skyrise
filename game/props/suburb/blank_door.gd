@@ -11,15 +11,12 @@ var _handle: Interactable
 
 func _ready() -> void:
 	remember()
-	for side: float in [-1.0, 1.0]:
-		box(Vector3(0.07, 2.1, 0.04), Vector3(side * 0.46, 1.05, 0.02), "#f3f0e7 r0.5")
-	box(Vector3(0.99, 0.07, 0.04), Vector3(0, 2.085, 0.02), "#f3f0e7 r0.5")
+	part(SuburbKit.mesh("doors/casing", "casing_blank"), Vector3.ZERO)
 	for i: int in 6:
 		box(Vector3(0.136, 2.04, 0.006), Vector3((i - 2.5) * 0.14, 1.02, 0.003), ["#a98a63 r0.9", "#9c7e59 r0.9", "#b2946c r0.9"][i * 5 % 3])
 	_hinge = pivot(Vector3(-0.42, 0, 0.03))
-	rounded(Vector3(0.83, 2.03, 0.035), 0.006, Vector3(0.42, 1.02, 0), "#efebdf r0.45", _hinge)
-	for side: float in [-1.0, 1.0]:
-		ball(0.028, Vector3(0.75, 1.0, side * 0.05), "brass", _hinge)
+	for id: String in ["leaf", "metal"]:
+		part(SuburbKit.mesh("doors/room", id), Vector3(0.005, 0, 0), _hinge).scale.x = 0.83 / 0.94
 	_handle = handle("", Vector3(0.84, 2.0, 0.08), Vector3(0.42, 1.0, 0), func(_player: Player) -> void: swing(not is_open), _hinge)
 	swing(false, true)
 

@@ -1,7 +1,8 @@
 class_name SuburbStill
 ## Joins the parts a prop has made into a few meshes, so that a street full of
 ## small things costs few draws. Anything the prop's script still holds in a
-## variable, hides or paints by itself is left alone.
+## variable, hides or paints by itself is left alone, and so are sculpted
+## parts, which are joined already and have simpler shapes for far away.
 
 const FAR := 12.5 # How far off the things in a room are drawn, in metres.
 const HOUSES: Array[Rect2] = [Rect2(-19.6, 3.4, 8.6, 10.2), Rect2(11, 3.4, 8.6, 10.2), Rect2(-7.2, -4.7, 14.4, 5.9)]
@@ -11,9 +12,17 @@ static var _coats: Dictionary[String, StandardMaterial3D] = {}
 
 static func settle(props: Node) -> void:
 	for wall: Node in props.get_node(^"../Walls").get_children():
+		for piece: Node in wall.get_children():
+			if piece is Door:
+				_dress(piece as Door, _thickness(wall))
+			elif String(piece.name).ends_with("Frame") and not String(wall.name).begins_with("Facade"):
+				piece.free() # The houses' models have the sashes.
 		join(wall as Node3D)
 	for node: Node in props.get_children():
 		var prop := node as Node3D
+		_drop_unused(node)
+		for sashes: Node in node.find_children("front_*", "MeshInstance3D", true, false) + node.find_children("four_windows", "MeshInstance3D", true, false):
+			(sashes as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF # They lie flat on a wall that does.
 		if prop == null or prop is SuburbTown or prop is SuburbSky or prop is SuburbTree:
 			continue
 		if prop is Prop and (prop.get_script() as Script).resource_path.contains("/suburb/") or prop is SuburbFrontDoor:
@@ -25,6 +34,51 @@ static func settle(props: Node) -> void:
 			var words := label as Label3D
 			if words.visibility_range_end <= 0.0:
 				words.visibility_range_end = clampf(words.pixel_size * words.font_size * 130.0, 3.5, 24.0)
+
+
+## A file of models brings all of them. Only those that a prop shows are kept.
+static func _drop_unused(prop: Node) -> void:
+	for model: Node in prop.get_children():
+		if model.scene_file_path.ends_with(".glb"):
+			for node: Node in model.get_children():
+				if not (node as Node3D).visible:
+					node.free()
+
+
+## Turns a plain door of the building into a panel door with knobs.
+static func _dress(door: Door, thick: float) -> void:
+	const WIDE := 0.94 # The model's size.
+	const TALL := 2.035
+	var hinge := door.find_children("*", "AnimatableBody3D", false, false)[0] as Node3D
+	for node: Node in hinge.get_children():
+		if node is MeshInstance3D:
+			node.free()
+	for id: String in ["leaf", "metal"]:
+		var made := MeshInstance3D.new()
+		made.name = id.capitalize()
+		made.mesh = SuburbKit.mesh("doors/room", id)
+		made.position.x = 0.005
+		made.scale = Vector3((door.width - 0.01) / WIDE, (door.height - 0.015) / TALL, 1)
+		made.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if id == "metal":
+			made.visibility_range_end = 14.0
+		hinge.add_child(made)
+	for side: float in [-1.0, 1.0]:
+		var casing := MeshInstance3D.new()
+		casing.name = "Casing"
+		casing.mesh = SuburbKit.mesh("doors/casing", "casing")
+		casing.transform = Transform3D(Basis(Vector3.UP, 0.0 if side > 0.0 else PI), Vector3(0, 0, side * thick / 2.0))
+		casing.scale = Vector3(door.width, door.height / 2.05, 1)
+		casing.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		casing.visibility_range_end = FAR
+		door.add_child(casing)
+
+
+static func _thickness(wall: Node) -> float:
+	for node: Node in wall.get_children():
+		if node is MeshInstance3D:
+			return (node as MeshInstance3D).mesh.get_aabb().size.z
+	return 0.1
 
 
 ## Parts that can move cast no shadow, or every one of the big lamps would draw all its shadows again.
@@ -70,7 +124,7 @@ static func _join_children(parent: Node3D, held: Dictionary) -> void:
 	var heaps: Dictionary[Material, Array] = {}
 	for child: Node in parent.get_children():
 		var piece := child as MeshInstance3D
-		if piece == null or held.has(piece) or not piece.visible or piece.material_override != null or piece.mesh == null or piece.get_child_count() > 0:
+		if piece == null or SuburbKit.is_sculpted(piece) or held.has(piece) or not piece.visible or piece.material_override != null or piece.mesh == null or piece.get_child_count() > 0:
 			continue
 		if piece.mesh.get_surface_count() != 1:
 			continue

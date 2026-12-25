@@ -20,18 +20,17 @@ func _ready() -> void:
 	remember()
 	_jar = pivot(Vector3(0.42, 0.78, 0.04))
 	_pile = pivot(Vector3.ZERO, _jar)
-	lathe([Vector2(0.05, 0), Vector2(0.055, 0.02), Vector2(0.055, 0.1), Vector2(0.044, 0.12), Vector2(0.044, 0.135)], Vector3.ZERO, "glass", _jar)
+	part(SuburbKit.mesh("street/lemonade", "jar"), Vector3.ZERO, _jar)
 	handle("Pay for a cup", Vector3(0.18, 0.22, 0.18), Vector3(0.42, 0.85, 0.04), func(_player: Player) -> void: pay()).name = "Jar"
 	_count = words("", 0.05, Vector3(0.0, 1.33, 0.312), Color("#b3322c"), "hand")
 	# The pitcher, and what is left in it.
-	lathe([Vector2(0.06, 0), Vector2(0.075, 0.03), Vector2(0.07, 0.16), Vector2(0.06, 0.2), Vector2(0.066, 0.23)], Vector3(-0.02, 0.78, 0), "glass")
-	tube([Vector3(-0.09, 0.96, 0), Vector3(-0.14, 0.94, 0), Vector3(-0.14, 0.86, 0), Vector3(-0.09, 0.83, 0)], 0.008, "glass")
-	_juice = lathe([Vector2(0, 0), Vector2(0.056, 0), Vector2(0.07, 0.03), Vector2(0.066, 0.13), Vector2(0, 0.13)], Vector3(-0.02, 0.785, 0), "#ecd66a r0.1 a0.8")
+	part(SuburbKit.mesh("street/lemonade", "pitcher"), Vector3(-0.02, 0.78, 0)).rotation.y = PI
+	_juice = lathe([Vector2(0, 0), Vector2(0.056, 0), Vector2(0.068, 0.03), Vector2(0.069, 0.055), Vector2(0.063, 0.115), Vector2(0.06, 0.13), Vector2(0, 0.13)], Vector3(-0.02, 0.785, 0), "#ecd66a r0.1 a0.8")
 	for i: int in 3:
-		var slice := cylinder(0.026, 0.006, Vector3(-0.04 + 0.03 * i, 0.905 - 0.012 * i, 0.02 * (i % 2)), "#f3e06a r0.4")
+		var slice := part(SuburbKit.mesh("street/lemonade", "slice"), Vector3(-0.04 + 0.03 * i, 0.905 - 0.012 * i, 0.02 * (i % 2)))
 		slice.rotation = Vector3(0.4 * i, 0, 0.5)
 	for i: int in 6:
-		lathe([Vector2(0.026, 0), Vector2(0.036, 0.085)], Vector3(-0.4, 0.78 + 0.014 * i, 0.06), "#f7f4ec r0.8")
+		part(SuburbKit.mesh("street/lemonade", "cup"), Vector3(-0.4, 0.78 + 0.014 * i, 0.06))
 	_pitcher = handle("Pour a cup of lemonade", Vector3(0.62, 0.3, 0.26), Vector3(-0.18, 0.9, 0.02), _serve)
 	_pitcher.name = "Pitcher"
 	_pour = loop("loop_pour", Vector3(-0.02, 0.9, 0), -14.0, 8.0)
@@ -67,7 +66,7 @@ func _serve(player: Player) -> void:
 	_pour.play()
 	get_tree().create_timer(1.1, false).timeout.connect(_pour.stop)
 	var cup := Held.new(&"suburb_lemonade", "Cup of lemonade", Vector3(0.08, 0.1, 0.08))
-	part(Shapes.lathe(PackedVector2Array([Vector2(0.0, 0.004), Vector2(0.028, 0.004), Vector2(0.038, 0.095)]), Blocks.material("#f7f4ec r0.8")), Vector3.ZERO, cup)
+	part(SuburbKit.mesh("street/lemonade", "cup"), Vector3.ZERO, cup)
 	var drink := part(Blocks.cylinder_mesh(Vector3(0.066, 0.004, 0.066), "#ecd66a r0.1"), Vector3(0, 0.08, 0), cup)
 	cup.verb = "Drink"
 	cup.data = {"left": 3}
@@ -92,6 +91,6 @@ func _set_coins(now: int) -> void:
 	for old: Node in _pile.get_children():
 		old.queue_free()
 	for i: int in mini(coins, 40):
-		var coin := cylinder(0.0105, 0.002, Vector3(cos(i * 2.4) * 0.03 * ((i % 3) + 1) / 3.0, 0.006 + 0.0022 * i, sin(i * 2.4) * 0.03 * ((i % 3) + 1) / 3.0), "#c9ccd0 r0.3 m0.9", _pile)
+		var coin := cylinder(0.0105, 0.002, Vector3(cos(i * 2.4) * 0.03 * ((i % 3) + 1) / 3.0, 0.012 + 0.0022 * i, sin(i * 2.4) * 0.03 * ((i % 3) + 1) / 3.0), "#c9ccd0 r0.3 m0.9", _pile)
 		coin.rotation = Vector3(0.12 * sin(i * 3.0), 0, 0.12 * cos(i * 5.0))
 	_count.text = "SOLD TODAY: %d" % coins
