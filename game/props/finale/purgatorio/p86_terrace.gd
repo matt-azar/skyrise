@@ -10,7 +10,7 @@ func _ready() -> void:
 	marble.set_shader_parameter(&"rim", 0.22)
 	marble.set_shader_parameter(&"seen", Vector2(1.0, 0.6))
 	marble.set_shader_parameter(&"shine", 0.10)
-	for row: Array in [["p86_angel", -9.6, 2.1, 35.0, 1.12], ["p86_dante", -11.7, -0.7, 82.0, 1.0], ["p86_virgil", -10.6, -2.0, 150.0, 1.0]]:
+	for row: Array in [["p86_angel", -9.6, 2.1, 35.0, 1.12], ["p86_dante", -11.9, -1.45, 82.0, 1.0], ["p86_virgil", -10.7, -2.55, 140.0, 1.0]]:
 		var one := FinaleFigures.one(row[0], marble)
 		var x: float = row[1]
 		one.position = Vector3(x, 0.02, P86Scene.arc(x) + float(row[2]))

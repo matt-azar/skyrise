@@ -135,7 +135,7 @@ def terrace(p):
     mass = broken(p, join(cliff, shoulder, k=1.0), 3)
     far, high, went = along(STAIR_LINE, p)
     wide = 1.75 + 0.10 * np.maximum(y - high, 0) + 0.25 * np.sin(went * 0.7)
-    cleft = rough(p, np.maximum(far - wide, high - RAMP[0] - y), 0.35, 2.4, 13, 3, beds=0.8)
+    cleft = -broken(p, -np.maximum(far - wide, high - RAMP[0] - y), 13, 0.55)
     cleft = np.maximum(cleft, high - RAMP[0] - y)
     # Where the garden lies, this rock stays under it.
     mass = np.where(x > 31, np.maximum(mass, y - (TOP - 0.35 + 2.6 * np.clip((far - 2.2) / 1.5, 0, 1) * np.clip((37 - x) / 4, 0, 1))), mass)
@@ -228,7 +228,7 @@ def solid(name, place, bounds, cell, faces):
     flat = np.stack(np.meshgrid(axes[1], axes[2], indexing="ij"), -1).reshape(-1, 2)
     field = np.stack([place(np.column_stack([np.full(len(flat), x), flat])).reshape(count[1], count[2]).astype(np.float32) for x in axes[0]])
     points, tris, _, _ = marching_cubes(field, 0.0)
-    points, tris = (points * cell + low).astype(np.float32), tris[:, ::-1].astype(np.int32)
+    points, tris = (points * cell + low).astype(np.float32), tris.astype(np.int32)
     if len(tris) > faces:
         points, tris = fast_simplification.simplify(points, tris, target_reduction=1 - faces / len(tris), agg=4)
     return points, tris

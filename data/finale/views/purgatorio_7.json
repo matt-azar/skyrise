@@ -156,6 +156,19 @@
 		"pitch": 8
 	},
 	{
+		"name": "purgatorio_7_top_day",
+		"level": 86,
+		"finale": true,
+		"at": [
+			31.5,
+			12.6,
+			4.0
+		],
+		"yaw": -55,
+		"pitch": 4,
+		"done": true
+	},
+	{
 		"name": "purgatorio_7_morning",
 		"level": 86,
 		"finale": true,

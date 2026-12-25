@@ -42,8 +42,8 @@ void fragment() {
 	float leafy = smoothstep(0.30, 0.65, lump(r.xz / max(r.y, 0.08) * 0.8 + at.xz * 0.3)) * smoothstep(0.75, 0.2, r.y);
 	sky = mix(sky, vec3(0.03, 0.055, 0.015) * (finale_sky.rgb + finale_key_b_color.rgb * 0.35), leafy * 0.75);
 	float glitter = pow(max(dot(r, finale_key_b.xyz), 0.0), 220.0) * 1.6 + pow(max(dot(r, finale_key_b.xyz), 0.0), 24.0) * 0.10;
-	vec3 color = sky * mirrors + finale_key_b_color.rgb * glitter * ground.r;
-	float body = 0.42 * (1.0 - smoothstep(0.6, 1.0, abs(along.x)));
+	vec3 color = sky * mirrors * 0.8 + finale_key_b_color.rgb * glitter * ground.r;
+	float body = 0.50 * (1.0 - smoothstep(0.6, 1.0, abs(along.x)));
 	vec3 deep = brown.rgb * (finale_sky.rgb * 0.8 + finale_key_b_color.rgb * ground.r * 0.3);
 	float woke = exp(-pow((along.y - silver_at) / 2.2, 2.0)) + 0.35 * smoothstep(silver_at, silver_at - 3.0, along.y) * smoothstep(silver_at - 40.0, silver_at - 5.0, along.y);
 	color += silver.rgb * woke * (0.25 + 2.0 * pow(h, 3.0));

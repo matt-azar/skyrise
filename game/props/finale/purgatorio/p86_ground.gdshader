@@ -46,12 +46,12 @@ void fragment() {
 	vec4 seen = texture(ground_map, (place.xz - vec2(32.0, -52.0)) / 104.0);
 	vec3 soil = texture(earth, place.xz / 2.4).rgb;
 	float worn = smoothstep(0.35, 0.95, seen.g * 0.8 + (dot(soil, vec3(0.5)) - 0.25));
-	vec3 color = mix(grass, soil * vec3(1.25, 1.08, 0.85), worn * 0.85);
+	vec3 color = mix(grass, soil * vec3(0.85, 0.80, 0.68), worn * 0.85);
 	float green = smoothstep(0.35, 0.65, COLOR.a + (wide - 0.3) * 0.5);
 	color = mix(rock, color, green);
-	float under = smoothstep(water + 0.10, water - 0.05, place.y);
+	float under = smoothstep(water + 0.10, water - 0.05, place.y) * smoothstep(0.2, 0.6, n.y);
 	vec3 stones = texture(pebbles, place.xz / 1.5).rgb;
-	color = mix(color, stones * vec3(1.05, 0.95, 0.75), under);
+	color = mix(color, stones * vec3(0.80, 0.62, 0.40), under);
 	vec3 bent = normalize(n + vec3(mix(rock_bump.x, bump.x, green), 0.0, mix(rock_bump.y, bump.y, green)) * depth);
 	float sunny = seen.r * COLOR.b;
 	vec3 light = finale_light(place, bent, COLOR.r * mix(0.75, 1.0, seen.b), vec2(COLOR.g, 0.0), 0.2);

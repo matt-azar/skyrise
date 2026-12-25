@@ -13,6 +13,7 @@ const EMBERS := preload("res://game/props/finale/purgatorio/p86_embers.gdshader"
 const SPARK := preload("res://game/props/finale/purgatorio/p86_spark.gdshader")
 const BURNING := preload("res://game/props/finale/purgatorio/p86_burning.gdshader")
 const GLASS := preload("res://game/props/finale/purgatorio/p86_glass.gdshader")
+const SOUL := preload("res://game/props/finale/purgatorio/p86_soul.gdshader")
 const HEAT := preload("res://game/props/finale/purgatorio/p86_heat.gdshader")
 const HAND := preload("res://game/props/finale/purgatorio/p86_hand.gdshader")
 const FRONT := 5.6 ## Where the fire begins, on either side of x = 0.
@@ -138,6 +139,8 @@ func _put_back(who: Player, at: Vector3) -> void:
 		who.place(to_global(Vector3(inner.x, P86Garden.height(inner) + 0.3, inner.y)))
 	else:
 		var x := clampf(at.x, -39.0, 10.5)
+		if Vector2(at.x, at.z).length() < 8.0: # Put here by no gate, in the middle of the rock.
+			x = -37.0
 		who.place(to_global(Vector3(x, 0.3, P86Scene.arc(x))))
 
 
@@ -378,8 +381,7 @@ func _blow_hall() -> void:
 		light.set_shader_parameter(&"bright", 1.7)
 		end.material_override = light
 	var faint := ShaderMaterial.new()
-	faint.shader = GLASS
-	faint.set_shader_parameter(&"dim", 0.75)
+	faint.shader = SOUL
 	# Faces, sunk in the glass. They look at whoever goes by.
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 27

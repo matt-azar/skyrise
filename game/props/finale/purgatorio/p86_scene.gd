@@ -129,9 +129,9 @@ func _look_from(at: Vector3) -> void:
 func _color_the_air() -> void:
 	var dawn := smoothstep(0.0, 0.45, hour)
 	var gold := smoothstep(0.35, 1.0, hour)
-	var above := Color("#39508c").lerp(Color("#a98fb8"), dawn).lerp(Color("#7fa4d8"), gold)
+	var above := Color("#4c629a").lerp(Color("#a98fb8"), dawn).lerp(Color("#7fa4d8"), gold)
 	var below := Color("#1c1f38").lerp(Color("#7a5566"), dawn).lerp(Color("#6a6a3c"), gold)
-	_ground.shine("above", above, lerpf(0.42, 0.62, dawn) + 0.10 * gold)
+	_ground.shine("above", above, lerpf(0.62, 0.62, dawn) + 0.10 * gold)
 	_ground.shine("below", below, lerpf(0.30, 0.42, dawn))
 	_ground.shine("key_b", Color("#ff6a4a").lerp(Color("#ffb873"), gold), 2.9 * smoothstep(0.18, 1.0, hour))
 	var air := _ground.air
