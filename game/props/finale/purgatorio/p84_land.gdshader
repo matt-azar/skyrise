@@ -167,7 +167,7 @@ void fragment() {
 			float coals = mix(1.0, 0.62 + 0.75 * p84_clouds(local.xz * 26.0 + TIME * 0.05), clear_);
 			float ash = mix(1.0, 0.45, blown) * mix(1.0, 0.75 + 0.25 * smoothstep(0.3, 0.6, p84_cloud(local.xz * 34.0)), clear_);
 			vec3 gold = mix(vec3(1.0, 0.36, 0.075), vec3(1.0, 0.60, 0.22), clamp(power * 0.75, 0.0, 1.0));
-			fire += gold * power * open_ * coals * ash * 3.4;
+			fire += gold * power * open_ * coals * ash * mix(3.4, 1.35, clear_) * mix(1.0, 1.0 - 0.35 * smoothstep(0.03, 0.0, -far), clear_); // From close by they are embers in a hollow.
 			fire += gold * power * exp(-max(far, 0.0) * 26.0) * (1.0 - open_) * 0.30 * inside * color;
 		}
 		// The dust between them is lit too.

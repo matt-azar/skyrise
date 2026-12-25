@@ -111,6 +111,14 @@ def ladle(body):
     return trimesh.util.concatenate([bar, _bowl(far + [0, -0.03, 0.1], 0.12, 0.09)])
 
 
+def _facing_out(make):
+    def made(body):
+        mesh = make(body)
+        mesh.invert()
+        return mesh
+    return made
+
+
 def apple(body):
     ball = trimesh.creation.icosphere(3, 0.042)
     ball.vertices += body.at["wrist.R"] + body.turned["wrist.R"] @ (body.joints["finger3-1.R-head"] - body.head("wrist.R") if "finger3-1.R-head" in body.joints else np.array([0, -0.08, 0])) + [0, 0.05, 0]
@@ -148,8 +156,8 @@ FIGURES = {
     # Hands clasped over the back of the head.
     "p84_covered": {"body": {"weight": 0.55, "old": 0.4, "fat": 0.4}, "hair": True, "pose": {**BOUND_LEGS, "tilt": (91, 0, 0), "head": (-2, 0, 0), "arm_l": ((0.95, 0.1, 0.3), (-0.72, 0.4, 0.42)), "arm_r": ((-0.95, 0.1, 0.3), (0.72, 0.34, 0.42)), "hand_l": (-0.9, -0.05, 0.3), "hand_r": (0.9, 0.05, 0.25), "curl_l": 0.35, "curl_r": 0.35}, "add": [ANKLES], "faces": 9000},
     # Pope Adrian: on his face in the great cloak, one hand open toward the keys. The head is lifted a little to the side to speak.
-    "p84_adrian": {"body": {"old": 0.9, "weight": 0.2}, "hair": "tonsure", "pose": {**BOUND_LEGS, "tilt": (86, 0, 0), "bend": (-8, 0, 0), "head": (-10, 38, 0), "arm_l": ((0.55, -0.12, 1), (0.15, -0.12, 1)), "arm_r": ((-0.8, -0.18, 0.6), (0.85, -0.06, 0.55)), "hand_l": (0.1, -0.02, 1), "curl_l": 0.15, "curl_r": 0.3},
-                   "cloth": {"kind": "cloak", "length": 1.75, "open": 0.95, "wide": 0.92, "folds": 13, "fine": 190}, "faces": 15000},
+    "p84_adrian": {"body": {"old": 0.9, "weight": 0.2}, "hair": "tonsure", "pose": {**BOUND_LEGS, "tilt": (86, 0, 0), "bend": (-8, 0, 0), "head": (-10, 38, 0), "arm_l": ((0.85, -0.12, 0.6), (-0.9, -0.05, 0.45)), "arm_r": ((-0.8, -0.16, 0.62), (0.75, 0.02, 0.6)), "curl_l": 0.2, "curl_r": 0.25},
+                   "cloth": {"kind": "cloak", "length": 1.62, "open": 1.3, "wide": 0.74, "folds": 13, "fine": 190}, "faces": 15000},
     # Statius, risen, with a hand to his breast, who looks down on those who still lie there.
     "p84_statius": {"body": {"old": 0.3}, "hair": True, "pose": {"bend": (6, 0, 0), "head": (20, 16, 0), "arm_l": ((0.22, -1, 0.15), (0.35, -0.55, 0.85)), "arm_r": ((-0.28, -1, 0.2), (0.62, 0.45, 0.72)), "hand_l": (0.3, -0.3, 1), "hand_r": (0.8, 0.35, 0.1), "curl_l": 0.1, "curl_r": 0.15,
                     "leg_l": ((0.1, -1, 0.2), (0.02, -1, -0.12)), "leg_r": ((-0.1, -1, -0.05), (0, -1, -0.12))}, "cloth": {"kind": "cloak", "length": 1.42, "folds": 11}, "add": [wreath], "faces": 14000},
@@ -162,7 +170,7 @@ FIGURES |= {name + "_far": {**FIGURES[name], "faces": 1500} for name in LYING}
 RELIEF = {
     # Midas at his table lifts an apple that has turned to gold.
     "p84_midas": {"body": {"old": 0.6, "weight": -0.3}, "hair": True, "pose": {"bend": (6, 0, 0), "head": (4, 0, 0), "mouth": 0.5, "arm_l": ((0.4, -0.85, 0.35), (0.25, 0.05, 1)), "arm_r": ((-0.35, -0.6, 0.75), (0.1, 0.65, 0.7)), "hand_r": (0, 0.8, 0.5), "curl_r": 0.6, "curl_l": 0.1,
-                  "leg_l": ((0.16, -0.12, 1), (0.02, -1, 0.05)), "leg_r": ((-0.16, -0.12, 1), (-0.02, -1, -0.25)), "foot_l": (0, -0.1, 1), "foot_r": (0, -0.3, 1)}, "cloth": {"kind": "cloak", "length": 1.3, "open": 0.4}, "add": [crown, apple, stool], "faces": 12000},
+                  "leg_l": ((0.16, -0.12, 1), (0.02, -1, 0.05)), "leg_r": ((-0.16, -0.12, 1), (-0.02, -1, -0.25)), "foot_l": (0, -0.1, 1), "foot_r": (0, -0.3, 1)}, "cloth": {"kind": "cloak", "length": 1.3, "open": 0.4}, "add": [_facing_out(crown), apple, stool], "faces": 12000},
     # Midas's daughter, who ran to him.
     "p84_daughter": {"body": {"sex": "female", "height": 1.5, "weight": -0.2}, "hair": True, "pose": {"tilt": (12, 0, 0), "head": (-12, 0, 0), "arm_l": ((0.2, -0.1, 1), (0.05, 0.4, 1)), "arm_r": ((-0.2, -0.3, 1), (-0.05, 0.35, 1)), "curl_l": 0.1, "curl_r": 0.1,
                      "leg_l": ((0.08, -0.85, 0.6), (0.0, -0.95, -0.35)), "leg_r": ((-0.08, -0.9, -0.4), (0, -0.7, -0.75)), "foot_r": (0, -0.85, 0.4)}, "cloth": {"kind": "cloak", "length": 1.15, "wind": (0, 0.5, -4)}, "faces": 8000},

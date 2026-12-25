@@ -175,6 +175,14 @@ func _lay_steps(id: String, foot: Vector3, west: bool, run: float, high: float, 
 	var lean := atan2(high, run)
 	solid.transform = steps.transform * Transform3D(Basis(Vector3.BACK, lean), Vector3(run / 2.0, high / 2.0 + 0.09, 0)) * Transform3D(Basis.IDENTITY, Vector3(0, -0.2, 0))
 	add_child(solid)
+	# The slope ends a little higher than the ground above, so it leads down to that too.
+	var over := CollisionShape3D.new()
+	var lip := BoxShape3D.new()
+	var falls := atan2(0.17, 0.9)
+	lip.size = Vector3(0.96, 0.3, wide)
+	over.shape = lip
+	over.transform = steps.transform * Transform3D(Basis(Vector3.BACK, -falls), Vector3(run + 0.42, high + 0.01, 0)) * Transform3D(Basis.IDENTITY, Vector3(0, -0.15, 0))
+	add_child(over)
 
 
 func _stand_lamps() -> void:

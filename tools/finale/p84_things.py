@@ -155,21 +155,27 @@ def nicholas():
 # Small things.
 
 def tiara():
-    parts = [lathe([(0.082, 0.0), (0.09, 0.0), (0.105, 0.09), (0.112, 0.17), (0.1, 0.25), (0.07, 0.31), (0.025, 0.345), (0.0, 0.35)], 40)]
-    for y, r in ((0.02, 0.094), (0.12, 0.112), (0.215, 0.11)):
-        parts.append(lathe([(r, 0.0), (r + 0.008, 0.002), (r + 0.008, 0.02), (r, 0.022)], 40, (0, y, 0)))
-        for i in range(10):
-            a = 2 * np.pi * i / 10 + y
-            at = np.array([np.sin(a), 0, np.cos(a)])
-            parts += [ball(at * (r + 0.009) + [0, y + 0.011, 0], 0.0065, 1), ball(at * (r + 0.004) + [0, y + 0.042, 0], (0.009, 0.016, 0.009), 1)]
-            for s in (-1, 1):
-                b = a + s * 0.12
-                parts.append(ball(np.array([np.sin(b), 0, np.cos(b)]) * (r + 0.004) + [0, y + 0.03, 0], (0.008, 0.009, 0.008), 1))
-    parts += [ball((0, 0.36, 0), 0.014, 2), _slab((-0.005, 0.37, -0.005), (0.005, 0.42, 0.005), 0.001), _slab((-0.018, 0.392, -0.005), (0.018, 0.402, 0.005), 0.001)]
-    whole = trimesh.util.concatenate(parts)
-    whole.apply_transform(trimesh.transformations.euler_matrix(np.radians(78), 0, np.radians(12)))
-    whole.vertices[:, 1] -= whole.vertices[:, 1].min() + 0.03
-    return whole
+    """The white cap of a pope, and apart from it its three golden crowns."""
+    cap = lathe([(0.082, 0.0), (0.09, 0.0), (0.105, 0.09), (0.112, 0.17), (0.1, 0.25), (0.07, 0.31), (0.025, 0.345), (0.0, 0.35)], 40)
+    parts = []
+    for y, r in ((0.02, 0.092), (0.12, 0.109), (0.215, 0.108)):
+        parts.append(lathe([(r, 0.0), (r + 0.007, 0.002), (r + 0.007, 0.018), (r, 0.02)], 48, (0, y, 0)))
+        for i in range(8):
+            a = 2 * np.pi * i / 8 + y * 3
+            for turn, up, size in ((0, 0.030, (0.008, 0.012, 0.004)), (0, 0.047, (0.0055, 0.008, 0.004)), (-0.09, 0.034, (0.008, 0.005, 0.004)), (0.09, 0.034, (0.008, 0.005, 0.004)), (np.pi / 8, 0.023, (0.005, 0.007, 0.004))):
+                leaf = ball((0, 0, 0), size, 1)
+                leaf.apply_transform(trimesh.transformations.rotation_matrix(a + turn, (0, 1, 0)))
+                wide = np.interp(y + up, [0, 0.09, 0.17, 0.25, 0.31], [0.09, 0.105, 0.112, 0.1, 0.07]) + 0.002
+                leaf.vertices += np.array([np.sin(a + turn) * wide, y + up, np.cos(a + turn) * wide])
+                parts.append(leaf)
+    parts += [ball((0, 0.355, 0), 0.013, 2), _slab((-0.004, 0.365, -0.004), (0.004, 0.41, 0.004), 0.001), _slab((-0.015, 0.386, -0.004), (0.015, 0.394, 0.004), 0.001)]
+    gold = trimesh.util.concatenate(parts)
+    turn = trimesh.transformations.euler_matrix(np.radians(64), 0, np.radians(12))
+    low = trimesh.transform_points(cap.vertices, turn)[:, 1].min() + 0.02
+    for mesh in (cap, gold):
+        mesh.apply_transform(turn)
+        mesh.vertices[:, 1] -= low
+    return cap, gold
 
 
 def key(turned):
@@ -411,7 +417,9 @@ if __name__ == "__main__":
         for name, made in (("relief_midas", midas), ("relief_crassus", crassus), ("relief_nicholas", nicholas)):
             add(name, trimesh.util.concatenate(made() + frame()), 24000)
         kept.write_bytes(pickle.dumps(PARTS))
-    add("tiara", tiara(), 9000, 0.3)
+    cap, gold = tiara()
+    add("tiara", cap, None, 0.3)
+    add("tiara_gold", gold, 9000, 0.3)
     add("keys", keys(), 9000, 0.3)
     add("purse", _bag(np.array([0, 0.08, 0]), 0.13, 4), 4000, 0.4)
     add("purse_empty", empty_purse(), 4000, 0.4)

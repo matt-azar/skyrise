@@ -12,6 +12,7 @@ varying vec3 facing;
 
 void vertex() {
 	own = VERTEX;
+	VERTEX.z += max(VERTEX.z - 0.08, 0.0) * 2.6; // The arm reaches past the edge of the view.
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }

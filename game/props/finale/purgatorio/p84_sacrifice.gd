@@ -207,10 +207,12 @@ func _hold_hand(share: float) -> void:
 	_hand.visible = share > 0.01
 	var back := _held.reach.side()
 	var out := _held.out
-	var there := _held.at + Vector3.UP * lerpf(0.40, 0.13, out) + back * 0.12
-	var away := _held.at + back * 0.75 + Vector3.UP * 0.25
+	var right := Vector3.UP.cross(back).normalized()
+	# It comes from the right, so that the flame is seen until the palm closes over it.
+	var there := _held.at + Vector3.UP * lerpf(0.30, 0.12, out) + back * 0.13 + right * lerpf(0.13, 0.015, smoothstep(0.1, 0.9, out))
+	var away := _held.at + back * 0.8 + Vector3.UP * 0.2 + right * 0.25
 	_hand.position = away.lerp(there, share) + Vector3(sin(Time.get_ticks_msec() * 0.004), sin(Time.get_ticks_msec() * 0.0053), 0) * 0.002
-	_hand.basis = Basis(Vector3.UP.cross(back).normalized(), Vector3.UP, back).rotated(Vector3.UP.cross(back).normalized(), 0.32)
+	_hand.basis = Basis(right, Vector3.UP, back).rotated(right, -0.28).rotated(Vector3.UP, 0.22)
 	_palm.set_shader_parameter(&"fire", 1.0 - out)
 	_palm.set_shader_parameter(&"flame", to_global(_held.at + Vector3.UP * lerpf(0.2, 0.05, out)))
 

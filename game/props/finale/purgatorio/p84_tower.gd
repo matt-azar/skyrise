@@ -64,7 +64,8 @@ func set_up(scenery: P84Scenery, dust: ShaderMaterial, given: String) -> void:
 	_name.font = Lettering.font("garamond_italic")
 	_name.font_size = 96
 	_name.pixel_size = 0.0021
-	_name.outline_size = 0
+	_name.outline_size = 26
+	_name.outline_modulate = Color(0.10, 0.055, 0.04, 0.0)
 	_name.modulate = Color(1.7, 1.1, 0.55, 0.0)
 	_name.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	add_child(_name)
@@ -115,6 +116,7 @@ func show_name(one: Lit, eye: Vector3) -> void:
 	var fade := create_tween()
 	if one == null:
 		fade.tween_property(_name, "modulate:a", 0.0, 0.5)
+		fade.parallel().tween_property(_name, "outline_modulate:a", 0.0, 0.5)
 		return
 	var away := one.at - eye
 	away.y = 0.0
@@ -123,7 +125,9 @@ func show_name(one: Lit, eye: Vector3) -> void:
 	_name.basis = Basis(away.cross(Vector3.UP), away, Vector3.UP)
 	_name.position = one.at + away * 0.42 + Vector3.UP * 0.05
 	_name.modulate.a = 0.0
+	_name.outline_modulate.a = 0.0
 	fade.tween_property(_name, "modulate:a", 1.0, 0.7)
+	fade.parallel().tween_property(_name, "outline_modulate:a", 0.8, 0.7)
 
 
 func _image() -> Image:

@@ -4,8 +4,8 @@ extends Prop
 ## and coins that don't last in the hand.
 
 const PURSE := Vector3(-10.9, 0, -4.3)
-const KEYS := Vector3(-1.75, 0, -5.55)
-const TIARA := Vector3(-1.55, 0, -7.35)
+const KEYS := Vector3(-1.45, 0, -5.75)
+const TIARA := Vector3(-1.5, 0, -7.05)
 const COINS: Array[Vector2] = [Vector2(-13.3, -3.5), Vector2(4.1, 4.5), Vector2(12.9, -8.7), Vector2(17.3, 1.4)]
 const LASTS := 3.5 ## Seconds that gold stays gold in the hand.
 const POURS := 3.2
@@ -23,10 +23,14 @@ var _keys_at := Vector3.ZERO
 
 func _ready() -> void:
 	var scenery := P84Scenery.of(self)
-	_gold = scenery.paint("figure", {"color": Color("#d69a3c"), "metal": 0.85, "roughness": 0.35, "dusty": 0.35, "seen": Vector2(0.8, 1.0), "rim": 0.5})
+	_gold = scenery.paint("figure", {"color": Color("#e8b85c"), "metal": 0.85, "roughness": 0.35, "dusty": 0.2, "lies_low": 0.0, "seen": Vector2(0.8, 1.0), "rim": 0.5})
 	var ground := P84Ground.of()
-	scenery.put("tiara", _gold, to_local(scenery.to_global(ground.on(TIARA.x, TIARA.z, 0.02))), self).rotation.y = 2.2
-	_lay_keys(scenery, ground.on(KEYS.x, KEYS.z, 0.0))
+	var silk := scenery.paint("figure", {"color": Color("#efe6d6"), "seen": Vector2(0.8, 1.0), "rim": 0.5, "dusty": 0.3, "lies_low": 0.3})
+	for part: String in ["tiara", "tiara_gold"]:
+		var laid := scenery.put(part, silk if part == "tiara" else _gold, to_local(scenery.to_global(ground.on(TIARA.x, TIARA.z, 0.0))), self)
+		laid.rotation.y = 2.2
+		laid.scale = Vector3.ONE * 1.12
+	_lay_keys(scenery, ground.on(KEYS.x, KEYS.z, 0.045))
 	_lay_purse(scenery, ground.on(PURSE.x, PURSE.z, 0.0))
 	for i: int in COINS.size():
 		_lay_coin(scenery, ground.on(COINS[i].x, COINS[i].y, 0.012), i)

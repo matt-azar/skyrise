@@ -3,7 +3,7 @@ extends FinaleSuite
 
 const LOVED: Dictionary[String, float] = {"hotel": 9000.0, "arcade": 5000.0, "cathedral": 7000.0, "aquarium": 6000.0, "lobby": 2000.0, "casino": 4000.0}
 const DOWN: Array[Vector3] = [Vector3(-19.4, 0, -4.6), Vector3(-19.2, 0, -8.3), Vector3(-4.6, 0, -8.3), Vector3(-4.6, 0, -4.4)]
-const UP: Array[Vector3] = [Vector3(18.6, 0, 0), Vector3(18.7, 0, -5.4), Vector3(19.6, 0, -6.6), Vector3(29.4, 0, -6.6)]
+const UP: Array[Vector3] = [Vector3(16.6, 0, 0), Vector3(16.9, 0, -4.0), Vector3(19.4, 0, -6.6), Vector3(29.4, 0, -6.6)]
 
 
 func test_purgatorio_sacrifice() -> void:

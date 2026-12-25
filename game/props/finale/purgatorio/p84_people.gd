@@ -35,7 +35,7 @@ func _ready() -> void:
 		(kinds[kind] as Array).append(entry)
 	for kind: String in kinds:
 		_lay(kind, kinds[kind], flesh)
-	adrian = _one(people[ADRIAN], scenery.paint("figure", {"color": Color("#ddd0ba"), "seen": Vector2(0.8, 1.0), "rim": 0.55, "dusty": 0.8}))
+	adrian = _one(people[ADRIAN], scenery.paint("figure", {"color": Color("#eee2cc"), "seen": Vector2(0.9, 1.0), "rim": 0.7, "dusty": 0.55}))
 	_lying = _one(people[STATIUS], scenery.paint("figure", {"color": Color("#c9b9a2"), "seen": Vector2(float(people[STATIUS][5]), float(people[STATIUS][6]))}))
 	statius = FinaleFigures.one("p84_statius", scenery.paint("figure", {"color": Color("#e4d9c6"), "rim": 0.6, "dusty": 0.35, "seen": Vector2(0.9, 1.0)}))
 	statius.position = P84Ground.of().on(STANDS.x, STANDS.z, -0.02)

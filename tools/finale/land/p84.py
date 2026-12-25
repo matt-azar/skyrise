@@ -51,7 +51,7 @@ NEAR = [("p84_adrian", 0.4, -6.4, 262), ("p84_stretched", -11.4, -6.0, 140), ("p
 STATIUS = 12 # Of these, who rises at the end. Also in p84_people.gd.
 FAR = ["p84_bound", "p84_bound_old", "p84_stretched", "p84_veiled", "p84_cross", "p84_folded", "p84_covered"]
 SINK = {"p84_adrian": 0.03, "p84_veiled": 0.05, "p84_folded": 0.07, "p84_covered": 0.05}
-FREE = [(-5.0, -8.3, 2.2), (2.4, -9.8, 1.8), (8.6, -9.8, 1.8), (14.8, -9.8, 1.8), (20.2, -6.6, 2.6), (-2.6, -9.3, 1.6), (18.0, -8.8, 1.7), (-1.6, 9.6, 1.0), (12.4, 9.4, 1.0)]
+FREE = [(-1.4, -6.3, 1.5), (-5.0, -8.3, 2.2), (2.4, -9.8, 1.8), (8.6, -9.8, 1.8), (14.8, -9.8, 1.8), (20.2, -6.6, 2.6), (-2.6, -9.3, 1.6), (18.0, -8.8, 1.7), (-1.6, 9.6, 1.0), (12.4, 9.4, 1.0)]
 
 
 def people():
@@ -129,7 +129,9 @@ def ground(x, z):
 
 
 def dust(p):
-    return (p[:, 1] - ground(p[:, 0], p[:, 2])) * 0.85
+    # It ends where the drop begins, so that the sea shows behind the stones of the rim.
+    over = p[:, 2] - rim(p[:, 0]) + 0.35 + 0.35 * noise(p, 1.4, 9, 3)
+    return np.maximum((p[:, 1] - ground(p[:, 0], p[:, 2])) * 0.85, over * 0.75)
 
 
 def bed(p):
@@ -172,9 +174,10 @@ def place(p):
     a, b, m = STAIR_DOWN
     clear = box(p, (a - 1.0, -0.5, m - 1.42), (b + 1.5, tall + 5.0, m + 1.35))
     slope = tall * (1 - np.clip((x - a) / (b - a), 0, 1))
-    d = np.maximum(d, -np.maximum(clear, slope - 0.13 - y))
+    under = 0.13 * smooth(a, a + 0.25, x)
+    d = np.maximum(d, -np.maximum(clear, slope - under - y))
     # The steps themselves are in p84_things.py, and lie on this ramp.
-    tread = slope - 0.13
+    tread = slope - under
     d = np.minimum(d, np.maximum(np.maximum(y - tread, np.abs(z - m + 0.05) - 1.45), np.maximum(a - 0.2 - x, x - b)))
     a, b, m = STAIR_UP
     rise = np.clip((x - a) / (b - a), 0, 1)
@@ -295,11 +298,16 @@ def growing():
             ok &= ~((np.abs(z - STAIR_DOWN[2]) < 1.5) & (x < -4.0) & (x > -19))
             if name == "p84":
                 ok &= y > ground(x, z) * ((z > -13) & (z < rim(x)) & (x > -18) & (x < 34)) - 9 * ~((z > -13) & (z < rim(x)) & (x > -18) & (x < 34)) + 0.06
+            for a in PANELS:
+                ok &= ~((np.abs(x - a) < 2.7) & (z < -8.6) & (y < 4.6))
+            for m in PEOPLE:
+                if m[4]:
+                    ok &= np.hypot(x - m[1], z - m[2]) > (2.6 if m[0] == "p84_adrian" else 1.2)
             patch = noise(middle, 2.6, 51, 3)
-            for kind, share, high in (("grass", 1.1, 14), ("thyme", 0.16, 12), ("broom", 0.055, 27)):
+            for kind, share, high in (("grass", 1.1, 14), ("thyme", 0.12, 12), ("broom", 0.055, 27)):
                 want = ok & (y < high) & (patch > {"grass": -0.12, "thyme": 0.05, "broom": 0.0}[kind])
                 if name == "p84_dust":
-                    share = share * {"grass": 0.5, "thyme": 0.35, "broom": 0.12}[kind]
+                    share = share * {"grass": 0.5, "thyme": 0.0, "broom": 0.12}[kind]
                 share = share * np.where(y < 5, 1.6, 0.6)
                 for i in np.flatnonzero(want & (dice.random(len(f)) < size * share)):
                     made[kind].append([round(float(a), 2) for a in middle[i] - n[i] * 0.02] + [round(float(dice.uniform(0.7, 1.35)), 2), round(float(light[i, 1]), 2), round(float(light[i, 2]), 2)])
