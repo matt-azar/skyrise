@@ -4,6 +4,7 @@
 // Everything is fixed to the figure itself, so nothing swims when it moves.
 // Give that shader no uniform with the name of a local variable in here, such as `stain`: Godot mixes them up, and the
 // figure shows as a flat shape of one color.
+#include "finale_detail.gdshaderinc"
 
 uniform sampler2D figure_tool : hint_default_black, repeat_enable, filter_linear_mipmap;
 uniform sampler2D figure_worn : hint_default_black, repeat_enable, filter_linear_mipmap;
@@ -52,8 +53,9 @@ vec3 figure_carving(vec3 color, float veins, float openness, float shape, vec3 p
 	vec4 worn = vec4(0.5, 0.5, 1.0, 0.1);
 	float raised = max(shape, 0.0);
 	float hollow = max(-shape, 0.0);
-	if (far < 16.0) {
-		float near = smoothstep(16.0, 7.0, far);
+	float reach = mix(0.45, 1.0, finale_detail); // How far off the marks still show.
+	if (far < 16.0 * reach) {
+		float near = smoothstep(16.0, 7.0, far / reach);
 		// Some places were finished smooth, and in the hollows the tool still shows.
 		float rough = marks * (0.25 + 0.75 * smoothstep(0.35, 0.7, stain + hollow * 0.4 - raised * 0.3)) * near;
 		cut = figure_bend(figure_tool, q / cut_size, w, bent, rough * 1.1);
@@ -85,18 +87,19 @@ vec3 figure_carving(vec3 color, float veins, float openness, float shape, vec3 p
 }
 
 // All of it for a shader with light of its own. `turn` is mat3(MODEL_MATRIX) as vertex() has it: in fragment() a crowd's
-// lacks the turn of each. Bends `normal`, which is in the world. Beyond 24 m nothing is read.
+// lacks the turn of each. Bends `normal`, which is in the world. Beyond 24 m nothing is read, and on Low beyond 11 m.
 vec3 figure_worked(vec3 color, vec3 p, vec3 own_normal, mat3 turn, float openness, float shape, float far, float seed, inout vec3 normal, out float gloss) {
 	gloss = openness;
 	vec3 plain = color * mix(0.5, 0.95, openness);
-	if (far > 24.0) {
+	float reach = mix(0.45, 1.0, finale_detail);
+	if (far > 24.0 * reach) {
 		return plain;
 	}
 	float none = 0.0; // Not `metal`: a shader's own uniform may be named so.
 	vec3 way = own_normal;
 	vec3 made = figure_carving(color, 0.0, openness, shape, p, normalize(transpose(turn) * vec3(0.0, 1.0, 0.0)), far, seed, way, gloss, none);
 	normal = normalize(normal + turn * (way - own_normal) / max(length(turn[1]), 0.001));
-	return mix(made, plain, smoothstep(15.0, 24.0, far));
+	return mix(made, plain, smoothstep(15.0, 24.0, far / reach));
 }
 
 // Cloth has two sides, and only one is kept in its points. This gives the way for the side that is seen.

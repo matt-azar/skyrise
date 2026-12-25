@@ -21,7 +21,7 @@ def build():
     looks(-15,
           # Close to somebody.
           ("by_farinata", (5.3, 4.0), -137, 8, None, {"fov": 40}), ("by_cavalcante", (6.3, 4.1), -165, -22, None, {"fov": 50}),
-          ("farinata", (5.3, 4.0), -137, 2), ("path", (2.8, 1.8), 14, -4), ("pool", (0.1, -7.4), -6, -10), ("dark", (0.9, -9.4), -2, -30), ("tomb_near", (1.6, 14.6), -75, -14), ("writing", (-1.75, -8.25), 72, -28), ("furies", (-6.0, 29.0), 33, 30, 3.4, {"fov": 34}),
+          ("farinata", (5.3, 4.0), -137, 2), ("path", (2.8, 1.8), 14, -4), ("pool", (0.1, -7.4), -6, -10), ("dark", (0.9, -9.4), -2, -30), ("tomb_near", (1.6, 14.6), -75, -14), ("writing", (-1.9, -8.35), 84, -24), ("writing_read", (-1.9, -8.35), 84, -24, None, {"tell": ["b15_writing", "wipe"], "wait": 9.0}), ("furies", (-6.0, 29.0), 33, 30, 3.4, {"fov": 34}),
           ("behind", (2.0, 4.0), 180, 6), ("across", (18.0, -18.0), 60, 2), ("wall", (-24.0, 2.0), 25, 8), ("high", (12, 20), 40, -16, 13.0), ("up", (0, 10), 20, 50),
           ("down", (x, z - 4.6), 0, -20, -2.6, {"done": True}), ("below", (x, -21.4), 0, 0, land.FLOOR + 1.67, {"done": True}), ("back", (x, -31), 180, 14, land.FLOOR + 1.67, {"done": True}))
     level(-15, 38, [], [], [ground, P("field", "b15_field", 0, 0), gate(-15, -1, land.GATE_BACK, 180, land.LEDGE, stone="#4a3a36"), gate(-15, 1, land.GATE_ON, 0, land.FLOOR, guards=False, stone="#7c8488"),

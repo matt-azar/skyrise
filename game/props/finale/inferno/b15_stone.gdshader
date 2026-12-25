@@ -4,6 +4,7 @@ shader_type spatial;
 // w holds how hot it is (whole twentieths) and how strong the fire is (half of the rest).
 render_mode cull_disabled;
 #include "b15_fire.gdshaderinc"
+#include "res://game/finale/finale_three.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -30,9 +31,6 @@ varying vec3 carved_normal;
 varying float shape;
 varying flat mat3 turn;
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
 
 void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -48,12 +46,12 @@ void vertex() {
 
 void fragment() {
 	vec3 n = normalize(FRONT_FACING ? facing : -facing);
-	vec3 w = pow(abs(normalize(carved_normal)), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	vec3 w = three_sides(normalize(carved_normal));
+	bvec3 shown = three_shown(w);
 	vec3 p = solid / meters;
-	float grain = dot(three(rock_color, p, w), vec3(0.333));
-	float cloudy = dot(three(rock_color, p.zxy * 0.27 + 0.4, w.zxy), vec3(0.333));
-	vec3 bump = three(rock_normal, p, w) * 2.0 - 1.0;
+	float grain = dot(three(rock_color, p, w, shown), vec3(0.333));
+	float cloudy = dot(three(rock_color, p.zxy * 0.27 + 0.4, w.zxy, shown.zxy), vec3(0.333));
+	vec3 bump = three(rock_normal, p, w, shown) * 2.0 - 1.0;
 	vec3 side = normalize(cross(n, abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0)) + vec3(1e-12));
 	n = normalize(n + (side * bump.x + cross(n, side) * bump.y) * depth);
 	float open = COLOR.r;
