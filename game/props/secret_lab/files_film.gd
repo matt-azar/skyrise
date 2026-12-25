@@ -284,13 +284,13 @@ func _shot_security() -> void:
 			draw_rect(Rect2(badge + Vector2(-2, -18), Vector2(26, 34)), W)
 			draw_rect(Rect2(badge + Vector2(3, -13), Vector2(12, 13)), M)
 		return
-	_sheet("REGISTER", ["NAME", "IN", "OUT"], [170.0, 430.0, 530.0])
+	_sheet("REGISTER", ["NAME", "IN", "OUT"], [170.0, 396.0, 508.0])
 	var written := (_u - 0.52) * (float(shots()[shot_at(at)].until) - float(shots()[shot_at(at)].from))
 	for i: int in 3:
 		_write(["E. Crane", "P. Rourke", "I. Halasz"][i], Vector2(100, 214 + i * 52), 99.0)
-		_write(["7:30", "7:35", "7:44"][i], Vector2(400, 214 + i * 52), 99.0)
+		_write(["7:30", "7:35", "7:44"][i], Vector2(368, 214 + i * 52), 99.0)
 	_write("J. Marsh", Vector2(100, 370), written * 5.0 - 1.0)
-	_write("7:50", Vector2(400, 370), written * 5.0 - 13.0)
+	_write("7:50", Vector2(368, 370), written * 5.0 - 13.0)
 
 
 ## A form on a dark desk, with a heading over each column.
@@ -424,7 +424,7 @@ func _shot_close() -> void:
 		draw_circle(Vector2(304 + i * 74, 368), 5, K)
 	var hand := Vector2(300 + 78 * smoothstep(0.0, 1.0, _fade(1.4, 1.2)) - 72 * (1.0 - _fade(1.4, 1.2)), 262)
 	if _s > 3.0:
-		hand = hand.lerp(Vector2(166, 300), smoothstep(0.0, 1.0, _fade(3.0, 0.8)))
+		hand = hand.lerp(Vector2(153, 323), smoothstep(0.0, 1.0, _fade(3.0, 0.8)))
 	_person(Vector2(174, 452), 300, 1.0, true, hand)
 
 
@@ -455,7 +455,11 @@ func _passage() -> void:
 func _shot_lights() -> void:
 	_passage()
 	var gone := clampf(_u * 1.15, 0.0, 1.0)
-	_person(Vector2(lerpf(352, 324, gone), lerpf(452, 306, gone) - 2.0 * absf(sin(_s * 6.0))), lerpf(268, 74, gone), -1.0, false)
+	var feet := Vector2(lerpf(352, 324, gone), lerpf(452, 306, gone) - 2.0 * absf(sin(_s * 6.0)))
+	var u := lerpf(2.68, 0.74, gone)
+	_person(feet, u * 100.0, -1.0, false)
+	_ellipse(feet + Vector2(-0.6, -92.6) * u, Vector2(5.6, 7.2) * u, K, 24) # Seen from behind
+	draw_colored_polygon(PackedVector2Array([feet + Vector2(4, -82) * u, feet + Vector2(-4, -82) * u, feet + Vector2(-9, -78) * u, feet + Vector2(-8, -60) * u, feet + Vector2(4, -60) * u]), Color(0.25, 0.25, 0.25))
 
 
 # The rooms afterward, with no words.

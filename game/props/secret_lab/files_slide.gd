@@ -67,7 +67,7 @@ func _slide_2() -> void:
 
 
 func _slide_3() -> void:
-	_sky(Color("5a88a8"), Color("e8dcc0"))
+	_sky(Color("5a88a8"), Color("e8dcc0"), 350)
 	_field(350, Color("6a7a40"))
 	var at := Vector2(360, 130)
 	draw_set_transform(at, -0.22, Vector2(1, 0.32))
@@ -83,7 +83,7 @@ func _slide_3() -> void:
 
 
 func _slide_4() -> void:
-	_sky(Color("0c1430"), Color("54466a"))
+	_sky(Color("0c1430"), Color("54466a"), 360)
 	_field(360, Color("14161c"))
 	_soft(Vector2(400, 170), 20, Color("fff2d0"))
 	draw_line(Vector2(376, 170), Vector2(424, 170), Color(1, 1, 1, 0.6), 1.5)
