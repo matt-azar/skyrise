@@ -24,6 +24,7 @@ A cloak hangs from the neck and leaves the head bare. A shroud covers the head, 
 leaves the face open, like a hood. With "follows" the opening is where the head is turned. For a raised chin "face" can say where: (from the crown to its middle, half its width,
 half its height). With "brow": 0.1 it is a veil that ends that far in front of the crown. "wide" cuts a cloak off at both sides.
 "cloth" can be a list, and one with "over": True lies on those before it. "under" is a list like "add", worn under the cloth.
+"edge": (0.7, -0.4, 0.1) is for somebody on a drum: how wide it is, how high the ground round it is, and how much higher for each meter behind.
 "only": "add" makes only what is worn or held, for a material of its own. "cut" also takes "ahead": 0.3, which keeps what is
 farther forward, such as a hand held out. Lengths are from the neck or crown to the hem, in meters.
 
@@ -187,8 +188,10 @@ def hang(cloth, body, skin, across, steps, rounds, before=None):
         near, out = skin.nearest(p)
         inside = pull_straight(p, *links, rounds, near, out, np.flatnonzero(held), anchor)
         old[inside] += (p[inside] - old[inside]) * 0.8
-        low = p[:, 1] < floor
-        p[low, 1] = floor
+        edge, below, slope = cloth.get("edge", (99.0, 0, 0))
+        level = np.where(np.hypot(p[:, 0], p[:, 2]) > edge, below - slope * p[:, 2], floor)
+        low = p[:, 1] < level
+        p[low, 1] = level[low]
         old[low] = p[low]
     return flat, p, ids
 

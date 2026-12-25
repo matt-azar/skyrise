@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 59a598b83283c6fe149c7a57c4be2669 as 9217b6826677b48342084cceea3d9ea9
+; built from 51e1f0a78cdd882995f2f304d46a5f80 as 9217b6826677b48342084cceea3d9ea9
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b16_ledge.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b16_scene.tscn" id="ext_2"]

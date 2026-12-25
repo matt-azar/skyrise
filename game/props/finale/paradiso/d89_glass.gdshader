@@ -25,6 +25,7 @@ void vertex() {
 	beat = ring_state[ring].z;
 	pitch = goal.z;
 	tone.a = smoothstep(0.82, 1.0, ring_state[ring].y);
+	if (tone.a <= 0.0) VERTEX = vec3(0.0); // Nothing to draw yet.
 }
 
 void fragment() {

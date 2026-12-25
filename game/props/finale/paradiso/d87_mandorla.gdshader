@@ -40,7 +40,7 @@ void fragment() {
 	float stars = 0.0;
 	vec2 cell = q * 4.0;
 	float own = pearl_chance(vec3(floor(cell), 3.0));
-	stars = pearl_star((fract(cell) - 0.5) / (0.15 + own * 0.13), 8.0) * step(0.62, own) * inner * step(0.75, r);
+	stars = pearl_star((fract(cell) - 0.5) / (0.15 + own * 0.13), 8.0) * step(0.62, own) * inner * step(0.86, length((floor(cell) + 0.5) / 4.0 - vec2(0.0, 0.16)));
 	gold = clamp(gold + stars, 0.0, 1.0);
 	vec3 n = normalize(facing);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);

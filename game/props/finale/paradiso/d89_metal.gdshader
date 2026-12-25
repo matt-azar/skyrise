@@ -28,7 +28,7 @@ void fragment() {
 	vec3 w = pow(abs(n), vec3(4.0));
 	w /= w.x + w.y + w.z;
 	float cloud = dot(grain3(own * 0.9, w), vec3(0.333));
-	float fine = dot(grain3(own.zxy * 4.3, w.zxy), vec3(0.333));
+	float fine = finale_detail < 0.25 ? cloud : dot(grain3(own.zxy * 4.3, w.zxy), vec3(0.333));
 	// Barbs run back from the rachis of each feather.
 	float lines = UV.y * barbs - abs(UV.x) * barbs * 0.13;
 	float sharp = clamp(1.5 - fwidth(lines) * 2.0, 0.0, 1.0);

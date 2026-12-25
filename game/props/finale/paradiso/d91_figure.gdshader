@@ -60,6 +60,7 @@ void fragment() {
 	float toward = dot(normal, way);
 	float side = 1.0 - clamp(dot(normal, view), 0.0, 1.0);
 	float rim = pow(abs(side), 2.6) * smoothstep(-0.35, 0.45, toward);
+	rim *= 1.0 - smoothstep(0.6, 0.9, normal.y) * smoothstep(0.16, 0.06, place.y); // A cloak spread on the ground isn't an edge, though it is seen aslant.
 	float full = smoothstep(0.15, 1.0, toward);
 	float turned = smoothstep(0.25, -0.75, toward);
 	vec3 light = finale_light(at, normal, openness, vec2(0.62, 1.0), 0.1) + beside_cross(at, normal);

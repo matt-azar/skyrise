@@ -1,6 +1,7 @@
 // Mother of pearl, for everything on 87 that is part of the shell. Places are in the floor's own meters.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "res://game/finale/finale_grain.gdshaderinc"
+#include "res://game/finale/finale_detail.gdshaderinc"
 
 const vec3 PEARL_GOLD = vec3(0.95, 0.45, 0.075);
 const vec3 PEARL_LAPIS = vec3(0.012, 0.03, 0.17);
@@ -55,17 +56,27 @@ float pearl_line(float x, float every, float wide) {
 
 // The thin lines of growth. x is the light one, y the shade beside it, z a chance for each band.
 vec3 pearl_lines(vec3 p, float s) {
-	float warp = pearl_cloud(p * 0.33) * 1.5 + pearl_cloud(p * 1.3 + 7.0) * 0.32;
+	float warp = pearl_cloud(p * 0.33) * 1.5 + 0.16;
+	float waver = 0.025;
+	if (finale_detail > 0.25) {
+		warp += pearl_cloud(p * 1.3 + 7.0) * 0.32 - 0.16;
+	}
+	if (finale_detail > 0.75) {
+		waver = pearl_cloud(p * 4.0) * 0.05;
+	}
 	float x = s * 5.2 + warp;
 	float broad = pearl_line(x, 0.46, 0.011);
 	float shade = pearl_line(x - 0.03, 0.46, 0.03);
-	float fine = pearl_line(x + pearl_cloud(p * 4.0) * 0.05, 0.092, 0.005);
+	float fine = pearl_line(x + waver, 0.092, 0.005);
 	return vec3(broad + fine * 0.35, shade * 0.6 + fine * 0.15, pearl_chance(vec3(floor(x / 0.46 + 0.5), 3.0, 1.0)));
 }
 
 // What a thin film does with white light: it moves with the eye and with the thickness.
 vec3 pearl_film(vec3 p, float facing, float band) {
-	float thick = pearl_cloud(p * 0.11 + vec3(0.0, TIME * 0.012, 0.0)) * 2.1 + pearl_cloud(p * 0.5 + 3.0) * 0.5 + band * 0.16;
+	float thick = pearl_cloud(p * 0.11 + vec3(0.0, TIME * 0.012, 0.0)) * 2.1 + 0.25 + band * 0.16;
+	if (finale_detail > 0.25) {
+		thick += pearl_cloud(p * 0.5 + 3.0) * 0.5 - 0.25;
+	}
 	float phase = thick + (1.0 - facing) * 1.35;
 	vec3 tint = 0.5 + 0.5 * cos(6.2832 * (phase + vec3(0.0, 0.36, 0.64)));
 	return mix(vec3(dot(tint, vec3(0.333))), tint, 0.9);
@@ -90,7 +101,8 @@ vec3 pearl(vec3 p, vec3 at, vec3 n, vec3 wall, vec3 view, float open, float reac
 }
 
 vec3 pearl_gilt(vec3 p, vec3 at, vec3 n, vec3 view, float reach, float leaf) {
-	vec3 own = vec3(pearl_chance(floor(p / leaf)), pearl_chance(floor(p / leaf) + 5.0), pearl_chance(floor(p / leaf) + 9.0));
+	vec3 q = p / leaf; // Beaten by hand: shallow dents that run into one another.
+	vec3 own = 0.5 + 0.5 * sin(q.yzx * 1.7 + 1.3 * sin(q.zxy * 1.1 + q.yzx * 0.6));
 	float soft = clamp(1.4 - length(fwidth(p)) / leaf * 1.5, 0.0, 1.0);
 	vec3 bent = normalize(n + (own - 0.5) * 0.16 * soft);
 	vec3 way = normalize(finale_key_a.xyz - at);

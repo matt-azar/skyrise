@@ -100,14 +100,22 @@ void fragment() {
 		gold += pearl_star(c / (0.4 + ring_ * 0.08), 8.0) + edge(length(c) - 0.72, 0.012);
 	}
 	gold = clamp(gold, 0.0, 1.0);
-	vec3 color = pearl(p, at, normalize(n + vec3(cloud - 0.5, 0.0, 0.5 - cloud) * 0.05), n, view, open, reach, lines, 0.6);
-	float veins = smoothstep(0.03, 0.0, abs(pearl_cloud(p * 1.7 + cloud) - 0.5));
+	vec3 color = vec3(0.0);
+	if (blue < 0.999) {
+		color = pearl(p, at, normalize(n + vec3(cloud - 0.5, 0.0, 0.5 - cloud) * 0.05), n, view, open, reach, lines, 0.6);
+	}
+	float veins = 0.0;
+	if (blue > 0.001 && finale_detail > 0.25) {
+		veins = smoothstep(0.03, 0.0, abs(pearl_cloud(p * 1.7 + cloud) - 0.5));
+	}
 	vec3 stone = PEARL_LAPIS * mix(0.6, 1.8, cloud) + vec3(0.1, 0.13, 0.2) * veins * 0.35;
 	float polish = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 4.0);
 	color = mix(color, stone * (finale_light(at, n, open, vec2(reach, 0.0), 0.5) * 1.1 + 0.12) + finale_sky.rgb * polish * 0.6 * reach, blue);
-	float dent = pearl_cloud(p * 6.0);
-	vec3 leaf_ = vec3(0.86, 0.88, 0.93) * (finale_light(at, n, open, vec2(reach, 0.0), 0.4) * (0.75 + 0.3 * dent) + finale_sky.rgb * 0.35);
-	color = mix(color, leaf_, silver);
+	if (silver > 0.001) {
+		float dent = pearl_cloud(p * 6.0);
+		vec3 leaf_ = vec3(0.86, 0.88, 0.93) * (finale_light(at, n, open, vec2(reach, 0.0), 0.4) * (0.75 + 0.3 * dent) + finale_sky.rgb * 0.35);
+		color = mix(color, leaf_, silver);
+	}
 	color = mix(color, pearl_gilt(p, at, n, view, reach, 0.09) + PEARL_GOLD * 0.05, gold);
 	ALBEDO = color;
 }

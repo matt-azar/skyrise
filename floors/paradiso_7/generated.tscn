@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b8a04a2550722e5dc626e15453d09b11 as 355e4458882e33fc7d6a7e52865be734
+; built from 5eb9b43de689baf0d92e152c2509f518 as 355e4458882e33fc7d6a7e52865be734
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d93_bell.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d93_climb.tscn" id="ext_2"]

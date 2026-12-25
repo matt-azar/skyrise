@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from cc1fa577237d098930a239b98f3205cf as 77c04c26f0399195fcbd2d5e24a1f4b4
+; built from 410a697ff7accf7c7bf224ed591ae457 as 77c04c26f0399195fcbd2d5e24a1f4b4
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b11_book.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b11_cloth.tscn" id="ext_2"]

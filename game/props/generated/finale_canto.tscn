@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 05158a28994d8a677a245eec89b1a5e1 as 3e971c30663903ccc0fac68d267c6214
+; built from 488df7f4b4c7697615f8ed4f372d2404 as 3e971c30663903ccc0fac68d267c6214
 
 [ext_resource type="Script" path="res://game/finale/finale_canto.gd" id="ext_1"]
 

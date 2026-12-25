@@ -21,6 +21,7 @@ BAY = np.radians(10.0)
 INNER, ARCADE, WALL, OUTER = 21.2, 21.85, 25.35, 26.2 # Also in d93_hall.gd and tools/floors/paradiso_93.py.
 SPRING = 2.9
 PIECES = {}
+FINE = {"arcade": [(0, 3.36, 0.46, 3.2), (-1.05, 3.72, 0.22, 3.0), (1.05, 3.72, 0.22, 3.0)]} # Round carvings that need more triangles: across, up, how wide, how much more.
 FAR = {"arcade": 4400, "portal": 4400, "vault": 1700, "niche": 2700, "window": 2900, "cell": 2400, "doorway": 1900} # Triangles of the same piece across the garth.
 
 
@@ -79,7 +80,7 @@ def leaves(u, w, y, low, high, small, wide, count=8, seed=0.0):
     return np.maximum(np.minimum(np.maximum((far - bell - rows) * 0.7, slab(y, low, high - 0.045)), np.maximum(square - 0.012 * (y > high - 0.028), slab(y, high - 0.055, high))), -10)
 
 
-@piece("arcade", ((-2.05, -0.25, 21.0), (2.05, 4.75, 22.1)), 0.0165, 13000, 260, True)
+@piece("arcade", ((-2.05, -0.25, 21.0), (2.05, 4.75, 22.1)), 0.0165, 16000, 260, True)
 def arcade(u, y, w):
     """Two arches on a pair of columns between piers, over a low wall with a bench."""
     d = np.maximum(slab(w, INNER, ARCADE), slab(y, -0.3, 4.5))
@@ -97,13 +98,17 @@ def arcade(u, y, w):
     for at, r in ((0.765, 0.030), (0.69, 0.028)):
         roll = np.hypot(ring - at, out - (0.0 if at > 0.73 else 0.07)) - r
         d = np.minimum(d, np.maximum(roll, 2.17 - y))
-    # Above the pair an open flower of six leaves, with its own ring.
+    # Above the pair a flower of six leaves, with its own ring.
     around, far = np.arctan2(u, y - 3.36), np.hypot(u, y - 3.36)
-    d = np.maximum(d, -(far - 0.235 - 0.075 * np.abs(np.cos(around * 3))) * 0.8)
+    # It is a hollow in each face, for seen from below a hole through so thick a wall would only show its side.
+    petal = np.abs(np.cos(around * 3))
+    deep = 0.045 + 0.075 * petal * np.sin(np.pi * np.clip((far - 0.03) / 0.30, 0, 1)) ** 0.7
+    d = np.maximum(d, -np.maximum((far - 0.235 - 0.085 * petal) * 0.8, (out - deep) * 0.7))
+    d = np.minimum(d, np.sqrt(far ** 2 + ((out - 0.045) * 1.1) ** 2) - 0.062)
     d = np.minimum(d, np.hypot(far - 0.40, out) - 0.028)
     small = np.hypot(pair - 1.05, y - 3.72)
-    d = np.maximum(d, -np.maximum(small - 0.155 - 0.03 * np.cos(np.arctan2(pair - 1.05, y - 3.72) * 4), out - 0.05))
-    d = np.minimum(d, np.maximum(np.hypot(small, (out + 0.02) * 1.6) - 0.09, -out - 0.05))
+    d = np.minimum(d, np.hypot(small, out) - 0.085)
+    d = np.minimum(d, np.hypot(small - 0.15, out) - 0.02)
     # Piers with a slender column at each corner.
     # The pair of columns.
     for at in (INNER + 0.16, ARCADE - 0.16):
@@ -483,6 +488,24 @@ def clip(v, f, way):
     return v[used], back.reshape(-1, 3)
 
 
+def creased(p, n, q, normals, cell):
+    """Gives flat triangles their own points at an edge, or the edge's slanted normal is spread over the whole face beside it."""
+    a, b, c = (p[q[:, i]] for i in range(3))
+    way = np.cross(b - a, c - a)
+    size = np.linalg.norm(way, axis=1, keepdims=True)
+    way /= np.maximum(size, 1e-12)
+    inside = np.stack([normals((a * i + b * j + c * k) / 6) for i, j, k in ((4, 1, 1), (1, 4, 1), (1, 1, 4))], 1)
+    flat = (np.einsum("ijk,ik->ij", inside, way) > 0.97).all(1) & (size[:, 0] > (cell * 2) ** 2)
+    # Not where all is round: on columns, and on rolls, which are nowhere level.
+    flat &= (p[q][:, :, 1].min(1) > 2.2) & (np.ptp(p[q], axis=1).min(1) < cell * 0.9) & (np.abs(way).max(1) > 0.98)
+    corner = q.ravel()
+    own, inside = n[corner].copy(), inside.reshape(-1, 3)
+    apart = np.repeat(flat, 3) & ((own * inside).sum(1) < 0.96)
+    own[apart] = inside[apart]
+    _, one, back = np.unique(np.column_stack([corner, np.round(own * 6)]), axis=0, return_index=True, return_inverse=True)
+    return p[corner[one]], own[one], back.reshape(-1, 3)
+
+
 def make(name):
     import fast_simplification
     shape, bounds, cell, faces, solid, wedge = PIECES[name]
@@ -496,14 +519,25 @@ def make(name):
         for side in (1, -1):
             v, f = clip(v, f, (-side * np.cos(turns / 2), 0, np.sin(turns / 2)))
 
+    def magnified(p, back=False):
+        """Thinning leaves more triangles where things are larger, so what is finely cut is thinned while blown up."""
+        p = p.copy()
+        fine = FINE.get(name, [])
+        for u, y, reach, much in reversed(fine) if back else fine:
+            far = np.hypot(p[:, 0] - u, p[:, 1] - y)
+            to = np.where(far < reach * much, far / much, far - reach * (much - 1)) if back else np.where(far < reach, far * much, far + reach * (much - 1))
+            k = to / np.maximum(far, 1e-9)
+            p[:, 0], p[:, 1] = u + (p[:, 0] - u) * k, y + (p[:, 1] - y) * k
+        return p
+
     def thin(target):
         if len(f) <= target:
             return v, f
-        a, b = v.astype(np.float32), f.astype(np.int32)
+        a, b = magnified(v).astype(np.float32), f.astype(np.int32)
         for _ in range(6): # One pass stops far above what is asked for.
             if len(b) > target * 1.05:
                 a, b = fast_simplification.simplify(a, b, target_reduction=1 - target / len(b), agg=9 if "far" in name else 3)
-        return a.astype(float), b
+        return magnified(a.astype(float), back=True), b
 
     def normals(p):
         e = cell * 0.7
@@ -517,6 +551,8 @@ def make(name):
         a, b, c = (p[q[:, i]] for i in range(3))
         if (np.einsum("ij,ij->i", np.cross(b - a, c - a), n[q[:, 0]]) > 0).mean() < 0.5:
             q = q[:, ::-1]
+        if name in FINE and name_ == "part_0":
+            p, n, q = creased(p, n, q, normals, cell)
         size = 1.0 if name in ("rung", "rung_far", "bell", "basin", "lectern", "bowl") else 2.5
         open_ = np.ones(len(p))
         for reach, amount in ((0.02, 0.16), (0.06, 0.2), (0.16, 0.24), (0.4, 0.22), (0.9, 0.18)):

@@ -11,6 +11,7 @@ varying vec3 facing;
 varying vec4 tone;
 varying flat vec4 mine;
 varying flat float touched;
+varying flat float awake;
 
 void vertex() {
 	// INSTANCE_CUSTOM: s, how far across from the middle in meters, seed, size.
@@ -18,7 +19,9 @@ void vertex() {
 	vec3 side = river_side(mine.x);
 	vec3 foot = river_at(mine.x) + side * mine.y;
 	float grown = smoothstep(0.0, 0.09, flow * 1.12 - mine.x - 0.02 * mine.z);
-	float size = mine.w * grown;
+	// They go down into the water as the light leaves it, or they would stand in open black water.
+	awake = smoothstep(0.42, 0.78, glory + 0.22 * (dice(foot.xz + 9.0) - 0.5));
+	float size = mine.w * grown * awake;
 	float a = mine.z * 40.0;
 	mat2 turn = mat2(vec2(cos(a), sin(a)), vec2(-sin(a), cos(a)));
 	vec3 p = VERTEX;
@@ -59,5 +62,5 @@ void fragment() {
 	vec3 lit = color * mix(vec3(0.10, 0.13, 0.32), vec3(1.2, 1.1, 0.94), l);
 	lit += mix(vec3(0.16, 0.3, 0.05), petal * petal + petal * 0.25, part.g) * through * mix(0.25, 0.75, part.a);
 	lit *= 1.0 + touched * 1.2;
-	ALBEDO = mix(LAPIS * (0.12 + 0.4 * l), lit, smoothstep(0.0, 0.3, glory));
+	ALBEDO = mix(LAPIS * (0.12 + 0.4 * l), lit, smoothstep(0.0, 0.8, awake));
 }

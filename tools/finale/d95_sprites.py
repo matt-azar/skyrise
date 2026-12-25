@@ -78,6 +78,9 @@ def picture(name, wide, degrees):
     has_wings = "seraph" in name or "angel" in name
     side, high = np.abs(middle[:, 0]), middle[:, 1]
     wing = (((middle[:, 2] < -0.02) & (side > 0.24)) | (side > 0.5) | ((middle[:, 2] < -0.08) & (high > 1.35))).astype(float) * has_wings
+    if not has_wings: # Cloth that lies on the ground would be a thin sliver to either side of the hem.
+        faces = faces[(points[faces][:, :, 1] > 0.03).any(1)]
+        wing = np.zeros(len(faces))
     p, n = points @ spin.T, normals @ spin.T
     crown = points[(np.abs(points[:, 0]) < 0.06) & (points[:, 2] > -0.06)]
     head = crown[crown[:, 1].argmax()] - [0, 0.12, 0]

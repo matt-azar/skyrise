@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 88dfd5e540733d773b137a16c8210906 as f3eba49863c1224ad30e8614f26906f8
+; built from f66c2bb934f02271fdf7b075a049bad7 as f3eba49863c1224ad30e8614f26906f8
 
 [ext_resource type="Material" path="res://art/materials/hotel_marble_cream.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_2"]

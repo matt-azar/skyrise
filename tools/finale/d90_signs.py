@@ -240,29 +240,22 @@ def signs():
 
 
 def room():
-    """The lit hall as the gold sees it, all round. Left to right is the angle, top to bottom from zenith to nadir."""
-    w, h = 1024, 512
+    """The lit hall as the gold sees it, all round. Left to right is the angle, top to bottom from zenith to nadir.
+    Only its large shapes: whatever repeats here shows as combed lines on every round thing, like the grain of wood."""
+    w, h = 512, 256
     u, v = np.meshgrid((np.arange(w) + 0.5) / w * 2 * np.pi, 90 - (np.arange(h) + 0.5) / h * 180)
     lapis, gold, cream = np.array([0.03, 0.06, 0.25]), np.array([1.0, 0.66, 0.22]), np.array([1.0, 0.93, 0.78])
-    picture = np.zeros((h, w, 3))
-    rib = np.clip(1 - np.abs((u / (2 * np.pi) * 24 + 0.5) % 1 - 0.5) / 0.08, 0, 1)
-    up = np.clip(v / 90, 0, 1)
-    vault = lapis * (0.7 + 0.5 * (1 - up))[..., None] + gold * (rib * 0.8)[..., None]
-    for ring, wide in ((48, 1.6), (62, 1.8), (80, 5)):
-        vault += gold * np.exp(-((v - ring) / wide) ** 2)[..., None] * 1.1
-    bay = np.abs((u / (2 * np.pi) * 24) % 1 - 0.5) * 2
-    arch = (bay < 0.6) & (v > 1) & (v < 20 - 7 * (bay / 0.6) ** 2)
-    wall = np.where(arch[..., None], gold * 0.16, gold * 0.75) * (0.75 + 0.5 * (np.sin(v * 2.4) > 0.3))[..., None]
-    ground = np.where((np.sin(np.abs(v) ** 0.9 * 1.1) > 0)[..., None], gold * 0.55, lapis * 0.9)
-    picture = np.where((v > 26)[..., None], vault, np.where((v > 0)[..., None], wall, ground))
+    hill = lambda middle, wide: np.exp(-((v - middle) / wide) ** 2)[..., None]
+    around = lambda n, off: (0.5 + 0.5 * np.cos(u * n + off))[..., None]
+    picture = lapis * (0.55 + 0.6 * hill(60, 30)) # The vault, blue, with its gold crown and a few of its ribs.
+    picture = picture + gold * (hill(86, 13) * 0.9 + hill(46, 7) * (0.22 + 0.25 * around(3, 0.4)) + hill(58, 16) * around(7, 1.0) ** 4 * 0.35)
+    picture = picture + gold * hill(12, 9) * (0.35 + 0.55 * around(5, 0.0) ** 2 + 0.25 * around(2, 2.0)) # The walls.
+    picture = picture + cream * hill(9, 3.6) * (0.25 + 1.5 * around(5, 0.0) ** 6) # The lights.
+    picture = picture + gold * (hill(-26, 10) * 0.42 + hill(-62, 15) * 0.30) + lapis * hill(-44, 9) * 0.5 # The floor.
     dial = np.hypot((u - np.pi) * 57.3, v - 16)
-    picture = np.where((dial < 14)[..., None], cream * (0.8 + 0.6 * np.cos(dial * 1.6))[..., None], picture)
-    for i in range(24):
-        for e, off in ((7, 0.0), (13, 0.13)):
-            far = np.hypot(((u - (i + 0.5) / 24 * 2 * np.pi - off + np.pi) % (2 * np.pi) - np.pi) * 57.3, v - e)
-            picture += cream * (1.6 * np.exp(-(far / 1.6) ** 2) + 0.35 * np.exp(-far / 4))[..., None]
+    picture = picture + cream * (0.9 * np.exp(-(dial / 13) ** 2))[..., None]
     for k in range(3):
-        picture[..., k] = gaussian_filter(picture[..., k], (3.0, 3.5), mode=("nearest", "wrap"))
+        picture[..., k] = gaussian_filter(picture[..., k], (1.5, 2.5), mode=("nearest", "wrap"))
     return np.clip(picture / 2.0, 0, 1) ** (1 / 2.2)
 
 
@@ -291,4 +284,4 @@ if __name__ == "__main__":
         y = 3072 + i // 4 * 128
         sheet[y:y + 128, i % 4 * 1024:i % 4 * 1024 + 1024] = small
     Image.fromarray(sheet).save(OUT / "signs.png", optimize=True)
-    Image.fromarray((room() * 255).astype(np.uint8)).save(OUT / "room.jpg", quality=93)
+    Image.fromarray((room() * 255).round().astype(np.uint8)).save(OUT / "room.jpg", quality=97, subsampling=0)

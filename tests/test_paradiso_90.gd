@@ -155,7 +155,7 @@ func test_paradiso_90_finds() -> void:
 	game.player.place(desk.to_global(Vector3(0.1, 0.05, 0.95)), 0.0, 0.0)
 	await physics_frames(10)
 	for node: Node in desk.find_children("*", "Interactable", true, false):
-		if node is Document:
+		if node is D90Book:
 			await use(node as Interactable, "the book")
 	check(game.player.station != null, "the book can't be read")
 	await press(&"leave")

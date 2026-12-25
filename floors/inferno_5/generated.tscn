@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 3f0d7604f0c1a29f5fc9fa8d0deaf3d4 as 2266276f85482ef6d668c1518e2008b4
+; built from c9fa81b585da193bd34f967ce4bb833e as 2266276f85482ef6d668c1518e2008b4
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b14_ferry.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b14_finds.tscn" id="ext_2"]

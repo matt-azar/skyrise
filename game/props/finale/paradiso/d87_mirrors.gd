@@ -6,7 +6,7 @@ extends Prop
 const MIRROR := preload("res://game/props/finale/paradiso/d87_mirror.gdshader")
 const LAMP := Vector3(0, 2.12, -1.35)
 const EYE := Vector3(0, 1.67, 0)
-const STANDS: Array[Vector3] = [Vector3(-0.95, 1.6, 2.2), Vector3(0.95, 1.6, 2.2), Vector3(0, 1.78, 4.4)]
+const STANDS: Array[Vector3] = [Vector3(-0.95, 1.6, 2.2), Vector3(0.95, 1.6, 2.2), Vector3(0, 1.78, 4.0)] ## The shell is 4.6 m away, and the last one needs room to turn.
 const ASIDE: Array[float] = [0.0, 38.0, -52.0] ## How far each is turned away at first, in degrees.
 const WIDE := 0.36
 
