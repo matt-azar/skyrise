@@ -10,10 +10,10 @@ const OPENING := preload("res://game/props/finale/inferno/b13_opening.gdshader")
 const THINGS := "res://art/models/finale_rock/b13_things.glb"
 const PLACES := "res://data/finale/b13.json"
 const ROCK := "res://art/textures/basement_rock/%s.jpg"
-const CENTER := Vector3(0, 17, 0)
+const CENTER := Vector3(0, 18, 0)
 const LIGHT := Vector3(0, 44, -16) # As in the land.
 const ROUND := 210.0 ## Seconds for the wheel to go round once.
-const FIGURE := 1.7 # The kings are larger than life.
+const FIGURE := 2.1 # The kings are larger than life.
 const RIM := 10.95
 const SECTORS := 14
 
@@ -21,7 +21,7 @@ static var _things: Dictionary[String, ArrayMesh] = {}
 
 ## How fast the wheel turns, from 0 to 1.
 var going := 1.0
-var turn := -0.25
+var turn := -0.35
 var places: Dictionary = {}
 
 var _wheel: Node3D
@@ -54,6 +54,7 @@ func _ready() -> void:
 	_add_coins()
 	_add_steps()
 	_turn_to(turn)
+	loop("loop_b13_hall", Vector3(0, 9, 0), -7.0, 70.0).play()
 
 
 func _process(delta: float) -> void:
@@ -66,6 +67,7 @@ func stone(color: Color, rock := 0.0, gilt := 0.2, metal := 0.0, lit := Vector2(
 	material.shader = STONE
 	material.set_shader_parameter(&"rock_color", load(ROCK % "color"))
 	material.set_shader_parameter(&"rock_normal", load(ROCK % "normal"))
+	material.set_shader_parameter(&"coin_color", load("res://art/textures/finale_coins/color.jpg"))
 	material.set_shader_parameter(&"color", color)
 	material.set_shader_parameter(&"rock", rock)
 	material.set_shader_parameter(&"gilt", gilt)
@@ -105,11 +107,11 @@ func _turn_to(angle: float) -> void:
 func _hang_wheel() -> void:
 	_wheel = pivot(CENTER)
 	var gold := stone(Color("#2a221a"), 0.0, 0.62)
-	var kings := stone(Color("#8d7f69"), 0.0, 0.4)
+	var kings := stone(Color("#8d7f69"), 0.0, 0.55)
 	for material: ShaderMaterial in [gold, kings]:
 		material.set_shader_parameter(&"below_wheel", false)
-		material.set_shader_parameter(&"rim", 2.6)
-		material.set_shader_parameter(&"bounce", 0.4)
+		material.set_shader_parameter(&"rim", 1.5)
+		material.set_shader_parameter(&"bounce", 0.35 if material == gold else 1.9)
 	put("wheel", gold, Vector3.ZERO, _wheel)
 	var who: Array[String] = ["king", "climber", "climber", "hanging", "hanging", "clinging", "climber", "climber"]
 	for i: int in who.size():
@@ -135,14 +137,13 @@ func _hang_wheel() -> void:
 		var figure := FinaleFigures.one("b13_" + who[i], kings)
 		figure.transform = Transform3D(Basis(up.cross(front), up, front).scaled(Vector3.ONE * FIGURE), at)
 		_wheel.add_child(figure)
-	# Fortune stands before the hub. The wheel hangs from the vault by its axle.
+	# Fortune stands before the hub. The wheel hangs in the shaft by its axle.
 	var fortune := FinaleFigures.one("b13_fortune", kings)
 	fortune.position = CENTER + Vector3(0, -4.7, 3.5)
 	fortune.scale = Vector3.ONE * 5.0
 	add_child(fortune)
 	put("corbel", gold, CENTER + Vector3(0, -4.7, 3.3))
-	for z: float in [-2.6, 2.6]:
-		put("hanger", gold, CENTER + Vector3(0, 0, z)).scale = Vector3(1, 1.22, 1)
+	put("hanger", gold, CENTER + Vector3(0, 0, -2.6)).scale = Vector3(1, 1.8, 1)
 	var bars := put("hanger", gold, CENTER + Vector3(0, -4.9, 2.7))
 	bars.scale = Vector3(1, 0.42, 0.7)
 	var axle := CylinderMesh.new()
@@ -156,18 +157,18 @@ func _hang_wheel() -> void:
 
 func _add_light() -> void:
 	var opening := QuadMesh.new()
-	opening.size = Vector2(19, 19)
+	opening.size = Vector2(27, 27)
 	opening.orientation = PlaneMesh.FACE_Y
-	var sky := part(opening, Vector3(0, 43, -12))
+	var sky := part(opening, Vector3(0, 43.5, -9))
 	var bright := ShaderMaterial.new()
 	bright.shader = OPENING
 	sky.material_override = bright
 	var air := BoxMesh.new()
-	air.size = Vector3(58, 37, 58)
-	var shafts := part(air, Vector3(0, 17.5, 0))
+	air.size = Vector3(58, 44, 58)
+	var shafts := part(air, Vector3(0, 21, 0))
 	var material := ShaderMaterial.new()
 	material.shader = SHAFTS
-	for pair: Array in [[&"light", LIGHT], [&"hole", Vector3(0, 33, -12)], [&"low", Vector3(-29, -1, -29)], [&"high", Vector3(29, 36, 29)]]:
+	for pair: Array in [[&"light", LIGHT], [&"hole", Vector3(0, 33, -12)], [&"low", Vector3(-29, -1, -29)], [&"high", Vector3(29, 43, 29)]]:
 		material.set_shader_parameter(pair[0], to_global(pair[1]))
 	shafts.material_override = material
 	for node: MeshInstance3D in [sky, shafts]:
@@ -235,7 +236,7 @@ func _stand_in_the_way(kind: String, row: Array) -> void:
 
 
 func _add_coins() -> void:
-	var material := stone(Color("#6d5026"), 0.0, 0.8)
+	var material := stone(Color("#5a4426"), 0.0, 0.6, 0.0, Vector2(0.6, 0.3))
 	var sectors: Array[Array] = []
 	for i: int in SECTORS:
 		sectors.append([])
@@ -260,7 +261,7 @@ func _add_coins() -> void:
 
 ## The steps from the ledge at the entrance. The land has a ramp under them.
 func _add_steps() -> void:
-	var material := stone(Color("#211d18"), 1.0, 0.1)
+	var material := stone(Color("#191612"), 1.0, 0.1)
 	material.set_shader_parameter(&"seen", Vector2(0.9, 0))
 	for i: int in 11:
 		put("step_" + "abc"[i % 3], material, Vector3(0.05 * sin(i * 2.1), 0.2 * (i + 1) - 0.02, 23.8 + 0.355 * i)).scale.x = 1.32

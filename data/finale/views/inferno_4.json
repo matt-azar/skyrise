@@ -24,6 +24,18 @@
 		"pitch": 12
 	},
 	{
+		"name": "inferno_4_canto",
+		"level": -13,
+		"finale": true,
+		"at": [
+			0.6,
+			3.87,
+			28.6
+		],
+		"yaw": 95,
+		"pitch": -6
+	},
+	{
 		"name": "inferno_4_weight",
 		"level": -13,
 		"finale": true,

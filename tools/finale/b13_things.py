@@ -331,7 +331,7 @@ if __name__ == "__main__":
     add("sack", purse, 2600, 2.0)
     add("weight", boulder(31, 5), 9000, 2.0)
     for side, name in ((1, "shell_a"), (-1, "shell_b")):
-        add(name, broken(31, side), 5000, 2.0, lambda p, n: (np.linalg.norm(p, axis=1) < 0.80) * 1.0)
+        add(name, broken(31, side), 5000, 2.0, lambda p, n: (np.linalg.norm(p, axis=1) < 0.80) * 1.0, lit=0.5)
     add("chest", chest(), 2400)
     add("chest_base", chest(("base",)), 3600)
     add("chest_lid", chest(("lid",)))
@@ -344,6 +344,6 @@ if __name__ == "__main__":
     add("hoard", hoard(), lit=0.7, gold=lambda p, n: np.ones(len(p)))
     add("wheel", wheel(), size=3.0)
     add("corbel", trimesh.util.concatenate([creased(lathe([(0, -2.2), (0.25, -2.1), (0.3, -1.8), (0.55, -1.5), (0.6, -1.2), (0.95, -0.8), (1.0, -0.5), (1.35, -0.25), (1.4, 0.0), (0, 0.0)], 16))]), size=3.0)
-    add("hanger", trimesh.util.concatenate([creased(lathe([(0.62, 0.0), (0.7, 0.3), (0.5, 0.6), (0.34, 1.0), (0.3, 5.0), (0.44, 5.3), (0.44, 5.6), (0.3, 5.9), (0.34, 11.0), (0.6, 12.0), (1.2, 13.5), (2.4, 15.5)], 14))]), size=3.0)
+    add("hanger", trimesh.util.concatenate([creased(lathe([(0.62, 0.0), (0.7, 0.3), (0.5, 0.6), (0.34, 1.0), (0.3, 5.0), (0.44, 5.3), (0.44, 5.6), (0.3, 5.9), (0.34, 11.0), (0.44, 11.3), (0.44, 11.6), (0.3, 11.9), (0.3, 15.5)], 14))]), size=3.0)
     size = write("b13_things", PARTS)
     print([(p[0], len(p[4])) for p in PARTS], size // 1024, "KB")

@@ -81,7 +81,7 @@ void fragment() {
 	vec3 way_b = normalize(finale_key_b.xyz - place);
 	float metal = max(coins, gold);
 	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), mix(30.0, 60.0, metal)) * seen * exp(-far * 0.05);
-	vec3 glow = finale_key_a_color.rgb * glint * mix(vec3(1.0, 0.8, 0.55) * shine, leaf.rgb * 5.0, metal);
+	vec3 glow = finale_key_a_color.rgb * glint * mix(vec3(1.0, 0.8, 0.55) * shine, leaf.rgb * 2.6, metal);
 	glow += finale_key_b_color.rgb * pow(max(dot(bent, normalize(view + way_b)), 0.0), 24.0) * COLOR.b * metal * leaf.rgb * 2.0 * exp(-distance(finale_key_b.xyz, place) * 0.08);
 	ALBEDO = color;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);

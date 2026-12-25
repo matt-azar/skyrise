@@ -23,7 +23,7 @@ STAIR_TOP, STAIR_END, STAIR_DEEP, STAIR_WIDE = -19.8, -28.5, 4.9, 1.8
 LEDGE = 2.2
 PILLARS = [side * a for a in (42, 78, 108, 142) for side in (1, -1)] # Wide apart in the south, so that the wheel is seen whole.
 PILLAR_OUT = 15.0
-HOLE = (0.0, -12.0, 8.5)
+HOLE = (0.0, -8.5, 11.5) # Of the shaft. It is seen from the entrance, behind the one on top.
 # Things to find, placed by tools/floors/inferno_b13.py: x, z and which way they face.
 SPOTS = {"scale": (1.7, 5.6, 0), "chest_full": (-7.2, 3.2, 30), "chest_bare": (4.7, 26.3, 205), "chest_middle": (3.6, -9.6, 200),
          "heap_door": (-5.6, 25.6, 0), "heap_middle": (-4.0, 6.4, 0), "heap_east": (*np.round((np.sin(np.radians(33)) * 27.0, np.cos(np.radians(33)) * 27.0), 2).tolist(), 0), "heap_north": (5.0, -23.0, 0)}
@@ -97,7 +97,7 @@ def niche(p, degrees, sill, wide, tall, deep):
     return np.maximum(np.maximum(arch, sill - y), np.maximum(WALL - 1.5 - out, out - WALL - deep))
 
 
-NICHES = [a for a in range(-172, 180, 15) if abs(a) > 14 and abs(a) < 170]
+NICHES = [a for a in range(-172, 180, 15) if abs(a) > 14 and abs(a) < 164]
 
 
 def place(p):
@@ -107,6 +107,7 @@ def place(p):
     for a in NICHES:
         open_ = np.minimum(open_, niche(p, a, 0.9, 1.25, 3.9, 1.25))
         open_ = np.minimum(open_, niche(p, a + 7.5, 6.3, 0.9, 2.9, 1.0))
+    open_ = np.minimum(open_, niche(p, 180, 0.95, 2.7, 8.2, 2.4)) # For Plutus, over the way down.
     # Mouldings: one over the niches, and a heavier one where the dome begins.
     for at, high, out in ((5.55, 0.28, 0.35), (10.3, 0.55, 0.75), (0.45, 0.4, 0.25)):
         if at > 1:
@@ -115,7 +116,7 @@ def place(p):
     entry = np.maximum(np.where(y > 6.2, np.hypot(x, (y - 6.2) * 1.2), np.abs(x)) - 3.1, np.maximum(z - 33.2, 22 - z))
     open_ = np.minimum(open_, np.maximum(entry, -0.5 - y))
     ramp = -STAIR_DEEP * np.clip((STAIR_TOP - z) / (STAIR_TOP - STAIR_END), 0, 1)
-    d = rough(p, -open_, 0.4, 2.6, 5, 4, beds=0.9) if len(p) else open_
+    d = rough(p, -open_, 0.42, 3.4, 5, 4) if len(p) else open_
     d = np.where(y > 11, rough(p, -open_, 0.13, 1.8, 6, 3), d)
     d = -d
     # Eight pillars, cut out of the rock. Eight sides, a foot, bands, and wider toward the top.
@@ -171,7 +172,7 @@ EAST = [(25, 25.2, "boulder_a", 1.25, "chest shoulder"), (39, 24.8, "sack", 1.3,
 WEST = [(-25, 25.2, "sack", 1.35, "clerk chest"), (-38, 24.8, "boulder_c", 1.2, "clerk"), (-67, 25.4, "boulder_a", 1.4, "shoulder clerk"), (-81, 25.0, "sack", 1.3, "clerk back"), (-95, 25.3, "boulder_b", 1.35, "chest clerk"),
         (-110, 25.0, "sack", 1.2, "clerk"), (-124, 25.3, "boulder_a", 1.35, "fallen clerk shoulder"), (-139, 25.0, "sack", 1.4, "chest clerk"), (-153, 25.1, "boulder_c", 1.2, "back"), (-53, 25.2, "sack", 1.1, "fallen"),
         (-60, 17.9, "sack", 1.0, "clerk"), (-93, 17.9, "boulder_a", 1.0, "chest"), (-125, 17.8, "boulder_b", 1.0, "shoulder"), (-24, 11.4, "boulder_a", 1.15, "chest clerk"), (-95, 10.6, "sack", 1.2, "clerk high")]
-REACH = {"chest": 0.36, "shoulder": 0.38, "back": 0.36, "clerk": 0.52, "high": 0.5, "fallen": 0.68}
+REACH = {"chest": 0.62, "shoulder": 0.58, "back": 0.5, "clerk": 0.72, "high": 0.6, "fallen": 0.68}
 # Alone: (who, x, z, facing in degrees, size). 0 looks south, 90 east.
 ALONE = [("b13_clerk", *on(-15.5, 25.6), 145, 1.08), ("b13_waster", *on(15.5, 25.6), 220, 1.08), ("b13_keeper", -8.3, 9.8, 20, 1.1), ("b13_keeper", *on(-58, 13.0), 80, 1.05), ("b13_waster", 7.4, 1.4, 70, 1.05),
          ("b13_waster", *on(125, 12.2), 150, 1.0), ("b13_keeper", *on(-125, 12.4), -90, 1.1), ("b13_clerk", *on(-167, 24.4), 60, 1.05), ("b13_waster", *on(166, 25.0), -60, 1.05), ("b13_keeper", *on(-165, 14.5), 20, 1.05), ("b13_waster", -3.4, -11.5, 0, 1.0)]
@@ -218,6 +219,7 @@ def people():
             put("b13_push_" + name, x + np.sin(a) * far, z + np.cos(a) * far, round_ + (0 if name == "back" else 180), 1.06 * dice.uniform(0.96, 1.05))
     for who, x, z, yaw, size in ALONE:
         put(who, x, z, yaw, size)
+    put("b13_keeper", 0, -29.6, 0, 3.5, 0.98, tall=2.4)
     # In the niches, by turns: a figure, a chest, a heap of purses.
     for i, a in enumerate(NICHES):
         x, z = on(a, WALL + 0.35)
@@ -245,7 +247,9 @@ def standing(crowds):
     balls, bars = [], []
     for kind, rows in crowds.items():
         for x, y, z, yaw, size, *_ in rows:
-            if kind.startswith("b13"):
+            if size > 2:
+                balls.append((x, y + 1.6, z, 1.7))
+            elif kind.startswith("b13"):
                 a, lean = np.radians(yaw), {"b13_push": 0.45}.get(kind[:8], 0.05) * (-1 if kind.endswith("back") else 1)
                 wide = 0.33 if kind in ("b13_clerk", "b13_push_clerk", "b13_keeper") else 0.2
                 bars.append(((x - np.sin(a) * lean * 0.6, y + 0.1, z - np.cos(a) * lean * 0.6), (x + np.sin(a) * lean * 0.8, y + 1.45 * size, z + np.cos(a) * lean * 0.8), wide))

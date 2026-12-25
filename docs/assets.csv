@@ -5854,3 +5854,9 @@ art/grand_library/plates/micrographia/,38 pictures from Micrographia (tools/libr
 art/grand_library/plates/grammar_of_ornament/,39 pictures from The Grammar of Ornament (tools/library/plates.py),https://archive.org/details/gri_33125008700086,Owen Jones,Public domain in the US
 art/grand_library/plates/insects_of_surinam/,34 pictures from The Insects of Surinam (tools/library/plates.py),https://archive.org/details/Metamorphosisin00Meri,Maria Sibylla Merian,Public domain in the US
 art/grand_library/plates/historical_atlas/,37 pictures from Historical Atlas (tools/library/plates.py),https://archive.org/details/historicalatlas00shep_0,William R. Shepherd,Public domain in the US
+art/textures/finale_coins/,Drawn by tools/finale/b13_things.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b13_stair.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b13_strike.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b13_gold.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b13_hall.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b13_roll.ogg,Made by tools/audio/finale_b13.py,Made for Skyrise,Skyrise,Own work

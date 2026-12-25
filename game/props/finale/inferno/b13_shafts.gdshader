@@ -6,11 +6,11 @@ render_mode unshaded, blend_add, cull_front, depth_draw_never, depth_test_disabl
 uniform sampler2D depth_picture : hint_depth_texture, filter_nearest;
 uniform vec3 light = vec3(0.0, 44.0, -16.0); // Where it comes from, in the world.
 uniform vec3 color : source_color = vec3(1.0, 0.82, 0.5);
-uniform float strength = 0.055;
+uniform float strength = 0.05;
 uniform vec3 hole = vec3(0.0, 33.0, -12.0); // Of the opening, and how wide it is.
 uniform float hole_wide = 8.6;
 uniform vec3 low = vec3(-29.0, -1.0, -29.0);
-uniform vec3 high = vec3(29.0, 36.0, 29.0);
+uniform vec3 high = vec3(29.0, 43.0, 29.0);
 
 varying vec3 at;
 
@@ -35,12 +35,12 @@ void fragment() {
 		for (int i = 0; i < 22; i++) {
 			vec3 p = CAMERA_POSITION_WORLD + way * (from + pace * (float(i) + mix(0.25, 0.75, start)));
 			vec3 up = light - p;
-			vec2 past = p.xz - hole.xz - vec2(0.0, (hole.y - p.y) * 0.16);
-			float column = exp(-dot(past, past) / 60.0);
+			vec2 past = p.xz - hole.xz - vec2(0.0, (hole.y - p.y) * 0.1);
+			float column = exp(-dot(past, past) / 42.0);
 			vec2 through = (p + up * ((hole.y - p.y) / up.y)).xz - hole.xz;
 			float inside = column + 0.09 * exp(-dot(through, through) / (hole_wide * hole_wide) * 2.2);
 			if (inside > 0.01) {
-				total += inside * wheel_passes(p, light) * (0.3 + 0.7 * smoothstep(0.0, 27.0, p.y)) * pace;
+				total += inside * wheel_passes(p, light) * (0.25 + 0.6 * smoothstep(0.0, 27.0, p.y) + 4.5 * smoothstep(29.0, 41.0, p.y)) * pace;
 			}
 		}
 	}

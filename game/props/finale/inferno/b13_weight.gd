@@ -14,9 +14,9 @@ const STAIR_DEEP := 4.9
 const STAIR_WIDE := 1.8
 const FROM := 14.0
 const OTHER_FROM := -52.0 # The other waits there among the rest, until the player has come as far.
-const MEET := 176.4
-const SIZE := 1.36
-const RADIUS := 1.28
+const MEET := 177.2
+const SIZE := 1.1 # Low enough to look over.
+const RADIUS := 1.04
 const FAST := 1.5 ## Meters a second, once it rolls.
 const GAINS := 0.42 # Speed it gains each second.
 const LOSES := 1.5
@@ -99,7 +99,7 @@ func _build() -> void:
 		else:
 			_other = weight
 			rock.rotation = Vector3(1.0, 2.0, 0.5)
-	_handle = handle("Lean into the boulder", Vector3(2.0, 1.7, 0.5), Vector3.ZERO, func(_player: Player) -> void: _leaning = not _leaning)
+	_handle = handle("Lean into the boulder", Vector3(1.8, 1.5, 0.5), Vector3.ZERO, func(_player: Player) -> void: _leaning = not _leaning)
 	_add_stair()
 	_add_pieces()
 	_place_weights(0.0)
@@ -142,7 +142,7 @@ func _is_pushing() -> bool:
 	var who := player()
 	var away := on_groove(at_angle) - Vector3(player_at().x, 0, player_at().z)
 	var ahead := along(at_angle)
-	var near := away.length() < RADIUS + Player.RADIUS + 0.35 and away.dot(ahead) > 0.75 * away.length() and absf(player_at().y) < 1.0
+	var near := away.length() < RADIUS + Player.RADIUS + (1.6 if _leaning else 0.35) and away.dot(ahead) > 0.75 * away.length() and absf(player_at().y) < 1.0
 	if not near or who.frozen or who.station != null:
 		_leaning = false
 		return false
@@ -194,7 +194,7 @@ func _strike() -> void:
 	_handle.collision_layer = 0
 	for roll: AudioStreamPlayer3D in _rolls:
 		roll.stop()
-	var place := Vector3(0, 1.2, -GROOVE)
+	var place := Vector3(0, 1.0, -GROOVE)
 	sound("b13_strike", place, 6.0)
 	var who := player()
 	who.velocity = global_basis * (-along(at_angle) * 5.0)
@@ -214,7 +214,7 @@ func _strike() -> void:
 		var shell := _shells[i]
 		var rest := shell.transform
 		shell.show()
-		var start := Transform3D(Basis(Vector3.UP, 0.0 if i % 2 == 0 else PI).scaled(Vector3.ONE * SIZE), Vector3((1.0 if i < 2 else -1.0) * 1.3, 1.2, -GROOVE))
+		var start := Transform3D(Basis(Vector3.UP, 0.0 if i % 2 == 0 else PI).scaled(Vector3.ONE * SIZE), Vector3((1.0 if i < 2 else -1.0) * RADIUS, 0.98, -GROOVE))
 		shell.transform = start
 		var falls := create_tween()
 		falls.tween_interval(0.35)
@@ -266,7 +266,7 @@ func _open_ways() -> void:
 
 ## The paving over the stair, one beam for each step. They sink until they are one.
 func _add_stair() -> void:
-	var material := _hall.stone(Color("#211d18"), 1.0, 0.0, 0.0, Vector2(0.95, 1.0))
+	var material := _hall.stone(Color("#191612"), 1.0, 0.0, 0.0, Vector2(0.95, 1.0))
 	for i: int in STEPS:
 		var step := _hall.put("step_" + "abc"[(i * 2 + i / 3) % 3], material, Vector3.ZERO, self)
 		step.rotation.y = PI if i % 2 else 0.0
@@ -298,15 +298,15 @@ func _sink(t: float) -> void:
 
 
 func _light_stair(t: float) -> void:
-	FinaleGround.of(self).shine("key_b", Color("#ffb04a"), 9.0 * t)
+	FinaleGround.of(self).shine("key_b", Color("#ffc264"), 5.5 * t)
 
 
 ## The broken weights, the gold that came out of them, and what is in the player's way there.
 func _add_pieces() -> void:
-	var material := _hall.stone(Color("#8a7d6a"), 1.0, 0.0, 0.0, Vector2(0.45, 0.35))
+	var material := _hall.stone(Color("#8a7d6a"), 1.0, 0.0, 0.0, Vector2(0.55, 0.35))
 	for side: float in [1.0, -1.0]:
 		for north: bool in [true, false]:
-			var shell := _hall.put("shell_a" if north else "shell_b", material, Vector3(side * (4.1 if north else 3.5), 0.82, -24.6 if north else -17.4), self)
+			var shell := _hall.put("shell_a" if north else "shell_b", material, Vector3(side * (4.1 if north else 3.5), 0.66, -24.4 if north else -17.4), self)
 			# The hollow looks up, and a little toward the stair.
 			var hollow := Vector3(-side * 0.75, 0.8, -0.1 if north else -0.45).normalized()
 			var from := Vector3.LEFT if north else Vector3.RIGHT
@@ -315,7 +315,7 @@ func _add_pieces() -> void:
 			_shells.append(shell)
 			var solid := CollisionShape3D.new()
 			var ball := SphereShape3D.new()
-			ball.radius = 1.1
+			ball.radius = 0.95
 			solid.shape = ball
 			solid.position = shell.position
 			solid.disabled = true
@@ -414,8 +414,8 @@ func _burst(at: Vector3) -> void:
 	dust.scale_amount_min = 0.7
 	dust.scale_amount_max = 1.9
 	var fade := Gradient.new()
-	fade.set_color(0, Color(0.42, 0.32, 0.19, 0.30))
-	fade.set_color(1, Color(0.3, 0.23, 0.14, 0.0))
+	fade.set_color(0, Color(0.46, 0.31, 0.12, 0.26))
+	fade.set_color(1, Color(0.34, 0.22, 0.08, 0.0))
 	dust.color_ramp = fade
 	for cloud: CPUParticles3D in [coins, dust]:
 		cloud.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

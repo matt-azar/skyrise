@@ -7,6 +7,7 @@ render_mode cull_disabled;
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D coin_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic; // Where the points' alpha is 0.
 uniform vec3 color : source_color = vec3(0.4, 0.37, 0.33);
 uniform vec3 leaf : source_color = vec3(0.52, 0.38, 0.15);
 uniform float rock = 0.0; // How much of the rock's picture it has.
@@ -62,6 +63,11 @@ void fragment() {
 	float left = smoothstep(0.0, 0.16, soft - 0.72 + mine.w * 0.62 + (0.75 - openness) * 0.25 * step(0.01, mine.w));
 	left = max(max(left * step(0.01, mine.w), 1.0 - COLOR.a), metal * smoothstep(0.08, 0.35, soft));
 	vec3 base = mix(stone, leaf * mix(0.55, 1.35, soft), left) * mix(0.25, 1.0, openness);
+	if (COLOR.a < 0.99) {
+		vec3 c = own * 1.2;
+		vec3 coins = texture(coin_color, c.zy).rgb * w.x + texture(coin_color, c.xz).rgb * w.y + texture(coin_color, c.xy).rgb * w.z;
+		base = mix(base, coins * vec3(0.95, 0.88, 0.7), 1.0 - COLOR.a);
+	}
 	float passes = below_wheel && finale_key_a.w > 0.0 ? wheel_passes(at, finale_key_a.xyz) : 1.0;
 	vec2 lit = vec2(mine.x * passes, mine.y);
 	vec3 light = finale_light(at, bent, openness, lit, 0.15);
