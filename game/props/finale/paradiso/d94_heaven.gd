@@ -20,11 +20,11 @@ const SUN := preload("res://game/props/finale/paradiso/d94_sun.gdshader")
 const HERE := Vector3(0, 1.67, 10.4) ## Where the sky is seen from without any error.
 const DOME_FAR := 500.0
 const TWINS := Vector2(104.0, 4.0) # Their longitude and latitude.
-const TWINS_UP := 32.0 # Degrees above the horizon in the north.
+const TWINS_UP := 27.0 # Degrees above the horizon in the north.
 const LEAN := 24.0 # How far the sky is rolled, so that they stand.
 const SEVEN := Vector3(0, -62, -115) ## The middle of the spheres.
 const RADII: Array[float] = [9.5, 15.5, 21.5, 28.5, 36.0, 44.0, 53.0]
-const COLORS: Array[String] = ["#dfe8f8", "#c4e0b0", "#f09a86", "#ffc83c", "#ff4c38", "#d4e4ff", "#ffd890"]
+const COLORS: Array[String] = ["#d8e6ff", "#86e0a0", "#ff8f9c", "#ffc233", "#ff4530", "#a8c8ff", "#ffd27c"]
 const PLANETS: Array[float] = [0.75, 0.55, 0.7, 1.7, 0.75, 1.1, 1.0] # Larger than they are.
 const ROUND: Array[float] = [90.0, 140.0, 190.0, 260.0, 380.0, 560.0, 800.0] # Seconds.
 const GARDEN := Vector3(6, 66, 92) ## The rose of lights, over the way in.
@@ -180,29 +180,35 @@ func lamp_at(at: Vector3, color: Color, energy: float) -> void:
 ## The whole sky answers: a wave of light goes from the Twins round to the other side, and
 ## everything is brighter from then on.
 func answer(slowly := true) -> void:
-	var done := {&"figure": 0.46, &"glow": 0.085, &"rule": 0.26}
+	var done := {&"figure": [0.15, 0.24], &"glow": [0.03, 0.05], &"rule": [0.10, 0.16]}
 	if not slowly:
 		for id: StringName in done:
-			_dome.set_shader_parameter(id, done[id])
+			_dome.set_shader_parameter(id, done[id][1])
 		_stars.set_shader_parameter(&"energy", 1.12)
 		_spheres.set_shader_parameter(&"swell", 0.22)
 		return
 	var tween := create_tween().set_parallel()
-	tween.tween_property(_dome, "shader_parameter/wave", 1.25, 7.0).from(0.0)
+	fade(tween, _dome, &"wave", 0.0, 1.25, 7.0)
 	for id: StringName in done:
-		tween.tween_property(_dome, "shader_parameter/" + id, done[id], 6.0)
-	tween.tween_property(_stars, "shader_parameter/energy", 1.12, 6.0)
-	tween.tween_property(_spheres, "shader_parameter/swell", 1.0, 2.6).set_trans(Tween.TRANS_SINE)
-	tween.chain().tween_property(_spheres, "shader_parameter/swell", 0.22, 4.0).set_trans(Tween.TRANS_SINE)
-	tween.tween_callback(func() -> void: _dome.set_shader_parameter(&"wave", -1.0))
+		fade(tween, _dome, id, done[id][0], done[id][1], 6.0)
+	fade(tween, _stars, &"energy", 1.0, 1.12, 6.0)
+	fade(tween, _spheres, &"swell", 0.0, 1.0, 2.6).set_trans(Tween.TRANS_SINE)
+	fade(tween, _spheres, &"swell", 1.0, 0.22, 4.4).set_trans(Tween.TRANS_SINE).set_delay(2.6)
+	tween.chain().tween_callback(func() -> void: _dome.set_shader_parameter(&"wave", -1.0))
 
 
 ## All of heaven turns red for a moment, as in canto 27.
 func blush() -> void:
+	var red := Color(0.62, 0.16, 0.12)
 	var tween := create_tween()
-	tween.tween_property(_dome, "shader_parameter/blush", Color(0.62, 0.16, 0.12), 2.5).from(Color.BLACK)
+	fade(tween, _dome, &"blush", Color.BLACK, red, 2.5)
 	tween.tween_interval(3.5)
-	tween.tween_property(_dome, "shader_parameter/blush", Color.BLACK, 5.0)
+	fade(tween, _dome, &"blush", red, Color.BLACK, 5.0)
+
+
+## Moves a value of a shader. A plain tween can't when the material has never had the value.
+static func fade(tween: Tween, material: ShaderMaterial, id: StringName, from: Variant, to: Variant, seconds: float) -> MethodTweener:
+	return tween.tween_method(func(now: Variant) -> void: material.set_shader_parameter(id, now), from, to, seconds)
 
 
 ## The figure in a direction of the world, from 1, or 0.
@@ -259,6 +265,7 @@ func _look(delta: float) -> void:
 
 func _add_dome() -> void:
 	_dome.shader = DOME
+	_dome.render_priority = -100 # Before the stars and all that is made of light.
 	follow(_dome)
 	_dome.set_shader_parameter(&"names", load(PICTURE % "names"))
 	var ball_ := SphereMesh.new()
@@ -350,7 +357,9 @@ func _add_ring() -> void:
 	var scene := (load(RING) as PackedScene).instantiate()
 	var solid := scene.find_child("solid", true, false) as MeshInstance3D
 	var shape := CollisionShape3D.new()
-	shape.shape = solid.mesh.create_trimesh_shape()
+	var hull := solid.mesh.create_trimesh_shape()
+	hull.backface_collision = true
+	shape.shape = hull
 	add_child(shape)
 	scene.free()
 
@@ -367,16 +376,21 @@ func _add_garden() -> void:
 	dice.seed = 23
 	var rose: Array[Vector3] = []
 	var shades: Array[Color] = []
-	for ring: int in 9: # Petals: each ring has more of them and lies half a petal on.
+	for ring: int in 8: # Petals: each ring has more of them and lies half a petal on.
 		var petals := 5 + ring
-		var out := 9.5 + ring * 2.55
-		var count := 34 + ring * 16
-		for i: int in count:
-			var a := i * TAU / count
-			var b := fposmod(a / TAU * petals + ring * 0.5, 1.0) - 0.5
-			var r := out + 2.9 * sqrt(maxf(1.0 - 4.0 * b * b, 0.0)) - 1.2
-			rose.append(GARDEN + turn * Vector3(cos(a) * r, sin(a) * r, dice.randf_range(-1.5, 1.5) - ring * 0.8))
-			shades.append(Color("#fff0c8").lerp(Color("#ff9c86"), ring / 11.0))
+		var out := 9.0 + ring * 2.7
+		for petal: int in petals:
+			var middle := (petal + ring * 0.5) * TAU / petals
+			var half := PI / petals * 1.08
+			for i: int in 15: # Its rim, a round one, and a second line of fainter lights inside.
+				var s := i / 7.0 - 1.0
+				var r := out + 4.2 * pow(maxf(1.0 - s * s, 0.0), 0.42) - 1.6
+				for deep: int in 2:
+					if deep == 1 and i % 2 == 0:
+						continue
+					var a := middle + half * s * (1.0 - 0.3 * deep)
+					rose.append(GARDEN + turn * Vector3(cos(a) * (r - deep * 1.5), sin(a) * (r - deep * 1.5), -ring * 0.9))
+					shades.append(Color("#ffd070").lerp(Color("#ff4a5e"), ring / 8.0 + 0.12 * deep))
 	for i: int in 12: # Lilies, white, each of six lights on a bent stem.
 		var a := (i + 0.5) * TAU / 12.0
 		var out := Vector3(cos(a), sin(a), 0)
@@ -390,12 +404,14 @@ func _add_garden() -> void:
 		for j: int in 5:
 			rose.append(GARDEN + turn * (out * (33.0 + j * 0.8) + side * sin(j * 0.6) * 0.5))
 			shades.append(Color("#a8dca0"))
-	var garden := FinaleSouls.crowd(rose, Color.WHITE, 1.05, 23)
+	var garden := FinaleSouls.crowd(rose, Color.WHITE, 1.5, 23)
 	for i: int in shades.size():
 		garden.tint(i, shades[i], dice.randf_range(0.45, 0.95))
-	garden.value(&"rays", 0.25)
+	garden.value(&"rays", 0.0)
 	garden.value(&"ring", 0.0)
-	garden.value(&"energy", 1.5)
+	garden.value(&"energy", 1.7)
+	garden.value(&"core", 0.10)
+	garden.value(&"least", 0.0)
 	garden.value(&"drift", 0.25)
 	add_child(garden)
 	var heart := FinaleSouls.one(GARDEN, Color("#5c8cff"), 8.5)

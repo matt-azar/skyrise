@@ -73,7 +73,7 @@ float band_gold(float w) {
 	if (uv.x > 0.004 && uv.x < 0.996 && uv.y > 0.004 && uv.y < 0.996) {
 		float sign_ = mod(2.0 + k + 24.0, 12.0);
 		vec2 tile = vec2(mod(sign_, 4.0), floor(sign_ / 4.0));
-		float d = texture(signs, (tile + uv) / vec2(4.0, 3.0)).r - 0.5;
+		float d = texture(signs, (tile + uv) / vec2(4.0, 3.0)).r - 0.445; // A little wider than Dürer's lines.
 		float soft = max(fwidth(d), 0.012);
 		found = max(found, smoothstep(-soft * 0.8, soft * 0.8, d));
 	}
@@ -146,13 +146,19 @@ void fragment() {
 	// The gold stands a hair above the stone.
 	vec2 slope = vec2(dFdx(drawn), dFdy(drawn)) * smoothstep(7.0, 1.5, far) * 0.35;
 	vec3 n = normalize(facing + (INV_VIEW_MATRIX * vec4(-slope.x, slope.y, 0.0, 0.0)).xyz);
-	float vein = cloud(own * 1.7) * 0.5 + cloud(own * 4.3 + 9.0) * 0.3 + cloud(own * 13.0) * 0.2;
-	vec3 lapis = mix(stone, pale, smoothstep(0.38, 0.68, vein));
+	vec3 bend = vec3(cloud(own * 2.1), 0.0, cloud(own * 2.1 + 30.0)) * 1.6;
+	mat3 lie = mat3(vec3(0.80, 0.0, 0.60), vec3(0.0, 1.0, 0.0), vec3(-0.60, 0.0, 0.80));
+	vec3 q = lie * own + bend;
+	float vein = cloud(q * 1.9) * 0.36 + cloud(lie * q * 4.7) * 0.28 + cloud(q * 11.3 + 9.0) * 0.21 + cloud(lie * q * 27.0) * 0.15;
+	vec3 lapis = mix(stone, pale, smoothstep(0.36, 0.66, vein));
+	lapis += vec3(0.10, 0.13, 0.22) * smoothstep(0.030, 0.0, abs(cloud(q * 1.3 + 50.0) - 0.5)) * smoothstep(0.45, 0.65, vein) * 0.6; // Pale veins.
 	float fleck = step(0.975, grain(floor(own * 150.0))) * smoothstep(0.5, 0.75, cloud(own * 3.0 + 20.0)) * smoothstep(6.0, 2.0, far);
 	drawn = max(drawn, fleck * 0.7);
 	vec3 bent = reflect(-view, normalize(n + vec3(cloud(own * 9.0) - 0.5, 0.0, cloud(own * 9.0 + 5.0) - 0.5) * 0.02));
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 3.0);
-	vec3 polish = heaven_mirror(bent, 1.0);
+	// The figures are left faint in the polish, or nobody could tell them from the signs.
+	vec3 milk = textureLod(milky_way, heaven_uv(bent * sky), 1.0).rgb;
+	vec3 polish = heaven_air(bent) * 1.3 + milk * milk * 1.4 + leaf * textureLod(figures, heaven_uv(bent * sky), 3.0).r * 0.10;
 	vec3 soft = heaven_mirror(bent, 4.5);
 	vec3 toward = finale_key_a.w < 0.0 ? finale_key_a.xyz : normalize(finale_key_a.xyz - at);
 	float wide = pow(max(dot(n, normalize(view + toward)), 0.0), 10.0);

@@ -26,9 +26,8 @@ void fragment() {
 	float thick = 0.020 * smoothstep(reach, 0.17, r);
 	float ray = smoothstep(thick + w, thick - w, off) * step(0.185, r) * step(r, reach);
 	float core = smoothstep(0.150 + w, 0.150 - w, r);
-	float hoop = smoothstep(w * 1.5, 0.0, abs(r - 0.170)) + smoothstep(w * 1.2, 0.0, abs(r - 0.90)) * 0.35;
-	float beads = smoothstep(0.008 + w, 0.008 - w, length(vec2((fract(a * 96.0) - 0.5) * TAU / 96.0 * 0.93, r - 0.93)));
-	float halo = exp(-r * 3.4) * 0.55;
-	float ends = smoothstep(1.0, 0.8, r);
-	ALBEDO = (color * (ray * 0.60 * smoothstep(1.0, 0.2, r) + hoop * 0.7 + beads * 0.5 + halo) + vec3(1.0, 0.95, 0.82) * core * 2.6) * ends * energy;
+	float hoop = smoothstep(w * 1.5, 0.0, abs(r - 0.170));
+	float halo = exp(-r * 5.0) * 0.6;
+	float ends = smoothstep(1.0, 0.35, r);
+	ALBEDO = (color * (ray * 0.60 * smoothstep(1.0, 0.2, r) + hoop * 0.7 + halo) + vec3(1.0, 0.86, 0.52) * core * 4.0) * ends * energy;
 }

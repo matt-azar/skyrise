@@ -46,11 +46,11 @@ func _ready() -> void:
 		places.append(at)
 		_handles.append(handle("Reach for the light", Vector3.ONE * 0.55, at, func(someone: Player) -> void: _ask(i, someone)))
 	places.append(Vector3(0, 7, 0)) # Adam, who comes later.
-	_souls = FinaleSouls.crowd(places, Color.WHITE, 0.62, 24)
+	_souls = FinaleSouls.crowd(places, Color.WHITE, 0.46, 24)
 	_souls.roam(Vector3.ZERO, 24.0)
 	_souls.value(&"drift", 0.03)
 	_souls.value(&"rays", 0.7)
-	_souls.value(&"energy", 2.0)
+	_souls.value(&"energy", 1.5)
 	for i: int in 3:
 		_souls.tint(i, Color(COLORS[i]))
 	_souls.tint(3, Color("#ffe8b0"), 1.0 if _all_asked() else 0.0)

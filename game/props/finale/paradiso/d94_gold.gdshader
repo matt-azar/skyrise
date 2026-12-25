@@ -41,7 +41,7 @@ void fragment() {
 	float near = smoothstep(9.0, 1.0, far);
 	// Beaten metal, close by.
 	vec3 dent = vec3(cloud(own * 31.0), cloud(own * 31.0 + 17.0), cloud(own * 31.0 + 41.0)) - 0.5;
-	n = normalize(n + dent * 0.16 * near);
+	n = normalize(n + dent * 0.05 * near);
 	float wear = smoothstep(0.62, 0.80, cloud(own * 6.0) * 0.6 + cloud(own * 23.0) * 0.4);
 	float hollow = enameled * smoothstep(0.72, 0.56, open);
 	vec3 mirrored = heaven_mirror(reflect(-view, n), 4.0);

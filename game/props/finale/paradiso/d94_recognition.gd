@@ -37,6 +37,7 @@ var _looking := 0.0
 var _way := Vector3.FORWARD
 var _speed := 0.0 # How fast the hand moves, smoothed.
 var _stars: FinaleSouls
+var _bright: Array[float] = []
 var _threads: MultiMesh
 var _paint := ShaderMaterial.new()
 var _drawn: Array[Tween] = []
@@ -59,9 +60,9 @@ func _build() -> void:
 	_lamp = lamp(TOWER + Vector3(0, 0.6, 0.5), Color("#ffc27a"), 0.0, 6.0)
 	route = FinaleTower.route()
 	_use = handle("Hold out a hand", Vector3(0.62, 2.0, 0.62), TOWER + Vector3.UP * 0.45, func(_player: Player) -> void: begin())
-	_hand = FinaleSouls.one(TOWER, Color("#ffdca0"), 0.24)
+	_hand = FinaleSouls.one(TOWER, Color("#ffc070"), 0.13)
 	_hand.value(&"drift", 0.0)
-	_hand.value(&"core", 0.35)
+	_hand.value(&"core", 0.12)
 	_hand.value(&"rays", 0.15)
 	_hand.roam(TOWER, 2.0)
 	_hand.value(&"shown", 0.0)
@@ -88,7 +89,7 @@ func begin() -> void:
 
 ## How bright a floor's star is, from 0.
 func star_light(id: String) -> float:
-	return _stars.multimesh.get_instance_color(route.find(id)).a
+	return _bright[route.find(id)]
 
 
 func _show_done() -> void:
@@ -98,7 +99,7 @@ func _show_done() -> void:
 	tower.show_visited()
 	for i: int in route.size():
 		if route[i] != Finale.given_up():
-			_stars.tint(i, _star_color(route[i]), 1.0)
+			_shine(i, 1.0)
 			_lit += 1
 		_thread(i, 1.0)
 	_warm(true)
@@ -176,11 +177,11 @@ func _end() -> void:
 	sound("d94_answer", TOWER + Vector3.UP, -3.0)
 	D94Heaven.of(self).answer()
 	var pulse := create_tween()
-	pulse.tween_property(_paint, "shader_parameter/pulse", 1.15, 4.5).from(-0.1)
+	D94Heaven.fade(pulse, _paint, &"pulse", -0.1, 1.15, 4.5)
 	pulse.tween_callback(func() -> void: _paint.set_shader_parameter(&"pulse", -1.0))
 	var swell := create_tween()
-	swell.tween_property(tower, "strength", 4.4, 1.6).set_trans(Tween.TRANS_SINE)
-	swell.tween_property(tower, "strength", 2.9, 3.0).set_trans(Tween.TRANS_SINE)
+	swell.tween_property(tower, "strength", 2.4, 1.6).set_trans(Tween.TRANS_SINE)
+	swell.tween_property(tower, "strength", 1.3, 3.0).set_trans(Tween.TRANS_SINE)
 	tower.material.set_shader_parameter(&"star", 3.0)
 	await get_tree().create_timer(2.4).timeout
 	finish()
@@ -270,38 +271,42 @@ func _place_name(label: Label3D, id: String, side: float) -> void:
 	label.position = TOWER + Vector3.UP * tower.height_of(id) + right * side * 0.19 - away * 0.10
 
 
+func _shine(i: int, bright: float) -> void:
+	_bright[i] = bright
+	_stars.tint(i, _star_color(route[i]), bright)
+
+
 func _star_color(id: String) -> Color:
-	return tower.color_of(id).lerp(Color("#fff0cc"), 0.5)
+	return tower.color_of(id).lerp(Color("#ffc860"), 0.7)
 
 
-## Every floor has its own place in the sky, higher for a higher floor. The route winds through
-## them like a river, left of the Twins, where there are few stars.
-func _star_at(id: String, order: Array[String]) -> Vector3:
-	var p := order.find(id) / maxf(order.size() - 1.0, 1.0)
+## The route drawn as it was: from left to right in the order of the visits, and as high as the floor.
+## So whoever went up and down a lot has a jagged one, and the lines never cross.
+func _star_at(i: int, high: float) -> Vector3:
 	var dice := RandomNumberGenerator.new()
-	dice.seed = hash(id)
-	var compass := -39.0 + 11.5 * sin(p * 14.5 + 0.7) * (0.55 + 0.45 * sin(p * PI)) + dice.randf_range(-1.6, 1.6)
-	var height := 13.0 + 47.0 * p + dice.randf_range(-0.8, 0.8)
-	return D94Heaven.toward(compass / cos(deg_to_rad(height)) * 0.86, height) * FAR
+	dice.seed = hash(route[i])
+	var along := i / maxf(route.size() - 1.0, 1.0)
+	var height := 11.0 + 45.0 * high + dice.randf_range(-1.4, 1.4)
+	var compass := -57.0 + 47.0 * along + dice.randf_range(-0.35, 0.35)
+	return D94Heaven.toward(compass, height) * FAR
 
 
 func _lay_out_stars() -> void:
 	var order: Array[String] = route.duplicate()
-	var height: Dictionary[String, float] = {}
-	for id: String in order:
-		height[id] = tower.height_of(id)
-	order.sort_custom(func(one: String, other: String) -> bool: return height[one] < height[other])
+	order.sort_custom(func(one: String, other: String) -> bool: return tower.height_of(one) < tower.height_of(other))
 	var places: Array[Vector3] = []
-	for id: String in route:
-		places.append(_star_at(id, order))
+	for i: int in route.size():
+		places.append(_star_at(i, order.find(route[i]) / maxf(order.size() - 1.0, 1.0)))
 	var sky := D94Heaven.of(self).turning()
-	_stars = FinaleSouls.crowd(places, GOLD, 4.6, 94)
+	_stars = FinaleSouls.crowd(places, GOLD, 3.4, 94)
 	_stars.value(&"drift", 0.0)
 	_stars.value(&"rays", 0.9)
 	_stars.value(&"ring", 0.5)
-	_stars.value(&"energy", 1.9)
+	_stars.value(&"energy", 1.6)
+	_stars.value(&"core", 0.45)
 	for i: int in places.size():
-		_stars.tint(i, GOLD, 0.0)
+		_bright.append(0.0)
+		_shine(i, 0.0)
 	sky.add_child(_stars)
 	_paint.shader = THREAD
 	_threads = MultiMesh.new()
@@ -354,8 +359,8 @@ func _send(id: String, i: int) -> void:
 		_sparks.tint(slot, color, smoothstep(0.0, 0.15, t) * smoothstep(1.0, 0.92, t)), 0.0, 1.0, FLIGHT)
 	tween.tween_callback(func() -> void: _thread(i))
 	tween.tween_method(func(t: float) -> void:
-		_stars.tint(i, color, minf(t * 3.0, 1.0))
-		_stars.put(i, _stars.places[i], 4.6 * (1.0 + 1.8 * exp(-t * 4.0) * smoothstep(0.0, 0.1, t))), 0.0, 1.0, 1.2)
+		_shine(i, minf(t * 3.0, 1.0))
+		_stars.put(i, _stars.places[i], 3.4 * (1.0 + 2.4 * exp(-t * 4.0) * smoothstep(0.0, 0.1, t))), 0.0, 1.0, 1.2)
 
 
 ## Draws the line that ends at a star of the route. Beside the missing one the lines stop short.

@@ -15,7 +15,7 @@ func test_stars_from_the_gate_to_the_end() -> void:
 	# Down the stairs and to the rail: only the forward key.
 	var start := game.player.global_position
 	await walk(3.2)
-	check(game.player.global_position.distance_to(start) > 4.0, "the way from the gate is free")
+	check(game.player.global_position.distance_to(start) > 4.0, "the way from the gate ends at %s, from %s" % [act().to_local(game.player.global_position), act().to_local(start)])
 	await _to_rail()
 	await look_at_point(recognition.focus())
 	await physics_frames(5)
@@ -79,9 +79,11 @@ func test_stars_falling() -> void:
 	await _to_rail()
 	await physics_frames(5)
 	game.player.global_position = act().to_global(Vector3(0, 0.0, 3.0))
+	await wait_until(func() -> bool: return game.player.global_position.y < act().global_position.y - 2.0, 5.0, "falling")
 	await wait_until(func() -> bool: return game.player.is_on_floor() and game.player.global_position.y > act().global_position.y - 0.3, 12.0, "being put back on the ring")
 	var flat := act().to_local(game.player.global_position)
-	between(Vector2(flat.x, flat.z).length(), 10.2, 13.3, "on the band")
+	var out := Vector2(flat.x, flat.z).length()
+	check(out > 10.2 and out < 13.3, "not on the band, but %.1f m out" % out)
 	await end_finale()
 
 

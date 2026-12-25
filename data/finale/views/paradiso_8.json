@@ -136,12 +136,24 @@
 		"level": 94,
 		"finale": true,
 		"at": [
-			10.993,
+			10.774,
 			1.67,
-			0.384
+			-0.753
 		],
-		"yaw": 268,
+		"yaw": 262,
 		"pitch": 0
+	},
+	{
+		"name": "paradiso_8_near_light",
+		"level": 94,
+		"finale": true,
+		"at": [
+			11.158,
+			1.67,
+			-2.782
+		],
+		"yaw": 277,
+		"pitch": -4
 	},
 	{
 		"name": "paradiso_8_canto",

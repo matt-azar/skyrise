@@ -3,7 +3,7 @@ shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 
 uniform vec3 color : source_color = vec3(1.0, 0.76, 0.38);
-uniform float energy = 0.85;
+uniform float energy = 1.1;
 uniform float wide = 2.6; // Half of it, in dots at 1080.
 uniform float pulse = -1.0; // A light that runs along all of them, from 0 to 1.
 
@@ -24,7 +24,7 @@ void vertex() {
 
 void fragment() {
 	float s = abs(UV.y * 2.0 - 1.0) * wide;
-	float body = exp(-s * s * 1.6) + exp(-s * 1.1) * 0.20;
+	float body = exp(-s * s * 1.6) + exp(-s * 1.1) * 0.26;
 	float shown = smoothstep(mine.x + 0.01, mine.x - 0.03, along) * smoothstep(mine.y - 0.02, mine.y + 0.03, along) * smoothstep(mine.z + 0.02, mine.z - 0.03, along);
 	float run = pulse < 0.0 ? 0.0 : exp(-pow((mine.w - pulse) * 16.0, 2.0)) * 4.0;
 	ALBEDO = color * body * shown * energy * (1.0 + run);

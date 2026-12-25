@@ -48,6 +48,8 @@ func _ready() -> void:
 		elif game.floors.level != level or view.get("done", false):
 			if view.get("done", false): # A level of the finale after its act.
 				Finale.of(self).finish(level)
+			if view.get("finale", false):
+				Finale.pretend(level)
 			game.floors.unload_floor()
 			await game.floors.load_floor(level)
 			game.elevator.place_at(level)

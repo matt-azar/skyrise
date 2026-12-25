@@ -169,7 +169,7 @@ gold, floor, landing, great, solid = Mesh(), Mesh(), Mesh(), Mesh(), Mesh()
 ROUND = np.arange(0, 360, 1.0)
 
 # The floor of the band.
-floor.grid(np.stack([place(ROUND, r, 0.0) for r in (IN + 0.2, 10.9, 11.7, 12.5, OUT - 0.2)]), [0.75, 1, 1, 1, 0.75], True)
+floor.grid(np.stack([place(ROUND, r, 0.0) for r in (IN + 0.2, 10.9, 11.7, 12.5, OUT - 0.2)]), [0.75, 1, 1, 1, 0.75], True, True)
 
 # Its edges, seen from the side: a curb, a hollow, a row of beads, a wide frieze, another, and the belly below.
 inner = [(IN + 0.2, 0.0, 0.7), (IN + 0.19, 0.035, 0.9), None, *[(x, y, 1.0) for x, y in rounded((IN + 0.13, 0.035), 0.06, 0, 180)], None, (IN + 0.07, 0.0, 0.6), (IN + 0.035, -0.025, 0.7), (IN, -0.03, 0.9), None, (IN, -0.06, 0.9), None,
@@ -243,7 +243,7 @@ for start, end in zip(angles, angles[1:] + [angles[0] + 360]):
 path = arc(0, 360, IN + 0.14, 0.0, 3.0)
 for i in range(len(path) - 1):
     wall_solid(path[i:i + 2], path[i] * 1.3)
-solid.grid(np.stack([place(np.arange(0, 360, 3.0), r, 0.0) for r in (IN, OUT)]), 1, True)
+solid.grid(np.stack([place(np.arange(0, 360, 3.0), r, 0.0) for r in (IN, OUT)]), 1, True, True)
 
 for name, angle in LANDINGS.items():
     way, side = place(angle, 1.0, 0.0), place(angle + 90, 1.0, 0.0)
@@ -269,12 +269,12 @@ for name, angle in LANDINGS.items():
         wall = [local(OUT - 0.2, s * STAIR_WIDE, 0.0), local(LANDING_AT - LANDING_WIDE * 0.9, s * STAIR_WIDE, UP)]
         wall_solid(wall, local(14.2, 0, 0.5))
     ramp = [local(OUT - 0.4, -STAIR_WIDE - 0.1, 0.0), local(OUT - 0.4, STAIR_WIDE + 0.1, 0.0), local(STAIR[1] + 0.05, STAIR_WIDE + 0.1, UP), local(STAIR[1] + 0.05, -STAIR_WIDE - 0.1, UP)]
-    solid.add(ramp, (0, 1, 0), [[0, 1, 2], [0, 2, 3]])
+    solid.add(ramp, (0, 1, 0), [[0, 2, 1], [0, 3, 2]])
     # The landing: a round dish on a stem that ends in a point.
     t = np.radians(np.arange(0, 360, 3.0))
     circle = lambda r, y: middle + np.stack([np.sin(t) * r, np.full(len(t), y), np.cos(t) * r], -1)
-    landing.grid(np.stack([circle(r, 0.0) for r in (LANDING_WIDE - 0.12, 2.0, 1.0, 0.02)]), [0.85, 1, 1, 1], True, True)
-    solid.grid(np.stack([circle(LANDING_WIDE, 0.0)[::3], circle(0.02, 0.0)[::3]]), 1, True, True)
+    landing.grid(np.stack([circle(r, 0.0) for r in (LANDING_WIDE - 0.12, 2.0, 1.0, 0.02)]), [0.85, 1, 1, 1], True)
+    solid.grid(np.stack([circle(LANDING_WIDE, 0.0)[::3], circle(0.02, 0.0)[::3]]), 1, True)
     under = [(0.0, -1.95), (0.05, -1.9), (0.03, -1.78), (0.10, -1.66), (0.12, -1.6), (0.05, -1.5), (0.09, -1.3), (0.28, -1.02), (0.75, -0.72), (1.5, -0.5), (2.35, -0.36), (2.85, -0.27), None, (2.85, -0.25), (2.92, -0.235), (2.92, -0.215), None,
              (2.88, -0.2), (2.88, -0.13), None, (LANDING_WIDE, -0.11), (LANDING_WIDE + 0.03, -0.06), (LANDING_WIDE + 0.02, 0.0), (LANDING_WIDE - 0.04, 0.02), (LANDING_WIDE - 0.12, 0.0)]
     lathe(gold, under, middle, 96, 0.9)

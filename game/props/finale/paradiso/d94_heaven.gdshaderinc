@@ -17,7 +17,7 @@ vec2 heaven_uv(vec3 way) {
 vec3 heaven_air(vec3 way) {
 	float low = smoothstep(0.75, -0.55, way.y);
 	float near = pow(max(dot(way, BELOW) * 0.5 + 0.5, 0.0), 7.0);
-	return mix(high, deep, low) * 0.62 + vec3(0.030, 0.050, 0.135) * near;
+	return mix(high, deep, low) * 0.46 + vec3(0.030, 0.050, 0.135) * near;
 }
 
 // What a polished thing sees in a direction. `blur` is a level of the pictures.
