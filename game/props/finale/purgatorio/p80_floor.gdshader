@@ -37,7 +37,7 @@ void fragment() {
 	vec3 low = normalize(along * -0.75 + out_ * 0.45 + vec3(0.0, 0.34, 0.0));
 	light += finale_sky.rgb * max(dot(n, low), 0.0) * open.r * 0.9;
 	float near = exp(-pow(distance(at.xz, lead_at.xz) / 1.9, 2.0));
-	light += vec3(1.0, 0.80, 0.52) * lead * near * max(dot(n, normalize(lead_at + vec3(0.0, 0.7, 0.0) - at)), 0.0) * open.r * 1.4;
+	light += vec3(1.0, 0.80, 0.52) * lead * near * max(dot(n, normalize(lead_at + vec3(0.0, 0.7, 0.0) - at)), 0.0) * open.r * 0.75;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	float sheen = pow(max(dot(n, normalize(view + normalize(finale_key_a.xyz))), 0.0), 50.0) * open.g;
 	ALBEDO = skin;

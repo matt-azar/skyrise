@@ -80,7 +80,7 @@
 			"model": "p80_sand",
 			"rock": "greenhouse_sand",
 			"shader": "res://game/props/finale/purgatorio/p80_sand.gdshader",
-			"tint": "#d9cbb4",
+			"tint": "#f6ead6",
 			"meters": 1.6
 		}
 	],

@@ -47,7 +47,7 @@ void fragment() {
 		vec2 uv = (vec2(s, at.y - center.y) - spread.xy) / spread.zw;
 		open = textureLod(picture, vec2(uv.x, 1.0 - uv.y), 0.0).rgb;
 	}
-	open.r = mix(behind ? 0.36 : 0.17, 1.0, open.r); // White stone throws light into its own hollows.
+	open.r = mix(behind ? 0.55 : 0.17, 1.0, open.r); // White stone throws light into its own hollows.
 	vec3 w = pow(abs(n), vec3(4.0));
 	w /= w.x + w.y + w.z;
 	vec3 p = at * 0.45;
@@ -77,8 +77,10 @@ void fragment() {
 		float through = pow(1.0 - abs(dot(n, view)), 2.0);
 		shown = skin * (light + (finale_key_a_color.rgb * here * open.g * 0.10 + finale_key_b_color.rgb * 0.05) * (0.4 + through) * open.r);
 	}
-	float front = exp(-pow((s - sun_to) / 1.3, 2.0)) * step(0.01, sun_to);
-	shown += gold * front * (0.25 + 1.1 * pow(1.0 - abs(dot(n, view)), 1.5) + 0.8 * max(dot(n, -along), 0.0)) * open.r * step(sun_to, 60.0);
+	float past = sun_to - s; // It comes up at once and fades slowly behind.
+	float front = (past < 0.0 ? exp(-past * past / 1.2) : exp(-past / 3.6)) * step(0.01, sun_to);
+	front *= step(sun_to, 60.0) * open.r;
+	shown = mix(shown, gold * mix(gold, vec3(1.0), 0.25) * (0.8 + 2.4 * dot(light, vec3(0.33)) + 1.6 * pow(1.0 - abs(dot(n, view)), 1.5) + 0.9 * max(dot(n, -along), 0.0)), front * 0.85);
 	ALBEDO = gilded ? gold * 0.5 : skin;
 	ROUGHNESS = gilded ? 0.35 : 0.55;
 	SPECULAR = 0.35;

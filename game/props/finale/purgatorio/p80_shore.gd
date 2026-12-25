@@ -14,7 +14,7 @@ const DEW := preload("res://game/props/finale/purgatorio/p80_dew.gdshader")
 const THINGS := preload("res://art/models/finale_rock/p80_things.glb")
 const DATA := "res://data/finale/p80.json"
 const PATCH := 9.0 # Plants are drawn by the patch.
-const PLANTS_FAR := {"grass": 24.0, "grass_long": 34.0, "flowers_a": 20.0, "flowers_b": 16.0, "reeds": 0.0}
+const PLANTS_FAR := {"grass": 24.0, "grass_long": 34.0, "flowers_a": 20.0, "flowers_b": 16.0, "reeds": 0.0, "pebbles": 26.0}
 const PINES: Array[Vector4] = [Vector4(-15.2, 6.4, 15.6, 0.5), Vector4(-4.6, 7.3, -0.6, 2.9), Vector4(1.6, 8.1, -1.2, 2.4)] # x, y, z, turn.
 const DRIFTWOOD: Array[Vector4] = [Vector4(6.3, -0.42, 9.8, 0.7), Vector4(-0.6, -0.2, 15.9, 2.4)]
 const REED := Vector3(4.7, -0.45, 12.0)
@@ -176,6 +176,7 @@ func _paint(kind: String) -> ShaderMaterial:
 
 
 func _plant(kind: String, rows: Array) -> void:
+	var pebble := rough(Color("#c9c2bb"), 0.35) if kind == "pebbles" else null
 	var patches: Dictionary[Vector2i, Array] = {}
 	for row: Array in rows:
 		var cell := Vector2i(floori(float(row[0]) / PATCH), floori(float(row[2]) / PATCH))
@@ -193,7 +194,7 @@ func _plant(kind: String, rows: Array) -> void:
 			many.set_instance_transform(i, Transform3D(Basis(Vector3.UP, row[3]).scaled(Vector3.ONE * float(row[4])), Vector3(row[0], row[1], row[2])))
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = many
-		node.material_override = _paint(kind)
+		node.material_override = pebble if kind == "pebbles" else _paint(kind)
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if float(PLANTS_FAR[kind]) > 0.0:
 			node.visibility_range_end = float(PLANTS_FAR[kind]) + PATCH * 0.7

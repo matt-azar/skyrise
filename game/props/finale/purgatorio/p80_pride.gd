@@ -306,7 +306,7 @@ func _load(who: Player) -> void:
 	stone.material_override = _rock()
 	stone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	(stone.material_override as ShaderMaterial).set_shader_parameter(&"seen", Vector2(0.1, 0.25))
-	stone.position = Vector3(0.02, 0.62, -0.36)
+	stone.position = Vector3(0.02, 0.59, -0.44)
 	stone.rotation = Vector3(0.25, 0.4, 0.06)
 	stone.scale = Vector3(1.35, 1.0, 1.0)
 	_burden.add_child(stone)
@@ -379,6 +379,19 @@ func _watch_falls(who: Player, here: Vector2) -> void:
 	_over = _over + get_physics_process_delta_time() if is_over else 0.0
 	if _over > 1.2 or _was_up and not who.is_on_floor() and at.y < HIGH - 2.6 and here.y > EDGE - 0.6:
 		who.place(to_global(on(clampf(here.x, 2.0, LONG - 1.0), 2.8, 0.1)))
+
+
+## For the pictures: the player bent under the first stone, and the moment when the gold has come to `s`.
+func show_carrying() -> void:
+	player().frozen = false
+	take(player(), 0)
+
+
+func show_gold(s: float) -> void:
+	if carrying:
+		put_down()
+	set_hour(0.62)
+	_run_gold(s)
 
 
 # ---- The end

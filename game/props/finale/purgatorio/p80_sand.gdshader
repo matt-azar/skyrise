@@ -36,7 +36,7 @@ void fragment() {
 	float back = step(cos(beat), 0.0); // It runs out again.
 	float under = edge - inland; // Meters behind the edge.
 	float film = smoothstep(0.0, 0.12, under);
-	float dry = smoothstep(5.5, 11.0, inland + ragged * 2.0 + (swell(p * 0.12) - 0.5) * 6.0);
+	float dry = smoothstep(7.0, 12.5, inland + ragged * 2.0 + (swell(p * 0.12) - 0.5) * 6.0);
 	float wet = 1.0 - dry;
 	// Shallow pools stay in the hollows.
 	float pool = smoothstep(0.54, 0.60, swell(p * 0.13 + 0.6) + (swell(p * 0.6) - 0.5) * 0.08) * smoothstep(12.0, 7.0, inland) * (1.0 - film);

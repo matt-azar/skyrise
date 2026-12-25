@@ -92,7 +92,8 @@ def crags(p, d, high, wide, seed, beds=1.7):
         which = np.floor(layer)
         into = layer - which
         # Each bed breaks off at another depth, and not everywhere at the same one.
-        part = np.floor(noise(bent * [1, 0, 1] + np.column_stack([which * 3.7, 0 * which, which * 5.1]), wide * 0.7, seed + 7, 2) * 3.2) / 3.2
+        part = noise(bent * [1, 0, 1] + np.column_stack([which * 3.7, 0 * which, which * 5.1]), wide * 0.7, seed + 7, 2) * 3.2
+        part = (np.floor(part) + step(part - np.floor(part), 0.25, 0.75)) / 3.2
         out = np.sin(which * 12.99 + seed) * 0.42 + part * 0.9
         lip = np.minimum(into, 1 - into)
         shelf = out * step(lip, 0.0, 0.09) - 0.55 * (1 - step(lip, 0.0, 0.05))
@@ -253,7 +254,7 @@ def land(p):
     d = np.minimum(d, crags(p, bank, np.clip((far - 1.2) * 0.7, 0.05, 0.85), 2.4, 31, beds=0.9))
     # No hollows that somebody could fall into: rubble between the path and the cliff, and inside its bend.
     behind = inside(x, z, [(-8, 0.5), (-8, 5.2), (-9.6, 7.2), (-12.4, 10.2), (-13.6, 14), (-13.6, 18), (-26, 18), (-26, 0.5)])
-    d = np.minimum(d, np.maximum(behind, y - high + 0.25 - 0.3 * noise(p, 2.2, 33, 3) - 0.12 * np.minimum(far, 5)))
+    d = np.minimum(d, np.maximum(behind, y - high + 0.12 - 0.22 * noise(p, 2.2, 33, 3) - 0.16 * np.minimum(far, 5)))
     bend = inside(x, z, [(-3.0, 11.6), (-7.6, 14.6), (-11.6, 16.0), (-13.6, 14.0), (-12.4, 10.2), (-9.6, 7.2), (-7.0, 8.6)])
     d = np.minimum(d, np.maximum(bend, y - 1.15 - 0.36 * np.maximum(-4 - x, 0) - 0.35 * noise(p, 1.8, 34, 3)))
     # Smooth stone round the gate, and the wall of the terrace.
@@ -326,7 +327,7 @@ def place(p):
     d = land(p)
     # Boulders on the beach and in the water, most of them at the foot of the cliff.
     dice = np.random.default_rng(80)
-    for a, b, r in [(5.6, 0.5, 1.1), (7.0, -2.2, 1.6), (6.2, -5.5, 1.3), (9.5, -7.0, 1.9), (3.4, 14.9, 0.45), (-5.6, 17.6, 0.8), (-8.4, 19.8, 1.3), (-12.5, 22.5, 1.8), (12.6, 3.4, 0.6), (11.4, -2.0, 0.8), (-2.2, 18.9, 0.5), (8.4, 11.6, 0.35), (-3.9, 4.0, 0.7), (4.4, 3.2, 0.4)]:
+    for a, b, r in [(5.6, 0.5, 1.1), (7.0, -2.2, 1.6), (6.2, -5.5, 1.3), (9.5, -7.0, 1.9), (3.4, 14.9, 0.45), (-5.6, 17.6, 0.8), (-8.4, 19.8, 1.3), (-12.5, 22.5, 1.8), (12.6, 3.4, 0.6), (11.4, -2.0, 0.8), (-2.2, 18.9, 0.5), (8.4, 11.6, 0.35), (-3.9, 4.0, 0.7), (5.3, 4.4, 0.3)]:
         base = float(sand(np.array([a]), np.array([b]))[0])
         q = p - [a, base + r * 0.15, b]
         q = q * [1, 1.35, 1.0]
@@ -492,6 +493,25 @@ def make_spots():
                 x, z = plan.on(s + dice.uniform(-0.1, 0.1), out)
                 kind = "grass" if dice.random() < 0.6 else "grass_long" if dice.random() < 0.6 else "flowers_a"
                 result[kind].append([float(x), HIGH - 0.02, float(z), dice.uniform(0, 6.28), dice.uniform(0.5, 1.1), 1.0])
+    # Ferns of grass along the steps through the rock.
+    for (ax, az, ay), (bx, bz, by) in zip(RIFT[1:-1], RIFT[2:]):
+        long = np.hypot(bx - ax, bz - az)
+        for t in np.arange(0, 1, 0.16 / long):
+            for side in (-1, 1):
+                if dice.random() < 0.62:
+                    w = side * dice.uniform(0.82, 1.08)
+                    x, z = ax + (bx - ax) * t - (bz - az) / long * w, az + (bz - az) * t + (bx - ax) / long * w
+                    kind = dice.choice(["grass", "grass_long", "grass_long", "flowers_a", "flowers_b"])
+                    result[kind].append([x, ay + (by - ay) * t + 0.02, z, dice.uniform(0, 6.28), dice.uniform(0.7, 1.3), 1.0])
+    # Pebbles where the water leaves them and at the foot of the rocks.
+    result["pebbles"] = []
+    for x, z in zip(dice.uniform(-14, 17, 9000), dice.uniform(1.8, 23, 9000)):
+        c = float(coast(np.array([x]), np.array([z]))[0])
+        y = float(sand(np.array([x]), np.array([z]))[0])
+        line = np.exp(-((c - 3.1 - 0.6 * np.sin(x * 0.9 + z)) / 0.35) ** 2) * 0.5 + np.exp(-((c - 6.3 - 0.8 * np.sin(x * 0.6)) / 0.3) ** 2) * 0.22
+        free = float(land(np.array([[x, y + 0.1, z]]))[0])
+        if free > 0.1 and dice.random() < line + 0.5 * np.exp(-free / 0.35) and abs(x) + (z > 4) * 9 > 1.3:
+            result["pebbles"].append([x, y + 0.005, z, dice.uniform(0, 6.28), 0.35 + 1.0 * dice.random() ** 3, 1.0])
     # A fence that can't be seen, where the water gets deep.
     fence = []
     for degrees in range(-52, 180, 7):

@@ -72,6 +72,18 @@
 		"pitch": 0
 	},
 	{
+		"name": "purgatorio_1_cantos",
+		"level": 80,
+		"finale": true,
+		"at": [
+			1.6,
+			1.67,
+			6.8
+		],
+		"yaw": -52,
+		"pitch": -6
+	},
+	{
 		"name": "purgatorio_1_wash",
 		"level": 80,
 		"finale": true,
@@ -250,6 +262,67 @@
 		],
 		"yaw": 26.89886092631579,
 		"pitch": 2
+	},
+	{
+		"name": "purgatorio_1_marks",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-8.0,
+			10.27,
+			2.3
+		],
+		"yaw": 0,
+		"pitch": 4,
+		"as_player": true
+	},
+	{
+		"name": "purgatorio_1_carried",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-7.312,
+			13.67,
+			-22.814
+		],
+		"yaw": 7.840475157894738,
+		"pitch": -42,
+		"act": [
+			"show_carrying"
+		],
+		"as_player": true
+	},
+	{
+		"name": "purgatorio_1_carried_far",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-6.335,
+			13.67,
+			-14.645
+		],
+		"yaw": 3.0155673684210527,
+		"pitch": -34,
+		"act": [
+			"show_carrying"
+		],
+		"as_player": true
+	},
+	{
+		"name": "purgatorio_1_gold",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-5.558,
+			13.67,
+			-24.643
+		],
+		"yaw": 38.74514536842105,
+		"pitch": 6,
+		"act": [
+			"show_gold",
+			24.0
+		]
 	},
 	{
 		"name": "purgatorio_1_rift",

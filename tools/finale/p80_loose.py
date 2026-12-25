@@ -250,6 +250,9 @@ if __name__ == "__main__":
         add(f"step_{k}", step(k))
     for k, seed in enumerate((11, 14, 17, 23)):
         add(f"stone_{k}", boulder(seed, (0, 0, 0), (0.42, 0.33, 0.38)), 5000, 0.6)
+    small = trimesh.creation.icosphere(1, 1.0)
+    small.vertices = np.asarray(small.vertices) * [0.055, 0.027, 0.042] * (1 + 0.14 * np.sin(np.asarray(small.vertices)[:, :1] * 5 + 1))
+    add("pebbles", small, size=0.08)
     add("socket", socket())
     add("boat", boat(), 20000, 2.0)
     add("drift_0", driftwood(1), 4000)
