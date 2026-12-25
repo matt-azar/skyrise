@@ -4056,3 +4056,43 @@ art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936
 art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
+art/models/raven_scan/,Common raven,https://sketchfab.com/3d-models/ec9c0ac738fd4495af334ea2092e8d89,Virtual Museums of Małopolska,CC0
+art/models/barn_owl_scan/,Barn owl,https://sketchfab.com/3d-models/0e65de5934db4f0eae02835ba7227dcc,Virtual Museums of Małopolska,CC0
+art/models/dove_scan/,Голубь римский белый | Dove Roman white,https://sketchfab.com/3d-models/cc36e7c5445a4270b301f7ef938e671a,darwinmuseum.ru,CC0
+art/models/haunted_coats/,"Four coats hanging by the collar, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_sack/,"Sack of flour, tied at the neck, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_washing/,"Washing on a kitchen line, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_nursery_washing/,"A child's washing on a drying rack, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_rat/,"Brown rat, with a tail and legs that move, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_canary/,"Clockwork canary of painted tin, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_wreath/,"Mourning wreath of bay leaves with a crepe bow, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_bonnets/,"Three mourning bonnets with ribbons, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_boots/,"A pair of laced ankle boots, colored by the game, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_sheeted_chair/,"Armchair under a dust sheet, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_cushions/,"Velvet cushions with corded edges, and a bed pillow, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_trunk/,"Traveling trunk with a rounded lid, colored by the game, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/food_ham/,"A cured ham on its hook, in a net, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_onion_braid/,"Onions hung on a string, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_potatoes/,"A heap of potatoes, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_loaf/,"A short thick loaf with slashes, along x, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_roll/,"A dinner roll, 0.08 across, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_slippers/,"A pair of velvet slippers, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_clothes/,"Clothes folded and rolled for a ship's shelves, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_biscuits/,"Ship's biscuit, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_oakum/,"A heap of picked oakum, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_sails/,"Two small sails, made up and tied, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_vertebra/,"Backbone of a whale, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_oilskins/,"Oilskin coats and a sou'wester, on pegs, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_nightcap/,"Striped nightcap with a tassel, on a peg, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_wing_chair/,"Buttoned leather wing chair, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_hats/,"Slouched, broad and tall hats and a knitted cap, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_flannel/,"Checked woolen shirt on a peg, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_herring/,"A smoked herring on a string, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_basket/,"Willow basket with pickles, flannel and quills, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_robe/,"Dressing gown hanging by its collar, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_slippers/,"Felt slippers, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_shoes/,"Sailors' boots and shoes, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_shoes/,"Shoes of one person at every age, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_linen/,"Towels, a scarf, a shawl and shirts in tissue, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_hats/,"A soft felt hat and a silk one, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_knits/,"Folded sweaters in five sizes, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work

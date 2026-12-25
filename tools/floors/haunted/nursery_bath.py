@@ -49,11 +49,6 @@ def airer():
     out = [tube([[side * 0.8, 2.3, z], [side * 0.8, 2.62, 0], [side * 0.8, CEILING, 0]], 0.004, "#b8a888 r1", sides=5) for side in (-1, 1) for z in (-0.27, 0.27)]
     out += [b(0.03, 0.09, 0.62, side * 0.8, 2.25, 0, "haunted_iron", r=0.01) for side in (-1, 1)]
     out += [cyl(0.026, 1.8, 0, 2.3 - 0.9, (i - 1.5) * 0.18, WOOD, turn=[0, 0, 90]) for i in range(4)]
-    linen, black = "#d0c8b6 r1", "#17151a r1"
-    for x, z, w, long, mat in ((-0.55, -0.27, 0.3, 0.5, linen), (0.45, -0.27, 0.34, 0.62, linen), (-0.1, 0.09, 0.32, 0.56, black), (0.55, 0.27, 0.12, 0.42, black), (0.36, 0.27, 0.12, 0.42, black), (-0.5, 0.27, 0.42, 0.26, linen)):
-        out += [b(w, long, 0.012, x, 2.32 - long, z + 0.016, mat, r=0.005), b(w * 0.94, long * 0.86, 0.012, x, 2.32 - long * 0.86, z - 0.016, mat, r=0.005), b(w, 0.014, 0.044, x, 2.31, z, mat, r=0.006)]
-        if w > 0.29 and long > 0.4: # Pinafores have a waist and a frill.
-            out += [b(w + 0.1, long * 0.55, 0.016, x, 2.32 - long, z + 0.016, mat, r=0.006), b(w + 0.13, 0.05, 0.022, x, 2.31 - long, z + 0.016, mat, r=0.008)]
     return out
 
 
@@ -114,7 +109,7 @@ PROPS = {
     "haunted_nursery_bath_wall_east": prop(tiled(9.85, [(2.625, 3.775, 1.1, 2.6)])),
     "haunted_nursery_bath_wall_north": prop(tiled(7.75, [(1.485, 2.435, 0, 2.15)])),
     "haunted_nursery_bath_wall_south": prop(tiled(7.75, [(-3.035, -2.085, 0, 2.15)])),
-    "haunted_nursery_bath_airer": prop(airer()),
+    "haunted_nursery_bath_airer": prop(airer(), models=[model("haunted_nursery_washing")]),
     "haunted_nursery_bath_tub": prop(script="haunted/nursery/bath_tub", seats=[{"at": [0, 0.3, 0.42], "size": [0.6, 0.5, 0.9]}]),
     "haunted_nursery_bath_ring": prop(ring()),
     "haunted_nursery_bath_basin": prop(script="haunted/nursery/basin"),

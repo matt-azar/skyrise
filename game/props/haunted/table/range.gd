@@ -114,22 +114,30 @@ func _add_ovens() -> void:
 	box(Vector3(0.5, 0.012, 0.4), Vector3.ZERO, "#2a2a2c r0.5 m0.6", tray)
 	for i: int in 6:
 		var bun := Vector3(-0.15 + 0.15 * (i % 3), 0.03, -0.09 + 0.18 * (i / 3))
-		HotelFood.ball(tray, Vector3(0.11, 0.075, 0.1), bun, "#8a5a28 r0.7")
-		for side: float in [-1.0, 1.0]:
-			HotelFood.box(tray, Vector3(0.006, 0.004, 0.09), bun + Vector3(0, 0.036, 0), "#e8dcc0 r0.8").rotation.y = side * 0.78
+		HotelFood.model(tray, "food_roll", bun - Vector3(0, 0.03, 0)).scale = Vector3.ONE * 1.35
+		_cross(tray, bun - Vector3(0, 0.03, 0))
 	handle("Take a bun", Vector3(0.44, 0.12, 0.34), Vector3(0, 0.05, 0), func(player: Player) -> void:
 		var bun := HauntedSupper.morsel("bun", "Hot cross bun", ["The bun is warm.", "It has currants in it.", "That was the last bite."])
-		HotelFood.ball(bun, Vector3(0.11, 0.075, 0.1), Vector3(0, 0.035, 0), "#8a5a28 r0.7")
-		for side: float in [-1.0, 1.0]:
-			HotelFood.box(bun, Vector3(0.007, 0.004, 0.09), Vector3(0, 0.072, 0), "#e8dcc0 r0.8").rotation.y = side * 0.78
+		HotelFood.model(bun, "food_roll").scale = Vector3.ONE * 1.35
+		_cross(bun, Vector3.ZERO)
 		Hands.of(player).take(bun), tray)
 	var shoes := pivot(Vector3(0.62, 0.32, 0.36)) # In the other, a small pair of shoes, drying.
 	box(Vector3(0.5, 0.012, 0.4), Vector3.ZERO, "#2a2a2c r0.5 m0.6", shoes)
-	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.055, 0.05, 0.13), 0.022, Vector3(side * 0.045, 0.03, 0), "#14100e r0.25", shoes)
-		rounded(Vector3(0.05, 0.075, 0.055), 0.02, Vector3(side * 0.045, 0.055, -0.035), "#14100e r0.25", shoes)
+	var pair := art_model("haunted_boots", Vector3(0, 0.012, 0), shoes)
+	pair.scale = Vector3.ONE * 0.56
+	dye(pair, "leather", Color("2a2422"))
 	handle("Look at the shoes", Vector3(0.3, 0.16, 0.26), Vector3(0, 0.06, 0), func(_by: Player) -> void:
 		Captions.say(self, "A child's pair of shoes, put in the oven to dry."), shoes)
+
+
+## Two strips of white paste over the top of a bun.
+func _cross(bun: Node3D, at: Vector3) -> void:
+	for side: float in [-1.0, 1.0]:
+		var across := Vector3(0.7 * side, 0, 0.7)
+		var strip: Array[Vector3] = [across * -0.049 + Vector3(0, 0.036, 0), across * -0.032 + Vector3(0, 0.055, 0), Vector3(0, 0.061, 0), across * 0.032 + Vector3(0, 0.055, 0), across * 0.049 + Vector3(0, 0.036, 0)]
+		for i: int in strip.size():
+			strip[i] += at
+		HotelFood.bar(bun, strip, 0.0035, "#e8dcc0 r0.8")
 
 
 # --- Soup

@@ -46,9 +46,7 @@ func _ready() -> void:
 			merge_parts(_soft)
 		"towels":
 			_soft = pivot(Vector3(0, 0.62, 0))
-			for i: int in 3:
-				rounded(Vector3(0.36 - i * 0.012, 0.055, 0.28), 0.026, Vector3(0, 0.03 + i * 0.057, 0), LINEN, _soft).rotation.y = sin(i * 4.0) * 0.05
-				rounded(Vector3(0.362 - i * 0.012, 0.02, 0.03), 0.008, Vector3(0, 0.03 + i * 0.057, 0.128), "#9fb0b8 r0.9", _soft)
+			part(soft("white_room_linen", "Towels"), Vector3.ZERO, _soft)
 			merge_parts(_soft)
 	handle(about[0], about[2], about[3], _use)
 	live()

@@ -128,9 +128,8 @@ def boot_bench():
     q += [b(1.4, .1, .03, 0, 1.62, -.13, PINE, r=.008)]
     for i, x in enumerate((-.5, -.17, .17, .5)):
         q.append(tube([[x, 1.66, -.12], [x, 1.63, -.04], [x, 1.69, -.02]], .01, IRON))
-    q += [folds(.36, .95, -.5, .7, -.03, "#17161a r0.95", 5, .04, 3), folds(.34, .9, .5, .76, -.03, "#2b2622 r0.95", 5, .04, 7), folds(.4, .06, -.5, 1.6, -.04, "#17161a r0.95", 3, .06, 3)]
     q += [lathe([[0, 0], [.15, 0], [.155, .008], [.085, .02], [.085, .15], [.09, .17], [0, .175]], .17, 1.6, .06, "#0d0c0e r0.4", turn=[70, 0, 0])]
-    return prop(q, script=SCRIPT + "boots", merge=True, seats=[{"at": [0, .41, .0], "size": [1.2, .8, .4]}])
+    return prop(q, script=SCRIPT + "boots", merge=True, models=[model("haunted_coats", -.5, 1.68, -.04, only=["Black"]), model("haunted_coats", .5, 1.68, -.04, only=["Brown"])], seats=[{"at": [0, .41, .0], "size": [1.2, .8, .4]}])
 
 
 def broom_corner():
