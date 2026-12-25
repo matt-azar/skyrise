@@ -104,14 +104,14 @@ func _glove(i: int) -> Node3D:
 	var side := -1.0 if i == 0 else 1.0
 	var hand := pivot(Vector3.ZERO)
 	var rubber := "#3a3b35 r0.75"
-	var pieces: Array[Array] = [[Shapes.sphere(Vector3(0.1, 0.05, 0.115), Blocks.material(rubber), 18), Vector3(0, 0, -0.02)],
-			[Shapes.lathe(PackedVector2Array([Vector2(0.036, 0), Vector2(0.046, 0.05), Vector2(0.056, 0.09), Vector2(0.06, 0.092), Vector2(0.06, 0.1)]), Blocks.material(rubber), 18), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, 0, 0.02))]]
+	var pieces: Array[Array] = [[Shapes.sphere(Vector3(0.1, 0.05, 0.115), Blocks.material(rubber), 14), Vector3(0, 0, -0.02)],
+			[Shapes.lathe(PackedVector2Array([Vector2(0.036, 0), Vector2(0.046, 0.05), Vector2(0.056, 0.09), Vector2(0.06, 0.092), Vector2(0.06, 0.1)]), Blocks.material(rubber), 14), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0, 0, 0.02))]]
 	for finger: int in 4:
 		var x := (finger - 1.5) * 0.024
 		var long := [0.062, 0.076, 0.072, 0.056][finger if side > 0 else 3 - finger] as float
-		pieces.append([Shapes.tube(PackedVector3Array([Vector3(x, 0.004, -0.055), Vector3(x * 1.08, 0.008, -0.06 - long * 0.45), Vector3(x * 1.02 - side * 0.004, -0.008, -0.06 - long * 0.82), Vector3(x - side * 0.007, -0.024, -0.06 - long)]), 0.0125, Blocks.material(rubber), 9), Vector3.ZERO])
+		pieces.append([Shapes.tube(PackedVector3Array([Vector3(x, 0.004, -0.055), Vector3(x * 1.08, 0.008, -0.06 - long * 0.45), Vector3(x * 1.02 - side * 0.004, -0.008, -0.06 - long * 0.82), Vector3(x - side * 0.007, -0.024, -0.06 - long)]), 0.0125, Blocks.material(rubber), 7), Vector3.ZERO])
 		pieces.append([Shapes.sphere(Vector3.ONE * 0.025, Blocks.material(rubber), 9), Vector3(x - side * 0.007, -0.024, -0.06 - long)])
-	pieces.append([Shapes.tube(PackedVector3Array([Vector3(-side * 0.036, -0.005, -0.01), Vector3(-side * 0.062, -0.012, -0.045), Vector3(-side * 0.06, -0.02, -0.08)]), 0.0145, Blocks.material(rubber), 9), Vector3.ZERO])
+	pieces.append([Shapes.tube(PackedVector3Array([Vector3(-side * 0.036, -0.005, -0.01), Vector3(-side * 0.062, -0.012, -0.045), Vector3(-side * 0.06, -0.02, -0.08)]), 0.0145, Blocks.material(rubber), 7), Vector3.ZERO])
 	pieces.append([Shapes.sphere(Vector3.ONE * 0.029, Blocks.material(rubber), 9), Vector3(-side * 0.06, -0.02, -0.08)])
 	part(Ironwork.join(pieces, "lab life glove %d" % i), Vector3.ZERO, hand)
 	return hand

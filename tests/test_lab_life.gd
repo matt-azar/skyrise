@@ -320,7 +320,7 @@ func test_lab_life_incubators_and_tanks() -> void:
 	check(tanks.has_air != had, "the pump should change")
 	for i: int in 2:
 		await stand(tanks, Vector3(i * 0.6, 0, 0.9))
-		await use(_find(tanks, ["Touch the glass", "Give it a turn"][i]), "tank %d" % (i + 2))
+		await use(_find(tanks, ["Touch the glass", "Turn the tank"][i]), "tank %d" % (i + 2))
 
 
 func test_lab_life_desk_and_bench() -> void:

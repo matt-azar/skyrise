@@ -471,17 +471,24 @@ VIEWS = [
 
 
 def lighten(props):
-    """A rounded box costs 300 triangles, and a cylinder 128. Small ones do with fewer."""
+    """A rounded box costs 300 triangles, and a cylinder 128. Small ones do with fewer,
+    and an edge rounded by 15 mm or less looks the same sharp."""
     for one in props.values():
         for box in one.get("boxes", []):
             wide = max(box["size"][0], box["size"][2])
             shape = box.get("shape", "box")
-            if shape == "box" and (box.get("radius", 1) <= 0.0085 or box.get("radius", 1) <= 0.012 and max(box["size"]) < 0.5):
+            if shape == "box" and box.get("radius", 1) <= 0.015:
                 del box["radius"]
+            elif shape == "box" and box.get("radius", 0) == 0.024: # The folds of hanging coats.
+                r, high = 0.027, box["size"][1]
+                box.pop("radius")
+                box.update(shape="lathe", points=[[0, 0], [rn(r * 0.7), 0.006], [r, 0.024], [r, rn(high - 0.024)], [rn(r * 0.7), rn(high - 0.006)], [0, high]], sides=10)
             elif shape == "cylinder" and wide < 0.12 and not box.get("solid", True):
                 box.update(shape="lathe", points=[[0, 0], [rn(wide / 2), 0], [rn(wide / 2), box["size"][1]], [0, box["size"][1]]], sides=10 if wide < 0.05 else 16)
-            elif shape == "lathe" and wide < 0.1:
-                box["sides"] = min(box.get("sides", 24), 12)
+            elif shape == "sphere":
+                box["sides"] = min(box.get("sides", 24), 8 if min(box["size"]) < 0.01 else 18)
+            if box.get("shape") == "lathe" and wide < 0.1:
+                box["sides"] = min(box.get("sides", 24), 8 if wide < 0.02 else 12)
 
 
 lighten(PROPS)

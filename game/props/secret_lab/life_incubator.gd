@@ -75,10 +75,10 @@ static func _egg_mesh() -> ArrayMesh:
 	if Ironwork.has(KEY):
 		return Ironwork.kept(KEY)
 	var outline: Array[Vector2] = []
-	for i: int in 13:
-		var a := PI * i / 12.0
+	for i: int in 10:
+		var a := PI * i / 9.0
 		outline.append(Vector2(sin(a) * 0.0225 * (1.0 + 0.1 * cos(a)), 0.029 - cos(a) * 0.029))
-	return Ironwork.join([[Ironwork.spun(outline, "#e9d9c0 r0.6", 16), Vector3(0, -0.029, 0)]], KEY)
+	return Ironwork.join([[Ironwork.spun(outline, "#e9d9c0 r0.6", 12), Vector3(0, -0.029, 0)]], KEY)
 
 
 func capture() -> Variant:

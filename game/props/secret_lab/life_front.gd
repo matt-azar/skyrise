@@ -87,9 +87,9 @@ func _paint_walls() -> void:
 ## Long grass at the foot of the painting, and tufts here and there.
 func _plant() -> void:
 	var tuft := Flora.new(17)
-	for i: int in 9:
+	for i: int in 7:
 		var tall := tuft.vary(0.2, 0.08)
-		tuft.leaf(Flora.aim(Vector3(tuft.vary(0, 0.05), 0, tuft.vary(0, 0.05)), i * 137.0, tuft.vary(72, 12)), tall, 0.013, 45.0, tuft.shade(Color("5f7a3c"), 0.2), Color("93a058"), [1.0, 0.8, 0.0], 14.0)
+		tuft.leaf(Flora.aim(Vector3(tuft.vary(0, 0.05), 0, tuft.vary(0, 0.05)), i * 137.0, tuft.vary(72, 12)), tall, 0.015, 45.0, tuft.shade(Color("5f7a3c"), 0.2), Color("93a058"), [1.0, 0.8, 0.0], 14.0)
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 22
 	var places: Array[Transform3D] = []

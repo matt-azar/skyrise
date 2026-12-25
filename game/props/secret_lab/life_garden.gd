@@ -64,8 +64,8 @@ static func _pot_mesh() -> ArrayMesh:
 	const KEY := "lab life pot"
 	if Ironwork.has(KEY):
 		return Ironwork.kept(KEY)
-	return Ironwork.join([[Ironwork.spun([Vector2(0, 0.004), Vector2(0.062, 0), Vector2(0.066, 0.004), Vector2(0.085, 0.11), Vector2(0.094, 0.112), Vector2(0.096, 0.14), Vector2(0.09, 0.143), Vector2(0.086, 0.13)], "#a8644a r0.9", 22), Vector3.ZERO],
-			[Ironwork.spun([Vector2(0, 0), Vector2(0.09, 0), Vector2(0.104, 0.014), Vector2(0.1, 0.015), Vector2(0.088, 0.004), Vector2(0, 0.004)], "#a8644a r0.9", 22), Vector3.ZERO],
+	return Ironwork.join([[Ironwork.spun([Vector2(0, 0.004), Vector2(0.062, 0), Vector2(0.066, 0.004), Vector2(0.085, 0.11), Vector2(0.094, 0.112), Vector2(0.096, 0.14), Vector2(0.09, 0.143), Vector2(0.086, 0.13)], "#a8644a r0.9", 16), Vector3.ZERO],
+			[Ironwork.spun([Vector2(0, 0), Vector2(0.09, 0), Vector2(0.104, 0.014), Vector2(0.1, 0.015), Vector2(0.088, 0.004), Vector2(0, 0.004)], "#a8644a r0.9", 16), Vector3.ZERO],
 			[Ironwork.box(Vector3(0.05, 0.035, 0.002), 0.0, "#e6dfc9 r0.9"), Transform3D(Basis(Vector3.RIGHT, -0.18), Vector3(0, 0.07, 0.081))]], KEY)
 
 
