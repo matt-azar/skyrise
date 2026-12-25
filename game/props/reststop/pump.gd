@@ -7,10 +7,12 @@ const PRICE := 0.729
 const STOPS_AT := 7.20
 const PER_SECOND := 0.62 # Dollars.
 const HOSE := 6.2
-const SIDES := 6
+const SIDES := 8
 const RINGS := 18
 const HOOK := Vector3(0.43, 0.98, 0.0)
 const ROOT := Vector3(0.3, 1.62, 0.0)
+const HOSE_END := Vector3(0, 0.0965, 0.152) # On the nozzle.
+const HUNG := Transform3D(Vector3(0, 0, -1), Vector3(-0.91276, 0.40849, 0), Vector3(0.40849, 0.91276, 0), Vector3(0.078, 0.132, 0.0)) # Spout down, in its holster.
 const DIGIT := Vector2(0.045, 0.075)
 
 @export var number := 1
@@ -82,9 +84,7 @@ func make_nozzle() -> Held:
 		sound("reststop_clunk", Vector3(0, 1, 0), -10.0, 1.4)
 		Captions.say(self, "The nozzle has to be in a tank.")
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.15, 0.2, 0)), Vector3(0.2, -0.26, -0.42))
-	Blocks.add_mesh(held, "Grip", Blocks.rounded_mesh(Vector3(0.045, 0.06, 0.17), 0.015, "#1a1c1c r0.6"), Vector3(0, 0.1, 0.04))
-	Blocks.add_mesh(held, "Guard", Shapes.tube(PackedVector3Array([Vector3(0, 0.08, 0.12), Vector3(0, 0.02, 0.09), Vector3(0, 0.02, -0.02), Vector3(0, 0.08, -0.05)]), 0.007, Blocks.material("#c4c8c8 r0.3 m0.9")), Vector3.ZERO)
-	Blocks.add_mesh(held, "Spout", Shapes.tube(PackedVector3Array([Vector3(0, 0.1, -0.04), Vector3(0, 0.115, -0.12), Vector3(0, 0.095, -0.2), Vector3(0, 0.06, -0.26)]), 0.012, Blocks.material("#c4c8c8 r0.25 m1")), Vector3.ZERO)
+	Blocks.add_mesh(held, "Nozzle", RestStopParts.mesh("nozzle", "Nozzle"), Vector3.ZERO)
 	return held
 
 
@@ -134,7 +134,7 @@ func _hang() -> void:
 	if _nozzle.get_parent() != null:
 		_nozzle.get_parent().remove_child(_nozzle)
 	_cradle.add_child(_nozzle)
-	_nozzle.transform = Transform3D(Basis.from_euler(Vector3(-1.15, -PI / 2.0, 0)), Vector3(0.05, -0.02, 0))
+	_nozzle.transform = HUNG
 	Blocks.light_from_probes(_nozzle)
 	_describe()
 	_draw_hose()
@@ -189,9 +189,9 @@ func _watch_hose() -> void:
 
 
 func _draw_hose() -> void:
-	var end := HOOK + Vector3(0.05, 0.05, 0.1)
+	var end := HOOK + HUNG * HOSE_END
 	if lifted and _nozzle.is_inside_tree():
-		end = to_local(_nozzle.global_transform * Vector3(0, 0.09, 0.13))
+		end = to_local(_nozzle.global_transform * HOSE_END)
 	var sag := maxf(0.02, 0.9 - ROOT.distance_to(end) * 0.12)
 	var low := (ROOT + end) / 2.0
 	low.y = maxf(minf(ROOT.y, end.y) - sag, 0.03 if ROOT.distance_to(end) > 1.0 else 0.35)

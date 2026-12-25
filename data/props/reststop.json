@@ -21,109 +21,20 @@
     ]},
     "reststop_drapes": {"script": "res://game/props/reststop/drapes.gd", "boxes": [
     ]},
-    "reststop_canopy": {"merge": true, "script": "res://game/props/reststop/canopy.gd", "boxes": [
-      {"size": [11.5, 0.62, 5.2], "at": [0, 4.36, 0], "material": "#d9dfdc r0.45", "radius": 0.04, "solid": false},
-      {"size": [11.54, 0.1, 5.24], "at": [0, 4.4, 0], "material": "#129490 r0.4 g0.5", "solid": false},
-      {"size": [11.54, 0.06, 5.24], "at": [0, 4.88, 0], "material": "#c8561c r0.4 g0.35", "solid": false},
-      {"size": [11.2, 0.03, 4.9], "at": [0, 4.335, 0], "material": "#c4ccce r0.5", "solid": false},
-      {"size": [3, 0.05, 0.34], "at": [-3.3, 4.3, -1.1], "material": "#eef8ff g3.4", "solid": false},
-      {"size": [3, 0.05, 0.34], "at": [-3.3, 4.3, 1.1], "material": "#eef8ff g3.4", "solid": false},
-      {"size": [3, 0.05, 0.34], "at": [0, 4.3, -1.1], "material": "#eef8ff g3.4", "solid": false},
-      {"size": [3, 0.05, 0.34], "at": [0, 4.3, 1.1], "material": "#eef8ff g3.4", "solid": false},
-      {"size": [3, 0.05, 0.34], "at": [3.3, 4.3, -1.1], "material": "#eef8ff g3.4", "solid": false},
-      {"size": [3, 0.05, 0.34], "at": [3.3, 4.3, 1.1], "material": "#eef8ff g3.4", "solid": false},
-      {"size": [0.3, 4.34, 0.3], "at": [-3.5, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.03},
-      {"size": [0.3, 4.34, 0.3], "at": [3.5, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.03},
-      {"size": [0.34, 0.5, 0.34], "at": [-3.5, 0.15, 0], "material": "#c8561c r0.5", "solid": false},
-      {"size": [0.34, 0.5, 0.34], "at": [3.5, 0.15, 0], "material": "#c8561c r0.5", "solid": false},
-      {"size": [8.2, 0.15, 1.1], "at": [0, 0, 0], "material": "reststop_concrete", "radius": 0.05},
-      {"size": [8.22, 0.05, 1.12], "at": [0, 0.05, 0], "material": "#c9a227 r0.7", "solid": false},
-      {"size": [8.2, 0.1, 0.34], "at": [0, -0.043, -0.62], "material": "none", "turn": [-38, 0, 0]},
-      {"size": [8.2, 0.1, 0.34], "at": [0, -0.043, 0.62], "material": "none", "turn": [38, 0, 0]}
+    "reststop_canopy": {"script": "res://game/props/reststop/canopy.gd", "models": [{"scene": "res://art/models/reststop_canopy/canopy.glb", "at": [0, 0, 0], "only": ["Canopy", "Island"]}], "boxes": [
+      {"size": [0.32, 4.3, 0.32], "at": [-3.5, 0, 0], "material": "none"},
+      {"size": [0.32, 4.3, 0.32], "at": [3.5, 0, 0], "material": "none"},
+      {"size": [8.2, 0.15, 1.1], "at": [0, 0, 0], "material": "none"},
+      {"size": [8.2, 0.1, 0.2761], "at": [0, -0.0144, -0.618], "material": "none", "turn": [-38, 0, 0]},
+      {"size": [8.2, 0.1, 0.2761], "at": [0, -0.0144, 0.618], "material": "none", "turn": [38, 0, 0]}
     ]},
-    "reststop_pump": {"merge": true, "script": "res://game/props/reststop/pump.gd", "boxes": [
-      {"size": [0.62, 0.1, 0.5], "at": [0, 0, 0], "material": "#15191b r0.5"},
-      {"size": [0.56, 0.96, 0.42], "at": [0, 0.1, 0], "material": "#0f7a78 r0.3 m0.2", "radius": 0.03},
-      {"size": [0.57, 0.05, 0.43], "at": [0, 0.78, 0], "material": "chrome", "solid": false},
-      {"size": [0.58, 0.56, 0.46], "at": [0, 1.06, 0], "material": "#d9dfdc r0.45", "radius": 0.03},
-      {"size": [0.42, 0.27, 0.468], "at": [0, 1.15, 0], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.44, 0.02, 0.472], "at": [0, 1.135, 0], "material": "chrome", "solid": false},
-      {"size": [0.44, 0.02, 0.472], "at": [0, 1.415, 0], "material": "chrome", "solid": false},
-      {"size": [0.3, 0.09, 0.466], "at": [0, 1.47, 0], "material": "#c8561c r0.4 g0.3", "solid": false},
-      {"size": [0.34, 0.3, 0.44], "at": [0, 0.36, 0], "material": "#0c6462 r0.35", "solid": false},
-      {"size": [0.07, 0.24, 0.13], "at": [0.31, 0.86, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.01, "solid": false},
-      {"size": [0.05, 0.05, 0.05], "at": [0.29, 1.59, 0], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.14, 0.06, 0.14], "at": [0, 1.62, 0], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.4, 0.4, 0.3], "at": [0, 1.65, 0], "material": "#f4f8f0 r0.3 g1.3", "solid": false, "shape": "sphere", "sides": 28}
+    "reststop_pump": {"script": "res://game/props/reststop/pump.gd", "models": [{"scene": "res://art/models/reststop_pump/pump.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.64, 0.11, 0.52], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.58, 1.52, 0.45], "at": [0, 0.1, 0], "material": "none"},
+      {"size": [0.36, 0.45, 0.22], "at": [0, 1.62, 0], "material": "none"},
+      {"size": [0.12, 0.3, 0.16], "at": [0.33, 0.85, 0], "material": "none"}
     ]},
-    "reststop_car": {"merge": true, "script": "res://game/props/reststop/car.gd", "seats": [{"at": [0.42, 0.39, -0.1], "size": [0.6, 0.9, 0.6]}, {"at": [-0.42, 0.39, -0.1], "size": [0.6, 0.9, 0.6]}, {"at": [0.4, 0.39, -0.92], "size": [0.6, 0.9, 0.5]}, {"at": [-0.4, 0.39, -0.92], "size": [0.6, 0.9, 0.5]}], "boxes": [
-      {"size": [1.7, 0.1, 3.2], "at": [0, 0.2, -0.2], "material": "#101314 r0.8", "solid": false},
-      {"size": [0.07, 0.14, 1.32], "at": [0.865, 0.2, 0.14], "material": "#a8481c r0.22 m0.25"},
-      {"size": [0.09, 0.58, 0.95], "at": [0.852, 0.28, -1], "material": "#a8481c r0.22 m0.25", "radius": 0.03, "solid": false},
-      {"size": [0.07, 0.14, 1.32], "at": [-0.865, 0.2, 0.14], "material": "#a8481c r0.22 m0.25"},
-      {"size": [0.09, 0.58, 0.95], "at": [-0.852, 0.28, -1], "material": "#a8481c r0.22 m0.25", "radius": 0.03, "solid": false},
-      {"size": [1.82, 0.5, 0.62], "at": [0, 0.34, 1.12], "material": "#a8481c r0.22 m0.25", "radius": 0.05, "solid": false},
-      {"size": [1.82, 0.34, 0.62], "at": [0, 0.5, 1.55], "material": "#a8481c r0.22 m0.25", "radius": 0.05, "solid": false},
-      {"size": [1.82, 0.5, 0.6], "at": [0, 0.34, 2.1], "material": "#a8481c r0.22 m0.25", "radius": 0.06, "solid": false},
-      {"size": [1.4, 0.05, 1.5], "at": [0, 0.82, 1.62], "material": "#a8481c r0.22 m0.25", "radius": 0.02, "solid": false},
-      {"size": [0.5, 0.03, 1.4], "at": [0, 0.86, 1.62], "material": "#a8481c r0.22 m0.25", "radius": 0.012, "solid": false},
-      {"size": [1.82, 0.52, 0.4], "at": [0, 0.34, -1.28], "material": "#a8481c r0.22 m0.25", "radius": 0.05, "solid": false},
-      {"size": [1.82, 0.34, 0.62], "at": [0, 0.52, -1.75], "material": "#a8481c r0.22 m0.25", "radius": 0.05, "solid": false},
-      {"size": [1.82, 0.52, 0.42], "at": [0, 0.34, -2.2], "material": "#a8481c r0.22 m0.25", "radius": 0.06, "solid": false},
-      {"size": [1.5, 0.04, 0.8], "at": [0, 0.85, -1.98], "material": "#a8481c r0.22 m0.25", "radius": 0.015, "solid": false},
-      {"size": [1.62, 0.3, 0.9], "at": [0, 0.22, 1.55], "material": "#0c0e0f r0.9", "solid": false},
-      {"size": [1.62, 0.3, 0.8], "at": [0, 0.22, -1.75], "material": "#0c0e0f r0.9", "solid": false},
-      {"size": [0.64, 0.2, 0.64], "at": [0.8, 0.22, 1.56], "material": "#121415 r0.8", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.46, 0.206, 0.46], "at": [0.8, 0.217, 1.56], "material": "#d8dcd8 r0.5", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.4, 0.212, 0.4], "at": [0.8, 0.214, 1.56], "material": "#121415 r0.7", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.29, 0.226, 0.29], "at": [0.8, 0.207, 1.56], "material": "chrome", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.64, 0.2, 0.64], "at": [-0.8, 0.22, 1.56], "material": "#121415 r0.8", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.46, 0.206, 0.46], "at": [-0.8, 0.217, 1.56], "material": "#d8dcd8 r0.5", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.4, 0.212, 0.4], "at": [-0.8, 0.214, 1.56], "material": "#121415 r0.7", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.29, 0.226, 0.29], "at": [-0.8, 0.207, 1.56], "material": "chrome", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.64, 0.2, 0.64], "at": [0.8, 0.22, -1.76], "material": "#121415 r0.8", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.46, 0.206, 0.46], "at": [0.8, 0.217, -1.76], "material": "#d8dcd8 r0.5", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.4, 0.212, 0.4], "at": [0.8, 0.214, -1.76], "material": "#121415 r0.7", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.29, 0.226, 0.29], "at": [0.8, 0.207, -1.76], "material": "chrome", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.64, 0.2, 0.64], "at": [-0.8, 0.22, -1.76], "material": "#121415 r0.8", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.46, 0.206, 0.46], "at": [-0.8, 0.217, -1.76], "material": "#d8dcd8 r0.5", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.4, 0.212, 0.4], "at": [-0.8, 0.214, -1.76], "material": "#121415 r0.7", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.29, 0.226, 0.29], "at": [-0.8, 0.207, -1.76], "material": "chrome", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [1.86, 0.12, 0.1], "at": [0, 0.4, 2.44], "material": "chrome", "radius": 0.03, "solid": false},
-      {"size": [1.86, 0.12, 0.1], "at": [0, 0.42, -2.45], "material": "chrome", "radius": 0.03, "solid": false},
-      {"size": [1.08, 0.17, 0.03], "at": [0, 0.6, 2.395], "material": "#1a1d1e r0.4 m0.6", "solid": false},
-      {"size": [1.06, 0.012, 0.04], "at": [0, 0.615, 2.395], "material": "chrome", "solid": false},
-      {"size": [1.06, 0.012, 0.04], "at": [0, 0.65, 2.395], "material": "chrome", "solid": false},
-      {"size": [1.06, 0.012, 0.04], "at": [0, 0.685, 2.395], "material": "chrome", "solid": false},
-      {"size": [1.06, 0.012, 0.04], "at": [0, 0.72, 2.395], "material": "chrome", "solid": false},
-      {"size": [1.06, 0.012, 0.04], "at": [0, 0.755, 2.395], "material": "chrome", "solid": false},
-      {"size": [0.21, 0.03, 0.21], "at": [-0.66, 0.605, 2.4], "material": "chrome", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.21, 0.03, 0.21], "at": [0.66, 0.605, 2.4], "material": "chrome", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.34, 0.1, 0.03], "at": [-0.64, 0.64, -2.405], "material": "#7a1410 r0.25 g0.35", "radius": 0.01, "solid": false},
-      {"size": [0.34, 0.1, 0.03], "at": [0.64, 0.64, -2.405], "material": "#7a1410 r0.25 g0.35", "radius": 0.01, "solid": false},
-      {"size": [0.36, 0.11, 0.012], "at": [0, 0.6, -2.41], "material": "#dfe6e4 r0.5", "solid": false},
-      {"size": [0.01, 0.02, 1.3], "at": [-0.912, 0.6, 1.72], "material": "chrome", "solid": false},
-      {"size": [0.01, 0.02, 1.3], "at": [-0.912, 0.6, -1.75], "material": "chrome", "solid": false},
-      {"size": [0.01, 0.02, 1.3], "at": [0.912, 0.6, 1.72], "material": "chrome", "solid": false},
-      {"size": [0.01, 0.02, 1.3], "at": [0.912, 0.6, -1.75], "material": "chrome", "solid": false},
-      {"size": [1.4, 0.055, 1.45], "at": [0, 1.27, -0.3], "material": "#a8481c r0.22 m0.25", "radius": 0.025, "solid": false},
-      {"size": [1.34, 0.02, 1.38], "at": [0, 1.248, -0.3], "material": "#c8c2ae r0.9", "solid": false},
-      {"size": [1.6, 1.27, 1.96], "at": [0, 0, 0], "material": "#a8481c r0.22 m0.25", "radius": 0.028, "solid": false, "shape": "tube", "points": [[-0.8, 0.84, 0.98], [-0.68, 1.27, 0.42], [0.68, 1.27, 0.42], [0.8, 0.84, 0.98]], "sides": 8},
-      {"size": [1.4, 0.69, 0.008], "at": [0, 0.72, 0.7], "material": "#9cc0c0 r0.03 a0.10", "turn": [-53.8, 0, 0], "solid": false},
-      {"size": [1.36, 0.77, 0.008], "at": [0, 0.68, -1.375], "material": "#9cc0c0 r0.03 a0.10", "turn": [57.8, 0, 0], "solid": false},
-      {"size": [1.44, 0.4, 0.05], "at": [-0.76, 0.86, -0.98], "material": "#a8481c r0.22 m0.25", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.02, 0], [0.72, 0], [0.12, 0.4], [-0.02, 0.4]]},
-      {"size": [1.44, 0.4, 0.05], "at": [0.76, 0.86, -0.98], "material": "#a8481c r0.22 m0.25", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.02, 0], [0.72, 0], [0.12, 0.4], [-0.02, 0.4]]},
-      {"size": [1.62, 0.15, 0.24], "at": [0, 0.7, 0.87], "material": "#2f6664 r0.75", "radius": 0.03, "solid": false},
-      {"size": [1.66, 0.5, 0.04], "at": [0, 0.3, 0.88], "material": "#0c0e0f r0.9", "solid": false},
-      {"size": [1.4, 0.03, 0.3], "at": [0, 0.84, -1.45], "material": "#2f6664 r0.75", "solid": false},
-      {"size": [0.02, 0.05, 0.1], "at": [0, 1.17, 0.45], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.72, 0.2, 0.52], "at": [-0.4, 0.22, -0.12], "material": "#2f6664 r0.75", "radius": 0.05, "solid": false},
-      {"size": [0.72, 0.56, 0.13], "at": [-0.4, 0.36, -0.44], "material": "#2f6664 r0.75", "radius": 0.05, "turn": [-10, 0, 0], "solid": false},
-      {"size": [0.72, 0.2, 0.52], "at": [0.4, 0.22, -0.12], "material": "#2f6664 r0.75", "radius": 0.05, "solid": false},
-      {"size": [0.72, 0.56, 0.13], "at": [0.4, 0.36, -0.44], "material": "#2f6664 r0.75", "radius": 0.05, "turn": [-10, 0, 0], "solid": false},
-      {"size": [1.5, 0.2, 0.5], "at": [0, 0.24, -0.92], "material": "#2f6664 r0.75", "radius": 0.05, "solid": false},
-      {"size": [1.5, 0.46, 0.14], "at": [0, 0.4, -1.24], "material": "#2f6664 r0.75", "radius": 0.05, "turn": [-12, 0, 0], "solid": false},
-      {"size": [0.84, 0.78, 1.64], "at": [0, 0, 0], "material": "#15191b r0.5", "radius": 0.022, "solid": false, "shape": "tube", "points": [[0.42, 0.62, 0.82], [0.42, 0.78, 0.52]], "sides": 8},
+    "reststop_car": {"script": "res://game/props/reststop/car.gd", "models": [{"scene": "res://art/models/reststop_car/car.glb", "at": [0, 0, 0], "only": ["Body", "Glass"]}], "seats": [{"at": [0.42, 0.39, -0.1], "size": [0.6, 0.9, 0.6]}, {"at": [-0.42, 0.39, -0.1], "size": [0.6, 0.9, 0.6]}, {"at": [0.4, 0.39, -0.92], "size": [0.6, 0.9, 0.5]}, {"at": [-0.4, 0.39, -0.92], "size": [0.6, 0.9, 0.5]}], "boxes": [
       {"size": [1.82, 0.84, 1.6], "at": [0, 0, 1.63], "material": "none"},
       {"size": [1.82, 0.84, 0.95], "at": [0, 0, -1.95], "material": "none"},
       {"size": [1.7, 0.22, 2.3], "at": [0, 0, -0.33], "material": "none"},
@@ -131,96 +42,54 @@
       {"size": [0.06, 0.8, 0.5], "at": [0.86, 0, -1.25], "material": "none"},
       {"size": [0.06, 0.8, 0.5], "at": [-0.86, 0, -1.25], "material": "none"}
     ]},
-    "reststop_neon": {"merge": true, "script": "res://game/props/reststop/neon.gd", "boxes": [
-      {"size": [3.1, 1.72, 0.3], "at": [0, 5.52, 0], "material": "#0b3636 r0.5", "radius": 0.06, "solid": false},
-      {"size": [3.16, 0.05, 0.34], "at": [0, 5.5, 0], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [3.16, 0.05, 0.34], "at": [0, 7.2, 0], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [2.2, 0.62, 0.3], "at": [0, 4.7, 0], "material": "#141a1c r0.5", "radius": 0.05, "solid": false},
-      {"size": [0.9, 0.18, 0.2], "at": [0, 5.32, 0], "material": "#141a1c r0.5", "solid": false},
-      {"size": [0.12, 7.3, 0.12], "at": [-1.25, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.12, 7.3, 0.12], "at": [1.25, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [2.9, 0.16, 0.5], "at": [0, 0, 0], "material": "reststop_concrete"}
+    "reststop_neon": {"script": "res://game/props/reststop/neon.gd", "models": [{"scene": "res://art/models/reststop_neon/neon.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [2.9, 0.16, 0.5], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.13, 7.3, 0.13], "at": [-1.25, 0, 0], "material": "none"},
+      {"size": [0.13, 7.3, 0.13], "at": [1.25, 0, 0], "material": "none"},
+      {"size": [2.9, 0.1, 0.2924], "at": [0, -0.0094, -0.3244], "material": "none", "turn": [-38, 0, 0]},
+      {"size": [2.9, 0.1, 0.2924], "at": [0, -0.0094, 0.3244], "material": "none", "turn": [38, 0, 0]}
     ]},
-    "reststop_lamp_post": {"merge": true, "script": "res://game/props/reststop/lamp_post.gd", "boxes": [
-      {"size": [0.34, 0.3, 0.34], "at": [0, 0, 0], "material": "reststop_concrete", "shape": "cylinder"},
-      {"size": [0.13, 5.05, 0.13], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "shape": "cylinder"},
-      {"size": [0.01, 5.08, 1.6], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.035, "solid": false, "shape": "tube", "points": [[0, 4.95, 0], [0, 5.08, 0.25], [0, 5.08, 0.8]], "sides": 8},
-      {"size": [0.3, 0.1, 0.56], "at": [0, 5, 0.92], "material": "#4a5052 r0.5 m0.5", "radius": 0.04, "solid": false},
-      {"size": [0.22, 0.05, 0.4], "at": [0, 4.965, 0.95], "material": "#ffb060 g6", "solid": false}
+    "reststop_lamp_post": {"script": "res://game/props/reststop/lamp_post.gd", "models": [{"scene": "res://art/models/reststop_lamp_post/lamp_post.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.34, 0.3, 0.34], "at": [0, 0, 0], "material": "none", "shape": "cylinder"},
+      {"size": [0.15, 4.9, 0.15], "at": [0, 0, 0], "material": "none", "shape": "cylinder"}
     ]},
-    "reststop_picnic_table": {"merge": true, "seats": [{"at": [-0.48, 0.48, -0.68], "yaw": 0, "size": [0.7, 0.8, 0.4]}, {"at": [-0.48, 0.48, 0.68], "yaw": 180, "size": [0.7, 0.8, 0.4]}, {"at": [0.48, 0.48, -0.68], "yaw": 0, "size": [0.7, 0.8, 0.4]}, {"at": [0.48, 0.48, 0.68], "yaw": 180, "size": [0.7, 0.8, 0.4]}], "boxes": [
-      {"size": [1.9, 0.05, 0.78], "at": [0, 0.72, 0], "material": "#8a5f3a r0.55"},
-      {"size": [1.9, 0.055, 0.01], "at": [0, 0.719, -0.2], "material": "#3a2616 r0.9", "solid": false},
-      {"size": [1.9, 0.055, 0.01], "at": [0, 0.719, 0], "material": "#3a2616 r0.9", "solid": false},
-      {"size": [1.9, 0.055, 0.01], "at": [0, 0.719, 0.2], "material": "#3a2616 r0.9", "solid": false},
-      {"size": [1.9, 0.05, 0.28], "at": [0, 0.43, -0.68], "material": "#8a5f3a r0.55"},
-      {"size": [1.9, 0.05, 0.28], "at": [0, 0.43, 0.68], "material": "#8a5f3a r0.55"},
-      {"size": [0.09, 0.05, 1.6], "at": [-0.7, 0.39, 0], "material": "#6a4628 r0.7", "solid": false},
-      {"size": [0.09, 0.05, 1.6], "at": [0.7, 0.39, 0], "material": "#6a4628 r0.7", "solid": false},
-      {"size": [1.4, 0.72, 1.44], "at": [0, 0, 0], "material": "#6a4628 r0.7", "radius": 0.04, "solid": false, "shape": "tube", "points": [[-0.7, 0, -0.72], [-0.7, 0.72, -0.2]], "sides": 8},
-      {"size": [1.4, 0.72, 1.44], "at": [0, 0, 0], "material": "#6a4628 r0.7", "radius": 0.04, "solid": false, "shape": "tube", "points": [[-0.7, 0, 0.72], [-0.7, 0.72, 0.2]], "sides": 8},
-      {"size": [1.4, 0.72, 1.44], "at": [0, 0, 0], "material": "#6a4628 r0.7", "radius": 0.04, "solid": false, "shape": "tube", "points": [[0.7, 0, -0.72], [0.7, 0.72, -0.2]], "sides": 8},
-      {"size": [1.4, 0.72, 1.44], "at": [0, 0, 0], "material": "#6a4628 r0.7", "radius": 0.04, "solid": false, "shape": "tube", "points": [[0.7, 0, 0.72], [0.7, 0.72, 0.2]], "sides": 8}
+    "reststop_picnic_table": {"models": [{"scene": "res://art/models/reststop_picnic_table/picnic_table.glb", "at": [0, 0, 0]}], "seats": [{"at": [-0.48, 0.48, -0.68], "yaw": 0, "size": [0.7, 0.8, 0.4]}, {"at": [-0.48, 0.48, 0.68], "yaw": 180, "size": [0.7, 0.8, 0.4]}, {"at": [0.48, 0.48, -0.68], "yaw": 0, "size": [0.7, 0.8, 0.4]}, {"at": [0.48, 0.48, 0.68], "yaw": 180, "size": [0.7, 0.8, 0.4]}], "boxes": [
+      {"size": [1.9, 0.05, 0.78], "at": [0, 0.72, 0], "material": "none"},
+      {"size": [1.9, 0.05, 0.29], "at": [0, 0.43, -0.68], "material": "none"},
+      {"size": [1.9, 0.05, 0.29], "at": [0, 0.43, 0.68], "material": "none"}
     ]},
-    "reststop_booth": {"merge": true, "script": "res://game/props/reststop/booth_door.gd", "boxes": [
-      {"size": [1, 0.06, 1], "at": [0, 0, 0], "material": "reststop_concrete"},
-      {"size": [0.05, 2.25, 0.05], "at": [-0.475, 0.06, -0.475], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.05, 2.25, 0.05], "at": [-0.475, 0.06, 0.475], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.05, 2.25, 0.05], "at": [0.475, 0.06, -0.475], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.05, 2.25, 0.05], "at": [0.475, 0.06, 0.475], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [1.02, 0.1, 1.02], "at": [0, 2.25, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.02},
-      {"size": [1, 0.2, 1], "at": [0, 2.35, 0], "material": "#0f7a78 r0.4", "radius": 0.03, "solid": false},
-      {"size": [0.8, 0.03, 0.8], "at": [0, 2.225, 0], "material": "#e8f6f4 g2.2", "solid": false},
-      {"size": [1.004, 0.15, 0.9], "at": [0, 2.375, 0], "material": "#dff0ee r0.4 g1.1", "solid": false},
-      {"size": [0.9, 0.15, 1.004], "at": [0, 2.375, 0], "material": "#dff0ee r0.4 g1.1", "solid": false},
-      {"size": [0.012, 1.5, 0.9], "at": [-0.475, 0.72, 0], "material": "glass"},
-      {"size": [0.012, 1.5, 0.9], "at": [0.475, 0.72, 0], "material": "glass"},
-      {"size": [0.9, 1.5, 0.012], "at": [0, 0.72, -0.475], "material": "glass"},
-      {"size": [0.03, 0.6, 0.9], "at": [-0.475, 0.1, 0], "material": "#0f7a78 r0.4"},
-      {"size": [0.03, 0.6, 0.9], "at": [0.475, 0.1, 0], "material": "#0f7a78 r0.4"},
-      {"size": [0.9, 0.6, 0.03], "at": [0, 0.1, -0.475], "material": "#0f7a78 r0.4"},
-      {"size": [0.34, 0.025, 0.34], "at": [0.28, 0.93, -0.27], "material": "#aab4b6 r0.35 m0.8", "solid": false}
+    "reststop_booth": {"script": "res://game/props/reststop/booth_door.gd", "models": [{"scene": "res://art/models/reststop_booth/booth.glb", "at": [0, 0, 0], "only": ["Booth", "Glass"]}], "boxes": [
+      {"size": [1.02, 0.06, 1.02], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.056, 2.25, 0.056], "at": [-0.475, 0.06, 0.475], "material": "none"},
+      {"size": [0.056, 2.25, 0.056], "at": [0.475, 0.06, 0.475], "material": "none"},
+      {"size": [1.04, 0.3, 1.04], "at": [0, 2.25, 0], "material": "none"},
+      {"size": [0.036, 2.2, 1], "at": [-0.475, 0.06, 0], "material": "none"},
+      {"size": [0.036, 2.2, 1], "at": [0.475, 0.06, 0], "material": "none"},
+      {"size": [1, 2.2, 0.036], "at": [0, 0.06, -0.475], "material": "none"}
     ]},
-    "reststop_payphone": {"merge": true, "script": "res://game/props/reststop/payphone.gd", "boxes": [
-      {"size": [0.44, 0.6, 0.16], "at": [0, 1.03, 0], "material": "#1c2224 r0.35 m0.4", "radius": 0.02, "solid": false},
-      {"size": [0.38, 0.2, 0.05], "at": [0, 1.38, 0.075], "material": "#aab4b6 r0.35 m0.8", "radius": 0.01, "solid": false},
-      {"size": [0.13, 0.035, 0.01], "at": [0.056, 1.402, 0.128], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.05, 0.008, 0.012], "at": [0.15, 1.36, 0.12], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.1, 0.07, 0.04], "at": [0, 1.05, 0.09], "material": "#aab4b6 r0.35 m0.8", "radius": 0.01, "solid": false},
-      {"size": [0.06, 0.03, 0.06], "at": [-0.13, 1.36, 0.1], "material": "chrome", "solid": false},
-      {"size": [0.06, 0.03, 0.05], "at": [-0.13, 1.2, 0.1], "material": "chrome", "solid": false}
+    "reststop_payphone": {"script": "res://game/props/reststop/payphone.gd", "models": [{"scene": "res://art/models/reststop_payphone/payphone.glb", "at": [0, 0, 0], "only": ["Phone"]}], "boxes": [
     ]},
-    "reststop_mailbox": {"merge": true, "script": "res://game/props/reststop/mailbox.gd", "boxes": [
-      {"size": [0.05, 0.32, 0.05], "at": [-0.18, 0, -0.15], "material": "#0e5c5a r0.5"},
-      {"size": [0.05, 0.32, 0.05], "at": [-0.18, 0, 0.15], "material": "#0e5c5a r0.5"},
-      {"size": [0.05, 0.32, 0.05], "at": [0.18, 0, -0.15], "material": "#0e5c5a r0.5"},
-      {"size": [0.05, 0.32, 0.05], "at": [0.18, 0, 0.15], "material": "#0e5c5a r0.5"},
-      {"size": [0.46, 0.78, 0.42], "at": [0, 0.3, 0], "material": "#0e6e6c r0.35 m0.3", "radius": 0.03},
-      {"size": [0.42, 0.42, 0.46], "at": [0, 0.9, 0], "material": "#0e6e6c r0.35 m0.3", "radius": 0.2, "solid": false},
-      {"size": [0.3, 0.02, 0.01], "at": [0, 0.95, 0.215], "material": "chrome", "solid": false}
+    "reststop_mailbox": {"script": "res://game/props/reststop/mailbox.gd", "models": [{"scene": "res://art/models/reststop_mailbox/mailbox.glb", "at": [0, 0, 0], "only": ["Box"]}], "boxes": [
+      {"size": [0.46, 1.03, 0.43], "at": [0, 0.29, 0], "material": "none"}
     ]},
-    "reststop_guardrail": {"merge": true, "boxes": [
-      {"size": [2, 0.31, 0.07], "at": [0, 0.45, 0.04], "material": "#9aa4a6 r0.45 m0.7", "radius": 0.03},
-      {"size": [2, 0.07, 0.03], "at": [0, 0.57, 0.08], "material": "#5c6668 r0.5 m0.6", "solid": false},
-      {"size": [0.12, 0.72, 0.14], "at": [0, 0, -0.06], "material": "#4e5658 r0.6 m0.4"},
-      {"size": [0.09, 0.07, 0.01], "at": [0, 0.58, 0.098], "material": "#ff8a30 r0.3 g0.8", "solid": false}
+    "reststop_guardrail": {"models": [{"scene": "res://art/models/reststop_guardrail/guardrail.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [2, 0.32, 0.09], "at": [0, 0.45, 0.05], "material": "none"},
+      {"size": [0.12, 0.75, 0.16], "at": [0, 0, -0.08], "material": "none"}
     ]},
     "reststop_stripe": {"boxes": [
       {"size": [0.1, 0.006, 3.4], "at": [0, 0, 0], "material": "#aeb6b4 r0.5", "solid": false}
     ]},
-    "reststop_wheel_stop": {"boxes": [
-      {"size": [1.7, 0.12, 0.16], "at": [0, 0, 0], "material": "reststop_concrete", "radius": 0.03}
+    "reststop_wheel_stop": {"models": [{"scene": "res://art/models/reststop_wheel_stop/wheel_stop.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.66, 0.12, 0.1], "at": [0, 0, 0], "material": "none"},
+      {"size": [1.66, 0.1, 0.2274], "at": [0, -0.0294, -0.0988], "material": "none", "turn": [-38, 0, 0]},
+      {"size": [1.66, 0.1, 0.2274], "at": [0, -0.0294, 0.0988], "material": "none", "turn": [38, 0, 0]}
     ]},
-    "reststop_post": {"boxes": [
-      {"size": [0.1, 3.75, 0.1], "at": [0, 0, 0], "material": "#d9dfdc r0.45"}
+    "reststop_post": {"models": [{"scene": "res://art/models/reststop_post/post.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.09, 3.75, 0.09], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_planter": {"merge": true, "boxes": [
-      {"size": [1.1, 0.32, 0.34], "at": [0, 0, 0], "material": "reststop_concrete", "radius": 0.03},
-      {"size": [1, 0.02, 0.26], "at": [0, 0.31, 0], "material": "#1c1812 r1", "solid": false},
-      {"size": [0.3, 0.3, 0.26], "at": [-0.36, 0.27, 0], "material": "#1e3a2a r0.95", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.3, 0.3, 0.26], "at": [-0.12, 0.3, 0], "material": "#1e3a2a r0.95", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.3, 0.3, 0.26], "at": [0.12, 0.27, 0], "material": "#1e3a2a r0.95", "solid": false, "shape": "sphere", "sides": 9},
-      {"size": [0.3, 0.3, 0.26], "at": [0.36, 0.3, 0], "material": "#1e3a2a r0.95", "solid": false, "shape": "sphere", "sides": 9}
+    "reststop_planter": {"models": [{"scene": "res://art/models/reststop_planter/planter.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.1, 0.32, 0.36], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.95, 0.2, 0.26], "at": [0, 0.32, 0], "material": "none"}
     ]},
     "reststop_false_front": {"script": "res://game/props/reststop/false_front.gd", "models": [{"scene": "res://art/models/reststop_front/front.glb", "at": [0, 0, 0], "only": ["front", "pane"]}], "boxes": [
     ]},
@@ -611,251 +480,100 @@
       {"size": [0.06, 0.4, 0.36], "at": [-0.6, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
       {"size": [0.06, 0.4, 0.36], "at": [0.6, 0, 0], "material": "#aab4b6 r0.35 m0.8"}
     ]},
-    "reststop_ice": {"merge": true, "script": "res://game/props/reststop/ice.gd", "boxes": [
-      {"size": [0.8, 0.6, 0.74], "at": [0, 0, 0], "material": "#c4ccce r0.35 m0.6", "radius": 0.02},
-      {"size": [0.8, 0.9, 0.3], "at": [0, 0.6, -0.22], "material": "#c4ccce r0.35 m0.6", "radius": 0.02},
-      {"size": [0.03, 0.42, 0.44], "at": [-0.385, 0.6, 0.15], "material": "#c4ccce r0.35 m0.6"},
-      {"size": [0.03, 0.42, 0.44], "at": [0.385, 0.6, 0.15], "material": "#c4ccce r0.35 m0.6"},
-      {"size": [0.74, 0.06, 0.42], "at": [0, 0.6, 0.14], "material": "#e8f4f4 r0.6", "solid": false},
-      {"size": [0.8, 0.72, 0.74], "at": [0, 1, 0], "material": "#c4ccce r0.35 m0.6", "radius": 0.02},
-      {"size": [0.74, 0.34, 0.01], "at": [0, 1.24, 0.372], "material": "#129490 r0.4 g0.7", "solid": false}
+    "reststop_ice": {"script": "res://game/props/reststop/ice.gd", "models": [{"scene": "res://art/models/reststop_ice/ice.glb", "at": [0, 0, 0], "only": ["Machine"]}], "boxes": [
+      {"size": [0.8, 0.6, 0.74], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.8, 0.9, 0.3], "at": [0, 0.6, -0.22], "material": "none"},
+      {"size": [0.03, 0.42, 0.44], "at": [-0.385, 0.6, 0.15], "material": "none"},
+      {"size": [0.03, 0.42, 0.44], "at": [0.385, 0.6, 0.15], "material": "none"},
+      {"size": [0.8, 0.72, 0.74], "at": [0, 1, 0], "material": "none"}
     ]},
-    "reststop_vending": {"merge": true, "script": "res://game/props/reststop/vending.gd", "boxes": [
-      {"size": [0.94, 1.82, 0.76], "at": [0, 0, 0], "material": "#c8561c r0.35", "radius": 0.025},
-      {"size": [0.86, 0.76, 0.02], "at": [0, 0.86, 0.375], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.86, 0.2, 0.02], "at": [0, 1.6, 0.38], "material": "#f0f4ec r0.4 g1.2", "solid": false},
-      {"size": [0.52, 0.2, 0.03], "at": [-0.1, 0.32, 0.372], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.2, 0.34, 0.02], "at": [0.28, 1.04, 0.38], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.05, 0.004, 0.012], "at": [0.28, 1.28, 0.392], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.9, 0.08, 0.7], "at": [0, 0, 0.01], "material": "#15191b r0.5", "solid": false}
+    "reststop_vending": {"script": "res://game/props/reststop/vending.gd", "models": [{"scene": "res://art/models/reststop_vending/vending.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.94, 1.82, 0.76], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_counter": {"merge": true, "boxes": [
-      {"size": [2.8, 0.92, 0.62], "at": [0, 0, 0], "material": "#d9dfdc r0.45", "radius": 0.01},
-      {"size": [2.84, 0.05, 0.7], "at": [0, 0.92, 0], "material": "#12605e r0.35", "radius": 0.015, "solid": false},
-      {"size": [2.81, 0.12, 0.634], "at": [0, 0.55, 0], "material": "#c8561c r0.4", "solid": false},
-      {"size": [2.82, 0.1, 0.64], "at": [0, 0, 0], "material": "#15191b r0.5", "solid": false}
+    "reststop_counter": {"models": [{"scene": "res://art/models/reststop_counter/counter.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [2.8, 0.97, 0.64], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_coffee_counter": {"boxes": [
-      {"size": [2.8, 0.88, 0.62], "at": [0, 0, 0], "material": "#0f6a68 r0.45", "radius": 0.01},
-      {"size": [2.84, 0.04, 0.68], "at": [0, 0.88, 0], "material": "#d8d2be r0.6", "radius": 0.012, "solid": false},
-      {"size": [2.82, 0.1, 0.64], "at": [0, 0, 0], "material": "#15191b r0.5", "solid": false}
+    "reststop_coffee_counter": {"models": [{"scene": "res://art/models/reststop_coffee_counter/coffee_counter.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [2.8, 0.92, 0.64], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_till": {"merge": true, "script": "res://game/props/reststop/till.gd", "boxes": [
-      {"size": [0.42, 0.11, 0.42], "at": [0, 0, 0], "material": "#8a908c r0.45 m0.3", "radius": 0.012},
-      {"size": [0.4, 0.16, 0.2], "at": [0, 0.11, -0.08], "material": "#a8aea8 r0.45", "radius": 0.02, "solid": false},
-      {"size": [0.36, 0.02, 0.2], "at": [0, 0.12, 0.1], "material": "#c8ccc4 r0.5", "turn": [18, 0, 0], "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [-0.13, 0.135, 0.05], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [-0.08, 0.135, 0.05], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [-0.03, 0.135, 0.05], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [0.02, 0.135, 0.05], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [0.07, 0.135, 0.05], "material": "#c8561c r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [0.12, 0.135, 0.05], "material": "#c8561c r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [-0.13, 0.122, 0.095], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [-0.08, 0.122, 0.095], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [-0.03, 0.122, 0.095], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [0.02, 0.122, 0.095], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [0.07, 0.122, 0.095], "material": "#c8561c r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [0.12, 0.122, 0.095], "material": "#c8561c r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [-0.13, 0.109, 0.14], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [-0.08, 0.109, 0.14], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [-0.03, 0.109, 0.14], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [0.02, 0.109, 0.14], "material": "#e8e4d6 r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [0.07, 0.109, 0.14], "material": "#c8561c r0.5", "solid": false},
-      {"size": [0.03, 0.014, 0.025], "at": [0.12, 0.109, 0.14], "material": "#c8561c r0.5", "solid": false},
-      {"size": [0.3, 0.1, 0.02], "at": [0, 0.29, 0], "material": "#15191b r0.5", "solid": false}
+    "reststop_till": {"script": "res://game/props/reststop/till.gd", "models": [{"scene": "res://art/models/reststop_till/till.glb", "at": [0, 0, 0], "only": ["Till"]}], "boxes": [
+      {"size": [0.42, 0.11, 0.42], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_cctv": {"script": "res://game/props/reststop/cctv.gd", "boxes": [
-      {"size": [0.46, 0.38, 0.34], "at": [0, 0.02, 0], "material": "#c4c2b4 r0.5", "radius": 0.02},
-      {"size": [0.4, 0.3, 0.02], "at": [0, 0.055, 0.17], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.2, 0.02, 0.24], "at": [0, 0, 0], "material": "#15191b r0.5", "solid": false}
+    "reststop_cctv": {"script": "res://game/props/reststop/cctv.gd", "models": [{"scene": "res://art/models/reststop_cctv/cctv.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.46, 0.4, 0.34], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_shelf": {"merge": true, "script": "res://game/props/reststop/shelf.gd", "boxes": [
-      {"size": [2.2, 0.16, 0.8], "at": [0, 0, 0], "material": "#c4ccce r0.5"},
-      {"size": [2.2, 1.3, 0.03], "at": [0, 0.1, 0], "material": "#dfe4e0 r0.6"},
-      {"size": [2.2, 0.025, 0.34], "at": [0, 0.195, -0.2], "material": "#c4ccce r0.5"},
-      {"size": [2.2, 0.025, 0.34], "at": [0, 0.195, 0.2], "material": "#c4ccce r0.5"},
-      {"size": [2.2, 0.025, 0.34], "at": [0, 0.555, -0.2], "material": "#c4ccce r0.5"},
-      {"size": [2.2, 0.025, 0.34], "at": [0, 0.555, 0.2], "material": "#c4ccce r0.5"},
-      {"size": [2.2, 0.025, 0.34], "at": [0, 0.915, -0.2], "material": "#c4ccce r0.5"},
-      {"size": [2.2, 0.025, 0.34], "at": [0, 0.915, 0.2], "material": "#c4ccce r0.5"},
-      {"size": [2.2, 0.04, 0.006], "at": [0, 0.185, -0.372], "material": "#12807e r0.5", "solid": false},
-      {"size": [2.2, 0.04, 0.006], "at": [0, 0.185, 0.372], "material": "#12807e r0.5", "solid": false},
-      {"size": [2.2, 0.04, 0.006], "at": [0, 0.545, -0.372], "material": "#12807e r0.5", "solid": false},
-      {"size": [2.2, 0.04, 0.006], "at": [0, 0.545, 0.372], "material": "#12807e r0.5", "solid": false},
-      {"size": [2.2, 0.04, 0.006], "at": [0, 0.905, -0.372], "material": "#12807e r0.5", "solid": false},
-      {"size": [2.2, 0.04, 0.006], "at": [0, 0.905, 0.372], "material": "#12807e r0.5", "solid": false},
-      {"size": [0.03, 1.36, 0.5], "at": [-1.1, 0.04, 0], "material": "#c4ccce r0.5", "solid": false},
-      {"size": [0.03, 1.36, 0.5], "at": [1.1, 0.04, 0], "material": "#c4ccce r0.5", "solid": false},
+    "reststop_shelf": {"script": "res://game/props/reststop/shelf.gd", "models": [{"scene": "res://art/models/reststop_shelf/shelf.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [2.2, 0.16, 0.78], "at": [0, 0, 0], "material": "none"},
+      {"size": [2.2, 1.4, 0.03], "at": [0, 0, 0], "material": "none"},
       {"size": [2.2, 1.3, 0.76], "at": [0, 0.1, 0], "material": "none"}
     ]},
-    "reststop_cooler": {"merge": true, "script": "res://game/props/reststop/cooler.gd", "boxes": [
-      {"size": [2.46, 2.1, 0.06], "at": [0, 0, -0.32], "material": "#d9dfdc r0.45"},
-      {"size": [0.05, 2.1, 0.66], "at": [-1.225, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.05, 2.1, 0.66], "at": [1.225, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [2.5, 0.16, 0.66], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [2.5, 0.24, 0.66], "at": [0, 1.97, 0], "material": "#129490 r0.4 g0.4"},
-      {"size": [2.4, 0.015, 0.4], "at": [0, 0.285, 0.02], "material": "#c8d0d0 r0.4 m0.4", "solid": false},
-      {"size": [2.4, 0.015, 0.4], "at": [0, 0.665, 0.02], "material": "#c8d0d0 r0.4 m0.4", "solid": false},
-      {"size": [2.4, 0.015, 0.4], "at": [0, 1.045, 0.02], "material": "#c8d0d0 r0.4 m0.4", "solid": false},
-      {"size": [2.4, 0.015, 0.4], "at": [0, 1.425, 0.02], "material": "#c8d0d0 r0.4 m0.4", "solid": false},
-      {"size": [0.03, 1.8, 0.03], "at": [-0.4, 0.16, 0.28], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.03, 1.8, 0.03], "at": [0.4, 0.16, 0.28], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [2.4, 0.03, 0.05], "at": [0, 1.92, 0.22], "material": "#f2fbff g3", "solid": false},
-      {"size": [2.4, 1.78, 0.01], "at": [0, 0.16, -0.285], "material": "#e4f0f0 r0.6 g0.35", "solid": false},
+    "reststop_cooler": {"script": "res://game/props/reststop/cooler.gd", "models": [{"scene": "res://art/models/reststop_cooler/cooler.glb", "at": [0, 0, 0], "only": ["Case"]}], "boxes": [
+      {"size": [2.46, 2.1, 0.06], "at": [0, 0, -0.32], "material": "none"},
+      {"size": [0.05, 2.1, 0.66], "at": [-1.225, 0, 0], "material": "none"},
+      {"size": [0.05, 2.1, 0.66], "at": [1.225, 0, 0], "material": "none"},
+      {"size": [2.5, 0.16, 0.66], "at": [0, 0, 0], "material": "none"},
+      {"size": [2.5, 0.24, 0.66], "at": [0, 1.97, 0], "material": "none"},
       {"size": [2.4, 2.1, 0.4], "at": [0, 0, -0.1], "material": "none"}
     ]},
-    "reststop_coffee": {"merge": true, "script": "res://game/props/reststop/coffee.gd", "boxes": [
-      {"size": [0.6, 0.06, 0.36], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.01, "solid": false},
-      {"size": [0.17, 0.14, 0.17], "at": [-0.13, 0.06, 0.06], "material": "#15191b r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.17, 0.14, 0.17], "at": [0.13, 0.06, 0.06], "material": "#15191b r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.6, 0.56, 0.12], "at": [0, 0, -0.2], "material": "#aab4b6 r0.35 m0.8", "radius": 0.02, "solid": false},
-      {"size": [0.58, 0.1, 0.3], "at": [0, 0.47, -0.06], "material": "#8a4a20 r0.5", "radius": 0.015, "solid": false},
-      {"size": [0.05, 0.02, 0.01], "at": [-0.2, 0.51, 0.096], "material": "#ff6a28 g3", "solid": false}
+    "reststop_coffee": {"script": "res://game/props/reststop/coffee.gd", "models": [{"scene": "res://art/models/reststop_coffee/coffee.glb", "at": [0, 0, 0], "only": ["Brewer"]}], "boxes": [
     ]},
-    "reststop_roller": {"merge": true, "script": "res://game/props/reststop/roller.gd", "boxes": [
-      {"size": [0.66, 0.12, 0.44], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.012, "solid": false},
-      {"size": [0.02, 0.5, 0.44], "at": [-0.32, 0.1, 0], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.02, 0.5, 0.44], "at": [0.32, 0.1, 0], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.66, 0.03, 0.46], "at": [0, 0.6, 0], "material": "#c8561c r0.4", "solid": false},
-      {"size": [0.6, 0.012, 0.012], "at": [0, 0.585, 0.1], "material": "#ffd090 g3", "solid": false},
-      {"size": [0.62, 0.34, 0.006], "at": [0, 0.26, -0.215], "material": "#dfe6e4 r0.3", "solid": false}
+    "reststop_roller": {"script": "res://game/props/reststop/roller.gd", "models": [{"scene": "res://art/models/reststop_roller/roller.glb", "at": [0, 0, 0], "only": ["Grill", "Glass"]}], "boxes": [
+      {"size": [0.02, 0.5, 0.42], "at": [-0.32, 0.12, 0], "material": "none"},
+      {"size": [0.02, 0.5, 0.42], "at": [0.32, 0.12, 0], "material": "none"}
     ]},
-    "reststop_postcards": {"merge": true, "script": "res://game/props/reststop/postcards.gd", "boxes": [
-      {"size": [0.4, 0.03, 0.4], "at": [0, 0, 0], "material": "#15191b r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.4, 1.6, 0.06], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.03, 1.6, 0.03], "at": [0, 0, -0.02], "material": "#aab4b6 r0.35 m0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.38, 1.5, 0.06], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[-0.19, 0.72, 0.03], [-0.19, 1.5, 0.03]], "sides": 5},
-      {"size": [0.01, 1.5, 0.06], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0.72, 0.03], [0, 1.5, 0.03]], "sides": 5},
-      {"size": [0.38, 1.5, 0.06], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0.19, 0.72, 0.03], [0.19, 1.5, 0.03]], "sides": 5},
-      {"size": [0.38, 0.83, 0.12], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[-0.19, 0.83, 0.06], [0.19, 0.83, 0.06]], "sides": 5},
-      {"size": [0.38, 1, 0.12], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[-0.19, 1, 0.06], [0.19, 1, 0.06]], "sides": 5},
-      {"size": [0.38, 1.19, 0.12], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[-0.19, 1.19, 0.06], [0.19, 1.19, 0.06]], "sides": 5},
-      {"size": [0.38, 1.36, 0.12], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[-0.19, 1.36, 0.06], [0.19, 1.36, 0.06]], "sides": 5},
-      {"size": [0.4, 0.12, 0.012], "at": [0, 1.54, 0.02], "material": "#12807e r0.5", "solid": false}
+    "reststop_postcards": {"script": "res://game/props/reststop/postcards.gd", "models": [{"scene": "res://art/models/reststop_postcards/postcards.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.4, 1.6, 0.06], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_writing_ledge": {"script": "res://game/props/reststop/writing_ledge.gd", "boxes": [
-      {"size": [0.62, 0.03, 0.32], "at": [0, 0.93, 0], "material": "#8a5f3a r0.55", "radius": 0.01},
-      {"size": [0.03, 0.16, 0.2], "at": [-0.25, 0.77, -0.05], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.03, 0.16, 0.2], "at": [0.25, 0.77, -0.05], "material": "#aab4b6 r0.35 m0.8", "solid": false}
+    "reststop_writing_ledge": {"script": "res://game/props/reststop/writing_ledge.gd", "models": [{"scene": "res://art/models/reststop_ledge/ledge.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.62, 0.03, 0.32], "at": [0, 0.93, 0], "material": "none"}
     ]},
     "reststop_band": {"boxes": [
       {"size": [1, 0.22, 0.012], "at": [0, 0, 0], "material": "#129490 r0.5", "solid": false},
       {"size": [1, 0.06, 0.013], "at": [0, -0.08, 0], "material": "#c8561c r0.5", "solid": false}
     ]},
-    "reststop_bollard": {"boxes": [
-      {"size": [0.12, 0.7, 0.12], "at": [0, 0, 0], "material": "#15191b r0.5", "radius": 0.02},
-      {"size": [0.124, 0.09, 0.124], "at": [0, 0.56, 0], "material": "#ffd8a0 g2", "solid": false}
+    "reststop_bollard": {"models": [{"scene": "res://art/models/reststop_bollard/bollard.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.13, 0.7, 0.13], "at": [0, 0, 0], "material": "none", "shape": "cylinder"}
     ]},
-    "reststop_string_lights": {"merge": true, "boxes": [
-      {"size": [0.05, 2.3, 0.05], "at": [-3, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.05, 2.3, 0.05], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [0.05, 2.3, 0.05], "at": [3, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [6, 2.27, 0.01], "at": [0, 0, 0], "material": "#15191b r0.5", "radius": 0.006, "solid": false, "shape": "tube", "points": [[-3, 2.27, 0], [-2.7, 2.162, 0], [-2.4, 2.078, 0], [-2.1, 2.018, 0], [-1.8, 1.982, 0], [-1.5, 1.97, 0], [-1.2, 1.982, 0], [-0.9, 2.018, 0], [-0.6, 2.078, 0], [-0.3, 2.162, 0], [0, 2.27, 0]], "sides": 5},
-      {"size": [6, 2.27, 0.01], "at": [0, 0, 0], "material": "#15191b r0.5", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0, 2.27, 0], [0.3, 2.162, 0], [0.6, 2.078, 0], [0.9, 2.018, 0], [1.2, 1.982, 0], [1.5, 1.97, 0], [1.8, 1.982, 0], [2.1, 2.018, 0], [2.4, 2.078, 0], [2.7, 2.162, 0], [3, 2.27, 0]], "sides": 5},
-      {"size": [0.07, 0.09, 0.07], "at": [-2.55, 2.017, 0], "material": "#ffd8a0 g3", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.07, 0.09, 0.07], "at": [-2.04, 1.9089, 0], "material": "#ff9a50 g2.6", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.07, 0.09, 0.07], "at": [-1.5, 1.87, 0], "material": "#ffd8a0 g3", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.07, 0.09, 0.07], "at": [-0.96, 1.9089, 0], "material": "#5ae0d4 g2.4", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.07, 0.09, 0.07], "at": [-0.45, 2.017, 0], "material": "#ffd8a0 g3", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.07, 0.09, 0.07], "at": [0.45, 2.017, 0], "material": "#ffd8a0 g3", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.07, 0.09, 0.07], "at": [0.96, 1.9089, 0], "material": "#ff9a50 g2.6", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.07, 0.09, 0.07], "at": [1.5, 1.87, 0], "material": "#ffd8a0 g3", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.07, 0.09, 0.07], "at": [2.04, 1.9089, 0], "material": "#5ae0d4 g2.4", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.07, 0.09, 0.07], "at": [2.55, 2.017, 0], "material": "#ffd8a0 g3", "solid": false, "shape": "sphere", "sides": 10}
+    "reststop_string_lights": {"models": [{"scene": "res://art/models/reststop_string_lights/string_lights.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.05, 2.33, 0.05], "at": [-3, 0, 0], "material": "none"},
+      {"size": [0.05, 2.33, 0.05], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.05, 2.33, 0.05], "at": [3, 0, 0], "material": "none"}
     ]},
-    "reststop_parapet": {"boxes": [
-      {"size": [2, 0.42, 0.2], "at": [0, 0, 0], "material": "reststop_stucco"},
-      {"size": [2, 0.035, 0.28], "at": [0, 0.42, 0], "material": "#5c6668 r0.5 m0.6", "solid": false},
-      {"size": [2, 0.05, 0.012], "at": [0, 0.375, 0.134], "material": "#5c6668 r0.5 m0.6", "solid": false}
+    "reststop_parapet": {"models": [{"scene": "res://art/models/reststop_parapet/parapet.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [2, 0.46, 0.27], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_vent": {"merge": true, "boxes": [
-      {"size": [0.9, 0.7, 0.9], "at": [0, 0, 0], "material": "#7c8688 r0.5 m0.5", "radius": 0.02},
-      {"size": [0.8, 0.03, 0.02], "at": [0, 0.15, 0.45], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.8, 0.03, 0.02], "at": [0, 0.27, 0.45], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.8, 0.03, 0.02], "at": [0, 0.39, 0.45], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.8, 0.03, 0.02], "at": [0, 0.51, 0.45], "material": "#15191b r0.5", "solid": false},
-      {"size": [0.6, 0.05, 0.6], "at": [0, 0.7, 0], "material": "#15191b r0.5", "solid": false, "shape": "cylinder"}
+    "reststop_vent": {"models": [{"scene": "res://art/models/reststop_vent/vent.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.98, 0.66, 0.98], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.7, 0.2, 0.7], "at": [0, 0.66, 0], "material": "none"}
     ]},
-    "reststop_lawn_chair": {"merge": true, "seats": [{"at": [0, 0.4, 0.02], "size": [0.56, 0.9, 0.56]}], "boxes": [
-      {"size": [0.055, 0.012, 0.5], "at": [-0.22, 0.38, 0.02], "material": "#dfe6e4 r0.8", "solid": false},
-      {"size": [0.055, 0.012, 0.5], "at": [-0.157, 0.38, 0.02], "material": "#12908c r0.8", "solid": false},
-      {"size": [0.055, 0.012, 0.5], "at": [-0.094, 0.38, 0.02], "material": "#dfe6e4 r0.8", "solid": false},
-      {"size": [0.055, 0.012, 0.5], "at": [-0.031, 0.38, 0.02], "material": "#12908c r0.8", "solid": false},
-      {"size": [0.055, 0.012, 0.5], "at": [0.032, 0.38, 0.02], "material": "#dfe6e4 r0.8", "solid": false},
-      {"size": [0.055, 0.012, 0.5], "at": [0.095, 0.38, 0.02], "material": "#12908c r0.8", "solid": false},
-      {"size": [0.055, 0.012, 0.5], "at": [0.158, 0.38, 0.02], "material": "#dfe6e4 r0.8", "solid": false},
-      {"size": [0.055, 0.012, 0.5], "at": [0.221, 0.38, 0.02], "material": "#12908c r0.8", "solid": false},
-      {"size": [0.055, 0.52, 0.012], "at": [-0.22, 0.39, -0.25], "material": "#dfe6e4 r0.8", "turn": [-14, 0, 0], "solid": false},
-      {"size": [0.055, 0.52, 0.012], "at": [-0.157, 0.39, -0.25], "material": "#12908c r0.8", "turn": [-14, 0, 0], "solid": false},
-      {"size": [0.055, 0.52, 0.012], "at": [-0.094, 0.39, -0.25], "material": "#dfe6e4 r0.8", "turn": [-14, 0, 0], "solid": false},
-      {"size": [0.055, 0.52, 0.012], "at": [-0.031, 0.39, -0.25], "material": "#12908c r0.8", "turn": [-14, 0, 0], "solid": false},
-      {"size": [0.055, 0.52, 0.012], "at": [0.032, 0.39, -0.25], "material": "#dfe6e4 r0.8", "turn": [-14, 0, 0], "solid": false},
-      {"size": [0.055, 0.52, 0.012], "at": [0.095, 0.39, -0.25], "material": "#12908c r0.8", "turn": [-14, 0, 0], "solid": false},
-      {"size": [0.055, 0.52, 0.012], "at": [0.158, 0.39, -0.25], "material": "#dfe6e4 r0.8", "turn": [-14, 0, 0], "solid": false},
-      {"size": [0.055, 0.52, 0.012], "at": [0.221, 0.39, -0.25], "material": "#12908c r0.8", "turn": [-14, 0, 0], "solid": false},
-      {"size": [0.56, 0.6, 0.6], "at": [0, 0, 0], "material": "chrome", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.28, 0, 0.3], [-0.28, 0.38, 0.25], [-0.28, 0.58, 0.22], [-0.28, 0.6, -0.28]], "sides": 8},
-      {"size": [0.56, 0.6, 0.6], "at": [0, 0, 0], "material": "chrome", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.28, 0, 0.3], [0.28, 0.38, 0.25], [0.28, 0.58, 0.22], [0.28, 0.6, -0.28]], "sides": 8},
-      {"size": [0.52, 0.92, 0.76], "at": [0, 0, 0], "material": "chrome", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.26, 0, -0.38], [-0.26, 0.38, -0.2], [-0.26, 0.92, -0.38]], "sides": 8},
-      {"size": [0.52, 0.92, 0.76], "at": [0, 0, 0], "material": "chrome", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.26, 0, -0.38], [0.26, 0.38, -0.2], [0.26, 0.92, -0.38]], "sides": 8},
-      {"size": [0.52, 0.92, 0.76], "at": [0, 0, 0], "material": "chrome", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.26, 0.92, -0.38], [0.26, 0.92, -0.38]], "sides": 8},
+    "reststop_lawn_chair": {"models": [{"scene": "res://art/models/reststop_lawn_chair/lawn_chair.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.4, 0.02], "size": [0.56, 0.9, 0.56]}], "boxes": [
       {"size": [0.56, 0.38, 0.54], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_antenna": {"merge": true, "boxes": [
-      {"size": [0.05, 2.6, 0.05], "at": [0, 0, 0], "material": "#aab4b6 r0.35 m0.8"},
-      {"size": [1.3, 0.015, 0.015], "at": [0, 2.1, -0.4], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [1.14, 0.015, 0.015], "at": [0, 2.1, -0.24], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.98, 0.015, 0.015], "at": [0, 2.1, -0.08], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.82, 0.015, 0.015], "at": [0, 2.1, 0.08], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.66, 0.015, 0.015], "at": [0, 2.1, 0.24], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.5, 0.015, 0.015], "at": [0, 2.1, 0.4], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.015, 0.015, 1], "at": [0, 2.1, 0], "material": "#aab4b6 r0.35 m0.8", "solid": false},
-      {"size": [0.04, 0.04, 0.04], "at": [0, 2.6, 0], "material": "#ff3020 g3", "solid": false}
+    "reststop_antenna": {"models": [{"scene": "res://art/models/reststop_antenna/antenna.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [0.05, 2.6, 0.05], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_telescope": {"merge": true, "script": "res://game/props/reststop/telescope.gd", "boxes": [
-      {"size": [0.34, 0.05, 0.34], "at": [0, 0, 0], "material": "#15191b r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.12, 1.16, 0.12], "at": [0, 0, 0], "material": "#0f7a78 r0.35 m0.4", "radius": 0.05},
-      {"size": [0.16, 0.22, 0.14], "at": [0, 0.86, 0.04], "material": "#aab4b6 r0.35 m0.8", "radius": 0.02, "solid": false},
-      {"size": [0.004, 0.035, 0.01], "at": [0, 0.98, 0.112], "material": "#15191b r0.5", "solid": false}
+    "reststop_telescope": {"script": "res://game/props/reststop/telescope.gd", "models": [{"scene": "res://art/models/reststop_telescope/telescope.glb", "at": [0, 0, 0], "only": ["Stand"]}], "boxes": [
+      {"size": [0.13, 1.16, 0.13], "at": [0, 0, 0], "material": "none"}
     ]},
-    "reststop_vista_frame": {"merge": true, "boxes": [
-      {"size": [1.66, 0.07, 0.16], "at": [0, 1.03, -0.02], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [1.66, 0.07, 0.16], "at": [0, 1.55, -0.02], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.08, 0.59, 0.16], "at": [-0.79, 1.03, -0.02], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [0.08, 0.59, 0.16], "at": [0.79, 1.03, -0.02], "material": "#5a3a22 r0.5", "solid": false},
-      {"size": [1.6, 0.5, 0.01], "at": [0, 1.08, -0.08], "material": "#0a1014 r1", "solid": false},
-      {"size": [0.09, 1.03, 0.09], "at": [-0.7, 0, -0.02], "material": "#5a3a22 r0.5"},
-      {"size": [0.09, 1.03, 0.09], "at": [0.7, 0, -0.02], "material": "#5a3a22 r0.5"}
+    "reststop_vista_frame": {"models": [{"scene": "res://art/models/reststop_vista_frame/vista_frame.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.66, 1.65, 0.16], "at": [0, 0, -0.02], "material": "none"}
     ]},
-    "reststop_fence": {"merge": true, "boxes": [
-      {"size": [2, 0.1, 0.04], "at": [0, 0.4, 0], "material": "#c4ccca r0.7"},
-      {"size": [2, 0.1, 0.04], "at": [0, 0.8, 0], "material": "#c4ccca r0.7"},
-      {"size": [0.09, 1, 0.09], "at": [-0.5, 0, 0], "material": "#c4ccca r0.7"},
-      {"size": [0.09, 1, 0.09], "at": [0.5, 0, 0], "material": "#c4ccca r0.7"}
+    "reststop_fence": {"models": [{"scene": "res://art/models/reststop_fence/fence.glb", "at": [0, 0, 0]}], "boxes": [
+      {"size": [2, 0.5, 0.04], "at": [0, 0.4, 0.05], "material": "none"},
+      {"size": [0.09, 1, 0.09], "at": [-0.5, 0, 0], "material": "none"},
+      {"size": [0.09, 1, 0.09], "at": [0.5, 0, 0], "material": "none"}
     ]},
-    "reststop_pool": {"merge": true, "script": "res://game/props/reststop/pool.gd", "boxes": [
+    "reststop_pool": {"script": "res://game/props/reststop/pool.gd", "models": [{"scene": "res://art/models/reststop_pool/pool.glb", "at": [0, 0, 0]}], "boxes": [
       {"size": [8, 0.06, 4], "at": [0, 0, 0], "material": "none"},
       {"size": [8, 1.2, 4], "at": [0, 0, 0], "material": "none"},
-      {"size": [8.7, 0.1, 0.35], "at": [0, 0, -2.17], "material": "#b8c4c2 r0.6", "radius": 0.03},
-      {"size": [8.7, 0.1, 0.35], "at": [0, 0, 2.17], "material": "#b8c4c2 r0.6", "radius": 0.03},
-      {"size": [0.35, 0.1, 4], "at": [-4.17, 0, 0], "material": "#b8c4c2 r0.6", "radius": 0.03},
-      {"size": [0.35, 0.1, 4], "at": [4.17, 0, 0], "material": "#b8c4c2 r0.6", "radius": 0.03},
-      {"size": [8, 0.06, 0.012], "at": [0, 0.012, -1.994], "material": "tile_teal", "solid": false},
-      {"size": [8, 0.06, 0.012], "at": [0, 0.012, 1.994], "material": "tile_teal", "solid": false},
-      {"size": [0.012, 0.06, 4], "at": [-3.994, 0.012, 0], "material": "tile_teal", "solid": false},
-      {"size": [0.012, 0.06, 4], "at": [3.994, 0.012, 0], "material": "tile_teal", "solid": false},
-      {"size": [6.5, 0.82, 5], "at": [0, 0, 0], "material": "chrome", "radius": 0.02, "solid": false, "shape": "tube", "points": [[-3.25, 0, 1.7], [-3.25, 0.82, 2], [-3.25, 0.82, 2.35], [-3.25, 0, 2.5]], "sides": 8},
-      {"size": [5.5, 0.82, 5], "at": [0, 0, 0], "material": "chrome", "radius": 0.02, "solid": false, "shape": "tube", "points": [[-2.75, 0, 1.7], [-2.75, 0.82, 2], [-2.75, 0.82, 2.35], [-2.75, 0, 2.5]], "sides": 8},
-      {"size": [0.1, 1.2, 0.1], "at": [4.9, 0, 3.28], "material": "#aab4b6 r0.35 m0.8", "solid": false}
+      {"size": [8.7, 0.07, 0.37], "at": [0, 0, -2.17], "material": "none"},
+      {"size": [8.7, 0.07, 0.37], "at": [0, 0, 2.17], "material": "none"},
+      {"size": [0.37, 0.07, 4], "at": [-4.17, 0, 0], "material": "none"},
+      {"size": [0.37, 0.07, 4], "at": [4.17, 0, 0], "material": "none"}
     ]},
-    "reststop_lounger": {"merge": true, "seats": [{"at": [0, 0.34, -0.1], "size": [0.62, 0.6, 1.4]}], "boxes": [
-      {"size": [0.62, 0.06, 1.25], "at": [0, 0.28, 0.3], "material": "#dfe6e4 r0.8", "radius": 0.02},
-      {"size": [0.62, 0.06, 0.75], "at": [0, 0.29, -0.62], "material": "#dfe6e4 r0.8", "radius": 0.02, "turn": [32, 0, 0], "solid": false},
-      {"size": [0.62, 0.064, 0.12], "at": [0, 0.279, 0], "material": "#12908c r0.8", "solid": false},
-      {"size": [0.62, 0.064, 0.12], "at": [0, 0.279, 0.5], "material": "#12908c r0.8", "solid": false},
-      {"size": [0.04, 0.28, 0.04], "at": [-0.27, 0, -0.25], "material": "chrome"},
-      {"size": [0.04, 0.28, 0.04], "at": [-0.27, 0, 0.8], "material": "chrome"},
-      {"size": [0.04, 0.28, 0.04], "at": [0.27, 0, -0.25], "material": "chrome"},
-      {"size": [0.04, 0.28, 0.04], "at": [0.27, 0, 0.8], "material": "chrome"}
+    "reststop_lounger": {"models": [{"scene": "res://art/models/reststop_lounger/lounger.glb", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.34, -0.1], "size": [0.62, 0.6, 1.4]}], "boxes": [
+      {"size": [0.62, 0.34, 1.25], "at": [0, 0, 0.3], "material": "none"},
+      {"size": [0.62, 0.5, 0.62], "at": [0, 0, -0.62], "material": "none"}
     ]}
   }
 }

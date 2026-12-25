@@ -2271,7 +2271,56 @@ art/pictures/school/signs.webp,Drawn by tools/school/pictures.py,Made for Skyris
 art/pictures/school/slides.webp,Drawn by tools/school/pictures.py,Made for Skyrise,Skyrise,Own work
 art/textures/reststop_asphalt/,Asphalt012,https://ambientcg.com/view?id=Asphalt012,Lennart Demes,CC0
 art/textures/reststop_grass/,Ground037,https://ambientcg.com/view?id=Ground037,Lennart Demes,CC0
-art/textures/reststop/,Drawn by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
+art/textures/reststop/,Drawn by tools/reststop/art.py and labels.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_car/,Made by tools/reststop/models/car.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pump/,Made by tools/reststop/models/pump.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_nozzle/,Made by tools/reststop/models/pump.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_canopy/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_neon/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lamp_post/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_booth/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_payphone/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_mailbox/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_picnic_table/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_guardrail/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_wheel_stop/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_post/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_planter/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bollard/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_counter/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_coffee_counter/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_till/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_cctv/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_shelf/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_cooler/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_coffee/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_cup/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_roller/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_postcards/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_ledge/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_ice/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_vending/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_dusk/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_aqua/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_marker/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_plain/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_chips/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_nuts/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pie/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_gum/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_dog/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_sausage/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pool/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_ring/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lounger/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lawn_chair/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_fence/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_telescope/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_vista_frame/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_string_lights/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_vent/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_antenna/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_parapet/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
 art/sounds/*reststop_*.ogg,Made by tools/audio/reststop.py,Made for Skyrise,Skyrise,Own work
 art/textures/suburb_turf/,Grass001,https://ambientcg.com/view?id=Grass001,Lennart Demes,CC0
 art/textures/suburb_shingle/,"RoofingTiles014A, made grey",https://ambientcg.com/view?id=RoofingTiles014A,Lennart Demes,CC0

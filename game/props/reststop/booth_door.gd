@@ -17,11 +17,7 @@ func _ready() -> void:
 	for i: int in 2:
 		var leaf := pivot(Vector3.ZERO if i == 0 else Vector3(WIDE / 2.0, 0, 0), parent)
 		_leaves.append(leaf)
-		for x: float in [0.015, WIDE / 2.0 - 0.015]:
-			box(Vector3(0.03, 2.0, 0.025), Vector3(x, 1.08, 0), "#aab4b6 r0.35 m0.8", leaf)
-		for y: float in [0.1, 0.75, 2.06]:
-			box(Vector3(WIDE / 2.0, 0.04, 0.025), Vector3(WIDE / 4.0, y, 0), "#aab4b6 r0.35 m0.8", leaf)
-		box(Vector3(WIDE / 2.0 - 0.05, 1.9, 0.006), Vector3(WIDE / 4.0, 1.08, 0), "glass", leaf).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		part(RestStopParts.mesh("booth", "Leaf"), Vector3.ZERO, leaf)
 		parent = leaf
 	_light = lamp(Vector3(0, 2.05, 0), Color("dff6f4"), 1.2, 3.2)
 	RestStop.add_halo(self, Vector3(0, 2.0, 0), 1.8, Color(0.6, 0.85, 0.85, 0.35))
