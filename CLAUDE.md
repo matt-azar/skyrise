@@ -44,6 +44,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
 - A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
 - A prop's `models` places downloaded models beside its boxes, with `at`, `turn`, `scale` and `only` (one node of the file). The material `"none"` makes a box solid but unseen, for the shape of a model.
+- The shape `model` puts one part of a downloaded model (`scene` and `only`) among a prop's boxes, and merges it with them. Parts that share a material are drawn as one, so many small things cost little. `tools/rome/finds.py` packs scans that way, and is worth copying for another floor.
 - `tools/floor_kit.py` has short names for writing a floor's data from Python. `tools/assets/get.py` fetches one texture or model and records it.
 - A floor can have several storeys. See "Floors with several storeys" below.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
@@ -326,6 +327,17 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `MoonBase.of(node)` holds `memory`, `news`, the suit, and the sky and gravity, which end when the player leaves. Physics of your own uses `MoonBase.GRAVITY`.
 - Props outdoors stand with `O(...)` and call `MoonBase.outdoors(self)`, or they stay dark. `MoonGround.height(at)` is the ground. The land is made by `tools/moon/terrain.py`.
 - `MoonSight` hides whatever the camera can't see, by room. A new opening between rooms has to be in the floor's data for it to be looked through.
+
+## Secret lab
+
+- Weights and Measures, level 51, floor `secret_lab`. Read `docs/secret_lab.md` before changing it: it has the story, the look, the plan, the areas and the news.
+- `python3 tools/floors/secret_lab.py` puts the floor together from `tools/floors/lab_<area>.py`: `front`, `hangar`, `saucer`, `physics`, `signals`, `life`, `files`, `talks` and `prints`. Edit those, not the JSON, then run the whole `scripts/generate`, because only scripts use some `lab_physics_*` props. It also writes the floor's views. Scripts are in `game/props/secret_lab/` and start with their area.
+- `SecretLab.of(node)` holds `memory`, `tell` and `news`, and `when_unseen`. `SecretLab.stamp(self, "field")` stamps the clearance card.
+- `signals_net` must stay the first prop of its area.
+- The saucer's shape is in `saucer_mesh.gd`, and its hatch is also cut in `saucer_hull.gdshader` and `saucer_cabin.gdshader`. It moves, so keep it out of the bake.
+- Specimen 9's home is laid out in both `lab_life.py` and `life_nine.gd`. The knobs of the signals desks are placed in both `tools/assets/lab_signals.py` and `tools/floors/lab_signals.py`.
+- The interview's words are in `data/secret_lab/talks_interview.json` and `data/voices/lab_talks.json`.
+- Posters are hung by the list `HUNG` in `lab_prints.py`. `tools/assets/lab_prints_made.py` draws the notices and signs.
 
 ## Cathedral
 

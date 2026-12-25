@@ -1,16 +1,12 @@
 [gd_scene format=4]
-; built from 6acc9443cb7ba96e7664c329d0921662 as 90676e1810a231487a5243e4d209423e
+; built from c6278fa486f59a8bdd7e3a9026001233 as f73bc1490e0cfe4758b95b1eeba69bca
 
 [ext_resource type="Material" path="res://art/materials/rome_capitol_dark.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_capitol_gold.tres" id="ext_2"]
 [ext_resource type="Material" path="res://art/materials/rome_capitol_red.tres" id="ext_3"]
 [ext_resource type="Material" path="res://art/materials/rome_marble.tres" id="ext_4"]
-[ext_resource type="Script" path="res://game/props/rome/capitol_door.gd" id="ext_5"]
-
-[sub_resource type="StandardMaterial3D" id="paint_8289e5566a"]
-resource_name = "#3b271a r0.7"
-albedo_color = Color(0.23137255, 0.15294118, 0.101960786, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_5"]
+[ext_resource type="Script" path="res://game/props/rome/capitol_door.gd" id="ext_6"]
 
 [sub_resource type="StandardMaterial3D" id="paint_c2643b26af"]
 resource_name = "#cdb888 r0.95"
@@ -69,8 +65,8 @@ _surfaces = [{
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA"),
 "lods": [0.8396578, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA")],
-"material": SubResource("paint_8289e5566a"),
-"name": "#3b271a r0.7",
+"material": ExtResource("ext_5"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 120,
@@ -176,7 +172,7 @@ size = Vector3(2.6, 1.2, 0.5)
 size = Vector3(1.7, 3.1, 0.42)
 
 [node name="RomeCapitolDoor" type="StaticBody3D" unique_id=1301435847]
-script = ExtResource("ext_5")
+script = ExtResource("ext_6")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

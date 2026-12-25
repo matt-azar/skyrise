@@ -1,0 +1,8 @@
+{
+  "lines": {
+    "vail_field": { "voice": "bf_emma", "effect": "speaker", "text": "The field is at working level. Loose objects will float. Hold the setting and record it." },
+    "rourke_doors": { "voice": "am_michael", "effect": "speaker", "text": "The bay doors are opening. Stay behind the chain." },
+    "rourke_tape": { "voice": "am_michael", "effect": "tape", "text": "Rourke, hangar. November fifteenth, 1962. The crane and the tractor were serviced today. The bay doors were opened and shut twice. The hangar lights are to stay on." },
+    "vail_tape": { "voice": "bf_emma", "effect": "tape", "text": "Lenore Vail. October third, 1962. Lifting field, run eighty-seven. The Article lifted at thirty-eight per cent of full power. In run one, in May 1955, it lifted at sixty-one per cent. The coils have not been changed." }
+  }
+}

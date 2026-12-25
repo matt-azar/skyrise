@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 38c25ac4a075432f78d7187e53ca92cd as f1415889b860c43f47fb66023deead43
+; built from 78e433272dc082fa3e2ef3393b2bcddd as da562a11ed02589b715d850ecd5fda6a
 
-[ext_resource type="Script" path="res://game/props/rome/street_apron.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_a66e77ef92"]
-resource_name = "#6b4a2f r0.75"
-albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
-roughness = 0.75
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/street_apron.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_1c51b4dfd2"]
 resource_name = "#4a2f1c r0.7"
@@ -36,8 +32,8 @@ _surfaces = [{
 "index_count": 132,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGAAaABsAGAAbABwAGAAcAB0AGAAdAB4AGAAeAB8AGAAfACAAGAAgACEAIgAjACQAIgAlACMAJAAmACcAJAAjACYAKAApACoAKAArACkAKgAsAC0AKgApACwALgAvADAALgAxAC8AMAAyADMAMAAvADIANAA1ADYANAA3ADUANgA4ADkANgA1ADgAOgA7ADwAPAA7AD0APQA7AD4APgA7AD8APwA7AEAAQAA7AEEAQQA7AEIAQgA7AEMA"),
 "lods": [0.036528043, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA")],
-"material": SubResource("paint_a66e77ef92"),
-"name": "#6b4a2f r0.75",
+"material": ExtResource("ext_1"),
+"name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 68,
@@ -95,7 +91,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [node name="RomeStreetApron" type="StaticBody3D" unique_id=774261086]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

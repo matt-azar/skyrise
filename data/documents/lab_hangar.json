@@ -1,0 +1,45 @@
+{
+  "checklist": { "name": "the start-up card", "style": "typed", "pages": [[
+    {"title": "LIFTING FIELD: START-UP"},
+    {"small": "Card 3, revised May 1961. Dr. L. Vail."},
+    {"line": true},
+    {"text": "1. POWER. Close the main breaker. Raise the exciter until the bus reads 6.0 to 7.2 kilovolts, the green band."},
+    {"text": "2. COILS. Switch in all eight coils in opposite pairs: 1 and 5, 2 and 6, 3 and 7, 4 and 8. If a pair is not opposite, the balance relay opens every coil."},
+    {"text": "3. TUNING. Turn PITCH until the beat stops. Then turn PHASE until the two traces lie on each other."},
+    {"text": "4. FIELD. Raise the lever. Loose objects lift between 6 and 75 per cent."},
+    {"text": "To stop, press QUENCH and wait until everything is on the floor."}
+  ]] },
+  "scrap_log": { "name": "the metal test log", "style": "note", "size": [0.15, 0.2], "pages": [[
+    {"hand": "Sheet 4, March 1959. Weight 212 g.", "points": 42},
+    {"hand": "Mar. 6, 9:15. Cut across with shears. Two pieces.", "points": 38},
+    {"hand": "11:40. Observer left the room.", "points": 38},
+    {"hand": "11:45. One piece. Weight 212 g.", "points": 38},
+    {"hand": "Mar. 9, 9:00. Burned a 1-inch hole. No change in 4 hours of observation.", "points": 38},
+    {"hand": "P. Rourke", "points": 38}
+  ]] },
+  "rules": { "name": "the hangar rules", "style": "plain", "pages": [[
+    {"title": "HANGAR RULES", "points": 52},
+    {"line": true},
+    {"text": "1. Tie down loose tools before the field is raised.", "points": 30},
+    {"text": "2. Do not carry loads over the Article below 4.3 meters.", "points": 30},
+    {"text": "3. No smoking or welding within 6 meters of the Article.", "points": 30},
+    {"text": "4. Stand clear of the bay doors when the horn sounds.", "points": 30},
+    {"gap": 12},
+    {"small": "P. Rourke, crew chief. January 1960."}
+  ]] },
+  "crane_card": { "name": "the crane card", "style": "typed", "size": [0.18, 0.24], "pages": [[
+    {"title": "CRANE", "points": 48},
+    {"line": true},
+    {"text": "The yellow spot on the floor shows where the hook will come down.", "points": 28},
+    {"text": "Lower the hook to the load, hook on, and raise the load before traveling.", "points": 28},
+    {"text": "The floor scale reads up to 2 tons. Check it with the one-ton weight each month, with the field off.", "points": 28}
+  ]] },
+  "plot_note": { "name": "a note on the recorder", "style": "typed", "pages": [[
+    {"title": "FLIGHT RECORDER"},
+    {"line": true},
+    {"text": "The recorder was removed from the Article on February 11, 1953, and connected to this table. It holds three tracks."},
+    {"text": "Track 1: July 19, 1947. Track 2: July 17, 1947. Track 3: date not determined. It begins and ends at this building."},
+    {"text": "Pull the lever to plot the next track. While the Article is out, the pen follows its position."},
+    {"hand": "I. Halasz"}
+  ]] }
+}

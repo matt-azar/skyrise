@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from eeb10eb613d8934ca7436ce7371dc8aa as e0446fb68c5def2b9ddcbd419599f39e
+
+[ext_resource type="Script" path="res://game/props/secret_lab/life_nine.gd" id="ext_1"]
+
+[node name="LabLifeNine" type="StaticBody3D" unique_id=937919565]
+script = ExtResource("ext_1")

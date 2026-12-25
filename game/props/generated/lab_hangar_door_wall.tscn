@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from d99fc73eae36df722ba87b2b82e2827f as 3502402220e2022f2356411f1449749c
+
+[ext_resource type="Script" path="res://game/props/secret_lab/hangar_door_box.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
+resource_name = "#7f8486 r0.4 m0.8"
+albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 30)
+material = SubResource("paint_608672b70f")
+add_uv2 = true
+size = Vector3(0.06, 1.1999999, 0.06)
+
+[node name="LabHangarDoorWall" type="StaticBody3D" unique_id=1365837144]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0.03)
+mesh = SubResource("box_1")

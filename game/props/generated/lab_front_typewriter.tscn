@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cd150c0e7b275c380c995227f4d29b6c as 93621f2defdb54fb2d3c0cff0b3a99bc
+
+[ext_resource type="Script" path="res://game/props/secret_lab/front_typewriter.gd" id="ext_1"]
+
+[node name="LabFrontTypewriter" type="StaticBody3D" unique_id=1337946507]
+script = ExtResource("ext_1")

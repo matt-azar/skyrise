@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from 284981421c2bd462383907380c3dcbd0 as 28a4df567464a1b8d040729f7c64897d
+
+[ext_resource type="Script" path="res://game/props/secret_lab/talks_pies.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.36, 0.55, 0.3)
+
+[node name="LabTalksPies" type="StaticBody3D" unique_id=1427705747]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, -0.03)
+shape = SubResource("box_1")

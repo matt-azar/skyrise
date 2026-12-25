@@ -1,11 +1,8 @@
 [gd_scene format=4]
-; built from 9fc344e53e18ee5bf18d2285347b3f65 as a840a6b0ed44e4b9b3770b2c22428444
+; built from ff54df0d7586b38462b51ce4efda2db7 as 0b7552dc11b5cb3569f0b403817d29ee
 
-[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_615153c474"]
-resource_name = "#43331f r1"
-albedo_color = Color(0.2627451, 0.2, 0.12156863, 1)
+[ext_resource type="Material" path="res://art/materials/rome_bark.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(46, 46)
@@ -15,7 +12,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 216,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcABQAIAAkABQAJAAYACAAKAAsACAALAAkACgAMAA0ACgANAAsADgAPABAADgAQABEADwASABMADwATABAAEgAUABUAEgAVABMAFgAXABgAFgAYABkAFwAaABsAFwAbABgAGgAcAB0AGgAdABsAHgAAAAMAHgADAB8AAwACACAAAwAgACEABwAGACIABwAiACMABgAJACQABgAkACIACQALACUACQAlACQACwANACYACwAmACUAEQAQACcAEQAnACgAEAATACkAEAApACcAEwAVACoAEwAqACkAGQAYACsAGQArACwAGAAbAC0AGAAtACsAGwAdAC4AGwAuAC0AHwADACEAHwAhAC8AMAAxADIAMAAzADEAMAA0ADMAMAA1ADQAMAA2ADUAMAA3ADYAMAA4ADcAMAA5ADgAMAA6ADkAMAA7ADoAMAA8ADsAMAAyADwAPQA+AD8APQA/AEAAPQBAAEEAPQBBAEIAPQBCAEMAPQBDAEQAPQBEAEUAPQBFAEYAPQBGAEcAPQBHAEgAPQBIAEkAPQBJAD4A"),
-"material": SubResource("paint_615153c474"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 74,
@@ -68,7 +65,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.4, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 size = Vector3(0.75, 0.1, 0.42)
 prompt = "Sit down"
 
@@ -77,6 +74,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.4, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 size = Vector3(0.75, 0.1, 0.42)
 prompt = "Sit down"

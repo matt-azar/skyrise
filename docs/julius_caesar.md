@@ -44,6 +44,8 @@ The top level is the Heavens: the loft over a playhouse stage, where the thunder
 - `rome.storm`, `rome.set_storm(x)`, `rome.strike(strength)` are the weather. `rome.lightning` lets a prop answer a flash.
 - `rome.when_unseen(self, at, action)`: things change by themselves only while nobody is looking.
 - `RomeFlame.add(parent, at, height)` puts a flame anywhere. `rome_flame.gd` and its small children (`rome_oil_lamp`, `rome_lamp_stand`, `rome_torch`, `rome_brazier`) are ready-made.
+- Pots, bread, fruit and baskets are scans, packed by `tools/rome/finds.py` into `rome_pots` and `rome_food`. In a layout, `find("jug_clay", x, y, z)` places one among a prop's boxes and `heap([...], count, ...)` piles them up. In a script, `RomeFinds.mesh("jug_clay")` gives the mesh. A kit has one picture, so all its finds in a prop are drawn as one thing. Don't build food or pots from code.
+- Wood is `WOOD` (planks), `DARKWOOD` (oak) or `LOG` (bark). The guests in Caesar's dining room are carved and draped by `tools/rome/caesar_guests.py`.
 - Ready props, in `tools/floors/julius_caesar.py`: `rome_column`, `rome_column_painted`, `rome_column_tall` (7.75 m), `rome_standing`, `rome_orator`, `rome_grieving`, `rome_seated`, `rome_bust`, `rome_caesar_bust`, `rome_bench`, `rome_stool`, `rome_table`, `rome_amphora`, `rome_brazier`, `rome_torch`, `rome_oil_lamp`, `rome_lamp_stand`, `rome_letters`. Bare models: `rome_bier` (a body under a crimson cloth) and the other `rome_<figure>`, plus `lion_head`, `bull_head`, `ornate_medieval_dagger`, `brass_goblets`, `brass_vase_02`, `ceramic_vase_02`, `ceramic_vase_04`, `folding_wooden_stool`, `wooden_bowl_01`, `treasure_chest`, `stone_fire_pit`.
 
 ## Plan

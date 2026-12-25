@@ -1,0 +1,74 @@
+{
+ "shots": [
+  {
+   "id": "leader",
+   "seconds": 3.6
+  },
+  {
+   "id": "title",
+   "line": "lab_files/film_welcome",
+   "before": 3.4,
+   "after": 1.2
+  },
+  {
+   "id": "arrive",
+   "line": "lab_files/film_arrive",
+   "before": 0.6,
+   "after": 0.9
+  },
+  {
+   "id": "security",
+   "line": "lab_files/film_security",
+   "before": 0.6,
+   "after": 0.9
+  },
+  {
+   "id": "tray",
+   "line": "lab_files/film_tray",
+   "before": 0.6,
+   "after": 0.9
+  },
+  {
+   "id": "article",
+   "line": "lab_files/film_article",
+   "before": 1.6,
+   "after": 1.2
+  },
+  {
+   "id": "measure",
+   "line": "lab_files/film_measure",
+   "before": 0.6,
+   "after": 0.9
+  },
+  {
+   "id": "record",
+   "line": "lab_files/film_record",
+   "before": 0.6,
+   "after": 0.9
+  },
+  {
+   "id": "close",
+   "line": "lab_files/film_close",
+   "before": 0.6,
+   "after": 0.9
+  },
+  {
+   "id": "lights",
+   "line": "lab_files/film_lights",
+   "before": 0.8,
+   "after": 1.6
+  },
+  {
+   "id": "empty_desk",
+   "seconds": 5.0
+  },
+  {
+   "id": "empty_hangar",
+   "seconds": 6.0
+  },
+  {
+   "id": "empty_room",
+   "seconds": 7.0
+  }
+ ]
+}
