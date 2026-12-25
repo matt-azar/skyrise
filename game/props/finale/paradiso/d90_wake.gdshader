@@ -14,6 +14,6 @@ void fragment() {
 	float thin = mix(0.16, 0.9, smoothstep(0.0, 0.7, back) * 0.35);
 	float tail = pow(1.0 - back, 2.2) * exp(-pow(y / thin, 2.0) * 3.0);
 	float threads = exp(-pow((y - sin(back * 9.0) * 0.45 * back) * 14.0, 2.0)) + exp(-pow((y + sin(back * 9.0) * 0.45 * back) * 14.0, 2.0));
-	ALBEDO = color * (tail * 1.2 + threads * 0.35 * (1.0 - back * 0.7));
+	ALBEDO = color * (tail * 2.4 + threads * 0.7 * (1.0 - back * 0.7));
 	ALPHA = shown;
 }

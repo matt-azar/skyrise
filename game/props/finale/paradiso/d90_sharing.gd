@@ -14,8 +14,8 @@ const REST := 1.5 ## Seconds between the last lamp and the clock.
 const STARTING := 15.0 ## Seconds until the way is open.
 const STRIKES: Array[float] = [0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0]
 
-const DIM := {"above": [Color("#33457f"), 0.55], "below": [Color("#4a2f18"), 0.30], "key_a": [Color("#ffc983"), 0.25], "key_b": [Color("#ffb45c"), 0.35]}
-const BRIGHT := {"above": [Color("#c9b9a4"), 0.80], "below": [Color("#d08a3c"), 0.60], "key_a": [Color("#ffe0a8"), 1.1], "key_b": [Color("#ffc878"), 1.0]}
+const DIM := {"above": [Color("#3a4c8c"), 0.50], "below": [Color("#5a3a20"), 0.30], "key_a": [Color("#ffc983"), 0.25], "key_b": [Color("#ffb45c"), 0.35]}
+const BRIGHT := {"above": [Color("#a9a4a8"), 0.42], "below": [Color("#d08a3c"), 0.34], "key_a": [Color("#ffd694"), 0.60], "key_b": [Color("#ffb860"), 0.55]}
 
 var carried := false
 var hall: D90Hall
@@ -39,7 +39,7 @@ func _build() -> void:
 	_flare.resize(24)
 	_stand_statue()
 	for i: int in 24:
-		var lamp_ := handle("Light the lamp", Vector3(1.9, 4.6, 1.9), D90Hall.foot(i) + Vector3.UP * 2.3, func(_player: Player) -> void: light(i))
+		var lamp_ := handle("Light the lamp", Vector3(2.7, 5.4, 2.7), D90Hall.foot(i) + Vector3.UP * 2.7, func(_player: Player) -> void: light(i))
 		lamp_.name = "Lamp%d" % i
 		_lamps.append(lamp_)
 	_allow_lamps(false)
@@ -82,7 +82,7 @@ func focus() -> Vector3:
 	var best := Vector3.ZERO
 	var near := 1e9
 	for i: int in 24:
-		var at := D90Hall.foot(i) + Vector3.UP * 3.8
+		var at := D90Hall.foot(i) + Vector3.UP * 5.6
 		if at.distance_to(player_at()) < near:
 			near = at.distance_to(player_at())
 			best = at
@@ -237,9 +237,9 @@ func _shine(amount: float) -> void:
 		var to: Array = BRIGHT[which]
 		ground.shine(which, (from[0] as Color).lerp(to[0], amount), lerpf(from[1], to[1], amount))
 	if ground.air != null:
-		ground.air.fog_light_color = Color("#1a2450").lerp(Color("#d9a765"), amount)
-		ground.air.fog_light_energy = lerpf(0.5, 0.9, amount)
-		ground.air.fog_density = lerpf(0.006, 0.0045, amount)
+		ground.air.fog_light_color = Color("#1a2450").lerp(Color("#b98848"), amount)
+		ground.air.fog_light_energy = lerpf(0.5, 0.55, amount)
+		ground.air.fog_density = lerpf(0.006, 0.0035, amount)
 
 
 func _throw(slot: int, from: Vector3, to: Vector3, part_: float) -> void:
@@ -303,7 +303,8 @@ func _stand_statue() -> void:
 	_fire.custom_aabb = AABB(Vector3.ONE * -1.0, Vector3.ONE * 2.0)
 	_fire.position = FLAME_AT - Vector3.UP * 0.04
 	_taper.add_child(_fire)
-	_halo = FinaleSouls.one(FLAME_AT + Vector3.UP * 0.06, Color("#ffb65c"), 1.5)
+	_halo = FinaleSouls.one(FLAME_AT + Vector3.UP * 0.06, Color("#ffb65c"), 1.3)
+	_halo.value(&"energy", 1.1)
 	_halo.value(&"drift", 0.0)
 	_halo.value(&"ring", 0.3)
 	_taper.add_child(_halo)

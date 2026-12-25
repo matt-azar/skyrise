@@ -35,10 +35,11 @@ TAU = 2 * math.pi
 HALL = 39.6 # From the middle to the walls, which are 24 flat bays.
 BAY = 2 * HALL * math.tan(math.pi / 24)
 SPRING = 19.3 # The vault begins here.
-CROWN = 51.0
-FLOOR = 2.1 # The walk round the lamps, above the middle of the hall.
-DIAL = (0.0, 20.0, -30.8)
-DOOR = (0.0, 7.4, -28.4)
+CROWN = 60.0
+FLOOR = 1.8 # The walk round the lamps, above the middle of the hall.
+DIAL = (0.0, 23.6, -29.3)
+DIAL_SCALE = 1.25
+DOOR = (0.0, 7.1, -26.9)
 DOOR_HOLE = (4.75, 1.62) # How far the opening is from the wheel's middle, and its radius.
 
 
@@ -240,7 +241,7 @@ def dial():
         x, y = 9.6 * math.sin(a), 9.6 * math.cos(a)
         disc(ring_a, 1.04, 0.32, m("lapis", "sign"), 36 + i, (x, y), -a)
         hoop_at(ring_a, x, y, 1.1, 0.09, 0.31, m("gold"))
-    # The inner ring turns the other way: twelve constellations, and rays between them.
+    # The inner ring turns the other way: the signs of the first twelve, and rays between them.
     lace = unary_union([ring(7.85, 7.6, 144), ring(5.5, 5.2, 144)] + [spin(petal(5.3, 7.75, 0.55, 0.6 if i % 2 else 1.3), TAU * i / 48) for i in range(48) if i % 4]
                        + [Point(6.55 * math.cos(TAU * i / 12), 6.55 * math.sin(TAU * i / 12)).buffer(1.02, 12) for i in range(12)])
     beveled(ring_b, lace, 0.45, 0.62, m("gold", "wheel"), 0.045, m("gold"))
@@ -249,7 +250,7 @@ def dial():
     for i in range(12):
         a = TAU * i / 12
         x, y = 6.55 * math.sin(a), 6.55 * math.cos(a)
-        disc(ring_b, 0.84, 0.64, m("white", "sign"), 24 + i, (x, y), -a)
+        disc(ring_b, 0.84, 0.64, m("red", "sign"), i, (x, y), -a)
         hoop_at(ring_b, x, y, 0.89, 0.07, 0.63, m("gold"))
     # The sun's rays, straight and wavy, about a face that stands in relief.
     for i in range(24):
@@ -322,7 +323,7 @@ def door():
     for i in range(1, 8):
         a = -math.pi / 2 + TAU * i / 8
         x, y = 3.55 * math.cos(a), 3.55 * math.sin(a)
-        boss(made, x, y, 0.16, 0.62, m("white"), 0.3, 20)
+        boss(made, x, y, 0.16, 0.62, m("white"), 0.10, 20)
         hoop_at(made, x, y, 0.68, 0.08, 0.17, m("gold"))
         # The dark part of it.
         t = np.linspace(-math.pi / 2, math.pi / 2, 14)
@@ -330,7 +331,7 @@ def door():
         shade = Polygon([*zip(0.64 * np.cos(t), 0.64 * np.sin(t)), *zip(-0.64 * k * np.cos(t[::-1]) * -1 * -1, 0.64 * np.sin(t[::-1]))]).buffer(0) if i != 4 else None
         if shade is not None and shade.area > 0.02:
             flip = Mesh()
-            beveled(flip, shade, 0.3, 0.37, m("lapis"), 0.01, m("gold"), back=False)
+            beveled(flip, shade, 0.17, 0.235, m("dark"), 0.01, m("gold"), back=False)
             made.placed(flip, (x, y, 0), np.diag([1, 1, 1.0]) if i < 4 else np.diag([-1, 1, 1.0]))
         for s in (-0.5, 0.5):
             b = a + s * TAU / 8
@@ -393,7 +394,7 @@ def bay(kind):
     # Above it a round picture between four leaves.
     beveled(made, rect(-w - 0.02, 12.87, w + 0.02, top).difference(Point(0, 15.0).buffer(1.6, 12)), -0.3, 0.0, m("lapis", "diaper"), 0.01, back=False)
     own = Mesh()
-    disc(own, 1.55, 0.02, m("white", "sign"), 0, steps=40)
+    disc(own, 1.55, 0.02, m("lapis", "sign"), 0, steps=40)
     hoop(own, 1.62, 0.17, 0.0, m("gold"), 48)
     hoop(own, 1.95, 0.07, 0.0, m("gold"), 48)
     beveled(own, ring(1.92, 1.7, 48), -0.1, 0.05, m("red"), 0.02, back=False)
@@ -485,11 +486,11 @@ def case():
         for x0, x1, y0, y1, out, material in ((1.55, 7.6, 0, 0.3, 0.12, "gold"), (1.6, 7.5, 0.3, 0.8, 0.0, "white"), (1.55, 7.55, 0.8, 0.9, 0.06, "gold"), (1.6, 7.5, 0.9, 2.5, -0.05, "lapis"), (1.5, 7.6, 2.5, 2.8, 0.14, "gold")):
             own = Mesh()
             beveled(own, rect(x0, y0, x1, y1), -2.4 - out, out, m(material, "diaper" if material == "lapis" else ""), 0.03, back=False)
-            made.placed(own, (0, FLOOR, -29.2), np.diag([side, 1, 1.0]))
+            made.placed(own, (0, FLOOR, -27.7), np.diag([side, 1, 1.0]))
         for x in (2.6, 4.7, 6.8):
-            made.lathe([(0.2, 0.9), (0.14, 1.05), (0.12, 1.1), (0.12, 2.2), (0.16, 2.25), (0.22, 2.5)], (side * x, FLOOR, -29.2), m("gold"), 14)
+            made.lathe([(0.2, 0.9), (0.14, 1.05), (0.12, 1.1), (0.12, 2.2), (0.16, 2.25), (0.22, 2.5)], (side * x, FLOOR, -27.7), m("gold"), 14)
         # Two pillars with twisted leaves carry the dial.
-        made.lathe([(0.6, 2.8), (0.6, 3.0), (0.42, 3.1), (0.36, 3.3), (0.32, 3.4), (0.32, 7.2), (0.4, 7.3), (0.4, 7.5), (0.32, 7.6), (0.5, 8.1), (0.75, 8.5)], (side * 6.9, FLOOR, -30.6), m("gold"), 20)
+        made.lathe([(0.6, 2.8), (0.6, 3.0), (0.42, 3.1), (0.36, 3.3), (0.32, 3.4), (0.32, 7.2), (0.4, 7.3), (0.4, 7.5), (0.32, 7.6), (0.5, 8.1), (0.75, 8.5)], (side * 6.9, FLOOR, -29.1), m("gold"), 20)
     return made
 
 
@@ -564,14 +565,14 @@ def ground():
         r, y = r + 0.35, y + 0.15
     p.append((22.0, 0.9))
     r = 22.0
-    for i in range(8):
+    for i in range(6):
         p += [(r, y + 0.15), (r + 0.35, y + 0.15)]
         r, y = r + 0.35, y + 0.15
     p.append((HALL + 3.4, FLOOR))
     p = [(max(q, 0.001), h) for q, h in p]
     lay(p, seen)
     coarse = np.linspace(0, TAU, 97)
-    lay([(0.001, 0.45), (1.85, 0.45), (2.75, 0.0), (13.15, 0.0), (15.3, 0.9), (21.65, 0.9), (24.5, FLOOR), (HALL + 3.4, FLOOR)], solid, coarse)
+    lay([(0.001, 0.45), (1.85, 0.45), (2.75, 0.0), (13.15, 0.0), (15.3, 0.9), (21.65, 0.9), (23.8, FLOOR), (HALL + 3.4, FLOOR)], solid, coarse)
     return seen, solid
 
 
@@ -609,7 +610,7 @@ def lamp(kind):
     s = np.linspace(math.radians(200), math.radians(-20), 21)
     low, high = 1.33, 2.62
     made.grid([[(0.47 * math.cos(q), y, -0.47 * math.sin(q) + 0.02) for q in s] for y in (low, high)], m("lapis" if kind == 0 else "red", "stars"), uv=[(0.47 * q * 3, y * 3) for y in (low, high) for q in s])
-    made.grid([[(0.50 * math.cos(q), y, -0.50 * math.sin(q) + 0.02) for q in s] for y in (low, high)], g, flip=True)
+    made.grid([[(0.50 * math.cos(q), y, -0.50 * math.sin(q) + 0.02) for q in s] for y in (low, high)], m("lapis" if kind == 0 else "red", "stars"), uv=[(0.5 * q * 3 + 1.3, y * 3) for y in (low, high) for q in s], flip=True)
     for q in np.linspace(-20, 200, 9):
         q = math.radians(q)
         made.lathe([(0.036, low), (0.02, low + 0.07), (0.02, high - 0.1), (0.04, high)], (0.51 * math.cos(q), 0, -0.51 * math.sin(q) + 0.02), g, 6)
@@ -691,6 +692,55 @@ def small_things():
         if i == 2:
             arm.ball(0.012, (r + 0.075, 1.40, 0), m("silver"), 10)
         made[f"planet_{i}"] = arm
+    # A sphere of rings on a foot: the sky as an astronomer builds it.
+    foot = Mesh()
+    foot.lathe([(1.0, 0), (1.0, 0.16), (0.9, 0.24), (0.9, 0.3)], (0, 0, 0), m("white"), 8, turned=22.5)
+    foot.lathe([(0.82, 0.3), (0.76, 0.42), (0.7, 0.5), (0.7, 1.1), (0.8, 1.2), (0.86, 1.32), (0.0001, 1.32)], (0, 0, 0), m("lapis"), 8, turned=22.5)
+    for y, q in ((0.31, 0.83), (0.5, 0.72), (1.12, 0.74), (1.3, 0.88)):
+        foot.sweep([(q * math.sin(c), y, q * math.cos(c)) for c in (np.arange(8) + 0.5) * TAU / 8], [(-0.03, -0.03), (0.03, -0.03), (0.03, 0.03), (-0.03, 0.03)], g, closed=True)
+    for k in range(8):
+        own = Mesh()
+        beveled(own, foil(0, 0.8, 0.22), 0, 0.03, g, 0.012, back=False)
+        boss(own, 0, 0.8, 0.03, 0.07, m("red" if k % 2 else "white"), 0.8, 10)
+        c = TAU * k / 8
+        foot.placed(own, (0.7 * math.cos(math.pi / 8) * math.sin(c), 0, 0.7 * math.cos(math.pi / 8) * math.cos(c)), turn(0, 45 * k, 0))
+    foot.lathe([(0.5, 1.32), (0.42, 1.42), (0.2, 1.52), (0.14, 1.62), (0.24, 1.74), (0.14, 1.86), (0.11, 2.0), (0.16, 2.06), (0.2, 2.12)], (0, 0, 0), g, 20)
+    for k in range(8):
+        c = TAU * k / 8
+        leaf_up(foot, (0.16 * math.sin(c), 1.5, 0.16 * math.cos(c)), (math.sin(c), math.cos(c)), 0.42, 0.16)
+    # The cradle: a half ring that holds the sphere at its middle.
+    foot.tube([(1.62 * math.cos(b), 3.72 + 1.62 * math.sin(b), 0) for b in np.linspace(math.pi, TAU, 33)], 0.06, g, 8)
+    foot.tube([(1.62 * math.sin(c), 3.72, 1.62 * math.cos(c)) for c in np.linspace(0, TAU, 65)], 0.045, g, 8, caps=False)
+    made["sphere_foot"] = foot
+    sphere = Mesh()
+
+    def loop_(q, w, h, basis, at=(0, 0, 0), kind=g):
+        own = Mesh()
+        c = np.linspace(0, TAU, 73)
+        for u0, v0, u1, v1 in ((q - h, w, q + h, w), (q + h, w, q + h, -w), (q + h, -w, q - h, -w), (q - h, -w, q - h, w)):
+            own.grid([[(u0 * math.cos(b), u0 * math.sin(b), v0) for b in c], [(u1 * math.cos(b), u1 * math.sin(b), v1) for b in c]], kind)
+        sphere.placed(own, at, basis)
+    for k in range(3):
+        loop_(1.42, 0.04, 0.03, turn(0, 60 * k, 0))
+    loop_(1.46, 0.05, 0.03, turn(90, 0, 0))
+    for h in (0.6, -0.6):
+        loop_(math.sqrt(1.42 ** 2 - h * h), 0.028, 0.028, turn(90, 0, 0), (0, h, 0))
+    loop_(1.5, 0.13, 0.012, turn(90, 0, 0) @ turn(23.5, 0, 0), kind=m("lapis")) # The oblique circle, which conveys the planets.
+    for w in (0.13, -0.13):
+        b = turn(90, 0, 0) @ turn(23.5, 0, 0)
+        loop_(1.5, 0.022, 0.022, b, b @ np.array([0, 0, w]))
+    sphere.tube([(0, -1.6, 0), (0, 1.6, 0)], 0.03, g, 8)
+    sphere.ball(0.26, (0, 0, 0), g, 24)
+    for k in range(16):
+        own = Mesh()
+        ridge(own, np.linspace(0.24, 0.5 if k % 2 else 0.62, 5), np.zeros(5), np.array([0.06, 0.05, 0.035, 0.02, 0.002]), 0.0, np.array([0.03, 0.025, 0.02, 0.01, 0.002]), TAU * k / 16)
+        sphere.placed(own)
+        sphere.placed(own, basis=np.diag([1, -1, -1.0]))
+    for k in range(12):
+        c = TAU * k / 12
+        at = turn(90, 0, 0) @ turn(23.5, 0, 0) @ np.array([1.53 * math.cos(c), 1.53 * math.sin(c), 0])
+        sphere.ball(0.06, at, m("white" if k % 3 else "red"), 8)
+    made["sphere"] = sphere
     frame = Mesh()
     for side in (-1, 1):
         frame.lathe([(0.2, 0), (0.2, 0.08), (0.12, 0.14), (0.09, 0.3), (0.12, 0.36), (0.07, 0.44), (0.065, 2.0), (0.1, 2.06), (0.1, 2.14), (0.065, 2.2), (0.06, 2.55)], (side * 0.85, 0, 0), g, 14)
@@ -822,13 +872,13 @@ def trains():
     x, y, z = DIAL
     for side in (1, -1):
         last, n0, t0, s0 = (0.0, 0.0), 90, 0.0, 1.0
-        for n, way in ((24, 24 if side > 0 else 38), (30, -82 if side > 0 else -74), (12, -58 if side > 0 else -100)):
+        for n, way in ((24, 22 if side > 0 else 27), (30, -84 if side > 0 else -88), (12, -100 if side > 0 else -128)):
             a = math.radians(way if side > 0 else 180 - way)
             d = r(n0) + r(n)
             at = (last[0] + d * math.cos(a), last[1] + d * math.sin(a))
             t = meshing(last, at, t0, n0, n)
             s = -s0 * n0 / n
-            wall.append([f"wheel_{n}", x + at[0], y + at[1], z - 0.15, 1.0, t, s])
+            wall.append([f"wheel_{n}", x + at[0] * DIAL_SCALE, y + at[1] * DIAL_SCALE, z - 0.15, DIAL_SCALE, t, s])
             last, n0, t0, s0 = at, n, t, s
     # In the bays, three wheels behind one another at a smaller scale, and one before them.
     alcove = []
@@ -972,6 +1022,6 @@ if __name__ == "__main__":
              "wheel_12": wheel(12, 6, "leaf"), "wheel_18": wheel(18, 6, "leaf"), "wheel_24": wheel(24, 8, "rose"), "wheel_30": wheel(30, 10, "leaf"), "wheel_36": wheel(36, 12, "ray"),
              "ring_84": annulus_wheel(84, 1.7), "ring_132": annulus_wheel(132, 1.3, inside=True, crest=True, studs=36),
              "lamp_a": crystal, "bowl_a": crystal_bowl, "lamp_b": white, "bowl_b": white_bowl, **small_things()}
-    fine = {id: 0.12 for id in nodes if id.startswith(("planet", "bell", "basin", "sundial", "gnomon", "desk", "book", "taper"))}
+    fine = {id: 0.12 for id in nodes if id.startswith(("planet", "bell", "basin", "sundial", "gnomon", "sphere", "desk", "book", "taper"))}
     write(ROOT / "art/models/finale_rock/d90_clock.glb", nodes, {**fine, "lamp_a": 0.2, "lamp_b": 0.2, "bowl_a": 0.2, "bowl_b": 0.2})
     (ROOT / "data/finale/d90.json").write_text(json.dumps(trains(), indent="\t") + "\n")

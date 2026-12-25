@@ -14,6 +14,8 @@
     "d90_sundial": {"script": "res://game/props/finale/paradiso/d90_sundial.gd", "boxes": [
     ]},
     "d90_desk": {"script": "res://game/props/finale/paradiso/d90_desk.gd", "boxes": [
+    ]},
+    "d90_sphere": {"script": "res://game/props/finale/paradiso/d90_sphere.gd", "boxes": [
     ]}
   }
 }

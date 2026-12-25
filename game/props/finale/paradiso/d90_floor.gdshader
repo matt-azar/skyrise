@@ -10,7 +10,7 @@ uniform float turned = 0.0; // The ring that carries whoever stands on it.
 varying vec3 at;
 varying vec3 facing;
 
-const vec3 METAL = vec3(1.0, 0.63, 0.215);
+const vec3 METAL = vec3(1.0, 0.42, 0.062);
 const vec3 NIELLO = vec3(0.035, 0.03, 0.05);
 
 float grain(vec2 p) {
@@ -69,11 +69,9 @@ void fragment() {
 	float band1 = 1.0;
 	float round_ = 1.0;
 	if (n.y < 0.5) { // The fronts of steps: gold with a wave of leaves.
-		float s = fract(a * r / 0.42) - 0.5;
 		gold = 1.0;
 		float h = fract((at.y - home.y) / 0.15);
-		dark = max(line(s * 0.42, 0.006, e), max(line(h * 0.15 - 0.018, 0.004, e), line(h * 0.15 - 0.132, 0.004, e)));
-		dark = max(dark, inside((abs(s) - 0.3 * sin(h * PI)) * 0.3, e) * step(0.14, h) * step(h, 0.86) * 0.8);
+		dark = max(line(h * 0.15 - 0.03, 0.004, e), line(h * 0.15 - 0.12, 0.004, e));
 	} else if (r < 2.62) {
 		gold = 1.0;
 		float ray = star(p, 1.85, 24.0, 0.45);
@@ -162,21 +160,21 @@ void fragment() {
 		row = 2.0;
 		band0 = 20.55;
 		band1 = 21.8;
-	} else if (r < 24.82) {
+	} else if (r < 24.12) {
 		color = white;
-	} else if (r < 26.6) {
+	} else if (r < 25.9) {
 		row = 3.0;
 		round_ = 2.0;
-		band0 = 25.1;
-		band1 = 26.3;
+		band0 = 24.4;
+		band1 = 25.6;
 	} else if (r < 33.0) { // Paths of the planets, with the wanderers on them.
 		float s = a / TAU * 48.0;
-		float t = (r - 26.6) / 6.4;
+		float t = (r - 25.9) / 7.1;
 		float ray = (abs(fract(s) - 0.5) - 0.5 * (1.0 - t) * (mod(floor(s), 2.0) < 0.5 ? 1.0 : 0.55)) * TAU * r / 48.0;
 		color = mix(lapis, white, inside(ray, e));
 		gold = line(ray, 0.022, e);
 		for (int i = 0; i < 4; i++) {
-			float path = 27.9 + float(i) * 1.35;
+			float path = 27.4 + float(i) * 1.4;
 			float off = sin(a + float(i) * 1.9) * 0.3;
 			gold = max(gold, line(r - path - off, 0.028, e));
 			float count = 6.0 + float(i) * 2.0;
@@ -187,13 +185,28 @@ void fragment() {
 			gold = max(gold * (1.0 - inside(ball, e)), line(ball, 0.035, e));
 		}
 	} else { // Squares of gold and white, larger outward.
-		float s = a / TAU * 144.0;
-		float t = (r - 33.0) / 1.55;
+		float s = a / TAU * 192.0;
+		float t = (r - 33.0) / 1.2;
 		float each = mod(floor(s) + floor(t), 2.0);
-		vec2 c = vec2((fract(s) - 0.5) * TAU * r / 144.0, (fract(t) - 0.5) * 1.55);
+		vec2 c = vec2((fract(s) - 0.5) * TAU * r / 192.0, (fract(t) - 0.5) * 1.2);
+		float half_ = TAU * r / 384.0;
+		float edge = min(half_ - abs(c.x), 0.6 - abs(c.y));
 		color = each < 0.5 ? white : lapis;
-		float flower = star(c, 0.55, 4.0, 0.28);
-		gold = max(inside(flower, e), line(max(abs(c.x) - TAU * r / 288.0, abs(c.y) - 0.775), 0.018, e));
+		float far = length(c);
+		if (each < 0.5) { // A lapis round with a star in it, and a leaf toward each corner.
+			color = mix(color, lapis, inside(far - 0.27, e));
+			gold = max(line(far - 0.29, 0.016, e), inside(star(c, 0.23, 8.0, 0.36), e));
+			vec2 q = abs(c) / vec2(half_, 0.6);
+			vec2 u = vec2(q.x - q.y, q.x + q.y - 1.36) * 0.42;
+			gold = max(gold, inside(length(u * vec2(2.4, 1.0)) - 0.17, e));
+			dark = line(edge - 0.045, 0.006, e);
+		} else { // A gold flower of four and four.
+			float flower = star(c, 0.52, 4.0, 0.2);
+			gold = max(inside(flower, e), inside(star(mat2(vec2(0.707, 0.707), vec2(-0.707, 0.707)) * c, 0.4, 4.0, 0.2), e));
+			dark = max(line(flower + 0.05, 0.007, e), line(far - 0.06, 0.012, e)) * gold;
+			gold = max(gold, line(edge - 0.06, 0.01, e));
+		}
+		gold = max(gold, line(edge, 0.02, e));
 	}
 	if (row > -0.5) {
 		float v = (band1 - r) / (band1 - band0);
@@ -215,7 +228,7 @@ void fragment() {
 		}
 	}
 	// Thin gold and dark lines part the rings.
-	float lines[12] = float[](2.62, 4.57, 8.74, 9.96, 12.1, 13.44, 15.72, 17.0, 20.32, 21.95, 26.6, 33.0);
+	float lines[12] = float[](2.62, 4.57, 8.74, 9.96, 12.1, 13.44, 15.72, 17.0, 20.32, 21.95, 25.9, 33.0);
 	if (n.y > 0.5) {
 		for (int i = 0; i < 12; i++) {
 			gold = max(gold, line(r - lines[i], 0.045, e));
@@ -235,8 +248,8 @@ void fragment() {
 	for (int ring = 0; ring < 2; ring++) {
 		float c = (floor(a / APART) + 0.5) * APART;
 		float far = length(p - vec2(sin(c), -cos(c)) * FAR[ring]);
-		open *= mix(0.35, 1.0, smoothstep(0.62, 1.5, far));
+		open *= mix(0.35, 1.0, smoothstep(0.95, 2.1, far));
 	}
 	open *= mix(0.55, 1.0, smoothstep(39.6, 36.5, r));
-	ALBEDO = d90_shade(at, n, view, color, gold, 0.16, open);
+	ALBEDO = d90_shade(at, n, view, color, gold, mix(0.45, 0.2, gold), open);
 }

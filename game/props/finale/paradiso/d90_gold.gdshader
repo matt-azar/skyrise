@@ -23,7 +23,7 @@ varying vec3 facing;
 varying vec3 about; // The way a wheel's lines run here.
 varying vec4 own;
 
-const vec3 METAL = vec3(1.0, 0.63, 0.215);
+const vec3 METAL = vec3(1.0, 0.42, 0.062);
 
 float grain(vec2 p) {
 	vec3 q = fract(p.xyx * 0.1031);
@@ -119,7 +119,7 @@ void fragment() {
 		n = normalize(n + (vec3(each, grain(floor(leaf) + 19.0), grain(floor(leaf) + 31.0)) - 0.5) * 0.07 * fine + (soft - 0.5) * 0.05);
 	}
 	if (figure) {
-		color *= figure_color / METAL;
+		color *= figure_metal > 0.5 ? vec3(1.0) : figure_color / METAL;
 		metal = figure_metal;
 		rough = mix(0.5, 0.42, metal);
 	}
@@ -209,7 +209,7 @@ void fragment() {
 	} else if (ornament == 6) { // A name.
 		float id = own.z - 1.0;
 		vec2 on = vec2((mod(id, 4.0) + UV.x) * 0.25, 0.75 + (floor(id / 4.0) + clamp(UV.y, 0.03, 0.97)) / 32.0);
-		if (texture(signs, on).r < 0.46) {
+		if (texture(signs, on).r < 0.40) {
 			discard;
 		}
 	} else if (ornament == 7) { // Fine rays, pressed into the leaf.

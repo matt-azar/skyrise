@@ -7,7 +7,7 @@ varying vec3 at;
 varying vec3 facing;
 varying vec2 on;
 
-const vec3 METAL = vec3(1.0, 0.63, 0.215);
+const vec3 METAL = vec3(1.0, 0.42, 0.062);
 
 float grain(vec2 p) {
 	vec3 q = fract(p.xyx * 0.1031);
@@ -55,7 +55,7 @@ void fragment() {
 	vec3 sent = d90_shade(at, n, view, color, gold, 0.6, 1.0);
 	// The blue itself holds light, most toward the crown.
 	float up = smoothstep(18.0, 50.0, at.y - home.y);
-	sent += color * mix(vec3(0.55, 0.6, 0.8) * 0.5, vec3(1.0, 1.0, 1.15) * mix(1.1, 2.1, up), day) * (1.0 - gold * 0.6);
+	sent += color * mix(vec3(0.16, 0.17, 0.24), vec3(0.8, 0.85, 1.0) * mix(0.55, 1.15, up), day) * (1.0 - gold * 0.6);
 	sent += METAL * gold * (0.05 + 0.25 * sin(TIME * (0.4 + each) + each * 40.0) * day + 0.4 * day);
 	ALBEDO = sent;
 }

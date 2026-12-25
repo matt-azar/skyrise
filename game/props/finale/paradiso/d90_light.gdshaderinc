@@ -6,7 +6,7 @@
 uniform vec3 home; // The middle of the hall, in the world.
 uniform float wave = 0.0;
 uniform float burning[24];
-uniform vec4 crowns = vec4(0.0, 0.0, 4.1, 4.95); // How far each ring of lights has turned, and how high it is.
+uniform vec4 crowns = vec4(0.0, 0.0, 5.74, 6.6); // How far each ring of lights has turned, and how high it is.
 uniform vec4 taper = vec4(0.0, 0.0, 0.0, 0.0); // Where in the world, and how bright.
 uniform vec4 pale = vec4(0.0); // Where a bell was struck, or the taper lit something: a ring of light that runs outward. w is how strong.
 uniform sampler2D room : source_color, repeat_enable, filter_linear_mipmap;
@@ -37,14 +37,14 @@ vec3 d90_lamps(vec3 at, vec3 n, vec3 mirrored, float tight, out vec3 shine) {
 			float far = length(way);
 			way /= far;
 			vec3 color = CANDLE * bright;
-			light += color * clamp(dot(n, way) * 0.75 + 0.25, 0.0, 1.0) * 26.0 / (7.0 + far * far);
+			light += color * clamp(dot(n, way) * 0.75 + 0.25, 0.0, 1.0) * 34.0 / (14.0 + far * far);
 			shine += color * pow(max(dot(mirrored, way), 0.0), tight) * tight * 0.35 / (6.0 + far * 0.9);
 		}
 	}
 	vec3 way = taper.xyz - at;
 	float far = length(way);
 	way /= max(far, 0.01);
-	light += CANDLE * taper.w * clamp(dot(n, way) * 0.7 + 0.3, 0.0, 1.0) * 9.0 / (1.6 + far * far);
+	light += CANDLE * taper.w * clamp(dot(n, way) * 0.7 + 0.3, 0.0, 1.0) * 13.0 / (7.0 + far * far);
 	shine += CANDLE * taper.w * pow(max(dot(mirrored, way), 0.0), tight) * tight * 0.25 / (3.0 + far);
 	return light;
 }
@@ -72,10 +72,12 @@ vec3 d90_shade(vec3 at, vec3 n, vec3 view, vec3 color, float metal, float rough,
 	vec3 light = finale_light(at, n, open, vec2(1.0), 0.25) + (lamps + CANDLE * (crest * 1.5 + ring * 1.2)) * mix(0.45, 1.0, open);
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 4.0);
 	// The half shade is blue above and dark below. The gold only glints in it.
-	vec3 dim = mix(vec3(0.05, 0.045, 0.06), vec3(0.16, 0.20, 0.42), smoothstep(-0.3, 0.9, mirrored.y)) * 0.6 + d90_mirror(mirrored, 0.5) * vec3(0.30, 0.22, 0.20);
-	vec3 bright = d90_mirror(mirrored, 0.32 + rough * 0.4) * 1.55 + vec3(0.16, 0.1, 0.05);
-	vec3 seen = mix(dim, bright, day) * mix(0.25, 1.0, open) + shine * open;
-	vec3 gold = color * (seen * 1.05 + light * 0.42);
+	vec3 around = d90_mirror(mirrored, 0.22 + rough * 0.4);
+	around *= mix(0.30, 1.35, smoothstep(0.12, 0.85, dot(around, vec3(0.3, 0.6, 0.1)))); // Gold is dark beside its lights.
+	vec3 dim = mix(vec3(0.03, 0.03, 0.05), vec3(0.10, 0.13, 0.30), smoothstep(-0.3, 0.9, mirrored.y)) * 0.6 + around * vec3(0.50, 0.36, 0.33);
+	vec3 bright = around * 1.55 + vec3(0.07, 0.04, 0.02);
+	vec3 seen = mix(dim, bright, day) * mix(0.10, 1.0, open) + shine * open;
+	vec3 gold = color * (seen * 1.05 + light * 0.36);
 	vec3 plain = color * light + seen * (0.03 + edge * 0.35) * (1.0 - rough);
 	return mix(plain, gold, metal);
 }

@@ -17,20 +17,22 @@ const PICTURES := "res://art/pictures/finale_d90/%s"
 const TRAINS := "res://data/finale/d90.json"
 
 const WALL := 39.6 ## How far the bays are from the middle.
-const FLOOR := 2.1 ## The walk round the lamps.
+const FLOOR := 1.8 ## The walk round the lamps.
 const RINGS: Array[float] = [11.0, 18.6] ## The two rings of lamps, and how high they stand.
 const STEPS: Array[float] = [0.0, 0.9]
-const BOWL: Array[float] = [4.1, 4.05] ## Where a light stands above its lamp's foot.
-const RISEN: Array[float] = [6.6, 9.2] ## And above the hall's floor, once the clock goes.
-const DIAL := Vector3(0, 20, -30.8)
-const DOOR := Vector3(0, 7.4, -28.4)
-const CROWN := 34.5
+const LAMP := 1.4 ## How large the lamps are made.
+const BOWL: Array[float] = [5.74, 5.7] ## Where a light stands above its lamp's foot.
+const RISEN: Array[float] = [8.4, 11.6] ## And above the hall's floor, once the clock goes.
+const DIAL := Vector3(0, 23.6, -29.3)
+const DIAL_SCALE := 1.25
+const DOOR := Vector3(0, 7.1, -26.9)
+const CROWN := 40.0
 const TOOTH := TAU / 38.0 ## Of the door's wheel.
 const TURNING := [4.65, 8.7] ## The ring in the floor that turns.
 ## Who stands in each lamp, in the order the two garlands are named.
 const WHO: Array[String] = ["friar", "bishop", "teacher", "monk", "king", "prophet", "writer", "heart", "writer", "teacher", "monk", "friar",
 	"heart", "friar", "monk", "writer", "teacher", "heart", "prophet", "bishop", "monk", "teacher", "bishop", "prophet"]
-const GOLDS: Array[Color] = [Color("#ffd58a"), Color("#ffb648"), Color("#ffe6b8"), Color("#ff9d3c"), Color("#fff0cf"), Color("#ffc46a")]
+const GOLDS: Array[Color] = [Color("#ffc05c"), Color("#ff9e2c"), Color("#ffd896"), Color("#ff8a30"), Color("#ffe8bc"), Color("#ffb040")]
 
 static var _things: Dictionary[String, ArrayMesh] = {}
 
@@ -42,7 +44,7 @@ var going := 0.0
 var door := -PI
 var turned := 0.0 ## The ring in the floor.
 var wave := 0.0
-var crowns := Vector4(0, 0, 4.1, 4.95)
+var crowns := Vector4(0, 0, 5.74, 6.6)
 var third := 0.0 ## The faint ring outside the other two.
 var awake := 0.0 ## The sun's eyes.
 var souls: FinaleSouls
@@ -90,6 +92,7 @@ func _ready() -> void:
 	_set_lamps()
 	_add_lights()
 	_add_ground()
+	turn_door(door)
 	show_all()
 
 
@@ -140,7 +143,7 @@ func burn(i: int, bright: float) -> void:
 	tell(&"burning", lit)
 	_flames.set_instance_custom_data(i, Color(minf(bright, 1.3) * (1.0 - clampf(_rise(), 0.0, 1.0) * 0.55), i * 0.137, 0, 0))
 	var at := soul_at(i)
-	souls.put(i, at, 1.75 * clampf(bright, 0.0, 1.6))
+	souls.put(i, at, 2.1 * clampf(bright, 0.0, 1.6))
 	souls.tint(i, GOLDS[(i * 5 + i / 12) % 6], clampf(bright, 0.0, 1.0))
 	_stars.tint(i, Color("#ffeccb"), clampf(bright, 0.0, 1.0))
 
@@ -203,7 +206,7 @@ func _show_motion() -> void:
 	for ring: int in 2:
 		var wake := _wakes[ring]
 		wake.set_shader_parameter(&"turned", crowns[ring])
-		wake.set_shader_parameter(&"shown", clampf(_rise() * 1.5 - 0.5, 0.0, 1.0) * 0.75)
+		wake.set_shader_parameter(&"shown", clampf(_rise() * 1.5 - 0.5, 0.0, 1.0) * 1.0)
 	_outer.rotation.y = turned * 0.5
 
 
@@ -332,12 +335,12 @@ func _hang_wheels() -> void:
 	var rod := CylinderMesh.new()
 	rod.top_radius = 0.07
 	rod.bottom_radius = 0.07
-	rod.height = 9.0
+	rod.height = 14.0
 	rod.radial_segments = 8
 	var rods: Array[Transform3D] = []
 	for k: int in 12:
 		var a := (k + 0.5) * TAU / 12.0
-		rods.append(Transform3D(Basis.IDENTITY, Vector3(cos(a) * 17.19, CROWN + 4.6, sin(a) * 17.19)))
+		rods.append(Transform3D(Basis.IDENTITY, Vector3(cos(a) * 17.19, CROWN + 7.0, sin(a) * 17.19)))
 	_many(rod, rods, [], gold({&"figure": true}))
 
 
@@ -353,16 +356,17 @@ func _add_wheels(kind: String, rows: Array, material: ShaderMaterial) -> void:
 
 func _set_dial() -> void:
 	var material := gold()
-	put("dial_still", gold({&"row": 0.0}), DIAL)
+	put("dial_still", gold({&"row": 0.0}), DIAL).scale = Vector3.ONE * DIAL_SCALE
 	for name: String in ["dial_outer", "dial_signs", "dial_stars", "sun"]:
 		_dial[name] = put(name, material, DIAL)
+		_dial[name].scale = Vector3.ONE * DIAL_SCALE
 	_face = gold({&"eyes": true})
-	put("face", _face, DIAL)
+	put("face", _face, DIAL).scale = Vector3.ONE * DIAL_SCALE
 	_door = put("door", material, DOOR)
 	# Its lower part is under the floor. Whoever comes near stands before a wall, with one way through.
 	for side: float in [-1.0, 1.0]:
-		_block(Vector3(6.4, 8, 3.4), Transform3D(Basis.IDENTITY, Vector3(side * 4.42, FLOOR + 4, -29.9)))
-	_shut.append(_block(Vector3(2.6, 4, 0.7), Transform3D(Basis.IDENTITY, Vector3(0, FLOOR + 2, -28.4))))
+		_block(Vector3(6.4, 8, 3.4), Transform3D(Basis.IDENTITY, Vector3(side * 4.42, FLOOR + 4, -28.4)))
+	_shut.append(_block(Vector3(2.6, 4, 0.7), Transform3D(Basis.IDENTITY, Vector3(0, FLOOR + 2, -26.9))))
 
 
 func _set_lamps() -> void:
@@ -376,11 +380,11 @@ func _set_lamps() -> void:
 			var i := ring * 12 + k
 			var at := foot(i)
 			# The first of them stands north of the middle, before the dial, and the rest follow eastward.
-			var place := Transform3D(Basis(Vector3.UP, atan2(-at.x, -at.z)), at)
+			var place := Transform3D(Basis(Vector3.UP, atan2(-at.x, -at.z)).scaled(Vector3.ONE * LAMP), at)
 			places.append(place)
 			data.append(Color(0, 0, ring * 12 + soul_of(i) % 12 + 1.0, 0))
 			people.get_or_add("d90_" + WHO[ring * 12 + soul_of(i) % 12], []).append(place * Transform3D(Basis.from_scale(Vector3.ONE * 0.60), Vector3(0, 1.34, 0.08)))
-			_post(0.78, 4.0, at)
+			_post(1.08, 5.0, at)
 		_many(thing("lamp_a" if ring == 0 else "lamp_b"), places, data, material)
 		# A bowl shines by the lamp it stands on, and not by whose it is.
 		var by_place: Array[Color] = []
@@ -404,12 +408,13 @@ func _add_lights() -> void:
 	var crown: Array[Vector3] = []
 	for i: int in 24:
 		places.append(soul_at(i))
-		spots.append(Transform3D(Basis.from_scale(Vector3.ONE * 0.42), foot(i) + Vector3.UP * (BOWL[i / 12] - 0.2)))
+		spots.append(Transform3D(Basis.from_scale(Vector3.ONE * 0.55), foot(i) + Vector3.UP * (BOWL[i / 12] - 0.3)))
 		var a := (i % 12 + 0.5) * TAU / 12.0
 		var out := 5.4 if i < 12 else 8.8
-		crown.append(Vector3(sin(a) * out, 49.4 if i < 12 else 48.6, cos(a) * out))
+		crown.append(Vector3(sin(a) * out, 58.2 if i < 12 else 57.2, cos(a) * out))
 	souls = FinaleSouls.crowd(places, GOLDS[0], 1.6)
-	souls.value(&"rays", 0.75)
+	souls.value(&"rays", 0.28)
+	souls.value(&"core", 0.7)
 	souls.value(&"ring", 0.4)
 	souls.value(&"drift", 0.05)
 	souls.roam(Vector3(0, 6, 0), 24.0)
