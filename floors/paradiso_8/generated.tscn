@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from e1b34104d8dd329cade535003db0d0f2 as 6d4eab7d288543c99400ce381b961feb
+; built from 73d1e16747bc352a70230a3ee24e7804 as 774fa77277483f03cc3a8667c3f73d8c
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d94_globe.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d94_heaven.tscn" id="ext_2"]
@@ -40,31 +40,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 transform = Transform3D(-0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, -0.88294756, -6.0937, 0, 11.4607)
 part = "paradiso"
 canto = 22
+faint = 0.35
 
 [node name="Canto23" parent="Props" unique_id=1655119554 instance=ExtResource("ext_5")]
 transform = Transform3D(-0.55919284, 0, 0.8290376, 0, 1, 0, -0.8290376, 0, -0.55919284, -10.7609, 0, 7.2583)
 part = "paradiso"
 canto = 23
+faint = 0.35
 
 [node name="Canto24" parent="Props" unique_id=1655119555 instance=ExtResource("ext_5")]
 transform = Transform3D(-0.43837097, 0, -0.8987941, 0, 1, 0, 0.8987941, 0, -0.43837097, 11.6663, 0, 5.6901)
 part = "paradiso"
 canto = 24
+faint = 0.35
 
 [node name="Canto25" parent="Props" unique_id=1655119556 instance=ExtResource("ext_5")]
 transform = Transform3D(-0.026176788, 0, -0.99965733, 0, 1, 0, 0.99965733, 0, -0.026176788, 12.9756, 0, 0.3398)
 part = "paradiso"
 canto = 25
+faint = 0.35
 
 [node name="Canto26" parent="Props" unique_id=1655119557 instance=ExtResource("ext_5")]
 transform = Transform3D(0.39874914, 0, -0.91706, 0, 1, 0, 0.91706, 0, 0.39874914, 11.9034, 0, -5.1758)
 part = "paradiso"
 canto = 26
+faint = 0.35
 
 [node name="Canto27" parent="Props" unique_id=1655119558 instance=ExtResource("ext_5")]
 transform = Transform3D(-0.10452851, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, -0.10452851, -12.9089, 0, 1.3568)
 part = "paradiso"
 canto = 27
+faint = 0.35
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
