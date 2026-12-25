@@ -56,9 +56,22 @@ float d90_day(vec3 at, out float crest) {
 	return smoothstep(0.0, 9.0, wave - far);
 }
 
+// The same for what is far from every lamp and hardly polished. Low draws the vault with it.
+vec3 d90_far(vec3 at, vec3 n, vec3 color, float metal) {
+	float crest;
+	float day = d90_day(at, crest);
+	float ring = exp(-pow(abs((length(at - pale.xyz) - (1.0 - pale.w) * 45.0) * 0.45), 2.0)) * pale.w;
+	vec3 light = finale_light(at, n, 1.0, vec2(1.0), 0.25) + CANDLE * (crest * 1.5 + ring * 1.2 + 0.10 * day);
+	return color * (light + metal * mix(0.05, 0.45, day));
+}
+
 vec3 d90_mirror(vec3 way, float rough) {
 	vec2 on = vec2(atan(way.x, -way.z) / TAU + 0.5, acos(clamp(way.y, -1.0, 1.0)) / PI);
-	return textureLod(room, on, rough * 6.0).rgb * 2.0;
+	// Where the reflection turns quickly from dot to dot it is read softer, so that it never glitters.
+	vec3 across = dFdx(way);
+	vec3 down = dFdy(way);
+	float wide = max(dot(across, across), dot(down, down)) * 6640.0;
+	return textureLod(room, on, max(rough * 5.0, log2(max(wide, 1.0)) * 0.5)).rgb * 2.0;
 }
 
 // What a surface sends to the eye: `metal` is gold leaf, which mirrors, against enamel or stone.
@@ -68,6 +81,7 @@ vec3 d90_shade(vec3 at, vec3 n, vec3 view, vec3 color, float metal, float rough,
 	vec3 mirrored = reflect(-view, n);
 	vec3 shine;
 	vec3 lamps = d90_lamps(at, n, mirrored, mix(90.0, 14.0, rough), shine);
+	shine /= 1.0 + max(shine.r, 0.0) * 0.9; // Several lamps in one flat wheel would burn it white.
 	float ring = exp(-pow(abs((length(at - pale.xyz) - (1.0 - pale.w) * 45.0) * 0.45), 2.0)) * pale.w;
 	vec3 light = finale_light(at, n, open, vec2(1.0), 0.25) + (lamps + CANDLE * (crest * 1.5 + ring * 1.2)) * mix(0.45, 1.0, open);
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 4.0);

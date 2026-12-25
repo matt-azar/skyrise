@@ -51,6 +51,7 @@ func _build() -> void:
 	nowhere.resize(SPARKS * LEAPS)
 	nowhere.fill(Vector3.UP * 3.0)
 	_sparks = FinaleSouls.crowd(nowhere, Color("#ffcf80"), 0.3)
+	_sparks.value(&"least", 0.0) # Those that rest are not to be seen.
 	_sparks.value(&"drift", 0.0)
 	_sparks.value(&"rays", 0.0)
 	_sparks.value(&"ring", 0.0)
@@ -282,10 +283,11 @@ func _allow_lamps(yes: bool) -> void:
 
 
 func _stand_statue() -> void:
-	var giver := FinaleFigures.one("d90_giver", hall.person({&"figure_color": Color("#e9dcc4"), &"figure_metal": 0.0, &"veins": 0.4}))
+	var giver := FinaleFigures.one("d90_giver", hall.person({&"figure_color": Color("#e9dcc4"), &"figure_metal": 0.0, &"veins": 0.4, &"marks": 0.4, &"pits": 0.25}))
 	giver.position = Vector3(0, 0.45, 0)
 	giver.scale = Vector3.ONE * 1.3
 	add_child(giver)
+	hall.put("socle", hall.gold(), Vector3(0, 0.45, 0), self)
 	var solid := CollisionShape3D.new()
 	var shape := CylinderShape3D.new()
 	shape.radius = 0.55

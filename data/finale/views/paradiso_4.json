@@ -322,6 +322,66 @@
 		"pitch": -25
 	},
 	{
+		"name": "paradiso_4_desk_near",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-17.81,
+			3.47,
+			-25.435
+		],
+		"yaw": 35,
+		"pitch": -40
+	},
+	{
+		"name": "paradiso_4_desk_read",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-18.214,
+			3.206,
+			-26.013
+		],
+		"yaw": 35,
+		"pitch": -52
+	},
+	{
+		"name": "paradiso_4_statue_near",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.935,
+			2.12,
+			2.101
+		],
+		"yaw": 20,
+		"pitch": 0
+	},
+	{
+		"name": "paradiso_4_statue_hem",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-1.1,
+			2.12,
+			1.905
+		],
+		"yaw": -30,
+		"pitch": -36
+	},
+	{
+		"name": "paradiso_4_statue_back",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.889,
+			2.12,
+			-2.443
+		],
+		"yaw": 160,
+		"pitch": -8
+	},
+	{
 		"name": "paradiso_4_canto",
 		"level": 90,
 		"finale": true,

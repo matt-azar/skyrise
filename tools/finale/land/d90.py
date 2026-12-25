@@ -454,7 +454,11 @@ def bay(kind):
         line = [(HALF, 0.0), *[(HALF * math.cos(b), UPTO + RISE * math.sin(b)) for b in np.linspace(0, math.pi, 24)], (-HALF, 0.0)]
         made.grid([[(x, y, -0.25) for x, y in line], [(x * 1.12, y * 1.03, -deep) for x, y in line]], m("lapis", "stars"), uv=[(d, z) for z in (0, deep) for d in np.concatenate([[0], np.cumsum(np.hypot(*np.diff(np.array(line), axis=0).T))])], flip=True)
         beveled(made, rect(-HALF * 1.2, -0.1, HALF * 1.2, 10.2), -deep - 0.1, -deep, m("lapis", "stars"), 0.01, back=False)
-        for z in (-1.6, -3.1):
+        # The wheels are wider than the arch, and run in two dark slots with gold lips.
+        at = lambda z, k: [(x * (1 + 0.12 * -z / deep) * k, y * (1 + 0.03 * -z / deep) * (1 + (k - 1) * 0.5), z) for x, y in line]
+        for z in (-1.02, -3.05):
+            made.grid([at(z, 0.993), at(z - 0.66, 0.993)], m("dark"), flip=True)
+        for z in (-1.02, -1.68, -3.05, -3.71):
             made.tube([(x * (1 + 0.12 * -z / deep) * 0.985, y * (1 + 0.03 * -z / deep) * 0.99, z) for x, y in line], 0.09, m("gold"), 8, caps=False)
         made.box((HALF * 2.1, 0.1, deep), (0, 0.05, -deep / 2 - 0.2), m("gold", "diaper"))
         made.box((HALF * 2, 0.12, 0.22), (0, 1.02, -0.12), m("gold"))
@@ -789,21 +793,46 @@ def small_things():
     desk.placed(own, (0, 1.12, 0.02), turn(-52, 0, 0))
     made["desk"] = desk
     book = Mesh()
-    beveled(book, rect(-0.34, -0.23, 0.34, 0.23), 0.0, 0.016, m("red"), 0.005)
+    beveled(book, rect(-0.362, -0.243, 0.362, 0.243), 0.0, 0.016, m("red"), 0.005)
+    for x in (-0.352, 0.352): # Brass at the corners of its cover.
+        for y in (-0.233, 0.233):
+            boss(book, x, y, 0.016, 0.009, g, 0.8, 10)
+    pages = Mesh()
     for side in (-1, 1):
-        t = np.linspace(0, 1, 11)
-        z = 0.02 + 0.05 * np.sqrt(np.clip(np.sin(np.pi * np.clip(t * 0.93 + 0.07, 0, 1)), 0, 1)) * (1 - 0.35 * t)
-        z[0] = 0.02
-        book.grid([[(side * 0.32 * u, v, h) for u, h in zip(t, z)] for v in (-0.215, 0.215)], m("alabaster"), flip=side > 0)
-        for v in (-0.215, 0.215):
-            book.grid([[(side * 0.32 * u, v, h) for u, h in zip(t, z)], [(side * 0.32 * u, v, 0.015) for u in t]], m("white"), flip=(v < 0) == (side > 0))
-        book.grid([[(side * 0.32, -0.215, z[-1]), (side * 0.32, 0.215, z[-1])], [(side * 0.32, -0.215, 0.015), (side * 0.32, 0.215, 0.015)]], m("white"), flip=side < 0)
+        t = np.linspace(0, 1, 25) ** 1.4 # A leaf rises from the fold and falls slowly toward its edge.
+        z = 0.022 + 0.043 * (1 - np.exp(-t / 0.11)) * (1 - 0.42 * t ** 1.5)
+        x = side * 0.345 * t
+        far = np.concatenate([[0], np.cumsum(np.hypot(np.diff(x), np.diff(z)))])
+        u = 0.5 + side * 0.5 * far / far[-1] # Laid along the bend, so that no letter is stretched.
+        high = 0.2285
+        pages.grid([[(a, v, h) for a, h in zip(x, z)] for v in (-high, high)], m("alabaster"), uv=[(a, w) for w in (1, 0) for a in u], flip=side > 0)
+        # The leaves below it, each a little shorter.
+        for k in range(5):
+            top, low = (1 - k / 5) - 0.02, 1 - (k + 1) / 5
+            for v in (-high, high):
+                v = v * (1 - 0.004 * k)
+                level = lambda q: 0.016 + (z - 0.016) * q
+                book.grid([[(a, v, h) for a, h in zip(x, level(top))], [(a, v, h) for a, h in zip(x, level(low))]], m("white"), flip=(v < 0) == (side > 0))
+            e = x[-1] * (1 - 0.003 * k)
+            a, b = 0.016 + (z[-1] - 0.016) * top, 0.016 + (z[-1] - 0.016) * low
+            book.grid([[(e, -high, a), (e, high, a)], [(e, -high, b), (e, high, b)]], m("white"), flip=side < 0)
+    # A red ribbon lies in the fold and hangs over the lip.
+    way = np.array([(0.226, 0.03), (0.1, 0.034), (-0.1, 0.034), (-0.222, 0.032), (-0.236, 0.034), (-0.262, 0.066), (-0.30, 0.064), (-0.318, 0.05), (-0.325, 0.0), (-0.33, -0.05)])
+    book.grid([[(0.0042 * s + 0.012 * max(0, k - 3) / 6, y, h) for s in (-1, 1)] for k, (y, h) in enumerate(way)], m("red"), flip=False)
+    made["pages"] = Mesh().placed(pages, (0, 1.12, 0.02), turn(-52, 0, 0))
     made["book"] = Mesh().placed(book, (0, 1.12, 0.02), turn(-52, 0, 0))
     held = Mesh()
     held.lathe([(0.011, -0.17), (0.0125, -0.1), (0.0125, 0.25), (0.008, 0.262), (0.0001, 0.262)], (0, 0, 0), m("alabaster"), 12)
     held.lathe([(0.0135, -0.10), (0.02, -0.09), (0.0135, -0.08)], (0, 0, 0), g, 12)
     held.lathe([(0.015, -0.012), (0.05, 0.004), (0.054, 0.012), (0.012, 0.0)], (0, 0, 0), g, 18, sharp=20)
     made["taper"] = held
+    socle = Mesh() # The statue grows out of it, so that her hem ends in one clean line.
+    socle.lathe([(0.84, 0), (0.84, 0.022), (0.80, 0.030), (0.80, 0.052), (0.765, 0.060), (0.0001, 0.060)], (0, 0, 0), m("white"), 72, sharp=30)
+    for r, y in ((0.822, 0.026), (0.745, 0.060)):
+        own = Mesh()
+        hoop(own, r, 0.010, 0, g, 72)
+        socle.placed(own, (0, y, 0), turn(-90, 0, 0))
+    made["socle"] = socle
     return made
 
 
@@ -1022,6 +1051,6 @@ if __name__ == "__main__":
              "wheel_12": wheel(12, 6, "leaf"), "wheel_18": wheel(18, 6, "leaf"), "wheel_24": wheel(24, 8, "rose"), "wheel_30": wheel(30, 10, "leaf"), "wheel_36": wheel(36, 12, "ray"),
              "ring_84": annulus_wheel(84, 1.7), "ring_132": annulus_wheel(132, 1.3, inside=True, crest=True, studs=36),
              "lamp_a": crystal, "bowl_a": crystal_bowl, "lamp_b": white, "bowl_b": white_bowl, **small_things()}
-    fine = {id: 0.12 for id in nodes if id.startswith(("planet", "bell", "basin", "sundial", "gnomon", "sphere", "desk", "book", "taper"))}
+    fine = {id: 0.12 for id in nodes if id.startswith(("planet", "bell", "basin", "sundial", "gnomon", "sphere", "desk", "book", "pages", "socle", "taper"))}
     write(ROOT / "art/models/finale_rock/d90_clock.glb", nodes, {**fine, "lamp_a": 0.2, "lamp_b": 0.2, "bowl_a": 0.2, "bowl_b": 0.2})
     (ROOT / "data/finale/d90.json").write_text(json.dumps(trains(), indent="\t") + "\n")

@@ -59,12 +59,16 @@ void fragment() {
 	vec2 way = p / max(r, 0.01);
 	vec2 gx = vec2(dot(vec2(-way.y, way.x), dFdx(p)) / max(r, 0.01), dot(way, dFdx(p)));
 	vec2 gy = vec2(dot(vec2(-way.y, way.x), dFdy(p)) / max(r, 0.01), dot(way, dFdy(p)));
-	float soft = cloud(p * 1.7) * 0.45 + cloud(p * 6.0) * 0.3 + cloud(p * 29.0) * 0.25;
+	float broad = cloud(p * 1.7);
+	float soft = broad * 0.45 + cloud(p * 6.0) * 0.3 + (finale_detail > 0.25 ? cloud(p * 29.0) : 0.5) * 0.25;
 	vec3 lapis = mix(vec3(0.010, 0.030, 0.19), vec3(0.035, 0.115, 0.50), smoothstep(0.28, 0.74, soft));
-	float vein = smoothstep(0.035, 0.0, abs(cloud(p * 0.9 + soft * 1.3) - 0.5)) * 0.35;
+	// Veins come and go, and never close into rings.
+	float vein = smoothstep(0.05, 0.0, abs(cloud(p * vec2(0.6, 1.3) + broad * 0.9) - 0.5)) * smoothstep(0.45, 0.75, cloud(p * 0.31 + 41.0)) * 0.45;
 	vec3 white = mix(vec3(0.84, 0.78, 0.67), vec3(0.95, 0.92, 0.84), soft) * (1.0 - vein * 0.4);
 	lapis = mix(lapis, vec3(0.3, 0.38, 0.6), vein * 0.4);
-	lapis = mix(lapis, METAL, step(0.988, grain(floor(p * 90.0))) * clamp(1.4 - e * 60.0, 0.0, 1.0) * 0.7);
+	vec2 fleck = p * 70.0;
+	float chance = grain(floor(fleck));
+	lapis = mix(lapis, METAL, step(0.988, chance) * (1.0 - smoothstep(0.10, 0.34, length(fract(fleck) - 0.5))) * clamp(1.4 - e * 60.0, 0.0, 1.0) * 0.8);
 	vec3 color = lapis;
 	float gold = 0.0; // Inlaid leaf.
 	float dark = 0.0; // Engraved.
@@ -242,11 +246,11 @@ void fragment() {
 	vec2 leaf = p / 0.21;
 	leaf.x += floor(leaf.y) * 0.37;
 	float fine = clamp(1.5 - e * 50.0, 0.0, 1.0);
-	vec3 metal_ = METAL * mix(vec3(1.0), vec3(0.88, 0.82, 0.74), grain(floor(leaf)) * fine + soft * 0.35);
+	vec3 metal_ = METAL * mix(vec3(1.0), vec3(0.88, 0.82, 0.74), grain(floor(leaf)) * fine * 0.4 + soft * 0.45);
 	color = mix(color, metal_, gold);
 	color = mix(color, NIELLO, dark * 0.9);
 	gold *= 1.0 - dark * 0.7;
-	n = normalize(n + (vec3(grain(floor(leaf)), 0.5, grain(floor(leaf) + 9.0)) - 0.5) * 0.035 * fine * gold);
+	n = normalize(n + (vec3(grain(floor(leaf)), 0.5, grain(floor(leaf) + 9.0)) - 0.5) * 0.008 * fine * gold + vec3(broad - 0.5, 0.0, soft - 0.5) * 0.05 * gold);
 	// The lamps' feet darken the floor round them.
 	float open = 1.0;
 	for (int ring = 0; ring < 2; ring++) {

@@ -295,7 +295,7 @@ func _figure_gold() -> ShaderMaterial:
 
 ## The material of sculpted people, with the marks of the chisel.
 func person(values: Dictionary[StringName, Variant] = {}) -> ShaderMaterial:
-	var made := gold({&"figure": true, &"dust": Color.TRANSPARENT, &"pits": 0.25, &"grime": 0.6})
+	var made := gold({&"figure": true, &"dust": Color.TRANSPARENT, &"marks": 0.12, &"pits": 0.12, &"grime": 0.6})
 	for id: StringName in values:
 		made.set_shader_parameter(id, values[id])
 	FinaleFigures.carve(made)
