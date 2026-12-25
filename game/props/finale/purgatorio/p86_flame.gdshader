@@ -47,6 +47,12 @@ void fragment() {
 	uv.x = fract(uv.x);
 	uv.y = max(uv.y, 0.002);
 	float hot = mix(picture(floor(n), uv, dx, dy), picture(floor(n) + 1.0, uv, dx, dy), fract(n));
+	float close_ = 1.0 - smoothstep(1.0, 7.0, -VERTEX.z);
+	if (close_ > 0.0) { // Smaller tongues within the large ones, which the picture is too coarse for.
+		vec2 small = vec2(fract(uv.x * 3.0 + 0.37), fract(uv.y * 2.6 - TIME * 0.35));
+		float inner = picture(floor(n) + 17.0, small, dx * 3.0, dy * 2.6);
+		hot += (inner - 0.5) * 0.38 * close_ * smoothstep(0.08, 0.5, hot) * smoothstep(0.0, 0.12, small.x) * smoothstep(1.0, 0.88, small.x) * smoothstep(0.0, 0.15, small.y) * smoothstep(1.0, 0.85, small.y);
+	}
 	hot *= heat;
 	float before = shade.z * exp(-pow((at.x - shade.x) / 0.55, 2.0) - pow(max(at.y - shade.y, 0.0) / 0.4, 2.0));
 	hot *= 1.0 - 0.35 * before;
@@ -54,7 +60,6 @@ void fragment() {
 	hot *= edges;
 	// Close to the eye the sheets lie over one another and would burn out, so there each is thinner in the
 	// middle, and the tongues show by what is darker between them.
-	float close_ = 1.0 - smoothstep(1.0, 7.0, -VERTEX.z);
 	float edge_of = clamp(length(vec2(dFdx(hot), dFdy(hot))) * 22.0, 0.0, 1.0);
 	hot *= 1.0 - close_ * 0.16 * (1.0 - edge_of);
 	vec3 color = low * smoothstep(0.03, 0.42, hot) * 0.75 + mid * smoothstep(0.30, 0.72, hot) * 0.85 * (1.0 - 0.6 * before) + high * smoothstep(0.66, 1.05, hot) * mix(1.45, 0.8, close_) * (1.0 - 0.9 * before);

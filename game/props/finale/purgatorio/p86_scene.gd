@@ -30,11 +30,11 @@ const SKIES := {
 	0.0: {"high": "#070c26", "middle": "#101a42", "low": "#2a3560", "band": "#4a4f80", "band_bright": 0.10, "band_high": 0.12, "bright": 1.0, "sun_way": [0.93, -0.22, 0.176], "sun_color": "#ff8a50", "sun_bright": 0.0,
 		"moon_way": MOON, "moon_color": "#d5dcf0", "moon_bright": 0.55, "moon_size": 0.05, "stars": 1.9, "cirrus": 0.16, "heaps": 0.30, "heaps_high": 0.07, "cloud_light": "#4a5480", "cloud_shade": "#161e42", "water": "#0a1434"},
 	0.42: {"high": "#1b2a66", "middle": "#5a5f9e", "low": "#c98a9a", "band": "#ff6a4e", "band_bright": 0.75, "band_high": 0.09, "bright": 0.85, "sun_way": [0.965, -0.03, 0.182], "sun_color": "#ff9a5c", "sun_bright": 0.0,
-		"moon_way": MOON, "moon_color": "#f4e4e0", "moon_bright": 0.8, "moon_size": 0.05, "stars": 0.5, "cirrus": 0.60, "heaps": 0.92, "heaps_high": 0.11, "cloud_light": "#ff8a7c", "cloud_shade": "#4c4678", "water": "#1a2450"},
+		"moon_way": MOON, "moon_color": "#f4e4e0", "moon_bright": 0.8, "moon_size": 0.05, "stars": 0.5, "cirrus": 0.48, "heaps": 0.92, "heaps_high": 0.11, "cloud_light": "#ff8a7c", "cloud_shade": "#4c4678", "water": "#1a2450"},
 	0.7: {"high": "#244a98", "middle": "#6a86ba", "low": "#d8957a", "band": "#ff8440", "band_bright": 0.70, "band_high": 0.10, "bright": 0.8, "sun_way": [0.963, 0.075, 0.182], "sun_color": "#ffb878", "sun_bright": 0.8,
-		"moon_way": MOON, "moon_color": "#fff0e0", "moon_bright": 0.8, "moon_size": 0.05, "stars": 0.0, "cirrus": 0.60, "heaps": 0.95, "heaps_high": 0.12, "cloud_light": "#ffb084", "cloud_shade": "#8a7a9c", "water": "#18406a"},
+		"moon_way": MOON, "moon_color": "#fff0e0", "moon_bright": 0.8, "moon_size": 0.05, "stars": 0.0, "cirrus": 0.46, "heaps": 0.95, "heaps_high": 0.12, "cloud_light": "#ffb084", "cloud_shade": "#8a7a9c", "water": "#18406a"},
 	1.0: {"high": "#1f529c", "middle": "#5c8cc2", "low": "#c7a08a", "band": "#ff9c5a", "band_bright": 0.42, "band_high": 0.10, "bright": 0.76, "sun_way": [0.952, 0.245, 0.18], "sun_color": "#ffe0b0", "sun_bright": 0.55,
-		"moon_way": MOON, "moon_color": "#fff6ea", "moon_bright": 0.95, "moon_size": 0.05, "stars": 0.0, "cirrus": 0.58, "heaps": 0.95, "heaps_high": 0.13, "cloud_light": "#ffe0c0", "cloud_shade": "#8494b8", "water": "#0c3c62"},
+		"moon_way": MOON, "moon_color": "#fff6ea", "moon_bright": 0.95, "moon_size": 0.05, "stars": 0.0, "cirrus": 0.44, "heaps": 0.95, "heaps_high": 0.14, "cloud_light": "#ecd0ba", "cloud_shade": "#86a0c8", "water": "#0c3c62"},
 }
 
 var hour := 0.0:
