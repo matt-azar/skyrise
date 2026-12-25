@@ -31,7 +31,7 @@ void vertex() {
 	v.xy = mat2(vec2(cos(spin), sin(spin)), vec2(-sin(spin), cos(spin))) * v.xy;
 	v.yz = mat2(vec2(cos(spin * 0.7), sin(spin * 0.7)), vec2(-sin(spin * 0.7), cos(spin * 0.7))) * v.yz;
 	float far = distance(at, CAMERA_POSITION_WORLD);
-	at += v * max(size, far * 0.11) * smoothstep(0.0, 0.03, u) * smoothstep(1.0, 0.9, u);
+	at += v * smoothstep(0.4, 2.2, far) * max(size, far * 0.11) * smoothstep(0.0, 0.03, u) * smoothstep(1.0, 0.9, u);
 	shown = 1.0;
 	tint = COLOR.rgb;
 	POSITION = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(at, 1.0));
