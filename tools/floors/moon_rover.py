@@ -91,7 +91,7 @@ chalk = [
 ]
 
 PROPS = {
-    "moon_rover_buggy": prop(body, script="moon/rover_car", lods=True),
+    "moon_rover_buggy": prop(body, script="moon/rover_car", lods=True, moves=True),
     "moon_rover_trail": prop([], script="moon/rover_trail"),
     "moon_rover_course": prop([], script="moon/rover_course"),
     "moon_rover_board": prop(chalk, script="moon/rover_board"),
