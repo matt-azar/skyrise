@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from af9a5fc6deb03b103a0049c6060e5ff1 as 97015d11f414e895e6707b9b63ba8a23
+
+[ext_resource type="Script" path="res://game/props/moon/living_darts.gd" id="ext_1"]
+
+[node name="MoonLivingDarts" type="StaticBody3D" unique_id=481331572]
+script = ExtResource("ext_1")

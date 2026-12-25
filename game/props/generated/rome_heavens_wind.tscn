@@ -1,14 +1,10 @@
 [gd_scene format=4]
-; built from 698e3d0f0b5cf778ed6f02d1f0c8955a as 22157f9051df102f06e467e2ff5a81b0
+; built from f9f81bd79969fe652fc4715d2e19019b as 62d1e897f97039a0b855c642be4bb9cd
 
 [ext_resource type="Material" path="res://art/materials/rome_canvas.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/rome/heavens_wind.gd" id="ext_3"]
-
-[sub_resource type="StandardMaterial3D" id="paint_2dc94e54c0"]
-resource_name = "#5a3a22 r0.7"
-albedo_color = Color(0.3529412, 0.22745098, 0.13333334, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_3"]
+[ext_resource type="Script" path="res://game/props/rome/heavens_wind.gd" id="ext_4"]
 
 [sub_resource type="StandardMaterial3D" id="paint_3d91dbb960"]
 resource_name = "#34322f r0.6 m0.6"
@@ -36,8 +32,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYA"),
-"material": SubResource("paint_2dc94e54c0"),
-"name": "#5a3a22 r0.7",
+"material": ExtResource("ext_2"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -48,7 +44,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYAqACpAKoAqQCrAKoArACtAK4ArQCvAK4AsACxALIAsQCzALIAtAC1ALYAtQC3ALYAuAC5ALoAuQC7ALoAvAC9AL4AvQC/AL4A"),
-"material": ExtResource("ext_2"),
+"material": ExtResource("ext_3"),
 "name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -76,7 +72,7 @@ size = Vector3(1.36, 0.08, 0.089999996)
 size = Vector3(1.3, 1.5, 1.1)
 
 [node name="RomeHeavensWind" type="StaticBody3D" unique_id=539204099]
-script = ExtResource("ext_3")
+script = ExtResource("ext_4")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

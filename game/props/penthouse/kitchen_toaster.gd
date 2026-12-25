@@ -26,8 +26,7 @@ func _ready() -> void:
 	remember()
 	_rack = pivot(Vector3(0, UP, 0))
 	for at: Vector3 in SLOTS:
-		var slice := show_mesh(null, at, _rack)
-		PenthouseLarder.dress_slice(slice, 0.0)
+		var slice := show_mesh(PenthouseLarder.slice_mesh(0.0), at, _rack)
 		slice.hide()
 		_bread.append(slice)
 	_wires = box(Vector3(0.13, 0.002, 0.1), Vector3(-0.01, 0.12, 0), "#ff5a18 r1 g3")
@@ -141,7 +140,7 @@ func _show() -> void:
 	for i: int in 2:
 		_bread[i].visible = slices[i] >= 0.0
 		if slices[i] >= 0.0:
-			PenthouseLarder.dress_slice(_bread[i], slices[i])
+			_bread[i].mesh = PenthouseLarder.slice_mesh(slices[i])
 	_wires.visible = down
 	_dial.rotation.z = 1.2 - shade * 0.8
 	_refresh()

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 02b46aa45a0095ddaa03f9fbc25abf71 as dcf569563d978440754236b571380a2f
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/vault_choir.glb" id="ext_1"]
+
+[node name="CathedralVaultChoir" type="StaticBody3D" unique_id=1588567645]
+
+[node name="VaultChoir0" parent="." unique_id=1875791475 instance=ExtResource("ext_1")]

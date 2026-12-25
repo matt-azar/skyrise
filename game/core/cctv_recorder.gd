@@ -3,6 +3,8 @@ extends Node
 ## Takes a still from each of a floor's security cameras, one in each frame.
 ## The elevator does this behind its shut doors, before the floor goes away.
 
+## Things in this group leave undrawn what the player can't see. `all_drawn(on)` tells them to draw everything meanwhile.
+const SPARING := &"draws_what_is_seen"
 const PATIENCE := 2500 # Milliseconds. A slow computer does the rest next time.
 
 var _task := -1
@@ -41,6 +43,10 @@ func record(floors: FloorManager, folder := Cctv.our_folder(), patience := PATIE
 	var cameras := floors.floor_root.get_node(^"Cameras").get_children()
 	var first: int = _next.get(floor_id, 0) % cameras.size()
 	var start := Time.get_ticks_msec()
+	if get_tree().has_group(SPARING):
+		get_tree().call_group(SPARING, &"all_drawn", true)
+		await get_tree().process_frame # What is hidden behind walls is worked out from the frame before.
+		await RenderingServer.frame_post_draw
 	for i: int in cameras.size():
 		if Time.get_ticks_msec() - start > patience:
 			break
@@ -53,6 +59,7 @@ func record(floors: FloorManager, folder := Cctv.our_folder(), patience := PATIE
 		images[String(camera.get_meta(&"camera"))] = eye.get_texture().get_image()
 		camera.show()
 		await get_tree().process_frame # Every other frame is the cab's alone.
+	get_tree().call_group(SPARING, &"all_drawn", false)
 	eye.queue_free()
 	finish()
 	_task = WorkerThreadPool.add_task(_pack.bind(images, folder, floor_id))

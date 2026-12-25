@@ -1,0 +1,170 @@
+{
+ "no_musicians": {
+  "name": "notice",
+  "style": "plain",
+  "size": [
+   0.3,
+   0.36
+  ],
+  "paper": "e4dcc4",
+  "pages": [
+   [
+    {
+     "title": "NOTICE",
+     "center": true,
+     "points": 90
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Please keep the fire escape clear.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "No instrument cases on the stairs.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "gap": 14
+    },
+    {
+     "small": "A. Lull, Prop.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "washing": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "paper": "efe6cc",
+  "pages": [
+   [
+    {
+     "hand": "Otis,",
+     "points": 58
+    },
+    {
+     "hand": "Please bring the washing in before the first show. The pulley sticks, so pull hard.",
+     "points": 54
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Mrs. Tibbs",
+     "points": 50,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "sign_note": {
+  "name": "work order",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "WORK ORDER",
+     "center": true,
+     "points": 60
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "The last L of the sign is out."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "1. Open the box and touch the test lamp to each post."
+    },
+    {
+     "text": "2. Turn off the main switch and change the blown fuse."
+    },
+    {
+     "text": "3. If the L is still dark, hang the spare from the crate with the pole."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "Otis Fenn"
+    }
+   ]
+  ]
+ },
+ "doorman": {
+  "name": "note",
+  "style": "note",
+  "size": [
+   0.13,
+   0.16
+  ],
+  "paper": "f1e9c8",
+  "pages": [
+   [
+    {
+     "hand": "Back in ten minutes. Please sign in. The coffee is on the hot plate.",
+     "points": 54
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "The cat is shy. Put milk in the saucer and walk away. Later, sit on the step and keep still, and it will come.",
+     "points": 50
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Otis Fenn, door",
+     "points": 50,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "perdita": {
+  "name": "card",
+  "style": "deco",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "CLUB PERDITA",
+     "center": true,
+     "points": 62
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Deliveries only.",
+     "center": true
+    },
+    {
+     "text": "Guests, please use the front door.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}

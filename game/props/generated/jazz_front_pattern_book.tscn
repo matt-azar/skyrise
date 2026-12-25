@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a8f46e295e48acca33bfbfba16c8bdf9 as fd3d3283bb35964fb5d60bb990eef3ee
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/pattern_book.gd" id="ext_1"]
+
+[node name="JazzFrontPatternBook" type="StaticBody3D" unique_id=996499397]
+script = ExtResource("ext_1")

@@ -1,17 +1,13 @@
 [gd_scene format=4]
-; built from 8a46cafa520055279f9ea67403fad837 as e32f61858f0a84a6763b422d6195e289
+; built from 139e9689140deeb039a1c0cb3ff11922 as 20e42d27f31c17dd95ea1c5f24c8cae9
 
-[ext_resource type="Script" path="res://game/props/rome/caesar_omens.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/caesar_omens.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_16875fbc79"]
 resource_name = "#e2d3ab r0.9"
 albedo_color = Color(0.8862745, 0.827451, 0.67058825, 1)
 roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="paint_a66e77ef92"]
-resource_name = "#6b4a2f r0.75"
-albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
-roughness = 0.75
 
 [sub_resource type="StandardMaterial3D" id="paint_78dc18dbdd"]
 resource_name = "#5b2119 r0.8"
@@ -38,8 +34,8 @@ _surfaces = [{
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
 "lods": [0.39159927, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A")],
-"material": SubResource("paint_a66e77ef92"),
-"name": "#6b4a2f r0.75",
+"material": ExtResource("ext_1"),
+"name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,
@@ -60,7 +56,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [node name="RomeCaesarOmens" type="StaticBody3D" unique_id=1430408536]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

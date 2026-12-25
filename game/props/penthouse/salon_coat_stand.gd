@@ -84,9 +84,24 @@ func _carried(id: String, title: String) -> Held:
 	return item
 
 
-## A long coat on its hanger.
+## A long coat on a hook, hanging from its collar.
 func _coat(root: Node3D, cloth: String) -> void:
-	HotelCoat.dressed(root, Color(cloth.get_slice(" ", 0))).position = Vector3(0, 0.04, 0.015)
+	var felt := Blocks.material(cloth)
+	var body := PackedVector2Array([Vector2(0.2, -1.14), Vector2(0.215, -1.1), Vector2(0.175, -0.72), Vector2(0.15, -0.5),
+			Vector2(0.165, -0.3), Vector2(0.18, -0.17), Vector2(0.16, -0.115), Vector2(0.1, -0.075), Vector2(0.055, -0.05), Vector2(0.05, 0.0)])
+	part(Shapes.lathe(body, felt, 20, Vector2(1.0, 0.42)), Vector3(0, 0, 0.03), root)
+	for side: float in [-1.0, 1.0]:
+		var sleeve := PackedVector2Array([Vector2(0, -0.68), Vector2(0.05, -0.68), Vector2(0.052, -0.6), Vector2(0.05, -0.35), Vector2(0.062, -0.08), Vector2(0.04, -0.01), Vector2(0, 0.0)])
+		var arm := part(Shapes.lathe(sleeve, felt, 12, Vector2(0.9, 1.0)), Vector3(side * 0.155, -0.11, 0.035), root)
+		arm.rotation = Vector3(-0.06, 0, side * 0.12)
+		cylinder(0.052, 0.012, Vector3(0, -0.6, 0), "#1a1410 r0.6", arm)
+		var lapel := part(Shapes.prism(PackedVector2Array([Vector2(0, -0.34), Vector2(side * 0.085, -0.13), Vector2(side * 0.06, -0.11), Vector2(side * 0.085, -0.085), Vector2(side * 0.04, -0.03), Vector2(0, -0.08)]), 0.01, felt), Vector3(side * 0.004, 0, 0.1), root)
+		lapel.rotation = Vector3(-0.06, side * 0.2, 0)
+		var pocket := rounded(Vector3(0.1, 0.035, 0.01), 0.004, Vector3(side * 0.095, -0.66, 0.092), cloth, root)
+		pocket.rotation = Vector3(-0.09, side * 0.4, 0)
+	box(Vector3(0.004, 0.76, 0.004), Vector3(0.012, -0.73, 0.11), "#14100e r0.9", root).rotation.x = -0.045
+	for i: int in 3:
+		cylinder(0.012, 0.008, Vector3(-0.012, -0.4 - i * 0.14, 0.1 + i * 0.006), "#1a1410 r0.4", root).rotation.x = PI / 2.0
 
 
 ## A soft felt hat, its brim at the origin.

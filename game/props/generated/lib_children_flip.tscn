@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 35af62c534b7e3e33b7c41edec6cdb71 as 0b6227217020f35804172bbd5e8f5663
+
+[ext_resource type="Script" path="res://game/props/lib/children_flip.gd" id="ext_1"]
+
+[node name="LibChildrenFlip" type="StaticBody3D" unique_id=1935250815]
+script = ExtResource("ext_1")

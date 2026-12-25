@@ -1,0 +1,901 @@
+{
+  "chart_quill": {
+    "name": "the chart of Mr. Bartholomew Quill",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "1"
+            ],
+            [
+              "Name",
+              "Mr. Bartholomew Quill"
+            ],
+            [
+              "Work",
+              "Clockmaker"
+            ],
+            [
+              "Age",
+              "61"
+            ],
+            [
+              "Diet",
+              "Toast"
+            ],
+            [
+              "Rx",
+              "Charcoal Lozenges"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Swallowed a clock key. Admitted for observation.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "12:30  X-ray shows the key in the stomach.",
+          "points": 44
+        },
+        {
+          "hand": "4:00  No pain. Took some toast.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_renner": {
+    "name": "the chart of Mrs. Opal Renner",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "2"
+            ],
+            [
+              "Name",
+              "Mrs. Opal Renner"
+            ],
+            [
+              "Work",
+              "Retired"
+            ],
+            [
+              "Age",
+              "58"
+            ],
+            [
+              "Diet",
+              "Chicken broth"
+            ],
+            [
+              "Rx",
+              "Willow Bark Powders"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Fractured left wrist, from a fall.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "1:10  Wrist elevated on a pillow.",
+          "points": 44
+        },
+        {
+          "hand": "3:00  Slept. Keep the water carafe within reach of her right hand.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_tull": {
+    "name": "the chart of Mr. Desmond Tull",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "3"
+            ],
+            [
+              "Name",
+              "Mr. Desmond Tull"
+            ],
+            [
+              "Work",
+              "Train announcer"
+            ],
+            [
+              "Age",
+              "47"
+            ],
+            [
+              "Diet",
+              "Honey and lemon"
+            ],
+            [
+              "Rx",
+              "Syrup of Tolu"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Persistent cough, six weeks.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "12:55  Coughing. Syrup given.",
+          "points": 44
+        },
+        {
+          "hand": "3:40  Quieter. Turn the radio down when he sleeps.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_moss": {
+    "name": "the chart of Miss Henrietta Moss",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "4"
+            ],
+            [
+              "Name",
+              "Miss Henrietta Moss"
+            ],
+            [
+              "Work",
+              "Librarian"
+            ],
+            [
+              "Age",
+              "34"
+            ],
+            [
+              "Diet",
+              "Soft food"
+            ],
+            [
+              "Rx",
+              "Peppermint Water"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Hiccups for nineteen days.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Hiccups continue, about ten a minute.",
+          "points": 44
+        },
+        {
+          "hand": "Sugar and cold water tried without result.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_dray": {
+    "name": "the chart of Mr. Casimir Dray",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "5"
+            ],
+            [
+              "Name",
+              "Mr. Casimir Dray"
+            ],
+            [
+              "Work",
+              "Night porter"
+            ],
+            [
+              "Age",
+              "52"
+            ],
+            [
+              "Diet",
+              "Rice pudding"
+            ],
+            [
+              "Rx",
+              "Chamomile Draught"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Poor sleep. Vivid dreams.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "2:45  Woke from a dream. Settled after ten minutes.",
+          "points": 44
+        },
+        {
+          "hand": "Dr. Farrow asks him to write his dreams down.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_abbott": {
+    "name": "the chart of Mrs. Lenore Abbott",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "6"
+            ],
+            [
+              "Name",
+              "Mrs. Lenore Abbott"
+            ],
+            [
+              "Work",
+              "Piano teacher"
+            ],
+            [
+              "Age",
+              "66"
+            ],
+            [
+              "Diet",
+              "Beef tea, spinach"
+            ],
+            [
+              "Rx",
+              "Iron Tonic"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Anemia. Tires easily.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Pale. Blood count again on Thursday.",
+          "points": 44
+        },
+        {
+          "hand": "The metronome helps her fall asleep. Stop it afterward.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_visitor": {
+    "name": "your chart",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "7"
+            ],
+            [
+              "Name",
+              "The visitor"
+            ],
+            [
+              "Diet",
+              "Regular"
+            ],
+            [
+              "Rx",
+              "Peppermint Water"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "General examination.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Bed ready for rest between tests.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_lindgren": {
+    "name": "the chart of Mr. August Lindgren",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "8"
+            ],
+            [
+              "Name",
+              "Mr. August Lindgren"
+            ],
+            [
+              "Work",
+              "Window washer"
+            ],
+            [
+              "Age",
+              "39"
+            ],
+            [
+              "Diet",
+              "Regular, large"
+            ],
+            [
+              "Rx",
+              "Camphor Liniment"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Sprained right ankle, from a fall.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Ankle swollen. No fracture on X-ray.",
+          "points": 44
+        },
+        {
+          "hand": "Two eggs at breakfast.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_ivy": {
+    "name": "the chart of Ivy",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "9"
+            ],
+            [
+              "Name",
+              "Ivy"
+            ],
+            [
+              "Diet",
+              "Warm milk"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Cannot sleep.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "1:00  Awake. Warm milk.",
+          "points": 44
+        },
+        {
+          "hand": "3:00  Awake. Warm milk.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "chart_crane": {
+    "name": "the chart of Mr. Thaddeus Crane",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.22,
+      0.3
+    ],
+    "pages": [
+      [
+        {
+          "title": "Hale Memorial",
+          "points": 50
+        },
+        {
+          "small": "WARD CHART"
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Bed",
+              "10"
+            ],
+            [
+              "Name",
+              "Mr. Thaddeus Crane"
+            ],
+            [
+              "Work",
+              "Watchman"
+            ],
+            [
+              "Age",
+              "70"
+            ],
+            [
+              "Diet",
+              "Soft egg"
+            ],
+            [
+              "Rx",
+              "Rosewater Eye Drops"
+            ]
+          ],
+          "points": 28
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Eye strain.",
+          "points": 30
+        }
+      ],
+      [
+        {
+          "title": "Night notes",
+          "points": 44
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Drops given at midnight.",
+          "points": 44
+        },
+        {
+          "hand": "Glasses off at night.",
+          "points": 44
+        },
+        {
+          "gap": 8
+        },
+        {
+          "hand": "A. Greer",
+          "points": 54
+        }
+      ]
+    ]
+  },
+  "log": {
+    "name": "the ward book",
+    "style": "letter",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.2,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "Night round",
+          "points": 56
+        },
+        {
+          "line": true
+        },
+        {
+          "hand": "Start at bed 1. Take the night lamp.",
+          "points": 46
+        },
+        {
+          "hand": "A card at the foot of each bed says what is needed.",
+          "points": 46
+        },
+        {
+          "hand": "Medicines come from the pharmacy. Check the chart before you leave one.",
+          "points": 46
+        },
+        {
+          "hand": "A. Greer",
+          "points": 56
+        }
+      ]
+    ]
+  },
+  "linen": {
+    "name": "the linen list",
+    "style": "typed",
+    "paper": "f1e8d0",
+    "accent": "17307f",
+    "size": [
+      0.16,
+      0.2
+    ],
+    "pages": [
+      [
+        {
+          "title": "Linen, week 51",
+          "points": 46
+        },
+        {
+          "line": true
+        },
+        {
+          "columns": [
+            [
+              "Sheets",
+              "40"
+            ],
+            [
+              "Blankets",
+              "22"
+            ],
+            [
+              "Pillows",
+              "24"
+            ],
+            [
+              "Hot-water bottles",
+              "3"
+            ],
+            [
+              "Nightgowns",
+              "20"
+            ]
+          ],
+          "points": 32
+        }
+      ]
+    ]
+  }
+}

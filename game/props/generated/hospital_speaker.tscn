@@ -1,0 +1,59 @@
+[gd_scene format=3]
+; built from 78d4416d54635fc66a533021aba8ba6a as 7c07baff9ecf081a4e87726e98ba6f61
+
+[ext_resource type="Script" path="res://game/props/hospital/speaker.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_f0ad14717f"]
+resource_name = "#ece9de r0.22"
+albedo_color = Color(0.9254902, 0.9137255, 0.87058824, 1)
+roughness = 0.22
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(11, 7)
+material = SubResource("paint_f0ad14717f")
+add_uv2 = true
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.05
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="paint_18e391c19a"]
+resource_name = "#6e6a5e r0.8"
+albedo_color = Color(0.43137255, 0.41568628, 0.36862746, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(8, 6)
+material = SubResource("paint_18e391c19a")
+add_uv2 = true
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.012
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="box_3"]
+lightmap_size_hint = Vector2i(5, 4)
+material = SubResource("paint_f0ad14717f")
+add_uv2 = true
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.02
+radial_segments = 32
+rings = 0
+
+[node name="HospitalSpeaker" type="StaticBody3D" unique_id=52580867]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.025)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.05)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.058)
+mesh = SubResource("box_3")

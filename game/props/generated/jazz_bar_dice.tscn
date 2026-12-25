@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8575482061bf9c35d6a78fe6d6312971 as b0919eb139cbaaa0d52403229f1ae74f
+
+[ext_resource type="Script" path="res://game/props/jazz_club/bar/dice.gd" id="ext_1"]
+
+[node name="JazzBarDice" type="StaticBody3D" unique_id=1204397853]
+script = ExtResource("ext_1")

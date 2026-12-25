@@ -53,9 +53,10 @@
                     "lathe",
                     "sphere",
                     "tube",
-                    "prism"
+                    "prism",
+                    "model"
                   ],
-                  "description": "lathe spins `points` of [radius, height], which must run upward on the outside; tube follows [x, y, z] `points` with `radius`; prism cuts out [x, y] `points` as deep as size z."
+                  "description": "model is the part called `only` of the model `scene`, scaled to the height in `size`, and is merged with the boxes. lathe spins `points` of [radius, height], which must run upward on the outside; tube follows [x, y, z] `points` with `radius`; prism cuts out [x, y] `points` as deep as size z."
                 },
                 "radius": {
                   "type": "number",
@@ -65,6 +66,12 @@
                 "turn": {
                   "$ref": "#/$defs/vector",
                   "description": "Degrees about x, y and z, around the shape's middle."
+                },
+                "scene": {
+                  "type": "string"
+                },
+                "only": {
+                  "type": "string"
                 },
                 "points": {
                   "type": "array",
@@ -140,6 +147,10 @@
           "lods": {
             "type": "boolean",
             "description": "Gives a merged prop plainer versions for when it is far away. Use it for props of thousands of triangles."
+          },
+          "moves": {
+            "type": "boolean",
+            "description": "Keeps the boxes out of the baked light. Use it for a prop whose script moves them or takes them apart."
           },
           "script": {
             "type": "string",

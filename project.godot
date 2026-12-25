@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Skyrise"
 config/description="First-person exploration of an empty Manhattan skyscraper."
-run/main_scene="res://game/main.tscn"
+run/main_scene="res://game/start.tscn"
 config/auto_accept_quit=false
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.02, 0.025, 0.035, 1)

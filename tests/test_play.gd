@@ -48,9 +48,6 @@ func test_a_floor_can_be_typed() -> void:
 	await wait_until(func() -> bool: return game.elevator.destination == 30, 4.0, "the elevator to take the number")
 	await wait_until(func() -> bool: return game.elevator.destination == 0, 30.0, "the ride")
 	equal(game.floors.level, 30, "level")
-	await use(display.get_node(^"Key1") as Interactable, "the 1 key")
-	await use(display.get_node(^"KeyGO") as Interactable, "the go key")
-	equal(game.elevator.destination, 1, "destination from the keypad")
 
 
 func test_every_stop_has_a_button_in_reach() -> void:
@@ -64,6 +61,54 @@ func test_every_stop_has_a_button_in_reach() -> void:
 			await look_at_point(button.global_position)
 			equal(game.player.target, button, "what is looked at for " + String(stop.label))
 			equal(ElevatorPanel.find(stop.label).get("level"), stop.level, "typing " + String(stop.label))
+
+
+func test_question_mark_goes_somewhere_new() -> void:
+	await start_game()
+	game.player.place(game.elevator.global_position + Vector3(0.2, 0.02, -0.1))
+	await physics_frames(2)
+	await _type("3")
+	await use(game.elevator.get_node(^"Panel/QuestionButton") as Interactable, "the question mark")
+	var picked := game.elevator.destination
+	check(picked != 0 and Building.stop_at(picked).floor != "lobby", "went to %d from the lobby" % picked)
+	await physics_frames(150)
+	equal(game.elevator.destination, picked, "destination after a number typed before")
+	await wait_until(func() -> bool: return game.elevator.destination == 0, 60.0, "the ride")
+	equal(game.floors.level, picked, "level")
+	check(Visited.has(picked), "the floor should count as visited")
+
+
+func test_question_mark_runs_out_of_new_floors() -> void:
+	var before := Facts.capture()
+	var was_here := Visited.here
+	Facts.restore({})
+	_visit(1)
+	var floors: Dictionary[String, bool] = {}
+	for stop: Dictionary in Building.stops():
+		floors[stop.floor] = true
+	# Each press finds a floor nobody has been to, until there are none.
+	for i: int in floors.size() - 1:
+		var stop := ElevatorPanel.somewhere_new(Visited.here)
+		check(not Visited.has_floor(stop.floor), "%s was visited before" % stop.floor)
+		_visit(int(stop.level))
+	for id: String in floors:
+		check(Visited.has_floor(id), "%s never came up" % id)
+	# Then the levels the player missed.
+	var missed := Building.stops().filter(func(stop: Dictionary) -> bool: return not Visited.has(int(stop.level))).size()
+	for i: int in missed:
+		var stop := ElevatorPanel.somewhere_new(Visited.here)
+		check(not Visited.has(int(stop.level)), "%s was visited before" % stop.label)
+		_visit(int(stop.level))
+	# Then any other floor.
+	for i: int in 200:
+		check(ElevatorPanel.somewhere_new(23).floor != "hotel", "picked the floor the player is on")
+	Facts.restore(before)
+	Visited.here = was_here
+
+
+func _visit(level: int) -> void:
+	Visited.here = level
+	Facts.announce(&"floor_entered", str(level))
 
 
 func _type(text: String) -> void:

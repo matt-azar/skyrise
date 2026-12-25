@@ -1,0 +1,296 @@
+{
+ "overdue_1": {
+  "name": "the notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "f1e9d0",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE. Please write your reason below.",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "Our dog ate the book.",
+     "color": "25356b",
+     "points": 54
+    },
+    {
+     "hand": "Walter",
+     "color": "25356b",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "overdue_2": {
+  "name": "the notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "e9e3d2",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE. Please write your reason below.",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "I have not finished it. I read slowly.",
+     "color": "3f3a2a",
+     "points": 54
+    },
+    {
+     "hand": "Ruth, age 7",
+     "color": "3f3a2a",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "overdue_3": {
+  "name": "the notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "f1e9d0",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE. Please write your reason below.",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "I put it on your desk on Friday.",
+     "color": "a03028",
+     "points": 54
+    },
+    {
+     "hand": "Sal",
+     "color": "a03028",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "overdue_4": {
+  "name": "the notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "efe2c4",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE. Please write your reason below.",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "My brother sits on it to reach the table.",
+     "color": "25356b",
+     "points": 54
+    },
+    {
+     "hand": "June",
+     "color": "25356b",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "overdue_5": {
+  "name": "the notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "f1e9d0",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE. Please write your reason below.",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "I left it in the boat.",
+     "color": "2f5a38",
+     "points": 54
+    },
+    {
+     "hand": "Ned",
+     "color": "2f5a38",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "overdue_6": {
+  "name": "the notice",
+  "style": "plain",
+  "size": [
+   0.19,
+   0.14
+  ],
+  "paper": "f3ecd8",
+  "pages": [
+   [
+    {
+     "small": "OVERDUE NOTICE. Please write your reason below.",
+     "points": 26
+    },
+    {
+     "line": true
+    },
+    {
+     "hand": "I had the measles.",
+     "color": "5a3a6a",
+     "points": 54
+    },
+    {
+     "hand": "Priya",
+     "color": "5a3a6a",
+     "points": 54
+    },
+    {
+     "small": "No fine. Mrs. Adeyemi",
+     "points": 26
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "the rules",
+  "style": "letter",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "Rules",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1. You may lie down to read."
+    },
+    {
+     "text": "2. Take off wet boots before you get in the boat."
+    },
+    {
+     "text": "3. Bring torn books to the desk."
+    },
+    {
+     "text": "4. Please speak quietly."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "small": "Mrs. Adeyemi, Children's Librarian"
+    }
+   ]
+  ]
+ },
+ "birthdays": {
+  "name": "the birthday chart",
+  "style": "letter",
+  "size": [
+   0.62,
+   0.84
+  ],
+  "pages": [
+   [
+    {
+     "title": "Birthdays",
+     "center": true,
+     "points": 62
+    },
+    {
+     "line": true
+    },
+    {
+     "columns": [
+      [
+       "January",
+       "4 Jacob Grimm · 27 Lewis Carroll"
+      ],
+      [
+       "February",
+       "24 Wilhelm Grimm · 28 John Tenniel"
+      ],
+      [
+       "March",
+       "17 Kate Greenaway · 22 Randolph Caldecott"
+      ],
+      [
+       "April",
+       "2 Hans Christian Andersen"
+      ],
+      [
+       "May",
+       "5 W. W. Denslow · 15 L. Frank Baum"
+      ],
+      [
+       "June",
+       "9 Ruth"
+      ],
+      [
+       "July",
+       "22 Margery Williams · 28 Beatrix Potter"
+      ],
+      [
+       "August",
+       "15 Walter Crane"
+      ],
+      [
+       "September",
+       "6 Jessie Willcox Smith · 19 Arthur Rackham"
+      ],
+      [
+       "October",
+       "22 Edmund Dulac"
+      ],
+      [
+       "November",
+       "3 Priya · 12 Ned"
+      ],
+      [
+       "December",
+       "5 Christina Rossetti"
+      ]
+     ],
+     "points": 27
+    }
+   ]
+  ]
+ }
+}

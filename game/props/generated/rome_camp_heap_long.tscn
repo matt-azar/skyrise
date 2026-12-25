@@ -1,16 +1,12 @@
 [gd_scene format=4]
-; built from 8cb4f24aac3152f7a74a7d9132873cca as 91553e53aa32694cc97c6a4a6792a4c5
+; built from cf44a5214c7854845a5654ef9a565bf5 as e8ec53b49d9b8220c3971c43e786be11
 
-[ext_resource type="PackedScene" path="res://art/models/rome_camp/heap_long.glb" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_a66e77ef92"]
-resource_name = "#6b4a2f r0.75"
-albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
-roughness = 0.75
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/rome_camp/heap_long.glb" id="ext_2"]
 
 [sub_resource type="BoxMesh" id="box_1"]
 lightmap_size_hint = Vector2i(16, 23)
-material = SubResource("paint_a66e77ef92")
+material = ExtResource("ext_1")
 add_uv2 = true
 size = Vector3(0.71999997, 0.5, 0.5)
 
@@ -69,4 +65,4 @@ mesh = SubResource("box_2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.585, 0)
 mesh = SubResource("box_3")
 
-[node name="HeapLong4" parent="." unique_id=1319933188 instance=ExtResource("ext_1")]
+[node name="HeapLong4" parent="." unique_id=1319933188 instance=ExtResource("ext_2")]

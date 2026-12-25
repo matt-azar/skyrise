@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 696dc90636cb19de68191ba0d9352b4a as e1e3453b52d8670920a5c477d5ecb556
+
+[ext_resource type="Script" path="res://game/props/jazz_club/hall/ball.gd" id="ext_1"]
+
+[node name="JazzHallBall" type="StaticBody3D" unique_id=1061748335]
+script = ExtResource("ext_1")

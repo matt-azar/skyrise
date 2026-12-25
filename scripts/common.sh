@@ -32,7 +32,7 @@ import_project() {
 	local stamp="$root/.godot/skyrise-imported" log="$root/.godot/skyrise-import.log"
 	[[ ! -e "$stamp" || -n "$(find "$root" -path "$root/.godot" -prune -o -path "$root/.git" -prune -o \
 			-type f \( -name '*.gd' -o -name '*.png' -o -name '*.jpg' -o -name '*.gltf' -o -name '*.glb' -o -name '*.ogg' -o -name '*.hdr' -o -name '*.exr' -o -name '*.lmbake' \
-			-o -name '*.gdshader' -o -name project.godot \) -newer "$stamp" -print -quit)" ]] || return 0
+			-o -name '*.gdshader' -o -name '*.webp' -o -name project.godot \) -newer "$stamp" -print -quit)" ]] || return 0
 	# Godot can leak a few things as it quits, which does no harm.
 	local errors='^(SCRIPT )?ERROR(?!: (\d+ resources still in use|Pages in use exist|\d+ RID allocations of type .* leaked)( at exit)?)'
 	local code try

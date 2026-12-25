@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7f522fe32d5ec9c9ea75206eecb7143d as e727661d9218f08b0f202bb5b55d07e7
+
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_light.gd" id="ext_1"]
+
+[node name="CathedralCryptPoolLight" type="StaticBody3D" unique_id=1834411968]
+script = ExtResource("ext_1")

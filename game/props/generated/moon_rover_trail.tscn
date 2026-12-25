@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 7a59e478009d59755f88c3659f320855 as e2d9618cb2278721b69b1c038884494b
+
+[ext_resource type="Script" path="res://game/props/moon/rover_trail.gd" id="ext_1"]
+
+[node name="MoonRoverTrail" type="StaticBody3D" unique_id=2041188311]
+script = ExtResource("ext_1")

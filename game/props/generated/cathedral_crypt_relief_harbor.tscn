@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from cb00fbdb58bf309bae09441d494b202e as ff85d1f26098892aa3b63ad82fb362b8
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/relief_harbor.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_look.gd" id="ext_2"]
+
+[node name="CathedralCryptReliefHarbor" type="StaticBody3D" unique_id=437158691]
+script = ExtResource("ext_2")
+
+[node name="ReliefHarbor0" parent="." unique_id=552325159 instance=ExtResource("ext_1")]

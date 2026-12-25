@@ -1,0 +1,8 @@
+{
+  "lines": {
+    "radio_weather": {"voice": "bf_emma", "effect": "radio", "speed": 0.95, "text": "Here is the weather for the city and the harbor. The night will stay clear and cool, with a light wind from the west."},
+    "radio_time": {"voice": "bf_emma", "effect": "radio", "speed": 0.95, "text": "The time is one forty-seven."},
+    "radio_recipe": {"voice": "bf_emma", "effect": "radio", "speed": 0.95, "text": "This is the late kitchen program. A waffle is done when it stops steaming, so please do not open the iron before then."},
+    "radio_dedication": {"voice": "bf_emma", "effect": "radio", "speed": 0.95, "text": "The next record was requested by the night nurses at Harbor Hospital."}
+  }
+}

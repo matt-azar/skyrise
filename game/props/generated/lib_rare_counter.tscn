@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a6d8c6b7d31c17b2988dbd0676e3285f as bad7a20019d79bf2ac2c51c58d4325c3
+
+[ext_resource type="Script" path="res://game/props/lib/rare_counter.gd" id="ext_1"]
+
+[node name="LibRareCounter" type="StaticBody3D" unique_id=2071755029]
+script = ExtResource("ext_1")

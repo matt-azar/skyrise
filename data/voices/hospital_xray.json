@@ -1,0 +1,23 @@
+{
+ "about": "Walter Pike, X-ray technician, on the wire recorder in the film room. Recorded by tools/audio/voices.py.",
+ "lines": {
+  "wire_1": {
+   "voice": "am_michael",
+   "effect": "tape",
+   "speed": 0.95,
+   "text": "This is Pike in X-ray, ten past four. Mr. Quill's key has moved about an inch since yesterday. Please take another film on Thursday."
+  },
+  "wire_2": {
+   "voice": "am_michael",
+   "effect": "tape",
+   "speed": 0.95,
+   "text": "Mrs. Renner's wrist is a clean break of the radius. I sent the film up to the ward with her chart."
+  },
+  "wire_3": {
+   "voice": "am_michael",
+   "effect": "tape",
+   "speed": 0.95,
+   "text": "We are down to one box of film. Please order four more, and a gallon of fixer."
+  }
+ }
+}

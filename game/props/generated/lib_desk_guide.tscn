@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8ee87bb5f07b9f25144409c830556924 as 0ccff95f4f490104a7e8fbe2a808662b
+
+[ext_resource type="Script" path="res://game/props/lib/desk_guide.gd" id="ext_1"]
+
+[node name="LibDeskGuide" type="StaticBody3D" unique_id=17742336]
+script = ExtResource("ext_1")

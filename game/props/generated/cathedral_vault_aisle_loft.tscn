@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from a101a876e35a6eaa60d77690c237b241 as 85061ecfb4b8a04700dd4b5599371b23
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/vault_aisle_loft.glb" id="ext_1"]
+
+[node name="CathedralVaultAisleLoft" type="StaticBody3D" unique_id=223557803]
+
+[node name="VaultAisleLoft0" parent="." unique_id=447341953 instance=ExtResource("ext_1")]

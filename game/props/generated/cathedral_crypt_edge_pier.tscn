@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 66e37be05cedc6122ad56bb864381724 as 95b7204e4b71b20226e51ab24ef7ad0b
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/edge_pier.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.5, 2, 0.76)
+
+[node name="CathedralCryptEdgePier" type="StaticBody3D" unique_id=2121706643]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.4)
+shape = SubResource("box_1")
+
+[node name="EdgePier1" parent="." unique_id=963579288 instance=ExtResource("ext_1")]

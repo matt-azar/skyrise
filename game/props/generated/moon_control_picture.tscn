@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4c8a866d060ab471eb75bf8f9ec15f54 as a0ef336446f5ea25003bdaca05218e3b
+
+[ext_resource type="Script" path="res://game/props/moon/control_picture.gd" id="ext_1"]
+
+[node name="MoonControlPicture" type="StaticBody3D" unique_id=1341266922]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ca4317b192947469262cfb0b749610f2 as 79e7d84f16abec99885ed35568012686
+
+[ext_resource type="Script" path="res://game/props/secret_lab/life_ball.gd" id="ext_1"]
+
+[node name="LabLifeBall" type="StaticBody3D" unique_id=937479550]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4aa1d9224d5ec82a79c7a9b511277392 as 4bea50bc218573691e064c0185b5d8a8
+
+[ext_resource type="Script" path="res://game/props/jazz_club/back/note.gd" id="ext_1"]
+
+[node name="JazzBackNote" type="StaticBody3D" unique_id=548686874]
+script = ExtResource("ext_1")

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+; built from 625b332c6d5bc0c5fb0583597347f5a9 as b48f2e710754ca7fbe07787c46fc78f5
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/bay_gallery_398.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(3.98, 1.15, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.34, 4.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.4, 4.6, 0.5)
+
+[node name="CathedralBayGallery398" type="StaticBody3D" unique_id=103849932]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.575, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.82, 7.3, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.82, 7.3, 0)
+shape = SubResource("box_2")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.974999, 0)
+shape = SubResource("box_1")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.79, 11.7, 0)
+shape = SubResource("box_3")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.79, 11.7, 0)
+shape = SubResource("box_3")
+
+[node name="BayGallery3986" parent="." unique_id=744185864 instance=ExtResource("ext_1")]

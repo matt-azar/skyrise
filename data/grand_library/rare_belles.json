@@ -1,0 +1,112 @@
+{
+ "title": "The Belles Heures of the Duke of Berry",
+ "line": "Paris, about 1405 to 1409. Painted by the three Limbourg brothers.",
+ "page": [
+  0.17,
+  0.243
+ ],
+ "cloth": "#5a2a2a",
+ "thick": 0.05,
+ "openings": [
+  {
+   "say": "The calendar pages for January and December. Saints' days in gold are feast days.",
+   "left": "00_left",
+   "right": "00_right"
+  },
+  {
+   "say": "Saint Catherine in her study, and before the emperor.",
+   "left": "01_left",
+   "right": "01_right"
+  },
+  {
+   "say": "Catherine is beaten. The wheel made to kill her breaks.",
+   "left": "02_left",
+   "right": "02_right"
+  },
+  {
+   "say": "Angels bury Catherine on Mount Sinai. The Annunciation is on the right.",
+   "left": "03_left",
+   "right": "03_right"
+  },
+  {
+   "say": "The Visitation, and the Nativity.",
+   "left": "04_left",
+   "right": "04_right"
+  },
+  {
+   "say": "The angel appears to the shepherds, and the Magi arrive.",
+   "left": "05_left",
+   "right": "05_right"
+  },
+  {
+   "say": "The Presentation in the Temple, and Herod ordering the massacre.",
+   "left": "06_left",
+   "right": "06_right"
+  },
+  {
+   "say": "The Flight into Egypt.",
+   "left": "07_left",
+   "right": "07_right"
+  },
+  {
+   "say": "Saint Bruno and his friends visit a bishop. A dead teacher speaks at his own funeral.",
+   "left": "08_left",
+   "right": "08_right"
+  },
+  {
+   "say": "A burial, and the road to Calvary.",
+   "left": "09_left",
+   "right": "09_right"
+  },
+  {
+   "say": "The arrest of Christ, and the flagellation.",
+   "left": "10_left",
+   "right": "10_right"
+  },
+  {
+   "say": "The Deposition from the Cross.",
+   "left": "11_left",
+   "right": "11_right"
+  },
+  {
+   "say": "The Entombment, with sleeping guards.",
+   "left": "12_left",
+   "right": "12_right"
+  },
+  {
+   "say": "Saint Stephen is stoned. Saint George kills the dragon.",
+   "left": "13_left",
+   "right": "13_right"
+  },
+  {
+   "say": "Saint Martin divides his cloak. Saint Nicholas saves a ship.",
+   "left": "14_left",
+   "right": "14_right"
+  },
+  {
+   "say": "Jerome wears a woman's dress to church, after a trick by other monks. His lion returns with camels.",
+   "left": "15_left",
+   "right": "15_right"
+  },
+  {
+   "say": "Jerome translates the Bible. On the right he dies.",
+   "left": "16_left",
+   "right": "16_right"
+  },
+  {
+   "say": "Saint Paul the Hermit goes to the desert. Two lions dig his grave.",
+   "left": "17_left",
+   "right": "17_right"
+  },
+  {
+   "say": "Saint John in the wilderness, and a church.",
+   "left": "18_left",
+   "right": "18_right"
+  },
+  {
+   "say": "The Duke of Berry travels home. This is the last picture.",
+   "left": "19_left",
+   "right": "19_right"
+  }
+ ]
+}

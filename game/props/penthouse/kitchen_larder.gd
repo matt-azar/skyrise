@@ -283,7 +283,7 @@ static func bread(toasted: float, buttered: bool) -> Held:
 	held.data["buttered"] = buttered
 	var slice := MeshInstance3D.new()
 	slice.name = "Food"
-	dress_slice(slice, toasted)
+	slice.mesh = slice_mesh(toasted)
 	slice.rotation.x = -PI / 2.0
 	slice.position = Vector3(0, 0.007, 0.045)
 	held.add_child(slice)
@@ -294,10 +294,18 @@ static func bread(toasted: float, buttered: bool) -> Held:
 
 
 ## An upright slice standing on its lower edge.
-static func dress_slice(slice: MeshInstance3D, toasted: float) -> void:
+static func slice_mesh(toasted: float) -> ArrayMesh:
 	var shade := roundi(clampf(toasted, 0.0, 2.0) * 10.0)
-	BreadSlice.dress(slice, Color("f7eac8").lerp(Color("d0924a"), minf(shade / 10.0, 1.0)).lerp(Color("2c2018"), maxf(shade / 10.0 - 1.0, 0.0)),
-			Color("b87a3c").lerp(Color("2a1a10"), maxf(shade / 10.0 - 0.8, 0.0) * 0.8))
+	return cached("slice%d" % shade, func() -> Mesh:
+		var crumb := Color("f0e0b8").lerp(Color("c0813a"), minf(shade / 10.0, 1.0)).lerp(Color("1c140e"), maxf(shade / 10.0 - 1.0, 0.0))
+		var crust := Color("a8692c").lerp(Color("1a100a"), maxf(shade / 10.0 - 0.8, 0.0) * 0.8)
+		var parts: Array = []
+		for layer: Array in [[1.0, 0.012, crust], [0.9, 0.0135, crumb]]:
+			var w: float = 0.052 * layer[0]
+			var low: float = 0.049 - 0.049 * float(layer[0])
+			var outline: Array[Vector2] = [Vector2(-w * 0.88, low), Vector2(w * 0.88, low), Vector2(w * 0.94, 0.062), Vector2(w, 0.073), Vector2(w * 0.94, 0.049 + 0.041 * float(layer[0])), Vector2(w * 0.7, 0.049 + 0.049 * float(layer[0])), Vector2(-w * 0.7, 0.049 + 0.049 * float(layer[0])), Vector2(-w * 0.94, 0.049 + 0.041 * float(layer[0])), Vector2(-w, 0.073), Vector2(-w * 0.94, 0.062)]
+			parts.append([Shapes.prism(PackedVector2Array(outline), layer[1], Blocks.material("#%s r0.9" % (layer[2] as Color).to_html(false))), Vector3.ZERO])
+		return gather(parts)) as ArrayMesh
 
 
 ## A fried egg on a plate. `cooked` runs from 0 to 1 and past it to burnt.

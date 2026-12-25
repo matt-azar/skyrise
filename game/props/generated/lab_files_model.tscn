@@ -1,0 +1,50 @@
+[gd_scene format=3]
+; built from 6e1422622d2b4b1fdfb6e6c5138e9902 as dddb66b656dfcd995d5f074d5ef4cd09
+
+[ext_resource type="Material" path="res://art/materials/lab_files_walnut.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/secret_lab/files_model.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(15, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.7, 0.03, 0.44)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(13, 26)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.59999996, 0.71999997, 0.35999998)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.59999996, 0.71999997, 0.35999998)
+
+[sub_resource type="StandardMaterial3D" id="paint_03b020d434"]
+resource_name = "#2b1d13 r0.6"
+albedo_color = Color(0.16862746, 0.11372549, 0.07450981, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(14, 14)
+material = SubResource("paint_03b020d434")
+add_uv2 = true
+size = Vector3(0.65999997, 0.08, 0.42)
+
+[node name="LabFilesModel" type="StaticBody3D" unique_id=360327367]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.815, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("box_4")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("box_3")

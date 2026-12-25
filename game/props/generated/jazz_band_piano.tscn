@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from f0c7f15996f52d006c140bf973ef34b0 as f60bf415828bbc2ea2f81accc8aa4f17
+
+[ext_resource type="Script" path="res://game/props/jazz_club/band/lull_band_piano.gd" id="ext_1"]
+
+[node name="JazzBandPiano" type="StaticBody3D" unique_id=1976231615]
+script = ExtResource("ext_1")
+voice = "grand"
+rolls = PackedStringArray()
+player_piano = false

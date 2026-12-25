@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from 7d61006230b340637c1ae8b794b919b1 as d52882609cf6e73b839cbd6c94708756
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_clock.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/transept_clock.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(3.4, 4.6, 0.66)
+
+[node name="CathedralTranseptClock" type="StaticBody3D" unique_id=108295385]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0.33)
+shape = SubResource("box_1")
+
+[node name="TranseptClock1" parent="." unique_id=890885808 instance=ExtResource("ext_1")]

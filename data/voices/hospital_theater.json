@@ -1,0 +1,89 @@
+{
+  "about": "Dr. Josiah Hale and Mrs. Cornelia Hale, on wax cylinders in the old operating theater.",
+  "lines": {
+    "opening": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "On Sleep. A lecture with lantern views, by Josiah Hale. Good evening. Please turn down the gas."
+    },
+    "gas_down": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "Thank you. Mrs. Hale will now light the lantern."
+    },
+    "lime_white": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "The first plate shows the human eye. Please bring it into focus."
+    },
+    "plate_eye": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "When the lids close, the eye receives almost no light. Darkness is the first condition of sound sleep. The next plate shows a poppy."
+    },
+    "plate_poppy": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "The field poppy opens its flowers early in the morning. Many plants keep hours as regular as our own. The next plate shows a hedgehog."
+    },
+    "plate_hedgehog": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.9,
+      "text": "The hedgehog sleeps from about November until March. Its breathing slows, and it lives on the fat it stored in the autumn. The next plate shows two owls."
+    },
+    "plate_owls": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.9,
+      "text": "Owls hunt at night and sleep by day. A night nurse must do the same, and she needs a dark room and a quiet house. The next plate shows the moon."
+    },
+    "plate_moon": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.88,
+      "text": "This photograph was taken at full moon. On bright nights, the ward blinds should be closed by nine o'clock. The last plate is clear glass."
+    },
+    "plate_clear": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.88,
+      "text": "I shall finish with the glass above us. Please raise the mirror and point the light at the moon in the center."
+    },
+    "moon_found": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.84,
+      "text": "Thank you."
+    },
+    "ending": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.84,
+      "text": "The poppies at the rim stand for evening, and the moon stands for midnight. A patient who sleeps well recovers sooner. That is the whole of my lecture. Thank you, and good night."
+    },
+    "founder_1": {
+      "voice": "bf_lily",
+      "effect": "phone",
+      "speed": 0.94,
+      "text": "This is Cornelia Hale, speaking on the fourth of November, 1889."
+    },
+    "founder_2": {
+      "voice": "bf_lily",
+      "effect": "phone",
+      "speed": 0.94,
+      "text": "My husband believed that rest was the best medicine we had to give. This hospital was built with that in mind."
+    },
+    "founder_3": {
+      "voice": "bf_lily",
+      "effect": "phone",
+      "speed": 0.94,
+      "text": "Every ward has a night nurse, and every patient has a bell. We ask visitors to leave by eight o'clock."
+    }
+  }
+}

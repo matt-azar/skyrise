@@ -1,0 +1,51 @@
+[gd_scene format=3]
+; built from 88a67e3147bb790fe7ed57dda646f156 as f659d9393d83f8ec27051549169a04dd
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/bay_gallery_right_335.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.545, 1.15, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.26, 4.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.34, 4.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(3.35, 1.15, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(0.4, 4.6, 0.5)
+
+[node name="CathedralBayGalleryRight335" type="StaticBody3D" unique_id=610889825]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9025, 5.575, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.3, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.505, 7.3, 0)
+shape = SubResource("box_3")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.505, 7.3, 0)
+shape = SubResource("box_3")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.974999, 0)
+shape = SubResource("box_4")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475, 11.7, 0)
+shape = SubResource("box_5")
+
+[node name="Box7Shape" type="CollisionShape3D" parent="." unique_id=877938739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 11.7, 0)
+shape = SubResource("box_5")
+
+[node name="BayGalleryRight3357" parent="." unique_id=627918590 instance=ExtResource("ext_1")]

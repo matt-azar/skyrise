@@ -1,0 +1,80 @@
+{
+ "about": "What the ward knows of its patients: the round's card, the drawer and so on. Written by tools/hospital/ward_papers.py.",
+ "patients": {
+  "quill": {
+   "short": "wind his clock",
+   "card": "Wind the clock.\nFour turns.",
+   "drawer": "Spare key is\nwith Mrs. Quill.",
+   "film": "Key in the stomach."
+  },
+  "renner": {
+   "short": "fill her carafe",
+   "card": "Fill the carafe\nat the sink.",
+   "drawer": "Call Ruth about\nthe cat.",
+   "film": "Fracture of the left wrist."
+  },
+  "tull": {
+   "short": "turn radio down",
+   "card": "Turn the radio\ndown.",
+   "drawer": "Umbrella: ask at\nLost Property.",
+   "film": "Lungs clear."
+  },
+  "moss": {
+   "short": "turn her page",
+   "card": "Turn the page\nof her book.",
+   "drawer": "Library books\ndue Thursday.",
+   "pages": [
+    [
+     "a lamp in the upper\nhall. When she got to\nthe landing the lamp\nwas out.\n\n212",
+     "Clara felt her way\nalong the wall to\nher aunt's door and\nknocked.\n\n213"
+    ],
+    [
+     "\"The fuse has gone,\"\nsaid her aunt. \"Sit\ndown until I find a\ncandle.\"\n\n214",
+     "They sat by the\nwindow and watched\nthe rain until it\nwas light.\n\n215"
+    ],
+    [
+     "CHAPTER NINE\n\nThe man from the\nelectric company\ncame at eight.\n\n216",
+     "He asked who had\nbeen in the cellar.\nNobody had been in\nthe cellar.\n\n217"
+    ]
+   ]
+  },
+  "dray": {
+   "short": "turn his pillow",
+   "card": "Turn the pillow\nover.",
+   "drawer": "Boyle takes my\nshift on Friday.",
+   "dreams": [
+    "\"Monday. I carried a trunk up a long staircase.\"",
+    "\"Tuesday. A wedding. I did not know the couple.\"",
+    "\"Wednesday. No dream.\""
+   ]
+  },
+  "abbott": {
+   "short": "stop metronome",
+   "card": "Slow the\nmetronome, then\nstop it.",
+   "drawer": "Mon. Clara\nTue. Paul\nWed. no lesson"
+  },
+  "visitor": {
+   "short": "turn down the bed",
+   "card": "Turn down the\nblanket.",
+   "drawer": "Toothbrush\nSoap\nSlippers",
+   "film": "Hand. Normal."
+  },
+  "lindgren": {
+   "short": "wipe window 3",
+   "card": "Wipe the mark off\nthe third window.",
+   "drawer": "Belt and rope are\nwith the porter.",
+   "film": "Ankle. No fracture."
+  },
+  "ivy": {
+   "short": "make the bed",
+   "card": "Make the bed.",
+   "drawer": "",
+   "film": "Normal."
+  },
+  "crane": {
+   "short": "glasses in case",
+   "card": "Put the glasses\nin their case.",
+   "drawer": "Daughter visits\nSunday at 2:00."
+  }
+ }
+}

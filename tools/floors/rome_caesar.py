@@ -107,7 +107,7 @@ def pool():
 def laurel(tall=1.25):
     """A clipped laurel in a clay pot."""
     dice = random.Random(int(tall * 100))
-    parts = [lathe([[0, 0], [0.15, 0], [0.2, 0.3], [0.235, 0.36], [0.235, 0.4], [0.2, 0.4], [0.19, 0.34], [0, 0.34]], 0, 0, 0, CLAY, sides=20), cyl(0.045, tall - 0.45, 0, 0.34, 0, "#5a3d26 r0.9")]
+    parts = [find("pot_cooking", 0, 0, 0, 0, 2.1), cyl(0.3, 0.01, 0, 0.33, 0, "#2b2018 r1"), cyl(0.045, tall - 0.45, 0, 0.34, 0, "#5a3d26 r0.9")]
     for i in range(150):
         a, u = i * 2.399, 1 - 2 * (i + 0.5) / 150
         r = 0.32 * math.sqrt(1 - u * u) * dice.uniform(0.85, 1.08)
@@ -159,8 +159,8 @@ def robe_stand():
 
 def altar():
     return prop([b(0.98, 0.1, 0.72, 0, 0, 0, MARBLE, r=0.02, solid=True), s(0.78, 0.78, 0.54, 0, 0.1, 0, MARBLE), b(0.88, 0.07, 0.64, 0, 0.1, 0, MARBLE, r=0.02), b(0.88, 0.07, 0.64, 0, 0.85, 0, MARBLE, r=0.02), s(0.96, 0.08, 0.7, 0, 0.92, 0, MARBLE, r=0.02),
-                 *[b(0.13, 0.7, 0.13, x * 0.42, 1.06 - 0.35, 0, MARBLE, turn=[90, 0, 0], shape="cylinder") for x in (-1, 1)], lathe([[0, 0], [0.09, 0], [0.13, 0.035], [0.15, 0.08], [0.135, 0.08], [0.1, 0.045], [0, 0.03]], 0, 1.0, 0, BRONZE, sides=22),
-                 *[sph(0.05, 0.035, 0.045, 0.06 * math.cos(i * 2.4) * (i % 3) * 0.6, 1.045 + 0.006 * (i % 2), 0.06 * math.sin(i * 2.4) * (i % 3) * 0.6, ["#ff5a1c g1.4", "#2a2320 r1", "#c43c14 g0.8"][i % 3], sides=7) for i in range(12)],
+                 *[b(0.13, 0.7, 0.13, x * 0.42, 1.06 - 0.35, 0, MARBLE, turn=[90, 0, 0], shape="cylinder") for x in (-1, 1)], find("bowl_clay", 0, 1.0, 0, 0, 1.8),
+                 *[sph(0.05, 0.035, 0.045, 0.06 * math.cos(i * 2.4) * (i % 3) * 0.6, 1.03 + 0.006 * (i % 2), 0.06 * math.sin(i * 2.4) * (i % 3) * 0.6, ["#ff5a1c g1.4", "#2a2320 r1", "#c43c14 g0.8"][i % 3], sides=7) for i in range(12)],
                  b(0.13, 0.06, 0.09, 0.27, 1.0, 0.13, "#8a5a2c r0.5", r=0.008), b(0.11, 0.012, 0.07, 0.27, 1.055, 0.13, "#d9b46a r0.9", r=0.004),
                  tube([[-0.24, 0.03, 0], [-0.13, -0.05, 0], [0, -0.075, 0], [0.13, -0.05, 0], [0.24, 0.03, 0]], 0.028, LEAF, 0, 0.7, 0.285, sides=7), *[b(0.03, 0.09, 0.012, x, 0.62, 0.29, CRIMSON) for x in (-0.25, 0.25)],
                  *[sph(0.032, 0.032, 0.032, -0.18 + i * 0.06, 0.625 + 0.16 * abs(i - 3) ** 1.5 * 0.09, 0.31, "#a83a26 r0.5", sides=8) for i in range(7)]], script=S + "altar", merge=True)
@@ -181,16 +181,17 @@ def hearth():
     parts = [s(w, h - 0.06, d, 0, 0, 0, BLOCKS), b(w + 0.05, 0.07, d + 0.05, 0, h - 0.07, 0, CLAY, r=0.012), prism([[-0.24, 0], [0.24, 0], [0.24, 0.3]] + [[0.24 * math.cos(math.pi * i / 10), 0.3 + 0.2 * math.sin(math.pi * i / 10)] for i in range(1, 10)] + [[-0.24, 0.3]], 0.02, 0, 0.02, d / 2 + 0.002, "#120e0c r1"),
              *[b(0.06, 0.42, 0.06, x, 0.06 + y, d / 2 + 0.02 - 0.18, "#6b4a2f r0.95", turn=[90, 0, 0], shape="cylinder", sides=8) for x, y in ((-0.15, -0.15), (-0.06, -0.14), (0.05, -0.15), (0.14, -0.14), (-0.1, -0.07), (0.02, -0.07))],
              *[tube([[0.16 * math.cos(a), 0.2, 0.16 * math.sin(a)], [0.19 * math.cos(a), 0, 0.19 * math.sin(a)]], 0.009, IRON, 0, h, 0) for a in (0.6, 2.7, 4.8)], tube([[0.165 * math.cos(math.tau * i / 16), 0.2, 0.165 * math.sin(math.tau * i / 16)] for i in range(17)], 0.009, IRON, 0, h, 0),
-             lathe([[0, 0], [0.09, 0.01], [0.16, 0.08], [0.17, 0.15], [0.13, 0.21], [0.14, 0.235], [0.12, 0.235], [0.12, 0.2], [0, 0.19]], 0, h + 0.13, 0, "#5a3626 r0.9", sides=22), lathe([[0.12, 0], [0, 0.002]], 0, h + 0.315, 0, "#d3bf92 r0.9", sides=20),
+             find("pot_cooking", 0, h + 0.07, 0, 0, 1.5), lathe([[0.114, 0], [0, 0.002]], 0, h + 0.305, 0, "#d3bf92 r0.9", sides=20),
              *[sph(0.055, 0.03, 0.05, 0.05 * math.cos(i * 2.2) * (1 + i % 2), h - 0.004, 0.05 * math.sin(i * 2.2) * (1 + i % 2), ["#ff5a1c g1.3", "#241c18 r1"][i % 2], sides=7) for i in range(9)],
-             lathe([[0, 0], [0.07, 0], [0.12, 0.05], [0.11, 0.05], [0.06, 0.015], [0, 0.012]], 0.47, h, 0.1, BRONZE, sides=18), lathe([[0, 0], [0.05, 0], [0.085, 0.09], [0.06, 0.16], [0.07, 0.18], [0, 0.17]], -0.5, h, -0.12, CLAY, sides=16), lathe([[0, 0], [0.04, 0], [0.06, 0.08], [0.04, 0.14], [0, 0.13]], -0.44, h, 0.12, CLAY, sides=14),
+             find("bowl_clay", 0.47, h, 0.1, 0, 1.3), find("jug_round", -0.5, h, -0.16, 210, 0.85), find("mug", -0.44, h, 0.17, 140, 0.75),
              b(1.3, 0.03, 0.04, 0, 1.98, -0.3, WOOD)]
-    for i, x in enumerate((-0.5, -0.27, -0.02, 0.26, 0.5)): # Hanging: garlic, a pan, herbs, a sieve, sausages.
-        parts.append(tube([[0, 0, 0], [0, 0.14, 0]], 0.003, STRAW, x, 1.85, -0.27))
-        if i in (1, 3):
-            parts += [b(0.2, 0.03, 0.2, x, 1.72, -0.28, BRONZE if i == 1 else IRON, turn=[90, 0, 0], shape="cylinder")]
-        else:
-            parts += [sph(0.045, 0.045, 0.045, x + 0.018 * (-1 if k % 2 else 1), 1.82 - k * 0.032, -0.27, ["#e6dcc4 r0.7", "", LEAF2, "", "#7a3626 r0.6"][i], sides=8) for k in range(7)]
+    for i, x in enumerate((-0.5, -0.27, -0.02, 0.26, 0.5)): # Hanging: onions, a strainer, herbs, a jug, figs.
+        parts.append(tube([[0, 0, 0], [0, 0.14, 0]], 0.003, STRAW, x, 1.85, -0.28))
+        if i in (0, 4):
+            parts += [find("fig" if i else "onion", x + 0.02 * (-1 if k % 2 else 1), 1.8 - k * 0.045, -0.28, k * 70, 0.9 if i else 0.7, (0, 28 * (-1 if k % 2 else 1))) for k in range(6 if i else 5)]
+        elif i == 2:
+            parts += [sph(0.045, 0.045, 0.045, x + 0.018 * (-1 if k % 2 else 1), 1.82 - k * 0.032, -0.28, LEAF2, sides=8) for k in range(7)]
+    parts += [find("strainer", -0.27, 1.68, -0.28, 0, 1.0, (0, -90)), find("jug_bronze", 0.26, 1.67, -0.28, 40, 0.65)]
     return prop(parts + [hit(w, h, d, 0, 0, 0)], script=S + "pot", merge=True)
 
 
@@ -199,20 +200,20 @@ def cage():
     parts = [b(w, 0.05, d, 0, 0.03, 0, WOOD), b(w, 0.04, 0.04, 0, 0.58, d / 2 - 0.02, WOOD), b(w, 0.04, 0.04, 0, 0.58, -d / 2 + 0.02, WOOD), b(w - 0.03, 0.03, d - 0.03, 0, 0.075, 0, STRAW), b(w - 0.06, 0.5, d - 0.08, 0, 0.09, -0.02, "#0f0c0a r1")]
     parts += [b(0.012, 0.54, 0.012, -w / 2 + 0.02 + i * (w - 0.04) / 14, 0.06, z, STRAW) for i in range(15) for z in (-d / 2 + 0.02, d / 2 - 0.02)] + [b(0.012, 0.54, 0.012, x, 0.06, -d / 2 + 0.02 + i * (d - 0.04) / 11, STRAW) for i in range(12) for x in (-w / 2 + 0.02, w / 2 - 0.02)]
     parts += [b(0.09, 0.014, 0.03, x, 0.012, z, "#e9e2d0 r0.9", turn=[8, y, 20], shape="sphere", sides=6) for x, z, y in ((-0.3, 0.42, 20), (0.33, 0.4, 80), (0.1, 0.47, 140))] # Feathers
-    parts += [lathe([[0, 0], [0.11, 0], [0.17, 0.12], [0.14, 0.22], [0.1, 0.24], [0, 0.2]], 0.58, 0, 0.1, "#b79a5c r0.95", sides=16), lathe([[0.095, 0.0], [0, 0]], 0.58, 0.215, 0.1, "#d3b05c r0.8", sides=14), hit(w, h, d, 0, 0, 0)]
+    parts += [find("basket", 0.6, 0, 0.1, 0, 0.8), b(0.29, 0.02, 0.21, 0.6, 0.055, 0.1, "#d3b05c r0.8", r=0.008), hit(w, h, d, 0, 0, 0)]
     return prop(parts, script=S + "chickens", merge=True)
 
 
 def ox():
     """A clay ox on a table, hollow, with a door in its side."""
     c = "#a5613c r0.85"
-    parts = [s(1.0, 0.05, 0.62, 0, 0.75, 0, WOOD, r=0.012), *[b(0.06, 0.75, 0.06, x, 0, z, WOOD) for x in (-0.43, 0.43) for z in (-0.24, 0.24)], b(0.86, 0.05, 0.04, 0, 0.2, 0, WOOD),
+    parts = [s(1.0, 0.05, 0.84, 0, 0.75, 0.11, WOOD, r=0.012), *[b(0.06, 0.75, 0.06, x, 0, z, WOOD) for x in (-0.43, 0.43) for z in (-0.24, 0.46)], b(0.86, 0.05, 0.04, 0, 0.2, 0, WOOD),
              sph(0.62, 0.34, 0.27, 0, 0.8 + 0.055, -0.005, c, sides=26), sph(0.24, 0.26, 0.22, -0.2, 0.86, -0.005, c, sides=18), sph(0.2, 0.2, 0.18, 0.2, 0.87, -0.005, c, sides=16),
              b(0.21, 0.14, 0.13, -0.38, 0.98, 0, c, turn=[0, 0, 28], r=0.055), sph(0.09, 0.09, 0.1, -0.47, 0.94, 0, c, sides=12), sph(0.13, 0.13, 0.14, -0.31, 1.04, 0, c, sides=14),
              *[tube([[0, 0, 0], [-0.01, 0.03, m * 0.07], [-0.03, 0.09, m * 0.1]], 0.012, "#e6dcc4 r0.5", -0.33, 1.14, m * 0.03) for m in (-1, 1)], *[sph(0.05, 0.03, 0.09, -0.29, 1.12, m * 0.1, c, sides=8) for m in (-1, 1)],
              *[lathe([[0.05, 0], [0.04, 0.02], [0.034, 0.08], [0.055, 0.16]], x, 0.8, z, c, sides=12) for x in (-0.19, 0.19) for z in (-0.075, 0.075)], tube([[0, 0.13, 0], [0.05, 0.1, 0], [0.055, 0.0, 0]], 0.009, c, 0.29, 0.92, 0),
              b(0.4, 0.27, 0.06, 0, 0.83, 0.11, c, r=0.02), *[b(0.4, 0.03, 0.09, 0, y, 0.153, c, r=0.008) for y in (0.823, 1.068)], *[b(0.026, 0.27, 0.09, x, 0.825, 0.153, c, r=0.008) for x in (-0.187, 0.187)], b(0.35, 0.22, 0.012, 0, 0.85, 0.146, "#3a1d12 r0.95"),
-             lathe([[0, 0], [0.1, 0], [0.15, 0.02], [0.145, 0.026], [0.09, 0.01], [0, 0.008]], 0, 0.8, 0.32, BRONZE, sides=20), hit(1.0, 0.8, 0.62, 0, 0, 0), hit(0.7, 0.35, 0.24, 0, 0.8, -0.02)]
+             find("bowl_clay", 0, 0.8, 0.35, 0, 2.0), hit(1.0, 0.8, 0.84, 0, 0, 0.11), hit(0.7, 0.35, 0.24, 0, 0.8, -0.02)]
     return prop(parts, script=S + "beast", merge=True)
 
 
@@ -227,21 +228,18 @@ def board():
 
 
 def krater():
-    """The table for mixing wine: a bowl, an amphora in a stand, a jug of water and a pot of honey."""
+    """The table for mixing wine: a wide red bowl, wine and water in jugs and a pot of honey."""
     parts = [s(1.34, 0.05, 0.62, 0, 0.72, 0, WOOD, r=0.012), *[b(0.07, 0.72, 0.5, x, 0, 0, WOOD, r=0.015) for x in (-0.54, 0.54)], b(1.05, 0.07, 0.04, 0, 0.3, 0, WOOD),
-             lathe([[0.02, 0], [0.11, 0], [0.12, 0.02], [0.05, 0.05], [0.06, 0.08], [0.17, 0.16], [0.215, 0.25], [0.22, 0.34], [0.25, 0.365], [0.225, 0.37], [0.2, 0.33], [0.195, 0.26], [0.14, 0.16], [0.09, 0.12], [0, 0.115]], 0, 0.77, 0, CLAY, sides=32),
-             lathe([[0.2215, 0], [0.2225, 0.05]], 0, 1.025, 0, "#1b1613 r0.7", sides=32), *[tube([[0, 0, 0], [m * 0.07, 0.03, 0], [m * 0.06, 0.12, 0], [m * 0.01, 0.13, 0]], 0.013, CLAY, m * 0.205, 1.0, 0) for m in (-1, 1)],
-             lathe([[0, 0], [0.06, 0], [0.1, 0.12], [0.11, 0.25], [0.05, 0.34], [0.04, 0.42], [0.06, 0.44], [0.04, 0.44], [0, 0.36]], -0.47, 0.77, -0.06, "#7a3626 r0.7", sides=20), lathe([[0, 0], [0.06, 0], [0.1, 0.1], [0.09, 0.2], [0.05, 0.27], [0.07, 0.32], [0.05, 0.32], [0, 0.25]], 0.46, 0.77, -0.08, BRONZE, sides=20),
-             lathe([[0, 0], [0.045, 0], [0.06, 0.06], [0.045, 0.1], [0.05, 0.115], [0, 0.11]], 0.31, 0.77, 0.14, "#d9a94e r0.4", sides=16), tube([[0, 0, 0], [0.03, 0.17, 0.01]], 0.006, WOOD, 0.31, 0.83, 0.14),
-             b(0.11, 0.002, 0.03, -0.47, 1.0, 0.052, "#e6d6b2 r0.9", turn=[8, 0, 0]), hit(1.34, 0.76, 0.62, 0, 0, 0)]
+             find("bowl_red", 0, 0.77, 0, 0, 2.9), find("jug_clay", -0.47, 0.77, -0.08, 160, 1.2), find("jug_bronze", 0.46, 0.77, -0.1, 150),
+             find("pot_cooking", 0.35, 0.77, 0.16, 60, 0.55), cyl(0.082, 0.004, 0.35, 0.853, 0.16, "#d9a94e r0.3"), tube([[0, 0, 0], [0.03, 0.17, 0.01]], 0.006, WOOD, 0.35, 0.83, 0.16), hit(1.34, 0.76, 0.62, 0, 0, 0)]
     return prop(parts, script=S + "krater", merge=True)
 
 
 def supper():
+    """What the guests share. The script lays the bread, the figs and the olives out."""
     parts = [lathe([[0, 0], [0.47, 0], [0.48, 0.015], [0.47, 0.03], [0, 0.03]], 0, 0.69, 0, MARBLE, sides=36), lathe([[0.2, 0], [0.22, 0.03], [0.07, 0.09], [0.05, 0.35], [0.09, 0.6], [0.2, 0.67], [0, 0.67]], 0, 0, 0, BRONZE, sides=20),
-             lathe([[0, 0], [0.1, 0], [0.145, 0.02], [0.14, 0.025], [0, 0.008]], -0.21, 0.72, 0.12, CLAY, sides=20), lathe([[0, 0], [0.07, 0], [0.115, 0.035], [0.105, 0.035], [0, 0.012]], 0.2, 0.72, 0.16, BRONZE, sides=20), lathe([[0, 0], [0.045, 0], [0.066, 0.035], [0.058, 0.035], [0, 0.015]], 0.02, 0.72, 0.31, CLAY, sides=16),
-             b(0.56, 0.02, 0.21, 0, 0.72, -0.17, "#b8a888 r0.3 m0.5", shape="sphere"), sph(0.4, 0.06, 0.11, -0.02, 0.733, -0.17, "#8f9a94 r0.35 m0.2", sides=16), prism([[0.0, 0], [0.1, 0.055], [0.075, 0], [0.1, -0.055]], 0.012, 0.16, 0.757, -0.17, "#7a857f r0.4", turn=[90, 0, 0]), sph(0.016, 0.01, 0.016, -0.17, 0.772, -0.145, "#14100e r0.2", sides=8),
-             *[sph(0.045, 0.02, 0.03, -0.1 + i * 0.07, 0.735, -0.075, LEAF2 if i % 2 else LEAF, sides=7) for i in range(4)], hit(0.8, 0.72, 0.8, 0, 0, 0)]
+             b(0.27, 0.004, 0.27, -0.21, 0.72, 0.1, "#e9dfc6 r0.95", turn=[0, 14, 0]), find("bowl_clay", 0.21, 0.72, 0.15, 0, 1.2), find("bowl_red", 0.02, 0.72, 0.33, 0, 0.75),
+             find("bowl_red", 0.02, 0.72, -0.2, 0, 1.5), *heap(["pomegranate", "apple_red", "pear_ripe", "apple_gold"], 5, 0.02, 0.76, -0.2, 0.18, 0.18, 4, 0.9), hit(0.8, 0.72, 0.8, 0, 0, 0)]
     return prop(parts, script=S + "supper", merge=True)
 
 
@@ -275,16 +273,16 @@ def chest():
 
 
 def sideboard():
-    """Bowls and glass on a marble shelf."""
+    """Jugs and bowls on a marble shelf."""
     parts = [s(1.3, 0.05, 0.36, 0, 0.84, 0, MARBLE, r=0.012), *[s(0.09, 0.84, 0.3, x, 0, 0, MARBLE, r=0.02) for x in (-0.5, 0.5)]]
-    for i, x in enumerate((-0.5, -0.3, -0.08, 0.16, 0.36, 0.54)):
-        c = ["#5e8f8a r0.12 a0.75", CLAY, BRONZE, "#7c5a86 r0.12 a0.75", "#9a8a6a r0.35 m0.8", CLAY][i]
-        parts.append(lathe([[0, 0], [0.03, 0], [0.055, 0.06 + i % 3 * 0.03], [0.03, 0.13 + i % 3 * 0.04], [0.036, 0.15 + i % 3 * 0.04], [0.026, 0.15 + i % 3 * 0.04], [0, 0.12]], x, 0.89, 0.02 * (i % 2), c, sides=16))
+    row = (("flask", -0.53, 20), ("jug_bronze", -0.35, 200), ("cup_tall", -0.17, 15), ("jug_spouted", 0.05, 160), ("bowl_red", 0.28, 0), ("mug", 0.42, 220), ("jug_round", 0.54, 130))
+    parts += [find(name, x, 0.89, 0.025 * (-1) ** i, yaw, 0.85) for i, (name, x, yaw) in enumerate(row)]
     return prop(parts, merge=True)
 
 
 def sacks():
-    return prop([b(0.4, 0.5, 0.34, 0, 0, 0, "#b59f74 r0.95", r=0.14, turn=[0, 12, 0]), b(0.36, 0.42, 0.32, 0.36, 0, 0.1, "#a8916a r0.95", r=0.13, turn=[0, -20, 0]), cyl(0.11, 0.1, 0, 0.47, 0, "#b59f74 r0.95"), b(0.16, 0.025, 0.16, 0, 0.47, 0, STRAW, shape="cylinder"), hit(0.8, 0.45, 0.4, 0.15, 0, 0.03)], merge=True)
+    """Onions in a basket and a jar of oil, for the kitchen."""
+    return prop([find("basket", -0.03, 0, 0.0, 90), *heap(["onion"], 18, -0.03, 0.03, 0.0, 0.27, 0.36, 7), find("jar_eared", 0.33, 0, 0.02, 25, 1.15), hit(0.76, 0.3, 0.42, 0.13, 0, 0.0)], merge=True)
 
 
 _pool, _pool_seats = pool()
@@ -297,7 +295,7 @@ PROPS = {
     "rome_caesar_rack": rack(), "rome_caesar_desk": desk(), "rome_caesar_chair": curule(), "rome_caesar_laurel": laurel(), "rome_caesar_laurel_tall": laurel(1.5),
     "rome_caesar_strongbox": strongbox(), "rome_caesar_fountain": fountain(), "rome_caesar_bed": bed(), "rome_caesar_tablet": lectern(), "rome_caesar_robe": robe_stand(),
     "rome_caesar_altar": altar(), "rome_caesar_shrine": shrine(), "rome_caesar_hearth": hearth(), "rome_caesar_chickens": cage(), "rome_caesar_ox": ox(), "rome_caesar_staff": staff(), "rome_caesar_omens": board(),
-    "rome_caesar_krater": krater(), "rome_caesar_supper": supper(), "rome_caesar_guest": prop([], script=S + "guest"), "rome_caesar_clock": clock(), "rome_caesar_map": map_frame(), "rome_caesar_calendar": calendar(),
+    "rome_caesar_krater": krater(), "rome_caesar_supper": supper(), **{f"rome_caesar_guest_{pose}": prop([], models=[{"scene": f"res://art/models/rome_caesar_guest_{pose}/rome_caesar_guest_{pose}.glb", "at": [0, 0, 0.02], "scale": 0.92}], script=S + "guest") for pose in ("resting", "listening")}, "rome_caesar_clock": clock(), "rome_caesar_map": map_frame(), "rome_caesar_calendar": calendar(),
     "rome_caesar_seal": seal(), "rome_caesar_slip": prop([], script=S + "slip"), "rome_caesar_nightstand": nightstand(), "rome_caesar_chest": chest(), "rome_caesar_sideboard": sideboard(), "rome_caesar_sacks": sacks(),
     # Caesar, looking out of the window.
     "rome_caesar_ear": prop([*plinth(0.42, 1.15, 0.42), hit(0.3, 0.55, 0.26, 0, 1.15, 0)], models=[model("marble_bust_01", y=1.15)], script=S + "ear"),
@@ -404,17 +402,17 @@ def place():
     light("study_east", 18.6, 0.8, 2.2, 0.8, 5)
 
     # The dining room
-    guests = [("north", 17.2, -5.72, 0, "couch_long", [(-0.78, "Brutus", "weak", "8c8371", "Brutus thanks you."), (0, "Casca", "strong", "5a4a34", "Casca empties the cup and holds it out for more."), (0.78, "Trebonius", "honey", "6d6f52", "Trebonius thanks you for the honey.")]),
-              ("east", 19.12, -3.9, -90, "couch_short", [(-0.76, "Antony", "strong", "8a6a2c", "Antony thanks you."), (0.76, "Publius", "weak", "a89a7c", "Publius thanks you.")]),
-              ("south", 17.2, -2.08, 180, "couch_long", [(-0.78, "Ligarius", "honey", "71523c", "Ligarius says that he feels better this morning."), (0, "Metellus", "even", "5c6a74", "Metellus thanks you."), (0.78, "Cinna", "even", "7d7a72", "Cinna thanks you.")])]
+    guests = [("north", 17.2, -5.72, 0, "couch_long", [(-0.78, "Brutus", "weak", "Brutus thanks you."), (0, "Casca", "strong", "Casca empties the cup and holds it out for more."), (0.78, "Trebonius", "honey", "Trebonius thanks you for the honey.")]),
+              ("east", 19.12, -3.9, -90, "couch_short", [(-0.76, "Antony", "strong", "Antony thanks you."), (0.76, "Publius", "weak", "Publius thanks you.")]),
+              ("south", 17.2, -2.08, 180, "couch_long", [(-0.78, "Ligarius", "honey", "Ligarius says that he feels better this morning."), (0, "Metellus", "even", "Metellus thanks you."), (0.78, "Cinna", "even", "Cinna thanks you.")])]
     for side, cx, cz, yaw, made, row in guests:
         put("couch_" + side, made, cx, cz, yaw)
         c, sn = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
         at = lambda x, z: (cx + x * c + z * sn, cz - x * sn + z * c)
-        for x, who, likes, dye, pleased in row:
+        for i, (x, who, likes, pleased) in enumerate(row):
             gx, gz = at(x, 0.445)
-            put("guest_" + who.lower(), "guest", gx, gz, yaw, 0.57, who=who, likes=likes, dye=dye, pleased=pleased)
-            px, pz = at(x - 0.02, 0.1)
+            put("guest_" + who.lower(), "guest_" + ("listening" if (i + len(side)) % 2 else "resting"), gx, gz, yaw, 0.57, who=who, likes=likes, pleased=pleased)
+            px, pz = at(x + 0.09, 0.43)
             put("pillow_" + who.lower(), "pillow", px, pz, yaw, 0.555)
             if who == "Ligarius":
                 sx, sz = at(x - 0.38, 0.58)

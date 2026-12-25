@@ -1,0 +1,27 @@
+[gd_scene format=3]
+; built from 9c531be91cbe44e91868ee58b0953a60 as 2d0ba1090649e57031892c7c8deca458
+
+[ext_resource type="Material" path="res://art/materials/lib_oak.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lib_oak_dark.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(124, 128)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(11.9, 0.16, 0.17999999)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(125, 125)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(11.9, 0.03, 0.22)
+
+[node name="LibRareBeam" type="StaticBody3D" unique_id=367813866]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.015, 0)
+mesh = SubResource("box_2")

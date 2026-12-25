@@ -1,0 +1,116 @@
+{
+  "about": "Words for the hospital's front desk: the admission form, the discharge letter, the admissions book, the flower counter and the directory. Used by game/props/hospital/front_*.gd.",
+  "form": [
+    {
+      "id": "name",
+      "asks": "NAME",
+      "answers": ["J. Doe", "M. Smith", "R. Jones", "Name withheld"]
+    },
+    {
+      "id": "reason",
+      "asks": "REASON FOR VISIT",
+      "answers": ["General examination", "Trouble sleeping", "Headache", "Follow-up visit"]
+    },
+    {
+      "id": "arrived",
+      "asks": "REFERRED BY",
+      "answers": ["Family doctor", "Self", "Relative", "Employer"]
+    },
+    {
+      "id": "feeling",
+      "asks": "GENERAL HEALTH",
+      "answers": ["Good", "Fair", "Poor", "Don't know"]
+    },
+    {
+      "id": "valuables",
+      "asks": "KNOWN ALLERGIES",
+      "answers": ["None", "Penicillin", "Iodine", "Dust and pollen"]
+    },
+    {
+      "id": "notify",
+      "asks": "NEXT OF KIN",
+      "answers": ["Spouse", "Parent", "Brother or sister", "None"]
+    }
+  ],
+  "letter": {
+    "admitted": "{name} was admitted to bed 7. Reason for visit: {reason}.",
+    "no_form": "The patient was examined without being admitted. No form was completed.",
+    "part": "{done} of 10 tests were completed. The rest can be done on a return visit.",
+    "whole": "All 10 tests were completed. No further tests are needed.",
+    "advice": ["Return for a general examination in one year.", "Keep regular hours. Avoid coffee after noon.", "Rest in a quiet room and drink water. Return if the headaches continue for more than a week.", "Continue as before. Return in three months."],
+    "poor": "See your family doctor within two weeks.",
+    "allergy": "Allergy on record: {allergy}.",
+    "sign": "A. Greer"
+  },
+  "ledger": {
+    "others": [
+      ["10:15", "Mr. B. Quill", "1", "Observation"],
+      ["10:50", "Mrs. O. Renner", "2", "Fractured wrist"],
+      ["11:20", "Mr. D. Tull", "3", "Cough"],
+      ["11:35", "Miss H. Moss", "4", "Hiccups"],
+      ["12:12", "Mrs. L. Abbott", "6", "Anemia"],
+      ["12:40", "Ivy", "9", "Cannot sleep"],
+      ["1:05", "Mr. A. Lindgren", "8", "Sprained ankle"]
+    ]
+  },
+  "cards": [
+    {
+      "front": "GET WELL SOON",
+      "under": "Wishing you a speedy recovery",
+      "color": "#17307f"
+    },
+    {
+      "front": "WITH LOVE",
+      "under": "And hopes for your good health",
+      "color": "#5a1a14"
+    },
+    {
+      "front": "THINKING OF YOU",
+      "under": "In your illness",
+      "color": "#b58a3e"
+    },
+    {
+      "front": "BEST WISHES",
+      "under": "For your recovery",
+      "color": "#2b2421"
+    }
+  ],
+  "messages": ["I hope you feel better soon.", "Wishing you a quick recovery.", "We are all thinking of you.", "I hope you will be home soon."],
+  "thanks": {
+    "quill": "Thank you for your kindness. B. Quill",
+    "renner": "Thank you. I was very pleased. Opal Renner",
+    "tull": "Thank you very much. D. Tull",
+    "moss": "Thank you. It was good of you to think of me. Henrietta Moss",
+    "dray": "Thank you. C. Dray",
+    "abbott": "With many thanks. Lenore Abbott",
+    "visitor": "Left at bed 7 for you. A. Greer",
+    "lindgren": "Thank you for thinking of me. A. Lindgren",
+    "ivy": "Thank you. Ivy",
+    "crane": "Thank you kindly. T. Crane"
+  },
+  "directory": [
+    ["left", "Consulting"],
+    ["left", "Laboratory"],
+    ["left", "X-ray, film room"],
+    ["left", "Children's ward"],
+    ["left", "Dispensary"],
+    ["right", "Ward, beds 1 to 10"],
+    ["right", "Night staff, switchboard"],
+    ["right", "Surgery"],
+    ["right", "Old theater, 1889"],
+    ["right", "Flowers and cards"]
+  ],
+  "phone": {
+    "0": ["phone_operator_1", "phone_operator_2", "phone_operator_3"],
+    "1": ["phone_pharmacy"],
+    "2": ["phone_ward"],
+    "3": ["phone_xray"],
+    "4": ["phone_lab"],
+    "5": ["phone_consulting"],
+    "6": ["phone_children"],
+    "7": ["phone_bed_seven"],
+    "8": ["phone_time"],
+    "9": ["phone_surgery"]
+  },
+  "phone_card": ["0  Operator", "1  Pharmacy", "2  Ward", "3  X-ray", "4  Laboratory", "5  Dr. Farrow", "6  Children", "7  Bed 7", "8  Time", "9  Surgery"]
+}

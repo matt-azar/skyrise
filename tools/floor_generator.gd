@@ -287,6 +287,9 @@ func _build_prop(kind: String, prop: Dictionary) -> Node3D:
 		_part(root, "Box%d" % number, box)
 	if prop.get("merge", false):
 		_merge(root, kind, prop.get("lods", false))
+	if prop.get("moves", false):
+		for mesh: Node in root.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	for model: Dictionary in prop.get("models", []):
 		_add_model(root, model)
 	number = 0
@@ -338,7 +341,8 @@ func _merge(root: Node3D, kind: String, lods := false) -> void:
 		# Shapes differ in what they store, so keep only what all of them have.
 		var arrays := part.mesh.surface_get_arrays(0)
 		for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2]:
-			arrays[extra] = null
+			if extra != Mesh.ARRAY_TEX_UV or not part.has_meta(&"pictured"): # A model is painted by its own.
+				arrays[extra] = null
 		if arrays[Mesh.ARRAY_INDEX] == null: # Or it would be dropped beside parts that have them.
 			arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(range((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()))
 		var plain := ArrayMesh.new()
@@ -943,7 +947,10 @@ func _part(root: Node3D, id: String, part: Dictionary) -> void:
 	var solid: bool = part.get("solid", true)
 	var first := root.get_child_count()
 	var shape: String = part.get("shape", "box")
-	if part.material == NOTHING:
+	if shape == "model":
+		_mesh(root, id, "model %s %s %s" % [part.scene, part.only, size], at, _model_mesh.bind(part, size))
+		root.get_child(-1).set_meta(&"pictured", true)
+	elif part.material == NOTHING:
 		pass
 	elif shape in ["lathe", "sphere", "tube", "prism"]:
 		_mesh(root, id, "%s %s %s %s" % [shape, size, part.get("points", []), part.material], at,
@@ -986,6 +993,29 @@ func _turned_mesh(shape: String, part: Dictionary, size: Vector3) -> Mesh:
 				mesh = Shapes.lathe(outline, material, int(part.get("sides", 24)))
 			else:
 				mesh = Shapes.prism(outline, size.z, material)
+	return _with_light_uvs(mesh)
+
+
+## One mesh of a downloaded model, as large as the part is wide. Its foot is on y = 0 in its file.
+func _model_mesh(part: Dictionary, size: Vector3) -> Mesh:
+	var scene := _instance(part.scene)
+	var found := scene.get_node_or_null(NodePath(String(part.only))) as MeshInstance3D
+	if found == null:
+		problems.append("%s: no part called %s" % [part.scene, part.only])
+		scene.free()
+		return BoxMesh.new()
+	var arrays := found.mesh.surface_get_arrays(0)
+	var points := arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array
+	var scale := size.y / found.mesh.get_aabb().end.y
+	for i: int in points.size():
+		points[i] = points[i] * scale + Vector3.DOWN * size.y / 2.0
+	arrays[Mesh.ARRAY_VERTEX] = points
+	for extra: int in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV2]:
+		arrays[extra] = null
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.surface_set_material(0, found.mesh.surface_get_material(0))
+	scene.free()
 	return _with_light_uvs(mesh)
 
 

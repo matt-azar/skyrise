@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e71454de2ffe5a17ae96665021e6e659 as c3e2abc9e9133e71feaa405a297fc52e
+
+[ext_resource type="Script" path="res://game/props/moon/surface_well.gd" id="ext_1"]
+
+[node name="MoonSurfaceWell" type="StaticBody3D" unique_id=1816577354]
+script = ExtResource("ext_1")

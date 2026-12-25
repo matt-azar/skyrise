@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6e90c648a399d829e010fad4c53851bd as 72ee0119d360fd331200996ff4bd6f85
+
+[ext_resource type="Script" path="res://game/props/jazz_club/bar/tip_jar.gd" id="ext_1"]
+
+[node name="JazzBarTipJar" type="StaticBody3D" unique_id=103360370]
+script = ExtResource("ext_1")

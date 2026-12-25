@@ -18,7 +18,6 @@ func _ready() -> void:
 	lathe([Vector2(0, 0), Vector2(0.0685, 0), Vector2(0.0685, 0.014), Vector2(0.06, 0.017), Vector2(0, 0.018)], Vector3.ZERO, "#1b4f8a r0.25 m0.3", _lid)
 	var name_on := words("GRAND CASPIEN", 0.0125, Vector3(0, 0.0195, 0), Color("e8cf8a"), "deco", _lid)
 	name_on.rotation.x = -PI / 2.0
-	_eggs = MeshInstance3D.new()
 	var mold := RestLarderMold.new()
 	for i: int in 150:
 		var a := i * 2.39996

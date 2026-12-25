@@ -1,0 +1,31 @@
+{
+  "about": "Miss Greer's incident book. `lines` were there already. `news` is what she writes when something is done elsewhere in the hospital: {name} is a patient, {what} a medicine.",
+  "lines": [
+    ["4:03", "A slipper found on the stairs. Taken to the front desk."],
+    ["4:06", "Radiator by bed 5 knocking. Boilers told."],
+    ["4:14", "Clockwork mouse found in the ward. Returned to Nurse Bell."],
+    ["4:20", "Mr. Dray woke from a dream. Settled with warm milk."],
+    ["4:31", "Cass asleep in the linen room. Woken."],
+    ["4:44", "Ten patients counted."]
+  ],
+  "news": {
+    "admitted": "One patient admitted.",
+    "discharged": "One patient discharged.",
+    "rx": "{what} prescribed.",
+    "filled": "{what} made up in the pharmacy.",
+    "given": "Medicine given to {name}.",
+    "developed": "X-ray film developed for {name}.",
+    "tested": "Laboratory test completed.",
+    "called": "{name} rang.",
+    "answered": "{name}'s call answered.",
+    "page": "Announcement made on the loudspeakers.",
+    "operated": "Operating room used.",
+    "switchboard": "Switchboard worked by a visitor.",
+    "served": "Tray sent to {name}.",
+    "slept": "Bunk in use.",
+    "cards_won": "Card game in the night room.",
+    "cards_lost": "Card game in the night room.",
+    "pendulum": "Clocks stopped briefly, then went on.",
+    "coffee": "Fresh coffee made."
+  }
+}

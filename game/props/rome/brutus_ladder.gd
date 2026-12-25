@@ -25,7 +25,7 @@ func _ready() -> void:
 	station_.began.connect(_start)
 	station_.finished.connect(func() -> void: set_process(false))
 	_voice = Voice.add_to(self, Vector3(0, 2.0, 0.3), -5.0)
-	_apple = RomeBrutusModels.add(self, "fruit_apple", Vector3(0.27, 2.66, 0.12))
+	_apple = RomeBrutusFruit.add(self, "apple", Vector3(0.27, 2.66, 0.12))
 	set_process(false)
 
 

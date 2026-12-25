@@ -7,9 +7,7 @@
       {"size": [0.11, 0.345, 0.11], "at": [0, -0.08, 0.13], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0.012, 0], [0.02, 0.18], [0.045, 0.3], [0.055, 0.34], [0.04, 0.345], [0, 0.33]], "sides": 10}
     ]},
     "rome_oil_lamp": {"merge": true, "lods": true, "script": "res://game/props/rome/rome_oil_lamp.gd", "boxes": [
-      {"size": [0.104, 0.044, 0.104], "at": [0, 0, 0], "material": "#a5613c r0.85", "solid": false, "shape": "lathe", "points": [[0, 0], [0.032, 0], [0.036, 0.008], [0.052, 0.022], [0.05, 0.036], [0.02, 0.044], [0, 0.04]], "sides": 16},
-      {"size": [0.01, 0.034, 0.188], "at": [0, 0, 0], "material": "#a5613c r0.85", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.024, 0.04], [0, 0.026, 0.08], [0, 0.034, 0.094]], "sides": 8},
-      {"size": [0.01, 0.05, 0.17], "at": [0, 0, 0], "material": "#a5613c r0.85", "radius": 0.005, "solid": false, "shape": "tube", "points": [[0, 0.03, -0.048], [0, 0.05, -0.075], [0, 0.028, -0.085], [0, 0.018, -0.05]], "sides": 8}
+      {"size": [0.1501, 0.0859, 0.1501], "at": [0, 0, 0], "material": "none", "turn": [0, -90, 0], "solid": false, "shape": "model", "scene": "res://art/models/rome_pots/rome_pots.gltf", "only": "lamp"}
     ]},
     "rome_lamp_stand": {"merge": true, "lods": true, "script": "res://game/props/rome/rome_lamp_stand.gd", "boxes": [
       {"size": [0.2984, 0.12, 0.163], "at": [0, 0, 0], "material": "#7a5a30 r0.42 m0.85", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.12, 0], [0.0878, 0.08, 0.0479], [0.1492, 0, 0.0815]], "sides": 8},
@@ -80,23 +78,25 @@
       {"size": [0.16, 0.36, 0.36], "at": [0.52, 0, 0], "material": "rome_marble_carved", "radius": 0.02}
     ]},
     "rome_stool": {"merge": true, "lods": true, "seats": [{"at": [0, 0.445, 0], "size": [0.42, 0.1, 0.3]}], "boxes": [
-      {"size": [0.42, 0.045, 0.3], "at": [0, 0.4, 0], "material": "#6b4a2f r0.75", "radius": 0.012},
-      {"size": [0.05, 0.42, 0.05], "at": [-0.16, 0, -0.1], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
-      {"size": [0.05, 0.42, 0.05], "at": [-0.16, 0, 0.1], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
-      {"size": [0.05, 0.42, 0.05], "at": [0.16, 0, -0.1], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
-      {"size": [0.05, 0.42, 0.05], "at": [0.16, 0, 0.1], "material": "#6b4a2f r0.75", "radius": 0.01, "solid": false},
-      {"size": [0.32, 0.03, 0.03], "at": [0, 0.14, 0], "material": "#6b4a2f r0.75", "solid": false}
+      {"size": [0.42, 0.045, 0.3], "at": [0, 0.4, 0], "material": "rome_timber_moving", "radius": 0.012},
+      {"size": [0.05, 0.42, 0.05], "at": [-0.16, 0, -0.1], "material": "rome_timber_moving", "radius": 0.01, "solid": false},
+      {"size": [0.05, 0.42, 0.05], "at": [-0.16, 0, 0.1], "material": "rome_timber_moving", "radius": 0.01, "solid": false},
+      {"size": [0.05, 0.42, 0.05], "at": [0.16, 0, -0.1], "material": "rome_timber_moving", "radius": 0.01, "solid": false},
+      {"size": [0.05, 0.42, 0.05], "at": [0.16, 0, 0.1], "material": "rome_timber_moving", "radius": 0.01, "solid": false},
+      {"size": [0.32, 0.03, 0.03], "at": [0, 0.14, 0], "material": "rome_timber_moving", "solid": false}
     ]},
     "rome_table": {"merge": true, "lods": true, "boxes": [
-      {"size": [1.5, 0.06, 0.75], "at": [0, 0.7, 0], "material": "#6b4a2f r0.75", "radius": 0.012},
-      {"size": [0.08, 0.7, 0.6], "at": [-0.6, 0, 0], "material": "#6b4a2f r0.75", "radius": 0.015},
-      {"size": [0.08, 0.7, 0.6], "at": [0.6, 0, 0], "material": "#6b4a2f r0.75", "radius": 0.015},
-      {"size": [1.2, 0.09, 0.04], "at": [0, 0.3, 0], "material": "#6b4a2f r0.75", "solid": false}
+      {"size": [1.5, 0.06, 0.75], "at": [0, 0.7, 0], "material": "rome_timber_moving", "radius": 0.012},
+      {"size": [0.08, 0.7, 0.6], "at": [-0.6, 0, 0], "material": "rome_timber_moving", "radius": 0.015},
+      {"size": [0.08, 0.7, 0.6], "at": [0.6, 0, 0], "material": "rome_timber_moving", "radius": 0.015},
+      {"size": [1.2, 0.09, 0.04], "at": [0, 0.3, 0], "material": "rome_timber_moving", "solid": false}
     ]},
     "rome_amphora": {"merge": true, "lods": true, "boxes": [
-      {"size": [0.38, 0.99, 0.38], "at": [0, 0, 0], "material": "#a5613c r0.85", "shape": "lathe", "points": [[0, 0], [0.04, 0.01], [0.05, 0.06], [0.16, 0.3], [0.19, 0.5], [0.165, 0.66], [0.07, 0.76], [0.05, 0.8], [0.05, 0.93], [0.075, 0.95], [0.075, 0.99], [0.045, 0.99], [0.045, 0.9], [0, 0.9]], "sides": 20},
-      {"size": [0.3, 0.93, 0.01], "at": [0, 0, 0], "material": "#a5613c r0.85", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.05, 0.93, 0], [-0.13, 0.93, 0], [-0.15, 0.82, 0], [-0.13, 0.68, 0]], "sides": 8},
-      {"size": [0.3, 0.93, 0.01], "at": [0, 0, 0], "material": "#a5613c r0.85", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.05, 0.93, 0], [0.13, 0.93, 0], [0.15, 0.82, 0], [0.13, 0.68, 0]], "sides": 8}
+      {"size": [0.3051, 0.9821, 0.3051], "at": [0, 0.03, 0], "material": "none", "shape": "model", "scene": "res://art/models/rome_pots/rome_pots.gltf", "only": "amphora"},
+      {"size": [0.21, 0.27, 0.2047], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.105, 0.27, 0], [0.0946, 0.27, 0.0456], [0.0655, 0.27, 0.0821], [0.0234, 0.27, 0.1024], [-0.0234, 0.27, 0.1024], [-0.0655, 0.27, 0.0821], [-0.0946, 0.27, 0.0456], [-0.105, 0.27, 0], [-0.0946, 0.27, -0.0456], [-0.0655, 0.27, -0.0821], [-0.0234, 0.27, -0.1024], [0.0234, 0.27, -0.1024], [0.0655, 0.27, -0.0821], [0.0946, 0.27, -0.0456], [0.105, 0.27, 0]], "sides": 5},
+      {"size": [0.2984, 0.27, 0.163], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.0921, 0.27, 0.0503], [0.1492, 0, 0.0815]], "sides": 5},
+      {"size": [0.2913, 0.27, 0.1753], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.09, 0.27, 0.0541], [-0.1457, 0, 0.0876]], "sides": 5},
+      {"size": [0.01, 0.27, 0.34], "at": [0, 0, 0], "material": "#34322f r0.6 m0.6", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.0013, 0.27, -0.105], [-0.0021, 0, -0.17]], "sides": 5}
     ]},
     "rome_brazier": {"merge": true, "lods": true, "script": "res://game/props/rome/rome_brazier.gd", "boxes": [
       {"size": [0.56, 0.2, 0.56], "at": [0, 0.6, 0], "material": "#34322f r0.6 m0.6", "solid": false, "shape": "lathe", "points": [[0, 0.02], [0.2, 0.05], [0.27, 0.14], [0.28, 0.2], [0.26, 0.2], [0.2, 0.1], [0, 0.08]], "sides": 20},

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ff83bd5bc5c53e67577074407b259698 as cf5972f14c9c8d79c9593e1771929fda
+
+[ext_resource type="Script" path="res://game/props/secret_lab/prints_clock.gd" id="ext_1"]
+
+[node name="LabPrintsClock" type="StaticBody3D" unique_id=840905871]
+script = ExtResource("ext_1")
