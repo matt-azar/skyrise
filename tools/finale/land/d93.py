@@ -91,6 +91,7 @@ def arcade(u, y, w):
     out = np.minimum(w - INNER, ARCADE - w)
     step = np.where(y > 2.17, np.maximum(0.80 - ring - 0.0, out - 0.05), 9)
     d = np.maximum(d, -hole)
+    d = np.maximum(d, -np.maximum(pair - 1.615, slab(y, 0.55, 2.12)))
     d = np.maximum(d, -np.maximum(np.maximum(ring - 0.735, 2.17 - y), out - 0.07))
     for at, r in ((0.765, 0.030), (0.69, 0.028)):
         roll = np.hypot(ring - at, out - (0.0 if at > 0.73 else 0.07)) - r
@@ -139,6 +140,7 @@ def portal(u, y, w):
     ring = np.where(y > 2.35, np.hypot(u, y - 2.35), np.abs(u))
     d = np.maximum(d, -np.maximum(ring - 1.36, -0.02 - y))
     d = np.maximum(d, -np.maximum(ring - 1.45, np.maximum(out - 0.12, 0.55 - y)))
+    d = np.maximum(d, -np.maximum(np.abs(u) - 1.66, slab(y, 0.0, 2.30))) # The columns stand free of the wall.
     for at, r, deep in ((1.52, 0.034, 0.0), (1.405, 0.036, 0.12)):
         d = np.minimum(d, np.maximum(np.hypot(ring - at, out - deep) - r, 2.35 - y))
     # Pearls all along the arch.
@@ -162,7 +164,7 @@ def roof(w):
     return 4.52 + (w - 20.95) * 0.26
 
 
-@piece("vault", ((-2.4, 2.6, 20.85), (2.4, 6.15, 26.5)), 0.031, 2300, 0, True)
+@piece("vault", ((-2.4, 2.15, 20.85), (2.4, 6.15, 26.5)), 0.029, 3000, 0, True)
 def vault(u, y, w):
     """Lapis from below, gold scales from above."""
     middle = (ARCADE + WALL) / 2
@@ -177,6 +179,9 @@ def vault(u, y, w):
     d = np.minimum(d, np.maximum(np.maximum(barrel - 0.0, -barrel - 0.10), np.maximum(edge - 0.11, SPRING - 0.3 - y)))
     groin = np.maximum(np.abs(barrel - cross) * 0.7 - 0.05, np.maximum(np.minimum(barrel, cross), -np.maximum(barrel, cross) - 0.07))
     d = np.minimum(d, np.maximum(groin, SPRING - y))
+    # What the ribs stand on.
+    for at in (ARCADE, WALL):
+        d = np.minimum(d, turned(np.hypot(edge, (w - at) * 2.0), y, [(2.22, 0.02), (2.27, 0.07), (2.32, 0.07), (2.36, 0.045), (2.5, 0.11), (2.7, 0.27), (2.8, 0.36), (2.81, 0.41), (2.87, 0.43), (2.93, 0.41)]))
     boss = np.sqrt(u ** 2 + (w - middle) ** 2 + ((y - 4.24) * 1.6) ** 2) - 0.21
     d = np.minimum(d, boss + 0.02 * np.cos(np.arctan2(u, w - middle) * 8))
     # The eaves, and rolls over the seams of the roof.
@@ -203,7 +208,7 @@ def bare_wall(y, w):
     return np.maximum(slab(w, WALL, OUTER), slab(y, -0.6, 5.2))
 
 
-@piece("niche", ((-2.4, -0.5, 25.1), (2.4, 5.4, 26.45)), 0.021, 4600, 120, True)
+@piece("niche", ((-2.4, -0.5, 24.96), (2.4, 5.4, 26.45)), 0.021, 4600, 120, True)
 def niche(u, y, w):
     """A place for one figure, under a shell."""
     d = bare_wall(y, w)
@@ -259,9 +264,9 @@ def cell(u, y, w):
     """A hermit's cell: a low door, a round vault, a ledge to sleep on and one small round window."""
     d = np.minimum(bare_wall(y, w), np.maximum(np.maximum(np.abs(u) - 2.0, slab(w, WALL + 0.2, 28.7)), slab(y, -0.6, 3.55)))
     d = np.minimum(d, np.maximum(np.maximum(np.hypot(u, (y - 3.5) * 1.6) - 2.0, slab(w, WALL + 0.2, 28.6)), 3.4 - y))
-    room = np.maximum(arch(u, y, 1.55, 1.75, 0.72), np.maximum(slab(w, OUTER - 0.25, 28.25), -y))
+    room = np.maximum(arch(u, y, 1.55, 1.75, 0.72), np.maximum(slab(w, OUTER - 0.25, 28.25), 0.03 - y))
     d = np.maximum(d, -(room + 0.02 * noise(np.stack([u, y, w], 1), 0.7, 5, 2)))
-    door = np.maximum(arch(u, y, 0.80, 1.55), np.maximum(slab(w, 25.0, 26.4), -0.01 - y))
+    door = np.maximum(arch(u, y, 0.80, 1.55), np.maximum(slab(w, 25.0, 26.4), 0.022 - y))
     d = shell(d, u, y, w)
     d = np.maximum(d, -door)
     ring = np.where(y > 1.55, np.hypot(u, y - 1.55), np.abs(u))
@@ -286,7 +291,7 @@ def beam(u, y, w):
     d = np.maximum(d, -np.maximum(np.abs(u) - 0.098, 0.098 - face))
     d = np.maximum(d, -np.maximum(np.abs(w) - 0.068, 0.128 - np.abs(u)))
     for x, z in ((0.128, 0.098),):
-        d = np.minimum(d, np.hypot(np.abs(u) - x, face - z) - 0.022 - 0.004 * np.cos(y * 2 * np.pi / 0.042 + np.where(u * w > 0, 0, np.pi)))
+        d = np.minimum(d, np.hypot(np.abs(u) - x, face - z) - 0.023)
     t = y * 2 * np.pi / 0.84
     vine = np.hypot(u - 0.052 * np.sin(t), (face - 0.098) * 1.1) * 0.93 - 0.0125
     d = np.minimum(d, vine)
@@ -314,7 +319,7 @@ def beam(u, y, w):
     return d
 
 
-@piece("rung", ((-0.86, -0.09, -0.09), (0.86, 0.09, 0.09)), 0.0065, 3000)
+@piece("rung", ((-0.86, -0.09, -0.09), (0.86, 0.09, 0.09)), 0.0065, 4200)
 def rung(u, y, w):
     """1.6 m, turned, twisted, and worn thin in the middle by hands."""
     x = np.abs(u)

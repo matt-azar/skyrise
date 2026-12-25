@@ -1,5 +1,17 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "d93_hall": {"script": "res://game/props/finale/paradiso/d93_hall.gd", "boxes": [
+    ]},
+    "d93_climb": {"script": "res://game/props/finale/paradiso/d93_climb.gd", "boxes": [
+    ]},
+    "d93_wheel": {"script": "res://game/props/finale/paradiso/d93_wheel.gd", "boxes": [
+    ]},
+    "d93_bell": {"script": "res://game/props/finale/paradiso/d93_bell.gd", "boxes": [
+    ]},
+    "d93_spring": {"script": "res://game/props/finale/paradiso/d93_spring.gd", "boxes": [
+    ]},
+    "d93_rule": {"script": "res://game/props/finale/paradiso/d93_rule.gd", "boxes": [
+    ]}
   }
 }

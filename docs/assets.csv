@@ -5906,3 +5906,23 @@ art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audi
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d93_*.glb,"The cloister, ladder and crown of Saturn, carved by tools/finale/land/d93.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_d93/,Twelve friezes drawn by tools/finale/d93_strips.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_drink.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_drink.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_fill.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_fill.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_grip.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_grip.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_0.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_0.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_1.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_1.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_2.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_2.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_3.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d93_rung_3.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d93_air.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d93_air.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d93_water.ogg,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d93_water.ogg.import,Made by tools/audio/finale_d93.py,Made for Skyrise,Skyrise,Own work

@@ -14,14 +14,14 @@ def on(degrees, out):
 
 
 def build():
-    ground = look(93, [], above=("#ffedcb", 0.62), below=("#e0b878", 0.40), air="#e8cf9c",
+    ground = look(93, [], above=("#ffedcb", 0.80), below=("#e6b878", 0.62), air="#e8cf9c",
                   key_a={"sun": True, "at": [-0.52, 0.62, -0.70], "color": "#ffe6b4", "energy": 1.1},
-                  fog={"color": "#eccd92", "density": 0.0040, "energy": 1.0, "sky": 0.0}, sky=HERE + "d93_sky.gdshader", exposure=1.0, glow=0.45)
+                  fog={"color": "#f0c67f", "density": 0.0030, "energy": 1.25, "sky": 0.0}, sky=HERE + "d93_sky.gdshader", exposure=1.0, glow=0.45)
     up = {"done": True}
     looks(93,
           ("start", (0, 24.3), 0, 7), ("hall", (1.6, 18.6), 4, 16), ("foot", (0.9, 3.4), 14, 20), ("gaze", (0.5, 5.2), 4, 62), ("floor", (-6.5, 12.0), -40, -28), ("walk", on(52, 23.6), 142, 3),
           ("niche", on(-30, 22.9), 151, 2), ("spring", (24.6, 1.2), -72, -10), ("rule", (-24.6, -1.0), 72, -6), ("bell", (1.6, -17.5), 12, 10), ("canto", (-0.4, 21.3), 38, -8), ("wheel", (2.2, 7.6), -28, 0),
-          ("rungs", (0.0, 0.70), 0, 14, 5.0), ("high", (0.3, 0.9), 0, -48, 34.0), ("rings", (0.0, 0.7), 12, -14, 62.0), ("down", (0.6, 0.8), 30, -62, 88.0), ("light", (0.0, 0.9), 0, 58, 120.0), ("eye", (0.0, 1.5), 0, 60, 205.0),
+          ("rungs", (0.0, 0.70), 0, 14, 5.0), ("hands", (0.0, 0.64), 0, 6, 6.6, {"as_player": True}), ("hands_down", (0.0, 0.64), 0, -40, 14.0, {"as_player": True}), ("high", (0.3, 0.9), 0, -48, 34.0), ("rings", (0.0, 0.7), 12, -14, 62.0), ("down", (0.6, 0.8), 30, -62, 88.0), ("light", (0.0, 0.9), 0, 58, 120.0), ("eye", (0.0, 1.5), 0, 60, 205.0),
           ("top", (0.0, -5.2), 0, 3, TOP + 1.67, up), ("crown", (9.6, 7.6), 52, -3, TOP + 1.67, up), ("back", (0.0, -5.4), 180, -52, TOP + 1.67, up), ("saint", (-1.5, -8.2), -52, -8, TOP + 1.67, up))
     things = {"d93_hall": "hall", "d93_climb": "climb", "d93_wheel": "wheel", "d93_bell": "bell", "d93_spring": "spring", "d93_rule": "rule"}
     level(93, 260, [], [], [ground, P("hall", "d93_hall", 0, 0), gate(93, -1, (0, 25.25), 180), gate(93, 1, (0, -12.4), 0, TOP),

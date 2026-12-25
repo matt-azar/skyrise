@@ -1,14 +1,296 @@
 [
 	{
+		"name": "paradiso_7_start",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0,
+			1.67,
+			24.3
+		],
+		"yaw": 0,
+		"pitch": 7
+	},
+	{
 		"name": "paradiso_7_hall",
 		"level": 93,
 		"finale": true,
 		"at": [
-			-14,
+			1.6,
 			1.67,
-			9
+			18.6
 		],
-		"yaw": -45,
-		"pitch": -4
+		"yaw": 4,
+		"pitch": 16
+	},
+	{
+		"name": "paradiso_7_foot",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.9,
+			1.67,
+			3.4
+		],
+		"yaw": 14,
+		"pitch": 20
+	},
+	{
+		"name": "paradiso_7_gaze",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.5,
+			1.67,
+			5.2
+		],
+		"yaw": 4,
+		"pitch": 62
+	},
+	{
+		"name": "paradiso_7_floor",
+		"level": 93,
+		"finale": true,
+		"at": [
+			-6.5,
+			1.67,
+			12.0
+		],
+		"yaw": -40,
+		"pitch": -28
+	},
+	{
+		"name": "paradiso_7_walk",
+		"level": 93,
+		"finale": true,
+		"at": [
+			18.597,
+			1.67,
+			14.53
+		],
+		"yaw": 142,
+		"pitch": 3
+	},
+	{
+		"name": "paradiso_7_niche",
+		"level": 93,
+		"finale": true,
+		"at": [
+			-11.45,
+			1.67,
+			19.832
+		],
+		"yaw": 151,
+		"pitch": 2
+	},
+	{
+		"name": "paradiso_7_spring",
+		"level": 93,
+		"finale": true,
+		"at": [
+			24.6,
+			1.67,
+			1.2
+		],
+		"yaw": -72,
+		"pitch": -10
+	},
+	{
+		"name": "paradiso_7_rule",
+		"level": 93,
+		"finale": true,
+		"at": [
+			-24.6,
+			1.67,
+			-1.0
+		],
+		"yaw": 72,
+		"pitch": -6
+	},
+	{
+		"name": "paradiso_7_bell",
+		"level": 93,
+		"finale": true,
+		"at": [
+			1.6,
+			1.67,
+			-17.5
+		],
+		"yaw": 12,
+		"pitch": 10
+	},
+	{
+		"name": "paradiso_7_canto",
+		"level": 93,
+		"finale": true,
+		"at": [
+			-0.4,
+			1.67,
+			21.3
+		],
+		"yaw": 38,
+		"pitch": -8
+	},
+	{
+		"name": "paradiso_7_wheel",
+		"level": 93,
+		"finale": true,
+		"at": [
+			2.2,
+			1.67,
+			7.6
+		],
+		"yaw": -28,
+		"pitch": 0
+	},
+	{
+		"name": "paradiso_7_rungs",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.0,
+			5.0,
+			0.7
+		],
+		"yaw": 0,
+		"pitch": 14
+	},
+	{
+		"name": "paradiso_7_hands",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.0,
+			6.6,
+			0.64
+		],
+		"yaw": 0,
+		"pitch": 6,
+		"as_player": true
+	},
+	{
+		"name": "paradiso_7_hands_down",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.0,
+			14.0,
+			0.64
+		],
+		"yaw": 0,
+		"pitch": -40,
+		"as_player": true
+	},
+	{
+		"name": "paradiso_7_high",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.3,
+			34.0,
+			0.9
+		],
+		"yaw": 0,
+		"pitch": -48
+	},
+	{
+		"name": "paradiso_7_rings",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.0,
+			62.0,
+			0.7
+		],
+		"yaw": 12,
+		"pitch": -14
+	},
+	{
+		"name": "paradiso_7_down",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.6,
+			88.0,
+			0.8
+		],
+		"yaw": 30,
+		"pitch": -62
+	},
+	{
+		"name": "paradiso_7_light",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.0,
+			120.0,
+			0.9
+		],
+		"yaw": 0,
+		"pitch": 58
+	},
+	{
+		"name": "paradiso_7_eye",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.0,
+			205.0,
+			1.5
+		],
+		"yaw": 0,
+		"pitch": 60
+	},
+	{
+		"name": "paradiso_7_top",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.0,
+			231.67,
+			-5.2
+		],
+		"yaw": 0,
+		"pitch": 3,
+		"done": true
+	},
+	{
+		"name": "paradiso_7_crown",
+		"level": 93,
+		"finale": true,
+		"at": [
+			9.6,
+			231.67,
+			7.6
+		],
+		"yaw": 52,
+		"pitch": -3,
+		"done": true
+	},
+	{
+		"name": "paradiso_7_back",
+		"level": 93,
+		"finale": true,
+		"at": [
+			0.0,
+			231.67,
+			-5.4
+		],
+		"yaw": 180,
+		"pitch": -52,
+		"done": true
+	},
+	{
+		"name": "paradiso_7_saint",
+		"level": 93,
+		"finale": true,
+		"at": [
+			-1.5,
+			231.67,
+			-8.2
+		],
+		"yaw": -52,
+		"pitch": -8,
+		"done": true
 	}
 ]
