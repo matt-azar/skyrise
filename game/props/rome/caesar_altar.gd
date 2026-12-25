@@ -18,9 +18,10 @@ var _busy := false
 func _ready() -> void:
 	_flame = RomeFlame.add(self, Vector3(0, 1.13, 0), 0.2)
 	_light = lamp(Vector3(0, 1.4, 0.1), Color("ffae62"), 0.8, 4.5)
-	_jug = pivot(Vector3(-0.27, 1.06, 0.13))
-	lathe([Vector2(0, 0), Vector2(0.035, 0), Vector2(0.055, 0.05), Vector2(0.05, 0.1), Vector2(0.02, 0.14), Vector2(0.02, 0.17), Vector2(0.034, 0.19), Vector2(0.026, 0.19), Vector2(0, 0.15)] as Array[Vector2], Vector3.ZERO, "#7a5a30 r0.42 m0.85", _jug)
-	tube([Vector3(-0.03, 0.17, 0), Vector3(-0.075, 0.16, 0), Vector3(-0.075, 0.09, 0), Vector3(-0.05, 0.06, 0)] as Array[Vector3], 0.005, "#7a5a30 r0.42 m0.85", _jug)
+	_jug = pivot(Vector3(-0.27, 1.0, 0.13))
+	var jug := part(RomeFinds.mesh("jug_bronze"), Vector3.ZERO, _jug)
+	jug.scale = Vector3.ONE * 0.65
+	jug.rotation.y = deg_to_rad(135) # Its handle away from the fire
 	_stream = cylinder(0.006, 0.2, Vector3(0, 1.25, 0.02), "#4a0c14 r0.1")
 	_stream.visible = false
 	var card := QuadMesh.new()
@@ -30,7 +31,7 @@ func _ready() -> void:
 	card.material = _smoke
 	var smoke := part(card, Vector3(0, 1.16, 0))
 	smoke.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	handle("Pour wine for the gods", Vector3(0.2, 0.26, 0.2), Vector3(-0.27, 1.16, 0.13), func(_player: Player) -> void: _pour())
+	handle("Pour wine for the gods", Vector3(0.2, 0.26, 0.2), Vector3(-0.27, 1.12, 0.13), func(_player: Player) -> void: _pour())
 	handle("Put incense on the coals", Vector3(0.18, 0.14, 0.18), Vector3(0.27, 1.12, 0.13), func(_player: Player) -> void: _burn())
 	remember()
 	set_process(false)

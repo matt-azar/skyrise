@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 8515dac045639058536e5c8b2fd01cff as 91ee5afa159835768c769ed55980bd1d
+; built from 63eef71de0016f53a0d5386449386ea3 as e1619b264cb5d33c46cb893e9284a7b2
 
-[ext_resource type="Script" path="res://game/props/rome/field_box.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_a66e77ef92"]
-resource_name = "#6b4a2f r0.75"
-albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
-roughness = 0.75
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/field_box.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_3d91dbb960"]
 resource_name = "#34322f r0.6 m0.6"
@@ -37,8 +33,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA"),
-"material": SubResource("paint_a66e77ef92"),
-"name": "#6b4a2f r0.75",
+"material": ExtResource("ext_1"),
+"name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 120,
@@ -97,7 +93,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [node name="RomeFieldBox" type="StaticBody3D" unique_id=1313042580]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

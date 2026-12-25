@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 602b6daa08def7f783ce2401e31f7c04 as 0f0315f04128290ca238a7948d256adc
+; built from 03d4ae1a090ce23c38031de33c0c77c0 as c389cb3b49dda8f1413c045fb787a3a3
 
 [ext_resource type="Material" path="res://art/materials/rome_cream.tres" id="ext_1"]
 
@@ -15,7 +15,7 @@ roughness = 0.85
 
 [sub_resource type="ArrayMesh" id="box_1"]
 _surfaces = [{
-"aabb": AABB(-1.35, 0, 0, 2.7, 3.75, 0.03),
+"aabb": AABB(-1.3485, 0, -0.0045, 2.7, 3.75, 0.03),
 "attribute_data": PackedByteArray("ep8iP7COdj96nyI/0ub9PopLhjuwjnY/ikuGO9Lm/T56nyI/ikuGO3qfIj+9T/E+ikuGO4pLhjuKS4Y7vU/xPjIEKz+KS4Y7BOsoP4pLhjsyBCs/ep8iPwTrKD96nyI/vU8xPzIEKz/raDM/MgQrP71PMT/8FBc962gzP/wUFz2wjnY/afN+P7COdj8iWAc/gnV0P2nzfj+CdXQ/IlgHPz/FZT9p834/P8VlPyJYBz8RrGM/afN+PxGsYz8iWAc/"),
 "format": 34359742503,
 "index_count": 36,
@@ -25,7 +25,7 @@ _surfaces = [{
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("zcysvwAAcECPwvU8zcysPwAAcECPwvU8zcysvwAAAACPwvU8zcysPwAAAACPwvU8zcysPwAAcEAAAAAAzcysvwAAcEAAAAAAzcysPwAAAAAAAAAAzcysvwAAAAAAAAAAzcysPwAAcECPwvU8zcysPwAAcEAAAAAAzcysPwAAAACPwvU8zcysPwAAAAAAAAAAzcysvwAAcEAAAAAAzcysvwAAcECPwvU8zcysvwAAAAAAAAAAzcysvwAAAACPwvU8zcysPwAAcECPwvU8zcysvwAAcECPwvU8zcysPwAAcEAAAAAAzcysvwAAcEAAAAAAzcysvwAAAACPwvU8zcysPwAAAACPwvU8zcysvwAAAAAAAAAAzcysPwAAAAAAAAAA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+"vertex_data": PackedByteArray("ppusvwAAcEBg5dA89P2sPwAAcEBg5dA8ppusvwAAAABg5dA89P2sPwAAAABg5dA89P2sPwAAcEC8dJO7ppusvwAAcEC8dJO79P2sPwAAAAC8dJO7ppusvwAAAAC8dJO79P2sPwAAcEBg5dA89P2sPwAAcEC8dJO79P2sPwAAAABg5dA89P2sPwAAAAC8dJO7ppusvwAAcEC8dJO7ppusvwAAcEBg5dA8ppusvwAAAAC8dJO7ppusvwAAAABg5dA89P2sPwAAcEBg5dA8ppusvwAAcEBg5dA89P2sPwAAcEC8dJO7ppusvwAAcEC8dJO7ppusvwAAAABg5dA89P2sPwAAAABg5dA8ppusvwAAAAC8dJO79P2sPwAAAAC8dJO7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }, {
 "aabb": AABB(-1.35, 2.9802322e-08, 0, 2.7, 0.79999995, 0.036),
 "attribute_data": PackedByteArray("hmBdP7COdj+GYF0/0ub9Pna0OT+wjnY/drQ5P9Lm/T6GYF0/ikuGO4ZgXT+9T/E+drQ5P4pLhjt2tDk/vU/xPvgpbj9MhiA/yRBsP0yGID/4KW4/XDJEP8kQbD9cMkQ/pM07PzvafD+kzTs/afN+P5MhGD872nw/kyEYP2nzfj+9T/E+afN+P4pLhjtp834/vU/xPjvafD+KS4Y7O9p8P2nzfj+wjnY/afN+P9Lm/T472nw/sI52PzvafD/S5v0+"),

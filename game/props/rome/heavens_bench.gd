@@ -19,7 +19,7 @@ func _ready() -> void:
 	rounded(Vector3(0.24, 0.06, 0.062), 0.008, Vector3(0, 0.032, 0), "#8a5a34 r0.5", _plane)
 	var iron := box(Vector3(0.008, 0.13, 0.042), Vector3(0.02, 0.08, 0), "#6d6f6c r0.5 m0.7", _plane)
 	iron.rotation.z = 0.6
-	rounded(Vector3(0.03, 0.09, 0.03), 0.01, Vector3(-0.085, 0.09, 0), "#6b4a2f r0.75", _plane).rotation.z = 0.35
+	rounded(Vector3(0.03, 0.09, 0.03), 0.01, Vector3(-0.085, 0.09, 0), "rome_timber_moving", _plane).rotation.z = 0.35
 	RomeHeavensKit.merge(_plane)
 	for i: int in STROKES: # Curls of shaving, over the bench and the floor.
 		var curl: Array[Vector3] = []

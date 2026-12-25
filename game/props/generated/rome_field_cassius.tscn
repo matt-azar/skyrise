@@ -1,9 +1,10 @@
 [gd_scene format=4]
-; built from aba53368f101d5881d5e4f811436065c as b966139396be88defabfa2033c50d97d
+; built from 8b9c73013a6dee6fcdf1dc17346276dd as ae7037515b2ee5767e4d9322bcdb7b73
 
 [ext_resource type="Material" path="res://art/materials/rome_canvas.tres" id="ext_1"]
-[ext_resource type="PackedScene" path="res://art/models/rock_moss_set_01/rock_moss_set_01.gltf" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/rome/field_cassius.gd" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/rock_moss_set_01/rock_moss_set_01.gltf" id="ext_3"]
+[ext_resource type="Script" path="res://game/props/rome/field_cassius.gd" id="ext_4"]
 
 [sub_resource type="StandardMaterial3D" id="paint_2be4a9fda8"]
 resource_name = "#7a5a30 r0.42 m0.85"
@@ -19,11 +20,6 @@ roughness = 0.9
 [sub_resource type="StandardMaterial3D" id="paint_bcc7dbcb03"]
 resource_name = "#cfc4a4 r1"
 albedo_color = Color(0.8117647, 0.76862746, 0.6431373, 1)
-
-[sub_resource type="StandardMaterial3D" id="paint_a66e77ef92"]
-resource_name = "#6b4a2f r0.75"
-albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
-roughness = 0.75
 
 [sub_resource type="StandardMaterial3D" id="paint_7cb66eb310"]
 resource_name = "#75736c r0.42 m0.75"
@@ -97,8 +93,8 @@ _surfaces = [{
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcABQAIAAkABQAJAAYACgALAAwACgAMAA0ACwAOAA8ACwAPAAwAEAAAAAMAEAADABEAEgATABQAEgAVABMAEgAWABUAEgAXABYAEgAYABcAEgAUABgAGQAaABsAGQAbABwAGQAcAB0AGQAdAB4AGQAeAB8AGQAfABoA"),
 "lods": [0.07968778, PackedByteArray("AAABAAIAAAACAAMABAAIAAcACAAJAAcACgAOAA0ADgAPAA0AEAAAAAMAEAADABEAEwAYABYAEwAUABgAGgAbAB0AGgAdAB8A"), 0.119531676, PackedByteArray("AQACABEABAAIAAcACAAJAAcACgAOAA0ADgAPAA0AEAABABEAEwAYABYAHwAbAB0A")],
-"material": SubResource("paint_a66e77ef92"),
-"name": "#6b4a2f r0.75",
+"material": ExtResource("ext_2"),
+"name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 32,
@@ -136,7 +132,7 @@ blend_shape_mode = 0
 size = Vector3(0.85, 0.4, 0.6)
 
 [node name="RomeFieldCassius" type="StaticBody3D" unique_id=1495925190]
-script = ExtResource("ext_3")
+script = ExtResource("ext_4")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
@@ -145,7 +141,7 @@ mesh = SubResource("box_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 shape = SubResource("box_2")
 
-[node name="RockMossSet012" parent="." unique_id=842579698 instance=ExtResource("ext_2")]
+[node name="RockMossSet012" parent="." unique_id=842579698 instance=ExtResource("ext_3")]
 transform = Transform3D(0.16046783, 0, 0.59887403, 0, 0.62, 0, -0.59887403, 0, 0.16046783, 0.7899, 0, 2.1373)
 
 [node name="rock_moss_set_01_rock01" parent="RockMossSet012" index="0" unique_id=1735526126]

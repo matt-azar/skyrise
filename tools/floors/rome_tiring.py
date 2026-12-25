@@ -6,7 +6,7 @@ table and the properties. What moves is in game/props/rome/tiring_*.gd.
 """
 from rome_kit import *
 
-OAK, DARK, PALE = "#5f3f26 r0.7", "#38241a r0.75", "#9c7a50 r0.8"
+OAK, DARK, PALE = DARKWOOD, "#38241a r0.75", "#9c7a50 r0.8"
 RED, BLUE, GREEN = "#7c1f1b r0.65", "#2b4652 r0.7", "#38503a r0.8"
 GILT = "#c2933a r0.4 m0.75"
 LINEN, PAPER, WOOL = "#d8cbb0 r0.95", "#e4d8b8 r0.9", "#6d5f4e r0.95"
@@ -58,12 +58,19 @@ def crate(w, h, d, x=0, y=0, z=0, mat=PALE):
 
 
 def basket(r, h, x=0, y=0, z=0, fill=None):
-    parts = [lathe([[0, 0], [r * 0.75, 0], [r * 0.95, h * 0.5], [r, h * 0.94], [r * 1.06, h * 0.97], [r, h], [r * 0.92, h * 0.94], [r * 0.85, h * 0.6], [0, h * 0.55]], x, y, z, STRAW, sides=18, solid=True)]
-    parts += [lathe([[r * (0.8 + 0.18 * f), 0], [r * (0.84 + 0.18 * f), 0.012], [r * (0.8 + 0.18 * f), 0.024]], x, y + h * f, z, "#8f7440 r0.95", sides=18) for f in (0.2, 0.45, 0.7)]
+    """A basket about `r` from its middle to its rim. `fill` is the colors of the cloth in it, or "beets"."""
+    scale = r * 2.3 / 0.44
+    h, parts = 0.136 * scale, [find("basket", x, y, z, 0, scale, solid=True)]
+    if fill == "beets":
+        return parts + beets(7, x, y + 0.02, z, 0.36 * scale, 0.27 * scale)
     for i, mat in enumerate(fill or []):
-        a = i * 2.4
-        parts.append(sph(r * 1.2, h * 0.4, r * 1.1, x + r * 0.32 * math.cos(a), y + h * (0.68 + 0.07 * i), z + r * 0.32 * math.sin(a), mat, sides=12))
+        parts.append(b(r * 1.35, h * 0.5, r * 1.05, x + r * 0.16 * math.cos(i * 2.4), y + h * (0.35 + 0.3 * i), z + r * 0.1 * math.sin(i * 2.4), mat, r=h * 0.2, turn=[4 * math.sin(i * 2), 24 * i - 14, 5 * math.cos(i * 3)]))
     return parts
+
+
+def beets(count, x, y, z, w, d):
+    """Pomegranates pass for beets."""
+    return heap(["pomegranate"], count, x, y, z, w, d, 6, 0.85)
 
 
 # --- The building
@@ -190,8 +197,8 @@ def workbench():
     # Half a company: heads, arms and legs, with no faces to put on them.
     parts += [sph(0.055, 0.075, 0.06, -0.34 + 0.085 * i, 0.87, 0.1 + 0.03 * (i % 2), "#c99a68 r0.6", sides=12) for i in range(5)]
     parts += [b(0.016, 0.11, 0.016, 0.16 + 0.035 * i, 0.82, 0.12, "#c99a68 r0.6", shape="cylinder", turn=[90, 12 * math.sin(i * 2), 0]) for i in range(7)]
-    parts += [lathe([[0, 0], [0.03, 0], [0.034, 0.03], [0.03, 0.045], [0, 0.03]], 0.5 + 0.075 * (i % 3), 0.87, -0.12 + 0.09 * (i // 3), CLAY, sides=12) for i in range(6)] + [cyl(0.05, 0.004, 0.5 + 0.075 * (i % 3), 0.902, -0.12 + 0.09 * (i // 3), ["#8c1f22", "#e8dcc4", "#27407a", "#d6a13a", "#2a1c16", "#3f8a5c"][i] + " r0.4") for i in range(6)]
-    parts += [tube([[0, 0, 0], [0.02, 0.16, -0.03]], 0.004, OAK, 0.7, 0.88, -0.2 + 0.02 * i, sides=5) for i in range(3)] + [lathe([[0, 0], [0.035, 0], [0.03, 0.09], [0.026, 0.09], [0, 0.02]], 0.7, 0.87, -0.18, CLAY, sides=12)]
+    parts += [find("bowl_clay", 0.5 + 0.075 * (i % 3), 0.87, -0.12 + 0.09 * (i // 3), 60 * i, 0.42) for i in range(6)] + [cyl(0.058, 0.004, 0.5 + 0.075 * (i % 3), 0.884, -0.12 + 0.09 * (i // 3), ["#8c1f22", "#e8dcc4", "#27407a", "#d6a13a", "#2a1c16", "#3f8a5c"][i] + " r0.4") for i in range(6)]
+    parts += [tube([[0, 0, 0], [0.02, 0.16, -0.03]], 0.004, OAK, 0.7, 0.88, -0.2 + 0.02 * i, sides=5) for i in range(3)] + [find("mug", 0.7, 0.87, -0.19, 0, 0.55)]
     parts += [b(0.03, 0.22, 0.012, -0.5 + 0.12 * i, 1.08, -0.275, IRON if i % 2 else OAK) for i in range(5)] + [b(0.05, 0.09, 0.03, -0.5 + 0.12 * i, 1.24, -0.27, OAK) for i in range(5)]
     parts += [sph(0.05, 0.012, 0.03, 0.5 * math.sin(i * 2.4), 0.24, 0.2 * math.cos(i * 1.7), PALE, sides=6) for i in range(10)] + basket(0.17, 0.26, 0.45, 0.24, 0.0, [LINEN, RED, BLUE])
     return prop(parts, merge=True)
@@ -304,11 +311,11 @@ def chest():
 
 def players_table():
     parts = [s(2.7, 0.06, 1.0, 0, 0.72, 0, OAK, r=0.012), *[turned(sx * 1.15, z, 0.72, 0.06, OAK, solid=True) for sx in (-1, 1) for z in (-0.36, 0.36)], *[b(2.3, 0.07, 0.06, 0, 0.1, z, OAK) for z in (-0.36, 0.36)], *[b(0.06, 0.07, 0.7, sx * 1.15, 0.1, 0, OAK) for sx in (-1, 1)], b(2.4, 0.1, 0.8, 0, 0.62, 0, DARK), hit(2.3, 0.7, 0.72, 0, 0, 0)]
-    # A runner, bread and cheese, cups, cards, a heap of parts.
+    # A runner, bread and apples, cups, cards, a heap of parts.
     parts += [b(0.5, 0.006, 1.02, 0.1, 0.778, 0, "#5a1c19 r0.95")]
-    parts += [lathe([[0, 0], [0.1, 0], [0.13, 0.016], [0.12, 0.018], [0, 0.008]], -0.85, 0.78, -0.18, "#7f7c74 r0.4 m0.7"), sph(0.2, 0.1, 0.13, -0.87, 0.785, -0.18, "#a9743a r0.9", sides=12), lathe([[0, 0], [0.13, 0], [0.13, 0.07], [0, 0.07]], 1.02, 0.78, -0.24, "#d9b45a r0.7", sides=20), b(0.2, 0.004, 0.03, 0.84, 0.782, -0.16, IRON, turn=[0, 30, 0])]
-    parts += rolls(0.72, 0.78, 0.28, 7, 2, wide=0.3) + [lathe([[0, 0], [0.035, 0], [0.04, 0.02], [0.034, 0.09], [0.03, 0.09], [0, 0.03]], x, 0.78, z, mat, sides=14) for x, z, mat in ((-1.12, 0.22, CLAY), (-0.6, 0.36, "#7f7c74 r0.4 m0.7"), (1.15, 0.16, CLAY))]
-    parts += [lathe([[0, 0], [0.07, 0], [0.09, 0.08], [0.085, 0.16], [0.045, 0.22], [0.055, 0.27], [0.045, 0.27], [0, 0.2]], 1.2, 0.78, -0.02, CLAY, sides=18), tube([[0.05, 0.23, 0], [0.12, 0.22, 0], [0.12, 0.1, 0], [0.085, 0.07, 0]], 0.012, CLAY, 1.2, 0.78, -0.02)]
+    parts += [b(0.32, 0.018, 0.22, -0.85, 0.78, -0.18, PALE, r=0.006, turn=[0, 8, 0]), find("loaf_brown", -0.86, 0.798, -0.18, 12), find("bowl_wood", 1.0, 0.78, -0.28, 0, 0.85), *heap(["apple_red", "apple_gold"], 5, 1.0, 0.805, -0.28, 0.17, 0.17, 2), b(0.2, 0.004, 0.03, 0.74, 0.782, -0.2, IRON, turn=[0, 30, 0])]
+    parts += rolls(0.72, 0.78, 0.28, 7, 2, wide=0.3) + [find("mug", x, 0.78, z, yaw, 0.6) for x, z, yaw in ((-1.12, 0.22, 30), (-0.6, 0.36, 160), (1.12, 0.22, 250))]
+    parts += [find("jug_clay", 1.2, 0.78, 0.02, 180, 0.95)]
     parts += [b(0.056, 0.0012, 0.085, -0.4 + 0.07 * i, 0.7825 + 0.0008 * i, -0.32 + 0.02 * math.sin(i * 2), PAPER, turn=[0, 23 * i, 0]) for i in range(6)]
     return prop(parts, merge=True)
 
@@ -338,10 +345,10 @@ def dressing():
 def cupboard():
     parts = [s(1.3, 0.85, 0.45, 0, 0, 0, OAK), b(1.36, 0.05, 0.5, 0, 0.85, 0, DARK), b(1.3, 1.1, 0.03, 0, 0.9, -0.2, OAK), *[b(0.05, 1.1, 0.3, sx * 0.63, 0.9, -0.07, OAK) for sx in (-1, 1)], *[b(1.24, 0.03, 0.27, 0, y, -0.06, OAK) for y in (1.25, 1.6)], b(1.4, 0.08, 0.38, 0, 2.0, -0.04, DARK), hit(1.3, 2.0, 0.3, 0, 0, -0.06)]
     parts += [b(0.58, 0.66, 0.014, sx * 0.31, 0.1, 0.228, DARK) for sx in (-1, 1)] + [b(0.46, 0.54, 0.014, sx * 0.31, 0.16, 0.232, OAK) for sx in (-1, 1)] + [sph(0.03, 0.03, 0.03, sx * 0.06, 0.45, 0.24, GILT, sides=8) for sx in (-1, 1)]
-    parts += [lathe([[0, 0], [0.09, 0], [0.13, 0.014], [0.12, 0.016], [0, 0.006]], -0.42 + 0.28 * i, 1.29, -0.13, "#7f7c74 r0.4 m0.7", sides=18, turn=[74, 0, 0]) for i in range(4)]
-    parts += [lathe([[0, 0], [0.035, 0], [0.042, 0.03], [0.036, 0.1], [0.03, 0.1], [0, 0.03]], -0.5 + 0.125 * i, 1.63, -0.04 + 0.03 * (i % 2), [CLAY, "#7f7c74 r0.4 m0.7", GREEN][i % 3], sides=12) for i in range(9)]
-    parts += [lathe([[0, 0], [0.08, 0], [0.12, 0.12], [0.1, 0.24], [0.05, 0.3], [0.06, 0.34], [0, 0.34]], -0.42, 0.9, 0.0, CLAY, sides=18), lathe([[0, 0], [0.09, 0], [0.16, 0.08], [0.15, 0.08], [0, 0.02]], 0.05, 0.9, 0.02, CLAY, sides=20), *[sph(0.075, 0.07, 0.075, 0.05 + 0.07 * math.cos(i * 2.1), 0.95 + 0.02 * (i % 2), 0.02 + 0.06 * math.sin(i * 2.1), "#9a3a24 r0.5", sides=10) for i in range(5)]]
-    parts += basket(0.17, 0.2, 0.42, 0.9, 0.02, ["#6b1230 r0.6", "#7c1638 r0.6", "#6b1230 r0.6"])
+    parts += [find("bowl_clay", -0.42 + 0.28 * i, 1.35, -0.12, 0, 1.3, (76, 0)) for i in range(4)]
+    parts += [find("mug", -0.48 + 0.16 * i, 1.63, -0.05 + 0.03 * (i % 2), 200 + 47 * i, 0.6) for i in range(7)]
+    parts += [find("jug_clay", -0.42, 0.9, 0.0, 30, 1.1), find("bowl_clay", 0.0, 0.9, 0.02, 0, 1.6), *heap(["apple_red", "apple_gold"], 5, 0.0, 0.925, 0.02, 0.17, 0.17, 6)]
+    parts += basket(0.17, 0.2, 0.4, 0.9, 0.02, "beets")
     return prop(parts, merge=True)
 
 
@@ -353,7 +360,7 @@ def shelves():
     # Under them: a drum, helmets, urns for the soothsayer's trade, a ship's beak.
     parts += [cyl(0.44, 0.3, -1.15, 0.26, 0.0, "#7a2f2a r0.6"), cyl(0.46, 0.03, -1.15, 0.27, 0, PALE), cyl(0.46, 0.03, -1.15, 0.54, 0, PALE), cyl(0.43, 0.004, -1.15, 0.57, 0, LINEN)]
     parts += [lathe([[0.13, 0], [0.15, 0.0], [0.135, 0.1], [0.08, 0.17], [0, 0.19]], -0.62 + 0.36 * i, 0.26, 0.02, ["#a8873c r0.4 m0.8", "#8d929a r0.4 m0.8"][i % 2], sides=18) for i in range(3)] + [prism([[-0.12, 0.0], [-0.02, 0.14], [0.12, 0.18], [0.12, 0.26], [-0.04, 0.24], [-0.17, 0.06]], 0.03, -0.62 + 0.36 * i, 0.34, 0.02, "#8c1f22 r0.9", turn=[0, 90, 0]) for i in range(3)]
-    parts += [lathe([[0, 0], [0.07, 0], [0.13, 0.14], [0.14, 0.25], [0.07, 0.36], [0.09, 0.41], [0, 0.41]], 0.62 + 0.34 * i, 0.26, 0, [CLAY, "#b9ae98 r0.8"][i % 2], sides=18) for i in range(3)]
+    parts += [find("amphora_painted", 0.62, 0.26, 0, 20, 0.95), find("jar_eared", 0.98, 0.26, 0, 60, 1.05), find("amphora_painted", 1.32, 0.26, 0, 200, 0.85)]
     return prop(parts, script="rome/tiring_shelf", merge=True)
 
 
@@ -448,7 +455,7 @@ def paint_table():
     parts += [sph(0.4 + 0.1 * (i % 2), 0.34, 0.012, 0.12 + 0.3 * math.cos(i * 1.25), 1.3 + 0.2 * math.sin(i * 1.25), lean(1.47 + 0.2 * math.sin(i * 1.25)) + 0.004 + i * 0.001, ["#3e5c3a r0.95", "#56743f r0.95", "#6b8a48 r0.95"][i % 3], sides=11) for i in range(6)]
     for i, mat in enumerate(("#27407a", "#8c1f22", "#d6a13a", "#3f7a5c", "#e8dcc4")):
         x, z = 0.35 + 0.2 * (i % 3), 0.2 + 0.24 * (i // 3)
-        parts += [lathe([[0, 0], [0.08, 0], [0.09, 0.17], [0.083, 0.17], [0.076, 0.13], [0, 0.13]], x, 0.006, z, CLAY, sides=14, solid=True), cyl(0.15, 0.004, x, 0.136, z, mat + " r0.3")]
+        parts += [find("pot_cooking", x, 0.006, z, 50 * i, 0.8, solid=True), cyl(0.122, 0.004, x, 0.126, z, mat + " r0.3")]
     parts += [b(0.34, 0.03, 0.24, -0.62, 0.42, 0.3, OAK), *[b(0.04, 0.42, 0.04, -0.62 + sx * 0.13, 0, 0.3 + sz * 0.08, OAK) for sx in (-1, 1) for sz in (-1, 1)], tube([[0, 0, 0], [0.32, 0.02, 0.02]], 0.012, PALE, -0.78, 0.46, 0.27, sides=6), b(0.09, 0.025, 0.05, -0.42, 0.465, 0.29, "#3a2a1c r0.95")]
     return prop(parts, merge=True)
 
@@ -474,12 +481,12 @@ def throne():
 def makers_table():
     """Where the properties are made: glue, plaster hands, half a crown, and beets."""
     parts = [s(2.1, 0.06, 0.8, 0, 0.8, 0, PALE, r=0.01), *[s(0.09, 0.8, 0.09, sx * 0.93, 0, sz * 0.3, OAK) for sx in (-1, 1) for sz in (-1, 1)], b(1.9, 0.04, 0.66, 0, 0.2, 0, OAK), *[b(2.0, 0.1, 0.03, 0, 0.7, sz * 0.36, OAK) for sz in (-1, 1)], hit(1.9, 0.75, 0.66, 0, 0, 0)]
-    parts += [lathe([[0, 0], [0.09, 0], [0.12, 0.12], [0.115, 0.16], [0.1, 0.16], [0, 0.1]], -0.75, 0.86, -0.1, IRON, sides=16), tube([[0, 0, 0], [0.06, 0.22, -0.02]], 0.008, PALE, -0.75, 0.95, -0.1, sides=6)]
-    parts += [sph(0.1, 0.1, 0.1, -0.35 + 0.1 * (i % 3), 0.86 + 0.07 * (i // 3), 0.12 + 0.05 * (i // 3), "#6b1230 r0.6", sides=10) for i in range(5)] + [tube([[0, 0, 0], [0.02, 0.05, 0.02], [0.06, 0.08, 0.05]], 0.006, "#7c1638 r0.7", -0.35 + 0.1 * i, 0.94, 0.12, sides=5) for i in range(3)]
-    parts += [lathe([[0, 0], [0.06, 0], [0.13, 0.07], [0.125, 0.07], [0, 0.02]], -0.02, 0.86, -0.18, CLAY, sides=20), cyl(0.2, 0.004, -0.02, 0.91, -0.18, "#5a0f28 r0.2")]
+    parts += [find("pot_cooking", -0.75, 0.86, -0.1, 0, 1.1), cyl(0.165, 0.004, -0.75, 1.013, -0.1, "#8a6a3a r0.3"), tube([[0, 0, 0], [0.06, 0.22, -0.02]], 0.008, PALE, -0.75, 0.95, -0.1, sides=6)]
+    parts += beets(8, -0.26, 0.86, 0.14, 0.27, 0.18)
+    parts += [find("bowl_clay", -0.02, 0.86, -0.18, 0, 1.5), cyl(0.225, 0.004, -0.02, 0.91, -0.18, "#5a0f28 r0.2")]
     parts += [lathe([[0.09, 0], [0.095, 0], [0.095, 0.045], [0.09, 0.045], [0.09, 0]], 0.35, 0.86, 0.1, "#d6a13a r0.4 m0.6", sides=22), b(0.4, 0.002, 0.26, 0.36, 0.86, 0.1, PAPER), *[sph(0.09, 0.05, 0.035, 0.2 + 0.055 * i, 0.862, -0.2 + 0.02 * math.sin(i * 3), "#cfa03a r0.5 m0.5", sides=7) for i in range(6)]]
     parts += [b(0.28, 0.02, 0.035, 0.78, 0.86, 0.15, "#8d8a84 r0.4 m0.7", turn=[0, 25, 0]), cyl(0.035, 0.13, 0.86, 0.87, -0.15, OAK, turn=[0, 0, 90]), b(0.05, 0.05, 0.11, 0.78, 0.86, -0.15, IRON)]
-    parts += [*basket(0.24, 0.34, -0.55, 0.24, 0, ["#6b1230 r0.6", "#7c1638 r0.6", "#6b1230 r0.6"]), s(0.5, 0.32, 0.4, 0.15, 0.24, 0, PALE), b(0.52, 0.03, 0.42, 0.15, 0.56, 0, OAK), lathe([[0, 0], [0.1, 0], [0.15, 0.14], [0.13, 0.28], [0.07, 0.3], [0, 0.3]], 0.68, 0.24, 0, CLAY, sides=16)]
+    parts += [*basket(0.2, 0.34, -0.55, 0.24, 0, "beets"), s(0.5, 0.32, 0.4, 0.15, 0.24, 0, PALE), b(0.52, 0.03, 0.42, 0.15, 0.56, 0, OAK), find("jar_eared", 0.68, 0.24, 0, 40)]
     return prop(parts, merge=True)
 
 

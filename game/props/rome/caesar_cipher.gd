@@ -49,7 +49,7 @@ func _ready() -> void:
 	_station.began.connect(_start)
 	var base := pivot(Vector3(0, 0.836, 0.1))
 	base.rotation.x = deg_to_rad(-74)
-	var disc := cylinder(RADIUS + 0.05, 0.02, Vector3.ZERO, "#3b271a r0.7", base)
+	var disc := cylinder(RADIUS + 0.05, 0.02, Vector3.ZERO, "rome_oak", base)
 	disc.rotation.x = PI / 2.0
 	var outer := cylinder(RADIUS + 0.042, 0.006, Vector3(0, 0, 0.012), "#e2d3ab r0.8", base)
 	outer.rotation.x = PI / 2.0
@@ -69,7 +69,7 @@ func _ready() -> void:
 		turned.visibility_range_end = 5.0
 	var easel := pivot(Vector3(0, 0.98, -0.19))
 	easel.rotation.x = deg_to_rad(-24)
-	rounded(Vector3(0.66, 0.36, 0.022), 0.006, Vector3.ZERO, "#6b4a2f r0.75", easel)
+	rounded(Vector3(0.66, 0.36, 0.022), 0.006, Vector3.ZERO, "rome_timber_moving", easel)
 	box(Vector3(0.6, 0.13, 0.004), Vector3(0, 0.085, 0.0115), "#e2d3ab r0.9", easel)
 	box(Vector3(0.6, 0.145, 0.004), Vector3(0, -0.075, 0.0115), "#1f1a16 r0.5", easel)
 	_cipher = _line(Vector3(0, 0.095, 0.0145), Color("2a211b"), easel)

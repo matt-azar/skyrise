@@ -1,20 +1,16 @@
 [gd_scene format=4]
-; built from 373bfbcc2ddff54301020eacf6203e82 as d9c8cccd5d792aa310bd0b0d2b1ce728
+; built from 8b062c38bd13614749841c624ba0fe53 as ed0bc7d1881c37933ed9748b172d8df6
 
 [ext_resource type="Material" path="res://art/materials/rome_canvas.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]
-[ext_resource type="Script" path="res://game/props/rome/heavens_rain.gd" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_3"]
+[ext_resource type="Script" path="res://game/props/rome/heavens_rain.gd" id="ext_4"]
 
 [sub_resource type="StandardMaterial3D" id="paint_3d91dbb960"]
 resource_name = "#34322f r0.6 m0.6"
 albedo_color = Color(0.20392157, 0.19607843, 0.18431373, 1)
 metallic = 0.6
 roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="paint_2dc94e54c0"]
-resource_name = "#5a3a22 r0.7"
-albedo_color = Color(0.3529412, 0.22745098, 0.13333334, 1)
-roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="paint_319adcb01c"]
 resource_name = "#9a835c r0.95"
@@ -28,7 +24,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
-"material": ExtResource("ext_2"),
+"material": ExtResource("ext_3"),
 "name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -53,8 +49,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_2dc94e54c0"),
-"name": "#5a3a22 r0.7",
+"material": ExtResource("ext_2"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -92,7 +88,7 @@ blend_shape_mode = 0
 size = Vector3(1, 1.5, 0.6)
 
 [node name="RomeHeavensRain" type="StaticBody3D" unique_id=539015547]
-script = ExtResource("ext_3")
+script = ExtResource("ext_4")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

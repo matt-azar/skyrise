@@ -8,7 +8,7 @@ from rome_kit import *
 
 ON = 2 # The storey.
 TX, TZ = -14.8, -9.2 # The middle of Brutus's tent. Its door faces south.
-HIDE, LEATHER, ROPE, BARK = "#5a4030 r0.9", "#4a2f1e r0.7", "#8a7550 r1", "#43331f r1"
+HIDE, LEATHER, ROPE, BARK = "#5a4030 r0.9", "#4a2f1e r0.7", "#8a7550 r1", LOG
 MUD, WATER, HAY = "#5e4330 r0.55", "#22262e r0.05 m0.1", "#6e5d38 r1"
 WOOL, UNDYED = "#77705f r1", "#8f836b r1"
 PARCHMENT, LINEN = "#c9b68c r0.95", "#a89672 r1"
@@ -50,7 +50,7 @@ def great_tent():
     dice = random.Random(3)
     for i in range(17):
         x = -3.68 + i * 0.46
-        parts += [b(0.44, 0.02, 3.86, x, 0, z, ("#4b3524 r0.85", "#54402c r0.85", "#433021 r0.9")[dice.randrange(3)]) for z in (-1.96, 1.96)]
+        parts += [b(0.44, 0.02, 3.86, x, 0, z, DARKWOOD) for z in (-1.96, 1.96)]
     parts.append(b(half * 2 - 0.06, 0.012, deep * 2 - 0.06, 0, 0, 0, "#17100b r1")) # Dark between the boards
     parts += [hit(0.1, 2.1, deep * 2, i * half, 0, 0) for i in (-1, 1)] + [hit(half * 2, 2.6, 0.1, 0, 0, -deep)] + [hit(half - door, 2.6, 0.12, i * (half + door) / 2, 0, deep) for i in (-1, 1)]
     parts += [hit(0.14, 2.5, 0.14, 0, 0, 0)] + [hit(0.1, 2.4, 0.1, x, 0, deep + 1.5) for x in (-1.55, 1.55)]
@@ -144,7 +144,7 @@ def stockade(length, seed, low=1.5, high=1.85, step=0.17, bank=True):
     parts, x = [], -length / 2 + step / 2
     while x < length / 2:
         r = dice.uniform(0.048, 0.064)
-        parts.append(lathe([[r, 0], [r * 0.93, 1], [0, 1.12]], x, 0, dice.uniform(-0.015, 0.015), (BARK, "#3a2b1b r1", "#4d3c27 r1")[dice.randrange(3)], sides=7, turn=[dice.uniform(-1.5, 1.5), 0, dice.uniform(-2, 2)]))
+        parts.append(lathe([[r, 0], [r * 0.93, 1], [0, 1.12]], x, 0, dice.uniform(-0.015, 0.015), BARK, sides=7, turn=[dice.uniform(-1.5, 1.5), 0, dice.uniform(-2, 2)]))
         h = dice.uniform(low, high)
         parts[-1]["points"] = [[rn(r), 0], [rn(r * 0.93), rn(h - 0.16)], [0, rn(h)]]
         parts[-1]["size"][1] = rn(h)
@@ -168,7 +168,7 @@ def night(z0, z1, y0=0.0, y1=3.75):
 
 NIGHTS = [("north", -14.85, 1.9, 0, 3.75), ("middle", 4.1, 10.4, 0, 3.75), ("south", 12.6, 14.85, 0, 3.75), ("over_road", 1.9, 4.1, 2.9, 3.75), ("over_lane", 10.4, 12.6, 2.9, 3.75)]
 PROPS |= {f"rome_camp_night_{id}": night(*k) for id, *k in NIGHTS}
-PROPS["rome_camp_gateway"] = prop([*[s(0.24, 3.3, 0.26, x, 0, 0.02, BARK, r=0.03) for x in (-1.22, 1.22)], b(3.1, 0.22, 0.24, 0, 2.86, 0.02, BARK, r=0.03, turn=[0, 0, 1]), b(2.9, 0.12, 0.1, 0, 3.12, 0.02, "#3a2b1b r1", turn=[0, 0, -1.2]),
+PROPS["rome_camp_gateway"] = prop([*[s(0.24, 3.3, 0.26, x, 0, 0.02, BARK, r=0.03) for x in (-1.22, 1.22)], b(3.1, 0.22, 0.24, 0, 2.86, 0.02, BARK, r=0.03, turn=[0, 0, 1]), b(2.9, 0.12, 0.1, 0, 3.12, 0.02, BARK, turn=[0, 0, -1.2]),
                                   *[tube([[x, 2.35, 0.03], [x * 0.62, 2.9, 0.03]], 0.05, BARK, sides=6) for x in (-1.16, 1.16)], *[tube([[x + 0.14 * math.cos(a), 2.88 + 0.13 * math.sin(a), 0.1 - 0.06 * math.cos(a * 2)] for a in (0, 1.2, 2.4, 3.6, 4.8, 6.0)], 0.014, ROPE, sides=5) for x in (-1.22, 1.22)]])
 
 
@@ -177,8 +177,8 @@ def gate():
     parts = [*[s(0.26, 3.3, 0.26, x, 0, 0, BARK, r=0.03) for x in (-1.4, 1.4)], b(3.4, 0.2, 0.22, 0, 3.0, 0, BARK, r=0.03), hit(2.8, 2.6, 0.3, 0, 0, 0)]
     for i in (-1, 1):
         for k in range(7):
-            parts.append(cyl(0.075, 1.75 + 0.05 * (k % 2), i * (0.14 + k * 0.175), 0.08, 0, ("#4d3c27 r1", BARK)[k % 2]))
-        parts += [b(1.25, 0.09, 0.05, i * 0.66, y, 0.06, "#4d3c27 r1") for y in (0.35, 1.55)] + [b(1.5, 0.08, 0.05, i * 0.66, 0.92, 0.055, "#4d3c27 r1", turn=[0, 0, i * 42])]
+            parts.append(cyl(0.075, 1.75 + 0.05 * (k % 2), i * (0.14 + k * 0.175), 0.08, 0, BARK))
+        parts += [b(1.25, 0.09, 0.05, i * 0.66, y, 0.06, BARK) for y in (0.35, 1.55)] + [b(1.5, 0.08, 0.05, i * 0.66, 0.92, 0.055, BARK, turn=[0, 0, i * 42])]
     return prop(parts + [b(2.5, 0.12, 0.09, 0, 1.12, 0.14, WOOD, r=0.01), *[b(0.1, 0.24, 0.16, x, 1.05, 0.12, IRON) for x in (-0.7, 0.7)]], script="rome/camp_remark")
 
 
@@ -191,7 +191,7 @@ def boards(length, wide, seed):
     while x < length / 2:
         w = dice.uniform(0.17, 0.26)
         if dice.random() > 0.07: # One is missing now and then.
-            parts.append(b(w, 0.035, wide * dice.uniform(0.88, 1.04), x + w / 2, 0.012, dice.uniform(-0.06, 0.06), ("#4a3826 r0.8", "#3d2e20 r0.7", "#574330 r0.85")[dice.randrange(3)], turn=[dice.uniform(-0.4, 0.4), dice.uniform(-3, 3), 0]))
+            parts.append(b(w, 0.035, wide * dice.uniform(0.88, 1.04), x + w / 2, 0.012, dice.uniform(-0.06, 0.06), DARKWOOD, turn=[dice.uniform(-0.4, 0.4), dice.uniform(-3, 3), 0]))
         x += w + dice.uniform(0.02, 0.07)
     return prop(parts + [b(length, 0.02, 0.1, 0, 0, z, BARK) for z in (-wide * 0.32, wide * 0.32)])
 
@@ -221,8 +221,8 @@ for i, (rx, rz) in enumerate(((1.1, 0.6), (0.6, 0.45), (1.6, 0.9))):
 
 PROPS["rome_camp_heap_long"] = prop([b(0.72, 0.5, 0.5, -0.6, 0, 0, WOOD), hit(2.2, 1.1, 0.8, 0, 0, 0), rope([-1.3, 0.05, 0.3], [0.2, 1.17, 0.1], -0.1), rope([0.1, 1.17, -0.2], [1.3, 0.05, 0.4], -0.12)], models=[cloth("heap_long")])
 PROPS["rome_camp_heap_square"] = prop([hit(1.1, 0.9, 0.9, 0, 0, 0), rope([-0.78, 0.05, 0.1], [0.0, 0.99, 0.0], -0.1), rope([0.0, 0.98, 0], [0.8, 0.05, 0.2], -0.08)], models=[cloth("heap_square")])
-PROPS["rome_camp_baggage"] = prop([hit(1.3, 0.8, 0.7, 0, 0, 0), lathe([[0, 0], [0.2, 0.01], [0.24, 0.12], [0.22, 0.34], [0.1, 0.46], [0.05, 0.5], [0.09, 0.56], [0, 0.55]], -0.42, 0.4, 0.05, UNDYED, sides=14), lathe([[0, 0], [0.2, 0.01], [0.25, 0.14], [0.2, 0.36], [0.08, 0.44], [0.1, 0.5], [0, 0.49]], 0.62, 0, 0.12, "#85775b r1", sides=14)],
-                                 models=[model("wooden_crate_01", -0.35, 0, 0, 8), model("wicker_basket_01", 0.2, 0, 0.1, 30)])
+PROPS["rome_camp_baggage"] = prop([hit(1.3, 0.8, 0.7, 0, 0, 0), find("basket", -0.36, 0.342, 0.01, 8), *[find("loaf_brown", -0.36 + x, y, 0.01 + z, yaw, 0.9) for x, y, z, yaw in ((-0.12, 0.36, 0.01, 95), (0.005, 0.36, -0.01, 86), (0.125, 0.36, 0.01, 98), (-0.03, 0.43, 0.0, 12))], find("basket", 0.24, 0, 0.12, 30), *heap(["onion"], 14, 0.24, 0.025, 0.12, 0.26, 0.22, 2),
+                                   find("jar_eared", 0.62, 0, -0.02, 70, 1.15), find("jug_clay", 0.66, 0, 0.26, 200, 0.85)], models=[model("wooden_crate_01", -0.35, 0, 0, 8)], merge=True)
 
 
 def spears(n, r, seed, lean=8):
@@ -253,14 +253,14 @@ PROPS["rome_camp_drill"] = prop([hit(6.3, 1.8, 0.5, 0, 0, 0), lathe([[0, 0], [0.
                                  *[tube([[0.25 * math.sin(a), 0.66 if k % 2 else 0.18, 3.2 + 0.25 * math.cos(a)] for k, a in ((k, math.tau * k / 16) for k in range(17))], 0.007, ROPE, sides=5)], *[b(0.06, 0.16, 0.06, 0.18 * math.sin(a), 0, 3.2 + 0.18 * math.cos(a), DARKWOOD) for a in (0.4, 2.5, 4.6)], hit(0.5, 0.7, 0.5, 0, 0, 3.2)], script="rome/camp_drill")
 
 # The watch
-PROPS["rome_camp_watch"] = prop([cyl(0.1, 2.15, -0.5, 0, 0, BARK), cyl(0.1, 2.15, 0.5, 0, 0, BARK), b(1.24, 0.08, 0.1, 0, 2.02, 0, BARK), b(0.98, 0.72, 0.035, 0, 1.12, 0, WOOD, r=0.005), b(1.2, 0.03, 0.42, 0, 2.13, 0.05, "#3a2b1b r1", turn=[9, 0, 0]), b(1.0, 0.04, 0.2, 0, 1.0, 0.09, WOOD, r=0.008), hit(1.1, 2.0, 0.2, 0, 0, 0)], script="rome/camp_watch")
+PROPS["rome_camp_watch"] = prop([cyl(0.1, 2.15, -0.5, 0, 0, BARK), cyl(0.1, 2.15, 0.5, 0, 0, BARK), b(1.24, 0.08, 0.1, 0, 2.02, 0, BARK), b(0.98, 0.72, 0.035, 0, 1.12, 0, WOOD, r=0.005), b(1.2, 0.03, 0.42, 0, 2.13, 0.05, BARK, turn=[9, 0, 0]), b(1.0, 0.04, 0.2, 0, 1.0, 0.09, WOOD, r=0.008), hit(1.1, 2.0, 0.2, 0, 0, 0)], script="rome/camp_watch")
 PROPS["rome_camp_post"] = prop([cyl(0.09, 2.0, 0, 0, 0, BARK), tube([[0, 1.86, 0], [0, 1.96, 0.2], [0, 1.9, 0.28]], 0.016, IRON, sides=6), hit(0.12, 2.0, 0.12, 0, 0, 0), *[b(0.05, 0.3, 0.05, x, 0, z, BARK, turn=[z * 160, 0, -x * 160]) for x, z in ((0.1, 0), (-0.1, 0), (0, -0.1))]], script="rome/camp_post")
 PROPS["rome_camp_cornu"] = prop([*[tube([[x, 0, z], [0, 1.25, 0]], 0.022, WOOD, sides=6) for x, z in ((-0.3, 0.2), (0.3, 0.2), (0, -0.32))], tube([[-0.24, 1.16, 0.03], [0, 1.24, 0.05], [0.24, 1.16, 0.03]], 0.02, WOOD, sides=6), hit(0.4, 1.3, 0.4, 0, 0, 0)], script="rome/camp_cornu")
 
 # The fire and what is round it
 PROPS["rome_camp_pot"] = prop([*[tube([[0.62 * math.sin(a), 0, 0.62 * math.cos(a)], [0, 1.72, 0]], 0.022, IRON, sides=6) for a in (0.2, 2.3, 4.4)], tube([[0, 1.7, 0], [0, 1.08, 0]], 0.008, IRON, sides=5), tube([[-0.21, 0.82, 0], [-0.16, 1.02, 0], [0, 1.1, 0], [0.16, 1.02, 0], [0.21, 0.82, 0]], 0.009, IRON, sides=6),
                               lathe([[0, 0], [0.14, 0.01], [0.21, 0.09], [0.225, 0.2], [0.205, 0.29], [0.22, 0.31], [0.205, 0.31], [0.19, 0.28], [0.205, 0.2], [0.19, 0.1], [0, 0.05]], 0, 0.55, 0, IRON, sides=24), hit(0.95, 0.9, 0.95, 0, 0, 0),
-                              *[tube([[-0.3 * math.sin(a), 0.05, -0.3 * math.cos(a)], [0.12 * math.sin(a), 0.2, 0.12 * math.cos(a)]], 0.038, "#2a1c13 r1", sides=7) for a in (0.1, 1.2, 2.5, 3.7, 5.0)], sph(0.5, 0.1, 0.5, 0, 0.0, 0, "#ff4c14 g1.1", sides=12)],
+                              *[tube([[-0.3 * math.sin(a), 0.05, -0.3 * math.cos(a)], [0.12 * math.sin(a), 0.2, 0.12 * math.cos(a)]], 0.038, BARK, sides=7) for a in (0.1, 1.2, 2.5, 3.7, 5.0)], sph(0.5, 0.1, 0.5, 0, 0.0, 0, "#ff4c14 g1.1", sides=12)],
                              models=[{"scene": "res://art/models/stone_fire_pit/stone_fire_pit.gltf", "at": [0, 0, 0], "scale": 0.8}], script="rome/camp_pot")
 PROPS["rome_camp_larder"] = prop([s(1.5, 0.05, 0.42, 0, 0.42, 0, WOOD, r=0.008), *[s(0.2, 0.42, 0.34, x, 0, 0, BARK, r=0.05) for x in (-0.55, 0.55)]], script="rome/camp_larder")
 PROPS["rome_camp_log"] = prop([tube([[-0.8, 0.2, 0.01], [0, 0.21, -0.02], [0.8, 0.2, 0.02]], 0.19, BARK, sides=12), *[lathe([[0, 0], [0.165, 0], [0.165, 0.01], [0, 0.012]], i * 0.805, 0.19, 0.01, "#8a6a42 r0.9", sides=12, turn=[0, 0, -90 * i]) for i in (-1, 1)], hit(1.6, 0.38, 0.34, 0, 0, 0)],
@@ -268,8 +268,8 @@ PROPS["rome_camp_log"] = prop([tube([[-0.8, 0.2, 0.01], [0, 0.21, -0.02], [0.8, 
 PROPS["rome_camp_dice"] = prop([lathe([[0, 0], [0.36, 0], [0.38, 0.04], [0.35, 0.07], [0.35, 0.44], [0.38, 0.47], [0.37, 0.52], [0.35, 0.53], [0, 0.53]], 0, 0, 0, "#5a1a18 r0.85", sides=26), cyl(0.7, 0.008, 0, 0.528, 0, "#c0ad88 r0.85"),
                                *[tube([[0.365 * math.sin(a), 0.45 if k % 2 else 0.08, 0.365 * math.cos(a)] for k, a in ((k, math.tau * k / 20) for k in range(21))], 0.008, ROPE, sides=5)], hit(0.66, 0.53, 0.66, 0, 0, 0)], script="rome/camp_dice")
 PROPS["rome_camp_whetstone"] = prop([lathe([[0, 0], [0.24, 0], [0.21, 0.1], [0.2, 0.55], [0, 0.55]], 0, 0, 0, BARK, sides=14), cyl(0.39, 0.012, 0, 0.545, 0, "#8a6a42 r0.9"), b(0.36, 0.05, 0.11, 0, 0.557, 0.03, "#5e6163 r0.8", r=0.008), hit(0.42, 0.6, 0.42, 0, 0, 0),
-                                    lathe([[0, 0], [0.1, 0], [0.12, 0.05], [0.115, 0.05], [0.09, 0.02], [0, 0.02]], 0.32, 0, 0.18, CLAY, sides=14)], script="rome/camp_whetstone")
-PROPS["rome_camp_wood"] = prop([*[tube([[-0.45, 0.07 + 0.125 * r, -0.26 + 0.135 * k + 0.067 * r], [0.45, 0.07 + 0.125 * r, -0.25 + 0.135 * k + 0.067 * r]], 0.064, (BARK, "#5a4630 r1", "#3a2b1b r1")[(k + r) % 3], sides=8) for r in range(4) for k in range(5 - r)], hit(0.95, 0.5, 0.7, 0, 0, 0)])
+                                    find("bowl_clay", 0.33, 0, 0.18, scale=1.3)], script="rome/camp_whetstone")
+PROPS["rome_camp_wood"] = prop([*[tube([[-0.45, 0.07 + 0.125 * r, -0.26 + 0.135 * k + 0.067 * r], [0.45, 0.07 + 0.125 * r, -0.25 + 0.135 * k + 0.067 * r]], 0.064, BARK, sides=8) for r in range(4) for k in range(5 - r)], hit(0.95, 0.5, 0.7, 0, 0, 0)])
 
 # The soldiers' tent
 PROPS["rome_camp_cot"] = prop([*[tube([[x, 0, z], [-x, 0.36, z]], 0.018, DARKWOOD, sides=6) for x in (-0.3, 0.3) for z in (-0.75, 0, 0.75)], *[tube([[x, 0.36, -0.95], [x, 0.36, 0.95]], 0.022, DARKWOOD, sides=6) for x in (-0.32, 0.32)], b(0.64, 0.03, 1.86, 0, 0.335, 0, HIDE, r=0.012),
@@ -283,7 +283,7 @@ PROPS["rome_camp_chest"] = prop([s(0.8, 0.36, 0.48, 0, 0.03, 0, DARKWOOD, r=0.00
 PROPS["rome_camp_awning"] = prop([*[cyl(0.06, 2.34, x, 0, 1.72, WOOD) for x in (-1.27, 1.27)], tube([[-1.3, 2.75, 0.03], [1.3, 2.75, 0.03]], 0.03, WOOD), *[rope([x, 2.3, 1.72], [x * 1.12, 0.04, 2.1], 0.02) for x in (-1.27, 1.27)], *[hit(0.08, 2.3, 0.08, x, 0, 1.72) for x in (-1.27, 1.27)]], models=[cloth("awning")])
 
 # The surgeon, and the horses that nobody sees
-PROPS["rome_camp_surgeon"] = prop([*table(1.45, 0.5, high=0.82), lathe([[0, 0], [0.09, 0], [0.13, 0.05], [0.14, 0.075], [0.13, 0.075], [0.08, 0.02], [0, 0.015]], 0.58, 0.82, -0.08, BRONZE, sides=18), cyl(0.24, 0.004, 0.58, 0.872, -0.08, "#4e2323 r0.1"),
+PROPS["rome_camp_surgeon"] = prop([*table(1.45, 0.5, high=0.82), find("bowl_red", 0.57, 0.82, -0.08, scale=1.5), cyl(0.215, 0.004, 0.57, 0.882, -0.08, "#4e2323 r0.1"),
                                   *[tube([[-0.68 + 0.05 * i, 0.855, -0.18], [-0.68 + 0.05 * i, 0.855, 0.02]], 0.026, "#b4a88e r1", sides=8) for i in range(3)]], script="rome/camp_surgeon")
 PROPS["rome_camp_picket"] = prop([*[cyl(0.08, 1.95, x, 0, -0.08, BARK) for x in (-1.32, 1.32)], rope([-1.32, 1.83, -0.03], [1.32, 1.83, -0.03], 0.17, 0.012), hit(2.7, 2.3, 0.12, 0, 0, -0.06), b(0.7, 0.36, 0.42, 0.72, 0, 0.42, HAY, r=0.05, turn=[0, 7, 0]), *[tube([[0.45 + i * 0.27, 0.0, 0.2], [0.45 + i * 0.27, 0.37, 0.22], [0.47 + i * 0.27, 0.37, 0.63], [0.47 + i * 0.27, 0.0, 0.64]], 0.007, ROPE, sides=5) for i in range(2)],
                                   *[b(0.012, 0.012, 0.3, 0.3 + 0.13 * k, 0.004, 0.75 + 0.04 * (k % 3), HAY, turn=[0, k * 50, 0]) for k in range(7)]], models=[cloth("screen"), model("wooden_bucket_01", -0.75, 0, 0.42, 20)], script="rome/camp_horses")

@@ -19,7 +19,7 @@ var _is_waiting := false
 func _ready() -> void:
 	_cloth = part(Blocks.box_mesh(Vector3(WIDE, 1.0, 0.012), "rome_crimson"), Vector3(0, 0, 0.0))
 	_beater = pivot(Vector3.ZERO)
-	rounded(Vector3(WIDE + 0.12, 0.03, 0.03), 0.01, Vector3(0, 0, 0.02), "#6b4a2f r0.75", _beater)
+	rounded(Vector3(WIDE + 0.12, 0.03, 0.03), 0.01, Vector3(0, 0, 0.02), "rome_timber_moving", _beater)
 	handle("Pass the shuttle", Vector3(1.0, 1.3, 0.24), Vector3(0, 1.2, 0.04), _weave)
 	remember()
 	_show()

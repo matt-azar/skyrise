@@ -10,7 +10,7 @@ from rome_kit import *
 
 S = "rome/street_"
 TILES = ["#a4552f r0.85", "#96492a r0.88", "#b0623a r0.85", "#8a4428 r0.9"]
-BEAM, GREEN, BLUE = "#4a3222 r0.8", "#4f6250 r0.8", "#4c6476 r0.8"
+BEAM, GREEN, BLUE = DARKWOOD, "#4f6250 r0.8", "#4c6476 r0.8"
 BRICK, GROUT = "#8e4a33 r0.9", "#b8a88c r0.95"
 WARM = "#ffb35c g1.3" # Lamplight behind a window.
 DARK = "#17110e r1"
@@ -79,10 +79,12 @@ def ivy(x, y0, y1, w, z, seed, thick=1.0):
     return parts
 
 
-def pot_plant(x, y, z, kind, scale=1.0, seed=0):
+def pot_plant(x, y, z, kind, scale=1.0, seed=0, scanned=False):
     r = random.Random(seed)
     k = scale
     parts = [lathe([[0, 0], [0.07 * k, 0], [0.1 * k, 0.15 * k], [0.115 * k, 0.155 * k], [0.115 * k, 0.18 * k], [0.095 * k, 0.18 * k], [0.09 * k, 0.16 * k], [0, 0.16 * k]], x, y, z, CLAY, sides=14)]
+    if scanned: # One that people pass close by.
+        parts = [find("pot_cooking", x, y, z, seed * 50, k), cyl(0.17 * k, 0.01, x, y + 0.13 * k, z, "#33271c r1")]
     for i in range(26):
         a, h = r.uniform(0, 6.28), r.uniform(0.02, 0.24) * k
         o = r.uniform(0.01, 0.1) * k
@@ -319,19 +321,12 @@ def shelf(w, y, z=0.14, deep=0.26, mat=WOOD):
     return [b(w, 0.035, deep, 0, y, z, mat, r=0.006), *[b(0.035, 0.16, deep - 0.05, x, y - 0.16, z - 0.02, mat) for x in (-w / 2 + 0.12, w / 2 - 0.12)]]
 
 
-def jar(x, y, z, r=0.07, h=0.18, mat=CLAY, lid=True):
-    parts = [lathe([[0, 0], [r * 0.6, 0], [r, h * 0.4], [r * 0.95, h * 0.62], [r * 0.6, h * 0.85], [r * 0.68, h], [0, h * 0.96]], x, y, z, mat, sides=14)]
-    return parts + ([cyl(r * 1.3, 0.012, x, y + h, z, WOOD)] if lid else [])
+def jar(name, x, y, z, high, yaw=0):
+    """A scanned pot, as high as it should be."""
+    return find(name, x, y, z, yaw, rn(high / FINDS[name][1][1]))
 
 
-def loaf(x, y, z, r=0.1, mat="#a8702f r0.8"):
-    return [lathe([[0, 0], [r, 0], [r * 1.04, r * 0.25], [r * 0.85, r * 0.52], [0, r * 0.66]], x, y, z, mat, sides=16),
-            *[b(r * 1.9, 0.006, 0.008, x, y + r * 0.6, z, "#6d4418 r0.9", turn=[0, 45 * k, 0]) for k in range(4)]]
-
-
-def basket(x, y, z, r=0.17, h=0.2, mat="#a5824c r0.95"):
-    parts = [lathe([[0, 0], [r * 0.8, 0], [r, h], [r * 0.93, h], [r * 0.74, 0.02], [0, 0.02]], x, y, z, mat, sides=16), lathe([[r * 1.0, 0], [r * 1.05, 0.012], [r, 0.024], [r * 0.95, 0.012]], x, y + h - 0.02, z, "#8a6a3a r0.95", sides=16)]
-    return parts + [lathe([[(0.8 + 0.2 * k / 4) * r + 0.004, 0], [(0.8 + 0.2 * k / 4) * r + 0.008, 0.01], [(0.8 + 0.2 * k / 4) * r + 0.004, 0.02]], x, y + h * k / 4.4, z, "#8a6a3a r0.95", sides=16) for k in range(1, 4)]
+LOAVES = ["loaf_round", "loaf_scored", "loaf_brown", "loaf_seeded", "loaf_round"]
 
 
 def sack(x, y, z, k=1.0, mat=LINEN, turn=0):
@@ -347,43 +342,44 @@ def furniture():
     PROPS["rome_street_bench"] = prop([s(1.7, 0.07, 0.72, 0, 0.735, 0, WOOD, r=0.015), *[s(0.09, 0.735, 0.09, x, 0, z, WOOD) for x in (-0.76, 0.76) for z in (-0.28, 0.28)], b(1.5, 0.06, 0.05, 0, 0.25, -0.28, WOOD), b(1.62, 0.09, 0.03, 0, 0.655, 0.32, WOOD),
         b(1.66, 0.1, 0.025, 0, 0.805, -0.345, WOOD), # An iron foot to work on
         b(0.2, 0.035, 0.16, 0, 0.805, 0, DARKWOOD, r=0.01), cyl(0.045, 0.05, 0, 0.84, 0, IRON), *lathe_foot(),
-        *basket(0.62, 0.805, -0.12, 0.1, 0.1), *[b(r_, 0.004, r_ * 0.6, 0.62 + dice.uniform(-0.05, 0.05), 0.88 + 0.008 * i, -0.12 + dice.uniform(-0.04, 0.04), m, turn=[dice.uniform(-20, 20), dice.uniform(0, 180), dice.uniform(-20, 20)]) for i, (r_, m) in enumerate([(0.09, "#6b4226 r0.7"), (0.08, "#a2703f r0.65"), (0.1, "#3a2a22 r0.7"), (0.07, "#6d1719 r0.6")] * 2)],
-        lathe([[0, 0], [0.04, 0], [0.045, 0.05], [0.038, 0.05], [0.035, 0.01], [0, 0.01]], 0.44, 0.805, -0.1, CLAY, sides=14), cyl(0.07, 0.006, 0.44, 0.84, -0.1, "#a8894e r0.35 m0.8"),
+        find("basket", 0.62, 0.805, -0.12, 0, 0.5), *[b(r_, 0.004, r_ * 0.6, 0.62 + dice.uniform(-0.05, 0.05), 0.83 + 0.006 * i, -0.12 + dice.uniform(-0.04, 0.04), m, turn=[dice.uniform(-20, 20), dice.uniform(0, 180), dice.uniform(-20, 20)]) for i, (r_, m) in enumerate([(0.09, "#6b4226 r0.7"), (0.08, "#a2703f r0.65"), (0.1, "#3a2a22 r0.7"), (0.07, "#6d1719 r0.6")] * 2)],
+        find("bowl_clay", 0.44, 0.805, -0.1, 0, 0.55), cyl(0.07, 0.006, 0.44, 0.818, -0.1, "#a8894e r0.35 m0.8"),
         *[lathe([[0, 0], [0.03, 0], [0.03, 0.006], [0.012, 0.01], [0.012, 0.05], [0.03, 0.054], [0.03, 0.06], [0, 0.06]], -0.6 + 0.08 * i, 0.805, -0.2, c, sides=12) for i, c in enumerate(("#e6d9b4 r0.8", "#6b4226 r0.8", "#7c1d20 r0.8"))],
         lathe([[0, 0], [0.05, 0], [0.055, 0.035], [0, 0.04]], -0.64, 0.805, 0.02, "#c9a03c r0.4", sides=14)], script=S + "cobbler", merge=True)
     PROPS["rome_street_shoe_rack"] = prop([*[s(0.05, 1.5, 0.36, x, 0, 0.05, WOOD) for x in (-1.0, 1.0)], *[s(1.98, 0.035, 0.36, 0, y - 0.035, 0.05, WOOD) for y in (0.2, 0.62, 1.16)], b(2.06, 0.05, 0.4, 0, 1.5, 0.05, WOOD, r=0.01), b(1.98, 1.5, 0.02, 0, 0, -0.13, DARKWOOD),
-        *[p for i in range(5) for p in lasts(-0.75 + 0.37 * i, 0.2, 0.05)], *basket(-0.7, 1.55, 0.05, 0.16, 0.18), *basket(0.72, 1.55, 0.05, 0.13, 0.24), *[cyl(0.09, 0.36, x, 1.555, 0.0, m, turn=[90, 0, 0]) for x, m in ((-0.2, "#6b4226 r0.7"), (-0.08, "#a2703f r0.65"), (0.06, "#3a2a22 r0.7"))]], script=S + "shoe_rack", merge=True)
+        *[p for i in range(5) for p in lasts(-0.75 + 0.37 * i, 0.2, 0.05)], find("basket", -0.7, 1.55, 0.05, 6, 0.85), jar("jar_eared", 0.72, 1.55, 0.05, 0.25, 40), *[cyl(0.09, 0.36, x, 1.555, 0.0, m, turn=[90, 0, 0]) for x, m in ((-0.2, "#6b4226 r0.7"), (-0.08, "#a2703f r0.65"), (0.06, "#3a2a22 r0.7"))]], script=S + "shoe_rack", merge=True)
     PROPS["rome_street_rail"] = prop([b(2.3, 0.07, 0.035, 0, 0.0, 0.018, WOOD, r=0.01), *[tube([[0, 0.04, 0.02], [0, 0.03, 0.09], [0, 0.055, 0.105]], 0.008, IRON, x=(i - 2.5) * 0.34) for i in range(6)]], merge=True)
     PROPS["rome_street_boot_sign"] = prop([tube([[0, 0.55, 0], [0, 0.55, 0.62]], 0.018, IRON), tube([[0, 0.25, 0.01], [0, 0.42, 0.2], [0, 0.54, 0.4]], 0.012, IRON), *[tube([[0, 0.54, z], [0, 0.4, z]], 0.006, IRON) for z in (0.24, 0.5)],
         b(0.05, 0.02, 0.4, 0, 0.0, 0.36, DARKWOOD, r=0.008), prism([[-0.2, 0], [-0.2, 0.1], [-0.11, 0.15], [0.02, 0.2], [0.05, 0.4], [0.2, 0.4], [0.19, 0.2], [0.2, 0]], 0.055, 0, 0.02, 0.36, "#7c2f25 r0.6", turn=[0, 90, 0])], merge=True)
     PROPS["rome_street_sill"] = prop([s(2.4, 0.86, 0.24, 0, 0, 0, "#b5a583 r0.9"), s(2.46, 0.05, 0.36, 0, 0.86, 0, WOOD, r=0.01), *[b(0.1, 0.09, 0.09, x, 0.77, 0.15, WOOD) for x in (-0.9, 0, 0.9)]], merge=True)
     PROPS["rome_street_hides"] = prop([b(1.9, 0.05, 0.05, 0, 1.95, 0.12, BEAM), *[b(0.05, 0.05, 0.14, x, 1.95, 0.06, BEAM) for x in (-0.85, 0.85)],
         *[p for i, (x, m, w_, h_) in enumerate(((-0.62, "#6b4226 r0.7", 0.5, 1.15), (0.0, "#a2703f r0.65", 0.44, 0.95), (0.6, "#6d1719 r0.6", 0.42, 1.05))) for p in hide(x, 1.98, 0.13 + 0.02 * i, w_, h_, m, i)]], merge=True)
-    PROPS["rome_street_cobbler_table"] = prop([s(1.1, 0.05, 0.55, 0, 0.7, 0, WOOD, r=0.01), *[s(0.07, 0.7, 0.07, x, 0, z, WOOD) for x in (-0.46, 0.46) for z in (-0.2, 0.2)], *jar(-0.4, 0.75, -0.12), *jar(-0.24, 0.75, -0.16, 0.05, 0.12), *loaf(0.36, 0.75, -0.08, 0.09), lathe([[0, 0], [0.03, 0], [0.04, 0.08], [0.035, 0.08], [0, 0.01]], 0.18, 0.75, -0.15, CLAY, sides=12)], merge=True)
+    PROPS["rome_street_cobbler_table"] = prop([s(1.1, 0.05, 0.55, 0, 0.7, 0, WOOD, r=0.01), *[s(0.07, 0.7, 0.07, x, 0, z, WOOD) for x in (-0.46, 0.46) for z in (-0.2, 0.2)], jar("jug_clay", -0.4, 0.75, -0.12, 0.24, 200), find("bowl_clay", -0.18, 0.75, -0.13, 0, 0.8), find("loaf_brown", 0.37, 0.75, -0.08, 25), jar("mug", 0.19, 0.75, -0.16, 0.13, 70)], merge=True)
     PROPS["rome_street_apron"] = prop([b(0.3, 0.05, 0.025, 0, 1.75, 0.012, WOOD), cyl(0.02, 0.07, 0, 1.72, 0.05, WOOD, turn=[90, 0, 0]), tube([[-0.13, 1.45, 0.05], [0, 1.76, 0.05], [0.13, 1.45, 0.05]], 0.008, "#4a2f1c r0.7"),
         prism([[-0.14, 0.55], [0.14, 0.55], [0.17, 0.42], [0.26, 0.36], [0.24, 0.02], [0.1, 0], [-0.12, 0.012], [-0.25, 0.03], [-0.26, 0.36], [-0.17, 0.42]], 0.012, 0, 0.9, 0.05, "#5e3a20 r0.75"), b(0.2, 0.13, 0.012, 0, 1.02, 0.06, "#4a2f1c r0.75"),
         b(0.03, 0.6, 0.008, 0.33, 1.1, 0.02, "#b98a4a r0.6")], script=S + "apron", merge=True)
     # The cookshop
     PROPS["rome_street_counter"] = prop(counter(), script=S + "counter", merge=True)
     PROPS["rome_street_hearth"] = prop(hearth(), script=S + "pot", merge=True)
-    PROPS["rome_street_cook_shelves"] = prop([*shelf(1.7, 1.25), *shelf(1.7, 1.62), *shelf(1.7, 2.0), *[p for i in range(6) for p in jar(-0.7 + 0.28 * i, 1.655, 0.14, 0.07 + 0.012 * (i % 3), 0.17 + 0.03 * (i % 2), [CLAY, "#8d4630 r0.45", "#b98b5c r0.85"][i % 3])],
-        *[lathe([[0, 0.01 * k], [0.05, 0.01 * k], [0.09, 0.04 + 0.01 * k], [0.085, 0.045 + 0.01 * k], [0, 0.02 + 0.01 * k]], -0.6 + 0.24 * i, 1.285 + 0.018 * k, 0.14, CLAY, sides=14) for i in range(3) for k in range(4)], *[p for i in range(5) for p in cup_(0.12 + 0.14 * i, 1.285, 0.13)],
-        *[p for i in range(3) for p in jar(-0.55 + 0.5 * i, 2.035, 0.14, 0.11, 0.26, ["#b98b5c r0.85", CLAY, "#8d4630 r0.45"][i])]], merge=True)
-    PROPS["rome_street_sausages"] = prop([b(1.6, 0.04, 0.04, 0, 0, 0, BEAM), *[p for i in range(5) for p in (tube([[0, 0.0, 0], [0.02, -0.08, 0], [0, -0.16, 0.02], [-0.03, -0.26, 0]], 0.02, "#7a3222 r0.4", x=-0.62 + 0.14 * i, y=0.02),)], *[sph(0.07, 0.075, 0.07, 0.15 + 0.02 * (i % 2), -0.1 - 0.06 * i, 0.02 * (i % 3), "#d8c08a r0.5", sides=8) for i in range(6)],
-        *[b(0.03, 0.26, 0.03, 0.4 + 0.035 * i, -0.3, 0, "#6d7d45 r0.8", turn=[0, 0, -8 + 5 * i]) for i in range(5)], b(0.04, 0.3, 0.02, -0.7, 0.02, 0, IRON), b(0.04, 0.3, 0.02, 0.7, 0.02, 0, IRON)], merge=True)
+    PROPS["rome_street_cook_shelves"] = prop([*shelf(1.7, 1.25), *shelf(1.7, 1.62), *shelf(1.7, 2.0), *[jar(name, -0.68 + 0.27 * i, 1.655, 0.14, high, 70 * i) for i, (name, high) in enumerate((("jug_round", 0.17), ("jug_clay", 0.26), ("jar_eared", 0.2), ("flask", 0.24), ("jug_clay", 0.23), ("jug_spouted", 0.15)))],
+        *[find("bowl_clay", -0.6 + 0.22 * i, 1.285 + 0.018 * k, 0.14, 90 * k + 40 * i) for i in range(3) for k in range(2 + i % 2)], *[jar("mug", 0.14 + 0.15 * i, 1.285, 0.13, 0.14, 65 * i) for i in range(4)],
+        *[jar(name, -0.55 + 0.5 * i, 2.035, 0.14, 0.27, 100 * i) for i, name in enumerate(("jar_eared", "jug_clay", "jar_eared"))]], merge=True)
+    PROPS["rome_street_sausages"] = prop([b(1.6, 0.04, 0.04, 0, 0, 0, BEAM), *[p for i in range(5) for p in (tube([[0, 0.0, 0], [0.02, -0.08, 0], [0, -0.16, 0.02], [-0.03, -0.26, 0]], 0.02, "#7a3222 r0.4", x=-0.62 + 0.14 * i, y=0.02),)], tube([[0.16, -0.42, 0], [0.16, 0.0, 0]], 0.004, STRAW, sides=5), *[find("onion", 0.16 + 0.03 * (-1) ** i, -0.14 - 0.062 * i, 0.012 * (i % 3 - 1), 80 * i, 0.9, tip=(0, 38 * (-1) ** i)) for i in range(6)],
+        find("strainer", 0.46, -0.21, 0, 0, 1.0, tip=(0, -90)), tube([[0.46, -0.06, 0], [0.46, 0.0, 0]], 0.004, IRON, sides=5), b(0.04, 0.3, 0.02, -0.7, 0.02, 0, IRON), b(0.04, 0.3, 0.02, 0.7, 0.02, 0, IRON)], merge=True)
     PROPS["rome_street_shrine"] = prop([b(0.7, 0.07, 0.2, 0, 0, 0.1, "#c9b896 r0.8", r=0.01), b(0.6, 0.78, 0.02, 0, 0.07, 0.01, "#5f2219 r0.8"), *[lathe([[0, 0], [0.04, 0], [0.028, 0.03], [0.026, 0.56], [0.04, 0.6], [0, 0.6]], x, 0.07, 0.14, "#d8ccb0 r0.7", sides=12) for x in (-0.28, 0.28)],
-        prism([[-0.38, 0], [0.38, 0], [0, 0.22]], 0.2, 0, 0.7, 0.1, "#d8ccb0 r0.7"), b(0.7, 0.05, 0.2, 0, 0.66, 0.1, "#d8ccb0 r0.7"), tube([[-0.2, 0.12, 0], [-0.1, 0.2, 0], [0, 0.14, 0], [0.1, 0.22, 0], [0.19, 0.16, 0]], 0.014, "#5c7a3a r0.6", y=0.07, z=0.03), sph(0.05, 0.04, 0.02, 0.2, 0.225, 0.03, "#5c7a3a r0.6", sides=8), *jar(0.1, 0.07, 0.1, 0.03, 0.07)], merge=True)
+        prism([[-0.38, 0], [0.38, 0], [0, 0.22]], 0.2, 0, 0.7, 0.1, "#d8ccb0 r0.7"), b(0.7, 0.05, 0.2, 0, 0.66, 0.1, "#d8ccb0 r0.7"), tube([[-0.2, 0.12, 0], [-0.1, 0.2, 0], [0, 0.14, 0], [0.1, 0.22, 0], [0.19, 0.16, 0]], 0.014, "#5c7a3a r0.6", y=0.07, z=0.03), sph(0.05, 0.04, 0.02, 0.2, 0.225, 0.03, "#5c7a3a r0.6", sides=8), jar("jug_round", 0.1, 0.07, 0.1, 0.08)], merge=True)
     PROPS["rome_street_painted"] = prop([], script=S + "painted")
     PROPS["rome_street_shutters"] = prop([], script=S + "shutters")
     PROPS["rome_street_knocker"] = prop([], script=S + "knocker")
     PROPS["rome_street_cat"] = prop([], script=S + "cat")
     # The bakery
     PROPS["rome_street_oven"] = prop(oven(), script=S + "oven", merge=True)
-    PROPS["rome_street_dough_table"] = prop([s(1.5, 0.07, 0.72, 0, 0.8, 0, WOOD, r=0.015), *[s(0.09, 0.8, 0.09, x, 0, z, WOOD) for x in (-0.66, 0.66) for z in (-0.27, 0.27)], b(1.3, 0.04, 0.6, 0, 0.22, 0, WOOD), *sack(-0.4, 0.26, 0, 0.7), *sack(0.05, 0.26, 0.02, 0.62, "#cbbb94 r0.95", 30), *basket(0.45, 0.26, 0, 0.17, 0.2),
-        cyl(0.5, 0.004, 0, 0.87, 0.06, "#e8dfca r1"), *[sph(0.13, 0.09, 0.13, -0.6 + 0.14 * i, 0.87, -0.22, "#e2d5b6 r0.7", sides=12) for i in range(3)], *jar(0.62, 0.87, -0.2, 0.06, 0.15), lathe([[0, 0], [0.07, 0], [0.12, 0.07], [0.115, 0.07], [0.07, 0.01], [0, 0.01]], -0.52, 0.87, 0.14, CLAY, sides=16), cyl(0.2, 0.004, -0.52, 0.925, 0.14, "#efe8d6 r1")], script=S + "dough", merge=True)
+    PROPS["rome_street_dough_table"] = prop([s(1.5, 0.07, 0.72, 0, 0.8, 0, WOOD, r=0.015), *[s(0.09, 0.8, 0.09, x, 0, z, WOOD) for x in (-0.66, 0.66) for z in (-0.27, 0.27)], b(1.3, 0.04, 0.6, 0, 0.22, 0, WOOD), *sack(-0.4, 0.26, 0, 0.7), *sack(0.05, 0.26, 0.02, 0.62, "#cbbb94 r0.95", 30), find("basket", 0.42, 0.26, 0, 0, 0.8), find("loaf_long", 0.42, 0.275, 0.02, 12, 0.7),
+        cyl(0.5, 0.004, 0, 0.87, 0.06, "#e8dfca r1"), *[find("loaf_seeded", -0.62 + 0.15 * i, 0.87, -0.22, 50 * i, 0.8) for i in range(3)], jar("jug_spouted", 0.6, 0.87, -0.2, 0.15, 120), find("bowl_clay", -0.52, 0.87, 0.12, 0, 1.4), cyl(0.2, 0.004, -0.52, 0.918, 0.12, "#efe8d6 r1")], script=S + "dough", merge=True)
     PROPS["rome_street_mill"] = prop([cyl(1.24, 0.34, 0, 0, 0, "#8f8371 r0.95", solid=True), lathe([[0.6, 0], [0.62, 0.04], [0.56, 0.04]], 0, 0.33, 0, "#6d5a44 r0.8", sides=28), lathe([[0, 0], [0.36, 0], [0.3, 0.12], [0.09, 0.3], [0, 0.3]], 0, 0.34, 0, "#5d5852 r0.95"), hit(0.8, 1.2, 0.8, 0, 0, 0)], script=S + "mill", merge=True)
-    PROPS["rome_street_hatch"] = prop([s(2.2, 0.86, 0.24, 0, 0, 0, "#8a4a38 r0.9"), s(2.26, 0.05, 0.42, 0, 0.86, 0, "#c9b896 r0.8", r=0.012), *loaf(-0.8, 0.91, 0.02, 0.115), *loaf(-0.55, 0.91, -0.04, 0.11, "#b98140 r0.8"), *loaf(-0.68, 0.98, 0.0, 0.105, "#9a6228 r0.8"), *basket(0.72, 0.91, 0, 0.17, 0.12), *[p for i in range(4) for p in loaf(0.72 + 0.08 * math.cos(i * 1.57), 0.99 + 0.02 * (i % 2), 0.08 * math.sin(i * 1.57), 0.065, ["#a8702f r0.8", "#c08a48 r0.8"][i % 2])]], merge=True)
-    PROPS["rome_street_bread_shelf"] = prop([*shelf(1.5, 0.75, 0.17, 0.32), *shelf(1.5, 1.2, 0.17, 0.32), *shelf(1.5, 1.65, 0.17, 0.32), *[p for i in range(5) for k, y in enumerate((0.785, 1.235)) for p in loaf(-0.58 + 0.29 * i, y, 0.17, 0.105 + 0.008 * ((i + k) % 2), ["#a8702f r0.8", "#b98140 r0.8", "#96602a r0.8"][(i + k) % 3])], *sack(-0.4, 1.685, 0.17, 0.5), *jar(0.1, 1.685, 0.17, 0.1, 0.22), *jar(0.4, 1.685, 0.17, 0.08, 0.26, "#8d4630 r0.45")], merge=True)
+    PROPS["rome_street_hatch"] = prop([s(2.2, 0.86, 0.24, 0, 0, 0, "#8a4a38 r0.9"), s(2.26, 0.05, 0.42, 0, 0.86, 0, "#c9b896 r0.8", r=0.012), find("loaf_round", -0.82, 0.91, 0.02, 20), find("loaf_scored", -0.57, 0.91, -0.03, 70), find("loaf_brown", -0.69, 0.985, 0.0, 40, tip=(0, -6)), find("loaf_long", -0.18, 0.91, 0.0, 8),
+        find("basket", 0.72, 0.91, 0, 0, 0.85), *[find(["loaf_seeded", "loaf_brown"][i % 2], 0.72 + x, 0.925 + up, z, 70 * i, 0.72, tip=(8, 6 * (i - 2))) for i, (x, up, z) in enumerate(((-0.1, 0, 0.02), (0.02, 0, -0.045), (0.1, 0, 0.035), (0.0, 0.05, 0.03)))]], merge=True)
+    PROPS["rome_street_bread_shelf"] = prop([*shelf(1.5, 0.75, 0.17, 0.32), *shelf(1.5, 1.2, 0.17, 0.32), *shelf(1.5, 1.65, 0.17, 0.32), *[find(LOAVES[(i + 2 * k) % 5], -0.58 + 0.29 * i, y, 0.17, 47 * i + 80 * k) for i in range(5) for k, y in enumerate((0.785, 1.235))], *sack(-0.4, 1.685, 0.17, 0.5), jar("jar_eared", 0.1, 1.685, 0.17, 0.24, 30), jar("jug_clay", 0.45, 1.685, 0.17, 0.26, 160)], merge=True)
     PROPS["rome_street_sacks"] = prop([*sack(0, 0, 0, 1.15), *sack(0.42, 0, 0.08, 1.05, "#cbbb94 r0.95", 40), *sack(0.18, 0, 0.38, 0.95, LINEN, 80), *sack(0.2, 0.42, 0.08, 0.9, "#d2c39e r0.95", 120), hit(0.8, 0.8, 0.6, 0.2, 0, 0.12)], merge=True)
     PROPS["rome_street_peel"] = prop([tube([[0, 0.02, 0.12], [0, 1.5, 0.04]], 0.016, WOOD), b(0.3, 0.42, 0.018, 0, 1.45, 0.045, WOOD, r=0.008, turn=[-3, 0, 0]), tube([[0.4, 0.02, 0.14], [0.4, 1.4, 0.04]], 0.014, WOOD), b(0.4, 0.09, 0.05, 0.4, 1.38, 0.05, IRON, r=0.01)], merge=True)
     # Cinna's room
@@ -397,26 +393,26 @@ def furniture():
     PROPS["rome_street_papers"] = prop(papers(), merge=True)
     PROPS["rome_street_pinned"] = prop(pinned(), merge=True)
     PROPS["rome_street_scrolls"] = prop([*[b(0.03, 1.9, 0.3, x, 0, 0.15, WOOD) for x in (-0.6, 0, 0.6)], *[b(1.2, 0.03, 0.3, 0, y, 0.15, WOOD) for y in (0.05, 0.5, 0.95, 1.4, 1.87)], b(1.2, 1.9, 0.015, 0, 0, 0.008, DARKWOOD), hit(1.24, 1.9, 0.3, 0, 0, 0.15),
-        *[p for sx in (-0.3, 0.3) for r_, y in enumerate((0.08, 0.53, 0.98, 1.43)) for p in heap(sx, y, r_ + (4 if sx > 0 else 0))]], merge=True)
+        *[p for sx in (-0.3, 0.3) for r_, y in enumerate((0.08, 0.53, 0.98, 1.43)) for p in scrolls(sx, y, r_ + (4 if sx > 0 else 0))]], merge=True)
     # The barber's
     PROPS["rome_street_barber"] = prop([s(0.42, 0.06, 0.38, 0, 0.42, 0, WOOD, r=0.015), *[b(0.05, 0.43, 0.05, x, 0, z, WOOD, r=0.01) for x in (-0.16, 0.16) for z in (-0.14, 0.14)], b(0.36, 0.035, 0.32, 0, 0.48, 0, CRIMSON, r=0.016), # The shelf behind
-        s(1.9, 0.05, 0.3, 0, 0.87, -0.98, WOOD, r=0.01), *[s(0.05, 0.87, 0.26, x, 0, -0.98, WOOD) for x in (-0.88, 0.88)], *jar(-0.8, 0.92, -1.0, 0.05, 0.14, "#8d4630 r0.45"), *jar(-0.66, 0.92, -0.98, 0.04, 0.1), *jar(-0.54, 0.92, -1.02, 0.045, 0.17, "#b98b5c r0.85"),
+        s(1.9, 0.05, 0.3, 0, 0.87, -0.98, WOOD, r=0.01), *[s(0.05, 0.87, 0.26, x, 0, -0.98, WOOD) for x in (-0.88, 0.88)], jar("flask", -0.82, 0.92, -1.0, 0.18), jar("jug_round", -0.67, 0.92, -0.97, 0.12, 60), jar("jug_bronze", -0.52, 0.92, -1.0, 0.2, 200),
         lathe([[0, 0.01], [0.09, 0], [0.16, 0.06], [0.17, 0.075], [0.155, 0.07], [0.09, 0.012], [0, 0.015]], -0.2, 0.92, -0.96, BRONZE), cyl(0.28, 0.003, -0.2, 0.965, -0.96, "#8fa3a8 r0.08"), b(0.34, 0.025, 0.22, 0.22, 0.92, -0.98, LINEN, r=0.01), b(0.32, 0.025, 0.21, 0.22, 0.945, -0.985, "#cbbb94 r0.95", r=0.01), b(0.16, 0.006, 0.05, 0.22, 0.972, -0.96, "#d8c08a r0.5"), *[b(0.003, 0.006, 0.03, 0.145 + 0.01 * i, 0.972, -0.925, "#d8c08a r0.5") for i in range(16)]],
         script=S + "barber", merge=True, seats=[{"at": [0, 0.515, 0], "size": [0.46, 1.0, 0.44]}])
     # The street
     PROPS["rome_street_fountain"] = prop(fountain(), models=[model("lion_head", 0, 0.76, -0.22, scale=0.85)], script=S + "fountain", merge=True)
     PROPS["rome_street_step"] = prop([s(1.2, 0.18, 0.62, 0, 0, 0, "#a59a84 r0.9", r=0.02), s(1.1, 0.12, 0.5, 0, 0.18, -0.04, "#b1a68f r0.9", r=0.02)], script=S + "bones", merge=True)
     PROPS["rome_street_image"] = prop([*plinth(0.46, 1.05, 0.46), b(0.3, 0.08, 0.012, 0, 0.62, 0.236, "#7a5a30 r0.42 m0.85"), hit(0.4, 0.6, 0.34, 0, 1.05, 0)], models=[{"scene": "res://art/models/rome_bust/rome_bust.glb", "at": [0, 1.05, 0]}], script=S + "image", merge=True)
-    PROPS["rome_street_washing"] = prop([s(0.11, 2.75, 0.11, x, 0, 0, BEAM) for x in (-3.86, 3.62)] + [b(0.34, 0.07, 0.07, x, 2.39, 0, BEAM) for x in (-3.75, 3.72)] + basket(4.0, 0, 0.35, 0.24, 0.26) + [b(0.3, 0.12, 0.26, 4.0, 0.2, 0.35, "#e2d6ba r0.95", r=0.05, turn=[0, 20, 6]), b(0.2, 0.08, 0.2, 4.05, 0.3, 0.33, "#d8a097 r0.95", r=0.035)], script=S + "washing", merge=True)
-    PROPS["rome_street_painter"] = prop([lathe([[0, 0], [0.09, 0], [0.11, 0.18], [0.1, 0.18], [0.085, 0.02], [0, 0.02]], 1.42, 0, 0.35, CLAY, sides=16), cyl(0.19, 0.004, 1.42, 0.15, 0.35, "#8c1f17 r0.4"), tube([[0, 0.12, 0], [0.1, 0.36, 0.02]], 0.009, WOOD, x=1.42, z=0.35), lathe([[0, 0], [0.1, 0], [0.12, 0.2], [0.11, 0.2], [0.095, 0.02], [0, 0.02]], 1.72, 0, 0.3, "#8f8371 r0.9", sides=16), cyl(0.2, 0.004, 1.72, 0.17, 0.3, "#e4dcc8 r0.7")], script=S + "painter", merge=True)
+    PROPS["rome_street_washing"] = prop([s(0.11, 2.75, 0.11, x, 0, 0, BEAM) for x in (-3.86, 3.62)] + [b(0.34, 0.07, 0.07, x, 2.39, 0, BEAM) for x in (-3.75, 3.72)] + [find("basket", 4.0, 0, 0.35, 0, 1.15)] + [b(0.36, 0.13, 0.26, 4.0, 0.05, 0.35, "#e2d6ba r0.95", r=0.05, turn=[0, 20, 6]), b(0.24, 0.08, 0.2, 4.05, 0.155, 0.33, "#d8a097 r0.95", r=0.035)], script=S + "washing", merge=True)
+    PROPS["rome_street_painter"] = prop([find("pot_cooking", 1.42, 0, 0.35, 0), cyl(0.175, 0.004, 1.42, 0.135, 0.35, "#8c1f17 r0.4"), tube([[0, 0.12, 0], [0.1, 0.36, 0.02]], 0.009, WOOD, x=1.42, z=0.35), find("pot_cooking", 1.72, 0, 0.3, 130, 1.1), cyl(0.19, 0.004, 1.72, 0.15, 0.3, "#e4dcc8 r0.7")], script=S + "painter", merge=True)
     PROPS["rome_street_board"] = prop([b(1.5, 1.0, 0.03, 0, 1.15, 0.015, WOOD), *[b(1.5, 0.05, 0.05, 0, y, 0.03, BEAM) for y in (1.12, 2.13)], *[b(0.05, 1.06, 0.05, x, 1.12, 0.03, BEAM) for x in (-0.75, 0.75)], *tile_roof(1.66, 0.26, 0.09, 0, 2.3, 0)], merge=True)
     PROPS["rome_street_cart"] = prop(cart(), merge=True)
     PROPS["rome_street_arch"] = prop([prism([[-1.3, 0], [-1.3, 1.5], [1.3, 1.5], [1.3, 0], *[[1.2 * math.cos(math.pi * i / 16), 0.95 * math.sin(math.pi * i / 16)] for i in range(17)]], 0.6, 0, 2.2, 0, "#b8a07c r0.9"),
         *[b(0.16, 0.19, 0.66, 1.275 * math.cos(math.pi * (i + 0.5) / 11), 2.16 + 1.03 * math.sin(math.pi * (i + 0.5) / 11), 0, ["#a89a82 r0.9", "#b9ab90 r0.9"][i % 2], turn=[0, 0, math.degrees(math.atan2(0.98 * math.sin(math.pi * (i + 0.5) / 11), 1.2 * math.cos(math.pi * (i + 0.5) / 11))) - 90], r=0.01) for i in range(11)],
         *[b(0.2, 0.1, 0.7, x, 2.12, 0, "#b9ab90 r0.9", r=0.01) for x in (-1.2, 1.2)], *[b(0.12, 2.12, 0.6, x, 0, 0, "#a89a82 r0.9", solid=True) for x in (-1.24, 1.24)], *ivy(0.75, 2.6, 3.7, 0.7, 0.29, 51, 0.8)], merge=True)
     PROPS["rome_street_stones"] = prop([p for i in range(4) for p in (b(0.55, 0.055, 0.34, -1.05 + 0.7 * i, 0, dice.uniform(-0.05, 0.05), "#8f8676 r0.95", r=0.02, turn=[0, dice.uniform(-6, 6), 0]),)], merge=True)
-    PROPS["rome_street_pots"] = prop([*pot_plant(0, 0, 0, "red", 1.7, 61), *pot_plant(0.42, 0, 0.1, "green", 1.3, 62), hit(0.7, 0.4, 0.4, 0.2, 0, 0.05)], merge=True)
-    PROPS["rome_street_crates"] = prop([hit(0.86, 0.36, 0.44, 0, 0, 0), hit(0.5, 0.34, 0.4, 0.05, 0.36, 0), *cabbages(0.02, 0.6, 0)], models=[model("wooden_crate_01", only=["wooden_crate_01"]), model("wooden_crate_01", 0.02, 0.33, 0, 8, 0.8, only=["wooden_crate_01"])], merge=True)
+    PROPS["rome_street_pots"] = prop([*pot_plant(0, 0, 0, "red", 1.7, 61, True), *pot_plant(0.42, 0, 0.1, "green", 1.3, 62, True), hit(0.7, 0.4, 0.4, 0.2, 0, 0.05)], merge=True)
+    PROPS["rome_street_crates"] = prop([hit(0.86, 0.36, 0.44, 0, 0, 0), hit(0.5, 0.34, 0.4, 0.05, 0.36, 0), b(0.58, 0.15, 0.27, 0.02, 0.36, 0.005, STRAW), *heap(["onion"], 20, 0.02, 0.5, 0.005, 0.54, 0.25, 4, 1.15)], models=[model("wooden_crate_01", only=["wooden_crate_01"]), model("wooden_crate_01", 0.02, 0.33, 0, 8, 0.8, only=["wooden_crate_01"])], merge=True)
     PROPS["rome_street_overhead"] = prop(overhead(), merge=True)
     PROPS["rome_street_lean_to"] = prop([*[s(0.12, 2.2, 0.12, x, 0, 2.2, BEAM) for x in (-1.6, 1.6)], b(3.5, 0.12, 0.12, 0, 2.2, 2.2, BEAM), *[b(0.08, 0.08, 2.4, x, 2.42, 1.15, BEAM, turn=[8, 0, 0]) for x in (-1.5, -0.5, 0.5, 1.5)], *tile_roof(3.6, 2.5, 0.42, 0, 2.9, 0),
         *[b(dice.uniform(0.2, 0.4), 0.004, 0.012, dice.uniform(-1.6, 1.6), 0.002 + 0.002 * (i % 4), dice.uniform(0.1, 2.0), STRAW, turn=[0, dice.uniform(0, 180), 0]) for i in range(130)], b(0.95, 0.42, 0.5, -1.05, 0, 0.35, STRAW, r=0.06, solid=True), b(0.9, 0.4, 0.46, -1.0, 0.42, 0.33, "#a88c50 r0.95", r=0.06)], merge=True)
@@ -441,10 +437,6 @@ def hide(x, y, z, w, h, mat, seed):
     return [prism(pts, 0.01, x, y - h, z, mat), b(w * 0.92, 0.03, 0.06, x, y - 0.015, z, mat, r=0.012)]
 
 
-def cup_(x, y, z):
-    return [lathe([[0, 0], [0.028, 0], [0.024, 0.012], [0.038, 0.035], [0.042, 0.085], [0.037, 0.085], [0.03, 0.03], [0, 0.02]], x, y, z, CLAY, sides=12)]
-
-
 def counter():
     top, w, d = 0.95, 3.2, 0.74
     parts = [s(w, top - 0.05, d - 0.08, 0, 0, 0, "#8a3a2c r0.85"), b(w, 0.2, d - 0.04, 0, 0, 0, "#6b5f4e r0.95")]
@@ -464,7 +456,7 @@ def counter():
         parts += [b(0.86, 0.5, 0.012, -1.02 + 1.02 * i, 0.3, d / 2 - 0.036, ["#c9a25c r0.85", "#5f2219 r0.8", "#c9a25c r0.85"][i]), b(0.8, 0.44, 0.014, -1.02 + 1.02 * i, 0.33, d / 2 - 0.035, ["#7d3226 r0.85", "#c9a25c r0.85", "#7d3226 r0.85"][i])]
     parts += [*painted_jug(-1.02, 0.36, d / 2 - 0.026), *painted_fish(0, 0.5, d / 2 - 0.026), *painted_jug(1.02, 0.36, d / 2 - 0.026)]
     # The washing tub at the end
-    parts += [lathe([[0, 0], [0.13, 0], [0.18, 0.1], [0.165, 0.1], [0.12, 0.015], [0, 0.015]], 1.32, top, 0, WOOD, sides=20), cyl(0.31, 0.003, 1.32, top + 0.07, 0, "#7f8f92 r0.08"), lathe([[0, 0], [0.05, 0], [0.09, 0.03], [0.085, 0.035], [0, 0.012]], 1.36, top + 0.055, 0.02, CLAY, sides=14, turn=[24, 0, 10])]
+    parts += [lathe([[0, 0], [0.13, 0], [0.18, 0.1], [0.165, 0.1], [0.12, 0.015], [0, 0.015]], 1.32, top, 0, WOOD, sides=20), cyl(0.31, 0.003, 1.32, top + 0.07, 0, "#7f8f92 r0.08"), find("bowl_clay", 1.35, top + 0.055, 0.02, 0, 1.0, tip=(24, 10))]
     return parts
 
 
@@ -479,7 +471,7 @@ def painted_fish(x, y, z):
 
 def hearth():
     """A raised brick hearth with a pot on a trivet, and shelves of goods beside it. The pot is at x -0.35."""
-    parts = [s(2.6, 0.72, 0.7, 0, 0, -0.02, "#8a4a38 r0.95"), s(2.66, 0.08, 0.78, 0, 0.72, 0.0, "#a59a84 r0.9", r=0.012), hit(0.5, 0.42, 0.5, -0.35, 0.8, 0.1)]
+    parts = [s(2.6, 0.72, 0.7, 0, 0, -0.02, "#8a4a38 r0.95"), s(2.66, 0.08, 0.78, 0, 0.72, 0.0, "#a59a84 r0.9", r=0.012), hit(0.5, 0.58, 0.5, -0.35, 0.8, 0.1)]
     r = random.Random(9)
     for k in range(8):
         for i in range(12):
@@ -487,17 +479,17 @@ def hearth():
     for x in (-0.9, 0.5): # Two arches for firewood
         parts += [prism([[-0.24, 0], [0.24, 0], *[[0.24 * math.cos(math.pi * i / 10), 0.28 + 0.2 * math.sin(math.pi * i / 10)] for i in range(11)]], 0.03, x, 0.05, 0.335, DARK), *[cyl(0.075, 0.1, x - 0.14 + 0.09 * i, 0.03 + (0.07 if i % 2 else 0), 0.35, ["#5f4429 r0.9", "#73542f r0.9"][i % 2], turn=[90, 0, 0]) for i in range(4)]]
     parts += [sph(0.5, 0.07, 0.4, -0.35, 0.78, 0.12, "#ff5a1c g1.4", sides=14), *[cyl(0.05, 0.34, -0.35 + 0.1 * math.cos(a), 0.66, 0.12 + 0.1 * math.sin(a), "#2c211b r1", turn=[80, math.degrees(a), 0]) for a in (0.3, 1.7, 2.9, 4.4)]]
-    parts += [tube([[0.24 * math.cos(a), 0.0, 0.24 * math.sin(a)], [0.2 * math.cos(a), 0.2, 0.2 * math.sin(a)]], 0.012, IRON, x=-0.35, y=0.8, z=0.12, sides=6) for a in (0.6, 2.7, 4.8)]
-    parts += [lathe([[0, 0], [0.16, 0.01], [0.25, 0.1], [0.25, 0.2], [0.22, 0.25], [0.245, 0.27], [0.225, 0.27], [0.2, 0.24], [0, 0.2]], -0.35, 0.98, 0.12, "#4a3f36 r0.55 m0.5", sides=28), *[tube([[0.24 * i, 0.22, 0], [0.31 * i, 0.24, 0], [0.31 * i, 0.16, 0], [0.24 * i, 0.15, 0]], 0.01, IRON, x=-0.35, y=0.98, z=0.12) for i in (-1, 1)]]
+    parts += [tube([[0.24 * math.cos(a), 0.0, 0.24 * math.sin(a)], [0.13 * math.cos(a), 0.2, 0.13 * math.sin(a)]], 0.012, IRON, x=-0.35, y=0.8, z=0.12, sides=6) for a in (0.6, 2.7, 4.8)]
+    parts += [find("pot_cooking", -0.35, 0.98, 0.12, 0, 2.2)] # street_pot.gd fills it.
     # Goods, in two rows of three on stepped shelves
     parts += [s(1.0, 0.2, 0.3, 0.72, 0.8, -0.02, WOOD), s(1.0, 0.04, 0.24, 0.72, 1.38, -0.1, WOOD), *[b(0.04, 0.62, 0.22, x, 0.8, -0.12, WOOD) for x in (0.22, 1.22)]]
-    parts += basket(0.42, 1.0, 0.0, 0.11, 0.1) + [sph(0.075, 0.08, 0.075, 0.42 + 0.05 * math.cos(i * 1.6), 1.07 + 0.03 * (i > 3), 0.05 * math.sin(i * 1.6), "#c08a4a r0.4", sides=10) for i in range(5)]
-    parts += [lathe([[0, 0], [0.06, 0], [0.11, 0.07], [0.1, 0.07], [0, 0.05]], 0.72, 1.0, 0.0, CLAY, sides=16), sph(0.17, 0.05, 0.17, 0.72, 1.035, 0.0, "#8c5a2c r0.7", sides=12)]
-    parts += [lathe([[0, 0], [0.07, 0], [0.12, 0.03], [0.11, 0.035], [0, 0.015]], 1.02, 1.0, 0.0, "#8d4630 r0.45", sides=16), *[tube([[-0.07, 0, 0], [0, 0.012, 0.02 * (i - 1)], [0.07, 0, 0]], 0.02, "#7a3222 r0.4", x=1.02, y=1.045 + 0.01 * i, z=-0.03 + 0.035 * i) for i in range(3)]]
-    parts += [*jar(0.42, 1.42, -0.1, 0.06, 0.2, "#4a3a2c r0.5"), *jar(0.72, 1.42, -0.1, 0.075, 0.16, "#c98a2c r0.35"), lathe([[0, 0], [0.05, 0], [0.075, 0.05], [0.068, 0.05], [0, 0.03]], 1.02, 1.42, -0.1, CLAY, sides=14), sph(0.11, 0.04, 0.11, 1.02, 1.445, -0.1, "#221c18 r0.8", sides=10)]
+    parts += [find("basket", 0.42, 1.0, -0.01, 0, 0.58), *heap(["onion"], 6, 0.42, 1.01, -0.01, 0.22, 0.15, 2, 0.9)]
+    parts += [find("bowl_clay", 0.72, 1.0, 0.0, 30, 1.15), sph(0.165, 0.05, 0.165, 0.72, 1.027, 0.0, "#8c5a2c r0.7", sides=14)]
+    parts += [find("bowl_red", 1.02, 1.0, 0.0, 0, 1.1), *[tube([[-0.07, 0, 0], [0, 0.012, 0.02 * (i - 1)], [0.07, 0, 0]], 0.02, "#7a3222 r0.4", x=1.02, y=1.062 + 0.012 * (i % 2), z=-0.04 + 0.04 * i) for i in range(3)]]
+    parts += [jar("jug_round", 0.42, 1.42, -0.1, 0.2, 90), jar("jar_eared", 0.72, 1.42, -0.1, 0.19, 20), find("bowl_clay", 1.02, 1.42, -0.1, 60, 0.85), sph(0.115, 0.035, 0.115, 1.02, 1.441, -0.1, "#221c18 r0.8", sides=12)]
     # A plaster hood
     parts += [prism([[-0.75, 0], [0.75, 0], [0.3, 0.95], [-0.3, 0.95]], 0.62, -0.35, 2.0, -0.02, "#c9b48c r0.95"), b(1.6, 0.09, 0.7, -0.35, 1.94, -0.02, BEAM), *[tube([[0, 0, 0], [0, -0.16, 0]], 0.006, IRON, x=x, y=1.94, z=0.3, sides=5) for x in (-0.95, -0.75, 0.05)],
-              lathe([[0, 0], [0.09, 0.0], [0.1, 0.05], [0.09, 0.05], [0, 0.01]], -0.95, 1.7, 0.32, BRONZE, sides=16, turn=[80, 0, 0]), lathe([[0, 0], [0.07, 0.0], [0.08, 0.05], [0.07, 0.05], [0, 0.01]], -0.75, 1.72, 0.32, BRONZE, sides=16, turn=[80, 0, 0])]
+              find("strainer", -0.95, 1.615, 0.3, 0, 1.0, tip=(0, -90)), jar("jug_bronze", -0.75, 1.595, 0.3, 0.19, 90)]
     return parts
 
 
@@ -562,7 +554,7 @@ def pinned():
     return parts
 
 
-def heap(x, y, seed):
+def scrolls(x, y, seed):
     r = random.Random(seed + 90)
     return [p for i in range(9) for p in (cyl(0.055, 0.27, x - 0.2 + 0.1 * (i % 5) + (0.05 if i > 4 else 0), y - 0.11 + (0.05 if i > 4 else 0), 0.16, r.choice(["#dccba0 r0.95", "#e6d9b4 r0.95", "#c4ad7a r0.95", "#7c2f25 r0.8"]), turn=[90, 0, 0]),)]
 
@@ -583,12 +575,8 @@ def cart():
     for z in (-0.52, 0.52):
         parts += [lathe([[0.36, 0], [0.42, 0.0], [0.42, 0.05], [0.36, 0.05]], -0.12, 0.395, z, DARKWOOD, sides=26, turn=[90, 0, 0]), cyl(0.13, 0.12, -0.12, 0.36, z, DARKWOOD, turn=[90, 0, 0]), *[b(0.035, 0.74, 0.03, -0.12, 0.05, z, WOOD, turn=[0, 0, 30 * k]) for k in range(6)]]
     for i, x in enumerate((-0.52, -0.12, 0.28)):
-        parts += [lathe([[0, 0], [0.05, 0.02], [0.13, 0.2], [0.14, 0.32], [0.06, 0.44], [0.05, 0.56], [0.07, 0.58], [0, 0.57]], x, 0.72, 0.12 - 0.2 * (i % 2), [CLAY, "#b98b5c r0.85", "#8d4630 r0.6"][i], sides=16, turn=[8, 0, -6 + 8 * i])]
+        parts += [find("amphora", x, 0.7, 0.12 - 0.2 * (i % 2), 100 * i, 0.64, tip=(8, -6 + 8 * i))]
     return parts
-
-
-def cabbages(x, y, z):
-    return [q for i in range(5) for q in (sph(0.2, 0.17, 0.2, x - 0.16 + 0.16 * (i % 3), y + 0.04 * (i // 3), z - 0.06 + 0.13 * (i // 3), ["#6d8a4c r0.7", "#7d9a5a r0.7", "#5d7a44 r0.7"][i % 3], sides=9),)]
 
 
 def overhead():

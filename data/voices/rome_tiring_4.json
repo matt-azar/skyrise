@@ -42,7 +42,8 @@
 		},
 		"4_3_1": {
 			"voice": "bm_lewis",
-			"text": "Remember March, the Ides of March remember"
+			"text": "Remember March, the Ides of March remember",
+			"say": "Remember March, the eyeds of March remember"
 		},
 		"4_3_2": {
 			"voice": "bm_daniel",

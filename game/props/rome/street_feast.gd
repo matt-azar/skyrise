@@ -19,12 +19,13 @@ var _glow: OmniLight3D
 func _ready() -> void:
 	add_to_group(GROUP)
 	_plain = pivot(Vector3.ZERO)
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0, 0.006), Vector2(0.03, 0), Vector2(0.07, 0.04), Vector2(0.08, 0.06), Vector2(0.072, 0.06), Vector2(0.03, 0.012), Vector2(0, 0.012)], Vector3(-0.3, 0.76, 0.06), RomeStreetVessel.CLAY)
-	made.cylinder(0.066, 0.002, Vector3(-0.3, 0.806, 0.06), "#6d7a80 r0.08")
-	made.ball(Vector3(0.13, 0.07, 0.1), Vector3(0.12, 0.79, 0.1), "#8a5a30 r0.8")
-	made.cylinder(0.045, 0.004, Vector3(0.185, 0.795, 0.1), "#d8c8a0 r0.9", Vector3(0, 0, 90))
-	part(made.build(), Vector3.ZERO, _plain)
+	part(RomeFinds.mesh("bowl_clay"), Vector3(-0.3, 0.76, 0.06), _plain)
+	cylinder(0.073, 0.002, Vector3(-0.3, 0.802, 0.06), "#6d7a80 r0.08", _plain)
+	var heel := RomeStreetLoaf.build(0.5, 4)
+	heel.position = Vector3(0.12, 0.76, 0.1)
+	for i: int in range(3, RomeStreetLoaf.WEDGES):
+		heel.get_child(i).set(&"visible", false)
+	_plain.add_child(heel)
 
 
 ## Lays the table for the dream, or clears it away. It is only built when it is dreamt.
@@ -57,9 +58,10 @@ func dream(now: bool) -> void:
 		var turn := i * 2.4
 		var out := 0.105 * sqrt(i / 34.0)
 		chair.ball(Vector3.ONE * 0.036, Vector3(-0.36 + cos(turn) * out, 0.865 + (0.105 - out) * 0.6, -0.08 + sin(turn) * out), ["#3a1838 r0.25", "#5a2440 r0.25"][i % 2], Vector3.ZERO, 8)
-	for i: int in 9:
-		var turn := i * 2.4
-		chair.ball(Vector3(0.075, 0.07, 0.075), Vector3(0.38 + cos(turn) * 0.075 * float(i > 0), 0.87 + (0.05 if i < 3 else 0.0), -0.08 + sin(turn) * 0.075), ["#a83a24 r0.35", "#c9902e r0.4"][i % 2], Vector3.ZERO, 12)
+	for i: int in 8: # Six in a ring and two on top.
+		var turn := TAU * i / 6.0 if i < 6 else PI * i + 0.5
+		var fruit := part(RomeFinds.mesh(["apple_red", "pomegranate", "apple_gold"][i % 3]), Vector3(0.38 + cos(turn) * (0.1 if i < 6 else 0.05), 0.842 if i < 6 else 0.905, -0.08 + sin(turn) * (0.1 if i < 6 else 0.05)), _laid)
+		fruit.rotation = Vector3(0.3, i * 1.7, 0.2)
 	for i: int in 22: # Laurel, on the back of the chair.
 		var turn := PI * (1.12 + 0.76 * 0.5) - TAU * 0.88 * i / 21.0
 		chair.ball(Vector3(0.075, 0.026, 0.012), Vector3(cos(turn) * 0.15, 1.36 + sin(turn) * 0.15, -0.9), ["#5c7a3a r0.5", "#7d9248 r0.5"][i % 2], Vector3(0, 0, rad_to_deg(turn) + (62.0 if i % 2 == 0 else 118.0)), 8)
@@ -69,10 +71,10 @@ func dream(now: bool) -> void:
 	_laid.add_child(RomeStreet.cloth(mantle, Vector3.RIGHT, 0.6, Blocks.material("rome_crimson"), 0.022, 3.5))
 	for i: int in CUPS.size():
 		var cup := pivot(CUPS[i], _laid)
-		var goblet := BowlingAssembly.new()
-		goblet.lathe([Vector2(0, 0.004), Vector2(0.036, 0), Vector2(0.034, 0.008), Vector2(0.008, 0.02), Vector2(0.007, 0.06), Vector2(0.014, 0.068), Vector2(0.036, 0.085), Vector2(0.043, 0.125), Vector2(0.041, 0.155), Vector2(0.038, 0.155), Vector2(0.036, 0.1), Vector2(0, 0.08)], Vector3.ZERO, BRASS, Vector3.ZERO, 22)
-		part(goblet.build(), Vector3.ZERO, cup)
-		var wine := cylinder(0.037, 0.002, Vector3(0, 0.09, 0), WINE, cup)
+		var goblet := part(RomeFinds.mesh("cup_tall"), Vector3.ZERO, cup)
+		goblet.scale = Vector3.ONE * 0.85
+		goblet.material_override = Blocks.material(BRASS)
+		var wine := cylinder(0.045, 0.002, Vector3(0, 0.09, 0), WINE, cup)
 		wine.scale = Vector3(0.5, 1, 0.5)
 		_wine.append(wine)
 		_cups.append(cup)

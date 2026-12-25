@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from 2a4b1d348685b434cc4389189dbe0b98 as 187f55444bf055ca347b654f6d1fb79e
+; built from c939b0f95a79d72043fdf83e53797988 as dbe986593d278b1a06b48d7761c6d7ea
 
-[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/rome/heavens_drop.gd" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_2dc94e54c0"]
-resource_name = "#5a3a22 r0.7"
-albedo_color = Color(0.3529412, 0.22745098, 0.13333334, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/rome/heavens_drop.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_e63794ed86"]
 resource_name = "#8a5a34 r0.5"
@@ -27,7 +23,7 @@ _surfaces = [{
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
 "lods": [0.16294181, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA")],
-"material": ExtResource("ext_1"),
+"material": ExtResource("ext_2"),
 "name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -39,8 +35,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_2dc94e54c0"),
-"name": "#5a3a22 r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -78,7 +74,7 @@ blend_shape_mode = 0
 size = Vector3(0.099999994, 1.3, 0.099999994)
 
 [node name="RomeHeavensDrop" type="StaticBody3D" unique_id=538531142]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
