@@ -14,7 +14,7 @@ const LONGEST_LOOK := 4.0 # Seconds for all but the fewest frames, however slow 
 ## Counts every pipeline Godot has to wait for. The rest it makes in the background.
 const PIPELINES: Array[Performance.Monitor] = [Performance.PIPELINE_COMPILATIONS_MESH,
 		Performance.PIPELINE_COMPILATIONS_SURFACE, Performance.PIPELINE_COMPILATIONS_DRAW]
-## Says which shaders were made ready. It lies with Godot's own, so both go together.
+## Says which shaders the last start had. It lies with Godot's own, so both go together.
 const PREPARED := "user://shader_cache/prepared.txt"
 const OPEN_AIR := preload("res://art/blue_hour.tres")
 const UNDERGROUND := preload("res://art/underground.tres")
@@ -22,7 +22,8 @@ const UNDERGROUND := preload("res://art/underground.tres")
 var playing := false
 ## How far starting has come, from 0 to 1, for the loading screen.
 var progress := 0.0
-## True while all shaders are made ready, which only the first start after an update does.
+## True while starting for the first time after an update, when the card has shaders to
+## make ready, which takes longer.
 var is_first_start := false
 
 var _is_closing := false
@@ -203,15 +204,9 @@ func _start() -> void:
 	get_viewport().disable_3d = is_seen # Drawing it behind the loading screen would only slow that down.
 	is_first_start = is_seen and FileAccess.get_file_as_string(PREPARED) != shaders
 	var floor_from := 0.0
-	if is_first_start or Args.has("warm"):
+	if Args.has("warm"):
 		floor_from = 0.5
 		await floors.compile_all(func(share: float) -> void: progress = share * floor_from)
-		if is_first_start:
-			DirAccess.make_dir_recursive_absolute(PREPARED.get_base_dir())
-			var file := FileAccess.open(PREPARED, FileAccess.WRITE)
-			if file != null:
-				file.store_string(shaders)
-		is_first_start = false
 	Lettering.prepare(self)
 	floors.progressed.connect(func(share: float) -> void: progress = lerpf(floor_from, 0.9, share))
 	var resumed := int(saved.get("level", 0)) == level
@@ -231,6 +226,11 @@ func _start() -> void:
 		elevator.open_doors()
 	if is_seen:
 		await _look_around()
+	if is_first_start:
+		DirAccess.make_dir_recursive_absolute(PREPARED.get_base_dir())
+		var file := FileAccess.open(PREPARED, FileAccess.WRITE)
+		if file != null:
+			file.store_string(shaders)
 	floors.announce()
 
 

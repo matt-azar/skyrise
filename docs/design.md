@@ -89,7 +89,7 @@ Each floor has one look, and new things on it keep to that.
 
 ## How it fits together
 
-`game/start.tscn` runs first. It is the loading screen, which reads the game, and goes once the player can move. The first start after an update also makes every floor's shaders ready behind it. `game/main.tscn` holds the sky, city, elevator and player. `FloorManager` adds one floor at its true height, so a single city gives the right view from every level.
+`game/start.tscn` runs first. It is the loading screen, which reads the game, and goes once the player can move. `game/main.tscn` holds the sky, city, elevator and player. `FloorManager` adds one floor at its true height, so a single city gives the right view from every level.
 
 **Elevator.** The rig is the cab, both sets of doors and their buttons, and it sits at the current level. On a ride the doors shut, the old floor unloads, the rig and player jump to the new height unseen, the next floor loads in the background, and the doors open. The doors never close on the player, and stepping out cancels the ride.
 
