@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 69589dd370f48415b60640fbd4e63245 as bb115784468a7e070ed43f8db26758eb
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b11_minos.gd" id="ext_1"]
+
+[node name="B11Minos" type="StaticBody3D" unique_id=1909287134]
+script = ExtResource("ext_1")

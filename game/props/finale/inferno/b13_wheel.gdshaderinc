@@ -4,27 +4,34 @@
 uniform float wheel_turn = 0.0; // Radians.
 uniform vec3 wheel_at = vec3(0.0, 18.0, 0.0);
 
-float wheel_bar(float off, float half_width, float soft) {
-	return 1.0 - smoothstep(half_width - soft, half_width + soft, abs(off));
+// The two numbers that turn a place back with the wheel.
+vec2 wheel_way() {
+	return vec2(cos(wheel_turn), sin(wheel_turn));
 }
 
 // How much of the light comes past the wheel to a place.
-float wheel_passes(vec3 at, vec3 light) {
+float wheel_passes(vec3 at, vec3 light, vec2 turned) {
 	vec3 way = light - at;
 	float t = (wheel_at.z - at.z) / (abs(way.z) < 0.001 ? 0.001 : way.z);
+	if (t < 0.0 || t > 1.0) {
+		return 1.0;
+	}
 	vec2 q = (at + way * t - wheel_at).xy;
 	float r = length(q);
 	float soft = 0.03 + 0.011 * t * length(way);
-	float turned = atan(q.x, q.y) - wheel_turn;
-	float eighth = (fract(turned / 0.785398 + 0.5) - 0.5) * 0.785398;
-	float dark = wheel_bar(r - 10.15, 0.85, soft);
-	dark = max(dark, wheel_bar(r - 5.15, 0.45, soft));
-	dark = max(dark, wheel_bar(r, 1.5, soft));
-	dark = max(dark, wheel_bar(eighth * r, 0.36, soft) * step(r, 10.5));
-	dark = max(dark, wheel_bar(length(vec2(eighth * r, (r - 12.0) * 0.7)), 0.8, soft));
-	dark = max(dark, wheel_bar(length(vec2(q.x * 2.3, q.y + 0.4)), 3.6, soft)); // Fortune.
-	dark = max(dark, wheel_bar(q.x, 0.35, soft) * step(0.0, q.y));
-	return 1.0 - dark * 0.93 * step(0.0, t) * step(t, 1.0);
+	// The eight spokes are alike, so one of them is enough.
+	vec2 e = abs(vec2(q.x * turned.x - q.y * turned.y, q.x * turned.y + q.y * turned.x));
+	e = vec2(min(e.x, e.y), max(e.x, e.y));
+	vec2 slant = abs(vec2(e.x - e.y, e.x + e.y)) * 0.70711;
+	e = slant.x < e.x ? slant : e;
+	// How far it is to the nearest edge, and less than nothing inside.
+	float off = min(abs(r - 10.15) - 0.85, abs(r - 5.15) - 0.45);
+	off = min(off, r - 1.5);
+	off = min(off, max(e.x - 0.36, r - 10.5));
+	off = min(off, length(vec2(e.x, (r - 12.0) * 0.7)) - 0.8);
+	off = min(off, length(vec2(q.x * 2.3, q.y + 0.4)) - 3.6); // Fortune.
+	off = min(off, max(abs(q.x) - 0.35, -q.y));
+	return 0.07 + 0.93 * smoothstep(-soft, soft, off);
 }
 
 // The lit gold in the middle of the hall lights everything around it, from low down.

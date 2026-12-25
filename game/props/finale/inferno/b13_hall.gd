@@ -94,6 +94,8 @@ func light_on_groove(degrees: float) -> float:
 func _follow(material: ShaderMaterial) -> void:
 	material.set_shader_parameter(&"wheel_at", to_global(CENTER))
 	material.set_shader_parameter(&"wheel_turn", turn)
+	if material.shader != SHAFTS:
+		material.set_shader_parameter(&"noise", FinaleNoise.block())
 	_lit.append(material)
 
 
@@ -237,26 +239,53 @@ func _stand_in_the_way(kind: String, row: Array) -> void:
 
 func _add_coins() -> void:
 	var material := stone(Color("#5a4426"), 0.0, 0.6, 0.0, Vector2(0.6, 0.3))
+	var plain := _plain_coin()
 	var sectors: Array[Array] = []
 	for i: int in SECTORS:
 		sectors.append([])
 	for row: Array in places.coins:
 		sectors[int(fposmod(atan2(row[0], row[2]), TAU) / TAU * SECTORS) % SECTORS].append(row)
 	for rows: Array in sectors:
-		var many := MultiMesh.new()
-		many.transform_format = MultiMesh.TRANSFORM_3D
-		many.mesh = thing("coin")
-		many.instance_count = rows.size()
-		for i: int in rows.size():
-			var row: Array = rows[i]
-			var size := 1.15 + 0.5 * fposmod(row[3] * 7.0, 1.0)
-			many.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(row[4], row[3], 0)).scaled(Vector3.ONE * size), Vector3(row[0], row[1] + 0.012 * row[4], row[2])))
-		var node := MultiMeshInstance3D.new()
-		node.multimesh = many
-		node.material_override = material
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		node.visibility_range_end = 30.0
-		add_child(node)
+		# Farther off they are flat.
+		for far: bool in [false, true]:
+			var many := MultiMesh.new()
+			many.transform_format = MultiMesh.TRANSFORM_3D
+			many.mesh = plain if far else thing("coin")
+			many.instance_count = rows.size()
+			for i: int in rows.size():
+				var row: Array = rows[i]
+				var size := 1.15 + 0.5 * fposmod(row[3] * 7.0, 1.0)
+				many.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(row[4], row[3], 0)).scaled(Vector3.ONE * size), Vector3(row[0], row[1] + 0.012 * row[4], row[2])))
+			var node := MultiMeshInstance3D.new()
+			node.multimesh = many
+			node.material_override = material
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			node.visibility_range_begin = 14.0 if far else 0.0
+			node.visibility_range_end = 30.0 if far else 14.0
+			add_child(node)
+
+
+## A coin of ten sides with the outline of the real one.
+func _plain_coin() -> ArrayMesh:
+	var box := thing("coin").get_aabb()
+	var middle := box.get_center()
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_color(Color.WHITE)
+	for i: int in 10:
+		var ring: Array[Vector3] = []
+		for k: int in 2:
+			var a := (i + k) * TAU / 10.0
+			ring.append(Vector3(cos(a), 0, sin(a)) * box.size.x * 0.49)
+		var up := Vector3.UP * box.end.y
+		var down := Vector3.UP * box.position.y
+		for corner: Vector3 in [middle + up - Vector3.UP * middle.y, ring[1] + up, ring[0] + up]:
+			tool.set_normal(Vector3.UP)
+			tool.add_vertex(corner)
+		for corner: Vector3 in [ring[0] + up, ring[1] + up, ring[1] + down, ring[0] + up, ring[1] + down, ring[0] + down]:
+			tool.set_normal(((ring[0] + ring[1]) * 0.5).normalized())
+			tool.add_vertex(corner)
+	return tool.commit()
 
 
 ## The steps from the ledge at the entrance. The land has a ramp under them.
