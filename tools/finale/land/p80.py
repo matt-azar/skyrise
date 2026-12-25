@@ -276,7 +276,7 @@ def land(p):
     d = np.maximum(d, -np.maximum(box(front, (-1.95, 4.6, -1.35), (1.95, 8.4, 0.5)), -9)) # Behind the niche.
     gap, floor_ = rift(p)
     d = np.maximum(d, -gap)
-    climb = np.maximum(near_path(x, z, RIFT)[0] - 1.3, y - np.where(z < 0.4, stairs(floor_, 0.17), floor_))
+    climb = np.maximum(near_path(x, z, RIFT)[0] - 1.3, y - np.where(z < 0.4, floor_ - 0.14 * step(HIGH - floor_, 0.0, 0.2), floor_))
     d = np.minimum(d, np.maximum(climb, np.maximum(floor_ - 1.2 - y, z - 1.7)))
     d = np.maximum(d, -door_hole(p))
     # The far end: the mountain comes out across the way, and the next gate stands in it.
@@ -305,6 +305,15 @@ def end_rock(p, d):
     mass = np.maximum(np.maximum(48.9 - s + 0.12 * np.maximum(y - HIGH - 4, 0) + 0.25 * np.maximum(out - 3.5, 0), out - 8.5), np.maximum(y - HIGH - 9 + 0.7 * out, s - 58))
     d = np.minimum(d, crags(p, mass, 0.7, 3.0, 35))
     at, turn = on_gate()
+    # An open court before the gate, broken out of the cliff, and a smooth face with a hollow for the last stone.
+    a = np.radians(turn)
+    qx, qy, qz = (x - at[0]) * np.cos(a) - (z - at[1]) * np.sin(a), y - HIGH, (x - at[0]) * np.sin(a) + (z - at[1]) * np.cos(a)
+    grown = np.maximum(qz, 0)
+    court = (np.hypot(qx / (3.5 + 0.3 * grown), np.maximum(qy - 1.5, 0) / (5.0 + 0.5 * grown)) - 1) * 3.2
+    court = np.maximum(np.maximum(court, -0.15 - qz), np.maximum(qz - 7.0, -0.05 - out - 1.6 * step(s, 46.6, 48.2)))
+    face = np.maximum(np.maximum(-0.02 - out - 0.12 * np.maximum(qy - 2.2, 0) ** 2, out - 5.0), np.maximum(np.maximum(s - 46.7, 44.3 - s), qy - 5.5))
+    d = np.maximum(d, -np.maximum(rough(p, court, 0.55, 2.4, 36, 3), -qy))
+    d = np.maximum(d, -np.maximum(np.minimum(face, box(np.column_stack([s, y, out]), (plan.SOCKET - 0.62, HIGH, -0.75), (plan.SOCKET + 0.62, HIGH + 1.2, 1))), -qy))
     return gate_rock(p, d, at, turn, HIGH, wide=3.4, tall=5.0, deep=3.2, seed=80)
 
 
@@ -334,22 +343,23 @@ def place(p):
     return np.maximum(d, -cab(p))
 
 
-def way(p):
+def way(p, path=WAY, half=1.22, top_at=99.0):
     """The steps of the path once more, cut finer than the land round them, which lies a little lower there."""
     x, y, z = p.T
-    far, high = near_path(x, z, WAY)
+    far, high = near_path(x, z, path)
     rise = 0.16
     n = np.floor(high / rise)
     # Each tread is a slab or two, worn hollow in the middle and broken at its ends.
     seam = 0.25 * np.sin(n * 7.3)
-    over = across(x, z, WAY)
+    over = across(x, z, path)
     side, split = np.abs(over - seam), over > seam
     tread = (n + 1) * rise - 0.012 * (1 + np.sin(n * 5.1 + split * 2.7)) - 0.022 * np.exp(-(far / 0.45) ** 2) + 0.012 * noise(p, 0.5, 51, 3)
     front = np.clip((high / rise - n) / 0.14, 0, 1) # A short sloping face.
     top = tread - rise * (1 - front) * 0.95 - 0.03 * np.clip(1 - side / 0.03, 0, 1)
-    wide = 1.22 + 0.17 * np.sin(n * 2.9) + 0.07 * noise(p, 0.6, 52, 2)
+    top = np.minimum(top, top_at)
+    wide = half + 0.17 * np.sin(n * 2.9) + 0.07 * noise(p, 0.6, 52, 2)
     d = np.maximum(y - top, np.maximum(far - wide, high - 0.75 - y))
-    return np.maximum(d, np.maximum(-0.5 - y, 1.55 - z))
+    return np.maximum(d, np.maximum(-0.5 - y, 1.55 - z if path is WAY else z - 0.6))
 
 
 def across(x, z, path):
@@ -508,6 +518,7 @@ if __name__ == "__main__":
     if "way" in asked:
         # `stands` lets the land round it shade it.
         carve("p80_way", way, ((-15.6, -0.3, 1.5), (2.2, 8.4, 18.0)), cell=0.065, keys=KEYS, faces=52000, solid=300, chunk=7, stands=lambda p: place(p) + 0.05)
+        carve("p80_rift", lambda p: way(p, RIFT, 1.35, HIGH - 0.01), ((-9.9, 8.0, -9.0), (-4.9, 12.2, 0.7)), cell=0.055, keys=KEYS, faces=24000, solid=300, chunk=1000, stands=lambda p: place(p) + 0.05)
     if "shore" in asked:
         carve("p80_shore", place, ((-26, -2.4, -9.6), (22, 24, 34)), cell=0.25, keys=KEYS, faces=130000, solid=60000, paint=grass)
     if "terrace" in asked:

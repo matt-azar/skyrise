@@ -661,6 +661,9 @@ def frame():
             ball = trimesh.creation.icosphere(1, 0.028)
             ball.vertices += [x, y + 0.02, 0.51]
             parts.append(ball)
+    # The ends, which are seen on coming and going.
+    for x in (s0 - 0.32, s1 + 0.32):
+        parts += [block((x - 0.12, -0.06, 0), (x + 0.12, b + 0.02, 0.70), 0.012), block((x - 0.12, b, 0), (x + 0.12, t, 0.44), 0.012), block((x - 0.14, t - 0.02, 0), (x + 0.14, t + 0.24, 0.72), 0.012), block((x - 0.17, t + 0.22, 0), (x + 0.17, t + 0.66, 1.0), 0.02), block((x - 0.13, t + 0.64, 0), (x + 0.13, t + 0.98, 0.42), 0.02)]
     return trimesh.util.concatenate(parts)
 
 

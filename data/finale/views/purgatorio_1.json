@@ -132,19 +132,6 @@
 		"pitch": 6
 	},
 	{
-		"name": "purgatorio_1_rift",
-		"level": 80,
-		"finale": true,
-		"at": [
-			-8.0,
-			10.27,
-			0.2
-		],
-		"yaw": 0,
-		"pitch": 8,
-		"done": true
-	},
-	{
 		"name": "purgatorio_1_arrive",
 		"level": 80,
 		"finale": true,
@@ -263,6 +250,19 @@
 		],
 		"yaw": 26.89886092631579,
 		"pitch": 2
+	},
+	{
+		"name": "purgatorio_1_rift",
+		"level": 80,
+		"finale": true,
+		"at": [
+			-8.0,
+			10.27,
+			-0.3
+		],
+		"yaw": 0,
+		"pitch": 12,
+		"done": true
 	},
 	{
 		"name": "purgatorio_1_sun",

@@ -23,7 +23,7 @@ def wings(high=0.55, out=1.0, back=0.5, long=1.0, sides=(-1, 1)):
         for side in sides:
             root = body.at["clavicle.L" if side > 0 else "clavicle.R"] + body.turned["spine01"] @ np.array([side * 0.05, -0.02, -0.12])
             arm = [root, root + np.array([side * 0.42 * out, high * 0.8, -back * 0.5]) * long, root + np.array([side * 1.0 * out, high * 1.05, -back * 0.75]) * long]
-            parts.append(feathers(arm, [(side * 0.12, -1, -0.12), (side * 0.32, -1, -0.12), (side * 0.75, -0.75, -0.1)], [0.55 * long, 0.95 * long, 1.15 * long], (0, 0.15, -side * 0 + 1)))
+            parts.append(feathers(arm, [(side * 0.12, -1, -0.12), (side * 0.32, -1, -0.12), (side * 0.75, -0.75, -0.1)], [0.55 * long, 0.95 * long, 1.15 * long], (0, 0.15, 1), 0.23 * long))
         return trimesh.util.concatenate(parts)
     return make
 

@@ -208,6 +208,18 @@ def socket():
     for k in range(11):
         a = np.radians(8 + k * 16.4)
         parts.append(trimesh.Trimesh(*feather((np.cos(a) * 0.76, 0.5 + np.sin(a) * 0.76, 0.12), (np.cos(a), np.sin(a), 0.1), 0.2, 0.13, (0, 0, 1), 0.3), process=False))
+    # The hollow itself, half a shell.
+    a = np.linspace(0, np.pi, 25)
+    ring = np.concatenate([[[0.53, 0.05], [0.53, 0.28]], np.column_stack([np.cos(a) * 0.53, 0.5 + np.sin(a) * 0.53]), [[-0.53, 0.28], [-0.53, 0.05]]])
+    deep = np.linspace(0, np.pi / 2, 11)
+    rows = [np.column_stack([ring[:, 0] * np.cos(t) ** 0.6, 0.08 + (ring[:, 1] - 0.08) * (0.25 + 0.75 * np.cos(t) ** 0.6), np.full(len(ring), 0.1 - 0.62 * np.sin(t))]) for t in deep]
+    n = len(ring)
+    faces = [[i * n + k, i * n + k + 1, (i + 1) * n + k + 1] for i in range(10) for k in range(n - 1)] + [[i * n + k, (i + 1) * n + k + 1, (i + 1) * n + k] for i in range(10) for k in range(n - 1)]
+    shell = trimesh.Trimesh(np.concatenate(rows), faces, process=False)
+    if (shell.face_normals * (np.array([0, 0.5, 0]) - shell.triangles_center)).sum(1).mean() < 0:
+        shell.invert()
+    parts.append(shell)
+    parts.append(block((-0.6, -0.02, -0.7), (0.6, 0.08, 0.1)))
     return trimesh.util.concatenate(parts)
 
 

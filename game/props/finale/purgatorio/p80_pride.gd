@@ -26,11 +26,11 @@ const BENT: Array[Vector3] = [Vector3(7.4, 5.1, 0.0), Vector3(11.7, 5.2, 0.2), V
 const BURDEN := 0.72 ## Walking speed under the stone, compared to without.
 const DAWN := {"high": "#11276a", "middle": "#3d62b4", "low": "#a59cc4", "band": "#ff6c30", "band_bright": 2.1, "band_high": 0.075, "bright": 0.8, "sun_way": [0.77, -0.05, 0.64], "sun_color": "#ffc27a", "sun_bright": 0.0,
 	"stars": 0.55, "four_stars": 1.0, "cirrus": 0.42, "heaps": 0.46, "heaps_high": 0.075, "cloud_light": "#ff9a7c", "cloud_shade": "#44467c", "water": "#0c2340"}
-const DAY := {"high": "#2d5cae", "middle": "#7fa4d6", "low": "#ffc493", "band": "#ff9d4c", "band_bright": 1.1, "band_high": 0.15, "bright": 1.05, "sun_way": [0.752, 0.208, 0.631], "sun_color": "#ffdca8", "sun_bright": 1.0,
+const DAY := {"high": "#2d5cae", "middle": "#7fa4d6", "low": "#ffb880", "band": "#ff9d4c", "band_bright": 1.1, "band_high": 0.15, "bright": 0.9, "sun_way": [0.752, 0.208, 0.631], "sun_color": "#ffdca8", "sun_bright": 1.0,
 	"stars": 0.0, "four_stars": 0.0, "cirrus": 0.5, "heaps": 0.5, "heaps_high": 0.09, "cloud_light": "#ffd3a0", "cloud_shade": "#8f8db4", "water": "#0d3f5c"}
 const LIGHTS := { ## Color and energy before dawn, and by day.
-	"key_a": ["#ffb067", 0.0, "#ffc88c", 2.7], "key_b": ["#ffa58a", 0.52, "#ffc9a0", 0.35], "above": ["#6c8ad6", 0.62, "#9dbcf0", 0.62], "below": ["#8a7d9c", 0.26, "#cfa984", 0.42]}
-const AIR := ["#8b86ad", 0.6, "#e6cbb4", 0.8]
+	"key_a": ["#ffb067", 0.0, "#ffbd78", 2.9], "key_b": ["#ffa58a", 0.52, "#ffc9a0", 0.35], "above": ["#6c8ad6", 0.62, "#9dbcf0", 0.62], "below": ["#8a7d9c", 0.26, "#cfa984", 0.42]}
+const AIR := ["#8b86ad", 0.6, "#f0c8a0", 0.62]
 
 var carrying := false
 var is_set := false ## The stone is in its place.

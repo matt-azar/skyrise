@@ -47,7 +47,7 @@ void fragment() {
 		vec2 uv = (vec2(s, at.y - center.y) - spread.xy) / spread.zw;
 		open = textureLod(picture, vec2(uv.x, 1.0 - uv.y), 0.0).rgb;
 	}
-	open.r = 0.17 + 0.83 * open.r; // White stone throws light into its own hollows.
+	open.r = mix(behind ? 0.36 : 0.17, 1.0, open.r); // White stone throws light into its own hollows.
 	vec3 w = pow(abs(n), vec3(4.0));
 	w /= w.x + w.y + w.z;
 	vec3 p = at * 0.45;

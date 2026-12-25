@@ -44,6 +44,17 @@
 			"solid": false
 		},
 		{
+			"model": "p80_rift",
+			"rock": "hotel_marble_cream",
+			"shader": "res://game/props/finale/purgatorio/purgatorio_marble.gdshader",
+			"second": "reststop_grass",
+			"tint": "#f3ebdf",
+			"meters": 5,
+			"second_meters": 1.6,
+			"second_tint": "#a9b070",
+			"solid": false
+		},
+		{
 			"model": "p80_porch",
 			"rock": "hotel_marble_cream",
 			"shader": "res://game/props/finale/purgatorio/purgatorio_marble.gdshader",

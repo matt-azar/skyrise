@@ -6,7 +6,7 @@ uniform sampler2D marble : source_color, repeat_enable, filter_linear_mipmap_ani
 uniform sampler2D carved : filter_linear_mipmap_anisotropic, repeat_disable; // Slopes and height.
 uniform sampler2D lit : filter_linear_mipmap_anisotropic, repeat_disable; // Openness and the two lights.
 uniform vec3 color : source_color = vec3(0.86, 0.80, 0.72);
-uniform vec3 hollow : source_color = vec3(0.20, 0.15, 0.12);
+uniform vec3 hollow : source_color = vec3(0.30, 0.235, 0.19);
 uniform vec3 center;
 uniform float lead = 0.0; // The light that shows the way to whoever is bent down.
 uniform vec3 lead_at; // Where it lies, in the world.
@@ -31,7 +31,7 @@ void fragment() {
 	vec3 skin = grain * color * 1.2;
 	// Worn bright where feet have been, dark where nobody could reach.
 	float deep = smoothstep(0.85, 0.30, open.r) + smoothstep(0.10, 0.0, pic.b) * 0.18;
-	skin = mix(skin, hollow * grain, clamp(deep, 0.0, 0.88));
+	skin = mix(skin, hollow * grain, clamp(deep, 0.0, 0.72));
 	skin *= 0.85 + 0.4 * smoothstep(0.35, 0.95, pic.b);
 	vec3 light = finale_light(at, n, open.r, open.gb, 0.0);
 	vec3 low = normalize(along * -0.75 + out_ * 0.45 + vec3(0.0, 0.34, 0.0));

@@ -57,8 +57,8 @@ void fragment() {
 		n = normalize(n + vec3(grain.r - 0.75, 0.0, grain.g - 0.75) * 0.5);
 		gloss = 0.12 * smoothstep(0.02, 0.1, split);
 	} else if (kind == 2) {
-		float speck = smoothstep(0.62, 0.8, dice(floor(p * 170.0)).x) * 0.6 + smoothstep(0.93, 0.95, dice(floor(p * 60.0)).y);
-		color = mix(vec3(0.42, 0.028, 0.022), vec3(0.62, 0.20, 0.15), speck) * (0.6 + 0.6 * grain.g);
+		float speck = smoothstep(0.62, 0.8, dice(floor(p * 260.0)).x) * 0.4 + smoothstep(0.93, 0.95, dice(floor(p * 110.0)).y) * 0.6;
+		color = mix(vec3(0.21, 0.012, 0.012), vec3(0.46, 0.13, 0.10), speck) * (0.6 + 0.6 * grain.g);
 		gloss = 0.55;
 	}
 	float open = COLOR.r;

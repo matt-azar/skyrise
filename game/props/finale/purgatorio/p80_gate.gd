@@ -96,8 +96,8 @@ func _lay_steps() -> void:
 
 
 func _hang_doors() -> void:
-	var bronze := FinaleFigures.stone(Color("#6a4526"), 0.45, 0.55, 0.0)
-	bronze.set_shader_parameter(&"shine", 0.75)
+	var bronze := FinaleFigures.stone(Color("#a67239"), 0.4, 0.45, 0.0)
+	bronze.set_shader_parameter(&"shine", 1.1)
 	for i: int in 2:
 		var side := -1.0 if i == 0 else 1.0
 		var hinge := pivot(Vector3(side * HALF, 0, -0.62))
@@ -121,19 +121,24 @@ func _hang_doors() -> void:
 
 
 func _seat_angel() -> void:
-	var ash := FinaleFigures.stone(Color("#8b8781"), 0.8, 0.0, 0.2)
+	var ash := FinaleFigures.stone(Color("#b5b0a8"), 0.8, 0.0, 0.2)
 	ash.set_shader_parameter(&"rim", 0.12)
 	ash.set_shader_parameter(&"seen", Vector2(0.8, 0.9))
 	var angel := FinaleFigures.one("p80_porter", ash)
-	angel.position = Vector3(0, SHELF, -0.5)
-	angel.scale = Vector3.ONE * 0.92
+	angel.position = Vector3(0, SHELF + 0.52, -0.5)
+	angel.rotation.x = 0.3 # He leans out, as statues do that are seen from below.
+	angel.scale = Vector3.ONE * 1.1
 	add_child(angel)
+	for size_and_place: Array in [[Vector3(1.7, 0.42, 1.3), Vector3(0, SHELF + 0.21, -0.15)], [Vector3(0.78, 0.5, 0.5), Vector3(0, SHELF + 0.64, -0.5)]]: # What he sits on.
+		var block := BoxMesh.new()
+		block.size = size_and_place[0]
+		part(block, size_and_place[1]).material_override = ash
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE
 	_sword = ShaderMaterial.new()
 	_sword.shader = GLOW
 	_sword.set_shader_parameter(&"strength", 0.0)
-	var point := part(quad, Vector3(0, SHELF + 0.95, 1.02))
+	var point := part(quad, Vector3(0, SHELF + 1.0, 1.6))
 	point.material_override = _sword
 	point.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
