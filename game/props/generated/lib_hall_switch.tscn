@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from 98614298dcb6b0fc7de1fe2ef10d76b0 as 320727ef8585a54aada0c55104ab6734
+
+[ext_resource type="Material" path="res://art/materials/lib_brass.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/lib/hall_switch.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 12)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.16, 0.24, 0.015)
+
+[node name="LibHallSwitch" type="StaticBody3D" unique_id=1416511966]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0075)
+mesh = SubResource("box_1")

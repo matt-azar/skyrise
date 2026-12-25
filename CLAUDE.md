@@ -309,6 +309,15 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `CasinoSign.fit(label, width)` keeps words inside their board. A label's own box is empty in the frame it is made.
 - Posters are real ones from the Library of Congress. `tools/casino/posters.py` fetches them.
 
+## The Lanthorn Library
+
+- Levels 28 and 29, floor `grand_library`. Read `docs/grand_library.md` before changing it: it has the look, the plan, the news and the format of a book.
+- `python3 tools/floors/grand_library.py` puts the floor together from `tools/floors/lib_<area>.py`: `core`, `hall`, `desk`, `stacks`, `children`, `bindery`, `stairs`, `maps`, `rare` and `walls`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/lib/` and start with their area.
+- `LibReader.open(player, "walden")` opens a book. Any floor can use it: `LibBooks.others` takes books from elsewhere.
+- Books are in `data/grand_library/`, prepared by `tools/library/`. After changing a book's words or `LibPages`, run `godot --headless --path . --script res://tools/library/pages.gd`, which counts the pages again.
+- `Lanthorn.of(node)` holds `memory`, `tell` and `news`, and `Lanthorn.stamp(self, "map")` stamps the reader's ticket. A new bookcase needs its place in words under `cases` in `data/grand_library/desk.json`.
+- An export needs `art/grand_library/rare/*.zip`, `data/grand_library/*.json.gz` and the books' texts in its include filter.
+
 ## Moon base
 
 - Stillwater Station, level 69, floor `moon_base`. Read `docs/moon_base.md` before changing it: it has the story, the look, the plan and the news.
@@ -327,6 +336,14 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - Windows are painted by `tools/cathedral/glass_windows.py`. Then run `glass_workshop.py light` and `tools/assets/compress.py art/pictures/cathedral_glass`, and set `shop/easel_kept.png.import` back to uncompressed without mipmaps.
 - The choir's stalls and desk are also listed in `PLACES` in `choir_desk.gd`.
 - The Bible's text comes from `tools/cathedral/bible_text.py`. It opens in the library's reader, `game/props/lib/`. When that sets pages differently, raise `LibPages.VERSION` and run `tools/cathedral/bible_pages.gd`.
+
+## Hospital
+
+- Level 39, floor `hospital`. Read `docs/hospital.md` before changing it: it has the look, the plan and what each room gives the others.
+- `python3 tools/floors/hospital.py` puts the floor together from `tools/floors/hospital_<area>.py`: `front`, `night`, `ward`, `children`, `pharmacy`, `xray`, `consulting`, `lab`, `surgery`, `theater` and `prints`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/hospital/` and start with their area.
+- `Hospital.of(node)` holds the visitor's chart (`record`, `result`), `patient`, `medicine`, `tell` and `news`, and the clock. Patients and medicines are in `data/hospital/patients.json`, which every room reads.
+- `tools/hospital/prints.py` fetches the posters and plates and packs them into sheets.
+- A prop generated while its script is broken keeps no script until its scene is deleted and generated again. `grep -rl "^script = null" floors game/props/generated` finds them.
 
 ## Security cameras
 

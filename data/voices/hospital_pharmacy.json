@@ -1,0 +1,7 @@
+{
+  "lines": {
+    "sorted": {"voice": "am_fenrir", "speed": 0.95, "text": "This is Lindqvist in the pharmacy. Thank you for putting the delivery away. Please sign the docket when you are ready for the next one."},
+    "all_out": {"voice": "am_fenrir", "speed": 0.95, "text": "Pharmacy to the ward. All the prescriptions are ready. Cass, please come down and collect them."},
+    "bell": {"voice": "am_fenrir", "speed": 0.95, "text": "This is Lindqvist. I am on the ward and will be back in ten minutes. New prescriptions are on the spike."}
+  }
+}

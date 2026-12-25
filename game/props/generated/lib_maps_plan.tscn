@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cfc3b027bd88f714476ce9a3fa525e30 as 5e65f920dcc08fb59ac29707b725c8ec
+
+[ext_resource type="Script" path="res://game/props/lib/maps_plan.gd" id="ext_1"]
+
+[node name="LibMapsPlan" type="StaticBody3D" unique_id=1962806631]
+script = ExtResource("ext_1")

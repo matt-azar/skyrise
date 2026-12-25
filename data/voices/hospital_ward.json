@@ -1,0 +1,8 @@
+{
+  "lines": {
+    "round_begin": { "voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "This is Miss Greer. Please start the round at bed one. The card on each bed says what is needed." },
+    "round_done": { "voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "Thank you. The round is finished." },
+    "stations_1": { "voice": "am_michael", "effect": "speaker", "speed": 0.95, "text": "Cloudy in New York, with light rain before morning." },
+    "stations_2": { "voice": "am_michael", "effect": "speaker", "speed": 0.92, "text": "That was the weather. Music follows." }
+  }
+}

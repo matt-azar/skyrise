@@ -1,0 +1,376 @@
+{
+ "tales": [
+  {
+   "id": "peter",
+   "title": "The Tale of Peter Rabbit",
+   "writer": "Beatrix Potter",
+   "by": "Pictures by Beatrix Potter, 1902",
+   "pictures": 21,
+   "lines": [
+    {
+     "line": "peter_01",
+     "picture": 0
+    },
+    {
+     "line": "peter_02",
+     "picture": 0
+    },
+    {
+     "line": "peter_03",
+     "picture": 1
+    },
+    {
+     "line": "peter_04",
+     "picture": 1
+    },
+    {
+     "line": "peter_05",
+     "picture": 2
+    },
+    {
+     "line": "peter_06",
+     "picture": 3
+    },
+    {
+     "line": "peter_07",
+     "picture": 4
+    },
+    {
+     "line": "peter_08",
+     "picture": 5
+    },
+    {
+     "line": "peter_09",
+     "picture": 6
+    },
+    {
+     "line": "peter_10",
+     "picture": 7
+    },
+    {
+     "line": "peter_11",
+     "picture": 8
+    },
+    {
+     "line": "peter_12",
+     "picture": 9
+    },
+    {
+     "line": "peter_13",
+     "picture": 9
+    },
+    {
+     "line": "peter_14",
+     "picture": 10
+    },
+    {
+     "line": "peter_15",
+     "picture": 10
+    },
+    {
+     "line": "peter_16",
+     "picture": 11
+    },
+    {
+     "line": "peter_17",
+     "picture": 12
+    },
+    {
+     "line": "peter_18",
+     "picture": 13
+    },
+    {
+     "line": "peter_19",
+     "picture": 13
+    },
+    {
+     "line": "peter_20",
+     "picture": 14
+    },
+    {
+     "line": "peter_21",
+     "picture": 14
+    },
+    {
+     "line": "peter_22",
+     "picture": 15
+    },
+    {
+     "line": "peter_23",
+     "picture": 15
+    },
+    {
+     "line": "peter_24",
+     "picture": 15
+    },
+    {
+     "line": "peter_25",
+     "picture": 16
+    },
+    {
+     "line": "peter_26",
+     "picture": 16
+    },
+    {
+     "line": "peter_27",
+     "picture": 17
+    },
+    {
+     "line": "peter_28",
+     "picture": 18
+    },
+    {
+     "line": "peter_29",
+     "picture": 18
+    },
+    {
+     "line": "peter_30",
+     "picture": 19
+    },
+    {
+     "line": "peter_31",
+     "picture": 19
+    },
+    {
+     "line": "peter_32",
+     "picture": 20
+    }
+   ]
+  },
+  {
+   "id": "jack",
+   "title": "The House that Jack Built",
+   "writer": "a nursery rhyme",
+   "by": "Pictures by Randolph Caldecott, 1878",
+   "pictures": 8,
+   "lines": [
+    {
+     "line": "jack_01",
+     "picture": 0
+    },
+    {
+     "line": "jack_02",
+     "picture": 1
+    },
+    {
+     "line": "jack_03",
+     "picture": 1
+    },
+    {
+     "line": "jack_04",
+     "picture": 2
+    },
+    {
+     "line": "jack_05",
+     "picture": 3
+    },
+    {
+     "line": "jack_06",
+     "picture": 4
+    },
+    {
+     "line": "jack_07",
+     "picture": 5
+    },
+    {
+     "line": "jack_08",
+     "picture": 5
+    },
+    {
+     "line": "jack_09",
+     "picture": 5
+    },
+    {
+     "line": "jack_10",
+     "picture": 5
+    },
+    {
+     "line": "jack_11",
+     "picture": 5
+    },
+    {
+     "line": "jack_12",
+     "picture": 6
+    },
+    {
+     "line": "jack_13",
+     "picture": 6
+    },
+    {
+     "line": "jack_14",
+     "picture": 7
+    },
+    {
+     "line": "jack_15",
+     "picture": 7
+    }
+   ]
+  },
+  {
+   "id": "princess",
+   "title": "The Real Princess",
+   "writer": "Hans Christian Andersen",
+   "by": "Picture by Edmund Dulac, 1911",
+   "pictures": 6,
+   "lines": [
+    {
+     "line": "princess_01",
+     "picture": 0
+    },
+    {
+     "line": "princess_02",
+     "picture": 0
+    },
+    {
+     "line": "princess_03",
+     "picture": 0
+    },
+    {
+     "line": "princess_04",
+     "picture": 1
+    },
+    {
+     "line": "princess_05",
+     "picture": 1
+    },
+    {
+     "line": "princess_06",
+     "picture": 2
+    },
+    {
+     "line": "princess_07",
+     "picture": 2
+    },
+    {
+     "line": "princess_08",
+     "picture": 3
+    },
+    {
+     "line": "princess_09",
+     "picture": 3
+    },
+    {
+     "line": "princess_10",
+     "picture": 3
+    },
+    {
+     "line": "princess_11",
+     "picture": 4
+    },
+    {
+     "line": "princess_12",
+     "picture": 4
+    },
+    {
+     "line": "princess_13",
+     "picture": 4
+    },
+    {
+     "line": "princess_14",
+     "picture": 5
+    },
+    {
+     "line": "princess_15",
+     "picture": 5
+    }
+   ]
+  },
+  {
+   "id": "velveteen",
+   "title": "The Velveteen Rabbit",
+   "writer": "Margery Williams",
+   "by": "Pictures by William Nicholson, 1922",
+   "pictures": 3,
+   "lines": [
+    {
+     "line": "velveteen_01",
+     "picture": 0
+    },
+    {
+     "line": "velveteen_02",
+     "picture": 0
+    },
+    {
+     "line": "velveteen_03",
+     "picture": 0
+    },
+    {
+     "line": "velveteen_04",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_05",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_06",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_07",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_08",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_09",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_10",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_11",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_12",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_13",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_14",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_15",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_16",
+     "picture": 1
+    },
+    {
+     "line": "velveteen_17",
+     "picture": 2
+    },
+    {
+     "line": "velveteen_18",
+     "picture": 2
+    },
+    {
+     "line": "velveteen_19",
+     "picture": 2
+    },
+    {
+     "line": "velveteen_20",
+     "picture": 2
+    },
+    {
+     "line": "velveteen_21",
+     "picture": 2
+    },
+    {
+     "line": "velveteen_22",
+     "picture": 2
+    }
+   ]
+  }
+ ]
+}

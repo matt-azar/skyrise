@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 872e4750aa6356396575a02f160a7567 as edd3a709834e9a52591367781b5a1052
+
+[ext_resource type="Script" path="res://game/props/hospital/front_vase.gd" id="ext_1"]
+
+[node name="HospitalFrontVase" type="StaticBody3D" unique_id=1675928816]
+script = ExtResource("ext_1")

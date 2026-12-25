@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c16e3ec36bf9f6b499bd232d467292a4 as 2584bca52ea746c3072538dd342c8f8d
+
+[ext_resource type="Script" path="res://game/props/lib/children_jar.gd" id="ext_1"]
+
+[node name="LibChildrenJar" type="StaticBody3D" unique_id=384024273]
+script = ExtResource("ext_1")

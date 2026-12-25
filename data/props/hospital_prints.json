@@ -1,0 +1,7 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "hospital_print": {"script": "res://game/props/hospital/print.gd", "boxes": [
+    ]}
+  }
+}

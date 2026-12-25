@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cdb655327f2bf083aa402e770632127a as f859668ff444db4b84e9c4bc32e896f1
+
+[ext_resource type="Script" path="res://game/props/lib/desk_print.gd" id="ext_1"]
+
+[node name="LibDeskPrint" type="StaticBody3D" unique_id=28308159]
+script = ExtResource("ext_1")

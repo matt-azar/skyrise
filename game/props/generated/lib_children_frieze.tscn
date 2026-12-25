@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 78676b5029e67e60580771fa54f3f320 as abec9df5b8c1d3b750ecd7d1c4e8c43d
+
+[ext_resource type="Script" path="res://game/props/lib/children_frieze.gd" id="ext_1"]
+
+[node name="LibChildrenFrieze" type="StaticBody3D" unique_id=813786521]
+script = ExtResource("ext_1")

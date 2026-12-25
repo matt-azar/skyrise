@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3300694396ff888f0e093fc58de97c30 as 1e9448f54991891c432fa4d9a5b7ddb4
+
+[ext_resource type="Script" path="res://game/props/lib/bindery_mugs.gd" id="ext_1"]
+
+[node name="LibBinderyMugs" type="StaticBody3D" unique_id=1212411572]
+script = ExtResource("ext_1")

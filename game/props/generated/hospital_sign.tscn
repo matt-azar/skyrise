@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 295b859d79b0ecbf11adf384e44fcb49 as 256dc6cfc1731cfaa7719aa0132aced9
+
+[ext_resource type="Script" path="res://game/props/hospital/sign.gd" id="ext_1"]
+
+[node name="HospitalSign" type="StaticBody3D" unique_id=280851337]
+script = ExtResource("ext_1")

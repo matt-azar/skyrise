@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0b4ab3774f3be42443b78a66ed50319a as 70cdb8dd49f2787e77d1c902743457e5
+
+[ext_resource type="Script" path="res://game/props/hospital/children_scale.gd" id="ext_1"]
+
+[node name="HospitalChildrenScale" type="StaticBody3D" unique_id=357242025]
+script = ExtResource("ext_1")

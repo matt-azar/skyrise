@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6f0b944f80b006127811bfc72cf5b35d as 2de7e94eb6c2008a219b754b7c82c07a
+
+[ext_resource type="Script" path="res://game/props/lib/walls_passage.gd" id="ext_1"]
+
+[node name="LibWallsPassage" type="StaticBody3D" unique_id=1118919986]
+script = ExtResource("ext_1")
