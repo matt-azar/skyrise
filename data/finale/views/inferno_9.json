@@ -1,5 +1,57 @@
 [
 	{
+		"name": "inferno_9_by_bent",
+		"level": -18,
+		"finale": true,
+		"at": [
+			1.78,
+			1.03,
+			-167.22
+		],
+		"yaw": 44,
+		"pitch": -31,
+		"fov": 38
+	},
+	{
+		"name": "inferno_9_by_reversed",
+		"level": -18,
+		"finale": true,
+		"at": [
+			-0.33,
+			1.12,
+			-202.37
+		],
+		"yaw": 80,
+		"pitch": -35,
+		"fov": 38
+	},
+	{
+		"name": "inferno_9_by_bocca",
+		"level": -18,
+		"finale": true,
+		"at": [
+			2.78,
+			1.1,
+			-182.13
+		],
+		"yaw": -31,
+		"pitch": -31,
+		"fov": 38
+	},
+	{
+		"name": "inferno_9_by_turned",
+		"level": -18,
+		"finale": true,
+		"at": [
+			5.18,
+			1.03,
+			-190.65
+		],
+		"yaw": 111,
+		"pitch": -31,
+		"fov": 38
+	},
+	{
 		"name": "inferno_9_start",
 		"level": -18,
 		"finale": true,
