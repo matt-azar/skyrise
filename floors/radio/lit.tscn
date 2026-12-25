@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhwre5sxicy6d"]
 
 [ext_resource type="PackedScene" path="res://floors/radio/floor.tscn" id="1_asgul"]
-[ext_resource type="LightmapGIData" uid="uid://ikee5aqh2f1e" path="res://floors/radio/light.lmbake" id="2_gb5bv"]
+[ext_resource type="LightmapGIData" path="res://floors/radio/light.lmbake" id="2_gb5bv"]
 
 [node name="Radio" type="Node3D" unique_id=605735694]
 metadata/bake_key = "59dfbf9d4a2af5e489673ee967008876"

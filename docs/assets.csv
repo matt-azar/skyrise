@@ -3421,6 +3421,121 @@ art/sounds/haunted_table_scurry.ogg,Made by tools/audio/haunted_table.py,Made fo
 art/sounds/haunted_table_snap.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_haunted_table_murmur.ogg,Made by tools/audio/haunted_table.py,Made for Skyrise,Skyrise,Own work
 art/cctv/,"What each security camera sees, recorded from the game by scripts/cctv",Made for Skyrise,Skyrise,Own work
+art/textures/moon/earth.jpg,"The Earth: NASA's Blue Marble with clouds painted on by tools/moon/earth.py",https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/,NASA Earth Observatory,Public domain
+art/textures/moon/,"The Moon's light, slopes and grit, made by tools/moon/terrain.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_rover/,"The rover's chart and panel, drawn by tools/assets/moon_rover.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_rover_motor.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_rover_roll.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_rover_thud.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_rover_creak.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_rover_switch.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_rover_gate.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_rover_finish.ogg,Made by tools/audio/moon_rover.py,Made for Skyrise,Skyrise,Own work
+art/models/moon_lander/,"Katydid the lander and her pads, made by tools/assets/moon_lander.py",Made for Skyrise,Skyrise,Own work
+art/textures/moon_lander/,"Foil, dust and instrument faces drawn by tools/assets/moon_lander.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moon_lander_alarm.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_lander_contact.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_lander_hatch.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_lander_ignition.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_lander_puff.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_lander_rung.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_lander_stop.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_lander_switch.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_lander_touchdown.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_lander_engine.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_lander_fans.ogg,Made by tools/audio/moon_lander.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_suits_air.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_suits_drip.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_suits_fan.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_suits_tap.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_bag.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_bell.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_breaker.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_breath_in_0.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_breath_in_1.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_breath_out_0.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_breath_out_1.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_brush.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_buzz.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_cartridge.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_catch.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_chalk.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_clair.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_click.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_creak.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_cup.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_down.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_gear.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_hatch.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_hiss.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_knife.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_latch.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_relay.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_sip.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_spring.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_stall.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_stroke.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_tap_glass.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_tick.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_valve.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_suits_wood.ogg,Made by tools/audio/moon_suits.py,Made for Skyrise,Skyrise,Own work
+game/props/moon/suits_models.glb,"Space suits and what hangs beside them, made by tools/assets/moon_suits.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*moon_lab_*.ogg,Made by tools/audio/moon_lab.py,Made for Skyrise,Skyrise,Own work
+art/voices/moon_lab/*.ogg,"Dr. Calloway's tape, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_blob.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_hiss.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_living_pour.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_living_oven.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_living_wheel.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_living_shower.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_squish.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_squeeze.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_sip.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_ding.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_bell.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_stir.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_blow.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_snip.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_needle.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_slide.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_think.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_tape.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_dart.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_whoosh.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_cloth.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_wind.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_heart.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_pedal.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_twang.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_living_pills.ogg,Made by tools/audio/moon_living.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_control_landing.ogg,"Apollo 11 landing, NASA Public Affairs loop, July 20, 1969; cut by tools/audio/moon_control.py from a11a1023114-4746.mp3, digitized by the Audio Control Room at NASA Johnson",https://apollojournals.org/alsj/a11/a11.landing.html,NASA,Public domain (US government work)
+art/sounds/moon_control_first_step.ogg,"First step on the Moon, NASA Public Affairs loop, July 20, 1969; cut by tools/audio/moon_control.py from a11a1091545-1101226.mp3, digitized by the Audio Control Room at NASA Johnson",https://apollojournals.org/alsj/a11/a11.step.html,NASA,Public domain (US government work)
+art/textures/moon_control/moonwalk.ogv,"Apollo 11 moonwalk montage from NASA's restored television pictures, cropped and converted by tools/assets/moon_control.py",https://images.nasa.gov/details/Apollo_11_moonwalk_montage_720p,NASA,Public domain (US government work)
+art/textures/moon_control/earth_1966.jpg,"The Earth from Lunar Orbiter 1, 1966",https://images.nasa.gov/details/LRC-1966-B701_P-07825,NASA Langley Research Center,Public domain
+art/textures/moon_control/copernicus_1966.jpg,"Copernicus from Lunar Orbiter 2, 1966",https://images.nasa.gov/details/LRC-1967-B701_P-01194,NASA Langley Research Center,Public domain
+art/textures/moon_control/mars_1965.jpg,"Mars from Mariner 4, 1965",https://images.nasa.gov/details/PIA02980,NASA and JPL,Public domain
+art/textures/moon_control/mars_by_hand_1965.jpg,"First TV image of Mars, colored by hand at JPL, 1965",https://images.nasa.gov/details/PIA14033,"NASA and JPL",Public domain
+art/textures/moon_control/lunar_mosaic_1962.jpg,"USAF Lunar Wall Mosaic LEM-1B, 1962",https://www.loc.gov/item/00561368/,US Air Force Aeronautical Chart and Information Center,Public domain (US government work)
+art/textures/moon_control/*.webp,"The plot, the radar map, New York at night and the chairs on the hill, drawn by tools/assets/moon_control.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*moon_control_*.ogg,Made by tools/audio/moon_control.py,Made for Skyrise,Skyrise,Own work
+art/voices/moon_control/,"Station loop and Houston, recorded by tools/audio/voices.py with the Kokoro voice",https://github.com/thewh1teagle/kokoro-onnx,Skyrise,Own work
+art/textures/moon_suits/walk_1964.jpg,Reduced Gravity Walking Simulator (LRC-1964-B701_P-01367),https://images.nasa.gov/details/LRC-1964-B701_P-01367,NASA Langley Research Center,Public domain
+art/textures/moon_suits/walk_1965.jpg,Lunar Landing Walking Simulator (LRC-1965-B701_P-06577),https://images.nasa.gov/details/LRC-1965-B701_P-06577,NASA Langley Research Center,Public domain
+art/textures/moon_suits/ranger_1964.jpg,First image of the Moon taken by a U.S. spacecraft (PIA02975),https://images.nasa.gov/details/PIA02975,NASA/JPL,Public domain
+art/textures/moon_surface/,"Prints and writing in the dust, a painted Manhattan, wallpaper and a television picture, drawn by tools/assets/moon_surface.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_surface_camera.ogg,Made by tools/audio/moon_surface.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_moon_surface_radio.ogg,Made by tools/audio/moon_surface.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_surface_breaker.ogg,Made by tools/audio/moon_surface.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_surface_clap.ogg,Made by tools/audio/moon_surface.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_surface_earthrise.ogg,Made by tools/audio/moon_surface.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_surface_lid.ogg,Made by tools/audio/moon_surface.py,Made for Skyrise,Skyrise,Own work
+art/sounds/moon_surface_wheel.ogg,Made by tools/audio/moon_surface.py,Made for Skyrise,Skyrise,Own work
+art/voices/moon_surface/,"A voice on the hill's radio, made by tools/audio/voices.py with Kokoro-82M (Apache 2.0)",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/cathedral_ashlar/,"sandstone_blocks_08, turned into pale limestone by tools/cathedral/textures.py",https://polyhaven.com/a/sandstone_blocks_08,Rob Tuytel,CC0
+art/textures/cathedral_checker/,floor_tiles_06,https://polyhaven.com/a/floor_tiles_06,Rob Tuytel,CC0
+art/textures/cathedral_crypt/,white_sandstone_blocks_02,https://polyhaven.com/a/white_sandstone_blocks_02,Rob Tuytel,CC0
+art/textures/cathedral_carved/,"Dressed limestone, drawn by tools/cathedral/textures.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral/,"Piers, arcades, vaults, tracery and the rest of the stonework, cut by tools/cathedral/",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_restaurant_salon_boil.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_restaurant_salon_glass.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_restaurant_salon_scratch.ogg,Made by tools/audio/restaurant_salon.py,Made for Skyrise,Skyrise,Own work
@@ -3891,3 +4006,443 @@ art/theater_posters/zeppelin.webp (vintage poster zeppelin),"The Lost Zeppelin, 
 art/theater_posters/inhumaine.webp (vintage poster inhumaine),"L'Inhumaine, 1924",https://commons.wikimedia.org/wiki/File:L%27inhumaine_film1924.jpg,Georges Djo-Bourgeois,Public domain
 art/theater_posters/night_club.webp (vintage poster night_club),"The Night Club, 1926",https://commons.wikimedia.org/wiki/File:The_Night_Club_1926_Poster_-_Rohman.jpg,Eric Rohman,Public domain
 art/theater_posters/nibelungen.webp (vintage poster nibelungen),"Die Nibelungen, 1924","https://commons.wikimedia.org/wiki/File:Die_Nibelungen_1._und_2._Teil,_1924,_Filmplakat.jpg",Martin Lehmann-Steglitz,Public domain
+art/textures/moon_lab/chart_copernicus.jpg,"Lunar Chart LAC 58, Copernicus, 1964",https://www.lpi.usra.edu/resources/mapcatalog/LAC/lac58/,"Aeronautical Chart and Information Center, US Air Force",Public domain
+art/textures/moon_lab/chart_tycho.jpg,"Lunar Chart LAC 112, Tycho, 1967",https://www.lpi.usra.edu/resources/mapcatalog/LAC/lac112/,"Aeronautical Chart and Information Center, US Air Force",Public domain
+art/textures/moon_lab/map_copernicus.jpg,"Geologic map of the Copernicus quadrangle of the Moon, I-515, 1967",https://pubs.usgs.gov/publication/i515,"H. H. Schmitt, N. J. Trask and E. M. Shoemaker, US Geological Survey",Public domain
+art/textures/moon_lab/map_kepler.jpg,"Geologic map of the Kepler region of the Moon, I-355, 1962",https://pubs.usgs.gov/publication/i355,"R. J. Hackman, US Geological Survey",Public domain
+art/textures/moon_lab/photo_copernicus.jpg,"Inside the crater Copernicus, Lunar Orbiter II, 1966",https://images.nasa.gov/details/LRC-1967-B701_P-01194,NASA,Public domain
+art/textures/moon_lab/photo_kepler.jpg,"The Moon from Lunar Orbiter III, 1967",https://images.nasa.gov/details/LRC-1967-B701_P-04028,NASA,Public domain
+art/textures/moon_lab/photo_moon.jpg,"The Moon from Apollo 8, 1968",https://images.nasa.gov/details/as08-14-2506,NASA,Public domain
+art/textures/moon_lab/photo_tsiolkovsky.jpg,"The crater Tsiolkovsky from Apollo 8, 1968",https://images.nasa.gov/details/as08-12-2196,NASA,Public domain
+art/textures/moon_lab/,Sketch map and chalkboards drawn by tools/assets/moon_lab.py,Made for Skyrise,Skyrise,Own work
+art/textures/moon_living/yellowstone.jpg,"Yellowstone National Park, Ranger Naturalist Service (1938)",https://www.loc.gov/item/2007676133/,"National Park Service, WPA",Public domain (work of the U.S. government; the Library of Congress knows of no restrictions)
+art/textures/moon_living/zion.jpg,"Zion National Park, Ranger Naturalist Service (1938)",https://www.loc.gov/item/2007676134/,"National Park Service, WPA",Public domain (work of the U.S. government; the Library of Congress knows of no restrictions)
+art/textures/moon_living/canyon.jpg,"Grand Canyon National Park, a free government service (1938)",https://www.loc.gov/item/2007676131/,"National Park Service, WPA",Public domain (work of the U.S. government; the Library of Congress knows of no restrictions)
+art/textures/moon_living/lassen.jpg,"Lassen Volcanic National Park, Ranger Naturalist Service (1938)",https://www.loc.gov/item/2007676132/,"National Park Service, WPA",Public domain (work of the U.S. government; the Library of Congress knows of no restrictions)
+art/textures/moon_living/adler.jpg,The drama of the heavens: Adler Planetarium (1939),https://www.loc.gov/item/98508993/,"WPA Federal Art Project, Chicago",Public domain (work of the U.S. government; the Library of Congress knows of no restrictions)
+art/textures/moon_living/america.jpg,See America. Visit the national parks (between 1936 and 1941),https://www.loc.gov/item/98518589/,"WPA Federal Art Project, New York",Public domain (work of the U.S. government; the Library of Congress knows of no restrictions)
+art/textures/moon_living/eat.jpg,Eat these every day (between 1941 and 1943),https://www.loc.gov/item/98518333/,WPA War Services,Public domain (work of the U.S. government; the Library of Congress knows of no restrictions)
+art/textures/moon_living/troublesome_moon.jpg,Sheet music for Troublesome Moon (1912),https://www.loc.gov/item/2023795595/,Wm. Tracey and W. Raymond Walker,Public domain in the US (published before 1931)
+art/textures/moon_living/alabama_moon.jpg,Sheet music for Alabama Moon (1917),https://www.loc.gov/item/2023795421/,J. Will Callahan and Egbert Van Alstyne,Public domain in the US (published before 1931)
+art/textures/moon_living/mister_moon.jpg,Sheet music for Oh You Mister Moon (1910),https://www.loc.gov/item/2023791202/,A. Dubin and Jos. A. Burke,Public domain in the US (published before 1931)
+art/textures/moon_living/southern_moon.jpg,Sheet music for Underneath the Southern Moon (1905),https://www.loc.gov/item/2023792262/,Ernest R. Heck and Floyd E. Whitmore,Public domain in the US (published before 1931)
+art/textures/moon_living/melies.jpg,Still from A Trip to the Moon (1902): the Earth rises,https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,Public domain (published in 1902; the copy is offered under the Public Domain Mark)
+art/textures/moon_living/still_shell.jpg,Still from A Trip to the Moon (1902): building the shell,https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,Public domain (published in 1902; the copy is offered under the Public Domain Mark)
+art/textures/moon_living/still_cannon.jpg,Still from A Trip to the Moon (1902): the cannon,https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,Public domain (published in 1902; the copy is offered under the Public Domain Mark)
+art/textures/moon_living/still_mushrooms.jpg,Still from A Trip to the Moon (1902): the mushroom cave,https://archive.org/details/a-trip-to-the-moon-le-voyage-dans-la-lune-1902,Georges Méliès,Public domain (published in 1902; the copy is offered under the Public Domain Mark)
+art/textures/moon_living/chart.jpg,"Lunar chart LAC 57, Kepler, from telescope photographs (1960s)",https://www.lpi.usra.edu/resources/mapcatalog/LAC/lac57/,"U.S. Air Force, Aeronautical Chart and Information Center",Public domain (work of the U.S. government)
+art/textures/moon_living/earthrise.jpg,"The Earth over the Moon's horizon, December 24, 1968 (AS08-14-2383)",https://images.nasa.gov/details/as08-14-2383,NASA,Public domain (work of the U.S. government)
+art/textures/moon_living/spacewalk.jpg,"Outside Gemini IV, June 3, 1965 (S65-34635)",https://images.nasa.gov/details/S65-34635,NASA,Public domain (work of the U.S. government)
+art/textures/moon_living/agena.jpg,"The Agena over the Earth, March 16, 1966 (S66-25781)",https://images.nasa.gov/details/S66-25781,NASA,Public domain (work of the U.S. government)
+art/textures/moon_living/ranger.jpg,"First picture of the Moon by a U.S. spacecraft, Ranger 7, July 31, 1964 (PIA02975)",https://images.nasa.gov/details/PIA02975,NASA/JPL-Caltech,Public domain (work of the U.S. government)
+art/textures/moon_living/card_moonrise.jpg,"Postcard: Moon-rise on Lake Geneva, Alexandria, Minn. (1910)",https://www.loc.gov/item/2024689063/,Library of Congress postcard collection,Public domain in the US (published before 1931)
+art/textures/moon_living/card_luna.jpg,"Postcard: Calle de la Luna (Moon Street), San Juan (1909)",https://www.loc.gov/item/2025675109/,Library of Congress postcard collection,Public domain in the US (published before 1931)
+art/textures/moon_living/card_windsor.jpg,"Postcard: Moon light on Windsor Lake, North Adams, Mass. (1907)",https://www.loc.gov/item/2024688796/,Library of Congress postcard collection,Public domain in the US (published before 1931)
+art/sounds/moon_living_record_silvery.ogg,By the Light of the Silvery Moon (1912 or earlier),https://archive.org/details/silver1912,Ada Jones and chorus,Public domain (published in the US before 1926; the transfer is offered as public domain)
+art/sounds/moon_living_record_alabama.ogg,Alabama Moon (1920),https://archive.org/details/loc-jukebox-36051-alabama-moon,Hawaiian Trio,Public domain (published in the US before 1926; the transfer is offered as public domain)
+art/sounds/moon_living_record_bright.ogg,Bright Moon Waltz (1920),https://archive.org/details/loc-jukebox-36843-bright-moon-waltz,Frank Ferera and Anthony Franchini,Public domain (published in the US before 1926; the transfer is offered as public domain)
+art/sounds/moon_living_record_winks.ogg,Moon Winks (1908),https://archive.org/details/loc-jukebox-126718-moon-winks,Arthur Pryor's Band,Public domain (published in the US before 1926; the transfer is offered as public domain)
+art/models/cathedral_bells/,"Bells, their frame, the great clock's works and dial, carillon parts and birds, shaped by tools/cathedral/bells_models.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_bells_*.tres,"Bronze, brass, steel, clock paint, feathers and straw for the bells",Made for Skyrise,Skyrise,Own work
+art/sounds/*cathedral_bells_*.ogg,"Eight ringing bells near and through a floor, carillon bells, the great clock, ropes and belfry birds, made by tools/audio/cathedral_bells.py",Made for Skyrise,Skyrise,Own work
+art/voices/cathedral_bells/,"The conductor's calls, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+data/cathedral/bells_tunes.json,"Tunes for the carillon: Westminster Quarters (1793), Brother John (about 1780), Old Hundredth (1551), Ode to Joy (1824), Joy to the World (1839), Good King Wenceslas (1582), set by hand",Made for Skyrise,Composers dead over 100 years; Skyrise,Public domain tunes; own work
+art/sounds/cathedral_choir_*_*.ogg,"The choir's four parts in each of four hymns, sung by made-up voices, by tools/audio/cathedral_choir.py from the public domain tunes in cathedral_choir_music.abc",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_choir_*.ogg,"The choir's seats, pages, bell, water, cloth and candles, and the choir humming, made by tools/audio/cathedral_choir.py",Made for Skyrise,Skyrise,Own work
+tools/audio/cathedral_choir_music.abc,"Four hymn tunes in four parts: Tallis's Canon, Song 13, Melita and Conditor alme siderum",https://openhymnal.org,"Thomas Tallis, Orlando Gibbons, John B. Dykes and others; Open Hymnal Project",Public domain
+data/cathedral/choir_pieces.json,"The words of the hymns the choir sings and when each note falls, written by tools/audio/cathedral_choir.py. Melita's words are from Hymns Ancient and Modern (1861)",https://openhymnal.org https://en.wikisource.org,William Whiting and others,Public domain
+data/documents/cathedral_choir.json,"Psalms 107 and 134 from the King James Bible (Project Gutenberg 10), and the choir's own notes, written for Skyrise",https://www.gutenberg.org/ebooks/10,King James translators; Skyrise,Public domain; Own work
+art/models/cathedral/choir_*.glb,"Stalls, misericords, screen, throne, altar, reredos, candle stand and lamp, carved by tools/cathedral/choir_models.py",Made for Skyrise,Skyrise,Own work
+art/textures/cathedral_choir/,"The altar frontal and the pages of the part books, drawn by tools/cathedral/choir_art.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_choir_*.tres,"Gilt, wax, leaf, petal, berry, ruby, blue and worn oak for the choir",Made for Skyrise,Skyrise,Own work
+art/models/cathedral/cloister_*.glb,"The cloister's walks and roof, well, chapter house stalls and vault, sacristy screen and cope, by tools/cathedral/cloister_stone.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral_cloister_garden/,"Herbs, roses, clipped box, medlar, grass, cut flowers, birds and moths, grown by tools/cathedral/cloister_garden.py",Made for Skyrise,Skyrise,Own work
+art/textures/cathedral_cloister/herbal.webp,"Three hand-colored plates of herbals, cropped by tools/cathedral/cloister_art.py: objects 343820, 343821 and 357167",https://www.metmuseum.org/art/collection/search/343820 https://www.metmuseum.org/art/collection/search/343821 https://www.metmuseum.org/art/collection/search/357167,"Peter Schöffer; Hans Schönsperger (printers, 1485)",CC0 (Metropolitan Museum of Art)
+art/textures/cathedral_cloister/tiles*.jpg,"Painted floor tiles, drawn by tools/cathedral/cloister_art.py",Made for Skyrise,Skyrise,Own work
+art/textures/cathedral_cloister/names.webp,"Names over the forty seats, drawn by tools/cathedral/cloister_art.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_cloister_*.tres,"Tiles, names, turf, sky and gold; the turf and gold use textures listed elsewhere in this file",Made for Skyrise,Skyrise,Own work
+art/sounds/*cathedral_cloister_*.ogg,"Well, birds, handbell, pebbles, thurible and evening air, made by tools/audio/cathedral_cloister.py",Made for Skyrise,Skyrise,Own work
+art/voices/cathedral_cloister/,"The clerk's dictated minutes, spoken by kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral_crypt/,"The crypt's shrine, tombs, carvings, arch, bell and reliquaries, cut by tools/cathedral/crypt_models.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_crypt_bronze.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_crypt_ground.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_crypt_kelp.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_crypt_silver.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_crypt_worn.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_bell.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_bloom.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_casket.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_chiff.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_coin.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_coins.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_crate.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_dip.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_drip.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_gate.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_knock.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_lift.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_light.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_oil.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_page.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_pour.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_pump.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_rock.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_settle.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_silver.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_sprig.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_stone.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_stop.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_straw.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_swallow.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_tap.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_crypt_trim.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_36.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_42.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_48.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_54.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_60.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_66.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_72.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_78.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_84.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_90.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_flute_96.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_crypt_trickle.ogg,Made by tools/audio/cathedral_crypt.py,Made for Skyrise,Skyrise,Own work
+art/textures/cathedral_crypt_prints/coast.jpg,"Norwegian Seacoast During a Storm (1819), trimmed",https://www.clevelandart.org/art/2022.249,Johan Christian Clausen Dahl,CC0
+art/textures/cathedral_crypt_prints/wind.jpg,"Seashore with a High Sea (1620), trimmed",https://www.clevelandart.org/art/2024.151,Magdalena van de Passe,CC0
+art/pictures/cathedral_glass/*.jpg,"The cathedral's painted windows and the light they throw, drawn by tools/cathedral/glass_windows.py and glass_workshop.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_glass/shop/,"Panels, fragments, cartoons and sheet glass for the glazier's workshop and gallery, drawn by tools/cathedral/glass_workshop.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_glass_*.ogg,"Cutting, painting, leading and setting glass, made by tools/audio/cathedral_glass.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_glass_kiln.ogg,"The glazier's kiln, made by tools/audio/cathedral_glass.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_nave_*.ogg,Sounds of the cathedral's nave made by tools/audio/cathedral_nave.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_nave_*.ogg,Winch and wind made by tools/audio/cathedral_nave.py,Made for Skyrise,Skyrise,Own work
+art/voices/cathedral_nave/,"Echoes in the cathedral's nave, a synthetic voice (Kokoro, Apache 2.0) by tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+data/cathedral/nave_hymns.json,"Hymns, from The Otterbein Hymnal (1890)",https://www.gutenberg.org/ebooks/16455,Various,Public domain
+data/documents/cathedral_nave.json,The Book of Common Prayer,https://www.gutenberg.org/ebooks/29622,,Public domain
+art/sounds/cathedral_organ/,"The great organ's pipes, 29 ranks, synthesized by tools/audio/cathedral_organ.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_organ/,"The other pages of the organ's book, its stop plates and the view in its mirror, from tools/cathedral/organ_pages.py and the game",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_organ_action.ogg,The organ's console: many stops moving at once. From tools/audio/cathedral_organ_small.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_organ_draw.ogg,The organ's console: a knob drawn. From tools/audio/cathedral_organ_small.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_organ_push.ogg,The organ's console: a knob or button pushed. From tools/audio/cathedral_organ_small.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_organ_key.ogg,The organ's console: the click of a key. From tools/audio/cathedral_organ_small.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_organ_page.ogg,The organ's console: a page turned. From tools/audio/cathedral_organ_small.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_organ_lamp.ogg,The organ's console: a lamp's switch. From tools/audio/cathedral_organ_small.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_organ_tick.ogg,The organ's console: a metronome. From tools/audio/cathedral_organ_small.py,Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_organ/toccata.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/toccata.json are from the same edition,https://www.mutopiaproject.org/ftp/BachJS/BWV565/ToccataFugue/ToccataFugue.pdf,"J. S. Bach, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/heaven.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/heaven.json are from the same edition,https://www.mutopiaproject.org/ftp/BachJS/BWV650/bwv650/bwv650.pdf,"J. S. Bach, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/adorn.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/adorn.json are from the same edition,https://www.mutopiaproject.org/ftp/BachJS/BWV654/bwv654/bwv654.pdf,"J. S. Bach, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/weep.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/weep.json are from the same edition,https://www.mutopiaproject.org/ftp/BachJS/BWV622/OMenschMut/OMenschMut.pdf,"J. S. Bach, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/saviour.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/saviour.json are from the same edition,https://www.mutopiaproject.org/ftp/BachJS/BWV599/bwv599/bwv599.pdf,"J. S. Bach, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/prelude.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/prelude.json are from the same edition,https://www.mutopiaproject.org/ftp/FranckC/FWV30/PFMUT/PFMUT.pdf,"César Franck, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/finale.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/finale.json are from the same edition,https://www.mutopiaproject.org/ftp/Mendelssohn-BartholdyF/O65/Mendelssohn_op65_6/Mendelssohn_op65_6.pdf,"Felix Mendelssohn, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/rejoicing.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/rejoicing.json are from the same edition,https://www.mutopiaproject.org/ftp/HandelGF/BWV351/LaRej/LaRej.pdf,"G. F. Handel, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/passacaglia.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/passacaglia.json are from the same edition,https://www.mutopiaproject.org/ftp/BachJS/BWV582/bwv582/bwv582.pdf,"J. S. Bach, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/hundredth.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/hundredth.json are from the same edition,https://www.mutopiaproject.org/ftp/Anonymous/Old100-orig/Old100-orig.pdf,"Traditional, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/greensleeves.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/greensleeves.json are from the same edition,https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.pdf,"Traditional, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/rose.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/rose.json are from the same edition,https://www.mutopiaproject.org/ftp/Anonymous/es_ist_ein_ros/es_ist_ein_ros.pdf,"Traditional, engraved for the Mutopia Project",Public domain
+art/pictures/cathedral_organ/praise.webp,Two pages of music with our own handwriting. The notes in data/cathedral/organ_pieces/praise.json are from the same edition,https://www.mutopiaproject.org/ftp/Anonymous/lobe_den_Herren/lobe_den_Herren.pdf,"Traditional, engraved for the Mutopia Project",Public domain
+art/textures/cathedral_pipes_prints/color.jpg,"Plates of organ building from the atlas to M. Hamel, Nouveau manuel complet du facteur d'orgues (Paris, Roret, 1849), some after Dom Bédos de Celles (1766), cleaned and packed by tools/cathedral/pipes_prints.py",https://archive.org/details/bub_gb_61sDXGrAtpEC,Marie-Pierre Hamel and his engravers,Public domain (published 1849; Public Domain Mark at the source)
+art/models/cathedral_pipes/,"The great organ's case, the chair organ and the parts of its pipes, built by tools/cathedral/pipes_case.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_bellows.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_bellows_rise.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_blow_deep.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_blow_flute.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_blow_principal.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_blow_reed.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_blow_string.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_blow_wood.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_cut.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_nick.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_plane.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_pour.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_shutters.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_slab.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_start.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_stop.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_switch.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_tap.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_pipes_tracker.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_pipes_blower.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_pipes_cast.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_pipes_fire.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_pipes_principal.ogg,Made by tools/audio/cathedral_pipes.py,Made for Skyrise,Skyrise,Own work
+art/models/cathedral/roof_*.glb,"Roof timbers, treadwheel, niche, bosses, carved beasts, gulls, bat and owl, modeled by tools/cathedral/roof_models.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_bat.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_boards.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_chalk.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_dark.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_gray.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_owl.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_pale.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_rope.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_white.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_yellow.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_roof_zinc.tres,Plain material for the cathedral roof and attic,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_bat.ogg,"Bat, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_block.ogg,"Block, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_brush.ogg,"Brush, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_chain.ogg,"Chain, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_chalk.ogg,"Chalk, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_chisel_0.ogg,"Chisel, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_chisel_1.ogg,"Chisel, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_chisel_2.ogg,"Chisel, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_done.ogg,"Done, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_door.ogg,"Door, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_gull_0.ogg,"Gull, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_gull_1.ogg,"Gull, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_gull_feet.ogg,"Gull feet, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_gurgle.ogg,"Gurgle, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_gust.ogg,"Gust, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_knock.ogg,"Knock, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_leaves.ogg,"Leaves, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_lid.ogg,"Lid, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_match.ogg,"Match, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_owl.ogg,"Owl, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_pat.ogg,"Pat, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_pawl.ogg,"Pawl, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_peg.ogg,"Peg, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_petals.ogg,"Petals, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_piece.ogg,"Piece, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_pin.ogg,"Pin, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_pour.ogg,"Pour, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_puff.ogg,"Puff, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_pump.ogg,"Pump, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_scratch.ogg,"Scratch, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_set.ogg,"Set, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_sip.ogg,"Sip, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_string.ogg,"String, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_tool.ogg,"Tool, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_tread.ogg,"Tread, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_roof_trolley.ogg,"Trolley, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_attic.ogg,"Attic, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_draft.ogg,"Draft, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_grind.ogg,"Grind, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_hammock.ogg,"Hammock, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_kettle.ogg,"Kettle, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_kite.ogg,"Kite, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_rasp.ogg,"Rasp, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_scribe.ogg,"Scribe, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_spout.ogg,"Spout, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_static.ogg,"Static, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_stone.ogg,"Stone, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_tolling.ogg,"Tolling, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_vane.ogg,"Vane, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_waltz.ogg,"Waltz, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_wheel.ogg,"Wheel, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_roof_wind.ogg,"Wind, made by tools/audio/cathedral_roof.py",Made for Skyrise,Skyrise,Own work
+art/voices/cathedral_roof/,"Sea forecast on the attic radio, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/pictures/cathedral_school_leaves/creatures_0.jpg,"Leaf from a Psalter and Prayerbook: Putto Picking Strawberries (verso), Germany, Hildesheim (?), 16th century, c. 1524",https://clevelandart.org/art/2022.101.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/creatures_1.jpg,"Leaf from a Psalter and Prayerbook: Rabbits Dancing (recto), Germany, Hildesheim (?), 16th century, c. 1524",https://clevelandart.org/art/2022.101.a,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/creatures_2.jpg,"Leaf from a Psalter and Prayerbook: Ornamental Border with Carnations, a Thistle, and a Cook Ladling Soup (verso), Germany, Hildesheim(?), 16th century, c. 1524",https://clevelandart.org/art/1999.136.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/creatures_3.jpg,"Leaf from a Psalter and Prayerbook: Ornamental Border with Pea Vines and a Girl Kneading Bread (recto), Germany, Hildesheim(?), 16th century, c. 1524",https://clevelandart.org/art/1999.136.a,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/creatures_4.jpg,"Leaf from a Psalter and Prayerbook: Calendar Page with Peasant (verso), Germany, Hildesheim (?), 16th century, c. 1524",https://clevelandart.org/art/2011.67.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/creatures_5.jpg,"Leaf from a Psalter and Prayerbook: Calendar Page with Labors (recto), Germany, Hildesheim (?), 16th century, c. 1524",https://clevelandart.org/art/2011.67.a,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_0.jpg,"Leaf from a Book of Hours: Calendar Page for June (verso), France, Rouen, c. 1510",https://clevelandart.org/art/2011.65.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_1.jpg,"Leaf from a Book of Hours: Calendar Page for May (recto), France, Rouen, c. 1510",https://clevelandart.org/art/2011.65.a,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_2.jpg,"Leaf from a Book of Hours: Ape Fishing (verso), France, Paris or Rouen, 16th century, c. 1500–1510",https://clevelandart.org/art/2006.13.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_3.jpg,"Leaf from a Book of Hours: Initial D, England, early 15th century, c. 1400",https://clevelandart.org/art/2006.10,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_4.jpg,"Leaf from a Book of Hours: Text (verso), France, Paris, c. 1415",https://clevelandart.org/art/2014.21.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/hours_5.jpg,"Leaf from a Book of Hours: Decorated Initial D[eus] with Foliated Border (Opening of Terce: Hours of the Holy Spirit), Flanders, Ghent?, 15th century, 1430s",https://clevelandart.org/art/2005.205,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/chant_0.jpg,"Leaf from an Antiphonary: Text (verso), Italy, c. 1475",https://clevelandart.org/art/2022.134.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/chant_1.jpg,"Leaf from an Antiphonary: Floral Initial (recto), Italy, c. 1475",https://clevelandart.org/art/2022.134.a,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/chant_2.jpg,"Leaf from a Gradual with Music (verso), Northern Italy, 15th century, c. 1420–1450",https://clevelandart.org/art/1999.132.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/chant_3.jpg,"Leaf from an Antiphonary: Music (verso), Italy, Tuscany, early 1300s",https://clevelandart.org/art/1953.285.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/chant_4.jpg,"Leaf from an Antiphonary: Text (verso), Germany, possibly Augsburg, c. 1480",https://clevelandart.org/art/2014.25.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/chant_5.jpg,"Leaf from a Gradual: Decorated Initial (verso), Italy, Ferrara, 15th century, c. 1480",https://clevelandart.org/art/1927.425.2.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/oldest_0.jpg,"Bifolium Excised from a Carolingian Gradual (verso), Germany or Northeastern France, 9th century, c. 830–860",https://clevelandart.org/art/1933.446.b,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/oldest_1.jpg,"Bifolium Excised from a Carolingian Gradual (recto), Germany or Northeastern France, 9th century, c. 830–60",https://clevelandart.org/art/1933.446.a,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/oldest_2.jpg,"Single Leaf: Table of Consanguinity, England, c. 1200",https://clevelandart.org/art/1924.429,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_leaves/oldest_3.jpg,"Title Page of Abbot Berno's ""Tonarius:""  Initial D[omino], Germany, Abbey of Reichenau, 11th century, c.1030",https://clevelandart.org/art/1952.88,Cleveland Museum of Art,CC0
+art/fonts/cathedral_school_black.ttf,UnifrakturMaguntia,https://fonts.google.com/specimen/UnifrakturMaguntia,"j. ""mach"" wust and Peter Wiegel",SIL OFL 1.1
+art/textures/cathedral_school_sky/earth.jpg,An old globe drawn by tools/cathedral/school_globes.py over the penthouse globe's map,https://www.naturalearthdata.com/,Natural Earth and Skyrise,Public domain
+art/textures/cathedral_school_sky/sky.png,A globe of the stars drawn by tools/cathedral/school_globes.py,http://tdc-www.harvard.edu/catalogs/bsc5.html,Yale Bright Star Catalogue and Skyrise,Public domain
+art/models/cathedral_school/,Sea birds and old instruments made by tools/cathedral/school_models.py,Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_school_*.ogg,"Bells, voices of the choir, paper, chalk and other small sounds made by tools/audio/cathedral_school.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_school_*.ogg,"Serpent, viol, hurdy-gurdy, fire and other steady sounds made by tools/audio/cathedral_school.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral/transept_*.glb,"Parclose screen, listening booth, altar, Maren's seven emblems, her statue, votive ships and the clock's case and boats, from tools/cathedral/transept_models.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_transept/brass_*.png,"Six brasses, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_transept/clock_*.jpg,"The astronomical clock's dials and harbor, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_transept/dais.jpg,"The ring under the pendulum, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_transept/plan_1.jpg,"The island of Sund, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_transept/plan_2.jpg,"A pier taken apart. The engraving is from Dictionnaire raisonné de l'architecture française volume 4 (1859), with notes added by tools/cathedral/transept_art.py",https://www.gutenberg.org/ebooks/30784,Eugène Viollet-le-Duc,Public domain
+art/pictures/cathedral_transept/plan_3.jpg,"The crates, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_transept/plan_4.jpg,"The steamer, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
+art/pictures/cathedral_transept/plan_5.jpg,"A lifting engine. The engraving is from Dictionnaire raisonné de l'architecture française volume 5 (1861), with notes added by tools/cathedral/transept_art.py",https://www.gutenberg.org/ebooks/30785,Eugène Viollet-le-Duc,Public domain
+art/pictures/cathedral_transept/plan_6.jpg,"Vault ribs. The engravings are from Dictionnaire raisonné de l'architecture française volume 4 (1859), with notes added by tools/cathedral/transept_art.py",https://www.gutenberg.org/ebooks/30784,Eugène Viollet-le-Duc,Public domain
+art/pictures/cathedral_transept/plan_7.jpg,"One bay of the transept, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/cathedral_transept_*.ogg,"The transept's sounds, from tools/audio/cathedral_transept.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_cathedral_transept_*.ogg,"The transept's repeating sounds, from tools/audio/cathedral_transept.py",Made for Skyrise,Skyrise,Own work
+art/voices/cathedral_transept/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/materials/cathedral_transept_*.tres,"Plain paints, written by hand or by tools/cathedral/transept_models.py",Made for Skyrise,Skyrise,Own work
+data/cathedral/bible.json.gz,"The King James Bible, text of 1769 (tools/cathedral/bible_text.py), compared with Project Gutenberg #10",https://ebible.org/Scriptures/eng-kjv2006_usfm.zip,The translators of 1611; edited by Benjamin Blayney,Public domain
+art/models/cathedral/bible_eagle.glb,"The eagle lectern, modeled by tools/cathedral/bible_eagle.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_bible_*.tres,Brass written by hand,Made for Skyrise,Skyrise,Own work
+art/fonts/garamond*.ttf,"EB Garamond, one weight (tools/library/type.py)",https://fonts.google.com/specimen/EB+Garamond,Georg Duffner and Octavio Pardo,SIL OFL 1.1
+art/fonts/symbols*.ttf,Signs from Noto Sans Symbols and Noto Sans Math (tools/library/type.py),https://fonts.google.com/noto/specimen/Noto+Sans+Symbols,The Noto Project Authors,SIL OFL 1.1
+art/fonts/hebrew.ttf,Hebrew letters from Frank Ruhl Libre (tools/library/type.py),https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
+data/grand_library/hyphens.txt,"Hyphenation patterns for American English, the TeX project",https://github.com/hyphenation/tex-hyphen,Gerard D.C. Kuiken,"Copying and distribution allowed in any medium, with or without modification"
+art/textures/casino/,"Carpets, ceiling, wallpaper and felt of the Desert Comet, by tools/casino/surfaces.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_star.ogg,Made by tools/audio/casino_shell.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_comet.ogg,Made by tools/audio/casino_shell.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_ash.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_clink.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_coin.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_crank.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_flap.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_lever.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_payout.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_rattle.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_stop.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_whistle.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_whoosh.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_slots_bell.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_slots_count.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_slots_reels.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/textures/casino_slots/,"Glass, reels and big wheel of the slot hall, by tools/casino/slots_art.py",Made for Skyrise,Skyrise,Own work
+art/voices/casino_slots/*.ogg,"Lena Quill in the slot hall, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_bell.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_cage.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_back.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_clack.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_felt_0.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_felt_1.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_felt_2.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_shake.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_wall.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_puck.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_toggle.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/textures/casino_pit/,"Craps, roulette and blackjack layouts and the roulette wheel, by tools/casino/pit_layouts.py",Made for Skyrise,Skyrise,Own work
+art/voices/casino_pit/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/casino_back/,"The Desert Comet's notes, photo file and book of tricks, by tools/casino/back_cards.py",Made for Skyrise,Skyrise,Own work
+art/voices/casino_back/,"The cage, the telephone and the pit boss, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_bag.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_bell.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_chip.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_coin.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_coins.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_crimp.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_dice.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_drawer.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_glass.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_paper.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_pickup.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_pour.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_receiver.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_right.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_ringing.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_scale.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_stamp.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_stuck.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_tick.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_vault.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_wrong.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_back_sorter.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_lounge_*.ogg,"Noises of the lounge and buffet, and three original pieces for vibraphone trio, by tools/audio/casino_lounge.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_lounge_*.ogg,Made by tools/audio/casino_lounge.py,Made for Skyrise,Skyrise,Own work
+art/voices/casino_lounge/*.ogg,"Lines on the lounge's telephone and speakers, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/textures/casino_keno/,"Numbers of the keno board and its balls, by tools/casino/keno.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_keno_*.ogg,Made by tools/audio/casino_keno.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_keno_*.ogg,Made by tools/audio/casino_keno.py,Made for Skyrise,Skyrise,Own work
+art/voices/casino_keno/,"Keno and race calls, spoken by tools/audio/voices.py with Kokoro-82M (Apache 2.0)",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/sounds/casino_poker_flicker.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_ember.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_dollar.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_hook.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_bridge.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_flick.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_hat.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_collapse.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_machine.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_stack.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_spill.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_applause.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_applause_few.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_cue.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_curtain.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_fly.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_glitter.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_lever.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_lock.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_powder.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_revue.ogg,"The midnight show: “Open All Night”, “Perihelion” and “Till It Comes Back”, written and played by tools/audio/casino_show.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_spray.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/textures/casino_show/,"The two backdrops of the Perihelion Room, by tools/casino/show_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_vows_bell.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_vows_chime.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_vows_puff.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_vows_rice.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_vows_orbit.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_vows_room.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_vows_neon.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/voices/casino_vows/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/casino_pool/,"The desert, the night sky and the comet of the pool's tiles, by tools/casino/pool_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_applause.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_blender.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_chip.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_clack.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_cue.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_gas.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_ice.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_lever.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_mug.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_push.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_ratchet.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_sizzle.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_tune.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_waltz.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_pool_chacha.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_pool_marimba.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_pool_slow.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_bend.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_brush.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_cloth.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_comet.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_crack.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_dip.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_fill.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_glass.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_hang.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_heave.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_hinge.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_ladder.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_lever.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_main.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_nest.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_off.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_paper.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_pencil.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_puff.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_relay.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_set.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_strike.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_tick.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_weld.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_neon_burner.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_neon_buzz.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_neon_pump.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+data/casino_neon.json,"Outlines of the old signs, letters and tube patterns, by tools/casino/neon_art.py",Made for Skyrise,Skyrise,Own work
+art/voices/casino_neon/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/casino_neon/,"Wear on the old signs' paint, by tools/casino/neon_wear.py",Made for Skyrise,Skyrise,Own work
+art/textures/casino_posters/high_rollers_1.jpg,"The High Rollers Extravaganza Co., poster, 1899",https://www.loc.gov/item/2014635643/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/high_rollers_2.jpg,"The High Rollers Extravaganza Co., poster, 1899",https://www.loc.gov/item/2014635642/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/high_rollers_3.jpg,"The High Rollers Extravaganza Co., poster, 1900",https://www.loc.gov/item/2014635645/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/high_rollers_4.jpg,"The High Rollers Extravaganza Co., poster, 1899",https://www.loc.gov/item/2014635647/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/hurly_burly.jpg,"Hurly-Burly Extravaganza and Refined Vaudeville, poster, 1899",https://www.loc.gov/item/2014635696/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/may_howard.jpg,"May Howard Extravaganza, poster, 1898",https://www.loc.gov/item/2014635655/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/kellar_1.jpg,"Kellar, poster, 1894",https://www.loc.gov/item/2014635608/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/kellar_2.jpg,"Kellar, poster, 1899",https://www.loc.gov/item/2014636918/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/kellar_3.jpg,"Kellar, poster, 1900",https://www.loc.gov/item/2014636919/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/thurston_1.jpg,"Thurston the Great Magician, poster, 1914",https://www.loc.gov/item/2014636956/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/thurston_3.jpg,"Thurston, Master Magician, poster, 1898",https://www.loc.gov/item/2014636957/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/zan_zig.jpg,"Zan Zig, poster, 1899",https://www.loc.gov/item/2014636961/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/sandow.jpg,"The Sandow Trocadero Vaudevilles, poster, 1894",https://www.loc.gov/item/2014635569/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/wallenda.jpg,"Troupe Wallenda, poster, 1905",https://www.loc.gov/item/2019635331/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/sporting_life.jpg,"Sporting Life, poster, 1898",https://www.loc.gov/item/2014637205/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/grand_canyon.jpg,"Grand Canyon National Park, poster, 1938",https://www.loc.gov/item/2007676131/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/zion.jpg,"Zion National Park, poster, 1939",https://www.loc.gov/item/2007676134/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/see_america.jpg,"See America. Welcome to Montana, poster, 1936",https://www.loc.gov/item/96503136/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/swim_health.jpg,"Swim for Health, poster, 1940",https://www.loc.gov/item/98518824/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936",https://www.loc.gov/item/98516763/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)

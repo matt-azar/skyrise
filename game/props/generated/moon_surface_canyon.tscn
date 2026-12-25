@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3587721191dce92f7f03d0ae632f8f40 as 2061353dd2305983673b3f47e9fe64b2
+
+[ext_resource type="Script" path="res://game/props/moon/surface_canyon.gd" id="ext_1"]
+
+[node name="MoonSurfaceCanyon" type="StaticBody3D" unique_id=1780420606]
+script = ExtResource("ext_1")

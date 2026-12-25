@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dcj2u1rkk7r53"]
 
 [ext_resource type="PackedScene" path="res://floors/gym/floor.tscn" id="1_cm7qe"]
-[ext_resource type="LightmapGIData" uid="uid://c4ti7xkhnxp12" path="res://floors/gym/light.lmbake" id="2_0x23t"]
+[ext_resource type="LightmapGIData" path="res://floors/gym/light.lmbake" id="2_0x23t"]
 
 [node name="Gym" type="Node3D" unique_id=2249678]
 metadata/bake_key = "b151390fb14dfe3f6918d75646da1fc3"

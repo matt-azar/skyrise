@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from c3bea84b0ec34c122cf71834e966cb87 as 48f44632cba9246b1691ae6a36b70aae
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/crypt_column.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.56, 2, 0.56)
+
+[node name="CathedralCryptColumn" type="StaticBody3D" unique_id=384559644]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("box_1")
+
+[node name="CryptColumn1" parent="." unique_id=351312595 instance=ExtResource("ext_1")]

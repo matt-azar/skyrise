@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://nnl85jnbhjah"]
 
 [ext_resource type="PackedScene" path="res://floors/julius_caesar/floor.tscn" id="1_sshgr"]
-[ext_resource type="LightmapGIData" uid="uid://cmgds04ltfis0" path="res://floors/julius_caesar/light.lmbake" id="2_pc4vx"]
+[ext_resource type="LightmapGIData" path="res://floors/julius_caesar/light.lmbake" id="2_pc4vx"]
 
 [node name="JuliusCaesar" type="Node3D" unique_id=1134921808]
 metadata/bake_key = "85affc61b09a0be2239397c48348441e"

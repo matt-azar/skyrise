@@ -1,0 +1,45 @@
+[gd_scene format=3]
+; built from 007babaabd1a3f8bf35006a64e404ad3 as f3fe9bc94690a3c785b275669073f315
+
+[ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/bells_birds.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(16, 13)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.62, 0.049999997, 0.62)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 16)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.06, 0.5, 0.06)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.6, 1.12, 0.6)
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(5, 28)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.089999996, 1.0799999, 0.089999996)
+
+[node name="CathedralBellsNest" type="StaticBody3D" unique_id=593775784]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.105, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.2, 0.87, -0.2)
+mesh = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("box_4")
+
+[node name="Box4" type="MeshInstance3D" parent="." unique_id=1990519359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.54, 0.22)
+mesh = SubResource("box_3")

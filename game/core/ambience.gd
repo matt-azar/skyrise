@@ -6,6 +6,7 @@ extends Node
 ## Floors that sound soft underfoot. All others sound hard.
 const SOFT_FLOORS: Array[String] = [
 	"carpet", "arcade_carpet", "theater_carpet", "office80_carpet", "office80_loop",
+	"casino_carpet", "casino_carpet_teal",
 	"greenhouse_moss", "greenhouse_sand",
 	"moby_sand", "moby_snow",
 	"bowling_carpet", "bowling_lounge_carpet", "hotel_carpet", "hotel_carpet_room", "radio_carpet", "rome_grass", "rome_earth",
@@ -103,7 +104,7 @@ func _find_room(at: Vector3) -> void:
 		Sounds.set_echo(0.1, 0.03)
 		return
 	var size := _rect(room).size
-	var space := clampf(size.x * size.y * float(room.tall) / 2500.0, 0.0, 1.0)
+	var space := float(room.get("echo", clampf(size.x * size.y * float(room.tall) / 2500.0, 0.0, 1.0)))
 	var softness := 0.35 if _is_soft() else 1.0
 	Sounds.set_echo(lerpf(0.25, 0.85, space), lerpf(0.08, 0.3, space) * softness)
 

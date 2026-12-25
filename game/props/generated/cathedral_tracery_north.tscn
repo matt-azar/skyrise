@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 12aa9c8199816c9121446c1ac6a2cfe9 as 4e031c979a9da90155ea92f49f8e28e6
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/tracery_north.glb" id="ext_1"]
+
+[node name="CathedralTraceryNorth" type="StaticBody3D" unique_id=1217018497]
+
+[node name="TraceryNorth0" parent="." unique_id=189175959 instance=ExtResource("ext_1")]

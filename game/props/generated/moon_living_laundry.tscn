@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2ed99d2b2f57f56d1a1f06ab9c44b66e as 43e79f114bdb233bbb82cc4dd085501a
+
+[ext_resource type="Script" path="res://game/props/moon/living_laundry.gd" id="ext_1"]
+
+[node name="MoonLivingLaundry" type="StaticBody3D" unique_id=1929210645]
+script = ExtResource("ext_1")

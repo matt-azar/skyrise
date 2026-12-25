@@ -1,0 +1,80 @@
+% The music of evensong, taken from the Open Hymnal Project, https://openhymnal.org (OpenHymnal2026.11.abc),
+% whose notes on these four say "copyright: public domain". Read by cathedral_choir.py. Only the first
+% verse of each is kept. The words of "melita" are William Whiting's of 1860, from Hymns Ancient and Modern,
+% 1861, on Wikisource, whose score there has the same notes.
+
+X: canon
+C: Music: 'Tallis` Canon' Thomas Tallis, circa 1567.  Setting: "A Hymnal" (Episcopal), 1916.
+S: Music source: Episcopal Hymnal, 1916 Hymn 25.
+M: 4/4 % time signature
+L: 1/4 % default length
+K: G % key signature
+[V: S1V1] [Q:1/4=100] G | G F G G | A A B G | c c B B | A A G
+w: 1.~All praise to Thee, my God, this night, For all the bless- ings of the light! 
+[V: S1V2]  D | D D B, D | E D D G | E F G D | E D D
+[V: S2V1]  B, | A, A, G, G, | G, F, G, G, | A, A, B, G, | C C B,
+[V: S2V2]  G, | D, D, E, B,, | C, D, G,, B,, | A,, A,, G,, G, | G, F, G,
+[V: S1V1]  d | c A B B | A A G !sintro!D | E F G B | A A G !eintro!|]
+w: Keep me, O keep me, King of kings, Be- neath Thine own al- migh- ty wings. 
+[V: S1V2]  G | E D D D | E F G G, | E D B, D | C A, B, |]
+[V: S2V1]  B, | A, A, G, D | C A, B, B, | A, A, G, D, | E, F, G, |]
+[V: S2V2]  G, | A, F, G, G,, | C, D, G,, B,, | C, D, E, B,, | C, D, G,, |]
+
+X: song13
+C: Music: 'Canterbury' or 'Song 13' Orlando Gibbons, 1623.  Setting: "Common Service Book" (ULCA), 1917.
+S: Music source: 'Common Service Book With Hymnal' ULCA, 1917 Hymn 156.
+M: 4/4 % time signature
+L: 1/4 % default length
+K: Eb % key signature
+[V: S1V1] [Q:1/4=100] G A B c | F F G2 | B c d e | c c B2 |
+w: 1.~Ho- ly Ghost, with light di- vine Shine up- on this heart of mine; 
+[V: S1V2]  E E E E | E D E2 | F F F E | G F/E/ D2 |
+[V: S2V1]  B, C B, A,/G,/ | F, B, B,2 | B, =A, B, B, | B, =A, B,2 |
+[V: S2V2]  E, C, G,, A,, | B,, B,, E,2 | D, F, B, G, | E, F, B,,2 |
+[V: S1V1]  G A B c | A G F2 | !sintro!B A/G/ F E | F F E2 !eintro!|]
+w: Chase the shades of night a- way, Turn the * dark- ness in- to day. 
+[V: S1V2]  E E E E | F =E F2 | F3/2 E/ D E | E D E2 |]
+[V: S2V1]  B, A, G, E, | C C/B,/ A,2 | B, B, A, G, | C B,/A,/ G,2 |]
+[V: S2V2]  E, C, B,, A,, | C, C, F,2 | D,3/2 E,/ B,, C, | A,, B,, E,2 |]
+
+X: melita
+C: Music: 'Melita' John Bacchus Dykes, 1861.  Setting: "Hymns Ancient and Modern", 1869.
+C: Music copyright: public domain.  This score is a part of the Open Hymnal Project, 2006 Revision.
+S: Music source: Hymns Ancient and Modern, 1869 hymn 222.  Tune from Hymns Ancient and Modern, 1861.
+M: 4/4 % time signature
+L: 1/4 % default length
+K: C % key signature
+[V: S1V1]  [Q:1/4=100] C | E3/2 E/ G G | A A G G | c d B G |
+[V: S1V2]  C | C3/2 C/ E E | F F E G | G3/2 ^F/ G D/E/ |
+[V: S2V1]  E, | G,3/2 G,/ C3/2 B,/ | A,/B,/ C/D/ E D | C A, B, D/C/ |
+[V: S2V2]  C, | C,3/2 C,/ C, C, | F,/G,/ A,/B,/ C B, | A, D, G, B,,/C,/ |
+[V: S1V1]  G ^F G D | F3/2 F/ E E | G3/2 G/ ^F B |
+[V: S1V2]  D D D B, | D3/2 D/ C C | E3/2 E/ D ^F |
+[V: S2V1]  A, A, B, G, | G,3/2 G,/ G, G, | A,3/2 A,/ A, B, |
+[V: S2V2]  D, D, G, G, | B,,3/2 B,,/ C, C, | ^C,3/2 C,/ D, ^D, |
+[V: S1V1]  G ^F E A | G ^F E E | E3/2 E/ F F |
+[V: S1V2]  E3/2 ^D/ E3/2 ^F/ | E ^D E B, | _B,3/2 B,/ A, C |
+[V: S2V1]  B, A, B, C | B, B, G, G, | G,3/2 G,/ F, A, |
+[V: S2V2]  E, ^F, G, A, | B, B,, E, E, | C,3/2 C,/ F, F, |
+[V: S1V1]  ^F3/2 F/ G !sintro!G | G A G E | D3/2 C/ C !eintro!|]
+[V: S1V2]  C3/2 C/ =B, =F | E D E C | B,3/2 C/ C |]
+[V: S2V1]  A,3/2 A,/ G, D | C C C G, | F,3/2 E,/ E, |]
+[V: S2V2]  D,3/2 D,/ G, B,, | C, ^F,, G,, G,, | G,,3/2 C,/ C, |]
+
+X: conditor
+C: Music: 'Conditor Alme Siderum' Proper Sarum Melody.
+C: Setting: "The English Hymnal", 1906.
+S: Music and Lyrics source: "The English Hymnal", 1906 Hymn 1
+M: 8/4 % time signature
+L: 1/4 % default length
+K: Eb % key signature
+[V: S1V1] [Q:1/4=100] G E G B c c A B | B c A B A G F G | 
+w: 1.~Cre- a- tor of the stars of night, Thy peo- ple's ev- er- las- ting light, 
+[V: S1V2]  D C C D E E E D | E E C D E E D E | 
+[V: S2V1]  B, G, E, F, A, A, A, F, | G, G, A, F, C B, B, B, | 
+[V: S2V2]  G,, C, C, B,, A,, A,, C, B,, | E, C, F, B,, C, E, B,, E, | 
+[V: S1V1] B A F G A G F E | !sintro!E G A B A G F G !eintro!|]
+w: Je- su, Re- dee- mer, save us all, And hear Thy ser- vants when they call. 
+[V: S1V2] E E B, E E E D C | E D C B, E E D D |]
+[V: S2V1] G, A, B, B, C B, B, G, | G, G, E, E, C B, B, B, |]
+[V: S2V2] E, C, D, E, A,, E, B,, C, | C, B,, A,, G,, A,, E, B,, G,, |]

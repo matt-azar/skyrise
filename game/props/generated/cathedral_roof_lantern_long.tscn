@@ -1,0 +1,47 @@
+[gd_scene format=4]
+; built from f92513b7a3425f16b081b24e4f1ba45c as c88df7eb65143dedc3bc0837a49ddd8d
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_lantern.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_403617e951"]
+resource_name = "#8f7a55 r0.95"
+albedo_color = Color(0.56078434, 0.47843137, 0.33333334, 1)
+roughness = 0.95
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(18, 54)
+_surfaces = [{
+"aabb": AABB(-0.006, -1.25, -0.006, 0.012, 2.5, 0.012),
+"attribute_data": PackedByteArray("HMdxPy+hvT1cznY/2QnLPRzHcT+0l9A93L9sP9kJyz2rqmo/L6G9PRzHcT8vob093L9sP4Y4sD0cx3E/q6qqPRzHcT8vob09XM52P4Y4sD2O43g/L6G9PRzHcT8vob09XM52P9kJyz0AAEA/JrQXPAwoOT8voX0/DCg5Pya0FzwAAEA/L6F9PxzHMT8voX0/HMcxPya0FzxyHAc/JrQXPAR3/z4voX0/BHf/Pia0FzxyHAc/L6F9PxzH8T4voX0/HMfxPia0FzwAAIA+L6F9P+evjT4mtBc856+NPi+hfT8AAIA+JrQXPMdxnD4mtBc8x3GcPi+hfT85juM8L6F9PxzWZz0mtBc8HNZnPS+hfT85juM8JrQXPKuqqj0mtBc8q6qqPS+hfT9cznY/zFbNPBzHcT8mtJc8juN4Pya0lzxcznY//iJEPBzHcT8mtJc8HMdxPya0Fzzcv2w//iJEPBzHcT8mtJc8q6pqPya0lzzcv2w/zFbNPBzHcT8mtJc8HMdxPzmO4zxcznY/zFbNPA=="),
+"format": 34359742503,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQABQAEAAYABQAGAAcACAAHAAkACAAJAAoACwAKAAwADQAOAA8ADQAQAA4ADwARABIADwAOABEAEwAUABUAEwAWABQAFQAXABgAFQAUABcAGQAaABsAGQAcABoAGwAdAB4AGwAaAB0AHwAgACEAHwAiACAAIQAjACQAIQAgACMAJQAmACcAJwAmACgAKAApACoAKgApACsAKwAsAC0ALQAsAC4ALgAvADAAMAAvADEA"),
+"material": SubResource("paint_403617e951"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 50,
+"vertex_data": PackedByteArray("AAAAAAAAoL8AAAAAAAAAAAAAoL+mm8Q72QWLOwAAoL/ZBYs7ppvEOwAAoL8F39gg2QWLOwAAoL/ZBYu7AAAAAAAAoL8AAACABd9YIQAAoL+mm8S72QWLuwAAoL/ZBYu7AAAAgAAAoL8AAACAppvEuwAAoL9Dp6Kh2QWLuwAAoL/ZBYs7AAAAgAAAoL8AAAAABd/YoQAAoL+mm8Q7AAAAAAAAoL+mm8Q72QWLOwAAoD/ZBYs72QWLOwAAoL/ZBYs7AAAAAAAAoD+mm8Q7ppvEOwAAoD8F39ggppvEOwAAoL8F39ggppvEOwAAoL8F39gg2QWLOwAAoD/ZBYu72QWLOwAAoL/ZBYu7ppvEOwAAoD8F39ggBd9YIQAAoD+mm8S7Bd9YIQAAoL+mm8S7Bd9YIQAAoL+mm8S72QWLuwAAoD/ZBYu72QWLuwAAoL/ZBYu7Bd9YIQAAoD+mm8S7ppvEuwAAoD9Dp6KhppvEuwAAoL9Dp6KhppvEuwAAoL9Dp6Kh2QWLuwAAoD/ZBYs72QWLuwAAoL/ZBYs7ppvEuwAAoD9Dp6KhBd/YoQAAoD+mm8Q7Bd/YoQAAoL+mm8Q7AAAAAAAAoD+mm8Q7AAAAAAAAoD8AAAAA2QWLOwAAoD/ZBYs7ppvEOwAAoD8F39ggAAAAAAAAoD8AAACA2QWLOwAAoD/ZBYu7Bd9YIQAAoD+mm8S7AAAAgAAAoD8AAACA2QWLuwAAoD/ZBYu7ppvEuwAAoD9Dp6KhAAAAgAAAoD8AAAAA2QWLuwAAoD/ZBYs7Bd/YoQAAoD+mm8Q7AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/AIAAAAAA/7//f/9//38AgP+//39UVamq/7//f1RVqar/f/9//38AgP//AID/f/+///8AgP9//7///wCA/3//v////7+qqqmq////v6qqqar//wCA/3//v///////fwCA//////9/AID//////38AgAAA/79UVamqAAD/v1RVqar//////38AgAAAAID/f/+/AAAAgP9//78AAACA/3//v/8//3+qqqmq/z//f6qqqaoAAACA/3//v/9//3//fwCA/3//f/9/AIAAgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vw==")
+}]
+
+[sub_resource type="StandardMaterial3D" id="paint_7d8f4baf6c"]
+resource_name = "#25272a r0.55 m0.7"
+albedo_color = Color(0.14509805, 0.15294118, 0.16470589, 1)
+metallic = 0.7
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("paint_7d8f4baf6c")
+add_uv2 = true
+size = Vector3(0.06, 0.03, 0.06)
+
+[node name="CathedralRoofLanternLong" type="StaticBody3D" unique_id=1233571094]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4850001, 0)
+mesh = SubResource("box_2")

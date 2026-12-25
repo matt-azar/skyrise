@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from 7f3c86780e6a5a0514cdac0508f50953 as 2d688cecee9b0098709ecbfea62ecd92
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/roof_niche.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/roof_niche.gd" id="ext_2"]
+
+[node name="CathedralRoofNiche" type="StaticBody3D" unique_id=2082384281]
+script = ExtResource("ext_2")
+
+[node name="RoofNiche0" parent="." unique_id=1200640111 instance=ExtResource("ext_1")]

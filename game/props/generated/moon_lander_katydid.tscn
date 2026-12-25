@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b8bff8051dedab221641ca7f52151920 as a85e73f7b608e0fc7abc46ffa7b1a8da
+
+[ext_resource type="Script" path="res://game/props/moon/lander_ship.gd" id="ext_1"]
+
+[node name="MoonLanderKatydid" type="StaticBody3D" unique_id=1840635565]
+script = ExtResource("ext_1")

@@ -1,0 +1,342 @@
+{
+ "steps": {
+  "name": "the note on the bricks",
+  "style": "note",
+  "size": [
+   0.26,
+   0.34
+  ],
+  "paper": "e9dfc2",
+  "pages": [
+   [
+    {
+     "title": "The west steps"
+    },
+    {
+     "text": "The 39 steps were not put up. They are stored in crates 9,012 to 9,050.",
+     "points": 46
+    },
+    {
+     "text": "These doors do not lead out. Please use the elevator.",
+     "points": 46
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Tolliver",
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "candles": {
+  "name": "the candle card",
+  "style": "note",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "paper": "ece3c8",
+  "pages": [
+   [
+    {
+     "text": "Please take a taper and light a candle. There is no charge.",
+     "points": 54
+    },
+    {
+     "text": "Candles are replaced when the stand is full.",
+     "points": 54
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "Tolliver",
+     "points": 58
+    }
+   ]
+  ]
+ },
+ "labyrinth": {
+  "name": "the card by the labyrinth",
+  "style": "note",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "paper": "ece3c8",
+  "pages": [
+   [
+    {
+     "title": "The labyrinth"
+    },
+    {
+     "text": "Start at the west side and follow the pale stone to the middle. There is only one path.",
+     "points": 46
+    },
+    {
+     "text": "If you step off it, go back to the place where you left it.",
+     "points": 46
+    },
+    {
+     "hand": "Tolliver",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "font_note": {
+  "name": "the note by the font",
+  "style": "note",
+  "size": [
+   0.21,
+   0.27
+  ],
+  "paper": "ece3c8",
+  "pages": [
+   [
+    {
+     "text": "To raise the cover, pull down the lead gull.",
+     "points": 46
+    },
+    {
+     "text": "Some letters in the font book have come loose. If you have time, please put the names back in order.",
+     "points": 46
+    },
+    {
+     "hand": "Tolliver",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "alms": {
+  "name": "the card over the box",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "text": "For candles and roof repairs",
+     "points": 58,
+     "center": true
+    },
+    {
+     "small": "The box is emptied on Fridays.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "cat": {
+  "name": "the note over the cushion",
+  "style": "note",
+  "size": [
+   0.19,
+   0.2
+  ],
+  "paper": "ece3c8",
+  "pages": [
+   [
+    {
+     "text": "The cat's saucer is filled every evening. Please do not move the cushion.",
+     "points": 50
+    },
+    {
+     "hand": "Tolliver",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "rota": {
+  "name": "the rota",
+  "style": "letter",
+  "size": [
+   0.26,
+   0.35
+  ],
+  "pages": [
+   [
+    {
+     "title": "This week",
+     "center": true
+    },
+    {
+     "columns": [
+      [
+       "Organ",
+       "A. Quill"
+      ],
+      [
+       "Choir",
+       "Dr. Hale"
+      ],
+      [
+       "Bells",
+       "H. Vane"
+      ],
+      [
+       "Glass",
+       "I. Sorrel"
+      ],
+      [
+       "Stone",
+       "O. Lund"
+      ],
+      [
+       "Books",
+       "Br. Anselm"
+      ],
+      [
+       "Doors, keys, candles",
+       "Tolliver"
+      ]
+     ],
+     "points": 36
+    }
+   ]
+  ]
+ },
+ "lost": {
+  "name": "the lost property list",
+  "style": "typed",
+  "size": [
+   0.22,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "LOST PROPERTY",
+     "points": 46
+    },
+    {
+     "text": "2 gloves, both left\n1 umbrella\n1 tin of peppermints\n3 hymnals from another church\n1 trombone\n1 oar",
+     "points": 34
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Please ask the verger.",
+     "points": 34
+    }
+   ]
+  ]
+ },
+ "choir": {
+  "name": "the choirmaster's notice",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "TREBLES"
+    },
+    {
+     "text": "Practice is on Thursday at 4:00. Please be in your places by 3:55.",
+     "points": 42
+    },
+    {
+     "hand": "F. Hale",
+     "points": 56,
+     "color": "7a2a22"
+    }
+   ]
+  ]
+ },
+ "welcome": {
+  "name": "the welcome note",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.29
+  ],
+  "pages": [
+   [
+    {
+     "title": "Welcome"
+    },
+    {
+     "text": "Visitors may sit anywhere, play the organ and ring the bells.",
+     "points": 36
+    },
+    {
+     "text": "The verger's daily duties are listed in the book by the elevator. You are welcome to help with any of them.",
+     "points": 36
+    },
+    {
+     "text": "The candles in the nave are lowered with the winch. Stand clear of the ring while it moves.",
+     "points": 36
+    },
+    {
+     "hand": "Tolliver, verger",
+     "points": 54
+    }
+   ]
+  ]
+ },
+ "service": {
+  "name": "the service paper",
+  "style": "letter",
+  "size": [
+   0.21,
+   0.3
+  ],
+  "pages": [
+   [
+    {
+     "title": "Evening",
+     "center": true
+    },
+    {
+     "text": "in the Cathedral of Saint Maren",
+     "center": true,
+     "points": 32
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Bell\nHymn 27\nThe lesson, from the great Bible\nHymn 222, for those at sea\nThe prayer for the night\nHymn 277\nSilence",
+     "points": 38
+    },
+    {
+     "line": 1
+    },
+    {
+     "small": "Hymn books are on the backs of the pews. Hassocks hang below them.",
+     "center": true
+    }
+   ],
+   [
+    {
+     "title": "The prayer for the night",
+     "points": 46
+    },
+    {
+     "text": "Lighten our darkness, we beseech thee, O Lord; and by thy great mercy defend us from all perils and dangers of this night; for the love of thy only Son, our Saviour Jesus Christ. Amen.",
+     "points": 38
+    },
+    {
+     "small": "The Book of Common Prayer"
+    },
+    {
+     "gap": 20
+    },
+    {
+     "text": "One lamp is left lit overnight.",
+     "points": 34
+    }
+   ]
+  ]
+ }
+}

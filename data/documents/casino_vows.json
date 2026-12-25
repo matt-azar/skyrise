@@ -1,0 +1,202 @@
+{
+ "bev_letter": {
+  "name": "note from Bev",
+  "style": "letter",
+  "size": [
+   0.15,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "To whoever runs the tape",
+     "points": 44
+    },
+    {
+     "hand": "Please oil the reels every Easter, and keep the candles and the rice dry.",
+     "points": 44
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "If a couple only wants to sit in a pew for a while, please let them.",
+     "points": 44
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Thank you for looking after the chapel.",
+     "points": 44
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "Bev",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "rules": {
+  "name": "chapel notice",
+  "style": "plain",
+  "size": [
+   0.3,
+   0.36
+  ],
+  "paper": "f4ecd6",
+  "accent": "c8452f",
+  "pages": [
+   [
+    {
+     "title": "To Be Married",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "1.  Type your license at the counter."
+    },
+    {
+     "text": "2.  Choose a service, rings, flowers, music and vows."
+    },
+    {
+     "text": "3.  Stand at the altar and press the pink button."
+    },
+    {
+     "text": "4.  Answer when Reverend Lark asks you."
+    },
+    {
+     "text": "5.  Ring the chapel bell after the service."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "small": "There is no waiting, no blood test and no charge.",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "foyer_card": {
+  "name": "table card",
+  "style": "menu",
+  "size": [
+   0.12,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "title": "Tonight",
+     "center": true,
+     "points": 80
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Showroom, west",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "Porthole bar, east",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "Chapel, east and north",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "The Apogee Suite, ahead",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "welcome": {
+  "name": "welcome letter",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "The Apogee Suite"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Welcome. The apogee is the point of an orbit farthest from the earth."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "The control panel works the curtains, lights, fire, bed, music, television and bath. For room service, use the telephone. Your order will come up in the dumbwaiter."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "text": "The bed makes one full turn in a minute and a half. The bath holds two."
+    },
+    {
+     "gap": 6
+    },
+    {
+     "hand": "G. Marlowe"
+    }
+   ]
+  ]
+ },
+ "red_dog": {
+  "name": "table card",
+  "style": "menu",
+  "size": [
+   0.12,
+   0.15
+  ],
+  "pages": [
+   [
+    {
+     "title": "Red Dog",
+     "center": true,
+     "points": 76
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Two cards are dealt. You win if the third falls between them. Aces are high.",
+     "points": 42,
+     "center": true
+    },
+    {
+     "text": "You may raise once, after the first two cards.",
+     "points": 42,
+     "center": true
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "A narrower gap pays more. Odds are on the table.",
+     "center": true
+    }
+   ]
+  ]
+ }
+}

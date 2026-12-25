@@ -49,7 +49,8 @@
             }
           },
           "floor": { "$ref": "#/$defs/material" },
-          "ceiling": { "$ref": "#/$defs/material", "description": "\"none\" leaves the room open above." }
+          "ceiling": { "$ref": "#/$defs/material", "description": "\"none\" leaves the room open above." },
+          "echo": { "type": "number", "minimum": 0, "maximum": 1, "description": "How long the room rings, for a room that is part of a larger space. Left out, it follows from the room's own size." }
         }
       }
     },

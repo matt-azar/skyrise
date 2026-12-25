@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cathedral_transept_blue"
+albedo_color = Color(0.018, 0.055, 0.25, 1)
+metallic = 0
+roughness = 0.6

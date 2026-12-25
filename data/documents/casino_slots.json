@@ -1,0 +1,25 @@
+{
+  "how_to": {
+    "name": "card", "style": "deco", "size": [0.24, 0.3],
+    "pages": [[
+      { "title": "How to play", "center": true, "points": 62 }, { "line": true },
+      { "text": "Sit at any machine. Play one, two or three coins, then pull the lever." }, { "gap": 6 },
+      { "text": "The table on the glass shows what each line pays and the share of all coins the machine pays back." }, { "gap": 6 },
+      { "text": "The counter shows the most pulls left before the jackpot." }, { "gap": 6 },
+      { "text": "On the Comet, you stop each reel yourself. Three comets win the meter." }, { "gap": 6 },
+      { "small": "G. Marlowe, proprietor", "center": true }
+    ]]
+  },
+  "mechanic": {
+    "name": "service log", "style": "typed", "size": [0.2, 0.27],
+    "pages": [[
+      { "title": "Machine log", "points": 46 }, { "line": true },
+      { "small": "No. 9. Reel two sticking. Cleaned and oiled." },
+      { "small": "No. 23. Glass cracked at the corner. Replaced." },
+      { "small": "No. 31. Payout checked at Mr. Marlowe's request. Correct." },
+      { "small": "No. 40. New spring in the lever." },
+      { "small": "The Comet. Four bulbs replaced on the left side." },
+      { "small": "Counting machine. Belt tightened." }
+    ]]
+  }
+}
