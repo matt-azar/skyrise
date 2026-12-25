@@ -210,6 +210,7 @@ func _move_hand(eye: Camera3D, way: Vector3, near: bool, delta: float) -> void:
 		var back := -out.normalized() * 0.17
 		point = Vector3(TOWER.x + side.x * 0.8 + back.x, clampf(point.y, TOWER.y - 0.25, TOWER.y + 1.35), TOWER.z + side.y * 0.8 + back.y)
 		_hand.put(0, _hand.places[0].lerp(point, 1.0 - exp(-9.0 * delta)))
+	D94Heaven.of(self).quiet = on
 	var shown: float = _hand.material_override.get_shader_parameter(&"shown")
 	_hand.value(&"shown", move_toward(shown, (0.55 if begun else 0.25) if on else 0.0, delta * 1.5))
 

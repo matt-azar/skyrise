@@ -37,6 +37,8 @@ var turned := 0.0:
 		turned = to
 		_turn_sky()
 var figures: Array[Dictionary] = []
+## While somebody looks at something else that lies in front of the sky.
+var quiet := false
 
 var _shaders: Array[ShaderMaterial] = [] # Everything that shows or mirrors the sky.
 var _dome := ShaderMaterial.new()
@@ -122,6 +124,7 @@ func _ready() -> void:
 	_title.render_priority = 5
 	_title.modulate.a = 0.0
 	_turn_sky()
+	add_child(FinaleMotes.new())
 	loop("loop_d94_heaven", Vector3(0, 6, 0), -9.0, 400.0).play()
 
 
@@ -237,7 +240,7 @@ func _look(delta: float) -> void:
 	if eye == null:
 		return
 	var way := -eye.global_basis.z
-	var now := figure_in(way) if way.y > -0.35 else 0
+	var now := figure_in(way) if way.y > -0.35 and not quiet else 0
 	if now == _looked:
 		_since += delta
 	else:
