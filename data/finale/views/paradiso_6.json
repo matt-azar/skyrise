@@ -136,12 +136,12 @@
 		"level": 92,
 		"finale": true,
 		"at": [
-			13.5,
-			2.6,
-			28.5
+			14.5,
+			2.4,
+			23.5
 		],
-		"yaw": -25,
-		"pitch": -14
+		"yaw": -22,
+		"pitch": -16
 	},
 	{
 		"name": "paradiso_6_act_page",

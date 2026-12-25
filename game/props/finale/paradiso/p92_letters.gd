@@ -5,7 +5,7 @@ extends RefCounted
 
 const SIZE := 256 # The size at which outlines are read.
 const STEPS := 5 # Pieces of each curve.
-const LEAST := 0.36 # Birds are no closer than this, in meters.
+const LEAST := 0.2 # Birds are no closer than this, in meters.
 
 var places := PackedVector3Array() ## x, y, and the order from 0 to 1.
 var last := 1.0 ## The order from which on they belong to the last letter.
@@ -128,7 +128,7 @@ static func _flatten(points: PackedVector3Array, ends: PackedInt32Array) -> Arra
 
 
 static func _flat(point: Vector3) -> Vector2:
-	return Vector2(point.x, point.y)
+	return Vector2(point.x, -point.y) # Fonts are read with y down here.
 
 
 func _fill(field: Vector2, count: int) -> void:
@@ -212,8 +212,10 @@ func _inside(owner: int, apart: float) -> void:
 
 
 ## As a picture for the shader: every bird gets a place in the sky, and those left over get none.
-func picture(across: int, deep: int, origin: Vector3, seed_: int) -> Image:
+## `free` is the share that has none in any case.
+func picture(across: int, deep: int, origin: Vector3, seed_: int, free := 0.0) -> Image:
 	var count := across * deep
+	var wanted := int(count * (1.0 - free))
 	var order: Array[int] = []
 	for i: int in count:
 		order.append(i)
@@ -226,14 +228,15 @@ func picture(across: int, deep: int, origin: Vector3, seed_: int) -> Image:
 		order[other] = kept
 	var data := PackedFloat32Array()
 	data.resize(count * 4)
-	var used := mini(places.size(), count)
-	var skip := float(places.size()) / maxf(used, 1.0)
+	var skip := maxf(places.size() / maxf(wanted, 1.0), 1.0)
 	for i: int in count:
 		var to := order[i] * 4
-		if i < used:
-			var at := places[int(i * skip)]
-			data[to] = origin.x + at.x
-			data[to + 1] = origin.y + at.y
+		if i < wanted and not places.is_empty():
+			var which := int(i * skip)
+			var again := 0.0 if which < places.size() else 0.16 # More birds than places: some share one.
+			var at := places[which % places.size()]
+			data[to] = origin.x + at.x + dice.randfn(0.0, again)
+			data[to + 1] = origin.y + at.y + dice.randfn(0.0, again)
 			data[to + 2] = origin.z
 			data[to + 3] = at.z
 		else:

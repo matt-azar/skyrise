@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcjp1ji1io5i0"
-path="res://.godot/imported/spheres.png-ec9911aeb6e984525c2a907d0daa3451.ctex"
+path.s3tc="res://.godot/imported/spheres.png-ec9911aeb6e984525c2a907d0daa3451.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/finale_p92/spheres.png"
-dest_files=["res://.godot/imported/spheres.png-ec9911aeb6e984525c2a907d0daa3451.ctex"]
+dest_files=["res://.godot/imported/spheres.png-ec9911aeb6e984525c2a907d0daa3451.s3tc.ctex"]
 
 [params]
 

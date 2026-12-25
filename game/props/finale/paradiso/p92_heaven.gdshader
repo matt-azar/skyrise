@@ -64,10 +64,11 @@ void fragment() {
 		vec2 p = vec2(fract(at) - 0.5, fract(into * rows) - 0.5);
 		p.x *= TAU * round_ / cells;
 		p.y *= 0.2 / rows * 1.05;
-		p /= 0.0135;
+		p += (vec2(dice(cell + 3.1), dice(cell + 7.7)) - 0.5) * vec2(0.014, 0.018);
+		p /= 0.0125;
 		float beat = sin(TIME * (2.0 + luck * 2.0) + luck * 40.0) * 0.18;
 		float wing = abs(p.x);
-		float bird = smoothstep(0.34, 0.12, abs(p.y + wing * 0.34 * (0.7 + beat) - 0.12)) * smoothstep(1.0, 0.55, wing);
+		float bird = smoothstep(0.20, 0.06, abs(p.y + wing * wing * 0.75 * (0.7 + beat) - 0.12) + wing * 0.07) * smoothstep(1.0, 0.75, wing);
 		float gleam = 0.6 + 0.4 * sin(TIME * 0.7 + luck * 60.0);
 		float there = step(0.12, luck) * smoothstep(2.0, 3.0, shells) * smoothstep(11.0, 7.0, shells);
 		vec3 body = mix(vec3(1.25, 1.2, 1.08), vec3(1.6, 1.3, 0.8), dusk);

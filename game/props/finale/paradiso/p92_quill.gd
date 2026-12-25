@@ -2,8 +2,8 @@ class_name P92Quill
 extends Node3D
 ## The swan's quill in the well. It goes to where the player writes, and home again.
 
-const LEAN := Vector3(0.10, 0.5, -0.30)
-const WRITING := Vector3(0.42, 0.35, -0.46)
+const LEAN := Vector3(0.16, 0.5, -0.74)
+const WRITING := Vector3(0.30, 0.35, -0.72)
 
 var _home := Vector3.ZERO
 var _to := Vector3.ZERO

@@ -27,14 +27,15 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 n = normalize(FRONT_FACING ? facing : -facing);
+	vec3 n = normalize(facing);
+	n *= dot(n, normalize(CAMERA_POSITION_WORLD - place)) < -0.2 ? -1.0 : 1.0; // Thin things have two sides.
 	vec3 w = pow(abs(n), vec3(4.0));
 	w /= w.x + w.y + w.z;
 	float cloud = three(rock_color, place * 0.31, w).g;
 	float fine = three(rock_color, place * 1.9 + 0.4, w).g;
 	vec3 bump = three(rock_normal, place * 0.9, w) * 2.0 - 1.0;
 	float metal = smoothstep(0.4, 0.6, COLOR.a);
-	vec3 bent = normalize(n + vec3(bump.x, bump.y * 0.3, bump.x * bump.y) * 0.13);
+	vec3 bent = normalize(n + vec3(bump.x, bump.y * 0.3, bump.x * bump.y) * 0.20);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 to = reflect(-view, bent);
 	vec2 reaches = max(COLOR.gb, seen);
@@ -46,13 +47,15 @@ void fragment() {
 	vec3 mirrored = heaven_soft(to);
 	// Metal shows dark and bright: what it mirrors below is the page in shade.
 	mirrored = mix(mirrored, vec3(0.055, 0.08, 0.19), smoothstep(0.1, -0.45, to.y) * 0.85);
+	mirrored = mix(mirrored, mirrored * mirrored * 1.15, metal);
 	float spot = pow(max(dot(bent, normalize(view + finale_key_a.xyz)), 0.0), 48.0) * reaches.x;
 	vec3 way_b = normalize(finale_key_b.xyz - place);
 	float spot_b = pow(max(dot(bent, normalize(view + way_b)), 0.0), 40.0) * reaches.y;
 	float edge = pow(1.0 - clamp(dot(bent, view), 0.0, 1.0), 4.0);
-	vec3 lit = color * light * mix(1.0, 0.42, metal);
-	lit += mix(vec3(0.12 + edge * 0.5), color * 1.12 + edge * 0.25, metal) * mirrored * mix(open * open, open, 0.4) * (1.0 - bare * 0.5);
-	lit += mix(vec3(0.2), mix(color, vec3(1.0, 0.9, 0.7), 0.35), metal) * (finale_key_a_color.rgb * spot * 1.1 + finale_key_b_color.rgb * spot_b * 1.3);
+	color = mix(color, color * vec3(0.80, 0.86, 0.60), metal * step(tint.b * 1.6, tint.r)); // Bright gold turns pale on film. This stays deep.
+	vec3 lit = color * light * mix(1.0, 0.26, metal);
+	lit += mix(vec3(0.12 + edge * 0.5), color * 1.05 + edge * 0.10, metal) * mirrored * mix(open * open, open, 0.4) * (1.0 - bare * 0.5);
+	lit += mix(vec3(0.2), mix(color, vec3(1.0, 0.9, 0.7), 0.35), metal) * (finale_key_a_color.rgb * spot * 0.9 + finale_key_b_color.rgb * spot_b * 1.3);
 	float close = exp(-pow(distance(place, lit_at.xyz) / lit_wide, 4.0)) * lit_at.w;
 	for (int i = 0; i < 5; i++) {
 		close += exp(-pow(distance(place, words[i].xyz) / 2.9, 8.0)) * words[i].w;

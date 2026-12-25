@@ -9,7 +9,7 @@ const LEAF := preload("res://game/props/finale/paradiso/p92_leaf.gdshader")
 const GOLD := preload("res://game/props/finale/paradiso/p92_gold.gdshader")
 const MAPS := "res://art/textures/finale_p92/%s.png"
 const MARBLE := "res://art/textures/hotel_marble_white/%s.jpg"
-const DAY := {"key_a": [Color("#fff3dc"), 1.25], "key_b": [Color("#ffe6b8"), 0.35], "above": [Color("#c3cfee"), 0.62], "below": [Color("#3a4f9c"), 0.42]}
+const DAY := {"key_a": [Color("#fff1d8"), 1.65], "key_b": [Color("#ffe6b8"), 0.35], "above": [Color("#a9bcf2"), 0.60], "below": [Color("#2f469c"), 0.40]}
 const NIGHT := {"key_a": [Color("#c9d4ff"), 0.55], "key_b": [Color("#ffd592"), 1.5], "above": [Color("#7f93d6"), 0.42], "below": [Color("#24367c"), 0.36]}
 
 var page: ShaderMaterial
@@ -66,6 +66,14 @@ func _leaves() -> void:
 		leaf.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_mirrors.append(paint)
 	made.free()
+	# Deep in the gutter it is only lapis.
+	var deep := BoxMesh.new()
+	deep.size = Vector3(26, 0.2, 170)
+	var shade := StandardMaterial3D.new()
+	shade.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shade.albedo_color = Color("#101b3f")
+	deep.material = shade
+	part(deep, Vector3(-58, -11, 0))
 
 
 ## Gold or silver for something of this level's own.

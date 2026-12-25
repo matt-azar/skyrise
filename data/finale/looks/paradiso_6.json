@@ -22,12 +22,12 @@
 		}
 	],
 	"above": [
-		"#c3cfee",
-		0.62
+		"#a9bcf2",
+		0.6
 	],
 	"below": [
-		"#3a4f9c",
-		0.42
+		"#2f469c",
+		0.4
 	],
 	"air": "#aebcdc",
 	"glow": 0.55,
@@ -38,8 +38,8 @@
 			0.6,
 			0.24
 		],
-		"color": "#fff3dc",
-		"energy": 1.25
+		"color": "#fff1d8",
+		"energy": 1.65
 	},
 	"key_b": {
 		"at": [

@@ -13,6 +13,7 @@ uniform float breath = 1.0;
 varying vec4 kind; // When, what, layer, luck.
 varying float slender;
 varying float tip;
+varying float hide;
 
 void vertex() {
 	int one = int(floor(pose));
@@ -27,6 +28,7 @@ void vertex() {
 	at.z += cos(TIME * 0.75 - abs(tip) * 1.1) * tip * tip * 1.2 * breath * free;
 	kind = vec4(UV2, COLOR.r, COLOR.g);
 	slender = COLOR.a * 40.0;
+	hide = smoothstep(15.6, 17.0, pose) * smoothstep(-54.0, -47.0, at.z) * smoothstep(30.0, 20.0, at.y); // There the wing one walks on takes its place.
 	VERTEX = at;
 }
 
@@ -35,7 +37,7 @@ void fragment() {
 	float u = UV.y;
 	float edge = abs(v);
 	float grown = clamp((reveal * 1.25 - kind.x) / 0.25, 0.0, 1.0);
-	float there = smoothstep(u - 0.02, u + 0.18, grown * 1.2);
+	float there = smoothstep(u - 0.02, u + 0.18, grown * 1.2) * (1.0 - hide);
 	// Barbs run out from the shaft and up toward the tip.
 	float barb = (u * slender - edge * 0.85) * 2.6;
 	float wide = fwidth(barb);
@@ -46,7 +48,7 @@ void fragment() {
 	float glow = 0.24 + 0.55 * u * u;
 	bool horn = kind.y > 1.5;
 	bool down = kind.y > 0.5 && !horn;
-	vec3 gold = mix(vec3(1.0, 0.62, 0.20), vec3(1.0, 0.86, 0.60), kind.z * 0.6 + 0.25 * kind.w);
+	vec3 gold = mix(vec3(1.0, 0.50, 0.11), vec3(1.0, 0.72, 0.34), kind.z * 0.6 + 0.25 * kind.w);
 	vec3 white = vec3(1.0, 0.95, 0.84);
 	vec3 color = mix(gold, white, clamp(rim * 0.75 + shaft + u * 0.25, 0.0, 1.0));
 	float light = lines * glow * bands * 0.62 + rim * 0.62 + shaft * 0.95;
@@ -61,7 +63,7 @@ void fragment() {
 		color = vec3(1.0, 0.72, 0.26);
 	}
 	light *= 0.85 + 0.25 * sin(TIME * 0.9 + kind.w * 40.0 + u * 5.0);
-	light *= mix(0.95, 1.55, dusk);
+	light *= mix(1.7, 2.9, dusk);
 	vec3 shade = mix(vec3(0.24, 0.17, 0.10), vec3(0.030, 0.034, 0.085), dusk);
 	float fresh = smoothstep(0.25, 0.0, abs(grown * 1.2 - u - 0.08)) * step(0.01, grown) * step(grown, 0.99);
 	ALBEDO = (shade * body + color * light + white * fresh * 1.3) * there;

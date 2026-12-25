@@ -235,6 +235,9 @@ def make_page(grid):
     drawn = D.draw()
     whole = np.maximum(drawn["gold"], drawn["silver"])
     open_, sun = shade(whole)
+    # Scribes drew round every gilded letter in ink.
+    wide = ndimage.gaussian_filter((ndimage.distance_transform_edt(whole <= 0.004) < 0.13 * D.RES).astype(np.float32), 0.8)
+    drawn["ink"] = np.maximum(drawn["ink"], wide * 0.95)
     rgba = np.stack([drawn["ink"], drawn["lapis"], open_, sun], -1)
     MAPS.mkdir(parents=True, exist_ok=True)
     D.save(rgba, (2048, 2048), MAPS / "page.png")

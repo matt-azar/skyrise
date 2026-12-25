@@ -11,8 +11,8 @@ const FACT := "finale:word" ## What was written. 94 or 95 may want it.
 const MOST := 24 # Letters.
 const DEFAULT := "Diligite"
 const PHRASE: Array[String] = ["DILIGITE", "IUSTITIAM", "QUI IUDICATIS", "TERRAM"]
-const SKY := Vector3(0, 53, -84) # The middle of a word.
-const FIELD := Vector2(118, 27)
+const SKY := Vector3(0, 58, -84) # The middle of a word.
+const FIELD := Vector2(134, 38)
 const LINE := Vector3(2.5, 0.03, 7.3) # The middle of the empty line, at the foot of the letters.
 const LINE_WIDE := 50.0
 const LINE_HIGH := 5.6
@@ -57,6 +57,7 @@ var _since_safe := 0.0
 var _catching := false
 var _again := -1.0 # Seconds since a word was written after the act.
 var _air: AudioStreamPlayer3D
+var _beyond: FinaleSouls # Light at the gate, once the way is open.
 
 
 func _build() -> void:
@@ -74,10 +75,13 @@ func _build() -> void:
 	_page.set_up(_book, Vector2(LINE_WIDE, LINE_HIGH))
 	_well()
 	_quill = P92Quill.new()
-	_quill.position = WELL + Vector3(-1.2, 0.0, -0.9)
+	_quill.position = WELL + Vector3(3.1, 0.0, -1.0)
 	add_child(_quill)
 	_quill.set_up(_book)
 	_lay_way()
+	_beyond = FinaleSouls.one(Vector3(0, 18.6, -46.6), Color("#ffdf9c"), 9.0)
+	_beyond.value(&"drift", 0.0)
+	add_child(_beyond)
 	word = String(Facts.value(FACT, ""))
 	_page.show_text(word)
 	_air = loop("loop_finale_p92_wings", Vector3(0, 20, -20), -16.0, 160.0)
@@ -150,6 +154,9 @@ func _open_way(amount: float) -> void:
 	_way.visible = amount > 0.0
 	_way_paint.set_shader_parameter(&"reveal", amount)
 	_way_solid.disabled = amount < 1.0
+	if _beyond != null:
+		_beyond.visible = amount > 0.0
+		_beyond.value(&"shown", amount)
 
 
 # Writing.
@@ -216,10 +223,10 @@ func _font() -> Font:
 	return Lettering.font("garamond")
 
 
-func _spell(slot: int, text: String) -> void:
+func _spell(slot: int, text: String, free := 0.0) -> void:
 	if _spelled.get(slot, "") != text:
 		_spelled[slot] = text
-		var letters := _flock.spell(slot, text, _font(), FIELD, SKY)
+		var letters := _flock.spell(slot, text, _font(), FIELD, SKY, free)
 		_last = letters.last
 
 
@@ -248,7 +255,8 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	var here := player_at()
 	if here.y < -14.0 or absf(here.x) > 75.0 or here.z > 66.0 or here.z < -66.0: # Off the book altogether.
-		player().place(to_global(Vector3(0, 0.3, 23)), 0.0, 0.0)
+		player().velocity = Vector3.ZERO
+		player().place(to_global(Vector3(0, 0.9, 22)), 0.0, 0.0)
 		return
 	if _way_solid.disabled or _catching:
 		return
@@ -309,7 +317,7 @@ func _idle_at(time: float) -> void:
 			_flock.fly(P92Flock.PAGE, P92Flock.AIR, (at - PAUSE + 5.0) / 5.0, 0.2, 0.0, 0.6)
 		return
 	var slot := P92Flock.WORD_A if which % 2 == 0 else P92Flock.WORD_B
-	_spell(slot, PHRASE[which])
+	_spell(slot, PHRASE[which], 0.3)
 	at -= which * EACH
 	if at < 11.5:
 		_flock.fly(P92Flock.AIR, slot, at / 6.0, 1.0 / 6.0, 0.75, 0.7)

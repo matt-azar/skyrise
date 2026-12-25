@@ -28,8 +28,8 @@ uniform float last_from = 2.0; // Those from here on in the order go straight: t
 uniform float scatter : hint_range(0.0, 1.0) = 0.0; // All of them up into the air, whatever they were doing.
 uniform float pose = 0.0;
 uniform float dusk = 0.0;
-uniform float sky_size = 0.62;
-uniform float page_size = 0.26;
+uniform float sky_size = 0.46;
+uniform float page_size = 0.21;
 uniform float shown : hint_range(0.0, 1.0) = 1.0;
 uniform vec3 player = vec3(0.0, -100.0, 0.0); // In the prop's own space.
 
@@ -62,7 +62,7 @@ vec4 place(int kind, int id, vec4 luck, vec4 more, float time) {
 	} else if (kind == WORD_B) {
 		at = texelFetch(word_b, cell, 0);
 	} else if (kind == LETTER) {
-		at = vec4(texelFetch(letter, cell, 0).xyz, luck.z);
+		at = vec4(texelFetch(letter, cell, 0).xyz + vec3(0.0, 7.0, 0.0), luck.z);
 	} else if (kind == PAGE) {
 		at = vec4(texelFetch(rest, cell, 0).xyz, luck.z);
 		float near = distance(at.xz, player.xz) * step(abs(at.y - player.y), 6.0) + 100.0 * step(6.0, abs(at.y - player.y));
@@ -131,7 +131,13 @@ void vertex() {
 	float beat = sin(TIME * mix(3.0 + luck.x * 3.0, 11.0 + luck.x * 5.0, clamp(moving, 0.0, 1.0)) + luck.w * 50.0);
 	float far = distance(eye, at);
 	float size = mix(page_size, sky_size, aloft) * (0.8 + 0.45 * more.w);
-	size = max(size, far * 0.0026);
+	size = max(size, far * 0.0021);
+	bool feathered = to_kind == EAGLE && progress > 0.02;
+	if (feathered) { // The feathers shine themselves; the birds only edge them. Few stay on the wing one walks on.
+		size *= mix(1.0, 0.62, progress);
+		float on_way = smoothstep(15.0, 17.0, pose) * smoothstep(-56.0, -48.0, at.z) * smoothstep(34.0, 24.0, at.y);
+		size *= 1.0 - on_way * step(0.06, more.z);
+	}
 	float spread = 0.86 + 0.14 * beat;
 	VERTEX = at + (aside * VERTEX.x * spread + ahead * VERTEX.z + up * abs(VERTEX.x) * beat * 0.4) * size;
 	gleam = 0.72 + 0.38 * sin(TIME * (0.9 + luck.x * 1.7) + luck.y * 60.0);
@@ -150,7 +156,7 @@ void fragment() {
 	float halo = exp(-r * r * 3.6) * smoothstep(1.0, 0.7, r);
 	float hot = exp(-dot(p * vec2(1.6, 2.6), p * vec2(1.6, 2.6)) * 1.8) * bird;
 	vec3 day = mix(vec3(0.60, 0.315, 0.055), vec3(1.5, 1.15, 0.6), hot * 0.55 * gleam);
-	vec3 night = mix(vec3(1.35, 0.92, 0.42), vec3(2.6, 2.3, 1.7), hot) * gleam;
+	vec3 night = mix(vec3(1.25, 0.74, 0.24), vec3(2.6, 2.1, 1.3), hot) * gleam;
 	vec3 color = mix(day, night, dusk) * bird;
 	color += mix(vec3(0.035, 0.022, 0.006), vec3(0.34, 0.22, 0.085), dusk) * halo * gleam;
 	ALBEDO = color * dim;

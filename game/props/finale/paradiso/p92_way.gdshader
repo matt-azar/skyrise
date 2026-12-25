@@ -36,26 +36,29 @@ void fragment() {
 	if (front < grain * 0.16) {
 		discard;
 	}
-	vec3 n = normalize(FRONT_FACING ? facing : -facing);
-	float barb = (along - edge * 1.15) * 7.0;
+	vec3 n = normalize(facing);
+	n *= dot(n, normalize(CAMERA_POSITION_WORLD - place)) < -0.2 ? -1.0 : 1.0;
+	float barb = (along - edge * 1.15) * 10.0;
 	float wide = fwidth(barb);
 	float soft = clamp(1.3 - wide * 1.3, 0.0, 1.0);
 	float wave = sin(barb * TAU * 0.5);
 	vec3 right = normalize(vec3(1.0, 0.0, 0.0) - n * n.x);
 	vec3 ahead = cross(right, n);
-	vec3 bent = normalize(n + (ahead * 0.8 - right * sign(v) * 0.6) * wave * 0.30 * soft + right * v * 0.35);
+	vec3 bent = normalize(n + (ahead * 0.8 - right * sign(v) * 0.6) * wave * 0.13 * soft + right * v * 0.35);
 	float shaft = smoothstep(0.075, 0.035, edge);
 	float split = smoothstep(0.93, 0.99, dice(vec2(floor(barb * 0.25), floor(luck * 50.0) + sign(v)))) * smoothstep(0.35, 0.9, edge);
 	float rim = smoothstep(0.86, 0.97, edge);
 	vec3 white = mix(vec3(0.86, 0.87, 0.90), vec3(0.95, 0.80, 0.55), 0.25 + 0.35 * luck + 0.25 * layer);
-	vec3 color = mix(white * (0.86 + 0.14 * wave * soft), vec3(0.96, 0.66, 0.26), max(shaft, rim * 0.7));
+	vec3 color = mix(white * (0.93 + 0.07 * wave * soft), vec3(0.96, 0.66, 0.26), max(shaft, rim * 0.7));
 	color *= 1.0 - split * 0.55;
-	float open = COLOR.r;
+	float bar = smoothstep(0.35, 0.75, 0.5 + 0.5 * sin(along * 1.9 + edge * 1.2 + luck * 9.0));
+	color = mix(color, vec3(0.36, 0.42, 0.62), bar * 0.42 * (1.0 - shaft) * smoothstep(1.0, 0.5, edge + rim)); // Barred with silver in shade.
+	float open = COLOR.r * mix(0.62, 1.0, smoothstep(-1.0, -0.1, v)) * mix(1.0, 0.7, smoothstep(0.7, 1.0, v));
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 light = finale_light(place, bent, open, seen, 0.15);
 	vec3 mirrored = heaven_soft(reflect(-view, bent));
 	float bars = 0.5 + 0.5 * sin(along * 1.25 + luck * 9.0);
-	float inner = (0.13 + 0.22 * share * share + 0.10 * bars) * (0.55 + 0.45 * wave * soft) + shaft * 0.45 + rim * 0.30;
+	float inner = (0.13 + 0.22 * share * share + 0.10 * bars) * (0.8 + 0.2 * wave * soft) + shaft * 0.45 + rim * 0.30;
 	inner *= 0.85 + 0.2 * sin(TIME * 0.8 + along * 0.22 - luck * 6.0);
 	float step_ = exp(-distance(place, player) * 0.8); // Brighter under the feet.
 	float fresh = smoothstep(0.30, 0.0, front) * step(reveal, 0.999);

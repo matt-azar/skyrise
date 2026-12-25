@@ -20,7 +20,7 @@ func _begin_writing() -> P92Speech:
 	var speech := act() as P92Speech
 	game.player.place(speech.to_global(Vector3(0, 0.05, 21.0)), 0.0, -0.15)
 	await physics_frames(4)
-	use(speech.writing)
+	await use(speech.writing, "the well")
 	await physics_frames(12)
 	check(speech.writing.in_use(), "writing did not begin")
 	return speech

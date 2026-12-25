@@ -63,9 +63,9 @@ static func _bird() -> ArrayMesh:
 
 
 ## Puts a text in the sky, in one of the two places for words.
-func spell(slot: int, text: String, font: Font, field: Vector2, middle: Vector3) -> P92Letters:
-	var letters := P92Letters.of(text, font, field, ACROSS * deep)
-	var texture := ImageTexture.create_from_image(letters.picture(ACROSS, deep, middle, text.hash()))
+func spell(slot: int, text: String, font: Font, field: Vector2, middle: Vector3, free := 0.0) -> P92Letters:
+	var letters := P92Letters.of(text, font, field, int(ACROSS * deep * (1.0 - free)))
+	var texture := ImageTexture.create_from_image(letters.picture(ACROSS, deep, middle, text.hash(), free))
 	words[slot] = texture
 	paint.set_shader_parameter(&"word_a" if slot == WORD_A else &"word_b", texture)
 	return letters
