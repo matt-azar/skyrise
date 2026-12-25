@@ -1,0 +1,79 @@
+{
+  "histories": {
+    "name": "the histories", "style": "plain", "size": [0.56, 0.74], "paper": "e9dfc4", "ink": "2a2018", "accent": "8e2630",
+    "pages": [
+      [
+        { "title": "The Sign Yard", "center": true, "points": 66 }, { "line": true },
+        { "text": "Nine electric signs, 1948 to 1961. Mr. Marlowe bought most of them from businesses that had closed.", "points": 38 },
+        { "text": "Each sign has a switch on its junction box.", "points": 38 },
+        { "text": "The history of each sign is on the pages that follow.", "points": 38 }
+      ],
+      [
+        { "title": "The Slipper, 1951" }, { "line": true },
+        { "text": "The Glass Heel, wedding shop and bar, Fremont Street, Las Vegas." },
+        { "text": "Painted sheet steel with pink, violet and white tubing. The three stars flash in turn." },
+        { "gap": 16 }, { "title": "The Rearing Horse, 1949" }, { "line": true },
+        { "text": "The Bronco Room, Boulder Highway." },
+        { "text": "Painted sheet steel with neon tubing. A two-step flasher moves the forelegs and tail." }
+      ],
+      [
+        { "title": "The Tipsy Martini, 1955" }, { "line": true },
+        { "text": "The Second Olive, cocktail lounge, Reno." },
+        { "text": "Sheet steel with aqua and blue tubing. The bubbles rise in four steps." },
+        { "gap": 16 }, { "title": "The Last Leg Motel, 1948" }, { "line": true },
+        { "text": "The Last Leg Motel, twelve rooms, Highway 91." },
+        { "text": "Sheet steel with neon tubing. Incandescent bulbs chase along the arrow. The word NO does not light." }
+      ],
+      [
+        { "title": "The Duck in the Hat, 1953" }, { "line": true },
+        { "text": "Drake's Dress Rentals, Main Street, Las Vegas." },
+        { "text": "Painted sheet steel with neon tubing. A two-step flasher raises and lowers the hat." },
+        { "gap": 16 }, { "title": "Aladdin's Other Lamp, 1957" }, { "line": true },
+        { "text": "Aladdin's Other Lamp, cocktail lounge, Highway 91." },
+        { "text": "Painted sheet steel. The smoke is four tubes, violet and blue, lit one after another." }
+      ],
+      [
+        { "title": "Miss Marjorie, 1952" }, { "line": true },
+        { "text": "The Lido Pines Motor Court, Highway 93. The numbers are the hours of its evening diving show." },
+        { "text": "Sheet steel with neon tubing. Three figures and a splash light in turn to show the dive." },
+        { "gap": 16 }, { "title": "The Launch Pad, 1958" }, { "line": true },
+        { "text": "The Launch Pad, bar, Boulder Highway." },
+        { "text": "Painted sheet steel with neon tubing. The flame lengthens in four steps." }
+      ],
+      [
+        { "title": "The First Sign, 1961" }, { "line": true },
+        { "text": "The Desert Comet, Highway 91, nine miles from the casino. Made by H. Pickett. Taken down in 1962." },
+        { "text": "Sheet steel with neon tubing and incandescent bulbs. A drum flasher lights the letters in order, then the star." },
+        { "text": "Not working. It needs four repairs, listed on the work order in the workshop." }
+      ]
+    ]
+  },
+  "bending": {
+    "name": "bending instructions", "style": "typed", "size": [0.21, 0.28],
+    "pages": [[
+      { "title": "How to Bend a Tube", "points": 48 }, { "line": true },
+      { "text": "1. Hold the glass in the flame until it is bright orange. If it turns yellow it will sag." },
+      { "text": "2. Take it out of the flame and lay it on the pattern. It stays soft for about four seconds." },
+      { "text": "3. Bend it to the line, and blow to keep the tube round." },
+      { "text": "4. If it sets in the wrong place, heat it and bend it again." },
+      { "text": "5. Weld an electrode to each end." },
+      { "text": "6. Pump out the air and fill the tube with gas." },
+      { "text": "7. Throw the switch to test it." }
+    ]]
+  },
+  "painter": {
+    "name": "note to the painter", "style": "note", "size": [0.15, 0.13],
+    "pages": [[ { "hand": "The panel on the easel is sketched and ready to paint. Use any colors you like.", "points": 58 }, { "hand": "H. Pickett", "points": 58 } ]]
+  },
+  "old_sign": {
+    "name": "work order", "style": "typed", "size": [0.21, 0.28], "accent": "8e2630",
+    "pages": [[
+      { "title": "Work Order", "points": 48 }, { "small": "The first highway sign, in the yard." }, { "line": true },
+      { "text": "( )  Transformer burned out. Replace it with one from this shelf." },
+      { "text": "( )  Letter O missing. Bend a new one, or use the spare on this shelf." },
+      { "text": "( )  Flasher out of order. Set it to light C, O, M, E, T and then the star." },
+      { "text": "( )  Broken wire to the star, under a bird's nest. Use the ladder. Move the nest and join the wire." },
+      { "line": true }, { "text": "When all four are done, throw the red main switch." }
+    ]]
+  }
+}

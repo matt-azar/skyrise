@@ -6,6 +6,7 @@ extends Node
 ## Floors that sound soft underfoot. All others sound hard.
 const SOFT_FLOORS: Array[String] = [
 	"carpet", "arcade_carpet", "theater_carpet", "office80_carpet", "office80_loop",
+	"casino_carpet", "casino_carpet_teal",
 	"greenhouse_moss", "greenhouse_sand",
 	"moby_sand", "moby_snow",
 	"bowling_carpet", "bowling_lounge_carpet", "hotel_carpet", "hotel_carpet_room", "radio_carpet", "rome_grass", "rome_earth",

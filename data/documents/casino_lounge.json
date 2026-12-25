@@ -1,0 +1,39 @@
+{
+  "recipes": {
+    "name": "the house book", "style": "deco", "size": [0.17, 0.24],
+    "pages": [[
+      { "title": "The Tail Light", "center": true, "points": 58 }, { "small": "House recipes", "center": true }, { "line": true },
+      { "text": "Martini", "points": 32 }, { "small": "2 gin, ½ dry vermouth. Stir. Martini glass, olives." },
+      { "text": "Old Fashioned", "points": 32 }, { "small": "2 rye, ¼ syrup, 2 dashes bitters. Stir. Short glass, ice, orange." },
+      { "text": "Whiskey Sour", "points": 32 }, { "small": "2 rye, ¾ lemon, ¾ syrup. Shake. Short glass, ice, cherry." },
+      { "text": "Marlowe's Rule", "points": 32 }, { "small": "1½ brandy, 1 sweet vermouth, 2 dashes bitters. Stir. Short glass, ice, cherry." }
+    ], [
+      { "title": "Shaken", "center": true, "points": 58 }, { "line": true },
+      { "text": "Tail Light", "points": 32 }, { "small": "1½ vodka, ½ lime, ½ grenadine. Shake. Tall glass, ice, 3 soda, cherry." },
+      { "text": "Dry Lake", "points": 32 }, { "small": "2 tequila, 1 lime, ¾ orange liqueur. Shake. Coupe, orange." },
+      { "text": "Second Moon", "points": 32 }, { "small": "1½ rum, ¾ blue curacao, ¾ lime. Shake. Martini glass, mint." },
+      { "text": "Perihelion", "points": 32 }, { "small": "Dinah Vale's recipe. It is on a coaster that was torn in three. The pieces are still in the lounge." }
+    ], [
+      { "title": "Behind the bar", "center": true, "points": 58 }, { "line": true },
+      { "text": "Each lamp on the rail is half an ounce. Stop pouring just before the lamp you want.", "points": 32 },
+      { "text": "Put ice in the shaker, then shake or stir, then strain. Add soda last.", "points": 32 },
+      { "text": "Wash the shaker after every drink.", "points": 32 }
+    ]]
+  },
+  "coaster_a": { "name": "a torn coaster", "style": "letter", "size": [0.1, 0.1], "pages": [[{ "title": "PERIHEL", "points": 66 }, { "gap": 14 }, { "hand": "1½ gin", "points": 80 }, { "hand": "1 apricot brandy", "points": 80 }, { "gap": 10 }, { "small": "torn along one side" }]] },
+  "coaster_b": { "name": "a torn coaster", "style": "letter", "size": [0.1, 0.1], "pages": [[{ "title": "LION", "points": 66 }, { "gap": 14 }, { "hand": "¾ lemon", "points": 80 }, { "hand": "¼ grenadine", "points": 72 }, { "hand": "SHAKE", "points": 80 }]] },
+  "coaster_c": { "name": "a torn coaster", "style": "letter", "size": [0.1, 0.1], "pages": [[{ "gap": 20 }, { "hand": "Coupe. No ice.", "points": 76 }, { "hand": "Squeeze a peel over a flame.", "points": 76 }, { "gap": 10 }, { "hand": "D.V.", "points": 64 }]] },
+  "setlist": { "name": "the set list", "style": "typed", "size": [0.18, 0.24], "pages": [[
+      { "title": "Tail Light Trio" }, { "line": true }, { "text": "1. Tail Light" }, { "text": "2. Slow Fuse" }, { "text": "3. Two Miles of Neon" }, { "gap": 14 },
+      { "text": "Guests may sit in on any instrument." }]] },
+  "numbers": { "name": "the card by the telephone", "style": "plain", "size": [0.16, 0.2], "pages": [[
+      { "title": "Local calls", "center": true, "points": 50 }, { "line": true }, { "text": "1  Front desk", "points": 36 }, { "text": "2  Time, temperature", "points": 36 }, { "text": "3  Comet information", "points": 36 }]] },
+  "tall_plate": { "name": "the rules of the Tall Plate Club", "style": "plaque", "size": [0.3, 0.36], "pages": [[
+      { "title": "Tall Plate Club", "center": true, "points": 50 }, { "line": true },
+      { "text": "1. One helping of each dish to a plate.", "points": 34 }, { "text": "2. Flat foods steady the pile.", "points": 34 }, { "text": "3. Soft foods lean less on top of flat ones.", "points": 34 }, { "text": "4. Round foods roll off unless they sit on something soft.", "points": 34 }, { "text": "5. Plates are measured on the gauge.", "points": 34 },
+      { "text": "Beat the record on the board and the house pays 62 chips.", "points": 34 }]] },
+  "wagon_menu": { "name": "the bill of fare", "style": "plain", "size": [0.22, 0.32], "pages": [[
+      { "title": "THE CHUCK WAGON", "center": true, "points": 46 }, { "small": "All you can eat, all night, 99¢", "center": true }, { "line": true },
+      { "text": "Eleven hot dishes, two breads, a joint of beef, jello, pie and soft-serve.", "points": 32 },
+      { "text": "Take a tray and a plate at the start of the line. Come back as often as you like.", "points": 32 }]] }
+}

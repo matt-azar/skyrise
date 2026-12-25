@@ -1,0 +1,38 @@
+[gd_scene format=3]
+; built from ef0d01d62f70f146491655629aff99cf as df02799ab390e1c9c6872304bc8ad186
+
+[ext_resource type="Material" path="res://art/materials/pent_brass.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(16, 16)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.95, 0.03, 0.29999998)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.95, 0.03, 0.29999998)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(6, 11)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 0.14, 0.24)
+
+[node name="CasinoShowLedge" type="StaticBody3D" unique_id=793255091]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.935, 0)
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.935, 0)
+shape = SubResource("box_3")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.84999996, -0.03)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.84999996, -0.03)
+mesh = SubResource("box_2")

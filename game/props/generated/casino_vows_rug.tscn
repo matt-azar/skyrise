@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from af74ac7b00582441795fa1ab6516f35b as c1060145e6fc087e7199d0b99605d5c3
+
+[ext_resource type="Material" path="res://art/materials/casino_carpet_teal.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(183, 102)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(8.36, 0.006, 9.599999)
+
+[node name="CasinoVowsRug" type="StaticBody3D" unique_id=904667662]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("box_1")

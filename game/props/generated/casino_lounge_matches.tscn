@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b5fe0c1ace3f45703653e766228e9cd3 as ce272b8b3aabf02af5ba54fa19ecde55
+
+[ext_resource type="Script" path="res://game/props/casino/lounge_matches.gd" id="ext_1"]
+
+[node name="CasinoLoungeMatches" type="StaticBody3D" unique_id=325431712]
+script = ExtResource("ext_1")

@@ -292,6 +292,14 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
 - `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
 
+## Casino
+
+- The Desert Comet, levels 61 to 64, floor `casino`. Read `docs/casino.md` before changing it: it has the look, the plan, the rules for chips and how the words are written.
+- `python3 tools/floors/casino.py` puts the floor together from `tools/floors/casino_<area>.py`: `slots`, `pit`, `back` (cage, vault and the Eye), `lounge` (bar and buffet), `keno`, `poker`, `show`, `vows` (chapel, suite and foyer), `pool`, `neon` and `posters`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/casino/` and start with their area.
+- `Casino.of(node)` holds chips, stars, `book` and `news`. A new game needs a star in `Casino.STARS`.
+- `CasinoSign.fit(label, width)` keeps words inside their board. A label's own box is empty in the frame it is made.
+- Posters are real ones from the Library of Congress. `tools/casino/posters.py` fetches them.
+
 ## Cathedral
 
 - Levels 75 to 79, floor `cathedral`. Read `docs/cathedral.md` before changing it: it has the look, story, plan, areas and the news between them.

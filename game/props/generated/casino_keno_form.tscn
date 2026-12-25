@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 598fa881fe6ac7b901a1ce5aad41bc83 as 40df5873a12994761a7a38015653e874
+
+[ext_resource type="Script" path="res://game/props/casino/keno_things.gd" id="ext_1"]
+
+[node name="CasinoKenoForm" type="StaticBody3D" unique_id=898130610]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a6c2091c39399762f784633502ed0401 as b7566ef6a888a9ad6e1151178c19b8f3
+
+[ext_resource type="Script" path="res://game/props/casino/casino_poster.gd" id="ext_1"]
+
+[node name="CasinoPoster" type="StaticBody3D" unique_id=378137134]
+script = ExtResource("ext_1")

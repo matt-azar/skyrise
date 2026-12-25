@@ -1,0 +1,184 @@
+{
+ "lines": {
+  "welcome": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Good evening, and welcome to the Chapel of the Eleven Minutes. I'm the Reverend Bev Lark. I recorded this service so that a couple can be married here at any hour."
+  },
+  "again": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Good evening, and welcome back to the chapel. I'm the Reverend Bev Lark."
+  },
+  "quick": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Good evening. I'm the Reverend Bev Lark, and I'm glad to be marrying you tonight."
+  },
+  "gather": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "We are here to join two people in marriage. It is a promise to look after each other, and I'm honored to hear you make it."
+  },
+  "candle": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Would one of you light the candle, please? It stands for the home you will make together."
+  },
+  "candle_done": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Thank you."
+  },
+  "comet": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "The comet this house is named for spends most of its years a long way from the sun, and it always returns. When the two of you are apart, I hope you will always come back to each other."
+  },
+  "vows_short": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Do you each promise to love one another, and to be faithful for as long as you live?"
+  },
+  "vows_long": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Do you each promise to love one another in good years and in hard ones, to care for each other in sickness and in health, and to stay together for as long as you live?"
+  },
+  "vows_honest": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "None of us can know what the years will bring. Do you each promise to face them together, and to tell each other the truth?"
+  },
+  "ask_left": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "I'll ask the one on the left first. If you do, please say so."
+  },
+  "ask_right": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "And now the one on the right. If you do, please say so. Take all the time you need."
+  },
+  "nudge": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "If you would rather not speak, a friend may answer for you."
+  },
+  "rings": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "The rings are on the cushion. Please give them to each other now."
+  },
+  "rings_done": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "When you look at these rings, I hope you will remember tonight."
+  },
+  "pronounce": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "By the power given to me by the State of Nevada, I pronounce you married."
+  },
+  "kiss": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Congratulations to you both. You may kiss."
+  },
+  "bell": {
+   "voice": "af_sarah",
+   "speed": 0.86,
+   "effect": "tape",
+   "text": "Before you go, please ring the chapel bell. Every couple married here rings it."
+  },
+  "desk_hello": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "Front desk. How may I direct you?"
+  },
+  "desk_show": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "The showroom is west, through the gold sign. Miss Vale goes on at midnight."
+  },
+  "desk_bar": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "The bar is east, through the blue sign."
+  },
+  "desk_chapel": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "Congratulations. Go east to the bar, then north past the stairs. The chapel has a pink sign."
+  },
+  "desk_suite": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "It has a round bed, a heart-shaped bath and the only windows in the house. It's open, and you are welcome to go in."
+  },
+  "desk_time": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "effect": "phone",
+   "text": "I'm sorry, we don't keep a clock in the house. Will there be anything else?"
+  },
+  "rs_hello": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "Room service. What would you like?"
+  },
+  "rs_sandwich": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "One club sandwich. It will come up in the dumbwaiter. The bell will ring when it's there."
+  },
+  "rs_shrimp": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "One shrimp cocktail. It will come up in the dumbwaiter. The bell will ring when it's there."
+  },
+  "rs_alaska": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "One baked Alaska. It will come up in the dumbwaiter. The bell will ring when it's there."
+  },
+  "rs_surprise": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "We have fresh pineapple tonight. I'll send one up in the dumbwaiter. The bell will ring when it's there."
+  },
+  "rs_busy": {
+   "voice": "am_michael",
+   "speed": 0.96,
+   "effect": "phone",
+   "text": "Your last order is still in the dumbwaiter. Please take that one first."
+  }
+ }
+}
