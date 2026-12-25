@@ -129,13 +129,14 @@ func _add_brazier() -> void:
 		var out := Vector3(cos(a), 0, sin(a))
 		var path := PackedVector3Array([BRAZIER + out * 0.30 + Vector3.UP * 0.86, BRAZIER + out * 0.36 + Vector3.UP * 0.62, BRAZIER + out * 0.24 + Vector3.UP * 0.32, BRAZIER + out * 0.33 + Vector3.UP * 0.05, BRAZIER + out * 0.42 + Vector3.UP * 0.03])
 		_shaped(Shapes.tube(path, 0.024, null), Vector3.ZERO, bronze)
-	var coal := FinaleFigures.stone(Color("#181210"), 0.95, 0.0, 0.0, Color(0.95, 0.16, 0.02))
+	var coal := FinaleFigures.stone(Color("#181210"), 0.95, 0.0, 0.0, Color(0.10, 0.012, 0.002))
+	var hot := FinaleFigures.stone(Color("#2a120a"), 0.95, 0.0, 0.0, Color(1.5, 0.30, 0.04))
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 8
 	for i: int in 26:
 		var a := dice.randf() * TAU
 		var r := sqrt(dice.randf()) * 0.28
-		var lump := _shaped(Shapes.sphere(Vector3(dice.randf_range(0.07, 0.13), dice.randf_range(0.05, 0.09), dice.randf_range(0.07, 0.12)), null, 8), BRAZIER + Vector3(cos(a) * r, 0.90 + 0.05 * (1.0 - r / 0.28), sin(a) * r), coal)
+		var lump := _shaped(Shapes.sphere(Vector3(dice.randf_range(0.07, 0.13), dice.randf_range(0.05, 0.09), dice.randf_range(0.07, 0.12)), null, 8), BRAZIER + Vector3(cos(a) * r, 0.90 + 0.05 * (1.0 - r / 0.28), sin(a) * r), hot if i % 3 == 0 else coal)
 		lump.rotation = Vector3(dice.randf(), dice.randf() * 6.0, dice.randf())
 	_block(Vector3(0.75, 1.0, 0.75), BRAZIER + Vector3.UP * 0.5)
 	_thread = _card(Vector2(1.6, 6.5), BRAZIER + Vector3(0, 0.95, 0), false)
@@ -187,6 +188,7 @@ func _burn(slowly := false) -> void:
 
 func _add_bench() -> void:
 	var marble := P82People.marble()
+	marble.set_shader_parameter(&"color", Color("#8d8274"))
 	var turn := deg_to_rad(38.0)
 	var held := pivot(BENCH)
 	held.rotation.y = PI + turn

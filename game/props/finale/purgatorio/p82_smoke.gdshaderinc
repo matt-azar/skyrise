@@ -92,25 +92,25 @@ vec4 smoke_between(vec3 eye, vec3 to, float grain) {
 			vec3 q = smoke_flow(p);
 			vec4 n = textureLod(smoke_noise, q, 0.0);
 			vec4 fine = textureLod(smoke_noise, q * 2.7 + n.g * 0.15, 0.0);
-			float fold = n.r * 0.68 + fine.r * 0.32;
+			float fold = n.r * 0.60 + fine.r * 0.40;
 			float solid_ = clamp(body * 1.25 * left, 0.0, 1.0);
 			float dense = smoothstep(0.72 - solid_ * 0.44, 1.12 - solid_ * 0.38, fold + 0.10 * solid_) * smoothstep(0.0, 0.12, solid_);
 			float amount = dense * smoke_thick * (0.2 + 1.3 * fold) * 1.15;
-			amount *= mix(0.22, 1.0, smoothstep(2.4, 6.6, distance(p, smoke_knot))); // Thinner in the heat of the knot.
+			amount *= mix(0.16, 1.0, smoothstep(2.6, 8.5, distance(p, smoke_knot))); // Thinner in the heat of the knot.
 			float gone = 1.0 - exp(-amount * (next - t));
 			// Relief: the side of a fold that turns to the light.
 			float before = textureLod(smoke_noise, q + smoke_sun * 0.085, 0.0).r;
 			float turned = clamp((n.r - before) * 2.6 + 0.42, 0.0, 1.0);
 			float outside = exp(-body * 5.5) + 0.75 * (1.0 - left);
-			vec3 lit = mix(vec3(0.002, 0.0015, 0.003), vec3(0.075, 0.049, 0.054), fold * fold * fold * 1.6);
-			lit = mix(lit, vec3(0.022, 0.012, 0.036), n.g * 0.6);
+			vec3 lit = mix(vec3(0.0015, 0.001, 0.0025), vec3(0.075, 0.052, 0.054), smoothstep(0.42, 0.78, fold));
+			lit = mix(lit, vec3(0.020, 0.010, 0.034), n.g * 0.5);
 			lit += vec3(0.055, 0.034, 0.028) * turned * fold;
 			lit += smoke_day * outside * (0.03 + 0.62 * turned * turned) * (0.35 + 0.65 * fold);
 			vec3 off = p - smoke_knot;
 			float ember = exp(-length(off * vec3(1.0, 0.85, 1.0)) * 0.55) * smoke_ember;
 			lit += vec3(1.0, 0.23, 0.045) * ember * (0.05 + 1.7 * turned * fold * fold + 1.9 * fine.b * n.b);
 			lit += vec3(0.42, 0.10, 0.04) * n.b * fine.g * 0.10 * smoke_ember; // A dull glow deep in the folds.
-			lit += smoke_lamp * exp(-t * 0.45) * (0.03 + 0.42 * turned * turned * fold);
+			lit += smoke_lamp * exp(-t * 0.45) * (0.015 + 0.75 * turned * turned * turned * fold);
 			made_ += clearness * gone * lit;
 			clearness *= 1.0 - gone;
 			if (clearness < 0.015) {

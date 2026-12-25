@@ -5,11 +5,13 @@ render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p82_smoke.gdshaderinc"
 
-uniform vec3 green : source_color = vec3(0.27, 0.33, 0.15);
-uniform vec3 silver : source_color = vec3(0.60, 0.65, 0.54);
+uniform vec3 green : source_color = vec3(0.36, 0.40, 0.20);
+uniform vec3 silver : source_color = vec3(0.56, 0.60, 0.46);
 
 varying vec3 at;
 varying vec3 facing;
+
+const float PAIRS = 11.0;
 
 void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -29,20 +31,20 @@ void fragment() {
 	float vein = 1.0;
 	float own = 0.0;
 	for (int i = 0; i < 2; i++) {
-		float k = floor(t * 7.0 - side - abs(s) * 2.6) + float(i);
-		vec2 root = vec2((k + side) / 7.0, 0.0);
+		float k = floor(t * PAIRS - side - abs(s) * 2.9) + float(i);
+		vec2 root = vec2((k + side) / PAIRS, 0.0);
 		vec2 q = vec2(t - root.x, abs(s) * 0.62) ;
 		vec2 way = normalize(vec2(0.62, 0.78));
 		float along = dot(q, way) / 0.58;
-		float across = abs(dot(q, vec2(-way.y, way.x))) / 0.075;
-		float inside = (k < 0.0 || k > 5.0) ? 0.0 : 1.0 - across - pow(abs(along * 2.0 - 1.0), 2.4);
+		float across = abs(dot(q, vec2(-way.y, way.x))) / 0.040;
+		float inside = (k < 0.0 || k > PAIRS - 2.0) ? 0.0 : 1.0 - across - pow(abs(along * 2.0 - 1.0), 2.4);
 		if (inside > best) {
 			best = inside;
 			vein = smoothstep(0.0, 0.16, across);
 			own = fract(k * 0.37 + side + COLOR.b * 7.0);
 		}
 	}
-	float last = 1.0 - abs(s) * 0.62 / 0.075 - pow(abs((t - 0.80) / 0.20 * 2.0 - 1.0), 2.4);
+	float last = 1.0 - abs(s) * 0.62 / 0.045 - pow(abs((t - 0.80) / 0.20 * 2.0 - 1.0), 2.4);
 	best = max(best, last);
 	float stalk = step(abs(s), 0.045) * step(t, 0.85);
 	if (best < 0.04 && stalk < 0.5) {
@@ -52,7 +54,7 @@ void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 sun = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - at);
 	vec3 top = green * mix(0.75, 1.3, own) * mix(1.25, 1.0, vein);
-	vec3 color = mix(top, silver * mix(0.8, 1.1, own), FRONT_FACING ? step(0.78, own) * 0.6 : 0.85);
+	vec3 color = mix(top, silver * mix(0.8, 1.1, own), FRONT_FACING ? step(0.7, own) * 0.35 : 0.62);
 	color = mix(color, vec3(0.20, 0.17, 0.12), step(best, 0.04));
 	vec3 light = finale_light(at, n, COLOR.r, vec2(COLOR.g, 0.3), 0.45);
 	light += finale_key_a_color.rgb * COLOR.g * (0.45 * pow(max(dot(-view, sun), 0.0), 2.0) + 0.10);

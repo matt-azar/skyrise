@@ -4,7 +4,7 @@
 			"rock": "hotel_marble_cream",
 			"shader": "res://game/props/finale/purgatorio/p82_marble.gdshader",
 			"second": "reststop_grass",
-			"tint": "#f3ebdf",
+			"tint": "#efebe6",
 			"model": "p82",
 			"meters": 5
 		},
@@ -12,7 +12,7 @@
 			"rock": "hotel_marble_cream",
 			"shader": "res://game/props/finale/purgatorio/p82_marble.gdshader",
 			"second": "reststop_grass",
-			"tint": "#f3ebdf",
+			"tint": "#efebe6",
 			"model": "p82_floor",
 			"meters": 3.2
 		},
@@ -20,7 +20,7 @@
 			"rock": "hotel_marble_cream",
 			"shader": "res://game/props/finale/purgatorio/p82_marble.gdshader",
 			"second": "reststop_grass",
-			"tint": "#f3ebdf",
+			"tint": "#efebe6",
 			"model": "p82_far",
 			"meters": 60,
 			"second_meters": 22,
@@ -30,7 +30,7 @@
 			"rock": "hotel_marble_cream",
 			"shader": "res://game/props/finale/purgatorio/p82_marble.gdshader",
 			"second": "greenhouse_sand",
-			"tint": "#f3ebdf",
+			"tint": "#efebe6",
 			"model": "p82_shore",
 			"meters": 30,
 			"second_meters": 9,
@@ -42,8 +42,8 @@
 		0.58
 	],
 	"below": [
-		"#dcb98c",
-		0.52
+		"#cfb594",
+		0.46
 	],
 	"air": "#b4cbdc",
 	"heavens": {

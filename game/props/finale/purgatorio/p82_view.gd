@@ -23,6 +23,7 @@ const DRIFTING: Array[Array] = [ # Where the clouds hang, how wide and how high 
 var _spots: Dictionary = {}
 var _birds: MultiMeshInstance3D
 var _far: Array[Node3D] = [] ## What nobody sees from inside the smoke.
+var _behind: Array[Node3D] = [] ## What nobody sees before the first rope has cleared the sky.
 
 
 static func of(node: Node) -> P82View:
@@ -46,11 +47,13 @@ func _ready() -> void:
 
 
 ## Whether what lies beyond the terrace is drawn.
-func show_far(on: bool) -> void:
-	if _far.is_empty() or _far[0].visible == on:
-		return
+func show_far(on: bool, behind: bool) -> void:
 	for node: Node3D in _far:
-		node.visible = on
+		if node.visible != on:
+			node.visible = on
+	for node: Node3D in _behind:
+		if node.visible != behind:
+			node.visible = behind
 
 
 ## The doves come once the smoke has gone.
@@ -107,7 +110,7 @@ func _add_trees() -> void:
 			box_ = AABB(at, Vector3.ONE) if places.size() == 1 else box_.expand(at)
 		var material := _leaf(Color("#1c2a12"), Color("#6f8a35") if kind == 0 else Color("#33502a"), 1.0, 0.0, false)
 		material.set_shader_parameter(&"through", 0.15)
-		_far.append(_many(_tree(kind == 0), places, [], material, box_.grow(12.0)))
+		_behind.append(_many(_tree(kind == 0), places, [], material, box_.grow(12.0)))
 
 
 ## A tree of two or three hundred meters away: round for the garden, pointed for the terraces.
@@ -169,7 +172,7 @@ func _add_grass() -> void:
 ## Old olive trees, the tree of peace.
 func _add_olives() -> void:
 	var bark := P82People.marble()
-	bark.set_shader_parameter(&"color", Color("#5d5142"))
+	bark.set_shader_parameter(&"color", Color("#7d705d"))
 	bark.set_shader_parameter(&"roughness", 0.95)
 	bark.set_shader_parameter(&"veins", 0.0)
 	bark.set_shader_parameter(&"seen", Vector2(0.7, 0.5))
@@ -248,7 +251,7 @@ func _add_surf() -> void:
 		material.shader = SURF
 		material.set_shader_parameter(&"clouds", CLOUDS)
 		foam.material_override = material
-		_far.append(foam)
+		_behind.append(foam)
 		foam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	land.free()
 	# Clouds throw their shadows on the far land and on the water.

@@ -26,6 +26,7 @@ const COMES_SECONDS := 1.8
 const BURST_SECONDS := 0.8
 
 var showing := -1
+var reach := 0.0
 
 var _smoke: P82Smoke
 var _groups: Array[Node3D] = []
@@ -183,6 +184,18 @@ func _add_visions() -> void:
 		_materials.append(material)
 		_skins.append(skin)
 		_labels.append(label)
+
+
+## How far off the stone people are drawn, because the smoke hides the rest. 0 is any distance.
+func set_reach(meters: float) -> void:
+	if reach == meters:
+		return
+	reach = meters
+	for node: Node in find_children("*", "MeshInstance3D", true, false):
+		var piece := node as MeshInstance3D
+		var stone := piece.material_override as ShaderMaterial
+		if stone != null and stone.shader == P82Smoke.STONE:
+			piece.visibility_range_end = meters
 
 
 ## One of the visions gathers in the smoke.

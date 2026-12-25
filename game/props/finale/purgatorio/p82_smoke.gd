@@ -147,7 +147,8 @@ func vanish() -> void:
 			each.material_overlay = null
 	_dim(1.0)
 	if P82View.of(self) != null:
-		P82View.of(self).show_far(true)
+		P82View.of(self).show_far(true, true)
+		P82People.of(self).set_reach(0.0)
 	set_process(false)
 
 
@@ -178,7 +179,8 @@ func _process(_delta: float) -> void:
 		_shine()
 	var view := P82View.of(self)
 	if view != null:
-		view.show_far(inside < 0.95 or done_ > 0.0)
+		view.show_far(inside < 0.6 or done_ > 0.0, done_ > 0.0)
+		P82People.of(self).set_reach(0.0 if done_ > 0.0 else 18.0)
 
 
 func _shine() -> void:

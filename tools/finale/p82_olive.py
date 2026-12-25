@@ -88,7 +88,7 @@ reach = np.array([np.quantile(np.abs([t[0][i] - middle[i] for t in twigs]), 0.93
 print("crown", middle.round(2).tolist(), reach.round(2).tolist(), "in the land's script:", CROWN)
 points, faces, colors, uvs = [], [], [], []
 sun = unit(np.array(SUN, float))
-sprays = 3000
+sprays = 3600
 for n in range(sprays):
     at, way, depth = twigs[dice.integers(len(twigs))]
     way = unit(way * 0.6 + dice.normal(0, 0.55, 3) + np.array([0, 0.12, 0]) + unit(at - middle) * 0.4)

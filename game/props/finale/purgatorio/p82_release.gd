@@ -163,6 +163,7 @@ func _hand_at() -> Vector3:
 
 func _physics_process(delta: float) -> void:
 	_time += delta
+	_knot.visible = rope > 0 or player_at().z < 10.0 # Until then the smoke hides it.
 	if player_at().y < -9.0 or player_at().y > 60.0:
 		player().place(to_global(Vector3(P82Knot.MIDDLE.x, 0.3, P82Knot.MIDDLE.z) + P82Knot.way(mini(rope, 6)) * 5.4))
 	if is_holding:

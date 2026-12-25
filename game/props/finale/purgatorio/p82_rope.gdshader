@@ -6,7 +6,7 @@ shader_type spatial;
 #include "p82_smoke.gdshaderinc"
 
 uniform sampler2D paths : filter_nearest, repeat_disable;
-uniform vec3 tar : source_color = vec3(0.045, 0.034, 0.030);
+uniform vec3 tar : source_color = vec3(0.085, 0.062, 0.050);
 uniform vec3 flax : source_color = vec3(0.84, 0.66, 0.38);
 uniform vec2 thick = vec2(0.135, 0.085); // Tarred and clean.
 uniform float space = 0.15;

@@ -3,7 +3,7 @@ from finale_kit import *
 
 SUN = [0.74, 0.60, 0.40] # The same as in tools/finale/land/p82.py.
 KNOT = [-2.5, 3.5, -16.0]
-MARBLE = {"rock": "hotel_marble_cream", "shader": "res://game/props/finale/purgatorio/p82_marble.gdshader", "second": "reststop_grass", "tint": "#f3ebdf"}
+MARBLE = {"rock": "hotel_marble_cream", "shader": "res://game/props/finale/purgatorio/p82_marble.gdshader", "second": "reststop_grass", "tint": "#efebe6"}
 HEAVENS = {"sea": -120, "high": "#2c5fa6", "middle": "#6a9fcb", "low": "#cfdde2", "band": "#ffe2b8", "band_bright": 0.25, "band_high": 0.12, "bright": 1.15,
            "sun_way": SUN, "sun_color": "#fff0d2", "sun_bright": 1.0, "cirrus": 0.42, "heaps": 0.8, "heaps_high": 0.2, "cloud_light": "#fffaf2", "cloud_shade": "#8ea3bb", "water": "#0d4157", "glitter": 1.0}
 
@@ -11,7 +11,7 @@ HEAVENS = {"sea": -120, "high": "#2c5fa6", "middle": "#6a9fcb", "low": "#cfdde2"
 def build():
     ground = look(82, [{**MARBLE, "model": "p82", "meters": 5}, {**MARBLE, "model": "p82_floor", "meters": 3.2}, {**MARBLE, "model": "p82_far", "meters": 60, "second_meters": 22, "solid": False},
                        {**MARBLE, "model": "p82_shore", "second": "greenhouse_sand", "meters": 30, "second_meters": 9, "solid": False}],
-                  above=("#a9c3e4", 0.58), below=("#dcb98c", 0.52), key_a={"sun": True, "at": SUN, "color": "#ffe9c8", "energy": 2.3}, key_b={"at": KNOT, "reach": 24, "color": "#ff5a20", "energy": 0.55},
+                  above=("#a9c3e4", 0.58), below=("#cfb594", 0.46), key_a={"sun": True, "at": SUN, "color": "#ffe9c8", "energy": 2.3}, key_b={"at": KNOT, "reach": 24, "color": "#ff5a20", "energy": 0.55},
                   fog={"color": "#b4cbdc", "density": 0.0007, "energy": 1.0}, air="#b4cbdc", heavens=HEAVENS, glow=0.55)
     back, on = (0.0, 28.6), (-12.0, -30.0)
 
