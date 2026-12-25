@@ -4056,3 +4056,41 @@ art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936
 art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
+art/textures/reststop_stucco/,white_stucco_02,https://polyhaven.com/a/white_stucco_02,Dimitrios Savva,CC0
+art/textures/reststop_plaster/,white_stucco,https://polyhaven.com/a/white_stucco,Amal Kumar,CC0
+art/textures/reststop_walnut/,walnut_veneer,https://polyhaven.com/a/walnut_veneer,Jenelle van Heerden,CC0
+art/textures/reststop_jacquard/,quatrefoil_jacquard_fabric,https://polyhaven.com/a/quatrefoil_jacquard_fabric,colormass and Rico Cilliers,CC0
+art/textures/reststop_block/,"Painted concrete block, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_tile/,"Glazed wall tile, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_coir/,"Coir matting, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_pile/,"Upholstery cloth, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_paneling/,"Wall paneling, cut from walnut_veneer by tools/reststop/textures.py",https://polyhaven.com/a/walnut_veneer,Jenelle van Heerden and Skyrise,CC0
+art/textures/reststop/dusk.jpg,Made by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_air/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bath/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bed/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bed_slept/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bucket/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_chair/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_desk/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_doors/,Made by tools/reststop/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_drapes/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_dresser/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_fittings/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_front/,Made by tools/reststop/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_key/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_key_board/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lamp/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_mat/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_mirror/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_picture/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pigeonholes/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_plant/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_register/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_sofa/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_staff_door/,Made by tools/reststop/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_stand/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_switches/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_table/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_tv/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_wall_lamp/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
