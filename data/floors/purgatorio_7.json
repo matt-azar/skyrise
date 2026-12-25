@@ -11,8 +11,19 @@
     {"id": "scene", "kind": "p86_scene", "at": [0, 0]},
     {"id": "act", "kind": "p86_fire", "at": [0, 0]},
     {"id": "terrace", "kind": "p86_terrace", "at": [0, 0]},
+    {"id": "garden", "kind": "p86_garden", "at": [0, 0]},
+    {"id": "pageant", "kind": "p86_pageant", "at": [0, 0]},
     {"id": "back", "kind": "finale_gate", "at": [-41.0424, 12.7631], "yaw": 70.0, "set": {"leads_to": 85}},
-    {"id": "on", "kind": "finale_gate", "at": [123.5, -1], "y": 12, "yaw": 270, "set": {"leads_to": 87, "bare": true}}
+    {"id": "on", "kind": "finale_gate", "at": [123.5, -1], "y": 12, "yaw": 270, "set": {"leads_to": 87, "bare": true}},
+    {"id": "canto_25", "kind": "finale_canto", "at": [-32.9417, 13.3086], "yaw": 40, "set": {"part": "purgatorio", "canto": 25, "key_b": 0.0}},
+    {"id": "canto_26", "kind": "finale_canto", "at": [-16.47, 20.8832], "yaw": 205, "set": {"part": "purgatorio", "canto": 26, "key_b": 0.0}},
+    {"id": "canto_27", "kind": "finale_canto", "at": [12.6, 16.9], "yaw": 20, "set": {"part": "purgatorio", "canto": 27, "key_b": 0.0}},
+    {"id": "canto_28", "kind": "finale_canto", "at": [46.4, 6.6], "y": 11.9, "yaw": 58, "set": {"part": "purgatorio", "canto": 28, "key_a": 0.5}},
+    {"id": "canto_29", "kind": "finale_canto", "at": [61, 20.8], "y": 11.86, "yaw": 186, "set": {"part": "purgatorio", "canto": 29, "key_a": 0.5}},
+    {"id": "canto_30", "kind": "finale_canto", "at": [84, 20.9], "y": 12.01, "yaw": 174, "set": {"part": "purgatorio", "canto": 30, "key_a": 0.5}},
+    {"id": "canto_31", "kind": "finale_canto", "at": [99, -6.4], "y": 11.93, "yaw": 60, "set": {"part": "purgatorio", "canto": 31, "key_a": 0.5}},
+    {"id": "canto_32", "kind": "finale_canto", "at": [105.6, 4.4], "y": 11.78, "yaw": 236, "set": {"part": "purgatorio", "canto": 32, "key_a": 0.5}},
+    {"id": "canto_33", "kind": "finale_canto", "at": [116.4, 7.6], "y": 11.95, "yaw": 300, "set": {"part": "purgatorio", "canto": 33, "key_a": 0.5}}
   ],
   "lights": [
   ]

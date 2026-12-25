@@ -98,11 +98,14 @@ func _process(delta: float) -> void:
 		_ground.shine("key_a", FIRELIGHT, FIRE_ENERGY * fire)
 	else:
 		_ground.move("key_a", GLOW, 34.0)
-		_ground.shine("key_a", Color("#ffc98a"), lerpf(3.2, 1.2, hour) * smoothstep(26.0, 33.0, at.x) * (1.0 + 0.04 * sin(_time * 6.0)))
-	if hour < 1.0 and _rising == null and at.y > TOP - 1.5 and at.x > 30.0:
-		rise(RISES)
-	elif hour < 1.0 and _rising == null and at.x > 12.0 and Finale.act_is_done(86) and _was_here_before:
-		rise(4.0)
+		_ground.shine("key_a", Color("#ffc98a"), lerpf(2.6, 0.7, hour) * smoothstep(26.0, 33.0, at.x) * (1.0 + 0.04 * sin(_time * 6.0)))
+	if hour < 1.0 and _rising == null:
+		if _was_here_before and at.x > 10.0: # Whoever comes back finds the night on the terrace, and up here the day.
+			_rising = create_tween()
+			_rising.tween_interval(0.1)
+			hour = 1.0
+		elif at.y > TOP - 1.5 and at.x > 30.0:
+			rise(RISES)
 
 
 var _was_here_before := Finale.act_is_done(86)
@@ -126,13 +129,14 @@ func _look_from(at: Vector3) -> void:
 func _color_the_air() -> void:
 	var dawn := smoothstep(0.0, 0.45, hour)
 	var gold := smoothstep(0.35, 1.0, hour)
-	var above := Color("#39508c").lerp(Color("#a98fb8"), dawn).lerp(Color("#a9c4e6"), gold)
-	var below := Color("#1c1f38").lerp(Color("#7a5566"), dawn).lerp(Color("#a88a62"), gold)
-	_ground.shine("above", above, lerpf(0.42, 0.95, dawn) + 0.15 * gold)
-	_ground.shine("below", below, lerpf(0.30, 0.55, dawn) + 0.1 * gold)
-	_ground.shine("key_b", Color("#ff6a4a").lerp(Color("#ffb066"), gold), 5.5 * smoothstep(0.18, 1.0, hour))
+	var above := Color("#39508c").lerp(Color("#a98fb8"), dawn).lerp(Color("#7fa4d8"), gold)
+	var below := Color("#1c1f38").lerp(Color("#7a5566"), dawn).lerp(Color("#6a6a3c"), gold)
+	_ground.shine("above", above, lerpf(0.42, 0.62, dawn) + 0.10 * gold)
+	_ground.shine("below", below, lerpf(0.30, 0.42, dawn))
+	_ground.shine("key_b", Color("#ff6a4a").lerp(Color("#ffb873"), gold), 2.9 * smoothstep(0.18, 1.0, hour))
 	var air := _ground.air
 	air.background_color = Color("#0a1024").lerp(Color("#8a6a86"), dawn).lerp(Color("#e8c79a"), gold)
 	air.ambient_light_color = above
-	air.ambient_light_energy = 0.4 + 0.5 * dawn
+	air.ambient_light_energy = lerpf(0.4, 0.25, dawn)
+	air.glow_intensity = lerpf(0.8, 0.38, gold)
 	air.fog_light_color = Color("#141c38").lerp(Color("#a87a8c"), dawn).lerp(Color("#f2cf9c"), gold)

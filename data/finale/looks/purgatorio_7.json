@@ -30,6 +30,19 @@
 			"bright": 1.35,
 			"depth": 1.0,
 			"shine": 0.05
+		},
+		{
+			"rock": "p86_marble",
+			"second": "rome_grass",
+			"shader": "res://game/props/finale/purgatorio/p86_ground.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#6fa04c",
+			"meters": 4.5,
+			"second_meters": 1.7,
+			"bright": 1.35,
+			"depth": 0.8,
+			"shine": 0.05,
+			"model": "p86_garden"
 		}
 	],
 	"above": [

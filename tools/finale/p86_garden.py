@@ -429,10 +429,24 @@ def scatter(sun, around, dice):
     return result
 
 
+HEADS = ["poppy", "gentian", "daisy", "lily", "may", "dandelion", "celandine", "gazania"] # As on flowers.png.
+HEIGHTS = [0.44, 0.24, 0.30, 0.56, 0.34, 0.27, 0.15, 0.30]
+HEAD_SIZES = [0.105, 0.085, 0.075, 0.150, 0.10, 0.072, 0.065, 0.100]
+
+
 def buffers(result, dice):
-    """Ready for MultiMesh: patches of the ground, each with its plants round its middle."""
+    """Ready for MultiMesh: patches of the ground, each with its plants round its middle. The last four
+    numbers of a flower are its kind, height, size and tone, and of grass only the tone."""
     floats, index, start = [], [], 0
-    for name, (x, y, z) in result.items():
+    kinds = [("grass", [("grass", -1)]), ("flowers", [(name, i) for i, name in enumerate(HEADS)])]
+    for kind, members in kinds:
+        x, y, z, own = [], [], [], []
+        for name, i in members:
+            mx, my, mz = result[name]
+            n = len(mx)
+            x.append(mx), y.append(my), z.append(mz)
+            own.append(np.column_stack([np.full(n, max(i, 0)), HEIGHTS[i] * dice.uniform(0.75, 1.25, n) if i >= 0 else np.zeros(n), HEAD_SIZES[i] * dice.uniform(0.85, 1.2, n) if i >= 0 else np.zeros(n), dice.random(n)]))
+        x, y, z, own = np.concatenate(x), np.concatenate(y), np.concatenate(z), np.concatenate(own)
         patch = np.floor(np.column_stack([x, z]) / PATCH).astype(int)
         for spot in np.unique(patch, axis=0):
             mine = (patch == spot).all(1)
@@ -440,13 +454,15 @@ def buffers(result, dice):
             n = mine.sum()
             turn, size = dice.uniform(0, 2 * np.pi, n), dice.uniform(0.75, 1.3, n)
             tall = size * dice.uniform(0.85, 1.2, n)
+            if kind == "flowers":
+                size = tall = np.ones(n)
             c, s = np.cos(turn) * size, np.sin(turn) * size
-            rows = np.column_stack([c, np.zeros(n), s, x[mine] - middle[0], np.zeros(n), tall, np.zeros(n), y[mine] - land.TOP - 0.03, -s, np.zeros(n), c, z[mine] - middle[1]])
+            rows = np.column_stack([c, np.zeros(n), s, x[mine] - middle[0], np.zeros(n), tall, np.zeros(n), y[mine] - land.TOP - 0.03, -s, np.zeros(n), c, z[mine] - middle[1], own[mine]])
             rows = rows[dice.permutation(n)] # So that any part of them is spread evenly.
             floats.append(rows.astype("<f4"))
-            index.append([name, round(float(middle[0]), 2), round(float(middle[1]), 2), int(n), int(start)])
+            index.append([kind, round(float(middle[0]), 2), round(float(middle[1]), 2), int(n), int(start)])
             start += n
-    return np.concatenate(floats), index
+    return np.concatenate(floats).round(4), index
 
 
 if __name__ == "__main__":
