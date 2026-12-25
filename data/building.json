@@ -70,6 +70,7 @@
     { "level": 36, "label": "36", "name": "The Midway", "floor": "amusement_park", "storey": 1 },
     { "level": 37, "label": "37", "name": "Topsy-Turvy Deck", "floor": "amusement_park", "storey": 2 },
     { "level": 38, "label": "38", "name": "Starlight Deck", "floor": "amusement_park", "storey": 3 },
+    { "level": 39, "label": "39", "name": "Hale Memorial Hospital", "floor": "hospital" },
     { "level": 40, "label": "40", "name": "Baggage Claim", "floor": "airport" },
     { "level": 41, "label": "41", "name": "Concourse D", "floor": "airport", "storey": 1 },
     { "level": 42, "label": "42", "name": "Harrow Pond Elementary", "floor": "school" },

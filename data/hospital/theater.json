@@ -1,0 +1,150 @@
+{
+  "about": "Words for the old operating theater: the labels in the museum's cases, the apothecary's drawers and the names cut in the rails.",
+  "cases": {
+    "listening": [
+      {
+        "at": [-0.4, 1.56],
+        "name": "Ear trumpet",
+        "text": "Ear trumpet, tin, 1840s."
+      },
+      {
+        "at": [0.12, 1.56],
+        "name": "Conversation tube",
+        "text": "Conversation tube, 1870s. A deaf patient held one end to the ear and the doctor spoke into the other."
+      },
+      {
+        "at": [-0.42, 1.14],
+        "name": "Stethoscopes",
+        "text": "Stethoscopes, cedar and boxwood, 1850 to 1880."
+      },
+      {
+        "at": [0.32, 1.14],
+        "name": "Pulse watch",
+        "text": "Dr. Hale's pulse watch, 1871."
+      },
+      {
+        "at": [-0.1, 0.72],
+        "name": "Reflex hammer",
+        "text": "Reflex hammer, 1888."
+      },
+      {
+        "at": [0.4, 0.72],
+        "name": "Hand bell",
+        "text": "Bedside bell, used in the wards until 1922."
+      }
+    ],
+    "looking": [
+      {
+        "at": [-0.3, 1.56],
+        "name": "Spectacles",
+        "text": "Spectacles left in the theater, 1889 to 1931."
+      },
+      {
+        "at": [0.38, 1.56],
+        "name": "Magnifier",
+        "text": "Magnifying glass, used to find splinters."
+      },
+      {
+        "at": [-0.36, 1.14],
+        "name": "Leech jar",
+        "text": "Leech jar, 1850s. Leeches were last used here in 1896."
+      },
+      {
+        "at": [0.12, 1.14],
+        "name": "Feeding cup",
+        "text": "Feeding cup for patients who must lie flat."
+      },
+      {
+        "at": [0.44, 1.14],
+        "name": "Pill machine",
+        "text": "Pill machine, brass and mahogany. It makes twelve pills at a time."
+      },
+      {
+        "at": [-0.3, 0.72],
+        "name": "Thermometer",
+        "text": "Clinical thermometer, 1867. One reading took twenty minutes."
+      },
+      {
+        "at": [0.3, 0.72],
+        "name": "Splints",
+        "text": "Arm splints, willow, adult and child."
+      }
+    ],
+    "sleeping": [
+      {
+        "at": [-0.32, 1.56],
+        "name": "Ether inhaler",
+        "text": "Ether inhaler, 1879. Used here until 1923."
+      },
+      {
+        "at": [0.3, 1.56],
+        "name": "Night light",
+        "text": "Ward night light. One candle burned for eight hours."
+      },
+      {
+        "at": [-0.36, 1.14],
+        "name": "Stone bottle",
+        "text": "Hot-water bottle, stoneware, 1890s."
+      },
+      {
+        "at": [0.22, 1.14],
+        "name": "Mrs. Hale's keys",
+        "text": "Mrs. Hale's house keys."
+      },
+      {
+        "at": [-0.3, 0.72],
+        "name": "Pillow, 1889",
+        "text": "Pillow filled with hops, 1889. Hops were thought to help sleep."
+      },
+      {
+        "at": [0.34, 0.72],
+        "name": "Slippers",
+        "text": "Night nurse's felt slippers, 1910."
+      }
+    ]
+  },
+  "drawers": [
+    ["CHAMOMILE"],
+    ["LAVENDER"],
+    ["LICORICE"],
+    ["ROSE HIPS"],
+    ["CLOVES"],
+    ["STRING"],
+    ["POPPY HEADS"],
+    ["MINT"],
+    ["ORRIS"],
+    ["SAGE"],
+    ["SENNA"],
+    ["HOPS"]
+  ],
+  "carved": [
+    [-20, 1, "J. HALE JR. '91"],
+    [-6, 1, "W. PIKE"],
+    [9, 1, "R.K."],
+    [22, 1, "A. MOORE  1894"],
+    [-26, 2, "W.S.  G.S."],
+    [-12, 2, "H. LOWE 1902"],
+    [2, 2, "E.B.  1903"],
+    [16, 2, "T + L"],
+    [28, 2, "B.C. 1899"],
+    [-29, 3, "L.M."],
+    [-16, 3, "D. FOX"],
+    [-3, 3, "F.R.  1926"],
+    [11, 3, "O.P. 1911"],
+    [25, 3, "N. GRAY '08"],
+    [60, 1, "S.V."],
+    [60, 2, "J.T.  1896"],
+    [70, 3, "P. WELLS"],
+    [-62, 1, "E.M.D."],
+    [-60, 2, "G.H.  1915"],
+    [-68, 3, "1890  1891  1892"],
+    [-14, 4, "M.O."],
+    [6, 4, "C. DAY '33"]
+  ],
+  "guests": [
+    ["May 2, 1951", "Miss A. Greer", "Good to see the room open again."],
+    ["June 11, 1951", "Walter Pike", "Took photographs of the ceiling."],
+    ["Sept. 9, 1951", "Dr. E. Farrow", "Brought the new students."],
+    ["Nov. 4, 1951", "Peg D.", "Heard the lecture. My sister would like to come."]
+  ]
+}

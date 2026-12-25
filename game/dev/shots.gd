@@ -73,6 +73,9 @@ func _ready() -> void:
 			printerr("shots: %s: %s" % [path, error_string(error)])
 		else:
 			print("shot %s  %d draws, %d triangles" % [path, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
+		if game.player.station != null: # Or what it shows would cover the next view.
+			game.player.station.leave()
+			camera.make_current()
 	if taken == 0:
 		printerr("shots: no such view")
 	printerr("shots saved") # For the cloud skill's picture.sh.

@@ -1,0 +1,84 @@
+{
+  "about": "The patients of the children's ward, who are toys, and the newborns next door, who are knitted. See game/props/hospital/children_clinic.gd.",
+  "patients": {
+    "bear": {
+      "name": "Mr. Ambrose",
+      "kind": "Bear",
+      "complaint": "Loose button eye.",
+      "tries": [
+        "",
+        "This one has two holes.",
+        "This one is blue.",
+        "This one is too large.",
+        "This one is too pale.",
+        "This one is red.",
+        "This one is steel.",
+        "This one is too small."
+      ],
+      "fits": "This button matches."
+    },
+    "soldier": {
+      "name": "Private Pine",
+      "kind": "Wooden soldier",
+      "complaint": "Stiffness in\nall joints.",
+      "fits": "72 degrees."
+    },
+    "rabbit": {
+      "name": "Miss Dot",
+      "kind": "Rabbit",
+      "complaint": "Split seam.",
+      "fits": "Nine stitches. The seam is closed."
+    },
+    "elephant": {
+      "name": "Colonel Trumbull",
+      "kind": "Elephant",
+      "complaint": "Squeaker out\nof place."
+    },
+    "duck": {
+      "name": "Admiral Puddle",
+      "kind": "Clockwork duck",
+      "complaint": "Stopped at 6:20.",
+      "fits": "The clockwork is running."
+    },
+    "giraffe": {
+      "name": "Miss Longworth",
+      "kind": "Giraffe",
+      "complaint": "Bent neck.",
+      "fits": "The cast is finished."
+    },
+    "owl": {
+      "name": "Professor Wick",
+      "kind": "Owl",
+      "complaint": "Wing detached\nin the wash.",
+      "fits": "The wing is fixed."
+    },
+    "dog": {
+      "name": "Otto",
+      "kind": "Draft stopper",
+      "complaint": "Caught a draft.",
+      "tries": [
+        "This is a hat.",
+        "This coat is too short."
+      ],
+      "fits": "The coat fits."
+    }
+  },
+  "newborns": {
+    "lamb": {
+      "card": "LAMB\nGirl\n1 lb 2 oz",
+      "pounds": 1.12
+    },
+    "hedgehog": {
+      "card": "HEDGEHOG\nBoy\n14 oz",
+      "pounds": 0.88
+    },
+    "whale": {
+      "card": "WHALE\nGirl\n1 lb 10 oz",
+      "pounds": 1.62
+    },
+    "mouse": {
+      "card": "MOUSE\nBoy\n6 oz",
+      "pounds": 0.38
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c79e2419c5154c52566acedf5c8da576 as d8ac89c61db9ff63d37b3dc6d5a58e38
+
+[ext_resource type="Script" path="res://game/props/hospital/lab_chroma.gd" id="ext_1"]
+
+[node name="HospitalLabChroma" type="StaticBody3D" unique_id=547597953]
+script = ExtResource("ext_1")

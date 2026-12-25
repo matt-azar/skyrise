@@ -1,0 +1,5 @@
+{
+  "diary": {"name": "the appointment book", "style": "letter", "size": [0.17, 0.23], "pages": [[{"title": "Tonight"}, {"hand": "3:30  Mr. Lindgren, ankle"}, {"hand": "3:45  Miss Moss, hiccups"}, {"hand": "4:00  New patient, general examination"}, {"hand": "4:45  Ward round"}]]},
+  "letter": {"name": "the note", "style": "note", "paper": "e8e0cc", "size": [0.15, 0.2], "pages": [[{"hand": "Dr. Farrow,"}, {"hand": "Your glasses are not on the ward or in the staff room. Please look in your own room again."}, {"hand": "A. Greer"}]]},
+  "primer": {"name": "the instructions for the stethoscope", "style": "typed", "size": [0.16, 0.22], "pages": [[{"title": "Using the stethoscope"}, {"text": "1.  Take it from the hook."}, {"text": "2.  Hold the bell against the patient or a surface."}, {"text": "3.  Return it to the hook after use."}]]}
+}

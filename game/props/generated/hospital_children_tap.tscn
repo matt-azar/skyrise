@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2e87a9d3dd1c685a84063eb1d6a5bc4e as bf32cc67a8cee0e44e23231197439da9
+
+[ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
+
+[node name="HospitalChildrenTap" type="StaticBody3D" unique_id=363172966]
+script = ExtResource("ext_1")

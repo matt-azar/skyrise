@@ -44,6 +44,7 @@ Everything written or spoken is plain: what that person or company would have wr
 | 30 | Cathedral of Saint Maren (five stories) | Play a great pipe organ with three manuals, 41 stops and pedals, or let it play itself; tune, voice and cast its pipes. Conduct a choir, ring changes, wind the great clock, play a carillon, read the whole King James Bible at an eagle lectern, set a pendulum swinging, walk a labyrinth, design a stained glass window and carve a stone that are both put up |
 | 31 | Stillwater Station, 1969 (level 69) | Put on a suit and walk 600 meters of the Moon in a sixth of the gravity. Drive a rover, fly a lander down by hand, collect and cut rocks, play golf, listen to the real landing, point the telescope at New York, restart the power, eat supper and watch the Earth rise |
 | 32 | The Lull, a jazz club | Sit in with the band on eight instruments, sing, mix drinks and serve the tables, hide the club from a raid, make gin, take and develop photographs, cut a record, write a riff, tap dance, cook chicken and waffles |
+| 33 | Hale Memorial Hospital (level 39) | Fill in the admission form and take ten tests, sort and dispense in the pharmacy, X-ray whatever fits on the table and develop the films, do the night round, work the switchboard, mend toys, operate on a wooden patient, and light the lantern in an operating theater of 1889 |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -79,11 +80,12 @@ Each floor has one look, and new things on it keep to that.
 | The Desert Comet | Las Vegas in 1962, looked after ever since: turquoise star paper, deep red comet carpet, walnut and brass, coral enamel, chasing amber bulbs and a midnight ceiling. No clocks, and no windows but the suite's |
 | Stillwater Station | What the 1960s thought the future was, after three years of use: white enamel, sage green, bare aluminum and one orange, with walnut and mustard where the crew eats. Outside, gray dust under a black sky, and nothing blue but the Earth |
 | Cathedral | English Gothic of about 1390 inside the tower: pale limestone, dark oak, beeswax candles and jewel glass at blue dusk, with deep cobalt as the accent |
+| Hospital | A city hospital on a December night of 1951: cream tile with a cobalt band, marbled oxblood linoleum, birch, white enamel and opal globes. The old operating theater keeps its dark brick, oak and stained glass |
 | Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
 
 ## How it fits together
 
-`game/main.tscn` holds the sky, city, elevator and player. `FloorManager` adds one floor at its true height, so a single city gives the right view from every level.
+`game/start.tscn` runs first. It is the loading screen, which reads the game, and goes once the player can move. The first start after an update also makes every floor's shaders ready behind it. `game/main.tscn` holds the sky, city, elevator and player. `FloorManager` adds one floor at its true height, so a single city gives the right view from every level.
 
 **Elevator.** The rig is the cab, both sets of doors and their buttons, and it sits at the current level. On a ride the doors shut, the old floor unloads, the rig and player jump to the new height unseen, the next floor loads in the background, and the doors open. The doors never close on the player, and stepping out cancels the ride.
 
@@ -138,6 +140,8 @@ Each floor has one look, and new things on it keep to that.
 **The Desert Comet.** Levels 61 to 64 are a casino of 1962 with nobody in it. `Casino` holds the player's chips and sixteen stars, one for each game or job, which light the comet hanging over the well. Every table settles its bet when a round ends, so leaving halfway costs nothing. The look, story and plan are in [casino.md](casino.md).
 
 **The cathedral.** Levels 75 to 79 are one Gothic church, 40 m long and 14 m to the vault, whose stones were shipped from an island and put up again indoors: a crypt, the nave, galleries with the organ loft, a roof walk under flying buttresses, and the belfry and attic. `Cathedral` keeps the verger's round of 24 duties and passes news between areas, so a note played on the organ moves the trackers in the next room. The Bible opens in the grand library's reader (`game/props/lib/`). The look, story and plan are in [cathedral.md](cathedral.md).
+
+**The hospital.** Level 39 is Hale Memorial at a few minutes after four in the morning, with nobody in sight and the night staff heard only over telephones and recordings. `Hospital` keeps the visitor's chart of ten tests, and the ten patients of the ward, who mean the same thing in every room. The operating theater was moved here brick by brick from the hospital's first building. docs/hospital.md has the plan and the rules.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

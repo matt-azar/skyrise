@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1ce1f1348d0f8d7879eeaea3d7f13264 as be2e34200beb8ee28a916026a8fa8e67
+
+[ext_resource type="Script" path="res://game/props/hospital/lab_cabbage.gd" id="ext_1"]
+
+[node name="HospitalLabCabbage" type="StaticBody3D" unique_id=597460828]
+script = ExtResource("ext_1")

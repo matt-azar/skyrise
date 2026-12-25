@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d6d9a02187f52fa64b14f4635a41bfb1 as a6ee73fe61f1c826253d88d16e23318e
+
+[ext_resource type="Script" path="res://game/props/hospital/children_book.gd" id="ext_1"]
+
+[node name="HospitalChildrenBook" type="StaticBody3D" unique_id=1246658092]
+script = ExtResource("ext_1")

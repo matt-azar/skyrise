@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 309d032fe52bfa5ce18307b99e67a510 as 4abda423d47f7dc3390a8f0f0f3ba5a2
+
+[ext_resource type="Script" path="res://game/props/hospital/consulting_curtain.gd" id="ext_1"]
+
+[node name="HospitalConsultingCurtain" type="StaticBody3D" unique_id=1142312884]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 941d7cb45fa37c6bf5d325f33d567d50 as f24625f5bf7528d8a2956277e0b8546d
+
+[ext_resource type="Script" path="res://game/props/hospital/children_train.gd" id="ext_1"]
+
+[node name="HospitalChildrenTrain" type="StaticBody3D" unique_id=358966911]
+script = ExtResource("ext_1")

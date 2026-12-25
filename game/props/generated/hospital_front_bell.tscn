@@ -1,0 +1,46 @@
+[gd_scene format=3]
+; built from 4173f3ed9c28410253e3cefc0fa4c668 as 6cb6866fa6b42b9c7fa51be39cf505d8
+
+[ext_resource type="Script" path="res://game/props/hospital/front_bell.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_277a871922"]
+resource_name = "#1d1a18 r0.4"
+albedo_color = Color(0.11372549, 0.101960786, 0.09411765, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 5)
+material = SubResource("paint_277a871922")
+add_uv2 = true
+top_radius = 0.0525
+bottom_radius = 0.0525
+height = 0.012
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="paint_0ff44d3268"]
+resource_name = "#b9bcbc r0.28 m0.85"
+albedo_color = Color(0.7254902, 0.7372549, 0.7372549, 1)
+metallic = 0.85
+roughness = 0.28
+
+[sub_resource type="CylinderMesh" id="box_2"]
+lightmap_size_hint = Vector2i(4, 4)
+material = SubResource("paint_0ff44d3268")
+add_uv2 = true
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.02
+radial_segments = 32
+rings = 0
+
+[node name="HospitalFrontBell" type="StaticBody3D" unique_id=1675214208]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, 0)
+mesh = SubResource("box_2")
