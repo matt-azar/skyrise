@@ -36,6 +36,7 @@
     {"id": "pharmacy_east", "from": [8, 9], "to": [8, 15], "material": "hospital_wall"},
     {"id": "ward_north", "from": [-20, 3], "to": [-8, 3], "material": "hospital_wall", "openings": [{"id": "night", "kind": "door", "at": 6, "width": 1.05, "height": 2.15, "material": "hospital_birch"}]},
     {"id": "night_north", "from": [-20, -3], "to": [-8, -3], "material": "hospital_wall", "openings": [{"id": "theater", "kind": "door", "at": 5, "width": 1.05, "height": 2.15, "material": "hospital_birch"}]},
+    {"id": "theater_facing", "from": [-20, -3.125], "to": [-8, -3.125], "material": "subway_brick", "thickness": 0.05, "openings": [{"id": "theater", "kind": "gap", "at": 5, "width": 1.07, "height": 2.16}]},
     {"id": "theater_south", "from": [-8, -3], "to": [-7, -3], "material": "subway_brick"},
     {"id": "theater_core", "from": [-7, -5], "to": [-7, -3], "material": "subway_brick"},
     {"id": "theater_east", "from": [-7, -15], "to": [-7, -5], "material": "subway_brick", "openings": [{"id": "theater", "kind": "door", "at": 9, "width": 1.05, "height": 2.15, "material": "hospital_birch"}], "bottom": -1.35},

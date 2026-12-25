@@ -36,7 +36,7 @@ func _ready() -> void:
 	name_card.visibility_range_end = 4.0
 	rounded(Vector3(0.12, 0.045, 0.004), 0.002, Vector3(0, 0.032, 0.149), "#f3ecd8 r0.8")
 	handle("Feed the goldfish", Vector3(0.34, 0.26, 0.3), Vector3(0.03, 0.14, 0), func(_by: Player) -> void: feed())
-	Hospital.listen_to(self, "", "Round. Round. Round.")
+	Hospital.listen_to(self, "", "Water moving.")
 
 
 func feed() -> void:

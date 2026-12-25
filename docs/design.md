@@ -42,6 +42,7 @@ Everything written or spoken is plain: what that person or company would have wr
 | 28 | 1957 diner and drive-in (level 57) | Cook on the griddle, make shakes, serve cars on roller skates, play and dance to the jukebox, watch real films of the 1950s from a parked convertible, run the projectors, time the satellite |
 | 29 | The Desert Comet, a casino (four stories) | Slots, blackjack, craps, roulette, baccarat, poker, keno and a mechanical horse derby, all with chips and no dealers. Open the vault, mix drinks, run the midnight show from the light booth, get married in eleven minutes, work the mermaid, swim, bend neon and light the old roadside sign |
 | 30 | Cathedral of Saint Maren (five stories) | Play a great pipe organ with three manuals, 41 stops and pedals, or let it play itself; tune, voice and cast its pipes. Conduct a choir, ring changes, wind the great clock, play a carillon, read the whole King James Bible at an eagle lectern, set a pendulum swinging, walk a labyrinth, design a stained glass window and carve a stone that are both put up |
+| 31 | Hale Memorial Hospital (level 39) | Fill in the admission form and take ten tests, sort and dispense in the pharmacy, X-ray whatever fits on the table and develop the films, do the night round, work the switchboard, mend toys, operate on a wooden patient, and light the lantern in an operating theater of 1889 |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -75,6 +76,7 @@ Each floor has one look, and new things on it keep to that.
 | Personne | A Paris restaurant of 1900: red-brown bent wood, gilt lilies, stained glass, plum carpet and white linen, with peacock blue-green as the accent. Behind the swing doors, white tile, copper and black iron |
 | The Desert Comet | Las Vegas in 1962, looked after ever since: turquoise star paper, deep red comet carpet, walnut and brass, coral enamel, chasing amber bulbs and a midnight ceiling. No clocks, and no windows but the suite's |
 | Cathedral | English Gothic of about 1390 inside the tower: pale limestone, dark oak, beeswax candles and jewel glass at blue dusk, with deep cobalt as the accent |
+| Hospital | A city hospital on a December night of 1951: cream tile with a cobalt band, marbled oxblood linoleum, birch, white enamel and opal globes. The old operating theater keeps its dark brick, oak and stained glass |
 | Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
 
 ## How it fits together
@@ -131,6 +133,8 @@ Each floor has one look, and new things on it keep to that.
 **The Desert Comet.** Levels 61 to 64 are a casino of 1962 with nobody in it. `Casino` holds the player's chips and sixteen stars, one for each game or job, which light the comet hanging over the well. Every table settles its bet when a round ends, so leaving halfway costs nothing. The look, story and plan are in [casino.md](casino.md).
 
 **The cathedral.** Levels 75 to 79 are one Gothic church, 40 m long and 14 m to the vault, whose stones were shipped from an island and put up again indoors: a crypt, the nave, galleries with the organ loft, a roof walk under flying buttresses, and the belfry and attic. `Cathedral` keeps the verger's round of 24 duties and passes news between areas, so a note played on the organ moves the trackers in the next room. The Bible opens in the grand library's reader (`game/props/lib/`). The look, story and plan are in [cathedral.md](cathedral.md).
+
+**The hospital.** Level 39 is Hale Memorial at a few minutes after four in the morning, with nobody in sight and the night staff heard only over telephones and recordings. `Hospital` keeps the visitor's chart of ten tests, and the ten patients of the ward, who mean the same thing in every room. The operating theater was moved here brick by brick from the hospital's first building. docs/hospital.md has the plan and the rules.
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

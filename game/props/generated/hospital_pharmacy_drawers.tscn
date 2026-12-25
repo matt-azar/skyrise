@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7f286a89e6414773d775e0f7ffe9e57e as 6e4ba01f5842dbdceef91220ce57eccf
+; built from d9246ab095921db61dc32565f461d252 as 5ad6b83b632d7754a2eef75b748e181c
 
 [ext_resource type="Material" path="res://art/materials/hospital_birch.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/hospital/pharmacy_drawers.gd" id="ext_2"]
@@ -71,7 +71,7 @@ _surfaces = [{
 "vertex_count": 24,
 "vertex_data": PackedByteArray("4XoswNijsD8pXI8+4XosQNijsD8pXI8+4XoswPYorD8pXI8+4XosQPYorD8pXI8+4XosQNijsD+PwnW+4XoswNijsD+PwnW+4XosQPYorD+PwnW+4XoswPYorD+PwnW+4XosQNijsD8pXI8+4XosQNijsD+PwnW+4XosQPYorD8pXI8+4XosQPYorD+PwnW+4XoswNijsD+PwnW+4XoswNijsD8pXI8+4XoswPYorD+PwnW+4XoswPYorD8pXI8+4XosQNijsD8pXI8+4XoswNijsD8pXI8+4XosQNijsD+PwnW+4XoswNijsD+PwnW+4XoswPYorD8pXI8+4XosQPYorD8pXI8+4XoswPYorD+PwnW+4XosQPYorD+PwnW+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }, {
-"aabb": AABB(-2.6799998, 1.331, -0.235, 5.3599997, 0.013999939, 0.48),
+"aabb": AABB(-2.6799998, 1.331, -0.2365, 5.3599997, 0.013999939, 0.48),
 "attribute_data": PackedByteArray("lgJ1P1u/Ej+WAnU/jC66PJm3cz9bvxI/mbdzP4wuujyg1m8/oNYvPaDWbz9Q6xc/o4tuP6DWLz2ji24/UOsXP/1KQT9ToBY/H3wwP1OgFj/9SkE/UOsXPx98MD9Q6xc/RhcdP8zbWT9GFx0/q6pqP0jMGz/M21k/SMwbP6uqaj8nmyw/W78SPyebLD+MLro8SMwbP1u/Ej9IzBs/jC66PFu/Ej87QyI/jC66PDtDIj9bvxI/XXQRP4wuujxddBE/"),
 "format": 34359742503,
 "index_count": 36,
@@ -80,7 +80,7 @@ _surfaces = [{
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("HoUrwPUorD9H4Xo+HoUrQPUorD9H4Xo+HoUrwDVeqj9H4Xo+HoUrQDVeqj9H4Xo+HoUrQPUorD/Xo3C+HoUrwPUorD/Xo3C+HoUrQDVeqj/Xo3C+HoUrwDVeqj/Xo3C+HoUrQPUorD9H4Xo+HoUrQPUorD/Xo3C+HoUrQDVeqj9H4Xo+HoUrQDVeqj/Xo3C+HoUrwPUorD/Xo3C+HoUrwPUorD9H4Xo+HoUrwDVeqj/Xo3C+HoUrwDVeqj9H4Xo+HoUrQPUorD9H4Xo+HoUrwPUorD9H4Xo+HoUrQPUorD/Xo3C+HoUrwPUorD/Xo3C+HoUrwDVeqj9H4Xo+HoUrQDVeqj9H4Xo+HoUrwDVeqj/Xo3C+HoUrQDVeqj/Xo3C+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+"vertex_data": PackedByteArray("HoUrwPUorD8QWHk+HoUrQPUorD8QWHk+HoUrwDVeqj8QWHk+HoUrQDVeqj8QWHk+HoUrQPUorD8OLXK+HoUrwPUorD8OLXK+HoUrQDVeqj8OLXK+HoUrwDVeqj8OLXK+HoUrQPUorD8QWHk+HoUrQPUorD8OLXK+HoUrQDVeqj8QWHk+HoUrQDVeqj8OLXK+HoUrwPUorD8OLXK+HoUrwPUorD8QWHk+HoUrwDVeqj8OLXK+HoUrwDVeqj8QWHk+HoUrQPUorD8QWHk+HoUrwPUorD8QWHk+HoUrQPUorD8OLXK+HoUrwPUorD8OLXK+HoUrwDVeqj8QWHk+HoUrQDVeqj8QWHk+HoUrwDVeqj8OLXK+HoUrQDVeqj8OLXK+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]

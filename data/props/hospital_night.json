@@ -488,7 +488,7 @@
       {"size": [2.66, 0.015, 0.58], "at": [0, 0.1, 0], "material": "#ece9de r0.22"},
       {"size": [2.66, 0.8, 0.015], "at": [0, 0.1, -0.29], "material": "#ece9de r0.22"},
       {"size": [0.02, 0.78, 0.58], "at": [-1.32, 0.1, 0], "material": "#ece9de r0.22"},
-      {"size": [0.02, 0.78, 0.58], "at": [-0.66, 0.1, 0], "material": "#ece9de r0.22"},
+      {"size": [0.02, 0.78, 0.58], "at": [-0.6585, 0.1, 0], "material": "#ece9de r0.22"},
       {"size": [0.02, 0.78, 0.58], "at": [0, 0.1, 0], "material": "#ece9de r0.22"},
       {"size": [0.02, 0.78, 0.58], "at": [0.66, 0.1, 0], "material": "#ece9de r0.22"},
       {"size": [0.02, 0.78, 0.58], "at": [1.32, 0.1, 0], "material": "#ece9de r0.22"},
@@ -600,7 +600,7 @@
       {"size": [0.15, 0.085, 0.1], "at": [-0.47, 0.918, 0.19], "material": "#a86a30 r0.85", "radius": 0.035, "solid": false},
       {"size": [0.014, 0.08, 0.095], "at": [-0.375, 0.918, 0.19], "material": "#d8b078 r0.9", "radius": 0.005, "turn": [0, 0, 0], "solid": false},
       {"size": [0.014, 0.08, 0.095], "at": [-0.355, 0.918, 0.19], "material": "#d8b078 r0.9", "radius": 0.005, "turn": [0, 0, -8], "solid": false},
-      {"size": [0.22, 0.3, 0.012], "at": [-1, 0.6, 0.325], "material": "#e9e5d8 r0.95", "radius": 0.005, "solid": false},
+      {"size": [0.22, 0.3, 0.012], "at": [-1, 0.6, 0.3265], "material": "#e9e5d8 r0.95", "radius": 0.005, "solid": false},
       {"size": [0.222, 0.014, 0.0125], "at": [-1, 0.64, 0.325], "material": "#17307f r0.22", "solid": false},
       {"size": [0.222, 0.014, 0.0125], "at": [-1, 0.67, 0.325], "material": "#17307f r0.22", "solid": false},
       {"size": [0.24, 0.13, 0.24], "at": [-1, 0.115, 0], "material": "#ece9de r0.22", "solid": false, "shape": "lathe", "points": [[0, 0], [0.1, 0], [0.12, 0.02], [0.12, 0.13], [0.112, 0.13], [0.11, 0.02], [0, 0.012]], "sides": 20},
@@ -672,7 +672,7 @@
       {"size": [0.076, 0.19, 0.076], "at": [-0.04, 0.832, -0.12], "material": "#f2eee2 r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.038, 0.01], [0.038, 0.12], [0.018, 0.17], [0.018, 0.19], [0, 0.19]], "sides": 14},
       {"size": [0.042, 0.012, 0.042], "at": [-0.04, 1.02, -0.12], "material": "#17307f r0.22", "solid": false, "shape": "cylinder"},
       {"size": [0.13, 0.05, 0.08], "at": [0.14, 0.832, -0.12], "material": "#e8d070 r0.6", "radius": 0.008, "solid": false},
-      {"size": [0.17, 0.008, 0.11], "at": [0.14, 0.824, -0.12], "material": "#ece9de r0.2", "radius": 0.003, "solid": false},
+      {"size": [0.17, 0.008, 0.11], "at": [0.14, 0.8255, -0.12], "material": "#ece9de r0.2", "radius": 0.003, "solid": false},
       {"size": [0.11, 0.13, 0.11], "at": [0.2, 0.492, -0.1], "material": "#dfe9ee r0.05 a0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.055, 0.01], [0.055, 0.12], [0.045, 0.13], [0, 0.13]], "sides": 18},
       {"size": [0.085, 0.07, 0.085], "at": [0.2, 0.5, -0.1], "material": "#c8b060 r0.5", "solid": false, "shape": "sphere", "sides": 14},
       {"size": [0.09, 0.016, 0.09], "at": [0.2, 0.622, -0.1], "material": "#17307f r0.22", "solid": false, "shape": "cylinder"},
@@ -1111,7 +1111,7 @@
       {"size": [0.03, 0.5, 0.03], "at": [-0.15, 0, 0.15], "material": "#a08050 r0.85", "solid": false},
       {"size": [0.03, 0.5, 0.03], "at": [0.15, 0, -0.15], "material": "#a08050 r0.85", "solid": false},
       {"size": [0.03, 0.5, 0.03], "at": [0.15, 0, 0.15], "material": "#a08050 r0.85", "solid": false},
-      {"size": [0.36, 0.016, 0.36], "at": [0, 0.484, 0], "material": "#b89460 r0.85", "radius": 0.003, "solid": false}
+      {"size": [0.36, 0.016, 0.36], "at": [0, 0.4855, 0], "material": "#b89460 r0.85", "radius": 0.003, "solid": false}
     ]},
     "hospital_night_radio": {"merge": true, "script": "res://game/props/hospital/night_radio.gd", "lods": true, "boxes": [
       {"size": [0.52, 0.42, 0.28], "at": [0, 0.02, 0], "material": "#6a3a20 r0.25", "radius": 0.04, "solid": false},

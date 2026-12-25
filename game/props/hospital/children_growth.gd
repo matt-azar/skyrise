@@ -1,14 +1,14 @@
 class_name HospitalChildrenGrowth
 extends HospitalChildrenProp
 ## A board that measures children against a giraffe. The heights of patients are marked
-## on it in pencil, with the year. Ivy's three years are all on one line. The origin is
+## on it in pencil, with the year. The origin is
 ## on the ground, at the wall.
 
 const BOARD := Vector2(0.32, 1.6)
 const FOOT := 0.2
 const FRONT := 0.022
 const YOU := 70.0 # Inches.
-const MARKS: Array[Array] = [[64.0, "W. Bell"], [47.0, "Tommy 1951"], [44.5, "Tommy 1950"], [41.0, "Ivy 1949, 1950, 1951"], [38.5, "Ruth 1951"], [35.5, "Ruth 1950"],
+const MARKS: Array[Array] = [[64.0, "W. Bell"], [47.0, "Tommy 1951"], [44.5, "Tommy 1950"], [41.0, "Frank 1951"], [38.5, "Ruth 1951"], [35.5, "Ruth 1950"],
 	[31.0, "Otto"], [20.5, "Miss Longworth"], [13.5, "Mr. Ambrose"]]
 
 var is_marked := false

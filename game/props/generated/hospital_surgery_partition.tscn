@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 0c6da01801f411168b5ae0a90bf3a299 as 61e26aa0f0447e20e4eb3ac8630950c2
+; built from 2bc7b263e3abcc369f3ed73e69c64d02 as 6a7f1f4be427fc8805550d60aa8966e6
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hospital_tile.tres" id="ext_2"]
@@ -374,7 +374,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.215, 0)
 shape = SubResource("box_26")
 
 [node name="Box11" type="MeshInstance3D" parent="." unique_id=1262629357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.31, 1.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3115, 1.2, 0)
 mesh = SubResource("box_8")
 
 [node name="Box12" type="MeshInstance3D" parent="." unique_id=1262629358]
@@ -430,7 +430,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.215, 0)
 shape = SubResource("box_26")
 
 [node name="Box22" type="MeshInstance3D" parent="." unique_id=1262629391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.39, 1.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3915, 1.2, 0)
 mesh = SubResource("box_8")
 
 [node name="Box23" type="MeshInstance3D" parent="." unique_id=1262629392]

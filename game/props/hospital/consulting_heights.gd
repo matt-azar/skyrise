@@ -9,7 +9,7 @@ func _ready() -> void:
 		made.box(Vector3(0.05 if foot else 0.022, 0.0016, 0.0006), Vector3(-0.08 + (0.025 if foot else 0.011), inch * 0.0254, 0.0125), INK_LINE)
 		if foot:
 			made.text(str(inch / 12), 0.034, Vector3(-0.014, inch * 0.0254 + 0.022, 0.0126), INK_LINE, "serif_bold")
-	for other: Array in [["Cass, 1938", 1.12], ["Cass, 1951", 1.83], ["P. Dunleavy", 1.61], ["W. Pike", 1.79], ["Ivy, 1951", 1.245]]:
+	for other: Array in [["Cass, 1938", 1.12], ["Cass, 1951", 1.83], ["P. Dunleavy", 1.61], ["W. Pike", 1.79]]:
 		made.box(Vector3(0.09, 0.0012, 0.0006), Vector3(0.035, other[1], 0.0125), PENCIL)
 		words(other[0], 0.02, Vector3(0.037, float(other[1]) + 0.012, 0.0128), Color("4a463e"), "hand")
 	part(made.build(), Vector3.ZERO)

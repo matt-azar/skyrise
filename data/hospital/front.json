@@ -40,16 +40,17 @@
     "advice": ["Return for a general examination in one year.", "Keep regular hours. Avoid coffee after noon.", "Rest in a quiet room and drink water. Return if the headaches continue for more than a week.", "Continue as before. Return in three months."],
     "poor": "See your family doctor within two weeks.",
     "allergy": "Allergy on record: {allergy}.",
-    "sign": "M. Greer"
+    "sign": "A. Greer"
   },
   "ledger": {
     "others": [
-      ["11:20", "Mrs. O. Renner", "2", "Fractured wrist"],
-      ["1:05", "Mr. A. Lindgren", "8", "Sprained ankle"],
-      ["12:40", "Miss H. Moss", "4", "Hiccups"],
       ["10:15", "Mr. B. Quill", "1", "Observation"],
-      ["2:30", "Mr. D. Tull", "3", "Cough"],
-      ["12:12", "Mrs. L. Abbott", "6", "Anemia"]
+      ["10:50", "Mrs. O. Renner", "2", "Fractured wrist"],
+      ["11:20", "Mr. D. Tull", "3", "Cough"],
+      ["11:35", "Miss H. Moss", "4", "Hiccups"],
+      ["12:12", "Mrs. L. Abbott", "6", "Anemia"],
+      ["12:40", "Ivy", "9", "Cannot sleep"],
+      ["1:05", "Mr. A. Lindgren", "8", "Sprained ankle"]
     ]
   },
   "cards": [
@@ -82,7 +83,7 @@
     "moss": "Thank you. It was good of you to think of me. Henrietta Moss",
     "dray": "Thank you. C. Dray",
     "abbott": "With many thanks. Lenore Abbott",
-    "visitor": "Left at bed 7 for you. M. Greer",
+    "visitor": "Left at bed 7 for you. A. Greer",
     "lindgren": "Thank you for thinking of me. A. Lindgren",
     "ivy": "Thank you. Ivy",
     "crane": "Thank you kindly. T. Crane"

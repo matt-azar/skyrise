@@ -6,7 +6,7 @@
       {"size": [0.03, 3.5, 0.42], "at": [0, 0, 4.74], "material": "hospital_wall_tall", "solid": false},
       {"size": [0.03, 1.26, 1.2], "at": [0, 2.24, 4], "material": "hospital_wall_tall", "solid": false},
       {"size": [0.05, 2.24, 0.05], "at": [0.012, 0, 3.445], "material": "#ece9de r0.22", "solid": false},
-      {"size": [0.05, 2.24, 0.05], "at": [0.012, 0, 4.555], "material": "#ece9de r0.22", "solid": false},
+      {"size": [0.05, 2.24, 0.05], "at": [0.012, 0, 4.5535], "material": "#ece9de r0.22", "solid": false},
       {"size": [0.05, 0.06, 1.16], "at": [0.012, 2.2, 4], "material": "#ece9de r0.22", "solid": false}
     ]},
     "hospital_surgery_partition": {"script": "res://game/props/hospital/surgery_screen.gd", "boxes": [
@@ -20,7 +20,7 @@
       {"size": [0.045, 1.33, 0.06], "at": [-3.08, 1.035, 0], "material": "#ece9de r0.22", "radius": 0.006, "solid": false},
       {"size": [0.045, 1.33, 0.06], "at": [-4.21, 1.035, 0], "material": "#ece9de r0.22", "radius": 0.006, "solid": false},
       {"size": [0.1, 2.43, 0.17], "at": [-0.8, 0, 0], "material": "#ece9de r0.22", "radius": 0.012},
-      {"size": [0.06, 2.4, 0.09], "at": [-5.31, 0, 0], "material": "#ece9de r0.22", "solid": false},
+      {"size": [0.06, 2.4, 0.09], "at": [-5.3115, 0, 0], "material": "#ece9de r0.22", "solid": false},
       {"size": [4.6, 1, 0.15], "at": [3.12, 0, 0], "material": "hospital_tile"},
       {"size": [4.6, 0.035, 0.19], "at": [3.12, 1, 0], "material": "#ece9de r0.22", "radius": 0.008, "solid": false},
       {"size": [4.604, 0.1, 0.156], "at": [3.12, 0, 0], "material": "#17307f r0.22", "solid": false},
@@ -31,7 +31,7 @@
       {"size": [0.045, 1.33, 0.06], "at": [3.12, 1.035, 0], "material": "#ece9de r0.22", "radius": 0.006, "solid": false},
       {"size": [0.045, 1.33, 0.06], "at": [4.27, 1.035, 0], "material": "#ece9de r0.22", "radius": 0.006, "solid": false},
       {"size": [0.1, 2.43, 0.17], "at": [0.8, 0, 0], "material": "#ece9de r0.22", "radius": 0.012},
-      {"size": [0.06, 2.4, 0.09], "at": [5.39, 0, 0], "material": "#ece9de r0.22", "solid": false},
+      {"size": [0.06, 2.4, 0.09], "at": [5.3915, 0, 0], "material": "#ece9de r0.22", "solid": false},
       {"size": [1.74, 0.09, 0.19], "at": [0, 2.43, 0], "material": "#ece9de r0.22", "radius": 0.012, "solid": false},
       {"size": [0.68, 0.24, 0.13], "at": [0, 2.5, 0], "material": "#c6cacb r0.24 m0.7", "radius": 0.02, "solid": false},
       {"size": [0.09, 0.13, 0.012], "at": [-0.8, 1.26, -0.09], "material": "#c6cacb r0.24 m0.7", "radius": 0.004, "solid": false},
@@ -78,7 +78,7 @@
     ]},
     "hospital_surgery_scrub_sink": {"merge": true, "script": "res://game/props/hospital/surgery_scrub.gd", "boxes": [
       {"size": [2.7, 0.09, 0.05], "at": [0, 0.84, 0.265], "material": "#ece9de r0.22", "radius": 0.022, "solid": false},
-      {"size": [2.7, 0.02, 0.52], "at": [0, 0.66, 0], "material": "#dcd8cb r0.25", "solid": false},
+      {"size": [2.7, 0.02, 0.52], "at": [0.0015, 0.66, 0], "material": "#dcd8cb r0.25", "solid": false},
       {"size": [2.7, 0.28, 0.02], "at": [0, 0.64, 0.255], "material": "#ece9de r0.22", "radius": 0.008, "solid": false},
       {"size": [2.7, 0.28, 0.02], "at": [0, 0.64, -0.26], "material": "#ece9de r0.22", "solid": false},
       {"size": [0.03, 0.3, 0.58], "at": [-1.335, 0.63, 0], "material": "#ece9de r0.22", "radius": 0.012, "solid": false},
@@ -114,8 +114,8 @@
       {"size": [0.016, 0.1, 0.016], "at": [-0.44, 1.14, -0.24], "material": "#c6cacb r0.24 m0.7", "solid": false, "shape": "cylinder"}
     ]},
     "hospital_surgery_gown_cupboard": {"merge": true, "script": "res://game/props/hospital/surgery_gowns.gd", "boxes": [
-      {"size": [1.5, 0.1, 0.5], "at": [0, 0, 0], "material": "#ece9de r0.22", "radius": 0.012},
-      {"size": [1.5, 2.02, 0.03], "at": [0, 0, -0.235], "material": "hospital_birch"},
+      {"size": [1.5, 0.1, 0.5], "at": [0.0015, 0, 0], "material": "#ece9de r0.22", "radius": 0.012},
+      {"size": [1.5, 2.02, 0.03], "at": [0, 0, -0.2395], "material": "hospital_birch"},
       {"size": [1.54, 0.05, 0.54], "at": [0, 2.02, 0], "material": "#ece9de r0.22", "radius": 0.012, "solid": false},
       {"size": [1.5, 0.015, 0.3], "at": [0, 1.86, -0.08], "material": "hospital_birch", "solid": false},
       {"size": [0.035, 1.95, 0.5], "at": [-0.735, 0.08, 0], "material": "#ece9de r0.22", "radius": 0.008},

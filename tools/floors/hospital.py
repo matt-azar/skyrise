@@ -64,6 +64,8 @@ walls = [
     wall("pharmacy_east", [8, 9], [8, 15], WALL),
     wall("ward_north", [-20, 3], [-8, 3], WALL, [door("night", 6)]),
     wall("night_north", [-20, -3], [-8, -3], WALL, [door("theater", 5)]),
+    # The old theater stands inside the new building: its brick covers the night room's wall.
+    wall("theater_facing", [-20, -3.125], [-8, -3.125], BRICK, [gap("theater", 5, 1.07, 2.16)], thickness=.05),
     wall("theater_south", [-8, -3], [-7, -3], BRICK),
     wall("theater_core", [-7, -5], [-7, -3], BRICK),
     deep(wall("theater_east", [-7, -15], [-7, -5], BRICK, [door("theater", 9)])),

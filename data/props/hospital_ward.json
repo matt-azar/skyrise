@@ -11,7 +11,7 @@
       {"size": [0.03, 0.035, 0.03], "at": [0.46, 0.0532, 0.98], "material": "#b9bcbc r0.28 m0.85", "solid": false},
       {"size": [0.03, 0.06, 1.94], "at": [-0.46, 0.4, 0], "material": "#ece9de r0.22", "solid": false},
       {"size": [0.03, 0.06, 1.94], "at": [0.46, 0.4, 0], "material": "#ece9de r0.22", "solid": false},
-      {"size": [0.9, 0.02, 1.9], "at": [0, 0.44, 0], "material": "#8f918e r0.5 m0.5", "solid": false},
+      {"size": [0.9, 0.02, 1.9], "at": [0, 0.4415, 0], "material": "#8f918e r0.5 m0.5", "solid": false},
       {"size": [0.9, 0.13, 1.08], "at": [0, 0.47, 0.39], "material": "#e9e5d8 r0.95", "radius": 0.035, "solid": false},
       {"size": [0.09, 0.09, 0.1], "at": [0, 0.315, 0.95], "material": "#b9bcbc r0.28 m0.85", "radius": 0.01, "solid": false},
       {"size": [0.23, 0.31, 0.01], "at": [-0.23, 0.505, 1.022], "material": "hospital_birch", "solid": false},

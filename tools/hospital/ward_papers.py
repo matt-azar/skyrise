@@ -38,7 +38,7 @@ def chart(who, notes):
     if p["medicine"]:
         rows.append(["Rx", medicines[p["medicine"]]["name"]])
     pages = [[{"title": "Hale Memorial", "points": 50}, {"small": "WARD CHART"}, {"line": True}, {"columns": rows, "points": 28}, {"line": True}, {"text": p["complaint"], "points": 30}],
-             [{"title": "Night notes", "points": 44}, {"line": True}] + [{"hand": n, "points": 44} for n in notes] + [{"gap": 8}, {"hand": "E. Greer", "points": 54}]]
+             [{"title": "Night notes", "points": 44}, {"line": True}] + [{"hand": n, "points": 44} for n in notes] + [{"gap": 8}, {"hand": "A. Greer", "points": 54}]]
     return {"name": "your chart" if who == "visitor" else "the chart of " + p["name"], "style": "typed", "paper": "f1e8d0", "accent": "17307f", "size": [0.22, 0.3], "pages": pages}
 
 
@@ -46,7 +46,7 @@ docs = {"chart_" + who: chart(who, notes) for who, notes in NOTES.items()}
 docs["log"] = {"name": "the ward book", "style": "letter", "paper": "f1e8d0", "accent": "17307f", "size": [0.2, 0.27], "pages": [
     [{"title": "Night round", "points": 56}, {"line": True}, {"hand": "Start at bed 1. Take the night lamp.", "points": 46},
      {"hand": "A card at the foot of each bed says what is needed.", "points": 46},
-     {"hand": "Medicines come from the pharmacy. Check the chart before you leave one.", "points": 46}, {"hand": "E. Greer", "points": 56}]]}
+     {"hand": "Medicines come from the pharmacy. Check the chart before you leave one.", "points": 46}, {"hand": "A. Greer", "points": 56}]]}
 docs["linen"] = {"name": "the linen list", "style": "typed", "paper": "f1e8d0", "accent": "17307f", "size": [0.16, 0.2], "pages": [[
     {"title": "Linen, week 51", "points": 46}, {"line": True}, {"columns": [["Sheets", "40"], ["Blankets", "22"], ["Pillows", "24"], ["Hot-water bottles", "3"], ["Nightgowns", "20"]], "points": 32}]]}
 (R / "data/documents/hospital_ward.json").write_text(json.dumps(docs, indent=2, ensure_ascii=False) + "\n")

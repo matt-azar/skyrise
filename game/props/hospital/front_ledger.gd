@@ -1,14 +1,8 @@
 class_name HospitalFrontLedger
 extends Prop
-## The admissions book. A line for 4:00 is added now and then, while nobody looks.
-
-const EVERY := 70.0 ## Seconds between nights, while the player is near.
-const NEAR := 14.0
-const LINES := 11
+## The admissions book for tonight. The player's own line is added once the form is filled in.
 
 var _left: HospitalFrontSheet
-var _until := 25.0
-var _waiting := false
 
 
 func _ready() -> void:
@@ -22,11 +16,6 @@ func _ready() -> void:
 	for i: int in 12:
 		plain.box(Vector3(0.21, 0.0002, 0.0006), Vector3(0.125, 0.0382, -0.095 + i * 0.021), "#9aa6c8 r0.9")
 	HospitalFront.still(self, plain)
-	var timer := Timer.new()
-	timer.wait_time = 1.0
-	timer.timeout.connect(_wait)
-	add_child(timer)
-	timer.start()
 	FloorManager.when_complete(func() -> void:
 		var hospital := Hospital.of(self)
 		if hospital == null:
@@ -38,46 +27,17 @@ func _ready() -> void:
 		_left.rewrite(_write()))
 
 
-## How many nights are in the book.
-func nights() -> int:
-	return int(HospitalFront.memory(self).get("front_nights", 7))
-
-
-func _wait() -> void:
-	if _waiting or HospitalFront.distance(self) > NEAR:
-		return
-	_until -= 1.0
-	var hospital := Hospital.of(self)
-	if _until > 0.0 or hospital == null:
-		return
-	_waiting = true
-	hospital.when_unseen(self, Vector3(0, 0.05, 0), another_night)
-
-
-func another_night() -> void:
-	_waiting = false
-	_until = EVERY
-	if _left.player != null:
-		return
-	HospitalFront.memory(self)["front_nights"] = nights() + 1
-	_left.rewrite(_write())
-	sound("pen_scratch", Vector3(0, 0.05, 0), -20.0, 1.1)
-
-
 func _write() -> Dictionary:
 	var book: Dictionary = HospitalFront.data().ledger
 	var kept := HospitalFront.memory(self)
 	var rows: Array = [["IN", "NAME", "BED", "REASON", "OUT"]]
 	var all: Array = []
-	for night: int in nights():
-		if night % 2 == 0 and night / 2 < (book.others as Array).size():
-			var other: Array = book.others[night / 2]
-			all.append([other[0], other[1], other[2], other[3], ""])
-		all.append(["4:00", "Ivy", "9", "", ""])
+	for line: Array in book.others:
+		all.append([line[0], line[1], line[2], line[3], ""])
 	var name := HospitalFront.answer(kept, "name")
 	if not name.is_empty():
-		all.insert(all.size() - 1, ["3:59", name.substr(0, 16), "7", HospitalFront.answer(kept, "reason").substr(0, 21), "" if kept.get("front_admitted", false) else "4:02"])
-	rows.append_array(all.slice(-LINES))
+		all.append(["3:59", name.substr(0, 16), "7", HospitalFront.answer(kept, "reason").substr(0, 21), "" if kept.get("front_admitted", false) else "4:02"])
+	rows.append_array(all)
 	var hand: Array = [{"small": "HALE MEMORIAL HOSPITAL, NIGHT", "center": true}, {"line": true}]
 	hand.append({"columns": rows, "points": 32})
 	return {"name": "admissions book", "style": "note", "paper": "ece4cc", "ink": "25356b", "size": [0.245, 0.345], "pages": [hand]}

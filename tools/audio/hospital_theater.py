@@ -35,16 +35,6 @@ def bark(f, n, open_at):
     return decay(x, n * 0.9, 0.012)
 
 
-def hospital_theater_cough_1():
-    v = [(620, 1.2), (1150, 0.8), (2500, 0.3)]
-    return in_room(mix(1.1, (0, bark(150, 0.17, v), 1), (0.27, bark(135, 0.22, v), 0.7), (0.62, bark(120, 0.12, v), 0.3)))
-
-
-def hospital_theater_cough_2():
-    v = [(760, 1.2), (1400, 0.8), (2800, 0.3)]
-    return in_room(mix(0.8, (0, bark(230, 0.12, v), 0.7), (0.2, bark(210, 0.13, v), 0.9)))
-
-
 def hospital_theater_rustle():
     x = band(noise(1.2), 1500, 7500) * (0.15 + np.abs(band(noise(1.2), high=9)) * 26)
     return in_room(shape(x, 0.08, 0.4), 0.3)

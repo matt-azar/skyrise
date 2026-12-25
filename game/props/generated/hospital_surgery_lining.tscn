@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 02a17653bbc31de7330a588de052be8c as f729d8c7512b65019c09db2ddfbf4a3e
+; built from 37abac9468fd3900869c6df550452f28 as dbe77a91a644e16f450bc96d477068bc
 
 [ext_resource type="Material" path="res://art/materials/hospital_wall_tall.tres" id="ext_1"]
 
@@ -57,7 +57,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 1.12, 3.445)
 mesh = SubResource("box_4")
 
 [node name="Box5" type="MeshInstance3D" parent="." unique_id=1990519360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 1.12, 4.555)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 1.12, 4.5535)
 mesh = SubResource("box_4")
 
 [node name="Box6" type="MeshInstance3D" parent="." unique_id=1990519361]

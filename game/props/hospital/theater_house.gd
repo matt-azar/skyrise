@@ -25,7 +25,7 @@ const PLACES: Array[Vector3] = [
 	Vector3(-4.2, 0.6, 1.0), Vector3(-4.9, 0.9, -0.6), Vector3(-3.0, 0.9, 3.0), Vector3(-1.5, 0.6, 3.1), Vector3(0.0, 0.9, 3.9), Vector3(1.7, 0.6, 3.2),
 	Vector3(3.2, 0.9, 2.9), Vector3(4.3, 0.6, 0.9), Vector3(5.0, 0.9, -0.8), Vector3(-2.2, 1.2, 5.4), Vector3(2.4, 1.2, 5.2), Vector3(0.4, 1.2, 7.0),
 ]
-const NOISES: Array[String] = ["cough_1", "cough_2", "rustle", "creak"]
+const NOISES: Array[String] = ["creak"]
 
 ## "" when there is no lecture, then "gas", "lime", "plates", "mirror" and "end".
 var step := ""
@@ -267,7 +267,7 @@ func _after_the_end() -> void:
 	has_ended = true
 
 
-## Now and then a quiet cough or a creak comes from the rows, where nobody looks.
+## Now and then the old wood of the rows creaks.
 func _listen(seconds: float) -> void:
 	_next_noise -= seconds
 	if _next_noise <= 0.0:

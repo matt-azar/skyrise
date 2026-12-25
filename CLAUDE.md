@@ -311,6 +311,14 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - The choir's stalls and desk are also listed in `PLACES` in `choir_desk.gd`.
 - The Bible's text comes from `tools/cathedral/bible_text.py`. It opens in the library's reader, `game/props/lib/`. When that sets pages differently, raise `LibPages.VERSION` and run `tools/cathedral/bible_pages.gd`.
 
+## Hospital
+
+- Level 39, floor `hospital`. Read `docs/hospital.md` before changing it: it has the look, the plan and what each room gives the others.
+- `python3 tools/floors/hospital.py` puts the floor together from `tools/floors/hospital_<area>.py`: `front`, `night`, `ward`, `children`, `pharmacy`, `xray`, `consulting`, `lab`, `surgery`, `theater` and `prints`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/hospital/` and start with their area.
+- `Hospital.of(node)` holds the visitor's chart (`record`, `result`), `patient`, `medicine`, `tell` and `news`, and the clock. Patients and medicines are in `data/hospital/patients.json`, which every room reads.
+- `tools/hospital/prints.py` fetches the posters and plates and packs them into sheets.
+- A prop generated while its script is broken keeps no script until its scene is deleted and generated again. `grep -rl "^script = null" floors game/props/generated` finds them.
+
 ## Security cameras
 
 - Every floor's cameras are in `data/cameras/<floor>.json` (`data/schema/cameras.schema.json`), at most one for each room, high in a corner. `Cctv` hangs them when the floor loads, so they need no `scripts/generate` and no bake. Leave bathrooms and changing rooms out.

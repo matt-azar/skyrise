@@ -283,5 +283,5 @@ VIEWS = [
     view("pharmacy_table", 3.4, 13.4, 0, -28), view("pharmacy_hatch", 0, 10.7, 0, -14), view("pharmacy_west", -.3, 13.0, 75, -8),
     view("pharmacy_card", 3.85, 13.0, 0, -20, station=ST + "Cards/Station", use=True), view("pharmacy_type", -2.9, 13.4, 180, -20, station=ST + "Typewriter/Station", use=True),
     view("pharmacy_step_weigh", 5.0, 13.6, 180, -20, station=ST + "Bench/Station", use=True, call=["moment", "charcoal", 0, 2.6]),
-    view("pharmacy_zz_fill", 5.0, 13.6, 180, -20, station=ST + "Bench/Station", call=["moment", "finished"]), view("pharmacy_zz_wall", 4.6, 11.98, 270, 6),
+    view("pharmacy_fill", 5.0, 13.6, 180, -20, station=ST + "Bench/Station", call=["moment", "finished"]), view("pharmacy_shelving", 4.6, 11.98, 270, 6),
 ]

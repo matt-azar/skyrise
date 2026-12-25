@@ -346,7 +346,7 @@ func _make_tull() -> void:
 			_done()
 		)
 	handle("Blow the whistle", Vector3(0.09, 0.06, 0.09), Vector3(-0.15, TOP + 0.03, 0.14), func(_player: Player) -> void:
-		sound("subway_far_whistle", Vector3(-0.1, TOP, 0.1), -12.0, 1.15))
+		sound("subway_whistle", Vector3(-0.1, TOP, 0.1), -12.0, 1.15))
 
 
 func _tune() -> void:

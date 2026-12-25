@@ -139,14 +139,12 @@
     [-60, 2, "G.H.  1915"],
     [-68, 3, "1890  1891  1892"],
     [-14, 4, "M.O."],
-    [6, 4, "C. DAY '33"],
-    [21, 4, "IVY"]
+    [6, 4, "C. DAY '33"]
   ],
   "guests": [
     ["May 2, 1951", "Miss A. Greer", "Good to see the room open again."],
     ["June 11, 1951", "Walter Pike", "Took photographs of the ceiling."],
     ["Sept. 9, 1951", "Dr. E. Farrow", "Brought the new students."],
-    ["Nov. 4, 1951", "Peg D.", "Heard the lecture. My sister would like to come."],
-    ["Nov. 6, 1951", "Ivy", "4:00"]
+    ["Nov. 4, 1951", "Peg D.", "Heard the lecture. My sister would like to come."]
   ]
 }
