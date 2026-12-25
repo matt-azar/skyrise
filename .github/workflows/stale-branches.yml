@@ -1,0 +1,57 @@
+# Deletes branches whose work is all on master, every Sunday evening and
+# whenever this file changes on master. A branch stays while it has commits that
+# aren't on master, an open pull request, or a newest commit from the last day.
+name: Delete merged branches
+
+on:
+  schedule:
+    - cron: "22 0 * * 1"
+  push:
+    branches: [master]
+    paths: [.github/workflows/stale-branches.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency: stale-branches
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      # When the job itself was just changed, four hours without a commit are enough.
+      QUIET_HOURS: ${{ github.event_name == 'push' && 4 || 24 }}
+    steps:
+      - name: Delete merged branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          summary="${GITHUB_STEP_SUMMARY:-/dev/stdout}"
+          gh auth setup-git
+          git init --quiet "$RUNNER_TEMP/empty"
+          cd "$RUNNER_TEMP/empty"
+          open="$(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" --jq '.[].head.ref')"
+          gh api --paginate "repos/$REPO/branches?per_page=100" \
+            --jq '.[] | select(.protected | not) | [.name, .commit.sha] | @tsv' >branches
+          before=$(( $(date +%s) - QUIET_HOURS * 3600 ))
+          while IFS=$'\t' read -r name sha; do
+            [[ "$name" != master ]] || continue
+            ! grep -qxF -- "$name" <<<"$open" || { echo "Kept $name: open pull request"; continue; }
+            # The number of commits that master doesn't have.
+            ahead="$(gh api "repos/$REPO/compare/master...$sha?per_page=1" --jq .ahead_by)"
+            if [[ "$ahead" != 0 ]]; then
+              echo "- Kept \`$name\`: $ahead commits aren't on master" | tee -a "$summary"
+              continue
+            fi
+            last="$(gh api "repos/$REPO/commits/$sha" --jq '.commit.committer.date | fromdate')"
+            (( last < before )) || { echo "Kept $name: used recently"; continue; }
+            echo "- Deleted \`$name\` (was $sha)" | tee -a "$summary"
+            [[ -z "${DRY_RUN:-}" ]] || continue
+            # Refused if somebody pushed to the branch since the check.
+            git push --quiet --force-with-lease="refs/heads/$name:$sha" "https://github.com/$REPO.git" ":refs/heads/$name"
+          done <branches

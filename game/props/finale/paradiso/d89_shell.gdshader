@@ -39,7 +39,7 @@ void fragment() {
 	vec2 bead = vec2((fract(UV.x * 6.0) - 0.5) / 6.0 * 1.6, (k - 0.94) * 3.7);
 	gilt = max(gilt, smoothstep(0.075, 0.055, length(bead)));
 	float open = COLOR.r;
-	vec3 light = finale_light(at, n, sqrt(open), vec2(open), 0.35);
+	vec3 light = finale_light(at, n, sqrt(max(open, 0.0)), vec2(open), 0.35);
 	light *= mix(vec3(0.42, 0.26, 0.72), vec3(1.0), smoothstep(0.25, 0.95, open));
 	vec3 mirrored = surroundings(reflect(-view, n));
 	vec3 body = color * light + color * color * 0.35 * k + mix(vec3(0.6), pearl, 0.75) * (0.05 + 0.10 * k) * open * light;

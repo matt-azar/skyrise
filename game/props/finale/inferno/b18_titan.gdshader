@@ -48,6 +48,7 @@ void vertex() {
 }
 
 void fragment() {
+	vec4 seen = clamp(COLOR, 0.0, 1.0); // On thin edges it runs far past both ends.
 	float fades = 1.0;
 	if (mirror > 0.5) {
 		if (place.y < ice) {
@@ -67,7 +68,7 @@ void fragment() {
 	vec2 bx = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
 	vec2 by = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
 	vec2 bz = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
-	float hair = COLOR.a;
+	float hair = seen.a;
 	if (weathered > 0.0) {
 		vec3 q = place / meters * 3.7 + 0.2;
 		bx += (texture(rock_normal, q.zy).xy * 2.0 - 1.0) * weathered;
@@ -105,7 +106,7 @@ void fragment() {
 	if (carved_by > 0.0 && hair < 0.9 && made_of < 1.5) {
 		vec3 made = bent;
 		float worn;
-		vec3 color_ = figure_worked(albedo * 1.2, own / carved_by, normalize(own_normal), mat3(MODEL_MATRIX), COLOR.r, 0.0, distance(CAMERA_POSITION_WORLD, place) / carved_by, 0.0, made, worn);
+		vec3 color_ = figure_worked(albedo * 1.2, own / carved_by, normalize(own_normal), mat3(MODEL_MATRIX), seen.r, 0.0, distance(CAMERA_POSITION_WORLD, place) / carved_by, 0.0, made, worn);
 		albedo = mix(color_, albedo, hair);
 		bent = normalize(mix(made, bent, hair));
 	}
@@ -113,25 +114,25 @@ void fragment() {
 	float low = smoothstep(3.5, 0.0, place.y - ice + gray * 3.0 - 1.0);
 	float white = clamp(up * snow + rime * low * (0.35 + 0.65 * smoothstep(-0.2, 0.5, bent.y)), 0.0, 1.0);
 	albedo = mix(albedo, vec3(0.62, 0.72, 0.82), white * (1.0 - 0.6 * hair));
-	vec3 light = finale_light(place, bent, COLOR.r, COLOR.gb * vec2(1.0, from_front), 0.12);
-	float below = pow(clamp(0.45 - 0.55 * bent.y + 0.25 * bent.x, 0.0, 1.0), 1.6) * COLOR.r * sqrt(COLOR.r) * exp(-max(place.y - ice, 0.0) / ice_reach);
+	vec3 light = finale_light(place, bent, seen.r, seen.gb * vec2(1.0, from_front), 0.12);
+	float below = pow(clamp(0.45 - 0.55 * bent.y + 0.25 * bent.x, 0.0, 1.0), 1.6) * pow(max(seen.r, 0.0), 1.5) * exp(-max(place.y - ice, 0.0) / ice_reach);
 	light += from_ice * below;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - (mirror > 0.5 ? vec3(place.x, 2.0 * ice - place.y, place.z) : place));
 	vec3 eye = mirror > 0.5 ? vec3(view.x, -view.y, view.z) : view;
 	vec3 way = normalize(finale_key_a.xyz - place);
 	float edge = pow(1.0 - clamp(dot(bent, eye), 0.0, 1.0), 3.0);
 	float glint = pow(max(dot(bent, normalize(eye + way)), 0.0), mix(26.0, 12.0, hair)) * (0.25 + 0.5 * hair) * shine * (made_of > 1.5 ? 5.0 : 1.0);
-	vec3 far_key = finale_key_a_color.rgb * COLOR.g * pow(clamp(1.0 - pow(abs(distance(finale_key_a.xyz, place) / max(finale_key_a.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
+	vec3 far_key = finale_key_a_color.rgb * seen.g * pow(clamp(1.0 - pow(abs(distance(finale_key_a.xyz, place) / max(finale_key_a.w, 0.01)), 2.0), 0.0, 1.0), 2.0);
 	vec3 wet = vec3(0.0);
 	if (made_of > 1.5) { // What is wet or frozen catches the ice's light too.
-		wet = (finale_key_b_color.rgb * COLOR.b * 0.5 + from_ice * 0.35) * pow(max(dot(bent, normalize(eye + vec3(0.0, 0.25, 0.9))), 0.0), 40.0) * (made_of > 2.5 ? 1.0 : 0.35);
+		wet = (finale_key_b_color.rgb * seen.b * 0.5 + from_ice * 0.35) * pow(max(dot(bent, normalize(eye + vec3(0.0, 0.25, 0.9))), 0.0), 40.0) * (made_of > 2.5 ? 1.0 : 0.35);
 		wet += made_of > 2.5 && made_of < 3.5 ? skin * from_ice * 0.10 : vec3(0.0);
 	}
 	ALBEDO = albedo * fades;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;
-	AO = COLOR.r;
+	AO = seen.r;
 	AO_LIGHT_AFFECT = 0.6;
-	EMISSION = (albedo * light * bright + far_key * (glint * (0.12 + albedo) + rim * edge * (0.10 + albedo) * COLOR.r) + wet) * fades;
+	EMISSION = (albedo * light * bright + far_key * (glint * (0.12 + albedo) + rim * edge * (0.10 + albedo) * seen.r) + wet) * fades;
 }

@@ -8,9 +8,9 @@ uniform float strength = 1.0;
 uniform float cut : hint_range(0.0, 1.0) = 1.0; // How much of it has been drawn.
 
 void fragment() {
-	float middle = pow(COLOR.r, 1.4);
+	float middle = pow(max(COLOR.r, 0.0), 1.4);
 	float tip = smoothstep(0.12, 0.0, abs(COLOR.g - cut)) * step(cut, 0.999);
 	float shown = 1.0 - smoothstep(cut - 0.02, cut + 0.02, COLOR.g);
-	ALBEDO = (color * middle * 2.2 + vec3(1.0) * pow(COLOR.r, 6.0) * 1.6) * (shown + tip * 2.0) * strength;
+	ALBEDO = (color * middle * 2.2 + vec3(1.0) * pow(max(COLOR.r, 0.0), 6.0) * 1.6) * (shown + tip * 2.0) * strength;
 	ALPHA = 1.0;
 }

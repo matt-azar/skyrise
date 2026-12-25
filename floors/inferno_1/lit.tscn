@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bcxdpd76cgmmm"]
+
+[ext_resource type="PackedScene" path="res://floors/inferno_1/floor.tscn" id="1_ooo02"]
+[ext_resource type="LightmapGIData" path="res://floors/inferno_1/light.lmbake" id="2_70iul"]
+
+[node name="Inferno1" type="Node3D" unique_id=1881259015]
+metadata/bake_key = "8be65fb443e3c81bcc97ff6300eb7fa0"
+
+[node name="Floor" parent="." unique_id=1182425293 instance=ExtResource("1_ooo02")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1255279237]
+quality = 2
+light_data = ExtResource("2_70iul")
