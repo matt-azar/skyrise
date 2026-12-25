@@ -4,8 +4,9 @@
 			"model": "p83",
 			"rock": "hotel_marble_cream",
 			"second": "reststop_grass",
-			"tint": "#f4efe8",
-			"meters": 5,
+			"tint": "#f2f0ec",
+			"meters": 7.5,
+			"depth": 1.3,
 			"shader": "res://game/props/finale/purgatorio/purgatorio_marble.gdshader",
 			"solid": false
 		},
@@ -13,8 +14,9 @@
 			"model": "p83_far",
 			"rock": "hotel_marble_cream",
 			"second": "reststop_grass",
-			"tint": "#f4efe8",
+			"tint": "#f2f0ec",
 			"meters": 24,
+			"depth": 1.3,
 			"second_meters": 14,
 			"shader": "res://game/props/finale/purgatorio/purgatorio_marble.gdshader",
 			"solid": false

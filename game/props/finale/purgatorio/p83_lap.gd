@@ -6,7 +6,7 @@ extends FinaleAct
 
 const WORDS := preload("res://game/props/finale/purgatorio/p83_words.gdshader")
 const RIBBON := preload("res://game/props/finale/purgatorio/p83_ribbon.gdshader")
-const GLOW := 0.34 ## The moon's light in them at the end.
+const GLOW := 0.22 ## The moon's light in them at the end.
 const JUMP := 6.0 ## Degrees. More than this in one frame is not running.
 
 var turned := -1.0 ## Degrees from the start line, or -1 before it was crossed.

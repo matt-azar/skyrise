@@ -270,6 +270,19 @@
 		"done": true
 	},
 	{
+		"name": "purgatorio_4_cape",
+		"level": 83,
+		"finale": true,
+		"at": [
+			22.571,
+			1.67,
+			31.066
+		],
+		"yaw": 292,
+		"pitch": -2,
+		"done": true
+	},
+	{
 		"name": "purgatorio_4_gate",
 		"level": 83,
 		"finale": true,

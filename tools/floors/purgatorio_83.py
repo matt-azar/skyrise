@@ -19,7 +19,7 @@ def high(angle):
 
 
 def build():
-    rock = {"rock": "hotel_marble_cream", "second": "reststop_grass", "tint": "#f4efe8", "meters": 5}
+    rock = {"rock": "hotel_marble_cream", "second": "reststop_grass", "tint": "#f2f0ec", "meters": 7.5, "depth": 1.3}
     models = [{"model": "p83", **rock, "shader": MARBLE % "purgatorio_marble", "solid": False},
               {"model": "p83_far", **rock, "meters": 24, "second_meters": 14, "shader": MARBLE % "purgatorio_marble", "solid": False},
               {"model": "p83_track", "rock": "hotel_marble_white", "second": "reststop_grass", "tint": "#fdf6ea", "bright": 1.0, "meters": 2.6, "shader": MARBLE % "p83_track", "solid": False},
@@ -53,7 +53,7 @@ def build():
     views = [seen("start", 317, 0, 0), seen("line", 325, 14, -8, 37.4), seen("wall", 338, 52, 2, 37.6), seen("bridge", 10, 4, -3, 36.6),
              seen("steps", 40, 8, 1, 37), seen("pines", 74, -4, 1, 36.4), seen("columns", 121, 14, 1, 36.2), seen("bars", 141, 62, 0, 38.0),
              seen("sunset", 168, -10, 0, 36.6), seen("west", 160, -62, -1, 37.4), seen("dial", 322, -56, -16, 40.4), seen("spout", 90.4, -78, -8, 38.7), seen("shell", 191.5, 62, -6, 34.6), seen("runner", 98, 118, 1, 34.6), seen("lip", 206, -6, 3, 36.8), seen("dusk", 246, -14, 2, 35.6), seen("finish", 284, -12, 1, 36.6),
-             seen("sea", 330, -96, -22, 39.4), seen("ribbon", 294, 18, 1, 38.4, act=["show_finish"], wait=1.2), seen("looking", 303, 214, 1, 35.0), seen("moon", 296, -58, 4, 36, done=True), seen("rest", 292, -4, 1, 37.4, done=True), seen("gate", 300, 50, 2, 37.8, done=True)]
+             seen("sea", 330, -96, -22, 39.4), seen("ribbon", 294, 18, 1, 38.4, act=["show_finish"], wait=1.2), seen("looking", 303, 214, 1, 35.0), seen("moon", 296, -58, 4, 36, done=True), seen("rest", 292, -4, 1, 37.4, done=True), seen("cape", 306, -14, -2, 38.4, done=True), seen("gate", 300, 50, 2, 37.8, done=True)]
     looks(83, *views)
     kinds = {name: {"script": f"res://game/props/finale/purgatorio/{name}.gd", "boxes": []} for name in ("p83_lap", "p83_growth", "p83_find")}
     level(83, 40, [], [], props, [], kinds=kinds)

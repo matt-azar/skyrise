@@ -13,7 +13,7 @@ const RUNNER := preload("res://game/props/finale/purgatorio/p83_runner.gdshader"
 const SHADE := preload("res://game/props/finale/purgatorio/p83_shade.gdshader")
 const REACH := 47.0 ## Degrees to each side of the player that have runners.
 const SHAPES: Array[String] = ["near", "mid", "far", "tiny"]
-const UP_TO: Array[float] = [4.8, 11.0, 25.0] ## Meters to which a runner is drawn with each of the finer shapes.
+const UP_TO: Array[float] = [4.0, 9.5, 24.0] ## Meters to which a runner is drawn with each of the finer shapes.
 const GATE_ON := 303.0 ## Degrees, as in tools/finale/land/p83.py.
 const STOPPING := 1.7 ## Seconds.
 const FRAMES := 16.0
@@ -229,7 +229,7 @@ func _process(_delta: float) -> void:
 			thick = 0.42
 		var light := glow * (1.0 if one.free > 0.0 else 0.45)
 		if one.free > 0.0:
-			light = maxf(light, smoothstep(32.6, 34.0, one.out) * smoothstep(0.62, 0.95, share) * 0.34)
+			light = maxf(light, smoothstep(32.6, 34.0, one.out) * smoothstep(0.62, 0.95, share) * 0.22)
 		var about := Color(frame, thick, light, one.seed)
 		var shape := 0
 		while shape < UP_TO.size() and off.length() > UP_TO[shape]:
