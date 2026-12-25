@@ -56,29 +56,13 @@ func _enter_tree() -> void:
 
 
 func _build() -> void:
-	var trim: String = about.trim
 	tray = Node3D.new()
 	add_child(tray)
 	lid = Node3D.new()
 	lid.position = Vector3(0, size.y * 0.5, -size.z / 2.0)
 	add_child(lid)
-	_half(tray, Vector3.ZERO, false)
-	_half(lid, Vector3(0, 0, size.z / 2.0), true)
-	var weld := Office80Weld.new()
-	var front := size.z / 2.0
-	if about.look != "box":
-		for side: float in [-1.0, 1.0]:
-			weld.box(Vector3(0.05, 0.045, 0.016), Vector3(side * size.x * 0.3, size.y * 0.5 - 0.02, front + 0.004), trim, Vector3.ZERO, 0.004)
-		weld.tube(Office80Weld.rounded(PackedVector3Array([Vector3(-0.08, size.y * 0.4, front), Vector3(-0.08, size.y * 0.4, front + 0.045), Vector3(0.08, size.y * 0.4, front + 0.045), Vector3(0.08, size.y * 0.4, front)]), 0.03), 0.011, "#1a1817 r0.6")
-		weld.box(Vector3(0.05, 0.002, 0.09), Vector3(0.1, size.y * 0.4 - 0.02, front + 0.05), "#ece6d2", Vector3(62, 14, 0))
-	_put(tray, weld)
-	if about.look in ["leather", "trunk"]:
-		var over := Office80Weld.new()
-		for side: float in [-1.0, 1.0]:
-			over.box(Vector3(0.035, 0.006, size.z + 0.004), Vector3(side * size.x * 0.3, size.y * 0.5, size.z / 2.0), trim)
-			for end: float in [0.0, 1.0]:
-				over.box(Vector3(0.07, 0.05, 0.07), Vector3(side * (size.x / 2.0 - 0.031), size.y * 0.5 - 0.022, end * size.z + (0.031 if end == 0.0 else -0.031)), trim, Vector3.ZERO, 0.012)
-		_put(lid, over)
+	_put(tray, "tray")
+	_put(lid, "lid")
 	_latch = Interactable.new()
 	_latch.prompt = "Open the " + title.to_lower()
 	_latch.position = Vector3(0, size.y + 0.03, 0.02)
@@ -87,31 +71,9 @@ func _build() -> void:
 	add_child(_latch)
 
 
-## A bottom or top half: four sides, an outer face and a lining.
-func _half(parent: Node3D, middle: Vector3, over: bool) -> void:
-	var weld := Office80Weld.new()
-	var color: String = about.color
-	var lining: String = about.lining
-	var tall := size.y * 0.5
-	var flip := -1.0 if over else 1.0
-	var outer := tall if over else 0.0
-	var wall := 0.014
-	var bend: float = 0.03 if about.look == "hard" else 0.012
-	weld.box(Vector3(size.x, wall, size.z), middle + Vector3(0, outer + flip * wall / 2.0, 0), color, Vector3.ZERO, 0.006)
-	for side: float in [-1.0, 1.0]:
-		weld.box(Vector3(wall + bend * 0.4, tall - 0.002, size.z), middle + Vector3(side * (size.x - wall - bend * 0.4) / 2.0, tall / 2.0, 0), color, Vector3.ZERO, bend * 0.25)
-		weld.box(Vector3(size.x - 0.01, tall - 0.002, wall), middle + Vector3(0, tall / 2.0, side * (size.z - wall) / 2.0), color, Vector3.ZERO, 0.004)
-	weld.box(Vector3(size.x - 0.04, 0.004, size.z - 0.03), middle + Vector3(0, outer + flip * (wall + 0.002), 0), lining)
-	if about.look == "hard": # Ridges pressed into the shell.
-		for i: int in 5:
-			weld.box(Vector3(size.x * 0.86, 0.008, 0.014), middle + Vector3(0, outer - flip * 0.001, (i - 2) * size.z * 0.17), color, Vector3.ZERO, 0.003)
-	elif about.look == "box" and over:
-		weld.box(Vector3(size.x + 0.004, 0.004, 0.05), middle + Vector3(0, outer, 0), "#b58f5a r0.4")
-	_put(parent, weld)
-
-
-func _put(parent: Node3D, weld: Office80Weld) -> void:
-	var node := Blocks.add_mesh(parent, "Shell", weld.done(), Vector3.ZERO)
+## Both halves come from tools/airport/models/cases.py, which reads the same entry.
+func _put(parent: Node3D, half: String) -> void:
+	var node := Blocks.add_mesh(parent, "Shell", AirportKit.mesh("cases/cases", "%s_%s" % [which(), half]), Vector3.ZERO)
 	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 
 
