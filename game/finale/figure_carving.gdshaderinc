@@ -2,6 +2,8 @@
 // open. A level with a shader of its own for its people can use it too: include it, call figure_open() in vertex() and
 // figure_carving() in fragment(), and give the material its two pictures with FinaleFigures.carve(material).
 // Everything is fixed to the figure itself, so nothing swims when it moves.
+// Give that shader no uniform with the name of a local variable in here, such as `stain`: Godot mixes them up, and the
+// figure shows as a flat shape of one color.
 
 uniform sampler2D figure_tool : hint_default_black, repeat_enable, filter_linear_mipmap;
 uniform sampler2D figure_worn : hint_default_black, repeat_enable, filter_linear_mipmap;
