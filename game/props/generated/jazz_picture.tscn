@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a2189916e35d574ea5d267c206615be8 as b3203cd8bb73d0be11d842c24f1ee794
+
+[ext_resource type="Script" path="res://game/props/jazz_club/gallery/picture.gd" id="ext_1"]
+
+[node name="JazzPicture" type="StaticBody3D" unique_id=254629455]
+script = ExtResource("ext_1")

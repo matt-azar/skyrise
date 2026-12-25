@@ -1,0 +1,13 @@
+{
+  "effects": ["tape", "phone"],
+  "lines": {
+    "vane": {"voice": "am_michael", "effect": "tape", "speed": 0.95, "text": "The Lull, take nine. Quiet, please. Smoke, please keep your feet still. We are starting without Teddy."},
+    "smoke": {"voice": "am_fenrir", "effect": "tape", "speed": 0.92, "text": "A note for Monday. Buy a box of number three reeds. Take the tenor to the repair shop at ten."},
+    "sal": {"voice": "am_adam", "effect": "tape", "text": "Come to the Lull for cold drinks and a good band. We open at eight. Let me try that again."},
+    "tibbs": {"voice": "af_sarah", "effect": "tape", "speed": 0.95, "text": "Cornelius, your supper is in the warming oven. The kitchen closes at eleven."},
+    "op_ready": {"voice": "bf_emma", "effect": "phone", "text": "Program operator. I have the Lull on line forty-four. Go ahead, please."},
+    "op_quiet": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "The line is open, but I don't hear any music yet."},
+    "op_music": {"voice": "bf_emma", "effect": "phone", "text": "The music is coming through clearly. Thank you."},
+    "op_off": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "The line is closed. Good night."}
+  }
+}

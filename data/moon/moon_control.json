@@ -1,0 +1,141 @@
+{
+  "received": [
+    "HOUSTON TO STILLWATER   20 JUL 1969  0815",
+    "",
+    "THE LANDING IS SCHEDULED FOR THIS",
+    "AFTERNOON, 1,200 MILES WEST OF YOU.",
+    "",
+    "KEEP THE LIGHTS LOW.",
+    "STAY OFF THE AIR UNTIL FURTHER ORDERS.",
+    "",
+    "ACKNOWLEDGE.",
+    "",
+    "> ACKNOWLEDGED. L. BRANDYWINE",
+    "",
+    "HOUSTON TO STILLWATER   20 JUL 1969  1519",
+    "",
+    "THE VISITORS LANDED AT 1517.",
+    "",
+    "> RECEIVED. P. SORRELL",
+    ""
+  ],
+  "messages": {
+    "stay_off": [
+      "HOUSTON TO STILLWATER   20 JUL 1969  2214",
+      "",
+      "WE RECEIVED A SIGNAL FROM YOUR",
+      "TRANSMITTER.",
+      "",
+      "STAY OFF THE AIR UNTIL FURTHER ORDERS.",
+      ""
+    ]
+  },
+  "lost": [
+    "NOT UNDERSTOOD.",
+    "TYPE HELP FOR A LIST OF SUBJECTS."
+  ],
+  "answers": [
+    {
+      "to": [
+        "HELP"
+      ],
+      "say": [
+        "SUBJECTS:  CREW.  VISITORS.  DISH.",
+        "EARTH.  SUN.  TIME.  ORDERS."
+      ]
+    },
+    {
+      "to": [
+        "HELLO",
+        "GOOD EVENING"
+      ],
+      "say": [
+        "HOUSTON HERE.  GO AHEAD."
+      ]
+    },
+    {
+      "to": [
+        "CREW",
+        "WHO",
+        "WHERE"
+      ],
+      "say": [
+        "CREW OF SIX:",
+        "BRANDYWINE  CALLOWAY  POKORNY",
+        "SORRELL  ACHTERBERG  LAMB"
+      ]
+    },
+    {
+      "to": [
+        "VISITOR",
+        "LAND"
+      ],
+      "say": [
+        "TWO MEN, 1,200 MILES WEST OF YOU.",
+        "THEY LANDED AT 1517 HOUSTON TIME."
+      ]
+    },
+    {
+      "to": [
+        "DISH",
+        "TELEVISION",
+        "PICTURE"
+      ],
+      "say": [
+        "POINT THE DISH AT 174 DEGREES, 10 UP."
+      ]
+    },
+    {
+      "to": [
+        "EARTH"
+      ],
+      "say": [
+        "THE EARTH IS 244,000 MILES FROM YOU.",
+        "IT IS AT 174 DEGREES, 10 UP."
+      ]
+    },
+    {
+      "to": [
+        "SUN"
+      ],
+      "say": [
+        "THE SUN IS 11 DEGREES ABOVE",
+        "YOUR WESTERN HORIZON."
+      ]
+    },
+    {
+      "to": [
+        "TIME",
+        "DELAY"
+      ],
+      "say": [
+        "A SIGNAL TAKES 1.3 SECONDS",
+        "TO TRAVEL EACH WAY."
+      ]
+    },
+    {
+      "to": [
+        "ORDER",
+        "LIGHT"
+      ],
+      "say": [
+        "KEEP THE LIGHTS LOW.",
+        "STAY OFF THE AIR UNTIL FURTHER ORDERS."
+      ]
+    }
+  ],
+  "log": [
+    [
+      "8:15 AM",
+      "Orders received from Houston. Lights are to stay low and we are to stay off the air."
+    ],
+    [
+      "3:17 PM",
+      "The visitors landed. I recorded it from the receiver."
+    ],
+    [
+      "9:30 PM",
+      "The crew left for Supper Hill to watch the Earth rise."
+    ]
+  ]
+}

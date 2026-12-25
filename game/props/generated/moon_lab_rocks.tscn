@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 42b20541aee049f1791183d5f94677bd as be37d9dc3c71fc220263bf043577dac6
+
+[ext_resource type="Script" path="res://game/props/moon/lab_rocks.gd" id="ext_1"]
+
+[node name="MoonLabRocks" type="StaticBody3D" unique_id=316763454]
+script = ExtResource("ext_1")

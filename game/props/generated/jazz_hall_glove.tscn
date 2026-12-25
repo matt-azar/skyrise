@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f14125e729adcdd541f882df7af7e99d as 2616b9b6ab215bd07c6742ff7ebcb5c9
+
+[ext_resource type="Script" path="res://game/props/jazz_club/hall/glove.gd" id="ext_1"]
+
+[node name="JazzHallGlove" type="StaticBody3D" unique_id=684285297]
+script = ExtResource("ext_1")

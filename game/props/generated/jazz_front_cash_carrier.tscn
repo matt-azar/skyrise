@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0dc94b2944fabdb171f5e21a5ddc7cb7 as 9e6b4c12cecd41629b53ba809afeb376
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/cash_carrier.gd" id="ext_1"]
+
+[node name="JazzFrontCashCarrier" type="StaticBody3D" unique_id=228365571]
+script = ExtResource("ext_1")

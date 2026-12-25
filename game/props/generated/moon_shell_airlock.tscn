@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8bc06cb850fb5e8e996ab12ac6262ef8 as 8f36f12ccb8f13f113ea3028f362dae7
+
+[ext_resource type="Script" path="res://game/props/moon/airlock.gd" id="ext_1"]
+
+[node name="MoonShellAirlock" type="StaticBody3D" unique_id=782545002]
+script = ExtResource("ext_1")

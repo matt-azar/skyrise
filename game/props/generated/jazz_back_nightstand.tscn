@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from f7c011b83d24d763f7fe7fa1baf6fea0 as 799a4c748cceec1bdec7a98b7c005fe1
+
+[ext_resource type="PackedScene" path="res://art/models/ClassicNightstand_01/ClassicNightstand_01.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.56, 0.7, 0.42)
+
+[node name="JazzBackNightstand" type="StaticBody3D" unique_id=919366264]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("box_1")
+
+[node name="ClassicNightstand011" parent="." unique_id=655190346 instance=ExtResource("ext_1")]
