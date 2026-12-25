@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 83dd90cf4fd7d4b64fecf51780e1e922 as e8c27b02298260e07e8d4ebed1593e8f
+
+[ext_resource type="Script" path="res://game/props/jazz_club/camera/tank.gd" id="ext_1"]
+
+[node name="JazzCameraTank" type="StaticBody3D" unique_id=1654784266]
+script = ExtResource("ext_1")

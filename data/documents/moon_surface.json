@@ -1,0 +1,10 @@
+{
+  "script": {"name": "the script", "style": "typed", "size": [0.21, 0.28], "pages": [
+    [{"title": "\"EARTH\"", "points": 70, "center": true}, {"text": "Scene 1", "center": true}, {"line": true}, {"text": "INTERIOR. LIVING ROOM. EVENING."}, {"text": "The room is empty. It is raining outside. The floor lamp and the television are on."}, {"text": "The telephone rings four times and stops."}, {"text": "The rain continues."}, {"text": "CUT."}]]},
+  "shots": {"name": "the shot list", "style": "typed", "size": [0.21, 0.28], "pages": [
+    [{"title": "SHOT LIST", "points": 56}, {"text": "Scene 1"}, {"line": true}, {"text": "1. The whole room from the front. Hold for 60 seconds."}, {"text": "2. The window. Hold for 30 seconds."}, {"text": "3. The telephone. Hold for 20 seconds."}, {"text": "4. The television. Hold for 20 seconds."}, {"gap": 16}, {"small": "Start the rain tape before the clapper."}]]},
+  "well": {"name": "the temperature record", "style": "typed", "size": [0.16, 0.2], "paper": "eef2f4", "pages": [
+    [{"title": "GROUND TEMPERATURE", "points": 50}, {"small": "The probe is six inches below the frost. Read it every Sunday."}, {"line": true}, {"text": "June 22     -291 F"}, {"text": "June 29     -291 F"}, {"text": "July 6      -290 F"}, {"text": "July 13     -291 F"}]]},
+  "canyon": {"name": "the sign", "style": "plain", "size": [0.62, 0.42], "glow": 0.4, "paper": "5a3a22", "ink": "f0e4c0", "accent": "f0e4c0", "pages": [
+    [{"title": "QUARREL CANYON", "points": 78, "center": true}, {"line": true}, {"text": "Depth: 20 feet. Length: 9 miles.", "center": true}, {"text": "Stay behind the rail.", "center": true}, {"text": "The rope on the left leads to the bottom.", "center": true}]]}
+}

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 581560a5921f3ec17a38275f41821d96 as f3c3d6bdb60a1291f827ca11cca079ba
+
+[ext_resource type="Script" path="res://game/props/jazz_club/bar/clock.gd" id="ext_1"]
+
+[node name="JazzBarClock" type="StaticBody3D" unique_id=1089358484]
+script = ExtResource("ext_1")

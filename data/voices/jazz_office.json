@@ -1,0 +1,54 @@
+{
+ "lines": {
+  "operator": {
+   "voice": "bf_emma",
+   "text": "Number, please.",
+   "effect": "phone"
+  },
+  "operator_wrong": {
+   "voice": "bf_emma",
+   "text": "That line does not answer. You can dial one for the time, or two for the building office.",
+   "effect": "phone"
+  },
+  "time_1": {
+   "voice": "bf_emma",
+   "text": "At the tone, the time will be one forty-seven.",
+   "effect": "phone"
+  },
+  "landlord_1": {
+   "voice": "bm_lewis",
+   "text": "Building office, Gadge speaking. The inspector will look at your alley on Thursday at ten.",
+   "effect": "phone"
+  },
+  "landlord_2": {
+   "voice": "bm_lewis",
+   "text": "This is Gadge. We received your rent for June. The receipt is in the mail.",
+   "effect": "phone"
+  },
+  "landlord_3": {
+   "voice": "bm_lewis",
+   "text": "This is Gadge. The water will be off on Monday morning, from eight until noon.",
+   "effect": "phone"
+  },
+  "memo_1": {
+   "voice": "bm_george",
+   "text": "Memo. The bar is short of highball glasses. Order four dozen.",
+   "effect": "tape"
+  },
+  "memo_2": {
+   "voice": "bm_george",
+   "text": "Memo. Mr. Vane says the A above middle C sticks on the stage piano. Call the tuner before Friday.",
+   "effect": "tape"
+  },
+  "memo_3": {
+   "voice": "bm_george",
+   "text": "Memo. We replaced sixty bulbs in the alley this month. Ask for a better price.",
+   "effect": "tape"
+  },
+  "memo_4": {
+   "voice": "bm_george",
+   "text": "Memo. Dolly is off on Monday. Ask Birdie to take the hat check.",
+   "effect": "tape"
+  }
+ }
+}

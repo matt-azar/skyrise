@@ -1,0 +1,21 @@
+[gd_scene format=3]
+; built from 9925ddfee7e67a33809d666bd61b97ec as e77ab4707856c1ba03cb816030b59dfa
+
+[ext_resource type="Script" path="res://game/props/jazz_club/back/cases.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 0.18, 0.28)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.8, 0.32, 0.32)
+
+[node name="JazzBackCases" type="StaticBody3D" unique_id=913248435]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.09, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.16, 0)
+shape = SubResource("box_2")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4776fedb911bd1c59c34ee773b2aac5e as f219ebc59b6b576968b2f3306eb381bb
+
+[ext_resource type="Script" path="res://game/props/raised_letters.gd" id="ext_1"]
+
+[node name="JazzLetters" type="StaticBody3D" unique_id=1394810198]
+script = ExtResource("ext_1")

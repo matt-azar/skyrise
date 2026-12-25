@@ -25,11 +25,13 @@ OTHER_NAMES = {
     "office": ["kitchen", "computers", "office_machines"],
     "mall": ["food_court", "food"],
     "moby_dick": ["moby"],
+    "moon_base": ["moon"],
     "restaurant": ["rest"],
     "theater": ["kinema", "trick", "feature"],
     "tv_studio": ["tv"],
     "julius_caesar": ["rome"],
     "grand_library": ["lib"],
+    "jazz_club": ["jazz"],
     "yellow": ["liminal"], # The balloon on all six liminal floors.
 }
 # These run after any change, because every floor can break them.

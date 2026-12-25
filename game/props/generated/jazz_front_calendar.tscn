@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 772e85fa634fe8d1312e2c9265842470 as 64b82599588ac06ded6b38713c06cb71
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/calendar.gd" id="ext_1"]
+
+[node name="JazzFrontCalendar" type="StaticBody3D" unique_id=273872054]
+script = ExtResource("ext_1")

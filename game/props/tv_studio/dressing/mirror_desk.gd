@@ -28,7 +28,7 @@ var _at := Vector2.ZERO
 
 func _ready() -> void:
 	remember()
-	mirror = TvMirror.make(glass, arch)
+	mirror = _make_mirror()
 	mirror.position = middle
 	add_child(mirror)
 	_place_bulbs()
@@ -58,6 +58,11 @@ func _ready() -> void:
 	_tip_paint.roughness = 0.4
 	_tip.hide()
 	_show()
+
+
+## Another floor's desk can have another glass.
+func _make_mirror() -> TvMirror:
+	return TvMirror.make(glass, arch)
 
 
 func capture() -> Variant:

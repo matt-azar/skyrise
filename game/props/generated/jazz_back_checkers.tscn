@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0e009c20e63a25989c7a023a99bf900c as 439ec7a6b73ef35698e4c8430c707e9d
+
+[ext_resource type="Script" path="res://game/props/basement/vault/checkers.gd" id="ext_1"]
+
+[node name="JazzBackCheckers" type="StaticBody3D" unique_id=1463800076]
+script = ExtResource("ext_1")

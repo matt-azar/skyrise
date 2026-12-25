@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6cdc056e6b12694e550ddffc590e02d6 as 3f77db962700a3deb2202c572f2087ed
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/radio.gd" id="ext_1"]
+
+[node name="JazzFrontRadio" type="StaticBody3D" unique_id=1006047435]
+script = ExtResource("ext_1")

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://floors/jazz_club/generated.tscn" id="1"]
+[ext_resource type="Script" path="res://game/props/jazz_club/lull.gd" id="2"]
+
+[node name="JazzClub" type="Node3D"]
+
+[node name="Generated" parent="." instance=ExtResource("1")]
+
+[node name="Lull" type="Node" parent="."]
+script = ExtResource("2")
