@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4793d55e52cf09c56ca23c37b3af6ecf as dc74fcff30c8e6c7a2d6d5b9c9e9458d
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p81_pool.gd" id="ext_1"]
+
+[node name="P81Pool" type="StaticBody3D" unique_id=1883354311]
+script = ExtResource("ext_1")

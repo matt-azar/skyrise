@@ -147,7 +147,8 @@ def gate_rock(p, d, at, yaw, y=0.0, wide=2.8, tall=4.8, deep=3.4, seed=0):
 
 @dataclass
 class Key:
-    """A light worked out ahead. `at` is where it is, or with sun=True the way to it. `reach` is where it ends."""
+    """A light worked out ahead. `at` is where it is, or with sun=True the way to it. `reach` is where it ends.
+    `at` may be a function that gives a way for each of the points (n, 3), for a sun that moves as the player does."""
     at: tuple
     reach: float = 30.0
     size: float = 0.12 # Softness of its shadows: its width for each meter away.
@@ -167,10 +168,47 @@ def _march(place, start, way, far, size):
     return seen * seen * (3 - 2 * seen)
 
 
-def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chunk=14.0, paint=None, stands=None):
+def split_long(v, f, longest):
+    """Halves edges that are too long, so that large flat places also have points to keep their light in."""
+    for _ in range(8):
+        edges = np.sort(f[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1)
+        all_, back = np.unique(edges, axis=0, return_inverse=True)
+        long = np.linalg.norm(v[all_[:, 0]] - v[all_[:, 1]], axis=1) > longest
+        if not long.any():
+            break
+        new = np.full(len(all_), -1)
+        new[long] = len(v) + np.arange(long.sum())
+        v = np.concatenate([v, (v[all_[long, 0]] + v[all_[long, 1]]) / 2]).astype(np.float32)
+        middle, count = new[back.reshape(-1, 3)], (new[back.reshape(-1, 3)] >= 0).sum(1)
+        made = [f[count == 0]]
+        for turn in range(3):
+            a, b, c = (np.roll(f, -turn, 1)[:, i] for i in range(3))
+            ab, bc, ca = (np.roll(middle, -turn, 1)[:, i] for i in range(3))
+            one = (count == 1) & (ab >= 0)
+            made += [np.column_stack([a, ab, c])[one], np.column_stack([ab, b, c])[one]]
+            two = (count == 2) & (ca < 0)
+            made += [np.column_stack([ab, b, bc])[two], np.column_stack([a, ab, bc])[two], np.column_stack([a, bc, c])[two]]
+            if turn == 0:
+                three = count == 3
+                made += [np.column_stack(t)[three] for t in ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca))]
+        f = np.concatenate(made).astype(np.int32)
+    return v, f
+
+
+def without_crumbs(f, least):
+    """Leaves out pieces of fewer triangles than this, which hang in the air."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    n = f.max() + 1
+    _, which = connected_components(coo_matrix((np.ones(len(f) * 2), (f[:, [0, 1]].ravel(), f[:, [1, 2]].ravel())), (n, n)), directed=False)
+    return f[np.bincount(which[f[:, 0]], minlength=n)[which[f[:, 0]]] >= least]
+
+
+def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chunk=14.0, paint=None, stands=None, longest=None, crumbs=0):
     """Makes the model. `solid` is the number of triangles the player stands on, a third of `faces` if left out.
     `paint(p, normal)` can give the points' alpha from 0 to 1, for a second material: moss, snow, gilding.
-    `stands(p)` is how far the things are that stand there, such as figures: they are not carved, but give shade."""
+    `stands(p)` is how far the things are that stand there, such as figures: they are not carved, but give shade.
+    `longest` is how long an edge may be in meters, which large flat places need, and `crumbs` how small a loose piece is left out."""
     import fast_simplification
     from skimage.measure import marching_cubes
     low, high = np.array(bounds[0], float), np.array(bounds[1], float)
@@ -190,6 +228,8 @@ def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chun
     if (place(middle[some] + normal[some] * cell * 0.4) < place(middle[some] - normal[some] * cell * 0.4)).mean() > 0.5:
         tris = tris[:, ::-1]
     points, tris = points.astype(np.float32), tris.astype(np.int32)
+    if crumbs:
+        tris = without_crumbs(tris, crumbs)
 
     def thin(target):
         if len(tris) <= target:
@@ -197,6 +237,8 @@ def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chun
         return fast_simplification.simplify(points, tris, target_reduction=1 - target / len(tris), agg=4)
 
     v, f = thin(faces)
+    if longest:
+        v, f = split_long(v, f, longest)
     bare = place
     if stands is not None:
         place = lambda p: np.minimum(bare(p), stands(p))
@@ -210,8 +252,8 @@ def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chun
     color[:, 0] = np.clip(open_, 0.02, 1)
     color[:, 1:3] = 0
     for i, key in enumerate(keys[:2]):
-        at = np.array(key.at, float)
-        way = np.broadcast_to(at / np.linalg.norm(at), v.shape) if key.sun else at - v
+        at = key.at(v) if callable(key.at) else np.array(key.at, float)
+        way = np.broadcast_to(at / np.linalg.norm(at, axis=-1, keepdims=True), v.shape) if key.sun else at - v
         far = np.full(len(v), key.reach) if key.sun else np.linalg.norm(way, axis=1)
         way = way if key.sun else way / np.maximum(far, 1e-6)[:, None]
         toward = (n * way).sum(1) > -0.25

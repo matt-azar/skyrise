@@ -11,6 +11,7 @@ space of the whole figure, which is easy to imagine and needs no angles:
   {"bend": (forward, turn, side)}                     the back, in degrees over its whole length
   {"head": (forward, turn, side)}                     the head and neck, on top of that
   {"curl_l": 0 to 1}                                  the fingers, open to fist (0.25 if left out)
+  {"mouth": 0 to 1, "lids": 0 to 1}                   how far the mouth is open and the eyes are shut
   {"tilt": (forward, turn, side)}                     the whole figure, such as (-90, 0, 0) on its back
 """
 import json
@@ -208,6 +209,10 @@ class Body:
         neck = np.array(how.get("head", (0, 0, 0)), float)
         for bone, share in (("neck01", 0.2), ("neck02", 0.2), ("neck03", 0.2), ("head", 0.4)):
             extra[bone] = turn(*neck * share)
+        if "lids" in how: # 1 is shut.
+            for mark in (".L", ".R"):
+                extra["orbicularis03" + mark] = turn(how["lids"] * 26)
+                extra["orbicularis04" + mark] = turn(how["lids"] * -7)
         if "mouth" in how:
             extra["jaw"] = turn(how["mouth"] * 26)
         turns, places = {}, {}
