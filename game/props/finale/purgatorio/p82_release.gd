@@ -6,7 +6,6 @@ extends FinaleAct
 ## by the west. Each clears a part of the smoke. Between them the visions of cantos 15 and 17 come and burst.
 
 const MOSAIC := preload("res://game/props/finale/purgatorio/p82_mosaic.gdshader")
-const MARK := "res://game/props/finale/purgatorio/purgatorio_mark.gd"
 const SPEED := 3.3 ## Meters of rope a second, once it runs.
 const GIVES_AFTER := 0.75 # Seconds of pulling before a rope stirs.
 const STAND := 4.35 # From the middle of the knot to who pulls.
@@ -14,6 +13,7 @@ const CLEARS := 3.4
 const FIRST_FREE := 7.0 # Seconds until the last smoke is over the edge.
 const FLASH := 1.9
 const HINT := "Hold [E] or walk backward  Pull"
+const SLEEVE := Vector3(-0.014, 0.011, 0.125) ## Where it begins on the arm.
 const RINGS: Array[Vector3] = [Vector3(0.24, 0.62, 6.6), Vector3(1.24, 3.5, 8.25), Vector3(2.27, 3.9, 8.1), Vector3(3.27, 0.62, 6.6), Vector3(4.27, 0.62, 6.4), Vector3(4.86, 0.62, 6.3), Vector3(5.76, 0.62, 6.6)] ## How far round, from the south by the west, how high and how far out.
 
 var rope := 0 ## The one that is next, 7 when all are out.
@@ -59,12 +59,17 @@ func restore(state: Dictionary) -> void:
 
 
 ## Goes to a moment of the act, for pictures and tests: 2.5 is the third rope, half drawn.
-func show_stage(moment: float, vision := -1) -> void:
+func show_stage(moment: float, vision := -1, holding := false) -> void:
 	rope = floori(moment)
 	meters = (moment - rope) * (_knot.full() + P82Knot.DROP)
 	_set_scene()
 	if vision >= 0:
 		_people.appear(vision)
+	_hands.hide()
+	if holding: # As it looks in the hand. The player of a picture has no hand free.
+		_hands.show()
+		_move_hands(true)
+		_place_end()
 
 
 func _build() -> void:
@@ -164,6 +169,7 @@ func _hand_at() -> Vector3:
 
 func _physics_process(delta: float) -> void:
 	_time += delta
+	_knot.visible = rope > 0 or player_at().z < 10.0 # Until then the smoke hides it.
 	if player_at().y < -9.0 or player_at().y > 60.0:
 		player().place(to_global(Vector3(P82Knot.MIDDLE.x, 0.3, P82Knot.MIDDLE.z) + P82Knot.way(mini(rope, 6)) * 5.4))
 	if is_holding:
@@ -225,7 +231,7 @@ func _stand_there(delta: float, backs: bool) -> void:
 		_turning -= delta
 		var toward := global_basis * -P82Knot.way(rope)
 		who.yaw = lerp_angle(who.yaw, atan2(-toward.x, -toward.z), minf(1.0, delta * 7.0))
-		who.pitch = lerpf(who.pitch, 0.10, minf(1.0, delta * 5.0))
+		who.pitch = lerpf(who.pitch, -0.04, minf(1.0, delta * 5.0))
 
 
 func _come_free() -> void:
@@ -284,17 +290,21 @@ func _all_gone() -> void:
 	tween.tween_property(_bed, "volume_db", -50.0, 4.0)
 	tween.tween_property(_prayer, "volume_db", -24.0, 6.0)
 	tween.tween_property(_day, "volume_db", -13.0, 5.0)
-	tween.tween_property(_knot.material, "shader_parameter/golden", 0.55, 4.0).from(0.0).set_delay(2.0)
+	tween.tween_method(_gild, 0.0, 0.55, 4.0).set_delay(2.0)
 	tween.tween_callback(func() -> void:
 		finish()
-		if ResourceLoader.exists(MARK):
-			load(MARK).call(&"release", player(), Finale.marks())).set_delay(4.2)
+		PurgatorioMark.release(player(), Finale.marks())).set_delay(4.2)
 	tween.tween_callback(func() -> void: P82View.of(self).fly()).set_delay(5.0)
 	tween.chain().tween_callback(func() -> void:
 		_smoke.vanish()
 		_prayer.stop()
 		P82Finds.of(self).wake()
-		create_tween().tween_property(_knot.material, "shader_parameter/golden", 0.16, 9.0))
+		create_tween().tween_method(_gild, 0.55, 0.16, 9.0))
+
+
+## The clean rope shines when the light comes.
+func _gild(amount: float) -> void:
+	_knot.material.set_shader_parameter(&"golden", amount)
 
 
 func _show_done() -> void:
@@ -367,7 +377,7 @@ func _make_hands() -> void:
 	_hands = pivot(Vector3.ZERO)
 	for side: float in [-1.0, 1.0]:
 		var skin := FinaleFigures.stone(Color("#c99a7c"), 0.6, 0.0, 0.0, Color(0.05, 0.012, 0.006))
-		skin.set_shader_parameter(&"seen", Vector2(0.5, 0.5))
+		skin.set_shader_parameter(&"seen", Vector2(0.7, 0.5))
 		var hand := FinaleFigures.one("b12_hand", skin)
 		hand.name = "Left" if side < 0.0 else "Right"
 		hand.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -377,6 +387,19 @@ func _make_hands() -> void:
 		palm = (palm - fingers * palm.dot(fingers)).normalized()
 		var held := Basis(palm.cross(-fingers), palm, -fingers)
 		hand.basis = held if side < 0.0 else Basis.from_scale(Vector3(-1, 1, 1)) * held
+		# Sleeves of a red gown.
+		var outline := PackedVector2Array([Vector2(0.030, 0.012), Vector2(0.044, 0.0)])
+		for k: int in 15: # Folds, wider toward the elbow.
+			outline.append(Vector2(0.043 + 0.0021 * k + (0.0045 if k % 2 == 1 else 0.0) + 0.002 * sin(k * 2.3), 0.012 + 0.0032 * k * k + 0.004 * k))
+		var sleeve := MeshInstance3D.new()
+		sleeve.mesh = Shapes.lathe(outline, null, 20)
+		sleeve.material_override = FinaleFigures.stone(Color("#8a2c20"), 0.95, 0.0, 0.0)
+		(sleeve.material_override as ShaderMaterial).set_shader_parameter(&"seen", Vector2(0.6, 0.5))
+		sleeve.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		sleeve.rotation.x = PI / 2.0
+		sleeve.position = SLEEVE
+		hand.add_child(sleeve)
+		hand.scale *= 1.18
 		_hands.add_child(hand)
 	_hands.hide()
 
@@ -392,4 +415,5 @@ func _move_hands(pulling: bool) -> void:
 		var beat := sin(_time * 2.7 + PI * i) if pulling and _speed > 0.0 else -0.35 + 0.7 * i
 		var reach := clampf(beat * 1.5, -1.0, 1.0)
 		var lifted := 0.05 * maxf(cos(_time * 2.7 + PI * i), 0.0) if _speed > 0.0 else 0.0
-		hand.position = Vector3(side * 0.098, 0.052 + lifted, 0.30 + 0.16 * reach)
+		var held := _knot.along(rope, meters - 0.26 - 0.14 * reach) if meters > 0.5 else _hand_at() + out * (0.26 + 0.14 * reach)
+		hand.position = _hands.transform.affine_inverse() * held + Vector3(side * 0.105, 0.105 + lifted, 0.0)

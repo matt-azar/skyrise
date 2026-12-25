@@ -2,9 +2,10 @@
 // player's lamp and by the day outside. P82Smoke sets the values, the same in every material that shows it.
 // Whatever stands in the smoke lays this over itself, and a box round it all paints what lies behind.
 
+uniform vec3 smoke_base = vec3(0.0); // Where the level stands. All other places are counted from it.
 uniform sampler3D smoke_noise : repeat_enable, filter_linear;
 uniform float smoke_thick = 1.0;
-uniform int smoke_steps = 9;
+uniform int smoke_steps = 18;
 uniform vec3 smoke_low = vec3(-34.0, -46.0, -56.0);
 uniform vec3 smoke_high = vec3(22.0, 15.0, 17.0);
 uniform vec3 smoke_knot = vec3(-2.5, 3.5, -16.0);
@@ -15,6 +16,7 @@ uniform vec3 smoke_lamp = vec3(0.0); // Color of the light in the player's hand.
 uniform vec3 smoke_day = vec3(1.0, 0.93, 0.82);
 uniform vec3 smoke_sun = vec3(0.74, 0.60, 0.40);
 uniform float smoke_seed = 0.0;
+uniform vec4 smoke_air = vec4(0.7, 0.8, 0.86, 0.0011); // The haze of the level: its color, and how thick it is.
 
 // Where the smoke is, without its folds: from 0 to 1.
 float smoke_body(vec3 p) {
@@ -59,6 +61,8 @@ vec3 smoke_flow(vec3 p) {
 
 // Color in rgb, already as strong as it is thick, and in a how much of what is behind still shows.
 vec4 smoke_between(vec3 eye, vec3 to, float grain) {
+	eye -= smoke_base;
+	to -= smoke_base;
 	vec3 way = to - eye;
 	float end = length(way);
 	way /= max(end, 0.0001);
@@ -68,19 +72,19 @@ vec4 smoke_between(vec3 eye, vec3 to, float grain) {
 	vec3 last = max(near_, far_);
 	float from = max(max(first.x, max(first.y, first.z)), 0.0);
 	float until = min(min(last.x, min(last.y, last.z)), end);
-	vec3 color = vec3(0.0);
-	float through = 1.0;
+	vec3 made_ = vec3(0.0);
+	float clearness = 1.0;
 	if (smoke_thick < 0.001 || until <= from) {
 		return vec4(0.0, 0.0, 0.0, 1.0);
 	}
-	float stride = 0.42;
+	float stride = 7.2 / float(smoke_steps);
 	float t = from;
-	for (int i = 0; i < smoke_steps; i++) {
+	for (int i = 0; i < smoke_steps + 16; i++) {
 		float next = min(t + stride, until);
-		if (i == smoke_steps - 1) {
+		if (i == smoke_steps + 15) {
 			next = until;
 		}
-		float at_ = mix(t, next, 0.25 + 0.5 * grain);
+		float at_ = mix(t, next, 0.48 + 0.04 * grain);
 		vec3 p = eye + way * min(at_, t + stride);
 		float body = smoke_body(p);
 		if (body > 0.001) {
@@ -88,43 +92,59 @@ vec4 smoke_between(vec3 eye, vec3 to, float grain) {
 			vec3 q = smoke_flow(p);
 			vec4 n = textureLod(smoke_noise, q, 0.0);
 			vec4 fine = textureLod(smoke_noise, q * 2.7 + n.g * 0.15, 0.0);
-			float fold = n.r * 0.68 + fine.r * 0.32;
+			float fold = n.r * 0.60 + fine.r * 0.40;
 			float solid_ = clamp(body * 1.25 * left, 0.0, 1.0);
-			float dense = smoothstep(0.72 - solid_ * 0.72, 1.12 - solid_ * 0.62, fold + 0.12 * solid_) * smoothstep(0.0, 0.12, solid_);
-			float amount = dense * smoke_thick * (0.18 + 1.1 * fold) * 0.95;
+			float dense = smoothstep(0.72 - solid_ * 0.44, 1.12 - solid_ * 0.38, fold + 0.10 * solid_) * smoothstep(0.0, 0.12, solid_);
+			float amount = dense * smoke_thick * (0.2 + 1.3 * fold) * 1.15;
+			amount *= mix(0.16, 1.0, smoothstep(2.6, 8.5, distance(p, smoke_knot))); // Thinner in the heat of the knot.
 			float gone = 1.0 - exp(-amount * (next - t));
 			// Relief: the side of a fold that turns to the light.
 			float before = textureLod(smoke_noise, q + smoke_sun * 0.085, 0.0).r;
 			float turned = clamp((n.r - before) * 2.6 + 0.42, 0.0, 1.0);
 			float outside = exp(-body * 5.5) + 0.75 * (1.0 - left);
-			vec3 lit = mix(vec3(0.007, 0.005, 0.009), vec3(0.060, 0.040, 0.046), fold * fold);
-			lit = mix(lit, vec3(0.036, 0.021, 0.052), n.g * 0.65);
+			vec3 lit = mix(vec3(0.0015, 0.001, 0.0025), vec3(0.075, 0.052, 0.054), smoothstep(0.42, 0.78, fold));
+			lit = mix(lit, vec3(0.020, 0.010, 0.034), n.g * 0.5);
 			lit += vec3(0.055, 0.034, 0.028) * turned * fold;
 			lit += smoke_day * outside * (0.03 + 0.62 * turned * turned) * (0.35 + 0.65 * fold);
 			vec3 off = p - smoke_knot;
-			float ember = exp(-length(off * vec3(1.0, 0.85, 1.0)) * 0.42) * smoke_ember;
-			lit += vec3(1.0, 0.23, 0.045) * ember * (0.10 + 1.5 * turned * fold + 1.6 * fine.b * n.b);
+			float ember = exp(-length(off * vec3(1.0, 0.85, 1.0)) * 0.55) * smoke_ember;
+			lit += vec3(1.0, 0.23, 0.045) * ember * (0.05 + 1.7 * turned * fold * fold + 1.9 * fine.b * n.b);
 			lit += vec3(0.42, 0.10, 0.04) * n.b * fine.g * 0.10 * smoke_ember; // A dull glow deep in the folds.
-			lit += smoke_lamp * exp(-t * 0.62) * (0.10 + 0.9 * turned * fold);
-			color += through * gone * lit;
-			through *= 1.0 - gone;
-			if (through < 0.015) {
-				through = 0.0;
+			lit += smoke_lamp * exp(-t * 0.45) * (0.015 + 0.75 * turned * turned * turned * fold);
+			made_ += clearness * gone * lit;
+			clearness *= 1.0 - gone;
+			if (clearness < 0.015) {
+				clearness = 0.0;
 				break;
 			}
+			stride *= 1.0 + 3.4 / float(smoke_steps);
+		} else {
+			next = min(t + max(stride, 1.1), until); // Through clear air in longer steps.
 		}
 		if (next >= until) {
 			break;
 		}
 		t = next;
-		stride *= 1.42;
 	}
-	return vec4(color, through);
+	return vec4(made_, clearness);
 }
 
 // How dark it is in there for what the sun would have lit.
 float smoke_shade(vec3 p) {
+	p -= smoke_base;
 	return 1.0 - 0.86 * smoothstep(0.1, 0.8, smoke_body(p)) * smoke_left(p) * min(smoke_thick, 1.0);
+}
+
+// The haze between the eye and a thing, less where smoke stands before it. For FOG.
+vec4 smoke_haze(float far, float clear_) {
+	return vec4(smoke_air.rgb, (1.0 - exp(-far * smoke_air.a)) * clear_);
+}
+
+// What the light in the player's hand puts on a thing.
+vec3 smoke_lit(vec3 at, vec3 normal, vec3 eye) {
+	vec3 to = eye + vec3(0.0, -0.25, 0.0) - at;
+	float far = length(to);
+	return smoke_lamp * max(dot(normal, to / max(far, 0.01)) * 0.9 + 0.1, 0.0) * 13.0 / (1.0 + far * far * 0.28);
 }
 
 float smoke_grain(vec2 at) {

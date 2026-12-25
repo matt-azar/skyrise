@@ -74,7 +74,8 @@ func _build(count: int) -> void:
 			var light := ShaderMaterial.new()
 			light.shader = LINE
 			light.set_shader_parameter(&"color", GOLD)
-			light.set_shader_parameter(&"strength", 1.0) # Set, so that it can be read back without a graphics card.
+			light.set_shader_parameter(&"strength", 1.0) # A tween finds only values that have been set.
+			light.set_shader_parameter(&"cut", 1.0)
 			node.material_override = light
 			_lines.append(node)
 		_hand.add_child(node)

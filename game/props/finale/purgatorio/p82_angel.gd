@@ -13,6 +13,7 @@ var _fanned := false
 
 func _ready() -> void:
 	_stone = P82People.marble()
+	_stone.set_shader_parameter(&"color", Color("#cdbd9f"))
 	var angel := FinaleFigures.one("p82_angel", _stone)
 	angel.scale = Vector3.ONE * SIZE
 	angel.position.y = 0.42
@@ -39,7 +40,7 @@ func _ready() -> void:
 func _shine(slowly: bool) -> void:
 	var glow := func(amount: float) -> void:
 		_light.light_energy = 1.6 * amount
-		_stone.set_shader_parameter(&"glow", Color(0.34, 0.25, 0.13) * amount)
+		_stone.set_shader_parameter(&"glow", Color(0.26, 0.18, 0.08) * amount)
 	if slowly:
 		create_tween().tween_method(glow, 0.0, 1.0, 5.0)
 	else:
