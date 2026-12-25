@@ -17,7 +17,7 @@ const TURNS := 5.0
 const FIRST := 8 ## Petals before the first whole turn. They run out behind the leaf with the elevator.
 const BEDS := 20 ## The banks are drawn in so many pieces, and those near the eye with finer flowers.
 const KINDS := 4 ## Of flowers.
-const FINE_WITHIN := 15.0
+const FINE_WITHIN := 12.0
 const RINGS: Array[float] = [2.3, 3.9, 6.0, 8.6, 11.7, 15.4, 19.6, 24.4, 29.8]
 const SERAPHS: Array[float] = [0.95, 1.1, 1.3, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0] ## How large they are in each ring.
 const APART := 0.7 ## Between two of them, in their sizes.
@@ -82,8 +82,8 @@ func _ready() -> void:
 	_part("river", _strip(), 5.0)
 	var petals := PlaneMesh.new()
 	petals.size = Vector2(2, 2)
-	petals.subdivide_width = 31
-	petals.subdivide_depth = 21
+	petals.subdivide_width = 23
+	petals.subdivide_depth = 15
 	_crowd("petal", petals)
 	var quad := QuadMesh.new()
 	_crowd("soul", quad)
@@ -379,7 +379,7 @@ func _flower(kind: int, fine: bool) -> Mesh:
 				func(t: float) -> Vector2: return Vector2(0.4 * t, 0.55 * sin(t * 2.2) - 0.06 * t),
 				func(t: float) -> float: return 0.055 * sin(PI * pow(t, 0.7)) + 0.004, 0.3, 0.0, Vector3(0, 0.05 + 0.05 * i, 0))
 	var top: Vector3 = bow.call(1.0)
-	var rings: Array = [[3, 3], [6, 5, 4], [8], [5]][kind]
+	var rings: Array = [[3, 3], [5, 4, 3], [8], [5]][kind]
 	for ring: int in rings.size():
 		if not fine and ring > 1:
 			break
@@ -403,7 +403,7 @@ func _flower(kind: int, fine: bool) -> Mesh:
 					line = func(t: float) -> Vector2: return Vector2(0.15 * sin(t * 2.3) + 0.09 * pow(t, 5.0), 0.34 * t)
 					half = func(t: float) -> float: return 0.115 * pow(sin(PI * clampf(t * 0.9 + 0.08, 0.0, 1.0)), 0.7)
 					hollow = 0.55
-			sheet.call(turn, 5 if fine else 2, 4 if fine and kind == 1 else (3 if fine else 1), line, half, hollow, 1.0, top)
+			sheet.call(turn, 4 if fine else 2, 3 if fine and kind == 1 else (2 if fine else 1), line, half, hollow, 1.0, top)
 	# Its heart: threads with gold ends, or a round one.
 	for i: int in (6 if fine else 3):
 		var a := TAU * i / (6.0 if fine else 3.0)

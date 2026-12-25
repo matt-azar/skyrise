@@ -66,6 +66,8 @@ func test_paradiso_return() -> void:
 	for id: String in FinaleTower.route():
 		check(id == "arcade" or not place.room.tower.is_lit(id), "%s is lit beside the last window" % id)
 	equal(_city().woken, 0.0, "the city's windows beside the last one")
+	place.seated = D95Return.CITY_AT - 0.1
+	await physics_frames(20)
 	place.seated = D95Return.CITY_AT + 9.0
 	await physics_frames(5)
 	check(_city().woken > 100.0 and _city().woken < City.EDGE, "the city's windows don't come on one after another")
