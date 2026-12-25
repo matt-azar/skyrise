@@ -16,6 +16,8 @@ extends StaticBody3D
 ## How much of the level's two key lights reaches it, from 0 to 1. Lower them for one in shadow.
 @export var key_a := 1.0
 @export var key_b := 1.0
+## What can be read of the letters without any light.
+@export var faint := 0.03
 
 const MODEL := "res://art/models/finale_rock/%s.glb"
 const LETTERS := preload("res://game/finale/finale_letters.gdshader")
@@ -129,6 +131,7 @@ func _cut(under: Node3D, at: Vector3, size: Vector2, color: Color) -> void:
 	material.shader = LETTERS
 	material.set_shader_parameter(&"words", ImageTexture.create_from_image(image))
 	material.set_shader_parameter(&"size", size)
+	material.set_shader_parameter(&"faint", faint)
 	material.set_shader_parameter(&"color", color)
 	material.set_shader_parameter(&"seen", Vector2(key_a, key_b))
 	if part == "paradiso":
