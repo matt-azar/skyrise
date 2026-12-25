@@ -27,8 +27,8 @@ vec4 b15_there(vec3 at) {
 	return vec4(there.g * 2.0 - 1.0, clamp((1.3 - p.y) * 0.4, -1.3, 0.55), there.b * 2.0 - 1.0, amount);
 }
 
-vec3 b15_light(vec3 at, vec3 normal, float open) {
-	vec4 there = b15_there(at);
+// `there` is b15_there(at), for a shader that needs it itself too.
+vec3 b15_light_of(vec4 there, vec3 at, vec3 normal, float open) {
 	vec2 flat_way = there.xz;
 	float one_way = clamp(length(flat_way), 0.0, 1.0);
 	vec3 way = normalize(vec3(there.x, there.y * max(one_way, 0.35), there.z) + vec3(0.0001));
@@ -36,4 +36,31 @@ vec3 b15_light(vec3 at, vec3 normal, float open) {
 	float around = (1.0 - one_way) * 0.22 + 0.03;
 	float amount = there.w * (lit + around) * open;
 	return b15_red(amount) * amount * 3.0 * b15_flicker(floor(at.xz * 0.4));
+}
+
+vec3 b15_light(vec3 at, vec3 normal, float open) {
+	return b15_light_of(b15_there(at), at, normal, open);
+}
+
+// A picture laid on from three sides, with its sharpness worked out from how far off it is.
+// Softer than three() where a surface is seen edge on, but it costs a slow card much less. `pixel` is how much of
+// the world a pixel covers, in units of `p`.
+vec3 b15_soft_three(sampler2D from, vec3 p, vec3 w, float pixel) {
+	float level = log2(max(float(textureSize(from, 0).x) * pixel, 1.0));
+	vec3 sum = vec3(0.0);
+	if (w.x > 0.0) {
+		sum += textureLod(from, p.zy, level).rgb * w.x;
+	}
+	if (w.y > 0.0) {
+		sum += textureLod(from, p.xz, level).rgb * w.y;
+	}
+	if (w.z > 0.0) {
+		sum += textureLod(from, p.xy, level).rgb * w.z;
+	}
+	return sum;
+}
+
+// What is within `reach` meters, for the four pixels that a card shades together alike, so that textures can be read there.
+bool b15_within(float far, float reach) {
+	return far - fwidth(far) < reach;
 }
