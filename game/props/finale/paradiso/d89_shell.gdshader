@@ -4,12 +4,21 @@ render_mode ambient_light_disabled, cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "res://game/props/finale/paradiso/d89_air.gdshaderinc"
 
+uniform float fold = 0.0; // 1 is shut like a fan, small enough for the closed petals to hide it.
 uniform vec3 leaf : source_color = vec3(1.0, 0.70, 0.30);
 
 varying vec3 at;
 varying vec3 facing;
 
 void vertex() {
+	if (fold > 0.0) {
+		vec2 out_ = VERTEX.xy - vec2(0.0, 1.55); // From the middle of the gate.
+		float far = length(out_);
+		float a = atan(out_.x, out_.y) * (1.0 - 0.30 * fold);
+		float k = clamp((far - 1.62) / 4.0, 0.0, 1.0);
+		far = mix(far, 1.62 + (far - 1.62) * 0.42, fold);
+		VERTEX = vec3(sin(a) * far, 1.55 + cos(a) * far, VERTEX.z - 1.35 * fold * k);
+	}
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """89, Venus: a rose from within, the instrument in the middle of it, and what stands around.
 
-  tools/finale/land/d89.py [petals] [floor] [shell] [lyre] [things]
+  tools/finale/land/d89.py [petals] [floor] [shell] [lyre] [things] [doves]
 
 Everything here is spun, swept or bent out of a sheet instead of carved, because petals and wings want
 exact edges. Each model has points, normals, UVs and a color: red is how open a point is, green how much
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rock import ROOT, box, carve, join, noise, sphere, tube
+from rock import ROOT, join
 
 DEG = np.pi / 180
 
@@ -450,35 +450,215 @@ def conch():
     return v, nn, uv, c, f
 
 
-def dove(p):
-    """A dove at rest, facing +Z, 0.3 m long. Its wings are apart."""
-    x, y, z = p.T
-    flat = np.column_stack([np.abs(x), y, z])
-    d = np.linalg.norm((p - [0, 0.1, 0.0]) / [0.062, 0.066, 0.115], axis=1) * 0.062 - 0.062
-    d = join(d, tube(p, [(0, 0.125, 0.07), (0, 0.19, 0.115)], [0.045, 0.03]), k=0.03)
-    d = join(d, sphere(p, (0, 0.212, 0.123), 0.0315), k=0.012)
-    d = join(d, tube(p, [(0, 0.208, 0.15), (0, 0.2, 0.174)], [0.009, 0.002]), k=0.006)
-    tail = np.maximum(np.abs(y - 0.085 - (z + 0.1) * 0.12) - 0.006, np.maximum(np.abs(x) - 0.02 - np.clip(-z - 0.08, 0, 1) * 0.34, np.maximum(-0.24 - z + 0.02 * np.abs(np.sin(x * 90)), z + 0.05)))
-    d = join(d, tail, k=0.02)
-    d = np.minimum(d, sphere(flat, (0.027, 0.219, 0.133), 0.0055)) # Eyes.
-    d = join(d, tube(flat, [(0.022, 0.05, 0.0), (0.024, 0.0, 0.008)], 0.006), tube(flat, [(0.024, 0.003, -0.02), (0.024, 0.003, 0.035)], 0.005), k=0.008)
-    feathers = 0.0018 * np.sin(z * 260 + np.abs(np.sin(x * 120)) * 3) * (z < 0.06)
-    return d + feathers
+# --- The doves ------------------------------------------------------------------------------------------
+
+# The middle of a dove's body from the rump to the crown, and how thick it is there. It stands on y = 0, facing +Z.
+SPINE = curve([(0, 0.099, -0.150), (0, 0.100, -0.115), (0, 0.101, -0.06), (0, 0.105, 0.0), (0, 0.120, 0.045), (0, 0.148, 0.076), (0, 0.180, 0.094), (0, 0.206, 0.108)], 160)
+THICK = np.interp(np.linspace(0, 1, 160), [0, 0.12, 0.3, 0.5, 0.66, 0.8, 0.92, 1], [0.010, 0.026, 0.047, 0.058, 0.056, 0.043, 0.030, 0.0275])
+THICK = np.convolve(np.pad(THICK, 12, mode="edge"), np.hanning(25) / np.hanning(25).sum(), "valid")
 
 
-def wing():
-    """One wing of a dove, spread: from the shoulder at 0 out along +X."""
+def dove_body(p):
+    """How far a point is from the skin of a dove without its feathers."""
+    q = p * [1.04, 1, 1]
+    d = np.full(len(p), 9.0)
+    for c, r in zip(SPINE[::2], THICK[::2]):
+        d = np.minimum(d, np.linalg.norm(q - c, axis=1) - r)
+    head = np.full(len(p), 9.0)
+    for k in np.linspace(0, 1, 12):
+        head = np.minimum(head, np.linalg.norm(q - [0, 0.211 - 0.004 * k, 0.112 + 0.030 * k], axis=1) - (0.0295 - 0.0125 * k ** 1.6))
+    return join(d, head, k=0.014)
+
+
+def plume(place, length, wide, color, rows=10, across=5, tip=0.26):
+    """A whole feather with a round end. `place(s, u)` puts it down: s from root to tip, u from edge to edge, both as grids.
+    Its color: how open, how much of the second color (`color(s, u)`), 1 for a feather, half its width in 2 cm."""
+    s = 1 - (1 - np.linspace(0, 1, rows)) ** 1.5
+    half = wide * (0.55 + 0.45 * np.sin(np.clip(s / 0.5, 0, 1) * np.pi / 2)) * np.sqrt(np.clip(1 - (np.maximum(s - 1 + tip, 0) / tip) ** 2, 0, 1))
+    u = np.linspace(-1, 1, across)
+    p = place(s[:, None], u[None] * half[:, None], u[None])
+    v, n, f = sheet(p)
+    uv = np.stack(np.broadcast_arrays(u[None], s[:, None] * length), -1).reshape(-1, 2)
+    c = np.ones((len(v), 4))
+    c[:, 1] = np.broadcast_to(color(s[:, None], u[None]), (rows, across)).reshape(-1)
+    c[:, 0] = np.broadcast_to(np.clip(0.62 + 0.75 * s[:, None], 0, 1), (rows, across)).reshape(-1)
+    c[:, 3] = np.repeat(np.clip(half / 0.02, 0, 1), across)
+    return v, n, uv, c, f
+
+
+def facing(part, way):
+    """The same feather with its front turned to `way`."""
+    v, n, uv, c, f = part
+    return (v, n, uv, c, f) if (n @ np.array(way, float)).sum() > 0 else (v, -n, uv, c, f[:, ::-1])
+
+
+def plain(s, u):
+    return 0 * s
+
+
+def folded_wing():
+    """The right wing laid against the flank: five rows of feathers, each over the roots of the row behind it."""
+    grid_z, grid_y = np.linspace(-0.26, 0.1, 73), np.linspace(0.04, 0.18, 43)
+    z, y = np.meshgrid(grid_z, grid_y, indexing="ij")
+    width = np.zeros(z.shape)
+    for x in np.linspace(0.001, 0.07, 70):
+        width[dove_body(np.column_stack([np.full(z.size, x), y.ravel(), z.ravel()])).reshape(z.shape) < 0] = x
+    along = np.interp(z, [-0.24, -0.18, -0.10, 0.0, 0.05, 0.08], [0.012, 0.024, 0.045, 0.058, 0.054, 0.040])
+    hull = np.maximum(width, along * np.sqrt(np.clip(1 - ((y - 0.104) / 0.062) ** 2, 0.10, 1)))
+    from scipy.ndimage import gaussian_filter, map_coordinates
+    hull = np.maximum(gaussian_filter(hull, 1.6), width)
+
+    def on(z, y):
+        return map_coordinates(hull, [(z - grid_z[0]) / (grid_z[1] - grid_z[0]), (y - grid_y[0]) / (grid_y[1] - grid_y[0])], order=1, mode="nearest")
+
     parts = []
-    for i in range(7):
-        k = i / 6
-        length = 0.15 + 0.11 * k
-        parts.append(feather((0.02 + 0.09 * k, 0, 0), 262 + 78 * k, length, 0.021, 0.01, 0.06, 12, 5))
-        if i < 6:
-            parts.append(feather((0.015 + 0.09 * k, 0, 0.006), 265 + 75 * k, length * 0.55, 0.02, 0.005, 0.06, 10, 5))
-    parts.append(swept(curve([(0, 0.0, 0), (0.06, 0.02, 0), (0.12, 0.004, 0), (0.15, -0.02, 0)], 14), np.linspace(0.016, 0.006, 14), None, 10))
-    x = merged(*parts)
-    v, n = x[0][:, [0, 2, 1]] * [1, 1, 1], x[1][:, [0, 2, 1]]
-    return v, n, x[2], x[3], x[4][:, ::-1] # Laid flat, the feathers toward -Z.
+
+    def row(count, roots, tips, wide, layer, color=plain, sag=0.004, under=0.35):
+        """`roots` and `tips` are the lowest and the highest, as (z, y)."""
+        roots, tips = np.array(roots, float), np.array(tips, float)
+        for i in range(count):
+            k = i / (count - 1)
+            a = np.array([np.interp(k, np.linspace(0, 1, len(roots)), roots[:, j]) for j in range(2)])
+            b = np.array([np.interp(k, np.linspace(0, 1, len(tips)), tips[:, j]) for j in range(2)])
+            way = b - a
+            long = np.linalg.norm(way)
+            way = way / long
+            down = np.array([-way[1], way[0]]) if way[0] < 0 else np.array([way[1], -way[0]])
+
+            def place(s, w, u, a=a, way=way, down=down, long=long):
+                z, y = a[0] + way[0] * long * s + down[0] * w, a[1] + way[1] * long * s + down[1] * w - sag * np.sin(s * np.pi)
+                off = -0.005 + (layer + 0.005) * np.clip(s / under, 0, 1) ** 0.6 + 0.0011 * u * np.sign(down[1]) * -1 + 0.0014 * s # Its lower edge lies over the next.
+                return np.stack([on(z, y) + off, y, z], -1)
+            parts.append(facing(plume(place, long, wide, color, tip=0.34), (1, 0, 0)))
+
+    dark = lambda s, u: 0.85 * np.clip((s - 0.45) / 0.4, 0, 1)
+    bar = lambda s, u: np.exp(-((s - 0.80) / 0.085) ** 4)
+    row(6, [(-0.035, 0.080), (-0.05, 0.105)], [(-0.165, 0.0865), (-0.232, 0.099)], 0.0092, 0.0035, dark)
+    row(8, [(0.005, 0.072), (0.0, 0.10), (-0.02, 0.138)], [(-0.098, 0.074), (-0.135, 0.092), (-0.155, 0.107)], 0.0105, 0.0060, bar)
+    row(8, [(0.038, 0.077), (0.035, 0.11), (0.010, 0.147)], [(-0.040, 0.0715), (-0.063, 0.100), (-0.082, 0.128)], 0.0102, 0.0085, bar)
+    row(8, [(0.055, 0.083), (0.052, 0.112), (0.032, 0.150)], [(0.000, 0.073), (-0.016, 0.106), (-0.032, 0.142)], 0.0098, 0.0105)
+    row(7, [(0.066, 0.089), (0.066, 0.115), (0.050, 0.150)], [(0.026, 0.080), (0.016, 0.112), (0.006, 0.148)], 0.0096, 0.0118, under=0.6)
+    return merged(*parts)
+
+
+def open_wing():
+    """The right wing spread: from the shoulder at 0 out along +X, its feathers toward -Z."""
+    arm = curve([(-0.012, 0, 0.004), (0.05, 0.010, -0.006), (0.115, 0.014, 0.022), (0.165, 0.010, 0.012), (0.20, 0.004, -0.012)], 60)
+    parts = [swept(arm, np.linspace(0.013, 0.0035, 60), np.linspace(0.010, 0.003, 60), 10, (0, 1, 0), None, (1, 0, 0, 1))]
+
+    def dome(x, z):
+        return 0.012 * np.sin(np.clip(x / 0.2, 0, 1.4) * np.pi * 0.7) - 0.9 * np.minimum(z, 0) ** 2 # They bend down behind.
+
+    def row(count, start, end, turn, long, wide, layer, color=plain):
+        """From `start` to `end` along the arm. `turn` is how far outward they point, in degrees."""
+        for i in range(count):
+            k = i / (count - 1)
+            root = arm[int(round((start + (end - start) * k) * 59))]
+            a, length = np.interp(k, *turn) * DEG, np.interp(k, *long)
+
+            def place(s, w, u, a=a, length=length, root=root):
+                b = a + 0.10 * s # Each curves a little outward.
+                x, z = root[0] + np.sin(b) * length * s + np.cos(a) * w, root[2] - np.cos(b) * length * s + np.sin(a) * w
+                y = dome(x, z) + (0.004 + layer * np.clip(s / 0.3, 0, 1) if layer > 0 else layer * np.clip(s / 0.3, 0, 1)) - 0.0011 * u
+                return np.stack([x, y, z], -1)
+            parts.append(facing(plume(place, length, wide, color, 10, 5, 0.2), (0, 1 if layer >= 0 else -1, 0)))
+
+    dark = lambda s, u: 0.85 * np.clip((s - 0.5) / 0.4, 0, 1)
+    bar = lambda s, u: np.exp(-((s - 0.84) / 0.08) ** 4)
+    row(11, 0.02, 0.60, ([0, 0.6, 1], [-8, 2, 14]), ([0, 1], [0.100, 0.125]), 0.0125, 0.0, bar)
+    row(10, 0.62, 1.0, ([0, 0.5, 1], [17, 40, 76]), ([0, 0.6, 1], [0.135, 0.175, 0.160]), 0.0118, 0.0, dark)
+    for layer in (0.0022, -0.0022):
+        row(11, 0.02, 0.66, ([0, 0.6, 1], [-8, 2, 18]), ([0, 1], [0.060, 0.072]), 0.0122, layer, bar)
+        row(8, 0.68, 1.0, ([0, 0.5, 1], [22, 42, 74]), ([0, 1], [0.074, 0.066]), 0.0108, layer)
+        row(13, 0.0, 0.94, ([0, 0.7, 1], [-6, 10, 58]), ([0, 1], [0.034, 0.036]), 0.0112, layer * 1.9)
+    return merged(*parts)
+
+
+def tail():
+    """Twelve whole feathers in a fan, the middle ones on top, and short ones over their roots."""
+    parts = []
+
+    def fan(count, spread, root, long, wide, layer, slope, color=plain):
+        for i in range(count):
+            k = i - (count - 1) / 2
+            a = k / ((count - 1) / 2) * spread * DEG
+
+            def place(s, w, u, a=a, k=k):
+                x, back = np.sin(a) * long * s + np.cos(a) * w + 0.003 * k, np.cos(a) * long * s - np.sin(a) * w
+                y = root[1] - slope * back + layer * np.clip(s / 0.25, 0, 1) - np.sign(layer) * 0.0010 * abs(k) - np.sign(layer) * 0.0008 * u * np.sign(k) - 2.2 * x * x
+                return np.stack([x, y, root[0] - back], -1)
+            parts.append(facing(plume(place, long, wide, color, 11, 5, 0.17), (0, np.sign(layer), 0)))
+
+    band = lambda s, u: 0.9 * np.exp(-((s - 0.82) / 0.07) ** 4)
+    fan(12, 25, (-0.105, 0.101), 0.158, 0.0125, 0.001, 0.12, band)
+    fan(7, 21, (-0.085, 0.108), 0.085, 0.0118, 0.005, 0.12)
+    fan(6, 17, (-0.060, 0.118), 0.075, 0.0115, 0.006, 0.20)
+    fan(6, 20, (-0.080, 0.092), 0.090, 0.0118, -0.005, 0.03)
+    return merged(*parts)
+
+
+def doves():
+    import fast_simplification
+    from skimage.measure import marching_cubes
+    cell, low, count = 0.0026, np.array([-0.075, 0.03, -0.175]), (59, 86, 138)
+    axes = [low[i] + np.arange(count[i]) * cell for i in range(3)]
+    p = np.stack(np.meshgrid(*axes, indexing="ij"), -1).reshape(-1, 3)
+    v, f, _, _ = marching_cubes(dove_body(p).reshape(count), 0.0)
+    v, f = fast_simplification.simplify((v * cell + low).astype(np.float32), f.astype(np.int32), target_count=5200, agg=2)
+    v = v.astype(float)
+
+    def slope(v, e=0.002):
+        n = np.column_stack([dove_body(v + e * np.eye(3)[i]) - dove_body(v - e * np.eye(3)[i]) for i in range(3)])
+        return n / np.linalg.norm(n, axis=1, keepdims=True)
+
+    for _ in range(3): # Back onto the smooth shape.
+        v -= slope(v) * dove_body(v)[:, None]
+    n = slope(v)
+    face = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    if (face * n[f].sum(1)).sum() < 0:
+        f = f[:, ::-1]
+    # UV: round from the back (0) to the belly (pi), the same on both sides, and along the spine in meters.
+    far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(SPINE, axis=0), axis=1))])
+    way, near = np.gradient(SPINE, axis=0), np.linalg.norm(v[:, None] - SPINE[None], axis=2) - THICK * 0.6
+    soft = np.exp(-(near - near.min(1, keepdims=True)) / 0.004)
+    soft /= soft.sum(1, keepdims=True)
+    centre, t = soft @ SPINE, soft @ way
+    t /= np.linalg.norm(t, axis=1, keepdims=True)
+    up = np.column_stack([np.zeros(len(v)), t[:, 2], -t[:, 1]])
+    uv = np.column_stack([np.arctan2(np.abs(v[:, 0]), ((v - centre) * up).sum(1)), soft @ far])
+    c = np.zeros((len(v), 4))
+    c[:, 0] = np.clip(0.60 + 0.40 * (n[:, 1] * 0.5 + 0.5) + 0.25 * np.clip((v[:, 1] - 0.13) / 0.05, 0, 1), 0, 1)
+    c[:, 3] = np.interp(uv[:, 1], [far[-1] * 0.55, far[-1] * 0.72, far[-1] * 0.93, far[-1]], [0, 1, 1, 0.1]) # The neck shines in colors.
+    whole = merged((v, n, uv, c, f), tail())
+    parts = [("body", whole[0], whole[1], whole[2], None, whole[3], whole[4])]
+    wing = folded_wing()
+    x = merged(wing, moved(wing, flip=True))
+    parts.append(("shut", x[0], x[1], x[2], None, x[3], x[4]))
+    x = open_wing()
+    parts.append(("wing", x[0], x[1], x[2], None, x[3], x[4]))
+    # Beak, eyes and feet.
+    small = [swept(curve([(0, 0.2085, 0.150), (0, 0.2075, 0.166), (0, 0.2030, 0.177), (0, 0.1965, 0.181)], 12), np.interp(np.linspace(0, 1, 12), [0, 0.5, 1], [0.0085, 0.0052, 0.0012]), None, 12, color=(1, 0.2, 0, 0))]
+    for side in (-1, 1):
+        small.append(ball((side * 0.0035, 0.2125, 0.1605), 0.0042, (1, 0.6, 0, 0), 10))
+        eye = np.array([side * 0.0232, 0.2155, 0.1325])
+        out = np.array([side * 0.97, 0.12, 0.22]) / np.linalg.norm([0.97, 0.12, 0.22])
+        eye -= out * dove_body(eye[None])[0]
+        a = np.linspace(0, 2 * np.pi, 20, endpoint=False)
+        one, two = np.cross(out, [0, 1, 0]), None
+        one /= np.linalg.norm(one)
+        two = np.cross(out, one)
+        small.append(swept(eye + 0.0056 * (np.cos(a)[:, None] * one + np.sin(a)[:, None] * two), 0.0011, None, 6, out, None, (1, 0.9, 0, 0), closed=True))
+        small.append(ball(eye - out * 0.0012, 0.0052, (0.0, 0, 0, 0), 14))
+        foot = np.array([side * 0.024, 0.006, 0.004])
+        small.append(swept(curve([(side * 0.022, 0.066, -0.004), (side * 0.0235, 0.035, -0.003), foot], 10), np.linspace(0.0075, 0.0042, 10), None, 10, (1, 0, 0), None, (0.9, 0, 0, 0)))
+        for turn in (-32, 0, 32, 180):
+            b = turn * DEG
+            long = 0.030 if turn != 180 else 0.020
+            toe = curve([foot, foot + [np.sin(b) * long * 0.45, 0.003, np.cos(b) * long * 0.45], foot + [np.sin(b) * long * 0.85, -0.004, np.cos(b) * long * 0.85], foot + [np.sin(b) * long, -0.014, np.cos(b) * long]], 10)
+            small.append(swept(toe, np.interp(np.linspace(0, 1, 10), [0, 0.7, 1], [0.0044, 0.0034, 0.0010]), None, 8, (0, 1, 0), None, (0.9, 0, 0, 0)))
+    x = merged(*small)
+    parts.append(("small", x[0], x[1], x[2], None, x[3], x[4]))
+    write("d89_dove", parts)
 
 
 def arch(tall=3.7, wide=1.35, point=0.55):
@@ -542,24 +722,84 @@ def book():
     return [("page", *leaves[:3], None, leaves[3], leaves[4]), ("cover", x[0], x[1], x[2], None, x[3], x[4])]
 
 
+def myrtle(length, wide):
+    """A thin leaf with a point at each end, folded a little along its middle. It lies along +Z."""
+    s, u = np.linspace(0, 1, 9), np.linspace(-1, 1, 5)
+    half = wide * np.sin(np.clip(s, 0, 1) ** 0.85 * np.pi) ** 0.9
+    x = u[None] * half[:, None]
+    p = np.stack([x, 0.35 * np.abs(x) - 0.16 * length * (s[:, None] - 0.3) ** 2, np.broadcast_to(s[:, None] * length, x.shape)], -1)
+    v, n, f = sheet(p, lambda q: np.tile([0, 1.0, 0], (len(q), 1)))
+    uv = np.stack(np.broadcast_arrays(u[None], s[:, None] * length), -1).reshape(-1, 2)
+    c = np.tile(np.array([1, 0.45, 1, 0.98]), (len(v), 1)) # Verdigris, with a gold rib.
+    c[:, 0] = np.clip(0.7 + 0.5 * uv[:, 1] / length, 0, 1)
+    c[:, 3] -= 0.45 * np.abs(uv[:, 0]) ** 3 # Worn to the copper along its edge.
+    return v, n, uv, c, f
+
+
+def blossom(r):
+    """The flower of the myrtle: five round petals and a ring of gold threads. It opens toward +Y."""
+    parts = []
+    s, u = np.linspace(0, 1, 6), np.linspace(-1, 1, 5)
+    half = 0.52 * r * np.sin(np.clip(s * 0.86 + 0.10, 0, 1) * np.pi) ** 0.6
+    for i in range(5):
+        a = i * 72 * DEG
+        x, z = u[None] * half[:, None], np.broadcast_to(s[:, None] * r, (6, 5))
+        y = 0.45 * r * s[:, None] ** 1.5 + 0.5 * x ** 2 / r + 0.02 * r * u[None]
+        v, n, f = sheet(np.stack([x * np.cos(a) + z * np.sin(a), y, z * np.cos(a) - x * np.sin(a)], -1), lambda q: np.tile([0, 1.0, 0], (len(q), 1)))
+        c = np.tile(np.array([1.0, 1, 0, 0]), (len(v), 1))
+        c[:, 0] = np.repeat(0.6 + 0.4 * s, 5)
+        parts.append((v, n, np.zeros((len(v), 2)), c, f))
+    for i in range(9):
+        a = i * 40 * DEG
+        top = np.array([np.sin(a) * 0.30 * r, 0.62 * r, np.cos(a) * 0.30 * r])
+        parts.append(swept([(0, 0, 0), top * [0.5, 0.6, 0.5], top], 0.018 * r, None, 4, (1, 0, 0), None, GOLD))
+        parts.append(ball(top, 0.05 * r, GOLD, 6))
+    return merged(*parts)
+
+
 def branch():
-    """A low tree of copper for the doves, with leaves of myrtle."""
+    """A low tree of copper for the doves, with leaves and flowers of myrtle."""
     own = np.random.default_rng(89)
     parts, perches = [], []
     trunk = curve([(0, 0, 0), (0.04, 0.4, 0.02), (-0.03, 0.8, 0.0), (0.02, 1.15, 0)], 24)
-    parts.append(swept(trunk, np.linspace(0.075, 0.05, 24), None, 14, (0, 0, 1), lambda s, a: 1 + 0.12 * np.cos(a * 5 + s * 9), (1, 0.1, 0, 0.4)))
-    parts.append(spun([(0.001, 0), (0.5, 0), (0.5, 0.04), (0.42, 0.07), (0.2, 0.1), (0.07, 0.22)], 40, (1, 0.1, 0, 0.3)))
+    fine = curve([(0, 0.0, 0), (0.005, 0.1, 0.003), (0.04, 0.4, 0.02), (-0.03, 0.8, 0.0), (0.02, 1.15, 0), (0.06, 1.38, 0.03), (0.03, 1.62, 0.05)], 90)
+    high = fine[:, 1]
+    # The trunk widens into six roots, which run out over the foot.
+    bark = lambda s, a: 1 + 0.13 * np.cos(a * 5 + s * 9) + 0.05 * np.cos(a * 11 - s * 15) + np.interp(s, [0, 0.06, 0.15], [0.42, 0.22, 0]) * np.cos(a * 6)
+    parts.append(swept(fine, np.interp(high, [0, 0.05, 0.12, 0.25, 0.8, 1.0, 1.15, 1.62], [0.20, 0.150, 0.105, 0.078, 0.060, 0.045, 0.028, 0.005]), None, 36, (0, 0, 1), bark, (1, 0.1, 0, 0.4)))
+    foot = spun([(0.0, -0.03), (0.5, -0.03), (0.5, 0.025), (0.485, 0.04), (0.46, 0.045), (0.44, 0.04), (0.42, 0.045), (0.2, 0.062), (0.001, 0.07)], 72, (1, 0.1, 0, 0.3))
+    foot[3][:, 1] = np.where(np.hypot(foot[0][:, 0], foot[0][:, 2]) > 0.43, 1, 0.1)
+    parts.append(foot)
+    leaves, flowers = [myrtle(1.0, 0.19)], blossom(1.0)
+    for k in range(64, 90, 3): # The trunk ends in a twig of its own.
+        for side in (0, 180):
+            parts.append(moved(moved(leaves[0], size=own.uniform(0.07, 0.10)), fine[k], k * 30 + side, own.uniform(-45, -10)))
+    parts.append(moved(flowers, fine[-1], 0, 0, 0.042))
     for i in range(6):
         a = i * 60 * DEG + 0.3
         far, high = 0.5 + 0.22 * (i % 2), 1.2 + 0.24 * ((i * 2) % 5) / 2
         line = curve([trunk[14 + i], (np.cos(a) * far * 0.5, high - 0.12, np.sin(a) * far * 0.5), (np.cos(a) * far, high, np.sin(a) * far), (np.cos(a) * far * 1.4, high + 0.03, np.sin(a) * far * 1.4), (np.cos(a) * far * 1.6, high + 0.2, np.sin(a) * far * 1.6)], 30)
-        parts.append(swept(line, np.linspace(0.034, 0.008, 30), None, 9, (0, 0, 1), None, (1, 0.1, 0, 0.35)))
+        smooth = np.column_stack([np.interp(np.linspace(0, 29, 58), np.arange(30), line[:, j]) for j in range(3)])
+        smooth[1:-1] = (smooth[:-2] + 2 * smooth[1:-1] + smooth[2:]) / 4
+        parts.append(swept(smooth, np.interp(np.linspace(0, 1, 58), [0, 0.12, 0.5, 1], [0.046, 0.034, 0.021, 0.005]), None, 12, (0, 0, 1), lambda s, a: 1 + 0.09 * np.cos(a * 3 + s * 14), (1, 0.1, 0, 0.35)))
         perches.append(line[19])
-        for k in range(5, 30, 2):
-            leaf = feather((0, 0, 0), own.uniform(-20, 60), own.uniform(0.09, 0.14), 0.024, 0.0, 0.1, 7, 3)
-            if 16 < k < 22:
+        way = np.gradient(line, axis=0)
+        for k in np.arange(5, 30, 1.5): # Pairs, each across the last, as myrtle grows them.
+            if 15.5 < k < 23: # Room for the dove.
                 continue
-            parts.append(moved(leaf, line[k], own.uniform(0, 360), own.uniform(-40, 20)))
+            at = np.array([np.interp(k, np.arange(30), line[:, j]) for j in range(3)])
+            t = way[int(k)] / np.linalg.norm(way[int(k)])
+            course = np.degrees(np.arctan2(t[0], t[2]))
+            for side in (-1, 1):
+                leaf = moved(leaves[0], (0, 0, 0), 0, 0, own.uniform(0.075, 0.115))
+                parts.append(moved(leaf, at, course + side * own.uniform(38, 72), own.uniform(-48, 0) if int(k / 1.5) % 2 else own.uniform(-15, 22)))
+        parts.append(moved(leaves[0], line[-1], course, -50, 0.09))
+        for k in (9 + i % 3, 25 + i % 2):
+            at = line[k]
+            b = own.uniform(0, 2 * np.pi)
+            top = at + np.array([np.cos(b) * 0.03, 0.055, np.sin(b) * 0.03])
+            parts.append(swept([at, (at + top) / 2 + [0, 0.006, 0], top], 0.0028, None, 6, (1, 0, 0), None, (1, 0.1, 0, 0.5)))
+            parts.append(moved(flowers, top, own.uniform(0, 360), own.uniform(5, 40), own.uniform(0.032, 0.042)))
     x = merged(*parts)
     print("perches", np.round(perches, 3).tolist())
     return [("branch", x[0], x[1], x[2], None, x[3], x[4])]
@@ -567,7 +807,7 @@ def branch():
 
 def things():
     made = []
-    for name, part in (("plinth", plinth(1.0)), ("plinth_low", plinth(0.86, 0.5)), ("conch", conch()), ("wing", wing())):
+    for name, part in (("plinth", plinth(1.0)), ("plinth_low", plinth(0.86, 0.5)), ("conch", conch())):
         made.append((name, part[0], part[1], part[2], None, part[3], part[4]))
     hoop, small = merged(ring_of(0.42, 0.028, 0.012), ring_of(0.36, 0.01, 0.008, color=COPPER)), ring_of(0.17, 0.02, 0.01, 64)
     spokes = [swept([(np.cos(b) * 0.05, np.sin(b) * 0.05, 0), (np.cos(b) * 0.2, np.sin(b) * 0.2, 0), (np.cos(b) * 0.42, np.sin(b) * 0.42, 0)], [0.006, 0.011, 0.006], None, 8) for b in np.arange(8) * 45 * DEG]
@@ -580,10 +820,9 @@ def things():
     made.append(("fork", fork[0], fork[1], fork[2], None, fork[3], fork[4]))
     made += niche() + book() + branch()
     write("d89_things", made)
-    carve("d89_dove", dove, ((-0.11, -0.02, -0.27), (0.11, 0.26, 0.19)), cell=0.0032, faces=7000, solid=40, chunk=1000, paint=lambda p, n: np.zeros(len(p)))
 
 
 if __name__ == "__main__":
-    for make in (petals, floor, shell, lyre, things):
+    for make in (petals, floor, shell, lyre, things, doves):
         if len(sys.argv) < 2 or make.__name__ in sys.argv[1:]:
             make()
