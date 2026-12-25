@@ -72,6 +72,10 @@ func _ready() -> void:
 	for model: String in ["p82", "p82_floor", "p82_far"]:
 		share(_ground.material_of(model))
 	_ground.material_of("p82_floor").set_shader_parameter(&"slabs", 1.0)
+	# The beds of the far mountain are thick ones, or they would only be a grain from here.
+	_ground.material_of("p82_far").set_shader_parameter(&"bed", 13.0)
+	for model: String in ["p82", "p82_floor"]:
+		_ground.material_of(model).set_shader_parameter(&"warm", Color("#f8efe0"))
 	var box_ := BoxMesh.new()
 	box_.size = HIGH - LOW
 	_bank = part(box_, (HIGH + LOW) / 2.0)
@@ -180,7 +184,7 @@ func _process(_delta: float) -> void:
 	var view := P82View.of(self)
 	if view != null:
 		view.show_far(inside < 0.6 or done_ > 0.0, done_ > 0.0)
-		P82People.of(self).set_reach(0.0 if done_ > 0.0 else 18.0)
+		P82People.of(self).set_reach(0.0 if done_ > 0.0 else lerpf(18.0, 11.0, inside))
 
 
 func _shine() -> void:

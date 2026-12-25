@@ -381,12 +381,12 @@
 		"level": 82,
 		"finale": true,
 		"at": [
-			1.6,
+			4.6,
 			1.67,
-			-35.2
+			-35.0
 		],
 		"yaw": -36,
-		"pitch": -2,
+		"pitch": -22,
 		"done": true
 	},
 	{
@@ -452,6 +452,19 @@
 		],
 		"yaw": 12,
 		"pitch": -12,
+		"done": true
+	},
+	{
+		"name": "purgatorio_3_gate_near",
+		"level": 82,
+		"finale": true,
+		"at": [
+			-8.9,
+			2.0,
+			-28.8
+		],
+		"yaw": 68,
+		"pitch": 4,
 		"done": true
 	},
 	{

@@ -98,10 +98,10 @@ def cross(body):
 
 FIGURES = {
     # The row in the smoke.
-    "p82_led_a": {"body": {"old": 0.3}, "hair": True, "pose": {**STEP_L, **ON_SHOULDER, "bend": (7, 0, 0), "head": (17, 6, 0), "arm_r": ((-0.25, -1, 0.1), (0.55, -0.1, 1)), "curl_r": 0.6}, "cloth": {"kind": "cloak", "length": 1.38, "wind": (0, 0, -1.2)}, "faces": 7000},
-    "p82_led_b": {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {**STEP_R, **ON_SHOULDER, "bend": (9, 0, 0), "head": (20, -8, 4), "arm_r": ((-0.2, -1, 0.35), (0.5, 0.5, 0.75)), "curl_r": 0.3}, "cloth": {"kind": "cloak", "length": 1.36, "wind": (0, 0, -1.3)}, "faces": 7000},
-    "p82_led_c": {"body": {"old": 1.0, "weight": -0.5, "height": 1.7}, "hair": "tonsure", "pose": {**STEP_L, **ON_SHOULDER, "bend": (18, 0, 0), "head": (6, 10, 0), "arm_r": ((-0.3, -1, 0.3), (0.1, -0.6, 1)), "curl_r": 0.2}, "cloth": {"kind": "cloak", "length": 1.34, "wind": (0, 0, -1.0)}, "faces": 7000},
-    "p82_led_d": {"body": {"muscle": 0.6, "height": 1.8}, "hair": True, "pose": {**STEP_R, **ON_SHOULDER, "bend": (4, -4, 0), "head": (24, 0, -6), "arm_r": ((-0.35, -1, -0.05), (0.2, -1, 0.35)), "curl_r": 0.75}, "cloth": {"kind": "cloak", "length": 1.42, "open": 0.35, "wind": (0, 0, -1.6)}, "faces": 7000},
+    "p82_led_a": {"body": {"old": 0.3}, "hair": True, "pose": {**STEP_L, **ON_SHOULDER, "bend": (7, 0, 0), "head": (17, 6, 0), "arm_r": ((-0.25, -1, 0.1), (0.55, -0.1, 1)), "curl_r": 0.6}, "cloth": {"kind": "cloak", "length": 1.38, "wind": (0, 0, -1.2)}, "faces": 11000},
+    "p82_led_b": {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {**STEP_R, **ON_SHOULDER, "bend": (9, 0, 0), "head": (20, -8, 4), "arm_r": ((-0.2, -1, 0.35), (0.5, 0.5, 0.75)), "curl_r": 0.3}, "cloth": {"kind": "cloak", "length": 1.36, "wind": (0, 0, -1.3)}, "faces": 11000},
+    "p82_led_c": {"body": {"old": 1.0, "weight": -0.5, "height": 1.7}, "hair": "tonsure", "pose": {**STEP_L, **ON_SHOULDER, "bend": (18, 0, 0), "head": (6, 10, 0), "arm_r": ((-0.3, -1, 0.3), (0.1, -0.6, 1)), "curl_r": 0.2}, "cloth": {"kind": "cloak", "length": 1.34, "wind": (0, 0, -1.0)}, "faces": 11000},
+    "p82_led_d": {"body": {"muscle": 0.6, "height": 1.8}, "hair": True, "pose": {**STEP_R, **ON_SHOULDER, "bend": (4, -4, 0), "head": (24, 0, -6), "arm_r": ((-0.35, -1, -0.05), (0.2, -1, 0.35)), "curl_r": 0.75}, "cloth": {"kind": "cloak", "length": 1.42, "open": 0.35, "wind": (0, 0, -1.6)}, "faces": 11000},
     # He who goes first, with a hand out before him.
     "p82_first": {"body": {"old": 0.6}, "hair": True, "pose": {**STEP_L, "bend": (6, 0, 0), "head": (-6, 0, 0), "arm_l": ((0.12, -0.35, 1), (0.0, 0.25, 1)), "hand_l": (0, 0.8, 0.8), "curl_l": 0.05, "arm_r": ((-0.25, -0.9, 0.5), (0.1, -0.1, 1)), "curl_r": 0.1},
                   "cloth": {"kind": "cloak", "length": 1.4, "wind": (0, 0, -1.6)}, "faces": 10000},

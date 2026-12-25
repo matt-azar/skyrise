@@ -6378,7 +6378,7 @@ art/sounds/finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,S
 art/sounds/loop_finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,Skyrise,Own work
 art/textures/p82_smoke/,A block of noise made by tools/finale/p82_noise.py,Made for Skyrise,Skyrise,Own work
 art/models/p82_olive/,An olive tree grown by tools/finale/p82_olive.py,Made for Skyrise,Skyrise,Own work
-art/models/finale_rock/p82*.glb,"The terrace, the mountain and its shore, carved by tools/finale/land/p82.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p82*.glb,"The terrace, the mountain and its shore, carved by tools/finale/land/p82.py, and the bench and the bell's frame, by tools/finale/p82_carved.py",Made for Skyrise,Skyrise,Own work
 art/sounds/finale_p83_breath_in_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
 art/sounds/finale_p83_breath_in_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
 art/sounds/finale_p83_breath_out_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work

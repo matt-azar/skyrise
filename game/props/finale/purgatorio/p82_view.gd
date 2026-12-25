@@ -13,6 +13,8 @@ const BIRD := preload("res://game/props/finale/purgatorio/p82_bird.gdshader")
 const CLOUDS := preload("res://art/textures/purgatorio_air/clouds.png")
 const SPOTS := "res://data/finale/p82_plants.json"
 const OLIVES: Array[Vector4] = [Vector4(5.7, -41.6, 1.0, 20), Vector4(-7.6, -40.2, 1.12, 150), Vector4(4.05, 25.2, 1.05, 250)] ## x, z, size and turn. The same as in tools/finale/land/p82.py.
+const CYPRESS := preload("res://game/props/finale/purgatorio/p82_cypress.gdshader")
+const CYPRESSES: Array[Vector4] = [Vector4(-4.4, -43.9, 6.6, 0.55), Vector4(-3.1, -44.6, 5.0, 0.46), Vector4(8.3, -33.2, 7.2, 0.60), Vector4(4.0, -20.9, 6.4, 0.52), Vector4(3.5, -5.6, 7.0, 0.58), Vector4(3.7, 27.6, 6.4, 0.55)] ## x, z, how high and how wide.
 const SEA := -120.0
 const STRIP := 9.0
 const FLOWERS: Array[Color] = [Color("#f2efe6"), Color("#e8c24a"), Color("#8f6fc4"), Color("#d9738c")]
@@ -21,6 +23,8 @@ const DRIFTING: Array[Array] = [ # Where the clouds hang, how wide and how high 
 	[140, -40, -380, 200, 60], [260, 10, -200, 230, 70], [220, -70, 60, 200, 54], [420, -30, -80, 300, 90], [60, 130, -620, 260, 80], [330, -60, 220, 260, 70]]
 
 var _spots: Dictionary = {}
+var _cypress: ArrayMesh
+var _low: Array[MultiMeshInstance3D] = [] ## Grass and shrubs.
 var _birds: MultiMeshInstance3D
 var _far: Array[Node3D] = [] ## What nobody sees from inside the smoke.
 var _behind: Array[Node3D] = [] ## What nobody sees before the first rope has cleared the sky.
@@ -32,6 +36,7 @@ static func of(node: Node) -> P82View:
 
 func prepare() -> void:
 	_spots = Building.read_json(SPOTS)
+	_cypress = _grow_cypress()
 
 
 func _ready() -> void:
@@ -41,6 +46,9 @@ func _ready() -> void:
 	_add_trees()
 	_add_grass()
 	_add_olives()
+	_add_cypresses()
+	_add_shrubs()
+	stand(0)
 	_add_surf()
 	_add_clouds()
 	_add_birds()
@@ -48,6 +56,10 @@ func _ready() -> void:
 
 ## Whether what lies beyond the terrace is drawn.
 func show_far(on: bool, behind: bool) -> void:
+	var reach := 34.0 if on else 13.0
+	for node: MultiMeshInstance3D in _low:
+		if node.visibility_range_end != reach:
+			node.visibility_range_end = reach
 	for node: Node3D in _far:
 		if node.visible != on:
 			node.visible = on
@@ -71,8 +83,7 @@ func _leaf(root: Color, tip: Color, tall: float, sway: float, smoky: bool) -> Sh
 	material.set_shader_parameter(&"tall", tall)
 	material.set_shader_parameter(&"sway", sway)
 	material.set_shader_parameter(&"smoky", 1.0 if smoky else 0.0)
-	if smoky:
-		P82Smoke.of(self).share(material)
+	P82Smoke.of(self).share(material)
 	return material
 
 
@@ -166,7 +177,7 @@ func _add_grass() -> void:
 			places.append(Transform3D(basis_, at))
 		var box_ := AABB(Vector3(-24, -1, strip * STRIP - 0.5), Vector3(38, 3, STRIP + 1.0))
 		for node: MultiMeshInstance3D in [_many(blade, places, [], green, box_), _many(flower, flowers, colors, stalk, box_)] as Array[MultiMeshInstance3D]:
-			node.visibility_range_end = 42.0
+			_low.append(node)
 
 
 ## Old olive trees, the tree of peace.
@@ -195,6 +206,146 @@ func _add_olives() -> void:
 		solid.position = tree.position + Vector3.UP * 1.5
 		add_child(solid)
 	model.free()
+
+
+## A cypress one meter high: many small flames of leaves that lie close to the stem, over a dark heart.
+func _grow_cypress() -> ArrayMesh:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 11
+	var places := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
+	var uvs := PackedVector2Array()
+	var index := PackedInt32Array()
+	var sun := Vector3(0.74, 0.60, 0.40).normalized()
+	var spindle := func(y: float) -> float: return 0.12 + 0.88 * pow(maxf(sin(pow(clampf(y, 0.0, 1.0), 0.62) * PI), 0.0), 0.7)
+	for ring: int in 13:
+		for k: int in 9:
+			var a := TAU * k / 8.0
+			var y := 0.02 + 0.94 * ring / 12.0
+			var way := Vector3(cos(a), 0.2, sin(a)).normalized()
+			places.append(Vector3(cos(a), 0, sin(a)) * (spindle.call(y) as float) * (0.70 if ring < 12 else 0.0) + Vector3.UP * y)
+			normals.append(way)
+			colors.append(Color(0.30, 0.4, 0.5, 1.0))
+			uvs.append(Vector2(0.5, 0.0))
+			if ring < 12 and k < 8:
+				var at := ring * 9 + k
+				index.append_array([at, at + 9, at + 1, at + 1, at + 9, at + 10])
+	for i: int in 1600:
+		var y := pow(dice.randf(), 0.85) * 0.97
+		var a := dice.randf() * TAU
+		var out := Vector3(cos(a), 0, sin(a))
+		var side := out.cross(Vector3.UP).rotated(out, dice.randf_range(-0.35, 0.35))
+		var r := (spindle.call(y) as float) * dice.randf_range(0.66, 1.0)
+		var long_ := dice.randf_range(0.022, 0.050)
+		var wide := dice.randf_range(0.055, 0.10)
+		var first := places.size()
+		var lit := clampf(0.55 + 0.6 * out.dot(sun), 0.12, 1.0)
+		for k: int in 3:
+			var t := k / 2.0
+			var there := out * (r + 0.13 * t * (1.0 - 0.35 * t)) * (1.0 if y + long_ * t < 0.97 else 0.5) + Vector3.UP * (y + long_ * t)
+			for s: float in [-1.0, 1.0]:
+				places.append(there + side * s * wide * [0.55, 1.0, 0.35][k])
+				normals.append((out + side * s * 0.45 + Vector3.UP * 0.25).normalized())
+				colors.append(Color(0.45 + 0.55 * t, lit, float(i % 97) / 97.0, t))
+				uvs.append(Vector2(s * 0.5 + 0.5, t))
+		index.append_array([first, first + 2, first + 1, first + 1, first + 2, first + 3, first + 2, first + 4, first + 3, first + 3, first + 4, first + 5])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = places
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = index
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+func _add_cypresses() -> void:
+	var leaves := ShaderMaterial.new()
+	leaves.shader = CYPRESS
+	P82Smoke.of(self).share(leaves)
+	var bark := FinaleFigures.stone(Color("#5a4a3a"), 0.95, 0.0, 0.0)
+	bark.shader = P82Smoke.STONE
+	P82Smoke.of(self).share(bark)
+	for i: int in CYPRESSES.size():
+		var tree := CYPRESSES[i]
+		var node := part(_cypress, Vector3(tree.x, 0.10, tree.y))
+		node.material_override = leaves
+		node.visibility_range_end = 0.0
+		node.rotation.y = i * 1.9
+		node.scale = Vector3(tree.w, tree.z, tree.w)
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var stem := part(Blocks.cylinder_mesh(Vector3(0.17, 0.7, 0.17), "#ffffff"), Vector3(tree.x, 0.2, tree.y))
+		stem.material_override = bark
+		var solid := CollisionShape3D.new()
+		var shape := CylinderShape3D.new()
+		shape.radius = tree.w * 0.75
+		shape.height = 3.0
+		solid.shape = shape
+		solid.position = Vector3(tree.x, 1.5, tree.y)
+		add_child(solid)
+
+
+## Rosemary, in low dark cushions at the foot of the cliff and of the parapet.
+func _add_shrubs() -> void:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 17
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_color(Color.WHITE)
+	for i: int in 80:
+		var a := dice.randf() * TAU
+		var lean := sqrt(dice.randf())
+		var out := Vector3(cos(a), 0, sin(a))
+		var way := (Vector3.UP * (1.05 - lean * 0.75) + out * lean).normalized()
+		var side := way.cross(Vector3(dice.randf() - 0.5, dice.randf() - 0.5, dice.randf() - 0.5)).normalized() * 0.011
+		var foot := out * 0.16 * lean
+		var tip := foot + way * dice.randf_range(0.30, 0.44)
+		var bend := foot.lerp(tip, 0.6) + out * 0.02
+		tool.set_normal((way + out * 0.5).normalized())
+		for corner: Vector3 in [foot - side * 0.4, foot + side * 0.4, bend + side, foot - side * 0.4, bend + side, bend - side, bend - side, bend + side, tip] as Array[Vector3]:
+			tool.add_vertex(corner)
+	var mesh := tool.commit()
+	var strips: Dictionary[int, Array] = {}
+	var last := Vector2(99, 99)
+	for spot: Array in _spots.grass:
+		var by_wall := absf(float(spot[0]) + 5.0) < 1.6
+		if dice.randf() > (0.13 if by_wall else 0.045) or last.distance_to(Vector2(spot[0], spot[2])) < 0.5:
+			continue
+		last = Vector2(spot[0], spot[2])
+		strips.get_or_add(floori(last.y / STRIP), []).append(Transform3D(Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3(1, dice.randf_range(0.8, 1.15), 1) * dice.randf_range(0.7, 1.55)), Vector3(last.x, float(spot[1]) - 0.03, last.y)))
+	var green := _leaf(Color("#1c2415"), Color("#7c8c69"), 0.42, 0.03, true)
+	for strip: int in strips:
+		var places: Array[Transform3D] = []
+		places.assign(strips[strip])
+		_low.append(_many(mesh, places, [], green, AABB(Vector3(-24, -1, strip * STRIP - 0.5), Vector3(38, 3, STRIP + 1.0))))
+
+
+## Tells the ground what stands on it, for the shadows it draws: the row is worked out there, and
+## `ropes` is how many of them lie in coils.
+func stand(ropes: int) -> void:
+	var there: Array[Vector4] = [Vector4(P82People.MARCO.x, P82People.MARCO.z, 1.8, 0.36), Vector4(P82Finds.BELL.x, P82Finds.BELL.z - 0.62, 2.5, -0.13), Vector4(P82Finds.BELL.x, P82Finds.BELL.z + 0.62, 2.5, -0.13),
+			Vector4(P82Finds.BRAZIER.x, P82Finds.BRAZIER.z, 0.95, -0.36)]
+	for i: int in 4:
+		var along := Vector3(-0.66 + 0.44 * i, 0, 0).rotated(Vector3.UP, deg_to_rad(38.0))
+		there.append(Vector4(P82Finds.BENCH.x + along.x, P82Finds.BENCH.z + along.z, 0.47, -0.27))
+	for ring: Vector3 in P82Release.RINGS:
+		if ring.y < 1.0:
+			there.append(Vector4(P82Knot.MIDDLE.x - sin(ring.x) * (ring.z + 0.2), P82Knot.MIDDLE.z + cos(ring.x) * (ring.z + 0.2), 0.88, -0.22))
+	for i: int in ropes:
+		var coil := P82Knot.MIDDLE + P82Knot.coil_middle(i)
+		there.append(Vector4(coil.x, coil.z, 0.30, -0.86))
+	var many := there.size()
+	there.resize(24)
+	var trees: Array[Vector4] = CYPRESSES.duplicate()
+	trees.resize(8)
+	var ground := FinaleGround.of(self).material_of("p82_floor")
+	ground.set_shader_parameter(&"standing", there)
+	ground.set_shader_parameter(&"standing_count", many)
+	ground.set_shader_parameter(&"trees", trees)
+	ground.set_shader_parameter(&"trees_count", CYPRESSES.size())
 
 
 func _tuft(blades: int, tall: float, wide: float, blooms: bool) -> ArrayMesh:
