@@ -4,7 +4,6 @@ shader_type spatial;
 // outside and from within, and soft everywhere: a fine bright core, streaks of dust, and a wide faint veil.
 // It is as far away as its core, or a little nearer, so rock in front of it hides it.
 render_mode unshaded, blend_add, cull_front, depth_draw_never, shadows_disabled, fog_disabled;
-#include "res://game/finale/finale_detail.gdshaderinc"
 
 uniform float ground = 1000.0; // How far below the core the ground is.
 uniform sampler2D dust : repeat_enable, filter_linear_mipmap;
@@ -22,17 +21,11 @@ uniform vec4 own = vec4(0.0, -100.0, 0.0, 0.0); // The player's own light, in th
 uniform vec3 gold : source_color = vec3(1.0, 0.5, 0.1);
 
 varying vec3 there;
-// The camera, the player and their light, as the shaft sees them.
-varying flat vec3 from;
-varying flat vec3 me;
-varying flat vec3 mine;
+
+const int STEPS = 11;
 
 void vertex() {
 	there = VERTEX;
-	mat4 back = inverse(MODEL_MATRIX);
-	from = (back * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
-	me = (back * vec4(who, 1.0)).xyz;
-	mine = (back * vec4(own.xyz, 1.0)).xyz;
 }
 
 // How much light there is at a distance along the arm.
@@ -48,6 +41,8 @@ float near_eye(float k) {
 }
 
 void fragment() {
+	mat4 back = inverse(MODEL_MATRIX);
+	vec3 from = (back * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
 	vec3 way = normalize(there - from);
 	float stop = way.z < -0.0001 ? max((-ground - from.z) / way.z, 0.0) : 100000.0;
 	float aslant = max(1.0 - way.y * way.y, 0.0006);
@@ -55,9 +50,7 @@ void fragment() {
 	float slant = sqrt(max(aslant, 0.0));
 	float s_middle = clamp(from.y + way.y * max(middle, 0.0) + half_long + begin, begin, begin + half_long * 2.0);
 	float broad = mix(7.5, 3.2, sqrt(clamp(s_middle / whole, 0.0, 1.0)));
-	// A small card looks in fewer places, and closer to the core.
-	int steps = finale_detail > 0.75 ? 11 : finale_detail > 0.25 ? 8 : 5;
-	float reach = broad * mix(1.9, 2.4, finale_detail) / slant;
+	float reach = broad * 2.4 / slant;
 	float low = max(middle - reach, 0.0);
 	float high = middle + reach;
 	float ends_a = (-half_long - 2.0 - from.y) / (abs(way.y) < 0.0001 ? 0.0001 : way.y);
@@ -67,16 +60,14 @@ void fragment() {
 	vec3 light = vec3(0.0);
 	vec3 nearest = from + way * max(middle, 0.0);
 	if (high > low && low < stop && dot(nearest.xz, nearest.xz) < broad * broad * 6.0) {
-		float size = (high - low) / float(steps);
+		vec3 me = (back * vec4(who, 1.0)).xyz;
+		float size = (high - low) / float(STEPS);
 		float t = TIME;
 		float veil = 0.0;
 		float streaks = 0.0;
-		for (int i = 0; i < steps; i++) {
+		for (int i = 0; i < STEPS; i++) {
 			float k = low + (float(i) + 0.5) * size;
 			float seen = clamp((stop - k) / size + 0.5, 0.0, 1.0);
-			if (seen <= 0.0) {
-				break; // The rest is under the ground.
-			}
 			vec3 p = from + way * k;
 			float s = p.y + half_long + begin;
 			float u = clamp(s / whole, 0.0, 1.0);
@@ -102,6 +93,7 @@ void fragment() {
 		streaks = 1.0 - exp(-streaks * 0.36);
 		core = 1.0 - exp(-core * 1.6);
 		// Round the player's own light the white gives way, and the dust is gold.
+		vec3 mine = (back * vec4(own.xyz, 1.0)).xyz;
 		float in_here = own.w * step(length(mine.xz), 3.5) * along(mine.y + half_long + begin);
 		float to_mine = max(dot(mine - from, way), 0.0);
 		float off = distance(from + way * to_mine, mine);
