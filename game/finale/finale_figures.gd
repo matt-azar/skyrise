@@ -82,7 +82,9 @@ static func look(kind: String, color := Color.TRANSPARENT) -> ShaderMaterial:
 	return material
 
 
-## Gives a shader that includes figure_carving.gdshaderinc its two pictures.
-static func carve(material: ShaderMaterial) -> void:
+## Gives a shader that includes figure_carving.gdshaderinc its two pictures, and any of its values.
+static func carve(material: ShaderMaterial, values: Dictionary[StringName, Variant] = {}) -> void:
 	material.set_shader_parameter(&"figure_tool", TOOL)
 	material.set_shader_parameter(&"figure_worn", WORN)
+	for key: StringName in values:
+		material.set_shader_parameter(key, values[key])

@@ -54,6 +54,13 @@ func glow(strength: float) -> void:
 	_glow.set_shader_parameter(&"strength", strength)
 
 
+## For people: stone that the rain has pitted, with mud in its hollows.
+static func flesh(color: Color, base: float, muddy := 0.9) -> ShaderMaterial:
+	var material := stone(color, base, muddy)
+	FinaleFigures.carve(material, {&"carved": 1.0, &"mud": Color(0.105, 0.058, 0.03), &"marks": 1.0, &"pits": 1.0, &"wear": 1.0, &"grime": 0.95, &"dust": Color(0.13, 0.09, 0.055, 0.5)})
+	return material
+
+
 static func stone(color: Color, base: float, muddy := 0.9) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = STONE

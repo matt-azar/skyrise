@@ -78,6 +78,13 @@ func stone(color: Color, rock := 0.0, gilt := 0.2, metal := 0.0, lit := Vector2(
 
 
 ## One of the things, standing in the hall.
+## For people: chiseled, rubbed bright where they are raised, and dusty with gold.
+func flesh(color: Color, gilt := 0.2, lit := Vector2(1, 0)) -> ShaderMaterial:
+	var material := stone(color, 0.0, gilt, 0.0, lit)
+	FinaleFigures.carve(material, {&"carved": 1.0, &"marks": 0.75, &"pits": 0.65, &"wear": 0.7, &"grime": 0.85, &"dust": Color(0.42, 0.33, 0.19, 0.45)})
+	return material
+
+
 func put(name: String, material: Material, at: Vector3, parent: Node3D = self) -> MeshInstance3D:
 	var node := part(thing(name), at, parent)
 	node.material_override = material
@@ -109,7 +116,8 @@ func _turn_to(angle: float) -> void:
 func _hang_wheel() -> void:
 	_wheel = pivot(CENTER)
 	var gold := stone(Color("#2a221a"), 0.0, 0.62)
-	var kings := stone(Color("#8d7f69"), 0.0, 0.55)
+	var kings := flesh(Color("#8d7f69"), 0.55)
+	kings.set_shader_parameter(&"cut_size", 0.3)
 	for material: ShaderMaterial in [gold, kings]:
 		material.set_shader_parameter(&"below_wheel", false)
 		material.set_shader_parameter(&"rim", 1.5)
@@ -181,7 +189,7 @@ func _add_light() -> void:
 func _add_crowd() -> void:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 7
-	var people := stone(Color("#857a6b"), 0.0, 0.0)
+	var people := flesh(Color("#857a6b"), 0.0)
 	var weights := stone(Color("#6a625a"), 1.0, 0.0)
 	var purses := stone(Color("#6b5a42"), 0.35, 0.0)
 	for material: ShaderMaterial in [people, weights, purses]:

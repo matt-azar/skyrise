@@ -24,7 +24,7 @@ func _ready() -> void:
 	var field := B15Field.of(self)
 	var tomb: Dictionary = field.places.tombs[0]
 	var at := B15Field.tomb_at(tomb)
-	var flesh := field.stone(Color("#a8917f"), 0.55, Vector2(0.5, 0))
+	var flesh := field.flesh(Color("#a8917f"), 0.55, Vector2(0.5, 0))
 	flesh.set_shader_parameter(&"rim", 1.3)
 	flesh.set_shader_parameter(&"soot", 0.25)
 	flesh.set_shader_parameter(&"depth", 0.12)

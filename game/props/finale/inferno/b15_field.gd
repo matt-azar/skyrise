@@ -96,6 +96,13 @@ func stone(color: Color, meters := 0.9, seen := Vector2(0.2, 0.0)) -> ShaderMate
 	return material
 
 
+## For people: cracked by the heat, black in the hollows, and with ash on whatever is level.
+func flesh(color: Color, meters := 0.9, seen := Vector2(0.2, 0.0)) -> ShaderMaterial:
+	var material := stone(color, meters, seen)
+	FinaleFigures.carve(material, {&"carved": 1.0, &"marks": 0.6, &"pits": 0.9, &"wear": 0.7, &"grime": 0.95, &"dust": Color(0.09, 0.075, 0.07, 0.7)})
+	return material
+
+
 ## What a thing near a fire is told about it: where it is, how hot the stone and how strong the fire.
 static func own(at: Vector3, heat: float, fire: float) -> Color:
 	return Color(at.x, at.y, at.z, roundf(clampf(heat, 0.0, 1.0) * 20.0) + minf(fire * 0.5, 0.95))
@@ -150,7 +157,7 @@ static func lid_at(tomb: Dictionary) -> Transform3D:
 func _add_tombs() -> void:
 	var tombs := stone(EMBER)
 	var lids := stone(EMBER)
-	var people := stone(Color("#b09d8c"), 0.6)
+	var people := flesh(Color("#b09d8c"), 0.6)
 	people.set_shader_parameter(&"rim", 2.6)
 	people.set_shader_parameter(&"soot", 0.35)
 	people.set_shader_parameter(&"depth", 0.25)
@@ -269,7 +276,7 @@ func _add_fires() -> void:
 
 
 func _add_furies() -> void:
-	var material := stone(Color("#c89f86"), 0.7, Vector2(1, 0))
+	var material := flesh(Color("#c89f86"), 0.7, Vector2(1, 0))
 	material.set_shader_parameter(&"rim", 4.5)
 	material.set_shader_parameter(&"own", own(TOWER + Basis(Vector3.UP, deg_to_rad(35.0)) * Vector3(0.4, 0.6, 7.0), 0.0, 1.9))
 	material.set_shader_parameter(&"wide", 4.5)
