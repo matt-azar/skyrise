@@ -27,13 +27,14 @@ FIGURES = {
     # The two who hold each other up: she leans on him and points.
     "p85_points": {"body": WOMAN, "hair": True, "pose": {**STAND, "bend": (-6, -6, 10), "head": (-20, -14, 6), "arm_r": ((-0.12, 0.62, 0.9), (0.02, 0.62, 1)), "hand_r": (0, 0.5, 1), "arm_l": ((0.75, 0.05, 0.25), (0.8, -0.25, 0.45)), "curl_l": 0.3, "curl_r": 0.3},
                    "cloth": {"kind": "cloak", "length": 1.30, "open": 0.2}, "faces": 11000},
-    # Those who go round, silent and devout, and look as they pass.
+    # Those who go round, silent and devout, and look as they pass. What they wear is short and torn, so that their
+    # starved legs show: in long cloaks a row of them looks like cones from the tree.
     "p85_walk_a": {"body": THIN, "hair": True, "pose": {"leg_l": ((0.08, -1, 0.42), (0.02, -1, 0.02)), "leg_r": ((-0.08, -1, -0.28), (0, -0.85, -0.55)), "foot_r": (0, -0.75, 0.6), "bend": (10, 0, 0), "head": (6, -36, 0), "arm_l": ((0.16, -1, -0.12), (0.0, -0.9, 0.35)), "arm_r": ((-0.16, -1, 0.22), (0.1, -0.75, 0.6))},
-                   "cloth": {"kind": "cloak", "length": 1.30, "open": 0.25, "wind": (0, 0, -2.4)}, "faces": 4200},
-    "p85_walk_b": {"body": OLD, "pose": {"leg_l": ((0.08, -1, -0.24), (0.0, -0.9, -0.45)), "leg_r": ((-0.08, -1, 0.36), (-0.02, -1, 0.02)), "foot_l": (0, -0.75, 0.6), "bend": (20, 0, 0), "head": (14, -22, 0), "arm_l": ((0.20, -0.8, 0.5), (-0.65, 0.45, 0.5)), "arm_r": ((-0.20, -0.8, 0.5), (0.65, 0.40, 0.5))},
-                   "cloth": {"kind": "shroud", "length": 1.62, "face": True, "wind": (0, 0, -2.0)}, "faces": 4200},
+                   "cloth": {"kind": "cloak", "length": 0.66, "open": 0.25, "torn": 0.3, "wind": (0, 0, -2.4)}, "faces": 4200},
+    "p85_walk_b": {"body": OLD, "pose": {"leg_l": ((0.08, -1, -0.24), (0.0, -0.9, -0.45)), "leg_r": ((-0.08, -1, 0.36), (-0.02, -1, 0.02)), "foot_l": (0, -0.75, 0.6), "bend": (20, 0, 0), "head": (14, -22, 0), "arm_l": ((0.20, -0.8, 0.5), (-0.65, 0.45, 0.5)), "arm_r": ((-0.30, -0.6, 0.8), (0.1, -0.2, 1))},
+                   "cloth": {"kind": "shroud", "length": 0.95, "face": True, "torn": 0.35, "wind": (0, 0, -2.0)}, "faces": 4200},
     "p85_walk_c": {"body": WOMAN, "hair": True, "pose": {"leg_l": ((0.07, -1, 0.34), (0.02, -1, 0.0)), "leg_r": ((-0.07, -1, -0.22), (0, -0.88, -0.45)), "foot_r": (0, -0.75, 0.6), "bend": (6, -12, 0), "head": (8, -28, -5), "arm_l": ((0.45, -0.62, 0.55), (0.35, -0.05, 1)), "arm_r": ((-0.14, -1, 0.05), (0.12, -0.9, 0.4))},
-                   "cloth": {"kind": "cloak", "length": 1.34, "wind": (0, 0, -2.2)}, "faces": 4200},
+                   "cloth": {"kind": "cloak", "length": 0.98, "torn": 0.2, "wind": (0, 0, -2.2)}, "faces": 4200},
     # Too tired to walk, against the rock.
     "p85_sits": {"body": THIN, "hair": True, "pose": {"leg_l": ((0.25, 0.42, 0.9), (0.02, -1, 0.10)), "leg_r": ((-0.30, 0.06, 1), (0.25, -0.12, 1)), "bend": (30, 0, 0), "head": (20, 24, 0), "arm_l": ((0.22, -0.55, 0.85), (-0.60, 0.05, 0.75)), "arm_r": ((-0.35, -0.9, 0.35), (0.1, -0.6, 0.8)), "curl_l": 0.3}, "faces": 4200},
 }

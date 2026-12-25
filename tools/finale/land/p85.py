@@ -152,11 +152,19 @@ def bed(s, y):
 def cliff_face(s, y):
     """How far out the cliff stands at a height."""
     b = bed(s, y) / BED
+    b = b + 0.30 * np.sin(b * 2.3 + 0.7) # Some beds are thick and some thin.
     which = np.floor(b)
     layer = b - which
-    each = stands_out(which, s, 6.5, 12)
-    # Each bed stands out by its own amount, is undercut below and round above.
-    ledge = 0.95 * each - 0.42 * ease(0.20, 0.02, layer) - 0.30 * ease(0.72, 1.0, layer) ** 2
+    # Every bed is broken into blocks. They stand out by their own amounts, with a crack between two.
+    q = s / (2.3 + 1.9 * rock._hash(np.column_stack([which, which * 0, which * 0]).astype(np.int64), 61)) + which * 0.37 + 0.10 * flat_noise(s, y, 1.6, 63, 2)
+    i = np.floor(q)
+    beside = np.minimum(q - i, i + 1 - q)
+    block = rock._hash(np.column_stack([which, i, np.zeros_like(i)]).astype(np.int64), 62)
+    each = 0.55 * stands_out(which, s, 6.5, 12) + 0.45 * block
+    fallen = (block < 0.16) * ease(1.5, 3.0, y)
+    # A bed is undercut below, flat before and worn at its brow, some more than others.
+    worn = 0.10 + 0.22 * rock._hash(np.column_stack([which, i, np.ones_like(i)]).astype(np.int64), 64)
+    ledge = 1.05 * each - 0.75 * fallen - 0.45 * ease(0.16, 0.03, layer) - 0.34 * ease(1 - worn, 1.0, layer) - 0.42 * ease(0.055, 0.0, beside)
     folds = 1.5 * np.abs(np.sin(s * 0.15 + 0.6 + 0.02 * y)) + 0.8 * np.abs(np.sin(s * 0.37 + 0.12 * y + 2.0)) + 0.5 * flat_noise(s, y, 4.0, 13, 3)
     folds = folds * (0.45 + 0.55 * ease(2.0, 6.0, y))
     # Two long ledges where things grow, and the cliff stands back above them.
@@ -193,7 +201,7 @@ def land(p, fine=True):
     south = np.maximum(south, y - steps(8.4 - 0.50 * out + 1.8 * flat_noise(s, out, 4.5, 22, 2)))
     south = south + 0.9 * (0.5 - stands_out(np.floor(bed(s, y) / BED), out, 5.0, 23)) * ease(0.5, 2.5, y)
     cliff = join(cliff, north * 0.85, south * 0.85, k=1.2)
-    d = rough(q, cliff, 0.26, 1.7, 31, 4)
+    d = rough(q, cliff, 0.20, 1.1, 31, 4)
     # The terrace, and the drop beyond its edge.
     edge = EDGE + 1.1 * flat_noise(s, s * 0, 7.0, 41, 3)
     drop = out - edge - 0.18 * np.maximum(-y, 0) - 0.5 * flat_noise(s, y, 3.0, 43, 3)
@@ -288,7 +296,7 @@ if __name__ == "__main__":
     if "ground" in wanted:
         carve("p85_ground", lambda p: np.maximum(land(p), is_ground(p)), ((-17, -1.5, -31), (13, 1.1, 32)), cell=0.13, keys=keys, faces=60000, solid=60000, chunk=12, paint=paint, stands=crowns)
     if "cliff" in wanted:
-        carve("p85_cliff", lambda p: np.maximum(land(p), -is_ground(p, -0.35)), ((-20, -16, -42), (24, 25, 42)), cell=0.24, keys=keys, faces=122000, solid=60000, chunk=20, paint=paint, stands=crowns)
+        carve("p85_cliff", lambda p: np.maximum(land(p), -is_ground(p, -0.35)), ((-20, -16, -42), (24, 25, 42)), cell=0.17, keys=keys, faces=135000, solid=60000, chunk=20, paint=paint, stands=crowns)
     if "far" in wanted:
         carve("p85_far", far, ((-110, -62, -205), (125, 118, 205)), cell=2.4, keys=keys, faces=40000, solid=300, chunk=70, paint=far_paint)
         carve("p85_low", far, ((-220, -312, -330), (125, -54, 330)), cell=8.0, keys=keys, faces=6000, solid=300, chunk=200, paint=far_paint)
