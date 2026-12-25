@@ -1,10 +1,7 @@
 [gd_scene format=4]
-; built from 527dba2a0062edfa8be0813f61704d00 as 433258e18e081f4689326d0cc44900ff
+; built from 139627175239ecd873913783e78fc997 as 24701febee92f5c48d56c815160cb321
 
-[sub_resource type="StandardMaterial3D" id="paint_3da208750d"]
-resource_name = "#5f3f26 r0.7"
-albedo_color = Color(0.37254903, 0.24705882, 0.14901961, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_3bac5d4be2"]
 resource_name = "#9c7a50 r0.8"
@@ -18,8 +15,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_3da208750d"),
-"name": "#5f3f26 r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,

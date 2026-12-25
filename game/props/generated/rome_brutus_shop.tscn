@@ -1,16 +1,12 @@
 [gd_scene format=4]
-; built from 0edfdaeed957348347cb85acffde89c7 as ecc19a4e52e87d2f620a2580eda183a5
+; built from d09ad82124b6cec506d199ca6246b773 as 943e6780e99297c4b7b4a7f803f167ca
 
 [ext_resource type="Material" path="res://art/materials/rome_blocks.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/rome_roof.tres" id="ext_2"]
-[ext_resource type="Material" path="res://art/materials/rome_timber.tres" id="ext_3"]
-[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_4"]
-[ext_resource type="Script" path="res://game/props/rome/brutus_look.gd" id="ext_5"]
-
-[sub_resource type="StandardMaterial3D" id="paint_8289e5566a"]
-resource_name = "#3b271a r0.7"
-albedo_color = Color(0.23137255, 0.15294118, 0.101960786, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/rome_roof.tres" id="ext_3"]
+[ext_resource type="Material" path="res://art/materials/rome_timber.tres" id="ext_4"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_5"]
+[ext_resource type="Script" path="res://game/props/rome/brutus_look.gd" id="ext_6"]
 
 [sub_resource type="StandardMaterial3D" id="paint_3d91dbb960"]
 resource_name = "#34322f r0.6 m0.6"
@@ -25,8 +21,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_8289e5566a"),
-"name": "#3b271a r0.7",
+"material": ExtResource("ext_2"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -37,7 +33,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 216,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4A"),
-"material": ExtResource("ext_4"),
+"material": ExtResource("ext_5"),
 "name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -61,7 +57,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": ExtResource("ext_3"),
+"material": ExtResource("ext_4"),
 "name": "rome_timber",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -86,7 +82,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": ExtResource("ext_2"),
+"material": ExtResource("ext_3"),
 "name": "rome_roof",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -99,7 +95,7 @@ blend_shape_mode = 0
 size = Vector3(1.9, 2.3, 0.12)
 
 [node name="RomeBrutusShop" type="StaticBody3D" unique_id=1276486054]
-script = ExtResource("ext_5")
+script = ExtResource("ext_6")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

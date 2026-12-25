@@ -1,18 +1,14 @@
 [gd_scene format=4]
-; built from 2aeb18e062196db289883faecb725e32 as f9e0b81b92cb92c55737cacb766b027a
+; built from 65ce6e3216c9a19d14787079f1459961 as 06d3f791045ab318aeccddc2eff7b18d
 
-[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/rome/heavens_moon_box.gd" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/rome/heavens_moon_box.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_d32fa2415e"]
 resource_name = "#2c2622 r0.8"
 albedo_color = Color(0.17254902, 0.14901961, 0.13333334, 1)
 roughness = 0.8
-
-[sub_resource type="StandardMaterial3D" id="paint_2dc94e54c0"]
-resource_name = "#5a3a22 r0.7"
-albedo_color = Color(0.3529412, 0.22745098, 0.13333334, 1)
-roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="paint_5d87d3217d"]
 resource_name = "#4e4f4d r0.6 m0.6"
@@ -33,7 +29,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA"),
-"material": ExtResource("ext_1"),
+"material": ExtResource("ext_2"),
 "name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -58,8 +54,8 @@ _surfaces = [{
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
 "lods": [0.16560502, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA")],
-"material": SubResource("paint_2dc94e54c0"),
-"name": "#5a3a22 r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -103,7 +99,7 @@ size = Vector3(0.52, 0.79999995, 0.32)
 size = Vector3(0.55, 1.75, 0.38)
 
 [node name="RomeHeavensMoonBox" type="StaticBody3D" unique_id=839405363]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

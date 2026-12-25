@@ -38,7 +38,7 @@ func _ready() -> void:
 	_rod = pivot(Vector3(0.05, 0.62, 0.1))
 	var cane: Array[Vector3] = [Vector3(0, 0, 0.5), Vector3(0.08, 0.28, -0.3), Vector3(0.18, 0.62, -0.95), TIP - Vector3(0.05, 0.62, 0.1)]
 	tube(cane, 0.011, "#8a6a3a r0.6", _rod)
-	cylinder(0.02, 0.3, Vector3(0.03, 0.08, 0.36), "#3b271a r0.7", _rod).rotation.x = PI / 2.0 - 0.32
+	cylinder(0.02, 0.3, Vector3(0.03, 0.08, 0.36), "rome_oak", _rod).rotation.x = PI / 2.0 - 0.32
 	_cork = pivot(FLOAT_AT)
 	ball(0.03, Vector3.ZERO, "#a88454 r0.9", _cork)
 	cylinder(0.005, 0.09, Vector3(0, 0.05, 0), "#8a2a20 r0.4", _cork)

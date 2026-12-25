@@ -14,8 +14,8 @@ var _spoon: Node3D
 
 
 func _ready() -> void:
-	_spoon = pivot(Vector3(0.05, 1.12, 0))
-	var stick := tube([Vector3(0, -0.1, 0), Vector3(0.1, 0.16, 0.02)] as Array[Vector3], 0.008, "#6b4a2f r0.75", _spoon)
+	_spoon = pivot(Vector3(0.04, 1.13, 0))
+	var stick := tube([Vector3(0, -0.1, 0), Vector3(0.1, 0.16, 0.02)] as Array[Vector3], 0.008, "rome_timber_moving", _spoon)
 	stick.name = "Stick"
 	RomeFlame.add(self, Vector3(-0.09, 0.8, 0.1), 0.15)
 	RomeFlame.add(self, Vector3(0.1, 0.8, 0.05), 0.12)

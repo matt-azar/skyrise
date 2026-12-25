@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 52a89505dee9e334775e09348948b4ef as 85dee60d3178d527339ae025c01a2b83
+; built from 2a04e7fbc26506de8e1b14a9a0273602 as 50dbe49007c9ff0459f5a9a2da553c6d
 
-[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_3da208750d"]
-resource_name = "#5f3f26 r0.7"
-albedo_color = Color(0.37254903, 0.24705882, 0.14901961, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_f090ac10ea"]
 resource_name = "#a8822f r0.5 m0.4"
@@ -37,8 +33,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYA"),
-"material": SubResource("paint_3da208750d"),
-"name": "#5f3f26 r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -128,6 +124,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.03)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 size = Vector3(0.54, 0.1, 0.46)
 prompt = "Sit down"

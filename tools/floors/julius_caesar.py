@@ -92,9 +92,7 @@ SHELL = {
     "rome_torch": prop([b(0.09, 0.16, 0.025, 0, 0, 0.012, IRON), tube([[0, 0.08, 0.02], [0, 0.05, 0.1], [0, 0.1, 0.13]], 0.012, IRON),
                         lathe([[0.012, 0], [0.02, 0.18], [0.045, 0.3], [0.055, 0.34], [0.04, 0.345], [0, 0.33]], 0, -0.08, 0.13, IRON, sides=10, )], script="rome/rome_torch", merge=True),
     # Set on a table. It can be put out and lit.
-    "rome_oil_lamp": prop([lathe([[0, 0], [0.032, 0], [0.036, 0.008], [0.052, 0.022], [0.05, 0.036], [0.02, 0.044], [0, 0.04]], 0, 0, 0, CLAY, sides=16),
-                           tube([[0, 0.024, 0.04], [0, 0.026, 0.08], [0, 0.034, 0.094]], 0.012, CLAY), tube([[0, 0.03, -0.048], [0, 0.05, -0.075], [0, 0.028, -0.085], [0, 0.018, -0.05]], 0.005, CLAY)],
-                          script="rome/rome_oil_lamp", merge=True),
+    "rome_oil_lamp": prop([find("lamp", 0, 0, 0, -90, 1.25)], script="rome/rome_oil_lamp", merge=True),
     # A tall bronze lamp stand with one flame.
     "rome_lamp_stand": prop([*[tube([[0, 0.12, 0], [0.1 * math.cos(a), 0.08, 0.1 * math.sin(a)], [0.17 * math.cos(a), 0, 0.17 * math.sin(a)]], 0.012, BRONZE) for a in (0.5, 2.6, 4.7)],
                              lathe([[0.02, 0], [0.012, 0.05], [0.014, 0.6], [0.02, 0.62], [0.012, 0.65], [0.012, 1.18], [0.03, 1.22], [0.09, 1.25], [0.095, 1.27], [0, 1.255]], 0, 0.1, 0, BRONZE, sides=14),
@@ -110,8 +108,8 @@ SHELL = {
     "rome_bench": prop([s(1.5, 0.09, 0.42, 0, 0.36, 0, CARVED, r=0.02), *[s(0.16, 0.36, 0.36, x, 0, 0, CARVED, r=0.02) for x in (-0.52, 0.52)]], merge=True, seats=[{"at": [x, 0.45, 0], "size": [0.6, 0.1, 0.4]} for x in (-0.38, 0.38)]),
     "rome_stool": prop([s(0.42, 0.045, 0.3, 0, 0.4, 0, WOOD, r=0.012), *[b(0.05, 0.42, 0.05, x, 0, z, WOOD, r=0.01) for x in (-0.16, 0.16) for z in (-0.1, 0.1)], b(0.32, 0.03, 0.03, 0, 0.14, 0, WOOD)], merge=True, seats=[{"at": [0, 0.445, 0], "size": [0.42, 0.1, 0.3]}]),
     "rome_table": prop([s(1.5, 0.06, 0.75, 0, 0.7, 0, WOOD, r=0.012), *[s(0.08, 0.7, 0.6, x, 0, 0, WOOD, r=0.015) for x in (-0.6, 0.6)], b(1.2, 0.09, 0.04, 0, 0.3, 0, WOOD)], merge=True),
-    "rome_amphora": prop([lathe([[0, 0], [0.04, 0.01], [0.05, 0.06], [0.16, 0.3], [0.19, 0.5], [0.165, 0.66], [0.07, 0.76], [0.05, 0.8], [0.05, 0.93], [0.075, 0.95], [0.075, 0.99], [0.045, 0.99], [0.045, 0.9], [0, 0.9]], 0, 0, 0, CLAY, sides=20, solid=True),
-                          *[tube([[0.05 * i, 0.93, 0], [0.13 * i, 0.93, 0], [0.15 * i, 0.82, 0], [0.13 * i, 0.68, 0]], 0.014, CLAY) for i in (-1, 1)]], merge=True),
+    "rome_amphora": prop([find("amphora", 0, 0.03, 0, solid=True), tube([[0.105 * math.cos(q * math.tau / 14), 0.27, 0.105 * math.sin(q * math.tau / 14)] for q in range(15)], 0.009, IRON, sides=5),
+                          *[tube([[0.105 * math.cos(q), 0.27, 0.105 * math.sin(q)], [0.17 * math.cos(q), 0.0, 0.17 * math.sin(q)]], 0.009, IRON, sides=5) for q in (0.5, 2.6, 4.7)]], merge=True),
     "rome_brazier": prop([lathe([[0, 0.02], [0.2, 0.05], [0.27, 0.14], [0.28, 0.2], [0.26, 0.2], [0.2, 0.1], [0, 0.08]], 0, 0.6, 0, IRON, sides=20), *[tube([[0.24 * math.cos(a), 0.68, 0.24 * math.sin(a)], [0.16 * math.cos(a), 0.35, 0.16 * math.sin(a)], [0.27 * math.cos(a), 0, 0.27 * math.sin(a)]], 0.014, IRON) for a in (0.4, 2.5, 4.6)],
                           sph(0.4, 0.13, 0.4, 0, 0.67, 0, "#ff5a1c g1.6", sides=12), hit(0.5, 0.8, 0.5, 0, 0, 0)], script="rome/rome_brazier", merge=True),
 }
@@ -149,7 +147,7 @@ def build():
             high = TALL if area == "capitol" else TOP if n == 3 else 3.75
             parts["rooms"].insert(0, {**room(f"{area}_{n}_{i}", rect, floor, ceiling, high), **({"storey": n} if n else {})})
     for area, props in kits.items():
-        wprops(f"rome_{area}", props)
+        wprops(f"rome_{area}", props, apart=True)
     for n, name in enumerate(NAMES):
         stop(31 + n, name, FLOOR, n)
     wfloor(FLOOR, 3.75, parts.pop("rooms"), parts.pop("walls"), parts.pop("props"), parts.pop("lights"), wells=[well(id, *w) for id, w in WELLS.items()] + parts.pop("wells", []), light_detail=0.6, **parts)

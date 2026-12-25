@@ -1,16 +1,12 @@
 [gd_scene format=4]
-; built from 795934b483ea0ba61ac37b08900c2268 as 84e174587e614c5e48f75549985e58ad
+; built from e5afd087a9f8bdfb62cd4c801cd8e185 as 7a873c534f853f833726e2e49b14a531
 
 [ext_resource type="Material" path="res://art/materials/rome_blocks.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_crimson.tres" id="ext_2"]
 [ext_resource type="Material" path="res://art/materials/rome_marble.tres" id="ext_3"]
 [ext_resource type="Material" path="res://art/materials/rome_marble_carved.tres" id="ext_4"]
-[ext_resource type="Script" path="res://game/props/rome/forum_rostra.gd" id="ext_5"]
-
-[sub_resource type="StandardMaterial3D" id="paint_8289e5566a"]
-resource_name = "#3b271a r0.7"
-albedo_color = Color(0.23137255, 0.15294118, 0.101960786, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_5"]
+[ext_resource type="Script" path="res://game/props/rome/forum_rostra.gd" id="ext_6"]
 
 [sub_resource type="StandardMaterial3D" id="paint_f8f1fbd523"]
 resource_name = "#a37c46 r0.38 m0.45"
@@ -68,8 +64,8 @@ _surfaces = [{
 "index_count": 252,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYA"),
 "lods": [0.15858093, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A")],
-"material": SubResource("paint_8289e5566a"),
-"name": "#3b271a r0.7",
+"material": ExtResource("ext_5"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 168,
@@ -176,7 +172,7 @@ size = Vector3(0.09, 0.62, 2.9)
 size = Vector3(0.46, 0.86, 0.3)
 
 [node name="RomeForumRostra" type="StaticBody3D" unique_id=874390347]
-script = ExtResource("ext_5")
+script = ExtResource("ext_6")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

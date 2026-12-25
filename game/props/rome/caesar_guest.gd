@@ -1,13 +1,12 @@
 class_name RomeCaesarGuest
 extends Prop
-## One of the friends who came to walk with Caesar to the Senate: a cloak on a couch and a cup.
-## The cup is emptied when nobody is looking.
+## One of the friends who came to walk with Caesar to the Senate: a veiled statue lying at the table, and
+## a cup. The cup is emptied when nobody is looking.
 ##
-## The origin is where the cloak leans, on top of the couch, and +Z is toward the table.
+## The origin is at the elbows, on top of the couch, and +Z is toward the table.
 
 @export var who := "Casca"
 @export var likes := "strong"
-@export var dye := "8a2c20"
 @export_multiline var pleased := ""
 
 ## What each of them does about the wrong wine. Nobody complains to Caesar.
@@ -28,15 +27,9 @@ var _voice: Voice
 
 func _ready() -> void:
 	add_to_group(&"caesar_guests")
-	var cloak := part(RomeCaesarHouse.mesh_of("rome_caesar_cloak"), Vector3(0, 0, -0.34))
-	cloak.scale = Vector3(0.76, 0.95, 0.85)
-	var wool := RomeCaesarHouse.painted("cloth")
-	wool.set_shader_parameter(&"dye", Color(dye))
-	cloak.material_override = wool
-	cloak.set_instance_shader_parameter(&"hang", 1.0)
-	var cup := pivot(Vector3(0.24, 0.045, 0.16))
-	lathe([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.008, 0.012), Vector2(0.008, 0.045), Vector2(0.036, 0.06), Vector2(0.044, 0.1), Vector2(0.04, 0.1), Vector2(0.03, 0.066), Vector2(0, 0.06)] as Array[Vector2], Vector3.ZERO, "#9a8a6a r0.35 m0.8", cup)
-	_wine = part(Shapes.lathe(PackedVector2Array([Vector2(0.04, -0.004), Vector2(0.04, 0), Vector2(0, 0.001)]), Blocks.material("#4a0c18 r0.08"), 16), Vector3(0, 0.09, 0), cup)
+	var cup := pivot(Vector3(0.24, 0.002, 0.185)) # On the rail of the couch
+	part(RomeFinds.mesh("cup_tall"), Vector3.ZERO, cup).scale = Vector3.ONE * 0.62
+	_wine = part(Shapes.lathe(PackedVector2Array([Vector2(0.0315, -0.004), Vector2(0.0315, 0), Vector2(0, 0.001)]), Blocks.material("#4a0c18 r0.08"), 16), Vector3(0, 0.1, 0), cup)
 	box(Vector3(0.17, 0.05, 0.006), Vector3(0, -0.035, 0.222), "#e9dfc6 r0.9")
 	words(who, 0.044, Vector3(0, -0.036, 0.226), Color("2a211b"), "hand")
 	_handle = handle("Pour for " + who, Vector3(0.5, 0.44, 0.4), Vector3(0.0, 0.14, 0.1), func(player: Player) -> void: pour(player))
@@ -54,7 +47,7 @@ func pour(player: Player) -> void:
 		Captions.say(self, "His cup is full.", 2.6)
 		return
 	full = true
-	sound("rome_caesar_pour", Vector3(0.24, 0.2, 0.16), -8.0, 1.25)
+	sound("rome_caesar_pour", Vector3(0.24, 0.16, 0.185), -8.0, 1.25)
 	var kind := String(jug.data.kind)
 	Captions.say(self, pleased if kind == likes else WRONG[likes] % who, 4.2)
 	var first := not served
@@ -92,7 +85,7 @@ func _drink() -> void:
 	await get_tree().create_timer(6.0, false).timeout
 	if rome == null or not is_inside_tree():
 		return
-	rome.when_unseen(self, Vector3(0.24, 0.12, 0.16), func() -> void:
+	rome.when_unseen(self, Vector3(0.24, 0.1, 0.185), func() -> void:
 		full = false
 		_show())
 

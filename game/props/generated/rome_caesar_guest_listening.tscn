@@ -1,0 +1,11 @@
+[gd_scene format=3]
+; built from 960e48cf895bf736b03f08d540814fe3 as 239040ab9756c14591f0795fb408764d
+
+[ext_resource type="PackedScene" path="res://art/models/rome_caesar_guest_listening/rome_caesar_guest_listening.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/caesar_guest.gd" id="ext_2"]
+
+[node name="RomeCaesarGuestListening" type="StaticBody3D" unique_id=1458488523]
+script = ExtResource("ext_2")
+
+[node name="RomeCaesarGuestListening0" parent="." unique_id=1027781801 instance=ExtResource("ext_1")]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 0, 0, 0.02)
