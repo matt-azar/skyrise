@@ -417,7 +417,7 @@ def scatter(sun, around, dice):
         inside = -land.outline(p)
         water = np.minimum(way_from(land.LETHE_LINE, x, z), way_from(land.EUNOE_LINE, x, z))
         way = np.minimum(way_from(WAY, x, z), way_from(land.ACROSS_THERE, x, z) + 0.35)
-        ok = (inside > np.where(x > 112, 0.12, 0.5)) & (np.hypot(x - 124, z + 1) > np.where(x > 124, 2.9, 4.8)) & (water > 1.18) & (np.hypot(x - 35, z - 1.6) > 1.7) & (np.hypot(x - 112.5, z - 11.5) > 1.9)
+        ok = (inside > np.where(x > 112, 0.12, 0.5)) & ((np.hypot(x - 124, z + 1) > 4.85) | (x > 127.3)) & (water > 1.18) & (np.hypot(x - 35, z - 1.6) > 1.7) & (np.hypot(x - 112.5, z - 11.5) > 1.9)
         ok &= dice.random(count) < thin(x, z, way, water, p)
         x, z = x[ok], z[ok]
         return x, land.ground(p[ok]), z

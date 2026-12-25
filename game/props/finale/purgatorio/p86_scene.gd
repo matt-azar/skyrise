@@ -115,12 +115,13 @@ func _process(delta: float) -> void:
 		_ground.shine("key_a", FIRELIGHT, FIRE_ENERGY * fire * lerpf(1.0, 0.62, smoothstep(16.0, 6.5, absf(at.x))))
 		# The path gives the light of the fire back from below, and the sea does from far down.
 		_ground.shine("below", Color("#23243a").lerp(Color("#6e4630"), smoothstep(26.0, 7.0, absf(at.x)) * (1.0 - hour)), lerpf(0.34, 0.5, smoothstep(26.0, 7.0, absf(at.x))))
-		var toward := Vector3(clampf(-at.x, -30.0, 30.0) * 0.045, 0.0, 1.0).normalized()
-		_heavens.sea.set_shader_parameter(&"sun_way", Vector3(toward.x, 0.02, toward.z))
-		_heavens.sea.set_shader_parameter(&"sun_color", FIRELIGHT)
-		_heavens.sea.set_shader_parameter(&"steep", 2.4) # So that it reaches far toward whoever looks.
-		_heavens.sea.set_shader_parameter(&"moon_bright", 0.0)
-		_heavens.sea.set_shader_parameter(&"sun_bright", 0.9 * fire * smoothstep(40.0, 10.0, absf(at.x)))
+		if hour < 0.5: # By day the road on the water is the sun's own.
+			var toward := Vector3(clampf(-at.x, -30.0, 30.0) * 0.045, 0.0, 1.0).normalized()
+			_heavens.sea.set_shader_parameter(&"sun_way", Vector3(toward.x, 0.02, toward.z))
+			_heavens.sea.set_shader_parameter(&"sun_color", FIRELIGHT)
+			_heavens.sea.set_shader_parameter(&"steep", 2.4) # So that it reaches far toward whoever looks.
+			_heavens.sea.set_shader_parameter(&"moon_bright", 0.0)
+			_heavens.sea.set_shader_parameter(&"sun_bright", 0.9 * fire * smoothstep(40.0, 10.0, absf(at.x)))
 	else:
 		_ground.move("key_a", GLOW, 34.0)
 		_ground.shine("key_a", Color("#ffc98a"), lerpf(2.6, 0.7, hour) * smoothstep(26.0, 33.0, at.x) * (1.0 + 0.04 * sin(_time * 6.0)))
