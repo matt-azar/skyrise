@@ -148,7 +148,7 @@
 		"pitch": 10,
 		"moment": [
 			30.0,
-			0.5
+			0.0
 		]
 	},
 	{
@@ -275,6 +275,18 @@
 		"yaw": 190,
 		"pitch": 8,
 		"done": true
+	},
+	{
+		"name": "paradiso_9_after_lift",
+		"level": 95,
+		"finale": true,
+		"at": [
+			0.9,
+			1.67,
+			8.2
+		],
+		"yaw": 14,
+		"pitch": 0
 	},
 	{
 		"name": "paradiso_9_after_far",

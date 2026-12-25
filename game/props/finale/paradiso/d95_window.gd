@@ -88,7 +88,7 @@ func light_last() -> void:
 func shine(day: float) -> void:
 	_day.light_energy = day * 1.5
 	_day.visible = day > 0.01
-	_dusk.light_energy = (1.0 - day) * 0.5
+	_dusk.light_energy = (1.0 - day) * 1.1
 
 
 func light_lamp(on: bool, seconds := 0.0) -> void:

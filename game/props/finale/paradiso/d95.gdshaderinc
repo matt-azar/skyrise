@@ -67,8 +67,8 @@ vec3 petal_at(float whorl, float turn, float many, float u, float v) {
 	up -= roll * roll * 1.1 * size;
 	// Round at the top with a small notch, its sides drawn in, its right edge before the next petal.
 	float across = sqrt(max(1.0 - pow(v, 5.0) * 0.93, 0.0)) * mix(0.8, 1.0, smoothstep(0.0, 0.5, v));
-	up -= pow(abs(u), 1.8) * v * v * 6.4 * size - exp(-abs(u) * 7.0) * v * v * 1.1 * size; // Every petal shows its own arch.
-	out_ += (-u * 1.5 - u * u * 1.6 + 0.8) * size * v;
+	up -= pow(abs(u), 2.8) * v * v * 6.0 * size - exp(-u * u * 14.0) * v * v * 0.7 * size; // Every petal shows its own arch.
+	out_ += (-u * 1.5 - u * u * 3.4 + 1.4) * size * v; // Hollow like a hand.
 	out_ += sin(u * 5.0 + seed * 40.0) * 0.3 * size * v * v;
 	up += sin(u * 7.0 + seed * 60.0) * 0.22 * size * v * v;
 	float wide = 3.14159 / many * 1.42;

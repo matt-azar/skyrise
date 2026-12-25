@@ -61,6 +61,6 @@ void fragment() {
 	color = mix(gold, color, smoothstep(0.35, 0.65, seen.a));
 	float far = distance(CAMERA_POSITION_WORLD - vec3(0.0, ground, 0.0), at);
 	color = mix(color, vec3(1.25, 1.12, 0.95), (1.0 - exp(-max(far - 35.0, 0.0) * 0.0032)) * 0.28);
-	vec3 night = LAPIS * (0.2 + 0.7 * turned) * open_;
+	vec3 night = LAPIS * (0.08 + 0.26 * turned) * open_;
 	ALBEDO = mix(night, color, lit);
 }

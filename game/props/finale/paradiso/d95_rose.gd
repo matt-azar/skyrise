@@ -22,7 +22,7 @@ const HEADS: Array[Vector2] = [Vector2(0.499, 0.218), Vector2(0.492, 0.261), Vec
 	Vector2(0.501, 0.228), Vector2(0.5, 0.245), Vector2(0.503, 0.345), Vector2(0.308, 0.403)]
 const FLOWERS := 3400
 const SPARKS := 900
-const ANGELS := 420
+const ANGELS := 260
 
 var crown := Node3D.new() ## The rings and the point.
 var spin := PackedFloat32Array()
@@ -59,12 +59,12 @@ func prepare() -> void:
 		var whorl := dice.randi_range(0, WHORLS - 1)
 		var many := many_in(whorl)
 		_add(angels, Color(whorl, turn_of(whorl, dice.randi_range(0, many - 1)), dice.randf_range(-0.7, 0.7), dice.randf()),
-				Color(dice.randf(), many / 64.0, dice.randf_range(2.6, 4.4) / 8.0))
+				Color(dice.randf(), many / 64.0, dice.randf_range(2.4, 3.8) / 8.0))
 	_buffers["bee"] = angels
 
 
 static func many_in(whorl: int) -> int:
-	return 24 + 3 * whorl
+	return 22 + 3 * whorl
 
 
 static func turn_of(whorl: int, petal: int) -> float:

@@ -13,7 +13,7 @@ varying flat float seed;
 vec3 flight(vec4 mine, float many, float key, float t) {
 	vec3 foot = petal_at(mine.x, mine.y, many, mine.z, 0.86) + vec3(0.0, 1.6, 0.0);
 	float a = key * 40.0;
-	vec3 top = HEART + vec3(cos(a) * 14.0, -3.0 + 6.0 * sin(a * 3.0), sin(a) * 14.0);
+	vec3 top = HEART + vec3(cos(a) * (20.0 + 12.0 * key), -4.0 + 7.0 * sin(a * 3.0), sin(a) * (20.0 + 12.0 * key));
 	float s = 0.5 - 0.5 * cos(t * 6.28318);
 	vec3 way = mix(foot, top, s);
 	vec3 across = normalize(cross(top - foot, vec3(0.0, 1.0, 0.0)));
@@ -53,5 +53,5 @@ void fragment() {
 	n.z = sqrt(max(1.0 - dot(n.xy, n.xy), 0.0));
 	float turned = dot(n, normalize(vec3(0.3, 0.75, 0.5))) * 0.5 + 0.5;
 	float l = turned * mix(0.3, 1.05, open_);
-	ALBEDO = mix(heaven(0.5 + 0.5 * l), mix(vec3(0.62, 0.3, 0.1), vec3(3.0, 2.1, 0.95), l), wing);
+	ALBEDO = mix(heaven(0.22 + 0.68 * l), mix(vec3(0.3, 0.11, 0.02), vec3(1.9, 1.05, 0.3), l * l), wing);
 }

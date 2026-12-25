@@ -12,7 +12,8 @@ func _city() -> City:
 
 ## From the gate to the point, and into it.
 func _touch_the_point() -> void:
-	game.player.yaw = 0.0
+	game.player.place(_return().to_global(Vector3(0, 0.05, 92)), 0.0, 0.0) # Where the gate puts them.
+	await physics_frames(3)
 	Input.action_press(&"forward")
 	await wait_until(func() -> bool: return _return().touched >= 0.0, 30.0, "walking into the point")
 	Input.action_release(&"forward")
@@ -92,6 +93,7 @@ func test_paradiso_return_with_nothing_given_up() -> void:
 	_return().seated = D95Return.LAST_LIGHT_AT - 0.2
 	await physics_frames(30)
 	check(_return().room.tower.is_lit("paradiso_9"), "the last window doesn't light")
+	game.player.stand()
 	await end_finale()
 
 
@@ -103,6 +105,7 @@ func test_paradiso_return_interrupted() -> void:
 	await _sit()
 	_return().seated = D95Return.CITY_AT + 5.0
 	await physics_frames(5)
+	game.player.stand()
 	game.store()
 	await start_game(false)
 	equal(game.floors.level, 95, "the level after starting again")
