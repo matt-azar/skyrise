@@ -1,4 +1,5 @@
 shader_type sky;
+#include "res://game/finale/finale_grain.gdshaderinc"
 // The sky over the rose: lapis laid on with a brush, stars of gold leaf, and the morning star
 // with circles round it, as Giovanni di Paolo drew the heavens.
 
@@ -12,6 +13,9 @@ float luck(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

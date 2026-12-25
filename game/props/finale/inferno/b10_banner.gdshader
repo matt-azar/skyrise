@@ -2,6 +2,7 @@ shader_type spatial;
 // The banner that never stands still.
 render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.5);
 
@@ -32,6 +33,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);

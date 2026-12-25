@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://game/finale/finale_grain.gdshaderinc"
 // What falling and the cloud do to the eyes: the light narrows, or there is nothing but light.
 uniform float narrow : hint_range(0.0, 1.0) = 0.0;
 uniform float white : hint_range(0.0, 1.0) = 0.0;
@@ -8,6 +9,9 @@ float chance(vec2 q) {
 }
 
 float cloud(vec2 q) {
+	if (grain_is_read()) {
+		return grain_read(q);
+	}
 	vec2 i = floor(q);
 	vec2 f = fract(q);
 	f = f * f * (3.0 - 2.0 * f);

@@ -3,6 +3,7 @@ shader_type spatial;
 // figures that Dürer drew in 1515, engraved in gold.
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 #include "d94_heaven.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D names : repeat_disable, filter_nearest; // Which figure a place belongs to.
 uniform float figure = 0.15; // How bright the engraving is.
@@ -25,6 +26,9 @@ float grain(vec2 p) {
 }
 
 float soft(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

@@ -3,6 +3,7 @@ shader_type spatial;
 // firelight that is never still.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "res://game/finale/finale_sides.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -21,6 +22,9 @@ varying vec3 place;
 varying vec3 facing;
 
 float lump(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

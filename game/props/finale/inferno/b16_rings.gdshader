@@ -2,6 +2,7 @@ shader_type spatial;
 // Malebolge from above: ten ditches round a well, each with its own fire, and the bridges over them. The land is made by
 // tools/finale/land/b16.py. Red is how deep in a ditch a point is, green which ditch, blue 1 on a bridge.
 render_mode unshaded, depth_draw_always, shadows_disabled, fog_disabled, cull_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float strength = 0.0;
 uniform vec3 haze : source_color = vec3(0.10, 0.035, 0.012);
@@ -16,6 +17,9 @@ float grain(vec2 q) {
 }
 
 float cloud(vec2 q) {
+	if (grain_is_read()) {
+		return grain_read(q);
+	}
 	vec2 f = fract(q);
 	f = f * f * (3.0 - 2.0 * f);
 	vec2 i = floor(q);

@@ -2,6 +2,7 @@
 // and the fires that are lit there. The water is at the floor's 0, and what stands in it is drawn a second time
 // upside down below it, as its likeness. Those copies are turned over by a size of -1, and are lit as the thing itself.
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float base = 0.0; // The water, in the world.
 uniform vec4 flames[4]; // The baskets on the tower, the one that answers, the lamp of the boat and the one at the foot of the stair: where, and how strong.
@@ -17,6 +18,9 @@ float b14_grain(vec2 p) {
 }
 
 float b14_cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(b14_grain(p), b14_grain(p + vec2(1, 0)), f.x), mix(b14_grain(p + vec2(0, 1)), b14_grain(p + vec2(1, 1)), f.x), f.y);
@@ -27,6 +31,9 @@ float b14_grain3(vec3 p) {
 }
 
 float b14_cloud3(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	float low = mix(mix(b14_grain3(p), b14_grain3(p + vec3(1, 0, 0)), f.x), mix(b14_grain3(p + vec3(0, 1, 0)), b14_grain3(p + vec3(1, 1, 0)), f.x), f.y);

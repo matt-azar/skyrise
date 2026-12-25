@@ -2,6 +2,7 @@ shader_type spatial;
 // The player's eyelids, over everything but what is seen with the eyes shut. `shut` closes them from above
 // and below. Light from the sun comes through them red.
 render_mode unshaded, depth_test_disabled, depth_draw_never, fog_disabled, shadows_disabled, cull_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float shut : hint_range(0.0, 1.0) = 0.0;
 uniform float sun : hint_range(0.0, 1.0) = 0.0; // How strong it stands before them.
@@ -14,6 +15,9 @@ float grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

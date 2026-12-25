@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://game/finale/finale_grain.gdshaderinc"
 // Over the whole view: the glow of the fire close up, and the white of going in and out.
 
 uniform float heat = 0.0;
@@ -6,6 +7,9 @@ uniform float white = 0.0;
 uniform float wide = 1.78;
 
 float lump(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

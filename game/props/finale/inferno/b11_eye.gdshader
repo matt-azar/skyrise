@@ -1,6 +1,7 @@
 shader_type spatial;
 // The storm above the shaft: clouds that wind into its middle, with light behind them.
 render_mode unshaded, cull_disabled, fog_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 dark : source_color = vec3(0.25, 0.19, 0.35);
 uniform vec3 bright : source_color = vec3(0.87, 0.83, 1.0);
@@ -12,6 +13,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);

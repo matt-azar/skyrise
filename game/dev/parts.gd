@@ -1,9 +1,10 @@
 extends Node
 ## Stands at each point of a route and times the card with one kind of thing after
 ## another switched off, to find what a floor spends its time on. Use through
-## scripts/bench --parts=ROUTE.
+## scripts/bench --parts=ROUTE. A part of the name of the Divine Comedy's views, such as
+## --finale --parts=purgatorio_5_up, leaves out one shader after another instead.
 
-const FRAMES := 24
+var _frames := int(Args.value("frames", "24")) # Fewer without a graphics card.
 const Bench := preload("res://game/dev/bench.gd")
 
 var _screen: RID
@@ -40,7 +41,56 @@ func _ready() -> void:
 			if station != null:
 				camera.global_transform = station.view.global_transform
 			print(await _parts(game.floors.floor_root, point))
+	if Args.has("finale"):
+		await _views(game, camera)
 	game.quit()
+
+
+func _views(game: Game, camera: Camera3D) -> void:
+	for file: String in DirAccess.get_files_at("res://data/finale/views"):
+		for view: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/finale/views/" + file)):
+			if not Array(Args.value("parts").split(",")).any(func(part: String) -> bool: return String(view.name).ends_with(part)):
+				continue
+			var level := int(view.level)
+			if game.floors.level != level:
+				Finale.pretend(level)
+				await game.floors.load_floor(level)
+				game.elevator.place_at(level)
+			camera.position = Vector3(view.at[0], view.at[1] + Building.elevation(level), view.at[2])
+			camera.rotation_degrees = Vector3(view.pitch, view.yaw, 0)
+			camera.fov = view.get("fov", 75.0)
+			print(await _shaders(game.floors.floor_root, view.name))
+
+
+## What each shader costs in a view: how much less time it takes without the things that have it.
+func _shaders(root: Node3D, view: String) -> String:
+	var kinds: Dictionary[String, Array] = {}
+	for shape: GeometryInstance3D in root.find_children("*", "GeometryInstance3D", true, false):
+		if not shape.is_visible_in_tree():
+			continue
+		var material := shape.material_override
+		if material == null and shape is MeshInstance3D and (shape as MeshInstance3D).mesh != null and (shape as MeshInstance3D).mesh.get_surface_count() > 0:
+			material = (shape as MeshInstance3D).get_active_material(0)
+		var name_ := "plain"
+		if material is ShaderMaterial:
+			name_ = (material as ShaderMaterial).shader.resource_path.get_file().get_basename()
+		(kinds.get_or_add(name_, []) as Array).append(shape)
+	await _time() # The shaders are still being made.
+	var every := (await _time()).to_float()
+	var costs: Array[Array] = []
+	for kind: String in kinds:
+		for shape: GeometryInstance3D in kinds[kind]:
+			shape.hide()
+		costs.append([every - (await _time()).to_float(), kind])
+		for shape: GeometryInstance3D in kinds[kind]:
+			shape.show()
+	for shape: GeometryInstance3D in kinds.values().reduce(func(a: Array, b: Array) -> Array: return a + b, []):
+		shape.hide()
+	costs.append([(await _time()).to_float(), "sky, air and screen"])
+	for shape: GeometryInstance3D in kinds.values().reduce(func(a: Array, b: Array) -> Array: return a + b, []):
+		shape.show()
+	costs.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	return "%s: all %.1f ms. " % [view, every] + ", ".join(costs.filter(func(cost: Array) -> bool: return cost[0] > every * 0.01).map(func(cost: Array) -> String: return "%s %.1f" % [cost[1], cost[0]]))
 
 
 func _parts(root: Node3D, point: Array) -> String:
@@ -82,9 +132,9 @@ func _count(what: RenderingServer.ViewportRenderInfo) -> int:
 ## The median, after some frames for the change to settle.
 func _time() -> String:
 	var times := PackedFloat64Array()
-	for i: int in FRAMES * 2:
+	for i: int in _frames * 2:
 		await get_tree().process_frame
-		if i >= FRAMES:
+		if i >= _frames:
 			times.append(RenderingServer.viewport_get_measured_render_time_gpu(_screen))
 	times.sort()
-	return "%.2f" % times[FRAMES / 2]
+	return "%.2f" % times[_frames / 2]

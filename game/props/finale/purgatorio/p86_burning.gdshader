@@ -1,6 +1,7 @@
 shader_type spatial;
 // People made of fire. They walk in it, and it does not eat them.
 render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D flames : repeat_disable, filter_linear_mipmap;
 uniform float stride = 0.0; // How far the legs swing.
@@ -13,6 +14,9 @@ varying vec3 facing;
 varying vec3 own;
 
 float lump(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

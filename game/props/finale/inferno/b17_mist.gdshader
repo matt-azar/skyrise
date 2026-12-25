@@ -1,6 +1,7 @@
 shader_type spatial;
 // Breath that lies in the well and over the ditches: flat sheets that thin out at their edge.
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, blend_mix;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.4);
 uniform float strength = 0.4;
@@ -14,6 +15,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

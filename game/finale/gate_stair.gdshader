@@ -2,6 +2,7 @@ shader_type spatial;
 // What is seen in an open doorway of Purgatorio: a stair cut in the marble, and warm light that comes down it.
 // The stair is not built. Each point follows the look into it, as far as a tread, a riser, a wall or the vault.
 render_mode unshaded;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float up = 1.0; // -1 for a stair that goes down.
 uniform vec3 stone : source_color = vec3(0.90, 0.86, 0.80);
@@ -22,6 +23,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);
