@@ -66,16 +66,15 @@
   "The lift comes back empty. Call slips are in the card catalog."
  ],
  "blank_cards": [
-  "No cards in this drawer. C. P."
+  "No cards in this drawer. P. P."
  ],
- "ivy_book": "The Secret Garden",
  "register_front": [
   "Loans are entered on the right-hand page. Books are due the next day.",
   "To send a book back to its shelf, choose its line and call it back.",
   "Earlier loans are on the pages that follow.",
-  "C. Pym"
+  "P. Pym"
  ],
- "overdue_foot": "The Lanthorn Book was returned. Fine canceled. C. P.",
+ "overdue_foot": "The Lanthorn Book was returned. Fine canceled. P. P.",
  "readers": [
   "E. Dunn",
   "T. Abbott",
@@ -287,7 +286,7 @@
     [
      "Mar 5",
      "The Water-Babies",
-     "E. Adeyemi",
+     "F. Adeyemi",
      "Mar 5",
      "Read aloud to eleven children.",
      "adeyemi"

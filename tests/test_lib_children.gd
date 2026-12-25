@@ -263,8 +263,6 @@ func test_the_jar_the_flip_book_and_the_shadows() -> void:
 func test_being_measured_and_the_excuses() -> void:
 	var post: LibChildrenHeights = await enter("ChildrenHeights")
 	post.restore([])
-	var ivy: Array = LibChildrenHeights.MARKS.filter(func(mark: Array) -> bool: return mark[0] == "Ivy")
-	check(ivy.size() == 1, "Ivy is one child among the others")
 	await stand(post, Vector3(0, 0, 0.6))
 	prompted(post, "Be measured").use(game.player)
 	check(post.own.size() == 1 and post.own[0] > 1.6 and post.own[0] < 1.95, "a grown-up's height, not %s" % [post.own])

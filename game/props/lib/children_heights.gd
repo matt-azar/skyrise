@@ -7,7 +7,7 @@ const TALL := 3.72
 ## Name, day and meters, in the order they were written.
 const MARKS: Array[Array] = [
 	["Nora", "1912", 1.02, "3a3430"], ["Walter", "1919", 1.335, "27477f"], ["Edwin", "1931", 3.55, "3a3430"], ["Ruth", "1940", 0.94, "27477f"], ["Sal", "1947", 1.43, "3a3430"],
-	["Ivy", "1958", 1.17, "3a3430"], ["June", "1963", 1.38, "a33a2c"], ["Bea", "1963", 1.24, "a33a2c"], ["Priya", "1994", 1.09, "3f6b4c"], ["Ned", "1999", 1.29, "a33a2c"]]
+	["Nora", "1958", 1.17, "3a3430"], ["June", "1963", 1.38, "a33a2c"], ["Bea", "1963", 1.24, "a33a2c"], ["Priya", "1994", 1.09, "3f6b4c"], ["Ned", "1999", 1.29, "a33a2c"]]
 const CROWN := 0.11 ## From the eyes to the top of the head.
 
 var own: Array = [] ## The player's marks, in meters.

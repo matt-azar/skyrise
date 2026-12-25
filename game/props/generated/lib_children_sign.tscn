@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0ac6a68bca1f9a09376b54aadc2ea355 as d428316eda79b1f807127de117d38f2c
+
+[ext_resource type="Script" path="res://game/props/lib/children_sign.gd" id="ext_1"]
+
+[node name="LibChildrenSign" type="StaticBody3D" unique_id=1935714661]
+script = ExtResource("ext_1")

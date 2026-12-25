@@ -9,7 +9,7 @@ const TOP := 372.0
 const CELL := Vector2(306, 154)
 ## Printed small in each space before it is stamped: where to look.
 const WHERE: Dictionary[String, String] = {
-	"ticket": "Desk", "catalog": "Card catalog", "reading": "Anywhere", "borrowed": "Desk", "ladder": "Any ladder", "night": "Seat 29",
+	"ticket": "Desk", "catalog": "Card catalog", "reading": "Anywhere", "borrowed": "Desk", "ladder": "Any ladder",
 	"slip": "Book lift", "shelving": "Stacks", "presses": "Stacks", "story": "Children’s room", "popup": "Children’s room", "printed": "Bindery",
 	"bound": "Bindery", "listened": "Stair hall", "posters": "Stair hall", "map": "Map room", "stereo": "Map room", "gilded": "Rare books",
 	"scraped": "Rare books", "passage": "Elsewhere", "overdue": "Elsewhere",

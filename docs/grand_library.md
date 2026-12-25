@@ -24,7 +24,7 @@ A Beaux-Arts reading room at blue hour. **Cream limestone, honey oak, verdigris 
 - The odd things are few, easy to miss and never announced. At most one or two in an area.
 - **Seat 29.** The book lying open there is the last one the player read, a few pages further on. It changes only while unwatched, and nothing mentions it.
 - **One book is overdue.** The register shows a single loan never returned: *The Lanthorn Book*, borrowed by Augusta in 1931. It is in her hidden study.
-- **Ivy** is a borrower. Her name is on a few date slips.
+- **Ivy** is a borrower. Her name is on the date slips of a few books, and nowhere else on the floor.
 - Quotations from books must be exact: copy them from the texts in `data/grand_library/books/`, never from memory. Nothing from any film or from anything still in copyright. New writing is short, plain American English.
 - Leave out books, passages and pictures built on slurs or on contempt for a people.
 
@@ -50,7 +50,7 @@ A Beaux-Arts reading room at blue hour. **Cream limestone, honey oak, verdigris 
 ```json
 {"id": "time_machine", "title": "The Time Machine", "author": "Wells, H. G.", "year": 1895,
  "mark": "C 14", "case": "gallery_west", "kind": "words", "cloth": "#34453f", "size": [0.13, 0.2, 0.03],
- "subjects": ["Time travel", "London"], "note": "One line in Mr. Pym's voice.", "source": "https://www.gutenberg.org/ebooks/35"}
+ "subjects": ["Time travel", "London"], "note": "One plain line about the book.", "source": "https://www.gutenberg.org/ebooks/35"}
 ```
 
 - `kind` `words` is text in `data/grand_library/books/<id>.json.gz`, in the form of `data/moby_dick/book.json` (`_emphasis_`, `\n` for lines of verse, `*` for footnotes) plus `"front"`, the title page's lines. A paragraph that starts with `![name.webp](caption)` is a picture from `art/grand_library/plates/<id>/`. `kind` `plates` is a book of pictures: `"plates": [{"file", "caption"}]`, one to a page.

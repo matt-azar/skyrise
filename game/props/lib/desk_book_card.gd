@@ -29,7 +29,7 @@ func _draw() -> void:
 	for i: int in rows.size():
 		_row(276.0 + i * 50, rows[i][0], rows[i][1], i)
 	if not fresh.is_empty():
-		_row(276.0 + rows.size() * 50, fresh, reader if not reader.is_empty() else "Night reader", 77)
+		_row(276.0 + rows.size() * 50, fresh, reader if not reader.is_empty() else "Reader", 77)
 
 
 func _row(y: float, date: String, who: String, seed_number: int) -> void:

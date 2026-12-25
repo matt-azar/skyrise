@@ -11,7 +11,7 @@ const FLAME := Vector2(-0.2, -0.05)
 const SEALS := ["lantern", "owl", "key", "whale", "moon", "bee"]
 const WAXES: Array[Color] = [Color("7d1016"), Color("16305f"), Color("245238"), Color("1c1a1a"), Color("a8813a")]
 const WAX_NAMES: Array[String] = ["Red", "Lapis", "Green", "Black", "Gold"]
-const ADDRESSES: Array[String] = ["Miss Clara Lanthorn\n14 Harbor Street", "Mr. J. Fenn\nThe Lighthouse, Port Ellery", "Mrs. R. Adeyemi\nChildren's Room", "The Harbor Bookshop\n9 Mercer Row", "Miss E. Sorrel\nRare Books"]
+const ADDRESSES: Array[String] = ["Miss Clara Lanthorn\n14 Harbor Street", "Mr. J. Fenn\nThe Lighthouse, Port Ellery", "Mrs. F. Adeyemi\nChildren's Room", "The Harbor Bookshop\n9 Mercer Row", "Miss E. Sorrel\nRare Books"]
 const HINT := "[A] [D]  Seal     [W] [S]  Color of wax     [Mouse]  Hold to work"
 const SAID: Dictionary[int, String] = {
 	Step.MELT: "Hold the spoon in the flame until the wax melts.", Step.POUR: "Pour the wax on the flap.",

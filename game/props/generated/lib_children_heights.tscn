@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 59e250252afd21e5454b64080b0b1778 as de29b502f01737f22e9c05ab2a30d9d0
+
+[ext_resource type="Script" path="res://game/props/lib/children_heights.gd" id="ext_1"]
+
+[node name="LibChildrenHeights" type="StaticBody3D" unique_id=1011896480]
+script = ExtResource("ext_1")

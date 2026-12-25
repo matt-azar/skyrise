@@ -27,8 +27,8 @@ func _keys() -> String:
 
 func _left() -> Array:
 	return [{"gap": 60}, {"text": "THE LANTHORN BOOK", "font": "serif_bold", "size": 38, "center": true}, {"text": "Readers may add a line.", "font": "serif_italic", "size": 26, "center": true}, {"gap": 40}, {"line": "8a7a5c"}, {"gap": 6},
-		{"text": "DATE DUE", "font": "typed", "size": 24, "center": true}, {"text": "NOV 9 1931", "font": "typed", "size": 24, "center": true, "color": "7a2a22"}, {"gap": 4}, {"line": "8a7a5c"}, {"gap": 40},
-		{"text": "Borrowed November 2, 1931. A. Lanthorn.", "font": "serif_italic", "size": 23, "center": true, "color": "5c5548"}]
+		{"text": "DATE DUE", "font": "typed", "size": 24, "center": true}, {"text": "MAR 4 1931", "font": "typed", "size": 24, "center": true, "color": "7a2a22"}, {"gap": 4}, {"line": "8a7a5c"}, {"gap": 40},
+		{"text": "Borrowed March 3, 1931. A. Lanthorn.", "font": "serif_italic", "size": 23, "center": true, "color": "5c5548"}]
 
 
 func _right() -> Array:

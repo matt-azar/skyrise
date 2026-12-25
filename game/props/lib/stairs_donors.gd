@@ -3,7 +3,7 @@ extends Prop
 
 const COLUMNS: Array[String] = [
 	"Augusta Lanthorn\nJ. P. Morrow\nThe Misses Quill\nEverett Dunmore\nBellini Brothers\nClara Whitlock\nEzra Pennant\nSociety of Night Nurses\nHarold Ames Tully\nGeorge Attwater",
-	"Percival Pym\nFunmi Adeyemi\nTobias Wren\nR. Halloran, M.D.\nEdith Sorrel\nMargaret Oakes\nRuth Abelman\nLocal 9, Window Washers\nOtto Lindqvist\nFourth Grade, P.S. 28",
+	"Percival Pym\nFunmi Adeyemi\nTobias Wren\nE. Halloran\nEdith Sorrel\nMargaret Oakes\nRuth Abelman\nLocal 9, Window Washers\nOtto Lindqvist\nFourth Grade, P.S. 28",
 	"Winifred Stokes\n\nLadies' Chess Circle\nBartholomew Finch\nMr. and Mrs. Ng\nHarbor Pilots' Association\nDolores Vega\nAnonymous\nCornelius Hale\nSamuel Isaacs",
 ]
 const INK := Color("675a40")

@@ -101,7 +101,7 @@ for path in sorted(HERE.glob("lib_*.py")):
     shots += [{**v, "name": f"lib_{area}_{v['name']}"} for v in getattr(module, "VIEWS", [])]
 for area, props in kits.items():
     if props:
-        wprops(f"lib_{area}", props)
+        wprops(f"lib_{area}", props, apart=True)
 for n, name in enumerate(NAMES):
     stop(28 + n, name, FLOOR_ID, n)
 path = R / "data/building.json"

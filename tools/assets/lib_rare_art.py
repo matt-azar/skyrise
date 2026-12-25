@@ -147,7 +147,7 @@ def seals():
         for y in (.53, .6, .67): l(d, s, [(.42, y), (.58, y)], .018, 0)
         l(d, s, [(.48, .32), (.44, .25)], .012); l(d, s, [(.52, .32), (.56, .25)], .012)
     strip = Image.new("L", (256 * 6, 256))
-    for i, (one, words) in enumerate(((lantern, "OPEN TO WHOEVER IS AWAKE"), (owl, "SAPERE NOCTU"), (key, "ASK FOR IT BACK"), (whale, "NOT YET"), (moon, "LATE BUT HERE"), (bee, "BUSY UNTIL SUNDAY"))):
+    for i, (one, words) in enumerate(((lantern, "LANTHORN LIBRARY"), (owl, "NIGHT DESK"), (key, "CIRCULATION DESK"), (whale, "MAP ROOM"), (moon, "READING ROOM"), (bee, "LANTHORN BINDERY"))):
         def both(d, s):
             one(d, s)
             d.ellipse([.045 * s, .045 * s, .955 * s, .955 * s], outline=255, width=int(.018 * s))

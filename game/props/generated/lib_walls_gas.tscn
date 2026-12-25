@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 21aee29da1d1f1666bbb03407f2fe5c3 as 557b9879552eeb916ea9ed5ad6b7b149
+
+[ext_resource type="Script" path="res://game/props/lib/walls_gas.gd" id="ext_1"]
+
+[node name="LibWallsGas" type="StaticBody3D" unique_id=634364937]
+script = ExtResource("ext_1")

@@ -82,8 +82,7 @@ func _now() -> Dictionary:
 	for id: String in ids.slice(maxi(0, ids.size() - MOST)):
 		var entry := LibBooks.entry(id, self)
 		var due: Variant = (LibDeskLoans.all(self)[id] as Dictionary).get("due", "") if LibDeskLoans.all(self)[id] is Dictionary else ""
-		rows.append(["", entry.get("title", id), reader if not reader.is_empty() else "Night reader", "", "due %s" % String(due).capitalize(), "pym"])
-	rows.append(["", LibDeskWords.all().ivy_book, "Ivy", "", "due tomorrow", "sorrel"])
+		rows.append(["", entry.get("title", id), reader if not reader.is_empty() else "Reader", "", "due %s" % String(due).capitalize(), "pym"])
 	return {"head": "Out Now", "hand": "pym", "rows": rows}
 
 

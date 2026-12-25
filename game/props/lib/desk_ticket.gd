@@ -105,7 +105,7 @@ func sign_as(name_given: String) -> void:
 	if library == null:
 		return
 	var plain := name_given.strip_edges()
-	library.memory["reader"] = plain if not plain.is_empty() else "Night reader"
+	library.memory["reader"] = plain if not plain.is_empty() else "Reader"
 	sound("lib_desk_stamp", LYING, -3.0)
 	Lanthorn.stamp(self, "ticket")
 	redraw()

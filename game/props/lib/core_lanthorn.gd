@@ -21,7 +21,6 @@ const TICKET: Dictionary[String, String] = {
 	"reading": "Read a book to the end",
 	"borrowed": "Borrowed and returned a book",
 	"ladder": "Took a book from a ladder",
-	"night": "Sat with the night reader",
 	"slip": "Had a book sent up",
 	"shelving": "Shelved a cart of books",
 	"presses": "Moved the rolling shelves",

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 440c1f0fd3a44a4fe066f0be2ed54ab6 as dc42003d6dd72282a78874ac29938dee
+
+[ext_resource type="PackedScene" path="res://art/models/round_spectacles/round_spectacles.gltf" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.14, 0.03, 0.12)
+
+[node name="LibHallSpectacles" type="StaticBody3D" unique_id=766293779]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+shape = SubResource("box_1")
+
+[node name="RoundSpectacles1" parent="." unique_id=1057102306 instance=ExtResource("ext_1")]

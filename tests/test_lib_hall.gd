@@ -12,7 +12,7 @@ func add_test_book(id := NIGHT_BOOK) -> void:
 	for i: int in 8:
 		chapters.append({"title": "Chapter %d" % (i + 1), "paragraphs": Array(range(14)).map(func(k: int) -> String: return "The lamp at the end of the table was lit, and it was the only one. ".repeat(5) + "%d." % k)})
 	LibBooks.all()[id] = {"id": id, "title": "The Lamp", "author": "Pym, A.", "year": 1911, "mark": "A 999", "case": "", "kind": "words", "cloth": "#22355c", "size": [0.14, 0.21, 0.04], "subjects": [], "note": "", "source": ""}
-	LibPages._texts[id] = {"entry": LibBooks.all()[id], "front": ["THE LAMP", "by A. Pym"], "chapters": chapters}
+	LibPages._texts[id] = {"entry": LibBooks.all()[id], "front": ["THE LAMP", "by P. Pym"], "chapters": chapters}
 
 
 func clean_up() -> void:

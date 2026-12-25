@@ -19,7 +19,7 @@ func add_test_book(id := TEST, kind := "words") -> void:
 		list.insert(8, "Oil\t2 pints\nWicks\t14")
 		chapters.append({"title": "CHAPTER %s. The Lamp, Part %d" % [LibPages.roman(i + 1), i + 1], "paragraphs": list})
 	LibBooks.all()[id] = {"id": id, "title": "The Lamp", "author": "Pym, A.", "year": 1911, "mark": "A 999", "case": "", "kind": kind, "cloth": "#22355c", "size": [0.14, 0.21, 0.04], "subjects": [], "note": "", "source": ""}
-	LibPages._texts[id] = {"entry": LibBooks.all()[id], "front": ["THE LAMP", "A Tale", "by A. Pym", "NEW YORK", "1911"], "chapters": chapters}
+	LibPages._texts[id] = {"entry": LibBooks.all()[id], "front": ["THE LAMP", "A Tale", "by P. Pym", "NEW YORK", "1911"], "chapters": chapters}
 
 
 func clean_up() -> void:

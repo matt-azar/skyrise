@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1a92e8d7ffb0a41f0cebce72b5885240 as aced796bbb447650b095e268c3d8cfca
+
+[ext_resource type="Script" path="res://game/props/lib/bindery_proof.gd" id="ext_1"]
+
+[node name="LibBinderyProof" type="StaticBody3D" unique_id=1358334846]
+script = ExtResource("ext_1")
