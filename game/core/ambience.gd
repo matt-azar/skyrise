@@ -113,7 +113,7 @@ func _find_room(at: Vector3) -> void:
 func _on_floor_entered(level: int) -> void:
 	var data := Building.read_json("res://data/floors/%s.json" % Building.stop_at(level).floor)
 	_rooms = data.rooms
-	_outline = _rect(_rooms[0])
+	_outline = _rect(_rooms[0]) if not _rooms.is_empty() else Rect2() # The finale's land has no rooms.
 	for candidate: Dictionary in _rooms:
 		candidate["ground"] = Building.elevation(floors.base) + Building.lift(data.id, candidate.get("storey", 0))
 		if candidate.has("slope"):

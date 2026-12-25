@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 28744fcc9e0ef2e74520e298734a102b as a37eae39252c7f2e2c70f2ed227c8b1b
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b13_heap.gd" id="ext_1"]
+
+[node name="B13Heap" type="StaticBody3D" unique_id=710797176]
+script = ExtResource("ext_1")

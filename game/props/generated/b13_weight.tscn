@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 3013e0d0fec959f92dd743bde086d1a7 as 6fb473707379b7711b7a9a802d46bdb4
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b13_weight.gd" id="ext_1"]
+
+[node name="B13Weight" type="StaticBody3D" unique_id=1551323522]
+script = ExtResource("ext_1")

@@ -9,6 +9,7 @@ const OWN := "own_" ## Ids of the player's books start with this. They live in L
 
 ## Books that belong to other floors, by id. Such an entry also has "file", where its words are, and "pages", where
 ## its page counts are. "is_clean" says its words need no tidying, and "draw_front" draws the pages LibFront would.
+## "is_poem" is for one long poem: an older face, little space between its stanzas and no "The End".
 static var others: Dictionary[String, Dictionary] = {}
 static var _entries: Dictionary = {} # id: entry, in the order of the marks.
 

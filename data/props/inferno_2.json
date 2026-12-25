@@ -1,0 +1,7 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "b11_wind": {"script": "res://game/props/finale/inferno/b11_wind.gd", "boxes": [
+    ]}
+  }
+}

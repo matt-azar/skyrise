@@ -57,6 +57,8 @@ var water := -INF
 var gravity := GRAVITY
 ## How fast Space sends the player up, or 0 where nobody can jump.
 var hop := 0.0
+## Walking speed compared to usual. The finale changes it.
+var pace := 1.0
 ## How soon walking gets up to speed and stops, on the ground and in the air.
 var grip := ACCELERATION
 var air_grip := ACCELERATION
@@ -218,7 +220,7 @@ func _physics_process(delta: float) -> void:
 		speed = CROUCH_SPEED
 	elif Input.is_action_pressed(&"sprint"):
 		speed = SPRINT_SPEED
-	var wanted := Vector3(input.x, 0, input.y).rotated(Vector3.UP, yaw) * speed
+	var wanted := Vector3(input.x, 0, input.y).rotated(Vector3.UP, yaw) * speed * pace
 	var flat := Vector3(velocity.x, 0, velocity.z)
 	flat = flat.lerp(wanted, 1.0 - exp(-(grip if is_on_floor() else air_grip) * delta))
 	velocity = Vector3(flat.x, velocity.y - gravity * delta, flat.z)

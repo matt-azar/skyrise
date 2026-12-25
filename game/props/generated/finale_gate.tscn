@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8b8a3d81c43ddf4d57de01a3f41b2842 as c055ecf5eee04efe058b7aad8b03b9a0
+
+[ext_resource type="Script" path="res://game/finale/finale_gate.gd" id="ext_1"]
+
+[node name="FinaleGate" type="StaticBody3D" unique_id=2075197124]
+script = ExtResource("ext_1")

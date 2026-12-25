@@ -4,6 +4,7 @@
 #   scripts/shots --only=TEXT  Only the views with TEXT in their name
 #   scripts/shots --graphics=low  As that choice in the pause menu looks (goes first)
 #                               With --lamps after it, with the baked lamps drawn as on High
+#   scripts/shots --finale     The views of the Divine Comedy (before --only)
 #   scripts/shots --note=ID    The view of one dev note, as the game is now
 # SKYRISE_GPU=0 picks a graphics card by number, such as the built-in one.
 set -euo pipefail
@@ -17,6 +18,10 @@ if [[ "${1:-}" == --graphics=* ]]; then
 	shift
 fi
 if [[ "${1:-}" == --lamps ]]; then
+	look+=("$1")
+	shift
+fi
+if [[ "${1:-}" == --finale ]]; then
 	look+=("$1")
 	shift
 fi

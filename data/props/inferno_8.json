@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "b17_find": {"script": "res://game/props/finale/inferno/b17_finds.gd", "boxes": [
+    ]},
+    "b17_pit": {"script": "res://game/props/finale/inferno/b17_pit.gd", "boxes": [
+    ]},
+    "b17_monks": {"script": "res://game/props/finale/inferno/b17_monks.gd", "boxes": [
+    ]},
+    "b17_cloak": {"script": "res://game/props/finale/inferno/b17_cloak.gd", "boxes": [
+    ]},
+    "b17_ulysses": {"script": "res://game/props/finale/inferno/b17_ulysses.gd", "boxes": [
+    ]},
+    "b17_lantern": {"script": "res://game/props/finale/inferno/b17_lantern.gd", "boxes": [
+    ]}
+  }
+}

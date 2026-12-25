@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://floors/paradiso_8/generated.tscn" id="1"]
+
+[node name="Paradiso8" type="Node3D"]
+
+[node name="Generated" parent="." instance=ExtResource("1")]

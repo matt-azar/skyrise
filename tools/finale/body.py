@@ -1,0 +1,227 @@
+"""A human body that takes a pose, for the figures of the finale. See figures.py.
+
+It is the base mesh of MakeHuman, with its skeleton and shapes, all CC0. They are fetched once
+into ~/.cache/skyrise-tools/makehuman. Nothing of MakeHuman's own code is used.
+
+The body stands on y = 0 and faces +Z, in meters, so its left hand is at +X. A pose says where limbs point, in the
+space of the whole figure, which is easy to imagine and needs no angles:
+
+  {"arm_l": (upper, lower), "leg_r": (thigh, shin)}   directions [x, y, z] of any length
+  {"hand_l": direction, "foot_l": direction}          otherwise they follow the limb
+  {"bend": (forward, turn, side)}                     the back, in degrees over its whole length
+  {"head": (forward, turn, side)}                     the head and neck, on top of that
+  {"curl_l": 0 to 1}                                  the fingers, open to fist (0.25 if left out)
+  {"tilt": (forward, turn, side)}                     the whole figure, such as (-90, 0, 0) on its back
+"""
+import json
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+CACHE = Path.home() / ".cache/skyrise-tools/makehuman"
+SITE = "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/"
+WHERE = {"base.obj": "3dobjs/base.obj", "default.mhskel": "rigs/default.mhskel", "default_weights.mhw": "rigs/default_weights.mhw"}
+
+
+def _file(name):
+    path = CACHE / name
+    if not path.exists():
+        CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(urllib.request.urlopen(SITE + WHERE.get(name, "targets/macrodetails/" + name), timeout=60).read())
+    return path.read_text()
+
+
+def _read_base():
+    points, faces, group = [], {}, ""
+    for line in _file("base.obj").splitlines():
+        if line.startswith("v "):
+            points.append([float(c) for c in line.split()[1:4]])
+        elif line.startswith("g "):
+            group = line[2:].strip()
+        elif line.startswith("f "):
+            faces.setdefault(group, []).append([int(c.split("/")[0]) - 1 for c in line.split()[1:5]])
+    return np.array(points), faces
+
+
+def _target(name):
+    rows = [line.split() for line in _file(name + ".target").splitlines() if line.strip() and not line.startswith("#")]
+    return np.array([int(r[0]) for r in rows], int), np.array([[float(c) for c in r[1:4]] for r in rows], float).reshape(-1, 3)
+
+
+BASE, FACES = _read_base()
+_SKELETON = json.loads(_file("default.mhskel"))
+_WEIGHTS = json.loads(_file("default_weights.mhw"))["weights"]
+
+
+def turn(forward=0.0, around=0.0, side=0.0):
+    """Leans forward (about X), turns to the figure's left (about Y) and leans to its right (about Z)."""
+    a, b, c = np.radians([forward, around, side])
+    x = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+    y = np.array([[np.cos(b), 0, np.sin(b)], [0, 1, 0], [-np.sin(b), 0, np.cos(b)]])
+    z = np.array([[np.cos(c), -np.sin(c), 0], [np.sin(c), np.cos(c), 0], [0, 0, 1]])
+    return y @ x @ z
+
+
+def _onto(a, b):
+    """The shortest turn that takes direction a to b."""
+    a, b = a / np.linalg.norm(a), np.asarray(b, float) / np.linalg.norm(b)
+    v, c = np.cross(a, b), a @ b
+    if c < -0.9999:
+        side = np.cross(a, [1, 0, 0] if abs(a[0]) < 0.9 else [0, 1, 0])
+        side /= np.linalg.norm(side)
+        return 2 * np.outer(side, side) - np.eye(3)
+    k = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + k + k @ k / (1 + c)
+
+
+def _about(line, degrees):
+    line = line / np.linalg.norm(line)
+    a = np.radians(degrees)
+    k = np.array([[0, -line[2], line[1]], [line[2], 0, -line[0]], [-line[1], line[0], 0]])
+    return np.eye(3) + np.sin(a) * k + (1 - np.cos(a)) * k @ k
+
+
+def _toward(along, aim, degrees):
+    """Turns a direction part of the way to another."""
+    a, b = along / np.linalg.norm(along), aim / np.linalg.norm(aim)
+    share = min(1.0, np.radians(degrees) / max(np.arccos(np.clip(a @ b, -1, 1)), 1e-6))
+    return _onto(a, a * (1 - share) + b * share)
+
+
+class Body:
+    """One person. `weight` runs from -1 (starved) to 1 (heavy), and `muscle` from 0 to 1.
+    `fat` adds a belly, thighs and loose flesh, up to 1 or a little over."""
+
+    def __init__(self, sex="male", old=0.0, weight=0.0, muscle=0.0, height=1.76, fat=0.0):
+        points = BASE.copy()
+
+        def add(name, amount):
+            if amount > 0:
+                which, move = _target(name)
+                points[which] += move * amount
+
+        add(f"caucasian-{sex}-young", 1 - old)
+        add(f"caucasian-{sex}-old", old)
+        add(f"universal-{sex}-young-averagemuscle-maxweight", max(weight, 0) * (1 - old))
+        add(f"universal-{sex}-young-averagemuscle-minweight", max(-weight, 0) * (1 - old))
+        add(f"universal-{sex}-old-averagemuscle-averageweight", old)
+        add(f"universal-{sex}-old-averagemuscle-minweight", max(-weight, 0) * old)
+        add(f"universal-{sex}-young-maxmuscle-averageweight", muscle * (1 - old))
+        skin = np.unique(np.concatenate([np.ravel(f) for f in FACES["body"]]))
+        low, high = points[skin, 1].min(), points[skin, 1].max()
+        self.rest = (points - [0, low, 0]) * (height / (high - low))
+        self.height = height
+        self.joints = {name: self.rest[ids].mean(0) for name, ids in _SKELETON["joints"].items()}
+        self.bones = _SKELETON["bones"]
+        if fat:
+            self._fatten(fat)
+        self.order = []
+        left = dict(self.bones)
+        while left:
+            for name in [n for n, b in left.items() if b["parent"] not in left]:
+                self.order.append(name)
+                del left[name]
+
+    def _fatten(self, amount):
+        """Flesh around the trunk and limbs, most at the belly and hips."""
+        share = {kind: np.zeros(len(self.rest)) for kind in ("trunk", "thigh", "arm", "calf")}
+        for bone, rows in _WEIGHTS.items():
+            kind = "trunk" if bone.startswith(("spine", "pelvis", "breast", "root")) else "thigh" if bone.startswith("upperleg") else "arm" if bone.startswith(("upperarm", "lowerarm01")) else "calf" if bone.startswith("lowerleg") else ""
+            if kind:
+                for i, w in rows:
+                    share[kind][int(i)] += w
+        x, y, z = self.rest.T.copy()
+        y = y * 1.76 / self.height
+        lump = lambda at, wide: np.exp(-((y - at) / wide) ** 2)
+        middle = np.interp(y, [0.8, 1.05, 1.4], [0.0, 0.02, -0.01])
+        sides, front, back = 0.36 * lump(1.02, 0.2) + 0.12 * lump(1.32, 0.12), 0.85 * lump(1.03, 0.15) + 0.32 * lump(1.3, 0.09), 0.38 * lump(0.93, 0.13) + 0.15 * lump(1.2, 0.2)
+        w = share["trunk"] * amount
+        self.rest[:, 0] += w * x * sides
+        self.rest[:, 2] += w * (z - middle) * np.where(z > middle, front, back)
+        self.rest[:, 1] -= w * 0.05 * lump(1.0, 0.1) * (z > middle) # It hangs.
+        for kind, ends, more in (("thigh", ("upperleg01", "lowerleg01"), 0.34), ("arm", ("upperarm01", "wrist"), 0.3), ("calf", ("lowerleg01", "foot"), 0.14)):
+            for mark, side in ((".L", 1), (".R", -1)):
+                a, b = self.head(ends[0] + mark), self.head(ends[1] + mark)
+                q = self.rest - a
+                t = np.clip(q @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+                off = q - t[:, None] * (b - a)
+                self.rest += off * (share[kind] * (x * side > 0) * amount * more * (1 - 0.6 * t))[:, None]
+
+    def head(self, bone):
+        return self.joints[self.bones[bone]["head"]]
+
+    def tail(self, bone):
+        return self.joints[self.bones[bone]["tail"]]
+
+    def pose(self, how):
+        """The posed points of the whole base mesh, and where each joint went."""
+        aims, extra = {}, {}
+        for side, mark in (("l", ".L"), ("r", ".R")):
+            if f"arm_{side}" in how:
+                upper, lower = how[f"arm_{side}"]
+                aims["upperarm01" + mark] = ("upperarm01" + mark, "lowerarm01" + mark, upper)
+                aims["lowerarm01" + mark] = ("lowerarm01" + mark, "wrist" + mark, lower)
+                # The shoulder goes along with a raised arm.
+                up = max(0.0, np.asarray(upper, float)[1] / np.linalg.norm(upper) + 0.2)
+                extra["clavicle" + mark] = turn(0, 0, (24 if side == "l" else -24) * up)
+            if f"leg_{side}" in how:
+                upper, lower = how[f"leg_{side}"]
+                aims["upperleg01" + mark] = ("upperleg01" + mark, "lowerleg01" + mark, upper)
+                aims["lowerleg01" + mark] = ("lowerleg01" + mark, "foot" + mark, lower)
+            if f"hand_{side}" in how:
+                aims["wrist" + mark] = ("wrist" + mark, "finger3-1" + mark, how[f"hand_{side}"])
+            if f"foot_{side}" in how:
+                aims["foot" + mark] = ("foot" + mark, "toe2-1" + mark, how[f"foot_{side}"])
+        back = np.array(how.get("bend", (0, 0, 0)), float)
+        for bone in ("spine05", "spine04", "spine03", "spine02", "spine01"):
+            extra[bone] = turn(*back / 5)
+        neck = np.array(how.get("head", (0, 0, 0)), float)
+        for bone, share in (("neck01", 0.2), ("neck02", 0.2), ("neck03", 0.2), ("head", 0.4)):
+            extra[bone] = turn(*neck * share)
+        if "mouth" in how:
+            extra["jaw"] = turn(how["mouth"] * 26)
+        turns, places = {}, {}
+        for bone in self.order:
+            parent = self.bones[bone]["parent"]
+            if parent is None:
+                turns[bone], places[bone] = turn(*how.get("tilt", (0, 0, 0))), self.head(bone).copy()
+                continue
+            r = turns[parent]
+            places[bone] = places[parent] + r @ (self.head(bone) - self.head(parent))
+            if bone in extra:
+                r = r @ extra[bone]
+            if bone in aims:
+                a, b, way = aims[bone]
+                r = _onto(r @ (self.head(b) - self.head(a)), way) @ r
+            elif bone.startswith("finger"):
+                side = "l" if bone.endswith(".L") else "r"
+                curl = how.get(f"curl_{side}", 0.25)
+                digit, part = int(bone[6]), int(bone[8])
+                if digit > 1:
+                    # About the line across the knuckles.
+                    line = r @ (self.head(f"finger5-1{bone[-2:]}") - self.head(f"finger2-1{bone[-2:]}"))
+                    r = _about(line, curl * (70 if part == 1 else 85) * (1 if side == "l" else -1)) @ r
+                else:
+                    across = r @ (self.head(f"finger2-1{bone[-2:]}") - self.head(bone))
+                    if part > 1:
+                        r = _toward(r @ (self.tail(bone) - self.head(bone)), across, curl * 45) @ r
+            turns[bone] = r
+        total, moved = np.zeros(len(self.rest)), np.zeros_like(self.rest)
+        for bone, rows in _WEIGHTS.items():
+            ids = np.array([int(r[0]) for r in rows])
+            if len(ids) == 0:
+                continue
+            w = np.array([r[1] for r in rows], float)
+            moved[ids] += w[:, None] * ((self.rest[ids] - self.head(bone)) @ turns[bone].T + places[bone])
+            total[ids] += w
+        ok = total > 1e-6
+        moved[ok] /= total[ok, None]
+        moved[~ok] = self.rest[~ok]
+        self.at, self.turned = places, turns
+        return moved
+
+
+def triangles(*groups):
+    quads = np.array([q for g in groups for q in FACES[g] if len(q) == 4])
+    return np.concatenate([quads[:, [0, 1, 2]], quads[:, [0, 2, 3]]])

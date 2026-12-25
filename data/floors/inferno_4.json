@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/floor.schema.json",
+  "id": "inferno_4",
+  "underground": true,
+  "height": 46,
+  "rooms": [
+  ],
+  "walls": [
+  ],
+  "props": [
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "hall", "kind": "b13_hall", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 31.6], "y": 2.2, "yaw": 180, "set": {"leads_to": -12, "stone": "#35302a"}},
+    {"id": "on", "kind": "finale_gate", "at": [0, -32.4], "y": -4.9, "set": {"leads_to": -14, "guards": false, "stone": "#2c2822"}},
+    {"id": "act", "kind": "b13_weight", "at": [0, 0]},
+    {"id": "scale", "kind": "b13_scale", "at": [1.7, 5.6], "y": -0.009},
+    {"id": "chest_full", "kind": "b13_chest", "at": [-7.2, 3.2], "y": 0.206, "yaw": 30, "set": {"full": true}},
+    {"id": "chest_bare", "kind": "b13_chest", "at": [4.7, 26.3], "y": 0.008, "yaw": 205},
+    {"id": "chest_middle", "kind": "b13_chest", "at": [3.6, -9.6], "y": 0.118, "yaw": 200},
+    {"id": "heap_door", "kind": "b13_heap", "at": [-5.6, 25.6], "y": 0.016},
+    {"id": "heap_middle", "kind": "b13_heap", "at": [-4, 6.4], "y": 1.062},
+    {"id": "heap_east", "kind": "b13_heap", "at": [14.71, 22.64], "y": 0.804},
+    {"id": "heap_north", "kind": "b13_heap", "at": [5, -23], "y": -0.003},
+    {"id": "canto_7", "kind": "finale_canto", "at": [-2.35, 28.3], "y": 2.2, "yaw": 90, "set": {"part": "inferno", "canto": 7, "key_a": 0.4, "key_b": 0.0}}
+  ],
+  "lights": [
+  ]
+}

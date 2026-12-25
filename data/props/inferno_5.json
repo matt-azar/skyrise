@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "b14_marsh": {"script": "res://game/props/finale/inferno/b14_marsh.gd", "boxes": [
+    ]},
+    "b14_ferry": {"script": "res://game/props/finale/inferno/b14_ferry.gd", "boxes": [
+    ]},
+    "b14_finds": {"script": "res://game/props/finale/inferno/b14_finds.gd", "boxes": [
+    ]}
+  }
+}

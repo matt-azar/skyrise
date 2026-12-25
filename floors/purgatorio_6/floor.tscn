@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://floors/purgatorio_6/generated.tscn" id="1"]
+
+[node name="Purgatorio6" type="Node3D"]
+
+[node name="Generated" parent="." instance=ExtResource("1")]

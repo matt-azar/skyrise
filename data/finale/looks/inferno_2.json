@@ -1,0 +1,47 @@
+{
+	"models": [
+		{
+			"model": "b11",
+			"rock": "basement_rock",
+			"tint": "#d8d0e4",
+			"meters": 5,
+			"depth": 1.2,
+			"bright": 2.4,
+			"shine": 0.3
+		}
+	],
+	"above": [
+		"#8f7fc4",
+		0.5
+	],
+	"below": [
+		"#4a3a80",
+		0.45
+	],
+	"air": "#1c1530",
+	"key_a": {
+		"at": [
+			0,
+			46,
+			0
+		],
+		"reach": 90,
+		"color": "#cdbfff",
+		"energy": 11
+	},
+	"key_b": {
+		"at": [
+			0,
+			-14,
+			0
+		],
+		"reach": 40,
+		"color": "#7a45e0",
+		"energy": 5
+	},
+	"fog": {
+		"color": "#51407f",
+		"density": 0.014,
+		"energy": 0.75
+	}
+}

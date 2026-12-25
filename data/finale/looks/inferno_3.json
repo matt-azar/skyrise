@@ -1,0 +1,58 @@
+{
+	"models": [
+		{
+			"model": "b12",
+			"rock": "deep_rock",
+			"tint": "#8f8f8a",
+			"meters": 4.5,
+			"depth": 1.1,
+			"bright": 0.8
+		},
+		{
+			"model": "b12_mud",
+			"rock": "greenhouse_soil",
+			"tint": "#8f877a",
+			"meters": 2.4,
+			"depth": 0.9,
+			"bright": 0.85,
+			"second": "moby_snow",
+			"second_tint": "#8d8069",
+			"second_meters": 3.0
+		}
+	],
+	"above": [
+		"#6f6656",
+		0.62
+	],
+	"below": [
+		"#3d2c1c",
+		0.36
+	],
+	"air": "#0d0905",
+	"glow": 0.6,
+	"key_a": {
+		"at": [
+			0,
+			13.5,
+			-42
+		],
+		"reach": 84,
+		"color": "#d2c07c",
+		"energy": 7
+	},
+	"key_b": {
+		"at": [
+			3,
+			8.6,
+			-2
+		],
+		"reach": 34,
+		"color": "#97907c",
+		"energy": 1.5
+	},
+	"fog": {
+		"color": "#4a4130",
+		"density": 0.015,
+		"energy": 0.55
+	}
+}
