@@ -4,8 +4,6 @@ shader_type spatial;
 
 uniform float fire = 1.0; // How much of the flame is left under it.
 uniform vec3 flame = vec3(0.0); // Where it is, in the world.
-uniform int marks = 3; // Lines that an angel's sword has cut, still to be healed.
-uniform float healing = 0.0; // The last of them goes.
 varying vec3 at;
 varying vec3 own;
 varying vec3 facing;
@@ -27,16 +25,8 @@ void fragment() {
 	float edge = pow(1.0 - clamp(dot(normal, view), 0.0, 1.0), 2.0);
 	vec3 light = finale_light(at, normal, COLOR.r, vec2(0.6, 1.0), 0.3);
 	vec3 glow = vec3(1.0, 0.16, 0.04) * (edge * 0.55 + (1.0 - COLOR.g) * 0.35) * fire / (1.0 + far * far * 90.0);
-	// Seven short lines across the back of the hand. COLOR.b tells where along it a place is.
-	vec2 back = (COLOR.ba - 0.5) * 0.4;
-	float line = 0.0;
-	for (int i = 0; i < marks; i++) {
-		float x = (float(i) - 3.0) * 0.0115;
-		float d = length(vec2(back.x - x - back.y * 0.12, max(abs(back.y - 0.052) - 0.014, 0.0)));
-		line += exp(-pow(d / 0.0016, 2.0)) * (i == marks - 1 ? 1.0 + healing * 3.0 - smoothstep(0.55, 1.0, healing) * 4.0 : 1.0);
-	}
 	ALBEDO = skin;
 	NORMAL = normalize((VIEW_MATRIX * vec4(normal, 0.0)).xyz);
 	ROUGHNESS = 0.6;
-	EMISSION = skin * (light + vec3(1.0, 0.5, 0.18) * lit * fire * 6.0) + glow + vec3(1.0, 0.86, 0.62) * max(line, 0.0) * smoothstep(0.0, 0.5, normal.y) * 1.6;
+	EMISSION = skin * (light + vec3(1.0, 0.5, 0.18) * lit * fire * 6.0) + glow;
 }

@@ -190,3 +190,27 @@ func _walk_to(place: Vector3, limit: float) -> void:
 	if not there.call():
 		check(false, "stopped at %s" % _at())
 	Input.action_release(&"forward")
+
+
+## Back to 83 and up again: one sky on both sides, and firm ground before both gates.
+func test_purgatorio_84_joins_83() -> void:
+	await _start_in_love()
+	var here := PurgatorioHeavens.of(game).values.duplicate()
+	await walk_through(gate_to(83))
+	check(game.player.is_on_floor(), "no ground before the gate of 83")
+	var there := PurgatorioHeavens.of(game).values
+	for id: String in here:
+		if id == "sea": # It lies lower on every terrace.
+			equal(float(there.sea) - float(here.sea), 60.0, "how much higher 84 is")
+		elif here[id] is Color:
+			check((here[id] as Color).is_equal_approx(there.get(id, Color.BLACK) as Color), "%s: %s on 84, %s on 83" % [id, here[id], there.get(id)])
+		elif here[id] is Vector3:
+			check((here[id] as Vector3).distance_to(there.get(id, Vector3.ZERO) as Vector3) < 0.01, "%s: %s on 84, %s on 83" % [id, here[id], there.get(id)])
+		else:
+			check(absf(float(here[id]) - float(there.get(id, 1.0))) < 0.01, "%s: %s on 84, %s on 83" % [id, here[id], there.get(id)])
+	await walk_through(gate_to(84))
+	check(game.player.is_on_floor(), "no ground before the gate of 84")
+	check(_at().x < -18.0 and _at().y > 6.0, "not on the balcony: %s" % _at())
+	await walk(0.8)
+	check(game.player.is_on_floor(), "nothing to stand on beyond the gate")
+	await end_finale()

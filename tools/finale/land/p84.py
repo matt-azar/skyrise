@@ -48,25 +48,30 @@ def rim(x):
 # Who lies near the way, with all their detail: pose, x, z, and which way the head points (0 south, 90 east).
 NEAR = [("p84_adrian", 0.4, -6.4, 262), ("p84_stretched", -11.4, -6.0, 140), ("p84_bound", -14.6, 5.0, 60), ("p84_veiled", -9.8, 6.6, 205), ("p84_cross", -4.2, 7.4, 330), ("p84_bound_old", 1.6, 5.6, 95),
         ("p84_folded", 5.6, 6.9, 235), ("p84_covered", 6.4, -6.6, 80), ("p84_bound", 10.2, 5.9, 290), ("p84_stretched", 11.4, -5.9, 285), ("p84_folded", 16.4, -6.4, 320), ("p84_veiled", 14.6, 6.8, 20),
-        ("p84_bound_old", 19.0, -2.2, 200), ("p84_stretched", 18.6, 3.6, 150), ("p84_cross", 22.8, 0.2, 60), ("p84_covered", -5.4, 4.9, 170), ("p84_bound", 24.8, -3.6, 250), ("p84_folded", -16.6, -4.2, 120)]
+        ("p84_bound_old", 19.0, -2.2, 200), ("p84_stretched", 18.6, 3.6, 150), ("p84_cross", 22.8, 0.2, 60), ("p84_covered", -5.4, 4.9, 170), ("p84_bound", 24.8, -3.6, 250), ("p84_folded", -16.6, -4.2, 120),
+        # Beside the drawing, where the player walks. Some have turned their faces to the side.
+        ("p84_turned", -14.2, 2.9, 150), ("p84_bound", -15.9, -1.9, 35), ("p84_turned", -8.2, -5.3, 100), ("p84_stretched", -7.6, 4.6, 20), ("p84_turned", -1.7, 4.4, 300), ("p84_bound", 5.6, 4.2, 75), ("p84_turned", 8.0, 4.4, 250),
+        ("p84_bound_old", 3.6, -4.2, 110), ("p84_turned", 8.9, -4.5, 60), ("p84_stretched", 12.6, 4.1, 200), ("p84_turned", 13.9, -4.3, 310), ("p84_folded", -11.8, 6.0, 200), ("p84_covered", -15.2, 1.6, 100), ("p84_turned", 17.2, 1.4, 215)]
+GREAT = 1.3 # How much larger the pope lies there than the others. Also in p84_people.gd.
+DRIFTED = {1, 3, 6, 9, 13, 16, 19, 22, 25, 28} # Of these, who is half buried on the side away from the wind.
 STATIUS = 12 # Of these, who rises at the end. Also in p84_people.gd.
-FAR = ["p84_bound", "p84_bound_old", "p84_stretched", "p84_veiled", "p84_cross", "p84_folded", "p84_covered"]
+FAR = ["p84_bound", "p84_bound_old", "p84_stretched", "p84_veiled", "p84_cross", "p84_folded", "p84_covered", "p84_turned"]
 SINK = {"p84_adrian": 0.03, "p84_veiled": 0.05, "p84_folded": 0.07, "p84_covered": 0.05}
-FREE = [(-1.4, -6.3, 1.5), (-4.6, -5.5, 1.4), (-5.0, -8.3, 2.2), (2.4, -9.8, 1.8), (8.6, -9.8, 1.8), (14.8, -9.8, 1.8), (20.2, -6.6, 2.6), (-2.6, -9.3, 1.6), (18.0, -8.8, 1.7), (-1.6, 9.6, 1.0), (12.4, 9.4, 1.0)]
+FREE = [(-1.4, -6.3, 1.5), (0.9, -6.4, 2.2), (16.9, -4.0, 0.9), (18.3, -5.3, 1.2), (-4.6, -5.5, 1.4), (-5.0, -8.3, 2.2), (2.4, -9.8, 1.8), (8.6, -9.8, 1.8), (14.8, -9.8, 1.8), (20.2, -6.6, 2.6), (-2.6, -9.3, 1.6), (18.0, -8.8, 1.7), (-1.6, 9.6, 1.0), (12.4, 9.4, 1.0)]
 
 
 def people():
     dice = np.random.default_rng(84)
     made = [[pose, x, z, np.radians(yaw), True] for pose, x, z, yaw in NEAR]
     for _ in range(9000):
-        if len(made) >= 82:
+        if len(made) >= 112:
             break
         x, z = dice.uniform(-17.5, 32), dice.uniform(-10.4, 12.2)
-        if z > rim(x) - 1.5 or (abs(z) < 5.2 and x < 19.5) or (z < -4 and x > 17):
+        if z > rim(x) - 1.5 or (abs(z) < (4.9 if x < -9 else 3.7) and x < 19.5) or (z < -4 and x > 17):
             continue
         if any(np.hypot(x - a, z - b) < r + 0.9 for a, b, r in FREE) or any(np.hypot(x - m[1], z - m[2]) < (2.5 if m[4] else 2.05) for m in made):
             continue
-        made.append([FAR[dice.integers(7)], x, z, dice.uniform(0, 2 * np.pi), False])
+        made.append([FAR[dice.integers(8)], x, z, dice.uniform(0, 2 * np.pi), False])
     return made
 
 
@@ -85,6 +90,17 @@ def bones(m):
 LINES = [bones(m) for m in PEOPLE]
 
 
+def cope(x, z):
+    """How far outside the hem of the pope's cope a place is, and how far to the lee of him."""
+    _, ax, az, yaw, _ = PEOPLE[0]
+    along = ((x - ax) * np.sin(yaw) + (z - az) * np.cos(yaw)) / GREAT
+    aside = np.abs((x - ax) * np.cos(yaw) - (z - az) * np.sin(yaw)) / GREAT
+    s = np.clip((0.5 - along) / 2.0, 0, 1)
+    half = 0.17 + 0.33 * np.clip(s / 0.1, 0, 1) ** 0.6 + 0.36 * s ** 1.5
+    off = np.maximum(aside - half, np.maximum(-1.45 - along, along - 0.75)) * GREAT
+    return off, np.clip(((x - ax) * 0.81 - (z - az) * 0.58) / 1.6, -1, 1)
+
+
 def beside(x, z, line):
     a, b, _, _ = line
     p = np.column_stack([x, z])
@@ -96,7 +112,7 @@ def beside(x, z, line):
 def ground(x, z):
     """How high the dust lies."""
     p = flat(x, z)
-    calm = 1 - smooth(3.6, 5.2, np.abs(z)) * 1.0 # Where the tower is drawn it is level.
+    calm = 1 - smooth(3.6 + (x < -8.6) * 1.0, 5.2 + (x < -8.6) * 0.8, np.abs(z)) * 1.0 # Where the tower is drawn it is level.
     calm = np.where((x < -14.5) | (x > 17.5), 0, calm)
     h = 0.13 * noise(p, 5.5, 1, 2) + 0.05 * noise(p, 1.3, 2, 3)
     # The wind comes from the south-west and has left ripples.
@@ -118,14 +134,20 @@ def ground(x, z):
         t = smooth(3.2, 1.4, np.hypot(x - a, z - b))
         h = h * (1 - t)
     # Drifts, longer on the side away from the wind.
-    for m, line in zip(PEOPLE, LINES):
+    off, lee = cope(x, z)
+    t = smooth(2.2, 0.2, off)
+    h = h * (1 - t) + 0.10 * t
+    h = h + (0.05 + 0.15 * smooth(-0.1, 0.9, lee)) * smooth(-0.10, 0.42, off - 0.10 * noise(p, 0.6, 14, 2)) * np.exp(-(np.maximum(off - 0.2, 0) / 0.8) ** 2)
+    for i, (m, line) in enumerate(zip(PEOPLE, LINES)):
+        if i == 0:
+            continue
         near = np.hypot(x - m[1], z - m[2]) < 3.0
         if near.any():
             q = beside(x[near], z[near], line)
             off = np.linalg.norm(q, axis=1)
             lee = (q @ np.array([0.81, -0.58])) / np.maximum(off, 1e-6)
             wide = 0.26 + 0.38 * np.clip(lee, 0, 1)
-            h[near] += 0.17 * smooth(0.02, 0.24, off) * (0.55 + 0.45 * lee) * np.exp(-(np.maximum(off - line[2] * 0.75, 0) / wide) ** 2)
+            h[near] += (0.29 if i in DRIFTED else 0.17) * smooth(-0.02 if i in DRIFTED else 0.02, 0.24, off) * (0.55 + 0.45 * lee) * np.exp(-(np.maximum(off - line[2] * 0.75, 0) / wide) ** 2)
     return h
 
 
@@ -155,7 +177,7 @@ def cliff(p):
     d = (z - face) * 0.72
     # The masses that close the shelf in the west and the east.
     west = np.maximum(x - (-22.0 - 0.22 * np.maximum(y - 6.5, 0) + ledge * 0.8 + 1.1 * np.sin(z * 0.5 + 1)), z - (5.2 - 0.16 * y + ledge * 0.8))
-    east = np.maximum((33.4 + 0.26 * np.maximum(y - 5, 0) - ledge * 0.8 + 1.0 * np.sin(z * 0.6)) - x, z - (0.6 - 0.24 * y + ledge * 0.8))
+    east = np.maximum((33.4 + 0.26 * np.maximum(y - 5, 0) - ledge * 0.8 + 1.0 * np.sin(z * 0.6)) - x, z - (-1.0 - 0.24 * y + ledge * 0.8))
     d = join(d, west * 0.72, east * 0.72, k=1.6)
     return d
 
@@ -311,7 +333,7 @@ def growing():
                 ok &= ~((np.abs(x - a) < 2.7) & (z < -8.6) & (y < 4.6))
             for m in PEOPLE:
                 if m[4]:
-                    ok &= np.hypot(x - m[1], z - m[2]) > (2.6 if m[0] == "p84_adrian" else 1.2)
+                    ok &= np.hypot(x - m[1], z - m[2]) > (3.0 if m[0] == "p84_adrian" else 1.2)
             patch = noise(middle, 2.6, 51, 3)
             for kind, share, high in (("grass", 1.1, 14), ("thyme", 0.12, 12), ("broom", 0.055, 27)):
                 want = ok & (y < high) & (patch > {"grass": -0.12, "thyme": 0.05, "broom": 0.0}[kind])
@@ -357,6 +379,8 @@ if __name__ == "__main__":
             back = np.array([[x, 0.75, z]])
             light = [float(seen(back, key.at, key.size, still)[0]) for key in KEYS]
             y = float(ground(np.array([x + 0.6 * np.cos(yaw), x - 0.6 * np.cos(yaw)]), np.array([z - 0.6 * np.sin(yaw), z + 0.6 * np.sin(yaw)])).mean()) - SINK.get(pose, 0.09) - 0.05
+            if pose == "p84_adrian":
+                y = 0.12
             out.append([pose + ("" if near else "_far"), round(x, 3), round(y, 3), round(z, 3), round(yaw, 3), round(light[0], 2), round(light[1], 2)])
         (ROOT / "data/finale/p84_ground.json").write_text(json.dumps({"west": WEST, "north": NORTH, "step": STEP, "wide": len(xs), "deep": len(zs), "heights": base64.b64encode(high.tobytes()).decode(),
                                                                       "people": out, "cypresses": [[x, round(top(x, z), 2), z, size] for x, z, size in CYPRESSES], "growing": growing()}))

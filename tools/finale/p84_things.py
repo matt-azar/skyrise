@@ -62,9 +62,9 @@ def ball(at, size, fine=2):
 
 # The reliefs. Each is 3.7 m wide and 2.8 m tall, and faces +Z.
 
-def pressed(name, x, facing, y=0.3, size=1.12, z=0.05, depth=0.36, spin=0.0):
+def pressed(name, x, facing, y=0.3, size=1.12, z=0.05, depth=0.54, spin=0.42):
     """A figure turned to the side (1 is to the right) and pressed almost flat."""
-    *_, mesh, _ = figures.make(name, {**people.RELIEF[name], "faces": 9000})
+    *_, mesh, _ = figures.make(name, {**people.RELIEF[name], "faces": 26000, "cloth": {**people.RELIEF[name]["cloth"], "fine": 230, "folds": 15}})
     a = facing * np.pi / 2 - spin
     v = mesh.vertices @ np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]]).T * size
     v[:, 2] = v[:, 2] * depth + z + 0.045
@@ -116,7 +116,9 @@ def curtain(x0, x1, low, high, seed):
 def midas():
     table = [_slab((-0.42, 1.0, 0.02), (0.75, 1.07, 0.26), 0.015), _slab((-0.3, 0.26, 0.04), (-0.2, 1.0, 0.2), 0.02), _slab((0.52, 0.26, 0.04), (0.62, 1.0, 0.2), 0.02)]
     food = [dish(-0.12, 1.07, 0.15, 6), dish(0.34, 1.07, 0.18, 9), lathe([(0, 0), (0.05, 0), (0.015, 0.03), (0.012, 0.1), (0.05, 0.14), (0.055, 0.22), (0.045, 0.22), (0, 0.15)], 20, (0.62, 1.07, 0.16))]
-    return [pressed("p84_midas", -0.95, 1), pressed("p84_daughter", 1.2, -1, size=1.05), *table, *food, pillar(-1.5, 0.26, 2.55), pillar(1.52, 0.26, 2.55), curtain(-1.35, 0.1, 1.95, 2.52, 1), curtain(0.1, 1.38, 1.95, 2.52, 4), _slab((-1.68, 0.2, 0), (1.68, 0.3, 0.24), 0.02)]
+    cloth = curtain(-0.36, 0.70, 0.52, 1.02, 9) # It hangs from the table.
+    cloth.vertices += [0, 0, 0.14]
+    return [cloth, pressed("p84_midas", -0.95, 1), pressed("p84_daughter", 1.2, -1, size=1.05), *table, *food, pillar(-1.5, 0.26, 2.55), pillar(1.52, 0.26, 2.55), curtain(-1.35, 0.1, 1.95, 2.52, 1), curtain(0.1, 1.38, 1.95, 2.52, 4), _slab((-1.68, 0.2, 0), (1.68, 0.3, 0.24), 0.02)]
 
 
 def crassus():
@@ -144,7 +146,7 @@ def nicholas():
         wall.append(_slab((-0.52, 0.32 + row * 0.16, 0), (-0.26, 0.45 + row * 0.16, 0.255), 0.012))
     parts = [pressed("p84_nicholas", -1.05, 1, size=1.12), *wall, _slab((-1.68, 0.2, 0), (1.68, 0.3, 0.22), 0.02), _slab((-0.28, 2.38, 0), (1.68, 2.5, 0.16), 0.02)]
     for x, z, s in ((0.32, 0.12, 1.0), (0.84, 0.06, 1.06), (1.3, 0.0, 1.12)):
-        parts.append(pressed("p84_maiden", x, -1, size=s, z=z, depth=0.3))
+        parts.append(pressed("p84_maiden", x, -1, size=s, z=z, depth=0.42))
     for i in range(6):
         parts.append(_slab((-0.2 + i * 0.32, 2.3, 0), (-0.1 + i * 0.32, 2.4, 0.12), 0.01))
     # A tree over the lane, and the moon.
@@ -415,7 +417,7 @@ if __name__ == "__main__":
         PARTS += pickle.loads(kept.read_bytes())
     else:
         for name, made in (("relief_midas", midas), ("relief_crassus", crassus), ("relief_nicholas", nicholas)):
-            add(name, trimesh.util.concatenate(made() + frame()), 24000)
+            add(name, trimesh.util.concatenate(made() + frame()), 90000)
         kept.write_bytes(pickle.dumps(PARTS))
     cap, gold = tiara()
     add("tiara", cap, None, 0.3)

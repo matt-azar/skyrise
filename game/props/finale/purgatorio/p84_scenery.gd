@@ -51,6 +51,7 @@ func _ready() -> void:
 	for node: Node in scene.get_children():
 		_meshes[String(node.name)] = (node as MeshInstance3D).mesh
 	scene.free()
+	FloorManager.when_complete(_shade_gates)
 	_hang_reliefs()
 	_lay_steps("steps_down", Vector3(-5.6, 0, -8.35), true, 13.0, 6.5, 2.9)
 	_lay_steps("steps_up", Vector3(20.4, 0, -6.6), false, 8.6, 4.7, 4.1)
@@ -138,6 +139,15 @@ func _flame_material() -> ShaderMaterial:
 func _tell(id: StringName, value: Variant) -> void:
 	for material: ShaderMaterial in _materials:
 		material.set_shader_parameter(id, value)
+
+
+## The last sun is above both gates.
+func _shade_gates() -> void:
+	for gate: Node in get_tree().get_nodes_in_group(&"finale_gates"):
+		for piece: Node in gate.find_children("*", "MeshInstance3D", true, false):
+			var stone := (piece as MeshInstance3D).material_override as ShaderMaterial
+			if stone != null and stone.shader.resource_path.ends_with("figure_stone.gdshader"):
+				stone.set_shader_parameter(&"seen", Vector2(0.06 if (gate as FinaleGate).is_way_on() else 0.0, 1.0))
 
 
 func _hang_reliefs() -> void:

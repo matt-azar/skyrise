@@ -15,6 +15,8 @@ uniform float lies_low = 1.0; // 1 for what lies in the dust, which hides its lo
 // Gold that spreads from a place, for the reliefs. xyz in the model, w how far.
 uniform vec4 gilded = vec4(0.0, 0.0, 0.0, -1.0);
 
+uniform float cope = 0.0; // 1 for the pope: the embroidered bands of his cope are dull gold. As in mantle() of tools/finale/figures/p84.py.
+
 varying vec3 at;
 varying vec3 own;
 varying vec3 facing;
@@ -41,6 +43,18 @@ void fragment() {
 	stone = mix(stone, vec3(0.33, 0.295, 0.27) * mix(0.8, 1.15, grain), buried); // The same as the ground there.
 	float gold = smoothstep(gilded.w, gilded.w - 0.35, distance(own, gilded.xyz) + (soft - 0.5) * 0.3) * step(0.0, gilded.w);
 	stone = mix(stone, vec3(0.95, 0.58, 0.18) * mix(0.8, 1.15, soft), gold);
+	if (cope > 0.0 && own.z < 0.46) {
+		float s = clamp((0.5 - own.z) / 1.95, 0.0, 1.0);
+		float half_ = 0.17 + 0.33 * pow(sin(clamp(s / 0.10, 0.0, 1.0) * PI * 0.5), 0.8) + 0.36 * pow(s, 1.5);
+		half_ *= 1.0 - 0.16 * pow(clamp((s - 0.86) / 0.14, 0.0, 1.0), 2.2);
+		float v = clamp((own.x - 0.022 * sin(s * 11.0 + 2.0) * own.x * abs(own.x) / (half_ * half_)) / half_, -1.0, 1.0);
+		s = (0.515 - 0.05 * v * v - own.z) / (2.035 - 0.19 * v * v);
+		float edge = min((1.0 - abs(v)) * half_, (1.0 - s) * 2.0);
+		float bands = max(smoothstep(0.052, 0.042, abs(edge - 0.075)), smoothstep(0.058, 0.048, abs(own.x)));
+		bands *= smoothstep(0.0, 0.3, normal.y) * (1.0 - lies * 0.45) * mix(0.55, 1.0, grain) * cope;
+		stone = mix(stone, vec3(0.62, 0.41, 0.15), bands * 0.85);
+		gold = max(gold, bands * 0.45);
+	}
 	ALBEDO = stone * mix(0.42, 1.0, open_);
 	AO = open_;
 	AO_LIGHT_AFFECT = 0.6;
