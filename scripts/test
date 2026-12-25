@@ -15,8 +15,6 @@ source "$(dirname "$(readlink -f "$0")")/common.sh"
 import_project
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
-# Quicker copies of the floors' scenes (tests/quick_scenes.gd), also of older versions.
-[[ ! -d "$root/.godot/test_scenes" ]] || find "$root/.godot/test_scenes" -name '*.scn' -mtime +7 -delete
 errors='^(SCRIPT |USER )?ERROR'
 
 run_godot() { # NAME [--fixed-fps 60] ARGS...

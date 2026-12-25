@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Makes binary copies of the props' generated scenes, which the game reads some 20 times
+# as fast as the text. ./play runs it in the background. Without it the game makes them
+# as it loads each floor. They are in .godot/quick_scenes and are never committed.
+#   scripts/quicken           Makes those that are missing or out of date
+#   scripts/quicken --check   Compares every copy with its text
+set -euo pipefail
+source "$(dirname "$(readlink -f "$0")")/common.sh"
+isolate
+import_project || [[ $? -eq 2 ]]
+rm -rf -- "$root/.godot/test_scenes" # Where the tests once kept theirs.
+exec 9>"$root/.godot/quicken.lock"
+flock -n 9 || { echo "It is running already."; exit 0; }
+"$godot" --headless --path "$root" res://tools/quick_scenes.tscn -- "$@"

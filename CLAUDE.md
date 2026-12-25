@@ -107,6 +107,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
 - Give a sun or skylight of your own `sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY`. Otherwise it is part of the sky, and Godot draws the sky's light again for every room's reflection, which holds up a frame by about 50 ms on Intel graphics. `tests/test_data.gd` checks that `sky_mode` is set.
 - `game/start.gd` is the loading screen. It must not name the game's larger classes, or Godot reads them all before drawing it. Behind it the 3D view is off until `Game._look_around` draws the first view on every side. `scripts/bench --startup [LEVEL]` measures starting.
+- `QuickScenes` reads generated scenes from binary copies in `.godot/quick_scenes`, some 20 times as fast as the text. A copy is named after its text, so it can't be out of date. The game makes a floor's copies as it first loads it, and `scripts/quicken` makes all that are missing (`./play` runs it in the background). `scripts/quicken --check` compares every copy with its text. Never commit copies.
 - Close the game with `Game.quit()`, never `get_tree().quit()`. Godot can wait forever if shaders or files are still queued, so `quit` lets that work run out first.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
 - Give every variable, argument and return value a type. Tabs for indentation.
@@ -391,7 +392,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 16 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
 - A test on a floor begins with `start_on(level)`, which starts the game in the elevator there. `start_game()` starts in the lobby, and loading a floor after it costs a second for nothing.
 - What another thread reads or works out takes real time: wait for it with `wait_for_work`, not `wait_until`.
-- Tests read the generated scenes from binary copies in `.godot/test_scenes` (`tests/quick_scenes.gd`), made as they are needed.
+- Tests read the generated scenes through `QuickScenes` too, and make copies as they need them.
 - Tests run on a fast clock, many in one game. One that depends on real time needs `# At real speed: why.` above its `func`.
 - A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so that they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.
