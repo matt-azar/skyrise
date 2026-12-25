@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2713f07423503deb9383cd17517b2a52 as 39f795981e658ed1bcd20e405b538dbb
+
+[ext_resource type="Script" path="res://game/props/jazz_club/alley/flat_picture.gd" id="ext_1"]
+
+[node name="JazzAlleyFlat" type="StaticBody3D" unique_id=324416273]
+script = ExtResource("ext_1")

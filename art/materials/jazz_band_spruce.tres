@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/jazz_band/spruce.jpg" id="1"]
+
+[resource]
+resource_name = "jazz_band_spruce"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1")
+roughness = 0.28
+clearcoat_enabled = true
+clearcoat = 0.4
+clearcoat_roughness = 0.15
+texture_filter = 5

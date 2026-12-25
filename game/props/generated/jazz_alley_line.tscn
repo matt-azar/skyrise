@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b68776383e31b303219364545d6d083d as 7472600ce91ef5cb0ee02b07141e202f
+
+[ext_resource type="Script" path="res://game/props/jazz_club/alley/clothesline.gd" id="ext_1"]
+
+[node name="JazzAlleyLine" type="StaticBody3D" unique_id=324629042]
+script = ExtResource("ext_1")

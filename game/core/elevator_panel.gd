@@ -1,8 +1,8 @@
 class_name ElevatorPanel
 extends Prop
 ## The buttons in the elevator, on both sides of its door, facing +Z. One panel
-## has a button for every stop. The other has a keypad, a display and a button
-## that picks a floor at random.
+## has a button for every stop. The other has a display and a big question
+## mark, which goes to a floor the player has not been to.
 ##
 ## Typing a floor's number on the keyboard works anywhere in the cab, and goes
 ## there after a moment, or at once with Enter.
@@ -43,7 +43,7 @@ func _ready() -> void:
 	_face = Shapes.lathe([Vector2(0, 0.001), Vector2(0.0258, 0.001), Vector2(0.0252, 0.005), Vector2(0.018, 0.0072),
 			Vector2(0, 0.008)], Blocks.material(ONYX), 32)
 	_build_stops()
-	_build_keypad()
+	_build_question()
 	show_level(_level)
 	Visited.whenever(self, _show_names)
 
@@ -102,7 +102,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-## One key of the keypad or the keyboard.
+## One key of the keyboard.
 func type(sign_text: String) -> void:
 	if _typed.length() >= LONGEST:
 		_typed = ""
@@ -130,24 +130,30 @@ func go() -> void:
 	chosen.emit(int(stop.level))
 
 
-## Rides to a floor picked at random.
-func go_anywhere() -> void:
+## Rides to a floor the player has not been to, picked at random.
+func go_somewhere_new() -> void:
 	_typed = "" # Or a number typed just before would still count.
 	set_process(false)
-	var stop := anywhere_but(_level)
+	var stop := somewhere_new(_level)
 	show_level(_level)
 	show_ride(stop)
 	chosen.emit(int(stop.level))
 
 
-## A stop on some other floor than the one at `level`. Every floor is as likely
-## as the next, however many storeys it has.
-static func anywhere_but(level: int) -> Dictionary:
-	var here: String = Building.stop_at(level).get("floor", "")
+## A stop on a floor nobody has visited. Every such floor is as likely as the next,
+## however many storeys it has. Once all are visited it is a level not yet seen,
+## and after those any other floor than the one at `level`.
+static func somewhere_new(level: int) -> Dictionary:
+	var stops := Building.stops()
+	var left := stops.filter(func(stop: Dictionary) -> bool: return not Visited.has_floor(stop.floor))
+	if left.is_empty():
+		left = stops.filter(func(stop: Dictionary) -> bool: return not Visited.has(int(stop.level)))
+	if left.is_empty():
+		var here: String = Building.stop_at(level).get("floor", "")
+		left = stops.filter(func(stop: Dictionary) -> bool: return stop.floor != here)
 	var by_floor: Dictionary[String, Array] = {}
-	for stop: Dictionary in Building.stops():
-		if stop.floor != here:
-			by_floor.get_or_add(stop.floor, []).append(stop)
+	for stop: Dictionary in left:
+		by_floor.get_or_add(stop.floor, []).append(stop)
 	return by_floor[by_floor.keys().pick_random()].pick_random()
 
 
@@ -211,9 +217,9 @@ func _build_stops() -> void:
 	_arrows(close, -1.0)
 
 
-func _build_keypad() -> void:
+func _build_question() -> void:
 	var x := -APART
-	_plate(Vector3(x, 1.42, 0), Vector2(0.36, 0.684))
+	_plate(Vector3(x, 1.496, 0), Vector2(0.36, 0.532))
 	_engrave("CHOOSE YOUR FLOOR", 0.017, Vector3(x, 1.725, 0.0075), "deco")
 	part(Blocks.rounded_mesh(Vector3(0.3, 0.13, 0.008), 0.003, BRASS), Vector3(x, 1.63, 0.008))
 	part(Blocks.box_mesh(Vector3(0.28, 0.11, 0.004), "#0b0908 r0.12"), Vector3(x, 1.63, 0.0115))
@@ -222,31 +228,24 @@ func _build_keypad() -> void:
 	for label: Label3D in [_big, _small]:
 		label.shaded = false
 		label.visibility_range_end = 4.0
-	var keys := ["1", "2", "3", "4", "5", "6", "7", "8", "9", "B", "0", "GO"]
-	for i: int in keys.size():
-		var id: String = keys[i]
-		var at := Vector3(x + (i % 3 - 1) * 0.085, 1.485 - floori(i / 3.0) * 0.085, 0.006)
-		var key := _button(id, "Go" if id == "GO" else "Press " + id, at, 1.05, go if id == "GO" else type.bind(id))
-		key.name = "Key" + id
-		if id == "GO":
-			(key.get_node(^"Label") as Label3D).modulate = AMBER
-	_build_random(Vector3(x, 1.135, 0.006))
-
-
-## A wide button under the keypad.
-func _build_random(at: Vector3) -> void:
-	var button := handle("Random floor", Vector3(0.25, 0.055, 0.04), at, func(_player: Player) -> void:
+	var at := Vector3(x, 1.4, 0.006)
+	var button := handle("Go to a new floor", Vector3(0.25, 0.25, 0.05), at, func(_player: Player) -> void:
 		sound("button", at, -14.0)
-		go_anywhere())
-	button.name = "RandomButton"
+		go_somewhere_new())
+	button.name = "QuestionButton"
 	var cap := pivot(Vector3.ZERO, button)
 	cap.name = "Cap"
-	part(Blocks.rounded_mesh(Vector3(0.25, 0.052, 0.012), 0.005, BRASS), Vector3.ZERO, cap)
-	part(Blocks.rounded_mesh(Vector3(0.238, 0.04, 0.016), 0.005, ONYX), Vector3.ZERO, cap)
+	var turned := pivot(Vector3.ZERO, cap)
+	turned.rotation.x = PI / 2.0
+	part(Shapes.lathe([Vector2(0.105, 0), Vector2(0.122, 0), Vector2(0.125, 0.005), Vector2(0.122, 0.013),
+			Vector2(0.114, 0.0165), Vector2(0.108, 0.013), Vector2(0.105, 0.005)], Blocks.material(BRASS), 64), Vector3.ZERO, turned)
+	part(Shapes.lathe([Vector2(0, 0.001), Vector2(0.1055, 0.001), Vector2(0.104, 0.009), Vector2(0.08, 0.0125),
+			Vector2(0, 0.014)], Blocks.material(ONYX), 64), Vector3.ZERO, turned)
 	_press_in(button, cap)
-	var label := words("RANDOM FLOOR", 0.028, Vector3(0, 0, 0.0095), IVORY, "sign", cap)
-	label.name = "Label"
-	label.visibility_range_end = 4.0
+	var mark := words("?", 0.17, Vector3(0, 0, 0.0155), AMBER, "sign", cap)
+	mark.name = "Label"
+	mark.shaded = false
+	mark.visibility_range_end = 5.0
 
 
 func _plate(at: Vector3, size: Vector2) -> void:

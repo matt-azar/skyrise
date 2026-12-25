@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5414075579c614016066e59b8c4c6924 as 3cdef9d0c37c871e7e0bf223a12e27e4
+
+[ext_resource type="Script" path="res://game/props/jazz_club/camera/customers.gd" id="ext_1"]
+
+[node name="JazzCameraCustomers" type="StaticBody3D" unique_id=456595265]
+script = ExtResource("ext_1")

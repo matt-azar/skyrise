@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 55f7ff5961e442cc105eaf052fa0ed1a as 30f298790887e1152cc81d320c1be306
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/half_door.gd" id="ext_1"]
+
+[node name="JazzFrontHalfDoor" type="StaticBody3D" unique_id=764894795]
+script = ExtResource("ext_1")

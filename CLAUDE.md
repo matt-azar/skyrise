@@ -72,7 +72,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 ## Elevator
 
-- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad, typed floor numbers and a "Random floor" button. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a display for typed floor numbers and a "?" button that goes to a floor not visited yet. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
 - The player only learns a level's name by going there. Anything that shows the name of a stop takes it from `Visited` (`name_of`, `title_of` or `line_of`), never from `stop.name`. `Visited.whenever(node, show)` calls again when a level is entered. `tests/test_visited.gd` looks for names given away.
 - Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
 
@@ -292,6 +292,14 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `python3 tools/floors/diner.py` puts the floor together from `tools/floors/diner_<area>.py`: `shell`, `show` (films and booth), `cars`, `hop` (carhops and snack bar), `grill`, `counter`, `juke`, `signs` and `yard` (with the office and store room). Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/diner/` and start with their area.
 - `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
 - `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
+
+## The Lull
+
+- The jazz club, floor `jazz_club`, level 44. Read `docs/jazz_club.md` before changing it.
+- `python3 tools/floors/jazz_club.py` puts it together from `jazz_<area>.py` beside it: `front`, `bar`, `hall`, `band`, `kitchen`, `gallery`, `camera`, `cellar`, `alley`, `office`, `back`, `booth` and `desk`. Edit those, not the JSON, then run `scripts/generate`. It writes the floor's views too. Scripts are in `game/props/jazz_club/<area>/`.
+- `LullBand.of(node)` is the band. `tools/audio/jazz_club_band.py` arranges and renders the tunes, one recording for each part, all of one length. Tunes must have been published by 1930, and old recordings released by 1925.
+- `Lull.of(node).raided` tells the areas to hide or show the club. It comes again after a load.
+- `jazz_picture` hangs any picture in `data/jazz_club/pictures.json`.
 
 ## Casino
 
