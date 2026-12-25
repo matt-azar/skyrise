@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from dc0f7abaf3bfe687cd9fda193fd356ef as f3f55536eb8108149d0219c41392cf3c
+; built from 24dafcca621a8b9fd384f56996696b4e as f3f55536eb8108149d0219c41392cf3c
 
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/basement/garage/reserved.tscn" id="ext_2"]

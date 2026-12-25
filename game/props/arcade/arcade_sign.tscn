@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://game/core/sign_words.gd" id="words"]
 [ext_resource type="Material" path="res://art/materials/plastic_black.tres" id="1"]
 [ext_resource type="Material" path="res://art/materials/neon_cyan.tres" id="2"]
 
@@ -24,10 +25,10 @@ mesh = SubResource("tube")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0.05)
 mesh = SubResource("tube")
 
-[node name="Words" type="Label3D" parent="."]
+[node name="Words" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.06)
+script = ExtResource("words")
 pixel_size = 0.002
-modulate = Color(3, 0.5, 1.7, 1)
-outline_size = 0
+color = Color(3, 0.5, 1.7, 1)
 text = "A R C A D E"
 font_size = 190

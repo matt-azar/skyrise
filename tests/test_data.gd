@@ -220,3 +220,18 @@ func test_every_sun_says_whether_it_is_in_the_sky() -> void:
 				for node: String in FileAccess.get_file_as_string(path).split("\n[node "):
 					check(not "type=\"DirectionalLight3D\"" in node.get_slice("\n", 0) or "\nsky_mode = " in node,
 							"%s has a sun without a sky_mode" % path)
+
+
+## Those draw themselves on the main thread while the reading thread still builds them,
+## which crashed the game on the way to the arcade. SignWords is the way to do it.
+func test_no_scene_holds_things_that_draw_themselves_while_being_read() -> void:
+	var folders: Array[String] = ["res://game", "res://floors"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		for name_: String in DirAccess.get_directories_at(folder):
+			folders.append(folder.path_join(name_))
+		for file: String in DirAccess.get_files_at(folder):
+			if file.ends_with(".tscn"):
+				var text := FileAccess.get_file_as_string(folder.path_join(file))
+				for type: String in ["Label3D", "Sprite3D", "AnimatedSprite3D"]:
+					check(not text.contains('type="%s"' % type), "%s has a %s" % [folder.path_join(file), type])
