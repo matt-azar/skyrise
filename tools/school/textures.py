@@ -88,7 +88,20 @@ def wall(name, low, high, stripe):
     color = color * tone[..., None] * (1 - 0.17 * groove)[..., None] * (1 - 0.16 * grime)[..., None] * (1 + 0.025 * noise(50))[..., None]
     save(name, "color", color)
     if name == "wall":
-        save_normal(name, -2.2 * groove + 0.45 * noise(1.6) + 0.5 * noise(5))
+        old = noise(1.6), noise(5) # Drawn first, so that what follows stays the same.
+        relief(name, joint, ids + 10 * row, 0.3 * old[0] + 0.5 * old[1])
+
+
+def relief(name, joint, block, paint):
+    """Cinder block under many coats: rounded joints, pores that the paint never filled, and roller marks."""
+    own = np.random.default_rng(7)
+    dots = lambda size: gaussian_filter(own.standard_normal((SIZE, SIZE)), size, mode="wrap")
+    fine, wide = dots(1.0), dots(2.1)
+    pores = np.clip(fine / fine.std() - 1.75, 0, 1.2) + 1.5 * np.clip(wide / wide.std() - 2.2, 0, 1)
+    pores = gaussian_filter(pores, 0.55, mode="wrap") * np.clip((joint - 3) / 3, 0, 1)
+    sits = own.uniform(-0.5, 0.5, 200)[block] * np.clip(joint / 4, 0, 1) # No block is quite flush.
+    joints = -3.4 * np.exp(-(joint / 2.3) ** 2) - 0.9 * np.exp(-(joint / 5.5) ** 2)
+    save_normal(name, joints - 1.5 * pores + sits + paint)
 
 
 def cork():
