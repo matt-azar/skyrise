@@ -149,6 +149,18 @@ static func borrow_visits() -> void:
 	Facts.put(OPEN, true, ["finale"])
 
 
+## For pictures and frame times: a player who has been on every floor before this one, and gave one
+## up if this is after 84.
+static func pretend(level: int) -> void:
+	var before := levels()
+	for stop: Dictionary in Building.stops():
+		Facts.put("floor_entered:%d" % int(stop.level), 1, ["floor_entered"])
+	for one: int in before.slice(0, maxi(before.find(level), 0)):
+		Facts.put("floor_entered:%d" % one, 1, ["floor_entered"])
+	if level > 84 and given_up() == "":
+		give_up("arcade")
+
+
 func _init() -> void:
 	name = "Finale"
 

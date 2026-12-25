@@ -1,0 +1,341 @@
+{
+	"about": "Written by tools/finale/p94_sky.py: the figures by number, from 1, with the longitude and latitude of their middles",
+	"figures": [
+		{
+			"name": "Taurus",
+			"at": [
+				65.8,
+				-5.6
+			]
+		},
+		{
+			"name": "Aries",
+			"at": [
+				39.3,
+				3.4
+			]
+		},
+		{
+			"name": "Pisces",
+			"at": [
+				10.2,
+				5.0
+			]
+		},
+		{
+			"name": "Aquarius",
+			"at": [
+				329.8,
+				3.5
+			]
+		},
+		{
+			"name": "Capricornus",
+			"at": [
+				308.7,
+				1.5
+			]
+		},
+		{
+			"name": "Sagittarius",
+			"at": [
+				287.6,
+				-5.4
+			]
+		},
+		{
+			"name": "Scorpio",
+			"at": [
+				251.9,
+				-7.3
+			]
+		},
+		{
+			"name": "Libra",
+			"at": [
+				230.2,
+				5.5
+			]
+		},
+		{
+			"name": "Virgo",
+			"at": [
+				201.6,
+				11.0
+			]
+		},
+		{
+			"name": "Leo",
+			"at": [
+				155.5,
+				6.2
+			]
+		},
+		{
+			"name": "Cancer",
+			"at": [
+				124.0,
+				2.1
+			]
+		},
+		{
+			"name": "Gemini",
+			"at": [
+				104.8,
+				2.4
+			]
+		},
+		{
+			"name": "Ursa Major",
+			"at": [
+				136.3,
+				41.5
+			]
+		},
+		{
+			"name": "Ursa Minor",
+			"at": [
+				145.3,
+				72.8
+			]
+		},
+		{
+			"name": "Auriga",
+			"at": [
+				83.5,
+				16.0
+			]
+		},
+		{
+			"name": "Perseus",
+			"at": [
+				59.1,
+				22.9
+			]
+		},
+		{
+			"name": "Andromeda",
+			"at": [
+				25.6,
+				29.6
+			]
+		},
+		{
+			"name": "Triangulum",
+			"at": [
+				40.0,
+				16.0
+			]
+		},
+		{
+			"name": "Pegasus",
+			"at": [
+				352.1,
+				26.0
+			]
+		},
+		{
+			"name": "Cassiopeia",
+			"at": [
+				40.3,
+				48.2
+			]
+		},
+		{
+			"name": "Cepheus",
+			"at": [
+				26.7,
+				68.5
+			]
+		},
+		{
+			"name": "Equuleus",
+			"at": [
+				327.7,
+				25.9
+			]
+		},
+		{
+			"name": "Delphinus",
+			"at": [
+				318.9,
+				31.0
+			]
+		},
+		{
+			"name": "Sagitta",
+			"at": [
+				310.6,
+				38.8
+			]
+		},
+		{
+			"name": "Aquila",
+			"at": [
+				296.9,
+				31.6
+			]
+		},
+		{
+			"name": "Cygnus",
+			"at": [
+				326.7,
+				60.5
+			]
+		},
+		{
+			"name": "Lyra",
+			"at": [
+				292.3,
+				53.0
+			]
+		},
+		{
+			"name": "Draco",
+			"at": [
+				253.0,
+				86.7
+			]
+		},
+		{
+			"name": "Hercules",
+			"at": [
+				248.5,
+				54.5
+			]
+		},
+		{
+			"name": "Bo\u00f6tes",
+			"at": [
+				206.0,
+				41.9
+			]
+		},
+		{
+			"name": "Corona Borealis",
+			"at": [
+				225.0,
+				46.7
+			]
+		},
+		{
+			"name": "Ophiuchus",
+			"at": [
+				255.0,
+				19.0
+			]
+		},
+		{
+			"name": "Serpens",
+			"at": [
+				250.2,
+				26.5
+			]
+		},
+		{
+			"name": "Cetus",
+			"at": [
+				19.7,
+				-18.7
+			]
+		},
+		{
+			"name": "Eridanus",
+			"at": [
+				41.8,
+				-37.9
+			]
+		},
+		{
+			"name": "Orion",
+			"at": [
+				81.9,
+				-22.8
+			]
+		},
+		{
+			"name": "Lepus",
+			"at": [
+				84.9,
+				-43.7
+			]
+		},
+		{
+			"name": "Canis Major",
+			"at": [
+				110.5,
+				-49.4
+			]
+		},
+		{
+			"name": "Canis Minor",
+			"at": [
+				116.8,
+				-15.7
+			]
+		},
+		{
+			"name": "Argo",
+			"at": [
+				152.4,
+				-54.5
+			]
+		},
+		{
+			"name": "Hydra",
+			"at": [
+				165.2,
+				-24.6
+			]
+		},
+		{
+			"name": "Crater",
+			"at": [
+				176.9,
+				-19.9
+			]
+		},
+		{
+			"name": "Corvus",
+			"at": [
+				192.7,
+				-15.3
+			]
+		},
+		{
+			"name": "Centaurus",
+			"at": [
+				217.7,
+				-43.8
+			]
+		},
+		{
+			"name": "Lupus",
+			"at": [
+				238.4,
+				-22.7
+			]
+		},
+		{
+			"name": "Ara",
+			"at": [
+				260.6,
+				-31.9
+			]
+		},
+		{
+			"name": "Corona Australis",
+			"at": [
+				280.2,
+				-22.2
+			]
+		},
+		{
+			"name": "Piscis Austrinus",
+			"at": [
+				324.3,
+				-21.4
+			]
+		}
+	]
+}

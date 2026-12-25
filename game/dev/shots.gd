@@ -55,6 +55,8 @@ func _ready() -> void:
 				if view.has("given"):
 					Finale.give_up(view.given)
 				Finale.of(self).finish(level)
+			if view.get("finale", false):
+				Finale.pretend(level)
 			game.floors.unload_floor()
 			await game.floors.load_floor(level)
 			game.elevator.place_at(level)
