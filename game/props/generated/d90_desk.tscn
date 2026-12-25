@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4e82008accbc1a95a1688fac2567358c as d1bcb8c47c55779399135772fcc16337
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d90_desk.gd" id="ext_1"]
+
+[node name="D90Desk" type="StaticBody3D" unique_id=1455631688]
+script = ExtResource("ext_1")

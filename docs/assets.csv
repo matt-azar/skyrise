@@ -5915,3 +5915,93 @@ art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audi
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_bead.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_breath.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_mirror.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_rest.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_rise.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d87_pearl.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_faces/d87.png,"Reliefs pressed by tools/finale/d87_faces.py, from the base mesh and shapes of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/models/finale_rock/d88_*.glb,"Mercury's hall, cut by tools/finale/land/d88.py. The frieze also uses the elephant and horse already listed",Made for Skyrise,Skyrise,Own work
+art/pictures/paradiso/d88_engraved.png,"Mercury's path as drawn by Ptolemy's circles, made by tools/finale/land/d88_dome.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d88_bowl.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_breath.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_dome.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_hush.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_leave.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_0.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_1.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_2.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_3.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_4.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_5.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_6.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_stone_7.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_0.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_1.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_2.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_3.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_touch_4.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d88_turn.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d88_near.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d88_pond.ogg,Made by tools/audio/finale_d88.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_bloom.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_coo.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_00.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_01.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_02.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_03.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_04.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_05.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_06.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_07.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_08.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_09.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_10.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_11.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_note_12.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_00.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_01.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_02.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_03.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_04.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_05.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_06.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_07.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_08.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_09.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_10.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_11.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_shell_12.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_tick.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d89_wings.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d89_spin.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d89_wheels.ogg,Made by tools/audio/finale_d89.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d89*.glb,"The petals, floor, shells, instrument and small things of 89. Made by tools/finale/land/d89.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale/d89_page.webp,"Two pages of a songbook, drawn by tools/finale/d89_page.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_bell.ogg,"A bell, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_catch.ogg,"A lamp that catches fire, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_drop.ogg,"A drop in a basin, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_light.ogg,"A taper that lights a lamp, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_ratchet.ogg,"Small wheels that run down, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_1.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_2.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_3.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_strike_4.ogg,"The great clock strikes, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_take.ogg,"A taper that is taken, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/d90_tooth.ogg,"A great wheel that goes on by a tooth, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d90_clock.ogg,"A great clock that runs, made by tools/audio/finale_d90.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/d90_clock.glb,"The great clock of 90 with its lamps, carved by tools/finale/land/d90.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale_d90/*,"The letters and signs of 90, and what its gold mirrors, drawn by tools/finale/d90_signs.py",Made for Skyrise,Skyrise,Own work
+data/documents/finale_d90.json,"Boethius, The Consolation of Philosophy, Book II, Song VIII, translated by H. R. James 1897",https://www.gutenberg.org/ebooks/14328,"Boethius, H. R. James",Public domain
+art/models/finale_rock/d91*.glb,"The crater, stairs, stones and things of Mars, carved by tools/finale/land/d91.py",Made for Skyrise,Skyrise,Own work
+art/textures/d91/dust.webp,Dust for the beams. Made by tools/finale/land/d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d91_strings.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_run.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_own.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_join.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_lift.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_horn.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_sword.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_bell.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d91_name.ogg,Made by tools/audio/finale_d91.py,Made for Skyrise,Skyrise,Own work

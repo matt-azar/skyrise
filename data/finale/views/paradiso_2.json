@@ -1,14 +1,212 @@
 [
 	{
-		"name": "paradiso_2_hall",
+		"name": "paradiso_2_start",
 		"level": 88,
 		"finale": true,
 		"at": [
-			-14,
+			0.0,
 			1.67,
-			9
+			22.6
 		],
-		"yaw": -45,
+		"yaw": 0,
+		"pitch": 2
+	},
+	{
+		"name": "paradiso_2_kneel",
+		"level": 88,
+		"finale": true,
+		"at": [
+			0.0,
+			0.55,
+			17.6
+		],
+		"yaw": 0,
+		"pitch": -8
+	},
+	{
+		"name": "paradiso_2_east",
+		"level": 88,
+		"finale": true,
+		"at": [
+			20.3,
+			1.67,
+			2.853
+		],
+		"yaw": 75,
+		"pitch": 8
+	},
+	{
+		"name": "paradiso_2_throne",
+		"level": 88,
+		"finale": true,
+		"at": [
+			1.944,
+			1.67,
+			-18.498
+		],
+		"yaw": 3,
+		"pitch": 14
+	},
+	{
+		"name": "paradiso_2_up",
+		"level": 88,
+		"finale": true,
+		"at": [
+			-6.84,
+			1.67,
+			18.794
+		],
+		"yaw": -20,
+		"pitch": 48
+	},
+	{
+		"name": "paradiso_2_frieze",
+		"level": 88,
+		"finale": true,
+		"at": [
+			13.948,
+			1.67,
+			-10.897
+		],
+		"yaw": -52,
+		"pitch": 21,
+		"fov": 48
+	},
+	{
+		"name": "paradiso_2_frieze_b",
+		"level": 88,
+		"finale": true,
+		"at": [
+			-13.559,
+			1.67,
+			11.377
+		],
+		"yaw": 130,
+		"pitch": 21,
+		"fov": 48
+	},
+	{
+		"name": "paradiso_2_floor",
+		"level": 88,
+		"finale": true,
+		"at": [
+			-12.973,
+			1.67,
+			19.234
+		],
+		"yaw": -30,
+		"pitch": -22
+	},
+	{
+		"name": "paradiso_2_island",
+		"level": 88,
+		"finale": true,
+		"at": [
+			0.0,
+			1.2,
+			7.2
+		],
+		"yaw": 0,
+		"pitch": 6
+	},
+	{
+		"name": "paradiso_2_laws",
+		"level": 88,
+		"finale": true,
+		"at": [
+			0.0,
+			1.67,
+			-20.75
+		],
+		"yaw": 0,
+		"pitch": -26
+	},
+	{
+		"name": "paradiso_2_bowl",
+		"level": 88,
+		"finale": true,
+		"at": [
+			-14.727,
+			1.67,
+			11.926
+		],
+		"yaw": 118,
+		"pitch": -14
+	},
+	{
+		"name": "paradiso_2_armillary",
+		"level": 88,
+		"finale": true,
+		"at": [
+			15.482,
+			1.67,
+			10.841
+		],
+		"yaw": -128,
 		"pitch": -4
+	},
+	{
+		"name": "paradiso_2_low",
+		"level": 88,
+		"finale": true,
+		"at": [
+			9.1,
+			0.4,
+			15.762
+		],
+		"yaw": 22,
+		"pitch": 0
+	},
+	{
+		"name": "paradiso_2_done_start",
+		"level": 88,
+		"finale": true,
+		"at": [
+			0.0,
+			1.67,
+			21.0
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"done": true
+	},
+	{
+		"name": "paradiso_2_done_path",
+		"level": 88,
+		"finale": true,
+		"at": [
+			0.0,
+			1.2,
+			14.5
+		],
+		"yaw": 0,
+		"pitch": -14,
+		"done": true
+	},
+	{
+		"name": "paradiso_2_done_back",
+		"level": 88,
+		"finale": true,
+		"at": [
+			0.0,
+			1.62,
+			3.4
+		],
+		"yaw": 180,
+		"pitch": 3,
+		"done": true
+	},
+	{
+		"name": "paradiso_2_done_up",
+		"level": 88,
+		"finale": true,
+		"at": [
+			0.0,
+			1.2,
+			11.0
+		],
+		"yaw": 0,
+		"pitch": 62,
+		"done": true
 	}
 ]

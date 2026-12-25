@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1ee568c6ff539f97b3bc79ce8e50387c as f38f69ccffdbb1acf1dc3550798bf392
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d89_songbook.gd" id="ext_1"]
+
+[node name="D89Songbook" type="StaticBody3D" unique_id=367347915]
+script = ExtResource("ext_1")
