@@ -6,8 +6,8 @@
   "underground": true,
   "height": 3.6,
   "rooms": [
-    {"id": "hall", "rect": [9, 206, 25, 212.3], "floor": "cathedral_flags", "ceiling": "lib_oak_dark"},
-    {"id": "tower_room", "rect": [9, 196, 12.5, 206], "floor": "cathedral_flags", "ceiling": "lib_oak_dark"},
+    {"id": "hall", "rect": [9, 206, 25, 212.3], "floor": "cathedral_flags", "ceiling": "pent_walnut"},
+    {"id": "tower_room", "rect": [9, 196, 12.5, 206], "floor": "cathedral_flags", "ceiling": "pent_walnut"},
     {"id": "foyer", "rect": [9, 212.3, 25, 215.3], "floor": "marble_black", "ceiling": "pent_plaster"},
     {"id": "salon", "rect": [9, 215.3, 25, 226], "floor": "pent_parquet", "ceiling": "pent_plaster", "height": 7.6},
     {"id": "listening_room", "rect": [12.5, 196, 24.5, 206], "floor": "pent_parquet", "ceiling": "pent_plaster"},
