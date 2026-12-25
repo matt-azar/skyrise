@@ -5915,3 +5915,4 @@ art/sounds/loop_b16_fall.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,
 art/sounds/loop_b16_fire.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b16_flight.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b16_river.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b16*.glb,"The land, trees, harpies, centaurs, Minotaur and Geryon of B16, carved by tools/finale/land/b16.py and b16_beasts.py",Made for Skyrise,Skyrise,Own work
