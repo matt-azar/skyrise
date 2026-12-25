@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from 544a07c3f7c4cd75ff4c77469a0e8d43 as 1c43a98a13323ab2545126bd66f99256
+
+[ext_resource type="PackedScene" path="res://art/models/vintage_grandfather_clock_01/vintage_grandfather_clock_01.gltf" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/jazz_club/back/clock.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 2.15, 0.38)
+
+[node name="JazzBackClock" type="StaticBody3D" unique_id=913639312]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.075, 0)
+shape = SubResource("box_1")
+
+[node name="VintageGrandfatherClock011" parent="." unique_id=1143098868 instance=ExtResource("ext_1")]

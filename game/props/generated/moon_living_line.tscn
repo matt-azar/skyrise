@@ -1,0 +1,19 @@
+[gd_scene format=3]
+; built from 3d682480d497ca4c803facba3b0eb019 as 77928b876bf4756f26ef1ca43b52bfe3
+
+[sub_resource type="StandardMaterial3D" id="paint_01f2f34dd8"]
+resource_name = "#d2571e r0.5"
+albedo_color = Color(0.8235294, 0.34117648, 0.11764706, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(11, 13)
+material = SubResource("paint_01f2f34dd8")
+add_uv2 = true
+size = Vector3(0.7, 0.003, 0.049999997)
+
+[node name="MoonLivingLine" type="StaticBody3D" unique_id=1381462366]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0015, 0)
+mesh = SubResource("box_1")

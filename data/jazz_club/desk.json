@@ -1,0 +1,82 @@
+{
+  "tuesdays": [
+    {"bar": "G4:3 Bb4 D5:4", "note": "First bar."},
+    {"bar": "C5:3 Bb4 Ab4:2 F4:2", "note": "Slower than yesterday’s."},
+    {"bar": "Bb4:3 D5 F5:4", "note": "This repeats the first idea, a third higher."},
+    {"bar": "E5:3 D5 Db5:2 Bb4:2", "note": "Use the flat here. It sounds sadder."},
+    {"bar": "C5:3 Ab4 F4:4", "note": "Same shape as bar 4, one step down."},
+    {"bar": "B4:3 Ab4 F4:4", "note": "Ellery played a B natural by mistake. I kept it."},
+    {"bar": "G4:3 Bb4 E4:4", "note": "Leave out the second phrase."},
+    {"bar": "F4:3 G4 F4:2 r:2", "note": "End of the first eight bars. Rest here."},
+    {"bar": "G4:3 Bb4 D5:4", "note": "She hummed this while I was playing. I wrote it down."},
+    {"bar": "C5:3 Bb4 Ab4:2 F4:2", "note": "Give this one to the clarinet."},
+    {"bar": "Bb4:3 D5 F5:4", "note": "Play it twice before going on."},
+    {"bar": "E5:3 D5 Db5:2 Bb4:2", "note": "Gus asked when it will be finished."},
+    {"bar": "C5:3 Ab4 F4:4", "note": "It does not need words."},
+    {"bar": "B4:3 Ab4 F4:4", "note": "The B natural again."},
+    {"bar": "G4:3 Bb4 E4:4", "note": "Stay in E flat."},
+    {"bar": "F4:3 G4 F4:2 r:2", "note": "Halfway. The next eight bars should be different."},
+    {"bar": "Eb5:3 C5 G5:4", "note": "The bridge starts here. Move everything up."},
+    {"bar": "F5:3 Eb5 B4:4", "note": "The trumpet could take this."},
+    {"bar": "D5:3 Bb4 F5:4", "note": "Teddy tried it. It suits him."},
+    {"bar": "E5:2 Db5:2 Bb4:4", "note": "Hold the last note a little longer."},
+    {"bar": "A4:3 C5 G5:4", "note": "I tried it faster. It is better slow."},
+    {"bar": "F5:3 D5 C5:2 A4:2", "note": "Pearl wants the bass to rest here."},
+    {"bar": "Ab4:3 C5 Eb5:4", "note": "Start coming down."},
+    {"bar": "D5:4 B4:2 Bb4:2", "note": "Last bar of the bridge."},
+    {"bar": "G4:3 Bb4 D5:4", "note": "The first bar again."},
+    {"bar": "C5:3 Bb4 Ab4:2 F4:2", "note": "Hatch should use brushes from here."},
+    {"bar": "Bb4:3 D5 F5:4", "note": "No changes."},
+    {"bar": "E5:3 D5 Db5:2 Bb4:2", "note": "Softer than the first time."},
+    {"bar": "C5:3 Ab4 F4:4", "note": "Played it for Dolly at closing. She liked it."},
+    {"bar": "B4:3 Ab4 F4:4", "note": "Nearly finished."},
+    {"bar": "G4:2 C5:2 Bb4:2 F4:2", "note": "One more bar to write."}
+  ],
+  "scores": [
+    {"title": "Maple Leaf Rag", "by": "Scott Joplin", "year": 1899, "note": "For piano. Keep the tempo down."},
+    {"title": "The Entertainer", "by": "Scott Joplin", "year": 1902, "note": "There is a roll of this in the piano.", "roll": "entertainer"},
+    {"title": "Alexander’s Ragtime Band", "by": "Irving Berlin", "year": 1911, "note": "Good for dancing. Two of the parts are missing."},
+    {"title": "The Memphis Blues", "by": "W. C. Handy", "year": 1912, "note": "An old arrangement. The clarinet part is torn."},
+    {"title": "Ballin’ the Jack", "by": "Chris Smith and Jim Burris", "year": 1913, "note": "It goes with a dance. Hatch knows the steps."},
+    {"title": "St. Louis Blues", "by": "W. C. Handy", "year": 1914, "note": "In the set. The middle section is a tango."},
+    {"title": "Tiger Rag", "by": "Original Dixieland Jazz Band", "year": 1917, "note": "Not in the set. It is too fast for our dance floor."},
+    {"title": "Beale Street Blues", "by": "W. C. Handy", "year": 1917, "note": "Arranged for eight. It needs a trumpet."},
+    {"title": "After You’ve Gone", "by": "Turner Layton and Henry Creamer", "year": 1918, "note": "In the set. Start slowly. The second half is twice as fast."},
+    {"title": "Royal Garden Blues", "by": "Clarence and Spencer Williams", "year": 1919, "note": "In the set. The key changes after the second strain."},
+    {"title": "Margie", "by": "Con Conrad and J. Russel Robinson", "year": 1920, "note": "We get many requests for this."},
+    {"title": "China Boy", "by": "Phil Boutelje and Dick Winfree", "year": 1922, "note": "Play it without the words."},
+    {"title": "Sweet Georgia Brown", "by": "Ben Bernie and Maceo Pinkard", "year": 1925, "note": "The chords go around the chord wheel in order."},
+    {"title": "Dinah", "by": "Harry Akst", "year": 1925, "note": "A feature for Ellery on tenor."},
+    {"title": "Bye Bye Blackbird", "by": "Ray Henderson", "year": 1926, "note": "For closing time."},
+    {"title": "Gymnopédie No. 1", "by": "Erik Satie", "year": 1888, "note": "For piano, after closing. The roll is in the piano.", "roll": "gymnopedie_1"}
+  ],
+  "rejected": [
+    {"say": "“March in F.” Vane has written “too plain” across it.", "notes": [41, 41, 0, 41, 42, 41]},
+    {"say": "“Blues for a Wednesday.” The last two bars are missing.", "notes": [65, 68, 70, 0, 65]},
+    {"say": "“Tango.” It has five beats in a bar.", "notes": [62, 65, 69, 65, 62]},
+    {"say": "“Birthday Song for Gus.” Only one verse is written.", "notes": [60, 64, 67, 72, 71]},
+    {"say": "“Waltz for the Bar.” Vane has written “sounds like something else.”", "notes": [67, 64, 65, 62]},
+    {"say": "“Trumpet Feature.” The trumpet has one note so far.", "notes": [0, 0, 65, 0]},
+    {"say": "A shopping list for coffee, pencils and ink. There is a tune on the back.", "notes": [72, 69, 72, 69, 65, 67, 65]},
+    {"say": "An early copy of “The Lull.” The opening is the same.", "notes": [67, 70, 74]}
+  ],
+  "pockets": [
+    "Two streetcar transfers and a pencil.",
+    "A ticket for a concert at the Whitlock Hotel.",
+    "A shopping list: milk, coffee, valve oil.",
+    "A spare key to this room.",
+    "A pair of gloves."
+  ],
+  "set": [
+    {"tune": "st_louis_blues", "title": "St. Louis Blues", "key": "G", "form": "12, 12, 16, 12"},
+    {"tune": "after_youve_gone", "title": "After You’ve Gone", "key": "C", "form": "20 bars, then double time"},
+    {"tune": "royal_garden_blues", "title": "Royal Garden Blues", "key": "B♭", "form": "12 bars"},
+    {"tune": "saints", "title": "The Saints", "key": "B♭", "form": "16 bars"},
+    {"tune": "nobody_blues", "title": "Nobody in Particular", "key": "F", "form": "12 bars, needs a riff"},
+    {"tune": "the_lull", "title": "The Lull", "key": "E♭", "form": "32 bars, closing"}
+  ],
+  "ideas": [
+    {"title": "Back Stairs", "notes": [[1, -3, 1], [2, -2, 1], [3, 0, 1], [4, 2, 2], [7, 0, 2], [17, -3, 1], [18, -2, 1], [19, 0, 1], [20, 2, 2], [23, 0, 4]]},
+    {"title": "Three Flights Up", "notes": [[0, 4, 2], [3, 2, 1], [6, 0, 2], [8, 4, 2], [11, 2, 1], [14, 0, 2], [16, 4, 2], [19, 2, 1], [22, 0, 2], [24, 1, 1], [25, 2, 1], [26, 0, 4]]}
+  ]
+}

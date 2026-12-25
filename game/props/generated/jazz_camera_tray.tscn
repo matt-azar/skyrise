@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ba453255a983e62c4a2460aec64fae91 as d128b5542559a6a59f4729b80e96c1f3
+
+[ext_resource type="Script" path="res://game/props/jazz_club/camera/neck_tray.gd" id="ext_1"]
+
+[node name="JazzCameraTray" type="StaticBody3D" unique_id=1654802364]
+script = ExtResource("ext_1")

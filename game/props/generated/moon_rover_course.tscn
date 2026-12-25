@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cff67a4f011e223852f83f0d1dc3d449 as 085666c2e856219106a84ec8f4786212
+
+[ext_resource type="Script" path="res://game/props/moon/rover_course.gd" id="ext_1"]
+
+[node name="MoonRoverCourse" type="StaticBody3D" unique_id=119090604]
+script = ExtResource("ext_1")

@@ -1,0 +1,9 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "moon_shell_ground": {"script": "res://game/props/moon/ground.gd", "boxes": [
+    ]},
+    "moon_shell_airlock": {"script": "res://game/props/moon/airlock.gd", "boxes": [
+    ]}
+  }
+}

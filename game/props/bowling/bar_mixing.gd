@@ -53,9 +53,8 @@ func _ready() -> void:
 	_puddle = cylinder(0.07, 0.0012, WORK, "#d8d0c0 r0.05 a0.35")
 	_gurgle = loop("loop_bowling_bar_pour", WORK, -8.0, 9.0)
 	_spritz = loop("loop_bowling_bar_siphon", WORK, -10.0, 9.0)
-	station_view = station("Mix a drink", "", Vector3(1.5, 0.36, 0.5), Vector3(0, 0.17, 0), Vector3(-0.06, 0.6, 0.78), Vector3(-0.06, 0.115, -0.04))
+	station_view = _make_station()
 	station_view.wants_mouse = true
-	station_view.field_of_view = 52.0
 	station_view.began.connect(_start)
 	station_view.finished.connect(_stop)
 	station_view.pressed.connect(_on_pressed)
@@ -69,7 +68,7 @@ func _ready() -> void:
 
 
 func _lay_out() -> void:
-	var bottles: Array = BarDrinks.data().bottles
+	var bottles: Array = _bottles()
 	for i: int in bottles.size():
 		var entry: Dictionary = bottles[i]
 		var stand := pivot(Vector3((i - (bottles.size() - 1) / 2.0) * 0.122, 0.012, -0.12))
@@ -77,7 +76,7 @@ func _lay_out() -> void:
 		if entry.shape == "siphon":
 			_dress_siphon(stand)
 			BarMesh.merge(stand)
-		_add_thing(entry.id, entry.name, stand, BarDrinks.bottle_height(entry.shape), 0)
+		_add_thing(entry.id, entry.name, stand, _bottle_height(entry.shape), 0)
 	_card = pivot(Vector3(-0.66, 0.0, 0.03))
 	_make_card()
 	_add_thing("card", "Next card", _card, 0.33, 1)
@@ -89,7 +88,7 @@ func _lay_out() -> void:
 	_make_tin(tin)
 	BarMesh.merge(tin)
 	_add_thing("tin", "Shake", tin, 0.17, 1)
-	var names: Dictionary = BarDrinks.data().glasses
+	var names: Dictionary = _glasses()
 	var at := 0.345
 	for kind: String in names:
 		var glass := BarGlass.make(kind)
@@ -125,7 +124,7 @@ func _start() -> void:
 	_ring.show()
 	_name_tag.show()
 	_clear_mix()
-	choose("rye")
+	choose(_first())
 
 
 func _stop() -> void:
@@ -167,10 +166,10 @@ func _on_pressed(event: InputEvent) -> void:
 				i = posmod(i + step, _things.size())
 			choose(_things[i].id)
 		elif over != 0:
-			_choose_other_row()
+			_choose_other_row(over)
 
 
-func _choose_other_row() -> void:
+func _choose_other_row(_way: int) -> void:
 	var from := _things[_chosen]
 	var best := ""
 	var nearest := INF
@@ -222,13 +221,17 @@ func _act() -> void:
 		return
 	var id: String = _things[_chosen].id
 	var target := _target()
-	if not BarDrinks.bottle(id).is_empty():
+	if not _bottle(id).is_empty():
 		_pouring = id
 		_poured = 0.0
 		return
+	if _garnishes().has(id):
+		_add_garnish(id)
+		_describe()
+		return
 	match id:
 		"card":
-			_page = (_page + 1) % (BarDrinks.data().recipes as Array).size()
+			_page = (_page + 1) % _recipes().size()
 			sound("page", _card.position, -12.0)
 			_draw_card()
 		"ice":
@@ -238,13 +241,6 @@ func _act() -> void:
 				target.add_ice()
 				mix.ice = true
 				sound("ice_drop", target.position, -10.0, randf_range(0.95, 1.2))
-		"lemon", "cherry":
-			if _glass == null:
-				Captions.say(self, "It goes on last. Pick a glass first.")
-			elif int((mix.garnish as Dictionary).get(id, 0)) < 3:
-				_glass.add_garnish(id)
-				mix.garnish[id] = int((mix.garnish as Dictionary).get(id, 0)) + 1
-				sound("bowling_bar_clink", _glass.position, -22.0, 1.5)
 		"spoon":
 			if target.total() > 0.0:
 				_stir(target)
@@ -260,6 +256,15 @@ func _act() -> void:
 		_:
 			_use_glass(id)
 	_describe()
+
+
+func _add_garnish(id: String) -> void:
+	if _glass == null:
+		Captions.say(self, "It goes on last. Pick a glass first.")
+	elif int((mix.garnish as Dictionary).get(id, 0)) < 3:
+		_glass.add_garnish(id)
+		mix.garnish[id] = int((mix.garnish as Dictionary).get(id, 0)) + 1
+		sound("bowling_bar_clink", _glass.position, -22.0, 1.5)
 
 
 func _use_glass(kind: String) -> void:
@@ -326,7 +331,7 @@ func _strain() -> void:
 
 ## The tint of the recipe these parts belong to, so a right drink always looks its best.
 func _look_of_right_one() -> Dictionary:
-	for entry: Dictionary in BarDrinks.data().recipes:
+	for entry: Dictionary in _recipes():
 		if entry.has("tint") and BarDrinks._same_parts(entry.parts, mix.parts):
 			return entry
 	return {}
@@ -412,7 +417,7 @@ func _process(delta: float) -> void:
 
 
 func _pour(delta: float, node: Node3D, thing: Dictionary) -> void:
-	var entry := BarDrinks.bottle(_pouring)
+	var entry := _bottle(_pouring)
 	var target := _target()
 	var held := (station_view.is_held() or _mouse) and target.room_left() > 0.0
 	var wanted := held or _poured < DASH and target.room_left() > 0.0
@@ -422,7 +427,7 @@ func _pour(delta: float, node: Node3D, thing: Dictionary) -> void:
 	var spritz: bool = _pouring == "seltzer"
 	var turn := Basis(Vector3.BACK, side * (0.35 if spritz else 1.95) * smoothstep(0.2, 1.0, _tip))
 	var mouth := target.position + Vector3(0, BarGlass.height_of(target.kind) + 0.045, 0)
-	var lip := Vector3(-0.085 * side, 0.225, 0) if spritz else Vector3(0, BarDrinks.bottle_height(entry.shape), 0)
+	var lip := Vector3(-0.085 * side, 0.225, 0) if spritz else Vector3(0, _bottle_height(entry.shape), 0)
 	var over := mouth - turn * lip
 	node.basis = turn
 	if spritz: # Its spout turns toward the glass.
@@ -476,8 +481,8 @@ func _describe() -> void:
 	var thing := _things[_chosen]
 	var words_now: String = thing.title
 	var verb := "Use"
-	var kind_of_glass: bool = (BarDrinks.data().glasses as Dictionary).has(thing.id)
-	if not BarDrinks.bottle(thing.id).is_empty():
+	var kind_of_glass: bool = _glasses().has(thing.id)
+	if not _bottle(thing.id).is_empty():
 		verb = "Hold to pour"
 		var there := float((mix.parts as Dictionary).get(thing.id, 0.0))
 		if there > 0.05:
@@ -501,19 +506,76 @@ func _take() -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null:
 		return
-	var result := BarDrinks.judge(mix)
+	var result := _judge(mix)
 	var glass := _glass
 	_glass = null
 	remove_child(glass)
 	glass.position = Vector3.ZERO
-	var item := BarDrinks.held(glass, result.name, result.taste, result.id)
-	Hands.of(player).take(item)
+	_hand_over(player, glass, result)
 	if not String(result.id).is_empty():
-		BarDrinks.remember(result.id)
+		_remember(result.id)
 		_draw_card()
 		sound("bowling_bar_clink", OUT, -10.0, 0.8)
 		fact("mixed:" + String(result.id))
 	Captions.say(self, String(result.name) + "." if String(result.note).is_empty() else String(result.note))
+
+
+## Puts the finished drink in the player's hands.
+func _hand_over(player: Player, glass: BarGlass, result: Dictionary) -> void:
+	Hands.of(player).take(BarDrinks.held(glass, result.name, result.taste, result.id))
+
+
+# What a bar keeps. Another bar can extend this script and answer these for itself.
+
+func _bottles() -> Array:
+	return BarDrinks.data().bottles
+
+
+func _bottle(id: String) -> Dictionary:
+	return BarDrinks.bottle(id)
+
+
+func _bottle_height(shape: String) -> float:
+	return BarDrinks.bottle_height(shape)
+
+
+func _recipes() -> Array:
+	return BarDrinks.data().recipes
+
+
+func _glasses() -> Dictionary:
+	return BarDrinks.data().glasses
+
+
+func _garnishes() -> Array:
+	return ["lemon", "cherry"]
+
+
+func _judge(made: Dictionary) -> Dictionary:
+	return BarDrinks.judge(made)
+
+
+func _made() -> Array:
+	return BarDrinks.made()
+
+
+func _remember(id: String) -> void:
+	BarDrinks.remember(id)
+
+
+func _card_text() -> String:
+	return CARD
+
+
+## What the hand is on when somebody steps up.
+func _first() -> String:
+	return "rye"
+
+
+func _make_station() -> PropStation:
+	var made := station("Mix a drink", "", Vector3(1.5, 0.36, 0.5), Vector3(0, 0.17, 0), Vector3(-0.06, 0.6, 0.78), Vector3(-0.06, 0.115, -0.04))
+	made.field_of_view = 52.0
+	return made
 
 
 # What stands on the bar.
@@ -612,7 +674,7 @@ func _make_card() -> void:
 	rounded(Vector3(0.235, 0.012, 0.022), 0.004, Vector3(0, 0.004, 0.004), BRASS, lean)
 	tube([Vector3(0, 0.2, -0.078), Vector3(0, 0.012, -0.14)], 0.004, BRASS, _card)
 	_sheet = SubViewport.new()
-	_sheet.size = DocumentPage.pixels(Document.find(CARD))
+	_sheet.size = DocumentPage.pixels(Document.find(_card_text()))
 	_sheet.disable_3d = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_sheet)
@@ -634,10 +696,10 @@ func _make_card() -> void:
 func _draw_card() -> void:
 	for old: Node in _sheet.get_children():
 		old.queue_free()
-	var page := DocumentPage.new(Document.find(CARD), _page)
+	var page := DocumentPage.new(Document.find(_card_text()), _page)
 	_sheet.add_child(page)
-	var entry: Dictionary = BarDrinks.data().recipes[_page]
-	if entry.id in BarDrinks.made():
+	var entry: Dictionary = _recipes()[_page]
+	if entry.id in _made():
 		var tick := Label.new()
 		tick.text = "MADE"
 		tick.position = Vector2(520, 880)
