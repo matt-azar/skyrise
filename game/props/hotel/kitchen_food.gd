@@ -245,35 +245,15 @@ static func egg(root: Node3D, done: float) -> Node3D:
 
 ## One slice of bread, standing up with its foot at the origin.
 static func toast(root: Node3D, done: float) -> Node3D:
-	var node := Node3D.new()
-	root.add_child(node)
-	var face := Color("ecdcb8").lerp(Color("b87838"), clampf(done, 0.0, 1.0)).lerp(Color("2a180e"), clampf(done - 1.0, 0.0, 1.0))
-	var outline: Array[Vector2] = []
-	for i: int in 9:
-		var way := PI * i / 8.0
-		outline.append(Vector2(cos(way) * 0.054, 0.078 + sin(way) * 0.024))
-	outline.append_array([Vector2(-0.047, 0.066), Vector2(-0.047, 0.0), Vector2(0.047, 0.0), Vector2(0.047, 0.066)])
-	mesh(node, Shapes.prism(PackedVector2Array(outline), 0.013, Blocks.material(_paint(face.darkened(0.35), 0.9))))
-	var inner := PackedVector2Array()
-	for point: Vector2 in outline:
-		inner.append(Vector2(point.x * 0.9, 0.05 + (point.y - 0.05) * 0.9))
-	mesh(node, Shapes.prism(inner, 0.0145, Blocks.material(_paint(face, 0.9))))
-	return node
+	var face := Color("ffffff").lerp(Color("d69a58"), clampf(done, 0.0, 1.0)).lerp(Color("3a2214"), clampf(done - 1.0, 0.0, 1.0))
+	var slice := mesh(root, null)
+	BreadSlice.dress(slice, face * Color("f4e6c6"), face * Color("b87a3c"))
+	return slice
 
 
 ## An eighth of a chocolate cake. Its point is at the origin and it reaches +X.
-static func cake_slice(root: Node3D, size := 0.125) -> Node3D:
-	var node := Node3D.new()
-	root.add_child(node)
-	var layers: Array = [[0.0, 0.026, "#4a281a r0.9"], [0.026, 0.034, "#f0dcc0 r0.6"], [0.034, 0.058, "#4a281a r0.9"], [0.058, 0.066, "#2c160e r0.35"]]
-	for layer: Array in layers:
-		var points := PackedVector2Array([Vector2.ZERO])
-		for i: int in 6:
-			points.append(Vector2.from_angle(PI / 4.0 * (i / 5.0) - PI / 8.0) * size)
-		var piece := mesh(node, Shapes.prism(points, layer[1] - layer[0], Blocks.material(layer[2])), Vector3(0, (layer[0] + layer[1]) / 2.0, 0))
-		piece.rotation.x = -PI / 2.0
-	ball(node, Vector3(0.02, 0.018, 0.02), Vector3(size * 0.78, 0.072, 0), "#b01828 r0.2", 12)
-	return node
+static func cake_slice(root: Node3D) -> Node3D:
+	return model(root, "food_cake_slice")
 
 
 static func parsley(root: Node3D, at: Vector3) -> void:

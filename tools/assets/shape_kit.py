@@ -22,6 +22,7 @@ with some wear. Spend triangles on the outline. Needs bpy and Pillow: pip instal
 """
 import builtins
 import csv
+import io
 import json
 import math
 import random
@@ -404,16 +405,12 @@ def save(name: str, description: str, faces: int = 0, shade: float = 0.7, parts:
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLTF_SEPARATE", export_animations=False, export_extras=False,
                               export_vertex_color="ACTIVE" if shade > 0 else "NONE", export_all_vertex_colors=False)
     _textures(path)
-    table = ROOT / "docs/assets.csv"
-    with table.open(encoding="utf-8", newline="") as file:
-        rows = {row["path"]: row for row in csv.DictReader(file)}
     maker = made_by or str(Path(sys.argv[0]).resolve().relative_to(ROOT))
-    rows[f"art/models/{name}/"] = {"path": f"art/models/{name}/", "description": f"{description}, made by {maker}",
-                                   "source": "Made for Skyrise", "author": "Skyrise", "licence": "Own work"}
-    with table.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, ["path", "description", "source", "author", "licence"], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows.values())
+    table = ROOT / "docs/assets.csv" # Adds one line and leaves the others as they are. Some files there have several.
+    lines = [line for line in table.read_text(encoding="utf-8").splitlines() if not line.startswith(f"art/models/{name}/,")]
+    text = io.StringIO()
+    csv.writer(text, lineterminator="").writerow([f"art/models/{name}/", f"{description}, made by {maker}", "Made for Skyrise", "Skyrise", "Own work"])
+    table.write_text("\n".join([*lines, text.getvalue()]) + "\n", encoding="utf-8")
     total = sum(len(w.data.loop_triangles) for w in joined if not w.data.calc_loop_triangles())
     size = sum(p.stat().st_size for p in folder.iterdir() if p.suffix != ".import") // 1024
     print(f"{name}: {total} triangles, {len(joined)} parts, {size} KB")
@@ -494,4 +491,15 @@ def _textures(path: Path) -> None:
         model["images"] = images
         model["textures"] = [{"source": i, "sampler": 0} for i in range(len(images))]
         model["samplers"] = [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}]
+    _use_colors(model)
     path.write_text(json.dumps(model, separators=(",", ":")))
+
+
+def _use_colors(model: dict) -> None:
+    """Godot leaves the points' colors out of the first surface of each mesh. A mesh that no part
+    uses, whose first surface is there twice, makes it use them in every material."""
+    shapes = [shape for whole in model.get("meshes", []) for shape in whole["primitives"]]
+    used = sorted({shape["material"] for shape in shapes if "COLOR_0" in shape["attributes"] and "material" in shape})
+    if used:
+        least = min((shape for shape in shapes if "COLOR_0" in shape["attributes"]), key=lambda shape: model["accessors"][shape["indices"]]["count"])
+        model["meshes"].append({"name": "colors", "primitives": [{**least, "material": i} for i in [used[0], *used]]})

@@ -2,21 +2,25 @@ extends PenthouseRoom
 ## Two robes on two hooks, with initials.
 
 const ROBES: Array[Array] = [
-	["pent_cream", "A.V.", "The robe is damp at the cuffs."],
-	["pent_velvet", "E.H.", "The robe is new, and still tied with ribbon."],
+	[Color(1.25, 1.22, 1.15), "A.V.", "The robe is damp at the cuffs."],
+	[Color(0.3, 0.52, 0.42), "E.H.", "The robe is new, and still tied with ribbon."],
 ]
 
 
 func _ready() -> void:
 	for i: int in 2:
 		var robe := pivot(Vector3((i - 0.5) * 0.62, 1.72, 0.1))
-		var body := folded([Vector2(0.21, -1.12), Vector2(0.185, -0.7), Vector2(0.15, -0.35), Vector2(0.1, -0.1), Vector2(0.03, 0.0)], Vector2(1.0, 0.45), 8, 0.16, cloth(ROBES[i][0]))
-		part(body, Vector3.ZERO, robe)
-		for side: float in [-1.0, 1.0]:
-			part(folded([Vector2(0.06, -0.74), Vector2(0.055, -0.4), Vector2(0.03, -0.16)], Vector2(1, 0.8), 4, 0.1, cloth(ROBES[i][0])), Vector3(side * 0.15, 0, 0.02), robe)
-		rounded(Vector3(0.05, 0.62, 0.012), 0.004, Vector3(0.02, -0.55, 0.082), "pent_brass" if i else "pent_rust", robe)
-		merge_parts(robe)
-		words(ROBES[i][1], 0.045, Vector3(-0.07, -0.42, 0.083), Color("8a5a2a") if i == 0 else Color("d0a850"), "script", robe)
+		var body := (load("res://art/models/clothes_bathrobe/clothes_bathrobe.gltf") as PackedScene).instantiate() as Node3D
+		body.position.y = -1.12
+		robe.add_child(body)
+		for shape: Node in body.find_children("*", "MeshInstance3D", true, false):
+			var worn := shape as MeshInstance3D
+			for surface: int in worn.mesh.get_surface_count():
+				var dyed := worn.mesh.surface_get_material(surface).duplicate() as StandardMaterial3D
+				dyed.albedo_color = ROBES[i][0]
+				worn.set_surface_override_material(surface, dyed)
+		Blocks.light_from_probes(body)
+		words(ROBES[i][1], 0.032, Vector3(-0.008, -0.33, 0.044), Color("8a5a2a") if i == 0 else Color("d0a850"), "script", robe)
 		var line := String(ROBES[i][2])
 		handle("Feel the robe" , Vector3(0.44, 1.2, 0.26), robe.position + Vector3(0, -0.55, 0.02), func(_player: Player) -> void:
 			sound(S + "cloth", robe.position, -8.0)

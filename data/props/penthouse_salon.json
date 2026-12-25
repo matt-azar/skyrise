@@ -1536,12 +1536,8 @@
       {"size": [0.17, 0.03, 0.17], "at": [0, 0, 0], "material": "pent_brass", "solid": false, "shape": "lathe", "points": [[0, 0.012], [0.05, 0.012], [0.07, 0.03], [0.085, 0.03], [0.085, 0.02], [0.06, 0], [0, 0]]},
       {"size": [0.09, 0.004, 0.09], "at": [0, 0.013, 0], "material": "marble_black", "solid": false, "shape": "lathe", "points": [[0, 0], [0.045, 0], [0.045, 0.004], [0, 0.004]]}
     ]},
-    "salon_bowl": {"merge": true, "boxes": [
-      {"size": [0.4, 0.1, 0.4], "at": [0, 0, 0], "material": "pent_brass", "solid": false, "shape": "lathe", "points": [[0, 0.03], [0.12, 0.05], [0.19, 0.1], [0.2, 0.1], [0.13, 0.035], [0.05, 0.02], [0.07, 0], [0, 0]], "sides": 32},
-      {"size": [0.075, 0.07, 0.075], "at": [-0.05, 0.05, 0.03], "material": "#8a2f1c r0.4", "solid": false, "shape": "sphere"},
-      {"size": [0.075, 0.07, 0.075], "at": [0.05, 0.05, 0.04], "material": "#9a5a1c r0.4", "solid": false, "shape": "sphere"},
-      {"size": [0.075, 0.07, 0.075], "at": [0, 0.05, -0.05], "material": "#7a2a1a r0.4", "solid": false, "shape": "sphere"},
-      {"size": [0.075, 0.07, 0.075], "at": [0.01, 0.1, 0.01], "material": "#8c3a1e r0.4", "solid": false, "shape": "sphere"}
+    "salon_bowl": {"merge": true, "models": [{"scene": "res://art/models/food_apple_01/food_apple_01.gltf", "at": [-0.05, 0.035, 0.03], "turn": [10, 20, 14]}, {"scene": "res://art/models/food_apple_01/food_apple_01.gltf", "at": [0.05, 0.035, 0.035], "turn": [-12, 140, -10]}, {"scene": "res://art/models/food_apple_01/food_apple_01.gltf", "at": [0, 0.035, -0.052], "turn": [14, 250, 0]}], "boxes": [
+      {"size": [0.4, 0.1, 0.4], "at": [0, 0, 0], "material": "pent_brass", "solid": false, "shape": "lathe", "points": [[0, 0.03], [0.12, 0.05], [0.19, 0.1], [0.2, 0.1], [0.13, 0.035], [0.05, 0.02], [0.07, 0], [0, 0]], "sides": 32}
     ]},
     "salon_planter": {"merge": true, "script": "res://game/props/penthouse/salon_palm.gd", "boxes": [
       {"size": [0.4, 0.05, 0.4], "at": [0, 0, 0], "material": "marble_black", "solid": false, "shape": "cylinder"},

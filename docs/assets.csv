@@ -4056,3 +4056,34 @@ art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936
 art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
+art/models/derby_shoe/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
+art/models/kitchen_food/,"Packets, tubs and food of the office kitchen, made by tools/assets/office_kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/office_finds/,"Small finds for the drawers of an office, made by tools/assets/office_finds.py",Made for Skyrise,Skyrise,Own work
+art/models/plant_kentia/,"Kentia palm without its pot, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/plant_aspidistra/,"A meter of aspidistra leaves without the planter, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_roses/,"Cut roses for a round vase, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_roses_tall/,"A tall bunch of cream roses, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_calla/,"Seven callas for a narrow vase, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_calla_bare/,"The callas when their flowers have dropped, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_calla_tired/,"The same callas a week too old, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/plant_herbs/,"Basil, rosemary and parsley without their pots, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/hotel_violin/,"Violin with its bow, made by tools/assets/hotel_strings.py",Made for Skyrise,Skyrise,Own work
+art/models/hotel_double_bass/,"Double bass with its bow, made by tools/assets/hotel_strings.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_bathrobe/,Bathrobe,https://www.blenderkit.com/asset-gallery-detail/22e748d6-6520-4e48-bbef-62868e390604/,Alexander Handjiev,CC0
+art/models/office80_pencil_cup/,"Cup of pencils and pens, made by tools/assets/office80_small.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_overcoat/,"Overcoat on a hanger, colored by the game, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_slippers/,"A pair of velvet slippers, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_overcoat_dark/,"A dark overcoat on a hanger and a scarf, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_costumes/,"Eight stage costumes on hangers, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_oxfords/,"A pair of polished black shoes, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_uniform/,"A pressed uniform on a hanger, its coat colored by the game, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/food_cake_slice/,"A slice of chocolate cake with a cherry, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/food_bread_slice/,"A slice of bread, toasted by the game, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/food_cut_loaf/,"A white loaf with three slices cut, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/firewood_stack/,"Six logs for the fire, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/office_chair/,"Leather desk chair on casters, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_task_chair/,"Swivel chairs of the 1980s in three cloths, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_boss_chair/,"Executive chair of the 1980s, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_side_chair/,"Cantilever chair of the 1980s, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_sofa/,"Sofa of the 1980s with loose cushions, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_armchair/,"Armchair of the 1980s with loose cushions, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
