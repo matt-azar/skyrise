@@ -39,7 +39,7 @@ func _ready() -> void:
 
 func _board() -> Held:
 	var made := Held.new(&"yellow_plan", "Floor plan", Vector3(0.3, 0.014, 0.25))
-	Blocks.add_mesh(made, "Board", Blocks.rounded_mesh(Vector3(0.3, 0.006, 0.25), 0.002, "#6e4c2c r0.6"), Vector3(0, 0.003, 0))
+	Blocks.add_mesh(made, "Board", YellowProp.shape("desk/clipboard"), Vector3.ZERO)
 	var paper := MeshInstance3D.new()
 	var quad := PlaneMesh.new()
 	quad.size = SHEET
@@ -48,9 +48,7 @@ func _board() -> Held:
 	paper.position = Vector3(0, 0.0068, 0.012)
 	paper.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	made.add_child(paper)
-	Blocks.add_mesh(made, "Clip", Blocks.rounded_mesh(Vector3(0.11, 0.012, 0.024), 0.004, "#9a978a r0.3 m1"), Vector3(0, 0.011, -0.112))
-	Blocks.add_mesh(made, "Pencil", Blocks.cylinder_mesh(Vector3(0.007, 0.16, 0.007), "#c79a28 r0.4"), Vector3(0.144, 0.012, 0.02))
-	(made.get_node(^"Pencil") as Node3D).rotation.x = PI / 2.0
+	Blocks.add_mesh(made, "Pencil", YellowProp.shape("desk/pencil"), Vector3(0.1425, 0.0096, 0.02))
 	made.pose = LOW
 	made.verb = "Look"
 	return made

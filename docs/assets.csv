@@ -2153,7 +2153,14 @@ art/sounds/loop_deep_engine.ogg,"A beam engine, made by tools/audio/basement_dee
 art/sounds/loop_deep_pitch.ogg,"Pitch bubbling, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_deep_chamber.ogg,"The air of the last chamber, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
 art/textures/deep_rock/,rock_face,https://polyhaven.com/a/rock_face,Greg Zaal and Dario Barresi,CC0
-art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling and stains drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling, stains and a rug drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
+art/models/yellow_furniture/*.glb,Made by tools/yellow/models/furniture.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_walls/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_doors/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_ceiling/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_phone/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_desk/*.glb,Made by tools/yellow/models/desk.py,Made for Skyrise,Skyrise,Own work
+art/models/liminal_balloon/*.glb,Made by tools/yellow/models/balloon.py,Made for Skyrise,Skyrise,Own work
 art/sounds/yellow_*.ogg and loop_yellow_*.ogg,Sounds of the thirteenth floor made by tools/audio/yellow.py,Made for Skyrise,Skyrise,Own work
 art/textures/airport/,"Carpet, terrazzo, wall panels, board letters, signs and posters, drawn by tools/airport/art.py",Made for Skyrise,Skyrise,Own work
 art/sounds/airport_bite.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
