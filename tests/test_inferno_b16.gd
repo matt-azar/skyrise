@@ -50,6 +50,9 @@ func test_inferno_violence_surrender() -> void:
 	await start_finale(-16)
 	var ledge := _ledge()
 	check(ledge != null, "no ledge")
+	var in_ := gate_to(-15)
+	game.player.place(in_.to_global(Vector3(0, 0.05, 1.3)), in_.global_rotation.y + PI, 0.0)
+	await physics_frames(20)
 	check(game.player.is_on_floor(), "the player isn't standing on the rocks")
 	check(not gate_to(-17).is_open(), "the way on is open before the fall")
 	await _follow(DOWN, 12.0, "down to the ford")
@@ -67,17 +70,23 @@ func test_inferno_violence_surrender() -> void:
 	await wait_until(func() -> bool: return ledge.state == B16Ledge.RESTING, 60.0, "him to come back")
 	check((ledge.get(&"_climb") as Interactable).enabled, "nobody can climb on his back")
 	await walk_through(gate_to(-17))
-	# And up again.
+	# And up again, first to him and at last to the gate where everybody comes in.
 	await walk_through(gate_to(-16))
 	ledge = _ledge()
 	await physics_frames(10)
 	equal(ledge.state, B16Ledge.RESTING, "after coming back")
 	check(not ledge.geryon.position_top, "he lies above while the player is below")
-	await _stand(B16Ledge.STAND_LOW)
+	await _stand(Vector3(-6.3, -127.9, -75.6))
 	await use(ledge.get(&"_climb") as Interactable, "his back")
 	await wait_until(func() -> bool: return ledge.state == B16Ledge.FLYING, 6.0, "setting off")
 	await _ride("the way up")
 	check(ledge.player_at().distance_to(B16Ledge.STAND_TOP) < 1.0 and game.player.is_on_floor() and not game.player.frozen, "the player isn't standing on the ledge: %s" % ledge.player_at())
+	var back := ON.duplicate()
+	back.reverse()
+	await _follow(back.slice(1), 14.0, "back along the dike")
+	back = DOWN.duplicate()
+	back.reverse()
+	await _follow(back, 12.0, "back up the rocks")
 	await end_finale()
 
 
@@ -119,7 +128,7 @@ func test_inferno_violence_again() -> void:
 	equal(ledge.state, B16Ledge.RESTING, "for somebody who comes again")
 	check(ledge.geryon.position_top and ledge.geryon.visible, "he isn't beside the ledge")
 	check(gate_to(-17).is_open(), "the way on shut again")
-	await _stand(B16Ledge.STAND_TOP)
+	await _stand(Vector3(1.0, -0.25, -65.7))
 	await use(ledge.get(&"_climb") as Interactable, "his back")
 	await wait_until(func() -> bool: return ledge.state == B16Ledge.FLYING, 6.0, "setting off")
 	await _ride("the way down again")
@@ -143,7 +152,7 @@ func test_inferno_violence_small_things() -> void:
 	check((((scree.get(&"_slabs") as Array)[2] as Object).get(&"tipped") as Vector2).length() > 0.02, "the stone doesn't move")
 	# The twig.
 	var thorn := prop("thorn") as B16Thorn
-	await _stand(Vector3(-2.3, 0.6, 1.9))
+	await _stand(Vector3(-1.3, 0.6, -1.0))
 	await use(thorn.get(&"_break") as Interactable, "the twig")
 	check(thorn.is_broken, "the twig didn't break")
 	thorn.restore(thorn.capture())
@@ -166,4 +175,18 @@ func test_inferno_violence_small_things() -> void:
 		await physics_frames(20)
 		await look_at_point((stone.find_child("Read", true, false) as Node3D).global_position)
 		equal(player.target, stone.find_child("Read", true, false), "canto %d can't be read" % i)
+	await end_finale()
+
+
+## From wherever somebody may wander there is a way back, on foot.
+func test_inferno_violence_ways_back() -> void:
+	await start_finale(-16)
+	for row: Array in [["from the sand to the west", Vector3(-9, -1.0, -36), [[-4, -36], [0.2, -36]]], ["from the sand by the edge", Vector3(-8, -1.0, -53), [[-3, -53], [1.3, -53]]],
+			["from the sand to the east", Vector3(16, -1.0, -28), [[17, -8], [15, 1], [9.5, 6.4], [9, 14], [5, 16], [1, 15], [1, 11]]],
+			["out of the brook", Vector3(3.2, -0.9, -30), [[4.0, -20], [4.6, -12], [4.2, 0], [4.1, 9], [4.1, 14], [1, 15], [1, 11]]],
+			["out of the river", Vector3(-14, -1.0, 18), [[-10, 17], [-6, 19.5], [1, 19], [1, 11]]], ["to the rocks out of the river", Vector3(12, -1.0, 19), [[6, 21], [1, 23], [1, 27], [2, 29]]]]:
+		await _stand(row[1] as Vector3)
+		await physics_frames(40)
+		await _follow(row[2] as Array, 14.0, row[0] as String)
+	equal(_ledge().state, B16Ledge.WAITING, "after wandering")
 	await end_finale()

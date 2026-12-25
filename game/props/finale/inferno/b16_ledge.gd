@@ -68,7 +68,7 @@ func _build() -> void:
 	geryon.visible = false
 	_lay_tip()
 	_hold_cord()
-	_climb = handle("Climb on his back", Vector3(2.6, 1.6, 2.6), BERTH_TOP, func(_player: Player) -> void: _mount())
+	_climb = handle("Climb on his back", Vector3(3.2, 1.8, 4.0), BERTH_TOP, func(_player: Player) -> void: _mount())
 	_climb.enabled = false
 	_climb.collision_layer = 0
 	_add_rush()
@@ -445,7 +445,7 @@ func _rest(top: bool) -> void:
 
 func _offer(top: bool) -> void:
 	geryon.position_top = top
-	_climb.position = (BERTH_TOP if top else BERTH_LOW) + Vector3(-0.6, 0.6, 0.35)
+	_climb.position = (BERTH_TOP if top else BERTH_LOW) + Vector3(-0.6, 0.5, 0.9)
 	_climb.enabled = true
 	_climb.collision_layer = Interactable.LAYER
 

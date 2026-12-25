@@ -91,14 +91,14 @@ def ground(x, z):
     g = g + (wood - g) * smooth(r, SAND, WOOD)
     # The river and its banks.
     bed = -2.05 + 0.2 * flat_noise(x, z, 3.5, 31, 2)
-    bed = bed + (-0.98 + 0.07 * blocks(x, z, 1.3, 33) - bed) * (1 - smooth(np.abs(x - FORD), 1.9, 3.6))
+    bed = bed + (-0.98 + 0.07 * blocks(x, z, 1.3, 33) - bed) * (1 - smooth(np.abs(x - FORD), 1.9, 4.7))
     wander = 0.9 * flat_noise(x, z, 9, 35, 2)
     inside = np.minimum(r - RIVER[0] + wander, RIVER[1] - r + wander)
     g = np.where(r > WOOD, g + (bed - g) * smooth(inside, -1.3, 1.3), g)
     # The fallen rocks.
     t = np.clip((r - SCREE) / (IN_Z - 1.6 - MIDDLE - SCREE), 0, 1)
     side = np.abs(x - down(z))
-    loose = (1.35 * blocks(x, z, 3.7, 41) + 0.55 * blocks(x, z, 1.5, 47)) * smooth(side, 1.0, 3.4) * smooth(r, SCREE - 1, SCREE + 5) + 0.10 * blocks(x, z, 0.9, 43)
+    loose = (1.35 * blocks(x, z, 3.7, 41) + 0.55 * blocks(x, z, 1.5, 47)) * smooth(side, 1.3, 3.6) * smooth(r, SCREE - 1, SCREE + 5) + (0.035 + 0.07 * smooth(side, 0.9, 1.8)) * blocks(x, z, 0.9, 43)
     hill = 0.2 + (TOP - 0.2) * t + loose * (1 - 0.8 * smooth(t, 0.93, 1.0) * (side < 4)) + 5 * smooth(np.abs(x), 14, 40) * t
     g = np.where(r > RIVER[1] - 1, g + (hill - g) * smooth(r, SCREE - 2.0, SCREE + 0.6), g)
     # The dikes, with the brook between them.
@@ -401,6 +401,8 @@ if __name__ == "__main__":
         stands = standing(crowds)
         if "--deep" not in sys.argv:
             carve("b16", place, ((-30, -7, -72), (30, 38, 67)), cell=0.27 * quick, keys=KEYS, faces=int(150000 / quick), solid=70000, paint=paint, stands=stands, chunk=20)
+            if "--near" in sys.argv:
+                sys.exit()
             for id_, low, high in (("west", -73, -29.4), ("east", 29.4, 73)):
                 carve("b16_" + id_, place, ((low, -7, -168), (high, 38, 67)), cell=0.75 * quick, keys=KEYS, faces=34000, solid=12000, paint=paint, stands=stands, chunk=48)
             carve("b16_tip", tip, ((-1.7, -1.0, -1.9), (1.7, 0.4, 0.4)), cell=0.06, faces=5000, solid=10, chunk=1000)
