@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 1934337e197069be84d80c61f9b8bc26 as a4793625e98b359e99aec312e14556c8
+; built from f15f835e00046f1daf3f44d9fa7c2030 as a4793625e98b359e99aec312e14556c8
 
 [ext_resource type="Material" path="res://art/materials/deep_flags.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
