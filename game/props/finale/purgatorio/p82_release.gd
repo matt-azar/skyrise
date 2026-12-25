@@ -13,7 +13,7 @@ const CLEARS := 3.4
 const FIRST_FREE := 7.0 # Seconds until the last smoke is over the edge.
 const FLASH := 1.9
 const HINT := "Hold [E] or walk backward  Pull"
-const SLEEVE := Vector3(0, 0, 0.10) ## Where it begins on the arm.
+const SLEEVE := Vector3(-0.014, 0.011, 0.125) ## Where it begins on the arm.
 const RINGS: Array[Vector3] = [Vector3(0.24, 0.62, 6.6), Vector3(1.24, 3.5, 8.25), Vector3(2.27, 3.9, 8.1), Vector3(3.27, 0.62, 6.6), Vector3(4.27, 0.62, 6.4), Vector3(4.86, 0.62, 6.3), Vector3(5.76, 0.62, 6.6)] ## How far round, from the south by the west, how high and how far out.
 
 var rope := 0 ## The one that is next, 7 when all are out.
@@ -65,6 +65,7 @@ func show_stage(moment: float, vision := -1, holding := false) -> void:
 	_set_scene()
 	if vision >= 0:
 		_people.appear(vision)
+	_hands.hide()
 	if holding: # As it looks in the hand. The player of a picture has no hand free.
 		_hands.show()
 		_move_hands(true)
@@ -387,10 +388,12 @@ func _make_hands() -> void:
 		var held := Basis(palm.cross(-fingers), palm, -fingers)
 		hand.basis = held if side < 0.0 else Basis.from_scale(Vector3(-1, 1, 1)) * held
 		# Sleeves of a red gown.
-		var outline := PackedVector2Array([Vector2(0.034, 0.0), Vector2(0.058, 0.0), Vector2(0.064, 0.05), Vector2(0.060, 0.14), Vector2(0.070, 0.30), Vector2(0.092, 0.62)])
+		var outline := PackedVector2Array([Vector2(0.030, 0.012), Vector2(0.044, 0.0)])
+		for k: int in 15: # Folds, wider toward the elbow.
+			outline.append(Vector2(0.043 + 0.0021 * k + (0.0045 if k % 2 == 1 else 0.0) + 0.002 * sin(k * 2.3), 0.012 + 0.0032 * k * k + 0.004 * k))
 		var sleeve := MeshInstance3D.new()
 		sleeve.mesh = Shapes.lathe(outline, null, 20)
-		sleeve.material_override = FinaleFigures.stone(Color("#6a1f17"), 0.95, 0.0, 0.0)
+		sleeve.material_override = FinaleFigures.stone(Color("#8a2c20"), 0.95, 0.0, 0.0)
 		(sleeve.material_override as ShaderMaterial).set_shader_parameter(&"seen", Vector2(0.6, 0.5))
 		sleeve.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		sleeve.rotation.x = PI / 2.0
