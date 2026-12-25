@@ -93,7 +93,7 @@ func _grow_trees() -> void:
 			fruit[kind + "_far"] = P85.fruit(self, fruits, {"larger": 1.15})
 			woods[kind] = P85.bark(self, kind == "old", {"bright": 0.9 if kind != "fig" else 1.15, "gray": 0.55 if kind != "pomegranate" else 0.3, "tint": Color("#d9c6b0") if kind != "fig" else Color("#d8d4cc")})
 			clouds[kind] = P85.cloud(kind + "_leaves", near)
-			clouds[kind + "_far"] = P85.cloud(kind + "_leaves", far, 0.52)
+			clouds[kind + "_far"] = P85.cloud(kind + "_leaves", far, 0.48)
 			clouds[kind + "_fruit"] = P85.cloud(kind + "_fruit", P85.mesh("fruit", fruits))
 			clouds[kind + "_fruit_far"] = P85.cloud(kind + "_fruit", P85.mesh("fruit", fruits + "_far"), 0.7)
 		var at := P85.turned(Vector3(tree[1], tree[2], tree[3]), tree[4], tree[5])
@@ -110,9 +110,9 @@ func _grow_trees() -> void:
 func _grow_dante() -> void:
 	var at := Transform3D(Basis.IDENTITY, P85.place(_data.tree))
 	P85.shown(P85.mesh("dante", "bark"), P85.bark(self, true, {"bright": 1.15, "gray": 0.35, "tint": Color("#e0c6a4"), "wet_below": 0.55, "mossy": 0.5}), self, at)
-	leaves["dante"] = P85.leaf(self, {"glow": 1.25})
+	leaves["dante"] = P85.leaf(self, {"glow": 1.25, "larger": 1.12})
 	fruit["dante"] = P85.fruit(self, "dante")
-	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "near")), leaves["dante"], self, at, 0.0, 17.0)
+	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "near"), 0.8), leaves["dante"], self, at, 0.0, 17.0)
 	leaves["dante_far"] = P85.leaf(self, {"glow": 1.25, "larger": 1.35, "sway": 0.0})
 	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "far"), 0.6), leaves["dante_far"], self, at, 17.0)
 	P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple")), fruit["dante"], self, at, 0.0, 7.5)
@@ -243,7 +243,7 @@ func _person(color: Color, roughness: float, more: Dictionary) -> ShaderMaterial
 	made.set_shader_parameter(&"carved", true)
 	made.set_shader_parameter(&"grime", 0.6)
 	made.set_shader_parameter(&"pits", 0.2)
-	made.set_shader_parameter(&"marks", 0.2)
+	made.set_shader_parameter(&"marks", 0.4)
 	return made
 
 
@@ -252,8 +252,8 @@ func _stand_people() -> void:
 	for one: Array in _data.begging:
 		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
 		begging.append(P85.shown(FinaleFigures.mesh(one[0]), pale, self, at))
-		begging[-1].visibility_range_end = 4.0
-		P85.shown(FinaleFigures.mesh(String(one[0]) + "_far"), pale, self, at).visibility_range_begin = 4.0
+		begging[-1].visibility_range_end = 3.0
+		P85.shown(FinaleFigures.mesh(String(one[0]) + "_far"), pale, self, at).visibility_range_begin = 3.0
 		_post(at.origin, 0.3, 1.7)
 	forese = P85.shown(FinaleFigures.mesh("p85_forese"), _person(Color("#d3bd9b"), 0.55, {"weather": 0.12, "veins": 0.3}), self, P85.turned(P85.place(_data.forese), _data.forese[3]))
 	_post(P85.place(_data.forese), 0.3, 1.7)
