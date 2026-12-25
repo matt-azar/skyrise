@@ -2,7 +2,8 @@ extends Prop
 ## Numbered hooks. A coat can go on any free one, and tags match coats.
 
 const HOOKS := 8
-const COATS: Array[Array] = [["Raincoat", "#8c7a50 r0.85"], ["Wool overcoat", "#2b3038 r0.95"], ["Child's coat", "#7a2f2a r0.95"]]
+## The name, the model from tools/assets/hung_coats.py and its color when folded.
+const COATS: Array[Array] = [["Raincoat", "raincoat", "c8b27c"], ["Wool overcoat", "overcoat", "4a515c"], ["Child's coat", "child_coat", "b04a42"]]
 
 ## What hangs on each hook: an index into COATS, or -1.
 var hung: Array = [-1, 1, -1, -1, 0, -1, 2, -1]
@@ -62,8 +63,9 @@ func _show() -> void:
 func _make_held(kind: int) -> Held:
 	var coat := Held.new(&"museum_coat", COATS[kind][0], Vector3(0.4, 0.12, 0.3))
 	coat.data["coat"] = kind
-	rounded(Vector3(0.42, 0.1, 0.3), 0.045, Vector3(0, 0.05, 0), COATS[kind][1], coat)
-	rounded(Vector3(0.36, 0.05, 0.24), 0.024, Vector3(0.02, 0.115, 0), COATS[kind][1], coat)
+	var places: Array[Transform3D] = [Transform3D(Basis.from_scale(Vector3.ONE * (0.8 if kind == 2 else 1.05)), Vector3.ZERO)]
+	var tints: Array[Color] = [Color(String(COATS[kind][2]))]
+	coat.add_child(Sculpted.crowd("hung_coats", "folded", places, tints))
 	coat.pose = Transform3D(Basis.from_euler(Vector3(0.2, 0.25, 0)), Vector3(0.2, -0.4, -0.55))
 	coat.verb = "Check pockets"
 	coat.on_use = func(by: Player) -> void:
@@ -72,20 +74,8 @@ func _make_held(kind: int) -> Held:
 
 
 func _make_coat(kind: int, parent: Node3D, top: float) -> void:
-	var small := 0.72 if kind == 2 else 1.0
-	var cloth: String = COATS[kind][1]
-	var body: Array[Vector2] = [Vector2(0.15, -1.02), Vector2(0.155, -1.0), Vector2(0.125, -0.6), Vector2(0.12, -0.3), Vector2(0.125, -0.16), Vector2(0.07, -0.06), Vector2(0.03, -0.02), Vector2(0, -0.01)]
-	var trunk := lathe(body, Vector3(0, top, 0.115), cloth, parent)
-	trunk.scale = Vector3(1.05, 1, 0.55) * small
-	for side: float in [-1.0, 1.0]:
-		var sleeve := lathe([Vector2(0.042, -0.68), Vector2(0.044, -0.66), Vector2(0.05, -0.3), Vector2(0.046, -0.08), Vector2(0, -0.02)], Vector3(side * 0.085 * small, top - 0.06 * small, 0.13), cloth, parent)
-		sleeve.rotation.z = side * 0.07
-		sleeve.scale = Vector3.ONE * small
-		var lapel := rounded(Vector3(0.05, 0.26, 0.012), 0.005, Vector3(side * 0.024, top - 0.2 * small, 0.176), cloth, parent)
-		lapel.rotation.z = side * -0.14
-		lapel.scale = Vector3.ONE * small
-	for i: int in 4:
-		ball(0.009, Vector3(0.012, top - (0.36 + i * 0.13) * small, 0.115 + 0.069 * small), "#1b1712 r0.3", parent)
+	var coat := part(Sculpted.mesh("hung_coats", String(COATS[kind][1])), Vector3(0, top, 0.11), parent)
+	coat.scale = Vector3.ONE * (0.72 if kind == 2 else 1.0)
 
 
 func _x(i: int) -> float:

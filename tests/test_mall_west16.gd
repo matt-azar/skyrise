@@ -287,8 +287,7 @@ func test_every_handle_can_be_used() -> void:
 
 
 func _arrive() -> void:
-	await start_game()
-	await ride_to(16)
+	await start_on(16)
 
 
 func _prop(id: String) -> Prop:

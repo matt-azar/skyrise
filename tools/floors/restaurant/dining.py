@@ -54,7 +54,7 @@ def cover(yaw, away, y=TOP, full=True):
     parts.append(lathe([[0, 0], [0.028, 0.0], [0.03, 0.002], [0.005, 0.006], [0.004, 0.06], [0.018, 0.068], [0.029, 0.09], [0.026, 0.13], [0.0245, 0.13], [0.027, 0.09], [0.016, 0.071], [0, 0.066]], x, y, z, GLASS, sides=9))
     if full:
         x, z = at(-0.235, -0.13)
-        parts += [lathe([[0, 0], [0.05, 0], [0.078, 0.008], [0.079, 0.01], [0.05, 0.004], [0, 0.003]], x, y, z, CHINA, sides=12), sph(0.07, 0.04, 0.055, x, y + 0.004, z, "#b5793a r0.7", sides=10)]
+        parts += [lathe([[0, 0], [0.05, 0], [0.078, 0.008], [0.079, 0.01], [0.05, 0.004], [0, 0.003]], x, y, z, CHINA, sides=12)]
     return parts
 
 
@@ -232,7 +232,11 @@ def buffet():
 
 def set_table(covers, away, middle=True):
     parts = [q for yaw in covers for q in cover(yaw, away)]
-    return prop([*parts, *(flowers(-0.13, TOP + 0.09, 0.02, 0.08, 0.1, n=6, size=0.055) + [lathe([[0, 0], [0.022, 0], [0.032, 0.03], [0.022, 0.07], [0.028, 0.1], [0.024, 0.1], [0, 0.04]], -0.13, TOP, 0.02, "#1f6468 r0.2", sides=12)] if middle else [])], merge=True, lods=True, script="restaurant/dining/setting")
+    rolls = []
+    for yaw in covers:
+        x, z = turned(yaw, -0.235, -0.13 + away)
+        rolls.append(model("food_roll", x, TOP + 0.004, z, yaw + 25, 0.85))
+    return prop([*parts, *(flowers(-0.13, TOP + 0.09, 0.02, 0.08, 0.1, n=6, size=0.055) + [lathe([[0, 0], [0.022, 0], [0.032, 0.03], [0.022, 0.07], [0.028, 0.1], [0.024, 0.1], [0, 0.04]], -0.13, TOP, 0.02, "#1f6468 r0.2", sides=12)] if middle else [])], merge=True, lods=True, models=rolls, script="restaurant/dining/setting")
 
 
 STAND = [lathe([[0, 0], [0.15, 0], [0.16, 0.02], [0.04, 0.05], [0.018, 0.12], [0.016, 0.62], [0.03, 0.64], [0, 0.64]], 0, 0, 0, SILVER, sides=18)]
@@ -247,9 +251,9 @@ PROPS = {
     "rest_dining_seven": prop(cover(0, 0.27, full=False), merge=True, script="restaurant/dining/table_seven"),
     "rest_dining_tube": prop([], script="restaurant/dining/tube"),
     "rest_dining_laying": prop([ # A cloth with nothing on it, and a tray on a folding stand.
-        lathe([[0.58, 0.0], [0.555, 0.3], [0.588, 0.66], [0.6, 0.7], [0.588, 0.715], [0, 0.72]], 0, 0.04, 0, LINEN, sides=36), hit(1.08, TOP, 1.08, 0, 0, 0),
+        hit(1.08, TOP, 1.08, 0, 0, 0),
         b(0.46, 0.012, 0.62, 0.86, 0.73, 0.04, SILVER, r=0.006), *[tube([[0.86 + i * 0.2, 0, 0.04 + j * 0.25], [0.86 - i * 0.2, 0.73, 0.04 + j * 0.25]], 0.012, WOOD_, sides=6) for i in (-1, 1) for j in (-1, 1)],
-        tube(bend([0.63, 0.745, -0.27], [0.86, 0.76, -0.29], [1.09, 0.745, -0.27], [1.1, 0.745, 0.04], [1.09, 0.745, 0.35], [0.86, 0.76, 0.37], [0.63, 0.745, 0.35], [0.62, 0.745, 0.04], [0.63, 0.745, -0.27]), 0.008, GILT, sides=6), hit(0.5, 0.74, 0.64, 0.86, 0, 0.04)], merge=True, script="restaurant/dining/laying"),
+        tube(bend([0.63, 0.745, -0.27], [0.86, 0.76, -0.29], [1.09, 0.745, -0.27], [1.1, 0.745, 0.04], [1.09, 0.745, 0.35], [0.86, 0.76, 0.37], [0.63, 0.745, 0.35], [0.62, 0.745, 0.04], [0.63, 0.745, -0.27]), 0.008, GILT, sides=6), hit(0.5, 0.74, 0.64, 0.86, 0, 0.04)], merge=True, models=[model("table_cloth_120")], script="restaurant/dining/laying"),
     "rest_dining_folding": prop([ # A board under linen to fold on, a pile of squares and a plate for what is made.
         b(1.3, 0.04, 0.62, 0, 0.72, 0, WOOD, r=0.015), b(1.18, 0.12, 0.5, 0, 0.6, 0, WOOD), hit(1.3, TOP, 0.62, 0, 0, 0), b(0.62, 0.006, 0.56, -0.02, 0.759, 0, PEACOCK, r=0.003),
         *[tube(bend([i * 0.6, 0, j * 0.27], [i * 0.56, 0.2, j * 0.22], [i * 0.57, 0.5, j * 0.23], [i * 0.6, 0.72, j * 0.25]), 0.024, WOOD, sides=7) for i in (-1, 1) for j in (-1, 1)],

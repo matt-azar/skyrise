@@ -5,8 +5,7 @@ const LEVEL := 52
 
 
 func test_every_effect_moves_and_sounds() -> void:
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 	var kinds := 0
 	for node: Node in get_tree().get_nodes_in_group(RadioFoley.GROUP):
 		var prop := node as RadioFoley
@@ -25,8 +24,7 @@ func test_every_effect_moves_and_sounds() -> void:
 
 
 func test_foley_by_hand() -> void:
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 	var door := _prop("FoleyDoor") as RadioFoley
 	var leaf := _handle(door, "Open the door slowly")
 	leaf.use(game.player)
@@ -59,8 +57,7 @@ func test_foley_by_hand() -> void:
 
 
 func test_perfect_play_on_the_air() -> void:
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 	var stage := DramaStage.on(game)
 	var air := RadioAir.on(game)
 	air.set_switch(RadioAir.Channel.MIC, false)
@@ -90,8 +87,7 @@ func test_perfect_play_on_the_air() -> void:
 
 
 func test_actors_cover_for_missing_effects() -> void:
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 	var stage := DramaStage.on(game)
 	(stage.get_node(^"Station") as PropStation).use(game.player)
 	stage.call(&"_choose", 1)
@@ -111,8 +107,7 @@ func test_actors_cover_for_missing_effects() -> void:
 
 # At real speed: voices keep the time of the sound.
 func test_voices_keep_time_with_the_script() -> void:
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 	var stage := DramaStage.on(game)
 	(stage.get_node(^"Station") as PropStation).use(game.player)
 	stage.call(&"_choose", 0)
@@ -131,8 +126,7 @@ func test_voices_keep_time_with_the_script() -> void:
 
 
 func test_house_and_sign() -> void:
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 	var seats := _prop("DramaSeats")
 	check(seats.call(&"is_down", 5) and not seats.call(&"is_down", 0), "the wrong seats are down")
 	var seat := seats.get_node(^"Seat1") as Seat

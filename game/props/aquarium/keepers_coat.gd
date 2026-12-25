@@ -10,22 +10,7 @@ var _wait := 1.0
 
 func _ready() -> void:
 	_coat = pivot(Vector3(0, 1.74, 0.12))
-	var oil := "#c89a26 r0.28"
-	var seam := "#8f6a16 r0.4"
-	var parts: Array[Array] = [
-		[KeepersKit.drape([Vector2(0.3, 0), Vector2(0.285, 0.12), Vector2(0.255, 0.35), Vector2(0.225, 0.6), Vector2(0.215, 0.75), Vector2(0.215, 0.9), Vector2(0.17, 0.99), Vector2(0.09, 1.04), Vector2(0.055, 1.07)], oil, Vector2(1.0, 0.42), 7, 0.24), Vector3(0, -1.13, 0)],
-		[KeepersKit.drape([Vector2(0.075, 0), Vector2(0.115, 0.03), Vector2(0.13, 0.12), Vector2(0.1, 0.2), Vector2(0.03, 0.235)], oil, Vector2(1.0, 0.6), 5, 0.12, 24), KeepersKit.turned(Vector3(-24, 0, 0), Vector3(0, -0.13, 0.03))],
-		[KeepersKit.lathe([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.03, 0.007), Vector2(0, 0.007)], "#3a2a18 r0.5", 10), KeepersKit.turned(Vector3(90, 0, 0), Vector3(0.6, 9, 0))],
-	]
-	for side: float in [-1.0, 1.0]:
-		var sleeve := KeepersKit.drape([Vector2(0.066, 0), Vector2(0.062, 0.2), Vector2(0.066, 0.45), Vector2(0.07, 0.6), Vector2(0.03, 0.68)], oil, Vector2(1.0, 0.85), 4, 0.16, 20)
-		parts.append([sleeve, KeepersKit.turned(Vector3(3, 0, side * 9), Vector3(side * 0.285, -0.84, 0.02))])
-		parts.append([Blocks.rounded_mesh(Vector3(0.13, 0.05, 0.012), 0.005, seam), KeepersKit.turned(Vector3(-4, side * 14, 0), Vector3(side * 0.13, -0.68, 0.108))])
-	parts.append([Blocks.rounded_mesh(Vector3(0.05, 0.92, 0.012), 0.005, seam), KeepersKit.turned(Vector3(-2.6, 0, 0), Vector3(0, -0.64, 0.112))])
-	for i: int in 5:
-		parts.append([Shapes.sphere(Vector3(0.022, 0.022, 0.012), Blocks.material("aq_brass"), 12), Vector3(0, -0.28 - i * 0.17, 0.107 + i * 0.0085)])
-	parts.remove_at(2)
-	part(KeepersKit.join(parts), Vector3.ZERO, _coat)
+	part(Sculpted.mesh("hung_coats", "oilskin"), Vector3.ZERO, _coat)
 	# A cap on the next hook.
 	part(KeepersKit.join([
 		[KeepersKit.lathe([Vector2(0.105, 0), Vector2(0.115, 0.03), Vector2(0.125, 0.07), Vector2(0.09, 0.095), Vector2(0, 0.1)], "#1d3a4a r0.8", 28), KeepersKit.turned(Vector3(68, 0, 6), Vector3(0.32, 1.66, 0.06))],

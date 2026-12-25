@@ -29,25 +29,15 @@ var _since := 0.0
 
 func _ready() -> void:
 	remember()
-	rounded(Vector3(0.78, 0.6, 0.42), 0.03, Vector3(0, 0.68, 0), "#7a5636 r0.45")
-	rounded(Vector3(0.72, 0.53, 0.02), 0.012, Vector3(0, 0.69, 0.212), "#2a2622 r0.4")
-	for side: float in [-1.0, 1.0]:
-		for z: float in [-0.14, 0.14]:
-			tube([Vector3(side * 0.27, 0.39, z), Vector3(side * 0.33, 0, z * 1.3)], 0.014, "#5d4028 r0.5")
-		tube([Vector3(0, 0.98, -0.05), Vector3(side * 0.3, 1.36, -0.12)], 0.004, "chrome")
-	var tube_face := QuadMesh.new()
-	tube_face.size = Vector2(0.5, 0.4)
+	part(SuburbKit.mesh("furniture/small", "television"), Vector3.ZERO)
 	_screen = ShaderMaterial.new()
 	_screen.shader = load("res://game/props/suburb/screen.gdshader") as Shader
-	tube_face.material = _screen
-	_face = part(tube_face, Vector3(-0.085, 0.7, 0.2255))
-	_knob = pivot(Vector3(0.27, 0.83, 0.225))
-	cylinder(0.034, 0.02, Vector3(0, 0, 0.008), "#c8b68c r0.4 m0.4", _knob).rotation.x = PI / 2.0
-	box(Vector3(0.008, 0.05, 0.012), Vector3(0, 0, 0.022), "#2a2622 r0.4", _knob)
-	cylinder(0.022, 0.02, Vector3(0.27, 0.72, 0.232), "#c8b68c r0.4 m0.4").rotation.x = PI / 2.0
-	for i: int in 6:
-		box(Vector3(0.09, 0.006, 0.004), Vector3(0.27, 0.5 + 0.022 * i, 0.224), "#4a4038 r0.6")
-	words("EVENTIDE", 0.016, Vector3(0.27, 0.655, 0.2245), Color("#c8b68c"), "script")
+	_face = part(SuburbKit.mesh("furniture/small", "screen"), Vector3.ZERO)
+	_face.material_override = _screen
+	_knob = pivot(Vector3(0.27, 0.83, 0.2105))
+	part(SuburbKit.mesh("furniture/small", "dial"), Vector3.ZERO, _knob)
+	part(SuburbKit.mesh("furniture/small", "dial"), Vector3(0.27, 0.72, 0.206)).scale = Vector3(0.6, 0.6, 0.8)
+	words("EVENTIDE", 0.016, Vector3(0.27, 0.6, 0.2075), Color("#c8b68c"), "script")
 	handle("Turn the dial", Vector3(0.12, 0.1, 0.1), Vector3(0.27, 0.83, 0.25), func(_player: Player) -> void: turn()).name = "Dial"
 	handle("Television", Vector3(0.12, 0.08, 0.1), Vector3(0.27, 0.72, 0.25), func(_player: Player) -> void: switch(not on)).name = "Power"
 	_glow = lamp(Vector3(-0.08, 0.75, 0.7), Color("#a9c4e6"), 0.55, 3.4)

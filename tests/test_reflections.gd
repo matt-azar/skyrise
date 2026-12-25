@@ -6,8 +6,7 @@ func test_reflections_see_their_own_storey() -> void:
 	var tall: Array[Dictionary] = Building.stops_above_ground().filter(func(stop: Dictionary) -> bool: return int(stop.get("storey", 0)) == 1)
 	if tall.is_empty():
 		return
-	await start_game()
-	await ride_to(Building.base_of(int(tall[0].level)))
+	await start_on(Building.base_of(int(tall[0].level)))
 	var floors := game.floors
 	var bottom := Building.elevation(floors.base)
 	var count := Building.storeys(String(tall[0].floor)).size()

@@ -86,28 +86,6 @@ def bowl(x, y, z, r, h, mat=CHINA, sides=20):
     return [lathe([[0, 0], [r * 0.45, 0], [r * 0.5, 0.008], [r * 0.85, h * 0.5], [r, h], [r * 0.95, h], [r * 0.8, h * 0.52], [r * 0.4, 0.02], [0, 0.016]], x, y, z, mat, sides=sides)]
 
 
-def heap(x, y, z, r, n, size, mats, squash=0.9, seed=0):
-    """Round things in a heap."""
-    out = []
-    for i in range(n):
-        k = i + seed
-        d = r * math.sqrt((i + 0.5) / n)
-        out.append(sph(size, size * squash, size, x + d * math.cos(k * 2.4), y + (1 - d / r) * size * 0.8, z + d * math.sin(k * 2.4), mats[k % len(mats)], sides=9))
-    return out
-
-
-def carrots(x, y, z, n, long=0.2, mat="#d9762c r0.6"):
-    out = []
-    for i in range(n):
-        out += [lathe([[0, 0], [0.006, 0.01], [0.02, long * 0.9], [0.016, long], [0, long + 0.004]], x + (i % 4 - 1.5) * 0.045, y + 0.02 + 0.03 * (i // 4) - long / 2, z + 0.01 * (i % 2), mat, sides=8, turn=[90, (i * 37) % 23 - 11, 0]),
-                b(0.012, 0.07, 0.004, x + (i % 4 - 1.5) * 0.045, y + 0.02 + 0.03 * (i // 4), z + long / 2 + 0.03, "#4f7d32 r0.8", turn=[70, (i * 37) % 23 - 11, 0])]
-    return out
-
-
-def leeks(x, y, z, n):
-    return [q for i in range(n) for q in (cyl(0.034, 0.24, x + i * 0.042, y - 0.1, z, "#e9ecd2 r0.5", turn=[90, 4 * (i % 3) - 4, 0]), b(0.075, 0.012, 0.18, x + i * 0.042, y + 0.012, z - 0.2, "#4d7a3e r0.7", r=0.005, turn=[-6, 4 * (i % 3) - 4, 6 * (i % 2)]))]
-
-
 def basket(x, y, z, r, h):
     m = "#9a7443 r0.9"
     out = [lathe([[0, 0], [r * 0.8, 0], [r, h], [r * 0.96, h], [r * 0.77, 0.012], [0, 0.012]], x, y, z, m, sides=16)]
@@ -229,7 +207,7 @@ def sink():
         out += [b(0.58, 0.02, d - 0.04, x, 0.46, 0, ZINC), b(0.02, 0.44, d - 0.04, x - 0.29, 0.46, 0, ZINC), b(0.02, 0.44, d - 0.04, x + 0.29, 0.46, 0, ZINC), b(0.6, 0.44, 0.02, x, 0.46, d / 2 - 0.03, ZINC), b(0.6, 0.44, 0.02, x, 0.46, -d / 2 + 0.03, ZINC), b(0.62, 0.02, 0.05, x, 0.885, d / 2 - 0.035, ZINC, r=0.008)]
         out += [tube([[0, 0.46, 0], [0, 0.2, 0], [0, 0.12, -0.1], [0, 0.16, -0.3]], 0.022, "#5a5f60 r0.5 m0.6", x, 0, -0.05, sides=8)]
     out += pot(-1.25, 0.21, 0, 0.17, 0.24, sides=16) + pot(-0.8, 0.21, 0.02, 0.13, 0.16, sides=16) + [lathe([[0, 0], [0.13, 0], [0.16, 0.26], [0.15, 0.26], [0.12, 0.015], [0, 0.015]], 0.95, 0.21, 0, ZINC, sides=16)]
-    out += heap(1.3, 0.21, 0.02, 0.09, 6, 0.09, ["#e7dfc4 r0.8", "#d8c9a0 r0.85"], 0.55)
+    out += basket(1.3, 0.21, 0.02, 0.17, 0.12)
     return out
 
 
@@ -284,9 +262,9 @@ def ice_box():
     out = [hit(w, h, d, 0, 0, 0), b(w, 0.09, d, 0, 0, 0, OAK, r=0.01), b(w + 0.06, 0.05, d + 0.05, 0, h - 0.05, 0.01, OAK, r=0.015), b(0.05, h - 0.1, d - 0.03, -w / 2 + 0.025, 0.07, -0.01, OAK), b(0.05, h - 0.1, d - 0.03, w / 2 - 0.025, 0.07, -0.01, OAK), b(w - 0.05, h - 0.1, 0.03, 0, 0.07, -d / 2 + 0.03, ZINC), b(0.05, h - 0.1, d - 0.05, 0, 0.07, -0.02, OAK)]
     for y in (0.09, 0.55, 1.0):
         out.append(b(w - 0.08, 0.02, d - 0.08, 0, y, -0.01, ZINC))
-    out += [b(0.26, 0.2, 0.26, -0.36, 1.02, 0, "#dff0f2 r0.05 a0.6", r=0.02), *heap(0.34, 1.02, 0.02, 0.12, 8, 0.07, ["#e9d9b8 r0.5"], 0.8), *[lathe([[0, 0], [0.05, 0], [0.055, 0.16], [0.03, 0.2], [0.034, 0.23], [0, 0.23]], 0.16 + 0.13 * k, 0.57, 0.02, CHINA, sides=14) for k in range(4)],
-            b(0.3, 0.08, 0.16, -0.36, 0.57, 0.02, "#f1d878 r0.4", r=0.015), *heap(-0.36, 0.11, 0.0, 0.18, 8, 0.12, ["#5a8a3c r0.8", "#7ea34e r0.8", "#d8dcc0 r0.7"]), *leeks(0.18, 0.13, 0.06, 5)]
-    out += tins(-0.5, h, -0.05, 5, 0.16, 0.055, 0.16) + basket(0.42, h, 0, 0.17, 0.16) + heap(0.42, h + 0.1, 0, 0.12, 9, 0.075, ["#efe6d2 r0.6", "#d9c4a0 r0.6"])
+    out += [b(0.26, 0.2, 0.26, -0.36, 1.02, 0, "#dff0f2 r0.05 a0.6", r=0.02), *bowl(0.34, 1.02, 0.02, 0.14, 0.07), *[lathe([[0, 0], [0.05, 0], [0.055, 0.16], [0.03, 0.2], [0.034, 0.23], [0, 0.23]], 0.16 + 0.13 * k, 0.57, 0.02, CHINA, sides=14) for k in range(4)],
+            b(0.3, 0.08, 0.16, -0.36, 0.57, 0.02, "#f1d878 r0.4", r=0.015)]
+    out += tins(-0.5, h, -0.05, 5, 0.16, 0.055, 0.16) + basket(0.42, h, 0, 0.17, 0.16)
     return out
 
 
@@ -295,13 +273,10 @@ def larder_heap():
     out = [hit(1.7, 0.6, 0.55, 0, 0, 0)]
     for x, r, m in ((-0.6, 0.24, "#cbb894 r0.95"), (-0.12, 0.21, "#d6c7a6 r0.95")):
         out += [lathe([[0, 0], [r * 0.85, 0], [r, 0.08], [r * 0.98, 0.3], [r * 0.8, 0.44], [r * 0.95, 0.52], [r * 1.0, 0.55], [r * 0.85, 0.54], [r * 0.7, 0.45]], x, 0, 0, m, sides=16)]
-    out += heap(-0.6, 0.42, 0, 0.15, 14, 0.07, ["#c9a56a r0.8", "#b8925a r0.8"]) + [sph(0.34, 0.12, 0.34, -0.12, 0.4, 0, "#f3eee2 r0.95", sides=14)]
+    out += [sph(0.34, 0.12, 0.34, -0.12, 0.4, 0, "#f3eee2 r0.95", sides=14)]
     for z in (-0.13, 0.13): # A crate of apples on another.
         out += [b(0.62, 0.06, 0.012, 0.48, y, z * 2, OAK) for y in (0.02, 0.1, 0.18, 0.28, 0.36)]
     out += [b(0.012, 0.44, 0.5, 0.48 + i * 0.31, 0, 0, OAK) for i in (-1, 1)] + [b(0.6, 0.02, 0.5, 0.48, y, 0, OAK) for y in (0.02, 0.26)]
-    out += heap(0.48, 0.28, 0, 0.22, 16, 0.085, ["#a83226 r0.4", "#c9a23c r0.45", "#8f9a3c r0.45"])
-    for i, x in enumerate((-0.45, 0.0, 0.45)): # Onions and garlic on strings.
-        out += [tube([[0, 0.98, 0], [0, 1.95, 0]], 0.004, "#b79a66 r0.9", x, 0, -0.24, sides=5)] + [sph(*(0.075 if i != 1 else 0.052,) * 3, x + 0.035 * math.cos(k * 2.2), 1.0 + k * 0.07, -0.215 + 0.03 * math.sin(k * 2.2), ["#a8512c r0.45", "#eee4d4 r0.6", "#7a2f3c r0.45"][i], sides=9) for k in range(11)]
     out += [b(1.3, 0.035, 0.03, 0, 1.94, -0.25, OAK, r=0.008)]
     return out
 
@@ -309,7 +284,7 @@ def larder_heap():
 def chopping_bench():
     w = 2.5
     out = bench(w, top="#c69b66 r0.55")
-    out += basket(-0.95, 0.9, -0.02, 0.2, 0.13) + carrots(-0.95, 0.96, 0.0, 7) + basket(-0.5, 0.9, -0.17, 0.13, 0.1) + heap(-0.5, 0.94, -0.17, 0.09, 8, 0.055, ["#efe6cf r0.5", "#b9783c r0.5"])
+    out += basket(-0.95, 0.9, -0.02, 0.2, 0.13) + basket(-0.5, 0.9, -0.17, 0.13, 0.1)
     return out
 
 
@@ -341,9 +316,9 @@ def table_center():
     out = [hit(w, 0.9, d, 0, 0, 0), *legs(w, d, 0.86, WOOD_, 0.09), b(w, 0.05, d, 0, 0.85, 0, MARBLE, r=0.012), b(w - 0.1, 0.1, d - 0.12, 0, 0.75, 0, WOOD_), b(w - 0.14, 0.03, d - 0.16, 0, 0.24, 0, WOOD_)]
     for k in range(5):
         out += bowl(-0.95 + k * 0.48, 0.27, 0.1 * (-1) ** k, 0.19 - 0.012 * k, 0.15, [CHINA, COPPER, "#c8a26a r0.6"][k % 3], 18)
-    out += bowl(-0.95, 0.9, -0.2, 0.17, 0.11, "#c8a26a r0.6") + heap(-0.95, 0.95, -0.2, 0.11, 13, 0.06, ["#e8cda4 r0.5", "#d8b088 r0.5", "#f1e2c8 r0.5"], 1.1)
-    out += basket(-0.5, 0.9, -0.24, 0.15, 0.1) + heap(-0.5, 0.95, -0.24, 0.1, 9, 0.07, ["#c23a24 r0.25", "#d1492c r0.25"], 0.85)
-    out += leeks(0.52, 0.915, 0.1, 6) + bottle(1.02, 0.9, -0.3) + bottle(1.12, 0.9, -0.22, mat="#b7a24a r0.1") + bottle(1.14, 0.9, -0.35, 0.03, 0.24, "#3a1420 r0.12")
+    out += bowl(-0.95, 0.9, -0.2, 0.17, 0.11, "#c8a26a r0.6")
+    out += basket(-0.5, 0.9, -0.24, 0.15, 0.1)
+    out += bottle(1.02, 0.9, -0.3) + bottle(1.12, 0.9, -0.22, mat="#b7a24a r0.1") + bottle(1.14, 0.9, -0.35, 0.03, 0.24, "#3a1420 r0.12")
     out += [lathe([[0, 0], [0.09, 0], [0.1, 0.02], [0.03, 0.05], [0.03, 0.14], [0.16, 0.16], [0.165, 0.18], [0, 0.17]], 0.1, 0.9, -0.28, CHINA, sides=20), b(0.12, 0.07, 0.09, 0.1, 1.07, -0.28, "#f1d878 r0.4", r=0.01), b(0.02, 0.055, 0.09, 0.19, 1.071, -0.27, "#f1d878 r0.4", r=0.006, turn=[0, 12, 0])]
     return out
 
@@ -363,7 +338,7 @@ def staff_table():
     out = [hit(1.5, 0.76, 0.75, 0, 0, 0), *legs(1.5, 0.75, 0.72, OAK, 0.07), b(1.5, 0.04, 0.75, 0, 0.72, 0, OAK, r=0.01), b(1.34, 0.08, 0.6, 0, 0.64, 0, OAK)]
     for x in (-0.45, 0.45):
         out += [lathe([[0, 0], [0.075, 0], [0.125, 0.018], [0.127, 0.022], [0.08, 0.01], [0, 0.008]], x, 0.76, 0.16, CHINA, sides=20), *bowl(x, 0.77, 0.16, 0.075, 0.05, CHINA, 16), cyl(0.125, 0.002, x, 0.805, 0.16, "#b8782c r0.15"), b(0.012, 0.003, 0.18, x + 0.17, 0.761, 0.16, SILVER)]
-    out += [b(0.1, 0.07, 0.34, 0, 0.765, -0.12, "#b9783a r0.8", r=0.034, turn=[0, 62, 0]), *bottle(0.3, 0.76, -0.22, 0.04, 0.3, "#1f3324 r0.12"), *[lathe([[0, 0], [0.026, 0], [0.03, 0.09], [0.027, 0.09], [0.023, 0.006], [0, 0.006]], 0.12 + 0.62 * i, 0.76, 0.02, GLASS, sides=12) for i in (-1, 0.4)]]
+    out += [*bottle(0.3, 0.76, -0.22, 0.04, 0.3, "#1f3324 r0.12"), *[lathe([[0, 0], [0.026, 0], [0.03, 0.09], [0.027, 0.09], [0.023, 0.006], [0, 0.006]], 0.12 + 0.62 * i, 0.76, 0.02, GLASS, sides=12) for i in (-1, 0.4)]]
     return out
 
 
@@ -456,7 +431,7 @@ def pass_counter():
 
 # --- What fills the corners
 
-CABBAGE, SLAT = ["#6f9a52 r0.8", "#86ab62 r0.8", "#7a4a6a r0.75"], "#b08a58 r0.85"
+SLAT = "#b08a58 r0.85"
 
 
 def slats(w, h, d, x, y, z):
@@ -472,8 +447,7 @@ def crate_stack():
     """What came up from the market this morning."""
     out = slats(0.62, 0.3, 0.42, -0.34, 0, 0) + slats(0.62, 0.3, 0.42, -0.32, 0.31, 0.01) + slats(0.62, 0.3, 0.42, 0.36, 0, 0.02) + [hit(1.35, 0.62, 0.45, 0, 0, 0)]
     out += [b(0.58, 0.2, 0.38, -0.34, 0.05, 0, "#5d6b3a r0.95")] # A lining of straw and leaves hides how little is in the lowest.
-    out += heap(-0.32, 0.48, 0.01, 0.17, 8, 0.17, CABBAGE, 0.85) + heap(0.36, 0.14, 0.02, 0.19, 15, 0.1, ["#c9a35c r0.85", "#b8904c r0.85"], 0.8)
-    return out + leeks(0.22, 0.285, 0.06, 7)
+    return out
 
 
 def low_shelf():
@@ -497,7 +471,7 @@ def bins():
         out += [lathe([[r * q, 0], [r * q + 0.006, 0.004], [r * q + 0.006, 0.03], [r * q, 0.034]], x, h * y - 0.017, 0, IRON, sides=18) for y, q in ((0.12, 0.88), (0.3, 0.955), (0.7, 0.955), (0.88, 0.89))]
         out += [sph(r * 1.1, 0.09, r * 1.1, x, h - 0.075, 0, m, sides=14)]
     out += [cyl(0.02, 0.16, 0.06, 0.62, 0.03, OAK, turn=[52, 25, 0]), lathe([[0, 0], [0.04, 0.005], [0.045, 0.1], [0.04, 0.1], [0, 0.01]], 0.03, 0.55, -0.04, TIN, sides=12, turn=[52, 25, 0])]
-    out += basket(0.52, 0, 0, 0.22, 0.42) + [q for k in range(5) for q in (b(0.075, 0.62 + 0.05 * (k % 3), 0.075, 0.44 + 0.045 * k, 0.05, -0.05 + 0.05 * (k % 3), "#bd8142 r0.8", r=0.036, turn=[5 * (k % 3) - 5, k * 20, 7 - 4 * k]),)]
+    out += basket(0.52, 0, 0, 0.22, 0.42)
     return out
 
 
@@ -507,10 +481,9 @@ def butcher():
     out = [hit(w, 0.9, d, 0, 0, 0), b(w, 0.2, d, 0, 0.7, 0, "#c0935c r0.7", r=0.02), *[b(0.012, 0.202, d + 0.004, -w / 2 + 0.19 * k, 0.699, 0, "#8f6638 r0.8") for k in range(1, 10)], *legs(w - 0.06, d - 0.04, 0.7, OAK, 0.13), b(w - 0.16, 0.03, d - 0.14, 0, 0.2, 0, OAK)]
     out += [b(w + 0.01, 0.025, d + 0.01, 0, y, 0, IRON, r=0.003) for y in (0.73, 0.845)]
     out += [b(0.26, 0.15, 0.007, 0.5, 0.88, 0.12, STEEL, turn=[0, 24, 9]), cyl(0.032, 0.17, 0.7, 0.925, 0.03, "#2b1a10 r0.5", turn=[0, 24, -81])]
-    # A ham with the first slices off, bread, and a pumpkin that is too big for anything.
-    out += [b(0.52, 0.025, 0.3, -0.42, 0.9, 0.12, "#a5794b r0.75", r=0.01), lathe([[0, 0], [0.085, 0], [0.105, 0.05], [0.1, 0.14], [0.06, 0.25], [0.032, 0.33], [0.026, 0.4], [0, 0.4]], -0.42, 0.82, 0.12, "#9a5a34 r0.5", sides=18, turn=[0, 0, -96]), cyl(0.165, 0.004, -0.621, 1.039, 0.12, "#c96a62 r0.4", turn=[0, 0, 84]), sph(0.045, 0.045, 0.045, -0.215, 0.976, 0.12, BONE, sides=8), *[cyl(0.13, 0.004, -0.6 + 0.02 * k, 0.926 + 0.004 * k, 0.24, "#c96a62 r0.4") for k in range(3)]]
-    out += [sph(0.14, 0.24, 0.2, 0.06 + 0.06 * math.cos(k * math.tau / 8), 0.9, -0.17 + 0.06 * math.sin(k * math.tau / 8), "#d0762c r0.6", sides=10) for k in range(8)] + [cyl(0.03, 0.07, 0.06, 1.12, -0.17, "#6d7a3e r0.8", turn=[12, 0, 8])]
-    out += basket(-0.6, 0.23, 0, 0.24, 0.2) + heap(-0.6, 0.33, 0, 0.17, 12, 0.1, ["#7a2f3c r0.4", "#a8512c r0.45"]) + pot(0.02, 0.23, 0, 0.19, 0.26, True) + basket(0.6, 0.23, 0, 0.24, 0.2) + heap(0.6, 0.32, 0, 0.15, 6, 0.16, CABBAGE, 0.85)
+    # A ham with the first slices off lies on the board, beside a pumpkin that is too big for anything.
+    out += [b(0.52, 0.025, 0.3, -0.42, 0.9, 0.12, "#a5794b r0.75", r=0.01)]
+    out += basket(-0.6, 0.23, 0, 0.24, 0.2) + pot(0.02, 0.23, 0, 0.19, 0.26, True) + basket(0.6, 0.23, 0, 0.24, 0.2)
     return out
 
 
@@ -614,6 +587,23 @@ def few_words(prompt, size, at, noise, *lines):
     return dict(prompt=prompt, size=size, at=at, noise=noise, lines=list(lines))
 
 
+def food(name, x, y, z, yaw=0, scale=None):
+    """A model from tools/assets/food_models.py."""
+    return model("food_" + name, x, y, z, yaw, scale)
+
+
+FOOD = { # What stands and hangs in the kitchen, over the boxes above.
+    "sink": [food("potatoes", 1.3, 0.3, 0.02, 0, 0.92)],
+    "ice_box": [food("eggs", 0.34, 1.055, 0.02), food("cabbages", -0.36, 0.11, 0.02), food("leeks", 0.24, 0.11, 0.05, 6), food("onions", 0.42, 1.7, 0, 30, 0.82)],
+    "sacks": [food("potatoes", -0.6, 0.45, 0, 0, 1.15), food("apples", 0.48, 0.32, 0, 20), food("onion_braid", -0.45, 1.94, -0.19), food("garlic_braid", 0.0, 1.94, -0.19), food("onion_braid_red", 0.45, 1.94, -0.19, 40)],
+    "board": [food("carrots", -0.95, 0.985, -0.06, 8), food("mushrooms", -0.5, 0.965, -0.17)],
+    "table": [food("eggs", -0.95, 0.965, -0.2, 0, 1.2), food("apples", -0.5, 0.97, -0.24, 0, 0.62), food("leeks", 0.56, 0.9, 0.08, 5)],
+    "staff_table": [food("loaf", 0, 0.76, -0.12, 28)],
+    "crates": [food("cabbages", -0.32, 0.4, 0.02, 0, 1.0), food("potatoes", 0.27, 0.2, 0.02, 0, 1.15), food("leeks", 0.48, 0.24, 0.05, 4, 0.8)],
+    "bins": [food("loaves", 0.52, 0.03, 0)],
+    "butcher": [food("ham_cut", -0.42, 0.925, 0.08), food("pumpkin", 0.1, 0.89, -0.17), food("onions", -0.6, 0.38, 0, 0, 1.15), food("cabbages", 0.6, 0.3, 0)],
+}
+
 PROPS = {
     "rest_kitchen_range": prop(piano(), merge=True, lods=True, **script("range")),
     "rest_kitchen_rack": prop(rack(), merge=True, lods=True),
@@ -640,6 +630,8 @@ PROPS = {
     "rest_kitchen_brooms": prop(brooms(), merge=True, lods=True, script=REMARK), "rest_kitchen_console": prop(console(), merge=True, lods=True), "rest_kitchen_trays": prop(tray_stand(), merge=True, lods=True, script=REMARK),
     "rest_kitchen_platters": prop(platters(), merge=True, lods=True), "rest_kitchen_hamper": prop(hamper(), merge=True, script=REMARK), "rest_kitchen_buckets": prop(fire_buckets(), merge=True, script=REMARK),
 }
+for name, models in FOOD.items():
+    PROPS["rest_kitchen_" + name]["models"] = models
 
 N, S, W, E = -14.84, -5.1, -7.9, 11.9 # The faces of the kitchen's walls.
 CUP = dict(material="rest_wood_loose", title="cupboard")

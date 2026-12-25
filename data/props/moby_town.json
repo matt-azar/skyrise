@@ -1028,7 +1028,7 @@
     ]},
     "moby_town_look": {"script": "res://game/props/moby/town_look.gd", "boxes": [
     ]},
-    "moby_town_outfitter": {"merge": true, "boxes": [
+    "moby_town_outfitter": {"merge": true, "models": [{"scene": "res://art/models/haunted_coats/haunted_coats.gltf", "at": [-0.88, 1.63, 0.28], "turn": [0, 8, 0], "scale": 0.78, "only": ["Black"]}, {"scene": "res://art/models/moby_hats/moby_hats.gltf", "at": [-0.88, 1.65, 0.28], "only": ["Tall"]}, {"scene": "res://art/models/moby_oilskins/moby_oilskins.gltf", "at": [0.02, 1.65, 0.28], "turn": [0, -6, 0], "scale": 0.92, "only": ["Yellow"]}, {"scene": "res://art/models/moby_oilskins/moby_oilskins.gltf", "at": [0.44, 1.75, 0.23], "only": ["Hat"]}, {"scene": "res://art/models/moby_shoes/moby_shoes.gltf", "at": [0.84, 0.67, 0.3], "turn": [0, 14, 0], "only": ["TallBoots"]}], "boxes": [
       {"size": [2.7, 0.62, 0.5], "at": [0, 0, 0.33], "material": "#33403f r0.8", "solid": false},
       {"size": [0.78, 0.4, 0.02], "at": [-0.86, 0.12, 0.585], "material": "#2a3534 r0.8", "solid": false},
       {"size": [0.78, 0.4, 0.02], "at": [0, 0.12, 0.585], "material": "#2a3534 r0.8", "solid": false},
@@ -1069,29 +1069,9 @@
       {"size": [0.03, 0.025, 0.4], "at": [-1.33, 1.63, 0.33], "material": "#33403f r0.8", "solid": false},
       {"size": [0.03, 0.025, 0.4], "at": [1.33, 1.15, 0.33], "material": "#33403f r0.8", "solid": false},
       {"size": [0.03, 0.025, 0.4], "at": [1.33, 1.63, 0.33], "material": "#33403f r0.8", "solid": false},
-      {"size": [2.6, 1.46, 0.02], "at": [0, 0.67, 0.09], "material": "#6b4a2e r0.9", "solid": false},
+      {"size": [2.6, 1.46, 0.02], "at": [0, 0.67, 0.0885], "material": "#6b4a2e r0.9", "solid": false},
       {"size": [2.55, 0.02, 0.03], "at": [0, 2.04, 0.13], "material": "#ffa953 g1.6", "solid": false},
       {"size": [2.75, 2.2, 0.54], "at": [0, 0, 0.35], "material": "none"},
-      {"size": [0.4, 0.87, 0.4], "at": [-0.88, 0.7, 0.31], "material": "#1f2835 r1", "solid": false, "shape": "lathe", "points": [[0, 0], [0.2, 0], [0.19, 0.2], [0.155, 0.38], [0.18, 0.58], [0.2, 0.68], [0.13, 0.76], [0.06, 0.79], [0.055, 0.86], [0, 0.87]], "sides": 14},
-      {"size": [2.23, 1.38, 0.78], "at": [0, 0, 0], "material": "#1f2835 r1", "radius": 0.05, "solid": false, "shape": "tube", "points": [[-1.05, 1.38, 0.31], [-1.115, 1.2, 0.32], [-1.1, 0.98, 0.39]], "sides": 8},
-      {"size": [1.42, 1.38, 0.78], "at": [0, 0, 0], "material": "#1f2835 r1", "radius": 0.05, "solid": false, "shape": "tube", "points": [[-0.71, 1.38, 0.31], [-0.645, 1.2, 0.32], [-0.66, 0.98, 0.39]], "sides": 8},
-      {"size": [0.022, 0.022, 0.014], "at": [-0.83, 1.02, 0.485], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.022, 0.022, 0.014], "at": [-0.83, 1.12, 0.485], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.022, 0.022, 0.014], "at": [-0.83, 1.22, 0.485], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.022, 0.022, 0.014], "at": [-0.83, 1.32, 0.485], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.4, 0.87, 0.4], "at": [0.02, 0.7, 0.31], "material": "#7a6534 r0.45", "solid": false, "shape": "lathe", "points": [[0, 0], [0.2, 0], [0.19, 0.2], [0.155, 0.38], [0.18, 0.58], [0.2, 0.68], [0.13, 0.76], [0.06, 0.79], [0.055, 0.86], [0, 0.87]], "sides": 14},
-      {"size": [0.43, 1.38, 0.78], "at": [0, 0, 0], "material": "#7a6534 r0.45", "radius": 0.05, "solid": false, "shape": "tube", "points": [[-0.15, 1.38, 0.31], [-0.215, 1.2, 0.32], [-0.2, 0.98, 0.39]], "sides": 8},
-      {"size": [0.51, 1.38, 0.78], "at": [0, 0, 0], "material": "#7a6534 r0.45", "radius": 0.05, "solid": false, "shape": "tube", "points": [[0.19, 1.38, 0.31], [0.255, 1.2, 0.32], [0.24, 0.98, 0.39]], "sides": 8},
-      {"size": [0.022, 0.022, 0.014], "at": [0.07, 1.02, 0.485], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.022, 0.022, 0.014], "at": [0.07, 1.12, 0.485], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.022, 0.022, 0.014], "at": [0.07, 1.22, 0.485], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.022, 0.022, 0.014], "at": [0.07, 1.32, 0.485], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.35, 0.17, 0.35], "at": [0.02, 1.55, 0.3], "material": "#7a6534 r0.45", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0.01], [0.175, 0.025], [0.1, 0.06], [0.09, 0.12], [0.05, 0.16], [0, 0.17]], "sides": 14},
-      {"size": [0.33, 0.145, 0.33], "at": [-0.88, 1.57, 0.31], "material": "#17140f r0.5", "solid": false, "shape": "lathe", "points": [[0, 0], [0.16, 0], [0.165, 0.012], [0.092, 0.018], [0.098, 0.14], [0, 0.145]], "sides": 14},
-      {"size": [0.09, 0.3, 0.1], "at": [0.74, 0.72, 0.28], "material": "#1d1511 r0.4", "radius": 0.03, "solid": false},
-      {"size": [0.095, 0.09, 0.23], "at": [0.74, 0.7, 0.34], "material": "#1d1511 r0.4", "radius": 0.03, "solid": false},
-      {"size": [0.09, 0.3, 0.1], "at": [0.94, 0.72, 0.28], "material": "#1d1511 r0.4", "radius": 0.03, "solid": false},
-      {"size": [0.095, 0.09, 0.23], "at": [0.94, 0.7, 0.34], "material": "#1d1511 r0.4", "radius": 0.03, "solid": false},
       {"size": [0.03, 0.5, 0.008], "at": [1.12, 1.2, 0.16], "material": "#8f7a55 r0.9", "solid": false},
       {"size": [0.03, 0.5, 0.008], "at": [1.17, 1.2, 0.16], "material": "#8f7a55 r0.9", "solid": false},
       {"size": [0.03, 0.5, 0.008], "at": [1.22, 1.2, 0.16], "material": "#8f7a55 r0.9", "solid": false},
@@ -1101,7 +1081,10 @@
       {"size": [0.03, 0.03, 0.02], "at": [0.79, 1.5, 0.14], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.03, 0.03, 0.02], "at": [0.84, 1.5, 0.14], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.03, 0.03, 0.02], "at": [0.89, 1.5, 0.14], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
-      {"size": [0.03, 0.03, 0.02], "at": [0.94, 1.5, 0.14], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8}
+      {"size": [0.03, 0.03, 0.02], "at": [0.94, 1.5, 0.14], "material": "#9a7a3e r0.4 m0.85", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.04, 0.04, 0.2], "at": [-0.88, 1.6, 0.18], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.04, 0.04, 0.2], "at": [0.02, 1.62, 0.18], "material": "#4a3524 r0.75", "solid": false},
+      {"size": [0.04, 0.04, 0.2], "at": [0.44, 1.74, 0.18], "material": "#4a3524 r0.75", "solid": false}
     ]},
     "moby_town_organ": {"merge": true, "script": "res://game/props/moby/town_organ.gd", "boxes": [
       {"size": [0.72, 0.62, 0.42], "at": [0, 0.62, 0], "material": "#4a2f22 r0.5", "solid": false},
@@ -1268,18 +1251,7 @@
       {"size": [0.0295, 0.2574, 0.0295], "at": [4.5686, 2.8126, 0.8641], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0066, 0.1158], [0.0147, 0.2574], [0, 0.2574]], "sides": 5},
       {"size": [0.0288, 0.2276, 0.0288], "at": [4.7708, 2.8424, 0.8638], "material": "#a9bfca r0.12", "solid": false, "shape": "lathe", "points": [[0, 0], [0.0065, 0.1024], [0.0144, 0.2276], [0, 0.2276]], "sides": 5}
     ]},
-    "moby_town_charity": {"merge": true, "boxes": [
-      {"size": [0.5, 0.22, 0.5], "at": [0, 0, 0], "material": "#8a6a40 r0.95", "solid": false, "shape": "lathe", "points": [[0, 0], [0.2, 0], [0.24, 0.2], [0.25, 0.22], [0.23, 0.22], [0.19, 0.02], [0, 0.02]], "sides": 16},
-      {"size": [0.47, 0.42, 0.01], "at": [0, 0, 0], "material": "#8a6a40 r0.95", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.235, 0.2, 0], [-0.2, 0.36, 0], [0, 0.42, 0], [0.2, 0.36, 0], [0.235, 0.2, 0]], "sides": 8},
-      {"size": [0.11, 0.18, 0.11], "at": [-0.08, 0.1, 0.04], "material": "#4c5a38 r0.2", "solid": false, "shape": "cylinder"},
-      {"size": [0.12, 0.03, 0.12], "at": [-0.08, 0.28, 0.04], "material": "#b9a981 r0.9", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.24, 0.13], "at": [0.09, 0.14, -0.05], "material": "#a8564a r1", "turn": [0, 0, 80], "solid": false, "shape": "cylinder"},
-      {"size": [0.06, 0.42, 0.26], "at": [0, 0, 0], "material": "#b5ab92 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.03, 0.12, 0.1], [0, 0.42, 0.13]], "sides": 4},
-      {"size": [0.084, 0.42, 0.24], "at": [0, 0, 0], "material": "#b5ab92 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.042, 0.12, 0.1], [0.02, 0.42, 0.12]], "sides": 4},
-      {"size": [0.108, 0.42, 0.22], "at": [0, 0, 0], "material": "#b5ab92 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.054, 0.12, 0.1], [0.04, 0.42, 0.11]], "sides": 4},
-      {"size": [0.132, 0.42, 0.2], "at": [0, 0, 0], "material": "#b5ab92 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.066, 0.12, 0.1], [0.06, 0.42, 0.1]], "sides": 4},
-      {"size": [0.16, 0.42, 0.2], "at": [0, 0, 0], "material": "#b5ab92 r0.9", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.078, 0.12, 0.1], [0.08, 0.42, 0.09]], "sides": 4},
-      {"size": [0.16, 0.05, 0.12], "at": [0.08, 0.2, 0.1], "material": "#1d1a18 r0.8", "turn": [0, 20, 8], "solid": false},
+    "moby_town_charity": {"models": [{"scene": "res://art/models/moby_basket/moby_basket.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [0.5, 0.4, 0.5], "at": [0, 0, 0], "material": "none"}
     ]},
     "moby_town_crates": {"merge": true, "boxes": [
@@ -1471,7 +1443,7 @@
       {"size": [0.48, 1.3, 0.05], "at": [-0.86, 0, 0], "material": "moby_beam", "turn": [0, -90, 0], "shape": "prism", "points": [[-0.24, 0], [0.24, 0], [0.24, 0.62], [0.06, 0.74], [0, 1.3], [-0.24, 1.3]]},
       {"size": [0.48, 1.3, 0.05], "at": [0.86, 0, 0], "material": "moby_beam", "turn": [0, -90, 0], "shape": "prism", "points": [[-0.24, 0], [0.24, 0], [0.24, 0.62], [0.06, 0.74], [0, 1.3], [-0.24, 1.3]]}
     ]},
-    "moby_town_prep_table": {"merge": true, "script": "res://game/props/moby/town_recipe.gd", "boxes": [
+    "moby_town_prep_table": {"merge": true, "script": "res://game/props/moby/town_recipe.gd", "models": [{"scene": "res://art/models/haunted_sack/haunted_sack.gltf", "at": [0.45, 0.21, 0], "turn": [0, 25, 0], "scale": 0.62}], "boxes": [
       {"size": [1.7, 0.06, 0.72], "at": [0, 0.8, 0], "material": "moby_beam"},
       {"size": [0.08, 0.8, 0.08], "at": [-0.76, 0, -0.28], "material": "moby_beam", "solid": false},
       {"size": [0.08, 0.8, 0.08], "at": [-0.76, 0, 0.28], "material": "moby_beam", "solid": false},
@@ -1480,9 +1452,7 @@
       {"size": [1.56, 0.03, 0.6], "at": [0, 0.18, 0], "material": "moby_beam", "solid": false},
       {"size": [1.6, 0.8, 0.6], "at": [0, 0, 0], "material": "none"},
       {"size": [0.32, 0.21, 0.32], "at": [-0.5, 0.21, 0], "material": "#7a5b43 r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.12, 0], [0.16, 0.2], [0.15, 0.21], [0.11, 0.02], [0, 0.02]], "sides": 14},
-      {"size": [0.32, 0.21, 0.32], "at": [-0.1, 0.21, 0], "material": "#7a5b43 r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.12, 0], [0.16, 0.2], [0.15, 0.21], [0.11, 0.02], [0, 0.02]], "sides": 14},
-      {"size": [0.4, 0.26, 0.4], "at": [0.45, 0.21, 0], "material": "#8a7c5e r1", "radius": 0.09, "solid": false},
-      {"size": [0.12, 0.08, 0.12], "at": [0.45, 0.45, 0], "material": "#8a7c5e r1", "radius": 0.03, "solid": false}
+      {"size": [0.32, 0.21, 0.32], "at": [-0.1, 0.21, 0], "material": "#7a5b43 r0.9", "solid": false, "shape": "lathe", "points": [[0, 0], [0.12, 0], [0.16, 0.2], [0.15, 0.21], [0.11, 0.02], [0, 0.02]], "sides": 14}
     ]},
     "moby_town_dresser": {"merge": true, "boxes": [
       {"size": [1.25, 0.85, 0.42], "at": [0, 0, 0], "material": "moby_board"},
@@ -1528,53 +1498,8 @@
       {"size": [0.03, 0.05, 0.08], "at": [0.39, 1.77, 0.13], "material": "moby_beam", "solid": false},
       {"size": [0.03, 0.05, 0.08], "at": [0.65, 1.77, 0.13], "material": "moby_beam", "solid": false}
     ]},
-    "moby_town_herring": {"merge": true, "boxes": [
-      {"size": [3, 0.03, 0.03], "at": [0, -0.03, 0], "material": "#4a3524 r0.75", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [-1.3824, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [-1.3824, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [-1.3824, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [-1.195, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [-1.195, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [-1.195, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [-1.0209, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [-1.0209, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [-1.0209, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [-0.8072, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [-0.8072, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.8072, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [-0.5811, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [-0.5811, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.5811, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [-0.39, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [-0.39, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.39, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [-0.1913, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [-0.1913, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [-0.1913, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [0.0088, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [0.0088, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [0.0088, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [0.2089, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [0.2089, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [0.2089, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [0.4151, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [0.4151, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [0.4151, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [0.5828, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [0.5828, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [0.5828, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [0.8244, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [0.8244, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [0.8244, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [1.0084, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [1.0084, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [1.0084, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [1.1963, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [1.1963, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [1.1963, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false},
-      {"size": [0.045, 0.21, 0.02], "at": [1.4137, -0.27, 0], "material": "#8a6a35 r0.35", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.06, 0.045, 0.005], "at": [1.4137, -0.315, 0], "material": "#5e4828 r0.6", "solid": false, "shape": "prism", "points": [[-0.03, 0], [0.03, 0], [0, 0.045]]},
-      {"size": [0.004, 0.05, 0.004], "at": [1.4137, -0.07, 0], "material": "#8f7a55 r0.95", "solid": false}
+    "moby_town_herring": {"merge": true, "models": [{"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [-1.3824, -0.03, 0], "turn": [0, -35, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [-1.195, -0.03, 0], "turn": [0, 2, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [-1.0209, -0.03, 0], "turn": [0, -32, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [-0.8072, -0.03, 0], "turn": [0, 5, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [-0.5811, -0.03, 0], "turn": [0, -29, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [-0.39, -0.03, 0], "turn": [0, 8, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [-0.1913, -0.03, 0], "turn": [0, -26, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [0.0088, -0.03, 0], "turn": [0, 11, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [0.2089, -0.03, 0], "turn": [0, -23, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [0.4151, -0.03, 0], "turn": [0, 14, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [0.5828, -0.03, 0], "turn": [0, -20, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [0.8244, -0.03, 0], "turn": [0, 17, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [1.0084, -0.03, 0], "turn": [0, -17, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [1.1963, -0.03, 0], "turn": [0, 20, 0]}, {"scene": "res://art/models/moby_herring/moby_herring.gltf", "at": [1.4137, -0.03, 0], "turn": [0, -14, 0]}], "boxes": [
+      {"size": [3, 0.03, 0.03], "at": [0, -0.03, 0], "material": "#4a3524 r0.75", "solid": false}
     ]},
     "moby_town_beams": {"merge": true, "boxes": [
       {"size": [7.9, 0.24, 0.2], "at": [0, 3.64, -3.6], "material": "moby_beam", "solid": false},
@@ -1594,11 +1519,9 @@
       {"size": [0.022, 0.055, 0.022], "at": [0.16, -0.965, 0], "material": "#ffb45e g3", "solid": false, "shape": "lathe", "points": [[0, 0], [0.011, 0.016], [0, 0.055]], "sides": 8},
       {"size": [0.33, 0.066, 0.33], "at": [0, -0.76, 0], "material": "#3a3328 r0.6 m0.5", "solid": false, "shape": "lathe", "points": [[0.165, 0], [0.16, 0.004], [0.03, 0.066], [0, 0.066]], "sides": 16}
     ]},
-    "moby_town_shirt": {"merge": true, "boxes": [
+    "moby_town_shirt": {"models": [{"scene": "res://art/models/moby_flannel/moby_flannel.gltf", "at": [0, 1.76, 0.1]}], "boxes": [
       {"size": [0.3, 0.05, 0.05], "at": [0, 1.72, 0.03], "material": "#4a3524 r0.75", "solid": false},
-      {"size": [0.38, 0.66, 0.38], "at": [0, 1.06, 0.1], "material": "#4b2f50 r1", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0.02], [0.17, 0.3], [0.19, 0.55], [0.08, 0.64], [0.05, 0.66], [0, 0.66]], "sides": 12},
-      {"size": [0.42, 1.62, 0.24], "at": [0, 0, 0], "material": "#4b2f50 r1", "radius": 0.045, "solid": false, "shape": "tube", "points": [[-0.15, 1.62, 0.1], [-0.21, 1.4, 0.11], [-0.2, 1.12, 0.12]], "sides": 8},
-      {"size": [0.42, 1.62, 0.24], "at": [0, 0, 0], "material": "#4b2f50 r1", "radius": 0.045, "solid": false, "shape": "tube", "points": [[0.15, 1.62, 0.1], [0.21, 1.4, 0.11], [0.2, 1.12, 0.12]], "sides": 8}
+      {"size": [0.018, 0.08, 0.018], "at": [0, 1.73, 0.05], "material": "#4a3524 r0.75", "turn": [75, 0, 0], "solid": false, "shape": "cylinder"}
     ]},
     "moby_town_nets": {"merge": true, "boxes": [
       {"size": [1.8, 0.9, 0.1], "at": [0, 0, 0], "material": "#8f7a55 r0.95", "radius": 0.004, "solid": false, "shape": "tube", "points": [[-0.9, 0.9, 0.02], [-0.88, 0.5, 0.05], [-0.8, 0.1, 0.03]], "sides": 4},
@@ -1736,7 +1659,7 @@
       {"size": [0.44, 0.012, 0.04], "at": [0, 0.488, 0.12], "material": "#17140f r0.4", "solid": false},
       {"size": [0.44, 0.012, 0.04], "at": [0, 0.488, 0.18], "material": "#17140f r0.4", "solid": false}
     ]},
-    "moby_town_chair_bildad": {"merge": true, "seats": [{"at": [0, 0.5, 0.02], "size": [0.5, 0.7, 0.5]}], "boxes": [
+    "moby_town_chair_bildad": {"merge": true, "models": [{"scene": "res://art/models/moby_hats/moby_hats.gltf", "at": [0.2, 1.14, -0.28], "turn": [-70, 0, 0], "only": ["Broad"]}], "seats": [{"at": [0, 0.5, 0.02], "size": [0.5, 0.7, 0.5]}], "boxes": [
       {"size": [0.5, 0.05, 0.48], "at": [0, 0.44, 0], "material": "moby_beam"},
       {"size": [0.05, 0.44, 0.05], "at": [-0.21, 0, -0.2], "material": "moby_beam", "solid": false},
       {"size": [0.05, 0.44, 0.05], "at": [-0.21, 0, 0.2], "material": "moby_beam", "solid": false},
@@ -1748,8 +1671,7 @@
       {"size": [0.03, 0.75, 0.02], "at": [-0.12, 0.48, -0.225], "material": "moby_beam", "turn": [-3, 0, 0], "solid": false},
       {"size": [0.03, 0.75, 0.02], "at": [0, 0.48, -0.225], "material": "moby_beam", "turn": [-3, 0, 0], "solid": false},
       {"size": [0.03, 0.75, 0.02], "at": [0.12, 0.48, -0.225], "material": "moby_beam", "turn": [-3, 0, 0], "solid": false},
-      {"size": [0.03, 0.03, 0.03], "at": [0.21, 1.2, -0.27], "material": "#4a3524 r0.75", "solid": false},
-      {"size": [0.4, 0.125, 0.4], "at": [0.2, 1.14, -0.3], "material": "#4b463d r1", "turn": [-70, 0, 0], "solid": false, "shape": "lathe", "points": [[0, 0], [0.19, 0], [0.2, 0.012], [0.095, 0.02], [0.09, 0.11], [0.05, 0.125], [0, 0.125]], "sides": 18}
+      {"size": [0.03, 0.03, 0.03], "at": [0.21, 1.2, -0.27], "material": "#4a3524 r0.75", "solid": false}
     ]},
     "moby_town_wigwam": {"merge": true, "boxes": [
       {"size": [1.84, 0.02, 1.84], "at": [0, 0, 0], "material": "#8f8468 r1", "solid": false, "shape": "lathe", "points": [[0, 0], [0.92, 0], [0.92, 0.02], [0, 0.02]]},

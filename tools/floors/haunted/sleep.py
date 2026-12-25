@@ -142,10 +142,6 @@ def bonnets():
     p = [slab(1.5, .12, .025, 0, 0, .013)]
     for i, x in enumerate((-.56, -.19, .19, .56)):
         p.append(lathe([[0, 0], [.014, 0], [.01, .03], [.016, .08], [0, .09]], x, .06, .025, WOOD, sides=10, turn=[90, 0, 0]))
-        if i == 2: continue
-        m = ["#4a4454 r0.95", "#6d6676 r0.95", "", "#5c3a60 r0.95"][i]
-        p += [lathe([[0, .02], [.11, 0], [.172, -.008], [.17, -.0], [.115, .02], [.1, .09], [.06, .125], [0, .13]], x, .0, .055, m, sides=20, turn=[72, 0, 0]), lathe([[.112, 0], [.12, .012], [.112, .024]], x, .002, .075, "#141217 r0.6", sides=20, turn=[72, 0, 0])]
-        for s_, l in ((-1, .34), (1, .29)): p.append(tube([[x + s_ * .05, -.06, .07], [x + s_ * .065, -.2, .06], [x + s_ * .05, -.06 - l, .045]], .008, "#17141a r0.6", sides=5))
     return p
 
 
@@ -484,7 +480,7 @@ PROPS = {
     K + "goose": prop(goose(), **SMALL),
     K + "patterns": prop(patterns(), **SMALL),
     K + "scraps": prop(scraps()),
-    K + "silhouettes": prop(silhouettes(), **SMALL), K + "spools": prop(spools(), **SMALL), K + "bonnets": prop(bonnets(), **SMALL), K + "rag_rug": prop(rag_rug()),
+    K + "silhouettes": prop(silhouettes(), **SMALL), K + "spools": prop(spools(), **SMALL), K + "bonnets": prop(bonnets(), **SMALL, models=[model("haunted_bonnets", x, .05, .03, yaw, only=[one]) for x, yaw, one in ((-.56, 8, "Gray"), (-.19, -6, "Lilac"), (.56, -10, "Violet"))]), K + "rag_rug": prop(rag_rug()),
     K + "red_thread": prop([], script=AT + "red_thread"),
     K + "pendant": prop([lathe([[.0, 0], [.07, 0], [.05, .03], [.012, .05], [0, .05]], 0, -.05, 0, BRASS, sides=18), tube([[0, 0, 0], [0, -.95, 0]], .008, BRASS), sph(.05, .07, .05, 0, -.9, 0, BRASS), tube([[0, -.87, 0], [-.12, -.82, 0], [-.27, -.92, 0], [-.3, -.9, 0], [-.3, -.88, 0]], .007, BRASS), tube([[0, -.87, 0], [.12, -.82, 0], [.27, -.92, 0], [.3, -.9, 0], [.3, -.88, 0]], .007, BRASS)], script=AT + "pendant"),
     K + "shelves_a": prop(shelves(seed=0)), K + "shelves_b": prop(shelves(seed=1)), K + "shelves_c": prop(shelves(seed=2)), K + "shelves_d": prop(shelves(seed=3)),

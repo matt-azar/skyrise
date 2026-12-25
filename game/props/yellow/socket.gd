@@ -10,11 +10,7 @@ var _light: Node3D
 func _ready() -> void:
 	add_to_group(&"yellow_socket")
 	remember()
-	rounded(Vector3(0.07, 0.115, 0.006), 0.0025, Vector3(0, 0, 0.003), "#d9cfa8 r0.5")
-	for end: float in [-1.0, 1.0]:
-		rounded(Vector3(0.034, 0.028, 0.003), 0.001, Vector3(0, end * 0.0195, 0.0062), "#e8e0c0 r0.4")
-		for side: float in [-1.0, 1.0]:
-			box(Vector3(0.0025, 0.009, 0.0006), Vector3(side * 0.0065, end * 0.0195 + 0.003, 0.0078), "#1d1a14 r0.8")
+	piece("walls/outlet")
 	_light = pivot(Vector3(0, 0.03, 0.035))
 	YellowTools.night_light_parts(_light, Vector3.ZERO, true)
 	_light.hide()

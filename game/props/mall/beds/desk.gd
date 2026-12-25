@@ -2,6 +2,9 @@ extends Prop
 ## The sales desk at Perchance: a phone, a register, and a slice of mattress to
 ## press.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
+const REST := Vector3(-0.72, 1.098, -0.032)
+
 var _phone: Interactable
 var _receiver: Node3D
 var _voice: Voice
@@ -12,10 +15,8 @@ var _calls := 0
 
 
 func _ready() -> void:
-	_receiver = pivot(Vector3(-0.72, 1.085, 0.02))
-	rounded(Vector3(0.2, 0.035, 0.045), 0.015, Vector3.ZERO, "#d86c9c r0.35", _receiver)
-	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.05, 0.04, 0.055), 0.018, Vector3(side * 0.08, -0.018, 0), "#d86c9c r0.35", _receiver)
+	_receiver = pivot(REST)
+	part(Pieces.of("mall_phone", "PinkReceiver"), Vector3.ZERO, _receiver)
 	_voice = Voice.add_to(self, Vector3(-0.72, 1.15, 0.1), -4.0)
 	_phone = handle("Lift the phone", Vector3(0.28, 0.2, 0.26), Vector3(-0.72, 1.07, 0.02), _answer)
 	_drawer = pivot(Vector3(0.62, 1.03, -0.02)) # It opens toward the staff.
@@ -59,4 +60,4 @@ func _answer(_player: Player) -> void:
 
 func _hang_up() -> void:
 	_phone.prompt = "Lift the phone"
-	create_tween().tween_property(_receiver, "position", Vector3(-0.72, 1.085, 0.02), 0.2)
+	create_tween().tween_property(_receiver, "position", REST, 0.2)

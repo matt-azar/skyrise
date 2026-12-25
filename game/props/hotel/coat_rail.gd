@@ -29,7 +29,7 @@ func _ready() -> void:
 		_sway.append(0.0)
 		_speed.append(0.0)
 		var number := first + i
-		_coats.multimesh.set_instance_color(i, HotelCoat.color_of(number))
+		_coats.multimesh.set_instance_color(i, HotelCoat.color_of(number).srgb_to_linear())
 		_put(i)
 		var tag := words(str(number), 0.032, Vector3(_x(i), HIGH - 0.03, 0.03), Color("2a1a10"), "deco")
 		tag.visibility_range_end = 4.5

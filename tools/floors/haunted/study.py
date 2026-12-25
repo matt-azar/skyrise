@@ -171,7 +171,6 @@ def globe_stand():
 
 def owl_stand():
     p = [lathe([[0, 0], [0.17, 0], [0.18, 0.015], [0.12, 0.04], [0.04, 0.07], [0.022, 0.12], [0.028, 0.3], [0.018, 0.34], [0.018, 0.9], [0.03, 0.93], [0.02, 0.96], [0, 0.98]], 0, 0, 0, WOOD)]
-    p += [tube([[-0.2, 1.125, 0.012], [-0.1, 1.105, 0], [0.02, 1.108, 0.005], [0.12, 1.12, 0], [0.24, 1.15, -0.01]], 0.018, "#4a3a28 r1"), tube([[0.12, 1.12, 0], [0.17, 1.17, 0.03], [0.2, 1.24, 0.05]], 0.009, "#4a3a28 r1"), tube([[0, 0.95, 0], [0.01, 1.03, 0.01], [0, 1.105, 0]], 0.014, "#4a3a28 r1")]
     p += [b(0.13, 0.045, 0.004, 0, 0.72, 0.02, BRASS, r=0.001), hit(0.24, 1.6, 0.24, 0, 0, 0)]
     return p
 
@@ -398,7 +397,7 @@ PROPS = {
     "haunted_study_fireplace": prop(fireplace(), script=S + "fire", merge=True),
     "haunted_study_bust": prop(pedestal(), script=S + "bust", merge=True),
     "haunted_study_globe": prop(globe_stand(), script=S + "globe", merge=True),
-    "haunted_study_owl": prop(owl_stand(), script=S + "owl", merge=True),
+    "haunted_study_owl": prop(owl_stand(), models=[model("barn_owl_scan", 0.06, 0.965, 0.03)], script=S + "owl", merge=True),
     "haunted_study_cabinet": prop(cabinet(), script=S + "drawers", merge=True),
     "haunted_study_lectern": prop(lectern(), merge=True),
     "haunted_study_rug": prop(rug(3.0, 2.3, "#3a1626 r1", "#8a6a3a r1"), merge=True),

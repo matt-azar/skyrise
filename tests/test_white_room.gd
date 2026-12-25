@@ -5,9 +5,7 @@ const HERE := "Generated/Props/"
 
 
 func _enter(at: Vector3) -> WhiteRoom:
-	await start_game()
-	await game.floors.load_floor(21)
-	game.elevator.place_at(21)
+	await start_on(21)
 	game.player.place(at + Vector3.UP * (Building.elevation(21) + 0.03), 0.0)
 	await physics_frames(5)
 	return WhiteRoom.of(game.floors)

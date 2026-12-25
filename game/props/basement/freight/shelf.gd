@@ -22,12 +22,17 @@ var _drawn: MeshInstance3D
 var _handle: Interactable
 var _aimed := -1
 var _built := false
+var _close := false # Drawn in full, as the player is near.
+var _asked := 0 # How often the drawing has changed, so that an old one isn't put up late.
+var _tasks: Array[int] = []
 
 static var _shared: Dictionary[int, ArrayMesh] = {}
+static var _shared_close: Dictionary[int, WeakRef] = {}
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	set_process(false)
 	_stock()
 	_drawn = MeshInstance3D.new()
 	_drawn.name = "Things"
@@ -54,6 +59,18 @@ func build() -> void:
 
 func is_built() -> bool:
 	return _built
+
+
+## Draws the things in full, or plainer again once the player has gone.
+func come_close(close: bool) -> void:
+	if _close != close:
+		_close = close
+		if _built:
+			_draw()
+
+
+func is_close() -> bool:
+	return _close
 
 
 ## Points at the thing nearest to where the player looks.
@@ -153,7 +170,7 @@ func _stock() -> void:
 				continue
 			var tints := FreightThings.tints(kind)
 			var tint := tints[dice.randi() % tints.size()]
-			var bounds := FreightThings.build(kind, tint).bounds()
+			var bounds := FreightThings.room(kind)
 			var turned := bounds.size.z > 0.62
 			if bounds.size.y > LEVELS[level].y or turned or x + bounds.size.x > WIDE / 2.0 - 0.03:
 				kind = String(kinds[dice.randi() % kinds.size()])
@@ -169,23 +186,71 @@ func _stock() -> void:
 
 
 func _draw() -> void:
-	var whole := things.all(func(thing: Dictionary) -> bool: return not thing.away)
-	if number > 0 and whole and _shared.has(number):
-		_drawn.mesh = _shared[number]
-		return
-	var all := FreightMesh.new()
+	var left: Array = []
 	for thing: Dictionary in things:
-		if thing.away:
-			continue
-		var made := FreightThings.build(thing.kind, thing.tint)
-		var at := Transform3D(Basis(Vector3.UP, thing.yaw), thing.at)
-		all.append(made, at)
-		# Its paper tag hangs over the edge of the shelf.
-		var tag_at := Vector3((thing.at as Vector3).x + float(thing.half) * 0.3, (thing.at as Vector3).y - 0.05, 0.283)
-		all.look(0.0, 0.9).box(Vector3(0.042, 0.062, 0.002), tag_at, "#d9c594", Vector3(0, 0, thing.yaw * 60.0))
-	for level: Vector2 in LEVELS: # Card holders.
+		if not thing.away:
+			left.append([thing.kind, thing.tint, Transform3D(Basis(Vector3.UP, thing.yaw), thing.at)])
+	var shared := number > 0 and left.size() == things.size()
+	_asked += 1
+	if not _close:
+		if not shared or not _shared.has(number):
+			var plain := _with_tags(_shape(left, true))
+			if shared:
+				_shared[number] = plain
+			_drawn.mesh = plain
+		else:
+			_drawn.mesh = _shared[number]
+		return
+	var known: ArrayMesh = _shared_close[number].get_ref() if shared and _shared_close.has(number) else null
+	if known != null:
+		_drawn.mesh = known
+		return
+	# In full they take some milliseconds, so another thread puts them together.
+	FreightThings.models()
+	_tasks.append(WorkerThreadPool.add_task(_shape_aside.bind(left, get_instance_id(), _asked, shared)))
+	set_process(true)
+
+
+static func _shape(left: Array, plain: bool) -> FreightMesh:
+	var all := FreightMesh.new()
+	for thing: Array in left:
+		all.append(FreightThings.build(thing[0], thing[1], true) if plain else FreightThings.models().build(thing[0], Color(thing[1])), thing[2])
+	return all
+
+
+static func _shape_aside(left: Array, shelf: int, asked: int, shared: bool) -> void:
+	_hand_over.bind(_shape(left, false), shelf, asked, shared).call_deferred()
+
+
+static func _hand_over(made: FreightMesh, id: int, asked: int, shared: bool) -> void:
+	var shelf := instance_from_id(id) as FreightShelf
+	if shelf == null or shelf._asked != asked:
+		return
+	var drawn := shelf._with_tags(made)
+	if shared:
+		_shared_close[shelf.number] = weakref(drawn)
+	shelf._drawn.mesh = drawn
+
+
+## Paper tags hang over the edge of the shelf, and cards are in their holders.
+func _with_tags(all: FreightMesh) -> ArrayMesh:
+	for thing: Dictionary in things:
+		if not thing.away:
+			var tag_at := Vector3((thing.at as Vector3).x + float(thing.half) * 0.3, (thing.at as Vector3).y - 0.05, 0.283)
+			all.look(0.0, 0.9).box(Vector3(0.042, 0.062, 0.002), tag_at, "#d9c594", Vector3(0, 0, thing.yaw * 60.0))
+	for level: Vector2 in LEVELS:
 		for x: float in [-0.5, 0.62]:
 			all.look(0.0, 0.9).box(Vector3(0.1, 0.05, 0.003), Vector3(x, level.x - 0.054, 0.276), "#e2d9c0")
-	_drawn.mesh = all.mesh()
-	if number > 0 and whole:
-		_shared[number] = _drawn.mesh as ArrayMesh
+	return all.mesh()
+
+
+func _process(_delta: float) -> void:
+	if not _tasks.is_empty() and WorkerThreadPool.is_task_completed(_tasks[0]):
+		WorkerThreadPool.wait_for_task_completion(_tasks.pop_front())
+	set_process(not _tasks.is_empty())
+
+
+func _exit_tree() -> void:
+	for task: int in _tasks:
+		WorkerThreadPool.wait_for_task_completion(task)
+	_tasks.clear()

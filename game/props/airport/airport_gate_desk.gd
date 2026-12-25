@@ -28,12 +28,9 @@ func _ready() -> void:
 		var picked := Captions.picked(event)
 		if picked >= 0 and picked < CALLS.size():
 			speak(picked))
-	tube([Vector3(-0.22, 1.08, -0.1), Vector3(-0.22, 1.22, -0.1), Vector3(-0.21, 1.32, -0.07), Vector3(-0.2, 1.37, 0.0)], 0.006, AirportKit.STEEL)
-	ball(0.02, Vector3(-0.2, 1.375, 0.01), "#141414 r0.9")
-	cylinder(0.05, 0.02, Vector3(-0.22, 1.085, -0.1), AirportKit.DARK)
+	part(AirportKit.mesh("desks/desk_things", "microphone"), Vector3(-0.22, 1.075, -0.1))
 	if reader:
-		rounded(Vector3(0.19, 0.11, 0.17), 0.012, Vector3(0.27, 1.13, 0.0), "#2a2c2e r0.5")
-		box(Vector3(0.15, 0.006, 0.012), Vector3(0.27, 1.186, 0.02), "#050505")
+		part(AirportKit.mesh("desks/desk_things", "reader"), Vector3(0.27, 1.075, 0.0))
 		_light = rounded(Vector3(0.05, 0.014, 0.02), 0.004, Vector3(0.27, 1.187, -0.05), "#a3302b g0.9")
 		handle("Scan a boarding pass", Vector3(0.24, 0.2, 0.22), Vector3(0.27, 1.16, 0.0), _scan)
 

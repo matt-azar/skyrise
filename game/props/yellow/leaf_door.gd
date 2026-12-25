@@ -20,9 +20,7 @@ var _tween: Tween
 
 func _ready() -> void:
 	remember()
-	for side: float in [-1.0, 1.0]: # Frame.
-		box(Vector3(0.06, height + 0.06, 0.24), Vector3(side * (width / 2.0 + 0.028), (height + 0.06) / 2.0, 0), "yellow_trim")
-	box(Vector3(width + 0.116, 0.06, 0.24), Vector3(0, height + 0.028, 0), "yellow_trim")
+	piece("doors/frame_90" if width < 0.92 else "doors/frame_95")
 	_hinge = make_leaf(Vector3(-width / 2.0, 0, 0.02 if one_way else 0.075), "yellow_oak")
 	_back = handle("Open door", Vector3(width, height, 0.05), Vector3(width / 2.0, height / 2.0, -0.045), use_door, _hinge)
 	if not one_way:
@@ -36,10 +34,15 @@ func make_leaf(at: Vector3, material: String) -> AnimatableBody3D:
 	leaf.position = at
 	add_child(leaf)
 	var size := Vector3(width - 0.008, height - 0.012, THICK)
-	Blocks.add_box(leaf, "Leaf", size, Vector3(width / 2.0, height / 2.0 + 0.004, 0), material)
+	var middle := Vector3(width / 2.0, height / 2.0 + 0.004, 0)
+	Blocks.add_shape(leaf, "Leaf", size, middle)
+	part(Blocks.rounded_mesh(size, 0.003, material), middle, leaf)
+	piece("doors/latch", Vector3(width - 0.0042, 1.0, 0), leaf)
+	for high: float in [0.25, height / 2.0, height - 0.22]: # On the side that it opens to.
+		piece("doors/hinge", Vector3(0.0, high, THICK / 2.0 + 0.0065), leaf)
 	for side: float in ([-1.0] if one_way else [-1.0, 1.0]):
-		ball(0.028, Vector3(width - 0.07, 1.0, side * 0.062), "#a08a50 r0.3 m0.8", leaf)
-		cylinder(0.03, 0.006, Vector3(width - 0.07, 1.0, side * 0.025), "#a08a50 r0.3 m0.8", leaf).rotation.x = PI / 2.0
+		var knob := piece("doors/knob", Vector3(width - 0.07, 1.0, side * THICK / 2.0), leaf)
+		knob.rotation.y = PI if side < 0.0 else 0.0
 	return leaf
 
 

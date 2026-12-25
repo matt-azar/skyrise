@@ -3,7 +3,7 @@ extends Prop
 ## on there. The generator gives the post itself. A belt can also start at a post
 ## that has another one.
 
-const HEIGHT := 0.93
+const HEIGHT := 0.944
 const TALL := 0.05
 
 @export var reach := 0.0

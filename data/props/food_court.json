@@ -66,30 +66,20 @@
       {"size": [2.8, 0.12, 2.8], "at": [0, 0, 0], "material": "tile_grid", "solid": false, "shape": "lathe", "points": [[0, 0.02], [1.4, 0.02], [1.4, 0.12], [0, 0.12]], "sides": 8},
       {"size": [0.92, 1.02, 0.92], "at": [0, 0, 0], "material": "#eaa888 r0.6", "solid": false, "shape": "lathe", "points": [[0, 0.1], [0.22, 0.1], [0.16, 0.3], [0.1, 0.6], [0.42, 0.8], [0.46, 0.86], [0.4, 0.86], [0.1, 0.78], [0.06, 1], [0, 1.02]]}
     ]},
-    "food_table_57": {"merge": true, "script": "res://game/props/food_court/table_57.gd", "seats": [{"at": [-0.82, 0.48, 0], "yaw": 90, "size": [0.45, 0.8, 0.45]}, {"at": [0.82, 0.48, 0], "yaw": -90, "size": [0.45, 0.8, 0.45]}], "boxes": [
+    "food_table_57": {"merge": true, "script": "res://game/props/food_court/table_57.gd", "seats": [{"at": [-0.82, 0.48, 0], "yaw": 90, "size": [0.45, 0.8, 0.45]}, {"at": [0.82, 0.48, 0], "yaw": -90, "size": [0.45, 0.8, 0.45]}], "models": [{"scene": "res://art/models/mall_shell_chair/mall_shell_chair.gltf", "at": [-0.82, 0, 0], "turn": [0, 90, 0], "only": ["Teal", "Legs"]}, {"scene": "res://art/models/mall_shell_chair/mall_shell_chair.gltf", "at": [0.82, 0, 0], "turn": [0, -90, 0], "only": ["Teal", "Legs"]}], "boxes": [
       {"size": [0.8, 0.035, 0.8], "at": [0, 0.72, 0], "material": "#f2e6d6 r0.3", "shape": "cylinder"},
       {"size": [0.09, 0.72, 0.09], "at": [0, 0, 0], "material": "#26282e r0.4 m0.5", "shape": "cylinder"},
       {"size": [0.5, 0.03, 0.5], "at": [0, 0, 0], "material": "#26282e r0.4 m0.5", "solid": false, "shape": "cylinder"},
       {"size": [0.82, 0.762, 0.82], "at": [0, 0, 0], "material": "#e8d8e0 r0.9", "solid": false, "shape": "lathe", "points": [[0.41, 0.42], [0.405, 0.76], [0, 0.762]], "sides": 32},
-      {"size": [0.42, 0.05, 0.42], "at": [-0.85, 0.43, 0], "material": "#1f8a86 r0.4"},
-      {"size": [0.05, 0.45, 0.42], "at": [-1.05, 0.46, 0], "material": "#1f8a86 r0.4", "radius": 0.02, "solid": false},
-      {"size": [0.03, 0.43, 0.03], "at": [-1.03, 0, -0.18], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.43, 0.03], "at": [-1.03, 0, 0.18], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.43, 0.03], "at": [-0.67, 0, -0.18], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.43, 0.03], "at": [-0.67, 0, 0.18], "material": "chrome", "solid": false, "shape": "cylinder"},
       {"size": [0.17, 0.012, 0.17], "at": [-0.29, 0.762, 0], "material": "#f4f2ec r0.3", "solid": false, "shape": "cylinder"},
       {"size": [0.015, 0.004, 0.17], "at": [-0.29, 0.762, 0.12], "material": "chrome", "solid": false},
       {"size": [0.015, 0.004, 0.17], "at": [-0.29, 0.762, -0.12], "material": "chrome", "solid": false},
-      {"size": [0.42, 0.05, 0.42], "at": [0.85, 0.43, 0], "material": "#1f8a86 r0.4"},
-      {"size": [0.05, 0.45, 0.42], "at": [1.05, 0.46, 0], "material": "#1f8a86 r0.4", "radius": 0.02, "solid": false},
-      {"size": [0.03, 0.43, 0.03], "at": [0.67, 0, -0.18], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.43, 0.03], "at": [0.67, 0, 0.18], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.43, 0.03], "at": [1.03, 0, -0.18], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.03, 0.43, 0.03], "at": [1.03, 0, 0.18], "material": "chrome", "solid": false, "shape": "cylinder"},
       {"size": [0.17, 0.012, 0.17], "at": [0.29, 0.762, 0], "material": "#f4f2ec r0.3", "solid": false, "shape": "cylinder"},
       {"size": [0.015, 0.004, 0.17], "at": [0.29, 0.762, 0.12], "material": "chrome", "solid": false},
       {"size": [0.015, 0.004, 0.17], "at": [0.29, 0.762, -0.12], "material": "chrome", "solid": false},
-      {"size": [0.1, 0.08, 0.004], "at": [0, 0.762, -0.24], "material": "#f4f2ec", "turn": [-12, 0, 0], "solid": false}
+      {"size": [0.1, 0.08, 0.004], "at": [0, 0.762, -0.24], "material": "#f4f2ec", "turn": [-12, 0, 0], "solid": false},
+      {"size": [0.42, 0.05, 0.42], "at": [-0.85, 0.43, 0], "material": "none"},
+      {"size": [0.42, 0.05, 0.42], "at": [0.85, 0.43, 0], "material": "none"}
     ]},
     "food_counter_noodles": {"merge": true, "boxes": [
       {"size": [4, 1, 0.7], "at": [0, 0, 0], "material": "tile_grid"},
@@ -146,31 +136,13 @@
       {"size": [4.46, 0.03, 0.05], "at": [0, 0.03, 0], "material": "chrome", "solid": false},
       {"size": [4.46, 0.03, 0.05], "at": [0, 0.67, 0], "material": "chrome", "solid": false}
     ]},
-    "food_shelf_wall": {"merge": true, "boxes": [
+    "food_shelf_wall": {"merge": true, "models": [{"scene": "res://art/models/mall_shelf_goods/mall_shelf_goods.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [2.4, 0.03, 0.3], "at": [0, 0, 0], "material": "steel", "solid": false},
       {"size": [2.4, 0.03, 0.3], "at": [0, 0.4, 0], "material": "steel", "solid": false},
       {"size": [0.02, 0.45, 0.28], "at": [-1.1, -0.02, 0], "material": "steel", "solid": false},
-      {"size": [0.02, 0.45, 0.28], "at": [1.1, -0.02, 0], "material": "steel", "solid": false},
-      {"size": [0.13, 0.2, 0.13], "at": [-1, 0.03, 0], "material": "#c83c30 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [-0.82, 0.03, 0], "material": "#e8d8b0 r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [-0.64, 0.03, 0], "material": "#3c98b8 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [-0.46, 0.03, 0], "material": "#58884a r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [-0.28, 0.03, 0], "material": "#c83c30 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [-0.1, 0.03, 0], "material": "#e8d8b0 r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [0.08, 0.03, 0], "material": "#3c98b8 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [0.26, 0.03, 0], "material": "#58884a r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [0.44, 0.03, 0], "material": "#c83c30 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [0.62, 0.03, 0], "material": "#e8d8b0 r0.6", "solid": false, "shape": "cylinder"},
-      {"size": [0.13, 0.2, 0.13], "at": [0.8, 0.03, 0], "material": "#3c98b8 r0.5", "solid": false, "shape": "cylinder"},
-      {"size": [0.22, 0.18, 0.2], "at": [-0.9, 0.43, 0], "material": "#d8c8a8 r0.9", "solid": false},
-      {"size": [0.22, 0.18, 0.2], "at": [-0.6, 0.43, 0], "material": "#b88858 r0.9", "solid": false},
-      {"size": [0.22, 0.18, 0.2], "at": [-0.3, 0.43, 0], "material": "#e8e0d0 r0.8", "solid": false},
-      {"size": [0.22, 0.18, 0.2], "at": [0, 0.43, 0], "material": "#d8c8a8 r0.9", "solid": false},
-      {"size": [0.22, 0.18, 0.2], "at": [0.3, 0.43, 0], "material": "#b88858 r0.9", "solid": false},
-      {"size": [0.22, 0.18, 0.2], "at": [0.6, 0.43, 0], "material": "#e8e0d0 r0.8", "solid": false},
-      {"size": [0.22, 0.18, 0.2], "at": [0.9, 0.43, 0], "material": "#d8c8a8 r0.9", "solid": false}
+      {"size": [0.02, 0.45, 0.28], "at": [1.1, -0.02, 0], "material": "steel", "solid": false}
     ]},
-    "food_worktop": {"merge": true, "boxes": [
+    "food_worktop": {"merge": true, "models": [{"scene": "res://art/models/mall_worktop_goods/mall_worktop_goods.gltf", "at": [0, 0.921, 0]}, {"scene": "res://art/models/mall_under_goods/mall_under_goods.gltf", "at": [0, 0.281, 0]}], "boxes": [
       {"size": [2.4, 0.05, 0.7], "at": [0, 0.87, 0], "material": "steel"},
       {"size": [2.4, 0.03, 0.6], "at": [0, 0.25, 0], "material": "steel", "solid": false},
       {"size": [0.04, 0.87, 0.04], "at": [-1.15, 0, -0.3], "material": "steel", "solid": false, "shape": "cylinder"},
@@ -178,39 +150,11 @@
       {"size": [0.04, 0.87, 0.04], "at": [1.15, 0, -0.3], "material": "steel", "solid": false, "shape": "cylinder"},
       {"size": [0.04, 0.87, 0.04], "at": [1.15, 0, 0.3], "material": "steel", "solid": false, "shape": "cylinder"},
       {"size": [2.4, 0.1, 0.02], "at": [0, 0.92, -0.34], "material": "steel", "solid": false},
-      {"size": [2.4, 0.9, 0.7], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.5, 0.03, 0.32], "at": [-0.6, 0.92, 0], "material": "#e8e4d8 r0.7", "solid": false},
-      {"size": [0.22, 0.14, 0.22], "at": [0.35, 0.92, -0.05], "material": "steel", "solid": false, "shape": "cylinder"},
-      {"size": [0.16, 0.2, 0.16], "at": [0.75, 0.92, -0.08], "material": "steel", "solid": false, "shape": "cylinder"},
-      {"size": [0.4, 0.22, 0.4], "at": [-0.8, 0.28, 0], "material": "#d8c8a8 r0.9", "solid": false},
-      {"size": [0.4, 0.22, 0.4], "at": [-0.25, 0.28, 0], "material": "#b88858 r0.9", "solid": false},
-      {"size": [0.4, 0.22, 0.4], "at": [0.3, 0.28, 0], "material": "#8a9aa0 r0.6", "solid": false},
-      {"size": [0.4, 0.22, 0.4], "at": [0.85, 0.28, 0], "material": "#d8c8a8 r0.9", "solid": false}
+      {"size": [2.4, 0.9, 0.7], "at": [0, 0, 0], "material": "none"}
     ]},
-    "food_pots": {"merge": true, "boxes": [
+    "food_pots": {"merge": true, "models": [{"scene": "res://art/models/mall_stove_goods/mall_stove_goods.gltf", "at": [0, 0.9, 0]}], "boxes": [
       {"size": [1.6, 0.9, 0.75], "at": [0, 0, 0], "material": "steel"},
-      {"size": [1.6, 0.4, 0.03], "at": [0, 0.9, -0.36], "material": "steel", "solid": false},
-      {"size": [0.3, 0.02, 0.3], "at": [-0.5, 0.9, -0.15], "material": "#1d1f24 r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.3, 0.02, 0.3], "at": [-0.5, 0.9, 0.18], "material": "#1d1f24 r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.3, 0.02, 0.3], "at": [0, 0.9, -0.15], "material": "#1d1f24 r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.3, 0.02, 0.3], "at": [0, 0.9, 0.18], "material": "#1d1f24 r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.3, 0.02, 0.3], "at": [0.5, 0.9, -0.15], "material": "#1d1f24 r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.3, 0.02, 0.3], "at": [0.5, 0.9, 0.18], "material": "#1d1f24 r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.04, 0.04, 0.03], "at": [-0.6, 0.78, 0.38], "material": "#1d1f24 r0.4", "solid": false},
-      {"size": [0.04, 0.04, 0.03], "at": [-0.36, 0.78, 0.38], "material": "#1d1f24 r0.4", "solid": false},
-      {"size": [0.04, 0.04, 0.03], "at": [-0.12, 0.78, 0.38], "material": "#1d1f24 r0.4", "solid": false},
-      {"size": [0.04, 0.04, 0.03], "at": [0.12, 0.78, 0.38], "material": "#1d1f24 r0.4", "solid": false},
-      {"size": [0.04, 0.04, 0.03], "at": [0.36, 0.78, 0.38], "material": "#1d1f24 r0.4", "solid": false},
-      {"size": [0.04, 0.04, 0.03], "at": [0.6, 0.78, 0.38], "material": "#1d1f24 r0.4", "solid": false},
-      {"size": [0.38, 0.31, 0.38], "at": [-0.5, 0.92, 0.05], "material": "steel", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.18, 0.02], [0.18, 0.3], [0.19, 0.31], [0.17, 0.31], [0.17, 0.24], [0, 0.24]]},
-      {"size": [0.33, 0.01, 0.33], "at": [-0.5, 1.155, 0.05], "material": "#b8702a r0.1", "solid": false, "shape": "cylinder"},
-      {"size": [1, 1.4, 0.4], "at": [0, 0, 0], "material": "chrome", "radius": 0.008, "solid": false, "shape": "tube", "points": [[-0.5, 1.16, 0.1], [-0.42, 1.4, 0.2]], "sides": 8},
-      {"size": [0.31, 0.09, 0.31], "at": [0.05, 0.92, 0], "material": "#c89858 r0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.155, 0.01], [0.155, 0.09], [0.14, 0.09], [0.14, 0.02], [0, 0.02]]},
-      {"size": [0.31, 0.09, 0.31], "at": [0.05, 1.02, 0], "material": "#c89858 r0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.155, 0.01], [0.155, 0.09], [0.14, 0.09], [0.14, 0.02], [0, 0.02]]},
-      {"size": [0.31, 0.09, 0.31], "at": [0.05, 1.12, 0], "material": "#c89858 r0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.155, 0.01], [0.155, 0.09], [0.14, 0.09], [0.14, 0.02], [0, 0.02]]},
-      {"size": [0.31, 0.08, 0.31], "at": [0.05, 1.22, 0], "material": "#b88848 r0.8", "solid": false, "shape": "lathe", "points": [[0, 0], [0.155, 0], [0.15, 0.03], [0.03, 0.06], [0.03, 0.08], [0, 0.08]]},
-      {"size": [0.36, 0.12, 0.36], "at": [0.55, 0.92, 0.1], "material": "#1d1f24 r0.4", "solid": false, "shape": "lathe", "points": [[0, 0], [0.08, 0], [0.17, 0.08], [0.18, 0.12], [0.165, 0.12], [0.08, 0.02], [0, 0.02]]},
-      {"size": [1.2, 1.05, 1], "at": [0, 0, 0], "material": "wood", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.55, 1.02, 0.26], [0.6, 1.05, 0.5]], "sides": 8}
+      {"size": [1.6, 0.4, 0.03], "at": [0, 0.9, -0.36], "material": "steel", "solid": false}
     ]},
     "food_hood": {"merge": true, "boxes": [
       {"size": [2, 0.45, 0.9], "at": [0, 0, 0], "material": "steel", "solid": false, "shape": "prism", "points": [[-1, 0], [1, 0], [0.7, 0.45], [-0.7, 0.45]]},
@@ -478,7 +422,7 @@
       {"size": [0.36, 0.02, 0.4], "at": [0, 1.45, 0], "material": "#eaa888 r0.6", "solid": false},
       {"size": [0.2, 0.5, 0.1], "at": [0, 0.75, -0.05], "material": "#3c98b8 r0.9", "radius": 0.04, "solid": false}
     ]},
-    "food_rack": {"merge": true, "boxes": [
+    "food_rack": {"merge": true, "models": [{"scene": "res://art/models/mall_rack_goods/mall_rack_goods.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [1.5, 0.03, 0.5], "at": [0, 0.15, 0], "material": "steel", "solid": false},
       {"size": [1.5, 0.03, 0.5], "at": [0, 0.65, 0], "material": "steel", "solid": false},
       {"size": [1.5, 0.03, 0.5], "at": [0, 1.15, 0], "material": "steel", "solid": false},
@@ -487,17 +431,7 @@
       {"size": [0.035, 1.9, 0.035], "at": [-0.73, 0, 0.23], "material": "steel", "solid": false, "shape": "cylinder"},
       {"size": [0.035, 1.9, 0.035], "at": [0.73, 0, -0.23], "material": "steel", "solid": false, "shape": "cylinder"},
       {"size": [0.035, 1.9, 0.035], "at": [0.73, 0, 0.23], "material": "steel", "solid": false, "shape": "cylinder"},
-      {"size": [1.5, 1.9, 0.5], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.34, 0.28, 0.36], "at": [-0.55, 0.18, 0], "material": "#d8c8a8 r0.9", "solid": false},
-      {"size": [0.34, 0.4, 0.36], "at": [-0.18, 0.18, 0], "material": "#7aa0b0 r0.7", "solid": false},
-      {"size": [0.34, 0.36, 0.36], "at": [0.19, 0.18, 0], "material": "#e8e8e4 r0.7", "solid": false},
-      {"size": [0.34, 0.32, 0.36], "at": [0.56, 0.18, 0], "material": "#b88858 r0.9", "solid": false},
-      {"size": [0.34, 0.28, 0.36], "at": [-0.55, 0.68, 0], "material": "#d8c8a8 r0.9", "solid": false},
-      {"size": [0.34, 0.36, 0.36], "at": [0.19, 0.68, 0], "material": "#e8e8e4 r0.7", "solid": false},
-      {"size": [0.34, 0.32, 0.36], "at": [0.56, 0.68, 0], "material": "#b88858 r0.9", "solid": false},
-      {"size": [0.34, 0.28, 0.36], "at": [-0.55, 1.18, 0], "material": "#d8c8a8 r0.9", "solid": false},
-      {"size": [0.34, 0.4, 0.36], "at": [-0.18, 1.18, 0], "material": "#7aa0b0 r0.7", "solid": false},
-      {"size": [0.34, 0.36, 0.36], "at": [0.19, 1.18, 0], "material": "#e8e8e4 r0.7", "solid": false}
+      {"size": [1.5, 1.9, 0.5], "at": [0, 0, 0], "material": "none"}
     ]},
     "food_corkboard": {"merge": true, "boxes": [
       {"size": [1.6, 1, 0.03], "at": [0, 0, 0], "material": "#b8885a r0.95", "solid": false},
@@ -508,24 +442,10 @@
     ]},
     "food_office_desk": {"models": [{"scene": "res://art/models/metal_office_desk/metal_office_desk.gltf", "at": [0, 0, 0]}], "boxes": [
     ]},
-    "food_crates": {"merge": true, "boxes": [
-      {"size": [0.48, 0.3, 0.36], "at": [0, 0, 0], "material": "#c83c30 r0.5", "radius": 0.02, "turn": [0, 6, 0], "solid": false},
-      {"size": [0.42, 0.01, 0.3], "at": [0, 0.296, 0], "material": "#1d1f24 r0.8", "turn": [0, 6, 0], "solid": false},
-      {"size": [0.48, 0.3, 0.36], "at": [0, 0.32, 0], "material": "#3c98b8 r0.5", "radius": 0.02, "turn": [0, -4, 0], "solid": false},
-      {"size": [0.42, 0.01, 0.3], "at": [0, 0.616, 0], "material": "#1d1f24 r0.8", "turn": [0, -4, 0], "solid": false},
-      {"size": [0.48, 0.3, 0.36], "at": [0, 0.64, 0], "material": "#1f8a86 r0.5", "radius": 0.02, "turn": [0, 9, 0], "solid": false},
-      {"size": [0.42, 0.01, 0.3], "at": [0, 0.936, 0], "material": "#1d1f24 r0.8", "turn": [0, 9, 0], "solid": false},
-      {"size": [0.48, 0.3, 0.36], "at": [0.55, 0, 0], "material": "#c83c30 r0.5", "radius": 0.02, "turn": [0, -10, 0], "solid": false},
-      {"size": [0.42, 0.01, 0.3], "at": [0.55, 0.296, 0], "material": "#1d1f24 r0.8", "turn": [0, -10, 0], "solid": false},
-      {"size": [0.48, 0.3, 0.36], "at": [0.55, 0.32, 0], "material": "#3c98b8 r0.5", "radius": 0.02, "turn": [0, 3, 0], "solid": false},
-      {"size": [0.42, 0.01, 0.3], "at": [0.55, 0.616, 0], "material": "#1d1f24 r0.8", "turn": [0, 3, 0], "solid": false},
+    "food_crates": {"merge": true, "models": [{"scene": "res://art/models/mall_crates/mall_crates.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [1.05, 0.9, 0.4], "at": [0.25, 0, 0], "material": "none"}
     ]},
-    "food_mop": {"merge": true, "boxes": [
-      {"size": [0.36, 0.3, 0.36], "at": [0, 0, 0], "material": "#e8c030 r0.5", "solid": false, "shape": "lathe", "points": [[0, 0], [0.15, 0], [0.18, 0.3], [0.17, 0.3], [0.14, 0.05], [0, 0.05]]},
-      {"size": [0.32, 0.01, 0.32], "at": [0, 0.2, 0], "material": "#5a6460 r0.1", "solid": false, "shape": "cylinder"},
-      {"size": [0.7, 1.45, 0.24], "at": [0, 0, 0], "material": "wood", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.05, 0.1, 0], [-0.35, 1.45, -0.12]], "sides": 8},
-      {"size": [0.2, 0.14, 0.1], "at": [0.1, 0.3, 0], "material": "#e8c030 r0.5", "solid": false},
+    "food_mop": {"merge": true, "models": [{"scene": "res://art/models/mall_mop/mall_mop.gltf", "at": [0, 0, 0]}], "boxes": [
       {"size": [0.36, 0.35, 0.36], "at": [0, 0, 0], "material": "none"}
     ]},
     "food_words": {"script": "res://game/props/glow_words.gd", "boxes": [
@@ -535,13 +455,8 @@
     ]},
     "food_present": {"script": "res://game/props/food_court/present.gd", "boxes": [
     ]},
-    "food_party_chair": {"merge": true, "seats": [{"at": [0, 0.47, 0], "size": [0.45, 0.85, 0.45]}], "boxes": [
-      {"size": [0.4, 0.04, 0.4], "at": [0, 0.42, 0], "material": "#d86c9c r0.4"},
-      {"size": [0.4, 0.36, 0.03], "at": [0, 0.5, -0.19], "material": "#d86c9c r0.4", "radius": 0.012, "turn": [-6, 0, 0], "solid": false},
-      {"size": [0.025, 0.42, 0.025], "at": [-0.17, 0, -0.17], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.025, 0.42, 0.025], "at": [-0.17, 0, 0.17], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.025, 0.42, 0.025], "at": [0.17, 0, -0.17], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.025, 0.42, 0.025], "at": [0.17, 0, 0.17], "material": "chrome", "solid": false, "shape": "cylinder"}
+    "food_party_chair": {"merge": true, "seats": [{"at": [0, 0.47, 0], "size": [0.45, 0.85, 0.45]}], "models": [{"scene": "res://art/models/mall_shell_chair/mall_shell_chair.gltf", "at": [0, 0, 0], "only": ["Pink", "Legs"]}], "boxes": [
+      {"size": [0.4, 0.46, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
     "food_party_table": {"merge": true, "script": "res://game/props/food_court/table_57.gd", "boxes": [
       {"size": [1.15, 0.04, 4.4], "at": [0, 0.71, 0], "material": "#d86c9c r0.8"},

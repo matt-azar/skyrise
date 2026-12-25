@@ -239,25 +239,7 @@
     ]},
     "tv_answering": {"script": "res://game/props/tv_studio/dressing/answering_machine.gd", "boxes": [
     ]},
-    "tv_phone": {"merge": true, "boxes": [
-      {"size": [0.17, 0.05, 0.2], "at": [0, 0, 0], "material": "#d06a28 r0.25", "radius": 0.02, "solid": false},
-      {"size": [0.15, 0.04, 0.09], "at": [0, 0.045, -0.04], "material": "#d06a28 r0.25", "radius": 0.018, "solid": false},
-      {"size": [0.05, 0.035, 0.2], "at": [0, 0.09, -0.045], "material": "#d06a28 r0.25", "radius": 0.016, "turn": [0, 90, 0], "solid": false},
-      {"size": [0.06, 0.05, 0.06], "at": [-0.09, 0.075, -0.045], "material": "#d06a28 r0.25", "solid": false, "shape": "sphere"},
-      {"size": [0.06, 0.05, 0.06], "at": [0.09, 0.075, -0.045], "material": "#d06a28 r0.25", "solid": false, "shape": "sphere"},
-      {"size": [0.12, 0.012, 0.12], "at": [0, 0.045, 0.05], "material": "#e2d8c2 r0.3", "solid": false, "shape": "lathe", "points": [[0.06, 0], [0.055, 0.012], [0, 0.012]]},
-      {"size": [0.05, 0.003, 0.05], "at": [0, 0.057, 0.05], "material": "#b08a45 r0.3 m1", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [0.04, 0.0575, 0.05], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [0.0347, 0.0575, 0.0699], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [0.0202, 0.0575, 0.0845], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [0.0004, 0.0575, 0.09], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [-0.0195, 0.0575, 0.0849], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [-0.0343, 0.0575, 0.0706], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [-0.04, 0.0575, 0.0509], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [-0.0351, 0.0575, 0.0309], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [-0.021, 0.0575, 0.0159], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"},
-      {"size": [0.012, 0.002, 0.012], "at": [-0.0013, 0.0575, 0.01], "material": "#121316 r0.8", "solid": false, "shape": "cylinder"}
-    ]},
+    "tv_phone": {"script": "res://game/props/telephone.gd", "boxes": []},
     "tv_vanity": {"merge": true, "script": "res://game/props/tv_studio/dressing/vanity.gd", "boxes": [
       {"size": [1.7, 0.04, 0.52], "at": [0, 0.72, 0], "material": "#e2d8c2 r0.3", "radius": 0.02},
       {"size": [1.7, 0.03, 0.53], "at": [0, 0.695, 0], "material": "#b08a45 r0.3 m1", "radius": 0.012, "solid": false},

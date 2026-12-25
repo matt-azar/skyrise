@@ -14,22 +14,17 @@ var _lamps: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	remember()
-	var red := "#8e2630 r0.25"
+	var red := "#8e2630"
+	TelephoneParts.body(self, "plain", red)
 	var art := BowlingAssembly.new()
-	art.prism(PackedVector2Array([Vector2(-0.1, 0), Vector2(0.1, 0), Vector2(0.095, 0.03), Vector2(-0.045, 0.1), Vector2(-0.095, 0.1)]), 0.19, Vector3.ZERO, red, Vector3(0, -90, 0))
-	art.rounded(Vector3(0.07, 0.03, 0.05), 0.01, Vector3(0, 0.11, -0.07), red)
 	for i: int in 3:
 		art.rounded(Vector3(0.036, 0.004, 0.02), 0.001, Vector3(-0.05 + i * 0.05, 0.052, 0.062), "#ecdcb6 r0.5", Vector3(27, 0, 0))
 		art.text(["PIT", "CAGE", "G.M."][i], 0.013, Vector3(-0.05 + i * 0.05, 0.0545, 0.0632), "#2a211a r0.6", "sign", Vector3(-63, 0, 0))
 	part(art.build(), Vector3.ZERO)
 	for i: int in 3:
-		_lamps.append(rounded(Vector3(0.03, 0.012, 0.016), 0.004, Vector3(-0.05 + i * 0.05, 0.072, 0.028), "#6b5a34 r0.3"))
-	_receiver = pivot(Vector3(0, 0.135, -0.07))
-	var ear := BowlingAssembly.new()
-	ear.tube([Vector3(-0.09, 0.005, 0), Vector3(-0.05, 0.018, 0), Vector3(0.05, 0.018, 0), Vector3(0.09, 0.005, 0)], 0.013, red, 10)
-	for side: float in [-1.0, 1.0]:
-		ear.lathe([Vector2(0.024, -0.02), Vector2(0.026, 0.0), Vector2(0.012, 0.016), Vector2(0, 0.017)], Vector3(side * 0.09, 0, 0), red, Vector3.ZERO, 14)
-	part(ear.build(), Vector3.ZERO, _receiver)
+		_lamps.append(rounded(Vector3(0.03, 0.012, 0.016), 0.004, Vector3(-0.05 + i * 0.05, 0.067, 0.028), "#6b5a34 r0.3"))
+	_receiver = pivot(TelephoneParts.REST.origin)
+	TelephoneParts.handset(_receiver, red)
 	_voice = Voice.add_to(self, Vector3(0, 0.3, 0.1), -3.0)
 	_station = station("Pick up the telephone", "[1]  The pit      [2]  The cage      [3]  Mr. Marlowe      [Esc]  Hang up", Vector3(0.24, 0.2, 0.24), Vector3(0, 0.09, 0), Vector3(0, 0.46, 0.4), Vector3(0, 0.07, 0))
 	_station.field_of_view = 50.0

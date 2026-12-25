@@ -7,7 +7,7 @@ const DESK := Vector2(0.6, 0.45)
 const TOP := 0.7
 const CUSHION := 0.43
 const BACK := 0.46 # From a desk's middle to its chair's.
-const SHELLS: Array[String] = ["#c4703a r0.45", "#3f7f78 r0.45", "#c79a3a r0.45"]
+const SHELLS: Array[String] = ["ChairOrange", "ChairTeal", "ChairYellow"]
 
 @export var columns := 5
 @export var rows := 5
@@ -29,9 +29,6 @@ var _handles: Array[Interactable] = []
 var _seats: Array[Seat] = []
 var _solids: Array[CollisionShape3D] = []
 
-static var _desk: ArrayMesh
-static var _shells: Dictionary[int, ArrayMesh] = {}
-
 
 func _ready() -> void:
 	remember()
@@ -39,10 +36,6 @@ func _ready() -> void:
 		var across := columns if row < rows else extra
 		for column: int in across:
 			_places.append(Vector3((column - (across - 1) / 2.0) * float(gap[0]), 0, row * float(gap[1])))
-	if _desk == null:
-		_desk = _make_desk()
-	if not _shells.has(shell):
-		_shells[shell] = make_chair(SHELLS[shell])
 	var desks: Array[Transform3D] = []
 	var chairs: Array[Transform3D] = []
 	for i: int in _places.size():
@@ -53,8 +46,8 @@ func _ready() -> void:
 		_handles.append(handle("Take the chair down", Vector3(DESK.x, 0.5, DESK.y + 0.1), _places[i] + Vector3(0, TOP + 0.25, 0.03), func(_player: Player) -> void: put(i, not is_down[i])))
 		_seats.append(null)
 		_solids.append(null)
-	SchoolKit.crowd(self, _desk, desks)
-	_chairs = SchoolKit.crowd(self, _shells[shell], chairs).multimesh
+	SchoolKit.crowd(self, SchoolKit.shape("desks/desks", "Desk"), desks)
+	_chairs = SchoolKit.crowd(self, SchoolKit.shape("desks/desks", SHELLS[shell]), chairs).multimesh
 	for which: Variant in down:
 		put(int(which), true, true)
 
@@ -107,33 +100,8 @@ func put(which: int, on_floor: bool, instant := false) -> void:
 
 ## 0 is upside down on the desk, 1 is on the floor behind it.
 func _chair_at(which: int, part: float) -> Transform3D:
-	var up := Vector3(0, TOP + CUSHION + 0.012, 0.045)
+	var up := Vector3(0, TOP + CUSHION + 0.012, 0.08)
 	var floor_at := Vector3(0, 0, BACK)
 	var at := up.lerp(floor_at, part) + Vector3(0, 0, sin(part * PI) * 0.3)
 	var jitter := sin(which * 12.9) * 0.05
 	return Transform3D(Basis(Vector3.UP, PI + jitter) * Basis(Vector3.BACK, PI * (1.0 - part)), _places[which] + at)
-
-
-static func _make_desk() -> ArrayMesh:
-	var pieces: Array[Array] = [
-		[Blocks.rounded_mesh(Vector3(DESK.x, 0.022, DESK.y), 0.008, "maple"), SchoolKit.at(0, TOP - 0.011, 0)],
-		[Blocks.box_mesh(Vector3(DESK.x - 0.08, 0.004, DESK.y - 0.08), SchoolKit.STEEL), SchoolKit.at(0, TOP - 0.13, 0)],
-		[Blocks.box_mesh(Vector3(DESK.x - 0.08, 0.11, 0.004), SchoolKit.STEEL), SchoolKit.at(0, TOP - 0.077, -DESK.y / 2.0 + 0.04)],
-	]
-	for side: float in [-1.0, 1.0]:
-		pieces.append([Blocks.box_mesh(Vector3(0.004, 0.11, DESK.y - 0.08), SchoolKit.STEEL), SchoolKit.at(side * (DESK.x / 2.0 - 0.04), TOP - 0.077, 0)])
-		for deep: float in [-1.0, 1.0]:
-			pieces.append([SchoolKit.bar([Vector3(side * 0.25, TOP - 0.02, deep * 0.17), Vector3(side * 0.275, 0.012, deep * 0.205)], 0.012, SchoolKit.CHROME, 6), Transform3D.IDENTITY])
-	return SchoolKit.join(pieces)
-
-
-## A molded chair on steel legs, facing +Z.
-static func make_chair(color: String) -> ArrayMesh:
-	var pieces: Array[Array] = [
-		[Blocks.rounded_mesh(Vector3(0.4, 0.022, 0.37), 0.01, color), SchoolKit.at(0, CUSHION - 0.011, 0.01)],
-		[Blocks.rounded_mesh(Vector3(0.39, 0.09, 0.02), 0.009, color), SchoolKit.at(0, CUSHION + 0.035, -0.185, Vector3(-0.6, 0, 0))],
-		[Blocks.rounded_mesh(Vector3(0.39, 0.27, 0.018), 0.008, color), SchoolKit.at(0, CUSHION + 0.215, -0.225, Vector3(-0.13, 0, 0))],
-	]
-	for side: float in [-1.0, 1.0]:
-		pieces.append([SchoolKit.bar([Vector3(side * 0.2, 0.012, 0.2), Vector3(side * 0.165, CUSHION - 0.03, 0.13), Vector3(side * 0.165, CUSHION - 0.03, -0.13), Vector3(side * 0.2, 0.012, -0.2)], 0.0105, SchoolKit.CHROME, 6), Transform3D.IDENTITY])
-	return SchoolKit.join(pieces)

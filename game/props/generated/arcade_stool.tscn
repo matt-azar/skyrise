@@ -1,67 +1,25 @@
 [gd_scene format=3]
-; built from 98aac4a27e0d678022ba8baf6a974704 as 32c128e634c4ebc772f78c1b3d3519bd
+; built from c67d622af360d5be1f4c2dfbeeff25a6 as b09843a18c7e20e3b85832fc04bfe8f5
 
-[ext_resource type="Material" path="res://art/materials/metal.tres" id="ext_1"]
-[ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
-[ext_resource type="Material" path="res://art/materials/paper_red.tres" id="ext_3"]
-[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_4"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
+[ext_resource type="PackedScene" path="res://game/props/arcade/stool.tscn" id="ext_2"]
 
-[sub_resource type="CylinderMesh" id="box_1"]
-lightmap_size_hint = Vector2i(13, 8)
-material = ExtResource("ext_3")
-add_uv2 = true
-top_radius = 0.18
-bottom_radius = 0.18
-height = 0.06
-radial_segments = 32
-rings = 0
-
-[sub_resource type="BoxShape3D" id="box_4"]
-size = Vector3(0.36, 0.06, 0.36)
-
-[sub_resource type="CylinderMesh" id="box_2"]
-lightmap_size_hint = Vector2i(5, 10)
-material = ExtResource("ext_1")
-add_uv2 = true
-top_radius = 0.03
-bottom_radius = 0.03
-height = 0.62
-radial_segments = 32
-rings = 0
-
-[sub_resource type="CylinderMesh" id="box_3"]
-lightmap_size_hint = Vector2i(13, 7)
-material = ExtResource("ext_2")
-add_uv2 = true
-top_radius = 0.18
-bottom_radius = 0.18
-height = 0.025
-radial_segments = 32
-rings = 0
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.4, 0.7, 0.4)
 
 [node name="ArcadeStool" type="StaticBody3D" unique_id=320414661]
 
-[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66999996, 0)
-mesh = SubResource("box_1")
-
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66999996, 0)
-shape = SubResource("box_4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("box_1")
 
-[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0)
-mesh = SubResource("box_2")
-
-[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0)
-mesh = SubResource("box_3")
+[node name="Stool1" parent="." unique_id=1535556836 instance=ExtResource("ext_2")]
 
 [node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.7, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_4")
+script = ExtResource("ext_1")
 size = Vector3(0.4, 0.74, 0.4)
 prompt = "Sit down"

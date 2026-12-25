@@ -154,9 +154,10 @@ func test_globe_and_words() -> void:
 
 func test_everything_can_be_used() -> void:
 	var player := _someone()
+	var kinds: Dictionary = Building.read_json("res://data/props/office80_brandt.json").props
 	for file: String in DirAccess.get_files_at("res://game/props/generated"):
 		var kind := file.trim_prefix("office80_").get_basename()
-		if not (Building.read_json("res://data/props/office80_brandt.json").props as Dictionary).has("office80_" + kind):
+		if not kinds.has("office80_" + kind):
 			continue
 		var prop := _prop(kind)
 		for node: Node in prop.find_children("*", "Area3D", true, false):

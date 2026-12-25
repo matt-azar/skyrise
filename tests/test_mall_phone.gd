@@ -93,8 +93,7 @@ func test_mall_phone_plates_are_remembered() -> void:
 
 
 func _arrive() -> Kiosk:
-	await start_game()
-	await ride_to(15)
+	await start_on(15)
 	return _kiosk()
 
 

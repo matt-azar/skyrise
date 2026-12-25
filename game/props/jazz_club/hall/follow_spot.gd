@@ -241,11 +241,12 @@ func _build() -> void:
 	const COPPER := "#c77a55 r0.3 m0.9"
 	const DARK := "#2b2a2b r0.55 m0.6"
 	# The stand on the platform.
-	tube([TRUNNION + Vector3(0, -1.3, 0), TRUNNION + Vector3(0, -0.28, 0)] as Array[Vector3], 0.026, DARK)
+	var stand := pivot(Vector3.ZERO) # Of its own, as the perch has baked light and must stay whole.
+	tube([TRUNNION + Vector3(0, -1.3, 0), TRUNNION + Vector3(0, -0.28, 0)] as Array[Vector3], 0.026, DARK, stand)
 	for i: int in 3:
 		var way := Vector3(sin(i * TAU / 3.0 + 0.4), 0, cos(i * TAU / 3.0 + 0.4))
-		tube([TRUNNION + Vector3(0, -0.95, 0), TRUNNION + Vector3(0, -1.29, 0) + way * 0.27] as Array[Vector3], 0.014, DARK)
-	BarMesh.merge(self)
+		tube([TRUNNION + Vector3(0, -0.95, 0), TRUNNION + Vector3(0, -1.29, 0) + way * 0.27] as Array[Vector3], 0.014, DARK, stand)
+	BarMesh.merge(stand)
 	_turn = pivot(TRUNNION)
 	tube([Vector3(-0.21, 0, 0), Vector3(-0.21, -0.24, 0), Vector3(0, -0.29, 0), Vector3(0.21, -0.24, 0), Vector3(0.21, 0, 0)] as Array[Vector3], 0.015, DARK, _turn)
 	BarMesh.merge(_turn)

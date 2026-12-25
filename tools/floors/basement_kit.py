@@ -13,6 +13,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
 from floor_kit import lathe as _lathe
 
+def thing(name,x=0,y=0,z=0,yaw=0,scale=None,turn=None):
+    """A model from tools/assets/basement_things.py."""
+    return model("basement_"+name,x,y,z,yaw,scale,turn=turn)
+
 def lathe(pts,*args,**named):
     """floor_kit's lathe. Its outside is drawn only if the outline runs upward there, so this turns the others round."""
     up=sum((a[0]+c[0])*(c[1]-a[1]) for a,c in zip(pts,pts[1:]))

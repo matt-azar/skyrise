@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from eb9d767f039d4706dab242722d5fd35c as 73c7e1b2b8c7659dce1ba0769c7c7a12
+; built from ca67a1c1e81ecdecef0b612bfcc236e8 as 6c77bd37b5e0730f700e37e86b923503
 
 [sub_resource type="StandardMaterial3D" id="paint_e01795226a"]
 resource_name = "#2f5446 r0.5"
@@ -37,7 +37,7 @@ size = Vector3(2.6152, 0.099999994, 0.015999999)
 [node name="SecGateDado" type="StaticBody3D" unique_id=2107554280]
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0.004)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -0.0005)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]

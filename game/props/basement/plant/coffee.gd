@@ -1,10 +1,12 @@
 extends Prop
 ## An enamel pot on a hot plate, and mugs. It goes cold with the power.
 
+const MUG := preload("res://art/models/basement_mug_white/basement_mug_white.gltf")
+
 var _basement: Basement
 var _glow: MeshInstance3D
 var _steam: CPUParticles3D
-var _shown: MeshInstance3D
+var _shown: Node3D
 
 
 func _ready() -> void:
@@ -14,12 +16,10 @@ func _ready() -> void:
 	made.lathe([Vector2(0, 0), Vector2(0.095, 0), Vector2(0.1, 0.03), Vector2(0.07, 0.17), Vector2(0.075, 0.18), Vector2(0.02, 0.22), Vector2(0.02, 0.24), Vector2(0, 0.245)], Vector3(0, 0.07, 0), "#24465c r0.2")
 	made.tube([Vector3(0.085, 0.12, 0), Vector3(0.14, 0.19, 0), Vector3(0.16, 0.25, 0)], 0.014, "#24465c r0.2")
 	made.tube([Vector3(-0.075, 0.23, 0), Vector3(-0.15, 0.21, 0), Vector3(-0.14, 0.12, 0), Vector3(-0.09, 0.1, 0)], 0.009, PlantKit.BLACK)
-	for i: int in 2:
-		_mug_shape(made, Vector3(0.32 + i * 0.12, 0, -0.06 + i * 0.09))
 	part(made.build(), Vector3.ZERO)
-	var one := BowlingAssembly.new()
-	_mug_shape(one, Vector3(0.28, 0, 0.1))
-	_shown = part(one.build(), Vector3.ZERO)
+	for i: int in 2:
+		_mug(Vector3(0.32 + i * 0.12, 0, -0.06 + i * 0.09), 0.6 - i * 1.5)
+	_shown = _mug(Vector3(0.28, 0, 0.1), 0.2)
 	_glow = cylinder(0.105, 0.012, Vector3(0, 0.064, 0), "#ff5a24 r0.5 g1.6")
 	_steam = PlantKit.steam(self, Vector3(0.16, 0.36, 0), Vector3.UP, 7, 0.35)
 	_steam.scale_amount_min = 0.12
@@ -30,9 +30,12 @@ func _ready() -> void:
 	handle("Pour some coffee", Vector3(0.66, 0.4, 0.36), Vector3(0.14, 0.18, 0), _on_used)
 
 
-static func _mug_shape(made: BowlingAssembly, at: Vector3) -> void:
-	made.lathe([Vector2(0, 0), Vector2(0.038, 0), Vector2(0.04, 0.085), Vector2(0.036, 0.085), Vector2(0.034, 0.07), Vector2(0, 0.07)], at, "#e6e2d4 r0.25")
-	made.tube([at + Vector3(0.038, 0.07, 0), at + Vector3(0.068, 0.055, 0), at + Vector3(0.038, 0.02, 0)], 0.005, "#e6e2d4 r0.25", 6)
+func _mug(at: Vector3, turn: float) -> Node3D:
+	var mug := MUG.instantiate() as Node3D
+	mug.position = at
+	mug.rotation.y = turn
+	add_child(mug)
+	return mug
 
 
 func _show(on: bool) -> void:
@@ -45,12 +48,7 @@ func _on_used(player: Player) -> void:
 		var old := Hands.carried(self)
 		old.data["sips"] = 0
 	var item := Held.new(&"plant_mug", "Mug of coffee" if _basement.power() else "Mug of cold coffee", Vector3(0.09, 0.09, 0.09))
-	var made := BowlingAssembly.new()
-	_mug_shape(made, Vector3.ZERO)
-	made.cylinder(0.035, 0.002, Vector3(0, 0.072, 0), "#1d0f08 r0.15")
-	var node := MeshInstance3D.new()
-	node.mesh = made.build()
-	item.add_child(node)
+	item.add_child(MUG.instantiate())
 	item.verb = "Drink"
 	item.data = {"sips": 4, "hot": _basement.power()}
 	item.on_use = func(by: Player) -> void:

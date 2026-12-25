@@ -5,8 +5,7 @@ const HERE := "Generated/Props/"
 
 
 func _enter(at: Vector3, room: String) -> void:
-	await start_game()
-	await game.floors.load_floor(25)
+	await start_on(25)
 	Hotel.of(game.floors).unlock(room)
 	game.player.place(Vector3(at.x, Building.elevation(25) + 0.03, at.z))
 	await physics_frames(30)

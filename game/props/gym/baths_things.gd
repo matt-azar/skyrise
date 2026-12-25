@@ -4,6 +4,7 @@ class_name GymBathsThings
 ## taken away (`title`, `verb`, `does`). `at` is x, y, z from the middle of the
 ## locker's floor, and `color` its main color.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const SHELF := 0.625
 
 
@@ -116,8 +117,11 @@ static func _draw(look: String, to: Node3D, color: String) -> Vector3:
 				made.ball(Vector3(0.05, 0.01, 0.08), at + Vector3(0, 0.08, -0.075), "#c8a878 r0.8")
 		"towel":
 			size = Vector3(0.27, 0.12, 0.2)
-			for i: int in 3:
-				made.rounded(Vector3(0.26 - i * 0.006, 0.036, 0.19), 0.017, Vector3(0, 0.019 + i * 0.036, 0), cloth if i != 1 else "#f1ece0 r0.95")
+			var folded := MeshInstance3D.new()
+			folded.mesh = Pieces.of("gym_towels", "Plain")
+			folded.material_override = Pieces.paint(Color(color), 0.95)
+			folded.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+			to.add_child(folded)
 		"robe":
 			size = Vector3(0.28, 0.78, 0.12)
 			made.tube([Vector3(-0.13, -0.075, 0), Vector3(0, -0.015, 0), Vector3(0.13, -0.075, 0)], 0.008, "maple", 6)

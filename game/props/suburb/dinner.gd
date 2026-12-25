@@ -36,33 +36,21 @@ func _ready() -> void:
 	for i: int in laid_for:
 		var side := 1.0 if i < 2 else -1.0
 		var at := Vector3(side * 0.24, TOP, -0.42 + 0.84 * (i % 2))
-		lathe([Vector2(0, 0.004), Vector2(0.07, 0.004), Vector2(0.12, 0.018), Vector2(0.118, 0.022), Vector2(0.07, 0.009), Vector2(0, 0.009)], at, "#f4f1e6 r0.2")
-		box(Vector3(0.09, 0.006, 0.13), at + Vector3(0, 0.003, -0.2), "#b9c9a8 r0.95")
-		for k: int in 2:
-			box(Vector3(0.14, 0.003, 0.012), at + Vector3(0, 0.008, -0.18 - 0.03 * k), "#d4d6d8 r0.25 m0.9")
-		box(Vector3(0.15, 0.003, 0.014), at + Vector3(0, 0.002, 0.155), "#d4d6d8 r0.25 m0.9")
-		lathe([Vector2(0.026, 0), Vector2(0.03, 0.1), Vector2(0.028, 0.1), Vector2(0.024, 0.006), Vector2(0, 0.006)], at + Vector3(-side * 0.13, 0, 0.17), "glass")
+		var place := pivot(at)
+		place.rotation.y = 0.0 if side > 0.0 else PI
+		part(SuburbKit.mesh("things/dinner", "place"), Vector3.ZERO, place)
+		part(SuburbKit.mesh("things/dinner", "glass"), at + Vector3(-side * 0.13, 0, side * -0.1))
 		var food := pivot(at + Vector3(0, 0.01, 0))
 		for bite: int in 3:
 			var piece := pivot(Vector3.ZERO, food)
-			var turn := TAU * bite / 3.0 + 0.4
-			var where := Vector3(cos(turn) * 0.045, 0, sin(turn) * 0.045)
-			match bite:
-				0:
-					rounded(Vector3(0.075, 0.022, 0.05), 0.01, where + Vector3(0, 0.013, 0), "#9a5c34 r0.5", piece)
-				1:
-					ball(0.026, where + Vector3(0, 0.014, 0), "#efe2b8 r0.7", piece).scale = Vector3(1.3, 0.8, 1.2)
-				2:
-					for pea: int in 11:
-						ball(0.0065, where + Vector3(cos(pea * 2.4) * 0.0055 * sqrt(pea), 0.007, sin(pea * 2.4) * 0.0055 * sqrt(pea)), "#6fa046 r0.4", piece)
+			part(SuburbKit.mesh("things/dinner", "food_%d" % (bite + 1)), Vector3.ZERO, piece)
 		_food.append(food)
 		_bites.append(3)
 		var made := handle("Eat a little", Vector3(0.26, 0.12, 0.26), at + Vector3(0, 0.05, 0), func(player: Player) -> void: eat(i, player))
 		made.name = "Plate%d" % (i + 1)
 		_plates.append(made)
 	# The dish in the middle, always steaming.
-	lathe([Vector2(0.09, 0), Vector2(0.14, 0.06), Vector2(0.135, 0.065), Vector2(0.085, 0.01), Vector2(0, 0.01)], Vector3(0, TOP, 0), "#5f9a8c r0.25")
-	lathe([Vector2(0.125, 0.045), Vector2(0.09, 0.075), Vector2(0.0, 0.088)], Vector3(0, TOP, 0), "#c08a4a r0.6")
+	part(SuburbKit.mesh("things/dinner", "dish"), Vector3(0, TOP, 0))
 	for at: Vector3 in [Vector3(0, TOP + 0.09, 0), Vector3(0.24, TOP + 0.03, 0.42), Vector3(-0.24, TOP + 0.03, -0.42)]:
 		var steam := GPUParticles3D.new()
 		steam.position = at

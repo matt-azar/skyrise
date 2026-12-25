@@ -6,7 +6,7 @@ const PROPS := "res://game/props/generated/%s.tscn"
 
 func _enter(prop: String) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(44)
 	if game.floors.level != 44:
 		await game.floors.load_floor(44)
 		game.elevator.place_at(44)

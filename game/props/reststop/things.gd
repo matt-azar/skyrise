@@ -13,13 +13,15 @@ const KINDS: Dictionary[String, Dictionary] = {
 	"dog": {"title": "Hot dog", "verb": "Eat", "sound": "bite", "paint": "#9c4428", "band": "#e0b878", "lines": ["The hot dog is hot.", "It needs mustard.", "You finish the hot dog."]},
 }
 
+const MODELS: Dictionary[String, Array] = {
+	"dusk": ["can_dusk", "Can"], "aqua": ["can_aqua", "Can"], "marker": ["can_marker", "Can"], "plain": ["can_plain", "Can"],
+	"chips": ["chips", "Bag"], "nuts": ["nuts", "Bag"], "pie": ["pie", "Box"], "gum": ["gum", "Pack"], "dog": ["dog", "Dog"]}
+
 
 static func make(kind: String) -> Held:
 	var about: Dictionary = KINDS[kind]
 	var item := Held.new(StringName("reststop_thing:" + kind), about.title, Vector3(0.09, 0.13, 0.09))
-	for piece: Array in parts(kind):
-		var node := Blocks.add_mesh(item, "Part", piece[0], (piece[1] as Transform3D).origin)
-		node.transform = piece[1]
+	Blocks.add_mesh(item, "Part", whole(kind), Vector3.ZERO)
 	item.verb = about.verb
 	item.data["left"] = 3
 	item.pose = Transform3D(Basis.from_euler(Vector3(0.1, 0.35, 0)), Vector3(0.19, -0.26, -0.42))
@@ -38,39 +40,9 @@ static func _use(player: Player, item: Held, about: Dictionary) -> void:
 		Hands.of(player).discard()
 
 
-## [mesh, place] of every piece, standing on the origin.
-static func parts(kind: String) -> Array[Array]:
-	var about: Dictionary = KINDS[kind]
-	var paint: String = about.paint + " r0.35"
-	var band: String = about.band + " r0.45"
-	match kind:
-		"dusk", "aqua", "marker", "plain":
-			return [
-				[Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.032, 0.008), Vector2(0.032, 0.112), Vector2(0.026, 0.12), Vector2(0, 0.12)]), Blocks.material(about.paint + " r0.25 m0.4"), 14), Transform3D.IDENTITY],
-				[Blocks.cylinder_mesh(Vector3(0.0652, 0.03, 0.0652), band), Transform3D(Basis.IDENTITY, Vector3(0, 0.066, 0))]]
-		"dog":
-			var bun := Shapes.sphere(Vector3(0.055, 0.05, 0.16), Blocks.material("#d8a860 r0.8"), 12)
-			var meat := Shapes.sphere(Vector3(0.03, 0.03, 0.175), Blocks.material("#a04a2c r0.35"), 12)
-			return [[bun, Transform3D(Basis.IDENTITY, Vector3(0, 0.025, 0))], [meat, Transform3D(Basis.IDENTITY, Vector3(0, 0.046, 0))],
-				[Blocks.box_mesh(Vector3(0.006, 0.004, 0.13), "#e0a818 r0.4"), Transform3D(Basis.IDENTITY, Vector3(0, 0.062, 0))]]
-		"gum":
-			return [[Blocks.box_mesh(Vector3(0.075, 0.022, 0.012), paint), Transform3D(Basis.IDENTITY, Vector3(0, 0.011, 0))], [Blocks.box_mesh(Vector3(0.05, 0.01, 0.0124), band), Transform3D(Basis.IDENTITY, Vector3(0, 0.011, 0))]]
-		"pie":
-			return [[Blocks.rounded_mesh(Vector3(0.12, 0.1, 0.035), 0.008, paint), Transform3D(Basis.IDENTITY, Vector3(0, 0.05, 0))], [Blocks.box_mesh(Vector3(0.121, 0.035, 0.036), band), Transform3D(Basis.IDENTITY, Vector3(0, 0.055, 0))]]
-	return [[Blocks.rounded_mesh(Vector3(0.12, 0.15, 0.045), 0.02, paint), Transform3D(Basis.IDENTITY, Vector3(0, 0.088, 0))],
-		[Blocks.box_mesh(Vector3(0.118, 0.17, 0.004), about.paint + " r0.3 m0.2"), Transform3D(Basis.IDENTITY, Vector3(0, 0.087, 0))],
-		[Blocks.rounded_mesh(Vector3(0.09, 0.05, 0.047), 0.02, band), Transform3D(Basis.IDENTITY, Vector3(0, 0.1, 0))]]
-
-
-## All the pieces of a kind as one mesh, for rows of them.
-static func whole(kind: String) -> ArrayMesh:
-	var made := ArrayMesh.new()
-	for piece: Array in parts(kind):
-		var tool := SurfaceTool.new()
-		tool.append_from(piece[0], 0, piece[1])
-		tool.set_material((piece[0] as Mesh).surface_get_material(0))
-		tool.commit(made)
-	return made
+## One of a kind, standing on its origin.
+static func whole(kind: String) -> Mesh:
+	return RestStopParts.mesh(MODELS[kind][0], MODELS[kind][1])
 
 
 ## Rows of one kind, drawn at once.

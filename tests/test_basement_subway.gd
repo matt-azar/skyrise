@@ -10,10 +10,7 @@ func clean_up() -> void:
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(FLOOR)
-	game.elevator.place_at(FLOOR)
-	await physics_frames(4)
+	await start_on(FLOOR)
 
 
 func _prop(id: String) -> Node3D:

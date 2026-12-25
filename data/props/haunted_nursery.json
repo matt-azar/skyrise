@@ -438,7 +438,7 @@
       {"size": [1.35, 0.05, 0.04], "at": [0, 0.7, 0.02], "material": "haunted_wood", "radius": 0.008, "solid": false},
       {"size": [0.06, 0.06, 0.04], "at": [0.65, 0.68, 0.03], "material": "haunted_brass", "solid": false, "shape": "sphere"}
     ]},
-    "haunted_nursery_window_seat": {"merge": true, "seats": [{"at": [0, 0.5, 0.02], "size": [1.2, 0.7, 0.42]}], "boxes": [
+    "haunted_nursery_window_seat": {"merge": true, "models": [{"scene": "res://art/models/haunted_cushions/haunted_cushions.gltf", "at": [-0.4, 0.487, -0.1], "turn": [-18, 14, 0], "only": ["Khaki"]}, {"scene": "res://art/models/haunted_cushions/haunted_cushions.gltf", "at": [0.42, 0.487, -0.11], "turn": [-20, -12, 4], "only": ["Blue"]}], "seats": [{"at": [0, 0.5, 0.02], "size": [1.2, 0.7, 0.42]}], "boxes": [
       {"size": [1.24, 0.42, 0.04], "at": [0, 0, -0.2], "material": "none"},
       {"size": [1.24, 0.06, 0.48], "at": [0, 0.36, 0], "material": "none"},
       {"size": [0.05, 0.4, 0.46], "at": [-0.595, 0, 0], "material": "none"},
@@ -449,8 +449,6 @@
       {"size": [1.28, 0.03, 0.5], "at": [0, 0.385, 0], "material": "haunted_wood", "radius": 0.01, "solid": false},
       {"size": [1.24, 0.38, 0.015], "at": [0, 0, -0.22], "material": "#1a1512 r0.9", "solid": false},
       {"size": [1.2, 0.075, 0.44], "at": [0, 0.412, 0], "material": "haunted_velvet_plum", "radius": 0.03, "solid": false},
-      {"size": [0.36, 0.3, 0.12], "at": [-0.4, 0.48, -0.12], "material": "#8a7a4e r1", "radius": 0.055, "turn": [-18, 14, 0], "solid": false},
-      {"size": [0.32, 0.28, 0.11], "at": [0.42, 0.48, -0.13], "material": "#4c5c6a r1", "radius": 0.05, "turn": [-20, -12, 4], "solid": false},
       {"size": [0.02, 0.012, 0.02], "at": [-0.4, 0.483, 0.03], "material": "#2c1830 r0.8", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.02, 0.012, 0.02], "at": [0, 0.483, 0.03], "material": "#2c1830 r0.8", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.02, 0.012, 0.02], "at": [0.4, 0.483, 0.03], "material": "#2c1830 r0.8", "solid": false, "shape": "sphere", "sides": 8}

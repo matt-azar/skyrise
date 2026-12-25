@@ -10,7 +10,6 @@ const PIXELS := Vector2i(240, 180)
 const WALL_PIXELS := 16 # For each metre of the plan.
 const PLATE := Vector2(40, 30)
 const SLOWLY := 7.0
-const LENS := Vector3(1.196, 0.035, 0.596)
 
 ## Where each light is now: x, z, and 1 if it lies along z.
 var places: Array[Vector3] = []
@@ -61,10 +60,7 @@ func _ready() -> void:
 	_lenses = MultiMesh.new()
 	_lenses.transform_format = MultiMesh.TRANSFORM_3D
 	_lenses.use_custom_data = true
-	var lens := BoxMesh.new()
-	lens.size = LENS
-	lens.material = Blocks.material("yellow_troffer")
-	_lenses.mesh = lens
+	_lenses.mesh = YellowProp.shape("ceiling/troffer")
 	_lenses.instance_count = _fixtures.size()
 	var drawn := MultiMeshInstance3D.new()
 	drawn.name = "Lenses"
@@ -247,7 +243,7 @@ func _tell(ink: ShaderMaterial) -> void:
 func _draw_lenses() -> void:
 	for i: int in places.size():
 		var turn := Basis(Vector3.UP, PI / 2.0) if places[i].z > 0.5 else Basis.IDENTITY
-		_lenses.set_instance_transform(i, Transform3D(turn, Vector3(places[i].x, 2.7 - LENS.y / 2.0 + 0.012, places[i].y)))
+		_lenses.set_instance_transform(i, Transform3D(turn, Vector3(places[i].x, 2.7, places[i].y)))
 		_lenses.set_instance_custom_data(i, Color(level(i), 1.0 if _fixtures[i].get("failing", false) else 0.0, fmod(i * 0.377, 1.0)))
 		if i < _real.size() and _real[i] != null:
 			_real[i].visible = level(i) > 0.0

@@ -105,6 +105,7 @@ func test_rome_street_crowd_wears_out_its_shoes() -> void:
 	var first := rack.ticket(RomeStreetShoe.CROWD)
 	check(rack.hang(game.player), "the citizen's sandals would not hang")
 	await stand(await enter("StreetFountain"), Vector3(0, 0, 2))
+	await look_at_point(game.player.global_position * 2.0 - rack.global_position) # The other way.
 	await wait_until(func() -> bool: return rack.pairs[RomeStreetShoe.CROWD].at == RomeStreetShoeRack.At.SHELF, 12.0, "the pair to come back")
 	check(rack.ticket(RomeStreetShoe.CROWD) != first, "the same citizen came back")
 

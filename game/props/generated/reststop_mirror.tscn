@@ -1,38 +1,8 @@
 [gd_scene format=3]
-; built from 39e996153a074a1a132aad21db1f9301 as 7bb627cbd135297a4d9f279e6b5afdb8
+; built from 703e86db51919ed7fa0b205a3f42c48b as 28f77b323bed170b16b1b84d0e60d7c3
 
-[sub_resource type="StandardMaterial3D" id="paint_15b0aa7fdf"]
-resource_name = "#dfe8ea r0.03 m1"
-albedo_color = Color(0.8745098, 0.9098039, 0.91764706, 1)
-metallic = 1.0
-roughness = 0.03
-
-[sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(10, 26)
-material = SubResource("paint_15b0aa7fdf")
-add_uv2 = true
-size = Vector3(0.59999996, 0.75, 0.02)
-
-[sub_resource type="StandardMaterial3D" id="paint_6e2eb8188b"]
-resource_name = "#f4f8f4 g1.8"
-albedo_color = Color(0.95686275, 0.972549, 0.95686275, 1)
-roughness = 0.6
-emission_enabled = true
-emission = Color(0.95686275, 0.972549, 0.95686275, 1)
-emission_energy_multiplier = 1.8
-
-[sub_resource type="BoxMesh" id="box_2"]
-lightmap_size_hint = Vector2i(10, 13)
-material = SubResource("paint_6e2eb8188b")
-add_uv2 = true
-size = Vector3(0.64, 0.04, 0.04)
+[ext_resource type="PackedScene" path="res://art/models/reststop_mirror/mirror.glb" id="ext_1"]
 
 [node name="ReststopMirror" type="StaticBody3D" unique_id=1008379603]
 
-[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
-mesh = SubResource("box_1")
-
-[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
-mesh = SubResource("box_2")
+[node name="Mirror0" parent="." unique_id=1695560173 instance=ExtResource("ext_1")]

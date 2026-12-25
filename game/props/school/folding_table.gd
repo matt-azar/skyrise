@@ -19,21 +19,9 @@ func _ready() -> void:
 	remember()
 	for side: float in [-1.0, 1.0]:
 		var half := pivot(Vector3(side * 0.03, TOP, 0))
-		var cells: Array[Array] = [
-			[Blocks.rounded_mesh(HALF, 0.008, "#d9d3bd r0.4"), SchoolKit.at(side * HALF.x / 2.0, 0, 0)],
-			[Blocks.box_mesh(Vector3(HALF.x, 0.02, HALF.z + 0.006), "#7f4a2a r0.5"), SchoolKit.at(side * HALF.x / 2.0, -0.008, 0)]]
-		for way: float in [-1.0, 1.0]:
-			cells.append([Blocks.rounded_mesh(Vector3(HALF.x - 0.06, 0.03, 0.27), 0.01, SchoolDesks.SHELLS[1]), SchoolKit.at(side * HALF.x / 2.0, BENCH - TOP, way * 0.62)])
-			cells.append([SchoolKit.bar([Vector3(side * 0.8, -0.02, way * 0.3), Vector3(side * 0.8, 0.05 - TOP, way * 0.36), Vector3(side * 0.8, 0.05 - TOP, way * 0.62), Vector3(side * 0.8, BENCH - TOP - 0.015, way * 0.62)], 0.014, SchoolKit.CHROME, 6), Transform3D.IDENTITY])
-		part(SchoolKit.join(cells), Vector3.ZERO, half)
+		part(SchoolKit.shape("desks/desks", "Half"), Vector3.ZERO, half).rotation.y = 0.0 if side > 0.0 else PI
 		_halves.append(half)
-	var frame: Array[Array] = []
-	for way: float in [-1.0, 1.0]:
-		frame.append([Blocks.box_mesh(Vector3(0.05, TOP - 0.1, 0.04), SchoolKit.CHROME), SchoolKit.at(0, TOP / 2.0 + 0.04, way * 0.3)])
-		for side: float in [-1.0, 1.0]:
-			frame.append([Blocks.cylinder_mesh(Vector3(0.08, 0.03, 0.08), "#1c1c1c r0.8"), SchoolKit.at(side * 0.11, 0.04, way * 0.3, Vector3(PI / 2.0, 0, 0))])
-		frame.append([Blocks.box_mesh(Vector3(0.26, 0.03, 0.05), SchoolKit.CHROME), SchoolKit.at(0, 0.09, way * 0.3)])
-	part(SchoolKit.join(frame), Vector3.ZERO)
+	part(SchoolKit.shape("desks/desks", "Base"), Vector3.ZERO)
 	_solid = CollisionShape3D.new()
 	_solid.shape = BoxShape3D.new()
 	add_child(_solid)

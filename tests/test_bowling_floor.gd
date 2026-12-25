@@ -3,8 +3,7 @@ extends TestSuite
 
 
 func test_the_counter_runs_the_lights() -> void:
-	await start_game()
-	await game.floors.load_floor(8)
+	await start_on(8)
 	await physics_frames(3)
 	var props := game.floors.floor_root.get_node(^"Generated/Props")
 	var panel := props.get_node(^"LightPanel")
@@ -25,8 +24,7 @@ func test_the_counter_runs_the_lights() -> void:
 
 
 func test_ball_returns_find_their_lanes() -> void:
-	await start_game()
-	await game.floors.load_floor(8)
+	await start_on(8)
 	await physics_frames(3)
 	var props := game.floors.floor_root.get_node(^"Generated/Props")
 	for i: int in 6:
@@ -37,8 +35,7 @@ func test_ball_returns_find_their_lanes() -> void:
 
 
 func test_what_hangs_on_the_walls() -> void:
-	await start_game()
-	await game.floors.load_floor(8)
+	await start_on(8)
 	await physics_frames(3)
 	var props := game.floors.floor_root.get_node(^"Generated/Props")
 	var neon := props.get_node(^"NeonBilliards") as BarNeon

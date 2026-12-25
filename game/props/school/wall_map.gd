@@ -18,8 +18,7 @@ func _ready() -> void:
 	remember()
 	_sheet = part(null, Vector3(0, 0, 0.06))
 	_bar = pivot(Vector3(0, -0.07, 0.06))
-	cylinder(0.012, SIZE.x + 0.06, Vector3.ZERO, "maple", _bar).rotation.z = PI / 2.0
-	tube([Vector3(0, -0.01, 0), Vector3(-0.012, -0.045, 0), Vector3(0.012, -0.045, 0), Vector3(0, -0.01, 0)], 0.003, SchoolKit.CHROME, _bar)
+	part(SchoolKit.shape("walls/small", "MapBar"), Vector3.ZERO, _bar)
 	_handle = handle("Pull down the map", Vector3(0.5, 0.2, 0.1), Vector3.ZERO, func(_player: Player) -> void: pull(), _bar)
 	_look = handle("Read the map", Vector3(SIZE.x, SIZE.y - 0.12, 0.02), Vector3(0, -SIZE.y / 2.0, 0.06), func(_player: Player) -> void: Captions.say(self, SchoolKit.says(MAPS[showing])))
 	_unroll(0.0)

@@ -4,8 +4,6 @@ extends TestSuite
 
 const GROUND := 66
 
-var _kept: PackedScene
-
 
 func _props() -> Node:
 	return game.floors.floor_root.get_node(^"Generated/Props")
@@ -16,9 +14,7 @@ func _house() -> HauntedHouse:
 
 
 func _start() -> void:
-	await start_game()
-	_kept = load(Building.scene_path("haunted_house")) as PackedScene # So that reading it is not timed.
-	await ride_to(GROUND)
+	await start_on(GROUND)
 
 
 ## Stands in front of a prop, at an offset from its origin on this storey's floor.

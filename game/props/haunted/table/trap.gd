@@ -1,5 +1,5 @@
 class_name HauntedMousetrap
-extends Prop
+extends HauntedProp
 ## A mousetrap and the rat it is for.
 
 var has_cheese := true
@@ -68,17 +68,7 @@ func _use(_by: Player) -> void:
 func _add_rat() -> void:
 	_rat = pivot(Vector3.ZERO)
 	_rat.top_level = true
-	var fur := "#4a3e36 r1"
-	HotelFood.ball(_rat, Vector3(0.07, 0.065, 0.14), Vector3(0, 0.038, -0.02), fur, 14)
-	HotelFood.ball(_rat, Vector3(0.05, 0.048, 0.08), Vector3(0, 0.045, 0.07), fur, 12)
-	HotelFood.ball(_rat, Vector3(0.012, 0.011, 0.014), Vector3(0, 0.043, 0.112), "#8a5a54 r0.5", 8)
-	for side: float in [-1.0, 1.0]:
-		HotelFood.ball(_rat, Vector3(0.026, 0.028, 0.006), Vector3(side * 0.02, 0.072, 0.052), "#6a4a44 r0.8", 10)
-		HotelFood.ball(_rat, Vector3.ONE * 0.008, Vector3(side * 0.017, 0.054, 0.093), "#d8b060 r0.1 g1.2", 8)
-		for z: float in [-0.05, 0.04]:
-			HotelFood.ball(_rat, Vector3(0.014, 0.012, 0.026), Vector3(side * 0.026, 0.006, z), "#8a5a54 r0.8", 8)
-	_tail = pivot(Vector3(0, 0.03, -0.085), _rat)
-	HotelFood.bar(_tail, [Vector3.ZERO, Vector3(0.012, -0.01, -0.05), Vector3(-0.012, -0.018, -0.1), Vector3(0.01, -0.022, -0.16)], 0.004, "#7a5048 r0.8")
+	_tail = art_model("haunted_rat", Vector3.ZERO, _rat).get_node(^"Tail") as Node3D
 	_rat.hide()
 
 
