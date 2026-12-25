@@ -21,6 +21,7 @@ const STRIPS := "res://art/textures/finale_d93/strips.png"
 const BANDS := preload("res://game/props/finale/paradiso/d93_bands.gdshader")
 const CLOISTER := preload("res://game/props/finale/paradiso/d93_cloister.gdshader")
 const METAL := preload("res://game/props/finale/paradiso/d93_metal.gdshader")
+const MONK := preload("res://game/props/finale/paradiso/d93_monk.gdshader")
 const FLOCK := preload("res://game/props/finale/paradiso/d93_flock.gdshader")
 const DOOR := preload("res://game/props/finale/paradiso/d93_door.gdshader")
 const FIGURES: Array[String] = ["silent", "reader", "crossed", "hermit", "prayer", "still", "lifted", "crossed"]
@@ -366,8 +367,13 @@ func many(mesh: Mesh, places: Array, material: Material) -> MultiMeshInstance3D:
 
 ## Contemplatives in the niches: ivory with what is left of their gilding.
 func _build_figures() -> void:
-	var paint := metal(0.42, Color("#efe2c8"), 0.6)
-	paint.set_shader_parameter(&"under", 1.0)
+	var paint := ShaderMaterial.new()
+	paint.shader = MONK
+	FinaleFigures.carve(paint)
+	paint.set_shader_parameter(&"marks", 0.45)
+	paint.set_shader_parameter(&"pits", 0.3)
+	paint.set_shader_parameter(&"grime", 0.45)
+	paint.set_shader_parameter(&"dust", Color(0.5, 0.48, 0.44, 0.0))
 	var places: Dictionary[String, Array] = {}
 	var next := 0
 	for bay: int in BAYS:
@@ -381,7 +387,7 @@ func _build_figures() -> void:
 		var a := bay * 10.0
 		places[id].append(Transform3D(Basis(Vector3.UP, deg_to_rad(a + 180.0)).scaled(Vector3(0.94, 1.0, 0.8) * size), on(a, 25.52 if id != "prayer" else 25.45, 0.605)))
 	for id: String in places:
-		many(FinaleFigures.mesh("d93_" + id), places[id], paint)
+		many(FinaleFigures.mesh("d93_" + id), places[id], paint).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF # They stand in the shade.
 
 
 func _build_rings() -> void:

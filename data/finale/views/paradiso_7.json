@@ -76,12 +76,12 @@
 		"level": 93,
 		"finale": true,
 		"at": [
-			-11.45,
+			-11.8,
 			1.67,
-			19.832
+			20.438
 		],
 		"yaw": 151,
-		"pitch": 2
+		"pitch": 4
 	},
 	{
 		"name": "paradiso_7_spring",
