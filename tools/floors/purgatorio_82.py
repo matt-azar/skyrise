@@ -11,7 +11,7 @@ HEAVENS = {"sea": -120, "high": "#2c5fa6", "middle": "#6a9fcb", "low": "#cfdde2"
 def build():
     ground = look(82, [{**MARBLE, "model": "p82", "meters": 5}, {**MARBLE, "model": "p82_floor", "meters": 3.2}, {**MARBLE, "model": "p82_far", "meters": 60, "second_meters": 22, "solid": False},
                        {**MARBLE, "model": "p82_shore", "second": "greenhouse_sand", "meters": 30, "second_meters": 9, "solid": False}],
-                  above=("#9fc0e8", 0.62), below=("#c9b79a", 0.36), key_a={"sun": True, "at": SUN, "color": "#ffe9c8", "energy": 2.3}, key_b={"at": KNOT, "reach": 24, "color": "#ff5a20", "energy": 0.55},
+                  above=("#a9c3e4", 0.58), below=("#dcb98c", 0.52), key_a={"sun": True, "at": SUN, "color": "#ffe9c8", "energy": 2.3}, key_b={"at": KNOT, "reach": 24, "color": "#ff5a20", "energy": 0.55},
                   fog={"color": "#b4cbdc", "density": 0.0007, "energy": 1.0}, air="#b4cbdc", heavens=HEAVENS, glow=0.55)
     back, on = (0.0, 28.6), (-12.0, -30.0)
 
@@ -29,7 +29,7 @@ def build():
           pulls("knot", 0, 0, 14, out=6.2), pulls("pull_1", 0.45, 0, -4), pulls("pull_2", 1.0, 1), pulls("vision_1", 1.0, 0, 2, 76, vision=[0], wait=2.5), pulls("pull_3", 2.5, 2), pulls("vision_3", 3.0, 2, 2, 76, vision=[2], wait=2.5),
           pulls("vision_4", 4.0, 3, 2, 76, vision=[3], wait=2.5), pulls("pull_5", 4.5, 4), pulls("pull_6", 5.4, 5), pulls("pull_7", 6.3, 6), ("free", at_knot(309, 4.35), 45, 2, 1.67, {**after, "act": ["show_stage", 7]}),
           ("view", (3.0, -34.0), 33, 3, 1.67, after), ("view_sea", (5.5, -40.0), -40, -6, 1.67, after), ("view_down", (3.0, -44.2), 24, -22, 1.67, after), ("back_after", (3.0, -26.0), 186, 4, 1.67, after), ("row_after", (1.8, -3.0), 160, -2, 1.67, after),
-          ("wall_after", (0.6, 8.0), 70, 3, 1.67, after), ("gate_after", (-6.2, -25.5), 58, 8, 1.67, after), ("nest", (6.6, -38.9), -148, -42, 1.67, after), ("coils", (-1.0, -8.5), 12, -12, 1.67, after), ("bell", (1.9, 10.6), -40, 0, 1.67, after))
+          ("wall_after", (0.6, 8.0), 70, 3, 1.67, after), ("gate_after", (-6.2, -25.5), 58, 8, 1.67, after), ("bench", (1.6, -35.2), -36, -2, 1.67, after), ("brazier", (-6.6, -25.0), 78, -22, 1.67, after), ("nest", (6.3, -40.1), -90, -52, 1.67, after), ("coils", (-1.0, -8.5), 12, -12, 1.67, after), ("bell", (1.9, 10.6), -40, 0, 1.67, after))
     level(82, 34, [], [], [ground, heavens(), P("smoke", "p82_smoke", 0, 0), P("people", "p82_people", 0, 0), P("view", "p82_view", 0, 0), P("finds", "p82_finds", 0, 0), P("act", "p82_release", 0, 0),
                            gate(82, -1, back, 180), gate(82, 1, on, 68, 0.72),
                            P("canto_16", "finale_canto", 3.6, 21.6, 218, part="purgatorio", canto=16), P("canto_17", "finale_canto", -6.6, -31.2, 60, part="purgatorio", canto=17), P("angel", "p82_angel", -10.9, -26.0, 75)], [],

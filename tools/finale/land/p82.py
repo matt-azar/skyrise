@@ -21,6 +21,8 @@ ON = ((-12.0, -30.0), 68)
 ON_HIGH = 0.72
 PEAK = (-260.0, -420.0)
 SEA = -120.0
+OLIVES = [(5.7, -41.6, 1.0, 20), (-7.6, -40.2, 1.12, 150), (4.05, 25.2, 1.05, 250)] # x, z, size and turn. Also in p82_view.gd.
+CROWN = ((-0.2, 2.9, -0.25), (2.0, 1.3, 1.6)) # Of an olive tree: its middle and how far it reaches.
 KEYS = [Key(SUN, 200, 0.05, True), Key(KNOT, 24, 0.12)]
 
 
@@ -85,6 +87,22 @@ def rock_near(p):
 
 # Shallow niches in the cliff for the reliefs: z of the middle, and half as wide. Also in p82_visions.gd.
 PANELS = [(17.6, 1.5), (13.4, 1.5), (9.2, 1.5), (5.0, 1.5), (0.8, 1.5), (-3.4, 1.5)]
+
+
+def olives(p):
+    """Where the crowns of the olive trees are, with gaps in them, for the shade they give."""
+    d = np.full(len(p), 9.0)
+    for at_x, at_z, size, _turn in OLIVES:
+        q = (p - [at_x, 0, at_z]) / size
+        crown = (np.linalg.norm((q - CROWN[0]) / CROWN[1], axis=1) - 1) * 1.2
+        crown = np.maximum(crown, 0.05 - noise(p, 0.55, 91, 2) * 1.1)
+        trunk = np.hypot(q[:, 0], q[:, 2]) - 0.17 + np.where(q[:, 1] > 2.4, 9, 0)
+        d = np.minimum(d, np.minimum(crown, trunk) * size)
+    return d
+
+
+def over_floor(p):
+    return np.minimum(rock_near(p), olives(p))
 
 
 def panels(p):
@@ -234,7 +252,7 @@ def plants():
         paint = near_green(spots, mesh.face_normals[faces])
         for i in np.flatnonzero((paint < 0.34) & (mesh.face_normals[faces][:, 1] > 0.8) & (spots[:, 1] < 0.4)):
             grass.append([*spots[i].round(2).tolist(), int(dice.integers(0, 4))])
-    grass = [grass[i] for i in dice.permutation(len(grass))[:3200]]
+    grass = [grass[i] for i in dice.permutation(len(grass))[:2800]]
     text = "{\n\"trees\": [\n" + ",\n".join(json.dumps(r, separators=(",", ":")) for r in rows) + "],\n\"grass\": [\n" + ",\n".join(json.dumps(r, separators=(",", ":")) for r in grass) + "]\n}\n"
     (ROOT / "data/finale/p82_plants.json").write_text(text)
     print(len(rows), "trees,", len(grass), "tufts")
@@ -278,9 +296,9 @@ if __name__ == "__main__":
     asked = sys.argv[1:] or ["near", "floor", "far", "shore", "surf", "plants"]
     both = lambda p: np.minimum(rock_near(p), ground(p))
     if "near" in asked:
-        carve("p82", rock_near, ((-27, -26, -50), (15, 34, 37)), cell=0.33, keys=KEYS, faces=90000, solid=30000, paint=near_green, stands=ground)
+        carve("p82", rock_near, ((-27, -26, -50), (15, 34, 37)), cell=0.33, keys=KEYS, faces=80000, solid=30000, paint=near_green, stands=lambda p: np.minimum(ground(p), olives(p)))
     if "floor" in asked:
-        carve("p82_floor", ground, ((-20, -1.0, -48.5), (12, 1.6, 34)), cell=0.12, keys=KEYS, faces=70000, solid=26000, paint=near_green, stands=rock_near)
+        carve("p82_floor", ground, ((-20, -1.0, -48.5), (12, 1.6, 34)), cell=0.12, keys=KEYS, faces=60000, solid=26000, paint=near_green, stands=over_floor)
     if "far" in asked:
         carve("p82_far", massif, ((-640, -128, -780), (60, 262, 300)), cell=4.6, keys=[Key(SUN, 400, 0.05, True)], faces=100000, solid=300, chunk=160, paint=green)
     if "shore" in asked:

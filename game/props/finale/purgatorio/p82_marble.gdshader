@@ -27,6 +27,8 @@ uniform vec3 warm : source_color = vec3(0.93, 0.80, 0.64);
 uniform vec3 cold : source_color = vec3(0.70, 0.71, 0.75);
 uniform float shine = 0.0; // Wet or polished: the keys glint on it.
 
+uniform float slabs = 0.0; // Flagstones on level ground.
+
 varying vec3 place;
 varying vec3 facing;
 
@@ -73,6 +75,25 @@ void fragment() {
 	vec3 bent = n + depth * mix(1.0, second_depth, second) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z);
 	bent = normalize(bent);
 	color = mix(color, three(second_color, place / second_meters, w) * second_tint.rgb, second);
+	if (slabs > 0.0) {
+		// Old flagstones, laid in rows, with grass in the joints and bare rock where they are worn away.
+		vec2 g = place.xz - smoke_base.xz + 0.05 * vec2(sin(place.z * 1.7), sin(place.x * 2.1));
+		float row = floor(g.x / 1.25);
+		float shift = fract(sin(row * 41.7) * 913.3);
+		float long_ = mix(1.35, 2.2, fract(shift * 7.7));
+		float number = floor(g.y / long_ + shift);
+		vec2 in_ = vec2(g.x / 1.25 - row, g.y / long_ + shift - number);
+		vec2 off = min(in_, 1.0 - in_) * vec2(1.25, long_);
+		float own = fract(sin(row * 12.9 + number * 78.2) * 43758.5);
+		float worn_ = smoothstep(0.30, 0.52, wide + 0.10 * own) * smoothstep(0.80, 0.93, n.y) * slabs;
+		float gap = smoothstep(0.075, 0.018, min(off.x, off.y) + (near.g - 0.6) * 0.09) * worn_;
+		float brink = smoothstep(0.16, 0.05, min(off.x, off.y)) * worn_;
+		color *= mix(vec3(1.0), mix(vec3(0.80, 0.76, 0.74), vec3(1.10, 1.05, 0.96), own), worn_ * (1.0 - second) * 0.8);
+		color *= 1.0 - 0.16 * brink * (1.0 - second);
+		vec3 moss = three(second_color, place / second_meters, w) * second_tint.rgb * 0.55;
+		color = mix(color, mix(color * 0.42, moss, smoothstep(0.35, 0.65, fract(own * 5.3 + wide))), gap * (1.0 - second));
+		bent = normalize(bent - vec3((in_.x > 0.5 ? -1.0 : 1.0) * step(off.x, off.y), 0.0, (in_.y > 0.5 ? -1.0 : 1.0) * step(off.y, off.x)) * brink * 0.18);
+	}
 	vec2 reaches = max(COLOR.gb, seen);
 	vec3 light = finale_light(place, bent, COLOR.r, reaches, 0.12);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);

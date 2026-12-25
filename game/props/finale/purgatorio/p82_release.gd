@@ -283,7 +283,7 @@ func _all_gone() -> void:
 	tween.tween_property(_bed, "volume_db", -50.0, 4.0)
 	tween.tween_property(_prayer, "volume_db", -24.0, 6.0)
 	tween.tween_property(_day, "volume_db", -13.0, 5.0)
-	tween.tween_property(_knot.material, "shader_parameter/golden", 0.55, 4.0).from(0.0).set_delay(2.0)
+	tween.tween_method(_gild, 0.0, 0.55, 4.0).set_delay(2.0)
 	tween.tween_callback(func() -> void:
 		finish()
 		PurgatorioMark.release(player(), Finale.marks())).set_delay(4.2)
@@ -292,7 +292,12 @@ func _all_gone() -> void:
 		_smoke.vanish()
 		_prayer.stop()
 		P82Finds.of(self).wake()
-		create_tween().tween_property(_knot.material, "shader_parameter/golden", 0.16, 9.0))
+		create_tween().tween_method(_gild, 0.55, 0.16, 9.0))
+
+
+## The clean rope shines when the light comes.
+func _gild(amount: float) -> void:
+	_knot.material.set_shader_parameter(&"golden", amount)
 
 
 func _show_done() -> void:

@@ -84,7 +84,7 @@ vec4 smoke_between(vec3 eye, vec3 to, float grain) {
 		if (i == smoke_steps + 15) {
 			next = until;
 		}
-		float at_ = mix(t, next, 0.4 + 0.2 * grain);
+		float at_ = mix(t, next, 0.48 + 0.04 * grain);
 		vec3 p = eye + way * min(at_, t + stride);
 		float body = smoke_body(p);
 		if (body > 0.001) {

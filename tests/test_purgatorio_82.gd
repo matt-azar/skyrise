@@ -11,6 +11,7 @@ func test_purgatorio_release() -> void:
 	# Through the smoke beside the row, on foot, to the first loose end.
 	for z: float in [16.0, 10.0, 4.0, -1.0, -5.0, -9.5]:
 		await _walk_to(P82People.on_row(z) + Vector3(1.0 if z > -6.0 else -1.2, 0, 0), 14.0)
+	await _walk_to(_around(0, 4.7), 14.0)
 	for rope: int in P82Knot.ROPES:
 		if rope > 0:
 			await _walk_to(_around(rope - 0.5, 5.3), 14.0)
@@ -25,9 +26,6 @@ func test_purgatorio_release() -> void:
 			await wait_until(func() -> bool: return knot.rope > 1, 30.0, "rope 1 walked out")
 			Input.action_release(&"back")
 			continue
-		var press := InputEventAction.new()
-		press.action = &"interact"
-		press.pressed = true
 		game.player.target.use(game.player)
 		Input.action_press(&"interact")
 		if rope == 2: # Let go halfway, and take it up again.

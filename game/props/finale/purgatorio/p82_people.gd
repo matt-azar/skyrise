@@ -155,6 +155,8 @@ func _add_visions() -> void:
 		material.set_shader_parameter(&"smoke_noise", P82Smoke.noise())
 		var skin := ShaderMaterial.new()
 		skin.shader = BUBBLE
+		material.render_priority = 2
+		skin.render_priority = 2
 		skin.set_shader_parameter(&"smoke_noise", P82Smoke.noise())
 		var at := vision_place(i)
 		var group := pivot(at + Vector3.UP * 0.12)

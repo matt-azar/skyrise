@@ -71,13 +71,14 @@ func _ready() -> void:
 	share(_veil)
 	for model: String in ["p82", "p82_floor", "p82_far"]:
 		share(_ground.material_of(model))
+	_ground.material_of("p82_floor").set_shader_parameter(&"slabs", 1.0)
 	var box_ := BoxMesh.new()
 	box_.size = HIGH - LOW
 	_bank = part(box_, (HIGH + LOW) / 2.0)
 	var behind := ShaderMaterial.new()
 	behind.shader = BANK
 	share(behind)
-	behind.render_priority = -1 # Before other clear things, such as the visions.
+	behind.render_priority = 1 # After the sky and the clouds, and before the visions.
 	_bank.material_override = behind
 	_bank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	Settings.graphics_changed.connect(_set_steps)

@@ -176,8 +176,8 @@ func _burn(slowly := false) -> void:
 	var fire := _flame.material_override as ShaderMaterial
 	if slowly:
 		var tween := create_tween().set_parallel()
-		tween.tween_property(smoke, "shader_parameter/strength", 0.0, 2.5).from(1.0)
-		tween.tween_property(fire, "shader_parameter/strength", 1.0, 1.6).from(0.0)
+		tween.tween_method(func(much: float) -> void: smoke.set_shader_parameter(&"strength", much), 1.0, 0.0, 2.5)
+		tween.tween_method(func(much: float) -> void: fire.set_shader_parameter(&"strength", much), 0.0, 1.0, 1.6)
 		tween.tween_property(_fire, "light_energy", 1.5, 1.2)
 	else:
 		smoke.set_shader_parameter(&"strength", 0.0 if is_clear else 1.0)

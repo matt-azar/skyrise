@@ -6,10 +6,13 @@ extends Prop
 const LEAF := preload("res://game/props/finale/purgatorio/p82_leaf.gdshader")
 const SHADOW := preload("res://game/props/finale/purgatorio/p82_shadow.gdshader")
 const CLOUD := preload("res://game/props/finale/purgatorio/p82_cloud.gdshader")
+const SPRAYS := preload("res://game/props/finale/purgatorio/p82_olive.gdshader")
+const OLIVE := preload("res://art/models/p82_olive/p82_olive.glb")
 const SURF := preload("res://game/props/finale/purgatorio/p82_surf.gdshader")
 const BIRD := preload("res://game/props/finale/purgatorio/p82_bird.gdshader")
 const CLOUDS := preload("res://art/textures/purgatorio_air/clouds.png")
 const SPOTS := "res://data/finale/p82_plants.json"
+const OLIVES: Array[Vector4] = [Vector4(5.7, -41.6, 1.0, 20), Vector4(-7.6, -40.2, 1.12, 150), Vector4(4.05, 25.2, 1.05, 250)] ## x, z, size and turn. The same as in tools/finale/land/p82.py.
 const SEA := -120.0
 const STRIP := 9.0
 const FLOWERS: Array[Color] = [Color("#f2efe6"), Color("#e8c24a"), Color("#8f6fc4"), Color("#d9738c")]
@@ -36,6 +39,7 @@ func _ready() -> void:
 		prepare()
 	_add_trees()
 	_add_grass()
+	_add_olives()
 	_add_surf()
 	_add_clouds()
 	_add_birds()
@@ -160,6 +164,36 @@ func _add_grass() -> void:
 		var box_ := AABB(Vector3(-24, -1, strip * STRIP - 0.5), Vector3(38, 3, STRIP + 1.0))
 		for node: MultiMeshInstance3D in [_many(blade, places, [], green, box_), _many(flower, flowers, colors, stalk, box_)] as Array[MultiMeshInstance3D]:
 			node.visibility_range_end = 42.0
+
+
+## Old olive trees, the tree of peace.
+func _add_olives() -> void:
+	var bark := P82People.marble()
+	bark.set_shader_parameter(&"color", Color("#5d5142"))
+	bark.set_shader_parameter(&"roughness", 0.95)
+	bark.set_shader_parameter(&"veins", 0.0)
+	bark.set_shader_parameter(&"seen", Vector2(0.7, 0.5))
+	var leaves := ShaderMaterial.new()
+	leaves.shader = SPRAYS
+	P82Smoke.of(self).share(bark)
+	P82Smoke.of(self).share(leaves)
+	var model := OLIVE.instantiate()
+	for olive: Vector4 in OLIVES:
+		var tree := pivot(Vector3(olive.x, 0, olive.y))
+		tree.rotation.y = deg_to_rad(olive.w)
+		tree.scale = Vector3.ONE * olive.z
+		for id: String in ["bark", "leaves"]:
+			var node := part((model.find_child(id) as MeshInstance3D).mesh, Vector3.ZERO, tree)
+			node.material_override = bark if id == "bark" else leaves
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var solid := CollisionShape3D.new()
+		var shape := CylinderShape3D.new()
+		shape.radius = 0.36 * olive.z
+		shape.height = 3.0
+		solid.shape = shape
+		solid.position = tree.position + Vector3.UP * 1.5
+		add_child(solid)
+	model.free()
 
 
 func _tuft(blades: int, tall: float, wide: float, blooms: bool) -> ArrayMesh:

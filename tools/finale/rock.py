@@ -288,7 +288,7 @@ def write(name, parts, folder="finale_rock"):
         blob += raw
         return len(accessors) - 1
 
-    for id_, v, n, c, f in parts:
+    for id_, v, n, c, f, *uv in parts: # A sixth value is places in a picture.
         v = v.astype("<f4")
         attributes = {"POSITION": add(v, "VEC3", 5126, 34962)}
         accessors[-1].update(min=v.min(0).tolist(), max=v.max(0).tolist())
@@ -296,6 +296,8 @@ def write(name, parts, folder="finale_rock"):
             attributes["NORMAL"] = add(n.astype("<f4"), "VEC3", 5126, 34962)
         if c is not None:
             attributes["COLOR_0"] = add(np.round(np.clip(c, 0, 1) * 65535).astype("<u2"), "VEC4", 5123, 34962, True)
+        if uv:
+            attributes["TEXCOORD_0"] = add(uv[0].astype("<f4"), "VEC2", 5126, 34962)
         index = add(f.astype("<u4").reshape(-1), "SCALAR", 5125, 34963)
         nodes.append({"mesh": len(meshes), "name": id_})
         meshes.append({"name": id_, "primitives": [{"attributes": attributes, "indices": index, "material": 0}]})

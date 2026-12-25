@@ -1,0 +1,74 @@
+shader_type spatial;
+// Sprays of olive leaves, drawn on flat pieces: green above, silver below, and the sun comes through them.
+// The points' colors: how open, how much sun, a number for each spray, and how far it moves.
+render_mode cull_disabled;
+#include "res://game/finale/finale_light.gdshaderinc"
+#include "p82_smoke.gdshaderinc"
+
+uniform vec3 green : source_color = vec3(0.27, 0.33, 0.15);
+uniform vec3 silver : source_color = vec3(0.60, 0.65, 0.54);
+
+varying vec3 at;
+varying vec3 facing;
+
+void vertex() {
+	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float gust = sin(TIME * 0.9 + at.x * 0.35 + at.z * 0.22) + 0.5 * sin(TIME * 2.1 + at.x * 1.1 - at.z * 0.7);
+	float shiver = sin(TIME * 6.0 + COLOR.b * 40.0) * 0.012 * (0.7 + 0.3 * gust);
+	at += (vec3(-0.035, -0.008, 0.012) * gust + vec3(shiver, shiver * 0.8, -shiver)) * COLOR.a;
+	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
+	VERTEX = (inverse(MODEL_MATRIX) * vec4(at, 1.0)).xyz;
+}
+
+void fragment() {
+	// Leaves in pairs along a stalk, and one at its end.
+	float t = UV.x;
+	float s = (UV.y - 0.5) * 2.0;
+	float side = s < 0.0 ? 0.5 : 0.0;
+	float best = 0.0;
+	float vein = 1.0;
+	float own = 0.0;
+	for (int i = 0; i < 2; i++) {
+		float k = floor(t * 7.0 - side - abs(s) * 2.6) + float(i);
+		vec2 root = vec2((k + side) / 7.0, 0.0);
+		vec2 q = vec2(t - root.x, abs(s) * 0.62) ;
+		vec2 way = normalize(vec2(0.62, 0.78));
+		float along = dot(q, way) / 0.58;
+		float across = abs(dot(q, vec2(-way.y, way.x))) / 0.075;
+		float inside = (k < 0.0 || k > 5.0) ? 0.0 : 1.0 - across - pow(abs(along * 2.0 - 1.0), 2.4);
+		if (inside > best) {
+			best = inside;
+			vein = smoothstep(0.0, 0.16, across);
+			own = fract(k * 0.37 + side + COLOR.b * 7.0);
+		}
+	}
+	float last = 1.0 - abs(s) * 0.62 / 0.075 - pow(abs((t - 0.80) / 0.20 * 2.0 - 1.0), 2.4);
+	best = max(best, last);
+	float stalk = step(abs(s), 0.045) * step(t, 0.85);
+	if (best < 0.04 && stalk < 0.5) {
+		discard;
+	}
+	vec3 n = normalize(facing);
+	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
+	vec3 sun = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - at);
+	vec3 top = green * mix(0.75, 1.3, own) * mix(1.25, 1.0, vein);
+	vec3 color = mix(top, silver * mix(0.8, 1.1, own), FRONT_FACING ? step(0.78, own) * 0.6 : 0.85);
+	color = mix(color, vec3(0.20, 0.17, 0.12), step(best, 0.04));
+	vec3 light = finale_light(at, n, COLOR.r, vec2(COLOR.g, 0.3), 0.45);
+	light += finale_key_a_color.rgb * COLOR.g * (0.45 * pow(max(dot(-view, sun), 0.0), 2.0) + 0.10);
+	float glint = pow(max(dot(normalize(n + (own - 0.5) * 0.8), normalize(view + sun)), 0.0), 22.0) * COLOR.g * 0.16;
+	vec3 made = (color * light + finale_key_a_color.rgb * glint) * smoke_shade(at);
+	ALBEDO = color;
+	float clear_ = 1.0;
+	if (smoke_thick > 0.001) {
+		vec4 smoke = smoke_between(CAMERA_POSITION_WORLD, at, smoke_grain(FRAGCOORD.xy));
+		made = made * smoke.a + smoke.rgb;
+		ALBEDO *= smoke.a;
+		clear_ = smoke.a;
+	}
+	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
+	ROUGHNESS = 0.7;
+	SPECULAR = 0.2 * clear_;
+	EMISSION = made;
+	FOG = smoke_haze(distance(CAMERA_POSITION_WORLD, at), clear_);
+}
