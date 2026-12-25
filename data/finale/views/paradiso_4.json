@@ -1,14 +1,336 @@
 [
 	{
-		"name": "paradiso_4_hall",
+		"name": "paradiso_4_start",
 		"level": 90,
 		"finale": true,
 		"at": [
-			-14,
-			1.67,
-			9
+			0.0,
+			3.47,
+			38.0
 		],
-		"yaw": -45,
+		"yaw": 0,
+		"pitch": 7
+	},
+	{
+		"name": "paradiso_4_statue",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			1.67,
+			4.6
+		],
+		"yaw": 0,
+		"pitch": 6
+	},
+	{
+		"name": "paradiso_4_lamp",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-1.03,
+			1.67,
+			-7.328
+		],
+		"yaw": 6,
+		"pitch": 12
+	},
+	{
+		"name": "paradiso_4_lamp_near",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-2.153,
+			1.67,
+			-8.636
+		],
+		"yaw": -8,
+		"pitch": -10
+	},
+	{
+		"name": "paradiso_4_outer",
+		"level": 90,
+		"finale": true,
+		"at": [
+			3.285,
+			2.57,
+			-15.455
+		],
+		"yaw": 28,
+		"pitch": 14
+	},
+	{
+		"name": "paradiso_4_wall",
+		"level": 90,
+		"finale": true,
+		"at": [
+			24.249,
+			3.47,
+			14.0
+		],
+		"yaw": -62,
+		"pitch": 14
+	},
+	{
+		"name": "paradiso_4_works",
+		"level": 90,
+		"finale": true,
+		"at": [
+			29.109,
+			3.47,
+			-7.258
+		],
+		"yaw": -90,
+		"pitch": 8
+	},
+	{
+		"name": "paradiso_4_door",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			2.57,
+			-21.0
+		],
+		"yaw": 0,
+		"pitch": 10
+	},
+	{
+		"name": "paradiso_4_floor",
+		"level": 90,
+		"finale": true,
+		"at": [
+			8.722,
+			3.47,
+			23.962
+		],
+		"yaw": 12,
+		"pitch": -30
+	},
+	{
+		"name": "paradiso_4_up",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			1.67,
+			4.0
+		],
+		"yaw": 0,
+		"pitch": 62
+	},
+	{
+		"name": "paradiso_4_sun",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			2.27,
+			-15.0
+		],
+		"yaw": 0,
+		"pitch": 38
+	},
+	{
+		"name": "paradiso_4_start_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			3.47,
+			38.0
+		],
+		"yaw": 0,
+		"pitch": 7,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_middle_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			1.67,
+			8.0
+		],
+		"yaw": 0,
+		"pitch": 14,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_lamp_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-1.03,
+			1.67,
+			-7.328
+		],
+		"yaw": 6,
+		"pitch": 12,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_door_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			2.57,
+			-21.0
+		],
+		"yaw": 0,
+		"pitch": 10,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_wall_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			24.249,
+			3.47,
+			14.0
+		],
+		"yaw": -62,
+		"pitch": 14,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_works_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			29.109,
+			3.47,
+			-7.258
+		],
+		"yaw": -90,
+		"pitch": 8,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_up_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			1.67,
+			4.0
+		],
+		"yaw": 0,
+		"pitch": 62,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_sun_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			2.27,
+			-15.0
+		],
+		"yaw": 0,
+		"pitch": 38,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_back_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			0.0,
+			3.47,
+			-25.0
+		],
+		"yaw": 180,
+		"pitch": 8,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_east_done",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-29.445,
+			3.47,
+			17.0
+		],
+		"yaw": -80,
+		"pitch": 8,
+		"done": true
+	},
+	{
+		"name": "paradiso_4_planetary",
+		"level": 90,
+		"finale": true,
+		"at": [
+			21.756,
+			3.47,
+			18.255
+		],
+		"yaw": -130,
+		"pitch": -10
+	},
+	{
+		"name": "paradiso_4_bell",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-15.522,
+			3.47,
+			23.902
+		],
+		"yaw": 120,
+		"pitch": 4
+	},
+	{
+		"name": "paradiso_4_basin",
+		"level": 90,
+		"finale": true,
+		"at": [
+			29.544,
+			3.47,
+			-5.209
+		],
+		"yaw": -80,
+		"pitch": -24
+	},
+	{
+		"name": "paradiso_4_sundial",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-28.73,
+			3.47,
+			-2.009
+		],
+		"yaw": 94,
+		"pitch": -28
+	},
+	{
+		"name": "paradiso_4_desk",
+		"level": 90,
+		"finale": true,
+		"at": [
+			-16.999,
+			3.47,
+			-25.203
+		],
+		"yaw": 34,
+		"pitch": -25
+	},
+	{
+		"name": "paradiso_4_canto",
+		"level": 90,
+		"finale": true,
+		"at": [
+			11.253,
+			3.47,
+			29.314
+		],
+		"yaw": -155,
 		"pitch": -4
 	}
 ]

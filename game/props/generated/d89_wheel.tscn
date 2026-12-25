@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b2ee90f94b59769e7b5a0a82f9289d91 as be4e00b9a4fff4d7965673bc76b68510
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d89_wheel.gd" id="ext_1"]
+
+[node name="D89Wheel" type="StaticBody3D" unique_id=2022064638]
+script = ExtResource("ext_1")

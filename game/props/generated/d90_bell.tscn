@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 90b6a286d4c715c2683fe8ba2abf6af7 as 89ed68e0e32e6c5fc6ad0244e51c350e
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d90_bell.gd" id="ext_1"]
+
+[node name="D90Bell" type="StaticBody3D" unique_id=1455559584]
+script = ExtResource("ext_1")

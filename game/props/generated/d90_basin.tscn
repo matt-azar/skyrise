@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 75bf73d0428957444bddd199bf3ba48c as 8de366e003f0229de035da701ba16cba
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d90_basin.gd" id="ext_1"]
+
+[node name="D90Basin" type="StaticBody3D" unique_id=788689902]
+script = ExtResource("ext_1")

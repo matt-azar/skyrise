@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 92a591bab19337bee1c23b976dbc09da as 86bb99ebd01e162cda252de5f282aecc
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d87_ribbon.gd" id="ext_1"]
+
+[node name="D87Ribbon" type="StaticBody3D" unique_id=1673569411]
+script = ExtResource("ext_1")
