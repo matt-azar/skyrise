@@ -335,7 +335,12 @@ func _build_cloister() -> void:
 			paint.set_shader_parameter(&"stone_normal", load("res://art/textures/hotel_marble_white/normal.jpg"))
 			paint.set_shader_parameter(&"kind", kind)
 			paints[kind] = paint
-		many(meshes[id], places[key], paints[kind]).visibility_range_end = NEAR
+		var full := many(meshes[id], places[key], paints[kind])
+		full.visibility_range_end = NEAR
+		full.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var shade := many(simple[id], places[key], paints[kind]) # The simple one is enough for its shadow.
+		shade.visibility_range_end = NEAR
+		shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		many(simple[id], places[key], paints[kind]).visibility_range_begin = NEAR
 		if solids.has(id):
 			for at: Transform3D in places[key]:
