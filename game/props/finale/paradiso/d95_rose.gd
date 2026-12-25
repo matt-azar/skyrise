@@ -14,6 +14,9 @@ const TOUCH := Vector3(0, 1.45, 50)
 const LEAN := 104.0 ## Degrees that the rings tip over, so that they look down at the seat.
 const ROUND := 15.5 ## Petals in one turn of the spiral they stand on. As in d95.gdshaderinc.
 const TURNS := 5.0
+const APART_U := 1.267 ## From one petal to the next, in the measure across a petal: TAU / ROUND / 0.32.
+const BRIM := 24
+const EYE := 1.7
 const FIRST := 8 ## Petals before the first whole turn. They run out behind the leaf with the elevator.
 const BEDS := 20 ## The banks are drawn in so many pieces, and those near the eye with finer flowers.
 const KINDS := 4 ## Of flowers.
@@ -245,6 +248,7 @@ func _souls(dice: RandomNumberGenerator) -> PackedFloat32Array:
 	var result := PackedFloat32Array()
 	for i: int in range(-FIRST, int(TURNS * ROUND * 0.94)):
 		var w := i / ROUND
+		var brim := _brim((i + 1) / ROUND)
 		var rows := rows_in(w)
 		var size := lerpf(1.9, 2.9, w / TURNS)
 		var wide := 61.0 * pow(1.19, w) * 0.315 # Half a petal, in meters.
@@ -254,10 +258,13 @@ func _souls(dice: RandomNumberGenerator) -> PackedFloat32Array:
 			var count := int(wide * reach * 2.0 / (size * 0.56))
 			for k: int in count:
 				var u := ((k + 0.25 + 0.5 * (row % 2) + dice.randf_range(-0.05, 0.05)) / count * 2.0 - 1.0) * reach
-				# The next petal stands in front there, and would leave only a halo to be seen.
-				var beside := absf(u - 1.267)
-				if u > 0.266 and v * (1.0 - 0.4 * pow(u, 2.3)) < 1.0 - 0.4 * pow(beside, 2.3) + 0.05:
-					continue
+				# The next petal stands before this one there. Whoever would show no more than a halo isn't seated.
+				var beside := (u - APART_U + 1.0) * BRIM
+				if beside >= 0.0:
+					var seat := petal_at(w, u, v)
+					var hidden := lerpf(brim[int(beside)], brim[int(beside) + 1], fposmod(beside, 1.0))
+					if (seat.y + 0.36 * size - EYE) / seat.x < hidden:
+						continue
 				if dice.randf() < 0.02:
 					continue
 				var kind := dice.randi_range(0, 3)
@@ -265,6 +272,41 @@ func _souls(dice: RandomNumberGenerator) -> PackedFloat32Array:
 					kind = 6 if dice.randf() < 0.45 else kind # Children sit lowest.
 				_add(result, Color(w, TAU * w, u, v), Color(kind / 8.0, dice.randf(), size * dice.randf_range(0.95, 1.05) / 8.0))
 	return result
+
+
+## How steeply someone in the middle of the lake looks up to the brim of a petal, from its one side (u is -1) to the
+## other, in so many steps.
+static func _brim(w: float) -> PackedFloat32Array:
+	var result := PackedFloat32Array()
+	for i: int in BRIM + 2:
+		var most := -1.0
+		for v: float in [0.6, 0.7, 0.8, 0.88, 0.94, 1.0] as Array[float]:
+			var at := petal_at(w, i / float(BRIM) - 1.0, v)
+			most = maxf(most, (at.y - EYE) / at.x)
+		result.append(most)
+	return result
+
+
+## How far out from the middle a place on an open petal is, and how high. As in d95.gdshaderinc.
+static func petal_at(w: float, u: float, v: float) -> Vector2:
+	var seed_ := _dice(Vector2(floorf(w * ROUND + 0.5), 3.0))
+	var tall := 29.0 * pow(1.22, w)
+	var side := absf(u)
+	var h := v * (1.0 - 0.40 * pow(side, 2.3) + 0.035 * exp(-side * side * 22.0))
+	var s := 1.0 - h
+	var out := 61.0 * pow(1.19, w) + tall * (-0.52 * s * s - 0.30 * s * h)
+	var up := (13.0 + 60.33 * (pow(1.22, w) - 1.0)) * (0.96 + 0.08 * seed_) - tall * (s * s + 0.86 * s * h)
+	var curl := smoothstep(0.8, 1.0, v)
+	var side_curl := smoothstep(0.76, 1.0, side) * smoothstep(0.25, 0.6, v)
+	var ruffle := sin(u * 4.6 + seed_ * 40.0) * 0.5 + sin(u * 9.0 + seed_ * 71.0) * 0.28
+	out += tall * (-0.075 * u * u * v + 0.05 * u + (0.15 * curl * curl + 0.07 * side_curl * side_curl) * (1.0 + 0.3 * ruffle))
+	return Vector2(out, up - tall * 0.055 * pow(curl, 3.0) + tall * 0.012 * ruffle * v * v)
+
+
+static func _dice(p: Vector2) -> float:
+	var q := Vector3(fposmod(p.x * 0.1031, 1.0), fposmod(p.y * 0.1030, 1.0), fposmod(p.x * 0.0973, 1.0))
+	q += Vector3.ONE * q.dot(Vector3(q.y, q.z, q.x) + Vector3.ONE * 33.33)
+	return fposmod((q.x + q.y) * q.z, 1.0)
 
 
 func _seraphs(dice: RandomNumberGenerator) -> PackedFloat32Array:
