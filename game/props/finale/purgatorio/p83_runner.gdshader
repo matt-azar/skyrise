@@ -1,0 +1,75 @@
+shader_type spatial;
+// The runners in the wall: marble that moves. All of a stride is in two pictures, see tools/finale/p83_runners.py.
+render_mode cull_disabled;
+#include "res://game/finale/finale_light.gdshaderinc"
+#include "p83_light.gdshaderinc"
+#include "p83_runner.gdshaderinc"
+
+uniform vec3 color : source_color = vec3(0.92, 0.89, 0.84);
+uniform vec3 inner : source_color = vec3(1.0, 0.86, 0.62); // The light in them.
+uniform float roughness : hint_range(0.0, 1.0) = 0.5;
+
+varying vec3 at;
+varying vec3 facing;
+varying vec3 own;
+varying float open;
+varying flat float inside;
+varying flat float tone;
+
+float grain(vec3 p) {
+	return fract(sin(dot(floor(p), vec3(12.99, 78.23, 37.72))) * 43758.55);
+}
+
+float cloud(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = mix(mix(grain(i), grain(i + vec3(1, 0, 0)), f.x), mix(grain(i + vec3(0, 1, 0)), grain(i + vec3(1, 1, 0)), f.x), f.y);
+	float b = mix(mix(grain(i + vec3(0, 0, 1)), grain(i + vec3(1, 0, 1)), f.x), mix(grain(i + vec3(0, 1, 1)), grain(i + vec3(1, 1, 1)), f.x), f.y);
+	return mix(a, b, f.z);
+}
+
+void vertex() {
+	int one;
+	int two;
+	float share;
+	p83_frames(INSTANCE_CUSTOM.x, one, two, share);
+	int id = int(UV.x + 0.5);
+	vec3 here = mix(p83_place(id, one), p83_place(id, two), share);
+	vec4 turned = mix(p83_normal(id, one), p83_normal(id, two), share);
+	own = p83_place(id, 0); // Veins stay with the body.
+	here.x *= INSTANCE_CUSTOM.y;
+	turned.x /= max(INSTANCE_CUSTOM.y, 0.05);
+	VERTEX = here;
+	NORMAL = normalize(turned.xyz);
+	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
+	open = turned.a;
+	inside = INSTANCE_CUSTOM.z;
+	tone = INSTANCE_CUSTOM.w;
+}
+
+void fragment() {
+	vec3 normal = normalize(FRONT_FACING ? facing : -facing);
+	float soft = cloud(own * 6.0 + tone * 20.0) * 0.6 + cloud(own * 23.0) * 0.4;
+	float vein = smoothstep(0.05, 0.0, abs(cloud(own * 3.0 + soft + tone * 9.0) - 0.5)) * 0.22;
+	vec3 stone = color * mix(0.86, 1.06, soft) * mix(vec3(0.97, 0.98, 1.02), vec3(1.03, 1.0, 0.95), tone) * (1.0 - vein);
+	float hollow = mix(0.42, 1.0, open);
+	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
+	vec2 out_ = normalize(at.xz); // The mountain hides what is behind it.
+	vec2 seen = vec2(p83_bars(at) * smoothstep(-0.3, 0.1, dot(out_, finale_key_a.xz)), smoothstep(-0.3, 0.1, dot(out_, finale_key_b.xz)));
+	vec3 light = finale_light(at, normal, open, seen, 0.22);
+	// Thin marble lets a low light through from behind.
+	float through = pow(max(dot(-view, finale_key_a.xyz), 0.0), 3.0) * seen.x * 0.35 + 0.0;
+	float edge = pow(1.0 - clamp(dot(normal, view), 0.0, 1.0), 2.5);
+	float spot = pow(max(dot(normal, normalize(view + finale_key_a.xyz)), 0.0), 40.0) * seen.x;
+	float moon = pow(max(dot(normal, normalize(view + finale_key_b.xyz)), 0.0), 30.0);
+	ALBEDO = stone * hollow;
+	NORMAL = normalize((VIEW_MATRIX * vec4(normal, 0.0)).xyz);
+	ROUGHNESS = roughness;
+	SPECULAR = 0.4;
+	AO = open;
+	EMISSION = stone * hollow * (light + finale_key_a_color.rgb * through * edge)
+			+ (finale_key_a_color.rgb * spot * 0.22 + finale_key_b_color.rgb * moon * 0.25) * open
+			+ inner * inside * (0.16 + 0.95 * edge + 0.35 * soft * soft) * mix(0.5, 1.0, open);
+}
