@@ -1,0 +1,99 @@
+class_name D89Doves
+extends Prop
+## Copper doves on a tree of myrtle, the birds and the tree of Venus. They turn toward whoever
+## comes near. One that is touched flies once round and comes back to its twig.
+
+const PERCHES: Array[Vector3] = [Vector3(0.485, 1.202, 0.15), Vector3(0.153, 1.434, 0.674), Vector3(-0.285, 1.668, 0.266), Vector3(-0.726, 1.327, -0.224), Vector3(-0.102, 1.55, -0.451), Vector3(0.58, 1.21, -0.538)] ## As tools/finale/land/d89.py prints them.
+const NEAR := 11.0
+
+var birds: Array[Node3D] = []
+
+var _wings: Array[Array] = []
+var _away: Array[bool] = []
+var _wait: Array[float] = []
+
+
+func _ready() -> void:
+	var hall := D89Hall.of(self)
+	part(D89Hall.mesh("d89_things", "branch"), Vector3.ZERO).material_override = hall.metal()
+	var body := D89Hall.mesh("d89_dove", "part_0_0")
+	var wing := D89Hall.mesh("d89_things", "wing")
+	var paints: Array[ShaderMaterial] = [hall.metal(Color("#f0b48c")), hall.metal(Color("#e79a6a")), hall.metal(Color("#f6cfae"))]
+	for i: int in PERCHES.size():
+		var bird := pivot(PERCHES[i] + Vector3.UP * 0.012)
+		bird.rotation.y = i * 2.1
+		part(body, Vector3.ZERO, bird).material_override = paints[i % 3]
+		var pair: Array[Node3D] = []
+		for side: float in [1.0, -1.0]:
+			var shoulder := pivot(Vector3(side * 0.045, 0.125, 0.045), bird)
+			var feathers := part(wing, Vector3.ZERO, shoulder)
+			feathers.material_override = paints[i % 3]
+			if side < 0.0:
+				feathers.scale.x = -1.0
+			pair.append(shoulder)
+		_wings.append(pair)
+		_fold(i, 1.0)
+		birds.append(bird)
+		_away.append(false)
+		_wait.append(0.2 + i * 0.3)
+		handle("Touch", Vector3(0.3, 0.34, 0.36), Vector3(0, 0.12, 0), func(_player: Player) -> void: _fly(i), bird)
+	var solid := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = 0.4
+	shape.height = 1.4
+	solid.shape = shape
+	solid.position.y = 0.7
+	add_child(solid)
+
+
+func _process(delta: float) -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null:
+		return
+	var at := to_local(player.global_position)
+	if at.length() > NEAR:
+		return
+	for i: int in birds.size():
+		_wait[i] -= delta
+		if _away[i] or _wait[i] > 0.0:
+			continue
+		var to := at - birds[i].position
+		var turn := wrapf(atan2(to.x, to.z) - birds[i].rotation.y, -PI, PI)
+		_wait[i] = randf_range(0.25, 0.9)
+		if absf(turn) > 0.12: # In small quick steps, as birds do.
+			create_tween().tween_property(birds[i], "rotation:y", birds[i].rotation.y + clampf(turn, -0.7, 0.7), 0.09)
+
+
+## 1 is folded, 0 spread, and less than 0 raised.
+func _fold(i: int, much: float, lift := 0.0) -> void:
+	for k: int in 2:
+		var side := 1.0 if k == 0 else -1.0
+		var wing := _wings[i][k] as Node3D
+		wing.rotation = Vector3(0.10 * much, side * 1.05 * much, side * (lift - 1.05 * much))
+		wing.scale = Vector3.ONE * lerpf(1.25, 0.95, much)
+
+
+func _fly(i: int) -> void:
+	if _away[i]:
+		return
+	_away[i] = true
+	sound("d89_wings", birds[i].position, -2.0)
+	var from := birds[i].position
+	var start := atan2(from.x, from.z)
+	var tween := create_tween()
+	tween.tween_method(func(x: float) -> void:
+		var out := sin(x * PI)
+		var a := start + smoothstep(0.0, 1.0, x) * TAU
+		var far := lerpf(Vector2(from.x, from.z).length(), 3.4, sqrt(out))
+		var to := Vector3(sin(a) * far, from.y + 1.7 * out + 0.12 * sin(x * 60.0) * out, cos(a) * far)
+		var way := to - birds[i].position
+		if way.length() > 0.002 and x < 0.97:
+			birds[i].rotation = Vector3(-asin(clampf(way.normalized().y, -0.5, 0.5)), atan2(way.x, way.z), 0.35 * out)
+		birds[i].position = to
+		_fold(i, 1.0 - smoothstep(0.0, 0.06, x) * (1.0 - smoothstep(0.94, 1.0, x)), 0.85 * sin(x * 88.0) * minf(out * 5.0, 1.0)), 0.0, 1.0, 5.2)
+	tween.tween_callback(func() -> void:
+		birds[i].position = from
+		birds[i].rotation = Vector3(0, birds[i].rotation.y, 0)
+		_fold(i, 1.0)
+		_away[i] = false
+		sound("d89_coo", from, -4.0))
