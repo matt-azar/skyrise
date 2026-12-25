@@ -502,12 +502,18 @@ static func _read(floor_id: String) -> Reading:
 		compile(floor_id)
 		# A floor's many props are read side by side, and the floor then finds them.
 		var paths: Array[String] = []
+		QuickScenes.missed() # Those may have been in use for long.
 		for entry: String in ResourceLoader.get_dependencies("res://floors/%s/generated.tscn" % floor_id):
 			paths.append(entry.get_slice("::", 2) if "::" in entry else entry)
 		for path: String in Building.read_json(LOADS).get(floor_id, []):
 			if path not in paths and ResourceLoader.exists(path):
 				paths.append(path)
+		paths.append("res://floors/%s/generated.tscn" % floor_id)
 		found.kept = _read_together(paths)
+		var read := QuickScenes.missed() # Quicker the next time.
+		for thing: Resource in found.kept:
+			if thing != null and thing.resource_path in read and not _is_closing:
+				QuickScenes.keep(thing.resource_path, thing as PackedScene)
 		if _is_closing:
 			return found
 	var lit := Building.lit_path(floor_id)
