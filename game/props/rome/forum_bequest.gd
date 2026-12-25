@@ -18,10 +18,7 @@ var _held := 0.0
 
 func _ready() -> void:
 	remember()
-	var made := BowlingAssembly.new()
-	made.lathe([Vector2(0.03, 0), Vector2(0.034, 0.006), Vector2(0.012, 0.02), Vector2(0.012, 0.035), Vector2(0.045, 0.055), Vector2(0.056, 0.1), Vector2(0.052, 0.1), Vector2(0.04, 0.06), Vector2(0, 0.055)], CUP, "#7a5a30 r0.42 m0.85", Vector3.ZERO, 20)
-	made.ball(Vector3(0.09, 0.03, 0.09), CUP + Vector3(0, 0.09, 0), "#b9b4a6 r0.35 m0.8")
-	part(made.build(), Vector3.ZERO)
+	part(RomeFinds.mesh("bowl_red"), CUP).scale = Vector3.ONE * 0.62
 	var one := Blocks.cylinder_mesh(Vector3(0.021, 0.0032, 0.021), "#c2bcae r0.32 m0.8")
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
@@ -33,6 +30,17 @@ func _ready() -> void:
 		var pile := i / PILE
 		var at := Vector3(-0.17 + (pile % 5) * 0.085, 0.0016 + (i % PILE) * 0.0033, -0.1 + (pile / 5) * 0.1 - 0.0)
 		many.set_instance_transform(i, Transform3D(Basis(Vector3.UP, dice.randf() * TAU), BOARD + at + Vector3(dice.randf_range(-0.0015, 0.0015), 0.004, dice.randf_range(-0.0015, 0.0015))))
+	var spare := MultiMesh.new() # The rest of the money, heaped in the bowl
+	spare.transform_format = MultiMesh.TRANSFORM_3D
+	spare.mesh = one
+	spare.instance_count = 60
+	for i: int in 60:
+		var out := 0.036 * sqrt(dice.randf())
+		var way := dice.randf() * TAU
+		spare.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(dice.randf_range(-0.5, 0.5), way, dice.randf_range(-0.5, 0.5))), CUP + Vector3(cos(way) * out, 0.03 + 0.022 * (1.0 - out / 0.036) + 0.0002 * i, sin(way) * out)))
+	var heap := MultiMeshInstance3D.new()
+	heap.multimesh = spare
+	add_child(heap)
 	_coins = MultiMeshInstance3D.new()
 	_coins.multimesh = many
 	_coins.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC

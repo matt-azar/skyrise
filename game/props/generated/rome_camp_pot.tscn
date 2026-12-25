@@ -1,18 +1,15 @@
 [gd_scene format=4]
-; built from 150222f701b06aabaea45eb03d33b08a as 5a800a76f597ac7bcfec5dbdb3ac5619
+; built from b9623b9b3715843f0cd1374ae713e802 as 0b47f2d6eefff19aa562ffb21c8fe44e
 
-[ext_resource type="PackedScene" path="res://art/models/stone_fire_pit/stone_fire_pit.gltf" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/rome/camp_pot.gd" id="ext_2"]
+[ext_resource type="Material" path="res://art/materials/rome_bark.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/stone_fire_pit/stone_fire_pit.gltf" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/rome/camp_pot.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_3d91dbb960"]
 resource_name = "#34322f r0.6 m0.6"
 albedo_color = Color(0.20392157, 0.19607843, 0.18431373, 1)
 metallic = 0.6
 roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="paint_7bbb0a3d1e"]
-resource_name = "#2a1c13 r1"
-albedo_color = Color(0.16470589, 0.10980392, 0.07450981, 1)
 
 [sub_resource type="StandardMaterial3D" id="paint_22cc11ab50"]
 resource_name = "#ff4c14 g1.1"
@@ -43,8 +40,8 @@ _surfaces = [{
 "index_count": 420,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcABQAIAAkABQAJAAYACgALAAwACgAMAA0ADgAPABAADgAQABEADwASABMADwATABAAFAAAAAMAFAADABUAFgAXABgAFgAZABcAFgAaABkAFgAbABoAFgAcABsAFgAdABwAFgAYAB0AHgAfACAAHgAgACEAHgAhACIAHgAiACMAHgAjACQAHgAkACUAHgAlAB8AJgAnACgAJgAoACkAKgArACwAKgAsAC0AKwAuAC8AKwAvACwAMAAxADIAMAAyADMANAA1ADYANAA2ADcANQA4ADkANQA5ADYAOgAmACkAOgApADsAPAA9AD4APAA/AD0APABAAD8APABBAEAAPABCAEEAPABDAEIAPAA+AEMARABFAEYARABGAEcARABHAEgARABIAEkARABJAEoARABKAEsARABLAEUATABNAE4ATABOAE8AUABRAFIAUABSAFMAVABVAFYAVABWAFcAVQBYAFkAVQBZAFYAWgBbAFwAWgBcAF0AWwBeAF8AWwBfAFwAYABMAE8AYABPAGEAYgBjAGQAYgBlAGMAYgBmAGUAYgBnAGYAYgBoAGcAYgBpAGgAYgBkAGkAagBrAGwAagBsAG0AagBtAG4AagBuAG8AagBvAHAAagBwAHEAagBxAGsAcgBzAHQAcgB0AHUAdgB3AHgAdgB4AHkAdwB6AHsAdwB7AHgAfAB9AH4AfAB+AH8AfQCAAIEAfQCBAH4AggCDAIQAggCEAIUAhgByAHUAhgB1AIcAiACJAIoAiACLAIkAiACMAIsAiACNAIwAiACOAI0AiACPAI4AiACKAI8AkACRAJIAkACSAJMAkACTAJQAkACUAJUAkACVAJYAkACWAJcAkACXAJEAmACZAJoAmACaAJsAmQCcAJ0AmQCdAJoAngCfAKAAngCgAKEAogCjAKQAogCkAKUAowCmAKcAowCnAKQAqACpAKoAqACqAKsAqQCsAK0AqQCtAKoArgCvALAArgCxAK8ArgCyALEArgCzALIArgC0ALMArgC1ALQArgCwALUAtgC3ALgAtgC4ALkAtgC5ALoAtgC6ALsAtgC7ALwAtgC8AL0AtgC9ALcA"),
 "lods": [0.0604375, PackedByteArray("AQACABUABAAIAAcACAAJAAcACgALAAwACgAMAA0ADgASABEAEgATABEAFAABABUAHQAaABcAHQAbABoAIgAlACAAIgAjACUAJwAoADsAKgAuAC0ALgAvAC0AMAAxADIAMAAyADMANAA4ADcAOAA5ADcAOgAnADsAPQBBAEAAPQBDAEEASwBGAEgASwBIAEkATQBOAGEAUABRAFIAUABSAFMAVABYAFcAWABZAFcAWgBeAF0AXgBfAF0AYABNAGEAYwBnAGUAYwBpAGcAbwBxAGwAbwBsAG0AcwB0AHUAdgB6AHkAegB7AHkAfACAAH8AgACBAH8AggCDAIQAggCEAIUAhgBzAHUAhgB1AIcAiQCOAIwAiQCPAI4AlwCRAJIAlwCSAJQAlwCUAJYAmACZAJoAmACaAJsAmQCcAJ0AmQCdAJoAngCfAKAAngCgAKEAogCjAKUAowCmAKcAowCnAKUAqACpAKsAqQCsAK0AqQCtAKsAswCvALAAswCxAK8AswCyALEAswC1ALQAswCwALUAtwC4ALkAtwC5ALoAtwC6ALwA")],
-"material": SubResource("paint_7bbb0a3d1e"),
-"name": "#2a1c13 r1",
+"material": ExtResource("ext_1"),
+"name": "rome_bark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 190,
@@ -69,7 +66,7 @@ blend_shape_mode = 0
 size = Vector3(0.95, 0.9, 0.95)
 
 [node name="RomeCampPot" type="StaticBody3D" unique_id=742557595]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")
@@ -78,5 +75,5 @@ mesh = SubResource("box_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("box_2")
 
-[node name="StoneFirePit2" parent="." unique_id=2106719376 instance=ExtResource("ext_1")]
+[node name="StoneFirePit2" parent="." unique_id=2106719376 instance=ExtResource("ext_2")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)

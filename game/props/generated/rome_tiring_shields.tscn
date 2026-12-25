@@ -1,10 +1,7 @@
 [gd_scene format=4]
-; built from 2be4d7acbee72722855e8c56d86213b9 as 00075a06a196656eeb889ddc5e0003e2
+; built from d716de0f87abd876bf635aebb1b7bdc8 as 0cd4013e21b704665e0c872d6342b2de
 
-[sub_resource type="StandardMaterial3D" id="paint_3da208750d"]
-resource_name = "#5f3f26 r0.7"
-albedo_color = Color(0.37254903, 0.24705882, 0.14901961, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
 
 [sub_resource type="StandardMaterial3D" id="paint_80f15dc809"]
 resource_name = "#9ba0a0 r0.4 m0.7"
@@ -42,8 +39,8 @@ _surfaces = [{
 "index_count": 168,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAQAEAAUAAQAFAAIABgAHAAgABgAIAAkACgALAAwACgAMAA0ACwAOAA8ACwAPAAwAEAARABIAEAASABMAEQAUABUAEQAVABIAFgAXABgAFgAZABcAFgAaABkAFgAbABoAFgAcABsAFgAdABwAFgAYAB0AHgAfACAAHgAgACEAHgAhACIAHgAiACMAHgAjACQAHgAkACUAHgAlAB8AJgAnACgAJgAoACkAJwAqACsAJwArACgALAAtAC4ALAAuAC8ALQAwADEALQAxAC4AMgAzADQAMgA0ADUANgA3ADgANgA4ADkANwA6ADsANwA7ADgAPAA9AD4APAA/AD0APABAAD8APABBAEAAPABCAEEAPABDAEIAPAA+AEMARABFAEYARABGAEcARABHAEgARABIAEkARABJAEoARABKAEsARABLAEUA"),
 "lods": [0.08263059, PackedByteArray("AAAEAAMABAAFAAMABgAHAAgABgAIAAkACgAOAA0ADgAPAA0AEAAUABIAEAASABMAFAAVABIAHAAZABgAHAAaABkAJQAfACEAJQAhACIAJQAiACQAJgAnACkAJwAqACsAJwArACkALAAwAC8AMAAxAC8AMgAzADQAMgA0ADUANgA6ADkAOgA7ADkAPQBBAD8APQBCAEEAPQA+AEIARQBHAEkARQBJAEoA")],
-"material": SubResource("paint_3da208750d"),
-"name": "#5f3f26 r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 76,

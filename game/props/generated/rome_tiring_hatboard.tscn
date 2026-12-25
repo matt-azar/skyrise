@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 8ef84d246c5b16041f9d5e661bce558d as 8fdaa3ad474ac040cf35aa2040a6584d
+; built from 095e4b165cbc2f4a17ee612e93ec13ed as 4d0ea0298edb29d37db961ce37ca9493
 
-[ext_resource type="Script" path="res://game/props/rome/tiring_rail.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_3da208750d"]
-resource_name = "#5f3f26 r0.7"
-albedo_color = Color(0.37254903, 0.24705882, 0.14901961, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/tiring_rail.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_2be514b61b"]
 resource_name = "#8a6a48 r0.9"
@@ -36,8 +32,8 @@ _surfaces = [{
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
 "lods": [0.15748014, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A")],
-"material": SubResource("paint_3da208750d"),
-"name": "#5f3f26 r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,
@@ -98,7 +94,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [node name="RomeTiringHatboard" type="StaticBody3D" unique_id=87082361]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

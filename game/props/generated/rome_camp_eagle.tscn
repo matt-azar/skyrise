@@ -1,10 +1,8 @@
 [gd_scene format=4]
-; built from bf22907190227b7159c2f3f8964bfc34 as adcef5b38bea503c80873225f63ca91c
+; built from 47745b898ca836108aa5549c9b877f46 as a2a5c3e14767487b03f79cdffdb41c05
 
-[sub_resource type="StandardMaterial3D" id="paint_a66e77ef92"]
-resource_name = "#6b4a2f r0.75"
-albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
-roughness = 0.75
+[ext_resource type="Material" path="res://art/materials/rome_bark.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_883ee3c410"]
 resource_name = "#b8923f r0.35 m0.9"
@@ -18,10 +16,6 @@ albedo_color = Color(0.47843137, 0.3529412, 0.1882353, 1)
 metallic = 0.85
 roughness = 0.42
 
-[sub_resource type="StandardMaterial3D" id="paint_615153c474"]
-resource_name = "#43331f r1"
-albedo_color = Color(0.2627451, 0.2, 0.12156863, 1)
-
 [sub_resource type="ArrayMesh" id="box_1"]
 _surfaces = [{
 "aabb": AABB(-0.0225, 0, -0.0225, 0.045, 2.75, 0.045),
@@ -30,8 +24,8 @@ _surfaces = [{
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAHAAgAAAAIAAkAAAAJAAoAAAAKAAsAAAALAAwAAAAMAA0ADgAPABAADgARAA8AEAASABMAEAAPABIAEwAUABUAEwASABQAFQAWABcAFQAUABYAGAAZABoAGAAbABkAGgAcAB0AGgAZABwAHQAeAB8AHQAcAB4AHwAgACEAHwAeACAAIgAjACQAIgAlACMAJAAmACcAJAAjACYAKAApACoAKAArACkAKgAsAC0AKgApACwALgAvADAAMAAvADEAMQAvADIAMgAvADMAMwAvADQANAAvADUANQAvADYANgAvADcANwAvADgAOAAvADkAOQAvADoAOgAvADsA"),
 "lods": [0.03299604, PackedByteArray("AAABAAMAAAADAAUAAAAFAAcAAAAHAAkAAAAJAAsAAAALAA0ADgARABMAEwARABIAEwASABcAFwASABYAGAAbAB0AHQAbABwAHQAcACEAIQAcACAAIgAlACcAJwAlACYAKAArAC0ALQArACwALgAvADEAMQAvADMAMwAvADUANQAvADcANwAvADkAOQAvADsA"), 0.15290277, PackedByteArray("AAABAAUAAAAFAAkAAAAJAAsAAAALAA0ADgARABYADgAWABcAGAAbACAAGAAgACEAIgAlACcAJwAlACYAKAArAC0ALQArACwALgAvADMAMwAvADcANwAvADkAOQAvADsA")],
-"material": SubResource("paint_a66e77ef92"),
-"name": "#6b4a2f r0.75",
+"material": ExtResource("ext_2"),
+"name": "rome_timber_moving",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 60,
@@ -69,8 +63,8 @@ _surfaces = [{
 "index_count": 63,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUABgAIAAkABgAFAAgACgALAAwACgANAAsADgAPABAADgARAA8AEAASABMAEAAPABIAFAAVABYAFAAXABUAAwAYAAEABwAZAAUABQAaAAgADQAbAAsAEQAcAA8ADwAdABIAFwAeABUA"),
 "lods": [0.12148079, PackedByteArray("AAADAAIABAAaAAYABgAaAAkADgAdABAAEAAdABMAFAAVABYAAwAYAAIACgAbAAwAFAAeABUA")],
-"material": SubResource("paint_615153c474"),
-"name": "#43331f r1",
+"material": ExtResource("ext_1"),
+"name": "rome_bark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 31,

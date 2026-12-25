@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from 0c4ebaaef3cda084874125c9cd0029df as 05b078217e3567ec9de784d8c58debec
+; built from 2b439a50a40d3824931b5a756a1c8346 as 30987dd091e2eb8578ccd9c269772c4a
 
-[ext_resource type="Script" path="res://game/props/rome/tiring_rack.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_3da208750d"]
-resource_name = "#5f3f26 r0.7"
-albedo_color = Color(0.37254903, 0.24705882, 0.14901961, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/tiring_rack.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_a73657fcb9"]
 resource_name = "#38241a r0.75"
@@ -25,8 +21,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_3da208750d"),
-"name": "#5f3f26 r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -60,7 +56,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [node name="RomeTiringRack" type="StaticBody3D" unique_id=1472189397]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

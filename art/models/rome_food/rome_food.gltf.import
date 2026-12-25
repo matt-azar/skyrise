@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bx2kw38xrjjtx"
-path="res://.godot/imported/rome_caesar_cloak.glb-33dce02e06b681695d7facfe2ea900eb.scn"
+uid="uid://gwxvakqwqxym"
+path="res://.godot/imported/rome_food.gltf-afa7b6aa60638d040709bc2b5cb664c5.scn"
 
 [deps]
 
-source_file="res://art/models/rome_caesar_cloak/rome_caesar_cloak.glb"
-dest_files=["res://.godot/imported/rome_caesar_cloak.glb-33dce02e06b681695d7facfe2ea900eb.scn"]
+source_file="res://art/models/rome_food/rome_food.gltf"
+dest_files=["res://.godot/imported/rome_food.gltf-afa7b6aa60638d040709bc2b5cb664c5.scn"]
 
 [params]
 

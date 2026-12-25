@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from ee6758bb8e52963b3044938e900547b2 as 456d535483e4a238320a872686131623
+; built from fee152f2f7b5a17e0e6828e175d51ea4 as 91a8f287bbd0090e4e1c7be9b05b6935
 
-[ext_resource type="Script" path="res://game/props/rome/capitol_capsa.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/capitol_capsa.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_cc5902f099"]
 resource_name = "#5a3a22 r0.75"
@@ -13,11 +14,6 @@ resource_name = "#7a5a30 r0.42 m0.85"
 albedo_color = Color(0.47843137, 0.3529412, 0.1882353, 1)
 metallic = 0.85
 roughness = 0.42
-
-[sub_resource type="StandardMaterial3D" id="paint_8289e5566a"]
-resource_name = "#3b271a r0.7"
-albedo_color = Color(0.23137255, 0.15294118, 0.101960786, 1)
-roughness = 0.7
 
 [sub_resource type="ArrayMesh" id="box_1"]
 _surfaces = [{
@@ -52,8 +48,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 180,
 "index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAXABUAFAAYABcAFAAZABgAFAAWABkAGgAbABwAGgAcAB0AGgAdAB4AGgAeAB8AGgAfABsAIAAhACIAIAAiACMAJAAlACYAJAAmACcAKAApACoAKAAqACsALAAtAC4ALAAuAC8AMAAxADIAMAAyADMANAA1ADYANAA3ADUANAA4ADcANAA5ADgANAA2ADkAOgA7ADwAOgA8AD0AOgA9AD4AOgA+AD8AOgA/ADsAQABBAEIAQABCAEMARABFAEYARABGAEcASABJAEoASABKAEsATABNAE4ATABOAE8AUABRAFIAUABSAFMAVABVAFYAVABXAFUAVABYAFcAVABZAFgAVABWAFkAWgBbAFwAWgBcAF0AWgBdAF4AWgBeAF8AWgBfAFsA"),
-"material": SubResource("paint_8289e5566a"),
-"name": "#3b271a r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 96,
@@ -65,7 +61,7 @@ blend_shape_mode = 0
 size = Vector3(0.3, 0.36, 0.3)
 
 [node name="RomeCapitolCapsa" type="StaticBody3D" unique_id=2143505819]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

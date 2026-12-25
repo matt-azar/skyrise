@@ -44,6 +44,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
 - A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
 - A prop's `models` places downloaded models beside its boxes, with `at`, `turn`, `scale` and `only` (one node of the file). The material `"none"` makes a box solid but unseen, for the shape of a model.
+- The shape `model` puts one part of a downloaded model (`scene` and `only`) among a prop's boxes, and merges it with them. Parts that share a material are drawn as one, so many small things cost little. `tools/rome/finds.py` packs scans that way, and is worth copying for another floor.
 - `tools/floor_kit.py` has short names for writing a floor's data from Python. `tools/assets/get.py` fetches one texture or model and records it.
 - A floor can have several storeys. See "Floors with several storeys" below.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.

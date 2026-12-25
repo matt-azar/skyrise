@@ -2281,7 +2281,7 @@ art/sounds/suburb_*.ogg and loop_suburb_*.ogg,Made by tools/audio/suburb.py,Made
 art/textures/gym_rubber/,Rubber004,https://ambientcg.com/view?id=Rubber004,Lennart Demes,CC0
 art/textures/gym_baths/,"Waves, light on a pool floor, digits and a footprint drawn by tools/gym/baths_textures.py",Made for Skyrise,Skyrise,Own work
 art/sounds/gym_baths_*.ogg,Made by tools/audio/gym_baths.py,Made for Skyrise,Skyrise,Own work
-art/sounds/loop_gym_baths_*.ogg,"Made by tools/audio/gym_baths.py; the tape's tune was written for Skyrise",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_gym_baths_*.ogg,Made by tools/audio/gym_baths.py; the tape's tune was written for Skyrise,Made for Skyrise,Skyrise,Own work
 art/voices/gym_baths/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/textures/gym_court/,The basketball's skin drawn by tools/gym/court_ball.py,Made for Skyrise,Skyrise,Own work
 art/sounds/gym_court_bounce_*.ogg,Basketball bounces cut from a recording of two people playing and mixed with a made-up wooden floor by tools/audio/gym_court.py,https://archive.org/details/aporee_55183_63073,kaoss012,Public domain
@@ -2290,13 +2290,6 @@ art/sounds/loop_gym_court_*.ogg,Vacuum and dust mop made by tools/audio/gym_cour
 art/textures/gym_graphics/posters.webp,"Eighteen posters for the Lapwing Athletic Club, drawn by tools/gym/graphics_sheets.py",Made for Skyrise,Skyrise,Own work
 art/textures/gym_graphics/signs.webp,"Signs, directories and rules for the Lapwing Athletic Club, drawn by tools/gym/graphics_sheets.py",Made for Skyrise,Skyrise,Own work
 art/textures/gym_graphics/mosaic.webp,"The club's lapwing in tiles, drawn by tools/gym/graphics_sheets.py",Made for Skyrise,Skyrise,Own work
-art/textures/gym_graphics/photos.webp,"Five team photographs, drawn by tools/gym/graphics_sheets.py",Made for Skyrise,Skyrise,Own work
-art/textures/gym_graphics/photos.webp,"High dive: F.A. Mullen - diving, 1913 (cropped, printed in two colors)",https://www.loc.gov/item/2014694141/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
-art/textures/gym_graphics/photos.webp,"Hurdles: J.J. Eller wins 120 yd. Hurdle, 1911 (cropped, printed in two colors)",https://www.loc.gov/item/2014689659/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
-art/textures/gym_graphics/photos.webp,"Pole vault: G. Dukes, Y.M.C.A., Brooklyn, 1908 (cropped, printed in two colors)",https://www.loc.gov/item/2014682154/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
-art/textures/gym_graphics/photos.webp,"Rowing machines: Columbia Squad at rowing machines, about 1910 to 1915 (cropped, printed in two colors)",https://www.loc.gov/item/2014690021/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
-art/textures/gym_graphics/photos.webp,"Fencing lesson: Women fencing, 1908 (cropped, printed in two colors)",https://www.loc.gov/item/2014681329/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
-art/textures/gym_graphics/photos.webp,"High jump: G.A. Pelletier, about 1915 to 1920 (cropped, printed in two colors)",https://www.loc.gov/item/2014702703/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
 art/textures/gym_graphics/photos.webp,"Women's swimming races, Sheepshead Bay, about 1910 to 1915 (cropped, printed in two colors)",https://www.loc.gov/item/2014699712/,Bain News Service,"Public domain, no known restrictions (Library of Congress)"
 art/sounds/gym_hall_bar.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
 art/sounds/gym_hall_beam.ogg,Made by tools/audio/gym_hall.py,Made for Skyrise,Skyrise,Own work
@@ -2379,28 +2372,28 @@ art/textures/gym_ring/studio_bend.jpg,Drawn by tools/assets/gym_ring_posters.py,
 art/textures/gym_ring/studio_breathe.jpg,Drawn by tools/assets/gym_ring_posters.py,Made for Skyrise,Skyrise,Own work
 art/voices/gym_ring/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
 art/sounds/gym_training_bar.ogg,"The bar drops back into its hooks: one end, then the other",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_beam.ogg,"Gym beam sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_bell.ogg,"The interval bell: one clean stroke",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_beam.ogg,Gym beam sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_bell.ogg,The interval bell: one clean stroke,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/sounds/gym_training_breath.ogg,"Out, with effort",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_buzz.ogg,"The lap clock's buzzer",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_card.ogg,"Gym card sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_catch.ogg,"Gym catch sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_chalk.ogg,"Gym chalk sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_flip.ogg,"A folding seat",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_lever.ogg,"Gym lever sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_pin.ogg,"Gym pin sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_plate.ogg,"An iron plate slides onto the sleeve and meets the one before",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_slide.ogg,"The seat rolls back down its rail",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_split.ogg,"Gym split sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_spray.ogg,"Gym spray sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_stack.ogg,"Gym stack sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_step.ogg,"One tread of the climber sinks on its piston",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_buzz.ogg,The lap clock's buzzer,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_card.ogg,Gym card sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_catch.ogg,Gym catch sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_chalk.ogg,Gym chalk sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_flip.ogg,A folding seat,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_lever.ogg,Gym lever sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_pin.ogg,Gym pin sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_plate.ogg,An iron plate slides onto the sleeve and meets the one before,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_slide.ogg,The seat rolls back down its rail,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_split.ogg,Gym split sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_spray.ogg,Gym spray sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_stack.ogg,Gym stack sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_step.ogg,One tread of the climber sinks on its piston,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/sounds/gym_training_stroke.ogg,"A pull on the rowing machine: chain, then the wheel takes the air",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_thud.ogg,"A heavy leather ball on rubber",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_tick.ogg,"Gym tick sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/gym_training_wipe.ogg,"Gym wipe sound",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_thud.ogg,A heavy leather ball on rubber,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_tick.ogg,Gym tick sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/gym_training_wipe.ogg,Gym wipe sound,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/sounds/loop_gym_training_belt.ogg,"A treadmill's motor, its belt and the seam coming round",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
-art/sounds/loop_gym_training_fan.ogg,"The bicycle's wheel is a fan. This is most of the wind indoors",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
+art/sounds/loop_gym_training_fan.ogg,The bicycle's wheel is a fan. This is most of the wind indoors,Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/sounds/loop_gym_training_radio.ogg,"Lap of Honor: an upbeat tune for flutes that are not there. Original, for Skyrise",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/sounds/loop_gym_training_shaker.ogg,"The belt machine, which has never helped anybody",Made for Skyrise with tools/audio/gym_training.py,Skyrise,Own work
 art/textures/gym_training/track_paint.png,"Stencils for the running track, lettered with Righteous",Made for Skyrise with tools/assets/gym_training.py,Skyrise,Own work
@@ -2729,29 +2722,6 @@ game/props/haunted/under/skull.obj,Sculpted by tools/assets/haunted_under.py,Mad
 game/props/haunted/under/skull_front.obj,Sculpted by tools/assets/haunted_under.py,Made for Skyrise,Skyrise,Own work
 art/textures/haunted_under/,Drawn by tools/assets/haunted_under.py,Made for Skyrise,Skyrise,Own work
 art/textures/haunted_under_rubble/,medieval_blocks_02,https://polyhaven.com/a/medieval_blocks_02,Rob Tuytel,CC0
-art/textures/haunted_attic/cartes.webp,"Portrait of Man Leaning Away from Camera (late 1840s), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2003.296,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Unknown Male Sitter (c. 1860), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/1996.356,"Antoine-Samuel Adam-Salomon (French, 1818–1881)",CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Artist (or Assistant) with Pipe (1853–1857), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/1998.174,Frank Chauvassaignes (French),CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Young Woman in Pantalettes (c. 1855), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2003.297,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Portrait of a Woman (1860s), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2022.13,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Untitled (Portrait of a Woman) (1879), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2017.8.2,"Etienne Carjat (French, 1828–1906)",CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Husband (c. 1860–65), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2022.11.b,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Wife (c. 1860–65), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2022.11.a,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Portrait of a Young Boy (c. 1848), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/1998.9,"Louis-Adolphe Humbert de Molard (French, 1800–1874)",CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Priest, France (c. 1840s–50s), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.76,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Monkey on Branch (c. 1855), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.53,"Louis Jules Duboscq-Soleil (French, 1817–1886)",CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Mother and Child (c. 1860–65), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2002.31,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Child with Drum (1850s), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2002.33,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Seated boy in tasseled cap (c. 1858–61), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.91,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Three Carpenters (c. 1858–65), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.74,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Urban Worker Smoking Tyrolean Pipe (c. 1855), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.87,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Poodle (c. 1861–63), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.83,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Woman with elaborate nautical backdrop (c. 1860–65), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.90,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Child in off-shoulder polka dot dress (c. 1860–65), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.93,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Shakespearean Actor (c. 1858–1862), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.49,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Seated old woman (c. 1864–65), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.89,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Boy with hobby horse (c. 1862–65), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2021.95,Unknown photographer,CC0 (Cleveland Museum of Art Open Access)
-art/textures/haunted_attic/cartes.webp,"Untitled (marriage portrait) (early 1880s), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2022.355,"H.J. Neick (American, active 1883–1904)",CC0 (Cleveland Museum of Art Open Access)
 art/textures/haunted_attic/cartes.webp,"Untitled (seated portrait of two men, one with a book, the other reading a magazine) (1880s-1890s), one of the sitters on Mr. Finch's wall, also in changed.webp",https://clevelandart.org/art/2022.351,"A.H. Fell (American, 19th century)",CC0 (Cleveland Museum of Art Open Access)
 art/textures/haunted_attic/moth.png,Drawn by tools/assets/haunted_attic.py,Made for Skyrise,Skyrise,Own work
 art/textures/haunted_attic/lift.webp,Drawn by tools/assets/haunted_attic.py,Made for Skyrise,Skyrise,Own work
@@ -3375,16 +3345,14 @@ art/models/brass_vase_02/,brass_vase_02,https://polyhaven.com/a/brass_vase_02,Ri
 art/models/ceramic_vase_02/,ceramic_vase_02,https://polyhaven.com/a/ceramic_vase_02,James Ray Cock,CC0
 art/models/ceramic_vase_04/,ceramic_vase_04,https://polyhaven.com/a/ceramic_vase_04,James Ray Cock,CC0
 art/models/folding_wooden_stool/,folding_wooden_stool,https://polyhaven.com/a/folding_wooden_stool,Ulan Cabanilla,CC0
-art/models/wooden_bowl_01/,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
-art/models/treasure_chest/,treasure_chest,https://polyhaven.com/a/treasure_chest,Rico Cilliers,CC0
 art/models/stone_fire_pit/,stone_fire_pit,https://polyhaven.com/a/stone_fire_pit,Sebastian Platen,CC0
-art/models/rome_*/,"Veiled marble figures and a covered bier made by tools/rome/statues.py",Made for Skyrise,Skyrise,Own work
-art/sounds/*rome_*.ogg,"Thunder and fire made by tools/audio/rome.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_*/,Veiled marble figures and a covered bier made by tools/rome/statues.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_*.ogg,Thunder and fire made by tools/audio/rome.py,Made for Skyrise,Skyrise,Own work
 data/julius_caesar/play.json,"Julius Caesar, cut into scenes by tools/rome/play.py",https://www.gutenberg.org/ebooks/1522,William Shakespeare,Public domain
 art/voices/rome_forum*/,"The speeches over Caesar and the citizens' answers, spoken by tools/audio/voices.py with Kokoro voices",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_forum_*.ogg,"The Forum's crowd, footsteps, water and bell made by tools/audio/rome_forum.py",Made for Skyrise,Skyrise,Own work
-art/models/rome_street_cat/,"A sleeping cat made by tools/rome/street_cat.py",Made for Skyrise,Skyrise,Own work
-art/sounds/*rome_street_*.ogg,"Sounds of the street in Rome made by tools/audio/rome_street.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_street_cat/,A sleeping cat made by tools/rome/street_cat.py,Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_street_*.ogg,Sounds of the street in Rome made by tools/audio/rome_street.py,Made for Skyrise,Skyrise,Own work
 art/voices/rome_street/,"Lines from Julius Caesar and one of our own, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
 art/models/rome_tiber_*/,"Scarfs, reliefs, garlands, a coronet, reeds and a boat made by tools/rome/tiber_models.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_tiber_*.ogg,"The river, the crowd and the race made by tools/audio/rome_tiber.py",Made for Skyrise,Skyrise,Own work
@@ -3392,12 +3360,13 @@ art/models/rome_brutus/,"Fruit trees, grass, ivy, cloaks, hats and fruit grown b
 art/pictures/rome_brutus/,"Letters in several hands written by tools/rome/brutus_letters.py, and the garden table and calendar drawn by brutus_boards.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_brutus_*.ogg,"The orchard, the clock and the street behind the door, made by tools/audio/rome_brutus.py",Made for Skyrise,Skyrise,Own work
 art/voices/rome_brutus/,"Lines of the play, spoken by kokoro voices with tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
-art/models/rome_capitol_*/,"Empty cloaks and Caesar's mantle made by tools/rome/capitol_cloth.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_capitol_*/,Empty cloaks and Caesar's mantle made by tools/rome/capitol_cloth.py,Made for Skyrise,Skyrise,Own work
 art/textures/rome_capitol/,"Floor medallion, lantern figures and drawings of portents made by tools/rome/capitol_pictures.py",Made for Skyrise,Skyrise,Own work
-art/sounds/*rome_capitol_*.ogg,"Sounds of the Capitol made by tools/audio/rome_capitol.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_capitol_*.ogg,Sounds of the Capitol made by tools/audio/rome_capitol.py,Made for Skyrise,Skyrise,Own work
 art/voices/rome_capitol*/,Made by tools/audio/voices.py,Made for Skyrise,Skyrise,Own work
 art/textures/rome_caesar/,"Frescoes, mosaics, a map and a calendar for Caesar's house, painted by tools/rome/caesar_art.py",Made for Skyrise,Skyrise,Own work
-art/models/rome_caesar_cloak/,"An empty cloak lying on a couch, made by tools/rome/caesar_cloak.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_caesar_guest_resting/,"A veiled guest lying at dinner, made by tools/rome/caesar_guests.py",Made for Skyrise,Skyrise,Own work
+art/models/rome_caesar_guest_listening/,"A veiled guest lying at dinner, made by tools/rome/caesar_guests.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_caesar_*.ogg,"The sounds of Caesar's house, made by tools/audio/rome_caesar.py",Made for Skyrise,Skyrise,Own work
 art/models/rome_camp/,"Tents, flaps, cloth, a shield and the ghost made by tools/rome/camp_cloth.py",Made for Skyrise,Skyrise,Own work
 art/textures/rome_camp/,"Brutus's map, the sea's outline and the painted shield made by tools/rome/camp_art.py",Made for Skyrise,Skyrise,Own work
@@ -3407,9 +3376,9 @@ art/models/rome_field_*/,"Trees, ravens, camp pieces and the ground of the field
 art/textures/rome_field_ground/,Where the grass is worn away. Made by tools/rome/field_models.py,Made for Skyrise,Skyrise,Own work
 art/sounds/*rome_field_*.ogg,"Wind, horns, drums, hooves and crows made by tools/audio/rome_field.py",Made for Skyrise,Skyrise,Own work
 art/voices/rome_field*/,"Lines of the play, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
-art/sounds/*rome_heavens_*.ogg,"Sounds of the storm and star machines made by tools/audio/rome_heavens.py",Made for Skyrise,Skyrise,Own work
+art/sounds/*rome_heavens_*.ogg,Sounds of the storm and star machines made by tools/audio/rome_heavens.py,Made for Skyrise,Skyrise,Own work
 art/voices/rome_heavens/*.ogg,"Lines of the play and the prompter, spoken by a synthetic voice (tools/audio/voices.py)",Made for Skyrise,Skyrise,Own work
-art/textures/rome_heavens/*.jpg,"Stage cloths painted by tools/rome/heavens_cloths.py",Made for Skyrise,Skyrise,Own work
+art/textures/rome_heavens/*.jpg,Stage cloths painted by tools/rome/heavens_cloths.py,Made for Skyrise,Skyrise,Own work
 data/julius_caesar/heavens_stars.json,"Places of 342 bright stars, typed in for tools/rome/heavens_stars.py",Made for Skyrise,Skyrise,Own work
 art/textures/rome_tiring/,"The toy theater's painted scenery, drawn by tools/rome/tiring_flats.py",Made for Skyrise,Skyrise,Own work
 art/sounds/rome_tiring_*.ogg,Made by tools/audio/rome_tiring.py,Made for Skyrise,Skyrise,Own work
@@ -5609,6 +5578,38 @@ art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936
 art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
+art/models/rome_pots/#jug_round,"Bilha Romana, Roman jug",https://sketchfab.com/3d-models/02bf25719a3848e2b04d87f16ad94012,"Morbase, Museu Virtual",CC0
+art/models/rome_pots/#pot_cooking,"Pote Romano, Roman pot",https://sketchfab.com/3d-models/a0ffb6b3da0648bc928361e8deec3093,"Morbase, Museu Virtual",CC0
+art/models/rome_pots/#lamp,"Lucerna Romana, Roman oil lamp",https://sketchfab.com/3d-models/3803580c3f6f41f4bba4dc3da63a8534,"Morbase, Museu Virtual",CC0
+art/models/rome_pots/#jug_bronze,"Roman, Bronze Jug",https://sketchfab.com/3d-models/bc7fb82f750142d58602c779db467878,The Hunt Museum,CC0
+art/models/rome_pots/#bowl_red,Terra sigillata vessel,https://sketchfab.com/3d-models/3ed836561a38480798e6f06a05d58c17,Wirtualne Muzea Małopolski,CC0
+art/models/rome_pots/#strainer,"Roman, Bronze, Wine Strainer",https://sketchfab.com/3d-models/7747730f1eb341e0a8b1f7b99e8ff387,The Hunt Museum,CC0
+art/models/rome_pots/#cup_tall,Kantharos mit Weihinschrift an Herakles,https://sketchfab.com/3d-models/08d40fe950654611b3e80d036863d683,Museum für Kunst und Gewerbe Hamburg,CC0
+art/models/rome_pots/#mortar,Marble mortar,https://sketchfab.com/3d-models/7f496438fa8d4f5184a9831933430ecc,Wirtualne Muzea Małopolski,CC0
+art/models/rome_pots/#bowl_clay,"Tigelas, clay bowls",https://sketchfab.com/3d-models/f02f720779d744678de7cd9f3793cfac,"Morbase, Museu Virtual",CC0
+art/models/rome_pots/#jar_eared,Pottery Jar,https://sketchfab.com/3d-models/0576d43d28924c948ed3bbae02e4e0cb,The Hunt Museum,CC0
+art/models/rome_pots/#jug_clay,Pottery Jug,https://sketchfab.com/3d-models/90c72bb00e0341d4a8e5c2555f77e448,The Hunt Museum,CC0
+art/models/rome_pots/#mug,Pottery Vessel or Mug,https://sketchfab.com/3d-models/f11b4220bda84ca19012727e26e284c1,The Hunt Museum,CC0
+art/models/rome_pots/#flask,Decorated jug,https://sketchfab.com/3d-models/492aea2c451c4a90b5ab15deec980cd8,Wirtualne Muzea Małopolski,CC0
+art/models/rome_pots/#amphora_painted,1970.16 Neck Amphora,https://sketchfab.com/3d-models/0bb2525bdd734bf69d5a7b2b051928ad,The Cleveland Museum of Art,CC0
+art/models/rome_pots/#jug_spouted,"Jarrinha, spouted jug",https://sketchfab.com/3d-models/05ef4e69ec0b4fa1bc881c6cbc8532f1,"Morbase, Museu Virtual",CC0
+art/models/rome_pots/#amphora,Wine amphora,Made for Skyrise by tools/rome/finds.py,Skyrise,Own work
+art/models/rome_food/#loaf_round,3DBread006,https://ambientcg.com/view?id=3DBread006,Lennart Demes,CC0
+art/models/rome_food/#loaf_scored,3DBread004,https://ambientcg.com/view?id=3DBread004,Lennart Demes,CC0
+art/models/rome_food/#loaf_long,3DBread003,https://ambientcg.com/view?id=3DBread003,Lennart Demes,CC0
+art/models/rome_food/#loaf_brown,3DBread008,https://ambientcg.com/view?id=3DBread008,Lennart Demes,CC0
+art/models/rome_food/#loaf_seeded,3DBread001,https://ambientcg.com/view?id=3DBread001,Lennart Demes,CC0
+art/models/rome_food/#ring_bread,3DBread005,https://ambientcg.com/view?id=3DBread005,Lennart Demes,CC0
+art/models/rome_food/#apple_red,3DApple001,https://ambientcg.com/view?id=3DApple001,Lennart Demes,CC0
+art/models/rome_food/#apple_gold,3DApple002,https://ambientcg.com/view?id=3DApple002,Lennart Demes,CC0
+art/models/rome_food/#pear_ripe,3DPear003,https://ambientcg.com/view?id=3DPear003,Lennart Demes,CC0
+art/models/rome_food/#pear_green,3DPear004,https://ambientcg.com/view?id=3DPear004,Lennart Demes,CC0
+art/models/rome_food/#fig,3DPear001,https://ambientcg.com/view?id=3DPear001,Lennart Demes,CC0
+art/models/rome_food/#onion,yellow_onion,https://polyhaven.com/a/yellow_onion,Kuutti Siitonen,CC0
+art/models/rome_food/#pomegranate,food_pomegranate_01,https://polyhaven.com/a/food_pomegranate_01,Oliver Harries,CC0
+art/models/rome_food/#basket,wicker_basket_01,https://polyhaven.com/a/wicker_basket_01,Kuutti Siitonen,CC0
+art/models/rome_food/#basket_fish,Creel Basket,https://sketchfab.com/3d-models/c4142764f11b4640b5951b37c2c4d1a5,cineg,CC0
+art/models/rome_food/#bowl_wood,wooden_bowl_01,https://polyhaven.com/a/wooden_bowl_01,Oliver Harries,CC0
 art/sounds/lab_files_float.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/grand_library/hall/sky.jpg,"The Reading Room's painted sky, cut from Allegory of the Planets and Continents (1752) by tools/assets/lib_hall_pictures.py",https://www.metmuseum.org/art/collection/search/437790,Giovanni Battista Tiepolo,CC0 1.0 (The Met Open Access)
 art/grand_library/hall/reader.jpg,"Young Girl Reading (about 1769), National Gallery of Art, Washington, resized by tools/assets/lib_hall_pictures.py","https://commons.wikimedia.org/wiki/File:Fragonard,_The_Reader.jpg",Jean-Honoré Fragonard,Public domain

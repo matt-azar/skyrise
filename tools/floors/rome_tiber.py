@@ -200,20 +200,19 @@ def boathouse():
         parts.append(tube([[0.35 + i * 0.23, 2.22 - j * 0.15 - 0.05 * math.sin(i * 0.9 + j) * j * 0.4, 1.50 - 0.03 * math.sin(i)] for i in range(9)], 0.004, "#8c7b58 r1", sides=4))
     parts += [sph(0.075, 0.075, 0.075, 0.45 + k * 0.42, 1.10 + 0.05 * math.sin(k * 2), 1.50, "#a88454 r0.9", sides=8) for k in range(5)]
     # A bench with a pot of tar, and coils of rope.
-    parts += [s(1.9, 0.06, 0.46, 1.1, 0.42, 0.34, WOOD, r=0.012), *[s(0.08, 0.42, 0.4, x, 0, 0.34, WOOD) for x in (0.3, 1.9)], cyl(0.2, 0.2, 1.75, 0.48, 0.3, IRON), cyl(0.17, 0.01, 1.75, 0.675, 0.3, "#0b0a0a r0.2")]
+    parts += [s(1.9, 0.06, 0.46, 1.1, 0.42, 0.34, WOOD, r=0.012), *[s(0.08, 0.42, 0.4, x, 0, 0.34, WOOD) for x in (0.3, 1.9)], find("pot_cooking", 1.75, 0.48, 0.3, 30), cyl(0.15, 0.01, 1.75, 0.62, 0.3, "#0b0a0a r0.2"), find("basket", 0.75, 0.48, 0.34, 15, 0.85)]
     for x, z, n in ((-1.75, 0.55, 5), (-1.15, 0.42, 3)):
         parts += [tube([[(0.20 - 0.012 * k) * math.cos(a), 0.02 + k * 0.034, (0.20 - 0.012 * k) * math.sin(a)] for a in [math.tau * i / 14 for i in range(15)]], 0.018, "#8c7650 r1", x=x, z=z, sides=6) for k in range(n)]
     parts += [hit(0.5, 0.25, 0.5, -1.75, 0, 0.55)]
-    return prop(parts, merge=True, models=[model("wicker_basket_01", x=0.75, y=0.48, z=0.32, yaw=15)], seats=[{"at": [1.25, 0.48, 0.36], "size": [0.7, 0.6, 0.45]}])
+    return prop(parts, merge=True, seats=[{"at": [1.25, 0.48, 0.36], "size": [0.7, 0.6, 0.45]}])
 
 
 PROPS["rome_tiber_boathouse"] = boathouse()
 PROPS["rome_tiber_cargo"] = prop([
-    # Grain for the city: sacks, a crane's hook and barrels.
-    *[lathe([[0, 0], [0.27, 0], [0.29, 0.06], [0.28, 0.5], [0.29, 0.56], [0.27, 0.62], [0, 0.62]], x, y, z, "#5f4429 r0.8", sides=16, solid=True) for x, y, z in ((-0.95, 0, -0.35), (-0.35, 0, -0.38), (-0.65, 0.62, -0.36))],
-    *[lathe([[r, 0], [r, 0.035]], x, y + h, z, IRON, sides=16) for x, y, z in ((-0.95, 0, -0.35), (-0.35, 0, -0.38), (-0.65, 0.62, -0.36)) for h, r in ((0.09, 0.292), (0.5, 0.294))],
-    *[b(0.62, 0.24, 0.4, x, y, z, c, r=0.1, turn=[0, t, 0], solid=True) for x, y, z, c, t in ((0.55, 0, -0.32, "#a08a63 r1", 4), (0.6, 0.23, -0.34, "#95805a r1", -6), (0.5, 0.45, -0.32, "#a8926a r1", 9), (0.75, 0, 0.12, "#95805a r1", 24))],
-], models=[model("wooden_crate_01", x=1.35, z=-0.35, yaw=8)], merge=True)
+    # For the city: wine in barrels from Gaul and in jars from the south.
+    hit(0.56, 0.65, 0.56, -0.95, 0, -0.35), hit(0.56, 0.65, 0.56, -0.35, 0, -0.38), hit(0.98, 0.45, 0.6, 0.55, 0, -0.22),
+    *[find("amphora", x, y - 0.491, z, 0, 1.0, (tip, 90)) for x, y, z, tip in ((0.54, 0.15, -0.38, 0), (0.58, 0.15, -0.07, 0), (0.55, 0.41, -0.23, 0))],
+], models=[*[model("wine_barrel_01", x=x, z=z, yaw=yaw, scale=0.75, only=["wine_barrel_01", "wine_barrel_01_Lid"]) for x, z, yaw in ((-0.95, -0.35, 20), (-0.35, -0.38, 200))], model("wooden_crate_01", x=1.35, z=-0.35, yaw=8)], merge=True)
 PROPS["rome_tiber_lamp_post"] = prop([
     cyl(0.09, 2.3, 0, 0, 0, DARKWOOD, solid=True), b(0.24, 0.12, 0.24, 0, 0, 0, CARVED, r=0.02), tube([[0, 2.12, 0], [0, 2.32, 0.16], [0, 2.30, 0.36]], 0.018, IRON), tube([[0, 2.30, 0.36], [0, 2.2, 0.36]], 0.006, IRON),
     lathe([[0, 0], [0.08, 0], [0.085, 0.02], [0, 0.02]], 0, 1.88, 0.36, BRONZE, sides=8), lathe([[0.1, 0], [0.05, 0.08], [0.02, 0.1]], 0, 2.12, 0.36, BRONZE, sides=8),
@@ -393,8 +392,8 @@ PROPS["rome_tiber_stall"] = prop([
     b(1.95, 0.02, 1.2, 0, 2.36, 0.16, CANVAS, turn=[12, 0, 0]), *[prism([[-0.12, 0.16], [0.12, 0.16], [0.12, 0.05], [0, 0], [-0.12, 0.05]], 0.012, -0.86 + 0.215 * i, 2.09, 0.74, ("#5e6d3a r0.9", "#cfc6b0 r1")[i % 2]) for i in range(9)],
     *[b(0.045, 0.045, 0.9, x, 2.33, 0.05, DARKWOOD, turn=[12, 0, 0]) for x in (-0.86, 0.86)],
     # Sheets of green paper, shears and paste
-    b(0.32, 0.03, 0.24, 0.42, 0.93, 0.02, "#55703a r0.95", turn=[0, 9, 0]), b(0.32, 0.012, 0.24, 0.43, 0.96, 0.03, "#64804a r0.95", turn=[0, -5, 0]), lathe([[0, 0], [0.05, 0], [0.055, 0.08], [0.045, 0.08], [0, 0.06]], 0.70, 0.93, 0.16, CLAY, sides=14),
-    tube([[0.10, 0.94, 0.2], [0.24, 0.94, 0.12]], 0.007, IRON), tube([[0.12, 0.94, 0.12], [0.23, 0.94, 0.21]], 0.007, IRON), b(0.3, 0.2, 0.3, -0.4, 0.31, 0.05, STRAW, r=0.03), b(0.4, 0.14, 0.3, 0.3, 0.31, 0.05, "#7b5a35 r0.95", r=0.02),
+    b(0.32, 0.03, 0.24, 0.42, 0.93, 0.02, "#55703a r0.95", turn=[0, 9, 0]), b(0.32, 0.012, 0.24, 0.43, 0.96, 0.03, "#64804a r0.95", turn=[0, -5, 0]), find("bowl_clay", 0.70, 0.93, 0.16, 0, 0.75), cyl(0.1, 0.004, 0.70, 0.952, 0.16, "#d9d0b8 r0.6"),
+    tube([[0.10, 0.94, 0.2], [0.24, 0.94, 0.12]], 0.007, IRON), tube([[0.12, 0.94, 0.12], [0.23, 0.94, 0.21]], 0.007, IRON), find("basket", -0.4, 0.31, 0.05), b(0.36, 0.08, 0.26, -0.4, 0.34, 0.05, "#5e6d3a r0.95", r=0.02), b(0.4, 0.14, 0.3, 0.3, 0.31, 0.05, "#7b5a35 r0.95", r=0.02),
 ], script="rome/tiber_stall", merge=True)
 
 
@@ -412,7 +411,7 @@ PROPS["rome_tiber_niche"] = prop([
     *[lathe([[0.10, 0], [0.10, 0.05], [0.075, 0.1], [0.068, 2.0], [0.09, 2.04], [0.11, 2.1], [0, 2.1]], x, 0.55, 0.1, CARVED, sides=12) for x in (-0.84, 0.84)], b(2.0, 0.09, 0.26, 0, 0.46, 0.13, CARVED, r=0.02, solid=True), *[b(0.16, 0.2, 0.16, x, 0.27, 0.08, CARVED, r=0.02) for x in (-0.7, 0.7)],
     *[b(0.225, 0.17, 0.09, 0.84 * math.cos(math.pi * (i + 0.5) / 11), 2.65 + 0.71 * math.sin(math.pi * (i + 0.5) / 11) - 0.085, 0.05, CARVED, turn=[0, 0, math.degrees(math.atan2(-math.cos(math.pi * (i + 0.5) / 11) * 0.71, math.sin(math.pi * (i + 0.5) / 11) * 0.84))], r=0.012) for i in range(11)],
 ], merge=True)
-PROPS["rome_tiber_vase"] = prop([lathe([[0, 0], [0.09, 0], [0.10, 0.03], [0.05, 0.08], [0.06, 0.12], [0.18, 0.34], [0.20, 0.48], [0.13, 0.60], [0.15, 0.65], [0.12, 0.65], [0.08, 0.6], [0, 0.55]], 0, 0, 0, CLAY, sides=20)], models=[glb("garland", 0, 0.72, 0.0, (0, 40, 0), 0.24)])
+PROPS["rome_tiber_vase"] = prop([find("amphora_painted", 0, 0, 0, 90, 1.3)], models=[glb("garland", 0, 0.69, 0.0, (0, 40, 0), 0.24)])
 # Cloth over the road, as at the games: long strips that sag, tied to the walls with rope.
 PROPS["rome_tiber_awning"] = prop([*[b(1.0 if k else 1.0, 0.012, 1.3, -3.6 + i * 0.96, 3.45 - 0.32 * (1 - ((i - 3.5) / 4) ** 2) + 0.0, 0, (CANVAS, "#a4482f r1")[k], turn=[0, 0, (i - 3.5) / 4 * 9.5]) for i in range(8) for k in (0,)], *[rope([[-4.6, 3.5, z], [-4.0, 3.42, z]], 0.01, 0.01) for z in (-0.6, 0.6)], *[rope([[3.4, 3.42, z], [4.4, 3.55, z]], 0.01, 0.01) for z in (-0.6, 0.6)]], merge=True)
 PROPS["rome_tiber_swag"] = prop([], models=[glb("garland_long")])
