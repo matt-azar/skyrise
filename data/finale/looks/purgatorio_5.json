@@ -1,0 +1,89 @@
+{
+	"models": [
+		{
+			"model": "p84",
+			"meters": 2.6,
+			"depth": 1.0,
+			"bright": 0.0,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/purgatorio/p84_land.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff2e0",
+			"second_meters": 1.7
+		},
+		{
+			"model": "p84_dust",
+			"meters": 2.6,
+			"depth": 0.6,
+			"bright": 1.0,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/purgatorio/p84_land.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff2e0",
+			"second_meters": 1.7
+		},
+		{
+			"model": "p84_near",
+			"meters": 1.5,
+			"depth": 1.2,
+			"bright": 0.0,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/purgatorio/p84_land.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff2e0",
+			"second_meters": 1.7
+		},
+		{
+			"model": "p84_far",
+			"meters": 22,
+			"depth": 1.4,
+			"bright": 0.0,
+			"solid": false,
+			"rock": "moby_rock",
+			"second": "greenhouse_sand",
+			"shader": "res://game/props/finale/purgatorio/p84_land.gdshader",
+			"tint": "#e8dfd0",
+			"second_tint": "#fff2e0",
+			"second_meters": 1.7
+		}
+	],
+	"above": [
+		"#6468a4",
+		0.62
+	],
+	"below": [
+		"#7a5560",
+		0.34
+	],
+	"air": "#4a4a78",
+	"exposure": 1.12,
+	"glow": 0.7,
+	"key_a": {
+		"sun": true,
+		"at": [
+			-0.8,
+			0.2,
+			0.57
+		],
+		"color": "#ff9478",
+		"energy": 1.45
+	},
+	"key_b": {
+		"sun": true,
+		"at": [
+			0.88,
+			0.3,
+			0.36
+		],
+		"color": "#a8c0f4",
+		"energy": 0.95
+	},
+	"fog": {
+		"color": "#6c5f8a",
+		"density": 0.0022,
+		"energy": 0.6
+	}
+}

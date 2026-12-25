@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 108f3b700ba5e117d590d666be1bd70c as 4a58f301dee971f38e2b0394033b0524
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p84_sacrifice.gd" id="ext_1"]
+
+[node name="P84Sacrifice" type="StaticBody3D" unique_id=1770655065]
+script = ExtResource("ext_1")

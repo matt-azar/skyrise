@@ -1,14 +1,491 @@
 [
 	{
-		"name": "purgatorio_5_hall",
+		"name": "purgatorio_5_gate",
 		"level": 84,
 		"finale": true,
 		"at": [
-			-14,
-			1.67,
-			9
+			-20.7,
+			8.17,
+			-1.0
 		],
-		"yaw": -45,
-		"pitch": -4
+		"yaw": -90,
+		"pitch": -10,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_tower",
+		"level": 84,
+		"finale": true,
+		"at": [
+			-19.4,
+			8.17,
+			-0.4
+		],
+		"yaw": -90,
+		"pitch": -24,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_stair",
+		"level": 84,
+		"finale": true,
+		"at": [
+			-13.0,
+			5.1,
+			-8.3
+		],
+		"yaw": -78,
+		"pitch": -14,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_foot",
+		"level": 84,
+		"finale": true,
+		"at": [
+			-14.6,
+			1.75,
+			0.6
+		],
+		"yaw": -90,
+		"pitch": -9,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_adrian",
+		"level": 84,
+		"finale": true,
+		"at": [
+			-3.6,
+			1.7,
+			-4.5
+		],
+		"yaw": -52,
+		"pitch": -16,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_flames",
+		"level": 84,
+		"finale": true,
+		"at": [
+			-6.5,
+			1.67,
+			2.4
+		],
+		"yaw": -72,
+		"pitch": -16,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_south",
+		"level": 84,
+		"finale": true,
+		"at": [
+			3.0,
+			1.8,
+			9.8
+		],
+		"yaw": -118,
+		"pitch": -6,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_reliefs",
+		"level": 84,
+		"finale": true,
+		"at": [
+			2.6,
+			1.7,
+			-7.9
+		],
+		"yaw": -28,
+		"pitch": 2,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_midas",
+		"level": 84,
+		"finale": true,
+		"at": [
+			8.6,
+			1.7,
+			-8.4
+		],
+		"yaw": 0,
+		"pitch": 2,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_west",
+		"level": 84,
+		"finale": true,
+		"at": [
+			17.0,
+			1.7,
+			1.0
+		],
+		"yaw": 98,
+		"pitch": -4,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_on",
+		"level": 84,
+		"finale": true,
+		"at": [
+			17.2,
+			1.7,
+			-1.2
+		],
+		"yaw": -52,
+		"pitch": 9,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_done",
+		"level": 84,
+		"finale": true,
+		"at": [
+			12.0,
+			1.7,
+			0.2
+		],
+		"yaw": -72,
+		"pitch": 3,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino",
+		"done": true
+	},
+	{
+		"name": "purgatorio_5_statius",
+		"level": 84,
+		"finale": true,
+		"at": [
+			16.4,
+			1.65,
+			-4.9
+		],
+		"yaw": -115,
+		"pitch": -3,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino",
+		"done": true
+	},
+	{
+		"name": "purgatorio_5_back",
+		"level": 84,
+		"finale": true,
+		"at": [
+			29.2,
+			6.4,
+			-5.6
+		],
+		"yaw": 98,
+		"pitch": -15,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_done_back",
+		"level": 84,
+		"finale": true,
+		"at": [
+			29.2,
+			6.4,
+			-5.6
+		],
+		"yaw": 98,
+		"pitch": -15,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino",
+		"done": true
+	},
+	{
+		"name": "purgatorio_5_sea",
+		"level": 84,
+		"finale": true,
+		"at": [
+			6.0,
+			1.8,
+			10.4
+		],
+		"yaw": 172,
+		"pitch": -12,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_up",
+		"level": 84,
+		"finale": true,
+		"at": [
+			3.0,
+			1.7,
+			5.0
+		],
+		"yaw": 20,
+		"pitch": 30,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
+	},
+	{
+		"name": "purgatorio_5_canto",
+		"level": 84,
+		"finale": true,
+		"at": [
+			-3.4,
+			1.6,
+			-6.8
+		],
+		"yaw": 14,
+		"pitch": -10,
+		"seconds": {
+			"hotel": 9000,
+			"amusement_park": 8200,
+			"aquarium": 6400,
+			"casino": 5200,
+			"cathedral": 7100,
+			"basement_subway": 4700,
+			"grand_library": 3300,
+			"mall": 2800,
+			"arcade": 2500,
+			"theater": 2100,
+			"radio": 1500,
+			"moon_base": 1900
+		},
+		"given": "casino"
 	}
 ]

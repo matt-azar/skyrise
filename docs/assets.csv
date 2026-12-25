@@ -6055,3 +6055,18 @@ art/sounds/loop_b10_wind.ogg,"Wind in stone trees, made by tools/audio/finale_b1
 art/sounds/loop_b10_sighs.ogg,"Sighs of a crowd, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p84_dust.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p84_flame.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_adrian.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_catch.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_coin.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_crumble.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_gloria.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_gold.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_keys.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_out.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_pour.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_quake.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_rise.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p84*.glb,The terrace of 84. Made by tools/finale/land/p84.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p84_things.glb,"Reliefs, plants and small things of 84 by tools/finale/p84_things.py. The people in them are from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0

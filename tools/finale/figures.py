@@ -116,6 +116,8 @@ def hang(cloth, body, skin, across, steps, rounds, before=None):
     keep = (far <= length + hole) & (far >= hole)
     if cloth.get("open"): # Down the front, like a cape.
         keep &= ~((np.abs(gx) < cloth["open"] * np.maximum(gz, 0)) & (gz > 0))
+    if cloth.get("wide"): # Cut off at both sides, for somebody lying down, whose cloak would else be a disc on the ground.
+        keep &= np.abs(gx) < cloth["wide"] * (1 + 0.07 * np.sin(gz * 11) + 0.05 * np.sin(gz * 23 + 1))
     if shroud and cloth.get("face"):
         keep &= ~((np.hypot(gx / 0.085, (gz - 0.25) / 0.13) < 1))
     ids = -np.ones((n, n), int)
