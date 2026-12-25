@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""The player's left hand on the great rope of 82, and the sleeve behind it: art/models/figures/p82_hand.glb and
-p82_sleeve.glb. The right ones are the same, mirrored.
+"""The player's left hand on the great rope of 82, and the sleeve behind it: art/models/finale_figures/p82_hand.glb and
+p82_sleeve.glb. The right ones, p82_hand_r and p82_sleeve_r, are the same, mirrored here: a node of negative scale would show
+the light on the wrong side of them, since figure_stone.gdshader asks which side is seen.
 
-The wrist is at 0 and the rope runs along Z on the right of it, 0.14 m thick in half. The hand lies over its curve from
-the left with the fingers ahead. The forearm comes from below and behind.
+The wrist is at 0 and the rope runs along Z on the right of it, about 0.10 m thick in half, its middle at (0.108, -0.082). The
+hand lies across it from the left, and palm and fingers follow its curve. The forearm comes from below and behind.
 
   python3 tools/finale/p82_hand.py --look
 """
@@ -18,9 +19,9 @@ import figures
 from body import Body, triangles
 
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
-AHEAD = unit((0.66, 0.60, -0.45)) # From the wrist to the knuckles.
-PALM = unit(np.array([0.70, -0.71, 0]) - AHEAD * (np.array([0.70, -0.71, 0]) @ AHEAD))
-ARM = unit((0.36, 0.30, -0.88)) # From the elbow to the wrist.
+AHEAD = unit((0.815, 0.58, 0.02)) # From the wrist to the knuckles.
+PALM = unit(np.array([0.58, -0.815, 0]) - AHEAD * (np.array([0.58, -0.815, 0]) @ AHEAD))
+ARM = unit((0.62, 0.34, -0.71)) # From the elbow to the wrist.
 
 
 def frame(ahead, palm):
@@ -31,7 +32,7 @@ def hand():
     body = Body(muscle=0.4)
 
     def posed(way):
-        points = body.pose({"arm_l": ((0.2, -1, 0.1), (0, 0, 1)), "hand_l": way, "curl_l": 0.34})
+        points = body.pose({"arm_l": ((0.2, -1, 0.1), (0, 0, 1)), "hand_l": way, "curl_l": 0.42})
         at = body.at
         ahead = unit(at["finger3-1.L"] - at["wrist.L"])
         across = at["finger5-1.L"] - at["finger2-1.L"]
@@ -104,6 +105,8 @@ for name, mesh, faces in (("p82_hand", arm, 14000), ("p82_sleeve", wool, 14000))
     big = [trimesh.Trimesh(m.vertices * grow, m.faces, process=False) for m in (mesh, wool if name == "p82_hand" else arm)]
     tone = figures.shade(big[0], big)
     figures.write(name, mesh, tone)
+    other = trimesh.Trimesh(mesh.vertices * [-1, 1, 1], mesh.faces[:, ::-1], vertex_normals=mesh.vertex_normals * [-1, 1, 1], process=False)
+    figures.write(name + "_r", other, np.asarray(tone) * [1, -1, 1, 1, 1])
     print(name, len(mesh.faces), mesh.bounds.round(3).tolist())
     if "--look" in sys.argv:
         figures.look(name, mesh, tone, 500)
