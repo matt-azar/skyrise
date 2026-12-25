@@ -18,11 +18,7 @@ var _open := -1
 func _ready() -> void:
 	for i: int in 4:
 		var drawer := pivot(Vector3(0, HEIGHTS[i], 0.3))
-		part(WaitingKit.join([[Blocks.rounded_mesh(FACE, 0.005, "#878a76 r0.5"), Transform3D.IDENTITY],
-			[Blocks.box_mesh(Vector3(0.12, 0.014, 0.025), "#a39d90 r0.3 m0.8"), WaitingKit.at(0, -0.04, 0.02)],
-			[Blocks.box_mesh(Vector3(0.17, 0.05, 0.004), "#e6dcc0 r0.8"), WaitingKit.at(0, 0.06, 0.011)],
-			[Blocks.box_mesh(Vector3(0.38, 0.2, 0.45), "#4a4c40 r0.7"), WaitingKit.at(0, -0.03, -0.24)],
-			[Blocks.box_mesh(Vector3(0.34, 0.02, 0.4), "#c9a468 r0.9"), WaitingKit.at(0, 0.078, -0.24)]]), Vector3.ZERO, drawer)
+		part(WaitingKit.model("cabinet/drawer", "drawer"), Vector3.ZERO, drawer)
 		words(_label_of(i), 0.021, Vector3(0, 0.06, 0.0135), WaitingKit.INK, "typed", drawer).width = 500.0
 		_drawers.append(drawer)
 		handle("Open the drawer", FACE + Vector3(0, 0, 0.05), Vector3.ZERO, func(_player: Player) -> void: _toggle(i), drawer)

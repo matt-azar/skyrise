@@ -1,21 +1,16 @@
 extends Prop
 ## The wall clock. It shows the computer's time.
 
-const FACE := 0.0545
+const FACE := 0.0455
 
 var _hands: Array[Node3D] = []
 var _last := -1
 
 
 func _ready() -> void:
-	var dots: Array = []
-	for i: int in 12:
-		var way := TAU * i / 12.0
-		dots.append([Blocks.box_mesh(Vector3(0.006, 0.024 if i % 3 == 0 else 0.014, 0.001), "#2a2520 r0.6"), WaitingKit.at(sin(way) * 0.145, cos(way) * 0.145, FACE, Vector3(0, 0, -way))])
-	part(WaitingKit.join(dots), Vector3.ZERO)
-	for hand: Array in [[0.008, 0.085, "#2a2520 r0.6"], [0.006, 0.13, "#2a2520 r0.6"], [0.0025, 0.14, "#b8452e r0.5"]]:
-		var middle := pivot(Vector3(0, 0, FACE + 0.003 * (_hands.size() + 1)))
-		box(Vector3(hand[0], hand[1], 0.0015), Vector3(0, float(hand[1]) / 2.0 - 0.015, 0), hand[2], middle)
+	for hand: String in ["hour", "minute", "second"]:
+		var middle := pivot(Vector3(0, 0, FACE + 0.0025 * _hands.size()))
+		part(WaitingKit.model("clock/hands", hand), Vector3.ZERO, middle)
 		_hands.append(middle)
 
 

@@ -23,13 +23,8 @@ class Card extends Control:
 
 func _ready() -> void:
 	_wheel = pivot(Vector3(0, 0.08, 0))
-	var cards: Array = []
-	for i: int in 26:
-		var way := TAU * i / 26.0
-		if i in [0, 25, 1]: # Room for the open one.
-			continue
-		cards.append([Blocks.box_mesh(Vector3(0.11, 0.062, 0.0008), WaitingKit.PAPER), Transform3D(Basis(Vector3.RIGHT, way), Basis(Vector3.RIGHT, way) * Vector3(0, 0.044, 0))])
-	part(WaitingKit.join(cards), Vector3.ZERO, _wheel)
+	part(WaitingKit.model("rolodex", "wheel"), Vector3.ZERO, _wheel)
+	part(WaitingKit.model("rolodex", "stand"), Vector3.ZERO)
 	_paper = Card.new()
 	_card = WaitingPanel.make(_paper, Vector2i(690, 420), CARD, 0.15)
 	_card.position = Vector3(0, 0.148, 0.012)
