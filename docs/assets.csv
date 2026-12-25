@@ -5927,3 +5927,7 @@ art/textures/finale_p80/,Light and slopes of the carvings on 80. Made by tools/f
 art/sounds/finale_p81_*.ogg,Made by tools/audio/finale_p81.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_finale_p81_thread.ogg,Made by tools/audio/finale_p81.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/p81*.glb,The terrace of 81 and its slabs. Made by tools/finale/land/p81.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,Skyrise,Own work
+art/textures/p82_smoke/,A block of noise made by tools/finale/p82_noise.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p82*.glb,"The terrace, the mountain and its shore, carved by tools/finale/land/p82.py",Made for Skyrise,Skyrise,Own work
