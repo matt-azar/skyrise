@@ -67,7 +67,8 @@
 		],
 		"sun_color": "#fff4e4",
 		"sun_bright": 0.8,
-		"cirrus": 0.8,
+		"cirrus": 0.5,
+		"deck": 1.0,
 		"heaps": 0.55,
 		"heaps_high": 0.1,
 		"cloud_light": "#e8ebef",
@@ -95,6 +96,7 @@
 		"sun_color": "#ffe6b8",
 		"sun_bright": 1.0,
 		"cirrus": 0.42,
+		"deck": 0.0,
 		"heaps": 0.6,
 		"heaps_high": 0.1,
 		"cloud_light": "#fff2dc",
@@ -107,22 +109,22 @@
 	},
 	"light_after": {
 		"key_a": [
-			"#ffd39a",
-			3.3
+			"#ffe0b2",
+			2.7
 		],
 		"key_b": [
-			"#e8b79a",
-			0.5
+			"#e6cdbb",
+			0.42
 		],
 		"above": [
 			"#8fb2e4",
-			0.66
+			0.72
 		],
 		"below": [
-			"#c79a80",
-			0.55
+			"#cdb5a2",
+			0.5
 		],
-		"fog": "#f0d9c0"
+		"fog": "#eadfd2"
 	},
 	"key_a": {
 		"sun": true,

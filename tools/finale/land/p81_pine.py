@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A low pine on the rim of 81 that the wind from the sea has bent toward the mountain (its -X).
-Into art/models/finale_rock/p81_pine.glb: `part_trunk` and `part_needles`, whose red is how open and alpha how far out a needle is."""
+Into art/models/finale_rock/p81_pine.glb: `part_trunk` and `part_needles`, whose red is how open, green and blue the way to a needle's side, and alpha how far out."""
 import sys
 from pathlib import Path
 
@@ -21,6 +21,14 @@ def wood(p):
         d = join(d, tube(p, limb, np.linspace(0.055 if i < 4 else 0.04, 0.014, len(limb))), k=0.05)
     turn = np.arctan2(p[:, 2] - 0.05, p[:, 0]) * 5 + p[:, 1] * 7 # Twisted grain.
     return d + 0.010 * np.sin(turn) + 0.012 * noise(p, 0.10, 5, 3)
+
+
+def _way(v):
+    """A direction as two numbers from 0 to 1. p81_pine.gdshader reads it."""
+    v = v / np.abs(v).sum()
+    if v[2] < 0:
+        v[:2] = (1 - np.abs(v[1::-1])) * np.where(v[:2] < 0, -1, 1)
+    return v[:2] * 0.5 + 0.5
 
 
 def needles(own):
@@ -50,7 +58,7 @@ def needles(own):
             up = (at - middle) * [0.6, 2.4, 0.6] + way * 0.4 + [0, 0.35, 0]
             n.append(np.tile(up / np.linalg.norm(up), (3, 1)))
             open_ = np.clip(0.55 + (at[1] - middle[1]) * 1.1 + own.uniform(-0.12, 0.12), 0.25, 1)
-            c.append([[open_ * 0.7, 1, 1, 0], [open_ * 0.7, 1, 1, 0], [open_, 1, 1, 1]])
+            c.append([[open_ * 0.7, *_way(-side), 0], [open_ * 0.7, *_way(side), 0], [open_, 0.5, 0.5, 1]])
             f.append([k, k + 1, k + 2])
     return np.concatenate(v), np.concatenate(n), np.concatenate(c).astype(float), np.array(f)
 

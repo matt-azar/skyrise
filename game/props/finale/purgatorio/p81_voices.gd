@@ -7,7 +7,7 @@ const STREAK := preload("res://game/props/finale/purgatorio/p81_streak.gdshader"
 const INNER := preload("res://game/props/finale/purgatorio/p81_inner.gdshader")
 const EVERY := 13.0 ## Seconds between two of them.
 const SPEED := 17.0
-const LONG := 9.0
+const LONG := 14.0
 const STAYS := 7.0
 ## What is said, word for word from cantos 13 and 14.
 const WORDS: Array[String] = ["Vinum non habent", "I am Orestes!", "Love those from whom ye have had evil!", "Shall slay me whosoever findeth me!", "I am Aglaurus, who became a stone!"]
@@ -17,6 +17,7 @@ const STONE_AT := Vector3(2.65, 0.02, -40.0)
 @export var aglaurus_turn := 250.0
 
 var _streak: MeshInstance3D
+var _she: MeshInstance3D
 var _light := ShaderMaterial.new()
 var _inner := ShaderMaterial.new()
 var _label: Label3D
@@ -29,6 +30,7 @@ var _flying := false
 
 
 func _ready() -> void:
+	add_to_group(&"p81_voices")
 	_light.shader = STREAK
 	_streak = part(_ribbon(), Vector3.ZERO)
 	_streak.material_override = _light
@@ -47,6 +49,7 @@ func _ready() -> void:
 	she.rotation.y = deg_to_rad(aglaurus_turn)
 	she.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(she)
+	_she = she
 
 
 func _process(delta: float) -> void:
@@ -57,6 +60,7 @@ func _process(delta: float) -> void:
 	if _light.render_priority != P81Eyes.THROUGH + 3:
 		eyes.show_through(_light, 3)
 		eyes.show_through(_inner)
+	_she.visible = eyes.amount > 0.0
 	_time += delta
 	_age += delta
 	if _flying:
@@ -69,6 +73,18 @@ func _process(delta: float) -> void:
 ## The voice that is in the air or was last, for tests.
 func last_words() -> String:
 	return _label.text
+
+
+## For pictures: one hangs in the air where it is after a share of its way. Below 0 they fly again.
+func hold(at: Array, went: float, said: float) -> void:
+	set_process(went < 0.0)
+	_flying = false
+	_streak.visible = false
+	if went >= 0.0:
+		_start(Vector3(at[0], at[1], at[2]))
+		_went = went
+		_fly(0.0)
+		_label.modulate.a = said
 
 
 ## Against the player's way, from far ahead to far behind.
@@ -113,5 +129,10 @@ func _ribbon() -> Mesh:
 		for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)] as Array[Vector2i]:
 			var t := (i + corner.x) / 24.0
 			tool.set_uv(Vector2(t, corner.y))
+			tool.set_uv2(Vector2.ZERO)
 			tool.add_vertex(Vector3(0, 0, (t - 1.0) * LONG))
+	for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)] as Array[Vector2]:
+		tool.set_uv(corner)
+		tool.set_uv2(Vector2(1, 0))
+		tool.add_vertex(Vector3.ZERO)
 	return tool.commit()
