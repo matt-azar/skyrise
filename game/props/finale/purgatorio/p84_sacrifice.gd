@@ -73,7 +73,6 @@ func _process(delta: float) -> void:
 		return
 	if _given == _held:
 		_rests += delta
-		_palm.set_shader_parameter(&"healing", clampf(_rests / 1.8, 0.0, 1.0))
 		_hold_hand(maxf(0.0, 1.0 - maxf(0.0, _rests - 1.4) * 1.2))
 		return
 	var pressed := _held.reach.player != null and Input.is_action_pressed(&"interact")
@@ -114,8 +113,6 @@ func _kneel(one: P84Tower.Lit) -> void:
 	if _held != null and _held != one:
 		tower.put_out(_held, 0.0)
 	_held = one
-	_palm.set_shader_parameter(&"marks", Finale.marks())
-	_palm.set_shader_parameter(&"healing", 0.0)
 	_hiss.position = one.at
 	_hiss.play()
 
@@ -178,6 +175,7 @@ func _arrive() -> void:
 	for fall: CPUParticles3D in _falls:
 		fall.emitting = true
 	finish()
+	get_tree().create_timer(1.4, false).timeout.connect(func() -> void: PurgatorioMark.release(player(), Finale.marks()))
 	create_tween().tween_property(_scenery, "embers", QUIET, 5.0).set_trans(Tween.TRANS_SINE)
 	create_tween().tween_method(tower.dim, 0.45, 0.75, 5.0)
 	get_tree().create_timer(SHAKES * 0.45, false).timeout.connect(func() -> void: _people().raise())

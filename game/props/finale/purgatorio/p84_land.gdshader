@@ -184,7 +184,10 @@ void fragment() {
 		bent.xz += lean;
 	}
 	bent = normalize(bent);
-	vec3 light = finale_light(place, bent, COLOR.r, COLOR.gb * vec2(p84_last(local.y), 1.0), 0.12) + p84_warm(place, n) * COLOR.r * (1.0 - drawn * smoothstep(3.4, 2.4, abs(local.z)));
+	// In the dust the shade of those who lie there is only faint.
+	float open_air = mix(COLOR.r, 1.0, bright * 0.62);
+	vec2 reach = mix(COLOR.gb, vec2(1.0), bright * 0.35);
+	vec3 light = finale_light(place, bent, open_air, reach * vec2(p84_last(local.y), 1.0), 0.12) + p84_warm(place, n) * COLOR.r * (1.0 - drawn * smoothstep(3.4, 2.4, abs(local.z)));
 	light += vec3(1.0, 0.86, 0.62) * gloria * 0.10 * COLOR.r;
 	// Crystals in the marble catch the light close by.
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
@@ -194,7 +197,7 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(0.8, 0.96, second);
 	SPECULAR = 0.25;
-	AO = COLOR.r;
+	AO = open_air;
 	AO_LIGHT_AFFECT = 0.5;
 	EMISSION = color * shade * light * (1.0 + spark * 3.0) + fire;
 }

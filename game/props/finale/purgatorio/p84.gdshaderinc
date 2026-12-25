@@ -35,5 +35,5 @@ vec3 p84_warm(vec3 at, vec3 normal) {
 
 // The last light climbs the mountain: down on the shelf there is little left of it.
 float p84_last(float up) {
-	return mix(0.14, 1.3, smoothstep(0.0, 21.0, up));
+	return mix(0.03, 1.3, smoothstep(6.0, 21.0, up));
 }

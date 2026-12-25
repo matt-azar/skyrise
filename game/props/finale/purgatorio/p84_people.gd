@@ -6,9 +6,10 @@ extends Prop
 const STATIUS := 12 ## Which of them it is, as in tools/finale/land/p84.py.
 const STANDS := Vector3(18.7, 0, -3.1)
 const ADRIAN := 0
-const KNEELS := 2.7 ## How near.
+const GREAT := 1.3 ## How much larger he lies there than the others. Also in tools/finale/land/p84.py.
+const KNEELS := 3.0 ## How near.
 const ANSWERS: Array[String] = ["“Straighten thy legs, and upward raise thee, brother,”", "“Err not, fellow-servant am I\nWith thee and with the others to one power.”"]
-const SOLID := {"p84_folded": Vector3(0.62, 0.44, 0.9), "": Vector3(0.62, 0.3, 1.75)}
+const SOLID := {"p84_folded": Vector3(0.62, 0.44, 0.9), "": Vector3(0.62, 0.3, 1.75), "p84_adrian": Vector3(0.75, 0.42, 2.7)}
 
 var statius: MeshInstance3D
 var adrian: MeshInstance3D
@@ -35,7 +36,8 @@ func _ready() -> void:
 		(kinds[kind] as Array).append(entry)
 	for kind: String in kinds:
 		_lay(kind, kinds[kind], flesh)
-	adrian = _one(people[ADRIAN], scenery.paint("figure", {"color": Color("#eee2cc"), "seen": Vector2(0.9, 1.0), "rim": 0.7, "dusty": 0.55}))
+	adrian = _one(people[ADRIAN], scenery.paint("figure", {"color": Color("#eee2cc"), "seen": Vector2(0.9, 1.0), "rim": 0.6, "dusty": 0.35, "lies_low": 0.3, "cope": 1.0}))
+	adrian.scale = Vector3.ONE * GREAT
 	_lying = _one(people[STATIUS], scenery.paint("figure", {"color": Color("#c9b9a2"), "seen": Vector2(float(people[STATIUS][5]), float(people[STATIUS][6]))}))
 	statius = FinaleFigures.one("p84_statius", scenery.paint("figure", {"color": Color("#e4d9c6"), "rim": 0.6, "dusty": 0.35, "seen": Vector2(0.9, 1.0)}))
 	statius.position = P84Ground.of().on(STANDS.x, STANDS.z, -0.02)
@@ -91,7 +93,7 @@ func _lay(kind: String, entries: Array, material: Material) -> void:
 	many.instance_count = entries.size()
 	for i: int in entries.size():
 		var e: Array = entries[i]
-		var size := 0.96 + 0.1 * fposmod(i * 0.618, 1.0)
+		var size := (0.98 if kind.ends_with("_far") else 1.07) + 0.1 * fposmod(i * 0.618, 1.0)
 		many.set_instance_transform(i, _place(e).scaled_local(Vector3.ONE * size))
 		many.set_instance_custom_data(i, Color(e[5], e[6], fposmod(float(e[1]) * 0.7, 1.0), 1.0))
 	var node := MultiMeshInstance3D.new()
@@ -105,7 +107,7 @@ func _lie_solid(i: int, kind: String, entry: Array) -> void:
 	var shape := BoxShape3D.new()
 	shape.size = SOLID.get(kind.trim_suffix("_far"), SOLID[""])
 	solid.shape = shape
-	solid.transform = _place(entry) * Transform3D(Basis.IDENTITY, Vector3(0, shape.size.y / 2.0, 0.25 if shape.size.z < 1.0 else -0.12))
+	solid.transform = _place(entry) * Transform3D(Basis.IDENTITY, Vector3(0, shape.size.y / 2.0, 0.25 if shape.size.z < 1.0 else -0.12 if i != ADRIAN else -0.4))
 	add_child(solid)
 	if i == STATIUS:
 		_still = solid
