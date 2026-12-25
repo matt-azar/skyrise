@@ -147,7 +147,8 @@ def gate_rock(p, d, at, yaw, y=0.0, wide=2.8, tall=4.8, deep=3.4, seed=0):
 
 @dataclass
 class Key:
-    """A light worked out ahead. `at` is where it is, or with sun=True the way to it. `reach` is where it ends."""
+    """A light worked out ahead. `at` is where it is, or with sun=True the way to it. `reach` is where it ends.
+    `at` may be a function that gives a way for each of the points (n, 3), for a sun that moves as the player does."""
     at: tuple
     reach: float = 30.0
     size: float = 0.12 # Softness of its shadows: its width for each meter away.
@@ -251,8 +252,8 @@ def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chun
     color[:, 0] = np.clip(open_, 0.02, 1)
     color[:, 1:3] = 0
     for i, key in enumerate(keys[:2]):
-        at = np.array(key.at, float)
-        way = np.broadcast_to(at / np.linalg.norm(at), v.shape) if key.sun else at - v
+        at = key.at(v) if callable(key.at) else np.array(key.at, float)
+        way = np.broadcast_to(at / np.linalg.norm(at, axis=-1, keepdims=True), v.shape) if key.sun else at - v
         far = np.full(len(v), key.reach) if key.sun else np.linalg.norm(way, axis=1)
         way = way if key.sun else way / np.maximum(far, 1e-6)[:, None]
         toward = (n * way).sum(1) > -0.25

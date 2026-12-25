@@ -1,26 +1,28 @@
 {
   "$schema": "../schema/floor.schema.json",
   "id": "purgatorio_4",
-  "height": 7.0,
+  "height": 40,
   "rooms": [
-    {"id": "hall", "rect": [-18, -12, 18, 12], "floor": "#a59a88 r0.95", "ceiling": "#7f93ab r1.0"}
   ],
   "walls": [
-    {"id": "north", "from": [-18, -12], "to": [18, -12], "material": "#b8ad9a r0.95"},
-    {"id": "south", "from": [-18, 12], "to": [18, 12], "material": "#b8ad9a r0.95"},
-    {"id": "west", "from": [-18, -12], "to": [-18, 12], "material": "#b8ad9a r0.95"},
-    {"id": "east", "from": [18, -12], "to": [18, 12], "material": "#b8ad9a r0.95"}
   ],
   "props": [
-    {"id": "act", "kind": "finale_stand_in", "at": [0, 7], "yaw": 180},
-    {"id": "back", "kind": "finale_gate", "at": [-16.4, 0], "yaw": 90, "set": {"leads_to": 82}},
-    {"id": "on", "kind": "finale_gate", "at": [16.4, 0], "yaw": -90, "set": {"leads_to": 84}}
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "heavens", "kind": "purgatorio_heavens", "at": [0, 0]},
+    {"id": "on", "kind": "finale_gate", "at": [17.8369, 27.4665], "yaw": 33.0, "set": {"leads_to": 84}},
+    {"id": "back", "kind": "finale_gate", "at": [23.5584, 22.7501], "yaw": 46.0, "set": {"leads_to": 82}},
+    {"id": "act", "kind": "p83_lap", "at": [0, 0]},
+    {"id": "growth", "kind": "p83_growth", "at": [0, 0]},
+    {"id": "canto_17", "kind": "finale_canto", "at": [27.3514, 33.1799], "y": 0, "yaw": 219.5, "set": {"part": "purgatorio", "canto": 17}},
+    {"id": "canto_18", "kind": "finale_canto", "at": [38.2232, -3.6805], "y": 0, "yaw": 337.5, "set": {"part": "purgatorio", "canto": 18}},
+    {"id": "canto_19", "kind": "finale_canto", "at": [-36.1974, 12.8182], "y": 0, "yaw": 171.5, "set": {"part": "purgatorio", "canto": 19}},
+    {"id": "find_start", "kind": "p83_find", "at": [29.1372, 21.4818], "y": 0, "yaw": 143.60000000000002, "set": {"what": "start"}},
+    {"id": "find_dial", "kind": "p83_find", "at": [36.6467, 19.8975], "y": 0, "yaw": 61.5, "set": {"what": "dial"}},
+    {"id": "find_spout", "kind": "p83_find", "at": [-0.719, -41.1937], "y": 0, "yaw": 1, "set": {"what": "spout"}},
+    {"id": "find_shell", "kind": "p83_find", "at": [-30.9362, 7.1422], "y": 0, "yaw": 283.0, "set": {"what": "shell"}},
+    {"id": "find_post", "kind": "p83_find", "at": [-18.2624, 34.3467], "y": 0, "yaw": 187, "set": {"what": "post"}},
+    {"id": "find_goal", "kind": "p83_find", "at": [18.7647, 34.4169], "y": 0, "yaw": 238.60000000000002, "set": {"what": "goal"}}
   ],
   "lights": [
-    {"id": "light_0", "at": [-10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ffe3c4", "panel": false},
-    {"id": "light_1", "at": [10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ffe3c4", "panel": false},
-    {"id": "light_2", "at": [-10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ffe3c4", "panel": false},
-    {"id": "light_3", "at": [10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ffe3c4", "panel": false},
-    {"id": "light_4", "at": [0, 8], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ffe3c4", "panel": false}
   ]
 }

@@ -5931,3 +5931,20 @@ art/sounds/finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,S
 art/sounds/loop_finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,Skyrise,Own work
 art/textures/p82_smoke/,A block of noise made by tools/finale/p82_noise.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/p82*.glb,"The terrace, the mountain and its shore, carved by tools/finale/land/p82.py",Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_in_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_in_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_out_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_out_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_drink.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_2.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_3.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_leaves.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_ribbon.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_stone.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p83_shell.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p83_water.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p83_wind.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_p83/,"Runners by tools/finale/p83_runners.py, from the base mesh of MakeHuman. Words by p83_words.py and the dial by p83_things.py",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/models/finale_rock/p83*.glb,"The track, mountain, pines and carved things of 83, by tools/finale/land/p83.py, p83_growth.py and p83_things.py",Made for Skyrise,Skyrise,Own work
