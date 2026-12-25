@@ -10,7 +10,7 @@ You build one level of the end of Skyrise, finished: land, light, people, act, s
 5. The cantos of your level in `data/finale/poem.json` ({"inferno": [canto][line]}). Dante's own pictures are better than ours. Use what he saw.
 
 ## Your workplace
-- Several levels are built at once, each in its own git worktree on its own local branch, with a copy of `.godot`. The one who started you names yours. Work only there and use absolute paths.
+- Several levels are built at once, each in its own copy from `scripts/copy get` on its own branch. The one who started you names yours, and ends it with `scripts/copy done` once your work is pushed. Work only there and use absolute paths.
 - In every shell call that runs the game, set `SKYRISE_CACHE` to a folder of your own, so that saves and settings don't meet.
 - If the machine is shared, put the given `slot` command before every heavy one (carving, `scripts/generate`, `scripts/test`, pictures).
 - Loop: `python3 tools/finale/land/<level>.py`, `python3 tools/floors/<set>.py <number>`, `scripts/generate`, then the pictures: `.claude/skills/cloud/picture.sh <floor id>_`, or `scripts/shots --finale --only=<floor id>_` with a graphics card. Look at those in `out/shots/`, several on one sheet. Change several things in each round.

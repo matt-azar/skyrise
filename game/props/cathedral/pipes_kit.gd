@@ -1,7 +1,7 @@
 class_name CathedralPipesKit
 ## What the props of the organ's works share: the parts pipes are made of, and the wind.
 
-const PARTS := preload("res://art/models/cathedral_pipes/parts.glb")
+const PARTS := "res://art/models/cathedral_pipes/parts.glb"
 const WIND := &"cathedral_pipes_wind"
 
 
@@ -9,7 +9,7 @@ const WIND := &"cathedral_pipes_wind"
 ## "pipe" are explained in tools/cathedral/pipes_case.py. "mouth", "tube" and "pipe" also come "_spotted".
 static func meshes() -> Dictionary[String, Mesh]:
 	var made: Dictionary[String, Mesh] = {}
-	var scene := PARTS.instantiate()
+	var scene := (load(PARTS) as PackedScene).instantiate()
 	for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
 		made[String(node.name)] = (node as MeshInstance3D).mesh
 	scene.free()

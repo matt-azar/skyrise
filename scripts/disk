@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Says how much room the disk has, and stops work that needs more.
+
+  scripts/disk            Shows the room left
+  scripts/disk --need=8   Fails, and says why, unless 8 GB more fit safely
+  scripts/disk --at=PATH  Looks at the disk that holds PATH instead of this one
+
+On btrfs, df is not enough. Btrfs reserves space for files in large pieces. Once
+everything is reserved, its own records (metadata) can't grow and every write fails,
+even with 50 GB free by df. So this also looks at what isn't reserved yet.
+"""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+GB = 1024 ** 3
+KEEP_FREE = 10  # What must be left for files afterwards, on btrfs.
+KEEP_RECORDS = 3  # How far the records must still be able to grow, on btrfs.
+KEEP_ELSEWHERE = 1  # Other disks only need to not be full. Cloud containers are small.
+
+
+def btrfs_folder(path):
+    """The kernel's folder about the btrfs disk that holds path, or None."""
+    try:
+        found = subprocess.run(["findmnt", "-nvo", "SOURCE,FSTYPE", "-T", path], capture_output=True, text=True)
+    except OSError:
+        return None
+    parts = found.stdout.split()
+    if len(parts) != 2 or parts[1] != "btrfs":
+        return None
+    device = Path(parts[0]).resolve().name
+    return next((d.parent.parent for d in Path("/sys/fs/btrfs").glob(f"*/devices/{device}")), None)
+
+
+def measure(path):
+    """Room in bytes: free by df, and on btrfs also unreserved, file_slack, records_slack and records_copies."""
+    disk = os.statvfs(path)
+    room = {"free": disk.f_bavail * disk.f_frsize}
+    folder = btrfs_folder(path)
+    if folder is None:
+        return room
+    number = lambda name: int((folder / name).read_text())
+    try:
+        size = sum(int(f.read_text()) * 512 for f in folder.glob("devices/*/size"))
+        kinds = [k.name for k in (folder / "allocation").iterdir() if k.is_dir()]
+        room["unreserved"] = size - sum(number(f"allocation/{k}/disk_total") for k in kinds)
+        if "metadata" not in kinds:
+            del room["unreserved"]  # Small disks can keep files and records together.
+            return room
+        total = number("allocation/metadata/total_bytes")
+        room["file_slack"] = number("allocation/data/total_bytes") - number("allocation/data/bytes_used")
+        room["records_slack"] = max(0, total - number("allocation/metadata/bytes_used") - number("allocation/global_rsv_size"))
+        room["records_copies"] = number("allocation/metadata/disk_total") / total
+    except (OSError, ValueError, ZeroDivisionError):
+        room.pop("unreserved", None)
+    return room
+
+
+def problem(room, need):
+    """Why need bytes don't fit safely, or None."""
+    after = room["free"] - need
+    if "unreserved" not in room:
+        if after < KEEP_ELSEWHERE * GB:
+            return f"{room['free'] / GB:.1f} GB is free, and this needs about {need / GB:.0f} GB with {KEEP_ELSEWHERE} GB to spare."
+        return None
+    if after < KEEP_FREE * GB:
+        return f"{room['free'] / GB:.1f} GB is free, and this needs about {need / GB:.0f} GB with {KEEP_FREE} GB to spare."
+    unreserved = room["unreserved"] - max(0, need - room["file_slack"])
+    records = room["records_slack"] + max(0, unreserved) / room["records_copies"]
+    if records < KEEP_RECORDS * GB:
+        return (f"btrfs has only {room['unreserved'] / GB:.1f} GB that isn't reserved, so its records can hardly grow. "
+                f"Writes will fail soon although df shows {room['free'] / GB:.0f} GB free. Matt can fix this with: "
+                "sudo btrfs balance start -dusage=5 / and then the same with 10, 25 and 50.")
+    return None
+
+
+def main():
+    need = 0
+    here = str(Path(__file__).resolve().parent)
+    for argument in sys.argv[1:]:
+        if argument.startswith("--need="):
+            need = float(argument.removeprefix("--need=")) * GB
+        elif argument.startswith("--at="):
+            here = argument.removeprefix("--at=")
+        else:
+            sys.exit(__doc__)
+    room = measure(here)
+    if not need:
+        print(f"{room['free'] / GB:.1f} GB free by df")
+        if "unreserved" in room:
+            print(f"{room['unreserved'] / GB:.1f} GB not reserved yet (the number that matters on btrfs)")
+            print(f"{room['records_slack'] / GB:.1f} GB spare in what is reserved for btrfs's records")
+    why = problem(room, need)
+    if why is None:
+        return
+    if os.environ.get("SKYRISE_SKIP_DISK_CHECK"):
+        print(f"Low on disk, going on anyway: {why}", file=sys.stderr)
+        return
+    sys.exit(f"Stopped, because the disk is too full. {why}\n"
+             "Finish copies that are done with (scripts/copy list, scripts/copy done NAME). Never delete another "
+             "session's files. If that isn't enough, stop and tell Matt.")
+
+
+if __name__ == "__main__":
+    main()

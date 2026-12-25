@@ -2,7 +2,7 @@ extends Prop
 ## A fire extinguisher on its hook, facing +Z. It still has something in it.
 
 const ID := &"garage_extinguisher"
-const MODEL := preload("res://art/models/basement_extinguisher/basement_extinguisher.gltf")
+const MODEL := "res://art/models/basement_extinguisher/basement_extinguisher.gltf"
 
 var _here: Node3D
 var _touch: Interactable
@@ -18,7 +18,7 @@ func _ready() -> void:
 
 
 static func _build(parent: Node3D) -> void:
-	parent.add_child(MODEL.instantiate())
+	parent.add_child((load(MODEL) as PackedScene).instantiate())
 
 
 func _on_used(player: Player) -> void:

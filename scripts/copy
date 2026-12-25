@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Working copies of the repository, so that several agents can work at once.
+
+  scripts/copy get NAME [--from=REF]  Gives a copy on a new branch NAME, and prints its path.
+                                      REF is origin/master unless given. Takes over a spare
+                                      copy if there is one. Asked again, prints the same path
+  scripts/copy list                   Every copy, and what keeps it from being removed
+  scripts/copy done NAME              Ends your copy, with its out/. Refuses while anything in it
+                                      isn't on GitHub. One finished copy is kept as the spare
+  scripts/copy clean                  Clears up after copies untouched for three days, by the same
+                                      rules. get does this too
+
+A copy takes about 7 GB, so there are at most four, counting worktrees made by hand.
+Those are listed and counted, but never changed. Copies are git worktrees in
+~/.cache/skyrise/copies (SKYRISE_COPIES sets another folder).
+"""
+import fcntl
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+COPIES = Path(os.environ.get("SKYRISE_COPIES") or CACHE / "skyrise/copies").resolve()
+MOST = 4
+NEED = 8  # GB for a new copy.
+STALE = 3 * 24 * 3600
+SPARE = "spare"
+MARK = "skyrise-copy.json"  # In the copy's own part of .git. Only copies with one are ever changed.
+UNFINISHED = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply", "BISECT_LOG")
+
+
+def git(folder, *arguments, check=True):
+    # Hooks and tools can set these, and they would point every call at one copy.
+    environment = {k: v for k, v in os.environ.items() if k not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")}
+    environment["GIT_OPTIONAL_LOCKS"] = "0"  # Looking at a copy must not make it seem touched.
+    result = subprocess.run(["git", "-C", str(folder), *arguments], capture_output=True, text=True, env=environment)
+    if check and result.returncode:
+        sys.exit(f"git {' '.join(arguments)} failed in {folder}:\n{result.stderr.strip()}")
+    return result
+
+
+# The main checkout. This script may itself be in a copy that is about to go.
+MAIN = Path(git(ROOT, "worktree", "list", "--porcelain").stdout.splitlines()[0].removeprefix("worktree "))
+
+
+class Copy:
+    def __init__(self, path, locked):
+        self.path = path
+        self.name = path.name
+        self.locked = locked
+        found = git(path, "rev-parse", "--absolute-git-dir", check=False) if path.is_dir() else None
+        self.git = Path(found.stdout.strip()) if found and found.returncode == 0 else None
+        self.mark = None
+        if self.git and (self.git / MARK).is_file():
+            try:
+                self.mark = json.loads((self.git / MARK).read_text())
+            except ValueError:
+                pass  # Written while the disk was full. Then it is left alone.
+        self.ours = isinstance(self.mark, dict) and path.parent == COPIES
+
+    def write_mark(self, **mark):
+        (self.git / MARK).write_text(json.dumps(mark))
+        self.mark, self.ours = mark, True
+
+    def is_spare(self):
+        return self.ours and bool(self.mark.get("spare"))
+
+    def last_touched(self):
+        newest = max(f.stat().st_mtime for f in (self.git / MARK, self.git / "index", self.git / "HEAD", self.git / "logs/HEAD") if f.exists())
+        for folder, folders, files in os.walk(self.path):
+            for name in folders + files:
+                try:
+                    newest = max(newest, os.lstat(os.path.join(folder, name)).st_mtime)
+                except OSError:
+                    pass
+        return newest
+
+    def used_by(self):
+        """A program working in the copy, or None."""
+        inside = lambda text: text == str(self.path) or text.startswith(f"{self.path}/")
+        for process in Path("/proc").glob("[0-9]*"):
+            try:
+                if process.name == str(os.getpid()) or process.stat().st_uid != os.getuid():
+                    continue
+                folder = os.readlink(process / "cwd")
+                words = (process / "cmdline").read_bytes().decode(errors="replace").split("\0")
+            except OSError:
+                continue
+            if inside(folder) or any(inside(word.rpartition("=")[2]) for word in words):
+                return f"process {process.name} ({' '.join(words).strip()[:60]})"
+        return None
+
+    def keeps(self):
+        """Everything that would be lost or disturbed if the copy went. Call after fetching."""
+        if self.git is None:
+            return ["git can't read it"]
+        reasons = []
+        if self.locked:
+            reasons.append("it is locked")
+        changed = git(self.path, "status", "--porcelain", "--untracked-files=all", "--ignore-submodules=none", check=False)
+        lines = changed.stdout.splitlines()
+        if changed.returncode:
+            reasons.append("git can't read its state")
+        elif lines:
+            reasons.append(f"{len(lines)} uncommitted files, such as {lines[0][3:]}")
+        # Files that git was told to stop looking at.
+        hidden = [f for f in git(self.path, "ls-files", "-v", check=False).stdout.splitlines() if f[0].islower() or f[0] == "S"]
+        if hidden:
+            reasons.append(f"git ignores changes to {len(hidden)} files, such as {hidden[0][2:]}")
+        ignored = git(self.path, "status", "--porcelain", "--ignored=matching", "--untracked-files=normal", check=False).stdout.splitlines()
+        # These can be made again, or are out/, which is up to whoever says done.
+        extra = [f[3:] for f in ignored if f.startswith("!! ") and f[3:] not in (".godot/", "out/") and "__pycache__/" not in f]
+        if extra:
+            reasons.append(f"ignored files that are nowhere else, such as {extra[0]}")
+        ahead = git(self.path, "rev-list", "--count", "HEAD", "--not", "--remotes=origin", check=False)
+        if ahead.returncode:
+            reasons.append("git can't tell what is pushed")
+        elif ahead.stdout.strip() != "0":
+            reasons.append(f"{ahead.stdout.strip()} commits that aren't on GitHub")
+        if any((self.git / name).exists() for name in UNFINISHED):
+            reasons.append("a merge or rebase is unfinished")
+        user = self.used_by()
+        if user:
+            reasons.append(f"{user} is using it")
+        return reasons
+
+    def results(self):
+        """Whether out/ holds anything."""
+        return any(f.name != ".gdignore" for f in (self.path / "out").rglob("*") if not f.is_dir())
+
+
+def copies():
+    """Every worktree but the main checkout."""
+    found = []
+    for block in git(MAIN, "worktree", "list", "--porcelain").stdout.strip().split("\n\n")[1:]:
+        lines = block.splitlines()
+        if not any(line.startswith("prunable") for line in lines):
+            found.append(Copy(Path(lines[0].removeprefix("worktree ")), any(line.startswith("locked") for line in lines)))
+    return found
+
+
+def fetch():
+    """Learns what is on GitHub now. A branch deleted there no longer counts as pushed."""
+    result = git(MAIN, "fetch", "--quiet", "--prune", "origin", check=False)
+    if result.returncode:
+        print(f"Can't reach GitHub, so nothing will be removed: {result.stderr.strip()}", file=sys.stderr)
+    return result.returncode == 0
+
+
+def remove(copy):
+    # Without --force, git looks once more for changes itself.
+    git(MAIN, "worktree", "remove", str(copy.path))
+
+
+def clean():
+    """Clears up after agents that stopped without saying done."""
+    for copy in copies():
+        if not copy.ours or copy.is_spare() or time.time() - copy.last_touched() < STALE or copy.keeps():
+            continue
+        if copy.results():
+            if (copy.path / ".godot").is_dir():
+                shutil.rmtree(copy.path / ".godot")
+                print(f"{copy.name}: untouched for days. Removed its .godot, which Godot makes again. Its out/ still holds files.", file=sys.stderr)
+        else:
+            remove(copy)
+            print(f"{copy.name}: untouched for days and all on GitHub. Removed.", file=sys.stderr)
+
+
+def tell(copy):
+    print(copy.path)
+    print(f"For everything you run in it: export SKYRISE_CACHE={copy.path}/.godot/skyrise-cache\n"
+          f"When your work is pushed: scripts/copy done {copy.name}", file=sys.stderr)
+
+
+def get(name, start):
+    if name == SPARE or name.startswith(("-", ".")) or "/" in name or git(MAIN, "check-ref-format", "--branch", name, check=False).returncode:
+        sys.exit(f"'{name}' can't be the name of a copy.")
+    existing = next((c for c in copies() if c.path == COPIES / name), None)
+    if existing:
+        if not existing.ours:
+            sys.exit(f"{existing.path} is there, but wasn't made by scripts/copy.")
+        existing.write_mark(started=time.time())
+        return tell(existing)
+    if (COPIES / name).exists():
+        sys.exit(f"{COPIES / name} is in the way.")
+    if git(MAIN, "rev-parse", "--verify", "--quiet", f"refs/heads/{name}", check=False).returncode == 0:
+        sys.exit(f"There is a branch {name} already. Take another name.")
+    fetched = fetch()
+    if fetched:
+        clean()
+    commit = git(MAIN, "rev-parse", "--verify", f"{start}^{{commit}}").stdout.strip()
+    everything = copies()
+    # Checked again, in case somebody worked in the spare one.
+    spare = next((c for c in everything if c.is_spare() and fetched and not c.keeps()), None)
+    path = COPIES / name
+    if subprocess.run([ROOT / "scripts/disk", f"--at={COPIES}", f"--need={3 if spare else NEED}"]).returncode:
+        sys.exit(1)
+    if spare:
+        git(MAIN, "worktree", "move", str(spare.path), str(path))
+        shutil.rmtree(path / "out", ignore_errors=True)
+        git(path, "switch", "--quiet", "--no-track", "-c", name, commit)
+    else:
+        if len(everything) >= MOST:
+            listing = "\n".join(f"  {c.path}" for c in everything)
+            sys.exit(f"There are {len(everything)} copies already, and {MOST} is the most:\n{listing}\n"
+                     "Finish one of yours with scripts/copy done NAME, or wait. Never make a copy another way.")
+        COPIES.mkdir(parents=True, exist_ok=True)
+        git(MAIN, "worktree", "add", "--quiet", "--no-track", "-b", name, str(path), commit)
+        imported = MAIN / ".godot"
+        if imported.is_dir():
+            # On btrfs the two share their space until one changes, and importing again is saved.
+            subprocess.run(["cp", "-a", "--reflink=auto", str(imported), str(path / ".godot")], stderr=subprocess.DEVNULL)
+            (path / ".godot/skyrise-imported").unlink(missing_ok=True)
+    made = next(c for c in copies() if c.path == path)
+    made.write_mark(started=time.time())
+    tell(made)
+
+
+def done(name):
+    copy = next((c for c in copies() if c.path == COPIES / name), None)
+    if copy is None or not copy.ours:
+        sys.exit(f"scripts/copy made no copy called {name}. Copies made by hand are left to whoever made them.")
+    if not fetch():
+        sys.exit(1)
+    reasons = copy.keeps()
+    if reasons:
+        sys.exit(f"{name} stays, because of:\n" + "\n".join(f"  {reason}" for reason in reasons))
+    if copy.is_spare() or any(c.is_spare() for c in copies()):
+        remove(copy)
+        print(f"Removed {name}.")
+        return
+    shutil.rmtree(copy.path / "out", ignore_errors=True)
+    git(copy.path, "switch", "--quiet", "--detach")
+    git(MAIN, "worktree", "move", str(copy.path), str(COPIES / SPARE))
+    next(c for c in copies() if c.path == COPIES / SPARE).write_mark(spare=True)
+    print(f"{name} is finished. Its folder is now the spare copy, for whoever needs one next.")
+
+
+def show():
+    fetch()
+    found = copies()
+    for copy in found:
+        kind = "spare" if copy.is_spare() else "" if copy.ours else "made by hand"
+        branch = git(copy.path, "branch", "--show-current", check=False).stdout.strip() if copy.git else ""
+        print(f"{copy.path}  {branch or 'no branch'}{'  ' + kind if kind else ''}")
+        for reason in copy.keeps() or ["everything in it is on GitHub"]:
+            print(f"    {reason}")
+        if copy.git and copy.results():
+            print("    out/ holds files")
+    print(f"{len(found)} of at most {MOST} copies")
+
+
+def main():
+    arguments = [a for a in sys.argv[1:] if not a.startswith("--from=")]
+    start = next((a.removeprefix("--from=") for a in sys.argv[1:] if a.startswith("--from=")), "origin/master")
+    job = arguments[0] if arguments else ""
+    if (job, len(arguments)) not in (("get", 2), ("done", 2), ("list", 1), ("clean", 1)):
+        sys.exit(__doc__)
+    if job == "list":
+        return show()
+    COPIES.mkdir(parents=True, exist_ok=True)
+    with open(COPIES / ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if job == "get":
+            get(arguments[1], start)
+        elif job == "done":
+            done(arguments[1])
+        elif fetch():
+            clean()
+
+
+if __name__ == "__main__":
+    main()

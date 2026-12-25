@@ -10,7 +10,7 @@ var _handle: Interactable
 func _ready() -> void:
 	box(Vector3(1.2, 0.1, 0.04), Vector3(0, 1.55, 0.02), PlantKit.GREEN)
 	for i: int in HOOKS:
-		var shovel := PlantShovel.MODEL.instantiate() as Node3D
+		var shovel := (load(PlantShovel.MODEL) as PackedScene).instantiate() as Node3D
 		shovel.position = Vector3((i - 1) * 0.4, 0.98, 0.1)
 		shovel.rotation = Vector3(PI / 2.0, 0, 0)
 		add_child(shovel)

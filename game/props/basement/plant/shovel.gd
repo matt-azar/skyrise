@@ -4,7 +4,7 @@ extends Held
 
 const ID := &"plant_shovel"
 ## Lying along Z with its blade toward -Z.
-const MODEL := preload("res://art/models/basement_coal_shovel/basement_coal_shovel.gltf")
+const MODEL := "res://art/models/basement_coal_shovel/basement_coal_shovel.gltf"
 
 var full := false
 
@@ -15,7 +15,7 @@ func _init() -> void:
 	super(ID, "Coal shovel", Vector3(0.3, 0.12, 1.1))
 	mass = 2.0
 	pose = Transform3D(Basis.from_euler(Vector3(-0.1, 0.16, 0.0)), Vector3(0.2, -0.42, -0.72))
-	add_child(MODEL.instantiate())
+	add_child((load(MODEL) as PackedScene).instantiate())
 	var coal := BowlingAssembly.new()
 	coal.ball(Vector3(0.26, 0.13, 0.32), Vector3(0, 0.05, -0.34), "plant_coal", Vector3.ZERO, 10)
 	for i: int in 7:

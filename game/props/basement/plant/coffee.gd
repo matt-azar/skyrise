@@ -1,7 +1,7 @@
 extends Prop
 ## An enamel pot on a hot plate, and mugs. It goes cold with the power.
 
-const MUG := preload("res://art/models/basement_mug_white/basement_mug_white.gltf")
+const MUG := "res://art/models/basement_mug_white/basement_mug_white.gltf"
 
 var _basement: Basement
 var _glow: MeshInstance3D
@@ -31,7 +31,7 @@ func _ready() -> void:
 
 
 func _mug(at: Vector3, turn: float) -> Node3D:
-	var mug := MUG.instantiate() as Node3D
+	var mug := (load(MUG) as PackedScene).instantiate() as Node3D
 	mug.position = at
 	mug.rotation.y = turn
 	add_child(mug)
@@ -48,7 +48,7 @@ func _on_used(player: Player) -> void:
 		var old := Hands.carried(self)
 		old.data["sips"] = 0
 	var item := Held.new(&"plant_mug", "Mug of coffee" if _basement.power() else "Mug of cold coffee", Vector3(0.09, 0.09, 0.09))
-	item.add_child(MUG.instantiate())
+	item.add_child((load(MUG) as PackedScene).instantiate())
 	item.verb = "Drink"
 	item.data = {"sips": 4, "hot": _basement.power()}
 	item.on_use = func(by: Player) -> void:
