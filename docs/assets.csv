@@ -6070,3 +6070,4 @@ art/sounds/p84_quake.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyr
 art/sounds/p84_rise.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/p84*.glb,The terrace of 84. Made by tools/finale/land/p84.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/p84_things.glb,"Reliefs, plants and small things of 84 by tools/finale/p84_things.py. The people in them are from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/textures/purgatorio_air/,Waves and clouds drawn by tools/finale/purgatorio_air.py,Made for Skyrise,Skyrise,Own work

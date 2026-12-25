@@ -42,6 +42,8 @@ One idea of light for each set, and one picture for each level that somebody wou
 
 **Purgatorio: marble and dawn.** A white mountain in an open sea under a real sky. Every terrace has a cliff on one side and the sky on the other. The hour moves on by one step a level: 80 before sunrise, 81 gray morning, 82 smoke, 83 noon to moonrise in one lap, 84 dusk, 85 golden evening, 86 night with fire and then the sunrise in the garden. Warm stone, grass, mosaic and water.
 
+All seven terraces are one mountain. East is +x on each. Going on, the mountain is on the left and the open sea on the right. The marble is `purgatorio_marble.gdshader` with the rock `hotel_marble_cream`, the second texture `reststop_grass` and the tint `#f3ebdf`. Sky and sea are the prop `heavens()`, which comes right after the ground, with `look(..., heavens={...})`: its values are at the top of `purgatorio_sky.gdshaderinc` and `purgatorio_sea.gdshader`, and `PurgatorioHeavens.of(self).blend(...)` moves the hour. The sea lies at 0 on 80, whose terrace is about 12 m up, then 60 m lower on each level, down to -360 on 86. 83 ends with a full, cream white moon low in the east and the last red in the west, and 84 opens with it.
+
 **Paradiso: Giovanni di Paolo and Blake.** Lapis, gold leaf and light with no lamp to be seen. Circles inside circles. Each sphere has a color and a metal, and is lighter, larger and emptier than the one before. Curved floors, gilded ribs, painted stars. On 95 there is no more architecture, only light, and then a real window.
 
 Pictures by Gustave Doré, William Blake and Giovanni di Paolo may hang or be carved where they belong. Check the rights of each scan: CC0 or public domain from a museum that says so, with a line in `docs/assets.csv`.
