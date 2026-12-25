@@ -26,7 +26,7 @@ const HEIGHTS := 512
 static var _places: Dictionary = {}
 
 ## Brightness of all windows together, and of the star on the mast.
-var strength := 2.6:
+var strength := 1.15:
 	set(to):
 		strength = to
 		material.set_shader_parameter(&"strength", to)

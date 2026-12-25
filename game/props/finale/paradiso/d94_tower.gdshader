@@ -11,8 +11,8 @@ uniform vec3 gold : source_color = vec3(0.95, 0.66, 0.26);
 uniform vec3 dark : source_color = vec3(0.16, 0.13, 0.17);
 uniform vec3 street : source_color = vec3(0.10, 0.13, 0.30);
 uniform vec3 glass : source_color = vec3(0.012, 0.022, 0.075);
-uniform float strength = 2.6; // How bright a lit window is.
-uniform float spill = 0.42; // How much of it falls on the stone around it.
+uniform float strength = 1.15; // How bright a lit window is.
+uniform float spill = 0.11; // How much of it falls on the stone around it.
 uniform float star = 0.6; // The one on the mast.
 
 const float COUNT = 128.0;
@@ -62,9 +62,9 @@ void fragment() {
 	} else if (kind == 2) {
 		vec4 lamp = light_of(level);
 		// Rooms differ: some have more light, some a blind half down.
-		float room = mix(0.42, 1.25, fract(chance * 7.13));
+		float room = mix(0.22, 1.45, fract(chance * 7.13));
 		room *= mix(1.0, 0.45, step(0.82, fract(chance * 31.7)));
-		vec3 inside = lamp.rgb * room * strength;
+		vec3 inside = pow(lamp.rgb, vec3(1.0, 1.55, 2.1)) * room * strength * 1.25; // Lamplight, whatever its color.
 		color = glass;
 		rough = 0.12;
 		shining = inside * mix(0.75, 1.0, open) + finale_sky.rgb * (0.05 + edge) * 0.5;
@@ -89,6 +89,6 @@ void fragment() {
 	METALLIC = metal * 0.7;
 	ROUGHNESS = rough;
 	SPECULAR = 0.3;
-	EMISSION = color * light * (1.0 - metal * 0.45) + color * mirrored * metal * 1.1 * open + color * near * spill * mix(0.55, 1.0, 1.0 - open) * strength
+	EMISSION = color * light * 1.35 * (1.0 - metal * 0.45) + color * mirrored * metal * 1.1 * open + color * near * spill * mix(0.55, 1.0, 1.0 - open) * strength
 			+ finale_key_a_color.rgb * glint * (metal * 0.7 + 0.03) * color + finale_sky.rgb * edge * 0.35 * open + shining;
 }
