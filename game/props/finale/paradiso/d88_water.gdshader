@@ -23,7 +23,7 @@ float cloud(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+	return mix(mix(hash(i), hash(floor(i + vec2(1, 0) + 0.5)), f.x), mix(hash(floor(i + vec2(0, 1) + 0.5)), hash(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 void vertex() {
@@ -81,7 +81,7 @@ void fragment() {
 		vec2 q = (at.xz + view.xz / max(look, 0.12) * (0.2 + 0.7 * float(i))) * (7.0 - 2.5 * float(i));
 		vec2 c = floor(q);
 		float chance = hash(c + 3.0 + float(i) * 50.0);
-		float speck = smoothstep(0.10, 0.0, length(fract(q) - 0.3 - 0.4 * vec2(hash(c + 1.0), hash(c + 2.0)))) * step(0.9, chance);
+		float speck = smoothstep(0.10, 0.0, length(fract(q) - 0.3 - 0.4 * vec2(hash(floor(c + 1.0 + 0.5)), hash(c + 2.0)))) * step(0.9, chance);
 		body += gold * speck * 0.22 * smoothstep(0.12, 0.5, look);
 	}
 	float close = exp(-dot(at.xz - glow_at.xz, at.xz - glow_at.xz) * 0.045);

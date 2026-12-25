@@ -30,8 +30,8 @@ float soft(vec3 p) {
 	f = f * f * (3.0 - 2.0 * f);
 	vec2 o = i.xy + i.z * 37.0;
 	vec2 u = o + 37.0;
-	return mix(mix(mix(grain(o), grain(o + vec2(1, 0)), f.x), mix(grain(o + vec2(0, 1)), grain(o + vec2(1, 1)), f.x), f.y),
-			mix(mix(grain(u), grain(u + vec2(1, 0)), f.x), mix(grain(u + vec2(0, 1)), grain(u + vec2(1, 1)), f.x), f.y), f.z);
+	return mix(mix(mix(grain(o), grain(floor(o + vec2(1, 0) + 0.5)), f.x), mix(grain(floor(o + vec2(0, 1) + 0.5)), grain(floor(o + vec2(1, 1) + 0.5)), f.x), f.y),
+			mix(mix(grain(u), grain(floor(u + vec2(1, 0) + 0.5)), f.x), mix(grain(floor(u + vec2(0, 1) + 0.5)), grain(floor(u + vec2(1, 1) + 0.5)), f.x), f.y), f.z);
 }
 
 void vertex() {

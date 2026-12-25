@@ -16,8 +16,8 @@ float lump(vec3 p) {
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	vec4 a = fract(sin(vec4(dot(i, vec3(12.9, 78.2, 37.7)), dot(i + vec3(1, 0, 0), vec3(12.9, 78.2, 37.7)), dot(i + vec3(0, 1, 0), vec3(12.9, 78.2, 37.7)), dot(i + vec3(1, 1, 0), vec3(12.9, 78.2, 37.7)))) * 43758.5);
-	vec4 b = fract(sin(vec4(dot(i, vec3(12.9, 78.2, 37.7)), dot(i + vec3(1, 0, 0), vec3(12.9, 78.2, 37.7)), dot(i + vec3(0, 1, 0), vec3(12.9, 78.2, 37.7)), dot(i + vec3(1, 1, 0), vec3(12.9, 78.2, 37.7))) + 37.7) * 43758.5);
+	vec4 a = fract(sin(vec4(dot(i, vec3(12.9, 78.2, 37.7)), dot(floor(i + vec3(1, 0, 0) + 0.5), vec3(12.9, 78.2, 37.7)), dot(floor(i + vec3(0, 1, 0) + 0.5), vec3(12.9, 78.2, 37.7)), dot(floor(i + vec3(1, 1, 0) + 0.5), vec3(12.9, 78.2, 37.7)))) * 43758.5);
+	vec4 b = fract(sin(vec4(dot(i, vec3(12.9, 78.2, 37.7)), dot(floor(i + vec3(1, 0, 0) + 0.5), vec3(12.9, 78.2, 37.7)), dot(floor(i + vec3(0, 1, 0) + 0.5), vec3(12.9, 78.2, 37.7)), dot(floor(i + vec3(1, 1, 0) + 0.5), vec3(12.9, 78.2, 37.7))) + 37.7) * 43758.5);
 	vec4 c = mix(a, b, f.z);
 	return mix(mix(c.x, c.y, f.x), mix(c.z, c.w, f.x), f.y);
 }

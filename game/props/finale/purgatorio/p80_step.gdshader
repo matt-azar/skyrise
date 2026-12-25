@@ -25,7 +25,7 @@ float cracks(vec2 p) {
 	for (int y = -1; y <= 1; y++) {
 		for (int x = -1; x <= 1; x++) {
 			vec2 g = vec2(float(x), float(y));
-			float d = length(g + dice(i + g) - f);
+			float d = length(g + dice(floor(i + g + 0.5)) - f);
 			if (d < one) {
 				two = one;
 				one = d;
