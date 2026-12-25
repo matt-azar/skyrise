@@ -170,11 +170,11 @@
 		"finale": true,
 		"at": [
 			0.9,
-			2.4,
-			17.9
+			1.7,
+			17.3
 		],
 		"yaw": 8,
-		"pitch": -52,
+		"pitch": -58,
 		"act": [
 			"show_at",
 			"dark"

@@ -3,7 +3,7 @@ extends Prop
 ## Small things on the near shore of the Styx, none of them needed: a silver horseshoe in the mud, a bell at the head
 ## of the jetty, a boat that was left behind, and water that answers a hand.
 
-const SHOE := Vector3(0.7, 0, 16.6)
+const SHOE := Vector3(0.7, 0.52, 16.6) ## Half in the mud.
 const BELL := Vector3(6.6, 0.25, 15.9)
 const BOAT := Vector3(-1.6, 0.16, 13.3) ## Where the old boat lies, and how far it goes when pushed.
 const SLIDE := 4.6
@@ -58,7 +58,7 @@ func _ready() -> void:
 	_hand = _marsh.person("b14_arm", _marsh.stone(Color("#66685a"), Vector3(1, 0.7, 0.8)), TOUCH + Vector3(0.55, -1, 0.0), -PI / 2.0, 1.15)
 	_marsh.follow(_hand)
 	handle("Touch the water", Vector3(0.7, 0.35, 1.6), TOUCH, func(_player: Player) -> void: _touch())
-	FloorManager.when_complete(_lay_shoe)
+	_lay_shoe()
 
 
 func _process(delta: float) -> void:
@@ -117,25 +117,21 @@ func _touch() -> void:
 
 
 func _silver() -> ShaderMaterial:
-	var silver := FinaleFigures.stone(Color("#b9c0b8"), 0.3, 0.6, 0.0)
-	silver.set_shader_parameter(&"shine", 1.4)
+	var silver := _marsh.stone(Color("#6f776d"))
+	silver.set_shader_parameter(&"slimy", 0.0)
+	silver.set_shader_parameter(&"dirty", 0.0)
+	silver.set_shader_parameter(&"clipped", 0.0)
+	silver.set_shader_parameter(&"afloat", 1.0)
+	silver.set_shader_parameter(&"gloss", 1.4)
 	return silver
 
 
 func _lay_shoe() -> void:
-	for i: int in 3: # Until the ground is there to be felt.
-		await get_tree().physics_frame
-	if not is_inside_tree():
-		return
-	var there := to_global(SHOE)
-	var query := PhysicsRayQueryParameters3D.create(there + Vector3.UP * 4.0, there + Vector3.DOWN * 2.0)
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	var at := to_local(hit.position as Vector3) if not hit.is_empty() else SHOE
-	_shoe = pivot(at + Vector3.UP * 0.018)
-	_shoe.rotation = Vector3(0.35, 0.6, 0.12)
+	_shoe = pivot(SHOE)
+	_shoe.rotation = Vector3(0.5, 0.6, 0.15)
 	_shoe.scale = Vector3.ONE * 1.25
 	_marsh.add_carved("b14_shoe", _silver(), _shoe)
-	_pick = handle("Pick up the horseshoe", Vector3(0.4, 0.3, 0.4), at + Vector3.UP * 0.08, _take_shoe)
+	_pick = handle("Pick up the horseshoe", Vector3(0.4, 0.3, 0.4), SHOE, _take_shoe)
 
 
 func _take_shoe(player: Player) -> void:
@@ -202,12 +198,8 @@ func _throw(player: Player) -> void:
 
 
 func _show_shoe(at: Vector3) -> void:
-	if at != SHOE:
-		_shoe.position = at + Vector3.UP * 0.018
-		_pick.position = at + Vector3.UP * 0.08
-	else:
-		_shoe.position = Vector3(SHOE.x, _shoe.position.y if _shoe.position.distance_to(SHOE) < 1.5 else 0.7, SHOE.z)
-		_pick.position = _shoe.position
+	_shoe.position = at if at == SHOE else at + Vector3.UP * 0.03
+	_pick.position = _shoe.position
 	_shoe.visible = true
 	_pick.enabled = true
 	_pick.collision_layer = Interactable.LAYER

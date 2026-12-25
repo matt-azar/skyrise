@@ -319,7 +319,6 @@ func _build_city() -> void:
 	for i: int in 3:
 		var fury := person("b14_fury", dark, Vector3(-7.2 + (i - 1) * 1.9, 25.4 - 1.0, -73.4 - absf(i - 1) * 0.6), (i - 1) * 0.5, 1.7)
 		fury.position.y = 24.0
-		likeness.add_child(fury.duplicate())
 
 
 func _people(crowds: Dictionary) -> void:
@@ -372,8 +371,7 @@ func _scatter(rows: Array, mesh: Mesh, plain: Mesh, material: Material, lean: fl
 		mine = mine.filter(func(row: Array) -> bool: return float(row[1]) < 0.08) # Only what stands in the water.
 		if not mine.is_empty():
 			var below := _patch(mine, plain, material, lean)
-			if plain != mesh:
-				below.visibility_range_end = NEAR * 1.6
+			below.visibility_range_end = NEAR * (2.1 if plain == mesh else 1.6)
 			likeness.add_child(below)
 
 

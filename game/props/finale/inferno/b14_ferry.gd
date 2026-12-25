@@ -252,7 +252,7 @@ func _build_boat() -> void:
 	_solid.disabled = true
 	add_child(_solid)
 	_board = handle("Step into the boat", Vector3(2.6, 2.3, 6.2), Vector3.ZERO, func(_player: Player) -> void: _step_in())
-	_grip = _marsh.person("b14_grip", _wet(Color("#5f5e4e")), Vector3(0, -3, -20), 0.0, 1.1)
+	_grip = _marsh.person("b14_grip", _wet(Color("#47463a")), Vector3(0, -3, -20), 0.0, 1.1)
 	_marsh.follow(_grip)
 
 
@@ -507,6 +507,7 @@ func _process(delta: float) -> void:
 	var moving := clampf(_speed / 2.2, 0.0, 1.0)
 	_wake = move_toward(_wake, moving, delta * (0.8 if moving > _wake else 0.4))
 	_boat.position.y = _bob()
+	_boat.visible = state >= COMING
 	_boat.rotation.x = 0.008 * sin(_time * 0.8)
 	_boat.rotation.z = 0.022 * sin(_time * 0.72) + 0.012 * sin(_time * 1.21) + _heel
 	# He pulls while the boat goes, and leans on the oar while it doesn't.
