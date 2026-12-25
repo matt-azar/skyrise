@@ -60,7 +60,10 @@ void fragment() {
 	float far = distance(CAMERA_POSITION_WORLD, at);
 	// Hammered, so that the light breaks on it.
 	float fine = exp(-far * 0.12);
-	vec3 dent = vec3(cloud(own * 21.0) - 0.5, cloud(own * 21.0 + 7.3) - 0.5, cloud(own * 21.0 + 3.1) - 0.5);
+	vec3 dent = vec3(0.0);
+	if (fine > mix(0.15, 0.0, finale_detail)) {
+		dent = vec3(cloud(own * 21.0) - 0.5, cloud(own * 21.0 + 7.3) - 0.5, cloud(own * 21.0 + 3.1) - 0.5);
+	}
 	vec3 bent = normalize(n + dent * mix(0.25, 0.55, mine.w) * fine);
 	// The chisel's marks, wear and dirt that all the finale's people have.
 	vec3 carved = normalize(FRONT_FACING ? local_normal : -local_normal);

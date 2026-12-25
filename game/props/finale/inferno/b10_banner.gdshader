@@ -12,7 +12,7 @@ varying vec3 facing;
 float wave(vec2 uv, float t) {
 	float out_ = uv.x;
 	float bend = uv.y * 1.6;
-	return (sin(out_ * 8.0 - t + bend) * 0.30 + sin(out_ * 17.0 - t * 1.7 + uv.y * 4.0) * 0.12 + sin(out_ * 31.0 - t * 2.3 - uv.y * 7.0) * 0.035) * sqrt(out_)
+	return (sin(out_ * 8.0 - t + bend) * 0.30 + sin(out_ * 17.0 - t * 1.7 + uv.y * 4.0) * 0.12 + sin(out_ * 31.0 - t * 2.3 - uv.y * 7.0) * 0.035) * sqrt(max(out_, 0.0))
 			+ sin(uv.y * 15.0 + out_ * 5.0) * 0.05 * (1.0 - out_);
 }
 

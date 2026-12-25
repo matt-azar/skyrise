@@ -5,6 +5,8 @@ A single invalid dot spreads over a whole room through reflections and glow. The
 renderer and Intel hide most of them.
 
 - pow() of a number below zero, even one that is only rounded below it.
+- sqrt() and log() of a number that may be below zero. What the points hand on, such as COLOR.r, counts as one: at a
+  triangle's edge the GTX reads it from just outside the triangle, a little below 0.
 - normalize() of a cross product or of a flattened direction, which can come to nothing.
 
     python3 tools/finale/guard_shaders.py          Lists them.
@@ -16,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDERS = ["game/finale", "game/props/finale"]
-SAFE = re.compile(r"(max|clamp|abs|smoothstep|length|distance|exp|fract|exp2)\(|0\.5 \+ 0\.5 \* (sin|cos)\(|COLOR\.[rgba]$|UV2?\.[xy]$|[0-9.]+$")
+SAFE = re.compile(r"(max|clamp|abs|smoothstep|length|distance|exp|fract|exp2)\(|0\.5 \+ 0\.5 \* (sin|cos)\(|[0-9.]+$")
+ROOTS = re.compile(r"(max|clamp|abs|smoothstep|length|distance|exp|fract|dot)\(|[0-9.]+ \+ (dot|abs|max|pow)\(|1\.0 - (clamp|smoothstep|fract)\(|[0-9.]+$")
 FLAT = re.compile(r"-?[\w]+\.(xz|xy|yz|zx)$")
 
 
@@ -53,6 +56,10 @@ def guarded(call: str, value: str) -> str | None:
 		if match and (match.group(0)[-1] != "(" or match.group(1) is None or whole_call(value)):
 			return None
 		return "abs(%s)" % value
+	if call in ["sqrt", "log", "log2", "inversesqrt"]:
+		if ROOTS.match(value):
+			return None
+		return "max(%s, %s)" % (value, "0.0" if call == "sqrt" else "1e-6")
 	if FLAT.match(value):
 		return value + " + vec2(1e-12)"
 	if re.match(r"-?cross\(", value) and whole_call(value):
@@ -64,7 +71,7 @@ def look(path: Path, fix: bool) -> int:
 	text = path.read_text()
 	found = 0
 	at = 0
-	while match := re.compile(r"(?<![\w.])(pow|normalize)\(").search(text, at):
+	while match := re.compile(r"(?<![\w.])(pow|normalize|sqrt|log|log2|inversesqrt)\(").search(text, at):
 		at = match.end()
 		if "//" in text[text.rfind("\n", 0, match.start()) + 1:match.start()]:
 			continue
