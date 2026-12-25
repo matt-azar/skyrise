@@ -183,7 +183,46 @@ def stains():
     save("stains", slow, pushed, even(clouds(size, 10, 200, 1.3)))
 
 
+# The rug of the quiet room, 2.6 by 1.9 m, in its own colors.
+
+def rug():
+    wide, high = 1024, 748
+    mm = 2600 / wide
+    y, x = np.mgrid[0:high, 0:wide] + 0.5
+    edge = np.minimum.reduce([x, wide - x, y, high - y]) * mm # How far from the hem.
+    wobble = 5 * (np.asarray(Image.fromarray((clouds(1024, 4, 60, 1.0) * 255).astype(np.uint8)).crop((0, 0, wide, high)), float) / 255 - 0.5)
+    edge = edge + wobble
+    brown, deep, rust, tan = (np.array(c, float) for c in ((122, 93, 58), (92, 66, 40), (138, 74, 44), (176, 146, 94)))
+    out = np.tile(brown, (high, wide, 1))
+    def lay(mask, color, most=1.0):
+        out[:] = out + (color - out) * (np.clip(mask, 0, 1) * most)[..., None]
+    # The field: a small diamond in every 130 mm, with a dot between.
+    cx, cy = np.abs(np.mod(x * mm - 1300 + 65, 130) - 65), np.abs(np.mod(y * mm - 950 + 65, 130) - 65)
+    ring = cx + cy
+    lay(np.exp(-((ring - 40) / 4.5) ** 2), tan, 0.42)
+    lay(np.exp(-((ring - 24) / 5) ** 2), deep, 0.5)
+    lay(ring < 9, rust, 0.8)
+    dx, dy = 65 - cx, 65 - cy
+    lay(dx + dy < 12, tan, 0.42)
+    # Borders, from the inside out.
+    lay(edge < 262, deep)
+    lay(edge < 250, rust)
+    along = np.where(np.minimum(x, wide - x) < np.minimum(y, high - y), y - high / 2, x - wide / 2) * mm
+    step = np.abs(np.mod(along, 90) - 45)
+    lay((edge < 235) & (edge > 165) & (np.abs(edge - 200) < step * 0.72), deep, 0.75)
+    lay((np.abs(edge - 200) < 7) & (step < 9), tan, 0.6)
+    lay(edge < 150, tan, 0.75)
+    lay(edge < 140, deep)
+    lay(edge < 128, brown)
+    lay(edge < 16, deep, 0.8)
+    # Wool: every row of knots took the dye a little differently.
+    rows = 1 + 0.10 * (gaussian_filter(dice.random((high, wide)), (0.6, 14)) - 0.5) * 4 + 0.16 * (dice.random((high, wide)) - 0.5)
+    out = np.clip(gaussian_filter(out, (0.6, 0.6, 0)) * rows[..., None], 0, 255)
+    Image.fromarray(out.astype(np.uint8)).save(OUT / "rug.webp", quality=88, method=6)
+
+
 if __name__ == "__main__":
+    rug()
     wallpaper()
     carpet()
     ceiling()

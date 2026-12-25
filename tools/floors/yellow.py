@@ -65,32 +65,24 @@ movers = {
     "mover_hall": {"size": [0.5, 0.5], "places": [[1.5, 5.4], [-1.5, 6.6], [2.7, 7.2]]},
     "mover_field": {"size": [0.5, 0.5], "places": [[-9.9, 8.1], [-10.5, 10.2]]},
     "mover_east": {"size": [0.5, 0.5], "places": [[16.8, 6.0], [15.9, 7.2]]},
-    "mover_low": {"size": [3.8, 0.2], "low": True, "places": [[-13.5, 12.6], [-14.7, 10.2]]},
+    "mover_low": {"size": [3.8, 0.2], "low": True, "places": [[-13.5, 12.7], [-14.7, 10.2]]},
 }
 plan.columns = [c for c in plan.columns if [c[0], c[1]] not in [m["places"][0] for m in movers.values()]]
-plan.low = [l for l in plan.low if l[1] != 12.6]
+plan.low = [l for l in plan.low if l[1] != 12.7]
 
-# --- Props
+# --- Props. Their shapes come from tools/yellow/models/.
+def still(*boxes, **more):
+    return prop(list(boxes), script="yellow/still", merge=False, **more)
+
+
 props = {
     "yellow_floor": prop([], script="yellow/floor", merge=False),
-    "yellow_table": prop([
-        b(1.83, 0.028, 0.75, 0, 0.71, 0, "yellow_laminate", r=0.008), b(1.8, 0.03, 0.02, 0, 0.68, 0.34, "yellow_steel"), b(1.8, 0.03, 0.02, 0, 0.68, -0.34, "yellow_steel"),
-        *[cyl(0.028, 0.70, x, 0, z, "yellow_steel") for x in (-0.78, 0.78) for z in (-0.3, 0.3)],
-        *[b(0.02, 0.02, 0.6, x, 0.12, 0, "yellow_steel") for x in (-0.78, 0.78)], hit(1.83, 0.74, 0.75, 0, 0, 0)]),
-    "yellow_rack": prop([
-        b(0.5, 0.03, 0.62, 0, 0.085, 0, "yellow_steel"), *[cyl(0.06, 0.06, x, 0, z, "yellow_black") for x in (-0.2, 0.2) for z in (-0.27, 0.27)],
-        *[tube([[x, 0.1, z], [x, 1.02, z]], 0.012, "yellow_steel") for x in (-0.245, 0.245) for z in (-0.3, 0.3)],
-        tube([[-0.245, 1.02, -0.3], [0.245, 1.02, -0.3]], 0.012, "yellow_steel"), hit(0.52, 1.0, 0.64, 0, 0, 0)], script="yellow/chair_rack"),
-    "yellow_armchair": prop([
-        b(0.80, 0.26, 0.78, 0, 0.12, 0, "yellow_cloth", r=0.05), b(0.56, 0.17, 0.60, 0, 0.33, 0.07, "yellow_cloth", r=0.07),
-        b(0.60, 0.62, 0.20, 0, 0.38, -0.29, "yellow_cloth", r=0.08, turn=[-10, 0, 0]),
-        b(0.16, 0.46, 0.74, -0.35, 0.14, 0.02, "yellow_cloth", r=0.07), b(0.16, 0.46, 0.74, 0.35, 0.14, 0.02, "yellow_cloth", r=0.07),
-        *[cyl(0.04, 0.12, x, 0, z, "yellow_oak") for x in (-0.33, 0.33) for z in (-0.32, 0.32)], hit(0.84, 0.44, 0.8, 0, 0, 0)],
-        seats=[{"at": [0, 0.50, 0.06], "yaw": 0, "size": [0.84, 1.0, 0.84]}]),
-    "yellow_side_table": prop([
-        cyl(0.46, 0.022, 0, 0.53, 0, "yellow_oak"), cyl(0.035, 0.52, 0, 0.015, 0, "yellow_oak"), cyl(0.28, 0.018, 0, 0, 0, "yellow_oak"), hit(0.4, 0.55, 0.4, 0, 0, 0)]),
-    "yellow_rug": prop([b(2.6, 0.012, 1.9, 0, 0, 0, "yellow_cloth"), b(2.3, 0.0135, 1.6, 0, 0, 0, "#8a4a2c r1.0"), b(2.1, 0.015, 1.4, 0, 0, 0, "yellow_cloth")]),
-    "yellow_grille": prop([b(0.6, 0.35, 0.012, 0, 0, 0.006, "yellow_trim"), *[b(0.54, 0.012, 0.012, 0, 0.03 + i * 0.026, 0.012, "yellow_putty", turn=[35, 0, 0]) for i in range(12)], b(0.54, 0.31, 0.002, 0, 0.02, 0.0125, "yellow_black")]),
+    "yellow_table": still(hit(1.83, 0.75, 0.75, 0, 0, 0)),
+    "yellow_rack": prop([hit(0.52, 1.0, 0.64, 0, 0, 0)], script="yellow/chair_rack"),
+    "yellow_armchair": still(hit(0.88, 0.44, 0.8, 0, 0, 0), seats=[{"at": [0, 0.50, 0.06], "yaw": 0, "size": [0.84, 1.0, 0.84]}]),
+    "yellow_side_table": still(hit(0.4, 0.55, 0.4, 0, 0, 0)),
+    "yellow_rug": still(),
+    "yellow_grille": still(),
 }
 for id, script in {"switch": 0, "thermostat": 0, "phone": 0, "kit": 0, "clipboard": 0, "socket": 0, "swatches": 0, "guest_book": 0, "tape_player": 0,
                    "chair": 0, "picture": 0, "exit_sign": 0, "lamp": 0, "lift": 0, "drip": 0, "clock": 0, "suite_sign": 0, "brick_door": 0, "leaf_door": 0}.items():
@@ -103,28 +95,28 @@ T = 0.752 # The top of the folding table.
 things = [
     P("yellow", "yellow_floor", 0, 0),
     # The open house, along the far wall of the hall
-    P("table", "yellow_table", -2.3, 8.45, 180), P("guest_book", "yellow_guest_book", -1.72, 8.42, 180, y=T),
+    P("table", "yellow_table", -2.3, 8.45, 180, model="furniture/table"), P("guest_book", "yellow_guest_book", -1.72, 8.42, 180, y=T),
     P("swatches", "yellow_swatches", -2.28, 8.42, 180, y=T), P("tape_player", "yellow_tape_player", -2.72, 8.35, 170, y=T),
     P("brochure", "document", -3.02, 8.42, 184, y=T, text="yellow/brochure"),
     P("rack", "yellow_rack", 6.45, 3.7, -90),
     P("kit", "yellow_kit", 6.35, 8.35, -90, y=T), P("clipboard", "yellow_clipboard", 6.35, 7.72, -84, y=T),
-    P("kit_table", "yellow_table", 6.42, 8.02, -90),
+    P("kit_table", "yellow_table", 6.42, 8.02, -90, model="furniture/table"),
     P("clock", "yellow_clock", 2.4, 8.89, 180, y=2.12),
     P("thermostat", "yellow_thermostat", -6.89, 1.5, 90, y=1.5),
     P("lights_note", "document", 1.98, 1.41, y=1.36, text="yellow/lights", standing=True),
     # Everywhere
     P("phone", "yellow_phone", 19.79, 0.2, -90, y=1.48),
     P("cooler", "kitchen_water_cooler", 11.4, -2.66), P("copier", "copier", 19.4, 5.2, -90),
-    P("copier_cups", "yellow_grille", 19.79, 7.6, -90, y=0.25),
+    P("copier_cups", "yellow_grille", 19.79, 7.6, -90, y=0.25, model="walls/grille"),
     P("brick", "yellow_brick_door", -16.3, -1.8), P("quiet_door", "yellow_leaf_door", 18.5, -9, width=0.95, height=2.1, one_way=True),
     P("picture", "yellow_picture", 13.71, 10.45, 90, y=1.55),
-    P("exit_a", "yellow_exit_sign", 13.6, -7.8, y=2.45), P("exit_b", "yellow_exit_sign", -4.6, -1.8, y=2.45, points_left=True), P("exit_c", "yellow_exit_sign", 11.0, 13.2, y=2.3),
+    P("exit_a", "yellow_exit_sign", 13.6, -7.8, y=2.45), P("exit_b", "yellow_exit_sign", -4.6, -1.8, y=2.45, points_left=True), P("exit_c", "yellow_exit_sign", 11.0, 13.2, y=2.45),
     P("lift", "yellow_lift", 0, -11.79), P("drip", "yellow_drip", 10.6, -9.4),
     P("memo", "document", 5.6, -10.52, 8, y=0.0, text="yellow/memo"),
     P("notice_a", "document", 5.88, -3.7, -90, y=1.5, text="yellow/notice", standing=True), P("notice_b", "document", -12.11, -9.6 + 1.5, -90, y=1.5, text="yellow/notice", standing=True),
     # The quiet room
-    P("rug", "yellow_rug", 17.6, -12.4), P("armchair", "yellow_armchair", 18.3, -13.3, -28), P("lamp", "yellow_lamp", 19.3, -14.1),
-    P("side_table", "yellow_side_table", 19.1, -12.95), P("journal", "document", 19.1, -12.93, -14, y=0.553, text="yellow/journal"),
+    P("rug", "yellow_rug", 17.6, -12.4, model="furniture/rug"), P("armchair", "yellow_armchair", 18.3, -13.3, -28, model="furniture/armchair"), P("lamp", "yellow_lamp", 19.3, -14.1),
+    P("side_table", "yellow_side_table", 19.1, -12.95, model="furniture/side_table"), P("journal", "document", 19.1, -12.93, -14, y=0.553, text="yellow/journal"),
 ]
 things = [t for t in things if t["id"] != "memo"]
 things += [P(f"chair_{i}", "yellow_chair", x, z, yaw) for i, (x, z, yaw) in enumerate([
@@ -138,7 +130,7 @@ things += [P(f"socket_{i}", "yellow_socket", x, z, yaw, y=y) for i, (x, z, yaw, 
     (14.71, -10.4, 90, 0.32), (17.9, 14.79, 180, 0.6), (-17.0, -4.91, 180, 0.15)])]
 things += [P(f"suite_{i}", "yellow_suite_sign", x, z, yaw, y=1.55, number=n) for i, (x, z, yaw, n) in enumerate([
     (-6.89, 3.2, 90, 1304), (6.89, 0.3, -90, 1309), (-1.89, 13.0, 90, 1302), (8.51, 11.1, 90, 1307), (-9.0, -7.39, 0, 1312), (12.89, 0.95, -90, 1313), (7.89, -11.4, -90, 1306)])]
-things += [P(f"grille_{i}", "yellow_grille", x, z, yaw, y=y) for i, (x, z, yaw, y) in enumerate([
+things += [P(f"grille_{i}", "yellow_grille", x, z, yaw, y=y, model="walls/grille") for i, (x, z, yaw, y) in enumerate([
     (-19.79, 9.0, 90, 0.2), (3.6, 14.79, 180, 2.2), (-6.0, -11.79, 0, 2.2), (9.0, -2.89, 0, 0.2)][:3])]
 
 rooms = [room(i, r, CARPET, CEILING) for i, r in {
@@ -152,7 +144,7 @@ props["yellow_column"] = prop([s(0.5, plan.HEIGHT, 0.5, 0, 0, 0, WALL), b(0.524,
 things += [P(f"column_{i}", "yellow_column", x, z) for i, (x, z, _) in enumerate(plan.columns)]
 for i, (x0, z0, x1, z1) in enumerate(plan.low): # Half walls, with a cap along the top.
     w, d = abs(x1 - x0) + 0.2, abs(z1 - z0) + 0.2
-    props[f"yellow_low_{i}"] = prop([s(w, 1.1, d, 0, 0, 0, WALL), b(w + 0.024, 0.09, d + 0.024, 0, 0, 0, "yellow_base"), b(w + 0.04, 0.03, d + 0.04, 0, 1.1, 0, "yellow_trim")])
+    props[f"yellow_low_{i}"] = prop([s(w, 1.1, d, 0, 0, 0, WALL), b(w + 0.024, 0.09, d + 0.024, 0, 0, 0, "yellow_base"), b(w + 0.04, 0.03, d + 0.04, 0, 1.1, 0, "yellow_trim", r=0.009)])
     things.append(P(f"low_{i}", f"yellow_low_{i}", (x0 + x1) / 2, (z0 + z1) / 2))
 wprops("yellow", props)
 lights = [Lt(f"tube{i}", f["places"][0][0], f["places"][0][1], 2.45, (1.2, 0.6), 0.36 * f["level"], 4.6, "#fff2cc", panel=False) for i, f in enumerate(fixtures) if f["level"]]
