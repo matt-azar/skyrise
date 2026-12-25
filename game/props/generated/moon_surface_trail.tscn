@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from de9c157691370613a02615e2ee3139fa as f2504da379d704f866f767e19786a9fd
+
+[ext_resource type="Script" path="res://game/props/moon/surface_trail.gd" id="ext_1"]
+
+[node name="MoonSurfaceTrail" type="StaticBody3D" unique_id=1961891634]
+script = ExtResource("ext_1")

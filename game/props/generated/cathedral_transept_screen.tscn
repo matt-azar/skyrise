@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from d49b7ace9c62b7ffa3a5dc8202a75359 as 1d77f7f5388ed580653f4747e8d2e598
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/transept_screen.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2.7, 1.95, 0.12)
+
+[node name="CathedralTranseptScreen" type="StaticBody3D" unique_id=2041866957]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("box_1")
+
+[node name="TranseptScreen1" parent="." unique_id=322001892 instance=ExtResource("ext_1")]

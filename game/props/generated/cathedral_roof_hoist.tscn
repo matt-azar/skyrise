@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8f7b86ac958c080dec22455cc940120f as 2bf0e307e9bc5c4a3bbd55d80ee652df
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_hoist.gd" id="ext_1"]
+
+[node name="CathedralRoofHoist" type="StaticBody3D" unique_id=2075491289]
+script = ExtResource("ext_1")

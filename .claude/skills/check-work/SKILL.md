@@ -23,6 +23,8 @@ Several copies of the game each run many tests, with floors kept in memory and t
 
 `SKYRISE_TEST_LOGS=/tmp/logs scripts/test` keeps the logs when a test had to run again.
 
+If a copy crashes, `propagate_notification()` on the wrong thread is only Godot's crash handler telling the scene from another thread. The cause is in the backtrace below it, so keep the log.
+
 A test also fails if Godot prints an error while it runs, even when every check passed. Read the log above the summary for the first `ERROR` line.
 
 Tests over the whole building that new work often breaks:

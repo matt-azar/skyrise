@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from 747a50453804f55eae6ca337e03e902f as 2a37bd589634be455d80168edf909b50
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/relief_ringing.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_look.gd" id="ext_2"]
+
+[node name="CathedralCryptReliefRinging" type="StaticBody3D" unique_id=1879625299]
+script = ExtResource("ext_2")
+
+[node name="ReliefRinging0" parent="." unique_id=1473023959 instance=ExtResource("ext_1")]

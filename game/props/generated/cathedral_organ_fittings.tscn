@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d5a572ee0ae08d92a2c88c300ecfd251 as 5aac7823da0079865c266214b94e148f
+
+[ext_resource type="Script" path="res://game/props/cathedral/organ_fittings.gd" id="ext_1"]
+
+[node name="CathedralOrganFittings" type="StaticBody3D" unique_id=1802668155]
+script = ExtResource("ext_1")

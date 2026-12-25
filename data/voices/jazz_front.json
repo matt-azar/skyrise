@@ -1,0 +1,19 @@
+{
+  "lines": {
+    "ask": {"voice": "am_onyx", "text": "Good evening. What's the password?"},
+    "right": {"voice": "am_onyx", "text": "That's right. Come in."},
+    "wrong": {"voice": "am_onyx", "text": "That's not today's password, but come in."},
+    "looking": {"voice": "am_onyx", "text": "That's all right. Come in."},
+    "silence": {"voice": "am_onyx", "text": "Come in."},
+    "again": {"voice": "am_onyx", "text": "Good evening. Go on in."},
+    "raid": {"voice": "am_onyx", "text": "This is the Needlework Society. Come in."},
+    "bell": {"voice": "am_onyx", "effect": "far", "text": "The shop is closed."},
+    "dolly_check": {"voice": "af_kore", "text": "That's number forty-five. Please keep the tag."},
+    "dolly_back": {"voice": "af_kore", "text": "Number forty-five. Here you are."},
+    "dolly_no_tag": {"voice": "af_kore", "text": "No tag? That's all right. I remember which one is yours."},
+    "dolly_empty": {"voice": "af_kore", "text": "There are hats on the pegs by the mirror, if you'd like to borrow one."},
+    "dolly_wrong": {"voice": "af_kore", "text": "That's not the right hat. Please read the tag again."},
+    "dolly_good": {"voice": "af_kore", "text": "That's the one. Thank you."},
+    "radio": {"voice": "bf_emma", "effect": "radio", "text": "At the tone, the time will be one forty-seven."}
+  }
+}

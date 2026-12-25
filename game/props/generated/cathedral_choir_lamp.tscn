@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 074f973a330d46cf721727e15bdd0558 as 5e868aa623cb3376bb9fb5ed4ca1ed3a
+
+[ext_resource type="Script" path="res://game/props/cathedral/choir_lamp.gd" id="ext_1"]
+
+[node name="CathedralChoirLamp" type="StaticBody3D" unique_id=1015166363]
+script = ExtResource("ext_1")

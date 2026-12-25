@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 8b5003b962b736c534e66ce12b6e1a84 as e8fc9a3b5340af21bb5ee1b7d550d338
+
+[ext_resource type="Script" path="res://game/props/jazz_club/front/crest.gd" id="ext_1"]
+
+[node name="JazzFrontCrest" type="StaticBody3D" unique_id=988870973]
+script = ExtResource("ext_1")

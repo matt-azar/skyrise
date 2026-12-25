@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from 803ef91de743c177e1c8e8f853b1eb1a as 409155c30415ea5e182c97974ac1fc0e
+
+[ext_resource type="Material" path="res://art/materials/cathedral_cloister_sky.tres" id="ext_1"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(240, 167)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(7.5, 0.04, 16.1)
+
+[node name="CathedralCloisterSky" type="StaticBody3D" unique_id=547591576]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("box_1")

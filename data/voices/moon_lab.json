@@ -1,0 +1,25 @@
+{
+  "effects": {},
+  "lines": {
+    "basalt": {
+      "voice": "af_kore",
+      "effect": "tape",
+      "text": "July fourteenth. I collected three kilograms of mare basalt near the canyon. It is fine grained and has no gas bubbles."
+    },
+    "orange": {
+      "voice": "af_kore",
+      "effect": "tape",
+      "text": "July sixteenth. The orange soil east of the station is made of glass beads. Most of them are finer than a hair. I think they came from a volcanic eruption."
+    },
+    "quakes": {
+      "voice": "af_kore",
+      "effect": "tape",
+      "text": "July seventeenth. The seismograph recorded a moonquake at four ten this morning. The signal lasted forty minutes."
+    },
+    "meteorite": {
+      "voice": "af_kore",
+      "effect": "tape",
+      "text": "July eighteenth. The iron meteorite is still in the Well. It has a mass of about nine kilograms. Bring a lamp to collect it."
+    }
+  }
+}

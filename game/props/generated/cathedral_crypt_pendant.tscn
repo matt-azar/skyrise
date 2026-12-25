@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 1f36ab8571c7ba5964e330465570704d as 6ecfb0f2abcf9413bc8b0f35ae17f1d4
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/pendant.glb" id="ext_1"]
+
+[node name="CathedralCryptPendant" type="StaticBody3D" unique_id=1172658456]
+
+[node name="Pendant0" parent="." unique_id=228150332 instance=ExtResource("ext_1")]

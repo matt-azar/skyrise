@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ffb2e4a241d543865465c85aeea6463e as 7bd4fb47de0ec85016fb1ad89e5dd280
+
+[ext_resource type="Script" path="res://game/props/cathedral/glass_light.gd" id="ext_1"]
+
+[node name="CathedralGlassLight" type="StaticBody3D" unique_id=1198202446]
+script = ExtResource("ext_1")

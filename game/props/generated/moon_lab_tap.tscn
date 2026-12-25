@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 552ed44d1e70ddf9b7cbef68844d8c62 as ea115bf6addf7c6e0072a79f231f9f32
+
+[ext_resource type="Script" path="res://game/props/tap.gd" id="ext_1"]
+
+[node name="MoonLabTap" type="StaticBody3D" unique_id=1560126913]
+script = ExtResource("ext_1")

@@ -1,0 +1,45 @@
+class_name CathedralCloisterRobe
+extends Prop
+## The stand where the cope for the day hangs, so that its creases fall out.
+
+const COPE := "res://art/models/cathedral/cloister_cope.glb"
+const SAYS := {
+	"white": "The white cope, for feasts.",
+	"blue": "The blue cope, for Saint Maren’s day.",
+	"red": "The red cope. The gold thread is worn at the front.",
+	"green": "The green cope, for ordinary Sundays.",
+	"violet": "The violet cope, for Advent and Lent.",
+	"rose": "The rose cope, for two Sundays a year.",
+}
+
+var color := "green"
+
+var _cope: MeshInstance3D
+
+
+func _ready() -> void:
+	add_to_group(&"cathedral_robe")
+	remember()
+	var scene := (load(COPE) as PackedScene).instantiate()
+	var found := scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	_cope = part(found.mesh, Vector3(0, 0.03, 0))
+	scene.free()
+	handle("Look at the cope", Vector3(0.8, 1.4, 0.7), Vector3(0, 0.75, 0), func(_player: Player) -> void:
+		Captions.say(self, String(SAYS[color])))
+	wear(color)
+
+
+func wear(new_color: String) -> void:
+	color = new_color
+	for i: int in _cope.mesh.get_surface_count():
+		if (_cope.mesh.surface_get_material(i) as Material).resource_path.contains("cobalt"):
+			_cope.set_surface_override_material(i, CathedralCloisterPress.cloth(color))
+
+
+func capture() -> Dictionary:
+	return {"color": color}
+
+
+func restore(state: Dictionary) -> void:
+	var was := String(state.get("color", color))
+	wear(was if SAYS.has(was) else "green")

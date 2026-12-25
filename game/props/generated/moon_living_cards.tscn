@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 1980f4c3ef2ebd14b4767e15fdde91b4 as 2630433a1bdeb3160c6b6aa405301220
+
+[ext_resource type="Script" path="res://game/props/moon/living_cards.gd" id="ext_1"]
+
+[node name="MoonLivingCards" type="StaticBody3D" unique_id=480145123]
+script = ExtResource("ext_1")

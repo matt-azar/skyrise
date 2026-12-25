@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5701734d7891574a1799b822f3d90cd4 as 9e522233af16af35bf21d107e066c397
+
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_handbell.gd" id="ext_1"]
+
+[node name="CathedralCloisterHandbell" type="StaticBody3D" unique_id=918461435]
+script = ExtResource("ext_1")
