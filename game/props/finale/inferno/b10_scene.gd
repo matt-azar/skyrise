@@ -137,7 +137,7 @@ func _build_jetties() -> void:
 	for far: bool in [false, true]:
 		var jetty := pivot(Vector3(0, 0, _data.far_landing if far else _data.landing), _far if far else _near)
 		jetty.rotation.y = PI if far else 0.0
-		var stone := FinaleFigures.stone(Color("#4a4e48") if far else Color("#454a45"), 0.6, 0.0, 0.2)
+		var stone := FinaleFigures.stone(Color("#4a4e48") if far else Color("#383d39"), 0.6, 0.0, 0.2)
 		stone.set_shader_parameter(&"seen", Vector2(0.5, 0.5) if far else BEHIND_THE_GATE)
 		stone.set_shader_parameter(&"shine", 0.25)
 		carved("b10_pier", stone, jetty)

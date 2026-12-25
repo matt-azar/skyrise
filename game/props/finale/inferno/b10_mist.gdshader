@@ -23,7 +23,7 @@ void fragment() {
 	float drift = TIME * 0.035;
 	float body = cloud(p + vec2(drift, 0.0) + cloud(p * 1.7 - drift) * 0.8) * 0.6 + cloud(p * 2.6 + vec2(-drift * 1.6, drift)) * 0.28 + cloud(p * 6.0 + drift * 2.0) * 0.12;
 	float side = smoothstep(0.0, 0.18, UV.x) * smoothstep(1.0, 0.82, UV.x);
-	float high = smoothstep(0.0, 0.75, UV.y); // Thickest over the water.
+	float high = smoothstep(0.0, 0.6, UV.y) * smoothstep(1.0, 0.7, UV.y); // Thickest a little over the water.
 	vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depths, SCREEN_UV).r, 1.0);
 	float room = -behind.z / behind.w + VERTEX.z;
 	ALBEDO = color * bright * (0.7 + 0.6 * body);

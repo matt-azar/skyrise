@@ -102,7 +102,7 @@ func _build() -> void:
 	_block(Vector3(0.6, 1.9, 0.6), ferryman.position + Vector3.UP * 0.95)
 	_pole = pivot(Vector3.ZERO)
 	var shaft := part(Shapes.tube(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.012, POLE * 0.33, 0.01), Vector3(-0.008, POLE * 0.7, 0.0), Vector3(0, POLE, 0.006)]), 0.026, Blocks.material("wood")), Vector3.ZERO, _pole)
-	shaft.material_override = FinaleFigures.stone(Color("#6b6252"), 0.7, 0.0, 0.0)
+	shaft.material_override = FinaleFigures.stone(Color("#3b352b"), 0.7, 0.0, 0.0)
 	_take = handle("Take the pole", Vector3(0.7, 1.9, 0.7), Vector3.ZERO, func(_player: Player) -> void: _step_in())
 	_water = loop("loop_b10_river", Vector3(0, _data.water, 70), -10.0, 60.0)
 	_wind = loop("loop_b10_wind", Vector3(0, 6, 30), -14.0, 90.0)
@@ -324,6 +324,7 @@ func _process(_delta: float) -> void:
 	var scene := B10Scene.of(self)
 	if scene != null:
 		var at := to_global(_boat.position)
+		scene.river.set_shader_parameter(&"hull", 1.0 if _boat.visible else 0.0)
 		scene.river.set_shader_parameter(&"boat", Vector4(at.x, at.z, _speed, clampf(_speed * 0.5, 0.0, 1.0) if _boat.visible else 0.0))
 	if state == ROWING:
 		player().rumble = _shake * 0.03
@@ -424,12 +425,12 @@ func _light(at: Vector3) -> void:
 	var fog: Dictionary = here.fog
 	var over_water := smoothstep(58.0, 76.0, at.z) * (1.0 - smoothstep(102.0, 124.0, at.z))
 	var tone := Color(String((ground.look.fog as Dictionary).color)).lerp(Color(String((ground.look.far.fog as Dictionary).color)), smoothstep(80.0, 112.0, at.z))
-	var red := Color("#e0401c")
+	var red := Color("#b5230c")
 	tone = tone.lerp(red, _shake * 0.8)
-	var glow := lerpf(float(fog.energy), 0.55, over_water) * lerpf(1.0, 1.9, _shake) * lerpf(1.0, 0.72, smoothstep(72.0, 88.0, at.z) * (1.0 - smoothstep(94.0, 110.0, at.z)))
+	var glow := lerpf(float(fog.energy), 0.55, over_water) * lerpf(1.0, 1.15, _shake) * lerpf(1.0, 0.72, smoothstep(72.0, 88.0, at.z) * (1.0 - smoothstep(94.0, 110.0, at.z)))
 	air.fog_light_color = tone
 	air.fog_light_energy = glow
-	air.fog_density = lerpf(float(fog.density), 0.062, over_water) * (1.0 - inside * 0.9)
+	air.fog_density = lerpf(float(fog.density), 0.062, over_water) * lerpf(1.0, 0.65, _shake) * (1.0 - inside * 0.9)
 	air.background_color = tone
 	air.background_energy_multiplier = glow * lerpf(0.55, 1.0, over_water)
 	if _shake > 0.0:

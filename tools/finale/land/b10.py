@@ -494,7 +494,7 @@ def boat(p):
         d = np.minimum(d, np.maximum(np.maximum(np.abs(z - at) - 0.04, hull + 0.02), -(inner + 0.07)))
     for at, high in ((-1.35, 0.3), (0.5, 0.3), (1.9, 0.36)): # Thwarts.
         d = np.minimum(d, np.maximum(np.maximum(np.abs(z - at) - 0.14, np.abs(y - high) - 0.03), np.abs(x) - wide + 0.05))
-    d = np.minimum(d, np.maximum(np.maximum(np.abs(y - 0.0) - 0.03, np.abs(x) - wide + 0.06), np.abs(z) - 3.2) + 0.03 * (np.abs((x / 0.19) % 1 - 0.5) > 0.45))
+    d = np.minimum(d, np.maximum(np.maximum(np.abs(y - 0.0) - 0.05, np.abs(x) - wide + 0.06), np.abs(z) - 3.2) + 0.03 * (np.abs((x / 0.19) % 1 - 0.5) > 0.45))
     # Stem and stern posts, the bow one carved into a coil.
     for side in (-1, 1):
         post = tube(p, [(0, -0.15, side * 3.35), (0, 0.5, side * 3.72), (0, 1.35, side * 3.86), (0, 1.9 if side > 0 else 1.5, side * (3.74 if side > 0 else 3.8))], [0.1, 0.09, 0.075, 0.06])
@@ -591,7 +591,7 @@ def places():
                 way = s[4:7] - s[0:3]
                 ends.append([*s[4:7], *(way / np.linalg.norm(way))])
     ends = np.array(ends)
-    ends = ends[dice.permutation(len(ends))[:520]]
+    ends = ends[dice.permutation(len(ends))[:430]]
 
     def crowd(place, spots, toward, low, high, kinds):
         """`toward` gives where each of them looks."""

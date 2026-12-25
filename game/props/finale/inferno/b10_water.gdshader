@@ -5,6 +5,7 @@ shader_type spatial;
 uniform vec3 mirrored : source_color = vec3(0.3, 0.4, 0.35); // What the water mirrors: the fog.
 uniform float bright = 1.0;
 uniform vec4 boat = vec4(0.0, 0.0, 0.0, 0.0); // x, z, how fast, and the strength of its wake.
+uniform float hull = 0.0; // 1 while the boat is there: no water stands in it.
 uniform vec4 rings[6]; // x, z, seconds since, strength.
 uniform float calm = 1.0;
 
@@ -39,6 +40,10 @@ void vertex() {
 }
 
 void fragment() {
+	vec2 inside = at.xz - boat.xy;
+	if (hull > 0.5 && abs(inside.x) < 0.8 * sqrt(max(1.0 - pow(abs(inside.y / 3.6), 2.6), 0.0))) {
+		discard;
+	}
 	float far = distance(CAMERA_POSITION_WORLD, at);
 	float e = 0.05 + far * 0.004;
 	float h = height(at.xz);
