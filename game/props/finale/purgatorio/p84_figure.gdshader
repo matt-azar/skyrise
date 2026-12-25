@@ -38,7 +38,7 @@ void fragment() {
 	float lies = smoothstep(0.35, 0.95, normal.y + (soft - 0.5) * 0.7 + (grain - 0.5) * 0.35) * smoothstep(0.35, 0.75, open_ + 0.15);
 	float buried = lies_low * smoothstep(0.17, 0.02, own.y + (soft - 0.5) * 0.08);
 	stone = mix(stone, dust * mix(0.85, 1.1, grain), lies * 0.75 * dusty);
-	stone = mix(stone, vec3(0.43, 0.385, 0.35) * mix(0.8, 1.15, grain), buried); // The same as the ground there.
+	stone = mix(stone, vec3(0.33, 0.295, 0.27) * mix(0.8, 1.15, grain), buried); // The same as the ground there.
 	float gold = smoothstep(gilded.w, gilded.w - 0.35, distance(own, gilded.xyz) + (soft - 0.5) * 0.3) * step(0.0, gilded.w);
 	stone = mix(stone, vec3(0.95, 0.58, 0.18) * mix(0.8, 1.15, soft), gold);
 	ALBEDO = stone * mix(0.42, 1.0, open_);

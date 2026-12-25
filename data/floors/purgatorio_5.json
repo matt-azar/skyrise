@@ -8,6 +8,7 @@
   ],
   "props": [
     {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "heavens", "kind": "purgatorio_heavens", "at": [0, 0]},
     {"id": "scenery", "kind": "p84_scenery", "at": [0, 0]},
     {"id": "back", "kind": "finale_gate", "at": [-21.8, -1], "y": 6.5, "yaw": 90, "set": {"leads_to": 83}},
     {"id": "on", "kind": "finale_gate", "at": [32.6, -6.6], "y": 4.7, "yaw": 270, "set": {"leads_to": 85}},

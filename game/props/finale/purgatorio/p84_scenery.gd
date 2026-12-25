@@ -179,9 +179,9 @@ func _lay_steps(id: String, foot: Vector3, west: bool, run: float, high: float, 
 	var over := CollisionShape3D.new()
 	var lip := BoxShape3D.new()
 	var falls := atan2(0.17, 0.9)
-	lip.size = Vector3(0.96, 0.3, wide)
+	lip.size = Vector3(0.90, 0.3, wide)
 	over.shape = lip
-	over.transform = steps.transform * Transform3D(Basis(Vector3.BACK, -falls), Vector3(run + 0.42, high + 0.01, 0)) * Transform3D(Basis.IDENTITY, Vector3(0, -0.15, 0))
+	over.transform = steps.transform * Transform3D(Basis(Vector3.BACK, -falls), Vector3(run + 0.475, high, 0)) * Transform3D(Basis.IDENTITY, Vector3(0, -0.15, 0))
 	add_child(over)
 
 

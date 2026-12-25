@@ -51,7 +51,7 @@ NEAR = [("p84_adrian", 0.4, -6.4, 262), ("p84_stretched", -11.4, -6.0, 140), ("p
 STATIUS = 12 # Of these, who rises at the end. Also in p84_people.gd.
 FAR = ["p84_bound", "p84_bound_old", "p84_stretched", "p84_veiled", "p84_cross", "p84_folded", "p84_covered"]
 SINK = {"p84_adrian": 0.03, "p84_veiled": 0.05, "p84_folded": 0.07, "p84_covered": 0.05}
-FREE = [(-1.4, -6.3, 1.5), (-5.0, -8.3, 2.2), (2.4, -9.8, 1.8), (8.6, -9.8, 1.8), (14.8, -9.8, 1.8), (20.2, -6.6, 2.6), (-2.6, -9.3, 1.6), (18.0, -8.8, 1.7), (-1.6, 9.6, 1.0), (12.4, 9.4, 1.0)]
+FREE = [(-1.4, -6.3, 1.5), (-4.6, -5.5, 1.4), (-5.0, -8.3, 2.2), (2.4, -9.8, 1.8), (8.6, -9.8, 1.8), (14.8, -9.8, 1.8), (20.2, -6.6, 2.6), (-2.6, -9.3, 1.6), (18.0, -8.8, 1.7), (-1.6, 9.6, 1.0), (12.4, 9.4, 1.0)]
 
 
 def people():
@@ -263,10 +263,10 @@ def bodies(p):
 
 
 def far_mountain(p):
-    """The mountain under the shelf, down to the sea 160 m below, and what stands above the cliff."""
+    """The mountain under the shelf, down to the sea 240 m below, and what stands above the cliff."""
     x, y, z = p.T
     r = np.hypot(x * 0.9 - 4, z + 95)
-    wide = 105 + 0.42 * np.maximum(-y, 0) + 14 * smooth(-100, -160, y) - 0.62 * np.maximum(y, 0) - 26 * smooth(-3, 4, y)
+    wide = 105 + 0.34 * np.maximum(-y, 0) + 16 * smooth(-160, -240, y) - 0.62 * np.maximum(y, 0) - 26 * smooth(-3, 4, y)
     shelf = 6.5 * (((y + 30) / 31) % 1.0) * (y < -4)
     around = np.arctan2(z + 95, x)
     ribs = 3.5 * np.abs(np.sin(around * 14)) + 2.0 * np.abs(np.sin(around * 31 + y * 0.05))
@@ -338,7 +338,7 @@ if __name__ == "__main__":
         carve("p84_near", stones, ((-23, -1.0, -13.5), (37.5, 7.4, 14.6)), cell=0.105, keys=KEYS, faces=90000, solid=16000, chunk=14.0, stands=lambda p: np.minimum(dust(p), place(p)))
         rock._march = march
     if not only or "far" in only:
-        carve("p84_far", far_mountain, ((-190, -166, -190), (190, -7, 60)), cell=3.4, keys=KEYS, faces=26000, solid=40, chunk=120.0)
+        carve("p84_far", far_mountain, ((-235, -252, -200), (240, -7, 112)), cell=3.9, keys=KEYS, faces=34000, solid=40, chunk=120.0)
     if not only or "people" in only:
         xs, zs = np.arange(WEST, EAST + 0.01, STEP), np.arange(NORTH, SOUTH + 0.01, STEP)
         gx, gz = np.meshgrid(xs, zs)
