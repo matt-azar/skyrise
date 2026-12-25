@@ -78,7 +78,7 @@ void fragment() {
 		vec2 inside = vec2((0.5 - abs(fract(turn) - 0.5)) * across * 0.01745 * r, (0.5 - abs(fract(ring) - 0.5)) * 1.4);
 		float own = grain(vec2(slab, row));
 		color *= mix(0.72, 1.06, own) * mix(vec3(1.05, 0.98, 0.87), vec3(0.97, 0.99, 1.02), grain(vec2(row, slab + 7.0)));
-		color *= mix(vec3(0.90, 0.83, 0.72), vec3(1.0), smoothstep(0.30, 0.52, wide.r * 0.6 + stone.g * 0.4)); // Rust out of the stone.
+		color *= mix(vec3(0.95, 0.90, 0.82), vec3(1.0), smoothstep(0.30, 0.52, wide.r * 0.6 + stone.g * 0.4)); // Rust out of the stone.
 		float joint = 1.0 - smoothstep(0.004, 0.012 + dots, min(inside.x, inside.y) - (wide.r - 0.5) * 0.012);
 		// Lanes.
 		float lanes = 0.0;

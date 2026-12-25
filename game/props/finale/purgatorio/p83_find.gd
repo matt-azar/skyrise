@@ -6,7 +6,7 @@ extends Prop
 @export_enum("start", "dial", "spout", "shell", "post", "goal") var what := "start"
 
 const MODEL := "res://art/models/finale_rock/p83_%s.glb"
-const MARBLE := Color("#efe9df")
+const MARBLE := Color("#c9bfae")
 const WREATH := &"p83_wreath"
 const WATER := preload("res://game/props/finale/purgatorio/p83_spout.gdshader")
 const LETTERS := preload("res://game/finale/finale_letters.gdshader")
@@ -128,7 +128,7 @@ func _make_spout() -> void:
 
 
 func _make_shell() -> void:
-	_carved("fan", _stone(Color("#eadfd2")))
+	_carved("fan", _stone(Color("#cfc0ae")))
 	_carved("shell_stand", _stone(MARBLE))
 	_pearl = _stone(Color("#e9cfc0"), 0.32)
 	_pearl.set_shader_parameter(&"shine", 0.35)

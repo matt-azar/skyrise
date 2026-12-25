@@ -146,7 +146,7 @@ def built(p):
     wall = np.where(there, np.maximum(r - WALL, y - CORNICE_TOP), 9.0)
     cornice = np.where(there, np.maximum(np.maximum(r - FRONT, WALL - 0.3 - r), np.maximum(FRIEZE_TOP - y, y - CORNICE_TOP)), 9.0)
     pavement = np.maximum(np.maximum(y - h, h - 0.7 - y), np.maximum(r - rim, inner(a) - r))
-    parapet = np.maximum(np.maximum(np.abs(r - rim + 0.2) - 0.18, y - h - 0.46), h - 0.3 - y)
+    parapet = np.maximum(np.maximum(np.abs(r - rim + 0.18) - 0.13, y - h - 0.46), h - 0.3 - y)
     return np.minimum(np.minimum(wall, cornice), np.minimum(pavement, parapet))
 
 
@@ -242,12 +242,16 @@ def outward(mesh, toward):
 
 
 def lit(v, n, alpha=None, field=whole, near=0.03):
-    """The same painted light as `carve` gives."""
+    """The same painted light as `carve` gives. Steps are missing in `field`, which has a slope, so their risers count from just above it."""
+    a, r = degrees(v), np.hypot(v[:, 0], v[:, 2])
+    stair = (r < outer(a) - 0.44) & (((a > 43.5) & (a < 54.5)) | ((a > 63.5) & (a < 74.5))) & (v[:, 1] < height(a) + 0.12)
+    v = np.where(stair[:, None], np.stack([v[:, 0], height(a) + 0.10, v[:, 2]], 1), v)
+    
     open_ = np.ones(len(v))
     for reach, amount in ((0.12, 0.10), (0.4, 0.24), (1.2, 0.30), (3.5, 0.30)):
         open_ -= amount * np.clip(1 - field(v + n * reach) / reach, 0, 1)
     color = np.ones((len(v), 4))
-    color[:, 0] = np.clip(open_, 0.05, 1)
+    color[:, 0] = 0.22 + 0.78 * np.clip(open_, 0, 1)
     for i, key in enumerate(KEYS):
         way = key.at(v)
         go = (n * way).sum(1) > -0.2

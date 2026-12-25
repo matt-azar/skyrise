@@ -108,6 +108,18 @@
 		"pitch": 0
 	},
 	{
+		"name": "purgatorio_4_west",
+		"level": 83,
+		"finale": true,
+		"at": [
+			-35.145,
+			1.67,
+			-12.792
+		],
+		"yaw": 98,
+		"pitch": -1
+	},
+	{
 		"name": "purgatorio_4_lip",
 		"level": 83,
 		"finale": true,

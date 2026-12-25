@@ -292,6 +292,14 @@ def pleated(cloth, p):
     else:
         deep, many = 0.017, cloth.spokes // 6
     cloth.pleats = many
+    grid = p.reshape(*cloth.ids.shape, 3).copy() # Without the crumples of the falling cloth.
+    for _ in range(6 if "open" in cloth.how else 2):
+        q = np.pad(grid, ((0, 1), (1, 1), (0, 0)), "wrap" if cloth.shut else "edge")
+        q[-1] = q[-2] * 2 - q[-3]
+        if not cloth.shut:
+            q[:, 0], q[:, -1] = q[:, 1] * 2 - q[:, 2], q[:, -2] * 2 - q[:, -3]
+        grid[1:] = grid[1:] * 0.4 + 0.15 * (q[1:-1, :-2] + q[1:-1, 2:] + q[:-2, 1:-1] + q[2:, 1:-1])
+    p = grid.reshape(-1, 3)
     n = trimesh.Trimesh(p, cloth.faces, process=False).vertex_normals
     rows, columns = cloth.ids.shape
     down = np.arange(rows)[:, None] / (rows - 1)
@@ -440,7 +448,7 @@ def make(name):
     # For far away: some of the same points, with fewer triangles between them.
     v = every[3][0]
     near = []
-    for want in (4600, 2000, 800):
+    for want in (5200, 2700, 800):
         lean = trimesh.Trimesh(v, index, process=False).simplify_quadric_decimation(face_count=want)
         ids = cKDTree(v).query(lean.vertices)[1][lean.faces]
         near.append(ids[(ids[:, 0] != ids[:, 1]) & (ids[:, 1] != ids[:, 2]) & (ids[:, 0] != ids[:, 2])])

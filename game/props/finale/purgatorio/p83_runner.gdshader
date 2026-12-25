@@ -56,7 +56,7 @@ void fragment() {
 	if (cloth.y > 0.0) { // Fine pleats that run from where the cloth hangs to its hem.
 		vec3 dx = dFdx(at);
 		vec3 dy = dFdy(at);
-		float u = cloth.x + 0.35 * sin(cloth.y * 5.0 + floor(cloth.x) * 2.1);
+		float u = cloth.x + 0.35 * sin(cloth.y * 5.0 + cloth.x * 1.3);
 		float height = (abs(fract(u) - 0.5) * 1.5 + abs(fract(u * 2.37 + 0.3) - 0.5) * 0.6) * smoothstep(0.0, 0.25, cloth.y);
 		height *= 0.028 * (1.0 - smoothstep(0.18, 0.5, fwidth(cloth.x) * 2.4));
 		vec3 r1 = cross(dy, normal);
@@ -66,9 +66,9 @@ void fragment() {
 		normal = normalize(abs(det) * normal - slope + normal * 0.0000001);
 	}
 	float soft = cloud(own * 6.0 + tone * 20.0) * 0.6 + cloud(own * 23.0) * 0.4;
-	float vein = smoothstep(0.05, 0.0, abs(cloud(own * 3.0 + soft + tone * 9.0) - 0.5)) * 0.22;
+	float vein = smoothstep(0.10, 0.0, abs(cloud(own * 1.7 + soft * 0.5 + tone * 9.0) - 0.5)) * 0.07;
 	vec3 stone = color * mix(0.86, 1.06, soft) * mix(vec3(0.97, 0.98, 1.02), vec3(1.03, 1.0, 0.95), tone) * (1.0 - vein);
-	float hollow = mix(0.72, 1.0, open);
+	float hollow = mix(0.60, 1.0, open);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec2 out_ = normalize(at.xz); // The mountain hides what is behind it.
 	vec2 seen = vec2(p83_bars(at) * smoothstep(-0.3, 0.1, dot(out_, finale_key_a.xz)), smoothstep(-0.3, 0.1, dot(out_, finale_key_b.xz)));
@@ -85,5 +85,5 @@ void fragment() {
 	AO = open;
 	EMISSION = stone * hollow * (light + finale_key_a_color.rgb * through * edge)
 			+ (finale_key_a_color.rgb * spot * 0.22 + finale_key_b_color.rgb * moon * 0.25) * open
-			+ inner * inside * (0.16 + 0.95 * edge + 0.35 * soft * soft) * mix(0.5, 1.0, open);
+			+ inner * inside * (0.03 + 1.15 * edge + 0.30 * soft * soft) * mix(0.25, 1.0, open);
 }

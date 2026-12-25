@@ -52,7 +52,7 @@ def build():
         return (name, at, angle + turn, pitch, high(angle) + eye, more)
     views = [seen("start", 317, 0, 0), seen("line", 325, 14, -8, 37.4), seen("wall", 338, 52, 2, 37.6), seen("bridge", 10, 4, -3, 36.6),
              seen("steps", 40, 8, 1, 37), seen("pines", 74, -4, 1, 36.4), seen("columns", 121, 14, 1, 36.2), seen("bars", 141, 62, 0, 38.0),
-             seen("sunset", 168, -10, 0, 36.6), seen("lip", 206, -6, 3, 36.8), seen("dusk", 246, -14, 2, 35.6), seen("finish", 284, -12, 1, 36.6),
+             seen("sunset", 168, -10, 0, 36.6), seen("west", 160, -62, -1, 37.4), seen("lip", 206, -6, 3, 36.8), seen("dusk", 246, -14, 2, 35.6), seen("finish", 284, -12, 1, 36.6),
              seen("sea", 330, -96, -22, 39.4), seen("moon", 296, -58, 4, 36, done=True), seen("rest", 292, -4, 1, 37.4, done=True), seen("gate", 300, 50, 2, 37.8, done=True)]
     looks(83, *views)
     kinds = {name: {"script": f"res://game/props/finale/purgatorio/{name}.gd", "boxes": []} for name in ("p83_lap", "p83_growth", "p83_find")}

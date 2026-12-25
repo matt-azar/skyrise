@@ -132,8 +132,8 @@ func _raise_pines(data: Dictionary) -> void:
 	bark.set_shader_parameter(&"rock_normal", load("res://art/textures/greenhouse_bark/normal.jpg"))
 	bark.set_shader_parameter(&"second_color", load("res://art/textures/greenhouse_bark/color.jpg"))
 	bark.set_shader_parameter(&"meters", 0.8)
-	bark.set_shader_parameter(&"bright", 1.5)
-	bark.set_shader_parameter(&"tint", Color("#d9c7b4"))
+	bark.set_shader_parameter(&"bright", 0.95)
+	bark.set_shader_parameter(&"tint", Color("#d8a98a"))
 	var green := ShaderMaterial.new()
 	green.shader = NEEDLES
 	var dice := RandomNumberGenerator.new()
@@ -225,8 +225,8 @@ func _raise_pennons() -> void:
 	var knob := SphereMesh.new()
 	knob.radius = 0.065
 	knob.height = 0.15
-	for i: int in 9:
-		var angle := 247.0 + i * 5.4
+	for i: int in 14: # Nine toward the finish, and five after the start with a full disc: the sun.
+		var angle := 247.0 + i * 5.4 if i < 9 else 326.0 + (i - 9) * 7.0
 		var at := P83Plan.place(angle, P83Plan.at("outer", angle) - 0.20)
 		part(pole, at + Vector3.UP * 2.2).material_override = bronze
 		part(knob, at + Vector3.UP * 4.45).material_override = bronze
@@ -234,7 +234,7 @@ func _raise_pennons() -> void:
 		flag.basis = Basis(Vector3.UP, deg_to_rad(angle) + PI)
 		var paint := ShaderMaterial.new()
 		paint.shader = PENNON
-		paint.set_shader_parameter(&"phase", (i + 1) / 9.0)
+		paint.set_shader_parameter(&"phase", minf((i + 1) / 9.0, 1.0))
 		flag.material_override = paint
 		flag.custom_aabb = AABB(Vector3(-1, -1.5, -0.5), Vector3(2, 3, 4))
 		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
