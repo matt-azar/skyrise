@@ -35,7 +35,7 @@ void fragment() {
 	float into = shells - which;
 	vec3 color = heaven_soft(d);
 	// Each shell is round like a bowl: bright where it begins, in the shade of the next at its end.
-	float bowl = mix(1.13, 0.80, smoothstep(0.0, 1.0, into));
+	float bowl = mix(1.12, 0.70, smoothstep(0.0, 1.0, into));
 	bowl *= 1.0 - 0.22 * smoothstep(0.86, 1.0, into);
 	float inner = smoothstep(0.4, 1.2, shells);
 	color *= mix(1.0, bowl, inner * (1.0 - 0.35 * dusk));

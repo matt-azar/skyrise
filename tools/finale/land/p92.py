@@ -249,7 +249,7 @@ def make_page(grid):
     parts = split("page", p, n, c, uv, f, 26.0)
     s, t = np.arange(A.S[0], A.S[1], 1.2), np.arange(A.T[0], A.T[1], 1.2)
     solid = A.page(*np.meshgrid(s, t)).reshape(-1, 3)
-    write_uv("p92_page", parts + [("solid", solid, None, None, None, net(len(t), len(s)))])
+    write_uv("p92_page", parts + [("solid", solid, None, None, None, net(len(t), len(s))[:, ::-1])])
     for name, target in (("gold", 230000), ("silver", 70000)):
         v, n, f = relief(drawn[name], target)
         at, facing = lay(v, n)

@@ -317,7 +317,7 @@ func _idle_at(time: float) -> void:
 			_flock.fly(P92Flock.PAGE, P92Flock.AIR, (at - PAUSE + 5.0) / 5.0, 0.2, 0.0, 0.6)
 		return
 	var slot := P92Flock.WORD_A if which % 2 == 0 else P92Flock.WORD_B
-	_spell(slot, PHRASE[which], 0.3)
+	_spell(slot, PHRASE[which], 0.12)
 	at -= which * EACH
 	if at < 11.5:
 		_flock.fly(P92Flock.AIR, slot, at / 6.0, 1.0 / 6.0, 0.75, 0.7)

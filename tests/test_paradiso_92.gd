@@ -23,14 +23,19 @@ func _begin_writing() -> P92Speech:
 	await use(speech.writing, "the well")
 	await physics_frames(12)
 	check(speech.writing.in_use(), "writing did not begin")
+	check(speech.player_at().y > -0.3, "fell through the page: %s" % speech.player_at())
 	return speech
 
 
 func test_a_word_becomes_the_way() -> void:
 	await start_finale(92)
 	# From the gate down to the page on foot.
+	await physics_frames(20)
+	check(act().player_at().y > 8.0 and game.player.is_on_floor(), "nothing to stand on behind the gate: %s" % act().player_at())
+	game.player.yaw = 0.0
 	await walk(9.0)
-	check(game.player.global_position.y < act().global_position.y + 4.0, "the slope does not lead down to the page")
+	var down := act().player_at()
+	check(down.y < 4.0 and down.y > -0.5 and down.z < 36.0 and game.player.is_on_floor(), "the slope does not lead down to the page: %s" % down)
 	var speech := await _begin_writing()
 	for letter: String in ["M", "e", "r", "c", "u"]:
 		await _key(OS.find_keycode_from_string(letter.to_upper()), letter)
