@@ -1,7 +1,7 @@
 class_name LabHangarTarp
 extends Prop
-## Article No. 2, which Pete Rourke made from two wash boilers and a mixing bowl. It is
-## kept under a tarpaulin. It does not fly, except when the lifting field is on.
+## The crew's mock-up of the craft, kept under a tarpaulin. It floats with everything
+## else when the lifting field is on.
 
 const N := 27
 
@@ -56,7 +56,7 @@ func uncover(now: bool) -> void:
 	_label()
 
 
-## It tries.
+## The cord shakes it and flickers its lamp.
 func pull() -> void:
 	_rattle = 1.4
 	sound("lab_hangar_chain", Vector3(0, 0.5, 0), -8.0, 0.8)
@@ -108,7 +108,7 @@ func _build_hull() -> ArrayMesh:
 	for i: int in 4:
 		var way := TAU * (i + 0.4) / 4.0
 		made.cylinder(0.07, 0.012, Vector3(sin(way) * 0.62, 0.392, cos(way) * 0.62), "#2f3a40 r0.2", Vector3(16 * cos(way), 0, -16 * sin(way)), 18)
-	made.text("ARTICLE NO. 2", 0.075, Vector3(0, 0.362, 0.71), "#6b2a1f r0.8", "hand", Vector3(-70, 0, 0))
+	made.text("MOCK-UP", 0.075, Vector3(0, 0.362, 0.71), "#6b2a1f r0.8", "sign", Vector3(-70, 0, 0))
 	made.tube([Vector3(0.45, 0.36, 0.48), Vector3(0.52, 0.32, 0.68), Vector3(0.52, 0.2, 0.74)], 0.004, "#b39a63 r0.9", 5)
 	made.cylinder(0.014, 0.09, Vector3(0.52, 0.18, 0.74), LabHangarKit.WOOD, Vector3(0, 0, 90), 10)
 	return made.build()

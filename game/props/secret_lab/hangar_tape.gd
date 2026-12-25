@@ -1,8 +1,8 @@
 class_name LabHangarTape
 extends Prop
-## A reel-to-reel recorder with three messages from the crew.
+## A reel-to-reel recorder with two dictated notes from the crew.
 
-const LINES: Array[String] = ["rourke_tape", "vail_tape", "tull_tape"]
+const LINES: Array[String] = ["vail_tape", "rourke_tape"]
 
 var next := 0
 
@@ -40,7 +40,7 @@ func _ready() -> void:
 
 
 func _label() -> void:
-	_handle.prompt = "Stop the tape" if _voice.is_speaking() else "Play the crew's tape"
+	_handle.prompt = "Stop the tape" if _voice.is_speaking() else "Play the tape"
 	_key.position.y = 0.1 if _voice.is_speaking() else 0.106
 
 

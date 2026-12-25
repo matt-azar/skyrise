@@ -31,7 +31,7 @@ var pitch := 0.18
 var phase := 0.3
 var is_tuned := false
 var lever := 0.0
-## Where the pitch knob has to stand. The Article changes its mind between visits.
+## Where the pitch knob has to stand. 
 var note_at := 0.63
 
 var stations: Array[PropStation] = []
@@ -168,7 +168,7 @@ func throw_breaker() -> void:
 	breaker = not breaker
 	Sounds.play(_slopes[0], "lab_hangar_breaker", Vector3.ZERO, -2.0)
 	if not breaker:
-		_drop("The bus is dead.")
+		_drop("The bus has no power.")
 	_show()
 
 
@@ -184,7 +184,7 @@ func throw_coil(i: int) -> void:
 	Sounds.play(_slopes[1], "switch", Vector3.ZERO, -6.0, 0.8)
 	if coils[i]:
 		if not is_powered():
-			stations[1].say_hint("Coil %d is in, but there is no power behind it. See desk 1." % (i + 1))
+			stations[1].say_hint("Coil %d is switched in, but the bus has no power. See desk 1." % (i + 1))
 		else:
 			Sounds.play(_slopes[1], "lab_hangar_coil", Vector3.ZERO, -4.0, 0.9 + i * 0.02)
 		if _waiting >= 0 and i != _opposite(_waiting):
@@ -200,19 +200,18 @@ func throw_coil(i: int) -> void:
 					return
 				_waiting = k
 		if lever > 0.0 and power > 0.0:
-			_drop("The ring is broken. The field is down.")
+			_drop("The coil ring is open, so the field dropped.")
 	if has_coils() and is_powered():
-		_speak("coils")
-		stations[1].say_hint("All eight in, and balanced. Next, desk 3.")
+		stations[1].say_hint("All eight coils are in and balanced. Next, go to desk 3.")
 	elif coils[i] and is_powered():
-		stations[1].say_hint("Coil %d is in. " % (i + 1) + ("Now its opposite, %d." % (_opposite(i) + 1) if _waiting >= 0 else "Balanced."))
+		stations[1].say_hint("Coil %d is in. " % (i + 1) + ("Now switch in its opposite, %d." % (_opposite(i) + 1) if _waiting >= 0 else "The ring is balanced."))
 	_show()
 
 
 func quench() -> void:
 	Sounds.play(_slopes[3], "button", Vector3.ZERO, 0.0, 0.8)
 	if power > 0.0 or lever > 0.0:
-		_drop("Quenched. Stand clear until everything is down.")
+		_drop("The field is off. Stand clear until everything is down.")
 	_show()
 
 
@@ -224,7 +223,7 @@ func _trip() -> void:
 	coils.fill(false)
 	_waiting = -1
 	Sounds.play(_slopes[1], "lab_hangar_trip")
-	stations[1].say_hint("Out of balance, so the relay opened them all. Opposite pairs: 1 with 5.")
+	stations[1].say_hint("The coils were out of balance, so the relay opened all of them. Use opposite pairs, such as 1 and 5.")
 	if power > 0.0 or lever > 0.0:
 		_drop("")
 	_show()
@@ -282,7 +281,7 @@ func _process(delta: float) -> void:
 		power = 0.0
 	_share()
 	if lever > 0.0 and not can_lift():
-		_drop("The field let go. Check the other desks.")
+		_drop("The field dropped. Check desks 1, 2 and 3.")
 	if used == 3 and power >= 0.45 and before <= power:
 		_held += delta
 		if _held > 2.0:
@@ -294,8 +293,7 @@ func _process(delta: float) -> void:
 	var is_good := is_powered() and absf(_bus - exciter) < 0.03
 	if is_good and not _ready_before:
 		_ready_before = true
-		_speak("power")
-		stations[0].say_hint("The bus stands in the green. Next, desk 2.")
+		stations[0].say_hint("The bus voltage is in range. Next, go to desk 2.")
 	elif not is_powered():
 		_ready_before = false
 	_tick = 0.5 if used >= 0 or not is_equal_approx(power, goal) or absf(_bus - wanted_bus) > 0.004 else _tick - delta
@@ -323,7 +321,7 @@ func _work(desk: int, delta: float) -> void:
 			var off := off_pitch()
 			_drift = wrapf(_drift + off * delta * 0.35, -0.5, 0.5)
 			if before != 0.0 and off == 0.0:
-				stations[2].say_hint("The notes hold together. Now bring the traces into one.    [W] [S]  Phase")
+				stations[2].say_hint("The pitch matches. Now bring the two traces together.    [W] [S]  Phase")
 				# Whatever is left between them can always be taken up by the phase knob.
 				_drift = clampf(_drift, -0.42, 0.42)
 			elif before == 0.0 and off != 0.0:
@@ -334,16 +332,15 @@ func _work(desk: int, delta: float) -> void:
 			if not has_power:
 				_their_note.stop()
 				_our_note.stop()
-				stations[2].say_hint("Nothing to hear without power. See desk 1.")
+				stations[2].say_hint("The bus has no power. See desk 1.")
 			_our_note.pitch_scale = 1.0 + off * 0.7 / 196.0
 			var close := has_power and off == 0.0 and absf(apart()) < LOCK
 			if close and not is_tuned:
 				_settling += delta
 				if _settling > 0.5:
 					is_tuned = true
-					_speak("tuned")
 					Sounds.play(_fascias[2], "beep", Vector3.ZERO, -16.0, 0.7)
-					stations[2].say_hint("In tune. Next, desk 4.")
+					stations[2].say_hint("The field is in tune. Next, go to desk 4.")
 			elif not close and off == 0.0 and stick.y != 0.0:
 				is_tuned = false
 		3:

@@ -151,7 +151,7 @@ def consoles():
     note(d, m(.12, .055), "EXCITER", 34)
     knob_marks(d, m(.12, .175), .062 * M, 130, 10)
     d.rounded_rectangle([*m(.33, .09), *m(.6, .27)], 14, fill=PALE, outline="#7b7667", width=3)
-    for i, line in enumerate(("CLOSE THE BREAKER.", "RAISE THE EXCITER UNTIL", "THE BUS STANDS IN THE", "GREEN. DO NOT RUSH IT.", "IT KNOWS.")): note(d, (m(.345, 0)[0], m(0, .11 + i * .033)[1]), line, 27, "#25356b" if i == 4 else INK, "hand" if i == 4 else "sign_light", "lm")
+    for i, line in enumerate(("CLOSE THE BREAKER.", "RAISE THE EXCITER UNTIL", "THE BUS READS 6.0 TO", "7.2 KILOVOLTS.")): note(d, (m(.345, 0)[0], m(0, .11 + i * .033)[1]), line, 27, INK, "sign_light", "lm")
     a.add("power_desk", image)
 
     # 2. Coils
@@ -187,7 +187,7 @@ def consoles():
     note(d, m(-.3, .06), "PITCH", 34); note(d, m(.1, .06), "PHASE", 34)
     knob_marks(d, m(-.3, .18), .062 * M, 130, 10); knob_marks(d, m(.1, .18), .05 * M, 130, 10)
     d.rounded_rectangle([*m(.31, .09), *m(.6, .27)], 14, fill=PALE, outline="#7b7667", width=3)
-    for i, line in enumerate(("BRING OUR NOTE TO THE", "ARTICLE'S NOTE. LISTEN", "FOR THE BEAT TO SLOW", "DOWN AND STOP.", "It does not mind waiting.")): note(d, (m(.325, 0)[0], m(0, .11 + i * .033)[1]), line, 27 if i < 4 else 34, "#25356b" if i == 4 else INK, "hand" if i == 4 else "sign_light", "lm")
+    for i, line in enumerate(("TURN PITCH UNTIL THE", "BEAT STOPS. TURN PHASE", "UNTIL THE TWO TRACES", "LIE TOGETHER.")): note(d, (m(.325, 0)[0], m(0, .11 + i * .033)[1]), line, 27, INK, "sign_light", "lm")
     b.add("tuning_desk", image)
 
     # 4. Field
@@ -200,14 +200,14 @@ def consoles():
     plate(d, m(0, .025), "4   FIELD", 60)
     d.rounded_rectangle([*m(-.32, .065), *m(.12, .3)], 14, fill=PALE, outline="#7b7667", width=3)
     d.rectangle([*m(-.13, .08), *m(-.07, .285)], fill="#1a1a1a")
-    for k, words in enumerate(("FULL", "TOOL CHESTS", "TOOLS", "HATS", "OFF")):
+    for k, words in enumerate(("100", "75", "50", "25", "OFF")):
         y = .09 + k * .046
         d.line([*m(-.062, y), *m(-.035, y)], fill=INK, width=5); note(d, (m(-.028, 0)[0], m(0, y)[1]), words, 28, anchor="lm")
     for k in range(17):
         y = .09 + k * .0115
         d.line([*m(-.138, y), *m(-.15 if k % 4 else -.165, y)], fill=INK, width=4)
     note(d, m(-.235, .18), "RAISE\nSLOWLY", 32, MAGENTA, align="center")
-    note(d, m(.4, .075), "QUENCH", 38, MAGENTA); note(d, m(.4, .295), "PUTS EVERYTHING DOWN", 25)
+    note(d, m(.4, .075), "QUENCH", 38, MAGENTA); note(d, m(.4, .295), "LOWERS THE FIELD", 25)
     b.add("field_desk", image)
 
     # Bay doors, on their own pedestal
@@ -216,7 +216,7 @@ def consoles():
     for x, words in ((-.13, "OPEN"), (0, "STOP"), (.13, "SHUT")): note(d, m(x, .27), words, 30)
     d.rounded_rectangle([*m(-.17, .06), *m(.17, .15)], 10, fill="#20211f")
     for x, words in ((-.115, "SHUT"), (0, "MOVING"), (.115, "OPEN")): note(d, m(x, .13), words, 24, PALE)
-    note(d, m(0, .335), "THIS IS THE FIFTY-FIRST FLOOR.", 24, MAGENTA); note(d, m(0, .365), "PLEASE THINK FIRST.", 24, MAGENTA)
+    note(d, m(0, .345), "STAND CLEAR OF THE OPENING.", 24, MAGENTA)
     plate_image = image
     # Two rack faces
     for n, title in enumerate(("RECTIFIER", "RELAYS")):
@@ -248,9 +248,9 @@ def things(door_plate):
         if len(pts) > 1: d.line(pts, fill="#566863", width=6 if "AVE" in street[0] or "BROADWAY" in street[0] else 3)
     for r in (230, 460, 690): d.ellipse([920 - r, 700 - r, 920 + r, 700 + r], outline="#8c4a63", width=3)
     d.ellipse([908, 688, 932, 712], outline=INK, width=5)
-    text(d, (948, 676), "HERE", 32, INK, "typed", "lm")
+    text(d, (948, 676), "ANNEX", 32, INK, "typed", "lm")
     d.rectangle([40, 40, 700, 200], fill=PALE, outline=INK, width=3)
-    text(d, (64, 82), "PLOT 1. RECORDER, ARTICLE", 36, INK, "typed", "lm"); text(d, (64, 128), "ONE RING IS 750 METERS.", 28, INK, "typed", "lm"); text(d, (64, 168), "DO NOT TIDY.", 28, MAGENTA, "typed", "lm")
+    text(d, (64, 82), "PLOT 1. RECORDER, ARTICLE", 36, INK, "typed", "lm"); text(d, (64, 128), "ONE RING IS 750 METERS.", 28, INK, "typed", "lm")
     for n, letter in enumerate("ABCDEFGH"): text(d, (115 + n * 230, 1376), letter, 30, "#5c6a66", "typed")
     s.add("map", image)
 
@@ -258,14 +258,10 @@ def things(door_plate):
     image = worn(Image.new("RGB", (1840, 1000), "#2b332e"), 6, 22, 21)
     d = ImageDraw.Draw(image)
     chalk = "#dcdccf"
-    text(d, (70, 70), "FLOATED TODAY", 74, chalk, "hand", "lm")
-    for i, (line, marks) in enumerate((("Dell's hat", 7), ("Pie (whole)", 2), ("Pie (slices)", 9), ("Dr. Halasz's chair", 4), ("Dr. Halasz, in chair", 1), ("The floor (we think)", 1))):
-        y = 160 + i * 84
-        text(d, (90, y), line, 60, chalk, "hand", "lm")
-        for k in range(marks):
-            x = 640 + k * 24 + k // 5 * 26
-            if k % 5 == 4: d.line([x - 104, y + 22, x + 2, y - 22], fill=chalk, width=5)
-            else: d.line([x, y - 26, x + dice.uniform(-3, 3), y + 26], fill=chalk, width=5)
+    text(d, (70, 70), "LIFT TESTS, OCT. 1962", 74, chalk, "hand", "lm")
+    text(d, (610, 160), "WEIGHT", 44, chalk, "hand"); text(d, (850, 160), "LIFTS AT", 44, chalk, "hand")
+    for i, row in enumerate((("Cap", "4 oz", "6 %"), ("Coffee cup", "11 oz", "10 %"), ("Wrench", "3 lb", "32 %"), ("Chair", "31 lb", "34 %"), ("Toolbox", "44 lb", "58 %"), ("Drum, empty", "52 lb", "72 %"))):
+        for x, words, side in zip((90, 670, 930), row, ("lm", "rm", "rm")): text(d, (x, 250 + i * 100), words, 64, chalk, "hand", side)
     c = (1400, 330)
     d.arc([c[0] - 330, c[1] - 90, c[0] + 330, c[1] + 130], 0, 360, fill=chalk, width=6)
     d.arc([c[0] - 120, c[1] - 150, c[0] + 120, c[1] + 60], 180, 360, fill=chalk, width=6)
@@ -273,17 +269,15 @@ def things(door_plate):
     for x in (-270, -90, 90, 270):
         d.line([c[0] + x, c[1] + 420, c[0] + x, c[1] + 300], fill="#d79bb8", width=5); d.line([c[0] + x - 16, c[1] + 325, c[0] + x, c[1] + 298, c[0] + x + 16, c[1] + 325], fill="#d79bb8", width=5)
     d.line([1020, 755, 1780, 755], fill=chalk, width=6)
-    text(d, (1400, 800), "up = more up than usual", 56, chalk, "hand"); text(d, (1400, 868), "(L. Vail: please stop writing this)", 44, chalk, "hand")
-    text(d, (90, 720), "Lights left on: all of them", 60, chalk, "hand", "lm"); text(d, (90, 800), "Welding near the Article: NO", 60, "#d79bb8", "hand", "lm")
-    text(d, (90, 880), "Last one out: don't lock up", 60, "#e6d27c", "hand", "lm")
+    text(d, (1400, 810), "Article: lifts at 38 %", 60, chalk, "hand")
     image = image.filter(ImageFilter.GaussianBlur(1.1))
     s.add("blackboard", image)
 
-    # Days without a visitor
+    # Days since the craft arrived
     image = worn(Image.new("RGB", (1100, 640), PALE), 5, 8, 22)
     d = ImageDraw.Draw(image)
     d.rectangle([12, 12, 1088, 628], outline=INK, width=10); d.rectangle([12, 12, 1088, 120], fill=INK)
-    text(d, (550, 66), "THIS HANGAR HAS GONE", 62, PALE); text(d, (550, 545), "DAYS WITHOUT A VISITOR", 66)
+    text(d, (550, 66), "BAY 1", 62, PALE); text(d, (550, 545), "DAYS SINCE ARRIVAL", 66)
     for k in range(4): d.rounded_rectangle([208 + k * 175, 170, 366 + k * 175, 460], 14, fill="#111")
     s.add("days", image)
     # Digits for it and for the counters
@@ -294,10 +288,10 @@ def things(door_plate):
     s.add("digits", image)
     # A truck scale's dial, in tons
     image = Image.new("RGB", (800, 800), "#17171a")
-    dial(ImageDraw.Draw(image), (400, 400), 390, 0, 2, 8, "TONS", "HONEST WEIGHT", None, (-150, 150), 5, drop=0)
+    dial(ImageDraw.Draw(image), (400, 400), 390, 0, 2, 8, "TONS", "CAPACITY 2 TONS", None, (-150, 150), 5, drop=0)
     s.add("scale", image)
     # Warnings
-    for name, big, lines in (("sign_field", "FIELD AREA", ("ANYTHING LOOSE WILL RISE.", "IT WILL COME BACK.", "WAIT FOR IT.")), ("sign_over", "NO LOADS OVER", ("THE ARTICLE.", "NOT EVEN SMALL ONES.")), ("sign_doors", "BAY DOORS", ("STAND CLEAR WHEN THE HORN SOUNDS.", "HOLD ON TO YOUR HAT.")), ("sign_scrap", "SCRAP", ("CUT IT, BURN IT, BEND IT.", "THEN LOOK AWAY."))):
+    for name, big, lines in (("sign_field", "FIELD AREA", ("SECURE LOOSE OBJECTS", "BEFORE THE FIELD IS RAISED.")), ("sign_over", "NO LOADS OVER", ("THE ARTICLE", "BELOW 4.3 METERS.")), ("sign_doors", "BAY DOORS", ("STAND CLEAR WHEN", "THE HORN SOUNDS.")), ("sign_scrap", "METAL TESTS", ("RECORD THE TIME OF", "EVERY CUT."))):
         image = worn(Image.new("RGB", (900, 640), YELLOW), 5, 8, len(name))
         d = ImageDraw.Draw(image)
         d.rounded_rectangle([14, 14, 886, 626], 26, outline=MAGENTA, width=14)
@@ -313,14 +307,14 @@ def things(door_plate):
     s.add("dash", image)
     image, d, m = panel(.3, .42, SAND, 31)
     plate(d, m(0, .04), "CRANE", 80)
-    for i, line in enumerate(("2 TONS", "TAKE UP THE SLACK FIRST.", "TRAVEL HIGH. SET DOWN SOFT.", "KEEP CLEAR OF THE ARTICLE.")): text(d, m(0, .1 + i * .035), line, 80 if i == 0 else 50, MAGENTA if i == 3 else INK)
+    for i, line in enumerate(("2 TONS", "TAKE UP THE SLACK FIRST.", "RAISE LOADS BEFORE TRAVEL.", "KEEP CLEAR OF THE ARTICLE.")): text(d, m(0, .1 + i * .035), line, 80 if i == 0 else 50, MAGENTA if i == 3 else INK)
     s.add("crane_plate", image, 4)
     # Drawer labels
-    for words in ("WRENCHES", "SOCKETS", "FILES", "FUSES", "ODD ONES", "RETURNED"):
+    for words in ("WRENCHES", "SOCKETS", "FILES", "FUSES", "SAMPLES", "LOST ITEMS"):
         image = Image.new("RGB", (320, 90), PAPER)
         d = ImageDraw.Draw(image); d.rectangle([2, 2, 317, 87], outline="#6d6756", width=4); text(d, (160, 45), words, 44, INK, "typed")
         s.add("label_" + words.lower().replace(" ", "_"), image)
-    # The crew's photograph of a drawing of the craft: Rourke's own plan for Article No. 2
+    # The crew's photograph of a drawing of the craft: Rourke's plan for the mock-up
     image = worn(Image.new("RGB", (900, 620), "#1c3f66"), 6, 12, 33)
     d = ImageDraw.Draw(image)
     white = "#dce8f2"
@@ -328,14 +322,10 @@ def things(door_plate):
     for k in range(0, 620, 45): d.line([0, k, 900, k], fill="#2a5079", width=1)
     d.ellipse([120, 200, 780, 380], outline=white, width=4); d.arc([330, 130, 570, 330], 180, 360, fill=white, width=4)
     d.line([120, 460, 780, 460], fill=white, width=3); text(d, (450, 485), "5 FT 10 IN", 30, white)
-    for (x, y, tx, ty, words) in ((450, 140, 640, 70, "MIXING BOWL"), (180, 250, 150, 110, "WASH BOILER (2)"), (700, 330, 730, 420, "RIVETS, LOTS")):
+    for (x, y, tx, ty, words) in ((450, 140, 640, 70, "COVER"), (180, 250, 150, 110, "SPUN HALVES (2)"), (700, 330, 730, 420, "RIVETS (24)")):
         d.line([x, y, tx, ty + 14], fill=white, width=2); text(d, (tx, ty), words, 28, white)
-    text(d, (450, 575), "ARTICLE NO. 2.  P. ROURKE.  SPARE TIME ONLY.", 30, white)
+    text(d, (450, 575), "MOCK-UP OF THE ARTICLE, 1 TO 5.4.  P. ROURKE.", 30, white)
     s.add("blueprint", image)
-    image = worn(Image.new("RGB", (420, 260), PAPER), 5, 8, 34)
-    d = ImageDraw.Draw(image)
-    for i, line in enumerate(("Come right in.", "We stepped out", "so you'd have room.")): text(d, (210, 60 + i * 66), line, 58, "#25356b", "hand")
-    s.add("porch_note", image)
     s.save()
 
 

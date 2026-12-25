@@ -19,7 +19,7 @@ func _ready() -> void:
 	made.lathe([Vector2(0.01, 0), Vector2(0.026, 0.1), Vector2(0.022, 0.1), Vector2(0, 0.02)], Vector3(0.1, 0.16, 0.02), LabHangarKit.BAKELITE, Vector3(180, 0, 0), 12)
 	made.rounded(Vector3(0.1, 0.13, 0.006), 0.002, Vector3(0, 0.25, 0.078), "#e6dfc9 r0.9")
 	made.text("FIRE", 0.05, Vector3(0, 0.27, 0.082), "#8c2a20 r0.9", "bold")
-	made.text("ONLY", 0.03, Vector3(0, 0.22, 0.082), "#8c2a20 r0.9", "bold")
+	made.text("10 LB", 0.03, Vector3(0, 0.22, 0.082), "#8c2a20 r0.9", "bold")
 	var mesh := MeshInstance3D.new()
 	mesh.mesh = made.build()
 	_bottle.add_child(mesh)
