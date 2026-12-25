@@ -18,7 +18,7 @@
 		"california": {"title": "America, with California an Island", "about": "Nicolaes Visscher, about 1650", "tab": "California", "note": "Mapmakers drew California as an island for more than a century."},
 		"lion": {"title": "Leo Belgicus", "about": "The Low Countries as a lion, 1611", "tab": "Leo Belgicus", "note": "The 17 provinces of the Low Countries are drawn as a lion, the animal on most of their coats of arms."},
 		"roads": {"title": "Tabula Peutingeriana", "about": "The roads of Rome, printed in 1598 and cut here in three", "tab": "Roman roads", "note": "The map shows the roads of the Roman Empire, with the distance between stops. The original is a roll about 22 feet long."},
-		"heavens": {"title": "Planisphaerium Coeleste", "about": "Tobias Conrad Lotter, Augsburg, 1772", "tab": "The heavens", "note": "The two circles are the northern and southern skies."},
+		"heavens": {"title": "Planisphaerium Coeleste", "about": "Tobias Conrad Lotter, Augsburg, 1772", "tab": "Star chart", "note": "The two circles are the northern and southern skies."},
 		"aratus": {"title": "Planisphaerium Arateum", "about": "Andreas Cellarius, this printing 1708", "tab": "Aratus's planets", "note": "The chart shows the planets as the Greek poet Aratus described them, with the Earth at the center."},
 		"comets": {"title": "The Solar System, with the Comets", "about": "1747", "tab": "Comets", "note": "The chart shows the orbits of the known planets and the paths of comets."},
 		"moon": {"title": "Mappa Selenographica", "about": "Wilhelm Beer and Johann Mädler, Berlin, 1834", "tab": "The Moon", "note": "Beer and Mädler measured the Moon for several years with a small telescope in Berlin. South is at the top. The contrast of this copy has been raised."},

@@ -41,6 +41,7 @@ Everything written or spoken is plain: what that person or company would have wr
 | 27 | Personne, a restaurant | Lay a table by the ruler, make seven courses by hand and serve them: open oysters, clear a broth, press a duck, bake a soufflé. Crêpes in flames, champagne by saber, absinthe, pulled sugar, ice carving, a printed menu, a table for thirteen |
 | 28 | 1957 diner and drive-in (level 57) | Cook on the griddle, make shakes, serve cars on roller skates, play and dance to the jukebox, watch real films of the 1950s from a parked convertible, run the projectors, time the satellite |
 | 29 | The Desert Comet, a casino (four stories) | Slots, blackjack, craps, roulette, baccarat, poker, keno and a mechanical horse derby, all with chips and no dealers. Open the vault, mix drinks, run the midnight show from the light booth, get married in eleven minutes, work the mermaid, swim, bend neon and light the old roadside sign |
+| 30 | The Lanthorn Library (two stories) | Take down and read 123 real books, find them by card catalog and book lift, borrow and return them, ride rolling ladders, print and bind a book of your own, open a giant pop-up book, hear recorded poets, lay four centuries of city maps over each other, gild a letter, and find the way between the walls |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -73,6 +74,7 @@ Each floor has one look, and new things on it keep to that.
 | Bureau of Pending Matters | Municipal, 1970s to 90s: orange and teal molded chairs, wood-grain laminate, beige vinyl, a luminous ceiling |
 | Personne | A Paris restaurant of 1900: red-brown bent wood, gilt lilies, stained glass, plum carpet and white linen, with peacock blue-green as the accent. Behind the swing doors, white tile, copper and black iron |
 | The Desert Comet | Las Vegas in 1962, looked after ever since: turquoise star paper, deep red comet carpet, walnut and brass, coral enamel, chasing amber bulbs and a midnight ceiling. No clocks, and no windows but the suite's |
+| The Lanthorn Library | A Beaux-Arts library of 1911: cream limestone, honey oak, verdigris iron and brass, with lapis blue lamps, leather and carpet as the accent |
 | Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
 
 ## How it fits together
@@ -123,6 +125,8 @@ Each floor has one look, and new things on it keep to that.
 **The basement.** Nine levels below the street, in six floors that get older on the way down: a parking garage, a freight and lost property hall, machine halls, a bank with a fallout shelter built round its vault, a subway station that never opened, and flooded waterworks over the first foundations. The elevator stops at each, and two stairs join each section to the next, which are swapped while the player is in a closed stairwell. What happens in one reaches the others: `Basement` keeps the power that the machine halls make. The look, story and plan are in [basement.md](basement.md).
 
 **Julius Caesar.** Levels 31 to 34 hold the Rome of the play with nobody in it: the Forum, a street and the Tiber, then the houses and the Capitol, then Sardis and Philippi. The scenes go on in voices, in Shakespeare's exact words, and the player does what each one leaves to be done. `Rome` keeps the scenes played, the weather and the news between areas. The top level is the loft over a playhouse stage, where that weather is made by hand. The look, plan and rules are in [julius_caesar.md](julius_caesar.md).
+
+**The Lanthorn Library.** Levels 28 and 29. `LibBooks` lists the books, `LibCase` puts them on shelves and `LibReader` opens any of them on real pages. `Lanthorn` holds what the rooms share and the reader's ticket. docs/grand_library.md has the plan, the look and the format of a book.
 
 **1957 diner and drive-in.** Level 57 is the Comet Diner and its movie lot on the night of October 4, 1957, under a painted sky. Turquoise, cream and cherry red, with neon outside and warm light inside. `Diner` passes orders between the cars, the grill, the fountain and the tables, and `DinerShow` runs the evening's films. docs/diner.md has the plan and the look.
 
