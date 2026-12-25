@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from af1b20ea414dba0d7372461556b6b46f as 8f49884b5fff982f724e904d0f9e71ea
+; built from 93c2b279224f1237b06e06ced3ee7e37 as 8f49884b5fff982f724e904d0f9e71ea
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d90_basin.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d90_bell.tscn" id="ext_2"]

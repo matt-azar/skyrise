@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 2dea61cd82910bd5b5419a4d281ef476 as 7ad5d407be3c606d48c7f75db3dcbbeb
+; built from 251dff4727327fdf04c1d4b1b48a3429 as 7ad5d407be3c606d48c7f75db3dcbbeb
 
 [ext_resource type="PackedScene" path="res://game/props/generated/d88_finds.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d88_pond.tscn" id="ext_2"]

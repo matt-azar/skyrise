@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b98e0c0dcce31e441b9892ba7072e4b9 as b506062c00fd270410833ff603ba3c90
+; built from 7575c066ec48e8ff5e280733fe53a3af as b506062c00fd270410833ff603ba3c90
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b15_burial.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b15_farinata.tscn" id="ext_2"]

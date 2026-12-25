@@ -189,7 +189,7 @@ void fragment() {
 		float near_out = abs(r - 21.69);
 		float post = kind == 0 ? length(vec2(u, min(near_in, near_out))) : length(vec2(abs(u) - 1.44, min(min(abs(r - 21.30), abs(r - 21.53)), abs(r - 21.75))));
 		float side_post = kind == 0 ? length(vec2(abs(u) - 1.49, min(abs(r - 21.30), abs(r - 21.75)))) : 9.0;
-		float on_post = step(min(post, side_post), 0.17) * step(kind == 0 ? 0.556 : 0.02, y);
+		float on_post = max(step(post, 0.17), step(side_post, 0.112)) * step(kind == 0 ? 0.556 : 0.02, y);
 		gold = max(gold, on_post * step(low, y) * step(y, spring + 0.005));
 		gold = max(gold, on_post * step(y, foot));
 		// The pair in the middle is turned from lapis.

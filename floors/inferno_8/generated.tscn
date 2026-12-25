@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b556c418bfeb9dcf2efc1fcc86e90b0a as 0a67a44542925010ba3ccbc8e1a548f6
+; built from 86c7904b7da9458d88b06953702413eb as 0a67a44542925010ba3ccbc8e1a548f6
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b17_cloak.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b17_find.tscn" id="ext_2"]

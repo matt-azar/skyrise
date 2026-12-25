@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 46a8211ccedad3c97fca1e95a720ac71 as a7ab224e3fdee5ee91f8d42ac968d65e
+; built from c3c34bfbc4bb84d61a93b0ff278c5868 as a7ab224e3fdee5ee91f8d42ac968d65e
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b12_feast.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/b12_feeding.tscn" id="ext_2"]

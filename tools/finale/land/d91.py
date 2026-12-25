@@ -259,6 +259,12 @@ def carve_stairs():
     write("d91_steps", [("part_0", v, n, color, f), ("solid", sv, None, None, sf)])
 
 
+def gild(inside, wide):
+    """Gold where `inside`, a distance in meters, is above 0. It grades over `wide`, which should be about twice as
+    long as an edge: then the shader finds an even border between the points."""
+    return np.clip(0.5 + inside / wide, 0, 1)
+
+
 def loft(at, us, vs, gold=0.0, out=None):
     """A sheet through at(u, v), for two rows of numbers. `out` is a point that its front looks away from, or a function."""
     u, v = [x.ravel() for x in np.meshgrid(us, vs, indexing="ij")]
@@ -311,7 +317,7 @@ def carve_crown():
         x, y, z = p[:, 0], p[:, 1] - CROWN, p[:, 2] - AXIS
         h, zz = y - 1.75, z + 6.6
         rr, aa = np.hypot(x, h), np.arctan2(x, h)
-        cut = 0.05 * np.cos(aa * 24) * np.clip((rr - 1.9) / 0.4, 0, 1) * (rr < 3.0)
+        cut = 0.05 * np.cos(aa * 24) * np.clip((rr - 1.9) / 0.4, 0, 1) * np.clip((3.02 - rr) / 0.14, 0, 1)
         halo = np.maximum(rr - 3.45, np.abs(zz) - 0.13 - cut)
         halo = np.minimum(halo, np.hypot(rr - 3.45, zz) - 0.1)
         halo = np.minimum(halo, np.hypot(rr - 3.08, np.abs(zz) - 0.13) - 0.045)
@@ -320,9 +326,9 @@ def carve_crown():
     def gilded(p, n):
         x, h = p[:, 0], p[:, 1] - CROWN - 1.75
         rr, aa = np.hypot(x, h), np.arctan2(x, h)
-        return ((np.cos(aa * 24) > -0.1) | (rr > 2.98)).astype(float)
+        return gild(np.maximum((np.cos(aa * 24) + 0.1) * np.maximum(rr, 0.3) / 24, rr - 2.98), 0.17)
 
-    carve("d91_crown", gate_disk, ((-3.8, CROWN - 0.4, AXIS - 7.0), (3.8, CROWN + 5.6, AXIS - 6.2)), cell=0.04, keys=keys, faces=40000, solid=800, chunk=1000, paint=gilded)
+    carve("d91_crown", gate_disk, ((-3.8, CROWN - 0.4, AXIS - 7.0), (3.8, CROWN + 5.6, AXIS - 6.2)), cell=0.04, keys=keys, faces=40000, solid=800, chunk=1000, paint=gilded, longest=0.115)
 
     round_ = np.linspace(0, 2 * np.pi, 193)
     parts = [sweep([(1.62, CROWN, 0)] + [(out, CROWN, g) for out, g in ((1.95, 0), (2.0, 1), (2.1, 0), (2.13, 1), (4.0, 0), (6.1, 0), (6.18, 1), (6.4, 0), (6.44, 1), (6.9, 0))], round_)]
@@ -382,7 +388,7 @@ def carve_drum():
             (4.22, 2.2, 0), (4.34, 2.24, 0), (4.34, 2.44, 0), (4.28, 2.5, 0), (0.0, 2.5, 0)]
     v, n, g, f = sweep(line, np.linspace(0, 2 * np.pi, 97))
     v[:, 2] -= AXIS
-    parts = [(v, np.where((v[:, 1:2] >= 2.5) | (np.abs(n) > 2), n, n), g, f)]
+    parts = [(v, -n, g, f)] # This outline goes up and in, so what sweep() calls out is in.
 
     def slab(low, high, gold, degrees=0.0):
         low, high = np.array(low, float), np.array(high, float)
@@ -483,11 +489,14 @@ def carve_florence():
     def gilded(p, n):
         x, y, z = p[:, 0], p[:, 1] - base, p[:, 2]
         r = np.hypot(x, z)
-        river = np.abs(z - 1.13 - 0.05 * np.sin(x * 4)) < 0.06
-        roof = np.hypot(x - 0.05, z + 0.25) < 0.13
-        return (((r > 0.93) & (r < 1.05) & (y > 0.01)) | (r < 1.33) & river & (y < -0.012) & (y > -0.05) | roof & (y > 0.12) | (np.hypot(x - 0.4, z + 0.12) < 0.06) & (y > 0.4) | (r > 1.31) & (n[:, 1] < 0.7) & (y > -0.08)).astype(float)
+        parts = [np.minimum.reduce([r - 0.93, 1.05 - r, y - 0.008]), # The wall, the river, the Baptistery's roof, the Badia's top and the table's edge.
+                 np.minimum.reduce([0.06 - np.abs(z - 1.13 - 0.05 * np.sin(x * 4)), -0.012 - y, y + 0.06]),
+                 np.minimum(0.14 - np.hypot(x - 0.05, z + 0.25), y - 0.125),
+                 np.minimum(0.07 - np.hypot(x - 0.4, z + 0.12), y - 0.4),
+                 np.minimum.reduce([r - 1.31, -0.006 - y, y + 0.08])]
+        return gild(np.maximum.reduce(parts), 0.05)
 
-    carve("d91_florence", shape, ((-1.42, -0.05, -1.42), (1.42, 1.72, 1.42)), cell=0.0125, faces=95000, solid=600, chunk=1000, paint=gilded)
+    carve("d91_florence", shape, ((-1.42, -0.05, -1.42), (1.42, 1.72, 1.42)), cell=0.0125, faces=85000, solid=600, chunk=1000, paint=gilded, longest=0.075)
     import json
     lights = [[round(h[0], 3), round(base + h[4] * 0.55, 3), round(h[1], 3), round(h[2], 3), round(h[3], 3)] for h in houses]
     path = ROOT / "data/finale/d91.json"
@@ -524,7 +533,7 @@ def carve_others_stair():
     parts.append(loft(shaft, np.linspace(0, 2 * np.pi, 97), np.array([0.3, 0.42, 0.46, 0.5, 1.2, 2, 2.8, 3.22, 3.26, 3.3, 3.36]), 0, lambda p: p * [1, 0, 1]))
     cap = lambda a, t: (lambda r: np.column_stack([np.sin(a) * r, 3.36 + 0.46 * t, np.cos(a) * r]))(0.39 + 0.27 * t ** 2.4 + 0.035 * np.abs(np.sin(a * 6)) * np.sin(np.clip(t, 0, 1) * np.pi))
     parts.append(loft(cap, np.linspace(0, 2 * np.pi, 97), np.linspace(0, 1, 9), 0, lambda p: p * [1, 0, 1] - [0, 0.2, 0]))
-    ringed = lambda line: (lambda q: (q[0] - [0, 0, AXIS], *q[1:]))(sweep(line, np.linspace(0, 2 * np.pi, 65)))
+    ringed = lambda line: (lambda q: (q[0] - [0, 0, AXIS], -q[1], *q[2:]))(sweep(line, np.linspace(0, 2 * np.pi, 65)))
     parts.append(ringed([(0.66, 3.82, 0), (0.7, 3.84, 0), (0.7, 3.93, 0), (0.68, 3.95, 0), (0.0, 3.95, 0)]))
     parts.append(ringed([(2.02, -0.3, 0), (2.02, 0.0, 0), (2.0, 0.02, 0), (1.94, 0.02, 0), (1.9, 0.02, 1), (0.66, 0.02, 0), (0.64, 0.16, 0), (0.58, 0.18, 0)]))
     circle = np.linspace(0, 2 * np.pi, 65)
@@ -594,16 +603,16 @@ def carve_arms():
             d = np.linalg.norm(p - path[i], axis=1)
             w = np.where(d < best, t[i], w)
             best = np.minimum(best, d)
-        return ((np.abs(w - 0.12) < 0.03) | (np.abs(w - 0.55) < 0.04) | (w > 0.88)).astype(float)
+        return gild(np.maximum.reduce([0.03 - np.abs(w - 0.12), 0.04 - np.abs(w - 0.55), w - 0.88]) * 0.9, 0.03)
 
     carve("d91_horn", horn_, ((-0.6, 0.85, -0.6), (0.8, 1.35, 0.3)), cell=0.008, faces=16000, solid=200, chunk=1000, paint=gold_horn)
 
     def block(p):
         d = box(p, (-0.85, -0.5, -0.5), (0.85, 0.96, 0.4), 0.05)
         d = rough(p, d, 0.06, 0.7, 9, 4)
-        band = np.maximum(np.abs(p[:, 1] - 0.72) - 0.05, 9 * 0)
-        return np.maximum(d, p[:, 1] - 0.935)
-    carve("d91_block", block, ((-1.1, -0.55, -0.8), (1.1, 1.05, 0.7)), cell=0.03, faces=9000, solid=300, chunk=1000, paint=lambda p, n: (np.abs(p[:, 1] - 0.72) < 0.03).astype(float))
+        band = np.maximum(box(p, (-0.86, -0.5, -0.51), (0.86, 0.96, 0.41), 0.05), np.abs(p[:, 1] - 0.72) - 0.035) # A straight band of gold let into the rough stone.
+        return np.minimum(np.maximum(d, p[:, 1] - 0.935), band)
+    carve("d91_block", block, ((-1.1, -0.55, -0.8), (1.1, 1.05, 0.7)), cell=0.02, faces=12000, solid=300, chunk=1000, paint=lambda p, n: gild(0.036 - np.abs(p[:, 1] - 0.72), 0.08), longest=0.09)
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "figures"))
     import importlib.util

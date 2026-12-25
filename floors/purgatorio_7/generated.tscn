@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 2219542a71b781cc94f7e53ec0ea75c3 as 40bd3724163e9903506acc7e45a8abe6
+; built from 9c40cdafae81d0b1736518255cdfe690 as 40bd3724163e9903506acc7e45a8abe6
 
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_2"]

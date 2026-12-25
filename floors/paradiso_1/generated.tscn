@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b1c6f18e8ebaa55882018794c620bfe9 as a2fd4cfbccea5aa85870e11d482a24a3
+; built from 951110e4644b1738104ba8dbd18b83ef as a2fd4cfbccea5aa85870e11d482a24a3
 
 [ext_resource type="Material" path="res://art/materials/cathedral_ashlar.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/d87_beads.tscn" id="ext_2"]

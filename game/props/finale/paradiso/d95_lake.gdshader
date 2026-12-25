@@ -78,6 +78,7 @@ vec3 rose(vec3 from, vec3 way, vec2 shift, mat4 to_clip, mat4 from_clip) {
 	float next = ceil(m) + a; // The petal whose lip is above this place.
 	float h = clamp(1.0 - (next - w) * 0.56, 0.0, 1.0);
 	float u = (fract(next * ROUND + 0.5) - 0.5) * 1.28;
+	u *= 1.0 - smoothstep(0.40, 0.64, abs(u)); // Or one petal would end against the next in a hard line.
 	vec3 color = petal_color(clamp(next, -0.5, TURNS), u, h, 0.75, smoothstep(0.93, 1.0, h), beams(hit), run);
 	color = mix(LAPIS, color, petal_light(clamp(next, -0.5, TURNS)));
 	color = mix(color, BEYOND, smoothstep(TURNS - 0.4, TURNS + 0.1, w) * glory);
