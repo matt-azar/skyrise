@@ -56,7 +56,8 @@ void fragment() {
 		float go = (mod(which, 2.0) < 0.5 ? 1.0 : -1.0) * TIME * 0.004;
 		float rows = 3.0;
 		float row = floor(into * rows);
-		float round_ = max(sin(angle), 0.05);
+		// Taken in the middle of the row, so that the cells are as many all through it.
+		float round_ = max(sin(0.2 * pow(abs(which + (row + 0.5) / rows), 1.0 / 0.86)), 0.05);
 		float cells = floor(round_ * 150.0);
 		float at = (turn + go * (1.0 + row * 0.25)) / TAU * cells + row * 0.5;
 		vec2 cell = vec2(floor(at), which * 7.0 + row);

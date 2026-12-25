@@ -254,6 +254,10 @@ func _souls(dice: RandomNumberGenerator) -> PackedFloat32Array:
 			var count := int(wide * reach * 2.0 / (size * 0.56))
 			for k: int in count:
 				var u := ((k + 0.25 + 0.5 * (row % 2) + dice.randf_range(-0.05, 0.05)) / count * 2.0 - 1.0) * reach
+				# The next petal stands in front there, and would leave only a halo to be seen.
+				var beside := absf(u - 1.267)
+				if u > 0.266 and v * (1.0 - 0.4 * pow(u, 2.3)) < 1.0 - 0.4 * pow(beside, 2.3) + 0.05:
+					continue
 				if dice.randf() < 0.02:
 					continue
 				var kind := dice.randi_range(0, 3)
