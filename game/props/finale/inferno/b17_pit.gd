@@ -12,13 +12,18 @@ const FLAME := preload("res://game/props/finale/inferno/b17_flame.gdshader")
 const MIST := preload("res://game/props/finale/inferno/b17_mist.gdshader")
 const THINGS := "res://art/models/finale_rock/b17_things.glb"
 const PLACES := "res://data/finale/b17.json"
+const GLOW := preload("res://game/props/finale/inferno/b17_glow.gdshader")
+const SHAFT := preload("res://game/props/finale/inferno/b17_shaft.gdshader")
+const SPANS := "res://art/models/finale_rock/b17_span_%s.glb"
 const LAND: Array[String] = ["b17_cliff", "b17_bridges", "b17_road", "b17_far"]
 const CRAGS: Array[float] = [0.0, 72.0] # The two that the player walks on. Near them people are drawn well.
 const NEAR := 32.0 ## Meters along a ditch from a crag.
 const PLAINER := 40.0 ## From here on a crowd is drawn with the simpler figures.
+const PLAIN_SPANS := 26.0 ## The same for the bridges.
 const SECTORS := 6
 const LEAD := Color("#8b8d92")
-const TONES := {"driven": Color("#a39a8e"), "demon": Color("#3a3634"), "mired": Color("#5a5238"), "buried": Color("#a89c8c"), "turned": Color("#969ca4"), "boiled": Color("#6a5c50"), "thief": Color("#98958a"), "serpent": Color("#3d4238")}
+const TONES := {"driven": Color("#a39a8e"), "demon": Color("#3a3634"), "mired": Color("#5a5238"), "buried": Color("#a89c8c"), "turned": Color("#757b84"), "boiled": Color("#6a5c50"), "thief": Color("#98958a"), "serpent": Color("#3d4238")}
+const STAKED := Vector2(44.0, 35.3) # Degrees and how far out. Also in tools/finale/land/b17.py.
 const WELL := Color("#a9bccb") # The light out of the well, once the act is done.
 const WINGS: Array[Array] = [ # Who, degrees, how far out, height, how fast it goes round, size.
 	["b17_wing_dive", -8.0, 46.5, 4.6, 0.10, 1.35], ["b17_wing_dive", 40.0, 47.5, 7.5, -0.075, 1.35], ["b17_wing_dive", 150.0, 46.0, 5.5, 0.09, 1.4], ["b17_wing_dive", 230.0, 47.0, 8.5, -0.08, 1.4]]
@@ -67,14 +72,16 @@ func _ready() -> void:
 	places = Building.read_json(PLACES)
 	for row: Array in places.ditches:
 		_rings.append(Vector4(row[1], row[2], row[3], row[6]))
-		var light := Color(String(row[4])).srgb_to_linear() * float(row[5]) * 3.2
+		var light := Color(String(row[4])).srgb_to_linear() * float(row[5]) * 4.4
 		_colors.append(Vector4(light.r, light.g, light.b, 0))
-	_rings.append(Vector4(-10.5, 10.5, -33.0, 9.0))
+	_rings.append(Vector4(-10.5, 10.5, -33.0, 17.0))
 	_colors.append(Vector4.ZERO)
 	var ground := FinaleGround.of(self)
 	for model: String in LAND:
 		_follow(ground.material_of(model))
-	open_well(0.12)
+	open_well(0.4)
+	_add_bridges()
+	_add_glow()
 	_add_crowds()
 	await FloorManager.breathe(self)
 	_add_pools()
@@ -82,6 +89,7 @@ func _ready() -> void:
 	_add_wings()
 	_add_giants()
 	_add_others()
+	_add_light_and_falls()
 	loop("loop_b17_pit", Vector3(0, -8, 45), -8.0, 160.0).play()
 	loop("loop_b17_pitch", Vector3(0, -17, 46.5), -4.0, 32.0).play()
 	loop("loop_b17_fire", on(50.0, 16.0, -26.0), -6.0, 30.0).play()
@@ -91,6 +99,8 @@ func _ready() -> void:
 func stone(color: Color, gilt := 0.0, seen := Vector2.ONE) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = STONE
+	FinaleFigures.carve(material)
+	material.set_shader_parameter(&"dust", Color(0.3, 0.29, 0.28, 0.12))
 	material.set_shader_parameter(&"color", color)
 	material.set_shader_parameter(&"gilt", gilt)
 	material.set_shader_parameter(&"seen", seen)
@@ -210,6 +220,120 @@ func _crowd(mesh: Mesh, rows: Array, material: Material) -> MultiMeshInstance3D:
 	return node
 
 
+## The bridges of cut stone. Each is carved once and stands over all five crags. The player walks on the first
+## and, over the flames, on the second.
+func _add_bridges() -> void:
+	var paint := FinaleGround.of(self).material_of("b17_bridges").duplicate() as ShaderMaterial
+	paint.set_shader_parameter(&"meters", 2.2)
+	paint.set_shader_parameter(&"cut", 1.0)
+	_follow(paint)
+	var ground := StaticBody3D.new()
+	add_child(ground)
+	for id: String in places.decks:
+		var own := CRAGS[1] if id == "flames" else CRAGS[0]
+		for plain: String in ["", "_far"]:
+			var scene := (load(SPANS % (id + plain)) as PackedScene).instantiate()
+			var mesh := (scene.find_child("part_*", true, false) as MeshInstance3D).mesh
+			scene.free()
+			for i: int in 5:
+				if plain == "" and i > 1:
+					continue # Nobody comes near those.
+				var span := part(mesh, Vector3.ZERO)
+				span.rotation.y = deg_to_rad(72.0 * i)
+				span.material_override = paint
+				span.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				if plain == "":
+					span.visibility_range_end = PLAIN_SPANS
+				elif i < 2:
+					span.visibility_range_begin = PLAIN_SPANS
+		if id != "cloaks":
+			_add_deck(ground, places.decks[id], own)
+
+
+## Even ground over the steps, and the walls beside it.
+func _add_deck(ground: StaticBody3D, line: Array, degrees: float) -> void:
+	var turned := Basis(Vector3.UP, deg_to_rad(degrees))
+	var faces := PackedVector3Array()
+	for i: int in line.size() - 1:
+		var a := Vector3(0, line[i][1], line[i][0])
+		var b := Vector3(0, line[i + 1][1], line[i + 1][0])
+		var w := Vector3(1.7, 0, 0)
+		for corner: Vector3 in [a - w, b + w, a + w, a - w, b - w, b + w] as Array[Vector3]:
+			faces.append(turned * corner)
+		if i < 3 or i > line.size() - 5:
+			continue # Open to the bank at its ends.
+		for side: float in [-1.6, 1.6]:
+			var s := Vector3(side, 0, 0)
+			var up := Vector3(0, 0.62, 0)
+			for corner: Vector3 in [a + s, b + s, b + s + up, a + s, b + s + up, a + s + up] as Array[Vector3]:
+				faces.append(turned * corner)
+	var shape := ConcavePolygonShape3D.new()
+	shape.backface_collision = true
+	shape.set_faces(faces)
+	var solid := CollisionShape3D.new()
+	solid.shape = shape
+	ground.add_child(solid)
+
+
+func _add_glow() -> void:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const STEPS := 90
+	for i: int in places.ditches.size():
+		var row := _rings[i]
+		var light := _colors[i]
+		var color := Color(light.x, light.y, light.z)
+		for layer: int in 3:
+			var y: float = row.z + [0.5, 1.4, 2.6][layer] * row.w / 4.4
+			var grow := 0.25 + 0.2 * layer
+			var outs: Array[float] = [row.x + 0.6 - grow, row.x + (row.y - row.x) * 0.3, row.x + (row.y - row.x) * 0.7, row.y - 0.6 + grow]
+			for k: int in 3:
+				for s: int in STEPS:
+					var a := 360.0 / STEPS * s
+					var b := 360.0 / STEPS * (s + 1)
+					for corner: Vector2 in [Vector2(a, k), Vector2(b, k + 1), Vector2(a, k + 1), Vector2(a, k), Vector2(b, k), Vector2(b, k + 1)] as Array[Vector2]:
+						color.a = (1.0 - 0.25 * layer) if corner.y > 0.5 and corner.y < 2.5 else 0.0
+						tool.set_color(color)
+						tool.add_vertex(on(corner.x, outs[int(corner.y)], y))
+	var rings := part(tool.commit(), Vector3.ZERO)
+	var material := ShaderMaterial.new()
+	material.shader = GLOW
+	material.set_shader_parameter(&"strength", 0.024)
+	rings.material_override = material
+	rings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Shafts of light from the hole in the clouds, and three falls down the far cliff.
+func _add_light_and_falls() -> void:
+	var from := Vector3(-78, 112, -58)
+	for row: Array in [[Vector3(-30, -8, -72), 26.0, 0.10], [Vector3(6, -14, -40), 20.0, 0.085], [Vector3(44, -6, -62), 30.0, 0.075], [Vector3(-52, -5, 10), 22.0, 0.07]]:
+		var to: Vector3 = row[0]
+		var quad := QuadMesh.new()
+		quad.size = Vector2(row[1], from.distance_to(to))
+		var shaft := part(quad, (from + to) / 2.0)
+		var up := (from - to).normalized()
+		var toward := (Vector3(-36, 16, 94) - to).slide(up).normalized()
+		shaft.basis = Basis(up.cross(toward), up, toward)
+		shaft.material_override = _paint_shaft(Color("#a9b6c8"), row[2], 0.0)
+		shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for row: Array in [[171.0, 93.0, 31.0, 13.0, 0.26], [128.0, 93.5, 28.0, 6.0, 0.16], [236.0, 93.5, 29.0, 8.0, 0.18]]:
+		var quad := QuadMesh.new()
+		quad.size = Vector2(row[3], row[2])
+		var fall := part(quad, on(row[0], row[1], float(row[2]) / 2.0 - 1.0))
+		fall.rotation.y = deg_to_rad(float(row[0]) + 180.0)
+		fall.material_override = _paint_shaft(Color("#c9b3ac"), row[4], 1.0)
+		fall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _paint_shaft(color: Color, strength: float, water: float) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = SHAFT
+	material.set_shader_parameter(&"color", color)
+	material.set_shader_parameter(&"strength", strength)
+	material.set_shader_parameter(&"water", water)
+	return material
+
+
 ## The surfaces of the second ditch and of the fifth.
 func _add_pools() -> void:
 	for id: String in ["filth", "pitch"]:
@@ -295,9 +419,15 @@ func _add_wings() -> void:
 
 func _add_giants() -> void:
 	var gray := stone(Color("#4d5158"), 0.0, Vector2(0.45, 0.0))
-	gray.set_shader_parameter(&"rim", 0.5)
+	gray.set_shader_parameter(&"rim", 1.0)
 	gray.set_shader_parameter(&"sheen", 0.05)
 	gray.set_shader_parameter(&"grains", 5.0)
+	var lamp := OmniLight3D.new() # On the last gate, whose face would be black.
+	lamp.position = on(68.0, 12.6, -20.4)
+	lamp.light_color = Color("#9db4cc")
+	lamp.light_energy = 2.2
+	lamp.omni_range = 7.5
+	add_child(lamp)
 	for row: Array in GIANTS:
 		var giant := FinaleFigures.one(row[0], gray)
 		giant.position = on(row[1], row[2], -26.2 if float(row[3]) > 15.0 else -28.0)
@@ -324,11 +454,11 @@ func _mist(at: Vector3, wide: float, color: Color, strength: float) -> void:
 
 ## Caiaphas across the road, and those of the last ditches on the bank of the well.
 func _add_others() -> void:
-	var pale := stone(Color("#a59c90"), 0.0, Vector2(0.6, 1.0))
+	var pale := stone(Color("#857a6c"), 0.0, Vector2(0.5, 0.8))
 	var staked := FinaleFigures.one("b17_staked", pale)
-	staked.position = on(44.0, 34.6, -18.52)
-	staked.rotation.y = deg_to_rad(44.0 + 180.0)
-	staked.scale = Vector3.ONE * 1.1
+	# On a slab that leans toward the road, his feet to it. The monks go by below him.
+	staked.basis = Basis(Vector3.UP, deg_to_rad(STAKED.x + 180.0)) * Basis(Vector3.RIGHT, 0.346) * Basis.from_scale(Vector3.ONE * 1.5)
+	staked.position = on(STAKED.x, STAKED.y, -17.5)
 	add_child(staked)
 	var gray := stone(Color("#8d8c8c"), 0.0, Vector2(0.8, 0.4))
 	for row: Array in [["b17_leaning", 46.0, 11.4, 100.0], ["b17_leaning", 43.9, 11.4, 280.0]]:

@@ -18,11 +18,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rock import *
 from rock import _hash, _march as march
 
-KEYS = [Key((-26, 72, -58), 230, 0.10), Key((30, 6, 30), 46, 0.10)]
+KEYS = [Key((-70, 60, -62), 330, 0.08), Key((30, 6, 30), 46, 0.10)]
 CLIFF = 103.0
 # Each ditch: its name, the inner and outer rim, how high its floor is, its light, how strong, and how high that reaches.
-DITCHES = [("whips", 87.5, 97.0, -6.0, "#d08a48", 2.3, 3.6), ("filth", 77.5, 84.0, -8.2, "#8f8a4e", 1.3, 2.6), ("holes", 66.0, 74.0, -10.8, "#f08a3c", 2.3, 3.4), ("turned", 55.5, 62.5, -13.8, "#8fa3b4", 2.3, 3.8),
-           ("pitch", 41.0, 52.0, -17.2, "#a4502a", 1.2, 3.4), ("cloaks", 29.5, 37.0, -18.5, "#e2a850", 0.9, 3.2), ("snakes", 21.5, 27.0, -25.0, "#7e8a80", 1.0, 3.0), ("flames", 13.5, 19.5, -28.0, "#ff8a34", 4.0, 6.0)]
+DITCHES = [("whips", 87.5, 97.0, -6.0, "#d98a3c", 2.8, 4.6), ("filth", 77.5, 84.0, -8.2, "#a3a838", 2.2, 3.6), ("holes", 66.0, 74.0, -10.8, "#ff5a20", 3.0, 4.6), ("turned", 55.5, 62.5, -13.2, "#7fb2e6", 2.8, 4.4),
+           ("pitch", 41.0, 52.0, -17.2, "#d0361a", 2.4, 4.6), ("cloaks", 29.5, 37.0, -18.5, "#e2a850", 1.0, 3.2), ("snakes", 21.5, 27.0, -25.0, "#58b088", 2.4, 4.2), ("flames", 13.5, 19.5, -28.0, "#ffa840", 4.0, 6.0)]
 BANKS = [(97.0, 104.0, 0.0), (84.0, 87.5, -2.4), (74.0, 77.5, -4.8), (62.5, 66.0, -7.8), (52.0, 55.5, -10.8), (37.0, 41.0, -13.6), (27.0, 29.5, -17.7), (19.5, 21.5, -20.6), (10.0, 13.5, -23.2)]
 WELL = 10.0
 SPOKES = 5
@@ -33,6 +33,7 @@ LEDGE = -21.0, 14.0 # Where the player comes in: degrees and height.
 GATE_ON = 8.3
 CLOAK = (16.5, 35.0) # Degrees and how far out.
 THROAT = 22.0
+STAKED = (44.0, 35.3) # The bed of the one whom all walk past.
 FALLEN = ((-9.0, 5.0), (84.0, 4.5)) # Bridges that lie across the road. The monks go through under them.
 
 
@@ -182,6 +183,120 @@ def _holes(p, d):
     return d
 
 
+def cliff(p, d, r, turn, way_in):
+    """The wall round it all: buttresses as wide as streets with black clefts between them, set back at every ledge, and a broken skyline."""
+    y = p[:, 1]
+    u = turn / 360 * BUTTRESSES + 0.45 * np.sin(np.radians(turn * 3 + 40)) + 0.18 * np.sin(np.radians(turn * 7)) + 0.10 * noise(p * [1, 0.5, 1], 14.0, 8, 2)
+    nth = np.floor(u)
+    own = _hash(np.column_stack([nth, nth * 0, nth * 0]).astype(np.int64) % 97, 21)
+    t = np.abs(u - nth - 0.5) * 2 # 0 along the middle of a buttress, 1 in the cleft.
+    up = np.clip(y / 46, 0, 1.4)
+    body = (1 - smooth(t, 0.42, 0.95)) # A broad face with steep sides.
+    small = np.abs((u * 4.3 + 0.35 * noise(p * [1, 0.2, 1], 6.0, 22, 2)) % 1 - 0.5) * 2
+    out = body * (5.0 + 8.0 * own) * (1.15 - 0.6 * up) + (1 - smooth(small, 0.3, 1.0)) * 1.5 - 5.0 * smooth(t, 0.86, 1.0)
+    # Ledges, each a little back from the one below.
+    high = 9.5 + 3.0 * own
+    level = (y + 2.2 * noise(p * [1, 0, 1], 22.0, 23, 2)) / high
+    into = level - np.floor(level)
+    out = out - 1.5 * np.floor(level) + 1.7 * smooth(into, 0.86, 0.99) - 0.9 * smooth(into, 0.55, 0.86)
+    # Blocks that have fallen out of it.
+    q = np.column_stack([np.radians(turn) * 103, y, r]) + np.column_stack([noise(p, 9.0, 24 + i, 2) for i in range(3)]) * 1.6
+    out = out + (_hash(np.floor(q / [6.5, 5.0, 8.0]).astype(np.int64), 27) - 0.5) * 2.0 + (_hash(np.floor(q / [3.0, 2.3, 8.0]).astype(np.int64), 28) - 0.5) * 0.8
+    out = np.maximum(out, -4) + 3.0 * np.exp(-np.maximum(y, 0) / 3.5) # Wide at the foot.
+    out = np.minimum(out, 8.0) * (1 - 0.93 * way_in)
+    face = CLIFF + 1.0 + 0.11 * np.maximum(y, 0) - out - r
+    top = 33 + 19 * body * own + 5 * (_hash(np.floor(q / [4.5, 1e6, 7.0]).astype(np.int64), 29) - 0.5) + 6 * noise(p * [1, 0, 1], 30.0, 30, 2)
+    top = top * (1 - way_in) + (45 + 13 * noise(p * [1, 0, 1], 9.0, 34, 2)) * way_in
+    wall = np.maximum(face, y - top) * 0.75
+    return np.where(y > 0.6, wall, np.minimum(d, wall))
+
+
+BUTTRESSES = 19
+
+
+def deck(ditch, out):
+    """How high a bridge is, without its steps."""
+    name, inner, outer, *_ = ditch
+    a, b = (next(k[2] for k in BANKS if abs(k[i] - at) < 0.01) for i, at in ((1, inner), (0, outer)))
+    u = np.clip((out - inner) / (outer - inner), 0, 1)
+    return a + (b - a) * u + (0.5 if name == "flames" else 0.11 * (outer - inner)) * np.sin(np.pi * u)
+
+
+def bridge(p, ditch, degrees=0.0):
+    """A bridge of cut stone over a ditch: piers, an arch with ribs under it, spandrels in courses, steps, and a low wall on each side."""
+    name, inner, outer, floor, *_ = ditch
+    a = np.radians(degrees)
+    out, side, y = p[:, 0] * np.sin(a) + p[:, 2] * np.cos(a), p[:, 0] * np.cos(a) - p[:, 2] * np.sin(a), p[:, 1]
+    wide = outer - inner
+    top = deck(ditch, out)
+    rise = 0.165
+    tread = np.round(top / rise) * rise
+    tread = np.where((out < inner) | (out > outer), top, tread) - 0.025 * np.exp(-(side / 0.55) ** 2)
+    beside = np.abs(side)
+    s = np.clip((out - inner - 0.45) / (wide - 0.9), 0, 1) * 2 - 1
+    round_ = np.sqrt(np.clip(1 - s * s, 0, 1))
+    lift = np.clip((deck(ditch, (inner + outer) / 2) - floor) * 0.55, 2.0, 3.6)
+    under = top - 0.62 - lift * (1 - round_)
+    ends = (out < inner + 0.45) | (out > outer - 0.45)
+    # Courses of blocks on its sides.
+    course = np.floor(y / 0.42)
+    block = out / 0.86 + 0.5 * (course % 2) + 0.13 * np.sin(course * 5.1)
+    cut = np.minimum(np.minimum(y / 0.42 - course, course + 1 - y / 0.42) * 0.42, np.minimum(block - np.floor(block), np.ceil(block) - block) * 0.86)
+    own = (np.sin(np.floor(block) * 12.9 + course * 78.2) * 43758.5) % 1.0
+    face = 1.68 + 0.05 * own - 0.06 * smooth(0.06 - cut, 0, 0.05)
+    # The stones of the arch stand out, and the one at its crown most.
+    angle = np.arctan2(round_, s) / np.pi * 15
+    split = np.abs(angle - np.floor(angle) - 0.5) * 2
+    ring_ = y < under + 0.52 + 0.1 * (np.abs(angle - 7.5) < 0.5)
+    face = np.where(ring_ & ~ends, 1.80 + 0.07 * (np.abs(angle - 7.5) < 0.5) - 0.07 * smooth(split, 0.84, 0.95), face)
+    rib = np.minimum(np.abs(side), np.abs(beside - 1.2)) < 0.24
+    soffit = np.where(rib, under - 0.24, under)
+    d = np.maximum(np.maximum(beside - face, y - tread), np.where(ends, floor - 0.6 - y, (soffit - y) * 0.75))
+    d = np.maximum(d, np.maximum(inner - 1.3 - out, out - outer - 1.3))
+    # Piers against the walls of the ditch, with a molding where the arch begins.
+    from_end = np.minimum(np.abs(out - inner), np.abs(out - outer))
+    spring = top - 0.62 - lift
+    pier = np.maximum(np.maximum(beside - face - 0.16, from_end - 0.75 - 0.12 * np.maximum(spring - 0.9 - y, 0)), np.maximum(y - spring, floor - 0.6 - y))
+    mold = np.maximum(np.maximum(beside - 2.0, from_end - 0.95), np.abs(y - spring) - 0.13)
+    d = np.minimum(d, np.minimum(pier, mold))
+    # A string course under the wall, the wall with its coping, and posts at the ends.
+    d = np.minimum(d, np.maximum(np.maximum(np.abs(beside - 1.62) - 0.28, np.abs(y - top + 0.12) - 0.09), np.maximum(inner - 0.9 - out, out - outer - 0.9)))
+    piece = np.floor(out / 1.5 + 3 * (side > 0))
+    luck = (np.sin(piece * 91.7 + (side > 0) * 17.3 + inner) * 43758.5) % 1.0
+    tall = np.where(luck < 0.24, 0.10 + 0.12 * noise(p, 0.5, 64, 2), 0.60) + 0.03 * noise(p, 1.1, 65, 2)
+    bay = np.abs((out / 0.75) % 1 - 0.5) * 0.75
+    slot = np.maximum(bay - 0.17 * np.sqrt(np.clip(1 - np.clip((y - top - 0.26) / 0.16, 0, 1) ** 2, 0, 1)), np.maximum(top + 0.13 - y, y - top - 0.42))
+    wall = np.maximum(np.maximum(np.abs(beside - 1.6) - 0.13, -slot * 0.8), y - top - tall)
+    wall = np.minimum(wall, np.maximum(np.maximum(np.abs(beside - 1.6) - 0.20, np.abs(y - top - 0.55) - 0.07), y - top - tall))
+    wall = np.maximum(wall, np.maximum(np.maximum(inner - 0.6 - out, out - outer - 0.6), top - 0.4 - y))
+    post_top = 0.98 - 0.9 * np.maximum(np.maximum(np.abs(beside - 1.62), np.abs(from_end - 0.55)) - 0.02, 0)
+    post = np.maximum(np.maximum(np.maximum(np.abs(beside - 1.62), np.abs(from_end - 0.55)) - np.where(np.abs(y - top - 0.72) < 0.06, 0.34, 0.27), np.where((out > inner) & (out < outer), 1.0, -1.0)), np.maximum(y - top - post_top, top - 0.8 - y))
+    d = np.minimum(d, np.minimum(wall, post))
+    if name == "cloaks": # Broken everywhere.
+        torn = 1.7 + 0.8 * noise(p, 1.5, 31, 3) + 0.10 * (y - top)
+        d = np.maximum(d, np.minimum(outer - torn - out, out - inner - 0.55 * torn))
+    return d + 0.035 * noise(p, 0.55, 66, 3) * (y < tread - 0.05)
+
+
+SPANS = [d for d in DITCHES if d[0] != "snakes"] # The foot of that one is the ruin.
+
+
+def spans(p):
+    """All the bridges."""
+    d = np.full(len(p), 9.0)
+    r, turn = np.hypot(p[:, 0], p[:, 2]), np.degrees(np.arctan2(p[:, 0], p[:, 2]))
+    off = turn - np.round(turn / 72) * 72
+    side = np.abs(np.sin(np.radians(off)) * r)
+    for ditch in SPANS:
+        near = np.flatnonzero((side < 3.5) & (r > ditch[1] - 3) & (r < ditch[2] + 3))
+        if len(near):
+            a = np.radians(off[near])
+            q = np.column_stack([np.sin(a) * r[near], p[near, 1], np.cos(a) * r[near]])
+            d[near] = np.minimum(d[near], np.maximum(bridge(q, ditch), side[near] - 3.4))
+    # Far from any it is only known that they are not near.
+    return np.where(d > 8, np.maximum(side - 2.2, 0.5), d)
+
+
 def place(p):
     x, y, z = p.T
     r, turn = np.hypot(x, z), np.degrees(np.arctan2(x, z))
@@ -196,15 +311,14 @@ def place(p):
     ring_ = np.column_stack([x, y * 0.3, z])
     wander = noise(ring_, 13.0, 3, 2) * 1.0 + noise(ring_, 5.0, 4, 2) * 0.5
     d = section(r + wander * away * smooth(r, 12, 30) * np.where(r > 98.5, 1 - way_in, 1), y)
-    if r.max() > 99: # Buttresses and clefts in the cliff, wider than a house.
-        ribs = (0.5 - np.abs(noise(p * [1, 0.16, 1], 11.0, 8, 3))) * 7.0 + noise(p * [1, 0.3, 1], 5.0, 9, 2) * 1.6
-        d = d - (ribs - 1.2) * smooth(r, 100, 104) * smooth(y, 1.0, 7.0) * (1 - 0.85 * way_in)
+    if r.max() > 90:
+        d = np.minimum(d, 999.0) if y.max() < 1 else cliff(p, d, r, turn, way_in)
     # Crags that stand up from the banks.
     if y.max() > -24:
         spire = noise(ring_ * [1, 0, 1], 4.2, 12, 2)
         for inner, outer, high in BANKS[1:-2]:
             mid = (inner + outer) / 2 + 0.6 * noise(ring_, 6.0, 13, 1)
-            tall = 2.9 * smooth(spire, 0.12, 0.62) * smooth(np.abs(side), 5.0, 11.0)
+            tall = (2.6 + 1.6 * _hash(np.floor(np.column_stack([turn * r * 0.01745 / 1.6, r * 0, r * 0])).astype(np.int64), 33)) * smooth(spire, 0.12, 0.55) * smooth(np.abs(side), 5.0, 11.0)
             d = np.minimum(d, np.where(tall > 0.05, np.maximum(np.abs(r - mid) + (y - high) * 0.55 - tall * 0.55, high - 0.5 - y) * 0.85, 9.0))
     near = np.abs(d) < 4.0
     # Broken rock on the walls. The banks and floors are worn.
@@ -216,14 +330,17 @@ def place(p):
             level_ = np.maximum(level_, smooth(0.9 - np.abs(q[:, 1] - high), 0, 0.5) * rim * ((r[near] > inner - 0.6) & (r[near] < outer + 0.6) & (r[near] < CLIFF - 0.5)))
         for _, inner, outer, floor, *_ in DITCHES:
             level_ = np.maximum(level_, smooth(0.8 - np.abs(q[:, 1] - floor), 0, 0.5) * ((r[near] > inner) & (r[near] < outer)))
-        lump = noise(q * [1, 0.45, 1], 3.6, 5, 4) * 0.4 + (0.5 - np.abs(noise(q * [1, 0.4, 1], 2.6, 6, 4))) * 0.9
-        beds = (q[:, 1] + noise(q, 7.0, 7, 2) * 1.1) / 1.25
-        lump += (np.abs(beds - np.floor(beds) - 0.5) * 2 - 0.5) * 0.42
+        lump = noise(q * [1, 0.45, 1], 6.5, 5, 2) * 0.55 + (0.5 - np.abs(noise(q * [1, 0.35, 1], 5.0, 6, 2))) * 0.8
+        beds = (q[:, 1] + noise(q, 9.0, 7, 2) * 1.0) / 2.1
+        lump += smooth(np.abs(beds - np.floor(beds) - 0.5) * 2, 0.1, 0.5) * 0.3 - 0.2
         # Joints: it breaks in blocks, some of which have fallen out.
-        turned = np.column_stack([np.degrees(np.arctan2(q[:, 0], q[:, 2])) * np.maximum(r[near], 1) * 0.01745, q[:, 1], r[near]]) + np.column_stack([noise(q, 2.7, 14 + i, 2) for i in range(3)]) * 0.55
-        lump += (_hash(np.floor(turned / [2.1, 1.05, 1.9]).astype(np.int64), 15) - 0.5) * 0.55 + (_hash(np.floor(turned / [0.95, 0.5, 0.9]).astype(np.int64), 16) - 0.5) * 0.22
+        turned = np.column_stack([np.degrees(np.arctan2(q[:, 0], q[:, 2])) * np.maximum(r[near], 1) * 0.01745, q[:, 1], r[near]]) + np.column_stack([noise(q, 5.0, 14 + i, 2) for i in range(3)]) * 0.7
+        lump += (_hash(np.floor(turned / [3.4, 2.1, 2.6]).astype(np.int64), 15) - 0.5) * 0.95 + (_hash(np.floor(turned / [1.7, 1.05, 1.3]).astype(np.int64), 16) - 0.5) * 0.3
         strong = 1.2 * (1 - level_) + 0.13 * level_
-        strong = np.where(r[near] > CLIFF - 1.5, np.where(q[:, 1] > 3, 1.9, 1.0), strong)
+        strong = np.where(r[near] > CLIFF - 1.5, np.where(q[:, 1] > 3, 1.3, 1.0), strong)
+        strong = np.where((r[near] > 91) & (q[:, 1] > 2.5), 0.45, strong) # The cliff has its own forms.
+        for inner, outer, high in BANKS[1:-2]: # So have the crags on the banks.
+            strong = np.where((r[near] > inner) & (r[near] < outer) & (q[:, 1] > high + 0.35), 0.4, strong)
         strong = strong * (1 - 0.6 * way_in[near] * (r[near] > 99))
         d = d.copy()
         d[near] = e + (lump - 0.25 * (1 - level_)) * strong
@@ -249,6 +366,8 @@ def place(p):
     # The crags. A slab that arches over each ditch, thick where it stands and thin in the middle.
     if np.abs(side).min() < 9:
         for i, (name, inner, outer, floor, *_) in enumerate(DITCHES):
+            if name != "snakes": # The others are cut by bridge().
+                continue
             if out.max() < inner - 4 or out.min() > outer + 4:
                 continue
             u = np.clip((out - inner) / (outer - inner), 0, 1)
@@ -297,6 +416,11 @@ def place(p):
             hole = np.maximum(np.where(y > ROAD_Y + 1.5, np.hypot((r - ROAD) / 1.15, y - ROAD_Y - 1.5), np.abs(r - ROAD) / 1.15) - 1.5, -(y - ROAD_Y))
             d = np.minimum(d, np.maximum(mass, -rough(p, hole, 0.1, 0.8, 85, 2)))
         d = np.where((np.abs(r - 32.3) < 2.3) & (np.abs(y - ROAD_Y) < 1.2) & (d > -0.5) & (ribbon(p, RUIN, 1.7)[0] > 0) & (ribbon(p, SLIDE, 1.7)[0] > 0) if np.abs(y - ROAD_Y).min() < 2 else False, np.minimum(np.maximum(d, y - ROAD_Y - 9), y - ROAD_Y - 0.03 * noise(p, 0.9, 86, 2)), d)
+        a = np.radians(STAKED[0])
+        across, back = x * np.cos(a) - z * np.sin(a), x * np.sin(a) + z * np.cos(a) - STAKED[1]
+        bed = np.maximum(np.maximum(np.abs(across) - 1.75, np.abs(back) - 1.6), y - bed_height(back))
+        d = np.maximum(d, -np.maximum(np.maximum(np.abs(across) - 1.9, np.abs(back - 0.6) - 2.4), np.maximum(bed_height(back) - y, y - ROAD_Y - 3.6 - 0.3 * noise(p, 1.0, 88, 2))))
+        d = np.minimum(d, rough(p, bed, 0.05, 0.5, 87, 2))
         clear = np.minimum(*(np.maximum(across - 0.1, np.maximum(up - y + 0.02, y - up - 2.4)) for across, up, _ in (ribbon(p, SLIDE, 1.1), ribbon(p, RUIN, 1.1))))
         d = np.maximum(_blocks(p, d), -clear)
     # The last gate stands on a tongue of rock over the well.
@@ -310,6 +434,11 @@ def place(p):
     if HOLES and r.max() > 65 and r.min() < 75:
         d = _holes(p, d.copy())
     return d
+
+
+def bed_height(back):
+    """The slab that Caiaphas lies on leans toward the road."""
+    return ROAD_Y + 0.42 + 0.36 * (np.clip(back, -1.6, 1.6) + 1.6)
 
 
 def paint(p, n):
@@ -344,6 +473,14 @@ def far(p):
     return d
 
 
+def whole(p):
+    return np.minimum(place(p), spans(p))
+
+
+def spans_soft(p):
+    return np.maximum(spans(p), 0.0) + 0.02
+
+
 # Those who are there.
 
 def height(points, high=6.0, low=-32.0):
@@ -353,7 +490,7 @@ def height(points, high=6.0, low=-32.0):
     y = np.broadcast_to(np.array(high, float), len(x)).copy()
     going = np.ones(len(x), bool)
     for _ in range(160):
-        d = place(np.column_stack([x, y, z]))
+        d = whole(np.column_stack([x, y, z]))
         going &= (d > 0.015) & (y > low)
         if not going.any():
             break
@@ -367,7 +504,7 @@ def lights(points):
     for key in KEYS:
         way = np.array(key.at, float) - p
         far_ = np.linalg.norm(way, axis=1)
-        result.append(march(place, p, way / far_[:, None], far_ - 0.4, key.size))
+        result.append(march(whole, p, way / far_[:, None], far_ - 0.4, key.size))
     return np.column_stack(result)
 
 
@@ -409,8 +546,8 @@ def people():
         if all((x - u) ** 2 + (z - v) ** 2 > 1.6 ** 2 for u, v in spots[-18:]):
             spots.append((x, z))
             put("b17_buried_" + "ab"[dice.integers(2)], a, r, dice.uniform(0, 360), dice.uniform(1.0, 1.12), y=ditch["holes"][2])
-    for a in round_("turned", 1.75):
-        put("b17_turned_" + "aabbc"[dice.integers(5)], a, dice.uniform(57.2, 60.8), a + 90 + dice.uniform(-16, 16), dice.uniform(0.95, 1.06))
+    for i, a in enumerate(round_("turned", 1.9)):
+        put("b17_turned_" + "adbecafbde"[i % 10], a, (57.3, 60.6, 58.9)[i % 3] + dice.uniform(-0.35, 0.35), a + 90 + dice.uniform(-22, 22), dice.uniform(1.26, 1.4))
     level_ = ditch["pitch"][2]
     for a in round_("pitch", 2.3):
         put("b17_boiled_" + "aabc"[dice.integers(4)], a, dice.uniform(43.4, 49.8), dice.uniform(0, 360), dice.uniform(1.0, 1.12), y=level_)
@@ -461,23 +598,50 @@ def crowd_far(result):
     return stands
 
 
+def decks():
+    """What the player walks on over the bridges: height by how far out."""
+    made = {}
+    for ditch in SPANS:
+        outs = np.linspace(ditch[1] - 1.0, ditch[2] + 1.0, 25)
+        made[ditch[0]] = [[round(float(o), 2), round(float(y), 3)] for o, y in zip(outs, deck(ditch, outs))]
+        line = made[ditch[0]] # Both ends go into the ground, so that there is no lip.
+        made[ditch[0]] = [[line[0][0] - 1.0, line[0][1] - 0.3], *line, [line[-1][0] + 1.0, line[-1][1] - 0.3]]
+    return made
+
+
 if __name__ == "__main__":
     crowds = people()
     HOLES += [tuple(r[:3]) for kind in ("b17_buried_a", "b17_buried_b") for r in crowds.get(kind, []) if abs(r[0]) < 14 and r[2] > 0]
     where = lambda d, r, high: float(height([on(d, r)], high)[0])
     spots = {"cloak": [*on(*CLOAK), where(*CLOAK, ROAD_Y + 3)]}
     data = {"ditches": [list(d) for d in DITCHES], "crowds": crowds, "road": [round(where(a, ROAD, ROAD_Y + 1.4), 3) for a in range(0, 360, 4)],
-            "road_light": [[round(float(v), 3) for v in s] for s in lights([(on(a, ROAD)[0], ROAD_Y + 1.3, on(a, ROAD)[1]) for a in range(0, 360, 4)])], "spots": spots, "soles": soles()}
+            "road_light": [[round(float(v), 3) for v in s] for s in lights([(on(a, ROAD)[0], ROAD_Y + 1.3, on(a, ROAD)[1]) for a in range(0, 360, 4)])], "spots": spots, "soles": soles(), "decks": decks()}
     path = ROOT / "data/finale/b17.json"
     path.write_text(json.dumps(data, separators=(",", ":")).replace('],"', '],\n"') + "\n")
     print({k: len(v) for k, v in crowds.items()})
     if "--people" not in sys.argv:
         asked = [a for a in sys.argv[1:] if not a.startswith("--")]
-        stands = crowd_far(crowds)
-        sizes = {"b17_cliff": (0.3, 95000, 32000), "b17_bridges": (0.24, 130000, 42000), "b17_road": (0.24, 130000, 60000)}
+        people_ = crowd_far(crowds)
+        stands = lambda p: np.minimum(people_(p), np.maximum(spans(p), 0.0) + 0.02)
+        sizes = {"b17_cliff": (0.3, 95000, 32000), "b17_bridges": (0.26, 110000, 42000), "b17_road": (0.24, 130000, 60000)}
         for name, bounds in FINE.items():
             if not asked or name in asked:
                 cell, faces, solid = sizes[name]
                 carve(name, place, bounds, cell=cell, keys=KEYS, faces=faces, solid=solid, paint=paint, stands=stands)
         if not asked or "b17_far" in asked:
-            carve("b17_far", far, ((-118, -44, -118), (118, 56, 118)), cell=0.85, keys=KEYS, faces=120000, solid=40000, paint=paint, chunk=40.0)
+            carve("b17_far", far, ((-118, -44, -118), (118, 60, 118)), cell=0.85, keys=KEYS, faces=150000, solid=40000, paint=paint, chunk=40.0, stands=spans_soft)
+        # The bridges themselves. The game stands the same ones over the other crags.
+        for ditch in SPANS:
+            name = f"b17_span_{ditch[0]}"
+            if asked and name not in asked and "spans" not in asked:
+                continue
+            around = lambda p: np.minimum(place(p), people_(p))
+            here = SECOND if ditch[0] == "flames" else 0.0
+            x, z = on(here, 1.0)
+            mid, half = (ditch[1] + ditch[2]) / 2, (ditch[2] - ditch[1]) / 2 + 1.4
+            top = deck(ditch, np.linspace(ditch[1], ditch[2], 30)).max() + 1.3
+            # Carved lying along z, whichever way it goes.
+            turn = lambda p, a=np.radians(here): np.column_stack([p[:, 0] * np.cos(a) + p[:, 2] * np.sin(a), p[:, 1], -p[:, 0] * np.sin(a) + p[:, 2] * np.cos(a)])
+            keys = [Key(tuple(turn(np.array([k.at], float), -np.radians(here))[0]), k.reach, k.size) for k in KEYS]
+            carve(name, lambda p: bridge(p, ditch), ((-2.3, ditch[3] - 0.3, mid - half), (2.3, top, mid + half)), cell=0.06, keys=keys, faces=42000, solid=50, chunk=1000.0, stands=lambda p: np.maximum(around(turn(p)), 0) + 0.02)
+            carve(name + "_far", lambda p: bridge(p, ditch), ((-2.3, ditch[3] - 0.3, mid - half), (2.3, top, mid + half)), cell=0.13, keys=keys, faces=4500, solid=50, chunk=1000.0, stands=lambda p: np.maximum(around(turn(p)), 0) + 0.02)
