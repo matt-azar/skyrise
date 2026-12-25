@@ -44,4 +44,6 @@ Git joins `docs/assets.csv` by itself. A merge without conflicts can still leave
 - If the push is rejected, fetch, merge and check again. Never force-push `master`.
 - Matt plays from `master`, so don't leave it with failing tests or a floor half built.
 
+If you worked in a copy from `scripts/copy get NAME`, end it with `scripts/copy done NAME` as soon as its work is pushed.
+
 When you finish, say what is still to do on dellpc: baking, speed, and sounds nobody has listened to.
