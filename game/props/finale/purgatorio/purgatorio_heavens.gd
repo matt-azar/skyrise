@@ -21,6 +21,7 @@ var dome := ShaderMaterial.new()
 var sea := ShaderMaterial.new()
 
 var _water: MeshInstance3D
+var _mirrors: Array[ShaderMaterial] = []
 
 
 static func of(node: Node) -> PurgatorioHeavens:
@@ -60,6 +61,18 @@ func change(some: Dictionary) -> void:
 			continue
 		dome.set_shader_parameter(id, value)
 		sea.set_shader_parameter(id, value)
+		for material: ShaderMaterial in _mirrors:
+			material.set_shader_parameter(id, value)
+
+
+## A material of a level that includes purgatorio_sky.gdshaderinc, such as wet sand, gets the same sky.
+func mirror(material: ShaderMaterial) -> void:
+	material.set_shader_parameter(&"clouds", CLOUDS)
+	material.set_shader_parameter(&"moon_face", MOON)
+	for id: String in values:
+		if id != "sea":
+			material.set_shader_parameter(id, values[id])
+	_mirrors.append(material)
 
 
 ## What lies between two sets of values, `amount` from 0 to 1. Both need the same names.
