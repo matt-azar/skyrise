@@ -314,6 +314,8 @@ func _show_words(level: int) -> void:
 
 
 func _place_player(from: int, to: int) -> void:
+	if not _has_elevator(to) and absi(levels().find(from) - levels().find(to)) != 1: # Only when trying things out.
+		from = levels()[levels().find(to) - 1]
 	for node: Node in get_tree().get_nodes_in_group(&"finale_gates"):
 		var gate := node as FinaleGate
 		if gate.leads_to == from:
