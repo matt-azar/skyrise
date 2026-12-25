@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from b83fd08bb7922cd5d362e607543727e2 as 6e173832ecce2b188a9d32d2230d0303
+; built from 6a50ec126fb559cd69ab1858dcfd2200 as ac0277fe212107d9cd81fae739ede6e7
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/haunted_boards.tres" id="ext_2"]
@@ -13174,12 +13174,12 @@ transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90
 
 [node name="AtticTrunkLetters" parent="Props" unique_id=618991092 instance=ExtResource("ext_94")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.6, 12, -2.1)
-hide = Color(0, 0, 0, 1)
+hide = Color(0.22745098, 0.22745098, 0.17254902, 1)
 
 [node name="AtticTrunkNest" parent="Props" unique_id=1020258827 instance=ExtResource("ext_94")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.6, 12, 14.45)
 holds = "nest"
-hide = Color(0, 0, 0, 1)
+hide = Color(0.3529412, 0.22745098, 0.13333334, 1)
 
 [node name="AtticBoxesC" parent="Props" unique_id=1861977217 instance=ExtResource("ext_41")]
 transform = Transform3D(0.10452842, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, 0.10452842, 11.7, 12, 1)
@@ -13187,7 +13187,7 @@ transform = Transform3D(0.10452842, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, 0.1045
 [node name="AtticTrunkKeepsakes" parent="Props" unique_id=1926866989 instance=ExtResource("ext_94")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.55, 12, 8.5)
 holds = "keepsakes"
-hide = Color(0, 0, 0, 1)
+hide = Color(0.17254902, 0.16470589, 0.20392157, 1)
 
 [node name="AtticStackFront" parent="Props" unique_id=2001504764 instance=ExtResource("ext_65")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 12, 6.75)
@@ -13208,7 +13208,7 @@ height = 0.05
 [node name="AtticTrunkMoon" parent="Props" unique_id=1020233642 instance=ExtResource("ext_94")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.35, 12, 8.5)
 holds = "moon"
-hide = Color(0, 0, 0, 1)
+hide = Color(0.14901961, 0.1882353, 0.24313726, 1)
 
 [node name="AtticChimney" parent="Props" unique_id=168237066 instance=ExtResource("ext_43")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.75, 12, 8)
