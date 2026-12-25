@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from efdb5cb4ccda79dab74d3fbbbabe77f3 as f10290b19978cff7b568f8d858e97783
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b10_circle.gd" id="ext_1"]
+
+[node name="B10Circle" type="StaticBody3D" unique_id=1194241929]
+script = ExtResource("ext_1")

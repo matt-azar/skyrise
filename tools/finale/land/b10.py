@@ -1,0 +1,583 @@
+#!/usr/bin/env python3
+"""B10, Limbo: the dark wood, the gate, the near shore, the ferry, and the castle with its lawn.
+See docs/divine_comedy.md.
+
+  tools/finale/land/b10.py [wood gate shore boat land walls keep ...]
+
+The way runs along +z from the elevator at [0, 0]. The numbers in capitals are also in
+tools/floors/inferno_b10.py, which reads them from here, and in b10_ferry.gd.
+"""
+import sys
+from pathlib import Path
+
+import numba
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from rock import *
+
+# The first two light the near shore, the others the far one. The ferry changes them in the fog.
+NEAR = [Key((5, 27, 33), 62, 0.09), Key((0, 6, 63), 46, 0.12)]
+FAR = [Key((2, 40, 196), 105, 0.16), Key((0, 10, 186), 72, 0.1)]
+WATER = -4.0
+GATE = 43.0          # The front of the great gate, and the floor in it.
+GATE_FLOOR = -2.0
+LANDING = 66.0       # Where the near jetty ends, and the far one begins.
+FAR_LANDING = 116.5
+JETTY = -3.45
+STREAM = 133.0
+WALLS = [141.0 + 5.5 * i for i in range(7)]
+HOUSE = (17.0, 211.0) # Where the penthouse's [0, 0] lies here.
+LAWN = (0.0, 206.0)
+ON = 238.0           # The way on.
+WAY = np.array([(0, 1.3), (0.4, 6), (-1.6, 12), (-2.2, 18), (1.2, 25), (2.0, 32), (0.3, 39), (0, 46), (0, 60)], float)
+
+
+def step(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+@numba.njit(cache=True)
+def bars(p, segs, k):
+    """Many tapering bars, melted together. Each is ax ay az ra bx by bz rb."""
+    out = np.full(len(p), 9.0)
+    for n in range(len(segs)):
+        s = segs[n]
+        bx, by, bz = s[4] - s[0], s[5] - s[1], s[6] - s[2]
+        whole = bx * bx + by * by + bz * bz + 1e-9
+        reach = 1.6
+        lx, hx = min(s[0], s[4]) - s[3] - reach, max(s[0], s[4]) + s[3] + reach
+        ly, hy = min(s[1], s[5]) - s[3] - reach, max(s[1], s[5]) + s[3] + reach
+        lz, hz = min(s[2], s[6]) - s[3] - reach, max(s[2], s[6]) + s[3] + reach
+        for i in range(len(p)):
+            x, y, z = p[i, 0], p[i, 1], p[i, 2]
+            if x < lx or x > hx or z < lz or z > hz or y < ly or y > hy:
+                continue
+            px, py, pz = x - s[0], y - s[1], z - s[2]
+            t = min(max((px * bx + py * by + pz * bz) / whole, 0.0), 1.0)
+            dx, dy, dz = px - bx * t, py - by * t, pz - bz * t
+            d = np.sqrt(dx * dx + dy * dy + dz * dz) - (s[3] + (s[7] - s[3]) * t)
+            o = out[i]
+            h = min(max(0.5 + 0.5 * (o - d) / k, 0.0), 1.0)
+            out[i] = o + (d - o) * h - k * h * (1 - h)
+    return out
+
+
+def way_at(z):
+    return np.interp(z, WAY[:, 1], WAY[:, 0])
+
+
+def wood_ground(x, z):
+    """The height of the ground in the wood, before its roots and lumps."""
+    base = -2.0 * step(z, 8, 40) - 0.25 * step(z, GATE - 1.6, GATE - 0.6) # Under the floor of the gate.
+    off = np.abs(x - way_at(z))
+    bank = 0.55 * step(off, 1.6, 5) + 2.6 * step(off, 7, 15) + 9 * step(np.abs(x), 17, 24) + 9 * step(-z, 5, 12)
+    return base + bank
+
+
+# TREES: x, z, girth, height, seed. Those beside the way are the largest.
+def trees():
+    dice = np.random.default_rng(1300)
+    made = [(-4.6, 7.4, 1.15, 13, 1), (4.7, 8.6, 1.25, 14, 2), (2.7, 14.6, 0.95, 12, 3), (-6.4, 14.4, 1.35, 15, 4), (-5.4, 21.2, 1.1, 14, 5), (5.6, 19.6, 1.4, 15, 6),
+            (-2.9, 27.4, 1.2, 13, 7), (6.6, 28.2, 1.2, 14, 8), (-6.8, 33.6, 1.3, 14, 9), (6.4, 35.6, 1.0, 12, 10), (-4.4, -4.6, 1.2, 12, 11), (5.0, -3.4, 1.1, 12, 12), (-9.5, 2.0, 1.2, 14, 13), (9.6, 2.6, 1.3, 14, 14)]
+    for _ in range(4000):
+        x, z = dice.uniform(-21, 21), dice.uniform(-9, 38)
+        if abs(x - np.interp(z, WAY[:, 1], WAY[:, 0])) > 7.0 and all(np.hypot(x - t[0], z - t[1]) > 3.9 for t in made) and np.hypot(x, z) > 7:
+            made.append((x, z, dice.uniform(0.55, 1.05), dice.uniform(11, 15), len(made) + 20))
+    return made
+
+
+TREES = trees()
+
+
+def tree_bars(tree):
+    """A trunk that twists, boughs that bend and fork, and roots that grip the ground."""
+    x, z, girth, tall, seed = tree
+    dice = np.random.default_rng(int(seed) * 77)
+    y = float(wood_ground(np.array([x]), np.array([z]))[0])
+    segs, trunk = [], []
+    lean, phase = dice.uniform(-0.09, 0.09, 2), dice.uniform(0, 6.3)
+    for i in range(9):
+        h = i / 8 * tall * 0.72
+        sway = 0.5 * girth * np.sin(h * 0.55 + phase), 0.5 * girth * np.cos(h * 0.43 + phase * 2)
+        trunk.append(np.array([x + lean[0] * h + sway[0] * min(h / 3, 1), y - 0.3 + h, z + lean[1] * h + sway[1] * min(h / 3, 1), girth * (1.0 - 0.62 * i / 8) * (1.28 if i == 0 else 1)]))
+    segs += list(zip(trunk[:-1], trunk[1:]))
+
+    def bough(at, way, r, long, deep):
+        points, way = [at], way / np.linalg.norm(way)
+        for i in range(4):
+            way = way + dice.normal(0, 0.34, 3) + [0, 0.10 if i < 2 else -0.05, 0]
+            way /= np.linalg.norm(way)
+            q = points[-1][:3] + way * long / 4
+            points.append(np.append(q, r * (1 - 0.8 * (i + 1) / 4) + 0.055))
+        segs.extend(zip(points[:-1], points[1:]))
+        if deep:
+            for i in (1, 2, 3):
+                bough(points[i], way + dice.normal(0, 0.8, 3) + [0, 0.25, 0], points[i][3] * 0.75, long * 0.55, deep - 1)
+
+    a = phase
+    for i in range(dice.integers(5, 8)):
+        a += 2.4 + dice.uniform(-0.4, 0.4)
+        k = dice.uniform(3.1, 8)
+        at = np.array(trunk[int(k)])
+        # The low ones reach over the way.
+        bough(at, np.array([np.cos(a), dice.uniform(0.1, 0.7), np.sin(a)]), at[3] * 0.62, dice.uniform(4.0, 6.5) * (0.7 + 0.3 * girth), 1)
+    for i in range(7):
+        a = phase + i * 0.9 + dice.uniform(-0.2, 0.2)
+        points = [np.array([x, y + 0.55 * girth, z, girth * 0.5])]
+        for j, out in enumerate((1.15, 1.9, 2.8, 3.8)):
+            b = a + 0.35 * np.sin(j * 1.7 + seed + i)
+            qx, qz = x + np.cos(b) * out * girth, z + np.sin(b) * out * girth
+            points.append(np.array([qx, float(wood_ground(np.array([qx]), np.array([qz]))[0]) + (0.16, 0.08, 0.02, -0.12)[j] * girth, qz, girth * (0.34, 0.24, 0.17, 0.08)[j]]))
+        segs += list(zip(points[:-1], points[1:]))
+    return np.array([np.concatenate([a, b]) for a, b in segs])
+
+
+WOOD = None
+
+
+def wood(p):
+    global WOOD
+    if WOOD is None:
+        WOOD = np.concatenate([tree_bars(t) for t in TREES])
+    x, y, z = p.T
+    ground = y - wood_ground(x, z)
+    lumps = 0.16 * noise(p, 2.2, 3, 4) * step(np.abs(x - way_at(z)), 0.4, 2.2)
+    d = ground * 0.8 - lumps
+    # Banks of rock shut the wood in.
+    d = rough(p, d, 0.9, 4.0, 13, 3) * step(np.abs(x), 12, 18) + d * (1 - step(np.abs(x), 12, 18))
+    grown = bars(p, WOOD, 0.22)
+    near = grown < 1.0
+    q = p[near]
+    # Bark: long ridges that wind up the stem.
+    s = q * [1, 0.2, 1] + 0.25 * np.column_stack([np.sin(q[:, 1] * 0.8), 0 * q[:, 1], np.cos(q[:, 1] * 0.8)])
+    grown[near] -= (0.13 * (0.42 - np.abs(noise(s, 0.55, 5, 3))) + 0.10 * noise(q, 1.3, 6, 2)) * np.clip((q[:, 1] + 4) / 3, 0, 1)
+    d = join(d, grown, k=0.35)
+    d = np.minimum(d, tower(p))
+    d = np.minimum(d, cliff(p) + 0.7 * (1 - step(np.maximum(np.abs(x) - 7.5, y - 15), 0, 1.2)))
+    return np.maximum(d, -cab(p))
+
+
+def cab(p):
+    """The elevator and its doorway, which nothing may stand in."""
+    return np.minimum(box(p, (-2.05, -0.05, -1.55), (2.05, 3.0, 1.36)), box(p, (-0.95, 0.0, 1.0), (0.95, 2.62, 5), 0.0))
+
+
+def tower(p):
+    """A ruined watchtower round the elevator."""
+    x, y, z = p.T
+    r = np.hypot(x, z + 0.6)
+    top = 7.0 + 2.2 * np.sin(np.arctan2(z, x) * 2 + 1) + 0.9 * noise(p * [1, 0, 1], 1.1, 8, 2)
+    body = np.maximum(r - 3.0 - 0.35 * step(-y, -1.4, -0.2), y - top)
+    body = np.maximum(body, -np.maximum(r - 2.1, 3.6 - y))
+    # The arch over the door, in two steps.
+    for half, front in ((1.32, 2.35), (1.0, 0.0)):
+        hole = np.where(y > 1.75, np.hypot(x, y - 1.75), np.abs(x)) - half
+        body = np.maximum(body, -np.maximum(hole, front - z))
+    return rough(p, body, 0.12, 0.8, 9, 3)
+
+
+def cliff(p):
+    """The rock that the great gate stands in, seen from both sides."""
+    x, y, z = p.T
+    lean = 0.12 * np.maximum(y - 12, 0) + 1.6 * step(np.abs(x), 9, 20) * -1
+    wall = np.maximum(GATE + lean * 0.6 - z, z - 51.0 - 0.06 * (y + 2))
+    wall = np.maximum(wall, y - 16.5 - 0.12 * np.maximum(np.abs(x) - 6, 0) - 2.5 * noise(p * [1, 0, 1], 5.0, 23, 3))
+    wall = rough(p, wall, 1.5, 6.5, 21, 5, beds=2.6)
+    # Smooth where the words and the arch are cut.
+    face = box(p, (-7.0, -3, GATE + 0.1), (7.0, 12.8, 48), 0.3)
+    wall = np.minimum(wall, rough(p, face, 0.12, 1.1, 22, 3))
+    hole = np.where(y - GATE_FLOOR > 4.4, np.hypot(x, y - GATE_FLOOR - 4.4), np.abs(x)) - 2.05
+    return np.maximum(wall, -np.maximum(hole, GATE_FLOOR - y))
+
+
+def portal(p, scale):
+    from land_gates import portal as small
+    q = np.column_stack([p[:, 0], p[:, 1] - GATE_FLOOR, -(p[:, 2] - GATE)]) / scale
+    return small(q, 0.02, 1) * scale
+
+
+def gate(p):
+    x, y, z = p.T
+    d = cliff(p)
+    near = (np.abs(x) < 5) & (y < 9)
+    if near.any():
+        d = d.copy()
+        q = p[near]
+        # The rock is cut back for the arch, so that its orders stand out.
+        back = np.maximum(np.where(q[:, 1] - GATE_FLOOR > 4.42, np.hypot(q[:, 0], q[:, 1] - GATE_FLOOR - 4.42), np.abs(q[:, 0])) - 3.5, q[:, 2] - GATE - 2.4)
+        d[near] = np.minimum(np.maximum(d[near], -back), portal(q, 2.6))
+    # Room in front of the words, and the frame round them.
+    d = np.maximum(d, -box(p, (-5.3, 7.0, GATE - 4), (5.3, 12.1, GATE + 0.06)))
+    ox, oy = np.abs(x) - 5.15, np.abs(y - 9.55) - 2.5
+    frame = np.maximum(ox, oy)
+    d = np.minimum(d, np.maximum(np.abs(frame) - 0.17, np.abs(z - GATE + 0.05) - 0.24))
+    d = np.minimum(d, np.maximum(np.abs(np.maximum(ox - 0.32, oy - 0.32)) - 0.1, np.abs(z - GATE + 0.05) - 0.4))
+    d = np.minimum(d, box(p, (-6.0, 12.3, GATE - 0.75), (6.0, 12.75, GATE + 1), 0.08))
+    d = np.minimum(d, y - GATE_FLOOR - 0.05 * noise(p, 1.5, 4, 3))
+    return rough(p, d, 0.05, 0.7, 6, 3)
+
+
+def shore_ground(x, z):
+    slope = GATE_FLOOR + (WATER - 0.7 - GATE_FLOOR) * step(z, 51, 62)
+    return slope + 1.6 * step(np.abs(x), 8, 30) * (1 - step(z, 53, 64)) + 0.25 * np.sin(x * 0.35 + z * 0.2)
+
+
+def jetty(p, at, way):
+    """Worn blocks that reach into the water."""
+    x, y, z = p.T
+    along = (z - at) * way # Positive over the water.
+    slab = box(np.column_stack([x, y, along]), (-1.5, WATER - 2, -10.0), (1.5, JETTY, 0.0), 0.06)
+    joint = np.abs(((along / 1.25) % 1) - 0.5) * 1.25
+    return rough(p, slab + 0.05 * np.clip(1 - (0.625 - joint) / 0.06, 0, 1), 0.07, 0.6, 7, 3)
+
+
+def shore(p):
+    x, y, z = p.T
+    d = rough(p, (y - shore_ground(x, z)) * 0.85, 0.3, 3.0, 31, 4)
+    d = d * step(np.abs(x), 1.2, 3.5) + (y - shore_ground(x, z)) * (1 - step(np.abs(x), 1.2, 3.5))
+    d = np.minimum(d, cliff(p) + 0.7 * (1 - step(np.maximum(np.abs(x) - 7.5, y - 15), 0, 1.2)))
+    # The hollow over the river, and teeth of stone hanging in it.
+    hollow = 21 - 0.012 * x * x - y + 0.05 * np.maximum(z - 60, 0)
+    hollow = np.minimum(hollow, 43 - np.abs(x))
+    d = np.minimum(d, rough(p, hollow, 2.6, 7.0, 32, 4))
+    dice = np.random.default_rng(5)
+    for _ in range(26):
+        a, b, r = dice.uniform(-34, 34), dice.uniform(56, 86), dice.uniform(0.7, 1.8)
+        long = dice.uniform(4, 11)
+        d = np.minimum(d, rough(p, np.maximum((np.hypot(x - a, z - b) - r * np.clip((y - (21 - long)) / long, 0, 1.6)) * 0.8, 21 - long - y), 0.4, 1.5, 33, 2))
+    # Rocks that stand in the water.
+    for a, b, r, h in ((-11, 66, 1.7, 2.4), (-14, 71, 1.1, 1.6), (12, 68, 2.1, 3.0), (17, 74, 1.4, 1.5), (-23, 69, 2.6, 4.5), (25, 66, 2.8, 5)):
+        d = np.minimum(d, rough(p, (np.hypot(np.hypot(x - a, z - b), (y - WATER) * r / h) - r) * 0.7, 0.5, 1.6, 34, 3))
+    return np.minimum(d, jetty(p, LANDING, 1))
+
+
+# The far side.
+
+def far_ground(x, z):
+    """From the far beach up through the walls to the level lawn."""
+    beach = WATER - 0.8 + (-2.7 - WATER + 0.8) * step(z, 117, 130)
+    rise = 2.7 * step(z, 137, 174)
+    side = 2.2 * step(np.abs(x), 8, 30) * (1 - step(z, 170, 180))
+    bed = -1.1 * (1 - step(np.abs(z - STREAM - 1.2 * np.sin(x * 0.16)), 1.4, 2.9))
+    return beach + rise + side * step(z, 118, 132) + bed
+
+
+def lawn_edge(x, z):
+    """How far inside the hollow of the lawn a place is, as a rounded box."""
+    dx, dz = np.maximum(np.abs(x - 13) - 27, 0), np.maximum(np.abs(z - 208) - 18, 0)
+    return 14 - np.hypot(dx, dz)
+
+
+def bow(x):
+    """The walls curve round the lawn."""
+    return x * x / 110.0
+
+
+def town_wall(p, i, fine):
+    x, y, z = p.T
+    at, tall = WALLS[i], 6.6 + 1.15 * i
+    ground = far_ground(np.zeros_like(z), np.full_like(z, at))
+    h, s = y - ground, z - at - bow(x)
+    top = tall - 0.75 * ((np.abs(x) / 1.5 + 0.25) % 1 > 0.5)
+    d = np.maximum(np.abs(s) - 0.8 - 0.25 * step(-h, -1.0, -0.2), h - top)
+    d = np.maximum(d, -np.maximum(np.abs(s) - 0.42, tall - 1.45 - h)) # A walk along the top.
+    d = np.minimum(d, np.maximum(np.abs(s) - 1.0, np.abs(h - tall + 1.75) - 0.14))
+    if i % 2 == 0: # Two round towers beside every second gate.
+        for side in (-1, 1):
+            r = np.hypot(x - side * (4.4 + 0.22 * i), z - at - 0.2)
+            round_ = np.arctan2(z - at, x - side * (4.4 + 0.22 * i))
+            crown = tall + 2.4 - 0.75 * ((round_ / np.pi * 4) % 1 > 0.5)
+            t = np.maximum(r - 1.55 - 0.2 * step(-h, -1.2, -0.2), h - crown)
+            t = np.minimum(t, np.maximum(r - 1.85, np.abs(h - tall - 1.2) - 0.16))
+            slit = np.maximum(np.maximum(np.abs(x - side * (4.4 + 0.22 * i)) - 0.1, np.abs(h - tall * 0.62) - 0.7), z - at)
+            d = np.minimum(d, np.maximum(t, -slit))
+    # The gateway: a pointed arch in three steps, higher in each wall.
+    spring, half = 2.7 + 0.22 * i, 1.55
+    c = 1.3
+    arch = np.where(h > spring, np.hypot(np.abs(x) + c, h - spring) - c, np.abs(x))
+    if fine:
+        d = np.minimum(d, np.maximum(np.maximum(arch - half - 0.75, np.abs(s) - 1.12), h - spring - 3.4))
+        d = np.minimum(d, np.maximum(np.abs(arch - half - 0.68) - 0.11, np.abs(s) - 1.25))
+        for more, front in ((0.42, 0.98), (0.2, 0.74)):
+            d = np.maximum(d, -np.maximum(arch - half - more, front - np.abs(s)))
+            d = np.minimum(d, np.maximum(np.hypot(arch - half - more + 0.09, np.abs(s) - front - 0.07) - 0.075, -h))
+    return np.maximum(d, -np.maximum(arch - half, -h))
+
+
+def walls(p):
+    x, y, z = p.T
+    ground = far_ground(x, z)
+    d = (y - ground) - 0.05 * noise(p, 1.0, 41, 3)
+    i = np.clip(np.round((z - bow(x) - WALLS[0]) / 5.5), 0, 6).astype(int)
+    for n in range(7):
+        near = np.abs(z - WALLS[n]) < 4.2
+        if near.any():
+            w = np.full(len(p), 9.0)
+            w[near] = town_wall(p[near], n, True)
+            d = np.minimum(d, w)
+    return rough(p, d, 0.05, 0.9, 42, 3)
+
+
+def land(p):
+    x, y, z = p.T
+    ground = far_ground(x, z)
+    outside = lawn_edge(x, z)
+    path = step(np.abs(x), 1.2, 3.0)
+    d = (y - ground) - 0.18 * noise(p, 3.0, 51, 4) * path * (1 - step(z, 168, 180)) - 0.12 * noise(p, 6.0, 52, 2) * step(z, 176, 184) * path
+    # The lawn lies in a hollow of cliffs, open at the walls.
+    inside = np.minimum(outside, z - 172)
+    front = np.minimum(34 + 0.1 * np.maximum(140 - z, 0) - np.abs(x), 183 - z) # The bay before the walls.
+    open_ = np.maximum(inside, front)
+    d = np.minimum(d, rough(p, open_ + 0.25 * np.maximum(y - 8, 0), 2.4, 7.5, 53, 5, beds=2.8))
+    for n in range(7):
+        w = town_wall(p, n, False)
+        d = np.minimum(d, w + 0.5 * (1 - step(np.abs(x), 7.4, 8.6)))
+    # Under the fine walls' ground, and the house, it lies a little lower.
+    d = d + 0.25 * (1 - step(np.abs(x), 7.6, 8.4)) * step(z, 136.5, 138) * (1 - step(z, 177, 178.5)) * (y < 1.5)
+    hx, hz = HOUSE
+    under = box(p, (hx - 8.6, -3, hz - 15.6), (hx + 20.6, 3.0, hz + 15.6))
+    d = np.maximum(d, -np.maximum(under, -0.35 - y))
+    d = np.minimum(d, jetty(p, FAR_LANDING, -1))
+    return gate_rock(p, d, (0, ON), 180, 0, wide=4.2, tall=6.5, deep=5.0, seed=4)
+
+
+# The house in the castle. Its rooms are laid out by tools/floors/inferno_b10.py, and this is the stone round them.
+
+def keep(p):
+    q = p - [HOUSE[0], 0, HOUSE[1]]
+    x, y, z = q.T
+    merlon = lambda along: 0.7 * ((along / 1.5) % 1 > 0.5)
+    along = np.where(np.abs(np.abs(x - 6) - 14) < np.abs(np.abs(z) - 15), z, x)
+    low = np.maximum(box(q, (-8.75, -1, -15.75), (20.75, 30, 15.75), 0.05), y - 5.4 + merlon(along))
+    high = np.maximum(box(q, (-8.75, -1, 3.6), (8.75, 30, 15.75), 0.05), y - 9.6 + merlon(along))
+    body = np.minimum(low, high)
+    # Hollow roofs behind the battlements.
+    body = np.maximum(body, -box(q, (-8.2, 4.6, -15.2), (20.2, 30, 3.0)))
+    body = np.maximum(body, -box(q, (9.3, 4.6, -15.2), (20.2, 30, 15.2)))
+    body = np.maximum(body, -box(q, (-8.2, 8.8, 4.2), (8.2, 30, 15.2)))
+    d = body
+    # Bands round it, and buttresses between the windows.
+    for h in (0.45, 4.55):
+        d = np.minimum(d, np.maximum(box(q, (-8.95, -1, -15.95), (20.95, 30, 15.95)), np.abs(y - h) - 0.13))
+    d = np.minimum(d, np.maximum(box(q, (-8.95, -1, 3.4), (8.95, 30, 15.95)), np.abs(y - 8.7) - 0.15))
+    # Towers at the corners, of different heights.
+    for a, b, r, h in ((-8.4, -15.4, 2.5, 13.5), (20.6, -15.4, 2.2, 10.0), (20.6, 15.4, 2.4, 12.0), (-8.9, 4.2, 1.5, 15.5)):
+        far = np.hypot(x - a, z - b)
+        turn = np.arctan2(z - b, x - a)
+        t = np.maximum(far - r - 0.2 * step(-y, -1, -0.2), y - h + merlon(turn / (2 * np.pi) * 12))
+        t = np.minimum(t, np.maximum(far - r - 0.28, np.abs(y - h + 1.25) - 0.18))
+        t = np.maximum(t, -np.maximum(far - r + 0.5, h - 0.9 - y))
+        d = np.minimum(d, t)
+    # Room for the rooms.
+    d = np.maximum(d, -box(q, (-8.16, -1.5, -15.16), (20.16, 3.86, 15.16)))
+    d = np.maximum(d, -box(q, (-8.16, -1.5, 4.1), (8.16, 7.9, 15.16)))
+
+    def window(middle, sill, half, spring, side): # A pointed opening through the outer stone.
+        a = x if side in "ns" else z
+        s = {"n": z + 15.4, "s": z - 15.4, "e": x - 20.4, "w": x + 8.4}[side]
+        c = half * 0.8
+        arch = np.where(y > spring, np.hypot(np.abs(a - middle) + c, y - spring) - c, np.abs(a - middle)) - half
+        outer = np.maximum(np.abs(arch - 0.22) - 0.12, np.abs(s) - 0.52)
+        return np.maximum(np.maximum(arch, sill - y), np.abs(s) - 1.4), np.maximum(outer, sill - 0.2 - y)
+    holes = []
+    for a, b, side in ((-4.5, 7.5, "n"), (7.5, 20, "n"), (8, 20, "s"), (-15, -5, "e"), (0, 15, "e")):
+        count = int((b - a - 0.4) // 3.0)
+        start = (b - a - (count - 1) * 3.0) / 2
+        holes += [(a + start + i * 3.0, 0.3, 1.24, 2.05, side) for i in range(count)]
+    holes += [(-8 + a, 0.3, 1.5, 5.3, "s") for a in (2.6, 6.2, 9.8, 13.4)]
+    holes += [(-1.85, -0.3, 1.25, 2.3, "w")]
+    for hole in holes:
+        cut_, mould = window(*hole)
+        d = np.maximum(np.minimum(d, mould), -cut_)
+    return rough(p, d, 0.05, 0.9, 61, 3)
+
+
+def boat(p):
+    """Seven meters of black oak, high at both ends. Its bow is +z."""
+    x, y, z = p.T
+    t = np.clip(z / 3.7, -1, 1)
+    half = 0.98 * np.sqrt(np.clip(1 - np.abs(t) ** 2.6, 0, 1)) + 0.03
+    sheer = 0.52 + 0.75 * np.abs(t) ** 3 + 0.55 * np.clip(t, 0, 1) ** 5
+    keel = -0.22 + 0.55 * np.abs(t) ** 4
+    f = np.clip((y - keel) / (sheer - keel), 0, 1.2)
+    wide = half * (0.62 + 0.38 * np.sqrt(np.clip(f, 0, 1)))
+    hull = np.maximum(np.maximum(np.abs(x) - wide, keel - y), y - sheer) * 0.7
+    strake = 0.022 * (((f * 5.0) % 1)) # Planks that overlap.
+    hull = hull + strake - 0.012
+    inner = np.maximum(np.maximum(np.abs(x) - wide + 0.1, keel + 0.14 - y), np.abs(z) - 3.45) * 0.7
+    d = np.maximum(hull, -inner)
+    rail = np.hypot(np.abs(x) - wide + 0.02, y - sheer) - 0.055
+    d = np.minimum(d, np.maximum(rail, np.abs(z) - 3.6))
+    for at in np.arange(-2.9, 3.0, 0.58): # Ribs.
+        d = np.minimum(d, np.maximum(np.maximum(np.abs(z - at) - 0.04, hull + 0.02), -(inner + 0.07)))
+    for at, high in ((-1.35, 0.3), (0.5, 0.3), (1.9, 0.36)): # Thwarts.
+        d = np.minimum(d, np.maximum(np.maximum(np.abs(z - at) - 0.14, np.abs(y - high) - 0.03), np.abs(x) - wide + 0.05))
+    d = np.minimum(d, np.maximum(np.maximum(np.abs(y - 0.0) - 0.03, np.abs(x) - wide + 0.06), np.abs(z) - 3.2) + 0.03 * (np.abs((x / 0.19) % 1 - 0.5) > 0.45))
+    # Stem and stern posts, the bow one carved into a coil.
+    for side in (-1, 1):
+        post = tube(p, [(0, -0.15, side * 3.35), (0, 0.5, side * 3.72), (0, 1.35, side * 3.86), (0, 1.9 if side > 0 else 1.5, side * (3.74 if side > 0 else 3.8))], [0.1, 0.09, 0.075, 0.06])
+        d = np.minimum(d, post)
+    a = np.arctan2(y - 1.85, z - 3.5)
+    r = np.hypot(y - 1.85, z - 3.5)
+    d = np.minimum(d, np.hypot(np.abs(r - 0.16 + 0.03 * a / np.pi) , x) - 0.055)
+    grain = noise(p * [6, 6, 0.7], 0.5, 3, 3)
+    return d - 0.007 * grain
+
+
+def leaf(p):
+    """One leaf of the great gate, off its bolts for good: planks, straps and nails. It hangs at x = 0."""
+    x, y, z = p.T
+    top = 4.42 + np.sqrt(np.clip(1.82 ** 2 - (1.82 - x) ** 2, 0, None))
+    d = np.maximum(np.maximum(-x, x - 1.78), np.maximum(-y, (y - top) * 0.7))
+    plank = np.abs((x / 0.3) % 1 - 0.5)
+    face = np.abs(z) - 0.07 + 0.02 * (plank > 0.46)
+    d = np.maximum(d, face)
+    for h in (0.5, 2.0, 3.5, 4.75):
+        strap = np.maximum(np.maximum(np.abs(y - h) - 0.11 * (1.15 - 0.35 * x / 1.7), np.abs(z) - 0.1), np.abs(x - 0.8) - 0.8)
+        curl = np.maximum(np.abs(np.hypot(x - 1.5, np.abs(y - h) - 0.14) - 0.14) - 0.035, np.abs(z) - 0.1)
+        nail = np.sqrt(((x / 0.3) % 1 * 0.3 - 0.15) ** 2 + (y - h) ** 2 + (np.abs(z) - 0.1) ** 2) - 0.045
+        d = np.minimum(np.minimum(d, strap), np.minimum(curl, np.maximum(nail, np.abs(x - 0.85) - 0.8)))
+    ring = np.hypot(np.hypot(x - 1.45, y - 1.35) - 0.17, np.abs(z) - 0.12) - 0.03
+    gone = np.hypot(x - 1.9, y - 0.1) - 0.45 - 0.2 * noise(p, 0.4, 3, 2) # Rotted away at the foot.
+    return np.maximum(np.minimum(d, ring), -gone) - 0.006 * noise(p * [5, 0.5, 5], 0.5, 6, 3)
+
+
+def twigs():
+    """A spray of bare branches, for the crowns of the trees: light, and drawn many times."""
+    dice = np.random.default_rng(9)
+    points, faces = [], []
+
+    def limb(a, way, r, long, deep):
+        b = a + way * long
+        side = np.cross(way, [0.3, 1, 0.2])
+        side /= np.linalg.norm(side)
+        other = np.cross(way, side)
+        n = len(points)
+        for q, w in ((a, r), (b, r * 0.62)):
+            for t in range(3):
+                points.append(q + (side * np.cos(t * 2.094) + other * np.sin(t * 2.094)) * w)
+        for t in range(3):
+            u = (t + 1) % 3
+            faces.extend([(n + t, n + u, n + 3 + t), (n + u, n + 3 + u, n + 3 + t)])
+        if deep:
+            for _ in range(2):
+                w = way + dice.normal(0, 0.52, 3)
+                limb(b, w / np.linalg.norm(w), r * 0.62, long * dice.uniform(0.6, 0.95), deep - 1)
+
+    for _ in range(3):
+        w = np.array([dice.normal(0, 0.5), dice.uniform(0.1, 0.8), 1.0])
+        limb(np.zeros(3), w / np.linalg.norm(w), 0.07, 1.0, 4)
+    v, f = np.array(points), np.array(faces)[:, ::-1]
+    nrm = np.zeros_like(v)
+    face = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    for i in range(3):
+        np.add.at(nrm, f[:, i], face)
+    nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
+    print("b10_twigs", len(f), write("b10_twigs", [("part_0", v, nrm, np.ones((len(v), 4)), f), ("solid", v[:3], None, None, np.array([[0, 1, 2]]))]))
+
+
+def foot(place, x, z, low, high):
+    """How high the ground is at each place, seen from below."""
+    x, z = np.asarray(x, float), np.asarray(z, float)
+    found, open_ = np.full(len(x), np.nan), np.zeros(len(x), bool)
+    for y in np.arange(low, high, 0.04):
+        now = place(np.column_stack([x, np.full(len(x), y), z])) > 0
+        first = now & ~open_ & np.isnan(found)
+        found[first] = y - 0.02
+        open_ |= now
+    return found
+
+
+def places():
+    """Where the scripts put what is drawn many times: twigs, people, grass and flowers."""
+    dice = np.random.default_rng(34)
+    ends = []
+    for t in TREES:
+        for s in tree_bars(t):
+            if s[7] < 0.12 and s[5] > 3:
+                way = s[4:7] - s[0:3]
+                ends.append([*s[4:7], *(way / np.linalg.norm(way))])
+    ends = np.array(ends)
+    ends = ends[dice.permutation(len(ends))[:520]]
+
+    def crowd(place, spots, toward, low, high, kinds):
+        """`toward` gives where each of them looks."""
+        x, z = np.array(spots).T
+        y = foot(place, x, z, low, high)
+        ok = ~np.isnan(y)
+        rows = []
+        for a, b, c in zip(x[ok], y[ok], z[ok]):
+            tx, tz = toward(a, c)
+            rows.append([int(dice.integers(kinds)), round(a, 2), round(b - 0.03, 2), round(c, 2), round(float(np.degrees(np.arctan2(tx - a, tz - c)) + dice.normal(0, 22)), 1), round(dice.uniform(0.93, 1.08), 2)])
+        return rows
+
+    def scatter(count, west, east, north, south, apart, keep):
+        made = []
+        for _ in range(count * 60):
+            x, z = dice.uniform(west, east), dice.uniform(north, south)
+            if keep(x, z) and all(np.hypot(x - a, z - b) > apart for a, b in made):
+                made.append((x, z))
+                if len(made) == count:
+                    break
+        return made
+
+    waiting = scatter(95, -19, 19, 53.5, 60.6, 0.72, lambda x, z: abs(x) > 2.3 + max(0, 55 - z) and z > 53.5 + abs(x) * 0.12)
+    train = []
+    for i in range(74): # A long train that winds away along the cliff behind its banner.
+        t = i / 74
+        train.append((-11 - 27 * t + dice.normal(0, 0.55), 53.9 + 3.0 * np.sin(t * 5.2) + dice.normal(0, 0.5) + 1.0))
+    running = crowd(shore, train, lambda x, z: (x + 5, z - 0.2 * np.cos((x + 11) / -27 * 5.2) * 5), -4.5, 1, 2)
+    ghosts = scatter(120, -26, 26, 122, 138, 0.8, lambda x, z: abs(x) > 2.4 + dice.uniform(0, 1.8) and abs(z - STREAM - 1.2 * np.sin(x * 0.16)) > 3.4)
+    house = lambda x, z: HOUSE[0] - 11 < x < HOUSE[0] + 23 and abs(z - HOUSE[1]) < 18
+    grass = [q for q in np.column_stack([dice.uniform(-17, 30, 16000), dice.uniform(178, 240, 16000)]) if abs(q[0]) > 1.3 and not house(*q) and dice.uniform() < 1.1 - 0.02 * abs(q[0])]
+    flowers = [q for q in np.column_stack([dice.normal(0, 9, 2200), dice.uniform(178, 238, 2200)]) if abs(q[0]) > 1.6 and not house(*q) and noise(np.array([[q[0], 0, q[1]]]), 5.0, 70, 2)[0] > 0.05]
+
+    def grow(spots):
+        x, z = np.array(spots).T
+        y = foot(land, x, z, -0.6, 0.8)
+        ok = ~np.isnan(y) & (y < 0.7)
+        return [[round(a, 2), round(b, 2), round(c, 2)] for a, b, c in zip(x[ok], y[ok], z[ok])]
+
+    made = {"way": [[float(a), float(b)] for a, b in WAY], "water": WATER, "gate": GATE, "gate_floor": GATE_FLOOR, "jetty": JETTY, "landing": LANDING, "far_landing": FAR_LANDING, "stream": STREAM, "walls": WALLS, "house": HOUSE, "on": ON,
+            "twigs": ends.round(2).tolist(), "waiting": crowd(shore, waiting, lambda x, z: (x * 0.3 + 1, 75), -4.6, 1, 3), "running": running,
+            "ghosts": crowd(land, ghosts, lambda x, z: (0, z - 6), -4, 1, 3), "grass": grow(grass), "flowers": grow(flowers)}
+    path = ROOT / "data/finale/b10.json"
+    path.write_text("{\n" + ",\n".join(f'"{k}": {json.dumps(v, separators=(",", ":"))}' for k, v in made.items()) + "\n}\n")
+    print("places", {k: len(v) for k, v in made.items() if isinstance(v, list)}, path.stat().st_size // 1024, "KB")
+
+
+def wood_paint(p, n): # Fallen leaves and earth on what is level.
+    off = np.abs(p[:, 0] - way_at(p[:, 2])) + 0.7 * noise(p, 1.5, 2, 2)
+    grown = bars(p, WOOD, 0.22)
+    return 1 - step(n[:, 1], 0.62, 0.88) * step(grown, 0.03, 0.22) * (0.8 + 0.2 * (off > 1.0))
+
+
+def land_paint(p, n): # Grass inside the walls, and thin on the way there.
+    x, _, z = p.T
+    level = step(n[:, 1], 0.7, 0.9)
+    off = np.abs(x) + 0.5 * noise(p, 1.4, 2, 3)
+    grass = step(z, 174, 180) * step(off, 1.3, 2.0) + 0.75 * step(z, 137, 150) * step(off, 2.2, 4)
+    return 1 - level * np.clip(grass, 0, 1) * (z < 245)
+
+
+if __name__ == "__main__":
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("land_gates", Path(__file__).parent / "gates.py")
+    sys.modules["land_gates"] = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sys.modules["land_gates"])
+    ALL = {
+        "wood": lambda: carve("b10_wood", wood, ((-25, -4.5, -13), (25, 21, 50)), cell=0.19, keys=NEAR, faces=210000, solid=42000, chunk=10, paint=wood_paint),
+        "gate": lambda: carve("b10_gate", gate, ((-8.2, -2.4, 41.6), (8.2, 13.6, 52.5)), cell=0.085, keys=NEAR, faces=110000, solid=16000, chunk=40),
+        "shore": lambda: carve("b10_shore", shore, ((-46, -6.5, 47), (46, 25, 92)), cell=0.36, keys=NEAR, faces=70000, solid=22000, chunk=16),
+        "boat": lambda: carve("b10_boat", boat, ((-1.2, -0.4, -4.1), (1.2, 2.3, 4.1)), cell=0.028, faces=16000, solid=300, chunk=1000),
+        "leaf": lambda: carve("b10_leaf", leaf, ((-0.15, -0.15, -0.2), (1.9, 6.4, 0.2)), cell=0.028, faces=9000, solid=300, chunk=1000),
+        "twigs": twigs,
+        "places": places,
+        "land": lambda: carve("b10_land", land, ((-42, -7, 111), (60, 30, 248)), cell=0.42, keys=FAR, faces=130000, solid=50000, chunk=18, paint=land_paint),
+        "walls": lambda: carve("b10_walls", walls, ((-8.4, -4, 137), (8.4, 18, 177)), cell=0.12, keys=FAR, faces=190000, solid=30000, chunk=9),
+        "keep": lambda: carve("b10_keep", keep, ((HOUSE[0] - 12.5, -0.6, HOUSE[1] - 19), (HOUSE[0] + 24.5, 17, HOUSE[1] + 19)), cell=0.14, keys=FAR, faces=130000, solid=26000, chunk=12),
+    }
+    for name in sys.argv[1:] or ALL:
+        ALL[name]()

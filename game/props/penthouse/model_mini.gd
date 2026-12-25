@@ -59,9 +59,20 @@ static func read(sizes: Dictionary, shapes := true) -> Array[Storey]:
 	return result
 
 
+## Where the plan's [0, 0] lies on the floor. In the finale the rooms stand in the castle on B10.
+static func origin() -> Vector2:
+	if not Building.with_finale:
+		return Vector2.ZERO
+	var at: Array = Building.read_json("res://data/finale/b10.json").house
+	return Vector2(at[0], at[1])
+
+
 ## The data of every floor that is part of the penthouse, lowest first.
 static func floors() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
+	if Building.with_finale:
+		result.append(_castle())
+		return result
 	var done: Array[String] = []
 	for stop: Dictionary in Building.stops_above_ground():
 		var id := String(stop.floor)
@@ -69,6 +80,24 @@ static func floors() -> Array[Dictionary]:
 			done.append(id)
 			result.append(Building.read_json("res://data/floors/%s.json" % id))
 	return result
+
+
+## The rooms in the castle, as if they stood round [0, 0].
+static func _castle() -> Dictionary:
+	var data := Building.read_json("res://data/floors/inferno_1.json")
+	var from := origin()
+	var near := func(at: Array) -> bool: return absf(at[0] - from.x) < 22.0 and absf(at[1] - from.y) < 17.0
+	var back := func(at: Array) -> Array: return [at[0] - from.x, at[1] - from.y]
+	for room: Dictionary in data.rooms:
+		room.rect = back.call(room.rect.slice(0, 2)) + back.call(room.rect.slice(2, 4))
+	data.walls = data.walls.filter(func(wall: Dictionary) -> bool: return near.call(wall.from))
+	for wall: Dictionary in data.walls:
+		wall.from = back.call(wall.from)
+		wall.to = back.call(wall.to)
+	data.props = data.props.filter(func(prop: Dictionary) -> bool: return near.call(prop.at))
+	for prop: Dictionary in data.props:
+		prop.at = back.call(prop.at)
+	return data
 
 
 static func _kinds() -> Dictionary:

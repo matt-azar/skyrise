@@ -5853,3 +5853,20 @@ art/grand_library/plates/micrographia/,38 pictures from Micrographia (tools/libr
 art/grand_library/plates/grammar_of_ornament/,39 pictures from The Grammar of Ornament (tools/library/plates.py),https://archive.org/details/gri_33125008700086,Owen Jones,Public domain in the US
 art/grand_library/plates/insects_of_surinam/,34 pictures from The Insects of Surinam (tools/library/plates.py),https://archive.org/details/Metamorphosisin00Meri,Maria Sibylla Merian,Public domain in the US
 art/grand_library/plates/historical_atlas/,37 pictures from Historical Atlas (tools/library/plates.py),https://archive.org/details/historicalatlas00shep_0,William R. Shepherd,Public domain in the US
+art/pictures/finale/b10_words.png,"The words over the gate of B10 as depth, drawn by tools/finale/b10_words.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_take.ogg,"A pole taken from a hand, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_board.ogg,"A step into a boat, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_stroke.ogg,"A pole pushed against the bottom of a river, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_door.ogg,"The great gate pushed, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_lamp.ogg,"A hand lamp lifted, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_quake.ogg,"The ground shaking over a river, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_creak_0.ogg,"Old oak under a load, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_creak_1.ogg,"Old oak under a load, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_creak_2.ogg,"Old oak under a load, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_step_0.ogg,"A step on still water, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_step_1.ogg,"A step on still water, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b10_step_2.ogg,"A step on still water, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b10_river.ogg,"Water along a dark shore, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b10_wind.ogg,"Wind in stone trees, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b10_sighs.ogg,"Sighs of a crowd, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work

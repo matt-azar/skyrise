@@ -1,0 +1,31 @@
+shader_type spatial;
+// A bank of fog that drifts. It thins toward its edges, near the camera, and where it meets something.
+render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+
+uniform vec3 color : source_color = vec3(0.4);
+uniform float bright = 1.0;
+uniform float thick = 0.5;
+uniform float seed = 0.0;
+uniform sampler2D depths : hint_depth_texture, filter_linear;
+
+float grain(vec2 p) {
+	return fract(sin(dot(floor(p), vec2(127.1, 311.7))) * 43758.55);
+}
+
+float cloud(vec2 p) {
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);
+}
+
+void fragment() {
+	vec2 p = UV * vec2(9.0, 1.6) + seed;
+	float drift = TIME * 0.035;
+	float body = cloud(p + vec2(drift, 0.0) + cloud(p * 1.7 - drift) * 0.8) * 0.6 + cloud(p * 2.6 + vec2(-drift * 1.6, drift)) * 0.28 + cloud(p * 6.0 + drift * 2.0) * 0.12;
+	float side = smoothstep(0.0, 0.18, UV.x) * smoothstep(1.0, 0.82, UV.x);
+	float high = smoothstep(0.0, 0.75, UV.y); // Thickest over the water.
+	vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depths, SCREEN_UV).r, 1.0);
+	float room = -behind.z / behind.w + VERTEX.z;
+	ALBEDO = color * bright * (0.7 + 0.6 * body);
+	ALPHA = thick * smoothstep(0.25, 0.8, body * high + high * 0.25) * side * smoothstep(1.0, 8.0, -VERTEX.z) * smoothstep(0.0, 2.0, room);
+}
