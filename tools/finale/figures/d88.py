@@ -179,7 +179,7 @@ FIGURES = {
                     "cloth": {"kind": "cloak", "length": 0.98, "fine": 170}, "add": [helmet, staff("R", 0.0, 2.05, (0, 0), 0.016, "point"), shield("L", 0.34)], "faces": 7000},
     "d88_lawgiver": {"body": {"old": 0.8, "height": 1.78}, "hair": True, "pose": {**STAND, "arm_r": ((-0.25, -0.85, 0.45), (0.25, 0.75, 0.65)), "hand_r": (0.15, 0.9, 0.4), "curl_r": 0.35, "arm_l": ((0.25, -0.95, 0.3), (-0.45, 0.05, 0.9)), "curl_l": 0.7, "head": (14, 8, 0), "bend": (5, 0, 0)},
                      "cloth": {"kind": "cloak", "length": 1.45, "fine": 180}, "add": [lambda b: _bar(_hand(b, "L") + [-0.02, -0.16, 0.02], _hand(b, "L") + [0.03, 0.2, 0.05], 0.034)], "faces": 6500},
-    "d88_lady": {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {**STAND, "arm_r": ((-0.2, -0.85, 0.5), (0.3, 0.12, 1)), "arm_l": ((0.2, -0.85, 0.5), (-0.3, 0.12, 1)), "hand_l": (-0.4, 0.3, 0.8), "hand_r": (0.4, 0.3, 0.8), "head": (16, 0, 6)},
+    "d88_lady": {"seed": 17, "face": "calm", "body": {"sex": "female", "old": 0.0, "height": 1.7}, "hair": True, "pose": {**STAND, "arm_r": ((-0.2, -0.85, 0.5), (0.3, 0.12, 1)), "arm_l": ((0.2, -0.85, 0.5), (-0.3, 0.12, 1)), "hand_l": (-0.4, 0.3, 0.8), "hand_r": (0.4, 0.3, 0.8), "head": (16, 0, 6)},
                  "cloth": {"kind": "shroud", "length": 1.66, "face": True, "fine": 180}, "add": [bowl], "faces": 6500},
     # The people of the frieze.
     "d88_bearer": {"body": {"muscle": 0.5}, "hair": True, "pose": {"leg_l": ((0.08, -0.9, 0.5), (0.0, -1, -0.12)), "leg_r": ((-0.08, -1, -0.35), (0, -0.8, -0.6)), "foot_r": (0, -0.7, 0.8), "bend": (12, 0, 0), "arm_r": ((-0.5, 0.35, 0.5), (0.05, 1, 0.1)), "arm_l": ((0.5, 0.35, 0.5), (-0.05, 1, 0.1)), "curl_l": 0.8, "curl_r": 0.8},
@@ -190,6 +190,6 @@ FIGURES = {
                    "cloth": {"kind": "cloak", "length": 0.8, "fine": 110}, "faces": 2200},
     "d88_captain": {"body": {"muscle": 0.4, "height": 1.82}, "hair": True, "pose": {**STAND, "arm_r": ((-0.95, 0.12, 0.35), (-1, 0.2, 0.2)), "hand_r": (-1, 0.15, 0.1), "curl_r": 0.15, "arm_l": ((0.4, -0.9, 0.1), (-0.3, -0.7, 0.6)), "head": (-4, -45, 0), "bend": (0, -14, 0)},
                     "cloth": {"kind": "cloak", "length": 1.15, "wind": (2.5, 0, -1), "fine": 130}, "add": [helmet], "faces": 2600},
-    "d88_queen": {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {**LAP, "bend": (-14, 0, 8), "head": (-22, 24, 0), "arm_r": ((-0.5, -0.5, 0.6), (0.55, 0.4, 0.5)), "arm_l": ((0.8, -0.5, 0.0), (0.7, -0.5, 0.5))},
+    "d88_queen": {"seed": 16, "face": "calm", "body": {"sex": "female", "old": 0.0, "height": 1.7}, "hair": "loose", "pose": {**LAP, "bend": (-14, 0, 8), "head": (-22, 24, 0), "arm_r": ((-0.5, -0.5, 0.6), (0.55, 0.4, 0.5)), "arm_l": ((0.8, -0.5, 0.0), (0.7, -0.5, 0.5))},
                   "cloth": {"kind": "cloak", "length": 1.2, "fine": 120}, "add": [crown], "faces": 2600},
 }

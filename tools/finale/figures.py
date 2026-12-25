@@ -167,7 +167,7 @@ def hang(cloth, body, skin, across, steps, rounds, before=None):
         links.append((ids[i, j], ids[i + dx, j + dz], np.full(len(i), step * np.hypot(dx, dz)), np.full(len(i), float(stiff))))
     links = [np.concatenate(column) for column in zip(*links)]
     # The collar, or the crown of the head, holds the cloth.
-    held = from_middle < (0.06 if shroud else hole + step * 1.01)
+    held = from_middle < (max(0.06, step * 1.1) if shroud else hole + step * 1.01) # Held at one point alone, a hood slips off.
     anchor = p[held].copy()
     if not shroud:
         ring = flat[held] / np.maximum(from_middle[held], 1e-6)[:, None]
@@ -281,7 +281,7 @@ def carve(name, how):
     if how.get("hair") in (None, True) and any((np.linalg.norm(m.vertices - crown, axis=1) < 0.07).any() for m in adds):
         style = False # Under a hat or a helmet.
     if any(c["kind"] == "shroud" for c in cloths):
-        style = "cropped" if style and any(c.get("face") for c in cloths) else False
+        style = False # It would come through the hood.
         beard = beard if any(c.get("face") for c in cloths) else None
     if style or beard:
         hair = sculpt.locks(body, skin, style, beard, seed, trimesh.util.concatenate(drapes) if drapes else None, next((c["wind"] for c in cloths if "wind" in c), None))
@@ -385,6 +385,8 @@ def thinned(whole, tone, lens, want):
         thin = trimesh.Trimesh(near.shrink(rest.vertices), rest.faces, process=False)
         if hair is not None:
             thin = trimesh.util.concatenate([thin, hair.simplify_quadric_decimation(face_count=for_hair)])
+    thin = thin.copy()
+    thin.remove_unreferenced_vertices()
     # The nearest few points that face the same way say what light it gets.
     near = cKDTree(whole.vertices).query(thin.vertices, k=4)[1]
     alike = np.clip((whole.vertex_normals[near] * thin.vertex_normals[:, None]).sum(2), 0.02, 1)
