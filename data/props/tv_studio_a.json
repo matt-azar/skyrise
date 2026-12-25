@@ -158,7 +158,7 @@
     "tv_a_weather_wall": {"merge": true, "script": "res://game/props/tv_studio/studio_a/weather_wall.gd", "boxes": [
       {"size": [4.62, 3.2, 0.06], "at": [0, 0, -0.05], "material": "#6e5a42 r0.9"},
       {"size": [0.06, 3.2, 2.4], "at": [2.3, 0, 1.18], "material": "#6e5a42 r0.9"},
-      {"size": [4.62, 0.018, 2.4], "at": [0, 0, 1.18], "material": "#121316 r0.8", "solid": false},
+      {"size": [4.62, 0.018, 2.4], "at": [0, 0, 1.1815], "material": "#121316 r0.8", "solid": false},
       {"size": [0.05, 3.2, 0.05], "at": [2.355, 0, 0.1], "material": "#8a6a48 r0.8", "solid": false},
       {"size": [0.05, 3.2, 0.05], "at": [2.355, 0, 1.18], "material": "#8a6a48 r0.8", "solid": false},
       {"size": [0.05, 3.2, 0.05], "at": [2.355, 0, 2.28], "material": "#8a6a48 r0.8", "solid": false},
@@ -261,9 +261,9 @@
       {"size": [0.3, 1.9, 0.3], "at": [0, 0, 0], "material": "none"}
     ]},
     "tv_a_panel_navy": {"merge": true, "boxes": [
-      {"size": [1.5, 2.4, 0.04], "at": [0, 0, 0], "material": "#121316 r0.8", "solid": false},
+      {"size": [1.5, 2.4, 0.04], "at": [0.0015, 0, 0], "material": "#121316 r0.8", "solid": false},
       {"size": [1.5, 0.04, 0.075], "at": [0, 0, 0.02], "material": "wood", "solid": false},
-      {"size": [1.5, 0.04, 0.075], "at": [0, 2.36, 0.02], "material": "wood", "solid": false},
+      {"size": [1.5, 0.04, 0.075], "at": [0, 2.3645, 0.02], "material": "wood", "solid": false},
       {"size": [0.0688, 2.32, 0.05], "at": [-0.6875, 0.04, 0.035], "material": "#1b2a4c r0.95", "radius": 0.012, "solid": false},
       {"size": [0.0688, 2.32, 0.05], "at": [-0.5625, 0.04, 0.035], "material": "#1b2a4c r0.95", "radius": 0.012, "solid": false},
       {"size": [0.0688, 2.32, 0.05], "at": [-0.4375, 0.04, 0.035], "material": "#1b2a4c r0.95", "radius": 0.012, "solid": false},
@@ -278,9 +278,9 @@
       {"size": [0.0688, 2.32, 0.05], "at": [0.6875, 0.04, 0.035], "material": "#1b2a4c r0.95", "radius": 0.012, "solid": false}
     ]},
     "tv_a_panel_black": {"merge": true, "boxes": [
-      {"size": [1.5, 2.4, 0.04], "at": [0, 0, 0], "material": "#121316 r0.8", "solid": false},
+      {"size": [1.5, 2.4, 0.04], "at": [0.0015, 0, 0], "material": "#121316 r0.8", "solid": false},
       {"size": [1.5, 0.04, 0.075], "at": [0, 0, 0.02], "material": "wood", "solid": false},
-      {"size": [1.5, 0.04, 0.075], "at": [0, 2.36, 0.02], "material": "wood", "solid": false},
+      {"size": [1.5, 0.04, 0.075], "at": [0, 2.3645, 0.02], "material": "wood", "solid": false},
       {"size": [0.0688, 2.32, 0.05], "at": [-0.6875, 0.04, 0.035], "material": "#2c2f35 r0.95", "radius": 0.012, "solid": false},
       {"size": [0.0688, 2.32, 0.05], "at": [-0.5625, 0.04, 0.035], "material": "#2c2f35 r0.95", "radius": 0.012, "solid": false},
       {"size": [0.0688, 2.32, 0.05], "at": [-0.4375, 0.04, 0.035], "material": "#2c2f35 r0.95", "radius": 0.012, "solid": false},

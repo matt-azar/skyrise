@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 6150a9b2cb1d9836498a2b32c0808c47 as c9b92c81ee07883926b1f4a99d56d8d9
+; built from a3d34316cb9c2c67d4f137f5374d0b3d as 9b9ea4f0b1777e5f5b8b3e4be7d52dd2
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_walnut.tres" id="ext_2"]
@@ -30,5 +30,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 shape = SubResource("box_3")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.085, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0865002, 0)
 mesh = SubResource("box_2")

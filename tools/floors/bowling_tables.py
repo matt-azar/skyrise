@@ -377,4 +377,4 @@ if __name__ == "__main__":
         "bowling_spectator_chairs": spectator_chairs(),
         "bowling_score_beads": prop(script="bowling/table_score_beads"),
         "bowling_house_rules": house_rules(),
-    })
+    }, apart=True)

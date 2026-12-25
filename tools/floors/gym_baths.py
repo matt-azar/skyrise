@@ -367,7 +367,7 @@ def graphics():
 
 for make in (lockers, benches, wash, towels, cart, stalls, showers, plunges, sauna, steam_room, rest, graphics):
     make()
-wprops("gym_baths", kinds)
+wprops("gym_baths", kinds, apart=True)
 
 WALLS = [
     wall("baths_wash_east", [-15.7, 7.6], [-15.7, 15], "gym_wall"),

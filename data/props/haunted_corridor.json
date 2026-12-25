@@ -5,7 +5,7 @@
       {"size": [38.6, 0.008, 1.25], "at": [0, 0, 0], "material": "haunted_corridor_runner", "solid": false}
     ]},
     "haunted_corridor_breast": {"merge": true, "script": "res://game/props/haunted/corridor/crepe_mirror.gd", "boxes": [
-      {"size": [3.4, 2.8, 0.13], "at": [0, 0, 0.065], "material": "haunted_paper_green"},
+      {"size": [3.4, 2.8, 0.13], "at": [0, 0.0015, 0.065], "material": "haunted_paper_green"},
       {"size": [3.42, 0.18, 0.03], "at": [0, 0, 0.145], "material": "haunted_wood", "solid": false},
       {"size": [3.4, 0.82, 0.012], "at": [0, 0.18, 0.136], "material": "haunted_wood", "solid": false},
       {"size": [3.46, 0.05, 0.05], "at": [0, 1, 0.15], "material": "haunted_wood", "solid": false},

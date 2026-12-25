@@ -333,7 +333,7 @@ wprops("gym_ring", {
     "gym_ring_lights": prop([], script=S + "lights"),
     "gym_ring_corner_trim": prop([b(0.12, 3.75, 0.12, 0, 0, 0, "gym_wall")]),
     "gym_ring_dimmer": prop([b(0.13, 0.22, 0.012, 0, -0.1, 0.006, WHITE, r=0.005), b(0.136, 0.226, 0.006, 0, -0.103, 0.003, CHROME, r=0.003)], script=S + "dimmer", merge=True),
-})
+}, apart=True)
 
 rx, rz = RING
 UP = 0.518 # The canvas.

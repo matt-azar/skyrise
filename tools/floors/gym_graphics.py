@@ -359,7 +359,7 @@ look(1, "falling", "falling", -7.9, -13.3, 90, 1.65)
 photo(1, "falling_class", "falling_class", -10.25, -14.85, 0, 1.65)
 look(1, "rings", "rings", 7.9, -12.4, 270, 1.75)
 
-wprops("gym_graphics", KINDS)
+wprops("gym_graphics", KINDS, apart=True)
 
 
 def seen(name, level, x, z, yaw, pitch=0, y=1.67):

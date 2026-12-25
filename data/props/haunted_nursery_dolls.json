@@ -3,7 +3,7 @@
   "props": {
     "haunted_nursery_dolls_wide": {"merge": true, "script": "res://game/props/haunted/nursery/doll_shelf.gd", "boxes": [
       {"size": [2.5, 2.42, 0.36], "at": [0, 0, 0], "material": "none"},
-      {"size": [2.5, 2.38, 0.02], "at": [0, 0, -0.165], "material": "#2c2a30 r0.95", "solid": false},
+      {"size": [2.5, 2.38, 0.02], "at": [0.0015, 0, -0.165], "material": "#2c2a30 r0.95", "solid": false},
       {"size": [2.5, 0.4, 0.34], "at": [0, 0.07, 0], "material": "haunted_wood", "radius": 0.006, "solid": false},
       {"size": [2.54, 0.07, 0.38], "at": [0, 0, 0], "material": "haunted_wood", "radius": 0.008, "solid": false},
       {"size": [2.6, 0.04, 0.44], "at": [0, 2.37, 0.01], "material": "haunted_wood", "radius": 0.014, "solid": false},
@@ -129,7 +129,7 @@
     ]},
     "haunted_nursery_dolls_low": {"merge": true, "script": "res://game/props/haunted/nursery/doll_shelf.gd", "boxes": [
       {"size": [2.2, 1.8, 0.36], "at": [0, 0, 0], "material": "none"},
-      {"size": [2.2, 1.76, 0.02], "at": [0, 0, -0.165], "material": "#2c2a30 r0.95", "solid": false},
+      {"size": [2.2, 1.76, 0.02], "at": [0.0015, 0, -0.165], "material": "#2c2a30 r0.95", "solid": false},
       {"size": [2.2, 0.4, 0.34], "at": [0, 0.07, 0], "material": "haunted_wood", "radius": 0.006, "solid": false},
       {"size": [2.24, 0.07, 0.38], "at": [0, 0, 0], "material": "haunted_wood", "radius": 0.008, "solid": false},
       {"size": [2.3, 0.04, 0.44], "at": [0, 1.75, 0.01], "material": "haunted_wood", "radius": 0.014, "solid": false},
