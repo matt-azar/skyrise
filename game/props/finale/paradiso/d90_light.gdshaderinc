@@ -91,6 +91,7 @@ vec3 d90_shade(vec3 at, vec3 n, vec3 view, vec3 color, float metal, float rough,
 	vec3 dim = mix(vec3(0.03, 0.03, 0.05), vec3(0.10, 0.13, 0.30), smoothstep(-0.3, 0.9, mirrored.y)) * 0.6 + around * vec3(0.50, 0.36, 0.33);
 	vec3 bright = around * 1.55 + vec3(0.07, 0.04, 0.02);
 	vec3 seen = mix(dim, bright, day) * mix(0.10, 1.0, open) + shine * open;
+	seen /= 1.0 + max(seen.r - 1.2, 0.0) * 0.45; // So does a flat one that mirrors a lamp.
 	vec3 gold = color * (seen * 1.05 + light * 0.36);
 	vec3 plain = color * light + seen * (0.03 + edge * 0.22) * (1.0 - rough);
 	return mix(plain, gold, metal);
