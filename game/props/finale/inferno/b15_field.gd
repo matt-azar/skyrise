@@ -34,6 +34,7 @@ var places: Dictionary = {}
 var _lit: Array[ShaderMaterial] = []
 var _lumps: ImageTexture3D
 var _furies: Array[Node3D] = []
+var _fine: Array[GeometryInstance3D] = []
 var _time := 0.0
 
 
@@ -66,6 +67,20 @@ func _ready() -> void:
 	_add_furies()
 	_add_air()
 	_add_pieces()
+	Settings.graphics_changed.connect(_set_detail)
+	_set_detail()
+
+
+## Low draws half as many triangles of what takes most of them.
+func _set_detail() -> void:
+	var low := float(Settings.in_use().finale_detail) == 0.0
+	for shape: GeometryInstance3D in _fine:
+		shape.lod_bias = 1.0 if low else 2.0
+	var ground := FinaleGround.of(self)
+	var far: Array[Material] = [ground.material_of("b15_walls"), ground.material_of("b15_vault")]
+	for shape: MeshInstance3D in ground.find_children("*", "MeshInstance3D", true, false):
+		if shape.material_override in far:
+			shape.lod_bias = 0.5 if low else 1.0
 
 
 func _process(delta: float) -> void:
@@ -190,7 +205,7 @@ func _add_tombs() -> void:
 		var many := _many(FinaleFigures.mesh(name) if person else thing(name), kinds[key])
 		many.material_override = people if person or name == "effigy" else lids if name.begins_with("lid") else tombs
 		if name == "effigy": # It has fine parts that a plainer version tears.
-			many.lod_bias = 2.0
+			_fine.append(many)
 		add_child(many)
 
 

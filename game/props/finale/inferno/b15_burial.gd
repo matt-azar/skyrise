@@ -37,6 +37,7 @@ var _lid: Node3D
 var _lid_solid: CollisionShape3D
 var _bed_solid: CollisionShape3D
 var _ramp: CollisionShape3D
+var _down: Node3D # What lies under the beams, which nobody sees before they sink, nor from far off.
 var _beams: Array[Node3D] = []
 var _stones: Array[ShaderMaterial] = []
 var _beam_stone: ShaderMaterial
@@ -82,18 +83,19 @@ func _build() -> void:
 		beam.material_override = _beam_stone
 		beam.rotation.y = PI if i % 2 else 0.0
 		_beams.append(beam)
+	_down = pivot(Vector3.ZERO)
 	var stair := field.stone(Color("#8f959a"), 0.8, Vector2(0.0, 1.0))
 	var tread := 2.0 * HEAD / BEAMS
 	for i: int in int(RUN / tread) - BEAMS + 1:
 		var s := (BEAMS + i + 0.5) * tread
-		var step := part(B15Field.thing("step_%d" % ((i * 2 + i / 3) % 3)), Vector3(TOMB.x, BED - DEEP / RUN * (BEAMS + i + 1.0) * tread, TOMB.z + HEAD - s))
+		var step := part(B15Field.thing("step_%d" % ((i * 2 + i / 3) % 3)), Vector3(TOMB.x, BED - DEEP / RUN * (BEAMS + i + 1.0) * tread, TOMB.z + HEAD - s), _down)
 		step.material_override = stair
 		step.scale.x = 0.82 if s < RUN - 3.2 else 1.7
 	var sheet := field.stone(Color("#a9aeb0"), 0.5, Vector2(0.0, 0.75))
 	sheet.set_shader_parameter(&"depth", 0.12)
 	for i: int in (field.places.shelves as Array).size():
 		var shelf: Array = field.places.shelves[i]
-		var sleeper := part(B15Field.thing("asleep"), Vector3(TOMB.x + float(shelf[0]) * 2.08, float(shelf[2]) + 0.01, shelf[1]))
+		var sleeper := part(B15Field.thing("asleep"), Vector3(TOMB.x + float(shelf[0]) * 2.08, float(shelf[2]) + 0.01, shelf[1]), _down)
 		sleeper.material_override = sheet
 		sleeper.rotation.y = PI / 2.0 * (1.0 if i % 3 else -1.0)
 		sleeper.scale = Vector3(0.98, 1.0, 0.9)
@@ -359,6 +361,7 @@ func _process(_delta: float) -> void:
 		_fires[i].volume_db = linear_to_db(maxf(0.0005, (_heard if state != BELOW else 1.0) * (1.0 - 0.94 * deep))) + (-5.0 if i < 5 else -16.0)
 	_below.volume_db = lerpf(-60.0, -10.0, sqrt(deep)) if state != DARK else -60.0
 	B15Field.of(self).visible = state != BELOW or eye.y > -3.2 # Out of sight down there.
+	_down.visible = eye.y < -0.5 or state >= SINKING and eye.distance_to(TOMB) < 14.0
 	if absf(deep - _deep) < 0.002:
 		return
 	_deep = deep
