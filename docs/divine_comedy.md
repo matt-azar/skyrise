@@ -102,13 +102,13 @@ The lamp weakens with each circle. By B18 it lights little more than the hand.
 
 ## Purgatorio
 
-`tools/floors/purgatorio.py`, `game/props/finale/purgatorio/` (`p80_stone.gd`), `tests/test_purgatorio_80.gd`.
+`tools/floors/purgatorio.py`, `game/props/finale/purgatorio/` (`p80_pride.gd`), `tests/test_purgatorio_80.gd`.
 
 An angel's sword has cut seven marks in the player's hand, seen as seven lines of light on it. The first steps are heavy (`Player.pace`), and each act takes one mark away, so walking gets quicker and Space jumps higher. `Finale` does that. Show the marks and how each goes.
 
 | Level | Terrace | The place | The act |
 |---|---|---|---|
-| 80 | Pride. Cantos 1 to 12 | The elevator opens on a beach before dawn: reeds, a still sea, four stars, the mountain. Three steps of white, black and red stone and a gate. Then the terrace, with a wall of white marble reliefs so good that they seem to move, and more under foot | **Humility.** Take a stone on the back. The view is bent down to the floor, where the carvings of the proud lead the way. At the end it is set down, and the wall can be seen |
+| 80 | Pride. Cantos 1 to 12 | The elevator opens on a beach before dawn: reeds, a still sea, four stars, the mountain. A path doubles back up to three steps of white, black and red stone and Peter's gate, where a stone angel cuts the marks and two keys turn. Then the terrace, with a wall of white marble reliefs so good that they seem to move, and more under foot | **Humility.** Take a stone on the back. The view is bent down to the floor, where the carvings of the proud lead the way. At the end it fits an empty place in the wall, the back straightens, the sun comes up out of the sea and gold runs along the reliefs |
 | 81 | Envy. 13 to 15 | A bare terrace of livid stone. Figures in cloaks of the same color lean on one another, eyes sewn shut with wire. Beyond the edge, a drop | **Trust.** Hold a key to shut your eyes. Only then a line of light shows the safe way through a maze of ledges, and it can be seen, not only heard. With the eyes open there is only stone |
 | 82 | Wrath. 16 to 18 | Smoke so thick that a hand can't be seen | **Release.** A great knot of rope hangs at the heart of it. Pull each loop free. Each clears a part of the smoke, and with the last there is a view over the whole sea |
 | 83 | Sloth. 18, 19 | A broad open track round the mountain. Figures carved in the wall run too, and are seen moving as the player runs past them | **Effort.** Run one lap. The moon moves with the runner, rises, and at the end is full. Stopping stops it, and nothing is lost |
