@@ -79,9 +79,9 @@ void fragment() {
 	float clear = mix(0.50, 0.93, pow(abs(1.0 - look), 1.8));
 	// The dark under it is stone: clouds of blue, and specks of gold that lie at different depths.
 	vec2 low = at.xz + view.xz / max(look, 0.12) * 0.35;
-	float soft = cloud(low * 0.55) * 0.5 + cloud(low * 1.7 + 9.0) * 0.3 + cloud(low * 6.0) * 0.2;
+	float soft = cloud(low * 0.55) * 0.5 + cloud(low * 1.7 + 9.0) * 0.3 + (finale_detail > 0.25 ? cloud(low * 6.0) * 0.2 : 0.1);
 	vec3 body = deep * mix(0.12, 0.62, smoothstep(0.3, 0.75, soft));
-	for (int i = 0; i < 2; i++) {
+	for (int i = 0; i < (finale_detail > 0.75 ? 2 : 1); i++) {
 		vec2 q = (at.xz + view.xz / max(look, 0.12) * (0.2 + 0.7 * float(i))) * (7.0 - 2.5 * float(i));
 		vec2 c = floor(q);
 		float chance = hash(c + 3.0 + float(i) * 50.0);
