@@ -13,7 +13,6 @@ from pathlib import Path
 
 import numpy as np
 from numba import njit, prange
-from PIL import Image
 from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -238,7 +237,9 @@ def make_page(grid):
     open_, sun = shade(whole)
     rgba = np.stack([drawn["ink"], drawn["lapis"], open_, sun], -1)
     MAPS.mkdir(parents=True, exist_ok=True)
-    Image.fromarray((np.clip(rgba, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA").resize((2048, 2048), Image.LANCZOS).save(MAPS / "page.png", optimize=True)
+    D.save(rgba, (2048, 2048), MAPS / "page.png")
+    if "map" in sys.argv:
+        return
     s, t = np.arange(A.S[0], A.S[1] + 0.3, 0.6), np.arange(A.T[0], A.T[1] + 0.3, 0.6)
     p, n, c, uv, f = sheet(A.page, s, t, grid, on_map, False)
     parts = split("page", p, n, c, uv, f, 26.0)
@@ -279,7 +280,7 @@ if __name__ == "__main__":
     asked = sys.argv[1:] or ["page", "leaves"]
     grid = grid_of(everything())
     print("grid", grid.shape)
-    if "page" in asked:
+    if "page" in asked or "map" in asked:
         make_page(grid)
     if "leaves" in asked:
         make_leaves(grid)

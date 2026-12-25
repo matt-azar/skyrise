@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6f3ea8365205b1f064460f059f1c09b7 as e38218bac92d7c1a9159442876d0a3c9
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/p92_margins.gd" id="ext_1"]
+
+[node name="P92Margins" type="StaticBody3D" unique_id=1360986912]
+script = ExtResource("ext_1")

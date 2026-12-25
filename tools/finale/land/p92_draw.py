@@ -82,6 +82,12 @@ def _leaf(field, cx, cy, angle, size, slim, kind):
                 field[y, x] = best
 
 
+def save(rgba, size, path):
+    """Writes four maps as one picture. Each is made smaller by itself, as alpha here has nothing to do with seeing through."""
+    maps = [Image.fromarray((np.clip(rgba[..., i], 0, 1) * 255 + 0.5).astype(np.uint8)).resize(size, Image.LANCZOS) for i in range(4)]
+    Image.merge("RGBA", maps).save(path, optimize=True)
+
+
 class Sheet:
     def __init__(self):
         self.gold, self.silver, self.ink, self.lapis = (np.zeros((TALL, WIDE), np.float32) for _ in range(4))

@@ -1,26 +1,23 @@
 {
   "$schema": "../schema/floor.schema.json",
   "id": "paradiso_6",
-  "height": 7.0,
+  "height": 60,
   "rooms": [
-    {"id": "hall", "rect": [-18, -12, 18, 12], "floor": "#c9d0e0 r0.5", "ceiling": "#16244d r1.0"}
   ],
   "walls": [
-    {"id": "north", "from": [-18, -12], "to": [18, -12], "material": "#24386e r0.9"},
-    {"id": "south", "from": [-18, 12], "to": [18, 12], "material": "#24386e r0.9"},
-    {"id": "west", "from": [-18, -12], "to": [-18, 12], "material": "#24386e r0.9"},
-    {"id": "east", "from": [18, -12], "to": [18, 12], "material": "#24386e r0.9"}
   ],
   "props": [
-    {"id": "act", "kind": "finale_stand_in", "at": [0, 7], "yaw": 180},
-    {"id": "back", "kind": "finale_gate", "at": [-16.4, 0], "yaw": 90, "set": {"leads_to": 91}},
-    {"id": "on", "kind": "finale_gate", "at": [16.4, 0], "yaw": -90, "set": {"leads_to": 93}}
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 47.6], "y": 9, "yaw": 180, "set": {"leads_to": 91}},
+    {"id": "on", "kind": "finale_gate", "at": [0, -45.6], "y": 16.35, "set": {"leads_to": 93}},
+    {"id": "book", "kind": "p92_book", "at": [0, 0]},
+    {"id": "act", "kind": "p92_speech", "at": [0, 0]},
+    {"id": "margins", "kind": "p92_margins", "at": [0, 0]},
+    {"id": "snail", "kind": "p92_snail", "at": [17, 24.6], "y": 0.1},
+    {"id": "canto_18", "kind": "finale_canto", "at": [3.7, 44.9], "y": 8.92, "yaw": 300, "set": {"part": "paradiso", "canto": 18}},
+    {"id": "canto_19", "kind": "finale_canto", "at": [-9.5, 20.5], "yaw": 62, "set": {"part": "paradiso", "canto": 19}},
+    {"id": "canto_20", "kind": "finale_canto", "at": [-30.2, 20.6], "y": -0.1, "yaw": 60, "set": {"part": "paradiso", "canto": 20}}
   ],
   "lights": [
-    {"id": "light_0", "at": [-10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false},
-    {"id": "light_1", "at": [10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false},
-    {"id": "light_2", "at": [-10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false},
-    {"id": "light_3", "at": [10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false},
-    {"id": "light_4", "at": [0, 8], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false}
   ]
 }

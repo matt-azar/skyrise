@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9a559cb7e6d6f34e994596f5789157ab as 0fb7cfc52bb69062687f1a497db02287
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/p92_book.gd" id="ext_1"]
+
+[node name="P92Book" type="StaticBody3D" unique_id=1923172506]
+script = ExtResource("ext_1")

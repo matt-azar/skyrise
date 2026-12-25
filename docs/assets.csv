@@ -5906,3 +5906,8 @@ art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audi
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+"art/models/finale_rock/p92_*.glb","The page of Jupiter, its gold, its leaves, the wing, the well, the quill and the snail. Made by tools/finale/land/p92.py, p92_eagle.py and p92_things.py",Made for Skyrise,Skyrise,Own work
+"art/models/finale_p92/*.res","The poses of the eagle, made by tools/finale/land/p92_eagle.py and tools/finale/p92_pack.gd",Made for Skyrise,Skyrise,Own work
+"art/textures/finale_p92/*.png","The paintings on the page of Jupiter, made by tools/finale/land/p92.py and p92_leaves.py",Made for Skyrise,Skyrise,Own work
+"art/sounds/finale_p92_*.ogg",Made by tools/audio/finale_p92.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p92_wings.ogg,Made by tools/audio/finale_p92.py,Made for Skyrise,Skyrise,Own work
