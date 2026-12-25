@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from eeb3c98df514ceb9e4ad45b4d1e491fe as 3671806915f37089823fb9dc211fd304
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d91_thing.gd" id="ext_1"]
+
+[node name="D91Thing" type="StaticBody3D" unique_id=849412700]
+script = ExtResource("ext_1")

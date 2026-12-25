@@ -1,0 +1,63 @@
+shader_type spatial;
+// Those who kneel round the bowl: red stone, a white edge from the beams, and lapis in the shadow.
+render_mode cull_disabled;
+#include "d91_cross.gdshaderinc"
+
+uniform vec3 color : source_color = vec3(0.42, 0.06, 0.07);
+uniform vec3 deep : source_color = vec3(0.13, 0.015, 0.05);
+uniform vec3 shadow : source_color = vec3(0.05, 0.1, 0.38);
+uniform float edge_light = 1.0;
+uniform float named = 0.0; // Lit from within for a moment, when his name is touched.
+
+varying vec3 place;
+varying vec3 at;
+varying vec3 facing;
+
+float grain(vec3 p) {
+	return fract(sin(dot(floor(p), vec3(12.99, 78.23, 37.72))) * 43758.55);
+}
+
+float cloud(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float low = mix(mix(grain(i), grain(i + vec3(1, 0, 0)), f.x), mix(grain(i + vec3(0, 1, 0)), grain(i + vec3(1, 1, 0)), f.x), f.y);
+	float high = mix(mix(grain(i + vec3(0, 0, 1)), grain(i + vec3(1, 0, 1)), f.x), mix(grain(i + vec3(0, 1, 1)), grain(i + vec3(1, 1, 1)), f.x), f.y);
+	return mix(low, high, f.z);
+}
+
+void vertex() {
+	place = VERTEX;
+	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
+}
+
+void fragment() {
+	float openness = COLOR.r;
+	vec3 normal = normalize(FRONT_FACING ? facing : -facing);
+	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
+	vec3 way = normalize(cross_at.xyz - at);
+	float soft = cloud(place * 6.0) * 0.5 + cloud(place * 21.0) * 0.3 + cloud(place * 83.0) * 0.2;
+	float vein = smoothstep(0.05, 0.0, abs(cloud(place * 3.6 + soft * 0.8) - 0.5)) * 0.35;
+	float far = distance(CAMERA_POSITION_WORLD, at);
+	// The mason's claw chisel, seen only from near.
+	float tooth = sin((place.y + place.x * 0.35 + cloud(place * 14.0) * 0.05) * 420.0) * clamp(1.0 - far * 0.045, 0.0, 1.0);
+	vec3 stone = mix(deep, color, smoothstep(0.28, 0.7, soft)) * (1.0 + tooth * 0.1) + vec3(0.35, 0.12, 0.12) * vein * 0.35;
+	stone *= mix(0.3, 1.0, openness);
+	float toward = dot(normal, way);
+	float side = 1.0 - clamp(dot(normal, view), 0.0, 1.0);
+	float rim = pow(side, 2.6) * smoothstep(-0.35, 0.45, toward);
+	float full = smoothstep(0.15, 1.0, toward);
+	float turned = smoothstep(0.25, -0.75, toward);
+	vec3 light = finale_light(at, normal, openness, vec2(0.85, 1.0), 0.1);
+	float glint = pow(max(dot(normal, normalize(view + way)), 0.0), 22.0);
+	float ran = passing_wave(at);
+	ALBEDO = stone;
+	ROUGHNESS = 0.6;
+	SPECULAR = 0.2;
+	AO = openness;
+	AO_LIGHT_AFFECT = 0.6;
+	EMISSION = stone * light + cross_light * cross_energy * edge_light * openness * (rim * 0.85 + stone * full * 1.5 + glint * 0.16)
+			+ shadow * turned * openness * (0.10 + 0.5 * pow(side, 2.0)) + stone * finale_sky.rgb * 0.4
+			+ (stone * 3.0 + cross_light * (rim + 0.06)) * ran * openness + (color * 1.6 + cross_light * rim * 0.8) * named * openness;
+}

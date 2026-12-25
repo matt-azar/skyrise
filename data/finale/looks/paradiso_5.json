@@ -1,0 +1,71 @@
+{
+	"models": [
+		{
+			"model": "d91",
+			"meters": 7,
+			"depth": 1.1,
+			"bright": 1.25,
+			"tint": "#a2281f",
+			"second_tint": "#4a0d1f",
+			"shader": "res://game/props/finale/paradiso/d91_land.gdshader",
+			"rock": "moby_rock"
+		},
+		{
+			"model": "d91_steps",
+			"meters": 3,
+			"depth": 0.16,
+			"shine": 0.85,
+			"bright": 1.1,
+			"tint": "#8c1a1c",
+			"second_tint": "#430a1c",
+			"shader": "res://game/props/finale/paradiso/d91_land.gdshader",
+			"rock": "moby_rock"
+		},
+		{
+			"model": "d91_crown",
+			"meters": 2,
+			"depth": 0.2,
+			"shine": 0.6,
+			"tint": "#8c1a1c",
+			"second_tint": "#430a1c",
+			"shader": "res://game/props/finale/paradiso/d91_land.gdshader",
+			"rock": "moby_rock"
+		}
+	],
+	"above": [
+		"#6a3f7c",
+		0.5
+	],
+	"below": [
+		"#6a1420",
+		0.45
+	],
+	"air": "#2a0610",
+	"sky": "res://game/props/finale/paradiso/d91_sky.gdshader",
+	"glow": 0.45,
+	"key_a": {
+		"at": [
+			0,
+			27,
+			-4.0
+		],
+		"reach": 118,
+		"color": "#ffe6dc",
+		"energy": 1.9
+	},
+	"key_b": {
+		"sun": true,
+		"at": [
+			-0.4,
+			0.3,
+			-1
+		],
+		"color": "#ff5a3c",
+		"energy": 0.8
+	},
+	"fog": {
+		"color": "#a02a26",
+		"density": 0.0035,
+		"energy": 0.55
+	}
+}
