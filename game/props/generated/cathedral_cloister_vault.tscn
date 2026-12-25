@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from a134c7477dbed02a53b13c0a55ae0c0b as faf6e6741d727fdc0b57b18d7830ff0b
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_vault.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.8, 0.28, 0.8)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.5, 2.3, 0.5)
+
+[node name="CathedralCloisterVault" type="StaticBody3D" unique_id=1477453485]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("box_2")
+
+[node name="CloisterVault2" parent="." unique_id=975946501 instance=ExtResource("ext_1")]

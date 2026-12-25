@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c7a8964e37ed658ab6f64a80106ba92d as a4f73e6e23b2000b6b03669476118790
+
+[ext_resource type="Script" path="res://game/props/cathedral/cloister_moths.gd" id="ext_1"]
+
+[node name="CathedralCloisterMoths" type="StaticBody3D" unique_id=1467282092]
+script = ExtResource("ext_1")

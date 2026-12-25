@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cfcbd4f23d4cfe31600ea42dbebdddb8 as 4583db41a71008b91acb3d47cb40a185
+
+[ext_resource type="Script" path="res://game/props/cathedral/glass.gd" id="ext_1"]
+
+[node name="CathedralGlass" type="StaticBody3D" unique_id=2115765878]
+script = ExtResource("ext_1")

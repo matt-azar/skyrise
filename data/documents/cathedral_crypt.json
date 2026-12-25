@@ -1,0 +1,588 @@
+{
+ "boatman": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "THE BOATMAN. HE FOUND THIS ROCK EMPTY AND LANDED HERE.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "BURIED NEAR THE DOOR AT HIS OWN WISH.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "mason": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "THE MASON. THE BOATMAN ROWED HIM OVER WITH HIS TOOLS.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "HE LAID THE FIRST STONE OF THIS CHURCH.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "abbess": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "THE ABBESS. BAPTIZED IN THE FONT THE MASON MADE.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "SHE BURIED HIM HERE AND PAID FOR THE ROOF.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "carpenter": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "THE CARPENTER. THE ABBESS HIRED HIM.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "HE BUILT THE OAK ROOF.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "founder": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "THE BELLFOUNDER. BAPTIZED UNDER THE NEW OAK ROOF.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "HE CAST THE EIGHT BELLS.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "the stone",
+  "style": "plaque",
+  "size": [
+   0.54,
+   0.38
+  ],
+  "paper": "a89c86",
+  "ink": "3a332a",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 4
+    },
+    {
+     "text": "THE LAMPKEEPER. CAME TO SUND WHEN THE BELLS WERE ALREADY HUNG.",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "TENDED SAINT MAREN'S LAMP FOR FORTY YEARS.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "vergers": {
+  "name": "the floor stone",
+  "style": "plaque",
+  "size": [
+   0.9,
+   1.5
+  ],
+  "paper": "6f6a60",
+  "ink": "2b2824",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 170
+    },
+    {
+     "text": "HERE LIE",
+     "center": true,
+     "points": 60
+    },
+    {
+     "text": "ELEVEN VERGERS",
+     "center": true,
+     "points": 74
+    },
+    {
+     "text": "OF THIS CHURCH",
+     "center": true,
+     "points": 60
+    }
+   ]
+  ]
+ },
+ "ropes": {
+  "name": "the floor stone",
+  "style": "plaque",
+  "size": [
+   0.9,
+   1.5
+  ],
+  "paper": "6f6a60",
+  "ink": "2b2824",
+  "accent": "3a332a",
+  "glow": 0.06,
+  "pages": [
+   [
+    {
+     "gap": 170
+    },
+    {
+     "text": "A RINGER",
+     "points": 74,
+     "center": true
+    },
+    {
+     "text": "OF THIS CHURCH",
+     "points": 60,
+     "center": true
+    },
+    {
+     "text": "FOR SIXTY YEARS",
+     "points": 60,
+     "center": true
+    }
+   ]
+  ]
+ },
+ "calling": {
+  "name": "Tolliver's note",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.21
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Please lay one sprig of rosemary on each tomb, in the order the founders lived.",
+     "points": 54
+    },
+    {
+     "hand": "There are no dates. Each stone says something about who came before.",
+     "points": 54
+    },
+    {
+     "hand": "T.",
+     "points": 56
+    }
+   ]
+  ]
+ },
+ "lamp": {
+  "name": "the lamp card",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "SAINT MAREN'S LAMP",
+     "center": true,
+     "points": 48
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "1. Trim the wick."
+    },
+    {
+     "text": "2. Fill it with oil."
+    },
+    {
+     "text": "3. Give it a flame."
+    },
+    {
+     "text": "The tools are on the table by the boat. Please put them back."
+    }
+   ]
+  ]
+ },
+ "coins": {
+  "name": "the card",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.13
+  ],
+  "pages": [
+   [
+    {
+     "text": "FOREIGN COINS",
+     "center": true,
+     "points": 54
+    },
+    {
+     "text": "We cannot bank these. Please take one for the spring.",
+     "center": true,
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "spring": {
+  "name": "the plumber's report",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "RE: WATER, LEVEL 75",
+     "points": 40
+    },
+    {
+     "text": "I traced the damp to the stone bird on the east wall. I took the bird off and found no pipe behind it. I have put it back."
+    },
+    {
+     "text": "The tank on 76 is dry and is not the source."
+    },
+    {
+     "text": "The water is slightly salt. It is safe to drink."
+    },
+    {
+     "text": "No charge for this visit."
+    },
+    {
+     "hand": "The water started in 1913. I built the basin to hold it.  O. Lund",
+     "points": 48
+    }
+   ]
+  ]
+ },
+ "ledger": {
+  "name": "the treasury book",
+  "style": "letter",
+  "size": [
+   0.42,
+   0.3
+  ],
+  "paper": "e2d6b8",
+  "pages": [
+   [
+    {
+     "title": "THE TREASURY OF SAINT MAREN",
+     "center": true,
+     "points": 38
+    },
+    {
+     "line": 1
+    },
+    {
+     "columns": [
+      [
+       "Two cups, one plate, one jug",
+       "silver"
+      ],
+      [
+       "Twelve boats, eleven with lights",
+       "silver"
+      ],
+      [
+       "End of a bell rope",
+       "hemp"
+      ],
+      [
+       "Drop of lamp oil",
+       "in glass"
+      ],
+      [
+       "Oar pin, found 1391",
+       "wood"
+      ],
+      [
+       "Three crowns",
+       "kelp"
+      ],
+      [
+       "Harbor bell of Sund",
+       "bronze, worn"
+      ]
+     ],
+     "points": 26
+    }
+   ],
+   [
+    {
+     "title": "LENT, AND RETURNED",
+     "center": true,
+     "points": 38
+    },
+    {
+     "line": 1
+    },
+    {
+     "text": "Crown, small. To the school, for a pageant. Returned.",
+     "points": 26
+    },
+    {
+     "text": "Oar pin. To the museum on Sund, for one month. Returned.",
+     "points": 26
+    },
+    {
+     "text": "Harbor bell. To the founders, for a new clapper rope. Returned.",
+     "points": 26
+    },
+    {
+     "hand": "Checked on December 14. Everything is here.  Tolliver",
+     "points": 38
+    }
+   ]
+  ]
+ },
+ "crowns": {
+  "name": "the card",
+  "style": "letter",
+  "size": [
+   0.17,
+   0.11
+  ],
+  "pages": [
+   [
+    {
+     "text": "CROWNS FOR DECEMBER 13",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "New ones are plaited each year. You may try on the one on the blue cushion.",
+     "center": true,
+     "points": 42
+    }
+   ]
+  ]
+ },
+ "bell": {
+  "name": "the plaque",
+  "style": "plaque",
+  "size": [
+   0.36,
+   0.24
+  ],
+  "pages": [
+   [
+    {
+     "title": "THE HARBOR BELL OF SUND",
+     "center": true,
+     "points": 46
+    },
+    {
+     "text": "Maren rang this bell from dusk until morning, one midwinter night.",
+     "center": true,
+     "points": 40
+    },
+    {
+     "text": "You may ring it.",
+     "center": true,
+     "points": 40
+    }
+   ]
+  ]
+ },
+ "drawing": {
+  "name": "Lund's drawing",
+  "style": "blueprint",
+  "size": [
+   0.46,
+   0.4
+  ],
+  "pages": [
+   [
+    {
+     "title": "ONE ARCH, LEFT OVER",
+     "points": 36
+    },
+    {
+     "text": "Seven stones. Turn the numbers toward you.",
+     "points": 28
+    },
+    {
+     "text": "The low numbers go up the LEFT side, lowest at the foot. The high numbers go up the RIGHT side, highest at the foot. You may build either side first.",
+     "points": 28
+    },
+    {
+     "text": "88 is the keystone. Set it last, from above. Then knock out the wedges.",
+     "points": 28
+    },
+    {
+     "text": "THE BAR GOES UNDER THE NUMBER. Without it, 66 upside down reads as 99.",
+     "points": 28
+    },
+    {
+     "hand": "O. Lund",
+     "points": 40,
+     "color": "dce8f2"
+    }
+   ]
+  ]
+ },
+ "manifest": {
+  "name": "the packing list",
+  "style": "typed",
+  "size": [
+   0.24,
+   0.32
+  ],
+  "pages": [
+   [
+    {
+     "title": "SUND TO NEW YORK, 1911",
+     "points": 38
+    },
+    {
+     "columns": [
+      [
+       "Crates sent",
+       "11,214"
+      ],
+      [
+       "Crates arrived",
+       "11,214"
+      ],
+      [
+       "Crates opened",
+       "11,197"
+      ],
+      [
+       "Stones left over",
+       "7"
+      ],
+      [
+       "Teacups left over",
+       "4"
+      ],
+      [
+       "Birds left over",
+       "1"
+      ]
+     ]
+    },
+    {
+     "text": "The crates and stones left over are stored on level 75."
+    },
+    {
+     "hand": "I have checked the building. It is sound without them.  O. Lund",
+     "points": 46
+    }
+   ]
+  ]
+ },
+ "lantern": {
+  "name": "the card",
+  "style": "letter",
+  "size": [
+   0.18,
+   0.11
+  ],
+  "pages": [
+   [
+    {
+     "text": "Please return the lantern to this shelf.",
+     "center": true,
+     "points": 46
+    }
+   ]
+  ]
+ }
+}
