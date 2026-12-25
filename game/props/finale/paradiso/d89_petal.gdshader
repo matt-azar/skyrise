@@ -41,11 +41,13 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 n = normalize(FRONT_FACING ? facing : -facing);
+	// Where two sides of the rim meet, their normals can cancel each other, and colors run past 0 and 1.
+	vec3 n = length(facing) > 0.001 ? normalize(FRONT_FACING ? facing : -facing) : vec3(0.0, 1.0, 0.0);
+	vec3 seen = clamp(COLOR.rgb, 0.0, 1.0);
 	float u = UV.x;
 	float v = UV.y;
 	float d = UV2.x;
-	float lip = COLOR.b;
+	float lip = seen.b;
 	vec3 w = pow(abs(n), vec3(4.0));
 	w /= w.x + w.y + w.z;
 	float cloud = dot(grain3(at / 6.0 + chance * 3.0, w), vec3(0.333));
@@ -93,8 +95,8 @@ void fragment() {
 	n = normalize(n + vec3(1.0, 0.0, 0.0) * sign(one) * vein * 0.15 + (fine - 0.5) * 0.12 + normalize(vec3(bead.x, bead.y, 0.02)) * pearl * 0.25);
 
 	float cover = mix(0.42, 1.0, smoothstep(lap + 0.05, lap - 0.22, u)); // Behind its neighbor's edge.
-	float open = COLOR.r * mix(cover, 1.0, lip * 0.6);
-	vec3 light = finale_light(at, n, sqrt(max(open, 0.0)), vec2(open, COLOR.g * cover), 0.35);
+	float open = seen.r * mix(cover, 1.0, lip * 0.6);
+	vec3 light = finale_light(at, n, sqrt(max(open, 0.0)), vec2(open, seen.g * cover), 0.35);
 	light *= mix(vec3(0.22, 0.13, 0.52), vec3(1.0), smoothstep(0.25, 1.0, open)); // Lapis and wine in the shade.
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 mirrored = surroundings(reflect(-view, n));

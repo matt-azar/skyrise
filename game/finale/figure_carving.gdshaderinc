@@ -134,7 +134,7 @@ vec3 figure_worked(vec3 color, vec3 p, vec3 own_normal, mat3 turn, float opennes
 
 // Cloth has two sides, and only one is kept in its points. This gives the way for the side that is seen.
 vec3 figure_side(vec3 open_way, vec3 normal) {
-	vec3 way = normalize(open_way);
+	vec3 way = open_way / max(length(open_way), 0.001);
 	return way - 2.0 * normal * min(dot(way, normal), 0.0);
 }
 
