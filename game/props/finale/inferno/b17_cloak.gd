@@ -209,7 +209,7 @@ func _let_fall() -> void:
 	falls.chain().tween_property(who, "rumble", 0.0, 1.6)
 	var glow := create_tween()
 	glow.tween_interval(0.4)
-	glow.tween_method(B17Pit.of(self).open_well, 0.12, 1.0, 3.5)
+	glow.tween_method(B17Pit.of(self).open_well, 0.4, 1.0, 3.5)
 	finish()
 	_light = QUICK_FOR
 	who.grip = Player.ACCELERATION

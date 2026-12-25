@@ -74,12 +74,12 @@ func _ready() -> void:
 		_rings.append(Vector4(row[1], row[2], row[3], row[6]))
 		var light := Color(String(row[4])).srgb_to_linear() * float(row[5]) * 4.4
 		_colors.append(Vector4(light.r, light.g, light.b, 0))
-	_rings.append(Vector4(-10.5, 10.5, -33.0, 9.0))
+	_rings.append(Vector4(-10.5, 10.5, -33.0, 17.0))
 	_colors.append(Vector4.ZERO)
 	var ground := FinaleGround.of(self)
 	for model: String in LAND:
 		_follow(ground.material_of(model))
-	open_well(0.12)
+	open_well(0.4)
 	_add_bridges()
 	_add_glow()
 	_add_crowds()
@@ -260,7 +260,7 @@ func _add_deck(ground: StaticBody3D, line: Array, degrees: float) -> void:
 		var w := Vector3(1.7, 0, 0)
 		for corner: Vector3 in [a - w, b + w, a + w, a - w, b - w, b + w] as Array[Vector3]:
 			faces.append(turned * corner)
-		if i < 2 or i > line.size() - 4:
+		if i < 3 or i > line.size() - 5:
 			continue # Open to the bank at its ends.
 		for side: float in [-1.6, 1.6]:
 			var s := Vector3(side, 0, 0)
@@ -419,9 +419,15 @@ func _add_wings() -> void:
 
 func _add_giants() -> void:
 	var gray := stone(Color("#4d5158"), 0.0, Vector2(0.45, 0.0))
-	gray.set_shader_parameter(&"rim", 0.5)
+	gray.set_shader_parameter(&"rim", 1.0)
 	gray.set_shader_parameter(&"sheen", 0.05)
 	gray.set_shader_parameter(&"grains", 5.0)
+	var lamp := OmniLight3D.new() # On the last gate, whose face would be black.
+	lamp.position = on(68.0, 12.6, -20.4)
+	lamp.light_color = Color("#9db4cc")
+	lamp.light_energy = 2.2
+	lamp.omni_range = 7.5
+	add_child(lamp)
 	for row: Array in GIANTS:
 		var giant := FinaleFigures.one(row[0], gray)
 		giant.position = on(row[1], row[2], -26.2 if float(row[3]) > 15.0 else -28.0)

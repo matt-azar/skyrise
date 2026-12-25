@@ -21,7 +21,7 @@ const BASKETS: Array[Vector3] = [Vector3(-10.9, 9.45, 16.9), Vector3(-7.4, 9.45,
 const BETWEEN := Vector3(-9.0, 11.0, 17.4)
 
 const FOOT := Vector3(-8.35, 0, 25.0) ## A lamp at the foot of the stair.
-const NEAR := 27.0 ## Meters to where reeds get plainer.
+const NEAR := 19.0 ## Meters to where reeds get plainer.
 
 enum { TOWER, ANSWER, LAMP, STAIR }
 

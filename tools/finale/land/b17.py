@@ -604,6 +604,8 @@ def decks():
     for ditch in SPANS:
         outs = np.linspace(ditch[1] - 1.0, ditch[2] + 1.0, 25)
         made[ditch[0]] = [[round(float(o), 2), round(float(y), 3)] for o, y in zip(outs, deck(ditch, outs))]
+        line = made[ditch[0]] # Both ends go into the ground, so that there is no lip.
+        made[ditch[0]] = [[line[0][0] - 1.0, line[0][1] - 0.3], *line, [line[-1][0] + 1.0, line[-1][1] - 0.3]]
     return made
 
 
