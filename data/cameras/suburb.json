@@ -7,7 +7,7 @@
     {"id": "back_office", "name": "Back office", "at": [-1.55, 2.6, -4.15], "aim": [0.0, 1.1, -3.4]},
     {"id": "garage", "name": "Garage", "at": [-2.45, 2.7, 0.85], "aim": [-4.6, 1.1, -1.65]},
     {"id": "porch", "name": "Porch", "at": [-1.55, 2.6, 1.75], "aim": [2.6, 1.1, 2.1]},
-    {"id": "drive", "name": "Drive", "look": "wall", "yaw": -90.0, "at": [-2.08, 3.1, 1.75], "aim": [-6.5, 1.1, 2.1]},
+    {"id": "drive", "name": "Drive", "look": "wall", "yaw": -90.0, "at": [-2.08, 3.1, 2.6], "aim": [-6.5, 1.1, 2.1]},
     {"id": "east_walk", "name": "East walk", "look": "wall", "yaw": 90.0, "at": [7.28, 3.1, -4.15], "aim": [9.1, 1.1, -0.85]},
     {"id": "west_yard", "name": "West yard", "look": "wall", "yaw": 0.0, "at": [-7.65, 3.1, -14.85], "aim": [-13.6, 1.1, -9.8]},
     {"id": "mid_yard", "name": "Mid yard", "look": "wall", "yaw": 180.0, "at": [6.75, 3.1, -4.68], "aim": [0.0, 1.1, -9.8]},

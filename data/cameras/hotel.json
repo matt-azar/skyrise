@@ -27,7 +27,7 @@
     {"id": "s2_pantry", "name": "24th floor pantry", "storey": 2, "at": [7.55, 2.9, -14.55], "aim": [6.0, 1.1, -11.1]},
     {"id": "room_2405", "name": "Room 2405", "storey": 2, "at": [13.55, 2.9, -14.55], "aim": [11.0, 1.1, -11.1]},
     {"id": "room_2406", "name": "Room 2406", "storey": 2, "at": [19.55, 2.9, -14.55], "aim": [17.0, 1.1, -11.1]},
-    {"id": "s3_corridor", "name": "25th floor corridor", "storey": 3, "at": [-19.55, 2.8, -5.45], "aim": [0.0, 1.1, -6.1]},
+    {"id": "s3_corridor", "name": "25th floor corridor", "storey": 3, "at": [19.55, 2.8, -5.45], "aim": [0.0, 1.1, -6.1]},
     {"id": "room_2501", "name": "Room 2501", "storey": 3, "at": [-14.45, 2.9, -14.55], "aim": [-17.0, 1.1, -11.1]},
     {"id": "room_2502", "name": "Room 2502", "storey": 3, "at": [-8.45, 2.9, -14.55], "aim": [-11.0, 1.1, -11.1]},
     {"id": "room_2503", "name": "Room 2503", "storey": 3, "at": [-2.45, 2.9, -14.55], "aim": [-5.0, 1.1, -11.1]},
