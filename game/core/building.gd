@@ -6,6 +6,10 @@ const PATH := "res://data/building.json"
 const STAMP := "; built from "
 
 static var _data: Dictionary = {}
+## The stop at each level, and the storeys of each floor asked about so far.
+static var _at: Dictionary[int, Dictionary] = {}
+static var _storeys: Dictionary[String, Array] = {}
+static var _counted := 0
 
 
 static func data() -> Dictionary:
@@ -44,10 +48,22 @@ static func stops_above_ground() -> Array[Dictionary]:
 
 ## The stop at a level, or an empty dictionary.
 static func stop_at(level: int) -> Dictionary:
-	for stop: Dictionary in stops():
-		if int(stop.level) == level:
-			return stop
-	return {}
+	_index()
+	return _at.get(level, {})
+
+
+## Every frame asks for stops many times, so they are not searched for each time.
+## A test may add a stop.
+static func _index() -> void:
+	var all: Array = data().stops
+	if all.size() == _counted:
+		return
+	_counted = all.size()
+	_at.clear()
+	_storeys.clear()
+	for stop: Dictionary in all:
+		if not _at.has(int(stop.level)):
+			_at[int(stop.level)] = stop
 
 
 ## What signs call a level: L, 12 or B3.
@@ -65,11 +81,15 @@ static func base_of(level: int) -> int:
 ## The stops of a floor's storeys, lowest first. A floor used in several places
 ## gives the first of them.
 static func storeys(floor_id: String) -> Array[Dictionary]:
-	var result: Array[Dictionary] = []
-	for stop: Dictionary in stops():
-		if stop.floor == floor_id and int(stop.get("storey", 0)) == result.size():
-			result.append(stop)
-	return result
+	_index()
+	if not _storeys.has(floor_id):
+		var result: Array[Dictionary] = []
+		for stop: Dictionary in data().stops:
+			if stop.floor == floor_id and int(stop.get("storey", 0)) == result.size():
+				result.append(stop)
+		result.make_read_only()
+		_storeys[floor_id] = result
+	return _storeys[floor_id]
 
 
 ## How far a floor's storey is above its lowest one, in metres.

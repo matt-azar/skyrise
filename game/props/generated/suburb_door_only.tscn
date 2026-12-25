@@ -1,7 +1,7 @@
 [gd_scene format=3]
-; built from 65a340003e5e00003d7ac0040b4e45b1 as f3fbcbb2fc0c052cf9eaeb30735dc587
+; built from 099555a764be03b8b05128d692e37846 as 66e76e1a21076e559bae5bf52560b534
 
-[ext_resource type="Script" path="res://game/props/hinged.gd" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/suburb/cupboard.gd" id="ext_1"]
 
 [node name="SuburbDoorOnly" type="StaticBody3D" unique_id=1368029149]
 script = ExtResource("ext_1")

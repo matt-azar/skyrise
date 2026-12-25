@@ -63,5 +63,6 @@ void fragment() {
 	// Sag: the light catches one side of a tile.
 	float sag = (hash2(number + 9.0) - 0.4) * 0.16;
 	float shade = 1.0 + sag * (part.x + part.y) * 1.2 + (above - board.g) * 0.25;
+	shade = mix(shade, 1.0 + 0.10 * smoothstep(0.004, 0.012, to_bar) * (1.0 - smoothstep(0.004, 0.02, px)), on_bar); // Its rounded edges.
 	ALBEDO = color * room_light(world, out_of) * shade;
 }

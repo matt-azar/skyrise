@@ -14,6 +14,7 @@ var _busy := false
 
 
 func _ready() -> void:
+	part(AirportKit.mesh("machines/machines", "vending"), Vector3.ZERO).name = "Cabinet"
 	var weld := Office80Weld.new()
 	for row: int in 2:
 		weld.box(Vector3(0.72, 0.02, 0.34), Vector3(-0.09, 1.03 + (1 - row) * 0.36, 0.14), AirportKit.STEEL)
@@ -37,13 +38,13 @@ func _ready() -> void:
 		tube(path, 0.0022, AirportKit.STEEL, coil)
 		_coils.append(coil)
 		var key := Vector3(0.40, 1.52 - i * 0.075, 0.355)
-		weld.box(Vector3(0.06, 0.05, 0.016), key, "#f4b80c r0.4 g0.35", Vector3.ZERO, 0.006)
-		words(str(i + 1), 0.034, key + Vector3(0, 0, 0.009), Color("121212"), "sign")
+		weld.box(Vector3(0.06, 0.05, 0.016), key - Vector3(0, 0, 0.028), "#f4b80c r0.4 g0.35", Vector3.ZERO, 0.006)
+		words(str(i + 1), 0.034, key + Vector3(0, 0, -0.0195), Color("121212"), "sign")
 		words(GOODS[i][1], 0.022, at + Vector3(0, -0.012, 0.165), Color("e9e4d4"), "sign").visibility_range_end = 5.0
 		handle("%d  %s" % [i + 1, String(GOODS[i][1]).capitalize()], Vector3(0.08, 0.07, 0.06), key, func(_player: Player) -> void: vend(i))
 	part(weld.done(), Vector3.ZERO)
-	words("TRAVEL NECESSITIES", 0.088, Vector3(0, 1.82, 0.323), Color("f4b80c"), "sign")
-	words("Press a number", 0.044, Vector3(0, 1.74, 0.323), Color("e9e4d4"), "sign_light")
+	words("TRAVEL NECESSITIES", 0.084, Vector3(0, 1.868, 0.323), Color("f4b80c"), "sign")
+	words("Press a number", 0.042, Vector3(0, 1.783, 0.323), Color("e9e4d4"), "sign_light")
 	lamp(Vector3(-0.08, 1.55, 0.26), Color("eef4e6"), 0.35, 1.6)
 	_flap = handle("Push the flap", Vector3(0.56, 0.24, 0.12), Vector3(-0.1, 0.52, 0.34), _reach_in)
 

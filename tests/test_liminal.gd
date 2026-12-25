@@ -55,10 +55,11 @@ func _in_the_way(balloon: LiminalBalloon, at: Vector3) -> String:
 
 
 func _arrive(id: String, fresh := true) -> LiminalBalloon:
-	if fresh:
-		await start_game()
 	var level := int(Building.storeys(id)[0].level)
-	await game.floors.load_floor(level)
-	game.elevator.place_at(level)
+	if fresh:
+		await start_on(level)
+	else:
+		await game.floors.load_floor(level)
+		game.elevator.place_at(level)
 	await physics_frames(10)
 	return game.floors.floor_root.get_node(^"Generated/Props/LiminalBalloon") as LiminalBalloon

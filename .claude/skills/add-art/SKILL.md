@@ -25,7 +25,7 @@ Matt has left the choice of sources open, so pick without asking. If only a CC-B
 |---|---|
 | Texture or model from Poly Haven or ambientCG | `tools/assets/get.py velvet=ph:velour_velvet croissant@512` |
 | Any model | `tools/assets/find_model.py search WORDS` draws the free (CC0) ones from Poly Haven, BlenderKit and Sketchfab, and `fetch` makes one small. Skip uploads with real brands on them |
-| A model nobody gives away | Shape it in Blender with `tools/assets/shape_kit.py`. It must look better than boxes: rounded edges, seams, folds, wear |
+| A model nobody gives away | Sculpt it with Blender: `tools/assets/shape_kit.py`, or `tools/blender/kit.py`, which made the liminal floors' models. It must look better than boxes: rounded edges, seams, folds, wear |
 | Smithsonian 3D scan | `tools/assets/scan.py NAME PACKAGE`, CC0 packages only |
 | Museum paintings and prints | Copy how `tools/assets/hotel_paintings.py` fetches them |
 | Posters | Real vintage ones, in the public domain, wherever one fits: `tools/assets/vintage_posters.py`. For the United States that means published before 1931 (the year moves on each January), or made by its government. Draw one only when it belongs to a floor's own story |

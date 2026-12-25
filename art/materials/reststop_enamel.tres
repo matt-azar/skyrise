@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/reststop_walnut/normal.jpg" id="1"]
+
+[resource]
+resource_name = "reststop_enamel"
+vertex_color_use_as_albedo = true
+normal_enabled = true
+normal_scale = 0.45
+normal_texture = ExtResource("1")
+roughness = 0.42
+uv1_scale = Vector3(0.5556, 0.5556, 0.5556)

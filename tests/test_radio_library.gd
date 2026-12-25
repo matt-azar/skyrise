@@ -5,7 +5,6 @@ const PROPS := "Generated/Props/"
 
 
 func test_records_go_out_and_come_back() -> void:
-	await start_game()
 	await _arrive()
 	var slugs := {}
 	for record: Dictionary in RadioRecord.all():
@@ -41,7 +40,6 @@ func test_records_go_out_and_come_back() -> void:
 
 
 func test_a_lost_record_finds_its_way_back() -> void:
-	await start_game()
 	await _arrive()
 	var before: Array = (_prop("LibraryBinLp1").get(&"slugs") as Array).duplicate()
 	var slug: String = before.back()
@@ -56,7 +54,6 @@ func test_a_lost_record_finds_its_way_back() -> void:
 
 # At real speed: records keep the time of the sound.
 func test_the_hi_fi_plays_both_ways() -> void:
-	await start_game()
 	await _arrive()
 	var hifi := _prop("LibraryHifi")
 	_prop("LibraryBinLp2").call(&"remove", "room_four_am")
@@ -83,7 +80,6 @@ func test_the_hi_fi_plays_both_ways() -> void:
 
 
 func test_requests_catalog_shelf_and_ladder() -> void:
-	await start_game()
 	await _arrive()
 	var desk := _prop("LibraryDesk")
 	desk.call(&"request", "moth_lagoon")
@@ -124,7 +120,7 @@ func test_requests_catalog_shelf_and_ladder() -> void:
 
 
 func _arrive() -> void:
-	await ride_to(52)
+	await start_on(52)
 	await _bins_filled()
 
 

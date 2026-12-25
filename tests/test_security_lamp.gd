@@ -93,9 +93,7 @@ func _walk_to(at: Vector3) -> void:
 
 
 func _go(at: Vector3) -> void:
-	await start_game()
-	await game.floors.load_floor(50)
-	game.elevator.place_at(50)
+	await start_on(50)
 	game.player.place(_floor(at))
 	await settle()
 

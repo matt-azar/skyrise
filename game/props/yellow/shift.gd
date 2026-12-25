@@ -48,7 +48,7 @@ func _wall(id: String, size: Vector3) -> StaticBody3D:
 	Blocks.add_box(body, "Wall", size, Vector3.UP * size.y / 2.0, "yellow_wall")
 	Blocks.add_mesh(body, "Base", Blocks.box_mesh(Vector3(size.x + (0.0 if size.x > 1.0 and size.y > 2.0 else 0.024), 0.09, size.z + 0.024), "yellow_base"), Vector3.UP * 0.045)
 	if size.y < 2.0:
-		Blocks.add_mesh(body, "Cap", Blocks.box_mesh(Vector3(size.x + 0.04, 0.03, size.z + 0.04), "yellow_trim"), Vector3.UP * (size.y + 0.014))
+		Blocks.add_mesh(body, "Cap", Blocks.rounded_mesh(Vector3(size.x + 0.04, 0.03, size.z + 0.04), 0.009, "yellow_trim"), Vector3.UP * (size.y + 0.014))
 	Blocks.light_from_probes(body)
 	_bodies[id] = body
 	return body

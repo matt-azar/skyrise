@@ -5,8 +5,7 @@ const PROPS := ^"Generated/Props"
 
 
 func _enter() -> void:
-	await start_game()
-	await ride_to(-3)
+	await start_on(-3)
 
 
 func _prop(id: String) -> Node3D:

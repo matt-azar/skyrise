@@ -153,10 +153,7 @@ func test_nobody_falls_off() -> void:
 
 
 func _start() -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
-	await physics_frames(2)
+	await start_on(LEVEL)
 
 
 func _prop(id: String) -> Node:

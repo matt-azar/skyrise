@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from b0bfa82b655bb5f62a4e0806585a40df as 2098f5c7382bc28a6d596155f2ad89ed
+
+[ext_resource type="PackedScene" path="res://art/models/reststop_laundry/light.glb" id="ext_1"]
+
+[node name="ReststopLaundryLight" type="StaticBody3D" unique_id=1956302223]
+
+[node name="Light0" parent="." unique_id=1248269098 instance=ExtResource("ext_1")]

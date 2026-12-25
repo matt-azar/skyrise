@@ -4,8 +4,7 @@ extends TestSuite
 
 func _go(level: int, at: Vector2, yaw := 0.0) -> void:
 	if game == null:
-		await start_game()
-		await ride_to(level)
+		await start_on(level)
 	game.player.place(Vector3(at.x, Building.elevation(level) + 0.03, at.y), yaw, 0.0)
 	await settle()
 

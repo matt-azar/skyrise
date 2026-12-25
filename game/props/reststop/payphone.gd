@@ -29,14 +29,11 @@ var _shape: ImmediateMesh
 func _ready() -> void:
 	remember()
 	_handset = pivot(REST)
-	for y: float in [-0.085, 0.085]:
-		rounded(Vector3(0.05, 0.05, 0.05), 0.018, Vector3(0, y, 0.005), "#0e1213 r0.3", _handset)
-	rounded(Vector3(0.032, 0.17, 0.03), 0.012, Vector3(0, 0, 0.022), "#0e1213 r0.3", _handset)
+	part(RestStopParts.mesh("payphone", "Handset"), Vector3.ZERO, _handset)
 	for i: int in 12:
 		var at := FACE + Vector3(0.02 + (i % 3) * 0.036, 0.035 - (i / 3) * 0.034, 0)
-		rounded(Vector3(0.028, 0.026, 0.012), 0.004, at, "#cdd4d4 r0.3 m0.7")
 		words("123456789*0#"[i], 0.016, at + Vector3(0, 0, 0.0075), Color(0.05, 0.08, 0.09), "sign")
-	_shown = words("", 0.022, Vector3(0.056, 1.42, 0.137), Color("ff8a40"), "terminal")
+	_shown = words("", 0.022, Vector3(0.056, 1.42, 0.1265), Color("ff8a40"), "terminal")
 	_shape = ImmediateMesh.new()
 	_cord = part(_shape, Vector3.ZERO)
 	_cord.custom_aabb = AABB(Vector3(-0.5, 0.7, -0.2), Vector3(1.2, 1.0, 1.0))

@@ -5,11 +5,11 @@ var _hands: Array[Node3D] = []
 
 
 func _ready() -> void:
+	part(SchoolKit.shape("walls/small", "Clock"), Vector3.ZERO)
 	part(SchoolKit.disc("sign_clock", 0.32), Vector3(0, 0, 0.046))
 	for i: int in 2:
-		_hands.append(pivot(Vector3(0, 0, 0.05 + i * 0.003)))
-		var long: float = [0.08, 0.122][i]
-		box(Vector3(0.014 - i * 0.005, long, 0.002), Vector3(0, long / 2.0 - 0.014, 0), "#1c1a17 r0.4", _hands[i])
+		_hands.append(pivot(Vector3(0, 0, 0.049 + i * 0.003)))
+		part(SchoolKit.shape("walls/small", ["HourHand", "MinuteHand"][i]), Vector3.ZERO, _hands[i])
 	FloorManager.when_complete(_find)
 
 

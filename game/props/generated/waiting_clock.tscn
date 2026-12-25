@@ -1,45 +1,10 @@
 [gd_scene format=3]
-; built from b9c700e167fc7500e6e53e481735e201 as 799e1134574efa552530e4382df98187
+; built from dd09b9a25d7e4ed0f390410448bc59d7 as 700fa4b34d8c4e5f2e1fdbc886cf3046
 
-[ext_resource type="Script" path="res://game/props/waiting/clock.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_4a075dfd3f"]
-resource_name = "#3b3026 r0.4"
-albedo_color = Color(0.23137255, 0.1882353, 0.14901961, 1)
-roughness = 0.4
-
-[sub_resource type="CylinderMesh" id="box_1"]
-lightmap_size_hint = Vector2i(13, 8)
-material = SubResource("paint_4a075dfd3f")
-add_uv2 = true
-top_radius = 0.18
-bottom_radius = 0.18
-height = 0.05
-radial_segments = 32
-rings = 0
-
-[sub_resource type="StandardMaterial3D" id="paint_1ce73eb677"]
-resource_name = "#ece6d2 r0.5"
-albedo_color = Color(0.9254902, 0.9019608, 0.8235294, 1)
-roughness = 0.5
-
-[sub_resource type="CylinderMesh" id="box_2"]
-lightmap_size_hint = Vector2i(12, 7)
-material = SubResource("paint_1ce73eb677")
-add_uv2 = true
-top_radius = 0.165
-bottom_radius = 0.165
-height = 0.004
-radial_segments = 32
-rings = 0
+[ext_resource type="PackedScene" path="res://art/models/waiting_clock/clock.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/waiting/clock.gd" id="ext_2"]
 
 [node name="WaitingClock" type="StaticBody3D" unique_id=180323443]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
-[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.025)
-mesh = SubResource("box_1")
-
-[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.052)
-mesh = SubResource("box_2")
+[node name="Clock0" parent="." unique_id=899890078 instance=ExtResource("ext_1")]

@@ -21,7 +21,7 @@ Several copies of the game each run many tests, with floors kept in memory and t
 - It depends on real time: a sound's position, `Time.get_ticks_msec()`, another thread, or something loading in the background. Prefer `get_tree().create_timer()` and `delta` in the game. If it has to be real, put `# At real speed: why.` on the line above the test's `func`.
 - An earlier test left something behind, such as a `static var`.
 
-`SKYRISE_TEST_LOGS=/tmp/logs scripts/test` keeps the logs when a test had to run again.
+`SKYRISE_TEST_LOGS=/tmp/logs scripts/test` keeps the logs, with how long each test took.
 
 If a copy crashes, `propagate_notification()` on the wrong thread is only Godot's crash handler telling the scene from another thread. The cause is in the backtrace below it, so keep the log.
 
@@ -50,16 +50,14 @@ extends TestSuite
 
 
 func test_gym_scoreboard_counts_and_remembers() -> void:
-	await start_game()
-	await game.floors.load_floor(18)
-	game.elevator.place_at(18)
+	await start_on(18)
 	var board := game.floors.floor_root.get_node(^"Generated/Props/HallScoreboard") as Prop
 	# Use it, check it, then capture() and restore() it.
 ```
 
 - Ids become node names in PascalCase: `hall_scoreboard` is `HallScoreboard`.
-- Loading a floor directly is faster than `ride_to`.
-- Wait with `wait_until(condition, seconds, what)`, not a fixed time. The seconds are on the game's clock, not the wall's. Never compare against real time.
+- `start_on(level)` starts the game in the elevator at that level, facing out. `start_game()` starts in the lobby, and is for tests of the lobby, of saves and of rides.
+- Wait with `wait_until(condition, seconds, what)`, not a fixed time. The seconds are on the game's clock, not the wall's. The exception is something another thread reads or works out: wait for that with `wait_for_work`, whose seconds are real.
 - A test over every floor needs `parts()`, so that the floors run side by side.
 - Use things through `use(thing, what)`, which looks at them and presses the key, at least once for each new kind of thing. That catches handles a player can't reach.
 

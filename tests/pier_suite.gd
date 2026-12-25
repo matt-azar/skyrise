@@ -6,7 +6,7 @@ extends TestSuite
 ## Loads the pier once and returns the prop with this node name, such as "WheelRide".
 func enter(prop: String) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(35)
 	if game.floors.level < 35 or game.floors.level > 38:
 		await game.floors.load_floor(35)
 		game.elevator.place_at(35)

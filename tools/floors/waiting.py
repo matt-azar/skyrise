@@ -14,9 +14,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
 
 TILE, CEILING, LAMINATE, CARPET = "waiting_tile", "waiting_ceiling", "waiting_laminate", "waiting_carpet"
-WALL, STAFF, DARK = "#cfc3a6 r0.9", "#bdbfa8 r0.9", "#3b3026 r0.6"
+WALL, STAFF, DARK = "waiting_plaster", "waiting_plaster_staff", "#3b3026 r0.6"
 STEEL, ALUMINUM, CREAM = "#5b574f r0.45 m0.6", "#a39d90 r0.4 m0.7", "#d9cfb6 r0.55"
 ORANGE, TEAL, BROWN = "#c9743a r0.45", "#3c8482 r0.45", "#4a3626 r0.55"
+DARK_JOINT = "#1f150d r0.8"
 TALL = 2.6
 COOL, WARM = "#f4f1dc", "#ffe2b8"
 
@@ -25,9 +26,18 @@ def script(name):
     return "waiting/" + name
 
 
+def art(thing, x=0, y=0, z=0):
+    """A model that tools/waiting/models makes."""
+    folder, _, file = thing.partition("/")
+    return {"scene": f"res://art/models/waiting_{folder}/{file or folder}.glb", "at": [rn(x), rn(y), rn(z)]}
+
+
 def dado(length):
-    """Laminate up to the waist, with a rail where a thousand chair backs would be."""
-    return prop([b(length, 0.9, 0.018, 0, 0.09, 0.009, LAMINATE), b(length, 0.045, 0.034, 0, 0.985, 0.017, "#8a7456 r0.5")], merge=True)
+    """Laminate up to the waist in boards, with a rail where a thousand chair backs would be."""
+    count = max(1, round(length / 1.2))
+    wide = length / count
+    boards = [b(wide - 0.006, 0.885, 0.016, (i - (count - 1) / 2) * wide, 0.095, 0.011, LAMINATE, r=0.003) for i in range(count)]
+    return prop([b(length, 0.89, 0.006, 0, 0.09, 0.003, DARK_JOINT), *boards, b(length, 0.05, 0.036, 0, 0.98, 0.018, "#8a7456 r0.5", r=0.012), b(length, 0.014, 0.024, 0, 0.967, 0.012, "#6f5b42 r0.5", r=0.004)], merge=True)
 
 
 def lengths(*sizes):
@@ -39,108 +49,69 @@ def D(id, length, x, z, yaw=0):
 
 
 SEATS = [-1.16, -0.58, 0, 0.58, 1.16]
-bolted = [b(2.9, 0.06, 0.06, 0, 0.3, -0.02, STEEL)]
-for x in (-0.87, 0.87):
-    bolted += [b(0.05, 0.3, 0.05, x, 0.02, -0.02, STEEL), b(0.07, 0.025, 0.46, x, 0, -0.02, STEEL, r=0.01)]
-for x in SEATS:
-    bolted += [b(0.2, 0.05, 0.2, x, 0.36, -0.01, STEEL)]
-bolted += [hit(2.86, 0.44, 0.44, 0, 0, 0), hit(2.86, 0.42, 0.08, 0, 0.44, -0.25)]
+bolted = [hit(2.86, 0.44, 0.44, 0, 0, 0), hit(2.86, 0.42, 0.08, 0, 0.44, -0.25)]
+module = [hit(4.0, 1.04, 0.42, 0, 0, 0.2), hit(1.7, 0.76, 0.62, 0, 0, -0.42)]
 
-module = [
-    b(4.0, 0.98, 0.03, 0, 0.04, 0.29, LAMINATE), hit(4.0, 1.04, 0.42, 0, 0, 0.2),
-    b(4.0, 0.045, 0.44, 0, 0.995, 0.22, "#cdbf9f r0.35", r=0.012), b(4.0, 0.012, 0.012, 0, 1.012, 0.442, ALUMINUM),
-    b(0.03, 0.98, 0.3, -1.985, 0.04, 0.15, LAMINATE), b(0.03, 0.98, 0.3, 1.985, 0.04, 0.15, LAMINATE),
-    b(1.62, 0.05, 0.05, 0, 2.18, 0.1, ALUMINUM), b(0.05, 1.18, 0.05, -0.79, 1.03, 0.1, ALUMINUM), b(0.05, 1.18, 0.05, 0.79, 1.03, 0.1, ALUMINUM),
-    b(1.66, 0.2, 0.09, 0, 2.2, 0.055, "#8f8877 r0.5", r=0.02), # The roll that the shutter lives in.
-    b(0.035, 0.62, 0.34, -0.98, 1.04, 0.24, LAMINATE), b(0.035, 0.62, 0.34, 0.98, 1.04, 0.24, LAMINATE),
-    b(0.1, 0.012, 0.26, 0, 1.04, 0.2, STEEL), b(0.42, 0.014, 0.28, 0, 1.038, 0.22, "#77716a r0.35 m0.8", r=0.005),
-    # The clerk's side.
-    b(1.7, 0.035, 0.62, 0, 0.72, -0.42, "#b9aa88 r0.45", r=0.01), b(0.035, 0.72, 0.56, -0.83, 0, -0.42, STEEL), b(0.035, 0.72, 0.56, 0.83, 0, -0.42, STEEL),
-    b(0.36, 0.5, 0.5, 0.62, 0.2, -0.4, "#7c7f6c r0.5", r=0.008), hit(1.7, 0.76, 0.62, 0, 0, -0.42),
-]
+column = [s(0.5, 1.0, 0.5, 0, 0, 0, LAMINATE, r=0.012), s(0.44, 1.6, 0.44, 0, 1.0, 0, WALL, r=0.012), b(0.52, 0.09, 0.52, 0, 0, 0, DARK, r=0.008), b(0.53, 0.05, 0.53, 0, 0.98, 0, "#8a7456 r0.5", r=0.014), b(0.508, 0.014, 0.508, 0, 0.967, 0, "#6f5b42 r0.5", r=0.005)]
 
-column = [s(0.5, 1.03, 0.5, 0, 0, 0, LAMINATE, r=0.02), s(0.44, 1.6, 0.44, 0, 1.0, 0, WALL), b(0.52, 0.09, 0.52, 0, 0, 0, DARK), b(0.51, 0.04, 0.51, 0, 1.0, 0, "#8a7456 r0.5")]
-
-post = [lathe([[0, 0], [0.17, 0], [0.17, 0.02], [0.14, 0.04], [0.035, 0.055], [0.03, 0.07], [0.03, 0.98], [0.036, 0.99], [0.036, 1.03], [0, 1.04]], 0, 0, 0, "#8d8878 r0.3 m0.85"),
-        hit(0.09, 1.04, 0.09, 0, 0, 0)]
-
-
-def table(w, d, h, top, leg, r=0.02):
-    x, z = w / 2 - 0.06, d / 2 - 0.06
-    return [s(w, 0.035, d, 0, h - 0.035, 0, top, r=0.012)] + [b(0.035, h - 0.035, 0.035, i * x, 0, j * z, leg) for i in (-1, 1) for j in (-1, 1)] + [hit(w - 0.05, h - 0.04, d - 0.05, 0, 0, 0)]
-
-
-def shelves(w, h, d, count, mat):
-    """An open steel rack."""
-    parts = [s(w, 0.025, d, 0, 0.12 + i * (h - 0.16) / (count - 1), 0, mat) for i in range(count)]
-    return parts + [b(0.035, h, 0.035, i * (w / 2), 0, j * (d / 2 - 0.02), mat) for i in (-1, 1) for j in (-1, 1)] + [b(w, h - 0.12, 0.01, 0, 0.12, -d / 2, "#8a8878 r0.6")]
+def table(w, d, h):
+    """The solid shape of a table."""
+    return hit(w - 0.05, h - 0.04, d - 0.05, 0, 0, 0)
 
 
 wprops("waiting", {
     **lengths(10, 8.2, 6.8, 7.8, 3.7, 6.2, 2.4, 3.9, 1.6, 1.1, 4.4, 10.8, 5.8, 1.7),
-    "waiting_beam": prop(bolted, script=script("chairs"), seats=[{"at": [x, 0.45, 0.02], "size": [0.54, 0.9, 0.56]} for x in SEATS]),
+    "waiting_beam": prop(bolted, models=[art("seats")], script=script("chairs"), seats=[{"at": [x, 0.45, 0.02], "size": [0.54, 0.9, 0.56]} for x in SEATS]),
     "waiting_column": prop(column),
-    "waiting_window": prop(module, script=script("window")),
+    "waiting_window": prop([*module], models=[art("counter")], script=script("window")),
     "waiting_skylight": prop([b(19.2, 0.02, 4.8, 0, 0.03, 0, "waiting_luminous"), b(19.3, 0.05, 0.05, 0, 0, 2.42, ALUMINUM), b(19.3, 0.05, 0.05, 0, 0, -2.42, ALUMINUM),
                               b(0.05, 0.05, 4.8, 9.62, 0, 0, ALUMINUM), b(0.05, 0.05, 4.8, -9.62, 0, 0, ALUMINUM)]),
-    "waiting_display": prop([b(3.3, 0.5, 0.16, 0, 0, 0, "#2a2520 r0.5", r=0.03), b(0.04, 0.12, 0.04, -1.2, 0.49, 0, STEEL), b(0.04, 0.12, 0.04, 1.2, 0.49, 0, STEEL)], script=script("display")),
-    "waiting_dispenser": prop([lathe([[0, 0], [0.2, 0], [0.2, 0.025], [0.05, 0.05], [0.035, 0.08], [0.035, 0.95], [0, 0.95]], 0, 0, 0, "#8d8878 r0.3 m0.85"),
-                               b(0.24, 0.3, 0.16, 0, 0.93, 0, "#b8452e r0.35", r=0.05), b(0.1, 0.05, 0.05, 0, 0.93, 0.07, "#2a2520 r0.5", r=0.015), hit(0.3, 1.24, 0.3, 0, 0, 0)], script=script("dispenser")),
-    "waiting_post": prop(post, script=script("rope")),
+    "waiting_display": prop([], models=[art("display")], script=script("display")),
+    "waiting_dispenser": prop([hit(0.3, 1.24, 0.3, 0, 0, 0)], models=[art("dispenser")], script=script("dispenser")),
+    "waiting_post": prop([hit(0.09, 1.04, 0.09, 0, 0, 0)], models=[art("post")], script=script("rope")),
     "waiting_sign": prop([], script=script("sign")),
-    "waiting_placard": prop([lathe([[0, 0], [0.17, 0], [0.17, 0.02], [0.03, 0.05], [0.018, 0.07], [0.018, 1.0], [0, 1.0]], 0, 0, 0, "#8d8878 r0.3 m0.85"),
-                             b(0.44, 0.34, 0.025, 0, 1.0, 0, "#2a2520 r0.5", r=0.01), hit(0.3, 1.2, 0.2, 0, 0, 0)], script=script("placard")),
-    "waiting_clock": prop([cyl(0.36, 0.05, 0, -0.025, 0.025, "#3b3026 r0.4", turn=[90, 0, 0]), cyl(0.33, 0.004, 0, -0.002, 0.052, "#ece6d2 r0.5", turn=[90, 0, 0])], script=script("clock")),
-    "waiting_plant": prop([lathe([[0, 0], [0.14, 0], [0.19, 0.34], [0.2, 0.36], [0.17, 0.36], [0.165, 0.31], [0, 0.31]], 0, 0, 0, "#8b5a35 r0.6"), hit(0.34, 0.9, 0.34, 0, 0, 0)], script=script("plant")),
-    "waiting_leaflets": prop([b(0.9, 0.04, 0.3, 0, 0.72, 0.1, LAMINATE), s(0.95, 1.0, 0.06, 0, 0.72, 0.03, LAMINATE, r=0.01), b(0.9, 0.05, 0.12, 0, 1.18, 0.1, LAMINATE), b(0.9, 0.1, 0.01, 0, 0.76, 0.24, "#cfe0dc r0.1 a0.3"), b(0.9, 0.1, 0.01, 0, 1.22, 0.155, "#cfe0dc r0.1 a0.3")]),
-    "waiting_ledge": prop([s(1.7, 0.03, 0.62, 0, 1.04, 0, "#cdbf9f r0.35", r=0.01, turn=[0, 0, 0]), b(1.7, 0.2, 0.03, 0, 1.07, 0, LAMINATE), b(0.06, 1.04, 0.4, -0.7, 0, 0, LAMINATE), b(0.06, 1.04, 0.4, 0.7, 0, 0, LAMINATE),
-                           b(1.4, 0.05, 0.1, 0, 0.3, 0, STEEL), hit(1.7, 1.06, 0.5, 0, 0, 0)], script=script("ledge")),
-    "waiting_stamps": prop([*table(1.5, 0.75, 0.96, "#cdbf9f r0.35", STEEL), b(1.44, 0.06, 0.02, 0, 0.96, -0.35, LAMINATE)], script=script("stamps")),
-    "waiting_phone": prop([b(0.5, 0.75, 0.02, 0, 0, 0.01, LAMINATE), b(0.03, 0.75, 0.3, -0.26, 0, 0.15, LAMINATE), b(0.03, 0.75, 0.3, 0.26, 0, 0.15, LAMINATE),
-                           b(0.23, 0.3, 0.075, 0, 0.3, 0.055, "#c2b48f r0.35", r=0.02), b(0.5, 0.03, 0.24, 0, 0.06, 0.13, "#cdbf9f r0.35")], script=script("phone")),
-    "waiting_television": prop([b(0.05, 0.35, 0.05, 0, 0.5, 0.08, STEEL), b(0.5, 0.03, 0.4, 0, -0.02, 0.27, STEEL), b(0.05, 0.05, 0.3, 0, 0.72, 0.18, STEEL), b(0.05, 0.75, 0.03, 0, -0.02, 0.09, STEEL),
-                                b(0.72, 0.54, 0.4, 0, 0.01, 0.3, LAMINATE, r=0.02), b(0.52, 0.42, 0.02, -0.08, 0.07, 0.5, "#1c1916 r0.35", r=0.01), b(0.12, 0.42, 0.015, 0.26, 0.07, 0.505, "#7d7768 r0.4 m0.5")], script=script("television")),
-    "waiting_beads": prop([*[cyl(0.05, 0.4, x, 0, z, TEAL) for x in (-0.38, 0.38) for z in (-0.24, 0.24)], s(0.95, 0.05, 0.65, 0, 0.4, 0, "#c69a5e r0.5", r=0.02), hit(0.9, 0.4, 0.6, 0, 0, 0)], script=script("beads")),
-    "waiting_small_chair": prop([s(0.3, 0.03, 0.28, 0, 0.27, 0, ORANGE, r=0.012), b(0.3, 0.2, 0.025, 0, 0.36, -0.14, ORANGE, r=0.012, turn=[-6, 0, 0]),
-                                 *[b(0.022, 0.27, 0.022, x, 0, z, STEEL) for x in (-0.12, 0.12) for z in (-0.11, 0.11)], *[b(0.02, 0.2, 0.02, x, 0.28, -0.13, STEEL) for x in (-0.12, 0.12)]],
-                                merge=True, seats=[{"at": [0, 0.3, 0.02], "size": [0.34, 0.62, 0.36]}]),
-    "waiting_low_table": prop(table(1.1, 0.6, 0.42, LAMINATE, STEEL), merge=True),
-    "waiting_urn": prop([*table(1.2, 0.55, 0.8, "#cdbf9f r0.35", STEEL), lathe([[0, 0], [0.13, 0], [0.14, 0.02], [0.14, 0.42], [0.12, 0.45], [0.05, 0.49], [0.02, 0.5], [0.02, 0.53], [0, 0.53]], -0.2, 0.8, -0.05, "#b5b0a4 r0.25 m0.9"),
-                         b(0.05, 0.03, 0.09, -0.2, 0.87, 0.12, "#2a2520 r0.4"), b(0.2, 0.012, 0.14, -0.2, 0.8, 0.17, STEEL)], script=script("urn")),
-    "waiting_radiator": prop([*[b(0.05, 0.62, 0.14, -0.54 + i * 0.09, 0.1, 0.12, "#cfc5ad r0.45", r=0.02) for i in range(13)], b(1.14, 0.04, 0.04, 0, 0.62, 0.12, "#cfc5ad r0.45"), b(1.14, 0.04, 0.04, 0, 0.14, 0.12, "#cfc5ad r0.45"),
-                              b(0.04, 0.16, 0.04, 0.62, 0, 0.12, STEEL), b(0.1, 0.04, 0.04, 0.6, 0.15, 0.12, STEEL), hit(1.2, 0.72, 0.2, 0, 0, 0.12)], script=script("radiator")),
-    "waiting_suggestions": prop([b(0.32, 0.3, 0.16, 0, 0, 0.08, LAMINATE, r=0.008), b(0.2, 0.012, 0.03, 0, 0.297, 0.1, "#17130f r0.9"), b(0.62, 0.46, 0.015, 0.0, 0.42, 0.008, "#a5794a r0.95")], script=script("suggestions")),
-    "waiting_board": prop([b(1.9, 1.05, 0.03, 0, 0, 0.015, LAMINATE), b(1.8, 0.95, 0.01, 0, 0.05, 0.031, "#a5794a r0.95")], merge=True),
-    "waiting_camera": prop([lathe([[0, 0], [0.2, 0], [0.2, 0.02], [0.04, 0.05], [0.03, 0.07], [0.03, 1.3], [0, 1.3]], 0, 0, 0, "#8d8878 r0.3 m0.85"), b(0.3, 0.24, 0.3, 0, 1.3, 0, "#7c7f6c r0.45", r=0.02),
-                            cyl(0.11, 0.09, 0, 1.38, 0.17, "#1c1916 r0.35", turn=[90, 0, 0]), cyl(0.08, 0.01, 0, 1.42, 0.218, "#26324a r0.08 m0.4", turn=[90, 0, 0]), b(0.24, 0.12, 0.05, 0, 1.56, 0.08, "#f2ecd8 r0.3 g0.2", r=0.01), hit(0.36, 1.6, 0.36, 0, 0, 0)], script=script("camera")),
+    "waiting_placard": prop([hit(0.3, 1.2, 0.2, 0, 0, 0)], models=[art("placard")], script=script("placard")),
+    "waiting_clock": prop([], models=[art("clock")], script=script("clock")),
+    "waiting_plant": prop([hit(0.34, 0.9, 0.34, 0, 0, 0)], models=[art("plant/pot")], script=script("plant")),
+    "waiting_leaflets": prop([hit(0.95, 1.0, 0.06, 0, 0.72, 0.03)], models=[art("leaflets")]),
+    "waiting_ledge": prop([hit(1.7, 1.06, 0.5, 0, 0, 0)], models=[art("ledge")], script=script("ledge")),
+    "waiting_stamps": prop([table(1.5, 0.75, 0.96)], models=[art("stamp_table")], script=script("stamps")),
+    "waiting_phone": prop([], models=[art("phone")], script=script("phone")),
+    "waiting_television": prop([], models=[art("television")], script=script("television")),
+    "waiting_beads": prop([hit(0.9, 0.4, 0.6, 0, 0, 0)], models=[art("beads")], script=script("beads")),
+    "waiting_small_chair": prop([hit(0.3, 0.3, 0.28, 0, 0, 0)], models=[art("small_chair")], seats=[{"at": [0, 0.3, 0.02], "size": [0.34, 0.62, 0.36]}]),
+    "waiting_low_table": prop([table(1.1, 0.6, 0.42)], models=[art("low_table")]),
+    "waiting_urn": prop([table(1.2, 0.55, 0.8)], models=[art("urn")], script=script("urn")),
+    "waiting_radiator": prop([hit(1.2, 0.72, 0.2, 0, 0, 0.12)], models=[art("radiator")], script=script("radiator")),
+    "waiting_suggestions": prop([], models=[art("suggestions")], script=script("suggestions")),
+    "waiting_board": prop([], models=[art("board")]),
+    "waiting_camera": prop([hit(0.36, 1.6, 0.36, 0, 0, 0)], models=[art("camera")], script=script("camera")),
     "waiting_backdrop": prop([b(2.2, 2.35, 0.02, 0, 0.1, 0.01, "#93aeb0 r0.95")], script=script("backdrop")),
-    "waiting_eyes": prop([*table(0.9, 0.6, 0.86, "#cdbf9f r0.35", STEEL), b(0.16, 0.3, 0.2, 0, 0.86, 0.02, "#7c7f6c r0.4", r=0.03), b(0.34, 0.16, 0.24, 0, 1.14, 0.02, "#7c7f6c r0.4", r=0.05),
-                          cyl(0.055, 0.05, -0.05, 1.19, 0.15, "#1c1916 r0.3", turn=[90, 0, 0]), cyl(0.055, 0.05, 0.05, 1.19, 0.15, "#1c1916 r0.3", turn=[90, 0, 0])], script=script("eyes")),
-    "waiting_console": prop([*table(1.6, 0.7, 0.74, "#b9aa88 r0.45", STEEL), b(0.62, 0.05, 0.36, 0, 0.74, 0.02, "#7c7f6c r0.45", r=0.015), b(0.62, 0.13, 0.05, 0, 0.77, -0.16, "#7c7f6c r0.45", r=0.015)], script=script("console")),
-    "waiting_rolodex": prop([b(0.17, 0.02, 0.14, 0, 0, 0, "#2a2520 r0.4", r=0.008), b(0.012, 0.09, 0.03, -0.075, 0.015, 0, "#2a2520 r0.4"), b(0.012, 0.09, 0.03, 0.075, 0.015, 0, "#2a2520 r0.4"),
-                             cyl(0.035, 0.02, -0.095, 0.08, 0, "#2a2520 r0.4", turn=[0, 0, 90]), cyl(0.035, 0.02, 0.095, 0.08, 0, "#2a2520 r0.4", turn=[0, 0, 90])], script=script("rolodex")),
+    "waiting_eyes": prop([table(0.9, 0.6, 0.86)], models=[art("eyes")], script=script("eyes")),
+    "waiting_console": prop([table(1.6, 0.7, 0.74)], models=[art("console")], script=script("console")),
+    "waiting_rolodex": prop([], models=None, script=script("rolodex")),
     "waiting_personnel": prop([b(1.5, 1.15, 0.025, 0, 0, 0.012, LAMINATE), b(1.4, 1.03, 0.01, 0, 0.06, 0.028, "#2a2520 r0.9")], script=script("personnel")),
-    "waiting_drawers": prop([s(1.22, 2.3, 0.4, 0, 0, 0.2, "#7a5636 r0.5"), b(1.24, 0.08, 0.42, 0, 0, 0.2, DARK)], script=script("drawers")),
-    "waiting_files": prop([s(0.46, 1.34, 0.6, 0, 0, 0, "#7c7f6c r0.5", r=0.008)], script=script("files")),
-    "waiting_desk": prop([*table(1.5, 0.75, 0.75, "#b9aa88 r0.45", STEEL), b(0.4, 0.6, 0.6, 0.5, 0.12, 0, "#7c7f6c r0.5", r=0.008)], merge=True),
-    "waiting_trays": prop([b(0.26, 0.012, 0.34, 0, 0.0, 0, STEEL), b(0.26, 0.012, 0.34, 0, 0.09, 0, STEEL), *[b(0.008, 0.12, 0.008, x, 0, z, STEEL) for x in (-0.126, 0.126) for z in (-0.16, 0.16)],
-                           b(0.21, 0.05, 0.29, 0, 0.012, 0, "#e4dac2 r0.9"), b(0.21, 0.012, 0.29, 0.006, 0.102, 0.008, "#d9c79c r0.9", turn=[0, 3, 0]), b(0.21, 0.006, 0.29, -0.004, 0.114, 0, "#ece4cf r0.9", turn=[0, -2, 0])], merge=True),
-    "waiting_pencils": prop([cyl(0.075, 0.1, 0, 0, 0, "#7a4a30 r0.4"), cyl(0.066, 0.002, 0, 0.0995, 0, "#1c1510 r0.9"), *[cyl(0.007, 0.17, x, 0.02, z, m, turn=[a, 0, c]) for x, z, a, c, m in ((0.01, 0.012, 8, -7, "#d29a2f r0.5"), (-0.014, 0.0, -5, 9, "#2f5250 r0.5"), (0.0, -0.014, -9, -3, "#a8362b r0.5"))]], merge=True),
+    "waiting_drawers": prop([hit(1.22, 2.3, 0.4, 0, 0, 0.2)], models=[art("drawers")], script=script("drawers")),
+    "waiting_files": prop([hit(0.46, 1.34, 0.6, 0, 0, 0)], models=[art("cabinet")], script=script("files")),
+    "waiting_desk": prop([table(1.5, 0.75, 0.75)], models=[art("desk")]),
+    "waiting_trays": prop([], models=[art("trays")]),
+    "waiting_pencils": prop([], models=[art("pencils")]),
     "waiting_record": prop([], script=script("record")),
-    "waiting_lamp": prop([lathe([[0, 0], [0.08, 0], [0.08, 0.015], [0.012, 0.03], [0.009, 0.05], [0.009, 0.32], [0, 0.32]], 0, 0, 0, "#8d8878 r0.3 m0.85")], script=script("lamp")),
-    "waiting_shelves": prop(shelves(2.6, 2.0, 0.45, 5, "#7c7f6c r0.5"), merge=True),
+    "waiting_lamp": prop([], models=[art("lamp")], script=script("lamp")),
+    "waiting_shelves": prop([hit(2.6, 0.045, 0.45, 0, 0.1 + i * 0.46, 0) for i in range(5)] + [hit(0.04, 2.0, 0.45, i * 1.3, 0, 0) for i in (-1, 1)], models=[art("rack")]),
+    **{f"waiting_chair_{color}": prop([hit(0.42, 0.45, 0.42, 0, 0, 0)], models=[art("chair_" + color)], seats=[{"at": [0, 0.53, 0], "yaw": 180, "size": [0.62, 1.05, 0.66]}]) for color in ("brown", "rust", "mustard")},
     "waiting_lost": prop([], script=script("lost")),
     "waiting_hum": prop([], script=script("hum")),
     "waiting_corridor": prop([], script=script("corridor")),
     "waiting_belt": prop([], script=script("rope")),
     "waiting_magazine_interval": {"scene": "res://game/stations/magazine_waiting_interval.tscn", "boxes": []},
     "waiting_magazine_lane": {"scene": "res://game/stations/magazine_waiting_lane.tscn", "boxes": []},
-})
+}, apart=True)
 kit = json.loads((R / "data/props/waiting.json").read_text())
 for entry in kit["props"].values():
     if "scene" in entry:
         del entry["boxes"]
-    elif len(entry["boxes"]) > 2: # One mesh draws much faster than many.
+    elif sum(one["material"] != "none" for one in entry["boxes"]) > 2: # One mesh draws much faster than many.
         entry["merge"] = True
 (R / "data/props/waiting.json").write_text(json.dumps(kit, indent=1) + "\n")
 
@@ -221,7 +192,7 @@ props = [
     # Room A
     D("dado_a1", 10.8, 11.5, -9.9), D("dado_a2", 1.7, 19.0, -9.9), D("dado_a4", 4.4, 8.75, -5.3, 180), D("dado_a5", 5.8, 16.0, -5.3, 180), D("dado_a3", 4.4, 6.1, -7.6, 90),
     P("backdrop", "waiting_backdrop", 19.84, -7.6, -90), P("camera", "waiting_camera", 16.4, -7.6, 90),
-    P("eyes", "waiting_eyes", 8.6, -7.6, -90), P("eye_stool", "office80_chair_mustard", 9.45, -7.6, 90),
+    P("eyes", "waiting_eyes", 8.6, -7.6, -90), P("eye_stool", "waiting_chair_mustard", 9.45, -7.6, 90),
     P("a_seats", "waiting_beam", 12.9 - 3.5, -5.65, 180, seed=70), P("plant_a", "waiting_plant", 6.6, -5.7, seed=11),
     P("sign_b", "waiting_sign", 17.5, -9.88, 0, 2.2, text="B   LOST PROPERTY", size=[1.7, 0.2], points=0.09),
     # Room B
@@ -229,17 +200,17 @@ props = [
     *[P(f"lost_{i + 1}", "waiting_lost", x, z, yaw, y, thing=t) for i, (t, x, y, z, yaw) in enumerate([
         ("umbrella", 8.6, 1.105, -14.5, 80), ("glove_left", 9.6, 1.105, -14.42, 10), ("glove_other", 12.0, 1.105, -14.42, -14), ("key", 12.9, 1.105, -14.4, 30), ("violin", 15.6, 1.105, -14.5, 90),
         ("hat", 8.7, 1.565, -14.5, 0), ("shell", 12.4, 1.565, -14.45, 40), ("page", 15.2, 1.565, -14.45, 6), ("lunchbox", 16.2, 1.565, -14.5, -10), ("shoe", 9.6, 0.645, -14.45, 20), ("clock", 13.0, 0.645, -14.45, 0), ("envelope", 15.4, 0.645, -14.45, 0)])],
-    P("lost_desk", "waiting_desk", 17.6, -12.3, 180), P("lost_chair", "office80_chair_brown", 17.6, -13.2, 180), P("lost_ledger", "document", 17.75, -12.35, 180, 0.75, text="waiting/ledger"), P("lost_lamp", "waiting_lamp", 17.1, -12.45, 180, 0.75),
+    P("lost_desk", "waiting_desk", 17.6, -12.3, 180), P("lost_chair", "waiting_chair_brown", 17.6, -13.2, 180), P("lost_ledger", "document", 17.75, -12.35, 180, 0.75, text="waiting/ledger"), P("lost_lamp", "waiting_lamp", 17.1, -12.45, 180, 0.75),
     P("sign_c", "waiting_sign", 6.12, -12.7, 90, 2.2, text="C   RECORDS", size=[1.2, 0.2], points=0.09),
     # Room C
     *[P(f"files_{r + 1}_{c + 1}", "waiting_files", -4.75 + c * 0.47, z, 0 if r == 0 else 0, first=(r * 8 + c) * 4) for r, z in enumerate((-14.5,)) for c in range(8)],
-    P("record_desk", "waiting_desk", -0.4 + 0.2, -10.4, 180), P("record_chair", "office80_chair_rust", -0.2, -11.35, 180), P("record", "waiting_record", -0.25, -10.45, 180, 0.75), P("record_lamp", "waiting_lamp", 0.35, -10.55, 180, 0.75),
+    P("record_desk", "waiting_desk", -0.4 + 0.2, -10.4, 180), P("record_chair", "waiting_chair_rust", -0.2, -11.35, 180), P("record", "waiting_record", -0.25, -10.45, 180, 0.75), P("record_lamp", "waiting_lamp", 0.35, -10.55, 180, 0.75),
     P("record_plant", "waiting_plant", 5.4, -8.2, seed=12), P("record_seats", "waiting_beam", 3.4, -8.1, 180, seed=71), P("record_clock", "waiting_clock", -0.2, -7.77, 180, 1.95),
     # Behind the windows
-    *[P(f"clerk_chair_{i + 1}", ("office80_chair_brown", "office80_chair_rust", "office80_chair_mustard")[i % 3], x - 0.15, 11.95, (4, -8, 12, 0, 24, -5, 160, 3)[i]) for i, x in enumerate(WINDOWS)],
+    *[P(f"clerk_chair_{i + 1}", ("waiting_chair_brown", "waiting_chair_rust", "waiting_chair_mustard")[i % 3], x - 0.15, 11.95, (4, -8, 12, 0, 24, -5, 160, 3)[i]) for i, x in enumerate(WINDOWS)],
     *[P(f"trays_{i + 1}", "waiting_trays", x + 0.62, 11.0, (3, -6, 90, 0, 5, -3, 88, -8)[i], 0.755) for i, x in enumerate(WINDOWS)],
     *[P(f"pencils_{i}", "waiting_pencils", x - 0.35, 10.95, i * 40, 0.755) for i, x in ((1, 14), (3, 6), (5, -2), (6, -6), (8, -14))],
-    P("console", "waiting_console", 0, 11.12), P("console_chair", "office80_chair_brown", 0, 11.95),
+    P("console", "waiting_console", 0, 11.12), P("console_chair", "waiting_chair_brown", 0, 11.95),
     P("rolodex", "waiting_rolodex", 0.55, 11.1, 0, 0.74),
     P("personnel", "waiting_personnel", 19.84, 13.2, -90, 1.0),
     *[P(f"cabinet_{i + 1}", "waiting_files", x, 14.5, 180, first=100 + i * 4) for i, x in enumerate((12, 4, -4, -12))],
@@ -252,7 +223,7 @@ props = [
     *[P(f"drawers_w{i + 1}", "waiting_drawers", -19.85, z, 90, bank=i) for i, z in enumerate((11.34, 12.57, 13.8))],
     *[P(f"drawers_s{i + 1}", "waiting_drawers", x, 14.85, 180, bank=3 + i) for i, x in enumerate((-18.4, -17.16))],
     *[P(f"drawers_n{i + 1}", "waiting_drawers", x, 10.7, 0, bank=5 + i) for i, x in enumerate((-18.4, -17.16))],
-    P("custody_table", "waiting_low_table", -17.75, 12.75, 90), P("custody_lamp", "waiting_lamp", -17.75, 12.5, 90, 0.42), P("custody_chair", "office80_chair_brown", -17.0, 12.75, 90),
+    P("custody_table", "waiting_low_table", -17.75, 12.75, 90), P("custody_lamp", "waiting_lamp", -17.75, 12.5, 90, 0.42), P("custody_chair", "waiting_chair_brown", -17.0, 12.75, 90),
     # What it all sounds like
     *[P(f"hum_{i + 1}", "waiting_hum", x, z, y=2.5, tone="loop_waiting_hall", volume=-13.0, reach=22.0, rests=0.75) for i, (x, z) in enumerate(((-10, 5), (10, 5)))],
     P("hum_tube", "waiting_hum", -12.0, -1.8, y=2.5, tone="loop_waiting_tube", volume=-22.0, reach=6.0, rests=1.0),

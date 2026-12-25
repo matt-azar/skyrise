@@ -6,7 +6,7 @@ extends TestSuite
 ## Loads the floor once and returns the prop with this node name, such as "OrganConsole".
 func enter(prop: String, level := 76) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(level)
 	if game.floors.level < 75 or game.floors.level > 79:
 		await game.floors.load_floor(level)
 		game.elevator.place_at(level)

@@ -169,9 +169,7 @@ func test_diner_show_speakers() -> void:
 
 
 func _enter() -> DinerShow:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	await settle()
 	return DinerShow.of(game.floors.floor_root)
 

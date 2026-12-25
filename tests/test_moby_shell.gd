@@ -3,8 +3,7 @@ extends MobySuite
 
 
 func test_moby_log_is_kept() -> void:
-	await start_game()
-	await game.floors.load_floor(55)
+	await start_on(55)
 	await physics_frames(3)
 	Pequod.enter(ship(), "chowder")
 	Pequod.enter(ship(), "chowder")

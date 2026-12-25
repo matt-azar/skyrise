@@ -24,10 +24,7 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	var front := WaitingKit.join([[Blocks.rounded_mesh(Vector3(CELL.x - 0.008, CELL.y - 0.008, 0.014), 0.004, "#8f6540 r0.5"), Transform3D.IDENTITY],
-		[Blocks.box_mesh(Vector3(0.07, 0.034, 0.003), "#e6dcc0 r0.8"), WaitingKit.at(0, 0.03, 0.0085)],
-		[Blocks.box_mesh(Vector3(0.078, 0.004, 0.006), "#a88a4c r0.35 m0.8"), WaitingKit.at(0, 0.012, 0.009)],
-		[Blocks.rounded_mesh(Vector3(0.022, 0.022, 0.024), 0.009, "#a88a4c r0.35 m0.8"), WaitingKit.at(0, -0.028, 0.018)]])
+	var front := WaitingKit.model("drawers/parts", "front")
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.mesh = front
@@ -40,9 +37,7 @@ func _ready() -> void:
 	add_child(_fronts)
 	_drawer = pivot(Vector3.ZERO)
 	part(front, Vector3.ZERO, _drawer)
-	part(WaitingKit.join([[Blocks.box_mesh(Vector3(CELL.x - 0.03, 0.006, 0.26), "#6a4a2c r0.8"), WaitingKit.at(0, -0.07, -0.13)],
-		[Blocks.box_mesh(Vector3(0.006, 0.1, 0.26), "#6a4a2c r0.8"), WaitingKit.at(-0.08, -0.03, -0.13)],
-		[Blocks.box_mesh(Vector3(0.006, 0.1, 0.26), "#6a4a2c r0.8"), WaitingKit.at(0.08, -0.03, -0.13)]]), Vector3.ZERO, _drawer)
+	part(WaitingKit.model("drawers/parts", "body"), Vector3.ZERO, _drawer)
 	_slip = part(Blocks.box_mesh(Vector3(0.1, 0.002, 0.07), WaitingKit.PAPER), Vector3(0.005, -0.06, -0.08), _drawer)
 	_drawer.hide()
 	if bank == MINE.x:

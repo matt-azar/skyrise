@@ -10,6 +10,8 @@ const float HIGH = 2.6;
 uniform sampler2D floor_picture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D ceiling_picture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D wood_picture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D plaster_picture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D plaster_bumps : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float base_y = 0.0; // The floor's height in the world.
 uniform int shift = 0;
 
@@ -47,7 +49,7 @@ vec3 wall_color(vec3 p) {
 	if (p.y < 1.03) {
 		return vec3(0.25, 0.175, 0.095);
 	}
-	return paint;
+	return paint * texture(plaster_picture, vec2(p.x, -p.y) / 1.2).rgb * 1.09;
 }
 
 int door_kind(int n, int north) { // 0 dark, 1 warm, 2 cool, 3 warm with somebody's coat.

@@ -11,12 +11,12 @@ var _lights: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	for i: int in 3:
-		var at := Vector3((i - 1) * 0.11, 0, 0.03)
+		var at := Vector3((i - 1) * 0.11, 0, 0.0245)
 		var lever := pivot(at)
-		rounded(Vector3(0.018, 0.045, 0.018), 0.006, Vector3(0, 0, 0.018), "#e8e4d8 r0.4", lever)
+		part(RestStopParts.mesh("switches", "lever"), Vector3.ZERO, lever)
 		_levers.append(lever)
-		words(NAMES[i], 0.022, at + Vector3(0, -0.055, -0.001), Color(0.08, 0.1, 0.1), "sign")
-		_lights.append(ball(0.007, at + Vector3(0, 0.055, 0), "#ff6a28 g3 r0.3"))
+		words(NAMES[i], 0.022, at + Vector3(0, -0.055, -0.0062), Color(0.08, 0.1, 0.1), "sign")
+		_lights.append(ball(0.007, at + Vector3(0, 0.055, -0.004), "#ff6a28 g3 r0.3"))
 		_handles.append(handle("", Vector3(0.1, 0.15, 0.07), at, func(_player: Player) -> void:
 			var now := not is_on(i)
 			sound("reststop_toggle", at, -6.0, 1.0 if now else 0.9)

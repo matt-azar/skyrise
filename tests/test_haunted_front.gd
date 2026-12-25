@@ -169,9 +169,7 @@ func test_haunted_front_upstairs() -> void:
 
 
 func _go_to(id: String, spot: Vector3, level := 66) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(level)
-	game.elevator.place_at(level)
+	await start_on(level)
 	var prop := _prop(id)
 	if prop != null:
 		var ground := Vector3(prop.global_position.x, Building.elevation(level) + 0.02, prop.global_position.z)
