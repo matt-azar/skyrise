@@ -199,6 +199,11 @@ func _physics_process(delta: float) -> void:
 		_game.elevator.held = true
 
 
+## Whether the player stands on the level that is loaded, and isn't still on the way to it.
+func player_is_here() -> bool:
+	return _game.playing and not crossing and _game.elevator.destination == 0
+
+
 func elevator() -> Elevator:
 	return _game.elevator
 
