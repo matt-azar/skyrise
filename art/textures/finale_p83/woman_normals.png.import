@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bo7f41e4kgb77"
+path="res://.godot/imported/woman_normals.png-ed5658f2de2534b3a699a7f7b98d69d9.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://art/textures/finale_p83/woman_normals.png"
+dest_files=["res://.godot/imported/woman_normals.png-ed5658f2de2534b3a699a7f7b98d69d9.ctex"]
 
 [params]
 

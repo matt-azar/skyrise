@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://da5wmnqijsgd5"
+path="res://.godot/imported/crier_places.png-6ad16848d8e46f51b153228287059adb.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://art/textures/finale_p83/crier_places.png"
+dest_files=["res://.godot/imported/crier_places.png-6ad16848d8e46f51b153228287059adb.ctex"]
 
 [params]
 

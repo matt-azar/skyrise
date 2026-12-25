@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://byie4pwbxtkxf"
+path="res://.godot/imported/youth_places.png-56b37cdc1881b4e2a43dc80d53a32c7d.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://art/textures/finale_p83/youth_places.png"
+dest_files=["res://.godot/imported/youth_places.png-56b37cdc1881b4e2a43dc80d53a32c7d.ctex"]
 
 [params]
 

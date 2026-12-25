@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bc6cktalp448h"
+path="res://.godot/imported/man_normals.png-2521e447dabcec68082fd06e58356536.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://art/textures/finale_p83/man_normals.png"
+dest_files=["res://.godot/imported/man_normals.png-2521e447dabcec68082fd06e58356536.ctex"]
 
 [params]
 

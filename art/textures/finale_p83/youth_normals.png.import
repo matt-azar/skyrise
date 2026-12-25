@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bvsne8jj5dooi"
+path="res://.godot/imported/youth_normals.png-ae1bfe36e193dc92956d37e350b60a6d.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://art/textures/finale_p83/youth_normals.png"
+dest_files=["res://.godot/imported/youth_normals.png-ae1bfe36e193dc92956d37e350b60a6d.ctex"]
 
 [params]
 

@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://c7545tu1fdsal"
+path="res://.godot/imported/crier_normals.png-519ffa2cc7c5b09b5018a60962b12311.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://art/textures/finale_p83/crier_normals.png"
+dest_files=["res://.godot/imported/crier_normals.png-519ffa2cc7c5b09b5018a60962b12311.ctex"]
 
 [params]
 

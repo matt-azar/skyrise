@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://b4c8fmfr2easn"
+path="res://.godot/imported/old_places.png-ad22ffe77cada106b73bd464c195b241.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://art/textures/finale_p83/old_places.png"
+dest_files=["res://.godot/imported/old_places.png-ad22ffe77cada106b73bd464c195b241.ctex"]
 
 [params]
 

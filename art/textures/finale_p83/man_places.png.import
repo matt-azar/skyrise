@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://ck2pint8286j2"
+path="res://.godot/imported/man_places.png-9dacaa5e1cdfbe5fdeb047994fe9301e.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://art/textures/finale_p83/man_places.png"
+dest_files=["res://.godot/imported/man_places.png-9dacaa5e1cdfbe5fdeb047994fe9301e.ctex"]
 
 [params]
 

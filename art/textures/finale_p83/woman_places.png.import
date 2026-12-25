@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://hht32xixrovq"
+path="res://.godot/imported/woman_places.png-0ac5dba694e2954cd32e0eac80b104ef.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://art/textures/finale_p83/woman_places.png"
+dest_files=["res://.godot/imported/woman_places.png-0ac5dba694e2954cd32e0eac80b104ef.ctex"]
 
 [params]
 
