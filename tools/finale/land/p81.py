@@ -318,8 +318,9 @@ def places():
     line = np.min(np.hypot(p[:, None, 0] - SLABS.line[None, :, 0], p[:, None, 2] - SLABS.line[None, :, 1]), axis=1)
     p = p[line > 0.35]
     data = {"people": PEOPLE, "tufts": np.round(p, 2).tolist(), "line": np.round(SLABS.line, 3).tolist(),
-            "slabs": [{"id": int(i), "at": np.round(SLABS.seeds[i], 3).tolist(), "safe": bool(SLABS.safe[i]), "cell": np.round(SLABS.cell(i) - SLABS.seeds[i], 3).tolist()} for i in np.flatnonzero(SLABS.present)],
-            "pools": [[*q, pool_level(*q)] for q in POOLS], "break": list(BREAK)}
+            "slabs": [{"id": int(i), "at": np.round(SLABS.seeds[i], 3).tolist(), "safe": bool(SLABS.safe[i]), "cell": np.round(SLABS.cell(i) - SLABS.seeds[i], 3).tolist(),
+                       **({"edge": np.round(SLABS.edge(i), 3).tolist()} if SLABS.safe[i] else {})} for i in np.flatnonzero(SLABS.present)],
+            "pools": [[*q, pool_level(*q)] for q in POOLS], "break": list(BREAK), "shore": [np.round(c, 3).tolist() for c in SLABS.shore()]}
     path = ROOT / "data/finale/p81.json"
     path.write_text(json.dumps(data) + "\n")
     print(len(PEOPLE), "people,", len(p), "tufts,", len(data["slabs"]), "slabs")

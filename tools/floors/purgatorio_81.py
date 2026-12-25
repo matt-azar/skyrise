@@ -9,8 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "finale"))
 from p81_plan import FILL, GATE_BACK, GATE_ON, SUN, Slabs
 
 FOLDER = "res://game/props/finale/purgatorio/"
-GRAY = {"sea": -60, "high": "#8f9cb2", "middle": "#aeb8c8", "low": "#d3d9e0", "band": "#f2e6d8", "band_bright": 0.12, "band_high": 0.22, "bright": 0.92, "sun_way": list(SUN), "sun_color": "#fff4e4", "sun_bright": 0.35,
-        "cirrus": 1.0, "heaps": 0.35, "heaps_high": 0.09, "cloud_light": "#d9dee6", "cloud_shade": "#8c97aa", "drift": 1.5, "water": "#33475a", "steep": 0.8, "glitter": 0.55, "haze": 0.00045}
+GRAY = {"sea": -60, "high": "#66758d", "middle": "#97a4b7", "low": "#ccd3db", "band": "#fff3e0", "band_bright": 0.42, "band_high": 0.22, "bright": 0.92, "sun_way": list(SUN), "sun_color": "#fff4e4", "sun_bright": 0.8,
+        "cirrus": 0.8, "heaps": 0.55, "heaps_high": 0.10, "cloud_light": "#e8ebef", "cloud_shade": "#76849b", "drift": 1.5, "water": "#33475a", "steep": 0.8, "glitter": 1.6, "haze": 0.00045}
 SUNNY = {**GRAY, "high": "#2f64a8", "middle": "#7fb0da", "low": "#ffe2bd", "band": "#ffb469", "band_bright": 0.65, "band_high": 0.16, "bright": 1.0, "sun_color": "#ffe6b8", "sun_bright": 1.0,
          "cirrus": 0.42, "heaps": 0.6, "heaps_high": 0.10, "cloud_light": "#fff2dc", "cloud_shade": "#a393a8", "water": "#0f4a66", "glitter": 1.3, "haze": 0.00022}
 
@@ -20,9 +20,9 @@ SHUT = {"tell": ["p81_eyes", "force", True]}
 
 
 def build():
-    stone = {"rock": "deep_rock", "second": "reststop_grass", "second_tint": "#7d8a78", "second_meters": 2.2, "second_depth": 0.4, "meters": 3.4, "depth": 0.9, "bright": 1.25, "shine": 0.05, "shader": FOLDER + "p81_stone.gdshader"}
+    stone = {"rock": "deep_rock", "second": "reststop_grass", "second_tint": "#59645a", "second_meters": 2.2, "second_depth": 0.4, "meters": 3.4, "depth": 0.9, "bright": 1.25, "shine": 0.05, "shader": FOLDER + "p81_stone.gdshader"}
     ground = look(81, [{"model": "p81", **stone}, {"model": "p81_low", **stone}, {"model": "p81_far", **stone, "meters": 9, "second_meters": 7}],
-                  above=("#c3cddf", 0.95), below=("#7f879c", 0.45), key_a={"sun": True, "at": list(SUN), "color": "#e9edf4", "energy": 1.05}, key_b={"sun": True, "at": list(FILL), "color": "#aab6cc", "energy": 0.55},
+                  above=("#aebbd0", 0.62), below=("#7f879c", 0.30), key_a={"sun": True, "at": list(SUN), "color": "#f3f2ee", "energy": 1.7}, key_b={"sun": True, "at": list(FILL), "color": "#aab6cc", "energy": 0.4},
                   fog={"color": "#c4ccd8", "density": 0.0035, "energy": 1.0}, air="#c4ccd8", glow=0.6, exposure=1.0, heavens=GRAY, heavens_after=SUNNY,
                   light_after={"key_a": ["#ffd39a", 3.3], "key_b": ["#e8b79a", 0.5], "above": ["#9fc0ea", 0.85], "below": ["#c79a80", 0.55], "fog": "#f0d9c0"})
     slabs = Slabs()

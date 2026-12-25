@@ -17,12 +17,12 @@ const HAND := preload("res://game/props/finale/purgatorio/p81_hand.gdshader")
 const ANGEL := preload("res://game/props/finale/purgatorio/p81_angel.gdshader")
 const GLORY := preload("res://game/props/finale/purgatorio/p81_glory.gdshader")
 const CLOUDS := preload("res://art/textures/purgatorio_air/clouds.png")
-const MARK := "res://game/props/finale/purgatorio/purgatorio_mark.gd"
 const THICK := 0.6
 const HOLDS := 0.95 ## Seconds that a false slab bears the player.
 const FELL := -2.4 ## Lower than this nobody stands.
 const HAND_SIZE := 14.0
 const LIFT_SECONDS := 2.6
+const CLOSE := 1.0 ## With shut eyes and this near the thread, even a false slab holds.
 const PULL := 1.15 ## How fast someone with shut eyes is drawn back to the thread, at most.
 const DAWN_SECONDS := 7.0
 const ANGEL_AT := Vector3(-0.4, 1.0, -46.6) # Beside the gate, and shows the way in.
@@ -35,6 +35,7 @@ var sunlit := 0.0 ## How far the sun has come through, from 0 to 1.
 var _slabs: Dictionary[int, Node3D] = {}
 var _solids: Dictionary[int, CollisionShape3D] = {}
 var _cells: Dictionary[int, PackedVector2Array] = {} # Around their middles.
+var _edges: Dictionary[int, PackedVector2Array] = {} # Of the safe ones, as they are carved.
 var _at: Dictionary[int, Vector2] = {}
 var _safe: Dictionary[int, bool] = {}
 var _giving: Dictionary[int, float] = {} # How long ago it began to give way.
@@ -51,7 +52,6 @@ var _palm: MeshInstance3D
 var _mists: Array[ShaderMaterial] = []
 var _here := 0 # The point of the thread that is nearest to the player.
 var _last_safe := Vector3.ZERO
-var _last_yaw := 0.0
 var _carried := 0.0 # Seconds left in the hand.
 var _from := Vector3.ZERO
 var _hole := Vector2.ZERO
@@ -104,7 +104,12 @@ func is_carried() -> bool:
 func focus() -> Vector3:
 	if _crossed:
 		return super.focus()
-	return to_global(line[mini(_here + 14, line.size() - 1)] + Vector3.UP * 0.4)
+	return ahead(14)
+
+
+## A place on the thread, some points on from the player.
+func ahead(points: int) -> Vector3:
+	return to_global(line[mini(_here + points, line.size() - 1)] + Vector3.UP * 0.4)
 
 
 func _build() -> void:
@@ -120,6 +125,12 @@ func _build() -> void:
 	var way := Vector3(look.key_a.at[0], look.key_a.at[1], look.key_a.at[2])
 	eyes.face_sun(way)
 	_lay_slabs(plan.slabs)
+	for cell: Array in plan.shore: # The rounded lip of the whole ground, so that nobody sticks in the crack.
+		var corners := PackedVector3Array()
+		for corner: Array in cell:
+			corners.append(Vector3(corner[0], -0.02, corner[1]))
+			corners.append(Vector3(corner[0], -THICK, corner[1]))
+		_make_solid(corners, Vector3.ZERO)
 	_run_thread()
 	_spread_mist(way)
 	_palm = FinaleFigures.one("p81_hand", _hand)
@@ -164,14 +175,22 @@ func _lay_slabs(all: Array) -> void:
 			corners.append(Vector3(corner[0], 0, corner[1]))
 			corners.append(Vector3(corner[0], -THICK, corner[1]))
 		_cells[id] = cell
-		var solid := CollisionShape3D.new()
-		var shape := ConvexPolygonShape3D.new()
-		shape.points = corners
-		solid.shape = shape
-		solid.position = slab.position
-		add_child(solid)
-		_solids[id] = solid
+		_solids[id] = _make_solid(corners, slab.position)
+		var edge := PackedVector2Array()
+		for corner: Array in entry.get("edge", []):
+			edge.append(Vector2(corner[0], corner[1]))
+		_edges[id] = edge
 	model.free()
+
+
+func _make_solid(corners: PackedVector3Array, at: Vector3) -> CollisionShape3D:
+	var solid := CollisionShape3D.new()
+	var shape := ConvexPolygonShape3D.new()
+	shape.points = corners
+	solid.shape = shape
+	solid.position = at
+	add_child(solid)
+	return solid
 
 
 ## The thread, its gold in the stone for afterward, and the edges along it.
@@ -206,14 +225,13 @@ func _run_thread() -> void:
 	for id: int in _safe:
 		if not _safe[id]:
 			continue
-		var cell := _cells[id]
-		for i: int in cell.size():
-			var a := cell[i] * 0.93 + _at[id]
-			var b := cell[(i + 1) % cell.size()] * 0.93 + _at[id]
-			var way := (b - a).normalized()
-			var out := Vector2(way.y, -way.x) * 0.045
+		var edge := _edges[id]
+		var count := edge.size()
+		for i: int in count:
 			for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)] as Array[Vector2i]:
-				var spot := (b if corner.x == 1 else a) + out * (corner.y * 2 - 1)
+				var j := i + corner.x + count
+				var way := (edge[(j + 1) % count] - edge[(j - 1) % count]).normalized()
+				var spot := edge[j % count] + Vector2(way.y, -way.x) * 0.045 * (corner.y * 2 - 1)
 				edges.set_uv(Vector2(0, corner.y))
 				edges.add_vertex(Vector3(spot.x, 0.02, spot.y))
 	_ember.shader = EMBER
@@ -263,20 +281,21 @@ func _physics_process(delta: float) -> void:
 		_carry(delta)
 		return
 	var at := player_at()
-	if at.y < FELL:
+	var in_break := at.z < _break.x + 1.0 and at.z > _break.y - 1.0
+	if at.y < FELL or in_break and at.y < -0.45 and player().is_on_floor(): # Down, or caught on a ledge.
 		_catch(at)
 		return
 	_here = _nearest(at)
 	if player().is_on_floor():
 		var id := slab_under(at)
+		var off := Vector2(at.x - line[_here].x, at.z - line[_here].z).length()
 		if id == -1:
 			if at.y > -0.7:
-				_last_safe = Vector3(at.x, 0.05, at.z) if at.z > _break.x + 1.6 or at.z < _break.y - 1.6 else line[_here]
-				_last_yaw = player().yaw
+				var firm := off < 3.0 and (at.z > _break.x + 1.6 or at.z < _break.y - 1.6)
+				_last_safe = Vector3(at.x, at.y + 0.05, at.z) if firm else line[_here]
 		elif _safe[id]:
 			_last_safe = line[_nearest(Vector3(_at[id].x, 0, _at[id].y))]
-			_last_yaw = player().yaw
-		elif not _giving.has(id):
+		elif not _giving.has(id) and not (eyes.are_shut() and off < CLOSE):
 			_giving[id] = 0.0
 			sound("finale_p81_give", Vector3(at.x, -0.4, at.z), -3.0)
 		if eyes.are_shut():
@@ -312,8 +331,8 @@ func _break_through() -> void:
 	tween.tween_method(_shine, sunlit, 1.0, DAWN_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	sound("finale_p81_dawn", player_at() + Vector3.UP * 2.0, -4.0)
 	await get_tree().create_timer(2.5, false).timeout
-	if is_inside_tree() and ResourceLoader.exists(MARK):
-		(load(MARK) as GDScript).call(&"release", player(), Finale.marks())
+	if is_inside_tree():
+		PurgatorioMark.release(player(), Finale.marks())
 
 
 func _shine(amount: float) -> void:
@@ -355,9 +374,9 @@ func _draw_to_thread(at: Vector3, delta: float) -> void:
 	if walked.length() < 0.3:
 		return
 	var on := line[_here]
-	var ahead := (line[mini(_here + 1, line.size() - 1)] - line[maxi(_here - 1, 0)]).normalized()
+	var heading := (line[mini(_here + 1, line.size() - 1)] - line[maxi(_here - 1, 0)]).normalized()
 	var off := Vector3(on.x - at.x, 0, on.z - at.z)
-	off -= ahead * off.dot(ahead)
+	off -= heading * off.dot(heading)
 	var far := off.length()
 	if far > 0.06 and far < 1.8:
 		player().move_and_collide(global_basis * off.normalized() * minf(far * 2.2, PULL) * delta)

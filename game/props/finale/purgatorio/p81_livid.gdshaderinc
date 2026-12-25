@@ -2,11 +2,11 @@
 // morning and 1 when the sun has come through.
 
 uniform float sunlit : hint_range(0.0, 1.0) = 0.0;
-uniform vec3 slate : source_color = vec3(0.40, 0.46, 0.58);
-uniform vec3 plum : source_color = vec3(0.50, 0.42, 0.56);
-uniform vec3 bile : source_color = vec3(0.55, 0.56, 0.47); // The yellow edge of a bruise, and lichen.
-uniform vec3 honey : source_color = vec3(0.93, 0.74, 0.55);
-uniform vec3 rose : source_color = vec3(0.86, 0.62, 0.58);
+uniform vec3 slate : source_color = vec3(0.31, 0.36, 0.43);
+uniform vec3 plum : source_color = vec3(0.37, 0.32, 0.41);
+uniform vec3 bile : source_color = vec3(0.42, 0.42, 0.36); // The yellow edge of a bruise, and lichen.
+uniform vec3 honey : source_color = vec3(0.80, 0.66, 0.52);
+uniform vec3 rose : source_color = vec3(0.72, 0.54, 0.52);
 
 // The brightness of a dot of the rock's texture, from 0 to 1.
 float level(vec3 dot_) {

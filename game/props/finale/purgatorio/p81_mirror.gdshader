@@ -29,8 +29,8 @@ void fragment() {
 	vec2 q = on.xz - pool.xy;
 	vec2 r = vec2(q.x * cos(turned) + q.y * sin(turned), q.y * cos(turned) - q.x * sin(turned));
 	float around = atan(r.y, r.x);
-	float out = length(r / pool.zw) + 0.12 * sin(around * 3.0 + plan.x) + 0.07 * sin(around * 5.0 + plan.y);
-	if (share < 0.0 || share > 1.0 || out > 1.02) {
+	float away = length(r / pool.zw) + 0.12 * sin(around * 3.0 + plan.x) + 0.07 * sin(around * 5.0 + plan.y);
+	if (share < 0.0 || share > 1.0 || away > 1.02) {
 		discard;
 	}
 	// It lies on the water, a hair nearer than it, and nearer still where it is really near.

@@ -26,7 +26,7 @@ void fragment() {
 	float much = smoothstep(0.40, 0.80, a);
 	vec3 to = normalize(at - CAMERA_POSITION_WORLD);
 	float toward = pow(max(dot(normalize(to.xz), normalize(sun_way.xz)), 0.0), 3.0);
-	float out = length(at.xz - vec2(6.0, -10.0));
+	float away = length(at.xz - vec2(6.0, -10.0));
 	ALBEDO = mix(color * mix(0.85, 1.06, a), lit * 1.15, clamp(sunlit * (0.35 + 0.65 * toward) + toward * 0.10, 0.0, 1.0));
-	ALPHA = much * thick * (1.0 - smoothstep(110.0, 230.0, out)) * smoothstep(1.0, 9.0, distance(at, CAMERA_POSITION_WORLD)) * smoothstep(0.02, 0.20, abs(to.y));
+	ALPHA = much * thick * (1.0 - smoothstep(110.0, 230.0, away)) * smoothstep(1.0, 9.0, distance(at, CAMERA_POSITION_WORLD)) * smoothstep(0.02, 0.20, abs(to.y));
 }
