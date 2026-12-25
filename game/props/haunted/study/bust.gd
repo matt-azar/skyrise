@@ -94,7 +94,7 @@ func _settled() -> void:
 	for other: Node in get_tree().get_nodes_in_group(GROUP):
 		suited += 1 if (other as HauntedStudyBust).is_suited() else 0
 	if suited < 4:
-		Captions.say(self, "%s is suited. %s" % [who, ["", "Three to go.", "Two to go.", "One to go."][suited]])
+		Captions.say(self, "%s faces the right way. That makes %d of 4." % [who, suited])
 		return
 	fact("haunted_study_busts")
 	for door: Node in get_tree().get_nodes_in_group(HauntedStudyBookcase.GROUP):

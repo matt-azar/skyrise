@@ -1,5 +1,5 @@
 extends Prop
-## Orders come in for somebody. Stack what each ticket says before it curls.
+## Stack what each ticket says before its time runs out.
 
 const PARTS: Array[String] = ["bun", "patty", "cheese", "lettuce", "tomato", "onion", "pickle", "top"]
 const HEIGHTS: Dictionary[String, float] = {"bun": 0.02, "patty": 0.016, "cheese": 0.004, "lettuce": 0.008, "tomato": 0.008, "onion": 0.006, "pickle": 0.005, "top": 0.035}
@@ -56,7 +56,7 @@ func restore(_state: Variant) -> void:
 
 
 func _show_idle() -> void:
-	_ticket.text = "PATTY'S\n\nSHIFT OPEN\n\nBEST SHIFT\n%d served\n\nIVY  41 served" % int(Facts.value("food_court.best_shift", 0))
+	_ticket.text = "PATTY'S\n\nSHIFT OPEN\n\nBEST SHIFT\n%d served\n\nDALE  41 served" % int(Facts.value("food_court.best_shift", 0))
 
 
 func _next() -> void:
@@ -74,8 +74,6 @@ func _next() -> void:
 	var lines := PackedStringArray(["TABLE %d" % table, ""])
 	for i: int in range(_order.size() - 1, -1, -1):
 		lines.append("bun, " + ("top" if i > 0 else "bottom") if _order[i] in ["bun", "top"] else _order[i])
-	if table == 57:
-		lines.append("\nSAME AS EVER")
 	_ticket.text = "\n".join(lines)
 	sound("printer", Vector3(0, 1.3, -0.2), -16.0)
 
@@ -116,7 +114,7 @@ func _on_pressed(event: InputEvent) -> void:
 		_served += 1
 		sound("order_bell", _stack.position, -6.0)
 		_left = 0.0
-		Captions.say(self, ["Order up.", "Somebody will love that.", "Up.", "Gone when you look again."].pick_random(), 1.2)
+		Captions.say(self, "Order up.", 1.2)
 		_after(0.7)
 
 
@@ -124,7 +122,7 @@ func _spoil() -> void:
 	_spoiled += 1
 	_left = 0.0
 	sound("wrong", _stack.position, -10.0)
-	Captions.say(self, "Three spoiled. Shift over." if _spoiled >= 3 else "Not what the ticket says. %d of 3." % _spoiled, 1.6)
+	Captions.say(self, "Three spoiled. The shift is over." if _spoiled >= 3 else "That is not what the ticket says. %d of 3 spoiled." % _spoiled, 1.6)
 	_after(1.2)
 
 
@@ -154,5 +152,5 @@ func _clock_out() -> void:
 	if _served > int(Facts.value("food_court.best_shift", 0)):
 		Facts.put("food_court.best_shift", _served)
 	if _served > 0 and is_inside_tree():
-		Captions.say(self, "%d served. Nobody came to collect them, but they are gone." % _served)
+		Captions.say(self, "%d served." % _served)
 	_show_idle()

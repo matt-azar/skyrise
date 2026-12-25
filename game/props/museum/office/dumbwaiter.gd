@@ -102,7 +102,7 @@ func _fill() -> void:
 			box(Vector3(0.42, 0.24, 0.3), Vector3(0, 0.12, 0), "#8d7448 r0.9", _things)
 			words("HALL OF\nTHE PRESENT", 0.045, Vector3(0, 0.12, 0.153), Color("2a2622"), "typed", _things)
 			handle("Look in the crate", Vector3(0.42, 0.26, 0.3), Vector3(0, 0.13, 0), func(_player: Player) -> void:
-				Captions.say(self, "Forty blank labels, beautifully lettered with a single word: \"Here.\""), _things)
+				Captions.say(self, "Forty blank labels for the Hall of the Present."), _things)
 
 
 func _take_tea(player: Player) -> void:
@@ -111,7 +111,7 @@ func _take_tea(player: Player) -> void:
 	tea.verb = "Drink"
 	tea.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "slurp", Vector3(0, -0.1, -0.2), -14.0)
-		Captions.say(by, "Still hot. Two sugars, which is how you take it.")
+		Captions.say(by, "Hot tea with two sugars.")
 		Hands.of(by).discard()
 	Hands.of(player).take(tea)
 	load_now = 0
@@ -129,7 +129,7 @@ func _take_cookie(player: Player) -> void:
 	cookie.verb = "Eat"
 	cookie.on_use = func(by: Player) -> void:
 		Sounds.play(by.camera, "bite", Vector3(0, -0.1, -0.2), -12.0)
-		Captions.say(by, "Ginger. Pressed in the shape of an ammonite.")
+		Captions.say(by, "A ginger cookie in the shape of an ammonite.")
 		Hands.of(by).discard()
 	Hands.of(player).take(cookie)
 

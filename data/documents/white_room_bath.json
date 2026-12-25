@@ -2,16 +2,16 @@
   "chair_of_water": {
     "name": "card", "style": "plain", "size": [0.21, 0.28], "paper": "eef1f0", "ink": "3a4448", "accent": "6a7f88",
     "pages": [[
-      { "title": "The Chair of Water", "center": true, "points": 50 },
+      { "title": "The Lavatory", "center": true, "points": 50 },
       { "line": true },
-      { "text": "1.  Approach. It is a chair. It is not for guests.", "points": 31 },
-      { "text": "2.  Sit, or stand. Both were observed.", "points": 31 },
-      { "text": "3.  Reading is permitted. We believe it helps.", "points": 31 },
-      { "text": "4.  Press the gold handle ONE time. The water will leave. This is correct.", "points": 31 },
-      { "text": "5.  New water will arrive. This is also correct. Do not drink to it.", "points": 31 },
-      { "text": "6.  Lower the lid. We do not know why. Please tell us why.", "points": 31 },
+      { "text": "1.  There are two lavatories. Only one is connected to the water.", "points": 31 },
+      { "text": "2.  Lift the lid before you sit down.", "points": 31 },
+      { "text": "3.  There is more paper in the cabinet.", "points": 31 },
+      { "text": "4.  Press the gold handle once to flush.", "points": 31 },
+      { "text": "5.  The tank takes a minute to fill.", "points": 31 },
+      { "text": "6.  Close the lid when you are finished.", "points": 31 },
       { "gap": 8 },
-      { "small": "If the handle does not move, you are at the other one.", "center": true, "points": 30 }
+      { "small": "The handle on the other one does not move.", "center": true, "points": 30 }
     ]]
   }
 }

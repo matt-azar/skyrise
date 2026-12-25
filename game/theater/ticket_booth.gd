@@ -1,7 +1,6 @@
 class_name TicketBooth
 extends Prop
-## The box office. Nobody is in it, and the machine on the sill has only ever
-## sold one seat.
+## The box office. The machine on the sill sells the same seat each time.
 
 const TICKET := &"ticket"
 const SILL := Vector3(0, 1.08, 0.79)
@@ -10,7 +9,6 @@ var _machine: Interactable
 var _slip: Node3D
 var _lever: Node3D
 var _ready_to_take := false
-var _rings := 0
 var _bell: Node3D
 
 
@@ -61,9 +59,6 @@ func _use_machine(player: Player) -> void:
 
 func _ring(_player: Player) -> void:
 	sound("foley_bell", _bell.position, -4.0, 1.25)
-	_rings += 1
-	if _rings % 3 == 0:
-		Captions.say(self, "The stool in the booth is still turning.")
 
 
 ## A ticket lying flat, its top edge toward -z.
@@ -97,9 +92,9 @@ static func ticket(stub := false) -> Held:
 
 static func _read(player: Player, stub: bool) -> void:
 	if stub:
-		Captions.say(player, "Row F, seat 9. The other half is in the box.")
+		Captions.say(player, "Row F, seat 9. No. 000001.")
 	else:
-		Captions.say(player, "The Halcyon. Row F, seat 9. Tonight only. It is ticket number one.")
+		Captions.say(player, "The Halcyon. Row F, seat 9. No. 000001.")
 
 
 static func _print(root: Node3D, text: String, height: float, down: float, font: String, across := 0.0) -> void:

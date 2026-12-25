@@ -47,7 +47,7 @@ func _ask(side: int) -> String:
 		return "Load the %s lb plate" % GymIron.name_of(held.data.pounds) if bar.fits(side, held.data.pounds) else "No more room on the bar"
 	if not bar.sides[side].is_empty():
 		return "Take off the %s lb plate" % GymIron.name_of(bar.sides[side].back())
-	return "The bar is 45 lb. Fetch a plate from the tree"
+	return "The bar is 45 lb. The plates are on the tree"
 
 
 func _load(player: Player, side: int) -> void:
@@ -112,5 +112,5 @@ func on_rep() -> void:
 		var record: Dictionary = GymClub.records()["bench"]
 		var line := "%s pounds. Your best bench." % GymIron.name_of(bar.total())
 		if bar.total() > float(record.mark):
-			line = "%s pounds. Rooster will want to know." % GymIron.name_of(bar.total())
+			line = "%s pounds." % GymIron.name_of(bar.total())
 		Captions.say(self, line)

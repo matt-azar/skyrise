@@ -6,7 +6,7 @@ extends Prop
 const HANG := Vector3(-0.055, 0.0, 0.07)
 const AWAY := 1.9
 const CALLS: Array = [
-	["The time", "pay_time"], ["The weather where you are going", "pay_weather"], ["Your own number", "pay_own"], ["The operator", "pay_operator"],
+	["The time", "pay_time"], ["The weather", "pay_weather"], ["Airport information", "pay_information"], ["The operator", "pay_operator"],
 ]
 
 @export var pay := false

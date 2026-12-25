@@ -1,7 +1,6 @@
 extends Prop
 ## The mall itself at one to thirty-two, the right way round, with one small
-## resident who stands wherever the player stands. Tap on its roof and somebody
-## taps on the real one.
+## figure that stands wherever the player stands.
 
 const Kit := preload("res://game/props/mall/east15/kit.gd")
 
@@ -9,13 +8,10 @@ const S := 1.0 / 32.0
 const BASE := 0.66 # The top of the plinth.
 const WELL := Rect2(-7, 4.4, 14, 8.2)
 
-var taps := 0
-
 var _figure: Node3D
 var _floor: Node3D
 var _clock := 0.0
 var _goal := Vector3.ZERO
-var _busy := false
 
 
 func _ready() -> void:
@@ -57,21 +53,8 @@ func _process(delta: float) -> void:
 		_figure.position = _figure.position.move_toward(_goal, delta * 5.5 * S)
 
 
-func _tap(player: Player) -> void:
+func _tap(_player: Player) -> void:
 	sound("mall_toys_tap", Vector3(0, 1.17, 0), -8.0)
-	if _busy:
-		return
-	_busy = true
-	taps += 1
-	await get_tree().create_timer(1.1, false).timeout
-	if not is_instance_valid(player):
-		return
-	sound("mall_toys_boom", Vector3(0, 6.0, 0), 4.0)
-	var shake := create_tween()
-	shake.tween_property(player, "rumble", 0.014, 0.08)
-	shake.tween_property(player, "rumble", 0.0, 1.1)
-	await shake.finished
-	_busy = false
 
 
 ## A slab with its light underneath, and the shops of one storey standing on it.

@@ -1,12 +1,12 @@
 class_name MobyCabinQuadrant
 extends Prop
 ## Ahab's quadrant (chapter 118). Whole, it lies on its shelf and takes the sun
-## through the stern windows, where it is always noon. Trampled, it lies on the
+## through the stern windows, where it is always noon. Later it lies trampled on the
 ## deck. It goes from one to the other when nobody sees either place.
 
 const ALTITUDE := 25.82 ## The sun at New York at noon on December 24, in degrees.
 const NEAR := 0.35
-const WAIT := 45.0
+const WAIT := 240.0
 
 @export var shelf := Vector3(0, 1.02, 0.1)
 @export var deck := Vector3(0.5, 0, 0.9)
@@ -40,7 +40,7 @@ func _ready() -> void:
 	part(HotelParts.shared("moby_quadrant_wreck", _wreck), Vector3.ZERO, _pieces)
 	handle("Look at what is left", Vector3(0.5, 0.12, 0.5), Vector3(0, 0.05, 0), func(_player: Player) -> void:
 		sound("moby_cabin_smash", deck, -20.0, 1.3)
-		Captions.say(self, "“Curse thee, thou quadrant!” Trampled, by one foot that was a foot and one that was not."), _pieces)
+		Captions.say(self, "“Curse thee, thou quadrant!” The frame is broken in five pieces."), _pieces)
 	_station = station("Take the sun", "[W] [S]  Move the arm      [Space]  Read it      [Esc]  Put it down", Vector3(0.36, 0.16, 0.34), shelf + Vector3(0, 0.06, 0), window, beyond)
 	_station.field_of_view = 50.0
 	_station.began.connect(_lift)
@@ -166,11 +166,11 @@ func read() -> void:
 	sound("moby_cabin_pencil", Vector3(0, 1.4, 0), -12.0)
 	match (_sights - 1) % 3:
 		0:
-			Captions.say(self, "Noon, and latitude 40° 45′ North. It is evening, and this is Manhattan. Half right.", 5.5)
+			Captions.say(self, "Latitude 40° 45′ North, at noon.", 5.5)
 		1:
-			Captions.say(self, "“… thou tellest me truly where I am—but canst thou cast the least hint where I shall be?” It can't.", 6.0)
+			Captions.say(self, "“… thou tellest me truly where I am—but canst thou cast the least hint where I shall be?”", 6.0)
 		2:
-			Captions.say(self, "The same as last time. The sun hasn't moved. Neither have you.", 4.5)
+			Captions.say(self, "Latitude 40° 45′ North, the same as before.", 4.5)
 	fact("moby_quadrant")
 
 
@@ -183,8 +183,6 @@ func _turn_about() -> void:
 		return
 	_since = 0.0
 	trampled = not trampled
-	if trampled:
-		sound("moby_cabin_smash", deck, -8.0)
-	else:
+	if not trampled:
 		_sights = 0
 	_show()

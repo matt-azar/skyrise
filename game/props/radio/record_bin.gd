@@ -8,9 +8,9 @@ const LEAN := deg_to_rad(-13.0)
 const OVER := deg_to_rad(61.0)
 const HINGE := Vector3(0, 0.705, 0.03)
 const NOT_YET: Array[Dictionary] = [
-	{"title": "untitled", "colors": ["#ebe5d6", "#4a463e", "#ebe5d6"], "art": "blank", "says": "A sleeve with nothing in it. It is not for a record yet."},
-	{"title": "for later", "colors": ["#e4ddcb", "#4a463e", "#ebe5d6"], "art": "blank", "says": "Empty. Somebody has kept it very clean."},
-	{"title": "you know this one", "colors": ["#ece8dd", "#4a463e", "#ebe5d6"], "art": "blank", "says": "It is empty, and slightly warm."},
+	{"title": "spring release", "colors": ["#ebe5d6", "#4a463e", "#ebe5d6"], "art": "blank", "says": "An empty sleeve, held for a spring release."},
+	{"title": "on order", "colors": ["#e4ddcb", "#4a463e", "#ebe5d6"], "art": "blank", "says": "An empty sleeve. The record is on order."},
+	{"title": "on order", "colors": ["#ece8dd", "#4a463e", "#ebe5d6"], "art": "blank", "says": "An empty sleeve. The record is on order."},
 ]
 
 ## lp_1, lp_2, shellac or later.

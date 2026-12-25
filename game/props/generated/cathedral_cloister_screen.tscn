@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from cf6d8d9fc1bd6fef577e74e42d0a1296 as 893a2377601e659114e79742a146e563
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/cloister_screen.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.09, 3, 4.9)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.09, 3, 3.35)
+
+[node name="CathedralCloisterScreen" type="StaticBody3D" unique_id=1396174593]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12.4)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.775)
+shape = SubResource("box_2")
+
+[node name="CloisterScreen2" parent="." unique_id=488990361 instance=ExtResource("ext_1")]

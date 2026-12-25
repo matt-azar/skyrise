@@ -1,17 +1,17 @@
 {
  "lines": {
-  "cylinder_1": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder one. March, nineteen twenty-seven. They have bought the hatter. They have bought the oysters. They sent me a ham. I have eaten the ham. The answer is no.", "speed": 0.92},
-  "cylinder_2": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder two. They have dug all the way around us. The house stands on its own small island. Father says the chapel has never been so quiet. Father has been dead thirty years, but he does keep up.", "speed": 0.92},
-  "cylinder_3": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder three. They are building underneath. This morning I put the milk bottles out on the ninth floor. The milkman was very good about it.", "speed": 0.92},
-  "cylinder_4": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder four. For the strongbox, because I forget. What they got, seventeen. What I refused, thirty-one. How far up they put us, sixty-five.", "speed": 0.88},
-  "cylinder_5": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder five. I am going up to bed. I don't mind the height. I don't mind the noise. I should like someone to sit with me until the clock strikes. I shall not ask. This is only for the record.", "speed": 0.85},
-  "kitchen_1": {"voice": "bf_isabella", "effect": "speaker", "text": "Kitchen. No, it isn't ready. How many are you? Thirteen. It's always thirteen, dear."},
-  "kitchen_2": {"voice": "bf_isabella", "effect": "speaker", "text": "If you're coming down, wash your hands. If you're coming up, so am I. It's all one pipe."},
-  "cellar_1": {"voice": "bm_lewis", "effect": "far", "text": "This is the cellar. There is nobody in the cellar.", "speed": 0.82},
-  "cellar_2": {"voice": "bm_lewis", "effect": "far", "text": "Would you kindly walk more softly. We can hear your shoes.", "speed": 0.82},
-  "upstairs_1": {"voice": "bf_emma", "effect": "speaker", "text": "Who is that in my study? Don't sit there. Oh. Well, now you have.", "speed": 0.92},
-  "upstairs_2": {"voice": "bf_emma", "effect": "speaker", "text": "There is a chair beside my bed. I only mention it.", "speed": 0.9},
-  "upstairs_3": {"voice": "bf_emma", "effect": "speaker", "text": "Quite comfortable, thank you. You may put the stopper back.", "speed": 0.92},
-  "burned": {"voice": "bf_emma", "effect": "far", "text": "Oh, good. I never could bear to waste the paper.", "speed": 0.9}
+  "cylinder_1": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder one. March, nineteen twenty-seven. They have bought the hatter and the oyster cellar. Two men called today with an offer for the house, and I said no.", "speed": 0.92},
+  "cylinder_2": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder two. May, nineteen twenty-eight. They have dug on three sides of us now. I have had the chapel windows boarded against the dust. No funerals this month.", "speed": 0.92},
+  "cylinder_3": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder three. November. They are building underneath. We were at the ninth floor this morning. The milk came up on the workmen's hoist.", "speed": 0.92},
+  "cylinder_4": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder four. These are the numbers for the strongbox. Lots they bought, seventeen. Offers I refused, thirty-one. The floor we are on, sixty-five.", "speed": 0.88},
+  "cylinder_5": {"voice": "bf_emma", "effect": "tape", "text": "Cylinder five. I have a cough and I am going up to bed early. I should like someone to sit with me until the clock strikes. I have not liked to ask.", "speed": 0.85},
+  "kitchen_1": {"voice": "bf_isabella", "effect": "speaker", "text": "Kitchen. It isn't ready yet. We are thirteen tonight."},
+  "kitchen_2": {"voice": "bf_isabella", "effect": "speaker", "text": "Kitchen. The bread is out. Will you ask Miss Adelaide if she wants a tray?"},
+  "cellar_1": {"voice": "bm_lewis", "effect": "far", "text": "This is the laboratory. I am busy with the coil. Please call later.", "speed": 0.82},
+  "cellar_2": {"voice": "bm_lewis", "effect": "far", "text": "Is that the coal? It goes in at the yard side.", "speed": 0.82},
+  "upstairs_1": {"voice": "bf_emma", "effect": "speaker", "text": "Yes, who is it? If it is about the house, the answer is no.", "speed": 0.92},
+  "upstairs_2": {"voice": "bf_emma", "effect": "speaker", "text": "There is a chair beside my bed, if you are coming up.", "speed": 0.9},
+  "upstairs_3": {"voice": "bf_emma", "effect": "speaker", "text": "I am quite comfortable, thank you.", "speed": 0.92},
+  "burned": {"voice": "bf_emma", "effect": "far", "text": "Thank you. I ought to have done that myself.", "speed": 0.9}
  }
 }

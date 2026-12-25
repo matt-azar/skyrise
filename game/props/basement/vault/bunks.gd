@@ -4,14 +4,14 @@ extends Prop
 
 const HEIGHTS: Array[float] = [0.42, 1.12, 1.82]
 const SAYS: Dictionary[int, String] = {
-	3: "Scratched overhead: WAKE ME WHEN IT IS OVER.",
-	17: "Scratched overhead: 24 springs. I counted 25.",
-	28: "Scratched overhead: P.G. WAS HERE AGE 6 AND A HALF.",
-	41: "The mattress is warm.",
-	66: "Scratched overhead: he hums when he cranks.",
-	90: "Scratched overhead: DO NOT PULL THE STRING. There is no string.",
-	147: "The bunk above you creaks. Then it turns over.",
-	148: "Neatly made. The pillow still has a head's dent in it.",
+	3: "Scratched overhead: M. Baer, Oct 27 to Nov 2.",
+	17: "Scratched overhead: 24 springs.",
+	28: "Scratched overhead: P. GANT WAS HERE, AGE 6.",
+	41: "There is a comic book under the pillow.",
+	66: "Scratched overhead: LIGHTS OUT IS AT TEN.",
+	90: "Scratched overhead: MRS. ZABEL SNORES.",
+	147: "The bunk above you creaks.",
+	148: "The bed is made. The pillow has a dent in it.",
 }
 
 @export var units := 4

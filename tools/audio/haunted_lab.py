@@ -121,10 +121,6 @@ def haunted_lab_sounder():
     return mix(0.1, (0, ring(1500, METAL, 0.05), 0.5), (0, ring(700, WOOD, 0.05), 1))
 
 
-def haunted_lab_blink():
-    return mix(0.12, (0, decay(band(noise(0.05), 300, 1800), 0.02), 1), (0.03, decay(sine(slide(300, 500, 0.05), 0.05), 0.03), 0.4))
-
-
 def haunted_lab_chalk():
     x = band(noise(1.3), 1800, 7000) * (np.abs(band(noise(1.3), high=9)) * 16)
     return mix(1.4, (0, shape(x, 0.02, 0.05), 0.6), *[(t, decay(band(noise(0.03), 800, 5000), 0.01), 1) for t in (0, 0.3, 0.52, 0.95, 1.2)])
@@ -159,10 +155,6 @@ def loop_haunted_lab_drip():
     n = 9.0
     drop = lambda p: room(decay(sine(slide(p, p * 1.7, 0.06), 0.06), 0.045), 1.0, 0.5, 5000)
     return seamless(mix(n, *[(t, drop(p), l) for t, p, l in ((0.6, 900, 1), (2.9, 1040, 0.6), (4.1, 880, 0.9), (6.6, 960, 0.8), (7.3, 1200, 0.4))]) + band(noise(n), 60, 300) * 0.02, 0.8)
-
-
-def haunted_lab_breath():
-    return shape(band(noise(1.8), 400, 2600) * np.sin(np.linspace(0, np.pi, int(1.8 * RATE))) ** 2, 0.1, 0.4)
 
 
 def haunted_lab_drain():
@@ -232,11 +224,6 @@ def haunted_lab_cork():
 
 def haunted_lab_glug():
     return mix(1.6, *[(i * 0.17, decay(sine(slide(240 + i * 22, 420 + i * 30, 0.1), 0.1), 0.07, 0.01), 0.8) for i in range(8)], (0, shape(band(noise(1.5), 500, 2500), 0.1, 0.3), 0.15))
-
-
-def haunted_lab_jingle():
-    """The bells on a fool's cap, through brick."""
-    return band(room(mix(2.4, *[(t, ring(p, BELL, 0.8), l) for t, p, l in ((0, 2900, .8), (.05, 3300, .5), (.35, 3050, .7), (.42, 2700, .4), (.9, 3200, .8), (.95, 2950, .5), (1.5, 2800, .3))]), 0.8, 0.5), high=2800)
 
 
 def haunted_lab_shelf():

@@ -55,10 +55,10 @@ func running() -> bool:
 
 func _wind(_player: Player) -> void:
 	if running():
-		Captions.say(self, "Fully wound. It has %d days in it." % ceili((EIGHT_DAYS - Time.get_unix_time_from_system() + wound_at) / 86400.0))
+		Captions.say(self, "Fully wound. It will run for %d days." % ceili((EIGHT_DAYS - Time.get_unix_time_from_system() + wound_at) / 86400.0))
 		return
 	if not Hands.has(self, "clock_key"):
-		Captions.say(self, "It stopped at ten to five. There is a keyhole in its face, and no key.")
+		Captions.say(self, "The clock has stopped. It needs a winding key.")
 		return
 	if turns >= FULL: # It has run down since.
 		turns = 0
@@ -68,7 +68,7 @@ func _wind(_player: Player) -> void:
 		wound_at = Time.get_unix_time_from_system()
 		_clock = 0.0
 		sound("mall_strike_0", FACE, -6.0)
-		Captions.say(self, "It draws a breath and goes on from where everyone else is.")
+		Captions.say(self, "The clock is fully wound and running.")
 		Facts.announce(&"device_used", "tall clock")
 	_tell()
 

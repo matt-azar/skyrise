@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9495b871abdd8d8c5e753d653375fb7e as a17fece2007c5e80f53cfc1a58380444
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_marks.gd" id="ext_1"]
+
+[node name="CathedralRoofMarks" type="StaticBody3D" unique_id=2080927312]
+script = ExtResource("ext_1")

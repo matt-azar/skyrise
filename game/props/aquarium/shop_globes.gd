@@ -1,5 +1,5 @@
 extends Prop
-## Sea globes to shake: a whale, a wreck, the tower, and this table.
+## Sea globes to shake: a whale, a wreck, the tower and the shop.
 
 const GLOBES: Array[Array] = [
 	["whale", "Sea globe, whale", "2f7f92"], ["octopus", "Sea globe, octopus", "3f8f84"], ["tower", "Sea globe, tower", "4a6f94"], ["shop", "Sea globe, unlabeled", "6f8a64"],
@@ -42,17 +42,15 @@ static func make_globe(kind: int) -> Node3D:
 				var way := Vector3(sin(TAU * i / 8.0), 0, cos(TAU * i / 8.0))
 				mesh.limb([way * 0.005 + Vector3(0, 0.054, 0), way * 0.016 + Vector3(0, 0.044, 0), way * 0.026 + Vector3(0, 0.041, 0), way * 0.029 + Vector3(0, 0.047, 0)], [Vector2.ONE * 0.004, Vector2.ONE * 0.003, Vector2.ONE * 0.0018, Vector2.ONE * 0.0008] as Array[Vector2], Color("b9543a"), 5)
 		"tower":
-			for step: Array in [[0.02, 0.03], [0.014, 0.018], [0.008, 0.009]]:
-				mesh.block(Vector3(step[0], step[1], step[0]), Vector3(0, 0.036 + [0.015, 0.039, 0.0525][[0.02, 0.014, 0.008].find(step[0])], 0), Color("5a7a86"))
+			mesh.block(Vector3(0.013, 0.049, 0.013), Vector3(0, 0.0605, 0), Color("5a7a86"))
+			mesh.block(Vector3(0.008, 0.005, 0.008), Vector3(0, 0.0875, 0), Color("5a7a86"))
 			mesh.rod([Vector3(0, 0.09, 0), Vector3(0, 0.103, 0)], 0.0008, Color("d9a45a"), 5)
 			for i: int in 14:
-				mesh.block(Vector3(0.002, 0.0025, 0.0205), Vector3(-0.0065 + (i % 4) * 0.0043, 0.041 + (i / 4) * 0.0065, 0), Color("ffd98a"))
-		"shop": # A round table, four globes on it, and somebody standing there.
+				mesh.block(Vector3(0.0018, 0.0025, 0.0135), Vector3(-0.0042 + (i % 3) * 0.0042, 0.041 + (i * 5 % 14) * 0.003, 0), Color("ffd98a"))
+		"shop": # A round table with globes on it.
 			mesh.turned([Vector2(0.004, 0.0), Vector2(0.004, 0.016), Vector2(0.015, 0.016), Vector2(0.015, 0.018), Vector2(0, 0.018)], Vector3(0.006, 0.036, 0.0), Color("6a4028"), 14)
 			for i: int in 3:
 				mesh.ball(Vector3.ONE * 0.004, Vector3(0.006 + sin(i * 2.1) * 0.01, 0.0565, cos(i * 2.1) * 0.01), Color("a8d8d8"), Vector3.ZERO, 6)
-			mesh.limb([Vector3(-0.018, 0.036, 0.004), Vector3(-0.018, 0.05, 0.004), Vector3(-0.018, 0.064, 0.004), Vector3(-0.018, 0.068, 0.004)], [Vector2.ONE * 0.003, Vector2.ONE * 0.0035, Vector2.ONE * 0.0045, Vector2.ONE * 0.002] as Array[Vector2], Color("1a2226"), 6)
-			mesh.ball(Vector3.ONE * 0.0075, Vector3(-0.018, 0.0725, 0.004), Color("1a2226"), Vector3.ZERO, 8)
 	var still := MeshInstance3D.new()
 	still.mesh = mesh.commit(ShopMesh.finish(0.45))
 	still.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
@@ -87,10 +85,10 @@ func _take(player: Player, kind: int, spot: Node3D) -> void:
 	held.on_use = func(by: Player) -> void:
 		_shake(globe, by)
 		if kind == 3:
-			Captions.say(held, "A shop, a table, four globes. The figure has turned round.")
+			Captions.say(held, "There is a small shop inside.")
 	spot.hide()
 	Hands.of(player).take(held)
-	# Another is in its place by the time anybody looks back.
+	# Another takes its place later.
 	await get_tree().create_timer(20.0, false).timeout
 	spot.show()
 
@@ -98,12 +96,9 @@ func _take(player: Player, kind: int, spot: Node3D) -> void:
 func _shake(globe: Node3D, player: Player) -> void:
 	Sounds.play(player.camera, "ice_drop", Vector3(0.1, -0.1, -0.2), -24.0, 0.7)
 	var glass := (globe.get_node(^"Water") as MeshInstance3D).material_override as ShaderMaterial
-	var still := globe.get_child(0) as Node3D
 	var tween := globe.create_tween()
 	for i: int in 5:
 		tween.tween_property(globe, "position", Vector3(0.012 if i % 2 == 0 else -0.012, 0.006 * (i % 2), 0), 0.06)
 	tween.tween_property(globe, "position", Vector3.ZERO, 0.08)
 	var settle := globe.create_tween()
 	settle.tween_method(func(amount: float) -> void: glass.set_shader_parameter(&"shaken", amount), 1.0, 0.0, 9.0).set_ease(Tween.EASE_OUT)
-	if still != null and globe.get_parent() is Held and String((globe.get_parent() as Held).title).ends_with("unlabeled"):
-		still.rotation.y += 0.7

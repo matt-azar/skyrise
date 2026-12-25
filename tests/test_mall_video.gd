@@ -74,11 +74,8 @@ func test_the_tape_with_no_label() -> void:
 	check(_carried() != null, "the slot took it")
 	_use(television, "Put")
 	await wait_until(func() -> bool: return television.get(&"_camera") != null, 6.0, "the picture")
-	check(not television.get(&"chair_is_here"), "the chair is early")
-	await wait_until(func() -> bool: return float(television.get(&"_watched")) > 6.1, 60.0, "a while of watching")
+	check(television.get(&"_chair") != null, "no chair on the tape")
 	_use(television, "Eject")
-	check(television.get(&"chair_is_here"), "no chair")
-	check(television.find_children("*", "Seat", true, false).size() == 1, "nowhere to sit on it")
 	Hands.of(player).discard()
 
 

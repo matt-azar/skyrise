@@ -5,7 +5,7 @@
 			"level": 80
 		},
 		{
-			"to": "The Model Room\nbehind the bookcase, Penthouse",
+			"to": "The Model Room\nThe Penthouse",
 			"level": 81
 		},
 		{
@@ -17,7 +17,7 @@
 			"level": 24
 		},
 		{
-			"to": "The guest in 2508\nThe Evenholm",
+			"to": "Guest, Room 2508\nThe Evenholm",
 			"level": 25
 		},
 		{
@@ -65,7 +65,7 @@
 			"level": 11
 		},
 		{
-			"to": "Arcade, attn: high scores",
+			"to": "Manager\nThe Arcade",
 			"level": 12
 		},
 		{
@@ -81,7 +81,7 @@
 			"level": 6
 		},
 		{
-			"to": "Curator of Small Things\nMuseum, second gallery",
+			"to": "Assistant Curator\nMuseum, second gallery",
 			"level": 7
 		},
 		{
@@ -93,7 +93,7 @@
 			"level": 1
 		},
 		{
-			"to": "Mezzanine, first chair",
+			"to": "Shoeshine Stand\nMezzanine",
 			"level": 2
 		},
 		{
@@ -101,7 +101,7 @@
 			"level": -1
 		},
 		{
-			"to": "Space 114, lower deck\nParking",
+			"to": "Attendant, lower deck\nParking",
 			"level": -2
 		},
 		{
@@ -129,7 +129,7 @@
 			"level": -8
 		},
 		{
-			"to": "Whoever is at the footings",
+			"to": "Site Engineer\nFootings",
 			"level": -9
 		},
 		{
@@ -145,7 +145,7 @@
 			"level": 0
 		},
 		{
-			"to": "The Tenant\nBelow B9",
+			"to": "H. Lindqvist\nBelow B9",
 			"level": 0
 		},
 		{
@@ -154,25 +154,25 @@
 		}
 	],
 	"six": [
-		"Received.\nPlease send the other glove.",
-		"We are fine down here.\nStop sending the bear.",
-		"Count the aisles again.\n\n- 6",
-		"Is it still raining\nin 1961?",
-		"Thank you for the light.\nYou can turn it off now.",
-		"The temp says to use the stairs."
+		"Received.\nPlease send a receipt book.",
+		"Received.\nWe have no item by that name on our list.",
+		"Please send forms 13 and 14.\n\n- 6",
+		"Received at 6.\nNo reply needed.",
+		"Please send two boxes of light bulbs.",
+		"Received.\nThe next pickup is Thursday."
 	],
 	"chute": [
-		"To the mail room:\n\nPlease stop reading these.",
-		"Mother,\nThe view is lovely. I can see our house, and you in it, waving.\nPlease go inside.",
-		"Postmaster,\nYou have the box marked OUT on the wrong side of the glass.",
-		"To whoever is standing at the chute:\n\nThis took longer to fall than it should have.",
-		"Dear Miss P.,\nYour shelf is ready.\nLost and Found",
-		"Gas and Electric:\nWe have no meter on that floor. We have no such floor. Your bill is enclosed.",
-		"(The page is blank, but the envelope was sealed today.)"
+		"To the mail room:\n\nMy magazine has not come since March. Would you check?\n\nR. Haas, 41",
+		"Mother,\nThe view is lovely. On a clear day I can see the bridge. The rent is due on the first and I am eating well.\n\nJ.",
+		"Postmaster,\nThe collection times on our floor's box are out of date. It says 5, and the man comes at 4.",
+		"To Buildings:\n\nThe radiator in 3112 knocks at night. This is my second letter.",
+		"Dear Miss P.,\nWe have your umbrella. Please bring this letter to the window.\n\nLost and Found",
+		"Gas and Electric:\nWe do not have a gas meter. Please correct the enclosed bill.",
+		"(A blank sheet of paper in a sealed envelope.)"
 	],
 	"crates": {
 		"hand": {
-			"say": "A doll, packed like a statue.",
+			"say": "A doll, packed in straw.",
 			"find": {
 				"kind": "doll",
 				"tint": "#cfc2a4",
@@ -181,40 +181,40 @@
 					"number": "0088",
 					"place": "Museum, on loan",
 					"date": "May 2, 1951",
-					"note": "Face down. Always."
+					"note": ""
 				}
 			}
 		},
 		"bones": {
-			"say": "Bones, and a bill of lading for one whole animal.",
+			"say": "Bones, and a bill of lading for the museum.",
 			"find": {
 				"kind": "skull",
 				"tint": "#cfc2a4",
 				"tag": {
 					"title": "Skull, small animal",
 					"number": "0231",
-					"place": "Museum, crate 9 of 8",
+					"place": "Museum, crate 9",
 					"date": "April 11, 1960",
-					"note": "Museum ordered eight."
+					"note": "The museum ordered eight."
 				}
 			}
 		},
 		"brick": {
-			"say": "One brick, in a great deal of straw.",
+			"say": "One brick, in straw.",
 			"find": {
 				"kind": "brick",
 				"tint": "#a63a2c",
 				"tag": {
 					"title": "Brick",
 					"number": "0001",
-					"place": "The first building",
+					"place": "Old building on this site",
 					"date": "No date",
-					"note": "Goes back in the wall."
+					"note": "Sample."
 				}
 			}
 		},
 		"clock": {
-			"say": "It was ticking the whole time.",
+			"say": "A mantel clock.",
 			"find": {
 				"kind": "mantel_clock",
 				"tint": "#a63a2c",
@@ -223,13 +223,13 @@
 					"number": "1940",
 					"place": "Penthouse",
 					"date": "1931",
-					"note": "Stopped 9:40. Ticks anyway."
+					"note": "Stopped 9:40."
 				}
 			}
 		},
 		"slip": {
-			"say": "Straw. Somebody left a note.",
-			"slip": "This crate was empty when it was nailed shut. We checked.\n\n- Lou"
+			"say": "Straw, and a note.",
+			"slip": "This crate came empty. I have written to the sender.\n\n- Lou"
 		},
 		"trumpet": {
 			"say": "A trumpet, for the ballroom.",
@@ -241,7 +241,7 @@
 					"number": "0722",
 					"place": "The Evenholm, bandstand",
 					"date": "New Year's, 1932",
-					"note": "Last note still in it."
+					"note": "Valve sticks."
 				}
 			}
 		}
@@ -269,9 +269,9 @@
 				"tag": {
 					"title": "Candlesticks",
 					"number": "0080",
-					"place": "Bought, not lost",
+					"place": "Penthouse, on approval",
 					"date": "1931",
-					"note": "Third pair."
+					"note": "Return if not wanted."
 				}
 			}
 		},
@@ -296,8 +296,8 @@
 					"title": "Bowling ball, blue",
 					"number": "0008",
 					"place": "Lane 6",
-					"date": "A Tuesday",
-					"note": "Nobody threw it."
+					"date": "May 6, 1958",
+					"note": "Chipped."
 				}
 			}
 		},
@@ -325,13 +325,13 @@
 					"number": "2508",
 					"place": "Room 2508",
 					"date": "July 9, 1938",
-					"note": "Tea still in it."
+					"note": "Lid is cracked."
 				}
 			}
 		},
 		"museum": {
 			"is": "freight_parcel",
-			"to": "Museum, bones dept.\nLevel 6",
+			"to": "Museum, Fossils\nLevel 6",
 			"size": [
 				0.5,
 				0.15,
@@ -353,7 +353,7 @@
 					"number": "0600",
 					"place": "Subway, platform 2",
 					"date": "March 3, 1949",
-					"note": "Museum says all present."
+					"note": ""
 				}
 			}
 		},
@@ -379,7 +379,7 @@
 					"number": "0010",
 					"place": "Row F, seat 9",
 					"date": "No date",
-					"note": "No label. Do not run."
+					"note": "No label."
 				}
 			}
 		},
@@ -405,15 +405,15 @@
 				"tag": {
 					"title": "Fern, dry",
 					"number": "0058",
-					"place": "Elevator, going up",
+					"place": "Elevator",
 					"date": "June 1, 1955",
-					"note": "Was green this morning."
+					"note": "Needs water."
 				}
 			}
 		},
 		"temp": {
 			"is": "freight_parcel",
-			"to": "The temp\nFloor to be confirmed",
+			"to": "Temporary staff\nFloor to be confirmed",
 			"size": [
 				0.24,
 				0.14,
@@ -434,8 +434,8 @@
 					"title": "Spool of red thread",
 					"number": "1961",
 					"place": "Aisle 12",
-					"date": "Not yet",
-					"note": "Other end not found."
+					"date": "October 17, 1961",
+					"note": ""
 				}
 			}
 		}

@@ -9,6 +9,7 @@ const SWITCHES: Array[Dictionary] = [
 	{"name": "MIRROR\nBALL", "what": "the mirror ball", "color": "#ffb469", "group": &"bowling_mirror_ball", "method": &"set_mirror_ball"},
 	{"name": "SIGN", "what": "the sign", "color": "#ff7a3c", "group": &"bowling_sign", "method": &"set_sign"},
 ]
+const SAYINGS: Array[String] = ["time_up", "shoes", "walt", "league", "glove", "tenth"]
 const SLOPE := 0.4636 # The face leans back this far.
 const FACE := Vector3(0, 0.112, 0.021)
 
@@ -21,7 +22,6 @@ var _lamps: Array[MeshInstance3D] = []
 var _handles: Array[Interactable] = []
 var _face: Node3D
 var _station: PropStation
-var _sayings: Array[String] = ["time_up", "shoes", "walt", "league", "glove", "tenth"]
 var _on_air: MeshInstance3D
 var _busy := false
 
@@ -70,19 +70,18 @@ func _ready() -> void:
 			Captions.offer(self, []))
 	_station.pressed.connect(func(event: InputEvent) -> void:
 		var which := Captions.picked(event)
-		if which >= 0 and which < _sayings.size() and not _busy:
+		if which >= 0 and which < SAYINGS.size() and not _busy:
 			_announce(which))
 	_show()
 	FloorManager.when_complete(_tell)
 
 
 func capture() -> Variant:
-	return {"on": on, "sayings": _sayings}
+	return {"on": on}
 
 
 func restore(state: Variant) -> void:
 	on.assign(state.on)
-	_sayings.assign(state.sayings)
 	_show()
 	FloorManager.when_complete(_tell)
 
@@ -112,12 +111,12 @@ func _x(which: int) -> float:
 
 
 func _offer() -> void:
-	Captions.offer(self, _sayings.map(func(id: String) -> String: return Voice.text_of("bowling/" + id).get_slice(". ", 0).trim_suffix(".") + "."))
+	Captions.offer(self, SAYINGS.map(func(id: String) -> String: return Voice.text_of("bowling/" + id).get_slice(". ", 0).trim_suffix(".") + "."))
 
 
 func _announce(which: int) -> void:
 	_busy = true
-	var id := _sayings[which]
+	var id := SAYINGS[which]
 	_on_air.material_override = Blocks.material("#ff3020 g3")
 	sound("bowling_switch", Vector3(0.21, 0.1, 0.05), -10.0, 1.3)
 	if get_tree().get_nodes_in_group(&"bowling_pa").is_empty():
@@ -130,8 +129,3 @@ func _announce(which: int) -> void:
 	await get_tree().create_timer(2.0 + Voice.text_of("bowling/" + id).length() * 0.075, false).timeout
 	_on_air.material_override = null
 	_busy = false
-	# Said once, it seemed unkind.
-	if id == "time_up":
-		_sayings[which] = "take_time"
-		if _station.in_use():
-			_offer()

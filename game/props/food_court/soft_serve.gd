@@ -66,7 +66,7 @@ func _collapse() -> void:
 	_swirl.mesh = ArrayMesh.new()
 	_cone.position.y = 1.08
 	sound("splat", Vector3(0, 1.1, 0.2), -4.0)
-	Captions.say(self, "Too tall. It leans, thinks about it, and goes.")
+	Captions.say(self, "That was too tall. It fell over.")
 
 
 func _swirl_mesh(path: PackedVector3Array) -> ArrayMesh:

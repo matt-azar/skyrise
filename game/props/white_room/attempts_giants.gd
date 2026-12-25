@@ -79,7 +79,7 @@ func _set_table() -> void:
 	_pear = WhiteRoomCopy.looks(self, "wr_attempts_big_pear", edge + Vector3(1.08, 0, 0.02), 35.0)
 	handle("Lift the spoon", Vector3(0.16, 0.08, 0.6), edge + Vector3(1.05, 0.04, -0.72), func(_player: Player) -> void:
 		sound("white_room_attempts_spoon", edge + Vector3(1.05, 0, -0.72), -5.0)
-		Captions.say(self, "You get one end of it off the table."))
+		Captions.say(self, "You can lift one end of it."))
 	handle("Ring the glass", Vector3(0.2, 0.5, 0.2), edge + Vector3(0.86, 0.25, 0.62), func(_player: Player) -> void:
 		sound("white_room_attempts_glass", edge + Vector3(0.86, 0.4, 0.62), -3.0))
 	handle("Bite the pear", Vector3(0.22, 0.3, 0.22), edge + Vector3(1.08, 0.15, 0.02), _bite)
@@ -97,19 +97,17 @@ func _set_chair() -> void:
 	seat.position = at + Vector3(0.05, BOOSTER, 0)
 	seat.rotation.y = -PI / 2.0
 	seat.size = Vector3(0.9, BOOSTER + 0.7, 0.9)
-	seat.used.connect(func(_player: Player) -> void: Captions.say(self, "Your feet do not reach the floor."))
 	add_child(seat)
 
 
 func _bite(_player: Player) -> void:
 	_bites += 1
 	sound("bite", _pear.position, -3.0, 0.75)
-	Captions.say(self, ["A small bite, of a large pear.", "It has the taste of something farther away.", "You could live on this for a week."][mini(_bites, 3) - 1])
 	var skin := ball(0.028, _pear.position + Vector3(0.112 - 0.012 * (_bites % 3), 0.1 + 0.04 * (_bites % 4), 0.05 * ((_bites % 5) - 2) / 2.0), "#f2eccb r0.7")
 	skin.scale = Vector3(0.5, 1, 1)
 
 
-## A handle in the right place, for a door nobody could find room for.
+## The handle of a door that is not there.
 func _make_handle(at: Vector3) -> void:
 	var whole := pivot(at)
 	whole.rotation.y = -PI / 2.0
@@ -136,7 +134,7 @@ func _turn_handle(_player: Player) -> void:
 	going.tween_callback(func() -> void: turning = false)
 
 
-## It is the handle of the door beside it, as nearly as they could manage.
+## It works the small door beside it.
 func _work_small_door() -> void:
 	var small := get_node_or_null(^"../../Walls/TwoToOne/OneToTwo") as Door
 	if small == null:

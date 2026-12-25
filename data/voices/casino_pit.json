@@ -1,0 +1,238 @@
+{
+  "lines": {
+    "two": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.05,
+      "text": "Aces. Craps two."
+    },
+    "three": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.05,
+      "text": "Ace-deuce. Craps three."
+    },
+    "four": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Four, easy four."
+    },
+    "five": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Five. No field, five."
+    },
+    "six": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Six, easy six."
+    },
+    "seven": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Seven! Winner on the front line."
+    },
+    "eight": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Eight, easy eight."
+    },
+    "nine": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Nine. Center field, nine."
+    },
+    "ten": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Ten, easy ten."
+    },
+    "eleven": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Yo, eleven!"
+    },
+    "twelve": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.05,
+      "text": "Boxcars. Craps twelve."
+    },
+    "hard4": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Four, the hard way."
+    },
+    "hard6": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hard six!"
+    },
+    "hard8": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Hard eight!"
+    },
+    "hard10": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Ten, the hard way."
+    },
+    "mark": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "That's your point."
+    },
+    "made": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Winner! Pay the line."
+    },
+    "seven_out": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Seven out. Line away."
+    },
+    "floor": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Dice on the floor. No roll."
+    },
+    "dice_out": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Dice are out."
+    },
+    "loaded": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Those dice belong in the drawer. The table will use the red pair."
+    },
+    "bj_blackjack": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Blackjack."
+    },
+    "bj_insurance": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Insurance?"
+    },
+    "bj_dealer_bust": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Dealer's over. Pay the table."
+    },
+    "bj_bust": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Too many."
+    },
+    "bj_push": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Push."
+    },
+    "bj_shuffle": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Shuffling."
+    },
+    "bj_house": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Dealer has blackjack."
+    },
+    "ro_no_more": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "No more bets."
+    },
+    "ro_red": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Red."
+    },
+    "ro_black": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Black."
+    },
+    "ro_zero": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Zero."
+    },
+    "ro_double_zero": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Double zero."
+    },
+    "extra_1": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Good evening, and welcome to the Desert Comet."
+    },
+    "extra_2": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Mr. Pickett, please call the pit. Mr. Pickett, please call the pit."
+    },
+    "extra_3": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "The Chuck Wagon buffet is open, one floor up."
+    },
+    "extra_4": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Chips may be cashed at the cage, at the north end of the floor."
+    },
+    "extra_5": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "The late show in the Perihelion Room is about to begin."
+    },
+    "comet": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "All sixteen stars are lit. Congratulations."
+    }
+  }
+}

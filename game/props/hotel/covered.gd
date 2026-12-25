@@ -9,9 +9,9 @@ extends HotelStory
 @export var falls_to: Array = [0, 0, 0.9]
 
 const FINDINGS := {
-	"rocker": "A rocking chair. It has only just stopped.",
-	"bust": "A bust of somebody. The name has been polished off.",
-	"lamp": "A street lamp. It has been on the whole time.",
+	"rocker": "A rocking chair.",
+	"bust": "A plaster bust. There is no name on it.",
+	"lamp": "A street lamp.",
 }
 
 var pulled := false
@@ -25,7 +25,6 @@ var _rocker: Node3D
 var _swing := 0.0
 var _clock := 0.0
 var _light: OmniLight3D
-var _snow: CPUParticles3D
 
 
 func _ready() -> void:
@@ -37,7 +36,6 @@ func _ready() -> void:
 			thing("res://art/models/Rockingchair_01/Rockingchair_01.gltf", Vector3.ZERO, 0.0, 1.0, _rocker)
 		"lamp":
 			_light = lamp(Vector3(0, 1.98, 0), Color("ffd9a0"), 1.6, 4.0)
-			_add_snow()
 	_sheet = part(drape(size, Blocks.material("hotel_linen")), Vector3.ZERO)
 	_heap = part(drape(Vector3(0.55, 0.13, 0.4), Blocks.material("hotel_linen"), 3), lands)
 	_handle = handle("Pull off the sheet", size + Vector3(0.12, 0.05, 0.12), Vector3(0, size.y / 2.0, 0), func(_by: Player) -> void: pull())
@@ -74,24 +72,6 @@ static func drape(over: Vector3, material: Material, folds := 11) -> ArrayMesh:
 	return tool.commit()
 
 
-func _add_snow() -> void:
-	_snow = CPUParticles3D.new()
-	_snow.amount = 26
-	_snow.lifetime = 5.0
-	_snow.position = Vector3(0, 2.3, 0)
-	_snow.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	_snow.emission_box_extents = Vector3(0.45, 0.02, 0.45)
-	_snow.direction = Vector3.DOWN
-	_snow.spread = 12.0
-	_snow.gravity = Vector3.ZERO
-	_snow.initial_velocity_min = 0.36
-	_snow.initial_velocity_max = 0.46
-	_snow.mesh = Shapes.sphere(Vector3.ONE * 0.013, Blocks.material("#f4f8ff r0.9 g0.5"), 6)
-	_snow.visibility_range_end = 9.0
-	_snow.emitting = false
-	add_child(_snow)
-
-
 func pull() -> void:
 	if pulled:
 		return
@@ -119,21 +99,10 @@ func _show_kept() -> void:
 	_handle.collision_layer = Interactable.LAYER if not pulled else 0
 	if _light != null: # Even covered, it glows a little through the cloth.
 		_light.light_energy = 1.7 if pulled else 0.45
-	if _snow != null:
-		_snow.emitting = pulled and inside
-
-
-func _entered(_visit: bool) -> void:
-	_show_kept()
-	if _rocker != null and pulled:
-		_swing = 0.1
-		set_process(true)
 
 
 func _left() -> void:
 	set_process(false)
-	if _snow != null:
-		_snow.emitting = false
 
 
 func _process(delta: float) -> void:

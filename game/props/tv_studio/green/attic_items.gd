@@ -6,17 +6,17 @@ const MODELS := "res://art/models/"
 const ITEMS: Dictionary[String, Dictionary] = {
 	"apple": {"title": "Apple", "size": Vector3(0.09, 0.09, 0.09), "bites": 4},
 	"pear": {"title": "Pear", "size": Vector3(0.07, 0.09, 0.07), "bites": 3},
-	"lemon": {"title": "Lemon", "size": Vector3(0.07, 0.07, 0.09), "bites": 2, "end": "That was a lemon."},
+	"lemon": {"title": "Lemon", "size": Vector3(0.07, 0.07, 0.09), "bites": 2, "end": "Sour."},
 	"banana": {"title": "Banana", "size": Vector3(0.16, 0.05, 0.08), "bites": 4},
-	"sandwich": {"title": "Sandwich", "size": Vector3(0.12, 0.05, 0.08), "bites": 3, "end": "Egg and cress. Cut a minute ago."},
+	"sandwich": {"title": "Sandwich", "size": Vector3(0.12, 0.05, 0.08), "bites": 3, "end": "Egg and cress."},
 	"cookie": {"title": "Star cookie", "size": Vector3(0.07, 0.02, 0.07), "bites": 2},
 	"coffee": {"title": "Cup of coffee", "size": Vector3(0.1, 0.08, 0.08), "drink": "#3a1f12 r0.1"},
 	"tea": {"title": "Cup of tea", "size": Vector3(0.1, 0.08, 0.08), "drink": "#a85a1e r0.1"},
 	"soda": {"title": "Orange soda", "size": Vector3(0.06, 0.2, 0.06), "drink": "#e8872a r0.1"},
-	"chicken": {"title": "Roast chicken", "size": Vector3(0.24, 0.14, 0.18), "fake": "Foam. Very well painted foam."},
-	"lobster": {"title": "Lobster", "size": Vector3(0.16, 0.06, 0.3), "fake": "Rubber. It squeaks a little."},
-	"cake": {"title": "Wedding cake", "size": Vector3(0.24, 0.3, 0.24), "fake": "Plaster. It has been in eleven weddings."},
-	"grapes": {"title": "Bunch of grapes", "size": Vector3(0.12, 0.12, 0.1), "fake": "Wax. Somebody else tried this. There are tooth marks."},
+	"chicken": {"title": "Roast chicken", "size": Vector3(0.24, 0.14, 0.18), "fake": "Painted foam."},
+	"lobster": {"title": "Lobster", "size": Vector3(0.16, 0.06, 0.3), "fake": "Rubber."},
+	"cake": {"title": "Wedding cake", "size": Vector3(0.24, 0.3, 0.24), "fake": "Painted plaster."},
+	"grapes": {"title": "Bunch of grapes", "size": Vector3(0.12, 0.12, 0.1), "fake": "Wax."},
 	"bottle": {"title": "Breakaway bottle", "size": Vector3(0.08, 0.28, 0.08), "smash": true},
 }
 
@@ -78,7 +78,7 @@ static func _sip(held: Held, item: String, by: Player) -> void:
 static func _smash(by: Player) -> void:
 	Sounds.play(by.camera, "tv_attic_smash", Vector3(0, 0, -0.4), -5.0)
 	Hands.of(by).discard()
-	Captions.say(by, "Sugar glass. The biggest piece tastes of candy.")
+	Captions.say(by, "Sugar glass.")
 	var shards := CPUParticles3D.new()
 	shards.mesh = Shapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.02, 0.004), Vector2(0.008, 0.024)]), 0.003, Blocks.material("#3f7a4a r0.05 a0.7"))
 	shards.amount = 26

@@ -180,4 +180,4 @@ scripted("chamber", "chamber")
 def write():
     import basement_deep_things as things
     things.define(globals())
-    wprops("deep", K)
+    wprops("deep", K, apart=True)

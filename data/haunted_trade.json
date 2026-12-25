@@ -3,87 +3,87 @@
     { "id": "candles", "say": "Light his six candles" },
     { "id": "hymns", "say": "Hang the hymn numbers" },
     { "id": "bell", "say": "Toll the bell, seven times" },
-    { "id": "organ", "say": "Play the organ, or ask it to play" },
+    { "id": "organ", "say": "Play the organ" },
     { "id": "eulogy", "say": "Read the eulogy at the lectern" },
     { "id": "lid", "say": "Close the lid, softly" }
   ],
   "hymns": [129, 171, 199],
   "caskets": {
     "commuter": {
-      "name": "The Commuter", "price": "$18", "copy": "Plain pine. Light, honest,\nand on time. No waiting room.",
+      "name": "The Plain Pine", "price": "$18", "copy": "White pine, unvarnished,\nwith rope handles.",
       "plan": "coffin", "wide": [0.4, 0.66, 0.34], "long": 1.96, "deep": 0.34,
       "wood": "#a8845a r0.75", "lining": "#cfc4a8 r0.95", "metal": "#7d6844 r0.95", "handles": "rope",
-      "inside": "YOU ARE EARLY"
+      "inside": ""
     },
     "second_opinion": {
-      "name": "The Second Opinion", "price": "$64", "copy": "With bell, cord and air pipe.\nRing once if we were hasty.",
+      "name": "The Safety", "price": "$64", "copy": "Walnut. Fitted with a bell,\na cord and an air pipe.",
       "plan": "coffin", "wide": [0.42, 0.7, 0.36], "long": 2.02, "deep": 0.38,
       "wood": "haunted_wood", "lining": "#b9c4ae r0.9", "metal": "haunted_brass", "handles": "bail", "bell": true,
-      "inside": "PULL CORD. BE PATIENT.\nSUNDAYS, BE VERY PATIENT."
+      "inside": "PULL CORD TO RING"
     },
     "alderman": {
-      "name": "The Alderman", "price": "$210", "copy": "Nobody needs this much coffin.\nThat has never been the point.",
+      "name": "The Alderman", "price": "$210", "copy": "Ebonized oak, plum velvet,\nsilver plated rails.",
       "plan": "casket", "wide": [0.76, 0.76, 0.76], "long": 2.1, "deep": 0.42, "dome": 0.15, "split": true,
       "wood": "#0e0c0d r0.16", "lining": "haunted_velvet_plum", "metal": "haunted_silver", "handles": "bar",
-      "inside": "RE-ELECT"
+      "inside": ""
     },
     "in_laws": {
-      "name": "The In-Laws", "price": "$130 the pair", "copy": "Room for two, with a partition.\nMost couples ask for the partition.",
+      "name": "The Double", "price": "$130", "copy": "Mahogany, for two,\nwith a partition.",
       "plan": "casket", "wide": [1.12, 1.12, 1.12], "long": 2.02, "deep": 0.38, "dome": 0.08, "partition": true,
       "wood": "#4a2a1c r0.35", "lining": "#c9b4b0 r0.9", "metal": "haunted_brass", "handles": "bar",
-      "inside": "HIS                    HERS"
+      "inside": ""
     },
     "modern": {
-      "name": "The Modern", "price": "$175", "copy": "The future, in steel. Will not rust,\nwarp, or go out of style twice.",
+      "name": "The Metallic", "price": "$175", "copy": "Sheet steel, soldered seams.\nGuaranteed against damp.",
       "plan": "casket", "wide": [0.72, 0.72, 0.72], "long": 2.08, "deep": 0.38, "dome": 0.17, "split": true,
       "wood": "#7f8c94 r0.28 m0.85", "lining": "#9fb3c4 r0.6", "metal": "chrome", "handles": "bar",
-      "inside": "TILT FOR FRESH AIR"
+      "inside": ""
     },
     "yours": {
-      "name": "The Particular", "price": "Ask", "copy": "Choose the wood, the handles\nand the lining. Change your mind.\nEveryone here has.",
+      "name": "Made to Order", "price": "Ask", "copy": "Your choice of wood,\nhandles and lining.",
       "plan": "coffin", "wide": [0.44, 0.7, 0.36], "long": 2.02, "deep": 0.38,
       "wood": "haunted_wood", "lining": "haunted_velvet_plum", "metal": "haunted_brass", "handles": "bail",
-      "inside": "MADE FOR YOU"
+      "inside": ""
     },
     "ivy": {
-      "name": "Paid in full", "price": "March 1926", "copy": "To be called for.\nWe do not like to telephone.",
+      "name": "Paid in full", "price": "March 1926", "copy": "To be called for.",
       "plan": "coffin", "wide": [0.36, 0.56, 0.3], "long": 1.78, "deep": 0.32,
       "wood": "#5f6b66 r0.5", "lining": "#d9dccb r0.9", "metal": "haunted_silver", "handles": "bail",
-      "refuses": "It is paid for. It would not be right.", "inside": ""
+      "refuses": "The lid is open, but there are boxes of trimmings inside.", "inside": ""
     },
     "bees": {
-      "name": "Not for sale", "price": "", "copy": "Adelaide's. Kindly do not knock.\nThey like to be told things politely.",
+      "name": "Not for sale", "price": "", "copy": "Miss Merrow's bees.\nPlease keep the lid shut.",
       "plan": "coffin", "wide": [0.42, 0.68, 0.36], "long": 1.92, "deep": 0.36,
       "wood": "#2a211b r0.45", "lining": "#3a2f22 r0.95", "metal": "haunted_iron", "handles": "bail",
-      "refuses": "It is occupied.", "inside": ""
+      "refuses": "There is a beehive in it.", "inside": ""
     },
     "josiah": {
       "name": "Josiah Merrow", "price": "", "copy": "",
       "plan": "coffin", "wide": [0.44, 0.72, 0.37], "long": 2.06, "deep": 0.4,
       "wood": "haunted_wood", "lining": "#e3dccb r0.85", "metal": "haunted_brass", "handles": "bail",
-      "refuses": "It is taken.", "inside": ""
+      "refuses": "It is Josiah Merrow's coffin.", "inside": ""
     }
   },
-  "woods": [["Walnut", "haunted_wood"], ["Honest pine", "#a8845a r0.75"], ["Mahogany", "#5b2418 r0.3"], ["Ebonized", "#0f0d0e r0.18"], ["White, for optimists", "#d9d4c6 r0.35"], ["Undertaker's green", "#24382c r0.4"]],
+  "woods": [["Walnut", "haunted_wood"], ["Pine", "#a8845a r0.75"], ["Mahogany", "#5b2418 r0.3"], ["Ebonized", "#0f0d0e r0.18"], ["White", "#d9d4c6 r0.35"], ["Dark green", "#24382c r0.4"]],
   "handles": [["Brass", "haunted_brass"], ["Silver plate", "haunted_silver"], ["Iron", "haunted_iron"], ["Rope", "#7d6844 r0.95"], ["Gilt", "#d9a53c r0.2 m1"]],
-  "linings": [["Plum velvet", "haunted_velvet_plum"], ["Cream satin", "#e3d8bd r0.45"], ["Green velvet", "haunted_velvet_green"], ["Black, to save washing", "haunted_velvet_black"], ["Rose silk", "#c98f8c r0.45"], ["Bed ticking", "#b9bfc6 r0.95"]],
+  "linings": [["Plum velvet", "haunted_velvet_plum"], ["Cream satin", "#e3d8bd r0.45"], ["Green velvet", "haunted_velvet_green"], ["Black velvet", "haunted_velvet_black"], ["Rose silk", "#c98f8c r0.45"], ["Bed ticking", "#b9bfc6 r0.95"]],
   "eulogy": [
     { "ask": "Begin with", "lines": [
-      ["He was a punctual man.", "Friends. Josiah Merrow was a punctual man, and he is sorry to have kept us."],
-      ["He never raised his voice.", "Friends. Josiah Merrow never raised his voice. In his trade nobody interrupts."],
-      ["He measured everyone he met.", "Friends. Josiah Merrow took the measure of everyone he met. He could not help it."]] },
+      ["He was a punctual man.", "Friends, we are here for Josiah Merrow. He was a punctual man, and in twenty-eight years he never kept a family waiting."],
+      ["He never raised his voice.", "Friends, we are here for Josiah Merrow. He was a quiet man, and I never heard him raise his voice."],
+      ["He learned his trade early.", "Friends, we are here for Josiah Merrow. He was a joiner at fifteen and made his first coffin at sixteen."]] },
     { "ask": "His work", "lines": [
-      ["He was gentle with people.", "He was gentle with people when they could no longer thank him, and that is the only honest way."],
-      ["He kept his prices fair.", "He kept his prices fair and his horses fat, and he buried the poor on Tuesdays for nothing."],
-      ["He walked in front.", "He walked in front of every hearse for twenty-eight years, in all weathers, in one hat."]] },
+      ["He was gentle with people.", "He was gentle with the families who came to him, and with the people they brought."],
+      ["He kept his prices fair.", "He kept his prices fair, and on Tuesdays he buried the poor for nothing."],
+      ["He walked in front.", "He walked in front of every hearse for twenty-eight years, in all weathers."]] },
     { "ask": "His family", "lines": [
-      ["He loved them quietly.", "He loved his family so quietly that some of them had to be told."],
-      ["He put his daughter's name on the door.", "He put his daughter's name on the door. People laughed. It is still on the door."],
-      ["He kept a chair for Pip.", "He kept a small chair in his office for Pip, who never once sat in it."]] },
+      ["He loved them quietly.", "He did not speak of it often, but he loved his wife and his children."],
+      ["He put his daughter's name on the door.", "He put his daughter's name on the door beside his own, and he taught her the whole of the business."],
+      ["He kept a chair for Pip.", "He kept a small chair in his office for his granddaughter Pip, who liked to watch him write."]] },
     { "ask": "And finish", "lines": [
-      ["He may rest now.", "The work is done, and it was done properly. He may rest now."],
-      ["Mind the step.", "Go home, all of you. Be kind. Mind the step."],
-      ["He would want us to be brief.", "He would want us to be brief."]] }
+      ["He may rest now.", "His work is done. May he rest in peace."],
+      ["Thank you for coming.", "The family thanks you all for coming. There is tea in the dining room."],
+      ["Let us sing the last hymn.", "We will close with the last of his hymns, number 199."]] }
   ],
   "tune": {
     "beat": 0.62,
@@ -99,18 +99,18 @@
     ]
   },
   "urns": [
-    ["The Aunt", "Ashes, and one earring."],
-    ["The Traveler", "It is empty. There is sand in the bottom, and a ticket."],
-    ["Biscuits", "Biscuits. They are not fresh, but they are biscuits."],
-    ["The Economist", "Half full. Or he would say so."],
-    ["Reserved", "Your name is written inside the lid, in pencil."]
+    ["Silver plate", "Ashes, in a paper bag with a number on it."],
+    ["Blue glaze", "The urn is empty."],
+    ["Biscuits", "Biscuits. They are stale."],
+    ["Brass", "There are screws and picture wire in it."],
+    ["Reserved", "A slip inside says it is held for a Mrs. Coe."]
   ],
   "staff": [
-    ["J. Merrow", "Prompt since 1871. He has not punched out."],
-    ["A. Merrow", "In at seven every morning. The last card is not finished."],
-    ["Dr. A. Merrow", "Nights only."],
-    ["Mrs. Tansy", "In at a quarter to five, to see to the bread. Still."],
-    ["O'Dowd, coachman", "Out at noon, March 9, 1911. In again at half past."],
-    ["", "This one has your name on it."]
+    ["J. Merrow", "In at seven, out at six. The last date is March 6, 1899."],
+    ["A. Merrow", "In at seven every morning. The last date is in 1931."],
+    ["Dr. A. Merrow", "In at nine in the evening, out at four."],
+    ["Mrs. Tansy", "In at a quarter to five, to see to the bread."],
+    ["O'Dowd, coachman", "Out at noon, March 9, 1911. In again at half past twelve."],
+    ["", "A visitor's card."]
   ]
 }

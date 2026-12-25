@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from eb291315e82c1f2b864818177d59e03f as 716ca531144603bdbe6d4c994939a477
+
+[ext_resource type="Script" path="res://game/props/casino/casino_comet.gd" id="ext_1"]
+
+[node name="CasinoComet" type="StaticBody3D" unique_id=451561545]
+script = ExtResource("ext_1")

@@ -3,7 +3,7 @@ extends ActivityStation
 ## Setting the letters. Typing puts plastic letters on the three rails.
 
 const KEY := "theater_marquee"
-const FIRST: Array[String] = ["NOW SHOWING", "THE LAST AUDIENCE", "ALL SEATS TAKEN"]
+const FIRST: Array[String] = ["NOW SHOWING", "THE HAUNTED HOUSE", "LAST SHOW 11:40"]
 const ALLOWED := "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?&'-:$"
 const LONGEST := 20
 const PIXELS := Vector2(1320, 420)

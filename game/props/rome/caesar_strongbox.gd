@@ -4,8 +4,8 @@ extends Prop
 
 const WORD := "HEART"
 const TRIED: Dictionary[String, String] = {
-	"ROMAN": "No. Everyone tries that.", "GAULS": "No. They were spent years ago.", "MONEY": "No. That is not what it lacks.", "CROWN": "No. Three times, no.",
-	"BRAIN": "No, but fair.", "LIVER": "No. It has one of those.",
+	"ROMAN": "It does not open.", "GAULS": "It does not open.", "MONEY": "It does not open. The last slip says what it wants.", "CROWN": "It does not open.",
+	"BRAIN": "It does not open.", "LIVER": "It does not open. The ox has one of those.",
 }
 
 var dials: Array[int] = [2, 17, 14, 22, 13] # It was left at CROWN.
@@ -19,7 +19,6 @@ var _lid: Node3D
 var _heart: Node3D
 var _take: Interactable
 var _mark: MeshInstance3D
-var _beat := 0.0
 
 
 func _ready() -> void:
@@ -111,7 +110,7 @@ func _unlock() -> void:
 	_station.enabled = false
 	sound("rome_caesar_unlock", Vector3(0, 0.6, 0.3), -2.0)
 	fact("rome_strongbox_open")
-	Captions.say(self, "Caesar's strongbox. No gold. One heart, of clay.", 4.6)
+	Captions.say(self, "There is a clay heart in the strongbox.", 4.6)
 	var lifting := create_tween().set_trans(Tween.TRANS_SINE)
 	lifting.tween_property(_lid, "rotation:x", deg_to_rad(-98), 1.4)
 	_show(false)
@@ -120,8 +119,7 @@ func _unlock() -> void:
 func take(player: Player) -> void:
 	emptied = true
 	Hands.of(player).take(make_heart())
-	sound("rome_caesar_heartbeat", Vector3(0, 0.7, 0), -6.0)
-	Captions.say(self, "It is warm. There is an ox in the kitchen court that could use it.", 4.6)
+	Captions.say(self, "It belongs in the clay ox in the kitchen court.", 4.6)
 	_show(false)
 
 
@@ -131,10 +129,6 @@ static func make_heart() -> Held:
 	shape.position.y = 0.055
 	held.add_child(shape)
 	RomeCaesarBeast._heart_shape(shape, 1.4)
-	held.verb = "Listen"
-	held.on_use = func(player: Player) -> void:
-		Sounds.play(player, "rome_caesar_heartbeat", Vector3(0, 1.4, -0.3), -4.0)
-		Captions.say(player, "It is only clay. It is keeping very good time.", 3.4)
 	return held
 
 
@@ -146,12 +140,6 @@ func _show(quickly := true) -> void:
 	_station.enabled = not open
 	_heart.visible = open and not emptied
 	_take.enabled = open and not emptied
-	set_process(open and not emptied)
-
-
-func _process(delta: float) -> void:
-	_beat = fmod(_beat + delta, 1.1)
-	_heart.scale = Vector3.ONE * (1.0 + 0.05 * exp(-_beat * 9.0) + 0.035 * exp(-absf(_beat - 0.28) * 16.0))
 
 
 func capture() -> Dictionary:

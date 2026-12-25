@@ -30,7 +30,6 @@ var _wheels: Array[Node3D] = []
 var _needles: Array[Node3D] = []
 var _shown: Array[float] = [0.12, 0.77, 0.31]
 var _hums: Array[AudioStreamPlayer3D] = []
-var _low: AudioStreamPlayer3D
 var _lever: Node3D
 var _lamps: Array[MeshInstance3D] = []
 var _chosen := 0
@@ -46,8 +45,6 @@ func _ready() -> void:
 		_make_column(i)
 	_make_breaker()
 	words("MAINS", 0.07, Vector3(-0.42, 2.19, 0.083), Color("e6c98a"), "sign")
-	_low = loop("loop_aquarium_hum", Vector3(-0.4, 0.5, 0.2), -80.0, 14.0)
-	_low.pitch_scale = 0.5
 	_station = station("Work the valves", "", Vector3(2.1, 1.3, 0.2), Vector3(-0.42, 1.3, 0.42), Vector3(-0.42, 1.4, 1.42), Vector3(-0.42, 1.37, 0.0))
 	_station.name = "Valves"
 	_station.wants_mouse = true
@@ -139,20 +136,18 @@ func turn(which: int, amount: float) -> void:
 		_celebrate()
 	elif not now and solved:
 		solved = false
-		_low.stop()
 		_tell_pumps()
 
 
 func _celebrate() -> void:
 	solved = true
 	sound("aquarium_chord", Vector3(-0.42, 1.4, 0.3), -3.0)
-	_low.play()
 	_tell_pumps()
 	fact("aquarium_mains_steady")
 	_say_hint()
 	await get_tree().create_timer(2.6, false).timeout
 	if solved:
-		Captions.say(self, "All three in the green. Far below, something joins in, an octave down.")
+		Captions.say(self, "All three gauges are in the green.")
 
 
 func _tell_pumps() -> void:
@@ -179,8 +174,6 @@ func _show(delta: float) -> void:
 		_hums[i].pitch_scale = CHORD[i] if good else CHORD[i] * pow(2.0, clampf(off, -0.6, 0.6) * 0.9)
 		_hums[i].volume_db = -19.0 if solved else -22.0
 		_lamps[i].mesh.surface_set_material(0, Blocks.material("#5cff8a g2.4" if good else "#12301c r0.2"))
-	if _low.playing:
-		_low.volume_db = move_toward(_low.volume_db, -16.0, delta * 25.0)
 
 
 # --- Using it ---
@@ -244,7 +237,7 @@ func set_waves(on: bool) -> void:
 	waves_on = on
 	sound("breaker", BREAKER, 0.0, 0.8)
 	_apply_waves(false)
-	Captions.say(self, "The water starts to move again." if on else "Everywhere in the building, the water goes still.")
+	Captions.say(self, "The wave machine is on." if on else "The wave machine is off.")
 	fact("aquarium_waves_" + ("on" if on else "off"))
 
 
@@ -275,6 +268,4 @@ func restore(state: Variant) -> void:
 	waves_on = bool(saved.get("waves", true))
 	_apply_waves(true)
 	solved = is_good(0) and is_good(1) and is_good(2)
-	if solved:
-		_low.play()
 	_tell_pumps()

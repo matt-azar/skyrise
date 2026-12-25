@@ -7,7 +7,7 @@ extends HauntedSleep
 @export var path: PackedFloat32Array = []
 @export var pull_at := Vector3.ZERO
 
-const LINES: Array[String] = ["The thread runs across the floor. At the far end, a needle moves.", "Something at the other end pulls back. Once, politely.", "It has been cut to length. Yours, it says on the reel."]
+const LINES: Array[String] = ["The other end is at the embroidery."]
 
 var _pulls := 0
 var _slack: Node3D

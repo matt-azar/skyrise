@@ -1,0 +1,23 @@
+[gd_scene format=3]
+; built from c26bdfa827edd79190d09f1e1dda138e as 789a44550416f4e3eceb466b64c48f1f
+
+[ext_resource type="Script" path="res://game/props/casino/vows_photos.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_061511a12c"]
+resource_name = "#d9a441 r0.35 m0.6"
+albedo_color = Color(0.8509804, 0.6431373, 0.25490198, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(33, 35)
+material = SubResource("paint_061511a12c")
+add_uv2 = true
+size = Vector3(2.8999999, 0.049999997, 0.04)
+
+[node name="CasinoVowsPhotos" type="StaticBody3D" unique_id=193552061]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.02)
+mesh = SubResource("box_1")

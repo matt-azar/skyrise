@@ -2,7 +2,7 @@ extends Prop
 ## The joke counter's working samples. `what` is nuts, buzzer, teeth or button.
 
 const Kit := preload("res://game/props/mall/magic/kit.gd")
-const PLEAS: Array[String] = ["DO NOT PRESS", "WE DID ASK", "IT IS ONLY A SIGN", "BUT STILL", "PLEASE", "THIS IS BETWEEN\nYOU AND THE BUTTON", "ONE MORE AND\nWE TELL SOMEONE", "WE TOLD SOMEONE", "THEY SAID IT'S FINE", "PRESS AWAY"]
+const PLEAS: Array[String] = ["DO NOT PRESS", "PLEASE DO NOT\nPRESS", "DO NOT PRESS\nAGAIN", "9", "8", "7", "6", "5", "4", "3", "2", "1", "TA-DA!"]
 
 @export var what := "nuts"
 
@@ -117,9 +117,7 @@ func _make_buzzer() -> void:
 		tween.tween_property(_moving, "rotation:z", 0.0, 0.045)
 		await tween.finished
 		player.rumble = 0.0
-		_busy = false
-		if randi() % 3 == 0:
-			Captions.say(self, "It doesn't let go right away."))
+		_busy = false)
 
 
 func _make_teeth() -> void:
@@ -179,7 +177,7 @@ func _make_button() -> void:
 		var tween := create_tween()
 		tween.tween_property(_moving, "position:y", 0.08, 0.06)
 		tween.tween_property(_moving, "position:y", 0.09, 0.12)
-		_sign.text = PLEAS[mini(pressed, PLEAS.size() - 1)] if pressed < 13 else "THANK YOU, THAT'S\n%d" % pressed
+		_sign.text = PLEAS[mini(pressed, PLEAS.size() - 1)]
 		if pressed == PLEAS.size() - 1:
 			sound("mall_magic_tada", Vector3.ZERO, -8.0)
 			Kit.sparkle(self, Vector3(0, 0.15, 0), Color("ffd27a"), 40, 1.6))

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8726b403acc7ae2dc579cc15875d3ad9 as f6181e6a9c180521b8b0977eeddb32f1
+; built from d78ac0a157ede96dd0069ec38099a2f4 as 23542b3a60ba016632eacb3180bb1a4a
 
 [ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/deep_brick.tres" id="ext_2"]
@@ -44,11 +44,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, -0.17)
 shape = SubResource("box_4")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -0.17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, -0.065, -0.17)
 mesh = SubResource("box_2")
 
 [node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -0.17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, -0.065, -0.17)
 shape = SubResource("box_5")
 
 [node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]

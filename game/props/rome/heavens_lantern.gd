@@ -108,7 +108,7 @@ func _name_star() -> void:
 		_say("Caesar’s comet, by the machinist, in tin and gauze.")
 		return
 	if _heavens.looks_at_moon(eye.origin, way):
-		_say("The moon. Mind the paint.")
+		_say("That is the painted moon.")
 		return
 	var index := _heavens.star_at(eye.origin, way)
 	if index < 0:

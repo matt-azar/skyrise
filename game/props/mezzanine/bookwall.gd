@@ -7,14 +7,14 @@ const BAY := 1.2
 const SHELVES := 6
 const CLOTH: Array[String] = ["1f4a34", "2a3f2c", "5c2018", "6e3a1c", "8a6a3a", "b09a6a", "2b2420", "3a2c44", "24384a", "7a2f20"]
 const BOOKS: Array[Array] = [
-	["The Weight of Glass", "\"...and so a wall was found that carried nothing, though it had been leaned on for years.\""],
-	["Vertical Etiquette", "\"Face the doors. Do not speak to the person behind you. Do not count.\""],
-	["A Short History of Lobbies", "\"A room built for leaving is seldom looked at.\""],
-	["Wind Loads, Vol. II", "\"At the 84th floor the building may be expected to move. Occupants should not.\""],
-	["The Night Porter's Almanac", "\"October. Sweep. Lock up. Leave one light for whoever it is.\""],
-	["Collected Letters of C. Hale", "\"I have drawn it from memory, which is odd, as it is not built yet.\""],
-	["Birds of the Upper Floors", "\"No sightings.\""],
-	["Travertine and Its Uses", "\"Keep it from vinegar and from grief; both leave a mark.\""],
+	["The Weight of Glass", "\"Plate glass weighs about 13 pounds per square foot at one inch thick. A large window needs four men to lift it.\""],
+	["Vertical Etiquette", "\"In an elevator, let the people inside get out before you step in. Stand to the side if you are riding to a high floor.\""],
+	["A Short History of Lobbies", "\"The first hotel lobbies had no chairs. Owners added them in the 1850s, when guests complained of standing.\""],
+	["Wind Loads, Vol. II", "\"At the 84th floor, allow for a movement of 14 inches in a strong wind.\""],
+	["The Night Porter's Almanac", "\"October. Drain the outside taps before the first frost. Order salt for the front steps.\""],
+	["Collected Letters of C. Hale", "\"I enclose the drawings for the stairs. The bridge can be left out if the money is short.\""],
+	["Birds of the Upper Floors", "\"Peregrine falcons nest on ledges above the fortieth floor. The young leave the nest in June.\""],
+	["Travertine and Its Uses", "\"Keep vinegar and lemon away from the stone. Both leave a dull mark that has to be polished out.\""],
 ]
 
 var _next := 0

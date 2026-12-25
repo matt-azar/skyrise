@@ -6,6 +6,8 @@ const ROWS := 88
 const ROW := 0.0165
 const FOOT := 0.46
 const ACROSS := 9
+const WIDE := 0.54
+const DEEP := 0.4
 
 var lights_on := true
 
@@ -13,11 +15,11 @@ var _lit: MeshInstance3D
 var _dark: MeshInstance3D
 var _switch: Interactable
 var _lamp: OmniLight3D
-var _curtain: Array[Node3D] = []
 
 
 func _ready() -> void:
 	remember()
+	_build_shaft()
 	_draw_windows()
 	_switch = handle("", Vector3(0.62, 1.5, 0.1), Vector3(0, 1.2, 0.26), func(_by: Player) -> void:
 		lights_on = not lights_on
@@ -26,7 +28,7 @@ func _ready() -> void:
 	_build_attic()
 	var peek := station("Look into the tiny attic", "[Esc]  Step back", Vector3(0.6, 0.34, 0.2), Vector3(0, 2.1, 0.22), Vector3(0.0, 2.115, 0.52), Vector3(0, 2.05, 0))
 	peek.field_of_view = 45.0
-	peek.began.connect(_peek)
+	peek.began.connect(func() -> void: fact("tv_dollhouse"))
 	_show()
 
 
@@ -41,11 +43,22 @@ func restore(state: Variant) -> void:
 
 ## The levels with a light in the window.
 static func visited() -> Array[int]:
-	var found: Array[int] = [45] # This one was lit before the player came.
+	var found: Array[int] = [45] # The one it stands on.
 	for level: int in range(1, ROWS + 1):
 		if level != 45 and Facts.has("floor_entered:%d" % level):
 			found.append(level)
 	return found
+
+
+## The upper walls go straight up, like the real ones. They cover the narrower
+## boxes in the prop's data, which would need a new bake to change.
+func _build_shaft() -> void:
+	const LOW := 1.31
+	const HIGH := 1.93
+	box(Vector3(WIDE, HIGH - LOW, DEEP), Vector3(0, (LOW + HIGH) / 2.0, 0), "#c9bfa8 r0.8")
+	for x: float in [-0.27, -0.09, 0.09, 0.27]:
+		box(Vector3(0.014, HIGH - LOW, DEEP + 0.01), Vector3(x, (LOW + HIGH) / 2.0, 0), "#b8ad95 r0.8")
+	box(Vector3(WIDE + 0.03, 0.02, DEEP + 0.03), Vector3(0, 1.94, 0), "#b08a45 r0.3 m1")
 
 
 func _draw_windows() -> void:
@@ -58,14 +71,10 @@ func _draw_windows() -> void:
 		tools.append(tool)
 	var pane := Blocks.box_mesh(Vector3(0.028, ROW * 0.62, 0.004), "#23304c r0.15")
 	for level: int in range(3, ROWS + 1):
-		# The tower steps back twice, as the real one does.
-		var step := 0 if level < 52 else (1 if level < 74 else 2)
-		var wide: float = [0.54, 0.44, 0.32][step]
-		var deep: float = [0.4, 0.33, 0.25][step]
 		for face: int in 4:
-			var along := wide if face % 2 == 0 else deep
-			var out := deep if face % 2 == 0 else wide
-			var count := floori(along / (0.54 / ACROSS))
+			var along := WIDE if face % 2 == 0 else DEEP
+			var out := DEEP if face % 2 == 0 else WIDE
+			var count := floori(along / (WIDE / ACROSS))
 			for i: int in count:
 				var turn := Basis(Vector3.UP, face * PI / 2.0)
 				var at := turn * Vector3((i - (count - 1) / 2.0) * along / count, FOOT + level * ROW, out / 2.0 + 0.002)
@@ -93,7 +102,6 @@ func _build_attic() -> void:
 		var half := pivot(Vector3(-0.04 + side * 0.054, 0.085, -0.004), room)
 		AtticKit.box(half, Vector3(0.054, 0.054, 0.004), Vector3(-side * 0.027, 0, 0), "#8c3a1c r0.95")
 		half.scale.x = 0.2
-		_curtain.append(half)
 	for row: int in 2:
 		for i: int in 4:
 			AtticKit.rounded(room, Vector3(0.02, 0.006, 0.02), 0.002, Vector3(-0.085 + i * 0.03, 0.004, 0.05 + row * 0.03), [AtticKit.ORANGE, AtticKit.TEAL, AtticKit.MUSTARD][(i + row) % 3])
@@ -105,15 +113,6 @@ func _build_attic() -> void:
 	AtticKit.cut(room, AtticKit.disc(0.03), 0.002, Vector3(0.05, 0.13, -0.097), "#1c2a52 r0.6")
 	AtticKit.cut(room, AtticKit.disc(0.012), 0.002, Vector3(0.055, 0.135, -0.095), "#f4dca0 g0.8")
 	AtticKit.fuse(room)
-
-
-## The tiny curtain closes a moment after somebody looks.
-func _peek() -> void:
-	fact("tv_dollhouse")
-	await get_tree().create_timer(3.5, false).timeout
-	if is_inside_tree():
-		for half: Node3D in _curtain:
-			create_tween().tween_property(half, "scale:x", 1.0 if half.scale.x < 0.5 else 0.2, 1.4)
 
 
 func _show() -> void:

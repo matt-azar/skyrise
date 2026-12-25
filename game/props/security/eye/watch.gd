@@ -7,7 +7,6 @@ const WIDE := Vector2(960, 600)
 const DARK := Color("0a1212")
 const AMBER := Color("e0a040")
 const INK := Color("cfdcd4")
-const DIM := Color("5f726c")
 const TOUR := 6.0 # Seconds on each camera.
 const TURN := 30.0 # Degrees a second.
 
@@ -173,10 +172,10 @@ func _when_text(index: int) -> String:
 		return "LIVE"
 	var taken := Cctv.taken(net.cameras[index].floor)
 	if taken <= 0.0:
-		return "NOBODY THERE"
+		return "NO RECORDING DATE"
 	var zone := int(Time.get_time_zone_from_system().bias) * 60
 	var then := Time.get_datetime_dict_from_unix_time(int(taken) + zone)
-	return "AS YOU LEFT IT, %s %d, %d:%02d %s" % [SkyOS.MONTHS.get_slice(" ", int(then.month) - 1).to_upper(), then.day,
+	return "RECORDED %s %d, %d:%02d %s" % [SkyOS.MONTHS.get_slice(" ", int(then.month) - 1).to_upper(), then.day,
 			(int(then.hour) + 11) % 12 + 1, then.minute, "AM" if int(then.hour) < 12 else "PM"]
 
 

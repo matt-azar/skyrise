@@ -238,7 +238,6 @@ func _work_box() -> void:
 			_tap(40)
 			await get_tree().create_timer(0.9, false).timeout
 			applaud()
-			Captions.say(self, "The feet don't seem to mind.")
 		Box.APART:
 			box_state = Box.WHOLE
 			sound("door_close", Vector3(1.15, 1.2, 0.3), -12.0, 1.4)

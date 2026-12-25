@@ -1,11 +1,11 @@
 extends Prop
-## A cash register that rings up whatever the player is carrying. Everything
-## comes to nothing, one way or another.
+## A cash register that rings up whatever the player is carrying. A discount
+## always takes off the whole price.
 
 @export var shop := "Marlowe's"
 
 const EXCUSES: Array[String] = [
-	"Discount for being the only customer", "Staff discount, just in case", "Less patience, for waiting", "Coupon, found in register", "Employee of the month, by default",
+	"Staff discount", "Store coupon", "Store credit",
 ]
 
 var _drawer: Node3D
@@ -22,7 +22,7 @@ func _ready() -> void:
 	add_child(till)
 	_drawer = till.get_node(^"CashRegister_011_drawer") as Node3D
 	_shut = _drawer.position.z
-	_handle = handle("Ring up nothing", Vector3(0.46, 0.5, 0.42), Vector3(0.03, 0.24, 0.02), _ring)
+	_handle = handle("Open the drawer", Vector3(0.46, 0.5, 0.42), Vector3(0.03, 0.24, 0.02), _ring)
 	Blocks.add_shape(self, "TillShape", Vector3(0.44, 0.48, 0.34), Vector3(0.03, 0.24, 0))
 	_flag = words("", 0.05, Vector3(0.015, 0.467, 0.06), Color(0.1, 0.05, 0.03), "serif_bold")
 	Blocks.light_from_probes(till)
@@ -30,7 +30,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var held := Hands.carried(self)
-	_handle.prompt = "Close the drawer" if _open else ("Ring up the " + held.title.to_lower() if held != null else "Ring up nothing")
+	_handle.prompt = "Close the drawer" if _open else ("Ring up the " + held.title.to_lower() if held != null else "Open the drawer")
 
 
 func _ring(_player: Player) -> void:
@@ -44,9 +44,9 @@ func _ring(_player: Player) -> void:
 	var held := Hands.carried(self)
 	if held == null:
 		_flag.text = "0.00"
-		Captions.say(self, "No sale. The drawer has one button in it, and a peppermint.")
+		Captions.say(self, "No sale. There is a button and a peppermint in the drawer.")
 		return
 	var price := 4 + absi(held.title.hash()) % 60
 	_flag.text = "%d.00" % price
-	Captions.say(self, "%s: one %s, $%d.00. %s: $%d.00. Please come again." % [shop, held.title.to_lower(), price, EXCUSES[_sales % EXCUSES.size()], price], 7.0)
+	Captions.say(self, "%s: one %s, $%d.00. %s: $%d.00. You owe nothing." % [shop, held.title.to_lower(), price, EXCUSES[_sales % EXCUSES.size()], price], 7.0)
 	_sales += 1

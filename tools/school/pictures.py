@@ -274,17 +274,17 @@ def drawings():
     def crowd(k):
         for i in range(9):
             k.person(180 + i * 84, 650 - (i % 2) * 26, 190 + (i * 37) % 50, ("#c0503f", "#3f6fae", "#e0a030", "#4f8a5a", "#7a55a0")[i % 5], ("#4a3320", "#20180f", "#b0742c")[i % 3], long_hair=i % 3 == 1)
-    add("bus", "Field Trip", "Lionel", crowd, "\"Field Trip,\" by Lionel. The teacher wrote: Lovely! Where is this?")
+    add("bus", "Field Trip", "Lionel", crowd, "\"Field Trip,\" by Lionel.")
     def night(k):
         k.person(512, 520, 90, "#5b5f70", smile=False)
     add("dream", "What I Dreamed", "Nell", night, "\"What I Dreamed,\" by Nell.", wall="#4c5a78", floor="#3a4a5a", color="#c9cbd8", lamps=1)
     def sums(k):
         for i in range(27):
             x = 190 + (i % 9) * 80; k.line([(x, 520 + i // 9 * 48), (x + 4, 552 + i // 9 * 48)], "#7a55a0", 8)
-    add("count", "All the Doors", "Ira", sums, "\"All the Doors,\" by Ira. There are twenty-seven.")
+    add("count", "All the Doors", "Ira", sums, "\"All the Doors,\" by Ira.")
     def small(k):
         k.person(512, 560, 110, "#e0a030", smile=True)
-    add("me", "Me", "", small, "\"Me.\" Nobody signed it.")
+    add("me", "Me", "", small, "\"Me.\" It has no name on it.")
     sheet("drawings", cells, (512, 384), 4)
 
 
@@ -327,34 +327,34 @@ def notices():
     d.text((384, 170), "ELEMENTARY SCHOOL", TEAL, font("bold", 58), anchor="ma")
     heron(d, 400, 560, 3.1, TEAL)
     d.text((384, 850), "Home of the Herons", RED, font("serif_bold", 56), anchor="ma")
-    d.text((384, 925), "A heron can wait all day.", INK, font("serif", 38), anchor="ma")
+    d.text((384, 925), "Kindergarten to Grade 6", INK, font("serif", 38), anchor="ma")
     cells["note_school"] = (p, "Harrow Pond Elementary School. Home of the Herons.")
 
     p, d = page()
     d.text((384, 40), "BELLS", TEAL, font("bold", 120), anchor="ma")
     y = 200
-    for a, b in (("8:05", "Come in"), ("8:15", "First period"), ("9:05", "Second period"), ("9:55", "Recess"), ("10:15", "Third period"), ("11:05", "Lunch"), ("11:50", "Fourth period"), ("12:40", "Fifth period"), ("1:30", "Sixth period"), ("2:20", "Seventh period"), ("3:05", "Go home"), ("3:06", "Come in")):
-        d.text((90, y), a, RED if a == "3:06" else INK, font("typed", 44)); d.text((290, y), b, INK, font("typed", 44)); y += 62
-    cells["note_bells"] = (p, "3:05, Go home. 3:06, Come in.")
+    for a, b in (("8:05", "Come in"), ("8:15", "First period"), ("9:05", "Second period"), ("9:55", "Recess"), ("10:15", "Third period"), ("11:05", "Lunch"), ("11:50", "Fourth period"), ("12:40", "Fifth period"), ("1:30", "Sixth period"), ("2:20", "Seventh period"), ("3:05", "Go home"), ("3:06", "Buses leave")):
+        d.text((90, y), a, INK, font("typed", 44)); d.text((290, y), b, INK, font("typed", 44)); y += 62
+    cells["note_bells"] = (p, "Bells. School ends at 3:05 and the buses leave at 3:06.")
 
     p, d = page("#fbf6e6")
     d.rectangle((0, 0, 768, 150), RED)
     d.text((384, 30), "HALL RULES", "#fbf3dc", font("bold", 104), anchor="ma")
     y = 200
-    for i, row in enumerate((("Walk.",), ("Keep to the right.",), ("One hand on the wall if", "the lights are off."), ("If you meet yourself,", "say excuse me."), ("In the North Hall,", "walk backward."))):
+    for i, row in enumerate((("Walk.",), ("Keep to the right.",), ("One hand on the wall if", "the lights are off."), ("Carry the hall pass", "during class."), ("In the North Hall,", "walk backward."))):
         d.text((60, y), f"{i + 1}.", RED, font("bold", 70))
         y = lines(d, 130, y + 6, row, font("sign", 54), INK, 1.15) + 40
     d.text((384, 940), "The North Hall is on the second floor.", "#7a7466", font("sign_light", 34), anchor="ma")
-    cells["note_rules"] = (p, "Rule five: In the North Hall, walk backward.")
+    cells["note_rules"] = (p, "Hall rules. Number five: In the North Hall, walk backward.")
 
     p, d = page("#f7f3e4")
     d.text((384, 40), "LUNCH", RED, font("round", 110), anchor="ma")
     d.text((384, 170), "Week of June 15", INK, font("serif", 46), anchor="ma")
     y = 270
-    for day, food in (("Mon", "Pizza, green beans, pears"), ("Tue", "Soup, crackers, pears"), ("Wed", "Turkey, rice, pears"), ("Thu", "Breakfast for lunch"), ("Fri", "Last day! Ice cream cups"), ("Sat", "Last day! Ice cream cups"), ("Sun", "Last day! Ice cream cups"), ("Mon", "Ask the kitchen")):
-        d.text((60, y), day, TEAL, font("bold", 56)); d.text((210, y + 6), food, INK, font("serif", 42)); y += 84
-    d.text((384, 955), "Milk is always milk.", "#7a7466", font("serif", 36), anchor="ma")
-    cells["note_lunch"] = (p, "Friday, last day, ice cream cups. Saturday, last day, ice cream cups.")
+    for day, food in (("Mon", "Pizza, green beans, pears"), ("Tue", "Soup, crackers, pears"), ("Wed", "Turkey, rice, pears"), ("Thu", "Breakfast for lunch"), ("Fri", "Hot dogs, ice cream cups")):
+        d.text((60, y), day, TEAL, font("bold", 56)); d.text((210, y + 6), food, INK, font("serif", 42)); y += 126
+    d.text((384, 955), "Milk is 25 cents.", "#7a7466", font("serif", 36), anchor="ma")
+    cells["note_lunch"] = (p, "Lunch, week of June 15. Friday is hot dogs and ice cream cups.")
 
     p, d = page("#f6e9a6")
     d.text((384, 60), "FOUND", RED, font("bold", 190), anchor="ma")
@@ -363,8 +363,8 @@ def notices():
         d.ellipse((ex - 28, 262, ex + 28, 318), "#a87842")
     d.ellipse((545, 345, 565, 365), "#1d1712"); d.ellipse((592, 372, 610, 388), "#c0605a")
     lines(d, 0, 620, ["BISCUIT", "Class pet, Room 26"], font("sign", 60), INK, center=384)
-    lines(d, 0, 790, ["If you have lost a hamster like", "this one, please say which day."], font("sign_light", 44), INK, center=384)
-    cells["note_biscuit"] = (p, "Found: Biscuit, class pet, Room 26. Please say which day you lost him.")
+    lines(d, 0, 790, ["He was in the art room.", "He is back in his tank."], font("sign_light", 44), INK, center=384)
+    cells["note_biscuit"] = (p, "Found: Biscuit, class pet, Room 26. He is back in his tank.")
 
     p, d = page("#fdf8ea")
     d.text((384, 46), "DAYS LEFT", TEAL, font("bold", 110), anchor="ma")
@@ -375,27 +375,27 @@ def notices():
         if i < 34:
             d.line((x - 26, y - 26, x + 26, y + 26), RED, 7); d.line((x - 26, y + 26, x + 26, y - 26), RED, 7)
     d.text((92 + 6 * 98, 320 + 4 * 104), "1", RED, font("hand", 90), anchor="mm")
-    d.text((384, 920), "Same as yesterday!", "#2d3a63", font("hand", 72), anchor="ma")
-    cells["note_days"] = (p, "One day left. Someone has written, \"Same as yesterday!\"")
+    d.text((384, 920), "Last day of school", "#2d3a63", font("hand", 72), anchor="ma")
+    cells["note_days"] = (p, "One day left until summer.")
 
     p, d = page("#e8efe4")
-    d.text((384, 40), "PERFECT", TEAL, font("serif_bold", 100), anchor="ma"); d.text((384, 145), "ATTENDANCE", TEAL, font("serif_bold", 84), anchor="ma")
-    names = ("Dana", "Rudy", "Joanne", "Theo", "Marisol", "Peter", "Colette", "You")
+    d.text((384, 40), "WEEKLY", TEAL, font("serif_bold", 100), anchor="ma"); d.text((384, 145), "ATTENDANCE", TEAL, font("serif_bold", 84), anchor="ma")
+    names = ("Dana", "Rudy", "Joanne", "Theo", "Marisol", "Peter", "Colette", "Sam")
     for r, name in enumerate(names):
         y = 300 + r * 78
         d.text((56, y), name, "#2d3a63", font("hand", 58))
         for c in range(9):
-            if r == 7 or (r * 5 + c * 3) % 7:
+            if (r * 5 + c * 3) % 7:
                 cx, cy, big = 290 + c * 50, y + 32, 21
                 pts = [(cx + (big if k % 2 == 0 else big * 0.42) * math.sin(k / 10 * math.tau), cy - (big if k % 2 == 0 else big * 0.42) * math.cos(k / 10 * math.tau)) for k in range(10)]
-                d.polygon(pts, "#d9a21f" if r != 7 else "#b23a2c")
-    cells["note_stars"] = (p, "Perfect attendance. The last row says \"You,\" and has every star.")
+                d.polygon(pts, "#d9a21f")
+    cells["note_stars"] = (p, "Attendance. One star for each week without an absence.")
 
     p, d = page("#f2ead2")
     d.text((384, 50), "SPELLING", RED, font("bold", 110), anchor="ma")
     d.text((384, 170), "List 27", INK, font("serif", 54), anchor="ma")
-    lines(d, 120, 270, ["1.  corridor", "2.  evening", "3.  excused", "4.  familiar", "5.  patient", "6.  rehearse", "7.  threshold", "8.  tomorrow", "9.  tomorrow"], font("typed", 54), INK, 1.35)
-    cells["note_spelling"] = (p, "Spelling, list 27. Tomorrow is on it twice.")
+    lines(d, 120, 270, ["1.  corridor", "2.  evening", "3.  excused", "4.  familiar", "5.  patient", "6.  rehearse", "7.  threshold", "8.  tomorrow", "9.  vacation"], font("typed", 54), INK, 1.35)
+    cells["note_spelling"] = (p, "Spelling, list 27.")
 
     p, d = page("#f7f2e2")
     d.text((384, 40), "IN CASE OF FIRE", RED, font("bold", 92), anchor="ma")
@@ -408,26 +408,25 @@ def notices():
     d.polygon([(440, 414), (480, 414), (460, 446)], RED)
     d.ellipse((132, 282, 168, 318), RED)
     d.text((190, 262), "YOU", RED, font("sign", 38))
-    lines(d, 0, 700, ["Line up. Follow the arrow.", "Do not stop when you get", "back to where you were."], font("sign", 48), INK, center=384)
-    cells["note_fire"] = (p, "In case of fire, follow the arrow. Do not stop when you get back to where you were.")
+    lines(d, 0, 700, ["Line up. Follow the arrow.", "Leave everything at your desk.", "Meet at the flagpole."], font("sign", 48), INK, center=384)
+    cells["note_fire"] = (p, "In case of fire, line up and follow the arrow. Meet at the flagpole.")
 
     p, d = page("#efe7f0")
     d.text((384, 50), "HELPERS", "#5b3f78", font("round", 100), anchor="ma")
     y = 220
-    for a, b in (("Line leader", "Oscar"), ("Door holder", "Bea"), ("Erasers", "Ira"), ("Biscuit", "Nell"), ("Lights", "Sam"), ("Caboose", "(you)")):
+    for a, b in (("Line leader", "Oscar"), ("Door holder", "Bea"), ("Erasers", "Ira"), ("Biscuit", "Nell"), ("Lights", "Sam"), ("Caboose", "Rudy")):
         d.rounded_rectangle((60, y, 708, y + 104), 20, "#fbf6e6", "#b7a3c6", 4)
         d.text((90, y + 24), a, "#5b3f78", font("sign", 50)); d.text((670, y + 18), b, "#2d3a63", font("hand", 64), anchor="ra"); y += 124
-    cells["note_helpers"] = (p, "This week's helpers. You are the caboose.")
+    cells["note_helpers"] = (p, "This week's helpers.")
 
     p, d = page("#e6ecf2")
     d.text((384, 40), "ROOM 23", "#2f4f7a", font("bold", 130), anchor="ma")
-    lines(d, 0, 230, ["Please knock.", "We are always in the", "middle of something."], font("sign", 66), INK, center=384)
+    lines(d, 0, 230, ["Please knock and wait", "for the teacher to", "open the door."], font("sign", 66), INK, center=384)
     d.text((384, 620), "Thank you!", RED, font("hand", 120), anchor="ma")
-    d.text((384, 820), "- the whole class", "#2d3a63", font("hand", 72), anchor="ma")
-    cells["note_knock"] = (p, "\"Please knock. We are always in the middle of something.\"")
+    cells["note_knock"] = (p, "\"Please knock and wait for the teacher to open the door.\"")
 
     p, d = page("#fbf6e6")
-    rows = [("H", 250), ("A L", 170), ("L I S", 124), ("L O N G", 92), ("E R T H A N", 66), ("I T W A S W H E N", 46), ("Y O U C A M E I N H E R E", 30), ("Y O U M A Y L I E D O W N N O W", 21)]
+    rows = [("E", 250), ("F P", 170), ("T O Z", 124), ("L P E D", 92), ("P E C F D", 66), ("E D F C Z P", 46), ("F E L O P Z D", 30), ("D E F P O T E C", 21)]
     y = 40
     for text, big in rows:
         d.text((384, y), text, "#16140f", font("bold", big), anchor="ma"); y += big * 0.98 + 26
@@ -438,31 +437,31 @@ def notices():
     d.text((384, 46), "FIELD DAY", TEAL, font("bold", 120), anchor="ma")
     d.text((384, 180), "Sign up below", INK, font("serif", 48), anchor="ma")
     y = 290
-    for a, b in (("Sack race", "Theo, Marisol"), ("Three-legged race", "Peter"), ("Egg and spoon", "Dana, an egg"), ("Tug of war", "Rudy"), ("Standing still", "everyone else")):
+    for a, b in (("Sack race", "Theo, Marisol"), ("Three-legged race", "Peter"), ("Egg and spoon", "Dana, Nell"), ("Tug of war", "Rudy"), ("Relay", "Oscar, Bea, Sam")):
         d.text((60, y), a, TEAL, font("sign", 48)); d.text((80, y + 54), b, "#2d3a63", font("hand", 58)); d.line((60, y + 118, 708, y + 118), "#8ba896", 3); y += 134
-    cells["note_field"] = (p, "Field Day. Everyone else signed up for standing still.")
+    cells["note_field"] = (p, "The sign-up sheet for Field Day.")
 
     p, d = page("#2f5a46")
     d.text((384, 60), "READ", "#f0e6c8", font("bold", 260), anchor="ma")
     d.polygon([(130, 520), (384, 580), (384, 900), (130, 840)], "#f0e6c8"); d.polygon([(638, 520), (384, 580), (384, 900), (638, 840)], "#dccfa8")
     for i in range(7):
         d.line((165, 585 + i * 38, 350, 628 + i * 38), "#8a8168", 5); d.line((418, 628 + i * 38, 603, 585 + i * 38), "#8a8168", 5)
-    d.text((384, 940), "IT PASSES THE TIME", "#f0e6c8", font("sign", 40), anchor="ma")
-    cells["note_read"] = (p, "\"Read. It passes the time.\"")
+    d.text((384, 940), "VISIT THE LIBRARY", "#f0e6c8", font("sign", 40), anchor="ma")
+    cells["note_read"] = (p, "\"Read. Visit the library.\"")
 
     p, d = page("#f3ecd8")
     d.text((384, 46), "WASH YOUR HANDS", "#2f4f7a", font("bold", 88), anchor="ma")
-    for i, row in enumerate(("Wet.", "Soap.", "Sing it all the way through.", "Rinse.", "Whose hands are these?", "Dry.")):
+    for i, row in enumerate(("Wet your hands.", "Use soap.", "Rub for twenty seconds.", "Rinse.", "Dry with a paper towel.", "Turn off the water.")):
         d.ellipse((60, 200 + i * 120, 140, 280 + i * 120), "#2f4f7a"); d.text((100, 240 + i * 120), str(i + 1), "#f3ecd8", font("bold", 56), anchor="mm")
         d.text((170, 212 + i * 120), row, INK, font("sign", 48))
-    cells["note_wash"] = (p, "Step five: \"Whose hands are these?\"")
+    cells["note_wash"] = (p, "How to wash your hands, in six steps.")
 
     p, d = page("#f8f3e2")
     d.text((384, 46), "2 0   Q U E S T I O N S", TEAL, font("sign", 48), anchor="ma")
-    lines(d, 70, 150, ["1. Is it bigger than a desk?", "2. Is it in the room?", "3. Is it in the building?", "4. Has it been here long?", "5. Does it know we are asking?", "6. Is it bigger than a desk now?"], font("hand", 58), "#2d3a63", 1.5)
-    d.text((384, 760), "Good questions, everyone.", RED, font("hand", 66), anchor="ma")
-    d.text((384, 840), "Let's stop there.", RED, font("hand", 66), anchor="ma")
-    cells["note_questions"] = (p, "Twenty questions. They stopped after six.")
+    lines(d, 70, 150, ["1. Is it bigger than a desk?", "2. Is it in the room?", "3. Is it made of wood?", "4. Can you sit on it?", "5. Does it make a sound?", "6. Is it the piano?"], font("hand", 58), "#2d3a63", 1.5)
+    d.text((384, 760), "Yes!", RED, font("hand", 66), anchor="ma")
+    d.text((384, 840), "Six questions. Well done.", RED, font("hand", 66), anchor="ma")
+    cells["note_questions"] = (p, "Twenty questions. The class guessed the piano in six.")
     sheet("notices", cells, (384, 512), 4)
 
 
@@ -536,7 +535,7 @@ def film():
         for i in range(9):
             r = 420 - i * 42
             d.ellipse((512 - r, 700 - r, 512 + r, 700 + r), ("#d8973a", "#e6b060", "#b8583c")[i % 3])
-        d.text((512, 90), "YOUR FRIEND,", F["ink"], font("round", 88), anchor="ma"); d.text((512, 190), "THE HALLWAY", F["ink"], font("round", 116), anchor="ma")
+        d.text((512, 90), "SAFETY IN", F["ink"], font("round", 88), anchor="ma"); d.text((512, 190), "THE HALLWAY", F["ink"], font("round", 116), anchor="ma")
         d.text((512, 700), "SUNDIAL CLASSROOM FILMS    No. 27", "#f3e4c0", font("sign", 34), anchor="ma")
     frame("title", title, plain="#ead39e")
     frame("tim", lambda d, f: film_tim(d, 512, 690, 1.9))
@@ -546,7 +545,7 @@ def film():
     frame("waits", lambda d, f: None, hall=(512, 350, 46))
     def counting(d, f):
         for i, (x, y) in enumerate(((95, 230), (240, 262), (330, 290), (930, 230), (785, 262), (695, 290), (512, 330))):
-            d.ellipse((x - 34, y - 34, x + 34, y + 34), "#f7ecd0", F["ink"], 4); d.text((x, y), str((1, 2, 3, 4, 5, 6, 8)[i]), F["door"], font("bold", 50), anchor="mm")
+            d.ellipse((x - 34, y - 34, x + 34, y + 34), "#f7ecd0", F["ink"], 4); d.text((x, y), str(i + 1), F["door"], font("bold", 50), anchor="mm")
         film_tim(d, 512, 740, 1.2, back=True)
     frame("count", counting)
     def bedtime(d, f):
@@ -568,8 +567,8 @@ def film():
         for i in range(7):
             x = 110 + i * 134
             d.line((x, 210, x, 250), F["ink"], 8)
-            d.polygon([(x - 46, 270), (x + 46, 270), (x + 58, 480), (x - 58, 480)], F["tim"] if i in (3, 4, 5) else "#c9b27c", F["ink"])
-            d.text((x, 520), "TIM" if i in (3, 4, 5) else "", F["ink"], font("bold", 46), anchor="ma")
+            d.polygon([(x - 46, 270), (x + 46, 270), (x + 58, 480), (x - 58, 480)], F["tim"] if i == 3 else "#c9b27c", F["ink"])
+            d.text((x, 520), ("ANN", "SUE", "BOB", "TIM", "KAY", "JOE", "MAY")[i], F["ink"], font("bold", 46), anchor="ma")
         d.rectangle((40, 196, 984, 214), "#8a5a32")
         film_tim(d, 512, 760, 0.9, back=True)
     frame("coat", coat, plain="#e6cf9c")
@@ -580,17 +579,16 @@ def film():
         for i in range(12):
             x, y = 150 + (i % 4) * 190, 150 + (i // 4) * 170
             d.rectangle((x, y, x + 150, y + 130), "#f7ecd0", F["ink"], 4); d.rectangle((x, y, x + 150, y + 34), F["door"])
-            d.text((x + 75, y + 82), "19", F["ink"], font("bold", 72), anchor="mm")
+            d.text((x + 75, y + 82), str((14, 9, 22, 12, 6, 20, 17, 11, 25, 8, 16, 19)[i]), F["ink"], font("bold", 72), anchor="mm")
     frame("last", last, plain="#7fa58c")
     def talk(d, f):
         d.text((512, 60), "THINGS TO TALK ABOUT", F["door"], font("round", 58), anchor="ma")
-        lines(d, 90, 190, ["Where does your hallway go?", "How long has it been there?", "Did you remember to thank it?", "What did it say?"], font("serif", 58), F["ink"], 1.9)
+        lines(d, 90, 190, ["Which side do we walk on?", "What if the lights go out?", "What if you are lost?", "Where do we go in a fire?"], font("serif", 58), F["ink"], 1.9)
     frame("talk", talk, plain="#efe0b8")
     frame("tim_far", lambda d, f: film_tim(d, 512, 392, 0.32), hall=(512, 330, 70))
     def end(d, f):
         d.text((512, 220), "THE END", F["ink"], font("round", 150), anchor="ma")
         d.text((512, 470), "Please rewind for the next class.", F["ink"], font("serif", 48), anchor="ma")
-        d.text((512, 540), "They are waiting outside.", F["ink"], font("serif", 48), anchor="ma")
     frame("end", end, plain="#ead39e")
     frame("white", lambda d, f: None, plain="#fff6e0")
     sheet("film", cells, (512, 384), 4)
@@ -638,29 +636,29 @@ def clears():
     d.ellipse((x - 7, foot - 48, x + 7, foot - 34), "#3c3c78"); d.polygon([(x - 8, foot - 33), (x + 8, foot - 33), (x + 9, foot - 14), (x - 9, foot - 14)], "#3c3c78")
     d.line((x - 4, foot - 14, x - 5, foot), "#3c3c78", 4); d.line((x + 4, foot - 14, x + 5, foot), "#3c3c78", 4)
     d.line((x + 90, foot - 60, x + 24, foot - 30), "#3c3c78", 3); d.polygon([(x + 18, foot - 27), (x + 34, foot - 28), (x + 28, foot - 40)], "#3c3c78")
-    d.text((x + 100, foot - 86), "you", "#3c3c78", font("hand", 54))
-    d.text((40, 690), "4.  Scale", "#3c3c78", font("hand", 48))
+    d.text((x + 100, foot - 86), "5 ft", "#3c3c78", font("hand", 54))
+    d.text((40, 690), "4.  A person, for scale", "#3c3c78", font("hand", 48))
     cells["clear_you"] = (p, "A small person, for scale.")
 
     p, d = clear()
     d.ellipse((264, 100, 504, 260), None, INK, 6); d.ellipse((224, 240, 544, 560), None, INK, 6)
     for e in (300, 468):
         d.ellipse((e - 34, 70, e + 34, 138), "#ffffff", INK, 6); d.ellipse((e - 10, 94, e + 10, 114), INK)
-    for a, b, c, t in ((384, 330, 640, "heart"), (330, 420, 90, "lunch"), (430, 480, 640, "locker key"), (384, 180, 90, "thinking")):
+    for a, b, c, t in ((384, 330, 640, "heart"), (330, 420, 90, "stomach"), (430, 480, 640, "liver"), (384, 180, 90, "brain")):
         d.ellipse((a - 26, b - 20, a + 26, b + 20), "#e8a0a0", INK, 4); d.line((a, b, c, b - 20), INK, 3); d.text((c, b - 26), t, INK, font("hand", 44), anchor="mb")
     for side in (-1, 1):
         d.line([(384 + side * 150, 480), (384 + side * 260, 560), (384 + side * 170, 640), (384 + side * 280, 650)], INK, 7, joint="curve")
     d.text((40, 690), "The Frog", INK, font("hand", 54))
-    cells["clear_frog"] = (p, "The Frog. Labeled.")
+    cells["clear_frog"] = (p, "The parts of a frog.")
 
     p, d = clear()
     for i in range(1, 8):
         for j in range(1, 8):
-            v = i * j if (i, j) != (7, 6) else 27
-            d.text((40 + j * 90, 30 + i * 78), str(v), "#8a2a2a" if v == 27 else INK, font("typed", 40), anchor="mm")
+            v = i * j
+            d.text((40 + j * 90, 30 + i * 78), str(v), INK, font("typed", 40), anchor="mm")
     d.line((86, 40, 86, 640), INK, 3)
-    d.text((40, 690), "Times table. Check your work!", INK, font("hand", 48))
-    cells["clear_times"] = (p, "A times table. Seven sixes are twenty-seven.")
+    d.text((40, 690), "Times table", INK, font("hand", 48))
+    cells["clear_times"] = (p, "A times table.")
     sheet("clears", cells, (512, 512), 3)
 
 
@@ -701,17 +699,17 @@ def maps():
     # The world, and Osmere.
     p, d = base("THE WORLD")
     earth(p, (30, 30, W - 30, H - 190), 30)
-    cells["map_world"] = (p, "The World. There is a country called Osmere.")
+    cells["map_world"] = (p, "The World.")
 
     p, d = base("OSMERE", "#b4cdd0")
     land(p, coast(27, 760, 480, 330), "#e3c98a")
     d = ImageDraw.Draw(p)
-    for (x, y, n, big) in ((620, 330, "Harrow", 30), (900, 300, "Lesser Harrow", 26), (760, 480, "OSMERE CITY", 38), (560, 560, "Pond", 30), (980, 520, "The Corridor", 30), (800, 690, "Port Tomorrow", 30), (690, 610, "Long Division", 26)):
+    for (x, y, n, big) in ((620, 330, "Harrow", 30), (900, 300, "Lesser Harrow", 26), (760, 480, "OSMERE CITY", 38), (560, 560, "Millpond", 30), (980, 520, "Eastport", 30), (800, 690, "Port Anne", 30), (690, 610, "Selwick", 26)):
         d.ellipse((x - 7, y - 7, x + 7, y + 7), "#8f2b22"); d.text((x + 16, y - 4), n, "#3a2f20", font("serif_bold" if big > 30 else "serif", big), anchor="lm")
     d.line([(620, 330), (760, 480), (560, 560)], "#8f2b22", 4); d.line([(760, 480), (980, 520), (800, 690)], "#8f2b22", 4)
     d.rectangle((1130, 700, 1480, 960), "#f4ead0", "#4a3d2a", 4)
-    lines(d, 1155, 720, ["Exports: chalk, wax", "Capital: closed", "Population: 26", "Time: same as here", "Highest point: stairs"], font("serif", 34), "#3a2f20", 1.35)
-    cells["map_osmere"] = (p, "Osmere. Exports: chalk, wax. Population: 26.")
+    lines(d, 1155, 720, ["Capital: Osmere City", "Population: 260,000", "Exports: chalk, wax", "Money: the crown", "Highest point: 912 m"], font("serif", 34), "#3a2f20", 1.35)
+    cells["map_osmere"] = (p, "Osmere. Capital: Osmere City. Exports: chalk, wax.")
 
     p, d = base("OUR SCHOOL", "#e8dfc4")
     d.rectangle((160, 160, 1376, 820), "#f6efd9", "#4a3d2a", 8)
@@ -721,8 +719,7 @@ def maps():
         d.text((x + 76, 300), str(12 + i), "#4a3d2a", font("bold", 54), anchor="mm"); d.text((x + 76, 680), str(20 + i), "#4a3d2a", font("bold", 54), anchor="mm")
     d.ellipse((740, 470, 780, 510), "#c8553d"); d.text((800, 490), "WE ARE HERE", "#c8553d", font("sign", 36), anchor="lm")
     d.line((1376, 440, 1530, 440), "#4a3d2a", 5); d.line((1376, 540, 1530, 540), "#4a3d2a", 5)
-    d.text((1455, 490), "etc.", "#4a3d2a", font("serif", 40), anchor="mm")
-    cells["map_school"] = (p, "Our School. The hall runs off the edge. It says \"etc.\"")
+    cells["map_school"] = (p, "A map of our school. A red dot marks where we are.")
     sheet("maps", cells, (1024, 683), 2)
     globe()
 
@@ -802,13 +799,13 @@ def slides():
     cells["slide_pond"] = (p, "Harrow Pond, one drop.")
     p = field("#efe6d2"); d = ImageDraw.Draw(p)
     d.line([(-20, 520), (260, 420), (520, 380), (800, 210)], "#4a3020", 70, joint="curve"); d.line([(-20, 510), (260, 410), (520, 370), (800, 200)], "#7a5234", 34, joint="curve")
-    cells["slide_hair"] = (p, "A hair. It's labeled \"yours.\"")
+    cells["slide_hair"] = (p, "A hair.")
     p = field("#e8e3d6"); d = ImageDraw.Draw(p)
     for i in range(130):
         q = random.Random(i + 60); x, y, r = q.randint(0, S), q.randint(0, S), q.randint(5, 20)
         k = q.randint(5, 8); a0 = q.random() * 6
         d.polygon([(x + r * q.uniform(.6, 1.1) * math.cos(a0 + j / k * math.tau), y + r * q.uniform(.6, 1.1) * math.sin(a0 + j / k * math.tau)) for j in range(k)], "#fbfaf4", "#a59f8c")
-    cells["slide_chalk"] = (p, "Chalk dust. Tiny shells, from an old sea.")
+    cells["slide_chalk"] = (p, "Chalk dust. It is made of tiny shells.")
     # Wax, from the floor. It has the hall in it.
     p = field("#e9d9a6"); d = ImageDraw.Draw(p)
     for i in range(9):
@@ -816,7 +813,7 @@ def slides():
     kid = Kid("wax", (768, 768), "#e9d9a6", 1.5); kid.hallway(vx=384, vy=360, end=40, colored=False)
     small = kid.page.crop((40, 40, 728, 680)).resize((300, 280), Image.LANCZOS)
     m = Image.new("L", (300, 280), 0); ImageDraw.Draw(m).ellipse((20, 20, 280, 260), 170); p.paste(small, (234, 244), m.filter(ImageFilter.GaussianBlur(16)))
-    cells["slide_wax"] = (p, "Floor wax, second floor. Look closer.")
+    cells["slide_wax"] = (p, "Floor wax from the second floor.")
     p = field("#d6dce4"); d = ImageDraw.Draw(p)
     for i in range(6):
         q = random.Random(i + 31); x, y = 130 + (i % 3) * 250, 230 + (i // 3) * 300
@@ -825,7 +822,7 @@ def slides():
             for t in (0.45, 0.7):
                 for side in (-1, 1):
                     bx, by = x + 100 * t * math.cos(a), y + 100 * t * math.sin(a); d.line((bx, by, bx + 30 * math.cos(a + side * 0.9), by + 30 * math.sin(a + side * 0.9)), "#f8fbff", 6)
-    cells["slide_snow"] = (p, "Snowflakes, kept since January.")
+    cells["slide_snow"] = (p, "Snowflakes, set in glue in January.")
     cells = {k: (v[0].filter(ImageFilter.GaussianBlur(0.8)), v[1]) for k, v in cells.items()}
     sheet("slides", cells, (512, 512), 3)
 
@@ -834,7 +831,7 @@ def slides():
 
 def book():
     cells = {}
-    text = [("THE LONG HALL", "", 3), ("One day Wren left Room 12", "to get a drink of water.", 3), ("She walked past the lockers.", "She walked past the lockers.", 3), ("\"I have been here before,\" said Wren.", "\"So have I,\" said the hall.", 4), ("Wren was not afraid.", "She turned around and walked backward.", 3), ("And there was the water,", "right where it always is.", 3), ("When she got back,", "it was still the last day of school.", 2), ("THE END", "Now read it to somebody.", 1)]
+    text = [("THE LONG HALL", "", 3), ("One day Wren left Room 12", "to get a drink of water.", 3), ("She walked past the lockers.", "She walked past the art room.", 3), ("\"This hall is too long,\" said Wren.", "The fountain was still far away.", 4), ("Wren turned around.", "She walked backward down the hall.", 3), ("Soon she came to the fountain.", "The water was cold.", 3), ("Then she went back to Room 12.", "Her class had saved her a seat.", 2), ("THE END", "", 1)]
     for i, (a, b, lamps) in enumerate(text):
         full = Kid(f"page{i}", (1024, 768), "#f8f2de", 2.5)
         full.hallway(lamps=lamps, end=70 - i * 3, wall=("#9fc4b2", "#9fc4b2", "#9fc4b2", "#8fb3a8", "#7f9fa0", "#9fc4b2", "#6f8494", "#e6cf9c")[i])
@@ -870,7 +867,7 @@ def signs():
     p = Image.new("RGB", (S, S), "#f1e9d0"); d = ImageDraw.Draw(p)
     for i in range(9):
         y = 480 - i * 56; d.line((0, y, 200, y), "#24594a", 8); d.text((230, y), f"{3 + i // 3} ft" if i % 3 == 0 else "", "#24594a", font("bold", 56), anchor="lm")
-    for name, y in (("Dana", 316), ("Theo", 264), ("Oscar", 212), ("Bea", 160), ("you", 108)):
+    for name, y in (("Dana", 316), ("Theo", 264), ("Oscar", 212), ("Bea", 160), ("Colette", 108)):
         d.line((300, y, 360, y), "#b23a2c", 5); d.text((370, y), name, "#2d3a63", font("hand", 44), anchor="lm")
     cells["sign_height"] = (p, "")
     p = Image.new("RGB", (S, S), "#c9975a"); d = ImageDraw.Draw(p)
@@ -914,12 +911,12 @@ def chalk():
         a = np.asarray(p, float) * np.where(tooth > 0.22, 1.0, 0.35)
         smear = np.clip(gaussian_filter(grain.standard_normal((H, W)), (7, 40)) * 260 + 6, 0, 26)
         Image.fromarray(np.clip(np.maximum(a, smear), 0, 255).astype(np.uint8)).save(OUT / f"chalk_{name}.png", optimize=True)
-    board("12", [(40, 20, "Friday, June 19", 54), (40, 100, "Last Day!", 96), (520, 30, "Today:", 54), (560, 95, "1. Clean desks", 48), (560, 150, "2. Chairs up", 48), (560, 205, "3. Line up", 48), (560, 260, "4. Clean desks", 48), (60, 235, "Have a good summer.", 50)])
-    board("11", [(40, 20, "Friday, June 19", 54), (60, 110, "Theo - 132.  36, 5, 10", 60), (60, 180, "Write it DOWN this time", 46), (640, 40, "Things we learned", 52), (660, 110, "- volcanoes", 46), (660, 160, "- long division", 46), (660, 210, "- how to wait", 46)])
-    board("21", [(40, 20, "Friday, June 19", 54), (60, 110, "Capitals", 60), (60, 190, "Osmere ........... closed", 50), (620, 60, "Paper airplanes:", 54), (620, 130, "farthest wins", 48), (620, 190, "(Oscar: end of hall)", 48)])
-    board("22", [(40, 20, "Friday, June 19", 54), (60, 130, "FILM TODAY", 110), (660, 90, "Lights: Sam", 50), (660, 150, "Knob: anybody", 50)])
-    board("23", [(40, 20, "Friday, June 19", 54), *[(80 + i // 3 * 330, 110 + i % 3 * 74, t, 60) for i, t in enumerate(("7 x 1 = 7", "7 x 2 = 14", "7 x 3 = 21", "7 x 4 = 28", "7 x 5 = 35", "7 x 6 = 27"))], (760, 170, "Once more.", 60)])
-    board("27", [(330, 60, "Welcome back", 110), (300, 220, "Your seat is where you left it.", 50)])
+    board("12", [(40, 20, "Friday, June 19", 54), (40, 100, "Last Day!", 96), (520, 30, "Today:", 54), (560, 95, "1. Clean desks", 48), (560, 150, "2. Chairs up", 48), (560, 205, "3. Line up", 48), (560, 260, "4. Report cards", 48), (60, 235, "Have a good summer.", 50)])
+    board("11", [(40, 20, "Friday, June 19", 54), (60, 110, "Theo - 132.  36, 5, 10", 60), (60, 180, "Write it DOWN this time", 46), (640, 40, "Things we learned", 52), (660, 110, "- volcanoes", 46), (660, 160, "- long division", 46), (660, 210, "- the water cycle", 46)])
+    board("21", [(40, 20, "Friday, June 19", 54), (60, 110, "Capitals", 60), (60, 190, "France .......... Paris", 50), (60, 250, "Osmere ....... Osmere City", 50), (620, 60, "Paper airplanes:", 54), (620, 130, "farthest wins", 48), (620, 190, "(Oscar: end of hall)", 48)])
+    board("22", [(40, 20, "Friday, June 19", 54), (60, 130, "FILM TODAY", 110), (660, 90, "Lights: Sam", 50), (660, 150, "Knob: Nell", 50)])
+    board("23", [(40, 20, "Friday, June 19", 54), *[(80 + i // 3 * 330, 110 + i % 3 * 74, t, 60) for i, t in enumerate(("7 x 1 = 7", "7 x 2 = 14", "7 x 3 = 21", "7 x 4 = 28", "7 x 5 = 35", "7 x 6 = 42"))], (760, 170, "Well done!", 60)])
+    board("27", [(330, 60, "Room 27", 110), (300, 220, "Have a good summer.", 50)])
 
 
 ALL = {"drawings": drawings, "notices": notices, "film": film, "clears": clears, "maps": maps, "slides": slides, "book": book, "signs": signs, "chalk": chalk}

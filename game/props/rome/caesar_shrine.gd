@@ -21,12 +21,12 @@ func _ready() -> void:
 
 func feed() -> void:
 	if fed:
-		Captions.say(self, "They have some. They eat when nobody looks.", 3.0)
+		Captions.say(self, "There are cakes here already.", 3.0)
 		return
 	fed = true
 	meals += 1
 	sound("rome_caesar_tile", Vector3(0, 1.3, 0.1), -14.0, 1.3)
-	Captions.say(self, "Three cakes. Two gods. They will have to discuss it.", 3.4)
+	Captions.say(self, "You leave three cakes.", 3.4)
 	_show()
 	_wait()
 

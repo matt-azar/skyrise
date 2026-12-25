@@ -65,14 +65,9 @@ func knock() -> void:
 	for i: int in 3:
 		sound("moby_works_wedge", Vector3(0, TOP, 0), -6.0, 0.7)
 		await get_tree().create_timer(0.28).timeout
-	if knocks == 1 or knocks % 4 == 0:
-		await get_tree().create_timer(2.6).timeout
-		sound("moby_works_answer", Vector3(0, 0.1, 0))
-		await get_tree().create_timer(2.4).timeout
-		if knocks == 1:
-			Captions.say(self, "Somebody stows casks down there. Or the casks do it themselves.")
-	else:
-		await get_tree().create_timer(1.2).timeout
+	if knocks == 1:
+		Captions.say(self, "The hatch is “hermetically closed, like a closet walled up.”")
+	await get_tree().create_timer(1.2).timeout
 	_waiting = false
 
 

@@ -232,7 +232,7 @@ func _pull(delta: float) -> void:
 	_show_pull()
 	if pulled >= 1.0:
 		sound("rome_street_tap", _job.position, -8.0, 0.7)
-		Captions.say(self, "It comes off in one piece. It was only one piece out of habit.")
+		Captions.say(self, "The old sole comes off in one piece.")
 		_go(Step.CUT)
 
 
@@ -310,7 +310,7 @@ func stitch(side: int) -> bool:
 	if stitches.size() == HOLES:
 		_ring.hide()
 		if stitches.min() >= 1.0:
-			Captions.say(self, "Fourteen stitches, all in time. There was a tune in it.")
+			Captions.say(self, "All fourteen stitches are in time.")
 		_go(Step.TACK)
 	return in_time
 
@@ -342,7 +342,7 @@ func strike(force: float) -> void:
 	_busy = 0.2
 	sound("rome_street_hammer", _job.position, linear_to_db(clampf(force, 0.15, 1.0)) - 4.0, randf_range(0.96, 1.04))
 	if force > 1.05:
-		Captions.say(self, ["The thumb.", "The same thumb.", "It knows the way by now."].pick_random())
+		Captions.say(self, "You hit your thumb.")
 	tacks[tack] = minf(tacks[tack] + force * 1.35, 1.0)
 	if tacks[tack] >= 0.98:
 		struck.append(0.4 if force > 1.05 else 1.0 if force >= 0.6 else 0.75)
@@ -373,13 +373,13 @@ func _done() -> void:
 	step = Step.DONE
 	var neat := neatness()
 	best = maxf(best, neat)
-	var words_ := "Proper men might tread on this."
+	var words_ := "This is a good, sound sole."
 	if neat > 0.9:
-		words_ = "A surgeon’s work. The shoe may outlive its owner. In this town, soon."
+		words_ = "This is excellent work."
 	elif neat < 0.35:
-		words_ = "It has a sole again. Nobody said whose."
+		words_ = "The new sole is on. It is not very neat."
 	elif neat < 0.6:
-		words_ = "It will get them as far as the Capitol and back. Well, as far as the Capitol."
+		words_ = "The new sole will hold for a while."
 	Captions.say(self, words_, 4.5)
 	_station.say_hint("[Esc]  Take them to the rail")
 	await get_tree().create_timer(1.6, false).timeout

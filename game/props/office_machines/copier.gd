@@ -1,7 +1,7 @@
 class_name OfficeCopier
 extends Prop
 ## A floor-standing copier. Put something on the glass and press Copy. The other
-## button prints whatever is waiting in the queue, which nobody sent.
+## button prints whatever is waiting in the queue.
 ##
 ## Origin on the ground, facing +Z. The glass is on top, and pages come out in
 ## the gap below it.
@@ -12,10 +12,11 @@ const PANEL := Vector3(0.36, 1.0, 0.2)
 const COLD_AFTER := 90.0 # Seconds until it has to warm up again.
 const JAM_EVERY := 7
 const SWEEP_SECONDS := 1.5
-const ODD: Array[String] = ["ceiling", "office_machines/odd_plan", "office_machines/odd_hand", "office_machines/odd_minutes", "office_machines/odd_you"]
+## What was sent to it from the desks and never collected.
+const QUEUE: Array[String] = ["office_machines/odd_plan", "office_machines/odd_hand", "office_machines/odd_minutes", "office_machines/odd_you"]
 
 var copies := 0
-var odd_sent := 0
+var printed := 0 # Pages of the queue.
 var jammed := false
 var busy := false
 var original: Held
@@ -30,7 +31,7 @@ var _glow: OmniLight3D
 var _words: Label3D
 var _lamp: MeshInstance3D
 var _start: MeshInstance3D
-var _odd_button: MeshInstance3D
+var _queue_button: MeshInstance3D
 var _take: Interactable
 var _door: Node3D
 var _door_handle: Interactable
@@ -55,14 +56,14 @@ func _ready() -> void:
 	_words = words("", 0.017, PANEL + Vector3(0, 0.0355, -0.055), Color("ffb050"), "terminal")
 	_words.rotation.x = -PI / 2.0 + 0.3
 	_start = _button(Vector3(0.05, 0.022, 0.028), "#2f8a4c r0.35 g0.35")
-	_odd_button = _button(Vector3(-0.045, 0.022, 0.028), "#d98a2b r0.35 g0.35")
+	_queue_button = _button(Vector3(-0.045, 0.022, 0.028), "#d98a2b r0.35 g0.35")
 	for mark: Array in [["COPY", 0.05], ["PRINT QUEUE", -0.045]]:
 		words(mark[0], 0.0085, PANEL + Vector3(mark[1], 0.0135, 0.052), Color("d8d4c8"), "sign").rotation.x = -PI / 2.0 + 0.3
 	handle("Copy", Vector3(0.09, 0.05, 0.09), PANEL + Vector3(0.05, 0.02, 0.028), func(_player: Player) -> void:
 		_press(_start)
 		copy())
 	handle("Print what is in the queue", Vector3(0.09, 0.05, 0.09), PANEL + Vector3(-0.045, 0.02, 0.028), func(_player: Player) -> void:
-		_press(_odd_button)
+		_press(_queue_button)
 		print_queue())
 	_take = handle("Take the page", Vector3(0.34, 0.1, 0.34), OUT + Vector3(0, 0.03, 0.08), _take_page)
 	_door = pivot(Vector3(0, 0.4, 0.302))
@@ -83,12 +84,12 @@ func _ready() -> void:
 
 
 func capture() -> Variant:
-	return [copies, odd_sent, jammed]
+	return [copies, printed, jammed]
 
 
 func restore(state: Variant) -> void:
 	copies = int(state[0])
-	odd_sent = int(state[1])
+	printed = int(state[1])
 	jammed = bool(state[2])
 	_settle()
 
@@ -121,23 +122,19 @@ func copy() -> bool:
 	return true
 
 
-## Prints a page nobody sent.
+## Prints the next page in the queue. Returns false if there is none.
 func print_queue() -> bool:
 	if not _ready_to_run():
 		return false
-	var which := ODD[odd_sent % ODD.size()]
-	odd_sent += 1
+	if printed >= QUEUE.size():
+		sound("wrong", PANEL, -18.0, 1.6)
+		return false
+	var which := QUEUE[printed]
+	printed += 1
 	_start_run()
-	if which == "ceiling":
-		_run.tween_callback(func() -> void: _photograph_room())
 	_run.tween_callback(func() -> void: _words.text = "PRINTING\n1 OF 1")
 	_run.tween_interval(1.0)
-	_run.tween_callback(func() -> void:
-		if which == "ceiling":
-			_deliver(OfficeSheet.of_picture(_picture, "Printed page"))
-			Captions.say(self, "The copier, from the ceiling. The time in the corner is now.", 5.0)
-		else:
-			_deliver(OfficeSheet.of_document(which)))
+	_run.tween_callback(func() -> void: _deliver(OfficeSheet.of_document(which)))
 	fact("office.copier_queue")
 	return true
 
@@ -307,7 +304,8 @@ func _slide_paper() -> void:
 
 
 func _settle() -> void:
-	_words.text = "PAPER JAM\nOPEN FRONT" if jammed else "READY\n1 IN QUEUE"
+	var waiting := maxi(QUEUE.size() - printed, 0)
+	_words.text = "PAPER JAM\nOPEN FRONT" if jammed else "READY\n%d IN QUEUE" % waiting
 	var blink: Material = Blocks.material("#5a3a18 r0.4")
 	if jammed:
 		blink = ShaderMaterial.new()
@@ -390,25 +388,6 @@ func _photograph_glass() -> void:
 	studio.add_child(light)
 	add_child(studio)
 	await _develop(studio)
-
-
-## The copier and whoever ought to be standing at it, from above.
-func _photograph_room() -> void:
-	var room := SubViewport.new()
-	room.size = Vector2i(480, 640)
-	room.render_target_update_mode = SubViewport.UPDATE_ONCE
-	var camera := Camera3D.new()
-	camera.fov = 78
-	room.add_child(camera)
-	var time := Time.get_time_dict_from_system()
-	var stamp := Label.new()
-	stamp.text = "CEILING 4   %02d:%02d" % [time.hour, time.minute]
-	Lettering.apply(stamp, "terminal", 30, Color.WHITE)
-	stamp.position = Vector2(16, 596)
-	room.add_child(stamp)
-	add_child(room)
-	camera.global_transform = global_transform * Transform3D(Basis.looking_at(Vector3(-0.5, -1.55, -1.5), Vector3.UP), Vector3(0.7, 2.75, 2.0))
-	await _develop(room)
 
 
 ## Waits for a picture to be drawn once, and makes it a photocopy.

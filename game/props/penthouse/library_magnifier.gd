@@ -8,8 +8,8 @@ const LENS := 0.061
 const ZOOM := 5.0
 ## Where each find is on the print, from 0 to 1, and what to say of it.
 const FINDS: Array[Array] = [
-	[Vector2(0.225, 0.62), "A table, set for two."], [Vector2(0.52, 0.41), "A telescope, pointed this way."],
-	[Vector2(0.785, 0.7), "A clock. Nine-forty."], [Vector2(0.905, 0.33), "A sign in a window. COUNT ME."],
+	[Vector2(0.225, 0.62), "A table, set for two."], [Vector2(0.52, 0.41), "A telescope in a window."],
+	[Vector2(0.785, 0.7), "A clock. It says 9:40."], [Vector2(0.905, 0.33), "A sign in a window. It says TO LET."],
 ]
 const SHADER := "shader_type spatial;
 render_mode unshaded;
@@ -155,10 +155,10 @@ func _draw_finds() -> ImageTexture:
 		strip.fill_rect(Rect2i(Vector2i(Vector2(320, 62) + Vector2.from_angle(deg_to_rad(150)) * step), Vector2i(3, 3)), ink)
 	strip.fill_rect(Rect2i(400, 34, 96, 60), Color("f8f2e0"))
 	var letters: Dictionary[String, Array] = {
-		"C": ["111", "100", "100", "100", "111"], "O": ["111", "101", "101", "101", "111"], "U": ["101", "101", "101", "101", "111"], "N": ["1001", "1101", "1011", "1001", "1001"],
-		"T": ["111", "010", "010", "010", "010"], "M": ["10001", "11011", "10101", "10001", "10001"], "E": ["111", "100", "110", "100", "111"],
+		"L": ["100", "100", "100", "100", "111"], "O": ["111", "101", "101", "101", "111"],
+		"T": ["111", "010", "010", "010", "010"], "E": ["111", "100", "110", "100", "111"],
 	}
-	for line: Array in [["COUNT", Vector2i(406, 40)], ["ME", Vector2i(432, 68)]]:
+	for line: Array in [["TO", Vector2i(434, 40)], ["LET", Vector2i(425, 68)]]:
 		var x: int = (line[1] as Vector2i).x
 		for letter: String in line[0]:
 			var rows: Array = letters[letter]

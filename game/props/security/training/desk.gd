@@ -2,12 +2,12 @@ extends Prop
 ## A pupil's desk with a lid, and whatever its last owner left inside.
 
 const LEFT: Array[String] = [
-	"A comic: THE INVISIBLE GUARD, number 1. Every page is an empty hallway.",
-	"Half a sandwich, labeled EVIDENCE.",
-	"A note, folded small: he moved the chair again. pass it on",
-	"A marble with a green eye in it. It rolls to face you.",
-	"A mug. Nineteen inches of string are tied to the handle. One short.",
-	"Carved in the wood: IVY WILL SIT HERE.",
+	"The desk has a comic in it, THE INVISIBLE GUARD, number 1.",
+	"The desk has half a sandwich in it.",
+	"The note says: Lunch at the food court? Pass it on.",
+	"The desk has a green marble in it.",
+	"The desk has a mug and a piece of string in it.",
+	"Somebody has carved T. ASHDOWN 1968 in the wood.",
 ]
 
 @export var inside := 0
@@ -52,7 +52,7 @@ func _thing() -> void:
 			lathe([Vector2(0.03, 0), Vector2(0.034, 0.003), Vector2(0.034, 0.066), Vector2(0.03, 0.066), Vector2(0.03, 0.005), Vector2(0, 0.005)], at, "#3f6b5c r0.25")
 			tube([at + Vector3(0.04, 0.003, 0), at + Vector3(0.1, 0.002, 0.06), at + Vector3(0.02, 0.002, 0.1), at + Vector3(-0.1, 0.002, 0.05), at + Vector3(-0.16, 0.002, -0.08)], 0.0015, "#c9b890 r0.9")
 		5:
-			var carved := words("IVY WILL SIT HERE", 0.045, Vector3(0, 0.668, 0.0), Color("3a2414"), "hand")
+			var carved := words("T. ASHDOWN 1968", 0.045, Vector3(0, 0.668, 0.0), Color("3a2414"), "hand")
 			carved.rotation = Vector3(-PI / 2.0, PI, 0)
 
 

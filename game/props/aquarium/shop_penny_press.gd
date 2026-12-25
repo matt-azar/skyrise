@@ -184,7 +184,7 @@ func _finish_penny() -> void:
 	penny.pose = Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(0.05, -0.075, -0.17))
 	penny.verb = "Turn over"
 	penny.on_use = func(by: Player) -> void:
-		Captions.say(penny, "The back still has a face on it, stretched." if DESIGNS[design][0] != "well" else "The back is smooth. It was a penny when it went in.")
+		Captions.say(penny, "The back still shows part of the old coin.")
 		Sounds.play(by.camera, "click", Vector3(0, -0.1, -0.2), -18.0, 1.6)
 	Hands.of(player).take(penny)
 	ShopPrint.onto(paper, ShopPrint.page(Vector2(512, 256), Color("ffffff"), func(on: Control) -> void: _draw_penny(on, design, Rect2(0, 0, 512, 256), Color("ffffff"), Color("6a3520"))), penny)

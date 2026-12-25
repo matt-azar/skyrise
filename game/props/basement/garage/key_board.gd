@@ -98,7 +98,7 @@ func _whose(bay: String) -> String:
 		var car := node as GarageCar
 		if car.bay == bay:
 			return "Bay %s. The %s." % [bay, NAMES[car.model]]
-	return "Bay %s. Nothing has been parked there for years." % bay
+	return "Bay %s. No car is parked there." % bay
 
 
 const NAMES: Dictionary[String, String] = {

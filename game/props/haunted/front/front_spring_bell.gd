@@ -1,7 +1,7 @@
 class_name HauntedFrontSpringBell
 extends HauntedProp
 ## The bell on a coiled spring over the inside of the front door. It shakes for
-## the bell pull outside, and once in a while for nobody.
+## the bell pull outside.
 
 const RING_SECONDS := 1.6
 
@@ -27,9 +27,6 @@ func _ready() -> void:
 	if house != null:
 		house.news.connect(func(what: StringName, about: Dictionary) -> void:
 			if what == &"bell" and about.get("from", "") == "front door":
-				ring())
-		HauntedHouse.behind_back(self, 95.0, Vector3.ZERO, func() -> void:
-			if house.is_restless() and house.player_place() in ["hall", "gallery", "parlor"] and randf() < 0.4:
 				ring())
 
 

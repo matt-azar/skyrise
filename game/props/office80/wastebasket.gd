@@ -108,7 +108,7 @@ func score(paper: Office80Throw) -> void:
 
 func miss(_paper: Office80Throw) -> void:
 	if streak >= 5:
-		Captions.say(self, "%d, and then that." % streak, 1.8)
+		Captions.say(self, "You made %d in a row." % streak, 1.8)
 	if streak > 0:
 		streak = 0
 		_show_tally()
@@ -145,7 +145,7 @@ func _show_tally() -> void:
 			old.queue_free()
 	var best := int(Facts.value(BEST, 0))
 	_best.text = "Talley 14" if best == 0 else "Talley 14     You %d" % best
-	for i: int in mini(streak, 45): # Bundles of five, like a prisoner's wall.
+	for i: int in mini(streak, 45): # Bundles of five.
 		var bundle := i / 5
 		var x := -0.105 + (bundle % 3) * 0.085
 		var y := 0.078 - (bundle / 3) * 0.066

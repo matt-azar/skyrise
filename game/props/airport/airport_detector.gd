@@ -1,11 +1,9 @@
 class_name AirportDetector
 extends Prop
-## The walk-through metal detector. It says nothing about the player, only about
-## what they carry. Every so often it finds something a few steps behind them.
-## The camera over it takes the photograph that ends up in the player's suitcase.
+## The walk-through metal detector. It beeps for metal that they carry.
+## The camera over it takes the photograph that ends up in the maroon suitcase.
 
 const WIDE := 0.92
-const FOLLOWED := 3.4 # Seconds behind.
 
 var passes := 0
 
@@ -53,10 +51,6 @@ func _pass(player: Player) -> void:
 	var airport := Airport.of(self)
 	if airport != null:
 		airport.memory["scanned"] = true
-	if passes % 3 == 0:
-		await get_tree().create_timer(FOLLOWED, false).timeout
-		if is_inside_tree():
-			_find()
 
 
 func _find() -> void:

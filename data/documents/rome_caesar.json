@@ -3,57 +3,55 @@
     "name": "guest list", "style": "letter", "size": [0.42, 0.56],
     "pages": [[
       { "title": "Eight for wine", "center": true },
-      { "small": "Before the Senate. Mix it here, by the door. Never let them see the water.", "center": true },
+      { "small": "Before the Senate. Mix the wine at the door and serve it at the couches.", "center": true },
       { "line": true },
-      { "columns": [["Brutus", "mostly water"], ["Casca", "strong"], ["Trebonius", "with honey"], ["Publius", "mostly water"], ["Antony", "strong. He was up late."], ["Ligarius", "with honey. He is ill."], ["Metellus", "half and half"], ["Cinna", "half and half"]] },
+      { "columns": [["Brutus", "mostly water"], ["Casca", "strong"], ["Trebonius", "with honey"], ["Publius", "mostly water"], ["Antony", "strong"], ["Ligarius", "with honey"], ["Metellus", "half and half"], ["Cinna", "half and half"]] },
       { "line": true },
       { "small": "The place in the middle is Caesar's." },
-      { "hand": "Cloaks brushed, all eight.  Ivy", "points": 40 }
+      { "hand": "Cloaks to be brushed while they drink.", "points": 40 }
     ]]
   },
   "today": {
     "name": "plan for the day", "style": "letter", "size": [0.2, 0.27],
     "pages": [[
       { "title": "The Ides" },
-      { "text": "Before light: thunder. Calpurnia talks in her sleep. Ask what she saw." },
+      { "text": "Before light: ask Calpurnia how she slept." },
       { "text": "Then: the augurers. Wine, incense, chickens, birds, ox." },
       { "text": "Eight o'clock: friends, wine, robe, Senate." },
-      { "text": "Nine o'clock: a crown?" },
-      { "gap": 10 },
-      { "hand": "After that I am free all day.", "points": 46 }
+      { "text": "Nine o'clock: the Senate means to offer a crown." }
     ]]
   },
   "ciphers": {
     "name": "note about ciphers", "style": "letter", "size": [0.19, 0.25],
     "pages": [[
       { "title": "On secrets" },
-      { "text": "Turn the wheel until the slip makes sense. There are only twenty-five ways to be wrong." },
-      { "text": "The household has hidden four more slips. Each one says where the next is. The last one opens the strongbox." },
-      { "text": "They did this for my birthday. I have been busy." },
+      { "text": "Turn the wheel until the words on the slip make sense. There are twenty-five settings to try." },
+      { "text": "The household has hidden four more slips. Each one says where the next is. The last one gives the word for the strongbox." },
+      { "text": "They made this for my birthday." },
       { "hand": "C.", "points": 60 }
     ]]
   },
   "calpurnia": {
     "name": "note by the bed", "style": "letter", "size": [0.18, 0.24],
     "pages": [[
-      { "hand": "You were asleep, so I am writing it down.", "points": 44 },
-      { "hand": "The same dream, three times. The statue, the water, and then it was not water.", "points": 44 },
-      { "hand": "Lie down on my side and you will see. Then put it together on the stone, and tell me I am foolish.", "points": 44 },
-      { "hand": "Stay home.", "points": 58 }
+      { "hand": "You were asleep, so I am writing this down.", "points": 44 },
+      { "hand": "I had the same dream three times. Water ran out of your statue, and then it was blood.", "points": 44 },
+      { "hand": "Lie down on my side of the bed. Then put the dream together on the stone and tell me what you think.", "points": 44 },
+      { "hand": "Please stay at home today.", "points": 58 }
     ]]
   },
   "augurs": {
     "name": "notice from the augurers", "style": "letter", "size": [0.34, 0.45],
     "pages": [[
-      { "title": "Five ways to ask", "center": true },
+      { "title": "Five ways to take the omens", "center": true },
       { "line": true },
-      { "text": "1.  Pour wine on the fire. Watch the flame." },
-      { "text": "2.  Burn incense. Watch the smoke." },
-      { "text": "3.  Feed the chickens. Watch the grain." },
-      { "text": "4.  Stand by the crooked staff. Count the birds." },
-      { "text": "5.  Open the ox. It is clay. We are not butchers before breakfast." },
+      { "text": "1.  Pour wine on the fire and watch the flame." },
+      { "text": "2.  Burn incense and watch the smoke." },
+      { "text": "3.  Feed the chickens and watch the grain." },
+      { "text": "4.  Stand by the crooked staff and count the birds." },
+      { "text": "5.  Open the clay ox and look at the parts." },
       { "line": true },
-      { "small": "Results go on the board. The gods do not take questions afterward.", "center": true }
+      { "small": "Results go on the board.", "center": true }
     ]]
   },
   "kitchen": {
@@ -61,19 +59,18 @@
     "pages": [[
       { "title": "Kitchen", "center": true },
       { "text": "The porridge is for everyone." },
-      { "text": "The cakes are for the gods." },
-      { "text": "The grain is for the chickens, who are sacred until further notice." },
-      { "text": "Whoever has been moving the ox's insides, put the heart back." },
-      { "small": "It was here on the fourteenth." }
+      { "text": "The cakes are for the household gods." },
+      { "text": "The grain is for the sacred chickens." },
+      { "text": "The clay ox's heart is missing. If you have it, please put it back." }
     ]]
   },
   "statue": {
     "name": "sculptor's bill", "style": "letter", "size": [0.18, 0.24],
     "pages": [[
       { "title": "To Caesar" },
-      { "text": "One statue, marble, veiled as asked." },
+      { "text": "One marble statue, veiled as you asked." },
       { "text": "One basin, to match." },
-      { "text": "Pipes: none. The statue is not a fountain. Your wife asked twice, and we checked." },
+      { "text": "Your wife asked about pipes. None are fitted." },
       { "gap": 10 },
       { "small": "Payable on the sixteenth of March." }
     ]]

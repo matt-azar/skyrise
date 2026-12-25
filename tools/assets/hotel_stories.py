@@ -167,7 +167,6 @@ def mazes():
     red=(196,52,44); 
     for a,c in (((0,0),(0,3)),((0,3),(-9,3)),((-9,3),(-9,-6)),((-9,-6),(12,-6)),((12,-6),(12,-10))): L(a,c,red,4)
     d.text((X(12)-14,Z(-13)),"me",font=font("hand",34),fill=red)
-    d.text((X(-19),Z(8)),"no way\nout",font=font("hand",30),fill=ink); d.text((X(11),Z(5)),"not on\nthe map",font=font("hand",30),fill=ink)
     sheet.save(OUT/"mazes.png",optimize=True)
 if __name__=="__main__":
     OUT.mkdir(parents=True,exist_ok=True); jigsaw(); silhouettes(); cards(); album(); mazes()

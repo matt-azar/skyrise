@@ -6,30 +6,22 @@ const VOICE := "radio_mic/"
 const ARM_AT := Vector3(-0.2, 0.3, -0.18)
 const AWAY := 0.0
 const CLOSE := 0.6 # The arm's turn when somebody is speaking.
-const DRY: Array[String] = [
-	"The MIC light is off. You told the furniture.",
-	"Nobody heard that. The switch is right there.",
-	"Beautifully put. Not broadcast, but beautifully put.",
-]
 const LINES: Array[Array] = [
 	["The station's name.", ["station_id_1", "station_id_2"]],
 	["The time.", []],
 	["The weather.", ["weather_1", "weather_2"]],
 	["Dedicate the next record.", ["dedicate_1", "dedicate_2"]],
 	["Sign off.", ["signoff_1", "signoff_2"]],
-	["\"Is anyone there?\"", ["anyone_1", "anyone_2", "anyone_3"]],
+	["Invite calls.", ["anyone_1", "anyone_2", "anyone_3"]],
 ]
 const TIME := 1
 const DEDICATE := 3
-const ANYONE := 5
 
 var said: Dictionary = {}
 
 var _station: PropStation
 var _swing: Node3D
 var _lens: MeshInstance3D
-var _asked := 0
-var _dry := 0
 var _air: RadioAir
 
 
@@ -140,10 +132,6 @@ func speak(which: int) -> void:
 		return
 	if which == DEDICATE:
 		Facts.put("radio.dedicated", line)
-	elif which == ANYONE:
-		_asked += 1
-		if _asked >= 3:
-			_answer()
 
 
 ## Wire bulletins, and pages typed in the newsroom.
@@ -154,7 +142,7 @@ func _can_read(held: Held) -> bool:
 func _read_bulletin(held: Held) -> void:
 	var line := String(held.data.get("line", ""))
 	if line.is_empty() or Voice.text_of(line).is_empty():
-		Captions.say(self, String(held.data.get("text", "The page is blank. You read it anyway.")))
+		Captions.say(self, String(held.data.get("text", "The page is blank.")))
 		return
 	await _broadcast(line, &"bulletin")
 
@@ -167,20 +155,9 @@ func _broadcast(line: String, kind: StringName) -> void:
 	if not is_inside_tree():
 		return
 	if not _air.is_open(RadioAir.Channel.MIC):
-		Captions.say(self, DRY[_dry % DRY.size()])
-		_dry += 1
+		Captions.say(self, "The microphone is off, so that did not go out.")
 	if _station.in_use():
 		_ask()
-
-
-## After the third time of asking.
-func _answer() -> void:
-	var line := "ivy_yes" if not Facts.has("radio.answered") else "ivy_near"
-	Facts.put("radio.answered", true)
-	await get_tree().create_timer(3.5, false).timeout
-	if is_inside_tree() and not _air.voice(RadioAir.Channel.MIC).is_speaking():
-		_asked = 0
-		_air.say(RadioAir.Channel.MIC, VOICE + line, &"voice", to_global(Vector3(0, 0.45, 0.2)))
 
 
 ## The recording for a time of day: the hour on a 12-hour clock, then which

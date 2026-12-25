@@ -39,7 +39,7 @@ static func held(id: String) -> Held:
 	item.pose = Transform3D(Basis.from_euler(Vector3(1.15, 0.25, 0)), Vector3(0.2, -0.24, -0.46))
 	item.verb = "Read label"
 	item.on_use = func(player: Player) -> void:
-		Captions.say(player, String(Office80Tessera.reels()[id].label).replace("  ", " ") + ". It wants a tape drive.")
+		Captions.say(player, String(Office80Tessera.reels()[id].label).replace("  ", " ") + ". It goes on a tape drive.")
 	var reel := make(id)
 	reel.rotation.x = -PI / 2.0
 	reel.position.y = 0.012

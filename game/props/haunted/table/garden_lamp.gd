@@ -18,7 +18,7 @@ func _ready() -> void:
 	HotelFood.model(self, "tea_set_01", Vector3(0.0, 0.533, 0.03), ["tea_set_01_cup_small_01"])
 	handle("Finish the tea", Vector3(0.14, 0.12, 0.14), Vector3(0.155, 0.58, 0.075), func(_by: Player) -> void:
 		sound("penthouse_sip", Vector3(0.15, 0.6, 0), -10.0)
-		Captions.say(self, ["Still hot. Somebody was just here.", "Two sugars. Not yours, then.", "There is always exactly half a cup."].pick_random()))
+		Captions.say(self, "The tea is lukewarm, with too much sugar."))
 	set_lit(true)
 
 

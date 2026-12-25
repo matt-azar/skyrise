@@ -21,5 +21,5 @@ func _ready() -> void:
 			var stroke := words("/", 0.15, Vector3(-0.42 + i * 0.2, 0.34 - row * 0.17, 0.001), Color("b8ffd8"), "hand", tally)
 			mark.rotation.z = sin(row * 5.0 + i) * 0.06
 			stroke.rotation.z = -0.9
-	words("floors, so far", 0.11, Vector3(0.1, -0.42, 0), Color("b8ffd8"), "hand", tally)
+	words("floors", 0.11, Vector3(0.1, -0.42, 0), Color("b8ffd8"), "hand", tally)
 	HauntedVeil.over(tally)

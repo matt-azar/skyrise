@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://nkgow3a8ymy4"]
 
 [ext_resource type="PackedScene" path="res://floors/mall/floor.tscn" id="1_oa2xk"]
-[ext_resource type="LightmapGIData" uid="uid://dtgb0ta6vav3y" path="res://floors/mall/light.lmbake" id="2_8dhj8"]
+[ext_resource type="LightmapGIData" path="res://floors/mall/light.lmbake" id="2_8dhj8"]
 
 [node name="Mall" type="Node3D" unique_id=1320740110]
-metadata/bake_key = "da3f8c3f18c070b78c03d4e249deabec"
+metadata/bake_key = "3e604303d923933590a6ede4afc5478b"
 
 [node name="Floor" parent="." unique_id=1497942986 instance=ExtResource("1_oa2xk")]
 

@@ -141,7 +141,7 @@ func _front() -> void:
 			_middle("a Sub-Sub-Librarian", 850.0, "serif_italic", 46, INK)
 			_rule(905.0, 160.0)
 			for i: int in 4:
-				_middle(["Read it in any order.", "Read it in any weather.", "The ribbon will keep your place.", "Wash your hands of oil first."][i],
+				_middle(["Ship Pequod", "Shelf 1", "The ribbon will keep your place.", "Wash your hands of oil first."][i],
 						990.0 + i * 62.0, "serif", 36, INK)
 		1:
 			_middle("MOBY-DICK;", 470.0, "serif_bold", 128, INK, 6.0)
@@ -158,7 +158,7 @@ func _front() -> void:
 			_middle("1851.", 1700.0, "serif", 44, INK, 3.0)
 		2:
 			for i: int in 5:
-				_middle(["The words of this copy are those of Project", "Gutenberg’s edition, and belong to everybody.", "", "Set aboard, by hand, in calm weather,", "for a reader with some time."][i],
+				_middle(["The words of this copy are those of Project", "Gutenberg’s edition, and belong to everybody.", "", "Set and bound for the library", "of the ship Pequod."][i],
 						900.0 + i * 58.0, "serif", 36, INK)
 		3:
 			_middle("IN TOKEN", 720.0, "serif", 46, INK, 5.0)

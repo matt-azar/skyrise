@@ -51,9 +51,8 @@ static func cloth(pattern: String, ground: String, ink: String) -> StandardMater
 
 
 ## A blanket over a mattress whose top is at `top`, from `head` to `foot` along
-## z. `made` is smooth. A thrown one starts lower and lies in heaps. `lump`
-## raises it where somebody would be.
-static func blanket(wide: float, head: float, foot: float, top: float, drop: float, paint: Material, made: bool, seed_number: int, lump := 0.0) -> ArrayMesh:
+## z. `made` is smooth. A thrown one starts lower and lies in heaps.
+static func blanket(wide: float, head: float, foot: float, top: float, drop: float, paint: Material, made: bool, seed_number: int) -> ArrayMesh:
 	var noise := FastNoiseLite.new()
 	noise.seed = seed_number
 	noise.frequency = 1.0
@@ -83,8 +82,6 @@ static func blanket(wide: float, head: float, foot: float, top: float, drop: flo
 			if not made:
 				var fold := (t - start) / 0.2
 				at.y += 0.085 * flat * maxf(sin(clampf(fold, 0.0, 1.0) * PI), 0.0) + 0.035 * flat * absf(noise.get_noise_2d(s * 5.0 + 9.0, t * 4.0 - s * 2.0))
-			if lump > 0.0:
-				at.y += lump * flat * exp(-pow((s + 0.32) / 0.2, 2.0)) * smoothstep(head - 0.1, head + 0.25, t) * smoothstep(foot, foot - 0.35, t) * (0.85 + 0.3 * sin(t * 5.0))
 			tool.set_uv(Vector2(s, t) * 0.55)
 			tool.add_vertex(at)
 	for j: int in ALONG:

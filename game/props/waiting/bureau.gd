@@ -8,7 +8,7 @@ extends Node
 ##   form       window 3, Form 1           photo      Room A, then window 6
 ##   stamps     three stamps, a witness    again      take another number
 ##   waiting2   it is the one before       questions  window 2, Form 2
-##   phone      window 5 calls             fee        window 1, nothing
+##   phone      window 5 calls             fee        window 1, $0.00
 ##   custody    window 4                   held, kept the end
 
 signal changed
@@ -122,8 +122,8 @@ func advice() -> String:
 			return number + ("PHOTOGRAPH, ROOM A" if not memory.get("photo", false) else "WINDOW 6")
 		"stamps":
 			if not has_stamps():
-				return number + "STAMPS, THREE"
-			return number + ("WITNESS, LIVING" if not memory.get("witness", false) else "WINDOW 6 AGAIN")
+				return number + "STAMP FORM 12 THREE TIMES"
+			return number + ("GET A LIVING WITNESS" if not memory.get("witness", false) else "WINDOW 6 AGAIN")
 		"again":
 			return number + "TAKE ANOTHER NUMBER"
 		"questions":
@@ -131,13 +131,13 @@ func advice() -> String:
 				return number + "WINDOW 2"
 			return number + ("FILL OUT FORM 2" if not is_filled("2") else "WINDOW 2 AGAIN")
 		"phone":
-			return number + "TELEPHONE FOR YOU"
+			return number + "ANSWER A TELEPHONE"
 		"fee":
 			return number + "WINDOW 1"
 		"custody":
 			return number + "WINDOW 4"
 		"held":
-			return "MATTER HELD. GOODNIGHT"
+			return "MATTER ON FILE"
 	return "NO MATTERS PENDING"
 
 
@@ -237,7 +237,7 @@ func answer(form: String, question: int, text: String) -> void:
 	changed.emit()
 
 
-## All three ways it could go, on one sheet.
+## Approved, Denied and Pending, on one sheet.
 func has_stamps() -> bool:
 	return used_stamp(0) and used_stamp(1) and used_stamp(2)
 
@@ -257,21 +257,21 @@ func prompt_at(window: int) -> String:
 		"form":
 			if not memory.get("folder", false):
 				return "Step up to window 3"
-			return "Hand in the folder" if has_folder else "Say you've lost the folder"
+			return "Hand in the folder" if has_folder else "Ask for a new folder"
 		"photo", "stamps":
-			return "Hand in the folder" if has_folder else "Say you've lost the folder"
+			return "Hand in the folder" if has_folder else "Ask for a new folder"
 		"questions":
 			if not memory.get("form2", false):
 				return "Step up to window 2"
-			return "Hand in the folder" if has_folder else "Say you've lost the folder"
+			return "Hand in the folder" if has_folder else "Ask for a new folder"
 		"fee":
-			return "Step up to window 1" if not memory.get("billed", false) else "Put nothing in the tray"
+			return "Step up to window 1" if not memory.get("billed", false) else "Confirm payment of $0.00"
 		"custody":
 			return "Step up to window 4"
 		"held":
-			return "Ask for it back"
+			return "Ask for the folder back"
 		"kept":
-			return "Leave it here after all"
+			return "Leave the folder here"
 	return "Ask"
 
 
@@ -310,7 +310,7 @@ func use_window(window: int, player: Player) -> void:
 				at.call(&"swallow_nothing")
 				at.call(&"talk", ["w1_paid", "w1_next"])
 		"custody":
-			at.call(&"talk", ["w4_read", "w4_cant", "w4_hold", "w4_ask"], at.call.bind(&"offer", ["Leave it here", "Keep it", "And if I need it?"], _decide))
+			at.call(&"talk", ["w4_read", "w4_cant", "w4_hold", "w4_ask"], at.call.bind(&"offer", ["Leave it here", "Keep it", "How do I get it back?"], _decide))
 		"held":
 			go("kept")
 			at.call(&"talk", ["w4_back"])
@@ -324,7 +324,7 @@ func use_window(window: int, player: Player) -> void:
 func _window_3(at: Prop, folder: Held) -> void:
 	if not memory.get("folder", false):
 		put("folder", true)
-		at.call(&"talk", ["w3_hello", "w3_hello2"] + (["w3_walked"] if memory.get("walked", false) else []) + ["w3_folder"])
+		at.call(&"talk", ["w3_hello", "w3_hello2", "w3_folder"])
 		at.call(&"offer_folder")
 	elif not is_filled("1"):
 		at.call(&"talk", ["w3_blank"])
@@ -342,7 +342,7 @@ func _window_6(at: Prop, folder: Held) -> void:
 		go("again")
 		var lines: Array = ["w6_done"]
 		if used_stamp(4):
-			lines += ["w6_bird", "w6_bird2"]
+			lines.append("w6_bird")
 		if used_stamp(3):
 			lines.append("w6_sorry")
 		at.call(&"process", folder, 2, lines + ["w6_next"])
@@ -359,7 +359,7 @@ func _window_2(at: Prop, folder: Held) -> void:
 	else:
 		go("phone")
 		var last: String = memory.answers["2"]["5"]
-		var heard: String = {"Yes": "w2_yes", "I think so": "w2_think", "Not tonight": "w2_no"}.get(last, "w2_skip")
+		var heard: String = {"Yes": "w2_yes", "Only if it is urgent": "w2_think", "No": "w2_no"}.get(last, "w2_skip")
 		at.call(&"process", folder, 1, [heard, "w2_next"])
 
 
@@ -372,7 +372,7 @@ func _decide(choice: int) -> void:
 	at.call(&"talk", ["w4_leave" if choice == 0 else "w4_keep"], _end)
 
 
-## Eight stamps fall, eight windows open, and then nobody is called any more.
+## The last numbers are cleared: all the windows open, and nobody else is called.
 func _end() -> void:
 	if is_ending or is_quiet or not is_inside_tree():
 		return

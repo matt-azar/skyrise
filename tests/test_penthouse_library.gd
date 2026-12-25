@@ -142,11 +142,7 @@ func test_penthouse_study_typewriter() -> void:
 	var state: Dictionary = JSON.parse_string(JSON.stringify(machine.call(&"capture")))
 	machine.call(&"restore", state)
 	equal(machine.get(&"_page").call(&"last_line"), "who?", "the page after a save")
-	equal(machine.get_script().call(&"answer", "Who?"), "you are.", "the answer")
 	await press(&"leave")
-	machine.set(&"_waiting", 0.05)
-	game.player.place(machine.to_global(Vector3(-5, -0.78, 2)))
-	await wait_until(func() -> bool: return machine.get(&"_page").call(&"last_line") == "you are.", 12.0, "the typewriter to answer")
 
 
 func test_penthouse_study_telephone() -> void:

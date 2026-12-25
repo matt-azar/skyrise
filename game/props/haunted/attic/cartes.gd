@@ -1,7 +1,7 @@
 class_name HauntedCartes
 extends HauntedAtticProp
-## Mr. Finch's wall of sitters. While nobody looks, one of them has company, or
-## has gone out. The big frame is for his one honest picture.
+## Mr. Finch's wall of sitters. Now and then one card is not as it was: a blur
+## beside the sitter, or no sitter. The big frame is for his one honest picture.
 
 const COLUMNS := 8
 const ROWS := 3
@@ -10,12 +10,30 @@ const STEP := Vector2(0.196, 0.31)
 const MIDDLE := Vector3(-0.35, 1.72, 0.03)
 const FRAME := Vector3(0.86, 1.72, 0.03)
 const LINES: Array[String] = [
-	"A gentleman who paid in advance.", "He was told to think of something sad. He was already.", "He asked for his good side. This is the other one.", "She was told to look at the bird.",
-	"She came about her sister. Her sister came too.", "She blinked. He painted the eyes in.", "He held still for nine minutes and has not stopped.", "She would like it known that this was her husband's idea.",
-	"He is thirty-four now. He was, at any rate.", "He forgave Mr. Finch. It is on the back.", "This sitter was no trouble at all.", "One of them came back for the picture. The other came with it.",
-	"The drum was a mistake.", "He had never sat on a chair that high before.", "They built the scaffold. None of them fell.", "The smoke is real. Everything else is retouched.",
-	"He sat the first time he was asked. Nobody else ever did.", "The lake is canvas. So was the sky.", "She asked who the man behind the camera was. There was only Mr. Finch.", "He played kings. He did not pay.",
-	"She outlived the photographer, the studio and the block.", "The horse was borrowed from this attic.", "Married on the Saturday. Photographed on the Monday, to be safe.", "They came to complain, and stayed for a picture.",
+	"A man with his arms crossed.",
+	"An old man with a headache.",
+	"A painter in his smock.",
+	"A girl of about fifteen.",
+	"A young woman in mourning.",
+	"A woman with a braid.",
+	"A husband. His wife is beside him.",
+	"A wife. Her husband is beside her.",
+	"A boy on a dining chair.",
+	"A priest, with his breviary.",
+	"A monkey. It moved, and was taken again.",
+	"A mother and her daughter.",
+	"A child with a drum.",
+	"A boy in a cap.",
+	"Three carpenters.",
+	"A workman with a pipe.",
+	"A poodle on a cushion.",
+	"A woman in front of a painted lake.",
+	"A girl in a spotted dress.",
+	"An actor, dressed as a king.",
+	"An old woman in a lace cap.",
+	"A child with a hobby horse.",
+	"A married couple.",
+	"Two men with one book.",
 ]
 
 var odd := -1 ## The card that is not as it was.
@@ -34,9 +52,9 @@ func _ready() -> void:
 	handle("Look at the sitters", Vector3(COLUMNS * STEP.x, ROWS * STEP.y, 0.06), MIDDLE, _look)
 	handle("Look in the big frame", Vector3(0.6, 0.72, 0.06), FRAME, func(_by: Player) -> void:
 		var at_home := house()
-		Captions.say(self, "Mr. A. Finch, by himself. The only one he signed." if at_home != null and at_home.is_rested("finch")
+		Captions.say(self, "Mr. A. Finch, by himself. He has signed it." if at_home != null and at_home.is_rested("finch")
 				else "An empty frame. The label says: “An honest one.”"))
-	HauntedHouse.behind_back(self, 26.0, MIDDLE, _change)
+	HauntedHouse.behind_back(self, 300.0, MIDDLE, _change)
 	var at_home := house()
 	if at_home != null:
 		at_home.restored.connect(_empty_frame)
@@ -91,7 +109,7 @@ func _look(by: Player) -> void:
 	var row := clampi(roundi((MIDDLE.y - at.y) / STEP.y + (ROWS - 1) / 2.0), 0, ROWS - 1)
 	var i := row * COLUMNS + column
 	if i == odd:
-		Captions.say(self, "The studio, empty. The sitter has gone out." if i % 6 == 5 else "There is somebody with them. There was not, before.")
+		Captions.say(self, "The studio, with nobody in it." if i % 6 == 5 else LINES[i] + " There is a blur beside the sitter.")
 	else:
 		Captions.say(self, LINES[i])
 

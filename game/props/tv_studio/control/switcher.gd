@@ -16,12 +16,12 @@ const TITLES: Array[String] = [
 const STYLES: Array[String] = ["Dissolve", "Wipe", "Iris"]
 const RATES: Array[float] = [0.5, 1.0, 2.0, 4.0]
 const STRAPS: Array[Array] = [
-	["Good evening", "Vesper Television, Channel 45"], ["Live from Studio A", "Stay with us"],
-	["Dolores Pym", "Owns eleven clocks"], ["Ray Obermeyer", "Councilman. Saw nothing"],
-	["Marguerite Vane", "Weather: dusk"], ["Lt. Sam Okafor", "Harbor Patrol"],
-	["Dr. Edmund Lisle", "Expert"], ["Mrs. A. Pell", "Upstairs neighbor"], ["Buster", "A dog"],
-	["Eyewitness", "Would rather not say"], ["Unidentified", "Smiling"], ["Ivy", "Caller, line 7"],
-	["Technical difficulties", "Not ours"], ["Nobody", "In the chair"], ["You", "At home"],
+	["Good evening", "Vesper Television, Channel 45"], ["Live from Studio A", "Vesper Television"],
+	["Dolores Pym", "Clock collector"], ["Ray Obermeyer", "City councilman"],
+	["Marguerite Vane", "Weather"], ["Lt. Sam Okafor", "Harbor Patrol"],
+	["Dr. Edmund Lisle", "Marine biologist"], ["Mrs. A. Pell", "Tenth Avenue resident"], ["Buster", "Lost dog, found Tuesday"],
+	["Eyewitness", "West 43rd Street"], ["Hector Ruiz", "Bakery owner"], ["Listener", "By telephone"],
+	["Technical difficulties", "Please stand by"], ["Sports", "Harbor City 4, Visitors 0"], ["Good night", "Vesper Television"],
 ]
 const COUNT_WORDS := 4.2 # Seconds into the countdown when the numbers start.
 const COUNT_LENGTH := 9.6

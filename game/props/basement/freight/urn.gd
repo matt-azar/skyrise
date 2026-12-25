@@ -32,6 +32,4 @@ static func _cup() -> Held:
 		var tip := item.create_tween()
 		tip.tween_property(item, "rotation:x", 0.7, 0.25)
 		tip.tween_property(item, "rotation:x", 0.0, 0.35)
-		if int(item.data.sips) == 0:
-			Captions.say(player, "There is a name on the bottom of the mug. It is yours, misspelled.")
 	return item

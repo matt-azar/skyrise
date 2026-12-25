@@ -62,7 +62,7 @@ func _ready() -> void:
 		_reels.append(reel)
 	for i: int in TAPES.size():
 		_add_tape(i)
-	var mic := handle("Speak", Vector3(0.05, 0.05, 0.15), Vector3(MACHINE - 0.118, 0.055, 0.0), _on_speak)
+	var mic := handle("Try the microphone", Vector3(0.05, 0.05, 0.15), Vector3(MACHINE - 0.118, 0.055, 0.0), _on_speak)
 	mic.name = "Microphone"
 	var cord := Office80Cord.add_to(self, "2a2522")
 	cord.bend(Vector3(MACHINE - 0.085, 0.02, -0.08), Vector3(MACHINE - 0.16, 0.0, -0.17), Vector3(MACHINE - 0.23, 0.0, -0.02), Vector3(MACHINE - 0.118, 0.036, 0.062))
@@ -179,12 +179,11 @@ func _on_eject(_player: Player) -> void:
 	_show()
 
 
-## The microphone works, in its way.
+## Tapping the microphone moves the needle.
 func _on_speak(_player: Player) -> void:
 	sound("office80_line_key", Vector3(MACHINE - 0.12, 0.05, 0), -6.0)
 	if is_playing:
 		_stop()
-	Captions.say(self, "(You don't say anything. The needle moves anyway.)")
 	var jump := create_tween()
 	for angle: float in [0.1, 0.5, -0.4, 0.2, -0.6, 0.8]:
 		jump.tween_property(_needle, "rotation:z", angle, 0.22)

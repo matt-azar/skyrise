@@ -18,7 +18,7 @@ var _played: Array[int] = []
 var _station: PropStation
 var _works: PlantWorks
 var _gauge: PlantDial
-var _answering := false
+var tuned := false # Whether the tune has been played.
 
 
 func _ready() -> void:
@@ -85,25 +85,11 @@ func turn(i: int, now: bool, quietly := false) -> void:
 	if now:
 		_voices[i].play(randf())
 		_played.append(i + 1)
-		if _played.slice(-TUNE.size()) == TUNE and not _answering:
-			_answer()
+		if _played.slice(-TUNE.size()) == TUNE and not tuned:
+			tuned = true
+			fact("plant_tune")
 	else:
 		_voices[i].stop()
-
-
-## Somebody below knows the tune as well.
-func _answer() -> void:
-	_answering = true
-	fact("plant_tune")
-	await get_tree().create_timer(1.6, false).timeout
-	for i: int in 8:
-		turn(i, false)
-	await get_tree().create_timer(2.6, false).timeout
-	for note: int in TUNE:
-		Sounds.play(self, "plant_knock", Vector3(0, -3, 0), -2.0, NOTES[note - 1] * 0.75)
-		await get_tree().create_timer(0.55, false).timeout
-	Captions.say(self, "Somebody below knocks it back, one note at a time.")
-	_answering = false
 
 
 func _on_pressed(event: InputEvent) -> void:

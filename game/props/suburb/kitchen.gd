@@ -2,7 +2,7 @@ class_name SuburbKitchen
 extends Prop
 ## A run of kitchen counter, the same in both houses except for one thing. The
 ## one thing is in one house or the other, and changes after both have been
-## visited. Nobody is told.
+## visited. Nothing in the game mentions it.
 
 ## clock, kettle, fruit, towel, calendar, mug and the letters on the fridge.
 const THINGS := 7
@@ -161,8 +161,8 @@ func _make_things() -> void:
 	for pair: Array in [[_even[3], "#6f93b5 r0.95"], [_odd[3], "#b5564a r0.95"]]:
 		box(Vector3(0.2, 0.3, 0.012), Vector3(0.3, 0.56, 0.352), pair[1], pair[0])
 		box(Vector3(0.2, 0.03, 0.013), Vector3(0.3, 0.46, 0.353), "#efe9dc r0.95", pair[0])
-	# The calendar. It is October, or it is still October.
-	for pair: Array in [[_even[4], "OCTOBER", "#8fa67c"], [_odd[4], "OCTOBER II", "#c98a7d"]]:
+	# The calendar. October, or November.
+	for pair: Array in [[_even[4], "OCTOBER", "#8fa67c"], [_odd[4], "NOVEMBER", "#c98a7d"]]:
 		box(Vector3(0.24, 0.17, 0.004), Vector3(-1.02, 1.62, -0.296), String(pair[2]) + " r0.7", pair[0])
 		box(Vector3(0.24, 0.19, 0.004), Vector3(-1.02, 1.44, -0.296), "#f4f0e4 r0.7", pair[0])
 		words(pair[1], 0.026, Vector3(-1.02, 1.51, -0.292), Color("#7a2a22"), "sign", pair[0])
@@ -175,7 +175,7 @@ func _make_things() -> void:
 		lathe([Vector2(0.034, 0), Vector2(0.036, 0.075), Vector2(0.032, 0.075), Vector2(0.03, 0.006), Vector2(0, 0.006)], Vector3(x, 1.19, -0.2), "#a9c0d9 r0.3", parent)
 		tube([Vector3(x, 1.265, -0.2), Vector3(x, 1.285, -0.2), Vector3(x, 1.29, -0.29)], 0.003, "brass", parent)
 	# Letters on the fridge.
-	for pair: Array in [[_even[6], "MILK EGGS"], [_odd[6], "MILK LEGS"]]:
+	for pair: Array in [[_even[6], "MILK EGGS"], [_odd[6], "EGGS MILK"]]:
 		for i: int in String(pair[1]).length():
 			if String(pair[1])[i] != " ":
 				var letter := words(String(pair[1])[i], 0.055, Vector3(1.29 + 0.062 * (i % 5), 1.42 - 0.08 * (i / 5), 0.358), Color(["#b5382c", "#d8a824", "#4d7ab5", "#5b9a55"][(i * 3) % 4]), "round", pair[0])

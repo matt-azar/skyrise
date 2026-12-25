@@ -1,5 +1,5 @@
 extends Prop
-## The bulk eraser and the rewinder, side by side. People mix them up once.
+## The bulk eraser and the rewinder, side by side.
 
 const ERASER := Vector3(-0.5, 1.03, -0.05)
 const SPINDLE := Vector3(0.4, 0.955, -0.05)
@@ -40,11 +40,11 @@ func _erase(player: Player) -> void:
 	sound("security_tapes_erase", ERASER, -4.0)
 	_lamp.mesh.surface_set_material(0, Blocks.material("#ff4a30 g3"))
 	if id.is_empty():
-		Captions.say(self, "The bench hums. For a moment every pen in the drawer points north.")
+		Captions.say(self, "You need a tape to erase.")
 	else:
 		held.data["erased"] = true
 		held.data["at"] = 0.0
-		Captions.say(self, "Eight hours, gone in one second." if not SecurityTapes.cameras(self, id).is_empty() else "It was blank before. It is heavier now.")
+		Captions.say(self, "The tape has been erased.")
 	await get_tree().create_timer(1.2, false).timeout
 	_lamp.mesh.surface_set_material(0, Blocks.material("#3a1512 r0.4"))
 	_busy = false
@@ -62,7 +62,7 @@ func _use_tray(player: Player) -> void:
 		return
 	var held := Hands.of(player).item
 	if SecurityTapes.id_of(held).is_empty():
-		Captions.say(self, "It wants a tape.")
+		Captions.say(self, "You need a tape to rewind.")
 		return
 	_tape = SecurityTapes.state_of(held)
 	Hands.of(player).discard()
@@ -85,7 +85,7 @@ func _rewind() -> void:
 	_turning = false
 	_tray.enabled = true
 	sound("security_tapes_stop", SPINDLE, -10.0, 1.4)
-	Captions.say(self, "Back to 10 in the evening. Nothing has happened yet.")
+	Captions.say(self, "The tape is back at the beginning.")
 
 
 func _show() -> void:

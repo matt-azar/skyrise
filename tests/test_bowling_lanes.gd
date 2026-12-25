@@ -153,8 +153,8 @@ func test_bowling_ivys_game() -> void:
 		await wait_until(lane.is_free, 9.0, "the machine to finish")
 	equal(lane.ivy_total, 299, "Ivy's score")
 	await get_tree().create_timer(0.6).timeout
-	var saved: Dictionary = JSON.parse_string(JSON.stringify(lane.capture()))
-	check(not String(saved.note).is_empty(), "nothing in the eleventh box")
+	lane.restore(JSON.parse_string(JSON.stringify(lane.capture())))
+	equal(lane.ivy_total, 299, "Ivy's score after coming back")
 	lane.call(&"_new_game", ["You"] as Array[String])
 	equal(lane.ivy_total, 299, "Ivy's score after a new game")
 	equal(lane.players[0].rolls.size(), 0, "balls in the new game")

@@ -4,9 +4,9 @@
     "pages": [[
       { "small": "Merrow House, November 9, 1931" }, { "gap": 8 },
       { "hand": "To whom it may concern," },
-      { "hand": "I require no flowers and no speeches. I have heard them all, and wrote most of them." },
-      { "hand": "I should only like somebody to sit in the other chair with me until the clock strikes. I have done it for a great many people. It does not take long." },
-      { "hand": "The clock on the mantel has stopped. Wind it, and set it near the hour, or we shall be here all" }
+      { "hand": "I require no flowers and no speeches." },
+      { "hand": "I should only like somebody to sit in the other chair with me until the clock strikes. I have done it for a great many people." },
+      { "hand": "The clock on the mantel has stopped. It must be wound, and set near the hour." }
     ]]
   },
   "ribbon": {
@@ -15,40 +15,40 @@
       [ { "title": "Halloran & Sons, Builders" }, { "small": "April 2, 1926" }, { "line": true },
         { "text": "Dear Miss Merrow: We are pleased to offer $9,000 for your charming property." }, { "gap": 14 }, { "hand": "No. A.M.", "color": "3a2a4a" } ],
       [ { "title": "Halloran & Sons, Builders" }, { "small": "August 19, 1926" }, { "line": true },
-        { "text": "Dear Miss Merrow: We now own every other lot on the block. We are prepared to go to $25,000, and to move the deceased at our own expense." }, { "gap": 14 }, { "hand": "They are comfortable. A.M.", "color": "3a2a4a" } ],
+        { "text": "Dear Miss Merrow: We now own every other lot on the block. We are prepared to go to $25,000, and to move the deceased at our own expense." }, { "gap": 14 }, { "hand": "No. A.M.", "color": "3a2a4a" } ],
       [ { "title": "Halloran & Sons, Builders" }, { "small": "January 11, 1927" }, { "line": true },
-        { "text": "Madam: $40,000. This is our last letter. The steel arrives Monday." }, { "gap": 14 }, { "hand": "Then you had better build around me. A.M.", "color": "3a2a4a" } ],
+        { "text": "Madam: $40,000. This is our last letter. The steel arrives Monday." }, { "gap": 14 }, { "hand": "No. A.M.", "color": "3a2a4a" } ],
       [ { "title": "Halloran & Sons, Builders" }, { "small": "June 3, 1928" }, { "line": true },
-        { "text": "Madam: Our foreman reports that your house is on the ninth floor. It was on the fourth last week. We did not do this. Kindly advise." }, { "gap": 14 }, { "hand": "I have always wanted a view. A.M.", "color": "3a2a4a" } ]
+        { "text": "Madam: Our foreman reports that your house is now level with the ninth floor. Kindly tell us when we may call to discuss this." }, { "gap": 14 }, { "hand": "Thursday, after four. A.M.", "color": "3a2a4a" } ]
     ]
   },
   "bedside": {
     "name": "Adelaide's bedside book", "style": "letter", "size": [0.15, 0.21],
     "pages": [
       [ { "title": "Sat Up With", "center": true }, { "line": true }, { "gap": 6 },
-        { "columns": [["1884", "Mr. Voss", "to 3:10"], ["1889", "The twins", "to dawn"], ["1897", "Pip", "all of it"], ["1899", "Father", "to 5:00"], ["1902", "Mlle. Odile", "to 1:15"]] } ],
+        { "columns": [["1884", "Mr. Voss", "to 3:10"], ["1889", "The twins", "to dawn"], ["1897", "Pip", "all night"], ["1899", "Father", "to 5:00"], ["1902", "Mlle. Odile", "to 1:15"]] } ],
       [ { "gap": 12 }, { "columns": [["1904", "Ambrose", "to 9:20"], ["1911", "Mrs. Tansy", "to 6:00"], ["1919", "Mr. Finch", "to 4:45"], ["1931", "Myself", "to       "]] },
-        { "gap": 24 }, { "hand": "Nobody came. The clock had stopped, so I cannot say for how long." } ]
+        { "gap": 24 }, { "hand": "The clock has stopped." } ]
     ]
   },
   "bedside_after": {
     "name": "Adelaide's bedside book", "style": "letter", "size": [0.15, 0.21],
     "pages": [
       [ { "title": "Sat Up With", "center": true }, { "line": true }, { "gap": 6 },
-        { "columns": [["1884", "Mr. Voss", "to 3:10"], ["1889", "The twins", "to dawn"], ["1897", "Pip", "all of it"], ["1899", "Father", "to 5:00"], ["1902", "Mlle. Odile", "to 1:15"]] } ],
+        { "columns": [["1884", "Mr. Voss", "to 3:10"], ["1889", "The twins", "to dawn"], ["1897", "Pip", "all night"], ["1899", "Father", "to 5:00"], ["1902", "Mlle. Odile", "to 1:15"]] } ],
       [ { "gap": 12 }, { "columns": [["1904", "Ambrose", "to 9:20"], ["1911", "Mrs. Tansy", "to 6:00"], ["1919", "Mr. Finch", "to 4:45"], ["1931", "Myself", "to the hour"]] },
-        { "gap": 24 }, { "hand": "Somebody came. They did not fidget much." } ]
+        { "gap": 24 }, { "hand": "Somebody came and sat up." } ]
     ]
   },
   "rules": {
     "name": "card for overnight guests", "style": "letter", "size": [0.2, 0.28],
     "pages": [[
       { "title": "Overnight Guests", "center": true }, { "line": true },
-      { "text": "Breakfast is at eight, for those who are here." },
-      { "text": "The bed is turned down nightly. Please do not thank the maid. We have not had one since 1919." },
-      { "text": "If the door handle turns, it is only being checked." },
-      { "text": "Portraits are turned to the wall for your comfort. And theirs." },
-      { "gap": 10 }, { "small": "Merrow & Daughter. Nobody has ever complained twice.", "center": true }
+      { "text": "Breakfast is at eight." },
+      { "text": "The bed is turned down at nine." },
+      { "text": "The doors are tried at three to see that they are shut." },
+      { "text": "Portraits are turned to the wall while the family is in mourning." },
+      { "gap": 10 }, { "small": "Merrow & Daughter", "center": true }
     ]]
   },
   "guest_book": {
@@ -56,47 +56,46 @@
     "pages": [
       [ { "title": "The Guest Room" }, { "small": "Kindly note the hour of departure." }, { "line": true },
         { "columns": [["Rev. Amos Pike", "3:04 a.m."], ["Mr. & Mrs. Gall", "3:02 a.m."], ["Col. Strake", "3:01 a.m."]] }, { "gap": 8 },
-        { "hand": "Remembered a sermon. - A.P." }, { "hand": "Remembered we have a house. - The Galls" }, { "hand": "Not afraid. Simply finished sleeping. - Col. S." } ],
+        { "hand": "Called to a sick parishioner. - A.P." }, { "hand": "An early train. - The Galls" }, { "hand": "Could not sleep. - Col. S." } ],
       [ { "columns": [["Miss Ida Lunt", "3:03 a.m."], ["A salesman", "3:00 a.m."], ["Miss Lunt, again", "3:03 a.m."]] }, { "gap": 8 },
-        { "hand": "A very comfortable bed. It was comfortable before I got into it. - I.L." }, { "hand": "Left the samples. Keep them." }, { "hand": "Came back for my hat. Did not find my hat. - I.L." } ],
+        { "hand": "A very comfortable bed. - I.L." }, { "hand": "Left some samples. Please send them on. - Salesman" }, { "hand": "Came back for my hat. - I.L." } ],
       [ { "columns": [["Mr. Dell, Insurance", "3:02 a.m."]] }, { "gap": 8 },
-        { "hand": "Slept beautifully. Was thanked for it. Left at once." }, { "gap": 30 }, { "small": "The next line is blank. There is a pen beside it, and the ink is wet." } ]
+        { "hand": "Slept well. - Dell" }, { "gap": 30 } ]
     ]
   },
   "guest_book_after": {
     "name": "guest book", "style": "letter", "size": [0.2, 0.27],
     "pages": [
       [ { "title": "The Guest Room" }, { "small": "Kindly note the hour of departure." }, { "line": true },
-        { "columns": [["You", "Not yet"]] }, { "gap": 8 },
-        { "hand": "Slept until three. Heard us. Stayed." }, { "hand": "We are all very surprised." }, { "gap": 20 }, { "small": "This is not your handwriting." } ],
+        { "columns": [["A visitor", "8:10 a.m."]] }, { "gap": 8 },
+        { "hand": "Slept until morning." }, { "gap": 20 } ],
       [ { "columns": [["Rev. Amos Pike", "3:04 a.m."], ["Mr. & Mrs. Gall", "3:02 a.m."], ["Col. Strake", "3:01 a.m."]] }, { "gap": 8 },
-        { "hand": "Remembered a sermon. - A.P." }, { "hand": "Remembered we have a house. - The Galls" }, { "hand": "Not afraid. Simply finished sleeping. - Col. S." } ],
+        { "hand": "Called to a sick parishioner. - A.P." }, { "hand": "An early train. - The Galls" }, { "hand": "Could not sleep. - Col. S." } ],
       [ { "columns": [["Miss Ida Lunt", "3:03 a.m."], ["A salesman", "3:00 a.m."], ["Mr. Dell, Insurance", "3:02 a.m."]] }, { "gap": 8 },
-        { "hand": "A very comfortable bed. It was comfortable before I got into it. - I.L." }, { "hand": "Slept beautifully. Was thanked for it. Left at once. - Dell" } ]
+        { "hand": "A very comfortable bed. - I.L." }, { "hand": "Slept well. - Dell" } ]
     ]
   },
   "ticket": {
     "name": "railway ticket", "style": "typed", "size": [0.13, 0.07],
-    "pages": [[ { "title": "ONE WAY", "points": 74, "center": true }, { "text": "From: Here.  To: Not here.", "points": 46, "center": true }, { "small": "Good for tomorrow only. It has always been good for tomorrow.", "points": 44, "center": true } ]]
+    "pages": [[ { "title": "SINGLE", "points": 74, "center": true }, { "text": "New York to Albany", "points": 46, "center": true }, { "small": "Good for one day from date of issue", "points": 44, "center": true } ]]
   },
   "orders": {
     "name": "order book", "style": "letter", "size": [0.2, 0.26],
     "pages": [
-      [ { "title": "Sewing Room" }, { "small": "Mourning made to measure. While you wait, or while you do not." }, { "line": true },
-        { "columns": [["Shroud, linen", "Mr. Voss", "Done"], ["Gown, first year", "Mrs. Voss", "Done"], ["Gown, second year", "Mrs. Voss", "Done"], ["Gown, red", "Mrs. Voss", "Done"]] },
-        { "gap": 14 }, { "hand": "No. 3 dress form moved again. Told it to stop. It has, for now." } ],
+      [ { "title": "Sewing Room" }, { "small": "Mourning made to measure" }, { "line": true },
+        { "columns": [["Shroud, linen", "Mr. Voss", "Done"], ["Gown, first year", "Mrs. Voss", "Done"], ["Gown, gray", "Mrs. Voss", "Done"], ["Gown, red", "Mrs. Voss", "Done"]] },
+        { "gap": 14 }, { "hand": "No. 3 dress form wants a new caster." } ],
       [ { "title": "Sewing Room" }, { "line": true },
-        { "columns": [["Shroud, linen", "The visitor", "Pinned"], ["Buttons", "None needed", ""], ["Pocket", "One, asked for", ""]] },
-        { "gap": 14 }, { "hand": "Must measure when they come in. Height by eye. They will stand still if asked nicely." } ]
+        { "columns": [["Shroud, linen", "Mr. H., 5 ft 8", "Pinned"], ["Buttons", "Black, 2 gross", "Ordered"], ["Gown, gray", "Miss Lunt", "Not collected"]] },
+        { "gap": 14 }, { "hand": "Mrs. Voss's red gown to be ready for Easter." } ]
     ]
   },
   "linen_list": {
     "name": "linen list", "style": "letter", "size": [0.18, 0.25],
     "pages": [[
       { "title": "Linen" }, { "line": true },
-      { "columns": [["Sheets, plain", "40"], ["Sheets, winding", "61"], ["Pillowcases", "38"], ["Pillowcases, warm", "2"], ["Napkins, black", "144"], ["Sheets with holes", "1"]] },
-      { "gap": 12 }, { "hand": "The one with holes is not to be mended. He is very attached to it. Or it to him." },
-      { "hand": "Third stack on the left: let it sleep." }
+      { "columns": [["Sheets, plain", "40"], ["Sheets, winding", "61"], ["Pillowcases", "38"], ["Pillowcases, silk", "2"], ["Napkins, black", "144"], ["Sheets with holes", "1"]] },
+      { "gap": 12 }, { "hand": "The one with holes is not to be mended." }
     ]]
   }
 }

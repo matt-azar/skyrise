@@ -7,28 +7,21 @@ const SETTINGS: Array[String] = ["Off", "Drift", "Lullaby"]
 const TURNS: Array[float] = [0.95, 0.0, -0.95]
 ## Notes that lie well together, from the lowest up.
 const CHORDS: Array[Array] = [[0, 3], [2, 5], [0, 2, 4], [1, 4, 6], [2, 4], [0, 3, 5], [1, 3, 6], [2, 3, 5]]
-## [column, beats]. The last note was never written in.
+## [column, beats]
 const LULLABY: Array[Array] = [
 	[4, 2], [3, 1], [2, 2], [1, 1], [2, 1], [3, 1], [4, 1], [3, 3],
 	[4, 2], [5, 1], [6, 2], [5, 1], [4, 1], [3, 1], [2, 1], [3, 3],
 	[4, 2], [3, 1], [2, 2], [1, 1], [2, 1], [3, 1], [5, 1], [4, 3],
-	[3, 2], [4, 1], [1, 2], [2, 1], [1, 1], [0, 1], [1, 1], [3, 3],
+	[3, 2], [4, 1], [1, 2], [2, 1], [1, 1], [0, 1], [1, 1], [3, 3], [2, 4],
 ]
-const MISSING := 2
 const BEAT_SECONDS := 0.86
 const TOP := Vector3(0, 1.005, 0)
 const TILT := 0.42
-## How far the player has to go before the last note comes.
-const WALKED_OFF := 6.0
-const EARSHOT := 15.0
 
 var setting := 0
-## The lullaby has been played and still wants its last note.
-var owed := false
 
 var _at := 0
 var _wait := 0.0
-var _alone := 0.0
 var _chosen := 2
 var _dial: Node3D
 var _dial_handle: Interactable
@@ -61,8 +54,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _pearls.is_empty():
 		return
-	if owed:
-		_wait_for_quiet(delta)
 	if setting == 0:
 		return
 	_wait -= delta
@@ -97,12 +88,11 @@ func turn_dial() -> void:
 
 
 func capture() -> Variant:
-	return {"setting": setting, "owed": owed}
+	return {"setting": setting}
 
 
 func restore(state: Variant) -> void:
 	var saved := state as Dictionary
-	owed = bool(saved.get("owed", false))
 	_turn_to(clampi(int(saved.get("setting", 0)), 0, SETTINGS.size() - 1), true)
 
 
@@ -110,8 +100,6 @@ func _turn_to(new_setting: int, instant := false) -> void:
 	setting = new_setting
 	_at = 0
 	_wait = 1.2
-	if setting == 2:
-		owed = false
 	for column: JellyColumn in columns():
 		if not instant and setting != 1:
 			column.hush()
@@ -134,8 +122,6 @@ func _drift() -> void:
 func _next_note() -> void:
 	if _at >= LULLABY.size():
 		_turn_to(0)
-		owed = true
-		_alone = 0.0
 		return
 	var note := LULLABY[_at]
 	var slowing := 1.0 + 0.5 * maxf(0.0, (_at - LULLABY.size() + 5) / 5.0)
@@ -143,20 +129,6 @@ func _next_note() -> void:
 	play(note[0], long * 0.8)
 	_at += 1
 	_wait = long
-
-
-## Comes only when the player has gone off, but can still hear.
-func _wait_for_quiet(delta: float) -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player == null:
-		return
-	var away := player.global_position - global_position
-	var is_off := absf(away.y) < 2.0 and away.length() > WALKED_OFF and away.length() < EARSHOT and player.station == null
-	_alone = _alone + delta if is_off else 0.0
-	if _alone > 2.5:
-		owed = false
-		play(MISSING, 5.5, 0.6)
-		fact("jelly_last_note")
 
 
 func _on_pressed(event: InputEvent) -> void:
@@ -176,8 +148,6 @@ func _play_by_hand() -> void:
 	if setting != 0:
 		_turn_to(0)
 	play(_chosen, 1.7)
-	if _chosen == MISSING:
-		owed = false # Somebody has finished it.
 
 
 func _choose(which: int) -> void:

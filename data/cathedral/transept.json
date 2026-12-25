@@ -1,0 +1,106 @@
+{
+  "boats": [
+    "Skua",
+    "Patience",
+    "Twin Sisters",
+    "Bonny Day",
+    "Tern",
+    "Herring Queen",
+    "Little Lamp",
+    "Selkie",
+    "Morning Wind",
+    "Kittiwake",
+    "Old Bet",
+    "Homeward"
+  ],
+  "bosses": {
+    "lamp": "The first boss: the lamp.",
+    "frost": "The second boss: the frost.",
+    "harbor": "The third boss: the dark harbor.",
+    "rope": "The fourth boss: the rope. The pendulum hangs from this stone.",
+    "eleven": "The fifth boss: the eleven boats.",
+    "morning": "The sixth boss: the morning.",
+    "ringing": "The seventh boss: the ringing."
+  },
+  "remembered": [
+    [
+      "",
+      "My grandmother"
+    ],
+    [
+      "",
+      "The crew of the Homeward"
+    ],
+    [
+      "",
+      "The masons of Sund"
+    ],
+    [
+      "",
+      "Biscuit, our dog"
+    ],
+    [
+      "",
+      "My brother"
+    ],
+    [
+      "",
+      "Dad"
+    ]
+  ],
+  "booth": [
+    [
+      {
+        "title": "Psalm 23",
+        "lines": [
+          "psalm_23_1",
+          "psalm_23_2",
+          "psalm_23_3",
+          "psalm_23_4",
+          "psalm_23_5"
+        ]
+      },
+      {
+        "title": "Psalm 107, verses 23 to 30",
+        "lines": [
+          "psalm_107_1",
+          "psalm_107_2",
+          "psalm_107_3",
+          "psalm_107_4"
+        ]
+      },
+      {
+        "title": "Psalm 121",
+        "lines": [
+          "psalm_121_1",
+          "psalm_121_2",
+          "psalm_121_3",
+          "psalm_121_4"
+        ]
+      }
+    ],
+    [
+      {
+        "title": "The lamp",
+        "lines": [
+          "lamp_1",
+          "lamp_2"
+        ]
+      },
+      {
+        "title": "The bell",
+        "lines": [
+          "bell_1",
+          "bell_2"
+        ]
+      },
+      {
+        "title": "Saint Maren's day",
+        "lines": [
+          "day_1",
+          "day_2"
+        ]
+      }
+    ]
+  ]
+}

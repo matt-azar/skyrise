@@ -29,7 +29,6 @@ static var _titles: Array = []
 static var _next := 0
 
 var _pulled := false
-var _looks := 0
 
 
 func _ready() -> void:
@@ -52,10 +51,9 @@ func _on_gap(player: Player) -> void:
 	fact("radio.gap")
 	if not RadioRecord.slug_of(held).is_empty():
 		sound("radio_lib_sleeve", Vector3(GAP_AT, 1.4, 0.2), -8.0)
-		Captions.say(self, ["It goes in halfway and stops. Not this one.", "Too wide, by nothing at all.", "It slides back out by itself. Gently."][_looks % 3])
+		Captions.say(self, "The gap is too narrow for this sleeve.")
 	else:
-		Captions.say(self, ["A gap, exactly one record wide.", "Every shelf here is dusty. The gap has been dusted.", "The records on both sides are leaning away, to keep it open.", "Still one record wide."][mini(_looks, 3)])
-	_looks += 1
+		Captions.say(self, "A gap one record wide.")
 
 
 func _on_pull(player: Player) -> void:

@@ -34,7 +34,7 @@ func _ready() -> void:
 
 func _on_used(player: Player) -> void:
 	if step >= DONE:
-		Captions.say(self, "Swept clean.")
+		Captions.say(self, "There is nothing more here.")
 		return
 	if step == 3:
 		step = DONE
@@ -43,7 +43,7 @@ func _on_used(player: Player) -> void:
 		_show()
 		return
 	if not Hands.has(self, DeepKit.ID):
-		Captions.say(self, "It wants a trowel and a brush. They are kept by the finds table.")
+		Captions.say(self, "You need a trowel and a brush. They are kept by the finds table.")
 		return
 	sound("deep_dig" if step < 2 else "deep_brush", Vector3.ZERO, -6.0, randf_range(0.9, 1.1))
 	step += 1

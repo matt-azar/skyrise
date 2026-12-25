@@ -3,9 +3,9 @@
     "name": "notice", "style": "letter", "size": [0.3, 0.4], "paper": "d8c69a",
     "pages": [[
       { "title": "HOLIDAY", "center": true, "points": 96 }, { "line": true },
-      { "text": "Citizens are reminded that Tuesday is not one." }, { "gap": 10 },
+      { "text": "This is not a holiday. All shops are to open." }, { "gap": 10 },
       { "text": "Mechanicals walking abroad on a laboring day must carry the sign of their profession: carpenters a rule, cobblers an awl." }, { "gap": 10 },
-      { "text": "Persons going out in their best apparel will be asked why." }, { "gap": 24 },
+      { "text": "Persons in their best apparel may be stopped and questioned." }, { "gap": 24 },
       { "small": "FLAVIVS and MARVLLVS, Tribunes" }
     ]]
   },
@@ -14,24 +14,22 @@
     "pages": [[
       { "title": "A TRIUMPH", "center": true, "points": 84 }, { "small": "The fifth this season", "center": true }, { "line": true },
       { "text": "Caesar will pass through this street." }, { "gap": 8 },
-      { "text": "Washing is to be taken in. Chimney tops may be stood on. Infants in arms, free." }, { "gap": 8 },
-      { "text": "Please shout when others shout. If nobody shouts, please begin." }, { "gap": 24 },
-      { "hand": "Which way is he going? My roof faces east.", "color": "5a2018" },
-      { "hand": "Up.", "color": "25356b" }
+      { "text": "Please take in your washing and keep the middle of the street clear." }, { "gap": 8 },
+      { "text": "The procession starts at the third hour." }
     ]]
   },
   "lost": {
     "name": "scrap", "style": "note", "size": [0.2, 0.2], "paper": "cdb98a",
     "pages": [[
-      { "hand": "LOST, one handkerchief, at the Forum. Everyone was dipping theirs and mine was not returned.", "points": 58 }, { "gap": 14 },
-      { "hand": "Ask at the cookshop.", "points": 58 }
+      { "hand": "LOST, one linen handkerchief with a blue hem, at the Forum on the sixteenth.", "points": 58 }, { "gap": 14 },
+      { "hand": "Please bring it to the cookshop.", "points": 58 }
     ]]
   },
   "room": {
     "name": "scrap", "style": "note", "size": [0.2, 0.17], "paper": "e0d2ac",
     "pages": [[
-      { "hand": "ROOM TO LET, by the Capitol. Quiet. Last tenant a poet. Sudden vacancy.", "points": 60 }, { "gap": 10 },
-      { "hand": "New door.", "points": 60 }
+      { "hand": "ROOM TO LET, by the Capitol. One window, bed and desk. Free now.", "points": 60 }, { "gap": 10 },
+      { "hand": "The door is new.", "points": 60 }
     ]]
   },
   "ledger": {
@@ -39,15 +37,15 @@
     "pages": [
       [
         { "title": "Soles", "center": true }, { "line": true },
-        { "hand": "Neat’s leather for anyone who works. Calf for anyone who doesn’t. Goat for hills." }, { "gap": 6 },
-        { "hand": "Crimson hide: ONE pair a customer. People get ideas." }, { "gap": 6 },
-        { "hand": "Awl first, then thread, left hand, right hand. If you find yourself humming, it is going well." }
+        { "hand": "Neat’s leather for working shoes. Calf for best shoes. Goat for hill country." }, { "gap": 6 },
+        { "hand": "Crimson hide is for senators’ boots." }, { "gap": 6 },
+        { "hand": "Awl first, then thread. Pull left hand, then right hand, in even time." }
       ],
       [
         { "title": "Owed", "center": true }, { "line": true },
-        { "hand": "The senator: 4. Says he will be a different man after the fifteenth." }, { "gap": 6 },
-        { "hand": "The soothsayer: paid in advance, for a change." }, { "gap": 6 },
-        { "hand": "The citizens: one pair, forty names. I mend it, they wear it out, I mend it. I followed them once to see where it all goes. Round and round, mostly." }
+        { "hand": "The senator: 4. Will pay after the fifteenth." }, { "gap": 6 },
+        { "hand": "The soothsayer: paid in advance." }, { "gap": 6 },
+        { "hand": "The four citizens: 2 each. The carpenter: 3, less 1 for the shelf he put up." }
       ]
     ]
   },
@@ -55,25 +53,25 @@
     "name": "menu", "style": "letter", "size": [0.4, 0.5], "paper": "d9c08a",
     "pages": [[
       { "title": "TODAY", "center": true, "points": 90 }, { "line": true },
-      { "columns": [["Stew", "2"], ["Stew, sweet", "3"], ["Olives", "1"], ["Wine", "1"], ["Better wine", "2"], ["The same wine", "2"], ["Sitting down", "—"]] },
+      { "columns": [["Stew", "2"], ["Stew, sweet", "3"], ["Olives", "1"], ["Wine", "1"], ["Better wine", "2"], ["Bread", "1"]] },
       { "gap": 20 },
-      { "small": "Ladle it yourself. The cook has gone to see Caesar." }, { "small": "The cat is not for sale and is not in the stew." }
+      { "small": "Please serve yourself. The cook is out today." }, { "small": "Please do not feed the cat." }
     ]]
   },
   "barber": {
     "name": "price list", "style": "letter", "size": [0.3, 0.36], "paper": "e4d6b0",
     "pages": [[
       { "title": "BARBER", "center": true, "points": 84 }, { "line": true },
-      { "columns": [["Haircut", "2"], ["Haircut and news", "3"], ["Haircut and silence", "5"], ["Laurel, fitted", "8"]] }, { "gap": 24 },
-      { "small": "The laurel hides what the haircut can’t. Ask who wears one." }, { "small": "Please face the street." }
+      { "columns": [["Haircut", "2"], ["Shave", "2"], ["Haircut and shave", "3"], ["Laurel, fitted", "8"]] }, { "gap": 24 },
+      { "small": "Closed on feast days." }, { "small": "Please wait in the chair." }
     ]]
   },
   "baker": {
     "name": "note", "style": "note", "size": [0.2, 0.2], "paper": "e8dcb8",
     "pages": [[
-      { "hand": "Pull the dough, don’t punish it.", "points": 60 }, { "gap": 10 },
-      { "hand": "Four cuts, eight pieces.", "points": 60 }, { "gap": 10 },
-      { "hand": "Gold is done. Brown is done for. Black is Tuesday’s.", "points": 60 }
+      { "hand": "Knead with one hand and then the other.", "points": 60 }, { "gap": 10 },
+      { "hand": "Cut the loaf four times to make eight pieces.", "points": 60 }, { "gap": 10 },
+      { "hand": "Take it out when it is golden. It burns soon after.", "points": 60 }
     ]]
   },
   "rhymes": {
@@ -81,13 +79,13 @@
     "pages": [
       [
         { "hand": "Rhymes for CAESAR", "points": 64, "color": "6a1f18" }, { "line": true },
-        { "hand": "geezer\nfreezer\nseize her\ntweezer (no)\nEbenezer (who?)" }, { "gap": 20 },
-        { "hand": "Try rhyming something else. Try “died.”" }, { "hand": "No. Don’t try that." }
+        { "hand": "please her\ntease her\nseize her\nappease her" }, { "gap": 20 },
+        { "hand": "These are all weak. Put his name in the" }, { "hand": "middle of the line instead." }
       ],
       [
         { "hand": "Rhymes for CINNA", "points": 64, "color": "6a1f18" }, { "line": true },
-        { "hand": "sinner\ndinner\nthinner\nthe other Cinna" }, { "gap": 20 },
-        { "hand": "He came to dinner once. Nobody could tell which of us was meant when they said it was good to see me." }
+        { "hand": "sinner\ndinner\nthinner\nbeginner" }, { "gap": 20 },
+        { "hand": "Use “dinner” for the supper poem." }
       ]
     ]
   },
@@ -95,9 +93,9 @@
     "name": "letter", "style": "letter", "size": [0.21, 0.28], "paper": "efe4c4",
     "pages": [[
       { "text": "Dear Cinna," },
-      { "text": "Thank you for the poem. We have now read it, taking turns." }, { "gap": 6 },
-      { "text": "The feast is good. The forty dishes could be ten. We felt the ending was rather sudden, though you say you only wrote down what you dreamt." }, { "gap": 6 },
-      { "text": "Might you consider another name? There is a politician with yours, and he is about to be very unpopular." }, { "gap": 14 },
+      { "text": "Thank you for the poem. We have all read it." }, { "gap": 6 },
+      { "text": "The feast is good. We would cut the forty dishes to ten. We also think the ending needs two more lines." }, { "gap": 6 },
+      { "text": "There is a politician who is also called Cinna. Please sign with your full name, so that readers know which of you wrote it." }, { "gap": 14 },
       { "small": "The scroll shop, by the Forum" }
     ]]
   }

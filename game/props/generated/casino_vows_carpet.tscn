@@ -1,0 +1,18 @@
+[gd_scene format=3]
+; built from e447de156b1ea856c9bb396c0c36f6bc as 11b9642d6f5788c7c4eacc9856c78ad4
+
+[sub_resource type="StandardMaterial3D" id="paint_8272cfa60a"]
+resource_name = "#fffaf0 r1"
+albedo_color = Color(1, 0.98039216, 0.9411765, 1)
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(255, 164)
+material = SubResource("paint_8272cfa60a")
+add_uv2 = true
+size = Vector3(15.86, 0.012, 9.3)
+
+[node name="CasinoVowsCarpet" type="StaticBody3D" unique_id=1824077279]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("box_1")

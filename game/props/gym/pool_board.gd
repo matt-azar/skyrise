@@ -35,7 +35,7 @@ func _ready() -> void:
 func row(lane: int) -> Array:
 	var laps := _pool.laps
 	if lane == GymPoolIvy.LANE and laps.is_idle(lane):
-		return [_pool.ivy.shown(), NAN]
+		return [_pool.ivy.count, NAN]
 	return [int(laps.lanes[lane].lengths), laps.shown_seconds(lane)]
 
 

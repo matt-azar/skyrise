@@ -38,10 +38,10 @@ func _ready() -> void:
 	part(inside.build(), Vector3.ZERO)
 	_watch = pivot(Vector3(X - 0.2, 0.427, 0.08))
 	part(_watch_mesh(), Vector3.ZERO, _watch)
-	_things.append(handle("Look at the socks", Vector3(0.3, 0.2, 0.2), Vector3(X - 0.13, 0.19, 0.08), func(_player: Player) -> void: Captions.say(self, "Eleven, all left.")))
-	_things.append(handle("Look at the shoes", Vector3(0.26, 0.14, 0.2), Vector3(X + 0.18, 0.15, 0.08), func(_player: Player) -> void: Captions.say(self, "Brown shoes. They have been announced.")))
+	_things.append(handle("Look at the socks", Vector3(0.3, 0.2, 0.2), Vector3(X - 0.13, 0.19, 0.08), func(_player: Player) -> void: Captions.say(self, "There are eleven socks. None of them match.")))
+	_things.append(handle("Look at the shoes", Vector3(0.26, 0.14, 0.2), Vector3(X + 0.18, 0.15, 0.08), func(_player: Player) -> void: Captions.say(self, "Brown shoes, size 9.")))
 	_things.append(handle("Take the watch", Vector3(0.16, 0.09, 0.14), Vector3(X - 0.2, 0.45, 0.08), _take_watch))
-	_things.append(handle("Look at the swimming cap", Vector3(0.22, 0.13, 0.2), Vector3(X + 0.17, 0.48, 0.05), func(_player: Player) -> void: Captions.say(self, "Still damp.")))
+	_things.append(handle("Look at the swimming cap", Vector3(0.22, 0.13, 0.2), Vector3(X + 0.17, 0.48, 0.05), func(_player: Player) -> void: Captions.say(self, "It is a white rubber cap.")))
 	_set_open(false, true)
 
 
@@ -59,7 +59,7 @@ func restore(state: Variant) -> void:
 func _use(_player: Player) -> void:
 	if not unlocked and not Hands.has(self, KEY):
 		sound("mailbox_locked", _door.position, -8.0)
-		Captions.say(self, "Locked. The key will be on the rack.")
+		Captions.say(self, "It is locked. The key is on the rack.")
 		return
 	if not unlocked:
 		unlocked = true

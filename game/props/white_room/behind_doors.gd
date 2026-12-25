@@ -4,14 +4,12 @@ extends Prop
 const STEP := 1.02
 const SIZE := Vector2(0.84, 2.02)
 const PAINT := "#dfe4dc r0.45"
-const KNOCKS: Array[int] = [1, 3, 2]
 
 var _leaves: Array[Node3D] = []
 var _open: Array[bool] = [false, false, false, false]
 var _handles: Array[Interactable] = []
 var _inner: Array[Node3D] = []
 var _depth := 0
-var _knocked := 0
 var _busy := false
 
 
@@ -66,16 +64,12 @@ func _use(i: int) -> void:
 	match i:
 		0:
 			_swing(0, not _open[0])
-			if _open[0]:
-				Captions.say(self, "Wall. The door is very well made.", 3.5)
 		1:
 			_deeper()
 		2:
 			_open[2] = not _open[2]
 			sound("creak", Vector3(0.5, 1.8, 0.1), -12.0, 0.8)
 			_leaves[2].create_tween().tween_property(_leaves[2], "rotation:x", -1.35 if _open[2] else 0.0, 0.9).set_trans(Tween.TRANS_SINE)
-			if _open[2]:
-				Captions.say(self, "The hinges are along the top. It is a very tall cat's door.", 4.0)
 		3:
 			_knock()
 	_name()
@@ -95,8 +89,6 @@ func _deeper() -> void:
 		var leaf := _inner[_depth - 2]
 		sound("door_open", leaf.position + Vector3(0.2, 0.5, 0), -10.0, 1.0 + _depth * 0.22)
 		leaf.create_tween().tween_property(leaf, "rotation:y", -1.75 - _depth * 0.03, 0.6).set_trans(Tween.TRANS_SINE)
-		if _depth == 4:
-			Captions.say(self, "They stopped when their tools were too big.", 4.0)
 	else:
 		_depth = 0
 		for leaf: Node3D in _inner:
@@ -104,19 +96,10 @@ func _deeper() -> void:
 		_swing(1, false)
 
 
-## Something behind the wall answers, politely, with one more or one less.
 func _knock() -> void:
 	_busy = true
-	var at := Vector3(1.5 * STEP, 1.4, 0.1)
 	for k: int in 2:
-		sound("hotel_knock", at, -8.0, 1.1)
+		sound("hotel_knock", Vector3(1.5 * STEP, 1.4, 0.1), -8.0, 1.1)
 		await get_tree().create_timer(0.55, false).timeout
-	await get_tree().create_timer(1.8, false).timeout
-	for k: int in KNOCKS[_knocked % KNOCKS.size()]:
-		sound("hotel_knock", at + Vector3(0, 0, -0.6), -17.0, 0.78)
-		await get_tree().create_timer(0.6, false).timeout
-	if _knocked == 0:
-		Captions.say(self, "There is nothing behind this door but the street, twenty floors down.", 5.0)
 	fact("white_room_knock")
-	_knocked += 1
 	_busy = false

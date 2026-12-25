@@ -127,7 +127,7 @@ func _use_slot(player: Player) -> void:
 
 func _eject() -> void:
 	if tape.is_empty():
-		Captions.say(self, "Bring it a tape from the shelves.")
+		Captions.say(self, "The deck is empty. Bring a tape from the shelves.")
 		return
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	Hands.of(player).take(TapeStock.make(tape))
@@ -141,7 +141,7 @@ func _eject() -> void:
 
 func _toggle() -> void:
 	if tape.is_empty():
-		Captions.say(self, "Nothing is threaded.")
+		Captions.say(self, "There is no tape in it.")
 		return
 	state = State.STOP if state == State.PLAY else State.PLAY
 	if state == State.STOP:
@@ -222,7 +222,7 @@ func _process(delta: float) -> void:
 	_counter.text = "--:--" if tape.is_empty() else "%02d:%02d:%02d" % [int(time) / 60, int(time) % 60, int(fmod(time, 1.0) * 30.0)]
 
 
-## The words on a tape, once. When it repeats it keeps them to itself.
+## The words on a tape, once. They are not spoken again when it repeats.
 func _speak() -> void:
 	if _heard:
 		return

@@ -265,12 +265,6 @@ def loop_mall_beds_next_door():
     return seamless(room(band(x, 90, 620, 3), 0.9, 0.5, 700, tail=False), 1.0)
 
 
-def loop_mall_beds_ring():
-    warble = (np.sign(sine(20, 2.0)) + 1) / 2
-    x = (sine(1000, 2.0) * warble + sine(1250, 2.0) * (1 - warble))
-    return mix(5.5, (0, room(shape(band(x, 600, 4000), 0.01, 0.05), 0.4, 0.2), 0.8))
-
-
 def loop_mall_beds_room():
     n = 26
     x = sum(sine(f, n, i) * (0.5 + 0.5 * sine(1 / p, n, i)) * v for i, (f, p, v) in enumerate(((110, 13, 1), (164.8, 26, 0.6), (220, 8.67, 0.4), (277.2, 13, 0.25))))

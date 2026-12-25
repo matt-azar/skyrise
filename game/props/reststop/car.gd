@@ -121,7 +121,6 @@ func _swing(which: int, instant := false) -> void:
 		return
 	var id := "reststop_car_open" if _open[which] else "reststop_car_shut"
 	sound(id, _doors[which].position + Vector3.UP * 0.7, -5.0)
-	RestStop.of(self).heard.emit(id)
 	create_tween().tween_property(_doors[which], "rotation:y", turn, 0.55).set_trans(Tween.TRANS_SINE)
 	_show_dash()
 
@@ -140,13 +139,12 @@ func _make_dash() -> void:
 		box(Vector3(0.17, 0.01, 0.03), Vector3(cos(angle) * 0.09, -0.01, 0.02), TRIM, wheel)
 	cylinder(0.05, 0.03, Vector3(0, 0, 0), INSIDE, wheel)
 	handle("Sound the horn", Vector3(0.13, 0.08, 0.13), Vector3.ZERO, func(_player: Player) -> void:
-		sound("reststop_horn", Vector3(0, 0.6, 2.3), 0.0)
-		RestStop.of(self).heard.emit("reststop_horn"), wheel)
+		sound("reststop_horn", Vector3(0, 0.6, 2.3), 0.0), wheel)
 	# Dials behind the wheel.
 	var cluster := pivot(Vector3(0.42, 0.815, 0.735))
 	cluster.rotation = Vector3(0.18, PI, 0)
 	box(Vector3(0.36, 0.1, 0.01), Vector3.ZERO, "#0a0d0e r0.3", cluster)
-	words("0  20  40  60  72", 0.018, Vector3(0.05, 0.012, 0.007), Color(0.45, 0.95, 0.9), "sign_light", cluster)
+	words("0  20  40  60  80", 0.018, Vector3(0.05, 0.012, 0.007), Color(0.45, 0.95, 0.9), "sign_light", cluster)
 	words("E      F", 0.018, Vector3(-0.12, -0.02, 0.007), Color(0.45, 0.95, 0.9), "sign_light", cluster)
 	_gauge = pivot(Vector3(-0.12, -0.034, 0.008), cluster)
 	box(Vector3(0.002, 0.036, 0.001), Vector3(0, 0.018, 0), "#ff6a28 g2", _gauge)
@@ -177,7 +175,7 @@ func _make_dash() -> void:
 		cylinder(0.013, 0.022, Vector3(x, 0.0, 0.014), TRIM, set_).rotation.x = PI / 2.0
 	for i: int in 5:
 		box(Vector3(0.026, 0.012, 0.012), Vector3((i - 2) * 0.032, -0.022, 0.008), "#dcd8cc r0.5", set_)
-	_tuner = station("Tune the radio", "[A] [D]  Tune      [Esc]  Lean back", Vector3(0.2, 0.09, 0.06), Vector3(0.03, 0.745, 0.69), Vector3(0.10, 0.93, 0.30), Vector3(0.03, 0.745, 0.71))
+	_tuner = station("Tune the radio", "[A] [D]  Tune      [Esc]  Leave", Vector3(0.2, 0.09, 0.06), Vector3(0.03, 0.745, 0.69), Vector3(0.10, 0.93, 0.30), Vector3(0.03, 0.745, 0.71))
 	_tuner.field_of_view = 48.0
 	_tuner.began.connect(func() -> void:
 		if not radio.on:
@@ -252,7 +250,7 @@ func _use_filler(player: Player) -> void:
 	sound("reststop_toggle", FILLER, -8.0, 0.8)
 	create_tween().tween_property(_flap, "rotation:y", 1.7 if open else 0.0, 0.25)
 	if open:
-		Captions.say(self, "It smells empty.")
+		Captions.say(self, "The tank is empty.")
 
 
 func take_fuel(share: float) -> void:
@@ -274,15 +272,13 @@ func turn_key() -> void:
 	_shake = 1.3
 	if tank < NEEDS:
 		sound("reststop_crank", Vector3(0, 0.6, 1.4), -5.0)
-		RestStop.of(self).heard.emit("reststop_crank")
-		Captions.say(self, "It tries. The needle is on E.")
+		Captions.say(self, "The engine does not start. The fuel gauge is on E.")
 		return
 	sound("reststop_start", Vector3(0, 0.6, 1.4), -5.0)
 	running = true
 	_engine.play()
 	_show()
 	fact("reststop_engine")
-	Captions.say(self, "It runs. It is already where it was going.")
 
 
 func switch_lights() -> void:

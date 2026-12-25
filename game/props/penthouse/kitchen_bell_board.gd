@@ -1,6 +1,5 @@
 extends PenthouseKitchenProp
 ## The servants' bell board. A flag drops for a room when somebody there rings.
-## Now and then somebody does.
 ##
 ## Any bell in the penthouse can drop a flag:
 ##   get_tree().call_group(&"penthouse_bell_board", &"ring", "dining")
@@ -12,7 +11,6 @@ const STEP := Vector2(0.16, 0.17)
 var dropped: Array[bool] = []
 
 var _flags: Array[Node3D] = []
-var _next: Timer
 var _buzzing := false
 
 
@@ -31,15 +29,10 @@ func _ready() -> void:
 	handle("Reset the flags", Vector3(0.12, 0.16, 0.1), Vector3(0.4, -0.02, 0.07), func(_player: Player) -> void:
 		sound("breaker", Vector3(0.4, 0, 0.05), -12.0, 1.4)
 		if not dropped.has(true):
-			Captions.say(self, "Nobody is asking for anything.")
+			Captions.say(self, "No flags are down.")
 		for i: int in dropped.size():
 			dropped[i] = false
 		_show())
-	_next = Timer.new()
-	_next.one_shot = true
-	_next.timeout.connect(_somebody)
-	add_child(_next)
-	_next.start(randf_range(70.0, 160.0))
 	_show(true)
 
 
@@ -75,20 +68,12 @@ func ring(room: String) -> void:
 func _words_for(room: String) -> String:
 	match room:
 		"80 b":
-			return "80 B. There is no 80 B."
+			return "A bell is ringing for 80 B."
 		"door":
-			return "The front door. You came in by the elevator."
+			return "Someone rang at the front door."
 		"guest":
-			return "The guest room. Nobody is due until 9:40."
-	return "Someone is ringing from the %s." % {"games": "game room", "music": "listening room", "bath": "bathroom", "dining": "dining room"}.get(room, room)
-
-
-func _somebody() -> void:
-	if away() < 16.0 and dropped.count(true) < 4:
-		var room: String = ROOMS.pick_random()
-		if room != "dining":
-			ring(room)
-	_next.start(randf_range(220.0, 480.0))
+			return "Someone rang from the guest room."
+	return "Someone rang from the %s." % {"games": "game room", "music": "listening room", "bath": "bathroom", "dining": "dining room"}.get(room, room)
 
 
 func _show(instant := false) -> void:

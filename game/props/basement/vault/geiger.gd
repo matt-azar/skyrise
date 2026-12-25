@@ -19,7 +19,7 @@ func _ready() -> void:
 			Hands.of(player).discard()
 		else:
 			Hands.of(player).take(held())
-			Captions.say(self, "It ticks. They all tick a little.")
+			Captions.say(self, "It ticks slowly.")
 		sound("greenhouse_tool", Vector3.ZERO, -12.0)
 		_show())
 	Blocks.light_from_probes(self)
@@ -35,7 +35,7 @@ static func held() -> Held:
 	item.add_child(works)
 	item.on_use = func(player: Player) -> void:
 		var rate := works.rate()
-		Captions.say(player, "Off the scale. It is pointing at a chair." if rate > 20.0 else "More than there should be." if rate > 4.0 else "Ordinary. For down here." if rate > 1.4 else "Ordinary.")
+		Captions.say(player, "The needle is off the scale." if rate > 20.0 else "The reading is high." if rate > 4.0 else "The reading is a little high." if rate > 1.4 else "The reading is normal.")
 	return item
 
 

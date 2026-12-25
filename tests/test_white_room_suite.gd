@@ -103,16 +103,6 @@ func test_white_room_suite_broken_glass_twice() -> void:
 	await wait_until(func() -> bool: return not dinner.is_broken, 4.0, "a whole glass in an old room")
 
 
-func test_white_room_suite_supper() -> void:
-	await _enter(12, 0, WhiteRoom.DINNER)
-	var dinner := _thing("Dinner") as WhiteRoomDinner
-	await wait_until(func() -> bool: return dinner._supper.playing, 3.0, "cutlery")
-	dinner._heard = 9.0
-	_stand(12, 6)
-	await wait_until(func() -> bool: return not dinner._supper.playing, 3.0, "quiet")
-	equal(dinner.bites[0], 1, "somebody should have had a bite")
-
-
 func test_white_room_suite_mirror() -> void:
 	await _enter(14, 8)
 	var mirror := _thing("Mirror")

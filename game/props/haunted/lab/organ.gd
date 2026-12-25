@@ -1,7 +1,7 @@
 class_name HauntedBottleOrgan
 extends HauntedProp
 ## Eight bottles filled to different heights. Blow across them, one note each.
-## Play the tune on the card, and somebody joins in.
+## After the tune on the card, the next line is played faintly.
 
 const COUNT := 8
 const TOP := 0.92
@@ -33,7 +33,7 @@ func _ready() -> void:
 
 
 func blow(which: int, by_you := true) -> void:
-	sound("haunted_lab_blow", _bottles[which].position + Vector3(0, 0.3, 0.0 if by_you else -0.3), -5.0 if by_you else -11.0, pow(2.0, NOTES[which] / 12.0) * (1.0 if by_you else 0.5))
+	sound("haunted_lab_blow", _bottles[which].position + Vector3(0, 0.3, 0.0 if by_you else -0.3), -5.0 if by_you else -20.0, pow(2.0, NOTES[which] / 12.0) * (1.0 if by_you else 0.5))
 	var hop := create_tween()
 	hop.tween_property(_bottles[which], ^"position:y", TOP + 0.012, 0.06)
 	hop.tween_property(_bottles[which], ^"position:y", TOP, 0.25)
@@ -48,10 +48,9 @@ func blow(which: int, by_you := true) -> void:
 
 func _join_in() -> void:
 	_answering = true
-	await get_tree().create_timer(1.1).timeout
+	await get_tree().create_timer(2.5).timeout
 	for note: int in ANSWER:
 		blow(note, false)
 		await get_tree().create_timer(0.42).timeout
-	Captions.say(self, "Somebody across the cellar knows the second line.")
 	fact("haunted_lab_organ")
 	_answering = false

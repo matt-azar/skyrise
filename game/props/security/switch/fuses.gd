@@ -2,7 +2,7 @@ extends Prop
 ## The fuse board. Each fuse feeds something in the room, two are dead, and there
 ## are good ones in the drawer below.
 
-const NAMES: Array[String] = ["RACK 1", "RACK 2", "RACK 3", "RACK 4", "FAN", "TELEPHONE", "SCOPE", "TIER 5"]
+const NAMES: Array[String] = ["RACK 1", "RACK 2", "RACK 3", "RACK 4", "FAN", "TELEPHONE", "SCOPE", "ROOF FAN"]
 const GOOD := "good"
 const DEAD := "dead"
 const GONE := ""
@@ -86,12 +86,12 @@ func _use(player: Player, i: int) -> void:
 			fuses[i] = GOOD
 			Hands.of(player).discard()
 			sound("security_switch_fuse", _place(i), -3.0)
-			if NAMES[i] == "TIER 5":
-				Captions.say(self, "Something starts up, a long way overhead. There are four tiers.")
+			if NAMES[i] == "ROOF FAN":
+				Captions.say(self, "A fan starts overhead.")
 			elif i == 2:
-				Captions.say(self, "Rack 3 wakes and starts to count.")
+				Captions.say(self, "Rack 3 has power again.")
 		else:
-			Captions.say(self, "That one is dead too." if carried == DEAD else "An empty holder. Spares are in the drawer.")
+			Captions.say(self, "This fuse is dead." if carried == DEAD else "The spare fuses are in the drawer.")
 			return
 	else:
 		var pulled := _held(fuses[i])

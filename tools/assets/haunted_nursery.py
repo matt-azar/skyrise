@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/textures/haunted_nursery"
@@ -208,24 +208,6 @@ def prints():
     big.resize((n, n), Image.LANCZOS).save(OUT / "print_sprig.png", optimize=True)
 
 
-def writing():
-    """Words written in the steam on the bathroom mirror, white on black."""
-    font = ImageFont.truetype(str(ROOT / "art/fonts/hand.ttf"), 150)
-    for name, lines in {"find": ["COME AND", "FIND ME"], "cold": ["cold", "", "COLDER"], "again": ["again?"], "warm": ["she's not", "in the bath"], "who": ["who is that", "with you"]}.items():
-        img = Image.new("L", (768, 768), 0)
-        d = ImageDraw.Draw(img)
-        y = 384 - len(lines) * 80
-        for line in lines:
-            wide = d.textlength(line, font=font)
-            d.text((384 - wide / 2, y), line, font=font, fill=255, stroke_width=5, stroke_fill=255)
-            for k in range(3): # Drips.
-                x = 384 - wide / 2 + wide * dice.random()
-                if line and k < 2:
-                    d.line([x, y + 110, x, y + 130 + 90 * dice.random()], fill=170, width=5)
-            y += 160
-        img.filter(ImageFilter.GaussianBlur(3)).resize((512, 512), Image.LANCZOS).save(OUT / f"steam_{name}.png", optimize=True)
-
-
 def feet():
     """The print of a small wet foot."""
     img = Image.new("L", (256, 512), 0)
@@ -313,5 +295,4 @@ if __name__ == "__main__":
         eye(name, color)
     hair()
     prints()
-    writing()
     feet()

@@ -1,5 +1,5 @@
 extends Prop
-## A ride for small children. It still fits, somehow.
+## A coin ride for small children.
 
 var _station: PropStation
 var _rocket: Node3D

@@ -4,10 +4,10 @@ extends Prop
 ## two flavors can go in one.
 
 const FLAVORS: Array[Dictionary] = [
-	{"name": "Oxblood Cherry", "short": "OXBLOOD\nCHERRY", "color": Color(0.42, 0.02, 0.05), "taste": "Black cherry, and something like old velvet."},
-	{"name": "Lunar Lime", "short": "LUNAR\nLIME", "color": Color(0.45, 0.62, 0.16), "taste": "Sharp and cold. Your ears pop."},
-	{"name": "Balcony Cola", "short": "BALCONY\nCOLA", "color": Color(0.13, 0.045, 0.02), "taste": "Cola, from somewhere high up."},
-	{"name": "Static", "short": "STATIC", "color": Color(0.72, 0.76, 0.78), "taste": "It tastes like a television left on in another room."},
+	{"name": "Oxblood Cherry", "short": "OXBLOOD\nCHERRY", "color": Color(0.42, 0.02, 0.05), "taste": "Black cherry."},
+	{"name": "Lunar Lime", "short": "LUNAR\nLIME", "color": Color(0.45, 0.62, 0.16), "taste": "Sour lime."},
+	{"name": "Balcony Cola", "short": "BALCONY\nCOLA", "color": Color(0.13, 0.045, 0.02), "taste": "Cola with a little vanilla."},
+	{"name": "Static", "short": "STATIC", "color": Color(0.72, 0.76, 0.78), "taste": "Plain seltzer."},
 ]
 const POUR := 2.4 # Seconds.
 const GAP := 0.27
@@ -203,7 +203,7 @@ static func _drink(player: Player, item: Held) -> void:
 	var flavors: Array = item.data.flavors
 	if not item.data.get("tasted", false):
 		item.data.tasted = true
-		Captions.say(player, FLAVORS[flavors[0]].taste if flavors.size() == 1 else "All of them at once. It works, somehow.")
+		Captions.say(player, FLAVORS[flavors[0]].taste if flavors.size() == 1 else "Two flavors mixed.")
 	if item.data.full < 0.02:
 		item.data.full = 0.0
 		item.data.flavors = []

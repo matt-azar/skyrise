@@ -17,5 +17,5 @@ func _ready() -> void:
 	part(WhiteRoomMeshes.sheet(26, 24, "#b9a98c r0.95", cloth), Vector3.ZERO)
 	handle("Feel the shawl", Vector3(0.62, 0.4, 0.16), Vector3(0, 0.86, -0.36), func(_player: Player) -> void:
 		sound("museum_cloth", middle, -16.0)
-		Captions.say(self, "Real wool. It is the only thing here that scratches."))
+		Captions.say(self, "It is wool."))
 	live()

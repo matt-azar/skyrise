@@ -6,8 +6,8 @@ const LINES: Array[String] = [
 	"No drinks on the rails.",
 	"Chalk belongs on the cue.",
 	"One foot on the floor.",
-	"Leave the fifth cue alone.",
-	"The house always has next.",
+	"Put the cues back when you finish.",
+	"Two games, then let others play.",
 ]
 
 
@@ -18,4 +18,4 @@ func _ready() -> void:
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	words("Mr. Pell, Prop.  1962", 0.03, Vector3(0.12, 1.355, 0.034), Color("5a4a38"), "hand")
 	handle("Read the rules", Vector3(0.68, 0.86, 0.06), Vector3(0, 1.69, 0.03), func(_player: Player) -> void:
-		Captions.say(self, ["Rule five has been underlined.", "Rule six is in newer ink.", "Six rules. The nail holes say there were seven."].pick_random(), 3.5))
+		Captions.say(self, " ".join(PackedStringArray(LINES)), 7.0))

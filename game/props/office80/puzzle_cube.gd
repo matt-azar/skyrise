@@ -53,7 +53,7 @@ func step() -> void:
 	hub.queue_free()
 	_busy = false
 	if solved():
-		Captions.say(self, "Solved. Under it somebody has written: again.", 3.5)
+		Captions.say(self, "Solved.", 3.5)
 
 
 func capture() -> Dictionary:

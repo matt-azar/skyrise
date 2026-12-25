@@ -270,11 +270,11 @@ func use_thing(id: StringName) -> void:
 			_smoke.show()
 			_bowl.show()
 		&"rifle":
-			Captions.say(self, "The rifle is out. So are the unicorns.", 3.5)
+			Captions.say(self, "The bracket for the rifle is empty.", 3.5)
 		&"compass":
 			_swinging = 1.0
 			sound("moby_masthead_vane", _places[id], -20.0, 1.7)
-			Captions.say(self, "“Local attraction.” It is attracted to everything.", 3.5)
+			Captions.say(self, "The needle swings about. Captain Sleet called it “local attraction.”", 3.5)
 		&"bottle":
 			nips += 1
 			_glow = 1.0
@@ -285,13 +285,13 @@ func use_thing(id: StringName) -> void:
 			tween.tween_interval(0.9)
 			tween.tween_property(_bottle, ^"rotation:z", 0.0, 0.3)
 			tween.tween_property(_bottle, ^"position", Vector3(-0.46, FLOOR + 0.9, 0.05), 0.45)
-			Captions.say(self, ["It is not ink.", "Well replenished. It is still not ink.", "The mathematics improve.", "Four perches from the pole, and quite warm."][mini(nips - 1, 3)], 4.0)
+			Captions.say(self, ["The bottle is full of rum.", "The bottle is still half full."][mini(nips - 1, 1)], 4.0)
 			fact("moby_case_bottle")
 		&"locker":
 			locker_open = not locker_open
 			sound("moby_masthead_lid", _places[id], -6.0)
 			if locker_open and not umbrella_up:
-				Captions.say(self, "Comforters, coats and an umbrella.", 3.0)
+				Captions.say(self, "There are comforters, coats and an umbrella in the locker.", 3.0)
 				umbrella_up = true
 				_umbrella.show()
 				_folded.hide()

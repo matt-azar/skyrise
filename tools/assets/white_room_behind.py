@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the papers of the white room's makers into art/white_room_behind: their plans of
+"""Draws the papers of the white room's staff into art/white_room_behind: their plans of
 the suite, the wall of questions and the labels in the stores.
 
   tools/assets/white_room_behind.py && tools/assets/compress.py art/white_room_behind
@@ -34,7 +34,7 @@ def wrap(draw, text, face, width):
 
 
 class Plan:
-    """A blueprint, drawn at twice the size, with polite corrections in red."""
+    """A blueprint, drawn at twice the size, with corrections in red."""
 
     def __init__(self, title, number):
         self.image = Image.new("RGB", (2048, 1440), BLUE)
@@ -46,7 +46,7 @@ class Plan:
         self.draw.rectangle([40, 40, 2008, 1400], outline=LINE, width=5)
         self.draw.rectangle([1420, 1230, 2008, 1400], outline=LINE, width=5)
         self.draw.text((1450, 1246), title, font=font("sign", 58), fill=LINE)
-        self.draw.text((1450, 1328), f"SHEET {number}.  FOR ONE.", font=font("sign_light", 40), fill=LINE)
+        self.draw.text((1450, 1328), f"SHEET {number}.  SUITE FOR ONE.", font=font("sign_light", 40), fill=LINE)
 
     def lines(self, points, color=LINE, width=7, close=False):
         points = [tuple(p) for p in points]
@@ -88,14 +88,14 @@ def bed():
     p.box(980, 260, 240, 170, r=50)
     p.lines([(640, 520), (1280, 520)])
     p.lines([(640, 520), (900, 640), (1280, 560)], width=3)
-    p.size((640, 1130), (1280, 1130), "2.0 m, or as wide as two")
+    p.size((640, 1130), (1280, 1130), "2.0 m")
     p.size((560, 220), (560, 1080), "")
-    p.label(110, 560, "LONG ENOUGH", size=40)
+    p.label(110, 560, "2.1 m LONG", size=40)
     p.label(110, 250, "HEAD END", ((330, 275), (690, 330)))
-    p.label(1400, 230, "SECOND HEAD, IN CASE", ((1390, 260), (1230, 340)))
-    p.label(1400, 620, "COVER. KEEPS THE BED ON.", ((1390, 650), (1200, 720)))
-    p.pencil(110, 760, "Sorry. The legs go underneath. We had them on top.", width=420)
-    p.pencil(1400, 860, "It gets in from the side. Please do not leave a slot in the end.", width=540)
+    p.label(1400, 230, "SECOND PILLOW", ((1390, 260), (1230, 340)))
+    p.label(1400, 620, "COVER, GREEN", ((1390, 650), (1200, 720)))
+    p.pencil(110, 760, "Headboard goes against the south wall.", width=420)
+    p.pencil(1400, 860, "Allow 1 m on both sides so the guest can get in.", width=540)
     p.save("plan_bed")
 
 
@@ -109,12 +109,12 @@ def chair():
     for y in (300, 420, 540):
         p.round(1215 + (420 - y) * 0.17, y, 26)
     p.size((610, 700), (610, 1140), "")
-    p.label(150, 880, "AS HIGH AS THE LEGS", size=40)
-    p.label(1420, 220, "BACK. IT HAS ONE TOO.", ((1410, 250), (1270, 260)))
-    p.label(1420, 520, "BUTTONS. THESE DO NOT UNDO.", ((1410, 540), (1220, 430)))
-    p.label(150, 300, "THE FOLD GOES HERE", ((500, 340), (1120, 690)))
-    p.pencil(720, 1170, "The fifth leg is in case.")
-    p.pencil(1420, 780, "It does not live in the chair. It visits. Make it easy to leave.", width=520)
+    p.label(150, 880, "SEAT 0.46 m", size=40)
+    p.label(1420, 220, "BACK", ((1410, 250), (1270, 260)))
+    p.label(1420, 520, "BUTTONS, SEWN ON", ((1410, 540), (1220, 430)))
+    p.label(150, 300, "PADDED SEAT", ((500, 340), (1120, 690)))
+    p.pencil(720, 1170, "Fifth leg not needed. Leave it out.")
+    p.pencil(1420, 780, "Make eight. Two are for the table and two for the desk.", width=520)
     p.save("plan_chair")
 
 
@@ -132,14 +132,14 @@ def suite():
     p.draw.rectangle([1300, 326, 1400, 344], fill=BLUE)
     p.lines([(1636, 560), (1636, 800)], RED, 14)
     p.size((330, 240), (1630, 240), "")
-    p.label(780, 150, "15.5 m. (IS THAT A LOT?)", size=40)
-    p.label(520, 380, "DOOR. LEADS TO CLOTHES.", size=36, width=300)
-    p.label(1240, 380, "DOOR. LEADS TO WATER.", size=36, width=300)
-    p.label(90, 470, "WAY IN. ALSO WAY OUT. (CONFIRM)", size=36, width=220)
-    p.label(1090, 770, "FLAT PLACE", size=34)
-    p.pencil(1690, 540, "It thinks this is a mirror. Do not wave.", width=300)
-    p.pencil(330, 1080, "No window. We asked for one and were sent a picture of one. We hung it straight.", width=940)
-    p.label(560, 940, "WALLS: 4 (WE COUNTED)", size=36)
+    p.label(780, 150, "15.5 m", size=40)
+    p.label(520, 380, "DOOR TO WARDROBE", size=36, width=300)
+    p.label(1240, 380, "DOOR TO BATHROOM", size=36, width=300)
+    p.label(90, 470, "DOOR TO PASSAGE", size=36, width=220)
+    p.label(1090, 770, "BED", size=34)
+    p.pencil(1690, 540, "Window from our side. Mirror from theirs.", width=300)
+    p.pencil(330, 1080, "No window on this floor plan. Hang paintings instead.", width=940)
+    p.label(560, 940, "CEILING 3.75 m", size=36)
     p.save("plan_suite")
 
 
@@ -158,13 +158,13 @@ def supper():
     p.lines([(1590, 582), (1590, 940)], width=12)
     p.lines([(1330, 300), (1350, 200), (1510, 200), (1530, 300), (1430, 330)], close=True)
     p.lines([(1430, 330), (1430, 410)])
-    p.label(90, 300, "SMALL RAKES (2). THE LEFT ONE IS SHY.", ((330, 440), (460, 500)), size=40, width=330)
-    p.label(1680, 560, "CUP, ON A STICK", size=40, width=280)
-    p.label(1620, 230, "THE OTHER CUP, ON THE OTHER STICK", size=40, width=330)
+    p.label(90, 300, "FORKS (2)", ((330, 440), (460, 500)), size=40, width=330)
+    p.label(1680, 560, "SPOON", size=40, width=280)
+    p.label(1620, 230, "WINE GLASS", size=40, width=330)
     p.draw.text((1000, 640), "FOOD", font=font("sign_light", 56), fill=LINE, anchor="mm")
-    p.label(110, 1050, "THE MIDDLE IS THE FOOD PART", size=40)
-    p.pencil(560, 1090, "It starts at the edge. It leaves some. We don't think it is a mistake, so we have not said anything.", width=820)
-    p.pencil(1640, 940, "One plate. We checked twice.", width=330)
+    p.label(110, 1050, "DINNER PLATE", size=40)
+    p.pencil(560, 1090, "The guest left some of the peas. Serve fewer next time.", width=820)
+    p.pencil(1640, 940, "One place only.", width=330)
     p.save("plan_supper")
 
 
@@ -196,9 +196,9 @@ def labels():
     """Six labels in a row, for boxes and tins that all hold the same thing."""
     sheet = Image.new("RGB", (1536, 384))
     for i, (name, under, back, ink) in enumerate([
-            ("CEREAL", "PARTS OF BREAKFAST", "#d9a33c", "#5a1f18"), ("SOUP", "NOW WITH BOWL SHAPE", "#b8432f", "#f3ead2"),
-            ("COFFEE", "FOR HOLDING", "#4a342a", "#ecd9b0"), ("BEANS", "MANY", "#4f7a5c", "#f0ead0"),
-            ("PEACHES", "NOT PEARS", "#e08a5c", "#fff3df"), ("SUPPER", "ALL OF IT", "#3f5f86", "#eef0ec")]):
+            ("CEREAL", "TOASTED CORN", "#d9a33c", "#5a1f18"), ("SOUP", "TOMATO", "#b8432f", "#f3ead2"),
+            ("COFFEE", "GROUND", "#4a342a", "#ecd9b0"), ("BEANS", "IN SAUCE", "#4f7a5c", "#f0ead0"),
+            ("PEACHES", "IN SYRUP", "#e08a5c", "#fff3df"), ("SUPPER", "BEEF AND PEAS", "#3f5f86", "#eef0ec")]):
         label = Image.new("RGB", (512, 768), back)
         draw = ImageDraw.Draw(label)
         draw.rectangle([26, 26, 486, 742], outline=ink, width=8)
@@ -208,10 +208,10 @@ def labels():
         draw.text((256, 130), name, font=face, fill=ink, anchor="mm")
         draw.text((256, 215), under, font=font("sign_light", 34), fill=ink, anchor="mm")
         draw.ellipse([116, 280, 396, 560], fill=ink)
-        draw.pieslice([146, 310, 366, 530], 0, 180, fill=back) # A bowl. It was the only picture they had.
+        draw.pieslice([146, 310, 366, 530], 0, 180, fill=back) # A bowl.
         draw.rectangle([226, 530, 286, 545], fill=back)
-        draw.text((256, 625), "CONTAINS: CONTENTS", font=font("sign", 36), fill=ink, anchor="mm")
-        draw.text((256, 690), "BEST BEFORE.", font=font("sign_light", 30), fill=ink, anchor="mm")
+        draw.text((256, 625), "NET WEIGHT 12 OZ", font=font("sign", 36), fill=ink, anchor="mm")
+        draw.text((256, 690), "KEEP IN A DRY PLACE", font=font("sign_light", 30), fill=ink, anchor="mm")
         sheet.paste(label.resize((256, 384), Image.LANCZOS), (i * 256, 0))
     sheet.save(OUT / "labels.jpg", quality=90)
 

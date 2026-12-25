@@ -1,11 +1,10 @@
 class_name MobyTownPress
 extends Prop
-## The screw press that copies the owners' letters: a damp sheet, a turn of the bar, and Bildad has
-## saved the price of a clerk.
+## The screw press that copies the owners' letters: a damp sheet, and a turn of the bar.
 
-const LETTERS: Array[String] = ["To the widows and orphans, part owners: There is no dividend this year. Thy friend, Bildad.",
-	"To Hussey, for chowder, clam: one bowl. We paid for one bowl and will not be moved.",
-	"To the insurers: She is a rare old craft. We say nothing of the captain, thou didst not ask."]
+const LETTERS: Array[String] = ["To the part owners: There is no dividend this year. Thy friend, Bildad.",
+	"To Mr. Hussey: We had one bowl of clam chowder, and have paid for one.",
+	"To the insurers: The Pequod sails on Christmas Day for three years. Please extend the policy."]
 
 var copies := 0
 

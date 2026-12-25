@@ -20,7 +20,7 @@ func towel() -> Held:
 	held.verb = "Dry off"
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by, "rustle", Vector3(0, 1.3, 0), -8.0, 0.8)
-		Captions.say(by, "Already damp. The hamper is by the lockers." if held.data.damp else "Warm from the shelf.")
+		Captions.say(by, "This towel is damp. The hamper is by the lockers." if held.data.damp else "You are dry.")
 		held.data.damp = true
 		held.title = "Damp towel"
 		Hands.of(by).describe()

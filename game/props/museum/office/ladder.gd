@@ -95,4 +95,4 @@ func nearest() -> Array:
 func _on_pressed(event: InputEvent) -> void:
 	if event.is_action_pressed(&"interact") and _station._armed:
 		var thing := nearest()
-		Captions.say(self, "%s: %s" % [thing[1], thing[2]] if not thing.is_empty() else "Dust, and the underside of the ceiling.")
+		Captions.say(self, "%s: %s" % [thing[1], thing[2]] if not thing.is_empty() else "There is no label here.")

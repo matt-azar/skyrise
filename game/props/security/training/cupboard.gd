@@ -24,8 +24,7 @@ func _ready() -> void:
 			sound("security_training_lid", Vector3(0, 1, 0.2), -8.0, 0.8)
 			_show(0.45), hinge))
 	_look = handle("Look inside", Vector3(1.0, 1.7, 0.2), Vector3(0, 0.98, -0.05), func(_player: Player) -> void:
-		Captions.say(self, ["Chalk, forms, a spare moon and the attendance registers. They go back further than the building.",
-				"Form 9: Request To Look At Camera 9. The whole pad is unused.", "A box marked CHAIRS, MISSING. It is much too small."].pick_random()))
+		Captions.say(self, "The cupboard has chalk, blank forms and old attendance registers."))
 	_show()
 
 

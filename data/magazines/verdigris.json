@@ -11,8 +11,8 @@
     "art": "glasshouse",
     "lines": [
       "The tree in the tower",
-      "How to talk to a fern",
-      "Do less"
+      "How to divide a fern",
+      "Watering less"
     ]
   },
   "pages": [
@@ -22,13 +22,13 @@
           "kicker": "From the editor"
         },
         {
-          "title": "Do less"
+          "title": "Watering less"
         },
         {
-          "text": "Every quarter we print advice, and every quarter our readers write to say the garden did better when they were away."
+          "text": "More of the plants our readers ask about have died from too much water than from too little."
         },
         {
-          "text": "So this is an issue about leaving things alone. Water less. Prune less. Sit down more. If you must hold something, hold the watering can, and keep it empty."
+          "text": "In winter most houseplants need water only every ten to fourteen days. Lift the pot before you water it. If it is heavy, wait another two or three days."
         },
         {
           "by": "Honor Greaves, Editor and Head Gardener"
@@ -47,7 +47,7 @@
         {
           "list": [
             "3   The tree in the tower",
-            "4   How to talk to a fern",
+            "4   How to divide a fern",
             "5   The quarter's jobs",
             "6   A pot of tea, step by step",
             "7   Letters",
@@ -76,10 +76,10 @@
           "text": "Three floors of glass stand at the top of an office building in Manhattan. One tree goes up through all of them."
         },
         {
-          "text": "We asked how a forty-foot tree was carried to the 58th floor. The Society sent us the receipt. The date on it is two years before the building."
+          "text": "The tree was lifted in by crane in 1970, before the roof was glazed. The Society still has the receipt from the nursery."
         },
         {
-          "quote": "We did not put a tree in the building. We are fairly sure it was the other way around."
+          "quote": "We prune the top every March, or it would reach the glass within two years."
         }
       ]
     },
@@ -89,15 +89,15 @@
           "kicker": "Advice"
         },
         {
-          "title": "How to talk to a fern"
+          "title": "How to divide a fern"
         },
         {
           "list": [
-            "1.  Come in quietly. It knows you are there.",
-            "2.  Begin with the weather. There is none indoors, so this will hold its interest.",
-            "3.  Do not mention flowers.",
-            "4.  Leave gaps. A fern takes about a week to answer.",
-            "5.  Come back in a week."
+            "1.  Do it in spring, when new fronds appear.",
+            "2.  Water the fern well the day before, then slide it out of its pot.",
+            "3.  Cut the roots in two with a clean knife.",
+            "4.  Plant each half in fresh soil at the same depth.",
+            "5.  Keep both out of the sun for a month."
           ]
         },
         {
@@ -105,7 +105,7 @@
           "height": 300
         },
         {
-          "quote": "Mine leaned toward me on day six. On day seven it leaned toward the door, and the bell rang."
+          "quote": "A fern that has filled its pot will grow faster after it is divided."
         }
       ]
     },
@@ -119,11 +119,11 @@
         },
         {
           "list": [
-            "January:  Order seeds. Forget what you ordered.",
-            "February:  Wash the glass, inside only. The outside sees to itself.",
-            "March:  Repot anything that looks at you.",
-            "Any month:  Check the ivy. Write down where it is.",
-            "Any night:  Leave one lamp on in the potting shed. It need not be for anyone."
+            "January:  Order seeds. Clean the pots.",
+            "February:  Wash the inside of the glass to let in more light.",
+            "March:  Repot any plant whose roots show below.",
+            "Any month:  Look for scale insects under the leaves.",
+            "Any frosty night:  Leave the heater in the potting shed on low, and move seedlings away from the glass."
           ]
         },
         {
@@ -144,10 +144,10 @@
           "text": "Warm the pot. Add a spoon of leaves for each person, and one for the pot."
         },
         {
-          "text": "Pour on water just off the boil. Wait four minutes. Look at a leaf, a real one, for all four."
+          "text": "Pour on water just off the boil and wait four minutes. Green tea needs cooler water and only two."
         },
         {
-          "text": "Pour. If there is a cup left over, and there is always a cup left over, put it on the far side of the table."
+          "text": "Rinse the pot with hot water afterward, without soap. The used leaves can go on the compost."
         },
         {
           "art": "clock",
@@ -167,19 +167,19 @@
           "quote": "My peace lily has not bloomed in nine years. What am I doing wrong?"
         },
         {
-          "text": "Nothing. It is a very peaceful lily."
+          "text": "It needs more light."
         },
         {
-          "quote": "I water on Sundays. Somebody also waters on Wednesdays. I live alone."
+          "quote": "The leaves of my rubber plant are dropping. I water it twice a week."
         },
         {
-          "text": "Then stop watering on Sundays. You have help."
+          "text": "Water it once every two weeks in winter."
         },
         {
-          "quote": "Is it safe to leave ivy alone with children?"
+          "quote": "Is English ivy safe in a house with children?"
         },
         {
-          "text": "She has always been very good with children."
+          "text": "No. The leaves are poisonous. Hang it out of reach."
         },
         {
           "art": "plant",
@@ -194,17 +194,17 @@
         },
         {
           "list": [
-            "FOUND.  One garden gnome, by the pond. Then by the stairs. Now by the pond.",
-            "SWAP.  Two healthy spider plants for one with fewer ideas.",
-            "WANTED.  Night gardener. No duties. The last one is still here and would like someone to talk to.",
-            "FREE.  Shade."
+            "FOUND.  One pair of pruning shears, by the pond. Ask at the desk.",
+            "SWAP.  Two spider plants for one Boston fern. Box 14.",
+            "WANTED.  Night gardener, three nights a week. Must be able to work the misting system and the heating.",
+            "FREE.  Clay pots, 4 inch, about 60. Collect."
           ]
         },
         {
           "title": "Next quarter"
         },
         {
-          "text": "Mushrooms: who invited them?"
+          "text": "Growing mushrooms in a cellar."
         },
         {
           "art": "skyline",

@@ -44,11 +44,11 @@ func _try(player: Player) -> void:
 		Hands.of(player).discard()
 		fitted = true
 		sound(S + "wood_2", CORNER, -2.0)
-		Captions.say(self, "Four legs. Somebody can cross that off after two hundred years.")
+		Captions.say(self, "The bier has four legs again.")
 		_show()
 		return
 	sound(S + ("wood_1" if fitted else "wood_2"), CORNER, -8.0)
-	Captions.say(self, "It holds. Four could carry it, or one crowd." if fitted else "It tips toward the corner with the books. A leg is missing.")
+	Captions.say(self, "It holds. It takes four to carry it." if fitted else "It tips to one corner. A leg is missing.")
 	var tween := create_tween()
 	tween.tween_property(_top, "rotation:z", -0.006 if fitted else -0.035, 0.12)
 	tween.tween_property(_top, "rotation:z", 0.0, 0.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)

@@ -1,17 +1,15 @@
 class_name HotelCityClocks
 extends Prop
-## Five clocks for five places. The one marked HERE runs the other way.
+## Five clocks for five places.
 
-const CITIES: Array[Array] = [["LONDON", 0.0], ["PARIS", 1.0], ["HERE", -5.0], ["CAIRO", 2.0], ["TOKYO", 9.0]]
+const CITIES: Array[Array] = [["LONDON", 0.0], ["PARIS", 1.0], ["NEW YORK", -5.0], ["CAIRO", 2.0], ["TOKYO", 9.0]]
 const SPACING := 0.66
 const DAY := 86400.0
 
 var _hands: Array[Array] = []
-var _began := 0.0
 
 
 func _ready() -> void:
-	_began = Time.get_unix_time_from_system()
 	for i: int in CITIES.size():
 		var at := Vector3((i - 2) * SPACING, 0, 0.055)
 		var trio: Array[Node3D] = []
@@ -35,8 +33,6 @@ func _ready() -> void:
 ## Seconds since midnight on one clock's face.
 func seconds_on(clock: int) -> float:
 	var now := Time.get_unix_time_from_system()
-	if CITIES[clock][0] == "HERE":
-		now = _began - (now - _began)
 	return fposmod(now + float(CITIES[clock][1]) * 3600.0, DAY)
 
 

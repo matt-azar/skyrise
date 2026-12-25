@@ -214,11 +214,11 @@ func _tea_for_one() -> void:
 	equal(saved[0], PierBumpersTeaSet.HOLDS - 1, "sips saved")
 	laid.restore([0, 2])
 	equal(laid.capture(), [0, 2] as Array[int], "sips after loading")
-	var ivys := game.floors.floor_root.get_node("Generated/Props/BumpersSetD") as PierBumpersTeaSet
-	ivys.cups[0].use(game.player)
-	equal(hands.item.verb, "Sip", "Ivy's cup")
-	ivys.cups[0].use(game.player)
-	check(hands.item == null, "Ivy's cup did not go back")
+	var poured := game.floors.floor_root.get_node("Generated/Props/BumpersSetD") as PierBumpersTeaSet
+	poured.cups[0].use(game.player)
+	equal(hands.item.verb, "Sip", "the reserved cup")
+	poured.cups[0].use(game.player)
+	check(hands.item == null, "the reserved cup did not go back")
 
 
 func _cake() -> void:

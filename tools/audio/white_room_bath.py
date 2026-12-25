@@ -8,8 +8,6 @@ import sys
 
 from synth import *
 
-SILVER = [(1, 1, 0.5), (1.83, 0.6, 0.42), (2.71, 0.5, 0.35), (4.13, 0.4, 0.22), (5.9, 0.3, 0.15)]
-
 
 def gusts(seconds, *spans):
     """Loudness that rises and falls once in each (start, length)."""
@@ -19,16 +17,6 @@ def gusts(seconds, *spans):
         hill = np.sin(np.linspace(0, np.pi, n)) ** 1.3
         curve[i:i + n] += hill[: len(curve) - i]
     return curve
-
-
-def white_room_bath_cutlery():
-    """A table being laid in the next room, by someone careful."""
-    out = silence(5.6)
-    for start, pitch, loud in ((0.2, 2050, 0.6), (0.33, 2700, 0.35), (1.15, 1880, 0.55), (1.62, 2480, 0.6), (1.7, 3100, 0.25), (3.0, 2210, 0.5), (3.9, 1760, 0.4)):
-        out += mix(5.6, (start, ring(pitch, SILVER, 0.9, 0.01), loud))
-        out += mix(5.6, (start, decay(band(noise(0.1), 400, 2500), 0.05), loud * 0.5))
-    out += mix(5.6, (2.3, ring(620, GLASS, 0.8), 0.7), (4.7, ring(1340, GLASS, 0.9), 0.5))
-    return room(band(out, 120, 4200), 1.6, 0.6, 3000)
 
 
 def white_room_bath_splash():

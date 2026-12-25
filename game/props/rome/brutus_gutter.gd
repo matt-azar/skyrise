@@ -62,7 +62,7 @@ func _mend(_player: Player) -> void:
 	var turn := create_tween()
 	turn.tween_property(_spout, ^"rotation:y", 1.25, 0.8).set_trans(Tween.TRANS_SINE)
 	turn.tween_callback(_show)
-	Captions.say(self, "“Speak, strike, redress!” That was the redress. It took a moment.")
+	Captions.say(self, "The gutter is straight. The water runs away from the stall now.")
 	_thank()
 
 

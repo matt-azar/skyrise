@@ -34,7 +34,7 @@ static func draw(on: CanvasItem, id: String, box: Rect2) -> void:
 		"card_octopus":
 			_sky("e6d3a4", "d8b878")
 			_animal("octopus", Rect2(0.2, 0.03, 0.6, 0.78))
-			_title("PROSPERA SAYS HELLO", "7a2f1c")
+			_title("PROSPERA", "7a2f1c")
 		"card_ocean":
 			_sky("2f97a6", "0c3b52")
 			_rays()
@@ -55,7 +55,7 @@ static func draw(on: CanvasItem, id: String, box: Rect2) -> void:
 			_sky("16323a", "0b1c22")
 			for i: int in 7:
 				_oval(Vector2(0.5, 0.42), Vector2(0.4 - i * 0.055, 0.3 - i * 0.042), Color("1f5560").darkened(i * 0.14).to_html(false))
-			_title("THE WELL (ACTUAL SIZE)", "cfe0d8")
+			_title("THE WELL", "cfe0d8")
 		"chart_harbor":
 			_chart()
 		"chart_well":
@@ -95,7 +95,7 @@ static func draw(on: CanvasItem, id: String, box: Rect2) -> void:
 			_animal("anglerfish", Rect2(0.3, 0.2, 0.44, 0.6))
 			for i: int in 6:
 				_oval(Vector2(0.385, 0.345), Vector2.ONE * (0.09 - i * 0.013), "8ff0cc", 0.07)
-		"scene_room": # The viewer itself, in this shop, with somebody at it.
+		"scene_room": # The viewer itself, in this shop, with a visitor at it.
 			_sky("9db4a8", "7f9a90")
 			_fill(Rect2(0, 0.52, 1, 0.24), "2c6a5c")
 			_fill(Rect2(0, 0.515, 1, 0.012), "c8924a")
@@ -253,8 +253,6 @@ static func _chart() -> void:
 			_words(str(6 + (i * 7) % 23), at, 0.014, "2c4a52", "serif")
 	_animal("tower", Rect2(0.49, 0.3, 0.06, 0.12), "7a2f1c")
 	_words("5 fathoms", Vector2(0.53, 0.425), 0.017, "b0402c", "hand")
-	_line([Vector2(0.5, 0.62), Vector2(0.42, 0.72), Vector2(0.44, 0.84), Vector2(0.36, 0.93)], 0.003, "b0402c")
-	_words("goes on", Vector2(0.4, 0.94), 0.02, "b0402c", "hand")
 	_words("NEW YORK HARBOR", Vector2(0.42, 0.75), 0.034, "1c3a42", "serif_bold")
 	for i: int in 8:
 		var way := Vector2.from_angle(TAU * i / 8.0) * (0.055 if i % 2 == 0 else 0.03)
@@ -273,9 +271,8 @@ static func _well_chart() -> void:
 	for i: int in 9:
 		var y := 0.2 + i * 0.088
 		_line([Vector2(0.64, y), Vector2(0.67, y)], 0.003, "dce8f2")
-		_words(["0", "10 m", "20 m", "46 m", "120 m", "300 m", "see sheet 2", "see sheet 3", "see sheet 2"][i], Vector2(0.69, y - 0.014), 0.024, "dce8f2", "sign_light", false)
+		_words(["0", "5 m", "10 m", "15 m", "20 m", "25 m", "30 m", "35 m", "40 m"][i], Vector2(0.69, y - 0.014), 0.024, "dce8f2", "sign_light", false)
 	_line([Vector2(0.38, 0.215), Vector2(0.44, 0.205), Vector2(0.5, 0.215), Vector2(0.56, 0.205), Vector2(0.62, 0.215)], 0.003, "8fd0e8")
 	_line([Vector2(0.5, 0.05 + 0.1), Vector2(0.5, 0.34)], 0.002, "dce8f2")
 	_oval(Vector2(0.5, 0.37), Vector2(0.05, 0.035), "dce8f2")
 	_words("bell", Vector2(0.42, 0.35), 0.024, "dce8f2", "sign_light")
-	_words("Measured twice.\nThe second time\nit was further.", Vector2(0.09, 0.62), 0.03, "ffd27a", "hand", false)

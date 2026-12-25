@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 9181ac1b541523b4d51a0101dfa07426 as 0d55d26755e5957df02ecb04ba6049dd
+; built from 2a19fb69cd829bb34f490c08b05a996a as 2ac1d65c03f552a47b78616f56517678
 
 [sub_resource type="StandardMaterial3D" id="paint_cdfe138fae"]
 resource_name = "#c3c8cb r0.28 m0.9"
@@ -31,5 +31,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0.0015)
 mesh = SubResource("box_2")

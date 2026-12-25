@@ -12,10 +12,10 @@ extends Prop
 
 ## What each of them does about the wrong wine. Nobody complains to Caesar.
 const WRONG: Dictionary[String, String] = {
-	"strong": "%s would have liked it stronger. He thanks you, for longer than he needs to.",
-	"even": "%s takes it half and half. He says nothing and looks at the floor.",
-	"weak": "%s wanted mostly water. He means to have a clear head today.",
-	"honey": "%s takes honey. He says it doesn't matter. It is odd how it doesn't.",
+	"strong": "%s thanks you. He would have liked it stronger.",
+	"even": "%s drinks half of it. He takes his wine half and half.",
+	"weak": "%s wanted mostly water.",
+	"honey": "%s takes honey. He says that it doesn't matter.",
 }
 
 var served := false
@@ -51,7 +51,7 @@ func pour(player: Player) -> void:
 		Captions.say(self, "%s is %s. The mixing bowl is by the door." % [who, "waiting for wine" if not served else "ready for another"], 3.2)
 		return
 	if full:
-		Captions.say(self, "His cup is full. He is being polite about it.", 2.6)
+		Captions.say(self, "His cup is full.", 2.6)
 		return
 	full = true
 	sound("rome_caesar_pour", Vector3(0.24, 0.2, 0.16), -8.0, 1.25)

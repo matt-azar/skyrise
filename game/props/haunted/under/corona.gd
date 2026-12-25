@@ -35,8 +35,6 @@ func _process(delta: float) -> void:
 	var away := house.distance(global_position)
 	if is_lit != (away < (DARK_AT if is_lit else LIT_AT)):
 		is_lit = not is_lit
-		if is_lit:
-			sound("hotel_match", Vector3(0, height, 0), -22.0, 1.2)
 	_step += delta
 	if _step < 0.13:
 		return

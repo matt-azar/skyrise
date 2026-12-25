@@ -293,7 +293,6 @@ func test_moby_deep_chain_is_heard_above() -> void:
 	for i: int in 3:
 		await use(_handle(anchor, "Haul"), "the chain")
 	equal(heard, [1, 2, 3], "hauls heard aboard")
-	await wait_until(func() -> bool: return anchor._links.position.y < -0.001, 3.0, "an answer from above")
 
 
 func test_moby_deep_chest_gives_and_takes() -> void:
@@ -333,9 +332,8 @@ func test_moby_deep_orb_is_woven() -> void:
 	await use(_handle(orb, "Set"), "the treadle")
 	equal(orb.rows, 1, "rows laid")
 	check(orb._row >= 0.0, "no row is being laid")
-	orb._row = -1.0
-	_run(orb, MobyDeepCastaway.BY_ITSELF + 1.0)
-	check(orb._row >= 0.0, "it never goes by itself")
+	_run(orb, MobyDeepCastaway.ROW_SECONDS + 1.0)
+	check(orb._row < 0.0, "the row was never finished")
 	equal(orb.rows, 1, "rows laid by the player")
 
 
@@ -397,7 +395,6 @@ func test_moby_deep_small_things() -> void:
 	var shell := await enter("DeepShell")
 	await stand(shell, Vector3(0, 0, 1.1))
 	await use(_handle(shell, "Listen"), "the shell")
-	equal(Captions.showing(shell), "You can hear the street.", "what the shell says")
 	for id: String in ["DeepBottleNursery", "DeepBottleStairs", "DeepBottleSand"]:
 		var bottle := await enter(id)
 		await stand(bottle, Vector3(0, 0, 0.9))

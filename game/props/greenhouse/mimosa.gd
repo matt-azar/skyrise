@@ -36,7 +36,7 @@ func _ready() -> void:
 		var at := pointed(HEIGHT)
 		touch(Vector3(at.x, 0, at.z).limit_length(0.36) + Vector3.UP * HEIGHT, 0.75)
 		fact("greenhouse_mimosa"))
-	sign_words(Vector3(0.26, 0.0966, 0.4232), 20.0, [["Sensitive plant", 0.022, 0.011], ["Please touch. She gets over it.", 0.0135, -0.013]])
+	sign_words(Vector3(0.26, 0.0966, 0.4232), 20.0, [["Sensitive plant", 0.022, 0.011], ["You may touch the leaves.", 0.0135, -0.013]])
 	every(0.2, _look_out)
 	set_process(false)
 

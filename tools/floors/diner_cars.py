@@ -45,7 +45,7 @@ kinds["diner_cars_bin"] = prop([
     lathe([[.225, 0], [.218, .10], [.19, .19], [.13, .255], [.05, .285], [0, .29]], 0, .76, 0, CREAM, 28), sph(.05, .05, .05, 0, 1.04, 0, CHERRY),
     b(.40, .24, .10, 0, .80, .165, TURQUOISE, r=.02), hit(.44, 1.0, .44, 0, 0, 0)], script="waste_bin", merge=True, lods=True)
 kinds["diner_cars_car"] = prop([], script="diner/cars_car")
-wprops("diner_cars", kinds)
+wprops(apart=True, name="diner_cars", props=kinds)
 
 PROPS = [
     P("cars_lot", "diner_cars_lot", -11.3, -2.7),

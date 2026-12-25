@@ -13,7 +13,6 @@ var _prop: Prop
 var _lamp: OmniLight3D
 var _stars: Node3D
 var _phone: Node3D
-var _ring: AudioStreamPlayer3D
 var _was_answered := false
 var _paints: Dictionary[String, StandardMaterial3D] = {}
 var _model_board: Label3D
@@ -43,8 +42,6 @@ func wake(now: bool) -> void:
 	visible = now
 	for node: Node in _prop.find_children("*", "CollisionShape3D", true, false):
 		(node as CollisionShape3D).set_deferred(&"disabled", not now)
-	if _ring != null:
-		_ring.playing = now and not _was_answered
 	if now and _model_board != null:
 		_refresh_model()
 
@@ -122,9 +119,7 @@ func _build_chair() -> void:
 		for z: float in [-0.16, 0.16]:
 			_box(Vector3(0.022, 0.42, 0.022), Vector3(x, 0.21, -5.5 + z), "#5b574f r0.45")
 	Blocks.add_shape(_prop, "Chair", Vector3(0.5, 0.45, 0.46), Vector3(0, 0.22, -5.5))
-	var seat := _seat(Vector3(0, 0.45, -5.52), PI, Vector3(0.56, 0.95, 0.58))
-	seat.used.connect(func(_player: Player) -> void:
-		Captions.say(self, "(It's your turn to look out of the window.)"))
+	_seat(Vector3(0, 0.45, -5.52), PI, Vector3(0.56, 0.95, 0.58))
 
 
 # --- The waiting room, on a table
@@ -182,10 +177,9 @@ func _build_model() -> void:
 	_box(Vector3(3.3 * SCALE, 0.022, 0.006), _on_table(0, 9.0) + Vector3(0, 0.092, 0), "#2a2520 r0.5", stand)
 	_model_board = _prop.words("", 0.017, _on_table(0, 9.0) + Vector3(0, 0.092, -0.0036), Color("ffb23e"), "terminal", stand)
 	_model_board.rotation.y = PI
-	_model_seat = _box(Vector3(0.018, 0.004, 0.016), Vector3.ZERO, "#ffd9a0 r0.5 g1.2", stand)
+	_model_seat = _box(Vector3(0.018, 0.004, 0.016), Vector3.ZERO, "#ffd9a0 r0.5", stand)
 	_prop.handle("Look closer", Vector3(1.6, 0.3, 0.7), Vector3(0, TABLE + 0.12, -2.5), func(_player: Player) -> void:
-		var bureau := WaitingBureau.of(self)
-		Captions.say(self, "(It's the hall. The number is right. The last chair you sat in has been marked.)" if bureau != null and bureau.memory.has("seat") else "(It's the hall. The number is right. None of the chairs has been sat in yet.)"))
+		Captions.say(self, "(A scale model of the hall. The board shows the current number.)"))
 
 
 func _refresh_model() -> void:
@@ -222,19 +216,17 @@ func _build_telephone() -> void:
 	_box(Vector3(0.22, 0.03, 0.035), Vector3(0, 0.02, 0), "#c9743a r0.35", _phone)
 	for x: float in [-0.09, 0.09]:
 		_box(Vector3(0.05, 0.035, 0.05), Vector3(x, 0.0, 0), "#c9743a r0.35", _phone)
-	_ring = _prop.loop("loop_phone_ring", Vector3(0, 0.7, -2.4), -10.0, 16.0)
 	var voice := Voice.add_to(_prop, Vector3(0, 0.8, -2.3), -2.0)
 	voice.said.connect(func(_id: String) -> void:
 		_prop.sound("phone_hang", Vector3(0, 0.7, -2.4), -10.0)
 		create_tween().tween_property(_phone, "transform", Transform3D(Basis.IDENTITY, Vector3(0, 0.72, -2.48)), 0.4))
-	_prop.handle("Pick it up", Vector3(0.3, 0.25, 0.3), Vector3(0, 0.72, -2.4), func(_player: Player) -> void:
+	_prop.handle("Pick up the telephone", Vector3(0.3, 0.25, 0.3), Vector3(0, 0.72, -2.4), func(_player: Player) -> void:
 		if voice.is_speaking():
 			return
-		_ring.stop()
 		_prop.sound("phone_lift", Vector3(0, 0.7, -2.4), -8.0)
 		create_tween().tween_property(_phone, "transform", Transform3D(Basis.from_euler(Vector3(0.4, 0.3, 0.9)), Vector3(-0.08, 1.05, -2.15)), 0.4).set_trans(Tween.TRANS_SINE)
 		if _was_answered:
-			Captions.say(self, "(Nobody. It sounds like a room, though.)")
+			Captions.say(self, "(There is no dial tone.)")
 			create_tween().tween_property(_phone, "transform", Transform3D(Basis.IDENTITY, Vector3(0, 0.72, -2.48)), 0.4).set_delay(2.0)
 		else:
 			_was_answered = true
@@ -258,9 +250,7 @@ func _build_stars() -> void:
 	var seat := _seat(Vector3(1.05, 0.5, -2.3), -PI / 2.0, Vector3(0.75, 0.75, 1.9))
 	seat.prompt = "Lie down"
 	seat.used.connect(func(player: Player) -> void:
-		player.pitch = deg_to_rad(62)
-		if _is_dark:
-			Captions.say(self, "(Somebody stood on the bed to put those up.)"))
+		player.pitch = deg_to_rad(62))
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	var dot := CylinderMesh.new()

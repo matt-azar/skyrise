@@ -59,7 +59,7 @@ func _process(delta: float) -> void:
 		if _goal > 0.5:
 			rides += 1
 			if rides == 1:
-				Captions.say(self, "From up here everybody looks constant.", 4.0)
+				Captions.say(self, "You can see the whole loft from here.", 4.0)
 
 
 func _place() -> void:

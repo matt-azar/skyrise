@@ -1,6 +1,6 @@
 extends Prop
-## A penny picture machine. Its cards show a car coming into a station, and somebody
-## on the platform who gets nearer to whoever is looking.
+## A penny picture machine. Its cards show a car coming into a station and
+## somebody on the platform.
 
 const SHEET := "res://art/textures/subway_mutoscope.webp"
 const CARDS := 40
@@ -61,5 +61,4 @@ func _process(delta: float) -> void:
 		_show()
 		if _at >= CARDS and not _ended:
 			_ended = true
-			Captions.say(self, "The last card shows somebody bent over a machine like this one, from behind.")
 			fact("subway_mutoscope")

@@ -1,9 +1,10 @@
 extends Prop
-## The shoe shop's sign: its name, and two neon shoes. Only one of them works.
+## The shoe shop's sign: its name, and two neon shoes. The second is out until the
+## pair in the stockroom is complete.
 
 const SIGN := &"mall_w15_sign"
 
-## Both shoes lit. It takes some doing.
+## Both shoes lit. See stock_ladder.gd.
 var paired := false
 
 var _second: Array[MeshInstance3D] = []
@@ -38,15 +39,9 @@ func restore(state: Variant) -> void:
 	_show()
 
 
-## The other one has dropped.
+## The pair is complete.
 func complete() -> void:
 	paired = true
-	for lit: bool in [true, false, true, false, true]:
-		_light(lit)
-		sound("switch", Vector3.ZERO, -14.0, 1.4)
-		await get_tree().create_timer(0.11, false).timeout
-		if not is_inside_tree():
-			return
 	_show()
 
 

@@ -1,7 +1,6 @@
 class_name HauntedJackBox
 extends HauntedNursery
-## A jack-in-the-box. The tune ends, and nothing comes out. He takes his time,
-## and he would rather you were not looking.
+## A jack-in-the-box. Turn the crank to the end of the tune.
 
 const STEP: Array[int] = [0, 0, 2, 2, 4, 7, 4, 0, 0, 0, 2, 2, 4, 0, 0, 0, 2, 2, 4, 7, 4, 0, 9, 2, 5, 4, 0]
 const LAST := 22 # "Pop!"
@@ -14,7 +13,6 @@ var _jack: Node3D
 var _doll: HauntedDoll
 var _crank: Node3D
 var _handle: Interactable
-var _waiting := 0.0
 
 
 func _ready() -> void:
@@ -53,15 +51,12 @@ func _use(_by: Player) -> void:
 		_pose(0.0)
 		_handle.prompt = "Turn the crank"
 		return
-	if _waiting > 0.0:
-		say("It is wound as far as it goes.")
-		return
 	for i: int in 4: # Four notes to a turn.
 		if turned >= STEP.size():
 			break
 		create_tween().tween_property(_crank, ^"rotation:x", _crank.rotation.x + PI / 2.0, 0.2)
 		if turned == LAST:
-			_almost()
+			pop()
 			return
 		sound(N + "tine", Vector3(0, 0.1, 0), -8.0, pow(2.0, STEP[turned] / 12.0))
 		turned += 1
@@ -69,36 +64,15 @@ func _use(_by: Player) -> void:
 			return
 
 
-## The tune stops where it should pop.
-func _almost() -> void:
-	_waiting = 5.0
-	sound(N + "clunk", Vector3(0, 0.1, 0), -10.0)
-	if await pause(1.2):
-		say("Nothing.", 2.0)
-
-
-func _process(delta: float) -> void:
-	if _waiting > 0.0:
-		_waiting -= delta
-		if _waiting <= 0.0:
-			var there := house()
-			var is_free := there == null or not there.is_watched(to_global(Vector3(0, 0.2, 0)))
-			if is_free:
-				pop()
-			else:
-				_waiting = 0.4
+func _process(_delta: float) -> void:
 	if is_out and away() < 7.0:
-		var player := get_tree().get_first_node_in_group(&"player") as Player
-		if player != null and not is_watched(Vector3(0, 0.4, 0)):
-			_doll.look_toward(player.camera.global_position)
 		_jack.rotation.z = sin(Time.get_ticks_msec() * 0.004) * 0.05
 
 
 func pop() -> void:
-	_waiting = 0.0
 	is_out = true
 	_handle.prompt = "Push him back in"
-	sound(N + "spring", Vector3(0, 0.3, 0), 0.0)
+	sound(N + "spring", Vector3(0, 0.3, 0), -8.0)
 	create_tween().tween_method(_pose, 0.0, 1.0, 0.7).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	fact("haunted_jack_box")
 

@@ -55,7 +55,7 @@ static func about(node: Node, id: String) -> Dictionary:
 	return {"id": id, "number": "?", "name": "Unknown"}
 
 
-## Indexes into the net's cameras for the floors on a reel. None for lost floors.
+## Indexes into the net's cameras for the floors on a reel. None for the old cameras.
 static func cameras(node: Node, id: String) -> Array[int]:
 	var found: Array[int] = []
 	var wanted := id.trim_prefix("splice:").split("+")

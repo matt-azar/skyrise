@@ -16,13 +16,13 @@ const PACE := 26.0 # Points of rope a second.
 const CHOOSE := "[A] [D]  Choose a knot      [Space]  Tie it      [Esc]  Leave the board"
 const USES: Dictionary[String, String] = {
 	"figure_eight": "Stops a rope running out through its block.",
-	"reef": "For reef points. Two ropes, one bow, no granny.",
-	"bowline": "A loop that never slips and never jams.",
+	"reef": "Ties two ends of the same thickness, as in a reef point.",
+	"bowline": "Makes a loop that does not slip.",
 	"sheet_bend": "Joins a thin rope to a thick one.",
-	"clove": "Two turns on a spar. Ratlines are nothing else.",
+	"clove": "Fastens a rope to a spar. Ratlines are tied with it.",
 	"rolling": "Holds along a spar without sliding.",
 }
-const FALLS: Array[String] = ["It falls open in your hand. Look at the sample.", "That is a tangle, not a knot. Look at the sample.", "The end slides out, and is sorry. Look at the sample."]
+const FALLS: Array[String] = ["The knot falls open. Look at the sample.", "That is a tangle. Look at the sample.", "The end slides out. Look at the sample."]
 
 enum Stage {CHOOSING, RUNNING, ASKING, DRAWING}
 
@@ -78,7 +78,6 @@ func _ready() -> void:
 		_stills.append(still)
 		if knot.has("still"):
 			still.mesh = _rope(_points(knot.still, BIG), _tarred)
-	_ivys(art)
 	part(art.build(), Vector3.ZERO)
 	_marks = pivot(cell(0))
 	var brass := BowlingAssembly.new()
@@ -98,19 +97,6 @@ func _ready() -> void:
 
 static func cell(i: int) -> Vector3:
 	return MIDDLE + Vector3((i % 3 - 1) * CELL.x, (0.5 - floorf(i / 3.0)) * CELL.y, 0)
-
-
-## The seventh, on a hook of its own beside the board. It has no ends.
-func _ivys(art: BowlingAssembly) -> void:
-	var at := Vector3(1.14, 1.62, 0.03)
-	var path: Array[Vector3] = []
-	for i: int in 73:
-		var t := TAU * i / 72.0
-		path.append(at + Vector3(sin(t) + 2.0 * sin(2.0 * t), cos(t) - 2.0 * cos(2.0 * t), -sin(3.0 * t) * 0.55) * 0.026)
-	art.tube(path, 0.0065, "#ddd2b8 r0.7", 7)
-	art.tube([at + Vector3(0, 0.02, -0.03), at + Vector3(0, 0.02, 0.012), at + Vector3(0, 0.035, 0.018)], 0.003, "#26282a r0.6 m0.6", 5)
-	art.box(Vector3(0.11, 0.036, 0.004), at + Vector3(0, -0.13, -0.026), "#d8caa6 r0.9", Vector3(0, 0, -3))
-	art.text("Ivy’s", 0.03, at + Vector3(0, -0.13, -0.0235), "#25356b r0.9", "serif_bold", Vector3(0, 0, -3))
 
 
 func capture() -> Variant:
@@ -260,4 +246,4 @@ func _done() -> void:
 		tied.append(id)
 	fact("moby_knot")
 	_station.say_hint(CHOOSE)
-	Captions.say(self, "Six knots. There is a seventh hook." if tied.size() == ORDER.size() else "A " + String(_knots[id].name).to_lower() + ", and it holds.", 4.0)
+	Captions.say(self, "All six knots are tied." if tied.size() == ORDER.size() else "The " + String(_knots[id].name).to_lower() + " is tied.", 4.0)

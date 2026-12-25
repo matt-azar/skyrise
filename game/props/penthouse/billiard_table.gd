@@ -3,6 +3,7 @@ extends Prop
 ## away, and the last ball stays for the next rack. The table, the lamp's cord
 ## and the score are remembered, so a game can be left for years.
 
+const RECORD := 14 # The house record for a run.
 const GROUP := &"penthouse_billiards"
 const BOARD := &"penthouse_scoreboard"
 const BALL_SHADER: Shader = preload("res://game/props/penthouse/billiard_ball.gdshader")
@@ -18,8 +19,6 @@ var rules := PenthouseBilliards.new()
 var score := 0
 var run := 0
 var best := 0
-## Ivy's best run. Beat it, leave, and come back: it is one more than yours.
-var ivys := 14
 var doing := Doing.AIMING
 ## The way the cue points, in radians from the table's long axis.
 var bearing := 0.0
@@ -65,7 +64,7 @@ func capture() -> Variant:
 	for ball: int in 16:
 		if rules.on[ball] == 1:
 			balls.append([ball, snappedf(rules.at[ball].x, 0.0001), snappedf(rules.at[ball].y, 0.0001)])
-	return {"balls": balls, "tray": _tray, "score": score, "run": run, "best": best, "ivys": ivys}
+	return {"balls": balls, "tray": _tray, "score": score, "run": run, "best": best}
 
 
 func restore(state: Variant) -> void:
@@ -74,9 +73,6 @@ func restore(state: Variant) -> void:
 	score = int(state.score)
 	run = int(state.run)
 	best = int(state.best)
-	ivys = int(state.ivys)
-	if best >= ivys:
-		ivys = best + 1
 	_show_balls(0.0)
 	FloorManager.when_complete(_tell)
 
@@ -326,7 +322,7 @@ func _settle(scratch: bool) -> void:
 		rules.put_cue_ball_back()
 		score = maxi(score - 1, 0)
 		run = 0
-		Captions.say(self, "Scratch. One off the score, and the cue ball back on its spot.")
+		Captions.say(self, "A scratch. One point off, and the cue ball goes back on its spot.")
 	elif potted == 0:
 		run = 0
 	if rules.left() <= 1:
@@ -334,14 +330,14 @@ func _settle(scratch: bool) -> void:
 		rules.rack(keep if keep > 0 else -1)
 		_tray.clear()
 		sound("penthouse_rack", Vector3(0.7, CLOTH, 0), -8.0)
-		Captions.say(self, "Racked again. The run goes on." if run > 0 else "Racked again.")
+		Captions.say(self, "The balls are racked again. The run goes on." if run > 0 else "The balls are racked again.")
 	_show_balls(0.0)
 	_tell()
 	# Start by pointing at something worth hitting.
 	if not scratch or potted > 0:
 		bearing = _toward_nearest()
-	if run > 0 and run == ivys + 1:
-		Captions.say(self, "That beats Ivy's best run. It would be polite not to mention it.")
+	if run > 0 and run == RECORD + 1:
+		Captions.say(self, "That beats the house record.")
 
 
 func _toward_nearest() -> float:
@@ -431,4 +427,4 @@ func _wanted_eyes() -> Transform3D:
 
 func _tell() -> void:
 	if is_inside_tree():
-		get_tree().call_group(BOARD, &"show_score", score, run, best, ivys)
+		get_tree().call_group(BOARD, &"show_score", score, run, best, maxi(RECORD, best))

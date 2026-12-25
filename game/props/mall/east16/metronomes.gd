@@ -19,8 +19,6 @@ var _speed: Array[float] = []
 var _swing: Array[float] = []
 var _arms: Array[Node3D] = []
 var _handles: Array[Interactable] = []
-var _together := 0.0
-var _said := false
 
 
 func _ready() -> void:
@@ -46,7 +44,6 @@ func set_going(i: int, on: bool) -> void:
 	if on:
 		_phase[i] = PI / 2
 	sound("mall_latch", _arms[i].position, -14.0, 1.2)
-	_said = false
 
 
 func _physics_process(delta: float) -> void:
@@ -72,7 +69,3 @@ func _physics_process(delta: float) -> void:
 		_phase[i] = wrapf(_phase[i] + delta * (_speed[i] + PULL * agreement * sin(sum.angle() - _phase[i])), -PI, PI)
 		if signf(before) != signf(sin(_phase[i])):
 			sound("mall_metronome", _arms[i].position, -13.0, 0.9 + i * 0.05)
-	_together = _together + delta if going.size() == MANY and agreement > 0.985 else 0.0
-	if _together > 3.0 and not _said:
-		_said = true
-		Captions.say(self, "They have agreed on something.")

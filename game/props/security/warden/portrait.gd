@@ -9,9 +9,9 @@ const SITTERS: Array[Array] = [
 	["D. ASHLORNE", "1937 - 1941", "Looking to your right."],
 	["C. TEMPERLEY", "1941 - 1958", "Looking to your left."],
 	["R. WINTERSET", "1958 - 1969", "Looking to your left."],
-	["E. PRUITT", "1969 -", "The painter tried the front first."],
-	["ALL WELL", "", "Every window is lit. Nobody has gone up to look."],
-	["", "", "Cross stitch, by several hands. The eye was not in the pattern."],
+	["E. PRUITT", "1969 -", "Seen from the back."],
+	["ALL WELL", "", "The building at night."],
+	["", "", "A cross-stitch sampler."],
 ]
 
 @export var sitter := 0

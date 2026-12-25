@@ -66,7 +66,7 @@ func _press(player: Player) -> void:
 	var tween := create_tween()
 	tween.tween_property(towel, "pose:origin", Vector3(0, -0.05, -0.16), 0.5).set_trans(Tween.TRANS_SINE)
 	tween.parallel().tween_property(white, "color:a", 1.0, 0.7)
-	tween.tween_callback(func() -> void: Captions.say(self, "Warm, dark, and a little lemon. For a while nobody needs you."))
+	tween.tween_callback(func() -> void: Captions.say(self, "The towel is hot and smells of lemon."))
 	tween.tween_interval(2.6)
 	tween.tween_property(white, "color:a", 0.0, 1.2)
 	tween.parallel().tween_property(towel, "pose:origin", Vector3(0.2, -0.3, -0.5), 0.8)

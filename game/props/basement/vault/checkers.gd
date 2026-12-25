@@ -127,7 +127,7 @@ func answer() -> void:
 				to = next
 	my_turn = true
 	if from == EMPTY_MOVE:
-		Captions.say(self, "They have no moves left. The chair across from you is pushed back.")
+		Captions.say(self, "The other side has no moves left. You win.")
 		set_up()
 		return
 	var again := move(from, to)
@@ -137,7 +137,7 @@ func answer() -> void:
 		again = move(from, to)
 	sound("penthouse_chess", _spot(to[0]), -10.0)
 	if not _has_moves():
-		Captions.say(self, "You have no moves. A piece is laid neatly on its side.")
+		Captions.say(self, "You have no moves left. The other side wins.")
 		set_up()
 	_show()
 
@@ -177,7 +177,7 @@ func _on_pressed(event: InputEvent) -> void:
 ## Picks up a piece, or puts the one picked up down here.
 func choose(at: Vector2i) -> void:
 	if not my_turn:
-		Captions.say(self, "Their move. They will not make it while you watch.")
+		Captions.say(self, "It is the other side's turn.")
 		return
 	if piece(at) % 2 == 1 and piece(at) > 0 and not _jumping:
 		picked = at if picked != at else EMPTY_MOVE
@@ -192,7 +192,7 @@ func choose(at: Vector2i) -> void:
 			picked = at if _jumping else EMPTY_MOVE
 			if not _jumping:
 				my_turn = false
-				Captions.say(self, "Your move is made. Look away.")
+				Captions.say(self, "It is the other side's turn.")
 			_show()
 			return
 

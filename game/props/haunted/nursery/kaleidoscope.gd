@@ -1,7 +1,6 @@
 class_name HauntedKaleidoscope
 extends HauntedNursery
-## A brass kaleidoscope on a stand. Turn it with A and D. Turn it far enough and
-## what is inside turns round to look at you.
+## A brass kaleidoscope on a stand. Turn it with A and D.
 
 
 var turned := 0.0
@@ -9,7 +8,6 @@ var turned := 0.0
 var _tube: Node3D
 var _station: PropStation
 var _look: ShaderMaterial
-var _blink := 0.0
 
 
 func _ready() -> void:
@@ -23,7 +21,6 @@ func _ready() -> void:
 	_station = station("Look into the kaleidoscope", "A and D: turn it", Vector3(0.16, 0.24, 0.3), Vector3(0, 0.14, 0), Vector3(0, 0.19, 0.17), Vector3(0, 0.12, -0.2))
 	_look = ShaderMaterial.new()
 	_look.shader = load("res://game/props/haunted/nursery/kaleidoscope.gdshader") as Shader
-	_look.set_shader_parameter(&"eye", load(PICTURES + "eye_green.png"))
 	var layer := CanvasLayer.new()
 	layer.layer = 5
 	add_child(layer)
@@ -50,8 +47,5 @@ func _process(delta: float) -> void:
 			sound(N + "clink", Vector3(0, 0.15, 0), -24.0, randf_range(1.6, 2.2))
 		turned += push * delta * 0.5
 		_tube.rotation.z = turned
-	var wanted := 1.0 if absf(turned) > 2.2 and push == 0.0 and fmod(absf(turned), 2.2) < 0.9 else 0.0
-	_blink = move_toward(_blink, wanted, delta * (0.5 if wanted > 0.0 else 3.0))
 	_look.set_shader_parameter(&"turn", turned)
-	_look.set_shader_parameter(&"open", _blink)
 	_look.set_shader_parameter(&"shape", get_viewport().get_visible_rect().size.aspect())

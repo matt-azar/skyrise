@@ -39,7 +39,7 @@ func _card(parent: Node3D, who: String, at: Vector3, size: float) -> Node3D:
 	words("You are kindly invited\nto the funeral of", 0.0085, Vector3(0, 0.04, 0.0012), ink, "serif", card)
 	if not who.is_empty():
 		words(who, 0.017, Vector3(0, 0.013, 0.0012), ink, "script", card)
-	words("at a date to be arranged.\nThere will be cake.", 0.0085, Vector3(0, -0.017, 0.0012), ink, "serif", card)
+	words("at the chapel, Merrow House,\nat two o'clock.", 0.0085, Vector3(0, -0.017, 0.0012), ink, "serif", card)
 	words("MERROW & DAUGHTER", 0.006, Vector3(0, -0.048, 0.0012), ink, "serif_bold", card)
 	return card
 
@@ -64,7 +64,7 @@ func set_type(letter: String) -> void:
 
 
 func _show() -> void:
-	_name.text = named + ("_" if _station.in_use() else "" if not named.is_empty() else "Your Name")
+	_name.text = named + ("_" if _station.in_use() else "" if not named.is_empty() else "Name")
 
 
 func print_card() -> void:
@@ -88,9 +88,9 @@ func make_card(who: String) -> Held:
 	var held := Held.new(StringName("funeral_card:" + who), "Funeral card", Vector3(0.24, 0.02, 0.26))
 	_card(held, who, Vector3(0, 0.1, 0), 1.6)
 	held.pose = Transform3D(Basis.from_euler(Vector3(-0.15, 0.0, 0.03)), Vector3(0.2, -0.34, -0.42))
-	held.verb = "Read it aloud"
+	held.verb = "Read"
 	held.on_use = func(_player: Player) -> void:
-		Captions.say(held, "You are kindly invited to the funeral of %s, at a date to be arranged. There will be cake." % who, 5.0)
+		Captions.say(held, "You are kindly invited to the funeral of %s, at the chapel, Merrow House, at two o'clock." % who, 5.0)
 	return held
 
 

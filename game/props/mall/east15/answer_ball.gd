@@ -4,9 +4,7 @@ extends Prop
 const Kit := preload("res://game/props/mall/east15/kit.gd")
 
 const ANSWERS: Array[String] = [
-	"YES, BUT NOT\nFOR YOU", "ASK THE\nELEVATOR", "TRY TURNING\nAROUND", "NO,\nSWEETHEART", "THE SIGNS POINT\nTO HOUSEWARES",
-	"CERTAINLY.\nPROBABLY.", "NOT ON\nTHIS FLOOR", "YOU ALREADY\nKNOW", "IT WAS OPEN\nWHEN I LEFT", "ONLY IF YOU\nLEAVE NOW",
-	"SHAKE HARDER,\nCOWARD", "YES.\nWEAR SHOES.", "I AM\nA BALL", "SOMEONE ELSE\nJUST ASKED THAT", "COLD\nHANDS",
+	"YES", "NO", "MAYBE", "VERY\nLIKELY", "NOT\nLIKELY", "ASK AGAIN\nLATER", "CERTAINLY", "NOT\nTODAY",
 ]
 
 
@@ -21,7 +19,6 @@ func _ready() -> void:
 	handle("Take an answer ball", Vector3(0.42, 0.26, 0.42), Vector3(0, 0.13, 0), func(player: Player) -> void:
 		if Hands.has(self, "answer_ball"):
 			Hands.of(player).discard()
-			Captions.say(self, "Back in the bowl. It has said enough.")
 		else:
 			Hands.of(player).take(_ball()))
 

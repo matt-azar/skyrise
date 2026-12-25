@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 235668b7c12bd74172ea43ca70d428d9 as 73060ca2e4ae3659d735e2ec3b6385e5
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/bible_eagle.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.62, 0.12, 0.62)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.22, 1.08, 0.22)
+
+[node name="CathedralBibleEagle" type="StaticBody3D" unique_id=100653656]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("box_2")
+
+[node name="BibleEagle2" parent="." unique_id=19270096 instance=ExtResource("ext_1")]

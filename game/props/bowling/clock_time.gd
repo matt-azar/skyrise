@@ -6,7 +6,7 @@ const PAST: Array[Array] = [
 	["MON  IN  3:58 PM", "MON OUT 12:04 AM", "TUE  IN  3:59 PM", "TUE OUT 12:31 AM", "WED  IN  4:00 PM", "WED OUT 11:58 PM"],
 	["MON  IN  4:01 PM", "MON OUT 11:55 PM", "TUE  IN  3:45 PM", "TUE OUT 12:02 AM", "WED  IN  4:01 PM", "WED OUT 11:56 PM"],
 	["MON  IN  6:12 PM", "MON OUT  1:40 AM", "TUE  IN  6:20 PM", "TUE OUT  1:15 AM", "WED  IN  6:14 PM", "WED OUT  1:38 AM"],
-	["TUE  IN  7:02 PM", "TUE  IN  7:02 PM", "TUE  IN  7:02 PM", "TUE  IN  7:02 PM", "TUE  IN  7:02 PM", "TUE  IN  7:02 PM", "TUE  IN  7:02 PM", "TUE  IN  7:02 PM"],
+	[],
 ]
 const LINES := 11 # What fits on a card.
 const SIZE := Vector2(0.084, 0.2)
@@ -86,7 +86,6 @@ func capture() -> Variant:
 
 func restore(state: Variant) -> void:
 	punches = (state as Array).map(func(count: Variant) -> int: return int(count))
-	punches[3] += 1 # It is always Tuesday by the time you come back.
 	for i: int in 4:
 		_print_card(i)
 
@@ -98,12 +97,12 @@ func _slot(i: int) -> Vector3:
 func _print_card(i: int) -> void:
 	var lines: Array = PAST[i].duplicate()
 	for j: int in int(punches[i]):
-		lines.append("TUE %s  7:02 PM" % (" IN" if j % 2 == 0 or i == 3 else "OUT"))
+		lines.append("TUE %s  7:02 PM" % (" IN" if j % 2 == 0 else "OUT"))
 	_prints[i].text = "\n".join(PackedStringArray(lines.slice(maxi(lines.size() - LINES, 0))))
 
 
 func _offer() -> void:
-	Captions.offer(self, NAMES.map(func(who: String) -> String: return who.capitalize() if not who.is_empty() else "The blank one"))
+	Captions.offer(self, NAMES.map(func(who: String) -> String: return who.capitalize() if not who.is_empty() else "Blank card"))
 	_station.say_hint("[1] to [4]  Pick a card      [Esc]  Step back")
 
 
@@ -117,7 +116,7 @@ func _pick(which: int) -> void:
 		Captions.offer(self, [])
 		_move(which, HELD_UP, 0.35)
 		sound("bowling_paper", HELD_UP, -14.0, 1.3)
-		_station.say_hint("[Space]  Punch in      [1] to [4]  Another card")
+		_station.say_hint("[Space]  Punch it      [1] to [4]  Another card")
 
 
 func _move(i: int, to: Vector3, seconds: float) -> void:

@@ -4,7 +4,7 @@ extends RefCounted
 ## and how well each one was timed. It knows nothing of props or voices, only
 ## seconds, so its timing follows the length of the recordings.
 
-## A line should be spoken. `kind` is script, cover, wrong or extra.
+## A line should be spoken. `kind` is script, cover or wrong.
 signal line_began(who: String, line: String, kind: StringName)
 ## The page should be drawn again.
 signal changed

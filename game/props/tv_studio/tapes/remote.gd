@@ -32,7 +32,7 @@ static func _press(by: Player) -> void:
 			if which >= 0:
 				wall.call(&"change", which)
 				return
-	Captions.say(by, "Out of range. It clicks anyway.")
+	Captions.say(by, "Out of range.")
 
 
 func _body(parent: Node3D) -> void:

@@ -221,7 +221,6 @@ func hum() -> void:
 		whale.listening = 7.0
 	_answers.append(Vector3(_clock + 2.4, 1.0, -1.0))
 	_answers.append(Vector3(_clock + 5.2, 1.45, -1.0))
-	_say_once("hum", "They have stopped to listen.", 3.0)
 
 
 ## Knocks on the wood. When the knocking stops they knock it back, with one more.
@@ -370,7 +369,6 @@ func spout() -> void:
 	sound("moby_bower_blow", at, -5.0, 1.25 if visitor.is_calf else 0.8)
 	ripple(Vector2(at.x, at.z), 0.9)
 	fact("moby_bower_spout")
-	_say_once("spout" if visitor.is_calf else "cow_spout", "It blows. It is warm, and it smells of the whole sea." if visitor.is_calf else "One eye is on you. The other has never left the children.", 5.0)
 
 
 func _answer(which: Vector3) -> void:

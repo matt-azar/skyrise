@@ -73,9 +73,7 @@ func drill() -> void:
 	await spin.finished
 	is_running = false
 	if holes == HOLES:
-		Captions.say(self, "Eighteen holes. The plate is now mostly a memory.")
-	elif holes == 1 and plates == 0:
-		Captions.say(self, "A hole. There was nothing there before, and now there is more of it.")
+		Captions.say(self, "There is no room for more holes. The next one will be in a new plate.")
 
 
 func _show(seconds := 0.0) -> void:

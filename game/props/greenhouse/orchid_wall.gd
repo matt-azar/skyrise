@@ -4,12 +4,12 @@ extends Prop
 
 const CORK := Color("8a6a48")
 const NOTES: Array[String] = [
-	"Moth orchid. Phalaenopsis amabilis.\nHung here to keep it from the lamps.",
-	"Air plant. Tillandsia ionantha.\nNobody hung this one.",
-	"Slipper orchid. Paphiopedilum insigne.\nFound the wall by itself.",
-	"Bird's-nest fern. Asplenium nidus.\nToo high for the birds.",
-	"Ghost fern. Athyrium niponicum.\nWas an orchid until Tuesday.",
-	"Moth orchid. Phalaenopsis violacea.\nTurns toward whoever read the last label.",
+	"Moth orchid. Phalaenopsis amabilis.\nKeep it away from the lamps.",
+	"Air plant. Tillandsia ionantha.\nMist it twice a week.",
+	"Slipper orchid. Paphiopedilum insigne.\nFrom the hills of northeastern India.",
+	"Bird's-nest fern. Asplenium nidus.\nIt grows on trees in the wild.",
+	"Ghost fern. Athyrium niponicum.\nIt likes shade.",
+	"Moth orchid. Phalaenopsis violacea.\nIt is scented in the morning.",
 ]
 ## The slabs: x, y, width, height and what grows there.
 const SLABS: Array[Array] = [

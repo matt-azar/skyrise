@@ -3,30 +3,30 @@ class_name HotelCoat
 
 const COLORS: Array[Color] = [Color("2a2c34"), Color("4a3a2c"), Color("5c5a54"), Color("3a1c22"), Color("20382f"), Color("7a6848"), Color("1c2438"), Color("6a4a3a")]
 
-## Coats that only come for their ticket.
+## Coats that are kept behind the counter until their ticket is handed in.
 const KEPT: Dictionary[int, Dictionary] = {
-	8: {"color": Color("a02a30"), "small": true, "lines": ["A child's coat. In the pocket, a mitten. Left."], "give": "token"},
-	17: {"color": Color("6e7074"), "lines": ["It is your size."], "read": "hotel_ballroom/own_coat", "give": "key"},
-	31: {"color": Color("15161c"), "lines": ["An evening coat, still warm."], "read": "hotel_ballroom/dance_card"},
-	45: {"color": Color("1f5a4c"), "lines": ["A green coat that smells of coins."], "read": "hotel_ballroom/ivy_note"},
+	8: {"color": Color("a02a30"), "small": true, "lines": ["A child's coat. There is a mitten in one pocket."], "give": "token"},
+	17: {"color": Color("6e7074"), "lines": ["A gray overcoat with a note in the outside pocket."], "read": "hotel_ballroom/own_coat", "give": "key"},
+	31: {"color": Color("15161c"), "lines": ["An evening coat with a dance card in the pocket."], "read": "hotel_ballroom/dance_card"},
+	45: {"color": Color("1f5a4c"), "lines": ["A green coat. There is a folded note in the pocket."], "read": "hotel_ballroom/bus_note"},
 }
 
 const POCKETS: Array[String] = [
-	"Nothing. Not even lint.",
-	"A theater stub for tonight. The seat number is worn off.",
+	"The pockets are empty.",
+	"A theater ticket stub.",
 	"Two peppermints.",
-	"A train ticket, one way, not used.",
+	"An unused train ticket to Albany.",
 	"A pressed violet in a folded napkin.",
-	"A button that matches none of the buttons.",
-	"A receipt for this coat, dated next year.",
+	"A spare button.",
+	"A dry cleaning receipt for $1.40.",
 	"One glove.",
-	"A matchbook from the Evenholm Bar. Every match is lit and put back.",
-	"A shopping list: milk, string, a ladder.",
-	"A dance card with no names on it.",
-	"A pocket watch, stopped at the time it is now.",
-	"Sand.",
-	"A note: BACK IN FIVE MINUTES.",
-	"Someone's hand has been here. The lining is warm.",
+	"A matchbook from the Evenholm Bar. Two are left.",
+	"A shopping list: milk, string, light bulbs.",
+	"A blank dance card.",
+	"A pocket watch that has stopped.",
+	"Some sand.",
+	"A roll of mints, half finished.",
+	"A pair of reading glasses.",
 ]
 
 static var _mesh: ArrayMesh
@@ -112,5 +112,5 @@ static func make_find(which: String) -> Held:
 	Blocks.add_mesh(token, "Disc", Blocks.cylinder_mesh(Vector3(0.03, 0.003, 0.03), "hotel_gold"), Vector3(0, 0.0015, 0))
 	token.verb = "Look closer"
 	token.pose = Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(0.14, -0.13, -0.3))
-	token.on_use = func(player: Player) -> void: Captions.say(player, "Good for one play. LEVEL 12. Someone scratched IVY WAS FIRST on the back.")
+	token.on_use = func(player: Player) -> void: Captions.say(player, "It says: Good for one play. Level 12.")
 	return token

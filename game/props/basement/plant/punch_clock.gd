@@ -1,9 +1,8 @@
 class_name PlantPunchClock
 extends Prop
-## The time clock and its rack of cards. Take the blank one and punch it. Every
-## card but one has an OUT for each IN.
+## The time clock and its rack of cards. Take the blank one and punch it.
 
-const NAMES: Array[String] = ["ABEL", "BRANNIGAN", "CZERNY", "DUFFY", "ELIAS", "FAUST", "GRUBER", "HALLORAN", "IVY", "JUDGE"]
+const NAMES: Array[String] = ["ABEL", "BRANNIGAN", "CZERNY", "DUFFY", "ELIAS", "FAUST", "GRUBER", "HALLORAN", "HOLT", "JUDGE"]
 
 var punches: Array[String] = []
 
@@ -41,9 +40,9 @@ func _ready() -> void:
 	_minute = _hand(0.125, 0.008)
 	_blank = pivot(Vector3(0.52, 1.16, 0.045))
 	_card(_blank)
-	handle("Ivy's card", Vector3(0.14, 0.22, 0.05), Vector3(0.12, 1.16, 0.06), func(_player: Player) -> void:
+	handle("Read Holt's card", Vector3(0.14, 0.22, 0.05), Vector3(0.12, 1.16, 0.06), func(_player: Player) -> void:
 		sound("page", Vector3(0.1, 1.2, 0), -10.0)
-		Captions.say(self, "IVY, temporary. IN 7:58. IN 7:58. IN 7:58. Not one OUT.", 4.0))
+		Captions.say(self, "HOLT. IN 7:58, OUT 4:01. IN 7:58, OUT 4:02.", 4.0))
 	_take = handle("Take the blank card", Vector3(0.14, 0.22, 0.06), _blank.position + Vector3(0, 0, 0.02), _on_card)
 	handle("Punch the clock", Vector3(0.44, 0.5, 0.3), Vector3(-0.45, 1.25, 0.24), _on_punch)
 	var timer := Timer.new()
@@ -98,7 +97,7 @@ func _on_card(player: Player) -> void:
 		_card(holder)
 		item.verb = "Read"
 		item.on_use = func(by: Player) -> void:
-			Captions.say(by, "Nothing on it yet." if punches.is_empty() else ".  ".join(punches.slice(-4)) + ".", 4.0)
+			Captions.say(by, "The card is blank." if punches.is_empty() else ".  ".join(punches.slice(-4)) + ".", 4.0)
 		hands.take(item)
 		_blank.hide()
 		_take.prompt = "Put your card back"
@@ -108,7 +107,7 @@ func _on_card(player: Player) -> void:
 func _on_punch(_player: Player) -> void:
 	if not Hands.has(self, "plant_card"):
 		sound("plant_detent", Vector3(-0.45, 1.1, 0.3), -8.0)
-		Captions.say(self, "It wants a card. There is a blank one in the rack.")
+		Captions.say(self, "You need a card. There is a blank one in the rack.")
 		return
 	var now := Time.get_datetime_dict_from_system()
 	var day: String = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][now.weekday]
@@ -117,7 +116,7 @@ func _on_punch(_player: Player) -> void:
 	punches.append(line)
 	sound("plant_punch", Vector3(-0.45, 1.1, 0.3), -2.0)
 	fact("plant_punch_clock")
-	Captions.say(self, line + (". You are on the payroll." if punches.size() == 1 else ""))
+	Captions.say(self, line)
 
 
 func _physics_process(_delta: float) -> void:

@@ -101,7 +101,7 @@ func _make_list() -> void:
 		var row := words("", 0.04, PAPER + Vector3(-0.18, 0.145 - i * 0.052, 0.006), Color("2a201a"), "hand")
 		row.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_rows[String(KEPT[i][0])] = row
-	words("Bier, one. Wants a leg.", 0.034, PAPER + Vector3(0, -0.238, 0.006), Color("7a2a22"), "hand")
+	words("Bier, one. A leg is missing.", 0.034, PAPER + Vector3(0, -0.238, 0.006), Color("7a2a22"), "hand")
 
 
 func _show() -> void:
@@ -149,7 +149,7 @@ func _write() -> void:
 	var real := count_of(what)
 	if _count != real:
 		sound(S + "tick", PAPER, -10.0, 0.5)
-		Captions.say(self, "The shelf says otherwise. Count them again.\nYou count:   <  %s  >" % WORDS[_count], 600.0)
+		Captions.say(self, "That is not the number on the shelf. Count again.\nYou count:   <  %s  >" % WORDS[_count], 600.0)
 		return
 	checked[what] = real
 	sound(S + "quill", PAPER, -8.0)
@@ -161,7 +161,7 @@ func _write() -> void:
 	times += 1
 	fact("property_list")
 	_station.leave()
-	Captions.say(self, "Everything is here, and one %s more. There is always one more. It is never the same thing." % String(RomeTiringGoods.TITLES[over]).to_lower(), 6.0)
+	Captions.say(self, "Everything is here, and there is one extra %s." % String(RomeTiringGoods.TITLES[over]).to_lower(), 6.0)
 	var rome := Rome.of(self)
 	var next := CAN_BE_OVER[(CAN_BE_OVER.find(over) + 2) % CAN_BE_OVER.size()]
 	if rome != null:

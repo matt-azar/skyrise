@@ -3,11 +3,11 @@ extends Prop
 ## A glass case of candy with a till on it. Everything in the case can be eaten.
 
 const CANDY: Array[Dictionary] = [
-	{"id": "moonlets", "name": "Moonlets", "kind": "MALTED BALLS", "paint": "#1c2a52", "ink": Color(0.98, 0.9, 0.62), "font": "round", "taste": "Malted milk. They have a dark side."},
-	{"id": "usher_drops", "name": "Usher Drops", "kind": "LICORICE", "paint": "#141012", "ink": Color(0.86, 0.63, 0.27), "font": "deco", "taste": "Licorice. This way, please."},
-	{"id": "velveteens", "name": "Velveteens", "kind": "CHOCOLATE CHERRIES", "paint": "#7c1218", "ink": Color(0.98, 0.9, 0.78), "font": "script", "taste": "Soft all the way through."},
-	{"id": "reel_taffy", "name": "Reel Taffy", "kind": "40 FEET IN EVERY BOX", "paint": "#d3892b", "ink": Color(0.2, 0.05, 0.04), "font": "serif_bold", "taste": "It keeps coming out of the box."},
-	{"id": "quiet_mints", "name": "Quiet Mints", "kind": "UNWRAP BEFORE THE PICTURE", "paint": "#d9e3d2", "ink": Color(0.1, 0.27, 0.22), "font": "sign_light", "taste": "You can't hear yourself chew."},
+	{"id": "moonlets", "name": "Moonlets", "kind": "MALTED BALLS", "paint": "#1c2a52", "ink": Color(0.98, 0.9, 0.62), "font": "round", "taste": "Malted milk in chocolate."},
+	{"id": "usher_drops", "name": "Usher Drops", "kind": "LICORICE", "paint": "#141012", "ink": Color(0.86, 0.63, 0.27), "font": "deco", "taste": "Black licorice."},
+	{"id": "velveteens", "name": "Velveteens", "kind": "CHOCOLATE CHERRIES", "paint": "#7c1218", "ink": Color(0.98, 0.9, 0.78), "font": "script", "taste": "Cherries in dark chocolate."},
+	{"id": "reel_taffy", "name": "Reel Taffy", "kind": "40 FEET IN EVERY BOX", "paint": "#d3892b", "ink": Color(0.2, 0.05, 0.04), "font": "serif_bold", "taste": "Vanilla taffy, in one long strip."},
+	{"id": "quiet_mints", "name": "Quiet Mints", "kind": "UNWRAP BEFORE THE PICTURE", "paint": "#d9e3d2", "ink": Color(0.1, 0.27, 0.22), "font": "sign_light", "taste": "Soft peppermints."},
 ]
 const PIECES := 6
 const BOX := Vector3(0.15, 0.09, 0.03)

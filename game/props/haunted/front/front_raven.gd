@@ -3,11 +3,7 @@ extends HauntedProp
 ## A stuffed raven that was taught one word, for use on builders. The origin is
 ## under its perch. Its body is data; the head turns.
 
-const ASKED: Array[String] = ["You ask if the house is for sale.", "You ask if anybody is home.", "You ask if it is stuffed.", "You ask if you should have come.", "You ask if that is the only word it knows."]
-
 @export var head_at := Vector3(0, 0.44, 0.045)
-
-var asked := 0
 
 var _head: Node3D
 var _voice: Voice
@@ -28,19 +24,16 @@ func _ready() -> void:
 	_voice = Voice.add_to(self, head_at, -1.0)
 	handle("Ask the raven", Vector3(0.24, 0.5, 0.36), Vector3(0, 0.34, 0), ask)
 	set_process(false)
-	HauntedHouse.behind_back(self, 7.0, head_at, func() -> void: _face(randf_range(-0.8, 0.8), 0.0))
 
 
 func ask(by: Player = null) -> void:
 	if _busy:
 		return
 	_busy = true
-	Captions.say(self, ASKED[asked % ASKED.size()])
-	asked += 1
 	if by != null:
 		var away := to_local(by.global_position)
 		_face(clampf(atan2(away.x, away.z), -1.4, 1.4), 0.12)
-	await get_tree().create_timer(1.9).timeout
+	await get_tree().create_timer(0.8).timeout
 	var house := HauntedHouse.of(self)
 	_voice.speak("haunted_front/raven_yes" if house != null and house.is_at_peace() else "haunted_front/raven_no")
 	var tween := create_tween()
@@ -50,7 +43,4 @@ func ask(by: Player = null) -> void:
 
 
 func _face(turn: float, seconds: float) -> void:
-	if seconds <= 0.0:
-		_head.rotation.y = turn
-	else:
-		create_tween().tween_property(_head, ^"rotation:y", turn, seconds)
+	create_tween().tween_property(_head, ^"rotation:y", turn, seconds)

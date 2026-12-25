@@ -8,4 +8,4 @@ func _ready() -> void:
 		await get_tree().create_timer(2.0, false).timeout
 		if is_visible_in_tree():
 			sound("greenhouse_tree_bird", Vector3(0, 0.95, 0), -4.0)
-			Captions.say(self, "Something on the perch answers."))
+			Captions.say(self, "A bird answers."))

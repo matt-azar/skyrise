@@ -28,7 +28,6 @@ func _nudge(_player: Player) -> void:
 	_tween = create_tween().set_trans(Tween.TRANS_SINE)
 	for lean: float in [-0.07, 0.05, -0.03, 0.012, 0.0]:
 		_tween.tween_property(_card, "rotation:x", lean, 0.24)
-	Captions.say(self, "Property of Tin Robot. Return after Christmas 1986.")
 
 
 ## Flat colors in layers, the way it was printed.

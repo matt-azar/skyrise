@@ -41,15 +41,15 @@ func _use(player: Player) -> void:
 			_on_table = true
 			folded = 0
 		else:
-			Captions.say(self, "A table for folding. Something is done in dryer 5.")
+			Captions.say(self, "A table for folding laundry. Dryer 5 has finished.")
 	elif folded < PIECES.size():
 		folded += 1
 		sound("reststop_cloth", Vector3(0, TOP, 0), -8.0, randf_range(0.92, 1.08))
 		if folded == PIECES.size():
-			Captions.say(self, "Folded. Somebody will be glad.")
+			Captions.say(self, "The laundry is folded.")
 			fact("reststop_folded")
 	else:
-		Captions.say(self, "It can wait here. Everything does.")
+		Captions.say(self, "The laundry is already folded.")
 	_show()
 
 

@@ -6,13 +6,13 @@ const Kit := preload("res://game/props/mall/east15/kit.gd")
 const FACES: Array[String] = ["HTPCSE", "ERIALM", "LANEPU", "LINDET", "ONYPRA"]
 const SIZE := 0.115
 const LINES: Dictionary[String, String] = {
-	"HELLO": "Nobody answers. One of the blocks is warm.",
-	"TRAIN": "It heard you.",
-	"PIANO": "Something large clears its throat.",
-	"CANDY": "Next door. Follow your nose, then your better judgment.",
-	"SLEEP": "The store is open all night. It always has been.",
-	"EMPTY": "Yes.",
-	"PAPER": "Gumption has bags of it.",
+	"HELLO": "You spelled HELLO.",
+	"TRAIN": "The train starts.",
+	"PIANO": "The floor piano plays a note.",
+	"CANDY": "The candy shop is next door.",
+	"SLEEP": "You spelled SLEEP.",
+	"EMPTY": "You spelled EMPTY.",
+	"PAPER": "You spelled PAPER.",
 }
 
 @export var top := 0.52

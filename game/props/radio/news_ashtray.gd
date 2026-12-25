@@ -1,7 +1,5 @@
 extends Prop
-## A cigarette nobody lit. Put it out and it will be going again later.
-
-const RELIGHTS := 35.0
+## A cigarette left burning in an ashtray. It can be put out.
 
 var lit := true
 
@@ -51,12 +49,10 @@ func _ready() -> void:
 
 func _use(_player: Player) -> void:
 	if not lit:
-		Captions.say(self, "Out. Still warm.")
+		Captions.say(self, "The cigarette is out.")
 		return
 	_set_lit(false)
 	sound("radio_squelch", Vector3.ZERO, -24.0, 0.6)
-	await get_tree().create_timer(RELIGHTS, false).timeout
-	_set_lit(true)
 
 
 func _set_lit(now: bool) -> void:

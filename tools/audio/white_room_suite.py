@@ -36,38 +36,6 @@ def white_room_suite_break():
     return room(out, 2.8, 0.55, 7000)
 
 
-def white_room_suite_breath():
-    """One breath, from the other side of the room."""
-    rise = band(noise(1.9), 480, 1900) * np.sin(np.linspace(0, np.pi, int(1.9 * RATE))) ** 1.6
-    fall = band(noise(2.4), 240, 1100) * np.sin(np.linspace(0, np.pi, int(2.4 * RATE)) ** 0.9) ** 1.4 * (1 + 0.35 * np.sin(2 * np.pi * 26 * times(2.4)))
-    return room(mix(5.0, (0.0, rise, 0.5), (2.2, fall, 0.9)), 1.6, 0.4, 3000)
-
-
-def loop_white_room_suite_supper():
-    """Somebody eating alone, with good manners."""
-    long = 19
-    out = silence(long)
-
-    def tap(start, loud, pitch=1750):
-        body = ring(pitch * dice.uniform(0.95, 1.06), [(1, 1, 0.16), (1.52, 0.6, 0.12), (2.71, 0.5, 0.07), (4.4, 0.3, 0.04)], 0.35)
-        return mix(long, (start, body + band(noise(0.35), 2500, 8000) * np.exp(-times(0.35) * 190), loud))
-
-    def cut(start, strokes):
-        got = silence(long)
-        for i in range(strokes):
-            n = dice.uniform(0.16, 0.24)
-            scrape = band(noise(n), 2100, 5600) * np.sin(np.linspace(0, np.pi, int(n * RATE))) * (1 + 0.5 * np.sin(2 * np.pi * 88 * times(n)))
-            got += mix(long, (start + i * 0.27, scrape, 0.16 * (0.8 + 0.2 * (i % 2))))
-        return got
-    for start, strokes in ((0.8, 4), (4.1, 3), (9.6, 5), (14.2, 3)):
-        out += cut(start, strokes) + tap(start - 0.12, 0.3) + tap(start + strokes * 0.27 + 0.18, 0.42)
-    for start in (2.6, 6.0, 6.35, 11.9, 16.0):
-        out += tap(start, dice.uniform(0.16, 0.34), 2050)
-    out += mix(long, (7.6, chime(1450, 0.8), 0.22), (8.9, chime(1380, 0.6) + band(noise(0.6), 200, 700) * np.exp(-times(0.6) * 60), 0.2)) # The wine.
-    out = out[: int(17.6 * RATE)]
-    return room(out, 1.5, 0.45, 5000, tail=False)
-
-
 def white_room_suite_cane():
     return ring(620, WOOD, 0.3) + ring(2400, METAL, 0.3) * 0.12 + band(noise(0.3), 100, 500) * np.exp(-times(0.3) * 40)
 
@@ -79,7 +47,7 @@ def loop_white_room_suite_clock():
     return out
 
 
-QUIET = {"loop_white_room_suite_supper": 0.45, "white_room_suite_break": 0.9, "loop_white_room_suite_clock": 0.4}
+QUIET = {"white_room_suite_break": 0.9, "loop_white_room_suite_clock": 0.4}
 MADE = [f for name, f in list(globals().items()) if name.startswith(("white_room_suite_", "loop_white_room_suite_"))]
 if __name__ == "__main__":
     for make in MADE:

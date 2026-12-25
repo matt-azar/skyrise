@@ -11,7 +11,7 @@ extends "res://game/props/mall/video/shop.gd"
 @export var out := 0.1
 
 const Tapes := preload("res://game/props/mall/video/tapes.gd")
-const NAMES: Dictionary[String, String] = {"all": "NEW RELEASES", "new": "NEW LAST YEAR", "forms": "MORE FORMS"}
+const NAMES: Dictionary[String, String] = {"all": "NEW RELEASES", "new": "RECENT RELEASES", "forms": "MORE FORMS"}
 const SHELVED: Dictionary[String, String] = {"all": "", "new": "", "forms": "training"}
 const PITCH := 0.146
 const COVER := Vector2(0.125, 0.188)
@@ -104,7 +104,7 @@ func _take(player: Player) -> void:
 	if place < 0:
 		place = randi() % _shown.size()
 	if _shown[place] < 0:
-		Captions.say(self, "There is only a gap, the shape of a tape.")
+		Captions.say(self, "This tape is out.")
 		return
 	var id: String = Tapes.all()[_shown[place]].id
 	sound("mall_v_tape_take", Vector3(0, 1, 0.1), -10.0, randf_range(0.92, 1.08))

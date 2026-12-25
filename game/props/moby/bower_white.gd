@@ -15,17 +15,14 @@ const BEGINS := 30.0 ## Seconds before anything is lost.
 const LASTS := 170.0
 const COMES_BACK := 7.0
 const HALF := Vector2(5.9, 4.95)
-const TRACK := 22 ## Prints of the bear, in the order it made them.
+const TRACK := 22 ## Prints of the bear, in the order it made them, from the north wall to the chairs.
 ## Shadows: where, how wide and long, which way, and what of. See shadows() in
 ## tools/assets/moby_bower.py.
 const SHADES: Array[Array] = [
 	[Vector3(-3.7, 0, -1.75), Vector2(1.7, 1.7), -0.5, 0], # The saddle's is a horse
 	[Vector3(0.2, 0, 2.45), Vector2(2.4, 2.4), 0.35, 1], # The bird's is a ship
-	[Vector3(-0.65, 0, -2.75), Vector2(1.5, 2.6), 0.3, 2], # The veil's is a tall pale man
 	[Vector3(-4.2, 0, 2.95), Vector2(1.2, 1.3), 0.5, 3], # The flowers' are flukes
-	[Vector3(4.35, 0, -1.9), Vector2(1.9, 2.1), 0.9, 4], # The robe's stands up
 	[Vector3(2.65, 0, -2.1), Vector2(1.7, 1.7), 0.5, 5], # The colt's has gone already
-	[Vector3(3.5, 0, 3.35), Vector2(1.0, 1.2), -1.2, 6], # The easel's is a hand
 	[Vector3(1.95, 0, -3.45), Vector2(1.8, 1.8), 0.2, 7], # The bust's
 ]
 ## Where the one black thing has been seen: place, size, and how it lies.
@@ -38,18 +35,14 @@ var blank := 0.0
 var dusk := 0.0
 var staying := 0.0
 var haunt := 0
-var prints := 3
 var is_lamp_low := false
 
 var _skins: Array[ShaderMaterial] = []
 var _shared: Dictionary[String, ShaderMaterial] = {}
-var _track: MultiMeshInstance3D
 var _black: Node3D
 var _black_skin: StandardMaterial3D
 var _diving := 0.0
-var _bust: Node3D
 var _air: AudioStreamPlayer3D
-var _said := false
 var _clock := 0.0
 
 
@@ -70,10 +63,10 @@ func _ready() -> void:
 	_make_track()
 	_make_cards()
 	MobyBower.add(self, "white/stand", paint("marble_basin", {"gloss": 0.8}), Vector3(2.15, 0, -4.15))
-	_bust = pivot(Vector3(2.15, 0.96, -4.15))
+	var bust := pivot(Vector3(2.15, 0.96, -4.15))
 	var head := (load("res://art/models/marble_bust_01/marble_bust_01.gltf") as PackedScene).instantiate() as Node3D
 	head.scale = Vector3.ONE * 1.15
-	_bust.add_child(head)
+	bust.add_child(head)
 	for node: Node in head.find_children("*", "MeshInstance3D", true, false):
 		var stone := node as MeshInstance3D
 		stone.material_override = paint("marble", {"gloss": 0.8, "flat_color": 0.84})
@@ -127,10 +120,7 @@ func _process(delta: float) -> void:
 		staying = maxf(minf(staying, BEGINS + LASTS) - delta * LASTS / COMES_BACK, 0.0)
 	blank = clampf((staying - BEGINS) / LASTS, 0.0, 1.0)
 	dusk = move_toward(dusk, 1.0 if is_lamp_low else 0.0, delta / 2.5)
-	_air.volume_db = lerpf(-19.0, -46.0, blank) # Then not even that.
-	if blank >= 1.0 and not _said:
-		_said = true
-		Captions.say(self, "“a dumb blankness, full of meaning”", 6.0)
+	_air.volume_db = lerpf(-19.0, -46.0, blank)
 	for skin: ShaderMaterial in _skins:
 		_tell(skin)
 	if HAUNTS[haunt][0] == "sea":
@@ -157,8 +147,7 @@ func _make_shades() -> void:
 	add_child(node)
 
 
-## The bear came in through the north wall. It goes round the sea toward the
-## chairs, a step or two at a time, and nobody has seen it.
+## The tracks of a bear in the salt, round the sea toward the chairs.
 static func step(i: int) -> Transform3D:
 	var t := i / float(TRACK - 1)
 	var path: Array[Vector2] = [Vector2(-1.9, -4.55), Vector2(-2.2, -3.0), Vector2(-2.55, -1.2), Vector2(-2.45, 0.8), Vector2(-1.3, 2.3), Vector2(0.6, 2.75), Vector2(2.4, 1.9), Vector2(3.1, 0.6)]
@@ -180,11 +169,10 @@ func _make_track() -> void:
 	many.instance_count = TRACK
 	for i: int in TRACK:
 		many.set_instance_transform(i, step(i))
-	many.visible_instance_count = prints
-	_track = MultiMeshInstance3D.new()
-	_track.multimesh = many
-	_track.material_override = paint()
-	add_child(_track)
+	var track := MultiMeshInstance3D.new()
+	track.multimesh = many
+	track.material_override = paint()
+	add_child(track)
 
 
 ## Cards beside the things, with the book's own words.
@@ -230,21 +218,12 @@ func _make_cards() -> void:
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
-# --- What happens behind the visitor's back ---
+# --- What changes while nobody looks ---
 
 func _behind_their_back() -> void:
 	if MobyBower.away(self) > 9.0:
 		return
-	if prints < TRACK and staying > 20.0:
-		var at := to_global(step(prints).origin)
-		if not MobyBower.is_watched(self, at) and MobyBower.player_of(self).global_position.distance_to(at) > 1.6:
-			prints += 1
-			_track.multimesh.visible_instance_count = prints
-			sound("moby_bower_salt", step(prints - 1).origin, -17.0, randf_range(0.8, 0.95))
-	if not MobyBower.is_watched(self, _bust.global_position + Vector3(0, 0.25, 0)):
-		var way := to_local(MobyBower.player_of(self).global_position) - _bust.position
-		_bust.rotation.y = lerp_angle(_bust.rotation.y, atan2(way.x, way.z), 0.6)
-	if randf() < 0.35:
+	if randf() < 0.05:
 		move_black()
 
 
@@ -289,13 +268,11 @@ func set_lamp(low: bool) -> void:
 
 
 func capture() -> Dictionary:
-	return {"prints": prints, "haunt": haunt, "low": is_lamp_low}
+	return {"haunt": haunt, "low": is_lamp_low}
 
 
 func restore(state: Dictionary) -> void:
-	prints = clampi(int(state.get("prints", prints)), 0, TRACK)
 	haunt = clampi(int(state.get("haunt", haunt)), 0, HAUNTS.size() - 1)
 	is_lamp_low = bool(state.get("low", false))
 	dusk = 1.0 if is_lamp_low else 0.0
-	_track.multimesh.visible_instance_count = prints
 	_show_haunt()

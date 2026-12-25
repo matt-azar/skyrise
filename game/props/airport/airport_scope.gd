@@ -96,7 +96,6 @@ func _process(delta: float) -> void:
 		_lamps[i].visible = fposmod(_time * 1.1, 1.6) * 10.0 > float(i) and fposmod(_time * 1.1, 1.6) * 10.0 < i + 3.5
 	if not _found and _zoom > 0 and _aim.distance_to(LIGHTS) < 2.6:
 		_found = true
-		Captions.say(self, "Approach lights, on a roof. They are pointed at this window.", 6.0)
 		fact("airport_scope")
 
 

@@ -36,7 +36,7 @@ func _draw() -> void:
 			draw_circle(Vector2(240, lerpf(236, 118, light)), 34, ORANGE)
 			skyline(262, 120, INK, 45, 0.18 * light)
 			words("THIS IS CHANNEL 45, NEW YORK" if mode == Mode.SIGN_ON else "GOOD NIGHT FROM CHANNEL 45", Vector2(240, 46), 18, Color(CREAM, smoothstep(2.0, 4.0, time)), "sign")
-			words("STAY WITH US", Vector2(240, 72), 15, Color(CREAM, smoothstep(12.0, 14.0, time)), "sign")
+			words("VESPER TELEVISION", Vector2(240, 72), 15, Color(CREAM, smoothstep(12.0, 14.0, time)), "sign")
 		Mode.DARK:
 			fill(INK)
 			draw_circle(Vector2(240, 135), 1.5 + maxf(0.0, 40.0 * (1.0 - time * 3.0)), Color("#cfe0ff"))

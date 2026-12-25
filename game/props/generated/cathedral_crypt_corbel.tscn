@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from ab65930b8f3985ccd36531f7917f2136 as 2c87de8c44060789c3b928ab925e011a
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/corbel.glb" id="ext_1"]
+
+[node name="CathedralCryptCorbel" type="StaticBody3D" unique_id=384754309]
+
+[node name="Corbel0" parent="." unique_id=1900008649 instance=ExtResource("ext_1")]

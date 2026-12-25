@@ -52,7 +52,7 @@ func _take(player: Player) -> void:
 		_show()
 		return
 	if taken >= _mittens.size():
-		Captions.say(self, "The basket is empty. She will be sorry, and very pleased.")
+		Captions.say(self, "The basket is empty.")
 		return
 	taken += 1
 	sound("moby_chapel_wool", Vector3(0, 0.2, 0), -6.0, 1.1)
@@ -74,7 +74,7 @@ func _take(player: Player) -> void:
 		var settle := held.create_tween()
 		settle.tween_property(held, ^"basis", held.pose.basis, 0.35)
 		if on:
-			Captions.say(who, "Warm at once. The thumb is on the right side. They are all left hands.")
+			Captions.say(who, "It is thick wool, and it is for the left hand.")
 		Hands.of(who).describe()
 	hands.take(held)
 	_show()

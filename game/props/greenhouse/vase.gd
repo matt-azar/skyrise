@@ -36,7 +36,7 @@ func _use(player: Player) -> void:
 	var hands := Hands.of(player)
 	if Hands.has(self, "greenhouse_flower"):
 		if flowers.size() >= ROOM_FOR:
-			Captions.say(self, "There is no room for another.")
+			Captions.say(self, "The vase is full.")
 			return
 		var cut := hands.give()
 		flowers.append({"kind": cut.data.kind, "form": cut.data.form})
@@ -45,7 +45,7 @@ func _use(player: Player) -> void:
 		var last: Dictionary = flowers.pop_back()
 		hands.take(GreenhouseBotany.flower(last.kind, last.form))
 	else:
-		Captions.say(self, "Clean water, and nothing in it.")
+		Captions.say(self, "There is clean water in the vase.")
 		return
 	sound("greenhouse_leaves", Vector3(0, 0.15, 0), -12.0, 1.2)
 	_show()

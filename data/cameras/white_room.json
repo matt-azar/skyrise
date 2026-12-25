@@ -9,8 +9,8 @@
     {"id": "stores", "name": "Prop store", "at": [8.45, 3.75, -5.45], "aim": [14.0, 1.1, -10.0]},
     {"id": "drawing_office", "name": "Drawing office", "at": [-7.55, 3.75, -14.55], "aim": [0.0, 1.1, -10.0]},
     {"id": "dark", "name": "Dark room", "at": [-19.55, 3.75, -10.45], "aim": [-14.0, 1.1, -12.5]},
-    {"id": "attempt_three", "name": "Third attempt", "at": [-19.55, 3.75, 1.55], "aim": [-14.0, 1.1, -4.0]},
-    {"id": "attempt_two", "name": "Second attempt", "at": [-11.45, 3.75, 2.45], "aim": [-15.5, 1.1, 8.5]},
-    {"id": "attempt_one", "name": "First attempt", "at": [-2.15, 3.75, 14.55], "aim": [-6.35, 1.1, 9.5]}
+    {"id": "attempt_three", "name": "Old set 3", "at": [-19.55, 3.75, 1.55], "aim": [-14.0, 1.1, -4.0]},
+    {"id": "attempt_two", "name": "Old set 2", "at": [-11.45, 3.75, 2.45], "aim": [-15.5, 1.1, 8.5]},
+    {"id": "attempt_one", "name": "Old set 1", "at": [-2.15, 3.75, 14.55], "aim": [-6.35, 1.1, 9.5]}
   ]
 }

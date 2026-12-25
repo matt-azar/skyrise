@@ -102,7 +102,7 @@ func _on_pressed(event: InputEvent) -> void:
 		_describe()
 	elif event.is_action_pressed(&"fire"):
 		if strip == MASTER:
-			Captions.say(self, "The master has no switch. Somebody decided that on purpose.")
+			Captions.say(self, "The master fader has no switch.")
 		else:
 			toggle(strip)
 			_describe()

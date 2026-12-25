@@ -41,7 +41,7 @@ func _ready() -> void:
 	_switch = handle("", Vector3(0.2, 0.3, 0.14), Vector3(1.06, 1.43, 0.1), func(_player: Player) -> void:
 		sound("security_switch_lever", _switch.position, -4.0)
 		if not has_power:
-			Captions.say(self, "Nothing. Its fuse is out.")
+			Captions.say(self, "The fan has no power. Its fuse is out.")
 		_set_speed((speed + 1) % 3))
 	_switch.name = "Switch"
 	_roar = loop("loop_security_switch_fan", HUB, -12.0, 12.0)

@@ -4,29 +4,25 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Voss, Mrs. Adelaide", "points": 46},
       {"line": true},
-      {"columns": [["Item insured", "Piano, upright, walnut"], ["Insured against", "Silence"], ["Sum", "$1,200"], ["Since", "March 3, 1952"]], "points": 30},
+      {"columns": [["Item insured", "Piano, upright, walnut"], ["Sum", "$1,200"], ["Since", "March 3, 1952"], ["Address", "12 Garnet Street"]], "points": 30},
       {"gap": 8},
-      {"text": "The proposer states that the piano is played every day at four o'clock, has been since 1911, and that she would regard a day without it as a total loss.", "points": 32},
-      {"text": "Underwriting asks whether we write this.", "points": 32},
-      {"text": "Underwriting (second floor) replies that nobody has ever claimed for silence, and that the premium has already cleared.", "points": 32},
-      {"hand": "Then we write it.  - R. Brandt, Sr.", "points": 52}
+      {"text": "Mrs. Voss teaches at home. The piano is used every day except Sunday.", "points": 32},
+      {"text": "Tuned twice a year by Mr. Bright. His receipts are attached.", "points": 32}
     ],
     [
-      {"title": "Schedule of Claims", "points": 46},
+      {"title": "Claims Paid", "points": 46},
       {"line": true},
-      {"columns": [["Date", "Silence", "Paid"], ["Nov 2, 1953", "4 min", "$1.10"], ["Jan 19, 1958", "11 min", "$3.05"], ["Aug 7, 1961", "1 hr", "$16.60"], ["Nov 9, 1965", "all evening", "$88.00"], ["Apr 30, 1977", "all day", "see p. 3"]], "points": 30},
+      {"columns": [["Date", "Cause", "Paid"], ["Nov 2, 1953", "Broken string", "$4.10"], ["Jan 19, 1958", "Burst pipe", "$61.00"], ["Aug 7, 1961", "Pedal repair", "$16.60"]], "points": 30},
       {"gap": 8},
-      {"text": "The 1958 silence was disputed. Our man timed it at nine minutes. Mrs. Voss timed it at eleven, and hers is the metronome.", "points": 32},
-      {"text": "The 1965 silence was the blackout. Mrs. Voss could not find the keys. We paid, noting that the piano could have.", "points": 32}
+      {"text": "The 1958 claim included a new bench. The old bench was not kept.", "points": 32}
     ],
     [
       {"title": "Final Report", "points": 46},
       {"small": "G. TALLEY, CLAIMS. MAY 6, 1977"},
       {"line": true},
-      {"text": "Mrs. Voss passed away on April 30. Her niece claims for total silence from that date.", "points": 32},
-      {"text": "Called at the house at 3:55 PM. Lid shut, stool put away, dust on both. At four o'clock the piano was played, competently, for forty minutes. Something slow. The niece left the room.", "points": 32},
-      {"text": "I find no silence has occurred. Claim refused. Recommend we go on collecting the premium, as somebody is still paying it.", "points": 32},
-      {"hand": "It came up here with the salvage. It never plays while I'm in. The guard says it's lovely.   W.P.", "points": 52}
+      {"text": "Mrs. Voss died on April 30. Her niece, Mrs. Benning, asked for the policy to be closed and the unused premium returned.", "points": 32},
+      {"text": "The neighbor at No. 14 says she heard the piano on May 2, 3 and 4, at about four o'clock. The house was locked on those days. Mrs. Benning has the only key and was in Albany.", "points": 32},
+      {"text": "I advised her to change the lock. Nothing is missing. Refund due: $9.40.", "points": 32}
     ]
   ] },
   "umbrella": { "name": "claim file", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -36,30 +32,25 @@
       {"line": true},
       {"columns": [["Item", "Umbrella, green"], ["Value", "$4.50"], ["First claim", "October 17, 1963"]], "points": 30},
       {"gap": 8},
-      {"text": "Mr. Finch left his umbrella on the crosstown bus. Claim allowed. A replacement was bought from Hobart & Daughters: one umbrella, green, $4.50.", "points": 32},
-      {"text": "October 17, 1964. Mr. Finch left his umbrella on the crosstown bus. Claim allowed. Replacement, green, $4.50.", "points": 32},
-      {"text": "October 17, 1965. As above.", "points": 32},
-      {"text": "October 17, 1966. As above. Claims asks if Mr. Finch would consider a taxi.", "points": 32}
+      {"text": "Mr. Finch left his umbrella on the crosstown bus. Claim allowed. A replacement was bought from Hobart & Daughters for $4.50.", "points": 32},
+      {"text": "October 1964. Umbrella left on the crosstown bus. Claim allowed. Replacement, $4.50.", "points": 32},
+      {"text": "October 1965. As above.", "points": 32},
+      {"text": "October 1966. As above.", "points": 32}
     ],
     [
       {"title": "Finch, continued", "points": 46},
       {"line": true},
-      {"text": "Mr. Finch would not consider a taxi.", "points": 32},
-      {"text": "October 1971. The transit authority returned nine green umbrellas to us in one parcel. All have the same scratch on the ferrule. All have L. FINCH inked inside in the same hand, with the same blot.", "points": 32},
-      {"text": "Hobart & Daughters state they sold one green umbrella, in 1963, and have been wondering what our checks are for.", "points": 32},
-      {"text": "The umbrella is therefore one umbrella, lost by one man on one bus. Claims cannot find the rule this breaks.", "points": 32},
-      {"hand": "Pay him. It's $4.50.   - Gene T.", "points": 52}
+      {"text": "October 1971. The transit authority returned nine green umbrellas to us in one parcel. All have L. FINCH inked inside the strap.", "points": 32},
+      {"text": "The policy has no limit on the number of claims. Underwriting has been asked to add one at the next renewal.", "points": 32},
+      {"text": "Mr. Finch does not want the old umbrellas back. They are held as salvage.", "points": 32}
     ],
     [
       {"title": "Salvage", "points": 46},
       {"line": true},
-      {"columns": [["On hand, 1971", "9"], ["On hand, 1978", "16"], ["On hand, 1985", "23"], ["Shelved", "Aisle 9"]], "points": 30},
+      {"columns": [["On hand, 1971", "9"], ["On hand, 1978", "16"], ["On hand, 1985", "23"], ["Shelved", "Aisle 9, bay A"]], "points": 30},
       {"gap": 8},
-      {"text": "Query: Records is asked to correct the shelving entry. The plan of this storey shows eight aisles.", "points": 32},
-      {"hand": "Entry is correct. They're dry, too, except the newest one.   W.P.", "points": 52},
-      {"gap": 8},
-      {"text": "October 17, 1986. Mr. Finch telephoned at 5:04 PM to say he has it with him this year and wished us all a pleasant weekend.", "points": 32},
-      {"small": "SEE ALSO: PRUITT, W., COUNT OF AISLES, BOX 8-F-14."}
+      {"text": "Building Services asks Records to correct the shelving entry. The plan of this storey shows eight aisles.", "points": 32},
+      {"hand": "The entry is correct. See my count, box 8-F-14.   W. Pruitt", "points": 52}
     ]
   ] },
   "window": { "name": "claim file", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -67,29 +58,23 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Calloway, Ruth", "points": 46},
       {"line": true},
-      {"columns": [["Item", "Window, kitchen, one"], ["Policy", "Plate glass, 17-2206"], ["Complaint", "Wrong weather"]], "points": 30},
+      {"columns": [["Item", "Window, kitchen, one"], ["Policy", "Plate glass, 17-2206"], ["Cause", "Hail"], ["Date of loss", "July 19, 1969"]], "points": 30},
       {"gap": 8},
-      {"text": "The insured reports that her kitchen window shows snow. It is July.", "points": 32},
-      {"text": "She has no quarrel with the glass, which is clean and shuts properly. She would like it to show the weather she is having.", "points": 32},
-      {"text": "Asked whether the other windows agree with one another, she says they do, and that it has made the atmosphere in the kitchen difficult.", "points": 32},
-      {"hand": "Is weather a defect or a contents?   - G.T.", "points": 52}
+      {"text": "The insured reports that hail cracked the lower pane of her kitchen window. She has covered it with cardboard.", "points": 32},
+      {"text": "Two estimates are attached.", "points": 32}
     ],
     [
       {"title": "Adjuster's Visit", "points": 46},
       {"small": "JULY 22, 1969"},
       {"line": true},
-      {"text": "Weather in street: fair, 88 degrees. Weather in window: heavy snow, wind from the left.", "points": 32},
-      {"text": "Opened the window. Fair, 88 degrees. Closed it. Snow. Repeated this several times, with Mrs. Calloway's permission, until she asked me to stop.", "points": 32},
-      {"text": "There were footprints in the snow, coming up to the sill. On a later look they went away again. I did not see anyone make either set.", "points": 32},
-      {"text": "The window is a third-floor window.", "points": 32}
+      {"text": "Third-floor apartment, window faces west. Lower pane cracked from corner to corner. Frame and putty are sound.", "points": 32},
+      {"text": "The weather bureau confirms hail on the 19th between 4 and 5 PM. Two other tenants on the same side have broken panes and are not insured with us.", "points": 32}
     ],
     [
       {"title": "Settlement", "points": 46},
       {"line": true},
-      {"text": "Pane replaced August 1, $11.40. The new pane shows the correct weather and the insured is satisfied.", "points": 32},
-      {"text": "November 3: insured writes that the new pane is correct, but a day early. She finds this useful and withdraws the complaint. She asks that we not send anybody.", "points": 32},
-      {"text": "The old pane is retained as salvage. It has been leaned against the end wall in Records with its face turned in.", "points": 32},
-      {"hand": "Snow's stopped. Somebody has shoveled.   W.P.  10/17/86", "points": 52}
+      {"text": "Pane replaced August 1, $11.40. Paid to the glazier.", "points": 32},
+      {"text": "The insured asked whether the policy also covers storm windows. It does not. A rider was offered at $1.10 a year and accepted.", "points": 32}
     ]
   ] },
   "building": { "name": "policy 26-0417", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -97,39 +82,32 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Policy 26-0417", "points": 46},
       {"line": true},
-      {"columns": [["Insured", "The Vesper Building"], ["Written", "November 1, 1931"], ["By", "This office"], ["Sum", "All of it"], ["Class", "Life"]], "points": 30},
+      {"columns": [["Insured", "The Vesper Building"], ["Written", "April 17, 1926"], ["By", "This office"], ["Class", "Life"]], "points": 30},
       {"gap": 8},
-      {"text": "The Company insures the building in which the Company is, on the grounds that nobody else would and that the commission would stay in the family.", "points": 32},
-      {"text": "Clerk's query: the form for buildings is Form 7. This is Form 1, for lives.", "points": 32},
-      {"text": "Reply: the surveyor was quite firm about it.", "points": 32}
+      {"text": "Clerk's query, 1926: the form for buildings is Form 7. This policy is on Form 1, for lives. Should it be written again?", "points": 32},
+      {"text": "Reply: no. The rate is the same and the premium has been paid.", "points": 32}
     ],
     [
       {"title": "Beneficiary", "points": 46},
       {"line": true},
-      {"text": "The proposal form left this space blank. It was returned to the proposer to be completed, and came back in the morning mail, without a stamp, reading:", "points": 32},
-      {"gap": 8},
-      {"hand": "whoever is present", "points": 70},
-      {"gap": 8},
-      {"text": "Legal considers this a class of persons and not a person. Legal considers it valid. Legal asks who the proposer was, as the signature is a floor plan.", "points": 32},
-      {"text": "Correspondence with the beneficiary is in box 4-F-8.", "points": 32}
+      {"text": "The proposal left this space blank. It was returned to be completed, and came back reading \"the persons present.\"", "points": 32},
+      {"text": "Legal, 1926: This is a class of persons and is valid. Take it to mean anyone on the premises at the time of the loss.", "points": 32},
+      {"text": "Correspondence is in box 4-F-8.", "points": 32}
     ],
     [
       {"title": "Conditions", "points": 46},
       {"line": true},
-      {"text": "1. The Company shall keep a light on.", "points": 32},
-      {"text": "2. The Company shall keep a true record of all persons on the premises, and of the premises.", "points": 32},
-      {"text": "3. Any storey, stair, aisle or stop not shown on the plan is covered from the moment it is noticed.", "points": 32},
-      {"text": "4. The policy does not lapse if the Company does.", "points": 32},
-      {"text": "5. On the day no one is present, the sum becomes payable to the person who finds this out.", "points": 32},
-      {"hand": "Who is supposed to notice 3?   see 3-B-6", "points": 44}
+      {"text": "1. The premises shall be lit at all hours.", "points": 32},
+      {"text": "2. The Company shall keep a count of the persons on the premises at each payment.", "points": 32},
+      {"text": "3. Any addition to the building is covered from the day it is entered in the records.", "points": 32},
+      {"text": "4. The policy renews on payment of the premium.", "points": 32}
     ],
     [
       {"title": "Premiums Received", "points": 46},
       {"line": true},
-      {"columns": [["1931 - 1985", "Paid"], ["Jan 1986", "Paid"], ["Apr 1986", "Paid"], ["Jul 1986", "Paid"], ["Oct 1986", "Paid"], ["Jan 1987", "Paid"], ["Apr 1987", "Paid"], ["Jul 1987", "Paid"], ["Oct 1987", "Paid"]], "points": 30},
+      {"columns": [["1926 - 1985", "Paid"], ["Jan 1986", "Paid"], ["Apr 1986", "Paid"], ["Jul 1986", "Paid"], ["Oct 1986", "Paid"]], "points": 30},
       {"gap": 8},
-      {"text": "Payments are made in cash, in an envelope, in the night drawer. The correct change is always enclosed.", "points": 32},
-      {"hand": "I typed this sheet in September of '86 and I would like to know who keeps finishing it.   D. Quill", "points": 52}
+      {"text": "Payments are made in cash and left in the night drawer. Accounts has no name for the payer. Receipts are left at the front desk and are collected.", "points": 32}
     ]
   ] },
   "elevator": { "name": "inspection file", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -138,26 +116,25 @@
       {"title": "Elevator No. 1", "points": 46},
       {"small": "QUARTERLY INSPECTION, VESPER BUILDING. APRIL 1984"},
       {"line": true},
-      {"columns": [["Cables", "Good"], ["Brakes", "Good"], ["Doors", "Good"], ["Stops on panel", "26"], ["Stops made", "27"]], "points": 30},
+      {"columns": [["Cables", "Good"], ["Brakes", "Good"], ["Doors", "Good"], ["Stops on panel", "26"], ["Stops counted", "27"]], "points": 30},
       {"gap": 8},
-      {"text": "The car was run from bottom to top, empty, with the counter fitted. It made one more stop than it has buttons.", "points": 32},
-      {"text": "The run was repeated with an inspector in the car. It made the correct number of stops. The inspector reports that it seemed to be waiting for him to get out.", "points": 32}
+      {"text": "The car was run from bottom to top, empty, with the counter fitted. The counter shows one stop more than the panel.", "points": 32},
+      {"text": "Run repeated with an inspector in the car: 26 stops.", "points": 32}
     ],
     [
-      {"title": "The Extra Stop", "points": 46},
+      {"title": "Second Inspection", "points": 46},
       {"small": "JULY 1984"},
       {"line": true},
-      {"text": "A bag of flour was placed in the car and the run repeated empty. On its return there was one footprint in the flour. It was walking in.", "points": 32},
-      {"text": "The night operator, Miss Okafor, has ridden to the extra stop twice by leaning on the wall instead of pressing anything. She describes shelves, a smell of carbon paper, and a light at the far end being switched on by someone polite.", "points": 32},
-      {"text": "She did not get out. She says she wasn't asked.", "points": 32}
+      {"text": "A new counter was fitted. Car empty: 27 stops. Inspector in the car: 26 stops.", "points": 32},
+      {"text": "The night operator, Miss Okafor, says that the car sometimes halts for a few seconds above 26 with the doors closed.", "points": 32}
     ],
     [
       {"title": "Finding", "points": 46},
       {"line": true},
-      {"text": "The stop lies above the office and is not above it by enough. We have measured the shaft with a tape. The tape is longer now.", "points": 32},
-      {"text": "We cannot insure a stop that is not there. Under Condition 3 of policy 26-0417 (box 2-F-4), we already have.", "points": 32},
-      {"text": "Referred to the Joint Committee, whose minutes are in box 5-D-9. We are told they settled it.", "points": 32},
-      {"hand": "Settled it how? I was ON that committee.   - G. Talley", "points": 52}
+      {"text": "Both counters were returned to the maker, who found no fault in them.", "points": 32},
+      {"text": "A sticking contact between 26 and 27 is the likely cause. The contacts have been cleaned. The certificate was renewed.", "points": 32},
+      {"text": "Referred to the Joint Committee on the Premises. Minutes are in box 5-D-9.", "points": 32},
+      {"hand": "No change at the October test.   G. Talley", "points": 52}
     ]
   ] },
   "minutes": { "name": "minutes", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -166,30 +143,17 @@
       {"title": "Joint Committee on the Premises", "points": 46},
       {"small": "MINUTES OF THE MEETING OF OCTOBER 3, 1984"},
       {"line": true},
-      {"text": "Present: Mr. Brandt (chair), Mrs. Quill, Mr. Talley, Mr. Pruitt, Miss Okafor, Miss Sloan. Taking minutes: the temp.", "points": 32},
-      {"text": "1. The minutes of the last meeting were read and nobody could remember it.", "points": 32},
-      {"text": "2. Mr. Brandt asked what the meeting was for. Miss Sloan said it had been in all their diaries for a year, in their own writing.", "points": 32},
-      {"text": "3. Coffee was served. It was agreed that it was very good coffee.", "points": 32}
+      {"text": "Present: Mr. Brandt (chair), Mrs. Quill, Mr. Talley, Mr. Pruitt, Miss Okafor, Miss Sloan. Minutes taken by the temp.", "points": 32},
+      {"text": "1. The minutes of the September meeting were approved.", "points": 32},
+      {"text": "2. Mr. Talley reported on the elevator inspection. Building Services will clean the contacts again.", "points": 32}
     ],
     [
       {"title": "Minutes, continued", "points": 46},
       {"line": true},
-      {"text": "4. The extra stop. Mr. Pruitt moved that if the building wished to have another aisle it should be allowed one, as he was short of shelving.", "points": 32},
-      {"text": "Seconded by the chair next to Mrs. Quill, which was empty.", "points": 32},
-      {"text": "Carried, seven votes to none.", "points": 32},
-      {"text": "Mr. Talley pointed out that there were six of them. A recount was taken. Seven.", "points": 32},
-      {"text": "5. Any other business. The committee thanked the temp, whom everyone agreed they would be lost without.", "points": 32},
-      {"text": "6. The meeting closed at 5:06 PM.", "points": 32}
-    ],
-    [
-      {"title": "Memoranda Attached", "points": 46},
-      {"line": true},
-      {"hand": "I never attended this.   H. Brandt", "points": 52},
-      {"hand": "Nor me, but that is my shorthand in the margin.   D.Q.", "points": 52},
-      {"hand": "I was home sick that day. I have the note.   Marjorie", "points": 52},
-      {"hand": "I was there. I don't know how I know that.   Ines", "points": 52},
-      {"gap": 8},
-      {"text": "Personnel asks for the name of the temp so that the agency can be paid. See box 6-E-2.", "points": 32}
+      {"text": "3. Mr. Pruitt asked for the ninth aisle in Records to be added to the floor plan, so that it can be insured with the others.", "points": 32},
+      {"text": "Moved by Mr. Pruitt, seconded by Mrs. Quill. Carried, seven votes to none.", "points": 32},
+      {"text": "4. Miss Sloan asked for a second coat rack in reception. Agreed.", "points": 32},
+      {"text": "5. The meeting closed at 5:06 PM.", "points": 32}
     ]
   ] },
   "ivy": { "name": "personnel file", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -197,28 +161,20 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Ivy", "points": 46},
       {"line": true},
-      {"columns": [["Surname", ""], ["Agency", ""], ["Address", ""], ["Engaged by", ""], ["Start date", "before mine  - M.S."]], "points": 30},
+      {"columns": [["Surname", ""], ["Agency", ""], ["Address", ""], ["Engaged by", ""], ["Position", "Temporary"]], "points": 30},
       {"gap": 8},
       {"text": "Personnel to all departments: please send any papers you hold for the above, so that a file can be opened.", "points": 32},
-      {"columns": [["Reception", "None"], ["Typing pool", "None"], ["Claims", "None. She's a peach"], ["Computer room", "None"], ["Records", "See folder"]], "points": 30},
+      {"columns": [["Reception", "None"], ["Typing pool", "None"], ["Claims", "None"], ["Computer room", "None"], ["Records", "None"]], "points": 30},
       {"gap": 8},
-      {"text": "Nobody recalls hiring her. Eleven people recall being shown around by her on their first day, including Mr. Brandt, who joined in 1958.", "points": 32}
+      {"text": "Payroll cannot issue a check without a surname.", "points": 32}
     ],
     [
-      {"title": "Time Cards", "points": 46},
+      {"title": "Request for Information", "points": 46},
+      {"small": "PERSONNEL TO M. SLOAN, OCTOBER 15, 1986"},
       {"line": true},
-      {"columns": [["Week of", "In", "Out"], ["Sep 22, 1986", "8:00", ""], ["Sep 29, 1986", "8:00", ""], ["Oct 6, 1986", "8:00", ""], ["Oct 13, 1986", "8:00", ""]], "points": 30},
-      {"gap": 8},
-      {"text": "The clock has been examined and works. Her card is always the first one punched, before the front door is unlocked. She has not punched out this year, or any other.", "points": 32},
-      {"text": "Payroll points out that on paper she has been here since a Monday in 1931 without going home. Payroll would like to know what it owes.", "points": 32},
-      {"hand": "She says call it even.   - Marjorie", "points": 52}
-    ],
-    [
-      {"title": "Internal Telephone", "points": 46},
-      {"line": true},
-      {"text": "Extension 226 is not on the list and is not wired to anything. It is answered on the first ring. The account is in box 8-L-6.", "points": 32},
-      {"text": "Last note on file, Records Division, October 16, 1986:", "points": 32},
-      {"hand": "She asked me for a folder of her own. I said what for? She said to keep her place. I gave her a nice new one. I haven't seen anything put in it but the clip.   Walt", "points": 52}
+      {"text": "Please ask Ivy for her surname and the name of her agency. None of the agencies we use has sent anyone to 26 this year.", "points": 32},
+      {"text": "Please send the answer by Friday.", "points": 32},
+      {"hand": "I will ask her on Monday.   M.S.  10/17", "points": 52}
     ]
   ] },
   "aisles": { "name": "count of aisles", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -227,26 +183,25 @@
       {"title": "Count of Aisles", "points": 46},
       {"small": "W. PRUITT, ARCHIVIST"},
       {"line": true},
-      {"columns": [["Jan 1983", "8"], ["Feb 1983", "8"], ["Mar 1983", "8"], ["Oct 1984", "8, then 9"], ["Nov 1984", "9, then 8"], ["Dec 1984", "8 and a bit"]], "points": 30},
+      {"columns": [["Jan 1983", "8"], ["Jul 1983", "8"], ["Jan 1984", "8"], ["Jul 1984", "8"], ["Oct 1984", "9"], ["Jan 1985", "9"]], "points": 30},
       {"gap": 8},
-      {"text": "I have worked up here twenty-two years and I can count to eight. I do it at closing, by touching the end of each one as I pass.", "points": 32},
-      {"text": "Walking away from the elevator it comes to eight. Walking back it comes to nine. It is only ever the one extra, and it's never pushy about it.", "points": 32}
+      {"text": "The plan of this storey shows eight aisles. In October I counted nine. The ninth is beyond the rolling shelves, near the vault.", "points": 32},
+      {"text": "I have no order for the shelving, and Building Services has none.", "points": 32}
     ],
     [
-      {"title": "Method", "points": 46},
+      {"title": "Notes for the Next Archivist", "points": 46},
       {"line": true},
-      {"text": "For whoever has this job next:", "points": 32},
-      {"text": "Do not go looking for it. Take a cart, take a real errand, and mind your own business. Put back something that's out.", "points": 32},
-      {"text": "The lights will come on as you go, like always. If a light comes on that isn't yours, let it go by. They've got work to do too.", "points": 32},
-      {"text": "When you've passed eight and there's another sign, read the sign. If it says 9 then that's what it is. The boxes in it are dry and in good order. I didn't pack them.", "points": 32}
+      {"text": "Count the aisles twice a year and enter the number here.", "points": 32},
+      {"text": "Return carts to the counter before closing.", "points": 32},
+      {"text": "The lights work by a sensor and go off a few seconds after you leave.", "points": 32},
+      {"text": "Give the aisle, bay and box in that order on every slip, as in 4-C-12.", "points": 32}
     ],
     [
       {"title": "Contents of Aisle 9", "points": 46},
       {"line": true},
-      {"text": "Everything we ever paid out on and got back.", "points": 32},
-      {"text": "Mr. Finch's umbrellas. Mrs. Calloway's old window. A great many keys. Bay A, box 8, which I have opened once.", "points": 32},
-      {"text": "I won't write down what's in it. It isn't anything bad. I looked in, and I put my hand up to wave before I'd thought about it, and then I went and sat down for a while.", "points": 32},
-      {"hand": "9-A-8.  Put the lid back on after.  It's only manners.", "points": 52}
+      {"columns": [["Bay A", "Umbrellas, green, 23"], ["Bay A", "Pane of glass, cracked"], ["Bay A, box 8", "Scale model of this storey"]], "points": 30},
+      {"gap": 8},
+      {"text": "The shelving had been filled when I found it. The model has no label and I do not know who made it. It shows nine aisles.", "points": 32}
     ]
   ] },
   "tuesday": { "name": "claim file", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -254,25 +209,23 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Marsh, Edwin", "points": 46},
       {"line": true},
-      {"columns": [["Item lost", "Tuesday"], ["Date of loss", "April 9, 1974"], ["Value", "To be assessed"]], "points": 30},
+      {"columns": [["Policy", "Loss of income"], ["Date of loss", "Tuesday, April 9, 1974"], ["Claimed", "One day's wages"]], "points": 30},
       {"gap": 8},
-      {"text": "The claimant went to bed on Monday the 8th and got up on Wednesday the 10th, refreshed. He has looked for the Tuesday and it is not in the house.", "points": 32},
-      {"text": "His wife had hers. His newspaper was delivered. The crossword has been filled in, in his handwriting, better than he usually does.", "points": 32},
-      {"hand": "Claimant is a sober man, unfortunately.   - G.T.", "points": 52}
+      {"text": "The claimant took a cold remedy on Monday night and slept until Wednesday morning. He was not paid for Tuesday.", "points": 32},
+      {"text": "His employer confirms the absence.", "points": 32}
     ],
     [
-      {"title": "Valuation", "points": 46},
+      {"title": "Assessment", "points": 46},
       {"line": true},
-      {"text": "The claimant asks for a Tuesday in similar condition. Actuarial advises that one weekday, male, aged 51, is worth $31.15, or $38 with lunch.", "points": 32},
-      {"text": "In preparing this file, Claims requested its own diary for April 9, 1974. The page is present. It is blank. So is everybody's.", "points": 32},
-      {"text": "The mail room holds forty-one letters postmarked that day, all addressed to this office, all opened, all answered. The replies are very courteous. We do not know who wrote them.", "points": 32}
+      {"text": "The label on the bottle warns of drowsiness. The claimant took twice the dose.", "points": 32},
+      {"text": "His wife says she tried to wake him at 7 and again at noon, and that he answered her both times. He does not remember it.", "points": 32},
+      {"text": "Actuarial gives the value of one working day as $31.15, or $38.00 with the lunch allowance.", "points": 32}
     ],
     [
       {"title": "Settlement", "points": 46},
       {"line": true},
-      {"text": "Offered: one Wednesday, unused, being April 10, for which the office was closed for floor waxing.", "points": 32},
-      {"text": "Accepted. The claimant reports it fits well, if a little long in the afternoon.", "points": 32},
-      {"text": "Mr. Marsh writes again, October 1986: the Tuesday has turned up. It was behind a Friday. He asks if we would like it back, as he thinks it may have been ours.", "points": 32},
+      {"text": "Offered $31.15. The claimant asked for the lunch allowance.", "points": 32},
+      {"text": "Allowed at $38.00.", "points": 32},
       {"stamp": "SETTLED", "points": 52}
     ]
   ] },
@@ -283,25 +236,24 @@
       {"line": true},
       {"columns": [["Policy", "Whole life, 14-0093"], ["Sum", "$5,000"], ["Died", "June 11, 1958"], ["Paid", "June 18, 1958"], ["Status", "Closed"]], "points": 30},
       {"gap": 8},
-      {"text": "June 25, 1958. The check has been returned to us by the deceased, with a covering letter. He says there has been some mistake and that he is quite well.", "points": 32},
-      {"text": "Reply sent: our records are complete and correct. Please accept our sympathy.", "points": 32}
+      {"text": "June 25, 1958. The check was returned by Mr. Renfrew, who says that he is well and that there has been a mistake.", "points": 32},
+      {"text": "Accounts replied that a certificate is on file and issued the check again.", "points": 32}
     ],
     [
       {"title": "Correspondence", "points": 46},
       {"line": true},
-      {"columns": [["1959", "Check returned. Still well."], ["1960", "Check returned. Has taken up tennis."], ["1964", "Check returned with a photograph."], ["1965", "Photograph filed as unverified."], ["1971", "Check returned. Asks us to stop."], ["1972", "Card of sympathy sent, as usual."], ["1980", "Check returned. Won at tennis."]], "points": 30},
+      {"columns": [["1959", "Check returned by Mr. Renfrew."], ["1960", "Check returned."], ["1964", "Check returned with a photograph."], ["1971", "Check returned. Asks us to stop."], ["1980", "Check returned."]], "points": 30},
       {"gap": 8},
-      {"text": "Accounts requests that the claimant cash the check or die, as the item has now been open for twenty-two years. Accounts regrets the wording.", "points": 32}
+      {"text": "Accounts asks for the item to be settled. It has been open for twenty-two years.", "points": 32}
     ],
     [
-      {"title": "Medical Review", "points": 46},
+      {"title": "Review", "points": 46},
       {"small": "SEPTEMBER 1985"},
       {"line": true},
-      {"text": "The deceased attended this office in person, aged 91, and was examined. Heart, lungs and reflexes: excellent. He signed the register under 'Visitors.' Miss Sloan has moved the entry to 'Other.'", "points": 32},
-      {"text": "He asked to see the certificate. It is in order. It is signed by a doctor, witnessed by a nurse, and dated June 11.", "points": 32},
-      {"text": "It was the deceased who noticed that it does not give the year.", "points": 32},
-      {"stamp": "FILE REOPENED", "points": 46},
-      {"hand": "Send him a nice calendar.   - Dolores", "points": 52}
+      {"text": "Mr. Renfrew came to this office, aged 91, with his birth certificate and driver's license.", "points": 32},
+      {"text": "The death certificate is for another man of the same name, born in 1896, who was not our policyholder.", "points": 32},
+      {"text": "The policy is to be restored from 1958. Letter of apology sent.", "points": 32},
+      {"stamp": "FILE REOPENED", "points": 46}
     ]
   ] },
   "dog": { "name": "life policy", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -309,27 +261,24 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Biscuit", "points": 46},
       {"line": true},
-      {"columns": [["Species", "Dog"], ["Policy", "Whole life, 19-3310"], ["Born", "1945"], ["Age now", "41"], ["Beneficiary", "Biscuit"]], "points": 30},
+      {"columns": [["Species", "Dog"], ["Policy", "Whole life, 19-3310"], ["Born", "1945"], ["Age now", "41"], ["Sum", "$100"]], "points": 30},
       {"gap": 8},
-      {"text": "The policy was sold by a new agent in 1947 who had been told to insure every member of the household.", "points": 32},
-      {"text": "Premiums are paid monthly by the family, who say they would not dare to stop.", "points": 32},
-      {"hand": "Dogs do not live 41 years.   - Actuarial", "points": 52},
-      {"hand": "Nobody has told Biscuit.   - G.T.", "points": 52}
+      {"text": "The policy was sold in 1947 by a new agent who had been told to insure every member of the household.", "points": 32},
+      {"text": "Premiums are paid monthly by the family.", "points": 32},
+      {"hand": "Dogs do not live 41 years. Please check.   - Actuarial", "points": 52}
     ],
     [
       {"title": "Annual Visits", "points": 46},
       {"line": true},
-      {"columns": [["1955", "Good dog."], ["1965", "Good dog. Some gray."], ["1975", "Good dog. Less gray."], ["1980", "Good dog. Knew my name."], ["1985", "Good dog. Asked after Walt."]], "points": 30},
+      {"columns": [["1955", "In good health."], ["1965", "In good health. Some gray."], ["1975", "In good health."], ["1985", "In good health."]], "points": 30},
       {"gap": 8},
-      {"text": "Actuarial has asked that the 1985 entry be explained or withdrawn.", "points": 32},
-      {"text": "The adjuster declines to do either. He says the dog did not speak. He says it was more that he knew he had been asked.", "points": 32}
+      {"text": "The 1985 adjuster puts the dog's age at about six. The family says that this is their fourth dog, and that all four were named Biscuit.", "points": 32}
     ],
     [
-      {"title": "Cancellation", "points": 46},
+      {"title": "Finding", "points": 46},
       {"line": true},
-      {"text": "Under the terms the policy ends if the insured is found to be uninsurable. A letter to that effect was mailed on October 2, 1986.", "points": 32},
-      {"text": "It has come back. It has been opened, neatly, and marked at the foot with one paw print, in ink, on the line provided for the signature.", "points": 32},
-      {"text": "Legal advises that this is not consent. It is on the line that says 'I do not agree.'", "points": 32},
+      {"text": "The policy names the insured only as \"Biscuit, a dog.\" Legal advises that premiums were accepted for each dog in turn.", "points": 32},
+      {"text": "The family may keep the policy at the present rate. The date of birth will be corrected to 1979.", "points": 32},
       {"stamp": "POLICY CONTINUES", "points": 46}
     ]
   ] },
@@ -338,26 +287,26 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Lathrop, Mr. & Mrs. J.", "points": 46},
       {"line": true},
-      {"columns": [["Claim", "Contents of a room"], ["Items", "1 bed, 1 lamp, 1 rug"], ["Room", "See below"]], "points": 30},
+      {"columns": [["Claim", "Contents of a bedroom"], ["Items", "1 bed, 1 lamp, 1 rug"], ["Cause", "Water"]], "points": 30},
       {"gap": 8},
-      {"text": "The insured claim for water damage to the contents of the small back bedroom at 40 Orchard Lane. The items are good ones and the damage is ordinary.", "points": 32},
-      {"text": "The house, as surveyed, has two bedrooms. Neither of them is small, and neither is at the back.", "points": 32}
+      {"text": "The insured claim for water damage to the contents of the small back bedroom at 40 Orchard Lane.", "points": 32},
+      {"text": "Our 1958 survey of the house shows two bedrooms, both at the front. Survey to be repeated.", "points": 32}
     ],
     [
       {"title": "Survey", "points": 46},
       {"small": "MARCH 1962"},
       {"line": true},
-      {"columns": [["House, outside", "24 ft by 31 ft"], ["House, inside", "24 ft by 42 ft"]], "points": 30},
+      {"columns": [["Length, 1958", "31 ft"], ["Length, 1962", "42 ft"], ["Width", "24 ft"]], "points": 30},
       {"gap": 8},
-      {"text": "The surveyor measured twice, then let Mrs. Lathrop hold the other end of the tape, then sat in his car.", "points": 32},
-      {"text": "He was shown the room. It is a pleasant room. The window looks onto a garden. The house next door, which should be in the way, was not mentioned by anyone, and he did not like to bring it up.", "points": 32}
+      {"text": "A back bedroom has been added since 1958. The insured did not tell us and has no permit for it.", "points": 32},
+      {"text": "The roof of the new room was not flashed where it meets the house, and water came in there.", "points": 32}
     ],
     [
       {"title": "Settlement", "points": 46},
       {"line": true},
-      {"text": "Paid in full: $64.20. Premium raised to cover the additional 264 square feet.", "points": 32},
-      {"text": "Note for underwriters. This is the third since January. They are always at the back, always small, and there is always a lamp on. If the insured is comfortable, do not make a fuss. It seems to discourage them.", "points": 32},
-      {"hand": "We have got one of these ourselves now. Ask Walt.   8-F-14", "points": 52}
+      {"text": "Contents paid in full: $64.20.", "points": 32},
+      {"text": "Damage to the building refused, as the room was not covered. The insured will apply for a permit.", "points": 32},
+      {"text": "Premium raised to cover the additional 264 square feet.", "points": 32}
     ]
   ] },
   "echo": { "name": "claim file", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -365,27 +314,25 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Grand Gorge Hotel", "points": 46},
       {"line": true},
-      {"columns": [["Item insured", "Echo, one"], ["Sum", "$20,000"], ["Since", "1934"]], "points": 30},
+      {"columns": [["Insured", "Loss of trade"], ["Sum", "$20,000"], ["Since", "1934"]], "points": 30},
       {"gap": 8},
-      {"text": "The hotel stands on a canyon known for its echo. Guests come some distance to shout at it. The proprietor claims for loss of trade, the echo having become unsatisfactory.", "points": 32},
-      {"text": "He states that until May it repeated what it was told. It now answers.", "points": 32}
+      {"text": "The hotel stands on a canyon known for its echo, and most guests come to hear it.", "points": 32},
+      {"text": "The proprietor claims for loss of trade. He says that the echo has been poor since May.", "points": 32}
     ],
     [
       {"title": "Test of the Echo", "points": 46},
       {"small": "G. TALLEY, JUNE 1970"},
       {"line": true},
-      {"columns": [["Said", "Heard"], ["Hello", "Hello"], ["Hello", "You said that"], ["Who is there", "Who is asking"], ["Vesper Mutual", "Oh good"]], "points": 30},
+      {"columns": [["From", "Time", "Echo"], ["Terrace", "9:00 AM", "None"], ["Terrace", "12:30 PM", "Clear"], ["Lookout", "3:00 PM", "Faint"], ["Lookout", "7:30 PM", "Clear"]], "points": 30},
       {"gap": 8},
-      {"text": "I then described the policy, slowly and clearly, facing the canyon. After the usual four seconds it asked if it was covered for loneliness.", "points": 32},
-      {"text": "I said that would be a separate policy. It has been quiet since.", "points": 32}
+      {"text": "The state is cutting a road into the far wall of the canyon. The echo is good at noon and in the evening, when the crew has stopped.", "points": 32}
     ],
     [
       {"title": "Settlement", "points": 46},
       {"line": true},
-      {"text": "The hotel now advertises a conversation and is full until 1973. Claim withdrawn.", "points": 32},
-      {"text": "The echo has made an application in its own right. It gave its address correctly, and its occupation as 'same as yours.'", "points": 32},
-      {"text": "Underwriting notes that premiums on it arrive promptly, four seconds after they are due.", "points": 32},
-      {"stamp": "INSURED", "points": 52}
+      {"text": "The road is due to be finished in October. Paid for one season: $4,150.", "points": 32},
+      {"text": "The proprietor will post the hours at which the echo can be heard.", "points": 32},
+      {"stamp": "PAID", "points": 52}
     ]
   ] },
   "key": { "name": "claim file", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -393,58 +340,35 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Tully & Son, Locksmiths", "points": 46},
       {"line": true},
-      {"columns": [["Item lost", "Key, brass, one"], ["Fits", "Every door in the building"], ["Building", "Vesper"]], "points": 30},
+      {"columns": [["Item lost", "Master key, brass, one"], ["Building", "Vesper"], ["Claim", "$6,840"]], "points": 30},
       {"gap": 8},
-      {"text": "The firm cut one master key for the Vesper Building in 1931 and has now mislaid it. They claim the cost of changing the locks: 1,140 doors at $6.", "points": 32},
-      {"text": "Building Services says 1,139.", "points": 32},
-      {"text": "The firm says it cut the key and it should know.", "points": 32}
+      {"text": "The firm cut one master key for the Vesper Building in 1931 and cannot find it. They claim the cost of changing 1,140 locks at $6.", "points": 32},
+      {"text": "Building Services counts 1,139 doors. The firm's order book for 1931 says 1,140.", "points": 32}
     ],
     [
       {"title": "Recovery", "points": 46},
       {"line": true},
-      {"text": "The key was found in October 1984 by an elevator inspector, in a bag of flour. He has asked not to be asked.", "points": 32},
-      {"text": "It was tried in all 1,139 doors and opens every one. That leaves one door that it was made for and that nobody has tried it in.", "points": 32},
-      {"text": "The claim is withdrawn. The key is on the hook.", "points": 32},
-      {"hand": "What hook?   - Building Services, x160", "points": 52}
-    ],
-    [
-      {"title": "Addendum", "points": 46},
-      {"line": true},
-      {"text": "The key was signed out on October 17, 1986, at 5:05 PM.", "points": 32},
-      {"columns": [["Taken by", "Ivy"], ["Door", "The other one"], ["Returned", ""]], "points": 30},
-      {"gap": 8},
-      {"text": "The elevator report is in box 3-B-6.", "points": 32}
+      {"text": "The key was found in October 1984 by an elevator inspector, on a ledge in the shaft.", "points": 32},
+      {"text": "It was tried in all 1,139 doors and works in each. The claim is withdrawn.", "points": 32},
+      {"text": "Building Services has the key. For the inspection report see box 3-B-6.", "points": 32}
     ]
   ] },
-  "cake": { "name": "claim file, recurring", "style": "typed", "size": [0.21, 0.28], "pages": [
+  "cake": { "name": "claim file", "style": "typed", "size": [0.21, 0.28], "pages": [
     [
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "The Third Floor Bakery", "points": 46},
       {"line": true},
       {"columns": [["Item", "Birthday cake, one"], ["Value", "$8.00"], ["Loss", "Not collected"]], "points": 30},
       {"gap": 8},
-      {"text": "A cake was ordered by telephone for a party on the Saturday. Nobody came for it. The bakery claims the price of the cake.", "points": 32},
-      {"columns": [["For", "Ivy"], ["Candles", "9"], ["Caller's extension", "226"]], "points": 30},
-      {"gap": 8},
-      {"text": "Allowed. $8.00. The baker mentions that the caller sounded very young and had all her manners.", "points": 32}
+      {"text": "A cake was ordered by telephone for a Saturday in October 1982. Nobody came for it. The bakery claims the price.", "points": 32},
+      {"text": "The name on the order is not legible. The number given is an extension in this building.", "points": 32}
     ],
     [
-      {"title": "Same Claim, Later", "points": 46},
+      {"title": "Settlement", "points": 46},
       {"line": true},
-      {"columns": [["1937", "1 cake, 9 candles", "$8.00"], ["1946", "1 cake, 9 candles", "$8.00"], ["1955", "1 cake, 9 candles", "$8.00"], ["1964", "1 cake, 9 candles", "$8.00"], ["1973", "1 cake, 9 candles", "$8.00"], ["1982", "1 cake, 9 candles", "$8.00"]], "points": 30},
-      {"gap": 8},
-      {"text": "The bakery has changed hands four times and is now a counter. The price has not been put up. Each new owner found the order already in the book.", "points": 32},
-      {"text": "Claims asks why the child is always nine.", "points": 32},
-      {"hand": "Claims has never been lonely in a big building.   - D.Q.", "points": 52}
-    ],
-    [
-      {"title": "Inspection of Cake", "points": 46},
-      {"small": "OCTOBER 1986"},
-      {"line": true},
-      {"text": "The 1982 cake is still in the case downstairs. It is fresh. I pressed it. I then felt obliged to buy a coffee.", "points": 32},
-      {"text": "Somebody has been lighting the candles. Not all of them. Four so far.", "points": 32},
-      {"text": "Recommend we pay each year without comment, and that someone, one of these years, goes to the party.", "points": 32},
-      {"hand": "There's a place set.   G.T.", "points": 52}
+      {"text": "The policy covers goods made to order and not collected. Allowed, $8.00.", "points": 32},
+      {"text": "The bakery has been advised to take a deposit.", "points": 32},
+      {"hand": "Paid 11/4/82.   G.T.", "points": 52}
     ]
   ] },
   "watchman": { "name": "injury claim", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -452,24 +376,23 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Dace, Raymond", "points": 46},
       {"line": true},
-      {"columns": [["Occupation", "Night watchman, here"], ["Claim", "Shoe leather"], ["Amount", "$14.75"]], "points": 30},
+      {"columns": [["Occupation", "Night watchman, here"], ["Claim", "Shoes, one pair"], ["Amount", "$14.75"]], "points": 30},
       {"gap": 8},
-      {"text": "The claimant's round is twenty-six floors, once each, by the stairs. He states his shoes are wearing out faster than the distance would account for.", "points": 32},
-      {"text": "A pedometer was issued. It has been checked against a car.", "points": 32}
+      {"text": "The claimant's round is twenty-six floors, by the stairs. He says that his shoes wear out in four months and that the company should pay for them.", "points": 32},
+      {"text": "A pedometer was issued for one week.", "points": 32}
     ],
     [
       {"title": "Rounds", "points": 46},
       {"line": true},
-      {"columns": [["Night", "Floors", "Paces"], ["Monday", "26", "9,100"], ["Tuesday", "26", "9,100"], ["Wednesday", "26", "9,450"], ["Thursday", "26", "9,450"], ["Friday", "27", "9,450"]], "points": 30},
+      {"columns": [["Night", "Floors", "Paces"], ["Monday", "26", "9,100"], ["Tuesday", "26", "9,100"], ["Wednesday", "26", "9,450"], ["Thursday", "26", "9,450"], ["Friday", "26", "9,450"]], "points": 30},
       {"gap": 8},
-      {"text": "On Friday the claimant counted as he went. He would like it noted that he does not drink and that he said good evening to a lady at a typewriter on a landing where there is no landing.", "points": 32}
+      {"text": "From Wednesday the claimant also checked the garage, at the request of Building Services.", "points": 32}
     ],
     [
       {"title": "Settlement", "points": 46},
       {"line": true},
-      {"text": "$14.75 allowed, and a stool on each landing.", "points": 32},
-      {"text": "Building Services reports that twenty-six stools were delivered and that all twenty-seven are in place.", "points": 32},
-      {"text": "Mr. Dace has asked to keep the round. He says you get used to it, and that the tea is always hot. See also OKAFOR, box 3-B-6.", "points": 32},
+      {"text": "$14.75 allowed. One pair of shoes will be allowed each year.", "points": 32},
+      {"text": "Building Services has put a stool on every fifth landing.", "points": 32},
       {"stamp": "PAID", "points": 52}
     ]
   ] },
@@ -480,49 +403,45 @@
       {"line": true},
       {"columns": [["Item", "Clock, mantel, French"], ["Fault", "Stops"], ["Value", "$300"]], "points": 30},
       {"gap": 8},
-      {"text": "The clock stopped on delivery in 1931, at six minutes past five. It has been to four clockmakers. Each has found nothing wrong and been paid.", "points": 32},
-      {"text": "It runs perfectly well for any other clock's hands. With its own it goes to 5:06 and waits.", "points": 32}
+      {"text": "The clock was dropped by the movers in 1931. It runs, but stops every day at six minutes past five.", "points": 32},
+      {"text": "It has been to four clockmakers. Their bills are attached.", "points": 32}
     ],
     [
       {"title": "Expert Opinion", "points": 46},
       {"line": true},
-      {"text": "Mr. Bright, clockmaker, says a stopped clock has gone wrong, and this has not gone wrong. It is not late. In his opinion, it is early.", "points": 32},
-      {"text": "Asked early for what, he said he had only been hired for the clock.", "points": 32},
-      {"text": "Miss Ansel adds that when the house is quiet it can be heard ticking, though nothing in it moves. She counted. It is counting down.", "points": 32}
-    ],
-    [
-      {"title": "Further Clocks", "points": 46},
-      {"line": true},
-      {"text": "Following a notice in the trade press, 212 policyholders report clocks stopped at 5:06. The earliest is 1931. The latest is this morning.", "points": 32},
-      {"text": "They are not all in one place. If you mark them on a map and stand back, they have a sort of shape, with a gap in the middle. The gap is this building.", "points": 32},
-      {"text": "Our own clocks are all in good order.", "points": 32},
-      {"small": "TYPED FRIDAY, OCTOBER 17, 1986, 4:58 PM"},
-      {"hand": "Finish this Monday.   G.T.", "points": 52}
-    ]
-  ] },
-  "fire": { "name": "claim file, advance", "style": "typed", "size": [0.21, 0.28], "pages": [
-    [
-      {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
-      {"title": "Pell, Cornelius", "points": 46},
-      {"line": true},
-      {"columns": [["Claim", "Fire"], ["Date of claim", "January 8, 1955"], ["Date of fire", "February 2, 1955"]], "points": 30},
-      {"gap": 8},
-      {"text": "The claimant wishes to report a fire at his shop. It has not happened yet. He says the claims window is always so busy afterward.", "points": 32},
-      {"text": "He was told to come back when something had burned. He asked if we could let him have the form, at least, so as to get a start on it.", "points": 32}
-    ],
-    [
-      {"title": "February 2, 1955", "points": 46},
-      {"line": true},
-      {"text": "Two adjusters, one policeman and an engine from Ladder 9 attended the shop from noon. There was no fire. Mr. Pell served sandwiches and kept apologizing.", "points": 32},
-      {"text": "At 9 PM he closed the shop, thanked everybody, and went home, very embarrassed.", "points": 32},
-      {"text": "At 9:20 the adjusters found that the claim form, in the locked case, in the car, was ash. The case was not marked. It was cold.", "points": 32}
+      {"text": "Mr. Bright, clockmaker, finds one bent tooth on the hour wheel. The wheel catches once in twelve hours.", "points": 32},
+      {"text": "A new wheel would have to be cut by hand. He quotes $45.", "points": 32}
     ],
     [
       {"title": "Settlement", "points": 46},
       {"line": true},
-      {"text": "Under the policy, the Company is liable for loss by fire of 'the shop, its stock and its papers.' One paper: 2 cents. Paid.", "points": 32},
-      {"text": "Mr. Pell has sent another claim form. It is for the Records Division, all storeys, contents of. The date of loss has been left blank, he says, because he could not quite make it out.", "points": 32},
-      {"hand": "Turned down. It isn't fire. He's reading it wrong.   Ivy", "points": 52}
+      {"text": "Allowed: $45.00 for the wheel and $12.00 toward the earlier bills.", "points": 32},
+      {"small": "TYPED FRIDAY, OCTOBER 17, 1986"},
+      {"hand": "Mail on Monday.   G.T.", "points": 52}
+    ]
+  ] },
+  "fire": { "name": "claim file, refused", "style": "typed", "size": [0.21, 0.28], "pages": [
+    [
+      {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
+      {"title": "Pell, Cornelius", "points": 46},
+      {"line": true},
+      {"columns": [["Claim", "Fire"], ["Claim received", "January 8, 1955"], ["Date of fire", "February 2, 1955"]], "points": 30},
+      {"gap": 8},
+      {"text": "The claimant reported a fire at his shop. The date of the fire on the form was twenty-five days after we received it.", "points": 32},
+      {"text": "He was asked to correct the form and did not reply.", "points": 32}
+    ],
+    [
+      {"title": "February 2, 1955", "points": 46},
+      {"line": true},
+      {"text": "Two adjusters and a fire inspector waited at the shop from noon. Mr. Pell was there and seemed surprised to see them.", "points": 32},
+      {"text": "They found three cans of kerosene in the stock room. Mr. Pell said that they were for the heater. The shop has steam heat.", "points": 32}
+    ],
+    [
+      {"title": "Finding", "points": 46},
+      {"line": true},
+      {"text": "No fire occurred. Claim refused. The policy was canceled on February 3.", "points": 32},
+      {"text": "The file was sent to the Fire Marshal.", "points": 32},
+      {"stamp": "REFUSED", "points": 52}
     ]
   ] },
   "coffee": { "name": "workers' compensation", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -532,24 +451,22 @@
       {"line": true},
       {"columns": [["Position", "Supervisor, typing pool"], ["Injury", "Burn, tongue, slight"], ["Cause", "Coffee"], ["Date", "June 14, 1982"]], "points": 30},
       {"gap": 8},
-      {"text": "Mrs. Quill returned from two weeks at the shore, sat down at her desk, and drank from the cup she had left there.", "points": 32},
-      {"text": "She expected it to be cold. She expected, in fairness, worse than cold.", "points": 32}
+      {"text": "Mrs. Quill returned from two weeks' vacation and drank from a cup of coffee on her desk. It was much hotter than she expected.", "points": 32},
+      {"text": "She does not know who poured it.", "points": 32}
     ],
     [
       {"title": "Tests", "points": 46},
       {"line": true},
-      {"columns": [["Cup poured", "Temp., 1 hour", "1 week"], ["By Mrs. Quill", "Cool", "Regrettable"], ["By Miss Sloan", "Cool", "Regrettable"], ["By machine", "Cool", "Unchanged"], ["By the temp", "Hot", "Hot"]], "points": 30},
+      {"columns": [["Machine", "Poured at", "After 10 min"], ["Break room", "201 F", "168 F"], ["Reception", "182 F", "150 F"], ["Conference room", "180 F", "149 F"]], "points": 30},
       {"gap": 8},
-      {"text": "The temp was asked how she takes such trouble over it. She said she only thinks about the person coming back for it.", "points": 32},
-      {"text": "The committee found this very nice and moved to the next item. Several members have since admitted that they lay awake.", "points": 32}
+      {"text": "The machine in the break room heats above the maker's limit of 185 F.", "points": 32}
     ],
     [
       {"title": "Finding", "points": 46},
       {"line": true},
-      {"text": "Claim allowed, $6.00 and a new saucer. Staff are advised to test all coffee with a finger.", "points": 32},
-      {"text": "Staff are further advised that a cup poured by Ivy will keep for as long as somebody might still come back to it.", "points": 32},
-      {"hand": "So if it ever goes cold...   - Marjorie", "points": 52},
-      {"hand": "Don't.   D.Q.", "points": 52}
+      {"text": "Claim allowed, $6.00.", "points": 32},
+      {"text": "The thermostat in the break room machine has been replaced.", "points": 32},
+      {"hand": "Thank you. It is all right now.   D.Q.", "points": 52}
     ]
   ] },
   "telephone": { "name": "billing dispute", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -557,51 +474,49 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Extension 226", "points": 46},
       {"line": true},
-      {"columns": [["Account", "Internal exchange"], ["Subscriber", "None"], ["Calls, 1985", "9,125"]], "points": 30},
+      {"columns": [["Account", "Internal exchange"], ["Listed to", "No one"], ["Calls, 1985", "9,125"]], "points": 30},
       {"gap": 8},
-      {"text": "The telephone company bills us for an extension we do not have. It makes twenty-five calls a day, of about a minute each, all of them inside the building.", "points": 32},
-      {"text": "We asked for a list of the numbers called. It is the directory, in order, with each person rung shortly before they would have needed something.", "points": 32}
+      {"text": "The telephone company bills us for extension 226. It is not in our directory.", "points": 32},
+      {"text": "The account shows about twenty-five calls a day, all to other extensions in the building.", "points": 32}
     ],
     [
       {"title": "Sample of Calls", "points": 46},
       {"line": true},
-      {"columns": [["8:01", "100", "Your pen is under the blotter."], ["9:15", "101", "He'll say yes if you ask today."], ["11:40", "130", "Save it, dear. Now."], ["2:20", "114", "Mind the third step."], ["5:05", "all", "Time to go home."]], "points": 30},
+      {"columns": [["Time", "To", "Length"], ["8:01", "100", "1 min"], ["9:15", "101", "1 min"], ["11:40", "130", "2 min"], ["2:20", "114", "1 min"]], "points": 30},
       {"gap": 8},
-      {"text": "The last call on the list was made to all extensions at once, on October 17. It is the only time that has been done. The exchange is not able to do it.", "points": 32}
+      {"text": "Reception, Mr. Brandt, the typing pool and Records were asked about these calls. They remember them as calls from the temp.", "points": 32}
     ],
     [
       {"title": "Resolution", "points": 46},
       {"line": true},
-      {"text": "The bill is correct and has been paid. We asked whether the calls might be stopped. Miss Sloan said she would sooner stop the elevator.", "points": 32},
-      {"text": "The company's engineer rang 226 to test it. He was told that his wife was fine and that he should take the bridge.", "points": 32},
-      {"text": "He took the bridge.", "points": 32},
-      {"hand": "Try it yourself sometime. She likes to be asked.   - Marjorie", "points": 52}
+      {"text": "The telephone is on 27, on a desk beyond Records. The room is not assigned to a department.", "points": 32},
+      {"text": "The bill is correct and has been paid. A request to disconnect the line was sent on October 9, 1986.", "points": 32}
     ]
   ] },
-  "scarecrow": { "name": "workers' compensation", "style": "typed", "size": [0.21, 0.28], "pages": [
+  "scarecrow": { "name": "group policy", "style": "typed", "size": [0.21, 0.28], "pages": [
     [
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
-      {"title": "Employee No. 7", "points": 46},
-      {"small": "DELANEY FARM, GROUP POLICY 12-1180"},
+      {"title": "Delaney Farm", "points": 46},
+      {"small": "GROUP POLICY 12-1180"},
       {"line": true},
-      {"columns": [["Occupation", "Scarecrow"], ["Hours", "All"], ["Wages", "None"], ["Injury", "Lost an arm"]], "points": 30},
+      {"columns": [["Employees listed", "7"], ["Employees insured", "7"], ["Premium", "$2.10 each, monthly"]], "points": 30},
       {"gap": 8},
-      {"text": "The farmer insured 'all hands.' The scarecrow was on the payroll sheet by way of a joke in 1948 and has never been taken off.", "points": 32},
-      {"text": "The arm was lost in a gale while on duty. Legal has read the policy aloud three times and can find no way around it.", "points": 32}
+      {"text": "The farm insures all of its hands. Employee No. 7 has no name on the payroll sheet and has not drawn wages since 1948.", "points": 32},
+      {"text": "Visit requested.", "points": 32}
     ],
     [
-      {"title": "Hearing", "points": 46},
+      {"title": "Visit", "points": 46},
+      {"small": "MAY 1979"},
       {"line": true},
-      {"text": "The claimant was brought in on a cart and seated. It made an excellent impression. It was the only witness all week who did not interrupt.", "points": 32},
-      {"text": "Asked if it could still perform its duties, it did not reply. It was noted that no birds had come to the windowsills since it arrived, on any floor.", "points": 32},
-      {"text": "Allowed: one arm, and two weeks' vacation, never taken since 1948, or thirty-one years of back leave.", "points": 32}
+      {"text": "Six men work at the farm. Mr. Delaney explained that No. 7 is the scarecrow in the east field. His father added it to the sheet in 1948 as a joke, and it was typed again every year.", "points": 32},
+      {"text": "I saw the scarecrow. It has lost an arm.", "points": 32}
     ],
     [
-      {"title": "Follow-up", "points": 46},
+      {"title": "Correction", "points": 46},
       {"line": true},
-      {"text": "The farm writes that Employee No. 7 took its leave on Monday. The pole is there. The hat is gone from the peg.", "points": 32},
-      {"text": "They are not worried. It left a note of the days, scratched in the gate, and they add up. It is due back in the spring of 2010.", "points": 32},
-      {"stamp": "ON LEAVE", "points": 52}
+      {"text": "Employee No. 7 is removed from the policy as of June 1, 1979.", "points": 32},
+      {"text": "Premiums paid for No. 7 since 1948 are to be returned.", "points": 32},
+      {"stamp": "CORRECTED", "points": 52}
     ]
   ] },
   "table": { "name": "actuarial table", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -610,25 +525,21 @@
       {"title": "Mortality, Own Staff", "points": 46},
       {"small": "ACTUARIAL DEPARTMENT. CONFIDENTIAL. 1979"},
       {"line": true},
-      {"text": "The department was asked to practice on us. The new machine was given the names of all staff and asked for the expected last day of each.", "points": 32},
-      {"text": "It was intended as a bit of fun for the holiday party.", "points": 32}
+      {"text": "The new machine was tested with a list of our own staff. It was asked for the expected date of death of each person.", "points": 32},
+      {"text": "The list was used only because it was already on cards.", "points": 32}
     ],
     [
       {"title": "Results", "points": 46},
       {"line": true},
-      {"columns": [["Name", "Last day"], ["Brandt, H.", "10-17-86"], ["Okafor, I.", "10-17-86"], ["Pruitt, W.", "10-17-86"], ["Quill, D.", "10-17-86"], ["Sloan, M.", "10-17-86"], ["Talley, G.", "10-17-86"], ["All others", "10-17-86"], ["Ivy", "Not applicable"]], "points": 30},
+      {"columns": [["Name", "Date"], ["Brandt, H.", "10-17-86"], ["Okafor, I.", "10-17-86"], ["Pruitt, W.", "10-17-86"], ["Quill, D.", "10-17-86"], ["Sloan, M.", "10-17-86"], ["Talley, G.", "10-17-86"]], "points": 30},
       {"gap": 8},
-      {"text": "The cards were checked for errors and run again, then run on the machine at the bank. The bank asked us not to come back.", "points": 32}
+      {"text": "The other forty names have the same date. The cards were checked and run again, with the same result.", "points": 32}
     ],
     [
       {"title": "Interpretation", "points": 46},
       {"line": true},
-      {"text": "It was pointed out that the machine was not asked for dates of death. It was asked for the last day. It does not say of what.", "points": 32},
-      {"text": "The column headed CAUSE, which should give an illness, prints the same two words the whole way down. The department has decided to find them comforting.", "points": 32},
-      {"gap": 8},
-      {"hand": "WENT HOME", "points": 80, "center": true, "color": "26241f"},
-      {"gap": 8},
-      {"text": "The table is not to be shown to staff. Mr. Brandt has asked for a copy of the date.", "points": 32}
+      {"text": "The program does not work. It is likely to be printing the last date in its own calendar.", "points": 32},
+      {"text": "The programmer has been asked to look at it. Until then the table is withdrawn and should not be shown to staff.", "points": 32}
     ]
   ] },
   "luck": { "name": "claim file", "style": "typed", "size": [0.21, 0.28], "pages": [
@@ -636,85 +547,72 @@
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
       {"title": "Gamble, Norris", "points": 46},
       {"line": true},
-      {"columns": [["Item lost", "Luck"], ["Condition", "Good, used"], ["Value", "Claimant unsure"]], "points": 30},
+      {"columns": [["Item lost", "Sweepstakes ticket"], ["Number", "131313"], ["Value", "$250"]], "points": 30},
       {"gap": 8},
-      {"text": "First claim: lost in the mail.", "points": 32},
-      {"text": "Second claim: arrived, but the envelope held somebody else's gas bill.", "points": 32},
-      {"text": "Third claim: delivered by hand. The claimant was in the lobby when the fire doors closed on it.", "points": 32},
-      {"text": "Fourth claim: received March 13. The ink ran. This is a copy made from memory by the clerk, who has since lost a shoe.", "points": 32}
+      {"text": "The claimant says that he bought the winning ticket on March 2 and lost it before the draw. He has a letter from the shop where he bought it.", "points": 32},
+      {"text": "The first two copies of this claim were lost in the mail.", "points": 32}
     ],
     [
       {"title": "Assessment", "points": 46},
       {"line": true},
-      {"text": "A coin was tossed forty times. The claimant called every one wrong. This is roughly a trillion to one.", "points": 32},
-      {"text": "The department then offered him even money that he could not do it again. He couldn't. He owes the department six dollars.", "points": 32}
+      {"text": "The shop confirms that it sold the ticket and that Mr. Gamble buys one every week. It cannot confirm who bought this one.", "points": 32},
+      {"text": "Refused for lack of proof. The claimant was told that he could apply again.", "points": 32}
     ],
     [
-      {"title": "Settlement", "points": 46},
+      {"title": "Withdrawn", "points": 46},
       {"line": true},
-      {"text": "Agreed: $250. The check was lost. The second check was lost. The third was drawn on the one bank to fail that year.", "points": 32},
-      {"text": "The matter ended by itself. In June Mr. Gamble wrote that he had missed a train, a ferry and, by one minute, an elevator, and that on reading the next day's paper he would like to withdraw the claim and apologize to his luck.", "points": 32},
+      {"text": "In June Mr. Gamble wrote that he had found the ticket in a library book. The sweepstakes paid him on June 11.", "points": 32},
       {"hand": "Policy continued at his request.   - G.T.", "points": 52},
-      {"stamp": "FOUND", "points": 52}
+      {"stamp": "CLOSED", "points": 52}
     ]
   ] },
   "present": { "name": "correspondence", "style": "typed", "size": [0.21, 0.28], "pages": [
     [
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
-      {"title": "Whoever Is Present", "points": 46},
+      {"title": "Persons Present", "points": 46},
       {"small": "BENEFICIARY, POLICY 26-0417"},
       {"line": true},
-      {"text": "The Company is required to write to the beneficiary once a year. Letters are addressed as above and left on the front desk at closing.", "points": 32},
+      {"text": "The Company is required to write to the beneficiary once a year. As the beneficiary has no name, the letter is left on the front desk at closing.", "points": 32},
       {"columns": [["1932", "Letter gone by morning."], ["1933", "Letter gone by morning."], ["1934", "Reply received."]], "points": 30},
       {"gap": 8},
-      {"text": "The reply says thank you, all is well, and there is a step loose on the back stairs. There was.", "points": 32}
+      {"text": "The reply says that a step is loose on the back stairs. Building Services has repaired it.", "points": 32}
     ],
     [
-      {"title": "Persons Present", "points": 46},
-      {"small": "COUNTED AT EACH PAYMENT, UNDER CONDITION 2"},
+      {"title": "Count of Persons", "points": 46},
+      {"small": "TAKEN AT EACH PAYMENT, UNDER CONDITION 2"},
       {"line": true},
-      {"columns": [["Jan 1986", "112"], ["Apr 1986", "109"], ["Jul 1986", "96"], ["Oct 17, 5:05 PM", "104"], ["Oct 17, 5:06 PM", "1"], ["Jan 1987", "1"], ["Apr 1987", "1"], ["Tonight", "2"]], "points": 30},
+      {"columns": [["Jan 1986", "112"], ["Apr 1986", "109"], ["Jul 1986", "96"], ["Oct 1986", "104"]], "points": 30},
       {"gap": 8},
-      {"text": "Form letter follows. It is made out in advance, as the clerk may not be in.", "points": 32}
+      {"text": "The count is taken by reception at noon.", "points": 32}
     ],
     [
-      {"title": "To Whoever Is Present", "points": 46},
+      {"title": "Form Letter", "points": 46},
       {"line": true},
-      {"text": "Dear Sir or Madam,", "points": 32},
-      {"text": "Our records show that you are here.", "points": 32},
-      {"text": "You need do nothing. There is no form. The lights will find you, the coffee is on, and you are covered, in full, for as long as you care to stay.", "points": 32},
-      {"text": "Should you wish to look over your own file, it is kept in Aisle 9 with the others. You may find it already open.", "points": 32},
-      {"text": "Thank you for keeping us company.", "points": 32},
+      {"text": "To the persons present:", "points": 32},
+      {"text": "You are named as beneficiary of policy 26-0417 on the Vesper Building.", "points": 32},
+      {"text": "You do not need to do anything. If you change your address, please tell the Records Division, extension 114.", "points": 32},
       {"gap": 8},
-      {"text": "Yours, and so on,", "points": 32},
-      {"hand": "Ivy", "points": 80}
+      {"text": "Yours truly,", "points": 32},
+      {"text": "Vesper Mutual Assurance Co.", "points": 32}
     ]
   ] },
   "later": { "name": "memorandum", "style": "typed", "size": [0.21, 0.28], "pages": [
     [
       {"small": "VESPER MUTUAL ASSURANCE CO.     RECORDS DIVISION"},
-      {"title": "The Bottom Drawer", "points": 46},
+      {"title": "Cards in the Last Drawer", "points": 46},
       {"small": "W. PRUITT TO D. QUILL, MAY 1984"},
       {"line": true},
       {"text": "Dolores,", "points": 32},
-      {"text": "There are fourteen cards in the last drawer of the catalog, bottom right, that I did not order. They are your girls' typing, or somebody's. Properly done, nice margins.", "points": 32},
-      {"text": "I went to pull the files to match and there aren't any. Then I read the dates of birth.", "points": 32},
-      {"text": "Is this a joke? If so I don't mind. I'd just like to be told.", "points": 32}
+      {"text": "There are fourteen cards in the last drawer of the catalog, bottom right, that I did not order. There are no files to match them.", "points": 32},
+      {"text": "The dates of birth are wrong on all of them. Did the typing pool make these for practice?", "points": 32}
     ],
     [
       {"title": "Reply", "points": 46},
       {"small": "D. QUILL TO W. PRUITT"},
       {"line": true},
       {"text": "Walt,", "points": 32},
-      {"text": "Nobody in the pool typed them, and I have looked at everybody's e's.", "points": 32},
-      {"text": "The list was in my tray first thing, with a cup of coffee on it. It said: these ones haven't come up yet, but it would be nice if somewhere were expecting them.", "points": 32},
-      {"text": "I thought about it all day and I can't see the harm. Leave them where they are, would you? And maybe give the drawer a dust.", "points": 32},
-      {"hand": "Done. Left room at the back for more.   W.P.", "points": 52}
-    ]
-  ] },
-  "mine": { "name": "file", "style": "typed", "size": [0.21, 0.28], "paper": "d2b981", "pages": [
-    [
-      {"gap": 60}
+      {"text": "Nobody in the pool typed them. The type is not from any of our machines.", "points": 32},
+      {"text": "Please leave them where they are until I have asked Personnel.", "points": 32}
     ]
   ] }
 }

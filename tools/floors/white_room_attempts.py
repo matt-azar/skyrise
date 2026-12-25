@@ -90,7 +90,7 @@ def chandelier():
 
 
 def vase():
-    """A white vase of flowers that never opened quite right."""
+    """A white vase of flowers that have not quite opened."""
     parts = [lathe([[0, 0], [0.05, 0], [0.052, 0.012], [0.03, 0.03], [0.07, 0.11], [0.082, 0.17], [0.06, 0.23], [0.04, 0.26], [0.055, 0.29], [0.05, 0.29], [0.034, 0.262], [0, 0.262]], 0, 0, 0, "#f0f1ee r0.2", sides=28),
              lathe([[0.053, 0], [0.057, 0.004], [0.053, 0.008]], 0, 0.284, 0, GOLD), lathe([[0.083, 0], [0.086, 0.004], [0.083, 0.008]], 0, 0.166, 0, GOLD)]
     for i in range(13):
@@ -324,25 +324,25 @@ PROPS = [
     P("attempts_lining_three_north", "wr_attempts_lining_three_north", -13.975, -9.9), P("attempts_lining_dark", "wr_attempts_lining_dark", -13.975, -10.1, yaw=180),
     P("attempts_stand_one", "wr_attempts_stand", -3.1, 8.5, yaw=145),
     P("attempts_label_one", "document", -3.1, 8.5, yaw=145, y=1.22, text="white_room_attempts/one", standing=True),
-    P("attempts_bed", "wr_attempts_bed", -5.4, 13.68, yaw=180, **tag("BED?\nFor being\nput down on.", "It holds you up. That is all it does.", (0.75, 0.62, 1.07), acts="lie")),
-    P("attempts_table", "wr_attempts_table", -7.2, 6.3, **tag("TABLE?\nFlat, held up.", "Solid all the way through.", (0.4, 0.62, 0.63))),
-    P("attempts_chair", "wr_attempts_seat", -7.2, 5.3, **tag("CHAIR?\nA table with\none wall.", "", (0.27, 0.7, -0.2), 90)),
+    P("attempts_bed", "wr_attempts_bed", -5.4, 13.68, yaw=180, **tag("BED", "It is hard.", (0.75, 0.62, 1.07), acts="lie")),
+    P("attempts_table", "wr_attempts_table", -7.2, 6.3, **tag("TABLE", "It is solid.", (0.4, 0.62, 0.63))),
+    P("attempts_chair", "wr_attempts_seat", -7.2, 5.3, **tag("CHAIR", "", (0.27, 0.7, -0.2), 90)),
     P("attempts_plate", "wr_attempts_food", -7.2, 5.92, y=0.74),
-    P("attempts_flowers_block", "wr_attempts_vase", -6.98, 6.55, y=0.74, **tag("PLANT?\nAlready dead\nwhen placed.\nThis is correct.", "Four of its corners are petals.", (0.09, 0.21, 0.085), 15)),
-    P("attempts_armchair", "wr_attempts_armseat", -3.0, 11.6, yaw=-100, **tag("CHAIR, AGAIN?\nHas arms. Does\nnot use them.", "", (0.3, 0.7, 0.34))),
-    P("attempts_sofa", "wr_attempts_sofa", -9.0, 14.4, yaw=180, **tag("LONG CHAIR?\nFor one very\nlong guest.", "", (-0.92, 0.7, 0.34))),
-    P("attempts_side_west", "wr_attempts_small", -6.95, 14.62, yaw=180, **tag("BOX?\nKept near the\nhead. For fear?", "It does not open. It does not know it should.", (0.1, 0.5, 0.21))),
-    P("attempts_side_east", "wr_attempts_small", -3.85, 14.62, yaw=180, **tag("BOX?\nThere are\nalways two.", "It does not open either.", (0.1, 0.5, 0.21))),
+    P("attempts_flowers_block", "wr_attempts_vase", -6.98, 6.55, y=0.74, **tag("FLOWERS", "It is solid.", (0.09, 0.21, 0.085), 15)),
+    P("attempts_armchair", "wr_attempts_armseat", -3.0, 11.6, yaw=-100, **tag("ARMCHAIR", "", (0.3, 0.7, 0.34))),
+    P("attempts_sofa", "wr_attempts_sofa", -9.0, 14.4, yaw=180, **tag("SOFA", "", (-0.92, 0.7, 0.34))),
+    P("attempts_side_west", "wr_attempts_small", -6.95, 14.62, yaw=180, **tag("NIGHT\nTABLE", "It does not open.", (0.1, 0.5, 0.21))),
+    P("attempts_side_east", "wr_attempts_small", -3.85, 14.62, yaw=180, **tag("NIGHT\nTABLE", "It does not open.", (0.1, 0.5, 0.21))),
     P("attempts_lamp_west", "wr_attempts_lampblock", -6.95, 14.68, yaw=180, y=0.64),
     P("attempts_lamp_east", "wr_attempts_lampblock", -3.85, 14.68, yaw=180, y=0.64),
-    P("attempts_console", "wr_attempts_console", -6.2, 4.32, **tag("TABLE?\nThis one is\nfor walls.", "A table that needs a wall.", (-0.3, 0.72, 0.21))),
-    P("attempts_phone", "wr_attempts_phone", -6.2, 4.34, y=0.88, **tag("RINGS.\nThen someone\ntalks. We found\nno someone.", "There is nobody in it. You can tell by the weight.", (0.17, 0.02, 0.2), 0, acts="ring", prompt="Pick up the telephone")),
-    P("attempts_wardrobe", "wr_attempts_tall", -10.55, 12.0, yaw=90, **tag("ROOM?\nToo small.\nClothes live in it.", "Knock, knock. It gives the matter some thought.", (0.45, 1.45, 0.31), prompt="Knock")),
-    P("attempts_picture", "wr_attempts_picture", -9.2, 4.1, y=1.2, **tag("WINDOW?\nShows one place.\nNever the weather.", "It is a picture of gray, and very like.", (0.4, -0.05, 0.05), prompt="Look closely")),
-    P("attempts_person", "wr_attempts_person", -10.4, 5.4, yaw=110, **tag("PERSON?\nHolds still.\nThis was easy.", "It has nothing to add.", (0.19, 1.25, 0.12), prompt="Say hello")),
-    P("attempts_chandelier_block", "wr_attempts_lights", -6.4, 9.6, y=3.75, **tag("SUN?\nThey asked for\ntwenty small ones.", "", (0.1, -0.95, 0.38), 60)),
-    P("attempts_feet", "wr_attempts_feet", -4.05, 13.3, yaw=170, **tag("FEET?\nSpare.", "They are about your size.", (0.02, 0.1, 0.17), prompt="Try them on")),
-    P("attempts_door_block", "wr_attempts_door", -2.2, 4.62, yaw=-35, **tag("DOOR?\nWorks better\nin a wall.", "It opens onto the same room.", (0.3, 1.5, 0.07), prompt="Open the door")),
+    P("attempts_console", "wr_attempts_console", -6.2, 4.32, **tag("TABLE\nFor the wall", "It is solid.", (-0.3, 0.72, 0.21))),
+    P("attempts_phone", "wr_attempts_phone", -6.2, 4.34, y=0.88, **tag("TELEPHONE", "It is one solid piece.", (0.17, 0.02, 0.2), 0, prompt="Pick up the telephone")),
+    P("attempts_wardrobe", "wr_attempts_tall", -10.55, 12.0, yaw=90, **tag("WARDROBE", "It is solid.", (0.45, 1.45, 0.31), prompt="Knock")),
+    P("attempts_picture", "wr_attempts_picture", -9.2, 4.1, y=1.2, **tag("PICTURE", "It is painted gray.", (0.4, -0.05, 0.05), prompt="Look closely")),
+    P("attempts_person", "wr_attempts_person", -10.4, 5.4, yaw=110, **tag("GUEST", "It is made of three blocks.", (0.19, 1.25, 0.12), prompt="Knock")),
+    P("attempts_chandelier_block", "wr_attempts_lights", -6.4, 9.6, y=3.75, **tag("CEILING\nLIGHT", "", (0.1, -0.95, 0.38), 60)),
+    P("attempts_feet", "wr_attempts_feet", -4.05, 13.3, yaw=170, **tag("SHOES", "They are solid.", (0.02, 0.1, 0.17), prompt="Try them on")),
+    P("attempts_door_block", "wr_attempts_door", -2.2, 4.62, yaw=-35, **tag("DOOR", "It does not open.", (0.3, 1.5, 0.07), prompt="Open the door")),
     P("attempts_maker", "wr_attempts_maker", -8.9, 10.55, yaw=20),
     # Two.
     P("attempts_stand_two", "wr_attempts_stand", -12.45, 10.35, yaw=134),

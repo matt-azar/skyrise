@@ -81,7 +81,7 @@ static func _wire_radio(owner: GymBathsLockers, spot: Node3D) -> void:
 			tune.stop()
 		else:
 			tune.play()
-			Captions.say(owner, "The tape is labeled LAPS. Somebody timed the songs.")
+			Captions.say(owner, "The tape is labeled LAPS.")
 		button.prompt = "Press stop" if tune.playing else "Press play")
 
 

@@ -1,5 +1,5 @@
 extends Prop
-## A coin telescope that somebody has made free with a folded matchbook.
+## A coin telescope that works without a coin.
 
 const EYES := Vector3(0, 1.42, 0.2)
 const SWING := 50.0

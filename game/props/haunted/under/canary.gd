@@ -53,7 +53,7 @@ func feels() -> Vector3:
 			return (ghost as Node3D).global_position
 	var held := Hands.carried(self) as HauntedLantern
 	if held != null and held.is_spirit and held.global_position.distance_to(global_position) < 5.0:
-		# Behind the one who holds the light. That is all it will say.
+		# Behind the one who holds the light.
 		var house := HauntedHouse.of(self)
 		return house.player().global_position + house.player().camera.global_basis.z * 1.5
 	return Vector3.INF
@@ -70,7 +70,7 @@ func _process(delta: float) -> void:
 		if there.is_finite() != is_afraid:
 			is_afraid = there.is_finite()
 			if is_afraid:
-				Captions.say(self, "The canary stops. It is looking behind you.")
+				Captions.say(self, "The canary has stopped singing.")
 				_next = 1.5
 		if is_afraid:
 			var way := to_local(there)

@@ -1,7 +1,7 @@
 class_name HauntedTrickCabinet
 extends HauntedProp
 ## The medium's cabinet. Behind its curtain is a chair, and behind a loose panel
-## are the levers that worked her miracles. All but one of them have a wire.
+## are the levers that worked her effects. All but one of them have a wire.
 
 const Drapes := preload("res://game/props/hotel/curtains.gd")
 const WIDE := 1.36
@@ -34,7 +34,6 @@ func _ready() -> void:
 	rounded(Vector3(0.6, 0.56, 0.016), 0.005, Vector3.ZERO, "haunted_wood", _panel)
 	rounded(Vector3(0.48, 0.44, 0.022), 0.008, Vector3.ZERO, "haunted_wood", _panel)
 	_panel_handle = handle("Press the loose panel", Vector3(0.6, 0.56, 0.05), PANEL + Vector3(0, 0, 0.04), func(_by: Player) -> void: reveal())
-	HauntedHouse.behind_back(self, 41.0, Vector3(0, 1.2, 0.3), func() -> void: draw(false))
 	_show(0.0)
 	Blocks.light_from_probes(self)
 
@@ -65,7 +64,7 @@ func reveal() -> void:
 	revealed = true
 	sound("haunted_parlor_lever", PANEL, -4.0, 0.7)
 	create_tween().tween_property(_panel, ^"position:y", PANEL.y - 0.6, 0.9).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	Captions.say(self, "Six levers, and a great deal of piano wire.")
+	Captions.say(self, "Six levers with piano wire.")
 	fact("haunted_levers")
 	_show(1.0 if open else 0.0)
 
@@ -99,23 +98,7 @@ func pull(which: int) -> void:
 		"BELL":
 			sound("haunted_parlor_bell", Vector3(0, 2.2, 0), -9.0)
 		_:
-			_pull_nothing()
-
-
-## The sixth lever ends in the air. Something answers it all the same.
-func _pull_nothing() -> void:
-	Captions.say(self, "This one isn't connected to anything.")
-	await get_tree().create_timer(3.4, false).timeout
-	var house := HauntedHouse.of(self)
-	if house == null:
-		return
-	HauntedParlorFire.turn_blue(self, 12.0)
-	house.gutter(global_position, 14.0, 3.5)
-	var there := Vector3(-1.0, 1.4, 2.2)
-	house.tell(&"knock", {"at": to_global(there)})
-	for i: int in 3:
-		sound("haunted_parlor_rap", there, 0.0, 0.62)
-		await get_tree().create_timer(0.8, false).timeout
+			Captions.say(self, "This lever is not connected to anything.")
 
 
 func _show(amount: float) -> void:

@@ -70,8 +70,8 @@ func show_menu(data: Dictionary, chosen: int, best: Dictionary, on_air: bool) ->
 	for part: Dictionary in play.cast:
 		names.append(String(part.name))
 	_put(_text("With  " + ",  ".join(names) + ".", "serif", 27, INK), Vector2(LEFT, 340), WIDE)
-	_put(_text("Sound effects by  YOU.  The numbers below are on the props in front of you.", "serif_bold", 27, RUST), Vector2(LEFT, 384), WIDE)
-	var state := _text("ON THE AIR. The whole floor will hear this." if on_air else "REHEARSAL. Nobody can hear you.", "sign", 27, RUST if on_air else TEAL)
+	_put(_text("You make the sound effects. The numbers below are on the props in front of you.", "serif_bold", 27, RUST), Vector2(LEFT, 384), WIDE)
+	var state := _text("ON THE AIR. The whole floor will hear this." if on_air else "REHEARSAL. This does not go out on the air.", "sign", 27, RUST if on_air else TEAL)
 	_put(state, Vector2(LEFT, 452), WIDE)
 	_put(_text("[A] [D]  Choose      [Q]  %s      [Space]  Begin" % ("Rehearse instead" if on_air else "Go on the air"), "sign_light", 29, INK), Vector2(LEFT, 520), WIDE)
 	_show_legend(play.keys)
@@ -147,7 +147,7 @@ func run(delta: float, show: DramaShow) -> void:
 func show_hold() -> void:
 	_clear()
 	_put(_text("HOLD.", "deco", 84, RUST, true), Vector2(LEFT, 190), WIDE)
-	_put(_text("The play is over. The microphones are still open. Do not move.", "serif", 34, INK, true), Vector2(LEFT, 320), WIDE)
+	_put(_text("The play is over. Keep still until the microphones are shut.", "serif", 34, INK, true), Vector2(LEFT, 320), WIDE)
 
 
 ## The notice in tomorrow's paper.
@@ -164,8 +164,8 @@ func show_review(data: Dictionary, play: Dictionary, result: Dictionary) -> void
 	_put(_text(play.title, "serif", 29, RUST, true), Vector2(LEFT, 200), WIDE)
 	_put(_text(result.words, "serif", 36, INK, true), Vector2(LEFT + 60, 258), WIDE - 120)
 	_put(_text("On cue %d     Early %d     Late %d     Missed %d     Wrong %d" % [result.on_cue, result.early, result.late, result.missed, result.wrong], "serif", 28, INK, true), Vector2(LEFT, 452), WIDE)
-	_put(_text("%d of 100%s" % [result.score, ".  Your best yet." if result.is_best else ""], "hand", 48, PENCIL, true), Vector2(LEFT, 496), WIDE)
-	_put(_text("[Space]  Another", "sign_light", 28, INK, true), Vector2(LEFT, 566), WIDE)
+	_put(_text("%d of 100%s" % [result.score, ".  Your best score." if result.is_best else ""], "hand", 48, PENCIL, true), Vector2(LEFT, 496), WIDE)
+	_put(_text("[Space]  Choose another play", "sign_light", 28, INK, true), Vector2(LEFT, 566), WIDE)
 
 
 func flash_key(which: int, wrong: bool) -> void:

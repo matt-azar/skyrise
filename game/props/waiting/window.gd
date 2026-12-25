@@ -1,7 +1,7 @@
 class_name WaitingWindow
 extends Prop
 ## One of the eight service windows: a shutter, a lamp, a tray, a grille to talk
-## through and a stamp that falls by itself. The Bureau decides what it is for.
+## through and a stamp. The Bureau decides what it is for.
 
 const OPENING := Vector3(1.5, 1.15, 1.04) # Width, height and sill.
 const TRAY := Vector3(0, 1.052, 0.24)
@@ -89,7 +89,7 @@ func _make_counter() -> void:
 	part(WaitingKit.join([[Blocks.box_mesh(Vector3(0.36, 0.006, 0.24), "#a39d90 r0.3 m0.8"), WaitingKit.at(0, 0.0, 0)],
 		[Blocks.box_mesh(Vector3(0.36, 0.03, 0.008), "#a39d90 r0.3 m0.8"), WaitingKit.at(0, 0.012, 0.12)],
 		[Blocks.box_mesh(Vector3(0.12, 0.014, 0.012), "#5b574f r0.4 m0.6"), WaitingKit.at(0, 0.02, 0.128)]]), Vector3.ZERO, _tray)
-	# On the clerk's desk, an arm that has done this many times.
+	# On the clerk's desk.
 	_stamp = pivot(Vector3(0.42, 0.755, -0.3))
 	part(WaitingKit.join([[Blocks.box_mesh(Vector3(0.12, 0.02, 0.16), "#2a2520 r0.4"), WaitingKit.at(0, 0.01, 0)],
 		[Blocks.cylinder_mesh(Vector3(0.016, 0.17, 0.016), "#a39d90 r0.3 m0.8"), WaitingKit.at(0, 0.1, -0.05)]]), Vector3.ZERO, _stamp)
@@ -147,7 +147,7 @@ func _process(delta: float) -> void:
 	elif not _answers.is_empty():
 		_service.prompt = "Answer"
 	else:
-		_service.prompt = "Let them finish" if is_talking() and bureau.active() == number else bureau.prompt_at(number)
+		_service.prompt = "Skip ahead" if is_talking() and bureau.active() == number else bureau.prompt_at(number)
 	_lever.prompt = "Lower the shutter" if _wanted > 0.5 else "Raise the shutter"
 
 
@@ -228,11 +228,11 @@ func idle() -> void:
 	var bureau := WaitingBureau.of(self)
 	if number == 7:
 		_typing.stream_paused = true
-		Captions.say(self, "(The typing stops. Somebody waits for you to go away.)")
+		Captions.say(self, "(No answer.)")
 		get_tree().create_timer(7.0, false).timeout.connect(func() -> void: _typing.stream_paused = false)
 		return
 	if float(number) in _out(bureau):
-		Captions.say(self, "(Nobody. The board in the back says they're out.)")
+		Captions.say(self, "(No answer. The clerk is marked out.)")
 		return
 	var lines: Array = WaitingKit.data().clerks[number - 1].idle
 	var line: String = lines[_turn % lines.size()]

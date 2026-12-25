@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 108b7dd2e6879638387b296a469e0461 as f5d22b39b0a3659d1db1771597b858e5
+; built from 311c98aac73e012e276bcb1b73761830 as fa3d6f79369849e1c8c304f0f24ed857
 
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/metal_dark.tres" id="ext_2"]
@@ -7869,7 +7869,7 @@ reach = 4.0
 
 [node name="ForSale" parent="Props" unique_id=1785996148 instance=ExtResource("ext_53")]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -6.6, 0, 6.5)
-lines = [["FOR SALE", 0.13, 0.06, 1.33, 0.014, "#8c2f2b", "serif_bold"], ["THE HOLLIS", 0.07, 0.06, 1.18, 0.014, "#2b2d33", "serif_bold"], ["one like this", 0.07, 0.06, 1.07, 0.014, "#2b2d33", "script"]]
+lines = [["FOR SALE", 0.13, 0.06, 1.33, 0.014, "#8c2f2b", "serif_bold"], ["THE HOLLIS", 0.07, 0.06, 1.18, 0.014, "#2b2d33", "serif_bold"], ["three bedrooms", 0.07, 0.06, 1.07, 0.014, "#2b2d33", "script"]]
 
 [node name="SaleBrochure" parent="Props" unique_id=1616218439 instance=ExtResource("ext_25")]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -6.37, 1.09, 6.86)
@@ -8213,7 +8213,7 @@ bare = true
 
 [node name="BackWords" parent="Props" unique_id=1327406248 instance=ExtResource("ext_62")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 13.67)
-lines = [["SKY 1 OF 9", 0.22, -15.5, 1.7, 0.004, "#1d1d1f"], ["SKY 5 OF 9", 0.22, 2.2, 1.7, 0.004, "#1d1d1f"], ["SKY 9 OF 9", 0.22, 15.6, 1.7, 0.004, "#1d1d1f"], ["EVENING SIDE", 0.14, -10.5, 1.8, 0.004, "#1d1d1f"], ["THIS WAY UP", 0.14, 10.6, 1.8, 0.004, "#1d1d1f"], ["DO NOT KNOCK", 0.09, 4.4, 1.35, 0.004, "#1d1d1f"]]
+lines = [["SKY 1 OF 9", 0.22, -15.5, 1.7, 0.004, "#1d1d1f"], ["SKY 5 OF 9", 0.22, 2.2, 1.7, 0.004, "#1d1d1f"], ["SKY 9 OF 9", 0.22, 15.6, 1.7, 0.004, "#1d1d1f"], ["EVENING SIDE", 0.14, -10.5, 1.8, 0.004, "#1d1d1f"], ["THIS WAY UP", 0.14, 10.6, 1.8, 0.004, "#1d1d1f"], ["KEEP DRY", 0.09, 4.4, 1.35, 0.004, "#1d1d1f"]]
 
 [node name="LiminalBalloon" parent="Props" unique_id=570815797 instance=ExtResource("ext_26")]
 spots = [[4.9, -2.0, 0.0], [-11.6, 4.1, 0.0], [6.2, 2.1, 0.0], [12.2, 12.6, 1.0], [10.0, 14.3, 1.0]]

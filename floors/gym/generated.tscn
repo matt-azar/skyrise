@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from af278d8e47d6f74818b37a5432beb7c2 as 565e7fd58463b59e97c552dc9e1e3fc2
+; built from f8a53056ee63d6cb4f4a0cfaf17f67af as 31fca823b6378dcbf11068dbedb619b6
 
 [ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/glass.tres" id="ext_2"]
@@ -8809,8 +8809,8 @@ below = "D. MARROW"
 [node name="S1CourtNumber" parent="Props" unique_id=260950402 instance=ExtResource("ext_68")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.17, 8.75, -6.7)
 top = "RETIRED"
-big = "64"
-below = ""
+big = "23"
+below = "P. BELLAMY"
 
 [node name="S1CourtScorebook" parent="Props" unique_id=1475990496 instance=ExtResource("ext_18")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18.53, 4.744, -0.72)

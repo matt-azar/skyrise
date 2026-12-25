@@ -1,7 +1,7 @@
 class_name GreenhouseTeaTable
 extends GreenhouseLiving
 ## A cart with everything for tea: fill the kettle, light the burner, put leaves
-## in the pot, pour, wait, and drink. There are two cups. One is yours.
+## in the pot, pour, wait, and drink. There are two cups.
 
 const TOP := 0.82
 const BOIL := 14.0
@@ -13,7 +13,6 @@ const POT := Vector3(0.02, TOP, -0.06)
 const JUG := Vector3(-0.41, TOP, 0.16)
 const YOURS := Vector3(0.22, TOP, 0.12)
 const OTHER := Vector3(0.38, TOP, -0.12)
-const WARM: Array[String] = ["It is warm.", "Still warm. Nobody has come for it.", "Warm. A little has been drunk since last time.", "Warm, as if someone just set it down."]
 
 var water := false
 ## 0 is cold and 1 is boiling.
@@ -65,8 +64,8 @@ func _ready() -> void:
 	add_child(other)
 	handle("Touch the other cup", Vector3(0.14, 0.12, 0.14), OTHER + Vector3(0, 0.05, 0), func(_player: Player) -> void:
 		sound("greenhouse_tea_clink", OTHER, -16.0, 1.1)
-		Captions.say(self, WARM[(Garden.of(self).visits - 1) % WARM.size()]))
-	sign_words(Vector3(0.2, TOP + 0.0615, -0.208), 14.0, [["Tea at any hour", 0.027, 0.016], ["Pick your own. Leave the second cup.", 0.0155, -0.019]], Color("1f3d30"))
+		Captions.say(self, "The cup is warm."))
+	sign_words(Vector3(0.2, TOP + 0.0615, -0.208), 14.0, [["Tea at any hour", 0.027, 0.016], ["Pick your own leaves in this room.", 0.0155, -0.019]], Color("1f3d30"))
 	_stream = cylinder(0.0035, 0.1, Vector3.ZERO, "#cfe0e4 r0.05 a0.6")
 	_stream.visible = false
 	_boiling = loop("loop_greenhouse_kettle", KETTLE, -16.0, 9.0)
@@ -168,9 +167,9 @@ func _use_kettle(_player: Player) -> void:
 	elif heat > 0.8:
 		Captions.say(self, "Boiling. The pot has no leaves in it yet." if brewed == 0 else "Boiling. There is still tea in the pot.")
 	elif lit:
-		Captions.say(self, "It is getting there.")
+		Captions.say(self, "The water is not boiling yet.")
 	else:
-		Captions.say(self, "Cold. It could use a flame.")
+		Captions.say(self, "The kettle is cold. The burner is off.")
 
 
 func _full_can(held: Held) -> bool:
@@ -181,7 +180,7 @@ func _use_jug(_player: Player) -> void:
 	if _busy:
 		return
 	if water:
-		Captions.say(self, "Full to the brim. It was full before you poured, too.")
+		Captions.say(self, "The jug is full.")
 		return
 	_pour(_jug, JUG, Vector3(-0.474, TOP + 0.4, -0.06), -1.2, Vector3(-0.3, TOP + 0.39, -0.06), 0.09, _fill)
 
@@ -196,7 +195,7 @@ func _use_burner(_player: Player) -> void:
 	if _busy:
 		return
 	if not lit and not water:
-		Captions.say(self, "The kettle is empty. Water first.")
+		Captions.say(self, "The kettle is empty.")
 		return
 	lit = not lit
 	sound("greenhouse_tea_match" if lit else "click", KETTLE - Vector3(0, 0.1, 0), -10.0)
@@ -238,7 +237,7 @@ func _use_pot(player: Player) -> void:
 		tween.tween_property(lid, "position:y", 0.128, 0.25).set_delay(0.3)
 		_refresh(true)
 	elif leaves.is_empty():
-		Captions.say(self, "Clean and dry. The bushes are for picking.")
+		Captions.say(self, "The pot is empty. The tea bushes are in this room.")
 	else:
 		Captions.say(self, "%s, waiting for hot water." % GreenhouseTea.KINDS[leaves].leaves)
 

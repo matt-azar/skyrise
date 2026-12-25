@@ -2,7 +2,7 @@ extends Prop
 ## The break room radio. Turning the knob goes round the stations.
 
 const STATIONS: Array[String] = ["", "loop_hotel_radio_music", "loop_hotel_radio_weather", "loop_hotel_static", "loop_hotel_radio_numbers"]
-const SAYS: Array[String] = ["", "A dance band, far off.", "Rain all week. It does not say which week.", "Static.", "Numbers. They are reading out bays: twelve, zero, five, six."]
+const SAYS: Array[String] = ["", "A dance band.", "The weather. Rain until Friday.", "Static.", "A voice reading numbers."]
 
 var tuned := 0
 

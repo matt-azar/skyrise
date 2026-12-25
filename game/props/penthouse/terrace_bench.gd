@@ -41,7 +41,7 @@ func _ready() -> void:
 		kick.tween_property(_needle, "rotation:z", 0.1, 0.07)
 		kick.tween_property(_needle, "rotation:z", -0.42, 0.14)
 		kick.tween_property(_needle, "rotation:z", -0.35, 0.2)
-		Captions.say(self, "Sixty-one. Somebody has been breathing in here."))
+		Captions.say(self, "Sixty-one percent."))
 	_show()
 
 
@@ -75,7 +75,7 @@ func _make_drawer() -> void:
 		var packet := pivot(Vector3(-0.15 + i * 0.06, 0.012, 0.015 * (i % 2)), packets)
 		packet.rotation = Vector3(-1.1, 0.1 * (i % 3) - 0.1, 0)
 		rounded(Vector3(0.056, 0.078, 0.004), 0.0015, Vector3.ZERO, ["pent_cream", "#d8c090 r0.9", "#c8b48a r0.9"][i % 3], packet)
-		words(["MOON-\nFLOWER", "NIGHT\nSTOCK", "IVY"][i % 3], 0.011, Vector3(0, 0.012, 0.0024), Color("2f4a34"), "deco", packet)
+		words(["MOON-\nFLOWER", "NIGHT\nSTOCK", "PHLOX"][i % 3], 0.011, Vector3(0, 0.012, 0.0024), Color("2f4a34"), "deco", packet)
 	var seeds := handle("Take a packet of seeds", Vector3(0.38, 0.08, 0.2), Vector3(0, 0.03, -0.13), func(player: Player) -> void:
 		var held := Held.new(&"seeds", "Moonflower seeds", Vector3(0.056, 0.01, 0.078))
 		held.pose = Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(0.15, -0.16, -0.4))
@@ -102,9 +102,9 @@ func _tend(player: Player) -> void:
 		if CAN.pour(self, POT) and stage == 1:
 			stage = 2
 			fact("terrace_sown")
-			Captions.say(self, "Now it needs you to go away for a while.")
+			Captions.say(self, "The seed needs some time to come up.")
 	else:
-		Captions.say(self, ["Good dark soil. Nothing in it yet.", "Dry soil, one seed.", "Something is thinking about it.", "Two leaves.", "It is up, and it leans toward the door."][stage])
+		Captions.say(self, ["Potting soil. Nothing is planted in it.", "There is a seed in it. The soil is dry.", "The soil is wet.", "It has two leaves.", "A young moonflower."][stage])
 	_show()
 
 

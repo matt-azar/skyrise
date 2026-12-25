@@ -57,7 +57,7 @@ func _on_looked(player: Player) -> void:
 			has_key = true
 			_key.visible = true
 			return
-		Captions.say(self, "A ring where a key was. And, on second thoughts, the key.")
+		Captions.say(self, "There is a small key under the lamp.")
 	has_key = false
 	_key.visible = false
 	var held := Held.new(&"diary_key", "Small brass key", Vector3(0.03, 0.01, 0.05))

@@ -9,10 +9,10 @@
         { "small": "Letters and parcels", "center": true },
         { "line": true },
         { "text": "Dear guest," },
-        { "text": "Thank you for your letter. We have read it with care and put it with the others." },
-        { "text": "No stamp is needed. Nothing sent from this building has had far to go." },
+        { "text": "Your letter was collected at the lobby and has gone out with the evening mail." },
+        { "text": "Postage has been added to your bill." },
         { "gap": 10 },
-        { "hand": "Do write again." }
+        { "text": "The Front Desk" }
       ]
     ]
   },
@@ -24,8 +24,8 @@
     "pages": [
       [
         { "hand": "Thank you for the shoes.", "center": true },
-        { "hand": "I heard you walk up and down in them. You have a light step.", "center": true, "points": 44 },
-        { "hand": "2409", "center": true, "color": "7a2a22" }
+        { "hand": "The heel has been fixed too, I see.", "center": true, "points": 44 },
+        { "hand": "A. Pell, 2402", "center": true, "color": "7a2a22" }
       ]
     ]
   }

@@ -497,7 +497,7 @@ func _ask_titinius() -> float:
 			var cassius := battle.named("Cassius")
 			cassius.moved = true
 			cassius.struck = true
-			_tell("Cassius sees enemies everywhere, and stands."))
+			_tell("Cassius takes them for enemies and stays where he is."))
 	return 0.0
 
 
@@ -529,15 +529,15 @@ func _finish() -> float:
 	match battle.over:
 		RomeFieldBattle.End.DUSK:
 			line = "day_will_end"
-			text = "Nobody has anything. The day ends all the same."
+			text = "The day ends in a draw."
 		RomeFieldBattle.End.ROUT, RomeFieldBattle.End.HELD:
 			var rout := battle.over == RomeFieldBattle.End.ROUT
 			if battle.winner == 0:
 				line = "second_fight"
-				text = "Brutus has the field. The play has no line for this. The prompter has turned two pages at once." if rout else "Brutus holds the better ground at dusk. He would like to stop here."
+				text = "Brutus wins the battle. In the play he loses it." if rout else "Brutus holds the better ground at dusk."
 			else:
 				line = "sun_of_rome"
-				text = "A rout, as it is written." if rout else "Antony and Octavius hold the field, as it is written."
+				text = "Antony and Octavius win both camps, as in the play." if rout else "Antony and Octavius hold the field, as in the play."
 	_say(line)
 	_tell(text)
 	sound("rome_field_horn_low" if battle.winner != side else "rome_field_horn", Vector3.UP, -5.0)
@@ -741,7 +741,7 @@ func _ground_words(at: Vector2i) -> String:
 	if at in RomeFieldBattle.HILLS:
 		return "A hill. Strikes down from it take one more."
 	if at in RomeFieldBattle.MARSH:
-		return "Marsh. Slow going."
+		return "This is marsh. It takes longer to cross."
 	for whose: int in 2:
 		var camp := RomeFieldBattle.CAMPS[whose].find(at)
 		if camp >= 0 and battle.camps[whose][camp]:

@@ -66,8 +66,7 @@ func strike() -> void:
 			next = i
 			break
 	if next < 0:
-		sound("hotel_knock_back", Vector3(-0.3, TOP, 0), -8.0)
-		Captions.say(self, "Six nails, all flush. From inside: a very quiet knock.")
+		Captions.say(self, "All six nails are in.")
 		get_tree().create_timer(2.5).timeout.connect(func() -> void:
 			driven = [3, 3, 0, 0, 0, 0]
 			_show())
@@ -107,7 +106,7 @@ func _shave() -> void:
 			curl.position = Vector3(randf_range(-0.22, 0.24), 0.0, randf_range(-0.05, 0.1))
 			curl.rotation.y = randf() * TAU
 		if _planed == 8:
-			Captions.say(self, "Smooth as a condolence."))
+			Captions.say(self, "The board is smooth."))
 	push.tween_property(_plane, ^"position:x", 0.36, 0.4).set_trans(Tween.TRANS_SINE)
 	push.tween_callback(func() -> void: _moving = false)
 

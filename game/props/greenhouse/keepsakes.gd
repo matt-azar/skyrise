@@ -9,7 +9,7 @@ static func make(tree: Prop, number: int) -> Held:
 		0:
 			var button := _held("button", "Brass button", "Press", Vector3(0.07, 0.07, 0.025), func(player: Player) -> void:
 				Sounds.play(player, "button", Vector3.ZERO, -8.0)
-				_say(player, "It gives a little. It was never a coat's."))
+				_say(player, "It is an elevator button, for floor 61."))
 			_disc(tree, button, 0.034, 0.006, 0.034, 0.0, "#b8924a r0.3 m0.9")
 			_disc(tree, button, 0.027, 0.012, 0.034, 0.004, "#d8b46a r0.35 m0.8")
 			tree.words("61", 0.024, Vector3(0, 0.034, 0.0106), Color("2a1f14"), "serif_bold", button)
@@ -17,7 +17,7 @@ static func make(tree: Prop, number: int) -> Held:
 		1:
 			var pod := _held("seed", "Dry seed", "Shake", Vector3(0.05, 0.08, 0.05), func(player: Player) -> void:
 				Sounds.play(player, "greenhouse_tree_seed", Vector3.ZERO, -6.0)
-				_say(player, "Something inside is still loose."))
+				_say(player, "A seed rattles inside."))
 			var flora := Flora.new(3)
 			flora.blob(Vector3.UP * 0.036, Vector3(0.024, 0.036, 0.02), Color("6b4526"), 8, 12)
 			for i: int in 6:
@@ -32,7 +32,7 @@ static func make(tree: Prop, number: int) -> Held:
 			return pod
 		2:
 			var mitten := _held("mitten", "Child's mitten", "Hold", Vector3(0.1, 0.03, 0.14), func(player: Player) -> void:
-				_say(player, "Red wool, darned at the thumb. Still warm."))
+				_say(player, "Red wool, darned at the thumb."))
 			var wool := "#8c2f2a r0.95"
 			tree.rounded(Vector3(0.068, 0.024, 0.075), 0.011, Vector3(0, 0.014, -0.012), wool, mitten)
 			tree.rounded(Vector3(0.06, 0.023, 0.05), 0.0114, Vector3(0, 0.014, -0.045), wool, mitten)
@@ -43,19 +43,19 @@ static func make(tree: Prop, number: int) -> Held:
 			mitten.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0.35, 0)), mitten.pose.origin)
 			return mitten
 		3:
-			return _paper(tree, "slip", "Folded slip", Vector2(0.09, 0.11), "Lift the leaf\nwith two fingers.\nShe minds\nthe cold.", "hand", Color("23304a"), "\"Lift the leaf with two fingers. She minds the cold.\"")
+			return _paper(tree, "slip", "Folded slip", Vector2(0.09, 0.11), "Wipe the leaves\nwith a damp cloth.\nKeep it out of\ndrafts.", "hand", Color("23304a"), "\"Wipe the leaves with a damp cloth. Keep it out of drafts.\"")
 		4:
 			var marble := _held("marble", "Green marble", "Look through", Vector3(0.036, 0.036, 0.036), func(player: Player) -> void:
-				_say(player, "The whole tree, upside down. Someone is under it."))
+				_say(player, "The tree shows in it upside down."))
 			tree.ball(0.018, Vector3.UP * 0.018, "#4f9a78 r0.03 a0.55", marble)
 			tree.part(_swirl(), Vector3.UP * 0.018, marble)
 			return marble
 		5:
-			return _paper(tree, "ticket", "Ticket stub", Vector2(0.1, 0.055), "VERDIGRIS\nCONSERVATORY\nADMIT ONE", "serif_bold", Color("1f3d30"), "\"Keep this half to be let out.\"")
+			return _paper(tree, "ticket", "Ticket stub", Vector2(0.1, 0.055), "VERDIGRIS\nCONSERVATORY\nADMIT ONE", "serif_bold", Color("1f3d30"), "\"Verdigris Conservatory. Admit one.\"")
 		6:
 			var bird := _held("bird", "Tin bird", "Wind", Vector3(0.06, 0.06, 0.09), func(player: Player) -> void:
 				Sounds.play(player, "greenhouse_tree_bird", Vector3.ZERO, -8.0)
-				_say(player, "Four notes, and then it listens."))
+				_say(player, "It plays four notes."))
 			var flora := Flora.new(5)
 			flora.blob(Vector3(0, 0.03, 0), Vector3(0.018, 0.019, 0.03), Color("3f6b5c"), 7, 12)
 			flora.blob(Vector3(0, 0.051, 0.022), Vector3(0.013, 0.013, 0.014), Color("b0693c"), 6, 10)
@@ -68,7 +68,7 @@ static func make(tree: Prop, number: int) -> Held:
 			tree.part(flora.mesh(Flora.material(0.7, 0.0, 0.0)), Vector3.ZERO, bird)
 			bird.pose = Transform3D(Basis(Vector3.UP, -2.3), bird.pose.origin)
 			return bird
-	return _paper(tree, "label", "Plant label", Vector2(0.11, 0.06), "Hedera helix\n\"Ivy\"\nMoved upstairs", "serif", Color("ece6d2"), "\"Moved upstairs.\" It does not say when.", "#1f3d30 r0.5")
+	return _paper(tree, "label", "Plant label", Vector2(0.11, 0.06), "Hedera helix\nEnglish ivy\nMoved to 59", "serif", Color("ece6d2"), "\"Hedera helix. English ivy. Moved to 59.\"", "#1f3d30 r0.5")
 
 
 static func _held(id: String, title: String, verb: String, size: Vector3, use: Callable) -> Held:

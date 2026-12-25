@@ -1,12 +1,12 @@
 extends Prop
-## A fluorescent fixture that can't make up its mind. The rest are baked.
+## A worn fluorescent fixture that blinks once every minute or so. The rest are baked.
 
 @export var energy := 1.5
 @export var color := Color("dfeee6")
 
 var _light: OmniLight3D
 var _tube: MeshInstance3D
-var _next := 0.0
+var _next := 20.0
 var _on := true
 
 
@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 	if _next > 0.0:
 		return
 	_on = not _on
-	_next = randf_range(0.03, 0.09) if not _on else (randf_range(0.04, 0.2) if randf() < 0.6 else randf_range(1.5, 7.0))
+	_next = randf_range(0.03, 0.09) if not _on else (randf_range(0.04, 0.2) if randf() < 0.3 else randf_range(30.0, 90.0))
 	_show(_on)
 
 

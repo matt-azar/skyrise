@@ -3,56 +3,57 @@
     "name": "plaque", "style": "plaque", "size": [0.62, 0.44], "glow": 0.2,
     "pages": [[
       { "title": "This Building", "center": true }, { "line": true },
-      { "text": "was opened to all on the fourth of October, 1971, in the presence of its architect, Corwin Hale.", "center": true },
+      { "text": "was opened to the public on the fourth of October, 1971. It was designed by Corwin Hale.", "center": true },
       { "gap": 8 },
-      { "text": "84 floors. 5 elevators.\nNo two views alike.", "center": true },
+      { "text": "84 floors. 5 elevators.\n41,000 tons of steel.", "center": true },
       { "small": "Halvorsen Tate, Owners", "center": true }
     ]]
   },
   "welcome": {
     "name": "exhibition panel", "style": "deco", "size": [1.2, 0.86], "glow": 0.2,
     "pages": [[
-      { "text": "In 1965 this block was a parking lot, a laundry and a very good sandwich shop. Six years later it was the 9th tallest building in the city.", "points": 33 },
-      { "text": "It took 41,000 tons of steel, 11,200 panes of glass and, at the busiest, 2,300 people a day.", "points": 33 },
-      { "text": "Press a button on the model to find your floor. Everyone has one.", "points": 33 }
+      { "text": "In 1965 this block was a parking lot, a laundry and a sandwich shop. Six years later it was the 9th tallest building in the city.", "points": 33 },
+      { "text": "The tower took 41,000 tons of steel and 11,200 panes of glass. At the busiest, 2,300 people a day worked on it.", "points": 33 },
+      { "text": "Press a button on the model to light up a floor.", "points": 33 }
     ]]
   },
   "sights": {
     "name": "card of sights", "style": "plaque", "size": [0.2, 0.15],
     "pages": [[
       { "title": "Sights From Here", "center": true }, { "line": true },
-      { "columns": [["The Reader", "9 right, 13 up"], ["The Supper", "3 left, 20 up"], ["The Party", "14 right, 26 up"], ["The Left-On", "12 left, 9 up"], ["The Watcher", "very rare"]] },
+      { "columns": [["The Reader", "9 right, 13 up"], ["The Supper", "3 left, 20 up"], ["The Party", "14 right, 26 up"], ["The Left-On", "12 left, 9 up"], ["The Watcher", "25 right, 15 up"]] },
       { "line": true },
-      { "small": "After \"A Field Guide to Lit Windows.\" The rest of it is in the library, Penthouse.", "center": true }
+      { "small": "From \"A Field Guide to Lit Windows.\" There is a copy in the penthouse library.", "center": true }
     ]]
   },
   "brochure": {
     "name": "opening brochure", "style": "deco", "size": [0.2, 0.28],
     "pages": [[
       { "title": "Skyrise", "center": true, "points": 90 }, { "line": true },
-      { "text": "A whole city under one address.", "center": true }, { "gap": 24 },
-      { "text": "Offices. Shops. A theater. A hotel. A garden in the clouds. Come up and see us.", "center": true }, { "gap": 24 },
+      { "text": "Offices, shops, a theater, a hotel and a garden in one building.", "center": true }, { "gap": 24 },
+      { "text": "Offices to let from 600 square feet. Visitors are welcome in the lobby and on the mezzanine.", "center": true }, { "gap": 24 },
       { "small": "Opening Spring 1970", "center": true }
     ], [
       { "title": "By the numbers" }, { "line": true },
-      { "columns": [["Floors", "86"], ["Elevators", "6, high speed"], ["Doors", "4,118"], ["Stairs, foot to top", "2,013"], ["Visitors expected", "15,000 a day"], ["Visitors, first day", "1"]] },
+      { "columns": [["Floors", "84"], ["Elevators", "6, high speed"], ["Doors", "4,118"], ["Stairs, foot to top", "2,013"], ["Offices", "310"], ["Visitors expected", "15,000 a day"]] },
       { "gap": 20 },
-      { "text": "The mezzanine is open to the public at all hours. Please enjoy the fire." }
+      { "text": "The mezzanine is open to the public from 8 AM to 8 PM." }
     ]]
   },
   "visitors": {
     "name": "visitors' book", "style": "letter", "size": [0.24, 0.3],
     "pages": [[
       { "title": "Visitors" }, { "line": true },
-      { "hand": "Oct 4 - Very grand! Where is everybody?   M. Dunne", "points": 44 },
-      { "hand": "Oct 4 - Came for the ribbon. It was already cut.   Prentiss", "points": 44 },
-      { "hand": "Oct 5 - The model is wrong. It has our floor on it, and we haven't moved in yet.   Halvorsen Tate, 30", "points": 44 },
-      { "hand": "Oct 5 - Lovely stairs.", "points": 44 }
+      { "hand": "Oct 4 - A very fine building.   M. Dunne", "points": 44 },
+      { "hand": "Oct 4 - We missed the ribbon but enjoyed the tour.   Prentiss", "points": 44 },
+      { "hand": "Oct 5 - We move in on the 18th and look forward to it.   Halvorsen Tate, 30", "points": 44 },
+      { "hand": "Oct 5 - Lovely stairs.   Ivy", "points": 44 },
+      { "hand": "Oct 5 - The tea was good.   R. Costa", "points": 44 }
     ], [
       { "title": "Visitors" }, { "line": true },
-      { "hand": "Lovely stairs.   I.", "points": 44 }, { "hand": "Lovely stairs.   I.", "points": 44 }, { "hand": "Lovely stairs.   I.", "points": 44 },
+      { "hand": "Oct 6 - Visiting from Ohio.   The Barlows", "points": 44 }, { "hand": "Oct 6 - Could the model have a light in the lobby?   S. Roth", "points": 44 }, { "hand": "Oct 8 - School trip, 24 children.   Miss Avery", "points": 44 },
       { "gap": 20 },
-      { "hand": "Somebody else came up today. I moved a chair for them.   I.", "points": 44 }
+      { "hand": "Oct 9 - Good view of the park.   T. Keane", "points": 44 }
     ]]
   },
   "capsule_letter": {
@@ -60,8 +61,8 @@
     "pages": [[
       { "small": "12 May 1969" },
       { "text": "To whoever opens this," },
-      { "text": "The building opened this morning. The mayor spoke. We have put in what we thought you would lack: a coin, a menu, some music, a photograph of the crowd." },
-      { "text": "By your time it will surely be full of people. Do say hello to them for us." },
+      { "text": "The steel was finished this morning and the mayor spoke. We have put in a subway token, a lunch menu, a record and a photograph." },
+      { "text": "The names of the crew are painted on the beam downstairs." },
       { "hand": "Corwin Hale", "points": 60 }
     ]]
   },
@@ -69,9 +70,9 @@
     "name": "list of contents", "style": "typed", "size": [0.16, 0.21],
     "pages": [[
       { "title": "Contents" }, { "line": true },
-      { "columns": [["1", "Letter, sealed"], ["1", "Token, brass"], ["1", "Menu"], ["1", "Record, blank"], ["1", "Photograph, of"], ["", "this being read"]] },
+      { "columns": [["1", "Letter, sealed"], ["1", "Token, brass"], ["1", "Menu"], ["1", "Record"], ["1", "Photograph of"], ["", "the mezzanine"]] },
       { "gap": 10 },
-      { "hand": "Checked 1971, 1988, 2018. All present. Photo is still wet.", "points": 46 }
+      { "hand": "Checked 1971, 1988, 2018. All present.", "points": 46 }
     ]]
   },
   "obituary": {
@@ -79,8 +80,8 @@
     "pages": [[
       { "title": "Corwin Hale, 55, Architect Of Towers" }, { "line": true },
       { "small": "November 2, 1966" },
-      { "text": "Corwin Hale, whose design for an 80-story tower on the south edge of the park was to begin rising next spring, died at home on Sunday." },
-      { "text": "Colleagues said he had lately become preoccupied with the stairs. \"He kept adding a bridge,\" one said. \"We kept taking it out.\"" },
+      { "text": "Corwin Hale, whose design for an 84-story tower on the south edge of the park is to begin rising next spring, died at home on Sunday." },
+      { "text": "He trained in Chicago and opened his New York office in 1948. His other buildings include the Meridian Bank and two public libraries in Queens." },
       { "text": "He leaves no family. The drawings are complete." }
     ]]
   },
@@ -88,30 +89,30 @@
     "name": "\"The Tall Question\"", "style": "letter", "size": [0.3, 0.22],
     "pages": [[
       { "title": "3. Rising" },
-      { "text": "Steel reached the 58th floor in May 1968, only ten weeks after the hole was dug. No one has explained this. The foreman's log says the crews arrived each morning to find it further along." }
+      { "text": "Steel reached the 58th floor in May 1968. Two cranes worked from six in the morning, and most of the beams were bolted within a day of leaving the truck." }
     ], [
-      { "title": "4. The Sixth Car" },
-      { "text": "Hale drew six elevators. Five were installed. The sixth shaft was closed at the lobby and does not appear on later plans, though the motor room was billed for six motors until 1983." }
+      { "title": "4. The Elevators" },
+      { "text": "Hale drew six elevators. Five were installed. The owners used the space of the sixth for pipes and cables, which saved $210,000." }
     ], [
       { "title": "5. Opening" },
-      { "text": "The tower opened in October 1971 (some sources give 1969 or 1970). All of them describe the same weather." }
+      { "text": "The tower opened in October 1971, eighteen months late. A strike and a shortage of window glass were to blame." }
     ]]
   },
   "note": {
     "name": "note", "style": "note", "size": [0.13, 0.13],
     "pages": [[
       { "text": "Quiet please.", "points": 64 },
-      { "text": "Not a rule. Just listen." }
+      { "text": "People are reading." }
     ]]
   },
   "menu": {
     "name": "cafe menu", "style": "deco", "size": [0.16, 0.24],
     "pages": [[
       { "title": "The Overlook", "center": true }, { "line": true },
-      { "columns": [["Tea", "On the house"], ["Croissant", "On the house"], ["A window seat", "On the house"], ["Conversation", "Out today"]] },
+      { "columns": [["Tea", "Free"], ["Croissant", "Free"], ["Jukebox", "Free"], ["Chess", "Free"]] },
       { "gap": 24 },
-      { "text": "Records are free. Telescope tokens are in the dish.", "center": true },
-      { "small": "White moves first.", "center": true }
+      { "text": "Telescope tokens are in the dish.", "center": true },
+      { "small": "Open 8 AM to 8 PM", "center": true }
     ]]
   }
 }

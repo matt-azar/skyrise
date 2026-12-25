@@ -1,0 +1,38 @@
+{
+  "bottles": [
+    { "id": "gin", "name": "Dry gin", "maker": "NORTH STAR", "glass": "#4f8f78", "label": "#efe6cc", "color": "#eef4f0", "tint": 0.05, "tall": 0.17, "wide": 0.036 },
+    { "id": "vodka", "name": "Vodka", "maker": "COLD DECK", "glass": "#a9c4cc", "label": "#7c1e26", "color": "#f2f6f8", "tint": 0.05, "tall": 0.19, "wide": 0.033 },
+    { "id": "rye", "name": "Rye whiskey", "maker": "OLD MARKER", "glass": "#8a4a16", "label": "#e6d2a0", "color": "#b8691e", "tint": 1.0, "tall": 0.14, "wide": 0.042 },
+    { "id": "rum", "name": "White rum", "maker": "TRADE WIND", "glass": "#c9c09a", "label": "#2f7f86", "color": "#f3eed8", "tint": 0.2, "tall": 0.18, "wide": 0.035 },
+    { "id": "tequila", "name": "Tequila", "maker": "DRY LAKE", "glass": "#b99a3a", "label": "#efe6cc", "color": "#efe0a8", "tint": 0.3, "tall": 0.13, "wide": 0.044 },
+    { "id": "brandy", "name": "Brandy", "maker": "MARLOWE", "glass": "#6a2f12", "label": "#1b2340", "color": "#a4541a", "tint": 1.0, "tall": 0.12, "wide": 0.047 },
+    { "id": "dry", "name": "Dry vermouth", "maker": "BIANCA", "glass": "#5c7a4a", "label": "#f2ecd6", "color": "#efe9c0", "tint": 0.4, "tall": 0.2, "wide": 0.034 },
+    { "id": "sweet", "name": "Sweet vermouth", "maker": "ROSSA", "glass": "#5a1a16", "label": "#d9a441", "color": "#7a1f14", "tint": 1.2, "tall": 0.2, "wide": 0.034 },
+    { "id": "orange", "name": "Orange liqueur", "maker": "SUNDOWN", "glass": "#c8641c", "label": "#f2ecd6", "color": "#f0b25a", "tint": 0.5, "tall": 0.12, "wide": 0.044 },
+    { "id": "apricot", "name": "Apricot brandy", "maker": "ORCHARD 9", "glass": "#c97a2a", "label": "#7c1e26", "color": "#ee8a2c", "tint": 1.3, "tall": 0.15, "wide": 0.04 },
+    { "id": "blue", "name": "Blue curacao", "maker": "SECOND MOON", "glass": "#1c57c8", "label": "#efe6cc", "color": "#1f6ff0", "tint": 1.8, "tall": 0.16, "wide": 0.038 },
+    { "id": "lemon", "name": "Lemon juice", "maker": "LEMON", "glass": "#d9cf7a", "label": "#efe6cc", "color": "#f4ec9c", "tint": 0.6, "cloudy": true, "tall": 0.14, "wide": 0.033 },
+    { "id": "lime", "name": "Lime juice", "maker": "LIME", "glass": "#9cbf6a", "label": "#efe6cc", "color": "#d6ecaa", "tint": 0.6, "cloudy": true, "tall": 0.14, "wide": 0.033 },
+    { "id": "syrup", "name": "Sugar syrup", "maker": "SYRUP", "glass": "#cfd2c4", "label": "#efe6cc", "color": "#f8f4e6", "tint": 0.1, "tall": 0.14, "wide": 0.033 },
+    { "id": "grenadine", "name": "Grenadine", "maker": "GRENADINE", "glass": "#a3182a", "label": "#efe6cc", "color": "#d0142c", "tint": 2.6, "tall": 0.14, "wide": 0.033 },
+    { "id": "bitters", "name": "Bitters", "maker": "BITTERS", "glass": "#3a2012", "label": "#f2ecd6", "color": "#6a2410", "tint": 3.0, "dash": true, "tall": 0.1, "wide": 0.023 }
+  ],
+  "soda": { "id": "soda", "name": "Soda gun", "color": "#f2f8f8", "tint": 0.02, "fizz": true },
+  "glasses": {
+    "martini": { "name": "Martini glass", "ounces": 5.0 },
+    "coupe": { "name": "Coupe", "ounces": 5.0 },
+    "rocks": { "name": "Short glass", "ounces": 5.5 },
+    "tall": { "name": "Tall glass", "ounces": 8.0 }
+  },
+  "garnishes": { "olive": "Olives", "cherry": "Cherry", "orange": "Orange slice", "mint": "Mint", "peel": "Peel, over a flame" },
+  "recipes": [
+    { "id": "martini", "name": "Martini", "parts": { "gin": 2.0, "dry": 0.5 }, "method": "stirred", "glass": "martini", "ice": false, "garnish": "olive", "line": "Gin, dry vermouth and olives." },
+    { "id": "old_fashioned", "name": "Old Fashioned", "parts": { "rye": 2.0, "syrup": 0.25, "bitters": 0.1 }, "method": "stirred", "glass": "rocks", "ice": true, "garnish": "orange", "line": "Rye with a little sugar and bitters." },
+    { "id": "sour", "name": "Whiskey Sour", "parts": { "rye": 2.0, "lemon": 0.75, "syrup": 0.75 }, "method": "shaken", "glass": "rocks", "ice": true, "garnish": "cherry", "line": "Rye, lemon and sugar." },
+    { "id": "tail_light", "name": "Tail Light", "parts": { "vodka": 1.5, "lime": 0.5, "grenadine": 0.5, "soda": 3.0 }, "method": "shaken", "glass": "tall", "ice": true, "garnish": "cherry", "line": "Vodka, lime and grenadine, topped with soda." },
+    { "id": "dry_lake", "name": "Dry Lake", "parts": { "tequila": 2.0, "lime": 1.0, "orange": 0.75 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "orange", "line": "Tequila, lime and orange liqueur." },
+    { "id": "second_moon", "name": "Second Moon", "parts": { "rum": 1.5, "blue": 0.75, "lime": 0.75 }, "method": "shaken", "glass": "martini", "ice": false, "garnish": "mint", "line": "Rum, lime and blue curacao." },
+    { "id": "marlowes_rule", "name": "Marlowe's Rule", "parts": { "brandy": 1.5, "sweet": 1.0, "bitters": 0.1 }, "method": "stirred", "glass": "rocks", "ice": true, "garnish": "cherry", "line": "Brandy, sweet vermouth and bitters." },
+    { "id": "perihelion", "name": "Perihelion", "parts": { "gin": 1.5, "apricot": 1.0, "lemon": 0.75, "grenadine": 0.25 }, "method": "shaken", "glass": "coupe", "ice": false, "garnish": "peel", "line": "Gin, apricot and lemon, with a flamed peel." }
+  ]
+}

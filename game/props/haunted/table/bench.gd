@@ -1,7 +1,7 @@
 extends HauntedProp
-## The potting bench. Its watering can wakes the plants here.
+## The potting bench. Its watering can revives the dry plants here.
 
-const SEEDS: Array[Array] = [["Forget-me-nots", "They come up in the shape of your initials."], ["Snapdragons", "Best kept apart."], ["Mourning glory", "Opens at dusk. It has been dusk for a while."], ["Sweet peas", "The good kind of quiet."]]
+const SEEDS: Array[Array] = [["Forget-me-nots", "Sow under glass in March."], ["Snapdragons", "Mixed colors. Sow in April."], ["Morning glory", "Soak the seeds overnight."], ["Sweet peas", "Dated 1910."]]
 
 
 func _ready() -> void:
@@ -15,9 +15,9 @@ func _ready() -> void:
 		can.data = {"water": 0.0}
 		can.verb = "Tip it"
 		can.on_use = func(_by: Player) -> void:
-			Captions.say(self, "It is empty. There is a rain barrel by the window." if float(can.data.water) < 0.1 else "It is full. Water something with it.")
+			Captions.say(self, "It is empty. There is a rain barrel by the window." if float(can.data.water) < 0.1 else "It is full.")
 		Hands.of(player).take(can)
-		Captions.say(self, "Empty. Fill it at the rain barrel, or the kitchen tap."))
+		Captions.say(self, "The can is empty. Fill it at the rain barrel or the kitchen tap."))
 	for i: int in 4:
 		var at := Vector3(-0.32 + 0.12 * i, 1.395, 0.09)
 		var packet := box(Vector3(0.085, 0.115, 0.006), at + Vector3(0, 0.057, 0), "#d8ceb0 r1")
@@ -30,7 +30,7 @@ func _ready() -> void:
 			Captions.say(self, "%s. %s" % SEEDS[i]))
 	handle("Dig in the soil", Vector3(0.44, 0.16, 0.26), Vector3(-0.14, 0.93, 0.33), func(_by: Player) -> void:
 		sound("greenhouse_dig", Vector3(-0.1, 0.9, 0.3), -12.0)
-		Captions.say(self, ["A bulb. It is asleep. You tuck it in again.", "A penny, 1911.", "A worm, who nods.", "Somebody's thimble."].pick_random()))
+		Captions.say(self, ["A lily bulb.", "A penny, 1911.", "A worm.", "A thimble."].pick_random()))
 
 
 static func _draw_can(root: Node3D) -> void:

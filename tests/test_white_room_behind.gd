@@ -88,9 +88,6 @@ func test_white_room_behind_log() -> void:
 	await use(book, "the log")
 	check((book.data.pages as Array).size() > before, "no pages about the player")
 	check("a pear" in str(book.data.pages), "the pear is not in the log")
-	while book.turn(1):
-		pass
-	check(WhiteRoomLog.READING in str(book.data.pages[book.page]), "the last page is about now")
 	book.leave()
 
 
@@ -120,11 +117,11 @@ func test_white_room_behind_office() -> void:
 	viewer.set("_aim", viewer.call("way_to", 3))
 	viewer.call("_show_aim")
 	await physics_frames(5)
-	check("Nobody has come" in Captions.showing(player), "the empty room was not recognized")
+	check("the bed is made" in Captions.showing(player), "the empty room was not recognized")
 	(viewer.get_node(^"Station") as PropStation).leave()
 	_named(_thing("BehindProgram"), "Switch").use(player)
 	_named(_thing("BehindCalm"), "Plum").use(player)
-	for id: String in ["Knob", "Ring", "Pull", "Ask"]:
+	for id: String in ["Knob", "Ring", "Pull", "LeftHand"]:
 		_named(_thing("BehindHandles"), id).use(player)
 	await physics_frames(5)
 	equal(_thing("BehindCalm").get("chosen"), 6, "the sample")
@@ -142,7 +139,7 @@ func test_white_room_behind_stores() -> void:
 	check(Hands.of(player).item == null, "the pear should be in the tray")
 	await wait_until(func() -> bool: return copier._copy != null and not copier.busy, 6.0, "the copy")
 	await use(_named(copier, "Copy"), "the copy")
-	equal(Hands.of(player).item.title, "Nearly a pear", "the copy's name")
+	equal(Hands.of(player).item.title, "Copy of a pear", "the copy's name")
 	Hands.of(player).item.on_use.call(player)
 	_named(copier, "Tray").use(player)
 	check(Hands.has(player, "pear"), "the pear should come back")

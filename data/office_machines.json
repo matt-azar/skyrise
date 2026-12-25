@@ -1,23 +1,23 @@
 {
   "items": {
-    "stapler": { "title": "Stapler", "verb": "Staple", "sound": "stapler", "volume": -8, "says": ["", "", "It is stapling nothing to nothing.", ""] },
+    "stapler": { "title": "Stapler", "verb": "Staple", "sound": "stapler", "volume": -8, "says": [""] },
     "snow_globe": { "title": "Snow globe", "verb": "Shake" },
-    "rubber_band_ball": { "title": "Rubber band ball", "verb": "Bounce", "sound": "paper_bin", "volume": -16, "pitch": 1.6, "says": ["", "Somebody had a lot of quiet afternoons."] },
-    "mitten": { "title": "Left mitten", "verb": "Look inside", "sound": "page", "volume": -18, "says": ["A child's, for the left hand. The label says IVY."] },
-    "mints": { "title": "Tin of mints", "verb": "Eat one", "sound": "bite", "volume": -12, "says": ["Peppermint.", "Still fresh.", "There are as many as before."] },
+    "rubber_band_ball": { "title": "Rubber band ball", "verb": "Bounce", "sound": "paper_bin", "volume": -16, "pitch": 1.6, "says": [""] },
+    "mitten": { "title": "Left mitten", "verb": "Look inside", "sound": "page", "volume": -18, "says": ["A child's mitten, for the left hand. The label says age 6."] },
+    "mints": { "title": "Tin of mints", "verb": "Eat one", "sound": "bite", "volume": -12, "says": ["Peppermint."] },
     "harmonica": { "title": "Harmonica", "verb": "Play", "sound": "harmonica", "volume": -8, "says": [""] },
     "flashlight": { "title": "Flashlight", "verb": "Switch on" },
-    "room_key": { "title": "Key to 30½", "verb": "Look closer", "sound": "ice_drop", "volume": -22, "says": ["The tag says 30½. The elevator has no button for that."] },
-    "paper_crown": { "title": "Paper crown", "verb": "Try it on", "sound": "page", "volume": -14, "says": ["It fits.", "It was already warm."] },
-    "golf_ball": { "title": "Golf ball", "verb": "Roll it", "sound": "click", "volume": -14, "pitch": 0.8, "says": ["Number 4. The first three went out a window that does not open."] },
+    "room_key": { "title": "Key to 30½", "verb": "Look closer", "sound": "ice_drop", "volume": -22, "says": ["The tag says 30½."] },
+    "paper_crown": { "title": "Paper crown", "verb": "Try it on", "sound": "page", "volume": -14, "says": ["It fits."] },
+    "golf_ball": { "title": "Golf ball", "verb": "Roll it", "sound": "click", "volume": -14, "pitch": 0.8, "says": ["Number 4."] },
     "answer_ball": { "title": "Answer ball", "verb": "Ask it" },
     "stress_ball": { "title": "Stress ball", "verb": "Squeeze" },
     "calculator": { "title": "Calculator", "verb": "Press plus one" },
     "music_box": { "title": "Music box", "verb": "Turn the crank" },
-    "desk_bell": { "title": "Desk bell", "verb": "Ring", "sound": "order_bell", "volume": -10, "pitch": 1.3, "says": ["", "", "Nobody comes."] },
-    "dice": { "title": "Pair of dice", "verb": "Roll", "sound": "ice_drop", "volume": -16, "pitch": 0.7, "says": ["Three and four.", "Three and four.", "Three and four. Again."] },
-    "name_badge": { "title": "Name badge", "verb": "Turn it over", "sound": "page", "volume": -18, "says": ["On the back: first day. The date is tomorrow's."] },
-    "left_shoe": { "title": "Left shoe", "verb": "Look inside", "sound": "page", "volume": -18, "says": ["Size 10. Resoled twice. No sign of the right one."] },
+    "desk_bell": { "title": "Desk bell", "verb": "Ring", "sound": "order_bell", "volume": -10, "pitch": 1.3, "says": [""] },
+    "dice": { "title": "Pair of dice", "verb": "Roll", "sound": "ice_drop", "volume": -16, "pitch": 0.7, "says": ["Three and four.", "Two and five.", "Six and one.", "Double two.", "Three and six."] },
+    "name_badge": { "title": "Name badge", "verb": "Turn it over", "sound": "page", "volume": -18, "says": ["The pin on the back is bent."] },
+    "left_shoe": { "title": "Left shoe", "verb": "Look inside", "sound": "page", "volume": -18, "says": ["Size 10. It has been resoled twice."] },
     "whiskey_glass": { "title": "Heavy glass", "verb": "Tap it", "sound": "ice_drop", "volume": -20, "says": [""] },
     "clicker": { "title": "Clicker", "verb": "Next slide" }
   },
@@ -52,66 +52,66 @@
   },
   "slides": [
     { "cover": "Quarter Four Outlook", "under": "Halvorsen Tate, Level 30, Skyrise" },
-    { "title": "Where we are", "points": ["Level 30", "Ahead of plan", "The plan was revised to match"] },
-    { "title": "People in the office", "bars": [["Aug", 48], ["Sep", 41], ["Oct", 27], ["Nov", 9], ["Dec", 1]] },
-    { "title": "What clients tell us", "points": ["\"Always answers.\"", "\"Never the same person, never a different voice.\"", "\"We did not know you were still there.\""] },
-    { "title": "Tenant satisfaction", "big": "100%", "under": "One response. Thank you for filling it in." },
-    { "title": "Next steps", "points": ["Water the plants", "Lock Records before six", "Do not book the room next to this one"] },
-    { "cover": "Questions?", "under": "Please wait until you are asked." }
+    { "title": "Where we are", "points": ["Revenue up 3 percent", "Four new clients", "Osgood contract signed"] },
+    { "title": "People on the floor", "bars": [["Aug", 48], ["Sep", 44], ["Oct", 40], ["Nov", 34], ["Dec", 31]] },
+    { "title": "What clients tell us", "points": ["\"Letters are answered quickly.\"", "\"Hard to reach by phone in the afternoon.\"", "\"Clear monthly statements.\""] },
+    { "title": "Client satisfaction", "big": "86%", "under": "24 of 28 clients replied." },
+    { "title": "Next steps", "points": ["Close the books by the 14th", "Hire two people for Accounts", "Replace the copier"] },
+    { "cover": "Questions?", "under": "Copies of these slides are at the front desk." }
   ],
   "books": [
     {
       "id": "book_ledgers", "title": "The Quiet Ledger", "by": "M. Halvorsen", "color": "#23344c r0.7",
       "pages": [
-        [{ "gap": 160 }, { "title": "The Quiet Ledger", "center": true }, { "text": "On keeping accounts for people who are not coming back", "center": true }, { "gap": 240 }, { "small": "Privately printed for the staff of Halvorsen Tate", "center": true }],
-        [{ "title": "1. The empty column" }, { "text": "Every honest ledger has a column with nothing in it. Do not remove it. A clerk who removes the empty column will spend the rest of the year finding out what it was for." }, { "text": "My father ruled his by hand and never wrote there. When I asked, he said it was for the other party. I asked which. He said that was what the column was for." }],
-        [{ "title": "2. Balancing" }, { "text": "The books must close each night. If they are short, look again. If they are over, look behind you." }, { "text": "In forty years I have been over eleven times, always by the same small sum. I set it aside in an envelope. The envelope has been collected, but not by me, and there was a receipt." }],
-        [{ "title": "3. Handing over" }, { "text": "Leave the desk as you would wish to find it. Sharpen one pencil. Wind the clock. Write the last figure clearly, since somebody will begin from it." }, { "gap": 24 }, { "text": "Then go home, and try not to count the stairs." }]
+        [{ "gap": 160 }, { "title": "The Quiet Ledger", "center": true }, { "text": "Notes on bookkeeping for a small firm", "center": true }, { "gap": 240 }, { "small": "Privately printed for the staff of Halvorsen Tate", "center": true }],
+        [{ "title": "1. Ruling the page" }, { "text": "Use one page for each client. Rule five columns: date, item, received, paid and balance. Leave the last column empty until the end of the day." }, { "text": "Write in ink. If a figure is wrong, draw one line through it and put the right one above. Never scrape out a mistake, because an auditor will ask what was there." }],
+        [{ "title": "2. Balancing" }, { "text": "Close the books each night. If they are short, add the column again from the bottom up. Most errors are two figures that have been exchanged, and the difference can then be divided by nine." }, { "text": "If the difference is still there after an hour, write it on a slip and look again in the morning." }],
+        [{ "title": "3. Handing over" }, { "text": "Before a holiday, leave a list of the accounts that are open and the letters that are waiting for an answer. Put the list in the top drawer with the keys." }, { "text": "Tell the clients who will answer their calls." }]
       ]
     },
     {
       "id": "book_vertical", "title": "Vertical Living", "by": "Dr. Oona Prewitt", "color": "#7b2c22 r0.7",
       "pages": [
-        [{ "gap": 160 }, { "title": "Vertical Living", "center": true }, { "text": "What tall buildings do to us, and what we do to them", "center": true }, { "gap": 240 }, { "small": "Corbel & Lintel, New York", "center": true }],
-        [{ "title": "The missing floor" }, { "text": "Most towers skip a number. Residents know there is no thirteenth floor and do not mind. What troubles them, in every survey I have run, is a landing they remember passing." }, { "text": "Seven in ten describe the same one: a low ceiling, a lamp left on, and a coat on a hook." }],
-        [{ "title": "Sway" }, { "text": "A good tower moves about a foot at the top on a windy night. Water in a glass will show it. After a month, people stop noticing. After a year they notice when it stops." }, { "text": "One tenant slept badly for a week in June. The air had been perfectly still." }],
-        [{ "title": "Neighbors" }, { "text": "We hear those above us and are heard by those below. Asked how many people lived overhead, tenants on the top floor gave an average of two." }, { "gap": 24 }, { "text": "I was asked not to print that. I have rounded down." }]
+        [{ "gap": 160 }, { "title": "Vertical Living", "center": true }, { "text": "A study of daily life in tall buildings", "center": true }, { "gap": 240 }, { "small": "Corbel & Lintel, New York", "center": true }],
+        [{ "title": "The missing floor" }, { "text": "Many towers have no thirteenth floor. The number is left out of the elevator, and the floor above the twelfth is called the fourteenth." }, { "text": "I asked 340 tenants in nine buildings whether this troubled them. Eleven said yes. Most had never noticed." }],
+        [{ "title": "Sway" }, { "text": "A tall tower moves by about a foot at the top on a windy night. Water in a glass will show it. Lamps on long cords may swing." }, { "text": "New tenants on high floors often feel it in the first month. After that, few of them mention it." }],
+        [{ "title": "Neighbors" }, { "text": "Most complaints are about footsteps. A carpet with a thick underlay removes about half of the sound. Moving a desk away from the wall also helps." }, { "text": "Tenants who had met the people upstairs complained less than tenants who had not." }]
       ]
     },
     {
       "id": "book_plants", "title": "Office Plants and Their Moods", "by": "Fern Abelard", "color": "#2f5a3c r0.7",
       "pages": [
-        [{ "gap": 160 }, { "title": "Office Plants and Their Moods", "center": true }, { "text": "A practical guide", "center": true }, { "gap": 240 }, { "small": "Third edition, watered throughout", "center": true }],
-        [{ "title": "Watering" }, { "text": "Push a finger into the soil. If it is dry, water it. If it is damp and nobody has been in, ask who has." }, { "text": "Plants do best with one person looking after them. They can tell when it changes, and sulk for a week." }],
-        [{ "title": "Light" }, { "text": "Leaves turn toward the window. Turn the pot a little every Monday and the plant will grow straight." }, { "text": "If the leaves turn toward the door instead, move the plant. If they still do, leave the door open." }],
-        [{ "title": "Talking to them" }, { "text": "It does no harm. Keep to pleasant subjects. Avoid the budget." }, { "text": "Do not expect a reply, and do not write one down." }, { "gap": 24 }, { "hand": "This one likes the radio. - A." }]
+        [{ "gap": 160 }, { "title": "Office Plants and Their Moods", "center": true }, { "text": "A practical guide", "center": true }, { "gap": 240 }, { "small": "Third edition", "center": true }],
+        [{ "title": "Watering" }, { "text": "Push a finger into the soil. If the top inch is dry, water until a little runs out below. Empty the saucer after half an hour." }, { "text": "Choose one person to do it. More office plants die from being watered twice than from being forgotten." }],
+        [{ "title": "Light" }, { "text": "Leaves turn toward the window. Turn the pot a little every Monday and the plant will grow straight." }, { "text": "A fern burns in direct sun. A rubber plant will manage at the back of the room if it is given a week by the window now and then." }],
+        [{ "title": "Yellow leaves" }, { "text": "One yellow leaf at the bottom of the plant is only an old leaf. Several at once mean too much water." }, { "text": "Brown tips mean dry air. Stand the pot on a tray of wet gravel, and keep it away from the radiator." }]
       ]
     },
     {
       "id": "book_meeting", "title": "The Meeting That Never Ended", "by": "Roland Tate", "color": "#8a5a1c r0.7",
       "pages": [
         [{ "gap": 160 }, { "title": "The Meeting That Never Ended", "center": true }, { "text": "A novel", "center": true }, { "gap": 240 }, { "small": "Corbel & Lintel, New York", "center": true }],
-        [{ "title": "Item one" }, { "text": "Pell had the minutes from last time and nobody would approve them. There were eleven chairs and ten people, and the minutes said twelve." }, { "text": "\"We could vote,\" said Pell. They voted. It was seven to five." }],
-        [{ "title": "Item two" }, { "text": "At four the lamps came on by themselves. Someone went out for coffee and was thanked for coming. The door closed so softly that the chair lost her place." }, { "text": "\"Where were we?\" she said. It was in the minutes. They were on item two." }],
-        [{ "title": "Any other business" }, { "text": "In the morning the cleaner found the room in good order, with the chairs pushed in and one glass still cold." }, { "text": "On the board, in a tidy hand: SAME TIME TOMORROW." }, { "gap": 24 }, { "text": "She underlined it. It seemed polite." }]
+        [{ "title": "Item one" }, { "text": "Pell had the minutes from the last meeting, and nobody would approve them. The minutes said that twelve people had been present. There were ten in the room now, and eleven chairs." }, { "text": "\"We could vote,\" said Pell. They voted. It was six to four, and the minutes were approved." }],
+        [{ "title": "Item two" }, { "text": "At four o'clock the lamps came on. A boy brought coffee and took away the cups from the morning. The chairwoman asked him to close the door." }, { "text": "\"Where were we?\" she said. Pell looked it up. They were on item two, which was the lease." }],
+        [{ "title": "Item three" }, { "text": "The lease took until seven. By then the windows across the street were dark, and two of the partners had missed their trains." }, { "text": "\"We will finish tomorrow,\" said the chairwoman. Pell wrote it down and asked what time." }]
       ]
     },
     {
       "id": "book_locks", "title": "Locks of the City", "by": "T. J. Marrow", "color": "#3b3d42 r0.7",
       "pages": [
         [{ "gap": 160 }, { "title": "Locks of the City", "center": true }, { "text": "Notes of a building superintendent", "center": true }, { "gap": 240 }, { "small": "Corbel & Lintel, New York", "center": true }],
-        [{ "title": "Master keys" }, { "text": "A master opens every door it was cut for. It does not open the doors that were there before. For those, knock." }, { "text": "I carried one ring for thirty years. It was never the same weight two days running." }],
-        [{ "title": "Skyrise" }, { "text": "I worked there the winter it opened. Four hundred and six doors on the drawings. I counted four hundred and seven and was told to use the drawings." }, { "text": "I put a tag on the extra key so nobody would throw it out." }],
-        [{ "title": "On leaving" }, { "text": "Turn it until it stops. Pull once. Walk away without trying it again, or you will be there all night." }, { "gap": 24 }, { "text": "A door you have to check is not locked. It is only waiting to see." }]
+        [{ "title": "Master keys" }, { "text": "A master key opens every lock that was cut to it. Keep a list of those locks, and change the list on the day you change a lock." }, { "text": "I carried 61 keys at the Meridian Bank. Eighteen of them fitted nothing. I tagged each one and put it in a drawer." }],
+        [{ "title": "Skyrise" }, { "text": "I worked there the winter it opened. The drawings showed 406 doors on the lower levels. I counted 407, and the drawings were never corrected." }, { "text": "The locks were good ones, with six pins. The damp in the basement was hard on them, and I oiled those twice a year." }],
+        [{ "title": "Winter" }, { "text": "Never pour hot water on a frozen lock. It freezes again within the hour. Warm the key instead, and use graphite, not oil." }, { "text": "If the key will not turn, try the one beside it on the ring before you call a locksmith." }]
       ]
     },
     {
       "id": "book_weather", "title": "Weather for Executives", "by": "Lydia Cray", "color": "#4a5c70 r0.7",
       "pages": [
         [{ "gap": 160 }, { "title": "Weather for Executives", "center": true }, { "text": "How to read the sky from a corner office", "center": true }, { "gap": 240 }, { "small": "Corbel & Lintel, New York", "center": true }],
-        [{ "title": "Low cloud" }, { "text": "Below the fortieth floor, cloud is a gray day. Above it, cloud is the street. Learn which side of it you are on before you make any promises." }, { "text": "If the lights below go out one at a time, it is only fog. Fog does not go in order, however. Watch for that." }],
-        [{ "title": "The blue hour" }, { "text": "For twenty minutes after sunset the city and the sky are equally bright. It is the best time to look out and the worst time to decide anything." }, { "text": "It should not last longer than twenty minutes." }],
-        [{ "title": "Forecasts" }, { "text": "Tomorrow is usually like today. A forecaster who says so every day will be right more than half the time." }, { "gap": 24 }, { "text": "I have said so every day since the clocks stopped, and I have not been wrong yet." }]
+        [{ "title": "Low cloud" }, { "text": "In a tall building you may be above the cloud while the street is gray. Telephone the front desk before you tell a visitor to leave the umbrella behind." }, { "text": "Cloud that covers the tops of the towers by noon usually brings rain by evening." }],
+        [{ "title": "Sunset" }, { "text": "A red sky in the evening means that the air to the west is dry, and in New York most weather comes from the west. The next day is often fair." }, { "text": "A pale yellow sunset is more likely to bring wind." }],
+        [{ "title": "Forecasts" }, { "text": "Tomorrow's weather is usually like today's. A forecaster who says so every day will be right more than half the time." }, { "text": "For anything more than three days away, make plans that will work in the rain." }]
       ]
     }
   ]

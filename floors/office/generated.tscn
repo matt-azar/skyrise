@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 91e313a1b406d8df4f59f7ed6f020620 as 313bc6bf036f51e9a9c98115b38cfad8
+; built from cdd19ae11af37506be1276c6d78dad45 as 4ae22709148594fd534c52559ba58a44
 
 [ext_resource type="Material" path="res://art/materials/carpet.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/ceiling.tres" id="ext_2"]
@@ -3872,7 +3872,7 @@ title = "The Whole Day"
 artist = "Ilse Marquand"
 year = "1974, on loan"
 missing = true
-remark = "The paint is a shade cleaner here."
+remark = "An empty hook."
 
 [node name="ArtMeetingImprovisation" parent="Props" unique_id=2037275788 instance=ExtResource("ext_18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 7.102)
@@ -3887,7 +3887,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.1
 picture = "staff_board"
 frame = "walnut"
 label = false
-remark = "The last three are the same person. All twelve are the same chair."
+remark = "Employee of the Month, January to December."
 
 [node name="CubiclePins_1_1" parent="Props" unique_id=499850809 instance=ExtResource("ext_21")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 0, -12.2)
@@ -3964,28 +3964,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.599999, 0, 10.900001)
 [node name="DeskTrophySoftball" parent="Props" unique_id=1871484652 instance=ExtResource("ext_20")]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -13.38, 0.74, -9.1)
 engraving = "3RD PLACE"
-remark = "Office softball. Third place, out of three."
+remark = "Office softball, third place."
 
 [node name="DeskTrophyQuiet" parent="Props" unique_id=1535204605 instance=ExtResource("ext_20")]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -9.98, 0.74, 0.8)
-engraving = "QUIETEST DESK"
-remark = "Quietest Desk. It was awarded after everyone had left."
+engraving = "TYPING 1ST"
+remark = "First place in the typing contest."
 
 [node name="DeskPhotoBeach" parent="Props" unique_id=1550921292 instance=ExtResource("ext_20")]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -13.38, 0.74, 4.1)
 thing = "photograph"
-remark = "Two deck chairs, and a good day for it."
+remark = "Two deck chairs on a beach."
 
 [node name="DeskPhotoTeam" parent="Props" unique_id=307945536 instance=ExtResource("ext_20")]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -16.78, 0.74, -5.8)
 thing = "photograph"
 pin = "team"
-remark = "All of us, Accounts. Nobody is in the picture."
+remark = "The meeting room, with new chairs."
 
 [node name="CornerPhoto" parent="Props" unique_id=562226331 instance=ExtResource("ext_20")]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 14.62, 0.79, -11.72)
 thing = "photograph"
-remark = "Two deck chairs on a beach. On the back: \"Soon. R.\""
+remark = "Two deck chairs on a beach. On the back: \"Cape May, 1986.\""
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 

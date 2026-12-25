@@ -32,7 +32,7 @@ func _ready() -> void:
 			Hands.of(player).take(PenthouseLarder.bread(toasted, true))
 			sound("penthouse_kitchen_butter", _butter.position, -12.0)
 		else:
-			Captions.say(self, "Soft enough to spread. It wants toast."))
+			Captions.say(self, "The butter is soft. It goes on toast."))
 	keep_fresh()
 	mind_visits()
 
@@ -45,7 +45,7 @@ func _refresh() -> void:
 
 func _cut(player: Player) -> void:
 	if left <= 0:
-		Captions.say(self, "Only crumbs. There will be more.")
+		Captions.say(self, "Only crumbs are left.")
 		return
 	left -= 1
 	sound("penthouse_kitchen_cut", _loaf_handle.position, -10.0, randf_range(0.95, 1.05))

@@ -304,7 +304,7 @@ def cold():
     return q
 
 
-wprops("diner_grill", {
+wprops(apart=True, name="diner_grill", props={
     "diner_grill_line": prop(line(), script="diner/grill_line", lods=True),
     "diner_grill_hood": prop(hood(), script="diner/grill_hood", lods=True),
     "diner_grill_pass": prop(pass_(), script="diner/grill_pass", lods=True),

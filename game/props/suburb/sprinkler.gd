@@ -1,7 +1,7 @@
 class_name SuburbSprinkler
 extends Prop
 ## A sprinkler on the lawn and its timer on the wall. It throws a slow line of
-## water that goes round. Standing in it sounds like standing in it.
+## water that goes round. It sounds different to someone standing in it.
 
 const REACH := 3.4
 

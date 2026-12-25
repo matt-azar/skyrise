@@ -149,8 +149,6 @@ func _sip(player: Player) -> void:
 	var lines: Array = Office80Breaks.table("breaks_mugs").sips[drink]
 	if _sips <= lines.size() and not String(lines[_sips - 1]).is_empty():
 		Captions.say(self, lines[_sips - 1])
-	if number == 7 and level <= 0.0:
-		Captions.say(self, "At the bottom, in pencil: \"rinse, please\"")
 	_show()
 
 

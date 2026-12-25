@@ -1,14 +1,14 @@
 {
   "one": {
     "name": "first notice", "style": "plain", "size": [0.26, 0.34],
-    "pages": [[{ "points": 58, "small": "FIRST TRY" }, { "line": true }, { "points": 58, "text": "Every size is correct. Every place is correct." }, { "gap": 10 }, { "points": 58, "text": "We showed it to a guest." }, { "gap": 10 }, { "points": 58, "text": "The guest asked what it was." }, { "line": true }, { "points": 58, "small": "Labels added. The guest was not reassured." }]]
+    "pages": [[{ "points": 58, "small": "FIRST ROOM" }, { "line": true }, { "points": 58, "text": "Every piece is the right size and in the right place. None of them opens." }, { "gap": 10 }, { "points": 58, "text": "A guest was shown in on May 4 and did not know what the pieces were." }, { "line": true }, { "points": 58, "small": "Paper labels were added on May 5." }]]
   },
   "two": {
     "name": "second notice", "style": "plain", "size": [0.26, 0.34],
-    "pages": [[{ "points": 58, "small": "SECOND TRY" }, { "line": true }, { "points": 58, "text": "Everything is now itself." }, { "gap": 10 }, { "points": 58, "text": "Beside the guest, something still looks wrong." }, { "gap": 10 }, { "points": 58, "text": "We suspect the guest." }, { "line": true }, { "points": 58, "small": "The door did not fit. We used the old one." }]]
+    "pages": [[{ "points": 58, "small": "SECOND ROOM" }, { "line": true }, { "points": 58, "text": "The pieces look right and can be used." }, { "gap": 10 }, { "points": 58, "text": "They were built from photographs. Everything except the door is about two and a half times too large." }, { "line": true }, { "points": 58, "small": "The guest could not reach the bed." }]]
   },
   "three": {
     "name": "third notice", "style": "plain", "size": [0.26, 0.34],
-    "pages": [[{ "points": 58, "small": "THIRD TRY" }, { "line": true }, { "points": 58, "text": "Size corrected. Everything is as it should be, and where it should be." }, { "gap": 10 }, { "points": 58, "text": "Nobody has used the bed." }, { "line": true }, { "points": 58, "small": "Found since: guests have a down. It is always the same one." }]]
+    "pages": [[{ "points": 58, "small": "THIRD ROOM" }, { "line": true }, { "points": 58, "text": "The sizes are right." }, { "gap": 10 }, { "points": 58, "text": "The builders read the floor plan as a ceiling plan." }, { "line": true }, { "points": 58, "small": "The plate by the door turns the room over." }]]
   }
 }

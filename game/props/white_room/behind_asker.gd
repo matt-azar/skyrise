@@ -1,7 +1,7 @@
 class_name WhiteRoomAsker
 extends Prop
 ## A machine that asks one question about rooms at a time. The player pushes yes
-## or no, it thinks, and the makers' note is written again to agree.
+## or no, it takes a moment, and the note is written again to agree.
 
 const KEPT := "makers_answers" # In WhiteRoom.memory: question id to "yes" or "no".
 const THINK_SECONDS := 1.4
@@ -41,7 +41,7 @@ func _ready() -> void:
 			press.tween_property(cap, "position:y", 0.015, 0.12)
 			sound("button", Vector3(side * 0.2, 1.05, 0.27), -6.0)
 			answer(said), button).name = said.capitalize()
-	# The makers' note, on a roll of paper that comes out below.
+	# The note, on a roll of paper that comes out below.
 	_reel = pivot(Vector3(0, 0.74, 0.262))
 	_reel.rotation.x = -0.22
 	box(Vector3(0.62, 0.3, 0.003), Vector3.ZERO, "#e9e4d2 r0.9 g0.1", _reel)
@@ -74,14 +74,14 @@ func turn_to(to: int) -> void:
 	_question.text = asked[number].ask
 	var said := _said()
 	_answered = not said.is_empty()
-	_note.text = asked[number][said] if _answered else "We could not decide."
+	_note.text = asked[number][said] if _answered else "No answer yet."
 
 
 func _said() -> String:
 	return (_room.memory.get(KEPT, {}) as Dictionary).get(WhiteRoomKit.data().questions[number].id, "") if _room != null else ""
 
 
-## Writes the makers' note again to agree with the player.
+## Writes the note again to agree with the player.
 func answer(said: String) -> void:
 	if _thinking:
 		return

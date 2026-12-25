@@ -1,8 +1,8 @@
 extends GymRingProp
 ## The tale of the tape: the player's column fills in as they weigh, punch and
-## spar. Gerald's never changes. The origin is the middle of the board.
+## spar. The origin is the middle of the board.
 
-const ROWS: Array[Array] = [["WEIGHT", "102"], ["REACH", "25"], ["PUNCH", "-"], ["SPEED BAG", "-"], ["LAST ROUND", "0"], ["NERVES", "NONE"]]
+const ROWS: Array[Array] = [["WEIGHT", "102"], ["REACH", "25"], ["PUNCH", "-"], ["SPEED BAG", "-"], ["LAST ROUND", "0"], ["HAND", "RIGHT"]]
 const STEP := 0.135
 
 var _yours: Array[Label3D] = []
@@ -29,7 +29,7 @@ func fill() -> void:
 	var weight := float(Facts.value("gym.weight", NAN))
 	var spar: Array = Facts.value("gym.gerald", [])
 	var column: Array[String] = ["?" if is_nan(weight) else str(roundi(weight)), "28", GymClub.written("bag_punch", GymClub.best("bag_punch")).trim_suffix(" lb"),
-			GymClub.written("speed_bag", GymClub.best("speed_bag")), "-" if spar.is_empty() else str(roundi(spar[0])), "FINE"]
+			GymClub.written("speed_bag", GymClub.best("speed_bag")), "-" if spar.is_empty() else str(roundi(spar[0])), "RIGHT"]
 	for i: int in column.size():
 		_yours[i].text = column[i]
 	if not spar.is_empty():

@@ -1,6 +1,6 @@
 extends Prop
 ## A time capsule sealed when the building opened. It holds two papers and a
-## photograph of this room, taken a moment ago. You are not in it.
+## photograph of this room, which is taken as the lid goes up.
 
 const LID := Vector3(0, 0.98, -0.17)
 const SHOT := Vector2i(512, 512)
@@ -25,7 +25,7 @@ func _ready() -> void:
 	_lid = pivot(LID)
 	rounded(Vector3(0.66, 0.03, 0.34), 0.008, Vector3(0, 0.015, 0.17), steel, _lid)
 	box(Vector3(0.42, 0.004, 0.16), Vector3(0, 0.031, 0.17), "#c29a52 r0.4 m0.3", _lid)
-	var plate := words("TO BE OPENED\nBY NOBODY BEFORE\n2018", 0.034, Vector3(0, 0.0345, 0.17), Color("2a2216"), "serif_bold", _lid)
+	var plate := words("TIME CAPSULE\nSEALED 1969\nTO BE OPENED 2018", 0.034, Vector3(0, 0.0345, 0.17), Color("2a2216"), "serif_bold", _lid)
 	plate.rotation.x = -PI / 2.0
 	plate.visibility_range_end = 6.0
 	for x: float in [-0.2, 0.2]:
@@ -48,7 +48,7 @@ func _ready() -> void:
 		held.pose = Transform3D(Basis(Vector3.RIGHT, 1.25), Vector3(0.03, -0.06, -0.24))
 		Hands.of(player).take(held)
 		sound("page", LID, -10.0)
-		Captions.say(self, "The room behind you, from the doorway. The lid is open. The ink is dry.", 6.0))
+		Captions.say(self, "The back says \"Mezzanine, reading room.\""))
 	_photo.name = "Photo"
 	_swing(false, true)
 
@@ -74,17 +74,16 @@ func _swing(now: bool, instant := false) -> void:
 		_lid.rotation.x = turn
 		return
 	if now:
+		_take_picture()
 		sound("mezzanine/hiss", LID, -4.0)
 		fact("time_capsule")
 	else:
 		sound("door_close", LID, -14.0, 1.5)
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_lid, "rotation:x", turn, 0.9)
-	if now:
-		tween.tween_callback(_take_picture)
 
 
-## A real picture of the room, as it is with the lid up.
+## A real picture of the room.
 func _take_picture() -> void:
 	if DisplayServer.get_name() == "headless": # Tests have nothing to photograph.
 		return

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2e18a95043432272f7452dcd45735ec7 as 0ec07e18717724d975ba111c086c1813
+
+[ext_resource type="Script" path="res://game/props/casino/casino_sign.gd" id="ext_1"]
+
+[node name="CasinoSign" type="StaticBody3D" unique_id=1445907714]
+script = ExtResource("ext_1")

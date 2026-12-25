@@ -413,7 +413,6 @@ func _process(delta: float) -> void:
 		_tint(&"lamps", _lamps)
 		_tint(&"waves", _waves)
 		_tint(&"above", 1.0)
-		_tint(&"thanks", ivy.thanks if ivy != null else Vector4.ZERO)
 		_glows.set_shader_parameter(&"power", _lamps)
 	for sheet: MeshInstance3D in _steam_sheets:
 		sheet.visible = _heat > 0.01

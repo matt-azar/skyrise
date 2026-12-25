@@ -108,7 +108,7 @@ def swim():
 		p.flat(wave(-20, W + 20, 545 + i * 62, 20, 300, 33, i * .25), (SKY, WHITE, COBALT, SKY)[i])
 	p.box(0, 770, W, H, COBALT)
 	p.text("SWIM", 30, 235, 250, WHITE, fit=W - 60)
-	_foot(p, "25 METERS. THREE LANES. NO WAITING.", SKY)
+	_foot(p, "25 METERS. THREE LANES.", SKY)
 	return p
 
 
@@ -123,8 +123,8 @@ def night():
 			p.disc(x, y, 4, WHITE)
 	p.shapes([[INK if c in (WHITE, GREEN, COBALT, ORANGE) and False else c, s] for c, s in badge()[3:]], W / 2 + 10, 480, 190)
 	p.text("Night Hours", 36, 145, 118, WHITE, fit=W - 72)
-	p.text("The lights are on. The water is warm.\nThere is always somebody at the desk.*", 40, 820, 32, SKY, "sign")
-	_foot(p, "*NEARLY ALWAYS", YELLOW)
+	p.text("The pool and the baths stay open\nuntil midnight on Fridays.", 40, 820, 32, SKY, "sign")
+	_foot(p, "MEMBERS ONLY", YELLOW)
 	return p
 
 
@@ -139,8 +139,8 @@ def mile():
 			if n == 64:
 				p.box(x + 5, y + 5, 52, 26, WHITE, 13)
 	p.text("The Mile", 36, 165, 150, INK, fit=W - 72)
-	p.text("64 LENGTHS. COUNT OUT LOUD.", 40, 230, 40, COBALT, "sign")
-	p.wrap("Swim one, and your name goes on the wall. Sixty-three is a very good swim. It is not a mile.", 40, 805, W - 90, 30, INK)
+	p.text("64 LENGTHS OF THE POOL", 40, 230, 40, COBALT, "sign")
+	p.wrap("Swim one, and your name goes on the wall. Write your lengths in the log.", 40, 805, W - 90, 30, INK)
 	_foot(p, "ANY DAY", INK)
 	return p
 
@@ -152,7 +152,7 @@ def gala():
 	p.figure("tumbler", 410, 805, 440, INK)
 	p.box(0, 800, W, 14, INK)
 	p.text("Spring\nGala", 36, 150, 142, INK, gap=.92)
-	p.text("APRIL 24, 1976\nTUMBLING, RINGS, TRAMPOLINE\nCAKE AFTERWARDS", 40, 850, 27, INK, "sign", gap=1.05)
+	p.text("APRIL 24, 1976\nTUMBLING, RINGS, TRAMPOLINE\nALL WELCOME", 40, 850, 27, INK, "sign", gap=1.05)
 	p.text("LEVEL 19", W - 40, 906, 27, INK, "sign", "rs")
 	return p
 
@@ -168,7 +168,7 @@ def diving():
 	p.figure("diver", 400, 690, 420, INK, COBALT)
 	p.box(0, 710, W, 24, COBALT)
 	p.text("Diving\nExhibition", 36, 118, 104, INK, gap=.94, fit=W - 72)
-	p.text("SEPTEMBER 9, 1977. THE FIRST THREE ROWS WILL GET WET.", 40, 880, 27, WHITE, "sign", fit=W - 80)
+	p.text("SEPTEMBER 9, 1977. STARTS AT 7:30.", 40, 880, 27, WHITE, "sign", fit=W - 80)
 	return p
 
 
@@ -181,7 +181,7 @@ def falling():
 	p.box(0, 852, W, 10, WHITE)
 	p.text("Falling,", 36, 150, 138, WHITE)
 	p.text("for Beginners", 36, 222, 66, INK)
-	p.wrap("Everybody can do it. Some do it well. Wednesdays at 7, on the mats. Bring socks.", 40, 740, 330, 30, WHITE)
+	p.wrap("Learn to land safely. Wednesdays at 7, on the mats. Bring socks.", 40, 740, 330, 30, WHITE)
 	_foot(p, "WITH NADIA FENN", WHITE)
 	return p
 
@@ -197,8 +197,8 @@ def around():
 	p.figure("runner", cx, cy + 45, 130, INK)
 	p.text("The Long", 36, 105, 100, INK)
 	p.text("Way Round", 36, 190, 100, INK)
-	p.text("132 METERS A LAP. RUN IT TWELVE TIMES AND YOU ARE", 40, 868, 26, INK, "sign", fit=W - 80)
-	p.text("BACK WHERE YOU STARTED.", 40, 902, 26, ORANGE, "sign")
+	p.text("132 METERS A LAP. TWELVE LAPS ARE NEARLY A MILE.", 40, 868, 26, INK, "sign", fit=W - 80)
+	p.text("THE TRACK, LEVEL 20", 40, 902, 26, ORANGE, "sign")
 	return p
 
 
@@ -215,7 +215,7 @@ def league():
 	p.box(0, 800, W, 12, WHITE)
 	p.text("Court League", 36, 105, 100, WHITE, fit=W - 72)
 	p.text("TUESDAYS", W - 40, 640, 60, INK, "round", "rs")
-	p.text("FIVE A SIDE, MORE OR LESS\nWINTER 1975", W - 40, 690, 28, WHITE, "sign", "rs")
+	p.text("FIVE A SIDE\nWINTER 1975", W - 40, 690, 28, WHITE, "sign", "rs")
 	_foot(p, "ASK COACH MARROW", INK)
 	return p
 
@@ -230,7 +230,7 @@ def steam():
 	p.box(30, 723, 250, 28, WHITE)
 	p.box(0, 800, W, 12, WHITE)
 	p.text("Steam", 36, 165, 180, WHITE, fit=W - 72)
-	p.text("SAY NOTHING. FEEL BETTER.", 40, 860, 34, WHITE, "sign")
+	p.text("OPEN DAILY, 7 TO 10", 40, 860, 34, WHITE, "sign")
 	_foot(p, "THE BATHS, LEVEL 18", WHITE)
 	return p
 
@@ -245,7 +245,7 @@ def quiet():
 	p.figure("boxer", W / 2 - 10, 760, 520, INK, INK)
 	p.text("The Quiet Round", 36, 118, 100, WHITE, fit=W - 72)
 	p.text("KEHOE vs. THE HEAVY BAG", 40, 838, 44, YELLOW, "sign", fit=W - 80)
-	_foot(p, "THIRTY YEARS. STILL A DRAW.", WHITE)
+	_foot(p, "BOXING, LEVEL 18", WHITE)
 	return p
 
 
@@ -256,7 +256,7 @@ def climb():
 	p.figure("climber", 420, 790, 480, INK, ORANGE)
 	p.text("Up", 36, 230, 270, WHITE)
 	p.box(0, H - 78, W, 78, WHITE)
-	_foot(p, "THE OTHER WAY TO LEVEL 20", INK)
+	_foot(p, "CLIMBING, LEVEL 19", INK)
 	return p
 
 
@@ -269,7 +269,7 @@ def row():
 	for i in range(3):
 		p.flat(wave(-20, W + 20, 740 + i * 44, 12, 200, 22, i * .3), (COBALT, WHITE, COBALT)[i])
 	p.text("Row", 36, 160, 165, INK)
-	p.text("THE RIVER IS\nTWENTY FLOORS DOWN.\nTHIS IS CLOSER.", W - 40, 62, 28, INK, "sign", "rs")
+	p.text("FOUR MACHINES\nON THE CARDIO FLOOR.\nASK TOMI TO SHOW YOU.", W - 40, 62, 28, INK, "sign", "rs")
 	_foot(p, "500 METERS, ANY TIME", INK)
 	return p
 
@@ -281,7 +281,7 @@ def stand():
 	p.figure("tree", W / 2, 840, 520, INK)
 	p.box(0, 838, W, 10, INK)
 	p.text("Stand on\nOne Leg", 36, 105, 92, INK, gap=.95)
-	p.text("THEN THE OTHER.", W - 40, 190, 30, ORANGE, "sign", "rs")
+	p.text("BALANCE CLASS", W - 40, 190, 30, ORANGE, "sign", "rs")
 	_foot(p, "STUDIO, MONDAYS AT 6", INK)
 	return p
 
@@ -292,7 +292,7 @@ def tenth():
 	p.text("LAPWING", W / 2, 150, 120, WHITE, anchor="ms", fit=W - 72)
 	p.text("ATHLETIC CLUB", W / 2, 195, 38, SKY, "sign", "ms")
 	p.text("OPEN SINCE 1974", W / 2, 860, 44, YELLOW, "round", "ms")
-	p.text("THE BIRD IS STILL, TOO. IT IS JUST WAITING.", W / 2, 902, 25, WHITE, "sign", "ms")
+	p.text("LEVELS 18, 19 AND 20", W / 2, 902, 25, WHITE, "sign", "ms")
 	return p
 
 
@@ -301,7 +301,7 @@ def shower_first():
 	p.disc(W / 2, 520, 280, WHITE)
 	p.figure("shower", W / 2, 750, 440, INK, COBALT)
 	p.text("Shower\nFirst", 36, 118, 112, WHITE, gap=.92)
-	p.text("THE POOL THANKS YOU.\nSO DOES NADIA.", 40, 866, 30, WHITE, "sign")
+	p.text("PLEASE USE THE SHOWERS\nBEFORE YOU SWIM.", 40, 866, 30, WHITE, "sign")
 	return p
 
 
@@ -314,7 +314,7 @@ def lift():
 	p.figure("lifter", W / 2, 800, 490, INK, ORANGE)
 	p.box(0, 798, W, 12, INK)
 	p.text("Put It Back", 36, 140, 120, INK, fit=W - 72)
-	p.text("YOU PICKED IT UP. YOU KNOW WHAT IT WEIGHS.", 40, 858, 30, INK, "sign", fit=W - 80)
+	p.text("PLEASE RETURN ALL WEIGHTS TO THE RACK.", 40, 858, 30, INK, "sign", fit=W - 80)
 	_foot(p, "T. OKORO, WEIGHTS", INK)
 	return p
 
@@ -325,7 +325,7 @@ def horse():
 		p.flat(stripe([(-20, 300 + i * 44), (430 - i * 44, 300 + i * 44), (430 - i * 44, 960)], 44, 170), color)
 	p.figure("gymnast", 470, 830, 390, INK, WHITE)
 	p.text("Rings", 36, 160, 160, WHITE)
-	p.text("HOLD STILL. THAT IS THE WHOLE TRICK.", 40, 222, 32, INK, "sign")
+	p.text("GYMNASTICS FOR ALL LEVELS", 40, 222, 32, INK, "sign")
 	_foot(p, "THE HALL, LEVEL 19", INK)
 	return p
 
@@ -337,7 +337,7 @@ def relay():
 		p.figure("runner", 130 + i * 140, 375 + i * 128, 104, INK)
 		p.text(str(i + 1), W - 40 if i < 3 else 60, 362 + i * 128, 100, INK, "round", "rs" if i < 3 else "ms")
 	p.text("Midnight Relay", 36, 130, 104, WHITE, fit=W - 72)
-	p.text("TEAMS OF FOUR. LAST YEAR A FIFTH RAN WITH EACH OF THEM.", 40, 205, 30, SKY, "sign", fit=W - 80)
+	p.text("TEAMS OF FOUR. SIGN UP AT THE FRONT DESK.", 40, 205, 30, SKY, "sign", fit=W - 80)
 	_foot(p, "NOVEMBER 3, 1978", WHITE)
 	return p
 
@@ -371,13 +371,13 @@ def _tone(photo: Image.Image, dark: str, light: str) -> Image.Image:
 # Library of Congress, Prints and Photographs, Bain News Service. All made before 1921.
 VINTAGE = {
 	# name: (LOC item, negative, crop left, top, right, bottom as shares, dark, light, title, caption)
-	"high_dive": (2014694141, "14100/14169", .03, .10, .93, .93, INK, "#eaf1f5", "High dive, 1913", "F. A. Mullen, off the tower. Nobody has said how it ended."),
-	"hurdles": (2014689659, "09600/09674", .02, .12, .97, .80, "#4a1a0c", "#fbe9dc", "120-yard hurdles, 1911", "J. J. Eller, in front, where he stayed."),
-	"vault": (2014682154, "02100/02159", .05, .13, .95, .92, INK, "#f6ecc9", "Pole vault, Brooklyn, 1908", "G. Dukes, a good way up. The hats are watching."),
-	"rowers": (2014690021, "10000/10037", .05, .155, .95, .94, "#102a5c", "#e6eff8", "Rowing machines, about 1912", "The Columbia squad, going nowhere, quickly."),
-	"fencers": (2014681329, "01300/01334", .02, .03, .98, .86, "#173b27", "#edf4e6", "Fencing lesson, 1908", "It is hard to say who is winning. It usually is."),
-	"high_jump": (2014702703, "22700/22753", .05, .19, .94, .93, "#4a1a0c", "#fbeed8", "High jump, about 1916", "G. A. Pelletier, over."),
-	"regatta": (2014699712, "19700/19781", .05, .12, .92, .95, "#102a5c", "#e9f2f4", "Women's races, Sheepshead Bay, about 1914", "The swimmers are in there somewhere."),
+	"high_dive": (2014694141, "14100/14169", .03, .10, .93, .93, INK, "#eaf1f5", "High dive, 1913", "F. A. Mullen, diving from a tower."),
+	"hurdles": (2014689659, "09600/09674", .02, .12, .97, .80, "#4a1a0c", "#fbe9dc", "120-yard hurdles, 1911", "J. J. Eller, the winner."),
+	"vault": (2014682154, "02100/02159", .05, .13, .95, .92, INK, "#f6ecc9", "Pole vault, Brooklyn, 1908", "G. Dukes, of the Y.M.C.A."),
+	"rowers": (2014690021, "10000/10037", .05, .155, .95, .94, "#102a5c", "#e6eff8", "Rowing machines, about 1912", "The Columbia squad."),
+	"fencers": (2014681329, "01300/01334", .02, .03, .98, .86, "#173b27", "#edf4e6", "Fencing lesson, 1908", "Photograph by the Bain News Service."),
+	"high_jump": (2014702703, "22700/22753", .05, .19, .94, .93, "#4a1a0c", "#fbeed8", "High jump, about 1916", "G. A. Pelletier."),
+	"regatta": (2014699712, "19700/19781", .05, .12, .92, .95, "#102a5c", "#e9f2f4", "Women's races, Sheepshead Bay, about 1914", "Photograph by the Bain News Service."),
 }
 
 
@@ -449,41 +449,37 @@ def _develop(photo: Image.Image, dark: str, light: str) -> Image.Image:
 
 
 def team_court() -> Page:
-	"""Seven people and eight pairs of shoes."""
+	"""Seven people in two rows."""
 	photo, pen = _studio(120, 165)
 	for y in (930,): pen.line((0, y, 1840, y), fill=70, width=8)
 	for i in range(4):
 		_person(pen, 480 + i * 290, 925, 700, 60, SKINS[i], 25 + i * 9, "behind")
 	for i in range(3):
 		_person(pen, 335 + i * 390 , 1080, 690, 205, SKINS[i + 4], 30, "down", seated=True)
-	for s in (-1, 1): # The eighth pair, side by side, facing the camera.
-		pen.ellipse((1500 + s * 45 - 38, 1040, 1500 + s * 45 + 38, 1084), fill=225)
 	pen.ellipse((675, 955, 785, 1065), fill=110)
-	return _mount(_develop(photo, "#4a1a0c", "#fbeadb"), "Court League champions, 1975", "Bellamy, Ruiz, Stone, Adeyemi. Front: Park, Coach Marrow, Lund. Shoes: eight pair.")
+	return _mount(_develop(photo, "#4a1a0c", "#fbeadb"), "Court League champions, 1975", "Bellamy, Ruiz, Stone, Adeyemi. Front: Park, Coach Marrow, Lund.")
 
 
 def team_swim() -> Page:
-	"""A row with a gap in it that everybody makes room for, and half a white cap leaving the picture."""
+	"""Six swimmers in a row."""
 	photo, pen = _studio(150, 165)
 	for x in range(0, 1840, 92): pen.line((x, 0, x, 930), fill=182, width=3)
 	for y in range(0, 930, 92): pen.line((0, y, 1840, y), fill=182, width=3)
 	pen.rectangle((0, 1060, 1840, 1152), fill=90)
-	spots = [230, 480, 730, 1230, 1480] # Nobody at 980.
+	spots = [295, 545, 795, 1045, 1295, 1545]
 	for i, x in enumerate(spots):
-		_person(pen, x, 1035, 760, 45, (95, 70, 115, 82, 105)[i], 40, "wide" if i in (2, 3) else "behind", cap=70, shoes=False)
-	_person(pen, 1862, 1035, 750, 200, 120, 40, "down", cap=250, shoes=False)
-	return _mount(_develop(photo, "#102a5c", "#e6eff8"), "The Thursday Milers, 1976", "Six members. Mrs. Aldous asks us to say that there were six.")
+		_person(pen, x, 1035, 760, 45, (95, 70, 115, 120, 82, 105)[i], 40, "behind", cap=70, shoes=False)
+	return _mount(_develop(photo, "#102a5c", "#e6eff8"), "The Thursday Milers, 1976", "A mile each, every Thursday at 7.")
 
 
 def team_relay() -> Page:
-	"""Four runners. Five batons."""
+	"""Four runners with their batons."""
 	photo, pen = _studio(105, 190)
 	for i in range(3): pen.line((0, 960 + i * 60, 1840, 960 + i * 60), fill=200, width=8)
 	for i in range(4):
 		_person(pen, 330 + i * 300, 1060, 780, (60, 210)[i % 2], SKINS[i * 2 % 8], 35, "crossed")
 		pen.polygon([(330 + i * 300 + a, b) for a, b in ((-70, 640), (-50, 600), (90, 690), (70, 730))], fill=235)
-	pen.polygon([(1515, 1048), (1660, 1048), (1660, 1072), (1515, 1072)], fill=235)
-	return _mount(_develop(photo, "#3b2c05", "#fbf0cf"), "Midnight Relay, 1978", "Time: 1:58.0, which cannot be right. We ran it four times and it was.")
+	return _mount(_develop(photo, "#3b2c05", "#fbf0cf"), "Midnight Relay, 1978", "First place, November 3. Time: 1:58.0.")
 
 
 def staff() -> Page:
@@ -492,7 +488,7 @@ def staff() -> Page:
 	pen.ellipse((1335, 115, 1665, 445), fill=160)
 	for i, (shirt, arms) in enumerate(((205, "down"), (60, "crossed"), (215, "behind"), (90, "crossed"), (150, "behind"), (45, "down"))):
 		_person(pen, 230 + i * 270, 1060, (730, 790, 720, 770, 745, 700)[i], shirt, SKINS[(i * 5 + 2) % 8], (30, 40, 25, 150, 28, 200)[i], arms)
-	return _mount(_develop(photo, INK, "#eef0ee"), "The staff, opening night, 1974", "Bell, Marrow, Fenn, Kehoe, Okoro, Abel. Taken by: we thought you had the camera.")
+	return _mount(_develop(photo, INK, "#eef0ee"), "The staff, opening night, 1974", "Bell, Marrow, Fenn, Kehoe, Okoro, Abel.")
 
 
 def falling_class() -> Page:
@@ -508,7 +504,7 @@ def falling_class() -> Page:
 		mask = mask.point(lambda v: 255 if v else 0)
 		angle = (82, 100, 74, 95)[i]
 		photo.paste(lying.rotate(angle), (x - 450, 560), mask.rotate(angle))
-	return _mount(_develop(photo, "#0f2f4a", "#e8f3f8"), "Falling, for Beginners, 1977", "Nadia Fenn and the class of spring. All passed.")
+	return _mount(_develop(photo, "#0f2f4a", "#e8f3f8"), "Falling, for Beginners, 1977", "Nadia Fenn and the spring class.")
 
 
 PHOTOS = [("team_court", team_court), ("team_swim", team_swim), ("team_relay", team_relay), ("staff", staff), ("falling_class", falling_class)] + [(name, (lambda n: lambda: vintage(n))(name)) for name in VINTAGE]
@@ -591,15 +587,15 @@ def directory(here: int) -> Page:
 
 
 RULES = {
-	"pool": (COBALT, "swimmer", "Pool", ["Shower first.", "Walk. The deck is wet and so are you.", "Dive at the deep end only: 3.6\u00a0m.", "Shallow end: 1.2\u00a0m.", "Keep right. Pass on the left.", "Lengths are counted from the wall, not from memory."]),
-	"court": (ORANGE, "shooter", "Court", ["Court shoes only.", "Call your own fouls.", "Losers fetch the balls. So do winners.", "The buzzer is not a toy. Coach Marrow can hear it."]),
-	"weights": (YELLOW, "lifter", "Weights", ["Put it back.", "Wipe it down.", "Lift with a friend.", "If you have no friend, lift less."]),
-	"track": (YELLOW, "runner", "Track", ["Run counterclockwise.", "Walkers, inside lane.", "One lap is 132 meters.", "Twelve laps are nearly a mile. So are eleven, to some."]),
-	"studio": (INK, "yoga", "Studio", ["Shoes off, please.", "Fold your mat as you found it.", "The mirror is reversed. You are fine."]),
-	"boxing": (INK, "boxer", "Boxing", ["Wrap your hands.", "Gloves go back on their hooks.", "The bell decides.", "Never hit anything that apologizes."]),
-	"hall": (SKY, "tumbler", "Hall", ["Chalk stays in the bowl.", "One at a time on the trampoline.", "Land on the mat. The mat is there for that."]),
-	"baths": (GREEN, "bather", "Baths", ["Ten minutes, then cool down.", "Sit on a towel.", "Close the door. Everyone will thank you.", "Quiet voices."]),
-	"gallery": (COBALT, "porthole", "Underwater\nGallery", ["Please do not tap the glass.", "The swimmers can hear it.", "Lights stay low so you can see out."]),
+	"pool": (COBALT, "swimmer", "Pool", ["Shower first.", "Walk. The deck is slippery.", "Dive at the deep end only: 3.6\u00a0m.", "Shallow end: 1.2\u00a0m.", "Keep right. Pass on the left.", "Write your lengths in the log."]),
+	"court": (ORANGE, "shooter", "Court", ["Court shoes only.", "Call your own fouls.", "Put the balls back on the rack.", "Do not sound the horn during classes."]),
+	"weights": (YELLOW, "lifter", "Weights", ["Put it back.", "Wipe it down.", "Lift with a friend.", "No bare feet."]),
+	"track": (YELLOW, "runner", "Track", ["Run counterclockwise.", "Walkers, inside lane.", "One lap is 132 meters.", "Twelve laps are nearly a mile."]),
+	"studio": (INK, "yoga", "Studio", ["Shoes off, please.", "Roll up your mat after class.", "Leave the dimmer as you found it."]),
+	"boxing": (INK, "boxer", "Boxing", ["Wrap your hands.", "Gloves go back on their hooks.", "Stop when the bell rings.", "Spar only when Rooster is here."]),
+	"hall": (SKY, "tumbler", "Hall", ["Chalk stays in the bowl.", "One at a time on the trampoline.", "Keep the mats under the apparatus."]),
+	"baths": (GREEN, "bather", "Baths", ["Ten minutes, then cool down.", "Sit on a towel.", "Keep the door closed.", "Quiet voices."]),
+	"gallery": (COBALT, "porthole", "Underwater\nGallery", ["Please do not tap the glass.", "Do not lean on the frames.", "The lights are kept low here."]),
 }
 
 

@@ -34,7 +34,7 @@ func _ready() -> void:
 	Blocks.light_from_probes(self)
 
 
-## Turns the next card, then says what the house asks, then gathers them up.
+## Turns the next card, then says what is asked, then gathers them up.
 func next() -> void:
 	if _busy:
 		return
@@ -80,10 +80,6 @@ func _deal(which: int) -> void:
 	tween.tween_property(card, ^"position", to, 0.18)
 	await tween.finished
 	Captions.say(self, "%s: %s%s. %s" % [words.seats[which], known[0], ", upside down" if reversed else "", known[2 if reversed else 1]], 7.0)
-	if id == 13 or id == 16:
-		var house := HauntedHouse.of(self)
-		if house != null:
-			house.gutter(global_position, 5.0, 2.0)
 
 
 ## Any card, except that the third one speaks for a spirit who still waits.
@@ -107,7 +103,7 @@ func _sum_up() -> void:
 	var who := String(words.cards[drawn[2]][3])
 	var house := HauntedHouse.of(self)
 	if who.is_empty() or (house != null and house.is_rested(who)):
-		Captions.say(self, "The house asks for nothing more. It is glad you came.", 6.0)
+		Captions.say(self, "Nothing is asked of you.", 6.0)
 	else:
 		Captions.say(self, String(words.asks[who]), 6.0)
 

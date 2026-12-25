@@ -1,6 +1,6 @@
 extends HauntedProp
-## A packed bag with its lid up. Shut it and look away, and it is a little nearer
-## the door. Open it and it goes back to being in no hurry.
+## A packed bag with its lid up. Shut, it is a little nearer the door after a
+## few minutes.
 
 ## Where it waits, in the floor's plan, and how high.
 const WAITS: Array[Vector3] = [Vector3(19.4, 0.43, -11.1), Vector3(18.3, 0, -9.6), Vector3(17.35, 0, -8.15)]
@@ -21,12 +21,11 @@ func _ready() -> void:
 	box(Vector3(0.47, 0.002, 0.33), Vector3(0, -0.004, 0.178), "#c8b48a r0.9", _lid)
 	for x: float in [-0.16, 0.16]:
 		rounded(Vector3(0.035, 0.054, 0.365), 0.004, Vector3(x, 0.022, 0.18), "#3a2414 r0.5", _lid)
-	words("I.", 0.05, Vector3(0, 0.048, 0.2), Color("#c8a24a"), "deco", _lid).rotation.x = -PI / 2.0
 	_handle = handle("", Vector3(0.52, 0.14, 0.4), Vector3(0, 0.2, 0), func(_player: Player) -> void: shut(is_open))
-	handle("Look at the ticket", Vector3(0.12, 0.08, 0.14), Vector3(0.16, 0.08, 0.07), func(_player: Player) -> void: Captions.say(self, "One way, second class. Where to has been left for later."))
-	handle("Look at the cards", Vector3(0.18, 0.08, 0.14), Vector3(0.12, 0.07, -0.08), func(_player: Player) -> void: Captions.say(self, "A pack of cards, worn soft. Fifty-three. One of the queens is spare."))
+	handle("Look at the ticket", Vector3(0.12, 0.08, 0.14), Vector3(0.16, 0.08, 0.07), func(_player: Player) -> void: Captions.say(self, "A one-way ticket, second class. The destination is blank."))
+	handle("Look at the cards", Vector3(0.18, 0.08, 0.14), Vector3(0.12, 0.07, -0.08), func(_player: Player) -> void: Captions.say(self, "A worn pack of cards. There are two queens of spades."))
 	shut(false, true)
-	HauntedHouse.behind_back(self, 8.0, Vector3(0, 0.2, 0), func() -> void:
+	HauntedHouse.behind_back(self, 240.0, Vector3(0, 0.2, 0), func() -> void:
 		if not is_open and stage < WAITS.size() - 1 and _is_clear(stage + 1):
 			_wait_at(stage + 1))
 

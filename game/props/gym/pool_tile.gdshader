@@ -5,7 +5,6 @@ shader_type spatial;
 #include "pool_water.gdshaderinc"
 
 uniform bool plain = false; // Steps and trim: no lines.
-uniform vec4 thanks = vec4(0.0); // A warm light that runs along lane 2 once: z, strength.
 
 varying vec3 world;
 varying vec3 way;
@@ -33,10 +32,5 @@ void fragment() {
 		SPECULAR = 0.05;
 		ROUGHNESS = 0.6;
 		EMISSION = color * light_under(at, normal, log2(max(width * 140.0, 1.0))) * kept;
-		if (thanks.y > 0.0 && !plain) {
-			float line = 1.0 - smoothstep(0.10, 0.16, abs(at.x - 14.35));
-			float near = exp(-abs(at.z - thanks.x) * 0.55) + 0.25;
-			EMISSION += vec3(1.0, 0.72, 0.30) * thanks.y * (line * 1.5 + exp(-abs(at.x - 14.35) * 1.4) * 0.25) * near * kept;
-		}
 	}
 }
