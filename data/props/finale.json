@@ -3,6 +3,7 @@
   "props": {
     "finale_ground": {"script": "res://game/finale/finale_ground.gd", "boxes": []},
     "finale_gate": {"script": "res://game/finale/finale_gate.gd", "boxes": []},
+    "purgatorio_heavens": {"script": "res://game/props/finale/purgatorio/purgatorio_heavens.gd", "boxes": []},
     "finale_canto": {"script": "res://game/finale/finale_canto.gd", "boxes": []},
     "finale_stand_in": {"script": "res://game/finale/stand_in_act.gd", "boxes": [
       {"size": [0.7, 1.0, 0.7], "at": [0, 0, 0], "material": "stone_dark"}

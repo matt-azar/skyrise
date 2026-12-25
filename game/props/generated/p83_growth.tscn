@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a3a2f6822370d29b0d1c86140edfa9b8 as 4c498c315bd39685056a5e9fb1374edb
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p83_growth.gd" id="ext_1"]
+
+[node name="P83Growth" type="StaticBody3D" unique_id=212768266]
+script = ExtResource("ext_1")
