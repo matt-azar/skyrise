@@ -14,6 +14,7 @@ const CLOUDS := preload("res://art/textures/purgatorio_air/clouds.png")
 const LEAVES := 240
 const SECTOR := 10.0 ## Degrees. Grass is drawn in pieces of the ring.
 const LEAN_FROM := 10.0 ## Meters.
+const HIDDEN_FROM := 59.0 ## Meters. The mountain stands between the player and any pine that is farther.
 const BLOOMS: Array[Color] = [Color("#ffffff"), Color("#9a6fae"), Color("#f4f0e2"), Color("#6f8fd0")]
 
 
@@ -166,6 +167,7 @@ func _raise_pines(data: Dictionary) -> void:
 		var thin := _show(few, green, Vector3.ZERO)
 		thin.reparent(tree, false)
 		thin.visibility_range_begin = 17.0
+		thin.visibility_range_end = HIDDEN_FROM
 		var trunk := CollisionShape3D.new()
 		var post := CylinderShape3D.new()
 		post.radius = 0.24
