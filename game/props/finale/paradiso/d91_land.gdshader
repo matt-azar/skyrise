@@ -65,14 +65,14 @@ void fragment() {
 	// Porphyry: a dark ground in clouds, with pale crystals in it, fine and coarse.
 	float soft = cloud(place * 0.31) * 0.55 + cloud(place * 1.3 + 7.0) * 0.3 + cloud(place * 5.1) * 0.15;
 	float gray = dot(near, vec3(0.333));
-	vec3 stone = mix(second_tint.rgb, tint.rgb, smoothstep(0.3, 0.68, soft)) * mix(vec3(0.6), vec3(1.5), dot(wide, vec3(0.333))) * mix(1.0, 0.45 + gray * 1.3, 1.0 - shine * 0.6) * bright;
+	vec3 stone = mix(second_tint.rgb, tint.rgb, smoothstep(0.3, 0.68, soft)) * mix(vec3(0.6), vec3(1.5), dot(wide, vec3(0.333))) * mix(1.0, 0.25 + 1.6 * smoothstep(0.15, 0.75, gray), 1.0 - shine * 0.75) * bright;
 	stone = mix(stone, stone * vec3(1.35, 0.75, 1.3), smoothstep(0.55, 0.8, cloud(place * 0.13 + 3.0))); // Some of it is nearer to plum.
-	vec3 q = place * 26.0 + (cloud(place * 9.0) - 0.5) * 1.5;
+	vec3 q = place * 44.0 + (cloud(place * 9.0) - 0.5) * 1.5;
 	vec3 own = grain(floor(q));
 	vec3 inside = abs(fract(q) - 0.5 - (own - 0.5) * 0.4);
-	float crystal = step(0.78, own.x) * smoothstep(0.34, 0.2, max(inside.x, max(inside.y, inside.z))) * clamp(1.5 - far * 0.11, 0.0, 1.0);
-	stone = mix(stone, mix(vec3(0.5, 0.2, 0.2), vec3(0.75, 0.5, 0.45), own.y), crystal * 0.55);
-	stone += tint.rgb * 0.18 * clamp(far * 0.11 - 0.5, 0.0, 1.0); // From afar the crystals only lighten it.
+	float crystal = step(0.78, own.x) * smoothstep(0.34, 0.2, max(inside.x, max(inside.y, inside.z))) * clamp(1.15 - length(fwidth(q)) * 2.2, 0.0, 1.0);
+	stone = mix(stone, mix(vec3(0.5, 0.2, 0.2), vec3(0.75, 0.5, 0.45), own.y), crystal * 0.17);
+	stone += tint.rgb * 0.07 * clamp(far * 0.13 - 0.25, 0.0, 1.0); // From afar the crystals only lighten it.
 
 	float leaf = COLOR.a;
 	float joint = 0.0;
@@ -81,6 +81,10 @@ void fragment() {
 		vec2 flat_ = place.xz - cross_at.xz;
 		float r = length(flat_);
 		float a = atan(flat_.x, flat_.y);
+		if (r > 37.0) {
+			float beside = min(abs(flat_.x), abs(flat_.y));
+			leaf = max(leaf, max(line(beside - 0.95, 0.03), line(beside - 1.06, 0.012)));
+		}
 		if (n.y > 0.7) {
 			// Slabs laid in rings, fewer toward the middle.
 			float rings = r < 37.0 ? 2.0 : 1.36;
@@ -108,6 +112,11 @@ void fragment() {
 				vec2 d = abs(flat_);
 				if (r < 32.4 && arm > 0.55)
 					inlay = max(inlay, max(line(length(d - vec2(16.5)) - 9.0, 0.035), max(line(length(d - vec2(16.5)) - 9.6, 0.02), line(length(d - vec2(16.5)) - 3.0, 0.03))));
+			} else if (r > 37.0) {
+				// The quadrants go on up the long steps, and the way in from the gate with them.
+				float arm = min(abs(flat_.x), abs(flat_.y));
+				vec2 cell = vec2(arm, (fract(r / 2.04 + 0.13) - 0.5) * 2.04);
+				inlay = max(line(length(cell) - 0.42, 0.022), line(length(cell) - 0.12, 0.04));
 			} else if (r < 5.2) {
 				inlay = max(line(r - 4.3, 0.045), max(line(r - 4.05, 0.015), max(line(r - 1.5, 0.03), line(r - 0.25, 0.03))));
 				float arm = min(abs(flat_.x), abs(flat_.y));
@@ -126,15 +135,24 @@ void fragment() {
 	vec3 bent = normalize(n + bump * depth * mix(1.0, 0.3, metal));
 
 	vec2 reaches = max(COLOR.gb, seen);
+	if (shine < 0.05) { // The broken rock lies in beds, wine under garnet under rose.
+		float bed = high * 0.42 + cloud(place * 0.22) * 1.6 + (gray - 0.5) * 0.8;
+		float which = grain(vec3(floor(bed), 7.0, 1.0)).x;
+		color = mix(color, color * mix(vec3(0.5, 0.45, 0.85), vec3(1.35, 1.7, 1.5), which), 0.75 * smoothstep(0.0, 0.25, fract(bed)) * smoothstep(1.0, 0.9, fract(bed)));
+	}
 	vec3 light = finale_light(place, bent, COLOR.r, reaches, 0.15);
+	// What the beams don't reach is blue.
+	light += vec3(0.05, 0.09, 0.3) * (1.0 - reaches.x) * COLOR.r * 1.5;
+	light += beside_cross(place, bent) * COLOR.r * mix(0.6, 1.0, reaches.x) * 3.4;
+	light += vec3(0.95, 0.6, 0.7) * laid * smoothstep(0.6, 0.2, n.y) * COLOR.r; // The front of a step is seen, not only its edge.
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	float facing_us = clamp(dot(bent, view), 0.0, 1.0);
 	float polish = max(shine, metal * 0.8);
 	vec3 smooth_ = normalize(n + bump * depth * 0.25 + (plate - 0.5) * 0.012 * vec3(1.0, 0.0, 0.7));
 	vec3 bounced = reflect(-view, smooth_);
 	float fresnel = mix(0.045, 1.0, pow(1.0 - clamp(dot(smooth_, view), 0.0, 1.0), 5.0));
-	float cross_ = mirrored_cross(place, bounced, mix(0.4, 0.045, shine));
-	vec3 mirror = cross_light * cross_ * cross_energy * 3.2 + mix(finale_ground.rgb * 0.6, finale_sky.rgb * 1.3, smoothstep(-0.1, 0.8, bounced.y));
+	float cross_ = mirrored_cross(place, bounced, mix(0.4, 0.03, shine));
+	vec3 mirror = cross_light * cross_ * cross_energy * 6.0 + mix(finale_ground.rgb * 0.6, finale_sky.rgb * 1.3, smoothstep(-0.1, 0.8, bounced.y));
 	// The horizon's rose lies in the floor too.
 	mirror += finale_key_b_color.rgb * 0.22 * smoothstep(0.35, 0.0, abs(bounced.y)) * smoothstep(-0.3, -1.0, bounced.z);
 	float ran = passing_wave(place);
@@ -149,6 +167,6 @@ void fragment() {
 			+ (color * 2.2 + cross_light * 0.05 + gold * metal) * ran * COLOR.r * (0.4 + 0.6 * max(dot(bent, normalize(cross_at.xyz - place)), 0.0));
 	// White dust lies on the way up, under the lower beam.
 	float on_way = step(1.5, place.z) * smoothstep(33.5, 27.0, place.z) * laid * step(-0.5, high);
-	float dust = exp(-place.x * place.x * 0.42) * on_way * max(n.y, 0.12);
-	EMISSION += cross_light * cross_energy * dust * (0.13 + 0.12 * soft + 0.25 * step(0.8, grain(floor(place * 60.0)).x) * clamp(1.4 - far * 0.12, 0.0, 1.0)) * (1.0 - metal * 0.4);
+	float dust = exp(-place.x * place.x * 0.42) * on_way * max(n.y, 0.5);
+	EMISSION += cross_light * cross_energy * dust * (0.13 + 0.12 * soft + 0.3 * step(0.86, grain(floor(place * 190.0)).x) * clamp(1.4 - far * 0.35, 0.0, 1.0)) * (1.0 - metal * 0.4);
 }

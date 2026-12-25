@@ -15,7 +15,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rock import *
-from rock import _march
+from rock import _hash, _march
 
 AXIS = -4.0
 TOP, DAIS = 18.0, 5.2 # Where the beams meet: how high the ground is, and how wide.
@@ -39,8 +39,8 @@ def stair_profile():
 
 
 EDGES, FOOT = stair_profile()
-_r = np.array([DAIS - 0.01] + [e[0] for e in EDGES] + [FOOT])
-_y = np.array([TOP] + [e[1] - RISE / 2 for e in EDGES] + [0.0])
+_r = np.array([DAIS] + [e[0] for e in EDGES[1:]] + [FOOT])
+_y = np.array([TOP] + [e[1] - RISE / 2 for e in EDGES[1:]] + [0.0])
 
 
 def ramp(r):
@@ -96,16 +96,28 @@ def rock(p):
     x, y, z = p.T
     r, a = polar(p)
     ground = y - bench(r) + 0.35
-    # The crag: broken pillars that lean together under the dais.
-    lean = 6.0 + (TOP - y) * 0.36 + 1.5 * np.exp(-((y - 2) / 2.5) ** 2)
-    pillar = 0.9 * np.abs(np.sin(a * 9 + 0.6 * np.sin(y * 0.4))) + 0.5 * np.abs(np.sin(a * 23 + y * 0.1))
-    crag = np.maximum((r - lean - pillar + 0.7) * 0.8, y - TOP + 0.22 + 0.5 * np.clip(r - DAIS - 0.9, 0, 9))
-    # The stair's flanks.
-    flank = np.abs(x) - wide(r) - 0.62 - np.clip(ramp(r) - y, 0, 20) * 0.1 - 0.35 * np.abs(np.sin(r * 1.35))
+    # The crag: broken columns of rock with flat sides, stacked under the dais, each block out a little from the next.
+    lean = lambda y: 5.7 + (TOP - y) * 0.36 + 1.3 * np.exp(-((y - 2) / 2.5) ** 2)
+    chance = lambda i, j, s: _hash(np.column_stack([i, j, i * 0]).astype(np.int64), s)
+    crag = np.full(len(p), 99.0)
+    for count, turned in ((34, 0.0), (21, 0.35)): # Two rings of them, one through the other.
+        k = np.floor((a + turned) / (2 * np.pi) * count)
+        da = a + turned - (k + 0.5) * 2 * np.pi / count
+        block = 1.5 + 2.6 * chance(k, k, 3 + count)
+        shift = chance(k, k, 5 + count)
+        level = np.floor(y / block + shift)
+        top = np.minimum((level + 1 - shift) * block, TOP)
+        out = lean(top) + 1.3 * chance(k, level, 7 + count) - (0.3 if turned else 0.0)
+        crag = np.minimum(crag, r * np.cos(da) - out)
+    crag = np.maximum(crag * 0.75, y - TOP + 0.22 + 0.5 * np.clip(r - DAIS - 0.9, 0, 9))
+    # The stair's flanks, built of the same.
+    k = np.floor(r / 1.45)
+    level = np.floor(y / 1.9 + chance(k, k, 21))
+    flank = np.abs(x) - wide((k + 0.5) * 1.45) - 0.75 - np.clip(ramp(r) - y, 0, 20) * 0.08 - 0.75 * chance(k, level, 23)
     flank = np.maximum(flank * 0.9, (y - ramp(r) + 0.32) * 0.84)
     flank = np.where((z > AXIS) & (r < FOOT + 1.2), flank, 9.0)
-    hill = join(crag, flank, k=0.6)
-    hill = np.where(np.abs(hill) < 3, rough(p, hill, 0.75, 3.4, 5, 4, beds=2.6), hill)
+    hill = np.minimum(crag, flank)
+    hill = np.where(np.abs(hill) < 3, rough(p, hill, 0.22, 1.1, 5, 3), hill)
     # Nothing may stick out into the stair or over the dais.
     clear = np.maximum(np.abs(x) - wide(r) - 0.42, -(y - ramp(r) + 0.3))
     clear = np.where((z > AXIS) & (r < FOOT + 2), clear, 9.0)
@@ -234,7 +246,10 @@ def carve_stairs():
     parts.append(sweep(line, np.linspace(0, 2 * np.pi, 241)))
     v, n, g, f = merge(parts)
     print(len(f), "triangles; the stair ends at z", FOOT + AXIS)
-    color = light(v, n, everything)
+    # The slopes that stand for the steps lie a little lower here, or half of each step would be inside.
+    sunk = lambda p: np.minimum(np.minimum(rock(p), built(p + [0, 0.24, 0])), giants(p))
+    color = light(v, n, sunk)
+    color[:, 0] = (0.5 + 0.5 * color[:, 0]) * np.where(n[:, 1] < 0.4, 0.8, 1.0)
     color[:, 3] = g
     # What the player walks on is smooth.
     a, wall = np.linspace(-1, 1, 25), lambda r: fan(r)
@@ -276,30 +291,56 @@ def carve_crown():
         rr, aa = np.hypot(x, h), np.arctan2(x, h)
         halo = (np.abs(z + 3.0) < 0.35) & (y > 0.05)
         under = (y < -0.3) & (((y + 4.6) / 1.4) % 1.0 > 0.82)
-        return np.where(halo, (np.cos(aa * 24) > -0.1) | (rr > 2.98), np.where(under | (np.abs(r - 3.6) < 0.13), 1, 0)).astype(float)
+        return np.where(halo, (np.cos(aa * 24) > -0.1) | (rr > 2.98), np.where(under | (np.abs(r - 3.6) < 0.13) & (n[:, 1] < 0.8), 1, 0)).astype(float)
 
-    carve("d91_crown", shape, ((-3.9, CROWN - 5.2, cz - 3.9), (3.9, CROWN + 5.5, cz + 3.9)), cell=0.055, keys=[Key((0, CROWN + 7, 4), 60, 0.3), Key((-0.4, 0.3, -1), 0, 0.1, True)], faces=34000, solid=5000, chunk=1000, paint=gilded)
+    carve("d91_crown", shape, ((-3.9, CROWN - 5.2, cz - 3.9), (3.9, CROWN + 5.5, cz + 3.9)), cell=0.055, keys=[Key((0, CROWN + 7, 4), 60, 0.3), Key((-0.4, 0.3, -1), 0, 0.1, True)], faces=60000, solid=5000, chunk=1000, paint=gilded)
+    # Its floor is laid by itself, so that the gold in it is exact.
+    line, last = [], 0.0
+    for out, g in ((0.5, 0), (0.56, 1), (1.3, 0), (1.34, 1), (1.42, 0), (1.46, 1), (2.5, 0), (2.95, 0), (3.03, 1), (3.3, 0), (3.34, 1), (3.62, 0)):
+        line += [(last, CROWN + 0.012, 0), (out, CROWN + 0.012, g)]
+        last = out
+    line = [line[0]] + line[1::2]
+    v, n, g, f = merge([sweep(line, np.linspace(0, 2 * np.pi, 97))])
+    v[:, 2] += cz - AXIS
+    color = np.ones((len(v), 4))
+    color[:, 3] = g
+    write("d91_crown_top", [("part_0", v, n, color, f)])
 
 
 def carve_drum():
-    """What the kneeling stand on: a drum with moldings and a frame for a name on its front, +Z."""
-    def shape(p):
-        x, y, z = p.T
-        r, a = np.hypot(x, z), np.arctan2(x, z)
-        side = np.interp(y, [-0.3, 0, 0.55, 0.62, 0.85, 0.95, 1.95, 2.05, 2.2, 2.3, 2.5], [4.35, 4.35, 4.35, 4.22, 4.05, 3.9, 3.9, 4.0, 4.25, 4.3, 4.3])
-        arch = np.abs((a * 16 / (2 * np.pi) + 0.5) % 1 - 0.5) * 2 * np.pi * 3.9 / 16
-        hollow = np.maximum(np.where(y > 1.5, np.hypot(arch, y - 1.5), arch) - 0.42, 1.05 - y)
-        side = side - 0.14 * np.clip(0.5 - hollow / 0.06, 0, 1) * (np.abs(a) > 0.34)
-        d = np.maximum(r - side, np.maximum(y - DRUM_TOP, -0.3 - y))
-        return np.minimum(d, np.maximum(np.maximum(np.abs(x) - 1.55, np.abs(y - 1.5) - 0.42), np.abs(z - 3.95) - 0.12))
+    """What the kneeling stand on: a drum with gold moldings and pillars round it, and a place for a name on its front, +Z."""
+    line = [(4.42, -0.3, 0), (4.42, 0.42, 0), (4.36, 0.5, 0), (4.24, 0.55, 0), (4.2, 0.62, 1), (4.14, 0.68, 1), (4.0, 0.74, 0), (3.92, 0.86, 0), (3.9, 1.0, 0), (3.9, 1.92, 0), (3.95, 2.0, 0), (4.05, 2.06, 0), (4.14, 2.1, 1), (4.18, 2.17, 1),
+            (4.22, 2.2, 0), (4.34, 2.24, 0), (4.34, 2.44, 0), (4.28, 2.5, 0), (0.0, 2.5, 0)]
+    v, n, g, f = sweep(line, np.linspace(0, 2 * np.pi, 97))
+    v[:, 2] -= AXIS
+    parts = [(v, np.where((v[:, 1:2] >= 2.5) | (np.abs(n) > 2), n, n), g, f)]
 
-    def gilded(p, n):
-        x, y, z = p.T
-        r = np.hypot(x, z)
-        frame = (z > 3.9) & (np.maximum(np.abs(x) - 1.55, np.abs(y - 1.5) - 0.42) > -0.07) & (np.abs(x) < 1.6) & (np.abs(y - 1.5) < 0.45)
-        return ((np.abs(y - 2.13) < 0.05) & (n[:, 1] < 0.7) | (np.abs(y - 0.72) < 0.05) | frame).astype(float)
+    def slab(low, high, gold, degrees=0.0):
+        low, high = np.array(low, float), np.array(high, float)
+        q, m, h, t = [], [], [], []
+        for axis in range(3):
+            for side in (0, 1):
+                u, w = (axis + 1) % 3, (axis + 2) % 3
+                c = np.zeros((4, 3))
+                c[:, axis] = high[axis] if side else low[axis]
+                c[:, u], c[:, w] = [low[u], high[u], high[u], low[u]], [low[w], low[w], high[w], high[w]]
+                k = len(q) * 4
+                q.append(c), m.append(np.tile(np.eye(3)[axis] * (1 if side else -1), (4, 1))), h.append(np.full(4, float(gold)))
+                t += [[k, k + 1, k + 2], [k, k + 2, k + 3]]
+        a = np.radians(degrees)
+        turn = np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]])
+        return np.concatenate(q) @ turn, np.concatenate(m) @ turn, np.concatenate(h), np.array(t)
 
-    carve("d91_drum", shape, ((-4.6, -0.35, -4.6), (4.6, 2.7, 4.6)), cell=0.06, faces=9000, solid=900, chunk=1000, paint=gilded)
+    for i in range(20):
+        a = 18 * i + 9
+        if 24 < a < 336:
+            parts += [slab((-0.13, 0.95, 3.8), (0.13, 1.95, 4.0), 0, a), slab((-0.17, 0.86, 3.8), (0.17, 0.97, 4.05), 1, a), slab((-0.17, 1.9, 3.8), (0.17, 2.0, 4.05), 1, a)]
+    parts += [slab((-1.62, 1.02, 3.5), (1.62, 1.98, 3.98), 1), slab((-1.54, 1.1, 3.5), (1.54, 1.9, 4.0), 0)]
+    v, n, g, f = merge(parts)
+    color = np.ones((len(v), 4))
+    color[:, 0] = np.clip(0.55 + 0.45 * np.clip(np.hypot(v[:, 0], v[:, 2]) - 3.85, 0, 0.3) / 0.3 + (v[:, 1] > 2.4), 0, 1)
+    color[:, 3] = g
+    write("d91_drum", [("part_0", v, n, color, f)])
 
 
 def carve_stele():
@@ -377,7 +418,7 @@ def carve_florence():
         roof = np.hypot(x - 0.05, z + 0.25) < 0.13
         return (((r > 0.93) & (r < 1.05) & (y > 0.01)) | (r < 1.3) & river & (y > -0.05) | roof & (y > 0.12) | (np.hypot(x - 0.4, z + 0.12) < 0.06) & (y > 0.4) | (r > 1.31) & (y > -0.08)).astype(float)
 
-    carve("d91_florence", shape, ((-1.42, -0.05, -1.42), (1.42, 1.72, 1.42)), cell=0.0125, faces=64000, solid=600, chunk=1000, paint=gilded)
+    carve("d91_florence", shape, ((-1.42, -0.05, -1.42), (1.42, 1.72, 1.42)), cell=0.0125, faces=95000, solid=600, chunk=1000, paint=gilded)
     import json
     lights = [[round(h[0], 3), round(base + h[4] * 0.55, 3), round(h[1], 3), round(max(h[2], h[3]), 3)] for h in houses]
     path = ROOT / "data/finale/d91.json"

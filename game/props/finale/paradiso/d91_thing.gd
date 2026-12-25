@@ -99,7 +99,7 @@ func _add_sword() -> void:
 
 ## "How savoureth of salt the bread of others, and how hard a road the going down and up another's stairs."
 func _add_bread() -> void:
-	_put("d91_others", {"tint": Color("#5c1a1c"), "second_tint": Color("#2c0b16"), "meters": 1.8, "depth": 0.8, "bright": 1.3}, false)
+	_put("d91_others", {"tint": Color("#b0483c"), "second_tint": Color("#74283c"), "meters": 1.8, "depth": 0.8, "bright": 1.3}, false)
 	_stop((D91Company.carved("d91_others_way", true)).create_trimesh_shape())
 	var pillar := CylinderShape3D.new()
 	pillar.radius = 0.55
@@ -135,7 +135,7 @@ func _add_bread() -> void:
 
 ## Florence "within the ancient boundary, from which she taketh still her tierce and nones".
 func _add_florence() -> void:
-	_put("d91_florence", {"tint": Color("#7a1f1c"), "second_tint": Color("#3d0d18"), "meters": 0.6, "depth": 0.25, "bright": 1.25, "shine": 0.25})
+	_put("d91_florence", {"tint": Color("#c8705a"), "second_tint": Color("#96463f"), "meters": 0.6, "depth": 0.25, "bright": 1.9, "shine": 0.25})
 	_rows = Building.read_json(D91Company.PLACES).windows
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D

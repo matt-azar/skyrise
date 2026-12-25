@@ -68,8 +68,8 @@
 			19.67,
 			-3.8
 		],
-		"yaw": -78,
-		"pitch": 8
+		"yaw": 170,
+		"pitch": -8
 	},
 	{
 		"name": "paradiso_5_back_down",
@@ -136,12 +136,12 @@
 		"level": 91,
 		"finale": true,
 		"at": [
-			13.2,
+			13.6,
 			1.67,
-			23.4
+			23.3
 		],
-		"yaw": -52,
-		"pitch": -28
+		"yaw": -48,
+		"pitch": -30
 	},
 	{
 		"name": "paradiso_5_horn",
@@ -172,12 +172,12 @@
 		"level": 91,
 		"finale": true,
 		"at": [
-			-13.8,
+			-13.4,
 			1.67,
-			13.0
+			17.4
 		],
-		"yaw": 134,
-		"pitch": 14
+		"yaw": 62,
+		"pitch": 16
 	},
 	{
 		"name": "paradiso_5_top",
@@ -186,10 +186,10 @@
 		"at": [
 			0,
 			45.67,
-			-6.6
+			-4.95
 		],
 		"yaw": 180,
-		"pitch": -24,
+		"pitch": -38,
 		"done": true
 	},
 	{
@@ -223,12 +223,12 @@
 		"level": 91,
 		"finale": true,
 		"at": [
-			31,
+			27,
 			1.67,
-			-4
+			6
 		],
-		"yaw": 90,
-		"pitch": 26,
+		"yaw": 74,
+		"pitch": 24,
 		"done": true
 	}
 ]

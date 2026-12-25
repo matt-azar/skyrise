@@ -34,6 +34,20 @@ float mirrored_cross(vec3 at, vec3 way, float rough) {
 			+ beside_beam(p, way, vec3(0.0), vec3(0.0, far, 0.0), rough) + beside_beam(p, way, KNEE, FOOT, rough);
 }
 
+vec3 from_beam(vec3 p, vec3 n, vec3 a, vec3 b) {
+	vec3 along = b - a;
+	vec3 way = a + along * clamp(dot(p - a, along) / dot(along, along), 0.0, 0.9) - p;
+	float far = length(way);
+	return vec3(clamp(dot(n, way / max(far, 0.01)) * 0.75 + 0.25, 0.0, 1.0) / (1.0 + far * far * 0.035));
+}
+
+// The light that the beams throw on what is near them.
+vec3 beside_cross(vec3 at, vec3 n) {
+	vec3 p = at - cross_at.xyz;
+	float far = cross_at.w;
+	return cross_light * cross_energy * (from_beam(p, n, KNEE, FOOT) + from_beam(p, n, vec3(-far, 0.0, 0.0), vec3(far, 0.0, 0.0)) * 0.8 + from_beam(p, n, vec3(0.0), vec3(0.0, far, 0.0)) * 0.7);
+}
+
 float passing_wave(vec3 at) {
 	float off = distance(at, cross_at.xyz) - wave;
 	return exp(-off * off * (off > 0.0 ? 0.9 : 0.02));

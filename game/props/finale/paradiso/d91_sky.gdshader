@@ -37,20 +37,20 @@ float star(vec2 p, float size, float points) {
 void sky() {
 	vec3 w = EYEDIR;
 	float up = w.y;
-	vec3 wine = vec3(0.085, 0.006, 0.022);
-	vec3 garnet = vec3(0.23, 0.014, 0.03);
+	vec3 wine = vec3(0.05, 0.004, 0.022);
+	vec3 garnet = vec3(0.15, 0.008, 0.028);
 	vec3 ember = vec3(0.72, 0.085, 0.035);
-	vec3 rose = vec3(1.0, 0.33, 0.25);
-	vec3 lapis = vec3(0.012, 0.03, 0.14);
+	vec3 rose = vec3(1.25, 0.5, 0.36);
+	vec3 lapis = vec3(0.012, 0.034, 0.17);
 	float north = 0.5 - 0.5 * w.z;
 	vec2 p = w.xz / (abs(up) + 0.35);
 	float thick = drift(p * 1.6 + vec2(drift(p * 1.1), 0.0) * 1.4);
 	float thin = drift(vec2(atan(w.x, w.z) * 5.0, up * 16.0 + drift(p * 2.0) * 2.0));
 	vec3 color = mix(garnet, wine, smoothstep(0.12, 0.62, up));
-	color = mix(color, lapis, smoothstep(0.35, 0.95, up + (thick - 0.5) * 0.9) * 0.95);
+	color = mix(color, lapis, smoothstep(0.28, 0.8, up + (thick - 0.5) * 0.9) * 0.95);
 	color = mix(color, lapis * 1.5, smoothstep(0.56, 0.78, thick) * smoothstep(0.1, 0.4, up) * 0.75);
 	color = mix(color, garnet * 1.5, smoothstep(0.5, 0.75, 1.0 - thick) * smoothstep(0.7, 0.2, up) * 0.5);
-	float glow = exp(-max(up, 0.0) * mix(9.0, 4.6, north));
+	float glow = exp(-max(up, 0.0) * mix(9.0, 5.6, north));
 	color = mix(color, ember, clamp(glow * (0.35 + 0.75 * north) * (0.65 + thin * 0.7), 0.0, 0.95));
 	color = mix(color, rose, clamp(exp(-max(up, 0.0) * 17.0) * pow(north, 2.0) * (0.5 + thin * 0.8), 0.0, 0.85));
 	// Long bars of cloud lie low, lit from below.
@@ -94,6 +94,18 @@ void sky() {
 		hill = mix(hill, hill + ember * 0.35 * north, smoothstep(high - 0.05, high, up));
 		color = mix(color, hill, smoothstep(high, high - 0.0018, up));
 	}
-	color *= mix(0.95, 1.22, lit);
+	if (up < 0.004) {
+		// The plain outside the crater, with old rings in it and mist where it is low.
+		vec2 q = w.xz / max(-up, 0.004) * 0.55;
+		float far = clamp(-up * 5.0, 0.0, 1.0);
+		float bump = drift(q * 0.8) * 0.6 + drift(q * 0.23 + 4.0) * 0.4;
+		vec2 cell = floor(q * 0.35);
+		vec2 middle = fract(q * 0.35) - 0.5 - (vec2(grain(cell), grain(cell + 9.0)) - 0.5) * 0.4;
+		float ring = exp(-pow((length(middle) - 0.12 - 0.14 * grain(cell + 5.0)) * 22.0, 2.0)) * step(0.35, grain(cell + 2.0));
+		vec3 land = mix(vec3(0.07, 0.008, 0.045), vec3(0.34, 0.05, 0.05), smoothstep(0.35, 0.65, bump)) + vec3(0.4, 0.09, 0.07) * ring * 0.6;
+		land = mix(land, lapis * 1.6, smoothstep(0.55, 0.35, bump) * 0.5);
+		color = mix(color, land * 0.75, smoothstep(0.0, 0.7, far));
+	}
+	color *= mix(1.12, 1.4, lit);
 	COLOR = color;
 }

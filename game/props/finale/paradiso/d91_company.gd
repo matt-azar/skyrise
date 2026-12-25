@@ -65,7 +65,7 @@ func _ready() -> void:
 		figure.rotation.y = turn
 		figure.scale = Vector3.ONE * SCALE
 		add_child(figure)
-		breasts.append(figure.transform * Vector3(0, 1.0, 0.32))
+		breasts.append(figure.transform * Vector3(0, 0.9, 0.24))
 		var solid := CollisionShape3D.new()
 		var shape := CylinderShape3D.new()
 		shape.radius = 4.3
@@ -75,11 +75,11 @@ func _ready() -> void:
 		add_child(solid)
 		var front := pivot(at + Vector3.UP * 1.5)
 		front.rotation.y = turn
-		var words_ := words(NAMES[i].to_upper(), 0.4 if NAMES[i].length() < 12 else 0.29, Vector3(0, 0, 3.86), Color("#ffcf86"), "garamond", front)
+		var words_ := words(NAMES[i].to_upper(), 0.4 if NAMES[i].length() < 12 else 0.29, Vector3(0, 0, 4.02), Color("#ffcf86"), "garamond", front)
 		words_.shaded = false
 		handle("Touch the name", Vector3(3.2, 1.6, 0.4), Vector3(0, 0, 4.3), func(_player: Player) -> void: call_name(i), front)
 	_many(drum, drums, red)
-	hearts = FinaleSouls.crowd(breasts, Color(1.0, 0.72, 0.6), 0.7, 5)
+	hearts = FinaleSouls.crowd(breasts, Color(1.0, 0.72, 0.6), 0.55, 5)
 	hearts.value(&"drift", 0.04)
 	add_child(hearts)
 	_add_steles(mars)
@@ -130,6 +130,12 @@ func _add_garnets(mars: D91Mars) -> void:
 			solid.shape = shape
 			solid.position = at
 			add_child(solid)
+	for degrees: float in DEGREES: # Set in the drums, one over each pillar.
+		for i: int in 20:
+			var turn := deg_to_rad(18.0 * i + 9.0)
+			if absf(wrapf(turn, -PI, PI)) > 0.42:
+				var frame := Basis(Vector3.UP, deg_to_rad(degrees) + PI + turn)
+				places.append(Transform3D(frame.scaled(Vector3.ONE * 0.085), on(degrees, OUT, 2.34) + frame * Vector3(0, 0, 4.34)))
 	_many(_garnet(), places, mars.wear(GARNET))
 
 

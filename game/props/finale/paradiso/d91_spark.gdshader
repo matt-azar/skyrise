@@ -66,9 +66,9 @@ void vertex() {
 	at = who + off;
 	float far = distance(at, CAMERA_POSITION_WORLD);
 	big = step(0.93, more.z);
-	float size = mix(0.035 + 0.06 * more.z, 0.42 + 0.2 * own.w, big);
+	float size = mix(0.03 + 0.055 * more.z, 0.42 + 0.2 * own.w, big);
 	size = max(size, far * least * (1.0 + more.z));
-	bright *= smoothstep(0.35, 1.3, far);
+	bright *= smoothstep(0.7, 2.4, far);
 	tone = mix(white, rose, smoothstep(0.55, 1.0, own.z / 1.4) * 0.8) * bright * energy;
 	VERTEX = at + (INV_VIEW_MATRIX[0].xyz * VERTEX.x + INV_VIEW_MATRIX[1].xyz * VERTEX.y) * size;
 	POSITION = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(VERTEX, 1.0));
@@ -77,7 +77,7 @@ void vertex() {
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float r = length(p);
-	float small = exp(-r * r * 5.0);
+	float small = exp(-r * r * 22.0) * 1.5 + exp(-r * r * 5.0) * 0.4;
 	float a = atan(p.y, p.x);
 	float fine = pow(abs(cos(a * 4.0)), 40.0) * exp(-r * 4.5) * 0.7;
 	float large = exp(-r * r * 160.0) * 4.0 + exp(-r * 6.0) * 0.55 + fine * smoothstep(0.02, 0.1, r) + exp(-pow((r - 0.5) * 40.0, 2.0)) * 0.12;

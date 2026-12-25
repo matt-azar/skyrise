@@ -7,6 +7,7 @@ uniform vec3 color : source_color = vec3(0.42, 0.06, 0.07);
 uniform vec3 deep : source_color = vec3(0.13, 0.015, 0.05);
 uniform vec3 shadow : source_color = vec3(0.05, 0.1, 0.38);
 uniform float edge_light = 1.0;
+uniform float together = 0.0; // While the sparks are everywhere, all of them are seen.
 uniform float named = 0.0; // Lit from within for a moment, when his name is touched.
 
 varying vec3 place;
@@ -37,19 +38,19 @@ void fragment() {
 	vec3 normal = normalize(FRONT_FACING ? facing : -facing);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 way = normalize(cross_at.xyz - at);
-	float soft = cloud(place * 6.0) * 0.5 + cloud(place * 21.0) * 0.3 + cloud(place * 83.0) * 0.2;
+	float soft = cloud(place * 4.0) * 0.4 + cloud(place * 21.0) * 0.3 + cloud(place * 83.0) * 0.3;
 	float vein = smoothstep(0.05, 0.0, abs(cloud(place * 3.6 + soft * 0.8) - 0.5)) * 0.35;
 	float far = distance(CAMERA_POSITION_WORLD, at);
 	// The mason's claw chisel, seen only from near.
 	float tooth = sin((place.y + place.x * 0.35 + cloud(place * 14.0) * 0.05) * 420.0) * clamp(1.0 - far * 0.045, 0.0, 1.0);
-	vec3 stone = mix(deep, color, smoothstep(0.28, 0.7, soft)) * (1.0 + tooth * 0.1) + vec3(0.35, 0.12, 0.12) * vein * 0.35;
+	vec3 stone = mix(deep, color, 0.55 + 0.45 * smoothstep(0.28, 0.7, soft)) * (1.0 + tooth * 0.1) + vec3(0.35, 0.12, 0.12) * vein * 0.35;
 	stone *= mix(0.3, 1.0, openness);
 	float toward = dot(normal, way);
 	float side = 1.0 - clamp(dot(normal, view), 0.0, 1.0);
 	float rim = pow(side, 2.6) * smoothstep(-0.35, 0.45, toward);
 	float full = smoothstep(0.15, 1.0, toward);
 	float turned = smoothstep(0.25, -0.75, toward);
-	vec3 light = finale_light(at, normal, openness, vec2(0.85, 1.0), 0.1);
+	vec3 light = finale_light(at, normal, openness, vec2(0.62, 1.0), 0.1) + beside_cross(at, normal);
 	float glint = pow(max(dot(normal, normalize(view + way)), 0.0), 22.0);
 	float ran = passing_wave(at);
 	ALBEDO = stone;
@@ -59,5 +60,6 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.6;
 	EMISSION = stone * light + cross_light * cross_energy * edge_light * openness * (rim * 0.85 + stone * full * 1.5 + glint * 0.16)
 			+ shadow * turned * openness * (0.10 + 0.5 * pow(side, 2.0)) + stone * finale_sky.rgb * 0.4
-			+ (stone * 3.0 + cross_light * (rim + 0.06)) * ran * openness + (color * 1.6 + cross_light * rim * 0.8) * named * openness;
+			+ (stone * 3.0 + cross_light * (rim + 0.06)) * ran * openness + (color * 1.6 + cross_light * rim * 0.8) * named * openness
+			+ (stone * 1.7 + cross_light * pow(side, 3.0) * 0.5) * together * openness;
 }

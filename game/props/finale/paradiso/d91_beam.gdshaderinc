@@ -5,6 +5,7 @@ uniform sampler2D dust : repeat_enable, filter_linear_mipmap;
 uniform vec3 half_size = vec3(4.0, 13.5, 4.0); // The beam runs along Y, from -y where the four meet to +y.
 uniform float half_long = 13.5;
 uniform vec3 off_middle = vec3(0.0); // Where the middle of the box is, seen from the beam.
+uniform float near_gain = 0.34;
 uniform float endless = 0.0;
 uniform vec3 white : source_color = vec3(1.0, 0.95, 0.9);
 uniform vec3 halo : source_color = vec3(1.0, 0.42, 0.4);
@@ -15,7 +16,7 @@ uniform vec3 who = vec3(0.0, -100.0, 0.0); // The player, in the world. The dust
 
 varying vec3 there;
 
-const int STEPS = 14;
+const int STEPS = 22;
 
 void vertex() {
 	there = VERTEX;
@@ -42,23 +43,24 @@ void fragment() {
 		vec3 p = from + way * k + off_middle;
 		float s = p.y + half_long; // From where they meet.
 		float share = s / (half_long * 2.0);
-		float broad = 0.92 + 0.5 * share * share;
+		float broad = 1.05 + 0.5 * share * share;
 		float r = length(p.xz) / broad;
-		float a = texture(dust, vec2(s * 0.016 - t * 0.006, p.x * 0.21 + p.z * 0.13)).g;
-		float b = texture(dust, vec2(s * 0.021 + t * 0.008, p.z * 0.23 - p.x * 0.11 + 0.4)).g;
+		float a = texture(dust, vec2(s * 0.016 - t * 0.006, p.x * 0.12 + p.z * 0.075)).g;
+		float b = texture(dust, vec2(s * 0.021 + t * 0.008, p.z * 0.13 - p.x * 0.065 + 0.4)).g;
 		float c = texture(dust, vec2(s * 0.11 - t * 0.02, (p.x - p.z) * 0.16)).r;
 		float threads = smoothstep(0.42, 1.0, a + b - 0.28) * 1.7 + 0.32;
-		float ends = max(smoothstep(1.0, 0.72, share + (c - 0.5) * 0.25), endless) * mix(smoothstep(-0.01, 0.03, share), 1.0, open_end);
+		float ends = max(smoothstep(1.0, 0.55, share + (c - 0.5) * 0.3), endless) * mix(smoothstep(-0.01, 0.03, share), 1.0, open_end);
 		float room = smoothstep(0.7, 2.4, distance(p, me));
-		float near = smoothstep(0.2, 2.6, k);
-		float bright = 1.0 + 1.1 * exp(-s * 0.22) + 3.0 * exp(-pow((s - pulse) * 0.45, 2.0)) * step(0.0, pulse);
-		float all = ends * near * bright * size;
+		float near = smoothstep(0.3, 5.0, k);
+		float bright = 1.0 + 0.8 * exp(-s * 0.22) + 3.0 * exp(-pow((s - pulse) * 0.45, 2.0)) * step(0.0, pulse);
+		float all = ends * near * bright * size * mix(near_gain, 1.0, smoothstep(5.0, 32.0, k)); // Seen from near it must leave room for the rest.
 		core += exp(-r * r * 1.25) * threads * (0.7 + 0.6 * c) * all * mix(0.35, 1.0, room);
 		around += exp(-r * 1.5) * (0.5 + c) * all;
 	}
 	// Along the beam there is much more of it, so what is much grows slowly.
 	core = 1.0 - exp(-core * 0.42);
-	around = 1.0 - exp(-around * 0.12);
-	ALBEDO = (white * core * 1.35 + halo * around * 0.5) * energy;
+	around = 1.0 - exp(-around * 0.075);
+	// Thin light takes the red of the air behind it.
+	ALBEDO = (mix(halo * vec3(0.9, 0.75, 0.8), white, smoothstep(0.02, 0.42, core)) * core * 1.9 + halo * around * 0.4) * energy;
 	ALPHA = 1.0;
 }

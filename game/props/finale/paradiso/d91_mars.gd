@@ -85,7 +85,8 @@ func wear(shader: Shader, values: Dictionary = {}) -> ShaderMaterial:
 
 ## The stone of the place, for loose things.
 func stone(values: Dictionary = {}) -> ShaderMaterial:
-	var all := {"rock_color": load("res://art/textures/moby_rock/color.jpg"), "rock_normal": load("res://art/textures/moby_rock/normal.jpg"), "seen": Vector2(0.8, 0.8), "meters": 2.5}
+	var all := {"rock_color": load("res://art/textures/moby_rock/color.jpg"), "rock_normal": load("res://art/textures/moby_rock/normal.jpg"), "seen": Vector2(0.8, 0.8), "meters": 2.5,
+		"tint": Color("#a8453a"), "second_tint": Color("#6a2038")}
 	all.merge(values, true)
 	return wear(LAND, all)
 
@@ -115,7 +116,7 @@ func focus() -> Vector3:
 
 func _build() -> void:
 	var ground := FinaleGround.of(self)
-	for model: String in ["d91", "d91_steps", "d91_crown"]:
+	for model: String in ["d91", "d91_steps", "d91_crown", "d91_crown_top"]:
 		_dress(ground.material_of(model))
 	ground.material_of("d91_steps").set_shader_parameter(&"laid", 1.0)
 	_add_beam(MEET, MEET + Vector3(REACH, 0, 0), Vector3(0, 0, 1))
@@ -166,6 +167,8 @@ func _exit_tree() -> void:
 
 
 func _process(delta: float) -> void:
+	if joining < 0.0 and OS.has_environment("D91_AT"): #TMP
+		joining = float(OS.get_environment("D91_AT")); _pulse = (joining - 3.3) * 11.0; _wave = (joining - 3.3) * 15.0 #TMP
 	var at := player_at()
 	var time := Time.get_ticks_msec() / 1000.0
 	_look_through()
@@ -396,9 +399,10 @@ func _shine() -> void:
 	for worn: ShaderMaterial in _worn:
 		worn.set_shader_parameter(&"cross_energy", glow)
 		worn.set_shader_parameter(&"wave", _wave)
+		worn.set_shader_parameter(&"together", _burst)
 	for beams: Array[ShaderMaterial] in [_outside, _inside]:
 		for i: int in beams.size():
-			beams[i].set_shader_parameter(&"energy", glow)
+			beams[i].set_shader_parameter(&"energy", glow - 0.75 * _burst) # The sparks have left them.
 			beams[i].set_shader_parameter(&"pulse", _pulse - (KNEE.length() if i == 4 else 0.0))
 			beams[i].set_shader_parameter(&"who", who)
 	_sparks.set_shader_parameter(&"energy", 1.0 + 0.2 * _dusk + 0.5 * _burst)
@@ -454,6 +458,7 @@ func _add_beam(from: Vector3, to: Vector3, up: Vector3, low := 4.0, open_end := 
 		paint.set_shader_parameter(&"half_size", half)
 		paint.set_shader_parameter(&"half_long", size / 2.0)
 		paint.set_shader_parameter(&"off_middle", middle)
+		paint.set_shader_parameter(&"near_gain", 0.75 if low < 2.0 else 0.34)
 		paint.set_shader_parameter(&"open_end", 1.0 if open_end else 0.0)
 		paint.set_shader_parameter(&"endless", 1.0 if open_end and size < 10.0 else 0.0)
 		(_inside if within else _outside).append(paint)
@@ -506,7 +511,7 @@ func _add_circle() -> void:
 	many.mesh = _star()
 	many.instance_count = stars.size()
 	for i: int in stars.size():
-		many.set_instance_transform(i, Transform3D(Basis(Vector3.RIGHT, -0.5 if stars[i].y < MEET.y else 0.0).scaled(Vector3.ONE * (0.5 if i % 2 == 0 else 0.33)), stars[i]))
+		many.set_instance_transform(i, Transform3D(Basis(Vector3.RIGHT, -0.5 if stars[i].y < MEET.y else 0.0).scaled(Vector3.ONE * (0.5 if i % 2 == 0 else 0.33) * clampf((MEET.z + 40.0 - stars[i].z) / 26.0, 0.25, 1.0)), stars[i]))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
 	node.material_override = _thread
@@ -536,7 +541,7 @@ func _hoop(out: float, thick: float) -> Mesh:
 			var normal := side * cos(turn) + over * sin(turn)
 			tool.set_uv(Vector2(i / float(steps), 0))
 			tool.set_normal(normal)
-			tool.add_vertex(at + normal * thick)
+			tool.add_vertex(at + normal * thick * (1.0 - 0.75 * smoothstep(0.55, 1.0, -sin(a)))) # Thinner where one stands beside it.
 	for i: int in steps:
 		for k: int in 6:
 			var a := i * 7 + k
