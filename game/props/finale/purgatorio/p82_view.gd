@@ -7,7 +7,7 @@ const LEAF := preload("res://game/props/finale/purgatorio/p82_leaf.gdshader")
 const SHADOW := preload("res://game/props/finale/purgatorio/p82_shadow.gdshader")
 const CLOUD := preload("res://game/props/finale/purgatorio/p82_cloud.gdshader")
 const SPRAYS := preload("res://game/props/finale/purgatorio/p82_olive.gdshader")
-const OLIVE := preload("res://art/models/p82_olive/p82_olive.glb")
+const OLIVE := "res://art/models/p82_olive/p82_olive.glb" ## Not preloaded: see "Code" in CLAUDE.md.
 const SURF := preload("res://game/props/finale/purgatorio/p82_surf.gdshader")
 const BIRD := preload("res://game/props/finale/purgatorio/p82_bird.gdshader")
 const CLOUDS := preload("res://art/textures/purgatorio_air/clouds.png")
@@ -24,6 +24,7 @@ const DRIFTING: Array[Array] = [ # Where the clouds hang, how wide and how high 
 
 var _spots: Dictionary = {}
 var _cypress: ArrayMesh
+var _olive: PackedScene
 var _low: Array[MultiMeshInstance3D] = [] ## Grass and shrubs.
 var _birds: MultiMeshInstance3D
 var _far: Array[Node3D] = [] ## What nobody sees from inside the smoke.
@@ -37,6 +38,7 @@ static func of(node: Node) -> P82View:
 func prepare() -> void:
 	_spots = Building.read_json(SPOTS)
 	_cypress = _grow_cypress()
+	_olive = load(OLIVE) as PackedScene
 
 
 func _ready() -> void:
@@ -189,7 +191,7 @@ func _add_olives() -> void:
 	leaves.shader = SPRAYS
 	P82Smoke.of(self).share(bark)
 	P82Smoke.of(self).share(leaves)
-	var model := OLIVE.instantiate()
+	var model := _olive.instantiate()
 	for olive: Vector4 in OLIVES:
 		var tree := pivot(Vector3(olive.x, 0, olive.y))
 		tree.rotation.y = deg_to_rad(olive.w)
