@@ -238,7 +238,7 @@ func _build_things() -> void:
 	tower.scale = Vector3.ONE * TOWER
 	tower.rotation.y = PI
 	add_child(tower)
-	tower.strength = 7.0
+	tower.strength = 2.6
 	_name.font = Lettering.font("garamond_italic")
 	_name.font_size = 96
 	_name.pixel_size = 0.00055

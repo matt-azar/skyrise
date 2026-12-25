@@ -20,7 +20,7 @@ const RANKS: Array[int] = [1, 1, 1, 2, 2, 2, 2, 2, 2]
 ## Where the heads are in the pictures, as tools/finale/d95_sprites.py prints them.
 const HEADS: Array[Vector2] = [Vector2(0.499, 0.218), Vector2(0.492, 0.261), Vector2(0.502, 0.208), Vector2(0.51, 0.275),
 	Vector2(0.501, 0.228), Vector2(0.5, 0.245), Vector2(0.503, 0.345), Vector2(0.308, 0.403)]
-const FLOWERS := 3400
+const FLOWERS := 2900
 const SPARKS := 900
 const ANGELS := 260
 
@@ -82,8 +82,8 @@ func _ready() -> void:
 	_part("river", _strip(), 5.0)
 	var petals := PlaneMesh.new()
 	petals.size = Vector2(2, 2)
-	petals.subdivide_width = 21
-	petals.subdivide_depth = 15
+	petals.subdivide_width = 15
+	petals.subdivide_depth = 11
 	_crowd("petal", petals)
 	var quad := QuadMesh.new()
 	_crowd("soul", quad)

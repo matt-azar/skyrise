@@ -65,6 +65,6 @@ void fragment() {
 	// What is far off lies in more light.
 	color = mix(color, vec3(1.25, 1.12, 0.95), (1.0 - exp(-max(far - 35.0, 0.0) * 0.0032)) * 0.26);
 	// Without its light a petal is night, with the light of the city's hour along its lip.
-	vec3 night = LAPIS * (0.07 + 0.16 * deep * turned) * bench + vec3(0.03, 0.028, 0.02) * (edge + gilt) * 0.22;
+	vec3 night = LAPIS * (0.07 + 0.16 * deep * turned) * bench + vec3(0.03, 0.028, 0.02) * (edge + gilt) * 0.05;
 	ALBEDO = mix(night, color, lit);
 }
