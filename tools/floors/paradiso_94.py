@@ -22,7 +22,7 @@ def build():
           ("globe", on(171, 12.6), 125, -20), ("lights", on(94, 10.8), 262, 0), ("near_light", on(104, 11.5), 277, -4), ("canto", on(-28, 11.0), 152, -4), ("river", on(8, 10.8), 36, 30),
           ("roots", (0.0, 10.4), 0, -32), ("hold_done", (0, 10.55), 0, 1, None, {"done": True}), ("arrive_done", (0, 18.1), 0, -2, 2.97, {"done": True}),
           ("river_done", on(8, 10.8), 28, 26, None, {"done": True}), ("across_done", on(-150, 11.8), -150, -2, None, {"done": True}))
-    cantos = [P(f"canto_{n}", "finale_canto", *on(a, 12.98), (a + 180) % 360, None, part="paradiso", canto=n) for n, a in ((22, -28), (23, -56), (24, 64), (25, 88.5), (26, 113.5), (27, -84))]
+    cantos = [P(f"canto_{n}", "finale_canto", *on(a, 12.98), (a + 180) % 360, None, part="paradiso", canto=n, faint=0.35) for n, a in ((22, -28), (23, -56), (24, 64), (25, 88.5), (26, 113.5), (27, -84))]
     level(94, 60, [], [], [ground, P("heaven", "d94_heaven", 0, 0), gate(94, -1, on(0, LANDING), 180, 1.3), gate(94, 1, on(-130, LANDING), 50, 1.3),
                            P("act", "d94_recognition", 0, 0), P("globe", "d94_globe", *on(180, 11.0)), P("lights", "d94_lights", 0, 0), *cantos], [],
           kinds={f"d94_{kind}": {"script": HERE + f"d94_{kind}.gd", "boxes": []} for kind in ("heaven", "recognition", "globe", "lights")})

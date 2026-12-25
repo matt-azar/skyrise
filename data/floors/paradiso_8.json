@@ -14,12 +14,12 @@
     {"id": "act", "kind": "d94_recognition", "at": [0, 0]},
     {"id": "globe", "kind": "d94_globe", "at": [0, -11]},
     {"id": "lights", "kind": "d94_lights", "at": [0, 0]},
-    {"id": "canto_22", "kind": "finale_canto", "at": [-6.0937, 11.4607], "yaw": 152, "set": {"part": "paradiso", "canto": 22}},
-    {"id": "canto_23", "kind": "finale_canto", "at": [-10.7609, 7.2583], "yaw": 124, "set": {"part": "paradiso", "canto": 23}},
-    {"id": "canto_24", "kind": "finale_canto", "at": [11.6663, 5.6901], "yaw": 244, "set": {"part": "paradiso", "canto": 24}},
-    {"id": "canto_25", "kind": "finale_canto", "at": [12.9756, 0.3398], "yaw": 268.5, "set": {"part": "paradiso", "canto": 25}},
-    {"id": "canto_26", "kind": "finale_canto", "at": [11.9034, -5.1758], "yaw": 293.5, "set": {"part": "paradiso", "canto": 26}},
-    {"id": "canto_27", "kind": "finale_canto", "at": [-12.9089, 1.3568], "yaw": 96, "set": {"part": "paradiso", "canto": 27}}
+    {"id": "canto_22", "kind": "finale_canto", "at": [-6.0937, 11.4607], "yaw": 152, "set": {"part": "paradiso", "canto": 22, "faint": 0.35}},
+    {"id": "canto_23", "kind": "finale_canto", "at": [-10.7609, 7.2583], "yaw": 124, "set": {"part": "paradiso", "canto": 23, "faint": 0.35}},
+    {"id": "canto_24", "kind": "finale_canto", "at": [11.6663, 5.6901], "yaw": 244, "set": {"part": "paradiso", "canto": 24, "faint": 0.35}},
+    {"id": "canto_25", "kind": "finale_canto", "at": [12.9756, 0.3398], "yaw": 268.5, "set": {"part": "paradiso", "canto": 25, "faint": 0.35}},
+    {"id": "canto_26", "kind": "finale_canto", "at": [11.9034, -5.1758], "yaw": 293.5, "set": {"part": "paradiso", "canto": 26, "faint": 0.35}},
+    {"id": "canto_27", "kind": "finale_canto", "at": [-12.9089, 1.3568], "yaw": 96, "set": {"part": "paradiso", "canto": 27, "faint": 0.35}}
   ],
   "lights": [
   ]
