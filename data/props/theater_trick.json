@@ -125,6 +125,7 @@
     "trick_bench": {
       "merge": true,
       "script": "res://game/theater/trick_bench.gd",
+      "models": [{"scene": "res://art/models/theater_trick_stock/theater_trick_stock.gltf", "at": [0, 0, 0], "only": ["Bench"]}],
       "boxes": [
         {"size": [1.8, 0.05, 0.6], "at": [0, 0.83, 0], "material": "wood"},
         {"size": [1.72, 0.08, 0.02], "at": [0, 0.75, 0.27], "material": "walnut", "solid": false},
@@ -144,11 +145,7 @@
         {"size": [0.09, 0.018, 0.03], "at": [-0.45, 0.725, 0.28], "material": "brass", "solid": false},
         {"size": [0.7, 0.16, 0.44], "at": [0.45, 0.66, 0.04], "material": "walnut", "solid": false},
         {"size": [0.62, 0.11, 0.02], "at": [0.45, 0.68, 0.262], "material": "wood", "solid": false},
-        {"size": [0.09, 0.018, 0.03], "at": [0.45, 0.725, 0.28], "material": "brass", "solid": false},
-        {"size": [0.4, 0.26, 0.36], "at": [-0.6, 0.21, 0], "material": "#5b4a36 r0.9", "solid": false},
-        {"size": [0.36, 0.32, 0.36], "at": [-0.16, 0.21, 0], "material": "wood", "solid": false},
-        {"size": [0.4, 0.22, 0.36], "at": [0.3, 0.21, 0], "material": "#5b4a36 r0.9", "solid": false},
-        {"size": [0.3, 0.14, 0.36], "at": [0.3, 0.43, 0], "material": "wood", "solid": false}
+        {"size": [0.09, 0.018, 0.03], "at": [0.45, 0.725, 0.28], "material": "brass", "solid": false}
       ]
     },
     "trick_clapper": {
@@ -169,6 +166,7 @@
     "trick_shelf": {
       "merge": true,
       "script": "res://game/theater/trick_shelf.gd",
+      "models": [{"scene": "res://art/models/theater_trick_stock/theater_trick_stock.gltf", "at": [0, 0, 0], "only": ["Shelf"]}],
       "boxes": [
         {"size": [0.04, 1.78, 0.38], "at": [-0.95, 0, 0], "material": "walnut"},
         {"size": [0.04, 1.78, 0.38], "at": [0.95, 0, 0], "material": "walnut"},
@@ -180,14 +178,7 @@
         {"size": [1.86, 0.03, 0.36], "at": [0, 0.63, 0], "material": "walnut"},
         {"size": [1.86, 0.012, 0.012], "at": [0, 0.639, 0.184], "material": "brass", "solid": false},
         {"size": [1.86, 0.03, 0.36], "at": [0, 1.13, 0], "material": "walnut"},
-        {"size": [1.86, 0.012, 0.012], "at": [0, 1.1389999999999998, 0.184], "material": "brass", "solid": false},
-        {"size": [0.46, 0.3, 0.28], "at": [-0.62, 0.12, 0], "material": "wood", "solid": false},
-        {"size": [0.44, 0.22, 0.28], "at": [-0.1, 0.12, 0], "material": "#5b4a36 r0.9", "solid": false},
-        {"size": [0.36, 0.14, 0.28], "at": [-0.1, 0.34, 0], "material": "#7b2a24 r0.85", "solid": false},
-        {"size": [0.6, 0.34, 0.28], "at": [0.5, 0.12, 0], "material": "wood", "solid": false},
-        {"size": [0.5, 0.24, 0.3], "at": [-0.6, 1.81, 0], "material": "#5b4a36 r0.9", "solid": false},
-        {"size": [0.42, 0.17, 0.3], "at": [0.1, 1.81, 0], "material": "#7b2a24 r0.85", "solid": false},
-        {"size": [0.4, 0.28, 0.3], "at": [0.62, 1.81, 0], "material": "wood", "solid": false}
+        {"size": [1.86, 0.012, 0.012], "at": [0, 1.1389999999999998, 0.184], "material": "brass", "solid": false}
       ]
     }
   }

@@ -1,6 +1,7 @@
 extends Prop
 ## Clean towels on the shelf, and the chute for used ones.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const SLOT := Vector3(0.56, 1.5, -0.2)
 
 var _flap: Node3D
@@ -25,12 +26,7 @@ func _take(player: Player) -> void:
 	sound("rustle", Vector3(-0.36, 1.5, 0), -12.0, 1.2)
 	var towel := Held.new(&"gym_towel", "Towel", Vector3(0.26, 0.06, 0.28))
 	towel.pose = Transform3D(Basis(Vector3.UP, 0.2), Vector3(0.2, -0.34, -0.52))
-	var made := BowlingAssembly.new()
-	made.rounded(Vector3(0.26, 0.05, 0.28), 0.022, Vector3(0, 0.026, 0), "#f4f1e8 r0.95")
-	made.box(Vector3(0.262, 0.012, 0.03), Vector3(0, 0.026, 0.05), GymClub.GREEN)
-	made.rounded(Vector3(0.25, 0.012, 0.27), 0.005, Vector3(0, 0.052, 0), "#f4f1e8 r0.95")
-	made.box(Vector3(0.252, 0.0006, 0.022), Vector3(0, 0.0584, 0.05), GymClub.GREEN)
-	part(made.build(), Vector3.ZERO, towel)
+	part(Pieces.of("gym_towels", "Green"), Vector3.ZERO, towel)
 	towel.verb = "Dry your face"
 	towel.on_use = func(by: Player) -> void:
 		Sounds.play(by, "rustle", Vector3(0, 1.6, 0), -10.0, 0.9)

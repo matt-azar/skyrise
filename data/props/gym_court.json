@@ -116,14 +116,8 @@
       {"size": [0.59, 0.008, 0.262], "at": [0, 0.1, 0], "material": "#d9dbd6 r0.5", "turn": [11.5, 0, 0], "solid": false},
       {"size": [0.57, 0.03, 0.02], "at": [0, 0.115, -0.12], "material": "#b9bdc2 r0.35 m1", "solid": false}
     ]},
-    "gym_court_chair": {"merge": true, "seats": [{"at": [0, 0.47, 0.02], "size": [0.46, 0.9, 0.46]}], "boxes": [
-      {"size": [0.42, 0.045, 0.4], "at": [0, 0.43, 0], "material": "#e4572e r0.38", "radius": 0.02, "solid": false},
-      {"size": [0.4, 0.22, 0.03], "at": [0, 0.62, -0.215], "material": "#e4572e r0.38", "radius": 0.014, "turn": [-12, 0, 0], "solid": false},
-      {"size": [0.42, 0.46, 0.42], "at": [0, 0, -0.01], "material": "none"},
-      {"size": [0.4, 0.44, 0.48], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.2, 0, 0.2], [-0.188, 0.44, 0.17], [-0.188, 0.44, -0.17], [-0.2, 0, -0.24]], "sides": 8},
-      {"size": [0.4, 0.44, 0.48], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.2, 0, 0.2], [0.188, 0.44, 0.17], [0.188, 0.44, -0.17], [0.2, 0, -0.24]], "sides": 8},
-      {"size": [0.36, 0.82, 0.5], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.18, 0.42, -0.16], [-0.18, 0.82, -0.25]], "sides": 8},
-      {"size": [0.36, 0.82, 0.5], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.18, 0.42, -0.16], [0.18, 0.82, -0.25]], "sides": 8}
+    "gym_court_chair": {"models": [{"scene": "res://art/models/gym_chair/gym_chair.gltf", "at": [0, 0, 0], "only": ["Orange", "Legs"]}], "seats": [{"at": [0, 0.47, 0.02], "size": [0.46, 0.9, 0.46]}], "boxes": [
+      {"size": [0.42, 0.46, 0.42], "at": [0, 0, -0.01], "material": "none"}
     ]},
     "gym_court_bench_home": {"merge": true, "seats": [{"at": [-1.2, 0.46, 0.02], "size": [0.58, 0.95, 0.44]}, {"at": [-0.6, 0.46, 0.02], "size": [0.58, 0.95, 0.44]}, {"at": [0, 0.46, 0.02], "size": [0.58, 0.95, 0.44]}, {"at": [0.6, 0.46, 0.02], "size": [0.58, 0.95, 0.44]}, {"at": [1.2, 0.46, 0.02], "size": [0.58, 0.95, 0.44]}], "boxes": [
       {"size": [3, 0.06, 0.36], "at": [0, 0.4, 0], "material": "#e4572e r0.38", "radius": 0.025, "solid": false},
@@ -281,7 +275,7 @@
       {"size": [0.068, 0.026, 0.068], "at": [0, 0.115, 0.055], "material": "#f1ece0 r0.3", "turn": [90, 0, 0], "solid": false, "shape": "lathe", "points": [[0.034, 0], [0.034, 0.02], [0.028, 0.026], [0, 0.026]], "sides": 20},
       {"size": [0.48, 0.4, 0.32], "at": [0, 0, 0], "material": "#1d1f24 r0.7", "radius": 0.006, "solid": false, "shape": "tube", "points": [[0.03, 0.06, 0], [0.16, 0.03, 0.06], [0.24, 0.02, -0.02], [0.14, 0.02, -0.16], [-0.05, 0.16, -0.06], [-0.03, 0.4, -0.03]], "sides": 8}
     ]},
-    "gym_court_towels": {"merge": true, "script": "res://game/props/gym/court_towels.gd", "boxes": [
+    "gym_court_towels": {"merge": true, "script": "res://game/props/gym/court_towels.gd", "models": [{"scene": "res://art/models/gym_towels/gym_towels.gltf", "at": [0, 0, 0], "only": ["Court"]}], "boxes": [
       {"size": [0.86, 0.9, 0.46], "at": [0, 0, 0], "material": "none"},
       {"size": [0.4, 0.02, 0.42], "at": [-0.2, 0.89, 0], "material": "chrome", "solid": false},
       {"size": [0.4, 0.02, 0.42], "at": [-0.2, 0.32, 0], "material": "chrome", "solid": false},
@@ -292,9 +286,6 @@
       {"size": [0.07, 0.025, 0.07], "at": [-0.4, 0.02, 0.2], "material": "#1d1f24 r0.7", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
       {"size": [0.07, 0.025, 0.07], "at": [0.42, 0.02, -0.2], "material": "#1d1f24 r0.7", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
       {"size": [0.07, 0.025, 0.07], "at": [0.42, 0.02, 0.2], "material": "#1d1f24 r0.7", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
-      {"size": [0.34, 0.06, 0.26], "at": [-0.2, 0.345, 0], "material": "#f1ece0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.06, 0.26], "at": [-0.2, 0.407, 0], "material": "#f1ece0 r0.95", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.06, 0.26], "at": [-0.2, 0.469, 0], "material": "#f1ece0 r0.95", "radius": 0.02, "solid": false},
       {"size": [0.8, 0.9, 0.4], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.4, 0.05, -0.2], [-0.4, 0.9, -0.2]], "sides": 8},
       {"size": [0.8, 0.9, 0.4], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.4, 0.05, 0.2], [-0.4, 0.9, 0.2]], "sides": 8},
       {"size": [0.84, 0.9, 0.4], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.42, 0.05, -0.2], [0.42, 0.9, -0.2]], "sides": 8},

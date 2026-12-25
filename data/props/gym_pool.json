@@ -486,13 +486,8 @@
       {"size": [0.4, 0.33, 0.01], "at": [0.85, 0.75, 0.12], "material": "chrome", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0.2, 0, 0], [0.2, 0.33, 0]], "sides": 8},
       {"size": [0.4, 0.33, 0.01], "at": [0.85, 0.75, 0.12], "material": "chrome", "radius": 0.007, "solid": false, "shape": "tube", "points": [[-0.2, 0.33, 0], [0.2, 0.33, 0]], "sides": 8}
     ]},
-    "gym_pool_chair": {"merge": true, "seats": [{"at": [0, 0.475, 0], "size": [0.45, 0.85, 0.45]}], "boxes": [
-      {"size": [0.42, 0.045, 0.4], "at": [0, 0.43, 0], "material": "#1f57b8 r0.38", "radius": 0.02},
-      {"size": [0.4, 0.34, 0.03], "at": [0, 0.5, -0.19], "material": "#1f57b8 r0.38", "solid": false, "shape": "prism", "points": [[0.2, 0.25], [0.1969, 0.2733], [0.1879, 0.295], [0.1736, 0.3136], [0.155, 0.3279], [0.1333, 0.3369], [0.11, 0.34], [-0.11, 0.34], [-0.1333, 0.3369], [-0.155, 0.3279], [-0.1736, 0.3136], [-0.1879, 0.295], [-0.1969, 0.2733], [-0.2, 0.25], [-0.2, 0.09], [-0.1969, 0.0667], [-0.1879, 0.045], [-0.1736, 0.0264], [-0.155, 0.0121], [-0.1333, 0.0031], [-0.11, 0], [0.11, 0], [0.1333, 0.0031], [0.155, 0.0121], [0.1736, 0.0264], [0.1879, 0.045], [0.1969, 0.0667], [0.2, 0.09]]},
-      {"size": [0.36, 0.43, 0.34], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.18, 0, 0.17], [-0.18, 0.43, 0.16]], "sides": 8},
-      {"size": [0.36, 0.43, 0.34], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.18, 0, 0.17], [0.18, 0.43, 0.16]], "sides": 8},
-      {"size": [0.36, 0.8, 0.43], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.18, 0, -0.2], [-0.18, 0.44, -0.18], [-0.18, 0.8, -0.215]], "sides": 8},
-      {"size": [0.36, 0.8, 0.43], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.18, 0, -0.2], [0.18, 0.44, -0.18], [0.18, 0.8, -0.215]], "sides": 8}
+    "gym_pool_chair": {"models": [{"scene": "res://art/models/gym_chair/gym_chair.gltf", "at": [0, 0, 0], "only": ["Blue", "Legs"]}], "seats": [{"at": [0, 0.475, 0], "size": [0.45, 0.85, 0.45]}], "boxes": [
+      {"size": [0.42, 0.46, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
     "gym_pool_lounger": {"merge": true, "script": "res://game/props/gym/pool_lounger.gd", "seats": [{"at": [0, 0.36, -0.12], "size": [0.7, 0.75, 1.7]}], "boxes": [
       {"size": [0.62, 0.36, 1.2], "at": [0, 0, 0.25], "material": "none"},
@@ -590,7 +585,7 @@
       {"size": [0.01, 0.025, 0.22], "at": [0.25, 0.62, 0], "material": "chrome", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0.02, 0.02], [0, 0, 0.09], [0, 0.025, 0.11]], "sides": 8},
       {"size": [0.01, 0.025, 0.22], "at": [0.5, 0.62, 0], "material": "chrome", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0.02, 0.02], [0, 0, 0.09], [0, 0.025, 0.11]], "sides": 8}
     ]},
-    "gym_pool_towels": {"merge": true, "script": "res://game/props/gym/pool_towels.gd", "boxes": [
+    "gym_pool_towels": {"merge": true, "script": "res://game/props/gym/pool_towels.gd", "models": [{"scene": "res://art/models/gym_towels/gym_towels.gltf", "at": [0, 0, 0], "only": ["Pool"]}], "boxes": [
       {"size": [1.1, 1.5, 0.4], "at": [0, 0, 0], "material": "none"},
       {"size": [0.025, 1.5, 0.4], "at": [-0.54, 0, 0], "material": "#f1ece0 r0.35", "radius": 0.01, "solid": false},
       {"size": [0.025, 1.5, 0.4], "at": [0.54, 0, 0], "material": "#f1ece0 r0.35", "radius": 0.01, "solid": false},
@@ -598,28 +593,7 @@
       {"size": [1.06, 0.025, 0.4], "at": [0, 0.52, 0], "material": "#f1ece0 r0.35", "solid": false},
       {"size": [1.06, 0.025, 0.4], "at": [0, 0.96, 0], "material": "#f1ece0 r0.35", "solid": false},
       {"size": [1.06, 0.025, 0.4], "at": [0, 1.44, 0], "material": "#f1ece0 r0.35", "solid": false},
-      {"size": [1.06, 1.42, 0.012], "at": [0, 0.06, -0.19], "material": "#1f57b8 r0.5", "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.3453, 0.105, 0.0021], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.3404, 0.179, 0.0018], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.342, 0.253, 0.0184], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.3456, 0.327, 0.0107], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [0.0056, 0.105, 0.0165], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.0057, 0.179, 0.0185], "material": "#2a62be r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [0.0061, 0.253, 0.016], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.0067, 0.327, 0.0058], "material": "#2a62be r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [0.3492, 0.105, 0.017], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [0.3317, 0.179, 0.0121], "material": "#2a62be r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [0.3378, 0.253, 0.005], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [0.3395, 0.327, 0.0018], "material": "#2a62be r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.3332, 0.545, 0.0001], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.3386, 0.619, 0.0176], "material": "#2a62be r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.3461, 0.693, 0.0085], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.0014, 0.545, 0.0032], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.0048, 0.619, 0.0159], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [-0.0091, 0.693, 0.0125], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [0.3404, 0.545, 0.013], "material": "#2a62be r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [0.3369, 0.619, 0.0199], "material": "#f6f3ea r0.98", "radius": 0.03, "solid": false},
-      {"size": [0.3, 0.072, 0.31], "at": [0.3313, 0.693, 0.0183], "material": "#2a62be r0.98", "radius": 0.03, "solid": false}
+      {"size": [1.06, 1.42, 0.012], "at": [0, 0.06, -0.19], "material": "#1f57b8 r0.5", "solid": false}
     ]},
     "gym_pool_reel": {"merge": true, "script": "res://game/props/gym/pool_ropes.gd", "boxes": [
       {"size": [1.3, 1, 0.7], "at": [0, 0, 0], "material": "none"},

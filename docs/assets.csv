@@ -4292,3 +4292,41 @@ art/models/freight_finds/,Shell lowpoly,https://www.blenderkit.com/asset-gallery
 art/models/basement_shoes_brown/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
 art/models/basement_shoes_black/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
 art/textures/basement_things/,"Gray cloth, leather, wood and metal, made by tools/assets/freight_finds.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_plush/,"Six plush animals: bear, rabbit, penguin, yeti, octopus and pig, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_beanbag/,"Beanbags in four colors, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_small_chair/,"A child's painted chair in two colors, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_deckchair/,"A folding beach chair with a striped canvas sling, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_phone/,"Desk telephones: a pink one with a dial, and three with buttons, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_lucky_cat/,"A gold beckoning cat, with its arm apart, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_rocking_horse/,"A painted rocking horse with a mane, a saddle and a bridle, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_palm/,"A paper-mache palm in sand, with split fronds and coconuts, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_wreath/,"A fir wreath with baubles, cones and a red bow, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_linens/,"Folded blankets and pillows for the shelves of a bed shop, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_dog_biscuit/,"Bone-shaped dog biscuits: one, and a jarful, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_dog_toys/,"Squeaky dog toys: a duck, a bone, a ring and a hot dog, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_broom/,"A corn broom with a pink band, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_white_rabbit/,"A white rabbit sitting up, with its head and ears apart, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_sheep/,"A woolly sheep with a dark face, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_worktop_goods/,"A cutting board with a knife and vegetables, a pan, a ladle and tongs, for a kitchen worktop, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_crates/,"Two stacks of plastic crates with onions, greens and bottles in the top ones, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_stove_goods/,"Iron grates, knobs, a stockpot of broth, bamboo steamers and a wok, for the top of a stove, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_mop/,"A string mop standing in a yellow bucket with a wringer, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/theater_trick_stock/,"Crates, cases and hat boxes for the shelves and the bench of a trick film workshop, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/bowling_cartons/,"Taped cartons for the parts shelves of a bowling alley, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_food/,"Food court dishes in pieces: burger layers, noodle soup, fried rice, dumplings, pizza, fries, ice cream and cookies, made by tools/assets/mall_food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_rack_goods/,"Boxes, tubs, sacks and tins for the three shelves of a storeroom rack, made by tools/assets/mall_goods_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_shelf_goods/,"Tins, bottles, jars, noodle packets and boxes for a kitchen wall shelf, made by tools/assets/mall_goods_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_under_goods/,"Boxes, tubs and a sack for the shelf under a kitchen worktop, made by tools/assets/mall_goods_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_bow/,"A ribbon bow for a present, white, to be colored by a script, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_gifts/,"Four wrapped presents with bows, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_band_shirts/,"Sixteen band shirts on hangers, round a circular rail, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_shell_chair/,"A molded plastic chair on steel legs, 0.46 m high at the seat, in four colors, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_boxing_gloves/,"Laced boxing gloves, left and right, pointing along -z: white leather to be colored, and the white trim, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_chair/,"A molded plastic chair on steel legs in the club's colors, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_ballet_shoes/,"A pair of pink ballet shoes hung up by their ribbons, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_taffy_heap/,"Heaps of wrapped taffy for the tops of three barrels, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_pet_toys/,"A heap of pet toys: balls, rope bones, rubber rings and mice, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_towels/,"Folded towels with stripes, one of each and a full shelf of them for four rooms, and rolled ones, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_coats/,"A yellow raincoat and a blue track top, hanging from hooks, and both folded, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_storeroom/,"A taped stack of cartons with tinsel and holly, a dog wash full of suds, and a cat's round bed, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/theater_foley_gear/,"Two halves of a coconut and a pair of black shoes, for making noises, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
