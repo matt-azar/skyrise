@@ -33,6 +33,18 @@ func _row() -> void:
 	await physics_frames(5)
 
 
+## A floor becomes solid in one frame if a piece of the land is too large. See FloorManager._make_solid.
+func test_inferno_limbo_land_is_in_pieces() -> void:
+	await start_finale(-10)
+	var count := 0
+	for node: Node in FinaleGround.of(act()).find_children("*", "CollisionShape3D", true, false):
+		var land := (node as CollisionShape3D).shape as ConcavePolygonShape3D
+		if land != null:
+			count += land.get_faces().size() / 3
+			check(land.get_faces().size() / 3 < FinaleGround.MOST * 1.5, "a piece has %d triangles" % (land.get_faces().size() / 3))
+	check(count > 300000, "only %d triangles to stand on" % count)
+
+
 func test_inferno_limbo_wood_and_ferry() -> void:
 	await start_game()
 	Facts.put(Finale.OPEN, true, ["finale"])

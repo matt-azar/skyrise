@@ -2,7 +2,9 @@ extends Node
 ## Rides the elevator and records how long each ride took and its longest frame,
 ## as JSON, then quits. Use through scripts/bench --rides.
 ##
-##   --rides=22,1,80   Levels to ride to, one after another, from the lobby
+##   --rides=22,1,80   Levels to ride to, one after another, from the lobby. For a level of the
+##                     finale, everything before it counts as done. Those without a stop of the
+##                     main elevator are changed to at once
 ##   --loads           Reads floors on the main thread and prints what comes in, for
 ##                     scripts/bench --loads
 ##   --at-once         Changes the floor without the elevator, as on the basement's stairs
@@ -42,8 +44,14 @@ func _ready() -> void:
 	_game.floors.added.connect(_on_added)
 	var results: Array[Dictionary] = []
 	await get_tree().create_timer(2.0).timeout
-	for level: String in Args.value("rides").split(","):
-		results.append(await _swap(level.to_int()) if Args.has("at-once") else await _ride(level.to_int()))
+	for asked: String in Args.value("rides").split(","):
+		var level := asked.to_int()
+		if Finale.includes(level):
+			_open_the_way(level)
+		if Args.has("at-once") or not _can_ride_to(level):
+			results.append(await _swap(level))
+		else:
+			results.append(await _ride(level))
 		print("ride ", JSON.stringify(results[-1]))
 		if Args.has("pieces"):
 			_print_pieces()
@@ -57,6 +65,25 @@ func _ready() -> void:
 		DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 		FileAccess.open(path, FileAccess.WRITE).store_string(JSON.stringify(report, "  ") + "\n")
 	_game.quit()
+
+
+## As for a player who has been everywhere and done every act before this level.
+func _open_the_way(level: int) -> void:
+	Finale.pretend(level)
+	Facts.put(Finale.OPEN, true, ["finale"])
+	Facts.put(Finale.LAMP, true, ["finale"])
+	for before: int in Finale.levels():
+		if before == level:
+			break
+		Facts.put("finale:act:%d" % before, true, ["finale"])
+	if level != Finale.FIRST: # The main elevator goes to the others only after the end.
+		Facts.put(Finale.DONE, true, ["finale"])
+	_game.floors.announce() # The elevator gets its new buttons now and not on the way.
+
+
+## The rest of the finale is reached through its gates, so its floors are changed at once.
+func _can_ride_to(level: int) -> bool:
+	return not Finale.includes(level) or level in [Finale.FIRST, Finale.SHORE, Finale.MOON]
 
 
 func _on_frame() -> void:
@@ -250,6 +277,8 @@ func _swap(level: int) -> Dictionary:
 	var seconds := (Time.get_ticks_msec() - began) / 1000.0
 	await get_tree().create_timer(3.0).timeout
 	_watching = false
+	if Args.has("loads"):
+		_note_looks()
 	_times.sort()
 	return {
 		"to": level,

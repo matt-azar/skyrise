@@ -56,12 +56,16 @@ void vertex() {
 void fragment() {
 	float open = COLOR.r;
 	vec3 n = normalize((FRONT_FACING ? facing : -facing) + vec3(0.0, 0.0002, 0.0));
-	float soft = cloud(own * 4.0) * 0.5 + cloud(own * 15.0) * 0.32 + cloud(own * 47.0) * 0.18;
 	float far = distance(CAMERA_POSITION_WORLD, at);
+	bool low_card = finale_detail < 0.25;
+	// On Low noise finer than the dots of the screen is left out for its middle value.
+	float soft = cloud(own * 4.0) * 0.5;
+	soft += (low_card && far > 45.0 ? 0.5 : cloud(own * 15.0)) * 0.32;
+	soft += (low_card && far > 12.0 ? 0.5 : cloud(own * 47.0)) * 0.18;
 	// Hammered, so that the light breaks on it.
-	float fine = exp(-far * 0.12);
+	float fine = max(exp(-far * 0.12) - mix(0.3, 0.0, finale_detail), 0.0) / mix(0.7, 1.0, finale_detail);
 	vec3 dent = vec3(0.0);
-	if (fine > mix(0.15, 0.0, finale_detail)) {
+	if (fine > 0.0) {
 		dent = vec3(cloud(own * 21.0) - 0.5, cloud(own * 21.0 + 7.3) - 0.5, cloud(own * 21.0 + 3.1) - 0.5);
 	}
 	vec3 bent = normalize(n + dent * mix(0.25, 0.55, mine.w) * fine);
@@ -70,7 +74,15 @@ void fragment() {
 	vec3 plain = carved;
 	float gloss;
 	float metallic = 0.0;
-	vec3 rock = figure_carving(vec3(1.0), 0.0, open, shape, local_place, vec3(0.0, 1.0, 0.0), far, mine.z, carved, gloss, metallic);
+	vec3 rock;
+	if (low_card && many && far > 40.0) {
+		// On Low the far crowd is a few dots each: the same without the pictures.
+		float hollow = max(-shape, 0.0);
+		rock = 0.925 * mix(vec3(1.0), vec3(0.30, 0.26, 0.22), clamp(grime * (hollow * 1.1 + (1.0 - open) * 0.75 - 0.035), 0.0, 0.92)) * (1.0 + wear * max(shape, 0.0) * 0.7);
+		gloss = clamp(1.0 - hollow - (1.0 - open) * 0.6, 0.0, 1.0);
+	} else {
+		rock = figure_carving(vec3(1.0), 0.0, open, shape, local_place, vec3(0.0, 1.0, 0.0), far, mine.z, carved, gloss, metallic);
+	}
 	bent = normalize(bent + mat3(MODEL_MATRIX) * (carved - plain) / max(length(MODEL_MATRIX[1].xyz), 0.01) * mix(1.0, 0.5, mine.w));
 	float left = smoothstep(0.0, 0.14, mine.w * 1.25 - 0.47 + (soft - 0.5) * 1.1 + (open - 0.6) * 0.25) * step(0.01, mine.w);
 	left = max(left, (1.0 - COLOR.a) * smoothstep(0.2, 0.4, soft));
@@ -80,7 +92,14 @@ void fragment() {
 	vec3 base = mix(color * mix(0.65, 1.3, soft) * mix(0.78, 1.2, mine.z), leaf * mix(0.6, 1.2, soft), left) * mix(0.12, 1.0, open) * rock * 1.15;
 	float black = smoothstep(0.35, 0.0, at.y - drown + (soft - 0.5) * 0.7);
 	base = mix(base, vec3(0.012, 0.010, 0.009), black);
-	vec3 low = ditch_light(at, bent);
+	vec3 low;
+	if (low_card) {
+		vec3 way;
+		vec3 ditch = ditch_near(at, way);
+		low = ditch_on(ditch, way, bent);
+	} else {
+		low = ditch_light(at, bent);
+	}
 	vec3 light = finale_light(at, bent, open, mine.xy * vec2(1.0 / (1.0 + 3.0 * dot(low, vec3(0.4))), 1.0), 0.15) + low * open;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 way_a = normalize(finale_key_a.xyz - at);
@@ -101,6 +120,7 @@ void fragment() {
 	SPECULAR = 0.3;
 	AO = open;
 	AO_LIGHT_AFFECT = 0.6;
-	EMISSION = pit_veil(glow * open + base * light * mix(1.0, 0.30, left) * (FRONT_FACING ? 1.0 : 0.35) + leaf * around * left * rock * open * open * mix(0.35, 1.0, soft) * (FRONT_FACING ? 0.85 : 0.2) + open * polish * (finale_key_a_color.rgb * shiny + finale_key_b_color.rgb * shiny_b + low * 0.2 * left)
-			+ open * edge * rim * (finale_key_a_color.rgb * (0.25 + mine.x) * 0.5 * smoothstep(-0.4, 0.5, dot(n, way_a)) + low * 0.8) * mix(vec3(0.6), leaf, left), CAMERA_POSITION_WORLD, at);
+	vec4 before = pit_air(CAMERA_POSITION_WORLD, at);
+	EMISSION = mix(glow * open + base * light * mix(1.0, 0.30, left) * (FRONT_FACING ? 1.0 : 0.35) + leaf * around * left * rock * open * open * mix(0.35, 1.0, soft) * (FRONT_FACING ? 0.85 : 0.2) + open * polish * (finale_key_a_color.rgb * shiny + finale_key_b_color.rgb * shiny_b + low * 0.2 * left)
+			+ open * edge * rim * (finale_key_a_color.rgb * (0.25 + mine.x) * 0.5 * smoothstep(-0.4, 0.5, dot(n, way_a)) + low * 0.8) * mix(vec3(0.6), leaf, left), before.rgb, before.a);
 }
