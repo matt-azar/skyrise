@@ -52,7 +52,8 @@ void fragment() {
 	float wings = smoothstep(0.0, 0.5, bow) * (0.78 + 0.22 * quill) * (0.8 + 0.2 * dice(vec2(floor(x), tier)));
 	float l = 1.15 - near * 1.05 + (rays - 0.5) * 0.22;
 	l = mix(l, l * (0.6 + 0.55 * wings), smoothstep(0.16, 0.45, near));
-	vec3 bright = heaven(clamp(l, 0.1, 1.2));
-	bright = mix(bright, vec3(1.3, 0.8, 0.3), 0.0 * smoothstep(0.3, 0.6, near));
+	vec3 bright = heaven(clamp(l, 0.26, 1.2));
+	// Where the last petals end there is only light.
+	bright = mix(bright, BEYOND * (0.86 + 0.14 * wings), 1.0 - 0.8 * smoothstep(0.60, 0.92, d.y));
 	ALBEDO = mix(dark, bright, day * step(-0.12, d.y) * smoothstep(-0.12, 0.02, d.y));
 }

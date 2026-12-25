@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SIZE, MORE = 512, 3
 # Name, meters across a picture, degrees turned.
 KINDS = [("d95_seat_pray", 1.7, 0), ("d95_seat_breast", 1.7, 10), ("d95_seat_open", 1.7, 0), ("d95_seat_veil", 1.7, -8),
-         ("d95_seraph_pray", 3.2, 0), ("d95_seraph_arms", 3.4, 0), ("d95_child", 1.3, 0), ("d95_angel", 3.1, 62)]
+         ("d95_seraph_pray", 0, 0), ("d95_seraph_arms", 0, 0), ("d95_child", 1.3, 0), ("d95_angel", 0, 0)]
 
 
 def read(name):
@@ -69,22 +69,18 @@ def picture(name, wide, degrees):
     a = np.radians(degrees)
     spin = np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]])
     size = SIZE * MORE
-    # Wings are the parts behind the shoulders. Their feathers are thin and far to the side.
+    # Wings are the parts behind the shoulders, to the side and over the head.
     middle = points[faces].mean(1)
     has_wings = "seraph" in name or "angel" in name
-    if "angel" in name:
-        wing = (np.abs(middle[:, 0]) > 0.24).astype(float)
-    else:
-        wing = ((middle[:, 2] < -0.1) & (np.abs(middle[:, 0]) > 0.17) & (middle[:, 1] > 0.45)).astype(float) * has_wings
+    side, high = np.abs(middle[:, 0]), middle[:, 1]
+    wing = (((middle[:, 2] < -0.02) & (side > 0.24)) | (side > 0.5) | ((middle[:, 2] < -0.08) & (high > 1.35))).astype(float) * has_wings
     p, n = points @ spin.T, normals @ spin.T
-    crown = points[np.abs(points[:, 0]) < 0.06]
+    crown = points[(np.abs(points[:, 0]) < 0.06) & (points[:, 2] > -0.06)]
     head = crown[crown[:, 1].argmax()] - [0, 0.12, 0]
-    if "angel" in name:
-        head = points[(np.abs(points[:, 0]) < 0.06)][:, 2].argmax()
-        head = points[np.abs(points[:, 0]) < 0.06][head]
     head = head @ spin.T
     low, high = p.min(0), p.max(0)
-    shift = np.array([-(low[0] + high[0]) / 2 if "angel" in name else 0, -(low[1] + high[1]) / 2 + wide / 2 if has_wings else 0.05, 0])
+    wide = wide or max(high[1] - low[1], 2 * np.abs(p[:, 0]).max()) * 1.02
+    shift = np.array([0, -(low[1] + high[1]) / 2 + wide / 2 if has_wings else 0.05, 0])
     q = np.column_stack([(p[:, 0] + shift[0]) / wide * size + size / 2, size - (p[:, 1] + shift[1]) / wide * size, p[:, 2]])
     made = draw(q, n, tone, wing, faces, size)
     small = made.reshape(SIZE, MORE, SIZE, MORE, 5)
@@ -97,7 +93,7 @@ def picture(name, wide, degrees):
     blue = np.clip(mean[..., 2], 0, 0.96) * 0.5 + np.where(mean[..., 3] > 0.5, 0.52, 0)
     image = np.stack([mean[..., 0] * 0.5 + 0.5, mean[..., 1] * 0.5 + 0.5, blue, cover / MORE ** 2], -1)
     place = ((head[0] + shift[0]) / wide + 0.5, 1 - (head[1] + shift[1]) / wide)
-    print(name, "Vector2(%.3f, %.3f)" % place, len(faces))
+    print(name, "Vector2(%.3f, %.3f)" % place, "%.2f m" % wide, len(faces))
     return (np.clip(image, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
@@ -107,3 +103,4 @@ if __name__ == "__main__":
     folder = ROOT / "art/textures/d95"
     folder.mkdir(parents=True, exist_ok=True)
     Image.fromarray(sheet).save(folder / "host.png")
+    Image.fromarray(picture("d95_witness", 1.9, 180)).save(folder / "witness.png") # From behind.

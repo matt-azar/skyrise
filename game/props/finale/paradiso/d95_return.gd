@@ -13,9 +13,9 @@ const PACE_BACK := 3.0
 const ROSE_AT := 20.0 ## Seconds after the touch when the rose is open.
 const WINDOW_AT := 14.5 ## Seconds after sitting down when the window is there. Nothing goes back after it.
 const LAST_LIGHT_AT := 20.0
-const CITY_AT := 24.5
+const CITY_AT := 27.0 ## Until then there is only that one light, and one in the city that answers it.
 const CITY_SECONDS := 21.0
-const END_AT := 38.0
+const END_AT := 40.5
 const DAWN_SECONDS := 16.0
 const NIGHT := 0.32 ## Of the light that the evening has at the other windows.
 const FAR := 9.5 ## From the chair. Whoever walks there afterward has the rose back.
@@ -77,6 +77,7 @@ func _build() -> void:
 	_circles = part(quad, Vector3.ZERO)
 	_paint.shader = CIRCLES
 	_paint.render_priority = 3
+	_paint.set_shader_parameter(&"witness", load("res://art/textures/d95/witness.png"))
 	_circles.material_override = _paint
 	_circles.rotation.y = PI
 	_circles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -103,7 +104,7 @@ func _show_done() -> void:
 	dawn = 1.0
 	_said_last = true
 	_furnish()
-	room.light_tower(true)
+	room.light_tower()
 	room.light_lamp(true)
 	_show()
 
@@ -154,13 +155,15 @@ func _sit(delta: float) -> void:
 		sound("finale_d95_circles", D95Window.SEAT + Vector3(0, 1, 2), -3.0)
 	if before < WINDOW_AT and seated >= WINDOW_AT:
 		_furnish()
-		room.light_tower(false)
+		room.darken()
 	if seated >= LAST_LIGHT_AT and not _said_last:
 		_said_last = true
 		room.light_last()
+		room.answer(city())
 		sound("finale_d95_window", room.tower.position, -4.0)
 	if before < CITY_AT and seated >= CITY_AT:
 		sound("finale_d95_city", Vector3(0, 1.5, 9.5), -5.0)
+		room.light_tower(12.0)
 	if before < CITY_AT + 7.0 and seated >= CITY_AT + 7.0:
 		room.light_lamp(true, 3.0)
 	if seated >= END_AT:
@@ -199,11 +202,12 @@ func _show() -> void:
 	rose.put(&"glory", 1.0 - leaves)
 	rose.put(&"day", day)
 	rose.put(&"wake", wake)
+	rose.put_in("dome", &"day", smoothstep(11.0, 19.0, t) * (1.0 - leaves))
 	rose.put_in("lake", &"day", smoothstep(9.0, 16.0, t) * (1.0 - leaves))
 	rose.put_in("lake", &"swell", t * 7.0 if t < 12.0 and t > 0.0 else 0.0)
 	rose.put_in("lake", &"crown", wake * (1.0 - leaves))
 	rose.put(&"flow", clampf((t - 3.0) / 5.0, 0.0, 1.0))
-	rose.put(&"bend", smoothstep(9.0, 14.5, t))
+	rose.bend(smoothstep(9.0, 14.5, t))
 	rose.put(&"opened", clampf((t - 10.0) / 10.0, 0.0, 1.0))
 	rose.put(&"lively", 1.0 - leaves)
 	rose.put(&"fire", lerpf(0.85, 1.5, smoothstep(0.0, 6.0, t)) * (1.0 - leaves))
@@ -211,7 +215,7 @@ func _show() -> void:
 	rose.put_in("point", &"swell", wake)
 	rose.scale_point(lerpf(3.4, 26.0, smoothstep(0.5, 12.0, t)))
 	var leans := smoothstep(ROSE_AT - 3.0, ROSE_AT + 1.0, t) * (1.0 - smoothstep(0.0, 2.5, s))
-	rose.put_in("shaft", &"power", 0.0 if is_after else leans * 0.5)
+	rose.put_in("shaft", &"power", 0.0 if is_after else leans * 0.3)
 	rose.reveal("shaft", leans > 0.0 and not is_after)
 	rose.reveal("petal", t > 10.0)
 	rose.reveal("soul", t > 10.0 and leaves < 1.0)
@@ -234,7 +238,8 @@ func _show() -> void:
 		ground.shine("key_b", Color("#ffd9a0"), lerpf(1.3, 0.3, light) * (1.0 - leaves * 0.6))
 		ground.shine("above", Color("#aab8e4"), lerpf(0.05, 0.75, day) + 0.05 * night)
 		ground.shine("below", Color("#ffe2b8"), lerpf(0.03, 0.5, day) + 0.03 * night)
-	room.shine(day if has_window else 0.0)
+	_grade(day, has_window)
+	room.shine(day if has_window else 0.0, smoothstep(CITY_AT, CITY_AT + 8.0, seated))
 	if not is_after:
 		room.quiet(smoothstep(WINDOW_AT, WINDOW_AT + 5.0, seated) if has_window else 0.0)
 	_motes.visible = day > 0.05 or (t < 4.0 and not has_window)
@@ -242,6 +247,19 @@ func _show() -> void:
 	_loops["loop_finale_d95_choir"].volume_db = lerpf(-60.0, -13.0, smoothstep(3.0, 14.0, t) * (1.0 - leaves)) - (3.0 if is_after else 0.0)
 	if has_window:
 		_show_city()
+
+
+## The tone mapper of the finale is kind to dim lands, but it takes the color out of bright light.
+## Here gold has to stay gold, and lapis lapis.
+func _grade(day: float, has_window: bool) -> void:
+	var ground := FinaleGround.of(self)
+	if ground == null or ground.air == null:
+		return
+	var air := ground.air
+	air.adjustment_enabled = true
+	air.adjustment_saturation = lerpf(1.0 if has_window else 1.4, 1.5 if not has_window else 1.35, day)
+	air.adjustment_contrast = lerpf(1.0, 1.22 if not has_window else 1.12, day)
+	air.glow_intensity = lerpf(0.6, 0.3, day)
 
 
 func _show_circles(s: float) -> void:
@@ -390,17 +408,22 @@ func _block(size: Vector3, at: Vector3, turn: float) -> void:
 
 
 ## For pictures: shows a moment, by seconds since the touch and since sitting down. After END_AT
-## it is the calm at the window.
-func hold(since_touch: float, since_seat := 0.0) -> void:
+## it is the calm at the window. `given` is the floor whose window was dark.
+func hold(since_touch: float, since_seat := 0.0, given := "") -> void:
+	D95Window.whole = true
 	touched = since_touch
 	is_after = since_seat >= END_AT
 	dawn = 0.0
 	seated = since_seat
 	if since_seat >= WINDOW_AT:
 		_furnish()
-		room.light_tower(false)
+		room.last = given
+		room.darken()
 		if since_seat >= LAST_LIGHT_AT:
-			room.light_last()
+			room.light_last(0.0)
+			room.answer(city(), 0.0)
+		if since_seat >= CITY_AT:
+			room.light_tower()
 		room.light_lamp(since_seat >= CITY_AT + 7.0)
 	rose.set_process(true)
 	_held = true

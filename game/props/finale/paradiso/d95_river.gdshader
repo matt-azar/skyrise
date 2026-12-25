@@ -26,10 +26,10 @@ void fragment() {
 	float stream = cloud(vec2(x * 16.0 + cloud(vec2(s * 0.7 - run * 0.4, x * 3.0)) * 2.0, s * 0.9 - run));
 	float fine = cloud(vec2(x * 60.0, s * 2.2 - run * 1.6));
 	float edge = smoothstep(0.5, 0.36, abs(x));
-	float l = 0.46 + 0.4 * stream + 0.22 * fine + 0.18 * exp(-x * x * 30.0);
+	float l = 0.36 + 0.38 * stream + 0.16 * fine + 0.14 * exp(-x * x * 30.0);
 	vec3 color = heaven(l) * mix(vec3(1.25, 0.92, 0.5), vec3(1.0), 0.45 + 0.4 * l); // Fulvid: tawny gold.
 	color += vec3(1.4, 0.7, 0.2) * smoothstep(0.12, 0.0, abs(abs(x) - 0.42)) * 0.5;
 	float come = smoothstep(0.0, 0.05, flow * 1.06 - UV.y - 0.02 * stream);
 	ALBEDO = mix(LAPIS * 0.3, color, smoothstep(0.0, 0.4, glory));
-	ALPHA = edge * come * mix(smoothstep(1.0, 0.94, UV.y), 1.0, bend) * mix(1.0, 0.72, bend) * smoothstep(0.0, 0.25, glory);
+	ALPHA = edge * come * mix(smoothstep(1.0, 0.94, UV.y), 1.0, bend) * mix(1.0, 0.72, bend) * smoothstep(0.0, 0.6, glory);
 }
