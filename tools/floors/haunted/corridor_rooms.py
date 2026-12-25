@@ -213,11 +213,6 @@ def end():
     return p
 
 
-def dressed(mat="dust_sheet"):
-    """An armchair under a sheet."""
-    return [b(.84, .5, .8, 0, .02, 0, mat, r=.09), b(.82, .62, .26, 0, .42, -.27, mat, r=.1, turn=[-8, 0, 0]), b(.2, .3, .72, -.35, .4, .02, mat, r=.08), b(.2, .3, .72, .35, .4, .02, mat, r=.08), lathe([[.4, .3], [.47, .08], [.52, .005], [.45, .0], [0, .3]][::-1], 0, 0, 0, mat, sides=18), hit(.86, .95, .84, 0, 0, 0)]
-
-
 def cage():
     p = [lathe([[0, 0], [.17, 0], [.175, .012], [.17, .03], [0, .03]], 0, 0, 0, BRASS)] + [tube([[math.cos(a) * .16, .03, math.sin(a) * .16], [math.cos(a) * .16, .32, math.sin(a) * .16], [math.cos(a) * .11, .43, math.sin(a) * .11], [0, .5, 0]], .0028, BRASS, sides=5) for a in [k * math.tau / 16 for k in range(16)]]
     return p + [tube([[-.1, .2, 0], [.1, .2, 0]], .005, WOOD), lathe([[.158, 0], [.164, 0], [.164, .006], [.158, .006]], 0, .31, 0, BRASS), tube([[0, .5, 0], [.02, .53, 0], [0, .56, 0], [-.02, .53, 0], [0, .5, 0]], .004, BRASS)]
@@ -235,7 +230,7 @@ PROPS = {
     "haunted_corridor_rooms_white": prop(white(), merge=True, script="haunted/corridor/set_white"),
     "haunted_corridor_rooms_lift": prop(lift(), merge=True, script="haunted/corridor/set_lift"),
     "haunted_corridor_rooms_end": prop(end(), merge=True, script="haunted/corridor/set_end", seats=[{"at": [1.25, .49, -3.05], "yaw": -25, "size": [.5, 1.2, .5]}]),
-    "haunted_corridor_rooms_red_sheeted": prop(dressed(), merge=True, seats=[{"at": [0, .55, .05], "size": [.86, 1.05, .84]}]),
+    "haunted_corridor_rooms_red_sheeted": prop([hit(.86, .95, .84, 0, 0, 0)], models=[model("haunted_sheeted_chair")], seats=[{"at": [0, .55, .05], "size": [.86, 1.05, .84]}]),
     "haunted_corridor_rooms_red_bed": prop(bed(), merge=True, seats=[{"at": [.4, .55, .1], "yaw": 90, "size": [.5, .9, 1.4]}]),
     "haunted_corridor_rooms_red_cage": prop(moved(round_table(.24, .7)) + moved(cage(), 0, .7, 0), merge=True, script="haunted/corridor/cage"),
     "haunted_corridor_rooms_red_rug": prop([b(4.2, .008, 3.0, 0, .001, 0, "#3a1218 r0.95"), b(4.0, .003, 2.8, 0, .009, 0, "#7a5a34 r0.95"), b(3.9, .002, 2.7, 0, .0115, 0, "#4a1820 r0.95")], merge=True),

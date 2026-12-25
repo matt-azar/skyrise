@@ -195,10 +195,8 @@ def climber():
 
 def towels():
     q = [s(1.0, 0.04, 0.38, 0, 0.88, 0, OAK, r=0.01), s(1.0, 0.04, 0.38, 0, 0.42, 0, OAK, r=0.01), b(1.0, 0.03, 0.012, 0, 0.885, 0.19, YELLOW)] + [b(0.05, 0.88, 0.34, x, 0, 0, FRAME, r=0.012) for x in (-0.46, 0.46)]
-    for i in range(5): # More towels, folded, on the shelf below.
-        q += [b(0.34, 0.05, 0.26, -0.22, 0.46 + i * 0.052, 0, PAPER, r=0.02), b(0.035, 0.051, 0.262, -0.12, 0.46 + i * 0.052, 0, [YELLOW, ORANGE, COBALT, GREEN, SKY][i], r=0.02)]
     q += [lathe([[0, 0], [0.13, 0], [0.16, 0.24], [0.15, 0.24], [0.12, 0.01], [0, 0.01]], 0.24, 0.46, 0, CHROME), hit(1.0, 0.9, 0.38, 0, 0, 0)]
-    return prop(q, script=G + "towels")
+    return prop(q, script=G + "towels", models=[{"scene": "res://art/models/gym_towels/gym_towels.gltf", "at": [0, 0, 0], "only": ["Training"]}])
 
 
 def scale():

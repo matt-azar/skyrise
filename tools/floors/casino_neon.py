@@ -96,23 +96,11 @@ def letter(c, tall, y, mat, base=None, deep=0.12):
 
 
 def cactus():
-    boxes = []
-    for x, y0, y1, r in ((0, 0, 1.9, .13),):
-        boxes.append(lathe([[0, 0], [r * .8, 0], [r, .3], [r, y1 - .25], [r * .8, y1 - .08], [0, y1]], 0, 0, 0, "#3d5b3a r0.9", sides=9))
-    boxes += [tube([[0.1, .75, 0], [.36, .78, 0], [.42, .92, 0], [.42, 1.35, 0]], .085, "#3d5b3a r0.9", sides=8), tube([[-0.1, 1.0, 0], [-.3, 1.02, 0], [-.36, 1.12, 0], [-.36, 1.5, 0]], .07, "#3d5b3a r0.9", sides=8)]
-    return prop(boxes + [hit(.36, 1.8, .36, 0, 0, 0)], merge=True)
+    return prop([hit(.36, 1.8, .36, 0, 0, 0)], models=[model("saguaro_tall", scale=1.08)])
 
 
 def tumbleweed():
-    import random
-    r = random.Random(3)
-    parts = []
-    for _ in range(26):
-        a, t = r.uniform(0, 6.28), r.uniform(-1.2, 1.2)
-        d = [math.cos(a) * math.cos(t), math.sin(t), math.sin(a) * math.cos(t)]
-        e = [math.cos(a + 1) * math.cos(t), math.sin(t + .7), math.sin(a + 1) * math.cos(t)]
-        parts.append(tube([[p[0] * .22, .24 + p[1] * .21, p[2] * .22] for p in (d, [(d[k] + e[k]) * .58 for k in range(3)], e)], .004, "#8a7350 r0.95", sides=3))
-    return prop(parts, merge=True)
+    return prop([], models=[model("tumbleweed")])
 
 
 def dusk(w, h, y=0.0):

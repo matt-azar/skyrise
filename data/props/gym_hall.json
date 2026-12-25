@@ -291,12 +291,8 @@
       {"size": [1.36, 0.34, 0.012], "at": [0, 0.4, -0.28], "material": "#7fb9e0 r0.5", "solid": false},
       {"size": [1.36, 0.05, 0.014], "at": [0, 0.47, -0.28], "material": "#f1ece0 r0.7", "solid": false}
     ]},
-    "gym_hall_chair": {"merge": true, "seats": [{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.9, 0.5]}], "boxes": [
-      {"size": [0.44, 0.045, 0.42], "at": [0, 0.42, 0], "material": "#7fb9e0 r0.4", "radius": 0.02, "solid": false},
-      {"size": [0.42, 0.24, 0.035], "at": [0, 0.62, -0.21], "material": "#7fb9e0 r0.4", "radius": 0.016, "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.42, 0.45, 0.4], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.4, 0.84, 0.47], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.2, 0.84, -0.235], [-0.2, 0.44, -0.2], [-0.2, 0.42, 0.18], [-0.2, 0.4, 0.2], [-0.2, 0.02, 0.21], [-0.2, 0.012, 0.19], [-0.2, 0.012, -0.2]], "sides": 8},
-      {"size": [0.4, 0.84, 0.47], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.2, 0.84, -0.235], [0.2, 0.44, -0.2], [0.2, 0.42, 0.18], [0.2, 0.4, 0.2], [0.2, 0.02, 0.21], [0.2, 0.012, 0.19], [0.2, 0.012, -0.2]], "sides": 8}
+    "gym_hall_chair": {"models": [{"scene": "res://art/models/gym_chair/gym_chair.gltf", "at": [0, 0, 0], "only": ["Sky", "Legs"]}], "seats": [{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.9, 0.5]}], "boxes": [
+      {"size": [0.42, 0.45, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
     "gym_hall_bench": {"merge": true, "seats": [{"at": [-0.42, 0.46, 0], "yaw": 0, "size": [0.8, 0.75, 0.5]}, {"at": [0.42, 0.46, 0], "yaw": 0, "size": [0.8, 0.75, 0.5]}], "boxes": [
       {"size": [1.7, 0.05, 0.3], "at": [0, 0.41, 0], "material": "maple", "radius": 0.018},

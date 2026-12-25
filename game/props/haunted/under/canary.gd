@@ -19,23 +19,9 @@ var _late := 0.0
 
 func _ready() -> void:
 	_bird = pivot(PERCH)
-	var yellow := "#d8b030 r0.35 m0.35"
-	var body := ball(0.03, Vector3(0, 0.03, 0), yellow, _bird)
-	body.scale = Vector3(0.85, 1.0, 1.25)
-	body.rotation.x = -0.5
-	ball(0.019, Vector3(0, 0.066, 0.022), yellow, _bird)
-	for side: float in [-1.0, 1.0]:
-		ball(0.0035, Vector3(side * 0.013, 0.071, 0.034), "#0a0a0a r0.1", _bird)
-		var wing := ball(0.022, Vector3(side * 0.024, 0.03, -0.008), "#b8902a r0.35 m0.5", _bird)
-		wing.scale = Vector3(0.25, 0.7, 1.3)
-		tube([Vector3(side * 0.009, 0.008, 0.004), Vector3(side * 0.01, -0.008, 0.004)], 0.0016, "haunted_brass", _bird)
-	_beak = pivot(Vector3(0, 0.064, 0.04), _bird)
-	var tip := lathe([Vector2(0.006, 0), Vector2(0, 0.016)], Vector3.ZERO, "#c86a20 r0.4", _beak)
-	tip.rotation.x = PI / 2.0
-	_tail = pivot(Vector3(0, 0.02, -0.03), _bird)
-	box(Vector3(0.018, 0.004, 0.05), Vector3(0, -0.006, -0.022), "#b8902a r0.35 m0.5", _tail)
-	cylinder(0.003, 0.03, Vector3(0, 0.04, -0.045), "haunted_brass", _bird).rotation.x = PI / 2.0
-	rounded(Vector3(0.022, 0.012, 0.003), 0.001, Vector3(0, 0.04, -0.062), "haunted_brass", _bird)
+	art_model("haunted_canary", Vector3.ZERO, _bird, "Body")
+	_beak = art_model("haunted_canary", Vector3(0, 0.071, 0.0375), _bird, "Beak")
+	_tail = art_model("haunted_canary", Vector3(0, 0.019, -0.03), _bird, "Tail")
 	handle("Wind the canary", Vector3(0.36, 0.5, 0.36), PERCH + Vector3(0, 0.05, 0), func(_by: Player) -> void: wind())
 
 

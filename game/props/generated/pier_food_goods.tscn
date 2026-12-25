@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0f63a261ba84b4e59a66b43090268847 as 5998be00963e4a0f666011f21d5b7e53
+
+[ext_resource type="Script" path="res://game/props/sculpted_set.gd" id="ext_1"]
+
+[node name="PierFoodGoods" type="StaticBody3D" unique_id=1385623688]
+script = ExtResource("ext_1")

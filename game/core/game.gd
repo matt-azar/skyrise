@@ -60,6 +60,8 @@ func _ready() -> void:
 		_add_tool("bench")
 	elif Args.has("cctv"):
 		_add_tool("cctv_tool")
+	elif Args.has("gallery"):
+		_add_tool("gallery")
 	elif Args.has("parts"):
 		_add_tool("parts")
 	elif Args.has("rides"):
@@ -79,7 +81,7 @@ static func dev_mode() -> bool:
 
 ## True for runs that photograph or measure the floors, with nobody playing.
 static func is_automated() -> bool:
-	return ["shots", "bench", "parts", "rides", "cctv"].any(Args.has)
+	return ["shots", "bench", "parts", "rides", "cctv", "gallery"].any(Args.has)
 
 
 func _notification(what: int) -> void:

@@ -200,12 +200,6 @@ def burst():
     return prop([starburst(1.0, 0.03, 0, 0, 0.02, BRASS, 16, 0.2), starburst(0.72, 0.03, 0, 0.28, 0.045, CORAL, 12, 0.3), starburst(0.34, 0.03, 0, 0.66, 0.07, "#ffd68a g1.0", 8, 0.35)])
 
 
-def cactus(x, z, h, r, y=0.42):
-    """A ribbed column with a round top."""
-    g = "#3f7a48 r0.8"
-    return [lathe([[r * 0.8, 0], [r, h * 0.3], [r, h * 0.8], [r * 0.75, h * 0.94], [0.0001, h]], x, y, z, g, sides=9)]
-
-
 def garden():
     """A desert garden with a bench all around it, under the comet."""
     big = lambda pts, y, m, **k: lathe(pts, 0, y, 0, m, sides=40, **k)
@@ -216,19 +210,14 @@ def garden():
         parts.append(tube([[1.2 * math.cos(a), 0.3, 1.2 * math.sin(a)], [1.29 * math.cos(a), 0.01, 1.29 * math.sin(a)]], 0.016, WALNUT, sides=6))
     for i in range(8): # Something solid under a round bench.
         parts.append(b(0.76, 0.42, 2.5, 0, 0, 0, "none", turn=[0, i * 22.5, 0], solid=True))
-    parts += cactus(0.05, -0.05, 1.05, 0.11) + cactus(-0.42, 0.2, 0.5, 0.085) + cactus(0.45, -0.3, 0.7, 0.09) + cactus(0.3, 0.45, 0.32, 0.1) + cactus(-0.25, -0.5, 0.42, 0.075)
-    g = "#3f7a48 r0.8"
-    parts += [tube([[0.14, 0.86, -0.05], [0.3, 0.88, -0.05], [0.34, 0.98, -0.05], [0.34, 1.24, -0.05]], 0.055, g, sides=8), tube([[-0.04, 1.0, -0.05], [-0.18, 1.02, -0.05], [-0.22, 1.1, -0.05], [-0.22, 1.32, -0.05]], 0.05, g, sides=8)]
-    for x, z, r in ((-0.05, 0.42, 0.13), (-0.55, -0.18, 0.11), (0.58, 0.12, 0.1)): # Barrel cacti with a flower on top.
-        parts += [sph(2 * r, 1.7 * r, 2 * r, x, 0.42, z, "#5b8a4a r0.8", sides=12), sph(0.05, 0.03, 0.05, x, 0.42 + 1.66 * r, z, "#e8567a r0.6", sides=8)]
-    for k, (x, z) in enumerate(((0.12, 0.62), (-0.62, 0.42), (0.62, -0.05), (-0.02, -0.68))): # Agaves.
-        for i in range(9):
-            a = math.tau * i / 9 + k
-            parts.append(tube([[x, 0.42, z], [x + 0.09 * math.cos(a), 0.52, z + 0.09 * math.sin(a)], [x + 0.17 * math.cos(a), 0.56, z + 0.17 * math.sin(a)]], 0.012, "#7fae8c r0.8", sides=4))
+    plants = [model("saguaro", 0.05, 0.42, -0.05, 0, 0.96)]
+    plants += [model("saguaro_column", x, 0.42, z, yaw, tall) for x, z, yaw, tall in ((-0.42, 0.2, 40, 1.0), (0.45, -0.3, 170, 1.3), (0.3, 0.45, 260, 0.7), (-0.25, -0.5, 90, 0.85))]
+    plants += [model("barrel_cactus", x, 0.42, z, x * 300, r / 0.13) for x, z, r in ((-0.05, 0.42, 0.13), (-0.55, -0.18, 0.11), (0.58, 0.12, 0.1))]
+    plants += [model("agave", x, 0.42, z, k * 57, 0.85) for k, (x, z) in enumerate(((0.12, 0.62), (-0.62, 0.42), (0.62, -0.05), (-0.02, -0.68)))]
     for x, z, w in ((0.36, 0.18, 0.16), (-0.3, 0.6, 0.12), (-0.58, 0.12, 0.13), (0.2, -0.55, 0.15)):
         parts.append(sph(w, w * 0.6, w * 0.8, x, 0.41, z, "#a8704a r0.95", sides=8))
     seats = [{"at": [rn(1.16 * math.sin(a)), 0.44, rn(1.16 * math.cos(a))], "yaw": rn(math.degrees(a)), "size": [0.5, 0.5, 0.5]} for a in (math.tau * (i + 0.5) / 8 for i in range(8))]
-    return prop(parts, seats=seats)
+    return prop(parts, models=plants, seats=seats)
 
 
 PROPS = {f"casino_slots_{id}": island(id, *colors)[0] for id, *colors, _ in ISLANDS}

@@ -376,11 +376,8 @@
       {"size": [0.01, 0.545, 0.01], "at": [0, 0, 0], "material": "haunted_brass", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.4, 0], [0, 0.545, 0]], "sides": 8},
       {"size": [0.62, 1.1, 0.62], "at": [0, 0, 0], "material": "none"}
     ]},
-    "haunted_study_owl": {"merge": true, "script": "res://game/props/haunted/study/owl.gd", "boxes": [
+    "haunted_study_owl": {"merge": true, "script": "res://game/props/haunted/study/owl.gd", "models": [{"scene": "res://art/models/barn_owl_scan/barn_owl_scan.gltf", "at": [0.06, 0.965, 0.03]}], "boxes": [
       {"size": [0.36, 0.98, 0.36], "at": [0, 0, 0], "material": "haunted_wood", "solid": false, "shape": "lathe", "points": [[0, 0], [0.17, 0], [0.18, 0.015], [0.12, 0.04], [0.04, 0.07], [0.022, 0.12], [0.028, 0.3], [0.018, 0.34], [0.018, 0.9], [0.03, 0.93], [0.02, 0.96], [0, 0.98]]},
-      {"size": [0.48, 1.15, 0.024], "at": [0, 0, 0], "material": "#4a3a28 r1", "radius": 0.018, "solid": false, "shape": "tube", "points": [[-0.2, 1.125, 0.012], [-0.1, 1.105, 0], [0.02, 1.108, 0.005], [0.12, 1.12, 0], [0.24, 1.15, -0.01]], "sides": 8},
-      {"size": [0.4, 1.24, 0.1], "at": [0, 0, 0], "material": "#4a3a28 r1", "radius": 0.009, "solid": false, "shape": "tube", "points": [[0.12, 1.12, 0], [0.17, 1.17, 0.03], [0.2, 1.24, 0.05]], "sides": 8},
-      {"size": [0.02, 1.105, 0.02], "at": [0, 0, 0], "material": "#4a3a28 r1", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0, 0.95, 0], [0.01, 1.03, 0.01], [0, 1.105, 0]], "sides": 8},
       {"size": [0.13, 0.045, 0.004], "at": [0, 0.72, 0.02], "material": "haunted_brass", "radius": 0.001, "solid": false},
       {"size": [0.24, 1.6, 0.24], "at": [0, 0, 0], "material": "none"}
     ]},
