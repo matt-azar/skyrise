@@ -4056,3 +4056,98 @@ art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936
 art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
+art/models/basement_coat_black/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_navy/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_rust/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_green/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_tan/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_brown/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_suit_yellow/,"Protective suit with a hood, on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_suit_ochre/,"Protective suit with a hood, on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_fire_bucket/,"Fire bucket with sand, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_extinguisher/,"Fire extinguisher, 1950s, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_lantern_yellow/,"Storm lantern, without its glass, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_lantern_red/,"Storm lantern, without its glass, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_flashlight/,"Rubber flashlight, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_pan/,"Pan on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_oil_can_copper/,"Oil can with a long spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_wrench/,"Open wrench, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coal_shovel/,"Stoker's shovel, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_pickaxe/,"Pickaxe, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_spade/,"Digging spade, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_rope_coil/,"Coil of rope on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_guard_cap_navy/,"Guard's peaked cap, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_guard_cap_green/,"Guard's peaked cap, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_rowboat/,"Rowboat with its oars in, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_boulders/,"Boulders, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_rocking_horse/,"Rocking horse, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_canoe/,"Canoe on two blocks, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_kid/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_wool/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_chamois/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_child/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_cotton/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mug_white/,"Enamel mug, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mug_blue/,"Enamel mug, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mug_green/,"Enamel mug, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_plate/,"Enamel plate, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mess_tray/,"Mess tray with a meal ticked off, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_loaf/,"Loaf of bread on its board, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_cracker_tin/,"Tin of crackers, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_ration_kraft/,"Ration carton, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_ration_olive/,"Ration carton, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_candy_tin/,"Tin of hard candy, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_paper_cups/,"Stacks of paper cups, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_medicine_amber/,"Medicine bottle, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_medicine_green/,"Medicine bottle, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_medicine_white/,"Medicine bottle, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_medicine_red/,"Medicine bottle, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_crate_pine/,"Packing crate, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_crate_dark/,"Packing crate, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_can_red/,"Can with a spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_can_green/,"Can with a spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_can_iron/,"Can with a spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_can_ochre/,"Can with a spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_boots_black/,"Pair of rubber boots, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_top_hat_black/,"Top hat, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_money_bag_pale/,"Sack of coins, tied at the neck, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_money_bag_dark/,"Sack of coins, tied at the neck, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_bedding_olive/,"Bedding for a bunk: mattress, blanket and pillow, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_bedding_gray/,"Bedding for a bunk: mattress, blanket and pillow, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_bedding_rust/,"Bedding for a bunk: mattress, blanket and pillow, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_blanket_gray/,"Folded blanket, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_blanket_rust/,"Folded blanket, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_blanket_olive/,"Folded blanket, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_straw_bale/,"Bale of straw, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_toys/,"Toys from the shelter: blocks, a ball and a truck, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_washing/,"Washing on a line, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_tree/,"Evergreen with glass balls, in a stand, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mannequin/,"Mannequin for a shop window, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_table_radio/,"Table radio, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_telephone/,"Desk telephone, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_fedora_gray/,"Fedora, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_flat_cap_brown/,"Flat cap, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_umbrella_black/,"Rolled umbrella, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_umbrella_red/,"Rolled umbrella, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_umbrella_green/,"Rolled umbrella, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_cello_case/,"Cello case, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_cello_case_brown/,"Cello case, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_thermos_red/,"Vacuum flask, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_trunk_brown/,"Trunk, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_trunk_green/,"Trunk, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_suitcase_tan/,"Suitcase, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_suitcase_blue/,"Suitcase, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_olive/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coal_heap/,"Heap of coal, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_barrel_oak/,"Barrel, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/freight_finds/,"Things in the lost and found, made by tools/assets/freight_finds.py",Made for Skyrise,Skyrise,Own work
+art/models/freight_finds/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
+art/models/freight_finds/,Scan shoe11,https://www.blenderkit.com/asset-gallery-detail/56a82c29-d8fe-454d-b4d6-8eb44be3e38c/,Free poly,CC0
+art/models/freight_finds/,Vintage Crutches 01,https://polyhaven.com/a/vintage_crutches_01,James Ray Cock,CC0
+art/models/freight_finds/,Camera 01,https://polyhaven.com/a/Camera_01,Rajil Jose Macatangay,CC0
+art/models/freight_finds/,Vintage Binoculars,https://polyhaven.com/a/vintage_binocular,Luke,CC0
+art/models/freight_finds/,Poodle Skull,https://sketchfab.com/3d-models/07b6c2dc02154d09a38864587cbd5a5e,cineg,CC0
+art/models/freight_finds/,Shell lowpoly,https://www.blenderkit.com/asset-gallery-detail/e3537153-3e98-46ca-97d8-d17d39303292/,Zoltán Péter Fáth,CC0
+art/models/basement_shoes_brown/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
+art/models/basement_shoes_black/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
+art/textures/basement_things/,"Gray cloth, leather, wood and metal, made by tools/assets/freight_finds.py",Made for Skyrise,Skyrise,Own work
