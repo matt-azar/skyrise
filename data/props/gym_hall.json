@@ -289,14 +289,10 @@
       {"size": [1.36, 0.75, 0.56], "at": [0, 0, 0], "material": "chrome", "radius": 0.016, "solid": false, "shape": "tube", "points": [[-0.68, 0.75, -0.28], [-0.68, 0.02, -0.28], [-0.68, 0.015, 0.28], [-0.68, 0.75, 0.28]], "sides": 8},
       {"size": [1.36, 0.75, 0.56], "at": [0, 0, 0], "material": "chrome", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0.68, 0.75, -0.28], [0.68, 0.02, -0.28], [0.68, 0.015, 0.28], [0.68, 0.75, 0.28]], "sides": 8},
       {"size": [1.36, 0.34, 0.012], "at": [0, 0.4, -0.28], "material": "#7fb9e0 r0.5", "solid": false},
-      {"size": [1.36, 0.05, 0.014], "at": [0, 0.47, -0.28], "material": "#f1ece0 r0.7", "solid": false}
+      {"size": [1.36, 0.05, 0.014], "at": [0.0015, 0.47, -0.28], "material": "#f1ece0 r0.7", "solid": false}
     ]},
-    "gym_hall_chair": {"merge": true, "seats": [{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.9, 0.5]}], "boxes": [
-      {"size": [0.44, 0.045, 0.42], "at": [0, 0.42, 0], "material": "#7fb9e0 r0.4", "radius": 0.02, "solid": false},
-      {"size": [0.42, 0.24, 0.035], "at": [0, 0.62, -0.21], "material": "#7fb9e0 r0.4", "radius": 0.016, "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.42, 0.45, 0.4], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.4, 0.84, 0.47], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.2, 0.84, -0.235], [-0.2, 0.44, -0.2], [-0.2, 0.42, 0.18], [-0.2, 0.4, 0.2], [-0.2, 0.02, 0.21], [-0.2, 0.012, 0.19], [-0.2, 0.012, -0.2]], "sides": 8},
-      {"size": [0.4, 0.84, 0.47], "at": [0, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0.2, 0.84, -0.235], [0.2, 0.44, -0.2], [0.2, 0.42, 0.18], [0.2, 0.4, 0.2], [0.2, 0.02, 0.21], [0.2, 0.012, 0.19], [0.2, 0.012, -0.2]], "sides": 8}
+    "gym_hall_chair": {"models": [{"scene": "res://art/models/gym_chair/gym_chair.gltf", "at": [0, 0, 0], "only": ["Sky", "Legs"]}], "seats": [{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.9, 0.5]}], "boxes": [
+      {"size": [0.42, 0.45, 0.4], "at": [0, 0, 0], "material": "none"}
     ]},
     "gym_hall_bench": {"merge": true, "seats": [{"at": [-0.42, 0.46, 0], "yaw": 0, "size": [0.8, 0.75, 0.5]}, {"at": [0.42, 0.46, 0], "yaw": 0, "size": [0.8, 0.75, 0.5]}], "boxes": [
       {"size": [1.7, 0.05, 0.3], "at": [0, 0.41, 0], "material": "maple", "radius": 0.018},
@@ -333,8 +329,8 @@
       {"size": [0.022, 0.19, 0.19], "at": [0.184, 0.32, 0.02], "material": "#f2b632 r0.5", "solid": false}
     ]},
     "gym_hall_kit_rack": {"merge": true, "script": "res://game/props/gym/hall_kit_rack.gd", "boxes": [
-      {"size": [1.5, 0.98, 0.025], "at": [0, 0.94, 0.013], "material": "#f1ece0 r0.5", "radius": 0.006, "solid": false},
-      {"size": [1.5, 0.06, 0.03], "at": [0, 1.86, 0.015], "material": "#7fb9e0 r0.5", "solid": false},
+      {"size": [1.5, 0.98, 0.025], "at": [0.0015, 0.94, 0.013], "material": "#f1ece0 r0.5", "radius": 0.006, "solid": false},
+      {"size": [1.5, 0.06, 0.03], "at": [0, 1.8645, 0.015], "material": "#7fb9e0 r0.5", "solid": false},
       {"size": [1.5, 0.5, 0.05], "at": [0, 1.4, 0.025], "material": "none"},
       {"size": [0.84, 1.865, 0.26], "at": [0, 0, 0], "material": "chrome", "radius": 0.009, "solid": false, "shape": "tube", "points": [[-0.42, 1.835, 0.02], [-0.42, 1.835, 0.12], [-0.42, 1.865, 0.13]], "sides": 8},
       {"size": [0.44, 1.72, 0.25], "at": [0, 0, 0], "material": "chrome", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0.22, 1.7, 0.02], [0.22, 1.7, 0.12], [0.22, 1.72, 0.125]], "sides": 8},
@@ -449,7 +445,7 @@
       {"size": [0.045, 0.002, 0.001], "at": [0, 2.0066, 0.0122], "material": "#1c2b4a r0.6", "solid": false},
       {"size": [0.045, 0.002, 0.001], "at": [0, 2.032, 0.0122], "material": "#1c2b4a r0.6", "solid": false},
       {"size": [0.004, 1.58, 0.001], "at": [-0.001, 0.45, 0.0122], "material": "#1c2b4a r0.6", "solid": false},
-      {"size": [0.8, 0.075, 0.016], "at": [0, 2.02, 0.008], "material": "#7fb9e0 r0.5", "radius": 0.004, "solid": false}
+      {"size": [0.8, 0.075, 0.016], "at": [0, 2.02, 0.0065], "material": "#7fb9e0 r0.5", "radius": 0.004, "solid": false}
     ]},
     "gym_hall_first_aid": {"merge": true, "script": "res://game/props/gym/hall_first_aid.gd", "boxes": [
       {"size": [0.4, 0.48, 0.01], "at": [0, 1.21, 0.006], "material": "#f6f3ea r0.35", "solid": false},
@@ -471,8 +467,8 @@
     "gym_hall_notice_board": {"merge": true, "boxes": [
       {"size": [1, 0.62, 0.02], "at": [0, 1.25, 0.01], "material": "#c9a877 r0.95", "solid": false},
       {"size": [1, 0.09, 0.024], "at": [0, 1.87, 0.012], "material": "#7fb9e0 r0.5", "solid": false},
-      {"size": [1.05, 0.03, 0.034], "at": [0, 1.235, 0.017], "material": "#f1ece0 r0.4", "radius": 0.006, "solid": false},
-      {"size": [1.05, 0.03, 0.034], "at": [0, 1.95, 0.017], "material": "#f1ece0 r0.4", "radius": 0.006, "solid": false},
+      {"size": [1.05, 0.03, 0.034], "at": [0, 1.235, 0.0155], "material": "#f1ece0 r0.4", "radius": 0.006, "solid": false},
+      {"size": [1.05, 0.03, 0.034], "at": [0, 1.95, 0.0155], "material": "#f1ece0 r0.4", "radius": 0.006, "solid": false},
       {"size": [0.03, 0.74, 0.034], "at": [-0.51, 1.24, 0.017], "material": "#f1ece0 r0.4", "radius": 0.006, "solid": false},
       {"size": [0.03, 0.74, 0.034], "at": [0.51, 1.24, 0.017], "material": "#f1ece0 r0.4", "radius": 0.006, "solid": false},
       {"size": [0.016, 0.016, 0.014], "at": [-0.3, 1.74, 0.028], "material": "#e4572e r0.5", "solid": false, "shape": "sphere"},

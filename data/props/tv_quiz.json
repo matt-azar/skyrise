@@ -97,7 +97,7 @@
       {"size": [0.3, 0.12, 0.2], "at": [1.9, 0.05, -1.05], "material": "#6b5a3c r0.95", "radius": 0.04, "solid": false},
       {"size": [5, 0.08, 0.05], "at": [0, 2, -0.15], "material": "wood", "solid": false},
       {"size": [5, 0.08, 0.05], "at": [0, 3.4, -0.15], "material": "wood", "solid": false},
-      {"size": [5, 2.9, 0.02], "at": [0, 1.4, -0.125], "material": "#a8875a r0.85", "solid": false}
+      {"size": [5, 2.9, 0.02], "at": [0.0015, 1.4, -0.125], "material": "#a8875a r0.85", "solid": false}
     ]},
     "tv_quiz_tower": {"merge": true, "script": "res://game/props/tv_studio/quiz/quiz_tower.gd", "boxes": [
       {"size": [1.8, 5.9, 0.72], "at": [0, 0, 0], "material": "none"},
@@ -212,7 +212,7 @@
       {"size": [0.06, 2.5, 1.36], "at": [-0.9, 0, -0.1], "material": "#14213d r0.7"},
       {"size": [0.06, 2.5, 1.36], "at": [0.9, 0, -0.1], "material": "#14213d r0.7"},
       {"size": [0.06, 2.5, 1.36], "at": [2.75, 0, -0.1], "material": "#14213d r0.7"},
-      {"size": [5.6, 2.5, 0.05], "at": [0, 0, -0.78], "material": "#e2d8c2 r0.5 g0.12"},
+      {"size": [5.6, 2.5, 0.05], "at": [0, 0.0015, -0.78], "material": "#e2d8c2 r0.5 g0.12"},
       {"size": [5.6, 0.06, 1.5], "at": [0, 2.48, -0.02], "material": "#14213d r0.7", "solid": false},
       {"size": [5.64, 0.56, 0.24], "at": [0, 2.46, 0.63], "material": "#14213d r0.25", "radius": 0.03, "solid": false},
       {"size": [5.68, 0.05, 0.28], "at": [0, 2.44, 0.63], "material": "#b08a45 r0.3 m1", "solid": false},

@@ -11,8 +11,8 @@ func _ready() -> void:
 func _plate() -> Node3D:
 	var plate := Node3D.new()
 	plate.position = Vector3(width / 2.0 + 0.17, 1.55, 0.102)
-	box(Vector3(0.16, 0.05, 0.004), Vector3.ZERO, "#3a3226 r0.5", plate)
-	label("STORAGE", 0.022, Vector3(0, 0, 0.0026), Color("dccf9e"), "sign", plate)
+	piece("walls/plate", Vector3(0, 0, -0.002), plate)
+	label("STORAGE", 0.022, Vector3(0, 0, 0.0024), Color("dccf9e"), "sign", plate)
 	return plate
 
 

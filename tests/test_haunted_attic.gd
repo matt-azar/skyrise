@@ -199,9 +199,9 @@ func test_haunted_attic_show_runs_to_the_end() -> void:
 	await get_tree().create_timer(2.0).timeout
 	check(show.curtain > 0.3, "the curtain stayed shut")
 	Engine.time_scale = 12.0
-	await get_tree().create_timer(200.0).timeout
+	await wait_until(func() -> bool: return ended[0], 200.0, "the show to end")
+	await physics_frames(3)
 	Engine.time_scale = 1.0
-	check(ended[0], "the show never ended")
 	check(scenes.size() >= 5, "only %d scenes" % scenes.size())
 	check(not show.is_playing, "still playing")
 
@@ -251,8 +251,7 @@ func test_haunted_attic_everything_works() -> void:
 
 ## Loads the attic and stands the player in front of a prop.
 func _go_to(id: String, spot: Vector3) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	var prop := _prop(id)
 	check(prop != null, "no " + id + " in the attic")
 	if prop != null:

@@ -175,8 +175,7 @@ func test_haunted_house_wake() -> void:
 
 ## Loads the floor and stands the player in the hall.
 func _enter() -> HauntedHouse:
-	await start_game()
-	await game.floors.load_floor(66)
+	await start_on(66)
 	game.player.place(_floor().to_global(Vector3(0, 4.03, 8.6)), PI, 0.0)
 	await physics_frames(3)
 	return HauntedHouse.of(_floor())

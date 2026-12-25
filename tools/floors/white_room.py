@@ -61,7 +61,7 @@ for area in AREAS:
         continue
     part = importlib.import_module(f"white_room_{area}")
     if part.KINDS:
-        wprops(f"white_room_{area}", part.KINDS)
+        wprops(f"white_room_{area}", part.KINDS, apart=True)
     props += part.PROPS
     lights += part.LIGHTS
     more_views += getattr(part, "VIEWS", [])

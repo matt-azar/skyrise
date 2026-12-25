@@ -15,9 +15,7 @@ func parts(test: String) -> Array[String]:
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(13)
-	game.elevator.place_at(13)
+	await start_on(13)
 	yellow = game.floors.floor_root.get_node(^"Generated/Props/Yellow") as Yellow
 	yellow.shift.paused = true
 	await settle()

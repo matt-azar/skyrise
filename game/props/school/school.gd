@@ -48,14 +48,13 @@ func _ready() -> void:
 	part(SchoolKit.disc("sign_clock", 0.44), DIAL)
 	for i: int in 2:
 		_hands.append(pivot(DIAL + Vector3(0, 0, 0.006 + i * 0.004)))
-		var long: float = [0.11, 0.17][i]
-		box(Vector3(0.02 - i * 0.008, long, 0.003), Vector3(0, long / 2.0 - 0.02, 0), "#1c1a17 r0.4", _hands[i])
+		part(SchoolKit.shape("walls/small", ["HourHand", "MinuteHand"][i]), Vector3.ZERO, _hands[i]).scale = Vector3(1.3, 1.3, 1.0)
 	for i: int in TIMES.size():
 		pegs.append(true)
 		var x := i * 0.06
 		words(written(TIMES[i]), 0.022, PEG_ROW + Vector3(x, 0.075, 0), Color("e9dfc2"), "bold").rotation.z = 0.9
 		_pegs.append(pivot(PEG_ROW + Vector3(x, 0, 0)))
-		cylinder(0.009, 0.05, Vector3(0, 0, 0.02), "#c22a1c r0.35", _pegs[i]).rotation.x = PI / 2.0
+		part(SchoolKit.shape("furniture/small", "Peg"), Vector3.ZERO, _pegs[i])
 	_mark = box(Vector3(0.03, 0.006, 0.004), Vector3.ZERO, "#f3d15a r0.4 g1")
 	_card = words("", 0.034, Vector3(0, 0.985, 0.128), Color("e9dfc2"), "sign")
 	_station = station("Set the bells", HINT, Vector3(0.8, 1.1, 0.12), Vector3(0, 1.42, 0.1), Vector3(0, 1.43, 0.86), Vector3(0, 1.4, 0))

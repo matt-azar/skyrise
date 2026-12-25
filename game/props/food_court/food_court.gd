@@ -1,10 +1,12 @@
 class_name FoodCourt
 ## What the stalls sell, and how each dish looks.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const PATH := "res://data/food_court.json"
 const SHELVES := &"food_shelf"
 const BOARDS := &"food_board"
 const MODELS := "res://art/models/"
+const LAYERS: Dictionary[String, String] = {"bun": "Bun", "top": "BunTop", "patty": "Patty", "cheese": "Cheese", "lettuce": "Lettuce", "tomato": "Tomato", "onion": "Onion", "pickle": "Pickle"}
 
 static var _data: Dictionary = {}
 
@@ -28,6 +30,11 @@ static func dish(id: String) -> Dictionary:
 			if food.id == id:
 				return food
 	return {}
+
+
+## One node of the mall_food model, such as "BunTop".
+static func piece(id: String) -> Mesh:
+	return Pieces.of("mall_food", id)
 
 
 ## The next number the kiosk gives out. It starts again after the last.
@@ -95,55 +102,34 @@ static func build(id: String) -> Node3D:
 	var root := Node3D.new()
 	match id:
 		"soup", "rice":
-			_turned(root, [Vector2(0, 0), Vector2(0.045, 0), Vector2(0.05, 0.01), Vector2(0.09, 0.05), Vector2(0.095, 0.075), Vector2(0.09, 0.075), Vector2(0.08, 0.05), Vector2(0, 0.045)], "#f2efe6 r0.25")
+			_mesh(root, piece("Bowl"), Vector3.ZERO)
 			if id == "soup":
-				_eat(_ball(root, Vector3(0.166, 0.01, 0.166), Vector3(0, 0.062, 0), "#b8702a r0.1"))
-				for i: int in 9:
-					var path := PackedVector3Array()
-					for j: int in 9:
-						var angle := i * 0.7 + j * 0.5
-						path.append(Vector3(cos(angle), 0, sin(angle)) * (0.02 + 0.045 * absf(sin(i * 1.7 + j * 0.3))) + Vector3.UP * (0.068 + 0.004 * (i % 3)))
-					_eat(_mesh(root, Shapes.tube(path, 0.0032, Blocks.material("#f0d890 r0.4"), 6), Vector3.ZERO))
-				for i: int in 5:
-					_eat(_ball(root, Vector3(0.016, 0.005, 0.016), Vector3(cos(i * 2.1), 0, sin(i * 2.1)) * 0.045 + Vector3.UP * 0.076, "#4a9a3a"))
+				for part: String in ["Broth", "Noodles0", "Noodles1", "Noodles2", "SoupTop"]:
+					_eat(_mesh(root, piece(part), Vector3.ZERO))
 			else:
-				var random := RandomNumberGenerator.new()
-				random.seed = 5
-				_eat(_ball(root, Vector3(0.15, 0.07, 0.15), Vector3(0, 0.07, 0), "#e8cc88 r0.9"))
-				for i: int in 40:
-					var way := Vector3(random.randf_range(-1, 1), random.randf_range(0.35, 1.0), random.randf_range(-1, 1)).normalized()
-					_eat(_ball(root, Vector3.ONE * 0.009, Vector3(0, 0.07, 0) + way * Vector3(0.074, 0.036, 0.074), ["#f0dca0", "#5aa83c", "#e87830", "#f0dca0", "#f4d060"][i % 5], 8))
+				_eat(_mesh(root, piece("Rice"), Vector3.ZERO))
 		"dumplings":
 			_plate(root)
 			for i: int in 6:
 				var angle := TAU * i / 6.0
-				var one := _ball(root, Vector3(0.055, 0.03, 0.034), Vector3(cos(angle) * 0.052, 0.027, sin(angle) * 0.052), "#efe0c0 r0.35", 14)
-				one.rotation.y = -angle
+				var one := _mesh(root, piece("Dumpling"), Vector3(cos(angle) * 0.048, 0.0075, sin(angle) * 0.048))
+				one.rotation.y = -angle - 0.9
 				_eat(one)
 		"slice", "midnight":
 			_plate(root)
-			var crust := Shapes.prism(PackedVector2Array([Vector2(0, -0.085), Vector2(0.055, 0.065), Vector2(-0.055, 0.065)]), 0.01, Blocks.material("#d8a050 r0.8"))
-			for layer: Array in [[crust, 0.017], [Shapes.prism(PackedVector2Array([Vector2(0, -0.075), Vector2(0.05, 0.06), Vector2(-0.05, 0.06)]), 0.005, Blocks.material("#f0c860 r0.35")), 0.024]]:
-				var flat := _mesh(root, layer[0], Vector3(0, layer[1], 0))
-				flat.rotation.x = -PI / 2.0
-				_eat(flat)
-			var rim := _mesh(root, Shapes.tube(PackedVector3Array([Vector3(-0.055, 0.022, -0.067), Vector3(0, 0.024, -0.074), Vector3(0.055, 0.022, -0.067)]), 0.011, Blocks.material("#c07830 r0.8")), Vector3.ZERO)
-			_eat(rim)
+			_eat(_mesh(root, piece("Slice"), Vector3(0, 0.0105, 0.004)))
 			for i: int in 14 if id == "midnight" else 4:
-				var along := 0.05 - 0.11 * fposmod(i * 0.618, 1.0)
-				var spread := (0.05 + along) * 0.0 + (0.075 - along) * 0.28
-				var at := Vector3((fposmod(i * 0.37, 1.0) * 2.0 - 1.0) * spread, 0.0275, along)
-				_eat(_round(root, 0.006 if id == "midnight" else 0.0125, 0.004, at, "#181418 r0.3" if id == "midnight" else "#a82c1c r0.4"))
+				var along := 0.045 - 0.1 * fposmod(i * 0.618, 1.0)
+				var spread := (along + 0.075) * 0.3
+				var side := (fposmod(i * 0.37, 1.0) * 2.0 - 1.0) * spread
+				var bit := _mesh(root, piece("Olive" if id == "midnight" else "Pepperoni"), Vector3(side, 0.0205, along + 0.002))
+				bit.rotation = Vector3(0.1 * sin(i * 3.0), i * 1.3, 0.1 * cos(i * 2.0))
+				_eat(bit)
 		"knots":
 			_plate(root)
 			for i: int in 5:
-				var at := Vector3(cos(i * TAU / 4.0), 0, sin(i * TAU / 4.0)) * (0.045 if i < 4 else 0.0) + Vector3.UP * (0.032 if i < 4 else 0.055)
-				var knot := TorusMesh.new()
-				knot.inner_radius = 0.004
-				knot.outer_radius = 0.028
-				knot.material = Blocks.material("#d09038 r0.4")
-				var node := _mesh(root, knot, at)
-				node.rotation = Vector3(0.3 * i, i, 0.2)
+				var node := _mesh(root, piece("Knot"), Vector3(cos(i * TAU / 4.0), 0, sin(i * TAU / 4.0)) * (0.043 if i < 4 else 0.0) + Vector3.UP * (0.008 if i < 4 else 0.032))
+				node.rotation = Vector3(0.1 * sin(i * 2.0), i * 1.9, 0.12 * cos(i * 3.0))
 				_eat(node)
 		"burger", "double":
 			_box(root, Vector3(0.17, 0.003, 0.17), Vector3(0, 0.002, 0), "#e8e0c8 r0.9").rotation.y = 0.4
@@ -158,20 +144,22 @@ static func build(id: String) -> Node3D:
 				_eat(part)
 				height += layer[1]
 		"fries":
-			var carton := _mesh(root, Shapes.lathe(PackedVector2Array([Vector2(0.032, 0), Vector2(0.05, 0.085)]), Blocks.material("#c02828 r0.7"), 4), Vector3.ZERO)
-			carton.rotation.y = PI / 4.0
-			(carton.mesh as ArrayMesh).surface_set_material(0, _two_sided("#c02828"))
+			_mesh(root, piece("Carton"), Vector3.ZERO)
 			var random := RandomNumberGenerator.new()
 			random.seed = 9
 			for i: int in 26:
-				var fry := _box(root, Vector3(0.008, random.randf_range(0.07, 0.1), 0.008), Vector3(random.randf_range(-0.026, 0.026), 0.065 + random.randf() * 0.015, random.randf_range(-0.026, 0.026)), "#f0c050 r0.6")
-				fry.rotation = Vector3(random.randf_range(-0.25, 0.25), random.randf() * 3.0, random.randf_range(-0.25, 0.25))
+				var fry := _mesh(root, piece("Fry"), Vector3(random.randf_range(-0.03, 0.03), random.randf_range(0.012, 0.034), random.randf_range(-0.013, 0.013)))
+				fry.rotation = Vector3(random.randf_range(-0.12, 0.12), random.randf() * TAU, -fry.position.x * 9.0 + random.randf_range(-0.1, 0.1))
 				_eat(fry)
 		"sundae":
 			_turned(root, [Vector2(0, 0), Vector2(0.04, 0), Vector2(0.036, 0.006), Vector2(0.009, 0.012), Vector2(0.009, 0.035), Vector2(0.035, 0.05), Vector2(0.056, 0.115), Vector2(0.053, 0.115), Vector2(0.032, 0.055), Vector2(0, 0.048)], "#dcecf0 r0.05 a0.35")
-			for scoop: Array in [[Vector3(-0.018, 0.088, 0.008), "#f6ead0 r0.7"], [Vector3(0.02, 0.09, -0.01), "#e890a8 r0.7"], [Vector3(0.002, 0.125, 0.002), "#6a3a20 r0.7"], [Vector3(0.002, 0.152, 0.002), "#f8f6f0 r0.8"]]:
-				_eat(_ball(root, Vector3(0.056, 0.05, 0.056), scoop[0], scoop[1]))
-			_eat(_ball(root, Vector3.ONE * 0.018, Vector3(0.002, 0.182, 0.002), "#c01020 r0.15"))
+			for scoop: Array in [[Vector3(-0.018, 0.062, 0.008), "f6ead0"], [Vector3(0.02, 0.066, -0.01), "e890a8"], [Vector3(0.002, 0.098, 0.002), "6a3a20"]]:
+				var ball := _mesh(root, piece("Scoop"), scoop[0])
+				ball.material_override = Pieces.paint(Color(String(scoop[1])))
+				ball.rotation.y = scoop[0].x * 90.0
+				_eat(ball)
+			_eat(_mesh(root, piece("Cream"), Vector3(0.002, 0.136, 0.002)))
+			_eat(_mesh(root, piece("Cherry"), Vector3(0.002, 0.169, 0.002)))
 		"croissant", "cake":
 			_plate(root)
 			var model := (load(MODELS + ("croissant/croissant.gltf" if id == "croissant" else "carrot_cake/carrot_cake.gltf")) as PackedScene).instantiate() as Node3D
@@ -185,50 +173,16 @@ static func build(id: String) -> Node3D:
 ## One layer of a burger, its underside at the origin.
 static func layer_of_burger(kind: String) -> Node3D:
 	var root := Node3D.new()
-	match kind:
-		"bun":
-			_turned(root, [Vector2(0, 0), Vector2(0.046, 0), Vector2(0.053, 0.007), Vector2(0.053, 0.015), Vector2(0.05, 0.02), Vector2(0, 0.02)], "#d89848 r0.6")
-		"top":
-			_turned(root, [Vector2(0, 0), Vector2(0.051, 0), Vector2(0.054, 0.007), Vector2(0.049, 0.02), Vector2(0.032, 0.031), Vector2(0, 0.036)], "#c88030 r0.4")
-			for i: int in 22:
-				var out := sqrt(i / 22.0) * 0.042
-				_ball(root, Vector3(0.004, 0.002, 0.0025), Vector3(cos(i * 2.4) * out, 0.036 - out * out * 8.2, sin(i * 2.4) * out), "#f4e6c0", 6)
-		"patty":
-			_turned(root, [Vector2(0, 0), Vector2(0.05, 0), Vector2(0.056, 0.005), Vector2(0.055, 0.012), Vector2(0.049, 0.016), Vector2(0, 0.016)], "#4a2816 r0.75")
-		"cheese":
-			_box(root, Vector3(0.1, 0.003, 0.1), Vector3(0, 0.002, 0), "#f0a820 r0.35").rotation.y = 0.5
-		"lettuce":
-			var leaf := PackedVector2Array([Vector2(0, 0.002)])
-			leaf.append_array([Vector2(0.045, 0.002), Vector2(0.06, 0.007), Vector2(0.06, 0.009), Vector2(0.045, 0.005), Vector2(0, 0.005)])
-			_mesh(root, Shapes.lathe(leaf, Blocks.material("#6ab83a r0.6"), 9), Vector3.ZERO)
-		"tomato":
-			for i: int in 3:
-				_round(root, 0.026, 0.006, Vector3(cos(i * 2.1) * 0.023, 0.004 + i * 0.0006, sin(i * 2.1) * 0.023), "#d83020 r0.25")
-		"onion":
-			for i: int in 3:
-				var hoop := TorusMesh.new()
-				hoop.inner_radius = 0.017 + i * 0.008
-				hoop.outer_radius = hoop.inner_radius + 0.005
-				hoop.material = Blocks.material("#e8dcf0 r0.3")
-				_mesh(root, hoop, Vector3(0.002 * i, 0.003, 0))
-		"pickle":
-			for i: int in 4:
-				_round(root, 0.014, 0.004, Vector3(cos(i * 1.57) * 0.025, 0.003, sin(i * 1.57) * 0.025), "#7a9a30 r0.4")
+	_mesh(root, piece(LAYERS[kind]), Vector3.ZERO)
 	return root
 
 
 static func _plate(root: Node3D) -> void:
-	_turned(root, [Vector2(0, 0), Vector2(0.055, 0), Vector2(0.095, 0.012), Vector2(0.095, 0.015), Vector2(0.06, 0.006), Vector2(0, 0.006)], "#f4f2ec r0.3")
+	_turned(root, [Vector2(0, 0), Vector2(0.055, 0), Vector2(0.095, 0.012), Vector2(0.0965, 0.0138), Vector2(0.095, 0.015), Vector2(0.078, 0.0095), Vector2(0.063, 0.0065), Vector2(0, 0.006)], "#f4f2ec r0.3")
 
 
 static func _eat(node: Node3D) -> void:
 	node.add_to_group(&"edible")
-
-
-static func _two_sided(color: String) -> StandardMaterial3D:
-	var material := (Blocks.material(color) as StandardMaterial3D).duplicate() as StandardMaterial3D
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	return material
 
 
 static func _mesh(root: Node3D, mesh: Mesh, at: Vector3) -> MeshInstance3D:
@@ -241,14 +195,6 @@ static func _mesh(root: Node3D, mesh: Mesh, at: Vector3) -> MeshInstance3D:
 
 static func _box(root: Node3D, size: Vector3, at: Vector3, material: String) -> MeshInstance3D:
 	return _mesh(root, Blocks.box_mesh(size, material), at)
-
-
-static func _round(root: Node3D, radius: float, height: float, at: Vector3, material: String) -> MeshInstance3D:
-	return _mesh(root, Blocks.cylinder_mesh(Vector3(radius * 2, height, radius * 2), material), at)
-
-
-static func _ball(root: Node3D, size: Vector3, at: Vector3, material: String, sides := 16) -> MeshInstance3D:
-	return _mesh(root, Shapes.sphere(size, Blocks.material(material), sides), at)
 
 
 static func _turned(root: Node3D, outline: Array[Vector2], material: String) -> MeshInstance3D:

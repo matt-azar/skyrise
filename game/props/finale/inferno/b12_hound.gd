@@ -8,6 +8,8 @@ extends StaticBody3D
 ## middle neck and the one on the right, along the spine and down behind.
 
 signal has_lain_down
+## Part of it has struck the ground there. `weight` is 1 for the trunk.
+signal struck(at: Vector3, weight: float)
 
 enum { HUNGRY, BITING, SINKING, DOWN }
 
@@ -31,6 +33,9 @@ const BITE := 0.09 ## Seconds.
 const GNAWS := 1.7
 const SINKS := 3.2
 const LIES_DOWN := 4.6
+const STRIKES := 0.707 # When the trunk hits the ground, as part of LIES_DOWN: with the thud in its sound.
+const HEAD_STRIKES := 0.7 # The same for a head, as part of SINKS.
+const THUD := 1.05 # Seconds into the sound of a head.
 
 var state: Array[int] = [HUNGRY, HUNGRY, HUNGRY]
 ## Whether the player has earth in their hands. The heads lean toward it.
@@ -50,6 +55,7 @@ var _rig := Node3D.new() # What is seen, K times as large.
 var _hips := Node3D.new()
 var _breast := Node3D.new()
 var _lying := 0.0 # The trunk, from 0 to 1.
+var _jolt := 0.0 # How far the heads are thrown up when the trunk strikes.
 var _wants_down := false
 var _time := 0.0
 var _way_over: Array[CollisionShape3D] = []
@@ -141,7 +147,10 @@ func bulk() -> Array[Vector4]:
 func _process(delta: float) -> void:
 	_time += delta
 	if _wants_down and _lying < 1.0:
+		var before := _lying
 		_lying = minf(1.0, _lying + delta / LIES_DOWN)
+		if before < STRIKES and _lying >= STRIKES:
+			struck.emit(Vector3(0, 0.2, 5.6) * K, 1.0)
 		if _lying >= 1.0:
 			_settle()
 			has_lain_down.emit()
@@ -165,7 +174,14 @@ func _physics_process(_delta: float) -> void:
 func _pose(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	var looks := _rig.to_local(player.global_position + Vector3.UP * 1.5) if player != null else Vector3(0, 1.5, 20)
-	var trunk := smoothstep(0.0, 1.0, _lying)
+	# It draws itself up, one shoulder gives way, and then all its weight comes down and heaves once.
+	var gathers := smoothstep(0.0, 0.28, _lying) * smoothstep(0.5, 0.28, _lying)
+	var falls := clampf((_lying - 0.25) / (STRIKES - 0.25), 0.0, 1.0)
+	var trunk := pow(falls, 2.4) - 0.22 * gathers
+	var after := maxf(0.0, _lying - STRIKES) / (1.0 - STRIKES)
+	trunk -= 0.16 * sin(minf(after * 2.6, 1.0) * PI) * (1.0 - after)
+	_hips.rotation.z = 0.075 * smoothstep(0.2, 0.52, _lying) * (1.0 - smoothstep(0.6, STRIKES + 0.03, _lying))
+	_jolt = 0.34 * sin(minf(after * 3.4, 1.0) * PI) * (1.0 - after)
 	var breath := sin(_time * 1.1) * 0.012 * (1.0 - trunk * 0.4)
 	_hips.rotation.x = RAISED * (1.0 - trunk) - breath * (1.0 - trunk * 0.7)
 	_breast.rotation.x = BREAST_HANGS * (1.0 - trunk) + breath
@@ -196,26 +212,34 @@ func _move_head(i: int, delta: float, looks: Vector3) -> void:
 			if _since[i] > GNAWS:
 				state[i] = SINKING
 				_since[i] = 0.0
-				Sounds.play(self, "finale_b12_sink", LIES[i] * K, 2.0, [1.1, 0.85, 1.0][i])
 		SINKING:
+			var was := _sunk[i]
 			_sunk[i] = minf(1.0, _since[i] / SINKS)
+			var sounds := HEAD_STRIKES - THUD / SINKS
+			if was < sounds and _sunk[i] >= sounds:
+				Sounds.play(self, "finale_b12_sink", LIES[i] * K, 2.0, [1.1, 0.85, 1.0][i])
+			if was < HEAD_STRIKES and _sunk[i] >= HEAD_STRIKES:
+				struck.emit(LIES[i] * K, 0.35)
 			wants = 0.05 * maxf(0.0, sin(_since[i] * 8.0)) * (1.0 - _sunk[i])
 			if _sunk[i] >= 1.0:
 				state[i] = DOWN
 		DOWN:
 			wants = 0.015 + 0.012 * sin(_time * 1.1 + i)
 	_open[i] = move_toward(_open[i], wants, delta * (9.0 if state[i] == BITING else 3.0 if _barks[i] < 0.4 else 0.9))
-	# It falls slowly at first, and then all at once.
-	var sunk := pow(_sunk[i], 2.2) * (3.0 - 2.0 * pow(_sunk[i], 2.2)) if _sunk[i] < 1.0 else 1.0
-	sunk = clampf(sunk, 0.0, 1.0)
+	# It nods, falls slowly at first and then all at once, and rebounds a little.
+	var part := clampf(_sunk[i] / HEAD_STRIKES, 0.0, 1.0)
+	var sunk := pow(part, 3.2)
+	var over := maxf(0.0, _sunk[i] - HEAD_STRIKES) / (1.0 - HEAD_STRIKES)
 	var at := watching.lerp(LIES[i], sunk) + Vector3(0, 0, 0.7) * sin(sunk * PI)
+	at.y += 0.24 * absf(sin(over * TAU)) * pow(1.0 - over, 2.0) + 0.18 * sin(part * PI) * (1.0 - part)
+	at.y += _jolt * [1.0, 0.7, 0.85][i] * sunk
 	var way := (looks - watching).normalized()
 	way.x = clampf(way.x, -0.75, 0.75)
 	way.y = clampf(way.y, -0.75, 0.05)
 	way.z = maxf(way.z, 0.35)
 	var watch := Quaternion(Basis.looking_at(-way.normalized())) * Quaternion(Vector3.BACK, 0.06 * sin(t * 1.7 + i))
 	_aim[i] = _aim[i].slerp(watch, 1.0 - exp(-2.2 * delta)) if delta > 0.0 else watch
-	var rest := Quaternion(Vector3.UP, FACES[i]) * Quaternion(Vector3.RIGHT, 0.06) * Quaternion(Vector3.BACK, [0.12, -0.1, -0.16][i])
+	var rest := Quaternion(Vector3.UP, FACES[i]) * Quaternion(Vector3.RIGHT, 0.06 - 0.35 * _jolt + 0.3 * sin(over * PI) * (1.0 - over)) * Quaternion(Vector3.BACK, [0.12, -0.1, -0.16][i])
 	var head := _heads[i]
 	head.transform = Transform3D(Basis(_aim[i].slerp(rest, sunk)).scaled(Vector3.ONE * SCALE), at)
 	_jaws[i].rotation.x = _open[i]

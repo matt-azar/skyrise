@@ -1,26 +1,34 @@
 {
   "$schema": "../schema/floor.schema.json",
   "id": "paradiso_4",
-  "height": 7.0,
+  "height": 52,
   "rooms": [
-    {"id": "hall", "rect": [-18, -12, 18, 12], "floor": "#c9d0e0 r0.5", "ceiling": "#16244d r1.0"}
   ],
   "walls": [
-    {"id": "north", "from": [-18, -12], "to": [18, -12], "material": "#24386e r0.9"},
-    {"id": "south", "from": [-18, 12], "to": [18, 12], "material": "#24386e r0.9"},
-    {"id": "west", "from": [-18, -12], "to": [-18, 12], "material": "#24386e r0.9"},
-    {"id": "east", "from": [18, -12], "to": [18, 12], "material": "#24386e r0.9"}
   ],
   "props": [
-    {"id": "act", "kind": "finale_stand_in", "at": [0, 7], "yaw": 180},
-    {"id": "back", "kind": "finale_gate", "at": [-16.4, 0], "yaw": 90, "set": {"leads_to": 89}},
-    {"id": "on", "kind": "finale_gate", "at": [16.4, 0], "yaw": -90, "set": {"leads_to": 91}}
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "hall", "kind": "d90_hall", "at": [0, 0]},
+    {"id": "act", "kind": "d90_sharing", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 39.2], "y": 1.8, "yaw": 180, "set": {"leads_to": 89}},
+    {"id": "on", "kind": "finale_gate", "at": [0, -28.25], "y": 1.8, "set": {"leads_to": 91}},
+    {"id": "planetary", "kind": "d90_planetary", "at": [23.2878, 19.5407], "y": 1.8, "yaw": 230},
+    {"id": "bell", "kind": "d90_bell", "at": [-18.8091, 25.8885], "y": 1.8, "yaw": 144},
+    {"id": "basin", "kind": "d90_basin", "at": [31.5138, -5.5567], "y": 1.8, "yaw": 280},
+    {"id": "sundial", "kind": "d90_sundial", "at": [-30.5255, -2.1345], "y": 1.8, "yaw": 86},
+    {"id": "desk", "kind": "d90_desk", "at": [-18.3544, -26.2129], "y": 1.8, "yaw": 35},
+    {"id": "sphere_0", "kind": "d90_sphere", "at": [6.1902, 27.9221], "y": 1.8, "yaw": 192.5},
+    {"id": "sphere_1", "kind": "d90_sphere", "at": [-6.1902, 27.9221], "y": 1.8, "yaw": 167.5},
+    {"id": "sphere_2", "kind": "d90_sphere", "at": [28.6958, 15.2578], "y": 1.8, "yaw": 242},
+    {"id": "sphere_3", "kind": "d90_sphere", "at": [-28.6958, 15.2578], "y": 1.8, "yaw": 118},
+    {"id": "sphere_4", "kind": "d90_sphere", "at": [28.1458, -16.25], "y": 1.8, "yaw": 300},
+    {"id": "sphere_5", "kind": "d90_sphere", "at": [-30.9093, -10.0431], "y": 1.8, "yaw": 72},
+    {"id": "canto_10", "kind": "finale_canto", "at": [12.7366, 31.5243], "y": 1.8, "yaw": 202, "set": {"part": "paradiso", "canto": 10}},
+    {"id": "canto_11", "kind": "finale_canto", "at": [32.9901, 8.2253], "y": 1.8, "yaw": 256, "set": {"part": "paradiso", "canto": 11}},
+    {"id": "canto_12", "kind": "finale_canto", "at": [23.7382, -22.9237], "y": 1.8, "yaw": 314, "set": {"part": "paradiso", "canto": 12}},
+    {"id": "canto_13", "kind": "finale_canto", "at": [-28.5788, -16.5], "y": 1.8, "yaw": 60, "set": {"part": "paradiso", "canto": 13}},
+    {"id": "canto_14", "kind": "finale_canto", "at": [-30.0202, 15.962], "y": 1.8, "yaw": 118, "set": {"part": "paradiso", "canto": 14}}
   ],
   "lights": [
-    {"id": "light_0", "at": [-10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false},
-    {"id": "light_1", "at": [10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false},
-    {"id": "light_2", "at": [-10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false},
-    {"id": "light_3", "at": [10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false},
-    {"id": "light_4", "at": [0, 8], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#fff1cf", "panel": false}
   ]
 }

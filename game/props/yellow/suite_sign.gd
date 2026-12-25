@@ -9,7 +9,7 @@ var _text: Label3D
 
 func _ready() -> void:
 	remember()
-	rounded(Vector3(0.19, 0.1, 0.008), 0.003, Vector3(0, 0, 0.004), "#3f3524 r0.5")
+	piece("walls/suite")
 	_text = label(str(number), 0.052, Vector3(0, 0.005, 0.0085), Color("e6d9a8"))
 	label("AVAILABLE", 0.0125, Vector3(0, -0.034, 0.0085), Color("b9aa78"))
 	every(60.0, func() -> void:

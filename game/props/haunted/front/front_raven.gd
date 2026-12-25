@@ -3,7 +3,8 @@ extends HauntedProp
 ## A stuffed raven that was taught one word, for use on builders. The origin is
 ## under its perch. Its body is data; the head turns.
 
-@export var head_at := Vector3(0, 0.44, 0.045)
+const BIRD := "res://art/models/raven_scan/raven_scan.gltf"
+const LIFT := Vector3(0, 0.055, 0) ## How high the branch stands, as in front_hall.py.
 
 var _head: Node3D
 var _voice: Voice
@@ -11,17 +12,19 @@ var _busy := false
 
 
 func _ready() -> void:
-	var black := "#0c0d12 r0.42"
-	_head = pivot(head_at)
-	part(HauntedShapes.sphere(Vector3(0.075, 0.075, 0.09), Blocks.material(black)), Vector3(0, 0.02, 0.005), _head)
-	part(HauntedShapes.sphere(Vector3(0.082, 0.09, 0.075), Blocks.material(black)), Vector3(0, -0.02, -0.012), _head)
-	for half: float in [1.0, -1.0]:
-		var beak := part(HauntedShapes.prism(PackedVector2Array([Vector2(0, 0), Vector2(0, 0.014 * half + 0.006), Vector2(0.045, 0.012 * half + 0.004), Vector2(0.078, -0.008)]), 0.017, Blocks.material("#17161a r0.3")), Vector3(0, 0.014, 0.038), _head)
-		beak.rotation.y = -PI / 2.0
-	for side: float in [-1.0, 1.0]:
-		ball(0.0068, Vector3(side * 0.031, 0.032, 0.026), "#c08a30 r0.1 g0.25", _head)
-		ball(0.004, Vector3(side * 0.0357, 0.032, 0.0285), "#050505 r0.1", _head)
-	_voice = Voice.add_to(self, head_at, -1.0)
+	# The head turns about its neck, which leans forward.
+	var bird := (load(BIRD) as PackedScene).instantiate()
+	var head := bird.get_node(^"Head") as Node3D
+	var neck := pivot(head.position + LIFT)
+	neck.basis = head.basis
+	_head = pivot(Vector3.ZERO, neck)
+	bird.remove_child(head)
+	bird.free()
+	head.owner = null
+	head.transform = Transform3D.IDENTITY
+	_head.add_child(head)
+	Blocks.light_from_probes(head)
+	_voice = Voice.add_to(self, neck.position, -1.0)
 	handle("Ask the raven", Vector3(0.24, 0.5, 0.36), Vector3(0, 0.34, 0), ask)
 	set_process(false)
 

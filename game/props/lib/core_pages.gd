@@ -95,6 +95,7 @@ class Run extends RefCounted:
 func _init(new_id: String, new_size := 1, from: Node = null) -> void:
 	id = new_id
 	size = clampi(new_size, 0, SIZES - 1)
+	LibType.busy.lock()
 	_compile()
 	var text := _text(id, from)
 	entry = text.entry
@@ -122,11 +123,17 @@ func _init(new_id: String, new_size := 1, from: Node = null) -> void:
 	if not known.is_empty() and known.get("key", "") == key_of(id):
 		_shapes = known.get("pictures", {})
 		_counts = (known.counts[size] as Array).duplicate(true)
+	LibType.busy.unlock()
 
 
 static func _compile() -> void:
-	if _numbered != null:
-		return
+	LibType.busy.lock()
+	if _numbered == null:
+		_make_rules()
+	LibType.busy.unlock()
+
+
+static func _make_rules() -> void:
 	_numbered = RegEx.create_from_string("(?i)^\\s*(%s\\.?\\s+%s\\b)[.:,—–-]*\\s*(.*)$" % [DIVISION, ORDINAL])
 	_numbered_later = RegEx.create_from_string("(?i)^([^.]{2,60}\\.)\\s+%s\\.?\\s+%s\\b" % [DIVISION, ORDINAL])
 	_roman = RegEx.create_from_string("^\\s*([IVXLC]+|\\d+)\\.[—–-]?\\s+(\\S.*)$")
@@ -245,10 +252,13 @@ func title(chapter: int) -> String:
 
 func paragraphs(chapter: int) -> Array:
 	var one: Dictionary = chapters[chapter]
+	LibType.busy.lock() # Every copy of a book shares its words.
 	if not one.has("paragraphs"):
 		one["paragraphs"] = (one.raw as Array).filter(func(text: String) -> bool: return not text.strip_edges().is_empty()).map(LibType.clean)
 		one.erase("raw")
-	return one.paragraphs
+	var list: Array = one.paragraphs
+	LibType.busy.unlock()
+	return list
 
 
 func book_title() -> String:
@@ -466,6 +476,13 @@ static func _fresh_start(before: Array, page: Array) -> int:
 
 ## Sets some paragraphs of a chapter, from one up to another. The first bring the title along.
 func _lay_out(chapter: int, begin: int, end: int) -> Array:
+	LibType.busy.lock()
+	var out := _set_words(chapter, begin, end)
+	LibType.busy.unlock()
+	return out
+
+
+func _set_words(chapter: int, begin: int, end: int) -> Array:
 	_out = []
 	_here = []
 	_waiting = []

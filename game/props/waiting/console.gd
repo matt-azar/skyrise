@@ -12,21 +12,14 @@ var _keys: Array[Vector3] = []
 
 
 func _ready() -> void:
-	var parts: Array = []
 	for i: int in 8:
 		var at := Vector3(-0.245 + i * 0.07, 0.8, 0.1)
 		_keys.append(at)
-		parts.append([Blocks.rounded_mesh(Vector3(0.05, 0.02, 0.04), 0.005, "#efe7d0 r0.4"), WaitingKit.at(at.x, at.y, at.z)])
 		var label := words(str(i + 1), 0.024, at + Vector3(0, 0.0105, 0), WaitingKit.INK, "sign")
 		label.rotation.x = -PI / 2.0
 	for i: int in 2:
-		parts.append([Blocks.rounded_mesh(Vector3(0.06, 0.025, 0.05), 0.006, "#c9743a r0.4" if i == 0 else "#3c8482 r0.4"), WaitingKit.at(-0.05 + i * 0.1, 0.8, 0.01)])
 		var arrow := words("+" if i == 0 else "\u2212", 0.035, Vector3(-0.05 + i * 0.1, 0.8135, 0.01), Color("efe7d0"), "bold")
 		arrow.rotation.x = -PI / 2.0
-	parts.append([Blocks.rounded_mesh(Vector3(0.12, 0.03, 0.08), 0.01, "#b8452e r0.35"), WaitingKit.at(0.2, 0.803, 0.01)])
-	parts.append([Blocks.box_mesh(Vector3(0.24, 0.08, 0.004), "#120d08 r0.2"), WaitingKit.at(-0.12, 0.835, -0.133)])
-	parts.append([Blocks.box_mesh(Vector3(0.1, 0.08, 0.004), "#120d08 r0.2"), WaitingKit.at(0.16, 0.835, -0.133)])
-	part(WaitingKit.join(parts), Vector3.ZERO)
 	var call_word := words("CALL", 0.026, Vector3(0.2, 0.8185, 0.01), Color("efe7d0"), "sign")
 	call_word.rotation.x = -PI / 2.0
 	_digits = words("", 0.085, Vector3(-0.12, 0.835, -0.13), Color("ffb23e"), "terminal")

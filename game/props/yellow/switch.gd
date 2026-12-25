@@ -8,11 +8,9 @@ var _handle: Interactable
 
 
 func _ready() -> void:
-	rounded(Vector3(0.075, 0.12, 0.007), 0.003, Vector3(0, 0, 0.0035), "#d9cfa8 r0.5")
+	piece("walls/switch")
 	_lever = pivot(Vector3(0, 0, 0.006))
-	box(Vector3(0.011, 0.024, 0.02), Vector3(0, 0, 0.006), "#e8e0c0 r0.4", _lever)
-	for side: float in [-1.0, 1.0]:
-		cylinder(0.003, 0.002, Vector3(0, 0.043 * side, 0.0075), "#8d8a7c r0.4 m1").rotation.x = PI / 2.0
+	piece("walls/toggle", Vector3.ZERO, _lever)
 	_handle = handle("", Vector3(0.12, 0.17, 0.06), Vector3(0, 0, 0.02), func(_by: Player) -> void: flip())
 	FloorManager.when_complete(_show)
 	var whole := yellow()

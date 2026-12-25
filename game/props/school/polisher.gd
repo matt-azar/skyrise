@@ -147,17 +147,6 @@ func _mark_floor() -> void:
 
 
 func _build() -> void:
-	var still: Array[Array] = [
-		[Shapes.lathe(PackedVector2Array([Vector2(0.24, 0.05), Vector2(0.255, 0.07), Vector2(0.25, 0.12), Vector2(0.17, 0.16), Vector2(0, 0.17)]), Blocks.material(SchoolKit.CHROME), 26), SchoolKit.at(0, 0, 0.12)],
-		[Shapes.lathe(PackedVector2Array([Vector2(0.11, 0), Vector2(0.115, 0.17), Vector2(0.08, 0.22), Vector2(0, 0.23)]), Blocks.material("#b5542c r0.35"), 20), SchoolKit.at(0, 0.16, 0.12)],
-		[SchoolKit.bar([Vector3(0, 0.2, 0.0), Vector3(0, 0.6, -0.28), Vector3(0, 1.0, -0.52)], 0.018, SchoolKit.CHROME, 8), Transform3D.IDENTITY],
-		[Blocks.box_mesh(Vector3(0.1, 0.09, 0.07), "#2b2924 r0.5"), SchoolKit.at(0, 1.0, -0.53, Vector3(0.55, 0, 0))],
-		[SchoolKit.bar([Vector3(-0.2, 1.0, -0.66), Vector3(-0.17, 1.02, -0.56), Vector3(0.17, 1.02, -0.56), Vector3(0.2, 1.0, -0.66)], 0.013, SchoolKit.CHROME, 8), Transform3D.IDENTITY]]
-	for side: float in [-1.0, 1.0]:
-		still.append([Blocks.cylinder_mesh(Vector3(0.1, 0.035, 0.1), "#1c1c1c r0.8"), SchoolKit.at(side * 0.14, 0.05, -0.13, Vector3(0, 0, PI / 2.0))])
-		still.append([SchoolKit.bar([Vector3(side * 0.2, 1.0, -0.66), Vector3(side * 0.205, 0.99, -0.72)], 0.018, "#1c1c1c r0.8", 8), Transform3D.IDENTITY])
-	part(SchoolKit.join(still), Vector3.ZERO)
+	part(SchoolKit.shape("machines/machines", "Polisher"), Vector3.ZERO)
 	_brush = pivot(Vector3(0, 0, 0.12))
-	cylinder(0.225, 0.05, Vector3(0, 0.03, 0), "#cfc4a4 r1", _brush)
-	for i: int in 3:
-		box(Vector3(0.02, 0.052, 0.3), Vector3(0, 0.03, 0), "#8a7c5c r1", _brush).rotation.y = PI * i / 3.0
+	part(SchoolKit.shape("machines/machines", "Brush"), Vector3.ZERO, _brush)

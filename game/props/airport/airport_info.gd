@@ -11,13 +11,6 @@ var _station: PropStation
 
 
 func _ready() -> void:
-	var weld := Office80Weld.new()
-	weld.box(Vector3(0.52, 0.035, 0.2), Vector3(0, 1.07, 0.03), "#b9b4a4 r0.6", Vector3(12, 0, 0), 0.01)
-	for row: int in 4:
-		for column: int in 11 - row / 3 * 6:
-			var wide := 0.033 if row < 3 else 0.036
-			weld.box(Vector3(wide, 0.012, 0.031), Vector3((column - (5.0 if row < 3 else 2.0)) * 0.041 + (row % 2) * 0.01, 1.105 - row * 0.0085, -0.035 + row * 0.04), "#e9e4d4 r0.5" if row < 3 else "#cfcabb r0.5", Vector3(12, 0, 0), 0.004)
-	part(weld.done(), Vector3.ZERO)
 	_station = station("Ask the board a question", HINT, Vector3(0.6, 0.26, 0.34), Vector3(0, 1.14, 0.02), Vector3(0, 1.62, 0.5), Vector3(0, 1.4, -2.0))
 	_station.began.connect(func() -> void:
 		text = ""

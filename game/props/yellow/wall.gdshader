@@ -4,6 +4,7 @@ render_mode unshaded;
 // running down from the ceiling. Placed by the world, so walls join without a seam.
 
 #include "res://game/props/yellow/light.gdshaderinc"
+#include "res://game/props/yellow/base.gdshaderinc"
 
 uniform sampler2D paper : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D stains : filter_linear_mipmap, repeat_enable;
@@ -76,10 +77,9 @@ void fragment() {
 	color *= 1.0 - (0.22 + 0.35 * lifted) * (1.0 - smoothstep(0.0, 0.0012 + px, join)) * (1.0 - smoothstep(0.004, 0.02, px));
 	relief += lifted * 0.10 * (1.0 - smoothstep(0.0, 0.010, join));
 
-	vec3 light = room_light(world, out_of);
 	if (high < 0.09) { // So the cut ends of walls match the strip beside them.
-		color = base / tint;
-		relief = 0.0;
+		ALBEDO = base_strip(world, out_of, along, high, px, normalize(world - CAMERA_POSITION_WORLD), base, stains);
+	} else {
+		ALBEDO = color * tint * room_light(world, out_of) * (1.0 + relief);
 	}
-	ALBEDO = color * tint * light * (1.0 + relief);
 }

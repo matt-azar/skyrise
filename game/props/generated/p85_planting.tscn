@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bb79c12e8f0d52e23a208806de183b2b as f48a0618415517e3bc7fc7e189ed2674
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p85_planting.gd" id="ext_1"]
+
+[node name="P85Planting" type="StaticBody3D" unique_id=986525550]
+script = ExtResource("ext_1")

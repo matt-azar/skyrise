@@ -12,7 +12,7 @@ const MEDALS: Array[String] = [
 ]
 
 @export_enum("costumes", "letters", "keepsakes", "nest", "moon") var holds := "letters"
-@export var hide := "#4a2f1c r0.7"
+@export var hide := Color("6a4630")
 
 var is_open := false
 var depth := 0
@@ -28,29 +28,12 @@ func _ready() -> void:
 	if depth == 0:
 		remember()
 	_lid = pivot(Vector3(0, 0.46, -0.27))
-	var arch := PackedVector2Array([Vector2(-0.27, 0)])
-	for i: int in 9:
-		var angle := PI - PI * i / 8.0
-		arch.append(Vector2(cos(angle) * 0.27, 0.03 + sin(angle) * 0.12))
-	arch.append(Vector2(0.27, 0))
-	var top := part(HauntedShapes.prism(arch, 0.94, Blocks.material(hide)), Vector3(0, 0, 0.27), _lid)
-	top.rotation.y = PI / 2.0
-	for x: float in [-0.46, -0.16, 0.16, 0.46]: # Straps of oak over the leather.
-		var strap := part(HauntedShapes.prism(_grown(arch, 0.008), 0.045, Blocks.material("haunted_wood")), Vector3(x, 0, 0.27), _lid)
-		strap.rotation.y = PI / 2.0
-	rounded(Vector3(0.11, 0.09, 0.02), 0.008, Vector3(0, 0.02, 0.545), "haunted_brass", _lid)
-	box(Vector3(0.9, 0.004, 0.5), Vector3(0, -0.003, 0.27), "haunted_paper_red", _lid)
+	art_model("haunted_trunk", Vector3.ZERO, _lid, "Lid")
+	dye(self, "hide", hide)
 	_inside = pivot(Vector3(0, 0.1, 0))
 	_fill()
 	_latch = handle("Open the trunk", Vector3(0.98, 0.3, 0.6), Vector3(0, 0.5, 0), func(_by: Player) -> void: set_open(not is_open))
 	set_open(false, true)
-
-
-static func _grown(outline: PackedVector2Array, by: float) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for point: Vector2 in outline:
-		out.append(Vector2(point.x * (1.0 + by * 3.0), point.y + (by if point.y > 0.01 else 0.0)))
-	return out
 
 
 func set_open(now: bool, at_once := false) -> void:
@@ -125,7 +108,7 @@ func _fill() -> void:
 				var next := (load(NEST) as PackedScene).instantiate() as HauntedTrunk
 				next.holds = "nest"
 				next.depth = depth + 1
-				next.hide = ["#3a2a3a r0.7", "#2a3a34 r0.7", "#5a2a24 r0.7"][depth]
+				next.hide = [Color("5a405a"), Color("405a50"), Color("7a3c34")][depth]
 				next.scale = Vector3.ONE * 0.62
 				next.position = Vector3(0, 0.0, 0.02)
 				next.collision_layer = 0

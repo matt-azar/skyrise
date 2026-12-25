@@ -166,7 +166,7 @@ def main():
         "bowling_ball_rack": ball_rack(),
         "bowling_telescore": telescore(),
         "bowling_mirror_ball": prop([], script="bowling/lane_mirror_ball"),
-    })
+    }, apart=True)
 
 
 if __name__ == "__main__":

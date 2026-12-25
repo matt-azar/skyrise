@@ -16,18 +16,13 @@ var _pause := 0.0
 
 func _ready() -> void:
 	remember()
-	rounded(Vector3(0.36, 0.1, 0.3), 0.015, Vector3(0, 0.05, 0), "#d9d3c2 r0.45")
-	box(Vector3(0.33, 0.004, 0.17), Vector3(0, 0.102, -0.045), "#3a3c40 r0.4")
+	part(SuburbKit.mesh("things/desk", "tape"), Vector3.ZERO)
 	for side: float in [-1.0, 1.0]:
 		var reel := pivot(Vector3(side * 0.085, 0.108, -0.05))
-		cylinder(0.07 if side < 0 else 0.055, 0.008, Vector3.ZERO, "#5a3a26 r0.4", reel)
-		cylinder(0.075, 0.003, Vector3(0, 0.006, 0), "glass", reel)
-		cylinder(0.02, 0.014, Vector3(0, 0.003, 0), "#d9d3c2 r0.4", reel)
-		for k: int in 3:
-			box(Vector3(0.05, 0.003, 0.012), Vector3(0.045, 0.008, 0).rotated(Vector3.UP, TAU * k / 3.0), "#d9d3c2 r0.4", reel).rotation.y = TAU * k / 3.0
+		part(SuburbKit.mesh("things/desk", "reel_full" if side < 0.0 else "reel_half"), Vector3(0, -0.0035, 0), reel)
 		_reels.append(reel)
 	_key = pivot(Vector3(0, 0.104, 0.1))
-	rounded(Vector3(0.06, 0.018, 0.035), 0.004, Vector3.ZERO, "#b3322c r0.4", _key)
+	part(SuburbKit.mesh("things/desk", "key"), Vector3.ZERO, _key)
 	words("TOUR", 0.02, Vector3(0.075, 0.1025, 0.1), Color("#2b2d33"), "sign").rotation.x = -PI / 2.0
 	_handle = handle("", Vector3(0.4, 0.2, 0.34), Vector3(0, 0.1, 0), func(_player: Player) -> void: play(not playing))
 	_voice = Voice.add_to(self, Vector3(0, 0.12, 0.1), -5.0)

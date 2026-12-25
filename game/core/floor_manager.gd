@@ -21,6 +21,8 @@ signal progressed(share: float)
 signal _frame
 
 const PERSIST := &"persist"
+## Finds the building's one FloorManager without searching the tree.
+const GROUP := &"floor_manager"
 ## Microseconds of work in each frame, while the elevator moves and otherwise.
 const RIDE_BUDGET := 8000
 const BUDGET := 60000
@@ -71,6 +73,8 @@ static var _read_share := 0.0
 
 ## Compiled already. Kept, so that none is compiled twice.
 static var _compiled: Dictionary[String, Resource] = {}
+
+static var _bake_keys: Dictionary[String, String] = {}
 
 ## What is added to the tree: the floor, or the lit scene holding it.
 var _holder: Node3D
@@ -147,6 +151,7 @@ static func containing(node: Node) -> FloorManager:
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	get_tree().process_frame.connect(_frame.emit)
 	Settings.graphics_changed.connect(_on_graphics_changed)
 
@@ -502,12 +507,18 @@ static func _read(floor_id: String) -> Reading:
 		compile(floor_id)
 		# A floor's many props are read side by side, and the floor then finds them.
 		var paths: Array[String] = []
+		QuickScenes.missed() # Those may have been in use for long.
 		for entry: String in ResourceLoader.get_dependencies("res://floors/%s/generated.tscn" % floor_id):
 			paths.append(entry.get_slice("::", 2) if "::" in entry else entry)
 		for path: String in Building.read_json(LOADS).get(floor_id, []):
 			if path not in paths and ResourceLoader.exists(path):
 				paths.append(path)
+		paths.append("res://floors/%s/generated.tscn" % floor_id)
 		found.kept = _read_together(paths)
+		var read := QuickScenes.missed() # Quicker the next time.
+		for thing: Resource in found.kept:
+			if thing != null and thing.resource_path in read and not _is_closing:
+				QuickScenes.keep(thing.resource_path, thing as PackedScene)
 		if _is_closing:
 			return found
 	var lit := Building.lit_path(floor_id)
@@ -516,7 +527,7 @@ static func _read(floor_id: String) -> Reading:
 		if scene != null:
 			found.holder = scene.instantiate() as Node3D
 			# Old baked light would sit in the wrong places, so a changed floor does without.
-			if OS.has_feature("editor") and found.holder.get_meta(&"bake_key", "") != Building.bake_key(floor_id):
+			if OS.has_feature("editor") and found.holder.get_meta(&"bake_key", "") != _bake_key(floor_id):
 				found.is_stale = true
 				found.holder.free()
 				found.holder = null
@@ -542,6 +553,13 @@ static func _read(floor_id: String) -> Reading:
 			node.call(&"prepare")
 	found.take_apart()
 	return found
+
+
+## Works out a floor's key once. That reads all of its props' files.
+static func _bake_key(floor_id: String) -> String:
+	if not _bake_keys.has(floor_id):
+		_bake_keys[floor_id] = Building.bake_key(floor_id)
+	return _bake_keys[floor_id]
 
 
 ## Compiles the shaders a floor will ask for. Godot does not draw while it compiles
@@ -637,6 +655,8 @@ func follow(player: Player) -> void:
 
 ## Call when the player can see the floor.
 func announce() -> void:
+	Visited.here = 0
+	Visited.remember(String(Building.stop_at(level).floor))
 	Visited.here = level
 	Facts.announce(&"floor_entered", str(level), {"floor": Building.stop_at(level).floor})
 	floor_entered.emit(level)

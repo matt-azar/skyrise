@@ -34,9 +34,7 @@ func _use_from(at: Vector2, id: String, words: String) -> void:
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	game.player.place(Vector3(10.7, Building.elevation(LEVEL) + 0.02, 6.1), 0.0)
 	await physics_frames(3)
 

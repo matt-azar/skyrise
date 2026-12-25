@@ -13,8 +13,7 @@ var _warm := 1.0
 func _ready() -> void:
 	remember()
 	_wheel = pivot(Vector3(0.67, 0.17, 0.12))
-	part(WaitingKit.join([[Blocks.cylinder_mesh(Vector3(0.07, 0.014, 0.07), "#2a2520 r0.4"), WaitingKit.at(0, 0, 0, Vector3(0, 0, PI / 2))],
-		[Blocks.box_mesh(Vector3(0.016, 0.012, 0.075), "#b8452e r0.4"), WaitingKit.at(0.003, 0, 0)]]), Vector3.ZERO, _wheel)
+	part(WaitingKit.model("radiator/wheel", "wheel"), Vector3.ZERO, _wheel)
 	_hiss = loop("loop_waiting_hiss", Vector3(0.6, 0.2, 0.12), -26.0, 5.0)
 	_valve = handle("", Vector3(0.2, 0.24, 0.24), Vector3(0.65, 0.18, 0.14), func(_player: Player) -> void:
 		is_on = not is_on

@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from a2ef5952961bbfa635d724f30d0721ab as 2acb5efe70536ae49e80493b5e6ac451
+; built from 5bf68b159b17f29ec81214917ce24ef9 as 89e5d5b2e2245aa50cb1bbe118d78fef
 
 [ext_resource type="Material" path="res://art/materials/museum_wall.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/museum_walnut.tres" id="ext_2"]
@@ -23,5 +23,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.895, 0)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.045, 0)
 mesh = SubResource("box_2")

@@ -6,8 +6,7 @@ const LEVEL := 74
 
 
 func _enter() -> void:
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 
 
 func _bureau() -> WaitingBureau:

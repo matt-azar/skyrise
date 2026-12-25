@@ -121,7 +121,7 @@
       {"size": [1.46, 0.04, 0.56], "at": [0, 0.86, 0.28], "material": "stone_dark", "radius": 0.01, "solid": false},
       {"size": [1.46, 0.86, 0.5], "at": [0, 0, 0.25], "material": "haunted_brick", "solid": false},
       {"size": [1.46, 2.1, 0.56], "at": [0, 0, 0.28], "material": "none"},
-      {"size": [1.46, 1.3, 0.01], "at": [0, 0.88, 0.005], "material": "haunted_velvet_plum", "solid": false},
+      {"size": [1.46, 1.3, 0.01], "at": [0, 0.88, 0.0035], "material": "haunted_velvet_plum", "solid": false},
       {"size": [0.5, 0.008, 0.36], "at": [0, 0.9, 0.3], "material": "haunted_velvet_black", "radius": 0.003, "solid": false},
       {"size": [0.076, 0.295, 0.076], "at": [0, 0.908, 0.28], "material": "#16241a r0.05", "solid": false, "shape": "lathe", "points": [[0, 0], [0.036, 0], [0.038, 0.008], [0.038, 0.17], [0.032, 0.2], [0.015, 0.225], [0.014, 0.285], [0.017, 0.29], [0, 0.295]], "sides": 18},
       {"size": [0.077, 0.13, 0.077], "at": [0, 0.908, 0.28], "material": "#d8c490 r0.9", "solid": false, "shape": "lathe", "points": [[0.0385, 0.05], [0.0385, 0.13]], "sides": 18},

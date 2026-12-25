@@ -30,6 +30,7 @@ func _ready() -> void:
 	Facts.put(TIMES, int(Facts.value(TIMES, 0)) + 1)
 	_balloon = pivot(Vector3.ZERO)
 	draw(_balloon, 0.0)
+	suit(_balloon)
 	_grip = handle("Take the balloon", Vector3(0.3, TETHER + SKIN, 0.3), Vector3(0, (SKIN - TETHER) / 2.0, 0), _on_taken, _balloon)
 	if not _move_to(int(Facts.value(TIMES, 1)) % maxi(spots.size(), 1)):
 		drift()
@@ -73,16 +74,36 @@ func rest(index: int) -> Vector3:
 static func draw(parent: Node3D, lift: float) -> void:
 	var tired := clampf(float(Facts.value(TIMES, 0)) / TIRED_AFTER, 0.0, 1.0)
 	var middle := Vector3.UP * lift
-	var outline := PackedVector2Array([Vector2(0, -0.17), Vector2(0.014, -0.165), Vector2(0.007, -0.15), Vector2(0.035, -0.12),
-			Vector2(0.078, -0.06), Vector2(0.108, 0.01), Vector2(0.112, 0.05), Vector2(0.095, 0.1), Vector2(0.06, 0.135), Vector2(0.025, 0.148), Vector2(0, 0.15)])
-	var skin := Blocks.add_mesh(parent, "Skin", Shapes.lathe(outline, Blocks.material("#b4ae9c r0.45")), middle)
-	skin.scale = Vector3.ONE * lerpf(0.88, 0.68, tired)
+	var size := lerpf(0.88, 0.68, tired)
+	var skin := Blocks.add_mesh(parent, "Skin", _shape(), middle)
+	skin.scale = Vector3.ONE * size
 	var path := PackedVector3Array()
-	for i: int in 9:
-		var down := i / 8.0
-		path.append(middle + Vector3(sin(down * 7.0) * 0.018 * down, lerpf(-0.13, -TETHER, down), cos(down * 5.0) * 0.012 * down))
-	Blocks.add_mesh(parent, "String", Shapes.tube(path, 0.0018, Blocks.material("#e8e4dc r0.8")), Vector3.ZERO)
+	for i: int in 25: # Ribbon off a reel, which never quite hangs straight.
+		var down := i / 24.0
+		var loose := down * (1.15 - 0.45 * down)
+		path.append(middle + Vector3(sin(down * 9.0) * 0.022 * loose + 0.0165 * size * (1.0 - down), lerpf(-0.164 * size, -TETHER, down),
+				cos(down * 7.0) * 0.016 * loose + 0.009 * size * (1.0 - down)))
+	Blocks.add_mesh(parent, "String", Shapes.tube(path, 0.0016, Blocks.material("#e8e4dc r0.8")), Vector3.ZERO)
 	Blocks.light_from_probes(parent)
+
+
+## The blown skin with its knot, made by tools/yellow/models/balloon.py.
+static func _shape() -> Mesh:
+	var whole := (load("res://art/models/liminal_balloon/balloon.glb") as PackedScene).instantiate()
+	var mesh := (whole.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+	whole.free()
+	return mesh
+
+
+## The thirteenth floor has a light of its own, which falls only on its own paint.
+static func suit(root: Node3D) -> void:
+	if Yellow.of(root) != null:
+		YellowLook.convert_all(root)
+		return
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var drawn := node as MeshInstance3D
+		for i: int in drawn.mesh.get_surface_count():
+			drawn.set_surface_override_material(i, null)
 
 
 static func make() -> Held:
@@ -115,6 +136,14 @@ func _on_taken(player: Player) -> void:
 
 ## Let go of, it rises to the ceiling instead of falling.
 class Balloon extends Held:
+	var _on_yellow := false
+
+	func _process(_delta: float) -> void:
+		var now := Yellow.of(self) != null
+		if now != _on_yellow: # It has been carried onto that floor or off it.
+			_on_yellow = now
+			LiminalBalloon.suit(self)
+
 	func _enter_tree() -> void:
 		var body := get_parent() as RigidBody3D
 		if body != null:

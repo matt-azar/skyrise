@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c18c677a37241fe9ce34f2e2545f2cc9 as 138b1b697ea6b41d55100c836033ebef
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b18_glass.gd" id="ext_1"]
+
+[node name="B18Glass" type="StaticBody3D" unique_id=28729497]
+script = ExtResource("ext_1")

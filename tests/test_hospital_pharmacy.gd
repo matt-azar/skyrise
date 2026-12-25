@@ -3,9 +3,7 @@ extends TestSuite
 
 
 func _go() -> bool:
-	await start_game()
-	await game.floors.load_floor(39)
-	game.elevator.place_at(39)
+	await start_on(39)
 	await settle()
 	return game.floors.floor_root != null
 

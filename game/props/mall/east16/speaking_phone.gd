@@ -1,6 +1,7 @@
 extends Prop
 ## A telephone that is always connected to the speaking clock.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const LINES := "mall_east16/"
 
 var lifted := false
@@ -13,11 +14,9 @@ var _handle: Interactable
 
 
 func _ready() -> void:
-	_receiver = pivot(Vector3(0, 0.12, 0))
+	_receiver = pivot(Vector3(0, 0.118, -0.052))
+	part(Pieces.of("mall_phone", "DialReceiver"), Vector3.ZERO, _receiver)
 	_rest = _receiver.transform
-	tube([Vector3(-0.085, -0.012, 0), Vector3(-0.07, 0.018, 0), Vector3(0.07, 0.018, 0), Vector3(0.085, -0.012, 0)], 0.014, "#d86c9c r0.3", _receiver)
-	for side: float in [-1.0, 1.0]:
-		cylinder(0.027, 0.022, Vector3(side * 0.086, -0.022, 0), "#d86c9c r0.3", _receiver)
 	_voice = AudioStreamPlayer3D.new()
 	_voice.bus = Sounds.ROOM_BUS
 	_voice.unit_size = 3.0

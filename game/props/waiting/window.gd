@@ -53,8 +53,9 @@ func _ready() -> void:
 	_cover.occluder = blind
 	_cover.position = Vector3(0, OPENING.z + OPENING.y / 2.0, 0.02)
 	add_child(_cover)
-	_sign = rounded(Vector3(0.36, 0.3, 0.12), 0.02, Vector3(0, 2.4, 0.2), "#e9dfc2 r0.4")
-	_digit = words(str(number), 0.25, Vector3(0, 2.4, 0.262), Color("2a2520"), "bold")
+	_sign = part(WaitingKit.model("counter/parts", "sign_front"), Vector3(0, 2.4, 0.2))
+	part(WaitingKit.model("counter/parts", "sign"), Vector3(0, 2.4, 0.2))
+	_digit = words(str(number), 0.25, Vector3(0, 2.4, 0.2625), Color("2a2520"), "bold")
 	_make_counter()
 	_voice = Voice.add_to(self, Vector3(GRILLE.x, 1.25, 0.2), -2.0)
 	_voice.earshot = 8.0
@@ -69,8 +70,7 @@ func _ready() -> void:
 	_lever = handle("", Vector3(0.12, 0.34, 0.14), Vector3(-0.72, 1.32, -0.14), func(_player: Player) -> void:
 		_by_hand = true
 		_move(0.0 if _wanted > 0.5 else 1.0))
-	box(Vector3(0.05, 0.3, 0.03), Vector3(-0.72, 1.3, -0.115), "#5b574f r0.45 m0.6")
-	box(Vector3(0.02, 0.14, 0.05), Vector3(-0.72, 1.36, -0.14), "#b8452e r0.4")
+	part(WaitingKit.model("counter/parts", "lever"), Vector3(-0.72, 1.3, -0.1))
 	if number == 7:
 		_typing = loop("loop_waiting_typing", Vector3(0, 1.0, -0.4), -13.0, 9.0)
 		_typing.autoplay = true
@@ -79,25 +79,15 @@ func _ready() -> void:
 
 
 func _make_counter() -> void:
-	var grey := "#7c7f6c r0.45"
-	var talk := [[Blocks.rounded_mesh(Vector3(0.13, 0.22, 0.07), 0.012, grey), WaitingKit.at(0, 0.11, 0)],
-		[Blocks.box_mesh(Vector3(0.036, 0.036, 0.012), "#c9743a r0.4"), WaitingKit.at(0, 0.045, 0.037)]]
-	for i: int in 6:
-		talk.append([Blocks.box_mesh(Vector3(0.085, 0.005, 0.004), "#1c1916 r0.7"), WaitingKit.at(0, 0.1 + i * 0.017, 0.0355)])
-	part(WaitingKit.join(talk), GRILLE)
+	part(WaitingKit.model("counter/parts", "talk"), GRILLE)
 	_tray = pivot(TRAY)
-	part(WaitingKit.join([[Blocks.box_mesh(Vector3(0.36, 0.006, 0.24), "#a39d90 r0.3 m0.8"), WaitingKit.at(0, 0.0, 0)],
-		[Blocks.box_mesh(Vector3(0.36, 0.03, 0.008), "#a39d90 r0.3 m0.8"), WaitingKit.at(0, 0.012, 0.12)],
-		[Blocks.box_mesh(Vector3(0.12, 0.014, 0.012), "#5b574f r0.4 m0.6"), WaitingKit.at(0, 0.02, 0.128)]]), Vector3.ZERO, _tray)
+	part(WaitingKit.model("counter/parts", "tray"), Vector3.ZERO, _tray)
 	# On the clerk's desk.
 	_stamp = pivot(Vector3(0.42, 0.755, -0.3))
-	part(WaitingKit.join([[Blocks.box_mesh(Vector3(0.12, 0.02, 0.16), "#2a2520 r0.4"), WaitingKit.at(0, 0.01, 0)],
-		[Blocks.cylinder_mesh(Vector3(0.016, 0.17, 0.016), "#a39d90 r0.3 m0.8"), WaitingKit.at(0, 0.1, -0.05)]]), Vector3.ZERO, _stamp)
+	part(WaitingKit.model("counter/parts", "stamp"), Vector3.ZERO, _stamp)
 	var head := pivot(Vector3(0, 0.15, 0), _stamp)
 	head.name = "Head"
-	part(WaitingKit.join([[Blocks.box_mesh(Vector3(0.06, 0.03, 0.06), "#b8452e r0.4"), WaitingKit.at(0, -0.03, 0.02)],
-		[Blocks.cylinder_mesh(Vector3(0.02, 0.07, 0.02), "#2a2520 r0.3"), WaitingKit.at(0, 0.02, 0.02)],
-		[Blocks.box_mesh(Vector3(0.02, 0.012, 0.08), "#a39d90 r0.3 m0.8"), WaitingKit.at(0, -0.01, -0.02)]]), Vector3.ZERO, head)
+	part(WaitingKit.model("counter/parts", "stamp_head"), Vector3.ZERO, head)
 
 
 func _join() -> void:
@@ -123,7 +113,7 @@ func _show() -> void:
 
 
 func _light(on: bool) -> void:
-	(_sign.mesh as ArrayMesh).surface_set_material(0, Blocks.material("#ffd98f r0.4 g1.5" if on else "#c9bf9f r0.4"))
+	_sign.set_surface_override_material(0, Blocks.material("#ffd98f r0.4 g1.5" if on else "#c9bf9f r0.4"))
 
 
 func _process(delta: float) -> void:

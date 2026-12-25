@@ -2,420 +2,44 @@
  "$schema": "../schema/props.schema.json",
  "props": {
   "school_lockers": {
-   "merge": true,
    "script": "res://game/props/school/lockers.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_lockers/frame.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       2.4,
-      0.12,
-      0.34
+      1.95,
+      0.35
      ],
      "at": [
       0,
       0,
-      -0.01
-     ],
-     "material": "#26302c r0.6"
-    },
-    {
-     "size": [
-      2.4,
-      0.05,
-      0.37
-     ],
-     "at": [
-      0,
-      1.9,
-      0
-     ],
-     "material": "#24594a r0.5"
-    },
-    {
-     "size": [
-      2.4,
-      1.78,
-      0.012
-     ],
-     "at": [
-      0,
-      0.12,
-      -0.184
-     ],
-     "material": "#1b433a r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      2.4,
-      0.012,
-      0.34
-     ],
-     "at": [
-      0,
-      1.46,
-      -0.01
-     ],
-     "material": "#1f4b40 r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      2.4,
-      1.8,
-      0.34
-     ],
-     "at": [
-      0,
-      0.1,
-      -0.01
+      -0.005
      ],
      "material": "none"
-    },
-    {
-     "size": [
-      2.4,
-      0.1,
-      0.02
-     ],
-     "at": [
-      0,
-      1.81,
-      0.18
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      2.4,
-      0.03,
-      0.02
-     ],
-     "at": [
-      0,
-      0.105,
-      0.172
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      1.78,
-      0.36
-     ],
-     "at": [
-      -1.195,
-      0.12,
-      0
-     ],
-     "material": "#1f4b40 r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      1.78,
-      0.012
-     ],
-     "at": [
-      -1.195,
-      0.12,
-      0.178
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      1.78,
-      0.36
-     ],
-     "at": [
-      -0.8,
-      0.12,
-      0
-     ],
-     "material": "#1f4b40 r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      0.02,
-      1.78,
-      0.012
-     ],
-     "at": [
-      -0.8,
-      0.12,
-      0.178
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      1.78,
-      0.36
-     ],
-     "at": [
-      -0.4,
-      0.12,
-      0
-     ],
-     "material": "#1f4b40 r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      0.02,
-      1.78,
-      0.012
-     ],
-     "at": [
-      -0.4,
-      0.12,
-      0.178
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      1.78,
-      0.36
-     ],
-     "at": [
-      0,
-      0.12,
-      0
-     ],
-     "material": "#1f4b40 r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      0.02,
-      1.78,
-      0.012
-     ],
-     "at": [
-      0,
-      0.12,
-      0.178
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      1.78,
-      0.36
-     ],
-     "at": [
-      0.4,
-      0.12,
-      0
-     ],
-     "material": "#1f4b40 r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      0.02,
-      1.78,
-      0.012
-     ],
-     "at": [
-      0.4,
-      0.12,
-      0.178
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      1.78,
-      0.36
-     ],
-     "at": [
-      0.8,
-      0.12,
-      0
-     ],
-     "material": "#1f4b40 r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      0.02,
-      1.78,
-      0.012
-     ],
-     "at": [
-      0.8,
-      0.12,
-      0.178
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      1.78,
-      0.36
-     ],
-     "at": [
-      1.195,
-      0.12,
-      0
-     ],
-     "material": "#1f4b40 r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      1.78,
-      0.012
-     ],
-     "at": [
-      1.195,
-      0.12,
-      0.178
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    }
-   ]
-  },
-  "school_window": {
-   "merge": true,
-   "boxes": [
-    {
-     "size": [
-      1.7,
-      1.35,
-      0.01
-     ],
-     "at": [
-      0,
-      0,
-      0.01
-     ],
-     "material": "school_daylight",
-     "solid": false
-    },
-    {
-     "size": [
-      1.94,
-      0.05,
-      0.2
-     ],
-     "at": [
-      0,
-      -0.1,
-      0.1
-     ],
-     "material": "#e6dfc8 r0.7"
-    },
-    {
-     "size": [
-      0.08,
-      1.47,
-      0.09
-     ],
-     "at": [
-      -0.87,
-      -0.05,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      0.08,
-      1.47,
-      0.09
-     ],
-     "at": [
-      0.87,
-      -0.05,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      1.82,
-      0.08,
-      0.09
-     ],
-     "at": [
-      0,
-      -0.05,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      1.82,
-      0.08,
-      0.09
-     ],
-     "at": [
-      0,
-      1.33,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      1.35,
-      0.06
-     ],
-     "at": [
-      0,
-      0,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      1.7,
-      0.04,
-      0.06
-     ],
-     "at": [
-      0,
-      0.675,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
     }
    ]
   },
   "school_window_tall": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_walls/window_tall.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
@@ -435,117 +59,28 @@
      "size": [
       2.24,
       0.05,
-      0.2
+      0.19
      ],
      "at": [
       0,
-      -0.1,
-      0.1
+      -0.106,
+      0.095
      ],
-     "material": "#e6dfc8 r0.7"
-    },
-    {
-     "size": [
-      0.08,
-      1.82,
-      0.09
-     ],
-     "at": [
-      -1.02,
-      -0.05,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      0.08,
-      1.82,
-      0.09
-     ],
-     "at": [
-      1.02,
-      -0.05,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      2.12,
-      0.08,
-      0.09
-     ],
-     "at": [
-      0,
-      -0.05,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      2.12,
-      0.08,
-      0.09
-     ],
-     "at": [
-      0,
-      1.68,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      1.7,
-      0.06
-     ],
-     "at": [
-      -0.3333,
-      0,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      1.7,
-      0.06
-     ],
-     "at": [
-      0.3333,
-      0,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      2,
-      0.04,
-      0.06
-     ],
-     "at": [
-      0,
-      0.85,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_window_end": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_walls/window_end.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
@@ -565,604 +100,84 @@
      "size": [
       2.64,
       0.05,
-      0.2
+      0.19
      ],
      "at": [
       0,
-      -0.1,
-      0.1
-     ],
-     "material": "#e6dfc8 r0.7"
-    },
-    {
-     "size": [
-      0.08,
-      2.02,
-      0.09
-     ],
-     "at": [
-      -1.22,
-      -0.05,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      0.08,
-      2.02,
-      0.09
-     ],
-     "at": [
-      1.22,
-      -0.05,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      2.52,
-      0.08,
-      0.09
-     ],
-     "at": [
-      0,
-      -0.05,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      2.52,
-      0.08,
-      0.09
-     ],
-     "at": [
-      0,
-      1.88,
-      0.045
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      1.9,
-      0.06
-     ],
-     "at": [
-      -0.6,
-      0,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      1.9,
-      0.06
-     ],
-     "at": [
-      0,
-      0,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      1.9,
-      0.06
-     ],
-     "at": [
-      0.6,
-      0,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      2.4,
-      0.04,
-      0.06
-     ],
-     "at": [
-      0,
-      0.6333,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    },
-    {
-     "size": [
-      2.4,
-      0.04,
-      0.06
-     ],
-     "at": [
-      0,
-      1.2667,
-      0.03
-     ],
-     "material": "#e6dfc8 r0.7",
-     "solid": false
-    }
-   ]
-  },
-  "school_board": {
-   "merge": true,
-   "script": "res://game/props/school/board.gd",
-   "boxes": [
-    {
-     "size": [
-      3.6,
-      1.2,
-      0.02
-     ],
-     "at": [
-      0,
-      0.95,
-      0.02
-     ],
-     "material": "#24463a r0.92",
-     "solid": false
-    },
-    {
-     "size": [
-      3.7,
-      0.02,
-      0.1
-     ],
-     "at": [
-      0,
-      0.9,
-      0.07
-     ],
-     "material": "#a9763f r0.45"
-    },
-    {
-     "size": [
-      3.7,
-      0.035,
-      0.012
-     ],
-     "at": [
-      0,
-      0.9,
-      0.118
-     ],
-     "material": "#a9763f r0.45",
-     "solid": false
-    },
-    {
-     "size": [
-      3.72,
-      0.06,
-      0.035
-     ],
-     "at": [
-      0,
-      0.89,
-      0.02
-     ],
-     "material": "#a9763f r0.45",
-     "solid": false
-    },
-    {
-     "size": [
-      3.72,
-      0.06,
-      0.035
-     ],
-     "at": [
-      0,
-      2.15,
-      0.02
-     ],
-     "material": "#a9763f r0.45",
-     "solid": false
-    },
-    {
-     "size": [
-      0.06,
-      1.3,
-      0.035
-     ],
-     "at": [
-      -1.83,
-      0.9,
-      0.02
-     ],
-     "material": "#a9763f r0.45",
-     "solid": false
-    },
-    {
-     "size": [
-      0.06,
-      1.3,
-      0.035
-     ],
-     "at": [
-      1.83,
-      0.9,
-      0.02
-     ],
-     "material": "#a9763f r0.45",
-     "solid": false
-    },
-    {
-     "size": [
-      0.011,
-      0.075,
-      0.011
-     ],
-     "at": [
-      1.5,
-      0.915,
-      0.075
-     ],
-     "material": "#f1efe4 r0.9",
-     "turn": [
-      0,
-      0,
-      90
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.011,
-      0.075,
-      0.011
-     ],
-     "at": [
-      1.59,
-      0.915,
-      0.075
-     ],
-     "material": "#efd76a r0.9",
-     "turn": [
-      0,
-      0,
-      90
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.011,
-      0.075,
-      0.011
-     ],
-     "at": [
-      1.68,
-      0.915,
-      0.075
-     ],
-     "material": "#e79a9a r0.9",
-     "turn": [
-      0,
-      0,
-      90
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    }
-   ]
-  },
-  "school_shelves": {
-   "merge": true,
-   "script": "res://game/props/school/shelves.gd",
-   "boxes": [
-    {
-     "size": [
-      0.03,
-      1.18,
-      0.36
-     ],
-     "at": [
-      -0.815,
-      0,
-      0
-     ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      0.03,
-      1.18,
-      0.36
-     ],
-     "at": [
-      0.815,
-      0,
-      0
-     ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      1.6,
-      0.03,
-      0.36
-     ],
-     "at": [
-      0,
-      1.15,
-      0
-     ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      1.6,
-      0.08,
-      0.32
-     ],
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      0.022,
-      0.34
-     ],
-     "at": [
-      0,
-      0.078,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      0.022,
-      0.34
-     ],
-     "at": [
-      0,
-      0.428,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      0.022,
-      0.34
-     ],
-     "at": [
-      0,
-      0.778,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      1.13,
-      0.02
-     ],
-     "at": [
-      0,
-      0.03,
-      -0.17
-     ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      1.6,
-      1.18,
-      0.3
-     ],
-     "at": [
-      0,
-      0,
-      -0.03
+      -0.106,
+      0.095
      ],
      "material": "none"
     }
    ]
   },
-  "school_shelves_tall": {
-   "merge": true,
+  "school_board": {
+   "script": "res://game/props/school/board.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_walls/board.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "boxes": []
+  },
+  "school_shelves": {
    "script": "res://game/props/school/shelves.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/bookcase.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
-      0.03,
-      1.9,
-      0.36
-     ],
-     "at": [
-      -0.815,
-      0,
-      0
-     ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      0.03,
-      1.9,
-      0.36
-     ],
-     "at": [
-      0.815,
-      0,
-      0
-     ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      1.6,
-      0.03,
+      1.66,
+      1.18,
       0.36
      ],
      "at": [
       0,
-      1.87,
-      0
-     ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      1.6,
-      0.08,
-      0.32
-     ],
-     "at": [
-      0,
       0,
       0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      0.022,
-      0.34
-     ],
-     "at": [
-      0,
-      0.078,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      0.022,
-      0.34
-     ],
-     "at": [
-      0,
-      0.428,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      0.022,
-      0.34
-     ],
-     "at": [
-      0,
-      0.778,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      0.022,
-      0.34
-     ],
-     "at": [
-      0,
-      1.128,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      0.022,
-      0.34
-     ],
-     "at": [
-      0,
-      1.478,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      1.6,
-      1.85,
-      0.02
-     ],
-     "at": [
-      0,
-      0.03,
-      -0.17
-     ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      1.6,
-      1.9,
-      0.3
-     ],
-     "at": [
-      0,
-      0,
-      -0.03
      ],
      "material": "none"
     }
    ]
   },
   "school_fountain": {
-   "merge": true,
    "script": "res://game/props/school/fountain.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_walls/fountain.glb",
+     "at": [
+      0,
+      0.86,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       0.42,
       0.34,
-      0.3
+      0.32
      ],
      "at": [
       0,
       0.5,
       0.16
      ],
-     "material": "#e9ebe6 r0.2"
+     "material": "none"
     },
     {
      "size": [
@@ -1175,85 +190,35 @@
       0.81,
       0.19
      ],
-     "material": "#c9ccca r0.22 m0.9",
-     "radius": 0.012
-    },
-    {
-     "size": [
-      0.27,
-      0.012,
-      0.27
-     ],
-     "at": [
-      0,
-      0.852,
-      0.2
-     ],
-     "material": "#6d7371 r0.25 m0.9",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.03,
-      0.05,
-      0.03
-     ],
-     "at": [
-      -0.12,
-      0.86,
-      0.2
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.1,
-      0.5,
-      0.1
-     ],
-     "at": [
-      0,
-      0,
-      0.08
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.5,
-      1.36,
-      0.006
-     ],
-     "at": [
-      0,
-      0,
-      0.004
-     ],
-     "material": "#dfe3dd r0.25",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_fountain_low": {
-   "merge": true,
    "script": "res://game/props/school/fountain.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_walls/fountain.glb",
+     "at": [
+      0,
+      0.62,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       0.42,
       0.34,
-      0.3
+      0.32
      ],
      "at": [
       0,
       0.26,
       0.16
      ],
-     "material": "#e9ebe6 r0.2"
+     "material": "none"
     },
     {
      "size": [
@@ -1266,101 +231,22 @@
       0.57,
       0.19
      ],
-     "material": "#c9ccca r0.22 m0.9",
-     "radius": 0.012
-    },
-    {
-     "size": [
-      0.27,
-      0.012,
-      0.27
-     ],
-     "at": [
-      0,
-      0.612,
-      0.2
-     ],
-     "material": "#6d7371 r0.25 m0.9",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.03,
-      0.05,
-      0.03
-     ],
-     "at": [
-      -0.12,
-      0.62,
-      0.2
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.1,
-      0.26,
-      0.1
-     ],
-     "at": [
-      0,
-      0,
-      0.08
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.5,
-      1.12,
-      0.006
-     ],
-     "at": [
-      0,
-      0,
-      0.004
-     ],
-     "material": "#dfe3dd r0.25",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_cart": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/cart.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
-    {
-     "size": [
-      0.62,
-      0.025,
-      0.5
-     ],
-     "at": [
-      0,
-      0.725,
-      0
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "radius": 0.008
-    },
-    {
-     "size": [
-      0.62,
-      0.025,
-      0.5
-     ],
-     "at": [
-      0,
-      0.25,
-      0
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "radius": 0.008,
-     "solid": false
-    },
     {
      "size": [
       0.62,
@@ -1373,147 +259,20 @@
       0
      ],
      "material": "none"
-    },
-    {
-     "size": [
-      0.022,
-      0.69,
-      0.022
-     ],
-     "at": [
-      -0.29,
-      0.06,
-      -0.23
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.06,
-      0.025,
-      0.06
-     ],
-     "at": [
-      -0.29,
-      0.03,
-      -0.23
-     ],
-     "material": "#1d1e1d r0.5",
-     "turn": [
-      0,
-      0,
-      90
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.022,
-      0.69,
-      0.022
-     ],
-     "at": [
-      -0.29,
-      0.06,
-      0.23
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.06,
-      0.025,
-      0.06
-     ],
-     "at": [
-      -0.29,
-      0.03,
-      0.23
-     ],
-     "material": "#1d1e1d r0.5",
-     "turn": [
-      0,
-      0,
-      90
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.022,
-      0.69,
-      0.022
-     ],
-     "at": [
-      0.29,
-      0.06,
-      -0.23
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.06,
-      0.025,
-      0.06
-     ],
-     "at": [
-      0.29,
-      0.03,
-      -0.23
-     ],
-     "material": "#1d1e1d r0.5",
-     "turn": [
-      0,
-      0,
-      90
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.022,
-      0.69,
-      0.022
-     ],
-     "at": [
-      0.29,
-      0.06,
-      0.23
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.06,
-      0.025,
-      0.06
-     ],
-     "at": [
-      0.29,
-      0.03,
-      0.23
-     ],
-     "material": "#1d1e1d r0.5",
-     "turn": [
-      0,
-      0,
-      90
-     ],
-     "solid": false,
-     "shape": "cylinder"
     }
    ]
   },
   "school_table": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_desks/table.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
@@ -1526,111 +285,21 @@
       0.685,
       0
      ],
-     "material": "#d9d3bd r0.4",
-     "radius": 0.01
-    },
-    {
-     "size": [
-      1.606,
-      0.014,
-      0.806
-     ],
-     "at": [
-      0,
-      0.695,
-      0
-     ],
-     "material": "#7f4a2a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.69,
-      0.04
-     ],
-     "at": [
-      -0.72,
-      0,
-      -0.32
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.69,
-      0.04
-     ],
-     "at": [
-      -0.72,
-      0,
-      0.32
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.04,
-      0.6
-     ],
-     "at": [
-      -0.72,
-      0.12,
-      0
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.69,
-      0.04
-     ],
-     "at": [
-      0.72,
-      0,
-      -0.32
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.69,
-      0.04
-     ],
-     "at": [
-      0.72,
-      0,
-      0.32
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.04,
-      0.6
-     ],
-     "at": [
-      0.72,
-      0.12,
-      0
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_table_low": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_desks/table_low.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
@@ -1643,111 +312,21 @@
       0.525,
       0
      ],
-     "material": "maple",
-     "radius": 0.01
-    },
-    {
-     "size": [
-      1.306,
-      0.014,
-      0.806
-     ],
-     "at": [
-      0,
-      0.535,
-      0
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.53,
-      0.04
-     ],
-     "at": [
-      -0.57,
-      0,
-      -0.32
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.53,
-      0.04
-     ],
-     "at": [
-      -0.57,
-      0,
-      0.32
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.04,
-      0.6
-     ],
-     "at": [
-      -0.57,
-      0.12,
-      0
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.53,
-      0.04
-     ],
-     "at": [
-      0.57,
-      0,
-      -0.32
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.53,
-      0.04
-     ],
-     "at": [
-      0.57,
-      0,
-      0.32
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.04,
-      0.6
-     ],
-     "at": [
-      0.57,
-      0.12,
-      0
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_table_lab": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_desks/table_lab.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
@@ -1760,97 +339,22 @@
       0.845,
       0
      ],
-     "material": "#1f2222 r0.35",
-     "radius": 0.01
-    },
-    {
-     "size": [
-      0.04,
-      0.85,
-      0.04
-     ],
-     "at": [
-      -1.12,
-      0,
-      -0.32
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.85,
-      0.04
-     ],
-     "at": [
-      -1.12,
-      0,
-      0.32
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.04,
-      0.6
-     ],
-     "at": [
-      -1.12,
-      0.12,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.85,
-      0.04
-     ],
-     "at": [
-      1.12,
-      0,
-      -0.32
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.04,
-      0.85,
-      0.04
-     ],
-     "at": [
-      1.12,
-      0,
-      0.32
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.04,
-      0.6
-     ],
-     "at": [
-      1.12,
-      0.12,
-      0
-     ],
-     "material": "maple",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_desk": {
-   "merge": true,
+   "script": "res://game/props/school/desk.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_desks/teacher.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
@@ -1863,66 +367,73 @@
       0.725,
       0
      ],
-     "material": "maple",
-     "radius": 0.01
+     "material": "none"
     },
     {
      "size": [
-      1.4,
-      0.5,
+      0.4,
+      0.66,
+      0.66
+     ],
+     "at": [
+      0.51,
+      0.09,
+      0
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      0.03,
+      0.66,
+      0.66
+     ],
+     "at": [
+      -0.695,
+      0.09,
+      0
+     ],
+     "material": "none"
+    },
+    {
+     "size": [
+      1,
+      0.42,
       0.02
      ],
      "at": [
-      0,
-      0.2,
-      -0.3
+      -0.21,
+      0.28,
+      0.315
      ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.725,
-      0.66
-     ],
-     "at": [
-      -0.68,
-      0,
-      0
-     ],
-     "material": "#8d9490 r0.45 m0.5"
-    },
-    {
-     "size": [
-      0.03,
-      0.725,
-      0.66
-     ],
-     "at": [
-      0.68,
-      0,
-      0
-     ],
-     "material": "#8d9490 r0.45 m0.5"
+     "material": "none"
     }
    ]
   },
   "school_counter": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/counter.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       3,
       0.9,
-      0.5
+      0.52
      ],
      "at": [
       0,
       0,
       0
      ],
-     "material": "maple"
+     "material": "none"
     },
     {
      "size": [
@@ -1935,181 +446,55 @@
       0.9,
       0
      ],
-     "material": "#e6dfc8 r0.7",
-     "radius": 0.01
-    },
-    {
-     "size": [
-      3,
-      0.1,
-      0.02
-     ],
-     "at": [
-      0,
-      0,
-      0.255
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_cot": {
-   "merge": true,
    "script": "res://game/props/school/cot.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/cot.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       0.7,
-      0.1,
-      1.85
+      0.43,
+      1.86
      ],
      "at": [
       0,
-      0.32,
+      0,
       0
      ],
-     "material": "#a9b9b4 r0.8",
-     "radius": 0.04
-    },
-    {
-     "size": [
-      0.72,
-      0.03,
-      1.1
-     ],
-     "at": [
-      0,
-      0.415,
-      0.3
-     ],
-     "material": "#c5d3cd r1",
-     "radius": 0.012,
-     "solid": false
-    },
-    {
-     "size": [
-      0.5,
-      0.09,
-      0.32
-     ],
-     "at": [
-      0,
-      0.41,
-      -0.72
-     ],
-     "material": "#f0eee6 r1",
-     "radius": 0.04,
-     "solid": false
-    },
-    {
-     "size": [
-      0.66,
-      0.006,
-      1.8
-     ],
-     "at": [
-      0,
-      0.42,
-      0
-     ],
-     "material": "#f3f1ea r1",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.03,
-      1.9
-     ],
-     "at": [
-      -0.35,
-      0.33,
-      0
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.33,
-      0.03
-     ],
-     "at": [
-      -0.33,
-      0,
-      -0.85
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.33,
-      0.03
-     ],
-     "at": [
-      -0.33,
-      0,
-      0.85
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.03,
-      1.9
-     ],
-     "at": [
-      0.35,
-      0.33,
-      0
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.33,
-      0.03
-     ],
-     "at": [
-      0.33,
-      0,
-      -0.85
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.33,
-      0.03
-     ],
-     "at": [
-      0.33,
-      0,
-      0.85
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_trophies": {
-   "merge": true,
    "script": "res://game/props/school/trophies.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/trophy_case.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       2.4,
-      0.42,
+      0.44,
       0.46
      ],
      "at": [
@@ -2117,34 +502,7 @@
       0,
       0
      ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      2.4,
-      0.1,
-      0.46
-     ],
-     "at": [
-      0,
-      2,
-      0
-     ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      2.3,
-      1.6,
-      0.02
-     ],
-     "at": [
-      0,
-      0.42,
-      -0.21
-     ],
-     "material": "#3a5a4e r0.95",
-     "solid": false
+     "material": "none"
     },
     {
      "size": [
@@ -2158,256 +516,106 @@
       -0.05
      ],
      "material": "none"
-    },
-    {
-     "size": [
-      0.05,
-      1.6,
-      0.46
-     ],
-     "at": [
-      -1.175,
-      0.42,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.05,
-      1.6,
-      0.46
-     ],
-     "at": [
-      1.175,
-      0.42,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      2.28,
-      0.012,
-      0.36
-     ],
-     "at": [
-      0,
-      0.958,
-      0
-     ],
-     "material": "#cfe0dc r0.05 a0.35",
-     "solid": false
-    },
-    {
-     "size": [
-      2.28,
-      0.012,
-      0.36
-     ],
-     "at": [
-      0,
-      1.428,
-      0
-     ],
-     "material": "#cfe0dc r0.05 a0.35",
-     "solid": false
-    },
-    {
-     "size": [
-      2.28,
-      0.03,
-      0.4
-     ],
-     "at": [
-      0,
-      0.47,
-      0
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      2.3,
-      1.56,
-      0.006
-     ],
-     "at": [
-      0,
-      0.43,
-      0.215
-     ],
-     "material": "#d5e6e0 r0.04 a0.08",
-     "solid": false
-    },
-    {
-     "size": [
-      0.02,
-      1.56,
-      0.02
-     ],
-     "at": [
-      0,
-      0.43,
-      0.22
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
     }
    ]
   },
   "school_milk": {
-   "merge": true,
    "script": "res://game/props/school/milk.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/cooler.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       1.2,
-      0.6,
+      0.69,
       0.66
      ],
      "at": [
       0,
-      0.04,
-      0
-     ],
-     "material": "#e9ebe6 r0.3"
-    },
-    {
-     "size": [
-      1.14,
-      0.04,
-      0.6
-     ],
-     "at": [
-      0,
       0,
       0
      ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
+     "material": "none"
     },
     {
      "size": [
       1.2,
-      0.18,
-      0.006
-     ],
-     "at": [
-      0,
-      0.4,
-      0.332
-     ],
-     "material": "#3a6f9c r0.4",
-     "solid": false
-    },
-    {
-     "size": [
-      1.2,
-      0.27,
+      0.2,
       0.05
      ],
      "at": [
       0,
-      0.64,
+      0.69,
       -0.305
      ],
-     "material": "#e9ebe6 r0.3"
+     "material": "none"
     },
     {
      "size": [
       1.2,
-      0.27,
+      0.2,
       0.05
      ],
      "at": [
       0,
-      0.64,
+      0.69,
       0.305
      ],
-     "material": "#e9ebe6 r0.3"
+     "material": "none"
     },
     {
      "size": [
       0.05,
-      0.27,
+      0.2,
       0.56
      ],
      "at": [
       -0.575,
-      0.64,
+      0.69,
       0
      ],
-     "material": "#e9ebe6 r0.3"
+     "material": "none"
     },
     {
      "size": [
       0.05,
-      0.27,
+      0.2,
       0.56
      ],
      "at": [
       0.575,
-      0.64,
+      0.69,
       0
      ],
-     "material": "#e9ebe6 r0.3"
-    },
-    {
-     "size": [
-      1.1,
-      0.01,
-      0.56
-     ],
-     "at": [
-      0,
-      0.7,
-      0
-     ],
-     "material": "#aeb8ba r0.3 m0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      1.18,
-      0.012,
-      0.04
-     ],
-     "at": [
-      0,
-      0.9,
-      0.3
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      1.18,
-      0.012,
-      0.04
-     ],
-     "at": [
-      0,
-      0.9,
-      -0.3
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_overhead": {
-   "merge": true,
    "script": "res://game/props/school/overhead.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_machines/overhead.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       0.36,
-      0.2,
+      0.25,
       0.36
      ],
      "at": [
@@ -2415,177 +623,40 @@
       0,
       0
      ],
-     "material": "#6f7a78 r0.5",
-     "radius": 0.015
-    },
-    {
-     "size": [
-      0.31,
-      0.012,
-      0.31
-     ],
-     "at": [
-      0,
-      0.2,
-      0
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.28,
-      0.05,
-      0.28
-     ],
-     "at": [
-      0,
-      0.205,
-      0
-     ],
-     "material": "#e8e6da r0.3",
-     "solid": false
-    },
-    {
-     "size": [
-      0.03,
-      0.62,
-      0.03
-     ],
-     "at": [
-      0.17,
-      0.1,
-      -0.17
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.24,
-      0.035,
-      0.05
-     ],
-     "at": [
-      0.08,
-      0.66,
-      -0.12
-     ],
-     "material": "#6f7a78 r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.13,
-      0.09,
-      0.14
-     ],
-     "at": [
-      0,
-      0.62,
-      0
-     ],
-     "material": "#6f7a78 r0.5",
-     "radius": 0.01,
-     "solid": false
-    },
-    {
-     "size": [
-      0.12,
-      0.01,
-      0.13
-     ],
-     "at": [
-      0,
-      0.75,
-      -0.02
-     ],
-     "material": "#dfe6e8 r0.02 m1",
-     "turn": [
-      40,
-      0,
-      0
-     ],
-     "solid": false
-    },
-    {
-     "size": [
-      0.05,
-      0.04,
-      0.05
-     ],
-     "at": [
-      0,
-      0.58,
-      0
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false,
-     "shape": "cylinder"
+     "material": "none"
     }
    ]
   },
   "school_screen": {
-   "merge": true,
-   "boxes": [
+   "models": [
     {
-     "size": [
-      2.1,
-      1.9,
-      0.01
-     ],
+     "scene": "res://art/models/school_walls/screen.glb",
      "at": [
       0,
       0,
-      0.012
-     ],
-     "material": "#efeee6 r0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.07,
-      2.2,
-      0.07
-     ],
-     "at": [
-      0,
-      0.88,
-      0.03
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "turn": [
-      0,
-      0,
-      90
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      2.1,
-      0.03,
-      0.03
-     ],
-     "at": [
-      0,
-      -0.03,
-      0.015
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
+      0
+     ]
     }
-   ]
+   ],
+   "boxes": []
   },
   "school_filmstrip": {
-   "merge": true,
    "script": "res://game/props/school/filmstrip.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_machines/film.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       0.34,
-      0.05,
+      0.09,
       0.36
      ],
      "at": [
@@ -2593,174 +664,36 @@
       0,
       0
      ],
-     "material": "#7a4a34 r0.6",
-     "radius": 0.01
-    },
-    {
-     "size": [
-      0.34,
-      0.04,
-      0.36
-     ],
-     "at": [
-      -0.27,
-      0.05,
-      0
-     ],
-     "material": "#d9ccab r0.6",
-     "solid": false
+     "material": "none"
     },
     {
      "size": [
       0.18,
-      0.15,
+      0.2,
       0.3
      ],
      "at": [
       0.19,
-      0.04,
-      0.02
-     ],
-     "material": "#5d6b68 r0.45",
-     "radius": 0.02
-    },
-    {
-     "size": [
-      0.16,
-      0.05,
-      0.26
-     ],
-     "at": [
-      0.19,
       0,
       0.02
      ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.06,
-      0.12,
-      0.06
-     ],
-     "at": [
-      0.19,
-      0.09,
-      -0.18
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "turn": [
-      90,
-      0,
-      0
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.05,
-      0.02,
-      0.05
-     ],
-     "at": [
-      0.19,
-      0.14,
-      -0.245
-     ],
-     "material": "#fff1cf r0.1 g1",
-     "turn": [
-      90,
-      0,
-      0
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.07,
-      0.05,
-      0.07
-     ],
-     "at": [
-      0.19,
-      0.19,
-      -0.02
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.02,
-      0.16,
-      0.02
-     ],
-     "at": [
-      0.24,
-      0.18,
-      0.08
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.09,
-      0.03,
-      0.09
-     ],
-     "at": [
-      0.19,
-      0.29,
-      0.06
-     ],
-     "material": "#2a2b2c r0.5",
-     "turn": [
-      0,
-      0,
-      90
-     ],
-     "solid": false,
-     "shape": "cylinder"
+     "material": "none"
     }
    ]
   },
   "school_habitat": {
-   "merge": true,
    "script": "res://game/props/school/habitat.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_machines/habitat.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
-    {
-     "size": [
-      0.7,
-      0.02,
-      0.4
-     ],
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.68,
-      0.05,
-      0.38
-     ],
-     "at": [
-      0,
-      0.012,
-      0
-     ],
-     "material": "#c9a56a r1",
-     "solid": false
-    },
     {
      "size": [
       0.7,
@@ -2773,270 +706,21 @@
       0
      ],
      "material": "none"
-    },
-    {
-     "size": [
-      0.7,
-      0.02,
-      0.4
-     ],
-     "at": [
-      0,
-      0.4,
-      0
-     ],
-     "material": "#5d6460 r0.7 a0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      0.09,
-      0.02,
-      0.09
-     ],
-     "at": [
-      -0.2,
-      0.05,
-      0.1
-     ],
-     "material": "#b23a2c r0.4",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.16,
-      0.09,
-      0.14
-     ],
-     "at": [
-      -0.22,
-      0.05,
-      -0.1
-     ],
-     "material": "#a9763f r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      0.05,
-      0.06,
-      0.01
-     ],
-     "at": [
-      -0.22,
-      0.05,
-      -0.028
-     ],
-     "material": "#120d08 r1",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      0.14,
-      0.012
-     ],
-     "at": [
-      0.17,
-      0.05,
-      -0.05
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.69,
-      0.38,
-      0.004
-     ],
-     "at": [
-      0,
-      0.02,
-      -0.197
-     ],
-     "material": "#d5e6e0 r0.04 a0.1",
-     "solid": false
-    },
-    {
-     "size": [
-      0.69,
-      0.38,
-      0.004
-     ],
-     "at": [
-      0,
-      0.02,
-      0.197
-     ],
-     "material": "#d5e6e0 r0.04 a0.1",
-     "solid": false
-    },
-    {
-     "size": [
-      0.004,
-      0.38,
-      0.39
-     ],
-     "at": [
-      -0.347,
-      0.02,
-      0
-     ],
-     "material": "#d5e6e0 r0.04 a0.1",
-     "solid": false
-    },
-    {
-     "size": [
-      0.004,
-      0.38,
-      0.39
-     ],
-     "at": [
-      0.347,
-      0.02,
-      0
-     ],
-     "material": "#d5e6e0 r0.04 a0.1",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      0.4,
-      0.012
-     ],
-     "at": [
-      -0.345,
-      0.01,
-      -0.195
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      0.4,
-      0.012
-     ],
-     "at": [
-      -0.345,
-      0.01,
-      0.195
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      0.4,
-      0.012
-     ],
-     "at": [
-      0.345,
-      0.01,
-      -0.195
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      0.4,
-      0.012
-     ],
-     "at": [
-      0.345,
-      0.01,
-      0.195
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
     }
    ]
   },
   "school_easel": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/easel.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
-    {
-     "size": [
-      0.76,
-      0.98,
-      0.015
-     ],
-     "at": [
-      0,
-      0.72,
-      0
-     ],
-     "material": "#c9975a r0.6",
-     "solid": false
-    },
-    {
-     "size": [
-      0.8,
-      0.02,
-      0.12
-     ],
-     "at": [
-      0,
-      0.7,
-      0.1
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.035,
-      1.8,
-      0.03
-     ],
-     "at": [
-      -0.36,
-      0,
-      -0.03
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.035,
-      1.8,
-      0.03
-     ],
-     "at": [
-      0.36,
-      0,
-      -0.03
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.035,
-      1.72,
-      0.03
-     ],
-     "at": [
-      0,
-      0,
-      -0.24
-     ],
-     "material": "maple",
-     "turn": [
-      14,
-      0,
-      0
-     ],
-     "solid": false
-    },
     {
      "size": [
       0.7,
@@ -3049,186 +733,6 @@
       -0.16
      ],
      "material": "none"
-    },
-    {
-     "size": [
-      0.055,
-      0.07,
-      0.055
-     ],
-     "at": [
-      -0.3,
-      0.72,
-      0.11
-     ],
-     "material": "#e9ebe6 r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.055,
-      0.07,
-      0.055
-     ],
-     "at": [
-      -0.18,
-      0.72,
-      0.11
-     ],
-     "material": "#e9ebe6 r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.055,
-      0.07,
-      0.055
-     ],
-     "at": [
-      -0.06,
-      0.72,
-      0.11
-     ],
-     "material": "#e9ebe6 r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.055,
-      0.07,
-      0.055
-     ],
-     "at": [
-      0.06,
-      0.72,
-      0.11
-     ],
-     "material": "#e9ebe6 r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.055,
-      0.07,
-      0.055
-     ],
-     "at": [
-      0.18,
-      0.72,
-      0.11
-     ],
-     "material": "#e9ebe6 r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.055,
-      0.07,
-      0.055
-     ],
-     "at": [
-      0.3,
-      0.72,
-      0.11
-     ],
-     "material": "#e9ebe6 r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.048,
-      0.004,
-      0.048
-     ],
-     "at": [
-      -0.3,
-      0.788,
-      0.11
-     ],
-     "material": "#b8332a r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.048,
-      0.004,
-      0.048
-     ],
-     "at": [
-      -0.18,
-      0.788,
-      0.11
-     ],
-     "material": "#e3b02e r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.048,
-      0.004,
-      0.048
-     ],
-     "at": [
-      -0.06,
-      0.788,
-      0.11
-     ],
-     "material": "#2f5f9c r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.048,
-      0.004,
-      0.048
-     ],
-     "at": [
-      0.06,
-      0.788,
-      0.11
-     ],
-     "material": "#3f7f4a r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.048,
-      0.004,
-      0.048
-     ],
-     "at": [
-      0.18,
-      0.788,
-      0.11
-     ],
-     "material": "#26231f r0.3",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.048,
-      0.004,
-      0.048
-     ],
-     "at": [
-      0.3,
-      0.788,
-      0.11
-     ],
-     "material": "#f6f1e2 r0.3",
-     "solid": false,
-     "shape": "cylinder"
     }
    ]
   },
@@ -3237,13 +741,22 @@
    "boxes": []
   },
   "school_ditto": {
-   "merge": true,
    "script": "res://game/props/school/ditto.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_machines/ditto.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       0.34,
-      0.06,
+      0.27,
       0.4
      ],
      "at": [
@@ -3251,121 +764,21 @@
       0,
       0
      ],
-     "material": "#5d6b68 r0.4",
-     "radius": 0.015
-    },
-    {
-     "size": [
-      0.05,
-      0.26,
-      0.03
-     ],
-     "at": [
-      0,
-      0.04,
-      -0.15
-     ],
-     "material": "#5d6b68 r0.4",
-     "solid": false
-    },
-    {
-     "size": [
-      0.05,
-      0.26,
-      0.03
-     ],
-     "at": [
-      0,
-      0.04,
-      0.145
-     ],
-     "material": "#5d6b68 r0.4",
-     "solid": false
-    },
-    {
-     "size": [
-      0.28,
-      0.012,
-      0.3
-     ],
-     "at": [
-      0.33,
-      0.028,
-      0
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.012,
-      0.05,
-      0.3
-     ],
-     "at": [
-      0.47,
-      0.028,
-      0
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.26,
-      0.012,
-      0.28
-     ],
-     "at": [
-      -0.3,
-      0.13,
-      0
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "turn": [
-      0,
-      0,
-      -20
-     ],
-     "solid": false
-    },
-    {
-     "size": [
-      0.21,
-      0.02,
-      0.26
-     ],
-     "at": [
-      -0.3,
-      0.145,
-      0
-     ],
-     "material": "#f4f1ea r0.9",
-     "turn": [
-      0,
-      0,
-      -20
-     ],
-     "solid": false
-    },
-    {
-     "size": [
-      0.08,
-      0.05,
-      0.26
-     ],
-     "at": [
-      -0.03,
-      0.05,
-      0
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_stool": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_desks/stool.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "seats": [
     {
      "at": [
@@ -3392,97 +805,21 @@
       0.565,
       0
      ],
-     "material": "maple",
-     "radius": 0.012
-    },
-    {
-     "size": [
-      0.025,
-      0.57,
-      0.025
-     ],
-     "at": [
-      -0.13,
-      0,
-      -0.13
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.025,
-      0.57,
-      0.025
-     ],
-     "at": [
-      -0.13,
-      0,
-      0.13
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.02,
-      0.02,
-      0.26
-     ],
-     "at": [
-      -0.13,
-      0.2,
-      0
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.025,
-      0.57,
-      0.025
-     ],
-     "at": [
-      0.13,
-      0,
-      -0.13
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.025,
-      0.57,
-      0.025
-     ],
-     "at": [
-      0.13,
-      0,
-      0.13
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.02,
-      0.02,
-      0.26
-     ],
-     "at": [
-      0.13,
-      0.2,
-      0
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_risers": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/risers.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "seats": [
     {
      "at": [
@@ -3785,21 +1122,7 @@
       0,
       0
      ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      6.4,
-      0.03,
-      0.02
-     ],
-     "at": [
-      0,
-      0.35,
-      0.4
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
+     "material": "none"
     },
     {
      "size": [
@@ -3812,21 +1135,7 @@
       0,
       -0.8
      ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      6.4,
-      0.03,
-      0.02
-     ],
-     "at": [
-      0,
-      0.67,
-      -0.4
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
+     "material": "none"
     },
     {
      "size": [
@@ -3839,125 +1148,23 @@
       0,
       -1.6
      ],
-     "material": "maple"
-    },
-    {
-     "size": [
-      6.4,
-      0.03,
-      0.02
-     ],
-     "at": [
-      0,
-      0.99,
-      -1.2
-     ],
-     "material": "#24594a r0.5",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_volcano": {
-   "merge": true,
    "script": "res://game/props/school/volcano.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_machines/volcano.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
-    {
-     "size": [
-      0.6,
-      0.02,
-      0.6
-     ],
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "material": "#7d9a5a r1"
-    },
-    {
-     "size": [
-      0.48,
-      0.33,
-      0.48
-     ],
-     "at": [
-      0,
-      0.015,
-      0
-     ],
-     "material": "#6b4a32 r1",
-     "solid": false,
-     "shape": "lathe",
-     "points": [
-      [
-       0.24,
-       0
-      ],
-      [
-       0.225,
-       0.02
-      ],
-      [
-       0.13,
-       0.14
-      ],
-      [
-       0.07,
-       0.27
-      ],
-      [
-       0.055,
-       0.33
-      ],
-      [
-       0.035,
-       0.33
-      ],
-      [
-       0.03,
-       0.3
-      ],
-      [
-       0,
-       0.3
-      ]
-     ],
-     "sides": 11
-    },
-    {
-     "size": [
-      0.144,
-      0.335,
-      0.144
-     ],
-     "at": [
-      0,
-      0.015,
-      0
-     ],
-     "material": "#a3352a r0.9",
-     "solid": false,
-     "shape": "lathe",
-     "points": [
-      [
-       0.072,
-       0.262
-      ],
-      [
-       0.058,
-       0.333
-      ],
-      [
-       0.05,
-       0.335
-      ],
-      [
-       0.05,
-       0.26
-      ]
-     ],
-     "sides": 11
-    },
     {
      "size": [
       0.4,
@@ -3970,98 +1177,6 @@
       0
      ],
      "material": "none"
-    },
-    {
-     "size": [
-      0.07,
-      0.06,
-      0.07
-     ],
-     "at": [
-      0.23,
-      0.02,
-      0.2
-     ],
-     "material": "#4f7a3f r1",
-     "solid": false,
-     "shape": "sphere",
-     "sides": 8
-    },
-    {
-     "size": [
-      0.07,
-      0.06,
-      0.07
-     ],
-     "at": [
-      -0.24,
-      0.02,
-      0.12
-     ],
-     "material": "#4f7a3f r1",
-     "solid": false,
-     "shape": "sphere",
-     "sides": 8
-    },
-    {
-     "size": [
-      0.07,
-      0.06,
-      0.07
-     ],
-     "at": [
-      0.18,
-      0.02,
-      -0.24
-     ],
-     "material": "#4f7a3f r1",
-     "solid": false,
-     "shape": "sphere",
-     "sides": 8
-    },
-    {
-     "size": [
-      0.055,
-      0.12,
-      0.055
-     ],
-     "at": [
-      -0.42,
-      0,
-      0.1
-     ],
-     "material": "#dfe9e4 r0.1 a0.5",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.03,
-      0.02,
-      0.03
-     ],
-     "at": [
-      -0.42,
-      0.12,
-      0.1
-     ],
-     "material": "#b23a2c r0.5",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.09,
-      0.12,
-      0.05
-     ],
-     "at": [
-      -0.42,
-      0,
-      -0.06
-     ],
-     "material": "#d8733a r0.7",
-     "solid": false
     }
    ]
   },
@@ -4095,32 +1210,20 @@
   },
   "school_clock": {
    "script": "res://game/props/school/clock.gd",
-   "boxes": [
-    {
-     "size": [
-      0.35,
-      0.045,
-      0.35
-     ],
-     "at": [
-      0,
-      -0.0225,
-      0.0225
-     ],
-     "material": "#1d1e1d r0.5",
-     "turn": [
-      90,
-      0,
-      0
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    }
-   ]
+   "boxes": []
   },
   "school_master": {
-   "merge": true,
    "script": "res://game/props/school/school.gd",
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/master.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
@@ -4133,211 +1236,13 @@
       0.8,
       0.06
      ],
-     "material": "maple",
-     "radius": 0.012,
-     "solid": false
-    },
-    {
-     "size": [
-      0.8,
-      0.36,
-      0.006
-     ],
-     "at": [
-      0,
-      0.94,
-      0.12
-     ],
-     "material": "#1d2a25 r0.4",
-     "solid": false
-    },
-    {
-     "size": [
-      0.96,
-      0.05,
-      0.15
-     ],
-     "at": [
-      0,
-      2.12,
-      0.07
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.5,
-      0.01,
-      0.5
-     ],
-     "at": [
-      0,
-      1.615,
-      0.119
-     ],
-     "material": "#b08a3c r0.3 m1",
-     "turn": [
-      90,
-      0,
-      0
-     ],
-     "solid": false,
-     "shape": "cylinder"
+     "material": "none"
     }
    ]
   },
   "school_bell": {
-   "merge": true,
    "script": "res://game/props/school/bell.gd",
-   "boxes": [
-    {
-     "size": [
-      0.17,
-      0.05,
-      0.17
-     ],
-     "at": [
-      0,
-      0.135,
-      0.045
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "turn": [
-      90,
-      0,
-      0
-     ],
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.1,
-      0.1,
-      0.04
-     ],
-     "at": [
-      0,
-      0,
-      0.02
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.3,
-      0.24,
-      0.09
-     ],
-     "at": [
-      0,
-      -0.27,
-      0.045
-     ],
-     "material": "maple",
-     "solid": false
-    },
-    {
-     "size": [
-      0.24,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      -0.24,
-      0.091
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.24,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      -0.214,
-      0.091
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.24,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      -0.188,
-      0.091
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.24,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      -0.162,
-      0.091
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.24,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      -0.136,
-      0.091
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.24,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      -0.11,
-      0.091
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.24,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      -0.084,
-      0.091
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    }
-   ]
+   "boxes": []
   },
   "school_door": {
    "script": "res://game/props/school/door.gd",
@@ -4353,107 +1258,31 @@
   },
   "school_map": {
    "script": "res://game/props/school/wall_map.gd",
-   "boxes": [
+   "models": [
     {
-     "size": [
-      1.9,
-      0.09,
-      0.09
-     ],
+     "scene": "res://art/models/school_walls/roller.glb",
      "at": [
       0,
-      -0.045,
-      0.045
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "radius": 0.02,
-     "solid": false
+      0,
+      0
+     ]
     }
-   ]
+   ],
+   "boxes": []
   },
   "school_globe": {
    "script": "res://game/props/school/globe.gd",
-   "boxes": [
+   "models": [
     {
-     "size": [
-      0.2,
-      0.02,
-      0.2
-     ],
+     "scene": "res://art/models/school_machines/globe_stand.glb",
      "at": [
       0,
       0,
       0
-     ],
-     "material": "maple",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.03,
-      0.09,
-      0.03
-     ],
-     "at": [
-      0,
-      0.02,
-      0
-     ],
-     "material": "#b08a3c r0.3 m1",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.37,
-      0.44,
-      0.01
-     ],
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "material": "#b08a3c r0.3 m1",
-     "radius": 0.006,
-     "solid": false,
-     "shape": "tube",
-     "points": [
-      [
-       0,
-       0.09,
-       0
-      ],
-      [
-       0.1,
-       0.12,
-       0
-      ],
-      [
-       0.175,
-       0.2,
-       0
-      ],
-      [
-       0.185,
-       0.29,
-       0
-      ],
-      [
-       0.14,
-       0.39,
-       0
-      ],
-      [
-       0.075,
-       0.44,
-       0
-      ]
-     ],
-     "sides": 8
+     ]
     }
-   ]
+   ],
+   "boxes": []
   },
   "school_roll_book": {
    "script": "res://game/props/school/roll_book.gd",
@@ -4519,41 +1348,17 @@
   },
   "school_metronome": {
    "script": "res://game/props/school/metronome.gd",
-   "boxes": [
+   "models": [
     {
-     "size": [
-      0.12,
-      0.23,
-      0.09
-     ],
+     "scene": "res://art/models/school_machines/metronome.glb",
      "at": [
       0,
       0,
       0
-     ],
-     "material": "#5b3420 r0.35",
-     "solid": false,
-     "shape": "prism",
-     "points": [
-      [
-       -0.06,
-       0
-      ],
-      [
-       0.06,
-       0
-      ],
-      [
-       0.028,
-       0.23
-      ],
-      [
-       -0.028,
-       0.23
-      ]
      ]
     }
-   ]
+   ],
+   "boxes": []
   },
   "school_triangle": {
    "script": "res://game/props/school/triangle.gd",
@@ -4610,181 +1415,38 @@
    "boxes": []
   },
   "school_pa": {
-   "merge": true,
    "script": "res://game/props/school/pa.gd",
-   "boxes": [
+   "models": [
     {
-     "size": [
-      0.15,
-      0.03,
-      0.15
-     ],
+     "scene": "res://art/models/school_machines/microphone.glb",
      "at": [
       0,
       0,
       0
-     ],
-     "material": "#8d9490 r0.45 m0.5",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.06,
-      0.03,
-      0.03
-     ],
-     "at": [
-      0.06,
-      0.025,
-      0.05
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.01,
-      0.29,
-      0.12
-     ],
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "material": "#c9ccca r0.22 m0.9",
-     "radius": 0.007,
-     "solid": false,
-     "shape": "tube",
-     "points": [
-      [
-       0,
-       0.02,
-       0
-      ],
-      [
-       0,
-       0.16,
-       0
-      ],
-      [
-       0,
-       0.24,
-       0.02
-      ],
-      [
-       0,
-       0.29,
-       0.06
-      ]
-     ],
-     "sides": 8
-    },
-    {
-     "size": [
-      0.06,
-      0.06,
-      0.075
-     ],
-     "at": [
-      0,
-      0.27,
-      0.075
-     ],
-     "material": "#3a3d3c r0.6",
-     "solid": false,
-     "shape": "sphere"
+     ]
     }
-   ]
+   ],
+   "boxes": []
   },
   "school_height": {
    "script": "res://game/props/school/height_chart.gd",
    "boxes": []
   },
   "school_lost_found": {
-   "merge": true,
    "script": "res://game/props/school/lost_found.gd",
    "boxes": [
     {
      "size": [
       0.6,
-      0.3,
-      0.02
-     ],
-     "at": [
-      0,
-      0,
-      -0.2
-     ],
-     "material": "#b88c52 r0.9"
-    },
-    {
-     "size": [
-      0.6,
-      0.3,
-      0.02
-     ],
-     "at": [
-      0,
-      0,
-      0.2
-     ],
-     "material": "#b88c52 r0.9"
-    },
-    {
-     "size": [
-      0.02,
-      0.3,
+      0.32,
       0.42
      ],
      "at": [
-      -0.3,
-      0,
-      0
-     ],
-     "material": "#b88c52 r0.9"
-    },
-    {
-     "size": [
-      0.02,
-      0.3,
-      0.42
-     ],
-     "at": [
-      0.3,
-      0,
-      0
-     ],
-     "material": "#b88c52 r0.9"
-    },
-    {
-     "size": [
-      0.6,
-      0.02,
-      0.4
-     ],
-     "at": [
       0,
       0,
       0
      ],
-     "material": "#b88c52 r0.9",
-     "solid": false
-    },
-    {
-     "size": [
-      0.58,
-      0.16,
-      0.38
-     ],
-     "at": [
-      0,
-      0.14,
-      0
-     ],
-     "material": "#4a3f4a r1",
-     "solid": false
+     "material": "none"
     }
    ]
   },
@@ -4852,262 +1514,69 @@
    "boxes": []
   },
   "school_tube_off": {
-   "boxes": [
+   "models": [
     {
-     "size": [
-      1.2,
-      0.03,
-      0.3
-     ],
+     "scene": "res://art/models/school_walls/fixture.glb",
      "at": [
       0,
-      -0.03,
+      0,
       0
-     ],
-     "material": "#a9ada3 r0.45",
-     "solid": false
+     ]
     }
-   ]
+   ],
+   "boxes": []
   },
   "school_radiator": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_walls/radiator.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
       2.2,
-      0.62,
+      0.66,
       0.26
      ],
      "at": [
       0,
-      0.04,
+      0,
       0.13
      ],
-     "material": "#cfd1c4 r0.55",
-     "radius": 0.01
-    },
-    {
-     "size": [
-      2.1,
-      0.04,
-      0.2
-     ],
-     "at": [
-      0,
-      0,
-      0.12
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      0.12,
-      0.262
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      0.15,
-      0.262
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      0.18,
-      0.262
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      0.21,
-      0.262
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.012,
-      0.004
-     ],
-     "at": [
-      0,
-      0.24,
-      0.262
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.004,
-      0.012
-     ],
-     "at": [
-      0,
-      0.66,
-      0.07
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.004,
-      0.012
-     ],
-     "at": [
-      0,
-      0.66,
-      0.1
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.004,
-      0.012
-     ],
-     "at": [
-      0,
-      0.66,
-      0.13
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.004,
-      0.012
-     ],
-     "at": [
-      0,
-      0.66,
-      0.16
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
-    },
-    {
-     "size": [
-      1.9,
-      0.004,
-      0.012
-     ],
-     "at": [
-      0,
-      0.66,
-      0.19
-     ],
-     "material": "#6f7570 r0.8",
-     "solid": false
+     "material": "none"
     }
    ]
   },
   "school_rug": {
-   "merge": true,
-   "boxes": [
+   "models": [
     {
-     "size": [
-      3,
-      0.012,
-      3
-     ],
+     "scene": "res://art/models/school_furniture/rug.glb",
      "at": [
       0,
       0,
       0
-     ],
-     "material": "#3f7f78 r1",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      2.3,
-      0.013,
-      2.3
-     ],
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "material": "#c79a3a r1",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      1.5,
-      0.014,
-      1.5
-     ],
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "material": "#a8452f r1",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.7,
-      0.015,
-      0.7
-     ],
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "material": "#e6dfc8 r1",
-     "solid": false,
-     "shape": "cylinder"
+     ]
     }
-   ]
+   ],
+   "boxes": []
   },
   "school_cushion": {
+   "models": [
+    {
+     "scene": "res://art/models/school_things/cushion.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "seats": [
     {
      "at": [
@@ -5122,95 +1591,25 @@
      ]
     }
    ],
-   "boxes": [
-    {
-     "size": [
-      0.42,
-      0.09,
-      0.42
-     ],
-     "at": [
-      0,
-      0.01,
-      0
-     ],
-     "material": "#3a6f9c r1",
-     "radius": 0.04,
-     "solid": false
-    }
-   ]
+   "boxes": []
   },
   "school_music_stand": {
-   "merge": true,
+   "models": [
+    {
+     "scene": "res://art/models/school_furniture/music_stand.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "boxes": [
     {
      "size": [
-      0.3,
-      0.02,
-      0.3
-     ],
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.02,
-      1,
-      0.02
-     ],
-     "at": [
-      0,
-      0.02,
-      0
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false,
-     "shape": "cylinder"
-    },
-    {
-     "size": [
-      0.44,
-      0.3,
-      0.012
-     ],
-     "at": [
-      0,
-      0.98,
-      0.03
-     ],
-     "material": "#1d1e1d r0.5",
-     "turn": [
-      -20,
-      0,
-      0
-     ],
-     "solid": false
-    },
-    {
-     "size": [
-      0.44,
-      0.015,
-      0.06
-     ],
-     "at": [
-      0,
-      0.98,
-      0.065
-     ],
-     "material": "#1d1e1d r0.5",
-     "solid": false
-    },
-    {
-     "size": [
-      0.3,
+      0.14,
       1.2,
-      0.2
+      0.14
      ],
      "at": [
       0,
@@ -5222,6 +1621,16 @@
    ]
   },
   "school_bench_wall": {
+   "models": [
+    {
+     "scene": "res://art/models/school_desks/bench.glb",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
    "seats": [
     {
      "at": [
@@ -5272,8 +1681,7 @@
       0.4,
       0
      ],
-     "material": "maple",
-     "radius": 0.012
+     "material": "none"
     },
     {
      "size": [
@@ -5286,7 +1694,7 @@
       0,
       0
      ],
-     "material": "#8d9490 r0.45 m0.5"
+     "material": "none"
     },
     {
      "size": [
@@ -5299,7 +1707,7 @@
       0,
       0
      ],
-     "material": "#8d9490 r0.45 m0.5"
+     "material": "none"
     }
    ]
   },

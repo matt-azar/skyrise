@@ -15,7 +15,8 @@ var _busy := false
 
 func _ready() -> void:
 	_touch = handle("Touch the leaves", Vector3(0.6, 1.0, 0.6), Vector3(0, 0.85, 0), _on_used)
-	cylinder(0.164, 0.01, Vector3(0, 0.312, 0), "#2c2018 r1" if real else "#5a4a38 r1")
+	if real: # Its soil is dark and damp.
+		cylinder(0.16, 0.01, Vector3(0, 0.315, 0), "#2c2018 r1")
 	FloorManager.when_complete(_grow)
 
 
@@ -43,30 +44,19 @@ func _grow() -> void:
 		parts.append([Shapes.tube(PackedVector3Array([Vector3(sin(way) * 0.02, 0, cos(way) * 0.02), Vector3(tip.x * 0.45, up * 0.7, tip.z * 0.45), tip]), 0.0055, Blocks.material(stem), 5), Transform3D.IDENTITY])
 		var size := dice.randf_range(0.8, 1.1) if i < 15 else 0.6
 		var droop := dice.randf_range(0.25, 0.6) + (0.2 if real and i > 10 else 0.0)
-		parts.append([_blade(young if i >= 15 else paint), Transform3D(Basis.from_euler(Vector3(droop, way, dice.randf_range(-0.2, 0.2))) * Basis.from_scale(Vector3.ONE * size), tip)])
+		parts.append([_blade(young if i >= 15 else paint, i >= 15), Transform3D(Basis.from_euler(Vector3(droop, way, dice.randf_range(-0.2, 0.2))) * Basis.from_scale(Vector3.ONE * size), tip)])
 	part(WaitingKit.join(parts), Vector3.ZERO, _leaves)
 
 
-## A broad leaf, folded a little along its middle.
-static func _blade(paint: String) -> ArrayMesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var rows := 7
-	for side: float in [-1.0, 1.0]:
-		for i: int in rows:
-			var quad: Array[Vector3] = []
-			for step: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
-				var t := float(i + step.x) / rows
-				var wide := 0.085 * pow(sin(PI * pow(t, 0.72)), 0.8) * step.y if t > 0.0 and t < 1.0 else 0.0
-				quad.append(Vector3(side * wide, wide * 0.35 - 0.09 * t * t, 0.27 * t))
-			for k: int in [0, 1, 2, 0, 2, 3]:
-				tool.add_vertex(quad[k])
-	tool.generate_normals()
-	var leaf := (Blocks.material(paint) as StandardMaterial3D).duplicate() as StandardMaterial3D if not _paints.has(paint) else _paints[paint]
-	leaf.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_paints[paint] = leaf
-	tool.set_material(leaf)
-	return tool.commit()
+## A leaf in its paint. The young ones are still curled.
+static func _blade(paint: String, is_young: bool) -> ArrayMesh:
+	var leaf := WaitingKit.model("plant", "young" if is_young else "leaf").duplicate() as ArrayMesh
+	if not _paints.has(paint):
+		_paints[paint] = (Blocks.material(paint) as StandardMaterial3D).duplicate() as StandardMaterial3D
+		_paints[paint].cull_mode = BaseMaterial3D.CULL_DISABLED
+		_paints[paint].vertex_color_use_as_albedo = true
+	leaf.surface_set_material(0, _paints[paint])
+	return leaf
 
 
 static var _paints: Dictionary[String, StandardMaterial3D] = {}

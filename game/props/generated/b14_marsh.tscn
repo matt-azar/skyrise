@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from da90f182e5e807a3eeb747c8a9ccc4f8 as bdfc526bb06bb1a0b2763ac77f93767e
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b14_marsh.gd" id="ext_1"]
+
+[node name="B14Marsh" type="StaticBody3D" unique_id=2026410294]
+script = ExtResource("ext_1")

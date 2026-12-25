@@ -6,6 +6,7 @@ extends GymRingProp
 ##
 ## The origin is on the canvas under him. The boxer stands at +Z.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const SECONDS := 60.0
 const EYE := Vector3(0, 1.62, 1.12)
 const HEAD := Vector3(0, 1.6, 0.0)
@@ -321,11 +322,11 @@ func _build() -> void:
 		var elbow := pivot(Vector3(0, -0.27, 0), shoulder)
 		ball(0.047, Vector3.ZERO, "chrome", elbow)
 		lathe([Vector2(0.042, -0.2), Vector2(0.047, -0.1), Vector2(0.04, 0)], Vector3.ZERO, canvas, elbow)
-		var leather := Blocks.material("#e4572e r0.34")
-		part(joined([[Shapes.sphere(Vector3(0.145, 0.17, 0.14), leather, 20), Vector3(0, -0.3, 0)],
-				[Shapes.sphere(Vector3(0.055, 0.12, 0.05), leather, 12), Vector3(-side * 0.066, -0.275, 0.02)],
-				[Shapes.lathe(PackedVector2Array([Vector2(0.056, 0), Vector2(0.06, 0.02), Vector2(0.056, 0.07), Vector2(0.05, 0.075)]), leather, 18), Vector3(0, -0.24, 0)],
-				[Shapes.lathe(PackedVector2Array([Vector2(0.058, 0), Vector2(0.061, 0.004), Vector2(0.061, 0.026), Vector2(0.056, 0.03)]), Blocks.material("#f1ece0 r0.7"), 18), Vector3(0, -0.2, 0)]]),
-				Vector3.ZERO, elbow)
+		var hand := "Left" if i == 0 else "Right"
+		var hang := Basis(Vector3.RIGHT, -PI / 2.0)
+		var glove := part(Pieces.of("gym_boxing_gloves", hand), Vector3(0, -0.31, 0), elbow)
+		glove.basis = hang
+		glove.material_override = Pieces.paint(Color("e4572e"), 0.34)
+		part(Pieces.of("gym_boxing_gloves", hand + "Trim"), Vector3(0, -0.31, 0), elbow).basis = hang
 		_shoulders.append(shoulder)
 		_elbows.append(elbow)

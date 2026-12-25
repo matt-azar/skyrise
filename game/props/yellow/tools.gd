@@ -26,10 +26,7 @@ static func is_in_use(near: Node, id: String) -> bool:
 
 static func _measure() -> Held:
 	var held := Held.new(&"yellow_measure", "Laser measure", Vector3(0.055, 0.03, 0.13))
-	Blocks.add_mesh(held, "Body", Blocks.rounded_mesh(Vector3(0.055, 0.026, 0.13), 0.008, "#c8861e r0.45"), Vector3(0, 0.015, 0))
-	Blocks.add_mesh(held, "Grip", Blocks.rounded_mesh(Vector3(0.058, 0.02, 0.06), 0.006, "#26241f r0.8"), Vector3(0, 0.014, 0.03))
-	Blocks.add_mesh(held, "Screen", Blocks.box_mesh(Vector3(0.042, 0.001, 0.036), "#9aa777 r0.3 g0.35"), Vector3(0, 0.0283, -0.03))
-	Blocks.add_mesh(held, "Button", Blocks.rounded_mesh(Vector3(0.018, 0.006, 0.018), 0.003, "#a02a18 r0.4"), Vector3(0, 0.028, 0.02))
+	Blocks.add_mesh(held, "Body", YellowProp.shape("desk/measure"), Vector3.ZERO)
 	var words := Label3D.new()
 	words.name = "Reading"
 	words.text = "--"
@@ -85,10 +82,7 @@ static func _dot(by: Player, at: Vector3, out: Vector3) -> void:
 
 static func _tape() -> Held:
 	var held := Held.new(&"yellow_tape", "Masking tape", Vector3(0.11, 0.028, 0.11))
-	var ring: Array[Vector2] = [Vector2(0.036, 0.001), Vector2(0.052, 0.001), Vector2(0.052, 0.026), Vector2(0.036, 0.026), Vector2(0.036, 0.001)]
-	Blocks.add_mesh(held, "Roll", Shapes.lathe(PackedVector2Array(ring), Blocks.material("#e2d3a0 r0.8")), Vector3.ZERO)
-	var core: Array[Vector2] = [Vector2(0.0335, 0.0), Vector2(0.0362, 0.0), Vector2(0.0362, 0.027), Vector2(0.0335, 0.027), Vector2(0.0335, 0.0)]
-	Blocks.add_mesh(held, "Core", Shapes.lathe(PackedVector2Array(core), Blocks.material("#8a6a40 r0.9")), Vector3.ZERO)
+	Blocks.add_mesh(held, "Roll", YellowProp.shape("desk/tape"), Vector3.ZERO)
 	held.verb = "Mark this"
 	held.pose = Transform3D(Basis(Vector3.RIGHT, 0.9) * Basis(Vector3.BACK, 0.3), Vector3(0.19, -0.2, -0.4))
 	held.on_use = func(by: Player) -> void:
@@ -112,5 +106,6 @@ static func _night_light() -> Held:
 
 
 static func night_light_parts(parent: Node3D, at: Vector3, lit: bool) -> void:
-	Blocks.add_mesh(parent, "Plug", Blocks.rounded_mesh(Vector3(0.042, 0.05, 0.026), 0.006, "#e9e2c8 r0.4"), at + Vector3(0, -0.018, -0.006))
-	Blocks.add_mesh(parent, "Shade", Shapes.sphere(Vector3(0.05, 0.06, 0.034), Blocks.material("#ffcf80 r0.4 g%s" % ("2.6" if lit else "0.05"))), at + Vector3(0, 0.026, 0.004))
+	Blocks.add_mesh(parent, "Plug", YellowProp.shape("desk/night_light"), at)
+	var shade := Blocks.add_mesh(parent, "Shade", YellowProp.shape("desk/night_shade"), at)
+	shade.material_override = Blocks.material("#ffcf80 r0.4 g%s" % ("2.6" if lit else "0.05"))

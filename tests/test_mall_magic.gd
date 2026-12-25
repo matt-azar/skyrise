@@ -330,8 +330,7 @@ func test_every_handle_can_be_used() -> void:
 
 
 func _arrive(level: int) -> void:
-	await start_game()
-	await ride_to(level)
+	await start_on(level)
 
 
 func _prop(id: String) -> Prop:

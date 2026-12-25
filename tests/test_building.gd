@@ -127,34 +127,44 @@ func _flood(height: float, reach := 40.0) -> Dictionary[Vector3i, Vector3]:
 	var start := Vector3(0, height, 0)
 	var reached: Dictionary[Vector3i, Vector3] = {_cell(start): start}
 	var edge: Array[Vector3] = [start]
+	var blocked: Dictionary[Vector3, bool] = {} # Tried before from another side.
+	var grounds: Dictionary[Vector3, float] = {}
 	while not edge.is_empty():
 		var from: Vector3 = edge.pop_back()
 		for step: Vector2i in STEPS:
 			var next := from + Vector3(step.x, 0, step.y) * CELL
 			if reached.has(_cell(next)) or Vector2(next.x, next.z).length() > reach:
 				continue
-			var ground := _ground(space, next)
-			var halfway := _ground(space, (from + next) / 2.0)
+			var ground := _ground(space, next, grounds)
+			var halfway := _ground(space, (from + next) / 2.0, grounds)
 			# A slope passes through the middle. A step up onto something does not.
 			if is_nan(ground) or is_nan(halfway) or absf(ground - from.y) > 0.24 \
 					or absf(halfway - (ground + from.y) / 2.0) > 0.06:
 				continue
 			next.y = ground
+			if reached.has(_cell(next)) or blocked.has(next):
+				continue
 			query.transform.origin = next + Vector3.UP * 0.95
-			if not reached.has(_cell(next)) and space.intersect_shape(query, 1).is_empty():
+			if space.intersect_shape(query, 1).is_empty():
 				reached[_cell(next)] = next
 				edge.append(next)
+			else:
+				blocked[next] = true
 	return reached
 
 
-func _ground(space: PhysicsDirectSpaceState3D, near: Vector3) -> float:
+## `known` keeps the answers, since every place is looked at from several sides.
+func _ground(space: PhysicsDirectSpaceState3D, near: Vector3, known: Dictionary[Vector3, float]) -> float:
+	if known.has(near):
+		return known[near]
 	var query := PhysicsRayQueryParameters3D.create(near + Vector3.UP * 0.4, near + Vector3.DOWN * 0.4, 1)
 	var hit := space.intersect_ray(query)
 	if hit.is_empty(): # A ray can pass exactly between two pieces of floor.
 		query.from += Vector3(0.01, 0, 0.01)
 		query.to += Vector3(0.01, 0, 0.01)
 		hit = space.intersect_ray(query)
-	return hit.position.y if not hit.is_empty() else NAN
+	known[near] = hit.position.y if not hit.is_empty() else NAN
+	return known[near]
 
 
 ## Places above each other count as different ones.

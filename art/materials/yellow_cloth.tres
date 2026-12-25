@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" path="res://game/props/yellow/thing.gdshader" id="1"]
 [ext_resource type="Texture2D" path="res://art/textures/yellow/stains.webp" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/yellow/carpet.webp" id="3"]
 
 [resource]
 resource_name = "yellow_cloth"
@@ -11,3 +12,6 @@ shader_parameter/color = Color(0.478, 0.365, 0.227, 1)
 shader_parameter/gloss = 0.0
 shader_parameter/grain = 0
 shader_parameter/dirt = 0.25
+shader_parameter/pile = ExtResource("3")
+shader_parameter/weave = 0.55
+shader_parameter/threads = 2.6
