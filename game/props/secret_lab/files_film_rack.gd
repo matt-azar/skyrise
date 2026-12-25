@@ -26,7 +26,7 @@ func _ready() -> void:
 		top.lathe([Vector2(0.153, -0.016), Vector2(0.153, 0.004), Vector2(0.12, 0.007), Vector2(0.0, 0.007)], Vector3.ZERO, TIN, Vector3.ZERO, 32)
 		top.box(Vector3(0.13, 0.001, 0.07), Vector3(0, 0.0078, 0), "#e6dfc9 r0.9")
 		top.text(["FILM NO. 1", "FILM NO. 2", "EMPTY CAN"][i], 0.016, Vector3(0, 0.0086, -0.012), "#26282a r0.7", "typed", Vector3(-90, 0, 0))
-		top.text(["New staff", "Hangar safety", "R. Dell"][i], 0.02, Vector3(0, 0.0086, 0.014), "#25356b r0.7", "hand", Vector3(-90, 0, 0))
+		top.text(["New staff", "Hangar safety", "A. Dell"][i], 0.02, Vector3(0, 0.0086, 0.014), "#25356b r0.7", "hand", Vector3(-90, 0, 0))
 		part(top.build(), Vector3.ZERO, lid)
 		_lids.append(lid)
 		var use := handle("Open the can", Vector3(0.27, 0.07, 0.3), at + Vector3(0, 0.03, 0), _use.bind(i))

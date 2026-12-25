@@ -14,7 +14,7 @@ const THINGS: Array[Array] = [
 	["3  Moss", "Moss from the ramp drain. Water it weekly."],
 	["4  Removed", "Specimen 4 was removed in June 1953. No receipt is on file."],
 	["5  Jar", "Sealed jar. A low tone was recorded from it in 1951."],
-	["6  Air", "Three tubes of air from the cabin, sealed July 9, 1947."],
+	["6  Air", "Three tubes of air from the cabin, sealed July 20, 1947."],
 	["7  Stain", "Stain on felt, 6.7 by 3.9 inches. It does not wash out."],
 	["8  Cast", "Plaster cast of the object in incubator 2."],
 	["9", "Specimen 9 is kept in the habitat."],

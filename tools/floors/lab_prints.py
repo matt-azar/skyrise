@@ -61,7 +61,7 @@ HUNG = [
 	("hangar south", -15.7, POSTER, "eyes", KEEP, {"y": 1.6}),
 	("hangar south", -0.5, POSTER, "ladders", SPARE, {"y": 1.6}),
 	("hangar west", -3.05, PHOTO, "launch", KEEP, {"y": 1.6, "enlarge": 1.25}),
-	("hangar east", -5.88, POSTER, "guard", KEEP, {}),
+	("hangar east", -4.8, POSTER, "guard", KEEP, {}),
 	("hangar south", -2.6, CLOCK, None, KEEP, {"y": 2.7}),
 	# Physics
 	("physics south", 4.85, PHOTO, "vanes", KEEP, {"enlarge": 1.25}),

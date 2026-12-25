@@ -3,7 +3,7 @@ extends Prop
 ## The board by the way in: days since the craft arrived. The button under it adds
 ## one.
 
-const DAYS := 5610 # From July 8, 1947 to November 16, 1962
+const DAYS := 5598 # From July 19, 1947 to November 15, 1962, the last morning it was changed
 
 var days := DAYS
 

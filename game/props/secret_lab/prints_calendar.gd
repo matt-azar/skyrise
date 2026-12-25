@@ -6,9 +6,8 @@ extends Prop
 const DAYS := 30
 const NAMES: Array[String] = ["Thursday", "Friday", "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday"] # The 1st was a Thursday.
 const MARKS: Dictionary[int, String] = {
-	1: "Rent.", 2: "Pie: apple.", 5: "Check bulb.", 6: "Vote.", 7: "Count votes.\nCount spoons.", 9: "Pie: the other pie.", 12: "Holiday.\nCame in anyway.",
-	13: "Calibrate\neverything.", 14: "Pull out the chairs.", 15: "Leave notes.\nLeave pie.", 16: "Everyone home\nby noon.\nLEAVE LIGHT ON.",
-	19: "Do not come in.", 20: "Do not come in.", 21: "Telephone?\nNo.", 22: "Thanksgiving.", 23: "Pie, if any left.", 30: "Come back,\nquietly.",
+	2: "Film badges.", 5: "Order chart paper.", 6: "Election Day.", 9: "Film badges.", 12: "Veterans Day.",
+	13: "Calibrate\ninstruments.", 14: "Level test,\ninterview room.", 15: "Staff briefing,\n4:30.", 16: "Annex closed.", 22: "Thanksgiving.",
 }
 
 ## The day on top.

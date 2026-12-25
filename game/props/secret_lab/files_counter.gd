@@ -1,7 +1,7 @@
 extends Prop
 ## The days since the Article arrived, on cards turned by hand each morning.
 
-const WAITED := 5597
+const WAITED := 5598
 
 var days := WAITED
 var _cards: Array[Label3D] = []

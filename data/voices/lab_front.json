@@ -128,7 +128,7 @@
   },
   "dell": {
    "voice": "am_puck",
-   "text": "Canteen. Meals are served at seven, noon and six. Coffee is on the counter at all hours.",
+   "text": "Canteen. Breakfast is at six, lunch at eleven thirty and supper at five thirty. Coffee is on the counter at all hours.",
    "effect": "phone",
    "speed": 0.98
   },

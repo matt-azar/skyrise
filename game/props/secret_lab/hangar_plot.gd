@@ -5,8 +5,8 @@ extends Prop
 
 ## Points are parts of the map, from its upper left corner.
 const TRACKS: Array[Dictionary] = [
-	{"title": "Track 1. July 8, 1947.", "path": [Vector2(0.0, 0.08), Vector2(0.2, 0.2), Vector2(0.36, 0.33), Vector2(0.44, 0.42), Vector2(0.49, 0.48), Vector2(0.5, 0.5)]},
-	{"title": "Track 2. July 6, 1947.", "path": [Vector2(0.62, 0.0), Vector2(0.6, 0.25), Vector2(0.7, 0.42), Vector2(0.62, 0.62), Vector2(0.45, 0.66), Vector2(0.4, 0.5), Vector2(0.46, 0.38), Vector2(0.56, 0.4), Vector2(0.55, 0.52), Vector2(0.5, 0.5)]},
+	{"title": "Track 1. July 19, 1947.", "path": [Vector2(0.0, 0.08), Vector2(0.2, 0.2), Vector2(0.36, 0.33), Vector2(0.44, 0.42), Vector2(0.49, 0.48), Vector2(0.5, 0.5)]},
+	{"title": "Track 2. July 17, 1947.", "path": [Vector2(0.62, 0.0), Vector2(0.6, 0.25), Vector2(0.7, 0.42), Vector2(0.62, 0.62), Vector2(0.45, 0.66), Vector2(0.4, 0.5), Vector2(0.46, 0.38), Vector2(0.56, 0.4), Vector2(0.55, 0.52), Vector2(0.5, 0.5)]},
 	{"title": "Track 3. Date not determined.", "path": [Vector2(0.5, 0.5), Vector2(0.54, 0.42), Vector2(0.52, 0.3), Vector2(0.42, 0.24), Vector2(0.34, 0.34), Vector2(0.36, 0.52), Vector2(0.46, 0.7), Vector2(0.6, 0.74), Vector2(0.68, 0.6), Vector2(0.6, 0.48), Vector2(0.5, 0.5)]},
 ]
 const MAP := Vector2(1.84, 1.4)

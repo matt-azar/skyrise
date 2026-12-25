@@ -57,13 +57,13 @@ func test_lab_prints_clocks_stop_together() -> void:
 	var other := await enter("PrintsClockHangar") as LabPrintsClock
 	var broken := await enter("PrintsClockColonel") as LabPrintsClock
 	check(absf(clock.time() - other.time()) < 2.0, "the clocks do not agree")
-	equal(broken.reading(), "10:47. It has said so since 1947.", "the colonel's clock")
+	equal(broken.reading(), "10:47. This clock has stopped.", "the colonel's clock")
 	await stand(clock, Vector3(0, -2.3, 1.2))
 	await use(clock.get_children().filter(func(child: Node) -> bool: return child is Interactable)[0], "the clock")
-	check(Captions.showing(clock).ends_with("It is right."), "the clock does not tell the time")
+	check(Captions.showing(clock).contains(":") and not Captions.showing(clock).contains("stopped"), "the clock does not tell the time")
 	lab().tell(&"field", {"on": true})
 	check(LabPrintsClock.held >= 0.0 and clock.time() == other.time(), "the field does not stop them together")
-	check(clock.reading().ends_with("stopped together."), "a stopped clock does not say so")
+	check(clock.reading().ends_with("The clock has stopped."), "a stopped clock does not say so")
 	lab().tell(&"field", {"on": false})
 	check(LabPrintsClock.held < 0.0, "they do not start again")
 

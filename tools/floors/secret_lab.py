@@ -63,7 +63,7 @@ walls = [
     wall("crates_east", [-9.5, 9.3], [-9.5, 15], WALL, [door("briefing_to_crates", 3.2, 1.1)]),
     wall("south_rooms", [-9.5, 7.3], [9, 7.3], WALL, [door("canteen_to_colonel", 16.0)]),
     wall("briefing_east", [-1.5, 7.3], [-1.5, 15], WALL, [door("briefing_to_observation", 1.3)]),
-    wall("one_way_glass", [-1.5, 10.3], [4.5, 10.3], WALL, [window("glass", 2.3, 2.6, 1.15, 1.0), door("observation_to_interview", 5.2)]),
+    wall("one_way_glass", [-1.5, 10.3], [4.5, 10.3], WALL, [window("glass", 2.3, 2.0, 1.15, 1.0), door("observation_to_interview", 5.2)]),
     wall("colonel_west", [4.5, 7.3], [4.5, 15], WALL, [door("colonel_to_observation", 1.3)]),
     wall("canteen_north", [4.5, 1.3], [9, 1.3], WALL, [door("passage_to_canteen", 2.3)]),
     wall("life_west", [9, 1.3], [9, 15], WALL, [door("canteen_to_life", 4.6)]),

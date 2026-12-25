@@ -44,6 +44,7 @@ Everything written or spoken is plain: what that person or company would have wr
 | 30 | Cathedral of Saint Maren (five stories) | Play a great pipe organ with three manuals, 41 stops and pedals, or let it play itself; tune, voice and cast its pipes. Conduct a choir, ring changes, wind the great clock, play a carillon, read the whole King James Bible at an eagle lectern, set a pendulum swinging, walk a labyrinth, design a stained glass window and carve a stone that are both put up |
 | 31 | Stillwater Station, 1969 (level 69) | Put on a suit and walk 600 meters of the Moon in a sixth of the gravity. Drive a rover, fly a lander down by hand, collect and cut rocks, play golf, listen to the real landing, point the telescope at New York, restart the power, eat supper and watch the Earth rise |
 | 32 | The Lull, a jazz club | Sit in with the band on eight instruments, sing, mix drinks and serve the tables, hide the club from a raid, make gin, take and develop photographs, cut a record, write a riff, tap dance, cook chicken and waffles |
+| 33 | Weights and Measures (level 51) | Weigh things in a dull office, find the laboratory behind its filing cabinet, climb into a flying saucer and fly it over Manhattan. Ride a centrifuge, make things float in a test cell, find and answer a signal, run a computer with punched cards, feed Specimen 9, open crates, show the Annex's film, sit a polygraph and hear it back |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -80,6 +81,7 @@ Each floor has one look, and new things on it keep to that.
 | Stillwater Station | What the 1960s thought the future was, after three years of use: white enamel, sage green, bare aluminum and one orange, with walnut and mustard where the crew eats. Outside, gray dust under a black sky, and nothing blue but the Earth |
 | Cathedral | English Gothic of about 1390 inside the tower: pale limestone, dark oak, beeswax candles and jewel glass at blue dusk, with deep cobalt as the accent |
 | Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
+| Secret lab | A government laboratory of November 1962: sand and ivory enamel, brushed aluminum, waxed tile and concrete in even light, with magenta and yellow for warnings and a rare pale violet for the craft |
 
 ## How it fits together
 
@@ -138,6 +140,8 @@ Each floor has one look, and new things on it keep to that.
 **The Desert Comet.** Levels 61 to 64 are a casino of 1962 with nobody in it. `Casino` holds the player's chips and sixteen stars, one for each game or job, which light the comet hanging over the well. Every table settles its bet when a round ends, so leaving halfway costs nothing. The look, story and plan are in [casino.md](casino.md).
 
 **The cathedral.** Levels 75 to 79 are one Gothic church, 40 m long and 14 m to the vault, whose stones were shipped from an island and put up again indoors: a crypt, the nave, galleries with the organ loft, a roof walk under flying buttresses, and the belfry and attic. `Cathedral` keeps the verger's round of 24 duties and passes news between areas, so a note played on the organ moves the trackers in the next room. The Bible opens in the grand library's reader (`game/props/lib/`). The look, story and plan are in [cathedral.md](cathedral.md).
+
+**Weights and Measures.** Level 51 is a small government office with a laboratory behind it that has kept a flying saucer since 1947. Its staff left it lit, stocked and unlocked on November 15, 1962. `SecretLab` keeps the visitor's clearance card, with one stamp for each of eight areas, and passes news between them. The craft flies out through the hangar doors over the real city model and comes back. The story, look and plan are in [secret_lab.md](secret_lab.md).
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

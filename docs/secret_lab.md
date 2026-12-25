@@ -22,6 +22,8 @@ The craft (always "the Article" on paper) came down in 1947, undamaged, with its
 
 **The Visitor.** The staff concluded that whoever comes back will arrive alone, by elevator, will not speak and will pick things up. So the rooms were left lit, stocked and unlocked, and on November 15, 1962, everyone went home. The player is the Visitor. The game never says so and never hints at it: nothing addresses the player as the Visitor, and nobody remarks on what the player does. A plain sheet that lists what was used and when is as far as it goes.
 
+**Facts that several areas state.** The craft arrived on July 19, 1947, 5,598 days before the last working day, November 15, 1962. The office is open 9 to 5. The canteen serves breakfast at 6:00, lunch at 11:30 and supper at 5:30. Dell signs as A. Dell.
+
 **Writing.** Matt wants all writing direct and minimalist, in full sentences, and eeriness kept subtle.
 
 - Papers are what a careful government laboratory would really write: dates, readings, procedures, requisitions. Say one plain thing and stop.
@@ -67,7 +69,7 @@ Coordinates are `[x, z]`: +x east, +z south. The elevator is at `[0, 0]` and ope
 | `signals` | -20, 1.3, -9.5, 9.3 | West passage. Door south to the crates at x -12 |
 | `crates` | -20, 9.3, -9.5, 15 | Signals. Door east to the briefing room at z 12.5 |
 | `briefing` | -9.5, 7.3, -1.5, 15 | Crates. Door east to observation at z 8.6 |
-| `observation` (2.8) | -1.5, 7.3, 4.5, 10.3 | Briefing. Door south to interview at x 3.7. One-way glass at x -0.5 to 2.1 |
+| `observation` (2.8) | -1.5, 7.3, 4.5, 10.3 | Briefing. Door south to interview at x 3.7. One-way glass at x -0.2 to 1.8 |
 | `interview` (2.8) | -1.5, 10.3, 4.5, 15 | Observation |
 | `colonel` (3.0) | 4.5, 7.3, 9, 15 | Observation at z 8.6. Door north to the canteen at x 6.5 |
 | `canteen` (3.0) | 4.5, 1.3, 9, 7.3 | East passage, colonel, and life sciences at z 5.9 |

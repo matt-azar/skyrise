@@ -56,8 +56,8 @@ func reading() -> String:
 	var at := int(time())
 	var said := "%d:%02d" % [posmod(at / 3600 - 1, 12) + 1, at / 60 % 60]
 	if not stopped_at.is_empty():
-		return said + ". It has said so since 1947."
-	return said + ". They have all stopped together." if held >= 0.0 else said + ". It is right."
+		return said + ". This clock has stopped."
+	return said + ". The clock has stopped." if held >= 0.0 else said + "."
 
 
 static func _now() -> float:

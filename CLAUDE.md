@@ -317,6 +317,17 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - Props outdoors stand with `O(...)` and call `MoonBase.outdoors(self)`, or they stay dark. `MoonGround.height(at)` is the ground. The land is made by `tools/moon/terrain.py`.
 - `MoonSight` hides whatever the camera can't see, by room. A new opening between rooms has to be in the floor's data for it to be looked through.
 
+## Secret lab
+
+- Weights and Measures, level 51, floor `secret_lab`. Read `docs/secret_lab.md` before changing it: it has the story, the look, the plan, the areas and the news.
+- `python3 tools/floors/secret_lab.py` puts the floor together from `tools/floors/lab_<area>.py`: `front`, `hangar`, `saucer`, `physics`, `signals`, `life`, `files`, `talks` and `prints`. Edit those, not the JSON, then run the whole `scripts/generate`, because only scripts use some `lab_physics_*` props. It also writes the floor's views. Scripts are in `game/props/secret_lab/` and start with their area.
+- `SecretLab.of(node)` holds `memory`, `tell` and `news`, and `when_unseen`. `SecretLab.stamp(self, "field")` stamps the clearance card.
+- `signals_net` must stay the first prop of its area.
+- The saucer's shape is in `saucer_mesh.gd`, and its hatch is also cut in `saucer_hull.gdshader` and `saucer_cabin.gdshader`. It moves, so keep it out of the bake.
+- Specimen 9's home is laid out in both `lab_life.py` and `life_nine.gd`. The knobs of the signals desks are placed in both `tools/assets/lab_signals.py` and `tools/floors/lab_signals.py`.
+- The interview's words are in `data/secret_lab/talks_interview.json` and `data/voices/lab_talks.json`.
+- Posters are hung by the list `HUNG` in `lab_prints.py`. `tools/assets/lab_prints_made.py` draws the notices and signs.
+
 ## Cathedral
 
 - Levels 75 to 79, floor `cathedral`. Read `docs/cathedral.md` before changing it: it has the look, story, plan, areas and the news between them.

@@ -6,7 +6,7 @@ extends Prop
 
 const GROUP := &"lab_talks_glass"
 const MIDDLE := Vector3(0, 1.575, 0)
-const SIZE := Vector2(2.6, 1.15)
+const SIZE := Vector2(2.0, 1.15)
 const BLIND := Vector3(0, 2.23, -0.12)
 
 var is_down := false
