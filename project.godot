@@ -61,6 +61,10 @@ environment/defaults/default_clear_color=Color(0.02, 0.025, 0.035, 1)
 
 [shader_globals]
 
+finale_clock={
+"type": "float",
+"value": 0.0
+}
 finale_detail={
 "type": "float",
 "value": 1.0

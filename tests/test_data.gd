@@ -255,3 +255,16 @@ func test_no_script_reads_a_scene_while_it_is_compiled() -> void:
 			if file.get_extension() == "gd":
 				var found := early.search(FileAccess.get_file_as_string(folder.path_join(file)))
 				check(found == null, "%s reads a scene while it is compiled: %s" % [folder.path_join(file), found.get_string() if found != null else ""])
+
+
+## Godot works out the light of a sky that reads TIME again in every frame.
+func test_no_sky_reads_the_time() -> void:
+	var folders: Array[String] = ["res://game", "res://floors", "res://art"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		for inner: String in DirAccess.get_directories_at(folder):
+			folders.append(folder.path_join(inner))
+		for file: String in DirAccess.get_files_at(folder):
+			if file.get_extension() == "gdshader":
+				var text := FileAccess.get_file_as_string(folder.path_join(file))
+				check(not text.contains("shader_type sky;") or not RegEx.create_from_string("\\bTIME\\b").search(text), "%s is a sky that reads TIME" % folder.path_join(file))

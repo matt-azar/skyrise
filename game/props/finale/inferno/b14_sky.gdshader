@@ -1,4 +1,5 @@
 shader_type sky;
+#include "res://game/finale/finale_clock.gdshaderinc"
 #include "res://game/finale/finale_grain.gdshaderinc"
 // Night over the marsh: smoke that hangs low, lit from beneath by the city in the north. The lower half is its likeness in the water.
 
@@ -28,7 +29,7 @@ void sky() {
 	float red = pow(abs(toward), 9.0) * exp(-up * 6.0) + 0.07 * pow(abs(toward), 2.0) * exp(-up * 2.6);
 	vec3 air = vec3(0.0088, 0.0165, 0.0108) * (0.55 + 1.5 * exp(-up * 6.0)) + vec3(0.215, 0.0125, 0.0030) * red * (0.55 + 0.35 * kindled);
 	vec2 p = EYEDIR.xz / (up + 0.16) * 0.9;
-	vec2 drift = vec2(TIME * 0.006, -TIME * 0.004);
+	vec2 drift = vec2(finale_clock * 0.006, -finale_clock * 0.004);
 	float body = smoke(p + drift + smoke(p * 0.7 - drift) * 0.9);
 	float edge = smoke(p + drift + vec2(0.0, -0.12) + smoke(p * 0.7 - drift + vec2(0.0, -0.05)) * 0.9);
 	float under = clamp((body - edge) * 5.0 + 0.35, 0.0, 1.6); // The side of each roll that is turned to the fire.

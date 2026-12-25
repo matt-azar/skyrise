@@ -8,11 +8,13 @@ const SKIES: Array[String] = ["res://art/blue_hour.tres", "res://art/underground
 ## What each choice of graphics draws. The first is the look the game is made for.
 ## `scale` is how much of the screen's sharpness the 3D view has. Words on the screen
 ## stay sharp. `lamps_from` is for LampLight, `finale_detail` for the shaders of the finale. `soft_glow`
-## enlarges the glow around lamps smoothly, which costs a small card 3.5 ms. In the lobby at 1080p, Intel UHD 630 draws 17, 34 and 58 frames a second.
+## enlarges the glow around lamps smoothly, which costs a small card 3.5 ms. `plainness` is how far off a
+## shape may be, in dots of the screen, before a finer one is drawn. A coarser picture hides more of it.
+## In the lobby at 1080p, Intel UHD 630 draws 17, 34 and 58 frames a second.
 const GRAPHICS: Array[Dictionary] = [
-	{"name": "High", "scale": 1.0, "msaa": Viewport.MSAA_2X, "corner_shade": true, "lamps_from": 0.0, "finale_detail": 1.0, "soft_glow": true},
-	{"name": "Medium", "scale": 0.77, "msaa": Viewport.MSAA_2X, "corner_shade": false, "lamps_from": 6.5, "finale_detail": 0.5, "soft_glow": true},
-	{"name": "Low", "scale": 0.5, "msaa": Viewport.MSAA_2X, "corner_shade": false, "lamps_from": 12.0, "finale_detail": 0.0, "soft_glow": false},
+	{"name": "High", "scale": 1.0, "msaa": Viewport.MSAA_2X, "corner_shade": true, "lamps_from": 0.0, "finale_detail": 1.0, "soft_glow": true, "plainness": 1.0},
+	{"name": "Medium", "scale": 0.77, "msaa": Viewport.MSAA_2X, "corner_shade": false, "lamps_from": 6.5, "finale_detail": 0.5, "soft_glow": true, "plainness": 1.5},
+	{"name": "Low", "scale": 0.5, "msaa": Viewport.MSAA_2X, "corner_shade": false, "lamps_from": 12.0, "finale_detail": 0.0, "soft_glow": false, "plainness": 3.0},
 ]
 
 var mouse_sensitivity := 1.0
@@ -74,6 +76,7 @@ func _apply_graphics() -> void:
 	var screen := get_tree().root
 	screen.scaling_3d_scale = chosen.scale
 	screen.msaa_3d = chosen.msaa
+	screen.mesh_lod_threshold = chosen.plainness
 	RenderingServer.environment_glow_set_use_bicubic_upscale(chosen.soft_glow)
 	RenderingServer.global_shader_parameter_set(&"finale_detail", chosen.finale_detail)
 	for sky: Environment in _skies:

@@ -65,6 +65,7 @@ func _views(game: Game, camera: Camera3D) -> void:
 ## What each shader costs in a view: how much less time it takes without the things that have it.
 func _shaders(root: Node3D, view: String) -> String:
 	var kinds: Dictionary[String, Array] = {}
+	await _time() # The shaders are still being made, and a level shows only what can be seen from here.
 	for shape: GeometryInstance3D in root.find_children("*", "GeometryInstance3D", true, false):
 		if not shape.is_visible_in_tree():
 			continue
@@ -75,22 +76,52 @@ func _shaders(root: Node3D, view: String) -> String:
 		if material is ShaderMaterial:
 			name_ = (material as ShaderMaterial).shader.resource_path.get_file().get_basename()
 		(kinds.get_or_add(name_, []) as Array).append(shape)
-	await _time() # The shaders are still being made.
+	# Taken off their layer, because scripts may show again what is hidden.
+	var layers: Dictionary[GeometryInstance3D, int] = {}
+	for shape: GeometryInstance3D in kinds.values().reduce(func(a: Array, b: Array) -> Array: return a + b, []):
+		layers[shape] = shape.layers
 	var every := (await _time()).to_float()
 	var costs: Array[Array] = []
 	for kind: String in kinds:
 		for shape: GeometryInstance3D in kinds[kind]:
-			shape.hide()
+			shape.layers = 0
 		costs.append([every - (await _time()).to_float(), kind])
 		for shape: GeometryInstance3D in kinds[kind]:
-			shape.show()
-	for shape: GeometryInstance3D in kinds.values().reduce(func(a: Array, b: Array) -> Array: return a + b, []):
-		shape.hide()
+			shape.layers = layers[shape]
+	for shape: GeometryInstance3D in layers:
+		shape.layers = 0
 	costs.append([(await _time()).to_float(), "sky, air and screen"])
-	for shape: GeometryInstance3D in kinds.values().reduce(func(a: Array, b: Array) -> Array: return a + b, []):
-		shape.show()
+	for shape: GeometryInstance3D in layers:
+		shape.layers = layers[shape]
+	costs.append_array(await _light(root, every))
 	costs.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
 	return "%s: all %.1f ms. " % [view, every] + ", ".join(costs.filter(func(cost: Array) -> bool: return cost[0] > every * 0.01).map(func(cost: Array) -> String: return "%s %.1f" % [cost[1], cost[0]]))
+
+
+## The same for the lamps, their shadows and what is done to the whole picture.
+func _light(root: Node3D, every: float) -> Array[Array]:
+	var costs: Array[Array] = []
+	var lamps := root.find_children("*", "Light3D", true, false).filter(func(lamp: Light3D) -> bool: return lamp.is_visible_in_tree())
+	var casting := lamps.filter(func(lamp: Light3D) -> bool: return lamp.shadow_enabled)
+	for lamp: Light3D in casting:
+		lamp.shadow_enabled = false
+	costs.append([every - (await _time()).to_float(), "%d SHADOWS" % casting.size()])
+	for lamp: Light3D in lamps:
+		lamp.hide()
+	costs.append([every - (await _time()).to_float(), "%d LAMPS" % lamps.size()])
+	for lamp: Light3D in lamps:
+		lamp.show()
+	for lamp: Light3D in casting:
+		lamp.shadow_enabled = true
+	var air := get_viewport().get_camera_3d().environment
+	if air == null:
+		air = get_viewport().world_3d.environment
+	for what: StringName in [&"glow_enabled", &"fog_enabled", &"volumetric_fog_enabled", &"ssao_enabled", &"ssil_enabled", &"adjustment_enabled"]:
+		if air != null and air.get(what):
+			air.set(what, false)
+			costs.append([every - (await _time()).to_float(), String(what).to_upper()])
+			air.set(what, true)
+	return costs
 
 
 func _parts(root: Node3D, point: Array) -> String:
