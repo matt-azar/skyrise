@@ -407,7 +407,7 @@ func _build_crown() -> void:
 	var held := pivot(Vector3(0, TOP, 0))
 	var list: Array = [
 		[LACE, 0.7, Color("#e2cf9f"), 1.0],
-		[SCALE, 1.5, Color("#e9dcba"), 1.0],
+		[SCALE, 1.5, Color("#2345a6"), 1.0],
 		[SOL, 3.0, Color("#d2b983"), 1.0],
 		[HEAVEN, 1.9, Color("#2345a6"), 1.0],
 		[MERCURY, 1.3, Color("#ece0c0"), 1.0],
@@ -507,11 +507,11 @@ func _build_flocks() -> void:
 		var to: Vector2 = RINGS[i][1]
 		for row: float in ([0.0, 1.0] if to.x - from.x < 12.0 else [0.0, 0.5, 1.0]):
 			var at := from.lerp(to, row)
-			var count := int(TAU * at.x / (3.2 + at.x * 0.035))
+			var count := int(TAU * at.x / (3.6 + at.x * 0.045))
 			for k: int in count:
 				places.append(Color(float(k) / count, at.x, at.y + 0.9 + at.x * 0.006, 0.0021 / (1.0 + i * 0.6) * (1.0 if i % 2 == 0 else -1.0)))
-	var choirs := flock(places.size(), 1, Vector2(0.16, 0.26), 1.0, places)
-	(choirs.material_override as ShaderMaterial).set_shader_parameter(&"least", 0.0034)
+	var choirs := flock(places.size(), 1, Vector2(0.40, 0.55), 1.0, places)
+	(choirs.material_override as ShaderMaterial).set_shader_parameter(&"least", 0.0062)
 	choirs.basis = held
 	# Round the crown they stand in tiers, as in a theater whose far side can't be seen.
 	places.clear()
@@ -520,7 +520,7 @@ func _build_flocks() -> void:
 		var count := int(210 * cos(up))
 		for k: int in count:
 			places.append(Color((k + 0.5 * (tier % 2)) / count, cos(up) * 150.0, TOP + sin(up) * 150.0, 0.0028 * (1.0 if tier % 2 == 0 else -1.0)))
-	flock(places.size(), 1, Vector2(0.75, 1.25), 1.0, places)
+	flock(places.size(), 1, Vector2(1.9, 2.5), 1.0, places)
 
 
 ## Lights that fly by themselves, all in the shader. `mode` is what they do there.

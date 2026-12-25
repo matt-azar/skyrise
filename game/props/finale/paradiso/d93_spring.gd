@@ -55,13 +55,9 @@ func _ready() -> void:
 	_in_bowl.material_override = _water(0)
 	_in_bowl.visibility_range_end = 0.0
 	_in_bowl.hide()
-	var block := part(_disc(0.2), Vector3.ZERO)
-	var post := CylinderMesh.new()
-	post.top_radius = 0.17
-	post.bottom_radius = 0.21
-	post.height = 0.62
-	block.mesh = post
-	block.position = _home - Vector3.UP * 0.31
+	var outline: Array[Vector2] = [Vector2(0.0, 0.0), Vector2(0.21, 0.0), Vector2(0.21, 0.07), Vector2(0.185, 0.085), Vector2(0.185, 0.11), Vector2(0.15, 0.16), Vector2(0.125, 0.30), Vector2(0.135, 0.44), Vector2(0.165, 0.50),
+			Vector2(0.165, 0.52), Vector2(0.195, 0.535), Vector2(0.20, 0.60), Vector2(0.185, 0.62), Vector2(0.0, 0.62)]
+	var block := lathe(outline, _home - Vector3.UP * 0.62, "#cdbb98 r0.8")
 	var plain := hall.metal(0.0, Color("#cdbb98"), 0.0)
 	plain.set_shader_parameter(&"under", 1.0)
 	block.material_override = plain

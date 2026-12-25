@@ -27,6 +27,27 @@ float stars(vec3 way, float many, float often) {
 	return have * smoothstep(0.16, 0.02, far) * (0.3 + 0.7 * chance(cell + 1.0));
 }
 
+// The Twins, Dante's own stars, where he comes to next.
+const vec2 TWINS[14] = vec2[](vec2(-0.05, 0.30), vec2(-0.18, 0.26), vec2(-0.09, 0.16), vec2(-0.20, 0.13), vec2(-0.03, 0.10), vec2(-0.12, -0.06), vec2(-0.24, -0.05), vec2(0.01, 0.13), vec2(0.15, 0.12), vec2(-0.02, -0.18), vec2(-0.15, -0.21), vec2(-0.26, -0.18), vec2(0.03, -0.27), vec2(0.11, 0.01));
+const ivec2 JOINED[13] = ivec2[](ivec2(0, 2), ivec2(1, 3), ivec2(2, 4), ivec2(3, 2), ivec2(4, 7), ivec2(7, 8), ivec2(2, 5), ivec2(3, 6), ivec2(5, 9), ivec2(5, 10), ivec2(6, 11), ivec2(9, 12), ivec2(7, 13));
+
+float twins(vec2 p) {
+	float lit = 0.0;
+	for (int i = 0; i < 14; i++) {
+		vec2 off = p - TWINS[i];
+		float size = i < 2 ? 0.024 : 0.014;
+		float far = length(off) / size * (1.0 - 0.42 * cos(atan(off.y, off.x) * 8.0));
+		lit = max(lit, smoothstep(1.0, 0.55, far));
+	}
+	for (int i = 0; i < 13; i++) {
+		vec2 a = TWINS[JOINED[i].x];
+		vec2 b = TWINS[JOINED[i].y] - a;
+		float t = clamp(dot(p - a, b) / dot(b, b), 0.0, 1.0);
+		lit = max(lit, smoothstep(0.0028, 0.0012, length(p - a - b * t)) * 0.45 * step(0.08, t) * step(t, 0.92));
+	}
+	return lit;
+}
+
 void sky() {
 	vec3 way = EYEDIR;
 	float down = acos(clamp(way.y, -1.0, 1.0)); // From straight up, in radians.
@@ -78,6 +99,7 @@ void sky() {
 		float eye = smoothstep(wide + 0.004, wide - 0.004, down);
 		vec3 night = mix(lapis * 0.9, vec3(0.03, 0.07, 0.30), smoothstep(wide * 0.2, wide, down));
 		night += vec3(1.0, 0.93, 0.80) * (stars(way, 46.0, 0.16) * 2.2 + stars(way, 110.0, 0.12) * 0.9);
+		night += vec3(1.9, 1.45, 0.75) * twins(way.xz / max(way.y, 0.1) * vec2(1.0, -1.0));
 		color = mix(color, night, eye);
 		float hoop = line(down, wide + 0.012, 0.010) * 1.6 + line(down, wide + 0.040, 0.003) + line(down, wide + 0.052, 0.002);
 		color = mix(color, vec3(1.9, 1.65, 1.15), clamp(hoop, 0.0, 1.0) * opened);

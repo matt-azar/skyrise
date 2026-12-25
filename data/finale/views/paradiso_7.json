@@ -281,6 +281,19 @@
 		"done": true
 	},
 	{
+		"name": "paradiso_7_zenith",
+		"level": 93,
+		"finale": true,
+		"at": [
+			2.0,
+			231.67,
+			-7.0
+		],
+		"yaw": 160,
+		"pitch": 74,
+		"done": true
+	},
+	{
 		"name": "paradiso_7_saint",
 		"level": 93,
 		"finale": true,

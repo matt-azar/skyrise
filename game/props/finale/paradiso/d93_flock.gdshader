@@ -78,4 +78,13 @@ void fragment() {
 	// Gold round white, so that they show on the bright sky as well as on lapis.
 	ALBEDO = mix(vec3(1.05, 0.46, 0.07) * tone, vec3(3.6, 3.2, 2.4), smoothstep(0.10, 0.55, core)) * energy;
 	ALPHA = clamp((halo * 1.1 + core) * bright, 0.0, 1.0);
+	if (mode == 1) { // Each in a nimbus with rays, as they are drawn in gold.
+		float a = atan(p.y, p.x);
+		float soft = fwidth(r);
+		float ring = smoothstep(0.075 + soft, 0.03, abs(r - 0.52));
+		float ray = smoothstep(0.42 * (1.0 - r) + 0.02 + soft, 0.0, abs(fract(a / 6.2831853 * 12.0) - 0.5) * r * 0.9) * step(0.60, r) * smoothstep(1.0, 0.8, r);
+		float light_ = smoothstep(0.34 + soft, 0.16, r);
+		ALBEDO = mix(vec3(0.62, 0.30, 0.045), vec3(3.4, 3.0, 2.2), light_) * energy;
+		ALPHA = clamp(max(light_, max(ring, ray * 0.85) * 0.9) * bright * 1.2, 0.0, 1.0);
+	}
 }
