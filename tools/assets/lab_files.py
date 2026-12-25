@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Draws the secret lab's crate stencils, its map of sightings and its other globe.
+"""Draws the secret lab's crate stencils, its map of sightings and its globe.
 
-  tools/assets/lab_files.py STATES.geojson
+  tools/assets/lab_files.py STATES.geojson LAND.geojson
 
-STATES.geojson is Natural Earth's ne_110m_admin_1_states_provinces (public domain), from
+The two are ne_110m_admin_1_states_provinces and ne_110m_land of Natural Earth (public domain), from
 https://github.com/nvkelso/natural-earth-vector. It writes art/textures/lab_files/ and puts
 each pin's place on the map in data/secret_lab/files_map.json. Then run
 tools/assets/compress.py art/textures/lab_files.
