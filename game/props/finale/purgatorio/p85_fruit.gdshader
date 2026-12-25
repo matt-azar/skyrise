@@ -27,8 +27,9 @@ void vertex() {
 	own = normalize(VERTEX);
 	VERTEX *= size * larger;
 	if (!alone) {
-		VERTEX.x += sin(TIME * 1.1 + INSTANCE_CUSTOM.x * 6.28) * 0.012;
-		VERTEX.z += sin(TIME * 0.9 + INSTANCE_CUSTOM.x * 12.0) * 0.012;
+		float hangs = clamp(0.62 - VERTEX.y / max(larger, 0.01) * 10.0, 0.0, 1.0); // It swings by its stalk, which holds still.
+		VERTEX.x += sin(TIME * 1.1 + INSTANCE_CUSTOM.x * 6.28) * 0.012 * hangs;
+		VERTEX.z += sin(TIME * 0.9 + INSTANCE_CUSTOM.x * 12.0) * 0.012 * hangs;
 	}
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);

@@ -4,6 +4,7 @@ render_mode cull_disabled, alpha_to_coverage;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p85_sun.gdshaderinc"
 #include "p85_leaf.gdshaderinc"
+#include "p85_bend.gdshaderinc"
 
 uniform sampler2D leaves : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D tilts : filter_linear_mipmap, repeat_disable;
@@ -13,6 +14,7 @@ uniform float grow = 9.0; // Leaves whose time is later than this are not out ye
 uniform float ends = 99.0; // When blossom falls.
 uniform float sway = 1.0;
 uniform float bare = 0.0; // The part of the leaves that has gone.
+uniform mat4 hinge = mat4(1.0); // Where the bough that bends stands, if these are its leaves.
 
 varying vec3 at;
 varying vec3 facing;
@@ -20,6 +22,7 @@ varying vec3 across;
 varying vec3 along;
 varying vec2 cell_uv;
 varying flat vec4 mine; // Openness, tone, and whether it is blossom.
+varying float sun_there; // On Low the sun is asked for at the corners alone.
 
 void vertex() {
 	int cell = int(INSTANCE_CUSTOM.x + 0.5);
@@ -41,17 +44,35 @@ void vertex() {
 	facing = normalize(turned * NORMAL);
 	across = normalize(turned * vec3(1.0, 0.0, 0.0));
 	along = normalize(turned * vec3(0.0, 1.0, 0.0));
+	if (arch != 0.0) {
+		mat4 back = inverse(hinge);
+		vec2 turn;
+		float foot = (back * vec4(origin, 1.0)).z; // A spray turns as one, with the wood it stands on.
+		vec3 q = (back * vec4(at, 1.0)).xyz;
+		vec3 there = bend_down(vec3(0.0, 0.0, foot), turn);
+		at = (hinge * vec4(there + bend_way(q - vec3(0.0, 0.0, foot), turn), 1.0)).xyz;
+		VERTEX = (inverse(MODEL_MATRIX) * vec4(at, 1.0)).xyz;
+		mat3 bent = mat3(hinge) * mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, turn.x, turn.y), vec3(0.0, -turn.y, turn.x)) * mat3(back);
+		facing = normalize(bent * facing);
+		across = normalize(bent * across);
+		along = normalize(bent * along);
+	}
 	mine = vec4(INSTANCE_CUSTOM.y, INSTANCE_CUSTOM.z, cell == 3 || cell == 7 ? 1.0 : 0.0, 0.0);
+	sun_there = finale_detail < 0.25 ? sunlight(at, 0.10, 0) : 0.0;
 }
 
 void fragment() {
 	vec4 paint = texture(leaves, cell_uv);
-	vec4 tilt = texture(tilts, cell_uv);
 	float size = length(fwidth(cell_uv)) * 2048.0;
 	ALPHA = clamp(paint.a * (1.0 + clamp(size - 1.0, 0.0, 6.0) * 0.22), 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = 0.42;
 	ALPHA_ANTIALIASING_EDGE = 0.3;
 	ALPHA_TEXTURE_COORDINATE = cell_uv * 2048.0;
+	bool low_ = finale_detail < 0.25;
+	if (low_ && ALPHA < 0.2) { // Most of a card is empty.
+		discard;
+	}
+	vec4 tilt = texture(tilts, cell_uv);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec2 lean = (tilt.rg * 2.0 - 1.0) * 1.1;
 	vec3 n = normalize(facing + across * lean.x - along * lean.y);
@@ -60,7 +81,7 @@ void fragment() {
 	vec3 color = paint.rgb * mix(0.72, 1.28, mine.y);
 	color = mix(color, color * vec3(1.35, 1.05, 0.55), smoothstep(0.80, 1.0, fract(mine.y * 5.7)) * 0.6 * (1.0 - mine.z)); // Some turn yellow.
 	float open = mine.x;
-	float seen = sunlight(at, 0.10, 0);
+	float seen = low_ ? sun_there : sunlight(at, 0.10, 0);
 	float onto = dot(n, sun_way);
 	vec3 sun = finale_key_a_color.rgb * seen;
 	vec3 around = mix(finale_ground.rgb, finale_sky.rgb, n.y * 0.5 + 0.5) * open * open;

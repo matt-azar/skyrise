@@ -7,9 +7,13 @@ const GROWING := 21.0 ## Seconds.
 const EARTH := preload("res://game/props/finale/purgatorio/p85_earth.gdshader")
 const BOUGHS := 5
 const HINGE := 3.0 ## How high the boughs that bend down stand on the trunk.
-const LONG := 1.6
+const LONG := 1.6 ## How large the bough is.
+const BOUGH_LONG := 2.4 ## In its own meters, as in p85_bend.gdshaderinc and p85_trees.py.
+const STALK := 0.13 ## The same for the stalk of its fruit.
+const FRUIT_SIZE := 1.4
 const REACH := 6.4 ## They feel somebody this near to the tree.
 const RIPENS := 3.2 ## Seconds.
+const OFFERED := 3 ## The bough that pictures show.
 const HAND := "b12_hand"
 const SKIN := Color("#8f6045")
 const KEEP_OFF := 4.3 ## While it grows.
@@ -28,7 +32,9 @@ var _tree := Vector3.ZERO
 var _toward := Vector3.FORWARD # From the ring's middle to where it is open.
 var _boughs: Array[Node3D] = []
 var _bends: Array[float] = []
-var _hangs: Array[MeshInstance3D] = []
+var _hangs: Array[Node3D] = [] # The stalk of each, and under it the fruit.
+var _bough_woods: Array[ShaderMaterial] = []
+var _bough_leaves: Array[ShaderMaterial] = []
 var _ripe: Array[float] = []
 var _handles: Array[Interactable] = []
 var _earth: ShaderMaterial
@@ -86,19 +92,27 @@ func focus() -> Vector3:
 # The fruit.
 
 func _hang_bough(i: int) -> void:
-	var node := pivot(_tree + Vector3.UP * HINGE)
+	var node := pivot(_tree + Vector3(0.24 * sin(HINGE * 0.62), HINGE, 0.17 * sin(HINGE * 0.8 + 1.0))) # In the middle of the trunk.
 	node.rotation.y = TAU * (i + 0.5) / BOUGHS
 	var bent := pivot(Vector3.ZERO, node)
 	bent.scale = Vector3.ONE * LONG
-	P85.shown(P85.mesh("bough", "bark"), P85.bark(self, true, {"gray": 0.35, "tint": Color("#e0c6a4")}), bent)
-	P85.strew(P85.cloud("bough_leaves", P85.mesh("spray", "near")), P85.leaf(self, {"glow": 0.85, "larger": 0.72}), bent)
-	var hang := P85.shown(P85.mesh("fruit", "apple"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), bent, Transform3D(Basis.IDENTITY, Vector3(0.0, 0.02, 2.36)))
-	var take := handle("Take the fruit", Vector3.ONE * 0.42, Vector3(0.0, 0.02, 2.36), func(_by: Player) -> void: take_fruit(i), bent)
+	var wood := P85.bark(self, true, {"gray": 0.35, "tint": Color("#e0c6a4"), "mossy": 0.2})
+	P85.shown(P85.mesh("bough", "bark"), wood, bent).extra_cull_margin = 3.0
+	var sprays := P85.leaf(self, {"glow": 0.85, "larger": 0.72})
+	P85.strew(P85.cloud("bough_leaves", P85.mesh("spray", "near")), sprays, bent).extra_cull_margin = 3.0
+	# The fruit hangs straight down from the bough's end, whichever way that is turned.
+	var stalk := pivot(Vector3.ZERO, node)
+	P85.shown(P85.mesh("bough", "stalk"), P85.bark(self, true, {"gray": 0.2, "bright": 1.1, "tint": Color("#c9b878"), "mossy": 0.0}), stalk, Transform3D(Basis.from_scale(Vector3.ONE * FRUIT_SIZE)))
+	var hang := pivot(Vector3.DOWN * (STALK - 0.010) * FRUIT_SIZE, stalk)
+	P85.shown(P85.mesh("fruit", "apple"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), hang, Transform3D(Basis.from_scale(Vector3.ONE * FRUIT_SIZE), Vector3.DOWN * 0.062 * FRUIT_SIZE))
+	var take := handle("Take the fruit", Vector3.ONE * 0.42, Vector3.DOWN * (STALK + 0.05) * FRUIT_SIZE, func(_by: Player) -> void: take_fruit(i), stalk)
 	take.enabled = false
 	take.collision_layer = 0
 	_boughs.append(node)
 	_bends.append(0.0)
 	_hangs.append(hang)
+	_bough_woods.append(wood)
+	_bough_leaves.append(sprays)
 	_ripe.append(1.0)
 	_handles.append(take)
 
@@ -119,7 +133,7 @@ func fruit_held() -> Held:
 	var hand := P85.shown(FinaleFigures.mesh(HAND), skin, held, Transform3D(Basis(Vector3.UP, 0.25).scaled(Vector3(-1, 1, 1)), Vector3(0.0, -0.045, 0.05)))
 	hand.name = "Hand"
 	_sleeve(hand)
-	P85.shown(P85.mesh("fruit", "apple"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), held, Transform3D(Basis(Vector3.BACK, 0.25).scaled(Vector3.ONE * 0.98), Vector3(0.0, 0.035, -0.045)))
+	P85.shown(P85.mesh("fruit", "apple_fine"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), held, Transform3D(Basis(Vector3.BACK, 0.25).scaled(Vector3.ONE * 0.98), Vector3(0.0, 0.035, -0.045)))
 	held.on_use = func(by: Player) -> void: _eat(by)
 	return held
 
@@ -159,7 +173,7 @@ func _bend(delta: float) -> void:
 		if here or _bends[i] > 0.0 or _ripe[i] < 1.0:
 			_ripe[i] = minf(1.0, _ripe[i] + delta / RIPENS)
 			_bends[i] = move_toward(_bends[i], 1.0 if here and _ripe[i] > 0.25 else 0.0, delta / 2.4)
-			_hangs[i].scale = Vector3.ONE * maxf(0.001, smoothstep(0.25, 1.0, _ripe[i]) * 1.0)
+			_hangs[i].scale = Vector3.ONE * _ripeness(i)
 			if here:
 				if _bends[i] < 0.05 and not _handles[i].has_meta(&"heard"):
 					_handles[i].set_meta(&"heard", true)
@@ -174,10 +188,32 @@ func _bend(delta: float) -> void:
 			_handles[i].collision_layer = Interactable.LAYER if ready else 0
 
 
+## How large the fruit of a bough is, from almost nothing to 1. It grows from the end of its stalk, which stays.
+func _ripeness(i: int) -> float:
+	return maxf(0.001, smoothstep(0.25, 1.0, _ripe[i]))
+
+
 func _pose_bough(i: int) -> void:
 	var bend := smoothstep(0.0, 1.0, _bends[i])
+	(_hangs[i].get_child(0) as MeshInstance3D).mesh = P85.mesh("fruit", "apple_fine" if bend > 0.0 else "apple") # Finer while it is near.
 	var time := Time.get_ticks_msec() / 1000.0
-	(_boughs[i].get_child(0) as Node3D).rotation.x = lerpf(-0.24, 0.40, bend) + sin(time * 1.1 + i) * 0.012 * (1.0 + bend)
+	var breath := sin(time * 1.1 + i) * 0.012
+	var bent := _boughs[i].get_child(0) as Node3D
+	bent.rotation.x = lerpf(-0.24, 0.03, bend) + breath * 0.5
+	var arch := lerpf(0.30, 0.90, bend) + breath * (1.0 + bend)
+	_bough_woods[i].set_shader_parameter(&"arch", arch)
+	_bough_leaves[i].set_shader_parameter(&"arch", arch)
+	_bough_leaves[i].set_shader_parameter(&"hinge", bent.global_transform)
+	var stalk := _boughs[i].get_child(1) as Node3D
+	stalk.position = bent.transform * end_of(arch)
+	# It swings a little, and more while the bough is on its way.
+	var way := 1.0 + 3.0 * sin(PI * _bends[i])
+	stalk.rotation = Vector3(sin(time * 1.7 + i * 2.0) * 0.022 * way, 0, sin(time * 1.3 + i) * 0.020 * way)
+
+
+## Where the end of a bough is that is bent by `arch`, as in p85_bend.gdshaderinc.
+static func end_of(arch: float) -> Vector3:
+	return Vector3(0, -(arch / 3.0 - pow(arch, 3.0) / 42.0), 1.0 - arch * arch / 10.0 + pow(arch, 4.0) / 216.0) * BOUGH_LONG
 
 
 # The planting.
@@ -185,7 +221,7 @@ func _pose_bough(i: int) -> void:
 func _open_earth() -> void:
 	_earth = P85.material(EARTH, self, {"soil": load("res://art/textures/greenhouse_soil/color.jpg"), "soil_normal": load("res://art/textures/greenhouse_soil/normal.jpg")})
 	P85.shown(P85.mesh("earth", "earth"), _earth, self, Transform3D(Basis.IDENTITY, _ring))
-	_seed = P85.shown(P85.mesh("fruit", "apple"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), self, Transform3D(Basis(Vector3.BACK, 0.5), _ring + Vector3.DOWN * 0.03))
+	_seed = P85.shown(P85.mesh("fruit", "apple_fine"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), self, Transform3D(Basis(Vector3.BACK, 0.5), _ring + Vector3.DOWN * 0.03))
 	_seed.hide()
 	var eye := _ring + _toward * 0.56 + Vector3.UP * 0.66
 	planting = station("Kneel at the open earth", "", Vector3(3.6, 0.9, 3.6), _ring + Vector3.UP * 0.35, eye, _ring + Vector3.UP * 0.05)
@@ -379,6 +415,17 @@ func show_at(what: String, much := 0.45) -> void:
 			Hands.of(player()).item.transform = Hands.of(player()).item.pose
 			var at := _tree + Vector3(-1.7, 1.67, -4.9)
 			planting.view.global_transform = global_transform * Transform3D(Basis.looking_at(_tree + Vector3.UP * 1.9 - at), at)
+		"offer": # The bough on the side of the sea, with its fruit as ripe as `much`.
+			set_physics_process(false)
+			_bends[OFFERED] = 1.0
+			_ripe[OFFERED] = much
+			_hangs[OFFERED].scale = Vector3.ONE * _ripeness(OFFERED)
+			_pose_bough(OFFERED)
+			var stalk := _boughs[OFFERED].get_child(1) as Node3D
+			var fruit := to_local(stalk.global_position) + Vector3.DOWN * 0.2
+			var out_ := (fruit - _tree) * Vector3(1, 0, 1)
+			var eye := fruit + out_.normalized() * 0.75 + Vector3(0.55, 0.22, 0.0)
+			planting.view.global_transform = global_transform * Transform3D(Basis.looking_at(fruit + Vector3.UP * 0.12 - eye), eye)
 		"grow":
 			_leave()
 			_grown.show()

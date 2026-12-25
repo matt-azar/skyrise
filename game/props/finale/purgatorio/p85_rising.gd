@@ -12,6 +12,9 @@ const STEPS := 64
 const SHAFTS := 7
 
 var _drops: ShaderMaterial
+var _air: ShaderMaterial
+var _sheets: Array[MeshInstance3D] = []
+var _drop_cloud: MultiMesh
 
 
 func build(floor_: Node3D, mouth: Vector3) -> void:
@@ -31,9 +34,21 @@ func build(floor_: Node3D, mouth: Vector3) -> void:
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE
 	var room := AABB(Vector3(-7, 0, -7), Vector3(14, 18, 14))
-	P85.strew(P85.many(buffer, quad), _drops, self).custom_aabb = room
+	_drop_cloud = P85.many(buffer, quad)
+	P85.strew(_drop_cloud, _drops, self).custom_aabb = room
 	P85.shown(_ribbons(dice), P85.material(SHEET, floor_, {"mouth": mouth}), self).custom_aabb = room
 	_let_light_in(floor_)
+	Settings.graphics_changed.connect(_by_graphics)
+	_by_graphics()
+
+
+## On Low, fewer sheets of light, because each lies over much of the picture, and fewer drops.
+func _by_graphics() -> void:
+	var low := P85.is_low()
+	for i: int in SHAFTS:
+		_sheets[i].visible = i % 2 == 0 or not low
+	_air.set_shader_parameter(&"strength", 0.065 if low else 0.05)
+	_drop_cloud.visible_instance_count = COUNT * 7 / 10 if low else -1
 
 
 ## 0 leaves every drop, 1 none.
@@ -62,10 +77,11 @@ func _let_light_in(floor_: Node3D) -> void:
 	var sun := P85.place(P85.data().sun).normalized()
 	var across := Vector3.UP.cross(sun).normalized()
 	var up := sun.cross(across)
-	var made := P85.material(SHAFT, floor_)
+	_air = P85.material(SHAFT, floor_)
 	var sheet := QuadMesh.new()
 	sheet.size = Vector2(13.0, 9.0)
 	for i: int in SHAFTS:
 		var share := (i + 0.5) / SHAFTS * 2.0 - 1.0
-		var node := P85.shown(sheet, made, self, Transform3D(Basis(sun, up, across), Vector3.UP * 6.4 - sun * 3.2 + across * share * 4.6))
+		var node := P85.shown(sheet, _air, self, Transform3D(Basis(sun, up, across), Vector3.UP * 6.4 - sun * 3.2 + across * share * 4.6))
 		node.sorting_offset = -4.0
+		_sheets.append(node)

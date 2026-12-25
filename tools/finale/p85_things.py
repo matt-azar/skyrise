@@ -256,7 +256,7 @@ def small_shapes():
         y = np.cos(k)
         return spun(np.stack([0.030 * np.sin(k) ** 0.8 * (1 - 0.62 * np.clip(y, 0, 1) ** 0.8), 0.036 * y + 0.010 * np.clip(y, 0, 1)], 1), sides, lambda p, a: p * (1 + 0.02 * np.cos(a * 8))[None, :, None])
     things = {
-        "apple": merged(tinted(apple(12, 14), 1), stem(0.030, 0.066, 0.0016)), "apple_far": apple(5, 6),
+        "apple": merged(tinted(apple(12, 14), 1), stem(0.030, 0.066, 0.0016)), "apple_far": apple(5, 6), "apple_fine": merged(tinted(apple(30, 40), 1), stem(0.030, 0.066, 0.0016)),
         "orange": merged(orange(10, 14), stem(0.038, 0.050, 0.002)), "orange_far": orange(5, 6),
         "pomegranate": merged(pome(10, 14), crown, stem(0.045, 0.064, 0.002)), "pomegranate_far": pome(5, 6),
         "fig": merged(fig(9, 12), stem(0.042, 0.058, 0.0025)), "fig_far": fig(4, 5),

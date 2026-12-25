@@ -271,6 +271,44 @@
 		]
 	},
 	{
+		"name": "purgatorio_6_offer_ripe",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"offer",
+			1.0
+		]
+	},
+	{
+		"name": "purgatorio_6_offer_small",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"offer",
+			0.6
+		]
+	},
+	{
 		"name": "purgatorio_6_grow_6",
 		"level": 85,
 		"finale": true,
