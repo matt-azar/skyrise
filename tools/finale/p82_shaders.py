@@ -4,6 +4,7 @@ themselves, so that nothing has to be drawn a second time. Run it after a change
 
     python3 tools/finale/p82_shaders.py
 """
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,7 +35,7 @@ SLABS = """
 
 for name, (source, where, color, normal) in OF.items():
     text = source.read_text()
-    text = re.sub(r'#include "(res://game/finale/)?finale_light.gdshaderinc"', '#include "res://game/finale/finale_light.gdshaderinc"\n#include "p82_smoke.gdshaderinc"')
+    text = re.sub(r'#include "(res://game/finale/)?finale_light.gdshaderinc"', '#include "res://game/finale/finale_light.gdshaderinc"\n#include "p82_smoke.gdshaderinc"', text)
     if name == "p82_marble":
         seam = "second_tint.rgb, second);\n"
         assert seam in text
