@@ -6504,6 +6504,7 @@ art/sounds/loop_b18_brook.ogg,"A brook in a cave, made by tools/audio/finale_b18
 art/sounds/loop_b18_stars.ogg,"High open fifths, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
 art/textures/finale_carving/tool.png,"Chisel and rasp marks, drawn by tools/finale/carving.py",Made for Skyrise,Skyrise,Own work
 art/textures/finale_carving/worn.png,"Pores, cracks and veins, drawn by tools/finale/carving.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_grain/grain.png,"Chance for soft noise, drawn by tools/finale/grain.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/d93_*.glb,"The cloister, ladder and crown of Saturn, carved by tools/finale/land/d93.py",Made for Skyrise,Skyrise,Own work

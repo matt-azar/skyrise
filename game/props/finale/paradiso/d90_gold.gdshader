@@ -4,6 +4,7 @@ render_mode unshaded, cull_disabled;
 // the material and blue the ornament, as tools/finale/land/d90.py lists them.
 #include "d90_light.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D rows : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic; // Letters, as distances. tools/finale/d90_signs.py.
 uniform sampler2D signs : hint_default_black, repeat_disable, filter_linear_mipmap_anisotropic;
@@ -36,6 +37,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

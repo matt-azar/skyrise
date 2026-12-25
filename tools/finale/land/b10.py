@@ -284,6 +284,8 @@ def shore(p):
     # The breach that the light comes through.
     breach = np.maximum(np.hypot(y - 8.5, (z - 67) * 0.75) - 4.6 - 0.16 * np.maximum(x - 24, 0), 17 - x)
     d = np.minimum(d, np.maximum(hollow, -rough(p, breach, 1.2, 3.0, 37, 3)))
+    # Over the cliff the rock goes on up to the roof.
+    d = np.minimum(d, rough(p, np.maximum(np.abs(z - 51.0) - 1.3, 13.5 - y), 1.1, 3.0, 38, 4))
     dice = np.random.default_rng(5)
     for _ in range(26):
         a, b, r = dice.uniform(-34, 34), dice.uniform(56, 86), dice.uniform(0.7, 1.8)

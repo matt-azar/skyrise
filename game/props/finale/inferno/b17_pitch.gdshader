@@ -3,6 +3,7 @@ render_mode fog_disabled;
 // Boiling pitch: black, thick and shining. Bubbles swell up, stand and sink back. Also the filth of the second ditch.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "b17_ditch.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 deep : source_color = vec3(0.02, 0.018, 0.016);
 uniform vec3 skin : source_color = vec3(0.10, 0.085, 0.07);
@@ -17,6 +18,9 @@ vec2 rand(vec2 p) {
 }
 
 float smooth_noise(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

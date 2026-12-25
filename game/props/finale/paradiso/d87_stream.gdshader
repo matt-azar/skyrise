@@ -2,6 +2,7 @@ shader_type spatial;
 // A thin clear stream. Past the brink, where UV.y is above 1, it goes up and comes apart in beads.
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 varying vec3 at;
 varying vec3 facing;
@@ -11,6 +12,9 @@ float chance(vec2 q) {
 }
 
 float cloud(vec2 q) {
+	if (grain_is_read()) {
+		return grain_read(q);
+	}
 	vec2 i = floor(q);
 	vec2 f = fract(q);
 	f = f * f * (3.0 - 2.0 * f);

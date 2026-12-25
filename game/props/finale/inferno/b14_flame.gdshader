@@ -1,6 +1,7 @@
 shader_type spatial;
 // One of the fires. Its likeness in the water has to be solid for the water to show it, so it has holes instead of a thin edge.
 render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float strength = 1.0;
 uniform float seed = 0.0;
@@ -11,6 +12,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);

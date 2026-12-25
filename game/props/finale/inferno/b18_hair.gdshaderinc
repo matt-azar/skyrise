@@ -1,9 +1,13 @@
 // Strands of hair that run along y. The answer is how much one stands out, from 0 to 1.
+#include "res://game/finale/finale_grain.gdshaderinc"
 float hair_grain(vec2 p) {
 	return fract(sin(dot(floor(p), vec2(127.1, 311.7))) * 43758.55);
 }
 
 float hair_cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(hair_grain(p), hair_grain(p + vec2(1, 0)), f.x), mix(hair_grain(p + vec2(0, 1)), hair_grain(p + vec2(1, 1)), f.x), f.y);

@@ -65,6 +65,10 @@ finale_detail={
 "type": "float",
 "value": 1.0
 }
+finale_grain={
+"type": "sampler2D",
+"value": "res://art/textures/finale_grain/grain.png"
+}
 finale_key_a={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0.001)

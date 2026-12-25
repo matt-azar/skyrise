@@ -1,6 +1,7 @@
 shader_type spatial;
 // Polished lapis lazuli: deep blue in clouds, white calcite in thin drifts and specks of gold.
 #include "finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 deep : source_color = vec3(0.012, 0.035, 0.2);
 uniform vec3 pale : source_color = vec3(0.04, 0.13, 0.52);
@@ -22,6 +23,9 @@ vec3 grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

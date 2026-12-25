@@ -52,6 +52,21 @@ float carved(vec3 l) {
 	return high;
 }
 
+// Small stones in the dust, one in some cells of a net: rg how it leans, b how much of it shows here, a its luck.
+vec4 pebble(vec2 at, float size, float share) {
+	vec2 cell = floor(at / size);
+	vec4 luck = vec4(p84_hash(cell + 3.1), p84_hash(cell + 17.7), p84_hash(cell + 41.3), p84_hash(cell + 63.9));
+	float wide = size * mix(0.12, 0.30, luck.z * luck.z);
+	vec2 off = at - (cell + 0.32 + 0.36 * luck.xy) * size;
+	float turn = luck.x * 6.28;
+	off = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn))) * off * vec2(1.0, mix(1.1, 1.7, luck.y));
+	vec2 round_ = off / wide;
+	round_ += 0.16 * sin(round_.yx * 3.0 + luck.w * 9.0); // None is quite round.
+	float d = dot(round_, round_);
+	vec2 lean = mat2(vec2(cos(turn), -sin(turn)), vec2(sin(turn), cos(turn))) * round_;
+	return vec4(lean, smoothstep(1.0, 0.8, d), luck.w) * step(luck.w, share);
+}
+
 void vertex() {
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
@@ -66,18 +81,22 @@ void fragment() {
 	vec3 p = place / meters;
 
 	// The marble. Its beds slope, and each is a little warmer or grayer than the next.
-	float grit = dot(three(rock_color, p, w), vec3(0.333)) * 3.6;
-	float wide = dot(three(rock_color, p.zxy * 0.21 + 0.37, w.zxy), vec3(0.333)) * 3.6;
-	float bed = local.y + 0.10 * local.x + 0.06 * local.z + (p84_cloud(local.xy * 0.23 + local.z * 0.2) - 0.5) * 0.9;
-	float band = p84_cloud(vec2(bed * 1.9, local.x * 0.05)) * 0.6 + p84_cloud(vec2(bed * 7.0, local.x * 0.11 + 4.0)) * 0.4;
-	float seam = smoothstep(0.075, 0.0, abs(fract(bed / 1.55) - 0.09)) * 0.45 + smoothstep(0.03, 0.0, abs(fract(bed * 1.7 + 0.3) - 0.5)) * 0.2;
-	vec2 across = abs(n.z) > abs(n.x) ? local.xy : local.zy;
-	float run = p84_clouds(vec2(across.x * 1.9 + p84_cloud(across * 0.7) * 1.4, across.y * 0.16)); // Where water has run down.
-	float vein = smoothstep(0.035, 0.0, abs(p84_clouds(across * 0.9 + local.z * 0.3) - 0.5)) * 0.22;
-	vec3 marble = tint.rgb * mix(vec3(0.72, 0.70, 0.69), vec3(1.05, 1.0, 0.93), band) * mix(0.72, 1.22, clamp(grit * 0.55 + wide * 0.35, 0.0, 1.3));
-	marble *= 1.0 - seam * 0.55 * (1.0 - w.y);
-	marble *= mix(1.0, 0.60, smoothstep(0.52, 0.8, run) * (1.0 - w.y) * smoothstep(-0.5, 3.0, local.y));
-	marble = mix(marble, marble * vec3(0.55, 0.52, 0.52), vein);
+	vec3 marble = vec3(0.0);
+	float grit = 0.0;
+	if (bright < 1.0) {
+		grit = dot(three(rock_color, p, w), vec3(0.333)) * 3.6;
+		float wide = dot(three(rock_color, p.zxy * 0.21 + 0.37, w.zxy), vec3(0.333)) * 3.6;
+		float bed = local.y + 0.10 * local.x + 0.06 * local.z + (p84_cloud(local.xy * 0.23 + local.z * 0.2) - 0.5) * 0.9;
+		float band = p84_cloud(vec2(bed * 1.9, local.x * 0.05)) * 0.6 + p84_cloud(vec2(bed * 7.0, local.x * 0.11 + 4.0)) * 0.4;
+		float seam = smoothstep(0.075, 0.0, abs(fract(bed / 1.55) - 0.09)) * 0.45 + smoothstep(0.03, 0.0, abs(fract(bed * 1.7 + 0.3) - 0.5)) * 0.2;
+		vec2 across = abs(n.z) > abs(n.x) ? local.xy : local.zy;
+		float run = p84_clouds(vec2(across.x * 1.9 + p84_cloud(across * 0.7) * 1.4, across.y * 0.16)); // Where water has run down.
+		float vein = smoothstep(0.035, 0.0, abs(p84_clouds(across * 0.9 + local.z * 0.3) - 0.5)) * 0.22;
+		marble = tint.rgb * mix(vec3(0.72, 0.70, 0.69), vec3(1.05, 1.0, 0.93), band) * mix(0.72, 1.22, clamp(grit * 0.55 + wide * 0.35, 0.0, 1.3));
+		marble *= 1.0 - seam * 0.55 * (1.0 - w.y);
+		marble *= mix(1.0, 0.60, smoothstep(0.52, 0.8, run) * (1.0 - w.y) * smoothstep(-0.5, 3.0, local.y));
+		marble = mix(marble, marble * vec3(0.55, 0.52, 0.52), vein);
+	}
 
 	// Dust, soft and pale, with coarser grain blown together in the hollows. On the rock dry earth and grass grow on it.
 	vec3 q = place / second_meters;
@@ -90,19 +109,35 @@ void fragment() {
 	vec3 color = mix(marble, powder, second);
 
 	vec2 grain = texture(second_normal, q.xz).xy * 2.0 - 1.0;
-	vec3 rugged = three_bump(rock_normal, p, w);
+	vec3 rugged = bright < 1.0 ? three_bump(rock_normal, p, w) : vec3(0.0);
 	vec3 bent = n + mix(rugged * depth, vec3(grain.x, 0.0, grain.y) * 0.4, second);
 
 	vec3 fire = vec3(0.0);
 	float shade = 1.0;
-	if (bright < 0.5 && away < 90.0) {
+	float reach_ = 90.0 * mix(0.3, 1.0, finale_detail); // How far off the beds are still carved.
+	if (bright < 0.5 && second < 0.99 && away < reach_) {
 		float e = 0.02 + away * 0.0016;
 		float here = carved(local);
 		vec3 slopes = vec3(carved(local + vec3(e, 0, 0)), carved(local + vec3(0, e, 0)), carved(local + vec3(0, 0, e))) - here;
 		slopes = clamp(slopes / e, vec3(-1.6), vec3(1.6));
 		slopes -= n * dot(slopes, n);
-		bent -= slopes * 0.75 * (1.0 - second) * smoothstep(90.0, 45.0, away);
-		shade = mix(1.0, smoothstep(-0.05, 0.10, here), 0.55 * (1.0 - second));
+		bent -= slopes * 0.75 * (1.0 - second) * smoothstep(reach_, reach_ * 0.5, away);
+		shade = mix(1.0, smoothstep(-0.05, 0.10, here), 0.55 * (1.0 - second) * smoothstep(reach_, reach_ * 0.8, away));
+	}
+	float close_ = smoothstep(9.0, 4.0, away) * second * smoothstep(0.6, 0.85, n.y);
+	if (close_ > 0.0) {
+		// From close by the dust has low ripples, laid by the wind, and small stones lie in it. None where the tower is drawn.
+		float bare = drawn > 0.5 ? smoothstep(4.2, 5.2, abs(local.z)) : 1.0;
+		float swept = smoothstep(0.40, 0.62, lies) * close_ * bare;
+		float phase = local.x * 46.0 + local.z * 17.0 + p84_cloud(local.xz * 1.6) * 16.0;
+		bent.xz -= vec2(0.94, 0.35) * (cos(phase) + 0.35 * cos(phase * 2.0 + 0.8)) * 0.13 * swept;
+		color *= 1.0 + 0.05 * sin(phase) * swept;
+		for (int i = 0; i < 2; i++) {
+			vec4 stone = pebble(local.xz + float(i) * 5.3, i == 0 ? 0.31 : 0.085, i == 0 ? 0.22 : 0.45 * smoothstep(0.35, 0.6, 1.0 - lies));
+			stone.b *= close_ * bare;
+			color = mix(color, tint.rgb * mix(0.45, 0.95, fract(stone.a * 37.0)) * mix(0.8, 1.15, grain.x * 0.5 + 0.5), stone.b * 0.8);
+			bent = mix(bent, normalize(vec3(stone.r, 0.85, stone.g)), stone.b);
+		}
 	}
 	if (drawn > 0.5 && abs(local.z) < 9.4 && local.x > FOOT - 1.0 && local.x < 17.4) {
 		// Drawn by hand, so no line is quite straight, and the dust has blown over some of it.

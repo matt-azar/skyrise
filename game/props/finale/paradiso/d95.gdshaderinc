@@ -1,5 +1,6 @@
 // What all shaders of the Empyrean share: the shape of the rose, the way the river lies, the
 // colors of its light, and the window. Places are from the level's own floor, y up.
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float ground = 440.0; // The floor's height in the world.
 uniform vec4 pane = vec4(0.0); // The window: half its width, its lower and upper edge and its z. No width: it isn't there.
@@ -21,6 +22,9 @@ float dice(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

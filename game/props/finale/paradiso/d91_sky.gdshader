@@ -1,4 +1,5 @@
 shader_type sky;
+#include "res://game/finale/finale_grain.gdshaderinc"
 // Garnet dusk as Giovanni di Paolo would have painted it: thin gold circles of stars about the
 // place where the beams meet, lapis in the depth, rose at the horizon, and hills far off.
 
@@ -12,6 +13,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

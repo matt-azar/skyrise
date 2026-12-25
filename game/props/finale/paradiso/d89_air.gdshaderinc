@@ -1,5 +1,6 @@
 // What all of 89 shares: the note waves that run out from the instrument, and what polished
 // things mirror. D89Hall keeps the notes. finale_light.gdshaderinc must be included first.
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 const int WAVES = 6;
 const float WAVE_SPEED = 13.0; // Meters a second.
@@ -18,6 +19,9 @@ float luck(vec2 p) {
 }
 
 float soft_noise(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

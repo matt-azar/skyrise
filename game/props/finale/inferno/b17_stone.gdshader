@@ -5,6 +5,7 @@ render_mode cull_disabled, fog_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "b17_ditch.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.4);
 uniform vec3 leaf : source_color = vec3(0.46, 0.325, 0.15);
@@ -31,6 +32,9 @@ float grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

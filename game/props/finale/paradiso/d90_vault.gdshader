@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled;
 // The lapis vault: gold stars in rows, smaller toward the top, thin circles, and light that climbs it.
 #include "d90_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 varying vec3 at;
 varying vec3 facing;
@@ -16,6 +17,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

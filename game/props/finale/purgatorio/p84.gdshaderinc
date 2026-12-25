@@ -1,5 +1,6 @@
 // What the shaders of 84 share: noise, and the warm light that the windows in the dust throw on what is near.
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float embers = 1.0; // How brightly the windows burn. P84Scenery sets it for all of them.
 uniform float base = 0.0; // How high the level's 0 is in the world.
@@ -14,6 +15,9 @@ float p84_hash(vec2 p) {
 }
 
 float p84_cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

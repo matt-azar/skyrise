@@ -2,6 +2,7 @@ shader_type spatial;
 // The pond. What it mirrors is drawn below it, upside down, so this only looks through at that, bends it where a
 // ring passes, and lays the dark of the stone over it. The lights in the depth are drawn after it.
 render_mode unshaded, depth_draw_never, shadows_disabled, fog_disabled, cull_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D screen : hint_screen_texture, repeat_disable, filter_linear;
 uniform sampler2D depth : hint_depth_texture, repeat_disable, filter_nearest;
@@ -20,6 +21,9 @@ float hash(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

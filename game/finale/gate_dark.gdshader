@@ -1,6 +1,7 @@
 shader_type spatial;
 // What is seen in an open doorway: darkness with slow smoke in it, in the level's own light.
 render_mode unshaded;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 global uniform vec4 finale_sky;
 global uniform vec4 finale_ground;
@@ -10,6 +11,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(grain(p), grain(p + vec2(1, 0)), f.x), mix(grain(p + vec2(0, 1)), grain(p + vec2(1, 1)), f.x), f.y);

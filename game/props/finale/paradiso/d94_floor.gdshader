@@ -3,6 +3,7 @@ shader_type spatial;
 // degrees along its edges. The landings have a sun instead. The sky lies in the polish.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "d94_heaven.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D signs : repeat_disable, filter_linear_mipmap_anisotropic; // Distances to the lines.
 uniform bool landing = false;
@@ -23,6 +24,9 @@ float grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

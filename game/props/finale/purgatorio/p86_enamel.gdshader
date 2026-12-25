@@ -3,6 +3,7 @@ shader_type spatial;
 // 0 the first, a half the leaves, 1 the gold. The gold mirrors a sky of its own.
 render_mode unshaded, cull_disabled, shadows_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec4 first : source_color = vec4(0.9, 0.87, 0.8, 1.0);
 uniform vec4 stain : source_color = vec4(0.9, 0.87, 0.8, 1.0); // Mixed into the first in clouds.
@@ -21,6 +22,9 @@ float grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
