@@ -48,6 +48,18 @@
 		"pitch": -14
 	},
 	{
+		"name": "purgatorio_2_eyes",
+		"level": 81,
+		"finale": true,
+		"at": [
+			-1.42,
+			0.92,
+			14.62
+		],
+		"yaw": 74,
+		"pitch": -2
+	},
+	{
 		"name": "purgatorio_2_pool",
 		"level": 81,
 		"finale": true,

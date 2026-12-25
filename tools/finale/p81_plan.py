@@ -108,7 +108,10 @@ class Slabs:
             p = np.vstack([p[:1], q, p[-1:]])
         far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
         at = np.linspace(0, far[-1], int(far[-1] / 0.3) + 1)
-        return np.column_stack([np.interp(at, far, p[:, 0]), np.interp(at, far, p[:, 1])])
+        q = np.column_stack([np.interp(at, far, p[:, 0]), np.interp(at, far, p[:, 1])])
+        for _ in range(7):
+            q[1:-1] = (q[:-2] + 2 * q[1:-1] + q[2:]) / 4
+        return q
 
     def cell(self, i):
         """The corners of a slab, in order round it."""
