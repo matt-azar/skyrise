@@ -63,7 +63,7 @@ func test_white_room_behind_console() -> void:
 	(console.get_node(^"Station") as PropStation).leave()
 	await physics_frames(3)
 	check(not console._breath.playing, "the headphone is hung up")
-	await game.floors.load_floor(22)
+	await game.floors.load_floor(1)
 	equal((Blocks.material("white_room_floor") as ShaderMaterial).get_shader_parameter(&"glow"), 1.0, "the floor's light after leaving")
 
 

@@ -143,7 +143,7 @@ func _process(delta: float) -> void:
 	if _speaker.playing:
 		var heard := _speaker.get_playback_position() + AudioServer.get_time_since_last_mix()
 		if absf(heard - clock) < 0.3:
-			clock += (heard - clock) * minf(delta * 4.0, 1.0)
+			clock += clampf((heard - clock) * minf(delta * 4.0, 1.0), -delta * 0.25, delta * 0.25)
 	var now := LullTunes.beat_at(_about, clock)
 	_mix(now)
 	for i: int in range(_held.size() - 1, -1, -1):

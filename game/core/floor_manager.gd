@@ -19,6 +19,8 @@ signal added(piece: Node, microseconds: int)
 signal _frame
 
 const PERSIST := &"persist"
+## Finds the building's one FloorManager without searching the tree.
+const GROUP := &"floor_manager"
 ## Microseconds of work in each frame, while the elevator moves and otherwise.
 const RIDE_BUDGET := 8000
 const BUDGET := 60000
@@ -138,6 +140,7 @@ static func containing(node: Node) -> FloorManager:
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	get_tree().process_frame.connect(_frame.emit)
 	Settings.graphics_changed.connect(_on_graphics_changed)
 

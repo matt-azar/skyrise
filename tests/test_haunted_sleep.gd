@@ -136,9 +136,8 @@ func test_haunted_sleep_everything_can_be_used() -> void:
 				await press(&"leave")
 			if game.player.seat != null:
 				game.player.stand()
-			for page: Node in game.player.get_tree().root.find_children("*", "Document", true, false):
-				if (page as Document).player != null:
-					await press(&"leave")
+			if game.player.station is Document: # What was used may hold up a page.
+				await press(&"leave")
 			await physics_frames(4)
 	check(used > 80, "only %d things to use" % used)
 	Engine.time_scale = 6.0

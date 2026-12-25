@@ -410,6 +410,7 @@ func _prop(id: String) -> Node3D:
 
 ## Stands in front of a prop, `at` counted from its origin, on the ground there.
 func _stand_at(prop: Node3D, at: Vector3) -> void:
+	await wait_until(func() -> bool: return game.player.station == null and game.player._station_blend == 0.0, 2.0, "the camera to come back")
 	game.player.place(prop.to_global(at) + Vector3.UP * 0.02)
 	await physics_frames(4)
 
