@@ -30,9 +30,10 @@ func _begin_writing() -> P92Speech:
 func test_a_word_becomes_the_way() -> void:
 	await start_finale(92)
 	# From the gate down to the page on foot.
+	var back := gate_to(91)
+	game.player.place(back.to_global(Vector3(0, 0.1, 1.4)), back.global_rotation.y + PI, 0.0)
 	await physics_frames(20)
 	check(act().player_at().y > 8.0 and game.player.is_on_floor(), "nothing to stand on behind the gate: %s" % act().player_at())
-	game.player.yaw = 0.0
 	await walk(9.0)
 	var down := act().player_at()
 	check(down.y < 4.0 and down.y > -0.5 and down.z < 36.0 and game.player.is_on_floor(), "the slope does not lead down to the page: %s" % down)
