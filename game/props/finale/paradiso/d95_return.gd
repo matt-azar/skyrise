@@ -378,6 +378,7 @@ func _carve() -> void:
 			if id == "p95_seat":
 				copy.position = Vector3(0, 0, D95Window.SEAT.z)
 				_throne = copy
+			_gild(id, copy, paint)
 		land.free()
 	# Bernard, who shows where to look.
 	var marble := FinaleFigures.look("marble", Color("#e6e0d6"))
@@ -386,6 +387,18 @@ func _carve() -> void:
 	old.rotation.y = deg_to_rad(-60)
 	add_child(old)
 	_block(Vector3(0.7, 1.8, 0.7), old.position + Vector3.UP * 0.9, 0.0)
+
+
+## Lays the gold wire on something carved.
+func _gild(id: String, on: MeshInstance3D, paint: ShaderMaterial) -> void:
+	var gold := (load(MODEL % (id + "_gold")) as PackedScene).instantiate()
+	for piece: Node in gold.get_children():
+		var wire := MeshInstance3D.new()
+		wire.mesh = (piece as MeshInstance3D).mesh
+		wire.material_override = paint
+		wire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		on.add_child(wire)
+	gold.free()
 
 
 ## The floor, which is water or light, and its shore.
