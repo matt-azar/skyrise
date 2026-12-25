@@ -9,7 +9,7 @@ void fragment() {
 		discard;
 	}
 	// Every cut is a flat face, so the light catches each by itself.
-	vec3 facet = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
+	vec3 facet = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)) + VIEW * 1e-12);
 	facet = dot(facet, VIEW) < 0.0 ? -facet : facet;
 	vec2 way = abs(fract(grid / vec2(3.0, 4.0) + 0.5) - 0.5) * vec2(3.0, 4.0);
 	vec2 wide = fwidth(grid) * 0.9;

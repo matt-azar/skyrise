@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Looks for reflections with invalid values, which paint a room's walls and floors
+# black, and names what causes them. Broken ones differ between graphics cards.
+#   scripts/reflections              Every floor
+#   scripts/reflections FLOOR...     Only these
+# SKYRISE_GPU=0 picks a graphics card by number, such as the built-in one.
+set -euo pipefail
+source "$(dirname "$(readlink -f "$0")")/common.sh"
+isolate
+import_project
+chosen="$(IFS=,; echo "$*")"
+SKYRISE_TIMEOUT="${SKYRISE_TIMEOUT:-3000}" "$root/scripts/offscreen" "$godot" --path "$root" --resolution 1920x1080 ${SKYRISE_GPU:+--gpu-index "$SKYRISE_GPU"} -- --new --reflections="$chosen" | grep -E '^reflections|^broken|^   cause|SCRIPT ERROR|^ERROR: S'
