@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 59b3cdd03ada0bf51586f272a6c93ae4 as fa1e6d617443836512aecf20a359d75d
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p86_scene.gd" id="ext_1"]
+
+[node name="P86Scene" type="StaticBody3D" unique_id=72459232]
+script = ExtResource("ext_1")

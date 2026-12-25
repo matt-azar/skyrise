@@ -1,14 +1,158 @@
 [
 	{
+		"name": "purgatorio_7_start",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-38.0,
+			1.67,
+			13.824
+		],
+		"yaw": -108.46145829676873,
+		"pitch": 4
+	},
+	{
+		"name": "purgatorio_7_along",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-27.18,
+			1.67,
+			17.703
+		],
+		"yaw": -97.00287816291394,
+		"pitch": 6
+	},
+	{
+		"name": "purgatorio_7_near",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-15.062,
+			1.67,
+			19.555
+		],
+		"yaw": -97.18075578145829,
+		"pitch": 8
+	},
+	{
+		"name": "purgatorio_7_angel",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-12.642,
+			1.67,
+			19.734
+		],
+		"yaw": -120.73917047726678,
+		"pitch": 4
+	},
+	{
+		"name": "purgatorio_7_edge",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-7.6,
+			1.67,
+			19.759
+		],
+		"yaw": -93.34415220445565,
+		"pitch": 10
+	},
+	{
+		"name": "purgatorio_7_sea",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-30.55,
+			1.67,
+			18.32
+		],
+		"yaw": 200,
+		"pitch": -8
+	},
+	{
+		"name": "purgatorio_7_cliff",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-20.25,
+			1.67,
+			19.801
+		],
+		"yaw": -44.59406822686046,
+		"pitch": 14
+	},
+	{
 		"name": "purgatorio_7_hall",
 		"level": 86,
 		"finale": true,
 		"at": [
-			-14,
+			-3.6,
 			1.67,
-			9
+			19.946
 		],
-		"yaw": -45,
-		"pitch": -4
+		"yaw": -90,
+		"pitch": 4
+	},
+	{
+		"name": "purgatorio_7_hall_faces",
+		"level": 86,
+		"finale": true,
+		"at": [
+			-0.995,
+			1.67,
+			19.396
+		],
+		"yaw": -150,
+		"pitch": 6
+	},
+	{
+		"name": "purgatorio_7_beyond",
+		"level": 86,
+		"finale": true,
+		"at": [
+			7.0,
+			1.67,
+			19.796
+		],
+		"yaw": -90,
+		"pitch": 8
+	},
+	{
+		"name": "purgatorio_7_behind",
+		"level": 86,
+		"finale": true,
+		"at": [
+			11.237,
+			1.67,
+			19.874
+		],
+		"yaw": 78,
+		"pitch": 10
+	},
+	{
+		"name": "purgatorio_7_stair",
+		"level": 86,
+		"finale": true,
+		"at": [
+			17.0,
+			4.4,
+			18.3
+		],
+		"yaw": -62,
+		"pitch": 14
+	},
+	{
+		"name": "purgatorio_7_top",
+		"level": 86,
+		"finale": true,
+		"at": [
+			30.5,
+			11.6,
+			6.0
+		],
+		"yaw": -55,
+		"pitch": 8
 	}
 ]
