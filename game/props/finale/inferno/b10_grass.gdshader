@@ -4,7 +4,7 @@ render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 
 uniform vec3 root : source_color = vec3(0.03, 0.06, 0.03);
-uniform vec3 tip : source_color = vec3(0.3, 0.45, 0.24);
+uniform vec3 tip : source_color = vec3(0.24, 0.33, 0.19);
 uniform float tall = 0.3;
 
 varying vec3 at;

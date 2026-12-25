@@ -252,6 +252,54 @@
 		"pitch": 6
 	},
 	{
+		"name": "inferno_1_stone_1",
+		"level": -10,
+		"finale": true,
+		"at": [
+			0.2,
+			1.67,
+			4.4
+		],
+		"yaw": 105,
+		"pitch": -8
+	},
+	{
+		"name": "inferno_1_stone_2",
+		"level": -10,
+		"finale": true,
+		"at": [
+			-0.6,
+			1.17,
+			19.0
+		],
+		"yaw": 120,
+		"pitch": -8
+	},
+	{
+		"name": "inferno_1_stone_3",
+		"level": -10,
+		"finale": true,
+		"at": [
+			1.6,
+			-1.03,
+			53.6
+		],
+		"yaw": 238,
+		"pitch": -8
+	},
+	{
+		"name": "inferno_1_stone_4",
+		"level": -10,
+		"finale": true,
+		"at": [
+			1.6,
+			1.67,
+			177
+		],
+		"yaw": 205,
+		"pitch": -4
+	},
+	{
 		"name": "inferno_1_on",
 		"level": -10,
 		"finale": true,

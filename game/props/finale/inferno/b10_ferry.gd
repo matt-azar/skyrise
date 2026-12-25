@@ -26,8 +26,12 @@ const SHAKES_AT := 0.42 # Of the way over.
 const POLE := 5.4
 const HIDDEN := 91.0 # Where one side of the river gives way to the other.
 const SAFE: Array[Vector3] = [Vector3(0, -3.35, 59.5), Vector3(0, -3.35, 121.5)]
+const THROUGH := 51.0 # Where the passage of the great gate ends.
+const HALF := 2.3
+const WITHIN := 178.0 # Past the last of the seven walls.
 const HOUSE_NEAR := 170.0
-const SEEN_IN := 15.0 # How far through the windows furniture is drawn.
+const SEEN_IN := 12.5 # How far through the windows furniture is drawn.
+const SEEN_WITHIN := 17.0 # And from room to room.
 
 var state := MOORED
 ## How far over the river the boat is, from 0 to 1, and which way it goes.
@@ -51,6 +55,8 @@ var _shook := false
 var _shaken: Tween
 var _lights_at := INF
 var _lands: Array[Array] = [[], []]
+var _across: Array[Node3D] = [] # What is only seen through the gate from its other side.
+var _behind: Array[Node3D] = [] # What can't be seen from most of the lawn, or from the house.
 var _furniture: Array[Node3D] = []
 var _water: AudioStreamPlayer3D
 var _wind: AudioStreamPlayer3D
@@ -70,17 +76,18 @@ func focus() -> Vector3:
 
 func _build() -> void:
 	_data = B10Scene.data()
-	var old := FinaleFigures.stone(Color("#676b63"), 0.8, 0.0, 0.15)
-	old.set_shader_parameter(&"rim", 0.12)
+	var old := FinaleFigures.stone(Color("#4c504a"), 0.8, 0.0, 0.15)
+	old.set_shader_parameter(&"seen", B10Scene.BEHIND_THE_GATE)
 	var ferryman := FinaleFigures.one("b10_ferryman", old)
 	ferryman.position = Vector3(-0.75, float(_data.jetty) - 0.02, 64.7)
 	ferryman.rotation.y = PI - 0.35
 	add_child(ferryman)
 	var oak := FinaleFigures.stone(Color("#37332c"), 0.7, 0.0, 0.0)
-	oak.set_shader_parameter(&"rim", 0.05)
+	oak.set_shader_parameter(&"seen", Vector2(0.0, 0.8))
 	_boat = pivot(Vector3.ZERO)
 	B10Scene.carved("b10_boat", oak, _boat)
-	var soul := FinaleFigures.stone(Color("#50534d"), 0.9, 0.0, 0.1)
+	var soul := FinaleFigures.stone(Color("#454843"), 0.9, 0.0, 0.1)
+	soul.set_shader_parameter(&"seen", B10Scene.BEHIND_THE_GATE)
 	for seat: Vector3 in [Vector3(0.12, -0.32, 0.45), Vector3(-0.1, -0.28, 1.72)]:
 		var passenger := FinaleFigures.one("b10_seated_soul", soul)
 		passenger.position = seat
@@ -330,6 +337,11 @@ func _find_lands() -> void:
 	var ground := FinaleGround.of(self)
 	for model: Node in ground.get_children():
 		if String(model.name).begins_with("b10_"):
+			if String(model.name) in ["b10_wood", "b10_shore"]:
+				for piece: Node in model.find_children("part_*", "MeshInstance3D", true, false):
+					_across.append(piece)
+			if String(model.name) in ["b10_walls", "b10_outer"]:
+				_behind.append(model)
 			_lands[0 if String(model.name) in ["b10_wood", "b10_cliff", "b10_gate", "b10_shore"] else 1].append(model)
 	var root := FloorManager.containing(self).floor_root.get_node(^"Generated")
 	for group: String in ["Rooms", "Walls", "Lights", "Reflections"]:
@@ -344,8 +356,30 @@ func _find_lands() -> void:
 			_furniture.append(prop)
 		else:
 			_lands[1].append(prop)
+	_behind.append_array(B10Scene.of(self).ghosts())
+	_across.append_array(B10Scene.of(self).crowds())
 	_lights_at = INF
 	_light(_eye())
+
+
+## From one side of the great gate, only what lies in line with its passage is drawn on the other.
+func _look_through(eye: Vector3) -> void:
+	var from := float(_data.gate)
+	for piece: Node3D in _across:
+		var seen := true
+		var box := piece.global_transform * (piece as GeometryInstance3D).get_aabb()
+		box.position -= global_position
+		var beyond := box.end.z < from if eye.z > THROUGH else box.position.z > THROUGH and eye.z < from
+		if beyond:
+			var edge := from if eye.z > THROUGH else THROUGH
+			var west := INF
+			var east := -INF
+			for z: float in [box.position.z, box.end.z]:
+				var far := absf(z - eye.z) / absf(edge - eye.z)
+				west = minf(west, eye.x + (-HALF - eye.x) * far)
+				east = maxf(east, eye.x + (HALF - eye.x) * far)
+			seen = box.end.x > west and box.position.x < east
+		piece.visible = seen
 
 
 func _eye() -> Vector3:
@@ -367,6 +401,11 @@ func _light(at: Vector3) -> void:
 				node.visible = (side == 0) == (at.z < HIDDEN)
 		B10Scene.of(self).show_side(at.z < HIDDEN, at.z >= HIDDEN)
 	_furnish(at)
+	if at.z < HIDDEN:
+		_look_through(at)
+	else:
+		for thing: Node3D in _behind:
+			thing.visible = at.z < WITHIN or absf(at.x) < 5.0
 	var near := 1.0 - smoothstep(76.0, 88.0, at.z)
 	var far := smoothstep(94.0, 112.0, at.z)
 	var lit := maxf(near, far)
@@ -405,16 +444,20 @@ func _light(at: Vector3) -> void:
 	for paint: ShaderMaterial in scene.mist:
 		paint.set_shader_parameter(&"color", tone)
 		paint.set_shader_parameter(&"bright", glow * 1.25)
-	scene.heaven.set_shader_parameter(&"haze", tone)
-	scene.heaven.set_shader_parameter(&"haze_bright", glow)
+	for paint: ShaderMaterial in [scene.heaven, scene.gloom]:
+		paint.set_shader_parameter(&"haze", tone)
+		paint.set_shader_parameter(&"haze_bright", glow)
+	scene.gloom.set_shader_parameter(&"low", tone * minf(glow * 1.25, 1.0))
+	scene.gloom.set_shader_parameter(&"hazy", smoothstep(62.0, 86.0, at.z))
 	scene.heaven.set_shader_parameter(&"hazy", 1.0 - smoothstep(104.0, 140.0, at.z))
 
 
 ## From outside, only the furniture behind the nearest windows is drawn.
 func _furnish(at: Vector3) -> void:
 	var inside := _indoors(at) > 0.0
+	var far := SEEN_WITHIN if inside else SEEN_IN
 	for prop: Node3D in _furniture:
-		prop.visible = inside or prop.position.distance_squared_to(at) < SEEN_IN * SEEN_IN
+		prop.visible = prop.position.distance_squared_to(at) < far * far
 
 
 ## How far inside the castle's rooms somebody is, from 0 to 1.

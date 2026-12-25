@@ -15,7 +15,7 @@ var _tone: AudioStreamPlayer3D
 
 func _ready() -> void:
 	for place: Array in PLACES:
-		var stone := FinaleFigures.stone(Color("#8f958a"), 0.62, 0.0, 0.3)
+		var stone := FinaleFigures.stone(Color("#6a7065"), 0.62, 0.0, 0.3)
 		stone.set_shader_parameter(&"rim", 0.1)
 		_stones.append(stone)
 		var figure := FinaleFigures.one(place[0], stone)

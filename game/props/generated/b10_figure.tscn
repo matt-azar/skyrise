@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b2d5264b0daf267c69d904365f993001 as 55fa3fb1fd9bb72a68711cc3e9327bd7
+; built from 7851a6c6d65ba225331b8c2cc90cab9d as 55fa3fb1fd9bb72a68711cc3e9327bd7
 
 [ext_resource type="Script" path="res://game/props/finale/inferno/b10_figure.gd" id="ext_1"]
 

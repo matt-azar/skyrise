@@ -12,7 +12,7 @@ var _time := 0.0
 
 func _ready() -> void:
 	add_to_group(&"b10_lamp")
-	var stone := FinaleFigures.stone(Color("#b4b6ac"), 0.75, 0.0, 0.2)
+	var stone := FinaleFigures.stone(Color("#5d605a"), 0.75, 0.0, 0.2)
 	stone.set_shader_parameter(&"rim", 0.12)
 	add_child(FinaleFigures.one("b10_guide", stone))
 	if Facts.has(Finale.LAMP):

@@ -14,6 +14,7 @@ import numba
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import rock
 from rock import *
 
 # The first two light the near shore, the others the far one. The ferry changes them in the fog.
@@ -137,6 +138,35 @@ def tree_bars(tree):
 WOOD = None
 
 
+def chance(*what):
+    """A number from 0 to 1 for each row, always the same for the same whole numbers."""
+    a = np.sin(sum(w * k for w, k in zip(what, (127.1, 311.7, 74.7)))) * 43758.5453
+    return a - np.floor(a)
+
+
+def crags(p, d, high, bed, seed=0):
+    """Breaks a cliff into ledges and blocks, each set in or out by its own amount."""
+    near = np.abs(d) < high * 3 + 1
+    if not near.any():
+        return d
+    q = p[near]
+    level = (q[:, 1] + 3.4 * noise(q * [1, 0.3, 1], 13.0, seed, 2) + 0.5 * noise(q, 3.0, seed + 1, 2)) / bed
+    level = level + 0.24 * np.sin(level * 2.3 + seed) + 0.17 * np.sin(level * 5.1) # Thick beds and thin ones.
+    row = np.floor(level)
+    up = level - row
+    lump = 0
+    for wide, share in ((bed * 1.9, 0.62), (bed * 0.8, 0.3)):
+        along = (q[:, 0] + q[:, 2] * 0.8 + 0.7 * noise(q, 4.0, seed + 2, 2)) / (wide * (0.5 + 1.3 * chance(row, row * 0 + seed + 1))) + chance(row, row * 0 + seed) * 3 + (chance(row, row * 0 + seed + 2) - 0.5) * 0.7 * up
+        block = np.floor(along)
+        side = np.minimum(along - block, 1 - along + block)
+        lump = lump + share * (chance(row, block, block * 0 + seed) - 0.5 + 0.55 * (1 - step(side, 0.0, 0.09)))
+    lump = lump + 0.5 * (up - 0.5) + 0.45 * (1 - step(np.minimum(up, 1 - up), 0.0, 0.08)) # Each bed overhangs the one below.
+    lump = lump * (0.45 + 0.75 * step(noise(q, 8.0, seed + 6, 2), -0.35, 0.25)) + 0.7 * (0.5 - np.abs(noise(q, 3.0, seed + 4, 4)))
+    d = d.copy()
+    d[near] += lump * high
+    return d
+
+
 def wood(p):
     global WOOD
     if WOOD is None:
@@ -183,7 +213,7 @@ def cliff(p):
     lean = 0.12 * np.maximum(y - 12, 0) + 1.6 * step(np.abs(x), 9, 20) * -1
     wall = np.maximum(GATE + lean * 0.6 - z, z - 51.0 - 0.06 * (y + 2))
     wall = np.maximum(wall, y - 16.5 - 0.12 * np.maximum(np.abs(x) - 6, 0) - 2.5 * noise(p * [1, 0, 1], 5.0, 23, 3))
-    wall = rough(p, wall, 1.5, 6.5, 21, 5, beds=2.6)
+    wall = crags(p, wall + 0.4 * noise(p, 7.0, 21, 3), 1.25, 2.9, 21)
     # Smooth where the words and the arch are cut.
     face = box(p, (-7.0, -3, GATE + 0.1), (7.0, 12.8, 48), 0.3)
     wall = np.minimum(wall, rough(p, face, 0.12, 1.1, 22, 3))
@@ -374,8 +404,12 @@ def land(p):
     front = np.minimum(34 + 0.1 * np.maximum(140 - z, 0) - np.abs(x), 183 - z) # The bay before the walls.
     open_ = np.maximum(inside, front)
     crag = open_ + 0.22 * np.maximum(y - 9, 0) + 2.6 * noise(p * [1, 0.35, 1], 13, 56, 2)
-    crag = np.maximum(crag, y - 21 - 7 * noise(p * [1, 0, 1], 16, 57, 3)) # Their broken tops.
-    d = np.minimum(d, rough(p, crag, 2.6, 6.5, 53, 5, beds=2.8))
+    crag = crags(p, crag + 1.5 * noise(p, 9.0, 53, 3), 2.0, 3.6, 53)
+    d = np.minimum(d, np.maximum(crag, (y - 21 - 7 * noise(p * [1, 0, 1], 16, 57, 3)) * 0.8)) # Their broken tops.
+    # A spur round the way on, which stands in a hollow of it.
+    front = ON + 0.6 - 1.7 * step(np.maximum(np.abs(x) - 2.7, y - 4.1), 0, 1.6) + 0.2 * np.maximum(y - 6, 0)
+    spur = np.maximum(front - z, (np.abs(x) * 0.75 + y * 0.6 - 7.4) * 0.8) * 0.8
+    d = np.minimum(d, crags(p, spur, 0.9, 1.9, 54))
     for n in range(1, 6): # The first and the last are seen from outside, and cut finer.
         w = town_wall(p, n, False)
         d = np.minimum(d, w + 0.5 * (1 - step(np.abs(x), 7.4, 8.6)))
@@ -470,6 +504,17 @@ def boat(p):
     d = np.minimum(d, np.hypot(np.abs(r - 0.16 + 0.03 * a / np.pi) , x) - 0.055)
     grain = noise(p * [6, 6, 0.7], 0.5, 3, 3)
     return d - 0.007 * grain
+
+
+def stack(p):
+    """A rock that stands in the river, split upright and leaning."""
+    x, y, z = p.T
+    d = np.full(len(p), 9.0)
+    for a, b, r, h, lean in ((0, 0, 1.25, 5.0, 0.12), (0.9, 0.5, 0.95, 3.3, 0.2), (-0.8, -0.3, 0.9, 2.5, -0.15), (1.9, -0.4, 0.7, 1.4, 0.1)):
+        u, w = x - a - lean * y, z - b + 0.07 * y
+        side = np.max([u * np.cos(t + r * 9) + w * np.sin(t + r * 9) for t in np.arange(5) * 2 * np.pi / 5], axis=0) # Five flat sides.
+        d = np.minimum(d, np.maximum(side + 0.19 * y - r, y - h - 0.7 * u) * 0.8)
+    return rough(p, d, 0.24, 1.1, 71, 4)
 
 
 def leaf(p):
@@ -597,7 +642,8 @@ def places():
 def wood_paint(p, n): # Fallen leaves and earth on what is level.
     off = np.abs(p[:, 0] - way_at(p[:, 2])) + 0.7 * noise(p, 1.5, 2, 2)
     grown = bars(p, WOOD, 0.22)
-    return 1 - step(n[:, 1], 0.62, 0.88) * step(grown, -0.03, 0.08) * (0.8 + 0.2 * (off > 1.0))
+    low = 1 - step(p[:, 1] - wood_ground(p[:, 0], p[:, 2]), 0.25, 0.8)
+    return 1 - np.maximum(step(n[:, 1], 0.62, 0.88) * step(grown, -0.03, 0.08), step(n[:, 1], 0.5, 0.75) * low) * (0.85 + 0.15 * (off > 1.0))
 
 
 def land_paint(p, n): # Grass inside the walls, and thin on the way there.
@@ -606,6 +652,27 @@ def land_paint(p, n): # Grass inside the walls, and thin on the way there.
     off = np.abs(x) + 0.5 * noise(p, 1.4, 2, 3)
     grass = step(z, 174, 180) * step(off, 1.3, 2.0) + 0.75 * step(z, 137, 150) * step(off, 2.2, 4)
     return 1 - level * np.clip(grass, 0, 1) * (z < 245)
+
+
+def without_crumbs(name, parts, *more):
+    """Leaves out bits of rock that hang in the air, cut off from the rest."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    made = []
+    for some in ([q for q in parts if q[0] != "solid"], [q for q in parts if q[0] == "solid"]):
+        spots = np.concatenate([q[1] for q in some])
+        _, same = np.unique(np.round(spots, 4), axis=0, return_inverse=True)
+        starts = np.cumsum([0] + [len(q[1]) for q in some])
+        tris = same.reshape(-1)[np.concatenate([q[4] + a for q, a in zip(some, starts)])]
+        count = same.max() + 1
+        links = coo_matrix((np.ones(len(tris) * 2), (np.r_[tris[:, 0], tris[:, 1]], np.r_[tris[:, 1], tris[:, 2]])), (count, count))
+        _, group = connected_components(links, False)
+        big = np.bincount(group[tris[:, 0]], minlength=group.max() + 1) > 0.015 * len(tris)
+        for q, a in zip(some, starts):
+            kept = big[group[same.reshape(-1)[q[4][:, 0] + a]]]
+            if kept.any():
+                made.append((*q[:4], q[4][kept]))
+    return write(name, made, *more)
 
 
 if __name__ == "__main__":
@@ -621,6 +688,7 @@ if __name__ == "__main__":
         "shore": lambda: carve("b10_shore", shore, ((-46, -6.5, 47), (46, 25, 92)), cell=0.36, keys=NEAR, faces=70000, solid=22000, chunk=16),
         "boat": lambda: carve("b10_boat", boat, ((-1.2, -0.4, -4.1), (1.2, 2.3, 4.1)), cell=0.028, faces=16000, solid=300, chunk=1000),
         "leaf": lambda: carve("b10_leaf", leaf, ((-0.15, -0.15, -0.2), (1.9, 6.4, 0.2)), cell=0.028, faces=9000, solid=300, chunk=1000),
+        "stack": lambda: carve("b10_stack", stack, ((-2.6, -1.4, -2.4), (3.4, 5.8, 2.6)), cell=0.07, faces=5000, solid=100, chunk=1000),
         "twigs": twigs,
         "places": places,
         "land": lambda: carve("b10_land", land, ((-42, -7, 111), (60, 30, 248)), cell=0.42, keys=FAR, faces=130000, solid=50000, chunk=18, paint=land_paint),
@@ -629,5 +697,7 @@ if __name__ == "__main__":
         "walls": lambda: carve("b10_walls", walls, ((-8.4, -4, 137), (8.4, 18, 177)), cell=0.12, keys=FAR, faces=190000, solid=30000, chunk=9),
         "keep": lambda: carve("b10_keep", keep, ((HOUSE[0] - 12.5, -0.6, HOUSE[1] - 19), (HOUSE[0] + 24.5, 17, HOUSE[1] + 19)), cell=0.14, keys=FAR, faces=130000, solid=26000, chunk=12),
     }
+    write = rock.write
     for name in sys.argv[1:] or ALL:
+        rock.write = without_crumbs if name in ("land", "cliff") else write
         ALL[name]()

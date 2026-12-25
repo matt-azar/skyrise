@@ -31,7 +31,7 @@ def moved(item, **more):
 
 
 def house():
-    rooms = [rm("hall", [-8, -5, 8, 1.3], "cathedral_flags", "lib_oak_dark"), rm("tower_room", [-8, -15, -4.5, -5], "cathedral_flags", "lib_oak_dark"),
+    rooms = [rm("hall", [-8, -5, 8, 1.3], "cathedral_flags", "pent_walnut"), rm("tower_room", [-8, -15, -4.5, -5], "cathedral_flags", "pent_walnut"),
              rm("foyer", [-8, 1.3, 8, 4.3], "marble_black", "pent_plaster"), rm("salon", [-8, 4.3, 8, 15], "pent_parquet", "pent_plaster", 7.6),
              rm("listening_room", [-4.5, -15, 7.5, -5], "pent_parquet", "pent_plaster"), rm("study", [7.5, -15, 20, -5], "pent_parquet", "pent_plaster"),
              rm("passage", [8, -5, 12, 0], "marble_black", "pent_plaster"), rm("model_room", [12, -5, 20, 0], "pent_parquet", "pent_plaster"),
@@ -43,8 +43,8 @@ def house():
              W("east_model", [20, -5], [20, 0], OUT, thickness=.3), W("east_library", [20, 0], [20, 15], OUT, windows=WINDOWS, thickness=.3),
              W("west_tower", [-8, -15], [-8, -5], OUT, thickness=.3), W("west_hall", [-8, -5], [-8, 1.3], OUT, [gap("door", 3.15, 2.4, 3.4)], thickness=.3),
              W("hall_foyer", [-8, 1.3], [8, 1.3], "pent_walnut", [gap("way", 8, 1.2, 2.2)]), W("hall_north", [-8, -5], [8, -5], OUT, [gap("way", 1.75, 1.6, 2.5)]),
-             W("hall_east", [8, -5], [8, 1.3], OUT), W("salon_west", [-8, 1.3], [-8, 15], "pent_wallpaper", height=7.6),
-             W("salon_east", [8, 1.3], [8, 15], "pent_wallpaper", [gap("library_way", 1.5, 1.6, 2.5), gap("library_wide", 9.7, 2.4, 2.7)], height=7.6),
+             W("hall_east", [8, -5], [8, 1.3], OUT), W("foyer_west", [-8, 1.3], [-8, 4.3], "pent_wallpaper"), W("salon_west", [-8, 4.3], [-8, 15], "pent_wallpaper", height=7.6),
+             W("foyer_east", [8, 1.3], [8, 4.3], "pent_wallpaper", [gap("library_way", 1.5, 1.6, 2.5)]), W("salon_east", [8, 4.3], [8, 15], "pent_wallpaper", [gap("library_wide", 6.7, 2.4, 2.7)], height=7.6),
              W("salon_brow", [-8, 4.3], [8, 4.3], "pent_walnut", [gap("open", 8, 15.7, 3.6)], height=7.6),
              W("tower_listening", [-4.5, -15], [-4.5, -5], "pent_walnut", [gap("way", 5, 3, 2.7)]), W("listening_study", [7.5, -15], [7.5, -5], "pent_wallpaper", [door("door", 5)]),
              W("study_south", [8, -5], [20, -5], "pent_walnut", [door("door", 2)]), W("library_north", [8, 0], [20, 0], "pent_walnut", [door("door", 2), gap("hidden", 8, 1.2, 2.3)]),
@@ -78,20 +78,22 @@ def build():
     stone = dict(rock="moby_rock", meters=4.0, depth=1.3)
     masonry = dict(rock="cathedral_ashlar", meters=3.2, depth=1.0, tint="#b4c6c2", bright=1.1, shine=.05)
     ground = look(-10, [
-        {"model": "b10_wood", "rock": "museum_bark", "tint": "#b9cdf0", "meters": 2.4, "depth": 1.4, "bright": 1.45, "shine": .1, "second": "odd_forest", "second_tint": "#5c6470", "second_meters": 2.6},
+        {"model": "b10_wood", "rock": "museum_bark", "tint": "#b9cdf0", "meters": 2.4, "depth": 1.4, "bright": 1.3, "shine": .02, "second": "odd_forest", "second_tint": "#4a5058", "second_meters": 2.6, "second_depth": .2},
         {"model": "b10_cliff", **stone, "tint": "#b6c4ca", "bright": 1.7, "shine": .12},
         {"model": "b10_gate", **stone, "tint": "#c6d2d8", "bright": 2.1, "shine": .15},
         {"model": "b10_shore", **stone, "tint": "#bccac8", "bright": 1.9, "shine": .25},
-        {"model": "b10_land", **stone, "tint": "#c3d2c4", "bright": 2.1, "second": "suburb_turf", "second_tint": "#b09fd8", "second_meters": 2.8},
-        {"model": "b10_walls", **masonry}, {"model": "b10_outer", **masonry}, {"model": "b10_inner", **masonry}, {"model": "b10_keep", **{**masonry, "bright": .8}}],
-        above=("#7d8f8c", .17), below=("#39423f", .13), air="#0a0d0c", glow=.55,
+        {"model": "b10_land", **stone, "tint": "#c3d2c4", "bright": 2.1, "second": "suburb_turf", "second_tint": "#8579a2", "second_meters": 2.8, "second_depth": .3},
+        {"model": "b10_walls", **masonry}, {"model": "b10_outer", **masonry}, {"model": "b10_inner", **{**masonry, "bright": .62}}, {"model": "b10_keep", **{**masonry, "bright": .52}}],
+        above=("#7d8f8c", .11), below=("#39423f", .13), air="#0a0d0c", glow=.55,
         key_a={"at": [5, 27, 33], "reach": 62, "color": "#d3dfdb", "energy": 12}, key_b={"at": [0, 6, 63], "reach": 58, "color": "#b4d6bd", "energy": 7},
         fog={"color": "#5d6f69", "density": .02, "energy": .55},
-        far={"above": ["#b4d8b6", .34], "below": ["#4d6a50", .2], "key_a": {"at": [2, 40, 196], "reach": 105, "color": "#e0f3da", "energy": 4.6},
-             "key_b": {"at": [0, 10, 186], "reach": 72, "color": "#c2ecc2", "energy": 8.5}, "fog": {"color": "#94ad95", "density": .012, "energy": .5}})
+        far={"above": ["#a9d2ae", .24], "below": ["#3f5a43", .14], "key_a": {"at": [2, 40, 196], "reach": 105, "color": "#e0f3da", "energy": 4.6},
+             "key_b": {"at": [0, 10, 186], "reach": 72, "color": "#c2ecc2", "energy": 6.5}, "fog": {"color": "#94ad95", "density": .012, "energy": .5}})
     rooms, walls, house_props, lights = house()
 
-    props = [ground, P("scene", "b10_scene", 0, 0), P("act", "b10_ferry", 0, 0), P("guide", "b10_lamp", .9, 11.2, 188, 0), gate(-10, 1, (0, PLACES["on"]), 180),
+    props = [ground, P("scene", "b10_scene", 0, 0), P("act", "b10_ferry", 0, 0), P("guide", "b10_lamp", .9, 11.2, 188, 0), gate(-10, 1, (0, PLACES["on"]), 180, stone="#4a5146"),
+             P("canto_1", "finale_canto", -2.5, 5.0, 80, -.02, part="inferno", canto=1), P("canto_2", "finale_canto", -3.2, 20.5, 80, -.6, part="inferno", canto=2),
+             P("canto_3", "finale_canto", 3.7, 55.0, 268, -3.05, part="inferno", canto=3, key_a=0.0, ink="#ffffff", stone="#8c8f8a"), P("canto_4", "finale_canto", 3.0, 180.5, 205, -.03, part="inferno", canto=4, stone="#a9afa4"),
              P("poets", "b10_circle", -6.2, 196.5, 0, .02),
              P("master", "b10_figure", -11.2, 206.0, 70, .02, figure="b10_master", seat=.42), P("listener_1", "b10_figure", -9.0, 207.6, -120, .02, figure="b10_listener"),
              P("listener_2", "b10_figure", -8.8, 204.9, -75, .02, figure="b10_poet_b"), P("alone", "b10_figure", 4.6, 184.6, 205, .02, figure="b10_alone"),
@@ -102,7 +104,7 @@ def build():
           ("shore", (0, 53), 180, -4, e(-2.7)), ("jetty", (0, 61.4), 195, -8, e(-3.4)), ("back", (1.5, 64.5), 20, 9, e(-3.4)), ("neutrals", (-6, 57.5), 75, 3, e(-3.2)),
           ("river", (2.7, 80), 180, 2, e(-3.9)), ("far", (2.7, 106), 180, 4, e(-3.9)), ("beach", (0, 124), 180, 5, e(-3.4)), ("walls", (0, 131), 180, 7, e(-2.8)), ("gates", (0, 138.4), 180, 6, e(-2.7)),
           ("between", (.4, 155), 180, 4, e(-1.4)), ("lawn", (0, 177), 180, 2), ("poets", (-6.2, 192), 180, -2), ("keep", (0, 190), 215, 6), ("door_house", (4.5, 209), 270, 2), ("from_south", (9, 233), 330, 6),
-          ("on", (0, 228), 180, 3), ("look_back", (0, 214), 0, 4),
+          ("stone_1", (.2, 4.4), 105, -8), ("stone_2", (-.6, 19.0), 120, -8, e(-.5)), ("stone_3", (1.6, 53.6), 238, -8, e(-2.7)), ("stone_4", (1.6, 177), 205, -4), ("on", (0, 228), 180, 3), ("look_back", (0, 214), 0, 4),
           ("hall", at(-7, -1.85), 270, 0), ("tower", at(-6.2, -6), 0, -3), ("listening", at(-3.8, -10), 262, -4), ("study", at(8.6, -10), 270, -4), ("model", at(12.8, -.7), 300, -8), ("library", at(9.2, 3), 235, -2), ("library_window", at(14, 6), 235, 0),
           ("salon", at(-6.6, 3), 215, 4), ("piano", at(0, 7.4), 130, -5), ("salon_window", at(2, 8), 180, 8))
     level(-10, 3.6, rooms, elevator_core("cathedral_ashlar") + walls, props + house_props, lights, kinds=kinds, baseboard="pent_brass", walls_hide=True)

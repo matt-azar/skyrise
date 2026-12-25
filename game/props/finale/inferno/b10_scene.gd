@@ -16,12 +16,16 @@ const DATA := "res://data/finale/b10.json"
 const CUT := "res://art/pictures/finale/b10_words.png"
 const CARVED := "res://art/models/finale_rock/%s.glb"
 const PATCH := 12.0 # Many small things are drawn by the patch, so that those behind the player cost nothing.
+const BEHIND_THE_GATE := Vector2(0.0, 1.0) # The light in the wood doesn't reach the shore.
+const STACKS: Array[Vector4] = [Vector4(9.5, 73, 0.4, 1.0), Vector4(-6, 78, 2.1, 1.35), Vector4(12.5, 82, 3.6, 1.7), Vector4(-11, 85, 5.0, 1.0), Vector4(7.5, 89, 1.2, 0.75), Vector4(-5, 93.5, 4.1, 1.1),
+	Vector4(11, 97, 2.7, 1.5), Vector4(-9, 101, 0.9, 1.7), Vector4(8, 106, 5.6, 0.9), Vector4(-12, 109, 3.0, 1.3)] # x, z, turn, size.
 const STEP := 0.55 # Meters between two rings on the stream.
 
 var river := ShaderMaterial.new()
 var stream := ShaderMaterial.new()
 var mist: Array[ShaderMaterial] = []
 var heaven := ShaderMaterial.new()
+var gloom := ShaderMaterial.new() # The same over the wood and the river, with no light in it.
 
 var _data: Dictionary
 var _near: Node3D
@@ -50,23 +54,25 @@ func _ready() -> void:
 	_cut_words()
 	_hang_doors()
 	await FloorManager.breathe(self)
-	var ash := FinaleFigures.stone(Color("#5f645e"), 0.85, 0.0, 0.1)
-	ash.set_shader_parameter(&"rim", 0.05)
+	var ash := FinaleFigures.stone(Color("#4d524c"), 0.85, 0.0, 0.1)
+	ash.set_shader_parameter(&"seen", BEHIND_THE_GATE)
 	_stand(_data.waiting, ["b10_wait_a", "b10_wait_b", "b10_wait_c"], ash, _near)
 	_stand(_data.running, ["b10_runner_a", "b10_runner_b"], ash, _near)
 	_raise_banner()
-	var pale := FinaleFigures.stone(Color("#7b8479"), 0.8, 0.0, 0.12)
+	var pale := FinaleFigures.stone(Color("#5a6257"), 0.8, 0.0, 0.12)
 	_stand(_data.ghosts, ["b10_wait_a", "b10_wait_b", "b10_wait_c"], pale, _far)
 	await FloorManager.breathe(self)
 	_pour_water()
 	_blow_mist()
 	await FloorManager.breathe(self)
 	_grow_lawn()
-	var sky := part(_dome(), Vector3(6, -6, 200), _far)
-	heaven.shader = HEAVEN
-	sky.material_override = heaven
-	sky.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	sky.sorting_offset = -100.0
+	for over: Array in [[heaven, Vector3(6, -6, 200), _far], [gloom, Vector3(0, -6, 45), _near]]:
+		var sky := part(_dome(), over[1], over[2])
+		(over[0] as ShaderMaterial).shader = HEAVEN
+		sky.material_override = over[0]
+		sky.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		sky.sorting_offset = -100.0
+	gloom.set_shader_parameter(&"high", Color("#060908"))
 
 
 ## Puts a small thing carved by tools/finale/rock.py under a node.
@@ -116,7 +122,7 @@ func _grow_crowns() -> void:
 	sample.free()
 	var paint := ShaderMaterial.new()
 	paint.shader = TWIG
-	paint.set_shader_parameter(&"color", Color("#4c4e49"))
+	paint.set_shader_parameter(&"color", Color("#24262a"))
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 5
 	var places: Array[Transform3D] = []
@@ -128,10 +134,12 @@ func _grow_crowns() -> void:
 
 
 func _build_jetties() -> void:
-	var stone := FinaleFigures.stone(Color("#6f746c"), 0.85, 0.0, 0.2)
 	for far: bool in [false, true]:
 		var jetty := pivot(Vector3(0, 0, _data.far_landing if far else _data.landing), _far if far else _near)
 		jetty.rotation.y = PI if far else 0.0
+		var stone := FinaleFigures.stone(Color("#4a4e48") if far else Color("#454a45"), 0.6, 0.0, 0.2)
+		stone.set_shader_parameter(&"seen", Vector2(0.5, 0.5) if far else BEHIND_THE_GATE)
+		stone.set_shader_parameter(&"shine", 0.25)
 		carved("b10_pier", stone, jetty)
 		var top := CollisionShape3D.new()
 		var shape := BoxShape3D.new()
@@ -150,7 +158,7 @@ func _cut_words() -> void:
 	paint.shader = WORDS
 	paint.set_shader_parameter(&"depth", load(CUT))
 	paint.set_shader_parameter(&"rock_color", load("res://art/textures/moby_rock/color.jpg"))
-	paint.set_shader_parameter(&"tint", Color("#c9d3d6"))
+	paint.set_shader_parameter(&"tint", Color("#f4faf8"))
 	stone.material_override = paint
 
 
@@ -190,11 +198,21 @@ func _stand(rows: Array, kinds: Array[String], material: Material, under: Node3D
 		_scatter(FinaleFigures.mesh(kinds[kind]), places, material, under, 0.0)
 
 
+## The patches of those who wait on the near shore, and of the crowns in the wood.
+func crowds() -> Array[Node]:
+	return _near.find_children("*", "MultiMeshInstance3D", false, false)
+
+
+## The patches of those before the castle.
+func ghosts() -> Array[Node]:
+	return _far.find_children("*", "MultiMeshInstance3D", false, false).filter(func(patch: Node3D) -> bool: return patch.position.z < 145.0)
+
+
 func _raise_banner() -> void:
 	var first: Array = _data.running[0]
 	var at := Vector3(float(first[1]) + 2.4, float(first[2]), first[3])
 	var pole := part(Blocks.cylinder_mesh(Vector3(0.07, 5.2, 0.07), "wood"), at + Vector3(0, 2.6, 0), _near)
-	pole.material_override = FinaleFigures.stone(Color("#5a5850"), 0.8)
+	pole.material_override = FinaleFigures.stone(Color("#3a3832"), 0.8)
 	pole.rotation.z = -0.14
 	var cloth := PlaneMesh.new()
 	cloth.size = Vector2(3.4, 1.5)
@@ -207,7 +225,7 @@ func _raise_banner() -> void:
 	flag.rotation.y = PI
 	var paint := ShaderMaterial.new()
 	paint.shader = BANNER
-	paint.set_shader_parameter(&"color", Color("#6c6e64"))
+	paint.set_shader_parameter(&"color", Color("#3b3d38"))
 	flag.material_override = paint
 
 
@@ -218,6 +236,14 @@ func _pour_water() -> void:
 	var water := part(sheet, Vector3(0, _data.water, 92))
 	water.material_override = river
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var wet := FinaleFigures.stone(Color("#33383a"), 0.5, 0.0, 0.0)
+	wet.set_shader_parameter(&"shine", 0.5)
+	wet.set_shader_parameter(&"seen", Vector2(0.4, 1.0))
+	for at: Vector4 in STACKS:
+		var rock := pivot(Vector3(at.x, _data.water, at.y))
+		rock.rotation.y = at.z
+		rock.scale = Vector3.ONE * at.w
+		carved("b10_stack", wet, rock)
 	var brook := PlaneMesh.new()
 	brook.size = Vector2(72, 6.4)
 	brook.subdivide_width = 24
@@ -257,7 +283,7 @@ func _grow_lawn() -> void:
 		var paint := ShaderMaterial.new()
 		paint.shader = GRASS
 		if kind == 1:
-			paint.set_shader_parameter(&"tip", Color("#6f786a"))
+			paint.set_shader_parameter(&"tip", Color("#565e50"))
 			paint.set_shader_parameter(&"tall", 0.55)
 		var places: Array[Transform3D] = []
 		for spot: Array in _data.grass if kind == 0 else _data.flowers:
