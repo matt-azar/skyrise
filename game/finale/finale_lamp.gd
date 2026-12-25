@@ -43,6 +43,7 @@ func weaken(step: int) -> void:
 
 func go_out() -> void:
 	is_going_out = true
+	Sounds.play(self, "finale_lamp_out", Vector3.ZERO, -10.0)
 	var tween := create_tween()
 	tween.tween_method(_shine, _strength, 0.0, 5.0).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(self, "position:y", AT.y - 0.5, 1.5)

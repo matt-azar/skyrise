@@ -11,8 +11,10 @@ uniform float bright = 1.0; // Lifts a dark texture.
 uniform float meters = 3.0; // How wide the texture is.
 uniform float second_meters = 2.0;
 uniform float depth = 1.0;
+uniform float second_depth = 1.0; // Of that, where the second texture shows.
 uniform float roughness : hint_range(0.0, 1.0) = 0.9;
 uniform float second_roughness : hint_range(0.0, 1.0) = 0.9;
+uniform vec2 seen = vec2(0.0); // Of the key lights, at least. For loose stones, which have no shadows painted in.
 uniform float shine = 0.0; // Wet or polished: the keys glint on it.
 
 varying vec3 place;
@@ -39,14 +41,15 @@ void fragment() {
 	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
 	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
 	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
-	vec3 bent = n + depth * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z);
-	bent = normalize(bent);
 	float second = 1.0 - smoothstep(0.35, 0.65, COLOR.a + (dot(near, vec3(0.333)) - 0.4) * 0.5);
+	vec3 bent = n + depth * mix(1.0, second_depth, second) * (vec3(0.0, bump_x.y, bump_x.x) * w.x + vec3(bump_y.x, 0.0, bump_y.y) * w.y + vec3(bump_z.x, bump_z.y, 0.0) * w.z);
+	bent = normalize(bent);
 	color = mix(color, three(second_color, place / second_meters, w) * second_tint.rgb, second);
-	vec3 light = finale_light(place, bent, COLOR.r, COLOR.gb, 0.12);
+	vec2 reaches = max(COLOR.gb, seen);
+	vec3 light = finale_light(place, bent, COLOR.r, reaches, 0.12);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 way = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - place);
-	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 40.0) * shine * COLOR.g * exp(-distance(CAMERA_POSITION_WORLD, place) * 0.09);
+	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 40.0) * shine * reaches.x * exp(-distance(CAMERA_POSITION_WORLD, place) * 0.09);
 	ALBEDO = color;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(roughness, second_roughness, second);

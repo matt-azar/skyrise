@@ -19,6 +19,12 @@ def build():
 
     first, y0, yaw0 = on(5)
     last, y1, yaw1 = on(476)
-    looks(-11, seen("start", 14, -35, 2), seen("gust", 92, -12, -2), seen("middle", 240, -80, -10), seen("up", 300, -60, 35), seen("end", 440, -10, 0))
-    level(-11, 30, [], [], [ground, gate(-11, -1, first, yaw0 % 360, y0, guards=False), gate(-11, 1, last, (yaw1 + 180) % 360, y1, guards=False), P("act", "b11_wind", 0, 0)], [],
+    # The canto stands against the wall, before the first wind, and looks at whoever comes in.
+    canto_at, canto_y, canto_yaw = on(27, 16.9)
+    canto_yaw += 180 + 50
+    a = math.radians(canto_yaw)
+    before = lambda far: (canto_at[0] + math.sin(a) * far, canto_at[1] + math.cos(a) * far)
+    looks(-11, ("canto", before(1.5), canto_yaw, -20, canto_y + 1.67), ("canto_far", on(12, 15.5)[0], on(12)[2] + 180 - 30, -4, on(12)[1] + 1.67), seen("start", 14, -35, 2), seen("gust", 92, -12, -2), seen("middle", 240, -80, -10), seen("up", 300, -60, 35), seen("end", 440, -10, 0))
+    level(-11, 30, [], [], [ground, gate(-11, -1, first, yaw0 % 360, y0, guards=False), gate(-11, 1, last, (yaw1 + 180) % 360, y1, guards=False), P("act", "b11_wind", 0, 0),
+                          P("canto_5", "finale_canto", *canto_at, canto_yaw % 360, canto_y, part="inferno", canto=5)], [],
           kinds={"b11_wind": {"script": "res://game/props/finale/inferno/b11_wind.gd", "boxes": []}})

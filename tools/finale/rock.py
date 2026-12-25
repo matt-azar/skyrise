@@ -218,7 +218,7 @@ def carve(name, place, bounds, cell=0.25, keys=(), faces=60000, solid=None, chun
     if paint is not None:
         color[:, 3] = np.clip(paint(v, n), 0, 1)
     parts = []
-    where = np.floor(v[f].mean(1)[:, [0, 2]] / chunk).astype(int)
+    where = np.floor(v[f].mean(1)[:, [0, 2]] / chunk + (0.5 if chunk >= 1000 else 0)).astype(int) # 1000 keeps a small thing whole.
     for spot in np.unique(where, axis=0):
         mine = f[(where == spot).all(1)]
         used, back = np.unique(mine, return_inverse=True)
