@@ -57,7 +57,6 @@ func test_inferno_weight_brings_back_who_falls() -> void:
 
 
 func test_inferno_weight_stays_broken() -> void:
-	Building.with_finale = true
 	await start_finale(-13)
 	Facts.put("finale:act:-13", true, ["finale"])
 	await go_to(-12)

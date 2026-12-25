@@ -43,6 +43,21 @@ func _exit_tree() -> void:
 		_world.environment = _before
 
 
+func _process(_delta: float) -> void:
+	RenderingServer.global_shader_parameter_set(&"finale_clock", Time.get_ticks_msec() / 1000.0)
+
+
+## Tells the sky's shader something. Not when it is the same as before: any word to a sky has its light worked out
+## again for all that mirrors it, frame after frame.
+func tell_sky(id: StringName, value: float) -> void:
+	if air == null or air.sky == null:
+		return
+	var paint := air.sky.sky_material as ShaderMaterial
+	var before: Variant = paint.get_shader_parameter(id)
+	if before == null or absf(float(before) - value) > 0.002:
+		paint.set_shader_parameter(id, value)
+
+
 ## Changes one of the lights: "key_a", "key_b", "above" or "below".
 func shine(which: String, color: Color, energy: float) -> void:
 	var id: String = {"above": "finale_sky", "below": "finale_ground"}.get(which, "finale_%s_color" % which)

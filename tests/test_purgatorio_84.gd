@@ -75,7 +75,6 @@ func test_purgatorio_sacrifice_when_the_game_was_closed_midway() -> void:
 
 
 func test_purgatorio_sacrifice_with_nothing_visited() -> void:
-	Building.with_finale = true
 	await start_game()
 	Save.data["facts"] = {}
 	Facts.restore({})
@@ -126,7 +125,6 @@ func test_purgatorio_dust_things_to_find() -> void:
 
 
 func _start_in_love() -> void:
-	Building.with_finale = true
 	await start_finale(83)
 	for id: String in LOVED:
 		Facts.put(Finale.SECONDS + id, LOVED[id], ["floor_seconds"])

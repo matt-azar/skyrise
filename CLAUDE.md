@@ -107,7 +107,6 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - On Medium and Low, `LampLight` (`game/core/lamp_light.gd`) lights whatever the bake left out from a grid, and the floor's baked lamps aren't drawn. If a script switches or dims lamps from the floor's data, add the floor to its `SWITCHED`. Make big loose things in patches of a few meters: one longer than `lamps_from` in `Settings.GRAPHICS` keeps every lamp near it.
 - Never `preload` a scene or a model (`.tscn`, `.glb`, `.gltf`) in a script, or `load` one into a static variable where it is declared. Godot compiles one script at a time, and one that waits there for a file another thread is reading can hold up both forever, so the floor never arrives. Keep the path in a constant, `load` it in `_ready`, `prepare()` or another function, and add it to the floor's list in `data/loads.json`, which reads it ahead. `tests/test_data.gd` checks this. Shaders, scripts, pictures and sounds can be preloaded.
 - Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
-- Don't `preload` a model or scene (`.glb`, `.tscn`) at the top of a prop's script. Godot reads it while it holds the lock on all scripts, and other threads that need the lock can then wait forever: level 82 once stuck in the elevator that way. Keep the path, and `load()` it in `prepare()` or `_ready`.
 - Give a sun or skylight of your own `sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY`. Otherwise it is part of the sky, and Godot draws the sky's light again for every room's reflection, which holds up a frame by about 50 ms on Intel graphics. `tests/test_data.gd` checks that `sky_mode` is set.
 - `game/start.gd` is the loading screen. It must not name the game's larger classes, or Godot reads them all before drawing it. Behind it the 3D view is off until `Game._look_around` draws the first view on every side. `scripts/bench --startup [LEVEL]` measures starting.
 - `QuickScenes` reads generated scenes from binary copies in `.godot/quick_scenes`, some 20 times as fast as the text. A copy is named after its text, so it can't be out of date. The game makes a floor's copies as it first loads it, and `scripts/quicken` makes all that are missing (`./play` runs it in the background). `scripts/quicken --check` compares every copy with its text. Never commit copies.
@@ -208,7 +207,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 ## Penthouse
 
-- Levels 80 and 81. Edit `data/floors/penthouse.json` and `data/props/penthouse_<area>.json`. Scripts are in `game/props/penthouse/`, and the tests start with `enter("Prop")` from `tests/penthouse_suite.gd`.
+- Closed: the finale has its levels. Its props still furnish Limbo's castle (B10) and other floors, so its floor and tests stay in the repository. Edit `data/floors/penthouse.json` and `data/props/penthouse_<area>.json`. Scripts are in `game/props/penthouse/`, and the tests start with `enter("Prop")` from `tests/penthouse_suite.gd`.
 - Pictures are `salon_picture` with a `texture`, `title`, `width` and `height`. The museum pictures come from `tools/assets/penthouse_collection.py`, CC0 only.
 
 ## TV studio
@@ -369,7 +368,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 ## The Divine Comedy
 
 - The end of the game, 25 floors: `inferno_1` to `_9` (B10 to B18), `purgatorio_1` to `_7` (80 to 86) and `paradiso_1` to `_9` (87 to 95). Read `docs/divine_comedy.md` before changing it: it has the look, the rules for an act and what each level is.
-- Until it is finished it is only in the building with `./play --finale` (`Building.with_finale`), and the penthouse is on 80 and 81. Its levels are under `"finale"` in `data/building.json`, not `"stops"`.
+- The way opens when every other level has been visited. `./play --finale` tries it out at once, with a save of its own. Its levels are under `"finale"` in `data/building.json`, not `"stops"`. After a change to `game/finale/`, run `scripts/test finale_route`, which plays the whole way.
 - `python3 tools/floors/inferno.py`, `purgatorio.py` and `paradiso.py` write the floors, with `finale_kit.py` and a file for each level such as `inferno_b11.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/finale/<set>/`, and tests extend `FinaleSuite`.
 - `Finale.of(node)` is the route: what is done, the elevator, the lamp and the marks. `finish(level)` ends a level's act. An act extends `FinaleAct`, and a way between levels is a `FinaleGate`.
 - Here story does decide where the player can go. It is the only place.
@@ -411,6 +410,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - For anything visible, run `scripts/shots` and look at the pictures.
 - A shader must never give an invalid value. `normalize` of a zero vector, such as crossed screen steps on a face seen edge on, or a division by zero paints a whole room black through its reflection. After changing shaders, run `scripts/reflections FLOOR` on the GTX: it checks every room and names the cause.
 - In a shader's cloud or grain, take the corners of a cell as `hash(floor(i + vec2(1, 0) + 0.5))`. Without the `floor`, the GTX rounds neighboring cells differently and the cells show as rectangles. Intel doesn't show it.
+- A `shader_type sky` must not read `TIME`, and a script must not set its values again in every frame: Godot then works out the sky's light for all that mirrors it each time, which took a third of a level's time. In the finale use `finale_clock` and `FinaleGround.tell_sky`. `tests/test_data.gd` checks for `TIME`.
 - `COLOR` and other values from a mesh's points can run past 0 and 1 on thin edges. Clamp them before a `sqrt`, a `pow` or anything that sets an exponent: one invalid pixel shows as a big white spot where a level glows. `scripts/reflections` doesn't find these.
 - The finale's shaders read soft noise from a picture on Medium and Low: begin a new `cloud` with `if (grain_is_read()) { return grain_read(p); }` from `game/finale/finale_grain.gdshaderinc`. `scripts/bench --parts=purgatorio_5_up --finale --graphics=low` names what each shader costs in a view.
 - `scripts/test`, `shots`, `bench`, `bake` and `generate` use their own data folder and never touch Matt's save. `./play` uses the real one.

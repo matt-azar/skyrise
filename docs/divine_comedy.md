@@ -2,7 +2,9 @@
 
 The end of the game: nine levels down, seven up, nine more up. **Inferno** is B10 to B18 (levels -10 to -18), **Purgatorio** 80 to 86 and **Paradiso** 87 to 95. Each level is a floor of its own: `inferno_1` to `inferno_9`, `purgatorio_1` to `purgatorio_7`, `paradiso_1` to `paradiso_9`.
 
-Until all of it is finished it exists only with `./play --finale`, which has its own save, starts on B10 and borrows the visits of the real one. **Page Down** finishes a level's act and goes on, **Page Up** goes back. The penthouse is on 80 and 81 until then.
+It stands in the building since the penthouse closed. `./play --finale` tries it out at once: it has its own save, starts on B10 and borrows the visits of the real one. There, **Page Down** finishes a level's act and goes on, and **Page Up** goes back. The penthouse's floor stays in the repository for its props, which Limbo's castle and other floors use, and for their tests. Saves from before forget its two levels (`"closed"` in `data/building.json`).
+
+`tests/test_finale_route.gd` plays the whole way, each level by its own test, in one game that is closed and started again on the way. Run it after any change to `game/finale/`.
 
 ## What Matt asked for
 
