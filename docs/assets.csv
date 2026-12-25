@@ -5906,3 +5906,17 @@ art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audi
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_stars/figures.png,"The figures of the constellations, from Albrecht Dürer's maps of the northern and southern sky (1515), National Gallery of Art, objects 43181 and 43182. Redrawn on a globe by tools/finale/p94_sky.py",https://www.nga.gov/artworks/43181,"National Gallery of Art, Washington",CC0
+art/textures/finale_stars/names.png,"The figures of the constellations, from Albrecht Dürer's maps of the northern and southern sky (1515), National Gallery of Art, objects 43181 and 43182. Redrawn on a globe by tools/finale/p94_sky.py",https://www.nga.gov/artworks/43181,"National Gallery of Art, Washington",CC0
+art/textures/finale_stars/signs.png,"The figures of the constellations, from Albrecht Dürer's maps of the northern and southern sky (1515), National Gallery of Art, objects 43181 and 43182. Redrawn on a globe by tools/finale/p94_sky.py",https://www.nga.gov/artworks/43181,"National Gallery of Art, Washington",CC0
+art/textures/finale_stars/milky_way.png,Drawn by tools/finale/p94_sky.py,Made for Skyrise,Skyrise,Own work
+data/finale/p94_stars.bin,"Places, brightness and colors of 9,096 stars from the Yale Bright Star Catalogue, 5th edition, and 42,000 faint ones of our own along the Milky Way. Written by tools/finale/p94_sky.py",http://tdc-www.harvard.edu/catalogs/bsc5.html,"Hoffleit and Warren, Yale University",Public domain
+art/models/finale_paradiso/tower.glb,"The building itself, small. Made by tools/finale/p94_tower.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_paradiso/ring.glb,The gilded band of the zodiac. Made by tools/finale/p94_ring.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_answer.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_begin.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_light.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_push.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d94_window.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d94_heaven.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d94_turning.ogg,Made by tools/audio/finale_94.py,Made for Skyrise,Skyrise,Own work

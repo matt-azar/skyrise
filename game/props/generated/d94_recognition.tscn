@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 24f3fd6cd3c5719b1d8b27ce8492415c as ce95125834fd6775111ce58c8f5fcf08
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d94_recognition.gd" id="ext_1"]
+
+[node name="D94Recognition" type="StaticBody3D" unique_id=996502502]
+script = ExtResource("ext_1")
