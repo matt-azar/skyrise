@@ -2156,6 +2156,18 @@ art/textures/deep_rock/,rock_face,https://polyhaven.com/a/rock_face,Greg Zaal an
 art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling and stains drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
 art/sounds/yellow_*.ogg and loop_yellow_*.ogg,Sounds of the thirteenth floor made by tools/audio/yellow.py,Made for Skyrise,Skyrise,Own work
 art/textures/airport/,"Carpet, terrazzo, wall panels, board letters, signs and posters, drawn by tools/airport/art.py",Made for Skyrise,Skyrise,Own work
+art/textures/airport/ (grains),"Vinyl, laminate, cardboard, brushed metal and studded rubber, made by tools/airport/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/airport/oak.jpg,"oak_veneer_01 with most of its color taken out, by tools/airport/textures.py",https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
+art/models/airport_seats/,"Rows of linked airport seats, made by tools/airport/models/seats.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_cases/,"Ten pieces of luggage, made by tools/airport/models/cases.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_contents/,"What is in the suitcases, made by tools/airport/models/contents.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_desks/,"Counters, desks, a terminal and a microphone, made by tools/airport/models/desks.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_walkway/,"A moving walkway, made by tools/airport/models/moving.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_carousel/,"A baggage carousel, made by tools/airport/models/moving.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_security/,"An X-ray machine, a metal detector and a rope, made by tools/airport/models/security.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_phones/,"A pay phone, its hood and a courtesy phone, made by tools/airport/models/machines.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_machines/,"A vending machine, drinking fountains, a bin, an ashtray and a viewer, made by tools/airport/models/machines.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_rooms/,"Columns, doors, a jet bridge, shelves, lockers and furniture, made by tools/airport/models/rooms.py",Made for Skyrise,Skyrise,Own work
 art/sounds/airport_bite.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
 art/sounds/airport_button.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
 art/sounds/airport_buzzer.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
