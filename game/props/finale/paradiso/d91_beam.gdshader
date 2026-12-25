@@ -47,7 +47,7 @@ void fragment() {
 	float stop = way.z < -0.0001 ? max((-ground - from.z) / way.z, 0.0) : 100000.0;
 	float aslant = max(1.0 - way.y * way.y, 0.0006);
 	float middle = -dot(from.xz, way.xz) / aslant; // Where the way passes nearest to the core.
-	float slant = sqrt(aslant);
+	float slant = sqrt(max(aslant, 0.0));
 	float s_middle = clamp(from.y + way.y * max(middle, 0.0) + half_long + begin, begin, begin + half_long * 2.0);
 	float broad = mix(7.5, 3.2, sqrt(clamp(s_middle / whole, 0.0, 1.0)));
 	float reach = broad * 2.4 / slant;
@@ -71,8 +71,8 @@ void fragment() {
 			vec3 p = from + way * k;
 			float s = p.y + half_long + begin;
 			float u = clamp(s / whole, 0.0, 1.0);
-			float wide = mix(7.5, 3.2, sqrt(u));
-			float inner = mix(3.4, 1.4, sqrt(u));
+			float wide = mix(7.5, 3.2, sqrt(max(u, 0.0)));
+			float inner = mix(3.4, 1.4, sqrt(max(u, 0.0)));
 			float r2 = dot(p.xz, p.xz);
 			float much = along(s) * near_eye(k) * seen * size;
 			float cloud = texture(dust, vec2(s * 0.017 - t * 0.0035, p.x * 0.06 + p.z * 0.045)).r;

@@ -19,7 +19,7 @@ void fragment() {
 	vec3 way = normalize(own);
 	vec2 uv = heaven_uv(vec3(way.x, -way.z, way.y));
 	float px = max(length(dFdx(way)), length(dFdy(way)));
-	vec3 ink = textureLod(figures, uv, max(log2(px * 6144.0 / TAU), 0.0)).rgb;
+	vec3 ink = textureLod(figures, uv, max(log2(max(px * 6144.0 / TAU, 1e-6)), 0.0)).rgb;
 	vec3 light = finale_light(at, n, 1.0, vec2(1.0), 0.25);
 	vec3 mirrored = heaven_mirror(reflect(-view, n), 3.0);
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 3.5);

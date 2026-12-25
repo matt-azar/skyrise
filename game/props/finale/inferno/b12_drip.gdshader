@@ -21,7 +21,7 @@ void vertex() {
 }
 
 void fragment() {
-	float y = sqrt(UV.y + 0.02) * high * 1.6; // It falls faster and faster.
+	float y = sqrt(max(UV.y + 0.02, 0.0)) * high * 1.6; // It falls faster and faster.
 	float x = (UV.x - 0.5 + (b12_cloud(vec2(own * 30.0, y * 0.7 - TIME * 2.6)) - 0.5) * 0.35 * UV.y) * 2.0;
 	float broken = smoothstep(0.42 + 0.25 * UV.y, 0.95, b12_cloud(vec2(x * 1.5 + own * 9.0, y * 2.2 - TIME * 7.0)) + 0.35 * (1.0 - UV.y));
 	float shape = smoothstep(1.0, 0.0, abs(x)) * mix(1.0, broken, smoothstep(0.0, 0.2, UV.y));

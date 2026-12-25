@@ -16,7 +16,7 @@ void vertex() {
 	glow = UV2.x;
 	vec3 along = normalize(MODEL_MATRIX[2].xyz);
 	float head = UV.x;
-	at += normalize(cross(along, to) + vec3(1e-12)) * (UV.y * 2.0 - 1.0) * (0.02 + 0.30 * head * head * sqrt(1.0 - head) + far * 0.0025);
+	at += normalize(cross(along, to) + vec3(1e-12)) * (UV.y * 2.0 - 1.0) * (0.02 + 0.30 * head * head * sqrt(max(1.0 - head, 0.0)) + far * 0.0025);
 	at.y += sin(head * 9.0 + TIME * 5.0) * 0.10 * (1.0 - head);
 	if (glow > 0.5) {
 		vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), to) + vec3(1e-12));
@@ -27,7 +27,7 @@ void vertex() {
 
 void fragment() {
 	float across = 1.0 - abs(UV.y * 2.0 - 1.0);
-	float tail = pow(UV.x, 3.0) * smoothstep(1.0, 0.94, UV.x);
+	float tail = pow(abs(UV.x), 3.0) * smoothstep(1.0, 0.94, UV.x);
 	float light = tail * (pow(abs(across), 6.0) * 3.0 + pow(abs(across), 2.0) * 0.4) * (0.88 + 0.12 * sin(UV.x * 60.0 - TIME * 30.0));
 	if (glow > 0.5) {
 		float r = length(UV * 2.0 - 1.0);

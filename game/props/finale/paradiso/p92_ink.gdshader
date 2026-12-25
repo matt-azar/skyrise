@@ -24,8 +24,8 @@ void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 to = reflect(-view, n);
 	float edge = 0.05 + 0.95 * pow(abs(1.0 - max(dot(n, view), 0.0)), 5.0);
-	float turn = atan(p.y, p.x) + log(r + 0.4) * 2.4 - TIME * 0.05;
-	float swirl = texture(waves, vec2(turn / TAU * 3.0, log(r + 0.3) * 0.6)).x;
+	float turn = atan(p.y, p.x) + log(max(r + 0.4, 1e-6)) * 2.4 - TIME * 0.05;
+	float swirl = texture(waves, vec2(turn / TAU * 3.0, log(max(r + 0.3, 1e-6)) * 0.6)).x;
 	float dust = smoothstep(0.52, 0.62, swirl) * smoothstep(4.1, 2.6, r);
 	vec3 color = mix(vec3(0.004, 0.010, 0.055), vec3(0.012, 0.038, 0.19), smoothstep(0.3, 0.7, swirl));
 	color += vec3(0.85, 0.55, 0.18) * dust * 0.16;

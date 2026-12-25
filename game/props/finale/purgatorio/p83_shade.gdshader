@@ -38,7 +38,7 @@ void vertex() {
 		float b = dot(body.xz, d);
 		float c = dot(body.xz, body.xz) - (behind + 0.012) * (behind + 0.012);
 		float inside = b * b - a * c;
-		far = inside > 0.0 && b < 0.0 ? (-b - sqrt(inside)) / a : 40.0;
+		far = inside > 0.0 && b < 0.0 ? (-b - sqrt(max(inside, 0.0))) / a : 40.0;
 	} else {
 		far = (body.y - ground - 0.02) / way.y;
 	}

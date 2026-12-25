@@ -49,10 +49,13 @@ void fragment() {
 	vec3 color = mix(vec3(tone), mix(vec3(gray), near, 0.12), mix(0.66, 0.3, away)) * tint.rgb * bright;
 	// Leaf holds on in patches, and shows the grain of the stone under it.
 	vec3 q = place / second_meters;
-	vec3 old = three(second_color, q, w);
-	float worn = dot(old, vec3(0.333));
-	float fine = dot(three(rock_color, p * 2.7 + 0.2, w), vec3(0.333)) * 0.5;
-	float gilt = smoothstep(0.52, 0.64, (1.0 - COLOR.a) * 0.95 + (worn - 0.13) * 1.6 - (fine - 0.05) * 3.5 - 0.10);
+	float worn = 0.0;
+	float gilt = 0.0;
+	if (COLOR.a < mix(0.97, 1.1, finale_detail)) { // On Low plain stone doesn't look for it.
+		worn = dot(three(second_color, q, w), vec3(0.333));
+		float fine = dot(three(rock_color, p * 2.7 + 0.2, w), vec3(0.333)) * 0.5;
+		gilt = smoothstep(0.52, 0.64, (1.0 - COLOR.a) * 0.95 + (worn - 0.13) * 1.6 - (fine - 0.05) * 3.5 - 0.10);
+	}
 	vec3 bent = normalize(n + depth * (1.0 - 0.85 * away) * mix(1.0, second_depth, gilt) * three_bump(rock_normal, p, w));
 	color = mix(color, second_tint.rgb * mix(0.25, 1.6, clamp(worn * 3.0, 0.0, 1.0)) * 0.45, gilt);
 	// Bedding: dark seams that follow the layers, as an engraver would draw them.

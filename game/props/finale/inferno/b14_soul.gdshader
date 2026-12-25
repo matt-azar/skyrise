@@ -25,10 +25,12 @@ varying vec3 own_normal;
 varying float shape;
 varying float ends; // Sawn across the grain.
 varying flat vec3 reaches;
+varying flat float likeness; // 1 for what hangs upside down under the water, which is seen only through ripples.
 
 void vertex() {
 	reaches = crowd > 0.5 ? INSTANCE_CUSTOM.rgb : seen;
 	float over = sign(determinant(mat3(MODEL_MATRIX)));
+	likeness = over < 0.0 ? 1.0 : 0.0;
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	if (over < 0.0) {
@@ -57,10 +59,16 @@ void fragment() {
 	vec3 q = inside * mix(vec3(13.0), vec3(16.0, 2.2, 16.0), bark);
 	q = mix(q, inside * vec3(34.0, 34.0, 2.6), wood);
 	float a = mix(b14_cloud3(q), 0.5, ends);
-	vec3 bent = normalize(n + vec3(a - b14_cloud3(q + vec3(0.4, 0.0, 0.0)), 0.0, a - b14_cloud3(q + vec3(0.0, 0.0, 0.4))) * mix(mix(0.7, 1.8, bark), 0.22, wood) * fine * (1.0 - ends));
+	bool plainly = finale_detail < 0.25 && likeness > 0.5;
+	vec3 bent = n;
+	if (!plainly && fine > mix(0.15, 0.0, finale_detail)) {
+		bent = normalize(n + vec3(a - b14_cloud3(q + vec3(0.4, 0.0, 0.0)), 0.0, a - b14_cloud3(q + vec3(0.0, 0.0, 0.4))) * mix(mix(0.7, 1.8, bark), 0.22, wood) * fine * (1.0 - ends));
+	}
 	float soft = b14_cloud3(inside * 2.7) * 0.6 + a * 0.4;
 	vec3 stone = color * mix(0.6, 1.2, soft) * mix(0.25, 1.0, COLOR.r) * mix(1.0, 0.55 + a * 0.8, max(bark, wood * 0.4));
-	if (bark + wood < 0.01) {
+	if (bark + wood < 0.01 && plainly) {
+		stone *= mix(0.6, 1.0, COLOR.r);
+	} else if (bark + wood < 0.01) {
 		vec3 carved = normalize(FRONT_FACING ? own_normal : -own_normal);
 		vec3 plain = carved;
 		float worn;
