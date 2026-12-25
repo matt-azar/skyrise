@@ -11,13 +11,15 @@ const BIRD := preload("res://game/props/finale/purgatorio/p82_bird.gdshader")
 const CLOUDS := preload("res://art/textures/purgatorio_air/clouds.png")
 const SPOTS := "res://data/finale/p82_plants.json"
 const SEA := -120.0
+const STRIP := 9.0
 const FLOWERS: Array[Color] = [Color("#f2efe6"), Color("#e8c24a"), Color("#8f6fc4"), Color("#d9738c")]
 const DRIFTING: Array[Array] = [ # Where the clouds hang, how wide and how high they are.
-	[-150, -34, -330, 170, 50], [-20, -62, -420, 210, 60], [-330, 96, -230, 150, 46], [-210, 150, -300, 190, 52], [-60, 60, -520, 230, 74], [140, -40, -380, 200, 60],
-	[260, 10, -200, 230, 70], [220, -70, 60, 200, 54], [-120, 205, -470, 170, 44], [420, -30, -80, 300, 90], [60, 130, -620, 260, 80]]
+	[-206, 140, -200, 150, 44], [-77, 96, -316, 170, 48], [-246, 44, -133, 190, 56], [-5, 14, -390, 230, 64], [-84, -34, -176, 260, 66], [-225, 226, -306, 130, 34], [-16, 170, -502, 190, 56], [84, 60, -493, 260, 70],
+	[140, -40, -380, 200, 60], [260, 10, -200, 230, 70], [220, -70, 60, 200, 54], [420, -30, -80, 300, 90], [60, 130, -620, 260, 80], [330, -60, 220, 260, 70]]
 
 var _spots: Dictionary = {}
 var _birds: MultiMeshInstance3D
+var _far: Array[Node3D] = [] ## What nobody sees from inside the smoke.
 
 
 static func of(node: Node) -> P82View:
@@ -37,6 +39,14 @@ func _ready() -> void:
 	_add_surf()
 	_add_clouds()
 	_add_birds()
+
+
+## Whether what lies beyond the terrace is drawn.
+func show_far(on: bool) -> void:
+	if _far.is_empty() or _far[0].visible == on:
+		return
+	for node: Node3D in _far:
+		node.visible = on
 
 
 ## The doves come once the smoke has gone.
@@ -93,7 +103,7 @@ func _add_trees() -> void:
 			box_ = AABB(at, Vector3.ONE) if places.size() == 1 else box_.expand(at)
 		var material := _leaf(Color("#1c2a12"), Color("#6f8a35") if kind == 0 else Color("#33502a"), 1.0, 0.0, false)
 		material.set_shader_parameter(&"through", 0.15)
-		_many(_tree(kind == 0), places, [], material, box_.grow(12.0))
+		_far.append(_many(_tree(kind == 0), places, [], material, box_.grow(12.0)))
 
 
 ## A tree of two or three hundred meters away: round for the garden, pointed for the terraces.
@@ -105,7 +115,7 @@ func _tree(round_: bool) -> ArrayMesh:
 		outline = [Vector2(0.02, 0.0), Vector2(0.10, 0.12), Vector2(0.14, 0.35), Vector2(0.10, 0.68), Vector2(0.0, 1.0)]
 	var noise := FastNoiseLite.new()
 	noise.frequency = 1.4
-	var sides := 8
+	var sides := 7 if round_ else 5
 	var index := 0
 	for ring: Vector2 in outline:
 		for i: int in sides:
@@ -128,19 +138,28 @@ func _tree(round_: bool) -> ArrayMesh:
 func _add_grass() -> void:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 5
-	var places: Array[Transform3D] = []
-	var flowers: Array[Transform3D] = []
-	var colors: Array[Color] = []
+	var blade := _tuft(8, 0.26, 0.011, false)
+	var flower := _tuft(5, 0.24, 0.006, true)
+	var green := _leaf(Color("#4a4a20"), Color("#a8a452"), 0.26, 0.07, true)
+	var stalk := _leaf(Color("#3f4a22"), Color("#93a04c"), 0.26, 0.06, true)
+	# In strips over the terrace, so that those far off and behind the player are not drawn.
+	var strips: Dictionary[int, Array] = {}
 	for spot: Array in _spots.grass:
-		var at := Vector3(spot[0], float(spot[1]) - 0.015, spot[2])
-		var basis_ := Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3.ONE * dice.randf_range(0.55, 1.25))
-		if places.size() % 6 == 5:
-			flowers.append(Transform3D(basis_, at + Vector3(dice.randf_range(-0.1, 0.1), 0, dice.randf_range(-0.1, 0.1))))
-			colors.append(FLOWERS[int(spot[3])])
-		places.append(Transform3D(basis_, at))
-	var near := AABB(Vector3(-24, -1, -48), Vector3(38, 6, 82))
-	_many(_tuft(9, 0.26, 0.010, false), places, [], _leaf(Color("#4a4a20"), Color("#a8a452"), 0.26, 0.07, true), near)
-	_many(_tuft(5, 0.24, 0.006, true), flowers, colors, _leaf(Color("#3f4a22"), Color("#93a04c"), 0.26, 0.06, true), near)
+		strips.get_or_add(floori(float(spot[2]) / STRIP), []).append(spot)
+	for strip: int in strips:
+		var places: Array[Transform3D] = []
+		var flowers: Array[Transform3D] = []
+		var colors: Array[Color] = []
+		for spot: Array in strips[strip]:
+			var at := Vector3(spot[0], float(spot[1]) - 0.015, spot[2])
+			var basis_ := Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3.ONE * dice.randf_range(0.55, 1.25))
+			if places.size() % 6 == 5:
+				flowers.append(Transform3D(basis_, at + Vector3(dice.randf_range(-0.1, 0.1), 0, dice.randf_range(-0.1, 0.1))))
+				colors.append(FLOWERS[int(spot[3])])
+			places.append(Transform3D(basis_, at))
+		var box_ := AABB(Vector3(-24, -1, strip * STRIP - 0.5), Vector3(38, 3, STRIP + 1.0))
+		for node: MultiMeshInstance3D in [_many(blade, places, [], green, box_), _many(flower, flowers, colors, stalk, box_)] as Array[MultiMeshInstance3D]:
+			node.visibility_range_end = 42.0
 
 
 func _tuft(blades: int, tall: float, wide: float, blooms: bool) -> ArrayMesh:
@@ -195,20 +214,23 @@ func _add_surf() -> void:
 		material.shader = SURF
 		material.set_shader_parameter(&"clouds", CLOUDS)
 		foam.material_override = material
+		_far.append(foam)
 		foam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	land.free()
 	# Clouds throw their shadows on the far land and on the water.
 	var ground := FinaleGround.of(self)
-	var shade := _shade(0.45)
+	var shade := _shade(0.32)
 	for node: Node in ground.find_children("*", "MeshInstance3D", true, false):
 		if (node as MeshInstance3D).material_override in [ground.material_of("p82_far"), ground.material_of("p82_shore")]:
 			(node as MeshInstance3D).material_overlay = shade
+			_far.append(node)
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE * 9000.0
 	var water := part(plane, Vector3(0, SEA + 1.2, 0))
 	var over := _shade(0.42)
 	over.set_shader_parameter(&"ends", 4400.0)
 	over.render_priority = -4
+	_far.append(water)
 	water.material_override = over
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -226,7 +248,7 @@ func _add_clouds() -> void:
 	material.shader = CLOUD
 	material.set_shader_parameter(&"clouds", CLOUDS)
 	material.render_priority = -2
-	_many(quad, places, which, material, AABB(Vector3(-900, -200, -900), Vector3(1800, 600, 1400)))
+	_far.append(_many(quad, places, which, material, AABB(Vector3(-900, -200, -900), Vector3(1800, 600, 1400))))
 
 
 func _add_birds() -> void:

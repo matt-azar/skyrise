@@ -6,6 +6,7 @@ extends Prop
 ## light of the level while the player is inside.
 
 const VEIL := preload("res://game/props/finale/purgatorio/p82_veil.gdshader")
+const STONE := preload("res://game/props/finale/purgatorio/p82_stone.gdshader")
 const BANK := preload("res://game/props/finale/purgatorio/p82_bank.gdshader")
 const NOISE := preload("res://art/textures/p82_smoke/noise.png")
 const SLICES := 64
@@ -25,6 +26,7 @@ var _materials: Array[ShaderMaterial] = []
 var _covered: Array[GeometryInstance3D] = []
 var _inside := -1.0
 var _ground: FinaleGround
+var _haze := Color.WHITE
 var _sun := 1.0
 var _above := 1.0
 var _below := 1.0
@@ -64,32 +66,33 @@ func _ready() -> void:
 	_sun = (_ground.look.key_a as Dictionary).energy
 	_above = _ground.look.above[1]
 	_below = _ground.look.below[1]
+	_haze = Color(String((_ground.look.fog as Dictionary).color)).srgb_to_linear()
 	_veil.shader = VEIL
 	share(_veil)
-	for model: String in ["p82", "p82_floor"]:
-		for node: Node in _ground.find_children("*", "MeshInstance3D", true, false):
-			if (node as MeshInstance3D).material_override == _ground.material_of(model):
-				cover(node)
+	for model: String in ["p82", "p82_floor", "p82_far"]:
+		share(_ground.material_of(model))
 	var box_ := BoxMesh.new()
 	box_.size = HIGH - LOW
 	_bank = part(box_, (HIGH + LOW) / 2.0)
 	var behind := ShaderMaterial.new()
 	behind.shader = BANK
 	share(behind)
+	behind.render_priority = -1 # Before other clear things, such as the visions.
 	_bank.material_override = behind
 	_bank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_bank.sorting_offset = 40.0 # Before other clear things, such as the visions.
 	Settings.graphics_changed.connect(_set_steps)
 	_set_steps()
 
 
 ## A material with the smoke's shader code in it, which needs its values.
 func share(material: ShaderMaterial) -> void:
+	material.set_shader_parameter(&"smoke_base", global_position)
 	material.set_shader_parameter(&"smoke_noise", noise())
+	material.set_shader_parameter(&"smoke_air", Vector4(_haze.r, _haze.g, _haze.b, float((_ground.look.fog as Dictionary).density)))
 	material.set_shader_parameter(&"smoke_cleared", cleared)
-	material.set_shader_parameter(&"smoke_knot", to_global(P82Knot.MIDDLE))
-	material.set_shader_parameter(&"smoke_low", to_global(LOW))
-	material.set_shader_parameter(&"smoke_high", to_global(HIGH))
+	material.set_shader_parameter(&"smoke_knot", P82Knot.MIDDLE)
+	material.set_shader_parameter(&"smoke_low", LOW)
+	material.set_shader_parameter(&"smoke_high", HIGH)
 	material.set_shader_parameter(&"smoke_thick", 0.0 if is_gone else 1.0)
 	_materials.append(material)
 
@@ -99,12 +102,18 @@ func tell(id: StringName, value: Variant) -> void:
 		material.set_shader_parameter(id, value)
 
 
-## Lays the smoke over whatever is under a node.
+## Puts whatever is under a node in the smoke. Stone made for it (`P82People.marble`) works it out itself,
+## and the smoke is laid over anything else.
 func cover(node: Node) -> void:
 	var found := node.find_children("*", "GeometryInstance3D", true, false)
 	found.append(node)
 	for each: Node in found:
 		if each is MeshInstance3D or each is MultiMeshInstance3D:
+			var stone := (each as GeometryInstance3D).material_override as ShaderMaterial
+			if stone != null and stone.shader == STONE:
+				if stone not in _materials:
+					share(stone)
+				continue
 			if not is_gone:
 				(each as GeometryInstance3D).material_overlay = _veil
 			_covered.append(each as GeometryInstance3D)
@@ -136,6 +145,8 @@ func vanish() -> void:
 		if is_instance_valid(each):
 			each.material_overlay = null
 	_dim(1.0)
+	if P82View.of(self) != null:
+		P82View.of(self).show_far(true)
 	set_process(false)
 
 
@@ -143,7 +154,7 @@ func vanish() -> void:
 func ring(at: Vector3) -> void:
 	if is_gone:
 		return
-	var there := to_global(at)
+	var there := at
 	var tween := create_tween()
 	tween.tween_method(func(far: float) -> void: tell(&"smoke_ring", Vector4(there.x, there.y, there.z, far)), 0.0, 6.4, 2.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_method(func(far: float) -> void: tell(&"smoke_ring", Vector4(there.x, there.y, there.z, far)), 6.4, 9.0, 5.0)
@@ -159,10 +170,14 @@ func _process(_delta: float) -> void:
 	if camera == null:
 		return
 	var at := to_local(camera.global_position)
+	var done_ := cleared[1] + cleared[2] + cleared[3] + cleared[4] + cleared[5] + cleared[6]
 	var inside := smoothstep(0.05, 1.0, body(at))
 	if absf(inside - _inside) > 0.004:
 		_inside = inside
 		_shine()
+	var view := P82View.of(self)
+	if view != null:
+		view.show_far(inside < 0.95 or done_ > 0.0)
 
 
 func _shine() -> void:
@@ -182,8 +197,8 @@ func _dim(light: float) -> void:
 	_ground.shine("above", Color(String(look.above[0])).lerp(Color("#6a4a58"), dark), _above * lerpf(1.0, 0.11, dark))
 	_ground.shine("below", Color(String(look.below[0])).lerp(Color("#7a3a24"), dark), _below * lerpf(1.0, 0.12, dark))
 	_ground.air.ambient_light_energy = _above * lerpf(1.0, 0.1, dark)
-	tell(&"smoke_lamp", Vector3(LAMP.r, LAMP.g, LAMP.b) * 0.16 * dark)
+	tell(&"smoke_lamp", Vector3(LAMP.r, LAMP.g, LAMP.b) * 0.11 * dark)
 
 
 func _set_steps() -> void:
-	tell(&"smoke_steps", [9, 8, 7][Settings.graphics])
+	tell(&"smoke_steps", [18, 14, 10][Settings.graphics])

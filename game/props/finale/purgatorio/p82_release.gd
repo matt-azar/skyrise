@@ -6,7 +6,6 @@ extends FinaleAct
 ## by the west. Each clears a part of the smoke. Between them the visions of cantos 15 and 17 come and burst.
 
 const MOSAIC := preload("res://game/props/finale/purgatorio/p82_mosaic.gdshader")
-const MARK := "res://game/props/finale/purgatorio/purgatorio_mark.gd"
 const SPEED := 3.3 ## Meters of rope a second, once it runs.
 const GIVES_AFTER := 0.75 # Seconds of pulling before a rope stirs.
 const STAND := 4.35 # From the middle of the knot to who pulls.
@@ -287,8 +286,7 @@ func _all_gone() -> void:
 	tween.tween_property(_knot.material, "shader_parameter/golden", 0.55, 4.0).from(0.0).set_delay(2.0)
 	tween.tween_callback(func() -> void:
 		finish()
-		if ResourceLoader.exists(MARK):
-			load(MARK).call(&"release", player(), Finale.marks())).set_delay(4.2)
+		PurgatorioMark.release(player(), Finale.marks())).set_delay(4.2)
 	tween.tween_callback(func() -> void: P82View.of(self).fly()).set_delay(5.0)
 	tween.chain().tween_callback(func() -> void:
 		_smoke.vanish()

@@ -45,7 +45,8 @@ static func on_row(z: float) -> Vector3:
 
 
 static func marble(shadow := 1.0) -> ShaderMaterial:
-	var material := FinaleFigures.stone(Color("#efe9df"), 0.62, 0.0, 0.18)
+	var material := FinaleFigures.stone(Color("#bba88c"), 0.62, 0.0, 0.3)
+	material.shader = P82Smoke.STONE
 	material.set_shader_parameter(&"seen", Vector2(shadow, 1.0))
 	material.set_shader_parameter(&"rim", 0.05)
 	return material
@@ -62,7 +63,7 @@ func _ready() -> void:
 
 func _add_row() -> void:
 	var stone := marble()
-	stone.set_shader_parameter(&"color", Color("#d9d0c6"))
+	stone.set_shader_parameter(&"color", Color("#a8977f"))
 	var places: Array[Array] = [[], [], [], []]
 	var z := FIRST
 	var count := 0
@@ -88,11 +89,12 @@ func _add_row() -> void:
 		z += 0.71
 		count += 1
 	for kind: int in LED.size():
-		var typed: Array[Transform3D] = []
-		typed.assign(places[kind])
-		var crowd := FinaleFigures.crowd(LED[kind], typed, stone)
-		add_child(crowd)
-		_smoke.cover(crowd)
+		# One by one, so that those far off are drawn plainer.
+		for place: Transform3D in places[kind]:
+			var led := FinaleFigures.one(LED[kind], stone)
+			led.transform = place
+			add_child(led)
+			_smoke.cover(led)
 
 
 func _add_marco() -> void:
@@ -189,7 +191,7 @@ func appear(which: int) -> void:
 	_tween = create_tween().set_parallel()
 	for material: ShaderMaterial in [_materials[which], _skins[which]]:
 		material.set_shader_parameter(&"burst", 0.0)
-		_tween.tween_property(material, "shader_parameter/strength", 1.0, COMES_SECONDS).from(0.0)
+		_tween.tween_method(func(much: float) -> void: material.set_shader_parameter(&"strength", much), 0.0, 1.0, COMES_SECONDS)
 	_tween.tween_property(_labels[which], "modulate:a", 0.95, COMES_SECONDS).from(0.0).set_delay(0.6)
 	sound("finale_p82_vision", vision_place(which) + Vector3.UP * 1.2, -7.0, 1.0 - 0.04 * which)
 
@@ -205,7 +207,7 @@ func burst() -> void:
 	var tween := create_tween().set_parallel()
 	for material: ShaderMaterial in [_materials[which], _skins[which]]:
 		material.set_shader_parameter(&"strength", 1.0)
-		tween.tween_property(material, "shader_parameter/burst", 1.0, BURST_SECONDS).from(0.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_method(func(much: float) -> void: material.set_shader_parameter(&"burst", much), 0.0, 1.0, BURST_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_labels[which], "modulate:a", 0.0, BURST_SECONDS * 0.6)
 	tween.chain().tween_callback(_groups[which].hide)
 	sound("finale_p82_burst", vision_place(which) + Vector3.UP * 1.2, -9.0)

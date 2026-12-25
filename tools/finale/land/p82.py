@@ -163,6 +163,7 @@ def massif(p):
     inside = np.maximum(np.maximum(np.abs(x + 8) - 26, np.abs(z + 5) - 48), np.abs(y - 8) - 26)
     if (inside < 6).any():
         own = np.where(y < 0, edge(x, z) + y * 0.32, wall(x, y, z)) + 3.4
+        own = np.maximum(own, HOLLOW[2] + 3.0 - np.hypot(np.hypot(x - HOLLOW[0], z - HOLLOW[1]), np.maximum(y - 3.5, 0) * 1.12))
         d = np.where(inside < 0, own, d)
     return np.maximum(d, -130 - y)
 
@@ -172,7 +173,7 @@ def green(p, n):
     lush = np.clip(noise(p, 26, 41, 3) * 1.6 + 0.5, 0, 1)
     flat = np.clip((n[:, 1] - 0.45) / 0.3, 0, 1)
     top = np.clip((p[:, 1] - 236) / 6, 0, 1)
-    ledge = np.clip(noise(p, 9, 44, 2) * 2 - 0.4, 0, 1) * np.clip((n[:, 1] - 0.1) / 0.3, 0, 1) * 0.7
+    ledge = np.clip(noise(p, 9, 44, 2) * 2 - 0.1, 0, 1) * np.clip((n[:, 1] - 0.1) / 0.3, 0, 1) * 0.85
     return 1 - np.maximum(np.maximum(flat * (0.35 + 0.65 * lush), ledge), top)
 
 
@@ -184,6 +185,7 @@ def near_green(p, n):
     by_wall = np.clip(1.4 - np.abs(wall(x, np.zeros_like(y), z)) * 0.7, 0, 1)
     by_edge = np.clip(1.3 - np.abs(e + 1.2) * 0.9, 0, 1)
     grow = np.clip(tufts * 1.7 + np.maximum(by_wall, by_edge) * 0.75 - 0.05, 0, 1) * np.clip((n[:, 1] - 0.4) / 0.3, 0, 1)
+    grow *= np.clip(rock_near(p) / 0.25 - 0.3, 0, 1) # Not up the rock.
     return 1 - grow * np.clip((r - 6.6) / 1.2, 0, 1) * (y < 0.3) - 0.8 * np.clip(noise(p, 1.6, 52, 2) * 2 - 0.9, 0, 1) * (n[:, 1] > 0.55) * (y > 2)
 
 
@@ -217,7 +219,7 @@ def plants():
     top = (y > 238) & (n[:, 1] > 0.3) & toward
     ledge = (n[:, 1] > 0.75) & (y < 238) & (y > -114) & toward & ~close & (noise(spots, 30, 61, 2) > 0.0)
     rows = []
-    for which, most, low, high, kind in ((top, 900, 5.0, 9.5, 0), (ledge, 700, 3.0, 7.0, 1)):
+    for which, most, low, high, kind in ((top, 700, 8.0, 15.0, 0), (ledge, 1000, 5.0, 12.0, 1)):
         ids = np.flatnonzero(which)
         ids = dice.permutation(ids)[:most]
         for i in ids:
@@ -276,11 +278,11 @@ if __name__ == "__main__":
     asked = sys.argv[1:] or ["near", "floor", "far", "shore", "surf", "plants"]
     both = lambda p: np.minimum(rock_near(p), ground(p))
     if "near" in asked:
-        carve("p82", rock_near, ((-27, -26, -50), (15, 34, 37)), cell=0.33, keys=KEYS, faces=120000, solid=30000, paint=near_green, stands=ground)
+        carve("p82", rock_near, ((-27, -26, -50), (15, 34, 37)), cell=0.33, keys=KEYS, faces=90000, solid=30000, paint=near_green, stands=ground)
     if "floor" in asked:
-        carve("p82_floor", ground, ((-20, -1.0, -48.5), (12, 1.6, 34)), cell=0.12, keys=KEYS, faces=110000, solid=26000, paint=near_green, stands=rock_near)
+        carve("p82_floor", ground, ((-20, -1.0, -48.5), (12, 1.6, 34)), cell=0.12, keys=KEYS, faces=70000, solid=26000, paint=near_green, stands=rock_near)
     if "far" in asked:
-        carve("p82_far", massif, ((-640, -128, -780), (60, 262, 300)), cell=4.0, keys=[Key(SUN, 400, 0.05, True)], faces=130000, solid=300, chunk=160, paint=green)
+        carve("p82_far", massif, ((-640, -128, -780), (60, 262, 300)), cell=4.6, keys=[Key(SUN, 400, 0.05, True)], faces=100000, solid=300, chunk=160, paint=green)
     if "shore" in asked:
         carve("p82_shore", shore(), ((-640, -126, -780), (120, -112, 330)), cell=2.6, keys=[Key(SUN, 300, 0.05, True)], faces=26000, solid=300, chunk=250, paint=lambda p, n: 1 - np.clip((p[:, 1] + 118.4) / 0.8, 0, 1) * np.clip(noise(p, 14, 71, 2) * 2 + 0.6, 0, 1))
     if "surf" in asked:

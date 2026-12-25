@@ -16,7 +16,7 @@ const HAND_OUT := 3.3
 const HAND_HIGH := 1.2
 const STEP := 0.487 ## Meters drawn from one picture to the next.
 const DROP := 2.3 ## Meters of rope between the hands and the coil.
-const ROUND := 24
+const ROUND := 18
 
 var points := 130
 var space := 0.15
@@ -78,8 +78,8 @@ func build(smoke: P82Smoke, guys: Array[Vector3]) -> void:
 	material.set_shader_parameter(&"paths", _texture)
 	material.set_shader_parameter(&"space", space)
 	smoke.share(material)
-	var mesh := _grid(0.055)
-	var plain := _grid(0.12)
+	var mesh := _grid(0.075)
+	var plain := _grid(0.2)
 	for i: int in ROPES + 1 + GUYS:
 		var node := MeshInstance3D.new()
 		node.mesh = mesh if i <= ROPES else plain
@@ -222,7 +222,7 @@ func _write(row: int, path: PackedVector3Array) -> void:
 			var kept := side - ahead * side.dot(ahead)
 			side = kept.normalized() if kept.length_squared() > 0.0001 else ahead.cross(Vector3(0.3, 0.5, 0.8)).normalized()
 		var o := base + k * 4
-		var there := to_global(place + MIDDLE)
+		var there := place + MIDDLE
 		_floats[o] = there.x
 		_floats[o + 1] = there.y
 		_floats[o + 2] = there.z
