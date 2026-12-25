@@ -3,12 +3,12 @@
 [ext_resource type="PackedScene" path="res://floors/casino/floor.tscn" id="1_6wpya"]
 [ext_resource type="LightmapGIData" path="res://floors/casino/light.lmbake" id="2_cjvrk"]
 
-[node name="Casino" type="Node3D" unique_id=1325845571]
-metadata/bake_key = "4385bf1d5bbcc20c24dede5c54037455"
+[node name="Casino" type="Node3D" unique_id=1579727524]
+metadata/bake_key = "92ebb5b94525e88952bb9b2347ac302d"
 
-[node name="Floor" parent="." unique_id=1499084766 instance=ExtResource("1_6wpya")]
+[node name="Floor" parent="." unique_id=1321185389 instance=ExtResource("1_6wpya")]
 
-[node name="Lightmap" type="LightmapGI" parent="." unique_id=1391768164]
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=1949567574]
 quality = 2
 texel_scale = 0.6
 light_data = ExtResource("2_cjvrk")
