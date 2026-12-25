@@ -4,7 +4,7 @@ extends Prop
 ## power is off.
 
 const ID := &"flashlight"
-const MODEL := preload("res://art/models/basement_flashlight/basement_flashlight.gltf")
+const MODEL := "res://art/models/basement_flashlight/basement_flashlight.gltf"
 
 var _shown: Node3D
 var _handle: Interactable
@@ -67,6 +67,6 @@ func _physics_process(_delta: float) -> void:
 
 ## Lying with its glass toward -Z.
 static func _build(parent: Node3D) -> void:
-	var node := MODEL.instantiate() as Node3D
+	var node := (load(MODEL) as PackedScene).instantiate() as Node3D
 	node.rotation.y = PI
 	parent.add_child(node)

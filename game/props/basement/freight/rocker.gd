@@ -1,7 +1,7 @@
 extends Prop
 ## A rocking horse. Sit on it or push it, and it rocks for a while.
 
-const MODEL := preload("res://art/models/basement_rocking_horse/basement_rocking_horse.gltf")
+const MODEL := "res://art/models/basement_rocking_horse/basement_rocking_horse.gltf"
 
 var _body: Node3D
 var _swing := 0.0
@@ -11,7 +11,7 @@ var _seat: Seat
 
 func _ready() -> void:
 	_body = pivot(Vector3.ZERO)
-	_body.add_child(MODEL.instantiate())
+	_body.add_child((load(MODEL) as PackedScene).instantiate())
 	Blocks.add_shape(self, "Solid", Vector3(0.4, 0.8, 1.1), Vector3(0, 0.4, 0))
 	handle("Push the horse", Vector3(0.3, 0.55, 0.5), Vector3(0, 0.95, -0.5), func(_player: Player) -> void: _speed += 1.3)
 	_seat = Seat.new()

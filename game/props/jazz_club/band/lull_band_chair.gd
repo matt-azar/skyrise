@@ -4,16 +4,16 @@ extends Prop
 ## player takes the horn off its stand, and it plays where they hold it.
 
 ## Read with this script, while the elevator moves, so that no frame waits for them.
-const MODELS: Dictionary[String, PackedScene] = {
-	"trumpet": preload("res://art/models/jazz_band_trumpet/trumpet.glb"),
-	"tenor": preload("res://art/models/jazz_band_tenor/tenor.glb"),
-	"clarinet": preload("res://art/models/jazz_band_clarinet/clarinet.glb"),
-	"trombone": preload("res://art/models/jazz_band_trombone/trombone.glb"),
-	"guitar": preload("res://art/models/jazz_band_guitar/guitar.glb"),
-	"bass": preload("res://art/models/jazz_band_bass/bass.glb"),
-	"drums": preload("res://art/models/jazz_band_drums/drums.glb"),
-	"stands": preload("res://art/models/jazz_band_stands/stands.glb"),
-	"cover": preload("res://art/models/jazz_band_cover/cover.glb"),
+const MODELS: Dictionary[String, String] = {
+	"trumpet": "res://art/models/jazz_band_trumpet/trumpet.glb",
+	"tenor": "res://art/models/jazz_band_tenor/tenor.glb",
+	"clarinet": "res://art/models/jazz_band_clarinet/clarinet.glb",
+	"trombone": "res://art/models/jazz_band_trombone/trombone.glb",
+	"guitar": "res://art/models/jazz_band_guitar/guitar.glb",
+	"bass": "res://art/models/jazz_band_bass/bass.glb",
+	"drums": "res://art/models/jazz_band_drums/drums.glb",
+	"stands": "res://art/models/jazz_band_stands/stands.glb",
+	"cover": "res://art/models/jazz_band_cover/cover.glb",
 }
 ## eye and focus: the player's view. sheet: [where, turned, size]. use: [size, middle] of what can be pointed at.
 ## rest: the instrument on its stand. held: from the player's eyes, where -Z is ahead.
@@ -57,6 +57,7 @@ var _sticks: Array[Node3D] = []
 var _stick := 0
 var _head: MeshInstance3D # Of the bass drum.
 var _cover: Node3D
+var _cloth: PackedScene ## The cover to be. Kept, so that hiding the club reads nothing.
 var _hiding := false
 var _tween: Tween
 var _stick_tweens: Array[Tween] = [null, null]
@@ -97,7 +98,7 @@ func part_(mesh: Mesh, at: Vector3) -> MeshInstance3D:
 
 
 func _build_instrument() -> void:
-	_instrument = MODELS[plays].instantiate() as Node3D
+	_instrument = (load(MODELS[plays]) as PackedScene).instantiate() as Node3D
 	add_child(_instrument)
 	_instrument.transform = _rest()
 	for i: int in 3:
@@ -106,6 +107,7 @@ func _build_instrument() -> void:
 			_valves.append(valve)
 	_slide = _instrument.get_node_or_null(^"slide") as Node3D
 	if plays == "drums":
+		_cloth = load(MODELS["cover"])
 		var stick := _instrument.get_node(^"stick") as Node3D
 		for i: int in 2:
 			var one := stick if i == 0 else stick.duplicate() as Node3D
@@ -116,7 +118,7 @@ func _build_instrument() -> void:
 		_head = part_(_disc(0.297), Vector3(0, 0.335, 0.3835))
 		_head.material_override = Blocks.material("jazz_band_kick")
 	else:
-		var stands := MODELS["stands"].instantiate() as Node3D
+		var stands := (load(MODELS["stands"]) as PackedScene).instantiate() as Node3D
 		var stand := stands.get_node(NodePath(plays)) as Node3D
 		stands.remove_child(stand)
 		stands.free()
@@ -235,7 +237,7 @@ func _on_raided(hiding: bool) -> void:
 	_hiding = hiding
 	if plays == "drums":
 		if hiding and _cover == null:
-			_cover = MODELS["cover"].instantiate() as Node3D
+			_cover = _cloth.instantiate() as Node3D
 			add_child(_cover)
 			_fern(Vector3(0.02, 0.99, 0.04))
 			Blocks.light_from_probes(_cover)

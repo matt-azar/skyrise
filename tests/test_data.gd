@@ -235,3 +235,23 @@ func test_no_scene_holds_things_that_draw_themselves_while_being_read() -> void:
 				var text := FileAccess.get_file_as_string(folder.path_join(file))
 				for type: String in ["Label3D", "Sprite3D", "AnimatedSprite3D"]:
 					check(not text.contains('type="%s"' % type), "%s has a %s" % [folder.path_join(file), type])
+
+
+## Godot compiles one script at a time, and static variables are filled while it does. A script that
+## reads a scene then waits for whichever thread is reading that scene already, which may itself be
+## waiting to compile a script in it. Then the floor never arrives. A function that calls load() is fine.
+func test_no_script_reads_a_scene_while_it_is_compiled() -> void:
+	var scene := "\"[^\"]+\\.(tscn|scn|glb|gltf)\""
+	var early := RegEx.create_from_string("preload\\(\\s*%s|(?m)^static var [^\\n]*\\bload\\(\\s*%s" % [scene, scene])
+	check(early.search("const CHAIR := preload(\"res://chair.glb\")") != null, "preload is found")
+	check(early.search("static var _chair: PackedScene = load(\"res://chair.tscn\")") != null, "a static variable is found")
+	check(early.search("func _ready() -> void:\n\tvar chair := load(\"res://chair.tscn\")") == null, "load in a function is fine")
+	var folders: Array[String] = ["res://game", "res://floors"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		for inner: String in DirAccess.get_directories_at(folder):
+			folders.append(folder.path_join(inner))
+		for file: String in DirAccess.get_files_at(folder):
+			if file.get_extension() == "gd":
+				var found := early.search(FileAccess.get_file_as_string(folder.path_join(file)))
+				check(found == null, "%s reads a scene while it is compiled: %s" % [folder.path_join(file), found.get_string() if found != null else ""])

@@ -3,7 +3,7 @@ extends Prop
 ## A trackman's oil lantern on a hook. Take it into the tunnel: it needs no power.
 
 const ID := &"subway_lantern"
-const MODEL := preload("res://art/models/basement_lantern_red/basement_lantern_red.gltf")
+const MODEL := "res://art/models/basement_lantern_red/basement_lantern_red.gltf"
 
 var _shown: Node3D
 var _handle: Interactable
@@ -58,7 +58,7 @@ static func held() -> Held:
 
 
 static func build(parent: Node3D, lit: bool) -> void:
-	parent.add_child(MODEL.instantiate())
+	parent.add_child((load(MODEL) as PackedScene).instantiate())
 	var globe := MeshInstance3D.new()
 	globe.mesh = Shapes.lathe(PackedVector2Array([Vector2(0.036, 0), Vector2(0.055, 0.05), Vector2(0.05, 0.1), Vector2(0.036, 0.13)]), Blocks.material("glass"), 16)
 	globe.position.y = 0.085
