@@ -54,7 +54,7 @@ void fragment() {
 	vec3 sky = mix(finale_sky.rgb * 1.5, finale_key_a_color.rgb * 0.42, smoothstep(0.5, 0.0, back.y) * (0.25 + 0.75 * toward));
 	// Under the leaves it mirrors leaves.
 	sky = mix(sky, vec3(0.16, 0.17, 0.05), rings * 0.55 * smoothstep(0.1, 0.7, back.y));
-	float glint = pow(max(dot(back, sun_way), 0.0), 240.0) * 7.0 + pow(max(dot(back, sun_way), 0.0), 30.0) * 0.35;
+	float glint = pow(max(dot(back, sun_way), 0.0), 260.0) * 4.0 + pow(max(dot(back, sun_way), 0.0), 30.0) * 0.10;
 	vec3 body = deep * (finale_sky.rgb * 0.9 + finale_key_a_color.rgb * seen * 0.35);
 	// Light gathered on the bottom.
 	float net = pow(1.0 - abs(cloud(p * 4.0 + slope * 2.0 + TIME * 0.3) - 0.5) * 2.0, 7.0);

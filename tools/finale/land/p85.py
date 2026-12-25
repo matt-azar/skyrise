@@ -256,8 +256,8 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     keys = [Key(tuple(SUN), 60, 0.05, sun=True)]
     if "ground" in wanted:
-        carve("p85_ground", lambda p: np.maximum(land(p), is_ground(p)), ((-17, -1.5, -31), (13, 1.1, 32)), cell=0.13, keys=keys, faces=110000, solid=60000, chunk=12, paint=paint, stands=crowns)
+        carve("p85_ground", lambda p: np.maximum(land(p), is_ground(p)), ((-17, -1.5, -31), (13, 1.1, 32)), cell=0.13, keys=keys, faces=90000, solid=60000, chunk=12, paint=paint, stands=crowns)
     if "cliff" in wanted:
         carve("p85_cliff", lambda p: np.maximum(land(p), -is_ground(p, -0.35)), ((-20, -16, -42), (24, 25, 42)), cell=0.24, keys=keys, faces=140000, solid=60000, chunk=20, paint=paint, stands=crowns)
     if "far" in wanted:
-        carve("p85_far", far, ((-150, -206, -260), (125, 120, 260)), cell=3.6, keys=keys, faces=60000, solid=300, chunk=130, paint=far_paint)
+        carve("p85_far", far, ((-150, -206, -260), (125, 120, 260)), cell=3.6, keys=keys, faces=45000, solid=300, chunk=130, paint=far_paint)

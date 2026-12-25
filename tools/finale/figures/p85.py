@@ -37,4 +37,5 @@ FIGURES = {
     # Too tired to walk, against the rock.
     "p85_sits": {"body": THIN, "hair": True, "pose": {"leg_l": ((0.25, 0.42, 0.9), (0.02, -1, 0.10)), "leg_r": ((-0.30, 0.06, 1), (0.25, -0.12, 1)), "bend": (30, 0, 0), "head": (20, 24, 0), "arm_l": ((0.22, -0.55, 0.85), (-0.60, 0.05, 0.75)), "arm_r": ((-0.35, -0.9, 0.35), (0.1, -0.6, 0.8)), "curl_l": 0.3}, "faces": 4200},
 }
+FIGURES |= {name + "_far": {**FIGURES[name], "faces": 2600} for name in ("p85_stretch", "p85_child", "p85_kneels", "p85_one_knee", "p85_leans", "p85_points")}
 FIGURES |= {name + "_far": {**FIGURES[name], "faces": 1000} for name in ("p85_walk_a", "p85_walk_b", "p85_walk_c", "p85_sits")}

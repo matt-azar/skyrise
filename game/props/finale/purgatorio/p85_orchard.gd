@@ -6,9 +6,9 @@ extends Prop
 const GRASS := preload("res://game/props/finale/purgatorio/p85_grass.gdshader")
 const WATER := preload("res://game/props/finale/purgatorio/p85_water.gdshader")
 const SPREAD := {"apple": "apple", "orange": "orange", "pomegranate": "pomegranate", "fig": "fig", "old": "apple"} ## The fruit of each kind.
-const FAR := 19.0 ## Where plainer leaves take over.
+const FAR := 15.0 ## Where plainer leaves take over.
 const PATCH := 7.0 ## Grass is drawn by the patch.
-const GRASS_NEAR := 9.0
+const GRASS_NEAR := 6.5
 const GRASS_ENDS := 30.0
 const PETALS: Array[Color] = [Color("#f4ecd8"), Color("#8a6fc0"), Color("#d8442c"), Color("#f0c23a")]
 const TRUNKS := {"apple": 0.2, "orange": 0.16, "pomegranate": 0.17, "fig": 0.18, "old": 0.52, "dante": 0.33}
@@ -108,9 +108,9 @@ func _grow_dante() -> void:
 	P85.shown(P85.mesh("dante", "bark"), P85.bark(self, true, {"bright": 1.15, "gray": 0.35, "tint": Color("#e0c6a4"), "wet_below": 0.55, "mossy": 0.5}), self, at)
 	leaves["dante"] = P85.leaf(self, {"glow": 1.25})
 	fruit["dante"] = P85.fruit(self, "dante")
-	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "near")), leaves["dante"], self, at, 0.0, 26.0)
+	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "near")), leaves["dante"], self, at, 0.0, 17.0)
 	leaves["dante_far"] = P85.leaf(self, {"glow": 1.25, "larger": 1.35, "sway": 0.0})
-	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "far"), 0.6), leaves["dante_far"], self, at, 26.0)
+	P85.strew(P85.cloud("dante_leaves", P85.mesh("spray", "far"), 0.6), leaves["dante_far"], self, at, 17.0)
 	P85.strew(P85.cloud("dante_fruit", P85.mesh("fruit", "apple")), fruit["dante"], self, at)
 	_post(at.origin, TRUNKS["dante"], 8.0)
 	leaves["herbs"] = P85.leaf(self, {"sway": 0.5})
@@ -192,6 +192,8 @@ func _stand_people() -> void:
 	for one: Array in _data.begging:
 		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
 		begging.append(P85.shown(FinaleFigures.mesh(one[0]), pale, self, at))
+		begging[-1].visibility_range_end = 9.0
+		P85.shown(FinaleFigures.mesh(String(one[0]) + "_far"), pale, self, at).visibility_range_begin = 9.0
 		_post(at.origin, 0.3, 1.7)
 	forese = P85.shown(FinaleFigures.mesh("p85_forese"), P85.marble(self, Color("#d3bd9b"), 0.55, {"weather": 0.12, "veins": 0.3}), self, P85.turned(P85.place(_data.forese), _data.forese[3]))
 	_post(P85.place(_data.forese), 0.3, 1.7)

@@ -15,7 +15,7 @@ func test_purgatorio_85_planted() -> void:
 	# From the doorway to the tree on foot, round the man who stands before it.
 	await _walk_to(Vector3(5.0, 0, -20.0), 20.0)
 	await _walk_to(Vector3(2.4, 0, -14.0), 20.0)
-	await _walk_to(Vector3(1.6, 0, -9.6), 20.0)
+	await _walk_to(Vector3(1.9, 0, -8.6), 20.0)
 	await _take_fruit(planting)
 	# Eating does nothing but let another ripen.
 	await press(&"use_held")
@@ -27,9 +27,8 @@ func test_purgatorio_85_planted() -> void:
 	Hands.of(game.player).put_down()
 	await _take_fruit(planting)
 	# Round the pool to the ring, and down on the knees.
-	await _walk_to(Vector3(-2.2, 0, -7.0), 20.0)
-	await _walk_to(Vector3(-3.4, 0, -4.0), 20.0)
-	await _walk_to(Vector3(-2.4, 0, 0.8), 20.0)
+	for place: Vector3 in [Vector3(-0.2, 0, -9.4), Vector3(-3.2, 0, -8.0), Vector3(-4.4, 0, -4.5), Vector3(-4.4, 0, -0.5), Vector3(-0.4, 0, 2.2)]:
+		await _walk_to(place, 20.0)
 	var ring := P85.place(P85.data().ring)
 	var gap := float(P85.data().ring_gap)
 	var before := ring + Vector3(cos(gap), 0, sin(gap)) * 2.6
@@ -145,7 +144,7 @@ func _take_fruit(planting: P85Planting) -> void:
 	if ready.is_empty():
 		return
 	var far := game.player.camera.global_position.distance_to(ready[0].global_position)
-	check(far < 3.4, "the fruit is %.1f m away" % far)
+	check(far < 2.2, "the fruit is %.1f m away" % far)
 	look_at_point(ready[0].global_position)
 	await physics_frames(3)
 	equal(game.player.target, ready[0], "what the player looks at under the bough")

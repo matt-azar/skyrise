@@ -7,7 +7,7 @@ const GROWING := 21.0 ## Seconds.
 const EARTH := preload("res://game/props/finale/purgatorio/p85_earth.gdshader")
 const BOUGHS := 5
 const HINGE := 3.0 ## How high the boughs that bend down stand on the trunk.
-const LONG := 1.36
+const LONG := 1.6
 const REACH := 6.4 ## They feel somebody this near to the tree.
 const RIPENS := 3.2 ## Seconds.
 const HAND := "b12_hand"
@@ -91,7 +91,7 @@ func _hang_bough(i: int) -> void:
 	var bent := pivot(Vector3.ZERO, node)
 	bent.scale = Vector3.ONE * LONG
 	P85.shown(P85.mesh("bough", "bark"), P85.bark(self, true, {"gray": 0.35, "tint": Color("#e0c6a4")}), bent)
-	P85.strew(P85.cloud("bough_leaves", P85.mesh("spray", "near")), P85.leaf(self, {"glow": 1.25}), bent)
+	P85.strew(P85.cloud("bough_leaves", P85.mesh("spray", "near")), P85.leaf(self, {"glow": 0.85, "larger": 0.72}), bent)
 	var hang := P85.shown(P85.mesh("fruit", "apple"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), bent, Transform3D(Basis.IDENTITY, Vector3(0.0, 0.02, 2.36)))
 	var take := handle("Take the fruit", Vector3.ONE * 0.42, Vector3(0.0, 0.02, 2.36), func(_by: Player) -> void: take_fruit(i), bent)
 	take.enabled = false
@@ -188,7 +188,7 @@ func _open_earth() -> void:
 	_seed = P85.shown(P85.mesh("fruit", "apple"), P85.fruit(self, "dante", {"alone": true, "gold": 0.14}), self, Transform3D(Basis(Vector3.BACK, 0.5), _ring + Vector3.DOWN * 0.03))
 	_seed.hide()
 	var eye := _ring + _toward * 0.56 + Vector3.UP * 0.66
-	planting = station("Kneel at the open earth", "", Vector3(1.7, 0.5, 1.7), _ring + Vector3.UP * 0.2, eye, _ring + Vector3.UP * 0.05)
+	planting = station("Kneel at the open earth", "", Vector3(3.6, 0.9, 3.6), _ring + Vector3.UP * 0.35, eye, _ring + Vector3.UP * 0.05)
 	var skin := _skin()
 	for side: float in [-1.0, 1.0]:
 		var hand := P85.shown(FinaleFigures.mesh(HAND), skin, self)
@@ -215,13 +215,13 @@ func _skin() -> ShaderMaterial:
 ## Linen from the wrist to beyond what the player sees.
 func _sleeve(hand: MeshInstance3D) -> void:
 	var cloth := CylinderMesh.new()
-	cloth.bottom_radius = 0.047
-	cloth.top_radius = 0.085
+	cloth.bottom_radius = 0.063
+	cloth.top_radius = 0.105
 	cloth.height = 0.62
 	cloth.radial_segments = 18
 	cloth.rings = 6
 	cloth.cap_top = false
-	var made := P85.marble(self, Color("#b8a88a"), 0.95, {"weather": 0.0, "veins": 0.0})
+	var made := P85.marble(self, Color("#978669"), 0.95, {"weather": 0.0, "veins": 0.0})
 	P85.shown(cloth, made, hand, Transform3D(Basis(Vector3.RIGHT, PI / 2.0 - 0.05), Vector3(0.0, 0.0, 0.425)))
 
 

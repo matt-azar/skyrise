@@ -45,7 +45,7 @@
 		"#c99a6a",
 		0.34
 	],
-	"air": "#d9b48c",
+	"air": "#f7dcb4",
 	"exposure": 1.0,
 	"glow": 0.55,
 	"key_a": {
@@ -69,7 +69,7 @@
 		"energy": 0.42
 	},
 	"fog": {
-		"color": "#f0b983",
+		"color": "#f4c792",
 		"density": 0.0035,
 		"energy": 0.9,
 		"sky": 0.0
