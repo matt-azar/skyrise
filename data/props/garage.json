@@ -188,10 +188,7 @@
       {"size": [0.37, 0.024, 0.37], "at": [0, 0.25, 0], "material": "chrome", "solid": false, "shape": "lathe", "points": [[0.17, 0], [0.185, 0.012], [0.17, 0.024]]},
       {"size": [0.34, 0.7, 0.34], "at": [0, 0, 0], "material": "none"}
     ]},
-    "garage_phone": {"merge": true, "boxes": [
-      {"size": [0.22, 0.07, 0.2], "at": [0, 0, 0], "material": "plastic_black", "radius": 0.02, "solid": false},
-      {"size": [0.12, 0.015, 0.12], "at": [0, 0.07, 0.02], "material": "chrome", "solid": false, "shape": "cylinder"},
-      {"size": [0.2, 0.1, 0.09], "at": [0, 0, 0], "material": "plastic_black", "radius": 0.018, "solid": false, "shape": "tube", "points": [[-0.1, 0.085, -0.045], [-0.05, 0.1, -0.045], [0.05, 0.1, -0.045], [0.1, 0.085, -0.045]], "sides": 8}
+    "garage_phone": {"merge": true, "models": [{"scene": "res://art/models/basement_telephone/basement_telephone.gltf", "at": [0, 0, 0]}], "boxes": [
     ]},
     "garage_raffle": {"merge": true, "node": {"scene": "res://game/props/basement/garage/raffle.tscn", "at": [0, 1.42, 0.015]}, "boxes": [
       {"size": [1.1, 0.84, 0.02], "at": [0, 1, 0], "material": "#efe3c4 r0.8", "solid": false},
@@ -271,35 +268,14 @@
       {"size": [0.38, 0.012, 0.02], "at": [0.62, 0.44, 0.375], "material": "chrome", "solid": false},
       {"size": [0.38, 0.012, 0.02], "at": [0.62, 0.64, 0.375], "material": "chrome", "solid": false}
     ]},
-    "garage_workbench": {"merge": true, "boxes": [
+    "garage_workbench": {"merge": true, "models": [{"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-1.25, 1.46, -0.395], "scale": 0.68}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-1.06, 1.44, -0.395], "scale": 0.76}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.87, 1.42, -0.395], "scale": 0.8400000000000001}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.68, 1.46, -0.395], "scale": 0.92}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.49, 1.44, -0.395], "scale": 0.68}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.3, 1.42, -0.395], "scale": 0.76}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [-0.11, 1.46, -0.395], "scale": 0.8400000000000001}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [0.08, 1.44, -0.395], "scale": 0.92}, {"scene": "res://art/models/basement_wrench/basement_wrench.gltf", "at": [0.27, 1.42, -0.395], "scale": 0.68}, {"scene": "res://art/models/basement_can_ochre/basement_can_ochre.gltf", "at": [0.5, 0.9, -0.2], "turn": [0, 20, 0], "scale": 0.75}, {"scene": "res://art/models/basement_can_red/basement_can_red.gltf", "at": [0.62, 0.9, -0.25], "turn": [0, -15, 0], "scale": 0.75}, {"scene": "res://art/models/basement_can_iron/basement_can_iron.gltf", "at": [0.75, 0.9, -0.17], "turn": [0, 40, 0], "scale": 0.62}], "boxes": [
       {"size": [3, 0.08, 0.8], "at": [0, 0.82, 0], "material": "#6b4322 r0.75"},
       {"size": [0.1, 0.82, 0.7], "at": [-1.4, 0, 0], "material": "#3b4a50 r0.6", "solid": false},
       {"size": [0.1, 0.82, 0.7], "at": [1.4, 0, 0], "material": "#3b4a50 r0.6", "solid": false},
       {"size": [2.7, 0.04, 0.65], "at": [0, 0.25, 0], "material": "#3b4a50 r0.6", "solid": false},
       {"size": [3, 0.82, 0.7], "at": [0, 0, 0], "material": "none"},
       {"size": [3, 1, 0.03], "at": [0, 1, -0.41], "material": "#4b5f6a r0.8", "solid": false},
-      {"size": [0.025, 0.26, 0.008], "at": [-1.25, 1.32, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.05, 0.05, 0.01], "at": [-1.25, 1.56, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.025, 0.29, 0.008], "at": [-1.06, 1.3, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.05, 0.05, 0.01], "at": [-1.06, 1.56, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.025, 0.32, 0.008], "at": [-0.87, 1.28, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.05, 0.05, 0.01], "at": [-0.87, 1.56, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.025, 0.35, 0.008], "at": [-0.68, 1.32, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.05, 0.05, 0.01], "at": [-0.68, 1.56, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.025, 0.26, 0.008], "at": [-0.49, 1.3, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.05, 0.05, 0.01], "at": [-0.49, 1.56, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.025, 0.29, 0.008], "at": [-0.3, 1.28, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.05, 0.05, 0.01], "at": [-0.3, 1.56, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.025, 0.32, 0.008], "at": [-0.11, 1.32, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.05, 0.05, 0.01], "at": [-0.11, 1.56, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.025, 0.35, 0.008], "at": [0.08, 1.3, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.05, 0.05, 0.01], "at": [0.08, 1.56, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.025, 0.26, 0.008], "at": [0.27, 1.28, -0.385], "material": "chrome", "solid": false},
-      {"size": [0.05, 0.05, 0.01], "at": [0.27, 1.56, -0.385], "material": "chrome", "solid": false},
       {"size": [0.3, 0.03, 0.16], "at": [0.95, 1.5, -0.38], "material": "#6b4322 r0.6", "solid": false},
-      {"size": [0.09, 0.16, 0.09], "at": [0.5, 0.9, -0.2], "material": "#c79a28 r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.09, 0.16, 0.09], "at": [0.62, 0.9, -0.24], "material": "#b3230f r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.07, 0.12, 0.07], "at": [0.74, 0.9, -0.16], "material": "#4b5f6a r0.4", "solid": false, "shape": "cylinder"},
       {"size": [0.36, 0.16, 0.3], "at": [-0.9, 0.9, -0.1], "material": "#1d2a24 r0.6", "solid": false},
       {"size": [0.05, 0.06, 0.05], "at": [-1, 1.06, -0.1], "material": "#b3230f r0.5", "solid": false, "shape": "cylinder"},
       {"size": [0.05, 0.06, 0.05], "at": [-0.8, 1.06, -0.1], "material": "#131313 r0.5", "solid": false, "shape": "cylinder"},
@@ -336,9 +312,7 @@
       {"size": [0.06, 0.455, 0.505], "at": [0, 0, 0], "material": "#b99a68 r0.6", "solid": false},
       {"size": [0.06, 0.505, 0.505], "at": [-0.68, 0, 0.05], "material": "#b99a68 r0.6", "solid": false}
     ]},
-    "garage_blanket": {"merge": true, "boxes": [
-      {"size": [0.9, 0.05, 0.6], "at": [0, 0, 0], "material": "#6b7d52 r1", "radius": 0.02, "solid": false},
-      {"size": [0.5, 0.1, 0.3], "at": [-0.1, 0.05, 0], "material": "#a85a2c r1", "radius": 0.04, "solid": false}
+    "garage_blanket": {"merge": true, "models": [{"scene": "res://art/models/basement_blanket_olive/basement_blanket_olive.gltf", "at": [0, 0, 0], "scale": 0.95}, {"scene": "res://art/models/basement_blanket_rust/basement_blanket_rust.gltf", "at": [-0.1, 0.09, 0], "turn": [0, 12, 0], "scale": 0.55}], "boxes": [
     ]},
     "garage_floor_lamp": {"merge": true, "boxes": [
       {"size": [0.3, 0.03, 0.3], "at": [0, 0, 0], "material": "metal_dark", "solid": false, "shape": "cylinder"},
@@ -482,10 +456,7 @@
       {"size": [1.7, 0.85, 2.7], "at": [0, 0, 0], "material": "none"},
       {"size": [1.3, 1.2, 0.2], "at": [0, 0.85, -1], "material": "none"}
     ]},
-    "garage_straw": {"merge": true, "seats": [{"at": [0, 0.47, 0.02], "size": [1, 0.6, 0.5]}], "boxes": [
-      {"size": [1, 0.45, 0.5], "at": [0, 0, 0], "material": "#a98b4a r1", "radius": 0.04, "solid": false},
-      {"size": [1.02, 0.46, 0.02], "at": [0, 0, 0.12], "material": "#6b5a34 r1", "solid": false},
-      {"size": [1.02, 0.46, 0.02], "at": [0, 0, -0.12], "material": "#6b5a34 r1", "solid": false},
+    "garage_straw": {"merge": true, "models": [{"scene": "res://art/models/basement_straw_bale/basement_straw_bale.gltf", "at": [0, 0, 0], "scale": 1.09}], "seats": [{"at": [0, 0.47, 0.02], "size": [1, 0.6, 0.5]}], "boxes": [
       {"size": [1, 0.45, 0.5], "at": [0, 0, 0], "material": "none"}
     ]},
     "garage_chair": {"merge": true, "seats": [{"at": [0, 0.48, 0], "size": [0.5, 0.95, 0.5]}], "boxes": [
