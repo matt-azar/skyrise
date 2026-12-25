@@ -9,7 +9,8 @@ Both need dellpc's graphics card. In the cloud, don't try: list the floor as sti
 
 ## Be careful with the card
 
-- It is shared with other work. Run everything that uses it under the lock: `flock ~/.cache/dinopark-agents/gpu.lock scripts/bake hotel`
+- It is shared with other work, and dellpc overheats. Only one heavy job runs on the whole computer at a time. The scripts here wait for their turn, and until the computer is cool. A wait can be long, so run them in the background. Never end another job to get your turn. If the output says a job was paused for heat, measure again.
+- Run heavy work that no script here does as `scripts/heavy COMMAND`. `SKYRISE_SKIP_TURN` is for Matt.
 - While Matt is playing, keep off the card. Never stop the game or a program you didn't start.
 - Bake in the checkout you are in, or in one copy from `scripts/copy`. Don't make a copy for each floor.
 

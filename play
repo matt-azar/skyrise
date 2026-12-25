@@ -11,6 +11,6 @@ set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/scripts/common.sh"
 import_project || [[ $? -eq 2 ]] || exit 1 # An error in one file is no reason not to play.
 # After an update, makes floors quicker to read. Late and with low priority, so that the
-# game starts first. Whatever it hasn't done yet is read as before.
-(sleep 30; exec nice -n 19 "$root/scripts/quicken") >/dev/null 2>&1 </dev/null &
+# game starts first, and without waiting for a turn. Whatever it hasn't done yet is read as before.
+(sleep 30; SKYRISE_HAS_TURN=1 exec nice -n 19 "$root/scripts/quicken") >/dev/null 2>&1 </dev/null &
 exec "$godot" --path "$root" -- "$@"
