@@ -46,10 +46,10 @@ NEAR = {
 
 FIGURES = dict(NEAR)
 for name in NEAR:
-    FIGURES[name + "_far"] = {**NEAR[name], "faces": 1800, "cloth": {**NEAR[name]["cloth"], "fine": 104}}
+    FIGURES[name + "_far"] = {**NEAR[name], "faces": 1250, "cloth": {**NEAR[name]["cloth"], "fine": 104}}
 # For the pool, which shows them with their eyes open.
 for name in NEAR:
-    FIGURES[name + "_seeing"] = {**NEAR[name], "seed": zlib.crc32(name.encode()) % 100000, "faces": 7000, "pose": {**NEAR[name]["pose"], "lids": -0.1}}
+    FIGURES[name + "_seeing"] = {**NEAR[name], "seed": zlib.crc32(name.encode()) % 100000, "faces": 3200, "pose": {**NEAR[name]["pose"], "lids": -0.1}}
 # Aglaurus, who sat down before her sister's door and became a stone.
 FIGURES["p81_aglaurus"] = {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {"tilt": (0, 0, 0), "bend": (-10, 18, 6), "head": (-14, 26, 8), "arm_l": ((0.9, 0.25, 0.5), (0.35, 0.85, 0.7)), "arm_r": ((-0.5, -0.7, 0.4), (0.3, 0.1, 1)),
                   "hand_l": (0.1, 1, -0.2), "curl_l": 0.1, "leg_l": ((0.15, -1, 0.3), (0.02, -1, -0.25)), "leg_r": ((-0.15, -1, -0.12), (0, -1, -0.12)), "mouth": 0.3}, "cloth": {"kind": "cloak", "length": 1.42, "wind": (-1.5, 0, -2.5)}, "faces": 16000}

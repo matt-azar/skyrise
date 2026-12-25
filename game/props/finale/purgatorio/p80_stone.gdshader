@@ -6,7 +6,7 @@ shader_type spatial;
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform vec3 color : source_color = vec3(0.93, 0.89, 0.83);
-uniform vec3 stain : source_color = vec3(0.50, 0.46, 0.36); // Lichen and rain on what faces up.
+uniform vec3 lichen : source_color = vec3(0.50, 0.46, 0.36); // What grows on what faces up.
 uniform float meters = 0.9;
 uniform float depth = 0.8;
 uniform vec2 seen = vec2(1.0);
@@ -45,7 +45,7 @@ void fragment() {
 	n = normalize(n + (side * bump.x + cross(n, side) * bump.y) * depth);
 	float open = COLOR.r;
 	vec3 skin = grain * mix(vec3(0.62), vec3(1.55), wide) * carved;
-	skin = mix(skin, stain * (0.6 + wide), smoothstep(0.35, 0.9, n.y) * smoothstep(0.62, 0.40, wide) * 0.55);
+	skin = mix(skin, lichen * (0.6 + wide), smoothstep(0.35, 0.9, n.y) * smoothstep(0.62, 0.40, wide) * 0.55);
 	skin *= mix(vec3(0.70, 0.66, 0.63), vec3(1.0), smoothstep(0.1, 0.75, open));
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	float edge = pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 3.0);
