@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 36ec6e65e5adaab3736a9613c6abf166 as abe08c1215b8bdbc7479ef01db0c8951
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d90_sharing.gd" id="ext_1"]
+
+[node name="D90Sharing" type="StaticBody3D" unique_id=622885965]
+script = ExtResource("ext_1")

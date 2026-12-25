@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c40b981a00a75a8b5a458c529d906191 as ed29291b6265330e1de2009f7dd21c2f
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d90_planetary.gd" id="ext_1"]
+
+[node name="D90Planetary" type="StaticBody3D" unique_id=958988145]
+script = ExtResource("ext_1")
