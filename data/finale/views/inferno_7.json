@@ -1,5 +1,96 @@
 [
 	{
+		"name": "inferno_7_by_chiron",
+		"level": -16,
+		"finale": true,
+		"at": [
+			-2.36,
+			1.82,
+			11.49
+		],
+		"yaw": 58,
+		"pitch": -2,
+		"fov": 52
+	},
+	{
+		"name": "inferno_7_by_minotaur",
+		"level": -16,
+		"finale": true,
+		"at": [
+			2.3,
+			18.62,
+			54.61
+		],
+		"yaw": -53,
+		"pitch": 13,
+		"fov": 52
+	},
+	{
+		"name": "inferno_7_by_lying",
+		"level": -16,
+		"finale": true,
+		"at": [
+			-3.05,
+			-0.45,
+			-19.46
+		],
+		"yaw": 54,
+		"pitch": -29,
+		"fov": 52
+	},
+	{
+		"name": "inferno_7_by_usurer",
+		"level": -16,
+		"finale": true,
+		"at": [
+			-4.59,
+			-0.4,
+			-57.19
+		],
+		"yaw": 45,
+		"pitch": -19,
+		"fov": 52
+	},
+	{
+		"name": "inferno_7_by_brunetto",
+		"level": -16,
+		"finale": true,
+		"at": [
+			-0.85,
+			-0.4,
+			-26.14
+		],
+		"yaw": 58,
+		"pitch": -9,
+		"fov": 52
+	},
+	{
+		"name": "inferno_7_by_sitting",
+		"level": -16,
+		"finale": true,
+		"at": [
+			-6.69,
+			-0.52,
+			-38.01
+		],
+		"yaw": -62,
+		"pitch": -22,
+		"fov": 52
+	},
+	{
+		"name": "inferno_7_by_boiling",
+		"level": -16,
+		"finale": true,
+		"at": [
+			-2.78,
+			0.26,
+			17.48
+		],
+		"yaw": 11,
+		"pitch": -20,
+		"fov": 52
+	},
+	{
 		"name": "inferno_7_start",
 		"level": -16,
 		"finale": true,

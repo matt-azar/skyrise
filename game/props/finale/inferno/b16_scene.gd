@@ -89,6 +89,10 @@ func stone(kind: String, two := false) -> ShaderMaterial:
 	material.set_shader_parameter(&"bark", look[3])
 	material.set_shader_parameter(&"grainy", look[4])
 	material.set_shader_parameter(&"two", 1.0 if two else 0.0)
+	if kind != "tree": # Blistered, with ash on whatever is level.
+		FinaleFigures.carve(material, {&"carved": 1.0, &"marks": 0.8, &"pits": 1.0, &"wear": 0.8, &"grime": 0.85, &"dust": Color(0.4, 0.36, 0.33, 0.45)})
+	if kind == "boil":
+		material.set_shader_parameter(&"dust", Color(0.2, 0.03, 0.02, 0.5))
 	return material
 
 
