@@ -28,14 +28,15 @@ void vertex() {
 }
 
 void fragment() {
-	float open = COLOR.r;
-	vec3 n = normalize(grown);
+	float open = clamp(COLOR.r, 0.0, 1.0);
+	// Where two sides of a thin edge meet, they can cancel each other.
+	vec3 n = length(grown) > 0.001 ? normalize(grown) : vec3(0.0, 1.0, 0.0);
 	vec3 w = pow(abs(n), vec3(4.0));
 	w = sides_that_count(w);
 	vec3 p = place / meters;
 	float gray = level(three(rock_color, p, w));
 	float wide = level(three(rock_color, at.zxy * 0.063 + 0.37, w.zxy));
-	vec3 color = livid(at, mix(0.02, 0.85, gray), wide * 0.75, 0.30, smoothstep(-0.3, 0.6, dot(normalize(facing), normalize(finale_key_a.xyz)))) * bright * mix(0.25, 1.0, open);
+	vec3 color = livid(at, mix(0.02, 0.85, gray), wide * 0.75, 0.30, smoothstep(-0.3, 0.6, dot(facing / max(length(facing), 0.001), normalize(finale_key_a.xyz)))) * bright * mix(0.25, 1.0, open);
 	// Chisel marks, pores and dirt, which are only seen from near.
 	vec3 cut = FRONT_FACING ? n : -n;
 	float gloss;

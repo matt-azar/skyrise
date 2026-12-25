@@ -11,7 +11,9 @@ void vertex() {
 }
 
 void fragment() {
-	float rim = pow(abs(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW)))), 1.5);
+	// The mast is thinner than a dot, so its normal can come to nothing and its color run below 0.
+	vec3 out_of = NORMAL / max(length(NORMAL), 0.001);
+	float rim = pow(clamp(1.0 - abs(dot(out_of, normalize(VIEW))), 0.0, 1.0), 1.5);
 	vec3 white = mix(vec3(1.0, 0.93, 0.82), vec3(1.0), smoothstep(0.5, 4.0, up));
-	ALBEDO = white * (0.7 + 1.0 * rim + 0.7 * smoothstep(1.0, 5.0, up)) * mix(0.35, 1.0, COLOR.r) * strength;
+	ALBEDO = white * (0.7 + 1.0 * rim + 0.7 * smoothstep(1.0, 5.0, up)) * mix(0.35, 1.0, clamp(COLOR.r, 0.0, 1.0)) * strength;
 }
