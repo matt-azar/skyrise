@@ -55,12 +55,13 @@ void fragment() {
 	l *= mix(0.8, 1.06, u * u);
 	l *= 0.76 + 0.26 * veins + 0.16 * (silk - 0.5) * (0.4 + fine);
 	l += edge * 0.42 * (0.4 + 0.6 * behind);
-	l *= mix(0.94, 1.08, mine.w);
+	l *= mix(0.94, 1.08, mine.w) * beams(at);
 	vec3 color = heaven(l);
 	// Gold leaf where the petals fold, and light that comes through the thin lip.
 	float gilt = smoothstep(0.0, 0.03, v - 0.925) * smoothstep(0.03, 0.0, v - 0.955);
 	color = mix(color, vec3(1.5, 0.92, 0.32) * (0.35 + turned), gilt * 0.75 * (0.35 + 0.65 * behind));
 	color += vec3(1.0, 0.62, 0.36) * smoothstep(0.6, 1.0, v) * (1.0 - deep * 0.6) * 0.1;
+	color *= mix(vec3(0.94, 0.98, 1.08), vec3(1.12, 0.98, 0.8), smoothstep(0.1, 0.9, at.y / 110.0) * turned);
 	// What is far off lies in more light.
 	color = mix(color, vec3(1.25, 1.12, 0.95), (1.0 - exp(-max(far - 35.0, 0.0) * 0.0032)) * 0.26);
 	// Without its light a petal is night, with the light of the city's hour along its lip.

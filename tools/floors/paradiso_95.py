@@ -16,7 +16,7 @@ def build():
           moment("rose", (0.5, 52), -48, 16, 30.0), moment("rose_up", (0, 46), 150, 34, 30.0), moment("seat", (0.8, 24), 2, 6, 30.0), moment("throne", (1.4, 11.2), 18, -3, 30.0),
           moment("sits", chair, 180, 10, 30.0, 0.0, 1.24), moment("circles", chair, 180, 8, 40.0, 7.6, 1.24), moment("goes", chair, 180, 8, 40.0, 11.0, 1.24), moment("dark", chair, 180, -5, 40.0, 19.0, 1.24),
           moment("one_light", chair, 180, -5, 40.0, 22.5, 1.24), moment("city", chair, 180, -8, 40.0, 36.0, 1.24), moment("room", (-1.6, 3.4), 208, -6, 40.0, 60.0), moment("lift", (0.9, 8.2), 14, 0, 40.0, 60.0),
-          ("after", (1.5, 3.2), 190, 8, None, {"done": True}), ("after_lift", (0.9, 8.2), 14, 0, None), ("after_far", (3, 40), 15, 8, None), ("after_rose", (0.5, 52), 130, 16, None))
+          ("after", (1.5, 3.2), 190, 8, None, {"done": True}), ("after_lift", (0.9, 8.2), 14, 0, None), ("book", (0.75, 6.9), 205, -30, None), ("tower", (0.35, 7.9), 205, -8, 1.2), ("after_far", (3, 40), 15, 8, None), ("after_rose", (0.5, 52), 130, 16, None))
     level(95, 7, [], [], [ground, gate(95, -1, (0, 94.6), 180, guards=False), P("act", "d95_return", 0, 0),
                           stone(28, -4.6, 89.6, 58), stone(29, 4.6, 89.6, -58),
                           stone(30, -5.3, 7.0, 75), stone(31, -4.9, 4.4, 55), stone(32, 4.9, 4.4, -55), stone(33, 5.3, 7.0, -75)], [],

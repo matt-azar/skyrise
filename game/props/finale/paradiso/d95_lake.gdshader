@@ -15,7 +15,10 @@ void vertex() {
 }
 
 float wave(vec2 p) {
-	return cloud(p * 0.35 + TIME * vec2(0.05, 0.08)) + 0.5 * cloud(p * 0.9 - TIME * vec2(0.09, 0.05)) + 0.22 * cloud(p * 2.6 + TIME * vec2(0.2, -0.14));
+	// Each turned against the others, or their grid shows.
+	vec2 q = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * p;
+	vec2 r = mat2(vec2(0.28, 0.96), vec2(-0.96, 0.28)) * p;
+	return cloud(p * 0.35 + TIME * vec2(0.05, 0.08)) + 0.5 * cloud(q * 0.9 - TIME * vec2(0.09, 0.05)) + 0.22 * cloud(r * 2.6 + TIME * vec2(0.2, -0.14));
 }
 
 // The rose as it is seen from the water, simplified.
@@ -48,9 +51,8 @@ void fragment() {
 	vec3 back = reflect(way, n);
 	float glance = pow(1.0 - clamp(dot(-way, n), 0.0, 1.0), 3.0);
 	// Light that stands in the water itself, in slow veils.
-	float veil = cloud(at.xz * 0.16 + slope * 0.4 + TIME * 0.03) * 0.6 + cloud(at.xz * 0.5 - TIME * 0.05) * 0.4;
-	float threads = smoothstep(0.08, 0.0, abs(cloud(at.xz * 0.8 + slope * 0.6 + TIME * 0.05) - 0.5));
-	vec3 depth = heaven(0.12 + 0.34 * veil + 0.07 * threads * calm + 0.34 * smoothstep(20.0, 0.0, r));
+	float veil = cloud(at.xz * 0.16 + slope * 0.1 + TIME * 0.03) * 0.6 + cloud(at.xz * 0.5 - TIME * 0.05) * 0.4;
+	vec3 depth = heaven(0.12 + 0.34 * veil + 0.34 * smoothstep(20.0, 0.0, r));
 	vec3 bright = mix(depth, mirrored(back), 0.16 + 0.62 * glance);
 	vec3 to_heart = normalize(HEART - at);
 	bright += vec3(2.4, 1.9, 1.2) * pow(max(dot(back, to_heart), 0.0), 60.0);

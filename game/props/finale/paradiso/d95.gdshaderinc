@@ -43,6 +43,15 @@ vec3 heaven(float l) {
 	return mix(color, vec3(4.2, 3.9, 3.4), smoothstep(0.88, 1.15, l));
 }
 
+// Light doesn't lie evenly on the rose. Broad beams go round in it slowly, and its depths are dimmer.
+float beams(vec3 at) {
+	float a = atan(at.x - MIDDLE.x, at.z - MIDDLE.z);
+	float high = clamp(at.y / 110.0, 0.0, 1.0);
+	float one = 0.5 + 0.5 * sin(a * 3.0 + high * 2.4 - TIME * 0.05);
+	float two = 0.5 + 0.5 * sin(a * 7.0 - high * 3.0 + TIME * 0.037 + 1.0);
+	return mix(0.66, 1.1, one * 0.68 + two * 0.32) * mix(0.9, 1.08, high);
+}
+
 // How much of a petal's own light is left, from 0 to 1. The outer ones go first.
 float petal_light(float whorl, float turn) {
 	float late = 0.62 * (1.0 - whorl / (WHORLS - 1.0)) + 0.3 * dice(vec2(whorl * 7.0, floor(turn * 53.0)));

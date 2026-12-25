@@ -199,7 +199,7 @@ func _build_curtains() -> void:
 	for x: float in [-1.0, 1.0]:
 		_prop.ball(0.03, Vector3(x * 1.96, 2.95, Z - 0.13), "brass", self)
 		var cloth := _prop.part(_curtain(), Vector3(x * 1.62, 0.1, Z - 0.13), self)
-		cloth.scale.x = x
+		cloth.rotation.y = 0.0 if x > 0.0 else PI
 		cloth.material_override = Blocks.material("fabric").duplicate() as Material
 		(cloth.material_override as StandardMaterial3D).albedo_color = Color("#b9a98c")
 		(cloth.material_override as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -278,7 +278,7 @@ func _build_things() -> void:
 	_prop.rounded(Vector3(0.40, 0.012, 0.275), 0.004, Vector3(0, 0.017, 0.02), "#3a1518 r0.6", desk)
 	for x: float in [-1.0, 1.0]:
 		var leaf := _prop.part(_pages(), Vector3(0, 0.024, 0.02), desk)
-		leaf.scale.x = x
+		leaf.rotation.y = 0.0 if x > 0.0 else PI
 		leaf.material_override = _paper()
 	for i: int in 22:
 		for x: float in [-1.0, 1.0]: # Lines of verse.
