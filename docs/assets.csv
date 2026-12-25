@@ -5675,6 +5675,7 @@ art/sounds/finale_b12_throw.ogg,Made by tools/audio/finale_b12.py,Made for Skyri
 art/sounds/finale_b12_wipe.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_finale_b12_growl.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_finale_b12_rain.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b11*.glb,"The land and ruins of B11 and the things in it, made by tools/finale/land/b11.py and tools/finale/b11_things.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b12*.glb,The rock and the hound of B12. Made by tools/finale/land/b12.py and b12_hound.py,Made for Skyrise,Skyrise,Own work
 data/finale/b12_movers.json,"Poses of two figures by tools/finale/b12_movers.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
 art/sounds/finale_lamp.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work

@@ -30,9 +30,10 @@ void fragment() {
 	float to = min(min(last.x, min(last.y, last.z)), far);
 	float total = 0.0;
 	if (to > from) {
-		float pace = (to - from) / 16.0;
+		float pace = (to - from) / 10.0;
+		vec2 turned = wheel_way();
 		float start = fract(52.98 * fract(dot(floor(FRAGCOORD.xy), vec2(0.0671, 0.00584))));
-		for (int i = 0; i < 16; i++) {
+		for (int i = 0; i < 10; i++) {
 			vec3 p = CAMERA_POSITION_WORLD + way * (from + pace * (float(i) + mix(0.25, 0.75, start)));
 			vec3 up = light - p;
 			vec2 past = p.xz - hole.xz - vec2(0.0, (hole.y - p.y) * 0.1);
@@ -40,7 +41,7 @@ void fragment() {
 			vec2 through = (p + up * ((hole.y - p.y) / up.y)).xz - hole.xz;
 			float inside = column + 0.09 * exp(-dot(through, through) / (hole_wide * hole_wide) * 2.2);
 			if (inside > 0.01) {
-				total += inside * wheel_passes(p, light) * (0.25 + 0.6 * smoothstep(0.0, 27.0, p.y) + 5.0 * smoothstep(27.0, 41.0, p.y)) * pace;
+				total += inside * wheel_passes(p, light, turned) * (0.25 + 0.6 * smoothstep(0.0, 27.0, p.y) + 5.0 * smoothstep(27.0, 41.0, p.y)) * pace;
 			}
 		}
 	}
