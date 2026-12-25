@@ -5,15 +5,19 @@ uniform vec3 low : source_color = vec3(0.10, 0.105, 0.12);
 uniform vec3 high : source_color = vec3(0.55, 0.58, 0.62);
 uniform vec3 toward = vec3(-0.40, 0.42, -0.60);
 
+// Worked out in whole numbers, so that neighboring cells agree on every card.
 float grain(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.55);
+	uvec2 q = uvec2(ivec2(p)) * uvec2(1597334677u, 3812015801u);
+	uint n = (q.x ^ q.y) * 1597334677u;
+	n = (n ^ (n >> 15u)) * 2246822519u;
+	return float((n ^ (n >> 13u)) >> 8u) / 16777216.0;
 }
 
 float cloud(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(grain(i), grain(floor(i + vec2(1, 0) + 0.5)), f.x), mix(grain(floor(i + vec2(0, 1) + 0.5)), grain(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
+	return mix(mix(grain(i), grain(i + vec2(1, 0)), f.x), mix(grain(i + vec2(0, 1)), grain(i + vec2(1, 1)), f.x), f.y);
 }
 
 void sky() {

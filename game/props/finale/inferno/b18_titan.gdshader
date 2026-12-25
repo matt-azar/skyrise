@@ -114,7 +114,7 @@ void fragment() {
 	float white = clamp(up * snow + rime * low * (0.35 + 0.65 * smoothstep(-0.2, 0.5, bent.y)), 0.0, 1.0);
 	albedo = mix(albedo, vec3(0.62, 0.72, 0.82), white * (1.0 - 0.6 * hair));
 	vec3 light = finale_light(place, bent, COLOR.r, COLOR.gb * vec2(1.0, from_front), 0.12);
-	float below = pow(clamp(0.45 - 0.55 * bent.y + 0.25 * bent.x, 0.0, 1.0), 1.6) * COLOR.r * sqrt(COLOR.r) * exp(-max(place.y - ice, 0.0) / ice_reach);
+	float below = pow(clamp(0.45 - 0.55 * bent.y + 0.25 * bent.x, 0.0, 1.0), 1.6) * pow(max(COLOR.r, 0.0), 1.5) * exp(-max(place.y - ice, 0.0) / ice_reach);
 	light += from_ice * below;
 	vec3 view = normalize(CAMERA_POSITION_WORLD - (mirror > 0.5 ? vec3(place.x, 2.0 * ice - place.y, place.z) : place));
 	vec3 eye = mirror > 0.5 ? vec3(view.x, -view.y, view.z) : view;

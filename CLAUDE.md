@@ -408,5 +408,6 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - For anything visible, run `scripts/shots` and look at the pictures.
 - A shader must never give an invalid value. `normalize` of a zero vector, such as crossed screen steps on a face seen edge on, or a division by zero paints a whole room black through its reflection. After changing shaders, run `scripts/reflections FLOOR` on the GTX: it checks every room and names the cause.
 - In a shader's cloud or grain, take the corners of a cell as `hash(floor(i + vec2(1, 0) + 0.5))`. Without the `floor`, the GTX rounds neighboring cells differently and the cells show as rectangles. Intel doesn't show it.
+- `COLOR` and other values from a mesh's points can fall just below 0 at an edge. Write `sqrt(max(COLOR.r, 0.0))`, and the same with `pow`: one invalid pixel shows as a big white spot where a level glows. `scripts/reflections` doesn't find these.
 - `scripts/test`, `shots`, `bench`, `bake` and `generate` use their own data folder and never touch Matt's save. `./play` uses the real one.
 - dellpc's card is shared with other projects. Run anything that uses it under `flock ~/.cache/dinopark-agents/gpu.lock`. `SKYRISE_GPU=0` uses the built-in Intel graphics instead, which is fine for pictures but not for speed.
