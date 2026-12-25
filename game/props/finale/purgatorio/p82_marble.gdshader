@@ -6,6 +6,7 @@ shader_type spatial;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p82_smoke.gdshaderinc"
 #include "res://game/finale/finale_sides.gdshaderinc"
+#include "res://game/props/finale/purgatorio/purgatorio_low.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -122,7 +123,8 @@ void fragment() {
 		vec3 p = place / meters;
 		// A wider, turned copy hides that the texture repeats.
 		vec3 near = three(rock_color, p, w);
-		vec3 far = three(rock_color, p.zxy * 0.23 + 0.37, w.zxy);
+		bool low = purgatorio_is_low();
+		vec3 far = low ? askew(rock_color, p * 0.23 + 0.37) : three(rock_color, p.zxy * 0.23 + 0.37, w.zxy);
 		vec3 color = near * mix(vec3(0.75), vec3(1.35), dot(far, vec3(0.333))) * tint.rgb * bright;
 		float wide = dot(far, vec3(0.333));
 		float joint = 0.0;
@@ -139,13 +141,22 @@ void fragment() {
 			color *= 1.0 - 0.6 * joint;
 		}
 		vec2 run = w.x > w.z ? place.zy : place.xy;
-		float streak = texture(rock_color, run * vec2(0.31, 0.035)).g * texture(rock_color, run * vec2(0.083, 0.011) + 0.4).g;
-		color *= mix(vec3(1.0), vec3(0.60, 0.61, 0.66), smoothstep(0.52, 0.30, streak) * wall * weather * 0.8);
+		float runs = wall * weather;
+		if (!low || runs + fwidth(runs) > 0.0) {
+			float streak = texture(rock_color, run * vec2(0.083, 0.011) + 0.4).g;
+			streak *= low ? 0.66 : texture(rock_color, run * vec2(0.31, 0.035)).g;
+			color *= mix(vec3(1.0), vec3(0.60, 0.61, 0.66), smoothstep(0.52, 0.30, streak) * runs * 0.8);
+		}
 		float creep = growth * (joint * 0.45 + smoothstep(0.55, 0.9, n.y) * 0.35 * (1.0 - COLOR.r * 0.6) + (0.5 - wide) * 0.5);
 		float second = 1.0 - smoothstep(0.35, 0.65, COLOR.a + (dot(near, vec3(0.333)) - 0.4) * 0.5 - creep);
-		vec3 bent = n + depth * mix(1.0, second_depth, second) * three_bump(rock_normal, p, w);
+		vec3 bent = n;
+		float away = distance(CAMERA_POSITION_WORLD, place);
+		if (!low || away < 45.0) { // Farther off, a texture this fine only shimmers.
+			bent += depth * mix(1.0, second_depth, second) * three_bump(rock_normal, p, w) * (low ? smoothstep(45.0, 30.0, away) : 1.0);
+		}
 		bent = normalize(bent);
-		color = mix(color, three(second_color, place / second_meters, w) * second_tint.rgb, second);
+		if (!low || second + fwidth(second) > 0.0) {
+			color = mix(color, three(second_color, place / second_meters, w) * second_tint.rgb, second);
 		float laid = smoothstep(0.30, 0.52, wide + 0.10) * smoothstep(0.80, 0.93, n.y) * slabs; // At most. On Low nothing is worked out where none show.
 		if (slabs > 0.0 && (finale_detail >= 0.25 || laid + fwidth(laid) > 0.0)) {
 			// Old flagstones, laid in rows, with grass in the joints and bare rock where they are worn away.
@@ -170,6 +181,7 @@ void fragment() {
 				color = mix(color, mix(color * 0.42, moss, smoothstep(0.35, 0.65, fract(own * 5.3 + wide))), grown);
 			}
 			bent = normalize(bent - vec3((in_.x > 0.5 ? -1.0 : 1.0) * step(off.x, off.y), 0.0, (in_.y > 0.5 ? -1.0 : 1.0) * step(off.y, off.x)) * brink * 0.18);
+		}
 		}
 		vec2 reaches = max(COLOR.gb, seen);
 		float near_foot = 1.0;
