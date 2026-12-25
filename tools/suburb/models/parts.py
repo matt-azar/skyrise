@@ -18,7 +18,7 @@ GAP = "#2a2520 r0.9"
 DARK = "#0e0c0a r0.3 m0.9" # A hole in something of metal, without a finish of its own.
 
 # Tones of the one wood texture, as the colors it is multiplied by.
-OAK, WALNUT, PINE, CARD = (.97, .82, .62), (.42, .29, .2), (1, .97, .8), (.9, .72, .5)
+OAK, WALNUT, PINE = (.42, .25, .13), (.3, .185, .115), (.95, .76, .47)
 
 
 def wood(thing, tone=OAK, along=None):

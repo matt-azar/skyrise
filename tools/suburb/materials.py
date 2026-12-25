@@ -73,5 +73,5 @@ uv1_scale = Vector3({scale}, {scale}, {scale})
 ''')
 
 
-drawn_on("suburb_wood", "wood", 1.5, 1.4, 0.5, 0.5)
+drawn_on("suburb_wood", "wood", 0.95, 1.4, 0.5, 0.5)
 drawn_on("suburb_fabric", "fabric", 2.4, 2.2, 0.9, 0.95)

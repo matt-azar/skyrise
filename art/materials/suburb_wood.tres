@@ -6,7 +6,7 @@
 [resource]
 resource_name = "suburb_wood"
 vertex_color_use_as_albedo = true
-albedo_color = Color(1.5, 1.5, 1.5, 1)
+albedo_color = Color(0.95, 0.95, 0.95, 1)
 albedo_texture = ExtResource("1")
 normal_enabled = true
 normal_scale = 0.5

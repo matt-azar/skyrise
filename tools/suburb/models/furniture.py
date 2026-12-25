@@ -100,7 +100,7 @@ def sofa(w, seats, color):
 
 def dining_chair():
     """Turned legs, a scooped seat and a ladder back."""
-    made, tone = [], (.86, .66, .45)
+    made, tone = [], (.46, .28, .16)
     for sx in (-1, 1):
         x = sx * .165
         turning = [(.0125, 0), (.014, .02), (.0125, .06), (.017, .15), (.018, .2), (.0145, .215), (.0175, .225), (.0175, .235), (.0145, .245), (.019, .3), (.0185, .42)]
@@ -235,7 +235,8 @@ def wardrobe():
     made += [tube([(-w / 2 + .02, 1.74, 0), (w / 2 - .02, 1.74, 0)], .0125, STEEL, sides=12)]
     made += [lathe([(.024, 0), (.024, .004), (.018, .006)], STEEL, (s * (w / 2 - .02), 1.74, 0), (0, 0, 90 * s), sides=14) for s in (-1, 1)]
     made += [box((w - .04, .016, .34), (0, 1.83, -.09), white, r=.002, steps=1)]
-    return shade(made, .15, .5)
+    # The big sides have points only at their corners, so shading those would gray the whole side.
+    return made[:2] + shade(made[2:], .15, .5)
 
 
 def garment(x, kind, color, seed):
@@ -411,7 +412,7 @@ def television():
     x0, y0, z = -.085, .7, .2255
     def standing(a, c, r, at_z, x=0.0, y=.68): return [(x + px, y + py, at_z) for px, py in rounded(a, c, r, 0, 0, 5)]
     shell = loft([standing(.70, .52, .03, -.24), standing(.74, .56, .035, -.21), standing(.78, .6, .035, -.19), standing(.78, .6, .035, .205), standing(.772, .592, .032, .213), standing(.742, .562, .02, .213), standing(.736, .556, .018, .2)], "#ffffff", low=True, crease=40)
-    made.append(wood(shell, (.5, .34, .22), "x"))
+    made.append(wood(shell, (.4, .25, .16), "x"))
     # The face, in dark lacquer, with the hole for the tube and a rounded gold mask round it.
     made.append(cut_out(rounded(.738, .558, .018, 0, 0), .012, "#2c2722 r0.3", (0, .68, .2), r=.001, holes=[rounded(.53, .43, .06, x0, .02)]))
     made.append(loft([standing(.546, .446, .068, .2065, x0, y0), standing(.546, .446, .068, .218, x0, y0), standing(.536, .436, .064, .223, x0, y0), standing(.518, .418, .058, .222, x0, y0), standing(.496, .396, .05, .205, x0, y0)], "#cbb98e r0.3 m0.9"))
@@ -425,7 +426,7 @@ def television():
     # Legs, antenna and the back.
     for sx in (-1, 1):
         for sz in (-1, 1):
-            made += leg((sx * .27, 0, sz * .14), .385, .02, .011, (.5, .34, .22), (sx * .06, sz * .042))
+            made += leg((sx * .27, 0, sz * .14), .385, .02, .011, WALNUT, (sx * .06, sz * .042))
     made += [box((.62, .02, .34), (0, .372, 0), "#3a2c20 r0.5", r=.004, steps=1)]
     made.append(loft([oval(.15, .1, .979, 0, -.05), oval(.145, .096, .99, 0, -.05), oval(.09, .06, 1.006, 0, -.05), oval(.05, .034, 1.01, 0, -.05)], "#2c2722 r0.3", high=True))
     for s in (-1, 1):
@@ -478,14 +479,14 @@ def seats():
 
 @group
 def tables():
-    export(WHERE + "tables.glb", {"coffee_table": coffee_table(), "dinner": table(.95, 1.7, .745, (.86, .66, .45), .03, .1), "table": table(1.3, .75, .755, (.6, .43, .29), drawer=True), "desk": table(1.0, .5, .755, (.6, .43, .29), drawer=True)})
+    export(WHERE + "tables.glb", {"coffee_table": coffee_table(), "dinner": table(.95, 1.7, .745, (.46, .28, .16), .03, .1), "table": table(1.3, .75, .755, WALNUT, drawer=True), "desk": table(1.0, .5, .755, WALNUT, drawer=True)})
     return {"coffee_table": (-1.8, 0), "dinner": (-.5, 0), "table": (.9, 0), "desk": (2.3, 0)}, (.6, 2.1, 4.2), (.2, .3, 0)
 
 
 @group
 def chests():
     out = {}
-    for name, how in {"dresser": (1.0, .86, .45, 3, 2, .08, WHITE), "nightstand": (.42, .55, .38, 2, 1, .08, WHITE), "console": (.9, .78, .28, 1, 2, .55, (.6, .43, .29)), "sideboard": (1.4, .82, .42, 2, 2, .12, (.6, .43, .29)), "files": (.45, 1.1, .5, 3, 1, .02, "#7f8a80 r0.5", True)}.items():
+    for name, how in {"dresser": (1.0, .86, .45, 3, 2, .08, WHITE), "nightstand": (.42, .55, .38, 2, 1, .08, WHITE), "console": (.9, .78, .28, 1, 2, .55, WALNUT), "sideboard": (1.4, .82, .42, 2, 2, .12, WALNUT), "files": (.45, 1.1, .5, 3, 1, .02, "#7f8a80 r0.5", True)}.items():
         out[name], out[name + "_drawer"] = chest(*how)
     export(WHERE + "chests.glb", out)
     spots = {"dresser": (-1.9, 0), "dresser_drawer": (-2.14, .2 + .06 + .12 - .2), "nightstand": (-.9, 0), "console": (0, 0), "sideboard": (1.4, 0), "files": (2.6, 0), "files_drawer": (2.6, 0), "sideboard_drawer": (0, 0)}

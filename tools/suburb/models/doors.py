@@ -95,7 +95,7 @@ def front():
 def room():
     start()
     w, h = .94, 2.035
-    door = shade(leaf(w, h, [(.23, .86), (1.02, 1.9)], (.66, .5, .37), .11), .05, .5)
+    door = shade(leaf(w, h, [(.23, .86), (1.02, 1.9)], (.34, .2, .115), .11), .05, .5)
     metal = shade(knobs(w, lock=False) + hinges(h), .03, .4)
     export("art/models/suburb_doors/room.glb", {"leaf": door, "metal": metal})
     start()
