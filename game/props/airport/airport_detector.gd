@@ -15,13 +15,9 @@ var _inside := false
 
 func _ready() -> void:
 	add_to_group(&"airport_checkpoint")
-	var weld := Office80Weld.new()
 	for side: float in [-1.0, 1.0]:
-		weld.box(Vector3(0.09, 2.1, 0.55), Vector3(side * (WIDE / 2.0 + 0.045), 1.05, 0), "#c9c5b6 r0.5", Vector3.ZERO, 0.02)
 		Blocks.add_shape(self, "Post", Vector3(0.09, 2.2, 0.55), Vector3(side * (WIDE / 2.0 + 0.045), 1.1, 0))
-	weld.box(Vector3(WIDE + 0.18, 0.2, 0.55), Vector3(0, 2.2, 0), "#c9c5b6 r0.5", Vector3.ZERO, 0.02)
-	weld.box(Vector3(WIDE - 0.1, 0.008, 0.5), Vector3(0, 0.004, 0), AirportKit.RUBBER)
-	part(weld.done(), Vector3.ZERO)
+	part(AirportKit.mesh("security/security", "arch"), Vector3.ZERO)
 	for face: float in [-1.0, 1.0]:
 		var label := words("ONE AT A TIME", 0.07, Vector3(-0.12, 2.2, face * 0.278), Color("23272b"), "sign")
 		label.rotation.y = 0.0 if face > 0.0 else PI

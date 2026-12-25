@@ -26,14 +26,10 @@ func _ready() -> void:
 		var picked := Captions.picked(event)
 		if picked >= 0 and picked < (Airport.flights().tickets as Array).size():
 			print_pass(picked))
-	# A terminal with a slot under it.
-	var weld := Office80Weld.new()
-	weld.box(Vector3(0.44, 0.34, 0.26), Vector3(-0.5, 1.27, 0.0), "#b9b4a4 r0.6", Vector3.ZERO, 0.03)
-	weld.box(Vector3(0.34, 0.24, 0.01), Vector3(-0.5, 1.29, 0.129), "#10201a r0.2")
-	weld.box(Vector3(0.4, 0.09, 0.3), Vector3(-0.5, 1.09, 0.03), "#a9a494 r0.6", Vector3.ZERO, 0.01)
-	weld.box(Vector3(0.26, 0.012, 0.01), Vector3(-0.5, 1.09, 0.181), "#0c0c0c")
-	part(weld.done(), Vector3.ZERO)
-	var screen := words("ORDINARY AIR LINES\n\nSELECT A FLIGHT\n", 0.036, Vector3(-0.5, 1.29, 0.136), Color("7fe0a0"), "terminal")
+	# A terminal with a slot under it, and the ribbed belt of the scale.
+	part(AirportKit.mesh("desks/desk_things", "terminal"), Vector3(-0.5, 1.05, 0.0))
+	part(AirportKit.mesh("desks/desk_things", "scale_belt"), Vector3.ZERO)
+	var screen := words("ORDINARY AIR LINES\n\nSELECT A FLIGHT\n", 0.036, Vector3(-0.5, 1.322, 0.1295), Color("7fe0a0"), "terminal")
 	screen.name = "Screen"
 	_paper = pivot(Vector3(-0.5, 1.093, 0.19))
 	box(Vector3(0.2, 0.001, 0.09), Vector3(0, 0, 0.04), "#efeadb r0.8", _paper)
@@ -42,12 +38,10 @@ func _ready() -> void:
 	_printed = handle("Take the boarding pass", Vector3(0.3, 0.1, 0.16), Vector3(-0.5, 1.09, 0.25), _take)
 	_printed.enabled = false
 	# The scale, with its dial on the counter.
-	cylinder(0.02, 0.3, Vector3(0.6, 1.2, 0.05), AirportKit.STEEL)
-	rounded(Vector3(0.3, 0.13, 0.05), 0.012, Vector3(0.6, 1.38, 0.05), "#1a1b1d r0.5")
-	_readout = words("0.0", 0.085, Vector3(0.6, 1.38, 0.0775), Color("ff5a35"), "terminal")
+	_readout = words("0.0", 0.08, Vector3(0.6, 1.38, 0.0765), Color("ff5a35"), "terminal")
 	_tray = handle("Read the scale", Vector3(0.75, 0.5, 0.6), SCALE + Vector3(0, 0.34, 0.0), _weigh)
 	_send = handle("Send it down", Vector3(0.16, 0.16, 0.1), Vector3(0.95, 1.09, 0.2), _send_down)
-	cylinder(0.03, 0.03, Vector3(0.95, 1.075, 0.17), "#2f8a4c r0.35 g0.5")
+	cylinder(0.021, 0.016, Vector3(0.95, 1.066, 0.17), "#2f8a4c r0.35 g0.5")
 	_send.enabled = false
 
 
@@ -125,7 +119,7 @@ func _weigh(player: Player) -> void:
 	elif hands.item is AirportCase:
 		_case = hands.give() as AirportCase
 		add_child(_case)
-		_case.transform = Transform3D(Basis.IDENTITY, SCALE + Vector3(0, 0.09, 0))
+		_case.transform = Transform3D(Basis.IDENTITY, SCALE + Vector3(0, 0.076, 0))
 		Blocks.light_from_probes(_case)
 		sound("airport_case_down", SCALE, -5.0)
 	else:

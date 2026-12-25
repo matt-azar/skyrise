@@ -1,0 +1,35 @@
+[gd_scene format=3]
+; built from ab30357dfaae78a57c74173944da4c7f as b1afdf9ff240f853070a29887ca5248f
+
+[ext_resource type="PackedScene" path="res://art/models/airport_rooms/large.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(3.06, 2.3, 0.46)
+
+[node name="AirportShelvesMore" type="StaticBody3D" unique_id=1652142882]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("box_1")
+
+[node name="Large1" parent="." unique_id=1239175454 instance=ExtResource("ext_1")]
+
+[node name="board" parent="Large1" index="0" unique_id=2054570360]
+visible = false
+
+[node name="column" parent="Large1" index="1" unique_id=1268363166]
+visible = false
+
+[node name="column_low" parent="Large1" index="2" unique_id=1513767119]
+visible = false
+
+[node name="lounge_glass" parent="Large1" index="3" unique_id=1084255763]
+visible = false
+
+[node name="portal" parent="Large1" index="4" unique_id=1777337410]
+visible = false
+
+[node name="shelves" parent="Large1" index="5" unique_id=2107366826]
+visible = false
+
+[editable path="Large1"]

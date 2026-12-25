@@ -32,6 +32,7 @@ var _gone := 0.0
 var _lap := 0.0
 var _riding: Array[Dictionary] = [] # {"case", "s", "handle"}
 var _strips: Array[Dictionary] = []
+var _curtain: MultiMesh
 var _lamp: Node3D
 var _glow: OmniLight3D
 var _dome: MeshInstance3D
@@ -77,19 +78,22 @@ func _build() -> void:
 		var a := PI - PI * i / 24.0
 		path.append(Vector3(cos(a) * BEND, 0, LEG + sin(a) * BEND))
 	path.append(Vector3(BEND, 0, 0.02))
-	part(AirportKit.sweep(PackedVector2Array([Vector2(-WIDE / 2, HEIGHT), Vector2(WIDE / 2, HEIGHT)]), path, _belt), Vector3.ZERO).name = "Belt"
+	var across := PackedVector2Array()
+	for i: int in 7: # In strips, so the scales stay round in the bend.
+		across.append(Vector2(-WIDE / 2 + WIDE * i / 6.0, HEIGHT))
+	part(AirportKit.sweep(across, path, _belt), Vector3.ZERO).name = "Belt"
 	var steel := Blocks.material(AirportKit.STEEL)
 	var rubber := Blocks.material(AirportKit.RUBBER)
 	var edge := WIDE / 2.0
 	# Which side of the path is outside depends on the way it runs: here it is -X first.
 	for side: float in [-1.0, 1.0]:
 		var out := -side
-		var section := PackedVector2Array([Vector2(out * edge, HEIGHT - 0.03), Vector2(out * edge, HEIGHT + 0.035), Vector2(out * (edge + 0.10), HEIGHT + 0.035), Vector2(out * (edge + 0.10), 0.12), Vector2(out * (edge + 0.05), 0.12), Vector2(out * (edge + 0.05), 0.0)])
+		var section := PackedVector2Array([Vector2(out * edge, HEIGHT - 0.03), Vector2(out * edge, HEIGHT + 0.022), Vector2(out * (edge + 0.008), HEIGHT + 0.034), Vector2(out * (edge + 0.03), HEIGHT + 0.040), Vector2(out * (edge + 0.085), HEIGHT + 0.040), Vector2(out * (edge + 0.10), HEIGHT + 0.026), Vector2(out * (edge + 0.10), 0.13), Vector2(out * (edge + 0.09), 0.115), Vector2(out * (edge + 0.05), 0.11), Vector2(out * (edge + 0.05), 0.0)])
 		if out < 0.0:
 			section.reverse()
 		var skin := AirportKit.sweep(section, path, steel)
 		part(skin, Vector3.ZERO)
-		var bumper := PackedVector2Array([Vector2(out * (edge + 0.10), HEIGHT - 0.02), Vector2(out * (edge + 0.10), HEIGHT + 0.04), Vector2(out * (edge + 0.125), HEIGHT + 0.03), Vector2(out * (edge + 0.125), HEIGHT - 0.01)])
+		var bumper := PackedVector2Array([Vector2(out * (edge + 0.10), HEIGHT + 0.001), Vector2(out * (edge + 0.116), HEIGHT - 0.004), Vector2(out * (edge + 0.126), HEIGHT - 0.022), Vector2(out * (edge + 0.126), HEIGHT - 0.052), Vector2(out * (edge + 0.116), HEIGHT - 0.07), Vector2(out * (edge + 0.10), HEIGHT - 0.075)])
 		if out < 0.0:
 			bumper.reverse()
 		part(AirportKit.sweep(bumper, path, rubber), Vector3.ZERO)
@@ -114,29 +118,22 @@ func _build() -> void:
 ## Steel between the two runs, with a sign standing on it.
 func _build_island() -> void:
 	var inner := BEND - WIDE / 2.0 - 0.1
-	var weld := Office80Weld.new()
-	weld.box(Vector3(inner * 2.0, 0.62, LEG), Vector3(0, 0.31, LEG / 2.0), AirportKit.STEEL)
-	weld.cylinder(inner, 0.62, Vector3(0, 0.31, LEG), AirportKit.STEEL)
-	weld.box(Vector3(inner * 2.0 - 0.12, 0.012, LEG - 0.1), Vector3(0, 0.626, LEG / 2.0), "airport_wall")
-	weld.cylinder(inner - 0.06, 0.012, Vector3(0, 0.6265, LEG), "airport_wall")
+	part(AirportKit.mesh("carousel/carousel", "island"), Vector3.ZERO).name = "Island frame"
 	Blocks.add_shape(self, "Island", Vector3(inner * 2.0, 0.63, LEG + inner), Vector3(0, 0.315, (LEG + inner) / 2.0))
 	var post := Vector3(0, 0.62, LEG - 0.3)
-	weld.box(Vector3(0.16, 1.9, 0.16), post + Vector3(0, 0.95, 0), AirportKit.STEEL)
-	weld.box(Vector3(0.9, 1.26, 0.13), post + Vector3(0, 0.76, 0), AirportKit.DARK, Vector3.ZERO, 0.02)
-	weld.box(Vector3(0.62, 0.5, 0.16), post + Vector3(0, 1.72, 0), "#121212 r0.5", Vector3.ZERO, 0.02)
-	part(weld.done(), Vector3.ZERO).name = "Island frame"
+	part(AirportKit.mesh("carousel/carousel", "pillar"), post)
 	Blocks.add_shape(self, "Sign", Vector3(0.9, 1.9, 0.16), post + Vector3(0, 0.95, 0))
 	var pictures := AirportKit.sheet("posters")
 	for side: float in [1.0, -1.0]:
 		var poster := part(AirportKit.picture("posters", pictures["unattended" if side > 0.0 else "ordinary"], Vector2(0.8, 1.18), 0.85), post + Vector3(0, 0.76, side * 0.067))
 		poster.rotation.y = 0.0 if side > 0.0 else PI
-		var digit := words(str(number), 0.44, post + Vector3(0, 1.72, side * 0.083), Color("f4b80c"), "sign")
+		var digit := words(str(number), 0.44, post + Vector3(0, 1.72, side * 0.0765), Color("f4b80c"), "sign")
 		digit.rotation.y = 0.0 if side > 0.0 else PI
 		digit.render_priority = 1
 	if endless:
 		return
-	_dome = part(Shapes.lathe(PackedVector2Array([Vector2(0.075, 0), Vector2(0.075, 0.07), Vector2(0.055, 0.12), Vector2(0, 0.135)]), Blocks.material("#7a4a10 r0.25")), post + Vector3(0, 2.02, 0))
-	cylinder(0.09, 0.03, post + Vector3(0, 2.0, 0), AirportKit.DARK)
+	_dome = part(AirportKit.mesh("carousel/carousel", "dome"), post + Vector3(0, 2.01, 0))
+	_dome.set_surface_override_material(0, Blocks.material("#7a4a10 r0.25"))
 	_lamp = pivot(post + Vector3(0, 2.08, 0))
 	_glow = lamp(Vector3(0.12, 0.05, 0), Color("ffa321"), 0.0, 5.5, _lamp)
 	_glow.visible = false
@@ -156,18 +153,23 @@ func _build_island() -> void:
 
 ## Dark openings, with strips the suitcases push aside.
 func _build_wall() -> void:
+	_curtain = MultiMesh.new()
+	_curtain.transform_format = MultiMesh.TRANSFORM_3D
+	_curtain.mesh = AirportKit.mesh("carousel/carousel", "strip")
+	_curtain.instance_count = 16
 	for side: float in [-1.0, 1.0]:
 		var x := side * BEND
-		box(Vector3(WIDE + 0.06, 0.92, 0.01), Vector3(x, HEIGHT + 0.42, 0.108), "#050505 r1")
-		var weld := Office80Weld.new()
-		for edge: float in [-1.0, 1.0]:
-			weld.box(Vector3(0.07, 1.36, 0.09), Vector3(x + edge * (WIDE / 2.0 + 0.065), 0.68, 0.14), AirportKit.STEEL)
-		weld.box(Vector3(WIDE + 0.2, 0.09, 0.09), Vector3(x, 1.345, 0.14), AirportKit.STEEL)
-		part(weld.done(), Vector3.ZERO)
+		part(AirportKit.mesh("carousel/carousel", "hatch"), Vector3(x, 0, 0))
 		for i: int in 8:
-			var strip := pivot(Vector3(x - WIDE / 2.0 + 0.06 + i * 0.119, 1.31, 0.135 + (i % 2) * 0.008))
-			box(Vector3(0.114, 0.86, 0.006), Vector3(0, -0.43, 0), AirportKit.RUBBER, strip)
-			_strips.append({"node": strip, "x": strip.position.x, "swing": 0.0, "out": side < 0.0})
+			var at := Vector3(x - WIDE / 2.0 + 0.06 + i * 0.119, 1.31, 0.135 + (i % 2) * 0.008)
+			_curtain.set_instance_transform(_strips.size(), Transform3D(Basis.IDENTITY, at))
+			_strips.append({"at": at, "x": at.x, "swing": 0.0, "out": side < 0.0})
+	var hung := MultiMeshInstance3D.new()
+	hung.name = "Strips"
+	hung.multimesh = _curtain
+	hung.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	hung.custom_aabb = AABB(Vector3(-BEND - WIDE, 0, -0.9), Vector3(2.0 * (BEND + WIDE), 1.5, 2.0))
+	add_child(hung)
 
 
 ## Where the belt's middle is `s` meters from where it leaves the dark.
@@ -188,7 +190,7 @@ func start() -> void:
 	_starting = true
 	_glow.visible = true
 	_glow.light_energy = 1.6
-	(_dome.mesh as ArrayMesh).surface_set_material(0, Blocks.material("#ffb02e r0.3 g1.6"))
+	_dome.set_surface_override_material(0, Blocks.material("#ffb02e r0.3 g1.6"))
 	sound("airport_buzzer", _lamp.position, -5.0)
 	await get_tree().create_timer(WARNING, false).timeout
 	if not is_inside_tree():
@@ -209,7 +211,7 @@ func rest() -> void:
 		sound("airport_carousel_stop", Vector3(0, 0.3, LEG * 0.6), -7.0)
 	if _glow != null:
 		_glow.visible = false
-		(_dome.mesh as ArrayMesh).surface_set_material(0, Blocks.material("#7a4a10 r0.25"))
+		_dome.set_surface_override_material(0, Blocks.material("#7a4a10 r0.25"))
 
 
 func is_riding(which: String) -> bool:
@@ -302,7 +304,7 @@ func _process(delta: float) -> void:
 			_left -= delta
 			if _left < TURNS - 14.0 and _glow.visible:
 				_glow.visible = false
-				(_dome.mesh as ArrayMesh).surface_set_material(0, Blocks.material("#7a4a10 r0.25"))
+				_dome.set_surface_override_material(0, Blocks.material("#7a4a10 r0.25"))
 			if _left <= 0.0:
 				rest()
 				_left = 0.0
@@ -344,7 +346,8 @@ func _keep_apart(ride: Dictionary) -> void:
 
 
 func _swing_strips(delta: float) -> void:
-	for strip: Dictionary in _strips:
+	for i: int in _strips.size():
+		var strip := _strips[i]
 		var pushed := 0.0
 		for ride: Dictionary in _riding:
 			var case := ride.case as AirportCase
@@ -355,7 +358,7 @@ func _swing_strips(delta: float) -> void:
 				pushed = 0.75 if strip.out else -0.75
 				pushed *= clampf(1.0 - absf(past) / 0.6, 0.35, 1.0)
 		strip.swing = lerpf(strip.swing, pushed, 1.0 - exp(-7.0 * delta))
-		(strip.node as Node3D).rotation.x = -strip.swing + sin(_gone * 6.0 + strip.x * 9.0) * 0.012
+		_curtain.set_instance_transform(i, Transform3D(Basis(Vector3.RIGHT, -strip.swing + sin(_gone * 6.0 + strip.x * 9.0) * 0.012), strip.at))
 
 
 func _on_news(what: StringName, _about: Dictionary) -> void:
