@@ -257,9 +257,11 @@ func _grade(day: float, has_window: bool) -> void:
 		return
 	var air := ground.air
 	air.adjustment_enabled = true
-	air.adjustment_saturation = lerpf(1.0 if has_window else 1.4, 1.5 if not has_window else 1.35, day)
-	air.adjustment_contrast = lerpf(1.0, 1.32 if not has_window else 1.15, day)
-	air.adjustment_brightness = lerpf(1.0, 0.95, day)
+	air.adjustment_saturation = lerpf(1.0 if has_window else 1.4, 1.5 if not has_window else 1.25, day)
+	# More contrast turns whatever is dark quite black, so it is only for the full light, and never for the room.
+	var full := 0.0 if has_window else smoothstep(0.7, 1.0, day)
+	air.adjustment_contrast = lerpf(1.0, 1.3, full)
+	air.adjustment_brightness = lerpf(1.0, 0.95, full)
 	air.glow_intensity = lerpf(0.6, 0.3, day)
 
 
@@ -378,7 +380,7 @@ func _carve() -> void:
 				_throne = copy
 		land.free()
 	# Bernard, who shows where to look.
-	var marble := FinaleFigures.stone(Color("#e6e0d6"), 0.6, 0.0, 0.2)
+	var marble := FinaleFigures.look("marble", Color("#e6e0d6"))
 	var old := FinaleFigures.one("d95_bernard", marble)
 	old.position = Vector3(3.55, 0.0, 8.3)
 	old.rotation.y = deg_to_rad(-60)

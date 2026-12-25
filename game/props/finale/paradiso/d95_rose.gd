@@ -17,15 +17,15 @@ const TURNS := 5.0
 const FIRST := 8 ## Petals before the first whole turn. They run out behind the leaf with the elevator.
 const BEDS := 20 ## The banks are drawn in so many pieces, and those near the eye with finer flowers.
 const KINDS := 4 ## Of flowers.
-const FINE_WITHIN := 12.0
+const FINE_WITHIN := 10.0
 const RINGS: Array[float] = [2.3, 3.9, 6.0, 8.6, 11.7, 15.4, 19.6, 24.4, 29.8]
 const SERAPHS: Array[float] = [0.95, 1.1, 1.3, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0] ## How large they are in each ring.
 const APART := 0.7 ## Between two of them, in their sizes.
 const RANKS: Array[int] = [1, 1, 1, 2, 2, 2, 2, 2, 2]
 ## Where the heads are in the pictures, as tools/finale/d95_sprites.py prints them.
-const HEADS: Array[Vector2] = [Vector2(0.499, 0.218), Vector2(0.492, 0.261), Vector2(0.502, 0.208), Vector2(0.51, 0.275),
-	Vector2(0.498, 0.226), Vector2(0.5, 0.219), Vector2(0.503, 0.345), Vector2(0.506, 0.212)]
-const FLOWERS := 4200
+const HEADS: Array[Vector2] = [Vector2(0.496, 0.203), Vector2(0.495, 0.25), Vector2(0.481, 0.19), Vector2(0.512, 0.263),
+	Vector2(0.494, 0.218), Vector2(0.501, 0.216), Vector2(0.473, 0.32), Vector2(0.49, 0.213)]
+const FLOWERS := 3400
 const SPARKS := 900
 const ANGELS := 260
 

@@ -70,25 +70,25 @@ ROBE = {"kind": "cloak", "length": 1.42}
 
 FIGURES = {
     # The blessed, each in a white robe. Seen in thousands, and the first row from close by.
-    "d95_seat_pray": {"body": {"old": 0.3}, "hair": True, "pose": {**SIT, **PRAY, "head": (-14, 0, 0)}, "cloth": ROBE, "faces": 5000},
-    "d95_seat_breast": {"body": {"sex": "female", "height": 1.66}, "hair": True, "pose": {**SIT, "arm_l": ((0.3, -0.9, 0.35), (-0.85, 0.35, 0.45)), "arm_r": ((-0.3, -0.9, 0.35), (0.85, 0.2, 0.5)), "head": (-16, 10, 6)}, "cloth": ROBE, "faces": 5000},
-    "d95_seat_open": {"body": {"old": 0.7}, "hair": True, "pose": {**SIT, "arm_l": ((0.45, -0.85, 0.4), (0.4, 0.15, 0.9)), "arm_r": ((-0.45, -0.85, 0.4), (-0.4, 0.15, 0.9)), "hand_l": (0.4, 0.5, 0.8), "hand_r": (-0.4, 0.5, 0.8), "curl_l": 0.1, "curl_r": 0.1, "bend": (-4, 0, 0), "head": (-24, 0, 0)},
+    "d95_seat_pray": {"body": {"old": 0.3}, "hair": "short", "face": "calm", "pose": {**SIT, **PRAY, "head": (-14, 0, 0)}, "cloth": ROBE, "faces": 5000},
+    "d95_seat_breast": {"body": {"sex": "female", "height": 1.66}, "hair": "long", "face": "calm", "pose": {**SIT, "arm_l": ((0.3, -0.9, 0.35), (-0.85, 0.35, 0.45)), "arm_r": ((-0.3, -0.9, 0.35), (0.85, 0.2, 0.5)), "head": (-16, 10, 6)}, "cloth": ROBE, "faces": 5000},
+    "d95_seat_open": {"body": {"old": 0.7}, "hair": "curly", "face": "calm", "pose": {**SIT, "arm_l": ((0.45, -0.85, 0.4), (0.4, 0.15, 0.9)), "arm_r": ((-0.45, -0.85, 0.4), (-0.4, 0.15, 0.9)), "hand_l": (0.4, 0.5, 0.8), "hand_r": (-0.4, 0.5, 0.8), "curl_l": 0.1, "curl_r": 0.1, "bend": (-4, 0, 0), "head": (-24, 0, 0)},
                       "cloth": {**ROBE, "length": 1.36}, "faces": 5000},
     "d95_seat_veil": {"body": {"sex": "female", "height": 1.64}, "pose": {**SIT, **PRAY, "head": (4, -14, 0)}, "cloth": {"kind": "shroud", "length": 1.62, "face": True}, "faces": 5000},
     # A child, for the lowest rows.
-    "d95_child": {"body": {"sex": "female", "height": 1.15, "weight": 0.3}, "hair": True, "pose": {**SIT, "arm_l": ((0.5, 0.2, 0.7), (0.1, 0.8, 0.6)), "arm_r": ((-0.4, -0.7, 0.5), (0.2, 0.1, 1)), "head": (-20, 12, 0)}, "cloth": {"kind": "cloak", "length": 0.9}, "faces": 4000},
+    "d95_child": {"body": {"sex": "female", "height": 1.15, "weight": 0.3}, "hair": "curly", "face": "calm", "pose": {**SIT, "arm_l": ((0.5, 0.2, 0.7), (0.1, 0.8, 0.6)), "arm_r": ((-0.4, -0.7, 0.5), (0.2, 0.1, 1)), "head": (-20, 12, 0)}, "cloth": {"kind": "cloak", "length": 0.9}, "faces": 4000},
     # Seraphs for the nine rings. With two wings they fly, with two they cover themselves, and two are raised over the head.
-    "d95_seraph_pray": {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {**PRAY, **STAND, "head": (-6, 0, 0)}, "cloth": {"kind": "cloak", "length": 1.62, "floor": -9},
+    "d95_seraph_pray": {"body": {"sex": "female", "height": 1.7}, "hair": "long", "face": "calm", "pose": {**PRAY, **STAND, "head": (-6, 0, 0)}, "cloth": {"kind": "cloak", "length": 1.62, "floor": -9},
                         "add": [wings(72, 10, 0.95, 0.42, 0, 0.16), wings(16, 12, 1.0, 0.95, 0, 0.1), wings(-52, 6, 0.86, 0.3, 1, 0.06, 0.1), halo()], "faces": 12000},
-    "d95_seraph_arms": {"body": {"height": 1.72}, "hair": True, "pose": {"arm_l": ((0.75, 0.1, 0.65), (0.2, 0.9, 0.45)), "arm_r": ((-0.75, 0.1, 0.65), (-0.2, 0.9, 0.45)), "hand_l": (0.15, 0.95, 0.3), "hand_r": (-0.15, 0.95, 0.3), "curl_l": 0.05, "curl_r": 0.05, "head": (-12, 0, 0), **STAND},
+    "d95_seraph_arms": {"body": {"height": 1.72}, "hair": "curly", "face": "calm", "pose": {"arm_l": ((0.75, 0.1, 0.65), (0.2, 0.9, 0.45)), "arm_r": ((-0.75, 0.1, 0.65), (-0.2, 0.9, 0.45)), "hand_l": (0.15, 0.95, 0.3), "hand_r": (-0.15, 0.95, 0.3), "curl_l": 0.05, "curl_r": 0.05, "head": (-12, 0, 0), **STAND},
                         "cloth": {"kind": "cloak", "length": 1.62, "floor": -9}, "add": [wings(78, 10, 1.0, 0.36, 0, 0.17), wings(28, 14, 1.02, 0.9, 0, 0.1), wings(-46, 6, 0.86, 0.34, 1, 0.06, 0.1), halo()], "faces": 12000},
     # An angel who flies between the light and the petals, with two wings.
-    "d95_angel": {"body": {"sex": "female", "height": 1.7}, "hair": True, "pose": {"arm_l": ((0.55, -0.6, 0.6), (0.1, 0.35, 1)), "arm_r": ((-0.5, -0.65, 0.6), (-0.15, 0.2, 1)), "curl_l": 0.15, "curl_r": 0.15, "head": (8, 14, 0), **STAND},
+    "d95_angel": {"body": {"sex": "female", "height": 1.7}, "hair": "long", "face": "calm", "pose": {"arm_l": ((0.55, -0.6, 0.6), (0.1, 0.35, 1)), "arm_r": ((-0.5, -0.65, 0.6), (-0.15, 0.2, 1)), "curl_l": 0.15, "curl_r": 0.15, "head": (8, 14, 0), **STAND},
                   "cloth": {"kind": "cloak", "length": 1.62, "floor": -9, "wind": (0.6, 0, -1.6)}, "add": [wings(40, 10, 1.22, 1.0), halo()], "faces": 12000},
     # Our own likeness, in the last vision: somebody stands and looks out.
-    "d95_witness": {"body": {"height": 1.74, "weight": -0.1}, "pose": {"arm_l": ((0.16, -1, 0.05), (-0.35, -0.5, 0.8)), "arm_r": ((-0.16, -1, 0.05), (0.35, -0.5, 0.8)), "head": (-4, -12, 0), "bend": (3, 0, 0), **STAND},
+    "d95_witness": {"body": {"height": 1.74, "weight": -0.1}, "hair": "cropped", "beard": False, "pose": {"arm_l": ((0.16, -1, 0.05), (-0.35, -0.5, 0.8)), "arm_r": ((-0.16, -1, 0.05), (0.35, -0.5, 0.8)), "head": (-4, -12, 0), "bend": (3, 0, 0), **STAND},
                     "cloth": {"kind": "shroud", "length": 1.78, "face": True}, "faces": 14000},
     # Bernard, old, who shows where to look.
-    "d95_bernard": {"body": {"old": 0.95}, "hair": "tonsure", "pose": {"bend": (4, 12, 0), "head": (-12, 18, 0), "arm_l": ((0.6, 0.35, 0.55), (0.25, 0.75, 0.6)), "hand_l": (0.25, 0.75, 0.6), "curl_l": 0.35, "arm_r": ((-0.3, -0.9, 0.3), (0.8, 0.25, 0.5)), "leg_l": ((0.08, -1, 0.06), (0, -1, -0.06)),
-                    "leg_r": ((-0.1, -1, 0), (0, -1, -0.1))}, "cloth": {"kind": "cloak", "length": 1.45, "open": 0.15}, "faces": 14000},
+    "d95_bernard": {"body": {"old": 0.95}, "hair": "tonsure", "beard": 0.07, "face": "calm", "pose": {"bend": (4, 12, 0), "head": (-12, 18, 0), "arm_l": ((0.6, 0.35, 0.55), (0.25, 0.75, 0.6)), "hand_l": (0.25, 0.75, 0.6), "curl_l": 0.35, "arm_r": ((-0.3, -0.9, 0.3), (0.8, 0.25, 0.5)), "leg_l": ((0.08, -1, 0.06), (0, -1, -0.06)),
+                    "leg_r": ((-0.1, -1, 0), (0, -1, -0.1))}, "cloth": {"kind": "cloak", "length": 1.45, "open": 0.15}, "faces": 18000},
 }

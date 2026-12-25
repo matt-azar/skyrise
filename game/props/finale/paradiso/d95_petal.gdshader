@@ -50,7 +50,7 @@ void fragment() {
 	color *= mix(vec3(1.0), mix(vec3(0.62, 0.62, 0.78), vec3(1.05), smoothstep(0.0, 0.6, part)), seats * 0.8);
 	color += vec3(0.5, 0.38, 0.22) * smoothstep(0.80, 0.90, part) * smoothstep(1.0, 0.95, part) * seats * 0.7 * fine;
 	// The light withdraws: it warms, sinks, and leaves a petal to the night.
-	vec3 night = LAPIS * (0.05 + 0.13 * h * turned + (0.5 + 0.6 * h * turned) * glory);
+	vec3 night = LAPIS * (0.05 + 0.13 * h * turned + (0.28 + 0.5 * h * turned) * glory);
 	vec3 ember = color * mix(vec3(0.5, 0.2, 0.06), vec3(1.0), smoothstep(0.25, 0.9, lit));
 	ALBEDO = mix(night, ember, lit * lit);
 }

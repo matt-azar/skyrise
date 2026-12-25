@@ -27,11 +27,15 @@ def read(name):
     size = struct.unpack("<I", raw[12:16])[0]
     head, blob = json.loads(raw[20:20 + size]), raw[28 + size:]
 
-    def take(i, kind, width):
+    def take(i):
         a = head["accessors"][i]
-        view = head["bufferViews"][a["bufferView"]]
-        return np.frombuffer(blob, kind, a["count"] * width, view["byteOffset"]).reshape(-1, width)
-    return take(0, "<f4", 3).astype(float), take(1, "<f4", 3).astype(float), take(2, "<f4", 4)[:, 0].astype(float), take(3, "<u4", 1).reshape(-1, 3).astype(np.int64)
+        kind = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}[a["componentType"]]
+        width = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
+        data = np.frombuffer(blob, kind, a["count"] * width, head["bufferViews"][a["bufferView"]]["byteOffset"]).reshape(-1, width)
+        return data / np.iinfo(kind).max if a.get("normalized") else data
+    mesh = head["meshes"][0]["primitives"][0]
+    at = mesh["attributes"]
+    return take(at["POSITION"]).astype(float), take(at["NORMAL"]).astype(float), take(at["COLOR_0"])[:, 0].astype(float), take(mesh["indices"]).reshape(-1, 3).astype(np.int64)
 
 
 @numba.njit(cache=True)

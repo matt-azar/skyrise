@@ -143,6 +143,23 @@
 		]
 	},
 	{
+		"name": "paradiso_9_bernard",
+		"level": 95,
+		"finale": true,
+		"at": [
+			2.1,
+			1.67,
+			9.6
+		],
+		"yaw": -48,
+		"pitch": 4,
+		"moment": [
+			30.0,
+			0.0,
+			""
+		]
+	},
+	{
 		"name": "paradiso_9_throne",
 		"level": 95,
 		"finale": true,

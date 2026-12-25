@@ -33,6 +33,7 @@ var _shade: MeshInstance3D
 var _glow := StandardMaterial3D.new()
 var _day: OmniLight3D
 var _dusk: OmniLight3D
+var _around: OmniLight3D # What the walls give back, so that no shade is black.
 var _lamp_on := false
 var _warmth: OmniLight3D # What the last window throws on the sill.
 var _halo := ShaderMaterial.new()
@@ -155,6 +156,7 @@ func _warm(share: float) -> void:
 func shine(day: float, evening := 1.0) -> void:
 	_day.light_energy = day * 1.5
 	_day.visible = day > 0.01
+	_around.light_energy = lerpf(0.1, 0.45, maxf(day, evening * 0.6))
 	_dusk.light_energy = (1.0 - day) * lerpf(0.3, 1.1, evening)
 
 
@@ -377,6 +379,10 @@ func _build_things() -> void:
 	_prop.handle("Read", Vector3(0.55, 0.24, 0.42), stand_ + Vector3(0, 0.86, 0), func(by: Player) -> void: FinalePoem.open(by), self)
 	_dusk = _prop.lamp(Vector3(0, 1.9, Z - 0.5), Color("#7f9be0"), 0.5, 4.5, self)
 	_dusk.light_specular = 0.0
+	_around = _prop.lamp(Vector3(0, 1.5, 5.6), Color("#93a3dc"), 0.1, 6.5, self)
+	_around.light_specular = 0.0
+	_around.omni_attenuation = 0.6
+	_around.light_cull_mask = 0xFFFFF & ~(1 << 11)
 	_dusk.light_cull_mask = 0xFFFFF & ~(1 << 11)
 	_day = _prop.lamp(Vector3(0, 3.6, 5.2), Color("#fff2dc"), 0.0, 9.0, self)
 
