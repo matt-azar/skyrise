@@ -210,6 +210,7 @@ func test_hospital_consulting_stethoscope() -> void:
 	equal(_held(), "", "hung up")
 
 
+# At real speed: the dish can only be aimed at a moment after the glasses are in hand.
 func test_hospital_consulting_glasses() -> void:
 	await _enter()
 	await _stand(Vector3(13.8, 0, 0.7))
