@@ -34,6 +34,31 @@ var _body: Node3D
 var _shape := ""
 var _waiting := false
 var _watch: Timer
+var _ahead := 0 ## Pages that `place` still has to move on.
+var _setting: Setting
+var _task := 0
+
+
+## Two pages being set, away from the main thread. It must not touch the scene tree.
+class Setting extends RefCounted:
+	var id := ""
+	var size := 1
+	var here: Dictionary = {} ## The place to open at.
+	var ahead := 0
+	var chapter := -1 ## Where it lies open if `here` is in no chapter.
+	var pages: LibPages
+	var spread := 0 ## The page on the left.
+
+	func run() -> void:
+		if pages == null:
+			pages = LibPages.new(id, size)
+		if ahead > 0:
+			here = pages.further(here, ahead)
+		elif chapter >= 0 and int(here.get("chapter", -1)) < 0:
+			here = {"chapter": mini(chapter, pages.chapters.size() - 1), "block": 0, "at": 0}
+		spread = pages.page_of(here) / 2 * 2
+		pages.runs(spread) # The two may belong to different chapters.
+		pages.runs(spread + 1)
 
 
 func _ready() -> void:
@@ -54,6 +79,7 @@ func _ready() -> void:
 	_watch.wait_time = 0.4
 	_watch.timeout.connect(_look_around)
 	add_child(_watch)
+	set_process(false)
 	var library := Lanthorn.of(self)
 	if library != null:
 		library.restored.connect(refresh)
@@ -61,9 +87,11 @@ func _ready() -> void:
 
 
 ## Lays another book here, or none for "". With a place it shows those pages and not the ribbon's.
-func show_book(id: String, new_place: Dictionary = {}) -> void:
+## With `ahead` it lies open that many pages further on, and `place` says where once `is_drawn`.
+func show_book(id: String, new_place: Dictionary = {}, ahead := 0) -> void:
 	book = id
 	place = new_place
+	_ahead = ahead
 	refresh()
 
 
@@ -88,19 +116,55 @@ func refresh() -> void:
 func _look_around() -> void:
 	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
 	if camera != null and camera.global_position.distance_to(global_position) < SEEN_FROM:
-		show_now()
+		_begin_setting()
 
 
-## Draws the pages at once.
-func show_now() -> void:
-	_waiting = false
+## Has the pages set on another thread, which takes some 30 ms. `_process` waits for them.
+func _begin_setting() -> void:
 	_watch.stop()
+	if _setting != null: # `_process` starts again once that one is done.
+		return
+	_waiting = false
+	_setting = Setting.new()
 	var ribbon := LibReader.ribbon(book, self)
-	var here := place if not place.is_empty() else ribbon
-	var pages := LibPages.new(book, int(here.get("size", ribbon.get("size", 1))), self)
-	if int(here.get("chapter", -1)) < 0 and place.is_empty():
-		here = {"chapter": clampi(chapter, 0, pages.chapters.size() - 1), "block": 0, "at": 0}
-	var spread := pages.page_of(here) / 2 * 2
+	_setting.id = book
+	_setting.here = place if not place.is_empty() else ribbon
+	_setting.size = int(_setting.here.get("size", ribbon.get("size", 1)))
+	_setting.ahead = _ahead
+	_setting.chapter = chapter if place.is_empty() else -1
+	if book.begins_with(LibBooks.OWN): # Its words are in the scene tree, which other threads can't read.
+		_setting.pages = LibPages.new(book, _setting.size, self)
+	_task = WorkerThreadPool.add_task(_setting.run, true, "Setting an open book")
+	set_process(true)
+
+
+func _process(_delta: float) -> void:
+	if _setting == null:
+		set_process(false)
+		return
+	if not WorkerThreadPool.is_task_completed(_task):
+		return
+	WorkerThreadPool.wait_for_task_completion(_task)
+	var done := _setting
+	_setting = null
+	set_process(false)
+	if _waiting: # Another book or place was asked for meanwhile.
+		refresh()
+		return
+	if _ahead > 0:
+		place = done.here
+		_ahead = 0
+	_show_pages(done)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and _setting != null:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_setting = null
+
+
+func _show_pages(done: Setting) -> void:
+	var pages := done.pages
 	if _sheet == null:
 		_sheet = SubViewport.new()
 		_sheet.size = PIXELS
@@ -117,14 +181,14 @@ func show_now() -> void:
 			_leaves.append(leaf)
 	for i: int in 2:
 		_leaves[i].book = pages
-		_leaves[i].show_page(spread + i)
+		_leaves[i].show_page(done.spread + i)
 		_leaves[i].queue_redraw()
-	_shape_leaves(clampf(float(spread) / pages.page_count(), 0.03, 0.97), pages.entry, pages)
+	_shape_leaves(clampf(float(done.spread) / pages.page_count(), 0.03, 0.97), pages.entry, pages)
 
 
 ## True once its pages can be seen.
 func is_drawn() -> bool:
-	return not _waiting and _sheet != null
+	return not _waiting and _setting == null and _sheet != null
 
 
 func _begin() -> void:

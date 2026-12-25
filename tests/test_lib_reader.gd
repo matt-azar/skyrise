@@ -187,6 +187,7 @@ func test_lib_reader_over_another_station_and_away() -> void:
 	equal(library().memory.ribbons[TEST].chapter, left.chapter, "the ribbon in the library's memory")
 
 
+# At real speed: the pages are set on another thread.
 func test_lib_reader_open_book() -> void:
 	await start_on_floor()
 	add_test_book()
@@ -206,8 +207,10 @@ func test_lib_reader_open_book() -> void:
 	await press(&"leave")
 	await wait_until(func() -> bool: return game.player.station == null, 2.0, "the lectern to let go")
 	await settle()
+	await wait_until(lying.is_drawn, 3.0, "its pages after reading")
 	equal(lying._leaves[0].page, lying._leaves[0].book.start(5) / 2 * 2, "the page after reading")
 	lying.show_book(TEST, {"chapter": 1, "block": 0, "at": 0})
+	await wait_until(lying.is_drawn, 3.0, "the pages of that place")
 	equal(lying._leaves[0].page, lying._leaves[0].book.start(1) / 2 * 2, "a place of its own")
 	lying.show_book("")
 	check(not lying.visible, "a book that isn't there")
