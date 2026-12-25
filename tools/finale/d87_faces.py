@@ -59,13 +59,17 @@ def relief(name):
     inside = gaussian_filter(there.astype(float), 14) > 0.5
     near = distance_transform_edt(~there, return_distances=False, return_indices=True)
     height = np.where(there, height, np.where(inside, height[near[0], near[1]] * 0.75, 0))
-    closed = grey_closing(height, 57)
+    closed = grey_closing(height, 95)
     gap = (closed - height > 0.1) & inside
     height = np.where(gap, gaussian_filter(closed, 6) * 0.94, height)
     out = np.where((there & ~gap)[:, :, None], out, [0, 0, 1])
     out = np.stack([gaussian_filter(out[:, :, i], 1.6) for i in range(3)], -1)
     out /= np.maximum(np.linalg.norm(out, axis=2, keepdims=True), 1e-6)
     height = gaussian_filter(height, 2.0)
+    # Past the outline it slopes away, so that only the mask ends the relief.
+    far, near = distance_transform_edt(~(there | inside), return_indices=True)
+    past = gaussian_filter(height[near[0], near[1]] * np.clip(1 - far / 420, 0, 1), 12)
+    height = np.where(far > 0, past, height)
     mask = gaussian_filter((there | inside).astype(float), 9)
     y, x = np.mgrid[0:size, 0:size] / size
     fade = np.clip((1 - y) / 0.42, 0, 1) * np.clip(np.minimum(x, 1 - x) / 0.2, 0, 1) * np.clip(y / 0.04, 0, 1)

@@ -8,7 +8,7 @@
 			"depth": 0.9,
 			"bright": 0.95,
 			"second": "suburb_turf",
-			"second_tint": "#5f7f3c",
+			"second_tint": "#b4cf80",
 			"second_meters": 1.7,
 			"second_depth": 0.4,
 			"shine": 0.0
@@ -41,7 +41,7 @@
 		],
 		"reach": 72,
 		"color": "#f3f3ff",
-		"energy": 1.35
+		"energy": 1.2
 	},
 	"key_b": {
 		"at": [

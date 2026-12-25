@@ -34,7 +34,7 @@ void fragment() {
 	open *= 1.0 - 0.5 * smoothstep(17.0, 23.0, p.y) * calm; // Below the gallery.
 	float bump = pearl_cloud(p * 0.8) - 0.5;
 	vec3 bent = normalize(n + vec3(bump, lines.x * 0.4 - lines.y * 0.3, -bump) * 0.12);
-	vec3 color = pearl(p, at, bent, n, view, open, reach * mix(1.0, under, calm), lines, 0.62);
+	vec3 color = pearl(p, at, bent, n, view, open, reach * mix(1.0, under, calm), lines, p.y > 26.0 ? 0.55 : 0.46);
 	color *= 1.0 + rim * 0.2 * calm;
 
 	// Down where the lapis begins, its edge follows the lines of growth.
@@ -63,14 +63,36 @@ void fragment() {
 		color = mix(color, painted, deep);
 	}
 
+	// Round the gallery's wall: a skirting, and a frieze with the moon's phases and stars.
+	if (p.y > 25.9 && p.y < 31.0) {
+		float up = p.y - 30.1;
+		float band = smoothstep(0.42, 0.41, abs(up)) + smoothstep(26.34, 26.33, p.y);
+		float gold = pearl_line(abs(up) - 0.47, 40.0, 0.022) + pearl_line(abs(up) - 0.37, 40.0, 0.006) + pearl_line(p.y - 26.37, 40.0, 0.022);
+		float turn = (a / 6.2832 + 0.5) * 80.0;
+		vec2 q = vec2((fract(turn) - 0.5) * 6.2832 * r / 80.0, up);
+		float cell = floor(turn);
+		float far = length(q);
+		float soft = fwidth(far) + 0.002;
+		float moon = 0.0;
+		if (mod(cell, 2.0) < 1.0) {
+			float share = (cell + 0.5) / 80.0;
+			float half_ = sqrt(max(0.0484 - q.y * q.y, 0.0));
+			moon = smoothstep(0.22 + soft, 0.22, far) * smoothstep(-soft, soft, q.x * (share < 0.5 ? 1.0 : -1.0) - cos(share * 6.2832) * half_);
+			gold += smoothstep(0.008 + soft, 0.006, abs(far - 0.25));
+		} else {
+			gold += pearl_star(q / 0.24, 8.0) * step(abs(up), 0.4);
+		}
+		vec3 blue = PEARL_LAPIS * mix(0.6, 1.7, pearl_cloud(p * 2.2)) * (finale_light(at, n, 1.0, vec2(1.0, 0.0), 0.5) * 1.2 + 0.12);
+		color = mix(color, blue, clamp(band, 0.0, 1.0));
+		color = mix(color, vec3(0.85, 0.87, 0.92) * (finale_light(at, n, 1.0, vec2(1.0, 0.0), 0.4) + 0.1), moon);
+		color = mix(color, pearl_gilt(p, at, bent, view, 1.0, 0.09), clamp(gold, 0.0, 1.0));
+	}
 	// A gold edge on every flute, and the ring round the opening.
 	if (p.y > 28.0) {
 		float ridge = abs(sin(12.0 * a)) * r / 12.0;
 		float gold = smoothstep(0.06 + fwidth(ridge), 0.06, ridge) * smoothstep(31.0, 32.0, p.y);
 		gold = max(gold, smoothstep(38.7, 38.75, p.y));
 		gold = max(gold, pearl_line(p.y - 38.45, 40.0, 0.035));
-		gold = max(gold, pearl_line(p.y - 30.6, 40.0, 0.03));
-		gold = max(gold, pearl_line(p.y - 30.85, 40.0, 0.012));
 		color = mix(color, pearl_gilt(p, at, bent, view, 1.0, 0.16) * 1.1, clamp(gold, 0.0, 1.0));
 	}
 	ALBEDO = color;

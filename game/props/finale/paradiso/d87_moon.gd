@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 		return
 	_bright = move_toward(_bright, 1.0 if state == RESTING else 0.0, delta * 0.4)
 	_sunk = move_toward(_sunk, 1.0 if state == RISING else 0.0, delta * (0.2 if state == RISING else 0.06))
-	scene.speaker_face.set_shader_parameter(&"bright", smoothstep(0.0, 1.0, _bright) * 0.3)
+	scene.speaker_face.set_shader_parameter(&"bright", smoothstep(0.0, 1.0, _bright) * 0.4 + 0.07)
 	scene.speaker_face.set_shader_parameter(&"sunk", _sunk)
 
 

@@ -56,6 +56,10 @@ func test_paradiso_moon_from_every_side() -> void:
 
 func test_paradiso_moon_things_to_find() -> void:
 	await start_finale(87)
+	# The way to the elevator is free.
+	game.player.place(act().to_global(Vector3(0, 0.2, 3.2)), 0.0)
+	await walk(1.2)
+	check(act().player_at().z < 2.1, "something stands before the elevator")
 	# Water that rings.
 	var beads := prop("beads")
 	await _use(beads, "Touch the water")
@@ -68,6 +72,8 @@ func test_paradiso_moon_things_to_find() -> void:
 	var mirrors := prop("mirrors")
 	for i: int in [1, 2]:
 		mirrors.call("turn", i)
+	mirrors.call("light")
+	check(not bool(mirrors.call("is_done")), "the lamp can't be put out")
 	mirrors.call("light")
 	check(bool(mirrors.call("is_done")), "the three lights can't be seen")
 	# She who brightens, and goes when somebody comes too near.

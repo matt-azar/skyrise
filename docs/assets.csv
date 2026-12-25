@@ -5906,3 +5906,10 @@ art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audi
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_bead.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_breath.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_mirror.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_rest.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/d87_rise.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_d87_pearl.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_faces/d87.png,"Reliefs pressed by tools/finale/d87_faces.py, from the base mesh and shapes of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0

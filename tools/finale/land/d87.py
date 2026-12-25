@@ -97,7 +97,7 @@ def make_gallery():
 
     wall_ = pearl(a, np.full(columns, GALLERY))
     out = np.hypot(wall_[:, 0], wall_[:, 2] - middle) + 0.6
-    foot_y = 22.6
+    foot_y = 21.8
     foot = pearl(a, np.full(columns, foot_y))
     foot[:, [0, 2]] += (foot[:, [0, 2]] - [0, axis(foot_y)]) * 0.03
     rows = [ring(out * t + (HOLE + 0.42) * (1 - t), GALLERY) for t in np.linspace(1, 0, 14)]
@@ -107,7 +107,8 @@ def make_gallery():
     start = ring(HOLE + 0.06, GALLERY - 0.94)
     for t in np.linspace(0, 1, 18)[1:]:
         u = t * np.pi / 2
-        flat, drop = np.sin(u), 1 - np.cos(u)
+        flat = np.sin(u)
+        drop = 1 - (1 - flat) ** 1.2 # Deep enough to hide the gate's slab when it has sunk.
         p = start.copy()
         p[:, [0, 2]] += (foot[:, [0, 2]] - start[:, [0, 2]]) * flat
         p[:, 1] += (foot[:, 1] - start[:, 1]) * drop
@@ -324,9 +325,9 @@ def scatter(own):
     p[:, 1] = top(p) - 0.02
     path = np.abs(p[:, 0] - 0.05 * p[:, 2] - 0.35 * np.sin(p[:, 2] * 0.6)) / 1.0
     size = np.clip(0.27 + 0.45 * step(0.45, 1.5, path) + 0.5 * step(-0.9, -0.1, d2) + 0.25 * noise(p, 1.3, 4, 2), 0.3, 1.5)
-    size = np.where(far < 0.6, size * 1.2, size) * (1 - 0.35 * step(8.5, 10, p[:, 2]))
+    size = np.where(far < 0.6, size * 1.2, size) * (1 - 0.5 * step(8.3, 9.6, p[:, 2]))
     take = own.random(len(p)) < 0.14 + 0.22 * step(0.3, 0.8, path) + 0.3 * step(-0.9, -0.1, d2)
-    grass = np.column_stack([p, size])[take][:7600]
+    grass = np.column_stack([p, size])[take][:6800]
     patch = noise(p, 1.7, 44, 2)
     likely = np.clip(0.05 + 0.4 * step(0.0, 0.35, patch) + 0.35 * step(1.5, 0.8, path) + 0.3 * step(-0.8, -0.15, d2) + 0.35 * step(9.5, 12, p[:, 2]), 0, 1) * step(0.25, 0.8, path + step(9, 11, p[:, 2]))
     take = own.random(len(p)) < likely * 0.36

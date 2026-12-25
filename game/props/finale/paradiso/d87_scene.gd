@@ -21,7 +21,7 @@ const HOLE := 11.0
 const CLOUD_HEIGHT := 17.0
 ## The faces: which, how many degrees from south toward east, how high, how large, how clear.
 const WALL: Array[Array] = [
-	[0, 0.0, -13.7, 12.5, 1.0], [1, 46.0, -11.0, 9.5, 0.8], [2, -45.0, -12.0, 9.5, 0.8],
+	[0, 0.0, -13.2, 12.5, 1.0], [1, 46.0, -11.0, 9.5, 0.8], [2, -45.0, -12.0, 9.5, 0.8],
 	[1, 25.0, 6.8, 16.0, 0.9], [5, -21.0, 8.6, 17.0, 0.92], [3, 68.0, 8.6, 15.0, 0.85], [4, -66.0, 6.0, 15.5, 0.85],
 	[2, 108.0, 5.0, 14.0, 0.8], [0, -110.0, 8.0, 14.5, 0.8], [4, 150.0, 9.0, 14.0, 0.75], [3, -152.0, 7.0, 14.0, 0.75],
 ]
@@ -58,6 +58,7 @@ func _ready() -> void:
 	_add_sky()
 	_add_petals()
 	_add_beads()
+	_add_lights()
 	loop("loop_hotel_odd_stream", Vector3(3.4, 0.2, 7.0), -16.0, 14.0).play()
 
 
@@ -74,7 +75,7 @@ func _grow() -> void:
 	var tufts: Array[Transform3D] = []
 	for i: int in range(0, grass.size(), 4):
 		tufts.append(Transform3D(Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3(1.0, 1.0, 1.0) * float(grass[i + 3])), _at(grass, i)))
-	_many(_tuft(), tufts, _green(Color("#0a2016"), Color("#6f9a45"), 0.34))
+	_many(_tuft(), tufts, _green(Color("#0a2016"), Color("#6f9a45"), 0.34)).visibility_range_end = 32.0 # From above, the turf alone is as green.
 	var kinds: Array[Array] = [[], []]
 	var flowers: Array = _places.flowers
 	for i: int in range(0, flowers.size(), 5):
@@ -106,7 +107,7 @@ func _grow() -> void:
 	_many(_bloom(), open, paint)
 	var stems := (load("res://art/models/finale_rock/d87_stems.glb") as PackedScene).instantiate()
 	var wood := part((stems.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh, Vector3.ZERO)
-	wood.material_override = FinaleFigures.stone(Color("#8b7a60"), 0.9, 0.0, 0.3)
+	wood.material_override = FinaleFigures.stone(Color("#a99d74"), 0.9, 0.0, 0.3, Color("#2c2f1c"))
 	stems.free()
 
 
@@ -409,3 +410,25 @@ func _add_petals() -> void:
 	paint.shader = PETAL
 	var many := _many(tool.commit(), starts, paint, 22)
 	many.custom_aabb = AABB(Vector3(-16, -2, -6), Vector3(32, 46, 44))
+
+
+## Specks that drift to where the player should turn, and a few of the blessed.
+func _add_lights() -> void:
+	var motes := FinaleMotes.new()
+	motes.color = Color(1.0, 0.9, 0.68)
+	add_child(motes)
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 8
+	var places: Array[Vector3] = []
+	for i: int in 46:
+		var y := dice.randf_range(-17.0, 21.0)
+		var a := dice.randf() * TAU
+		var wall := shell(a, y)
+		places.append(wall.lerp(Vector3(0, y, axis(y)), dice.randf_range(0.12, 0.4)))
+	for at: Vector3 in [Vector3(2.4, 1.2, 1.4), Vector3(-2.9, 0.4, 2.0), Vector3(1.6, 3.0, 3.2), Vector3(-2.2, 3.4, 3.6)]:
+		places.append(D87Moon.REST + at)
+	var souls := FinaleSouls.crowd(places, Color("#e9ecff"), 0.62, 5)
+	souls.value(&"drift", 0.5)
+	souls.value(&"speed", 0.5)
+	add_child(souls)
+	souls.roam(Vector3(0, 2, 16), 30.0)

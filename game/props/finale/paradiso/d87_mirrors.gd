@@ -11,12 +11,13 @@ const ASIDE: Array[float] = [0.0, 38.0, -52.0] ## How far each is turned away at
 const WIDE := 0.36
 
 var turned: Array[bool] = [true, false, false]
-var lit := false
+var lit := true
 
 var _heads: Array[Node3D] = []
 var _glass: Array[ShaderMaterial] = []
 var _light: FinaleSouls
-var _shine := 0.0
+var _shine := 1.0
+var _switch: Interactable
 
 
 func _ready() -> void:
@@ -61,12 +62,13 @@ func _ready() -> void:
 	bowl.material_override = gilt
 	_light = FinaleSouls.one(LAMP, Color("#ffd595"), 0.55)
 	_light.value(&"drift", 0.0)
-	_light.value(&"shown", 0.0)
+	_light.value(&"shown", 1.0)
 	add_child(_light)
-	handle("Light the lamp", Vector3(0.5, 0.7, 0.5), LAMP + Vector3(0, -0.1, 0), func(_player: Player) -> void: light())
+	_switch = handle("Put out the lamp", Vector3(0.5, 0.7, 0.5), LAMP + Vector3(0, -0.1, 0), func(_player: Player) -> void: light())
 	set_process(false)
 	for glass: ShaderMaterial in _glass:
 		glass.set_shader_parameter(&"lamp", to_global(LAMP))
+	_show_light()
 
 
 func turn(i: int) -> void:
@@ -92,7 +94,7 @@ func capture() -> Dictionary:
 
 
 func restore(state: Dictionary) -> void:
-	lit = state.get("lit", false)
+	lit = state.get("lit", true)
 	var were: Array = state.get("turned", turned)
 	for i: int in mini(were.size(), turned.size()):
 		turned[i] = were[i]
@@ -110,6 +112,7 @@ func _process(delta: float) -> void:
 
 func _show_light() -> void:
 	_light.value(&"shown", _shine)
+	_switch.prompt = "Put out the lamp" if lit else "Light the lamp"
 	for glass: ShaderMaterial in _glass:
 		glass.set_shader_parameter(&"lit", _shine)
 

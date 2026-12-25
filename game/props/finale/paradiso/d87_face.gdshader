@@ -18,7 +18,7 @@ varying vec3 wall;
 varying vec3 along;
 
 void vertex() {
-	vec4 seen = textureLod(faces, part.xy + UV * part.zw, 1.0);
+	vec4 seen = textureLod(faces, part.xy + UV * part.zw, 4.0);
 	wall = NORMAL;
 	along = TANGENT;
 	p = VERTEX;
@@ -36,7 +36,7 @@ void fragment() {
 	vec2 uv = part.xy + clamp(UV + ripple, 0.002, 0.998) * part.zw;
 	vec4 seen = texture(faces, uv);
 	float around = textureLod(faces, uv, 5.0).b;
-	float hollow = clamp(1.0 - (around - seen.b) * 3.6, 0.5, 1.1);
+	float hollow = clamp(1.0 - (around - seen.b) * 3.6, 0.6, 1.1);
 	vec3 n = normalize(wall);
 	vec3 t = normalize(along);
 	vec3 b = normalize(cross(n, t));
