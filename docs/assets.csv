@@ -4109,6 +4109,10 @@ art/models/saguaro_column/,"A young saguaro without arms, 0.5 m tall, made by to
 art/models/barrel_cactus/,"A barrel cactus with a pink flower, 0.26 across, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
 art/models/agave/,"An agave, 0.42 across, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
 art/models/clothes_overcoat/,"Overcoat on a hanger, colored by the game, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/tumbleweed/,"A tumbleweed, 0.45 across, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/snake_plant/,"A clump of snake plant, 0.55 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/plant_kentia/,"Kentia palm without its pot, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/food_doughnut/,"A doughnut 9 cm across, whose glaze is white and rough by 0.31 for TintedModel to color, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
 art/models/costume_wig_bob/,"A bobbed wig with a fringe, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
 art/models/costume_wig_wave/,"A wavy wig, parted at the side, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
 art/models/costume_wig_set/,"A set and curled wig, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
@@ -4117,12 +4121,8 @@ art/models/costume_wig_beehive/,"A beehive wig, to color, made by tools/assets/c
 art/models/costume_wig_flip/,"A wig with a flip at its ends, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
 art/models/costume_wig_bubble/,"A round bubble wig, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
 art/models/costume_head/,"A canvas head and neck for wigs, facing +Z. The origin is the middle of the head, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_pump_shoe/,"A heeled shoe, to color, 0.24 long with its toe at +Z, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_oxford/,"A laced leather shoe, to color, 0.27 long with its toe at +Z, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
 art/models/costume_rack_shoes/,"Eighteen pairs of heeled shoes on a rack's three shelves, 0.3 apart, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
 art/models/costume_cloth_table/,"A cocktail table's coral-banded cloth, 0.84 m across at the top, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
 art/models/costume_cloth_booth/,"A banquette table's coral-banded cloth, 1.04 m across at the top, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
-art/models/tumbleweed/,"A tumbleweed, 0.45 across, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
-art/models/snake_plant/,"A clump of snake plant, 0.55 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
-art/models/plant_kentia/,"Kentia palm without its pot, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
-art/models/costume_oxford/,"A laced leather shoe, to color, 0.27 long with its toe at +Z, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
-art/models/costume_pump_shoe/,"A heeled shoe, to color, 0.24 long with its toe at +Z, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
-art/models/food_doughnut/,"A doughnut 9 cm across, whose glaze is white and rough by 0.31 for TintedModel to color, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work

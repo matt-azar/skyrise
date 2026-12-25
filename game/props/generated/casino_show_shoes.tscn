@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 91819e7b5b9cfe753b360f7bcd444f78 as 030f3e087acb6cf077ca3a6e240d6ac0
+; built from a44c353812e96b09c48a7e31c1993d3f as 030f3e087acb6cf077ca3a6e240d6ac0
 
 [ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/costume_rack_shoes/costume_rack_shoes.gltf" id="ext_2"]
