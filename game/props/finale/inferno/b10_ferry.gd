@@ -469,8 +469,8 @@ func _light(at: Vector3) -> void:
 		paint.set_shader_parameter(&"thick", lerpf(0.42, 0.62, shut))
 	for i: int in scene.veils.size():
 		scene.veils[i].set_shader_parameter(&"color", pale)
-		scene.veils[i].set_shader_parameter(&"bright", 0.5 + 0.06 * i)
-		scene.veils[i].set_shader_parameter(&"thick", 0.6 * (1.0 - smoothstep(112.0, 128.0, at.z)))
+		scene.veils[i].set_shader_parameter(&"bright", 0.42 + 0.07 * i)
+		scene.veils[i].set_shader_parameter(&"thick", 0.8 * (1.0 - smoothstep(112.0, 128.0, at.z)))
 	var sky := scene.heaven
 	sky.set_shader_parameter(&"high", Color("#060908").lerp(Color(0.75, 0.95, 0.8), smoothstep(100.0, 130.0, at.z)))
 	sky.set_shader_parameter(&"low", (tone * minf(glow, 1.0)).lerp(Color(0.1, 0.16, 0.13), smoothstep(100.0, 130.0, at.z)))

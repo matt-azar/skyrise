@@ -63,4 +63,4 @@ FIGURES = {
     "b10_alone": {"body": {"old": 0.35, "muscle": 0.4, "height": 1.84}, "hair": True, "pose": {**STAND, "arm_l": ((0.25, -1, 0.4), (-0.95, 0.12, 0.45)), "arm_r": ((-0.25, -1, 0.35), (0.95, 0.05, 0.55)), "curl_l": 0.5, "curl_r": 0.5, "head": (4, -22, 0)}, "cloth": {"kind": "cloak", "length": 1.46, "open": 0.3}, "faces": 12000},
 }
 # The same, for those who stand far off.
-FIGURES |= {name + "_far": {**how, "faces": 700} for name, how in FIGURES.items() if name.split("_")[1] in ("wait", "curse", "weep", "hood", "beg", "sunk", "reach", "tear", "runner")}
+FIGURES |= {name + "_far": {**how, "faces": 420} for name, how in FIGURES.items() if name.split("_")[1] in ("wait", "curse", "weep", "hood", "beg", "sunk", "reach", "tear", "runner")}

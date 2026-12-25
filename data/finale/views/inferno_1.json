@@ -112,12 +112,12 @@
 		"level": -10,
 		"finale": true,
 		"at": [
-			-6,
+			-2.6,
 			-1.53,
-			57.5
+			57.2
 		],
-		"yaw": 75,
-		"pitch": 3
+		"yaw": 72,
+		"pitch": 8
 	},
 	{
 		"name": "inferno_1_river",

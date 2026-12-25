@@ -334,6 +334,12 @@ def lawn_edge(x, z):
     return 14 - np.hypot(dx, dz)
 
 
+CYPRESSES = [ # x, z, how high. Black trees in groups: on the beach, by the path, round the house and at the way on.
+    (-9.6, 129.2, 9.5), (-11.6, 128.2, 7.0), (-13.4, 129.4, 10.5), (-5.4, 129.5, 9.0), (6.0, 129.2, 10.0), (-23.5, 128.4, 9.0), (-26.0, 129.6, 11.0), (10.6, 129.0, 8.5), (12.6, 128.0, 11.0), (15.0, 129.0, 7.5), (25.5, 128.4, 10.0), (28.5, 129.8, 8.0),
+    (-8.8, 183.5, 9.0), (-10.8, 185.5, 11.5), (-11.4, 189.0, 8.0), (-12.8, 199.0, 10.0), (-13.2, 211.5, 9.0), (-11.0, 214.0, 12.0), (-12.6, 217.0, 8.5), (10.5, 186.0, 10.5), (13.0, 187.5, 8.0), (26.5, 187.0, 11.0), (29.5, 188.0, 8.5),
+    (-4.8, 232.6, 9.5), (4.9, 232.9, 10.0), (-7.2, 234.0, 12.0), (7.5, 234.2, 11.5), (-10.0, 232.0, 8.5), (11.6, 236.0, 9.0), (15.5, 235.5, 11.0), (22.0, 235.5, 8.5), (30.0, 233.5, 10.5)]
+
+
 def bow(x):
     """The walls curve round the lawn."""
     return x * x / 110.0
@@ -638,6 +644,10 @@ def places():
         size = dice.uniform(0.92, 1.08, len(x))
         names, share = list(kinds), np.array(list(kinds.values()), float)
         pose = dice.choice(len(names), len(x), p=share / share.sum())
+        # Those far off are the ones that are drawn with the fewest triangles.
+        plain = np.array([{"b10_reach": 0, "b10_hood": 0.3, "b10_beg": 0.2, "b10_wait_c": 0.4, "b10_wait_a": 2, "b10_tear": 2, "b10_runner_a": 0, "b10_runner_b": 2}.get(n, 1) for n in names]) * share
+        away = dice.choice(len(names), len(x), p=plain / plain.sum())
+        pose = np.array([p if near(a, c) else q for p, q, a, c in zip(pose, away, x, z)])
         tall = np.array([0.8 if "sunk" in names[k] else 1.35 if "beg" in names[k] else 1.65 for k in pose]) * size
         whole = lambda p: np.minimum(place(p), standing(np.column_stack([x, y, z, tall]))(p))
         light = []
@@ -693,10 +703,15 @@ def places():
     grass = [q for q in np.column_stack([dice.uniform(-17, 30, 16000), dice.uniform(178, 240, 16000)]) if abs(q[0]) > 1.3 and not house(*q) and dice.uniform() < 1.1 - 0.02 * abs(q[0])]
     flowers = [q for q in np.column_stack([dice.normal(0, 9, 2200), dice.uniform(178, 238, 2200)]) if abs(q[0]) > 1.6 and not house(*q) and noise(np.array([[q[0], 0, q[1]]]), 5.0, 70, 2)[0] > 0.05]
 
-    def grow(spots):
+    # Thin on the far beach and along the stream.
+    bank = lambda x, z: abs(x) > 1.8 and 0.9 < abs(z - STREAM - 1.2 * np.sin(x * 0.16)) - 1.6
+    sparse = [q for q in np.column_stack([dice.normal(0, 13, 5200), dice.uniform(121, 139, 5200)]) if bank(*q) and noise(np.array([[q[0], 0, q[1]]]), 3.0, 71, 2)[0] > -0.05]
+    early = [q for q in np.column_stack([dice.normal(0, 8, 900), dice.uniform(122, 139, 900)]) if bank(*q) and noise(np.array([[q[0], 0, q[1]]]), 4.0, 72, 2)[0] > 0.08]
+
+    def grow(spots, low=-0.6, high=0.8):
         x, z = np.array(spots).T
-        y = foot(land, x, z, -0.6, 0.8)
-        ok = ~np.isnan(y) & (y < 0.7)
+        y = foot(land, x, z, low, high)
+        ok = ~np.isnan(y) & (y < high - 0.1)
         return [[round(a, 2), round(b, 2), round(c, 2)] for a, b, c in zip(x[ok], y[ok], z[ok])]
 
     rags = {"b10_wait_a": 2, "b10_wait_b": 3, "b10_wait_c": 2.5, "b10_hood": 3, "b10_weep": 2.4, "b10_curse": 0.9, "b10_reach": 2, "b10_beg": 1.2, "b10_sunk": 0.8, "b10_tear": 1}
@@ -705,11 +720,52 @@ def places():
     river = [[str(dice.choice(["b10_wait_b", "b10_hood", "b10_weep", "b10_wait_c", "b10_reach"])) + ("" if abs(x - 2.7) < 7 else "_far"), round(x, 2), round(WATER - dice.uniform(0.55, 1.15), 2), round(z, 2), round(dice.normal(0, 16), 1), round(dice.uniform(0.95, 1.1), 2)] for x, z in stands]
     made = {"way": [[float(a), float(b)] for a, b in WAY], "water": WATER, "gate": GATE, "gate_floor": GATE_FLOOR, "jetty": JETTY, "landing": LANDING, "far_landing": FAR_LANDING, "stream": STREAM, "walls": WALLS, "house": HOUSE, "on": ON,
             "twigs": ends.round(2).tolist(), "train": [round(TRAIN[0], 2), round(float(foot(shore, [TRAIN[0]], [TRAIN[1]], -4.5, 2)[0]), 2), TRAIN[1]],
-            "waiting": crowd(shore, waiting, lambda x, z: (2.7, 66 + abs(x) * 0.2), -4.6, 1.5, rags, lambda x, z: np.hypot(x, z - 61) < 7.6, NEAR), "running": running, "river": river,
-            "ghosts": crowd(land, ghosts, lambda x, z: (0, z - 7), -4, 1, quiet, lambda x, z: abs(x) < 8, FAR, 40), "grass": grow(grass), "flowers": grow(flowers)}
+            "waiting": crowd(shore, waiting, lambda x, z: (2.7, 66 + abs(x) * 0.2), -4.6, 1.5, rags, lambda x, z: np.hypot(x, z - 61) < 6.3 or np.hypot(x + 4, z - 57.5) < 3.4, NEAR), "running": running, "river": river,
+            "ghosts": crowd(land, ghosts, lambda x, z: (0, z - 7), -4, 1, quiet, lambda x, z: abs(x) < 8, FAR, 40), "grass": grow(grass) + grow(sparse, -4, -1.5), "flowers": grow(flowers) + grow(early, -4, -1.5),
+            "cypresses": [[x, round(float(foot(land, [x], [z], -4, 1.5)[0]), 2), z, high] for x, z, high in CYPRESSES]}
     path = ROOT / "data/finale/b10.json"
     path.write_text("{\n" + ",\n".join(f'"{k}": {json.dumps(v, separators=(",", ":"))}' for k, v in made.items()) + "\n}\n")
     print("places", {k: len(v) for k, v in made.items() if isinstance(v, list)}, path.stat().st_size // 1024, "KB")
+
+
+IVY = [ # Where it grows: the stone, a point before it, the way along it, the way to it, how wide, how far, how many stems and how long they are.
+    (keep, (5.5, 0, 202.4), (0, 1), (1, 0), 5.4, 3.1, 11, 5.0), (keep, (5.5, 0, 210.6), (0, 1), (1, 0), 5.8, 3.1, 12, 7.0), (keep, (4.6, 0, 193.4), (0, 1), (1, 0), 4.6, 4.2, 11, 9.0), (keep, (6.4, 0, 191.4), (1, 0), (0, 1), 13, 4.4, 16, 5.0),
+    (keep, (8.6, 0, 229.4), (1, 0), (0, -1), 5, 3.0, 8, 7.5), (keep, (15.6, 0, 229.4), (1, 0), (0, -1), 11, 3.0, 12, 7.0),
+    (walls, (-7.6, -2.7, 137.6), (1, 0), (0, 1), 5.0, 4.4, 9, 6.5), (walls, (2.6, -2.7, 137.6), (1, 0), (0, 1), 5.0, 4.4, 6, 5.0), (lambda p: rampart(p, 0), (-20, -2.7, 137.8), (1, 0), (0, 1), 12, 6.2, 16, 5.0), (lambda p: rampart(p, 0), (8, -2.7, 137.8), (1, 0), (0, 1), 12, 6.2, 16, 5.5),
+    (walls, (-7.6, 0, 179.4), (1, 0), (0, -1), 5.0, 5.2, 10, 13.0), (walls, (2.6, 0, 179.4), (1, 0), (0, -1), 5.0, 5.2, 7, 9.0), (lambda p: rampart(p, 6), (-17, 0, 181.6), (1, 0), (0, -1), 9, 6.6, 12, 12.0), (lambda p: rampart(p, 6), (8, 0, 181.6), (1, 0), (0, -1), 9, 6.6, 9, 10.0)]
+
+
+def ivy():
+    """Every leaf cluster as x, y, z, the way it faces and its size, along stems that climb the walls."""
+    dice, made = np.random.default_rng(77), []
+    for stone, start, along, to, wide, far, stems, long in IVY:
+        spots = []
+        for _ in range(stems):
+            s, h, way = dice.uniform(0, wide), 0.0, dice.normal(0, 0.35)
+            reach = long * dice.uniform(0.35, 1.0) ** 0.8
+            for i in range(int(reach / 0.11)):
+                way = 0.93 * way + dice.normal(0, 0.16)
+                s, h = s + 0.11 * np.sin(way), h + 0.11 * np.cos(way)
+                left = 1 - i * 0.11 / reach
+                for _ in range(1 + (dice.uniform() < 0.9 * left) + (dice.uniform() < 0.8 * left)):
+                    spots.append((s + dice.normal(0, 0.09 + 0.2 * left), h + dice.normal(0, 0.09), dice.uniform(0.7, 1.25) * (0.6 + 0.5 * left)))
+        s, h, size = np.array(spots).T
+        h, u, v = np.abs(h), np.array([along[0], 0, along[1]]), np.array([to[0], 0, to[1]])
+        p = np.array(start) + s[:, None] * u + h[:, None] * [0, 1, 0]
+        hit = np.full(len(p), np.nan)
+        for t in np.arange(0, far, 0.05):
+            open_ = np.isnan(hit)
+            if not open_.any():
+                break
+            at = np.where(open_)[0]
+            hit[at[stone(p[at] + t * v) < 0]] = t
+        ok = ~np.isnan(hit) & (hit > 0.05)
+        p = (p + (hit[:, None] - 0.03) * v)[ok]
+        n = np.column_stack([stone(p + e) - stone(p - e) for e in np.eye(3) * 0.12])
+        n /= np.linalg.norm(n, axis=1)[:, None] + 1e-6
+        made += [[round(float(a), 2) for a in (*q, *m, k)] for q, m, k in zip(p, n, size[ok]) if m @ v < 0.1]
+        print("ivy", start, len(spots), int(ok.sum()))
+    (ROOT / "data/finale/b10_ivy.json").write_text('{"leaves": ' + json.dumps(made, separators=(",", ":")) + "}\n")
 
 
 def wood_paint(p, n): # Fallen leaves and earth on what is level.
@@ -755,6 +811,7 @@ if __name__ == "__main__":
     spec.loader.exec_module(sys.modules["land_gates"])
     ALL = {
         "places": places, # Before the ground that they stand on, which has their shade.
+        "ivy": ivy,
         "wood": lambda: carve("b10_wood", wood, ((-25, -4.5, -13), (25, 21, 50)), cell=0.19, keys=WOODS, faces=170000, solid=38000, chunk=10, paint=wood_paint),
         "cliff": lambda: carve("b10_cliff", cliff_front, ((-26, -4.5, 39.5), (26, 23, 54)), cell=0.2, keys=NEAR, faces=50000, solid=9000, chunk=18),
         "pier": lambda: carve("b10_pier", pier, ((-1.9, WATER - 1.5, -10.2), (1.9, -2.3, 0.2)), cell=0.045, faces=30000, solid=300, chunk=1000),

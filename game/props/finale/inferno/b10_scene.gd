@@ -13,6 +13,7 @@ const GRASS := preload("res://game/props/finale/inferno/b10_grass.gdshader")
 const HEAVEN := preload("res://game/props/finale/inferno/b10_heaven.gdshader")
 const CROWD := preload("res://game/props/finale/inferno/b10_crowd.gdshader")
 const LEAF := preload("res://game/props/finale/inferno/b10_leaf.gdshader")
+const CYPRESS := preload("res://game/props/finale/inferno/b10_cypress.gdshader")
 const BANNER := preload("res://game/props/finale/inferno/b10_banner.gdshader")
 const DATA := "res://data/finale/b10.json"
 const CUT := "res://art/pictures/finale/b10_words.png"
@@ -21,6 +22,7 @@ const PATCH := 12.0 # Many small things are drawn by the patch, so that those be
 const BEHIND_THE_GATE := Vector2(0.0, 1.0) # The light in the wood doesn't reach the shore.
 const STACKS: Array[Vector4] = [Vector4(9.5, 73, 0.4, 1.0), Vector4(-6, 78, 2.1, 1.35), Vector4(12.5, 82, 3.6, 1.7), Vector4(-11, 85, 5.0, 1.0), Vector4(7.5, 89, 1.2, 0.75), Vector4(-5, 93.5, 4.1, 1.1),
 	Vector4(12, 97, 2.7, 1.5), Vector4(-13, 101, 0.9, 1.7), Vector4(9, 108, 5.6, 0.9), Vector4(-15, 109, 3.0, 1.3), Vector4(-24, 99, 1.7, 2.6), Vector4(25, 104, 4.4, 2.9), Vector4(-32, 111, 3.3, 2.4), Vector4(35, 93, 0.2, 2.7)] # x, z, turn, size.
+const FINE := 24.0 # Within this, a cypress is drawn with all its sprays.
 const STEP := 0.55 # Meters between two rings on the stream.
 
 var river := ShaderMaterial.new()
@@ -76,6 +78,9 @@ func _ready() -> void:
 	_blow_mist()
 	await FloorManager.breathe(self)
 	_grow_lawn()
+	_plant_cypresses()
+	await FloorManager.breathe(self)
+	_grow_ivy()
 	heaven.shader = HEAVEN
 	var sky := part(_dome(), Vector3(0, 0, 100))
 	sky.material_override = heaven
@@ -341,7 +346,7 @@ func _blow_mist() -> void:
 	for i: int in 13:
 		var veil := i >= 7
 		var sheet := QuadMesh.new()
-		sheet.size = Vector2(76, 7.5) if veil else Vector2(110, 3.4 + i % 3 * 1.1)
+		sheet.size = Vector2(76, 6.0) if veil else Vector2(110, 3.4 + i % 3 * 1.1)
 		var paint := ShaderMaterial.new()
 		paint.shader = MIST
 		paint.set_shader_parameter(&"seed", i * 7.7)
@@ -352,7 +357,7 @@ func _blow_mist() -> void:
 		if veil:
 			veils.append(paint)
 			var behind := float((_data.walls as Array)[i - 7]) + 2.9
-			bank = part(sheet, Vector3(0, 1.7 + (i - 7) * 1.55, behind), _far)
+			bank = part(sheet, Vector3(0, 3.0 + (i - 7) * 2.4, behind), _far)
 		else:
 			mist.append(paint)
 			bank = part(sheet, Vector3(0, float(_data.water) + sheet.size.y * 0.5 - 0.1, 71.0 + i * 8.0))
@@ -375,6 +380,107 @@ func _grow_lawn() -> void:
 			var size := dice.randf_range(0.7, 1.4)
 			places.append(Transform3D(Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3(size, size * dice.randf_range(0.7, 1.2), size)), Vector3(spot[0], float(spot[1]) - 0.02, spot[2])))
 		_scatter(_tuft() if kind == 0 else _flower(), places, paint, _far, 42.0 if kind == 0 else 55.0)
+
+
+## Black cypresses, and the mist that lies between them where the way goes on.
+func _plant_cypresses() -> void:
+	var paint := ShaderMaterial.new()
+	paint.shader = CYPRESS
+	var places: Array[Transform3D] = []
+	for i: int in (_data.cypresses as Array).size():
+		var row: Array = _data.cypresses[i]
+		var high := float(row[3])
+		var wide := 0.75 + 0.35 * fposmod(i * 0.618, 1.0) + high * 0.035
+		places.append(Transform3D(Basis(Vector3.UP, i * 2.4).scaled(Vector3(wide, high, wide)), Vector3(row[0], float(row[1]) - 0.1, row[2])))
+		var trunk := CollisionShape3D.new()
+		var round_ := CylinderShape3D.new()
+		round_.radius = 0.45
+		round_.height = 3.0
+		trunk.shape = round_
+		trunk.position = Vector3(row[0], float(row[1]) + 1.4, row[2])
+		add_child(trunk)
+	_scatter(_cypress(7000, 0.5), places, paint, _far, FINE)
+	_scatter(_cypress(1500, 1.0), places, paint, _far, 170.0, [], FINE)
+	for i: int in 3:
+		var sheet := QuadMesh.new()
+		sheet.size = Vector2(46, 2.6 + i * 0.5)
+		var fog := ShaderMaterial.new()
+		fog.shader = MIST
+		fog.set_shader_parameter(&"seed", 31.0 + i * 5.3)
+		fog.set_shader_parameter(&"thick", 0.42)
+		fog.set_shader_parameter(&"wide", 5.0)
+		fog.set_shader_parameter(&"color", Color("#a9c7a6"))
+		fog.set_shader_parameter(&"bright", 0.42)
+		fog.render_priority = i
+		var bank := part(sheet, Vector3(6, sheet.size.y * 0.5 - 0.2, [235.5, 231.0, 181.0][i]), _far)
+		bank.material_override = fog
+		bank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## One meter high and about one wide: a dark core, and sprays of leaf that lie along it.
+func _cypress(sprays: int, size: float) -> Mesh:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 12
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in sprays:
+		var up := pow(dice.randf(), 1.25)
+		var turn := dice.randf() * TAU
+		# A flame that swells low down, in a few long tongues.
+		var tongue := 0.80 + 0.13 * sin(turn * 3.0 + up * 7.0) + 0.09 * sin(turn * 5.0 - up * 13.0)
+		var wide := 0.62 * pow(maxf(sin(PI * pow(up * 0.93 + 0.045, 0.62)), 0.0), 0.8) * tongue
+		var deep := dice.randf()
+		var out_ := Vector3(cos(turn), 0, sin(turn))
+		var from := out_ * wide * (1.0 - 0.45 * deep * deep) + Vector3.UP * (0.03 + up * 0.93)
+		var side := out_.cross(Vector3.UP).rotated(out_, dice.randf_range(-0.5, 0.5)) * dice.randf_range(0.07, 0.13) * size
+		var to := from + Vector3.UP * dice.randf_range(0.04, 0.085) * lerpf(1.0, size, 0.6) + out_ * dice.randf_range(-0.01, 0.09) + side * dice.randf_range(-0.6, 0.6)
+		var facing := (out_ + Vector3.UP * dice.randf_range(-0.1, 0.5) + side * dice.randf_range(-3, 3)).normalized()
+		var open := (1.0 - 0.75 * deep) * clampf((tongue - 0.58) * 2.6, 0.25, 1.0)
+		for corner: Vector3 in [from - side, from + side, to]:
+			tool.set_color(Color(open * (1.0 if corner == to else 0.55), 0, 0))
+			tool.set_normal(facing)
+			tool.add_vertex(corner)
+	return tool.commit()
+
+
+## Ivy on the walls. tools/finale/land/b10.py lets it climb.
+func _grow_ivy() -> void:
+	var paint := ShaderMaterial.new()
+	paint.shader = CYPRESS
+	paint.set_shader_parameter(&"color", Color("#36452d"))
+	paint.set_shader_parameter(&"sways", 0.0)
+	var places: Array[Transform3D] = []
+	var rows: Array = Building.read_json("res://data/finale/b10_ivy.json").leaves
+	for i: int in rows.size():
+		var row: Array = rows[i]
+		var out_ := Vector3(row[3], row[4], row[5]).normalized()
+		var side := Vector3.UP.cross(out_).normalized() if absf(out_.y) < 0.95 else Vector3.RIGHT
+		var size := float(row[6])
+		var facing := Basis(side, out_.cross(side), out_).rotated(out_, sin(i * 12.9) * 0.9).scaled(Vector3.ONE * size)
+		places.append(Transform3D(facing, Vector3(row[0], row[1], row[2])))
+	_scatter(_ivy_leaves(), places, paint, _far, 60.0)
+
+
+## Four leaves of five points, a little apart. They face +Z.
+func _ivy_leaves() -> Mesh:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 21
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in 4:
+		var turned := Basis.from_euler(Vector3(dice.randf_range(-0.8, 0.2), dice.randf_range(-0.6, 0.6), dice.randf_range(-0.9, 0.9)))
+		var middle := Vector3(cos(i * 1.6 + 0.4) * 0.085, sin(i * 1.6 + 0.4) * 0.085, 0.03 + 0.02 * i)
+		var open := dice.randf_range(0.45, 1.0)
+		for point: int in 5: # The longest hangs down.
+			var way := -PI * 0.5 + (point - 2) * 0.95
+			var long := 0.095 - 0.017 * absi(point - 2)
+			var tip := Vector3(cos(way), sin(way), 0) * long
+			var across := Vector3(-sin(way), cos(way), 0) * 0.03
+			for corner: Vector3 in [tip * 0.35 - across - tip * 0.3, tip * 0.35 + across - tip * 0.3, tip]:
+				tool.set_color(Color(open * (1.0 if corner == tip else 0.5), 0, 0))
+				tool.set_normal(turned.z)
+				tool.add_vertex(middle + turned * corner)
+	return tool.commit()
 
 
 func _tuft() -> Mesh:
@@ -425,7 +531,7 @@ func _dome() -> Mesh:
 	return dome
 
 
-func _scatter(mesh: Mesh, places: Array[Transform3D], material: Material, under: Node3D, until: float, light: Array[Color] = []) -> void:
+func _scatter(mesh: Mesh, places: Array[Transform3D], material: Material, under: Node3D, until: float, light: Array[Color] = [], from := 0.0) -> void:
 	var patches: Dictionary[Vector2i, Array] = {}
 	for i: int in places.size():
 		var at := places[i].origin
@@ -451,7 +557,8 @@ func _scatter(mesh: Mesh, places: Array[Transform3D], material: Material, under:
 		node.material_override = material
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if until > 0.0:
+			node.visibility_range_begin = from
 			node.visibility_range_end = until
-			node.visibility_range_end_margin = 6.0
+			node.visibility_range_end_margin = 0.0 if until == FINE else 6.0
 			node.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 		under.add_child(node)

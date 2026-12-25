@@ -354,7 +354,7 @@ def thinned(whole, tone, lens, want):
     # The detail that is thinned away still bends the light.
     normal = (whole.vertex_normals[near] * alike[:, :, None]).sum(1)
     normal = normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9) * 0.7 + thin.vertex_normals * 0.3
-    thin = trimesh.Trimesh(thin.vertices, thin.faces, vertex_normals=normal / np.linalg.norm(normal, axis=1, keepdims=True), process=False)
+    thin = trimesh.Trimesh(thin.vertices, thin.faces, vertex_normals=normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9), process=False)
     values[:, 1:4] /= np.maximum(np.linalg.norm(values[:, 1:4], axis=1, keepdims=True), 1e-6)
     return thin, Tone(values)
 

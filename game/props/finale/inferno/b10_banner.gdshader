@@ -42,10 +42,10 @@ void fragment() {
 	float torn = cloud(vec2(UV.y * 9.0, UV.x * 1.5)) * 0.55 + cloud(vec2(UV.y * 31.0, UV.x * 4.0)) * 0.45;
 	float hole = cloud(UV * vec2(15.0, 7.0)) * 0.65 + cloud(UV * vec2(43.0, 21.0)) * 0.35;
 	float edge = min(UV.y, 1.0 - UV.y) * 9.0;
-	if (UV.x > 0.52 + 0.62 * torn || hole > 0.93 - 0.17 * UV.x || edge < hole * 0.8 - 0.25) {
+	if (UV.x > 0.52 + 0.62 * torn || hole > 1.04 - 0.27 * UV.x || edge < hole * 0.8 - 0.25) {
 		discard;
 	}
-	float weave = cloud(UV * vec2(260.0, 115.0)) * 0.25 + cloud(UV * vec2(12.0, 5.0)) * 0.75;
+	float weave = cloud(UV * vec2(260.0, 115.0)) * 0.25 + cloud(UV * vec2(7.0, 21.0)) * 0.75;
 	vec3 cloth = color * mix(0.45, 1.15, weave);
 	vec3 n = normalize(FRONT_FACING ? facing : -facing);
 	ALBEDO = cloth;
