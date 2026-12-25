@@ -20,7 +20,7 @@ const FAR := 320.0 # How far away the new stars are.
 const FLIGHT := 1.5 # Seconds that a window's light takes to get there.
 const SPARKS := 10
 const NAMES := 9
-const GOLD := Color("#ffd58a")
+const GOLD := Color("#ffe0a0")
 
 var tower: FinaleTower
 var begun := false
@@ -226,7 +226,7 @@ func _read_window(eye: Camera3D, way: Vector3, near: bool, delta: float) -> void
 			_reading.text = FinaleTower.name_of(id)
 			_place_name(_reading, id, 1.0)
 	_reading.modulate.a = move_toward(_reading.modulate.a, 1.0 if id != "" else 0.0, delta * (4.0 if id != "" else 1.6))
-	_reading.outline_modulate.a = _reading.modulate.a * 0.5
+	_reading.outline_modulate.a = _reading.modulate.a * 0.85
 
 
 func _far_from_street(eye: Camera3D) -> float:
@@ -235,11 +235,11 @@ func _far_from_street(eye: Camera3D) -> float:
 
 
 func _label() -> Label3D:
-	var label := words("", 0.052, TOWER, GOLD, "garamond")
+	var label := words("", 0.056, TOWER, GOLD, "garamond")
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.shaded = false
 	label.modulate.a = 0.0
-	label.outline_size = 10
+	label.outline_size = 16
 	label.outline_modulate = Color(0.02, 0.03, 0.12, 0.0)
 	label.render_priority = 6
 	label.outline_render_priority = 5
@@ -250,24 +250,29 @@ func _label() -> Label3D:
 func _say_name(id: String, i: int) -> void:
 	var label := _labels[_next_label]
 	_next_label = (_next_label + 1) % NAMES
+	_place_name(label, id, 1.0 if i % 2 == 0 else -1.0)
+	for other: Label3D in _labels: # A name that is in the way makes room.
+		if other != label and other.modulate.a > 0.0 and other.horizontal_alignment == label.horizontal_alignment and absf(other.position.y - label.position.y) < 0.062:
+			_fade_name(other, 0.0, 0.0, 0.22)
 	label.text = FinaleTower.name_of(id)
-	var side := 1.0 if i % 2 == 0 else -1.0
-	_place_name(label, id, side)
-	var long := 1.5 if route.size() - i > 8 else 2.4
-	if i < 8:
-		long = 2.6
+	label.modulate.a = 0.0
+	_fade_name(label, 0.3, 2.6 if i < 8 or route.size() - i < 8 else 1.6, 0.9)
+
+
+## Brings a name up, leaves it there for `stay` seconds and lets it go. With 0 it only goes.
+func _fade_name(label: Label3D, up: float, stay: float, down: float) -> void:
 	if label.has_meta(&"tween"):
 		(label.get_meta(&"tween") as Tween).kill()
 	var tween := create_tween()
 	label.set_meta(&"tween", tween)
-	label.modulate.a = 0.0
-	tween.tween_method(func(to: float) -> void:
+	var show := func(to: float) -> void:
 		label.modulate.a = to
-		label.outline_modulate.a = to * 0.5, 0.0, 1.0, 0.35)
-	tween.tween_interval(long)
-	tween.tween_method(func(to: float) -> void:
-		label.modulate.a = to
-		label.outline_modulate.a = to * 0.5, 1.0, 0.0, 0.9)
+		label.outline_modulate.a = to * 0.85
+	var top := 1.0 if up > 0.0 else label.modulate.a
+	if up > 0.0:
+		tween.tween_method(show, 0.0, 1.0, up)
+		tween.tween_interval(stay)
+	tween.tween_method(show, top, 0.0, down)
 
 
 ## Beside the floor's windows, to the right or left of somebody who stands at the rail.

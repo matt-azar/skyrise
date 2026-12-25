@@ -54,6 +54,7 @@ void fragment() {
 	vec3 milk = textureLod(milky_way, heaven_uv(far), 0.0).rgb;
 	float cloud = soft(far * 5.0) * 0.6 + soft(far * 13.0) * 0.4;
 	vec3 color = heaven_air(way) * (0.72 + 0.56 * cloud);
+	milk = milk * 1.15 / (1.0 + 1.5 * dot(milk, vec3(0.34))); // Or its heart would look like a cloud by day.
 	color += pow(milk, vec3(1.5)) * vec3(0.84, 0.93, 1.14) * 0.80 * (0.42 + 0.50 * soft(far * 45.0) + 0.75 * pow(soft(far * 190.0), 2.0) + 0.35 * soft(far * 420.0));
 
 	// Whose place this is. Softened by the glow, which fades between the figures.
