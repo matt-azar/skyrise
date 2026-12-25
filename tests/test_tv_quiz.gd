@@ -6,10 +6,9 @@ const LEVEL := 45
 
 
 func _enter() -> bool:
-	await start_game()
 	if Building.stop_at(LEVEL).get("floor", "") != "tv_studio":
 		return false
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	await physics_frames(3)
 	return QuizSet.find(self, &"quiz_podium_1") != null
 

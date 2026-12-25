@@ -6,7 +6,7 @@ extends TestSuite
 ## Loads the floor once and returns the prop with this node name, such as "WardTable".
 func enter(prop: String) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(39)
 	if game.floors.level != 39:
 		await game.floors.load_floor(39)
 		game.elevator.place_at(39)

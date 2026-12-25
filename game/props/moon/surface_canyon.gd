@@ -150,9 +150,7 @@ func _physics_process(delta: float) -> void:
 			node.global_position.y = land + 0.02
 			_stones.remove_at(i)
 			_splash(node.global_position)
-			get_tree().create_timer(40.0).timeout.connect(func() -> void:
-				if is_instance_valid(node):
-					node.queue_free())
+			node.create_tween().tween_callback(node.queue_free).set_delay(40.0)
 	if _stones.is_empty():
 		set_physics_process(false)
 

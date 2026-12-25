@@ -26,8 +26,7 @@ func test_basement_stairs_match(part: String) -> void:
 
 # At real speed: the section is read on another thread.
 func test_basement_stairs_swap_the_floor() -> void:
-	await start_game()
-	await ride_to(-2)
+	await start_on(-2)
 	var player := game.player
 	var stair := game.floors.floor_root.get_node(^"Generated/Props/StairNear2") as BasementStair
 	var door := stair.get_node(^"Door") as Door
@@ -55,8 +54,7 @@ func test_basement_stairs_swap_the_floor() -> void:
 ## The section comes in pieces around the stairs, so its door waits for the last one.
 # At real speed: the section is read on another thread.
 func test_basement_stairs_come_first() -> void:
-	await start_game()
-	await ride_to(-2)
+	await start_on(-2)
 	var floors := game.floors
 	var origin := (floors.floor_root.get_node(^"Generated/Props/StairNear2") as Node3D).global_position
 	game.player.place(origin + Vector3(0, 0.02, -0.75), 0.0, 0.0)
@@ -91,8 +89,7 @@ func test_basement_stairs_come_first() -> void:
 
 
 func test_basement_power_goes_off_and_returns_upstairs() -> void:
-	await start_game()
-	await ride_to(-1)
+	await start_on(-1)
 	var root := game.floors.floor_root
 	var basement := Basement.of(root)
 	var light := root.get_node(^"Generated/Lights").get_child(0) as Light3D

@@ -48,9 +48,8 @@ func parts(test: String) -> Array[String]:
 ## No sign on a floor may be the name of another that the player hasn't been to. Names
 ## of one word, such as the conservatory, may also be a room there or a tag's.
 func test_lists_keep_names_back(part: String) -> void:
-	await start_game()
 	var stop := Building.stop_at(part.to_int())
-	await game.floors.load_floor(int(stop.level))
+	await start_on(int(stop.level))
 	var lines := _text_in(game.floors.floor_root).to_lower().split("\n")
 	for other: Dictionary in Building.stops():
 		if other.floor == stop.floor or other.floor == "lobby":

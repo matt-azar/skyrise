@@ -66,7 +66,7 @@ func restore(state: Dictionary) -> void:
 - Do no work in `_process` while nobody uses the prop. Stop timers, sounds and screens when the player leaves.
 - A floor can have many lights but few `lamp`s at once: each is lit live, which costs far more than baked light.
 - Things that change by themselves change only while nobody looks.
-- A class that calls its own static function by its global name leaks when the game quits, which fails tests. Call it without the name.
+- A class that calls its own static function by its global name leaks when the game quits. Call it without the name.
 - Type every variable, argument and return value. Indent with tabs.
 
 ## Place and test it

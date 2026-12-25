@@ -3,9 +3,7 @@ extends TestSuite
 
 
 func _arrive() -> void:
-	await start_game()
-	await game.floors.load_floor(47)
-	game.elevator.place_at(47)
+	await start_on(47)
 	await settle()
 
 

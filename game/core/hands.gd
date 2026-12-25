@@ -81,15 +81,15 @@ func discard() -> void:
 
 ## Sets the item down on the table or shelf the player looks at, or drops it.
 func put_down() -> Dropped:
-	var floors := get_tree().root.find_children("*", "FloorManager", true, false)
-	if item == null or floors.is_empty() or (floors[0] as FloorManager).floor_root == null:
+	var floors := get_tree().get_first_node_in_group(FloorManager.GROUP) as FloorManager
+	if item == null or floors == null or floors.floor_root == null:
 		return null
 	var ahead := -global_basis.z
 	var query := PhysicsRayQueryParameters3D.create(
 			global_position, global_position + ahead * Player.REACH, 1, [_player.get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	var dropped := Dropped.new(give())
-	(floors[0] as FloorManager).floor_root.add_child(dropped)
+	floors.floor_root.add_child(dropped)
 	var start := global_position + ahead * 0.45 - Vector3.UP * 0.15
 	if not hit.is_empty() and (hit.normal as Vector3).y > 0.8:
 		start = hit.position + Vector3.UP * 0.005

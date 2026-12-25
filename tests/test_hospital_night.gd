@@ -5,9 +5,7 @@ const LEVEL := 39
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	await _stand(Vector3(-15, 0, 0.4))
 
 

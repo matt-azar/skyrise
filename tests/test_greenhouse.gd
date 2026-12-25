@@ -3,8 +3,7 @@ extends TestSuite
 
 
 func test_three_storeys_share_one_garden() -> void:
-	await start_game()
-	await _arrive(58)
+	await start_on(58)
 	var root := game.floors.floor_root
 	var garden := Garden.of(game.floors.floor_root.get_node(^"Generated/Props/Pond"))
 	equal(garden.visits, 1, "visits")
@@ -22,8 +21,7 @@ func test_three_storeys_share_one_garden() -> void:
 
 ## Every bridge has to carry the player to the walk around the tree.
 func test_bridges_reach_the_tree() -> void:
-	await start_game()
-	await _arrive(59)
+	await start_on(59)
 	await _walk(Vector3(-5.4, 0.02, 8.4), -PI / 2.0, func(at: Vector3) -> bool: return at.x > -2.3, "the canopy bridge")
 	await _arrive(60)
 	await _walk(Vector3(0, 0.02, 2.4), PI, func(at: Vector3) -> bool: return at.z > 6.0, "the crown bridge")

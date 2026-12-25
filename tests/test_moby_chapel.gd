@@ -226,7 +226,9 @@ func test_chapel_organ() -> void:
 	equal(board.number(0), 100, "the board's first number")
 	organ._on_hymn_book()
 	equal(organ._playing, "hundredth", "the tune")
-	await get_tree().create_timer(1.5).timeout
+	# The keys follow the recording, which plays in real time however fast the game's clock runs.
+	await wait_until(func() -> bool: return organ._record.get_playback_position() >= 1.5, 90.0, "the recording to play")
+	await settle()
 	check(not organ._down.is_empty(), "the keys do not move by themselves")
 	organ._on_hymn_book()
 	check(not organ.is_playing(), "it cannot be stopped")
@@ -311,7 +313,7 @@ func test_chapel_painting() -> void:
 	var painting := await enter("ChapelPainting", 2) as MobyChapelPainting
 	var player := game.player
 	await stand_on(2, 2.0, -11.0)
-	look_at_point(painting.global_position)
+	await look_at_point(painting.global_position)
 	painting._since = MobyChapelPainting.REST + 10.0
 	await get_tree().create_timer(2.5).timeout
 	equal(painting.place, 0, "it moved while it was watched")

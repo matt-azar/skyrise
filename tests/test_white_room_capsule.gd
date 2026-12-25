@@ -5,9 +5,7 @@ const HERE := "Generated/Props/"
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(21)
-	game.elevator.place_at(21)
+	await start_on(21)
 	await _stand(Vector3(3.4, 0, 9.6))
 
 
