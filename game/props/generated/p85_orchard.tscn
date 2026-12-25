@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 06991b2b3065dd5411923f613e2314bf as f542de3f1c8ce6fd88cf79af4d094a67
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p85_orchard.gd" id="ext_1"]
+
+[node name="P85Orchard" type="StaticBody3D" unique_id=1643460660]
+script = ExtResource("ext_1")

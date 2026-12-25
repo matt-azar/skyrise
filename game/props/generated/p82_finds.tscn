@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2440a989f6344b5b29bfb607bc52664d as 84c0ec501c67bda5b6a514fe6ac5772b
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p82_finds.gd" id="ext_1"]
+
+[node name="P82Finds" type="StaticBody3D" unique_id=2048209442]
+script = ExtResource("ext_1")

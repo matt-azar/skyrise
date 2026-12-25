@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e3b880e8f71c7ed9d5c49c368cba66b5 as a577ce9fdb9dd5ab0a8e8311adf4b18c
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p86_fire.gd" id="ext_1"]
+
+[node name="P86Fire" type="StaticBody3D" unique_id=1888918104]
+script = ExtResource("ext_1")

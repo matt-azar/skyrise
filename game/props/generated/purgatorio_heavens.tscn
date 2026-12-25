@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b242a38e32c263684e6aba85317f736e as b36bb009f441ee64b06681cc04c09d41
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/purgatorio_heavens.gd" id="ext_1"]
+
+[node name="PurgatorioHeavens" type="StaticBody3D" unique_id=1268529290]
+script = ExtResource("ext_1")
