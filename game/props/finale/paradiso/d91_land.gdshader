@@ -3,6 +3,7 @@ shader_type spatial;
 // points' alpha is 1, and in the circles let into the floor, which are drawn here so that they are exact.
 #include "d91_cross.gdshaderinc"
 #include "res://game/finale/finale_sides.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -26,6 +27,9 @@ vec3 grain(vec3 p) {
 }
 
 float cloud(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

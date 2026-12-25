@@ -1,6 +1,7 @@
 shader_type spatial;
 // The dark above the desert: smoke, red from under, out of which the fire comes. Below the horizon there is nothing.
 render_mode unshaded, cull_front, fog_disabled, shadows_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 smoke : source_color = vec3(0.040, 0.027, 0.021);
 uniform vec3 glow : source_color = vec3(0.62, 0.27, 0.10);
@@ -17,6 +18,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	vec2 i = floor(p);

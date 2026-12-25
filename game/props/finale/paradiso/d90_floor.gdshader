@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded;
 // The floor of the great clock, in rings: inlaid lapis, white enamel and gold, with hours, signs, months and stars.
 #include "d90_light.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D rows : hint_default_black, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D signs : hint_default_black, repeat_disable, filter_linear_mipmap_anisotropic;
@@ -20,6 +21,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

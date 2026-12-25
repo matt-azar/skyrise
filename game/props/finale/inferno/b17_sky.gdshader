@@ -1,4 +1,5 @@
 shader_type sky;
+#include "res://game/finale/finale_grain.gdshaderinc"
 // What hangs over Malebolge: smoke the color of lead, with a pale light behind it.
 
 uniform vec3 low : source_color = vec3(0.10, 0.105, 0.12);
@@ -10,6 +11,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

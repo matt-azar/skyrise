@@ -2,6 +2,8 @@
 // lands follows from the time, so the flakes themselves and the sand they light agree.
 // The ground is a net of cells. One flake lands in each cell every PERIOD seconds.
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_detail.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform sampler2D high : filter_linear, repeat_disable; // The ground, from tools/finale/land/b16.py.
 uniform vec4 high_rect; // Where it begins (x, z) and how large it is.
@@ -21,6 +23,9 @@ float f_hash(vec2 p) {
 }
 
 float f_cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
@@ -63,8 +68,13 @@ vec4 fire_light(vec3 at, vec3 normal, float time) {
 		return sum;
 	}
 	vec2 here = floor(at.xz / CELL);
-	for (int x = -1; x <= 1; x++) {
-		for (int y = -1; y <= 1; y++) {
+	// On Low a flake lights only half as far, so the cells on the far sides can be left out.
+	bool few = finale_detail < 0.25;
+	float reach = few ? CELL * 0.5 : CELL;
+	ivec2 from = few ? ivec2(floor(at.xz / CELL - here - 0.5)) : ivec2(-1);
+	ivec2 to = few ? from + 1 : ivec2(1);
+	for (int x = from.x; x <= to.x; x++) {
+		for (int y = from.y; y <= to.y; y++) {
 			vec2 cell = here + vec2(float(x), float(y));
 			float t = time / PERIOD + f_hash(cell * 1.7 + 3.0);
 			float n = floor(t);
@@ -73,7 +83,7 @@ vec4 fire_light(vec3 at, vec3 normal, float time) {
 				vec3 spot = landing(cell, n + float(k));
 				vec2 flat_ = at.xz - spot.xy;
 				float near = dot(flat_, flat_);
-				if (near > CELL * CELL) {
+				if (near > reach * reach) {
 					continue;
 				}
 				float up = k == 0 ? 0.12 : (PERIOD - age) * 1.15;
@@ -81,7 +91,7 @@ vec4 fire_light(vec3 at, vec3 normal, float time) {
 				vec3 way = vec3(-flat_.x, ground_at(spot.xy) + up + 0.2 - at.y, -flat_.y);
 				float d2 = dot(way, way);
 				float lit = clamp(dot(normal, way / sqrt(d2 + 0.01)) * 0.75 + 0.25, 0.0, 1.0);
-				float fades = 1.0 - near / (CELL * CELL);
+				float fades = 1.0 - near / (reach * reach);
 				strength *= spot.z * burns(spot.xy) * fades * fades;
 				sum.rgb += FIRE * lit * strength * 3.6 / (0.4 + d2);
 				if (k == 0) {

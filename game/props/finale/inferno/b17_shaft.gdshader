@@ -1,6 +1,7 @@
 shader_type spatial;
 // Pale light that falls through the smoke in long shafts, and the river that falls over the cliff far behind it.
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec3 color : source_color = vec3(0.6, 0.65, 0.72);
 uniform float strength = 0.05;
@@ -13,6 +14,9 @@ float grain(vec2 p) {
 }
 
 float cloud(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

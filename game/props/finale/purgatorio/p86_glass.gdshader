@@ -1,6 +1,7 @@
 shader_type spatial;
 // Inside the fire, "into molten glass": still, pale, with a slow light that climbs in it.
 render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float bright = 1.0;
 uniform float dim = 0.0; // For faces, which are only just there.
@@ -9,6 +10,9 @@ varying vec3 at;
 varying vec3 facing;
 
 float lump(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	vec3 i = floor(p);
 	vec3 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

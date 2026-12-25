@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "b16_fire.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float carved = 0.0; // 1 for people and beasts, which have the marks of figure_carving.gdshaderinc.
 uniform vec3 color : source_color = vec3(0.7, 0.65, 0.58);
@@ -26,6 +27,9 @@ varying float shape;
 varying flat mat3 turn;
 
 float cloud3(vec3 p) {
+	if (grain_is_read()) {
+		return grain_read_3(p);
+	}
 	float low = floor(p.y);
 	float f = fract(p.y);
 	return mix(f_cloud(p.xz + low * 17.3), f_cloud(p.xz + (low + 1.0) * 17.3), f * f * (3.0 - 2.0 * f));

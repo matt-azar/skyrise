@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode unshaded, blend_mix, cull_disabled, world_vertex_coords, shadows_disabled, depth_draw_never;
 #include "p86_day.gdshaderinc"
 #include "purgatorio_sky.gdshaderinc"
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform vec4 brown : source_color = vec4(0.13, 0.075, 0.032, 1.0);
 uniform float silver_at = -10.0; // Where the light that wakes when someone drinks has come to, in meters.
@@ -18,6 +19,9 @@ void vertex() {
 }
 
 float lump(vec2 p) {
+	if (grain_is_read()) {
+		return grain_read(p);
+	}
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);

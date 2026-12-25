@@ -2,6 +2,7 @@ shader_type spatial;
 // The cloud under the opening: "luminous, dense, consolidate and bright as adamant on which the sun
 // is striking". From far off it is thin, and closes round whoever is in it.
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
+#include "res://game/finale/finale_grain.gdshaderinc"
 
 uniform float middle = 17.0; // Its height, and how far up and down it is felt.
 uniform float thick = 9.0;
@@ -18,6 +19,9 @@ float chance(vec2 q) {
 }
 
 float cloud(vec2 q) {
+	if (grain_is_read()) {
+		return grain_read(q);
+	}
 	vec2 i = floor(q);
 	vec2 f = fract(q);
 	f = f * f * (3.0 - 2.0 * f);
