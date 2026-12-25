@@ -1,0 +1,366 @@
+{
+  "lines": {
+    "n1": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "1",
+      "say": "One."
+    },
+    "n2": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "2",
+      "say": "Two."
+    },
+    "n3": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "3",
+      "say": "Three."
+    },
+    "n4": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "4",
+      "say": "Four."
+    },
+    "n5": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "5",
+      "say": "Five."
+    },
+    "n6": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "6",
+      "say": "Six."
+    },
+    "n7": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "7",
+      "say": "Seven."
+    },
+    "n8": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "8",
+      "say": "Eight."
+    },
+    "n9": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "9",
+      "say": "Nine."
+    },
+    "n10": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "10",
+      "say": "Ten."
+    },
+    "n11": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "11",
+      "say": "Eleven."
+    },
+    "n12": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "12",
+      "say": "Twelve."
+    },
+    "n13": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "13",
+      "say": "Thirteen."
+    },
+    "n14": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "14",
+      "say": "Fourteen."
+    },
+    "n15": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "15",
+      "say": "Fifteen."
+    },
+    "n16": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "16",
+      "say": "Sixteen."
+    },
+    "n17": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "17",
+      "say": "Seventeen."
+    },
+    "n18": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "18",
+      "say": "Eighteen."
+    },
+    "n19": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "19",
+      "say": "Nineteen."
+    },
+    "n20": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "20",
+      "say": "Twenty."
+    },
+    "n30": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "30",
+      "say": "Thirty."
+    },
+    "n40": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "40",
+      "say": "Forty."
+    },
+    "n50": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "50",
+      "say": "Fifty."
+    },
+    "n60": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "60",
+      "say": "Sixty."
+    },
+    "n70": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "70",
+      "say": "Seventy."
+    },
+    "n80": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "80",
+      "say": "Eighty."
+    },
+    "closing": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.05,
+      "text": "This game is closed."
+    },
+    "over": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Twenty balls. That is the game."
+    },
+    "over_pay": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Twenty balls. You have a winning ticket."
+    },
+    "over_none": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Twenty balls. No winning tickets."
+    },
+    "c4": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Four on one ticket."
+    },
+    "c5": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Five on one ticket."
+    },
+    "c6": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.0,
+      "text": "Six or more on one ticket."
+    },
+    "h1": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.15,
+      "text": "Paper Moon"
+    },
+    "h2": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.15,
+      "text": "Hob's Fuse"
+    },
+    "h3": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.15,
+      "text": "Sunday Hat"
+    },
+    "h4": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.15,
+      "text": "Tall Story"
+    },
+    "h5": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.15,
+      "text": "Mister Tuesday"
+    },
+    "h6": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.15,
+      "text": "Second Helping"
+    },
+    "h7": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.15,
+      "text": "Slow Waltz"
+    },
+    "off": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "And they're off!"
+    },
+    "front": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "goes to the front."
+    },
+    "lead": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "takes the lead!"
+    },
+    "still": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "still leads."
+    },
+    "second": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "is second."
+    },
+    "clear": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "is clear of them all."
+    },
+    "and": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "and"
+    },
+    "together": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "are nose to nose."
+    },
+    "moving": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "is moving up on the outside!"
+    },
+    "last": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "is last."
+    },
+    "stretch": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "Down the stretch they come!"
+    },
+    "wins": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.18,
+      "text": "wins it!"
+    },
+    "photo": {
+      "voice": "af_bella",
+      "effect": "speaker",
+      "speed": 1.1,
+      "text": "Photograph! Hold your tickets."
+    },
+    "radio_1": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 1.15,
+      "text": "They've turned for home at Gila Downs, and it's Brass Verdict, Brass Verdict by a neck, and here comes something on the outside."
+    },
+    "radio_2": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 1.12,
+      "text": "Brass Verdict and Copper Whistle, neck and neck. And at the wire, it's Copper Whistle."
+    },
+    "radio_3": {
+      "voice": "am_michael",
+      "effect": "radio",
+      "speed": 1.05,
+      "text": "We'll have the official result from Gila Downs after this message."
+    }
+  }
+}

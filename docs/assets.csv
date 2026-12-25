@@ -4037,3 +4037,168 @@ art/sounds/moon_living_record_silvery.ogg,By the Light of the Silvery Moon (1912
 art/sounds/moon_living_record_alabama.ogg,Alabama Moon (1920),https://archive.org/details/loc-jukebox-36051-alabama-moon,Hawaiian Trio,Public domain (published in the US before 1926; the transfer is offered as public domain)
 art/sounds/moon_living_record_bright.ogg,Bright Moon Waltz (1920),https://archive.org/details/loc-jukebox-36843-bright-moon-waltz,Frank Ferera and Anthony Franchini,Public domain (published in the US before 1926; the transfer is offered as public domain)
 art/sounds/moon_living_record_winks.ogg,Moon Winks (1908),https://archive.org/details/loc-jukebox-126718-moon-winks,Arthur Pryor's Band,Public domain (published in the US before 1926; the transfer is offered as public domain)
+art/textures/casino/,"Carpets, ceiling, wallpaper and felt of the Desert Comet, by tools/casino/surfaces.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_star.ogg,Made by tools/audio/casino_shell.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_comet.ogg,Made by tools/audio/casino_shell.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_ash.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_clink.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_coin.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_crank.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_flap.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_lever.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_payout.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_rattle.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_stop.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_whistle.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_slots_whoosh.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_slots_bell.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_slots_count.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_slots_reels.ogg,Made by tools/audio/casino_slots.py,Made for Skyrise,Skyrise,Own work
+art/textures/casino_slots/,"Glass, reels and big wheel of the slot hall, by tools/casino/slots_art.py",Made for Skyrise,Skyrise,Own work
+art/voices/casino_slots/*.ogg,"Lena Quill in the slot hall, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_bell.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_cage.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_back.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_clack.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_felt_0.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_felt_1.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_felt_2.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_shake.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_dice_wall.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_puck.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pit_toggle.ogg,Made by tools/audio/casino_pit.py,Made for Skyrise,Skyrise,Own work
+art/textures/casino_pit/,"Craps, roulette and blackjack layouts and the roulette wheel, by tools/casino/pit_layouts.py",Made for Skyrise,Skyrise,Own work
+art/voices/casino_pit/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/casino_back/,"The Desert Comet's notes, photo file and book of tricks, by tools/casino/back_cards.py",Made for Skyrise,Skyrise,Own work
+art/voices/casino_back/,"The cage, the telephone and the pit boss, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_bag.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_bell.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_chip.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_coin.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_coins.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_crimp.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_dice.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_drawer.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_glass.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_paper.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_pickup.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_pour.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_receiver.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_right.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_ringing.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_scale.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_stamp.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_stuck.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_tick.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_vault.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_back_wrong.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_back_sorter.ogg,Made by tools/audio/casino_back.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_lounge_*.ogg,"Noises of the lounge and buffet, and three original pieces for vibraphone trio, by tools/audio/casino_lounge.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_lounge_*.ogg,Made by tools/audio/casino_lounge.py,Made for Skyrise,Skyrise,Own work
+art/voices/casino_lounge/*.ogg,"Lines on the lounge's telephone and speakers, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/textures/casino_keno/,"Numbers of the keno board and its balls, by tools/casino/keno.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_keno_*.ogg,Made by tools/audio/casino_keno.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_keno_*.ogg,Made by tools/audio/casino_keno.py,Made for Skyrise,Skyrise,Own work
+art/voices/casino_keno/,"Keno and race calls, spoken by tools/audio/voices.py with Kokoro-82M (Apache 2.0)",https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/sounds/casino_poker_flicker.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_ember.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_dollar.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_hook.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_bridge.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_flick.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_hat.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_collapse.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_machine.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_stack.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_poker_spill.ogg,Made by tools/audio/casino_poker.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_applause.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_applause_few.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_cue.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_curtain.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_fly.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_glitter.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_lever.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_lock.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_powder.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_revue.ogg,"The midnight show: “Open All Night”, “Perihelion” and “Till It Comes Back”, written and played by tools/audio/casino_show.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_show_spray.ogg,Made by tools/audio/casino_show.py,Made for Skyrise,Skyrise,Own work
+art/textures/casino_show/,"The two backdrops of the Perihelion Room, by tools/casino/show_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_vows_bell.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_vows_chime.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_vows_puff.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_vows_rice.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_vows_orbit.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_vows_room.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_vows_neon.ogg,Made by tools/audio/casino_vows.py,Made for Skyrise,Skyrise,Own work
+art/voices/casino_vows/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/casino_pool/,"The desert, the night sky and the comet of the pool's tiles, by tools/casino/pool_art.py",Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_applause.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_blender.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_chip.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_clack.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_cue.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_gas.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_ice.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_lever.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_mug.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_push.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_ratchet.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_sizzle.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_tune.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_pool_waltz.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_pool_chacha.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_pool_marimba.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_pool_slow.ogg,Made by tools/audio/casino_pool.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_bend.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_brush.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_cloth.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_comet.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_crack.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_dip.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_fill.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_glass.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_hang.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_heave.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_hinge.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_ladder.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_lever.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_main.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_nest.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_off.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_paper.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_pencil.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_puff.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_relay.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_set.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_strike.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_tick.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/casino_neon_weld.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_neon_burner.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_neon_buzz.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_casino_neon_pump.ogg,Made by tools/audio/casino_neon.py,Made for Skyrise,Skyrise,Own work
+data/casino_neon.json,"Outlines of the old signs, letters and tube patterns, by tools/casino/neon_art.py",Made for Skyrise,Skyrise,Own work
+art/voices/casino_neon/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/casino_neon/,"Wear on the old signs' paint, by tools/casino/neon_wear.py",Made for Skyrise,Skyrise,Own work
+art/textures/casino_posters/high_rollers_1.jpg,"The High Rollers Extravaganza Co., poster, 1899",https://www.loc.gov/item/2014635643/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/high_rollers_2.jpg,"The High Rollers Extravaganza Co., poster, 1899",https://www.loc.gov/item/2014635642/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/high_rollers_3.jpg,"The High Rollers Extravaganza Co., poster, 1900",https://www.loc.gov/item/2014635645/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/high_rollers_4.jpg,"The High Rollers Extravaganza Co., poster, 1899",https://www.loc.gov/item/2014635647/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/hurly_burly.jpg,"Hurly-Burly Extravaganza and Refined Vaudeville, poster, 1899",https://www.loc.gov/item/2014635696/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/may_howard.jpg,"May Howard Extravaganza, poster, 1898",https://www.loc.gov/item/2014635655/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/kellar_1.jpg,"Kellar, poster, 1894",https://www.loc.gov/item/2014635608/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/kellar_2.jpg,"Kellar, poster, 1899",https://www.loc.gov/item/2014636918/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/kellar_3.jpg,"Kellar, poster, 1900",https://www.loc.gov/item/2014636919/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/thurston_1.jpg,"Thurston the Great Magician, poster, 1914",https://www.loc.gov/item/2014636956/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/thurston_3.jpg,"Thurston, Master Magician, poster, 1898",https://www.loc.gov/item/2014636957/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/zan_zig.jpg,"Zan Zig, poster, 1899",https://www.loc.gov/item/2014636961/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/sandow.jpg,"The Sandow Trocadero Vaudevilles, poster, 1894",https://www.loc.gov/item/2014635569/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/wallenda.jpg,"Troupe Wallenda, poster, 1905",https://www.loc.gov/item/2019635331/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/sporting_life.jpg,"Sporting Life, poster, 1898",https://www.loc.gov/item/2014637205/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/grand_canyon.jpg,"Grand Canyon National Park, poster, 1938",https://www.loc.gov/item/2007676131/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/zion.jpg,"Zion National Park, poster, 1939",https://www.loc.gov/item/2007676134/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/see_america.jpg,"See America. Welcome to Montana, poster, 1936",https://www.loc.gov/item/96503136/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/swim_health.jpg,"Swim for Health, poster, 1940",https://www.loc.gov/item/98518824/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936",https://www.loc.gov/item/98516763/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
+art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)

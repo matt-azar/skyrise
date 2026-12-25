@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 22ef9e68c8397825a4d332c781826c81 as 604022b8ad82f7580f10554f77044b61
+
+[ext_resource type="Script" path="res://game/props/casino/back_coffee.gd" id="ext_1"]
+
+[node name="CasinoBackCoffee" type="StaticBody3D" unique_id=1628946826]
+script = ExtResource("ext_1")

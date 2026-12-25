@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 680df6dbcf3a8ce8aca1620c0af77f99 as 2b3a8aa555a8f123ddd6ae3aa47b16b9
+
+[ext_resource type="Script" path="res://game/props/casino/back_binoculars.gd" id="ext_1"]
+
+[node name="CasinoBackBinoculars" type="StaticBody3D" unique_id=392897716]
+script = ExtResource("ext_1")

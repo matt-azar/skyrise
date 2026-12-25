@@ -7,9 +7,9 @@ var _snow: CPUParticles3D
 func _ready() -> void:
 	var inside := pivot(Vector3(0, 0.032, 0))
 	cylinder(0.034, 0.006, Vector3(0, 0.003, 0), "#e8ece8 r0.9", inside)
-	for step: Vector3 in [Vector3(0.022, 0.034, 0.0), Vector3(0.015, 0.048, 0.0), Vector3(0.008, 0.058, 0.0)]:
+	for step: Vector2 in [Vector2(0.012, 0.052), Vector2(0.008, 0.055), Vector2(0.0015, 0.064)]: # The shaft, its crown and the spire.
 		box(Vector3(step.x, step.y, step.x), Vector3(0, step.y / 2.0, 0), "#5a5048 r0.7", inside)
-	box(Vector3(0.0025, 0.003, 0.0006), Vector3(0.003, 0.026, 0.0112), "#ffd27a g2.5", inside)
+	box(Vector3(0.0025, 0.003, 0.0006), Vector3(0.002, 0.026, 0.0062), "#ffd27a g2.5", inside)
 	Office80Brandt.fuse(inside)
 	var glass := StandardMaterial3D.new()
 	glass.albedo_color = Color(0.8, 0.9, 1.0, 0.13)

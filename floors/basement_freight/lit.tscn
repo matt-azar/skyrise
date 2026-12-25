@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhsmhte5pmufa"]
 
 [ext_resource type="PackedScene" path="res://floors/basement_freight/floor.tscn" id="1_pbn7a"]
-[ext_resource type="LightmapGIData" uid="uid://bnnchcckk5yid" path="res://floors/basement_freight/light.lmbake" id="2_rabli"]
+[ext_resource type="LightmapGIData" path="res://floors/basement_freight/light.lmbake" id="2_rabli"]
 
 [node name="BasementFreight" type="Node3D" unique_id=1485089479]
 metadata/bake_key = "4820aead0561cb9169d4d301a62a7403"

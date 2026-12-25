@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/casino/pool_shimmer.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/gym_pool/net.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/gym_pool/waves.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/casino_pool/sky.png" id="4"]
+
+[resource]
+resource_name = "casino_pool_shimmer"
+shader = ExtResource("1")
+shader_parameter/net_picture = ExtResource("2")
+shader_parameter/wave_picture = ExtResource("3")
+shader_parameter/sky_picture = ExtResource("4")
+

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://du6eb2pkacqkj"]
 
 [ext_resource type="PackedScene" path="res://floors/aquarium/floor.tscn" id="1_uoswe"]
-[ext_resource type="LightmapGIData" uid="uid://dbl5hdpxelg5i" path="res://floors/aquarium/light.lmbake" id="2_hngb6"]
+[ext_resource type="LightmapGIData" path="res://floors/aquarium/light.lmbake" id="2_hngb6"]
 
 [node name="Aquarium" type="Node3D" unique_id=332392247]
 metadata/bake_key = "a0852e977e081fe5aac1cd1acb6124ad"

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c2oq36x6tkiyw"]
 
 [ext_resource type="PackedScene" path="res://floors/penthouse/floor.tscn" id="1_j4i72"]
-[ext_resource type="LightmapGIData" uid="uid://byf5filxfk142" path="res://floors/penthouse/light.lmbake" id="2_c2u14"]
+[ext_resource type="LightmapGIData" path="res://floors/penthouse/light.lmbake" id="2_c2u14"]
 
 [node name="Penthouse" type="Node3D" unique_id=265717165]
 metadata/bake_key = "f388ac3ccee3a63aeabd402f0b8ed544"

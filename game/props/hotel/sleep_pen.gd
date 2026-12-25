@@ -8,8 +8,8 @@ const RATE := 1.0 / 20.0
 const PAPER := Vector2(0.44, 0.16) # Along x and z.
 const CALM := 6.0
 const DEEP := 16.0
-## The building's outline, from left to right, as heights.
-const SKYLINE: Array[float] = [0, 0, 0.3, 0.3, 0.2, 0.2, 0.55, 0.55, 0.4, 0.4, 0.75, 0.75, 0.9, 0.9, 1.25, 0.9, 0.9, 0.75, 0.75, 0.4, 0.4, 0.5, 0.5, 0.25, 0.25, 0.6, 0.6, 0.3, 0.3, 0, 0]
+## The building's outline among its neighbors, from left to right, as heights.
+const SKYLINE: Array[float] = [0, 0, 0.3, 0.3, 0.2, 0.2, 0.5, 0.5, 0.25, 0.25, 0.4, 0.4, 0.9, 0.9, 1.25, 0.9, 0.9, 0.4, 0.4, 0.2, 0.2, 0.5, 0.5, 0.25, 0.25, 0.45, 0.45, 0.3, 0.3, 0, 0]
 
 var still := 0.0
 

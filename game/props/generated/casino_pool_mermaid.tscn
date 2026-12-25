@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 14bceb45a979bc1d6b828a073bdc0173 as cb7be461292d6586770fc0a7b0e47915
+
+[ext_resource type="Script" path="res://game/props/casino/pool_mermaid.gd" id="ext_1"]
+
+[node name="CasinoPoolMermaid" type="StaticBody3D" unique_id=1427940074]
+script = ExtResource("ext_1")

@@ -292,11 +292,28 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `Diner.of(node)` holds `memory`, `news`, orders and tips. Food is a `DinerDish`, drawn from its `data`. The menu is `data/diner/menu.json`; after changing it run `tools/diner/counter_art.py` and `signs_art.py`, which draw it.
 - `tools/diner/films.py` cuts the films, `tools/diner/cars.py` builds the cars (models of the garage's `GarageCar`), and `tools/audio/diner_<area>.py` makes the sounds and records.
 
+## Casino
+
+- The Desert Comet, levels 61 to 64, floor `casino`. Read `docs/casino.md` before changing it: it has the look, the plan, the rules for chips and how the words are written.
+- `python3 tools/floors/casino.py` puts the floor together from `tools/floors/casino_<area>.py`: `slots`, `pit`, `back` (cage, vault and the Eye), `lounge` (bar and buffet), `keno`, `poker`, `show`, `vows` (chapel, suite and foyer), `pool`, `neon` and `posters`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/casino/` and start with their area.
+- `Casino.of(node)` holds chips, stars, `book` and `news`. A new game needs a star in `Casino.STARS`.
+- `CasinoSign.fit(label, width)` keeps words inside their board. A label's own box is empty in the frame it is made.
+- Posters are real ones from the Library of Congress. `tools/casino/posters.py` fetches them.
+
+## Moon base
+
+- Stillwater Station, level 69, floor `moon_base`. Read `docs/moon_base.md` before changing it: it has the story, the look, the plan and the news.
+- `python3 tools/floors/moon_base.py` puts the floor together from `tools/floors/moon_<area>.py`: `suits` (with the works), `rover`, `lander`, `lab`, `control` (with the observatory), `living` and `surface`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/moon/` and start with their area.
+- `MoonBase.of(node)` holds `memory`, `news`, the suit, and the sky and gravity, which end when the player leaves. Physics of your own uses `MoonBase.GRAVITY`.
+- Props outdoors stand with `O(...)` and call `MoonBase.outdoors(self)`, or they stay dark. `MoonGround.height(at)` is the ground. The land is made by `tools/moon/terrain.py`.
+- `MoonSight` hides whatever the camera can't see, by room. A new opening between rooms has to be in the floor's data for it to be looked through.
+
 ## Security cameras
 
 - Every floor's cameras are in `data/cameras/<floor>.json` (`data/schema/cameras.schema.json`), at most one for each room, high in a corner. `Cctv` hangs them when the floor loads, so they need no `scripts/generate` and no bake. Leave bathrooms and changing rooms out.
 - For a new or changed floor: `scripts/cctv suggest FLOOR` writes a camera for each room, then correct names, drop poor ones, and run `scripts/cctv record FLOOR`, which takes the stills in `art/cctv/<floor>.zip` that the security floor shows until the player has been there. Look at them. Don't edit `scripts/cctv` while it runs.
 - `CctvRecorder` takes new stills behind the elevator's shut doors when the player leaves a floor. Anything else that swaps floors should await `Elevator.record_floor()` first.
+- A floor that hides what the player can't see joins the group `CctvRecorder.SPARING` and shows everything on `all_drawn(true)`.
 - The stills are read as files, so an export needs `art/cctv/*.zip` in its include filter.
 
 ## Security floor

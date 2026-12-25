@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5hdod7k5ylsm"]
 
 [ext_resource type="PackedScene" path="res://floors/bowling/floor.tscn" id="1_jtpwx"]
-[ext_resource type="LightmapGIData" uid="uid://cr2dpieklaehs" path="res://floors/bowling/light.lmbake" id="2_08toq"]
+[ext_resource type="LightmapGIData" path="res://floors/bowling/light.lmbake" id="2_08toq"]
 
 [node name="Bowling" type="Node3D" unique_id=1194993933]
 metadata/bake_key = "4c8359a8d59f82d815590a1c23878a64"
