@@ -87,7 +87,7 @@ void sky() {
 		float own = grain(cell + 17.0);
 		vec2 at = fract(grid) - 0.5 - (vec2(grain(cell + 3.0), grain(cell + 8.0)) - 0.5) * 0.7;
 		stars += smoothstep(0.075, 0.03, length(at)) * step(0.62, own) * 0.7;
-		float shown = smoothstep(0.02, 0.22, up);
+		float shown = smoothstep(0.12, 0.27, up); // Gone before the farthest hills, or these would cut them off.
 		vec3 leaf = vec3(1.0, 0.62, 0.24);
 		color += leaf * (gold * 0.55 + stars * 0.95) * shown * (0.75 + 0.5 * lit);
 	}

@@ -173,4 +173,7 @@ void fragment() {
 	float edge = pow(abs(1.0 - facing_us), 2.5) * smoothstep(-0.2, 0.6, dot(bent, normalize(cross_at.xyz - place))) * (1.0 - laid) * (1.0 - shine);
 	EMISSION += cross_light * cross_energy * edge * COLOR.r * reaches.x * 0.5 / (1.0 + dot(plan, plan) * 0.0002);
 	EMISSION += cross_light * cross_energy * dust * (0.13 + 0.12 * soft + 0.3 * step(0.86, grain(floor(place * 190.0)).x) * clamp(1.4 - far * 0.35, 0.0, 1.0)) * (1.0 - metal * 0.4);
+	if (shine < 0.05 && finale_detail > 0.25) {
+		EMISSION += before_beams(place, CAMERA_POSITION_WORLD);
+	}
 }
