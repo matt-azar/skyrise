@@ -62,14 +62,14 @@ void fragment() {
 	float worn = smoothstep(0.50, 0.72, fine * 0.42 + own.z * 0.22 + lap * 0.25 + (1.0 - wide) * 0.42 - 0.08);
 	float silver = (1.0 - worn * 0.8) * (1.0 - lapis);
 	vec3 vellum = vec3(0.74, 0.735, 0.71) * mix(0.86, 1.1, wide) * mix(0.93, 1.05, skin.g);
-	vec3 leaf = vec3(0.80, 0.83, 0.89) * mix(0.78, 1.09, own.x) * mix(0.9, 1.06, wide);
+	vec3 leaf = vec3(0.80, 0.83, 0.89) * mix(0.915, 1.05, own.x) * mix(0.9, 1.06, wide);
 	vec3 color = mix(vellum, leaf, silver);
 	color = mix(color, vec3(0.42, 0.47, 0.62), lap * 0.35 * silver);
 	vec3 blue = mix(vec3(0.009, 0.026, 0.135), vec3(0.03, 0.085, 0.36), smoothstep(0.35, 0.7, fine * 0.6 + wide * 0.4));
 	color = mix(color, blue, lapis);
 	color = mix(color, vec3(0.10, 0.13, 0.33), ruled * 0.62 * (1.0 - lapis));
 	color = mix(color, vec3(0.022, 0.036, 0.14), ink);
-	vec3 bent = normalize(n + right * (pores.x * 0.10 * near + waves.x * 0.07 + (own.x - 0.5) * 0.13 * silver) + down * (pores.y * 0.10 * near + waves.y * 0.07 + (own.y - 0.5) * 0.13 * silver));
+	vec3 bent = normalize(n + right * (pores.x * 0.10 * near + waves.x * 0.07 + (own.x - 0.5) * 0.06 * silver) + down * (pores.y * 0.10 * near + waves.y * 0.07 + (own.y - 0.5) * 0.06 * silver));
 	float open = COLOR.r * map.b;
 	vec2 seen = vec2(COLOR.g * map.a, COLOR.b);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);

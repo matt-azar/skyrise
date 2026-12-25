@@ -155,7 +155,7 @@ void fragment() {
 	float r = length(p);
 	float halo = exp(-r * r * 3.6) * smoothstep(1.0, 0.7, r);
 	float hot = exp(-dot(p * vec2(1.6, 2.6), p * vec2(1.6, 2.6)) * 1.8) * bird;
-	vec3 day = mix(vec3(0.60, 0.315, 0.055), vec3(1.5, 1.15, 0.6), hot * 0.55 * gleam);
+	vec3 day = mix(vec3(0.40, 0.19, 0.022), vec3(1.5, 1.05, 0.4), hot * 0.42 * gleam);
 	vec3 night = mix(vec3(1.25, 0.74, 0.24), vec3(2.6, 2.1, 1.3), hot) * gleam;
 	vec3 color = mix(day, night, dusk) * bird;
 	color += mix(vec3(0.035, 0.022, 0.006), vec3(0.34, 0.22, 0.085), dusk) * halo * gleam;

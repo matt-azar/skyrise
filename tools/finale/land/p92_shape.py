@@ -157,11 +157,12 @@ def under(which, s, t):
     s, t = np.broadcast_arrays(np.asarray(s, float), np.asarray(t, float))
     k = which + 1
     p = page(s, t)
-    side = ease(20, 48, np.abs(s - 1)) * ease(18, 34, -t)
+    side = ease(26, 52, np.abs(s - 1)) * ease(33, 48, -t)
     out = ease(6, 26, s - EAST) * (1 - 0.6 * ease(30, 60, np.abs(t)))
-    foot = ease(33, 50, t)
+    foot = ease(38, 53, t)
+    up = ease(17, 32, s - EAST) * (1 - 0.6 * ease(30, 60, np.abs(t))) # Only where the page itself is steep, or it would come through.
     p[..., 0] += out * 5.0 * k + ease(40, 60, s) * np.sin(t * 0.09 + k * 2.0) * 2.0
-    p[..., 1] += -0.35 * k + side * 4.2 * k * (0.7 + 0.5 * np.sin(s * 0.13 + k * 2.2)) + out * 3.4 * k * (0.7 + 0.5 * np.sin(t * 0.08 + k)) + foot * 2.5 * k * (0.6 + 0.5 * np.sin(s * 0.1 + k * 1.4))
+    p[..., 1] += -0.6 * k - 0.8 * out * (1 - up) + side * 4.2 * k * (0.7 + 0.5 * np.sin(s * 0.13 + k * 2.2)) + up * 3.4 * k * (0.7 + 0.5 * np.sin(t * 0.08 + k)) + foot * 2.5 * k * (0.6 + 0.5 * np.sin(s * 0.1 + k * 1.4))
     p[..., 2] += -side * 6.5 * k + foot * 4.0 * k - (1 - side) * ease(30, 40, -t) * 1.2 * k
     return p
 

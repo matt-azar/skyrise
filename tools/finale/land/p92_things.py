@@ -48,11 +48,22 @@ def well(p):
 
 
 def raised(p, _):
-    """Gold on the ivy and the beads, lapis between."""
-    r = np.hypot(p[:, 0], p[:, 2])
+    """Gold on the ivy and the beads, lapis between. It goes over from one to the other slowly enough for the points of the mesh."""
+    x, y, z = p.T
+    r, a = np.hypot(x, z), np.arctan2(z, x)
     o = r - RADIUS - 0.42
-    top = np.hypot(o, p[:, 1] - 0.30) - 0.215
-    return np.where((np.abs(np.arctan2(o, p[:, 1] - 0.30)) < 1.25) & (p[:, 1] > 0.26) & (top < 0.011), 0.0, 1.0)
+    at = a / (2 * np.pi) * 24
+    lat = np.arctan2(o, y - 0.30) * 0.215
+    stem = np.abs(lat - 0.13 * np.sin(at * 2 * np.pi)) - 0.040
+    k = at * 2 - 0.5
+    near = np.round(k)
+    side = np.where(near % 2 == 0, -1.0, 1.0)
+    u, v = (k - near) / 48 * 2 * np.pi * (RADIUS + 0.42), lat - side * 0.07
+    b = np.arctan2(u, v * side)
+    leaf = np.hypot(u, v) - 0.150 * (0.60 + 0.40 * np.abs(np.cos(b * 1.5))) * (1 + 0.25 * np.cos(b))
+    ivy = np.clip(0.5 - np.minimum(stem, leaf) * 9, 0, 1)
+    band = np.clip((1.25 - np.abs(np.arctan2(o, y - 0.30))) * 4, 0, 1) * np.clip((y - 0.24) * 25, 0, 1)
+    return np.maximum(ivy, 1 - band)
 
 
 def quill():
@@ -87,7 +98,7 @@ def quill():
         sweep = 1.25 * vv * wide # Barbs run up and outward.
         q = curve(np.minimum(tt + sweep * 0.55 * (1 - u * 0.6), long + 0.35))
         q[..., 0] += side * vv * edge
-        q[..., 2] += -0.42 * vv ** 1.6 * wide * 0.6 + 0.030 * np.sin(tt * 26 + vv * 5) * vv + 0.05 * np.sin(tt * 3.1 + side)
+        q[..., 2] += -0.42 * vv ** 1.6 * wide * 0.6 + 0.007 * np.sin(tt * 26 + vv * 5) * vv + 0.05 * np.sin(tt * 3.1 + side)
         du, dv = np.gradient(q, axis=0), np.gradient(q, axis=1)
         normal = np.cross(du, dv)
         normal /= np.maximum(np.linalg.norm(normal, axis=-1, keepdims=True), 1e-9)
@@ -141,7 +152,7 @@ if __name__ == "__main__":
     if "quill" in asked:
         quill()
     if "well" in asked:
-        carve("p92_well", well, ((-5.1, -0.2, -5.1), (5.1, 0.7, 5.1)), cell=0.042, faces=90000, solid=900, chunk=5.2, paint=raised)
+        carve("p92_well", well, ((-5.1, -0.2, -5.1), (5.1, 0.7, 5.1)), cell=0.036, faces=110000, solid=900, chunk=5.2, paint=raised)
     if "snail" in asked:
         carve("p92_shell", shell, ((-0.6, 0.0, -1.3), (0.6, 1.9, 1.1)), cell=0.024, faces=14000, solid=60, chunk=1000, paint=lambda p, n: (np.abs(p[:, 0]) > 0.0).astype(float))
         carve("p92_snail", soft, ((-0.6, -0.1, -1.8), (0.6, 1.95, 2.15)), cell=0.024, faces=12000, solid=60, chunk=1000, paint=horned)

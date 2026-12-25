@@ -319,6 +319,47 @@
 		]
 	},
 	{
+		"name": "paradiso_6_act_write",
+		"level": 92,
+		"finale": true,
+		"at": [
+			2.5,
+			17,
+			26
+		],
+		"yaw": 0,
+		"pitch": -40,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold_writing",
+			"Mercy"
+		]
+	},
+	{
+		"name": "paradiso_6_rest",
+		"level": 92,
+		"finale": true,
+		"at": [
+			0,
+			10.7,
+			45.6
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"call": [
+			"hold_idle",
+			77.5,
+			[
+				0,
+				10.7,
+				45.6
+			],
+			0,
+			0
+		]
+	},
+	{
 		"name": "paradiso_6_done",
 		"level": 92,
 		"finale": true,

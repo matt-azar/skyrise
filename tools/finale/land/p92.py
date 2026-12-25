@@ -172,6 +172,7 @@ def sheet(place, s, t, grid, uv_of, two_sided=True, colors=None):
     n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9)
     p, n = p.reshape(-1, 3), n.reshape(-1, 3)
     c = lit(grid, p, n, two_sided)
+    c = ndimage.gaussian_filter(c.reshape(len(t), len(s), 4), (1.3, 1.3, 0)).reshape(-1, 4) # The grid of light is coarse.
     return p, n, c, np.column_stack(uv_of(ss.ravel(), tt.ravel())), net(len(t), len(s))
 
 

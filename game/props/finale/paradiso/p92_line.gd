@@ -64,7 +64,7 @@ func end() -> Vector3:
 
 
 func glow(amount: float) -> void:
-	_paint.set_shader_parameter(&"glow", Color(1.0, 0.72, 0.34) * amount * 1.6)
+	_paint.set_shader_parameter(&"glow", Color(1.0, 0.74, 0.30) * amount * 0.9)
 
 
 func _process(delta: float) -> void:

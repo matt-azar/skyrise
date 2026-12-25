@@ -31,5 +31,5 @@ void fragment() {
 	color += vec3(0.85, 0.55, 0.18) * dust * 0.16;
 	ALBEDO = vec3(0.0);
 	SPECULAR = 0.0;
-	EMISSION = color * (finale_sky.rgb + 0.4) + heaven_soft(to) * edge * 0.95 * mix(1.0, 0.55, smoothstep(3.0, 4.1, r));
+	EMISSION = color * (finale_sky.rgb + 0.4) + heaven_soft(to) * edge * 0.5 * mix(1.0, 0.55, smoothstep(3.0, 4.1, r));
 }

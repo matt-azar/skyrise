@@ -18,6 +18,8 @@ def build():
           *[(name, at[::2], yaw, pitch, at[1], {"station": "Generated/Props/Act/Station", "call": ["hold", t, word, at, yaw, pitch]}) for name, t, word, at, yaw, pitch in (
               ("act_page", 0.7, "Justice", (2.5, 17, 26), 0, -40), ("act_word", 10.0, "Justice", (0, 1.7, 21), 0, 21), ("act_turn", 13.2, "Justice", (0, 1.7, 21), 0, 21), ("act_letter", 16.8, "Justice", (0, 1.7, 21), 0, 21),
               ("act_open", 20.4, "Justice", (0, 1.7, 21), 0, 21), ("act_eagle", 25.0, "Justice", (0, 1.7, 21), 0, 21), ("act_lower", 29.0, "Justice", (0, 1.7, 21), 0, 18))],
+          ("act_write", (2.5, 26), 0, -40, 17, {"station": "Generated/Props/Act/Station", "call": ["hold_writing", "Mercy"]}),
+          ("rest", (0, 45.6), 0, 0, 10.7, {"station": "Generated/Props/Act/Station", "call": ["hold_idle", 77.5, [0, 10.7, 45.6], 0, 0]}),
           ("done", (0, 45.6), 0, 6, 10.7, {"done": True}), ("done_way", (1, 8), -2, 14, None, {"done": True}), ("done_on", (3.8, -22), 0, 14, 9.9, {"done": True}), ("done_top", (0.5, -40), 180, -14, 17.6, {"done": True}))
     level(N, 60, [], [], [ground, gate(N, -1, (0, 47.6), 180, 9.0), gate(N, 1, (0, -45.6), 0, 16.35), P("book", "p92_book", 0, 0), P("act", "p92_speech", 0, 0), P("margins", "p92_margins", 0, 0), P("snail", "p92_snail", 18, 18.6, 0, 0.02),
                          P("canto_18", "finale_canto", 3.7, 44.9, 300, 8.92, part="paradiso", canto=18), P("canto_19", "finale_canto", -9.5, 20.5, 62, part="paradiso", canto=19), P("canto_20", "finale_canto", -30.2, 20.6, 60, -0.1, part="paradiso", canto=20)], [],

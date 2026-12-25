@@ -375,7 +375,7 @@ static func _soft(x: float) -> float:
 
 
 static func dusk_at(t: float) -> float:
-	return smoothstep(0.8, 7.0, t) * lerpf(1.0, 0.72, smoothstep(LOWER, END, t))
+	return smoothstep(0.8, 7.0, t) * lerpf(1.0, 0.86, smoothstep(LOWER, END, t))
 
 
 func _hear(id: String, name_: String, at: Vector3, when: bool) -> void:
@@ -445,8 +445,28 @@ func hold(t: float, text := "Justice", at: Array = [], yaw := 0.0, pitch := 0.0)
 		writing.aim(global_transform * Transform3D(Basis.from_euler(Vector3(deg_to_rad(pitch), deg_to_rad(yaw), 0)), Vector3(at[0], at[1], at[2])))
 
 
+## As before the act, whatever another picture showed.
+func _hold_day() -> void:
+	clock = -1.0
+	_book.dusk(0.0)
+	_flock.value(&"dusk", 0.0)
+	_near.value(&"dusk", 0.0)
+	_eagle.show_at(0.0, 0.0)
+	_page.glow(0.0)
+	_book.page.set_shader_parameter(&"word_light", Vector4.ZERO)
+	_open_way(0.0)
+	set_process(false)
+
+
+func hold_writing(text: String) -> void:
+	_hold_day()
+	draft = text
+	_write()
+	_aim()
+
+
 func hold_idle(time: float, at: Array, yaw := 0.0, pitch := 0.0) -> void:
+	_hold_day()
 	_idle = time
 	_idle_at(time)
-	set_process(false)
 	writing.aim(global_transform * Transform3D(Basis.from_euler(Vector3(deg_to_rad(pitch), deg_to_rad(yaw), 0)), Vector3(at[0], at[1], at[2])))

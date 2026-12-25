@@ -18,6 +18,7 @@ func set_up(book: P92Book) -> void:
 	_to = position
 	rotation = LEAN
 	var paint := book.metal(Color("#eeb04c"), Vector2.ONE, Color(0.80, 0.82, 0.87))
+	paint.set_shader_parameter(&"turn_at", 0.0)
 	var made := (load(FinaleGround.LAND % "p92_quill") as PackedScene).instantiate()
 	for piece: Node in made.get_children():
 		var copy := MeshInstance3D.new()
