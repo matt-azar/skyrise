@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Takes pictures without a graphics card, by software rendering.
-#   .claude/skills/cloud/picture.sh TEXT [DIR]   Views in data/views.json with TEXT in their name
+#   .claude/skills/cloud/picture.sh TEXT [DIR]   Views in data/views.json and data/finale/views with TEXT in their name
 # TEXT may be several with commas between, which starts the game only once.
 # DIR defaults to out/shots. SKYRISE_SIZE sets the size (default 960x540).
 set -euo pipefail
@@ -13,9 +13,10 @@ out="$(realpath -m "${2:-$root/out/shots}")"
 mkdir -p "$root/out" && touch "$root/out/.gdignore"
 size="${SKYRISE_SIZE:-960x540}"
 # Starting on the views' own floor saves rendering the lobby first.
-read -r level finale <<<"$(python3 -c 'import json, sys
-views = [view for view in json.load(open(sys.argv[1]))["shots"] if any(part in view["name"] for part in sys.argv[2].split(","))]
-print(views[0]["level"] if views else 1, "--finale" if views and views[0].get("finale") else "")' "$root/data/views.json" "$1")"
+read -r level finale <<<"$(python3 -c 'import glob, json, sys
+every = json.load(open(sys.argv[1] + "/views.json"))["shots"] + [view for path in glob.glob(sys.argv[1] + "/finale/views/*.json") for view in json.load(open(path))]
+views = [view for view in every if any(part in view["name"] for part in sys.argv[2].split(","))]
+print(views[0]["level"] if views else 1, "--finale" if views and views[0].get("finale") else "")' "$root/data" "$1")"
 status=0
 log="$(mktemp)"
 trap 'rm -f "$log" "$log.pid"' EXIT

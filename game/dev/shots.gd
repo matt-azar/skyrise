@@ -26,12 +26,14 @@ func _ready() -> void:
 	var taken := 0
 	var used: ActivityStation
 	var views: Array = Building.read_json("res://data/views.json").shots
+	if Args.has("finale"): # Each of its levels has a file of its own.
+		views = []
+		for stop: Dictionary in Building.finale():
+			views.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://data/finale/views/%s.json" % stop.floor)) as Array)
 	if Args.has("note"):
 		views = [_view_of_note(Args.value("note"))]
 	for view: Dictionary in views:
 		if Args.has("only") and not Array(Args.value("only").split(",")).any(func(part: String) -> bool: return String(view.name).contains(part)):
-			continue
-		if view.get("finale", false) != Args.has("finale") and not Args.has("note"):
 			continue
 		taken += 1
 		if is_instance_valid(used): # Or what it puts on the screen shows in every later picture.

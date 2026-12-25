@@ -91,8 +91,23 @@ def looks(number, *views_):
     made = []
     for name, at, yaw, pitch, *rest in views_:
         eye, more = (list(rest) + [None, {}])[:2] if len(rest) < 2 else rest
-        made.append({"name": f"{entry(number)['floor']}_{name}", "level": number, "finale": True, "at": [at[0], eye or 1.67, at[1]], "yaw": yaw, "pitch": pitch, **(more or {})})
-    views(made, entry(number)["floor"] + "_")
+        made.append({"name": f"{entry(number)['floor']}_{name}", "level": number, "finale": True, "at": [round(at[0], 3), round(eye or 1.67, 3), round(at[1], 3)], "yaw": yaw, "pitch": pitch, **(more or {})})
+    path = R / f"data/finale/views/{entry(number)['floor']}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(made, indent="\t") + "\n")
+
+
+def build_set(name, numbers, look_of_plain):
+    """Writes the levels of a set, or only those named after the command, such as `11` or `-11`."""
+    asked = [abs(int(a.lstrip("bB"))) for a in sys.argv[1:]]
+    for number in numbers:
+        if asked and abs(number) not in asked:
+            continue
+        module = f"{name}_b{-number}" if number < 0 else f"{name}_{number}"
+        if (Path(__file__).parent / f"{module}.py").exists():
+            __import__(module).build()
+        else:
+            plain(number, *look_of_plain)
 
 
 def plain(number, floor, wall_, ceiling, light, height=7.0, size=(-18, -12, 18, 12)):

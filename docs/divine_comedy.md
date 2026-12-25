@@ -60,12 +60,12 @@ It must hold 60 fps at 1080p on a GTX 1660 Ti, and still run on built-in Intel g
 
 ## Building a level
 
-B11 is the example. Read its files before starting: `tools/finale/land/b11.py`, `tools/finale/figures/b11.py`, `b11()` in `tools/floors/inferno.py` and `game/props/finale/inferno/b11_*`.
+B11 is the example. Read its files before starting: `tools/finale/land/b11.py`, `tools/finale/figures/b11.py`, `tools/floors/inferno_b11.py` and `game/props/finale/inferno/b11_*`.
 
 1. **Land.** `tools/finale/land/<level>.py` describes the place as a distance function and calls `carve()` from `tools/finale/rock.py`. It takes some seconds, so try things. Rock, cliffs, ice, dunes, water beds, shells of marble and gold can all be made this way. Halls with straight lines, columns and carving are better built with `tools/cathedral/mesh.py`.
 2. **Light.** It is painted into the land by `carve()`, so there is no bake. A level has two key lights with soft shadows and light from above and below, set by `look()` in `tools/floors/finale_kit.py`, which also sets the fog, the air and the sky. `FinaleGround.of(self).shine("key_a", color, energy)` changes them while the player is there. Every shader of ours includes `game/finale/finale_light.gdshaderinc` and calls `finale_light()`, or it is not lit by them. Ordinary materials get the light from above only, and live lamps.
 3. **People.** `tools/finale/figures/<level>.py`, then `figures.py NAME --look`. `FinaleFigures.stone(...)` is their material.
-4. **Floor.** A function for the level in `tools/floors/<set>.py`: `look()`, the gates, the act, other props, `looks()` for its views, then `level()`. Rooms and walls can be left out where the land is the place.
+4. **Floor.** A file for the level beside `tools/floors/<set>.py`, such as `inferno_b12.py`, `purgatorio_80.py` or `paradiso_87.py`, with a `build()`: `look()`, the gates, the act, other props, `looks()` for its views, then `level()`. Rooms and walls can be left out where the land is the place. `python3 tools/floors/inferno.py 12` writes that level alone. Its views go to `data/finale/views/`.
 5. **Act**, in `game/props/finale/<set>/`.
 6. **Pictures.** `.claude/skills/cloud/picture.sh inferno_2` takes the level's views. Look at each one as a painter would, and go round again until it is as good as this can be. Compare it with Doré, Blake or di Paolo. Add `"done": true` to a view for the level after its act.
 7. **Test** the act the way a player does it.
@@ -74,7 +74,7 @@ A player who falls out of the land is put back by the act, gently. Sound comes l
 
 ## Inferno
 
-`tools/floors/inferno.py` writes the levels. Scripts are in `game/props/finale/inferno/` and start with their level, such as `b10_ferry.gd`. Tests are `tests/test_inferno.gd`.
+`tools/floors/inferno.py` writes the levels. Scripts are in `game/props/finale/inferno/` and start with their level, such as `b10_ferry.gd`. Tests are `tests/test_inferno_b10.gd` and so on.
 
 | Level | Circle | The place | The act |
 |---|---|---|---|
@@ -92,7 +92,7 @@ The lamp weakens with each circle. By B18 it lights little more than the hand.
 
 ## Purgatorio
 
-`tools/floors/purgatorio.py`, `game/props/finale/purgatorio/` (`p80_stone.gd`), `tests/test_purgatorio.gd`.
+`tools/floors/purgatorio.py`, `game/props/finale/purgatorio/` (`p80_stone.gd`), `tests/test_purgatorio_80.gd`.
 
 An angel's sword has cut seven marks in the player's hand, seen as seven lines of light on it. The first steps are heavy (`Player.pace`), and each act takes one mark away, so walking gets quicker and Space jumps higher. `Finale` does that. Show the marks and how each goes.
 
@@ -108,7 +108,7 @@ An angel's sword has cut seven marks in the player's hand, seen as seven lines o
 
 ## Paradiso
 
-`tools/floors/paradiso.py`, `game/props/finale/paradiso/` (`d87_moon.gd`), `tests/test_paradiso.gd`.
+`tools/floors/paradiso.py`, `game/props/finale/paradiso/` (`d87_moon.gd`), `tests/test_paradiso_87.gd`.
 
 Each act asks for less than the one before. The light of the place leans toward what matters, as the lamp's flame did.
 
@@ -126,4 +126,4 @@ Each act asks for less than the one before. The light of the place leans toward 
 
 ## Checking
 
-`tests/finale_suite.gd` starts a game with the finale. `tests/test_finale.gd` has the route, the locks and the saves. Each set's own test does every act the way a player would, from the gate, and must not call `finish()` itself.
+`tests/finale_suite.gd` starts a game with the finale. `tests/test_finale.gd` has the route, the locks and the saves. Each level's own test does its act the way a player would, from the gate, and must not call `finish()` itself.

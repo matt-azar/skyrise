@@ -1,0 +1,14 @@
+[
+	{
+		"name": "paradiso_7_hall",
+		"level": 93,
+		"finale": true,
+		"at": [
+			-14,
+			1.67,
+			9
+		],
+		"yaw": -45,
+		"pitch": -4
+	}
+]

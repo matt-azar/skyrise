@@ -1,5 +1,5 @@
 extends FinaleSuite
-## Every act of the Inferno, done the way a player does it.
+## The whirlwind, done the way a player does it.
 
 
 func test_inferno_whirlwind() -> void:

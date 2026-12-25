@@ -1,0 +1,62 @@
+[
+	{
+		"name": "inferno_2_start",
+		"level": -11,
+		"finale": true,
+		"at": [
+			-12.643,
+			1.468,
+			-8.528
+		],
+		"yaw": -69,
+		"pitch": 2
+	},
+	{
+		"name": "inferno_2_gust",
+		"level": -11,
+		"finale": true,
+		"at": [
+			5.713,
+			0.345,
+			-14.14
+		],
+		"yaw": -124,
+		"pitch": -2
+	},
+	{
+		"name": "inferno_2_middle",
+		"level": -11,
+		"finale": true,
+		"at": [
+			2.648,
+			-1.787,
+			15.018
+		],
+		"yaw": -340,
+		"pitch": -10
+	},
+	{
+		"name": "inferno_2_up",
+		"level": -11,
+		"finale": true,
+		"at": [
+			-11.682,
+			-2.651,
+			9.803
+		],
+		"yaw": -380,
+		"pitch": 35
+	},
+	{
+		"name": "inferno_2_end",
+		"level": -11,
+		"finale": true,
+		"at": [
+			2.648,
+			-4.667,
+			-15.018
+		],
+		"yaw": -470,
+		"pitch": 0
+	}
+]

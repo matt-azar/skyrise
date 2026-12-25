@@ -1,0 +1,14 @@
+[
+	{
+		"name": "inferno_9_hall",
+		"level": -18,
+		"finale": true,
+		"at": [
+			-14,
+			1.67,
+			9
+		],
+		"yaw": -45,
+		"pitch": -4
+	}
+]
