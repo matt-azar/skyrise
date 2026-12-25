@@ -4,6 +4,8 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
+#include "p80_far.gdshaderinc"
 
 uniform sampler2D marble : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D picture : filter_linear_mipmap, repeat_disable; // The light on the stone behind, for `behind`.
@@ -55,12 +57,22 @@ void fragment() {
 	vec3 view = CAMERA_POSITION_WORLD - at;
 	float far = length(view);
 	view /= far;
-	vec3 veins = texture(marble, p.zy).rgb * w.x + texture(marble, p.xz).rgb * w.y + texture(marble, p.xy).rgb * w.z;
+	bool low = finale_detail < 0.25; // On Low, sides and layers that don't show are not read. High and Medium read them all.
+	vec3 veins;
+	if (low) {
+		veins = three(marble, p, sides_that_count(w));
+	} else {
+		veins = texture(marble, p.zy).rgb * w.x + texture(marble, p.xz).rgb * w.y + texture(marble, p.xy).rgb * w.z;
+	}
 	vec3 skin = mix(vec3(1.0), veins * 1.25, 0.55) * color;
 	// The marks of the chisel, which are only seen from near.
 	float gloss;
 	float metal = 0.0;
-	skin = figure_carving(skin, 0.0, open.r, 0.0, at - center, vec3(0.0, 1.0, 0.0), far, 0.0, n, gloss, metal);
+	if (low) {
+		skin = carved_low(skin, open.r, 0.0, at - center, vec3(0.0, 1.0, 0.0), far, n);
+	} else {
+		skin = figure_carving(skin, 0.0, open.r, 0.0, at - center, vec3(0.0, 1.0, 0.0), far, 0.0, n, gloss, metal);
+	}
 	// Dust and time in the hollows.
 	skin *= mix(vec3(0.50, 0.42, 0.36), vec3(1.0), smoothstep(0.17, 0.72, open.r));
 	if (behind) {

@@ -5,6 +5,9 @@
   tools/finale/p80_relief.py floor   art/models/finale_rock/p80_floor.glb and floor_*.webp beside it
   --look                             also pictures of them in out/figures/
 
+The pictures of the floor show the figures of commit bc59fd535. Those of today have other hair and folds, which hide
+Saul's sword. To draw them again as they are, run this file from a copy of that commit's tools/finale and figures.
+
 People come from art/models/finale_figures (tools/finale/figures.py p80_...), beasts and things from p80_things.py.
 A scene is put together in the space of its panel: x to the right, y up, z out of the stone. Everything is pressed
 flat toward the stone, more the farther back it is. What cannot be seen from the front or the sides is
@@ -138,8 +141,10 @@ def seen_faces(v, f):
 
 
 @numba.njit(cache=True, parallel=True)
-def shine(h, step, low_x, low_y, points, normals, ways, sizes, reach):
-    """For each point, how open it is and how much of each light it gets, over a field of heights."""
+def shine(h, step, low_x, low_y, points, normals, ways, sizes, reach, near=0.0):
+    """For each point, how open it is and how much of each light it gets, over a field of heights.
+    `near` is how far from the point it begins to look, for a field finer than its things should be: else its step."""
+    near = near if near > 0.0 else step
     tall, wide = h.shape
     out = np.ones((len(points), 1 + len(ways)))
 
@@ -153,12 +158,12 @@ def shine(h, step, low_x, low_y, points, normals, ways, sizes, reach):
         return (h[j0, i0] * (1 - a) + h[j0, i0 + 1] * a) * (1 - b) + (h[j0 + 1, i0] * (1 - a) + h[j0 + 1, i0 + 1] * a) * b
 
     for n in numba.prange(len(points)):
-        p = points[n] + normals[n] * step * 1.3
+        p = points[n] + normals[n] * near * 1.3
         total, weight = 0.0, 0.0
         for a in range(16):
             c, s = np.cos(a * np.pi / 8 + 0.1), np.sin(a * np.pi / 8 + 0.1)
             best = -0.2
-            t = step * 1.5
+            t = near * 1.5
             while t < reach:
                 y = height(p[0] + c * t, p[1] + s * t)
                 if y > -1e8:
@@ -176,7 +181,7 @@ def shine(h, step, low_x, low_y, points, normals, ways, sizes, reach):
         for k in range(len(ways)):
             w = ways[k]
             seen = 1.0
-            t = step * 1.5
+            t = near * 1.5
             while t < 6.0 and seen > 0.0:
                 z = p[2] + w[2] * t
                 y = height(p[0] + w[0] * t, p[1] + w[1] * t)
@@ -185,7 +190,7 @@ def shine(h, step, low_x, low_y, points, normals, ways, sizes, reach):
                     seen = min(seen, max(0.0, min(1.0, 0.5 + 0.5 * free)))
                 if z > 2.5:
                     break
-                t += max(step, t * 0.05)
+                t += max(near, t * 0.05)
             out[n, 1 + k] = seen * seen * (3 - 2 * seen)
     return out
 
@@ -924,7 +929,13 @@ FINE = 1536 # Pixels of each picture.
 RAISED = 0.115 # The most a carving stands up, in meters. The way there is felt and never trips.
 
 
+def halved(picture):
+    """Each four pixels as one, so that slanting edges are smooth."""
+    return (picture[::2, ::2] + picture[1::2, ::2] + picture[::2, 1::2] + picture[1::2, 1::2]) / 4
+
+
 def make_floor(look):
+    from scipy.ndimage import gaussian_filter
     sheet, parts = [], []
     start, long, count = plan.FLOOR
     out0, wide = plan.FLOOR_OUT
@@ -933,7 +944,8 @@ def make_floor(look):
     for i, scene in enumerate(floor_scenes()):
         v, n, f, tone, _, _ = scene.all()
         n = np.where(n[:, 2:] < 0, -n, n)
-        z, which, got = raster(v, np.column_stack([n, tone]).astype(np.float32), f, 0.0, 0.0, step, FINE, FINE, 0.0)
+        # Drawn twice as large and halved in the end: edges of whole pixels look sawn on the ground.
+        z, which, got = raster(v, np.column_stack([n, tone]).astype(np.float32), f, 0.0, 0.0, step / 2, FINE * 2, FINE * 2, 0.0)
         bare = which < 0
         normal = got[..., :3].astype(float)
         gx, gy = np.meshgrid((np.arange(FINE) + 0.5) * step, (np.arange(FINE) + 0.5) * step)
@@ -941,11 +953,13 @@ def make_floor(look):
         flat = np.column_stack([gx.ravel(), gy.ravel(), np.zeros(gx.size)])
         marks = (noise(flat @ np.array([[0.8, 0.6, 0], [-0.6, 0.8, 0], [0, 0, 1]]) * [1.0, 0.16, 1.0], 0.03, i, 2) * 0.0026 + noise(flat, 0.5, i + 40, 3) * 0.006).reshape(FINE, FINE)
         ground = np.stack([-np.gradient(marks, step, axis=1), -np.gradient(marks, step, axis=0), np.ones_like(marks)], -1)
+        marks, ground = (np.repeat(np.repeat(a, 2, 0), 2, 1) for a in (marks, ground))
         normal[bare] = ground[bare]
         normal[~bare] += ground[~bare] * [0.16, 0.16, 0]
         z = np.where(bare, marks, z)
         top = np.percentile(z, 99.9)
-        z = np.minimum(z, top) * (RAISED - 0.02) / max(top, 0.05)
+        z = halved(np.minimum(z, top) * (RAISED - 0.02) / max(top, 0.05))
+        normal, tones = halved(unit(normal)), halved(np.where(bare, 1.0, got[..., 3]))
         # A raised border, with a string of beads in it.
         far = np.minimum(np.minimum(gx, wide - gx), np.minimum(gy, long - gy))
         rim = np.clip((edge - far) / 0.012, 0, 1) * 0.075
@@ -963,13 +977,10 @@ def make_floor(look):
         for way in (plan.SUN, plan.GLOW):
             s, up, out = plan.local(way, middle)
             ways.append([out, s, max(up, 0.24)])
-        small = 3
-        zs = z[::small, ::small]
-        gxs, gys = gx[::small, ::small], gy[::small, ::small]
-        p = np.column_stack([gxs.ravel(), gys.ravel(), zs.ravel()])
-        light = shine(zs, step * small, 0.0, 0.0, p, normal[::small, ::small].reshape(-1, 3), unit(np.array(ways)), np.array([0.10, 0.6]), 0.4).reshape(*zs.shape, 3)
-        tones = np.where(bare | on_rim, 1.0, got[..., 3])[::small, ::small]
-        light[..., 0] *= tones
+        p = np.column_stack([gx.ravel(), gy.ravel(), z.ravel()])
+        light = shine(z, step, 0.0, 0.0, p, normal.reshape(-1, 3), unit(np.array(ways)), np.array([0.10, 0.6]), 0.4, step * 3).reshape(*z.shape, 3)
+        light[..., 0] *= np.where(on_rim, 1.0, tones)
+        light = halved(gaussian_filter(light, (1.2, 1.2, 0))) # Else a slanting edge of a shadow still shows its pixels.
         save((np.clip(light[::-1], 0, 1) * 255).astype(np.uint8), f"floor_{i}_light.webp", quality=90)
         # Red and green are the slope, as in any picture of normals, and blue the height.
         picture = np.dstack([normal[..., 0] * 0.5 + 0.5, normal[..., 1] * 0.5 + 0.5, np.clip(z / RAISED, 0, 1)])
@@ -978,7 +989,6 @@ def make_floor(look):
         k = 91
         xs, ys = np.linspace(0, wide, k), np.linspace(0, long, k)
         jx, jy = np.minimum((xs / step).astype(int), FINE - 1), np.minimum((ys / step).astype(int), FINE - 1)
-        from scipy.ndimage import gaussian_filter
         soft = gaussian_filter(z, 13) * 0.75 # Lower than its picture, so that no edge looks sawn.
         g = np.array([[start + long * i + y, soft[b, a], out0 + x] for x, a in zip(xs, jx) for y, b in zip(ys, jy)])
         color = np.array([[x / wide, y / long, 0, 1] for x in xs for y in ys])

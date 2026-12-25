@@ -1,6 +1,7 @@
 shader_type spatial;
 // The three steps before Peter's gate: 0 white and polished like a mirror, 1 dark, burnt and cracked, 2 red as blood.
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_detail.gdshaderinc"
 #include "purgatorio_sky.gdshaderinc"
 
 uniform sampler2D marble : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -51,7 +52,11 @@ void fragment() {
 	float gloss = 0.9;
 	if (kind == 1) {
 		vec2 bent = p + (texture(marble, p * 0.9).rg - 0.5) * 0.35;
-		float split = min(cracks(bent * vec2(2.2, 3.1)), cracks(bent * vec2(5.5, 6.5) + 4.0) + 0.05);
+		float split = cracks(bent * vec2(2.2, 3.1));
+		float off = finale_detail < 0.25 ? smoothstep(5.0, 8.0, distance(CAMERA_POSITION_WORLD, at)) : 0.0; // On Low the finer cracks are only seen from near.
+		if (off < 1.0) {
+			split = min(split, cracks(bent * vec2(5.5, 6.5) + 4.0) + 0.05 + off);
+		}
 		color = mix(vec3(0.030, 0.020, 0.036), vec3(0.115, 0.075, 0.125), grain.g * grain.g) * (0.5 + 0.9 * smoothstep(0.0, 0.12, split));
 		color *= smoothstep(0.0, 0.035, split) * 0.9 + 0.1;
 		n = normalize(n + vec3(grain.r - 0.75, 0.0, grain.g - 0.75) * 0.5);
@@ -67,7 +72,7 @@ void fragment() {
 	vec3 thrown = reflect(way, n);
 	thrown.y = abs(thrown.y);
 	float slant = pow(abs(1.0 - max(dot(-way, n), 0.0)), 4.0);
-	vec3 shown = mix(color * light, purgatorio_sky(thrown, 1.0) * mix(vec3(1.0), color, 0.4), gloss * mix(0.16, 0.95, slant));
+	vec3 shown = mix(color * light, purgatorio_sky(thrown, finale_detail < 0.25 && kind != 0 ? 0.0 : 1.0) * mix(vec3(1.0), color, 0.4), gloss * mix(0.16, 0.95, slant));
 	if (kind == 0) {
 		float ring = distance(at, touched_at);
 		shown += vec3(1.0, 0.86, 0.56) * touched * (exp(-ring * ring * 5.0) + exp(-pow(abs((ring - (1.0 - touched) * 2.2) * 5.0), 2.0)) * 0.6);
