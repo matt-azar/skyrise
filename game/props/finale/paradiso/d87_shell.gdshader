@@ -34,11 +34,14 @@ void fragment() {
 	open *= 1.0 - 0.5 * smoothstep(17.0, 23.0, p.y) * calm; // Below the gallery.
 	float bump = pearl_cloud(p * 0.8) - 0.5;
 	vec3 bent = normalize(n + vec3(bump, lines.x * 0.4 - lines.y * 0.3, -bump) * 0.12);
-	vec3 color = pearl(p, at, bent, n, view, open, reach * mix(1.0, under, calm), lines, p.y > 26.0 ? 0.55 : 0.46);
-	color *= 1.0 + rim * 0.2 * calm;
 
 	// Down where the lapis begins, its edge follows the lines of growth.
 	float deep = smoothstep(-15.5, -20.5, p.y + (pearl_cloud(p * 0.3) - 0.5) * 6.0 + lines.z * 1.2);
+	vec3 color = vec3(0.0);
+	if (deep < 0.999) {
+		color = pearl(p, at, bent, n, view, open, reach * mix(1.0, under, calm), lines, p.y > 26.0 ? 0.55 : 0.46);
+		color *= 1.0 + rim * 0.2 * calm;
+	}
 	if (deep > 0.001) {
 		float grain = pearl_cloud(p * 1.1) * 0.6 + pearl_cloud(p * 5.0) * 0.4;
 		float ring_ = r / 2.45;
@@ -100,22 +103,24 @@ void fragment() {
 		float radius_ = wide * 0.5 - 0.05;
 		float gold = 0.0;
 		float silver = 0.0;
-		// One arch goes over the other, and at the next crossing under it.
-		float over = smoothstep(0.10, 0.10 + soft, abs(arch - radius_));
 		gold += pearl_line(arch - radius_, 40.0, 0.026) + pearl_line(arch - radius_ + 0.10, 40.0, 0.008);
-		silver += (pearl_line(other - radius_, 40.0, 0.022) + pearl_line(other - radius_ + 0.09, 40.0, 0.006)) * over * step(0.0, q.y);
+		// The arches between them pass behind these, and end at the wheels.
+		vec2 m = q - vec2(0.0, -0.18);
+		float far = length(m);
+		silver += (pearl_line(other - radius_, 40.0, 0.024) + pearl_line(other - radius_ + 0.09, 40.0, 0.006)) * step(0.0, q.y) * smoothstep(0.61, 0.61 + soft, far);
 		float outside = smoothstep(-soft, soft, arch - radius_) * smoothstep(-soft, soft, other - radius_) * step(0.0, q.y);
 		vec2 g = vec2(turn * 13.0, p.y / 0.262);
 		g.x += floor(g.y) * 0.5;
-		float star_ = pearl_star((fract(g) - 0.5) / 0.34, 6.0);
-		gold += star_ * outside;
+		// Only whole stars: the middle of each is clear of the arches and the frieze.
+		vec2 star_at = vec2(((floor(g.x) + 0.5 - floor(g.y) * 0.5) / 13.0 - floor(turn) - 0.5) * wide, (floor(g.y) + 0.5) * 0.262 - 27.92);
+		vec2 star_half = vec2((0.5 - abs(star_at.x) / wide) * wide, star_at.y);
+		float clear_ = step(radius_ + 0.10, length(star_at)) * step(radius_ + 0.10, length(star_half)) * step(star_at.y, 1.63);
+		gold += pearl_star((fract(g) - 0.5) / 0.34, 6.0) * clear_;
 		// Capitals and feet.
 		float foot = abs(abs(q.x) - wide * 0.5);
 		gold += smoothstep(0.17, 0.17 - soft, foot) * (pearl_line(q.y, 40.0, 0.03) + pearl_line(q.y + 0.12, 40.0, 0.012));
 		gold += smoothstep(0.15, 0.15 - soft, foot) * pearl_line(p.y - 26.52, 40.0, 0.035);
 		// The wheel: circles inside circles, with rays between them.
-		vec2 m = q - vec2(0.0, -0.18);
-		float far = length(m);
 		float cell = floor(turn);
 		float disk = smoothstep(0.47 + soft, 0.47, far);
 		float heart = smoothstep(0.17 + soft, 0.17, far);
