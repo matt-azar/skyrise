@@ -55,7 +55,9 @@ void fragment() {
 	float slant = sqrt(max(aslant, 0.0));
 	float s_middle = clamp(from.y + way.y * max(middle, 0.0) + half_long + begin, begin, begin + half_long * 2.0);
 	float broad = mix(7.5, 3.2, sqrt(clamp(s_middle / whole, 0.0, 1.0)));
-	float reach = broad * 2.4 / slant;
+	// Low looks in fewer places and closer to the core, and what is cut off fades out first.
+	bool is_low = finale_detail < 0.25;
+	float reach = broad * (is_low ? 1.9 : 2.4) / slant;
 	float low = max(middle - reach, 0.0);
 	float high = middle + reach;
 	float ends_a = (-half_long - 2.0 - from.y) / (abs(way.y) < 0.0001 ? 0.0001 : way.y);
@@ -64,8 +66,9 @@ void fragment() {
 	high = min(high, max(ends_a, ends_b));
 	vec3 light = vec3(0.0);
 	vec3 nearest = from + way * max(middle, 0.0);
-	if (high > low && low < stop && dot(nearest.xz, nearest.xz) < broad * broad * 6.0) {
-		int steps = 6 + int(5.0 * finale_detail);
+	float aside = dot(nearest.xz, nearest.xz) / (broad * broad);
+	if (high > low && low < stop && aside < (is_low ? 3.6 : 6.0)) {
+		int steps = is_low ? 5 : 6 + int(5.0 * finale_detail);
 		float size = (high - low) / float(steps);
 		float t = TIME;
 		float veil = 0.0;
@@ -73,6 +76,9 @@ void fragment() {
 		for (int i = 0; i < steps; i++) {
 			float k = low + (float(i) + 0.5) * size;
 			float seen = clamp((stop - k) / size + 0.5, 0.0, 1.0);
+			if (seen <= 0.0) {
+				break; // The rest is under the ground.
+			}
 			vec3 p = from + way * k;
 			float s = p.y + half_long + begin;
 			float u = clamp(s / whole, 0.0, 1.0);
@@ -82,8 +88,11 @@ void fragment() {
 			float much = along(s) * near_eye(k) * seen * size;
 			float cloud = texture(dust, vec2(s * 0.017 - t * 0.0035, p.x * 0.06 + p.z * 0.045)).r;
 			float a = texture(dust, vec2(s * 0.0032 - t * 0.0016, p.x * 0.052 + p.z * 0.037)).g;
-			float b = texture(dust, vec2(s * 0.0041 + t * 0.0021 + 0.37, p.z * 0.081 - p.x * 0.069)).g;
-			float thread = pow(smoothstep(0.38, 0.95, a * 0.55 + b * 0.55), 1.6);
+			float both = a * 0.8 + 0.15;
+			if (!is_low) {
+				both = a * 0.55 + texture(dust, vec2(s * 0.0041 + t * 0.0021 + 0.37, p.z * 0.081 - p.x * 0.069)).g * 0.55;
+			}
+			float thread = pow(smoothstep(0.38, 0.95, both), 1.6);
 			veil += exp(-r2 / (wide * wide)) * (0.25 + 1.15 * cloud * cloud + 0.5 * thread) * much;
 			streaks += exp(-r2 / (inner * inner)) * (thread * (0.4 + 1.2 * cloud) + 0.03) * much * mix(0.3, 1.0, smoothstep(0.8, 3.0, distance(p, me)));
 		}
@@ -106,6 +115,9 @@ void fragment() {
 		// Thin light takes the red of the air behind it.
 		light = halo * veil * 0.95 + (mix(halo, white, smoothstep(0.08, 0.6, streaks)) * streaks * 0.6 + white * core * 1.5) * gap;
 		light += gold * warm * (exp(-off * off * 0.16) * 2.0 + exp(-off * 0.4) * 0.8);
+		if (is_low) {
+			light *= smoothstep(3.6, 2.4, aside);
+		}
 	}
 	float depth = clamp(max(middle, 0.0), low, max(high, low));
 	depth = max(depth - (ground < 100.0 ? 2.5 : 0.8), 0.3);
