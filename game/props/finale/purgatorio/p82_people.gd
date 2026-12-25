@@ -12,6 +12,7 @@ const ORDER: Array[int] = [0, 1, 3, 2, 0, 3, 1, 0, 2, 3, 1, 0, 3, 2, 1, 0, 3, 0,
 const FIRST := -5.6 ## Where on the way the row begins and ends.
 const LAST := 13.7
 const PANELS: Array[float] = [17.6, 13.4, 9.2, 5.0, 0.8, -3.4] # The same as in tools/finale/land/p82.py.
+const RELIEF_SIZE: Array[float] = [1.14, 1.12, 1.04, 1.34, 0.86, 1.22]
 const MARCO := Vector3(2.35, 0, 2.6)
 ## Who is in each vision: the figure, where, turned how far, and how large. Then its lines of the poem.
 const VISIONS: Array[Dictionary] = [
@@ -122,10 +123,26 @@ func _speak() -> void:
 
 func _add_reliefs() -> void:
 	for i: int in PANELS.size():
-		var group := pivot(Vector3(-6.72, 0.79, PANELS[i]))
+		var group := pivot(Vector3(-6.36, 0.79, PANELS[i]))
 		group.rotation.y = PI / 2.0
-		group.scale = Vector3(0.98, 0.98, 0.5)
+		var size := RELIEF_SIZE[i]
+		group.scale = Vector3(size, size, 0.62)
 		_fill(group, i, marble(0.9))
+		# A slab of colored marble behind them, red and green in turn, in a gilded edge.
+		var slab := FinaleFigures.stone(Color("#4a1712") if i % 2 == 0 else Color("#12301f"), 0.25, 0.0, 0.35)
+		slab.shader = P82Smoke.STONE
+		slab.set_shader_parameter(&"shine", 0.10)
+		slab.set_shader_parameter(&"seen", Vector2(0.45, 1.0))
+		var edge := FinaleFigures.stone(Color("#a8752a"), 0.35, 0.8, 0.0)
+		edge.shader = P82Smoke.STONE
+		edge.set_shader_parameter(&"shine", 0.5)
+		edge.set_shader_parameter(&"seen", Vector2(0.6, 1.0))
+		var back := pivot(Vector3(-6.82, 0.80, PANELS[i]))
+		var plate := part(Blocks.box_mesh(Vector3(0.06, 2.12, 2.62), "#ffffff"), Vector3(0, 1.10, 0), back)
+		plate.material_override = slab
+		for bar: Array in [[Vector3(0.09, 0.045, 2.72), Vector3(0, 2.18, 0)], [Vector3(0.09, 0.045, 2.72), Vector3(0, 0.02, 0)], [Vector3(0.09, 2.2, 0.045), Vector3(0, 1.10, 1.335)], [Vector3(0.09, 2.2, 0.045), Vector3(0, 1.10, -1.335)]]:
+			part(Blocks.box_mesh(bar[0], "#ffffff"), bar[1], back).material_override = edge
+		_smoke.cover(back)
 		_smoke.cover(group)
 
 

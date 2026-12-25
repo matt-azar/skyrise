@@ -232,6 +232,14 @@ func _write(row: int, path: PackedVector3Array) -> void:
 		_floats[o + 2] = side.z
 
 
+## Where a rope is, so many meters from its loose end, in the level's own places.
+func along(rope: int, s: float) -> Vector3:
+	var f := clampf(s / space, 0.0, points - 1.001)
+	var o := rope * 2 * points * 4 + int(f) * 4
+	var a := Vector3(_floats[o], _floats[o + 1], _floats[o + 2])
+	return a.lerp(Vector3(_floats[o + 4], _floats[o + 5], _floats[o + 6]), f - int(f))
+
+
 func _send() -> void:
 	_picture.set_data(points, (ROPES + 1 + GUYS) * 2, false, Image.FORMAT_RGBAF, _floats.to_byte_array())
 	_texture.update(_picture)

@@ -116,6 +116,25 @@
 		]
 	},
 	{
+		"name": "purgatorio_3_hands",
+		"level": 82,
+		"finale": true,
+		"at": [
+			-6.739,
+			1.67,
+			-16.979
+		],
+		"yaw": -103,
+		"pitch": -8,
+		"act": [
+			"show_stage",
+			2.4,
+			-1,
+			true
+		],
+		"wait": 1.5
+	},
+	{
 		"name": "purgatorio_3_pull_2",
 		"level": 82,
 		"finale": true,
@@ -381,6 +400,32 @@
 		],
 		"yaw": 78,
 		"pitch": -22,
+		"done": true
+	},
+	{
+		"name": "purgatorio_3_angel",
+		"level": 82,
+		"finale": true,
+		"at": [
+			-8.2,
+			1.67,
+			-24.6
+		],
+		"yaw": 72,
+		"pitch": 12,
+		"done": true
+	},
+	{
+		"name": "purgatorio_3_reliefs",
+		"level": 82,
+		"finale": true,
+		"at": [
+			-3.6,
+			1.67,
+			5.0
+		],
+		"yaw": 90,
+		"pitch": 6,
 		"done": true
 	},
 	{

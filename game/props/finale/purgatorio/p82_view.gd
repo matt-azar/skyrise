@@ -171,11 +171,9 @@ func _add_grass() -> void:
 
 ## Old olive trees, the tree of peace.
 func _add_olives() -> void:
-	var bark := P82People.marble()
-	bark.set_shader_parameter(&"color", Color("#7d705d"))
-	bark.set_shader_parameter(&"roughness", 0.95)
-	bark.set_shader_parameter(&"veins", 0.0)
-	bark.set_shader_parameter(&"seen", Vector2(0.7, 0.5))
+	var bark := ShaderMaterial.new()
+	bark.shader = SPRAYS
+	bark.set_shader_parameter(&"bark", 1.0)
 	var leaves := ShaderMaterial.new()
 	leaves.shader = SPRAYS
 	P82Smoke.of(self).share(bark)

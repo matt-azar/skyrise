@@ -13,6 +13,7 @@ const CLEARS := 3.4
 const FIRST_FREE := 7.0 # Seconds until the last smoke is over the edge.
 const FLASH := 1.9
 const HINT := "Hold [E] or walk backward  Pull"
+const SLEEVE := Vector3(0, 0, 0.10) ## Where it begins on the arm.
 const RINGS: Array[Vector3] = [Vector3(0.24, 0.62, 6.6), Vector3(1.24, 3.5, 8.25), Vector3(2.27, 3.9, 8.1), Vector3(3.27, 0.62, 6.6), Vector3(4.27, 0.62, 6.4), Vector3(4.86, 0.62, 6.3), Vector3(5.76, 0.62, 6.6)] ## How far round, from the south by the west, how high and how far out.
 
 var rope := 0 ## The one that is next, 7 when all are out.
@@ -58,12 +59,16 @@ func restore(state: Dictionary) -> void:
 
 
 ## Goes to a moment of the act, for pictures and tests: 2.5 is the third rope, half drawn.
-func show_stage(moment: float, vision := -1) -> void:
+func show_stage(moment: float, vision := -1, holding := false) -> void:
 	rope = floori(moment)
 	meters = (moment - rope) * (_knot.full() + P82Knot.DROP)
 	_set_scene()
 	if vision >= 0:
 		_people.appear(vision)
+	if holding: # As it looks in the hand. The player of a picture has no hand free.
+		_hands.show()
+		_move_hands(true)
+		_place_end()
 
 
 func _build() -> void:
@@ -225,7 +230,7 @@ func _stand_there(delta: float, backs: bool) -> void:
 		_turning -= delta
 		var toward := global_basis * -P82Knot.way(rope)
 		who.yaw = lerp_angle(who.yaw, atan2(-toward.x, -toward.z), minf(1.0, delta * 7.0))
-		who.pitch = lerpf(who.pitch, 0.10, minf(1.0, delta * 5.0))
+		who.pitch = lerpf(who.pitch, -0.04, minf(1.0, delta * 5.0))
 
 
 func _come_free() -> void:
@@ -371,7 +376,7 @@ func _make_hands() -> void:
 	_hands = pivot(Vector3.ZERO)
 	for side: float in [-1.0, 1.0]:
 		var skin := FinaleFigures.stone(Color("#c99a7c"), 0.6, 0.0, 0.0, Color(0.05, 0.012, 0.006))
-		skin.set_shader_parameter(&"seen", Vector2(0.5, 0.5))
+		skin.set_shader_parameter(&"seen", Vector2(0.7, 0.5))
 		var hand := FinaleFigures.one("b12_hand", skin)
 		hand.name = "Left" if side < 0.0 else "Right"
 		hand.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -381,6 +386,17 @@ func _make_hands() -> void:
 		palm = (palm - fingers * palm.dot(fingers)).normalized()
 		var held := Basis(palm.cross(-fingers), palm, -fingers)
 		hand.basis = held if side < 0.0 else Basis.from_scale(Vector3(-1, 1, 1)) * held
+		# Sleeves of a red gown.
+		var outline := PackedVector2Array([Vector2(0.034, 0.0), Vector2(0.058, 0.0), Vector2(0.064, 0.05), Vector2(0.060, 0.14), Vector2(0.070, 0.30), Vector2(0.092, 0.62)])
+		var sleeve := MeshInstance3D.new()
+		sleeve.mesh = Shapes.lathe(outline, null, 20)
+		sleeve.material_override = FinaleFigures.stone(Color("#6a1f17"), 0.95, 0.0, 0.0)
+		(sleeve.material_override as ShaderMaterial).set_shader_parameter(&"seen", Vector2(0.6, 0.5))
+		sleeve.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		sleeve.rotation.x = PI / 2.0
+		sleeve.position = SLEEVE
+		hand.add_child(sleeve)
+		hand.scale *= 1.18
 		_hands.add_child(hand)
 	_hands.hide()
 
@@ -396,4 +412,5 @@ func _move_hands(pulling: bool) -> void:
 		var beat := sin(_time * 2.7 + PI * i) if pulling and _speed > 0.0 else -0.35 + 0.7 * i
 		var reach := clampf(beat * 1.5, -1.0, 1.0)
 		var lifted := 0.05 * maxf(cos(_time * 2.7 + PI * i), 0.0) if _speed > 0.0 else 0.0
-		hand.position = Vector3(side * 0.098, 0.052 + lifted, 0.30 + 0.16 * reach)
+		var held := _knot.along(rope, meters - 0.26 - 0.14 * reach) if meters > 0.5 else _hand_at() + out * (0.26 + 0.14 * reach)
+		hand.position = _hands.transform.affine_inverse() * held + Vector3(side * 0.105, 0.105 + lifted, 0.0)
