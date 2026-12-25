@@ -1,0 +1,50 @@
+{
+	"table": [
+		{"year": 1660, "title": "The Castello Plan", "maker": "Jacques Cortelyou's survey, redrawn in 1916", "note": "The map shows New Amsterdam, the Dutch town at the tip of the island. The line on its north side is the wall that gave Wall Street its name.", "here": "This building's site is north of the edge of the map.", "rect": [185, 890, 635, 1250]},
+		{"year": 1767, "title": "Plan of the City of New York", "maker": "Bernard Ratzer", "note": "Ratzer surveyed the city in 1766 and 1767. His map ends near what is now 40th Street.", "here": "This building's site is north of the edge of the map."},
+		{"year": 1782, "title": "The British Headquarters Map", "maker": "Army engineers, printed by B. F. Stevens in 1900", "note": "British army engineers drew the original during the occupation of New York. It records hills, marshes and roads that were later leveled.", "here": "This building's site is low, wet ground below a hill, near the Bloomingdale Road."},
+		{"year": 1811, "title": "The Commissioners' Plan", "maker": "William Bridges, engraved by Peter Maverick", "note": "The commissioners laid out 12 avenues and 155 streets, most of them on open farmland.", "here": "This building's site is an empty block east of Seventh Avenue."},
+		{"year": 1836, "title": "Topographical Map of the City and County", "maker": "David H. Burr, for J. H. Colton", "note": "Burr drew the planned streets together with the land as it was. Many of the streets above 14th had not been opened.", "here": "This building's site is open ground with scattered trees."},
+		{"year": 1865, "title": "Topographical Map, Showing Original Water Courses", "maker": "Egbert L. Viele", "note": "Viele mapped the streams and marshes that the city was built over. Engineers still consult the map before digging foundations.", "here": "This building's site is in the bed of a stream."},
+		{"year": 1898, "title": "New Map of the Borough of Manhattan", "maker": "Colton, Ohman and Co.", "note": "The map was published in the year the five boroughs became one city.", "here": "This building's site is beside the elevated railroad at West 53rd Street."},
+		{"year": 1921, "title": "Aerial Survey of Manhattan Island", "maker": "Fairchild Aerial Camera Corporation, August 4, 1921", "note": "The map is made of 100 photographs taken from an airplane at 10,000 feet.", "here": "This building's site is a row of houses near Seventh Avenue."},
+		{"year": 1931, "title": "Manhattan", "maker": "E. Halloran", "note": "Ink on paper. The survey is not dated.", "here": "The building is marked with a square."}
+	],
+	"sheets": {
+		"marina": {"title": "Carta Marina", "about": "Olaus Magnus, 1539. This printing, Rome, 1572", "tab": "Carta Marina", "note": "This is the first map to show the Nordic countries in detail. Many of the sea animals are described in the key."},
+		"cordiform": {"title": "The World in Two Hearts", "about": "Gerard Mercator, 1538", "tab": "Double heart", "note": "Mercator made this map at 26. It is the first to use the names North America and South America."},
+		"waldseemuller": {"title": "Universalis Cosmographia", "about": "Martin Waldseemüller, 1507", "tab": "Waldseemüller", "note": "This is the first map to use the name America. It is on the southern continent, at the lower left."},
+		"ortelius": {"title": "Typus Orbis Terrarum", "about": "Abraham Ortelius, Antwerp, 1579", "tab": "Ortelius", "note": "The map comes from the first modern atlas. The southern continent on it was a guess."},
+		"california": {"title": "America, with California an Island", "about": "Nicolaes Visscher, about 1650", "tab": "California", "note": "Mapmakers drew California as an island for more than a century."},
+		"lion": {"title": "Leo Belgicus", "about": "The Low Countries as a lion, 1611", "tab": "Leo Belgicus", "note": "The 17 provinces of the Low Countries are drawn as a lion, the animal on most of their coats of arms."},
+		"roads": {"title": "Tabula Peutingeriana", "about": "The roads of Rome, printed in 1598 and cut here in three", "tab": "Roman roads", "note": "The map shows the roads of the Roman Empire, with the distance between stops. The original is a roll about 22 feet long."},
+		"heavens": {"title": "Planisphaerium Coeleste", "about": "Tobias Conrad Lotter, Augsburg, 1772", "tab": "The heavens", "note": "The two circles are the northern and southern skies."},
+		"aratus": {"title": "Planisphaerium Arateum", "about": "Andreas Cellarius, this printing 1708", "tab": "Aratus's planets", "note": "The chart shows the planets as the Greek poet Aratus described them, with the Earth at the center."},
+		"comets": {"title": "The Solar System, with the Comets", "about": "1747", "tab": "Comets", "note": "The chart shows the orbits of the known planets and the paths of comets."},
+		"moon": {"title": "Mappa Selenographica", "about": "Wilhelm Beer and Johann Mädler, Berlin, 1834", "tab": "The Moon", "note": "Beer and Mädler measured the Moon for several years with a small telescope in Berlin. South is at the top. The contrast of this copy has been raised."},
+		"birds_eye": {"title": "The City of New York", "about": "Will L. Taylor, for Galt and Hoy, 1879", "tab": "Bird's-eye view", "note": "The view looks north from above the harbor. The towers of the Brooklyn Bridge are drawn four years before it opened."},
+		"subway": {"title": "Rapid Transit Map", "about": "New York, 1908", "tab": "Rapid transit", "note": "The map shows the subway four years after the first line opened."},
+		"korea": {"title": "Cheonsang Yeolcha Bunyajido", "about": "The order of the heavens, Korea, 1687", "tab": "Korean stars", "note": "The chart shows 1,467 stars. It is a copy of one carved in stone in 1395."},
+		"gores": {"title": "Gores for a Globe", "about": "About 1615", "tab": "", "note": "The strips were printed to be cut out and pasted on a globe."},
+		"cook": {"title": "Chart of the World", "about": "On Mercator's projection, with the tracks of Captain Cook, 1799", "tab": "Cook's voyages", "note": "The lines across the oceans are the routes of Captain Cook's ships."},
+		"castello": {"title": "The Castello Plan", "about": "New Amsterdam in 1660, redrawn by John Wolcott Adams in 1916", "tab": "", "note": "The map was redrawn from a survey of 1660. It shows every house in the town."},
+		"viele": {"title": "Topographical Map of the City of New York", "about": "Egbert L. Viele, 1865", "tab": "", "note": "Viele mapped the streams and marshes that the city was built over. Engineers still consult the map before digging foundations."}
+	},
+	"chests": {"west": ["marina", "cordiform", "waldseemuller", "ortelius", "california", "lion"], "east": ["roads", "heavens", "aratus", "comets", "moon", "cook"]},
+	"stereo": [
+		{"id": "chatham_square", "title": "Chatham Square", "year": 1865, "note": "The square is on the Lower East Side, where several streets meet."},
+		{"id": "olympic_theatre", "title": "Broadway, at the Olympic Theatre", "year": 1865, "note": "The theater is on the left. It stood on Broadway below Bleecker Street."},
+		{"id": "hamilton_ferry", "title": "The Hamilton Ferry House", "year": 1870, "note": "The ferry ran from the foot of Whitehall Street to Hamilton Avenue in Brooklyn."},
+		{"id": "broadway_grand", "title": "Broadway near Grand Street", "year": 1870, "note": "The view is on Broadway, two blocks above Canal Street."},
+		{"id": "south_street", "title": "South Street", "year": 1892, "note": "Ships docked with their bowsprits over the street."},
+		{"id": "elevated", "title": "The Elevated Railroad", "year": 1896, "note": "The trains were drawn by steam engines until 1903."},
+		{"id": "elizabeth_street", "title": "Carts on Elizabeth Street", "year": 1902, "note": "The view is south from Hester Street."},
+		{"id": "flatiron", "title": "Broadway and the Flatiron", "year": 1903, "note": "The Flatiron Building had opened the year before."},
+		{"id": "bowery", "title": "The Bowery, from Grand Street", "year": 1903, "note": "The elevated tracks ran along both sides of the street."},
+		{"id": "orphans_outing", "title": "The Orphans' Automobile Outing", "year": 1906, "note": "The children are in front of City Hall. The cars were lent for the day."},
+		{"id": "bridge_rush", "title": "Brooklyn Bridge Terminal, Six O'Clock", "year": 1907, "note": "Passengers changed here for trains over the bridge."},
+		{"id": "curb_brokers", "title": "The Curb Brokers, Broad Street", "year": 1909, "note": "The brokers traded in the street until 1921, when they moved indoors."},
+		{"id": "cortlandt_ferry", "title": "New York from the Cortlandt Street Ferry", "year": 1909, "note": "The tall building is the Singer Building, then the tallest in the world."},
+		{"id": "from_the_flatiron", "title": "From the Top of the Flatiron", "year": 1920, "note": "The photograph was taken from the roof of the Flatiron Building."}
+	]
+}
