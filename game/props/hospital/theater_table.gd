@@ -1,8 +1,6 @@
 extends Prop
 ## The table, and the box of sawdust under it, which slides out to be raked.
 
-const RAKED := ["You rake it smooth.", "Something glints: a collar button, 1890s.", "A peppermint. It has been there longer than the building.", "Only sawdust. It smells of a carpenter's shop."]
-
 var is_out := false
 var rakes := 0
 
@@ -30,7 +28,6 @@ func _ready() -> void:
 	_push = handle("", Vector3(0.95, 0.18, 0.1), Vector3(0, 0.09, 0.24), func(_by: Player) -> void: _slide(not is_out), _box)
 	_rake = handle("Rake the sawdust", Vector3(0.8, 0.1, 0.36), Vector3(0, 0.16, -0.02), func(_by: Player) -> void:
 		sound("hospital_theater_rustle", _box.position, -12.0, 0.7)
-		Captions.say(self, RAKED[rakes % RAKED.size()])
 		rakes += 1
 		create_tween().tween_property(_lines, ^"position:x", 0.012 * (1 if rakes % 2 else -1), 0.8).set_trans(Tween.TRANS_SINE), _box)
 	_slide(false, true)

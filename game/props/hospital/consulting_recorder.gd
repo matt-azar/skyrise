@@ -2,7 +2,7 @@ extends HospitalConsultingProp
 ## Dr. Farrow's wire recorder. It starts by itself when a test begins, and speaks for
 ## him. Left alone, it plays his dictation.
 
-const TAPES: Array[String] = ["tape_glasses", "tape_quill", "tape_liver", "tape_moss", "tape_lionel", "tape_chair"]
+const TAPES: Array[String] = ["tape_quill", "tape_moss", "tape_greer", "tape_lindgren"]
 const LID := 0.14
 
 var _voice: Voice
@@ -53,12 +53,11 @@ func _ready() -> void:
 		_next += 1
 		_is_dictating = true
 		_play.prompt = "Stop the recorder")
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_line", "Everything he will say tomorrow, very small.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_xray", "An electrical hum.")
 	FloorManager.when_complete(func() -> void:
 		var hospital := Hospital.of(self)
 		if hospital != null:
-			hospital.charted.connect(_on_charted)
-			hospital.news.connect(_on_news))
+			hospital.charted.connect(_on_charted))
 
 
 ## Says a line at once, whatever was being said.
@@ -91,7 +90,7 @@ func _process(delta: float) -> void:
 	_reels[1].rotation.y += delta * 2.1
 
 
-## Once all five of his tests are on the chart, he has something to say about it.
+## Once all five of his tests are on the chart, he says that the examination is over.
 func _on_charted(_test: String) -> void:
 	var hospital := Hospital.of(self)
 	var done := 0
@@ -104,12 +103,7 @@ func _on_charted(_test: String) -> void:
 		await get_tree().create_timer(7.0, false).timeout
 		if is_inside_tree():
 			speak("hospital_consulting/all_done")
-			hospital.remark("Took a lollipop, or was told to.")
-
-
-func _on_news(what: StringName, _about: Dictionary) -> void:
-	if what == &"consulting_glasses":
-		speak("hospital_consulting/glasses_back")
+			hospital.remark("Examination by Dr. Farrow completed.")
 
 
 func capture() -> Variant:

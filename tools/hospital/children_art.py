@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the pictures of the hospital's children's ward: tools/hospital/children_art.py
 
-All our own: the painted parade round the walls, the picture book "Who Counts the Lamb?",
+All our own: the painted parade round the walls, the picture book "Lamb Counts to Eight",
 the alphabet blocks, the giraffe that measures children, the shapes in the night light, and
 the grain of plush and wool for the toys. Goes to art/textures/hospital_children/.
 
@@ -200,13 +200,13 @@ def frieze():
 
 BOOK = [ # Art on a square of 512, then words.
     ("night", lambda: star(80, 90, 12) + star(420, 60, 16) + star(330, 130, 8) + moon(150, 120, 42) + put(lamb(), 156, 400, 210), "Lamb could not sleep."),
-    ("night", lambda: p("M250,150 C330,140 420,150 512,130 L512,160 C420,172 330,166 250,166 Z", BROWN) + put(owl(), 300, 160, 130) + put(lamb(), 60, 400, 200), "“Count sheep,” said Owl.\n“I <i>am</i> sheep,” said Lamb."),
-    ("day", lambda: put(lamb(), 146, 400, 220) + star(410, 110, 40, OX), "So she counted herself. One.\nIt did not take long."),
-    ("night", lambda: put(bear(shut=True, sling=False), 60, 400, 240) + put(lamb(), 320, 400, 130, True) + "".join(f'<g>{e(330+i*46, 170-i*8, 17, 19, BUTTER)}<rect x="{318+i*46}" y="{143-i*8}" width="24" height="9" rx="3" fill="{OX}"/></g>' for i in range(3)), "She counted Bear. Two.\nBear was counting honey."),
-    ("day", lambda: put(elephant(sick=False), 60, 400, 320) + put(lamb(), 400, 400, 90, True), "Elephant took up\nthree, four and five."),
-    ("night", lambda: put(giraffe(scarf=False), 120, 402, 372) + put(lamb(), 30, 400, 110) + star(70, 70, 14) + star(462, 190, 9) + star(110, 170, 8), "Giraffe was six. Then seven.\nThen eight. Still Giraffe."),
-    ("day", lambda: p("M0,196 C120,180 330,200 512,176 L512,204 C330,226 120,208 0,224 Z", BROWN) + put(owl(), 160, 202, 180) + put(mouse(), 60, 400, 80) + put(rabbit(), 170, 400, 130) + put(duck(), 330, 400, 120, True), "“Nine,” said Owl. “Somebody\nhas to count me.”"),
-    ("night", lambda: moon(410, 110, 46) + star(100, 80, 11) + star(200, 130, 8) + star(300, 60, 13) + p("M90,404 C110,330 400,330 420,404 Z", OX) + put(f'<g transform="rotate(-6 50 60)">{lamb(shut=True, cap=True)}</g>', 150, 392, 210), "And who counted Lamb?\nNobody. She was asleep."),
+    ("night", lambda: p("M250,150 C330,140 420,150 512,130 L512,160 C420,172 330,166 250,166 Z", BROWN) + put(owl(), 300, 160, 130) + put(lamb(), 60, 400, 200), "“Count sheep,” said Owl.\n“I <i>am</i> a sheep,” said Lamb."),
+    ("day", lambda: put(lamb(), 146, 400, 220) + star(410, 110, 40, OX), "So she counted herself.\nThat was one."),
+    ("night", lambda: put(bear(shut=True, sling=False), 60, 400, 240) + put(lamb(), 320, 400, 130, True) + "".join(f'<g>{e(330+i*46, 170-i*8, 17, 19, BUTTER)}<rect x="{318+i*46}" y="{143-i*8}" width="24" height="9" rx="3" fill="{OX}"/></g>' for i in range(3)), "She counted Bear.\nThat was two."),
+    ("day", lambda: put(elephant(sick=False), 60, 400, 320) + put(lamb(), 400, 400, 90, True), "She counted Elephant.\nThat was three."),
+    ("night", lambda: put(giraffe(scarf=False), 120, 402, 372) + put(lamb(), 30, 400, 110) + star(70, 70, 14) + star(462, 190, 9) + star(110, 170, 8), "She counted Giraffe.\nThat was four."),
+    ("day", lambda: p("M0,196 C120,180 330,200 512,176 L512,204 C330,226 120,208 0,224 Z", BROWN) + put(owl(), 160, 202, 180) + put(mouse(), 60, 400, 80) + put(rabbit(), 170, 400, 130) + put(duck(), 330, 400, 120, True), "She counted Owl, Duck, Rabbit\nand Mouse. That was eight."),
+    ("night", lambda: moon(410, 110, 46) + star(100, 80, 11) + star(200, 130, 8) + star(300, 60, 13) + p("M90,404 C110,330 400,330 420,404 Z", OX) + put(f'<g transform="rotate(-6 50 60)">{lamb(shut=True, cap=True)}</g>', 150, 392, 210), "Then Lamb fell asleep.\nGood night, Lamb."),
 ]
 
 
@@ -231,9 +231,9 @@ def book():
         printed(sheet, .06).save(OUT / f"book_{i}.png")
     cover = paint(f'<rect width="512" height="512" fill="{OX}"/><rect x="26" y="26" width="460" height="460" rx="20" fill="none" stroke="{BUTTER}" stroke-width="6"/>' + e(256, 296, 170, 160, "#223a78") + moon(330, 220, 36) + star(170, 226, 11) + star(212, 190, 7) + put(lamb(), 150, 436, 210), 512, 512)
     draw = ImageDraw.Draw(cover)
-    draw.text((256, 72), "WHO COUNTS", font=font("serif_bold", 52), fill=CREAM, anchor="mm")
-    draw.text((256, 122), "THE LAMB?", font=font("serif_bold", 52), fill=CREAM, anchor="mm")
-    draw.text((256, 466), "words & pictures by W. Bell, R.N.", font=font("serif_italic", 21), fill=CREAM, anchor="mm")
+    draw.text((256, 72), "LAMB COUNTS", font=font("serif_bold", 52), fill=CREAM, anchor="mm")
+    draw.text((256, 122), "TO EIGHT", font=font("serif_bold", 52), fill=CREAM, anchor="mm")
+    draw.text((256, 466), "words and pictures by W. Bell, R.N.", font=font("serif_italic", 21), fill=CREAM, anchor="mm")
     printed(cover, .06).save(OUT / "book_cover.png")
 
 

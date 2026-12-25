@@ -14,7 +14,7 @@ enum { QUIET, LIT, PLUGGED, ASKING, ASKED, ACROSS, RINGING, TALKING, OVER }
 const DATA := "res://data/hospital/night_calls.json"
 const COLUMNS := 9
 const PAIRS := 4
-const FACE := Vector3(0, 1.28, -0.117)
+const FACE := Vector3(0, 1.28, -0.1145)
 const SHELF := Vector3(0, 0.7835, 0.27)
 const GAP := Vector2(0.1375, 0.19)
 const BLUE := "#1c3fa0 r0.35"
@@ -87,12 +87,13 @@ func _ready() -> void:
 	_make_slip()
 	_voice = Voice.add_to(self, Vector3(0, 1.3, 0.5), -4.0)
 	_voice.earshot = 4.0
-	_station = station("Work the switchboard", "", Vector3(1.46, 0.86, 0.36), Vector3(0, 1.22, 0.06), Vector3(0, 1.44, 0.66), Vector3(0, 1.165, -0.1))
+	_station = station("Work the switchboard", "", Vector3(1.46, 0.86, 0.36), Vector3(0, 1.22, 0.06), Vector3(0, 1.5, 0.95), Vector3(0, 1.09, -0.1))
+	_station.field_of_view = 60.0
 	_station.wants_mouse = true
 	_station.began.connect(_sit)
 	_station.finished.connect(_stand)
 	_station.pressed.connect(_on_pressed)
-	Hospital.listen_to(self, "loop_hotel_static", "Everyone in the building, not saying anything.")
+	Hospital.listen_to(self, "loop_hotel_static", "A hum.")
 	set_process(false)
 
 
@@ -206,10 +207,6 @@ func _next_line() -> void:
 		ASKING:
 			if _is_idle:
 				state = OVER
-			elif _facts.has("stay"): # Nobody is wanted. The operator only has to stay.
-				_lines = (_facts.stay as Array).duplicate()
-				state = TALKING
-				_wait = 2.0
 			else:
 				state = ASKED
 				_in_hand = true
@@ -228,7 +225,7 @@ func _speak(line: String) -> void:
 		var id := line.trim_prefix("sound:")
 		sound(id, Vector3(0, 1.3, 0.4), -8.0)
 		_wait = Sounds.stream(id).get_length() + 0.3
-		Captions.say(self, "(A piano, played very carefully.)" if id.ends_with("piano") else "(A steam whistle.)", _wait)
+		Captions.say(self, "(A piano.)" if id.ends_with("piano") else "(A steam whistle.)", _wait)
 	elif line.begins_with("("):
 		Captions.say(self, line, 3.0)
 		_wait = 3.0
@@ -266,9 +263,6 @@ func act(jack: int) -> void:
 			state = ACROSS
 		OVER:
 			pull_cords()
-		TALKING:
-			if _facts.has("stay") and not _is_idle:
-				Captions.say(self, "There is nobody to put through. Only stay.", 2.5)
 	_hint()
 
 
@@ -299,7 +293,7 @@ func pull_key() -> void:
 func page() -> void:
 	_tilt(_page_key, 0.5, true)
 	if _paged or not _facts.has("page") or state not in [ASKED, ACROSS]:
-		Captions.say(self, "Nobody needs finding just now.", 1.8)
+		Captions.say(self, "Nobody needs to be paged.", 1.8)
 		return
 	_paged = true
 	var hospital := Hospital.of(self)
@@ -333,8 +327,6 @@ func pull_cords() -> void:
 			_from = jack_of(_facts.from)
 		_hint()
 		return
-	if _facts.has("stay"):
-		Captions.say(self, "(The lamp over bed 9 is dark. There is no bulb in it.)", 4.0)
 	_write_down()
 	state = QUIET
 	_wait = 2.4
@@ -390,17 +382,18 @@ func _end_shift() -> void:
 	HospitalNight.tell(self, &"switchboard", {"astray": astray})
 	var hospital := Hospital.of(self)
 	if hospital != null:
-		hospital.remark("Worked the switchboard. Nobody was cut off.")
+		hospital.remark("Worked the switchboard.")
 	_show_slip()
 	shift_ended.emit()
 
 
 func _show_slip() -> void:
-	var text := "THE BOARD, TONIGHT\n\n"
+	var text := "CALLS TONIGHT\n\n"
 	for entry: Array in log_lines:
 		text += "%s  %s\n" % [entry[0], entry[1]]
-	text += "\nCut off: nobody." if astray == 0 else "\nCut off: nobody. Introduced by accident: %d." % astray
-	_slip_words.text = text + "\nYou can have my chair any night.  Peg"
+	if astray > 0:
+		text += "\nWrong connections: %d" % astray
+	_slip_words.text = text
 	_slip.visible = true
 	sound("page", _slip.position, -8.0)
 
@@ -412,7 +405,7 @@ func _hint() -> void:
 	else:
 		match state:
 			QUIET:
-				text = "All quiet.  Click a jack, or [WASD] and [E], to look in on a line      [Q]  Get up"
+				text = "Waiting for a call. Click a jack, or [WASD] and [E], to listen in      [Q]  Get up"
 			LIT:
 				text = "Click the jack under the lamp, or [WASD] and [E]      [Q]  Get up"
 			PLUGGED:
@@ -428,7 +421,7 @@ func _hint() -> void:
 			RINGING:
 				text = "Ringing"
 			TALKING:
-				text = "You may listen. Peg calls it checking the line." if not _facts.has("stay") else "Stay on the line"
+				text = ""
 	_station.say_hint(text)
 
 

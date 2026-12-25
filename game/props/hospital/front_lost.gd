@@ -5,10 +5,10 @@ extends Prop
 
 const GROUP := &"hospital_front_lost"
 const FOUND: Array[Array] = [
-	["One mitten", "Child's, left. The right one was handed in on 14.", "#17307f r1", Vector3(0.09, 0.03, 0.13)],
-	["Room key", "2508. No room here has that many numbers.", "#b58a3e r0.32 m0.85", Vector3(0.03, 0.006, 0.08)],
-	["Harmonica", "In B flat. Bed 6 has asked after it.", "#b9bcbc r0.28 m0.85", Vector3(0.11, 0.024, 0.028)],
-	["Alarm clock", "Set for five. It has never gone off.", "#5a1a14 r0.3", Vector3(0.08, 0.09, 0.04)],
+	["One mitten", "A child's mitten, for the left hand.", "#17307f r1", Vector3(0.09, 0.03, 0.13)],
+	["Room key", "A room key, number 2508.", "#b58a3e r0.32 m0.85", Vector3(0.03, 0.006, 0.08)],
+	["Harmonica", "A harmonica in B flat.", "#b9bcbc r0.28 m0.85", Vector3(0.11, 0.024, 0.028)],
+	["Alarm clock", "A travel alarm clock, set for five.", "#5a1a14 r0.3", Vector3(0.08, 0.09, 0.04)],
 ]
 const BRASS_LETTERS := "#e2b65a r0.4"
 
@@ -44,12 +44,11 @@ func _use(player: Player) -> void:
 	var hands := Hands.of(player)
 	if hands.item != null and String(hands.item.id).begins_with("hospital_front_lost"):
 		hands.discard()
-		Captions.say(self, "Lost again, but tidily.")
 		return
 	if not _kept.is_empty():
 		var held: Held = _kept.pop_front()
 		hands.take(held)
-		Captions.say(self, "It came down the chute. This is where the chute goes.")
+		Captions.say(self, "This came down the laundry chute.")
 		return
 	hands.take(_thing(FOUND[_next % FOUND.size()], _next % FOUND.size()))
 	Captions.say(self, FOUND[_next % FOUND.size()][1])

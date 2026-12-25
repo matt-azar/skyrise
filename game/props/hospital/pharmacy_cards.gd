@@ -1,6 +1,6 @@
 class_name HospitalPharmacyCards
 extends Prop
-## Lindqvist's index cards. The first explains his system, and there is one for each
+## Lindqvist's index cards. The first says how the shelves are arranged, and there is one for each
 ## thing he keeps. They open at whatever is in front on the visitor's tray.
 
 const CARD := Vector2(0.2, 0.125)
@@ -23,7 +23,7 @@ func _ready() -> void:
 		paper.append([Blocks.box_mesh(Vector3(CARD.x, 0.125, 0.0012), "#e8dfc6 r0.9"), Transform3D(Basis(Vector3.RIGHT, -0.2 if back else 0.3), Vector3(0, 0.085, (-0.13 + i * 0.008) if back else (0.05 + (i - 13) * 0.007)))])
 	part(HospitalPharmacy.joined({"#e8dfc6 r0.9": paper}), Vector3.ZERO)
 	_card = pivot(STAND)
-	_station = station("Read the index cards", "[A] [D]  Turn a card     [W]  Next glass     [S]  The system", Vector3(0.28, 0.26, 0.36), Vector3(0, 0.13, 0), Vector3(0, 0.34, 0.33), STAND)
+	_station = station("Read the index cards", "[A] [D]  Turn a card     [W]  Next bay     [S]  First card", Vector3(0.28, 0.26, 0.36), Vector3(0, 0.13, 0), Vector3(0, 0.34, 0.33), STAND)
 	_station.field_of_view = 38.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(_on_began)
@@ -35,7 +35,7 @@ func _on_began() -> void:
 	if tray != null and not tray.things.is_empty() and at != 0:
 		show_card(find(tray.things[0]))
 	elif tray != null:
-		_station.say_hint("[A] [D]  Turn a card     [W]  The thing on your tray     [S]  The system")
+		_station.say_hint("[A] [D]  Turn a card     [W]  The item on your tray     [S]  First card")
 
 
 ## The number of a thing's card. The system itself is 0.
@@ -84,18 +84,17 @@ func _write() -> void:
 	var ink := HospitalPharmacy.INK
 	if at == 0:
 		box(Vector3(CARD.x, 0.0014, 0.0014), Vector3(0, 0.04, 0.0003), "#b03028 r0.8", _card)
-		_line("THE SYSTEM", 0.013, 0.05, ink)
-		_line("1. By the glass, left to right, as the sky goes\nin the evening: amber, ruby, violet, cobalt, moon.", 0.0072, 0.026, ink)
-		_line("2. By how hard it would be to catch.\nTop: it GOES. Middle: it FLOWS. Bottom: it STAYS.", 0.0072, 0.002, ink)
-		_line("3. Of two, the shorter name stands on the left.\nLong names like to lean on something.", 0.0072, -0.022, ink)
-		_line("There is no 4. I checked.  L.", 0.0115, -0.047, Color("25356b"), "hand")
+		_line("SHELVING STOCK", 0.013, 0.05, ink)
+		_line("The color of the glass shows the bay.\nAmber: throat and chest. Ruby: tonics.\nViolet: sleep. Cobalt: skin. Milk: stomach.", 0.0072, 0.022, ink)
+		_line("Top shelf: oils. Middle shelf: liquids.\nBottom shelf: dry goods.", 0.0072, -0.012, ink)
+		_line("Each shelf is in alphabetical order,\nleft to right.", 0.0072, -0.038, ink)
 		return
 	var it: Dictionary = _all[at - 1]
 	var tint := Color(HospitalPharmacy.GLASS[int(it.color)]).darkened(0.25 if int(it.color) == 4 else 0.0).to_html(false)
 	box(Vector3(CARD.x, 0.0035, 0.0014), Vector3(0, 0.032, 0.0003), "#%s r0.8" % tint, _card)
 	_line(String(it.name).to_upper(), minf(0.015, 0.29 / String(it.name).length()), 0.046, ink)
-	_line("GLASS: %s      IT %s" % [HospitalPharmacy.GLASS_NAMES[int(it.color)].to_upper(), HospitalPharmacy.ROW_NAMES[int(it.row)]], 0.0092, 0.016, ink)
-	_line("LETTERS: %d" % HospitalPharmacy.letters(it.name), 0.0092, 0.0, ink)
+	_line("BAY: %s (%s)" % [HospitalPharmacy.bay_name(int(it.color)).to_upper(), HospitalPharmacy.GLASS_NAMES[int(it.color)].to_upper()], 0.0088, 0.016, ink)
+	_line("SHELF: %s" % ["BOTTOM, DRY GOODS", "MIDDLE, LIQUIDS", "TOP, OILS"][int(it.row)], 0.0088, 0.0, ink)
 	var words_of := String(it.card)
 	if words_of.length() > 30:
 		words_of = HospitalPharmacy.broken(words_of)

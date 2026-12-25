@@ -12,8 +12,8 @@ const PIXELS := 2048.0
 const DEEP := 0.022 # The frame, in meters.
 const WIDE := 0.02
 const MOUNT := 0.055
-const CARD := Vector2(0.25, 0.082)
-const CARD_GAP := 0.035
+const CARD := Vector2(0.32, 0.105)
+const CARD_GAP := 0.03
 const NEAR := 0.42 # No closer than this to look at a small one.
 
 ## Which picture, by its name in tools/hospital/prints.py.

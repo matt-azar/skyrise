@@ -1,6 +1,6 @@
 class_name HospitalChildrenBook
 extends HospitalChildrenProp
-## "Who Counts the Lamb?", written and painted by Nurse Bell. Eight pages in four pairs,
+## "Lamb Counts to Eight", written and painted by Nurse Bell. Eight pages in four pairs,
 ## drawn by tools/hospital/children_art.py. It lies with the top of its cover toward -Z.
 
 const PAGE := 0.2
@@ -40,8 +40,9 @@ func _ready() -> void:
 	_back.rotation = Vector3(PI / 2.0, 0, PI)
 	_book.hide()
 	var up := _book.basis.y
-	_station = station("Read “Who Counts the Lamb?”", "[A] [D]  Turn the page      [Esc]  Put down", Vector3(PAGE, 0.05, PAGE), Vector3(0, 0.025, 0), HELD_AT + up * 0.34, HELD_AT)
+	_station = station("Read “Lamb Counts to Eight”", "[A] [D]  Turn the page      [Esc]  Put down", Vector3(PAGE, 0.05, PAGE), Vector3(0, 0.025, 0), HELD_AT + up * 0.34, HELD_AT)
 	_station.event_name = &"item_read"
+	_station.field_of_view = 46.0
 	_station.pressed.connect(_on_pressed)
 	_station.began.connect(func() -> void:
 		spread = 0

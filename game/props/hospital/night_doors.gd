@@ -73,9 +73,9 @@ func _stock(food: String, at: Vector3) -> void:
 	var shown := HospitalNightFood.make(food)
 	shown.position = at
 	add_child(shown)
-	var take := handle("Take the " + shown.title.to_lower().trim_suffix(", no butter"), shown.size + Vector3(0.03, 0.03, 0.03), at + Vector3(0, 0.05, 0), func(_player: Player) -> void: pass)
+	var take := handle("Take the " + shown.title.to_lower(), shown.size + Vector3(0.03, 0.03, 0.03), at + Vector3(0, 0.05, 0), func(_player: Player) -> void: pass)
 	if food == "lunch":
-		take.prompt = "Take the lunch marked LUNCH"
+		take.prompt = "Take Mr. Lindqvist's lunch"
 	take.used.connect(func(player: Player) -> void:
 		shown.visible = false
 		HospitalNight.allow(take, false)

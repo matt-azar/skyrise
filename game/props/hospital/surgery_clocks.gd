@@ -3,7 +3,7 @@ extends Prop
 ## Three dials for elapsed time, each with a lever that starts and stops it and a
 ## button that sets it back. The origin is on the wall at their middle.
 
-const NAMES: Array[String] = ["OPERATION", "ANESTHESIA", "TEA"]
+const NAMES: Array[String] = ["OPERATION", "ANESTHESIA", "STERILIZER"]
 const APART := 0.42
 
 var elapsed: Array[float] = [0.0, 0.0, 0.0]

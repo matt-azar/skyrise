@@ -10,36 +10,34 @@ const REACH := 2.0
 const NEAR := 0.45 ## Something small this near to the spot counts, though it stops no ray.
 const DUCK := -16.0 ## The rest of the world while listening, in decibels.
 const PRESSED := Vector3(0.05, -0.13, -0.42)
-const ENOUGH := 10 ## Different things heard, for a line on the chart.
 
 ## What is behind a wall, by the room's id in data/floors/hospital.json.
 const ROOMS: Dictionary[String, Array] = {
-	"lobby": ["lobby", "Somebody is typing your name, and taking care over it."],
-	"passage": ["hollow", "A corridor, holding its breath for someone to pass."],
-	"pharmacy": ["pharmacy", "A pestle, going round and round."],
-	"ward": ["ward", "Ten people asleep, taking turns."],
-	"night_room": ["night", "The switchboard, saying good evening to itself."],
-	"old_theater": ["theater", "Applause. From 1889, by the sound of it."],
-	"surgery": ["surgery", "Somebody humming as they work. It is going well."],
-	"children": ["children", "A music box, winding down and not minding."],
-	"lab": ["lab", "Something bubbling that was asked not to."],
-	"consulting": ["books", "Dr. Farrow, looking for something under some papers."],
-	"xray": ["xray", "Sixty cycles, and a great deal of patience."],
-	"film_room": ["xray", "Light boxes, humming one note between them."],
-	"darkroom": ["darkroom", "A drip in the dark, keeping excellent time."],
+	"lobby": ["lobby", "A typewriter."],
+	"passage": ["hollow", "No sound."],
+	"pharmacy": ["pharmacy", "A mortar and pestle."],
+	"ward": ["ward", "Patients breathing."],
+	"night_room": ["night", "The switchboard."],
+	"old_theater": ["hollow", "No sound."],
+	"surgery": ["pipes", "Water in the pipes."],
+	"children": ["children", "A music box."],
+	"lab": ["lab", "A liquid boiling."],
+	"consulting": ["hollow", "No sound."],
+	"xray": ["xray", "An electrical hum."],
+	"film_room": ["xray", "An electrical hum."],
+	"darkroom": ["darkroom", "A dripping tap."],
 }
 ## What other things sound like, by words in their names.
 const THINGS: Array[Array] = [
-	[["phone", "switchboard"], "line", "Very small conversations, miles of them."],
-	[["bed", "couch", "bunk", "cot"], "company", "Somebody was here. The warmth has a pulse."],
-	[["bear", "doll", "toy", "rabbit", "horse", "duck"], "heart", "Very small, and very sure of itself."],
-	[["sink", "tap", "tub", "basin", "radiator", "pipe", "boiler", "kettle", "water"], "pipes", "Water, on its way to somebody."],
-	[["book", "chart", "card", "file", "paper", "document", "shelves"], "books", "Pages. Somebody reading under their breath."],
-	[["lamp", "light", "xray", "machine", "sign", "speaker"], "xray", "Electricity, waiting to be asked."],
-	[["globe"], "sea", "The sea. All of them."],
-	[["skeleton", "bone", "model", "head"], "hollow", "Nothing, and he is quite content with it."],
-	[["chair", "stool", "bench", "seat"], "wood", "A chair, remembering people."],
-	[["scale", "stand", "trolley", "cart", "steel", "tray", "rail"], "metal", "Steel, still ringing from breakfast."],
+	[["phone", "switchboard"], "line", "Voices on the line."],
+	[["bed", "couch", "bunk", "cot"], "metal", "Springs."],
+	[["bear", "doll", "toy", "rabbit", "horse", "duck"], "hollow", "No sound."],
+	[["sink", "tap", "tub", "basin", "radiator", "pipe", "boiler", "kettle", "water"], "pipes", "Water in the pipes."],
+	[["lamp", "light", "xray", "machine", "sign", "speaker"], "xray", "An electrical hum."],
+	[["globe"], "hollow", "No sound."],
+	[["skeleton", "bone", "model", "head"], "hollow", "No sound."],
+	[["chair", "stool", "bench", "seat"], "wood", "Wood."],
+	[["scale", "stand", "trolley", "cart", "steel", "tray", "rail"], "metal", "Metal."],
 ]
 
 var is_listening := false
@@ -156,8 +154,8 @@ func _process(delta: float) -> void:
 	_play(hearing)
 	if not hearing.is_empty():
 		Sounds.play(_player, "hospital_consulting_pat", Vector3(0, 1.5, -0.3), -20.0, 1.3)
-	Captions.say(self, words)
-	_remember(words)
+	if not words.is_empty():
+		Captions.say(self, words)
 
 
 ## What is at the end of the tube: a sound's whole name and the words for it.
@@ -169,9 +167,9 @@ func listen() -> Array:
 	var down := asin(clampf(-eye.basis.z.y, -1.0, 1.0))
 	if hit.is_empty() or down < -1.22 and (hit.normal as Vector3).y > 0.7:
 		if down < -0.95:
-			return _heard("heart", "You. Still going.")
+			return _heard("heart", "Your heart.")
 		var close := _listened_near(eye.origin - eye.basis.z * 1.0)
-		return close if not close.is_empty() else ["", "Nothing there but air. Hold it to something."]
+		return close if not close.is_empty() else ["", "No sound."]
 	var node := hit.collider as Node
 	var at: Vector3 = hit.position
 	var above := node
@@ -189,17 +187,17 @@ func _by_kind(node: Node, at: Vector3, hit: Dictionary) -> Array:
 	var above := node
 	while above != null:
 		if above is Elevator:
-			return _heard("shaft", "Cables, and forty floors on the way up.")
+			return _heard("shaft", "Elevator cables.")
 		if above is Door:
 			var beyond := _room_at(at - (hit.normal as Vector3) * 0.5)
-			return _heard(ROOMS[beyond][0], ROOMS[beyond][1]) if ROOMS.has(beyond) else _heard("hollow", "The other side of a door.")
+			return _heard(ROOMS[beyond][0], ROOMS[beyond][1]) if ROOMS.has(beyond) else _heard("hollow", "No sound.")
 		if above is Hands.Dropped:
-			return _heard("hollow", "It has nothing to add.")
+			return _heard("hollow", "No sound.")
 		above = above.get_parent()
 	if _is_glass(hit):
 		var outside := _room_at(at - (hit.normal as Vector3) * 0.5)
 		if outside.is_empty():
-			return _heard("window", "Wind, and a great many streets.")
+			return _heard("window", "Wind and traffic.")
 	if node is Prop or node is Interactable or _thing_name(node) != "":
 		var name_ := _thing_name(node)
 		for kind: Array in THINGS:
@@ -209,19 +207,19 @@ func _by_kind(node: Node, at: Vector3, hit: Dictionary) -> Array:
 		var behind := _room_at(at - (hit.normal as Vector3) * 0.4)
 		if absf((hit.normal as Vector3).y) < 0.3 and behind != _room_at(_player.camera.global_position) and ROOMS.has(behind):
 			return _heard(ROOMS[behind][0], ROOMS[behind][1]) # A picture, with a wall behind it.
-		return _heard("wood", "Wood, settling a little further into the night.")
+		return _heard("wood", "Wood.")
 	var way: Vector3 = hit.normal
 	if way.y > 0.7:
-		return _heard("fair", "Thirty-eight. A merry-go-round, a long way down.")
+		return _heard("fair", "Music on the floor below.")
 	if way.y < -0.7:
-		return _heard("airport", "Forty. A chime, and somebody's suitcase.")
+		return _heard("airport", "An announcement on the floor above.")
 	var room := _room_at(at - way * 0.6)
 	if ROOMS.has(room):
 		return _heard(ROOMS[room][0], ROOMS[room][1])
 	var spot := _on_floor(at - way * 0.6)
 	if absf(spot.x) < 8.0 and spot.z > -5.0 and spot.z < 1.3:
-		return _heard("shaft", "Cables, and forty floors on the way up.")
-	return _heard("window", "Brick, and then the weather.")
+		return _heard("shaft", "Elevator cables.")
+	return _heard("window", "Wind.")
 
 
 static func _heard(sound: String, told: String) -> Array:
@@ -231,7 +229,7 @@ static func _heard(sound: String, told: String) -> Array:
 func _told(node: Node) -> Array:
 	var sound := String(node.get_meta(&"heard", ""))
 	var told := String(node.get_meta(&"heard_words", ""))
-	return [sound, told if not told.is_empty() else "Something, going about its business."]
+	return [sound, told if not told.is_empty() else ""]
 
 
 ## The nearest thing that can be heard within reach of a spot.
@@ -291,19 +289,6 @@ func _play(sound: String) -> void:
 	_now.volume_db = -30.0
 	_player.camera.add_child(_now)
 	_now.play()
-
-
-func _remember(line: String) -> void:
-	var hospital := Hospital.of(self)
-	if hospital == null or hearing.is_empty():
-		return
-	var all: Dictionary = hospital.memory.get("consulting_heard", {})
-	if all.has(line):
-		return
-	all[line] = true
-	hospital.memory["consulting_heard"] = all
-	if all.size() == ENOUGH:
-		hospital.remark("Listened to ten things. All of them were alive.")
 
 
 func _duck(volume: float) -> void:

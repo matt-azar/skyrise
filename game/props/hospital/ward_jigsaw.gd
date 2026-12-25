@@ -52,7 +52,6 @@ func _ready() -> void:
 	_station.began.connect(func() -> void:
 		if is_done():
 			_station.say_hint("[Q]  Break it up      [Esc]  Leave it whole")
-			Captions.say(self, "This ward, at night. Nine of the beds are empty. In the other, somebody small is waving.")
 			return
 		_frame.show()
 		_show_cursor())
@@ -204,10 +203,9 @@ func attempt() -> void:
 	_frame.hide()
 	sound("penthouse_bedroom_puzzle_done", Vector3(0, TOP, 0), -10.0)
 	_station.say_hint("[Q]  Break it up      [Esc]  Leave it whole")
-	Captions.say(self, "Finished. It is this ward, at night. Nine of the beds are empty. In the other, somebody small is waving.", 7.0)
 	var hospital := Hospital.of(self)
 	if hospital != null:
-		hospital.remark("Finished the ward's jigsaw. All pieces present.")
+		hospital.remark("Finished the jigsaw puzzle.")
 
 
 func _break_up() -> void:

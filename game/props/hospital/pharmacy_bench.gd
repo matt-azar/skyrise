@@ -3,7 +3,7 @@ extends Prop
 ## The compounding bench. A prescription is pinned up at its left end and its parts laid
 ## out, and then the work goes along the bench: weigh, grind, pour, stir, and press, fold,
 ## spread or bottle. It can be left at any step and taken up again. Nothing can be
-## spoiled: a medicine that is a little off gets a second label.
+## spoiled.
 
 const TOP := 0.92
 const BALANCE := Vector3(-1.12, TOP, -0.02)
@@ -173,11 +173,11 @@ func _use(player: Player) -> void:
 		lay_out(dish.parts)
 		Hands.of(player).discard()
 	if job.is_empty() and dish != null:
-		Captions.say(self, "Good ingredients, and no prescription. There are some on the spike.")
+		Captions.say(self, "There is no prescription here. Take one from the spike at the hatch.")
 		return
 	var gone := missing()
 	if not gone.is_empty():
-		Captions.say(self, "%s. Still wanted: %s." % [about().name, ", ".join(PackedStringArray(gone))], 5.0)
+		Captions.say(self, "%s. Still needed: %s." % [about().name, ", ".join(PackedStringArray(gone))], 5.0)
 		return
 	_station.use(player)
 
@@ -200,16 +200,16 @@ func lay_out(parts: Array[String]) -> void:
 			used += 1
 	sound("hospital_pharmacy_set", _parts.position, -6.0, 1.2)
 	if used < parts.size():
-		Captions.say(self, "What was not needed goes back in its drawer. It knows the way.")
+		Captions.say(self, "The parts that were not needed have been put back.")
 	_set_out()
 
 
 func _on_began() -> void:
 	if job.is_empty():
 		pin_up("practice")
-		Captions.say(self, "Nobody has ordered anything. Sugar water, then, for practice.")
+		Captions.say(self, "There is no prescription. You can practice with sugar and water.")
 	elif not missing().is_empty():
-		Captions.say(self, "Still wanted: %s." % ", ".join(PackedStringArray(missing())))
+		Captions.say(self, "Still needed: %s." % ", ".join(PackedStringArray(missing())))
 		_station.leave.call_deferred()
 		return
 	_begin_step()
@@ -335,7 +335,7 @@ func _prompt(player: Player) -> String:
 		return "Lay out the parts"
 	if missing().is_empty():
 		return ("Begin the " if at == 0 else "Go on with the ") + String(about().name).to_lower()
-	return "See what is still wanted"
+	return "See what is still needed"
 
 
 func set_weight(which: int, on: bool) -> void:
@@ -376,13 +376,14 @@ func is_level() -> bool:
 func tip() -> void:
 	var step: Array = steps()[at]
 	if _load < 0.15:
-		Captions.say(self, "Pour some out first.")
+		Captions.say(self, "Pour some first.")
 		return
 	amounts[step[1]] = _load
 	if step[0] == "weigh":
 		sound("hospital_pharmacy_scoop", MORTAR, -5.0)
 		var good := absf(_load - float(step[2])) < 0.3
-		Captions.say(self, "Level, and right. Into the mortar." if good and is_level() else "Into the mortar." if good else "Into the mortar. Near enough to be kind.")
+		if not good:
+			Captions.say(self, "That was %.1f measures of %s. The prescription asks for %d." % [_load, step[1], int(step[2])])
 	else:
 		sound("hospital_pharmacy_drop", GLASS, -8.0)
 	_load = 0.0
@@ -456,7 +457,6 @@ func _circle(delta: float, held: bool) -> void:
 	if _effort >= 1.0 and not _busy:
 		_grinding.stop()
 		sound("hospital_pharmacy_note", MORTAR, -10.0, 1.5)
-		Captions.say(self, "One color all the way through." if stirs else "Fine as flour.")
 		_next()
 
 
@@ -561,7 +561,6 @@ func _finish_job() -> void:
 		return
 	var player := _station.player
 	var id := job
-	var off := how_off()
 	var own := is_visitors
 	job = ""
 	is_visitors = false
@@ -576,7 +575,6 @@ func _finish_job() -> void:
 		glass.verb = "Drink"
 		glass.on_use = func(by: Player) -> void:
 			Sounds.play(by, "greenhouse_sip", Vector3(0, 1.5, 0), -4.0)
-			Captions.say(by, "Sweet. Medicinally, nothing. You feel slightly better anyway.")
 			Hands.of(by).discard()
 		Hands.of(player).take(glass)
 		return
@@ -586,27 +584,13 @@ func _finish_job() -> void:
 	for child: Node in plain.get_children():
 		if child is Label3D:
 			child.queue_free()
-	plain.data["off"] = off
 	plain.data["visitor"] = own
 	Hands.of(player).take(plain)
-	Captions.say(self, "Made up. Now a label, at the typewriter on Mr. Lindqvist's desk.", 4.5)
+	Captions.say(self, "It needs a label. Use the typewriter on the desk.", 4.5)
 
 
 func about_of(id: String) -> Dictionary:
 	return Hospital.medicine(id)
-
-
-## What Lindqvist would say about how it was measured, or "".
-func how_off() -> String:
-	var parts: Dictionary = about().parts
-	var worst := 0.0
-	var said := ""
-	for part_of: String in parts:
-		var by := (float(amounts.get(part_of, parts[part_of])) - float(parts[part_of])) / float(parts[part_of])
-		if absf(by) > 0.2 and absf(by) > worst:
-			worst = absf(by)
-			said = ("GENEROUS WITH THE %s." if by > 0.0 else "SHY WITH THE %s.") % part_of.to_upper()
-	return said
 
 
 # --- What it all looks like
@@ -696,9 +680,10 @@ func _write_sheet() -> void:
 		if got:
 			words("x", 0.024, Vector3(0.092, y + 0.002, 0.002), Color("b03028"), "hand", _sheet)
 		y -= 0.028
-	var form := {"lozenges": "Press in lozenges.", "powders": "Fold in papers.", "ointment": "Work on the marble.", "drops": "Stir, and bottle small."}.get(String(about().form), "Stir, and bottle.") as String
+	var form := {"lozenges": "Press in lozenges.", "powders": "Fold in papers.", "ointment": "Mix on the slab.", "drops": "Stir, and bottle small."}.get(String(about().form), "Stir, and bottle.") as String
 	words(form, 0.021, Vector3(0, -0.075, 0.002), HospitalPharmacy.INK, "hand", _sheet)
-	words("E. Farrow, M.D." if job != "practice" else "no one, M.D.", 0.022, Vector3(0.02, -0.112, 0.002), Color("25356b"), "script", _sheet)
+	if job != "practice":
+		words("E. Farrow, M.D.", 0.022, Vector3(0.02, -0.112, 0.002), Color("25356b"), "script", _sheet)
 
 
 func _rest_weights() -> void:
@@ -949,17 +934,13 @@ func _make_slab() -> void:
 	}), Vector3.ZERO, _spatula)
 
 
-## Goes to a moment, for pictures: a medicine at one of its steps, or the wall done
-## and the sea open.
+## Goes to a moment, for pictures: a medicine at one of its steps, or the wall done.
 func moment(medicine: String, step := 0, done := 0.0) -> void:
 	if medicine == "finished":
 		var wall := HospitalPharmacyWall.of(self)
 		for id: String in wall.order():
 			if step == 0 or wall.home_of(id) < 13:
 				wall.put(id, wall.home_of(id))
-		var drawers := get_parent().get_node(^"PharmacyDrawers") as HospitalPharmacyDrawers
-		for name_of: String in ["sea, the", "chamomile", "glass beads"]:
-			drawers.open(drawers.find(name_of))
 		return
 	pin_up(medicine)
 	for part_of: String in about().parts:

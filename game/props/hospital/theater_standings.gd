@@ -31,7 +31,6 @@ func _ready() -> void:
 		var label := words(String(cut[2]), 0.034, at, Color("170b06"), "serif_bold")
 		label.rotation = Vector3(-PI / 2.0, deg_to_rad(cut[0]), 0)
 		label.visibility_range_end = 5.0
-	Hospital.listen_to(pivot(_at(6.0, 3, 0.1) + Vector3(0, 0.5, 0)), "loop_hospital_theater_breath", "The empty row is breathing. Evenly. There is nothing wrong with it.")
 
 
 func _at(angle: float, row: int, behind: float) -> Vector3:

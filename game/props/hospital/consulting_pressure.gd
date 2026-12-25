@@ -73,7 +73,7 @@ func _ready() -> void:
 		_pins.append(pin)
 	_hiss = loop("loop_hospital_consulting_valve", Vector3(0.2, 0.8, 0.1), -20.0, 6.0)
 	_show(0.0)
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_pipes", "Mercury. It says everything twice as slowly.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_metal", "Metal.")
 
 
 func _begin() -> void:
@@ -134,7 +134,7 @@ func note() -> void:
 	if noted.size() < 2:
 		return
 	write_on_chart("pressure", result())
-	say("pressure_good" if is_good() else "pressure_odd")
+	say("done")
 	_station.say_hint("[S]  Let it down     [Esc]  Take it off")
 
 
@@ -146,8 +146,8 @@ func is_good() -> bool:
 func result() -> String:
 	var line := "%d over %d" % [noted[0], noted[1]]
 	if noted[1] >= noted[0]:
-		return line + ". Upside down, but steady"
-	return line + (", and a good ear for it" if is_good() else ". A generous reading")
+		return line + ". Repeat the reading."
+	return line
 
 
 func _process(delta: float) -> void:

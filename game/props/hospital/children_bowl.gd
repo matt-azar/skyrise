@@ -32,7 +32,7 @@ func _ready() -> void:
 	cylinder(0.026, 0.06, Vector3(0, 0.03, 0), "#17307f r0.25", tin)
 	cylinder(0.0265, 0.012, Vector3(0, 0.063, 0), "#b9bcbc r0.28 m0.85", tin)
 	words("FISH\nFOOD", 0.013, Vector3(0, 0.03, 0.0265), Color("f3e8cc"), "sign", tin).visibility_range_end = 4.0
-	var name_card := words("DR. BRIGHT\nmemory: excellent", 0.014, Vector3(0, 0.032, 0.152), INK, "hand")
+	var name_card := words("DR. BRIGHT", 0.014, Vector3(0, 0.032, 0.152), INK, "hand")
 	name_card.visibility_range_end = 4.0
 	rounded(Vector3(0.12, 0.045, 0.004), 0.002, Vector3(0, 0.032, 0.149), "#f3ecd8 r0.8")
 	handle("Feed the goldfish", Vector3(0.34, 0.26, 0.3), Vector3(0.03, 0.14, 0), func(_by: Player) -> void: feed())
@@ -46,7 +46,6 @@ func feed() -> void:
 		var flake := box(Vector3(0.007, 0.0012, 0.006), Vector3(randf_range(-0.06, 0.06), 0.34 + i * 0.02, randf_range(-0.05, 0.05)), ["#c4622a", "#e6b84a"][i % 2])
 		_flakes.append(flake)
 	_hungry = 9.0
-	say(["Dr. Bright has forgotten you already. No, he has not.", "He eats like somebody with an appointment.", "That is breakfast. It is always breakfast."][fed % 3])
 
 
 func _process(delta: float) -> void:

@@ -76,7 +76,7 @@ func _ready() -> void:
 	paddle.rounded(Vector3(0.09, 0.03, 0.01), 0.003, Vector3(0, -0.008, 0.428), BIRCH)
 	part(paddle.build(), Vector3.ZERO, _rod)
 	_hang(-0.1)
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_metal", "Everybody who ever stood here, added up.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_metal", "Metal.")
 
 
 ## What the visitor weighs, with whatever is in their hands.
@@ -210,7 +210,7 @@ func _measured(tall: float) -> void:
 	height = tall
 	sound("hospital_consulting_pat", _rod.position, 0.0)
 	write_on_chart("measure", result())
-	say("measure_done" if tall > 1.5 else "measure_short")
+	say("done")
 	_station.say_hint("[Esc]  Step off")
 
 

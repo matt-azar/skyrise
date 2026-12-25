@@ -124,7 +124,7 @@ func let_go() -> void:
 		else:
 			touches += 1
 			note("hospital_surgery_gear_slip", -8.0)
-			said.emit("Too small. It turns and nobody hears about it." if carried == 0 else "Too big. It will not go down on its post.")
+			said.emit("This wheel is too small." if carried == 0 else "This wheel is too large.")
 	carried = -1
 	_place()
 
@@ -145,7 +145,7 @@ func solve() -> void:
 
 
 func words_when_done() -> String:
-	return "Tick, tock. As even as anybody's."
+	return "The heart is beating evenly."
 
 
 ## Keeps his works going round, with the door open and after.
@@ -172,15 +172,15 @@ func _judge(off: float) -> void:
 		phase = 2
 		_finish()
 	elif even > 0:
-		said.emit("That's it. Leave it there.")
+		said.emit("The beat is even. Hold it there.")
 	else:
-		said.emit("Move left and right. Listen: it should not limp." if off > 0.3 else "Nearly. A hair more.")
+		said.emit("Move left or right to even the beat.")
 
 
 func _fit() -> void:
 	phase = 1
 	note("hospital_surgery_gear", -6.0)
-	said.emit("It fits. Now move left and right until it ticks evenly.")
+	said.emit("The wheel fits. Move left or right to even the beat.")
 
 
 func _place() -> void:

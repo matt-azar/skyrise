@@ -1,7 +1,7 @@
 class_name HospitalNightRadio
 extends Prop
-## The night room's radio: a switch, and a needle to move along the dial. Between the
-## stations there is the usual rushing, which is also somebody's favorite program.
+## The night room's radio: a switch, and a needle to move along the dial. There is static
+## between the stations.
 
 const DIAL := Vector3(0, 0.43, 0.158)
 const HALF := 0.17 ## How far the needle goes each way, in meters.
@@ -10,7 +10,7 @@ const REACH := 0.2 ## How near a station the needle has to be, where the dial ru
 const STATIONS: Array[Array] = [
 	[-0.72, "loop_hotel_radio_music"], [-0.24, ""], [0.25, "loop_hospital_night_lullaby"], [0.72, "loop_hotel_lib_band"],
 ]
-const LINES := 6
+const LINES := 4
 
 var on := false
 var tuned := 0.25
@@ -58,7 +58,7 @@ func _ready() -> void:
 			sound("switch", DIAL, -14.0)
 		elif event.is_action_pressed(&"extra"):
 			_station.leave())
-	Hospital.listen_to(self, "loop_hospital_night_lullaby", "Very small people, playing very carefully.")
+	Hospital.listen_to(self, "loop_hospital_night_lullaby", "Music.")
 	_set_on(on)
 
 

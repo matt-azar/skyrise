@@ -8,12 +8,12 @@ extends Prop
 const ORDER: Array[String] = ["throat", "heart", "lungs", "stomach", "knee", "close"]
 ## Where each door is: its middle, how far the eyes are above it, and its space.
 const DOORS: Dictionary[String, Dictionary] = {
-	"throat": {"at": Vector3(0, 1.02, -0.495), "size": Vector2(0.11, 0.1), "top": 1.098, "far": 0.27, "prompt": "Operate: a frog in the throat", "again": "Look down his throat again", "hint": "Mouse: move the forceps     Click: close and open them     [Esc]  Step back"},
-	"heart": {"at": Vector3(0.0875, 1.0, -0.28), "size": Vector2(0.155, 0.16), "top": 1.124, "far": 0.36, "prompt": "Operate: an uneven heart", "again": "Work on his heart again", "hint": "Hold a wheel with a click and take it to the empty post     [Esc]  Step back"},
-	"lungs": {"at": Vector3(-0.0875, 1.0, -0.28), "size": Vector2(0.155, 0.16), "top": 1.124, "far": 0.36, "prompt": "Operate: short of breath", "again": "Breathe with him again", "hint": "Hold a click or Space as the lamp rises     Let go as it falls     [Esc]  Step back"},
-	"stomach": {"at": Vector3(0, 1.0, -0.1), "size": Vector2(0.33, 0.16), "top": 1.124, "far": 0.37, "prompt": "Operate: butterflies in the stomach", "again": "Look in his stomach again", "hint": "Mouse: move the forceps     Click: close and open them     [Esc]  Step back"},
-	"knee": {"at": Vector3(0.11, 0.97, 0.58), "size": Vector2(0.13, 0.12), "top": 1.062, "far": 0.29, "prompt": "Operate: a rattle in the knee", "again": "Look in his knee again", "hint": "Mouse: move the forceps     Click: close and open them     [Esc]  Step back"},
-	"close": {"at": Vector3(0, 1.122, 0.1), "size": Vector2(0.2, 0.09), "top": 1.122, "far": 0.27, "prompt": "Close with four stitches", "again": "Stitch him again", "hint": "Hold a click at a mark below the seam, cross it, and let go above     [Esc]  Step back"},
+	"throat": {"at": Vector3(0, 1.02, -0.495), "size": Vector2(0.11, 0.1), "top": 1.098, "far": 0.27, "prompt": "Clear the throat", "again": "Clear the throat again", "hint": "Mouse: move the forceps     Click: close and open them     [Esc]  Step back"},
+	"heart": {"at": Vector3(0.0875, 1.0, -0.28), "size": Vector2(0.155, 0.16), "top": 1.124, "far": 0.36, "prompt": "Repair the heart", "again": "Repair the heart again", "hint": "Hold a wheel with a click and take it to the empty post     [Esc]  Step back"},
+	"lungs": {"at": Vector3(-0.0875, 1.0, -0.28), "size": Vector2(0.155, 0.16), "top": 1.124, "far": 0.36, "prompt": "Pace the lungs", "again": "Pace the lungs again", "hint": "Hold a click or Space as the lamp rises     Let go as it falls     [Esc]  Step back"},
+	"stomach": {"at": Vector3(0, 1.0, -0.1), "size": Vector2(0.33, 0.16), "top": 1.124, "far": 0.37, "prompt": "Clear the stomach", "again": "Clear the stomach again", "hint": "Mouse: move the forceps     Click: close and open them     [Esc]  Step back"},
+	"knee": {"at": Vector3(0.11, 0.97, 0.58), "size": Vector2(0.13, 0.12), "top": 1.062, "far": 0.29, "prompt": "Clear the knee", "again": "Clear the knee again", "hint": "Mouse: move the forceps     Click: close and open them     [Esc]  Step back"},
+	"close": {"at": Vector3(0, 1.122, 0.1), "size": Vector2(0.2, 0.09), "top": 1.122, "far": 0.27, "prompt": "Stitch the seam", "again": "Stitch the seam again", "hint": "Hold a click at a mark below the seam, cross it, and let go above     [Esc]  Step back"},
 }
 const OPEN := 2.05
 
@@ -30,7 +30,6 @@ var _head: Node3D
 var _tie: Node3D
 var _mustache: Array[Node3D] = []
 var _brows: Array[Node3D] = []
-var _lid_right: Node3D
 var _dish: Dictionary[String, Node3D] = {}
 var _bell: Node3D
 var _breathing: AudioStreamPlayer3D
@@ -51,12 +50,12 @@ func _ready() -> void:
 	HospitalSurgery.bar(_bell, [Vector3.ZERO, Vector3(0, 0.05, 0), Vector3(0.012, 0.062, 0)], 0.002, HospitalSurgery.BRASS)
 	lathe([Vector2(0.0, 0.0), Vector2(0.017, 0.0), Vector2(0.0145, 0.006), Vector2(0.009, 0.016), Vector2(0.0, 0.021)], Vector3(0.014, 0.043, 0), HospitalSurgery.BRASS, _bell)
 	_breathing = loop("loop_hospital_surgery_breath", Vector3(0, 1.15, -0.5), -20.0, 7.0)
-	handle("Give him everything back", Vector3(0.09, 0.09, 0.12), Vector3(0.23, 1.0, 0.2), func(_player: Player) -> void: _again())
+	handle("Reset the practice patient", Vector3(0.09, 0.09, 0.12), Vector3(0.23, 1.0, 0.2), func(_player: Player) -> void: _again())
 	var crank := pivot(Vector3(0.2, 1.0, 0.2))
 	HospitalSurgery.bar(crank, [Vector3.ZERO, Vector3(0.024, 0, 0)], 0.003, HospitalSurgery.BRASS)
 	HospitalSurgery.cut(crank, [Vector2(-0.018, -0.008), Vector2(0.018, -0.008), Vector2(0.022, 0.0), Vector2(0.018, 0.008), Vector2(-0.018, 0.008), Vector2(-0.022, 0.0)], 0.003, HospitalSurgery.BRASS, Vector3(0.026, 0, 0), Vector3(0, PI / 2, 0))
 	remember()
-	Hospital.listen_to(self, "loop_hospital_surgery_breath", "Clockwork, bellows, and somebody humming who isn't there.")
+	Hospital.listen_to(self, "loop_hospital_surgery_breath", "Clockwork and bellows.")
 	_show()
 
 
@@ -105,7 +104,6 @@ func to_dish(id: String) -> void:
 			HospitalSurgery.keep(self, "moth", true)
 			sound("hospital_surgery_flutter", Vector3(0.2, 1.3, 0.5), -10.0)
 			_show_moth()
-			Captions.say(self, "The moth goes straight up to the lamp.")
 		_:
 			if id == "key":
 				key_taken = false
@@ -126,6 +124,8 @@ func pose_for_picture(id: String, moment: float) -> void:
 			bag.threaded = 6 if moment < 2.0 else 8
 			bag.closed = 0.0 if moment < 2.0 else moment - 2.0
 			bag.hand = Vector2(0.02, 0.03)
+			bag._forceps.hide()
+			bag._draw()
 			return
 		lift.hand = lift.middle(moment)
 		lift._along = moment
@@ -219,7 +219,7 @@ func _begin(id: String) -> void:
 		HospitalSurgeryScreen.speak(self, id)
 	var lamp := HospitalSurgery.other(self, "Lamp") as HospitalSurgeryLamp
 	if lamp != null and not lamp.is_over(global_position):
-		Captions.say(self, "It would be easier with the great lamp over him.")
+		Captions.say(self, "The operating lamp is not aimed at the patient.")
 
 
 func _end(id: String) -> void:
@@ -239,7 +239,7 @@ func _done(id: String) -> void:
 	if all:
 		_was_done = true
 	else:
-		HospitalSurgeryScreen.speak(self, "done_%d" % (1 + done.size() % 4))
+		HospitalSurgeryScreen.speak(self, "done_%d" % (1 + done.size() % 2))
 	await get_tree().create_timer(2.6, false).timeout
 	if not is_inside_tree():
 		return
@@ -249,20 +249,15 @@ func _done(id: String) -> void:
 		_well()
 
 
-## Everything is done: a waltz from somewhere in his chest, and a wink when nobody looks.
+## Everything is done: the music box in his chest plays.
 func _well() -> void:
 	sound("hospital_surgery_waltz", Vector3(0, 1.1, -0.2), -6.0)
 	HospitalSurgeryScreen.speak(self, "finished")
 	var hospital := Hospital.of(self)
 	if hospital != null:
-		hospital.remark("Operated on Mr. Pemberton. He is sleeping well.")
+		hospital.remark("Completed all six practice operations.")
 		hospital.tell(&"operated")
-		hospital.when_unseen(self, Vector3(0, 1.1, -0.66), func() -> void: _wink(true))
 	fact("hospital_operation")
-
-
-func _wink(now: bool) -> void:
-	_lid_right.rotation.x = -1.2 if now and is_well() else 0.0
 
 
 ## Wound back to the start, with everything where it was.
@@ -282,7 +277,6 @@ func _again() -> void:
 		butterfly.hide_away()
 	for id: String in ORDER:
 		_remake(id)
-	Captions.say(self, "He swallows it all again. He is used to it.")
 	_show()
 
 
@@ -292,7 +286,6 @@ func _show() -> void:
 	for item: String in _dish:
 		if done.has(_owner_of(item)):
 			_dish[item].set_meta(&"in", true)
-	_wink(is_well() and _lid_right.rotation.x < -0.5)
 	_show_dish()
 
 
@@ -384,9 +377,9 @@ func _make_door(id: String) -> void:
 	var middle := Vector3(at.x, place.top, at.z)
 	var size: Vector2 = place.size
 	var far: float = place.far
-	var spot := station(place.prompt, place.hint, Vector3(size.x, 0.07, size.y), middle + Vector3(0, 0.03, 0), middle + Vector3(0, far * 0.96, far * 0.3), middle + Vector3(0, -0.05, 0.0))
+	var spot := station(place.prompt, place.hint, Vector3(size.x, 0.07, size.y), middle + Vector3(0, 0.03, 0), middle + Vector3(0, far * 1.0, far * 0.1), middle + Vector3(0, -0.05, 0.0))
 	spot.name = id.capitalize()
-	spot.field_of_view = 40.0
+	spot.field_of_view = 30.0 if id == "close" else 25.0
 	spot.began.connect(_begin.bind(id))
 	spot.finished.connect(_end.bind(id))
 	spot.pressed.connect(_on_event.bind(id))
@@ -421,7 +414,7 @@ func _make_door(id: String) -> void:
 		ball(0.006, edge + Vector3(0, 0.01, 0), HospitalSurgery.BRASS, made)
 		rounded(Vector3(0.056, 0.0016, 0.017), 0.0006, Vector3(0, 0.005, 0), HospitalSurgery.ENAMEL, made)
 		HospitalSurgery.weld(made)
-		var plate := words(["", "STOMACH", "KEEP DRY"][i + 1] if id == "stomach" else id.to_upper(), 0.0105, Vector3(0, 0.0065, 0), Color("17307f"), "sign", made)
+		var plate := words(id.to_upper() if i == 0 else "OPEN BOTH", 0.0105, Vector3(0, 0.0065, 0), Color("17307f"), "sign", made)
 		plate.rotation.x = -PI / 2
 		lid.set_meta(&"axis", lids[i][3])
 		lid.set_meta(&"way", lids[i][4])
@@ -470,8 +463,6 @@ func _make_head() -> void:
 		var lid := pivot(Vector3(side * 0.034, 0.03, 0.0805), _head) # Brass eyelids, hinged above
 		HospitalSurgery.add(lid, Shapes.sphere(Vector3(0.038, 0.024, 0.017), Blocks.material("#b5783f r0.25"), 18), Vector3(0, -0.012, 0.002), Vector3(0, side * 0.38, 0))
 		HospitalSurgery.bar(lid, [Vector3(-0.016, -0.0165, 0.004), Vector3(0, -0.0205, 0.0095), Vector3(0.016, -0.0165, 0.004)], 0.0011, "#2c1a10 r0.5", 5)
-		if side > 0.0:
-			_lid_right = lid
 	HospitalSurgery.bar(still, [Vector3(-0.024, -0.062, 0.083), Vector3(0, -0.066, 0.09), Vector3(0.024, -0.062, 0.083)], 0.0016, "#6e3c18 r0.4", 6) # Mouth
 	HospitalSurgery.weld(still)
 	_tie = pivot(Vector3(0, 1.139, -0.408))
@@ -492,8 +483,6 @@ func _make_dish() -> void:
 		spot.add_child(model)
 		_dish[item[0]] = spot
 	handle("Wind the frog", Vector3(0.08, 0.06, 0.08), Vector3(0, 0.02, 0), func(_player: Player) -> void: _hop(), _dish["frog"])
-	handle("Look at the teaspoon", Vector3(0.1, 0.05, 0.06), Vector3(0, 0.02, 0), func(_player: Player) -> void:
-		Captions.say(self, "HALE MEMORIAL CAFETERIA. DO NOT REMOVE."), _dish["spoon"])
 	handle("Take the small key", Vector3(0.09, 0.05, 0.06), Vector3(0, 0.02, 0), func(player: Player) -> void:
 		key_taken = true
 		_show_dish()

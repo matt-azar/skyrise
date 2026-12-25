@@ -2,9 +2,6 @@ class_name HospitalConsultingPipe
 extends Held
 ## A briar pipe with soap in it.
 
-const REPLIES: Array[String] = ["Bubbles. He gave up the other thing in 1949.", "", "", "One of them seems to have somewhere to be.", ""]
-
-var _puffs := 0
 var _bubbles: CPUParticles3D
 
 
@@ -53,7 +50,3 @@ func _puff(player: Player) -> void:
 	Sounds.play(player, "hospital_consulting_bubble", Vector3(0, 1.5, -0.3), -8.0, randf_range(0.85, 1.2))
 	_bubbles.restart()
 	_bubbles.emitting = true
-	var reply := REPLIES[_puffs % REPLIES.size()]
-	_puffs += 1
-	if not reply.is_empty():
-		Captions.say(self, reply)

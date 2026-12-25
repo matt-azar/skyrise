@@ -1,19 +1,89 @@
 {
   "about": "Dr. Josiah Hale and Mrs. Cornelia Hale, on wax cylinders in the old operating theater.",
   "lines": {
-    "opening": { "voice": "bm_lewis", "effect": "phone", "speed": 0.92, "text": "On Sleep. A lecture, with lantern views, by Josiah Hale. Good evening. Be so kind as to turn down the gas." },
-    "gas_down": { "voice": "bm_lewis", "effect": "phone", "speed": 0.92, "text": "Thank you. Cornelia, my dear. The lantern, if you would." },
-    "lime_white": { "voice": "bm_lewis", "effect": "phone", "speed": 0.92, "text": "There. The brightest thing in the city, and my wife makes it out of chalk and two taps. The first plate, please. The eye." },
-    "plate_eye": { "voice": "bm_lewis", "effect": "phone", "speed": 0.92, "text": "The eye. A beautiful instrument, with one fault. For a third of its life it must be put away. Next, please." },
-    "plate_poppy": { "voice": "bm_lewis", "effect": "phone", "speed": 0.92, "text": "The field poppy. It hangs its head until the morning it is ready, and nobody calls it idle. Next." },
-    "plate_hedgehog": { "voice": "bm_lewis", "effect": "phone", "speed": 0.9, "text": "The hedgehog. Above, in October. Below, until the end of March. He has never yet missed anything he minded missing." },
-    "plate_owls": { "voice": "bm_lewis", "effect": "phone", "speed": 0.9, "text": "Two owls and a probationer. Somebody must sit up, so that the rest need not. Let it be somebody who likes the dark." },
-    "plate_moon": { "voice": "bm_lewis", "effect": "phone", "speed": 0.88, "text": "The moon, photographed from a back garden in New York. It is the only lamp in this hospital that I cannot turn down. The last plate, please." },
-    "plate_clear": { "voice": "bm_lewis", "effect": "phone", "speed": 0.88, "text": "Clear glass. I have nothing further to show you. Swing up the mirror, Cornelia, and find them the other moon." },
-    "moon_found": { "voice": "bm_lewis", "effect": "phone", "speed": 0.84, "text": "Ah. There she is." },
-    "ending": { "voice": "bm_lewis", "effect": "phone", "speed": 0.84, "text": "I have given this lecture forty-one times, and nobody has ever heard the end of it. Listen. Every one of them. That is the whole of my demonstration. Leave the glass lit, my dear. Good night." },
-    "founder_1": { "voice": "bf_lily", "effect": "phone", "speed": 0.94, "text": "This is Cornelia Hale, speaking into a horn, which I am told is the future." },
-    "founder_2": { "voice": "bf_lily", "effect": "phone", "speed": 0.94, "text": "My husband could put anybody to sleep. It was thought a fault in him. I have built a hospital round it." },
-    "founder_3": { "voice": "bf_lily", "effect": "phone", "speed": 0.94, "text": "There will be clean hands, and somebody awake. I do not think it needs to be more complicated than that." }
+    "opening": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "On Sleep. A lecture with lantern views, by Josiah Hale. Good evening. Please turn down the gas."
+    },
+    "gas_down": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "Thank you. Mrs. Hale will now light the lantern."
+    },
+    "lime_white": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "The first plate shows the human eye. Please bring it into focus."
+    },
+    "plate_eye": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "When the lids close, the eye receives almost no light. Darkness is the first condition of sound sleep. The next plate shows a poppy."
+    },
+    "plate_poppy": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.92,
+      "text": "The field poppy opens its flowers early in the morning. Many plants keep hours as regular as our own. The next plate shows a hedgehog."
+    },
+    "plate_hedgehog": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.9,
+      "text": "The hedgehog sleeps from about November until March. Its breathing slows, and it lives on the fat it stored in the autumn. The next plate shows two owls."
+    },
+    "plate_owls": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.9,
+      "text": "Owls hunt at night and sleep by day. A night nurse must do the same, and she needs a dark room and a quiet house. The next plate shows the moon."
+    },
+    "plate_moon": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.88,
+      "text": "This photograph was taken at full moon. On bright nights, the ward blinds should be closed by nine o'clock. The last plate is clear glass."
+    },
+    "plate_clear": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.88,
+      "text": "I shall finish with the glass above us. Please raise the mirror and point the light at the moon in the center."
+    },
+    "moon_found": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.84,
+      "text": "Thank you."
+    },
+    "ending": {
+      "voice": "bm_lewis",
+      "effect": "phone",
+      "speed": 0.84,
+      "text": "The poppies at the rim stand for evening, and the moon stands for midnight. A patient who sleeps well recovers sooner. That is the whole of my lecture. Thank you, and good night."
+    },
+    "founder_1": {
+      "voice": "bf_lily",
+      "effect": "phone",
+      "speed": 0.94,
+      "text": "This is Cornelia Hale, speaking on the fourth of November, 1889."
+    },
+    "founder_2": {
+      "voice": "bf_lily",
+      "effect": "phone",
+      "speed": 0.94,
+      "text": "My husband believed that rest was the best medicine we had to give. This hospital was built with that in mind."
+    },
+    "founder_3": {
+      "voice": "bf_lily",
+      "effect": "phone",
+      "speed": 0.94,
+      "text": "Every ward has a night nurse, and every patient has a bell. We ask visitors to leave by eight o'clock."
+    }
   }
 }

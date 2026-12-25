@@ -34,7 +34,6 @@ func _ready() -> void:
 		if hospital != null:
 			hospital.restored.connect(_missing)
 		_missing())
-	Hospital.listen_to(_here["bear"], "loop_hospital_clock", "A heart, or a very small watch, going steadily.")
 
 
 ## What lies on the machine isn't here too.

@@ -1,7 +1,7 @@
 extends Prop
 ## A penny machine for the hospital's fund. A coin rolls down, and a small tin patient
-## who cannot sleep lies down, and the lamp by the bed goes out. When nobody looks, he
-## sits up again.
+## who cannot sleep lies down, and the lamp by the bed goes out. After a while
+## the clockwork sits him up again.
 
 const LAMP_ON := "#ffd890 r0.4 g2.0"
 const LAMP_OFF := "#6a5a40 r0.5"
@@ -53,31 +53,25 @@ func _give(_by: Player) -> void:
 		_coin.hide()
 		_show()
 		sound("clink", Vector3(0.1, 1.0, 0), -14.0, 1.3))
-	if is_asleep:
-		tween.tween_callback(func() -> void: Captions.say(self, "He is asleep already. It goes to the lamps."))
-	else:
+	if not is_asleep:
 		tween.tween_property(_sleeper, ^"rotation:z", PI / 2.0, 0.9).set_trans(Tween.TRANS_SINE)
 		tween.tween_callback(func() -> void:
 			is_asleep = true
 			sound("click", Vector3(-0.1, 1.2, 0), -14.0, 1.4)
 			_show())
-		tween.tween_interval(0.5)
-		tween.tween_callback(func() -> void: Captions.say(self, "Thank you. That is one night."))
 	tween.tween_callback(func() -> void:
 		_busy = false
 		_wait())
 
 
-## He sits up when nobody is looking.
 func _wait() -> void:
-	var hospital := Hospital.of(self)
-	if hospital == null or not is_asleep:
+	await get_tree().create_timer(20.0, false).timeout
+	if _busy or not is_asleep:
 		return
-	await get_tree().create_timer(25.0, false).timeout
-	hospital.when_unseen(self, Vector3(0, 1.2, 0), func() -> void:
-		if not _busy:
-			is_asleep = false
-			_show())
+	is_asleep = false
+	sound("click", Vector3(-0.1, 1.2, 0), -16.0, 1.2)
+	_bulb.mesh.surface_set_material(0, Blocks.material(LAMP_ON))
+	create_tween().tween_property(_sleeper, ^"rotation:z", 0.0, 1.2).set_trans(Tween.TRANS_SINE)
 
 
 func _show() -> void:

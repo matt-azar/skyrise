@@ -9,16 +9,16 @@ const KIND := "night_food:"
 ## Name, what it does, and what the player finds.
 const ALL: Dictionary[String, Array] = {
 	"cup": ["Empty cup", "", ""],
-	"coffee": ["Coffee", "Drink", "Hot, and strong enough to sit up by itself."],
-	"milk": ["Warm milk", "Drink", "Warm milk. The room gets a little further away."],
-	"broth": ["Chicken broth", "Drink", "Chicken broth. Somebody has been stirring it since 1951."],
-	"beef_tea": ["Beef tea", "Drink", "It tastes like being told to sit up straight."],
-	"honey_lemon": ["Honey and lemon", "Drink", "Sharp, then sorry about it."],
-	"toast": ["Toast, no butter", "Eat", "Perfect, and dry. You see Mr. Quill's point."],
-	"rice_pudding": ["Rice pudding", "Eat", "Cold, with nutmeg. You remember a kitchen you have never been in."],
-	"spinach": ["Spinach", "Eat", "Spinach. You feel accurate."],
-	"egg": ["Soft egg", "Eat", "Exactly soft. The hat was a nice touch."],
-	"lunch": ["Mr. Lindqvist's lunch", "Look inside", "Every sandwich is labeled SANDWICH. One is labeled YES, I NOTICED."],
+	"coffee": ["Coffee", "Drink", ""],
+	"milk": ["Warm milk", "Drink", ""],
+	"broth": ["Chicken broth", "Drink", ""],
+	"beef_tea": ["Beef tea", "Drink", ""],
+	"honey_lemon": ["Honey and lemon", "Drink", ""],
+	"toast": ["Toast", "Eat", ""],
+	"rice_pudding": ["Rice pudding", "Eat", ""],
+	"spinach": ["Spinach", "Eat", ""],
+	"egg": ["Soft egg", "Eat", ""],
+	"lunch": ["Mr. Lindqvist's lunch", "Look inside", "A ham sandwich and an apple."],
 }
 const COLORS: Dictionary[String, String] = {
 	"coffee": "#2a150a r0.08", "milk": "#f4eede r0.15", "broth": "#c8963c r0.08", "beef_tea": "#4a2010 r0.08", "honey_lemon": "#e8c050 r0.08",
@@ -89,12 +89,14 @@ static func serve(player: Player, id: String) -> void:
 static func _use(held: Held, id: String, player: Player) -> void:
 	if id == "cup":
 		var full := float(held.data["water"]) > 0.0
-		Captions.say(player, "Water. Very good water." if full else "Empty. The bottom says HALE MEMORIAL, PLEASE RETURN.", 2.5)
+		if not full:
+			Captions.say(player, "The cup is empty.", 2.0)
 		if full:
 			held.data["water"] = 0.0
 			Sounds.play(player, "slurp", Vector3(0, 1.5, 0), -12.0)
 		return
-	Captions.say(player, String(ALL[id][2]))
+	if not String(ALL[id][2]).is_empty():
+		Captions.say(player, String(ALL[id][2]))
 	if id == "lunch":
 		return
 	var is_drink := String(ALL[id][1]) == "Drink"

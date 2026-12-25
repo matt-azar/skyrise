@@ -1,5 +1,5 @@
 extends Prop
-## One of Mr. Lindqvist's labels, on something that did not need it. The origin is the
+## A typed label on something. The origin is the
 ## middle of its back, and it faces +Z. `lies` puts it flat on a table.
 
 @export var text := "WALL"

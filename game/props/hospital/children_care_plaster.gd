@@ -62,7 +62,6 @@ func tick(delta: float) -> void:
 			toy.lean(1.0 - smoothstep(0.0, 1.0, _up))
 			if _up >= 1.0:
 				_go(Stage.WIND)
-				say("Nurse Bell has a brick for him to rest his chin on. Now the plaster.")
 				_roll.show()
 				_show_roll()
 		Stage.WIND:
@@ -77,18 +76,16 @@ func tick(delta: float) -> void:
 			if toy.cast.wrapped >= 1.0:
 				_go(Stage.SET)
 				_roll.hide()
-				say("Now nobody move. Least of all him.")
 				await get_tree().create_timer(2.4, false).timeout
 				if stage == Stage.SET:
 					sound(P + "knock", toy.cast.position, -6.0)
-					say("Hard as a teacup. Sign it.")
 					_go(Stage.SIGN)
 
 
 ## Done writing.
 func sign_off() -> void:
 	toy.signature = toy.cast.strokes.duplicate(true)
-	finish(String(HospitalChildrenToy.about("giraffe").fits) if not toy.signature.is_empty() else "You leave it blank. He says it is very modern.")
+	finish(String(HospitalChildrenToy.about("giraffe").fits))
 
 
 var _from := EYE

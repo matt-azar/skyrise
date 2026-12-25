@@ -2,10 +2,7 @@ class_name HospitalConsultingHammer
 extends Held
 ## A reflex hammer. Used on the visitor's own knee, it works.
 
-const REPLIES: Array[String] = ["Your foot has its own opinion.", "Again. It was not a coincidence.", "The knee is awake at four in the morning, and says so.", "", "The other knee pretends not to have noticed."]
-
 var _leg: Node3D
-var _knocks := 0
 
 
 func _init() -> void:
@@ -31,7 +28,6 @@ static func shape() -> ArrayMesh:
 func _tap(player: Player) -> void:
 	if _leg != null:
 		return
-	_knocks += 1
 	var swing := create_tween()
 	swing.tween_property(self, ^"rotation:x", pose.basis.get_euler().x - 0.9, 0.12)
 	swing.tween_property(self, ^"rotation:x", pose.basis.get_euler().x, 0.35)
@@ -52,9 +48,6 @@ func _tap(player: Player) -> void:
 	kick.tween_property(_leg, ^"rotation:x", 1.45, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	kick.tween_property(_leg, ^"rotation:x", 1.1, 0.18).set_trans(Tween.TRANS_SINE)
 	kick.tween_property(_leg, ^"rotation:x", -0.6, 0.6).set_trans(Tween.TRANS_BOUNCE)
-	var reply := REPLIES[(_knocks - 1) % REPLIES.size()]
-	if not reply.is_empty():
-		Captions.say(self, reply)
 	await kick.finished
 	if is_instance_valid(_leg):
 		_leg.queue_free()

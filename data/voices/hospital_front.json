@@ -1,22 +1,21 @@
 {
   "about": "The hospital's front desk: what answers the bell and the lobby telephone. Recorded by tools/audio/voices.py.",
   "lines": {
-    "bell_1": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "One moment, please. I am at the fourth bed."},
-    "bell_2": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "I did hear you. The form is on the desk, and so is the pen."},
-    "bell_3": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "Whoever is ringing, you are doing it very nicely. Do stop."},
-    "admitted": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "Good evening. You have bed seven. It is only a bed if you want one."},
-    "morning": {"voice": "bf_emma", "effect": "speaker", "speed": 0.88, "text": "Good morning, everyone. Somebody is going home."},
-    "phone_operator_1": {"voice": "af_bella", "effect": "phone", "text": "Hale Memorial, Peg speaking. You're calling from downstairs, aren't you? I can hear the bell on your side."},
-    "phone_operator_2": {"voice": "af_bella", "effect": "phone", "text": "It's Peg again. I can put you through to anybody, honey, but they've all just stepped out. I'm good company, though."},
-    "phone_operator_3": {"voice": "af_bella", "effect": "phone", "text": "You know, most people hang up by now. I like you. Have you had anything to eat?"},
-    "phone_pharmacy": {"voice": "am_fenrir", "effect": "phone", "text": "Pharmacy. This telephone is labeled Telephone. I find it helps. Bring me the slip, and I will bring you the bottle."},
-    "phone_ward": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "Ward. Softly, please. Nine of them are asleep, and one is counting."},
-    "phone_xray": {"voice": "am_michael", "effect": "phone", "text": "X-ray, this is Walter. Hold still. Sorry. Habit. Come on by, and bring a hand."},
-    "phone_lab": {"voice": "af_nicole", "effect": "phone", "text": "Laboratory. Can you hold? I have Gerald on a slide, and he is just about to divide."},
-    "phone_consulting": {"voice": "bm_george", "effect": "phone", "text": "Farrow here. Have you seen a pair of glasses? No? Then I'm afraid I can't see what I can do for you."},
-    "phone_children": {"voice": "af_heart", "effect": "phone", "text": "Children's ward, Nurse Bell. If this is about the giraffe, he's going to be fine."},
-    "phone_bed_seven": {"voice": "af_bella", "effect": "phone", "text": "Ringing bed seven for you. No answer. It's still warm, though. I'd say you only just got up."},
-    "phone_time": {"voice": "af_bella", "effect": "phone", "speed": 0.92, "text": "At the tone, the time will be a little after four. At the next tone, it will be a little after four."},
-    "phone_surgery": {"voice": "bf_isabella", "effect": "phone", "text": "Surgery. I have not lost a patient. I have lost a very good pen. If you find it, wash your hands and bring it up."}
+    "bell_1": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "One moment, please. A nurse will be with you shortly."},
+    "bell_2": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "Please fill in the admission form on the desk."},
+    "bell_3": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "Please wait at the front desk."},
+    "admitted": {"voice": "bf_emma", "effect": "speaker", "speed": 0.95, "text": "You have been admitted to bed seven, in the ward. The tests on your chart may be done in any order."},
+    "phone_operator_1": {"voice": "af_bella", "effect": "phone", "text": "Hale Memorial Hospital, operator. The departments are listed on the card by the telephone."},
+    "phone_operator_2": {"voice": "af_bella", "effect": "phone", "text": "Operator. Please dial one to nine for a department."},
+    "phone_operator_3": {"voice": "af_bella", "effect": "phone", "text": "Operator. I'm sorry, the outside lines open again at six."},
+    "phone_pharmacy": {"voice": "am_fenrir", "effect": "phone", "text": "Pharmacy. Please bring your prescription to the window in the lobby."},
+    "phone_ward": {"voice": "bf_emma", "effect": "phone", "speed": 0.95, "text": "Ward. The patients are asleep, so please be quiet if you visit."},
+    "phone_xray": {"voice": "am_michael", "effect": "phone", "text": "X-ray, Walter speaking. I can take you now. Please remove any rings first."},
+    "phone_lab": {"voice": "af_nicole", "effect": "phone", "text": "Laboratory. I can type your blood whenever you are ready."},
+    "phone_consulting": {"voice": "bm_george", "effect": "phone", "text": "Dr. Farrow speaking. I can see you now. The entrance is next to the telephone."},
+    "phone_children": {"voice": "af_heart", "effect": "phone", "text": "Children's ward, Nurse Bell speaking. The children are asleep."},
+    "phone_bed_seven": {"voice": "af_bella", "effect": "phone", "text": "I'm sorry, there is no answer from bed seven."},
+    "phone_time": {"voice": "af_bella", "effect": "phone", "speed": 0.92, "text": "The time is a few minutes after four."},
+    "phone_surgery": {"voice": "bf_isabella", "effect": "phone", "text": "Surgery. There are no operations scheduled tonight."}
   }
 }

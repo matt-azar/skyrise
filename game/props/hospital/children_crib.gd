@@ -1,5 +1,5 @@
 extends HospitalChildrenProp
-## A crib whose side slides down. It is made up, and the pillow is warm.
+## A crib whose side slides down. It is made up and empty.
 
 const RAIL := Vector3(0, 0.78, 0.36)
 
@@ -23,6 +23,3 @@ func _ready() -> void:
 		_handle.prompt = "Raise the side" if is_down else "Lower the side"
 		sound(P + "rail_down", RAIL, -8.0, 0.9 if is_down else 1.1)
 		create_tween().tween_property(_rail, "position:y", RAIL.y - (0.38 if is_down else 0.0), 0.5).set_trans(Tween.TRANS_BOUNCE), _rail)
-	handle("Feel the pillow", Vector3(0.4, 0.14, 0.4), Vector3(-0.42, 0.68, 0), func(_by: Player) -> void:
-		sound(P + "puff", Vector3(-0.4, 0.65, 0), -14.0, 1.2)
-		say("Warm. Somebody has only just been carried off to be admired."))

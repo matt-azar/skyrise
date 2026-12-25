@@ -4,7 +4,7 @@ extends Prop
 ## black bag that breathes, a dial, and a mask on a hook. Counting backward from ten
 ## works as far as seven.
 
-const TUBES: Array[Array] = [["OXYGEN", "#17307f r0.3"], ["AIR", "#e9e5d8 r0.3"], ["LAVENDER", "#8a6ab0 r0.3"]]
+const TUBES: Array[Array] = [["OXYGEN", "#17307f r0.3"], ["AIR", "#e9e5d8 r0.3"], ["NITROUS", "#8a6ab0 r0.3"]]
 const COUNT: Array[String] = ["count_10", "count_9", "count_8", "count_7"]
 
 var flows: Array[float] = [0.6, 0.0, 0.0]
@@ -50,7 +50,7 @@ func _ready() -> void:
 		tween.tween_property(_bag, "scale:x", 1.0, 0.7))
 	_bubbles = loop("loop_hospital_surgery_bubbles", Vector3(0.27, 1.0, 0.1), -16.0, 8.0)
 	_voice = Voice.add_to(self, Vector3(0, 1.5, 0.2))
-	Hospital.listen_to(self, "loop_hospital_surgery_bubbles", "Small bubbles, each with something to say.")
+	Hospital.listen_to(self, "loop_hospital_surgery_bubbles", "Gas bubbling through water.")
 	HospitalSurgery.small_print(self)
 	remember()
 	_show()
@@ -70,8 +70,6 @@ func restore(state: Variant) -> void:
 func turn(i: int) -> void:
 	flows[i] = flows[i] + 0.3 if flows[i] < 0.85 else 0.0
 	sound("hospital_surgery_gear", _knobs[i].position, -18.0, 1.3)
-	if i == 2 and flows[2] > 0.0:
-		Captions.say(self, "A whole hillside of it, very far away.")
 	_show()
 
 
@@ -136,7 +134,7 @@ func _wake(player: Player) -> void:
 		clocks.pass_time(1, 47 * 60)
 	var hospital := Hospital.of(self)
 	if hospital != null:
-		hospital.remark("Counted backward from ten. Got to seven.")
+		hospital.remark("Anesthesia test. Counted from ten to seven.")
 
 
 ## Waits, and says whether the player stayed.

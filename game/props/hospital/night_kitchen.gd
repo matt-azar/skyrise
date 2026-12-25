@@ -90,7 +90,6 @@ func _start_coffee() -> void:
 	is_perking = true
 	_show_coffee()
 	sound("hospital_night_key", PERCOLATOR, -10.0)
-	Captions.say(self, "Water, coffee, and patience.", 2.0)
 	_perk.play()
 	_coffee_steam.emitting = true
 	var bubbling := create_tween().set_loops(int(PERK_SECONDS / 0.5))
@@ -157,7 +156,7 @@ func _on_egg(player: Player) -> void:
 		sound("clink", EGG, -12.0)
 		return
 	_is_boiling = true
-	_egg.prompt = "Wait for the sand"
+	_egg.prompt = "Wait three minutes"
 	create_tween().tween_property(_glass, "rotation:z", _glass.rotation.z + PI, 0.4).set_trans(Tween.TRANS_SINE)
 	sound("clink", EGG, -16.0, 0.8)
 	var wobble := create_tween().set_loops(int(EGG_SECONDS / 0.4))
@@ -225,8 +224,6 @@ func _on_toast(player: Player) -> void:
 func _wash(player: Player) -> void:
 	var held := HospitalNightFood.carried(self)
 	if held.is_empty():
-		Captions.say(self, "Clean. Somebody dried it, too.", 2.0)
 		return
 	Hands.of(player).discard()
 	sound("ice_drop", SINK, -12.0, 0.7)
-	Captions.say(self, "Washed, dried and hung up." if held == "cup" else "A pity. But a clean one.", 2.0)

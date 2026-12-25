@@ -46,7 +46,7 @@ void fragment() {
 	}
 	float weave = 0.94 + 0.03 * sin(UV.x * size.x * 1900.0) + 0.03 * sin(UV.y * size.y * 1900.0);
 	float flicker = 0.97 + 0.03 * sin(TIME * 11.0) * sin(TIME * 7.3);
-	ALBEDO = vec3(0.80, 0.77, 0.68) * weave;
+	ALBEDO = vec3(0.60, 0.56, 0.47) * weave * mix(1.0, 0.3, clamp(power, 0.0, 1.0)); // Beside a bright picture, plain linen looks dark.
 	ROUGHNESS = 0.95;
 	EMISSION = picture * mix(vec3(1.0, 0.97, 0.90), vec3(1.0, 0.62, 0.25), warmth) * power * flicker * weave * (1.05 - 0.22 * dot(at, at));
 }

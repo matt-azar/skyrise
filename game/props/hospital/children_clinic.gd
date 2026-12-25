@@ -111,7 +111,7 @@ func call_next() -> void:
 
 func renew_hint() -> void:
 	if current.is_empty():
-		_station.say_hint("Click or [E]  %s      [Esc]  Leave" % ("See the next patient" if not next_patient().is_empty() else "Everybody up. Start the round again"))
+		_station.say_hint("Click or [E]  %s      [Esc]  Leave" % ("See the next patient" if not next_patient().is_empty() else "Start the round again"))
 	else:
 		_station.say_hint((care.hint() if care != null else "") + "      [Esc]  Leave")
 
@@ -175,7 +175,7 @@ func _finish_round() -> void:
 	fact("hospital_children_all")
 	var there := hospital()
 	if there != null:
-		there.remark("Mended eight toys. All of them made it.")
+		there.remark("Treated eight toys.")
 
 
 func _start_round_again() -> void:

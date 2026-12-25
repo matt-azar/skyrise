@@ -29,10 +29,9 @@ func _ready() -> void:
 			Hands.of(player).discard()
 			return
 		Hands.of(player).take(HospitalWardBed.make_bottle(false))
-		Captions.say(self, "Empty. The hot tap is over by the other wall.", 3.0))
+		Captions.say(self, "It is empty. Fill it at the sink.", 3.0))
 	handle("Straighten the blankets", Vector3(0.9, 0.3, 0.3), Vector3(0, 0.62, 0.02), func(_player: Player) -> void:
-		sound("hotel_sheets", Vector3(0, 0.6, 0), -12.0)
-		Captions.say(self, "They were straight. Now they are straight and somebody has looked at them."))
+		sound("hotel_sheets", Vector3(0, 0.6, 0), -12.0))
 	Blocks.light_from_probes(self)
 	_swing(false, true)
 	FloorManager.when_complete(func() -> void:

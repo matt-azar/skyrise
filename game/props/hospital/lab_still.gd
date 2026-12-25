@@ -37,13 +37,13 @@ func _ready() -> void:
 	_make_column()
 	_sound = loop("loop_hospital_lab_still", COIL, -16.0, 7.0)
 	_tap = handle("", Vector3(0.12, 0.12, 0.12), Vector3(-0.15, 0.4, 0.04), func(_player: Player) -> void: set_pace((pace + 1) % PACES.size()))
-	handle("Drop something in the column", Vector3(0.14, 0.62, 0.14), COLUMN + Vector3(0, 0.33, 0.02), func(_player: Player) -> void:
+	handle("Change the dye in the column", Vector3(0.14, 0.62, 0.14), COLUMN + Vector3(0, 0.33, 0.02), func(_player: Player) -> void:
 		tint = (tint + 1) % TINTS.size()
 		sound("hospital_lab_drop", COLUMN + Vector3(0, 0.6, 0), -6.0, 0.8))
 	_near = VisibleOnScreenNotifier3D.new()
 	_near.aabb = AABB(Vector3(-0.5, 0, -0.2), Vector3(1.0, 0.75, 0.4))
 	add_child(_near)
-	Hospital.listen_to(_tap, "loop_hospital_lab_still", "Glass, thinking.")
+	Hospital.listen_to(_tap, "loop_hospital_lab_still", "Dripping.")
 	set_pace(1, true)
 	_speed = PACES[1]
 	_near.screen_entered.connect(func() -> void: set_process(true))

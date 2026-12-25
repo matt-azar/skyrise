@@ -2,9 +2,7 @@ extends HospitalConsultingProp
 ## Low shelves of medical books that open where they were last read.
 
 const BOOKS: Array[String] = [
-	"“The Human Ear, and What It Would Rather Not Hear.”", "“On Hiccups,” volume nine of eleven.", "“Where Did I Put It? A Handbook for Physicians.”",
-	"“Sleep: An Introduction.” The last page has not been cut.", "“Diseases of the Lighthouse Keeper.”", "“Practical Kindness,” with a prescription for soup as a bookmark.",
-	"“Knees of the World,” illustrated.", "A detective story in a medical cover. The doctor did it.",
+	"“Diseases of the Ear.”", "“Practical Nursing,” third edition.", "“A Handbook of Fractures.”", "“Sleep and Its Disorders.”", "“Diseases of the Chest.”", "“The Care of Sick Children.”",
 ]
 
 var _next := 0
@@ -23,7 +21,6 @@ func _ready() -> void:
 	for i: int in 4:
 		var x := -1.23 + i * 0.82
 		handle("Take down a book", Vector3(0.74, 0.7, 0.12), Vector3(x, 0.48, 0.16), func(_player: Player) -> void: _take_down(x))
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_books", "Somebody reading under their breath, and losing the place.")
 
 
 func _take_down(x: float) -> void:

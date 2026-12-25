@@ -24,8 +24,8 @@ func _ready() -> void:
 		var words := String(design.front).split(" ")
 		for line: int in words.size():
 			made.text(words[line], 0.017, at + Basis(Vector3.RIGHT, deg_to_rad(-16)) * Vector3(0, 0.043 - line * 0.019, 0.0028), "#2b1d12 r0.7" if design.color == "#b58a3e" else "#f0ead6 r0.7", "serif_bold", Vector3(-16, 0, 0))
-	part(made.build(), Vector3.ZERO)
-	_station = station("Choose a card", "[1] - [4]  Choose      [Esc]  Never mind", Vector3(0.44, 0.34, 0.24), Vector3(0, 0.17, 0), Vector3(0, 0.5, 0.52), Vector3(0, 0.12, 0))
+	part(made.build(), Vector3.ZERO).visibility_range_end = 14.0
+	_station = station("Choose a card", "[1] - [4]  Choose      [Esc]  Leave", Vector3(0.44, 0.34, 0.24), Vector3(0, 0.17, 0), Vector3(0, 0.5, 0.52), Vector3(0, 0.12, 0))
 	_station.began.connect(_run)
 	_station.finished.connect(func() -> void:
 		_visit += 1
@@ -40,7 +40,7 @@ func _run() -> void:
 	_visit += 1
 	var visit := _visit
 	var data := HospitalFront.data()
-	var fronts: Array = (data.cards as Array).map(func(card: Dictionary) -> String: return "%s, %s" % [String(card.front).left(1) + String(card.front).substr(1).to_lower(), card.under])
+	var fronts: Array = (data.cards as Array).map(func(card: Dictionary) -> String: return String(card.front).left(1) + String(card.front).substr(1).to_lower())
 	var design := await _ask("Which card?", fronts)
 	if visit != _visit:
 		return
@@ -50,14 +50,14 @@ func _run() -> void:
 	while to.is_empty():
 		var some := ids.slice(from, from + PAGE)
 		var names: Array = some.map(func(id: String) -> String: return "%s, bed %d" % [Hospital.patient(id).name, int(Hospital.patient(id).bed)])
-		var pick := await _ask("Who is it for?", names + ["Somebody else"])
+		var pick := await _ask("Who is it for?", names + ["Another patient"])
 		if visit != _visit:
 			return
 		if pick < some.size():
 			to = some[pick]
 		else:
 			from = from + PAGE if from + PAGE < ids.size() else 0
-	var words := await _ask("And what would you like to say?", data.messages)
+	var words := await _ask("What should it say?", data.messages)
 	if visit != _visit:
 		return
 	Captions.offer(self, [])
@@ -92,10 +92,10 @@ func write(player: Player, to: String, design: int, message: int) -> void:
 	if held != null and held.id == HospitalFrontBouquet.ID:
 		held.data.card = card
 		HospitalFrontBouquet.refresh(held)
-		Captions.say(self, "It goes in among the flowers. To %s." % name)
+		Captions.say(self, "The card is with the flowers, for %s." % name)
 		return
 	Hands.of(player).take(make(card))
-	Captions.say(self, "Signed. To %s." % name)
+	Captions.say(self, "Card for %s." % name)
 
 
 ## A card by itself, with the id "hospital_front_card:<patient>".

@@ -110,7 +110,7 @@ func _pull(to: float) -> void:
 	_number.text = "%d in" % roundi((to - NOSE) / 0.0254)
 	if to >= TAIL - 0.001 and not is_measured:
 		is_measured = true
-		say("Thirty-one inches. He asks that it be written down as thirty.")
+		say("31 inches.")
 		for pile: Node3D in _folded:
 			pile.show()
 		_choose(1)

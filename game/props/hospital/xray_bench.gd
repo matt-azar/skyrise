@@ -37,7 +37,7 @@ func _ready() -> void:
 		_shown[id] = one
 		_slots[id] = handle("", Vector3(0.18, 0.40, 0.2), at + Vector3(0, 0.18, 0.02), _take_waiting.bind(id))
 		words(String(HospitalXrayFilm.title(id)).get_slice(",", 0).trim_prefix("Mr. ").trim_prefix("Mrs. ").to_upper(), 0.019, Vector3(at.x, 0.975, 0.0512), Color("2a2420"), "typed")
-	words("WAITING FOR THEIR PICTURES", 0.016, Vector3(0.98, 0.945, 0.0512), Color("6a4a30"), "sign")
+	words("TO BE DEVELOPED", 0.016, Vector3(0.98, 0.945, 0.0512), Color("6a4a30"), "sign")
 	words("NEW FILM\nRED LIGHT ONLY", 0.024, Vector3(-0.62, 0.9695, -0.02), Color("2a2420"), "sign").rotation.x = -PI / 2.0
 	for column: int in 2: # Drawers that open
 		for row: int in 3:
@@ -51,7 +51,7 @@ func _ready() -> void:
 			dark.connect(&"switched", _light_changed))
 
 
-const DRAWERS := ["Black paper. Black envelopes. Black gloves, one.", "String, and a note: no longer string, now bait.", "A sandwich, developed.", "Gray films. A hundred at least. Each says WHITE LIGHT, and a date.", "Red bulbs, spare. One is a tomato.", "Clips. All the clips in the building."]
+const DRAWERS := ["Black paper and envelopes.", "String.", "Empty.", "Fogged films, kept for the silver.", "Spare red bulbs.", "Film clips."]
 
 
 func _drawer(at: Vector3, which: int) -> void:
@@ -69,7 +69,7 @@ func hands_changed() -> void:
 	elif is_open:
 		_mat.prompt = "Load a new film"
 	else:
-		_mat.prompt = "The mat, for cassettes"
+		_mat.prompt = "Cassette mat"
 	_box.prompt = "Load a new film" if is_open else "New film"
 	for id: String in WAITING:
 		_slots[id].prompt = ("Take the cassette, " if id not in _gone else "Put it back, ") + HospitalXrayFilm.title(id)
@@ -90,11 +90,11 @@ func _use_mat(player: Player) -> void:
 	Hands.of(player).take(out)
 	if preload("xray_dark.gd").is_light(self):
 		fog(out)
-		Captions.say(self, "With the white light on. The film has now seen everything.")
+		Captions.say(self, "The white light was on. The film is fogged.")
 	elif film.is_empty():
-		Captions.say(self, "A new film, with nothing on it yet. It develops very clear.")
+		Captions.say(self, "This film has not been exposed.")
 	else:
-		Captions.say(self, "There is a picture on it. Nobody can see it yet. To the trays.")
+		Captions.say(self, "Develop the film in the trays.")
 	hands_changed()
 
 
@@ -104,7 +104,7 @@ func _load(player: Player) -> void:
 		Captions.say(self, "Open a cassette on the blue mat first.")
 		return
 	if Hands.carried(self) != null:
-		Captions.say(self, "This takes two hands. Develop the film first, or put it down.")
+		Captions.say(self, "Put down what you are carrying first.")
 		return
 	is_open = false
 	_show(0.0)
@@ -151,7 +151,7 @@ func _light_changed(white: bool) -> void:
 	var item := Hands.carried(self)
 	if white and item != null and String(item.id) == HospitalXrayThings.SHEET and _is_in_here():
 		fog(item)
-		Captions.say(self, "The film in your hand turns gray with surprise.")
+		Captions.say(self, "The white light has fogged the film.")
 
 
 func _is_in_here() -> bool:

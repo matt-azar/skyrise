@@ -18,6 +18,5 @@ func _ready() -> void:
 	handle("Turn the valve", Vector3(0.14, 0.16, 0.16), Vector3(0.67, 0.33, 0.02), func(_player: Player) -> void:
 		_turned = not _turned
 		sound("hospital_consulting_beam", Vector3(0, 0.4, 0), -12.0, 0.7)
-		create_tween().tween_property(_wheel, ^"rotation:y", 2.6 if _turned else 0.0, 0.5).set_trans(Tween.TRANS_SINE)
-		Captions.say(self, "It knocks twice, and stays exactly as warm." if _turned else "It knocks once. Thank you, it says."))
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_pipes", "Hot water, telling the floor below about the floor above.")
+		create_tween().tween_property(_wheel, ^"rotation:y", 2.6 if _turned else 0.0, 0.5).set_trans(Tween.TRANS_SINE))
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_pipes", "Water in the pipes.")

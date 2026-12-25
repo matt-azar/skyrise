@@ -135,11 +135,11 @@ func press() -> void:
 		if things[i].id in out or hand.distance_to(_at(float(things[i].now))) > 0.0075:
 			continue
 		if things[i].get("wanders", false) and _is_aflutter(i):
-			said.emit("It got away. Wait until its wings are shut.")
+			said.emit("Wait until its wings are closed.")
 			note("hospital_surgery_flutter", -14.0, 1.2)
 			return
 		carried = i
-		said.emit("Now back out the way you came.")
+		said.emit("Bring it back out the same way.")
 		return
 
 
@@ -181,7 +181,7 @@ func solve() -> void:
 
 
 func words_when_done() -> String:
-	return "Out it comes, and not one bell." if touches == 0 else "Out it comes. The bell rang %s." % ("once" if touches == 1 else "%d times" % touches)
+	return "Removed without touching the rim." if touches == 0 else "Removed. The rim was touched %s." % ("once" if touches == 1 else "%d times" % touches)
 
 
 ## Where the middle of the way is, from 0 at the way in to 1 at its end.
@@ -199,7 +199,7 @@ func _take_out() -> void:
 	if out.size() == things.size():
 		_finish()
 	else:
-		said.emit("In the dish. There is something else further in.")
+		said.emit("There is another object further in.")
 
 
 func _touch(back_to: float) -> void:
@@ -211,7 +211,7 @@ func _touch(back_to: float) -> void:
 	holding = false
 	_along = clampf(back_to - 0.02, 0.0, 1.0)
 	hand = _at(_along)
-	said.emit("The brass. Breathe out, and go on.")
+	said.emit("You touched the brass rim.")
 
 
 func _blocked() -> float:

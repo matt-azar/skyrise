@@ -42,9 +42,6 @@ func test_hospital_lab_blood_types() -> void:
 		if not await wait_until(func() -> bool: return blood.step == HospitalLabBlood.Step.ROCK, 6.0, "the plate is ready to rock"):
 			return
 		blood.rock(100.0)
-		if String(Hospital.patient(who).get("name", "")).contains("Ivy"):
-			check(blood.done.has(who), "Ivy's drop counts")
-			continue
 		var right := 3
 		if blood.clumps(0) or blood.clumps(1):
 			right = 2 if blood.clumps(0) and blood.clumps(1) else (0 if blood.clumps(0) else 1)
@@ -72,7 +69,7 @@ func test_hospital_lab_cardiogram() -> void:
 			break
 		heart.advance(0.05)
 	equal(heart.step, HospitalLabHeart.Step.DONE, "the strip is finished")
-	check(heart.saw_city, "holding still shows the skyline")
+	check(heart.findings().begins_with("Normal"), "a normal tracing: " + heart.findings())
 	heart.tear()
 	equal(heart.strips.size(), 1, "strips on the wall")
 	check(Hospital.of(heart).chart().has("heart"), "it is on the chart")
@@ -144,10 +141,10 @@ func test_hospital_lab_centrifuge_wants_balance() -> void:
 	spin.tubes[2] = true
 	spin.tubes[4] = true
 	check(spin.is_balanced(), "three evenly round are")
-	spin.ask()
 	spin.start()
-	await wait_until(func() -> bool: return spin.songs == 1, 12.0, "it sings")
+	await wait_until(func() -> bool: return spin.runs == 1, 12.0, "it runs")
 	await wait_until(func() -> bool: return spin.step == HospitalLabCentrifuge.Step.OPEN, 20.0, "it opens again")
+	check(spin.parted[0], "the tubes are parted")
 
 
 func test_hospital_lab_small_things() -> void:
@@ -162,6 +159,8 @@ func test_hospital_lab_small_things() -> void:
 	check(board.mended, "the sum is right")
 	board.restore(_saved(board))
 	check(board.mended, "the sum after loading")
+	board.next_sum()
+	check(not board.mended, "another sum")
 	var icebox := _prop("Icebox")
 	icebox.call(&"swing", true)
 	var pig := _prop("Pym")
@@ -178,10 +177,10 @@ func test_hospital_lab_small_things() -> void:
 		equal(pig.get(&"leaves"), 1, "leaves eaten")
 	var cultures := _prop("Incubator") as HospitalLabIncubator
 	cultures.choose(1)
-	cultures.talk()
-	check(cultures.heard[1], "the culture heard")
+	cultures.examine()
+	check(cultures.read[1], "the dish is read")
 	cultures.restore(_saved(cultures))
-	check(cultures.heard[1], "and remembers")
+	check(cultures.read[1], "the reading after loading")
 	var chroma := _prop("Chroma")
 	chroma.call(&"use")
 	await wait_until(func() -> bool: return float(chroma.get(&"climb")) >= 1.0, 40.0, "the ink climbs")

@@ -8,7 +8,19 @@ from hospital_kit import *
 SLATE = "#23262a r0.35"
 DARK = "#1c1a19 r0.7"
 CORK = "#a87a4c r0.95"
+_cyl = cyl
+
+
+def cyl(d, h, x, y, z, mat, **more):
+    """Thin upright rods and tubes need few sides."""
+    if more or d > .05:
+        return _cyl(d, h, x, y, z, mat, **more)
+    return lathe([[0, 0], [d / 2, 0], [d / 2, h], [0, h]], x, y, z, mat, 8 if d < .02 else 12)
+
+
 RED_RUBBER = "#7a3a26 r0.8"
+BLUE = "#132f98 r0.12 a0.94"
+AMBER = "#54260f r0.12 a0.94"
 TOP = .86  # Underside of the slate. The top is at 0.9.
 
 # Glass ----------------------------------------------------------------------------
@@ -19,7 +31,7 @@ BOTTLE = [[0, 0], [.027, 0], [.03, .004], [.03, .082], [.026, .092], [.013, .1],
 JAR = [[0, 0], [.044, 0], [.048, .005], [.048, .11], [.044, .118], [.044, .124]]
 
 
-def vessel(shape, x, y, z, size=1.0, mat=GLASS, fill=None, up_to=.5, sides=14):
+def vessel(shape, x, y, z, size=1.0, mat=GLASS, fill=None, up_to=.5, sides=10):
     """A glass, and what is in it up to a part of its height."""
     parts = [lathe([[p[0] * size, p[1] * size] for p in shape], x, y, z, mat, sides)]
     if fill:
@@ -34,10 +46,10 @@ def vessel(shape, x, y, z, size=1.0, mat=GLASS, fill=None, up_to=.5, sides=14):
     return parts
 
 
-def bottle(x, y, z, size=1.0, mat=COBALT_GLASS, label=True, stopper=True):
-    parts = vessel(BOTTLE, x, y, z, size, mat)
+def bottle(x, y, z, size=1.0, mat=BLUE, label=True, stopper=True, sides=10):
+    parts = vessel(BOTTLE, x, y, z, size, mat, sides=sides)
     if stopper:
-        parts += [cyl(.022 * size, .012 * size, x, y + .124 * size, z, mat), sph(.03 * size, .026 * size, .03 * size, x, y + .134 * size, z, mat, 10)]
+        parts += [cyl(.022 * size, .012 * size, x, y + .124 * size, z, mat), sph(.03 * size, .026 * size, .03 * size, x, y + .134 * size, z, mat, 6)]
     if label:
         parts.append(b(.04 * size, .036 * size, .0015, x, y + .032 * size, z + .0302 * size, PAPER))
     return parts
@@ -65,14 +77,15 @@ def bench(bays, d=.7, top=SLATE, hole=None, back=True):
         if kind == "d":
             parts.append(b(bw, TOP - .1, deep, cx, .1, mid, BIRCH))
         elif kind == "c":
-            parts += [b(.018, TOP - .1, deep, x + .009, .1, mid, BIRCH), b(.018, TOP - .1, deep, x + bw - .009, .1, mid, BIRCH), b(bw, .018, deep, cx, .1, mid, BIRCH), b(bw, TOP - .1, .014, cx, .1, mid - deep / 2 + .007, BIRCH)]
+            sides = [(e, .56 if hole and abs(e - hole[0]) < hole[2] / 2 + .02 else TOP - .1) for e in (x + .009, x + bw - .009)]  # Lower under a sink.
+            parts += [*[b(.018, high, deep, e, .1, mid, BIRCH) for e, high in sides], b(bw, .018, deep, cx, .1, mid, BIRCH), b(bw, TOP - .1, .014, cx, .1, mid - deep / 2 + .007, BIRCH)]
             if not (hole and abs(cx - hole[0]) < bw / 2):
                 parts += [b(bw - .03, .016, deep - .1, cx, .46, mid - .03, BIRCH)]
                 n = max(int(bw / .13), 2)
                 for i in range(n):
                     bx = cx + (i - (n - 1) / 2) * .125
-                    parts += vessel([CONE, BEAKER, ROUND][i % 3], bx, .476, mid, 1.15) if i % 2 else bottle(bx, .476, mid, 1.3)
-                    parts += bottle(bx, .118, mid + .02, 1.7, ["#5a2a14 r0.1 a0.85", COBALT_GLASS][i % 2])
+                    parts += vessel([CONE, BEAKER, ROUND][i % 3], bx, .476, mid, 1.15, sides=8) if i % 2 else bottle(bx, .476, mid, 1.3, sides=8)
+                    parts += bottle(bx, .118, mid + .02, 1.7, [AMBER, BLUE][i % 2], sides=8)
             else:
                 parts += [tube([[0, .56, 0], [0, .3, 0], [.05, .24, 0], [.1, .3, 0], [.1, .34, -.1], [.1, .34, -.24]], .022, STEEL, cx, .1, .02, 10), lathe([[0, 0], [.09, 0], [.12, .22], [.125, .22], [.125, .23], [.11, .23], [.08, .01], [0, .01]], cx - .16, .118, .05, COBALT)]
         elif back:
@@ -128,7 +141,7 @@ def row(w, level, seed, kinds="bbcbrbkb"):
         k, n = kinds[i % len(kinds)], .95 + .25 * ((i * 37) % 10) / 10
         z = .115 + .02 * ((i * 53) % 3 - 1)
         if k == "b":
-            out += bottle(x, level, z, n * 1.15, [COBALT_GLASS, "#5a2a14 r0.1 a0.85", COBALT_GLASS, "#e4ded0 r0.15", "#7a1a20 r0.1 a0.8"][(i * 7) % 5])
+            out += bottle(x, level, z, n * 1.15, [BLUE, AMBER, BLUE, "#e4ded0 r0.15", "#6a161c r0.12 a0.94"][(i * 7) % 5])
         elif k == "c":
             out += vessel(CONE, x, level, z, n * 1.2, fill=["#d8a838 r0.1", "#2c50c0 r0.1", "#c04a70 r0.1"][i % 3], up_to=.4)
         elif k == "r":
@@ -172,8 +185,8 @@ autoclave = [
     tube([[.12, .27, 0], [.12, .4, 0], [.16, .45, 0], [.2, .5, -.1], [.2, 1.4, -.24]], .014, "#b8744a r0.3 m0.8", 0, 1.0, 0, 8), lathe([[0, 0], [.02, 0], [.024, .02], [.012, .05], [0, .06]], -.12, 1.27, .02, BRASS),
     b(.36, .1, .26, 0, .33, 0, LINEN, .02), b(.36, .09, .26, 0, .43, 0, LINEN, .02), b(.06, .192, .262, .1, .33, 0, COBALT, .01),
 ]
-JARS = [("RAIN, TUESDAY", "#a8c0d0 r0.08"), ("SAND, FROM 14", "#d8b878 r0.95"), ("FOG (SOME)", None), ("A PLEASANT PEBBLE", None), ("BUTTONS, FOUND", "#c04a3c r0.4"), ("SOUND OF THE SEA", None),
-        ("ELEVATOR AIR", None), ("SNOW, WAS", "#c8dce8 r0.05"), ("GOOD DUST", "#8a8078 r1"), ("PEACHES", "#e89a3c r0.2"), ("ONE HOUR", None), ("DO NOT SHAKE", "#5a3aa0 r0.1")]
+JARS = [("SODIUM CHLORIDE", "#f0eee8 r0.9"), ("CLEAN SAND", "#d8b878 r0.95"), ("COPPER SULFATE", "#2860c0 r0.4"), ("SULFUR", "#e8d048 r0.9"), ("CORKS", CORK), ("AGAR", "#e4d2a8 r0.9"),
+        ("COTTON", "#f8f8f4 r1"), ("DISTILLED WATER", "#c8dce8 r0.05"), ("CHARCOAL", "#242424 r1"), ("IODINE", "#5a2a14 r0.1"), ("GELATIN", "#e8c890 r0.5"), ("COBALT CHLORIDE", "#a02050 r0.5")]
 jars, jar_words = [
     hit(1.1, 2.0, .36, 0, 0, 0), *[b(.03, 2.0, .34, x, 0, 0, BIRCH, .006) for x in (-.535, .535)], b(1.06, 1.94, .014, 0, .04, -.16, BIRCH), b(1.12, .035, .37, 0, 2.0, 0, BIRCH, .01), b(1.06, .08, .3, 0, 0, 0, DARK),
     *[b(1.05, .022, .32, 0, y, 0, BIRCH, .005) for y in (.08, .5, .86, 1.22, 1.6)],
@@ -183,10 +196,54 @@ jars, jar_words = [
 ], []
 for i, (label, inside) in enumerate(JARS):
     jx, jy = -.4 + (i % 4) * .267, 1.622 - .36 * (i // 4) - (.02 if i // 4 else 0)
-    jars += vessel(JAR, jx, jy, .02, 1.7, fill=inside, up_to=.62, sides=18) + [cyl(.16, .018, jx, jy + .206, .02, CORK), cyl(.13, .014, jx, jy + .2, .02, CORK), b(.15, .042, .0015, jx, jy + .07, .1025, PAPER)]
+    jars += vessel(JAR, jx, jy, .02, 1.7, fill=inside, up_to=.62, sides=14) + [cyl(.16, .018, jx, jy + .206, .02, CORK), cyl(.13, .014, jx, jy + .2, .02, CORK), b(.15, .042, .0015, jx, jy + .07, .1025, PAPER)]
     jar_words.append([label, jx, jy + .091, .1035, .0125 if len(label) < 14 else .0105])
-    if label.startswith("A PLEAS"): jars.append(sph(.06, .035, .045, jx, jy + .006, .02, "#8a8a90 r0.6", 12))
-    if label.startswith("SOUND"): jars += [sph(.08, .06, .06, jx, jy + .006, .02, "#e8c4a8 r0.4", 14), sph(.04, .09, .04, jx + .02, jy + .02, .02, "#e8d4bc r0.4", 10)]
+
+# What stands about on the benches ---------------------------------------------------
+def stand(x, z, high=.62):
+    return [b(.13, .014, .2, x, 0, z + .05, IRON, .004), cyl(.011, high, x, .01, z, STEEL)]
+
+
+def clamp(x, y, z, reach):
+    return [cyl(.024, .024, x, y - .012, z, BRASS), cyl(.007, reach, x, y, z + reach / 2, STEEL, turn=[90, 0, 0]) | {"at": [x, y - reach / 2, z + reach / 2]}]
+
+
+burettes = [
+    *stand(0, -.06, .74), b(.3, .014, .02, 0, .56, -.045, STEEL, .004), *[cyl(.024, .03, x, .553, -.03, RUBBER) for x in (-.11, .11)],
+    *[q for x, dye in ((-.11, "#b83a78 r0.1"), (.11, "#c8dce8 r0.05")) for q in (cyl(.018, .46, x, .27, -.03, GLASS), cyl(.0135, .3, x, .275, -.03, dye), cyl(.007, .08, x, .19, -.03, GLASS), cyl(.012, .034, x - .017, .245, -.03, BRASS, turn=[0, 0, 90]),
+        *[b(.012, .0012, .001, x, .32 + i * .04, -.0205, PAPER) for i in range(9)])],
+    *vessel(CONE, -.11, 0, -.03, 1.25, fill="#e8a8c0 r0.1", up_to=.35), *vessel(CONE, .11, 0, -.03, 1.25, fill="#c8dce8 r0.05", up_to=.45), b(.12, .003, .12, -.11, 0, -.03, ENAMEL), b(.12, .003, .12, .11, 0, -.03, ENAMEL),
+]
+drying = [
+    # A slanted rack with test tubes and beakers upside down on its pegs, over a tray
+    b(.42, .012, .2, 0, 0, 0, ENAMEL, .005), *[b(.42, .02, .01, 0, .004, z, ENAMEL, .004) for z in (-.095, .095)], *[b(.018, .3, .018, x, .01, -.07, BIRCH, .004) for x in (-.19, .19)], *[b(.4, .05, .016, 0, y, -.055, BIRCH, .004) for y in (.06, .15, .24)],
+    *[cyl(.007, .07, -.16 + i * .064, y, -.02, BIRCH, turn=[66, 0, 0]) for y in (.065, .155, .245) for i in range(6)],
+    *[q | {"turn": [156 - 180, 0, 0]} for y in (.045, .135) for i in range(6) if (i * 5 + int(y * 100)) % 4 for q in (cyl(.017, .11, -.16 + i * .064, y, .005, GLASS), sph(.017, .017, .017, -.16 + i * .064, y + .102, .005 - .02, GLASS, 8))],
+    *vessel(BEAKER, -.1, .236, .0, .7), *vessel(BEAKER, .09, .236, .0, .7),
+]
+book = [
+    # A handbook open on a sloping stand
+    b(.34, .014, .24, 0, .055, 0, BIRCH, .004, [24, 0, 0]), b(.34, .024, .014, 0, .012, .112, BIRCH, .004), b(.03, .1, .012, 0, 0, -.095, BIRCH, .003),
+    b(.31, .008, .215, 0, .067, .002, OXBLOOD, .003, [24, 0, 0]), *[b(.146, .016, .2, x, .073, .004, PAPER, .006, [24, 0, 0]) for x in (-.075, .075)],
+    *[b(.11 if i % 5 else .06, .0008, .003, x, .0888 - (i - 4.5) * .0063, .0076 + (i - 4.5) * .0142, "#4a443c r0.9", None, [24, 0, 0]) for x in (-.075, .075) for i in range(10)],
+]
+cylinders = [q for i, (h, r, dye, up) in enumerate(((.34, .028, "#2a5ac0 r0.1", .5), (.27, .023, "#c8dce8 r0.05", .7), (.21, .019, "#d8a838 r0.1", .4), (.16, .015, "#3a9a5c r0.1", .6))) for q in (
+    cyl(r * 3.1, .012, -.13 + i * .09, 0, .012 * (i % 2), GLASS), cyl(r * 2, h, -.13 + i * .09, .012, .012 * (i % 2), GLASS), cyl(r * 1.8, h * up, -.13 + i * .09, .014, .012 * (i % 2), dye), *[b(r * .8, .0012, .001, -.13 + i * .09, .012 + h * k / 10, r + .012 * (i % 2) + .0004, PAPER) for k in range(2, 10)])]
+funnel = [
+    *stand(0, -.07, .46), *clamp(0, .3, -.07, .07), lathe([[.045, 0], [.049, 0], [.049, .008], [.045, .008]], 0, .296, .045, STEEL, 24),
+    lathe([[.006, 0], [.007, .07], [.066, .15], [.069, .15], [.012, .07], [.008, .0]][::1], 0, .22, .045, GLASS, 24), lathe([[0, 0], [.056, .066], [.053, .066], [0, .004]], 0, .3, .045, "#f4f0e4 r1", 24), *vessel(BEAKER, 0, 0, .045, 1.4, fill="#d8a838 r0.1", up_to=.4),
+    *vessel(BOTTLE, .17, 0, .02, 1.3, AMBER), cyl(.034, .02, .17, .16, .02, CORK),
+]
+dishes = [
+    b(.34, .01, .22, 0, 0, 0, ENAMEL, .005), *[b(.34, .018, .006, 0, .003, z, ENAMEL, .003) for z in (-.107, .107)], *[b(.006, .018, .22, x, .003, 0, ENAMEL, .003) for x in (-.167, .167)],
+    *[q for sx, sz, n in ((-.1, -.04, 5), (.02, -.045, 3), (-.04, .055, 1)) for i in range(n) for q in (cyl(.096, .014, sx, .011 + i * .018, sz, GLASS), cyl(.088, .006, sx, .013 + i * .018, sz, ["#d8a858 r0.3", "#7a2a20 r0.3"][(i + n) % 2]))],
+    # Wire loops in a holder
+    b(.05, .03, .05, .11, .01, -.04, BIRCH, .005), *[cyl(.005, .16, .1 + i * .012, .035, -.04, BRASS, turn=[6 - 8 * i, 0, 7 - 9 * i]) for i in range(3)],
+]
+tubes = [
+    b(.3, .012, .07, 0, 0, 0, BIRCH, .003), b(.3, .01, .07, 0, .07, 0, BIRCH, .003), *[b(.012, .085, .07, x, 0, 0, BIRCH, .003) for x in (-.147, .147)],
+    *[q for i in range(7) if i != 4 for q in (cyl(.019, .12, -.12 + i * .04, .014, 0, GLASS), cyl(.0165, .03 + .012 * ((i * 3) % 4), -.12 + i * .04, .016, 0, ["#d8a838 r0.1", "#b83a48 r0.1", "#3a8a94 r0.1", "#c8dce8 r0.05"][i % 4]), cyl(.021, .014, -.12 + i * .04, .128, 0, "#f4f0e8 r1"))],
+]
 
 # Small things ---------------------------------------------------------------------
 stool = [
@@ -196,8 +253,8 @@ stool = [
 ]
 reagents = [
     *[b(.03, .42, .14, x, 0, 0, BIRCH, .006) for x in (-.92, 0, .92)], *[b(1.87, .018, .15, 0, y, 0, BIRCH, .005) for y in (.17, .4)], *[b(1.84, .01, .008, 0, y + .035, z, STEEL, .003) for y in (.17, .4) for z in (-.07, .07)],
-    *[q for i in range(13) if i != 6 for q in bottle(-.84 + i * .14, .188, 0, 1.12, [COBALT_GLASS, "#5a2a14 r0.1 a0.85", "#e4ded0 r0.15"][(i * 5) % 3])],
-    *[q for i in range(9) if i != 4 for q in bottle(-.8 + i * .2, .418, 0, 1.35, [COBALT_GLASS, COBALT_GLASS, "#7a1a20 r0.1 a0.8"][i % 3])],
+    *[q for i in range(13) if i != 6 for q in bottle(-.84 + i * .14, .188, 0, 1.12, [BLUE, AMBER, "#e4ded0 r0.15"][(i * 5) % 3])],
+    *[q for i in range(9) if i != 4 for q in bottle(-.8 + i * .2, .418, 0, 1.35, [BLUE, BLUE, "#6a161c r0.12 a0.94"][i % 3])],
     # Gas and water taps at each end
     *[q for x in (-1.12, 1.12) for q in (cyl(.06, .012, x, 0, 0, BRASS), cyl(.02, .16, x, 0, 0, BRASS), *[tube([[0, .15, 0], [0, .16, s * .03], [0, .15, s * .07], [0, .13, s * .085]], .007, BRASS, x) for s in (-1, 1)], b(.05, .012, .014, x, .165, 0, BRASS, .004))],
 ]
@@ -206,7 +263,7 @@ hutch = [
     hit(.94, .84, .54, 0, 0, 0), b(.92, .03, .52, 0, .6, 0, BIRCH, .008), b(.86, .02, .46, 0, .2, 0, BIRCH, .006), *[b(.035, .62, .035, x, .03, z, ENAMEL, .008) for x in (-.42, .42) for z in (-.22, .22)], *[sph(.055, .055, .055, x, 0, z, RUBBER, 12) for x in (-.42, .42) for z in (-.22, .22)],
     b(.86, .03, .46, 0, .632, 0, "#d8b45c r1", .008), *[b(.09 + .02 * (i % 3), .006, .008, -.36 + (i * .173) % .74, .66 + .002 * (i % 3), -.19 + (i * .117) % .38, ["#e4c474 r1", "#c89c44 r1"][i % 2], None, [0, i * 47, 4]) for i in range(34)],
     *[b(.92, .02, .02, 0, y, z, BIRCH, .005) for z in (-.25, .25) for y in (.63, .84)], *[b(.02, .02, .5, x, y, 0, BIRCH, .005) for x in (-.45, .45) for y in (.63, .84)],
-    *[cyl(.005, .2, -.44 + i * .044, .645, z, STEEL) for i in range(21) for z in (-.25, .25)], *[cyl(.005, .2, x, .645, -.22 + i * .044, STEEL) for i in range(11) for x in (-.45, .45)],
+    *[b(.004, .2, .004, -.44 + i * .044, .645, z, STEEL) for i in range(21) for z in (-.25, .25)], *[b(.004, .2, .004, x, .645, -.22 + i * .044, STEEL) for i in range(11) for x in (-.45, .45)],
     # A house with a chimney, a bowl, a water bottle, a small rug
     b(.2, .13, .2, -.32, .655, -.1, CREAM, .006), prism([[-.13, 0], [.13, 0], [0, .09]], .24, -.32, .785, -.1, OXBLOOD), b(.04, .07, .04, -.37, .83, -.14, "#8a4a34 r0.8"),
     b(.075, .075, .003, -.32, .657, .0015, "#1c120c r0.9"), cyl(.075, .003, -.32, .7305, .0015, "#1c120c r0.9", turn=FLAT) | {"at": [-.32, .7305, .0008]}, b(.045, .016, .002, -.32, .777, .002, PAPER),
@@ -217,7 +274,7 @@ hutch = [
 ]
 desk_things = [
     # A blotter, a cup of pencils, books against the wall, a framed certificate
-    b(.52, .005, .36, -.2, .9, .1, "#1c2a5c r0.9", .002), *vessel(BEAKER, .12, .9, -.16, .9, COBALT_GLASS), *[cyl(.007, .15, .105 + i * .015, .905, -.16, ["#d8a020 r0.5", OXBLOOD, "#d8a020 r0.5"][i], turn=[5 - 6 * i, 0, 9 * i - 9]) for i in range(3)],
+    b(.52, .005, .36, -.2, .9, .1, "#1c2a5c r0.9", .002), *vessel(BEAKER, .12, .9, -.16, .9, BLUE), *[cyl(.007, .15, .105 + i * .015, .905, -.16, ["#d8a020 r0.5", OXBLOOD, "#d8a020 r0.5"][i], turn=[5 - 6 * i, 0, 9 * i - 9]) for i in range(3)],
     *[b(.036 + .008 * (i % 2), .22 + .02 * (i % 3), .16, -.6 + i * .044, .9, -.17, [OXBLOOD, "#6a5a34 r0.6", COBALT, CREAM][i % 4], .004) for i in range(5)],
     lathe([[0, 0], [.03, 0], [.038, .06], [.038, .07], [.034, .07], [.028, .008], [0, .008]], .12, .9, .16, ENAMEL), cyl(.066, .002, .12, .955, .16, "#5a2c14 r0.1"),
 ]
@@ -235,9 +292,10 @@ blackboard = [b(1.74, 1.02, .02, 0, -.51, .006, "#1d2423 r0.75"), *[b(1.82, .05,
 rug = [b(1.5, .012, .8, 0, 0, 0, "#17307f r0.95", .005), *[b(1.5, .0125, .03, 0, 0, z, CREAM, .005) for z in (-.32, .32)]]
 
 KINDS = {
-    **{f"hospital_lab_bench_{k}": prop(bench(v[0], back=not k.startswith("island"), d=.6 if k.startswith("island") else (.62 if k == "desk" else .7), top=BIRCH if k == "desk" else SLATE) + (tiles_behind(sum(float(q[1:]) for q in v[0].split())) if k in ("cabbage", "still", "microscope", "blood") else []), script="hospital/lab_bench") for k, v in BENCHES.items() if k != "sink"},
-    "hospital_lab_bench_sink": prop(sink, script="hospital/lab_bench"),
+    **{f"hospital_lab_bench_{k}": prop(bench(v[0], back=not k.startswith("island"), d=.6 if k.startswith("island") else (.62 if k == "desk" else .7), top=BIRCH if k == "desk" else SLATE) + (tiles_behind(sum(float(q[1:]) for q in v[0].split())) if k in ("cabbage", "still", "microscope", "blood") else []), script="hospital/lab_bench", lods=True) for k, v in BENCHES.items() if k != "sink"},
+    "hospital_lab_bench_sink": prop(sink, script="hospital/lab_bench", lods=True),
     "hospital_lab_tap": prop([], script="tap"),
+    **{f"hospital_lab_{k}": prop(v, lods=True, merge=True) for k, v in dict(burettes=burettes, drying=drying, book=book, cylinders=cylinders, funnel=funnel, dishes=dishes, tubes=tubes).items()},
     "hospital_lab_shelf_a": prop(shelf(1.9, row(1.9, 0, 1) + row(1.9, .4, 5, "bbkbcbrb")), lods=True), "hospital_lab_shelf_b": prop(shelf(1.9, row(1.9, 0, 11, "bcbbrbbk") + row(1.9, .4, 17)), lods=True),
     "hospital_lab_blood": prop([], script="hospital/lab_blood"), "hospital_lab_microscope": prop([], script="hospital/lab_microscope"), "hospital_lab_cabbage": prop([], script="hospital/lab_cabbage"),
     "hospital_lab_still": prop([], script="hospital/lab_still"), "hospital_lab_centrifuge": prop([], script="hospital/lab_centrifuge"), "hospital_lab_chroma": prop([], script="hospital/lab_chroma"), "hospital_lab_balance": prop([], script="hospital/lab_balance"),
@@ -267,9 +325,14 @@ PROPS = [
     # The island
     bench_at("island_s", IX, IZ + .25), bench_at("island_n", IX, IZ - .25, 180), P("lab_reagents", "hospital_lab_reagents", IX + .02, IZ, y=.9), P("lab_centrifuge", "hospital_lab_centrifuge", 12.66, IZ + .22, y=.9), P("lab_balance", "hospital_lab_balance", 15.72, IZ + .25, y=.9), P("lab_chroma", "hospital_lab_chroma", 14.7, IZ - .32, 180, y=.9),
     P("lab_rules", "document", 14.2, IZ + .4, 6, y=.901, text="hospital_lab/please"),
+    # On the benches
+    *[P(f"lab_{id}", f"hospital_lab_{kind}", x, z, yaw, y=.9) for id, kind, x, z, yaw in (
+        ("cylinders", "cylinders", 10.74, N - .1, 0), ("tubes_a", "tubes", 12.3, N - .02, 0), ("dishes", "dishes", 12.97, N, 0), ("funnel", "funnel", 14.4, N - .05, 0), ("book_a", "book", 14.42 + .28, N + .2, -12),
+        ("drying", "drying", 13.62, IZ + .32, 0), ("burettes", "burettes", 15.02, IZ + .32, 0), ("tubes_b", "tubes", 13.2, IZ - .32, 180), ("cylinders_b", "cylinders", 15.75, IZ - .3, 180), ("book_b", "book", 13.72, IZ - .33, 176),
+        ("tubes_c", "tubes", E + .05, -6.38, -90), ("funnel_b", "funnel", E + .1, -3.55, -90), ("dishes_b", "dishes", E, -8.02, -90))],
     # West
     P("lab_blackboard", "hospital_lab_blackboard", W, -4.62, 90, y=1.55), P("lab_clock", "hospital_clock", W, -4.62, 90, y=2.62), P("lab_sign_passage", "hospital_sign", W, -7, 90, y=2.42, text="PASSAGE"), P("lab_sign_consulting", "hospital_sign", 10.2, S, 180, y=2.42, text="CONSULTING"),
-    P("lab_speaker", "hospital_speaker", 15.6, S, 180, y=2.9), P("lab_hutch_words", "hospital_lab_words", 12.75, -2.9, 180, lines=[["DR. PYM", 0, .576, .2675, .026, "sign", "#ece9de"], ["Retired, with honors", 0, .5505, .2675, .015, "hand", "#ece9de"]]),
+    P("lab_speaker", "hospital_speaker", 15.6, S, 180, y=2.9), P("lab_hutch_words", "hospital_lab_words", 12.75, -2.9, 180, lines=[["DR. PYM", 0, .576, .2675, .026, "sign", "#ece9de"], ["Guinea pig", 0, .5505, .2675, .015, "hand", "#ece9de"]]),
     P("lab_pym_card", "document", 13.42, S - .005, 180, y=1.4, text="hospital_lab/pym", standing=True),
     # Stools, globes
     P("lab_stool_1", "hospital_lab_stool", 18.82, -7.05), P("lab_stool_2", "hospital_lab_stool", 18.82, -4.75), P("lab_stool_3", "hospital_lab_stool", 12.35, -7.95), P("lab_stool_4", "hospital_lab_stool", 14.55, -3.68), P("lab_stool_5", "hospital_lab_stool", 14.95, -4.98), P("lab_rug", "hospital_lab_rug", 14.5, -3.75, y=0),
@@ -286,7 +349,7 @@ def using(name, node, *call, **more):
 
 
 VIEWS = [
-    view("lab_from_south", 10.2, -3.1, -35, -8), view("lab_north", 13.4, -4.6, 0, -8), view("lab_north_east", 16.6, -5.0, -20, -8), view("lab_east", 16.4, -5.9, -90, -10), view("lab_south", 15.2, -6.9, 180, -14), view("lab_west", 12.0, -4.6, 90, -4), view("lab_island", 14.2, -3.9, 0, -28),
-    view("lab_near_island_w", 12.9, -4.55, 10, -34), view("lab_near_island_n", 14.6, -7.45, 180, -26), view("lab_near_still", 13.74, -7.5, 0, -18), view("lab_near_cabbage", 11.5, -7.5, 0, -16), view("lab_near_sink", 9.4, -7.3, 0, -20), view("lab_near_hutch", 12.75, -3.75, 180, -34, 1.5), view("lab_near_desk", 14.5, -3.9, 180, -26), view("lab_near_heart", 16.5, -4.7, 205, -18), view("lab_near_microscope", 18.5, -7.2, -90, -26), view("lab_near_icebox", 16.9, -7.3, 0, -16), view("lab_near_jars", 18.4, -7.3, 0, -8), view("lab_near_blood", 18.6, -4.4, -90, -30),
-    using("lab_use_blood", "LabBlood"), using("lab_use_heart", "LabHeart"), using("lab_use_cabbage", "LabCabbage"), using("lab_use_centrifuge", "LabCentrifuge"), using("lab_use_incubator", "LabIncubator"), using("lab_use_blackboard", "LabBlackboard"), using("lab_use_microscope", "LabMicroscope"),
+    view("lab_from_south", 10.2, -3.1, -35, -8), view("lab_north", 13.4, -4.6, 0, -8), view("lab_east", 16.4, -5.9, -90, -10), view("lab_south", 15.2, -6.9, 180, -14), view("lab_island", 14.2, -3.9, 0, -28),
+    view("lab_near_heart", 16.3, -5.2, 205, -8), view("lab_near_still", 13.74, -7.3, 0, -20), view("lab_near_island_n", 14.6, -7.45, 180, -26), view("lab_near_sink", 9.4, -7.3, 0, -24),
+    using("lab_use_blood", "LabBlood"), using("lab_use_incubator", "LabIncubator"), using("lab_use_microscope", "LabMicroscope", "set_out", 2, 0, 1), using("lab_use_heart", "LabHeart", "start"),
 ]

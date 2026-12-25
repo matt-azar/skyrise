@@ -46,7 +46,6 @@ func _ready() -> void:
 	box(Vector3(0.05, 0.016, 0.01), Vector3(0, 0.085, 0.002), HospitalPharmacy.BRASS, card)
 	words("Rx", 0.028, Vector3(-0.035, 0.05, 0.002), HospitalPharmacy.INK, "serif_italic", card)
 	words("BED 7", 0.02, Vector3(0.012, 0.015, 0.002), Color("17307f"), "typed", card)
-	words("for you", 0.022, Vector3(0, -0.035, 0.002), Color("25356b"), "hand", card)
 	_clip = handle("Take your own prescription", Vector3(0.16, 0.24, 0.12), CLIP + Vector3(0, 0.11, 0.01), _take_own)
 	_clip.name = "Clip"
 	# The cash drawer
@@ -55,7 +54,7 @@ func _ready() -> void:
 	rounded(Vector3(0.42, 0.1, 0.018), 0.005, Vector3(0, 0, 0.155), HospitalPharmacy.WOOD, _till)
 	ball(0.014, Vector3(0, 0, 0.176), HospitalPharmacy.BRASS, _till)
 	var label := pivot(Vector3(0, 0.03, 0.165), _till)
-	HospitalPharmacy.write_label(label, "MONEY (SOME)", 0.011)
+	HospitalPharmacy.write_label(label, "CASH", 0.011)
 	var coins: Array = []
 	var notes: Array = []
 	for i: int in 16:
@@ -98,7 +97,7 @@ func _take(player: Player) -> void:
 	sound("paper_crumple", SPIKE, -14.0, 1.5)
 	_papers[5].hide() # The next one slides up when they look away.
 	get_tree().create_timer(3.0, false).timeout.connect(func() -> void: _papers[5].show())
-	Captions.say(self, "%s. Pin it up at the bench by the windows." % Hospital.medicine(id).name)
+	Captions.say(self, "%s. Make it up at the bench." % Hospital.medicine(id).name)
 
 
 func _take_own(player: Player) -> void:
@@ -109,7 +108,7 @@ func _take_own(player: Player) -> void:
 	slip.data["visitor"] = true
 	Hands.of(player).take(slip)
 	sound("paper_crumple", CLIP, -14.0, 1.6)
-	Captions.say(self, "%s, for bed 7. %s" % [Hospital.medicine(id).name, (HospitalPharmacy.data().wonders as Dictionary)[id].when], 6.0)
+	Captions.say(self, "%s, for bed 7. Make it up at the bench." % Hospital.medicine(id).name)
 
 
 func _ring(_player: Player) -> void:
@@ -119,8 +118,8 @@ func _ring(_player: Player) -> void:
 	tween.tween_property(_bell_top, "position:y", BELL.y + 0.062, 0.12)
 	_rings += 1
 	var hospital := Hospital.of(self)
-	if hospital != null and _rings % 4 == 1:
-		hospital.page("hospital_pharmacy/bell_%d" % [_rings / 4 % 3])
+	if hospital != null and _rings % 6 == 1:
+		hospital.page("hospital_pharmacy/bell")
 
 
 func _slide(_player: Player) -> void:
@@ -128,8 +127,6 @@ func _slide(_player: Player) -> void:
 	_describe()
 	sound("mall_till" if _is_open else "hospital_pharmacy_drawer_shut", TILL, -8.0)
 	create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_property(_till, "position:z", TILL.z + (0.22 if _is_open else 0.0), 0.3)
-	if _is_open:
-		Captions.say(self, "Four dollars and eleven cents, a button, and a note about fifteen cents.")
 
 
 func _describe() -> void:

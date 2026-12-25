@@ -1,32 +1,80 @@
 {
-  "about": "The cards in Dr. Amsel's drawers: every patient she ever mislaid, and where they turned up. She has never lost one.",
+  "about": "The cards in Dr. Amsel's drawers: patients who missed an appointment, and where each was found. The locked drawer holds the practice patient's record.",
   "drawers": [
-    { "label": "LOST A-F", "cards": [
-      { "name": "Mr. Abel Finch", "lost": "Between the elevator and X-ray. March 1951.", "found": "In X-ray. He had gone the long way round, by way of lunch." },
-      { "name": "Mrs. Cora Dunn", "lost": "From her own bed, twice.", "found": "Under it, both times. She had dropped an earring, and then a cracker." },
-      { "name": "The Ellery twins", "lost": "One of them.", "found": "It was the other one." }
-    ] },
-    { "label": "LOST G-L", "cards": [
-      { "name": "Mr. Otto Hask", "lost": "Going down for a bath with a novel.", "found": "Still in the bath. Chapter thirty." },
-      { "name": "Miss June Ibbotson", "lost": "During a fire drill.", "found": "Leading it. She had done very well, and was asked to stop." },
-      { "name": "Ivy", "lost": "Bed 9. Most nights, a little after four.", "found": "She is not lost. She says she knows exactly which floor it is." }
-    ] },
-    { "label": "LOST M-R", "cards": [
-      { "name": "Mr. Percy Nolan", "lost": "In the linen room, for a day and a half.", "found": "Folded. He says it is the best sleep he has ever had." },
-      { "name": "Mrs. Rose Orlov", "lost": "While being measured for slippers.", "found": "In the ballroom of a hotel some way downstairs, wearing them." }
-    ] },
-    { "label": "LOST S-Z", "cards": [
-      { "name": "Mr. Lionel Stroud", "lost": "Discharged Tuesday. Never reached the street.", "found": "In the gift shop. He bought himself flowers and a card." },
-      { "name": "Baby Vance", "lost": "For four minutes. The longest of my life.", "found": "Asleep in Nurse Bell's knitting." },
-      { "name": "Miss Ada Winter", "lost": "Her voice, after her tonsils.", "found": "Returned Friday. It is lower, and she likes it." }
-    ] },
-    { "label": "MY OWN", "cards": [
-      { "name": "R. Amsel", "lost": "One soup spoon, engraved.", "found": "With the instruments. It has been sterilized nine hundred times." },
-      { "name": "R. Amsel", "lost": "Her nerve. A Thursday in 1938.", "found": "In the scrub room, three minutes later. That is what the sandglass is for." }
-    ] },
-    { "label": "C. P.", "cards": [
-      { "name": "Mr. C. Pemberton", "lost": "In the move from the old theater. Winter 1950.", "found": "In the front row of the old theater, sitting up, watching the empty table." },
-      { "name": "Mr. C. Pemberton", "lost": "Again, last night, at four. The table was still warm.", "found": "He was back before I had finished this card. I have straightened his tie." }
-    ] }
+    {
+      "label": "A TO F",
+      "cards": [
+        {
+          "name": "FINCH, Abel",
+          "lost": "Missed X-ray, March 4, 1951, 11:30 a.m.",
+          "found": "Found in the cafeteria at 1:20. X-ray taken at 2."
+        },
+        {
+          "name": "ELLERY, James and John",
+          "lost": "One brother missing at 9 p.m. rounds.",
+          "found": "John was in bed. James was counted twice."
+        }
+      ]
+    },
+    {
+      "label": "G TO L",
+      "cards": [
+        {
+          "name": "HASK, Otto",
+          "lost": "Went to the bath at 2 p.m. Not back by 5.",
+          "found": "Found reading in the bath. Returned to the ward."
+        },
+        {
+          "name": "IVY",
+          "lost": "Bed 9. Missing at 4:10 a.m.",
+          "found": "Back in bed at 4:50 a.m."
+        }
+      ]
+    },
+    {
+      "label": "M TO R",
+      "cards": [
+        {
+          "name": "NOLAN, Percy",
+          "lost": "Missing overnight, June 11.",
+          "found": "Found asleep in the linen room at 7 a.m."
+        },
+        {
+          "name": "ORLOV, Rose",
+          "lost": "Late for discharge, August 2.",
+          "found": "Found in the children's ward, reading aloud."
+        }
+      ]
+    },
+    {
+      "label": "S TO Z",
+      "cards": [
+        {
+          "name": "STROUD, Lionel",
+          "lost": "Discharged at noon. His wife reported him missing at 3.",
+          "found": "Found in the lobby, asleep in a chair."
+        }
+      ]
+    },
+    {
+      "label": "DUTY HOURS",
+      "cards": [
+        {
+          "name": "AMSEL, Ruth, M.D.",
+          "lost": "Week of October 8, 1951.",
+          "found": "Nights, midnight to 8. Off Thursday."
+        }
+      ]
+    },
+    {
+      "label": "PEMBERTON",
+      "cards": [
+        {
+          "name": "PRACTICE PATIENT",
+          "lost": "Maple, canvas and brass. Built 1889 for the teaching of surgery.",
+          "found": "Contents: frog, teaspoon, butterfly, moth, key. Return all items after each lesson."
+        }
+      ]
+    }
   ]
 }

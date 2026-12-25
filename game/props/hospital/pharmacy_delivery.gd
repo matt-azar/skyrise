@@ -66,7 +66,7 @@ func _take(player: Player, crate: int) -> void:
 	var tray := Hands.of(player).item as HospitalPharmacyTray
 	var left := inside(crate)
 	if left.is_empty():
-		Captions.say(self, "Straw. Good straw. It has a label: STRAW.")
+		Captions.say(self, "This crate is empty.")
 		return
 	if tray == null:
 		tray = HospitalPharmacyTray.new()
@@ -87,7 +87,7 @@ func _read(player: Player) -> void:
 		return
 	if _wall.is_done():
 		sound("hospital_pharmacy_sign", Vector3(1.22, 0.05, 0.16), -4.0)
-		Captions.say(self, "Signed for. The next delivery comes when nobody is looking.", 4.0)
+		Captions.say(self, "You signed for the next delivery. It will be brought up shortly.", 4.0)
 		_wall.send_for_more(func() -> void: sound("hospital_pharmacy_tray", Vector3(0, 0.3, 0), -6.0, 0.8))
 		return
 	var held := Hands.of(player).item as HospitalPharmacyTray
@@ -98,9 +98,9 @@ func _read(player: Player) -> void:
 			tray.get_parent().queue_free()
 	refresh.call_deferred()
 	if strays > 0:
-		Captions.say(self, "You put the stray tray back in the crates.")
+		Captions.say(self, "The items left on a tray are back in their crates.")
 		return
-	Captions.say(self, "Delivery %d. Thirty things. %s put away. The index cards say where." % [_wall.delivery + 1, "None" if _wall.homes() == 0 else str(_wall.homes())], 5.0)
+	Captions.say(self, "Delivery %d: 30 items, %d shelved. The index cards show where each one goes." % [_wall.delivery + 1, _wall.homes()], 5.0)
 
 
 func refresh() -> void:

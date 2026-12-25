@@ -1,15 +1,14 @@
 extends Prop
-## A fine balance in a glass case. It weighs six small things, and nothing. The
+## A fine balance in a glass case. It weighs six small things. The
 ## origin is on the bench top.
 
 const THINGS: Array[Array] = [
 	["a paper clip", "1.02 grams.", 0.5],
 	["an empty envelope", "4.10 grams.", 0.7],
-	["the envelope, with its letter", "8.31 grams.", 1.0],
-	["the same letter, read", "8.32 grams. It always goes up a little.", 1.0],
-	["a sugar lump", "3.40 grams. Somebody has licked it.", 0.65],
-	["a feather", "0.01 grams. It took its time coming down.", 0.12],
-	["nothing", "0.02 grams. Miss Vale has written: every night.", 0.15],
+	["the envelope with its letter", "8.31 grams.", 1.0],
+	["the letter alone", "4.21 grams.", 0.7],
+	["a sugar lump", "3.40 grams.", 0.65],
+	["a feather", "0.01 grams.", 0.12],
 ]
 const LEFT := -0.115
 
@@ -26,6 +25,7 @@ var _busy := false
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	var frame: Array[Array] = [
 		[Blocks.rounded_mesh(Vector3(0.46, 0.05, 0.25), 0.006, "hospital_birch"), Vector3(0, 0.025, 0)],
 		[Blocks.rounded_mesh(Vector3(0.46, 0.022, 0.25), 0.006, "hospital_birch"), Vector3(0, 0.409, 0)],
@@ -42,7 +42,7 @@ func _ready() -> void:
 	for i: int in 11:
 		frame.append([Blocks.box_mesh(Vector3(0.0008, 0.014 if i % 5 == 0 else 0.008, 0.0006), "#2a2622 r0.8"), Vector3((i - 5) * 0.0075, 0.093, 0.0324)])
 	part(HospitalLab.joined(frame), Vector3.ZERO)
-	words("PLEASE HOLD YOUR BREATH", 0.0066, Vector3(0, 0.026, 0.1282), HospitalLab.INK, "sign")
+	words("MAXIMUM LOAD 100 GRAMS", 0.0066, Vector3(0, 0.026, 0.1282), HospitalLab.INK, "sign")
 	_beam = pivot(Vector3(0, 0.325, 0.008))
 	part(HospitalLab.joined([
 		[Shapes.prism(PackedVector2Array([Vector2(-0.12, -0.002), Vector2(0, -0.012), Vector2(0.12, -0.002), Vector2(0.12, 0.003), Vector2(0, 0.014), Vector2(-0.12, 0.003)]), 0.005, Blocks.material(HospitalLab.BRASS)), Vector3.ZERO],

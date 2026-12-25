@@ -167,14 +167,14 @@ PROPS = [
     P("xray_technique", "document", 11.8, 6.105, 0, 1.52, text="hospital_xray/technique", standing=True), P("xray_property_card", "document", 12.05, 14.60, 180, .996, text="hospital_xray/property"),
     P("xray_beam_lamp", "hospital_xray_lamp", 12.7, 7.90, 0, 2.36, says="X-RAYS", follows="beam"), P("xray_dark_lamp", "hospital_xray_lamp", 14.9, 13, -90, 2.4, says="DARKROOM\nIN USE", follows="dark"),
     P("xray_clock", "hospital_clock", 9.4, 6.1, 0, 2.6), P("xray_speaker", "hospital_speaker", 14.9, 9.4, -90, 2.9),
-    P("xray_sign_out", "hospital_sign", 8.1, 7.6, 90, 2.42, text="WAY OUT", height=.07), P("xray_sign_films", "hospital_sign", 14.9, 8.4, -90, 2.42, text="FILM ROOM", height=.07), P("xray_sign_keep", "hospital_sign", 11.8, 7.90, 0, .52, text="HOLD STILL. BREATHE IN.\nTHINK OF NOTHING.", height=.055),
-    P("xray_sign_property", "hospital_sign", 10.55, 14.84, 180, 1.98, text="CURIOSITIES  AND  LOST  PROPERTY", height=.06),
+    P("xray_sign_out", "hospital_sign", 8.1, 7.6, 90, 2.42, text="WAY OUT", height=.07), P("xray_sign_films", "hospital_sign", 14.9, 8.4, -90, 2.42, text="FILM ROOM", height=.07), P("xray_sign_keep", "hospital_sign", 11.8, 7.90, 0, .52, text="HOLD STILL\nDURING EXPOSURE", height=.055),
+    P("xray_sign_property", "hospital_sign", 10.55, 14.84, 180, 1.98, text="LOST  PROPERTY", height=.06),
     P("xray_globe", "hospital_xray_globe", 9.7, 9.3), P("xray_globe_2", "hospital_xray_globe", 13.3, 9.5), P("xray_globe_3", "hospital_xray_globe", 9.7, 13.6), P("xray_globe_4", "hospital_xray_globe", 13.3, 13.3), P("xray_globe_5", "hospital_xray_globe", 11.8, 6.85),
     # The film room
     P("xray_bank", "hospital_xray_light_bank", 17.5, 6.15, 0, 1.62, columns=8, rows=2, throws=True, shows="tulips,,seahorse,telephone,,slipper,,fish,,umbrella,,egg,,,lindgren,", on="1,0,1,1,0,1,0,1,0,1,0,1,0,0,1,0"),
     P("xray_quiz", "hospital_xray_quiz", 19.7, 8.4, -90), P("xray_files", "hospital_xray_files", 18.5, 10.23, 180), P("xray_reading", "hospital_xray_reading_desk", 16.35, 10.1, 180), P("xray_reading_chair", "hospital_xray_chair", 16.35, 9.42, 180),
     P("xray_stereo", "hospital_xray_stereo", 16.82, 10.12, 180, .765), P("xray_recorder", "hospital_xray_recorder", 15.84, 10.12, 180, .765), P("xray_desk_lamp", "hospital_xray_desk_lamp", 16.33, 10.33, 180, .765),
-    P("xray_film_clock", "hospital_clock", 15.1, 9.75, 90, 2.6), P("xray_film_speaker", "hospital_speaker", 15.1, 6.9, 90, 2.9), P("xray_sign_back", "hospital_sign", 15.1, 8.4, 90, 2.42, text="X-RAY", height=.07), P("xray_sign_ten", "hospital_sign", 19.84, 8.4, -90, 2.2, text="WHAT  IS  IN  THE  BOX?", height=.06),
+    P("xray_film_clock", "hospital_clock", 15.1, 9.75, 90, 2.6), P("xray_film_speaker", "hospital_speaker", 15.1, 6.9, 90, 2.9), P("xray_sign_back", "hospital_sign", 15.1, 8.4, 90, 2.42, text="X-RAY", height=.07), P("xray_sign_ten", "hospital_sign", 19.84, 8.4, -90, 2.2, text="IDENTIFY  THE  CONTENTS", height=.06),
     P("xray_globe_6", "hospital_xray_globe", 17.3, 8.5),
     # The darkroom
     P("xray_dark", "hospital_xray_dark", 15.1, 13.95, 90, 1.32), P("xray_bench", "hospital_xray_bench", 17.75, 11.02), P("xray_trays", "hospital_xray_trays", 17.75, 14.5, 180), P("xray_line", "hospital_xray_line", 19.8, 12.8, -90),

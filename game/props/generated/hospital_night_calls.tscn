@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 88e27625096be9fd7cd23e57ef02ef11 as 00ca2b5c8246ccbcd410f86921479b2c
+; built from 88e27625096be9fd7cd23e57ef02ef11 as f008bfedafade6acd341ae6d4d50f8c7
 
 [ext_resource type="Material" path="res://art/materials/hospital_birch.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/hospital/night_calls.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_9033fe4fb7"]
 resource_name = "#b58a3e r0.32 m0.85"
@@ -77,6 +78,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [node name="HospitalNightCalls" type="StaticBody3D" unique_id=925487457]
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

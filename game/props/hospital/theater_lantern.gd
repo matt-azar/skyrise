@@ -8,7 +8,7 @@ extends Prop
 const FOLDER := "res://art/textures/hospital_theater/"
 ## The first ones are for the lecture, in order. "clear" is plain glass.
 const PLATES: Array[Array] = [
-	["eye", "The eye", 0.25], ["poppy", "The poppy", -0.35], ["hedgehog", "The hedgehog", 0.45], ["owls", "Two owls and a probationer", -0.2],
+	["eye", "The eye", 0.25], ["poppy", "The poppy", -0.35], ["hedgehog", "The hedgehog", 0.45], ["owls", "Two owls", -0.2],
 	["moon", "The moon, 1871", 0.5], ["clear", "Clear glass", 0.0], ["moths", "Underwings", -0.45], ["passion", "Passion flower", 0.3],
 	["orchid", "Butterfly orchid", -0.3], ["snowy_owl", "The snowy owl", 0.15],
 ]
@@ -176,7 +176,7 @@ func put_out() -> void:
 	_pose_mirror(true)
 	_look()
 	_show()
-	if _house != null and _house.is_lit and _house.step != "asleep":
+	if _house != null and _house.is_lit and _house.step != "end":
 		_house.wake()
 
 
@@ -210,6 +210,26 @@ func swing_mirror(up: bool) -> void:
 func aim_at(place: Vector2) -> void:
 	_aim = Vector2(clampf(place.x, -3.4, 3.4), clampf(place.y, -2.7, 3.2))
 	_show_light()
+
+
+## Lights it and shows a plate, or the moon in the ceiling. For pictures.
+func show_off(which: int, to_the_moon: bool) -> void:
+	light_gas()
+	state = "white"
+	_heat = 1.0
+	focus = PLATES[which][2]
+	_put_in(which)
+	_house.turn_gas(HospitalTheater.LOW, true)
+	if to_the_moon:
+		swing_mirror(true)
+		var way := _house.moon_from(to_global(MIRROR)) # In a straight line through the glass.
+		var up := (HospitalTheater.CEILING + _house.global_position.y - to_global(MIRROR).y) / way.y
+		var there := _house.to_local(to_global(MIRROR) + way * up)
+		aim_at(Vector2(there.x, there.z))
+		_house.light_up()
+		_house.show_lit()
+		_look(true)
+	_show()
 
 
 func _put_in(which: int) -> void:
@@ -318,10 +338,10 @@ func _hint() -> void:
 		"cold":
 			_station.say_hint("[E]  Open the gas and light it")
 		"gas":
-			_station.say_hint("Hold [W]  Oxygen, until the lime is white      [Q]  Put it out")
+			_station.say_hint("Hold [W]  Add oxygen until the lime glows white      [Q]  Put it out")
 		_:
 			if is_mirror_up:
-				_station.say_hint("[W] [A] [S] [D]  Turn the mirror. Find the moon.      [E]  Mirror down      [Q]  Put it out")
+				_station.say_hint("[W] [A] [S] [D]  Point the light at the moon      [E]  Mirror down      [Q]  Put it out")
 			else:
 				_station.say_hint("%s      [A] [D]  Plates      [W] [S]  Focus      [E]  Mirror up      [Q]  Put it out" % PLATES[plate][1])
 
@@ -344,7 +364,7 @@ func _show_light() -> void:
 	_halo_material.set_shader_parameter(&"level", dim)
 	_station.prompt = "Work the magic lantern" if state == "cold" else "Go back to the lantern"
 	if _screen != null:
-		var power := (1.15 if on else 0.16 * dim * dim) * (0.0 if is_mirror_up else 1.0)
+		var power := (1.5 if on else 0.16 * dim * dim) * (0.0 if is_mirror_up else 1.0)
 		_screen.material.set_shader_parameter(&"power", power)
 		_screen.material.set_shader_parameter(&"warmth", 0.0 if on else 1.0)
 		_screen.material.set_shader_parameter(&"blur", minf(_blur(), 1.0) if String(PLATES[plate][0]) != "clear" else 0.0)

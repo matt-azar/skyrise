@@ -21,11 +21,11 @@ func _ready() -> void:
 		rounded(Vector3(0.415, 0.52, 0.018), 0.006, Vector3(0.21, 0, 0), MILK, door)
 		rounded(Vector3(0.30, 0.10, 0.004), 0.002, Vector3(0.21, 0.12, 0.010), BLUE, door)
 		words("CASSETTES", 0.034, Vector3(0.21, 0.135, 0.0135), Color("ece9de"), "sign", door)
-		words("EXPOSED ONES, PLEASE" if side > 0.0 else "FRESH ONES, PLEASE", 0.014, Vector3(0.21, 0.098, 0.0135), Color("ece9de"), "sign", door)
+		words("EXPOSED" if side > 0.0 else "UNEXPOSED", 0.014, Vector3(0.21, 0.098, 0.0135), Color("ece9de"), "sign", door)
 		rounded(Vector3(0.02, 0.11, 0.03), 0.008, Vector3(0.385, -0.06, 0.022), CHROME, door)
 		_doors.append(door)
 		_handles.append(handle("", Vector3(0.44, 0.54, 0.12), Vector3(0, 1.235, 0.24), _touch.bind(_doors.size() - 1), face))
-		words("PIKE'S HATCH", 0.030, Vector3(0, 1.612, 0.2085), Color("ece9de"), "sign", face)
+		words("PASS-THROUGH", 0.030, Vector3(0, 1.612, 0.2085), Color("ece9de"), "sign", face)
 	remember()
 	_draw_pile()
 	watch_hands()
@@ -54,14 +54,14 @@ func _touch(player: Player, side: int) -> void:
 	var item := Hands.carried(self)
 	if item != null and String(item.id) == HospitalXrayThings.CASSETTE:
 		if films.size() >= ROOM:
-			Captions.say(self, "Three will do. Take one out first.")
+			Captions.say(self, "The hatch is full.")
 			return
 		films.append(HospitalXrayThings.film_of(item))
 		Hands.of(player).discard()
 	elif not films.is_empty():
 		Hands.of(player).take(HospitalXrayThings.cassette(films.pop_back()))
 	else:
-		Captions.say(self, "Empty, and a little draft.")
+		Captions.say(self, "The hatch is empty.")
 	sound("hospital_xray_hatch", _handles[side].position, -4.0)
 	_draw_pile()
 	hands_changed()

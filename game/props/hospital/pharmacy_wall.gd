@@ -1,8 +1,8 @@
 class_name HospitalPharmacyWall
 extends Prop
 ## The great wall of shelves, and what is being sorted onto it. Five bays by the color
-## of the glass, three shelves by how a thing behaves, and the shorter name of each
-## pair on the left. Every thing in its place lights the shelf behind it, and a whole
+## of the glass, three shelves for dry goods, liquids and oils, and each pair in alphabetical
+## order. Every thing in its place lights the shelf behind it, and a whole
 ## bay lights the window in its arch.
 
 signal changed
@@ -10,20 +10,13 @@ signal changed
 const GROUP := &"hospital_pharmacy_wall"
 const PITCH := 1.15
 const ASIDE := 0.26
-const SHELVES: Array[float] = [1.01, 1.45, 1.89] ## Tops of the shelves for what stays, flows and goes.
+const SHELVES: Array[float] = [1.01, 1.45, 1.89] ## Tops of the shelves for dry goods, liquids and oils.
 const STOCK := 2.33 ## Lindqvist's own shelf above them, always full.
 const BAYS := 5
 const PLACES := 30
 const SCALE := 1.3
 ## Notes of a scale without any wrong ones, so that filling the wall makes a tune.
 const NOTES: Array[int] = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33]
-const FULL: Array[String] = [
-	"The amber bay is full. It looks like five o'clock in there.",
-	"The ruby bay is full. That is the sun, going.",
-	"The violet bay is full. The last of it.",
-	"The cobalt bay is full. Night, in good order.",
-	"The milk glass is full. There is the moon.",
-]
 
 ## Which delivery this is, counting from 0.
 var delivery := 0
@@ -76,9 +69,9 @@ func _ready() -> void:
 		for row: int in 3:
 			var tag := words(HospitalPharmacy.ROW_NAMES[row], 0.024, Vector3(bay_x(bay), SHELVES[row] - 0.0165, 0.196), Color("f0ead8"), "sign")
 			tag.visibility_range_end = 6.0
+		words(HospitalPharmacy.bay_name(bay).to_upper(), 0.05, Vector3(bay_x(bay), 3.32, 0.212), Color("f0ead8"), "sign")
 	_lamp = lamp(Vector3(0, 2.0, 1.3), Color("ffcf90"), 0.0, 6.5)
 	_lamp.visible = false
-	FloorManager.when_complete(func() -> void: Hospital.listen_to(_handles[13], "loop_hospital_pharmacy_glass", "Thirty bottles, all humming the same note. They stop when you do."))
 	_refresh()
 
 
@@ -135,7 +128,7 @@ func _deal() -> void:
 	for shelf: int in by_shelf:
 		var pair: Array = by_shelf[shelf].duplicate()
 		pair.remove_at((delivery + shelf) % 3)
-		pair.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return HospitalPharmacy.letters(a.name) < HospitalPharmacy.letters(b.name))
+		pair.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a.name) < String(b.name))
 		for side: int in 2:
 			_homes[String(pair[side].id)] = shelf * 2 + side
 			_order.append(String(pair[side].id))
@@ -153,7 +146,6 @@ func _use(player: Player, place: int) -> void:
 	var here := stands[place]
 	if here.is_empty():
 		if tray == null or tray.things.is_empty():
-			Captions.say(self, "A bare place, dusted. Something in the crates belongs here.")
 			return
 		put(tray.give_front(), place)
 		if tray.things.is_empty():
@@ -163,8 +155,6 @@ func _use(player: Player, place: int) -> void:
 	elif is_home(place):
 		_ring(place, -5.0)
 		_flash(place)
-		if not is_done():
-			Captions.say(self, String(HospitalPharmacy.thing(here).name) + ". At home.")
 	else:
 		if Hands.of(player).item != null and tray == null:
 			Captions.say(self, "Your hands are full.")
@@ -202,16 +192,15 @@ func put(id: String, place: int) -> void:
 			_finish()
 		elif whole:
 			sound("hospital_pharmacy_chord", Vector3(bay_x(bay), 2.9, 0.2), -4.0, pow(2.0, NOTES[bay] / 12.0))
-			Captions.say(self, FULL[bay], 4.5)
 	else:
 		var it := HospitalPharmacy.thing(id)
-		var why := "It stands there, unlit. Not this place."
+		var why := "This is not its place."
 		if int(it.color) != bay:
-			why = "%s glass, among the %s. It looks embarrassed." % [HospitalPharmacy.GLASS_NAMES[int(it.color)].capitalize(), HospitalPharmacy.GLASS_NAMES[bay]]
+			why = "%s glass goes in the %s bay." % [HospitalPharmacy.GLASS_NAMES[int(it.color)].capitalize(), HospitalPharmacy.bay_name(int(it.color))]
 		elif int(it.row) != place % 6 / 2:
-			why = "The right glass on the wrong shelf. Stays, flows or goes?"
+			why = "This is the right bay. It goes on the %s shelf." % ["bottom", "middle", "top"][int(it.row)]
 		elif stands[place ^ 1].is_empty() or is_home(place ^ 1):
-			why = "The right shelf. The shorter name stands on the left."
+			why = "This is the right shelf. The two bottles stand in alphabetical order."
 		Captions.say(self, why)
 	changed.emit()
 
@@ -219,13 +208,13 @@ func put(id: String, place: int) -> void:
 func _finish() -> void:
 	finished += 1
 	sound("hospital_pharmacy_finale", Vector3(0, 2.4, 0.3), 0.0)
-	Captions.say(self, "Thirty things, thirty places. The whole wall is lit.", 5.0)
+	Captions.say(self, "The delivery is put away.")
 	var hospital := Hospital.of(self)
 	if hospital != null:
-		hospital.remark("Put thirty things exactly where they belong.")
+		hospital.remark("Shelved a delivery of 30 items in the pharmacy.")
 		get_tree().create_timer(5.0, false).timeout.connect(func() -> void:
 			if is_inside_tree():
-				hospital.page("hospital_pharmacy/sorted" if finished < 2 else "hospital_pharmacy/sorted_again"))
+				hospital.page("hospital_pharmacy/sorted"))
 
 
 ## The wall is emptied and the next delivery comes, once nobody is looking.
@@ -383,4 +372,4 @@ func prompt_for(place: int, player: Player) -> String:
 	var tray := Hands.of(player).item as HospitalPharmacyTray
 	if tray != null and not tray.things.is_empty():
 		return "Set down " + String(HospitalPharmacy.thing(tray.things[0]).name)
-	return "Look at the bare place"
+	return "Empty: %s, %s" % [HospitalPharmacy.bay_name(place / 6), HospitalPharmacy.ROW_NAMES[place % 6 / 2].to_lower()]

@@ -1,6 +1,6 @@
 extends TestSuite
-## The ward at Hale Memorial: beds, the night round, what is brought to the bedsides,
-## bed 7's rest and bed 9.
+## The ward at Hale Memorial: beds, the night round, what is brought to the bedsides
+## and bed 7's rest.
 
 
 ## Loads the floor once and returns the prop with this node name, such as "WardTable".
@@ -106,12 +106,10 @@ func test_hospital_ward_night_round() -> void:
 	for i: int in 3:
 		await use(find(window, "Wipe the smear"), "the smear")
 		await pause(0.6)
-	# 9. Company
-	var chair := await enter("WardChairIvy")
-	await stand(chair, Vector3(-0.7, 0, 0.6))
-	(chair.get_node("Seat1") as Seat).use(game.player)
-	await wait_until(func() -> bool: return table.done.has(9), 9.0, "sitting with Ivy")
-	game.player.stand()
+	# 9. The bed to make
+	var ninth := await enter("WardBed9") as HospitalWardBed
+	await stand(ninth, Vector3(-0.85, 0, 0.55))
+	await use(find(ninth, "Straighten the blanket"), "bed 9's blanket")
 	# 10. The glasses
 	var crane := await stand_of(10)
 	await stand(crane, Vector3(-0.1, 0, 0.75))
@@ -122,7 +120,7 @@ func test_hospital_ward_night_round() -> void:
 	check(not table.on, "the round should be over")
 	var state: Variant = JSON.parse_string(JSON.stringify(table.capture()))
 	table.begin()
-	check(table.done.is_empty() and not table.stars, "another round starts over")
+	check(table.done == ([9] as Array[int]) and not table.stars, "another round starts over, with bed 9 still made")
 	check(bool((await stand_of(1)).need), "the clock runs down again")
 	table.restore(state)
 	check(table.stars and table.rounds == 1 and table.done.size() == 10, "the round should be remembered")
@@ -177,26 +175,12 @@ func test_hospital_ward_beds_work() -> void:
 	await use(find(bed, "Straighten the blanket"), "the blanket")
 	check(bed.is_made, "the bed should be made")
 	await pause(0.8)
-	# The pulse
-	var pulse := bed.find_children("*", "HospitalWardPulse", true, false)[0] as HospitalWardPulse
-	await stand(bed, Vector3(0.85, 0, 0.1))
-	var station := find(pulse, "Feel for a pulse") as PropStation
-	await use(station, "the pulse")
-	await wait_until(func() -> bool: return pulse.felt >= 1, 5.0, "the first beat")
-	while pulse.felt < HospitalWardPulse.BEATS:
-		var now := pulse.felt
-		pulse.count()
-		await wait_until(func() -> bool: return pulse.felt > now, 4.0, "a beat")
-	await wait_until(func() -> bool: return not pulse.last.is_empty(), 4.0, "the result")
-	check(pulse.last.begins_with("Seventy"), "a well counted pulse, not: " + pulse.last)
-	await leave(station)
-	# The call light is answered when nobody looks
-	await stand(bed, Vector3(-0.2, 0, 1.6))
+	# The call light
+	await stand(bed, Vector3(-0.85, 0, -0.5))
 	ward().call_light(2, true)
 	check(ward().calls.has(2), "the light is on")
-	game.player.yaw += PI
-	await wait_until(func() -> bool: return not ward().calls.has(2), 25.0, "somebody to answer")
-	check(bool(((await stand_of(2)).capture() as Dictionary).mint), "a peppermint is left")
+	ward().call_light(2, false)
+	check(ward().calls.is_empty(), "the light is off")
 	# Headphones, and a hot-water bottle
 	ward().listen(2)
 	check(bed.has_music(), "music on the pillow")
@@ -222,7 +206,7 @@ func test_hospital_ward_rest_in_bed_seven() -> void:
 	await press(&"interact")
 	check(rest.asleep and game.player.frozen, "asleep")
 	await wait_until(func() -> bool: return not rest.last.is_empty(), 32.0, "waking")
-	check(hospital().result("rest").contains("eight hours"), "a whole night on the chart, not: " + hospital().result("rest"))
+	check(hospital().result("rest").contains("soundly"), "a whole night on the chart, not: " + hospital().result("rest"))
 	await wait_until(func() -> bool: return not game.player.frozen, 4.0, "eyes open")
 	for seconds: float in [4.0, 14.0, 40.0]:
 		for raised: int in 4:
@@ -232,24 +216,33 @@ func test_hospital_ward_rest_in_bed_seven() -> void:
 	await wait_until(func() -> bool: return bed.find_children("*", "HospitalWardRest", true, false).is_empty(), 2.0, "getting up")
 
 
-func test_hospital_ward_ivy_counts_the_floors() -> void:
-	var ivy := await enter("WardIvy") as HospitalWardIvy
+func test_hospital_ward_pulse() -> void:
+	var bed := await enter("WardBed7") as HospitalWardBed
+	var pulse := bed.find_children("*", "HospitalWardPulse", true, false)[0] as HospitalWardPulse
+	await stand(bed, Vector3(0.85, 0, 0.1))
+	var station := find(pulse, "Take your pulse") as PropStation
+	await use(station, "the pulse")
+	await wait_until(func() -> bool: return pulse.felt >= 1, 5.0, "the first beat")
+	while pulse.felt < HospitalWardPulse.BEATS:
+		var now := pulse.felt
+		pulse.count()
+		await wait_until(func() -> bool: return pulse.felt > now, 4.0, "a beat")
+	await wait_until(func() -> bool: return not pulse.last.is_empty(), 4.0, "the result")
+	check(pulse.last.contains("74"), "a well counted pulse, not: " + pulse.last)
+	await leave(station)
+
+
+func test_hospital_ward_bed_nine() -> void:
 	var bed := await enter("WardBed9") as HospitalWardBed
-	var first := ivy.count
-	await stand(ivy, Vector3(0, 0, 2.6))
-	await look_at_point(ivy.global_position)
+	bed.call("_dress", true)
+	await stand(ward(), Vector3(0, 0, 1.4))
+	bed.set("_alone", HospitalWardBed.AWAY)
 	await pause(1.5)
-	equal(ivy.count, first, "nothing changes while watched")
-	var made := bed.is_made
-	game.player.yaw += PI
-	await wait_until(func() -> bool: return ivy.count > first, 8.0, "the count to go up")
-	check(bed.is_made != made, "the bed is the other way")
-	var state: Variant = JSON.parse_string(JSON.stringify(ivy.capture()))
-	while not ivy.is_asleep():
-		ivy.step()
-	check(bed.is_made and ivy.count == Building.stops().size(), "she counts every floor and sleeps")
-	ivy.restore(state)
-	check(not ivy.is_asleep(), "the count is remembered")
+	check(bed.is_made, "nothing changes while the player is on the ward")
+	game.player.place(Vector3(0, Building.elevation(39) + 0.02, 5))
+	await pause(0.1)
+	bed.set("_alone", HospitalWardBed.AWAY)
+	await wait_until(func() -> bool: return not bed.is_made, 4.0, "the bed to change")
 
 
 func test_hospital_ward_jigsaw_and_the_rest() -> void:

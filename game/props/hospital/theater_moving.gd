@@ -1,7 +1,6 @@
 extends Prop
 ## How the theater came here, as a clockwork model. Hold the handle and it comes down
-## from its old street brick by brick, and goes up again inside the tower. Every brick
-## has its own place, except one.
+## from its old street brick by brick, and goes up again inside the tower.
 
 const OLD := Vector3(-0.56, 0.93, 0.0)
 const NEW := Vector3(0.5, 1.40, 0.0)
@@ -143,8 +142,7 @@ func _process(delta: float) -> void:
 	if was < 1.0 and part_done >= 1.0:
 		_way = -1.0
 		sound("desk_bell", NEW, -10.0)
-		Captions.say(self, "212,409 bricks, each with its number. One left over. Nobody has asked.", 6.0)
-		_station.say_hint("Hold [E]  And back again")
+		_station.say_hint("Hold [E]  Turn it back")
 	elif was > 0.0 and part_done <= 0.0:
 		_way = 1.0
 		_station.say_hint("Hold [E]  Turn the handle")

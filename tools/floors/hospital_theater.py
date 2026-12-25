@@ -18,7 +18,7 @@ NORTH = -14.85 - CZ # The brick, from the horseshoe's middle.
 AISLE, AISLE_WIDE = 45.0, 1.12
 GLASS_Z = -11.9 # The middle of the painted glass.
 DARK = "#2a1710 r0.5"
-POLISHED = "#44220f r0.16" # Rails, by a hundred years of sleeves.
+POLISHED = "#3c2616 r0.2" # Rails, by a hundred years of sleeves.
 WORN = "#6d4a2e r0.4"
 GILT = "#c9973a r0.35 m0.75"
 SLATE = "#2c3034 r0.75"
@@ -196,7 +196,12 @@ def standings():
         out += solid(edge, a0, a1, DEPTH - .1, DEPTH + 1.0, .09)
     for i in range(18): # The gallery's floor, past the rail.
         a = -90 + 5 + i * 10
-        near = ramp_end if abs(abs(a) - AISLE) < 6 else edge
+        beside = abs(abs(a) - AISLE)
+        near = ramp_end if beside < 16 else edge
+        if 6 < beside < 16: # Beside the steps, but not over them.
+            m = math.copysign(AISLE + math.copysign(11.2, abs(a) - AISLE), a)
+            x, z = on((edge + ramp_end) / 2, m)
+            out.append(b(.7, .1, ramp_end - edge + .06, x, DEPTH - .1, z, "none", turn=[0, m, 0], solid=True))
         far = min(abs(6.35 - ARM) / max(abs(math.sin(math.radians(a))), .01), 6.9 / max(math.cos(math.radians(a)), .01)) + .35
         if far > near:
             x, z = on((near + far) / 2, a)
@@ -227,7 +232,7 @@ def standings():
     return out
 
 
-add("standings", standings(), script="hospital/theater_standings")
+add("standings", standings(), script="hospital/theater_standings", lods=True)
 T("standings", "standings", CX, CZ)
 
 # --- The ceiling: an iron ring, ribs and the glass itself
@@ -251,6 +256,11 @@ add("ceiling", [{**q, "at": [q["at"][0], rn(q["at"][1]), q["at"][2]]} for q in r
 T("house", "house", CX, GLASS_Z, 0, 0)
 add("house", [], script="hospital/theater_house")
 T("ceiling", "ceiling", CX, GLASS_Z, 0, 0)
+# Old plaster under the building's own ceiling, cut round the glass.
+rim = [[(R + .1) * math.sin(math.pi * i / 32), (R + .1) * math.cos(math.pi * i / 32)] for i in range(33)]
+S_, N_ = -3.15 - GLASS_Z, -14.85 - GLASS_Z
+add("plaster", [flat([[0, S_], *[[side * x, z] for x, z in rim], [0, N_], [side * 6.35, N_], [side * 6.35, S_]], 0, .02, "#75664f r0.95") for side in (-1, 1)])
+T("plaster", "plaster", CX, GLASS_Z, 0, 3.49)
 LIGHTS += [Lt("theater_dusk", CX, GLASS_Z, 3.2, (2.4, 2.4), 1.5, 9, "#a8b6e6", panel=False), Lt("theater_dusk_south", CX, -9.4, 3.2, (1.4, .8), .7, 8, "#c8a8a0", panel=False)]
 
 # --- Round the walls: a painted band with the motto
@@ -278,7 +288,7 @@ add("bracket", [lathe([[0, 0], [.055, 0], [.05, .012], [.03, .02], [0, .024]], 0
                 tube([[0, 0, .02], [0, -.03, .1], [0, -.02, .2], [0, .03, .27], [0, .1, .3], [0, .2, .3]], .009, BRASS), tube([[0, -.03, .1], [0, .05, .14], [0, .07, .09], [0, .03, .07]], .006, BRASS),
                 lathe([[.012, 0], [.03, .012], [.014, .03], [.009, .06], [0, .062]], 0, .17, .3, BRASS, 12), b(.05, .012, .006, .03, .05, .275, BRASS, r=.002), sph(.02, .02, .02, .058, .046, .275, BRASS, 8),
                 lathe([[.045, 0], [.05, .004], [.082, .05], [.098, .11], [.094, .11], [.078, .052], [.046, .008]], 0, .19, .3, "#e8f0ff r0.1 a0.22", 20)], script="hospital/theater_gas")
-ring = [lathe([[.44, 0], [.475, .0], [.48, .02], [.46, .035], [.44, .02], [.44, 0]], 0, .06, 0, BRASS, 36), cyl(.02, 2.05, 0, .25, 0, BRASS), lathe([[0, 0], [.03, .01], [.07, .05], [.075, .1], [.04, .15], [.025, .25], [.05, .28], [.02, .32], [0, .33]], 0, -.05, 0, BRASS, 20),
+ring = [lathe([[.44, 0], [.475, .0], [.48, .02], [.46, .035], [.44, .02], [.44, 0]], 0, .06, 0, BRASS, 36), cyl(.02, 1.35, 0, .25, 0, BRASS), lathe([[0, 0], [.03, .01], [.07, .05], [.075, .1], [.04, .15], [.025, .25], [.05, .28], [.02, .32], [0, .33]], 0, -.05, 0, BRASS, 20),
         lathe([[0, 0], [.02, .015], [.012, .05], [0, .055]], 0, -.1, 0, BRASS, 12)]
 for i in range(6):
     a = i * math.pi / 3
@@ -290,9 +300,9 @@ add("wheel", [cyl(.2, .025, 0, 0, 0, IRON), lathe([[.05, 0], [.035, .06], [.026,
               b(.13, .05, .004, 0, .74, .03, ENAMEL, r=.002)], script="hospital/theater_gas")
 add("hanging", [cyl(.1, .03, 0, .82, 0, BRASS), cyl(.016, .62, 0, .22, 0, BRASS), lathe([[0, 0], [.05, 0], [.055, .03], [.03, .06], [0, .07]], 0, .15, 0, BRASS, 16), lathe([[.0, 0], [.07, .015], [.125, .08], [.14, .15], [.12, .23], [.075, .28], [.07, .28], [.114, .226], [.133, .15], [.119, .084], [.068, .022], [0, .008]], 0, -.12, 0, "#ffd9a0 r0.3 g0.55 a0.6", 24),
                 lathe([[.13, 0], [.145, 0], [.15, .012], [.13, .016]], 0, .03, 0, BRASS, 24)], script="hospital/theater_gas")
-T("gasolier", "gasolier", CX, GLASS_Z - 1.1, 0, 1.05, kind="gasolier")
+T("gasolier", "gasolier", CX, GLASS_Z - 1.1, 0, 1.75, kind="gasolier")
 T("wheel", "wheel", -14.72, -11.02, 180, kind="wheel")
-for id, x, z, yaw in (("nw", -16.4, -14.85, 0), ("ne", -10.6, -14.85, 0), ("w", -19.85, -7.0, 90), ("e", -7.15, -8.0, -90), ("s", -13.62, -3.15, 180), ("se", -9.2, -3.15, 180)):
+for id, x, z, yaw in (("nw", -16.4, -14.85, 0), ("ne", -10.6, -14.85, 0), ("w", -19.85, -9.75, 90), ("e", -7.15, -8.0, -90), ("s", -13.62, -3.15, 180), ("se", -9.2, -3.15, 180)):
     T("bracket_" + id, "bracket", x, z, yaw, 1.72)
 for id, x in (("w", -17.4), ("e", -10.0)):
     T("globe_" + id, "hanging", x, -5.4, 0, 2.65, kind="globe")
@@ -315,7 +325,7 @@ add("lantern", [ # The light goes toward -Z.
     # The box the plates live in, on the shelf
     b(.34, .02, .17, 0, .26, .03, DARK), b(.34, .11, .012, 0, .27, .115, DARK), b(.34, .11, .012, 0, .27, -.055, DARK), b(.012, .11, .17, -.17, .27, .03, DARK), b(.012, .11, .17, .17, .27, .03, DARK), *[b(.008, .1, .14, -.14 + i * .031, .29, .03, ["#b9c8d0 r0.1", CARD, "#8a5a34 r0.5"][i % 3]) for i in range(10)],
 ], script="hospital/theater_lantern")
-T("lantern", "lantern", CX, -11.35)
+T("lantern", "lantern", CX, -11.8)
 add("screen", [cyl(.07, 2.66, 0, -1.33, .045, DARK, turn=[0, 0, 90]), b(.03, .12, .1, -1.38, -.06, .05, BRASS, r=.006), b(.03, .12, .1, 1.38, -.06, .05, BRASS, r=.006), b(2.86, .05, .13, 0, .05, .065, OAK, r=.01)], script="hospital/theater_screen")
 T("screen", "screen", CX, -14.85, 0, 2.02)
 
@@ -329,7 +339,7 @@ add("phonograph", [ # On its own cabinet, with the cylinders on a shelf inside
 ], script="hospital/theater_phonograph")
 T("phonograph", "phonograph", -16.45, -12.75, 90)
 
-table = [b(1.95, .07, .62, 0, .74, 0, "#8a6a48 r0.7", r=.012), hit(1.95, .8, .62, 0, 0, 0), *[b(.09, .74, .09, sx * .86, 0, sz * .23, "#7a5a3c r0.75", r=.01) for sx in (-1, 1) for sz in (-1, 1)], b(1.66, .1, .03, 0, .62, .24, "#7a5a3c r0.75"), b(1.66, .1, .03, 0, .62, -.24, "#7a5a3c r0.75"),
+table = [b(1.95, .07, .62, 0, .74, 0, "#8a6a48 r0.7", r=.012), hit(1.95, .1, .62, 0, .71, 0), hit(1.8, .7, .3, 0, 0, 0), *[b(.09, .74, .09, sx * .86, 0, sz * .23, "#7a5a3c r0.75", r=.01) for sx in (-1, 1) for sz in (-1, 1)], b(1.66, .1, .03, 0, .62, .24, "#7a5a3c r0.75"), b(1.66, .1, .03, 0, .62, -.24, "#7a5a3c r0.75"),
          b(.03, .1, .43, .86, .62, 0, "#7a5a3c r0.75"), b(.03, .1, .43, -.86, .62, 0, "#7a5a3c r0.75"), b(1.66, .05, .05, 0, .3, 0, "#7a5a3c r0.75"), b(.05, .05, .43, .86, .3, 0, "#7a5a3c r0.75"), b(.05, .05, .43, -.86, .3, 0, "#7a5a3c r0.75"),
          b(.34, .09, .3, -.72, .81, 0, "#c9b88e r0.95", r=.04), b(.52, .02, .5, .55, .81, 0, LINEN, r=.008), b(.5, .02, .48, .55, .828, .005, "#d8d4c4 r0.95", r=.008), *[b(.004, .001, .6, -.4 + i * .17, .8105, 0, "#5a4028 r0.9") for i in range(6)]]
 add("table", table, script="hospital/theater_table")
@@ -433,7 +443,7 @@ T("case_sleeping", "case_sleeping", -19.62, -8.5, 90, holds="sleeping", title="S
 add("chest", [s(.96, .09, .4, 0, 0, 0, DARK), s(.94, .56, .38, 0, .09, 0, OAK), *[b(.42, .44, .012, sx * .225, .15, .186, DARK) for sx in (-1, 1)], *[b(.36, .38, .02, sx * .225, .18, .186, OAK, r=.007) for sx in (-1, 1)], s(1.0, .035, .43, 0, .65, .01, POLISHED, r=.008),
               hit(.94, .8, .36, 0, .68, -.02), b(.94, .8, .02, 0, .68, -.18, OAK), b(.035, .8, .39, -.4525, .68, 0, OAK), b(.035, .8, .39, .4525, .68, 0, OAK), *[b(.022, .8, .37, x, .68, 0, DARK) for x in (-.142, .142)], *[b(.88, .018, .37, 0, 1.36 - .0935 - .009 - i * .187 + .187, 0, DARK) for i in range(5)], b(1.0, .05, .44, 0, 1.47, .005, OAK, r=.012),
               *[q for i, (x, h, d) in enumerate(((-.34, .2, .1), (-.2, .15, .08), (-.08, .24, .11), (.08, .17, .09), (.22, .21, .1), (.35, .14, .08))) for q in (lathe([[0, 0], [d / 2, 0], [d / 2 + .003, .008], [d / 2 + .003, h * .68], [d / 3, h * .8], [d / 3, h * .86], [d / 2.5, h * .88], [0, h * .88]], x, 1.52, -.02, ["#1b3fb0 r0.08 a0.8", "#ece9de r0.15", "#1b3fb0 r0.08 a0.8", "#6a4010 r0.1 a0.85"][i % 4], 18), lathe([[0, 0], [d / 5, 0], [d / 3.4, .02], [d / 5, .045], [0, .05]], x, 1.52 + h * .88, -.02, "#c8d0d8 r0.1 a0.7" if i % 4 != 1 else "#ece9de r0.15", 12), b(d * .7, h * .28, .004, x, 1.52 + h * .22, -.02 + d / 2 + .002, CARD))]], script="hospital/theater_chest")
-T("chest", "chest", -7.4, -4.25, -90)
+T("chest", "chest", -19.63, -6.65, 90)
 
 add("portrait", [b(1.06, 1.25, .02, 0, -.625, .012, "#3a2408 r0.6"), *[b(1.1, .11, .05, 0, s_ * .575 - .055, .03, GILT, r=.02) for s_ in (-1, 1)], *[b(.11, 1.26, .05, s_ * .485, -.63, .03, GILT, r=.02) for s_ in (-1, 1)],
                  *[b(.9, .018, .06, 0, s_ * .522 - .009, .03, "#e0b45a r0.25 m0.85", r=.006) for s_ in (-1, 1)], *[b(.018, 1.06, .06, s_ * .433, -.53, .03, "#e0b45a r0.25 m0.85", r=.006) for s_ in (-1, 1)], *[lathe([[0, 0], [.05, .004], [.06, .012], [.04, .02], [.02, .03], [0, .032]], sx * .485, sz * .575 - .016, .06, "#e0b45a r0.25 m0.85", 12, turn=FLAT) for sx in (-1, 1) for sz in (-1, 1)],
@@ -472,12 +482,16 @@ T("sign_east", "hospital_sign", -7.15, -6, -90, 2.32, text="SURGERY", height=.07
 T("speaker", "hospital_speaker", -11.0, -3.15, 180, 2.32)
 T("clock", "hospital_clock", -7.15, -7.05, -90, 2.1)
 add("program", [b(.3, .012, .22, 0, 0, 0, BRASS, r=.004)])
-for id, x, z, yaw, h, text in (("program", -13.95, -10.665, 180, .118, "program"), ("notice", -14.05, -3.17, 180, 1.45, "notice"), ("move", -10.0, -3.17, 180, 2.02, "moved")):
+for id, x, z, yaw, h, text in (("program", -12.85, -10.665, 180, .118, "program"), ("notice", -14.05, -3.17, 180, 1.45, "notice"), ("move", -10.0, -3.17, 180, 2.02, "moved")):
     PROPS.append(P("theater_paper_" + id, "document", x, z, yaw, h - ground(z), text="hospital_theater/" + text, **({} if id == "program" else {"standing": True})))
 
+def used(name, node):
+    return {**view(name, -14, -9, 0), "station": f"Generated/Props/{node}/Station", "use": True}
+
+
 VIEWS += [
-    view("theater_south", -14.6, -4.6, -8, -12), view("theater_door", -15, -3.9, -20, -8), view("theater_row", -11.2, -8.9, 25, -14, y=1.2), view("theater_up", -13.5, -10.9, 0, 58, y=.3), view("theater_pit", -15.6, -11.6, -60, -10, y=.32), view("theater_pit_east", -11.3, -11.8, 60, -12, y=.32),
-    view("theater_pit_back", -13.5, -14.4, 180, 12, y=.32), view("theater_museum", -12.8, -7.4, 160, -4), view("theater_museum_west", -14.6, -6.6, 95, -6), view("theater_models", -18.2, -4.72, 90, -18), view("theater_case", -12.0, -4.6, 180, -8), view("theater_case_looking", -8.6, -9.4, -90, -8), view("theater_case_sleeping", -18.4, -8.5, 90, -8),
-    view("theater_chest", -8.7, -4.25, -90, -10), view("theater_donate", -13.0, -4.6, 165, -18), view("theater_moving", -10.0, -4.7, 180, -16), view("theater_book", -16.5, -4.7, -45, -38), view("theater_portrait", -17.35, -5.0, 180, -2), view("theater_bones", -11.9, -13.0, -90, -2, y=.32),
-    view("theater_wash", -15.4, -13.3, 10, -18, y=.32), view("theater_lantern", -12.6, -10.95, 50, -14, y=.32), view("theater_phonograph", -15.3, -12.4, 78, -14, y=.32), view("theater_tools", -15.7, -13.6, 95, -35, y=.32), view("theater_table", -13.4, -11.9, 0, -30, y=.32), view("theater_rail", -13.3, -8.9, 4, -50, y=1.2),
+    view("theater_door", -15, -3.9, -20, -8), view("theater_row", -11.2, -8.9, 25, -14, y=1.2), view("theater_up", -13.5, -10.9, 0, 58, y=.3), view("theater_pit_back", -13.5, -14.4, 180, 12, y=.32),
+    view("theater_museum", -12.8, -7.4, 160, -4), view("theater_case", -12.0, -4.6, 180, -8), view("theater_phonograph", -15.3, -12.4, 78, -14, y=.32),
+    used("theater_lantern_used", "TheaterLantern"), used("theater_model_used", "TheaterModelFlower"), used("theater_moving_used", "TheaterMoving"),
+    {**used("theater_plate", "TheaterLantern"), "call": ["show_off", 2, False]}, {**used("theater_moon", "TheaterLantern"), "call": ["show_off", 5, True]}, view("theater_lit", -15, -3.9, -20, -8), view("theater_lit_pit", -11.3, -14.4, 155, 8, y=.32),
 ]

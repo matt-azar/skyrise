@@ -8,11 +8,11 @@ const BAYS: Array[float] = [-0.88, 0.0, 0.88]
 const GLASS_SECONDS := 180.0
 const RIM := 0.92
 const HINTS: Array[String] = [
-	"Hold Space or a click: the knee lever     [Esc]  Step back",
-	"Click: soap",
-	"Move the mouse to scrub: fingers, palms, wrists",
-	"Hold Space or a click to rinse, up to the elbows",
-	"Clean. Hold them up, and let them drip.",
+	"Hold Space or a click for water     [Esc]  Step back",
+	"Click for soap",
+	"Move the mouse to scrub",
+	"Hold Space or a click to rinse",
+	"Your hands are clean.",
 ]
 
 var step := 0 ## 0 water, 1 soap, 2 brush, 3 rinse, 4 done
@@ -55,7 +55,7 @@ func _ready() -> void:
 		HospitalSurgery.weld(knee)
 		_knees.append(knee)
 		_hiss.append(loop("loop_water_tap", Vector3(x, 0.8, 0), -14.0, 12.0))
-		var tap := handle("Lean on the knee lever", Vector3(0.3, 0.34, 0.2), Vector3(x, 0.56, 0.3), func(_player: Player) -> void: run(i, not running[i]))
+		var tap := handle("Turn on the tap", Vector3(0.3, 0.34, 0.2), Vector3(x, 0.56, 0.3), func(_player: Player) -> void: run(i, not running[i]))
 		_taps.append(tap)
 	_brush = pivot(_home)
 	rounded(Vector3(0.095, 0.02, 0.042), 0.008, Vector3(0, 0.024, 0), HospitalSurgery.WOOD, _brush)
@@ -73,7 +73,7 @@ func _ready() -> void:
 	HospitalSurgery.bar(_soap, [Vector3(0, 0.12, 0.05), Vector3(0, 0.15, 0.05), Vector3(0, 0.15, 0.12), Vector3(0, 0.135, 0.135)], 0.006, HospitalSurgery.STEEL)
 	HospitalSurgery.bar(_soap, [Vector3(0, 0.02, 0.0), Vector3(0, 0.02, 0.05)], 0.008, HospitalSurgery.STEEL)
 	HospitalSurgery.weld(_soap)
-	_station = station("Scrub in", HINTS[0], Vector3(0.5, 0.34, 0.4), Vector3(0, 0.98, 0.02), Vector3(0, 1.5, 0.52), Vector3(0, 0.8, 0.0))
+	_station = station("Scrub in", HINTS[0], Vector3(0.5, 0.34, 0.4), Vector3(0, 0.98, 0.02), Vector3(0, 1.5, 0.62), Vector3(0, 0.93, 0.0))
 	_station.pressed.connect(_on_event)
 	_station.began.connect(func() -> void: _set_step(0))
 	_station.finished.connect(_leave)
@@ -93,7 +93,7 @@ func restore(state: Variant) -> void:
 func run(i: int, now: bool) -> void:
 	running[i] = now
 	_streams[i].visible = now
-	_taps[i].prompt = "Let the lever go" if now else "Lean on the knee lever"
+	_taps[i].prompt = "Turn off the tap" if now else "Turn on the tap"
 	create_tween().tween_property(_knees[i], "rotation:x", 0.22 if now else 0.0, 0.2)
 	if now:
 		_hiss[i].play()
@@ -218,7 +218,7 @@ func _make_glass() -> void:
 	_lower = lathe(cone, _glass.position + Vector3(0, -0.081, 0), "#2f54b8 r0.95")
 	_upper = lathe(bowl, _glass.position + Vector3(0, 0.002, 0), "#2f54b8 r0.95")
 	_thread = cylinder(0.0009, 0.07, _glass.position + Vector3(0, -0.035, 0), "#2f54b8 r0.95")
-	handle("Turn the three-minute glass", Vector3(0.13, 0.24, 0.13), _glass.position, func(_player: Player) -> void: turn_glass())
+	handle("Turn the sandglass", Vector3(0.13, 0.24, 0.13), _glass.position, func(_player: Player) -> void: turn_glass())
 	_show_sand()
 
 

@@ -20,7 +20,7 @@ func _ready() -> void:
 		sound("switch", Vector3(0.33, 0, 0.1), -8.0)
 		light_up(not is_on))
 	_clip = handle("Light box", Vector3(0.68, 0.42, 0.05), Vector3(0, 0.3, 0.11), _use)
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_xray", "One note, held since 1951.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_xray", "An electrical hum.")
 	light_up(false)
 	set_process(false)
 	var timer := Timer.new()

@@ -144,24 +144,6 @@ func _hang(i: int, id: String, look: Dictionary) -> void:
 	add_child(sheet)
 	sheet.position = _glass[i].position + Vector3(0, 0.01, 0.004)
 	_sheets[i] = sheet
-	if id == "tower":
-		_wander(sheet)
-
-
-## The window in the tower moves up a floor when nobody has their eye on it.
-func _wander(sheet: MeshInstance3D) -> void:
-	while is_instance_valid(sheet) and sheet.is_inside_tree():
-		await get_tree().create_timer(6.0, false).timeout
-		var hospital := Hospital.of(self) if is_inside_tree() else null
-		if hospital == null or not is_instance_valid(sheet):
-			return
-		var moved := [false]
-		await hospital.when_unseen(self, sheet.position, func() -> void: moved[0] = true)
-		if not moved[0] or not is_instance_valid(sheet):
-			return
-		var storey := int(hospital.memory.get("xray_floor", 30)) + 1
-		hospital.memory["xray_floor"] = storey
-		HospitalXrayFilm.light_window(sheet.material_override as ShaderMaterial, storey)
 
 
 func _clear(i: int) -> void:

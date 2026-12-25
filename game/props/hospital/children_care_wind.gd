@@ -30,8 +30,6 @@ func wind() -> void:
 	await tween.finished
 	turns += 1
 	toy.beat(turns * 0.28)
-	if turns == 3:
-		say("A tick. Then, after some thought, another.")
 	_is_turning = false
 	if turns == TURNS:
 		await _parade()

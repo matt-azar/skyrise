@@ -4,14 +4,12 @@ extends HospitalFrontRolling
 
 const PUSH_EYE := Vector3(0, 1.62, -1.3)
 const LIE_EYE := Vector3(0, 0.97, -0.58)
-const CEILING: Array[String] = ["Somebody ought to paint the ceiling. Everyone who could tell them is lying down.", "The crack over there is the shape of a rabbit. It was a boat last night.", "Nobody comes. It is very restful."]
 
 var _push: PropStation
 var _lie: PropStation
 var _casters: Array[Node3D] = []
 var _wheels: Array[Node3D] = []
 var _lying := 0.0
-var _said := 0
 var _stood := Vector3.INF
 
 
@@ -81,7 +79,7 @@ func _mount() -> void:
 		_stood = Vector3.INF
 		_rider.place(global_transform * _body_at + Vector3.UP * 0.02)
 	else:
-		Captions.say(self, "There is no room to stand at this end.")
+		Captions.say(self, "There is not enough room to stand at this end.")
 		_riding.leave.call_deferred()
 
 
@@ -113,11 +111,7 @@ func _process(delta: float) -> void:
 	if not _lie.in_use():
 		super(delta)
 		return
-	var before := _lying
 	_lying += delta
-	if before < 9.0 and _lying >= 9.0:
-		Captions.say(self, CEILING[_said % CEILING.size()])
-		_said += 1
 	_look = Vector2(clampf(_look.x, -1.3, 1.3), clampf(_look.y, -0.3, 1.35))
 	var breath := sin(_lying * 1.1) * 0.004
 	var head := Basis(Vector3.UP, PI + _look.x) * Basis(Vector3.RIGHT, _look.y)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Makes the laboratory's sounds: drops, glass, a singing centrifuge and a guinea pig.
+"""Makes the laboratory's sounds: drops, glass, machines and a guinea pig.
 
   python3 tools/audio/hospital_lab.py         All of them
-  python3 tools/audio/hospital_lab.py song    Only those with "song" in their name
+  python3 tools/audio/hospital_lab.py boil    Only those with "boil" in their name
 """
 import sys
 
@@ -25,14 +25,6 @@ def blip(low, high, seconds):
 
 def drop():
     return room(mix(0.35, (0, decay(band(noise(0.02), 2000, 8000), 0.008), 0.25), (0.012, blip(620, 1500, 0.07), 1), (0.09, blip(900, 1900, 0.04), 0.3)), 0.35, 0.2)
-
-
-def hush():
-    """A breath over the plate: everything in it agreeing to be quiet."""
-    chord = sum(sine(f, 2.4) * a for f, a in ((392, .5), (587, .35), (880, .2), (1174, .1)))
-    air = band(noise(2.4), 700, 3000) * .35
-    swell = np.sin(np.linspace(0, np.pi, len(air))) ** 1.6
-    return room((chord + air) * swell, 1.6, 0.5)
 
 
 def beat():
@@ -61,47 +53,8 @@ def glass():
     return room(mix(1.8, (0, ring(523.25 * 2, [(1, 1, 1.3), (2.32, 0.3, 0.5), (4.25, 0.14, 0.2), (6.6, 0.06, 0.08)], 1.8), 1), (0, decay(band(noise(0.02), 3000, 9000), 0.006), 0.25)), 1.0, 0.25, 7000)
 
 
-def please():
-    """A small lamp warming: two soft notes, rising."""
-    return room(mix(1.0, (0, vibes(76, 0.3, 0.5), 1), (0.16, vibes(83, 0.5, 0.45), 1)), 0.9, 0.3)
-
-
-def sung(notes, tempo, beats, vibrato=0.006):
-    """A motor singing: it slides up to every note and never quite stops humming."""
-    beat_long = 60 / tempo
-    count = int(beats * beat_long * RATE)
-    pitch, loud = np.full(count, hertz(notes[0][1])), np.zeros(count)
-    for start, note, long, volume in notes:
-        a, z = int(start * beat_long * RATE), min(int((start + long) * beat_long * RATE), count)
-        pitch[a:] = hertz(note)
-        loud[a:z] = volume * np.minimum(1, np.minimum(np.linspace(0, (z - a) / RATE / 0.06, z - a), np.linspace((z - a) / RATE / 0.12, 0, z - a) + 0.25))
-    ease = lambda x, s: lfilter([1 - np.exp(-1 / (s * RATE))], [1, -np.exp(-1 / (s * RATE))], x, zi=[x[0] * np.exp(-1 / (s * RATE))])[0]
-    pitch, loud = ease(pitch, 0.035), ease(loud, 0.03)
-    t = np.arange(count) / RATE
-    pitch = pitch * (1 + vibrato * np.sin(2 * np.pi * 5.2 * t) * np.minimum(t, 1))
-    phase = 2 * np.pi * np.cumsum(pitch) / RATE
-    tone = sum(np.sin(phase * k + k) * a for k, a in ((1, 1), (2, .42), (3, .3), (4, .1), (5, .12), (7, .05)))
-    whine = np.sin(phase * 8.02) * 0.02
-    return (tone * 0.6 + whine + band(noise(count / RATE)[:count], 800, 2500)[:count] * 0.06) * loud
-
-
-# The tune is ours: up, round and home, with the little turn at the end.
-SONG = [(0, 60, 1, .8), (1, 64, .5, .7), (1.5, 67, 1.5, .9), (3, 69, .5, .8), (3.5, 67, .5, .7), (4, 64, 1, .8), (5, 65, .5, .7), (5.5, 69, 1.5, .9), (7, 71, .5, .7), (7.5, 69, .5, .7),
-        (8, 67, 1, .9), (9, 72, 1, .9), (10, 71, .5, .8), (10.5, 69, .5, .7), (11, 67, .5, .8), (11.5, 65, .5, .7), (12, 64, .33, .8), (12.33, 65, .33, .7), (12.66, 62, .34, .7), (13, 60, 2.5, .9)]
-
-
-def song():
-    under = [(s, n - 12 if n < 67 else n - 9, l, v * .5) for s, n, l, v in SONG]
-    return room(sung(SONG, 132, 16) + sung(under, 132, 16) * 0.5, 1.2, 0.3)
-
-
-def scale():
-    """What it does if you only order it about."""
-    return room(sung([(i * .9, 55 + n, .8, .7) for i, n in enumerate((0, 2, 4, 5, 7, 5, 4, 2, 0))], 132, 9, 0.001), 0.8, 0.2)
-
-
 def wheek():
-    """Two whistles, each sliding up: I heard the icebox."""
+    """Two whistles, each sliding up."""
     def one(low, high, n):
         p = slide(low, high, n, 1.8)
         x = sine(p, n) + sine(p * 2, n) * 0.35 + sine(p * 3, n) * 0.1 + band(noise(n), 1500, 6000) * 0.05
@@ -147,7 +100,7 @@ def still():
 
 
 def hum():
-    """Warm, small voices holding one chord."""
+    """The incubator's fan and heater."""
     n = 9.0
     t = times(n)
     out = silence(n)
@@ -171,6 +124,6 @@ def pig():
     return seamless(purr + hearts, 1.0)
 
 
-for name, make, peak in (("drop", drop, .6), ("hush", hush, .5), ("beat", beat, .7), ("cuff", cuff, .6), ("shutter", shutter, .6), ("glass", glass, .6), ("please", please, .5), ("song", song, .6), ("scale", scale, .5), ("wheek", wheek, .5), ("munch", munch, .5), ("wipe", wipe, .5),
+for name, make, peak in (("drop", drop, .6), ("beat", beat, .7), ("cuff", cuff, .6), ("shutter", shutter, .6), ("glass", glass, .6), ("wheek", wheek, .5), ("munch", munch, .5), ("wipe", wipe, .5),
                          ("loop_heart", heart, .7), ("loop_pen", pen, .4), ("loop_boil", boil, .5), ("loop_still", still, .45), ("loop_hum", hum, .4), ("loop_spin", spin, .5), ("loop_pig", pig, .5)):
     keep(name, make, peak)

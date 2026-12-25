@@ -26,6 +26,7 @@ var _slipping := 0.0
 func build(done: bool) -> void:
 	super(done)
 	_bag = Node3D.new()
+	_bag.position.z = 0.012 # Clear of the walls of the maze.
 	add_child(_bag)
 	_cloth = HospitalSurgery.add(_bag, null)
 	for i: int in EYELETS:
@@ -78,7 +79,7 @@ func solve() -> void:
 
 
 func words_when_done() -> String:
-	return "A bow. It will hold until teatime."
+	return "The bag is closed and tied."
 
 
 func move(by: Vector2) -> void:
@@ -92,7 +93,7 @@ func move(by: Vector2) -> void:
 			note("hospital_surgery_string", -14.0, 0.9 + threaded * 0.05)
 			if threaded == EYELETS:
 				hand = _eyelet(EYELETS - 1)
-				said.emit("All eight. Now draw the cord down toward you, gently.")
+				said.emit("Now pull the cord down slowly.")
 	else:
 		_pull += maxf(-by.y, 0.0)
 
@@ -116,7 +117,7 @@ func tick(delta: float) -> void:
 			closed = maxf(closed - 0.15, 0.0)
 			touches += 1
 			note("hospital_surgery_string", -8.0, 0.7)
-			said.emit("Gently. It slipped a little.")
+			said.emit("The cord slipped. Pull more slowly.")
 		elif speed > 0.0 and _slipping <= 0.0:
 			closed = minf(closed + minf(speed, GENTLE) * delta * 7.0, 1.0)
 		if closed >= 1.0:
@@ -132,7 +133,7 @@ func _finish() -> void:
 		tying = true
 		_forceps.hide()
 		hand = Vector2(0, 0)
-		said.emit("Both out. Now take the cord through the eyelets, one after another.")
+		said.emit("Now thread the cord through each eyelet in turn.")
 		_draw()
 		return
 	super()

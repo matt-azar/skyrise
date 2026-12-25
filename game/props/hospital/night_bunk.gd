@@ -4,14 +4,6 @@ extends Prop
 ## things. Sleep there and the hospital's clocks go on without you, by twenty minutes
 ## or, if the alarm is not set, by forty.
 
-const DREAMS: PackedStringArray = [
-	"You dreamed of ten beds, and you were in all of them.",
-	"You dreamed somebody was counting, and you were a number, and it was all right.",
-	"You dreamed the building was asleep, and turned over.",
-	"You dreamed of the daytime. It was very bright, and nobody whispered.",
-	"You dreamed Miss Greer smiled. In the dream you did not mention it.",
-	"You dreamed of soup. It is possible that this was the soup.",
-]
 
 var alarm_set := true
 var naps := 0
@@ -45,7 +37,6 @@ func _ready() -> void:
 	for x: float in [-0.5, -0.4, 0.5]:
 		box(Vector3(0.04, 0.0515, 0.842), Vector3(x, 0, 0), "#17307f r0.95", _cover)
 	_make_clock()
-	Hospital.listen_to(self, "loop_haunted_sleep_breath", "Somebody is asleep in it. Nobody is in it.")
 
 
 func capture() -> Variant:
@@ -77,8 +68,7 @@ func sleep() -> void:
 	_over.add_child(dark)
 	add_child(_over)
 	await _fade(dark, 1.0, 2.0)
-	Captions.say(self, DREAMS[naps % DREAMS.size()], 3.6)
-	await get_tree().create_timer(4.0, false).timeout
+	await get_tree().create_timer(2.5, false).timeout
 	if not is_inside_tree():
 		return
 	naps += 1
@@ -87,7 +77,7 @@ func sleep() -> void:
 	if hospital != null:
 		hospital._seconds += minutes * 60.0
 		hospital.tell(&"slept", {"minutes": minutes})
-		hospital.remark("Slept in Cass's bunk. Cass has been informed.")
+		hospital.remark("Slept in the night room.")
 	_step()
 	fact("hospital_night_slept")
 	if alarm_set:
@@ -97,7 +87,7 @@ func sleep() -> void:
 		return
 	_over.queue_free()
 	_is_asleep = false
-	Captions.say(self, "Twenty minutes, to the second." if alarm_set else "Nobody woke you. Somebody has tucked you in.", 3.4)
+	Captions.say(self, "You slept for %d minutes." % minutes, 3.4)
 	_on_lie_down()
 
 
@@ -132,7 +122,7 @@ func _make_clock() -> void:
 	_alarm = handle("", Vector3(0.17, 0.2, 0.12), Vector3(0, 0.09, 0), func(_player: Player) -> void:
 		_set_alarm(not alarm_set)
 		sound("hospital_night_key", at, -12.0, 1.4)
-		Captions.say(self, "Set, for twenty minutes." if alarm_set else "Off. Nobody will wake you.", 1.8), clock)
+		Captions.say(self, "The alarm is set for twenty minutes." if alarm_set else "The alarm is off.", 1.8), clock)
 	_set_alarm(alarm_set)
 	var timer := Timer.new()
 	timer.wait_time = 5.0

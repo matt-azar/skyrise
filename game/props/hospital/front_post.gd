@@ -17,7 +17,7 @@ func _ready() -> void:
 	var made := BowlingAssembly.new()
 	made.rounded(Vector3(0.17, 0.07, 0.003), 0.001, Vector3(0, 0.085, 0.158), HospitalFront.PAPER, Vector3(-4, 0, 0))
 	made.text("FOR THE WARD", 0.021, Vector3(0, 0.086, 0.1605), HospitalFront.COBALT, "sign", Vector3(-4, 0, 0))
-	made.text("goes up on the next round", 0.0175, Vector3(0, 0.062, 0.1625), "#25356b r0.9", "serif_italic", Vector3(-4, 0, 0))
+	made.text("collected at 5:00", 0.0175, Vector3(0, 0.062, 0.1625), "#25356b r0.9", "serif_italic", Vector3(-4, 0, 0))
 	HospitalFront.still(self, made)
 	handle("Leave something for the ward", Vector3(0.42, 0.24, 0.3), Vector3(0, 0.12, 0), _use)
 	var timer := Timer.new()
@@ -38,7 +38,7 @@ func _use(player: Player) -> void:
 	var card := card_of(held)
 	var is_bouquet := held != null and held.id == HospitalFrontBouquet.ID
 	if held == null or not (is_bouquet or not card.is_empty()):
-		Captions.say(self, "Flowers and cards. It goes round at five, so they have a while.")
+		Captions.say(self, "Flowers and cards left here are taken to the ward.")
 		return
 	var kept := HospitalFront.memory(self)
 	if kept.has("front_post") and _until >= 0.0:
@@ -47,7 +47,7 @@ func _use(player: Player) -> void:
 	kept["front_post"] = {"to": to, "stems": held.data.stems if is_bouquet else [], "ribbon": held.data.get("ribbon", -1)}
 	hands.discard()
 	sound("rustle", Vector3(0, 0.1, 0), -8.0)
-	Captions.say(self, "For %s." % Hospital.patient(to).name if not to.is_empty() else "No card. They will go to whoever is awake.")
+	Captions.say(self, "For %s." % Hospital.patient(to).name if not to.is_empty() else "There is no card. The nurse will choose a patient.")
 	_until = WAIT
 	_show()
 

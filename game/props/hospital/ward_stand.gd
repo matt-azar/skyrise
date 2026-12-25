@@ -29,7 +29,6 @@ var _flowers: Node3D
 var _drawer: Node3D
 var _drawer_handle: Interactable
 var _is_open := false
-var _mint: Node3D
 var _own: Interactable
 var _moving: Node3D
 var _more: Node3D
@@ -67,15 +66,10 @@ func _join() -> void:
 		need = true
 		steps = 0
 		_show())
-	var hospital := Hospital.of(self)
-	if hospital != null:
-		hospital.news.connect(func(what: StringName, about: Dictionary) -> void:
-			if what == &"ward_answered" and int(about.get("bed", 0)) == bed:
-				_leave_mint())
 
 
 func capture() -> Variant:
-	return {"given": given, "flowers": has_flowers, "need": need, "steps": steps, "mint": _mint != null}
+	return {"given": given, "flowers": has_flowers, "need": need, "steps": steps}
 
 
 func restore(state: Variant) -> void:
@@ -87,8 +81,6 @@ func restore(state: Variant) -> void:
 	_stand_medicine(String(saved.get("given", "")))
 	if bool(saved.get("flowers", false)) and not has_flowers:
 		_arrange(_own_flowers())
-	if bool(saved.get("mint", false)):
-		_leave_mint()
 	_show()
 
 
@@ -96,8 +88,6 @@ func _done() -> void:
 	need = false
 	if _ward != null:
 		_ward.did(bed)
-	else:
-		Captions.say(self, String(_facts.get("done", "")))
 
 
 # What is brought here
@@ -127,14 +117,13 @@ func _on_drop(player: Player) -> void:
 		if full and need:
 			_done()
 		elif not full:
-			Captions.say(self, "Still empty. The sink is by the north door.")
+			Captions.say(self, "It is empty. Fill it at the sink.")
 		_show()
 	elif _holding.begins_with("hospital_medicine:"):
 		_give(player, _holding.get_slice(":", 1))
 	else:
 		_arrange(Hands.of(player).give())
 		sound("moby_town_paper", VASE, -14.0, 1.2)
-		Captions.say(self, String(_facts.get("flowers", "They lean toward the pillow at once.")))
 	_on_carrying("")
 
 
@@ -153,23 +142,16 @@ func _give(player: Player, medicine: String) -> void:
 		var all: Dictionary = hospital.memory.get_or_add("ward_given", {})
 		all[str(bed)] = medicine
 		if all.size() == 9:
-			hospital.remark("Gave out every medicine. Got every bed right.")
-	await get_tree().create_timer(0.9, false).timeout
-	if is_inside_tree():
-		sound("hospital_ward_thanks", Vector3(0, 1.0, 0), -10.0, 0.9 + bed * 0.03)
-		Captions.say(self, String(_facts.get("thanks", "")), 5.0)
+			hospital.remark("Gave out all nine medicines.")
+	Captions.say(self, "%s for %s." % [Hospital.medicine(medicine).name, "you" if who == "visitor" else Hospital.patient(who).name], 3.6)
 
 
 func _refusal(medicine: String) -> String:
-	if who == "ivy":
-		return "Nothing is written up for bed 9. Miss Greer says company is what works."
 	for number: int in range(1, 11):
 		var other := Hospital.patient(Hospital.in_bed(number))
 		if String(other.get("medicine", "")) == medicine:
-			if number == 7:
-				break
-			return "%s would take it, to be polite. But that is for bed %d." % [Hospital.patient(who).name, number]
-	return "Not this bed. Somebody is waiting for it, though."
+			return "This is for %s, bed %d." % [other.name, number]
+	return "This is not on the chart for bed %d." % bed
 
 
 func _stand_medicine(medicine: String) -> void:
@@ -194,9 +176,6 @@ func _arrange(bouquet: Node3D) -> void:
 	if bouquet is Held: # It was made to lie or stand with its stems at the origin.
 		var tall := maxf((bouquet as Held).size.y, (bouquet as Held).size.z)
 		bouquet.scale = Vector3.ONE * minf(1.0, 0.3 / maxf(tall, 0.01))
-	var picked := handle("Smell the flowers", Vector3(0.18, 0.22, 0.18), VASE + Vector3(0, 0.24, 0), func(_player: Player) -> void:
-		Captions.say(self, "Outside, somewhere, it is a garden."))
-	picked.reparent(_flowers)
 
 
 func _own_flowers() -> Node3D:
@@ -207,20 +186,6 @@ func _own_flowers() -> Node3D:
 		tube([Vector3.ZERO, tip * Vector3(0.4, 0.6, 0.4), tip], 0.0025, "#3f6a3a r0.8", bunch)
 		ball(0.02, tip, ["#f3efe2 r0.8", "#1c3a94 r0.8", "#d8a838 r0.8"][i % 3], bunch)
 	return bunch
-
-
-func _leave_mint() -> void:
-	if _mint != null:
-		return
-	_mint = pivot(Vector3(0.03, TOP + 0.008, 0.16))
-	part(HotelParts.shared("hospital_ward_mint", func() -> Array:
-		return [HotelParts.lathe([Vector2(0.008, 0), Vector2(0.014, 0.004), Vector2(0.014, 0.009), Vector2(0, 0.014)] as Array[Vector2], 0, -0.006, 0, "#f3efe2 r0.5"),
-				HotelParts.box(0.016, 0.003, 0.014, -0.02, -0.001, 0, "#17307f r0.4"), HotelParts.box(0.016, 0.003, 0.014, 0.02, -0.001, 0, "#17307f r0.4")]), Vector3.ZERO, _mint)
-	handle("Take the peppermint", Vector3(0.1, 0.07, 0.08), Vector3(0, 0.02, 0), func(player: Player) -> void:
-		_mint.queue_free()
-		_mint = null
-		Sounds.play(player.camera, "pier_food_paper", Vector3(0, -0.1, -0.3), -14.0)
-		Captions.say(self, "Somebody answered the bell while you were not looking, and left this. Peppermint."), _mint)
 
 
 # The drawer
@@ -252,7 +217,7 @@ func _make_drawer() -> void:
 func _show() -> void:
 	match who:
 		"quill":
-			_own.prompt = "Wind the clock" if need else "Listen to the clock"
+			_own.prompt = "Wind the clock"
 			_run(not need, "loop_hotel_tick", 1.0)
 		"renner":
 			_moving.visible = steps != 1 and need
@@ -286,7 +251,7 @@ func _run(now: bool, id: String, pitch: float) -> void:
 	set_process(now and who == "quill")
 
 
-## Mr. Quill's clock, Mrs. Abbott's metronome and Miss Moss's hiccups. Asleep otherwise.
+## Mr. Quill's clock and Mrs. Abbott's metronome. Asleep otherwise.
 func _process(delta: float) -> void:
 	_clock += delta
 	if who == "quill":
@@ -321,16 +286,14 @@ func _make_quill() -> void:
 		return [HotelParts.turned(HotelParts.cylinder(0.007, 0.02, 0, -0.01, -0.01, BRASS), Vector3(90, 0, 0)), HotelParts.box(0.036, 0.018, 0.003, 0, -0.009, -0.021, BRASS, 0.001)]), Vector3.ZERO, _moving)
 	_own = handle("", Vector3(0.16, 0.18, 0.12), Vector3(0.1, TOP + 0.09, 0.06), func(_player: Player) -> void:
 		if not need:
-			Captions.say(self, "Tick. And from the pillow, half a beat behind it, tock.")
+			sound("office80_clock_wind", Vector3(0.1, TOP, 0), -12.0)
 			return
 		steps += 1
 		sound("office80_clock_wind", Vector3(0.1, TOP, 0), -12.0, 0.9 + steps * 0.06)
 		create_tween().tween_property(_moving, ^"rotation:z", _moving.rotation.z + PI, 0.45)
 		if steps >= TURNS:
 			_done()
-			_show()
-		else:
-			Captions.say(self, ["One turn.", "Two.", "Three. It is thinking about it."][steps - 1], 1.4))
+			_show())
 
 
 func _make_renner() -> void:
@@ -341,7 +304,6 @@ func _make_renner() -> void:
 	_own = handle("", Vector3(0.14, 0.26, 0.14), DOSE + Vector3(0, 0.12, 0.13), func(player: Player) -> void:
 		if not need:
 			sound("hotel_pour", DOSE, -16.0, 1.2)
-			Captions.say(self, "You pour one, and drink it. Cold, and a little bit cobalt.")
 			return
 		steps = 1
 		var held := Held.new(&"ward_carafe", "Carafe", Vector3(0.12, 0.24, 0.12))
@@ -384,8 +346,7 @@ func _make_tull() -> void:
 			_done()
 		)
 	handle("Blow the whistle", Vector3(0.09, 0.06, 0.09), Vector3(-0.15, TOP + 0.03, 0.14), func(_player: Player) -> void:
-		sound("subway_far_whistle", Vector3(-0.1, TOP, 0.1), -12.0, 1.15)
-		Captions.say(self, "You blow it as softly as a whistle goes. Far off, something pulls out."))
+		sound("subway_far_whistle", Vector3(-0.1, TOP, 0.1), -12.0, 1.15))
 
 
 func _tune() -> void:
@@ -442,26 +403,12 @@ func _make_abbott() -> void:
 		steps += 1
 		sound("click", Vector3(0, TOP, 0), -18.0, 1.4)
 		if steps < TEMPOS.size():
-			Captions.say(self, ["", "Andante.", "Adagio. The room slows down with it."][steps], 1.8)
+			Captions.say(self, ["", "Andante.", "Adagio."][steps], 1.8)
 			return
 		set_process(false)
 		create_tween().tween_property(_moving, ^"rotation:z", 0.0, 0.8).set_trans(Tween.TRANS_SINE)
 		_done()
 		_show())
-
-
-func _make_ivy() -> void:
-	var milk := handle("Touch the glass", Vector3(0.1, 0.16, 0.1), Vector3(0.1, TOP + 0.08, 0.08), func(_player: Player) -> void:
-		sound("hotel_glass", Vector3(0.1, TOP, 0), -24.0)
-		Captions.say(self, "Empty. She drank it after all." if _ward != null and _ward.ivy_sleeps() else "Warm. It is always just this warm."))
-	milk.name = "Milk"
-	_moving = cylinder(0.026, 0.072, Vector3(0.1, TOP + 0.042, 0.08), "#f8f4ea r0.4")
-
-
-## Bed 9's milk, all night untouched.
-func drink(empty: bool) -> void:
-	if who == "ivy":
-		_moving.visible = not empty
 
 
 func _make_crane() -> void:
@@ -514,14 +461,12 @@ func _make_dray() -> void:
 
 func _make_lindgren() -> void:
 	handle("Try the squeegee", Vector3(0.2, 0.14, 0.12), Vector3(-0.08, TOP + 0.06, 0.12), func(_player: Player) -> void:
-		sound("aquarium_squeak", Vector3(0, TOP, 0.1), -16.0, 1.2)
-		Captions.say(self, "One stroke, left to right, across the air. It looks cleaner."))
+		sound("aquarium_squeak", Vector3(0, TOP, 0.1), -16.0, 1.2))
 
 
 func _make_visitor() -> void:
 	handle("Drink the water", Vector3(0.1, 0.16, 0.1), Vector3(0.12, TOP + 0.07, 0.08), func(player: Player) -> void:
-		Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.2), -16.0)
-		Captions.say(self, "It was poured for you, some time ago, and it is still cold."))
+		Sounds.play(player.camera, "slurp", Vector3(0, -0.1, -0.2), -16.0))
 
 
 func _flash(_player: Player) -> void:
@@ -531,5 +476,3 @@ func _flash(_player: Player) -> void:
 		_beam.hide()
 	_beam.visible = not _beam.visible
 	sound("click", Vector3(-0.15, TOP, 0.1), -14.0)
-	if _beam.visible:
-		Captions.say(self, "It lights exactly one thing at a time. That is the job.", 2.6)

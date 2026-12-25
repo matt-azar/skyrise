@@ -4,24 +4,21 @@ class_name HospitalSurgeryTools
 
 ## Name, and what the card in the cabinet says.
 const ABOUT: Dictionary[String, Array] = {
-	"retractor": ["Retractor", "Holds things open politely."],
-	"towel_clip": ["Towel clip", "For towels. Only ever for towels."],
-	"needle_holder": ["Needle holder", "For stitching canvas without pricking a thumb."],
-	"mallet": ["Bone mallet", "Mostly used on the radiator."],
-	"forceps": ["Dressing forceps", "Two fingers, longer and thinner."],
-	"scissors": ["Bandage scissors", "The blunt end goes first. That is the whole secret."],
-	"mirror": ["Throat mirror", "Warm it first, or he will cough."],
-	"spoon": ["Soup spoon", "Dr. Amsel's. Return it."],
-	"fork": ["Tuning fork", "For ears, and for settling arguments about A."],
-	"funnel": ["Funnel", "It has also been a hat."],
-	"kidney": ["Kidney dish", "Named for its shape."],
-	"hammer": ["Reflex hammer", "On loan from Consulting since 1949."],
-	"clamp": ["Clamp", "Holds on until told otherwise."],
-	"calipers": ["Calipers", "He is exactly as wide as he was last year."],
-	"shoehorn": ["Shoehorn", "For theater clogs. Do not boil."],
-	"syringe": ["Ear syringe", "Warm water only. Everybody hears better after."],
-	"corkscrew": ["Corkscrew", "Dr. Farrow's. For corks."],
-	"candle": ["Birthday candle", "Mr. Pemberton's. He is seventy-one again in May."],
+	"retractor": ["Retractor", "Holds the edges of an opening apart."],
+	"towel_clip": ["Towel clip", "Fastens sterile towels."],
+	"needle_holder": ["Needle holder", "Grips a curved needle."],
+	"mallet": ["Bone mallet", "Drives a chisel into bone."],
+	"forceps": ["Dressing forceps", "Holds dressings and small objects."],
+	"scissors": ["Bandage scissors", "Cuts bandages. The blunt tip goes against the patient."],
+	"mirror": ["Throat mirror", "Shows the back of the throat. Warm it before use."],
+	"spoon": ["Soup spoon", "Used for feeding."],
+	"fork": ["Tuning fork", "Tests hearing."],
+	"funnel": ["Funnel", "Fills bottles and tubes."],
+	"kidney": ["Kidney dish", "Holds used instruments and dressings."],
+	"hammer": ["Reflex hammer", "Tests the reflexes."],
+	"clamp": ["Clamp", "Holds a tube closed."],
+	"calipers": ["Calipers", "Measures width."],
+	"syringe": ["Ear syringe", "Rinses the ear with warm water."],
 }
 
 
@@ -81,24 +78,10 @@ static func make(id: String) -> Node3D:
 			for side: float in [-1.0, 1.0]:
 				HospitalSurgery.bar(root, [Vector3(-0.08, 0.004, 0), Vector3(-0.045, 0.004, side * 0.034), Vector3(0.0, 0.004, side * 0.046), Vector3(0.05, 0.004, side * 0.036), Vector3(0.08, 0.004, side * 0.012)], 0.0032, HospitalSurgery.STEEL)
 			HospitalSurgery.cut(root, [Vector2(-0.003, -0.035), Vector2(0.003, -0.035), Vector2(0.004, 0.052), Vector2(-0.004, 0.052)], 0.002, HospitalSurgery.BRASS, Vector3(-0.01, 0.0075, 0), Vector3(PI / 2, 0, 0))
-		"shoehorn":
-			HospitalSurgery.cut(root, [Vector2(-0.095, -0.006), Vector2(0.0, -0.01), Vector2(0.06, -0.022), Vector2(0.092, -0.018), Vector2(0.1, 0.0), Vector2(0.092, 0.018), Vector2(0.06, 0.022), Vector2(0.0, 0.01), Vector2(-0.095, 0.006), Vector2(-0.103, 0)], 0.003, "#d8c49a r0.35", Vector3(0, 0.0025, 0), Vector3(PI / 2, 0, 0))
-			HospitalSurgery.add(root, Blocks.cylinder_mesh(Vector3(0.006, 0.0036, 0.006), HospitalSurgery.RUBBER), Vector3(-0.09, 0.0025, 0))
 		"syringe":
 			HospitalSurgery.add(root, Shapes.sphere(Vector3(0.062, 0.05, 0.05), Blocks.material(HospitalSurgery.LEATHER), 20), Vector3(-0.045, 0.025, 0))
 			HospitalSurgery.bar(root, [Vector3(-0.02, 0.025, 0), Vector3(0.0, 0.025, 0)], 0.008, HospitalSurgery.ENAMEL, 12)
 			HospitalSurgery.bar(root, [Vector3(0.0, 0.025, 0), Vector3(0.04, 0.025, 0)], 0.0035, HospitalSurgery.ENAMEL, 10)
-		"corkscrew":
-			HospitalSurgery.bar(root, [Vector3(-0.045, 0.012, -0.036), Vector3(-0.045, 0.012, 0.036)], 0.01, HospitalSurgery.WOOD_DARK, 12)
-			var twist: Array[Vector3] = []
-			for i: int in 41:
-				twist.append(Vector3(0.01 + i * 0.0016, 0.012 + sin(i * 0.78) * 0.005, cos(i * 0.78) * 0.005))
-			HospitalSurgery.bar(root, [Vector3(-0.045, 0.012, 0), Vector3(0.008, 0.012, 0)], 0.003, HospitalSurgery.STEEL)
-			HospitalSurgery.bar(root, twist, 0.0017, HospitalSurgery.STEEL, 6)
-		"candle":
-			for i: int in 6:
-				HospitalSurgery.bar(root, [Vector3(-0.05 + i * 0.014, 0.004, 0), Vector3(-0.036 + i * 0.014, 0.004, 0)], 0.0036, HospitalSurgery.COBALT if i % 2 == 0 else HospitalSurgery.LINEN, 10)
-			HospitalSurgery.bar(root, [Vector3(0.034, 0.004, 0), Vector3(0.042, 0.005, 0.001)], 0.0008, HospitalSurgery.RUBBER, 5)
 	HospitalSurgery.weld(root)
 	return root
 

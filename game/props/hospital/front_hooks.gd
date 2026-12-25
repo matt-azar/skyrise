@@ -2,9 +2,9 @@ extends Prop
 ## Coat hooks in the passage: two coats and a hat, with things in their pockets.
 
 const COATS: Array[Array] = [
-	[0, "White coat", "#e9e6dc r0.9", ["A thermometer case, a peppermint, and a list: 1. Glasses. 2. The other glasses.", "E. Farrow, on the collar. The pen has leaked."]],
-	[2, "Blue coat", "#1f3a86 r0.95", ["A bus ticket, and half a sandwich, wrapped with care.", "A note to himself: Wake up, Cass."]],
-	[4, "Hat", "#3a332c r0.95", ["A card in the band: IN AN EMERGENCY, RETURN HAT."]],
+	[0, "White coat", "#e9e6dc r0.9", ["There is a thermometer case in the pocket.", "The collar is marked E. Farrow."]],
+	[2, "Blue coat", "#1f3a86 r0.95", ["There is a bus ticket in the pocket.", "The collar is marked C. Dray."]],
+	[4, "Hat", "#3a332c r0.95", ["The card in the band reads T. Crane."]],
 ]
 
 var _gone: Array[int] = []

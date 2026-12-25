@@ -2,7 +2,7 @@ extends HospitalXrayProp
 ## Three lead aprons on hooks. One can be worn.
 
 const COLORS := ["#4c1712 r0.6", "#22304e r0.6", "#4c1712 r0.6"]
-const NAMES := ["PIKE", "GUEST", "BEAR"]
+const NAMES := ["PIKE", "VISITOR", "CHILD"]
 
 var worn := -1
 
@@ -32,20 +32,15 @@ func _ready() -> void:
 func _describe() -> void:
 	for i: int in 3:
 		_aprons[i].visible = i != worn
-		_handles[i].prompt = "Hang the apron up" if i == worn else ("Put on the lead apron" if i < 2 else "Put on the bear's apron")
+		_handles[i].prompt = "Hang the apron up" if i == worn else ("Put on the lead apron" if i < 2 else "Child's apron")
 
 
 func _touch(_player: Player, i: int) -> void:
 	sound("hospital_xray_rustle", _handles[i].position, -5.0, 0.7)
 	if i == worn:
 		worn = -1
-		Captions.say(self, "Everything is lighter now.")
 	elif i == 2:
-		Captions.say(self, "It is much too small for you. It fits the bear.")
+		Captions.say(self, "This is a child's size.")
 	else:
 		worn = i
-		Captions.say(self, "Fifteen pounds of lead. Very safe. A little shorter.")
-		var hospital := Hospital.of(self)
-		if hospital != null:
-			hospital.remark("Looked well in lead.")
 	_describe()

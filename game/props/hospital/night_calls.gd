@@ -48,7 +48,7 @@ func _press(i: int) -> void:
 	if not lit[i]:
 		sound("hospital_night_key", _lamps[i].position, -14.0, 1.3)
 		var who := Hospital.patient(Hospital.in_bed(i + 1))
-		Captions.say(self, "Bed %d is quiet. %s" % [i + 1, "That is you." if i == 6 else String(who.get("name", "")) + "."], 2.0)
+		Captions.say(self, "Bed %d, %s" % [i + 1, String(who.get("name", ""))], 2.0)
 		return
 	_light(i, false)
 	sound("hospital_night_key", _lamps[i].position, -8.0)

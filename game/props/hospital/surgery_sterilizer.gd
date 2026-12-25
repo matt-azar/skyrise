@@ -18,7 +18,6 @@ var _steam: Array[MeshInstance3D] = []
 var _simmer: AudioStreamPlayer3D
 var _handle: Interactable
 var _knob: Interactable
-var _inside: Interactable
 var _time := 0.0
 
 
@@ -57,8 +56,6 @@ func _ready() -> void:
 	_simmer = loop("loop_hospital_surgery_simmer", DRUM, -20.0, 9.0)
 	_handle = handle("Open the sterilizer", Vector3(0.6, 0.6, 0.2), Vector3(0.3, 0, 0.08), func(_player: Player) -> void: swing(), _door)
 	_knob = handle("Let the steam out", Vector3(0.16, 0.18, 0.16), _valve.position, func(_player: Player) -> void: let_off())
-	_inside = handle("Look at the rack", Vector3(0.42, 0.2, 0.3), DRUM + Vector3(0, -0.04, 0.2), func(_player: Player) -> void:
-		Captions.say(self, "Warm, dry and perfectly clean. One of them is a bottle opener."))
 	remember()
 	_show()
 
@@ -90,7 +87,7 @@ func swing() -> void:
 		sound("hospital_surgery_lever", DRUM, -10.0, 0.8)
 		create_tween().tween_property(_wheel, "rotation:z", 0.12, 0.1)
 		create_tween().tween_property(_wheel, "rotation:z", 0.0, 0.2).set_delay(0.12)
-		Captions.say(self, "Not under pressure. Let the steam out first.")
+		Captions.say(self, "The door is locked by the pressure. Let the steam out first.")
 		return
 	is_open = not is_open
 	sound("hospital_surgery_wheel", DRUM + Vector3(0, 0, 0.4), -8.0)
@@ -109,7 +106,6 @@ func swing() -> void:
 func _show() -> void:
 	_handle.prompt = "Close the sterilizer" if is_open else "Open the sterilizer"
 	_knob.prompt = "Close the valve" if valve_open else "Let the steam out"
-	_inside.collision_layer = Interactable.LAYER if is_open else 0
 
 
 func _process(delta: float) -> void:

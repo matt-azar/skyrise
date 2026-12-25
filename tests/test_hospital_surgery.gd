@@ -52,16 +52,16 @@ func _again(prop: Prop) -> void:
 func test_hospital_surgery_reach() -> void:
 	await _enter()
 	for spot: Array in [
-		[Vector3(-2.3, 0, -6.3), "scrub", "Scrub in"], [Vector3(-3.1, 0, -6.4), "scrub", "Lean on the knee"], [Vector3(-1.9, 0, -6.4), "scrub", "Turn the three"],
+		[Vector3(-2.3, 0, -6.3), "scrub", "Scrub in"], [Vector3(-3.1, 0, -6.4), "scrub", "Turn on the tap"], [Vector3(-1.9, 0, -6.4), "scrub", "Turn the sand"],
 		[Vector3(0.7, 0, -6.5), "gowns", "Put on the gown"], [Vector3(0.0, 0, -6.5), "gowns", "Put on the cap"], [Vector3(0.0, 0, -6.5), "gowns", "Put on the rubber"],
-		[Vector3(-5.2, 0, -7.8), "sterilizer", "Open the ster"], [Vector3(-5.2, 0, -7.8), "sterilizer", "Let the steam"], [Vector3(-4.4, 0, -7.6), "lost", "Look through LOST A"], [Vector3(-4.4, 0, -7.6), "lost", "Open the small"],
-		[Vector3(-0.8, 0, -8.0), "stretcher", "Push"], [Vector3(-2.35, 0, -10.0), "screen", "Switch the great"], [Vector3(-2.6, 0, -10.0), "screen", "Ask Dr"],
-		[Vector3(-2.5, 0, -12.3), "pemberton", "Operate: a frog"], [Vector3(-2.5, 0, -12.1), "pemberton", "Operate: an uneven"], [Vector3(-2.5, 0, -12.1), "pemberton", "Operate: short"], [Vector3(-2.5, 0, -12.0), "pemberton", "Operate: butter"],
-		[Vector3(-2.5, 0, -11.9), "pemberton", "Close with"], [Vector3(-4.2, 0, -11.3), "pemberton", "Operate: a rattle"], [Vector3(-2.5, 0, -11.9), "pemberton", "Give him"],
+		[Vector3(-5.2, 0, -7.8), "sterilizer", "Open the ster"], [Vector3(-5.2, 0, -7.8), "sterilizer", "Let the steam"], [Vector3(-4.4, 0, -7.6), "lost", "Look through A TO F"], [Vector3(-4.4, 0, -7.6), "lost", "Open the small"],
+		[Vector3(-0.8, 0, -8.0), "stretcher", "Push"], [Vector3(-2.35, 0, -10.0), "screen", "Switch the operating"], [Vector3(-2.6, 0, -10.0), "screen", "Call Dr"],
+		[Vector3(-2.5, 0, -12.3), "pemberton", "Clear the throat"], [Vector3(-2.5, 0, -12.1), "pemberton", "Repair"], [Vector3(-2.5, 0, -12.1), "pemberton", "Pace"], [Vector3(-2.5, 0, -12.0), "pemberton", "Clear the stomach"],
+		[Vector3(-2.5, 0, -11.9), "pemberton", "Stitch the seam"], [Vector3(-4.2, 0, -11.3), "pemberton", "Clear the knee"], [Vector3(-2.5, 0, -11.9), "pemberton", "Reset the"],
 		[Vector3(-2.3, 0, -12.2), "lamp", "Take the lamp"], [Vector3(-0.5, 0, -12.0), "table", "Lie down"], [Vector3(0.3, 0, -10.4), "table", "Crank"], [Vector3(1.3, 0, -11.6), "table", "Tip"],
 		[Vector3(-1.5, 0, -12.7), "gas", "Turn the oxygen"], [Vector3(-1.2, 0, -12.7), "gas", "Count backward"], [Vector3(-1.8, 0, -12.7), "gas", "Squeeze"],
-		[Vector3(2.6, 0, -11.7), "tray", "Hand Dr"], [Vector3(2.6, 0, -12.2), "tray", "Play the"], [Vector3(2.7, 0, -13.5), "clocks", "Start operation"], [Vector3(2.7, 0, -13.5), "clocks", "Set tea"],
-		[Vector3(2.7, 0, -9.9), "swabs", "Hang"], [Vector3(2.7, 0, -9.7), "swabs", "Take a clean"], [Vector3(-5.7, 0, -9.9), "viewer", "Mr. Pem"], [Vector3(-5.7, 0, -9.9), "viewer", "Switch the light"],
+		[Vector3(2.6, 0, -11.7), "tray", "Hand Dr"], [Vector3(2.6, 0, -12.2), "tray", "Play the"], [Vector3(2.7, 0, -13.5), "clocks", "Start operation"], [Vector3(2.7, 0, -13.5), "clocks", "Set sterilizer"],
+		[Vector3(2.7, 0, -9.9), "swabs", "Hang"], [Vector3(2.7, 0, -9.7), "swabs", "Take a clean"], [Vector3(-5.7, 0, -9.9), "viewer", "Read the film"], [Vector3(-5.7, 0, -9.9), "viewer", "Switch the light"],
 		[Vector3(-5.6, 0, -11.3), "cabinet_a", "Open"], [Vector3(-0.75, 0, -10.2), "bucket", "Kick"],
 	]:
 		await _stand(spot[0])
@@ -164,7 +164,7 @@ func test_hospital_surgery_all_operations() -> void:
 		await wait_until(func() -> bool: return game.player.station == null, 5.0, "stepping back from the " + id)
 	check(patient.is_well(), "six operations did not make him well")
 	var remarks := Hospital.of(patient).remarks()
-	check(remarks.any(func(line: Array) -> bool: return String(line[1]).contains("Pemberton")), "nothing on the chart")
+	check(remarks.any(func(line: Array) -> bool: return String(line[1]).contains("six practice")), "nothing on the chart")
 	# The key opens the last drawer, and he can be wound back.
 	await _use(patient, "Take the small key")
 	var lost := _thing("lost") as HospitalSurgeryLost
@@ -175,7 +175,7 @@ func test_hospital_surgery_all_operations() -> void:
 	_again(patient)
 	_again(lost)
 	check(patient.is_well() and lost.opened, "forgot the work")
-	await _use(patient, "Give him everything back")
+	await _use(patient, "Reset the")
 	equal(patient.done.size(), 0, "operations done after winding him back")
 
 
@@ -267,10 +267,10 @@ func test_hospital_surgery_other_things() -> void:
 	equal([swabs.out, swabs.back], [1, 1], "the swab count")
 	_again(swabs)
 	equal(swabs.back, 1, "swabs back later")
-	var cabinet := _thing("cabinet_a") as HospitalSurgeryCabinet
+	var cabinet := _thing("cabinet_b") as HospitalSurgeryCabinet
 	await _use(cabinet, "Open the cabinet")
 	await _use(cabinet, "Kidney dish")
-	check(Captions.showing(cabinet).contains("shape"), "the kidney dish has nothing to say")
+	check(Captions.showing(cabinet).contains("dressings"), "the kidney dish has nothing to say")
 	var viewer := _thing("viewer") as HospitalSurgeryViewer
 	Hands.of(game.player).take(HospitalThings.make("hospital_film:quill"))
 	await _use(viewer, "Clip up")

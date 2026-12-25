@@ -59,7 +59,7 @@ static func form_doc(answers: Dictionary) -> Dictionary:
 	if answers.size() >= (data().form as Array).size():
 		blocks.append({"stamp": "BED 7", "points": 60, "color": "17307f"})
 	else:
-		blocks.append({"small": "Please print. If you would rather not say, say so."})
+		blocks.append({"small": "Please print."})
 	return {"name": "admission form", "style": "typed", "paper": "ece4cc", "accent": "17307f", "size": [0.22, 0.32], "pages": [blocks]}
 
 
@@ -69,7 +69,7 @@ static func chart_doc(node: Node) -> Dictionary:
 	var kept := memory(node)
 	var name := answer(kept, "name")
 	var top: Array = [{"small": "HALE MEMORIAL HOSPITAL     BED 7", "center": true}, {"title": "Your chart", "center": true, "points": 58}, {"line": true}]
-	top.append({"hand": (name if not name.is_empty() else "Not admitted. Looked after anyway") + (". " + answer(kept, "reason") + "." if not name.is_empty() else "."), "points": 40})
+	top.append({"hand": (name if not name.is_empty() else "Not admitted") + (". " + answer(kept, "reason") + "." if not name.is_empty() else "."), "points": 40})
 	var rows: Array = []
 	for test: Array in Hospital.data().tests:
 		var found := hospital.result(test[0]) if hospital != null else ""
@@ -81,11 +81,11 @@ static func chart_doc(node: Node) -> Dictionary:
 	top.append({"columns": rows, "points": 20})
 	top.append({"line": true})
 	var done := hospital.tests_done() if hospital != null else 0
-	top.append({"small": "%d of 10 done, in any order. The front desk will discharge you whenever you like." % done})
+	top.append({"small": "%d of 10 tests completed. Tests may be done in any order. Ask at the front desk to be discharged." % done})
 	var pages: Array = [top]
 	var remarks: Array = hospital.remarks() if hospital != null else []
 	if remarks.is_empty():
-		pages.append(_remarks_page() + [{"hand": "Nothing to remark on. Remarkable.", "points": 40}])
+		pages.append(_remarks_page() + [{"hand": "None.", "points": 40}])
 	var left := 0.0
 	for remark: Array in remarks.slice(-30):
 		var line := "%s   %s" % [remark[0], remark[1]]
@@ -112,42 +112,33 @@ static func fold(text: String, most: int) -> PackedStringArray:
 	return lines
 
 
-## The discharge letter, made from what is really on the chart. `turn` varies the words.
-static func letter_doc(node: Node, turn: int) -> Dictionary:
+## The discharge summary, made from the form and what is on the chart.
+static func letter_doc(node: Node) -> Dictionary:
 	var hospital := Hospital.of(node)
 	var kept := memory(node)
 	var chart: Dictionary = hospital.chart() if hospital != null else {}
-	var done := chart.size()
-	var whole := done >= 10
-	var from: Dictionary = data().ten if whole else data().letter
-	var name := answer(kept, "name")
-	var parts: Array = []
-	if whole:
-		parts = (from.text as Array).duplicate()
-	else:
-		var form: Dictionary = kept.get("front_form", {})
-		parts.append(from.reason[clampi(int(form.reason), 0, 3)] if form.has("reason") else from.no_form)
-		parts.append(String(from.few if done <= 3 else from.half if done <= 6 else from.most).format({"done": done, "left": 10 - done}))
-		var tests := chart.keys()
-		for i: int in mini(2, tests.size()):
-			var test: String = tests[(turn * 3 + i * (1 + tests.size() / 2)) % tests.size()]
-			parts.append(String(from.finding[(turn + i) % 3]).format({"test": title(test), "result": String(chart[test].result).trim_suffix(".")}))
-		parts.append(from.advice[turn % 4])
-		parts.append(from.close[turn % 3])
-	if done == 1:
-		parts[1] = String(parts[1]).replace("1 of our ten tests", "one of our ten tests")
-	var blocks: Array = [{"small": "HALE MEMORIAL HOSPITAL", "center": true}, {"small": "Thirty-ninth floor. Always open", "center": true}, {"line": true}, {"small": hospital.clock_time() + " in the morning" if hospital != null else "4:00 in the morning"}]
-	var who := name if not name.is_empty() else "Visitor"
-	blocks.append({"text": String(from.greeting).format({"name": who.left(1).to_lower() + who.substr(1) if who.begins_with("The ") or who.begins_with("A ") else who}), "points": 25})
+	var form: Dictionary = kept.get("front_form", {})
+	var from: Dictionary = data().letter
+	var blocks: Array = [{"small": "HALE MEMORIAL HOSPITAL", "center": true}, {"title": "Discharge summary", "center": true, "points": 46}, {"line": true}]
+	if hospital != null:
+		blocks.append({"small": "Discharged at %s" % hospital.clock_time()})
+	var parts: Array = [String(from.admitted).format({"name": answer(kept, "name"), "reason": answer(kept, "reason").to_lower()}) if form.has("name") else from.no_form]
+	parts.append(from.whole if chart.size() >= 10 else String(from.part).format({"done": chart.size()}))
+	if int(form.get("valuables", 0)) > 0:
+		parts.append(String(from.allergy).format({"allergy": answer(kept, "valuables").to_lower()}))
 	for part: String in parts:
 		blocks.append({"text": part, "points": 25})
+	blocks.append({"small": "ADVICE"})
+	blocks.append({"text": from.advice[clampi(int(form.get("reason", 0)), 0, 3)], "points": 25})
+	if int(form.get("feeling", 0)) == 2:
+		blocks.append({"text": from.poor, "points": 25})
 	blocks.append({"hand": from.sign, "points": 58, "color": "17307f"})
 	blocks.append({"small": "Night Supervisor"})
 	var found: Array = [{"small": "FINDINGS", "center": true}, {"line": true}]
 	for test: String in chart:
 		found.append({"small": title(test).to_upper()})
 		found.append({"text": chart[test].result, "points": 25})
-	return {"name": "discharge letter", "style": "typed", "paper": "f3eedd", "accent": "17307f", "size": [0.216, 0.33], "pages": [blocks, found]}
+	return {"name": "discharge summary", "style": "typed", "paper": "f3eedd", "accent": "17307f", "size": [0.216, 0.33], "pages": [blocks, found]}
 
 
 static func title(test: String) -> String:
@@ -170,6 +161,11 @@ static func still(parent: Node3D, made: BowlingAssembly, at := Vector3.ZERO) -> 
 	node.mesh = made.build()
 	node.position = at
 	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	var long := node.mesh.get_aabb().get_longest_axis_size()
+	if long < 0.8: # Small things aren't drawn from the far end of the lobby.
+		node.visibility_range_end = 7.0 + long * 14.0
+	if long < 0.25:
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(node)
 	return node
 

@@ -31,20 +31,16 @@
 					]
 				},
 				{
-					"text": "Complaint: Button eye, loose. Can only see Tuesdays."
+					"text": "Complaint: Loose button eye."
 				},
 				{
-					"text": "Treatment: Eye, brown, four holes."
+					"text": "Treatment: Eye replaced. Brown, four holes."
 				},
 				{
-					"text": "Diet: Honey, on request"
+					"text": "Diet: Honey"
 				},
 				{
 					"gap": 6
-				},
-				{
-					"hand": "Sees every day now. Prefers Tuesdays.",
-					"points": 46
 				},
 				{
 					"hand": "W. Bell",
@@ -86,20 +82,16 @@
 					]
 				},
 				{
-					"text": "Complaint: Feels wooden."
+					"text": "Complaint: Stiffness in all joints."
 				},
 				{
-					"text": "Treatment: Temperature taken: room."
+					"text": "Treatment: Bed rest. Temperature 72."
 				},
 				{
-					"text": "Diet: Beeswax"
+					"text": "Diet: Regular"
 				},
 				{
 					"gap": 6
-				},
-				{
-					"hand": "Asked twice if he may lie down. Told yes twice.",
-					"points": 46
 				},
 				{
 					"hand": "W. Bell",
@@ -141,20 +133,16 @@
 					]
 				},
 				{
-					"text": "Complaint: Split a seam laughing."
+					"text": "Complaint: Split seam."
 				},
 				{
-					"text": "Treatment: Nine stitches, blue."
+					"text": "Treatment: Nine stitches."
 				},
 				{
-					"text": "Diet: Carrots. Nothing funny."
+					"text": "Diet: Carrots"
 				},
 				{
 					"gap": 6
-				},
-				{
-					"hand": "Joke confiscated until Friday.",
-					"points": 46
 				},
 				{
 					"hand": "W. Bell",
@@ -196,20 +184,16 @@
 					]
 				},
 				{
-					"text": "Complaint: Lost his squeak."
+					"text": "Complaint: Squeaker out of place."
 				},
 				{
-					"text": "Treatment: Squeak found. In him."
+					"text": "Treatment: Squeaker found and tested."
 				},
 				{
-					"text": "Diet: Buns, two"
+					"text": "Diet: Buns"
 				},
 				{
 					"gap": 6
-				},
-				{
-					"hand": "Forgot nothing except where he put it.",
-					"points": 46
 				},
 				{
 					"hand": "W. Bell",
@@ -263,7 +247,7 @@
 					"gap": 6
 				},
 				{
-					"hand": "Wind nightly. Do not put in bath.",
+					"hand": "Wind every evening. Keep dry.",
 					"points": 46
 				},
 				{
@@ -306,20 +290,16 @@
 					]
 				},
 				{
-					"text": "Complaint: Stiff neck. All of it."
+					"text": "Complaint: Bent neck."
 				},
 				{
-					"text": "Treatment: Plaster. Signed."
+					"text": "Treatment: Plaster cast, six weeks."
 				},
 				{
-					"text": "Diet: Top leaves only"
+					"text": "Diet: Leaves"
 				},
 				{
 					"gap": 6
-				},
-				{
-					"hand": "Please stop asking her about the weather up there.",
-					"points": 46
 				},
 				{
 					"hand": "W. Bell",
@@ -361,19 +341,19 @@
 					]
 				},
 				{
-					"text": "Complaint: Wing came off in the wash."
+					"text": "Complaint: Wing detached in the wash."
 				},
 				{
-					"text": "Treatment: Glue. Held for five."
+					"text": "Treatment: Wing glued."
 				},
 				{
-					"text": "Diet: Toast, late"
+					"text": "Diet: Soft"
 				},
 				{
 					"gap": 6
 				},
 				{
-					"hand": "Awake all night. This is not a symptom.",
+					"hand": "No washing for one week.",
 					"points": 46
 				},
 				{
@@ -416,19 +396,19 @@
 					]
 				},
 				{
-					"text": "Complaint: Has caught a draft."
+					"text": "Complaint: Caught a draft."
 				},
 				{
-					"text": "Treatment: One coat, longest."
+					"text": "Treatment: Fitted with a coat."
 				},
 				{
-					"text": "Diet: Sausage. He sees the joke."
+					"text": "Diet: Regular"
 				},
 				{
 					"gap": 6
 				},
 				{
-					"hand": "Two nurses to turn him.",
+					"hand": "Two nurses to lift.",
 					"points": 46
 				},
 				{
@@ -461,7 +441,7 @@
 					"line": 1
 				},
 				{
-					"text": "This is to say that the holder has mended eight out of eight, and dropped nobody.",
+					"text": "Awarded to the night physician for the care of eight patients.",
 					"center": true
 				},
 				{
@@ -484,26 +464,22 @@
 		"pages": [
 			[
 				{
-					"hand": "Whoever has the ward:",
+					"hand": "To the night physician:",
 					"points": 54
 				},
 				{
-					"hand": "I am in the linen closet, looking for an ear. Eight on the bench tonight. None of them bite.",
+					"hand": "Eight patients are waiting on the bench. Please treat them in order. I will put the charts on their beds.",
 					"points": 46
 				},
 				{
-					"hand": "I can hear you on the baby alarm, so talk to them. They like it.",
-					"points": 46
-				},
-				{
-					"hand": "Tuck them in after. Lollipops are for the doctor too.",
+					"hand": "I am in the linen closet and will speak to you over the baby alarm.",
 					"points": 46
 				},
 				{
 					"gap": 6
 				},
 				{
-					"hand": "Winnie",
+					"hand": "Winnie Bell",
 					"points": 60,
 					"color": "7a2a22"
 				}
@@ -511,7 +487,7 @@
 		]
 	},
 	"rules": {
-		"name": "visiting rules",
+		"name": "nursery rules",
 		"style": "plain",
 		"size": [
 			0.2,
@@ -530,16 +506,16 @@
 					"line": 1
 				},
 				{
-					"text": "Visitors may look."
+					"text": "Wash your hands."
 				},
 				{
-					"text": "Newborns may look back, once they have worked out how."
+					"text": "Support the head when lifting."
 				},
 				{
-					"text": "Pick up with two hands. Put down in the same number of pieces."
+					"text": "Return each newborn to its own bassinet."
 				},
 				{
-					"text": "Do not wake the hedgehog."
+					"text": "Keep your voice low."
 				}
 			]
 		]

@@ -64,14 +64,6 @@ func _wake() -> void:
 	if hospital != null:
 		hospital.record("rest", last)
 		hospital.tell(&"tested", {"test": "rest"})
-	var now := hospital.clock_time() if hospital != null else "4:12"
-	if slept < NAP:
-		Captions.say(self, "You open your eyes. It is %s." % now)
-	elif slept < DREAM:
-		Captions.say(self, "It is %s. It was %s when you lay down." % [now, now], 4.5)
-	else:
-		Captions.say(self, "You slept eight hours. It is %s. Somebody has straightened the blanket." % now, 6.0)
-		bed.dress(true)
 	var opening := create_tween()
 	opening.tween_property(_dream, ^"modulate:a", 0.0, 2.2).set_trans(Tween.TRANS_SINE)
 	await opening.finished
@@ -84,18 +76,9 @@ func _wake() -> void:
 ## What goes on the chart, by how long and how the visitor lay. At most 60 letters.
 static func result(seconds: float, raised: int, music: bool) -> String:
 	if seconds < NAP:
-		return "Rested the eyes. The rest of them kept watch"
-	if seconds < DREAM:
-		if music:
-			return "Slept lightly, to music. One foot kept time"
-		if raised >= 2:
-			return "Slept sitting up, like someone expecting news"
-		return "Slept a little. Turned over once, politely"
-	if music:
-		return "Slept eight hours to a waltz. It is still four"
-	if raised >= 2:
-		return "Slept eight hours sitting up. Excellent posture"
-	return "Slept eight hours in one. Snored in a pleasant key"
+		return "Rested. Did not sleep"
+	var way := "sitting up" if raised >= 2 else "lying flat" if raised == 0 else "propped up"
+	return "Slept %s, %s%s" % ["lightly" if seconds < DREAM else "soundly", way, ", with music" if music else ""]
 
 
 func _exit_tree() -> void:

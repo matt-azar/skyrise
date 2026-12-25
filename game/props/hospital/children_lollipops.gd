@@ -1,8 +1,7 @@
 extends HospitalChildrenProp
 ## A jar of lollipops for the brave, and for everybody else. The origin is where it stands.
 
-const FLAVORS: Array[Array] = [["Cherry", "#b3202a"], ["Butter", "#e6a83a"], ["Blue", "#2b50b8"], ["Orange", "#dd6a1e"], ["Licorice", "#3a2a30"]]
-const TASTES: Array[String] = ["%s. You were very brave.", "%s, with a little waiting room in it.", "%s, all the way to the middle."]
+const FLAVORS: Array[Array] = [["Cherry", "#b3202a"], ["Butter", "#e6a83a"], ["Blueberry", "#2b50b8"], ["Orange", "#dd6a1e"], ["Licorice", "#3a2a30"]]
 
 var _next := 0
 
@@ -16,7 +15,7 @@ func _ready() -> void:
 		var top := lean * 1.25 + Vector3(0, 0.165 + 0.022 * (i % 3), 0)
 		tube([foot, top], 0.002, "#f3ecd8 r0.9")
 		_candy(self, top, FLAVORS[i % 5][1])
-	words("FOR THE BRAVE\n(or not)", 0.0145, Vector3(0, 0.07, 0.0715), INK, "hand").visibility_range_end = 4.0
+	words("LOLLIPOPS", 0.0145, Vector3(0, 0.07, 0.0715), INK, "hand").visibility_range_end = 4.0
 	handle("Take a lollipop", Vector3(0.18, 0.26, 0.18), Vector3(0, 0.13, 0), func(by: Player) -> void:
 		var flavor := FLAVORS[_next % FLAVORS.size()]
 		_next += 1
@@ -37,9 +36,6 @@ func _lollipop(flavor: Array) -> Held:
 		Sounds.play(by, P + "lick", Vector3(0, 1.5, 0), -14.0)
 		if int(held.data["licks"]) <= 0:
 			Hands.of(by).discard()
-			Captions.say(by, "Gone. You keep the feeling of the stick.")
-		elif int(held.data["licks"]) == 5:
-			Captions.say(by, TASTES.pick_random() % String(flavor[0]))
 	return held
 
 

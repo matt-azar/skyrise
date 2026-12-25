@@ -11,12 +11,12 @@ const CASSETTE := "hospital_xray_cassette"
 const SHEET := "hospital_xray_sheet"
 ## What shaking tells you: a sound, and words.
 const SHAKES: Dictionary[String, Array] = {
-	"clock": ["tock", "It ticks a little faster, to be polite."], "box": ["rattle", "Something in it. And something in that."], "bear": ["growl", "He objects."],
-	"violin": ["tinkle", "Something small rolls over and goes back to sleep."], "loaf": ["drop", "Heavy, for bread."], "musicbox": ["notes", "Six notes get out."],
-	"ship": ["lift", "Weather, for the ship."], "suitcase": ["rattle", "Somebody packed in a hurry and a good mood."], "radio": ["tinkle", "Glass, and a small scrape, as of a chair."],
-	"pineapple": ["drop", "Not ripe. Or not finished."], "dollhouse": ["rattle", "Everybody in there holds on to something."], "tower": ["ding", "Far inside, an elevator arrives."],
-	"watch": ["tock", "Ticking. In a hurry."], "bulb": ["rustle", "Almost nothing. A very thin rattle."], "keys": ["jingle", "Jingling."], "glasses": ["clip", "A light, folding sort of clack."], "scissors": ["clip", "Snip."],
-	"harmonica": ["reed", "A chord, by accident."], "shell": ["sea", "The tide."], "corkscrew": ["drop", "One thing, long, rolling in a circle."], "top": ["growl", "A hum that takes a while to stop."], "padlock": ["relay", "One heavy lump."],
+	"clock": ["tock", "It ticks."], "box": ["rattle", "Something rattles."], "bear": ["growl", "The bear growls."],
+	"violin": ["tinkle", "The strings sound."], "loaf": ["drop", "It is heavy."], "musicbox": ["notes", "A few notes play."],
+	"ship": ["lift", "Nothing moves."], "suitcase": ["rattle", "Something rattles."], "radio": ["tinkle", "Glass clinks."],
+	"pineapple": ["drop", "Nothing moves."], "dollhouse": ["rattle", "Something rattles."], "tower": ["ding", "It rings."],
+	"watch": ["tock", "Something ticks."], "bulb": ["rustle", "A faint rattle."], "keys": ["jingle", "Metal jingles."], "glasses": ["clip", "Something light clicks."], "scissors": ["clip", "Metal clicks."],
+	"harmonica": ["reed", "A chord sounds."], "shell": ["sea", "A hollow, rushing sound."], "corkscrew": ["drop", "Something rolls."], "top": ["growl", "Something hums."], "padlock": ["relay", "Something heavy knocks."],
 }
 
 static var _data: Dictionary = {}

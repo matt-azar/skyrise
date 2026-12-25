@@ -129,9 +129,6 @@ func dial(digit: int) -> void:
 		return
 	_voice.speak("hospital_front/" + String(lines[times % lines.size()]))
 	fact("hospital_front_call_%d" % digit)
-	var hospital := Hospital.of(self)
-	if _calls.size() == 10 and hospital != null:
-		hospital.remark("Telephoned everybody. They were all very nice.")
 
 
 func _play(id: String) -> void:

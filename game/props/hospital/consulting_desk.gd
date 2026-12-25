@@ -76,7 +76,6 @@ func _ready() -> void:
 	_pen_home = _pen.transform
 	_make_drawers()
 	_show_card()
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_books", "Everything he meant to answer.")
 
 
 func _write(text: String, tall: float, at: Vector3, font: String) -> Label3D:
@@ -87,14 +86,10 @@ func _write(text: String, tall: float, at: Vector3, font: String) -> Label3D:
 
 
 func _make_drawers() -> void:
-	var told: Array[String] = [
-		"Seven spectacle cases. All empty.", "Slippers. One of them is somebody else's.", "Every card a patient ever sent him. It barely shuts.",
-		"Pencils, all bitten at the same height.", "A cheese sandwich, prescribed for four o'clock.", "A house built of tongue depressors. There is a light on inside.",
-	]
 	var inside: Array[Callable] = [_cases, _slippers, _letters, _pencils, _sandwich, _little_house]
 	for i: int in 6:
 		var x := -0.6 if i < 3 else 0.6
-		drawer(Vector3(0.38, 0.17, 0.4), Vector3(x, 0.6 - (i % 3) * 0.19, 0.392), BIRCH, told[i], inside[i])
+		drawer(Vector3(0.38, 0.17, 0.4), Vector3(x, 0.6 - (i % 3) * 0.19, 0.392), BIRCH, inside[i])
 
 
 func _cases(tray: Node3D) -> void:
@@ -154,7 +149,7 @@ func _little_house(tray: Node3D) -> void:
 	for i: int in 9:
 		for side: float in [-1.0, 1.0]:
 			made.rounded(Vector3(0.016, 0.003, 0.075), 0.0014, Vector3(-0.066 + i * 0.0165, 0.099, 0.08 + side * 0.03), stick, Vector3(side * 35, 0, 0))
-	made.box(Vector3(0.022, 0.024, 0.002), Vector3(-0.02, 0.042, 0.1285), "#ffd070 r0.5 g3")
+	made.box(Vector3(0.022, 0.024, 0.002), Vector3(-0.02, 0.042, 0.1285), "#4a3a28 r0.7")
 	made.box(Vector3(0.02, 0.042, 0.002), Vector3(0.025, 0.024, 0.1285), "#17307f r0.5")
 	part(made.build(), Vector3.ZERO, tray)
 
@@ -166,7 +161,7 @@ func _begin() -> void:
 	_clear()
 	_show_card()
 	_hint()
-	say("desk_start_glasses" if _can_see() else "desk_start")
+	say("desk_start")
 
 
 func _hint() -> void:
@@ -248,16 +243,14 @@ func write() -> void:
 	_hint()
 	if _medicine().is_empty():
 		say("desk_ivy")
-	elif not _can_see():
-		say(["desk_written_1", "desk_written_2", "desk_written_3"][which % 3])
 
 
-## What it says when it can be read: always for Ivy, and for all once he can see.
+## What it says when it can be read: always for Ivy, who needs no medicine, and for all once he can see.
 func _plain_words() -> Array[String]:
 	var lines: Array[String] = []
 	var medicine := Hospital.medicine(_medicine())
 	if medicine.is_empty():
-		lines.append_array(["Sit with her a while.", "Count along.", "", "Repeat as needed."])
+		lines.append_array(["Warm milk at bedtime.", "No medicine."])
 	elif _can_see():
 		lines.append(String(medicine.name))
 		var line := ""
@@ -297,7 +290,7 @@ func tear_off() -> void:
 	sound("hospital_consulting_tear", PAD, -5.0)
 	_station.leave()
 	Hands.of(player).take(HospitalThings.make("hospital_rx:" + id))
-	Captions.say(self, "For %s. The pharmacy can read it. Nobody knows how." % Hospital.patient(order[which]).name)
+	Captions.say(self, "A prescription for %s." % Hospital.patient(order[which]).name)
 	var hospital := Hospital.of(self)
 	if hospital != null:
 		hospital.tell(&"rx", {"medicine": id, "patient": order[which]})

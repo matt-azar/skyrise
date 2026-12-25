@@ -35,4 +35,3 @@ func _take(player: Player, which: int) -> void:
 	var jar: Dictionary = HospitalPharmacy.data().jars[which]
 	if HospitalPharmacyParts.gather(player, jar.part):
 		sound("hospital_pharmacy_cup", _handles[which].position, -6.0)
-	Captions.say(self, jar.words)

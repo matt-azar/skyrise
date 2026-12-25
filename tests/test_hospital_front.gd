@@ -94,10 +94,10 @@ func test_hospital_front_admission_and_discharge() -> void:
 	check(form.is_admitted() and &"admitted" in told, "not admitted")
 	check(game.player.station == null, "still at the form")
 	# The chart shows what is recorded.
-	_hospital().record("eyes", "20/20, and one letter nobody else can see")
+	_hospital().record("eyes", "20/20, both eyes")
 	await press(&"use_held")
 	check(game.player.station != null, "the chart cannot be read")
-	check(JSON.stringify(HospitalFront.chart_doc(form)).contains("letter nobody else"), "the result is not on the chart")
+	check(JSON.stringify(HospitalFront.chart_doc(form)).contains("20/20, both"), "the result is not on the chart")
 	await _leave()
 	# Discharge
 	var machine := _thing("typewriter") as HospitalFrontTypewriter
@@ -108,7 +108,7 @@ func test_hospital_front_admission_and_discharge() -> void:
 	await _leave()
 	equal(_held_id(), "hospital_front_letter", "what is held")
 	var letter := JSON.stringify(_held().data.sheet)
-	check(letter.contains("letter nobody else can see") and letter.contains("could not sleep"), "the letter is not about this visitor")
+	check(letter.contains("20/20, both eyes") and letter.contains("general examination"), "the letter is not about this visitor")
 	check(&"discharged" in told and not form.is_admitted(), "not discharged")
 	# Admitted again, with an empty chart
 	await _use(form, "Fill in")
@@ -126,13 +126,12 @@ func test_hospital_front_letters_fit_and_morning_comes() -> void:
 	var hospital := _hospital()
 	var form := _thing("form")
 	var long := "Sixty letters of careful findings, which is as long as it is"
-	hospital.memory["front_form"] = {"name": 2, "reason": 0, "arrived": 0, "feeling": 0, "valuables": 0, "notify": 0}
+	hospital.memory["front_form"] = {"name": 2, "reason": 2, "arrived": 0, "feeling": 2, "valuables": 3, "notify": 0}
 	for i: int in 13:
 		hospital.remark("Remark number %d, which is about as long as they are." % i)
 	for test: Array in Hospital.data().tests:
 		hospital.record(test[0], long)
-		for turn: int in 4:
-			await _fits(HospitalFront.letter_doc(form, turn))
+		await _fits(HospitalFront.letter_doc(form))
 	await _fits(HospitalFront.chart_doc(form))
 	await _fits(HospitalFront.form_doc(hospital.memory.front_form))
 	var glass := _thing("laylight") as HospitalFrontLaylight
@@ -140,7 +139,7 @@ func test_hospital_front_letters_fit_and_morning_comes() -> void:
 	await _stand(Vector3(6.2, 0, 5.6))
 	await _use(machine, "Ask")
 	await _leave() # It finishes by itself.
-	check(JSON.stringify(_held().data.sheet).contains("Look up."), "ten of ten is not special")
+	check(JSON.stringify(_held().data.sheet).contains("All 10 tests"), "the summary does not say all tests are done")
 	await _wait(12.0)
 	check(glass.morning > 0.2, "no morning")
 

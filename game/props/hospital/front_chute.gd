@@ -3,11 +3,8 @@ extends Prop
 ## The laundry chute in the passage. It takes whatever is carried, and what isn't
 ## laundry comes out in the lost property at the front desk.
 
-const EMPTY: Array[String] = ["Dark, and warm air, and soap.", "A long way down, somebody is folding.", "It says \"laundry\" back, a little later."]
-
 var _flap: Node3D
 var _tween: Tween
-var _listened := 0
 
 
 func _ready() -> void:
@@ -21,7 +18,6 @@ func _ready() -> void:
 	HospitalFront.still(_flap, made)
 	words("LAUNDRY", 0.05, Vector3(0, 1.7175, 0.0205), Color("ece9de"), "sign")
 	handle("Laundry chute", Vector3(0.54, 0.54, 0.14), Vector3(0, 1.31, 0.08), _use)
-	Hospital.listen_to(self, "", "A long way down, somebody is humming in time with the machines.")
 
 
 func _use(player: Player) -> void:
@@ -34,16 +30,13 @@ func _use(player: Player) -> void:
 	sound("hotel_hatch", _flap.position, -10.0, 1.2)
 	var hands := Hands.of(player)
 	if hands.item == null:
-		Captions.say(self, EMPTY[_listened % EMPTY.size()])
-		_listened += 1
 		return
 	var held := hands.give()
 	sound("hotel_chute", _flap.position, -6.0)
 	if String(held.id).begins_with("hospital_front_sheet"):
 		held.queue_free()
-		Captions.say(self, "Down it goes. It will be back, folded.")
 		return
-	Captions.say(self, "That was not laundry. Lost property has it by now.")
+	Captions.say(self, "It will be sent to lost property at the front desk.")
 	var lost := get_tree().get_first_node_in_group(HospitalFrontLost.GROUP) as HospitalFrontLost
 	if lost != null:
 		lost.receive(held)

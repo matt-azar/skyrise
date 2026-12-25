@@ -29,7 +29,7 @@ func _ready() -> void:
 		var kind := ORDER[i]
 		var name: String = HospitalFrontBouquet.KINDS[kind].title
 		handle("Take a " + name, Vector3(0.36, 0.42, 0.22), at + Vector3(0, 0.27, 0.02), func(player: Player) -> void: pick(player, kind))
-	made.text("TAKE WHAT YOU NEED", 0.055, Vector3(0, 0.68, 0.641), HospitalFront.COBALT, "sign")
+	made.text("FLOWERS FOR PATIENTS", 0.055, Vector3(0, 0.68, 0.641), HospitalFront.COBALT, "sign")
 	# The till that is never used, scissors and brown paper
 	made.rounded(Vector3(0.24, 0.13, 0.2), 0.02, Vector3(-0.3, 1.005, 0.3), HospitalFront.COBALT)
 	made.rounded(Vector3(0.2, 0.1, 0.03), 0.01, Vector3(-0.3, 1.1, 0.24), HospitalFront.STEEL)
@@ -63,33 +63,29 @@ func pick(player: Player, kind: String) -> void:
 		return
 	var stems: Array = hands.item.data.stems
 	if stems.size() >= HospitalFrontBouquet.MOST:
-		Captions.say(self, "That is a whole garden. Find somebody to give it to.")
+		Captions.say(self, "A bouquet can hold twelve stems.")
 		return
 	stems.append(kind)
 	HospitalFrontBouquet.refresh(hands.item)
 	hands.describe()
-	if stems.size() == 9 and "daisy" in stems and stems.count("daisy") == 9:
-		Captions.say(self, "Nine daisies. They come out the way you'd like.")
 
 
 func tie(player: Player) -> void:
 	var held := Hands.of(player).item
 	if held == null or held.id != HospitalFrontBouquet.ID:
-		Captions.say(self, "Ribbon, in four colors. It wants something to go round.")
+		Captions.say(self, "Pick some flowers first.")
 		return
 	held.data.ribbon = (int(held.data.ribbon) + 1) % HospitalFrontBouquet.RIBBONS.size()
 	HospitalFrontBouquet.refresh(held)
 	sound("rustle", _spool.position, -9.0, 1.2)
 	create_tween().tween_property(_spool, "rotation:x", _spool.rotation.x + 4.0, 0.5).set_trans(Tween.TRANS_SINE)
-	Captions.say(self, "Brown paper, and a %s bow." % HospitalFrontBouquet.RIBBON_NAMES[int(held.data.ribbon)])
+	Captions.say(self, "Tied with a %s ribbon." % HospitalFrontBouquet.RIBBON_NAMES[int(held.data.ribbon)])
 
 
 func _put_back(player: Player) -> void:
 	var held := Hands.of(player).item
 	if held == null or held.id != HospitalFrontBouquet.ID:
 		sound("clink", Vector3(-0.3, 1.05, 0.3), -12.0, 0.8)
-		Captions.say(self, "The drawer is empty, and always has been. No charge.")
 		return
 	Hands.of(player).discard()
 	sound("greenhouse_leaves", Vector3(0, 0.9, -0.6), -10.0)
-	Captions.say(self, "Back in the water, none the worse.")

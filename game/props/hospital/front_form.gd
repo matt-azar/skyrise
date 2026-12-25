@@ -72,7 +72,7 @@ func answer(pick: int) -> void:
 	var write := create_tween()
 	write.tween_property(_pen, "position:x", 0.05, 0.7)
 	_draw()
-	Captions.say(self, HospitalFront.data().replies[question.id][pick])
+	Captions.hush(self)
 	await write.finished
 	await get_tree().create_timer(1.0, false).timeout
 	is_busy = false
@@ -85,8 +85,8 @@ func _begin() -> void:
 		return
 	if is_admitted() or HospitalFront.memory(self).get("front_discharged", false):
 		_asking = "again"
-		Captions.say(self, "You are in bed 7 already." if is_admitted() else "Back so soon. Bed 7 is still warm.", 30.0)
-		Captions.offer(self, ["Start again, with an empty chart", "Keep my chart, and fill in a new form", "Leave it"])
+		Captions.say(self, "You have already been admitted, to bed 7." if is_admitted() else "You have been discharged. You may be admitted again.", 30.0)
+		Captions.offer(self, ["Start a new chart", "Keep this chart and fill in a new form", "Cancel"])
 	else:
 		_ask()
 
@@ -117,7 +117,7 @@ func _ask() -> void:
 		_admit()
 		return
 	_asking = question.id
-	Captions.say(self, "\n" + String(question.asks).capitalize().replace(" To ", " to ") + ("?" if question.id == "feeling" else ""), 60.0)
+	Captions.say(self, "\n" + String(question.asks).left(1) + String(question.asks).substr(1).to_lower(), 60.0)
 	Captions.offer(self, question.answers)
 
 
@@ -163,7 +163,7 @@ func _admit() -> void:
 	move.tween_interval(0.3)
 	move.tween_property(_stamp, "position", home, 0.45)
 	await move.finished
-	Captions.say(self, "It fits. They always do.")
+	Captions.hush(self)
 	var on := create_tween().set_trans(Tween.TRANS_SINE).set_parallel()
 	on.tween_property(_band, "position", Vector3(-0.1, 0.3, 0.3), 0.8)
 	on.tween_property(_band, "rotation", Vector3(0.6, 0.8, 0), 0.8)

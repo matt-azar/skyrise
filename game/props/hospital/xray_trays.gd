@@ -40,7 +40,7 @@ func _ready() -> void:
 	_station.finished.connect(_leave)
 	_station.pressed.connect(_key)
 	_slosh = loop("loop_hospital_xray_slosh", Vector3(0, TOP, 0), -40.0, 8.0)
-	Hospital.listen_to(self, "loop_hospital_xray_slosh", "Something in there is becoming clear.")
+	Hospital.listen_to(self, "loop_hospital_xray_slosh", "Liquid moving in a tray.")
 	set_process(false)
 	remember()
 	watch_hands()
@@ -102,7 +102,7 @@ func _begin() -> void:
 		start(HospitalXrayThings.film_of(item).duplicate(true))
 		Hands.of(_station.player).discard()
 	elif stage < 0:
-		Captions.say(self, "Four quiet trays. Open a cassette on the blue mat, and bring what is in it.")
+		Captions.say(self, "Bring a film to develop. Cassettes are opened on the blue mat.")
 		_station.leave.call_deferred()
 		return
 	_slosh.play()
@@ -152,7 +152,7 @@ func _tint() -> void:
 func _light_changed(white: bool) -> void:
 	if white and stage in [0, 1] and _is_near():
 		film.look["fog"] = minf(float(film.look.get("fog", 0.0)) + 0.8, 1.4)
-		Captions.say(self, "The film in the tray goes gray all at once.")
+		Captions.say(self, "The white light has fogged the film.")
 		HospitalXrayFilm.apply(_sheet.material_override as ShaderMaterial, String(film.id), film.look)
 	_tint()
 
@@ -163,9 +163,9 @@ func _is_near() -> bool:
 
 func _hint() -> void:
 	var words_now: String = [
-		"[A] [D]  Rock the tray     [E]  Lift it out when it looks right",
+		"[A] [D]  Rock the tray     [E]  Lift it out at the bell",
 		"Stop bath     [A] [D]  A little rocking     [E]  On to the fixer",
-		"Fixer     [A] [D]  Rock it until the milk clears     [E]  On to the wash",
+		"Fixer     [A] [D]  Rock it until the film clears     [E]  On to the wash",
 		"Water     [A] [D]  Rinse it     [E]  Take the film",
 	][maxi(stage, 0)]
 	_station.say_hint(words_now)
@@ -253,21 +253,19 @@ func _finish_film() -> void:
 		if id in ["hand", "chest"]:
 			hospital.record("xray", _result(id, look))
 		hospital.tell(&"developed", {"film": id})
-		if float(look.fog) > 0.3:
-			hospital.remark("Took a very good picture of a light bulb.")
 	Facts.announce(&"device_used", "hospital_darkroom")
 	developed.emit(id)
 
 
 static func _result(id: String, look: Dictionary) -> String:
 	if float(look.get("fog", 0.0)) > 0.3:
-		return "Fogged. Some gray, and somebody in it"
+		return "Film fogged. Repeat"
 	var off := HospitalXrayFilm.judge(look)
 	if off < 0:
-		return "Pale. A " + id + ", probably"
+		return "Underexposed. Repeat"
 	if off > 0:
-		return "Dark. A " + id + " at midnight"
-	return "27 bones, all yours. One ring, not yours" if id == "hand" else "Lungs clear. Heart lit, one window"
+		return "Overexposed. Repeat"
+	return "Left hand: no fracture" if id == "hand" else "Chest: lungs clear, heart normal"
 
 
 func _leave() -> void:

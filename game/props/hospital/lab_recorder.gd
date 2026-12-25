@@ -2,7 +2,7 @@ extends Prop
 ## Miss Vale's dictating machine. She talks to it all night, about everybody.
 ## The origin is on the desk.
 
-const LINES: Array[String] = ["dictation_1", "dictation_2", "dictation_3", "dictation_4", "dictation_5"]
+const LINES: Array[String] = ["dictation_1", "dictation_2", "dictation_3"]
 
 var next := 0
 
@@ -15,6 +15,7 @@ var _lamp: StandardMaterial3D
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	part(HospitalLab.joined([
 		[Blocks.rounded_mesh(Vector3(0.3, 0.1, 0.24), 0.018, HospitalLab.COBALT), Vector3(0, 0.054, 0)],
 		[Blocks.rounded_mesh(Vector3(0.27, 0.006, 0.17), 0.002, HospitalLab.STEEL), Vector3(0, 0.106, -0.022)],

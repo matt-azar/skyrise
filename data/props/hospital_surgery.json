@@ -354,6 +354,7 @@
       {"size": [0.084, 0.02, 0.078], "at": [0.11, 0.95, 0.955], "material": "#e9e5d8 r0.95", "radius": 0.009, "solid": false},
       {"size": [0.115, 0.115, 0.115], "at": [-0.11, 0.892, 0.55], "material": "#c79a48 r0.28 m0.75", "solid": false, "shape": "sphere"},
       {"size": [0.05, 0.13, 0.05], "at": [-0.11, 0.885, 0.55], "material": "#c6cacb r0.24 m0.7", "turn": [0, 0, 90], "solid": false, "shape": "cylinder"},
+      {"size": [0.05, 0.2, 0.05], "at": [-0.11, 0.85, 0.57], "material": "#c79a48 r0.28 m0.75", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.152, 0.07, 0.142], "at": [0.11, 0.897, 0.58], "material": "#6e3c18 r0.28", "radius": 0.01, "solid": false},
       {"size": [0.128, 0.003, 0.118], "at": [0.11, 0.967, 0.58], "material": "#3a0f14 r0.98", "solid": false},
       {"size": [0.011, 0.095, 0.142], "at": [0.0395, 0.967, 0.58], "material": "#a9672e r0.24", "solid": false},

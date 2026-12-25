@@ -18,9 +18,9 @@ func _ready() -> void:
 			Hands.of(player).discard()
 			put_back()
 		elif _lying.visible:
-			Captions.say(self, "They are his. He will only need to be told where.")
+			Captions.say(self, "Dr. Farrow's glasses.")
 		else:
-			Captions.say(self, "A dish for spectacles. No spectacles."))
+			Captions.say(self, "The dish is empty."))
 	var timer := Timer.new()
 	timer.wait_time = 0.5
 	timer.timeout.connect(func() -> void:
@@ -35,7 +35,7 @@ func put_back() -> void:
 	sound("hospital_consulting_poise", Vector3.ZERO, -8.0, 0.8)
 	var hospital := Hospital.of(self)
 	if hospital != null:
-		hospital.remark("Found Dr. Farrow's glasses. Behind the liver.")
+		hospital.remark("Returned Dr. Farrow's glasses.")
 		hospital.tell(&"consulting_glasses")
 
 

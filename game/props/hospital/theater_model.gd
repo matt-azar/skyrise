@@ -14,6 +14,7 @@ var opened := 0
 var spin := 0.0
 
 var _body: Node3D
+var _inside: Node3D # Not drawn while the leaves hide it.
 var _leaves: Array[Node3D] = []
 var _shut: Array[Transform3D] = []
 var _wide: Array[Transform3D] = []
@@ -34,7 +35,7 @@ func _ready() -> void:
 		"heart":
 			_make_heart()
 			_beat = loop("loop_hospital_theater_heart", Vector3(0, 0.3, 0), -14.0, 5.0)
-			Hospital.listen_to(self, "loop_hospital_theater_heart", "It is only paper. It keeps very good time.")
+			Hospital.listen_to(self, "loop_hospital_theater_heart", "The model has a clockwork beat of seventy to the minute.")
 	_station = station("Take apart " + TITLES[what], "", Vector3(0.4, 0.52, 0.36), Vector3(0, 0.3, 0), Vector3(0.0, 0.56, 0.98), Vector3(0, 0.31, 0))
 	_station.field_of_view = 48.0
 	_station.pressed.connect(_press)
@@ -64,6 +65,8 @@ func _press(event: InputEvent) -> void:
 
 func _set_opened(count: int, instant := false) -> void:
 	opened = clampi(count, 0, _leaves.size())
+	if _inside != null and (opened > 0 or instant):
+		_inside.visible = opened > 0
 	for i: int in _leaves.size():
 		var goal := _wide[i] if i < opened else _shut[i]
 		if instant:
@@ -178,23 +181,23 @@ func _make_eye() -> void:
 	var tiny := part(picture, middle + Vector3(0, 0, -R + 0.018), _body)
 	tiny.rotation.z = PI
 	# The leaves, from the front.
-	var window := _leaf(middle + Vector3(0, 0.062, 0.133), Vector3(-1.9, 0, 0), Vector3(0, 0.02, 0), "The window. Clear all through, with nothing in it, not even blood. It is fed by tears.")
+	var window := _leaf(middle + Vector3(0, 0.062, 0.133), Vector3(-1.9, 0, 0), Vector3(0, 0.02, 0), "The cornea. It is transparent and has no blood vessels.")
 	part(_sheet(28, 6, func(u: float, v: float) -> Vector3:
 		return Vector3(cos(u * TAU) * sin(v * 0.95) * 0.079, sin(u * TAU) * sin(v * 0.95) * 0.079 - 0.062, cos(v * 0.95) * 0.079 - 0.045),
 			"#dceaf4 r0.03 a0.28", "#dceaf4 r0.03 a0.2"), Vector3.ZERO, window)
-	var curtain := _leaf(middle + Vector3(-0.064, 0, 0.128), Vector3(0, -2.0, 0), Vector3(-0.02, 0, 0.01), "The curtain. It opens in the dark and when we see somebody we like. Nobody does it on purpose.")
+	var curtain := _leaf(middle + Vector3(-0.064, 0, 0.128), Vector3(0, -2.0, 0), Vector3(-0.02, 0, 0.01), "The iris. It widens the pupil in dim light and narrows it in bright light.")
 	part(_sheet(48, 2, func(u: float, v: float) -> Vector3:
 		return Vector3(0.064 + cos(u * TAU) * lerpf(0.022, 0.063, v), sin(u * TAU) * lerpf(0.022, 0.063, v), -0.004 * v), "#2c5cc0 r0.35", "#241510 r0.8"), Vector3.ZERO, curtain)
 	for i: int in 32:
 		var turn := i * TAU / 32.0
 		tube([Vector3(0.064 + cos(turn) * 0.025, sin(turn) * 0.025, 0.0012), Vector3(0.064 + cos(turn) * 0.058, sin(turn) * 0.058, -0.002)] as Array[Vector3], 0.0011, GOLD if i % 2 else "#9cc0f0 r0.4", curtain)
-	var shell := _leaf(middle + Vector3(-R, 0, 0), Vector3(0, -1.75, 0), Vector3.ZERO, "The white. It is only the wall of the house.")
+	var shell := _leaf(middle + Vector3(-R, 0, 0), Vector3(0, -1.75, 0), Vector3.ZERO, "The sclera. It protects the eye and holds its shape.")
 	part(_sheet(36, 10, bowl.call(1.0, 0.44), "#a83a28 r0.6", WHITE), Vector3(R, 0, 0), shell)
 	_number(3, Vector3(R + 0.09, 0.062, 0.108), shell, true)
-	var lens := _leaf(middle + Vector3(0, 0, 0.085), Vector3.ZERO, Vector3(0.13, 0.05, 0.12), "The lens. It leans in to look at something small, and leans back to look at the sea.")
+	var lens := _leaf(middle + Vector3(0, 0, 0.085), Vector3.ZERO, Vector3(0.13, 0.05, 0.12), "The lens. It thickens to focus on near things.")
 	part(Shapes.sphere(Vector3(0.094, 0.094, 0.05), Blocks.material("#e8e4c8 r0.03 a0.55")), Vector3.ZERO, lens)
 	part(Shapes.lathe(PackedVector2Array([Vector2(0.046, -0.004), Vector2(0.051, 0), Vector2(0.046, 0.004)]), Blocks.material(GOLD)), Vector3.ZERO, lens).rotation.x = PI / 2.0
-	var jelly := _leaf(middle + Vector3(0, 0, -0.015), Vector3.ZERO, Vector3(0.0, 0.0, 0.26), "And at the back, a very small picture, upside down. The rest is done by somebody else.")
+	var jelly := _leaf(middle + Vector3(0, 0, -0.015), Vector3.ZERO, Vector3(0.0, 0.0, 0.26), "The vitreous body. Behind it is the retina, where the picture forms upside down.")
 	part(Shapes.sphere(Vector3(0.24, 0.24, 0.2), Blocks.material("#b8d8f0 r0.02 a0.16")), Vector3.ZERO, jelly)
 	_wide[4] = Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.55), middle + Vector3(-0.02, -0.2, 0.17))
 
@@ -209,10 +212,10 @@ func _make_flower() -> void:
 		tube([Vector3(0, 0.02 + i * 0.01, 0), Vector3(cos(turn) * 0.024, 0.026 + i * 0.01, sin(turn) * 0.024)] as Array[Vector3], 0.0008, "#8aa860 r0.6", _body)
 	lathe([Vector2(0.0, 0.1), Vector2(0.022, 0.112), Vector2(0.032, 0.126), Vector2(0.018, 0.134), Vector2(0, 0.136)] as Array[Vector2], Vector3.ZERO, "#5a8a44 r0.5", _body)
 	var says := [
-		"One. It was folded in there like a handkerchief in a pocket, and never ironed.",
-		"Two. A day or so is all it gets, so it is red.",
-		"Three. The black at the foot is a landing place, for guests.",
-		"Four. Doctors draw it at the top of a page and mean: let them sleep.",
+		"First petal. It is folded in the bud, which gives it its creases.",
+		"Second petal. Each flower lasts one or two days.",
+		"Third petal. The dark patch guides insects.",
+		"Fourth petal. The poppy has four.",
 	]
 	for i: int in 4:
 		var turn := i * PI / 2.0 + 0.4
@@ -235,13 +238,14 @@ func _make_flower() -> void:
 		part(_sheet(8, 5, blot, "#1a1020 r0.4", "#1a1020 r0.4"), Vector3.ZERO, petal)
 		_number(i + 1, foot * 0.0 + way * 0.123 * big + Vector3(0, 0.13, 0), petal)
 		(petal.get_child(petal.get_child_count() - 1) as Node3D).rotation.y = turn
-	var fringe := _leaf(Vector3(0, 0.14, 0), Vector3.ZERO, Vector3(0, 0.13, 0), "Five. A ring of dust, dark blue. It gets on everything, which is the idea.")
+	var fringe := _leaf(Vector3(0, 0.14, 0), Vector3.ZERO, Vector3(0, 0.13, 0), "The stamens. They carry the pollen.")
 	for i: int in 34:
 		var turn := i * 2.39996
 		var far := 0.036 + 0.016 * fmod(i * 0.618, 1.0)
 		var tip := Vector3(cos(turn) * far, 0.05 + 0.018 * fmod(i * 0.37, 1.0), sin(turn) * far)
 		tube([Vector3(cos(turn) * 0.022, 0.0, sin(turn) * 0.022), Vector3(cos(turn) * far * 0.8, tip.y * 0.6, sin(turn) * far * 0.8), tip] as Array[Vector3], 0.0011, "#3a2a50 r0.5", fringe)
 		part(Shapes.sphere(Vector3(0.007, 0.011, 0.007), Blocks.material("#2a2c60 r0.6"), 8), tip, fringe)
+	_inside = fringe
 	part(Shapes.lathe(PackedVector2Array([Vector2(0.021, -0.003), Vector2(0.024, 0), Vector2(0.021, 0.003)]), Blocks.material(GOLD)), Vector3.ZERO, fringe)
 	# The pod: the back half stays, with its seeds, and the front half opens like a cupboard.
 	var half := func(side: float) -> Callable:
@@ -255,7 +259,7 @@ func _make_flower() -> void:
 		box(Vector3(0.0016, 0.05, 0.018), Vector3((i - 2) * 0.0095, 0.172, -0.011), "#d8c480 r0.6", _body)
 		for j: int in 5:
 			part(Shapes.sphere(Vector3(0.0048, 0.0048, 0.0048), Blocks.material("#20242c r0.5"), 6), Vector3((i - 2) * 0.0095 + 0.003, 0.152 + j * 0.0098, -0.003), _body)
-	var door := _leaf(Vector3(-0.029, 0.138, 0), Vector3(0, -2.1, 0), Vector3.ZERO, "Six. The seed box. It shakes them out through small windows under the roof, a few at a time, like a night nurse with the peppermints.")
+	var door := _leaf(Vector3(-0.029, 0.138, 0), Vector3(0, -2.1, 0), Vector3.ZERO, "The seed pod. The ripe seeds fall out through openings under the lid.")
 	part(_sheet(20, 12, half.call(1.0), "#7a9a5a r0.45", "#e8d8a0 r0.6"), Vector3(0.029, 0, 0), door)
 
 
@@ -312,7 +316,7 @@ func _make_heart() -> void:
 	box(Vector3(0.0018, 0.034, 0.003), middle + Vector3(0.044, -0.034, 0.0075), "#6a3d1e r0.5", _body)
 	box(Vector3(0.026, 0.0018, 0.003), middle + Vector3(0.044, -0.034, 0.0075), "#6a3d1e r0.5", _body)
 	# The front of the house.
-	var front := _leaf(middle + Vector3(-0.15, 0, 0.0), Vector3(0, -2.0, 0), Vector3.ZERO, "The front of the house. Everybody draws it as a valentine. It is more of a boarding house.")
+	var front := _leaf(middle + Vector3(-0.15, 0, 0.0), Vector3(0, -2.0, 0), Vector3.ZERO, "The front wall of the heart, with its coronary vessels.")
 	part(_sheet(44, 12, dome.call(1.0, 0.1), "#c85038 r0.4", "#f0d8b0 r0.7"), Vector3(0.15, 0, 0), front)
 	for i: int in 5: # Vessels painted on the front, in relief.
 		var path: Array[Vector3] = []
@@ -322,13 +326,13 @@ func _make_heart() -> void:
 			var edge := _heart_edge(turn) * v
 			path.append(Vector3(0.15 + edge.x, edge.y - step * 0.019 * (1.0 - v), 0.1 * sqrt(1.0 - v * v) + 0.001))
 		tube(path, 0.0032 - 0.0003 * absf(i - 2), COBALT if i % 2 else GOLD, front)
-	var doors_text := "Four rooms, and a door on each that opens only outward. Nobody has to be told which way to go."
+	var doors_text := "The four chambers and their valves. Each valve opens in one direction only."
 	var latch := _leaf(middle, Vector3.ZERO, Vector3(0, 0, 0.001), doors_text)
 	for place: Array in [[Vector3(-0.03, 0.045, 0.012), 1.0], [Vector3(0.024, 0.045, 0.012), -1.0], [Vector3(-0.028, -0.055, 0.012), 1.0], [Vector3(0.0, -0.06, 0.012), -1.0]]:
 		var gate := pivot(place[0], latch)
 		rounded(Vector3(0.018, 0.036, 0.0025), 0.001, Vector3(0.009 * float(place[1]), 0, 0), "#f0e4c4 r0.5", gate)
 		ball(0.0018, Vector3(0.015 * float(place[1]), 0, 0.002), GOLD, gate)
-	var key := _leaf(middle + Vector3(-0.004, 0.004, 0.012), Vector3(0, 0, 4.5), Vector3(0, 0, 0.004), "And a key in the hall. Seventy to the minute, day and night, and nobody has ever seen who winds it.")
+	var key := _leaf(middle + Vector3(-0.004, 0.004, 0.012), Vector3(0, 0, 4.5), Vector3(0, 0, 0.004), "The sinus node. It sets the beat, about seventy to the minute.")
 	cylinder(0.0035, 0.022, Vector3(0, 0, 0.006), GOLD, key).rotation.x = PI / 2.0
 	for side: float in [-1.0, 1.0]:
 		part(Shapes.lathe(PackedVector2Array([Vector2(0.005, -0.0015), Vector2(0.0085, 0), Vector2(0.005, 0.0015)]), Blocks.material(GOLD)), Vector3(side * 0.008, 0, 0.017), key).rotation.x = PI / 2.0

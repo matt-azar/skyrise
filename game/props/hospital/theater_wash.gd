@@ -55,7 +55,6 @@ func _fill() -> void:
 
 func _splash() -> void:
 	sound("hotel_splash", BASIN, -14.0, 1.2)
-	Captions.say(self, ["Cold. Carbolic and roses.", "Clean. Dr. Hale made everybody do this, and was laughed at, and lost fewer patients.", "The towel is dry, and warm."][randi() % 3])
 	create_tween().tween_method(func(t: float) -> void: _surface.position.y = _level() + 0.004 * sin(t * 20.0) * (1.0 - t), 0.0, 1.0, 1.4)
 
 

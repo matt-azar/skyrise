@@ -1,5 +1,5 @@
 extends Prop
-## The visitors' book on its stand. Sign it, and turn back to see who came before.
+## The visitors' book on its stand. Sign it.
 
 const INK := Color("22305a")
 
@@ -24,7 +24,6 @@ func _sign(_by: Player) -> void:
 		signed = signed.slice(-3)
 	sound("hotel_pen", Vector3(0, 1.1, 0), -8.0)
 	_write()
-	Captions.say(self, "You sign. The ink is wet on the line above yours, too." if signed.size() == 1 else "You sign again, for the evening shift.")
 
 
 func _write() -> void:

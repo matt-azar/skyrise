@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the ward's sounds: beds, heartbeats, sleepers, and the music on the pillow.
+"""Makes the ward's sounds: beds, a heartbeat and the music on the pillow.
 
   python3 tools/audio/hospital_ward.py          All of them
   python3 tools/audio/hospital_ward.py radio    Only those with "radio" in their name
@@ -37,13 +37,6 @@ def beat():
     return band(mix(0.6, (0, a, 1), (0.2, b, 0.55)), high=220)
 
 
-def thanks():
-    out = silence(1.8)
-    for i, note in enumerate((79, 84)):
-        out = mix(1.8, (0, out, 1), (i * 0.16, vibes(note, 0.8, 0.6), 1))
-    return room(out, 1.0, 0.25)
-
-
 def call():
     return room(ring(1320, [(1, 1, 0.8), (2.01, 0.4, 0.5), (2.9, 0.2, 0.3)], 1.0), 0.8, 0.2)
 
@@ -53,24 +46,6 @@ def castors():
     rattle = band(noise(1.25), 300, 2600) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * (11 * t - 3.4 * t * t))))
     squeak = np.sin(2 * np.pi * np.cumsum(1500 + 160 * np.sin(2 * np.pi * 3.5 * t)) / RATE) * np.maximum(0, np.sin(2 * np.pi * 2.6 * t)) ** 6 * 0.12
     return room(shape(rattle * 0.5 + squeak + band(noise(1.25), 60, 220) * 0.8, 0.04, 0.8), 0.6, 0.12)
-
-
-def sleeper(seconds, breath, seed_shift, bright):
-    """Somebody asleep: in, a little pause, out."""
-    t = times(seconds)
-    turn = (t / breath + seed_shift) % 1
-    rise = np.where(turn < 0.4, np.maximum(0, np.sin(np.pi * turn / 0.4)) ** 1.5 * 0.6, np.where((turn > 0.47) & (turn < 0.95), np.maximum(0, np.sin(np.pi * np.clip((turn - 0.47) / 0.48, 0, 1) ** 0.7)) ** 1.3, 0))
-    air = np.where(turn < 0.45, 1.0, 0.0)
-    return (band(noise(seconds), bright * 1.4, bright * 4) * air + band(noise(seconds), bright, bright * 2.6) * (1 - air)) * rise
-
-
-def breaths():
-    """Ten sleepers, not quite together. It repeats after 40 seconds."""
-    seconds = 40.0
-    out = silence(seconds)
-    for i in range(10):
-        out += np.roll(sleeper(seconds, seconds / (8 + i % 4), i * 0.137, 260 + 55 * (i * 3 % 7)), 0) * (0.4 + 0.6 * ((i * 7) % 10) / 10)
-    return echo_loop(out, 1.6, 0.3, 2500)
 
 
 def dream():
@@ -147,7 +122,7 @@ def radio():
 
 
 def stations():
-    """A voice through a wall of static, saying what sound like the names of places."""
+    """A voice through a wall of static, too low to make out."""
     seconds = 18.0
     t = times(seconds)
     out = silence(seconds)
@@ -168,11 +143,9 @@ def stations():
 
 keep("crank", crank)
 keep("beat", beat, 0.9)
-keep("thanks", thanks, 0.6)
 keep("call", call, 0.5)
 keep("castors", castors)
 keep("dream", dream, 0.7, 3)
 keep("lullaby", lullaby, 0.7, 3)
 keep("loop_radio", radio, 0.6, 3)
-keep("loop_breath", breaths, 0.5)
 keep("loop_stations", stations, 0.6)

@@ -3,53 +3,52 @@
 		"call_bear": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "Mr. Ambrose first. Bear. Button eye loose. He says he can only see Tuesdays."
+			"text": "The first patient is Mr. Ambrose. He has a loose button eye. Please find one that matches the other."
 		},
 		"call_soldier": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "Private Pine. He says he feels wooden. Take his temperature, and don't let him salute."
+			"text": "This is Private Pine. Please take his temperature."
 		},
 		"call_rabbit": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "Miss Dot has split a seam laughing. She won't say at what."
+			"text": "Miss Dot has a split seam. Please sew it up."
 		},
 		"call_elephant": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "Colonel Trumbull has lost his squeak. He thinks he may have sat on it."
+			"text": "Colonel Trumbull's squeaker has moved. Please find out where it is."
 		},
 		"call_duck": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "Admiral Puddle. Stopped at twenty past six. His heart wants winding."
+			"text": "Admiral Puddle has stopped. Please wind him."
 		},
 		"call_giraffe": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "Miss Longworth. Stiff neck. All of it."
+			"text": "Miss Longworth has a bent neck. She needs a plaster cast."
 		},
 		"call_owl": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "Professor Wick. His wing came off in the wash. No jokes, please. He's heard them."
+			"text": "Professor Wick lost a wing in the wash. Please glue it back on."
 		},
 		"call_dog": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "And Otto, who stops drafts. He's caught one."
+			"text": "Otto lies by the door at night, and he has caught a draft. Please find him a coat that fits."
 		},
 		"all_done": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "Is that all eight? Eight out of eight. Doctor, I could kiss you. I'll send the bear.",
-			"speed": 0.95
+			"text": "That was the last patient. Thank you, Doctor. There is something for you on the table."
 		},
 		"again": {
 			"voice": "af_heart",
 			"effect": "speaker",
-			"text": "Everybody up, please. The doctor would like to do it all again."
+			"text": "All right. We'll see everyone again, starting with Mr. Ambrose."
 		}
 	}
 }

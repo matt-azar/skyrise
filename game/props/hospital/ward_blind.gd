@@ -71,7 +71,6 @@ func _show() -> void:
 		HotelParts.allow(_wipe, rubs < RUBS)
 
 
-## A thumb, once, and somebody's sleeve.
 func _make_smear() -> void:
 	var picture := Image.create(128, 96, false, Image.FORMAT_RGBA8)
 	var grain := FastNoiseLite.new()

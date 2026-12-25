@@ -1,8 +1,7 @@
 class_name HospitalLabHeart
 extends Prop
 ## The cardiogram: a leather chair and a pen machine of 1951. The trace is drawn as
-## it happens. Fidgeting shakes it, breathing lifts it, and the machine takes
-## liberties while nobody looks, or while somebody sits very still.
+## it happens: moving shakes it, and breathing lifts it and quickens the beat.
 ## The origin is under the chair, and the sitter faces +Z.
 
 const RATE := 120.0 # Samples each second.
@@ -18,11 +17,6 @@ const ON_WALL := 3
 const NOTHING := -9.0
 ## Each beat, as [where in the beat, how high, how wide].
 const BEAT: Array[Vector3] = [Vector3(0.16, 0.1, 0.028), Vector3(0.262, -0.1, 0.012), Vector3(0.3, 0.98, 0.014), Vector3(0.336, -0.22, 0.014), Vector3(0.53, 0.24, 0.05)]
-## The roofs of a city, each 0.13 seconds wide.
-const ROOFS: Array[float] = [0.12, 0.3, 0.3, 0.22, 0.45, 0.45, 0.18, 0.36, 0.52, 0.52, 0.27, 0.27, 0.6, 0.16, 0.4, 0.33, 0.33, 0.5, 0.24, 0.14, 0.42, 0.42, 0.3, 0.55, 0.2]
-const ROOF_SECONDS := 0.13
-## Somebody walking along the line: [seconds, height].
-const CAT: Array[Vector2] = [Vector2(0, 0), Vector2(0.12, 0.3), Vector2(0.2, 0.74), Vector2(0.3, 0.82), Vector2(0.32, 0.74), Vector2(0.28, 0.7), Vector2(0.4, 0.4), Vector2(0.6, 0.37), Vector2(0.95, 0.36), Vector2(1.1, 0.45), Vector2(1.14, 0.78), Vector2(1.22, 0.64), Vector2(1.34, 0.64), Vector2(1.42, 0.79), Vector2(1.47, 0.52), Vector2(1.55, 0.44), Vector2(1.5, 0.36), Vector2(1.62, 0.3), Vector2(1.66, 0.0)]
 
 enum Step { READY, RUNNING, DONE }
 
@@ -30,9 +24,7 @@ var step := Step.READY
 var seconds := 0.0
 var fidget := 0.0
 var breath := 0.0
-var still := 0.0
-var saw_city := false
-var saw_cat := false
+var breathed := false
 var fidgeted := 0.0
 var look := Vector2.ZERO
 ## The strips on the wall, newest first, each {"trace": [...], "at": "4:12"}.
@@ -48,9 +40,6 @@ var _image: Image
 var _texture: ImageTexture
 var _head := 0
 var _phase := 0.0
-var _city := 0.0
-var _cat := -1.0
-var _roofs := 0.0
 var _value := 0.0
 var _noise := FastNoiseLite.new()
 var _cuffs: Array[Node3D] = []
@@ -65,6 +54,7 @@ var _long := 0.7
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	_noise.frequency = 0.05
 	_make_machine()
 	_make_cuffs()
@@ -74,7 +64,7 @@ func _ready() -> void:
 	_station.began.connect(_begin)
 	_station.finished.connect(_end)
 	_station.pressed.connect(_on_pressed)
-	Hospital.listen_to(_machine, "loop_hospital_lab_heart", "It is keeping time with somebody.")
+	Hospital.listen_to(_machine, "loop_hospital_lab_heart", "The motor, and a pen.")
 	set_process(false)
 	_clear()
 	_show_wall()
@@ -120,7 +110,7 @@ func tear() -> void:
 	strips.resize(mini(strips.size(), ON_WALL))
 	if hospital != null:
 		hospital.record("heart", findings())
-	Captions.say(self, findings() + ".", 5.0)
+	Captions.say(self, findings(), 5.0)
 	step = Step.READY
 	_clear()
 	_show_wall()
@@ -129,15 +119,11 @@ func tear() -> void:
 
 ## What the chart says about this strip.
 func findings() -> String:
-	if saw_city and saw_cat:
-		return "Regular. A skyline, and one cat crossing it"
-	if saw_city:
-		return "Regular. Held still, it is a skyline"
-	if saw_cat:
-		return "Regular, apart from one cat"
 	if fidgeted > 4.0:
-		return "Regular, underneath the fidgeting"
-	return "Regular, and in no hurry"
+		return "Tracing disturbed by movement. To be repeated."
+	if breathed:
+		return "Normal sinus rhythm. Rate varies with breathing."
+	return "Normal sinus rhythm, 64 per minute."
 
 
 ## How many samples fit on the strip.
@@ -147,14 +133,11 @@ func shown() -> float:
 
 ## Lets some time pass while the paper runs.
 func advance(delta: float) -> void:
-	var away := look.length() > 0.42
+	if look.length() > 0.42: # Turning the head shows a little.
+		fidget = maxf(fidget, 0.12)
 	fidget = move_toward(fidget, 0.0, delta * 0.8)
 	fidgeted += fidget * delta
-	still = 0.0 if fidget > 0.08 or breath > 0.05 or away else still + delta
-	if away and _cat < 0.0 and fidget < 0.5 and not saw_cat:
-		_cat = 0.0
-	_city = move_toward(_city, 1.0 if still > 4.0 else 0.0, delta * 1.6)
-	saw_city = saw_city or _city > 0.95
+	breathed = breathed or breath > 0.5
 	var count := int(seconds * RATE)
 	seconds += delta
 	for i: int in int(seconds * RATE) - count:
@@ -177,27 +160,8 @@ func _next_value(delta: float) -> float:
 	for wave: Vector3 in BEAT:
 		beat += wave.y * exp(-pow((here - wave.x) / wave.z, 2.0) / 2.0)
 	var value := beat
-	if _city > 0.0:
-		_roofs += delta
-		var roof := ROOFS[int(_roofs / ROOF_SECONDS) % ROOFS.size()]
-		var mast := 0.95 if absf(here - 0.3) < 0.006 else (0.7 if absf(here - 0.3) < 0.035 else 0.0)
-		value = lerpf(value, maxf(roof, mast), _city)
-	if _cat >= 0.0:
-		_cat += delta
-		saw_cat = true
-		value = _cat_at(_cat)
-		if _cat > CAT[-1].x:
-			_cat = -1.0
 	value += 0.2 * breath + 0.5 * fidget * _noise.get_noise_1d(seconds * 900.0 + _phase * 400.0) + 0.02 * _noise.get_noise_1d(_phase * 90.0)
 	return clampf(value * 0.62 - 0.22, -0.46, 0.46)
-
-
-func _cat_at(at: float) -> float:
-	var best := 0.0
-	for i: int in CAT.size() - 1:
-		if at >= minf(CAT[i].x, CAT[i + 1].x) and at < maxf(CAT[i].x, CAT[i + 1].x):
-			best = maxf(best, lerpf(CAT[i].y, CAT[i + 1].y, inverse_lerp(CAT[i].x, CAT[i + 1].x, at)))
-	return best
 
 
 func _put(value: float) -> void:
@@ -210,11 +174,7 @@ func _clear() -> void:
 	step = Step.READY
 	seconds = 0.0
 	fidgeted = 0.0
-	still = 0.0
-	saw_city = false
-	saw_cat = false
-	_city = 0.0
-	_cat = -1.0
+	breathed = false
 	_samples.resize(RING)
 	_samples.fill(NOTHING)
 	_head = 0
@@ -289,7 +249,7 @@ func _say_hint() -> void:
 		Step.READY:
 			_station.say_hint("[E]  Start the paper      [Esc]  Take the cuffs off")
 		Step.RUNNING:
-			_station.say_hint("[Space]  Breathe in      [Mouse]  Look around      Or keep quite still")
+			_station.say_hint("[Space]  Breathe in      [Mouse]  Look around")
 		Step.DONE:
 			_station.say_hint("[E]  Tear off the strip")
 
@@ -392,14 +352,14 @@ func _make_cuffs() -> void:
 
 
 func _make_wall() -> void:
-	var back := pivot(Vector3(0.72, 1.62, -0.63))
+	var back := pivot(Vector3(0.0, 1.76, -0.63))
 	back.rotation.y = 0.0
 	var parts: Array[Array] = [
 		[Blocks.rounded_mesh(Vector3(0.8, 0.52, 0.018), 0.006, "hospital_birch"), Vector3(0, 0, 0)],
 		[Blocks.box_mesh(Vector3(0.75, 0.47, 0.004), "#b48c5c r0.95"), Vector3(0, 0, 0.009)],
 	]
 	part(HospitalLab.joined(parts), Vector3.ZERO, back)
-	words("HEARTS, LATELY", 0.03, Vector3(0, 0.2, 0.0125), Color("17307f"), "sign", back)
+	words("CARDIOGRAMS", 0.03, Vector3(0, 0.2, 0.0125), Color("17307f"), "sign", back)
 	for i: int in ON_WALL:
 		var sheet := part(_wall_mesh(), Vector3(0, 0.105 - i * 0.135, 0.013 + 0.001 * i), back)
 		sheet.rotation.z = [0.012, -0.018, 0.008][i]
@@ -409,7 +369,7 @@ func _make_wall() -> void:
 			ball(0.005, Vector3(end, 0.038, 0.004), "#a02018 r0.3", sheet)
 	_notice = pivot(Vector3(0, 0.02, 0.013), back)
 	box(Vector3(0.3, 0.1, 0.001), Vector3.ZERO, HospitalLab.PAPER, _notice)
-	words("Nobody yet tonight.\nSit. It only listens.", 0.026, Vector3(0, 0, 0.002), HospitalLab.BLUE_INK, "hand", _notice)
+	words("Sit still until\nthe paper stops.", 0.026, Vector3(0, 0, 0.002), HospitalLab.BLUE_INK, "hand", _notice)
 
 
 func _wall_mesh() -> ArrayMesh:

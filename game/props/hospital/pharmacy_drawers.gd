@@ -1,8 +1,7 @@
 class_name HospitalPharmacyDrawers
 extends Prop
 ## A hundred and five drawers, in alphabetical order down the columns, and every one
-## opens. Three can stand open. What medicines need can be taken from them, and one
-## drawer holds something that ought not to fit.
+## opens. Three can stand open. What medicines need can be taken from them.
 
 const COLUMNS := 15
 const ROWS := 7
@@ -12,9 +11,6 @@ const FRONT := 0.235
 const OUT := 0.27
 const MOST_OPEN := 3
 
-## How often the sea has been looked at, for what it washes up.
-var tides := 0
-
 var _all: Array = []
 var _fronts: MultiMesh
 var _labels: MultiMesh
@@ -22,7 +18,6 @@ var _handle: Interactable
 var _open: Array[int] = []
 var _boxes: Dictionary[int, Node3D] = {}
 var _aim := -1
-var _sea: AudioStreamPlayer3D
 var _body: Mesh
 
 
@@ -43,16 +38,14 @@ func _ready() -> void:
 		_labels.set_instance_custom_data(drawer, Color(drawer % 7 / 7.0, drawer / 7 / 16.0, 0, 0))
 	_handle = handle("Open the drawer", Vector3(COLUMNS * STEP.x, ROWS * STEP.y, 0.05), Vector3(0, LOWEST + ROWS * STEP.y / 2.0, FRONT + 0.02), _use)
 	_handle.name = "Drawers"
-	_sea = loop("loop_aquarium_sea", Vector3.ZERO, -14.0, 9.0)
 
 
 func capture() -> Dictionary:
-	return {"tides": tides, "open": _open}
+	return {"open": _open}
 
 
 func restore(state: Variant) -> void:
 	var saved: Dictionary = state if state is Dictionary else {}
-	tides = int(saved.get("tides", 0))
 	for drawer: Variant in saved.get("open", []):
 		if int(drawer) < _all.size() and not int(drawer) in _open:
 			open(int(drawer), false)
@@ -106,7 +99,6 @@ func _use(player: Player) -> void:
 	if _is_part(drawer):
 		if HospitalPharmacyParts.gather(player, name_of.to_lower()):
 			sound("hospital_pharmacy_scoop", middle(drawer), -6.0)
-			Captions.say(self, "A scoop of %s." % name_of.to_lower())
 			shut(drawer)
 			return
 	shut(drawer)
@@ -124,30 +116,16 @@ func open(drawer: int, aloud := true) -> void:
 	var inside := HospitalPharmacyContents.make(it.holds, it.color, drawer)
 	box.add_child(inside)
 	_boxes[drawer] = box
-	if it.holds == "sea":
-		if aloud:
-			tides += 1
-		_wash_up(inside)
-		_sea.position = middle(drawer) + Vector3(0, 0, 0.2)
-		if aloud:
-			_sea.play()
 	if not is_inside_tree() or not aloud:
 		_slide(OUT, drawer)
 		return
 	Blocks.light_from_probes(box)
 	sound("hospital_pharmacy_drawer_open", middle(drawer), -5.0, randf_range(0.95, 1.06))
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_method(_slide.bind(drawer), 0.0, OUT, 0.4)
-	var line := String(it.words)
-	if it.holds == "sea" and tides > 1:
-		var finds: Array = HospitalPharmacy.data().sea
-		line = "Something has washed up. " + String(finds[(tides - 2) % finds.size()])
-	Captions.say(self, line)
 
 
 func shut(drawer: int, aloud := true) -> void:
 	_open.erase(drawer)
-	if String(_all[drawer].holds) == "sea":
-		_sea.stop()
 	var box := _boxes[drawer]
 	_boxes.erase(drawer)
 	if not aloud:
@@ -186,30 +164,6 @@ func _place(out: float, drawer: int) -> void:
 	_labels.set_instance_transform(drawer, Transform3D(Basis.IDENTITY, at + Vector3(0, 0.032, 0.0165)))
 
 
-## What the last tide left on the sand.
-func _wash_up(inside: Node3D) -> void:
-	if tides < 2:
-		return
-	var at := Vector3(0.07, 0.04, 0.135)
-	match (tides - 2) % 7:
-		0:
-			part(Shapes.sphere(Vector3(0.016, 0.006, 0.014), Blocks.material("#f0d8c8 r0.4"), 9), at, inside)
-		1:
-			cylinder(0.006, 0.014, at + Vector3(0, 0.003, 0), "#b08a5a r0.9", inside).rotation.z = 1.4
-		2:
-			var bottle := cylinder(0.006, 0.026, at + Vector3(0, 0.004, 0), "#cfe6e0 r0.05 a0.5", inside)
-			bottle.rotation = Vector3(0, 0.6, PI / 2.0)
-			box(Vector3(0.018, 0.004, 0.005), at + Vector3(0, 0.004, 0), "#f4ecd4 r0.9", inside).rotation.y = 0.6
-		3:
-			box(Vector3(0.034, 0.001, 0.022), at, "#ece4cc r0.9", inside).rotation.y = 0.4
-		4:
-			part(Shapes.sphere(Vector3(0.006, 0.006, 0.014), Blocks.material("#5a2018 r0.5"), 8), at, inside)
-		5:
-			cylinder(0.007, 0.0016, at, "#b58a3e r0.32 m0.85", inside)
-		6:
-			rounded(Vector3(0.03, 0.007, 0.018), 0.003, at + Vector3(0, 0.003, 0), "#b9bcbc r0.28 m0.85", inside)
-
-
 func _process(_delta: float) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player != null and player.target == _handle:
@@ -222,13 +176,6 @@ func _process(_delta: float) -> void:
 				var dish := Hands.of(player).item as HospitalPharmacyParts
 				var can := _is_part(drawer) and (dish == null or (not name_of.to_lower() in dish.parts and dish.parts.size() < HospitalPharmacyParts.MOST))
 				_handle.prompt = ("Take a scoop of " if can else "Shut: ") + (name_of.to_lower() if can else name_of)
-	if _sea.playing:
-		for drawer: int in _open:
-			if String(_all[drawer].holds) == "sea" and _boxes[drawer].get_child_count() > 1:
-				var boat := _boxes[drawer].get_child(1).get_node(^"Boat") as Node3D
-				var now := _sea.get_playback_position()
-				boat.rotation = Vector3(sin(now * 2.2) * 0.12, 0.8 + sin(now * 0.3) * 0.4, sin(now * 1.7) * 0.2)
-				boat.position.y = 0.0385 + sin(now * 2.2) * 0.0014
 
 
 func _many(mesh: Mesh, custom := false) -> MultiMesh:

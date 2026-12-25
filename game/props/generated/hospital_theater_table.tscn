@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e3bb7c1ce13c3d454e788649685caed9 as fa7ec6487fee97a3b3a8af7a4da12300
+; built from 678b8cbb401a31eae439afbc8e2171b6 as 8e8520919c1271324f7afee4862d443e
 
 [ext_resource type="Script" path="res://game/props/hospital/theater_table.gd" id="ext_1"]
 
@@ -104,7 +104,10 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(1.95, 0.8, 0.62)
+size = Vector3(1.95, 0.1, 0.62)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(1.8, 0.7, 0.3)
 
 [node name="HospitalTheaterTable" type="StaticBody3D" unique_id=1894393197]
 script = ExtResource("ext_1")
@@ -113,5 +116,9 @@ script = ExtResource("ext_1")
 mesh = SubResource("box_1")
 
 [node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
 shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("box_3")

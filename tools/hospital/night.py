@@ -109,7 +109,7 @@ def panels():
         sheet.box(x, 808, 1.6, 20 if i % 5 == 0 else 11, "#3a2010")
     for i, n in enumerate((55, 60, 70, 80, 100, 120, 140, 160)):
         sheet.text(48 + i * 60, 792, str(n), "sign", 19, "#3a2010")
-    for x, name in ((82, "BALLROOM"), (196, "THE QUIET HOUR"), (318, "LULLABIES"), (436, "ELSEWHERE")):
+    for x, name in ((82, "BALLROOM"), (196, "THE QUIET HOUR"), (318, "LULLABIES"), (436, "DANCE BAND")):
         sheet.text(x, 852, name, "sign", 13, OXBLOOD)
     # Locker plates: 0.24 by 0.06 m, two columns from 512, 750, each 256 by 64.
     for i, name in enumerate(STAFF):

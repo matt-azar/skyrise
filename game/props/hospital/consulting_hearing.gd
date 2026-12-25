@@ -19,7 +19,6 @@ var level := 0
 var is_sounding := false
 var early := 0 ## Presses with nothing to hear.
 var heard: Array[int] = [] ## How many of the four steps were heard, tone by tone.
-var heard_extra := false
 
 var _station: PropStation
 var _tone: AudioStreamPlayer
@@ -45,7 +44,7 @@ func _ready() -> void:
 	_tone = AudioStreamPlayer.new()
 	add_child(_tone)
 	_build()
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_hollow", "Quiet, kept in a box.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_hollow", "No sound.")
 
 
 func _build() -> void:
@@ -61,7 +60,7 @@ func _build() -> void:
 		made.box(Vector3(0.28, 0.0008, 0.0004), Vector3(-0.125, _down(i), 0.0063), "#8fa6c8 r0.9")
 	made.text("LOUD", 0.007, Vector3(-0.281, _down(0), 0.0064), INK, "typed")
 	made.text("FAINT", 0.007, Vector3(-0.281, _down(4), 0.0064), INK, "typed")
-	made.text("VISITOR", 0.0085, Vector3(-0.27, 0.094, 0.0064), INK, "typed")
+	made.text("PATIENT", 0.0085, Vector3(-0.27, 0.094, 0.0064), INK, "typed")
 	# Dial, lamps and maker's plate
 	made.cylinder(0.062, 0.008, Vector3(0.18, 0.03, 0.004), STEEL, Vector3(90, 0, 0), 28)
 	made.cylinder(0.057, 0.01, Vector3(0.18, 0.03, 0.004), "#efe6cc r0.6", Vector3(90, 0, 0), 28)
@@ -128,7 +127,6 @@ func _begin() -> void:
 	pitch = 0
 	early = 0
 	heard = []
-	heard_extra = false
 	for mark: Node in _marks.get_children():
 		mark.queue_free()
 	_phones.hide()
@@ -224,23 +222,8 @@ func _switch_off() -> void:
 	_lamp.mesh.surface_set_material(0, Blocks.material("#3a1510 r0.3"))
 	_slide(Vector3(_across(0), 0.09, 0))
 	write_on_chart("hearing", result())
-	say("hearing_off")
+	say("done")
 	_station.say_hint("[Esc]  Take them off")
-	if not await still_here(8.5):
-		return
-	ear = 0
-	level = 1
-	if not await _sound(1000, -20.0):
-		return
-	# The pen has no power, and draws a small cross past the end of the chart.
-	heard_extra = true
-	var at := Vector3(0.042, _down(2), 0.0066)
-	_slide(Vector3(at.x, 0.09, 0))
-	if not await still_here(0.8):
-		return
-	_mark(at, at)
-	write_on_chart("hearing", result())
-	say("hearing_extra")
 
 
 func result() -> String:
@@ -248,12 +231,7 @@ func result() -> String:
 	for steps: int in heard:
 		total += steps
 	var most := maxi(heard.size() * LOUD.size(), 1)
-	var line := "Hears a pin change its mind"
-	if total < most * 0.55:
-		line = "Hears what matters"
-	elif total < most * 0.85:
-		line = "Good in both ears"
-	return line + (". Also a tone we didn't play" if heard_extra else ". %d of %d tones" % [total, most])
+	return "%d of %d tones heard" % [total, most]
 
 
 func _slide(to: Vector3) -> void:
@@ -265,7 +243,7 @@ func _slide(to: Vector3) -> void:
 func _mark(at: Vector3, from: Vector3) -> void:
 	var color := RED if ear == 0 else BLUE
 	var made := BowlingAssembly.new()
-	if ear == 0 and not heard_extra:
+	if ear == 0:
 		var ring: Array[Vector3] = []
 		for i: int in 13:
 			ring.append(at + Vector3(cos(TAU * i / 12.0), sin(TAU * i / 12.0), 0) * 0.0062)

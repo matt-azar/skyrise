@@ -1,7 +1,6 @@
 extends HospitalConsultingProp
 ## The doctor's swivel chair. It begins with its back to the room. Whenever nobody is
-## looking it turns, a little late, to face the visitor. It is not unfriendly. The
-## stethoscope hears somebody sitting there.
+## looking it turns, a little late, to face the visitor. Nothing else says so.
 
 const TURNS_AT := 0.5 ## Radians out before it bothers.
 
@@ -29,7 +28,6 @@ func _ready() -> void:
 	_seat.position = Vector3(0, 0.515, 0)
 	_top.add_child(_seat)
 	_top.rotation.y = PI / 2.0 # Toward the window.
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_company", "A heart. Slow, and pleased to have company.")
 	var timer := Timer.new()
 	timer.wait_time = 1.7
 	timer.timeout.connect(_consider)
@@ -53,7 +51,6 @@ func face(at: Vector3) -> void:
 	if way.length() < 1.0 or absf(angle_difference(_top.rotation.y, goal)) < TURNS_AT:
 		return
 	_top.rotation.y = goal
-	sound("hospital_consulting_swivel", Vector3(0, 0.45, 0), -13.0, randf_range(0.9, 1.05))
 
 
 func facing() -> float:

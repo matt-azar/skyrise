@@ -1,8 +1,8 @@
 class_name HospitalSurgeryButterfly
 extends Prop
 ## The butterfly from Mr. Pemberton's stomach, once it is out. It is tin and painted
-## paper, and never seen to move: whenever nobody looks, it is somewhere else. In the
-## end it goes back behind his door, where it lives.
+## paper, and never seen to move, but it is not always where it was. No text in the
+## game mentions this.
 
 
 const HOME := Vector3(-1.5, 0, -12) # Where the prop stands on the floor.
@@ -28,8 +28,6 @@ func _ready() -> void:
 	add_child(_model)
 	fold(_model, 0.35)
 	_model.hide()
-	handle("Look at the butterfly", Vector3(0.07, 0.07, 0.07), Vector3.ZERO, func(_player: Player) -> void:
-		Captions.say(self, "Tin and painted paper. It is holding perfectly still."), _model)
 	remember()
 	var timer := Timer.new()
 	timer.wait_time = 1.5
@@ -76,8 +74,6 @@ func _wander() -> void:
 
 func _place() -> void:
 	_model.visible = spot >= 0
-	for node: Node in _model.find_children("*", "CollisionShape3D", true, false):
-		(node as CollisionShape3D).set_deferred(&"disabled", spot < 0)
 	if spot < 0:
 		return
 	var up: Vector3 = SPOTS[spot][1]

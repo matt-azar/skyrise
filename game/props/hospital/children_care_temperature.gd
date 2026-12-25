@@ -50,7 +50,7 @@ func begin() -> void:
 
 
 func hint() -> String:
-	return ["Move the mouse from side to side, or [A] [D]  Shake it down", "Click or [E]  Under his arm", "He has been told not to laugh", "Mouse or [A] [D]  Point at the top of the red      Click or [E]  Write it down"][stage]
+	return ["Move the mouse from side to side, or [A] [D]  Shake it down", "Click or [E]  Under his arm", "Wait for the reading", "Mouse or [A] [D]  Point at the top of the red      Click or [E]  Write it down"][stage]
 
 
 func aimed(_from: Vector3, _way: Vector3) -> void:
@@ -95,7 +95,6 @@ func shake() -> void:
 	_show_level()
 	if level <= LOW:
 		_go(Stage.PLACE)
-		say("Down to sixty. He has stood up straighter, if that is possible.")
 
 
 func put_under_arm() -> void:
@@ -112,7 +111,7 @@ func put_under_arm() -> void:
 func write_down() -> void:
 	sound(P + "pen", _glass.position, -10.0)
 	var off := absf(reading - ROOM)
-	finish(String(HospitalChildrenToy.about("soldier").fits) if off <= 1.5 else "You write down %d. It was seventy-two. He would rather have yours." % roundi(reading))
+	finish(String(HospitalChildrenToy.about("soldier").fits) if off <= 1.5 else "You wrote down %d. The thermometer reads 72." % roundi(reading))
 
 
 func tick(delta: float) -> void:

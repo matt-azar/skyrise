@@ -19,5 +19,3 @@ func kick() -> void:
 	var tween := create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_property(self, "position", _home + (Vector3(0.0, 0, 0.55) if _away else Vector3.ZERO), 1.3)
 	tween.tween_property(self, "rotation:y", rotation.y + 2.4, 1.3)
-	if randf() < 0.3:
-		Captions.say(self, "Somebody had to.")

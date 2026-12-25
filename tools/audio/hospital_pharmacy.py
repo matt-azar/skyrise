@@ -56,12 +56,7 @@ def loop_hospital_pharmacy_grind():
     t = times(3.0)
     turning = 0.55 + 0.45 * np.sin(2 * np.pi * 1.0 * t) ** 2
     return seamless(band(noise(3.0), 500, 4200) * turning * 0.7 + band(noise(3.0), 120, 700) * turning + grains(3.0, 1800, 7000, 260, 0.6), 0.8)
-def loop_hospital_pharmacy_glass():
-    t = times(9.0)
-    return seamless(sum(np.sin(2 * np.pi * hertz(n) * t) * (0.5 + 0.5 * np.sin(2 * np.pi * r * t + k)) for k, (n, r) in enumerate(((60, 0.11), (67, 0.17), (72, 0.13), (76, 0.21), (79, 0.09)))), 1.5)
-
-
-PEAKS = {"hospital_pharmacy_tick": 0.3, "loop_hospital_pharmacy_grind": 0.5, "loop_hospital_pharmacy_glass": 0.35, "hospital_pharmacy_card": 0.45}
+PEAKS = {"hospital_pharmacy_tick": 0.3, "loop_hospital_pharmacy_grind": 0.5, "hospital_pharmacy_card": 0.45}
 for name, make in list(globals().items()):
     if name.startswith(("hospital_pharmacy_", "loop_hospital_pharmacy_")) and (len(sys.argv) < 2 or name in sys.argv[1:]):
         save(name, make(), PEAKS.get(name, 0.6))

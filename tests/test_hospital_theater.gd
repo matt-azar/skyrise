@@ -60,7 +60,7 @@ func test_hospital_theater_lecture() -> void:
 				best = place
 	check(nearest < 0.05, "the mirror cannot reach the moon")
 	lantern.aim_at(best)
-	await wait_until(func() -> bool: return house.step == "asleep", 6.0, "the moon to be found")
+	await wait_until(func() -> bool: return house.step == "end", 6.0, "the moon to be found")
 	check(house.is_lit, "the glass is dark")
 	await wait_until(func() -> bool: return house.has_ended, 60.0, "the ending")
 	equal(house.given, 1, "lectures given")
@@ -134,8 +134,11 @@ func test_hospital_theater_museum() -> void:
 	var chest := _prop("TheaterChest")
 	await _stand(chest, Vector3(0, 0, 0.95))
 	for i: int in 12:
+		await physics_frames(30)
 		await use(chest._handles[i], "drawer %d" % i)
 		check(chest._open[i], "drawer %d is shut" % i)
+		await physics_frames(30)
+		await use(chest._handles[i], "drawer %d again" % i)
 	for kind: String in ["Eye", "Flower", "Heart"]:
 		var model := _prop("TheaterModel" + kind)
 		await _stand(model, Vector3(0, -0.85, 1.1))
@@ -158,6 +161,7 @@ func test_hospital_theater_museum() -> void:
 	check(JSON.stringify(moving.capture()) != before or game.player.station != null, "the moving model does nothing")
 	if game.player.station != null:
 		game.player.station.leave()
+	await physics_frames(40)
 	var box := _prop("TheaterDonate")
 	await _stand(box, Vector3(0, 0, 0.9))
 	await use(_find(box, "Give"), "the donation box")
@@ -202,14 +206,53 @@ func test_hospital_theater_gas_and_records() -> void:
 	lantern.light_gas()
 	lantern.put_out()
 	equal(lantern.state, "cold", "the lantern after putting it out")
-	check(house.answer(HospitalTheater.RESTLESS) != Vector3.INF, "nobody coughs")
+	check(house.stir() != Vector3.INF, "nobody coughs")
+
+
+func test_hospital_theater_rows_and_steps() -> void:
+	var rows := await _go_to("TheaterStandings", Vector3(0, 1.36, 6.2))
+	if rows == null:
+		return
+	for side: float in [-1.0, 1.0]:
+		var out := Vector3(side, 0, 1).normalized()
+		var foot := Vector3(side * 0.7, 0, 0)
+		await _stand(rows, foot + out * 5.6 + Vector3.UP * 1.36)
+		await _walk(rows, foot + out * 1.6)
+		var at := rows.to_local(game.player.global_position)
+		check(at.y < 0.15, "the steps do not lead down to the pit, but to %s" % at)
+		await _walk(rows, foot + out * 5.6)
+		at = rows.to_local(game.player.global_position)
+		check(at.y > 1.2, "the steps do not lead up to the gallery, but to %s" % at)
+		for row: int in [1, 2, 3]:
+			var far := 2.7 + 0.75 * (row - 0.5)
+			for turn: float in [-0.5, 0.45]:
+				await _stand(rows, foot + out * far + Vector3.UP * (0.3375 * row + 0.05))
+				var way := atan2(out.x, out.z) + turn
+				await _walk(rows, foot + Vector3(sin(way), 0, cos(way)) * (far + 0.04))
+				at = rows.to_local(game.player.global_position)
+				check(absf(at.y - 0.3375 * row) < 0.1, "row %d cannot be entered from the steps: %s" % [row, at])
+				check(absf(angle_difference(atan2(at.x - foot.x, at.z), way)) < 0.2, "the way into row %d is shut: %s" % [row, at])
+
+
+## Walks straight toward a point until close to it, or for four seconds.
+func _walk(prop: Node3D, to: Vector3) -> void:
+	var goal := prop.to_global(to)
+	await look_at_point(Vector3(goal.x, game.player.global_position.y + 1.6, goal.z))
+	Input.action_press(&"forward")
+	for i: int in 240:
+		await get_tree().physics_frame
+		var left := goal - game.player.global_position
+		if Vector2(left.x, left.z).length() < 0.2:
+			break
+	Input.action_release(&"forward")
+	await physics_frames(15)
 
 
 func _saves_and_loads(props: Array) -> void:
 	for prop: Node in props:
 		var state: Variant = JSON.parse_string(JSON.stringify(prop.call(&"capture")))
 		prop.call(&"restore", state)
-		equal(JSON.stringify(prop.call(&"capture")), JSON.stringify(state), "%s after loading" % prop.name)
+		equal(JSON.parse_string(JSON.stringify(prop.call(&"capture"))), state, "%s after loading" % prop.name)
 	await physics_frames(2)
 
 

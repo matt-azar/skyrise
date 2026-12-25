@@ -9,7 +9,6 @@ uniform float field = 5.0;
 uniform float clock = 0.0;
 uniform float lighting = 0.0; // 0 plain, 1 dark field, 2 crossed polarizers. Between them while it turns.
 uniform float depth = 0.0; // Which layer the lens is on, from the focus.
-uniform float awake = 0.0; // The last slide has noticed.
 uniform float lamp = 1.0; // Its small lamp, a little behind the real one.
 
 struct Seen {
@@ -619,7 +618,7 @@ Seen unlabeled(vec2 p, float px) {
 	const float SMALL = 0.1; // Units for each meter.
 	vec2 m = p / SMALL;
 	float soft = px / SMALL;
-	for (int inside_of = 0; inside_of < 2; inside_of++) { // And on that stage, another.
+	{
 		float room = box(m, vec2(6.0, 3.25));
 		if (room < 0.25) {
 			vec3 c = vec3(0.93, 0.90, 0.82) * (0.86 + 0.14 * smoothstep(0.02, 0.05 + soft, tiles(m * 6.0) / 6.0 * 6.0));
@@ -643,21 +642,17 @@ Seen unlabeled(vec2 p, float px) {
 			vec2 at = m - vec2(5.42, -1.45);
 			c = mix(c, vec3(0.72, 0.55, 0.24), smoothstep(soft, -soft, box(at - vec2(0.08, 0.0), vec2(0.12, 0.05)) - 0.01));
 			c = mix(c, vec3(0.80, 0.90, 0.92), smoothstep(soft, -soft, box(at + vec2(0.0, 0.0), vec2(0.022, 0.05))));
-			vec2 you = at + vec2(0.52 + 0.13 * awake, 0.0);
+			vec2 you = at + vec2(0.52, 0.0);
 			c *= 1.0 - 0.4 * smoothstep(0.34, 0.12, length(you - vec2(-0.05, 0.05)));
 			float shoulders = length((you) * vec2(1.5, 0.82)) - 0.19;
 			c = mix(c, vec3(0.24, 0.29, 0.42), smoothstep(soft, -soft, shoulders));
 			for (int hand = 0; hand < 2; hand++) {
 				float side = float(hand) * 2.0 - 1.0;
-				float arm = line(you, vec2(0.02, 0.17 * side), vec2(0.38 + 0.13 * awake, 0.09 * side + 0.02 * sin(clock * 0.8 + float(hand)))) - 0.04;
+				float arm = line(you, vec2(0.02, 0.17 * side), vec2(0.38, 0.09 * side + 0.02 * sin(clock * 0.8 + float(hand)))) - 0.04;
 				c = mix(c, vec3(0.28, 0.33, 0.47), smoothstep(soft, -soft, arm));
 			}
-			vec2 head = you - vec2(0.14 - 0.16 * awake, 0.0);
+			vec2 head = you - vec2(0.14, 0.0);
 			c = mix(c, vec3(0.24, 0.15, 0.09) * (0.8 + 0.5 * noise(head * 60.0)), smoothstep(soft, -soft, length(head) - 0.115));
-			// When it leans back and looks up, there is a face, and two small points of light.
-			vec2 face = head - vec2(0.03, 0.0);
-			c = mix(c, vec3(0.85, 0.66, 0.52), smoothstep(soft, -soft, length(face * vec2(1.0, 1.15)) - 0.085) * awake);
-			c = mix(c, vec3(0.08, 0.06, 0.06), smoothstep(0.014 + soft, 0.008, length(vec2(face.x - 0.022, abs(face.y) - 0.032))) * awake);
 			float dusk = 0.16;
 			float pools = exp(-pow(length(at + vec2(0.1, 0.3)) * 0.55, 2.0)) * 1.0 * lamp;
 			pools += 0.75 * exp(-pow(length(m - vec2(0.2, -0.2)) * 0.42, 2.0)) + 0.6 * exp(-pow(length(m - vec2(-4.0, -1.5)) * 0.5, 2.0)) + 0.5 * exp(-pow(length(m - vec2(-0.6, 2.4)) * 0.6, 2.0));
@@ -667,15 +662,7 @@ Seen unlabeled(vec2 p, float px) {
 			s.plain = mix(s.plain, c, shape);
 			s.scatter = mix(s.scatter, dot(c, vec3(0.4)), shape);
 			s.tint = mix(s.tint, c / max(dot(c, vec3(0.33)), 0.05), shape);
-			// Down the small microscope there is a small slide, and on that...
-			vec2 again = at * 6.0 / 0.018;
-			if (abs(again.x) < 6.6 && abs(again.y) < 3.6 && soft < 0.002) {
-				m = again;
-				soft = soft * 6.0 / 0.018;
-				continue;
-			}
 		}
-		break;
 	}
 	return s;
 }

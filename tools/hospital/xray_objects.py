@@ -130,7 +130,7 @@ def box(**_):
         p.box((sx * 5.4, 6.8, z - 4), (2.0, 1.6, .14), STEEL)
         p.rod((sx * 5.4 - 1, 7.3, z - 4), (sx * 5.4 + 1, 7.3, z - 4), .2, STEEL * .7)
     lock_works(p, 0, 3.2, z + 3.4, 1.05)
-    # Another box, just the same, and in it the key to both.
+    # A smaller box, and in it a key.
     k = .42
     p.box((-.4, -2.7, z - 1), (20 * k, 14 * k, 8 * k), WOOD * 3.2, rot(z=-7), wall=.45, edge=.1)
     r = rot(z=-7)
@@ -245,19 +245,6 @@ def violin(**_):
     p.wire([(10.6, -14.6, z + 3), (8.4, 22.4, z + 3)], .14, .5)
     p.box((10.4, -13.6, z + 3), (1.1, 2.6, .8), 1.9, rot(z=2))
     p.spring((9.9, -12, z + 3), (9.75, -8.5, z + 3), .34, 16, .03, 14)
-    # A clockwork mouse, asleep where the music comes from.
-    m = np.array([.9, y0 - 9.6, z - .5])
-    p.ball(m, (1.9, 1.25, 1.1), .55, rot(z=-12))
-    p.box(m + [.1, 0, 0], (2.1, 1.1, .8), 3.6, rot(z=-12), wall=.09, edge=.2)
-    gear(p, m[0] + .45, m[1] - .05, m[2], .4, 14, 6)
-    gear(p, m[0] - .25, m[1] + .12, m[2], .32, 12, 6, spokes=3)
-    p.spiral(m + [.1, 0, .2], .08, .42, 5, .02, 20)
-    for q in (-.7, .7):
-        p.disc(m + [q, -.85, .2], .3, .12, 7, hole=.1)
-    p.ring(m + [-1.45, .75, 0], .36, .05, 6)
-    p.ring(m + [-1.0, .95, .3], .32, .05, 6)
-    p.wire([m + np.array(q) for q in ((1.8, -.3, 0), (2.6, -.1, 0), (2.9, -.8, 0), (2.2, -1.5, 0), (.6, -1.6, 0), (-1.2, -1.45, 0))], .06, 4, smooth=True)
-    winding_key(p, m + [.35, 1.3, .5], 10, .28)
     p.marks("LOST PROPERTY 4", "R")
     return p.finish()
 
@@ -287,7 +274,6 @@ def loaf(**_):
     p.cut([tuple((r2 @ np.array([x, y, 0]))[:2] + at[:2]) for x, y in ((-3.6, -.3), (-6.6, -.1), (-6.6, .1), (-3.6, .3))], z, .3, 5)
     p.turned([(0, .55), (.2, .8), (.6, .62), (.9, .75), (1, .5)], r2 @ np.array([-9.0, 0, 0]) + at, r2 @ np.array([-4.0, 0, 0]) + at, .5)
     p.disc(r2 @ np.array([-4.1, 0, 0]) + at, .62, .5, 4, r2 @ rot(y=90), hole=.5)
-    p.words("LOVE, MOTHER", *(r2 @ np.array([2.2, 0, 0]) + at)[:2], .78, -1.35, "sign", 17, z)
     p.marks("LOST PROPERTY 5", "R")
     return p.finish()
 
@@ -379,7 +365,6 @@ def bottle_ship(p, c, s, deeper=True):
 def ship(turn=None, **size):
     p = Plate(30, turn=turn, about=(0, 0, 6), **size)
     bottle_ship(p, (0, 0, 6), 1.0)
-    bottle_ship(p, (-1.4, -2.15, 6), .145, False)  # In the hold.
     p.ball((8.3, -.1, 6), (.9, .75, .8), .25)
     if not size:
         for x in (-7, 5):
@@ -450,7 +435,7 @@ def suitcase(**_):
         r = rot(z=-6)
         q = r @ np.array([-4.0 + i * .9, 0, 0]) + np.array([2.6, 1.4, z])
         p.cut(bar(q[0], q[1], .34, 1.7, -6), z, .5, -1.5)
-    # A clock that has been told to be quiet
+    # A travel clock
     movement(p, -15.4, 6.6, z, .8)
     p.ring((-15.4, 6.6, z), 3.2, .22, STEEL)
     p.marks("LOST PROPERTY 8", "R")
@@ -513,14 +498,6 @@ def radio(**_):
         p.wire([(x - 1.3, y - .1, z + 2), (x - .5, y, z + 2)], .05, 12)
         p.wire([(x + .5, y + .2, z + 2), (x + 1.2, y + .9, z + 2)], .05, 12)
     p.wire([(7.8, -8, z), (9.6, -2, z), (6.6, 2, z), (2.2, 6, z)], .07, 8)
-    # And one small empty chair
-    w = 6
-    x, y = -3.2, -3.4
-    for q in ((0, 0, 0, 2.6), (1.1, 0, 1.1, 1.2), (.25, 0, .25, 2.4), (1.35, 0, 1.35, 1.2)):
-        p.wire([(x + q[0], y + q[1], z + 3), (x + q[2], y + q[3], z + 3)], .07, w)
-    p.wire([(x - .05, y + 1.2, z + 3), (x + 1.4, y + 1.2, z + 3)], .1, w)
-    for q in (1.7, 2.1, 2.5):
-        p.wire([(x, y + q, z + 3), (x + .3, y + q - .05, z + 3)], .06, w)
     p.marks("LOST PROPERTY 9", "R")
     return p.finish()
 
@@ -554,7 +531,6 @@ def pine(p, c, s, k=1.0, lean=0.0):
 def pineapple(**_):
     p = Plate(25, shift=(0, 3.6))
     pine(p, (0, 0, 6), 1.0)
-    pine(p, (.5, -1.4, 6), .3, 1.3, 12)
     p.marks("LOST PROPERTY 10", "R")
     return p.finish()
 
@@ -610,7 +586,6 @@ def house_shape(p, x, y, z, s, k=1.0, full=True):
 def dollhouse(**_):
     p = Plate(27)
     house_shape(p, 0, -.6, 5, 1.0, 1.7)
-    house_shape(p, -.4, 4.9, 5, .22, 2.4, False)  # In the attic, somebody else's.
     p.marks("LOST PROPERTY 11", "R")
     return p.finish()
 
@@ -623,7 +598,7 @@ def tower_shape(p, x, y, z, s, k=1.0):
 
 
 def tower(**_):
-    """The brass model, and more floors than it has. The window is lit by the shader."""
+    """The brass model. The window is lit by the shader."""
     p = Plate(20)
     z = 3
     blocks = ((5.4, -9.0, -7.2), (4.2, -7.2, -1.2), (3.2, -1.2, 3.0), (2.0, 3.0, 4.6))
@@ -641,14 +616,6 @@ def tower(**_):
     p.box((0, -4.6, z), (.6, .62, .6), 2.2)
     p.wire([(0, 4.6, z), (0, -4.3, z)], .035, 10)
     p.wire([(0, 4.6, z), (0, 6.6, z)], .08, BRASS)
-    # The floors above, which are not there.
-    for i in range(38):
-        y = 4.75 + i * .17
-        w = 2.0 - i * .008
-        fade = .95 * (1 - i / 38) ** 1.3
-        p.cut(bar(0, y, w, .05), z, 1, fade)
-        for q in range(6):
-            p.cut(bar(-w / 2 + q * w / 5, y, .05, .17), z, 1, fade * .7)
     p.marks("LOST PROPERTY 12", "R")
     return p.finish()
 
@@ -684,7 +651,7 @@ def boxed(p, number):
     for sx in (-1, 1):
         for sy in (-1, 1):
             p.cut(bar(sx * w * .40, sy * h * .37, w * .035, w * .008), 1, .1, 7)
-    p.marks("BOX NOT OPENED  " + number, "R")
+    p.marks("BOX " + number, "R")
     return p.finish()
 
 
@@ -888,7 +855,7 @@ def seahorse(**_):
         p.wire([(.4, 5.2, z), (.4 + long * math.cos(math.radians(a)), 5.2 + long * math.sin(math.radians(a)), z)], .05, 5)
     for i in range(13):
         p.wire([(-.35, 1.9 - i * .1, z), (-1.5 + .02 * (i - 6) ** 2, 2.5 - i * .2, z)], .02, 6)
-    p.marks("SEAHORSE. NO COMPLAINT", "R")
+    p.marks("SEAHORSE", "R")
     return p.finish()
 
 
@@ -933,7 +900,7 @@ def tulips(**_):
         p.cut(left + right[::-1], 4, 1, .17, .3)
         for k in np.linspace(0, 1, 13):
             p.wire([(a[0] * k + b_[0] * (1 - k), a[1] * k + b_[1] * (1 - k), 4) for a, b_ in zip(left, right)], .022, .7)
-    p.marks("SIX OCLOCK. WARD FLOWERS", "R")
+    p.marks("TULIPS", "R")
     return p.finish()
 
 
@@ -967,8 +934,7 @@ def telephone(**_):
     p.box((0, 3.6, z), (6.8, .4, 2), 2.0)
     path = [(-6.8 - 2.2 * math.sin(t * math.pi * 1.1), 5.2 - 12.6 * t) for t in np.linspace(0, 1, 160)]
     p.wire([(x + .33 * math.cos(i * 1.1), y + .1 * math.sin(i * 1.1), z) for i, (x, y) in enumerate(path)], .07, 3.6)
-    p.words("WRONG NUMBER", 0, -9.2, .8, 1.2, "typed", z=z)
-    p.marks("DUNLEAVY SWITCHBOARD", "R")
+    p.marks("TELEPHONE", "R")
     return p.finish()
 
 
@@ -993,13 +959,7 @@ def umbrella(**_):
         p.cut([tuple(at(x, y)[:2]) for x, y in ((-.4, 17.8), (.4, 17.8), (2.6 * w, 4), (2.9 * w, -5), (1.9 * w, -8.4), (-1.9 * w, -8.4), (-2.9 * w, -5), (-2.6 * w, 4))], z, 1, .13)
     p.spring(at(0, 3), at(0, 6.2), .42, 14, .05, 9)
     p.box(at(0, 6.4), (1.1, .8, 1.1), 3.4, r)
-    # Rain, still in it
-    for i in range(46):
-        x, y = dice.uniform(-2.1, 2.1), dice.uniform(-13.5, -8.8)
-        s = float(dice.uniform(.10, .24))
-        q = at(x * 2.6, y - 1)
-        p.ball(q, (s, s * 1.6, s), 1.5, steps=10)
-    p.marks("LEFT ON THE STAIRS. WET", "R")
+    p.marks("UMBRELLA", "R")
     return p.finish()
 
 
@@ -1010,15 +970,7 @@ def egg(**_):
     p.ball((0, -.1, z), (1.95, 2.55, 1.95), .3)
     p.ball((0, 2.0, z), (.95, .6, .9), -.28)
     p.ball((0, -.55, z), 1.15, .25)
-    # A very small staircase, going down.
-    for i in range(12):
-        a = i * .55
-        y = 1.25 - i * .24
-        p.wire([(0, y, z), (.8 * math.cos(a), y, z + .8 * math.sin(a))], .06, 5)
-        p.wire([(.8 * math.cos(a), y, z), (.8 * math.cos(a), y + .4, z)], .022, 9)
-    p.wire([(.8 * math.cos(i * .1), 1.65 - i * .0436, z) for i in range(62)], .03, 8)
-    p.wire([(0, 1.5, z), (0, -1.7, z)], .07, 5)
-    p.marks("BREAKFAST. UNOPENED", "R")
+    p.marks("EGG, BOILED", "R")
     return p.finish()
 
 
@@ -1043,9 +995,7 @@ def slipper(**_):
         p.wire([(x, -5.35 + .02 * max(0, i - 10) ** 2, z), (x, -4.9 + .02 * max(0, i - 10) ** 2, z)], .055, 9)
     p.box((4.2, -.9, z), (1.9, 1.5, .4), 5, rot(z=-32), wall=.2)
     p.wire([(4.2, -.2, z), (4.4, -1.7, z)], .08, 7)
-    # Somebody has danced in it all night: one foot, small bones, faint.
-    p.words("ONE OF A PAIR", 2, 9.2, .9, 1.1, "typed", z=0)
-    p.marks("WHO DANCED HOME", "L", -1)
+    p.marks("SHOE", "L", -1)
     return p.finish()
 
 
@@ -1072,8 +1022,7 @@ def fish(**_):
     p.ring((-8.7, .7, z), .45, .12, 3.5)
     p.wire([(-6.6, 2.0, z), (-6.0, .2, z), (-6.7, -1.9, z)], .12, 3.4)
     p.wire([(-10.3, .1, z), (-8.8, -.7, z), (-7.2, -1.2, z)], .12, 3.4)
-    # Its own supper: a wedding ring, a cork and a smaller fish.
-    p.ring((-2.4, .2, z), .5, .1, 9, rot(x=40))
+    # A smaller fish, eaten.
     small = [(-1.6 + i * .16, .4) for i in range(9)]
     for i, (x, y) in enumerate(small):
         p.wire([(x + .08, y - .24 + i * .012, z), (x, y, z), (x + .08, y + .24 - i * .012, z)], .03, 8)
@@ -1081,7 +1030,7 @@ def fish(**_):
     p.disc((0, -8.2, 1), 1, .1, .1)
     p.ring((0, 0, 0), 12.6, .22, .55)
     p.ring((0, 0, 0), 9.6, .1, .4)
-    p.marks("FRIDAY SUPPER", "R")
+    p.marks("FISH", "R")
     return p.finish()
 
 

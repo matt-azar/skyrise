@@ -33,12 +33,12 @@ func test_hospital_pharmacy_system_has_one_place_for_everything() -> void:
 		var cell := int(thing.color) * 3 + int(thing.row)
 		if not by_cell.has(cell):
 			by_cell[cell] = []
-		by_cell[cell].append(HospitalPharmacy.letters(thing.name))
+		by_cell[cell].append(String(thing.name))
 	equal(by_cell.size(), 15, "shelves with things for them")
 	for cell: int in by_cell:
-		var lengths: Array = by_cell[cell]
-		equal(lengths.size(), 3, "things for a shelf")
-		check(lengths[0] != lengths[1] and lengths[1] != lengths[2] and lengths[0] != lengths[2], "two names of one length on shelf %d" % cell)
+		var names: Array = by_cell[cell]
+		equal(names.size(), 3, "things for a shelf")
+		check(names[0] != names[1] and names[1] != names[2] and names[0] != names[2], "one name twice on shelf %d" % cell)
 	equal(HospitalPharmacy.data().drawers.size(), 105, "drawers")
 	for id: String in Hospital.data().medicines:
 		for part: String in Hospital.medicine(id).parts:
@@ -48,7 +48,7 @@ func test_hospital_pharmacy_system_has_one_place_for_everything() -> void:
 			for drawer: Dictionary in HospitalPharmacy.data().drawers:
 				is_there = is_there or String(drawer.name).to_lower() == part
 			check(is_there, "no drawer or jar of " + part)
-		check((HospitalPharmacy.data().wonders as Dictionary).has(id), "nothing happens after " + id)
+		check((HospitalPharmacy.data().tastes as Dictionary).has(id), "no taste for " + id)
 
 
 func test_hospital_pharmacy_sorting() -> void:
@@ -108,16 +108,16 @@ func test_hospital_pharmacy_drawers() -> void:
 	if not await _go():
 		return
 	var drawers := _prop("Drawers") as HospitalPharmacyDrawers
-	var bark := drawers.find("sea, the")
+	var bark := drawers.find("lavender")
 	await _stand(4.55 + HospitalPharmacyDrawers.middle(bark).x, 10.35)
 	look_at_point(drawers.to_global(HospitalPharmacyDrawers.middle(bark)))
 	await physics_frames(3)
 	equal(drawers.aimed_at(game.player), bark, "the drawer looked at")
 	await press(&"interact")
-	check(drawers.is_open(bark), "the sea is shut")
+	check(drawers.is_open(bark), "the drawer is shut")
 	await get_tree().create_timer(0.6).timeout
 	await press(&"interact")
-	check(not drawers.is_open(bark), "the sea is open")
+	check(not drawers.is_open(bark), "the drawer is still open")
 	for drawer: int in 105: # Every one opens, whatever it holds.
 		drawers.open(drawer, false)
 	equal(drawers._open.size(), 3, "drawers open at once")
@@ -179,7 +179,7 @@ func test_hospital_pharmacy_visitors_own_prescription() -> void:
 	if not await _go():
 		return
 	var hospital := Hospital.of(_prop("Counter"))
-	hospital.record("heart", "Sixty, with a little skip for fun")
+	hospital.record("heart", "62 beats per minute, regular")
 	equal(HospitalPharmacy.visitors_own(hospital), "chamomile", "what the heart asks for")
 	var counter := _prop("Counter") as HospitalPharmacyCounter
 	var bench := _prop("Bench") as HospitalPharmacyBench
@@ -274,6 +274,11 @@ func test_hospital_pharmacy_hatch_and_the_rest() -> void:
 	equal(machine.stuck.size(), 1, "labels put up")
 	machine.restore(JSON.parse_string(JSON.stringify(machine.capture())))
 	equal(machine.stuck.size(), 1, "labels after restoring")
+	var island := _prop("Island")
+	var drawer := island.get_node(^"..").find_child("Drawer13", true, false) as Interactable
+	await _stand(drawer.global_position.x - (game.floors.floor_root as Node3D).global_position.x, 12.9)
+	await use(drawer, "a drawer of the island")
+	check(bool(island.call("is_open", 13)), "the island's drawer is shut")
 	var ladder := _prop("Ladder")
 	var station := ladder.get_node(^"Carriage/Station") as PropStation
 	station.use(game.player)

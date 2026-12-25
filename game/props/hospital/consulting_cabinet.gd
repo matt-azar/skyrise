@@ -22,10 +22,9 @@ func _ready() -> void:
 		part(made.build(), Vector3.ZERO, hinge)
 		_doors.append(hinge)
 		_handles.append(handle("Open the cabinet", Vector3(0.44, 0.94, 0.05), Vector3(-out * 0.226, 0, 0.01), func(_player: Player) -> void: _swing(side, not _open[side]), hinge))
-	var told: Array[String] = ["Bandages, rolled by somebody who minds.", "Tongue depressors. About forty are missing.", "A ukulele. Labeled: for the ears."]
 	for i: int in 3:
-		drawer(Vector3(0.84, 0.22, 0.28), Vector3(0, 0.69 - i * 0.25, 0.185), ENAMEL, told[i], [_bandages, _depressors, _ukulele][i])
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_metal", "Instruments, all in tune with each other.")
+		drawer(Vector3(0.84, 0.22, 0.28), Vector3(0, 0.69 - i * 0.25, 0.185), ENAMEL, [_bandages, _depressors, _ukulele][i])
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_metal", "Metal.")
 
 
 func _bandages(tray: Node3D) -> void:

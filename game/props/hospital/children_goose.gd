@@ -24,7 +24,7 @@ func _ready() -> void:
 		swing = maxf(swing, 0.4)
 		set_process(true)
 		sound(P + "honk", Vector3(0, 1.1, 0.4), -6.0, randf_range(0.95, 1.08))
-		say(["Her name is Matron. The real one knows.", "She has carried four hundred children, and gone nowhere.", "Painted by hand. She has two different profiles."].pick_random()), _body)
+		, _body)
 	set_process(false)
 
 

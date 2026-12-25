@@ -54,6 +54,7 @@ for i in range(BAYS + 1):
                    cyl(.022, .06, x, 2.445, .21, BRASS, turn=FLAT), cyl(.055, .008, x, 2.471, .186, BRASS, turn=FLAT)]
 for i in range(BAYS):
     x = (i - 2) * PITCH
+    wall_parts += [b(.94, .078, .008, x, 3.281, .202, BRASS), b(.92, .064, .008, x, 3.288, .205, "#17307f r0.22")]  # The bay's name
     wall_parts += [b(1.06, .033, .33, x, y - .033, .015, BIRCH) for y in (1.45, 1.89, 2.33)]
     wall_parts += [b(.13, .034, .008, x, y - .0335, .186, "#ece9de r0.22") for y in (1.01, 1.45, 1.89)]
     wall_parts += [b(.124, .028, .008, x, y - .0305, .188, "#17307f r0.22") for y in (1.01, 1.45, 1.89)]
@@ -164,7 +165,7 @@ add("carboy", [ # A demijohn in a basket
     lathe([[.2, .28], [.21, .32], [.18, .42], [.09, .5], [.04, .53], [.036, .59], [.05, .595], [.05, .61], [0, .61]], 0, 0, 0, COBALT, 24), cyl(.055, .05, 0, .605, 0, "#b08a5a r0.9"), hit(.44, .6, .44, 0, 0, 0),
 ], lods=True)
 
-# --- The desk, the seats and the cat
+# --- The desk and the seats
 
 add("desk", [
     s(1.55, .035, .7, 0, .72, 0, BIRCH, r=.008), s(.42, .72, .62, -.53, 0, 0, BIRCH), s(.42, .72, .62, .53, 0, 0, BIRCH), b(.7, .3, .02, 0, .42, -.28, BIRCH), b(.43, .08, .63, -.53, 0, 0, DARK), b(.43, .08, .63, .53, 0, 0, DARK),
@@ -195,11 +196,20 @@ add("radiator", [
     *[q for i in range(14) for q in (lathe([[0, 0], [.03, 0], [.032, .03], [.022, .08], [.022, .5], [.032, .55], [.026, .6], [0, .61]], -.52 + i * .08, .08, 0, ENAMEL_WORN, 10), b(.05, .5, .1, -.52 + i * .08, .13, 0, ENAMEL_WORN, r=.02))],
     *[b(.05, .1, .12, x, 0, 0, ENAMEL_WORN) for x in (-.48, .48)], tube([[.56, .16, 0], [.64, .16, 0], [.64, 0, 0]], .014, BRASS), cyl(.06, .03, .64, .2, 0, BIRCH), cyl(.02, .05, .64, .15, 0, BRASS), hit(1.2, .7, .16, 0, 0, 0),
 ], lods=True)
-add("saucer", [lathe([[0, 0], [.035, 0], [.045, .006], [.068, .018], [.07, .021], [.064, .021], [.043, .009], [0, .005]], 0, 0, 0, ENAMEL, 24), tube([[math.cos(i / 24 * 2 * math.pi) * .067, .021, math.sin(i / 24 * 2 * math.pi) * .067] for i in range(25)], .0016, COBALT, sides=5),
-               b(.46, .006, .24, .1, 0, 0, "#8c2a22 r0.95")], script=S + "saucer")
 add("pendant", [q for q in globe(0, 0, 0, .55, .36)] + [cyl(.07, .02, 0, -.6, 0, BRASS), tube([[math.cos(i / 24 * 2 * math.pi) * .183, -.77, math.sin(i / 24 * 2 * math.pi) * .183] for i in range(25)], .007, BRASS, sides=6)])
 add("frame", [b(.42, .54, .015, 0, -.27, .0075, BIRCH), b(.36, .48, .004, 0, -.24, .0145, PAPER)])
 add("label", script=S + "label")
+
+# --- A low island of drawers with a rack of bottles on it, near the door, and its rug
+
+IW, ID = 2.3, .74
+island = [s(IW, .86, ID, 0, 0, 0, BIRCH), b(IW + .02, .1, ID + .02, 0, 0, 0, DARK), b(IW + .01, .014, ID + .01, 0, .846, 0, INLAY), s(IW + .08, .04, ID + .08, 0, .86, 0, MARBLE)]
+# The rack, open on both sides
+island += [b(1.5, .03, .26, 0, y, 0, BIRCH) for y in (.9, 1.27, 1.64)] + [b(1.5, .012, .265, 0, 1.649, 0, INLAY), b(1.56, .025, .3, 0, 1.67, 0, BIRCH), hit(1.5, .78, .26, 0, .9, 0)]
+island += [b(.035, .77, .26, x, .9, 0, BIRCH) for x in (-.735, -.245, .245, .735)]
+island += [tube([[-.73, y + .09, e * .122], [.73, y + .09, e * .122]], .005, BRASS, sides=6) for y in (.93, 1.3) for e in (-1, 1)]
+add("island", island, script=S + "island")
+add("rug", [b(3.7, .006, 2.3, 0, 0, 0, "#122456 r0.95"), b(3.56, .0068, 2.16, 0, 0, 0, "#c8a45a r0.95"), b(3.52, .0076, 2.12, 0, 0, 0, "#4e1512 r0.95"), b(3.0, .0084, 1.6, 0, 0, 0, "#c8a45a r0.95"), b(2.96, .0092, 1.56, 0, 0, 0, "#122456 r0.95")])
 
 add("bronze", [ # The great mortar of 1889 on an oak block
     lathe([[0, 0], [.24, 0], [.25, .03], [.235, .06], [.23, .5], [.245, .54], [.245, .58], [0, .58]], 0, 0, 0, OAK, 12),
@@ -237,31 +247,28 @@ I("chair", "chair", -2.9, 13.72, 180)
 I("stool_bench", "stool", 1.25, 13.85, 180)
 I("stool_table", "stool", 1.45, 11.75, 90)
 I("stool_hatch", "stool", -.95, 9.72, 180)
+I("stool_island", "stool", -1.0, 12.55, 200)
 I("settle", "settle", -7.65, 12.2, 90)
 I("radiator", "radiator", -6.0, 14.74, 180)
 I("bronze", "bronze", -4.7, 12.95, 90)
-I("saucer", "saucer", -7.35, 14.35, 180)
+I("rug", "rug", -2.35, 11.7)
+I("island", "island", -2.35, 11.7)
+I("island_stock", "stock", -2.35, 11.7, 0, 0, wide=1.47, shelves=[.93, 1.3], bays=3, seed_number=12)
+I("globe_island_west", "globe", -3.31, 11.7, 90, .9, blue=1.0, red=2.0, yellow=0.0, dyes_to=1.0)
+I("globe_island_east", "globe", -1.39, 11.7, -90, .9, blue=1.0, red=0.0, yellow=2.0, dyes_to=1.0)
 for i, (x, z) in enumerate(((-7.6, 9.42), (-7.62, 9.93), (-7.18, 9.38))):
     I(f"carboy_{i + 1}", "carboy", x, z, i * 40)
 I("notice_frame", "frame", -4.25, N, 0, 1.55)
 shared("notice", "document", -4.25, N + .018, 0, 1.55, text="hospital_pharmacy/system", standing=True)
-shared("unneeded", "document", -2.42, 14.38, 180, .76, text="hospital_pharmacy/unneeded")
-shared("sea_letter", "document", -3.28, 14.33, 175, .76, text="hospital_pharmacy/sea")
-shared("cass_note", "document", 2.35, 12.3, 8, .925, text="hospital_pharmacy/cass")
+shared("dispensing", "document", -2.42, 14.38, 180, .76, text="hospital_pharmacy/dispensing")
 shared("clock", "hospital_clock", 0, N, 0, 2.66)
 shared("speaker", "hospital_speaker", -4.25, N, 0, 2.95)
 shared("sign", "hospital_sign", 0, 9, 0, 2.2, text="DISPENSARY", height=.1, hangs=.1)
 shared("sign_out", "hospital_sign", -5.8, N, 0, 2.36, text="WARDS THIS WAY", height=.06)
 
-# What he has labeled
 for id, text, x, y, z, yaw, more in [
-    ("wall", "WALL", WEST, 1.62, 13.55, 90, {"height": .02}), ("door", "DOOR\nOPENS, THEN SHUTS", -5.05, 1.5, N, 0, {}), ("window", "WINDOW", -4.4, 1.75, SOUTH, 180, {"height": .018}),
-    ("window_2", "ALSO A WINDOW", -1.2, 1.75, SOUTH, 180, {"height": .015}), ("evening", "EVENING\n(NOT OURS)", -4.78, 1.5, SOUTH, 180, {}), ("heat", "HEAT", -5.18, .55, SOUTH, 180, {}),
-    ("water", "WATER\nBOTH KINDS", .12, 1.4, 14.823, 180, {}), ("table", "TABLE, FOR NOW", 3.4, .79, 12.4365, 0, {}), ("cat", "THE CAT'S.\nNOT THE CAT.", -7.45, .16, SOUTH, 180, {"tilt": 3}),
-    ("top", "TOP. WELL DONE.", 7.47, 3.405, 11.2, -90, {"height": .016}), ("dust", "DUST, 1951.\nDO NOT DISTURB.", 7.47, 3.405, 13.2, -90, {}),
-    ("settle", "BENCH, FOR WAITING", -7.426, .33, 12.2, 90, {}), ("bell", "BELL. RINGS.", .62, 1.0205, 9.312, 0, {"height": .01}),
-    ("post", "THIS LABEL IS LEVEL", -1.75, 1.75, N, 0, {"tilt": -4}), ("clock", "NEARLY", .3, 2.62, N, 0, {}), ("floor", "FLOOR", -3.6, .002, 11.2, 0, {"height": .03, "lies": True}),
-    ("bronze", "MORTAR, LARGE.\nPLEASE RING.", -4.4525, .32, 12.95, 90, {}), ("jar_ledge", "LEDGE", 4.55, 1.363, 9.6155, 0, {"height": .012}), ("lamp", "ON", -3.5, .772, 14.58, 180, {"lies": True}),
+    ("bell", "RING FOR SERVICE", .62, 1.0205, 8.688, 180, {"height": .016}), ("out", "FILLED PRESCRIPTIONS", -2.35, 1.72, N, 0, {"height": .026}),
+    ("table", "DELIVERIES", 3.4, .79, 12.4365, 0, {"height": .016}), ("island", "DISPENSARY STOCK", -2.35, 1.6545, 11.833, 0, {"height": .012}),
 ]:
     label(id, text, x, y, z, yaw, **more)
 
@@ -272,12 +279,9 @@ LIGHTS += [Lt("pharmacy_light_scales", 5.15, 14.45, 1.3, (.2, .2), .7, 3.2, WARM
 
 ST = "Generated/Props/Pharmacy"
 VIEWS = [
-    view("pharmacy_door", -5.4, 10.2, 252, -3), view("pharmacy_nave", -1.5, 12.6, 270, 0), view("pharmacy_wall", 5.0, 11.98, 270, 4), view("pharmacy_wall_near", 6.7, 11.1, 270, -12),
-    view("pharmacy_drawers", 4.4, 11.0, 0, -8), view("pharmacy_drawers_near", 4.6, 10.3, 0, -28), view("pharmacy_table", 3.4, 13.4, 0, -28), view("pharmacy_bench", 3.4, 13.2, 180, -20),
-    view("pharmacy_hatch", 0, 10.7, 0, -14), view("pharmacy_from_lobby", 0, 6.6, 180, -4), view("pharmacy_desk", -3.6, 13.0, 200, -24), view("pharmacy_west", -2.5, 12.6, 90, -6), view("pharmacy_out", -2.3, 10.4, 0, -14),
-    view("pharmacy_type", -2.9, 13.4, 180, -20, station=ST + "Typewriter/Station", use=True), view("pharmacy_card", 3.85, 13.0, 0, -20, station=ST + "Cards/Station", use=True),
-    *[view(f"pharmacy_step_{name}", 5.0, 13.6, 180, -20, station=ST + "Bench/Station", use=True, call=["moment", *call]) for name, call in {
-        "weigh": ("charcoal", 0, 2.6), "grind": ("iron", 2, .3), "pour": ("tolu", 1, 2.5), "stir": ("chamomile", 4, .4), "press": ("charcoal", 4), "fold": ("willow", 3), "spread": ("camphor", 4), "bottle": ("iron", 5, .7)}.items()],
-    view("pharmacy_zz_fill", 5.0, 13.6, 180, -20, station=ST + "Bench/Station", use=True, call=["moment", "finished"]),
-    view("pharmacy_zz_wall", 4.6, 11.98, 270, 6), view("pharmacy_zz_nave", -3.6, 12.9, 270, 0), view("pharmacy_zz_near", 6.5, 11.4, 270, -4), view("pharmacy_zz_drawers", 5.9, 10.35, 0, -42), view("pharmacy_up", 6.6, 12.5, 270, -20, station=ST + "Ladder/Carriage/Station", use=True),
+    view("pharmacy_door", -5.4, 10.2, 252, -3), view("pharmacy_nave", -4.6, 13.0, 275, -2), view("pharmacy_wall", 5.0, 11.98, 270, 4), view("pharmacy_drawers", 4.4, 11.0, 0, -8),
+    view("pharmacy_table", 3.4, 13.4, 0, -28), view("pharmacy_hatch", 0, 10.7, 0, -14), view("pharmacy_west", -.3, 13.0, 75, -8),
+    view("pharmacy_card", 3.85, 13.0, 0, -20, station=ST + "Cards/Station", use=True), view("pharmacy_type", -2.9, 13.4, 180, -20, station=ST + "Typewriter/Station", use=True),
+    view("pharmacy_step_weigh", 5.0, 13.6, 180, -20, station=ST + "Bench/Station", use=True, call=["moment", "charcoal", 0, 2.6]),
+    view("pharmacy_zz_fill", 5.0, 13.6, 180, -20, station=ST + "Bench/Station", call=["moment", "finished"]), view("pharmacy_zz_wall", 4.6, 11.98, 270, 6),
 ]

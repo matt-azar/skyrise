@@ -10,9 +10,9 @@ const TOP := 2.4
 const FAST := 3.5
 const STROKE := 0.45 ## The part of each stroke with hands on the rims.
 const REMARKS: Dictionary[int, String] = {
-	120: "Went 120 meters without getting up.",
-	400: "Has taken the wheelchair round the hospital. Twice.",
-	1000: "One kilometer by wheelchair. Asked for a horn.",
+	120: "Used the wheelchair for 120 meters.",
+	400: "Used the wheelchair for 400 meters.",
+	1000: "Used the wheelchair for 1,000 meters.",
 }
 
 var _wheels: Array[Node3D] = []
@@ -172,7 +172,7 @@ func _moved(far: float, turned: float) -> void:
 	for mark: int in REMARKS:
 		if before < mark and before + absf(far) >= mark and hospital != null:
 			hospital.remark(REMARKS[mark])
-			Captions.say(self, "%d meters. That goes on your chart." % mark)
+			Captions.say(self, "%d meters by wheelchair, entered on your chart." % mark)
 
 
 func _show_counter() -> void:

@@ -32,7 +32,7 @@ func begin() -> void:
 
 
 func hint() -> String:
-	return "Click where the light is, or press [E]  Dab on glue" if dabs < DABS.size() else "Hold the button or [E]  Hold the wing on"
+	return "Click where the light is, or press [E]  Dab on glue" if dabs < DABS.size() else "Hold the button or [E]  Hold the wing for five seconds"
 
 
 func aimed(from: Vector3, way: Vector3) -> void:
@@ -47,8 +47,6 @@ func press(down: bool, by_hand: bool) -> void:
 	var there := toy.transform * DABS[dabs]
 	if not by_hand or Vector2(aim.x - there.x, aim.y - there.y).length() < 0.06:
 		dab()
-	else:
-		say("Not there. He uses that part.")
 
 
 func dab() -> void:
@@ -77,10 +75,9 @@ func tick(delta: float) -> void:
 			if int(held) + 1 > _count and _count < 5:
 				_count = int(held) + 1
 				sound(P + "tock", Vector3(0, 0.2, 0), -10.0, 0.9 + _count * 0.05)
-				say(["One.", "Two.", "Three. He is counting too.", "Four.", "Five."][_count - 1])
 	elif _wing < 1.0:
 		if _wing <= 0.0:
-			say("It slides. So does he. Once more, and hold on.")
+			say("The wing slipped. Hold it for five seconds.")
 			held = 0.0
 			_count = 0
 			sound(P + "puff", Vector3.ZERO, -8.0)

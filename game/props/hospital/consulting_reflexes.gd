@@ -71,7 +71,7 @@ func _ready() -> void:
 			return
 		sound("hospital_consulting_pat", _hammer.position, -14.0, 1.2)
 		Hands.of(player).take(HospitalConsultingHammer.new()))
-	Hospital.listen_to(self, "loop_hospital_consulting_chronoscope", "A hundredth of a second, over and over.")
+	Hospital.listen_to(self, "loop_hospital_consulting_chronoscope", "A clockwork motor.")
 
 
 func _begin() -> void:
@@ -152,8 +152,8 @@ func _stop() -> void:
 		average += time / TRIES
 	_lines[TRIES].text = "=   %.3f" % average
 	write_on_chart("reflexes", result())
-	say("reflexes_quick" if average < 0.27 else ("reflexes_fair" if average < 0.5 else "reflexes_slow"))
-	_station.say_hint("[Esc]  Leave. The hammer is for your own knee.")
+	say("done")
+	_station.say_hint("[Esc]  Leave")
 
 
 func result() -> String:
@@ -162,7 +162,7 @@ func result() -> String:
 	for time: float in times:
 		average += time / times.size()
 		best = minf(best, time)
-	return "%.3f of a second to a light. Best %.3f" % [average, best]
+	return "Average %.3f seconds. Best %.3f" % [average, best]
 
 
 func _glow(now: bool) -> void:

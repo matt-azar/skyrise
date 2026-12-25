@@ -43,6 +43,7 @@ var _boiled := 0.0
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	_make_burner()
 	_make_bottles()
 	_make_rack()
@@ -50,7 +51,7 @@ func _ready() -> void:
 	_station.field_of_view = 47.0
 	_station.began.connect(_say_hint)
 	_station.pressed.connect(_on_pressed)
-	Hospital.listen_to(_flask, "loop_hospital_lab_boil", "Small, busy, and pleased with itself.")
+	Hospital.listen_to(_flask, "loop_hospital_lab_boil", "Boiling water.")
 	set_process(false)
 	_show(true)
 
@@ -80,10 +81,10 @@ func pour(which: int) -> void:
 	if _busy:
 		return
 	if filled == 0 and which != 1:
-		Captions.say(self, "Cabbage water first. It does the talking.", 3.0)
+		Captions.say(self, "Add cabbage water first.", 3.0)
 		return
 	if filled >= FULL:
-		Captions.say(self, "Full. Fill a tube, boil some off, or pour it away.", 3.0)
+		Captions.say(self, "The flask is full.", 3.0)
 		return
 	_busy = true
 	var bottle := _bottles[which]
@@ -118,7 +119,7 @@ func fill_tube() -> void:
 		return
 	var which := shade()
 	if rack[which]:
-		Captions.say(self, "There is a %s one already." % NAMES[which], 2.5)
+		Captions.say(self, "The %s tube is already filled." % NAMES[which], 2.5)
 		return
 	rack[which] = true
 	filled -= 1
@@ -158,8 +159,7 @@ func _finish() -> void:
 		await get_tree().create_timer(0.17, false).timeout
 	var hospital := Hospital.of(self)
 	if hospital != null and not finished:
-		hospital.remark("Got every color there is out of one cabbage.")
-		hospital.page("hospital_lab/rainbow")
+		hospital.remark("Made seven colors with cabbage water.")
 	finished = true
 
 

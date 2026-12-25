@@ -3,44 +3,32 @@
     "name": "Miss Vale's notebook", "style": "letter", "size": [0.2, 0.26],
     "pages": [[
       { "title": "Night Book" }, { "small": "O. Vale, Laboratory. Hale Memorial." }, { "line": true },
-      { "hand": "4:02  Rack in from the ward. Ten tubes, and one more labeled with today's date. Whoever you are, that one is yours. It didn't hurt." },
-      { "gap": 8 }, { "hand": "4:09  Grains on the left mean A. Grains on the right mean B. Both, both. Neither, O. I tell everyone and everyone forgets. That is why I like it here." }
+      { "hand": "Ten blood samples from the ward, to be typed before morning." },
+      { "gap": 8 }, { "columns": [["Grains", "Type"], ["Left only", "A"], ["Right only", "B"], ["Both", "AB"], ["Neither", "O"]] }
     ], [
-      { "title": "Residents" }, { "line": true },
-      { "hand": "Harold took a prize for roundness, then threw it away to be a cat for Dolores. No. That was Dolores." },
-      { "gap": 8 }, { "hand": "They do better if you talk to them. I have two dishes that prove it and one that was not spoken to, and I am sorry, Mr. Pemberton." },
-      { "gap": 8 }, { "hand": "They never do anything while you look. Go and have your tea.", "color": "7a2a22" }
+      { "title": "Centrifuge" }, { "line": true },
+      { "hand": "Place tubes opposite each other, or three evenly spaced. It stops if the load is uneven." },
+      { "gap": 8 }, { "title": "Incubator" }, { "line": true },
+      { "hand": "Read all six dishes at 48 hours. Keep at 98.6 degrees." }
     ], [
-      { "title": "The Centrifuge" }, { "line": true },
-      { "hand": "Weight across from weight, or three evenly round. Then say please. It isn't superstition. I kept a table." },
-      { "gap": 8 }, { "columns": [["", "Sang", "Sulked"], ["Asked", "41", "0"], ["Told", "3", "38"]] }
-    ], [
-      { "title": "Bed 9" }, { "line": true },
-      { "hand": "Ran it four times. No A, no B, nothing I have a letter for. The cells line up in rows and wait." },
-      { "gap": 8 }, { "hand": "Last night, 38. Tonight, 39." },
-      { "gap": 8 }, { "hand": "Not ill, whatever it is. Only counting. Wrote WELL in the box and sent up warm milk.", "color": "7a2a22" }
-    ], [
-      { "title": "Slide 10" }, { "line": true },
-      { "hand": "It was in the box when I came. No label but the mark. I thought it was a crumb." },
-      { "gap": 8 }, { "hand": "Try it with the strongest lens and hold quite still. Then turn off your lamp and count three." },
-      { "gap": 8 }, { "hand": "I waved. It seemed rude not to." }
+      { "title": "Microscope" }, { "line": true },
+      { "columns": [["Slide", "Light"], ["Snow crystal", "Dark field"], ["Salt and sugar", "Polarized"], ["Vitamin C", "Polarized"]] },
+      { "gap": 8 }, { "hand": "Ten slides in the box. I have records for nine." }
     ]]
   },
   "please": {
-    "name": "the note on the bench", "style": "note", "size": [0.15, 0.17],
+    "name": "a note on the bench", "style": "note", "size": [0.15, 0.17],
     "pages": [[
-      { "title": "While I'm out" },
-      { "text": "Touch everything. Wash the glass. Feed Dr. Pym if he asks, and he will ask.", "points": 44 },
-      { "text": "The sandwich in the icebox is yours if you are hungry. O. Vale", "points": 44 }
+      { "text": "I am on the ward until five. Please wash any glass you use.", "points": 44 },
+      { "text": "There is a sandwich in the icebox if you are hungry, and lettuce for Dr. Pym. O. Vale", "points": 44 }
     ]]
   },
   "pym": {
-    "name": "Dr. Pym's certificate", "style": "letter", "size": [0.24, 0.2],
+    "name": "a card about Dr. Pym", "style": "letter", "size": [0.24, 0.2],
     "pages": [[
-      { "title": "Dr. Pym", "center": true, "points": 32 }, { "small": "Guinea pig", "center": true }, { "line": true },
-      { "text": "Came for one afternoon in 1949, to be weighed. He was weighed. He retired the same day, with honors.", "points": 27, "center": true },
-      { "text": "He likes lettuce, a scratch behind the ears, and the sound of the icebox.", "points": 27, "center": true },
-      { "hand": "Weight: a secret.  O.V.", "points": 40, "center": true }
+      { "title": "Dr. Pym", "center": true, "points": 32 }, { "small": "Guinea pig, laboratory pet", "center": true }, { "line": true },
+      { "columns": [["Arrived", "March 1949"], ["Weight", "980 g"], ["Food", "Hay, lettuce"], ["Water", "Change daily"]] },
+      { "text": "He may be petted. Please do not wake him.", "points": 27, "center": true }
     ]]
   }
 }

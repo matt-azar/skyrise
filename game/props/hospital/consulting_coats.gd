@@ -1,10 +1,7 @@
 extends HospitalConsultingProp
-## The doctor's coat and hat on their stand. His pockets are a fair account of him.
+## The doctor's coat and hat on their stand, with things in the pockets.
 
-const POCKETS: Array[String] = [
-	"A magnifying glass, to look for his glasses.", "Two tickets to a concert in 1949. He was called away.", "A note in his own hand. It may say “bread.”",
-	"Four peppermints, for Miss Moss.", "A map of the hospital, drawn from memory. It has one room too many.", "Nothing. Then, on second thought, a button.",
-]
+const POCKETS: Array[String] = ["A magnifying glass.", "Two concert tickets, dated March 4, 1949.", "Four peppermints.", "A thermometer in its case."]
 
 var _next := 0
 
@@ -14,4 +11,3 @@ func _ready() -> void:
 		sound("rustle", Vector3(0, 1.0, 0.2), -10.0, 1.1)
 		Captions.say(self, POCKETS[_next % POCKETS.size()])
 		_next += 1)
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_books", "Something in the lining, folded twice.")

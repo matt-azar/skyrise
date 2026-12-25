@@ -5,23 +5,6 @@ extends Prop
 ## a place for knees. The bench itself is in the prop's data.
 
 ## What a drawer holds, and what there is to say about it.
-const FINDS: Dictionary[String, String] = {
-	"corks": "Corks, by size. One is from champagne.",
-	"labels": "Blank labels. The top one says: this is a label.",
-	"pencils": "Pencils. Every one has been chewed by a scientist.",
-	"glass": "Glass rods, asleep in cotton wool.",
-	"biscuits": "Ginger biscuits, under H for Hungry.",
-	"tubing": "Rubber tubing, enough to reach the roof.",
-	"spoons": "Spoons. For chemicals, except this one, which is for sugar.",
-	"photograph": "Everybody on the night shift, in 1951. One of them moved.",
-	"thermometers": "Four thermometers. They do not agree.",
-	"marbles": "Marbles. The label says: atoms.",
-	"gloves": "Gloves, left. The right ones are in Surgery.",
-	"cards": "A hand of cards, face down. It would be rude.",
-	"tickets": "Elevator tickets. There were never elevator tickets.",
-	"string": "String too short to use. It says so.",
-	"stamps": "Four stamps, all with one corner missing.",
-}
 const TOP := 0.855
 const FOOT := 0.1
 const DEEP := 0.44
@@ -39,6 +22,7 @@ var _found: Array[String] = []
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	var total := 0.0
 	for bay: String in bays.split(" "):
 		total += bay.substr(1).to_float()
@@ -69,8 +53,8 @@ func restore(state: Variant) -> void:
 func _drawer(at: Vector3, size: Vector2, what: String) -> void:
 	var slide := pivot(at)
 	part(HospitalLab.joined([
-		[Blocks.rounded_mesh(Vector3(size.x, size.y, 0.02), 0.004, "hospital_birch"), Vector3(0, 0, 0.01)],
-		[Shapes.sphere(Vector3(0.1, 0.032, 0.04), Blocks.material(HospitalLab.STEEL), 14), Vector3(0, 0.01, 0.022)],
+		[Blocks.box_mesh(Vector3(size.x, size.y, 0.02), "hospital_birch"), Vector3(0, 0, 0.01)],
+		[Shapes.sphere(Vector3(0.1, 0.032, 0.04), Blocks.material(HospitalLab.STEEL), 8), Vector3(0, 0.01, 0.022)],
 		[Blocks.box_mesh(Vector3(0.07, 0.026, 0.001), HospitalLab.PAPER), Vector3(0, 0.055, 0.0206)],
 	]), Vector3.ZERO, slide)
 	var index := _slides.size()
@@ -112,8 +96,6 @@ func _move(index: int, now: bool, instant := false) -> void:
 		sound("cupboard_open" if now else "cupboard_close", slide.position, -12.0)
 	else:
 		sound("drawer_open" if now else "drawer_close", slide.position, -12.0, randf_range(0.95, 1.06))
-		if now:
-			Captions.say(self, FINDS.get(_found[index], ""), 3.5)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(slide, path, to, 0.35)
 
 

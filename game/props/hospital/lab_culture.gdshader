@@ -8,7 +8,6 @@ uniform float grown = 1.0;
 uniform vec4 color : source_color = vec4(0.9, 0.6, 0.3, 1.0);
 uniform vec4 agar : source_color = vec4(0.82, 0.62, 0.30, 1.0);
 uniform float seed = 0.0;
-uniform float pleased = 0.0;
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -27,13 +26,9 @@ float fur(vec2 uv) {
 	vec2 at = clamp((uv - 0.5) * 1.12 + 0.5, 0.004, 0.996);
 	at += 0.006 * vec2(noise(uv * 26.0 + seed), noise(uv * 26.0 + seed + 9.0)) - 0.003;
 	float want = texture(shapes, (vec2(float(cell % 4), float(cell / 4)) + at) / 4.0).r;
-	float need = mix(0.97, 0.42, grown) + 0.2 * (noise(uv * 34.0 + seed * 3.0) - 0.5) - 0.05 * pleased;
+	float need = mix(0.97, 0.42, grown) + 0.2 * (noise(uv * 34.0 + seed * 3.0) - 0.5);
 	float body = smoothstep(need, need + 0.2, want);
-	// A few strays that did not get the message.
-	vec2 p = uv * 9.0 + seed;
-	vec2 home = floor(p);
-	float dot_here = step(0.94, hash(home)) * smoothstep(0.24, 0.1, length(fract(p) - 0.5)) * smoothstep(0.46, 0.4, length(uv - 0.5)) * grown;
-	return max(body, dot_here * 0.8);
+	return body;
 }
 
 void fragment() {
@@ -52,6 +47,6 @@ void fragment() {
 		discard;
 	}
 	ALBEDO = clamp(c, 0.0, 1.0);
-	EMISSION = clamp(c, 0.0, 1.0) * (0.16 + 0.2 * pleased);
+	EMISSION = clamp(c, 0.0, 1.0) * (0.16);
 	ROUGHNESS = mix(0.18, 0.9, smoothstep(0.02, 0.3, h));
 }

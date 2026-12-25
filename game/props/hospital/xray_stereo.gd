@@ -29,7 +29,7 @@ func _ready() -> void:
 		lens.rotation.x = PI / 2.0
 		cylinder(0.018, 0.03, Vector3(side * 0.137, 0.29, -0.05), "#b58a3e r0.32 m0.85").rotation.z = PI / 2.0
 	rounded(Vector3(0.12, 0.032, 0.002), 0.001, Vector3(0, 0.225, 0.0715), "#ece4cc r0.9")
-	words("BOTH EYES, PLEASE", 0.011, Vector3(0, 0.225, 0.0732), Color("2a2420"), "sign")
+	words("STEREOSCOPE", 0.011, Vector3(0, 0.225, 0.0732), Color("2a2420"), "sign")
 	Blocks.add_shape(self, "Solid", Vector3(0.25, 0.4, 0.26), Vector3(0, 0.2, -0.03))
 	# What is seen inside, far from everything, only while someone looks
 	_hood = pivot(Vector3(0, 0.30, -0.05))
@@ -62,7 +62,7 @@ func _ready() -> void:
 
 func _load() -> void:
 	_paint.set_shader_parameter(&"tau", HospitalXrayFilm.texture("stereo_" + VIEWS[shown]))
-	_station.say_hint(["A hand, with a ring", "A shell, with nobody in it", "An alarm clock", "A ship in a bottle"][shown] + "     [A] [D]  Lean     [W] [S]  The next picture")
+	_station.say_hint(["A hand", "A nautilus shell", "An alarm clock", "A ship in a bottle"][shown] + "     [A] [D]  Lean     [W] [S]  The next picture")
 
 
 func _key(event: InputEvent) -> void:

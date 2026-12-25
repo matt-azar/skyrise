@@ -1,7 +1,7 @@
 extends HospitalXrayProp
-## Walter Pike's wire recorder, where he says what he saw.
+## Walter Pike's wire recorder, with his messages for the day staff.
 
-const LINES := 5
+const LINES := 3
 
 var line := 0
 
@@ -31,7 +31,7 @@ func _ready() -> void:
 	for i: int in 9:
 		box(Vector3(0.10, 0.003, 0.002), Vector3(-0.08, 0.02 + i * 0.007, 0.1305), "#2a0c08 r0.6")
 	rounded(Vector3(0.11, 0.026, 0.002), 0.001, Vector3(0.08, 0.05, 0.131), "#ece4cc r0.9")
-	words("PIKE. PRIVATE.\nPLAY IT IF YOU LIKE.", 0.0085, Vector3(0.08, 0.05, 0.1325), Color("2a2420"), "typed").line_spacing = -8.0
+	words("W. PIKE\nX-RAY DEPT.", 0.0085, Vector3(0.08, 0.05, 0.1325), Color("2a2420"), "typed").line_spacing = -8.0
 	_eye = StandardMaterial3D.new()
 	_eye.albedo_color = Color("40100a")
 	_eye.emission_enabled = true

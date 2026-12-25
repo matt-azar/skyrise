@@ -1,5 +1,5 @@
 extends HospitalConsultingProp
-## Lionel, who hangs from a hook in his skull and is better company than he looks. Shake
+## A teaching skeleton on a stand, tagged LIONEL. Shake
 ## his hand, or move his arms, his knee and his head. He stays as he is left.
 
 const BONE := "#e4d8b8 r0.5"
@@ -8,7 +8,6 @@ const NECK := 1.5
 const HIP := 0.92
 ## Degrees: shoulder out to the side, shoulder forward, elbow.
 const ARMS: Array[Vector3] = [Vector3(7, 0, 10), Vector3(122, 8, 42), Vector3(12, 58, 118), Vector3(46, -14, 96), Vector3(84, 4, 4), Vector3(16, 92, 6)]
-const ARM_WORDS: Array[String] = ["At ease.", "Good evening.", "He'll think about it.", "Well?", "That way to the laboratory.", "After you."]
 const HEADS: Array[Vector2] = [Vector2(0, 0), Vector2(38, 0), Vector2(14, 16), Vector2(-34, -6)] ## Turned, and nodding.
 const KNEES: Array[Vector2] = [Vector2(0, 0), Vector2(38, 64), Vector2(12, 40)]
 
@@ -37,7 +36,7 @@ func _ready() -> void:
 		_knee_at = (_knee_at + 1) % KNEES.size()
 		_rattle()
 		_pose(0.45))
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_hollow", "Nothing at all. Then, very quietly, nothing again.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_hollow", "No sound.")
 	_pose(0.0)
 
 
@@ -45,7 +44,6 @@ func move_arm(side: int) -> void:
 	_arms[side] = (int(_arms[side]) + 1) % ARMS.size()
 	_rattle()
 	_pose(0.5)
-	Captions.say(self, ARM_WORDS[_arms[side]])
 
 
 func shake() -> void:
@@ -63,7 +61,6 @@ func shake() -> void:
 	var chatter := create_tween()
 	chatter.tween_property(_jaw, ^"rotation:x", 0.24, 0.2)
 	chatter.tween_property(_jaw, ^"rotation:x", 0.04, 0.6).set_trans(Tween.TRANS_BOUNCE)
-	Captions.say(self, ["A cool, dry, confident handshake.", "His tag says LIONEL. PLEASE DO NOT TIP.", "He has excellent bones."].pick_random())
 	await tween.finished
 	_shaking = false
 

@@ -377,7 +377,8 @@
       {"size": [0.01, 0.02, 0.01], "at": [-0.2, 0, 0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.01, 0.02, 0.01], "at": [0.2, 0, -0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
       {"size": [0.01, 0.02, 0.01], "at": [0.2, 0, 0.185], "material": "#1c1a19 r0.8", "radius": 0.016, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.02, 0]], "sides": 8},
-      {"size": [0.068, 0.12, 0.068], "at": [0.1, 0.76, 0.08], "material": "#dcecf0 r0.05 a0.35", "solid": false, "shape": "lathe", "points": [[0, 0], [0.028, 0], [0.034, 0.12], [0.031, 0.12], [0.026, 0.006], [0, 0.006]], "sides": 20}
+      {"size": [0.068, 0.12, 0.068], "at": [0.1, 0.76, 0.08], "material": "#dcecf0 r0.05 a0.35", "solid": false, "shape": "lathe", "points": [[0, 0], [0.028, 0], [0.034, 0.12], [0.031, 0.12], [0.026, 0.006], [0, 0.006]], "sides": 20},
+      {"size": [0.01, 0.072, 0.01], "at": [0.1, 0.767, 0.08], "material": "#f8f4ea r0.4", "radius": 0.026, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0, 0.072, 0]], "sides": 12}
     ]},
     "hospital_ward_stand_crane": {"merge": true, "script": "res://game/props/hospital/ward_stand.gd", "lods": true, "boxes": [
       {"size": [0.44, 0.76, 0.42], "at": [0, 0, 0], "material": "none"},
@@ -411,8 +412,6 @@
     "hospital_ward_curtain": {"script": "res://game/props/hospital/ward_curtain.gd", "boxes": [
     ]},
     "hospital_ward_blind": {"script": "res://game/props/hospital/ward_blind.gd", "boxes": [
-    ]},
-    "hospital_ward_ivy": {"script": "res://game/props/hospital/ward_ivy.gd", "boxes": [
     ]},
     "hospital_ward_call": {"merge": true, "script": "res://game/props/hospital/ward_call.gd", "boxes": [
       {"size": [0.13, 0.3, 0.02], "at": [0, -0.12, 0.01], "material": "#ece9de r0.22", "solid": false},
@@ -1094,6 +1093,52 @@
       {"size": [0.11, 0.05, 0.01], "at": [0.17, 0.02, 0.08], "material": "#ece9de r0.22", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.036, 0.05, 0], [0.055, 0.045, 0], [0.055, 0.02, 0], [0.034, 0.016, 0]], "sides": 6},
       {"size": [0.076, 0.06, 0.076], "at": [0.27, 0.02, 0.085], "material": "#ece9de r0.22", "solid": false, "shape": "lathe", "points": [[0, 0], [0.022, 0], [0.034, 0.012], [0.038, 0.06], [0.036, 0.06], [0.031, 0.014], [0, 0.008]], "sides": 16},
       {"size": [0.11, 0.05, 0.01], "at": [0.27, 0.02, 0.085], "material": "#ece9de r0.22", "radius": 0.004, "solid": false, "shape": "tube", "points": [[0.036, 0.05, 0], [0.055, 0.045, 0], [0.055, 0.02, 0], [0.034, 0.016, 0]], "sides": 6}
+    ]},
+    "hospital_ward_runner": {"merge": true, "boxes": [
+      {"size": [2.5, 0.003, 7.6], "at": [0, 0, 0], "material": "#17307f r0.98", "solid": false},
+      {"size": [2.3, 0.005, 7.4], "at": [0, 0, 0], "material": "#c9b98c r0.98", "solid": false},
+      {"size": [2.22, 0.007, 7.32], "at": [0, 0, 0], "material": "#1b2c66 r0.98", "solid": false},
+      {"size": [0.03, 0.009, 6.9], "at": [-0.95, 0, 0], "material": "#c9b98c r0.98", "solid": false},
+      {"size": [0.03, 0.009, 6.9], "at": [0.95, 0, 0], "material": "#c9b98c r0.98", "solid": false}
+    ]},
+    "hospital_ward_flowers": {"merge": true, "lods": true, "boxes": [
+      {"size": [0.9, 0.72, 0.9], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "cylinder"},
+      {"size": [0.9, 0.03, 0.9], "at": [0, 0.7, 0], "material": "hospital_birch", "solid": false, "shape": "cylinder"},
+      {"size": [0.09, 0.66, 0.09], "at": [0, 0.04, 0], "material": "hospital_birch", "solid": false, "shape": "cylinder"},
+      {"size": [0.5, 0.04, 0.5], "at": [0, 0, 0], "material": "hospital_birch", "solid": false, "shape": "cylinder"},
+      {"size": [0.18, 0.23, 0.18], "at": [0, 0.73, 0], "material": "#17307f r0.22", "solid": false, "shape": "lathe", "points": [[0, 0], [0.05, 0], [0.085, 0.05], [0.09, 0.11], [0.05, 0.19], [0.065, 0.23], [0.055, 0.23], [0.042, 0.19], [0, 0.1]]},
+      {"size": [0.1, 0.17, 0.01], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.0175, 0.102, 0], [0.05, 0.17, 0]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [0.05, 1.07, 0], "material": "#f3efe2 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.1357, 0.205, 0.1243], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.0237, 0.123, 0.0217], [-0.0678, 0.205, 0.0621]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [-0.0678, 1.105, 0.0621], "material": "#2a56a0 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.05, 0.015, 0.1], "at": [-0.0475, 1.0225, 0.0435], "material": "#3f6a3a r0.8", "solid": false, "shape": "sphere", "sides": 6},
+      {"size": [0.0234, 0.24, 0.267], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.0041, 0.144, -0.0467], [0.0117, 0.24, -0.1335]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [0.0117, 1.14, -0.1335], "material": "#d8a838 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.1046, 0.275, 0.1365], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.0183, 0.165, 0.0239], [0.0523, 0.275, 0.0683]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [0.0523, 1.175, 0.0683], "material": "#f3efe2 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.05, 0.015, 0.1], "at": [0.0366, 1.0575, 0.0478], "material": "#3f6a3a r0.8", "solid": false, "shape": "sphere", "sides": 6},
+      {"size": [0.2521, 0.17, 0.0446], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.0441, 0.102, -0.0078], [-0.126, 0.17, -0.0223]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [-0.126, 1.07, -0.0223], "material": "#f3efe2 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.1856, 0.205, 0.118], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.0325, 0.123, -0.0207], [0.0928, 0.205, -0.059]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [0.0928, 1.105, -0.059], "material": "#2a56a0 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.05, 0.015, 0.1], "at": [0.065, 1.0225, -0.0413], "material": "#3f6a3a r0.8", "solid": false, "shape": "sphere", "sides": 6},
+      {"size": [0.0322, 0.24, 0.1197], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.0056, 0.144, 0.021], [-0.0161, 0.24, 0.0599]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [-0.0161, 1.14, 0.0599], "material": "#d8a838 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.0958, 0.275, 0.1846], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.0168, 0.165, -0.0323], [-0.0479, 0.275, -0.0923]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [-0.0479, 1.175, -0.0923], "material": "#f3efe2 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.05, 0.015, 0.1], "at": [-0.0335, 1.0575, -0.0646], "material": "#3f6a3a r0.8", "solid": false, "shape": "sphere", "sides": 6},
+      {"size": [0.2743, 0.17, 0.1002], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.048, 0.102, 0.0175], [0.1371, 0.17, 0.0501]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [0.1371, 1.07, 0.0501], "material": "#f3efe2 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.1812, 0.205, 0.0747], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.0317, 0.123, 0.0131], [-0.0906, 0.205, 0.0374]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [-0.0906, 1.105, 0.0374], "material": "#2a56a0 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.05, 0.015, 0.1], "at": [-0.0634, 1.0225, 0.0262], "material": "#3f6a3a r0.8", "solid": false, "shape": "sphere", "sides": 6},
+      {"size": [0.0679, 0.24, 0.1449], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.0119, 0.144, -0.0254], [0.0339, 0.24, -0.0724]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [0.0339, 1.14, -0.0724], "material": "#d8a838 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.0729, 0.275, 0.2328], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [0.0128, 0.165, 0.0407], [0.0365, 0.275, 0.1164]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [0.0365, 1.175, 0.1164], "material": "#f3efe2 r0.8", "solid": false, "shape": "sphere", "sides": 8},
+      {"size": [0.05, 0.015, 0.1], "at": [0.0255, 1.0575, 0.0815], "material": "#3f6a3a r0.8", "solid": false, "shape": "sphere", "sides": 6},
+      {"size": [0.128, 0.17, 0.0743], "at": [0, 0.92, 0], "material": "#3f6a3a r0.8", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 0, 0], [-0.0224, 0.102, -0.013], [-0.064, 0.17, -0.0371]], "sides": 5},
+      {"size": [0.07, 0.05, 0.07], "at": [-0.064, 1.07, -0.0371], "material": "#f3efe2 r0.8", "solid": false, "shape": "sphere", "sides": 8}
     ]}
   }
 }

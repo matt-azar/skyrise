@@ -281,5 +281,5 @@ VIEWS = [
     view("consulting_booth", 10.6, 3.2, 205, -8), view("consulting_scale", 14.1, 3.5, 180, -8), view("consulting_couch", 15.3, 3.5, 215, -10),
     view("consulting_shelves", 14.7, 1.2, 0, -14),
     using("hearing_use", "ConsultingHearing", fov=52), using("pressure_use", "ConsultingPressure", fov=54), using("measure_use", "ConsultingMeasure", fov=58), using("desk_use", "ConsultingDesk", fov=48), using("torso_use", "ConsultingTorso", fov=50),
-    using("eyes_e", "ConsultingEyes", call=["show_phase", "letters"], fov=2.6), using("eyes_last", "ConsultingEyes", call=["show_phase", "last"], fov=1.9), using("eyes_plate", "ConsultingEyes", call=["show_phase", "plates"], fov=34),
+    using("eyes_e", "ConsultingEyes", call=["show_phase", "letters"], fov=2.6), using("eyes_plate", "ConsultingEyes", call=["show_phase", "plates"], fov=34),
 ]

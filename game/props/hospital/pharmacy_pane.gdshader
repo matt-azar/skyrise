@@ -21,7 +21,7 @@ void fragment() {
 	if (about.y < 0.5) {
 		vec2 off = (UV - vec2(0.5, 0.62)) * vec2(1.0, 1.1);
 		float glow = exp(-dot(off, off) * 3.6);
-		color = mix(tint.rgb, vec3(1.0, 0.86, 0.62), 0.45 * about.x) * (0.035 + about.x * (0.12 + 0.75 * glow));
+		color = mix(tint.rgb, vec3(1.0, 0.86, 0.62), 0.12 * about.x) * (0.035 + about.x * (0.1 + 0.6 * glow));
 	} else {
 		vec2 spot = vec2(UV.x * 2.0 - 1.0, 1.0 - UV.y);
 		float away = length(spot);

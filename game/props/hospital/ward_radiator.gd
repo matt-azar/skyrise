@@ -17,7 +17,7 @@ func _ready() -> void:
 		sound("hotel_tap_squeak", _valve.position, -14.0, 0.8)
 		if is_open:
 			sound("aquarium_knock", Vector3(0, 0.4, 0), -18.0))
-	Hospital.listen_to(self, "loop_water_tap", "Hot water, going round the whole building and coming back.")
+	Hospital.listen_to(self, "loop_water_tap", "Hot water in the pipes.")
 	Blocks.light_from_probes(self)
 	_turn(true)
 

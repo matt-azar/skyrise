@@ -11,8 +11,7 @@ const ROOM := Rect2(-19.7, 3.4, 11.4, 11.2) ## It stays on the ward.
 ## The library cart's books, which can be looked into.
 @export var books := false
 
-const BOOKS: Array[String] = ["\"The Lighthouse Keeper's Cat.\" Due back Thursday. It does not say which.", "\"Knots, and When to Leave Them.\" A good one for the small hours.",
-		"\"A Short History of Soup.\" Four hundred pages.", "\"The Elevator Murders.\" Somebody has penciled, on page one: it was the stairs.", "\"Birds of the Upper Stories.\" The pigeon has eleven pages."]
+const BOOKS: Array[String] = ["\"The Lighthouse Keeper's Cat\"", "\"Knots for Beginners\"", "\"A Short History of Soup\"", "\"The Elevator Murders\"", "\"Birds of New York\""]
 
 var _speed := 0.0
 var _book := 0
@@ -26,8 +25,7 @@ func _ready() -> void:
 	handle("Push " + title, size + Vector3(0.05, -0.02, 0.05), Vector3(0, size.y / 2.0, 0), push)
 	if mints:
 		handle("Take a peppermint", Vector3(0.16, 0.12, 0.16), Vector3(0.24, size.y + 0.05, 0.08), func(player: Player) -> void:
-			Sounds.play(player.camera, "pier_food_paper", Vector3(0, -0.1, -0.3), -14.0)
-			Captions.say(self, "For staff, says the bowl. It does not say which staff.", 3.0))
+			Sounds.play(player.camera, "pier_food_paper", Vector3(0, -0.1, -0.3), -14.0))
 	if books:
 		handle("Look at a book", Vector3(0.24, 0.16, 0.26), Vector3(-0.2, size.y + 0.07, 0), func(_player: Player) -> void:
 			sound("page", Vector3(0, 1, 0), -10.0)

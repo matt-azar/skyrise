@@ -39,19 +39,19 @@ static func base_id(id: String) -> String:
 static func title(id: String) -> String:
 	if id.is_empty():
 		return "a blank film"
-	return id.get_slice("/", 1) if "/" in id else String(info(id).get("title", "somebody"))
+	return id.get_slice("/", 1) if "/" in id else String(info(id).get("title", "patient"))
 
 
 static func caption(id: String, look: Dictionary = {}) -> String:
 	if id.is_empty():
-		return "Nobody took a picture on this one."
+		return "Unexposed film."
 	if float(look.get("fog", 0.0)) > 0.3:
-		return "Fogged. It saw the light before anybody saw it."
+		return "The film is fogged."
 	var off := judge(look)
 	if off < 0:
-		return "Too pale. More light next time."
+		return "Underexposed."
 	if off > 0:
-		return "Too dark. Less light next time."
+		return "Overexposed."
 	return String(info(id).get("caption", ""))
 
 
@@ -84,15 +84,12 @@ static func apply(film: ShaderMaterial, id: String, look: Dictionary) -> void:
 	var aim: Array = look.get("aim", [0.0, 0.0])
 	film.set_shader_parameter(&"aim", Vector2(float(aim[0]), float(aim[1])))
 	if id == "tower":
-		light_window(film, int(look.get("floor", 30)))
+		light_window(film)
 
 
-## The brass tower's film has one lit window. It is on another floor each time.
-static func light_window(film: ShaderMaterial, storey: int) -> void:
-	var up := posmod(storey, 78) / 78.0
-	var side := float(posmod(storey * 37, 5)) / 4.0 - 0.5
-	var wide := 0.2 if up < 0.5 else (0.14 if up < 0.85 else 0.07)
-	film.set_shader_parameter(&"window", Vector3(0.5 + side * wide, 0.83 - up * 0.78, 0.017))
+## The brass tower's film has one lit window.
+static func light_window(film: ShaderMaterial) -> void:
+	film.set_shader_parameter(&"window", Vector3(0.45, 0.5, 0.017))
 
 
 ## A film on a quad, its middle at the origin. Lit from behind unless `lit` is less.

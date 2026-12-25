@@ -18,6 +18,7 @@ var _made := false
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	_hinge = pivot(Vector3(0.35, 0.9, 0.3))
 	var parts: Array[Array] = [
 		[Blocks.rounded_mesh(DOOR, 0.03, HospitalLab.ENAMEL), Vector3(-0.35, 0, 0.035)],
@@ -30,11 +31,11 @@ func _ready() -> void:
 	part(HospitalLab.joined(parts), Vector3.ZERO, _hinge)
 	words("POLAR CHIEF", 0.026, Vector3(-0.35, 0.44, 0.0765), Color("ece9de"), "sign", _hinge)
 	box(Vector3(0.24, 0.13, 0.001), Vector3(-0.33, 0.24, 0.0712), HospitalLab.PAPER, _hinge)
-	words("If it has a name on it,\nit is supper.\nIf it has a number on it,\nit is not.   O. Vale", 0.023, Vector3(-0.33, 0.24, 0.0724), HospitalLab.BLUE_INK, "hand", _hinge).line_spacing = -20.0
+	words("Food on the top shelf only.\nLabel everything.\nO. Vale", 0.023, Vector3(-0.33, 0.24, 0.0724), HospitalLab.BLUE_INK, "hand", _hinge).line_spacing = -20.0
 	_handle = handle("Open the icebox", DOOR + Vector3(0, 0, 0.05), Vector3(-0.35, 0, 0.045), func(_player: Player) -> void: swing(not is_open), _hinge)
 	_hum = loop("loop_fridge", Vector3(0, 0.4, 0), -26.0, 5.0)
 	_hum.play()
-	Hospital.listen_to(_handle, "loop_fridge", "Somebody's supper, dreaming.")
+	Hospital.listen_to(_handle, "loop_fridge", "The compressor.")
 
 
 func capture() -> Dictionary:
@@ -83,26 +84,21 @@ func _fill() -> void:
 		var way := TAU * i / 9.0
 		parts.append([Shapes.sphere(Vector3(0.1, 0.012, 0.075), Blocks.material("#6fa038 r0.7" if i % 2 == 0 else "#8cb850 r0.7"), 10), HospitalLab.turned(Vector3(0.15 + cos(way) * 0.045, 0.6 + 0.006 * (i % 3), sin(way) * 0.045), Vector3(38.0 * sin(way), -rad_to_deg(way), 34.0))])
 	part(HospitalLab.joined(parts), Vector3.ZERO)
-	_label("SOUP.\nKNOWN SOUP.", 0.013, Vector3(-0.06, 1.178, 0.069), -0.42)
-	_label("BEETS (C.)", 0.0125, Vector3(0.12, 1.18, 0.0475))
-	_label("CASS. I COUNTED THESE.", 0.0125, Vector3(-0.15, 0.857, 0.088))
-	_label("No. 4 is\nnot an egg.", 0.017, Vector3(-0.16, 0.548, 0.0765), 0.0, "hand")
+	_label("TOMATO SOUP", 0.013, Vector3(-0.06, 1.178, 0.069), -0.42)
+	_label("BEETS", 0.0125, Vector3(0.12, 1.18, 0.0475))
+	_label("CASS", 0.0125, Vector3(-0.15, 0.857, 0.088))
+	_label("For culture\nmedium", 0.017, Vector3(-0.16, 0.548, 0.0765), 0.0, "hand")
 	_bag = pivot(Vector3(0.15, 0.822, 0.0))
 	part(HospitalLab.joined([
 		[Blocks.rounded_mesh(Vector3(0.15, 0.2, 0.09), 0.008, "#b08a58 r0.95"), Vector3(0, 0.1, 0)],
 		[Blocks.rounded_mesh(Vector3(0.152, 0.028, 0.014), 0.004, "#a07a48 r0.95"), Vector3(0, 0.207, 0.0)],
 		[Blocks.box_mesh(Vector3(0.12, 0.08, 0.001), HospitalLab.PAPER), Vector3(0, 0.105, 0.0458)],
 	]), Vector3.ZERO, _bag)
-	_label("MISS VALE.\nNOT A SAMPLE.", 0.0135, Vector3(0, 0.105, 0.0468), 0.0, "typed", _bag)
-	_inside.append(handle("Take Miss Vale's sandwich. She left a note that you may", Vector3(0.16, 0.22, 0.12), Vector3(0.15, 0.93, 0.02), _take_sandwich))
+	_label("O. VALE", 0.0135, Vector3(0, 0.105, 0.0468), 0.0, "typed", _bag)
+	_inside.append(handle("Take the sandwich", Vector3(0.16, 0.22, 0.12), Vector3(0.15, 0.93, 0.02), _take_sandwich))
 	_inside.append(handle("Take a lettuce leaf", Vector3(0.2, 0.14, 0.18), Vector3(0.15, 0.58, 0.0), func(player: Player) -> void:
 		Hands.of(player).take(_lettuce())
 		sound("greenhouse_rustle", Vector3(0.15, 0.6, 0), -12.0)))
-	_inside.append(handle("Consider the soup", Vector3(0.12, 0.2, 0.12), Vector3(-0.06, 1.22, 0.02), func(_player: Player) -> void:
-		Captions.say(self, "Tomato. Tested twice.", 3.0)))
-	_inside.append(handle("Look at egg no. 4", Vector3(0.2, 0.1, 0.16), Vector3(-0.16, 0.58, 0.0), func(_player: Player) -> void:
-		sound("hospital_lab_please", Vector3(-0.16, 0.6, 0), -14.0, 1.6)
-		Captions.say(self, "It is a little warm, for something in an icebox.", 3.5)))
 
 
 func _label(text: String, height: float, at: Vector3, lean := 0.0, font := "typed", parent: Node3D = self) -> void:
@@ -113,7 +109,7 @@ func _label(text: String, height: float, at: Vector3, lean := 0.0, font := "type
 
 func _take_sandwich(player: Player) -> void:
 	if not sandwich:
-		Captions.say(self, "Only the napkin is left. It says: you are welcome.", 3.5)
+		Captions.say(self, "The bag is empty.", 2.5)
 		return
 	sandwich = false
 	sound("moby_hold_paper", Vector3(0.15, 0.95, 0), -8.0)
@@ -134,7 +130,6 @@ func _take_sandwich(player: Player) -> void:
 		slices.scale.x = float(held.data["bites"]) / 3.0 + 0.02
 		if int(held.data["bites"]) <= 0:
 			Hands.of(by).discard()
-			Captions.say(by, "Very good. A little dill.", 3.0)
 	Hands.of(player).take(held)
 
 
@@ -149,5 +144,4 @@ func _lettuce() -> Held:
 	held.add_child(leaf)
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by, "crunch", Vector3(0, 1.5, 0), -14.0, 1.3)
-		Captions.say(by, "Crisp. Somebody small would appreciate it more.", 3.0)
 	return held

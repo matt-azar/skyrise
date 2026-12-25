@@ -100,11 +100,7 @@ func let_it_in() -> void:
 	_tween = create_tween()
 	_tween.tween_method(_show, morning, 1.0, RISE)
 	_tween.tween_callback(func() -> void:
-		risen.emit()
-		var hospital := Hospital.of(self)
-		if hospital != null:
-			hospital.page("hospital_front/morning")
-			hospital.remark("Was here for a morning. There are not many."))
+		risen.emit())
 	_tween.tween_interval(STAY)
 	_tween.tween_method(_show, 1.0, 0.0, SET)
 	_tween.tween_callback(func() -> void:

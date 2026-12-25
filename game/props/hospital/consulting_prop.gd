@@ -53,8 +53,8 @@ func keep(key: String, value: Variant) -> void:
 
 
 ## A drawer that slides out toward +Z. `at` is the middle of its front. What `inside`
-## adds to a pivot on the drawer's floor is seen when it is out, and `told` is said.
-func drawer(size: Vector3, at: Vector3, paint: String, told: String, inside := Callable()) -> Node3D:
+## adds to a pivot on the drawer's floor is seen when it is out.
+func drawer(size: Vector3, at: Vector3, paint: String, inside := Callable()) -> Node3D:
 	var tray := pivot(at)
 	var made := BowlingAssembly.new()
 	made.rounded(Vector3(size.x, size.y, 0.02), 0.006, Vector3.ZERO, paint)
@@ -80,7 +80,5 @@ func drawer(size: Vector3, at: Vector3, paint: String, told: String, inside := C
 		things.show()
 		var slide := create_tween()
 		slide.tween_property(tray, ^"position:z", at.z + (size.z * 0.62 if state.out else 0.0), 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		slide.tween_callback(func() -> void: things.visible = state.out)
-		if state.out and not told.is_empty():
-			Captions.say(self, told))
+		slide.tween_callback(func() -> void: things.visible = state.out))
 	return tray

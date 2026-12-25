@@ -66,7 +66,7 @@ func press() -> void:
 		return
 	var tip := _tip()
 	if tip.distance_to(_mark(stitches.size(), -1.0)) > 0.011:
-		said.emit("Begin at the next chalk mark below the seam.")
+		said.emit("Start at the next mark below the seam.")
 		return
 	holding = true
 	_from = tip
@@ -80,7 +80,7 @@ func let_go() -> void:
 	_live.hide()
 	var tip := _tip()
 	if tip.y < 0.002:
-		said.emit("Across the seam, and let go above it.")
+		said.emit("Let go at the mark above the seam.")
 		return
 	stitches.append([_from.x, _from.y, tip.x, tip.y])
 	note("hospital_surgery_stitch", -8.0, randf_range(0.93, 1.07))
@@ -88,7 +88,7 @@ func let_go() -> void:
 	if stitches.size() == NEEDED:
 		_finish()
 	else:
-		said.emit(["", "One.", "Two. Breathe.", "Three. Last one."][stitches.size()])
+		said.emit("%d of %d stitches." % [stitches.size(), NEEDED])
 
 
 func tick(_delta: float) -> void:
@@ -113,8 +113,8 @@ func words_when_done() -> String:
 		off += Vector2(stitches[i][0], stitches[i][1]).distance_to(_mark(i, -1.0)) + Vector2(stitches[i][2], stitches[i][3]).distance_to(_mark(i, 1.0))
 	off /= NEEDED * 2.0
 	if off < 0.003:
-		return "Four neat stitches. You could sign them."
-	return "Four honest stitches." if off < 0.006 else "Four stitches, each its own person."
+		return "Four stitches, all neat."
+	return "Four stitches, nearly even." if off < 0.006 else "Four stitches, uneven. The seam is closed."
 
 
 func _tip() -> Vector2: # A needle in a hand is never quite still.

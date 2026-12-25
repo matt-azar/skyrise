@@ -13,7 +13,7 @@ func _ready() -> void:
 		var turn := TAU * i / 3.0
 		var one := pivot(Vector3(cos(turn) * 0.05, 0.03, sin(turn) * 0.05))
 		one.rotation = Vector3(sin(turn) * 0.12, i * 1.3, -cos(turn) * 0.12)
-		part(_shut_mesh(i), Vector3.ZERO, one)
+		part(_shut_mesh(i), Vector3.ZERO, one).visibility_range_end = 14.0
 		_shapes.append(one)
 	handle("Take an umbrella", Vector3(0.34, 0.95, 0.34), Vector3(0, 0.48, 0), _use)
 

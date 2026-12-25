@@ -103,11 +103,8 @@ func hand_over(id: String) -> void:
 	if id == wanted:
 		right += 1
 		sound("clink", CRADLE, -8.0, randf_range(0.95, 1.1))
-		if id == "spoon":
-			_speak("thank_spoon")
-			_next(3.0)
-		elif right % 3 == 1:
-			_speak("thank_%d" % (1 + randi() % 3))
+		if right % 3 == 1:
+			_speak("thank_%d" % (1 + randi() % 2))
 			_next(1.1)
 		else:
 			_next(0.5)
@@ -217,7 +214,7 @@ func _finish() -> void:
 	_station.say_hint("%d of %d in time." % [right, ASKS])
 	var hospital := Hospital.of(self)
 	if hospital != null and right >= ASKS * 0.6:
-		hospital.remark("Handed Dr. Amsel a soup spoon, in time.")
+		hospital.remark("Instrument drill: %d of %d." % [right, ASKS])
 	_show()
 	await get_tree().create_timer(5.0, false).timeout
 	if is_inside_tree() and _station.in_use() and not is_playing:

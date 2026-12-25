@@ -39,7 +39,6 @@ func _look(player: Player) -> void:
 	_sight = HospitalConsultingBlur.new(false)
 	player.camera.add_child(_sight)
 	_sight.change(2.4, 0.3)
-	Captions.say(self, "He can't have seen much of anybody without these.")
 	await get_tree().create_timer(3.0, false).timeout
 	if is_instance_valid(_sight):
 		_sight.queue_free()

@@ -52,10 +52,10 @@ func test_hospital_consulting_reach() -> void:
 	await _enter()
 	for spot: Array in [
 		[Vector3(17.2, 0, -1.6), "eyes", "Sit for the eye test"], [Vector3(12.3, 0, 3.9), "hearing", "Sit in the booth"], [Vector3(9.4, 0, 1.6), "reflexes", "Test your reflexes"],
-		[Vector3(9.3, 0, 1.4), "reflexes", "Take the reflex hammer"], [Vector3(18.75, 0, 4.7), "pressure", "Take your blood pressure"], [Vector3(14.05, 0, 4.5), "measure", "Step on the scale"], [Vector3(14.5, 0, 4.8), "heights", "Read the marks"],
+		[Vector3(9.3, 0, 1.4), "reflexes", "Take the reflex hammer"], [Vector3(18.75, 0, 4.7), "pressure", "Take your blood pressure"], [Vector3(14.05, 0, 4.5), "measure", "Step on the scale"],
 		[Vector3(9.3, 0, -0.3), "hook", "Take the stethoscope"], [Vector3(9.3, 0, -0.8), "telephone", "Pick up the telephone"], [Vector3(9.3, 0, -1.5), "sink", "Turn on the tap"], [Vector3(9.4, 0, 0.4), "cabinet", "Open the cabinet"],
 		[Vector3(18.0, 0, 0.6), "desk", "Write a prescription"], [Vector3(18.4, 0, 0.4), "desk", "Open the drawer"], [Vector3(16.4, 0, 1.1), "recorder", "Play Dr. Farrow"], [Vector3(16.3, 0, 2.3), "jar", "Take a lollipop"], [Vector3(16.3, 0, 1.6), "pipes", "Take a pipe"], [Vector3(18.0, 0, 0.7), "dish", "Look in the dish"],
-		[Vector3(13.8, 0, 0.7), "torso", "Take him apart"], [Vector3(15.9, 0, 0.6), "globe", "Spin the globe"], [Vector3(14.9, 0, 0.7), "shelves", "Take down a book"],
+		[Vector3(13.8, 0, 0.7), "torso", "Examine the model"], [Vector3(15.9, 0, 0.6), "globe", "Spin the globe"], [Vector3(14.9, 0, 0.7), "shelves", "Take down a book"],
 		[Vector3(18.4, 0, 3.6), "skeleton", "Shake his hand"], [Vector3(18.4, 0, 3.5), "skeleton", "Move his left arm"], [Vector3(18.4, 0, 3.5), "skeleton", "Turn his head"], [Vector3(18.4, 0, 3.5), "skeleton", "Bend his knee"],
 		[Vector3(16.3, 0, 4.2), "couch", "Lie down"], [Vector3(17.4, 0, 3.9), "curtain_front", "Draw the curtain"], [Vector3(14.9, 0, 4.4), "curtain_side", "Open the curtain"], [Vector3(18.9, 0, 0.3), "light_box", "Switch on"], [Vector3(9.3, 0, 4.9), "coats", "Look in the pockets"], [Vector3(18.8, 0, 2.7), "radiator", "Turn the valve"],
 	]:
@@ -93,12 +93,12 @@ func test_hospital_consulting_eyes() -> void:
 	await wait_until(func() -> bool: return eyes.phase == &"plates", 4.0, "the plates")
 	for i: int in 3:
 		eyes.answer_plate(HospitalConsultingEyes.RIGHT[i])
-	await wait_until(func() -> bool: return eyes.phase == &"last", 12.0, "the last line")
+	await wait_until(func() -> bool: return eyes.phase == &"done", 4.0, "the end")
 	check(_hospital.result("eyes").begins_with("20/15"), "the chart says " + _hospital.result("eyes"))
 	check(_hospital.result("eyes").length() <= 60, "too long for the chart")
 	await _leave()
 	check(not Captions.is_asking(eyes), "answers stayed on the screen")
-	# Bad choices are kind too, and leaving at any moment is fine.
+	# Leaving at any moment is fine.
 	_station("eyes").use(game.player)
 	await _wait(1.0)
 	await _leave()
@@ -117,9 +117,6 @@ func test_hospital_consulting_hearing() -> void:
 			booth.press_button()
 	equal(booth.heard, [3, 3, 3, 3, 3, 3, 3, 3, 3, 3] as Array[int], "tones heard")
 	check(_hospital.result("hearing").contains("30 of 40"), "the chart says " + _hospital.result("hearing"))
-	await wait_until(func() -> bool: return booth.is_sounding, 14.0, "a tone with the machine off")
-	await press(&"fire")
-	await wait_until(func() -> bool: return _hospital.result("hearing").contains("didn't play"), 4.0, "the extra mark")
 	await _leave()
 
 
@@ -159,7 +156,7 @@ func test_hospital_consulting_pressure() -> void:
 	await press(&"extra")
 	Input.action_release(&"back")
 	check(cuff.is_good(), "noted %s, beats from %.0f to %.0f" % [cuff.noted, cuff.upper, cuff.lower])
-	check(_hospital.result("pressure").contains("good ear"), "the chart says " + _hospital.result("pressure"))
+	check(_hospital.result("pressure").contains(" over "), "the chart says " + _hospital.result("pressure"))
 	await _leave()
 
 
@@ -195,7 +192,7 @@ func test_hospital_consulting_stethoscope() -> void:
 	for place: Array in [
 		[Vector3(12.6, 0, -1.3), Vector3(12.6, 1.6, -2.4), "lab"], [Vector3(9.6, 0, 4.9), Vector3(9.6, 1.5, 6), "xray"], [Vector3(9.0, 0, 4.95), Vector3(8.0, 1.5, 4.95), "lobby"], [Vector3(9.0, 0, -0.25), Vector3(8.0, 2.3, -0.5), "shaft"],
 		[Vector3(18.7, 0, 1.6), Vector3(20, 1.9, 1.6), "window"], [Vector3(12, 0, 2), Vector3(12.9, 0, 2), "fair"], [Vector3(12, 0, 2), Vector3(12.1, 3.5, 2), "airport"], [Vector3(12, 0, 2), Vector3(12.05, 0, 2), "heart"],
-		[Vector3(18.3, 0, 0.3), Vector3(18.28, 0.6, 1.35), "company"], [Vector3(15.95, 0, 0.6), Vector3(15.95, 1.2, -0.45), "sea"], [Vector3(9.3, 0, -1.5), Vector3(8.3, 0.8, -1.5), "pipes"], [Vector3(14.6, 0, 0.7), Vector3(14.6, 0.5, -0.3), "books"],
+		[Vector3(18.3, 0, 0.3), Vector3(18.28, 0.6, 1.35), "wood"], [Vector3(15.95, 0, 0.6), Vector3(15.95, 1.2, -0.45), "hollow"], [Vector3(9.3, 0, -1.5), Vector3(8.3, 0.8, -1.5), "pipes"], [Vector3(14.6, 0, 0.7), Vector3(14.6, 0.5, -0.3), "wood"],
 	]:
 		await _stand(place[0])
 		await look_at_point(game.floors.floor_root.global_position + place[1])
@@ -204,7 +201,6 @@ func test_hospital_consulting_stethoscope() -> void:
 		check(tube.hearing.ends_with(place[2]), "at %s it hears '%s' (%s), wanted %s" % [place[1], tube.hearing, tube.words, place[2]])
 		heard[tube.words] = true
 	check(heard.size() >= 10, "only %d things to hear" % heard.size())
-	check(_hospital.remarks().any(func(line: Array) -> bool: return String(line[1]).begins_with("Listened")), "nothing on the chart about listening")
 	await press(Hands.USE)
 	check(not tube.is_listening, "it still listens")
 	equal(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(Sounds.ROOM_BUS)), 0.0, "the room's loudness")
@@ -306,7 +302,7 @@ func test_hospital_consulting_furniture() -> void:
 	await _wait(0.5)
 	for test: String in ["measure", "eyes", "hearing", "reflexes", "pressure"]:
 		_hospital.record(test, "fine")
-	await wait_until(func() -> bool: return _hospital.remarks().any(func(line: Array) -> bool: return String(line[1]).contains("lollipop")), 10.0, "a word when all five are done")
+	await wait_until(func() -> bool: return _hospital.remarks().any(func(line: Array) -> bool: return String(line[1]).contains("completed")), 10.0, "a word when all five are done")
 
 
 ## What the room costs to draw, prop by prop.

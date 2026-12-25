@@ -147,7 +147,7 @@ def shelf():
         while x < .36:
             w = .018 + .006 * (rng[k % 12] % 4)
             tall = .2 + .012 * rng[(k + 3) % 12]
-            out.append(b(w, tall, .2, x + w / 2, y, -.02, ["#7a261c r0.7", "#22459c r0.7", "#e0c080 r0.7", "#6a3a1c r0.7", "#dcd4c0 r0.7", "#3a4a6e r0.7"][(k * 5 + row) % 6], r=.002))
+            out.append(b(w, tall, .2, x + w / 2, y, -.02, ["#7a261c r0.7", "#22459c r0.7", "#e0c080 r0.7", "#6a3a1c r0.7", "#dcd4c0 r0.7", "#3a4a6e r0.7"][(k * 5 + row) % 6]))
             x += w + .002
             k += 1
         out.append(b(.02, .23, .2, x + .05, y, -.02, "#22459c r0.7", turn=[0, 0, 14]))
@@ -227,8 +227,8 @@ PROPS = [
     # Play
     P("children_rug", "hospital_children_rug", 13.65, -12.2),
     P("children_play_table", "hospital_children_play_table", 13.65, -12.2), P("children_train", "hospital_children_train", 13.65, -12.2, y=.504), P("children_blocks", "hospital_children_blocks", 13.65, -12.2, y=.504),
-    P("children_stool_1", "hospital_children_stool", 12.62, -12.2, 90), P("children_stool_2", "hospital_children_stool", 14.65, -11.95, -90),
-    P("children_goose", "hospital_children_goose", 12.75, -13.95, 25),
+    P("children_stool_1", "hospital_children_stool", 12.62, -12.2, 90), P("children_stool_2", "hospital_children_stool", 14.2, -11.38, 180),
+    P("children_goose", "hospital_children_goose", 12.85, -14.18, 35),
     P("children_shelf", "hospital_children_shelf", 14.45, -14.6), P("children_book", "hospital_children_book", 14.4, -14.57, y=.85, yaw=8),
     # Nurse Bell
     P("children_desk", "hospital_children_desk", 14.35, -9.5, 180), P("children_chair", "hospital_children_chair", 14.45, -10.15, 0),
@@ -256,10 +256,9 @@ LIGHTS = [
 ]
 C = "Generated/Props/Children"
 VIEWS = [
-    view("children_beds", 10.35, -11.1, 180, -30), view("children_table", 9.55, -10.6, 0, -18), view("children_plaster", 6.2, -12.9, 100, -22), view("children_play", 12.0, -10.4, -50, -22),
-    view("children_nursery", 15.9, -9.95, -40, -14), view("children_window", 14.6, -13.0, -90, -12), view("children_back", 15.2, -10.4, 75, -8), view("children_growth", 5.5, -11.1, 90, -10),
-    view("children_desk", 13.6, -11.2, 200, -18), view("children_goose", 11.7, -12.7, -45, -22), view("children_bowl", 6.4, -13.6, 5, -32), view("children_scale", 17.0, -10.5, 180, -25),
-    view("children_crib", 17.9, -12.4, -95, 0), view("children_corner", 17.6, -12.9, -50, -14),
+    view("children_beds", 10.35, -11.1, 180, -30), view("children_table", 9.55, -10.6, 0, -18), view("children_play", 12.0, -10.4, -50, -22),
+    view("children_nursery", 15.9, -9.95, -40, -14), view("children_back", 15.2, -10.4, 75, -8), view("children_growth", 5.1, -11.15, 90, -20),
+    view("children_desk", 13.6, -11.2, 200, -18), view("children_plaster", 6.2, -12.9, 100, -22),
     view("children_use_clinic", 9.55, -10.6, 0, station=C + "Table/Station", use=True), view("children_use_plaster", 6, -13, 90, station=C + "Plaster/OwnStation", use=True),
     view("children_use_blocks", 13, -10, 0, station=C + "Blocks/Station", use=True), view("children_use_book", 14, -13, 0, station=C + "Book/Station", use=True),
 ]

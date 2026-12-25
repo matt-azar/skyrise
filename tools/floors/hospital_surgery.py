@@ -234,7 +234,7 @@ def pemberton():
         q += [sph(.075, .075, .075, x, .905, .93, GOLD)]
         sock = CLOTH if side < 0 else "#6a1f18 r0.95"
         q += [b(.082, .165, .075, x, .9, .955, sock, r=.034), b(.084, .02, .078, x, .95, .955, LINEN, r=.009)]
-    q += [sph(.115, .115, .115, -.11, .892, .55, GOLD), cyl(.05, .13, -.11, .885, .55, CHROME, turn=[0, 0, 90])]
+    q += [sph(.115, .115, .115, -.11, .892, .55, GOLD), cyl(.05, .13, -.11, .885, .55, CHROME, turn=[0, 0, 90]), cyl(.05, .2, -.11, .85, .57, GOLD, turn=[90, 0, 0])]
     # The left knee has a door of its own: inside .13 by .12, floor .97
     x, z = .11, .58
     q += [b(.152, .07, .142, x, .897, z, MAPLE_DARK, r=.01), b(.128, .003, .118, x, .967, z, HOLLOW)]
@@ -388,8 +388,8 @@ PROPS = [
     P("surgery_stretcher", K + "stretcher", .7, SPLIT + .45),
     P("surgery_clock_scrub", "hospital_clock", -2.3, SOUTH, 180, y=2.6),
     P("surgery_speaker", "hospital_speaker", 1.95, SOUTH, 180, y=2.9),
-    P("surgery_sign_theater", "hospital_sign", WEST, -6.0, 90, y=2.48, text="THEATER 1889"),
-    P("surgery_sign_passage", "hospital_sign", EAST, -7.0, -90, y=2.42, text="WAY OUT"),
+    P("surgery_sign_theater", "hospital_sign", WEST, -6.0, 90, y=2.48, text="OLD THEATER"),
+    P("surgery_sign_passage", "hospital_sign", EAST, -7.0, -90, y=2.42, text="LOBBY"),
     # The operating side
     P("surgery_lamp", K + "lamp", MID, -12),
     P("surgery_pemberton", K + "pemberton", -3.3, -12),
@@ -399,8 +399,8 @@ PROPS = [
     P("surgery_clocks", K + "clocks", EAST, -13.5, -90, y=1.78),
     P("surgery_swabs", K + "swab_board", EAST, -9.95, -90, y=1.62),
     P("surgery_viewer", K + "viewer", WEST, -9.85, 90, y=1.6),
-    P("surgery_cabinet_a", K + "cabinet", WEST + .19, -11.3, 90, holds="retractor,towel_clip,needle_holder,mallet,forceps,scissors,mirror,clamp,kidney"),
-    P("surgery_cabinet_b", K + "cabinet", WEST + .19, -12.7, 90, holds="fork,funnel,hammer,calipers,syringe,shoehorn,corkscrew,candle,spoon"),
+    P("surgery_cabinet_a", K + "cabinet", WEST + .19, -11.3, 90, holds="retractor,towel_clip,needle_holder,mallet,forceps,scissors,clamp"),
+    P("surgery_cabinet_b", K + "cabinet", WEST + .19, -12.7, 90, holds="fork,funnel,hammer,calipers,syringe,mirror,kidney"),
     P("surgery_basins", K + "basins", -4.9, SPLIT - .4),
     P("surgery_stool_1", K + "stool", -2.35, -11.35),
     P("surgery_stool_2", K + "stool", 1.35, -12.7),
@@ -416,19 +416,23 @@ PROPS += [P(f"surgery_globe_{i + 1}", K + "globe", x, z, y=H) for i, (x, z) in e
 LIGHTS = [Lt(f"surgery_light_{i + 1}", x, z, H - .3, (.4, .4), e, r, WARM, panel=False) for i, ((x, z), e, r) in enumerate(zip(GLOBES, (1.6, 1.6, 1.9, 1.9, 1.1), (7, 7, 7.5, 7.5, 6)))]
 
 
-def use(name, prop_id, stationed="Station", call=None):
+def use(name, prop_id, stationed="Station", call=None, **more):
     node = "Surgery" + "".join(w.capitalize() for w in prop_id.split("_"))
-    return view("surgery_" + name, 0, -7, 0, 0, station=f"Generated/Props/{node}/{stationed}", use=True, **({"call": call} if call else {}))
+    return view("surgery_" + name, 0, -7, 0, 0, station=f"Generated/Props/{node}/{stationed}", use=True, **({"call": call} if call else {}), **more)
 
 
 VIEWS = [
-    view("surgery_scrub", 3.3, -7.2, 95, -8), view("surgery_scrub_west", -1.0, -7.4, 65, -12), view("surgery_operating", MID, -9.3, 0, -14), view("surgery_from_north", 3.2, -14.2, 135, -14),
-    view("surgery_from_west", -6.2, -14.2, 215, -14), view("surgery_pemberton", -2.15, -11.2, 62, -28, y=1.75), view("surgery_face", -3.0, -12.2, 30, -50, y=1.75), view("surgery_lamp", -1.2, -10.4, 40, 14, y=1.5),
-    view("surgery_gas", MID, -12.55, 0, -18), view("surgery_tray", 2.2, -11.6, -90, -22), view("surgery_cabinets", -4.9, -12.0, 90, -12), view("surgery_board", 2.4, -10.1, -90, -6), view("surgery_clocks", 2.5, -13.5, -90, 0),
-    view("surgery_viewer", -5.8, -9.9, 90, 0), view("surgery_sink", -2.3, -6.7, 180, -24), view("surgery_gowns", .4, -6.9, 180, -14), view("surgery_sterilizer", -5.2, -7.9, 100, -16), view("surgery_lost", -4.4, -7.5, 0, -24),
-    view("surgery_table", 1.7, -10.7, 40, -28), view("surgery_lying", .3, -12.78, 180, 62, y=1.05),
-    use("op_throat", "pemberton", "Throat", ["pose_for_picture", "throat", .55]), use("op_heart", "pemberton", "Heart", ["pose_for_picture", "heart", 0]),
-    use("op_lungs", "pemberton", "Lungs", ["pose_for_picture", "lungs", .7]), use("op_stomach", "pemberton", "Stomach", ["pose_for_picture", "stomach", .3]),
-    use("op_bag", "pemberton", "Stomach", ["pose_for_picture", "stomach", 1.5]), use("op_knee", "pemberton", "Knee", ["pose_for_picture", "knee", .4]), use("op_close", "pemberton", "Close", ["pose_for_picture", "close", 0]),
-    use("use_tray", "tray"), use("use_scrub", "scrub"), use("use_lost", "lost", call=["read", 1, 2]), use("use_lamp", "lamp"),
+    view("surgery_scrub_west", -1.0, -7.4, 65, -12),
+    view("surgery_operating", MID, -9.3, 0, -14),
+    view("surgery_from_north", 3.2, -14.2, 135, -14),
+    view("surgery_pemberton", -2.15, -11.2, 62, -28, y=1.75),
+    view("surgery_sink", -2.3, -6.7, 180, -24),
+    view("surgery_sterilizer", -5.2, -7.9, 100, -16),
+    use("op_throat", "pemberton", "Throat", ["pose_for_picture", "throat", .55], fov=25),
+    use("op_heart", "pemberton", "Heart", ["pose_for_picture", "heart", 0], fov=25),
+    use("op_bag", "pemberton", "Stomach", ["pose_for_picture", "stomach", 1.5], fov=25),
+    use("op_knee", "pemberton", "Knee", ["pose_for_picture", "knee", .4], fov=25),
+    use("use_tray", "tray"),
+    use("use_scrub", "scrub"),
+    use("use_lost", "lost", call=["read", 1, 2]),
 ]

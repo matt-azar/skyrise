@@ -74,7 +74,7 @@ func drop() -> void:
 	elif tower.size() > best:
 		best = tower.size()
 	if tower.size() >= COUNT - 1:
-		say("Every block. Nobody has ever needed the ceiling moved before, but they are thinking about it.")
+		say("All the blocks are stacked.")
 		fact("hospital_children_tower")
 		await get_tree().create_timer(1.6, false).timeout
 		await _tumble()
@@ -106,8 +106,6 @@ func _tumble() -> void:
 		fall.tween_property(one, "position", Vector3(way.x, SIDE / 2.0, way.y * 0.9), 0.25 + 0.03 * i).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 		fall.tween_property(one, "rotation", Vector3(PI / 2.0 * (i % 4), randf_range(-1.0, 1.0), 0), 0.3)
 	await fall.finished
-	if tower.size() < COUNT - 1:
-		say(["Again!", "That was the good part.", "A sound this ward has heard before."].pick_random())
 	tower.clear()
 	await get_tree().create_timer(0.9, false).timeout
 

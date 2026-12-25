@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Makes the sounds of the hospital's old operating theater: tools/audio/hospital_theater.py [NAME...]
 
-The gas, the lantern, the phonograph, the glass when it lights, and an audience that
-nobody sees: coughs, yawns, and then forty-one people asleep.
+The gas, the lantern, the phonograph, the glass when it lights, and a few
+quiet noises from the rows.
 """
 import sys
 
@@ -45,11 +45,6 @@ def hospital_theater_cough_2():
     return in_room(mix(0.8, (0, bark(230, 0.12, v), 0.7), (0.2, bark(210, 0.13, v), 0.9)))
 
 
-def hospital_theater_shh():
-    x = band(noise(0.7), 2200, 6500) * np.minimum(times(0.7) / 0.12, 1)
-    return in_room(shape(x, 0.09, 0.3), 0.4)
-
-
 def hospital_theater_rustle():
     x = band(noise(1.2), 1500, 7500) * (0.15 + np.abs(band(noise(1.2), high=9)) * 26)
     return in_room(shape(x, 0.08, 0.4), 0.3)
@@ -62,70 +57,6 @@ def hospital_theater_scrape():
 
 def hospital_theater_creak():
     return in_room(creak(1.0, 190, 720, 14), 0.4)
-
-
-def yawn(f0, long, opened):
-    t = np.linspace(0, 1, int(long * RATE))
-    pitch = f0 * (1 + 0.45 * np.sin(np.pi * t ** 0.6) - 0.35 * t)
-    x = buzz(pitch, long) * 0.6 + noise(long) * 0.5 * (0.3 + 0.7 * t)
-    a, b = vowel(x, [(650, 1), (1050, 0.6), (2500, 0.15)]), vowel(x, [(430, 1), (850, 0.5), (2300, 0.1)])
-    return shape(a * (1 - t) + b * t, 0.35, 0.8) * opened
-
-
-def hospital_theater_yawn_1():
-    return in_room(yawn(125, 2.1, 1), 0.5)
-
-
-def hospital_theater_yawn_2():
-    return in_room(yawn(210, 1.7, 1), 0.5)
-
-
-def snore(long, rate, low):
-    t = times(long)
-    flutter = (np.sin(2 * np.pi * rate * t) > 0.1) * 0.8 + 0.2
-    x = band(noise(long), low, low * 5) * band(flutter, high=120) * np.sin(np.pi * np.clip(t / long, 0, 1)) ** 0.7
-    return x
-
-
-def hospital_theater_snore():
-    return in_room(mix(3.4, (0, snore(1.4, 27, 130), 1), (1.9, shape(band(noise(1.2), 300, 1500), 0.4, 0.6), 0.10)), 0.5)
-
-
-def hospital_theater_settle():
-    """A full house finding its places."""
-    x = silence(4.6)
-    for i in range(58):
-        at = dice.beta(1.6, 2.4) * 3.6
-        step = decay(band(noise(0.2), 80, dice.uniform(400, 1100)), 0.09)
-        x = x + mix(4.6, (at, step, dice.uniform(0.2, 0.7)))
-    for i in range(6):
-        x = x + mix(4.6, (dice.uniform(0.3, 3), creak(0.6, dice.uniform(170, 260), dice.uniform(600, 900), 15), 0.35))
-    for i in range(5):
-        x = x + mix(4.6, (dice.uniform(0.2, 3.2), shape(band(noise(0.5), 1500, 6000), 0.1, 0.2), 0.12))
-    return in_room(x, 0.6)
-
-
-def loop_hospital_theater_breath():
-    """Many people breathing slowly, not quite together, and one who whistles a little."""
-    long = 24.0
-    x = silence(long)
-    for i in range(11):
-        period = long / dice.integers(4, 7)
-        at = dice.uniform(0, period)
-        low, loud = dice.uniform(260, 520), dice.uniform(0.35, 1)
-        while at < long:
-            draw = shape(band(noise(period * 0.36), low * 1.3, low * 4.2), 0.5, 0.5) * 0.7
-            out = shape(band(noise(period * 0.44), low, low * 3), 0.25, 1.0)
-            both = np.concatenate([draw, silence(period * 0.05), out]) * loud
-            i0 = int(at * RATE)
-            idx = (i0 + np.arange(len(both))) % len(x)
-            x[idx] += both
-            at += period
-    for at in (5.0, 17.0):
-        i0 = int(at * RATE)
-        y = shape(sine(slide(1150, 980, 1.1), 1.1) * 0.02 + 0, 0.3, 0.5)
-        x[i0:i0 + len(y)] += y
-    return echo_loop(x, 1.4, 0.5, 2200)
 
 
 def hospital_theater_gas_up():

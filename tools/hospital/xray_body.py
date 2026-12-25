@@ -103,22 +103,14 @@ def forearm(p, o, s=1.0, crack=False):
     p.turned([(0, .22), (1, .13)], low + np.array([-.55, -.3, 0]) * s, low + np.array([-.62, .38, 0]) * s, BONE, caps=True)
 
 
-def hand(turn=None, **size):
-    p = Plate(23.5, turn=turn, about=(0, 0, 1.6), **size)
+def hand(turn=None, wide=23.5, mark="VISITOR 7", side="L", **size):
+    p = Plate(wide, turn=turn, about=(0, 0, 1.6), **size)
     p.suited = True
     flesh, ends, o = hand_bones(p, (-.6, -6.4))
     forearm(p, o)
     p.flesh(flesh, .55, FLESH, steps=40, mottle=(.05, .35))
-    # A ring nobody put on.
-    a, b = ends["ring"][1], ends["ring"][2]
-    c = a + (b - a) * .42
-    p.ring(c, .92, .12, 9, rot(x=76))
-    way = (b - a) / np.linalg.norm(b - a)
-    p.ball(c + way * .28 + np.array([0, 0, .9]), (.3, .26, .24), 8)
-    for q in range(6):
-        p.ball(c + way * .28 + np.array([.33 * math.cos(q), .3 * math.sin(q), .84]), .07, 14)
     if turn is None and not size:
-        p.marks("VISITOR 7", "L")
+        p.marks(mark, side)
     return p.finish()
 
 
@@ -174,7 +166,7 @@ def rib(p, sx, y, across, deep, drop, start, end, r=.52, k=1.0):
     p.wire(path, r * .72, -BONE * .4 * k)
 
 
-def chest(name, bed, rails=False, window=False):
+def chest(name, bed, cough=False):
     p = Plate(40, eye=(0, 0, 180))
     p.ball((0, -6, 9), (18.5, 30, 10.5), .085)
     for sx in (-1, 1):
@@ -195,67 +187,31 @@ def chest(name, bed, rails=False, window=False):
     p.ball((1.6, 4.4, 11), (2.6, 5, 3), .09)
     for sx, y in ((-1, -15.5), (1, -17.2)):
         p.ball((sx * 8.2, y - 5, 9), (9.6, 9.4, 9), .075)
-    pale = 1.1 if rails else .7
-    # Vessels: ordinary branches, and in Mr. Tull's case a railway.
-    for sx in (-1, 1):
+    pale = .7
+    for sx in (-1, 1):  # Vessels
         for i, (angle, length) in enumerate(((60, 9), (25, 11), (100, 8.5), (128, 11), (150, 12))):
             x, y = sx * 2.7, .8
             path = [(x, y, 9)]
             a = angle
             for k in range(6):
-                if not rails:
-                    a += (-14, 11, -6)[k % 3]
-                elif k in (2, 4):
-                    a = round((a + 45) / 45) * 45 if k == 2 else a - 45
-                elif k == 0:
-                    a = round(a / 45) * 45
+                a += (-14, 11, -6)[k % 3]
                 x += sx * math.sin(math.radians(a)) * length / 6
                 y += math.cos(math.radians(a)) * length / 6
                 path.append((x, y, 9))
-            if not rails:
-                p.wire(path, .2, pale)
-                p.wire(path[:4], .3, pale)
-                for q in (2, 3, 4):
-                    bx, by, _ = path[q]
-                    p.wire([(bx, by, 9), (bx + sx * 1.6, by - 1.2 + .7 * q, 9), (bx + sx * 2.6, by - 2.4 + 1.1 * q, 9)], .12, pale)
-            else:
-                run = []
-                for (x0, y0, _), (x1, y1, _) in zip(path, path[1:]):
-                    run += [(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, x1 - x0, y1 - y0) for t in np.linspace(0, 1, 9)[:-1]]
-                for off in (-.17, .17):
-                    p.wire([(x0 - off * dy / math.hypot(dx, dy), y0 + off * dx / math.hypot(dx, dy), 9) for x0, y0, dx, dy in run], .045, pale * 4)
-                for x0, y0, dx, dy in run[1::2]:
-                    n = math.hypot(dx, dy)
-                    p.wire([(x0 - .3 * dy / n, y0 + .3 * dx / n, 9), (x0 + .3 * dy / n, y0 - .3 * dx / n, 9)], .04, pale * 3)
-                for q in (2, 4, 6):  # Stations.
-                    p.ring((path[q][0], path[q][1], 9), .34, .09, pale * 3.4)
-    if window:
-        lit_window(p, 4.4, -4.6, 2.0, 12, 3.6)
+            p.wire(path, .2, pale)
+            p.wire(path[:4], .3, pale)
+            for q in (2, 3, 4):
+                bx, by, _ = path[q]
+                p.wire([(bx, by, 9), (bx + sx * 1.6, by - 1.2 + .7 * q, 9), (bx + sx * 2.6, by - 2.4 + 1.1 * q, 9)], .12, pale)
+    if cough:  # A little thickening at the foot of the right lung.
+        p.ball((-7.5, -5.5, 9), (4.2, 3.6, 3), .035, mottle=(.3, .5))
     p.marks(name + " " + bed, "R", -1)
     return p.finish()
 
 
-def lit_window(p, x, y, high, z=0, mu=4.2):
-    """Four panes with a light on behind them, and a sill."""
-    w, h = high * .33, high * .47
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            cx, cy = x + sx * high * .2, y + sy * high * .27
-            p.cut([(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2), (cx + w / 2, cy + h / 2), (cx - w / 2, cy + h / 2)], z, 1, mu)
-    p.cut([(x - high * .46, y - high * .6), (x + high * .46, y - high * .6), (x + high * .46, y - high * .54), (x - high * .46, y - high * .54)], z, 1, mu * .6)
-    glow = np.zeros_like(p.tau)
-    px, py, _ = p.spot((x, y, z))
-    yy, xx = np.mgrid[0:p.h, 0:p.w]
-    glow = np.exp(-((xx - px) ** 2 + (yy - py) ** 2) / (2 * (high * 1.1 / p.cm) ** 2))
-    p.tau += (glow * .5).astype(np.float32)
-
-
 def ivy():
-    p = Plate(28)
-    p.suited = True
-    lit_window(p, 3.1, 2.4, 1.5)
-    p.marks("IVY 9", "R")
-    return p.finish()
+    """A child's hand: the same bones, smaller on the film."""
+    return hand(wide=34, mark="IVY 9")
 
 
 def quill():
@@ -275,7 +231,6 @@ def quill():
     for x, y, r in ((-9, -2, 1.5), (-10.4, 2.4, 1.2), (-8.2, -5.4, 1.3), (9.5, -4.4, 1.2), (5.0, -6, .9)):
         p.ball((x, y, 11), r, -.09)
     winding_key(p, (5.5, 4.2, 11), 34, 1.0)
-    p.disc((3.1, 1.2, 11), .75, .14, 7, rot(x=20, y=12), hole=.16, teeth=14)
     p.marks("QUILL B. 1", "R", -1)
     return p.finish()
 
@@ -345,7 +300,7 @@ def empty():
 
 
 def smudge():
-    """Something small nobody has a film of: a soft shape with a seam and a screw."""
+    """Something small without a film of its own: a soft shape with a seam and a screw."""
     p = Plate(20)
     p.box((0, 0, 3), (6.4, 9, 3.4), .32, rot(z=14), edge=1.1, mottle=(.08, .4))
     p.box((0, 0, 3), (5.8, 8.4, 2.8), -.2, rot(z=14), edge=.9)
@@ -357,5 +312,5 @@ def smudge():
 
 BODY = {
     "hand": hand, "renner": wrist, "quill": quill, "lindgren": ankle, "ivy": ivy, "empty": empty, "thing": smudge,
-    "tull": lambda: chest("TULL D.", "3", rails=True), "chest": lambda: chest("VISITOR", "7", window=True),
+    "tull": lambda: chest("TULL D.", "3", cough=True), "chest": lambda: chest("VISITOR", "7"),
 }

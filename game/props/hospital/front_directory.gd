@@ -16,7 +16,7 @@ func _ready() -> void:
 		var wide := font.get_string_size(line[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x / 64.0 * 0.085
 		made.text(line[1], 0.085, Vector3(side * (0.7 - wide / 2.0), y - 0.03, 0.0405), HospitalFront.ENAMEL, "sign")
 		_point(made, Vector3(side * 0.815, y, 0.0405), side)
-	made.text("THIRTY-NINTH FLOOR.  QUIET, PLEASE", 0.06, Vector3(0, 0.1, 0.0405), "#e2b65a r0.4", "sign")
+	made.text("39TH FLOOR.  QUIET PLEASE", 0.06, Vector3(0, 0.1, 0.0405), "#e2b65a r0.4", "sign")
 	part(made.build(), Vector3.ZERO)
 
 

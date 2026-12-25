@@ -1,4 +1,4 @@
-"""The ward: ten beds, the night round, and bed 9.
+"""The ward: ten beds and the night round.
 
 Beds 1 to 5 run down the west wall between the windows and 6 to 10 down the east wall.
 The numbers of a bed and its table must agree with ward_bed.gd and ward_stand.gd.
@@ -121,8 +121,8 @@ OWN = {
     "lindgren": [lathe([[0, 0], [.014, 0], [.012, .012], [.007, .02], [.018, .032], [.022, .05], [.019, .05], [.014, .036], [0, .03]], x, T, .16, ENAMEL, sides=14) for x in (.08, .15)] + [sph(.036, .046, .036, x, T + .034, .16, "#d9b48a r0.7", sides=12) for x in (.08, .15)]
         + [b(.012, .003, .1, x, T, .08, STEEL, r=.001) for x in (.09, .115)] + cup(.05, -.02) + cup(.16, .02)
         + [b(.2, .014, .02, -.1, T + .01, .16, BRASS, r=.003), b(.2, .02, .004, -.1, T, .17, RUBBER), cyl(.02, .13, -.1, T - .03, .1, BIRCH, turn=[80, 0, 0]), sph(.1, .05, .07, -.13, T, .05, "#d8b45a r1", sides=10)],
-    # Warm milk. A pencil stub. Nothing else.
-    "ivy": [lathe([[0, 0], [.028, 0], [.034, .12], [.031, .12], [.026, .006], [0, .006]], .1, T, .08, "#dcecf0 r0.05 a0.35", sides=20), cyl(.085, .006, .1, T - .001, .08, "#efe7d2 r1")]
+    # Warm milk, paper and a pencil
+    "ivy": [lathe([[0, 0], [.028, 0], [.034, .12], [.031, .12], [.026, .006], [0, .006]], .1, T, .08, "#dcecf0 r0.05 a0.35", sides=20), cyl(.085, .006, .1, T - .001, .08, "#efe7d2 r1"), cyl(.052, .072, .1, T + .007, .08, "#f8f4ea r0.4")]
         + [cyl(.007, .045, -.06, T - .019, .15, "#d8a838 r0.6", turn=[90, 60, 0]), cyl(.0072, .008, -.04, T - .0, .162, "#c86a6a r0.8", turn=[90, 60, 0]), b(.1, .002, .13, -.1, T, .1, PAPER, turn=[0, -8, 0])],
     # A watchman's flashlight, thermos and case
     "crane": [cyl(.036, .15, -.15, T + .024 - .075, .1, STEEL, turn=FLAT), cyl(.05, .03, -.15, T + .024 - .015, .17, STEEL, turn=FLAT), cyl(.037, .02, -.15, T + .014, .04, INK, turn=FLAT), b(.01, .006, .024, -.15, T + .04, .12, COBALT)]
@@ -308,8 +308,24 @@ for who_ in OWN:
     stand(who_)
 KINDS["hospital_ward_curtain"] = prop([], script="hospital/ward_curtain")
 KINDS["hospital_ward_blind"] = prop([], script="hospital/ward_blind")
-KINDS["hospital_ward_ivy"] = prop([], script="hospital/ward_ivy")
 call(), table(), chairs(), linen(), sink(), trolley(), book_cart(), screen(), light_box(), jigsaw_table(), radiator(), globes(), rail_things()
+
+def middle():
+    """A runner down the room, and a round table with flowers on it."""
+    q = [b(w, .003 + i * .002, d, 0, 0, 0, c) for i, (w, d, c) in enumerate(((2.5, 7.6, "#17307f r0.98"), (2.3, 7.4, "#c9b98c r0.98"), (2.22, 7.32, "#1b2c66 r0.98")))]
+    q += [b(.03, .009, 6.9, x, 0, 0, "#c9b98c r0.98") for x in (-.95, .95)]
+    add("runner", q)
+    q = [cyl(.9, .72, 0, 0, 0, "none"), cyl(.9, .03, 0, .7, 0, BIRCH), cyl(.09, .66, 0, .04, 0, BIRCH), cyl(.5, .04, 0, 0, 0, BIRCH)]
+    q += [lathe([[0, 0], [.05, 0], [.085, .05], [.09, .11], [.05, .19], [.065, .23], [.055, .23], [.042, .19], [0, .1]], 0, .73, 0, COBALT, sides=24)]
+    for i in range(13):
+        a, r = i * 2.4, .05 + .012 * (i % 5) + .03 * (i % 3)
+        x, y, z = math.cos(a) * r, .17 + .035 * (i * 5 % 4), math.sin(a) * r
+        q += [tube([[0, 0, 0], [x * .35, y * .6, z * .35], [x, y, z]], .003, "#3f6a3a r0.8", 0, .92, 0, sides=5), sph(.07, .05, .07, x, .92 + y - .02, z, ["#f3efe2 r0.8", "#2a56a0 r0.8", "#d8a838 r0.8", "#f3efe2 r0.8"][i % 4], sides=8)]
+        q += [sph(.05, .015, .1, x * .7, .92 + y * .5, z * .7, "#3f6a3a r0.8", sides=6)] if i % 2 else []
+    add("flowers", q, lods=True)
+
+
+middle()
 
 # Where it all stands. On which side of the bed its table is: 1 is the bed's own +X.
 BEDS = {1: (3.72, -1), 2: (6.0, -1), 3: (8.8, -1), 4: (11.6, -1), 5: (14.28, 1), 6: (3.68, 1), 7: (8.18, -1), 8: (10.24, -1), 9: (12.3, -1), 10: (14.3, -1)}
@@ -327,10 +343,10 @@ for n, (z, side) in BEDS.items():
               P(f"ward_stand_{n}", "hospital_ward_stand_" + WHO[n - 1], WEST + .27 if west else EAST - .27, z + along * .73, yaw, bed=n),
               P(f"ward_call_{n}", "hospital_ward_call", WEST if west else EAST, LAMP_Z.get(n, z), yaw, y=1.62, bed=n)]
 PROPS += [
+    P("ward_runner", "hospital_ward_runner", -14, 8.0), P("ward_flowers", "hospital_ward_flowers", -14, 6.1), P("ward_magazine_vantage", "magazine_vantage", -14.27, 6.2, 20, .732), P("ward_magazine_supper", "magazine_slow_supper", -13.73, 5.98, 160, .732),
     P("ward_curtain_5", "hospital_ward_curtain", WEST + OUT_FROM_WALL, BEDS[5][0], 90, left=-.56, right=1.12, without="left"),
     P("ward_curtain_7", "hospital_ward_curtain", EAST - OUT_FROM_WALL, BEDS[7][0], -90, left=-1.02, right=.72),
     P("ward_curtain_10", "hospital_ward_curtain", EAST - OUT_FROM_WALL, BEDS[10][0], -90, left=-1.02, right=.5, without="right"),
-    P("ward_ivy", "hospital_ward_ivy", EAST, 11.42, -90, y=1.72),
     P("ward_chair_nurse", "hospital_ward_chair", -13.15, 9.0, -90),
     P("ward_chair_ivy", "hospital_ward_chair", -9.35, 11.5, 0),
     P("ward_chair_2", "hospital_ward_chair", -18.35, 7.1, 180), P("ward_chair_3", "hospital_ward_chair", -18.35, 9.95, 180), P("ward_chair_4", "hospital_ward_chair", -18.35, 12.8, 180),
@@ -356,11 +372,8 @@ LIGHTS = [Lt(f"ward_globe_{i + 1}", x, z, H - .75, (.4, .4), 1.35, 7.5, WARM, pa
 
 S = "Generated/Props/"
 VIEWS = [
-    view("ward_long", -14, 3.7, 180, -8), view("ward_south", -11.2, 14.2, 30, -8), view("ward_table", -12.7, 9.0, 90, -32), view("ward_table_top", -13.3, 9.0, 90, -58, y=1.75),
-    view("ward_bed1", -17.0, 4.9, 60, -22), view("ward_bed3", -17.2, 9.7, 60, -24), view("ward_bed5", -16.6, 13.4, 118, -16), view("ward_bed7", -10.9, 7.4, -110, -18), view("ward_bed9", -10.7, 11.4, -118, -16),
-    view("ward_ivy", -9.5, 11.7, -90, -4), view("ward_foot", -16.75, 6.0, 90, -38, y=1.3), view("ward_north", -14, 7.0, 0, -4), view("ward_cupboard", -11.3, 5.1, -8, -18),
-    view("ward_stand_1", -18.75, 4.62, 60, -42, y=1.45), view("ward_stand_2", -18.75, 6.9, 60, -42, y=1.45), view("ward_stand_3", -18.75, 9.7, 60, -42, y=1.45), view("ward_stand_4", -18.75, 12.5, 60, -42, y=1.45), view("ward_stand_5", -18.75, 13.4, 120, -42, y=1.45),
-    view("ward_stand_6", -9.2, 4.55, -120, -42, y=1.45), view("ward_stand_7", -9.2, 7.3, -60, -42, y=1.45), view("ward_stand_8", -9.2, 9.35, -60, -42, y=1.45), view("ward_stand_9", -9.2, 11.42, -60, -42, y=1.45), view("ward_stand_10", -9.2, 13.4, -60, -42, y=1.45),
-    view("ward_jigsaw", -14.2, 12.2, 180, -30), view("ward_window", -17.6, 10.2, 90, -2), view("ward_trolley", -12.6, 12.2, -20, -30), view("ward_screen", -15.0, 11.0, 90, -10), view("ward_sink", -16.6, 4.7, 5, -14),
+    view("ward_long", -14, 3.7, 180, -8), view("ward_south", -11.2, 14.2, 30, -8), view("ward_table_top", -13.3, 9.0, 90, -58, y=1.75), view("ward_bed3", -17.2, 9.7, 60, -24),
+    view("ward_bed5", -16.6, 13.4, 118, -16), view("ward_bed7", -10.9, 7.4, -110, -18), view("ward_bed9", -10.7, 11.4, -118, -16), view("ward_north", -14, 7.8, 0, -4),
+    view("ward_stand_4", -18.75, 12.5, 60, -42, y=1.45), view("ward_window", -17.6, 10.2, 90, -2),
     {**view("ward_use_sheet", -13, 9, 90), "station": S + "WardTable/Station", "use": True}, {**view("ward_use_jigsaw", -14, 12, 180), "station": S + "WardJigsaw/Station", "use": True},
 ]

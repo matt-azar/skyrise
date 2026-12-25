@@ -1,14 +1,15 @@
 class_name HospitalLabBlackboard
 extends Prop
-## Miss Vale's blackboard. Her sums come out one or two short at this hour, and
-## anybody may put them right. The origin is on the wall, at the middle of the board.
+## Miss Vale's blackboard, with a sum on it that is wrong. The right answer can be
+## written in its place, and then the next sum. The origin is on the wall, at the
+## middle of the board.
 
-## The sum, her answer, the right one, and what she writes when she finds it mended.
+## The sum, the answer on the board and the right one.
 const SUMS: Array[Array] = [
-	["12 + 19 + 8", "38", "39", "Thank you. I knew it felt light.  O.V."],
-	["7 x 8", "54", "56", "Harold said 56. I owe him an apology."],
-	["1951 - 1889", "63", "62", "Quite right. It only feels longer."],
-	["144 / 6", "26", "24", "Of course. Bless you."],
+	["12 + 19 + 8", "38", "39"],
+	["7 x 8", "54", "56"],
+	["1951 - 1889", "63", "62"],
+	["144 / 6", "26", "24"],
 ]
 const CHALK := Color("ece8dc")
 
@@ -16,12 +17,10 @@ var sum := 0
 ## What stands after the equals sign.
 var answer := "38"
 var mended := false
-var thanked := false
 
 var _station: PropStation
 var _sum: Label3D
 var _answer: Label3D
-var _reply: Label3D
 var _tick: MeshInstance3D
 var _typing := false
 
@@ -32,9 +31,8 @@ func _ready() -> void:
 	_sum = words("", 0.15, Vector3(-0.42, 0.13, 0.021), CHALK, "hand")
 	_answer = words("", 0.17, Vector3(0.0, 0.13, 0.021), CHALK, "hand")
 	_answer.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_reply = words("", 0.062, Vector3(-0.32, -0.2, 0.021), Color("a8c0f0"), "hand")
 	_tick = part(Shapes.tube(PackedVector3Array([Vector3(-0.045, 0.0, 0), Vector3(-0.015, -0.04, 0), Vector3(0.06, 0.06, 0)]), 0.005, Blocks.material("#f0dc88 r0.9 g0.1"), 5), Vector3(0.24, 0.12, 0.02))
-	_station = station("Look over Miss Vale's sum", "", Vector3(1.0, 0.8, 0.12), Vector3(-0.28, 0, 0.05), Vector3(-0.2, 0.0, 0.98), Vector3(-0.2, 0.0, 0))
+	_station = station("Correct the sum", "", Vector3(1.0, 0.8, 0.12), Vector3(-0.28, 0, 0.05), Vector3(-0.2, 0.0, 0.98), Vector3(-0.2, 0.0, 0))
 	_station.field_of_view = 55.0
 	_station.began.connect(_say_hint)
 	_station.finished.connect(_leave)
@@ -43,19 +41,13 @@ func _ready() -> void:
 
 
 func capture() -> Dictionary:
-	return {"sum": sum, "answer": answer, "mended": mended, "thanked": thanked}
+	return {"sum": sum, "answer": answer, "mended": mended}
 
 
 func restore(state: Dictionary) -> void:
 	sum = clampi(int(state.get("sum", 0)), 0, SUMS.size() - 1)
 	answer = String(state.get("answer", SUMS[sum][1]))
 	mended = bool(state.get("mended", false))
-	thanked = bool(state.get("thanked", false))
-	if mended and thanked: # Another night, another sum.
-		sum = (sum + 1) % SUMS.size()
-		answer = SUMS[sum][1]
-		mended = false
-		thanked = false
 	_show()
 
 
@@ -81,7 +73,7 @@ func write(digit: String) -> void:
 		sound("right", Vector3.ZERO, -14.0)
 		var hospital := Hospital.of(self)
 		if hospital != null:
-			hospital.remark("Found what was missing from Miss Vale's sum.")
+			hospital.remark("Corrected a sum on the laboratory blackboard.")
 		_say_hint()
 	_show()
 
@@ -91,16 +83,22 @@ func _leave() -> void:
 		answer = SUMS[sum][1] # Her own answer goes back, out of respect.
 		_typing = false
 		_show()
-	var hospital := Hospital.of(self)
-	if hospital == null or not mended or thanked:
-		return
-	hospital.when_unseen(self, Vector3(-0.3, 0, 0.05), func() -> void:
-		if mended and not thanked and not _station.in_use():
-			thanked = true
-			_show())
+
+
+func next_sum() -> void:
+	sum = (sum + 1) % SUMS.size()
+	answer = SUMS[sum][1]
+	mended = false
+	sound("hospital_lab_wipe", Vector3.ZERO, -8.0)
+	_say_hint()
+	_show()
 
 
 func _on_pressed(event: InputEvent) -> void:
+	if mended:
+		if event.is_action_pressed(&"fire"):
+			next_sum()
+		return
 	var key := event as InputEventKey
 	if key == null or not key.is_pressed() or key.is_echo():
 		return
@@ -114,7 +112,7 @@ func _on_pressed(event: InputEvent) -> void:
 
 
 func _say_hint() -> void:
-	_station.say_hint("[Esc]  Step back" if mended else "[0] - [9]  Write an answer      [Backspace]  Wipe it off")
+	_station.say_hint("[Space]  Next sum      [Esc]  Step back" if mended else "[0] - [9]  Write an answer      [Backspace]  Wipe it off")
 
 
 func _show() -> void:
@@ -123,7 +121,6 @@ func _show() -> void:
 	_answer.position.x = _sum.position.x + _sum.font.get_string_size(_sum.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x * _sum.pixel_size / 2.0 + 0.045
 	_tick.visible = mended
 	_tick.position.x = _answer.position.x + 0.24
-	_reply.text = String(SUMS[sum][3]) if thanked else ""
 
 
 func _draw_still() -> void:
@@ -135,7 +132,7 @@ func _draw_still() -> void:
 		pig.append(Vector3(point.x, point.y, 0))
 	parts.append([Shapes.tube(pig, 0.0028, chalk, 5), Vector3(0.52, -0.24, 0.02)])
 	parts.append([Shapes.sphere(Vector3(0.012, 0.012, 0.004), chalk, 8), Vector3(0.62, -0.215, 0.02)])
-	# A flask, and a molecule of something purple.
+	# A flask, and three rings.
 	var flask := PackedVector3Array([Vector3(-0.025, 0.11, 0), Vector3(-0.025, 0.05, 0), Vector3(-0.08, -0.05, 0), Vector3(0.08, -0.05, 0), Vector3(0.025, 0.05, 0), Vector3(0.025, 0.11, 0)])
 	parts.append([Shapes.tube(flask, 0.0028, chalk, 5), Vector3(0.38, 0.22, 0.02)])
 	parts.append([Shapes.tube(PackedVector3Array([Vector3(-0.058, -0.01, 0), Vector3(-0.02, 0.0, 0), Vector3(0.02, -0.016, 0), Vector3(0.058, -0.008, 0)]), 0.0022, chalk, 5), Vector3(0.38, 0.22, 0.02)])
@@ -145,6 +142,5 @@ func _draw_still() -> void:
 			ring.append(Vector3(cos(PI / 6.0 + TAU * i / 6.0), sin(PI / 6.0 + TAU * i / 6.0), 0) * 0.045)
 		parts.append([Shapes.tube(ring, 0.0024, chalk, 5), Vector3(0.57 + 0.078 * which, 0.25 - 0.012 * (which / 2), 0.02)])
 	part(HospitalLab.joined(parts), Vector3.ZERO)
-	words("cabbage", 0.045, Vector3(0.65, 0.165, 0.021), CHALK, "hand")
-	words("Harold  4 cm\nDolores  4 cm (she says 5)\nBaby  a dot, but a good dot", 0.045, Vector3(0.52, 0.025, 0.021), CHALK, "hand").line_spacing = -20.0
-	words("to scale", 0.036, Vector3(0.52, -0.335, 0.021), CHALK, "hand")
+	words("Colonies, 48 hours\nSink  4 mm\nSoil  38 mm", 0.045, Vector3(0.52, 0.025, 0.021), CHALK, "hand").line_spacing = -20.0
+	words("Dr. Pym  980 g", 0.036, Vector3(0.52, -0.335, 0.021), CHALK, "hand")

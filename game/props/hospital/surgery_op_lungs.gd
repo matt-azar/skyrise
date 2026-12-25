@@ -96,7 +96,7 @@ func solve() -> void:
 
 
 func words_when_done() -> String:
-	return "In, and out. He has it now."
+	return "His breathing is regular."
 
 
 ## How full the anesthetist's lamp says he should be.
@@ -107,11 +107,11 @@ func wanted() -> float:
 func _judge() -> void:
 	if _miss < 0.3:
 		good += 1
-		said.emit("Good. The lamp slows down. So may you.")
+		said.emit("%d of %d breaths in time." % [good, NEEDED])
 	else:
 		touches += 1
 		note("hospital_surgery_cough", -10.0)
-		said.emit("Hold as the lamp rises. Let go as it falls.")
+		said.emit("Hold as the lamp rises, and let go as it falls.")
 	if good >= NEEDED:
 		_show()
 		_finish()

@@ -29,9 +29,9 @@ static func make(id: String) -> Held:
 	model("knits", held, [id])
 	held.pose = Transform3D(Basis(Vector3.UP, PI - 0.5), Vector3(0.2, -0.27, -0.46))
 	held.data["pounds"] = about(id).get("pounds", 1.0)
-	held.verb = "Hush"
+	held.verb = "Rock"
 	held.on_use = func(_by: Player) -> void:
-		Captions.say(held, ["It was already asleep.", "It sighs. Wool does that.", "You are doing very well."].pick_random())
+		Sounds.play(held, P + "cloth", Vector3.ZERO, -14.0)
 	return held
 
 
@@ -90,21 +90,19 @@ func _lift_or_lay(by: Player) -> void:
 	if who.is_empty():
 		var id := carried(self)
 		if id.is_empty():
-			say("Warm. Made up for somebody who is not here yet." if newborn.is_empty() else "Warm, and empty.")
+			say("You are not carrying a newborn.")
 			return
 		Hands.of(by).discard()
 		who = id
 		_swing = 0.4
 		set_process(true)
-		say("Asleep before it was down." if id == newborn or newborn.is_empty() else "Not its own bed. It does not seem to mind.")
 	else:
 		if Hands.carried(self) != null and not carried(self).is_empty():
-			say("One at a time.")
+			say("You are already carrying a newborn.")
 			return
 		var id := who
 		who = ""
 		Hands.of(by).take(make(id))
-		say(String(about(id).pick))
 	sound(P + "cloth", _basket.position, -10.0, 1.2)
 	_show()
 
@@ -118,7 +116,7 @@ func _show() -> void:
 		model("knits", _baby, [who])
 	_blanket.position = Vector3(0, -0.108 if not who.is_empty() else -0.112, 0.0)
 	_blanket.scale = Vector3.ONE if not who.is_empty() else Vector3(1.25, 0.35, 1.1)
-	_hold.prompt = "Pick up the " + who if not who.is_empty() else "Lay somebody down"
+	_hold.prompt = "Pick up the " + who if not who.is_empty() else "Lay the newborn down"
 
 
 func _process(delta: float) -> void:

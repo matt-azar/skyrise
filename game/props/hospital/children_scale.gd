@@ -59,14 +59,9 @@ func _use(by: Player) -> void:
 		_item.transform = Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(0, 0.008, 0))
 		pounds = float(_item.data.get("pounds", _item.mass * 2.2))
 		_hold.prompt = "Pick up the " + _item.title.to_lower()
-		var id := String(_item.id)
-		if id.begins_with(HospitalChildrenBassinet.KIND + ":"):
-			say(String(HospitalChildrenBassinet.about(id.get_slice(":", 1)).weighed))
-		else:
-			say("%s. %s" % [_item.title, spelled(pounds)])
+		say("%s. %s" % [_item.title, spelled(pounds)])
 	else:
 		_speed += 2.0
-		say("You press the pan. Your hand weighs whatever you like.")
 	sound(P + "scale", Vector3(0, PAN, 0), -8.0)
 	set_process(true)
 

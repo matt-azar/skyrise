@@ -288,7 +288,7 @@ PROPS = [
     # Round the walls
     put("directory", "directory", -3.45, S, 180, 0.85), put("plant_directory", "plant_low", -4.85, 8.55, 30), put("plant_hatch", "plant", -2.05, 8.55, 200),
     put("booth", "booth", 7.42, 1.86, 270), put("telephone", "telephone", 7.82, 1.86 - 0.18, 270, 1.05), words("booth_word", 6.906, 1.86, 270, 2.213, "TELEPHONE", 0.075, material="#ece9de r0.3", depth=0.004),
-    put("fountain", "fountain", 4.55, N), put("umbrellas", "umbrellas", 3.55, 1.68), put("wheelchair", "wheelchair", 2.35, 2.05), put("wheelchair_card", "rolling_place", 2.35, N, 0, 1.5, text="PLEASE TAKE ONE\nAND BRING IT BACK", height=0.032),
+    put("fountain", "fountain", 4.55, N), put("umbrellas", "umbrellas", 3.55, 1.68), put("wheelchair", "wheelchair", 2.35, 2.05), put("wheelchair_card", "rolling_place", 2.35, N, 0, 1.5, text="WHEELCHAIR\nPLEASE RETURN HERE", height=0.032),
     put("plant_east", "plant", 6.35, 1.8, 80),
     # Waiting
     put("bench_1", "bench", -4.85, 1.72), put("bench_2", "bench", -2.65, 1.72), put("rug", "rug", -3.75, 3.15), put("low_table", "low_table", -3.75, 2.95),

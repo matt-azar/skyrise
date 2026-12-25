@@ -6,10 +6,10 @@ extends Prop
 
 const MOST := 4
 const SPOTS: Array[Vector3] = [Vector3(-0.13, 0, 0.055), Vector3(0.04, 0, -0.055), Vector3(0.15, 0, 0.07), Vector3(-0.02, 0, 0.08)]
-## What each card asks for. An empty list takes anything; "twice" wants pairs.
+## What each card asks for. An empty list takes anything, and "large" at least two.
 const DIETS: Dictionary[String, Array] = {
-	"quill": ["toast"], "renner": ["broth"], "tull": ["honey_lemon"], "moss": [], "dray": ["rice_pudding"], "abbott": ["beef_tea", "spinach"],
-	"visitor": [], "lindgren": ["twice"], "ivy": ["milk"], "crane": ["egg"],
+	"quill": ["toast"], "renner": ["broth"], "tull": ["honey_lemon"], "moss": ["soft"], "dray": ["rice_pudding"], "abbott": ["beef_tea", "spinach"],
+	"visitor": [], "lindgren": ["large"], "ivy": ["milk"], "crane": ["egg"],
 }
 const AWAY_SECONDS := 9.0
 
@@ -95,8 +95,10 @@ func is_right() -> bool:
 		return false
 	if wants.is_empty():
 		return true
-	if wants[0] == "twice":
-		return laid.all(func(id: String) -> bool: return laid.count(id) == 2)
+	if wants[0] == "soft":
+		return "toast" not in laid and "spinach" not in laid
+	if wants[0] == "large":
+		return laid.size() > 1
 	return laid.size() == wants.size() and wants.all(func(id: String) -> bool: return id in laid)
 
 
@@ -113,9 +115,9 @@ func _on_tray(player: Player) -> void:
 		Hands.of(player).take(HospitalNightFood.make(laid.pop_back()))
 		sound("clink", _tray.position, -14.0, 1.1)
 	elif laid.size() >= MOST:
-		Captions.say(self, "It holds four. Mr. Lindgren has asked about a second tray.", 2.6)
+		Captions.say(self, "The tray is full.", 2.6)
 	else:
-		Captions.say(self, "What the card says goes here. The kitchen is just beside you.", 2.6)
+		Captions.say(self, "Bring the food on the card.", 2.6)
 	_refresh()
 
 
@@ -124,12 +126,12 @@ func send() -> void:
 	if state != HERE:
 		return
 	if laid.is_empty():
-		Captions.say(self, "(Somebody on the ward sits up, and lies down again.)", 2.4)
+		Captions.say(self, "The tray is empty.", 2.4)
 		return
 	_clear_note()
 	state = WAITING
 	_refresh()
-	Captions.say(self, "They'll come for it. They don't like to be watched.", 2.6)
+	Captions.say(self, "The ward will collect it.", 2.6)
 	HospitalNight.unseen(self, _tray.position, _go_up)
 
 
@@ -167,7 +169,7 @@ func _come_back() -> void:
 	sound("clink", _tray.position, -14.0)
 	var hospital := Hospital.of(self)
 	if hospital != null and served.size() == 1:
-		hospital.remark("Laid a tray by the card. The tray came back empty.")
+		hospital.remark("Laid a tray for the ward.")
 	_refresh()
 
 

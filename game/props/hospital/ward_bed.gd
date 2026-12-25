@@ -11,6 +11,7 @@ const STEPS: Array[float] = [0.0, 20.0, 40.0, 58.0]
 const CHART_AT := Vector3(-0.23, 0.66, 1.045)
 const CARD_AT := Vector3(0.2, 0.6, 1.03)
 const BUTTON_AT := Vector3(0.4, 0.74, -0.9)
+const AWAY := 45.0
 const PHONES_AT := Vector3(-0.3, 1.0, -0.955)
 
 @export var bed := 1
@@ -36,7 +37,7 @@ var _pillow_handle: Interactable
 var _crank_handle: Interactable
 var _button_handle: Interactable
 var _seat: Seat
-var _pulse: HospitalWardPulse
+var _alone := 0.0 ## Seconds since the player left the ward.
 var _holding := ""
 var _tween: Tween
 
@@ -45,7 +46,6 @@ func _ready() -> void:
 	remember()
 	who = Hospital.in_bed(bed)
 	_facts = HospitalWard.about(who)
-	is_made = bed == 9
 	_back = pivot(HINGE)
 	part(HotelParts.shared("hospital_ward_back", func() -> Array: return [HotelParts.box(0.9, 0.13, 0.82, 0, -0.13, -0.41, HospitalWardCloth.LINEN, 0.035)]), Vector3.ZERO, _back)
 	_pillow = part(HospitalWardCloth.pillow(true), Vector3(0, 0.055, -0.6), _back)
@@ -70,10 +70,10 @@ func _ready() -> void:
 	_seat.position = Vector3(0, 0.13, -0.68)
 	add_child(_seat)
 	_seat.used.connect(_on_lie_down)
-	_pulse = HospitalWardPulse.new()
-	_pulse.position = Vector3(0.27, TOP + 0.02, -0.08)
-	add_child(_pulse)
-	_pulse.set_up(_facts.get("pulse", {}) as Dictionary, String(Hospital.patient(who).get("name", "")))
+	if bed == 7:
+		var pulse := HospitalWardPulse.new()
+		pulse.position = Vector3(0.27, TOP + 0.02, -0.08)
+		add_child(pulse)
 	Blocks.light_from_probes(self)
 	_dress(is_made)
 	_tilt(0.0)
@@ -100,8 +100,27 @@ func _join() -> void:
 		_phones_handle.prompt = "Hang up the headphones" if mine else "Listen to the hospital radio")
 	_ward.called.connect(func(which: int, on: bool) -> void:
 		if which == bed:
-			_button_handle.prompt = "Never mind the call button" if on else "Press the call button")
+			_button_handle.prompt = "Turn off the call light" if on else "Press the call button")
 	_show_card()
+	if bed == 9:
+		var poll := Timer.new()
+		poll.wait_time = 1.0
+		poll.autostart = true
+		poll.timeout.connect(_watch)
+		add_child(poll)
+
+
+## Bed 9 does not stay made. It is found slept in again after the player has been
+## away from the ward for a time. Nothing in the game mentions this.
+func _watch() -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null or not is_made or _ward.has_inside(player):
+		_alone = 0.0
+		return
+	_alone += 1.0
+	var hospital := Hospital.of(self)
+	if _alone >= AWAY and (hospital == null or not hospital.is_watched(global_position + Vector3(0, 0.75, 0))):
+		_dress(false)
 
 
 func capture() -> Variant:
@@ -130,11 +149,6 @@ func _dress(made: bool) -> void:
 	_show_words()
 
 
-## Makes or unmakes the bed. Bed 9 asks this when nobody can see it.
-func dress(made: bool) -> void:
-	_dress(made)
-
-
 func _show_words() -> void:
 	if _blanket_handle == null or _pillow_handle == null:
 		return
@@ -143,7 +157,7 @@ func _show_words() -> void:
 		_blanket_handle.prompt = "Tuck in the hot-water bottle"
 	elif _bottle.visible:
 		_blanket_handle.prompt = "Take the hot-water bottle"
-	_pillow_handle.prompt = "Take the temperature" if _holding == "ward_thermometer" else "Turn the pillow over"
+	_pillow_handle.prompt = "Turn the pillow over"
 	_crank_handle.prompt = "Crank the bed flat" if raised == STEPS.size() - 1 else "Crank the bed up"
 
 
@@ -151,9 +165,11 @@ func _on_blanket(player: Player) -> void:
 	sound("hotel_sheets", Vector3(0, TOP, 0.4), -10.0, randf_range(0.95, 1.06))
 	if _holding == "ward_bottle" and not _bottle.visible:
 		var full := float(Hands.of(player).item.data.get("water", 0.0)) > 0.0
+		if not full:
+			Captions.say(self, "The bottle is empty. Fill it at the sink.")
+			return
 		Hands.of(player).discard()
 		_bottle.show()
-		Captions.say(self, String(_facts.get("bottle", "Tucked in at the foot. That is the best place for it.")) if full else "Cold and flat. It is the thought.")
 		_show_words()
 		return
 	if _bottle.visible:
@@ -169,18 +185,11 @@ func _on_blanket(player: Player) -> void:
 	settle.tween_property(_lower, ^"position:y", TOP, 0.7)
 	if bed == 7 and not is_made and _ward != null:
 		_ward.did(bed)
-	elif is_made:
-		Captions.say(self, "Smooth, with corners. The warmth stays under it.", 2.6)
+	elif bed == 9 and is_made and _ward != null:
+		_ward.did(bed)
 
 
 func _on_pillow(_player: Player) -> void:
-	if _holding == "ward_thermometer":
-		sound("hotel_glass", Vector3(0, 0.8, -0.7), -26.0, 1.6)
-		_pillow_handle.enabled = false
-		await get_tree().create_timer(1.2, false).timeout
-		_pillow_handle.enabled = true
-		Captions.say(self, String(_facts.get("temperature", "98.6.")), 3.6)
-		return
 	if _tween != null and _tween.is_running():
 		return
 	sound("hotel_sheets", Vector3(0, 0.75, -0.7), -13.0, 1.25)
@@ -193,8 +202,6 @@ func _on_pillow(_player: Player) -> void:
 	_tween.tween_callback(func() -> void: _pillow.rotation.x = 0.0)
 	if who == "dray" and _ward != null:
 		_ward.did(bed)
-	else:
-		Captions.say(self, "Cool side up. The other side was still warm.", 2.6)
 
 
 func _make_crank() -> void:
@@ -228,10 +235,7 @@ func _tilt(degrees: float) -> void:
 ## The chart on the left, and on the right the card that says what the round is to do here.
 func _make_foot() -> void:
 	handle("Read the chart for bed %d" % bed if bed != 7 else "Read your chart", Vector3(0.26, 0.34, 0.08), CHART_AT, func(player: Player) -> void:
-		var page := "chart_" + who
-		if bed == 9 and _ward != null and _ward.ivy_sleeps():
-			page = "chart_ivy_asleep"
-		HotelParts.read(self, player, "hospital_ward/" + page, CHART_AT + Vector3(0, 0, 0.012)))
+		HotelParts.read(self, player, "hospital_ward/chart_" + who, CHART_AT + Vector3(0, 0, 0.012)))
 	words(str(bed), 0.085, Vector3(0, 0.79, 1.012), Color("ece9de"), "sign")
 	_card = pivot(CARD_AT)
 	part(HotelParts.shared("hospital_ward_card", func() -> Array: return [HotelParts.box(0.25, 0.17, 0.003, 0, -0.085, 0, "#f3edd8 r0.9")]), Vector3.ZERO, _card)
@@ -269,7 +273,6 @@ func _phones_parts() -> Array:
 func _on_lie_down(player: Player) -> void:
 	(func() -> void: player.pitch = 0.05 if raised > 0 else 0.3).call_deferred()
 	sound("rome_caesar_sheets", Vector3(0, TOP, 0), -12.0, 0.95)
-	Captions.say(self, String(_facts.get("lie", "Still warm.")), 3.4)
 	if bed == 7:
 		var rest := HospitalWardRest.new()
 		rest.bed = self

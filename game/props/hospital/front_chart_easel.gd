@@ -47,9 +47,8 @@ func _take(player: Player) -> void:
 	if Hands.has(self, HospitalFrontChart.NAME):
 		Hands.of(player).discard()
 		sound("clink", Vector3(0, 0.05, 0), -16.0, 0.7)
-		Captions.say(self, "Back with the others.")
 		return
 	sound("clink", Vector3(0, 0.05, 0), -14.0, 0.7)
 	Hands.of(player).take(HospitalFrontChart.clipboard())
 	if not HospitalFront.memory(self).get("front_admitted", false):
-		Captions.say(self, "Nobody minds. The form is there if you want one.")
+		Captions.say(self, "You have not been admitted yet. The form is on the desk.")

@@ -45,7 +45,7 @@ func _ready() -> void:
 	box(Vector3(0.004, 0.05, 0.002), Vector3(0, 0.02, 0), "#8a1f18", _needle)
 	words("STEAM", 0.013, Vector3(0, 1.417, 0.1215), HospitalLab.INK, "sign")
 	box(Vector3(0.2, 0.1, 0.001), Vector3(0.0, 0.58, 0.262), HospitalLab.PAPER)
-	words("Instruments ONLY.\n(3 potatoes. Cass)", 0.024, Vector3(0.0, 0.58, 0.263), HospitalLab.BLUE_INK, "hand")
+	words("Instruments only.\nNo food.   O. Vale", 0.024, Vector3(0.0, 0.58, 0.263), HospitalLab.BLUE_INK, "hand")
 	for i: int in 3:
 		var potato := part(Shapes.sphere(Vector3(0.1, 0.06, 0.065), Blocks.material("#c8ccd0 r0.35 m0.7"), 14), Vector3((i - 1) * 0.12, 0.905, 0.1 + 0.02 * (i % 2)))
 		potato.rotation = Vector3(0, 0.5 * i, 0.1)
@@ -86,7 +86,7 @@ func _use() -> void:
 			_hiss.play()
 			set_process(true)
 		Step.COOKING:
-			Captions.say(self, "Not while it is thinking.", 2.5)
+			Captions.say(self, "The door is locked under pressure.", 2.5)
 		Step.DONE:
 			step = Step.OPEN
 			sound("greenhouse_valve", DOOR, -8.0, 1.2)
@@ -135,7 +135,7 @@ func _show() -> void:
 
 func _take_potato(player: Player) -> void:
 	potatoes -= 1
-	var held := Held.new(&"hospital_lab_potato", "Baked potato, sterile", Vector3(0.1, 0.06, 0.07))
+	var held := Held.new(&"hospital_lab_potato", "Baked potato", Vector3(0.1, 0.06, 0.07))
 	held.verb = "Eat"
 	var skin := MeshInstance3D.new()
 	skin.mesh = Shapes.sphere(Vector3(0.1, 0.06, 0.065), Blocks.material("#c8ccd0 r0.35 m0.7"), 14)
@@ -144,7 +144,6 @@ func _take_potato(player: Player) -> void:
 	held.on_use = func(by: Player) -> void:
 		Sounds.play(by, "bite", Vector3(0, 1.5, 0), -8.0, 0.9)
 		Hands.of(by).discard()
-		Captions.say(by, "The cleanest potato there has ever been.", 3.0)
 	Hands.of(player).take(held)
 	sound("rustle", DOOR, -14.0)
 	_show()

@@ -118,7 +118,7 @@ func play(which: int) -> void:
 	var card := mine[which]
 	if not can_play(card):
 		sound("card", Vector3(0, TOP, 0.2), -18.0, 0.8)
-		Captions.say(self, "It has to be %s, or another %s, or an eight." % [SUITS[suit], _rank(pile.back())], 2.4)
+		Captions.say(self, "Play %s, a %s or an eight." % [SUITS[suit], _rank(pile.back())], 2.4)
 		return
 	mine.remove_at(which)
 	_lay(card)
@@ -225,12 +225,12 @@ func _finish(won: bool) -> void:
 	state = OVER
 	wins += int(won)
 	losses += int(not won)
-	Captions.say(self, "You are out of cards. The other chair looks as if it is smiling." if won else "The other chair is out of cards. It made hardly any fuss.", 3.5)
+	Captions.say(self, "You won the hand." if won else "You lost the hand.", 3.0)
 	fact("hospital_night_cards")
 	HospitalNight.tell(self, &"cards_won" if won else &"cards_lost")
 	var hospital := Hospital.of(self)
 	if hospital != null:
-		hospital.remark("Beat an empty chair at cards." if won else "Lost at cards, to a chair.")
+		hospital.remark("Won a hand of Eights." if won else "Lost a hand of Eights.")
 	hand_over.emit(won)
 	_hint()
 
@@ -268,9 +268,9 @@ func _hint() -> void:
 			var pull := "[S]  Pass" if _drawn >= DRAWS else "[S]  Draw a card"
 			_station.say_hint("[A] [D]  Choose      [E]  Play it      %s      [Q]  Get up" % pull)
 		NAMING:
-			_station.say_hint("An eight. Name a suit with [1] to [4]")
+			_station.say_hint("[1] to [4]  Name the next suit")
 		LOOKING:
-			_station.say_hint("You look out of the window")
+			_station.say_hint("")
 		OVER:
 			_station.say_hint("[E]  Deal again      [Q]  Get up")
 
@@ -309,7 +309,7 @@ func _show() -> void:
 		else: # Held up by nobody, just over the edge of the table.
 			var card := _card(-1, Vector3(turn * 0.028, TOP + 0.052 - absf(turn) * 0.002, -0.25 + i * 0.0008), 0.0)
 			card.rotation = Vector3(-0.35, 0, -turn * 0.09)
-	_score.text = "you    %d\nchair  %d" % [wins, losses]
+	_score.text = "%d\n%d" % [wins, losses]
 	_suit_words.text = SUITS[suit].to_upper() if not pile.is_empty() and pile.back() % 13 == EIGHT else ""
 
 

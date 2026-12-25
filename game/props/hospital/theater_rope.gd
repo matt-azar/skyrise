@@ -1,5 +1,5 @@
 extends Prop
-## The bell rope. It rang the students in. Something still takes its places.
+## The bell rope. It rang the students in.
 
 var _rope: Node3D
 var _busy := false
@@ -22,10 +22,5 @@ func _pull(_by: Player) -> void:
 		tween.tween_property(_rope, ^"position:y", -0.16, 0.28)
 		tween.tween_property(_rope, ^"position:y", 0.03, 0.5)
 	tween.tween_property(_rope, ^"position:y", 0.0, 0.3)
-	await get_tree().create_timer(3.2, false).timeout
-	var house := HospitalTheater.of(self)
-	if house != null and not house.is_lit:
-		house.settle()
-		await get_tree().create_timer(4.0, false).timeout
-		house.answer(HospitalTheater.RESTLESS)
+	await tween.finished
 	_busy = false

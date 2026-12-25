@@ -20,7 +20,6 @@ const GROUP := &"hospital_ward"
 const DATA := "res://data/hospital/ward.json"
 const ROOM := Rect2(-20, 3, 12, 12) ## On the floor's plan.
 const DARK := 0.42 ## Of the usual exposure, under the stars.
-const ANSWERED := 14.0 ## Seconds before somebody can have seen to a call light.
 const TABLE := 0.76
 const LANTERN := Vector3(-0.42, TABLE, -0.2)
 const SHEET := Vector3(0.02, TABLE + 0.012, 0.14)
@@ -33,7 +32,6 @@ var calls: Dictionary[int, bool] = {}
 var listening := 0 ## The bed whose headphones are on, or 0.
 var stars := false
 var beds: Dictionary[int, HospitalWardBed] = {}
-var ivy: HospitalWardIvy
 
 var _lamp_on := true
 var _lamp: OmniLight3D
@@ -46,7 +44,6 @@ var _thermometer: Node3D
 var _thermometer_handle: Interactable
 var _ticks: Array[Label3D] = []
 var _music: AudioStreamPlayer
-var _breath: AudioStreamPlayer3D
 var _holding := ""
 var _sky: MeshInstance3D
 var _shine: ShaderMaterial
@@ -64,7 +61,7 @@ static func of(node: Node) -> HospitalWard:
 	return node.get_tree().get_first_node_in_group(GROUP) as HospitalWard if node.is_inside_tree() else null
 
 
-## What the ward knows of a patient: the card, the pulse, what they say to a medicine.
+## What the ward knows of a patient: the card, the drawer and so on.
 static func about(patient: String) -> Dictionary:
 	if _data.is_empty():
 		_data = Building.read_json(DATA)
@@ -87,8 +84,6 @@ func _ready() -> void:
 	Blocks.light_from_probes(self)
 	_switch(true)
 	_show_round()
-	if OS.has_environment("WARD_SHOW"): # TEMPORARY
-		FloorManager.when_complete(func() -> void: get_tree().create_timer(0.5).timeout.connect(_show_off))
 	var poll := Timer.new()
 	poll.wait_time = 0.2
 	poll.autostart = true
@@ -120,6 +115,8 @@ func begin(player: Player = null) -> void:
 	done.clear()
 	_shine_stars(false)
 	round_began.emit()
+	if beds.has(9) and beds[9].is_made:
+		done.append(9)
 	_show_round()
 	sound("page", SHEET, -10.0)
 	if player != null and _holding != "ward_lamp":
@@ -131,14 +128,12 @@ func begin(player: Player = null) -> void:
 
 ## The small thing at this bed is done. It counts once in each round.
 func did(bed: int) -> void:
-	var line := String(about(Hospital.in_bed(bed)).get("done", ""))
 	if not on or done.has(bed):
-		Captions.say(self, line, 4.0)
 		return
 	done.append(bed)
 	if beds.has(bed):
 		beds[bed].sound("suburb_pencil", HospitalWardBed.CARD_AT, -10.0)
-	Captions.say(self, line + ("\nBed %d. %d to go." % [bed, 10 - done.size()] if done.size() < 10 else "\nThat was the last one."), 4.6)
+	Captions.say(self, "Bed %d is done. %d to go." % [bed, 10 - done.size()] if done.size() < 10 else "All ten beds are done.", 3.6)
 	_show_round()
 	if done.size() >= 10:
 		_finish()
@@ -150,7 +145,7 @@ func _finish() -> void:
 	var hospital := Hospital.of(self)
 	if hospital != null:
 		hospital.memory["ward_rounds"] = int(hospital.memory.get("ward_rounds", 0)) + 1
-		hospital.remark("Did the night round. Ten beds, all settled.")
+		hospital.remark("Completed the night round.")
 	fact("hospital_night_round")
 	await get_tree().create_timer(3.0, false).timeout
 	if not is_inside_tree() or on:
@@ -186,21 +181,9 @@ func call_light(bed: int, now: bool) -> void:
 		var hospital := Hospital.of(self)
 		if hospital != null:
 			hospital.tell(&"called", {"bed": bed})
-			_answer(bed, hospital)
 	else:
 		calls.erase(bed)
 	called.emit(bed, now)
-
-
-## Somebody comes, as soon as nobody is looking.
-func _answer(bed: int, hospital: Hospital) -> void:
-	await get_tree().create_timer(ANSWERED, false).timeout
-	if not is_inside_tree() or not calls.has(bed) or not beds.has(bed):
-		return
-	hospital.when_unseen(beds[bed], Vector3(0, 1.3, -0.8), func() -> void:
-		if calls.has(bed):
-			call_light(bed, false)
-			hospital.tell(&"ward_answered", {"bed": bed}))
 
 
 # The radio
@@ -212,37 +195,9 @@ func listen(bed: int) -> void:
 			_music.stream = Sounds.stream("loop_hospital_ward_radio")
 		if not _music.playing:
 			_music.play()
-		Captions.say(self, "Hale Memorial, on the pillow. Something slow, for people who are awake.", 4.0)
 	else:
 		_music.stop()
 	radio_changed.emit()
-
-
-func ivy_sleeps() -> bool:
-	return ivy != null and ivy.is_asleep()
-
-
-func _show_off() -> void: # TEMPORARY
-	begin()
-	for bed: int in [1, 3, 6]:
-		done.append(bed)
-	_show_round()
-	beds[5].raise(2)
-	beds[2].raise(3)
-	beds[1].dress(true)
-	call_light(8, true)
-	(get_parent().get_node("WardCurtain10")).call("draw", true)
-	(get_parent().get_node("WardCupboard")).call("_swing", true)
-	(get_parent().get_node("WardLightBox")).call("_hang", "quill")
-	(get_parent().get_node("WardLightBox")).call("_light", true)
-	(get_parent().get_node("WardBlindS2")).set("pulled", 1)
-	(get_parent().get_node("WardBlindS2")).call("_pose", 0.55)
-	(get_parent().get_node("WardStand1/")).call("_stand_medicine", "charcoal")
-	(get_parent().get_node("WardStand3/")).call("_arrange", (get_parent().get_node("WardStand3/")).call("_own_flowers"))
-	(get_parent().get_node("WardStand9/")).call("_leave_mint")
-	if OS.has_environment("WARD_STARS"):
-		on = false
-		_shine_stars(true)
 
 
 ## Five times a second: what is carried, and whether the player is still near.
@@ -256,14 +211,16 @@ func _look_around() -> void:
 	if now != _holding:
 		_holding = now
 		_night_lamp.visible = now != "ward_lamp"
-		_thermometer.visible = now != "ward_thermometer"
-		_thermometer_handle.prompt = "Put back the thermometer" if now == "ward_thermometer" else "Take the thermometer"
 		_show_tray()
 		carrying.emit(now)
 	if listening > 0 and player.global_position.distance_to(beds[listening].global_position) > 2.7:
 		listen(0)
 	if stars or _night != null:
 		_darken(stars and inside)
+
+
+func has_inside(player: Player) -> bool:
+	return _is_inside(player.global_position)
 
 
 func _is_inside(at: Vector3) -> bool:
@@ -315,13 +272,10 @@ func _shine_stars(now: bool) -> void:
 	_fade = create_tween()
 	if now:
 		_sky.show()
-		_breath.play()
 		sound("hospital_ward_lullaby", LANTERN + Vector3(0, 0.2, 0), -7.0)
 	_fade.tween_method(_show_sky, _amount, 1.0 if now else 0.0, 5.0 if now else 1.6).set_trans(Tween.TRANS_SINE)
 	if not now:
-		_fade.tween_callback(func() -> void:
-			_sky.hide()
-			_breath.stop())
+		_fade.tween_callback(_sky.hide)
 
 
 func _make_sky() -> void:
@@ -338,7 +292,6 @@ func _make_sky() -> void:
 	var floor_root := get_parent() as Node3D
 	_sky.global_transform = floor_root.global_transform * Transform3D(Basis.IDENTITY, Vector3(-13.975, 1.76, 8.975))
 	_shine.set_shader_parameter(&"lantern", to_global(LANTERN + Vector3(0, 0.12, 0)))
-	_breath = loop("loop_hospital_ward_breath", Vector3(0, 1.0, 0), -13.0, 16.0)
 
 
 func _show_sky(amount: float) -> void:
@@ -387,18 +340,14 @@ func _make_tray() -> void:
 			_take_lamp(player))
 	_thermometer = pivot(TRAY + Vector3(0.1, 0.024, 0.04))
 	part(thermometer_mesh(), Vector3.ZERO, _thermometer)
-	_thermometer_handle = handle("Take the thermometer", Vector3(0.16, 0.1, 0.24), TRAY + Vector3(0.1, 0.05, 0.03), func(player: Player) -> void:
+	_thermometer_handle = handle("Take your temperature", Vector3(0.16, 0.1, 0.24), TRAY + Vector3(0.1, 0.05, 0.03), func(_player: Player) -> void:
 		sound("hotel_glass", TRAY, -24.0, 1.5)
-		if _holding == "ward_thermometer":
-			Hands.of(player).discard()
-			return
-		var held := Held.new(&"ward_thermometer", "Thermometer", Vector3(0.03, 0.02, 0.16))
-		var mesh := MeshInstance3D.new()
-		mesh.mesh = thermometer_mesh()
-		held.add_child(mesh)
-		held.pose = Transform3D(Basis.from_euler(Vector3(0.9, 0.5, 0.2)), Vector3(0.14, -0.15, -0.34))
-		Hands.of(player).take(held)
-		Captions.say(self, "Shaken down. It goes to a pillow.", 2.6))
+		_thermometer.hide()
+		_thermometer_handle.enabled = false
+		await get_tree().create_timer(2.0, false).timeout
+		_thermometer.show()
+		_thermometer_handle.enabled = true
+		Captions.say(self, "98.6 degrees.", 2.6))
 
 
 func _take_lamp(player: Player) -> void:

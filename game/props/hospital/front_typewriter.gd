@@ -7,7 +7,7 @@ signal typed
 
 const PACE := 46.0 ## Letters in a second.
 const HURRY := 5.0
-const REST := "Nothing to discharge you from yet. One test will do, and they are all through those doors."
+const REST := "At least one test must be completed first."
 const PLATEN := Vector3(0, 0.2, -0.07)
 const LEAN := -0.2
 const PER_LINE := 46.0
@@ -72,7 +72,7 @@ func _ready() -> void:
 			made.box(Vector3(0.006, 0.05, 0.03), Vector3.ZERO, HospitalFront.STEEL, Vector3(0, 0, i * 60.0))
 		HospitalFront.still(reel, made)
 		_reels.append(reel)
-	_station = station("Ask to be discharged", "[Space]  Hurry it along      [Esc]  Step back", Vector3(0.52, 0.26, 0.36), Vector3(0, 0.15, 0.03), Vector3(0.02, 0.53, 0.5), Vector3(0.02, 0.3, -0.08))
+	_station = station("Ask to be discharged", "[Space]  Finish at once      [Esc]  Step back", Vector3(0.52, 0.26, 0.36), Vector3(0, 0.15, 0.03), Vector3(0.02, 0.53, 0.5), Vector3(0.02, 0.3, -0.08))
 	_station.began.connect(_begin)
 	_station.finished.connect(_end)
 	set_process(false)
@@ -97,9 +97,7 @@ func _begin() -> void:
 
 
 func start() -> void:
-	var kept := HospitalFront.memory(self)
-	var turn := int(kept.get("front_discharges", 0))
-	_letter = HospitalFront.letter_doc(self, turn)
+	_letter = HospitalFront.letter_doc(self)
 	_done = Hospital.of(self).tests_done()
 	_finished = false
 	_load_paper()
@@ -113,7 +111,7 @@ func start() -> void:
 func show_letter() -> void:
 	if not is_typing:
 		if Hospital.of(self).tests_done() == 0:
-			Hospital.of(self).record("eyes", "20/20, and one letter nobody else can see")
+			Hospital.of(self).record("eyes", "20/20, both eyes")
 		start()
 	_at = _total * 0.8
 	_show_typed()

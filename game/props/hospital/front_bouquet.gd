@@ -7,12 +7,12 @@ class_name HospitalFrontBouquet
 const ID := "hospital_front_bouquet"
 const MOST := 12
 const KINDS: Dictionary[String, Dictionary] = {
-	"rose": {"title": "rose", "smell": "Roses, and a little cold water."},
-	"delphinium": {"title": "delphinium", "smell": "Hardly anything. They do it all with the blue."},
-	"daisy": {"title": "daisy", "smell": "Grass, faintly, and a long way off."},
-	"tulip": {"title": "tulip", "smell": "Wax and pepper. A clean sort of smell."},
-	"carnation": {"title": "carnation", "smell": "Cloves."},
-	"fern": {"title": "fern", "smell": "The inside of a wood."},
+	"rose": {"title": "rose", "smell": "A light scent of roses."},
+	"delphinium": {"title": "delphinium", "smell": "It has almost no scent."},
+	"daisy": {"title": "daisy", "smell": "A faint scent of grass."},
+	"tulip": {"title": "tulip", "smell": "It has a very faint scent."},
+	"carnation": {"title": "carnation", "smell": "A scent of cloves."},
+	"fern": {"title": "fern", "smell": "A scent of damp leaves."},
 }
 const RIBBONS: Array[String] = ["#17307f r0.4", "#5a1a14 r0.4", "#e9e0c8 r0.4", "#b58a3e r0.4"]
 const RIBBON_NAMES: Array[String] = ["cobalt", "oxblood", "cream", "gold"]

@@ -1,7 +1,7 @@
 class_name HospitalConsultingTorso
 extends HospitalConsultingProp
 ## A painted plaster man who comes apart. Each piece lies under others, so they come out
-## and go back in order. Something that isn't his is behind the liver.
+## and go back in order. The doctor's glasses are behind the liver.
 
 ## Name, what must be out first, where it lies on the shelf, and how it is turned there.
 const PIECES: Array[Array] = [
@@ -10,7 +10,7 @@ const PIECES: Array[Array] = [
 	["the heart", [0, 1], Vector3(0.36, 0.0, 0.11), Vector3(0, 0, 0)],
 	["the liver", [0], Vector3(0.58, 0.0, -0.05), Vector3.ZERO],
 	["the stomach", [0, 3], Vector3(0.6, 0.0, 0.1), Vector3.ZERO],
-	["the long coil", [0], Vector3(0.82, 0.0, -0.04), Vector3.ZERO],
+	["the intestines", [0], Vector3(0.82, 0.0, -0.04), Vector3.ZERO],
 	["the kidneys", [0, 4, 5], Vector3(0.82, 0.0, 0.12), Vector3.ZERO],
 ]
 const HOMES: Array[Vector3] = [Vector3(0, 0.03, 0.0), Vector3(0, 0.355, 0.012), Vector3(0.016, 0.345, 0.044), Vector3(-0.034, 0.262, 0.02), Vector3(0.05, 0.235, 0.014), Vector3(0, 0.08, 0.02), Vector3(0, 0.2, -0.004)]
@@ -30,7 +30,7 @@ var _bob := 0.0
 
 func _ready() -> void:
 	remember()
-	_station = station("Take him apart", "", Vector3(0.46, 0.64, 0.12), Vector3(0, 0.34, 0.12), Vector3(0.18, 0.52, 0.98), Vector3(0.18, 0.27, 0))
+	_station = station("Examine the model", "", Vector3(0.46, 0.64, 0.12), Vector3(0, 0.34, 0.12), Vector3(0.18, 0.52, 0.98), Vector3(0.18, 0.27, 0))
 	_station.field_of_view = 50.0
 	_station.began.connect(func() -> void:
 		_hint()
@@ -42,7 +42,7 @@ func _ready() -> void:
 	_station.pressed.connect(_pressed)
 	set_process(false)
 	_build()
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_hollow", "Plaster, and a slight rattle behind the liver.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_hollow", "Something loose inside.")
 	FloorManager.when_complete(func() -> void: # Glasses that were lost again are where they were.
 		if glasses_gone and recall("glasses", "") != "back" and not Hands.has(self, String(HospitalConsultingGlasses.ID)):
 			glasses_gone = false
@@ -61,7 +61,7 @@ func _build() -> void:
 	tray.tube(rim, 0.014, PLASTER, 8)
 	for i: int in 9: # The spine, in low relief
 		tray.rounded(Vector3(0.03, 0.026, 0.012), 0.005, Vector3(0, 0.14 + i * 0.042, -0.016), "#efe6cc r0.75")
-	tray.text("DR. FARROW'S PATIENT MAN", 0.0125, Vector3(0, 0.015, 0.1335), INK, "sign")
+	tray.text("ANATOMICAL MODEL", 0.0125, Vector3(0, 0.015, 0.1335), INK, "sign")
 	part(tray.build(), Vector3.ZERO)
 	for i: int in PIECES.size():
 		var node := pivot(HOMES[i])
@@ -217,7 +217,7 @@ func choose(which: int) -> void:
 
 func _hint() -> void:
 	var what := "Take the glasses" if chosen >= PIECES.size() else ("Put back " if is_out[chosen] else "Lift out ") + String(PIECES[chosen][0])
-	_station.say_hint("[A] [D]  Choose     [Space]  %s     [Esc]  Leave him" % what)
+	_station.say_hint("[A] [D]  Choose     [Space]  %s     [Esc]  Leave" % what)
 
 
 ## Takes out the chosen piece or puts it back, if nothing is in its way.
@@ -228,13 +228,13 @@ func move_chosen() -> bool:
 	if is_out[chosen]:
 		for other: int in PIECES.size():
 			if is_out[other] and chosen in (PIECES[other][1] as Array):
-				Captions.say(self, "First %s." % PIECES[other][0])
+				Captions.say(self, "Put back %s first." % PIECES[other][0])
 				sound("hospital_consulting_plaster_off", _nodes[chosen].position, -14.0, 0.7)
 				return false
 	else:
 		for other: int in PIECES[chosen][1]:
 			if not is_out[other]:
-				Captions.say(self, "Not before %s." % PIECES[other][0])
+				Captions.say(self, "Take out %s first." % PIECES[other][0])
 				sound("hospital_consulting_plaster_off", _nodes[chosen].position, -14.0, 0.7)
 				return false
 	var goes_out := not is_out[chosen]
@@ -251,10 +251,8 @@ func move_chosen() -> bool:
 	_bob = -0.6
 	if chosen == 3 and goes_out and not glasses_gone:
 		tween.tween_callback(func() -> void:
-			Captions.say(self, "Behind the liver: a pair of spectacles.")
+			Captions.say(self, "A pair of glasses.")
 			choose(PIECES.size()))
-	elif not true in is_out:
-		say("torso_whole")
 	_hint()
 	return true
 
@@ -275,7 +273,6 @@ func take_glasses() -> void:
 	if player != null:
 		sound("hospital_consulting_poise", GLASSES_AT, -8.0)
 		Hands.of(player).take(HospitalConsultingGlasses.new())
-		say("glasses_found")
 
 
 func _process(delta: float) -> void:

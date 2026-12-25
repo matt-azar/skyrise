@@ -55,8 +55,6 @@ func wear(id: String, now: bool) -> void:
 			sound("hospital_surgery_glove", Vector3(0.5, 1.2, 0.1), -8.0, 1.0 if now else 0.8)
 		_:
 			sound("museum_cloth", Vector3(0, 1.3, 0.1), -8.0)
-	if now:
-		Captions.say(self, {"gown": "It ties at the back. Nobody has ever managed that alone.", "cap": "You look like somebody who knows where the soup spoon is.", "gloves": "Size seven and a half. One finger is a little longer than yours."}[id])
 	_show()
 
 

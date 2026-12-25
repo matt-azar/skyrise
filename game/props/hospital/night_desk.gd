@@ -1,6 +1,6 @@
 class_name HospitalNightDesk
 extends Prop
-## Miss Greer's desk: the drawer with the good scissors, and the incident book, which
+## Miss Greer's desk: the drawer, and the incident book, which
 ## also gains a line when something is done elsewhere in the hospital.
 
 const BOOK := "res://data/hospital/night_book.json"
@@ -57,7 +57,7 @@ func _hear(what: StringName, about: Dictionary) -> void:
 			id = "visitor"
 		var who := String(Hospital.patient(id).get("name", ""))
 		if who.is_empty():
-			who = "Somebody"
+			who = "A patient"
 		line = line.replace("{name}", who)
 	if line.contains("{what}"):
 		line = line.replace("{what}", String(Hospital.medicine(String(about.get("medicine", ""))).get("name", "Something")))
@@ -107,12 +107,6 @@ func _make_drawer() -> void:
 		for i: int in 13:
 			ring.append(Vector3(side * 0.016 + cos(TAU * i / 12.0) * 0.015, 0, 0.034 + sin(TAU * i / 12.0) * 0.02))
 		tube(ring, 0.0035, "#23211f r0.4", blade)
-	for note: Array in [["scissors", Vector3(0.12, -0.039, 0.08), 0.05], ["letter", Vector3(-0.09, -0.039, 0.12), -0.06]]:
-		var sheet := Document.new()
-		sheet.text = "hospital_night/" + String(note[0])
-		sheet.position = note[1]
-		sheet.rotation.y = note[2]
-		_drawer.add_child(sheet)
 	# A tin of gold stars.
 	cylinder(0.03, 0.02, Vector3(-0.15, -0.031, 0.3), "#17307f r0.3 m0.4", _drawer)
 	for i: int in 4:
@@ -124,11 +118,7 @@ func _make_drawer() -> void:
 		made.rotation = Vector3(-PI / 2.0, i * 0.7, 0)
 	handle("Take a gold star", Vector3(0.09, 0.05, 0.09), Vector3(-0.15, -0.02, 0.3), func(_player: Player) -> void:
 		stars += 1
-		sound("hospital_night_bell", _drawer.position, -20.0, 1.6)
-		Captions.say(self, "A gold star, for staying up." if stars == 1 else "Another. Miss Greer will have counted them.", 2.6)
-		var hospital := Hospital.of(self)
-		if hospital != null:
-			hospital.remark("Awarded one gold star, for staying up."), _drawer)
+		sound("hospital_night_bell", _drawer.position, -20.0, 1.6), _drawer)
 	_drawer_handle = handle("", Vector3(0.44, 0.11, 0.06), Vector3(0, 0, 0.385), func(_player: Player) -> void: _slide(not is_open), _drawer)
 	_slide(false, true)
 

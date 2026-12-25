@@ -15,7 +15,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -40,7 +40,7 @@
             ],
             [
               "Diet",
-              "Toast, no butter"
+              "Toast"
             ],
             [
               "Rx",
@@ -53,7 +53,7 @@
           "line": true
         },
         {
-          "text": "Swallowed the key of an eight-day clock. Ticks after meals.",
+          "text": "Swallowed a clock key. Admitted for observation.",
           "points": 30
         }
       ],
@@ -66,19 +66,11 @@
           "line": true
         },
         {
-          "hand": "12:40  Ticking, after soup.",
+          "hand": "12:30  X-ray shows the key in the stomach.",
           "points": 44
         },
         {
-          "hand": "2:15  Struck two. A little late.",
-          "points": 44
-        },
-        {
-          "hand": "4:00  Four. Correct to the second.",
-          "points": 44
-        },
-        {
-          "hand": "Do not let him near the ward clock. He looks at it like a surgeon.",
+          "hand": "4:00  No pain. Took some toast.",
           "points": 44
         },
         {
@@ -107,7 +99,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -145,7 +137,7 @@
           "line": true
         },
         {
-          "text": "Broken wrist. Reached for the top shelf.",
+          "text": "Fractured left wrist, from a fall.",
           "points": 30
         }
       ],
@@ -158,19 +150,11 @@
           "line": true
         },
         {
-          "hand": "1:10  Asked for the biscuit tin. It is on the low shelf now.",
+          "hand": "1:10  Wrist elevated on a pillow.",
           "points": 44
         },
         {
-          "hand": "2:30  Asked who moved the biscuit tin.",
-          "points": 44
-        },
-        {
-          "hand": "4:00  Asleep with her good hand up.",
-          "points": 44
-        },
-        {
-          "hand": "There was nothing on the top shelf. She says that is how she knows she was right to check.",
+          "hand": "3:00  Slept. Keep the water carafe within reach of her right hand.",
           "points": 44
         },
         {
@@ -199,7 +183,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -237,7 +221,7 @@
           "line": true
         },
         {
-          "text": "A cough that says the names of stations.",
+          "text": "Persistent cough, six weeks.",
           "points": 30
         }
       ],
@@ -250,19 +234,11 @@
           "line": true
         },
         {
-          "hand": "12:55  Cough. Two stations.",
+          "hand": "12:55  Coughing. Syrup given.",
           "points": 44
         },
         {
-          "hand": "2:20  Cough. The whole Harbor Line, express.",
-          "points": 44
-        },
-        {
-          "hand": "3:40  Mr. Dray in bed 5 got up and stood in the aisle with his bag.",
-          "points": 44
-        },
-        {
-          "hand": "Have asked him to announce that this ward is the last stop.",
+          "hand": "3:40  Quieter. Turn the radio down when he sleeps.",
           "points": 44
         },
         {
@@ -291,7 +267,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -316,7 +292,7 @@
             ],
             [
               "Diet",
-              "Anything, slowly"
+              "Soft food"
             ],
             [
               "Rx",
@@ -329,7 +305,7 @@
           "line": true
         },
         {
-          "text": "Hiccups. Nineteenth day.",
+          "text": "Hiccups for nineteen days.",
           "points": 30
         }
       ],
@@ -342,19 +318,11 @@
           "line": true
         },
         {
-          "hand": "Hiccups today: 2,114. She keeps the tally herself, in pencil, by subject.",
+          "hand": "Hiccups continue, about ten a minute.",
           "points": 44
         },
         {
-          "hand": "Tried: water, sugar, a fright.",
-          "points": 44
-        },
-        {
-          "hand": "The fright was Dr. Farrow's idea. She shushed him.",
-          "points": 44
-        },
-        {
-          "hand": "Turn her page when you pass. She will not ask.",
+          "hand": "Sugar and cold water tried without result.",
           "points": 44
         },
         {
@@ -383,7 +351,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -421,7 +389,7 @@
           "line": true
         },
         {
-          "text": "Dreams other people's dreams, and is tired of them.",
+          "text": "Poor sleep. Vivid dreams.",
           "points": 30
         }
       ],
@@ -434,19 +402,11 @@
           "line": true
         },
         {
-          "hand": "1:30  Dreamed Mr. Lindgren's dream. Would not look down.",
+          "hand": "2:45  Woke from a dream. Settled after ten minutes.",
           "points": 44
         },
         {
-          "hand": "2:45  Dreamed the switchboard. Woke saying \"connecting.\"",
-          "points": 44
-        },
-        {
-          "hand": "3:50  Dreamed something very small, counting.",
-          "points": 44
-        },
-        {
-          "hand": "I have put him at the far end, where there is less traffic.",
+          "hand": "Dr. Farrow asks him to write his dreams down.",
           "points": 44
         },
         {
@@ -475,7 +435,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -513,7 +473,7 @@
           "line": true
         },
         {
-          "text": "Pale. Plays everything half a tone flat.",
+          "text": "Anemia. Tires easily.",
           "points": 30
         }
       ],
@@ -526,15 +486,11 @@
           "line": true
         },
         {
-          "hand": "Color: poor. Pitch: B, going flat to B flat.",
+          "hand": "Pale. Blood count again on Thursday.",
           "points": 44
         },
         {
-          "hand": "3:00  Conducted in her sleep. Mr. Tull came in on time.",
-          "points": 44
-        },
-        {
-          "hand": "The metronome may stay if it is slowed before it is stopped. She says anything else is rude.",
+          "hand": "The metronome helps her fall asleep. Stop it afterward.",
           "points": 44
         },
         {
@@ -563,7 +519,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -579,16 +535,8 @@
               "The visitor"
             ],
             [
-              "Work",
-              "Not stated"
-            ],
-            [
-              "Age",
-              "Did not say"
-            ],
-            [
               "Diet",
-              "Whatever is warm"
+              "Regular"
             ],
             [
               "Rx",
@@ -601,7 +549,7 @@
           "line": true
         },
         {
-          "text": "Walked in.",
+          "text": "General examination.",
           "points": 30
         }
       ],
@@ -614,19 +562,7 @@
           "line": true
         },
         {
-          "hand": "Walked in. No complaint. No hurry.",
-          "points": 44
-        },
-        {
-          "hand": "Bed made up warm, as we do for anybody.",
-          "points": 44
-        },
-        {
-          "hand": "If they lie down, let them. If they do the round for me, let them do that too.",
-          "points": 44
-        },
-        {
-          "hand": "Chart is at the front desk. They may keep it.",
+          "hand": "Bed ready for rest between tests.",
           "points": 44
         },
         {
@@ -655,7 +591,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -680,7 +616,7 @@
             ],
             [
               "Diet",
-              "Two of everything"
+              "Regular, large"
             ],
             [
               "Rx",
@@ -693,7 +629,7 @@
           "line": true
         },
         {
-          "text": "Sprained ankle. Fell eleven inches.",
+          "text": "Sprained right ankle, from a fall.",
           "points": 30
         }
       ],
@@ -706,15 +642,11 @@
           "line": true
         },
         {
-          "hand": "Fell eleven inches, off a kitchen step. Has worked at eleven hundred feet for sixteen years.",
+          "hand": "Ankle swollen. No fracture on X-ray.",
           "points": 44
         },
         {
-          "hand": "2:00  Asked for two eggs, two spoons and a second opinion.",
-          "points": 44
-        },
-        {
-          "hand": "Says there is a smear on the window across from him. There is.",
+          "hand": "Two eggs at breakfast.",
           "points": 44
         },
         {
@@ -743,7 +675,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -759,12 +691,8 @@
               "Ivy"
             ],
             [
-              "Age",
-              "Eight, or so"
-            ],
-            [
               "Diet",
-              "Warm milk. Untouched"
+              "Warm milk"
             ]
           ],
           "points": 28
@@ -773,7 +701,7 @@
           "line": true
         },
         {
-          "text": "Cannot sleep. Says she is counting the floors.",
+          "text": "Cannot sleep.",
           "points": 30
         }
       ],
@@ -786,47 +714,11 @@
           "line": true
         },
         {
-          "hand": "4:00  Admitted. Nobody at the desk wrote it down.",
+          "hand": "1:00  Awake. Warm milk.",
           "points": 44
         },
         {
-          "hand": "Bed 9 is made up for her, and then it wants making again.",
-          "points": 44
-        },
-        {
-          "hand": "Milk warmed. Milk warmed. Milk warmed.",
-          "points": 44
-        },
-        {
-          "hand": "Asked how far she has got. She said she would be done by now if people did not keep adding to it.",
-          "points": 44
-        },
-        {
-          "gap": 8
-        },
-        {
-          "hand": "E. Greer",
-          "points": 54
-        }
-      ],
-      [
-        {
-          "title": "Night notes, continued",
-          "points": 40
-        },
-        {
-          "line": true
-        },
-        {
-          "hand": "I sat with her a while at half past four.",
-          "points": 44
-        },
-        {
-          "hand": "She wanted to know what floor this was, so I told her. She said yes, she had that one.",
-          "points": 44
-        },
-        {
-          "hand": "I have not told the day staff. They think bed 9 is empty.",
+          "hand": "3:00  Awake. Warm milk.",
           "points": 44
         },
         {
@@ -855,7 +747,7 @@
           "points": 50
         },
         {
-          "small": "WARD CHART. Leave on the bed."
+          "small": "WARD CHART"
         },
         {
           "line": true
@@ -893,7 +785,7 @@
           "line": true
         },
         {
-          "text": "Tired eyes. Saw somebody on every screen but one.",
+          "text": "Eye strain.",
           "points": 30
         }
       ],
@@ -906,103 +798,11 @@
           "line": true
         },
         {
-          "hand": "Forty years of nights. Cannot sleep in the dark, and will not sleep in the light.",
+          "hand": "Drops given at midnight.",
           "points": 44
         },
         {
-          "hand": "2:10  Out of bed, trying the doors. All locked. Pleased.",
-          "points": 44
-        },
-        {
-          "hand": "3:15  Tried them again.",
-          "points": 44
-        },
-        {
-          "hand": "Put his glasses away for him. While they are out, he is on duty.",
-          "points": 44
-        },
-        {
-          "gap": 8
-        },
-        {
-          "hand": "E. Greer",
-          "points": 54
-        }
-      ]
-    ]
-  },
-  "chart_ivy_asleep": {
-    "name": "the chart of Ivy",
-    "style": "typed",
-    "paper": "f1e8d0",
-    "accent": "17307f",
-    "size": [
-      0.22,
-      0.3
-    ],
-    "pages": [
-      [
-        {
-          "title": "Hale Memorial",
-          "points": 50
-        },
-        {
-          "small": "WARD CHART. Leave on the bed."
-        },
-        {
-          "line": true
-        },
-        {
-          "columns": [
-            [
-              "Bed",
-              "9"
-            ],
-            [
-              "Name",
-              "Ivy"
-            ],
-            [
-              "Age",
-              "Eight, or so"
-            ],
-            [
-              "Diet",
-              "Warm milk. Untouched"
-            ]
-          ],
-          "points": 28
-        },
-        {
-          "line": true
-        },
-        {
-          "text": "Cannot sleep. Says she is counting the floors.",
-          "points": 30
-        }
-      ],
-      [
-        {
-          "title": "Night notes",
-          "points": 44
-        },
-        {
-          "line": true
-        },
-        {
-          "hand": "4:39  Asleep.",
-          "points": 44
-        },
-        {
-          "hand": "Pencil down. Milk gone. I checked the glass twice.",
-          "points": 44
-        },
-        {
-          "hand": "She got to the end of them. I did not wake her to say it is four o'clock again.",
-          "points": 44
-        },
-        {
-          "hand": "Bed 9: occupied.",
+          "hand": "Glasses off at night.",
           "points": 44
         },
         {
@@ -1027,52 +827,23 @@
     "pages": [
       [
         {
-          "title": "The round",
+          "title": "Night round",
           "points": 56
         },
         {
           "line": true
         },
         {
-          "hand": "Begin at one and go down. Come back up the other side.",
+          "hand": "Start at bed 1. Take the night lamp.",
           "points": 46
         },
         {
-          "hand": "One small thing at each bed. The card at the foot says which.",
+          "hand": "A card at the foot of each bed says what is needed.",
           "points": 46
         },
         {
-          "hand": "Take the night lamp. Not for you. So they can see who it is.",
+          "hand": "Medicines come from the pharmacy. Check the chart before you leave one.",
           "points": 46
-        },
-        {
-          "hand": "If somebody is awake, be awake with them.",
-          "points": 46
-        },
-        {
-          "hand": "E. Greer",
-          "points": 56
-        }
-      ],
-      [
-        {
-          "title": "Also",
-          "points": 56
-        },
-        {
-          "line": true
-        },
-        {
-          "hand": "The star lantern is Nurse Bell's. She made it from a bean tin for the children, and they sent it down to us. Light it when the round is done.",
-          "points": 44
-        },
-        {
-          "hand": "A call light goes out by itself when it has been answered.",
-          "points": 44
-        },
-        {
-          "hand": "The beds are warm. Do not write that in the day book. They will send a man.",
-          "points": 44
         },
         {
           "hand": "E. Greer",
@@ -1106,7 +877,7 @@
               "40"
             ],
             [
-              "Blankets, striped",
+              "Blankets",
               "22"
             ],
             [
@@ -1114,25 +885,15 @@
               "24"
             ],
             [
-              "Bottles, hot water",
-              "6"
+              "Hot-water bottles",
+              "3"
             ],
             [
-              "Nightgowns, adult",
+              "Nightgowns",
               "20"
-            ],
-            [
-              "Nightgown, small",
-              "1"
             ]
           ],
           "points": 32
-        },
-        {
-          "line": true
-        },
-        {
-          "small": "We did not order a small one. It is in the wash every morning."
         }
       ]
     ]

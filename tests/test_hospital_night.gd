@@ -112,7 +112,7 @@ func test_hospital_night_switchboard() -> void:
 		board.pull_key()
 	equal(board.done, 9, "calls done")
 	equal(board.shifts, 1, "shifts")
-	check(String(board.log_lines[5][1]).contains("Cured"), "Miss Moss is not cured: %s" % board.log_lines[5][1])
+	check(String(board.log_lines[5][1]).contains("stopped"), "Miss Moss is not cured: %s" % board.log_lines[5][1])
 	check("switchboard" in heard, "nobody was told of the shift")
 	var saved: Variant = JSON.parse_string(JSON.stringify(board.capture()))
 	board.start_shift()
@@ -177,8 +177,9 @@ func test_hospital_night_kitchen() -> void:
 	equal(_held(), "", "after washing up")
 	await _use(kitchen, "Take a cup")
 	await _use(_thing("tap"), "Fill")
+	equal(float(Hands.of(game.player).item.data["water"]), 1.0, "water in the cup")
 	Hands.of(game.player).item.on_use.call(game.player)
-	check(Captions.showing(kitchen).begins_with("Water"), "the tap gives no water")
+	equal(float(Hands.of(game.player).item.data["water"]), 0.0, "water left after drinking")
 	Hands.of(game.player).discard()
 	await _use(kitchen, "Make toast")
 	await wait_until(func() -> bool: return kitchen.toast_ready, 8.0, "toast")
@@ -207,7 +208,7 @@ func test_hospital_night_trays() -> void:
 	var cart := _thing("tray_cart") as HospitalNightTray
 	for bed: int in range(1, 11):
 		cart.bed = bed
-		cart.laid.assign({1: ["toast"], 2: ["broth"], 3: ["honey_lemon"], 4: ["egg"], 5: ["rice_pudding"], 6: ["spinach", "beef_tea"], 7: ["coffee"], 8: ["toast", "egg", "egg", "toast"], 9: ["milk"], 10: ["egg"]}[bed])
+		cart.laid.assign({1: ["toast"], 2: ["broth"], 3: ["honey_lemon"], 4: ["egg"], 5: ["rice_pudding"], 6: ["spinach", "beef_tea"], 7: ["coffee"], 8: ["toast", "egg"], 9: ["milk"], 10: ["egg"]}[bed])
 		check(cart.is_right(), "bed %d would not like its tray" % bed)
 		check(not Document.find("hospital_night/thanks_" + Hospital.in_bed(bed)).is_empty(), "no thanks from bed %d" % bed)
 	cart.laid.clear()
@@ -329,6 +330,6 @@ func test_hospital_night_desk_radio_and_lockers() -> void:
 	var lockers := _thing("lockers") as HospitalNightLockers
 	for i: int in 8:
 		lockers.swing(i, true)
-	for prompt: String in ["Fluff", "Take a peppermint", "Use the camera", "Read the labels", "Wind", "Look in the jars", "Straighten", "Try on"]:
+	for prompt: String in ["Fluff", "Take a peppermint", "Use the camera", "Read the labels", "Wind", "Look in the jars", "Read the back", "Try on"]:
 		await _use(lockers, prompt)
 	await _use(_thing("desk_lamp"), "Turn off the lamp")

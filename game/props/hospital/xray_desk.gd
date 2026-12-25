@@ -153,7 +153,7 @@ func _hint() -> void:
 		return
 	var over := "the stand" if _machine.target == "stand" else "the plate"
 	var what := HospitalXrayFilm.title(_machine.subject())
-	_station.say_hint("[A] [D]  Choose a dial     [W] [S]  Turn it     [E]  Squeeze the switch     On %s: %s" % [over, what])
+	_station.say_hint("[A] [D]  Choose a dial     [W] [S]  Turn it     [E]  Expose     On %s: %s" % [over, what])
 
 
 func _key(event: InputEvent) -> void:

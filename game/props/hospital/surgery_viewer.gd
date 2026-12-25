@@ -24,7 +24,7 @@ func _ready() -> void:
 		_glass.append(part(null, SPOT * Vector3(side, 1, 1) + Vector3(0, 0, 0.082)))
 	_draw_patient()
 	_slot = handle("Clip up a film", Vector3(0.42, 0.52, 0.08), SPOT + Vector3(0, 0, 0.1), func(player: Player) -> void: _use_slot(player))
-	handle("Mr. Pemberton's film", Vector3(0.42, 0.52, 0.08), SPOT * Vector3(-1, 1, 1) + Vector3(0, 0, 0.1), func(_player: Player) -> void:
+	handle("Read the film", Vector3(0.42, 0.52, 0.08), SPOT * Vector3(-1, 1, 1) + Vector3(0, 0, 0.1), func(_player: Player) -> void:
 		Captions.say(self, _reading()))
 	_switch = handle("Switch the light box off", Vector3(0.14, 0.07, 0.08), Vector3(0, -0.345, 0.1), func(_player: Player) -> void:
 		lit = not lit
@@ -53,7 +53,7 @@ func restore(state: Variant) -> void:
 func _use_slot(player: Player) -> void:
 	var about := HospitalThings.carried(self, "hospital_film")
 	if film.is_empty() and about.is_empty():
-		Captions.say(self, "Nothing on this side. X-ray keeps the films.")
+		Captions.say(self, "You are not carrying a film.")
 		return
 	var old := film
 	film = about
@@ -102,10 +102,10 @@ func _reading() -> String:
 	var left := PackedStringArray()
 	for item: String in ["frog", "spoon", "butterfly", "key"]:
 		if _inside[item].visible:
-			left.append({"frog": "one frog", "spoon": "one teaspoon", "butterfly": "butterflies", "key": "one small key"}[item])
+			left.append({"frog": "one frog", "spoon": "one teaspoon", "butterfly": "one butterfly", "key": "one small key"}[item])
 	if left.is_empty():
-		return "Nothing in there but works. Beautiful."
-	return "It says: " + ", ".join(left) + "."
+		return "The film shows no foreign objects."
+	return "The film shows " + ", ".join(left) + "."
 
 
 func _draw_patient() -> void:
@@ -142,4 +142,4 @@ func _draw_patient() -> void:
 			(piece as MeshInstance3D).material_override = Blocks.material(BRIGHT)
 		_inside[item[0]] = spot
 	_inside["wheel"] = HospitalSurgery.gear(sheet, 0.0125, 11, 0.002, BRIGHT, Vector3(0.052, 0.045, 0.004))
-	words("PEMBERTON, C.    MAPLE    LEFT IS LEFT", 0.0115, Vector3(0, -0.215, 0.003), Color("dfeaf0"), "typed", sheet)
+	words("PEMBERTON    PRACTICE PATIENT", 0.0115, Vector3(0, -0.215, 0.003), Color("dfeaf0"), "typed", sheet)

@@ -1,5 +1,5 @@
 extends HospitalConsultingProp
-## Lollipops, for being brave.
+## Lollipops for the patients.
 
 const COLORS: Array[String] = ["#c8281e", "#17307f", "#e8a820", "#d86a1e", "#8a2a5a"]
 
@@ -16,7 +16,7 @@ func _ready() -> void:
 		made.cylinder(0.0155, 0.009, at, COLORS[i % 5] + " r0.15", Vector3(90, rad_to_deg(turn), 0), 16)
 	made.rounded(Vector3(0.075, 0.032, 0.002), 0.001, Vector3(0, 0.075, 0.0795), PAPER)
 	part(made.build(), Vector3.ZERO)
-	words("for being brave", 0.019, Vector3(0, 0.075, 0.0812), Color("26304a"), "hand")
+	words("For patients", 0.019, Vector3(0, 0.075, 0.0812), Color("26304a"), "hand")
 	_lid = pivot(Vector3(0, 0.16, 0))
 	lathe([Vector2(0, 0), Vector2(0.056, 0), Vector2(0.056, 0.012), Vector2(0.02, 0.024), Vector2(0.009, 0.03), Vector2(0.016, 0.044), Vector2(0, 0.052)], Vector3.ZERO, STEEL, _lid)
 	handle("Take a lollipop", Vector3(0.18, 0.24, 0.18), Vector3(0, 0.11, 0), func(player: Player) -> void:

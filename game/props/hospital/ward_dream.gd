@@ -1,7 +1,7 @@
 class_name HospitalWardDream
 extends Control
 ## A dream without words: the eyes close, and the lamps of a long corridor go by
-## overhead, as if the bed were being wheeled somewhere kind. Then the ceiling is
+## overhead, as if the bed were being wheeled along it. Then the ceiling is
 ## gone, there are stars, and far below a tall building with one window lit.
 
 const CLOSING := 1.8
@@ -57,7 +57,7 @@ func _draw() -> void:
 	for star: Vector3 in _stars:
 		var drift := Vector2(star.x, star.y - (at - length * 0.5) * 0.012 * (0.4 + star.z))
 		_light(middle + drift * size.y, 3.0 + star.z * 9.0, Color(0.82, 0.88, 1.0, sky * (0.35 + 0.6 * star.z) * (0.8 + 0.2 * sin(at * 1.3 + star.z * 40.0))))
-	# The tower. One window, and somebody counting.
+	# The tower, with one window lit.
 	var rise := smoothstep(length * 0.62, length * 0.95, at)
 	var wide := size.y * 0.13
 	var top := size.y * lerpf(1.02, 0.52, rise)

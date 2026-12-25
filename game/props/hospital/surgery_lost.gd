@@ -1,7 +1,7 @@
 class_name HospitalSurgeryLost
 extends Prop
-## Dr. Amsel's card drawers. She has not lost a patient: she keeps a list of the ones
-## who were mislaid, and all of them were found again. Five drawers open, and the sixth
+## Dr. Amsel's card drawers. They record patients who missed an appointment and
+## where each was found. Five drawers open, and the sixth
 ## wants the small key from Mr. Pemberton's knee. The front is +z.
 
 const CARDS := "res://data/hospital/surgery_lost.json"
@@ -58,9 +58,6 @@ func _ready() -> void:
 		label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.width = 0.32 / label.pixel_size
-	_lost.offset = Vector2.ZERO
-	for label: Label3D in [_lost, _found]:
-		label.position.x = 0.0
 	_card.hide()
 	HospitalSurgery.small_print(self)
 	remember()
@@ -86,8 +83,8 @@ func read(drawer: int, page: int) -> void:
 	_page = posmod(page, cards(drawer).size())
 	var card: Dictionary = cards(drawer)[_page]
 	_title.text = card.name
-	_lost.text = "LOST.  " + String(card.lost)
-	_found.text = "Found.  " + String(card.found)
+	_lost.text = String(card.lost)
+	_found.text = String(card.found)
 	_card.show()
 
 
@@ -95,7 +92,7 @@ func _open(player: Player, drawer: int) -> void:
 	if drawer == LOCKED and not opened:
 		if not Hands.has(self, "surgery_key"):
 			sound("hospital_surgery_lever", _drawers[drawer].position, -14.0, 1.3)
-			Captions.say(self, "Locked. It would take a very small key.")
+			Captions.say(self, "This drawer is locked.")
 			return
 		Hands.of(player).discard()
 		opened = true

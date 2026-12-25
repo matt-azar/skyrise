@@ -4,11 +4,11 @@ extends Prop
 
 ## Whose ink, what it turned out to hold, its colors, and how high each climbs.
 const INKS: Array[Array] = [
-	["Miss Greer's black", "Cobalt, rose, and a little gold. She would rather you did not mention it.", ["#2848b8", "#c83870", "#e0a020", "#6a4a90"], [0.42, 0.62, 0.86, 0.3]],
-	["Dr. Farrow's brown", "Orange, green and most of a cup of tea.", ["#c86a20", "#4a8a38", "#a87838", "#803018"], [0.8, 0.5, 0.64, 0.3]],
-	["Mr. Lindqvist's label ink", "Black. Black all the way up. He is thorough.", ["#383434", "#484444", "#2c2828", "#585250"], [0.35, 0.55, 0.45, 0.78]],
-	["Miss Vale's own violet", "Pink and blue, holding on to each other.", ["#d83888", "#2c60d0", "#a040b8", "#e878a0"], [0.72, 0.56, 0.64, 0.84]],
-	["The ink on the visitor's chart", "Every color there is.", ["#d02838", "#e0a820", "#2f9a50", "#2c50c8"], [0.86, 0.7, 0.52, 0.34]],
+	["Miss Greer's black", "Blue, pink and yellow.", ["#2848b8", "#c83870", "#e0a020", "#6a4a90"], [0.42, 0.62, 0.86, 0.3]],
+	["Dr. Farrow's brown", "Orange, green and brown.", ["#c86a20", "#4a8a38", "#a87838", "#803018"], [0.8, 0.5, 0.64, 0.3]],
+	["Mr. Lindqvist's label ink", "Carbon black. It does not separate.", ["#383434", "#484444", "#2c2828", "#585250"], [0.35, 0.55, 0.45, 0.78]],
+	["Miss Vale's violet", "Pink and blue.", ["#d83888", "#2c60d0", "#a040b8", "#e878a0"], [0.72, 0.56, 0.64, 0.84]],
+	["The ink on the visitor's chart", "Red, yellow, green and blue.", ["#d02838", "#e0a820", "#2f9a50", "#2c50c8"], [0.86, 0.7, 0.52, 0.34]],
 ]
 const SECONDS := 20.0
 const JAR := Vector3(0.0, 0.0, 0.05)
@@ -26,6 +26,7 @@ var _handle: Interactable
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	set_process(false)
 	var parts: Array[Array] = [
 		[HospitalLab.glass([Vector2(0, 0), Vector2(0.046, 0), Vector2(0.05, 0.005), Vector2(0.05, 0.225), Vector2(0.056, 0.232)] as Array[Vector2], 1.0, "glass", 28), JAR],
@@ -83,9 +84,7 @@ func use() -> void:
 		if hung.size() == INKS.size() and ink == 0:
 			var hospital := Hospital.of(self)
 			if hospital != null:
-				hospital.remark("Took five inks apart. Nobody's black was black.")
-	else:
-		Captions.say(self, "It climbs at its own pace.", 2.5)
+				hospital.remark("Separated five inks on paper.")
 	_show()
 
 

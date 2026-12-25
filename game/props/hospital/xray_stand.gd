@@ -48,7 +48,7 @@ func _stand_up() -> void:
 	_machine.swing("stand")
 	_machine.visitors["stand"] = "chest"
 	_shadow.visible = true
-	_station.say_hint("[E]  Pull the cord, and breathe in     " + ("" if _machine.cassettes.stand != null else "There is no cassette in the stand     ") + "%d kV, %d mA, %s s" % [_machine.KV[_machine.kv], _machine.MA[_machine.ma], str(_machine.SECONDS[_machine.seconds])])
+	_station.say_hint("[E]  Pull the cord     " + ("" if _machine.cassettes.stand != null else "There is no cassette in the stand     ") + "%d kV, %d mA, %s s" % [_machine.KV[_machine.kv], _machine.MA[_machine.ma], str(_machine.SECONDS[_machine.seconds])])
 
 
 func _step_back() -> void:

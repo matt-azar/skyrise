@@ -1,5 +1,5 @@
 extends HospitalXrayProp
-## Ten boxes nobody has opened, and ten films of what is in them. The visitor puts each
+## Ten closed boxes, and ten films of what is in them. The visitor puts each
 ## film by the box it belongs to, shakes a few, and pulls the lever to see.
 
 const THINGS := ["watch", "bulb", "keys", "glasses", "scissors", "harmonica", "shell", "corkscrew", "top", "padlock"]
@@ -32,7 +32,7 @@ func _ready() -> void:
 	ball(0.028, Vector3(0.03, 0.27, 0.05), "#c02a1a r0.25", _lever)
 	_frame = part(Shapes.tube(PackedVector3Array([Vector3(-0.232, -0.235, 0), Vector3(0.232, -0.235, 0), Vector3(0.232, 0.235, 0), Vector3(-0.232, 0.235, 0), Vector3(-0.232, -0.235, 0)]), 0.005, Blocks.material("#4a7cff r0.3 g1.6")), Vector3.ZERO)
 	_frame.visible = false
-	_station = station("Guess what is in the boxes", "", Vector3(2.4, 1.0, 0.14), Vector3(0, 1.42, 0.10), Vector3(0, 1.5, 1.35), Vector3(0, 1.42, 0))
+	_station = station("Match the films to the boxes", "", Vector3(2.4, 1.0, 0.14), Vector3(0, 1.42, 0.10), Vector3(0, 1.5, 1.35), Vector3(0, 1.42, 0))
 	_station.field_of_view = 50.0
 	_station.pressed.connect(_key)
 	_station.began.connect(func() -> void:
@@ -135,17 +135,17 @@ func _choose(now: int) -> void:
 	_frame.visible = now != LEVER
 	_frame.position = _at(now) + Vector3(0, 0.0, 0.02)
 	if now != LEVER and not is_open:
-		Captions.say(self, "It says: " + _cards[now].text, 3.0)
+		Captions.say(self, _cards[now].text, 3.0)
 	_hint()
 
 
 func _hint() -> void:
 	if is_open:
-		_station.say_hint("[A] [D]  Look along     [E]  Close the boxes and mix them up")
+		_station.say_hint("[A] [D]  Look along     [E]  Close and shuffle the boxes")
 	elif chosen == LEVER:
-		_station.say_hint("[E]  Pull the lever and see")
+		_station.say_hint("[E]  Open the boxes")
 	else:
-		_station.say_hint("[A] [D]  Choose a box     [W] [S]  Try a film by it     [E]  Shake it     The lever is at the end")
+		_station.say_hint("[A] [D]  Choose a box     [W] [S]  Change the film     [E]  Shake the box     The lever opens them all")
 
 
 func _key(event: InputEvent) -> void:
@@ -207,11 +207,7 @@ func pull() -> void:
 		_fronts[i].visible = false
 	is_open = true
 	_busy = false
-	var hospital := Hospital.of(self)
-	var how := "Nobody has ever got all ten before. Walter Pike got nine, and he packed them." if good == 10 else ("%d of ten. Walter Pike got nine, and he packed them." % good if good > 0 else "None at all, which is harder than it sounds.")
-	Captions.say(self, how, 5.0)
-	if hospital != null:
-		hospital.remark("Saw into ten boxes. Right about %s." % ("all ten" if good == 10 else str(good)))
+	Captions.say(self, "%d of 10 correct." % good, 5.0)
 	Facts.put("hospital_boxes", good)
 	if _station.player != null:
 		_hint()

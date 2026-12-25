@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from 7799407456d7bbf289a3d1e78b8a17c1 as b1bafa66d9687e2bad463d34d4b62400
+; built from 7799407456d7bbf289a3d1e78b8a17c1 as 33dd20054bc9e853eb22f34f093264cf
 
 [ext_resource type="Material" path="res://art/materials/hospital_birch.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/hospital/children_plaster.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_f0ad14717f"]
 resource_name = "#ece9de r0.22"
@@ -319,6 +320,7 @@ size = Vector3(1.64, 0.62, 0.53999996)
 size = Vector3(1, 0.03, 0.16)
 
 [node name="HospitalChildrenPlasterBench" type="StaticBody3D" unique_id=20355164]
+script = ExtResource("ext_2")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

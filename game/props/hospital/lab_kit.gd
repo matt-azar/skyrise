@@ -166,3 +166,11 @@ static func ribbon(path: PackedVector3Array, across: Vector3, material: Material
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface)
 	mesh.surface_set_material(0, material)
 	return mesh
+
+
+## Leaves out words and small parts from across the room.
+static func hide_far(prop: Node3D) -> void:
+	for node: Node in prop.find_children("*", "GeometryInstance3D", true, false):
+		var thing := node as GeometryInstance3D
+		if thing is Label3D or thing.get_aabb().get_longest_axis_size() < 0.13:
+			thing.visibility_range_end = 5.0

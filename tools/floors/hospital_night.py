@@ -328,15 +328,15 @@ PROPS = [
     P("night_notices", A + "notices", -19.05, NORTH, 0, 1.3), P("night_hooks", A + "hooks", EAST, -2.45, -90, 1.7),
     P("night_globe_1", A + "globe", -11.6, .5), P("night_globe_2", A + "globe", -15.6, -.2), P("night_globe_3", A + "globe", -18.6, .2),
     # Paper
-    doc("peg", BOARD + .47, NORTH + .57, -8, .786), doc("report", DESK - .33, NORTH + .52, 5, D), doc("cards", -18.42, -1.65, 80, .733), doc("cards_rules", -19.38, .03, 60, .5455),
-    doc("rota", -19.36, NORTH + .036, 0, 1.76, standing=True), doc("choir", -19.05, NORTH + .036, 0, 1.78, standing=True), doc("snack", -18.8, NORTH + .036, 0, 1.6, standing=True), doc("crossword", -11.68, .68, 15, .757),
-    doc("trays", -15.95, SOUTH - .005, 180, 1.5, standing=True), doc("icebox", -10.03, SOUTH - .62, 180, 1.36, standing=True), doc("coffee", -12.72, SOUTH - .017, 180, 1.24, standing=True),
-    doc("master_clock", EAST - .05, CLOCK - .135, -90, 1.0, standing=True), doc("bunk", -18.2, 2.44, 90, 1.345, name="bunk"), doc("bunk_card", -18.02, 2.7, 80, 1.345, name="bunk_card"),
-    *[doc("locker_" + who, EAST - .03, LOCK_Z + cell(i)[0], -90, cell(i)[1] + .44, standing=True) for i, who in enumerate(("cass", "peg", "pike", "lindqvist", "bell", "vale", "amsel", "farrow"))],
+    doc("peg", BOARD + .47, NORTH + .57, -8, .786), doc("report", DESK - .33, NORTH + .52, 5, D), doc("cards_rules", -19.38, .03, 60, .5455),
+    doc("rota", -19.2, NORTH + .036, 0, 1.76, standing=True), doc("choir", -18.85, NORTH + .036, 0, 1.78, standing=True),
+    doc("trays", -15.95, SOUTH - .005, 180, 1.5, standing=True), doc("icebox", -10.03, SOUTH - .62, 180, 1.36, standing=True),
+    doc("master_clock", EAST - .05, CLOCK - .135, -90, 1.0, standing=True),
+    *[doc("locker_" + who, EAST - .03, LOCK_Z + cell(i)[0], -90, cell(i)[1] + .44, standing=True) for i, who in enumerate(("cass", "peg", "pike", "", "", "", "amsel", "")) if who],
     P("night_magazine", "magazine_idle_hour", -17.62, NORTH + .24, 12, .832),
     # On the walls
     P("night_speaker", "hospital_speaker", -14.0, SOUTH, 180, 2.9), P("night_clock", "hospital_clock", COUNTER, SOUTH, 180, 2.55),
-    P("night_sign_lobby", "hospital_sign", EAST, 2.15, -90, 2.42, text="LOBBY"), P("night_sign_ward", "hospital_sign", -14, SOUTH, 180, 2.42, text="WARD\nQUIETLY"), P("night_sign_theater", "hospital_sign", -15, NORTH, 0, 2.42, text="OLD THEATER"),
+    P("night_sign_lobby", "hospital_sign", EAST, 2.15, -90, 2.42, text="LOBBY"), P("night_sign_ward", "hospital_sign", -14, SOUTH, 180, 2.42, text="WARD"), P("night_sign_theater", "hospital_sign", -15, NORTH, 0, 2.42, text="OLD THEATER"),
 ]
 LIGHTS = [
     Lt("night_kitchen", -11.6, .5, 2.65, (.3, .3), 2.0, 8, WARM, panel=False), Lt("night_middle", -15.6, -.2, 2.65, (.3, .3), 1.6, 8, WARM, panel=False), Lt("night_window", -18.6, .2, 2.65, (.3, .3), 1.4, 7, WARM, panel=False),
@@ -344,8 +344,16 @@ LIGHTS = [
 ]
 ST = "Generated/Props/"
 VIEWS = [
-    view("night_west", -12.6, .0, 80), view("night_back", -19.2, 2.0 - .4, -68), view("night_door_ward", -14, 2.4, 25), view("night_kitchen", -11.8, .9, 180, -18), view("night_board", -11.3, -.9, 0, -12), view("night_desk", -13.3, -1.2, 5, -22), view("night_paging", -9.6, -1.6, 0, -20),
-    view("night_lockers", -9.9, -1.2, -90, -10), view("night_clock", -9.4, .62, -90, -8), view("night_cards", -17.6, -1.3, 90, -30), view("night_bunk", -17.6, 1.0, 145, -20), view("night_radio", -17.0, -1.6, 5, -18), view("night_chairs", -16.2, 1.6, 65, -20), view("night_tray", -15.3, 1.6, 180, -22), view("night_icebox", -10.1, 1.7, 180, -14), view("night_table", -12.6, -.6, -130, -25), view("night_notices", -18.9, -2.0, 0, 0),
-    view("night_use_board", -11.3, -1, 0, station=ST + "NightSwitchboard/Station", use=True), view("night_use_paging", -9.7, -1, 0, station=ST + "NightPaging/Station", use=True), view("night_use_cards", -17.6, -1.3, 90, station=ST + "NightCardTable/Station", use=True),
-    view("night_use_bunk", -18.5, 1.4, 180, station=ST + "NightBunk/Station", use=True), view("night_use_radio", -17, -1.5, 0, station=ST + "NightRadio/Station", use=True), view("night_use_clock", -9.4, .62, -90, station=ST + "NightMasterClock/Station", use=True, call=["swing_door", True]),
+    view("night_west", -12.6, .0, 80),
+    view("night_back", -19.2, 2.0 - .4, -68),
+    view("night_kitchen", -11.8, .9, 180, -18),
+    view("night_board", -11.3, -.9, 0, -12),
+    view("night_desk", -13.3, -1.2, 5, -22),
+    view("night_lockers", -9.9, -1.2, -90, -10),
+    view("night_cards", -17.6, -1.3, 90, -30),
+    view("night_bunk", -17.6, 1.0, 145, -20),
+    view("night_chairs", -16.2, 1.6, 65, -20),
+    view("night_use_board", -11.3, -1, 0, station=ST + "NightSwitchboard/Station", use=True),
+    view("night_use_cards", -17.6, -1.3, 90, station=ST + "NightCardTable/Station", use=True),
+    view("night_use_clock", -9.4, .62, -90, station=ST + "NightMasterClock/Station", use=True, call=["swing_door", True]),
 ]

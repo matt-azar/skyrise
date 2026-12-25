@@ -83,7 +83,6 @@ func _process(delta: float) -> void:
 		_body.position = _body.position.lerp(sway, 1.0 - exp(-3.0 * delta))
 		if _clean >= 1.0:
 			_switch(false)
-			Captions.say(self, "One very clean circle. Now the rest looks worse.")
 	else: # The shine wears off by itself.
 		_body.position = _body.position.lerp(Vector3.ZERO, 1.0 - exp(-4.0 * delta))
 		_clean = maxf(_clean - delta / 120.0, 0.0)

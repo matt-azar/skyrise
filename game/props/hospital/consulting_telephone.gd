@@ -1,7 +1,7 @@
 extends HospitalConsultingProp
 ## The wall telephone. Peg Dunleavy answers from the switchboard, before the dial tone.
 
-const LINES: Array[String] = ["phone_1", "phone_2", "phone_3", "phone_4"]
+const LINES: Array[String] = ["phone_1", "phone_2"]
 
 var _station: PropStation
 var _receiver: Node3D
@@ -46,7 +46,7 @@ func _ready() -> void:
 		if is_inside_tree():
 			sound("hotel_receiver_down", Vector3.ZERO, -8.0)
 			_move(Transform3D(Basis.IDENTITY, Vector3(-0.125, 0.02, 0.07))))
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_line", "Very small conversations, miles of them.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_line", "Voices on the line.")
 
 
 func _move(to: Transform3D) -> void:

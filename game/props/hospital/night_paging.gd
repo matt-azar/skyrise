@@ -79,7 +79,7 @@ func call_out() -> bool:
 	if hospital != null:
 		hospital.page(line)
 		if called == 1:
-			hospital.remark("Has a clear voice, and used it.")
+			hospital.remark("Made an announcement.")
 	fact("hospital_night_page")
 	return true
 

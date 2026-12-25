@@ -184,11 +184,6 @@ def lick():
 
 
 @sound(0.4)
-def swivel():
-    f = 620 + 90 * np.sin(np.linspace(0, 5, int(0.55 * RATE))) + dice.uniform(-20, 20, int(0.55 * RATE))
-    return shape(sine(f, 0.55) * np.abs(sine(13, 0.55)) + 0.3 * band(noise(0.55), 300, 1500), 0.08, 0.2)
-
-
 @sound(0.5)
 def loop_reels():
     whir = sine(118, 2.0) * 0.2 + sine(236, 2.0) * 0.1
@@ -205,15 +200,6 @@ def heart(rate, high, soft=0.0):
 @sound(0.8)
 def loop_heard_heart():
     return heart(64, 320)
-
-
-@sound(0.7)
-def loop_heard_company():
-    """Somebody else's, slower, with breathing."""
-    x = heart(50, 260)
-    n = len(x)
-    breath = band(noise(n / RATE), 150, 520) * np.clip(np.sin(np.linspace(0, 2 * np.pi, n)), 0, 1) ** 1.5
-    return x + breath * 0.25
 
 
 @sound(0.6)
@@ -268,31 +254,6 @@ def loop_heard_darkroom():
 def loop_heard_lab():
     out = [(dice.uniform(0, 5), decay(sine(slide(f, f * 1.8, 0.06, 0.6), 0.06), 0.05), dice.uniform(0.2, 0.8)) for f in dice.uniform(230, 760, 70)]
     return tubed(wrap(5.0, *out) + hush(5.0, 150, 420) * 0.3, 1000)
-
-
-@sound(0.5)
-def loop_heard_theater():
-    """A full house in 1889, applauding something that went well."""
-    n = int(9 * RATE)
-    claps = np.zeros(n)
-    for at in dice.uniform(0, 9, 900):
-        i = int(at * RATE)
-        c = decay(band(noise(0.03), 500, 2200), 0.015) * dice.uniform(0.2, 1)
-        claps[i:i + len(c)] += c[:n - i]
-    swell = 0.12 + np.clip(np.sin(np.linspace(-0.6, 2 * np.pi - 0.6, n)), 0, 1)
-    murmur = hush(9.0, 160, 480) * (0.35 + 0.2 * sine(1 / 1.5, 9.0))
-    return tubed(claps * swell + murmur, 900)
-
-
-@sound(0.5)
-def loop_heard_surgery():
-    """Somebody humming as they work."""
-    line = [(0, 55, 2), (2, 59, 1), (3, 62, 2), (5, 60, 1), (6, 59, 2), (8, 57, 1), (9, 55, 3)]
-    def hum(note, seconds):
-        t = times(seconds + 0.1)
-        f = hertz(note)
-        return shape(sum(np.sin(2 * np.pi * f * k * t + 0.2 * np.sin(2 * np.pi * 5 * t)) / k ** 2 for k in (1, 2, 3)), 0.09, 0.14)
-    return tune(line, 0.55, 14 * 0.55, hum, 700)
 
 
 @sound(0.5)
@@ -369,13 +330,6 @@ def loop_heard_wood():
 
 
 @sound(0.5)
-def loop_heard_sea():
-    n = int(9 * RATE)
-    waves = np.clip(np.sin(np.linspace(0, 2 * np.pi * 2, n)), -0.4, 1) + 0.5
-    return tubed(hush(9.0, 120, 1300) * waves ** 1.6, 1300)
-
-
-@sound(0.5)
 def loop_heard_line():
     """Down the telephone wires: a hum, and very small conversations."""
     x = sine(60, 6.0) * 0.25 + sine(180, 6.0) * 0.12
@@ -385,15 +339,6 @@ def loop_heard_line():
         v = band(np.sign(np.sin(2 * np.pi * (f + 30 * np.sin(2 * np.pi * 3 * t)) * t)), 400, 1300) * np.clip(np.sin(2 * np.pi * 5.1 * t), 0, 1)
         x = x + wrap(6.0, (at, shape(v, 0.05, 0.2), 0.16))
     return tubed(x, 1400)
-
-
-@sound(0.5)
-def loop_heard_books():
-    """Pages, and somebody reading under their breath."""
-    n = int(6 * RATE)
-    whisper = hush(6.0, 900, 1700) * np.clip(np.sin(np.linspace(0, 2 * np.pi * 21, n)) + 0.3 * np.sin(np.linspace(0, 2 * np.pi * 8, n)), 0, 1) ** 2
-    page = shape(band(noise(0.45), 400, 1700), 0.15, 0.2)
-    return tubed(whisper * 0.8 + wrap(6.0, (1.4, page, 0.6), (4.9, page, 0.5)), 1700)
 
 
 @sound(0.5)

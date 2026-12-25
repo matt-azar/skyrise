@@ -1,7 +1,6 @@
 class_name HospitalFrontLedger
 extends Prop
-## The admissions book. Every night at four, Ivy. Somebody writes her line while
-## nobody is looking, and nothing is ever written under "out".
+## The admissions book. A line for 4:00 is added now and then, while nobody looks.
 
 const EVERY := 70.0 ## Seconds between nights, while the player is near.
 const NEAR := 14.0
@@ -23,8 +22,6 @@ func _ready() -> void:
 	for i: int in 12:
 		plain.box(Vector3(0.21, 0.0002, 0.0006), Vector3(0.125, 0.0382, -0.095 + i * 0.021), "#9aa6c8 r0.9")
 	HospitalFront.still(self, plain)
-	var ribbon := words("Tomorrow", 0.017, Vector3(0.075, 0.0385, -0.107), HospitalFront.INK, "hand")
-	ribbon.rotation.x = -PI / 2.0
 	var timer := Timer.new()
 	timer.wait_time = 1.0
 	timer.timeout.connect(_wait)
@@ -34,9 +31,7 @@ func _ready() -> void:
 		var hospital := Hospital.of(self)
 		if hospital == null:
 			return
-		hospital.news.connect(func(what: StringName, about: Dictionary) -> void:
-			if what == &"discharged" and int(about.get("tests", 0)) >= 10:
-				hospital.memory["front_rested"] = nights()
+		hospital.news.connect(func(what: StringName, _about: Dictionary) -> void:
 			if what in [&"admitted", &"discharged"]:
 				_left.rewrite(_write()))
 		hospital.restored.connect(func() -> void: _left.rewrite(_write()))
@@ -72,18 +67,16 @@ func another_night() -> void:
 func _write() -> Dictionary:
 	var book: Dictionary = HospitalFront.data().ledger
 	var kept := HospitalFront.memory(self)
-	var rested := int(kept.get("front_rested", -1))
-	var rows: Array = [["IN", "NAME", "BED", "WHY", "OUT"]]
+	var rows: Array = [["IN", "NAME", "BED", "REASON", "OUT"]]
 	var all: Array = []
 	for night: int in nights():
 		if night % 2 == 0 and night / 2 < (book.others as Array).size():
 			var other: Array = book.others[night / 2]
 			all.append([other[0], other[1], other[2], other[3], ""])
-		var why: String = book.rest if night == rested else book.nights[mini(night, (book.nights as Array).size() - 1)]
-		all.append(["4:00", "Ivy", "9", why, ""])
+		all.append(["4:00", "Ivy", "9", "", ""])
 	var name := HospitalFront.answer(kept, "name")
 	if not name.is_empty():
-		all.insert(all.size() - 1, ["3:59", name.substr(0, 16), "7", HospitalFront.answer(kept, "reason").substr(0, 21), "" if kept.get("front_admitted", false) else "home"])
+		all.insert(all.size() - 1, ["3:59", name.substr(0, 16), "7", HospitalFront.answer(kept, "reason").substr(0, 21), "" if kept.get("front_admitted", false) else "4:02"])
 	rows.append_array(all.slice(-LINES))
 	var hand: Array = [{"small": "HALE MEMORIAL HOSPITAL, NIGHT", "center": true}, {"line": true}]
 	hand.append({"columns": rows, "points": 32})

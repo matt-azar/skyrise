@@ -18,7 +18,7 @@ const PLATE := 0.803
 const RAIL := -0.62
 const HIGH := 1.70 # Where the tube hangs over the table.
 const ACROSS := 1.42 # Where the column stands to aim at the upright plate.
-const OVER := {"hand": "Hold still.", "chest": "Breathe in. Hold it."}
+const OVER := {"hand": "Hold still.", "chest": "Breathe in and hold your breath."}
 
 var kv := 2
 var ma := 1
@@ -86,7 +86,7 @@ func _ready() -> void:
 	_rotor = loop("loop_hospital_xray_rotor", Vector3(0, HIGH, 0), -8.0, 18.0)
 	_beam = loop("loop_hospital_xray_beam", Vector3(0, HIGH, 0), -7.0, 18.0)
 	set_process(false)
-	Hospital.listen_to(_head, "loop_hospital_xray_transformer", "It is thinking of a number, and the number is sixty.")
+	Hospital.listen_to(_head, "loop_hospital_xray_transformer", "An electrical hum.")
 	remember()
 	_show_cassette()
 	watch_hands()
@@ -237,7 +237,7 @@ func hands_changed() -> void:
 func slot_prompt(place: String) -> String:
 	if held_id() == HospitalXrayThings.CASSETTE:
 		return "Put the cassette in" if cassettes[place] == null else "Swap the cassettes"
-	return "Take the cassette out" if cassettes[place] != null else "The cassette goes in here"
+	return "Take the cassette out" if cassettes[place] != null else "Cassette tray"
 
 
 func swap_cassette(place: String, player: Player) -> void:
@@ -245,7 +245,7 @@ func swap_cassette(place: String, player: Player) -> void:
 	var carries := item != null and String(item.id) == HospitalXrayThings.CASSETTE
 	var inside: Variant = cassettes[place]
 	if not carries and inside == null:
-		Captions.say(self, "Empty. There are cassettes in the rack by the wall.")
+		Captions.say(self, "There is no cassette. Take one from the rack.")
 		return
 	if busy:
 		return
@@ -343,18 +343,18 @@ func _mark(id: String) -> void:
 	var film: Variant = cassettes[target]
 	var hospital := Hospital.of(self)
 	if id in ["hand", "chest"] and hospital != null and hospital.result("xray").is_empty():
-		hospital.record("xray", "Taken. It is still waiting in the dark")
+		hospital.record("xray", "Taken. Film not yet developed")
 	if film == null:
-		Captions.say(self, "A good look, but no cassette was in. Nothing was kept.")
+		Captions.say(self, "There was no cassette in the machine.")
 		return
 	if not (film as Dictionary).is_empty(): # Used already.
 		film.look["stops"] = minf(float(film.look.get("stops", 0.0)) + 1.5, 6.0)
-		Captions.say(self, "That film was used already. Now it is used twice.")
+		Captions.say(self, "That film was already exposed.")
 		return
 	cassettes[target] = {"id": id, "look": look_for(id)}
 	_show_cassette()
 	var place := "under the plate" if target == "table" else "in the stand"
-	Captions.say(self, "Taken: %s. The cassette %s goes to the darkroom." % [HospitalXrayFilm.title(id).to_lower() if id != "ivy" else "Ivy", place])
+	Captions.say(self, "Film exposed. Take the cassette %s to the darkroom." % place)
 	Facts.announce(&"device_used", "hospital_xray")
 
 
@@ -366,7 +366,7 @@ func _hand_down() -> void:
 	visitors["table"] = "hand"
 	_shadow.visible = true
 	sound("hospital_xray_drop", Vector3(0, PLATE, 0), -14.0, 1.4)
-	_hand.say_hint("[E]  Pull the cord, then keep still     The desk is set to %d kV, %d mA, %s s" % [KV[kv], MA[ma], str(SECONDS[seconds])])
+	_hand.say_hint("[E]  Pull the cord     Desk: %d kV, %d mA, %s s" % [KV[kv], MA[ma], str(SECONDS[seconds])])
 
 
 func _hand_up() -> void:
@@ -395,7 +395,7 @@ func _cord(from: PropStation) -> void:
 		return
 	await expose()
 	if from.player != null:
-		from.say_hint("That was it. You may breathe.     [E]  Again")
+		from.say_hint("The exposure is finished.     [E]  Again")
 
 
 ## For the stand's own station.

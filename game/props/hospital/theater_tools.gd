@@ -1,12 +1,12 @@
 extends Prop
-## Dr. Hale's instrument case. The lid lifts and the tray comes out. What he kept in it
-## says what kind of doctor he was. The fork still sounds an A.
+## Dr. Hale's instrument case. The lid lifts and the tray comes out. The fork
+## sounds an A.
 
 const THINGS: Array[Array] = [
-	["Strike the tuning fork", Vector3(-0.15, 0.93, 0.03), Vector3(0.05, 0.07, 0.2), "hospital_theater_fork", "It hums an A, for a long time. For testing ears, and for ending arguments with the choir."],
-	["Look at the spoon", Vector3(-0.06, 0.93, 0.03), Vector3(0.05, 0.07, 0.2), "clink", "A teaspoon. \"The first instrument,\" says the lid. \"Soup, then science.\""],
-	["Look at the lens", Vector3(0.05, 0.93, 0.03), Vector3(0.09, 0.07, 0.12), "clink", "A pocket lens. Everything in the case is very clean, very close up."],
-	["Look at the small hammer", Vector3(0.15, 0.93, 0.03), Vector3(0.07, 0.07, 0.2), "clink", "A small hammer, for knees. Also toffee."],
+	["Strike the tuning fork", Vector3(-0.15, 0.93, 0.03), Vector3(0.05, 0.07, 0.2), "hospital_theater_fork", "A tuning fork in A, for testing hearing."],
+	["Look at the spoon", Vector3(-0.06, 0.93, 0.03), Vector3(0.05, 0.07, 0.2), "clink", "A spoon, for holding down the tongue."],
+	["Look at the lens", Vector3(0.05, 0.93, 0.03), Vector3(0.09, 0.07, 0.12), "clink", "A pocket lens."],
+	["Look at the small hammer", Vector3(0.15, 0.93, 0.03), Vector3(0.07, 0.07, 0.2), "clink", "A reflex hammer."],
 ]
 
 var is_open := false
@@ -27,8 +27,6 @@ func _ready() -> void:
 	box(Vector3(0.09, 0.003, 0.05), Vector3(0, 0.0455, 0.135), "#b58a3e r0.25 m0.9", _lid)
 	var mark := words("J. H.", 0.028, Vector3(0, 0.0475, 0.135), Color("3a2408"), "serif_bold", _lid)
 	mark.rotation.x = -PI / 2.0
-	var motto := words("Soup, then science.", 0.026, Vector3(0, -0.003, 0.135), Color("d8b060"), "serif_italic", _lid)
-	motto.rotation.x = PI / 2.0
 	_tray = pivot(Vector3(0, 0.905, 0))
 	box(Vector3(0.44, 0.012, 0.23), Vector3.ZERO, "#5a2048 r0.95", _tray)
 	var steel := "#c8c4bc r0.18 m0.95"
@@ -65,7 +63,7 @@ func _lift(now: bool) -> void:
 	is_tray_out = now
 	sound("hospital_theater_leaf", Vector3(0, 0.9, 0), -12.0)
 	if now:
-		Captions.say(self, "Under the tray: forty-one lecture programs, tied with a ribbon, and one toffee.")
+		Captions.say(self, "Under the tray is a bundle of lecture programs.")
 	_show()
 
 

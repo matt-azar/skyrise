@@ -21,11 +21,11 @@ func _ready() -> void:
 		_words.append(label)
 	_voice = Voice.add_to(self, Vector3(-1.25, 2.72, -0.1), 2.0)
 	_voice.earshot = 14.0
-	handle("Switch the great lamp", Vector3(0.12, 0.16, 0.1), Vector3(-0.93, 1.32, -0.12), func(_player: Player) -> void:
+	handle("Switch the operating lamp", Vector3(0.12, 0.16, 0.1), Vector3(-0.93, 1.32, -0.12), func(_player: Player) -> void:
 		var lamp := HospitalSurgery.other(self, "Lamp") as HospitalSurgeryLamp
 		if lamp != null:
 			lamp.switch_over())
-	handle("Ask Dr. Amsel", Vector3(0.24, 0.24, 0.1), Vector3(-1.25, 1.42, -0.12), func(_player: Player) -> void: _ask())
+	handle("Call Dr. Amsel", Vector3(0.24, 0.24, 0.1), Vector3(-1.25, 1.42, -0.12), func(_player: Player) -> void: _ask())
 	var timer := Timer.new()
 	timer.wait_time = 0.5
 	timer.timeout.connect(_look)

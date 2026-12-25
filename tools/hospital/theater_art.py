@@ -305,8 +305,8 @@ def ring_of(cx, cy, rx, ry, a0=0, a1=360, n=48):
 
 
 def eyelid(pen, font):
-    pen.text((768, 40), "What the eyelid is for", font=font(118), fill=CHALK, anchor="mt")
-    for i, (shut, words) in enumerate(((0, "ten o'clock"), (.45, "half past"), (.8, "eleven"), (1, "the point"))):
+    pen.text((768, 40), "The eyelid", font=font(118), fill=CHALK, anchor="mt")
+    for i, (shut, words) in enumerate(((0, "10:00"), (.45, "10:30"), (.8, "11:00"), (1, "asleep"))):
         cx, cy = 240 + i * 352, 470
         wavy(pen, ring_of(cx, cy, 140, 84, 0, 180), CHALK, 9)
         lid = 84 * (1 - 2 * shut)
@@ -322,7 +322,6 @@ def eyelid(pen, font):
         pen.text((cx, 610), words, font=font(76), fill=YELLOW, anchor="mt")
         if i < 3:
             wavy(pen, [(cx + 158, cy + 150), (cx + 196, cy + 150), (cx + 182, cy + 138)], PINK, 5)
-    pen.text((768, 800), "a third of every life, and nobody teaches it", font=font(90), fill=PINK, anchor="mt")
 
 
 def year(pen, font):
@@ -337,8 +336,7 @@ def year(pen, font):
     for k in range(26): # Asleep from the end of October to the end of March.
         a = math.radians(300 + k * 6 - 90)
         wavy(pen, [(cx + 60 * math.cos(a), cy + 60 * math.sin(a)), (cx + (r - 34) * math.cos(a), cy + (r - 34) * math.sin(a))], BLUE, 6)
-    pen.text((cx - 60, cy + 90), "awake,", font=font(84), fill=CHALK, anchor="mm")
-    pen.text((cx - 40, cy + 170), "more or less", font=font(84), fill=CHALK, anchor="mm")
+    pen.text((cx - 50, cy + 130), "awake", font=font(84), fill=CHALK, anchor="mm")
     bx, by = 1180, 480 # Himself, curled up.
     wavy(pen, ring_of(bx, by, 190, 140, 20, 340), CHALK, 9)
     for k in range(34):
@@ -347,13 +345,11 @@ def year(pen, font):
     wavy(pen, [(bx + 150, by + 46), (bx + 210, by + 74), (bx + 160, by + 92), (bx + 96, by + 80)], CHALK, 8)
     pen.ellipse([bx + 202, by + 62, bx + 224, by + 84], fill=CHALK)
     wavy(pen, ring_of(bx + 124, by + 48, 17, 9, 0, 180, 10), CHALK, 7)
-    pen.text((bx + 160, by - 210), "z", font=font(120), fill=PINK)
-    pen.text((bx + 226, by - 290), "z", font=font(90), fill=PINK)
-    pen.text((1180, 740), "Late for nothing.", font=font(92), fill=YELLOW, anchor="mt")
+    pen.text((1180, 740), "asleep Nov. to March", font=font(80), fill=YELLOW, anchor="mt")
 
 
 def house(pen, font):
-    pen.text((768, 40), "How to put it up again", font=font(118), fill=CHALK, anchor="mt")
+    pen.text((768, 40), "Order of work", font=font(118), fill=CHALK, anchor="mt")
     cx, cy = 520, 860
     for k, r in enumerate((170, 260, 350, 440)):
         wavy(pen, ring_of(cx, cy - 60, r, r * .92, 180, 360), CHALK, 9)
@@ -366,22 +362,13 @@ def house(pen, font):
         a = math.radians(-90 + s * 42)
         wavy(pen, [(cx + 170 * math.cos(a), cy - 60 + 156 * math.sin(a)), (cx + 440 * math.cos(a), cy - 60 + 404 * math.sin(a))], PINK, 9)
     y = 300
-    for line, color in (("1. number the bricks", CHALK), ("2. take it down", CHALK), ("3. go up 39 floors", CHALK), ("4. put it back", CHALK), ("5. leave the glass", YELLOW), ("    till last.", YELLOW), ("    don't wake it", YELLOW)):
+    for line, color in (("1. number bricks", CHALK), ("2. take down walls", CHALK), ("3. carry up", CHALK), ("4. rebuild walls", CHALK), ("5. fit standings", CHALK), ("6. set the glass", YELLOW)):
         pen.text((1000, y), line, font=font(70), fill=color)
         y += 92
 
 
-def attendance(pen, font):
-    pen.text((768, 60), "On Sleep", font=font(170), fill=CHALK, anchor="mt")
-    wavy(pen, [(500, 262), (1040, 258)], CHALK, 7)
-    for i, (what, count) in enumerate((("came", "41"), ("coughed", "6"), ("fell asleep", "41"), ("heard the end", "you"))):
-        pen.text((330, 330 + i * 118), what, font=font(112), fill=CHALK)
-        pen.text((1190, 330 + i * 118), count, font=font(120), fill=YELLOW if i > 1 else CHALK, anchor="ra")
-    pen.text((1330, 880), "C. H.", font=font(110), fill=PINK, anchor="ra")
-
-
 def chalk():
-    for name, draw in (("eyelid", eyelid), ("year", year), ("house", house), ("attendance", attendance)):
+    for name, draw in (("eyelid", eyelid), ("year", year), ("house", house)):
         slate(name, draw)
     record([["art/textures/hospital_theater/chalk_*.webp", "Drawings on the slate; made by tools/hospital/theater_art.py", "Made for Skyrise", "Skyrise", "Own work"]])
 

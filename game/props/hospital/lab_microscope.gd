@@ -3,20 +3,20 @@ extends Prop
 ## Miss Vale's microscope: ten slides, four lenses, focus, and a lamp with three
 ## settings, because salt, snow and vitamin C are different things in polarized
 ## light. F takes a photograph, and the last four hang on the board beside it.
-## The slide with no label is this room. The origin is on the bench top.
+## The tenth slide has no label. The origin is on the bench top.
 
 ## Name, and what is written under it.
 const SLIDES: Array[Array] = [
-	["Pond water", "The fountain on 14. The green ones are called Volvox. They roll because they like to."],
-	["Blood, one drop", "Mr. Quill's. The big pale one is on duty."],
-	["Snow", "Caught on the ledge, Jan. 14. Has not melted. I have not asked."],
-	["A stamp, the corner", "From a letter to this address."],
-	["Butterfly, peacock", "It came in by the elevator and left the same way. It dropped these."],
-	["Salt and sugar", "Turn the light twice. Then you will know which is which."],
-	["Bed linen", "Ward, bed 9. The hair is not on any chart."],
-	["Yeast", "The Fitzgeralds. They are always expecting."],
-	["Vitamin C", "Dull in the plain light. Do not be fooled by that."],
-	["?", ""],
+	["Pond water", "Volvox, Euglena and diatoms. From the fountain on 14."],
+	["Blood", "Mr. Quill, bed 1. Red cells and one white cell."],
+	["Snow crystal", "Window ledge, Jan. 14."],
+	["Postage stamp", "One corner."],
+	["Butterfly wing", "Peacock. Scales."],
+	["Salt and sugar", "Only the sugar shows in polarized light."],
+	["Bed linen", "Cotton, plain weave."],
+	["Yeast", "Budding cells."],
+	["Vitamin C", "Dried crystals. Use polarized light."],
+	["Not labeled", ""],
 ]
 const POWERS: Array[int] = [40, 100, 400, 1000]
 const FIELDS: Array[float] = [5.0, 2.0, 0.62, 0.2]
@@ -46,8 +46,6 @@ var _best := 0.0
 var _field := FIELDS[0]
 var _light := 0.0
 var _lamp_was := 1.0
-var _idle := 0.0
-var _awake := 0.0
 var _clock := 0.0
 var _station: PropStation
 var _canvas: SubViewport
@@ -67,6 +65,7 @@ var _change: Interactable
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	_make_model()
 	_make_box()
 	_make_board()
@@ -97,7 +96,6 @@ func restore(state: Dictionary) -> void:
 func put_in(which: int) -> void:
 	slide = posmod(which, SLIDES.size())
 	stage = Vector2.ZERO
-	_idle = 0.0
 	sound("greenhouse_slide", STAGE, -10.0, randf_range(0.95, 1.06))
 	_knock()
 	_lay_out()
@@ -117,6 +115,16 @@ func change_light() -> void:
 	_describe()
 
 
+## Shows one slide in focus, with a lens and a light.
+func set_out(which: int, lens: int, lighting: int) -> void:
+	put_in(which)
+	power = lens
+	light = lighting
+	_knock()
+	sharpen()
+	_lay_out()
+
+
 ## Turns the knob to where this slide is sharp.
 func sharpen() -> void:
 	focus = _best
@@ -132,7 +140,7 @@ func photograph() -> void:
 	if _canvas == null:
 		return
 	sound("hospital_lab_shutter", EYE, -8.0)
-	var picture := _canvas.get_texture().get_image()
+	var picture := Image.create_empty(PRINT, PRINT, false, Image.FORMAT_RGB8) if DisplayServer.get_name() == "headless" else _canvas.get_texture().get_image()
 	if picture == null or picture.is_empty():
 		return
 	picture.convert(Image.FORMAT_RGB8)
@@ -140,7 +148,6 @@ func photograph() -> void:
 	prints.push_front({"slide": slide, "picture": Marshalls.raw_to_base64(picture.save_jpg_to_buffer(0.82))})
 	prints.resize(mini(prints.size(), HANGING))
 	_show_prints()
-	Captions.say(self, "One more for the board.", 2.0)
 	fact("hospital_lab_photograph")
 
 
@@ -195,7 +202,6 @@ func _on_pressed(event: InputEvent) -> void:
 		photograph()
 	elif event.is_action_pressed(&"interact"):
 		_set_lit(not lit)
-		_idle = 0.0
 	elif event.is_action_pressed(&"fire"):
 		change_power()
 	elif event.is_action_pressed(&"extra"):
@@ -209,14 +215,11 @@ func _on_pressed(event: InputEvent) -> void:
 func _move(by: Vector2) -> void:
 	if by != Vector2.ZERO:
 		stage = (stage + by * _field).limit_length(EDGE)
-		_idle = 0.0
 
 
 func _turn(by: float) -> void:
 	focus = clampf(focus + by, -1.3, 1.3)
 	_knobs.rotation.x += by * 3.0
-	if by != 0.0:
-		_idle = minf(_idle, 1.0)
 
 
 func _process(delta: float) -> void:
@@ -225,18 +228,13 @@ func _process(delta: float) -> void:
 	_move(Input.get_vector(&"look_left", &"look_right", &"look_up", &"look_down") * delta * 0.5)
 	_field = lerpf(_field, FIELDS[power], 1.0 - exp(-7.0 * delta))
 	_light = move_toward(_light, float(light), delta * 3.0)
-	# In the unlabeled one somebody notices, if they are not moved about.
-	_idle += delta
-	var noticed := slide == UNLABELED and power >= 1 and softness() < 0.01 and _idle > 5.0
-	_awake = move_toward(_awake, 1.0 if noticed else 0.0, delta * (0.5 if noticed else 2.5))
-	_lamp_was = lerpf(_lamp_was, 1.0 if lit else 0.0, 1.0 - exp(-1.1 * delta)) # Their lamp follows yours.
+	_lamp_was = lerpf(_lamp_was, 1.0 if lit else 0.0, 1.0 - exp(-1.1 * delta))
 	_picture.set_shader_parameter(&"slide", slide)
 	_picture.set_shader_parameter(&"stage", stage)
 	_picture.set_shader_parameter(&"field", _field)
 	_picture.set_shader_parameter(&"clock", _clock)
 	_picture.set_shader_parameter(&"lighting", _light)
 	_picture.set_shader_parameter(&"depth", focus - _best)
-	_picture.set_shader_parameter(&"awake", smoothstep(0.0, 1.0, _awake))
 	_picture.set_shader_parameter(&"lamp", _lamp_was)
 	_eye.set_shader_parameter(&"blur", softness())
 	_eye.set_shader_parameter(&"bright", BRIGHT[power] * (1.0 if lit else 0.13))
@@ -381,7 +379,7 @@ func _make_box() -> void:
 		[Blocks.rounded_mesh(Vector3(0.009, 0.036, 0.096), 0.003, "hospital_birch"), BOX + Vector3(-0.15, 0.018, 0)],
 		[Blocks.box_mesh(Vector3(0.1, 0.018, 0.001), HospitalLab.PAPER), BOX + Vector3(0, 0.018, 0.049)],
 	]), Vector3.ZERO)
-	words("SLIDES. PLEASE WASH FIRST", 0.0068, BOX + Vector3(0, 0.018, 0.0502), HospitalLab.INK, "typed")
+	words("SLIDES 1-10", 0.0068, BOX + Vector3(0, 0.018, 0.0502), HospitalLab.INK, "typed")
 	const SPOTS: Array[String] = ["#5f9a4a", "#a02a20", "#cfe0f4", "#1c3a90", "#b8602a", "#f0f4f6", "#e8e0c8", "#d8c070", "#f2ead0", "#3a3a3a"]
 	for i: int in SLIDES.size():
 		var node := pivot(Vector3.ZERO)
@@ -406,7 +404,7 @@ func _make_board() -> void:
 		[Blocks.box_mesh(Vector3(0.352, 0.392, 0.003), "#b48c5c r0.95"), Vector3(0, 0.215, 0.006)],
 		[Blocks.rounded_mesh(Vector3(0.05, 0.36, 0.01), 0.003, "hospital_birch"), HospitalLab.turned(Vector3(0, 0.18, -0.07), Vector3(20, 0, 0))],
 	]), Vector3.ZERO, board)
-	words("SEEN LATELY", 0.018, Vector3(0, 0.391, 0.009), Color("17307f"), "sign", board)
+	words("PHOTOGRAPHS", 0.018, Vector3(0, 0.391, 0.009), Color("17307f"), "sign", board)
 	for i: int in HANGING:
 		var at := Vector3(-0.084 + 0.168 * (i % 2), 0.292 - 0.172 * (i / 2), 0.0095)
 		var sheet := MeshInstance3D.new()

@@ -77,7 +77,6 @@ func cut_off() -> void:
 	_casts[which].show_wrapped(0.0)
 	_casts[which].restore_strokes([])
 	sound(P + "snip", SPOTS[which], -4.0, 0.7)
-	say("Off it comes, in two halves." if which == 0 else "Off it comes. Your arm is as good as it ever was.")
 	_rename(which)
 	_go(Stage.DIP)
 
@@ -90,8 +89,6 @@ func _begin(i: int) -> void:
 		_arms[1].show()
 		_arms[1].position = SPOTS[1] + Vector3(0, 0.02, 0.35)
 		create_tween().tween_property(_arms[1], "position", SPOTS[1], 0.5).set_trans(Tween.TRANS_SINE)
-		if not is_cast[1]:
-			say("Nothing is wrong with it. That is the best time.")
 	_go(Stage.SIGN if is_cast[i] else Stage.DIP)
 	set_process(true)
 
@@ -105,10 +102,9 @@ func _end() -> void:
 	if which == 1:
 		_arms[1].hide()
 		if is_cast[1]:
-			say("It is under your sleeve now. Nobody will know.")
 			var there := hospital()
 			if there != null:
-				there.remark("One arm in plaster. Nothing wrong with it.")
+				there.remark("Practice cast applied to one arm.")
 
 
 func _go(next: Stage) -> void:
@@ -178,7 +174,7 @@ func _harden() -> void:
 	_rename(which)
 	var arm := which
 	_go(Stage.SET)
-	say("Keep still. It gets warm, and then it gets proud of itself.")
+	say("Hold still while the plaster sets.")
 	await get_tree().create_timer(2.4, false).timeout
 	if stage == Stage.SET and which == arm and _stations[arm].in_use():
 		sound(P + "knock", SPOTS[arm], -6.0)

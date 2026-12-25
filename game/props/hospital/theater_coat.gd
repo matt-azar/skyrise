@@ -1,12 +1,12 @@
 extends Prop
-## Dr. Hale's frock coat and hat on their hooks. The pockets are worth a look.
+## Dr. Hale's frock coat and hat on their hooks.
 
 const POCKETS := [
-	"A handkerchief, ironed in 1887.",
-	"A list, in pencil: chalk, lime, moon (ask C.), candles.",
-	"Two peppermints and the paper from a third.",
-	"A train ticket he never used. The lecture ran long.",
-	"A note, folded small: \"You were very good tonight. I heard every word. C.\"",
+	"A handkerchief.",
+	"A list in pencil: chalk, lime, plates, candles.",
+	"Two peppermints.",
+	"A train ticket to Albany, not used.",
+	"A note: \"Supper is in the oven. C.\"",
 ]
 
 var found := 0

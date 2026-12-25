@@ -2,9 +2,7 @@ extends Prop
 ## A cart of clean linen, still warm. Take a sheet, shake it out, fold it again, or
 ## put it back.
 
-const SAID: Array[String] = ["Still warm.", "It smells of soap and the inside of an iron.", "A name tape in the corner: HALE MEM. 9. Bed nine's."]
 
-var _taken := 0
 
 
 func _ready() -> void:
@@ -22,11 +20,8 @@ func _use(player: Player) -> void:
 	sound("hotel_sheets", Vector3(0, 0.9, 0), -10.0)
 	if Hands.has(self, "hospital_front_sheet"):
 		Hands.of(player).discard()
-		Captions.say(self, "Back on the pile, corners in.")
 		return
 	Hands.of(player).take(_sheet())
-	Captions.say(self, SAID[_taken % SAID.size()])
-	_taken += 1
 
 
 func _sheet() -> Held:

@@ -1,20 +1,18 @@
 class_name HospitalWardPulse
 extends Prop
-## Feeling for a pulse where nobody is. A small warmth comes and goes in the blanket,
-## Miss Greer's watch lies beside it, and the player counts along with Space.
+## Taking your own pulse on bed 7. A soft light keeps the beat beside a watch, and the
+## player counts along with Space.
 
 const BEATS := 14
 const REACH := 0.24 ## How early or late still counts, in seconds.
-const HINT := "[Space]  Count each beat      [Esc]  Let go"
+const HINT := "[Space]  Count each beat      [Esc]  Stop"
+const GAP := 0.81 ## Seconds from one beat to the next.
 const GOLD := "#d8d4c4 r0.3 m0.8"
 
 var counted := 0
 var felt := 0
 var last := "" ## The latest result, for tests.
 
-var _name := ""
-var _gaps: Array = [1.0]
-var _said := ""
 var _station: PropStation
 var _glow: MeshInstance3D
 var _paint: StandardMaterial3D
@@ -28,15 +26,9 @@ var _over := false
 var _early := false ## The next beat was counted before it came.
 
 
-func set_up(about: Dictionary, name_of: String) -> void:
-	_name = name_of
-	_gaps = about.get("gaps", [1.0]) as Array
-	_said = String(about.get("said", "Steady."))
-
-
 func _ready() -> void:
 	collision_layer = 0
-	_station = station("Feel for a pulse", HINT, Vector3(0.2, 0.12, 0.22), Vector3.ZERO, Vector3(0.12, 0.62, 0.42), Vector3(-0.04, 0.02, -0.02))
+	_station = station("Take your pulse", HINT, Vector3(0.2, 0.12, 0.22), Vector3.ZERO, Vector3(0.12, 0.62, 0.42), Vector3(-0.04, 0.02, -0.02))
 	_station.field_of_view = 48.0
 	_station.began.connect(_start)
 	_station.finished.connect(_stop)
@@ -120,11 +112,11 @@ func _process(delta: float) -> void:
 	if felt >= BEATS:
 		if not _over:
 			_finish()
-		_until = float(_gaps[felt % _gaps.size()])
+		_until = GAP
 		felt += 1
 		_since = 0.0
 		return
-	_until += float(_gaps[felt % _gaps.size()])
+	_until += GAP
 	felt += 1
 	_since = 0.0
 	_taken = _early
@@ -153,9 +145,6 @@ func count() -> void:
 
 func _finish() -> void:
 	_over = true
-	last = _said if counted >= BEATS / 2 else "You lose count somewhere. It does not mind. It goes on."
+	last = "Your pulse is 74, and regular." if counted >= BEATS / 2 else "You lost count."
 	Captions.say(self, last, 5.0)
-	_station.say_hint("[Space]  Count again      [Esc]  Let go")
-	var hospital := Hospital.of(self)
-	if hospital != null:
-		hospital.memory["ward_pulses"] = int(hospital.memory.get("ward_pulses", 0)) + 1
+	_station.say_hint("[Space]  Count again      [Esc]  Stop")

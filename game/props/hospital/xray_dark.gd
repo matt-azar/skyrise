@@ -22,7 +22,7 @@ static func is_light(node: Node) -> bool:
 func _ready() -> void:
 	add_to_group(&"hospital_xray_dark")
 	words("WHITE LIGHT", 0.019, Vector3(0, 0.082, 0.0135), Color("17307f"), "sign")
-	words("ASK FIRST", 0.015, Vector3(0, -0.112, 0.0135), Color("a02014"), "sign")
+	words("FOGS FILM", 0.015, Vector3(0, -0.112, 0.0135), Color("a02014"), "sign")
 	rounded(Vector3(0.05, 0.09, 0.02), 0.008, Vector3(0, 0, 0.018), DARK)
 	_lever = pivot(Vector3(0, 0, 0.026))
 	rounded(Vector3(0.014, 0.014, 0.05), 0.006, Vector3(0, 0, 0.022), CHROME, _lever)

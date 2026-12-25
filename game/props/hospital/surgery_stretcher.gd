@@ -45,7 +45,7 @@ func push(player: Player) -> void:
 		return
 	var goal := _home + basis.x * (0.0 if away else run)
 	if player.seat == null and _in_the_way(player, goal):
-		Captions.say(self, "Somebody is standing in the way. It is you.")
+		Captions.say(self, "Step out of the way first.")
 		return
 	_rolling = true
 	away = not away

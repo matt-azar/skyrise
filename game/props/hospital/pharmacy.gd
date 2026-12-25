@@ -3,10 +3,10 @@ class_name HospitalPharmacy
 ## jars, in data/hospital/pharmacy.json, and the paper labels he puts on everything.
 
 const DATA := "res://data/hospital/pharmacy.json"
-## The glass, from left to right on the great wall, as the sky goes in the evening.
+## The glass, from left to right on the great wall. Each color is for one kind of use.
 const GLASS: Array[Color] = [Color("d47a16"), Color("b80f26"), Color("6d2ab4"), Color("1b41d8"), Color("efe6d2")]
 const GLASS_NAMES: Array[String] = ["amber", "ruby", "violet", "cobalt", "milk"]
-const ROW_NAMES: Array[String] = ["STAYS", "FLOWS", "GOES"]
+const ROW_NAMES: Array[String] = ["DRY", "LIQUIDS", "OILS"]
 const INK := Color("26241f")
 const WOOD := "#b27f4c r0.5" # Birch for things that move. The real material stays put in the world.
 const BRASS := "#b58a3e r0.32 m0.85"
@@ -31,9 +31,9 @@ static func thing(id: String) -> Dictionary:
 	return _things.get(id, {})
 
 
-## How many letters a name has, which is how he puts pairs in order.
-static func letters(name: String) -> int:
-	return name.replace(" ", "").replace("'", "").length()
+## What a bay is for: "Throat and Chest".
+static func bay_name(bay: int) -> String:
+	return String((data().bays as Array)[bay])
 
 
 static func color_of(id: String) -> Color:
@@ -158,10 +158,8 @@ static func make_visitors(held: Held, id: String) -> void:
 	held.data["visitor"] = true
 	held.verb = {"lozenges": "Take one", "powders": "Take it in water", "ointment": "Rub it in", "drops": "Two drops"}.get(String(Hospital.medicine(id).get("form", "")), "Drink") as String
 	held.on_use = func(player: Player) -> void:
-		var wonder: Dictionary = (data().wonders as Dictionary)[id]
 		Sounds.play(player, "greenhouse_sip", Vector3(0, 1.5, 0), -4.0)
-		Sounds.play(player, "hospital_pharmacy_chord", Vector3(0, 1.5, 0), -8.0)
-		Captions.say(player, wonder.line, 5.0)
+		Captions.say(player, String((data().tastes as Dictionary)[id]))
 		Hands.of(player).discard()
 		var home: Node = Hospital.of(player)
 		if home == null:
@@ -170,4 +168,4 @@ static func make_visitors(held: Held, id: String) -> void:
 		if old != null:
 			home.remove_child(old)
 			old.queue_free()
-		home.add_child(HospitalPharmacyWonder.new(player, Color(String(wonder.color))))
+		home.add_child(HospitalPharmacyWonder.new(player))

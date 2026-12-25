@@ -64,7 +64,7 @@ func _use(player: Player, bed: int) -> void:
 	var id := HospitalThings.carried(self, "hospital_medicine")
 	if out.has(str(bed)):
 		if held != null:
-			Captions.say(self, "%s has theirs." % Hospital.patient(Hospital.in_bed(bed)).name)
+			Captions.say(self, "The medicine for bed %d is already here." % bed)
 			return
 		var back := HospitalThings.make("hospital_medicine:" + String(out[str(bed)]))
 		Hands.of(player).take(back)
@@ -74,13 +74,13 @@ func _use(player: Player, bed: int) -> void:
 		_keep()
 		return
 	if bed == 9:
-		Captions.say(self, "Ivy. Nothing ordered. There is a ring of warm milk on the wood.")
+		Captions.say(self, "Nothing is ordered for bed 9.")
 		return
 	if id.is_empty():
-		Captions.say(self, "%s: %s. Not made up yet." % [Hospital.patient(Hospital.in_bed(bed)).name, String(Hospital.medicine(_wants(bed)).name).to_lower()])
+		Captions.say(self, "%s: %s. It has not been made up." % [Hospital.patient(Hospital.in_bed(bed)).name, String(Hospital.medicine(_wants(bed)).name).to_lower()])
 		return
 	if _wants(bed) != id:
-		Captions.say(self, "That is not for bed %d. The label is quite firm about it." % bed)
+		Captions.say(self, "That is not the medicine ordered for bed %d." % bed)
 		return
 	Hands.of(player).discard()
 	out[str(bed)] = id
@@ -89,12 +89,12 @@ func _use(player: Player, bed: int) -> void:
 	sound("hospital_pharmacy_set", hole(bed), -4.0)
 	sound("desk_bell", Vector3(0, 1.1, 0), -14.0, 1.25)
 	if _full():
-		Captions.say(self, "Every order on the ward is filled. The bell is pleased.", 5.0)
+		Captions.say(self, "All the ward's prescriptions are filled.")
 		if _hospital != null:
-			_hospital.remark("Filled every order on the ward before five.")
+			_hospital.remark("Filled all the ward's prescriptions.")
 			_hospital.page("hospital_pharmacy/all_out")
 	else:
-		Captions.say(self, "Out, for bed %d. %s" % [bed, Hospital.medicine(id).directions])
+		Captions.say(self, "Bed %d. %s" % [bed, Hospital.medicine(id).directions])
 
 
 func _full() -> bool:
@@ -118,6 +118,6 @@ func _process(_delta: float) -> void:
 	if out.has(str(bed)):
 		player.target.prompt = "Take back the " + String(Hospital.medicine(String(out[str(bed)])).name).to_lower()
 	elif not id.is_empty() and _wants(bed) == id:
-		player.target.prompt = "Send it out to bed %d" % bed
+		player.target.prompt = "Leave it for bed %d" % bed
 	else:
 		player.target.prompt = "Bed %d" % bed

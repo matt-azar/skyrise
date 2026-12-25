@@ -43,7 +43,6 @@ func press(down: bool, by_hand: bool) -> void:
 		put_stitch()
 	else:
 		sound(P + "puff", aim, -12.0, 1.3)
-		say(["She laughs. That tickles.", "Not there. That is only rabbit."][randi() % 2])
 
 
 func put_stitch() -> void:

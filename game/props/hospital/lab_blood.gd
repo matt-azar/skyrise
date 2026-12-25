@@ -5,19 +5,12 @@ extends Prop
 ## has ten names. Ivy's does not do what blood does. The origin is on the bench top.
 
 const TYPES: Array[String] = ["A", "B", "AB", "O"]
-const ABOUT: Dictionary[String, String] = {
-	"A": "A. Steady, and good with lists",
-	"B": "B. Warm hands, probably",
-	"AB": "AB. Takes from everybody, thanks them all",
-	"O": "O. Goes with everything",
-}
 const WELLS: Array[Vector3] = [Vector3(-0.075, 0.058, 0.07), Vector3(0.075, 0.058, 0.07)]
 const SERUM: Array[Color] = [Color("7fa6ee"), Color("f0d060")]
 const BOTTLES: Array[Vector3] = [Vector3(-0.25, 0.0, 0.06), Vector3(0.25, 0.0, 0.06)]
 const RACK := Vector3(-0.03, 0.0, -0.16)
 const GAP := 0.056
 const STAND := Vector3(0, 0.0, 0.215)
-const IVY := "ivy"
 const VISITOR := "visitor"
 const ROCKED := 5.5 # How much rocking mixes a plate.
 
@@ -30,8 +23,6 @@ var step := Step.CHOOSE
 var serum: Array[bool] = [false, false]
 var has_blood := false
 var rocked := 0.0
-## What Ivy's plate shows, one more each time.
-var counted := 39
 
 var _station: PropStation
 var _tubes: Array[Node3D] = []
@@ -44,11 +35,11 @@ var _results: Label3D
 var _tilt := Vector2.ZERO
 var _busy := false
 var _rack: Interactable
-var _gathered := 0.0
 
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	for bed: int in range(1, 11):
 		ids.append(Hospital.in_bed(bed))
 	_make_rack()
@@ -66,13 +57,12 @@ func _ready() -> void:
 
 
 func capture() -> Dictionary:
-	return {"done": done, "chosen": chosen, "counted": counted}
+	return {"done": done, "chosen": chosen}
 
 
 func restore(state: Dictionary) -> void:
 	done = (state.get("done", {}) as Dictionary).duplicate()
 	chosen = clampi(int(state.get("chosen", 0)), 0, ids.size() - 1)
-	counted = int(state.get("counted", 39))
 	clean()
 
 
@@ -93,7 +83,6 @@ func clean() -> void:
 	serum = [false, false]
 	has_blood = false
 	rocked = 0.0
-	_gathered = 0.0
 	_tilt = Vector2.ZERO
 	_show_all()
 
@@ -130,33 +119,35 @@ func rock(amount: float) -> void:
 	rocked += amount
 	if rocked >= ROCKED:
 		step = Step.READ
-		if who() == IVY:
-			_read_ivy()
-		else:
-			_ask()
+		_ask()
 	_show_wells()
 
 
 ## True if this side goes to grains for this patient.
 func clumps(side: int) -> bool:
-	return String(Hospital.patient(who()).get("blood", "")).contains(TYPES[side])
+	return _letter().contains(TYPES[side])
+
+
+func _letter() -> String:
+	var letter := String(Hospital.patient(who()).get("blood", ""))
+	return letter if letter in TYPES else "O"
 
 
 func answer(which: int) -> bool:
-	if step != Step.READ or who() == IVY:
+	if step != Step.READ:
 		return false
-	var real := String(Hospital.patient(who()).get("blood", "O"))
+	var real := _letter()
 	if TYPES[which] != real:
 		sound("wrong", Vector3.ZERO, -22.0, 1.3)
-		Captions.say(self, "Look again. Grains on the left mean A. Grains on the right mean B. No grains is O.", 5.0)
+		Captions.say(self, "That does not match the plate.", 5.0)
 		_ask()
 		return false
 	Captions.offer(self, [])
 	_write(real)
 	var hospital := Hospital.of(self)
 	if who() == VISITOR and hospital != null:
-		hospital.record("blood", ABOUT[real])
-		Captions.say(self, "Type %s. That one is yours, so it goes on your chart." % real, 5.0)
+		hospital.record("blood", "Type %s." % real)
+		Captions.say(self, "Type %s. Added to your chart." % real, 5.0)
 	else:
 		Captions.say(self, "%s, type %s." % [String(Hospital.patient(who()).get("name", "")), real], 3.5)
 	_next()
@@ -171,7 +162,7 @@ func _write(what: String) -> void:
 	if hospital != null:
 		hospital.tell(&"tested", {"patient": who(), "blood": what})
 		if done.size() == ids.size() and was < ids.size():
-			hospital.remark("Typed the whole night's rack. Not one spilled.")
+			hospital.remark("Typed all of tonight's blood samples.")
 			hospital.page("hospital_lab/rack_done")
 	_show_list()
 
@@ -187,14 +178,6 @@ func _next() -> void:
 		if not done.has(ids[posmod(from + 1 + i, ids.size())]):
 			choose(from + 1 + i)
 			break
-	_say_hint()
-
-
-func _read_ivy() -> void:
-	_write(str(counted))
-	Captions.say(self, "It is not clumping. It is counting.", 5.0)
-	sound("hospital_lab_hush", Vector3.ZERO, -10.0)
-	counted = counted + 1 if counted < 81 else 1
 	_say_hint()
 
 
@@ -231,7 +214,7 @@ func _take_or_return(player: Player) -> void:
 		chosen = ids.find(held)
 		sound("clink", RACK, -14.0, 1.5)
 	elif hands.item != null:
-		Captions.say(self, "One thing at a time. Miss Vale is firm about that.")
+		Captions.say(self, "Your hands are full.")
 		return
 	else:
 		hands.take(HospitalThings.make("hospital_sample:" + who()))
@@ -242,10 +225,6 @@ func _take_or_return(player: Player) -> void:
 
 func _on_pressed(event: InputEvent) -> void:
 	if step == Step.READ:
-		if who() == IVY:
-			if event.is_action_pressed(&"fire"):
-				_next()
-			return
 		var pick := Captions.picked(event)
 		if pick >= 0 and pick < 4:
 			answer(pick)
@@ -275,13 +254,13 @@ func _ask() -> void:
 func _say_hint() -> void:
 	match step:
 		Step.CHOOSE:
-			_station.say_hint("[A] [D]  Choose a sample      [Space]  Put it to the test      [Esc]  Step back")
+			_station.say_hint("[A] [D]  Choose a sample      [Space]  Test it      [Esc]  Step back")
 		Step.DROPS:
 			_station.say_hint("[A]  Anti-A, left      [D]  Anti-B, right      [Space]  A drop of the sample in each")
 		Step.ROCK:
-			_station.say_hint("[W] [A] [S] [D]  Rock the plate gently, round and round")
+			_station.say_hint("[W] [A] [S] [D]  Rock the plate")
 		Step.READ:
-			_station.say_hint("[Space]  Wipe the plate" if who() == IVY else "")
+			_station.say_hint("")
 
 
 func _after_drop() -> void:
@@ -330,10 +309,6 @@ func _process(delta: float) -> void:
 	_plate.rotation = Vector3(_tilt.y * 0.2, 0, -_tilt.x * 0.2)
 	if step == Step.ROCK:
 		rock(was.distance_to(_tilt) + _tilt.length() * delta * 0.25)
-	if step == Step.READ and who() == IVY:
-		_gathered = move_toward(_gathered, 1.0, delta * 0.45)
-		for look: ShaderMaterial in _looks:
-			look.set_shader_parameter(&"gathered", smoothstep(0.0, 1.0, _gathered))
 	for look: ShaderMaterial in _looks:
 		look.set_shader_parameter(&"slosh", _tilt)
 
@@ -362,8 +337,7 @@ func _show_wells() -> void:
 		look.set_shader_parameter(&"turned", rocked)
 		look.set_shader_parameter(&"clump", smoothstep(0.35, 1.0, part) if clumps(side) else 0.0)
 		look.set_shader_parameter(&"seed", 1.0 + chosen * 0.37 + side * 0.21)
-		look.set_shader_parameter(&"number", (counted / 10 if side == 0 else counted % 10) if who() == IVY and step != Step.READ else (-1 if who() != IVY else (int(done.get(IVY, counted)) / 10 if side == 0 else int(done.get(IVY, counted)) % 10)))
-		look.set_shader_parameter(&"gathered", _gathered)
+		look.set_shader_parameter(&"number", -1)
 
 
 func _show_list() -> void:
@@ -392,10 +366,9 @@ func _make_rack() -> void:
 		var tube := pivot(Vector3.ZERO)
 		_tubes.append(tube)
 		var own := ids[i] == VISITOR
-		var ivy := ids[i] == IVY
 		var pieces: Array[Array] = [
 			[HospitalLab.glass(HospitalLab.TEST_TUBE, 1.0, "glass", 12), Vector3.ZERO],
-			[Blocks.cylinder_mesh(Vector3(0.0135, 0.046, 0.0135), "#4a0a0a r0.25" if not ivy else "#3a0a1c r0.2"), Vector3(0, 0.026, 0)],
+			[Blocks.cylinder_mesh(Vector3(0.0135, 0.046, 0.0135), "#4a0a0a r0.25"), Vector3(0, 0.026, 0)],
 			[Blocks.cylinder_mesh(Vector3(0.0182, 0.012, 0.0182), HospitalLab.CORK if not own else HospitalLab.COBALT), Vector3(0, 0.104, 0)],
 			[Blocks.box_mesh(Vector3(0.0125, 0.022, 0.0014), HospitalLab.PAPER if not own else "#f4e6a0 r0.9"), Vector3(0, 0.0655, 0.0078)],
 		]
@@ -456,7 +429,7 @@ func _make_list() -> void:
 	var names := PackedStringArray()
 	for id: String in ids:
 		names.append(String(Hospital.patient(id).get("name", "")).replace("Bartholomew ", "").replace("Desmond ", "").replace("Henrietta ", "").replace("Casimir ", "").replace("Lenore ", "").replace("August ", "").replace("Thaddeus ", "").replace("Opal ", ""))
-	var title := words("TONIGHT'S BLOOD", 0.0115, Vector3(0, 0.0045, -0.094), Color("17307f"), "sign", board)
+	var title := words("BLOOD TYPES", 0.0115, Vector3(0, 0.0045, -0.094), Color("17307f"), "sign", board)
 	title.rotation.x = -PI / 2.0
 	var list := words("\n".join(names), 0.0125, Vector3(-0.082, 0.0045, 0.02), HospitalLab.INK, "typed", board)
 	_results = words("", 0.0125, Vector3(0.05, 0.0045, 0.02), HospitalLab.BLUE_INK, "typed", board)

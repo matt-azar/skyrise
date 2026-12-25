@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paints the picture on the ward's jigsaw: the ward itself at night, with one bed not empty.
+"""Paints the picture on the ward's jigsaw: the ward itself at night.
 
   python3 tools/hospital/ward_jigsaw.py
 """
@@ -94,7 +94,7 @@ def line(a, c, wide, color):
     pen.line([at(*a), at(*c)], fill=color, width=max(1, int(wide / d * FAR * S)))
 
 
-def bed(side, z, girl=False):
+def bed(side, z):
     """Its head at the wall."""
     w, head, foot = 0.5, side * (X - 0.15), side * (X - 2.1)
     k = 0.86 + 0.1 * math.cos(z)
@@ -118,19 +118,6 @@ def bed(side, z, girl=False):
     poly([(foot, 0.665, near), (foot, 0.665, far), (foot, 0.32, far), (foot, 0.32, near)], shade("#d3c7a4", k))
     a, c = head - side * 0.08, head - side * 0.5
     poly([(a, 0.8, far - 0.12), (c, 0.7, far - 0.12), (c, 0.7, near + 0.12), (a, 0.8, near + 0.12)], "#fffaf0")
-    if girl:
-        px, py = at(head - side * 0.75, 1.12, z)
-        u = FAR / (z - EYE[2]) * S
-        # Somebody small, sitting up: nightgown, dark bob, one hand in the air
-        pen.polygon([(px - .15 * u, py + .5 * u), (px - .1 * u, py + .12 * u), (px + .1 * u, py + .12 * u), (px + .15 * u, py + .5 * u)], fill="#f3efff")
-        pen.line([(px - side * .08 * u, py + .2 * u), (px - side * .24 * u, py + .06 * u), (px - side * .25 * u, py - .12 * u)], fill="#f3efff", width=int(.06 * u))
-        pen.ellipse([px - side * .25 * u - .035 * u, py - .19 * u, px - side * .25 * u + .035 * u, py - .11 * u], fill="#f0c49c")
-        pen.ellipse([px - .13 * u, py - .16 * u, px + .13 * u, py + .13 * u], fill="#2c1a14")
-        pen.ellipse([px - .09 * u, py - .09 * u, px + .09 * u, py + .11 * u], fill="#f0c49c")
-        pen.pieslice([px - .11 * u, py - .15 * u, px + .11 * u, py + .04 * u], 180, 360, fill="#2c1a14")
-        for e in (-1, 1):
-            pen.ellipse([px + e * .035 * u - .01 * u, py + .005 * u, px + e * .035 * u + .01 * u, py + .03 * u], fill="#2c1a14")
-        pen.arc([px - .035 * u, py + .02 * u, px + .035 * u, py + .075 * u], 20, 160, fill="#a04a3a", width=max(1, int(.012 * u)))
     for zz in (near, far):
         line((foot, 0, zz), (foot, 0.86, zz), 0.045, shade("#fffbee", k))
     line((foot, 0.86, near), (foot, 0.86, far), 0.045, shade("#fffbee", k))
@@ -141,7 +128,7 @@ def bed(side, z, girl=False):
 
 for i, z in enumerate((11.4, 9.0, 6.6, 4.2, 1.9)):
     bed(-1, z)
-    bed(1, z, girl=i == 2)
+    bed(1, z)
 # Lamps on long rods, brightest last
 for z in (9.8, 6.2, 2.6):
     x, y = at(0, 3.05, z)

@@ -88,10 +88,10 @@ func _lay(toy: HospitalChildrenToy) -> void:
 			lean = Basis.IDENTITY
 	toy.transform = Transform3D(lean, at)
 	if id == "duck":
-		Hospital.listen_to(toy, "loop_hospital_clock", "A small clock, going well.")
+		Hospital.listen_to(toy, "loop_hospital_clock", "Steady ticking.")
 		set_process(true)
 	elif id == "elephant":
-		Hospital.listen_to(toy, "", "A squeak, breathing in and out.")
+		Hospital.listen_to(toy, "", "A faint squeak with each breath.")
 
 
 func _show_bed(id: String, is_taken: bool) -> void:
@@ -109,7 +109,6 @@ func _visit(_by: Player, id: String) -> void:
 		return
 	var toy := _toys[id]
 	sound(P + SOUNDS[id], toy.position + Vector3(0, 0.2, 0), -6.0)
-	say(String(HospitalChildrenToy.about(id).visit))
 	var rest := toy.scale
 	var tween := create_tween()
 	tween.tween_property(toy, "scale", rest * Vector3(1.04, 0.95, 1.04), 0.09)

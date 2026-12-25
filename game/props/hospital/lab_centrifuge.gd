@@ -1,15 +1,14 @@
 class_name HospitalLabCentrifuge
 extends Prop
-## The centrifuge. Tubes go in so that every one has its weight opposite, the lid
-## goes down, and it sings. It sings better if asked nicely, as Miss Vale does.
-## The origin is on the bench top.
+## The centrifuge. It runs when every tube has its weight opposite, and parts what
+## is in them. The origin is on the bench top.
 
 const PLACES := 6
 const RADIUS := 0.088
 const MOUTH := Vector3(0, 0.235, 0)
 const TOP_SPEED := 30.0
 const UP := 3.2 # Seconds to get there.
-const SING := 7.2
+const RUN := 5.0
 
 enum Step { OPEN, SPINNING, SLOWING }
 
@@ -17,9 +16,8 @@ var tubes: Array[bool] = [false, false, false, false, false, false]
 var parted: Array[bool] = [false, false, false, false, false, false]
 var place := 0
 var step := Step.OPEN
-var asked := false
 var speed := 0.0
-var songs := 0
+var runs := 0
 
 var _station: PropStation
 var _rotor: Node3D
@@ -38,6 +36,7 @@ var _busy := false
 
 func _ready() -> void:
 	remember()
+	HospitalLab.hide_far.call_deferred(self)
 	_whole = _tube_mesh(false)
 	_split = _tube_mesh(true)
 	_make_machine()
@@ -48,20 +47,20 @@ func _ready() -> void:
 		_say_hint())
 	_station.finished.connect(func() -> void: _marker.hide())
 	_station.pressed.connect(_on_pressed)
-	Hospital.listen_to(_body, "loop_hospital_lab_hum", "It hums between songs. The tune is almost something.")
+	Hospital.listen_to(_body, "loop_hospital_lab_hum", "")
 	set_process(false)
 	_show()
 
 
 func capture() -> Dictionary:
-	return {"tubes": tubes, "parted": parted, "songs": songs}
+	return {"tubes": tubes, "parted": parted, "runs": runs}
 
 
 func restore(state: Dictionary) -> void:
 	for i: int in PLACES:
 		tubes[i] = _flag(state.get("tubes", []) as Array, i)
 		parted[i] = _flag(state.get("parted", []) as Array, i)
-	songs = int(state.get("songs", 0))
+	runs = int(state.get("runs", 0))
 	_show()
 
 
@@ -97,19 +96,11 @@ func change_tube() -> void:
 	_show()
 
 
-func ask() -> void:
-	if step != Step.OPEN or asked:
-		return
-	asked = true
-	Captions.say(self, "\"Please,\" you say. A small light warms up.", 3.0)
-	sound("hospital_lab_please", MOUTH, -12.0)
-
-
 func start() -> void:
 	if step != Step.OPEN or _busy:
 		return
 	if not tubes.has(true):
-		Captions.say(self, "It would only be going round. Give it something to carry.", 3.0)
+		Captions.say(self, "It is empty.", 3.0)
 		return
 	step = Step.SPINNING
 	_seconds = 0.0
@@ -117,7 +108,7 @@ func start() -> void:
 	sound("lid", MOUTH, -10.0)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_lid, "rotation:x", 0.0, 0.4)
 	_hum.play()
-	_station.say_hint("[Esc]  Step back. It will finish by itself")
+	_station.say_hint("[Esc]  Step back")
 	set_process(true)
 
 
@@ -130,14 +121,10 @@ func _process(delta: float) -> void:
 			_body.position = Vector3(randf_range(-shake, shake), 0, randf_range(-shake, shake))
 			if speed > 11.0:
 				sound("thud", MOUTH, -8.0, 1.2)
-				Captions.say(self, "It says no. Every tube wants a friend across from it, or two friends evenly spaced.", 5.0)
+				Captions.say(self, "Out of balance. Place the tubes opposite each other, or three evenly spaced.", 5.0)
 				step = Step.SLOWING
-		elif _seconds > UP and _seconds - delta <= UP:
-			songs += 1
-			sound("hospital_lab_song" if asked else "hospital_lab_scale", MOUTH, -7.0)
-			if songs == 1 or asked:
-				_tell_song()
-		elif _seconds > UP + SING:
+		elif _seconds > UP + RUN:
+			runs += 1
 			for i: int in PLACES:
 				parted[i] = tubes[i]
 			step = Step.SLOWING
@@ -152,16 +139,8 @@ func _process(delta: float) -> void:
 	_hum.volume_db = lerpf(-30.0, -13.0, sqrt(speed / TOP_SPEED))
 
 
-func _tell_song() -> void:
-	var hospital := Hospital.of(self)
-	if hospital != null and asked:
-		hospital.remark("Asked the centrifuge nicely. It sang.")
-	fact("hospital_lab_centrifuge")
-
-
 func _stop() -> void:
 	step = Step.OPEN
-	asked = false
 	set_process(false)
 	_hum.stop()
 	sound("desk_bell", MOUTH, -16.0, 1.2)
@@ -187,13 +166,11 @@ func _on_pressed(event: InputEvent) -> void:
 		start()
 	elif event.is_action_pressed(&"fire"):
 		change_tube()
-	elif event.is_action_pressed(&"extra"):
-		ask()
 
 
 func _say_hint() -> void:
 	if step == Step.OPEN:
-		_station.say_hint("[A] [D]  Next place      [Space]  Tube in or out      [Q]  Say please      [E]  Start")
+		_station.say_hint("[A] [D]  Next place      [Space]  Tube in or out      [E]  Start")
 
 
 func _show() -> void:
@@ -234,7 +211,6 @@ func _make_machine() -> void:
 		var way := Vector3(sin(TAU * i / 3.0), 0, cos(TAU * i / 3.0)) * 0.13
 		shell.append([Blocks.cylinder_mesh(Vector3(0.03, 0.014, 0.03), HospitalLab.BLACK), way + Vector3(0, 0.007, 0)])
 	part(HospitalLab.joined(shell), Vector3.ZERO, _body)
-	words("PLEASE.", 0.013, Vector3(0, 0.096, 0.181), Color("17307f"), "sign", _body)
 	_rotor = pivot(Vector3(0, 0.15, 0), _body)
 	var spokes: Array[Array] = [[Shapes.lathe(PackedVector2Array([Vector2(0, 0.02), Vector2(0.026, 0.02), Vector2(0.03, 0.03), Vector2(0.03, 0.052), Vector2(0.012, 0.066), Vector2(0, 0.068)]), Blocks.material(HospitalLab.STEEL), 20), Vector3.ZERO]]
 	for i: int in PLACES:

@@ -43,7 +43,7 @@ func _ready() -> void:
 			_station.leave())
 	_station.finished.connect(func() -> void: _hold(false))
 	_make_door()
-	Hospital.listen_to(self, "loop_hospital_clock", "The one the others are listening to.")
+	Hospital.listen_to(self, "loop_hospital_clock", "A clock ticking.")
 	var timer := Timer.new() # It swings only for company.
 	timer.wait_time = 0.7
 	timer.timeout.connect(func() -> void:
@@ -79,7 +79,7 @@ func swing_door(now: bool, instant := false) -> void:
 
 func wind() -> void:
 	if wound >= 1.0:
-		Captions.say(self, "Fully wound. It would have been polite and gone on anyway.", 2.4)
+		Captions.say(self, "The clock is fully wound.", 2.4)
 		return
 	wound = minf(wound + 0.2, 1.0)
 	sound("hospital_night_wind", _key.position, -10.0)
@@ -102,13 +102,9 @@ func _hold(now: bool) -> void:
 	if now:
 		_held_for = 0.0
 		sound("hospital_night_tick", _pendulum.position, -16.0, 0.7)
-		Captions.say(self, "Every clock in the building stops. Nobody minds.", 3.0)
 	else:
 		if _held_for > 1.5:
-			Captions.say(self, "They go on, as if you had only asked them to wait.", 3.0)
 			HospitalNight.tell(self, &"pendulum")
-			if hospital != null:
-				hospital.remark("Stopped the time, briefly. Gave it back.")
 
 
 func _exit_tree() -> void:

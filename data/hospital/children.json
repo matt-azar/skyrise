@@ -2,51 +2,83 @@
   "about": "The patients of the children's ward, who are toys, and the newborns next door, who are knitted. See game/props/hospital/children_clinic.gd.",
   "patients": {
     "bear": {
-      "name": "Mr. Ambrose", "kind": "Bear", "complaint": "Button eye loose.\nCan only see Tuesdays.",
-      "tries": ["", "Two holes. He says everything has gone left.", "Blue. Through this one it is always Sunday.", "Too big. He can see all of next week, and it alarms him.", "Too pale. He can only see soup.", "Red. He says everybody looks very cross.", "Steel. He can see himself. He was not ready.", "Too small. He can see a long way, but only mice."],
-      "fits": "Brown, four holes. He looks around. It is Wednesday. He is delighted.",
-      "visit": "Mr. Ambrose is looking at everything twice."
+      "name": "Mr. Ambrose",
+      "kind": "Bear",
+      "complaint": "Loose button eye.",
+      "tries": [
+        "",
+        "This one has two holes.",
+        "This one is blue.",
+        "This one is too large.",
+        "This one is too pale.",
+        "This one is red.",
+        "This one is steel.",
+        "This one is too small."
+      ],
+      "fits": "This button matches."
     },
     "soldier": {
-      "name": "Private Pine", "kind": "Wooden soldier", "complaint": "Feels wooden.",
-      "fits": "Seventy-two. Exactly as warm as the room. Fit for duty, after a lie-down.",
-      "visit": "Private Pine is lying at attention."
+      "name": "Private Pine",
+      "kind": "Wooden soldier",
+      "complaint": "Stiffness in\nall joints.",
+      "fits": "72 degrees."
     },
     "rabbit": {
-      "name": "Miss Dot", "kind": "Rabbit", "complaint": "Split a seam laughing.\nWill not say at what.",
-      "fits": "Nine stitches and no complaints. She has only started giggling again.",
-      "visit": "Miss Dot has told Mr. Ambrose the joke. He is still thinking."
+      "name": "Miss Dot",
+      "kind": "Rabbit",
+      "complaint": "Split seam.",
+      "fits": "Nine stitches. The seam is closed."
     },
     "elephant": {
-      "name": "Colonel Trumbull", "kind": "Elephant", "complaint": "Has lost his squeak.\nMay have sat on it.",
-      "visit": "One squeak, for you. He is saving the rest."
+      "name": "Colonel Trumbull",
+      "kind": "Elephant",
+      "complaint": "Squeaker out\nof place."
     },
     "duck": {
-      "name": "Admiral Puddle", "kind": "Clockwork duck", "complaint": "Stopped at twenty past six.\nHeart wants winding.",
-      "fits": "Eight turns, and his heart goes like a clock. It is one.",
-      "visit": "The Admiral ticks. It sends the others to sleep."
+      "name": "Admiral Puddle",
+      "kind": "Clockwork duck",
+      "complaint": "Stopped at 6:20.",
+      "fits": "The clockwork is running."
     },
     "giraffe": {
-      "name": "Miss Longworth", "kind": "Giraffe", "complaint": "Stiff neck.\nAll of it.",
-      "fits": "Signed. She holds her head very high, and has no choice.",
-      "visit": "Miss Longworth can see over everybody. She reports no change."
+      "name": "Miss Longworth",
+      "kind": "Giraffe",
+      "complaint": "Bent neck.",
+      "fits": "The cast is finished."
     },
     "owl": {
-      "name": "Professor Wick", "kind": "Owl", "complaint": "Wing came off in the wash.\nPlease, no jokes.",
-      "fits": "It holds. He thanks you, and corrects your grip.",
-      "visit": "The Professor is awake. He was always going to be."
+      "name": "Professor Wick",
+      "kind": "Owl",
+      "complaint": "Wing detached\nin the wash.",
+      "fits": "The wing is fixed."
     },
     "dog": {
-      "name": "Otto", "kind": "Draft stopper", "complaint": "Has caught a draft.",
-      "tries": ["That is a hat.", "That covers him as far as Thursday."],
-      "fits": "Thirty-one inches of dog, and thirty-two of coat. He is warm at both ends.",
-      "visit": "Otto is asleep at one end. The other end is dreaming."
+      "name": "Otto",
+      "kind": "Draft stopper",
+      "complaint": "Caught a draft.",
+      "tries": [
+        "This is a hat.",
+        "This coat is too short."
+      ],
+      "fits": "The coat fits."
     }
   },
   "newborns": {
-    "lamb": { "card": "LAMB, girl\n1 lb 2 oz\nMostly wool", "pounds": 1.12, "pick": "Warm, and heavier at the head end.", "weighed": "One pound two. Mostly wool." },
-    "hedgehog": { "card": "HEDGEHOG, boy\n14 oz\nHandle by the edges", "pounds": 0.88, "pick": "Softer than advertised.", "weighed": "Fourteen ounces, and forty-one points." },
-    "whale": { "card": "WHALE, girl\n1 lb 10 oz\nVery small for a whale", "pounds": 1.62, "pick": "She lets out a little air.", "weighed": "One pound ten. She has a good deal of growing to do." },
-    "mouse": { "card": "MOUSE, boy\n6 oz\nOne of eleven", "pounds": 0.38, "pick": "You check twice that you have him.", "weighed": "Six ounces. Five and a half are ears." }
+    "lamb": {
+      "card": "LAMB\nGirl\n1 lb 2 oz",
+      "pounds": 1.12
+    },
+    "hedgehog": {
+      "card": "HEDGEHOG\nBoy\n14 oz",
+      "pounds": 0.88
+    },
+    "whale": {
+      "card": "WHALE\nGirl\n1 lb 10 oz",
+      "pounds": 1.62
+    },
+    "mouse": {
+      "card": "MOUSE\nBoy\n6 oz",
+      "pounds": 0.38
+    }
   }
 }

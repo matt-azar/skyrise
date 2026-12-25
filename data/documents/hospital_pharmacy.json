@@ -1,27 +1,18 @@
 {
   "system": {"name": "notice", "style": "typed", "size": [0.3, 0.4], "pages": [[
-    {"title": "The System", "center": true}, {"line": true},
-    {"text": "1. By the glass, left to right, as the sky goes in the evening: amber, ruby, violet, cobalt, and milk for the moon."},
-    {"text": "2. By how hard it would be to catch. What GOES stands on top, what FLOWS in the middle, what STAYS at the bottom."},
-    {"text": "3. Of any two, the shorter name on the left. Long names like to lean on something."},
+    {"title": "Shelving Stock", "center": true}, {"line": true},
+    {"text": "1. The color of the glass shows the bay.\nAmber: throat and chest. Ruby: tonics. Violet: sleep. Cobalt: skin. Milk: stomach."},
+    {"text": "2. Each bay has three shelves.\nTop: oils. Middle: liquids. Bottom: dry goods."},
+    {"text": "3. Each shelf is in alphabetical order, left to right."},
     {"line": true},
-    {"small": "There is a card for everything. When a thing is in its place, its shelf will say so."},
+    {"text": "The index cards on the table list every item."},
     {"hand": "S. Lindqvist, Pharmacist"}]]},
-  "unneeded": {"name": "list", "style": "typed", "size": [0.18, 0.25], "pages": [[
-    {"title": "Things that do not need a label", "points": 40}, {"line": true},
-    {"text": "1. (Nothing so far.)"},
-    {"gap": 40},
-    {"hand": "Miss Greer says: the ceiling. I will think about it."}]]},
-  "cass": {"name": "note to Cass", "style": "note", "size": [0.15, 0.17], "pages": [[
-    {"hand": "Cass,"},
-    {"hand": "The barley sugar is stock. It STAYS. That is why it is on the bottom shelf and not in your pocket.", "points": 46},
-    {"hand": "Drawer 'Peppermint Drops' is for visitors and for you.", "points": 46},
-    {"hand": "L."}]]},
-  "sea": {"name": "letter", "style": "letter", "size": [0.19, 0.26], "pages": [[
-    {"text": "To the cabinetmakers,", "points": 32},
-    {"text": "Thank you for the hundred and five drawers. A hundred and four are as ordered.", "points": 32},
-    {"text": "Regarding the third from the top, thirteenth column: it was empty when I labeled it, and I may have been thinking of my holidays.", "points": 32},
-    {"text": "I do not wish it repaired. I would only like to know who empties it.", "points": 32},
-    {"hand": "S. Lindqvist"},
-    {"small": "Hale Memorial Hospital, Dispensary. Four in the morning."}]]}
+  "dispensing": {"name": "instructions", "style": "typed", "size": [0.2, 0.27], "pages": [[
+    {"title": "Filling a Prescription", "points": 42}, {"line": true},
+    {"text": "1. Pin the prescription up at the bench."},
+    {"text": "2. Take the dry parts from the drawers and the wet parts from the jars."},
+    {"text": "3. Make it up at the bench."},
+    {"text": "4. Type the label here."},
+    {"text": "5. Put it in the patient's pigeonhole by the hatch."},
+    {"hand": "S. Lindqvist"}]]}
 }

@@ -78,7 +78,7 @@ func _ready() -> void:
 
 func wind() -> void:
 	if wound >= FULL:
-		Captions.say(self, "Fully wound. It would rather not be asked again.")
+		Captions.say(self, "The spring is fully wound.")
 		return
 	wound += 1
 	sound("hospital_theater_wind", Vector3(0.2, 1.0, 0), -8.0, 0.92 + 0.05 * wound)
@@ -96,7 +96,7 @@ func put_on(record: int) -> void:
 
 func start_playing() -> void:
 	if wound == 0:
-		Captions.say(self, "The spring is slack. It wants winding.")
+		Captions.say(self, "The spring must be wound first.")
 		return
 	is_playing = true
 	sound("hospital_theater_needle", Vector3(0, 1.1, 0), -8.0)
@@ -144,7 +144,7 @@ func _process(delta: float) -> void:
 	_cylinder.rotation.x += delta * TAU * 2.5
 	_arm.position.x = 0.02 + sin(Time.get_ticks_msec() / 20000.0) * 0.035
 	_crank.rotation.x -= delta * 0.12
-	if which == 0 and _house != null and (_house.step == "" or (_house.step == "asleep" and not voice.is_speaking() and _house.has_ended)):
+	if which == 0 and _house != null and (_house.step == "" or (_house.step == "end" and not voice.is_speaking() and _house.has_ended)):
 		stop_playing()
 
 

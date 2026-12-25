@@ -80,10 +80,11 @@ func _on_clip(player: Player) -> void:
 	if _holding.begins_with("hospital_film:"):
 		var coming := _holding.get_slice(":", 1)
 		Hands.of(player).discard()
+		_holding = ""
 		_hang(coming)
 		_light(true)
 		var name_of := String(Hospital.patient(coming).get("name", "Somebody"))
-		Captions.say(self, "%s, from the inside. %s" % [name_of, HospitalWard.about(coming).get("film", "Everything is where it should be.")], 5.0)
+		Captions.say(self, "%s. %s" % [name_of, HospitalWard.about(coming).get("film", "No findings.")], 5.0)
 	else:
 		_hang("")
 	if not was.is_empty():
@@ -110,7 +111,7 @@ func _hang(who: String) -> void:
 ## The film the X-ray room makes, if it is there, or a plain one drawn here.
 func _picture(who: String) -> Texture2D:
 	var id := String(Hospital.patient(who).get("film", who))
-	for path: String in ["res://art/textures/hospital_xray/%s.png", "res://art/textures/hospital_xray/%s.jpg", "res://art/textures/hospital_xray_%s.png", "res://art/textures/hospital_xray_%s.jpg"]:
+	for path: String in ["res://art/textures/hospital_xray/%s.webp"]:
 		for name_of: String in [who, id]:
 			if ResourceLoader.exists(path % name_of):
 				return load(path % name_of) as Texture2D

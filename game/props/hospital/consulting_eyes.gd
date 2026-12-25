@@ -12,8 +12,8 @@ const TALL := 0.000443 # Meters of a letter for each foot of its line, seen from
 const PLATES := "res://art/textures/hospital_consulting/plates.webp"
 const PLATE_AT := Vector3(0.6, 1.24, 0.36)
 ## What can be answered to each plate. The first is what the number is.
-const ANSWERS: Array[Array] = [["A three", "An eight", "Dots"], ["Eighty-nine", "A floor", "Thirty-nine"], ["An eye", "A fish", "It saw me first"]]
-const RIGHT: Array[int] = [1, 2, 0]
+const ANSWERS: Array[Array] = [["A three", "An eight", "Nothing"], ["Eighty-nine", "Thirty-nine", "Nothing"], ["An eye", "A fish", "Nothing"]]
+const RIGHT: Array[int] = [1, 1, 0]
 
 var phase: StringName = &""
 var power := 0.0 ## Of the lens that is in.
@@ -38,7 +38,7 @@ func _ready() -> void:
 	_station.began.connect(_begin)
 	_station.finished.connect(_finish)
 	_station.pressed.connect(_pressed)
-	for i: int in 4:
+	for i: int in 3:
 		var look := StandardMaterial3D.new()
 		look.albedo_texture = load(PLATES) as Texture2D
 		look.uv1_scale = Vector3(0.5, 0.5, 1)
@@ -57,7 +57,7 @@ func _ready() -> void:
 	sheet.size = Vector2(0.25, 0.25)
 	sheet.material = _looks[0]
 	_page = part(sheet, Vector3(0, 0.004, 0.0012), stand)
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_metal", "Eleven small lenses, resting on each other.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_metal", "Metal.")
 
 
 func _begin() -> void:
@@ -133,7 +133,7 @@ func start_letters() -> void:
 	_turns = 0
 	say("eyes_letters")
 	_look_at_window()
-	_station.say_hint("[W] [A] [S] [D]  Which way do its legs point?     [Esc]  Get up")
+	_station.say_hint("[W] [A] [S] [D]  Which way does it point?     [Esc]  Get up")
 	_next_letter()
 
 
@@ -193,42 +193,16 @@ func answer_plate(which: int) -> void:
 	if _plate < 2:
 		_show_plate(_plate + 1)
 		return
-	phase = &"wait"
-	await _wink()
-	if not _station.in_use():
-		return
-	say("eyes_wink")
-	if await still_here(4.6):
-		start_last()
-
-
-## The third plate shuts its eye, and opens it again.
-func _wink() -> void:
-	for look: int in [3, 2]:
-		if await still_here(0.5 if look == 3 else 0.22):
-			_page.material_override = _looks[look]
-			sound("hospital_consulting_pat", PLATE_AT, -22.0, 1.6)
-
-
-func start_last() -> void:
-	phase = &"last"
-	if _blur == null:
-		_blur = HospitalConsultingBlur.new()
-		add_child(_blur)
-	_blur.change((power - wanted) * 0.5)
-	say("eyes_last")
-	_station.field_of_view = 1.9
-	_station.aim(Transform3D(Basis.looking_at(_chart.last_line() - to_global(EYE), Vector3.UP), to_global(EYE)))
+	phase = &"done"
+	say("done")
 	_station.say_hint("[Esc]  Get up")
 	write_on_chart("eyes", result())
 
 
 ## What goes on the chart, from what was read.
 func result() -> String:
-	var line := "20/%d with %s%.2f" % [smallest, "+" if power >= 0.0 else "−", absf(power)]
-	if _right == 3:
-		return line + ". Saw every plate, and one saw back"
-	return line + (". One of the plates winked" if _right == 2 else ". Sees dots, and enjoys them")
+	var line := "20/%d, lens %s%.2f" % [smallest, "+" if power >= 0.0 else "−", absf(power)]
+	return line + ". Color plates: %d of 3" % _right
 
 
 func _pressed(event: InputEvent) -> void:
@@ -289,5 +263,3 @@ func show_phase(which: StringName) -> void:
 			_blur.queue_free()
 			start_plates()
 			_show_plate(2)
-		&"last":
-			start_last()

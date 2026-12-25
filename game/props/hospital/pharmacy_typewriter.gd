@@ -87,7 +87,7 @@ func _on_began() -> void:
 		var about := Hospital.medicine(_job)
 		_wanted = String(about.name).to_upper() + "\n" + wrapped(about.directions)
 		text = ""
-		_station.say_hint("Press any keys. The machine knows what it wants to say.")
+		_station.say_hint("Press any key to type the label")
 	else:
 		_station.say_hint("Type a label     [Enter]  New line     [Tab]  Take it out")
 	_show()
@@ -167,7 +167,6 @@ func _label_it() -> void:
 	var player := _station.player
 	var id := _job
 	var plain := Hands.of(player).give()
-	var off := String(plain.data.get("off", ""))
 	var own := bool(plain.data.get("visitor", false))
 	plain.queue_free()
 	text = ""
@@ -183,15 +182,13 @@ func _label_it() -> void:
 	if hospital != null:
 		hospital.tell(&"filled", {"medicine": id})
 		if own:
-			hospital.record("medicine", "%s. %s" % [Hospital.medicine(id).name, (HospitalPharmacy.data().wonders as Dictionary)[id].chart])
+			hospital.record("medicine", "%s, dispensed." % Hospital.medicine(id).name)
 		var count := int(hospital.memory.get("pharmacy_made", 0)) + 1
 		hospital.memory["pharmacy_made"] = count
-	if not off.is_empty():
-		Captions.say(self, "There is a second label under yours. \"%s SO AM I, SOME DAYS. L.\"" % off, 6.0)
-	elif own:
-		Captions.say(self, "Labeled, and yours. It is on your chart.")
+	if own:
+		Captions.say(self, "This one is yours. It is on your chart.")
 	else:
-		Captions.say(self, "Labeled. It goes out by the hatch, or up to the bedside.")
+		Captions.say(self, "Leave it in the pigeonhole by the hatch, or take it to the patient.")
 
 
 ## The typed label, to be stuck on something.
@@ -222,7 +219,7 @@ func stick(player: Player) -> void:
 	var query := PhysicsRayQueryParameters3D.create(from, from - player.camera.global_basis.z * Player.REACH, 1, [player.get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
-		Captions.say(self, "Nothing there to label but air. He has tried.")
+		Captions.say(self, "There is nothing in reach to stick it on.")
 		return
 	var out: Vector3 = hit.normal
 	var up := Vector3.UP

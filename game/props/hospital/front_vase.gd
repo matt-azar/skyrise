@@ -36,12 +36,11 @@ func _use(player: Player) -> void:
 		hands.discard()
 		if not before.is_empty():
 			hands.take(HospitalFrontBouquet.make(before))
-		Captions.say(self, "There. Somebody will wonder who.")
 	elif not _inside.is_empty():
 		hands.take(HospitalFrontBouquet.make(_inside))
 		_inside = {}
 	else:
-		Captions.say(self, "Clean water, and room for a dozen.")
+		Captions.say(self, "The vase is empty.")
 		return
 	sound("greenhouse_leaves", Vector3(0, 0.2, 0), -10.0, 1.1)
 	_show()

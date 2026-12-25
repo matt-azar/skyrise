@@ -32,7 +32,7 @@ func _ready() -> void:
 	_make_pig()
 	_handle = handle("Scratch Dr. Pym behind the ears", Vector3(0.78, 0.26, 0.44), Vector3(0, 0.78, 0.0), _touch)
 	_purr = loop("loop_hospital_lab_pig", HOME, -12.0, 4.0)
-	Hospital.listen_to(_handle, "loop_hospital_lab_pig", "A small, fast, contented heart.")
+	Hospital.listen_to(_handle, "loop_hospital_lab_pig", "A fast heartbeat.")
 	var seen := VisibleOnScreenNotifier3D.new()
 	seen.aabb = AABB(Vector3(-0.4, 0.6, -0.25), Vector3(0.8, 0.4, 0.5))
 	add_child(seen)
@@ -70,13 +70,11 @@ func _touch(player: Player) -> void:
 		sound("hospital_lab_wheek", _pig.position, -10.0, 1.15)
 		var hospital := Hospital.of(self)
 		if hospital != null:
-			hospital.remark("Gave Dr. Pym a leaf. He is satisfied with your work.")
+			hospital.remark("Fed the guinea pig.")
 		return
 	petted += 1
 	_happy = 4.0
 	_purr.play()
-	if petted % 4 == 1:
-		Captions.say(self, "He purrs like a very small outboard motor.", 3.5)
 
 
 func _process(delta: float) -> void:

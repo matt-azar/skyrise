@@ -76,7 +76,7 @@ func test_hospital_xray_hand_from_rays_to_chart() -> void:
 	await physics_frames(5)
 	equal(_held(), "hospital_film:hand", "in hand at the end")
 	equal(done, ["hand"] as Array[String], "films told of")
-	check(hospital.result("xray").begins_with("27 bones"), "the chart says " + hospital.result("xray"))
+	check(hospital.result("xray").begins_with("Left hand"), "the chart says " + hospital.result("xray"))
 	var banks := _prop("Bank")
 	if banks != null:
 		await _stand(17.5, 7.4)
@@ -158,7 +158,7 @@ func test_hospital_xray_white_light_fogs() -> void:
 	check(not bool(dark.get(&"is_white")), "red light at first")
 	dark.call(&"turn", true)
 	check(float(trays.film.look.get("fog", 0.0)) > 0.3, "the film in the tray is fogged")
-	check(HospitalXrayFilm.caption("bear", trays.film.look).begins_with("Fogged"), "and says so")
+	check(HospitalXrayFilm.caption("bear", trays.film.look).contains("fogged"), "and says so")
 	dark.call(&"turn", false)
 
 

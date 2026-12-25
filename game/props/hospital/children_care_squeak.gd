@@ -3,11 +3,11 @@ extends HospitalChildrenCare
 ## The elephant's squeak has gone. A small stethoscope hears it, faintly, somewhere in him.
 
 const SPOTS: Dictionary[String, Vector3] = {
-	"In his trunk, halfway up. He had been saving it.": Vector3(0, 0.175, 0.155),
-	"In his left foot. He has been standing on it all week.": Vector3(-0.088, 0.055, 0.18),
-	"In his tummy, behind the biscuit.": Vector3(0.01, 0.075, 0.095),
-	"In his right ear. No wonder nobody else could hear it.": Vector3(0.12, 0.26, 0.0),
-	"In his left hand. He was holding it the whole time.": Vector3(-0.13, 0.075, 0.095)}
+	"The squeaker was in his trunk.": Vector3(0, 0.175, 0.155),
+	"The squeaker was in his left foot.": Vector3(-0.088, 0.055, 0.18),
+	"The squeaker was in his stomach.": Vector3(0.01, 0.075, 0.095),
+	"The squeaker was in his right ear.": Vector3(0.12, 0.26, 0.0),
+	"The squeaker was in his left hand.": Vector3(-0.13, 0.075, 0.095)}
 const NEAR := 0.055
 
 var hidden_in := ""
@@ -77,7 +77,7 @@ func press_at(where: Vector3) -> void:
 		sound(P + "squeak", where, 0.0, 1.12)
 		finish(hidden_in)
 	else:
-		say(["Only stuffing.", "Something rustles. Not that.", "Nothing. He says you are warm, though." if where.distance_to(SPOTS[hidden_in]) < 0.13 else "Nothing. He says you are cold."].pick_random())
+		say("It is close to here." if where.distance_to(SPOTS[hidden_in]) < 0.13 else "It is not here.")
 		_is_free = true
 
 

@@ -1,58 +1,152 @@
 {
-  "about": "Words for the old operating theater: what is in the museum's cases and the apothecary's drawers, and what students cut in the rails.",
+  "about": "Words for the old operating theater: the labels in the museum's cases, the apothecary's drawers and the names cut in the rails.",
   "cases": {
     "listening": [
-      { "at": [-0.4, 1.56], "name": "Ear trumpet", "text": "Ear trumpet, tin, 1840s. The wide end is for the world. The narrow end is for you." },
-      { "at": [0.12, 1.56], "name": "Conversation tube", "text": "Conversation tube, 1870s. It works in both directions, which some doctors found surprising." },
-      { "at": [-0.42, 1.14], "name": "Stethoscopes", "text": "Stethoscopes, cedar and boxwood, 1850 to 1880. Before these, the doctor laid an ear on the patient, and nobody could look at anybody." },
-      { "at": [0.32, 1.14], "name": "Pulse watch", "text": "Dr. Hale's pulse watch, 1871. It runs a little slow, so that patients would seem calm." },
-      { "at": [-0.1, 0.72], "name": "Reflex hammer", "text": "Reflex hammer, 1888. The first one here was a teaspoon." },
-      { "at": [0.4, 0.72], "name": "Hand bell", "text": "Hand bell for a bedside. It was always answered. That was the whole of the treatment, some nights." }
+      {
+        "at": [-0.4, 1.56],
+        "name": "Ear trumpet",
+        "text": "Ear trumpet, tin, 1840s."
+      },
+      {
+        "at": [0.12, 1.56],
+        "name": "Conversation tube",
+        "text": "Conversation tube, 1870s. A deaf patient held one end to the ear and the doctor spoke into the other."
+      },
+      {
+        "at": [-0.42, 1.14],
+        "name": "Stethoscopes",
+        "text": "Stethoscopes, cedar and boxwood, 1850 to 1880."
+      },
+      {
+        "at": [0.32, 1.14],
+        "name": "Pulse watch",
+        "text": "Dr. Hale's pulse watch, 1871."
+      },
+      {
+        "at": [-0.1, 0.72],
+        "name": "Reflex hammer",
+        "text": "Reflex hammer, 1888."
+      },
+      {
+        "at": [0.4, 0.72],
+        "name": "Hand bell",
+        "text": "Bedside bell, used in the wards until 1922."
+      }
     ],
     "looking": [
-      { "at": [-0.3, 1.56], "name": "Spectacles", "text": "Spectacles, eleven pairs, 1889 to 1931. All found in the top row after lectures." },
-      { "at": [0.38, 1.56], "name": "Magnifier", "text": "Magnifying glass. For splinters, small print and stamps." },
-      { "at": [-0.36, 1.14], "name": "Leech jar", "text": "Leech jar, blue and white, 1850s. Contents: on leave." },
-      { "at": [0.12, 1.14], "name": "Feeding cup", "text": "Feeding cup. You can drink from it lying down, which is why somebody invented it and why it ought to be better known." },
-      { "at": [0.44, 1.14], "name": "Pill machine", "text": "Pill machine, brass and mahogany. Twelve pills at a turn, all the same size, which was new." },
-      { "at": [-0.3, 0.72], "name": "Thermometer", "text": "Thermometer, 1867, ten inches long. It took twenty minutes. People talked." },
-      { "at": [0.3, 0.72], "name": "Splints", "text": "Splints for an arm, willow. The small one has a horse drawn on it." }
+      {
+        "at": [-0.3, 1.56],
+        "name": "Spectacles",
+        "text": "Spectacles left in the theater, 1889 to 1931."
+      },
+      {
+        "at": [0.38, 1.56],
+        "name": "Magnifier",
+        "text": "Magnifying glass, used to find splinters."
+      },
+      {
+        "at": [-0.36, 1.14],
+        "name": "Leech jar",
+        "text": "Leech jar, 1850s. Leeches were last used here in 1896."
+      },
+      {
+        "at": [0.12, 1.14],
+        "name": "Feeding cup",
+        "text": "Feeding cup for patients who must lie flat."
+      },
+      {
+        "at": [0.44, 1.14],
+        "name": "Pill machine",
+        "text": "Pill machine, brass and mahogany. It makes twelve pills at a time."
+      },
+      {
+        "at": [-0.3, 0.72],
+        "name": "Thermometer",
+        "text": "Clinical thermometer, 1867. One reading took twenty minutes."
+      },
+      {
+        "at": [0.3, 0.72],
+        "name": "Splints",
+        "text": "Arm splints, willow, adult and child."
+      }
     ],
     "sleeping": [
-      { "at": [-0.32, 1.56], "name": "Ether inhaler", "text": "Ether inhaler, glass and brass, 1879. It gave people an hour in which nothing hurt. Nobody here had been able to give them that before. Retired in 1923." },
-      { "at": [0.3, 1.56], "name": "Night light", "text": "Night light, for the long ward. One candle, eight hours." },
-      { "at": [-0.36, 1.14], "name": "Stone bottle", "text": "Hot-water bottle, stoneware. Two to a bed in January." },
-      { "at": [0.22, 1.14], "name": "Mrs. Hale's keys", "text": "Mrs. Hale's keys. She walked round at four every morning and tried no doors, in case somebody was asleep behind them." },
-      { "at": [-0.3, 0.72], "name": "Pillow, 1889", "text": "Pillow stuffed with hops, 1889. Still smells of it. Please do not test." },
-      { "at": [0.34, 0.72], "name": "Slippers", "text": "Night nurse's slippers, felt. Regulation. You were not to hear them, and you were to know that they were there." }
+      {
+        "at": [-0.32, 1.56],
+        "name": "Ether inhaler",
+        "text": "Ether inhaler, 1879. Used here until 1923."
+      },
+      {
+        "at": [0.3, 1.56],
+        "name": "Night light",
+        "text": "Ward night light. One candle burned for eight hours."
+      },
+      {
+        "at": [-0.36, 1.14],
+        "name": "Stone bottle",
+        "text": "Hot-water bottle, stoneware, 1890s."
+      },
+      {
+        "at": [0.22, 1.14],
+        "name": "Mrs. Hale's keys",
+        "text": "Mrs. Hale's house keys."
+      },
+      {
+        "at": [-0.3, 0.72],
+        "name": "Pillow, 1889",
+        "text": "Pillow filled with hops, 1889. Hops were thought to help sleep."
+      },
+      {
+        "at": [0.34, 0.72],
+        "name": "Slippers",
+        "text": "Night nurse's felt slippers, 1910."
+      }
     ]
   },
   "drawers": [
-    ["CHAMOMILE", "Chamomile. A little, still. It smells of somebody's garden in another century."],
-    ["LAVENDER", "Lavender, in a paper with a date: June 1902."],
-    ["LICORICE", "Licorice root. The label says TWO EACH, in a firm hand. There are none."],
-    ["ROSE HIPS", "Rose hips, hard as beads."],
-    ["CLOVES", "Cloves. The whole chest smells of them, really."],
-    ["STRING", "String. Every chest needs one honest drawer."],
-    ["POPPY HEADS", "Poppy seed heads, dry. They rattle. A note: FOR DECORATION ONLY. C.H."],
-    ["MINT", "Mint, gone to dust. It is still cold on the nose."],
-    ["ORRIS", "Orris root, and a moth who has done very well."],
-    ["SAGE", "Sage. Under it, a very small key. It fits nothing here."],
-    ["PATIENCE", "Empty. A card at the bottom: SEE ME ABOUT THIS. C.H."],
-    ["HOPS", "Hops, for pillows. You feel better already, or at least slower."]
+    ["CHAMOMILE"],
+    ["LAVENDER"],
+    ["LICORICE"],
+    ["ROSE HIPS"],
+    ["CLOVES"],
+    ["STRING"],
+    ["POPPY HEADS"],
+    ["MINT"],
+    ["ORRIS"],
+    ["SAGE"],
+    ["SENNA"],
+    ["HOPS"]
   ],
   "carved": [
-    [-20, 1, "J. HALE JR. '91"], [-6, 1, "IT IS ONLY PAPER"], [9, 1, "R.K."], [22, 1, "A. MOORE  1894"],
-    [-26, 2, "W.S.  G.S."], [-12, 2, "HE COUNTS THE YAWNS"], [2, 2, "ASLEEP HERE 1903 & 1904"], [16, 2, "T + L"], [28, 2, "B.C. NEVER AGAIN. B.C. 1899"],
-    [-29, 3, "COLD"], [-16, 3, "THE DOCTOR'S SON SNORES"], [-3, 3, "I STAYED AWAKE.  C.H."], [11, 3, "O.P. 1911"], [25, 3, "MIND YOUR HAT"],
-    [60, 1, "S.V."], [60, 2, "BEST PLACE FOR THE CEILING"], [70, 3, "WHO IS MRS. MOON"], [-62, 1, "E.M.D."], [-60, 2, "THIS RAIL IS WARM"], [-68, 3, "1890  1891  1892  FAILED"],
-    [-14, 4, "LATE"], [6, 4, "LATE AGAIN"], [21, 4, "||||  ||||  ||||  ||||  ||||  ||||  ||||  ||||  ||||     IVY"]
+    [-20, 1, "J. HALE JR. '91"],
+    [-6, 1, "W. PIKE"],
+    [9, 1, "R.K."],
+    [22, 1, "A. MOORE  1894"],
+    [-26, 2, "W.S.  G.S."],
+    [-12, 2, "H. LOWE 1902"],
+    [2, 2, "E.B.  1903"],
+    [16, 2, "T + L"],
+    [28, 2, "B.C. 1899"],
+    [-29, 3, "L.M."],
+    [-16, 3, "D. FOX"],
+    [-3, 3, "F.R.  1926"],
+    [11, 3, "O.P. 1911"],
+    [25, 3, "N. GRAY '08"],
+    [60, 1, "S.V."],
+    [60, 2, "J.T.  1896"],
+    [70, 3, "P. WELLS"],
+    [-62, 1, "E.M.D."],
+    [-60, 2, "G.H.  1915"],
+    [-68, 3, "1890  1891  1892"],
+    [-14, 4, "M.O."],
+    [6, 4, "C. DAY '33"],
+    [21, 4, "IVY"]
   ],
   "guests": [
-    ["May 2, 1951", "Miss A. Greer", "Moved in very well. The third step on the left creaks exactly as it did."],
-    ["June 11, 1951", "Walter Pike", "Took a picture of the ceiling. It came out black. Took another."],
-    ["Sept. 9, 1951", "Dr. E. Farrow", "Left my glasses in the top row. In case I am asked."],
-    ["Nov. 4, 1951", "Peg D.", "I sat down for the lecture and woke up at my own switchboard. Ten out of ten."],
-    ["Tuesday", "Ivy", "Thirty-nine."]
+    ["May 2, 1951", "Miss A. Greer", "Good to see the room open again."],
+    ["June 11, 1951", "Walter Pike", "Took photographs of the ceiling."],
+    ["Sept. 9, 1951", "Dr. E. Farrow", "Brought the new students."],
+    ["Nov. 4, 1951", "Peg D.", "Heard the lecture. My sister would like to come."],
+    ["Nov. 6, 1951", "Ivy", "4:00"]
   ]
 }

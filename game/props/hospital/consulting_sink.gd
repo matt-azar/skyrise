@@ -9,4 +9,4 @@ func _init() -> void:
 
 func _ready() -> void:
 	super()
-	Hospital.listen_to(self, "loop_hospital_consulting_heard_pipes", "Water, on its way up to thirty-nine.")
+	Hospital.listen_to(self, "loop_hospital_consulting_heard_pipes", "Water in the pipes.")

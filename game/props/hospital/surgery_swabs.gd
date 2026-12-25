@@ -54,10 +54,10 @@ func restore(state: Variant) -> void:
 
 func _take(player: Player) -> void:
 	if Hands.has(self, "surgery_swab"):
-		Captions.say(self, "One at a time.")
+		Captions.say(self, "You are already holding a swab.")
 		return
 	if out >= HOOKS:
-		Captions.say(self, "All ten are out. Wipe the board and start again.")
+		Captions.say(self, "All ten swabs are out.")
 		return
 	out += 1
 	var held := Held.new(&"surgery_swab", "Swab", Vector3(0.07, 0.03, 0.1))
@@ -78,7 +78,7 @@ func _use_rack(player: Player) -> void:
 		if back == out:
 			sound("hospital_surgery_time_up", Vector3.ZERO, -18.0, 1.3)
 	else:
-		Captions.say(self, "Everything that goes in comes out. It is the first rule." if back == 0 else "%d back. Every one accounted for." % back)
+		Captions.say(self, "%d of %d swabs returned." % [back, out])
 
 
 func _show() -> void:
@@ -86,7 +86,7 @@ func _show() -> void:
 	_tally[1].text = _marks(back)
 	for i: int in HOOKS:
 		_hung[i].visible = i < back
-	_verdict.text = "" if out == 0 else "The count is right." if out == back else "One more than went out." if back > out else "%d still out." % (out - back)
+	_verdict.text = "" if out == 0 else "Count correct" if out == back else "%d out" % (out - back)
 
 
 static func _marks(count: int) -> String:

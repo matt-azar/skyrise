@@ -116,9 +116,9 @@ func test_hospital_children_plaster() -> void:
 		bench._is_held = true
 		await wait_until(func() -> bool: return bench.stage == HospitalChildrenPlaster.Stage.SIGN, 12.0, "the cast to set")
 		bench._casts[i].draw(Vector2(0.95, 0.3), 1, true)
-		bench._casts[i].draw(Vector2(0.03, 0.5), 1)
+		bench._casts[i].draw(Vector2(0.9, 0.5), 1)
 		place.leave()
-		await physics_frames(5)
+		await get_tree().create_timer(1.0).timeout # The view goes back to the player.
 	check(Hospital.of(bench).remarks().size() > 0, "the cast is not on the visitor's chart")
 	var state: Variant = JSON.parse_string(JSON.stringify(bench.capture()))
 	bench.restore({})
@@ -190,21 +190,18 @@ func test_hospital_children_play() -> void:
 	check(absf(float(_prop("ChildrenTrain").get(&"gone")) - before) > 0.05, "the train stands still")
 
 
-func test_hospital_children_ivy_grows_no_taller() -> void:
+func test_hospital_children_growth() -> void:
 	var board := await _go_to("ChildrenGrowth", Vector3(0.3, 0, 1.2)) as HospitalChildrenGrowth
 	if board == null:
 		return
 	board.measure()
 	await get_tree().create_timer(0.8).timeout
 	check(board._yours.visible, "you are not on the board")
-	var before := board.ivy
-	await look_at_point(board.to_global(Vector3(0.3, 1.1, 0)))
-	await get_tree().create_timer(22.0).timeout
-	equal(board.ivy, before, "marks while somebody looks")
-	game.player.place(game.floors.floor_root.to_global(Vector3(12.0, 0.02, -11.0)), -PI / 2.0, 0.0)
-	await wait_until(func() -> bool: return board.ivy == before + 1, 6.0, "another mark")
-	board.restore(JSON.parse_string(JSON.stringify(board.capture())))
-	equal(board.ivy, before + 1, "marks after loading")
+	var state: Variant = JSON.parse_string(JSON.stringify(board.capture()))
+	board.restore(null)
+	check(not board._yours.visible, "a mark after a fresh start")
+	board.restore(state)
+	check(board._yours.visible, "no mark after loading")
 
 
 func _go_to(id: String, from: Vector3) -> Node3D:
@@ -215,6 +212,7 @@ func _go_to(id: String, from: Vector3) -> Node3D:
 	check(found != null, id + " is missing")
 	if found == null:
 		return null
+	check(found.get_script() != null, id + " has lost its script")
 	game.player.place(found.to_global(from) + Vector3.UP * 0.02)
 	await settle()
 	return found
