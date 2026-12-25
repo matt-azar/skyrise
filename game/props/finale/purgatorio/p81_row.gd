@@ -9,17 +9,21 @@ const WIRE := preload("res://game/props/finale/purgatorio/p81_wire.gdshader")
 const SOUL := preload("res://game/props/finale/purgatorio/p81_soul.gdshader")
 const GRASS := preload("res://game/props/finale/purgatorio/p81_grass.gdshader")
 const PINE := preload("res://game/props/finale/purgatorio/p81_pine.gdshader")
+const MOTE := preload("res://game/props/finale/purgatorio/p81_mote.gdshader")
 const TREE := "res://art/models/finale_rock/p81_pine.glb"
 const PINES: Array[Vector4] = [Vector4(8.9, 6.4, 12.0, 1.0), Vector4(4.6, 30.5, -25.0, 0.8), Vector4(3.7, -44.8, 30.0, 1.15)] # x, z, yaw, size.
 const ROCK := "res://art/textures/deep_rock/%s.jpg"
-const NEAR := 7.5 # Meters, for the finer figures.
+const NEAR := 5.5 # Meters, for the finer figures.
 const FAR := 120.0
+const MOTES := 15
 const WIRE_REACH := 11.0
 const HAND_AT := Vector3(-0.33, 0.66, 0.44) # Of p81_reaches.
 
 var _stone := ShaderMaterial.new()
 var _wire := ShaderMaterial.new()
 var _soul := ShaderMaterial.new()
+var _mote := ShaderMaterial.new()
+var _motes: MultiMeshInstance3D
 var _palm_light := ShaderMaterial.new()
 var _pine := ShaderMaterial.new()
 var _grass := ShaderMaterial.new()
@@ -42,6 +46,7 @@ func _ready() -> void:
 	_soul.render_priority = P81Eyes.THROUGH
 	var plan := Building.read_json(P81Trust.PLAN)
 	var flames: Array[Transform3D] = []
+	var lids: Array[Transform3D] = []
 	for entry: Array in plan.people:
 		var name_ := "p81_" + String(entry[0])
 		var spot := pivot(Vector3(entry[1], entry[2], entry[3]))
@@ -49,12 +54,17 @@ func _ready() -> void:
 		spot.scale = Vector3.ONE * float(entry[5])
 		_sit(name_, spot)
 		flames.append(Transform3D(Basis.IDENTITY.scaled(Vector3(0.62, 0.62, 0.62)), spot.transform * Vector3(0, 0.62, 0.02)))
+		lids.append(spot.transform * Transform3D(Basis.IDENTITY, FinaleFigures.mesh(name_ + "_wire").get_aabb().get_center()))
 		if name_ == "p81_reaches":
 			_give_hand(spot)
 	var flame := QuadMesh.new()
 	flame.size = Vector2.ONE
 	var many := _many(flame, flames, _soul)
 	many.custom_aabb = AABB(Vector3(-20, -2, -60), Vector3(40, 10, 120))
+	_mote.shader = MOTE
+	_motes = _many(_swarm(), lids, _mote)
+	_motes.custom_aabb = many.custom_aabb
+	_motes.visible = false
 	_grow(plan.tufts)
 	_plant()
 
@@ -75,6 +85,8 @@ func shine(amount: float) -> void:
 		material.set_shader_parameter(&"sunlit", amount)
 		material.set_shader_parameter(&"rim", lerpf(0.12, 0.35, amount))
 	_wire.set_shader_parameter(&"shine", clampf((amount - 0.35) / 0.6, 0.0, 1.0))
+	_mote.set_shader_parameter(&"shine", clampf((amount - 0.30) / 0.7, 0.0, 1.0))
+	_motes.visible = amount > 0.3 and amount < 1.0
 	_grass.set_shader_parameter(&"sunlit", amount)
 	_pine.set_shader_parameter(&"sunlit", amount)
 
@@ -101,7 +113,7 @@ func _sit(name_: String, spot: Node3D) -> void:
 		var figure := FinaleFigures.one(name_ if fine else name_ + "_far", _stone)
 		figure.visibility_range_end = NEAR if fine else FAR
 		figure.visibility_range_begin = 0.0 if fine else NEAR
-		figure.visibility_range_end_margin = 0.5
+		figure.custom_aabb = FinaleFigures.mesh(name_).get_aabb() # The same for both, or there would be distances that show neither.
 		figure.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		spot.add_child(figure)
 	var wire := FinaleFigures.one(name_ + "_wire", _wire)
@@ -192,7 +204,7 @@ func _grow(tufts: Array) -> void:
 		var places: Array[Transform3D] = []
 		places.assign(spots[key])
 		var node := _many(mesh, places, _grass)
-		node.visibility_range_end = 30.0
+		node.visibility_range_end = 24.0
 
 
 func _plant() -> void:
@@ -213,6 +225,18 @@ func _plant() -> void:
 		solid.position = tree.position + Vector3.UP
 		add_child(solid)
 	model.free()
+
+
+## What the wire turns into: a glow on the lids, and sparks that fall from it and then rise. UV2.x tells them apart.
+func _swarm() -> Mesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in MOTES:
+		for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)] as Array[Vector2]:
+			tool.set_uv(corner)
+			tool.set_uv2(Vector2(i, 0))
+			tool.add_vertex(Vector3.ZERO)
+	return tool.commit()
 
 
 ## A few thin blades, some with a seed head.

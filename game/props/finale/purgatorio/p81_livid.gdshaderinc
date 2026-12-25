@@ -5,8 +5,8 @@ uniform float sunlit : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 slate : source_color = vec3(0.325, 0.355, 0.40);
 uniform vec3 plum : source_color = vec3(0.355, 0.32, 0.375);
 uniform vec3 bile : source_color = vec3(0.42, 0.42, 0.36); // The yellow edge of a bruise, and lichen.
-uniform vec3 honey : source_color = vec3(0.78, 0.63, 0.47);
-uniform vec3 rose : source_color = vec3(0.68, 0.48, 0.45);
+uniform vec3 honey : source_color = vec3(0.84, 0.78, 0.70);
+uniform vec3 rose : source_color = vec3(0.74, 0.65, 0.64);
 
 // The brightness of a dot of the rock's texture, from 0 to 1.
 float level(vec3 dot_) {

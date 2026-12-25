@@ -22,6 +22,7 @@ uniform vec3 four_way = vec3(1.0, 0.45, 0.35);
 uniform float cirrus = 0.4; // How much of the high torn cloud there is.
 uniform float heaps = 0.4; // And of the bank along the horizon.
 uniform float heaps_high = 0.13;
+uniform float deck = 0.0; // A low gray ceiling in rolls. It breaks up between 1 and 0.
 uniform vec3 cloud_light : source_color = vec3(1.0, 0.95, 0.9);
 uniform vec3 cloud_shade : source_color = vec3(0.5, 0.55, 0.66);
 uniform float drift = 1.0;
@@ -121,6 +122,19 @@ vec3 purgatorio_sky(vec3 way, float fine) {
 		vec3 lit = mix(cloud_shade, cloud_light, clamp(0.35 + 0.75 * pow(near_lamp, 2.0) + (1.0 - thick) * 0.3, 0.0, 1.0));
 		lit += (sun_color * sun_bright + moon_color * moon_bright * 0.4) * pow(near_lamp, 18.0) * (1.0 - much) * 0.6;
 		color = mix(color, lit * bright, much * 0.88);
+	}
+	if (deck > 0.0 && way.y > 0.0) {
+		vec2 p = way.xz / (way.y + 0.13) * mat2(vec2(0.15, 0.06), vec2(-0.08, 0.19)) + t * 1.6;
+		p += (texture(clouds, p * 0.45 + t).rg - 0.5) * 0.05;
+		vec2 to_lamp = normalize(lamp.xz + vec2(0.0001)) * mat2(vec2(0.15, 0.06), vec2(-0.08, 0.19)) * 0.15;
+		float roll = texture(clouds, p).g * 0.62 + texture(clouds, p * 2.7 + 0.4).g * 0.26;
+		float beyond = texture(clouds, p + to_lamp).g * 0.62 + texture(clouds, (p + to_lamp) * 2.7 + 0.4).g * 0.26;
+		float thick = roll + (texture(clouds, p * 3.1).r * 0.30 - 0.15) * fine;
+		float much = smoothstep(0.0, 0.30, thick - (1.0 - deck) * 1.0 + deck * 0.12);
+		float relief = clamp(0.62 + (roll - beyond) * 2.4 - (thick - 0.42) * 1.5, 0.0, 1.0);
+		vec3 lit = mix(cloud_shade * 0.80, cloud_light, relief);
+		lit += sun_color * sun_bright * (pow(near_lamp, 40.0) * 0.8 + pow(near_lamp, 7.0) * 0.16) * clamp(1.25 - thick * 1.5, 0.0, 1.0);
+		color = mix(color, lit * bright, much * 0.94 * smoothstep(0.01, 0.17, way.y));
 	}
 	if (heaps > 0.0 && way.y > -0.01 && way.y < heaps_high * 2.2) {
 		float round_ = atan(way.z, way.x) / TAU;

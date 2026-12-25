@@ -21,7 +21,7 @@ void fragment() {
 	vec3 normal = normalize(vec3(s.x, 1.0, s.y));
 	vec3 back = reflect(way, normal);
 	back.y = abs(back.y);
-	vec3 color = purgatorio_sky(back, 0.0);
+	vec3 color = purgatorio_sky(back, 1.0);
 	if (back.x < -0.02) {
 		float far = (wall_at - at.x) / back.x;
 		vec3 hit = at + back * far;

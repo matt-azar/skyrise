@@ -337,7 +337,16 @@ func _break_through() -> void:
 	sound("finale_p81_dawn", player_at() + Vector3.UP * 2.0, -4.0)
 	await get_tree().create_timer(2.5, false).timeout
 	if is_inside_tree():
-		PurgatorioMark.release(player(), Finale.marks())
+		let_mark_go()
+
+
+func let_mark_go() -> void:
+	PurgatorioMark.release(player(), Finale.marks())
+
+
+## For pictures.
+func hold_voice(at: Array, went: float, said := 0.0) -> void:
+	get_tree().call_group(&"p81_voices", &"hold", at, went, said)
 
 
 func _shine(amount: float) -> void:

@@ -9,7 +9,11 @@
 			38.2
 		],
 		"yaw": -14,
-		"pitch": -3
+		"pitch": -3,
+		"act": [
+			"focus"
+		],
+		"wait": 5.0
 	},
 	{
 		"name": "purgatorio_2_row",
@@ -218,6 +222,108 @@
 		]
 	},
 	{
+		"name": "purgatorio_2_portrait",
+		"level": 81,
+		"finale": true,
+		"at": [
+			-1.42,
+			1.05,
+			14.62
+		],
+		"yaw": 72,
+		"pitch": -14,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		],
+		"fov": 42
+	},
+	{
+		"name": "purgatorio_2_first",
+		"level": 81,
+		"finale": true,
+		"at": [
+			3.563,
+			1.67,
+			4.585
+		],
+		"yaw": -10.02866663630386,
+		"pitch": -24,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		]
+	},
+	{
+		"name": "purgatorio_2_wires",
+		"level": 81,
+		"finale": true,
+		"at": [
+			-1.42,
+			1.05,
+			14.62
+		],
+		"yaw": 72,
+		"pitch": -14,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		],
+		"fov": 42,
+		"act": [
+			"_shine",
+			0.56
+		],
+		"wait": 1.0
+	},
+	{
+		"name": "purgatorio_2_wires_row",
+		"level": 81,
+		"finale": true,
+		"at": [
+			1.0,
+			1.5,
+			19.6
+		],
+		"yaw": 48,
+		"pitch": -8,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		],
+		"act": [
+			"_shine",
+			0.72
+		],
+		"wait": 1.0
+	},
+	{
+		"name": "purgatorio_2_breaking",
+		"level": 81,
+		"finale": true,
+		"at": [
+			3.0,
+			1.67,
+			-35.0
+		],
+		"yaw": -42,
+		"pitch": 6,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		],
+		"act": [
+			"_shine",
+			0.5
+		],
+		"wait": 1.0
+	},
+	{
 		"name": "purgatorio_2_high",
 		"level": 81,
 		"finale": true,
@@ -232,7 +338,67 @@
 			"p81_eyes",
 			"force",
 			false
-		]
+		],
+		"act": [
+			"_shine",
+			0.0
+		],
+		"wait": 0.5
+	},
+	{
+		"name": "purgatorio_2_voice",
+		"level": 81,
+		"finale": true,
+		"at": [
+			0.8,
+			1.67,
+			17.0
+		],
+		"yaw": 6,
+		"pitch": 2,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		],
+		"act": [
+			"hold_voice",
+			[
+				-0.2,
+				0,
+				17
+			],
+			0.4
+		],
+		"wait": 1.0
+	},
+	{
+		"name": "purgatorio_2_voice_shut",
+		"level": 81,
+		"finale": true,
+		"at": [
+			0.8,
+			1.67,
+			17.0
+		],
+		"yaw": 6,
+		"pitch": 2,
+		"tell": [
+			"p81_eyes",
+			"force",
+			true
+		],
+		"act": [
+			"hold_voice",
+			[
+				-0.2,
+				0,
+				17
+			],
+			0.4,
+			1.0
+		],
+		"wait": 1.0
 	},
 	{
 		"name": "purgatorio_2_ground",
@@ -302,6 +468,24 @@
 		"yaw": -42,
 		"pitch": -4,
 		"done": true
+	},
+	{
+		"name": "purgatorio_2_mark",
+		"level": 81,
+		"finale": true,
+		"at": [
+			0.6,
+			1.67,
+			-34.0
+		],
+		"yaw": 20,
+		"pitch": -4,
+		"done": true,
+		"as_player": true,
+		"act": [
+			"let_mark_go"
+		],
+		"wait": 2.6
 	},
 	{
 		"name": "purgatorio_2_done_back",
