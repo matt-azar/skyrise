@@ -66,6 +66,35 @@ func test_every_stop_has_a_button_in_reach() -> void:
 			equal(ElevatorPanel.find(stop.label).get("level"), stop.level, "typing " + String(stop.label))
 
 
+func test_random_floor_button() -> void:
+	await start_game()
+	game.player.place(game.elevator.global_position + Vector3(0.2, 0.02, -0.1))
+	await physics_frames(2)
+	await _type("3")
+	await use(game.elevator.get_node(^"Panel/RandomButton") as Interactable, "the random floor button")
+	var picked := game.elevator.destination
+	check(picked != 0 and Building.stop_at(picked).floor != "lobby", "went to %d from the lobby" % picked)
+	await physics_frames(150)
+	equal(game.elevator.destination, picked, "destination after a number typed before")
+	await wait_until(func() -> bool: return game.elevator.destination == 0, 60.0, "the ride")
+	equal(game.floors.level, picked, "level")
+
+
+func test_random_floors_are_all_as_likely() -> void:
+	var times: Dictionary[String, int] = {}
+	for i: int in 6000:
+		var stop := ElevatorPanel.anywhere_but(23)
+		times[stop.floor] = times.get(stop.floor, 0) + 1
+	check(not times.has("hotel"), "picked the floor the player is on")
+	var floors: Dictionary[String, bool] = {}
+	for stop: Dictionary in Building.stops():
+		floors[stop.floor] = true
+	equal(times.size(), floors.size() - 1, "floors picked")
+	var fair := 6000.0 / times.size()
+	for id: String in times:
+		check(times[id] > fair * 0.5 and times[id] < fair * 1.5, "%s came up %d times" % [id, times[id]])
+
+
 func _type(text: String) -> void:
 	for digit: String in text:
 		var event := InputEventKey.new()
