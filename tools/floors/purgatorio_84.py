@@ -16,7 +16,7 @@ def build():
                   above=("#6468a4", 0.62), below=("#7a5560", 0.34), key_a={"sun": True, "at": SUN, "color": "#ff9c80", "energy": 1.45}, key_b={"sun": True, "at": MOON, "color": "#a8c0f4", "energy": 0.95},
                   fog={"color": "#6c5f8a", "density": 0.0022, "energy": 0.6}, air="#292c62", exposure=1.12, glow=0.7,
                   # The hour that 83 ends with: a full moon over the sea, right of the way on, and the last red behind.
-                  heavens={"sea": -240, "sun_way": [-0.90, -0.05, 0.42], "moon_way": [0.905, 0.17, 0.39], "high": "#10173f", "middle": "#33336a", "low": "#785278", "band": "#e8432c", "band_bright": 0.62, "band_high": 0.09, "sun_color": "#ff6a30", "sun_bright": 0.0,
+                  heavens={"sea": -240, "sun_way": [-0.90, -0.05, 0.42], "moon_way": [0.905, 0.17, 0.39], "high": "#10173f", "middle": "#33336a", "low": "#6a4c74", "band": "#ea4a22", "band_bright": 0.52, "band_high": 0.09, "sun_color": "#ff6a30", "sun_bright": 0.0,
                            "moon_color": "#fff0d2", "moon_bright": 1.3, "moon_size": 0.034, "stars": 0.8, "cirrus": 0.46, "heaps": 0.46, "cloud_light": "#a285b0", "cloud_shade": "#2a295a", "water": "#0d1534"})
     stayed = {"seconds": {"hotel": 9000, "amusement_park": 8200, "aquarium": 6400, "casino": 5200, "cathedral": 7100, "basement_subway": 4700, "grand_library": 3300, "mall": 2800, "arcade": 2500, "theater": 2100, "radio": 1500, "moon_base": 1900}, "given": "casino"}
     looks_(84, stayed, ("gate", (-20.7, -1.0), -90, -10, 8.17), ("tower", (-19.4, -0.4), -90, -24, 8.17), ("stair", (-13.0, -8.3), -78, -14, 5.1), ("foot", (-14.6, 0.6), -90, -9, 1.75), ("adrian", (-3.6, -4.5), -52, -16, 1.7),

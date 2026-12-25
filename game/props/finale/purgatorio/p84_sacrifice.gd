@@ -233,7 +233,7 @@ func _smoke(at: Vector3) -> void:
 ## Dust that comes down from the beds of the cliff.
 func _make_falls() -> void:
 	for i: int in 5:
-		var fall := _puffs(46, 5.0, 1.9)
+		var fall := _puffs(64, 5.0, 2.2, 0.85)
 		fall.position = Vector3(-8.0 + i * 8.0, 8.4 if i < 4 else 6.5, -10.6 if i < 4 else -3.4)
 		fall.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 		fall.emission_box_extents = Vector3(4.0, 0.5, 0.5)
@@ -246,11 +246,11 @@ func _make_falls() -> void:
 		_falls.append(fall)
 
 
-func _puffs(count: int, seconds: float, size: float) -> CPUParticles3D:
+func _puffs(count: int, seconds: float, size: float, thick := 0.4) -> CPUParticles3D:
 	var made := CPUParticles3D.new()
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE
-	quad.material = _scenery.paint("puff")
+	quad.material = _scenery.paint("puff", {"thick": thick})
 	made.mesh = quad
 	made.amount = count
 	made.lifetime = seconds

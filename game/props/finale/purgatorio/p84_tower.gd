@@ -123,7 +123,7 @@ func show_name(one: Lit, eye: Vector3) -> void:
 	away = away.normalized() if away.length() > 0.1 else Vector3.RIGHT
 	_name.text = one.title
 	_name.basis = Basis(away.cross(Vector3.UP), away, Vector3.UP)
-	_name.position = one.at + away * 0.42 + Vector3.UP * 0.05
+	_name.position = one.at + away * 0.74 + Vector3.UP * 0.05
 	_name.modulate.a = 0.0
 	_name.outline_modulate.a = 0.0
 	fade.tween_property(_name, "modulate:a", 1.0, 0.7)

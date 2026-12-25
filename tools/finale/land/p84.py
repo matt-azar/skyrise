@@ -27,7 +27,8 @@ STAIR_UP = (20.4, 29.0, -6.6)
 PANELS = [2.4, 8.6, 14.8] # The reliefs in the cliff, each 3.8 m wide.
 PANEL_Z = -11.6
 CANTOS = [(-2.6, -9.9), (18.0, -9.5)] # Two of the three stones. Also in tools/floors/purgatorio_84.py.
-CYPRESSES = [(-11.5, 10.2, 1.0), (-8.9, 10.3, 0.72), (6.0, 10.4, 1.15), (8.4, 10.3, 0.8), (18.6, 10.4, 0.95), (-1.0, 21.4, 1.1), (13.5, 21.4, 1.2), (15.8, 21.3, 0.85), (25.5, 21.6, 1.0)]
+CYPRESSES = [(-12.4, -12.7, 0.8), (-11.0, -12.9, 1.05), (3.0, -12.8, 0.7), (4.3, -12.9, 1.1), (5.4, -12.7, 0.85), (13.4, -12.9, 1.15), (14.9, -12.8, 0.75), (23.2, -12.8, 0.9), (24.6, -12.9, 1.1),
+             (28.4, 5.6, 0.95), (30.3, 3.4, 0.7), (-16.0, 8.7, 0.8)] # x, z and size. All but the last three stand on the ledge over the reliefs.
 
 
 def smooth(a, b, x):
@@ -273,6 +274,14 @@ def far_mountain(p):
     return rough(p, (r - wide - shelf + ribs) * 0.8, 3.0, 17.0, 23, 4, beds=9.0)
 
 
+def top(x, z):
+    """How high a cypress stands at a place."""
+    if z > -9:
+        return float(ground(np.array([x]), np.array([z]))[0]) - 0.1
+    up = np.arange(12, 6, -0.05)
+    return float(up[np.argmax(place(np.column_stack([np.full(len(up), x), up, np.full(len(up), z)])) < 0)]) - 0.2
+
+
 def growing():
     """Where grass, thyme and broom stand: in the cracks of the beds, along the foot of the cliff and by the rim."""
     import trimesh
@@ -350,5 +359,5 @@ if __name__ == "__main__":
             y = float(ground(np.array([x + 0.6 * np.cos(yaw), x - 0.6 * np.cos(yaw)]), np.array([z - 0.6 * np.sin(yaw), z + 0.6 * np.sin(yaw)])).mean()) - SINK.get(pose, 0.09) - 0.05
             out.append([pose + ("" if near else "_far"), round(x, 3), round(y, 3), round(z, 3), round(yaw, 3), round(light[0], 2), round(light[1], 2)])
         (ROOT / "data/finale/p84_ground.json").write_text(json.dumps({"west": WEST, "north": NORTH, "step": STEP, "wide": len(xs), "deep": len(zs), "heights": base64.b64encode(high.tobytes()).decode(),
-                                                                      "people": out, "cypresses": CYPRESSES, "growing": growing()}))
+                                                                      "people": out, "cypresses": [[x, round(top(x, z), 2), z, size] for x, z, size in CYPRESSES], "growing": growing()}))
         print(len(out), "people")

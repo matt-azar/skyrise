@@ -17,5 +17,5 @@ void fragment() {
 	float inside = max(max(smoothstep(1.0, 0.86, sole), smoothstep(1.0, 0.84, heel)), smoothstep(1.0, 0.7, arch) * 0.7);
 	float wall = max(smoothstep(0.62, 0.95, sole) * smoothstep(1.02, 0.95, sole), smoothstep(0.62, 0.95, heel) * smoothstep(1.02, 0.95, heel));
 	float far = smoothstep(16.0, 8.0, distance(CAMERA_POSITION_WORLD, (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz));
-	ALBEDO = vec3(1.0 - (inside * 0.24 + wall * 0.22 * smoothstep(-0.6, 0.6, p.x * left)) * far);
+	ALBEDO = vec3(1.0 - (inside * 0.34 + wall * 0.26 * smoothstep(-0.6, 0.6, p.x * left)) * far);
 }

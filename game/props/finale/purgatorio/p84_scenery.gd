@@ -224,8 +224,15 @@ func _grow() -> void:
 			many.visibility_range_end = {"grass": 34.0, "thyme": 38.0, "broom": 80.0}[kind]
 	var trees: Array = []
 	for entry: Array in ground.cypresses:
-		var x: float = entry[0]
-		trees.append([x, entry[1], -14.6 - 0.22 * float(entry[1]) - (2.4 if float(entry[1]) > 15.0 else 0.0), entry[2], 0.75, 0.7])
+		trees.append([entry[0], entry[1], entry[2], entry[3], 0.75, 0.7])
+		if float(entry[1]) < 3.0:
+			var trunk := CollisionShape3D.new()
+			var shape := CylinderShape3D.new()
+			shape.radius = 0.35
+			shape.height = 4.0
+			trunk.shape = shape
+			trunk.position = Vector3(entry[0], float(entry[1]) + 2.0, entry[2])
+			add_child(trunk)
 	_crowd(_meshes["cypress"], trees, looks["cypress"])
 
 
