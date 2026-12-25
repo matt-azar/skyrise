@@ -49,7 +49,7 @@ func _ready() -> void:
 	_souls = FinaleSouls.crowd(places, Color.WHITE, 0.46, 24)
 	_souls.roam(Vector3.ZERO, 24.0)
 	_souls.value(&"drift", 0.03)
-	_souls.value(&"rays", 0.7)
+	_souls.value(&"rays", 0.45)
 	_souls.value(&"energy", 1.5)
 	for i: int in 3:
 		_souls.tint(i, Color(COLORS[i]))

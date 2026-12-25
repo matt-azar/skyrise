@@ -12,7 +12,7 @@ const THREAD := preload("res://game/props/finale/paradiso/d94_thread.gdshader")
 const TOWER := Vector3(0, 0.98, 8.72) ## Its street.
 const RISE := 0.012 # How far it floats up and down.
 const FIRST := 2.1 ## Seconds from one floor to the next, at first and at last.
-const LAST_ONES := 0.46
+const LAST_ONES := 0.38
 const GAP := 1.5 # What the floor given up takes longer.
 const EYES := 4.5 # Somebody who only stands and looks at it for so long begins as well.
 const NEAR := 7.0
@@ -48,6 +48,7 @@ var _next_label := 0
 var _reading: Label3D
 var _read := ""
 var _lamp: OmniLight3D
+var _glow: FinaleSouls # The air round the tower.
 var _time := 0.0
 var _safe := Vector3(0, 0.05, 11.7)
 var _lit := 0
@@ -58,6 +59,13 @@ func _build() -> void:
 	tower = FinaleTower.new()
 	_held.add_child(tower)
 	_lamp = lamp(TOWER + Vector3(0, 0.6, 0.5), Color("#ffc27a"), 0.0, 6.0)
+	_glow = FinaleSouls.one(TOWER + Vector3.UP * 0.55, Color("#ffae58"), 1.7)
+	_glow.value(&"drift", 0.0)
+	_glow.value(&"core", 0.0)
+	_glow.value(&"rays", 0.12)
+	_glow.value(&"ring", 0.0)
+	_glow.value(&"energy", 0.0)
+	add_child(_glow)
 	route = FinaleTower.route()
 	_use = handle("Hold out a hand", Vector3(0.62, 2.0, 0.62), TOWER + Vector3.UP * 0.45, func(_player: Player) -> void: begin())
 	_hand = FinaleSouls.one(TOWER, Color("#ffc070"), 0.13)
@@ -142,7 +150,7 @@ func _process(delta: float) -> void:
 		return
 	if _ending or not near:
 		return
-	_wait -= delta * lerpf(0.85, 1.7, clampf(_speed / 0.7, 0.0, 1.0))
+	_wait -= delta * lerpf(1.0, 1.7, clampf(_speed / 0.7, 0.0, 1.0))
 	while _wait <= 0.0 and not _ending:
 		if reached >= route.size():
 			_end()
@@ -180,8 +188,8 @@ func _end() -> void:
 	D94Heaven.fade(pulse, _paint, &"pulse", -0.1, 1.15, 4.5)
 	pulse.tween_callback(func() -> void: _paint.set_shader_parameter(&"pulse", -1.0))
 	var swell := create_tween()
-	swell.tween_property(tower, "strength", 2.4, 1.6).set_trans(Tween.TRANS_SINE)
-	swell.tween_property(tower, "strength", 1.3, 3.0).set_trans(Tween.TRANS_SINE)
+	swell.tween_property(tower, "strength", 3.6, 1.6).set_trans(Tween.TRANS_SINE)
+	swell.tween_property(tower, "strength", 2.2, 3.0).set_trans(Tween.TRANS_SINE)
 	tower.material.set_shader_parameter(&"star", 3.0)
 	await get_tree().create_timer(2.4).timeout
 	finish()
@@ -286,7 +294,7 @@ func _star_at(i: int, high: float) -> Vector3:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = hash(route[i])
 	var along := i / maxf(route.size() - 1.0, 1.0)
-	var height := 11.0 + 45.0 * high + dice.randf_range(-1.4, 1.4)
+	var height := 11.0 + 27.0 * high + dice.randf_range(-1.4, 1.4)
 	var compass := -57.0 + 47.0 * along + dice.randf_range(-0.35, 0.35)
 	return D94Heaven.toward(compass, height) * FAR
 
@@ -384,6 +392,7 @@ func _warm(at_once := false) -> void:
 	var heaven := D94Heaven.of(self)
 	var show := func(energy: float) -> void:
 		_lamp.light_energy = energy * 0.8
+		_glow.value(&"energy", energy * 0.42)
 		heaven.lamp_at(TOWER + Vector3(0, 0.6, 0), Color("#ffbe72"), energy * 0.95)
 	if at_once:
 		show.call(goal)

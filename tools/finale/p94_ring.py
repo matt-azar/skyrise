@@ -326,7 +326,7 @@ def spun(axis, degrees):
 
 great_ring(22.6, 0.62, 0.14, spun((0, 1, 0), 58) @ spun((1, 0, 0), 90), 120)
 great_ring(23.3, 0.62, 0.14, spun((0, 1, 0), -58) @ spun((1, 0, 0), 90), 120)
-great_ring(24.2, 0.95, 0.16, spun((0, 0, 1), -20) @ spun((1, 0, 0), 9), 120)
+great_ring(24.2, 0.95, 0.16, spun((0, 0, 1), -20) @ spun((1, 0, 0), 62), 120)
 
 # The stand of the globe: three feet, a stem, and the ring that the globe turns in. Its middle is at the origin.
 globe = Mesh()

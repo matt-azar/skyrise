@@ -54,7 +54,7 @@ void fragment() {
 	vec3 milk = textureLod(milky_way, heaven_uv(far), 0.0).rgb;
 	float cloud = soft(far * 5.0) * 0.6 + soft(far * 13.0) * 0.4;
 	vec3 color = heaven_air(way) * (0.72 + 0.56 * cloud);
-	color += pow(milk, vec3(1.35)) * vec3(0.84, 0.93, 1.14) * 0.80 * (0.55 + 0.55 * soft(far * 60.0) + 0.45 * soft(far * 170.0));
+	color += pow(milk, vec3(1.5)) * vec3(0.84, 0.93, 1.14) * 0.80 * (0.42 + 0.50 * soft(far * 45.0) + 0.75 * pow(soft(far * 190.0), 2.0) + 0.35 * soft(far * 420.0));
 
 	// Whose place this is. Softened by the glow, which fades between the figures.
 	float mine = floor(texture(names, uv).r * 255.0 + 0.5);

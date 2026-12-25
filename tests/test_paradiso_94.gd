@@ -8,7 +8,8 @@ func _to_rail() -> void:
 
 
 func test_stars_from_the_gate_to_the_end() -> void:
-	await start_finale(94)
+	await start_finale(93)
+	await go_to(94)
 	var recognition := act() as D94Recognition
 	check(not recognition.is_done(), "nothing is done yet")
 	check(recognition.route.size() > 40, "the route holds the floors visited, not %d" % recognition.route.size())
