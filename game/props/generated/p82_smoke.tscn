@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 58f9ceea85a05478180bcedde23ec742 as d4107a6f70935079b8262771f7f8cf6b
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p82_smoke.gd" id="ext_1"]
+
+[node name="P82Smoke" type="StaticBody3D" unique_id=2063771469]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a59baf8e6960ad9c7c5e871c53e6f1dc as 64269c8a4ebb1ce370de912a9d47155c
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p80_shore.gd" id="ext_1"]
+
+[node name="P80Shore" type="StaticBody3D" unique_id=1985321229]
+script = ExtResource("ext_1")
