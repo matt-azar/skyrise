@@ -114,6 +114,11 @@ static func storeys(floor_id: String) -> Array[Dictionary]:
 		for stop: Dictionary in stops() + finale():
 			if stop.floor == floor_id and int(stop.get("storey", 0)) == result.size():
 				result.append(stop)
+		if result.is_empty():
+			for gone: Dictionary in closed(): # Its scene can still be generated.
+				if gone.floor == floor_id:
+					for storey: int in (gone.levels as Array).size():
+						result.append({"floor": floor_id, "storey": storey, "level": gone.levels[storey], "closed": true})
 		result.make_read_only()
 		_storeys[floor_id] = result
 	return _storeys[floor_id]
@@ -124,6 +129,8 @@ static func lift(floor_id: String, storey: int) -> float:
 	var found := storeys(floor_id)
 	if storey <= 0 or storey >= found.size():
 		return 0.0
+	if found[storey].has("closed"):
+		return storey * float(data().storey_height)
 	return elevation(int(found[storey].level)) - elevation(int(found[0].level))
 
 
