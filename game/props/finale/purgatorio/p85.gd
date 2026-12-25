@@ -83,6 +83,10 @@ static func give_sun(made: ShaderMaterial, floor_: Node3D) -> void:
 	_materials.append(weakref(made))
 
 
+static func is_low() -> bool:
+	return Settings.in_use().finale_detail < 0.25
+
+
 ## The shadow of the tree that the player planted, from 0 to 1, on everything.
 static func cast_grown(share: float) -> void:
 	_grown = share
@@ -183,6 +187,20 @@ static func strew(what: MultiMesh, made: Material, under: Node3D, at := Transfor
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	under.add_child(node)
 	return node
+
+
+## The same in parts of `wide` meters each, so that those out of sight aren't drawn.
+static func strew_in_parts(from: PackedFloat32Array, wide: float, what: Mesh, made: Material, under: Node3D) -> Array[MultiMeshInstance3D]:
+	var parts: Dictionary[Vector3i, PackedFloat32Array] = {}
+	for i: int in range(0, from.size(), 16):
+		var spot := Vector3i((Vector3(from[i + 3], from[i + 7], from[i + 11]) / wide).floor())
+		if not parts.has(spot):
+			parts[spot] = PackedFloat32Array()
+		parts[spot].append_array(from.slice(i, i + 16))
+	var result: Array[MultiMeshInstance3D] = []
+	for spot: Vector3i in parts:
+		result.append(strew(many(parts[spot], what), made, under))
+	return result
 
 
 static func turned(at: Vector3, degrees: float, size := 1.0) -> Transform3D:
