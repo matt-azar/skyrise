@@ -3446,6 +3446,41 @@ art/sounds/loop_lib_stacks_lift.ogg,Made by tools/audio/lib_stacks.py,Made for S
 art/sounds/loop_lib_stacks_press.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_stacks_tick.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_stacks_whistle.ogg,Made by tools/audio/lib_stacks.py,Made for Skyrise,Skyrise,Own work
+art/grand_library/desk/eisendrath.webp,"Bookplate: Joseph and Rose Eisendrath, 1892–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1335,"Unknown",CC0
+art/grand_library/desk/hinkley.webp,"Bookplate: Charles W. Hinkley, 1820–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1352,"Unknown",CC0
+art/grand_library/desk/hermits.webp,"Bookplate: The Hermits, 1904–20 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1351,"Unknown",CC0
+art/grand_library/desk/truesdell.webp,"Bookplate: Amy Ivers Truesdell, 1901 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1413,"Unknown",CC0
+art/grand_library/desk/deane.webp,"Bookplate: Ruthven Deane, 1901 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1331,"Unknown",CC0
+art/grand_library/desk/anderle.webp,"Bookplate: Anna Anderle, c. 1879–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1316,"Alfred Roller (German, 1864–1935)",CC0
+art/grand_library/desk/gillette.webp,"Bookplate: Lucia Sill Gillette, 1890–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1342,"Unknown",CC0
+art/grand_library/desk/brooks.webp,"Bookplate: Arthur Dewitt Brooks, 1892–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1323,"Unknown",CC0
+art/grand_library/desk/davidson.webp,"Bookplate: Alice Reed Davidson, 1820–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1329,"Unknown",CC0
+art/grand_library/desk/marvin.webp,"Bookplate: Dwight Edwards Marvin, 1861–1920 (tools/assets/lib_desk.py)",https://clevelandart.org/art/1920.1373,"Unknown",CC0
+art/sounds/lib_desk_bell.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_book_down.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_book_up.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_card.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_cloth.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_coin.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_crank.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_cupboard.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_dip.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_drawer_open.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_drawer_shut.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_flap.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_leaf.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_lift_bell.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_lift_door.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_pen.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_rock.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_roller.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_rope.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_skate.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_slide.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_stamp.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_teeth.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_till.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_desk_umbrella.ogg,Made by tools/audio/lib_desk.py,Made for Skyrise,Skyrise,Own work
 art/fonts/garamond*.ttf,"EB Garamond, one weight (tools/library/type.py)",https://fonts.google.com/specimen/EB+Garamond,Georg Duffner and Octavio Pardo,SIL OFL 1.1
 art/fonts/symbols*.ttf,"Signs from Noto Sans Symbols and Noto Sans Math (tools/library/type.py)",https://fonts.google.com/noto/specimen/Noto+Sans+Symbols,The Noto Project Authors,SIL OFL 1.1
 art/fonts/hebrew.ttf,Hebrew letters from Frank Ruhl Libre (tools/library/type.py),https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1

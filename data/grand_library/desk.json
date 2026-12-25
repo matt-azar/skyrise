@@ -1,0 +1,639 @@
+{
+ "cases": {
+  "hall_west_1": "Reading Room, west wall, the case nearest the windows",
+  "hall_west_2": "Reading Room, west wall, the middle case",
+  "hall_west_3": "Reading Room, west wall, the case nearest the stacks",
+  "hall_east_1": "Reading Room, east wall, the first case",
+  "hall_east_2": "Reading Room, east wall, the second case",
+  "hall_east_3": "Reading Room, east wall, the third case",
+  "hall_gallery_west": "Up in the gallery, west end, level 29",
+  "hall_gallery_east": "Up in the gallery, east end, level 29",
+  "stacks_low_1": "Lower stacks, level 28, case 1",
+  "stacks_high_1": "Upper stacks, level 29, case 1",
+  "stacks_low_2": "Lower stacks, level 28, case 2",
+  "stacks_high_2": "Upper stacks, level 29, case 2",
+  "stacks_low_3": "Lower stacks, level 28, case 3",
+  "stacks_high_3": "Upper stacks, level 29, case 3",
+  "stacks_low_4": "Lower stacks, level 28, case 4",
+  "stacks_high_4": "Upper stacks, level 29, case 4",
+  "children_case_1": "Children’s room, level 28, the first case",
+  "children_case_2": "Children’s room, level 28, the second case",
+  "maps_case_1": "Map room, level 29",
+  "rare_case_1": "Rare books, level 29, the first case",
+  "rare_case_2": "Rare books, level 29, the second case",
+  "bindery_case_1": "Bindery, level 28"
+ },
+ "pigeonholes": {
+  "pym": "MR. PYM",
+  "adeyemi": "MRS. ADEYEMI",
+  "wren": "T. WREN",
+  "halloran": "DR. HALLORAN",
+  "sorrel": "MISS SORREL",
+  "lanthorn": "MISS LANTHORN",
+  "night": "NIGHT DESK",
+  "you": "READER"
+ },
+ "night_desk": [
+  "RETURNS GO IN THE BRASS SLOT",
+  "TICKETS ARE ON THE DESK",
+  "THE CATALOG IS BY THE ELEVATOR",
+  "CALL SLIPS GO IN THE LIFT",
+  "LOANS ARE DUE THE NEXT DAY",
+  "THE GALLERY IS UPSTAIRS"
+ ],
+ "night_desk_cross": [
+  "PLEASE RING ONCE"
+ ],
+ "empty_drop": [
+  "The return slot is empty."
+ ],
+ "returned": [
+  "%s has been returned."
+ ],
+ "found": [
+  "%s was found and brought to this cart. It is still on loan to you."
+ ],
+ "wrong_date": [
+  "The card is stamped %s. The book is due tomorrow."
+ ],
+ "till": [
+  "The register shows a fine of two cents."
+ ],
+ "paid": [
+  "You pay two cents."
+ ],
+ "empty_lift": [
+  "The lift comes back empty. Call slips are in the card catalog."
+ ],
+ "blank_cards": [
+  "No cards in this drawer. C. P."
+ ],
+ "ivy_book": "The Secret Garden",
+ "register_front": [
+  "Loans are entered on the right-hand page. Books are due the next day.",
+  "To send a book back to its shelf, choose its line and call it back.",
+  "Earlier loans are on the pages that follow.",
+  "C. Pym"
+ ],
+ "overdue_foot": "The Lanthorn Book was returned. Fine canceled. C. P.",
+ "readers": [
+  "E. Dunn",
+  "T. Abbott",
+  "L. Osgood",
+  "Rose Kemp",
+  "W. Fitch",
+  "H. Pell",
+  "Judge Moss",
+  "M. Orr",
+  "A. Lowe",
+  "Mrs. Vane",
+  "F. Castle",
+  "the Sims boy",
+  "R. Quill",
+  "Miss Hart",
+  "J. Abbott",
+  "O. Penn",
+  "Night desk",
+  "S. Marsh",
+  "G. Bell",
+  "Mrs. Tully"
+ ],
+ "see": {
+  "author": {
+   "Clemens, Samuel L.": "Twain, Mark",
+   "Dodgson, Charles L.": "Carroll, Lewis",
+   "Bell, Currer": "Brontë, Charlotte",
+   "Bell, Ellis": "Brontë, Emily",
+   "Porter, William Sydney": "Henry, O.",
+   "Munro, H. H.": "Saki",
+   "Godwin, Mary": "Shelley, Mary",
+   "Boz": "Dickens, Charles",
+   "Cochrane, Elizabeth": "Bly, Nellie",
+   "Jenkins, William Fitzgerald": "Leinster, Murray",
+   "Subway, the": "Interborough Rapid Transit Company",
+   "Miller, Mary Clarissa": "Christie, Agatha",
+   "Antoninus": "Marcus Aurelius",
+   "Sklodowska, Maria": "Curie, Marie"
+  },
+  "subject": {
+   "Phantoms": "Ghosts",
+   "Specters": "Ghosts",
+   "Spirits, unquiet": "Ghosts",
+   "Apparitions": "Ghosts",
+   "Boats": "Sea and ships",
+   "Whales": "Sea and ships",
+   "Ocean": "Sea and ships",
+   "Sleuths": "Crime and detection",
+   "Murder": "Crime and detection",
+   "Love, unreturned": "Love",
+   "Verse": "Poems",
+   "Stars": "Night",
+   "Dark, the": "Night",
+   "Insomnia": "Night",
+   "Metropolis, the": "New York",
+   "Manhattan": "New York",
+   "Cartography": "Maps",
+   "Kitchens": "Useful arts",
+   "Etiquette": "Useful arts",
+   "Cats": "Animals",
+   "Bears": "Animals",
+   "Dogs": "Animals",
+   "Chess": "Games",
+   "Invention": "Machines",
+   "Robots": "Machines",
+   "Lifts": "Elevators",
+   "Matrimony": "Marriage",
+   "Haunted houses": "Houses",
+   "Jokes": "Humor",
+   "Travel": "Voyages",
+   "Biography": "Lives",
+   "Forgetting": "Memory",
+   "Snow": "Winter",
+   "Sums": "Mathematics",
+   "Mortality": "Death",
+   "Journals": "Diaries",
+   "Jails": "Prisons"
+  }
+ },
+ "lost": {
+  "umbrella_black": {
+   "name": "black umbrella",
+   "verb": "Open",
+   "tag": "Tag: Umbrella, black. Found in the lobby, 1924."
+  },
+  "umbrella_red": {
+   "name": "red umbrella",
+   "verb": "Open",
+   "tag": "Tag: Umbrella, red. Found in the stacks, 1919."
+  },
+  "skate": {
+   "name": "roller skate",
+   "verb": "Spin the wheels",
+   "sound": "lib_desk_skate",
+   "lines": [
+    "The wheels still turn."
+   ],
+   "tag": "Tag: Roller skate, one. Found in the stair hall, 1926."
+  },
+  "hat": {
+   "name": "gray hat",
+   "verb": "Look inside",
+   "sound": "lib_desk_cloth",
+   "lines": [
+    "The label inside says W. Orr."
+   ],
+   "tag": "Tag: Hat, gray. Left on a chair in the Reading Room."
+  },
+  "spectacles": {
+   "name": "spectacles",
+   "verb": "Try them on",
+   "tag": "Tag: Spectacles. Found in the map room."
+  },
+  "teeth": {
+   "name": "set of teeth",
+   "verb": "Clack them",
+   "sound": "lib_desk_teeth",
+   "lines": [
+    "The teeth click together."
+   ],
+   "tag": "Tag: Teeth, one set. Found in the washroom."
+  },
+  "glove": {
+   "name": "left glove",
+   "verb": "Try it on",
+   "sound": "lib_desk_cloth",
+   "lines": [
+    "The glove fits.",
+    "There is a theater ticket in the thumb."
+   ],
+   "tag": "Tag: Glove, left. Found on the stairs."
+  }
+ },
+ "ledger": [
+  {
+   "head": "1931",
+   "hand": "pym",
+   "rows": [
+    [
+     "Jan 9",
+     "Persuasion",
+     "J. Abbott, 12",
+     "Jan 12",
+     "",
+     "adeyemi"
+    ],
+    [
+     "Jan 20",
+     "Twenty Thousand Leagues Under the Sea",
+     "W. Fitch",
+     "",
+     "Renewed twice.",
+     "pym"
+    ],
+    [
+     "Feb 2",
+     "Bookbinding, and the Care of Books",
+     "T. Wren",
+     "Feb 3",
+     "Returned with notes in ink.",
+     "pym"
+    ],
+    [
+     "Feb 14",
+     "Sonnets from the Portuguese",
+     "F. Castle",
+     "Feb 14",
+     "",
+     "sorrel"
+    ],
+    [
+     "Feb 27",
+     "The Compleat Angler",
+     "Judge Moss",
+     "Mar 2",
+     "Trout fly found at page 60. Returned to him.",
+     "pym"
+    ],
+    [
+     "Mar 3",
+     "The Lanthorn Book",
+     "A. Lanthorn",
+     "",
+     "Due March 4.",
+     "pym"
+    ]
+   ]
+  },
+  {
+   "head": "1931, continued",
+   "hand": "sorrel",
+   "rows": [
+    [
+     "Mar 4",
+     "Bleak House",
+     "E. Sorrel",
+     "Mar 5",
+     "",
+     "sorrel"
+    ],
+    [
+     "Mar 4",
+     "Tide tables, 1931",
+     "Dr. Halloran",
+     "Mar 5",
+     "",
+     "halloran"
+    ],
+    [
+     "Mar 5",
+     "The Water-Babies",
+     "E. Adeyemi",
+     "Mar 5",
+     "Read aloud to eleven children.",
+     "adeyemi"
+    ],
+    [
+     "Mar 9",
+     "The Enemies of Books",
+     "T. Wren",
+     "Mar 9",
+     "",
+     "wren"
+    ],
+    [
+     "Mar 12",
+     "The Lanthorn Book",
+     "",
+     "",
+     "Eight days overdue.",
+     "pym"
+    ]
+   ]
+  },
+  {
+   "head": "1928 to 1930",
+   "hand": "pym",
+   "rows": [
+    [
+     "Jun 3 ’28",
+     "The Art of Swimming",
+     "H. Pell",
+     "Jun 9",
+     "",
+     "pym"
+    ],
+    [
+     "Jun 11 ’28",
+     "The Life-Boat and Its Work",
+     "H. Pell",
+     "Jun 15",
+     "",
+     "pym"
+    ],
+    [
+     "Jun 16 ’28",
+     "Robinson Crusoe",
+     "H. Pell",
+     "Sep 30",
+     "Returned by mail from the Azores.",
+     "pym"
+    ],
+    [
+     "Dec 1 ’28",
+     "War and Peace",
+     "L. Osgood",
+     "Dec 31",
+     "Read to page 1,104.",
+     "pym"
+    ],
+    [
+     "Oct 30 ’29",
+     "The Way to Wealth",
+     "M. Orr",
+     "Oct 30",
+     "Eleven other requests today.",
+     "sorrel"
+    ],
+    [
+     "Nov 1 ’29",
+     "How to Live on 24 Hours a Day",
+     "A. Lowe",
+     "Nov 2",
+     "",
+     "sorrel"
+    ],
+    [
+     "Dec 1 ’30",
+     "War and Peace",
+     "L. Osgood",
+     "Dec 29",
+     "Finished.",
+     "pym"
+    ]
+   ]
+  },
+  {
+   "head": "1923 to 1926",
+   "hand": "wren",
+   "rows": [
+    [
+     "Mar 8 ’23",
+     "The Tale of Peter Rabbit",
+     "J. Abbott, 4",
+     "Mar 9",
+     "",
+     "adeyemi"
+    ],
+    [
+     "Apr 2 ’23",
+     "Modern Magic",
+     "The Great Marvin",
+     "Apr 6",
+     "",
+     "wren"
+    ],
+    [
+     "Apr 7 ’23",
+     "Later Magic",
+     "The Great Marvin",
+     "Apr 20",
+     "",
+     "wren"
+    ],
+    [
+     "May 1 ’23",
+     "The Law of Landlord and Tenant",
+     "The Great Marvin",
+     "May 4",
+     "",
+     "pym"
+    ],
+    [
+     "Dec 1 ’24",
+     "War and Peace",
+     "L. Osgood",
+     "Dec 31",
+     "Read to page 340.",
+     "pym"
+    ],
+    [
+     "Feb 5 ’25",
+     "Treasure Island",
+     "Rose Kemp, 7",
+     "Feb 9",
+     "Map missing. Fined 2 cents.",
+     "adeyemi"
+    ],
+    [
+     "Feb 9 ’25",
+     "A Manual of Tides",
+     "Rose Kemp, 7",
+     "",
+     "Loan approved by Dr. Halloran.",
+     "halloran"
+    ]
+   ]
+  },
+  {
+   "head": "1917 to 1919",
+   "hand": "adeyemi",
+   "rows": [
+    [
+     "Dec 1 ’17",
+     "War and Peace",
+     "L. Osgood",
+     "Dec 31",
+     "Read to page 61.",
+     "pym"
+    ],
+    [
+     "May 6 ’18",
+     "Leaves of Grass",
+     "Pvt. A. Lowe",
+     "Jul 2 ’19",
+     "No due date set. He sails Tuesday.",
+     "adeyemi"
+    ],
+    [
+     "Jan 14 ’19",
+     "Care and Feeding of Children",
+     "Mrs. E. Abbott",
+     "Jan 14",
+     "Page 38 read to her by telephone.",
+     "adeyemi"
+    ],
+    [
+     "Jul 2 ’19",
+     "Leaves of Grass, new copy",
+     "A. Lowe",
+     "Jul 30",
+     "The old copy was worn out.",
+     "adeyemi"
+    ]
+   ]
+  },
+  {
+   "head": "1914 to 1916",
+   "hand": "halloran",
+   "rows": [
+    [
+     "Feb 1 ’14",
+     "An atlas of islands",
+     "Dr. Halloran",
+     "Feb 2",
+     "",
+     "pym"
+    ],
+    [
+     "Feb 2 ’14",
+     "An atlas of islands",
+     "Dr. Halloran",
+     "Feb 3",
+     "",
+     "halloran"
+    ],
+    [
+     "Aug 9 ’15",
+     "Travels with a Donkey",
+     "E. Sorrel",
+     "Aug 30",
+     "",
+     "sorrel"
+    ],
+    [
+     "Aug 31 ’15",
+     "A Modest Proposal",
+     "Alderman Creel",
+     "Sep 1",
+     "",
+     "pym"
+    ],
+    [
+     "Jan 5 ’16",
+     "The dictionary, vol. 1",
+     "T. Wren",
+     "Jan 6",
+     "",
+     "pym"
+    ],
+    [
+     "Jan 6 ’16",
+     "The dictionary, vol. 2",
+     "T. Wren",
+     "Jan 7",
+     "",
+     "wren"
+    ]
+   ]
+  },
+  {
+   "head": "1912",
+   "hand": "pym",
+   "rows": [
+    [
+     "Feb 14",
+     "Persuasion",
+     "E. Dunn, T. Abbott",
+     "Feb 20",
+     "One loan for two readers.",
+     "pym"
+    ],
+    [
+     "Apr 20",
+     "A New Voyage Round the World",
+     "Mr. Sims",
+     "May 1",
+     "",
+     "pym"
+    ],
+    [
+     "Jun 8",
+     "Book of Household Management",
+     "Mr. and Mrs. T. Abbott",
+     "Jun 22",
+     "",
+     "adeyemi"
+    ],
+    [
+     "Sep 30",
+     "The Time Machine",
+     "M. Orr",
+     "Sep 29",
+     "",
+     "pym"
+    ],
+    [
+     "Dec 1",
+     "War and Peace",
+     "L. Osgood",
+     "Dec 31",
+     "Read to page 30.",
+     "pym"
+    ]
+   ]
+  },
+  {
+   "head": "1911",
+   "hand": "pym",
+   "rows": [
+    [
+     "Oct 2",
+     "The Pilgrim’s Progress",
+     "A. Lanthorn",
+     "Oct 3",
+     "First loan.",
+     "pym"
+    ],
+    [
+     "Oct 4",
+     "Persuasion",
+     "Miss E. Dunn",
+     "Oct 9",
+     "",
+     "pym"
+    ],
+    [
+     "Oct 9",
+     "Persuasion",
+     "T. Abbott",
+     "Oct 11",
+     "",
+     "pym"
+    ],
+    [
+     "Oct 11",
+     "Persuasion",
+     "Miss E. Dunn",
+     "Oct 14",
+     "Letter found inside. Left in place.",
+     "pym"
+    ],
+    [
+     "Oct 14",
+     "Persuasion",
+     "T. Abbott",
+     "Oct 16",
+     "Second letter found inside.",
+     "pym"
+    ],
+    [
+     "Oct 16",
+     "Persuasion",
+     "Miss E. Dunn",
+     "Oct 21",
+     "Second copy ordered.",
+     "pym"
+    ],
+    [
+     "Oct 31",
+     "The Raven",
+     "G. Bell, 9",
+     "Oct 31",
+     "",
+     "adeyemi"
+    ]
+   ],
+   "foot": "The fine for late books is two cents a day."
+  }
+ ]
+}
