@@ -18,8 +18,11 @@ uniform float depth = 1.0;
 uniform float shine = 0.0;
 uniform float flicker = 1.0; // How restless the first light is.
 
+uniform vec4 jets[6]; // The cracks that burn: where each lights the rock from, and its size.
+
 varying vec3 place;
 varying vec3 facing;
+varying float burns;
 
 float lump(vec3 p) {
 	if (grain_is_read()) {
@@ -36,6 +39,13 @@ float lump(vec3 p) {
 void vertex() {
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
+	burns = 0.0;
+	for (int i = 0; i < 6; i++) {
+		vec3 to = jets[i].xyz - place;
+		float far = dot(to, to) / max(jets[i].w * jets[i].w, 0.01);
+		float beats = 0.75 + 0.18 * sin(TIME * 9.0 + float(i) * 2.3) + 0.12 * sin(TIME * 15.7 + float(i) * 4.1);
+		burns += beats * jets[i].w * clamp(dot(facing, normalize(to + vec3(0.0, 1e-4, 0.0))) * 0.7 + 0.4, 0.0, 1.0) * max(1.0 / (1.0 + 2.5 * far) - 0.03, 0.0);
+	}
 }
 
 void fragment() {
@@ -74,5 +84,5 @@ void fragment() {
 	SPECULAR = 0.25;
 	AO = COLOR.r;
 	AO_LIGHT_AFFECT = 0.5;
-	EMISSION = color * light + finale_key_a_color.rgb * glint;
+	EMISSION = color * light + finale_key_a_color.rgb * glint + color * vec3(1.0, 0.30, 0.055) * burns * 1.7;
 }

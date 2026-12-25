@@ -58,8 +58,12 @@ func test_purgatorio_86_fire_and_garden() -> void:
 	# In, and back out: nothing is lost by it.
 	await _follow(_along([-5.4, -3.0]), 12.0, "into the fire")
 	check(fire.inside, "not inside the fire at %s" % _at())
+	await get_tree().process_frame
+	for rock: MeshInstance3D in fire.get(&"_terrace"):
+		check(not rock.visible, "the rock of the terrace can come up through the floor of the hall")
 	await _follow(_along([-7.5]), 12.0, "out again")
 	check(not fire.inside and not Finale.act_is_done(86), "turning back counted")
+	check(not (fire.get(&"_terrace") as Array).is_empty() and (fire.get(&"_terrace") as Array)[0].visible, "the terrace is gone outside the fire")
 	check(game.player.pace > 0.0, "the player can't move")
 	await _follow(_along([-3.0, 0.0, 3.0, 6.6]), 14.0, "through the fire")
 	check(Finale.act_is_done(86) and gate_to(87).is_open(), "going through didn't open the way on")
