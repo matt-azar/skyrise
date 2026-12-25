@@ -92,6 +92,8 @@ def build():
         wprops(f"jazz_{area}", props, apart=True)
     stop(LEVEL, "The Lull", FLOOR)
     wfloor(FLOOR, LOW, parts["rooms"], parts["walls"], parts["props"], parts["lights"], light_detail=0.8, **more)
+    data = R / "data/floors" / f"{FLOOR}.json"
+    data.write_text(data.read_text().replace('"light_detail"', '"walls_hide": true,\n  "light_detail"', 1))
     views([{"name": "jazz_shell_arrival", "level": LEVEL, "at": [0, 1.67, 1.8], "yaw": 180, "pitch": -2}, {"name": "jazz_shell_hall", "level": LEVEL, "at": [-17, 1.67, 10.4], "yaw": -90, "pitch": -2},
            {"name": "jazz_shell_stage", "level": LEVEL, "at": [7.2, 2.27, 10.4], "yaw": 90, "pitch": -4}, *shots], "jazz_")
 
