@@ -4056,3 +4056,55 @@ art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936
 art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
+art/models/food_ham/,"A cured ham on its hook, in a net, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_sausages/,"Smoked sausages hung in links, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_garlic_braid/,"Garlic in a braid, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_onion_braid/,"Onions hung on a string, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_onion_braid_red/,"Red onions hung on a string, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_potatoes/,"A heap of potatoes, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_onions/,"A heap of yellow and red onions, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_apples/,"A heap of red and green apples, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_carrots/,"A bunch of carrots with their greens, along z, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_leeks/,"Five leeks side by side, along z, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_cabbages/,"Savoy and red cabbages in a heap, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_pumpkin/,"A ribbed orange pumpkin, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_mushrooms/,"Button mushrooms in a heap, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_eggs/,"Brown and white eggs in a heap, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_loaf/,"A short thick loaf with slashes, along x, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_loaves/,"Long loaves standing in a basket, 0.4 across, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_roll/,"A dinner roll, 0.08 across, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_flapjacks/,"Flapjacks with butter, 0.033 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_mash/,"Mashed potatoes with gravy, 0.04 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_mac/,"Macaroni and cheese, 0.03 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_slaw/,"Cabbage slaw, 0.025 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_steak/,"Salisbury steak in gravy, 0.025 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_chicken/,"Three fried drumsticks, 0.046 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_meatballs/,"Meatballs in tomato sauce, 0.036 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_corn/,"Two cobs of corn with butter, 0.036 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_cornbread/,"A square of cornbread, 0.043 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_rib/,"A slice of prime rib, 0.023 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_pie/,"A slice of cherry pie, its point toward -x, 0.04 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_pie_whole/,"A whole cherry pie, 0.3 across, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_fried_eggs/,"Two fried eggs, sunny side up, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_ham_cut/,"A cured leg cut open, lying along x with its knuckle at +x, 0.45 long, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_fish/,"A salmon on its side, along x with its head at -x, 0.55 long, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_beans/,"Baked beans, 0.02 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_chili/,"Chili with beans and peppers, 0.02 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_grapes/,"Black grapes, hanging 0.15 from their stalk, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_fruit/,"Fruit for a footed bowl 0.32 across: oranges, pears, apples and grapes over the edge, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_joint/,"A roast joint of beef, cut at +x, 0.2 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_pie_berry/,"A slice of blackberry pie, its point toward -x, 0.04 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_pie_lemon/,"A slice of lemon meringue pie, its point toward -x, 0.04 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/table_cloth_90/,"A round table's two linen cloths, 0.9 m across, made by tools/assets/table_cloths.py",Made for Skyrise,Skyrise,Own work
+art/models/table_cloth_120/,"A round table's two linen cloths, 1.2 m across, made by tools/assets/table_cloths.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_dial/,"A desk telephone with a dial, without its handset, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_keys/,"A desk telephone with push buttons, without its handset, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_plain/,"A telephone with neither dial nor keys, without its handset, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_office/,"An office telephone whose handset lies along its left side, without it, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_handset/,"A handset, along x with its cups below, 0.22 long, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/saguaro_tall/,"A saguaro with two arms and cream flowers, 1.75 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/saguaro_small/,"A saguaro with one arm and pink flowers, 0.8 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/saguaro/,"A saguaro with two arms and one coral flower, 1.12 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/saguaro_column/,"A young saguaro without arms, 0.5 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/barrel_cactus/,"A barrel cactus with a pink flower, 0.26 across, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/agave/,"An agave, 0.42 across, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work

@@ -168,15 +168,16 @@ def download(where: str, folder: Path) -> tuple[Path, dict]:
 
 
 def record(name: str, about: dict) -> None:
+    write_row([f"art/models/{name}/", about["name"], about["source"], about["author"], "CC0"])
+
+
+def write_row(row: list[str]) -> None:
+    """Adds one line and leaves the others as they are. Some files there have several lines."""
     table = ROOT / "docs/assets.csv"
-    with table.open(encoding="utf-8", newline="") as file:
-        rows = {row["path"]: row for row in csv.DictReader(file)}
-    rows[f"art/models/{name}/"] = {"path": f"art/models/{name}/", "description": about["name"], "source": about["source"],
-                                   "author": about["author"], "licence": "CC0"}
-    with table.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, ["path", "description", "source", "author", "licence"], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows.values())
+    lines = [line for line in table.read_text(encoding="utf-8").splitlines() if not line.startswith(row[0] + ",")]
+    text = io.StringIO()
+    csv.writer(text, lineterminator="").writerow(row)
+    table.write_text("\n".join([*lines, text.getvalue()]) + "\n", encoding="utf-8")
 
 
 def fetch(name: str, where: str, options: dict[str, str]) -> None:
