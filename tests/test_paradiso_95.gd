@@ -57,11 +57,17 @@ func test_paradiso_return() -> void:
 	await get_tree().process_frame
 	check(_city().visible, "no city behind the window")
 	equal(_city().woken, 0.0, "windows that are lit too early")
-	check(not place.room.tower.is_lit("arcade"), "the window given up is lit already")
+	for id: String in FinaleTower.route():
+		check(not place.room.tower.is_lit(id), "%s is lit too early" % id)
 	check(not Finale.act_is_done(95), "the act is done too early")
 	place.seated = D95Return.LAST_LIGHT_AT - 0.2
 	await physics_frames(30)
 	check(place.room.tower.is_lit("arcade"), "the dark window doesn't come back")
+	for id: String in FinaleTower.route():
+		check(id == "arcade" or not place.room.tower.is_lit(id), "%s is lit beside the last window" % id)
+	equal(_city().woken, 0.0, "the city's windows beside the last one")
+	place.seated = D95Return.CITY_AT - 0.1
+	await physics_frames(20)
 	place.seated = D95Return.CITY_AT + 9.0
 	await physics_frames(5)
 	check(_city().woken > 100.0 and _city().woken < City.EDGE, "the city's windows don't come on one after another")
@@ -70,6 +76,7 @@ func test_paradiso_return() -> void:
 	check(Finale.act_is_done(95), "the act isn't done")
 	await wait_until(func() -> bool: return game.elevator.is_open(), 6.0, "the elevator to the lobby")
 	await wait_until(func() -> bool: return _city().woken == City.EDGE, 12.0, "the whole city")
+	await wait_until(func() -> bool: return FinaleTower.route().all(place.room.tower.is_lit), 14.0, "all windows of the small building")
 	# The player stands up in front of the window and can walk to the elevator.
 	await walk(0.6, &"left")
 	check(game.player.seat == null, "the player can't stand up")

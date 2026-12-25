@@ -32,5 +32,5 @@ void fragment() {
 	float core = 0.00045 / (r * r + 0.00001);
 	float light = min(core, 60.0) + rays * exp(-r * (6.5 - 3.0 * swell)) * (0.32 + swell) + four * 0.35 + exp(-r * 9.0) * 0.3 * swell;
 	float fade = smoothstep(1.0, 0.55, r);
-	ALBEDO = vec3(1.0, 0.965, 0.9) * light * fade * shimmer * power;
+	ALBEDO = mix(vec3(1.0, 0.82, 0.56), vec3(1.0, 0.97, 0.92), smoothstep(0.25, 0.0, r)) * light * fade * shimmer * power;
 }

@@ -13,7 +13,9 @@ const LOW := 0.38
 const HIGH := 2.68
 const WALL := Vector2(4.8, 3.25)
 const RAIL := 1.62 ## Where the two sashes meet.
-const TOWER := 0.56
+const TOWER := 1.08
+const TOWER_AT := Vector3(0.34, 0.41, 8.5) ## Its street, on a round stand before the window.
+const GLOW := preload("res://game/props/finale/paradiso/d95_glow.gdshader")
 const SEAT := Vector3(0, 0.5, 7.0)
 const CHAIR := preload("res://game/props/generated/hotel_armchair_red.tscn")
 const WARM := Color("#ffc98a")
@@ -21,6 +23,8 @@ const WARM := Color("#ffc98a")
 var tower := FinaleTower.new()
 var seat := Seat.new()
 var is_open := false
+var last := "" ## Another floor than the one given up, for pictures.
+static var whole := false ## For pictures: as if the player had been everywhere.
 
 var _sash: Node3D
 var _name := Label3D.new()
@@ -29,7 +33,13 @@ var _shade: MeshInstance3D
 var _glow := StandardMaterial3D.new()
 var _day: OmniLight3D
 var _dusk: OmniLight3D
+var _around: OmniLight3D # What the walls give back, so that no shade is black.
 var _lamp_on := false
+var _warmth: OmniLight3D # What the last window throws on the sill.
+var _halo := ShaderMaterial.new()
+var _halos: Array[MeshInstance3D] = [] # Round the window, and in the glass behind it.
+var _answer: MeshInstance3D # A window across the city.
+var _answer_paint := ShaderMaterial.new()
 var _prop: Prop
 var _outside: AudioStreamPlayer3D
 var _solids: Array[CollisionShape3D] = []
@@ -68,27 +78,86 @@ static func last_floor() -> String:
 	return given if not given.is_empty() and not Building.storeys(given).is_empty() else String(Building.stop_at(Finale.LAST).floor)
 
 
-## All windows of the small building but the last one, or with it.
-func light_tower(with_last: bool, seconds := 0.0) -> void:
-	var last := last_floor()
-	for id: String in FinaleTower.route():
-		if id != last:
-			tower.light(id, 1.0, seconds)
-	tower.light(last, 1.0 if with_last else 0.0, seconds)
+## Every window of the small building is out.
+func darken() -> void:
+	for level: int in FinaleTower.COUNT:
+		tower.light_level(level + FinaleTower.LOW, 0.0, 0.0)
+	tower.material.set_shader_parameter(&"star", 0.0)
+	_warm(0.0)
 
 
-## The dark window comes back, with its name beside it for a while.
-func light_last() -> void:
-	var last := last_floor()
-	tower.light(last, 1.0, 2.2, 5.0)
-	_say(last, 7.0)
+## All of them light, one after another over some seconds.
+func light_tower(seconds := 0.0) -> void:
+	var route := FinaleTower.route()
+	if whole:
+		for stop: Dictionary in Building.stops() + Building.finale():
+			if String(stop.floor) not in route:
+				route.append(String(stop.floor))
+	for i: int in route.size():
+		if seconds <= 0.0:
+			tower.light(route[i], 1.0, 0.0)
+		elif not tower.is_lit(route[i]):
+			var tween := create_tween()
+			tween.tween_interval(seconds * i / route.size())
+			tween.tween_callback(tower.light.bind(route[i], 1.0, 1.0, 0.6))
+	tower.material.set_shader_parameter(&"star", 0.6)
+	if seconds > 0.0:
+		create_tween().tween_method(_warm, 1.0, 0.0, seconds)
+	else:
+		_warm(0.0)
+
+
+## The dark window comes back, with its name beside it for a while. It is the only light there is.
+func light_last(seconds := 2.4) -> void:
+	var id := last if not last.is_empty() else last_floor()
+	tower.light(id, 2.4, seconds, 1.5 if seconds > 0.0 else 0.0)
+	var at := tower.position + Vector3.UP * tower.height_of(id) * TOWER
+	_warmth.position = at + Vector3(0, 0, -0.42)
+	_halos[0].position = at.move_toward(Vector3(0, 1.24, 7.0), 0.25) # Toward the chair.
+	_halos[1].position = Vector3(at.x, at.y, 2.0 * (Z + 0.16) - at.z) # Mirrored by the pane.
+	if seconds <= 0.0:
+		_warm(1.0)
+	else:
+		create_tween().tween_method(_warm, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE)
+	_say(id, 7.0, seconds)
+
+
+## Somewhere across the city somebody has lit a window too.
+func answer(city: City, seconds := 2.4) -> void:
+	var eye := to_global(Vector3(0, 1.24, 7.0))
+	var found: Dictionary = {}
+	for i: int in 60: # A wall that faces here, on the free side of the window.
+		var spot := to_global(Vector3(-0.35 - 0.07 * (i % 10), 0.98 - 0.05 * (i / 10), Z + 0.15))
+		var hit := city.pick(eye, (spot - eye).normalized())
+		if not hit.is_empty() and eye.distance_to(hit.point) > 120.0 and eye.distance_to(hit.point) < 5000.0 and absf((hit.point as Vector3).y - (hit.box as AABB).end.y) > 4.0:
+			found = hit
+			break
+	if found.is_empty():
+		return
+	var far := eye.distance_to(found.point)
+	_answer.global_position = (found.point as Vector3) + (eye - (found.point as Vector3)).normalized() * 3.0
+	_answer.scale = Vector3.ONE * far * 0.05
+	var set_power := func(to: float) -> void: _answer_paint.set_shader_parameter(&"power", to)
+	if seconds <= 0.0:
+		set_power.call(1.0)
+	else:
+		create_tween().tween_method(set_power, 0.0, 1.0, seconds)
+
+
+func _warm(share: float) -> void:
+	_warmth.light_energy = 0.55 * share
+	_warmth.visible = share > 0.0
+	_halo.set_shader_parameter(&"power", share)
+	for halo: MeshInstance3D in _halos:
+		halo.visible = share > 0.0
 
 
 ## The room's own light by day, and what the evening outside sends in.
-func shine(day: float) -> void:
+func shine(day: float, evening := 1.0) -> void:
 	_day.light_energy = day * 1.5
 	_day.visible = day > 0.01
-	_dusk.light_energy = (1.0 - day) * 1.1
+	_around.light_energy = lerpf(0.1, 0.45, maxf(day, evening * 0.6))
+	_dusk.light_energy = (1.0 - day) * lerpf(0.3, 1.1, evening)
 
 
 func light_lamp(on: bool, seconds := 0.0) -> void:
@@ -121,7 +190,7 @@ func _process(_delta: float) -> void:
 		return
 	# Whoever looks at a window of the small building reads whose it is.
 	var eye := get_viewport().get_camera_3d()
-	var near := eye.global_position.distance_to(tower.global_position + Vector3.UP * 0.4) < 2.4
+	var near := eye.global_position.distance_to(tower.global_position + Vector3.UP * 0.4) < 2.6
 	var id := tower.seen_from(eye.global_position, -eye.global_basis.z) if near else ""
 	if id.is_empty() or not tower.is_lit(id):
 		_name.modulate.a = move_toward(_name.modulate.a, 0.0, _delta * 2.0)
@@ -130,19 +199,19 @@ func _process(_delta: float) -> void:
 	_name.modulate.a = move_toward(_name.modulate.a, 1.0, _delta * 3.0)
 
 
-func _say(id: String, seconds: float) -> void:
+func _say(id: String, seconds: float, comes := 1.6) -> void:
 	_place_name(id)
 	_name.set_meta(&"busy", true)
 	var tween := create_tween()
-	tween.tween_property(_name, "modulate:a", 1.0, 1.6)
+	tween.tween_property(_name, "modulate:a", 1.0, comes)
 	tween.tween_interval(seconds)
 	tween.tween_property(_name, "modulate:a", 0.0, 1.6)
 	tween.tween_callback(_name.remove_meta.bind(&"busy"))
 
 
 func _place_name(id: String) -> void:
-	_name.text = FinaleTower.name_of(id)
-	_name.position = tower.position + Vector3(-0.13, tower.height_of(id) * TOWER, -0.06)
+	_name.text = FinaleTower.name_of(id) if not whole else String(Building.data().directory.get(id, Building.storeys(id)[0].name))
+	_name.position = tower.position + Vector3(-0.27, tower.height_of(id) * TOWER, -0.1)
 
 
 func _build_wall() -> void:
@@ -178,7 +247,7 @@ func _build_sashes() -> void:
 	_add_sash(self, RAIL - 0.03, HIGH - 0.02, Z + 0.18)
 	for x: float in [-0.32, 0.32]:
 		_prop.rounded(Vector3(0.12, 0.018, 0.03), 0.006, Vector3(x, LOW + 0.06, Z + 0.095), "brass", _sash)
-	var grip := _prop.handle("Open", Vector3(1.5, 0.3, 0.16), Vector3(-0.35, LOW + 0.17, Z + 0.06), func(_by: Player) -> void: open_window(not is_open), self)
+	var grip := _prop.handle("Open", Vector3(1.1, 0.3, 0.16), Vector3(-0.6, LOW + 0.17, Z + 0.06), func(_by: Player) -> void: open_window(not is_open), self)
 	opened.connect(func() -> void:
 		grip.prompt = "Close" if is_open else "Open")
 
@@ -233,15 +302,39 @@ func _build_things() -> void:
 	add_child(chair)
 	for shape: Node in chair.find_children("*", "CollisionShape3D", true, false):
 		_solids.append(shape as CollisionShape3D)
-	# The building, on the sill, so that it stands among the others outside.
-	tower.position = Vector3(0.74, LOW + 0.03, Z + 0.0)
+	# The building, before the window, so that it stands among the others outside.
+	tower.position = TOWER_AT
 	tower.scale = Vector3.ONE * TOWER
 	tower.rotation.y = PI
 	add_child(tower)
 	tower.strength = 2.6
+	_prop.cylinder(0.24, TOWER_AT.y - 0.09, Vector3(TOWER_AT.x, (TOWER_AT.y + 0.07) / 2.0, TOWER_AT.z), "pent_walnut", self)
+	_solid(Vector3(0.44, 2.0, 0.44), TOWER_AT + Vector3.UP * 0.6)
+	_warmth = _prop.lamp(TOWER_AT, WARM, 0.0, 1.9, self)
+	_warmth.light_specular = 0.0
+	# Against the window it is a dark shape, but for what comes out of its own windows and the lamp.
+	for piece: Node in tower.get_children():
+		if piece is VisualInstance3D:
+			(piece as VisualInstance3D).layers = 1 << 11
+	_warmth.light_cull_mask = 0xFFFFF & ~(1 << 11)
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.5, 1.5)
+	for paint: ShaderMaterial in [_halo, _answer_paint] as Array[ShaderMaterial]:
+		paint.shader = GLOW
+		paint.render_priority = 4
+		paint.set_shader_parameter(&"power", 0.0)
+	for i: int in 2:
+		var halo := _prop.part(quad, TOWER_AT, self)
+		halo.material_override = _halo
+		halo.scale = Vector3.ONE * (1.0 if i == 0 else 0.6)
+		_halos.append(halo)
+	_answer = _prop.part(quad, TOWER_AT, self)
+	_answer.material_override = _answer_paint
+	for halo: MeshInstance3D in [_halos[0], _halos[1], _answer] as Array[MeshInstance3D]:
+		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_name.font = Lettering.font("garamond_italic")
 	_name.font_size = 96
-	_name.pixel_size = 0.00055
+	_name.pixel_size = 0.0006
 	_name.outline_size = 10
 	_name.outline_modulate = Color(0.02, 0.03, 0.09, 0.7)
 	_name.modulate = Color(1.0, 0.86, 0.6, 0.0)
@@ -286,6 +379,11 @@ func _build_things() -> void:
 	_prop.handle("Read", Vector3(0.55, 0.24, 0.42), stand_ + Vector3(0, 0.86, 0), func(by: Player) -> void: FinalePoem.open(by), self)
 	_dusk = _prop.lamp(Vector3(0, 1.9, Z - 0.5), Color("#7f9be0"), 0.5, 4.5, self)
 	_dusk.light_specular = 0.0
+	_around = _prop.lamp(Vector3(0, 1.5, 5.6), Color("#93a3dc"), 0.1, 6.5, self)
+	_around.light_specular = 0.0
+	_around.omni_attenuation = 0.6
+	_around.light_cull_mask = 0xFFFFF & ~(1 << 11)
+	_dusk.light_cull_mask = 0xFFFFF & ~(1 << 11)
 	_day = _prop.lamp(Vector3(0, 3.6, 5.2), Color("#fff2dc"), 0.0, 9.0, self)
 
 

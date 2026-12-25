@@ -5684,7 +5684,7 @@ art/sounds/loop_finale_d95_choir.ogg,Made by tools/audio/finale_d95.py,Made for 
 art/sounds/loop_finale_d95_point.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_paradiso/tower.glb,"The building itself, small. Made by tools/finale/p94_tower.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/p95*.glb,The empty seat and the leaf round the elevator on 95. Made by tools/finale/land/p95.py,Made for Skyrise,Skyrise,Own work
-art/textures/d95/host.png,"Pictures of the figures of 95 with their relief, by tools/finale/d95_sprites.py from art/models/finale_figures",Made for Skyrise,Skyrise,Own work
+art/textures/d95/*.png,"Pictures of the figures of 95 with their relief, by tools/finale/d95_sprites.py from art/models/finale_figures",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b12*.glb,The rock and the hound of B12. Made by tools/finale/land/b12.py and b12_hound.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b12*.glb,The rock and the hound of B12. Made by tools/finale/land/b12.py and b12_hound.py. Its feast by tools/finale/b12_feast.py,Made for Skyrise,Skyrise,Own work
 data/finale/b12_movers.json,"Poses of two figures by tools/finale/b12_movers.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0

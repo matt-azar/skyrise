@@ -27,7 +27,8 @@ void vertex() {
 	n.xz = turn * n.xz;
 	vec2 away = foot.xz - near_to.xz;
 	touched = smoothstep(2.0, 0.3, length(away) + abs(near_to.y) * 0.5);
-	vec2 lean = vec2(sin(TIME * 0.8 + foot.x * 0.6), cos(TIME * 0.7 + foot.z * 0.5)) * 0.07 + normalize(away + 0.001) * touched * 0.35;
+	vec2 lean = vec2(sin(TIME * 0.8 + foot.x * 0.6), cos(TIME * 0.7 + foot.z * 0.5)) * 0.07 + normalize(away + 0.001) * touched * 0.35
+			+ (vec2(dice(foot.xz), dice(foot.zx + 3.0)) - 0.5) * 0.5;
 	at = foot + p * size;
 	at.xz += lean * p.y * p.y * size;
 	facing = n;
@@ -43,12 +44,19 @@ void fragment() {
 	}
 	vec3 n = normalize(facing);
 	n *= sign(dot(n, eye - at));
-	float turned = dot(n, normalize(vec3(0.1, 0.9, 0.0) + normalize(MIDDLE + vec3(0.0, 6.0, 0.0) - at))) * 0.5 + 0.5;
-	float kind = fract(mine.z * 17.0);
-	vec3 petal = kind < 0.3 ? vec3(0.95, 0.045, 0.06) : kind < 0.62 ? vec3(1.5, 1.35, 1.15) : kind < 0.8 ? vec3(1.3, 0.42, 0.42) : kind < 0.92 ? vec3(1.4, 0.8, 0.16) : vec3(0.12, 0.26, 1.0);
-	// The points' colors: r how open, g how much of it is petal, b how much is its heart.
-	vec3 color = mix(vec3(0.035, 0.12, 0.07), petal, tone.g);
-	color = mix(color, vec3(2.0, 1.3, 0.35), tone.b);
-	color *= mix(vec3(0.12, 0.16, 0.42), vec3(1.25, 1.15, 0.98), turned * tone.r) * (1.0 + touched * 1.6);
-	ALBEDO = mix(LAPIS * (0.15 + 0.5 * turned * tone.r) + petal * tone.g * 0.012, color, smoothstep(0.0, 0.3, glory));
+	vec3 light = normalize(vec3(0.0, 0.7, 0.0) + normalize(MIDDLE + vec3(0.0, 8.0, 0.0) - at));
+	float front = dot(n, light) * 0.5 + 0.5;
+	float through = smoothstep(0.1, -0.9, dot(n, light)); // The light is on the other side of the petal.
+	float hue = fract(mine.z * 17.0);
+	vec3 petal = hue < 0.24 ? vec3(0.92, 0.05, 0.05) : hue < 0.62 ? vec3(1.35, 1.2, 1.0) : hue < 0.8 ? vec3(1.3, 0.5, 0.42) : hue < 0.92 ? vec3(1.35, 0.78, 0.18) : vec3(0.16, 0.28, 1.0);
+	// The points' colors: r how open, g how much of it is petal, b how much is its heart, a how thin.
+	float vein = smoothstep(0.0, 0.35, abs(fract(UV.x * 5.0 + 0.5) - 0.5)) * 0.14 + 0.86;
+	vec3 throat = mix(petal * vec3(1.0, 0.8, 0.4) + vec3(0.12, 0.1, 0.0), petal, smoothstep(0.05, 0.55, UV.y));
+	vec3 color = mix(vec3(0.05, 0.15, 0.06), throat * vein, tone.g);
+	color = mix(color, vec3(1.8, 1.15, 0.3), tone.b);
+	float l = front * front * tone.r;
+	vec3 lit = color * mix(vec3(0.10, 0.13, 0.32), vec3(1.2, 1.1, 0.94), l);
+	lit += mix(vec3(0.16, 0.3, 0.05), petal * petal + petal * 0.25, tone.g) * through * mix(0.25, 0.75, tone.a);
+	lit *= 1.0 + touched * 1.2;
+	ALBEDO = mix(LAPIS * (0.12 + 0.4 * l), lit, smoothstep(0.0, 0.3, glory));
 }
