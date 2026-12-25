@@ -52,3 +52,9 @@ float sunlight(vec3 at, float bias, int fineness) {
 	}
 	return reached;
 }
+
+// The same for a surface. One that the light only grazes would shade itself in streaks, so it is asked farther off.
+float sunlight_on(vec3 at, vec3 n, float onto) {
+	float graze = 1.0 - clamp(onto, 0.0, 1.0);
+	return sunlight(at + n * (0.03 + 0.10 * graze * graze), 0.05 + 0.16 * graze, 1) * smoothstep(0.02, 0.24, onto);
+}

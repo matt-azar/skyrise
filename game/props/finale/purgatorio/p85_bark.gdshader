@@ -14,20 +14,34 @@ uniform float depth = 1.2;
 uniform float mossy = 0.35;
 uniform float wet_below = -99.0; // Darker under this height, from the floor.
 uniform float grow = 9.0;
+uniform bool many = false; // Each has its own time, in INSTANCE_CUSTOM.
 
 varying vec3 at;
 varying vec3 facing;
 varying float fresh;
+varying float unborn;
 
 void vertex() {
 	float size = smoothstep(0.0, 0.30, grow * 1.32 - UV2.x);
+	unborn = grow < 8.0 && size < 0.002 ? 1.0 : 0.0;
+	if (grow < 8.0) { // Slender at first.
+		size *= mix(0.2, 1.0, smoothstep(0.10, 0.62, grow));
+	}
 	VERTEX -= NORMAL * UV2.y * (1.0 - size) * step(grow, 8.0);
 	fresh = grow > 8.0 ? 0.0 : 1.0 - size;
+	if (many && grow < 8.0) {
+		size = smoothstep(0.0, 0.09, grow - INSTANCE_CUSTOM.w);
+		VERTEX *= size;
+		fresh = 1.0 - size;
+	}
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 
 void fragment() {
+	if (unborn > 0.0) {
+		discard;
+	}
 	vec3 paint = texture(bark_color, UV).rgb;
 	paint = mix(paint, vec3(dot(paint, vec3(0.33))), gray) * tint * bright;
 	vec3 bump = texture(bark_normal, UV).xyz;

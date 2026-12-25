@@ -112,11 +112,247 @@
 		"level": 85,
 		"finale": true,
 		"at": [
-			-6.5,
+			-4.6,
 			1.67,
-			-21.0
+			-22.6
 		],
-		"yaw": -46.5,
-		"pitch": 7.8
+		"yaw": -44.6,
+		"pitch": 12.2
+	},
+	{
+		"name": "purgatorio_6_offered",
+		"level": 85,
+		"finale": true,
+		"at": [
+			0.38,
+			1.67,
+			-9.053
+		],
+		"yaw": -168.5,
+		"pitch": 0.3,
+		"as_player": true
+	},
+	{
+		"name": "purgatorio_6_rises",
+		"level": 85,
+		"finale": true,
+		"at": [
+			9.48,
+			1.67,
+			-10.753
+		],
+		"yaw": 129.5,
+		"pitch": 25.4
+	},
+	{
+		"name": "purgatorio_6_plant_dig",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"dig"
+		]
+	},
+	{
+		"name": "purgatorio_6_plant_lay",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"lay"
+		]
+	},
+	{
+		"name": "purgatorio_6_plant_close",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"close"
+		]
+	},
+	{
+		"name": "purgatorio_6_plant_pour",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"pour"
+		]
+	},
+	{
+		"name": "purgatorio_6_plant_hand",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"hand"
+		]
+	},
+	{
+		"name": "purgatorio_6_grow_6",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"grow",
+			0.06
+		]
+	},
+	{
+		"name": "purgatorio_6_grow_22",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"grow",
+			0.22
+		]
+	},
+	{
+		"name": "purgatorio_6_grow_45",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"grow",
+			0.45
+		]
+	},
+	{
+		"name": "purgatorio_6_grow_80",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"grow",
+			0.8
+		]
+	},
+	{
+		"name": "purgatorio_6_grow_90",
+		"level": 85,
+		"finale": true,
+		"at": [
+			7.139,
+			1.67,
+			13.931
+		],
+		"yaw": 0,
+		"pitch": 0,
+		"station": "Generated/Props/Act/Station",
+		"use": true,
+		"call": [
+			"show_at",
+			"grow",
+			0.9
+		]
+	},
+	{
+		"name": "purgatorio_6_done_ring",
+		"level": 85,
+		"finale": true,
+		"at": [
+			-1.461,
+			1.67,
+			5.131
+		],
+		"yaw": -135.7,
+		"pitch": 21.0,
+		"done": true
+	},
+	{
+		"name": "purgatorio_6_done_stair",
+		"level": 85,
+		"finale": true,
+		"at": [
+			2.739,
+			1.67,
+			9.731
+		],
+		"yaw": -130.0,
+		"pitch": 13.2,
+		"done": true
 	}
 ]

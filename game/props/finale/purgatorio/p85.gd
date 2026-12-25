@@ -12,7 +12,7 @@ const LEAF_SHADER := preload("res://game/props/finale/purgatorio/p85_leaf.gdshad
 const BARK_SHADER := preload("res://game/props/finale/purgatorio/p85_bark.gdshader")
 const STONE_SHADER := preload("res://game/props/finale/purgatorio/p85_stone.gdshader")
 const FRUIT_SHADER := preload("res://game/props/finale/purgatorio/p85_fruit.gdshader")
-const MARBLE := Color("#e6dccb")
+const MARBLE := Color("#c9b699")
 const FRUITS := {
 	"apple": {"skin": Color("#c9b13a"), "blush": Color("#a81c10"), "streaks": 1.0, "gloss": 0.5},
 	"orange": {"skin": Color("#e08a1c"), "blush": Color("#d9660c"), "streaks": 0.0, "gloss": 0.35, "pores": 0.12},
@@ -25,6 +25,7 @@ static var _data: Dictionary = {}
 static var _maps: Dictionary[String, ImageTexture] = {}
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _materials: Array[WeakRef] = []
+static var _grown := 0.0
 
 
 static func data() -> Dictionary:
@@ -52,6 +53,7 @@ static func forget() -> void:
 	_meshes.clear()
 	_materials.clear()
 	_data.clear()
+	_grown = 0.0
 
 
 ## A material whose shader includes p85_sun.gdshaderinc.
@@ -77,11 +79,13 @@ static func give_sun(made: ShaderMaterial, floor_: Node3D) -> void:
 	made.set_shader_parameter(&"sun_way", place(data().sun))
 	made.set_shader_parameter(&"sun_u", place(data().sun_u))
 	made.set_shader_parameter(&"sun_v", place(data().sun_v))
+	made.set_shader_parameter(&"grown", _grown)
 	_materials.append(weakref(made))
 
 
 ## The shadow of the tree that the player planted, from 0 to 1, on everything.
 static func cast_grown(share: float) -> void:
+	_grown = share
 	for held: WeakRef in _materials:
 		var made := held.get_ref() as ShaderMaterial
 		if made != null:

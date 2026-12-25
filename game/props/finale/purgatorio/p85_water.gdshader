@@ -62,7 +62,7 @@ void fragment() {
 	ALBEDO = vec3(0.0);
 	EMISSION = body + sky * fresnel + finale_key_a_color.rgb * glint * seen;
 	float bank = flows > 0.5 ? smoothstep(0.0, 0.16, UV.x) * smoothstep(1.0, 0.84, UV.x) : 1.0;
-	ALPHA = clamp(mix(0.62, 0.96, fresnel) + glint * 0.3, 0.0, 1.0) * bank * amount;
+	ALPHA = clamp(mix(0.80, 0.97, fresnel) + glint * 0.3, 0.0, 1.0) * bank * amount;
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	ROUGHNESS = 0.05;
 	SPECULAR = 0.2;

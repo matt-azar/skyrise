@@ -25,7 +25,7 @@ void vertex() {
 	int cell = int(INSTANCE_CUSTOM.x + 0.5);
 	vec4 box = CELLS[cell];
 	float out_ = smoothstep(0.0, 0.05, grow - INSTANCE_CUSTOM.w) * smoothstep(0.0, 0.03, ends - INSTANCE_CUSTOM.w * 0.08);
-	out_ *= step(bare, fract(INSTANCE_CUSTOM.z * 7.31));
+	out_ *= smoothstep(bare - 0.12, bare, fract(INSTANCE_CUSTOM.z * 7.31) + 0.0001);
 	cell_uv = (vec2(float(cell % 4), float(cell / 4)) + mix(box.xy, box.zw, UV)) * 0.25;
 	vec3 p = VERTEX * vec3(box.z - box.x, box.w - box.y, box.w - box.y) * larger * out_;
 	vec3 origin = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;

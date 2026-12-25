@@ -242,7 +242,7 @@ def far(p):
     d = (r - out) * 0.75
     d = rough(p, d, 6.5, 30.0, 83, 4, beds=9.0)
     # Hollow where the near models are.
-    hole = np.maximum(np.maximum(np.abs(np.arctan2(z, MIDDLE_X - x)) * 104 - 37.5, 97 - 12 - r), np.maximum(-13.0 - y, y - 23.0))
+    hole = np.maximum(np.maximum(np.abs(np.arctan2(z, MIDDLE_X - x)) * 104 - 35.0, 97 - 12 - r), np.maximum(-11.5 - y, y - 20.0))
     return np.maximum(d, -hole)
 
 
@@ -258,6 +258,6 @@ if __name__ == "__main__":
     if "ground" in wanted:
         carve("p85_ground", lambda p: np.maximum(land(p), is_ground(p)), ((-17, -1.5, -31), (13, 1.1, 32)), cell=0.13, keys=keys, faces=110000, solid=60000, chunk=12, paint=paint, stands=crowns)
     if "cliff" in wanted:
-        carve("p85_cliff", lambda p: np.maximum(land(p), -is_ground(p, -0.35)), ((-20, -16, -42), (24, 25, 42)), cell=0.24, keys=keys, faces=170000, solid=60000, chunk=20, paint=paint, stands=crowns)
+        carve("p85_cliff", lambda p: np.maximum(land(p), -is_ground(p, -0.35)), ((-20, -16, -42), (24, 25, 42)), cell=0.24, keys=keys, faces=140000, solid=60000, chunk=20, paint=paint, stands=crowns)
     if "far" in wanted:
-        carve("p85_far", far, ((-150, -206, -260), (125, 120, 260)), cell=3.6, keys=keys, faces=50000, solid=300, chunk=130, paint=far_paint)
+        carve("p85_far", far, ((-150, -206, -260), (125, 120, 260)), cell=3.6, keys=keys, faces=60000, solid=300, chunk=130, paint=far_paint)

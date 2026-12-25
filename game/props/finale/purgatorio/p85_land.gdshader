@@ -21,6 +21,8 @@ uniform sampler2D marble : source_color, repeat_enable, filter_linear_mipmap_ani
 uniform float paving = 0.0; // Slabs trodden flat, which are in rock_color, rather than cliff.
 uniform float distant = 0.0; // The far mountain: wide shapes only, and no picture of the sun.
 
+uniform vec3 hollow = vec3(0.0); // A round hole: x, z and radius. The open earth lies in it.
+
 varying vec3 place;
 varying vec3 facing;
 
@@ -38,6 +40,9 @@ void fragment() {
 	vec3 w = pow(abs(n), vec3(5.0));
 	w /= w.x + w.y + w.z;
 	vec3 p = (place - sun_origin);
+	if (hollow.z > 0.0 && distance(p.xz, hollow.xy) < hollow.z) {
+		discard;
+	}
 	vec3 q = p / meters;
 	vec3 near = three(marble, q * 0.8, w);
 	float wide = dot(three(marble, q.zxy * 0.17 + 0.37, w.zxy), vec3(0.333));
@@ -67,7 +72,10 @@ void fragment() {
 	turf = turf * (0.55 + turf_wide * 1.6) * second_tint.rgb;
 	color = mix(color, turf, second);
 	float open = COLOR.r;
-	float seen = distant > 0.5 ? COLOR.g : sunlight(place + n * 0.03, 0.05, 1);
+	float seen = distant > 0.5 ? COLOR.g : sunlight_on(place, n, dot(n, sun_way));
+	if (distant < 0.5) { // Grass is lit even where the ground is nearly level.
+		seen = mix(seen, sunlight(place + n * 0.05, 0.08, 1), second);
+	}
 	float onto = clamp((dot(bent, sun_way) + 0.06) / 1.06, 0.0, 1.0);
 	// Grass stands up and catches the low sun that the ground would not.
 	onto = mix(onto, 0.34 + 0.4 * onto, second * (1.0 - distant * 0.5));
@@ -81,5 +89,10 @@ void fragment() {
 	SPECULAR = 0.25;
 	AO = open;
 	AO_LIGHT_AFFECT = 0.5;
-	EMISSION = color * light + finale_key_a_color.rgb * glint;
+	vec3 lit = color * light + finale_key_a_color.rgb * glint;
+	if (distant > 0.5) { // Air lies before the far mountain, gold where the sun stands in it.
+		float far = distance(place, CAMERA_POSITION_WORLD);
+		lit = mix(lit, finale_sky.rgb * 0.55 + finale_key_a_color.rgb * 0.09, 0.62 * (1.0 - exp(-far / 90.0)));
+	}
+	EMISSION = lit;
 }

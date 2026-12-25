@@ -17,6 +17,8 @@ var leaves: Dictionary[String, ShaderMaterial] = {} ## By kind.
 var fruit: Dictionary[String, ShaderMaterial] = {}
 var begging: Array[MeshInstance3D] = []
 var pool: ShaderMaterial
+var forese: MeshInstance3D
+var basins: Array[ShaderMaterial] = [] ## The water in each.
 
 var _data: Dictionary
 
@@ -51,6 +53,15 @@ func _exit_tree() -> void:
 	P85.forget()
 
 
+## Takes part of the leaves and fruit of a tree away, from 0 to 1.
+func bare(kind: String, share: float) -> void:
+	for id: String in [kind, kind + "_far"]:
+		if leaves.has(id):
+			leaves[id].set_shader_parameter(&"bare", share)
+		if fruit.has(id):
+			fruit[id].set_shader_parameter(&"bare", share * 0.8)
+
+
 func _light_land() -> void:
 	var ground := FinaleGround.of(self)
 	for model: String in ["p85_ground", "p85_cliff", "p85_far"]:
@@ -58,6 +69,8 @@ func _light_land() -> void:
 		made.set_shader_parameter(&"marble", load("res://art/textures/hotel_marble_cream/color.jpg"))
 		made.set_shader_parameter(&"paving", 1.0 if model == "p85_ground" else 0.0)
 		made.set_shader_parameter(&"distant", 1.0 if model == "p85_far" else 0.0)
+		if model == "p85_ground":
+			made.set_shader_parameter(&"hollow", Vector3(_data.ring[0], _data.ring[2], 2.1))
 		P85.give_sun(made, self)
 
 
@@ -145,6 +158,17 @@ func _set_marble() -> void:
 	for basin: Array in _data.basins:
 		P85.carved("basin", white, self, P85.turned(P85.place(basin), basin[3]))
 		_post(P85.place(basin), 0.5, 1.0)
+		var water := P85.material(WATER, self, {"middle": P85.place(basin), "deep": Color("#3c5148")})
+		var disc := CylinderMesh.new()
+		disc.top_radius = 0.545
+		disc.bottom_radius = 0.545
+		disc.height = 0.002
+		disc.rings = 0
+		disc.radial_segments = 24
+		disc.cap_bottom = false
+		P85.shown(disc, water, self, Transform3D(Basis.IDENTITY, P85.place(basin) + Vector3.UP * 0.885))
+		basins.append(water)
+	P85.carved("dial", white, self, P85.turned(P85.place(_data.dial), 0.0), self)
 	P85.carved("bench", white, self, P85.turned(P85.place(_data.bench), _data.bench[3]), self)
 
 
@@ -156,15 +180,22 @@ func _pour() -> void:
 	var runs := P85.material(WATER, self, {"flows": 1.0})
 	for i: int in 3:
 		P85.shown(P85.mesh("rills", "rill_%d" % i), runs, self)
+		P85.add_solid(self, P85.mesh("rills", "over_%d" % i), Transform3D.IDENTITY)
+	var rising := P85Rising.new()
+	rising.position = P85.place(_data.tree)
+	add_child(rising)
+	rising.build(self, P85.place(_data.mouth) - P85.place(_data.tree))
 
 
 func _stand_people() -> void:
-	var pale := P85.marble(self, Color("#e9e0d1"), 0.5, {"weather": 0.22, "veins": 0.3})
+	var pale := P85.marble(self, Color("#d3bd9b"), 0.55, {"weather": 0.2, "veins": 0.3})
 	for one: Array in _data.begging:
 		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
 		begging.append(P85.shown(FinaleFigures.mesh(one[0]), pale, self, at))
 		_post(at.origin, 0.3, 1.7)
-	var gray := P85.marble(self, Color("#d6cbb9"), 0.62, {"weather": 0.55, "veins": 0.4})
+	forese = P85.shown(FinaleFigures.mesh("p85_forese"), P85.marble(self, Color("#d3bd9b"), 0.55, {"weather": 0.12, "veins": 0.3}), self, P85.turned(P85.place(_data.forese), _data.forese[3]))
+	_post(P85.place(_data.forese), 0.3, 1.7)
+	var gray := P85.marble(self, Color("#bba785"), 0.66, {"weather": 0.55, "veins": 0.4})
 	var places: Dictionary[String, Array] = {}
 	for one: Array in _data.crowd:
 		var at := P85.turned(Vector3(one[1], one[2], one[3]), one[4], one[5])
@@ -186,6 +217,8 @@ func _sun_on_others() -> void:
 		if made != null and made.shader == FinaleFigures.STONE:
 			made.shader = P85.STONE_SHADER
 			P85.give_sun(made, self)
+			var was: Color = made.get_shader_parameter(&"color")
+			made.set_shader_parameter(&"color", Color(was.r * 0.86, was.g * 0.81, was.b * 0.72))
 
 
 func _post(at: Vector3, radius: float, high: float) -> void:

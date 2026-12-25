@@ -297,6 +297,45 @@ def small_shapes():
     write("earth", {"earth": [p, unit(n), None, None, np.ones((len(p), 4)), f]})
 
 
+def small_beasts():
+    """A bird of the evening and a bee. Green in the colors is how far out on a wing, blue the breast."""
+    def body(rows_, sides):
+        """Rings round a line along Z: z, y, half width, half height, darkness, breast."""
+        p, c = [], []
+        for z, y, w, h, dark, breast in rows_:
+            for k in range(sides):
+                a = 2 * np.pi * k / sides
+                p.append([np.cos(a) * w, y + np.sin(a) * h, z])
+                c.append([dark, 0, breast * np.clip(0.4 - np.sin(a), 0, 1), 1])
+        i = np.arange(len(rows_) - 1)[:, None] * sides + np.arange(sides)
+        j = np.arange(len(rows_) - 1)[:, None] * sides + (np.arange(sides) + 1) % sides
+        return np.array(p, float), np.array(c, float), np.concatenate([np.stack([i, j, j + sides], -1).reshape(-1, 3), np.stack([i, j + sides, i + sides], -1).reshape(-1, 3)])
+
+    def finish(parts):
+        p, c, f, count = [], [], [], 0
+        for a, b, g in parts:
+            p.append(a), c.append(b), f.append(g + count)
+            count += len(a)
+        p, c, f = np.concatenate(p), np.concatenate(c), np.concatenate(f)
+        cross = np.cross(p[f[:, 1]] - p[f[:, 0]], p[f[:, 2]] - p[f[:, 0]])
+        n = np.zeros_like(p)
+        for k in range(3):
+            np.add.at(n, f[:, k], cross)
+        return [p, unit(n + [0, 1e-9, 0]), None, None, c, f]
+
+    bird = [(-0.150, 0.010, 0.010, 0.002, 0.8, 0), (-0.085, 0.004, 0.014, 0.006, 0.9, 0), (-0.060, 0.000, 0.021, 0.017, 1, 0.3), (-0.025, -0.004, 0.032, 0.031, 1, 0.7), (0.012, 0.000, 0.034, 0.034, 1, 1), (0.040, 0.012, 0.027, 0.029, 1, 1),
+            (0.055, 0.024, 0.021, 0.022, 1, 1), (0.072, 0.032, 0.021, 0.021, 1, 0.8), (0.088, 0.031, 0.014, 0.014, 1, 0.3), (0.096, 0.029, 0.005, 0.005, 0.35, 0), (0.114, 0.026, 0.001, 0.001, 0.3, 0)]
+    wings = []
+    for side in (-1, 1):
+        p = [[0.022, 0.016, 0.030], [0.024, 0.014, -0.045], [0.085, 0.020, 0.040], [0.090, 0.014, -0.055], [0.150, 0.018, 0.018], [0.145, 0.012, -0.050], [0.200, 0.014, -0.030]]
+        reach = [0, 0, 0.45, 0.45, 0.8, 0.8, 1]
+        f = np.array([[0, 2, 1], [1, 2, 3], [2, 4, 3], [3, 4, 5], [4, 6, 5]])
+        wings.append((np.array(p) * [side, 1, 1], np.array([[1 - 0.35 * r, max(r, 0.02), 0, 1] for r in reach]), f if side > 0 else f[:, ::-1]))
+    bee = [(-0.0075, 0, 0.0006, 0.0006, 0.3, 0), (-0.004, 0, 0.0030, 0.0030, 0.35, 1), (0.001, 0, 0.0030, 0.0030, 1, 1), (0.0045, 0, 0.0026, 0.0026, 0.5, 1), (0.007, 0, 0.0004, 0.0004, 0.3, 0)]
+    small = [(np.array([[0, 0.002, 0.002], [side * 0.0105, 0.005, 0.0015], [side * 0.009, 0.004, -0.005]]), np.array([[1, 0, 0, 1], [1, 1, 0, 1], [1, 1, 0, 1]], float), np.array([[0, 1, 2]])) for side in (-1, 1)]
+    write("beasts", {"bird": finish([body(bird, 9)] + wings), "bee": finish([body(bee, 5)] + small)})
+
+
 def tuft(blades, bends, wide, thick):
     """Blades of grass that lean apart. Red in the colors is how far up."""
     dice = np.random.default_rng(3)
@@ -375,6 +414,14 @@ def waters():
         cross = np.cross(p[f[:, 1]] - p[f[:, 0]], p[f[:, 2]] - p[f[:, 0]])
         f = np.where(cross[:, 1:2] < 0, f[:, ::-1], f)
         uv = np.stack([np.broadcast_to(across * 0.5 + 0.5, (rows_, 4)).reshape(-1), np.repeat(far, 4)], 1)
+        # What the feet stand on, level with both banks, so that nobody is caught in a rill.
+        banks = [np.stack([x + side[:, 0] * w, np.zeros(len(q)), z + side[:, 1] * w], 1) for w in (-0.46, 0.46)]
+        for bank in banks:
+            bank[:, 1] = land.ground(*land.back(bank[:, 0], bank[:, 2])) + 0.004
+        n_ = len(q)
+        k = np.arange(n_ - 1)
+        over = np.concatenate([np.stack([k, k + 1, k + n_ + 1], 1), np.stack([k, k + n_ + 1, k + n_], 1)])
+        parts[f"over_{i}"] = [np.concatenate(banks), np.broadcast_to([0.0, 1, 0], (n_ * 2, 3)).copy(), None, None, np.ones((n_ * 2, 4)), np.concatenate([over, over[:, ::-1]])]
         parts[f"rill_{i}"] = [p, np.broadcast_to([0.0, 1, 0], p.shape).copy(), uv, None, np.ones((len(p), 4)), f]
     write("rills", parts)
 
@@ -388,7 +435,7 @@ THINGS = {
     "bench": lambda: carved("bench", bench, (-1.02, -0.1, -0.34), (1.02, 0.52, 0.34), 0.013, 6000, solid=300),
     "hollow": lambda: carved("hollow", hollow, (-1.0, -0.35, -1.0), (1.0, 2.2, 1.0), 0.018, 20000, comb_paint, solid=1500),
     "shell": lambda: carved("shell", shell, (-0.2, -0.08, -0.12), (0.2, 0.08, 0.14), 0.0035, 3500, solid=50),
-    "small": small_shapes, "waters": waters,
+    "small": small_shapes, "beasts": small_beasts, "waters": waters,
 }
 
 if __name__ == "__main__":
