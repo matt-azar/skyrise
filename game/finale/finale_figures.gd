@@ -15,8 +15,8 @@ const LOOKS: Dictionary[String, Dictionary] = {
 	"ash": {"color": "#5b5752", "roughness": 0.95, "veins": 0.0, "marks": 0.6, "pits": 0.9, "wear": 0.7, "grime": 0.9, "through": 0.05, "dust": Color(0.62, 0.6, 0.57, 0.5)},
 	"marble": {"color": "#d9d3c8", "roughness": 0.42, "veins": 0.6, "marks": 0.25, "pits": 0.15, "wear": 0.25, "grime": 0.55, "through": 0.35, "dust": Color(0.6, 0.57, 0.5, 0.12)},
 	"limestone": {"color": "#b7a88c", "roughness": 0.9, "veins": 0.05, "marks": 0.8, "pits": 0.9, "wear": 0.4, "grime": 0.75, "through": 0.12, "dust": Color(0.24, 0.27, 0.14, 0.45)},
-	"bronze": {"color": "#6b4a2a", "roughness": 0.45, "metal": 0.85, "veins": 0.0, "marks": 0.35, "pits": 0.35, "wear": 1.0, "grime": 0.8, "through": 0.0, "dust": Color(0.4, 0.38, 0.3, 0.1), "patina": Color(0.22, 0.42, 0.35, 0.8)},
-	"gilt": {"color": "#c9973f", "roughness": 0.34, "metal": 0.95, "veins": 0.0, "marks": 0.2, "pits": 0.3, "wear": 0.6, "grime": 0.85, "through": 0.0, "dust": Color(0.3, 0.2, 0.12, 0.12), "patina": Color(0.16, 0.08, 0.04, 0.35)},
+	"bronze": {"color": "#4d3622", "roughness": 0.42, "metal": 0.85, "veins": 0.0, "marks": 0.35, "pits": 0.35, "wear": 1.0, "grime": 0.8, "through": 0.0, "dust": Color(0.4, 0.38, 0.3, 0.1), "patina": Color(0.21, 0.34, 0.29, 0.85)},
+	"gilt": {"color": "#b57d38", "roughness": 0.34, "metal": 0.95, "veins": 0.0, "marks": 0.2, "pits": 0.3, "wear": 0.6, "grime": 0.85, "through": 0.0, "dust": Color(0.3, 0.2, 0.12, 0.12), "patina": Color(0.16, 0.08, 0.04, 0.35)},
 	"ice": {"color": "#8fb4c4", "roughness": 0.22, "veins": 0.5, "marks": 0.3, "pits": 0.25, "wear": 0.6, "grime": 0.25, "through": 0.7, "shine": 0.25, "dust": Color(0.85, 0.92, 0.97, 0.6)},
 }
 

@@ -202,23 +202,10 @@ def comb(mesh, body, posed, tonsure=False):
         still.rest = rest
         at, turned = body.at, body.turned
         body.at, body.turned = {"head": body.head("head")}, {"head": np.eye(3)}
-        body.combed = sculpt.locks(body, still, "tonsure" if tonsure else "short", None, 3)
+        body.combed = sculpt.locks(body, still, "tonsure" if tonsure else "short", None, 3).simplify_quadric_decimation(face_count=1800)
         body.at, body.turned = at, turned
     hair = body.combed
     return trimesh.Trimesh(body.at["head"] + (hair.vertices - body.head("head")) @ body.turned["head"].T, hair.faces, process=False)
-
-
-def shade(mesh, others):
-    """How open the surface is at each point, from 0 to 1, by looking for surfaces a little way out."""
-    points = np.concatenate([m.vertices for m in others] + [m.triangles_center for m in others])
-    normals = np.concatenate([m.vertex_normals for m in others] + [m.face_normals for m in others])
-    tree = cKDTree(points)
-    open_ = np.ones(len(mesh.vertices))
-    for reach, amount in ((0.012, 0.25), (0.03, 0.3), (0.07, 0.3), (0.15, 0.25)):
-        p = mesh.vertices + mesh.vertex_normals * reach
-        far, near = tree.query(p)
-        open_ -= amount * np.clip(1 - far / reach, 0, 1) * 1.25
-    return np.clip(open_, 0.12, 1) ** 1.2
 
 
 def suits(how, dice):
@@ -259,7 +246,7 @@ def carve(name, how):
         posed[:, 1] -= low
         for joint in body.at.values():
             joint[1] -= low
-    pieces, drapes = [skin, balls], []
+    pieces, drapes, hair = [skin, balls], [], None
     cloths = how.get("cloth", [])
     cloths = cloths if isinstance(cloths, list) else [cloths]
     if cloths:
@@ -282,38 +269,58 @@ def carve(name, how):
             far, _ = cover.query(m.vertices + m.vertex_normals * GAP * 1.6)
             m.update_faces(~(far < 0.014)[m.faces].all(1))
             m.remove_unreferenced_vertices()
-    pieces += drapes + [thing(body) for thing in how.get("add", [])]
-    pieces = [m for m in pieces if len(m.faces)]
+    for thing in how.get("add", []):
+        added = thing(body)
+        if added.volume < 0: # Inside out.
+            added.invert()
+        drapes.append(added)
+    kinds = [(m, m is hair, False) for m in pieces] + [(m, False, True) for m in drapes]
+    kinds = [one for one in kinds if len(one[0].faces)]
+    pieces = [one[0] for one in kinds]
+    of_hair, thin = (np.concatenate([np.full(len(one[0].faces), one[i]) for one in kinds]) for i in (1, 2))
     whole = trimesh.util.concatenate([trimesh.Trimesh(m.vertices, m.faces, process=False) for m in pieces])
-    tone = shade(whole, [whole])
+    sheet = np.zeros(len(whole.vertices), bool)
+    sheet[whole.faces[thin].ravel()] = True
+    tone = shade(whole, [whole], sheet)
     cut = how.get("cut", {})
     # Nobody will see what no light finds, such as the inside of a shut mouth.
-    keep = (np.asarray(tone)[:, 0][whole.faces] > 0.05).any(1)
+    keep = (np.asarray(tone)[:, 0][whole.faces] > 0.041).any(1) | thin
     whole.update_faces(keep)
+    of_hair = of_hair[keep]
     if cut:
         keep = np.ones(len(whole.faces), bool)
         for key, y in cut.items():
             height = whole.vertices[whole.faces][:, :, 1]
             keep &= (height.max(1) > y) if key == "above" else (height.min(1) < y)
         whole.update_faces(keep)
+        of_hair = of_hair[keep]
     sink = np.array([0, how.get("sink", 0), 0])
     whole.vertices = whole.vertices - sink
     places = [(body.at["head"] + body.turned["head"] @ np.array([0, 0.075, 0.03]) - sink, 0.15, 2.7)]
     places += [(body.at["wrist" + mark] * 0.3 + body.at["finger3-1" + mark] * 0.7 - sink, 0.10, 1.5) for mark in (".L", ".R")]
     lens = sculpt.Lens(places)
+    lens.of_hair = of_hair # Which faces are hair.
+    lens.favor = how.get("favor", 1.0) # How far the face and hands are finer than the rest.
     ahead = body.turned["head"] @ np.array([0, 0, 1.0])
     lens.yaw = float(np.degrees(np.arctan2(ahead[0], ahead[2]))) # Which way it looks.
     return whole, tone, lens
 
 
-def shade(mesh, others):
-    """What each point knows of the light: how open it is (from 0 to 1), which way, and how raised it is (-1 to 1)."""
+def shade(mesh, others, sheet=None):
+    """What each point knows of the light: how open it is (from 0 to 1), which way, and how raised it is (-1 to 1).
+    Where `sheet` is true, as on cloth, it is the more open of its two sides."""
     p, faces = np.concatenate([m.vertices for m in others]), []
     count = 0
     for m in others:
         faces.append(m.faces + count)
         count += len(m.vertices)
-    open_, way = sculpt.daylight(mesh.vertices, mesh.vertex_normals, p, np.concatenate(faces))
+    faces = np.concatenate(faces)
+    open_, way = sculpt.daylight(mesh.vertices, mesh.vertex_normals, p, faces)
+    if sheet is not None and sheet.any():
+        behind, back = sculpt.daylight(mesh.vertices[sheet], -mesh.vertex_normals[sheet], p, faces)
+        better = behind > open_[sheet]
+        open_[sheet] = np.where(better, behind, open_[sheet])
+        way[sheet] = np.where(better[:, None], back, way[sheet])
     raised = sculpt.shape_of(mesh.vertices, mesh.faces)
     open_ = np.clip(open_ * (1 + 0.45 * np.minimum(raised, 0)), 0.04, 1)
     return Tone(np.column_stack([open_, way, raised]))
@@ -333,13 +340,18 @@ def gray_of(tone):
 
 def thinned(whole, tone, lens, want):
     if want > 700:
-        want = min(int(want * np.interp(want, [700, 1300, 2000, 4500, 9000, 16000], [1.0, 1.7, 2.3, 2.2, 1.9, 1.6])), 26000)
+        want = min(int(want * np.interp(want, [700, 800, 2000, 4500, 9000, 16000], [1.0, 1.7, 2.3, 2.3, 1.9, 1.6])), 26000)
+    thin = whole
     if len(whole.faces) > want:
-        big = trimesh.Trimesh(lens.swell(whole.vertices), whole.faces, process=False)
-        thin = big.simplify_quadric_decimation(face_count=want)
-        thin = trimesh.Trimesh(lens.shrink(thin.vertices), thin.faces, process=False)
-    else:
-        thin = whole
+        # Hair is so finely cut that it would take most of them.
+        hair = whole.submesh([np.flatnonzero(lens.of_hair)], append=True, repair=False) if lens.of_hair.any() else None
+        for_hair = min(int(want * np.interp(want, [700, 3000, 9000], [0.13, 0.24, 0.32])), len(hair.faces)) if hair is not None else 0
+        rest = whole.submesh([np.flatnonzero(~lens.of_hair)], append=True, repair=False)
+        near = lens.eased(np.interp(want, [900, 4000, 9000], [0.12, 0.6, 1.0]) * lens.favor)
+        rest = trimesh.Trimesh(near.swell(rest.vertices), rest.faces, process=False).simplify_quadric_decimation(face_count=want - for_hair)
+        thin = trimesh.Trimesh(near.shrink(rest.vertices), rest.faces, process=False)
+        if hair is not None:
+            thin = trimesh.util.concatenate([thin, hair.simplify_quadric_decimation(face_count=for_hair)])
     # The nearest few points that face the same way say what light it gets.
     near = cKDTree(whole.vertices).query(thin.vertices, k=4)[1]
     alike = np.clip((whole.vertex_normals[near] * thin.vertex_normals[:, None]).sum(2), 0.02, 1)
@@ -347,7 +359,7 @@ def thinned(whole, tone, lens, want):
     # The detail that is thinned away still bends the light.
     normal = (whole.vertex_normals[near] * alike[:, :, None]).sum(1)
     normal = normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9) * 0.7 + thin.vertex_normals * 0.3
-    thin = trimesh.Trimesh(thin.vertices, thin.faces, vertex_normals=normal / np.linalg.norm(normal, axis=1, keepdims=True), process=False)
+    thin = trimesh.Trimesh(thin.vertices, thin.faces, vertex_normals=normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9), process=False)
     values[:, 1:4] /= np.maximum(np.linalg.norm(values[:, 1:4], axis=1, keepdims=True), 1e-6)
     return thin, Tone(values)
 

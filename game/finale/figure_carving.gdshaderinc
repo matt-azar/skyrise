@@ -82,6 +82,12 @@ vec3 figure_carving(vec3 color, float veins, float openness, float shape, vec3 p
 	return color;
 }
 
+// Cloth has two sides, and only one is kept in its points. This gives the way for the side that is seen.
+vec3 figure_side(vec3 open_way, vec3 normal) {
+	vec3 way = normalize(open_way);
+	return way - 2.0 * normal * min(dot(way, normal), 0.0);
+}
+
 // How much of a light reaches a place past the rest of the figure.
 float figure_reached(vec3 open_way, float openness, vec3 way) {
 	float edge = sqrt(1.0 - clamp(openness, 0.0, 1.0));
