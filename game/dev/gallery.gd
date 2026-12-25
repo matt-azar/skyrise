@@ -27,6 +27,7 @@ func _ready() -> void:
 	sun.light_energy = 1.4
 	sun.rotation_degrees = Vector3(-50, -35, 0)
 	sun.shadow_enabled = true
+	sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	camera.add_child(sun)
 	add_child(camera)
 	camera.make_current()
