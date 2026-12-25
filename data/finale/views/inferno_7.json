@@ -40,12 +40,12 @@
 		"level": -16,
 		"finale": true,
 		"at": [
-			-1.6,
-			17.3,
-			53.6
+			-0.6,
+			19.3,
+			56.6
 		],
-		"yaw": 62,
-		"pitch": -14
+		"yaw": -52,
+		"pitch": 0
 	},
 	{
 		"name": "inferno_7_ford",
