@@ -138,7 +138,7 @@ Each act asks for less than the one before. The light of the place leans toward 
 | 91 | Mars. 14 to 18 | Red dusk crossed by two beams of white dust | **Joining.** Stand where the beams meet. The player's own light becomes one of the sparks |
 | 92 | Jupiter. 18 to 20 | White silver. Birds of light over a page as large as a field | **Speech.** Write any word on it. The lights form it in the sky, and its last letter becomes an eagle, on whose wing the way leads up |
 | 93 | Saturn. 21, 22 | A golden ladder so high that its top can't be seen. No music | **Silence.** Climb. With each rung the body weighs less, until the player only has to look up |
-| 94 | Fixed stars. 22 to 27 | The whole sky, and far below the building, small enough to hold, with a window for every floor visited | **Recognition.** Pass a hand over it, and the windows light one after another in the order they were visited. The one given up stays dark |
+| 94 | Fixed stars. 22 to 27 | The whole sky, the seven spheres far below, and at the rail of a gilded ring the building, small enough to hold, with a window for every floor visited | **Recognition.** Pass a hand over it, and the windows light one after another in the order they were visited. The one given up stays dark |
 | 95 | The point, and the rose. 28 to 33 | A point of light with nine rings of fire. Then a white rose the size of an arena, with one empty seat. Then a real window, over the real city at night | **Return.** Touch the point, and the nine rings begin to move. Sit in the empty seat. The dark window comes back, and then the windows of the city, and they stay on for good. The book lies there, and the elevator to the lobby is open (`Finale.end`) |
 
 ## Checking

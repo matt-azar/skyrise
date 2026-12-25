@@ -124,12 +124,12 @@
 		"level": 94,
 		"finale": true,
 		"at": [
-			2.474,
+			1.971,
 			1.67,
-			-11.64
+			-12.445
 		],
-		"yaw": -92,
-		"pitch": -8
+		"yaw": 125,
+		"pitch": -20
 	},
 	{
 		"name": "paradiso_8_lights",
