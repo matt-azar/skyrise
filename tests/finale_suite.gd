@@ -1,11 +1,16 @@
 class_name FinaleSuite
 extends TestSuite
-## Base for the finale's tests. The finale is only part of the building while they run.
+## Base for the finale's tests. While test_finale_route plays the whole way, each test goes on
+## in the same game, where the one before it stopped.
+
+static var route: Game
 
 
 ## Starts a game in which every level has been visited, on this level of the finale.
 func start_finale(level: int) -> void:
-	Building.with_finale = true
+	if route != null:
+		await _go_on(level)
+		return
 	await start_game()
 	for stop: Dictionary in Building.stops():
 		Facts.put("floor_entered:%d" % int(stop.level), 1, ["floor_entered"])
@@ -20,9 +25,45 @@ func start_finale(level: int) -> void:
 
 ## Puts the player on a level as if they had come from the one before.
 func go_to(level: int) -> void:
+	if route != null:
+		await _go_on(level)
+		return
 	_keep(level)
 	await finale().cross(level)
 	await settle()
+
+
+## Walks to a level through the gates between, or rides where an elevator leads there.
+func _go_on(level: int) -> void:
+	game = route
+	await wait_until(func() -> bool: return not finale().crossing, 30.0, "the crossing")
+	var order := Finale.levels()
+	if not Finale.includes(game.floors.level):
+		await ride_to(level)
+		game.player.place(game.elevator.global_position + Vector3(0, 0.03, 3.4), PI, 0.0)
+		await wait_until(func() -> bool: return game.elevator.is_shut(), 10.0, "the doors to shut")
+	while game.floors.level != level:
+		var here := order.find(game.floors.level)
+		var next := order[here + signi(order.find(level) - here)]
+		if Finale.is_ascent(game.floors.level, next):
+			await _ascend()
+		else:
+			await walk_through(gate_to(next))
+	await physics_frames(20) # To come to rest.
+
+
+## The only ride that the elevator at the bottom offers.
+func _ascend() -> void:
+	if not game.elevator.is_open():
+		game.elevator.call_to(Finale.BOTTOM)
+		await wait_until(func() -> bool: return game.elevator.is_open(), 10.0, "the elevator at the bottom")
+	game.player.place(game.elevator.global_position + Vector3.UP * 0.02, PI, 0.0)
+	await physics_frames(2)
+	_keep(Finale.SHORE)
+	await use(game.elevator.get_node(^"Panel/Single/Stop80") as Interactable, "the only button")
+	await wait_until(func() -> bool: return game.floors.level == Finale.SHORE and game.elevator.is_open(), 60.0, "the ride to 80")
+	game.player.place(game.elevator.global_position + Vector3(0, 0.03, 3.4), PI, 0.0)
+	await wait_until(func() -> bool: return game.elevator.is_shut(), 10.0, "the doors on 80 to shut")
 
 
 func finale() -> Finale:
@@ -69,7 +110,14 @@ func walk_through(gate: FinaleGate) -> void:
 	await settle()
 
 
-## Every test ends with this, or the next one gets a building with a finale.
 func end_finale() -> void:
-	await clean_up()
-	Building.with_finale = false
+	if route == null:
+		await clean_up()
+
+
+## The route's game is not a single test's to start or to close.
+func start_game(fresh := true) -> void:
+	if route != null:
+		game = route
+		return
+	await super(fresh)

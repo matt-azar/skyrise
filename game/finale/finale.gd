@@ -10,7 +10,7 @@ extends Node
 ## visited, then B10, and after the first time through all three entrances.
 ##
 ## This is the only part of the building where story decides where the player can go.
-## Until it is finished it is only there with `./play --finale`.
+## `./play --finale` tries it out at once, with a save of its own.
 
 ## Something happened that others may care about: &"act_done", &"lamp_out".
 signal news(what: StringName)
@@ -197,6 +197,11 @@ func _physics_process(delta: float) -> void:
 	if _on_the_way and not crossing and not _game.elevator.held and _game.elevator.visible and _is_held_at(_game.floors.level) \
 			and _game.elevator.destination == 0 and not _game.elevator.passenger_in_cab() and not _game.elevator.passenger_in_doorway():
 		_game.elevator.held = true
+
+
+## Whether the player stands on the level that is loaded, and isn't still on the way to it.
+func player_is_here() -> bool:
+	return _game.playing and not crossing and _game.elevator.destination == 0
 
 
 func elevator() -> Elevator:

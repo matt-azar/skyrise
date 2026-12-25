@@ -5,6 +5,7 @@ extends TestSuite
 
 ## Loads the penthouse and returns the prop with this node name, such as "GrandPiano".
 func enter(prop: String) -> Node3D:
+	Building.with_finale = false
 	if game == null:
 		await start_on(int(Building.storeys("penthouse")[0].level))
 	for stop: Dictionary in Building.stops():
@@ -24,3 +25,8 @@ func enter(prop: String) -> Node3D:
 func stand(prop: Node3D, at: Vector3) -> void:
 	game.player.place(prop.to_global(at) + Vector3.UP * 0.02)
 	await physics_frames(3)
+
+
+## Its levels belong to the finale again after each test.
+func _exit_tree() -> void:
+	Building.with_finale = true

@@ -34,7 +34,6 @@ func _row() -> void:
 
 
 func test_inferno_limbo_wood_and_ferry() -> void:
-	Building.with_finale = true
 	await start_game()
 	Facts.put(Finale.OPEN, true, ["finale"])
 	await go_to(-10)
