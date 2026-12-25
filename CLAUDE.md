@@ -357,6 +357,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `python3 tools/floors/inferno.py`, `purgatorio.py` and `paradiso.py` write the floors, with `finale_kit.py` and a file for each level such as `inferno_b11.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/finale/<set>/`, and tests extend `FinaleSuite`.
 - `Finale.of(node)` is the route: what is done, the elevator, the lamp and the marks. `finish(level)` ends a level's act. An act extends `FinaleAct`, and a way between levels is a `FinaleGate`.
 - Here story does decide where the player can go. It is the only place.
+- `FinalePoem` is the poem as a book, and the prop `finale_canto` a stone with a canto on it.
 - `tools/finale/figures.py NAME --look` sculpts people in any pose, with cloth. `FinaleFigures` puts them in the game.
 
 ## Hospital

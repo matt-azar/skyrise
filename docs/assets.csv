@@ -5579,6 +5579,14 @@ art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster,
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
 art/models/finale_figures/*.glb,"Figures posed and draped by tools/finale/figures.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/sounds/finale_lamp.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_lamp_out.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_mark.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_slab.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_veil.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_inferno.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_paradiso.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_purgatorio.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
 data/finale/poem.json,"The Divine Comedy, translated by Henry Wadsworth Longfellow (1867)",https://www.gutenberg.org/ebooks/1001,Dante Alighieri,Public domain
 data/finale/poem_book.json.gz,"The same poem set as a book by tools/finale/poem_book.py",https://www.gutenberg.org/ebooks/1001,Dante Alighieri,Public domain
 art/models/rome_pots/#jug_round,"Bilha Romana, Roman jug",https://sketchfab.com/3d-models/02bf25719a3848e2b04d87f16ad94012,"Morbase, Museu Virtual",CC0

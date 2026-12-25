@@ -77,3 +77,9 @@ func test_reading_the_stone_on_b11() -> void:
 	far.close()
 	await wait_until(func() -> bool: return game.player.station == null, 3.0, "the book to close at last")
 	await end_finale()
+
+
+func test_the_shared_sounds() -> void:
+	for id: String in ["finale_slab", "finale_veil", "finale_lamp", "finale_lamp_out", "finale_mark", "loop_finale_inferno", "loop_finale_purgatorio", "loop_finale_paradiso"]:
+		check(ResourceLoader.exists(Sounds.FOLDER + id + ".ogg"), "no sound called " + id)
+	equal(Sounds.stream("finale_slab").get_length() > FinaleGate.SINKING, true, "the slab is heard until it rests")

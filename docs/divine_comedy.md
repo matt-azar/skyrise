@@ -54,6 +54,14 @@ Pictures by Gustave Doré, William Blake and Giovanni di Paolo may hang or be ca
 
 The words are Longfellow's, exactly. `data/finale/poem.json` has all of it by part, canto and line (`tools/finale/poem.py`). Each level has the cantos that take place there, readable where they belong: cut in stone, set in brass, or written in light. The three lines between two levels are in `crossings.json`. The whole poem is a book in the last room. Our own words are only prompts. Nothing explains the poem.
 
+**As a book.** `FinalePoem.open(player, "inferno", 5, 31)` opens it in the library's reader at a canto and a line, and without them where the reader stopped. `FinalePoem.lines("inferno", 5)` gives the words of a canto. After changing `poem.json`, run `tools/finale/poem_book.py` and then `tools/finale/poem_pages.gd`. An export needs `data/finale/*.json.gz` in its include filter.
+
+**As stones.** `P("canto_5", "finale_canto", x, z, yaw, y, part="inferno", canto=5)` stands a stone with a canto's first nine lines, about 1.2 m wide and 1.8 m tall, facing +Z like a gate. "Read" opens the whole canto there. The Inferno has a leaning slab, Purgatorio a marble stele with a vine and a shell, Paradiso gold on lapis. Keep 1.5 m in front of it clear, and put it beside the way, where the light falls. `lines` sets how many it shows. `bare` leaves only the letters, for a wall of the level's own: give it the place of the wall and `y` for their lower edge. `stone` and `ink` change the colors, and `key_a` and `key_b` (0 to 1) dim the level's two lights on one that stands in shadow. `tools/finale/land/cantos.py` carves them. `finale_letters.gdshader`, which cuts or gilds any picture of letters, and `finale_lapis.gdshader` can be used for other things.
+
+## Sound
+
+`tools/audio/finale.py` makes what all levels share. The gate's slab, the veil between levels, taking the lamp, its going out and a mark leaving the hand play by themselves. `loop_finale_inferno`, `loop_finale_purgatorio` and `loop_finale_paradiso` are quiet beds to lie under a level's own sounds, at -14 dB or less. Leave one out where the level is loud by itself, and on 93, which is silent.
+
 ## Being light enough
 
 It must hold 60 fps at 1080p on a GTX 1660 Ti, and still run on built-in Intel graphics. One floor's `light.res` stays under about 15 MB. Crowds are `MultiMesh`, far things have simpler versions or are painted, and at most two live lamps cast shadows. Fire, water, rain, wind and sky are shaders in `.gdshader` files. Reuse a material before making one. Nothing runs in `_process` while nobody is near.

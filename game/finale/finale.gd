@@ -23,6 +23,7 @@ const LAST := 95
 const ASCENT_SECONDS := 24.0 ## From the bottom of the Inferno to Purgatorio.
 const VEIL_SECONDS := 0.7
 const VEILS := {"inferno": Color.BLACK, "purgatorio": Color(0.66, 0.68, 0.7), "paradiso": Color(1.0, 0.97, 0.9)}
+const VEIL_PITCHES := {"inferno": 0.8, "purgatorio": 1.0, "paradiso": 1.25}
 const WORDS := "res://data/finale/crossings.json"
 const READING_SECONDS := 2.8 # At least this long for the words between two levels.
 const SAVE_TIME_EVERY := 10.0
@@ -191,6 +192,8 @@ func finish(level: int) -> void:
 	if act_is_done(level):
 		return
 	Facts.put("finale:act:%d" % level, true, ["finale"])
+	if level >= SHORE and level < MOON:
+		_sound("finale_mark", -12.0)
 	_carry_weight()
 	_arrange()
 	news.emit(&"act_done")
@@ -206,6 +209,8 @@ func end() -> void:
 
 
 func take_lamp() -> void:
+	if not Facts.has(LAMP):
+		_sound("finale_lamp", -12.0)
 	Facts.put(LAMP, true, ["finale"])
 	_show_lamp()
 
@@ -241,6 +246,7 @@ func cross(to: int) -> void:
 		player.station.leave()
 	player.stand()
 	player.frozen = true
+	_sound("finale_veil", -15.0, VEIL_PITCHES[realm_of(to)])
 	await veil(1.0, VEILS[realm_of(to)])
 	var since := Time.get_ticks_msec()
 	_show_words(to)
@@ -256,6 +262,17 @@ func cross(to: int) -> void:
 	crossing = false
 	await veil(0.0, _veil.color)
 	_game.store()
+
+
+## A sound at the player, which a change of floors does not cut off.
+func _sound(id: String, volume_db: float, pitch := 1.0) -> void:
+	var speaker := AudioStreamPlayer.new()
+	speaker.stream = Sounds.stream(id)
+	speaker.volume_db = volume_db
+	speaker.pitch_scale = pitch
+	speaker.finished.connect(speaker.queue_free)
+	add_child(speaker)
+	speaker.play()
 
 
 ## Fades to a color, or back from it with 0.

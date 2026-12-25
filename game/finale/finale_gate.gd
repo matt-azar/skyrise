@@ -21,6 +21,7 @@ const DARK := preload("res://game/finale/gate_dark.gdshader")
 const WIDE := 1.4
 const TALL := 2.4
 const DEEP := 1.4
+const SINKING := 2.6 ## Seconds. The sound of the slab is as long.
 
 var _slab: Node3D
 var _solid: CollisionShape3D
@@ -123,7 +124,7 @@ func _open(slowly: bool) -> void:
 		return
 	_solid.disabled = true
 	if slowly:
-		sound("doors_rattle", Vector3(0, 1, 0), -10.0, 0.5)
-		create_tween().tween_property(_slab, "position:y", -TALL - 0.02, 1.6).set_trans(Tween.TRANS_QUAD)
+		sound("finale_slab", Vector3(0, 0.4, 0), -5.0)
+		create_tween().tween_property(_slab, "position:y", -TALL - 0.02, SINKING).set_trans(Tween.TRANS_QUAD)
 	else:
 		_slab.position.y = -TALL - 0.02
