@@ -6,7 +6,8 @@ then `~/.cache/skyrise-tools/blender/bin/pip install bpy`. Run a script that use
 Sizes are in meters and places are the game's: +Y is up and +Z is the front. `game(x, y, z)` turns
 one into Blender's. A paint is written as in the props' data, such as "#a03020 r0.3 m1 g2", and its
 color is kept in the points of the mesh, so all parts of one finish are drawn as one. A name such as
-"reststop_stucco" is a material of the game, from art/materials, laid at its real size.
+"reststop_stucco" is a material of the game, from art/materials, laid at its real size. One that takes
+its color from the points of the mesh (vertex_color_use_as_albedo) can be tinted: "reststop_enamel #126b6b".
 
     start()
     knob = lathe([(0, 0), (.03, 0), (.03, .01), (.012, .02)], "#c8a050 r0.25 m1")
@@ -25,6 +26,8 @@ from mathutils import Euler, Matrix, Vector, noise
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paints import right_paints
 
 
 def start():
@@ -53,7 +56,8 @@ def _linear(hexed):
 def material(paint):
     """The material and the color of a paint, or a material of the game."""
     if not paint.startswith("#"):
-        return bpy.data.materials.get(paint) or bpy.data.materials.new(paint), None
+        name, _, tone = paint.partition(" ")
+        return bpy.data.materials.get(name) or bpy.data.materials.new(name), _linear(tone) if tone else None
     words = paint.split()
     value = {w[0]: float(w[1:]) for w in words[1:]}
     rough, metal, glow, clear = value.get("r", .6), value.get("m", 0), value.get("g", 0), value.get("a", 1)
@@ -68,6 +72,7 @@ def material(paint):
         shader.inputs["Roughness"].default_value = rough
         shader.inputs["Metallic"].default_value = metal
         if own:
+            made["own"] = True
             shader.inputs["Base Color"].default_value = (*_linear(words[0]), 1)
             shader.inputs["Alpha"].default_value = clear
             if glow > 0:
@@ -342,11 +347,13 @@ def join(things):
 def shade(things, reach=.12, strength=.6, rays=24):
     """Darkens the color of points that are shut in, such as seams and the foot of a knob."""
     things = list(things)
-    trees = []
+    dots, faces = [], []
     for thing in things:
         mesh = thing.data
         mesh.calc_loop_triangles()
-        trees.append(BVHTree.FromPolygons([thing.matrix_world @ v.co for v in mesh.vertices], [t.vertices for t in mesh.loop_triangles]))
+        faces += [[len(dots) + i for i in t.vertices] for t in mesh.loop_triangles]
+        dots += [thing.matrix_world @ v.co for v in mesh.vertices]
+    tree = BVHTree.FromPolygons(dots, faces)
     golden = math.pi * (3 - math.sqrt(5))
     ways = [Vector((math.cos(golden * i) * math.sqrt(1 - (z := (i + .5) / rays) ** 2), math.sin(golden * i) * math.sqrt(1 - z * z), z)) for i in range(rays)]
     for thing in things:
@@ -362,7 +369,7 @@ def shade(things, reach=.12, strength=.6, rays=24):
                 face = out.to_track_quat("Z", "Y")
                 hit = 0.0
                 for way in ways:
-                    near = min((found[3] for tree in trees if (found := tree.ray_cast(at, face @ way, reach))[0] is not None), default=None)
+                    near = tree.ray_cast(at, face @ way, reach)[3]
                     if near is not None:
                         hit += 1 - near / reach
                 known[key] = 1 - strength * min(1.0, hit / rays * 1.6)
@@ -416,6 +423,7 @@ def export(path, nodes, baked=False, lods=True):
         thing.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, export_apply=True, export_vertex_color="ACTIVE",
                               export_all_vertex_colors=False, export_animations=False, export_yup=True, export_image_format="NONE")
+    right_paints(path)
     _import_file(path, sorted({m.name for t in kept for m in t.data.materials}), baked, lods)
     return kept
 
@@ -462,7 +470,7 @@ def look(path, at=(.4, .4, .8), to=(0, 0, 0), size=(640, 480), zoom=50, sun=3.0)
     for one in bpy.data.materials:
         one.use_nodes = True
         nodes = one.node_tree.nodes
-        if one.name.startswith("finish_") and "Points" not in nodes:
+        if not one.get("own") and "Points" not in nodes:
             color = nodes.new("ShaderNodeVertexColor")
             color.name = "Points"
             color.layer_name = "Color"
