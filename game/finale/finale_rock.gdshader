@@ -7,6 +7,7 @@ uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap
 uniform sampler2D second_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic; // Where the paint is 0.
 uniform vec4 tint : source_color = vec4(1.0);
 uniform vec4 second_tint : source_color = vec4(1.0);
+uniform float bright = 1.0; // Lifts a dark texture.
 uniform float meters = 3.0; // How wide the texture is.
 uniform float second_meters = 2.0;
 uniform float depth = 1.0;
@@ -34,7 +35,7 @@ void fragment() {
 	// A wider, turned copy hides that the texture repeats.
 	vec3 near = three(rock_color, p, w);
 	vec3 far = three(rock_color, p.zxy * 0.23 + 0.37, w.zxy);
-	vec3 color = near * mix(vec3(0.75), vec3(1.35), dot(far, vec3(0.333))) * tint.rgb;
+	vec3 color = near * mix(vec3(0.75), vec3(1.35), dot(far, vec3(0.333))) * tint.rgb * bright;
 	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
 	vec2 bump_y = texture(rock_normal, p.xz).xy * 2.0 - 1.0;
 	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;
@@ -45,7 +46,7 @@ void fragment() {
 	vec3 light = finale_light(place, bent, COLOR.r, COLOR.gb, 0.12);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 way = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - place);
-	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 60.0) * shine * COLOR.g;
+	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 40.0) * shine * COLOR.g * exp(-distance(CAMERA_POSITION_WORLD, place) * 0.09);
 	ALBEDO = color;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(roughness, second_roughness, second);

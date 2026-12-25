@@ -9,6 +9,7 @@ extends FinaleAct
 
 const WHIRL := preload("res://game/props/finale/inferno/b11_whirl.gdshader")
 const GUST := preload("res://game/props/finale/inferno/b11_gust.gdshader")
+const EYE := preload("res://game/props/finale/inferno/b11_eye.gdshader")
 const START := deg_to_rad(200.0) # These four are the same as in tools/finale/land/b11.py.
 const TURNS := 1.35
 const DROP := 7.0
@@ -57,9 +58,11 @@ func focus() -> Vector3:
 
 func _build() -> void:
 	_add_crowd()
+	_storm(13.0, 31.0, Color("#463650"), Color("#ded4ff"), 1.0)
+	_storm(22.0, -14.5, Color("#1d0f3a"), Color("#7a4fe0"), 0.7)
 	_lovers = pivot(Vector3.ZERO)
 	var marble := FinaleFigures.stone(Color("#cfc6d8"), 0.6, 0.0, 0.15)
-	marble.set_shader_parameter(&"rim", 0.8)
+	marble.set_shader_parameter(&"rim", 0.15)
 	var he := FinaleFigures.one("b11_lover", marble)
 	var she := FinaleFigures.one("b11_beloved", marble)
 	he.position = Vector3(0.1, -0.9, 0)
@@ -86,7 +89,8 @@ func _build() -> void:
 func _physics_process(delta: float) -> void:
 	_time += delta
 	var here := along()
-	_far = maxf(_far, minf(here, _far + 20.0))
+	if player().is_on_floor():
+		_far = maxf(_far, minf(here, _far + 20.0))
 	for i: int in STRETCHES.size():
 		var blowing := strength(i)
 		var coming := fposmod(_time + i * 2.9, COMES + BLOWS + CALM) / COMES
@@ -125,7 +129,9 @@ func _push(here: float, stretch: Vector2, amount: float) -> void:
 	var a := START + deg_to_rad(here)
 	var back := global_basis * Vector3(sin(a), 0, -cos(a)) # Toward the start of the ledge.
 	var room := deg_to_rad(here - stretch.x) * MIDDLE
-	player().move_and_collide(back * minf(FORCE * amount, room))
+	var hit := player().move_and_collide(back * minf(FORCE * amount, room))
+	if hit != null: # The ground is uneven, so along it.
+		player().move_and_collide(hit.get_remainder().slide(hit.get_normal()))
 
 
 func _add_crowd() -> void:
@@ -152,6 +158,24 @@ func _add_crowd() -> void:
 		node.material_override = material
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)
+
+
+## A sheet of turning cloud: the sky above the shaft, and the depth below it.
+func _storm(size: float, height: float, dark: Color, bright: Color, strength_: float) -> void:
+	var cloud := part(_disc(size), Vector3(0, height, 0))
+	var storm := ShaderMaterial.new()
+	storm.shader = EYE
+	storm.set_shader_parameter(&"dark", dark)
+	storm.set_shader_parameter(&"bright", bright)
+	storm.set_shader_parameter(&"strength", strength_)
+	cloud.material_override = storm
+
+
+func _disc(size: float) -> Mesh:
+	var plane := PlaneMesh.new()
+	plane.size = Vector2.ONE * size * 2.0
+	plane.orientation = PlaneMesh.FACE_Y
+	return plane
 
 
 func _leaf() -> Mesh:

@@ -11,9 +11,9 @@ PLAIN = "#3c3a39 r0.95", "#4a4745 r0.95", "#1c1b1b r1.0", "#ff9a5c"
 
 def b11():
     """The whirlwind: a shaft with a ledge that winds down round it."""
-    ground = look(-11, [{"model": "b11", "rock": "basement_rock", "tint": "#8d8794", "meters": 5, "depth": 1.4}], above=("#3a3350", 0.35), below=("#1a1426", 0.3),
-                  key_a={"at": [0, 34, 0], "reach": 60, "color": "#b9a6ff", "energy": 5}, key_b={"at": [0, -14, 0], "reach": 40, "color": "#6a3fd0", "energy": 3},
-                  fog={"color": "#3b2f5c", "density": 0.018, "energy": 0.7}, air="#0b0814")
+    ground = look(-11, [{"model": "b11", "rock": "basement_rock", "tint": "#d8d0e4", "meters": 5, "depth": 1.2, "bright": 2.4, "shine": 0.3}], above=("#8f7fc4", 0.5), below=("#4a3a80", 0.45),
+                  key_a={"at": [0, 46, 0], "reach": 90, "color": "#cdbfff", "energy": 11}, key_b={"at": [0, -14, 0], "reach": 40, "color": "#7a45e0", "energy": 5},
+                  fog={"color": "#51407f", "density": 0.014, "energy": 0.75}, air="#1c1530")
 
     def on(degrees, out=15.25):
         a = math.radians(200 + degrees)
@@ -26,7 +26,7 @@ def b11():
     first, y0, yaw0 = on(5)
     last, y1, yaw1 = on(476)
     looks(-11, seen("start", 14, -35, 2), seen("gust", 92, -12, -2), seen("middle", 240, -80, -10), seen("up", 300, -60, 35), seen("end", 440, -10, 0))
-    level(-11, 30, [], [], [ground, gate(-11, -1, first, yaw0 % 360, y0), gate(-11, 1, last, (yaw1 + 180) % 360, y1), P("act", "b11_wind", 0, 0)], [],
+    level(-11, 30, [], [], [ground, gate(-11, -1, first, yaw0 % 360, y0, guards=False), gate(-11, 1, last, (yaw1 + 180) % 360, y1, guards=False), P("act", "b11_wind", 0, 0)], [],
           kinds={"b11_wind": {"script": "res://game/props/finale/inferno/b11_wind.gd", "boxes": []}})
 
 

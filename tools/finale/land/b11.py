@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rock import *
 
-KEYS = [Key((0, 34, 0), 60, 0.2), Key((0, -14, 0), 40, 0.3)]
+KEYS = [Key((0, 46, 0), 80, 0.16), Key((0, -14, 0), 40, 0.3)]
 TURNS, DROP, START = 1.35, 7.0, np.radians(200) # The ledge: how far round and down it goes, and where it starts.
 PILLARS = [100, 165, 205, 270, 310, 375] # Degrees along the ledge. Between each two the wind blows. Also in b11_wind.gd.
 INNER, OUTER = 13.5, 18.0
@@ -22,7 +22,8 @@ def ledge(angle):
 def place(p):
     x, y, z = p.T
     r = np.hypot(x, z)
-    open_ = np.minimum(OUTER + 0.6 * np.sin(y * 0.35) + np.maximum(y - 9, 0) * -0.22 - r, 30 - y)
+    # It narrows upward to a hole, through which the light falls.
+    open_ = np.maximum(np.minimum(OUTER + 0.6 * np.sin(y * 0.35) - np.maximum(y - 9, 0) * 0.25 - r, 27 - y), 9.5 - r)
     d = rough(p, open_, 1.5, 6.0, 3, beds=1.7)
     turn = (np.arctan2(z, x) - START) % (2 * np.pi)
     for lap in range(2):
@@ -46,6 +47,9 @@ def place(p):
         rim = np.maximum(np.abs(r - INNER - 0.75) - 0.28, y - top - 0.65 - 0.4 * noise(p, 1.4, 31, 2))
         rim = np.maximum(np.maximum(rim, top - 0.6 - y), np.where(a <= TURNS * 2 * np.pi, -1.0, 9.0))
         d = np.minimum(d, rough(p, rim, 0.2, 0.8, 41, 3))
+    for degrees, back in ((5, 0), (476, 180)):
+        a = START + np.radians(degrees)
+        d = gate_rock(p, d, (np.cos(a) * 15.25, np.sin(a) * 15.25), -(200 + degrees) + back, ledge(np.radians(degrees)), seed=degrees)
     return d
 
 

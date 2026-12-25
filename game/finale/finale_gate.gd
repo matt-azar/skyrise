@@ -8,10 +8,16 @@ extends Prop
 ## `go()` from a script, such as a ride that ends in the level below.
 
 @export var leads_to := 0
-@export var stone := "stone_dark"
+## The color of the carved stone. Empty takes the usual one of the set.
+@export var stone := ""
 ## Only the place, without posts or a slab.
 @export var bare := false
 
+## The two carved figures beside it.
+@export var guards := true
+
+const MODEL := "res://art/models/finale_rock/%s.glb"
+const DARK := preload("res://game/finale/gate_dark.gdshader")
 const WIDE := 1.4
 const TALL := 2.4
 const DEEP := 1.4
@@ -66,21 +72,50 @@ func _physics_process(_delta: float) -> void:
 
 
 func _build() -> void:
-	var dark := "#030303 r1.0"
+	var realm := Finale.realm_of(FloorManager.containing(self).level)
+	var kind := "purgatorio" if realm == "purgatorio" else "inferno"
+	var material := FinaleFigures.stone(Color(stone if not stone.is_empty() else {"inferno": "#6d6670", "purgatorio": "#d8d0c4"}[kind] as String), 0.8, 0.0, 0.35 if kind == "purgatorio" else 0.1)
+	_carve(self, "gate_" + kind, material)
 	for side: float in [-1.0, 1.0]:
-		Blocks.add_box(self, "Post", Vector3(0.3, TALL + 0.3, DEEP), Vector3(side * (WIDE / 2.0 + 0.15), (TALL + 0.3) / 2.0, -DEEP / 2.0), stone)
-	Blocks.add_box(self, "Lintel", Vector3(WIDE, 0.3, DEEP), Vector3(0, TALL + 0.15, -DEEP / 2.0), stone)
-	Blocks.add_box(self, "Back", Vector3(WIDE, TALL, 0.1), Vector3(0, TALL / 2.0, -DEEP + 0.05), dark)
+		_block(Vector3(0.62, 3.0, DEEP + 0.4), Vector3(side * (WIDE / 2.0 + 0.31), 1.5, -DEEP / 2.0 + 0.15))
+		if not guards:
+			continue
+		var guard := FinaleFigures.one("standing_hooded" if kind == "inferno" else "standing_robed", material)
+		guard.position = Vector3(side * 1.95, 0.0, 0.1)
+		guard.rotation.y = side * -0.35
+		add_child(guard)
+		_block(Vector3(0.55, 1.8, 0.55), guard.position + Vector3.UP * 0.9)
+	_block(Vector3(WIDE, 0.6, DEEP), Vector3(0, TALL + 0.3, -DEEP / 2.0))
+	_block(Vector3(WIDE, TALL, 0.1), Vector3(0, TALL / 2.0, -DEEP - 0.05))
+	var quad := QuadMesh.new()
+	quad.size = Vector2(WIDE + 0.1, TALL)
+	var dark := part(quad, Vector3(0, TALL / 2.0, -DEEP + 0.03))
+	var smoke := ShaderMaterial.new()
+	smoke.shader = DARK
+	dark.material_override = smoke
 	if not is_way_on():
 		return
-	_slab = pivot(Vector3(0, TALL / 2.0, -0.12))
-	part(Blocks.box_mesh(Vector3(WIDE, TALL, 0.16), stone), Vector3.ZERO, _slab)
-	_solid = CollisionShape3D.new()
+	_slab = pivot(Vector3(0, 0, -0.3))
+	_carve(_slab, "slab_" + kind, material)
+	_solid = _block(Vector3(WIDE, TALL, 0.16), Vector3(0, TALL / 2.0, -0.33))
+
+
+func _carve(under: Node3D, model: String, material: Material) -> void:
+	var land := (load(MODEL % model) as PackedScene).instantiate()
+	for piece: Node in land.find_children("part_*", "MeshInstance3D", true, false):
+		var copy := part((piece as MeshInstance3D).mesh, Vector3.ZERO, under)
+		copy.material_override = material
+	land.free()
+
+
+func _block(size: Vector3, at: Vector3) -> CollisionShape3D:
+	var solid := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(WIDE, TALL, 0.16)
-	_solid.shape = shape
-	_solid.position = _slab.position
-	add_child(_solid)
+	shape.size = size
+	solid.shape = shape
+	solid.position = at
+	add_child(solid)
+	return solid
 
 
 func _open(slowly: bool) -> void:
@@ -89,6 +124,6 @@ func _open(slowly: bool) -> void:
 	_solid.disabled = true
 	if slowly:
 		sound("doors_rattle", Vector3(0, 1, 0), -10.0, 0.5)
-		create_tween().tween_property(_slab, "position:y", -TALL / 2.0 - 0.02, 1.6).set_trans(Tween.TRANS_QUAD)
+		create_tween().tween_property(_slab, "position:y", -TALL - 0.02, 1.6).set_trans(Tween.TRANS_QUAD)
 	else:
-		_slab.position.y = -TALL / 2.0 - 0.02
+		_slab.position.y = -TALL - 0.02

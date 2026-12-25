@@ -36,6 +36,7 @@ func test_inferno_whirlwind() -> void:
 func test_inferno_whirlwind_brings_back_who_falls() -> void:
 	await start_finale(-11)
 	game.player.place(act().to_global(Vector3(0, 0, 0)))
+	await physics_frames(5)
 	await wait_until(func() -> bool: return game.player.is_on_floor(), 8.0, "the wind to bring the player back")
 	check((act() as B11Wind).along() < 100.0, "the player came down too far along")
 	await end_finale()

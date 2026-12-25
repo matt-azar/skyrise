@@ -67,7 +67,7 @@ def look(number, models, above, below, key_a=None, key_b=None, fog=None, air="#0
     """The land, light and air of a level, for the prop `finale_ground`, which must be the first one.
 
     models  [{"model": "b11", "rock": "basement_rock", "tint": "#8a8580", "second": "greenhouse_sand",
-              "meters": 3, "depth": 1, "roughness": 0.9, "shine": 0.5, "solid": True}, ...]
+              "meters": 3, "depth": 1, "bright": 1, "roughness": 0.9, "shine": 0.5, "solid": True}, ...]
             `model` is what tools/finale/rock.py carved. `rock` and `second` are folders in art/textures
             with color.jpg and normal.jpg. The second shows where the land's `paint` is 0.
     above, below    (color, energy) of the light from all around

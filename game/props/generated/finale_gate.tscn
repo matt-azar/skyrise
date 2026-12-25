@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from aaed854c2fdb78c6e7e63f5670836392 as c055ecf5eee04efe058b7aad8b03b9a0
+; built from 8b8a3d81c43ddf4d57de01a3f41b2842 as c055ecf5eee04efe058b7aad8b03b9a0
 
 [ext_resource type="Script" path="res://game/finale/finale_gate.gd" id="ext_1"]
 

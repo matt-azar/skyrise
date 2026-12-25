@@ -133,6 +133,18 @@ def flat_floor(p, d, open_, y, soft=0.5):
     return d * (1 - amount) + np.minimum(ground, np.maximum(d, ground)) * amount
 
 
+def gate_rock(p, d, at, yaw, y=0.0, wide=2.8, tall=4.8, deep=3.4, seed=0):
+    """Rock for a gate to stand in, so that it is a doorway and not a piece of scenery. The same `at`,
+    `yaw` and `y` as in `gate()` of finale_kit.py, and its `guards` need `wide` 3.4 to stand before it."""
+    a = np.radians(yaw)
+    x, z = p[:, 0] - at[0], p[:, 2] - at[1]
+    q = np.column_stack([x * np.cos(a) - z * np.sin(a), p[:, 1] - y, x * np.sin(a) + z * np.cos(a)])
+    mass = rough(q, box(q, (-wide, -1.0, -deep), (wide, tall, -0.1), 0.5), 0.5, 2.2, seed + 3, 4)
+    hole = np.maximum(np.where(q[:, 1] > 1.7, np.hypot(q[:, 0], q[:, 1] - 1.7), np.abs(q[:, 0])) - 1.42, np.maximum(-1.5 - q[:, 2], -q[:, 1]))
+    front = box(q, (-1.75, 0.0, -0.15), (1.75, 3.4, 2.2)) # Nothing in the way of it.
+    return np.maximum(np.minimum(d, np.maximum(mass, -hole)), -np.minimum(front, np.maximum(hole, q[:, 2] - 2.0)))
+
+
 @dataclass
 class Key:
     """A light worked out ahead. `at` is where it is, or with sun=True the way to it. `reach` is where it ends."""

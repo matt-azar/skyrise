@@ -9,8 +9,8 @@
   ],
   "props": [
     {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
-    {"id": "back", "kind": "finale_gate", "at": [-13.8212, -6.4449], "y": -0.072, "yaw": 155, "set": {"leads_to": -10}},
-    {"id": "on", "kind": "finale_gate", "at": [10.9699, -10.5935], "y": -6.856, "yaw": 224, "set": {"leads_to": -12}},
+    {"id": "back", "kind": "finale_gate", "at": [-13.8212, -6.4449], "y": -0.072, "yaw": 155, "set": {"leads_to": -10, "guards": false}},
+    {"id": "on", "kind": "finale_gate", "at": [10.9699, -10.5935], "y": -6.856, "yaw": 224, "set": {"leads_to": -12, "guards": false}},
     {"id": "act", "kind": "b11_wind", "at": [0, 0]}
   ],
   "lights": [

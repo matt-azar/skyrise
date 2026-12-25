@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from ab4ed05617da45f9f3c6fa48a2f9c20f as f55fc47b8c733fa4bdbb8b6007f874b1
+; built from 785ffba2d36651c91c5173fdec17b6a8 as f55fc47b8c733fa4bdbb8b6007f874b1
 
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_stand_in.tscn" id="ext_2"]

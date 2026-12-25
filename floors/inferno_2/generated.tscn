@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from b7dc8637223d2af5999347563f77caea as 4290182686a27e1f60b6191e71b2c515
+; built from 3cb5d8d8ed051157f882a83790e4961d as bd34d18abf436e247ac4257bba72c1d3
 
 [ext_resource type="PackedScene" path="res://game/props/generated/b11_wind.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_2"]
@@ -18,10 +18,12 @@
 [node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_2")]
 transform = Transform3D(-0.90630776, 0, 0.42261833, 0, 1, 0, -0.42261833, 0, -0.90630776, -13.8212, -0.072, -6.4449)
 leads_to = -10
+guards = false
 
 [node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_2")]
 transform = Transform3D(-0.7193398, 0, -0.6946584, 0, 1, 0, 0.6946584, 0, -0.7193398, 10.9699, -6.856, -10.5935)
 leads_to = -12
+guards = false
 
 [node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_1")]
 
