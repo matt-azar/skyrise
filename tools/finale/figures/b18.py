@@ -37,7 +37,7 @@ FIGURES = {
     # Bocca, who keeps his eyes down.
     "b18_bocca": {"body": {"old": 0.25, "weight": 0.2, "muscle": 0.4}, "hair": True, "pose": {**STILL, "bend": (10, 0, 0), "head": (22, 0, 0), "arm_l": ((0.2, -1, 0.0), (0, -1, 0.1)), "arm_r": ((-0.2, -1, 0.0), (0, -1, 0.1)), "mouth": 0.35}, "cut": {"above": 1.2}, "stand": False, "sink": 1.40, "faces": 11000},
     # Ptolomea: thrown back, and the eyes under a visor of ice.
-    "b18_reversed": {"body": {"old": 0.7, "weight": 0.1}, "hair": "tonsure", "pose": {**STILL, "bend": (-40, 0, 0), "head": (-46, 0, 0), "arm_l": ((0.3, -1, -0.3), (0, -1, -0.1)), "arm_r": ((-0.3, -1, -0.3), (0, -1, -0.1)), "mouth": 0.45}, "cut": {"above": 1.16}, "stand": False, "sink": 1.31, "faces": 11000},
+    "b18_reversed": {"seed": None, "beard": False, "body": {"old": 0.7, "weight": 0.1}, "hair": "tonsure", "pose": {**STILL, "bend": (-40, 0, 0), "head": (-46, 0, 0), "arm_l": ((0.3, -1, -0.3), (0, -1, -0.1)), "arm_r": ((-0.3, -1, -0.3), (0, -1, -0.1)), "mouth": 0.45}, "cut": {"above": 1.16}, "stand": False, "sink": 1.31, "faces": 11000},
     # Two brothers, breast to breast, so close that their hair is mingled. Placed twice, face to face.
     "b18_brother": {"body": {"muscle": 0.6, "weight": -0.2}, "hair": True, "pose": {**STILL, "bend": (14, 0, 0), "head": (30, 26, 0), "arm_l": ((0.55, -0.8, 0.5), (0.1, -0.5, 0.9)), "arm_r": ((-0.55, -0.8, 0.5), (-0.1, -0.5, 0.9))}, "cut": {"above": 1.0}, "stand": False, "sink": 1.16, "faces": 9000},
     # Ugolino and the archbishop, frozen in one hole.
