@@ -19,6 +19,7 @@ from p92_draw import _bars, _leaf, save, SCRIPT, WORDS
 OUT = ROOT / "art/textures/finale_p92"
 SKIN = np.array([0.80, 0.81, 0.83])
 GOLD = np.array([0.93, 0.62, 0.21])
+FINE = 52 # Dots to a meter on the leaf one can walk up to.
 own = np.random.default_rng(92)
 
 
@@ -68,7 +69,7 @@ def flames(page, r, a, at, count, tall, color, gold=0.0):
 
 
 def spheres():
-    page = Leaf(58.0, 97.0, 26)
+    page = Leaf(58.0, 97.0, FINE)
     x, y = page.x, page.y
     cx, cy = 30.5, 47.0
     r, a = np.hypot(x - cx, y - cy), np.arctan2(y - cy, x - cx)
@@ -87,10 +88,10 @@ def spheres():
         if np.hypot(sx - cx, sy - cy) < 24.5:
             continue
         s = own.uniform(0.16, 0.36)
-        x0, x1, y0, y1 = int((sx - 1) * 26), int((sx + 1) * 26), int((sy - 1) * 26), int((sy + 1) * 26)
+        x0, x1, y0, y1 = int((sx - 1) * FINE), int((sx + 1) * FINE), int((sy - 1) * FINE), int((sy + 1) * FINE)
         lx, ly = x[y0:y1, x0:x1] - sx, y[y0:y1, x0:x1] - sy
         star = np.hypot(lx, ly) - s * (0.55 + 0.45 * np.cos(5 * np.arctan2(lx, ly)))
-        k = np.clip(0.5 - star * 26, 0, 1)
+        k = np.clip(0.5 - star * FINE, 0, 1)
         page.rgb[y0:y1, x0:x1] += (GOLD - page.rgb[y0:y1, x0:x1]) * k[..., None]
         page.gold[y0:y1, x0:x1] = np.maximum(page.gold[y0:y1, x0:x1], k)
     # The heavens from outside in: how far out, color, and the planet's color, size and angle.
@@ -165,7 +166,7 @@ def spheres():
         page.paint(page.cover(d - 1.0 - 2.4 * np.abs(np.cos(b * 4)) ** 0.7), [0.07, 0.13, 0.42])
         page.paint(page.cover(d - 0.6 - 1.5 * np.abs(np.cos(b * 4 + 0.785 * 2)) ** 0.7), GOLD, 1.0)
         page.paint(page.cover(d - 0.55), [0.62, 0.12, 0.10])
-    page.save("spheres", (1536, 2560))
+    page.save("spheres", (3072, 5120))
 
 
 def verses():
