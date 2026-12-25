@@ -24,8 +24,8 @@ func _ready() -> void:
 	warm.autoplay = true
 
 
-static func _cup_mesh() -> ArrayMesh:
-	return Shapes.lathe(PackedVector2Array([Vector2(0, 0.002), Vector2(0.024, 0), Vector2(0.034, 0.08), Vector2(0.0365, 0.082), Vector2(0.0335, 0.08), Vector2(0.023, 0.006), Vector2(0, 0.006)]), Blocks.material("#efe9da r0.7"), 18)
+static func _cup_mesh() -> Mesh:
+	return WaitingKit.model("urn/cup", "cup")
 
 
 static func _cup() -> Held:

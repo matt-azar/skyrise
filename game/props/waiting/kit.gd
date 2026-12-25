@@ -7,6 +7,7 @@ const INK := Color("2a2622")
 const PEN := Color("25356b")
 
 static var _data: Dictionary = {}
+static var _models: Dictionary[String, Mesh] = {}
 
 
 ## The words in data/waiting.json.
@@ -28,6 +29,19 @@ static func is_watched(from: Node3D, point: Vector3) -> bool:
 	var hit := from.get_world_3d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters3D.create(camera.global_position, point, 1))
 	return hit.is_empty() or (hit.position as Vector3).distance_to(point) < 0.6
+
+
+## A mesh of the Bureau's models: `model("counter/parts", "tray")` is a node of
+## art/models/waiting_counter/parts.glb. They are made by tools/waiting/models.
+static func model(file: String, node: String) -> Mesh:
+	var key := file + ":" + node
+	if not _models.has(key):
+		var path := "res://art/models/waiting_%s/%s.glb" % [file.get_slice("/", 0), file.get_file()]
+		var scene := (load(path) as PackedScene).instantiate()
+		for found: Node in scene.find_children("*", "MeshInstance3D", true, false):
+			_models[file + ":" + found.name] = (found as MeshInstance3D).mesh
+		scene.free()
+	return _models[key]
 
 
 ## Lays small parts together as one mesh: [[mesh, place], ...].
