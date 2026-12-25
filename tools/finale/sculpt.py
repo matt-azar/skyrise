@@ -524,6 +524,10 @@ class Lens:
     def __init__(self, places):
         self.places = places # Middle, how wide, how many times larger.
 
+    def eased(self, share):
+        """The same with less of it."""
+        return Lens([(middle, wide, 1 + (much - 1) * share) for middle, wide, much in self.places])
+
     @staticmethod
     def _bulge(r, wide, much):
         return np.where(r < wide, r * much, r + wide * (much - 1))
@@ -588,6 +592,7 @@ def picture(mesh, tone, size, degrees, middle, scale):
     values = mix(many)
     openness, way, raised = values[:, 0], values[:, 1:4] @ spin.T, values[:, 4]
     way /= np.maximum(np.linalg.norm(way, axis=1, keepdims=True), 1e-9)
+    way = way - 2 * n * np.minimum((way * n).sum(1, keepdims=True), 0) # Of cloth, the side that is seen.
     lit = np.zeros(len(n))
     for light, strong in ((np.array([-0.80, 0.52, 0.30]), 1.05), (np.array([0.75, 0.1, -0.65]), 0.35)):
         light = light / np.linalg.norm(light)
