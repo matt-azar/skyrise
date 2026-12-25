@@ -59,7 +59,7 @@ void fragment() {
 	float rough = wander + vein * 0.5 * veins - hole;
 	vec3 slope = cross(step_y, NORMAL) * dFdx(rough) + cross(NORMAL, step_x) * dFdy(rough);
 	float size = dot(step_x, cross(step_y, NORMAL));
-	NORMAL = normalize(abs(size) * NORMAL - sign(size) * slope * bumps * 0.01);
+	NORMAL = normalize(max(abs(size), 1e-12) * NORMAL - sign(size) * slope * bumps * 0.01);
 	ALBEDO = made;
 	ROUGHNESS = mix(0.85, 0.2, shine) + blot * 0.1;
 	SPECULAR = 0.35 + shine * 0.2;

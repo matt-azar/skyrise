@@ -33,7 +33,7 @@ float storey_line(float h) {
 }
 
 void fragment() {
-	vec3 normal = normalize((INV_VIEW_MATRIX * vec4(cross(dFdy(VERTEX), dFdx(VERTEX)), 0.0)).xyz);
+	vec3 normal = normalize((INV_VIEW_MATRIX * vec4(cross(dFdy(VERTEX), dFdx(VERTEX)) + VIEW * 1e-12, 0.0)).xyz);
 	normal *= sign(dot(normal, CAMERA_POSITION_WORLD - world));
 	vec3 at = world - middle;
 	float h = world.y - ground;

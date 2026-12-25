@@ -9,7 +9,7 @@ void fragment() {
 		discard;
 	}
 	// Every cut is a flat face, so the light catches each by itself.
-	vec3 facet = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
+	vec3 facet = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)) + VIEW * 1e-12);
 	facet = dot(facet, VIEW) < 0.0 ? -facet : facet;
 	NORMAL = facet;
 	float edge = pow(1.0 - clamp(dot(facet, VIEW), 0.0, 1.0), 2.5);

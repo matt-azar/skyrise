@@ -66,6 +66,8 @@ func _ready() -> void:
 		_add_tool("parts")
 	elif Args.has("rides"):
 		_add_tool("rides")
+	elif Args.has("reflections"):
+		_add_tool("reflections")
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if dev_mode():
@@ -81,7 +83,7 @@ static func dev_mode() -> bool:
 
 ## True for runs that photograph or measure the floors, with nobody playing.
 static func is_automated() -> bool:
-	return ["shots", "bench", "parts", "rides", "cctv", "gallery"].any(Args.has)
+	return ["shots", "bench", "parts", "rides", "cctv", "gallery", "reflections"].any(Args.has)
 
 
 func _notification(what: int) -> void:
