@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 71746cf3ed53b036570e5f71e8caed6f as 7d357be2591e9e65986ce4d2c1ab81ca
+; built from 8b1e29bb7ca7ba1b68ff5d2d20aff404 as 46290b00da4241d8e2d40ab6985bb2e1
 
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_1"]
 [ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_2"]
@@ -39,7 +39,7 @@ leads_to = 82
 [node name="Voices" parent="Props" unique_id=1395809393 instance=ExtResource("ext_7")]
 
 [node name="Canto13" parent="Props" unique_id=1655119521 instance=ExtResource("ext_1")]
-transform = Transform3D(0.4694716, 0, -0.88294756, 0, 1, 0, 0.88294756, 0, 0.4694716, -0.9, 0, 36.2)
+transform = Transform3D(0.17364822, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364822, 0.3, 0, 38)
 part = "purgatorio"
 canto = 13
 stone = "#8d93a6"

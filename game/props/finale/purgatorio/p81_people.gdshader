@@ -35,7 +35,7 @@ void fragment() {
 	vec3 p = place / meters;
 	float gray = level(three(rock_color, p, w));
 	float wide = level(three(rock_color, at.zxy * 0.063 + 0.37, w.zxy));
-	vec3 color = livid(at, mix(0.02, 0.85, gray), wide, 0.30) * bright * mix(0.12, 1.0, open);
+	vec3 color = livid(at, mix(0.02, 0.85, gray), wide, 0.30, smoothstep(-0.3, 0.6, dot(normalize(facing), normalize(finale_key_a.xyz)))) * bright * mix(0.12, 1.0, open);
 	vec3 facing_ = normalize(FRONT_FACING ? facing : -facing);
 	vec2 bump_x = texture(rock_normal, p.zy).xy * 2.0 - 1.0;
 	vec2 bump_z = texture(rock_normal, p.xy).xy * 2.0 - 1.0;

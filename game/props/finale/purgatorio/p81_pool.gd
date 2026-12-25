@@ -5,6 +5,7 @@ extends Prop
 const WATER := preload("res://game/props/finale/purgatorio/p81_water.gdshader")
 const MIRROR := preload("res://game/props/finale/purgatorio/p81_mirror.gdshader")
 const ROCK := preload("res://art/textures/deep_rock/color.jpg")
+const NEARER := 0.9 # So that whole faces show in the water, and not only the tops of hoods.
 const REACH := 4.6 # Along the wall, on both sides of the middle.
 
 var _water := ShaderMaterial.new()
@@ -47,9 +48,9 @@ func _reflect(pool: Array, people: Array) -> void:
 		if absf(float(entry[3]) - float(pool[1])) > REACH:
 			continue
 		var shown := FinaleFigures.one("p81_%s_seeing" % entry[0], _mirror)
-		shown.position = Vector3(entry[1], entry[2], entry[3])
+		shown.position = Vector3(float(entry[1]) + NEARER, entry[2], entry[3])
 		shown.rotation.y = deg_to_rad(float(entry[4]))
-		shown.scale = Vector3.ONE * float(entry[5])
+		shown.scale = Vector3(1.0, 1.2, 1.0) * float(entry[5])
 		shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		shown.visibility_range_end = 16.0
 		shown.custom_aabb = AABB(Vector3(-1.5, -2.5, -1.5), Vector3(3, 5, 3))

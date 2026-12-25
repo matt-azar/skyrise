@@ -9,7 +9,7 @@
 			"second_depth": 0.4,
 			"meters": 3.4,
 			"depth": 0.9,
-			"bright": 1.25,
+			"bright": 1.0,
 			"shine": 0.05,
 			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
 		},
@@ -22,7 +22,7 @@
 			"second_depth": 0.4,
 			"meters": 3.4,
 			"depth": 0.9,
-			"bright": 1.25,
+			"bright": 1.0,
 			"shine": 0.05,
 			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
 		},
@@ -35,7 +35,7 @@
 			"second_depth": 0.4,
 			"meters": 9,
 			"depth": 0.7,
-			"bright": 1.25,
+			"bright": 1.0,
 			"shine": 0.05,
 			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
 		}

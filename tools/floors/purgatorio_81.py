@@ -20,7 +20,7 @@ SHUT = {"tell": ["p81_eyes", "force", True]}
 
 
 def build():
-    stone = {"rock": "deep_rock", "second": "reststop_grass", "second_tint": "#59645a", "second_meters": 2.2, "second_depth": 0.4, "meters": 3.4, "depth": 0.9, "bright": 1.25, "shine": 0.05, "shader": FOLDER + "p81_stone.gdshader"}
+    stone = {"rock": "deep_rock", "second": "reststop_grass", "second_tint": "#59645a", "second_meters": 2.2, "second_depth": 0.4, "meters": 3.4, "depth": 0.9, "bright": 1.0, "shine": 0.05, "shader": FOLDER + "p81_stone.gdshader"}
     ground = look(81, [{"model": "p81", **stone}, {"model": "p81_low", **stone}, {"model": "p81_far", **stone, "meters": 9, "second_meters": 7, "depth": 0.7}],
                   above=("#aebbd0", 0.62), below=("#7f879c", 0.30), key_a={"sun": True, "at": list(SUN), "color": "#f3f2ee", "energy": 1.7}, key_b={"sun": True, "at": list(FILL), "color": "#aab6cc", "energy": 0.4},
                   fog={"color": "#c4ccd8", "density": 0.0035, "energy": 1.0}, air="#c4ccd8", glow=0.6, exposure=1.0, heavens=GRAY, heavens_after=SUNNY,
@@ -34,11 +34,11 @@ def build():
 
     looks(81, ("start", (-4.6, 38.2), -14, -3), ("row", (0.4, 28.5), 42, -9), ("faces", (-0.6, 19.6), 62, -16, 1.3), ("face", (-0.9, 14.8), 74, -14, 1.1), ("pool", (3.4, 15.0), 92, -24),
           ("lip", (3.4, 7.0), 4, -9), ("over", (6.5, 5.2), 25, -16), ("shut", *on(178, 0, -14, 1.67, **SHUT)), ("shut_row", (0.5, 24), 40, -6, 1.67, SHUT), ("middle", *on(230, 0, -10, 1.67, **OPEN)),
-          ("back", (-1.0, -33.0), 180, -6), ("gate", (-0.6, -34.5), 8, 2), ("stone_shut", (0.0, -37.5), -48, -4, 1.67, SHUT), ("sea", (6.0, 20.0), -48, -12, 1.67, OPEN),
-          ("high", (14, 10), 30, -28, 9.0),
-          ("done_over", (3.4, 7.0), 4, -9, 1.67, {"done": True}), ("done_gate", (-0.6, -34.5), 8, 2, 1.67, {"done": True}), ("done_row", (0.4, 28.5), 42, -9, 1.67, {"done": True}),
+          ("back", (-1.0, -33.0), 180, -6), ("gate", (-0.6, -34.5), 8, 2), ("angel", (-0.9, -42.6), -6, 4, 1.67, {"done": True}), ("stone_shut", (0.0, -37.5), -48, -4, 1.67, SHUT), ("sea", (6.0, 20.0), -48, -12, 1.67, OPEN),
+          ("high", (14, 10), 30, -28, 9.0, OPEN),
+          ("ground", (-4.6, 37.0), -25, -50, 1.67, OPEN), ("done_over", (3.4, 7.0), 4, -9, 1.67, {"done": True}), ("done_gate", (-0.6, -34.5), 8, 2, 1.67, {"done": True}), ("done_row", (0.4, 28.5), 42, -9, 1.67, {"done": True}),
           ("done_sea", (3.0, -35.0), -42, -4, 1.67, {"done": True}), ("done_back", (-1.0, -33.0), 200, -6, 1.67, {"done": True}))
     props = [ground, heavens(), gate(81, -1, GATE_BACK, 180), gate(81, 1, GATE_ON, 0), P("act", "p81_trust", 0, 0), P("row", "p81_row", 0, 0), P("pools", "p81_pool", 0, 0), P("voices", "p81_voices", 0, 0),
-             P("canto_13", "finale_canto", -0.9, 36.2, -62, part="purgatorio", canto=13, stone="#8d93a6"), P("canto_14", "finale_canto", 6.9, 9.2, -30, part="purgatorio", canto=14, stone="#8d93a6"),
+             P("canto_13", "finale_canto", 0.3, 38.0, -80, part="purgatorio", canto=13, stone="#8d93a6"), P("canto_14", "finale_canto", 6.9, 9.2, -30, part="purgatorio", canto=14, stone="#8d93a6"),
              P("canto_15", "finale_canto", 2.5, -35.2, -24, part="purgatorio", canto=15, stone="#8d93a6")]
     level(81, 30, [], [], props, [], kinds={kind: {"script": FOLDER + kind + ".gd", "boxes": []} for kind in ("p81_trust", "p81_row", "p81_pool", "p81_voices")})

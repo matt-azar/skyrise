@@ -17,7 +17,7 @@ void vertex() {
 
 void fragment() {
 	vec3 color = mix(vec3(0.045, 0.075, 0.065), vec3(0.17, 0.22, 0.16), COLOR.a * COLOR.r);
-	color = mix(color, color * vec3(2.1, 1.7, 0.9), sunlit * 0.7);
+	color = mix(color, color * vec3(1.5, 1.15, 0.6), sunlit * 0.7);
 	ALBEDO = color;
 	ROUGHNESS = 0.7;
 	SPECULAR = 0.2;

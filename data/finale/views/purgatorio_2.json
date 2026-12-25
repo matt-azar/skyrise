@@ -159,6 +159,19 @@
 		"pitch": 2
 	},
 	{
+		"name": "purgatorio_2_angel",
+		"level": 81,
+		"finale": true,
+		"at": [
+			-0.9,
+			1.67,
+			-42.6
+		],
+		"yaw": -6,
+		"pitch": 4,
+		"done": true
+	},
+	{
 		"name": "purgatorio_2_stone_shut",
 		"level": 81,
 		"finale": true,
@@ -202,7 +215,29 @@
 			10
 		],
 		"yaw": 30,
-		"pitch": -28
+		"pitch": -28,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		]
+	},
+	{
+		"name": "purgatorio_2_ground",
+		"level": 81,
+		"finale": true,
+		"at": [
+			-4.6,
+			1.67,
+			37.0
+		],
+		"yaw": -25,
+		"pitch": -50,
+		"tell": [
+			"p81_eyes",
+			"force",
+			false
+		]
 	},
 	{
 		"name": "purgatorio_2_done_over",

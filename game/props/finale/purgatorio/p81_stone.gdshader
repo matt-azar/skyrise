@@ -58,7 +58,7 @@ void fragment() {
 	float fine = fract(layer * 5.0 + kind);
 	float joint = smoothstep(0.05, 0.0, min(into, 1.0 - into)) * joints * wall;
 	float thread = smoothstep(0.10, 0.0, abs(fine - 0.5)) * wall * joints;
-	vec3 color = livid(place, gray, wide, kind) * tint.rgb * bright;
+	vec3 color = livid(place, gray, wide, kind, smoothstep(-0.3, 0.6, dot(normalize(facing), normalize(finale_key_a.xyz)))) * tint.rgb * bright;
 	color *= 1.0 - 0.62 * joint - 0.16 * thread * exp(-dist * 0.03);
 	color *= mix(0.86, 1.12, fract(kind * 7.0 + floor(layer * 5.0) * 0.37) * wall + (1.0 - wall) * 0.5);
 	vec2 run = w.x > w.z ? place.zy : place.xy;
@@ -84,11 +84,15 @@ void fragment() {
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 way = normalize(finale_key_a.w < 0.0 ? finale_key_a.xyz : finale_key_a.xyz - at);
 	float glint = pow(max(dot(bent, normalize(view + way)), 0.0), 30.0) * shine * COLOR.g * exp(-distance(CAMERA_POSITION_WORLD, at) * 0.05);
+	// It has rained in the night, and flat stone gives back the pale sky.
+	float grazing = pow(1.0 - clamp(dot(normalize(facing + bent * 0.5), view), 0.0, 1.0), 4.0) * smoothstep(0.6, 0.95, n.y) * COLOR.r;
+	float to_sun = pow(max(dot(normalize(-view.xz), normalize(finale_key_a.xz)), 0.0), 4.0);
+	vec3 sheen = mix(finale_sky.rgb, finale_key_a_color.rgb, 0.15 + 0.35 * to_sun) * grazing * (0.35 + 0.9 * to_sun) * smoothstep(0.75, 0.25, gray) * mix(1.0, 0.35, sunlit) * (1.0 - second);
 	ALBEDO = color;
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
 	ROUGHNESS = mix(roughness, second_roughness, second);
 	SPECULAR = 0.3;
 	AO = COLOR.r;
 	AO_LIGHT_AFFECT = 0.5;
-	EMISSION = color * light + finale_key_a_color.rgb * glint * (1.0 - second);
+	EMISSION = color * light + finale_key_a_color.rgb * glint * (1.0 - second) + sheen;
 }

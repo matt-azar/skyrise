@@ -20,7 +20,7 @@ SEA = -60.0
 SLABS = Slabs()
 POOLS = [(0.6, 15.6, 2.1, 1.3, 1.571), (5.0, 21.6, 1.3, 0.8, -0.5), (1.2, 32.6, 0.8, 0.5, 1.0), (0.4, -43.6, 1.4, 0.85, 0.2)] # x, z, half length, half width, turn.
 STONE = (2.6, -40.0) # Aglaurus is in it. Also in p81_voices.gd.
-CANTOS = [(-0.9, 36.2), (6.9, 9.2), (2.5, -35.2)] # Level places for the canto stones. Also in purgatorio_81.py.
+CANTOS = [(0.3, 38.0), (6.9, 9.2), (2.5, -35.2)] # Level places for the canto stones. Also in purgatorio_81.py.
 
 
 def floor(x, z):
@@ -55,7 +55,7 @@ def mountain(p, fine=True):
     up, down = np.maximum(y, 0), np.maximum(-y, 0)
     # The wall leans back in great steps, with folds that sweep through it.
     fold = 1.5 * np.sin(z * 0.16 + y * 0.10 + 1.2 * np.sin(z * 0.07)) + 0.8 * np.sin(z * 0.37 - y * 0.21 + 2)
-    lean = 0.17 * up + 2.4 * np.floor((up + 1.2 * noise(np.column_stack([z * 0, z * 0, z]), 16, 7, 2)) / 13) + np.clip((up - 1.8) / 5, 0, 1) * (fold - 0.6)
+    lean = 0.17 * up + 2.4 * np.maximum(np.floor((up + 1.2 * noise(np.column_stack([z * 0, z * 0, z]), 16, 7, 2)) / 13), 0) + np.clip((up - 1.8) / 5, 0, 1) * (fold - 0.6)
     if fine: # Each bed stands out by its own amount, with a worn edge above and a shadow below.
         which, into = beds(x, y, z)
         out = np.sin(which * 12.9898) * 43758.55
@@ -249,7 +249,7 @@ ROW = ["bowed", "leans_l", "holds_r", "prays", "back", "leans_r", "holds_l", "tu
 
 def people():
     made, own = [], np.random.default_rng(13)
-    runs = [(35.6, 4.9, 0), (-30.9, -45.6, 5)]
+    runs = [(35.6, 4.9, 0), (-32.4, -45.6, 5)]
     for start, stop, first in runs:
         z, k = start, first
         while z > stop:
@@ -267,9 +267,11 @@ def people():
     reaches[0] = "reaches"
     result = []
     for kind, z in made:
-        tries = np.arange(0.9, -14, -0.04)
+        tries = float(cliff(z)) + np.arange(1.7, -4, -0.04) # Not from farther out, where the fallen stones are.
         p = np.column_stack([tries, np.full(len(tries), 0.75), np.full(len(tries), z)])
         x = max(tries[np.argmax(ends(p, mountain(p)) < 0)], tries[np.argmax(ends(p + [0, -0.4, 0], mountain(p + [0, -0.4, 0])) < 0)] - 0.12)
+        if x > cliff(z) + 0.9:
+            continue # The wall bulges, and nobody can lean on it.
         ahead = 0.62 if kind == "sapia" else 0.40
         slope = float(cliff(z - 0.6) - cliff(z + 0.6)) / 1.2
         yaw = 90 - np.degrees(np.arctan(slope)) * 0.7 + own.uniform(-9, 9)
