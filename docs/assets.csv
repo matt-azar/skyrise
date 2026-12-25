@@ -3698,6 +3698,11 @@ art/grand_library/maps/stereo/from_the_flatiron_near.webp,"Stereograph: From the
 art/grand_library/maps/stereo/from_the_flatiron_card.webp,"Stereograph: From the Top of the Flatiron, 1920",https://www.loc.gov/pictures/resource/stereo.1s07794/,Library of Congress,Public domain
 art/sounds/lib_maps_*.ogg,Sounds of the map room (tools/audio/lib_maps.py),Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_maps_globe.ogg,The globe turning (tools/audio/lib_maps.py),Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/jeanne.zip,"The Hours of Jeanne d'Evreux, about 1324-28: 14 openings (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/470309,Jean Pucelle,CC0
+art/grand_library/rare/belles.zip,"The Belles Heures of Jean de France, duc de Berry, 1405-1409: 40 pages (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/470306,The Limbourg Brothers,CC0
+art/grand_library/rare/shahnama.zip,"Leaves from the Shahnama of Shah Tahmasp, about 1525: 32 pages (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/452111,Workshop of Shah Tahmasp,CC0
+art/grand_library/rare/apocalypse.zip,"The Cloisters Apocalypse, about 1330: 48 pages (tools/assets/lib_rare.py)",https://www.metmuseum.org/art/collection/search/471869,"Unknown, French",CC0
+art/grand_library/rare/voynich.zip,"The Voynich manuscript, Beinecke MS 408, early 15th century: 78 pages and 8 foldouts (tools/assets/lib_rare.py)",https://collections.library.yale.edu/catalog/2002046,Unknown,Public domain
 art/fonts/garamond*.ttf,"EB Garamond, one weight (tools/library/type.py)",https://fonts.google.com/specimen/EB+Garamond,Georg Duffner and Octavio Pardo,SIL OFL 1.1
 art/fonts/symbols*.ttf,"Signs from Noto Sans Symbols and Noto Sans Math (tools/library/type.py)",https://fonts.google.com/noto/specimen/Noto+Sans+Symbols,The Noto Project Authors,SIL OFL 1.1
 art/fonts/hebrew.ttf,Hebrew letters from Frank Ruhl Libre (tools/library/type.py),https://fonts.google.com/specimen/Frank+Ruhl+Libre,Fontef,SIL OFL 1.1
@@ -4352,6 +4357,47 @@ art/grand_library/hall/papers/times_1930*.webp,"Front page of The New York Times
 data/grand_library/hall_dictionary.json.gz,"About 18,000 entries of Webster's Unabridged Dictionary, packed by tools/assets/lib_hall_dictionary.py",https://www.gutenberg.org/ebooks/29765,"G. & C. Merriam Co., edited by Noah Porter",Public domain in the US (published 1913)
 art/sounds/lib_hall_*.ogg,Made by tools/audio/lib_hall.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_lib_hall_radiator.ogg,Made by tools/audio/lib_hall.py,Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/a.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/d.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/e.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/l.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/m.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/models.jpg,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/o.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/q.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/s.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/initials/t.png,"Drawn by tools/assets/lib_rare_initials.py, after letters of Uncial Antiqua (OFL)",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/flowers.png,"Five pressed flowers, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/folio.webp,"Title page of Shakespeare's First Folio, 1623",https://commons.wikimedia.org/wiki/File:Title_page_William_Shakespeare%27s_First_Folio_1623.jpg,Martin Droeshout,Public domain
+art/grand_library/rare/glyphs.png,"Letters of the cipher manuscript, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/gutenberg.webp,"The Epistle of St. Jerome from the Gutenberg Bible, about 1455",https://commons.wikimedia.org/wiki/File:Gutenberg_bible_Old_Testament_Epistle_of_St_Jerome.jpg,Johannes Gutenberg,Public domain
+art/grand_library/rare/letter.webp,"A letter in handwriting (Homemade Apple, Apache 2.0), drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_1.png,"A palimpsest's inks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_2.png,"A palimpsest's inks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_3.png,"A palimpsest's inks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_4.png,"A palimpsest's inks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_dry_1.png,"A palimpsest's scored lines, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_dry_2.png,"A palimpsest's scored lines, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_dry_3.png,"A palimpsest's scored lines, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/palimpsest_dry_4.png,"A palimpsest's scored lines, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/seals.png,"Six seals, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+art/grand_library/rare/watermarks.png,"Seven watermarks, drawn by tools/assets/lib_rare_art.py",Made for Skyrise,Skyrise,Own work
+data/grand_library/rare_counts.json,"How often letters come in four languages and in the Voynich manuscript, counted by tools/assets/lib_rare_art.py from the ZL transliteration",https://www.voynich.nu/data/ZL3b-n.txt,Counted for Skyrise,Own work
+art/sounds/lib_rare_breath.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_chain.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_click.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_drawer.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_gate.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_leaf.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_parchment.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_paste.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_pen.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_post.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_pour.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_press.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lib_rare_wax.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_rare_brush.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lib_rare_burnish.ogg,Made by tools/audio/lib_rare.py,Made for Skyrise,Skyrise,Own work
 data/grand_library/books/pride_and_prejudice.json.gz,"Pride and Prejudice, 1813",https://www.gutenberg.org/ebooks/1342,Jane Austen,Public domain in the US
 data/grand_library/books/jane_eyre.json.gz,"Jane Eyre, 1847",https://www.gutenberg.org/ebooks/1260,Charlotte Brontë,Public domain in the US
 data/grand_library/books/wuthering_heights.json.gz,"Wuthering Heights, 1847",https://www.gutenberg.org/ebooks/768,Emily Brontë,Public domain in the US
