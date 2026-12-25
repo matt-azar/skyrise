@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 80e764daa3269e59da2e90458e0f75ff as 5f3ccca964cf5b2714bf1be0cf08542a
+
+[ext_resource type="Script" path="res://game/props/hospital/print.gd" id="ext_1"]
+
+[node name="HospitalPrint" type="StaticBody3D" unique_id=674927493]
+script = ExtResource("ext_1")

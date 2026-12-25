@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from d686298f13eae7a41745680446ae209b as 839ab5f6126f80f1534f90b3ed9080c0
+
+[ext_resource type="Script" path="res://game/props/lib/stacks_trap.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_10c7268ac7"]
+resource_name = "#b08a58 r0.8"
+albedo_color = Color(0.6901961, 0.5411765, 0.34509805, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("paint_10c7268ac7")
+add_uv2 = true
+size = Vector3(0.055, 0.009, 0.099999994)
+
+[node name="LibStacksTrap" type="StaticBody3D" unique_id=36075851]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0045, 0)
+mesh = SubResource("box_1")

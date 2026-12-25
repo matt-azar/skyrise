@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9c9ed87523aa128d61edaa3593d31c6b as ed257defefcba24c2baede8e47671f0f
+
+[ext_resource type="Script" path="res://game/props/hospital/lab_recorder.gd" id="ext_1"]
+
+[node name="HospitalLabRecorder" type="StaticBody3D" unique_id=641436765]
+script = ExtResource("ext_1")

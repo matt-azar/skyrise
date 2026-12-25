@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d41f16ce36be8378e7fbb59b4daea968 as 78f06c5cc49a3a4e4dbc2ffe94c0856d
+
+[ext_resource type="Script" path="res://game/props/hospital/children_frieze.gd" id="ext_1"]
+
+[node name="HospitalChildrenFrieze" type="StaticBody3D" unique_id=560877958]
+script = ExtResource("ext_1")

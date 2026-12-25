@@ -131,7 +131,7 @@ func _begin() -> void:
 	await get_tree().create_timer(SETTLE).timeout
 	if not is_inside_tree() or not _station.in_use() or reader != null:
 		return
-	reader = LibReader.open(_station.player, book)
+	reader = LibReader.open(_station.player, book, {"chapter": chapter, "block": 0, "at": 0} if chapter > 0 else {})
 	reader.closed.connect(_end)
 
 

@@ -23,4 +23,11 @@ static func write() -> void:
 	var file := FileAccess.open(bible.get_script_constant_map().ENTRY.pages, FileAccess.WRITE)
 	file.store_string(JSON.stringify({"key": setter.call(&"key_of", id), "counts": counts, "pictures": {}}) + "\n")
 	file.close()
-	print("%d, %d and %d pages, set in %d s" % (counts.map(func(list: Array) -> int: return list.reduce(func(a: int, b: int) -> int: return a + b, 0)) + [(Time.get_ticks_msec() - began) / 1000]))
+	var many: Array = []
+	for list: Array in counts:
+		var pages := 0
+		for pieces: Array in list:
+			for piece: Array in pieces: # [first paragraph, pages]
+				pages += int(piece[1])
+		many.append(pages)
+	print("%d, %d and %d pages, set in %d s" % (many + [(Time.get_ticks_msec() - began) / 1000]))

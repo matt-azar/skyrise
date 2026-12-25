@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/grand_library/walls/paper.webp" id="1"]
+
+[resource]
+resource_name = "lib_walls_paper"
+albedo_texture = ExtResource("1")
+roughness = 0.9
+uv1_scale = Vector3(1.1, 1.1, 1.1)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 8.0
+uv1_world_triplanar = true

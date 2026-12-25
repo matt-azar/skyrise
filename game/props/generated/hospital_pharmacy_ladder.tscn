@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b5a7c95609dd9db350aa69c25896e4e8 as f19fdb9d965c53fd3c071d90d80f3347
+
+[ext_resource type="Script" path="res://game/props/hospital/pharmacy_ladder.gd" id="ext_1"]
+
+[node name="HospitalPharmacyLadder" type="StaticBody3D" unique_id=660843833]
+script = ExtResource("ext_1")

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+; built from dbaec8e70474e8a78ee7307eacfab810 as 0797faabc3637685e1fe54947d6e2230
+
+[ext_resource type="Material" path="res://art/materials/lib_oak_dark.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/lib/walls_door_portrait.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(6, 49)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.03, 2.1, 0.19999999)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(15, 15)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.92999995, 0.03, 0.19999999)
+
+[node name="LibWallsPortraitDoor" type="StaticBody3D" unique_id=761911799]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 1.05, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 1.05, 0)
+mesh = SubResource("box_1")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.085, 0)
+mesh = SubResource("box_2")

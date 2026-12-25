@@ -1,0 +1,132 @@
+{
+ "title": "An Apocalypse",
+ "line": "Normandy, about 1330. The Book of Revelation in pictures. A few leaves are missing.",
+ "page": [
+  0.22,
+  0.3
+ ],
+ "cloth": "#4a2e1c",
+ "thick": 0.05,
+ "openings": [
+  {
+   "say": "The Nativity, the shepherds and the Magi.",
+   "left": "00_left",
+   "right": "00_right"
+  },
+  {
+   "say": "Herod's order and the flight to Egypt. John sleeps on Patmos, and an angel wakes him.",
+   "left": "01_left",
+   "right": "01_right"
+  },
+  {
+   "say": "The seven candlesticks, and letters to the seven churches.",
+   "left": "02_left",
+   "right": "02_right"
+  },
+  {
+   "say": "The twenty-four elders, and the book with seven seals. John watches from outside the frame.",
+   "left": "03_left",
+   "right": "03_right"
+  },
+  {
+   "say": "The first seal: a white horse. The second: a red horse.",
+   "left": "04_left",
+   "right": "04_right"
+  },
+  {
+   "say": "The third seal: a black horse. The fourth: Death on a pale horse.",
+   "left": "05_left",
+   "right": "05_right"
+  },
+  {
+   "say": "The fifth seal: souls under the altar. The sixth: the stars fall.",
+   "left": "06_left",
+   "right": "06_right"
+  },
+  {
+   "say": "Angels hold back the winds. A crowd in white stands before the throne.",
+   "left": "07_left",
+   "right": "07_right"
+  },
+  {
+   "say": "Seven angels receive trumpets.",
+   "left": "08_left",
+   "right": "08_right"
+  },
+  {
+   "say": "A star falls on the rivers. The sun and moon are darkened.",
+   "left": "09_left",
+   "right": "09_right"
+  },
+  {
+   "say": "Locusts with crowns, and four angels from the Euphrates.",
+   "left": "10_left",
+   "right": "10_right"
+  },
+  {
+   "say": "Horses with lions' heads. An angel stands with one foot on the sea.",
+   "left": "11_left",
+   "right": "11_right"
+  },
+  {
+   "say": "John eats the book, and is told to measure the temple.",
+   "left": "12_left",
+   "right": "12_right"
+  },
+  {
+   "say": "The two witnesses rise to heaven.",
+   "left": "13_left",
+   "right": "13_right"
+  },
+  {
+   "say": "The last trumpet. The woman dressed in the sun meets the dragon.",
+   "left": "14_left",
+   "right": "14_right"
+  },
+  {
+   "say": "The dragon sends a river after the woman, and the earth swallows it.",
+   "left": "15_left",
+   "right": "15_right"
+  },
+  {
+   "say": "The beasts from the sea and the land.",
+   "left": "16_left",
+   "right": "16_right"
+  },
+  {
+   "say": "People are marked with the sign of the beast.",
+   "left": "17_left",
+   "right": "17_right"
+  },
+  {
+   "say": "The Lamb on Mount Sion, and an angel with the gospel.",
+   "left": "18_left",
+   "right": "18_right"
+  },
+  {
+   "say": "The harvest and the vintage.",
+   "left": "19_left",
+   "right": "19_right"
+  },
+  {
+   "say": "The victors stand on a sea of glass. Seven angels receive bowls.",
+   "left": "20_left",
+   "right": "20_right"
+  },
+  {
+   "say": "The first and third bowls are poured out.",
+   "left": "21_left",
+   "right": "21_right"
+  },
+  {
+   "say": "The siege of the beloved city, and the mouth of hell.",
+   "left": "22_left",
+   "right": "22_right"
+  },
+  {
+   "say": "The new Jerusalem, with twelve gates.",
+   "left": "23_left",
+   "right": "23_right"
+  }
+ ]
+}
