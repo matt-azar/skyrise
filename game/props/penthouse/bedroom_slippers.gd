@@ -9,14 +9,11 @@ var _handle: Interactable
 func _ready() -> void:
 	remember()
 	_pair = pivot(Vector3.ZERO)
+	var velvet := (load("res://art/models/clothes_slippers/clothes_slippers.gltf") as PackedScene).instantiate() as Node3D
+	_pair.add_child(velvet)
+	Blocks.light_from_probes(velvet)
 	for side: float in [-1.0, 1.0]:
-		var shoe := pivot(Vector3(side * 0.065, 0, 0.02 if side > 0 else 0.0), _pair)
-		shoe.rotation.y = side * 0.09
-		rounded(Vector3(0.088, 0.016, 0.25), 0.008, Vector3(0, 0.008, 0), "leather", shoe)
-		rounded(Vector3(0.076, 0.008, 0.235), 0.004, Vector3(0, 0.018, 0), "pent_cream", shoe)
-		part(Shapes.sphere(Vector3(0.094, 0.084, 0.16), Blocks.material("pent_velvet")), Vector3(0, 0.022, 0.05), shoe)
-		words("AV", 0.024, Vector3(0, 0.066, 0.05), Color("d0a850"), "deco", shoe).rotation.x = -PI / 2.0
-		ball(0.012, Vector3(0, 0.06, -0.005), "pent_brass", shoe)
+		words("AV", 0.02, Vector3(side * 0.068, 0.0665, 0.05 + (0.02 if side > 0 else 0.0)), Color("d0a850"), "deco", _pair).rotation.x = -PI / 2.0 + 0.3
 	_handle = handle("Step into the slippers", Vector3(0.28, 0.14, 0.3), Vector3(0, 0.07, 0), func(_player: Player) -> void:
 		_wear(not _worn)
 		sound(S + "cloth", Vector3.ZERO, -10.0, 1.2)

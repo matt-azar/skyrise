@@ -6,14 +6,17 @@ const THICK := 0.024
 
 var left := SLICES
 
-var _loaf: MeshInstance3D
+var _loaf: Node3D
 var _knife: Node3D
 var _loaf_handle: Interactable
 var _butter: Interactable
 
 
 func _ready() -> void:
-	_loaf = show_mesh(PenthouseLarder.cached("loaf", _loaf_mesh), Vector3(-0.16, 0.041, -0.01))
+	_loaf = pivot(Vector3(-0.16, 0.041, -0.01)) # Its heel, so that it gets shorter from the cut end.
+	var bread := PenthouseLarder.model("food_cut_loaf", Vector3.ZERO, _loaf, "Loaf")
+	bread.position.x = 0.8 * SLICES * THICK
+	bread.scale.x = SLICES * THICK / 0.2
 	_knife = pivot(Vector3(0.05, 0.043, 0.085))
 	_knife.rotation.y = 1.45
 	show_mesh(PenthouseLarder.gather([
@@ -63,15 +66,3 @@ func _left_alone() -> void:
 	_loaf.scale.x = 1.0
 	_loaf.show()
 
-
-## The loaf lies along +X from its heel, with the cut end last.
-static func _loaf_mesh() -> Mesh:
-	var parts: Array = []
-	var long := SLICES * THICK
-	var along := Basis(Vector3.UP, PI / 2.0)
-	parts.append([Shapes.prism(PackedVector2Array([Vector2(-0.045, 0), Vector2(0.045, 0), Vector2(0.05, 0.03), Vector2(0.056, 0.06), Vector2(0.052, 0.085), Vector2(0.036, 0.1), Vector2(0.012, 0.106), Vector2(-0.012, 0.106), Vector2(-0.036, 0.1), Vector2(-0.052, 0.085), Vector2(-0.056, 0.06), Vector2(-0.05, 0.03)]), long, Blocks.material("#a8692c r0.75")), Transform3D(along, Vector3(long / 2.0, 0, 0))])
-	parts.append([Shapes.prism(PackedVector2Array([Vector2(-0.041, 0.004), Vector2(0.041, 0.004), Vector2(0.046, 0.032), Vector2(0.051, 0.06), Vector2(0.047, 0.081), Vector2(0.033, 0.094), Vector2(-0.033, 0.094), Vector2(-0.047, 0.081), Vector2(-0.051, 0.06), Vector2(-0.046, 0.032)]), 0.002, Blocks.material("#f0e0b8 r0.95")), Transform3D(along, Vector3(long + 0.0005, 0, 0))])
-	parts.append([PenthouseLarder.orb(Vector3(0.05, 0.1, 0.108), "#a8692c r0.75", 16), Vector3(0.002, 0.052, 0)])
-	for i: int in 3:
-		parts.append([PenthouseLarder.slab(Vector3(0.008, 0.006, 0.07), 0.003, "#dcb070 r0.9"), PenthouseLarder.tilted(Vector3(0, 0.5, 0), Vector3(0.03 + i * 0.045, 0.105, 0))])
-	return PenthouseLarder.gather(parts)
