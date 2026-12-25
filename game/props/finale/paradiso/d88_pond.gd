@@ -16,6 +16,7 @@ const SHORE := 17.75
 const WALL := 26.35
 const KNEEL := 17.3
 const ISLAND := 4.1
+const COPY_DETAIL := 0.3 # The copies in the water take plainer meshes sooner than the hall does.
 const LENGTH := 47.0 ## Seconds on the knees until the path is whole.
 const PATH_FROM := 29.0 # Of those, when the first stone is laid, and how long until the next.
 const PATH_EACH := 0.68
@@ -168,7 +169,10 @@ func show_piece(mesh: Mesh, where: Transform3D, material: Material, under: Node3
 
 ## Shows a thing and its copy in the water. `plain` is a simpler mesh for the copy.
 func mirror(mesh: Mesh, where: Transform3D, material: Material, plain: Mesh = null) -> Array[Node3D]:
-	return [show_piece(mesh, where, material), show_piece(plain if plain != null else mesh, where, material, _mirror)] as Array[Node3D]
+	var both: Array[Node3D] = [show_piece(mesh, where, material), show_piece(plain if plain != null else mesh, where, material, _mirror)]
+	(both[0] as GeometryInstance3D).lod_bias = 0.65
+	(both[1] as GeometryInstance3D).lod_bias = COPY_DETAIL
+	return both
 
 
 ## A crowd of one mesh, and its copy.
@@ -184,6 +188,7 @@ func _many(mesh: Mesh, places: Array[Transform3D], material: Material, plain: Me
 		node.multimesh = crowd
 		node.material_override = material
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.lod_bias = COPY_DETAIL if copy else 0.65
 		(_mirror if copy else self as Node3D).add_child(node)
 
 
