@@ -34,12 +34,12 @@ void vertex() {
 	shape = open_.w;
 }
 
-vec3 lit_by(vec4 key, vec3 light, vec3 body, vec3 normal, vec3 view, float openness, float gloss, float sharp, vec3 mirror) {
+vec3 lit_by(vec4 key, vec3 light, vec3 body, vec3 open_side, vec3 normal, vec3 view, float openness, float gloss, float sharp, vec3 mirror) {
 	vec3 way = key.w < 0.0 ? key.xyz : key.xyz - at;
 	float far = length(way);
 	way /= max(far, 0.001);
 	float falls = key.w < 0.0 ? 1.0 : pow(clamp(1.0 - pow(far / max(key.w, 0.01), 2.0), 0.0, 1.0), 2.0);
-	float reached = mix(1.0, figure_reached(normalize(open_way), openness, way), depth);
+	float reached = mix(1.0, figure_reached(open_side, openness, way), depth);
 	float straight = dot(normal, way);
 	vec3 lit = clamp((vec3(straight) + through * vec3(1.3, 1.0, 0.8)) / (1.0 + through), 0.0, 1.0);
 	float glint = pow(max(dot(normal, normalize(view + way)), 0.0), sharp) * (sharp + 8.0) * 0.04;
@@ -59,15 +59,16 @@ void fragment() {
 	vec3 body = figure_carving(tint, veins, openness, shape, place, up, far, own.z * differ, normal, gloss, metallic);
 	normal = normalize(mat3(MODEL_MATRIX) * normal);
 	smooth_ = normalize(mat3(MODEL_MATRIX) * smooth_);
+	vec3 open_side = figure_side(open_way, smooth_);
 	float dull = clamp(roughness + (1.0 - gloss) * 0.3, 0.08, 1.0);
 	float sharp = 2.0 / (dull * dull * dull * dull) + 1.0;
 	vec3 mirror = mix(vec3(0.05), body * 1.5, metallic) + shine * 0.35 * tint;
 	vec3 bare = body * (1.0 - metallic * 0.6);
 	// From all around, and least where the figure is in its own way.
-	vec3 from = normalize(mix(normal, normalize(open_way), 0.45));
+	vec3 from = normalize(mix(normal, open_side, 0.45));
 	vec3 light = mix(finale_ground.rgb, finale_sky.rgb, from.y * 0.5 + 0.5) * openness * openness * bare;
-	light += lit_by(finale_key_a, finale_key_a_color.rgb * seen.x, bare, normal, view, openness, gloss, min(sharp, 160.0), mirror);
-	light += lit_by(finale_key_b, finale_key_b_color.rgb * seen.y, bare, normal, view, openness, gloss, min(sharp, 160.0), mirror);
+	light += lit_by(finale_key_a, finale_key_a_color.rgb * seen.x, bare, open_side, normal, view, openness, gloss, min(sharp, 160.0), mirror);
+	light += lit_by(finale_key_b, finale_key_b_color.rgb * seen.y, bare, open_side, normal, view, openness, gloss, min(sharp, 160.0), mirror);
 	// What it mirrors, most along the outline.
 	float edge = pow(1.0 - clamp(dot(normal, view), 0.0, 1.0), 4.0);
 	vec3 mirrored = mix(finale_ground.rgb, finale_sky.rgb, smoothstep(-0.35, 0.45, reflect(-view, normal).y)) * openness;
