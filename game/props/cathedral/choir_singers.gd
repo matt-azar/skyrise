@@ -259,10 +259,11 @@ func _end_word(voice: Section, i: int, fade: float) -> void:
 	var from := float(voice.ends[i][1])
 	var long := float(voice.ends[i][2])
 	voice.ending.play(from)
-	get_tree().create_timer(long - 0.04, false).timeout.connect(func() -> void:
+	# A tween of their own ends with them. A timer would still go off after the floor is gone.
+	create_tween().tween_callback(func() -> void:
 		var now := voice.ending.get_playback_position() - from
 		if now > 0.0 and now > long - 0.3: # The next one on the shelf is not part of this.
-			voice.ending.stop())
+			voice.ending.stop()).set_delay(long - 0.04)
 
 
 func _sound(voice: Section, level: float, delta: float) -> void:

@@ -240,8 +240,7 @@ func test_gym_court_ball_leaves_the_floor() -> void:
 
 
 func _enter() -> GymCourt:
-	await start_game()
-	await game.floors.load_floor(19)
+	await start_on(19)
 	await physics_frames(4)
 	return GymCourt.of(game)
 

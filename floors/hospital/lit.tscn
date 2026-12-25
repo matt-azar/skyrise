@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dfv3x17tl2wo5"]
+
+[ext_resource type="PackedScene" path="res://floors/hospital/floor.tscn" id="1_toojf"]
+[ext_resource type="LightmapGIData" path="res://floors/hospital/light.lmbake" id="2_mww7g"]
+
+[node name="Hospital" type="Node3D" unique_id=1173708943]
+metadata/bake_key = "2572231fe43873f38193371a206e5560"
+
+[node name="Floor" parent="." unique_id=1120906493 instance=ExtResource("1_toojf")]
+
+[node name="Lightmap" type="LightmapGI" parent="." unique_id=312469961]
+quality = 2
+light_data = ExtResource("2_mww7g")

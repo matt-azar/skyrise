@@ -7,8 +7,9 @@
 #
 # Each copy runs many tests with the game's clock going as fast as the computer
 # can. A test that fails there runs again in a game of its own at normal speed,
-# and that result is the one that counts. SKYRISE_TEST_LOGS=FOLDER keeps the logs of
-# such a run. A test with a comment "# At real speed: why" above it never goes fast.
+# and that result is the one that counts. A test with a comment "# At real
+# speed: why" above it never goes fast. SKYRISE_TEST_LOGS=FOLDER keeps the logs,
+# with how long each test took.
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/common.sh"
 import_project
@@ -17,12 +18,14 @@ trap 'rm -rf -- "$work"' EXIT
 errors='^(SCRIPT |USER )?ERROR'
 
 run_godot() { # NAME [--fixed-fps 60] ARGS...
-	local on=() speed=() name="$1"
+	local on=() speed=() name="$1" limit="${SKYRISE_TEST_LIMIT:-600}"
 	shift
 	[[ "$name" != *test_data.* && "$name" != data.* ]] || on=(on_one_core) # These run the generator.
 	[[ "$1" != --fixed-fps ]] || { speed=("$1" "$2"); shift 2; }
+	# A copy with a list of tests watches each of them itself, in tests/run.gd.
+	[[ "$*" != *--queue=* ]] || limit=14400
 	mkdir -p "$work/$name"
-	XDG_DATA_HOME="$work/$name" "${on[@]}" timeout "${SKYRISE_TEST_LIMIT:-600}" "$godot" --headless "${speed[@]}" \
+	XDG_DATA_HOME="$work/$name" "${on[@]}" timeout "$limit" "$godot" --headless "${speed[@]}" \
 		--path "$root" res://tests/run.tscn -- --save-dir="$work/$name/save" "$@" >"$work/$name/log" 2>&1
 }
 
@@ -35,8 +38,9 @@ run_alone() { # TEST
 		status=0
 		run_godot "$name" --only="$1" || status=$?
 	fi
-	# A script error can end a test early without failing it.
-	if [[ $status -ne 0 ]] || grep -qE "$errors" "$work/$name/log"; then
+	# A script error can end a test early without failing it. What Godot says of
+	# leftovers as it closes, after the last test, is about no test.
+	if [[ $status -ne 0 ]] || tac "$work/$name/log" | sed -n '/^ok  /,$p' | grep -E "$errors" >/dev/null; then
 		cat "$work/$name/log"
 		echo "$1" >>"$work/failed"
 	else
@@ -93,8 +97,8 @@ done >"$work/ok"
 awk '{print $2}' "$work/ok" >"$work/passed"
 (( total > 40 )) || cat "$work/ok"
 cat "$work/fast" "$work/real" "$work/data" | grep -vxFf "$work/passed" >"$work/again" || true
+[[ -z "${SKYRISE_TEST_LOGS:-}" ]] || cp -r "$work" "$SKYRISE_TEST_LOGS"
 if [[ -s "$work/again" ]]; then
-	[[ -z "${SKYRISE_TEST_LOGS:-}" ]] || cp -r "$work" "$SKYRISE_TEST_LOGS"
 	if (( $(wc -l <"$work/again") > 40 )); then # Something shared is broken.
 		cat "$work"/together*/log "$work"/real*/log "$work"/data.*/log | grep -E "$errors|^      |^FAIL" | head -100
 		cp "$work/again" "$work/failed"

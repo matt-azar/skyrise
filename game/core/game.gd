@@ -121,6 +121,7 @@ static func _leave(tree: SceneTree, game: Node, code: int) -> void:
 	for i: int in LAST_FRAMES:
 		await tree.process_frame
 	await _finish_background_work(tree)
+	QuickScenes.stop()
 	tree.quit(code)
 
 

@@ -7,8 +7,7 @@ var room: WhiteRoom
 
 
 func _enter(x: float, z: float, age := WhiteRoom.ARRIVED) -> void:
-	await start_game()
-	await game.floors.load_floor(21)
+	await start_on(21)
 	room = WhiteRoom.of(game.floors)
 	_stand(x, z)
 	await physics_frames(20)

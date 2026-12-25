@@ -12,18 +12,11 @@ var _speeds: Array[float] = [0.0, 0.0]
 
 
 func _ready() -> void:
-	const RED := "#b5483c r0.4 m0.1"
-	for side: float in [-1.0, 1.0]:
-		for lean: float in [-1.0, 1.0]:
-			tube([Vector3(side * 1.55, 0, lean * 0.85), Vector3(side * 1.4, HOOK + 0.05, 0)], 0.024, RED)
-		tube([Vector3(side * 1.51, 0.55, -0.62), Vector3(side * 1.51, 0.55, 0.62)], 0.016, RED)
-	tube([Vector3(-1.44, HOOK + 0.05, 0), Vector3(1.44, HOOK + 0.05, 0)], 0.028, RED)
+	part(SuburbKit.mesh("street/yard", "swings"), Vector3.ZERO)
 	for i: int in 2:
 		var x := -0.62 + 1.24 * i
 		var hung := pivot(Vector3(x, HOOK, 0))
-		for side: float in [-1.0, 1.0]:
-			tube([Vector3(side * 0.2, 0, 0), Vector3(side * 0.2, SEAT - HOOK, 0)], 0.006, "#8e9296 r0.4 m0.8", hung)
-		rounded(Vector3(0.46, 0.025, 0.17), 0.01, Vector3(0, SEAT - HOOK, 0), "#2e3a52 r0.6", hung)
+		part(SuburbKit.mesh("street/yard", "swing"), Vector3.ZERO, hung)
 		_hung.append(hung)
 		var seat := Seat.new()
 		seat.name = "Seat%d" % (i + 1)

@@ -5,36 +5,27 @@ extends YellowProp
 const NAMES: Array[String] = ["Leasing", "Building manager", "Electrical", "Carpet", "Mail room", "Security", "Lobby desk", "Ceiling contractor", "Suite 1300"]
 const LAST := 8
 const HINT := "[1]-[9]  Dial      [Esc]  Hang up"
-const REST := Transform3D(Basis.IDENTITY, Vector3(-0.062, 0.035, 0.062))
+const REST := Transform3D(Basis.IDENTITY, Vector3(-0.062, 0.0, 0.060))
 const LIFTED := Transform3D(Basis(Vector3(0, 0, 1), 0.35), Vector3(-0.23, 0.0, 0.16))
 
 var _called := -1
 var _voice: Voice
 var _line: AudioStreamPlayer3D
 var _handset: Node3D
+var _cords: Array[Node3D] = [] # As it hangs, and with the handset lifted.
 var _station: PropStation
 var _wait := 0.0
 
 
 func _ready() -> void:
-	rounded(Vector3(0.2, 0.29, 0.05), 0.012, Vector3(0, 0, 0.025), "#c9bd90 r0.35")
-	rounded(Vector3(0.09, 0.05, 0.012), 0.004, Vector3(0.035, 0.105, 0.052), "#4a4536 r0.5")
-	box(Vector3(0.03, 0.022, 0.03), Vector3(-0.062, 0.125, 0.052), "#c9bd90 r0.35")
-	box(Vector3(0.03, 0.022, 0.03), Vector3(-0.062, -0.062, 0.052), "#c9bd90 r0.35")
+	piece("phone/phone")
 	for i: int in 12:
-		var at := Vector3(0.005 + (i % 3) * 0.03, 0.045 - floori(i / 3.0) * 0.027, 0.053)
-		rounded(Vector3(0.021, 0.018, 0.009), 0.003, at, "#efe8cf r0.4")
-		label("123456789*0#"[i], 0.011, at + Vector3(0, 0, 0.0052))
+		label("123456789*0#"[i], 0.011, Vector3(0.005 + (i % 3) * 0.03, 0.045 - floori(i / 3.0) * 0.027, 0.0562))
 	_handset = pivot(REST.origin)
-	rounded(Vector3(0.032, 0.17, 0.02), 0.009, Vector3(0, 0, 0.014), "#c9bd90 r0.35", _handset)
-	for end: float in [-1.0, 1.0]:
-		rounded(Vector3(0.046, 0.046, 0.03), 0.012, Vector3(0, end * 0.078, 0), "#c9bd90 r0.35", _handset)
-	var cord: Array[Vector3] = []
-	for i: int in 60:
-		var along := i / 59.0
-		cord.append(Vector3(-0.062 - 0.05 * sin(PI * along) + sin(i * 1.9) * 0.006, -0.07 - 0.34 * sin(PI * along) * (1.0 - 0.35 * along) - 0.07 * along, 0.04 + cos(i * 1.9) * 0.006))
-	tube(cord, 0.0022, "#b9ad80 r0.4")
-	box(Vector3(0.17, 0.25, 0.003), Vector3(0.24, 0.0, 0.0015), "#f0ead2 r0.9")
+	piece("phone/handset", Vector3.ZERO, _handset)
+	_cords = [piece("phone/cord"), piece("phone/cord_lifted")]
+	_cords[1].hide()
+	piece("phone/card")
 	label("EXTENSIONS", 0.013, Vector3(0.24, 0.108, 0.0036), Color("7a2a18"))
 	var lines := PackedStringArray()
 	for number: int in NAMES.size():
@@ -114,3 +105,6 @@ func _tone(id: String) -> void:
 func _move(to: Transform3D) -> void:
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_handset, "transform", to, 0.25)
+	tween.parallel().tween_callback(func() -> void:
+		_cords[0].visible = to == REST
+		_cords[1].visible = to != REST).set_delay(0.14)

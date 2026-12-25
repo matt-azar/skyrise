@@ -5,7 +5,7 @@ extends TestSuite
 ## Loads baggage claim (0) or the departures storey (1), and returns a prop by node name.
 func _enter(prop: String, storey := 1) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(40 + storey)
 	if game.floors.floor_root == null or game.floors.floor_root.get_node_or_null("Generated/Props/Hub") == null:
 		await game.floors.load_floor(40 + storey)
 	game.elevator.place_at(40 + storey)

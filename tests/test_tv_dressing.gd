@@ -7,10 +7,7 @@ func _prop(id: String) -> Prop:
 
 
 func _arrive(level: int) -> void:
-	await start_game()
-	await game.floors.load_floor(level)
-	game.elevator.place_at(level)
-	await physics_frames(2)
+	await start_on(level)
 
 
 func test_mirrors_show_the_room_one_at_a_time() -> void:

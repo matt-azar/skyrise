@@ -176,8 +176,7 @@ func _carry(delta: float) -> void:
 		var own := _march - path.w - 0.6
 		if own < 0.0:
 			continue
-		if not torch.visible:
-			torch.visible = true
+		if own < delta:
 			sound("rome_light", Vector3(path.x, 2.0, path.y), -10.0, randf_range(0.8, 1.2))
 		# Up, a moment's waving, along to the colonnade, and out by the gate at z = 3.
 		var walk := maxf(own - 3.2, 0.0) * 2.1

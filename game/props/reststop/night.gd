@@ -34,7 +34,7 @@ const LAMPS: Array[Dictionary] = [
 	{"id": "booth", "at": Vector3(16.92, 1.4, 6.0), "across": Vector3(0, 0, 0.45), "up": Vector3(0, 0.95, 0), "color": Color(0.5, 0.62, 0.62)},
 	{"id": "laundry", "at": Vector3(-4.8, 1.5, 1.4), "across": Vector3(1.7, 0, 0), "up": Vector3(0, 0.9, 0), "color": Color(0.42, 0.5, 0.5)},
 	{"id": "office", "at": Vector3(6.0, 1.6, 1.4), "across": Vector3(1.0, 0, 0), "up": Vector3(0, 0.6, 0), "color": Color(0.7, 0.45, 0.2)},
-	{"id": "headlights", "at": Vector3(6.3, 0.65, 8.2), "across": Vector3(0, 0, 0.75), "up": Vector3(0, 0.08, 0), "color": Color(0, 0, 0)},
+	{"id": "headlights", "at": Vector3(6.3, 0.65, 8.6), "across": Vector3(0, 0, 0.75), "up": Vector3(0, 0.08, 0), "color": Color(0, 0, 0)},
 ]
 
 ## What the player has done here: signs, tanks, keys, words written.
@@ -49,7 +49,7 @@ var _night: Environment
 var _elevator: Elevator
 var _ground: ShaderMaterial
 var _halo: ShaderMaterial
-var _dark: StandardMaterial3D
+var _dark: ShaderMaterial
 var _shown := -1.0
 var _off: Dictionary[String, bool] = {}
 
@@ -66,7 +66,8 @@ func _ready() -> void:
 	remember()
 	_ground = Blocks.material("reststop_asphalt") as ShaderMaterial
 	_halo = halo_material(false)
-	_dark = Blocks.material("reststop_night") as StandardMaterial3D
+	_dark = Blocks.material("reststop_night") as ShaderMaterial
+	_dark.set_shader_parameter(&"ground", global_position.y)
 	_show_lamps()
 	FloorManager.when_complete(_find_sky)
 
@@ -207,7 +208,8 @@ func _process(_delta: float) -> void:
 	_night.glow_intensity = 0.55 * here
 	if absf(lost - _shown) > 0.001:
 		_shown = lost
-		_dark.albedo_color = color.linear_to_srgb()
+		_dark.set_shader_parameter(&"fog", color.linear_to_srgb())
+		_dark.set_shader_parameter(&"lost", lost)
 		_ground.set_shader_parameter(&"lost", lost)
 		_ground.set_shader_parameter(&"shine", 1.0 - lost)
 		_halo.set_shader_parameter(&"strength", 1.0 - lost)
@@ -248,3 +250,5 @@ func _exit_tree() -> void:
 	_night = null
 	# The materials are shared with whoever loads the floor next.
 	_ground.set_shader_parameter(&"lost", 0.0)
+	_dark.set_shader_parameter(&"lost", 0.0)
+	_dark.set_shader_parameter(&"fog", NIGHT_COLOR)

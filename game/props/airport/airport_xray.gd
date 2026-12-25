@@ -40,25 +40,11 @@ func _build() -> void:
 	_belt.set_shader_parameter(&"width", 0.58)
 	part(AirportKit.sweep(PackedVector2Array([Vector2(-0.29, BELT), Vector2(0.29, BELT)]),
 			PackedVector3Array([Vector3(-LONG / 2.0 + 0.04, 0, 0), Vector3(LONG / 2.0 - 0.04, 0, 0)]), _belt), Vector3.ZERO)
-	var weld := Office80Weld.new()
-	var shell := "#c9c5b6 r0.5"
-	for side: float in [-1.0, 1.0]:
-		weld.box(Vector3(LONG, 0.13, 0.05), Vector3(0, BELT - 0.045, side * 0.315), AirportKit.STEEL)
-		for end: float in [-1.0, 1.0]:
-			weld.box(Vector3(0.06, BELT - 0.1, 0.06), Vector3(end * (LONG / 2.0 - 0.12), (BELT - 0.1) / 2.0, side * 0.29), AirportKit.STEEL)
-		weld.box(Vector3(TUNNEL.x, TUNNEL.y, 0.07), Vector3(0, BELT + TUNNEL.y / 2.0 - 0.02, side * (TUNNEL.z / 2.0 - 0.035)), shell)
-		weld.box(Vector3(TUNNEL.x * 0.8, 0.05, 0.006), Vector3(0, BELT + 0.42, side * (TUNNEL.z / 2.0 + 0.001)), AirportKit.YELLOW)
-	weld.box(Vector3(TUNNEL.x, 0.08, TUNNEL.z), Vector3(0, BELT + TUNNEL.y, 0), shell, Vector3.ZERO, 0.02)
-	weld.box(Vector3(TUNNEL.x, BELT - 0.06, TUNNEL.z - 0.08), Vector3(0, (BELT - 0.06) / 2.0, 0), shell)
-	weld.box(Vector3(0.1, 0.52, 0.1), Vector3(0.1, BELT + TUNNEL.y + 0.26, 0.0), AirportKit.DARK)
-	weld.box(Vector3(0.62, 0.46, 0.4), Vector3(0.1, BELT + TUNNEL.y + 0.32, 0.03), "#b9b4a4 r0.6", Vector3.ZERO, 0.03)
-	part(weld.done(), Vector3.ZERO).name = "Machine"
+	part(AirportKit.mesh("security/security", "machine"), Vector3.ZERO).name = "Machine"
+	part(AirportKit.mesh("security/security", "curtain"), Vector3.ZERO).name = "Curtain"
 	Blocks.add_shape(self, "Bed", Vector3(LONG, BELT + 0.02, 0.68), Vector3(0, (BELT + 0.02) / 2.0, 0))
 	Blocks.add_shape(self, "Tunnel", Vector3(TUNNEL.x, TUNNEL.y + 0.62, TUNNEL.z), Vector3(0, BELT + (TUNNEL.y + 0.62) / 2.0, 0))
-	for end: float in [-1.0, 1.0]:
-		for i: int in 6:
-			box(Vector3(0.005, 0.52, 0.108), Vector3(end * (TUNNEL.x / 2.0 - 0.02 - (i % 2) * 0.008), BELT + 0.28, -0.275 + i * 0.11), AirportKit.RUBBER)
-	words("PLACE BAGS FLAT ON THE BELT", 0.05, Vector3(0, BELT + 0.42, TUNNEL.z / 2.0 + 0.006), Color("121212"), "sign")
+	words("PLACE BAGS FLAT ON THE BELT", 0.05, Vector3(0, BELT + 0.42, TUNNEL.z / 2.0 + 0.0065), Color("121212"), "sign")
 
 
 ## The screen shows a small world of its own, seen from above on pale glass.

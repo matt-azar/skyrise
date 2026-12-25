@@ -41,6 +41,7 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - Prop shapes in `data/props.json` can be boxes, cylinders or rounded boxes. Give a prop with many small parts `"merge": true` so it draws as one mesh, and `"lods": true` too if its shapes are round or fine, which adds plainer versions for far away. Props made from downloaded models are small scenes in `game/props/`.
 - A floor with many props of its own keeps them in `data/props/<floor>.json`, in the same format as `data/props.json`.
 - Other shapes are `lathe` (spun outline), `sphere`, `tube` (bar along a path) and `prism` (cut-out outline). A lathe is drawn from one side only: its outline must run upward on the outside, or the shape is inside out. A material can also be plain paint written in place, such as `"#a03020 r0.3 m1 g2"`: roughness, metal and glow.
+- A script must leave the prop's own boxes where they are, because they carry baked light. To merge what the script made, give it a node of its own first. If the boxes themselves must move, put `"moves": true` in the prop's data, which keeps them out of the bake.
 - A prop's `script` adds moving and usable parts to its boxes. In floor data, `set` gives one copy its own exported values.
 - A room's `slope` ramps its floor down, for raked seating or a sunken end. Props stand on the ramp by themselves. Walls beside it need a `bottom` below 0.
 - A prop's `models` places downloaded models beside its boxes, with `at`, `turn`, `scale` and `only` (one node of the file). The material `"none"` makes a box solid but unseen, for the shape of a model.
@@ -48,6 +49,12 @@ Matt plays in dev mode and leaves notes on things in the game. At the start of a
 - `tools/floor_kit.py` has short names for writing a floor's data from Python. `tools/assets/get.py` fetches one texture or model and records it.
 - A floor can have several storeys. See "Floors with several storeys" below.
 - Plan coordinates are `[x, z]` in meters. +x is east, +z is south, and the elevator cab is at `[0, 0]`. Every floor leaves the same elevator opening in its wall at z = 1.3.
+
+## Sculpted models
+
+- `tools/blender/kit.py` makes models with Blender: bevels, spun and cut-out shapes, draped cloth, darkened seams. Its opening comment says how to install Blender as a Python module, and `tools/reststop/models/` has examples. It works in the cloud.
+- Color is kept in the points of the mesh, so everything of one roughness draws as one. Round the finishes to a few values.
+- Put the model in a prop's `models`, or take its nodes from a script when parts move, and give the prop solid boxes of `"none"` that fit what is seen. A gap that looks wide enough must let the player through, and an edge over about 0.08 m stops them unless it has an unseen slope beside it.
 
 ## Floors with several storeys
 
@@ -99,6 +106,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
 - Give a sun or skylight of your own `sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY`. Otherwise it is part of the sky, and Godot draws the sky's light again for every room's reflection, which holds up a frame by about 50 ms on Intel graphics. `tests/test_data.gd` checks that `sky_mode` is set.
 - `game/start.gd` is the loading screen. It must not name the game's larger classes, or Godot reads them all before drawing it. Behind it the 3D view is off until `Game._look_around` draws the first view on every side. `scripts/bench --startup [LEVEL]` measures starting.
+- `QuickScenes` reads generated scenes from binary copies in `.godot/quick_scenes`, some 20 times as fast as the text. A copy is named after its text, so it can't be out of date. The game makes a floor's copies as it first loads it, and `scripts/quicken` makes all that are missing (`./play` runs it in the background). `scripts/quicken --check` compares every copy with its text. Never commit copies.
 - Close the game with `Game.quit()`, never `get_tree().quit()`. Godot can wait forever if shaders or files are still queued, so `quit` lets that work run out first.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
 - Give every variable, argument and return value a type. Tabs for indentation.
@@ -225,7 +233,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Levels 18 to 20, floor `gym`. `python3 tools/floors/gym_floor.py` lays it out from the `gym_<area>.py` files beside it: `reception`, `graphics` (paint, signs and prints), `pool`, `court`, `baths`, `training` (weights, cardio and the track), `hall` (climbing and gymnastics) and `ring` (boxing and the studio). Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/gym/`.
 - Each area has a stripe color, in `gym_kit.py` and `GymClub`. `GymClub.post(self, "free_throws", value)` hands a result to the record board, whose list is `data/gym/records.json`, and `GymClub.tell` sends news to the group `gym_listeners`.
 - `Water` (`game/core/water.gd`) makes any volume swimmable. The pool's basin hangs into level 18, with windows into it.
-- A static function that returns its own class can leak scripts at exit and fail the tests. See `ring_lights.gd`.
+- A static function that returns its own class can leak scripts at exit. See `ring_lights.gd`.
 
 ## Amusement park
 
@@ -272,6 +280,8 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `suburb` (70, 71): don't bake it, because its light is live and the hour changes. `house()` in `suburb.py` writes both houses. `SuburbTown.of(node)` holds the hour, lamps and `memory`. `SuburbStill` joins parts at load, so keep a part in a script variable if it moves.
 - `reststop` (72, 73): `RestStop.of(node)` holds the night, quarters and `memory`. Wet ground mirrors its `LAMPS` list, so move a lamp in both places.
 - `waiting` (74): `WaitingBureau` in `floor.tscn` holds the errand. Its forms, clerks and drawers are in `data/waiting.json`.
+- Their models are sculpted by `tools/<id>/models/*.py` with Blender. See "Sculpted models" below.
+- `reststop`'s motel props are in `reststop_motel.py`. The walls and sky are `night.gdshader`, which draws the land past the edges by where the eye looks, so anything seen out there is added in the shader.
 - `liminal_balloon` is on all six. Its `spots` are `[x, z, storey]`, and `tests/test_liminal.gd` checks there is room at each.
 
 ## Julius Caesar
@@ -386,7 +396,10 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 
 ## Checking
 
-- Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 10 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
+- Run `scripts/test NAME` for what you are working on, and `scripts/test --changed` before landing. That runs what your changes can break, and everything when something shared changed. All of it takes about 16 minutes on 4 cores. The tests do real walking, riding, saving and reachability of every room.
+- A test on a floor begins with `start_on(level)`, which starts the game in the elevator there. `start_game()` starts in the lobby, and loading a floor after it costs a second for nothing.
+- What another thread reads or works out takes real time: wait for it with `wait_for_work`, not `wait_until`.
+- Tests read the generated scenes through `QuickScenes` too, and make copies as they need them.
 - Tests run on a fast clock, many in one game. One that depends on real time needs `# At real speed: why.` above its `func`.
 - A test that visits every floor should return its floors from `parts()`, as `tests/test_building.gd` does, so that they run side by side.
 - For anything visible, run `scripts/shots` and look at the pictures.

@@ -14,6 +14,7 @@ const STEEL := "#8d9490 r0.45 m0.5"
 
 static var _index: Dictionary = {}
 static var _paints: Dictionary[String, StandardMaterial3D] = {}
+static var _shapes: Dictionary[String, Mesh] = {}
 
 
 static func about(id: String) -> Dictionary:
@@ -89,6 +90,18 @@ static func patch(uv: Rect2, size: Vector2, material: Material) -> ArrayMesh:
 	return mesh
 
 
+## A part of one of the school's models, such as `shape("lockers/lockers", "Door")`
+## from art/models/school_lockers/lockers.glb. tools/school/models/ makes them.
+static func shape(file: String, id: String) -> ArrayMesh:
+	var key := file + "/" + id
+	if not _shapes.has(key):
+		var scene := (load("res://art/models/school_%s.glb" % file) as PackedScene).instantiate()
+		for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
+			_shapes[file + "/" + String(node.name)] = (node as MeshInstance3D).mesh
+		scene.free()
+	return _shapes[key] as ArrayMesh
+
+
 ## One mesh from many, [[mesh, transform], ...], with a surface for each material.
 static func join(pieces: Array[Array]) -> ArrayMesh:
 	var tools: Dictionary[Material, SurfaceTool] = {}
@@ -127,14 +140,17 @@ static func bar(path: Array[Vector3], radius: float, material: String, sides := 
 	return Shapes.tube(PackedVector3Array(path), radius, Blocks.material(material), sides)
 
 
-## A mesh repeated many times at the cost of one.
-static func crowd(parent: Node3D, mesh: Mesh, places: Array[Transform3D]) -> MultiMeshInstance3D:
+## A mesh repeated many times at the cost of one, each in its own color if there are any.
+static func crowd(parent: Node3D, mesh: Mesh, places: Array[Transform3D], colors := PackedColorArray()) -> MultiMeshInstance3D:
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
+	many.use_colors = not colors.is_empty()
 	many.mesh = mesh
 	many.instance_count = places.size()
 	for i: int in places.size():
 		many.set_instance_transform(i, places[i])
+		if many.use_colors:
+			many.set_instance_color(i, colors[i].srgb_to_linear())
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
 	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC

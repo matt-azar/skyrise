@@ -336,8 +336,7 @@ func test_basement_garage_trash_can() -> void:
 
 
 func _enter(level: int) -> void:
-	await start_game()
-	await ride_to(level)
+	await start_on(level)
 	equal(game.floors.level, level, "level")
 
 

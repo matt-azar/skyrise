@@ -20,12 +20,10 @@ func _ready() -> void:
 	if hedge != Vector3.ZERO:
 		box(hedge * Vector3(0.86, 0.9, 0.8), Vector3(0, hedge.y * 0.45, 0), "#263a1c r1")
 		return
-	tube([Vector3(0, 0, 0), Vector3(0.02, tall * 0.3, 0.01), Vector3(-0.02, tall * 0.62, 0)], 0.055, "#6a5341 r0.9")
-	for i: int in 5:
-		var a := TAU * i / 5.0
-		tube([Vector3(0, tall * (0.38 + 0.03 * i), 0), Vector3(cos(a), 0, sin(a)) * tall * 0.17 + Vector3(0, tall * 0.62, 0)], 0.022, "#6a5341 r0.9")
 	# It stands on a cross of boards, with the turf laid up to it.
-	cylinder(0.2, 0.02, Vector3(0, 0.02, 0), "#3a2c20 r1")
+	var trunk := part(SuburbKit.mesh("street/tree", "trunk"), Vector3.ZERO)
+	trunk.scale = Vector3.ONE * tall / 3.9
+	trunk.visibility_range_end = 0.0
 
 
 static func _leaf_material() -> StandardMaterial3D:

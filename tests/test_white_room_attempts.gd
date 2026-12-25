@@ -6,8 +6,7 @@ const PROPS := "Generated/Props/"
 
 
 func _enter(at: Vector3) -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	await _go(at)
 
 

@@ -4,9 +4,7 @@ extends TestSuite
 
 
 func _enter() -> void:
-	await start_game()
-	await game.floors.load_floor(39)
-	game.elevator.place_at(39)
+	await start_on(39)
 	await _stand(Vector3(-1.5, 0, -7.2))
 
 

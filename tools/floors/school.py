@@ -14,160 +14,43 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
 
 TEAL, OCHRE, STEEL, CHROME = "#24594a r0.5", "#c8923a r0.42", "#8d9490 r0.45 m0.5", "#c9ccca r0.22 m0.9"
-SLATE, CREAM, BLACK, OAK = "#24463a r0.92", "#e6dfc8 r0.7", "#1d1e1d r0.5", "#a9763f r0.45"
+SLATE, CREAM, BLACK, OAK = "#24463a r0.92", "#e6dfc8 r0.7", "#1d1e1d r0.5", "school_oak"
 HALL, ROOM, VINYL, SQUARES = "school_wall", "school_wall_room", "school_floor", "school_floor_room"
 SUN = "#ffbf73"
 TUBE = "#f3f6e2"
 Q = [90, 0, 0]
 
 
+def still(name, x=0, y=0, z=0):
+    """A model from art/models/school_*, made by tools/school/models/."""
+    return {"scene": f"res://art/models/school_{name}.glb", "at": [rn(x), rn(y), rn(z)]}
+
+
+def whole(name, *solid, script=None, **k):
+    """A prop that is one model, with the boxes that make it solid."""
+    return prop(list(solid), models=[still(name)], script=script and "school/" + script, **k)
+
+
 # --- Props
 
-def lockers():
-    f = [s(2.4, 0.12, 0.34, 0, 0, -0.01, "#26302c r0.6"), s(2.4, 0.05, 0.37, 0, 1.9, 0, TEAL), b(2.4, 1.78, 0.012, 0, 0.12, -0.184, "#1b433a r0.6"),
-         b(2.4, 0.012, 0.34, 0, 1.46, -0.01, "#1f4b40 r0.6"), hit(2.4, 1.8, 0.34, 0, 0.1, -0.01), b(2.4, 0.1, 0.02, 0, 1.81, 0.18, TEAL), b(2.4, 0.03, 0.02, 0, 0.105, 0.172, TEAL)]
-    for i in range(7):
-        x = -1.2 + i * 0.4
-        x = max(-1.195, min(1.195, x))
-        f.append(b(0.012, 1.78, 0.36, x, 0.12, 0, "#1f4b40 r0.6"))
-        f.append(b(0.02 if 0 < i < 6 else 0.012, 1.78, 0.012, x, 0.12, 0.178, TEAL))
-    return prop(f, script="school/lockers", merge=True)
+def lockers(): return whole("lockers/frame", hit(2.4, 1.95, 0.35, 0, 0, -0.005), script="lockers")
 
 
-def window(w, h, bars=2, rows=2):
-    f = [b(w, h, 0.01, 0, 0, 0.01, "school_daylight"), s(w + 0.24, 0.05, 0.2, 0, -0.1, 0.1, CREAM)]
-    for x in (-1, 1): f.append(b(0.08, h + 0.12, 0.09, x * (w / 2 + 0.02), -0.05, 0.045, CREAM))
-    for y in (-0.05, h - 0.02): f.append(b(w + 0.12, 0.08, 0.09, 0, y, 0.045, CREAM))
-    for i in range(1, bars): f.append(b(0.04, h, 0.06, -w / 2 + w * i / bars, 0, 0.03, CREAM))
-    for i in range(1, rows): f.append(b(w, 0.04, 0.06, 0, h * i / rows, 0.03, CREAM))
-    return prop(f, merge=True)
+def window(name, w, h): return prop([b(w, h, 0.01, 0, 0, 0.01, "school_daylight"), hit(w + 0.24, 0.05, 0.19, 0, -0.106, 0.095)], models=[still("walls/" + name)])
 
 
-def board(w=3.6):
-    f = [b(w, 1.2, 0.02, 0, 0.95, 0.02, SLATE), s(w + 0.1, 0.02, 0.1, 0, 0.9, 0.07, OAK), b(w + 0.1, 0.035, 0.012, 0, 0.9, 0.118, OAK)]
-    f += [b(w + 0.12, 0.06, 0.035, 0, y, 0.02, OAK) for y in (0.89, 2.15)] + [b(0.06, 1.3, 0.035, x * (w / 2 + 0.03), 0.9, 0.02, OAK) for x in (-1, 1)]
-    f += [cyl(0.011, 0.075, w / 2 - 0.3 + i * 0.09, 0.915, 0.075, m, turn=[0, 0, 90]) for i, m in enumerate(("#f1efe4 r0.9", "#efd76a r0.9", "#e79a9a r0.9"))]
-    return prop(f, script="school/board", merge=True)
-
-
-def case(w, levels, h, deep=0.36, back=True):
-    f = [s(0.03, h, deep, x * (w / 2 + 0.015), 0, 0, "maple") for x in (-1, 1)] + [s(w, 0.03, deep, 0, h - 0.03, 0, "maple"), b(w, 0.08, deep - 0.04, 0, 0, 0, "maple")]
-    f += [b(w, 0.022, deep - 0.02, 0, y - 0.022, 0, "maple") for y in levels]
-    f += [s(w, h - 0.05, 0.02, 0, 0.03, -deep / 2 + 0.01, "maple"), hit(w, h, deep - 0.06, 0, 0, -0.03)]
-    return prop(f, script="school/shelves", merge=True)
-
-
-def fountain(top):
-    """`top` is the height of the rim."""
-    return prop([s(0.42, 0.34, 0.3, 0, top - 0.36, 0.16, "#e9ebe6 r0.2"), s(0.46, 0.05, 0.38, 0, top - 0.05, 0.19, CHROME, r=0.012),
-                 cyl(0.27, 0.012, 0.0, top - 0.008, 0.2, "#6d7371 r0.25 m0.9"), cyl(0.03, 0.05, -0.12, top, 0.2, CHROME), b(0.1, top - 0.36, 0.1, 0, 0, 0.08, STEEL),
-                 b(0.5, top + 0.5, 0.006, 0, 0, 0.004, "#dfe3dd r0.25")], script="school/fountain", merge=True)
-
-
-def cart(h=0.75, w=0.62, d=0.5):
-    f = [s(w, 0.025, d, 0, h - 0.025, 0, STEEL, r=0.008), b(w, 0.025, d, 0, 0.25, 0, STEEL, r=0.008), hit(w, h, d, 0, 0, 0)]
-    for x in (-1, 1):
-        for z in (-1, 1):
-            f += [b(0.022, h - 0.06, 0.022, x * (w / 2 - 0.02), 0.06, z * (d / 2 - 0.02), CHROME), cyl(0.06, 0.025, x * (w / 2 - 0.02), 0.03, z * (d / 2 - 0.02), BLACK, turn=[0, 0, 90])]
-    return prop(f, merge=True)
-
-
-def table(w, d, h, top="maple", edge=None, legs=CHROME):
-    f = [s(w, 0.035, d, 0, h - 0.035, 0, top, r=0.01)]
-    if edge: f.append(b(w + 0.006, 0.014, d + 0.006, 0, h - 0.025, 0, edge))
-    for x in (-1, 1):
-        for z in (-1, 1): f.append(b(0.04, h - 0.03, 0.04, x * (w / 2 - 0.08), 0, z * (d / 2 - 0.08), legs))
-        f.append(b(0.03, 0.04, d - 0.2, x * (w / 2 - 0.08), 0.12, 0, legs))
-    return prop(f, merge=True)
-
-
-def desk():
-    return prop([s(1.5, 0.035, 0.75, 0, 0.725, 0, "maple", r=0.01), b(1.4, 0.5, 0.02, 0, 0.2, -0.3, STEEL)] +
-                [s(0.03, 0.725, 0.66, x * 0.68, 0, 0, STEEL) for x in (-1, 1)], merge=True)
-
-
-def cot():
-    f = [s(0.7, 0.1, 1.85, 0, 0.32, 0, "#a9b9b4 r0.8", r=0.04), b(0.72, 0.03, 1.1, 0, 0.415, 0.3, "#c5d3cd r1", r=0.012), b(0.5, 0.09, 0.32, 0, 0.41, -0.72, "#f0eee6 r1", r=0.04), b(0.66, 0.006, 1.8, 0, 0.42, 0, "#f3f1ea r1")]
-    for x in (-1, 1):
-        f.append(b(0.03, 0.03, 1.9, x * 0.35, 0.33, 0, CHROME))
-        for z in (-1, 1): f.append(b(0.03, 0.33, 0.03, x * 0.33, 0, z * 0.85, CHROME))
-    return prop(f, script="school/cot", merge=True)
-
-
-def trophy_case():
-    f = [s(2.4, 0.42, 0.46, 0, 0, 0, "maple"), s(2.4, 0.1, 0.46, 0, 2.0, 0, "maple"), b(2.3, 1.6, 0.02, 0, 0.42, -0.21, "#3a5a4e r0.95"), hit(2.4, 1.7, 0.3, 0, 0.4, -0.05)]
-    f += [b(0.05, 1.6, 0.46, x * 1.175, 0.42, 0, "maple") for x in (-1, 1)]
-    f += [b(2.28, 0.012, 0.36, 0, y - 0.012, 0.0, "#cfe0dc r0.05 a0.35") for y in (0.97, 1.44)]
-    f += [b(2.28, 0.03, 0.4, 0, 0.47, 0, "maple"), b(2.3, 1.56, 0.006, 0, 0.43, 0.215, "#d5e6e0 r0.04 a0.08"), b(0.02, 1.56, 0.02, 0, 0.43, 0.22, CHROME)]
-    return prop(f, script="school/trophies", merge=True)
-
-
-def cooler():
-    """A chest with a real hollow, so the cartons sit inside."""
-    f = [s(1.2, 0.6, 0.66, 0, 0.04, 0, "#e9ebe6 r0.3"), b(1.14, 0.04, 0.6, 0, 0, 0, BLACK), b(1.2, 0.18, 0.006, 0, 0.4, 0.332, "#3a6f9c r0.4")]
-    f += [s(1.2, 0.27, 0.05, 0, 0.64, z * 0.305, "#e9ebe6 r0.3") for z in (-1, 1)] + [s(0.05, 0.27, 0.56, x * 0.575, 0.64, 0, "#e9ebe6 r0.3") for x in (-1, 1)]
-    f += [b(1.1, 0.01, 0.56, 0, 0.7, 0, "#aeb8ba r0.3 m0.6"), b(1.18, 0.012, 0.04, 0, 0.9, 0.3, STEEL), b(1.18, 0.012, 0.04, 0, 0.9, -0.3, STEEL)]
-    return prop(f, script="school/milk", merge=True)
-
-
-def overhead():
-    f = [s(0.36, 0.2, 0.36, 0, 0, 0, "#6f7a78 r0.5", r=0.015), b(0.31, 0.012, 0.31, 0, 0.2, 0, BLACK), b(0.28, 0.05, 0.28, 0, 0.205, 0, "#e8e6da r0.3"),
-         b(0.03, 0.62, 0.03, 0.17, 0.1, -0.17, CHROME), b(0.24, 0.035, 0.05, 0.08, 0.66, -0.12, "#6f7a78 r0.5"), b(0.13, 0.09, 0.14, 0, 0.62, 0, "#6f7a78 r0.5", r=0.01), b(0.12, 0.01, 0.13, 0, 0.75, -0.02, "#dfe6e8 r0.02 m1", turn=[40, 0, 0]),
-         cyl(0.05, 0.04, 0, 0.58, 0, BLACK)]
-    return prop(f, script="school/overhead", merge=True)
-
-
-def filmstrip():
-    f = [s(0.34, 0.05, 0.36, -0.27, 0, 0.0, "#7a4a34 r0.6", r=0.01), b(0.34, 0.04, 0.36, -0.27, 0.05, 0, "#d9ccab r0.6"),
-         s(0.18, 0.15, 0.3, 0.19, 0.04, 0.02, "#5d6b68 r0.45", r=0.02), b(0.16, 0.05, 0.26, 0.19, 0, 0.02, BLACK), cyl(0.06, 0.12, 0.19, 0.09, -0.18, CHROME, turn=Q), cyl(0.05, 0.02, 0.19, 0.14, -0.245, "#fff1cf r0.1 g1", turn=Q),
-         cyl(0.07, 0.05, 0.19, 0.19, -0.02, STEEL), b(0.02, 0.16, 0.02, 0.24, 0.18, 0.08, STEEL), cyl(0.09, 0.03, 0.19, 0.29, 0.06, "#2a2b2c r0.5", turn=[0, 0, 90])]
-    return prop(f, script="school/filmstrip", merge=True)
-
-
-def habitat():
-    f = [b(0.7, 0.02, 0.4, 0, 0, 0, BLACK), b(0.68, 0.05, 0.38, 0, 0.012, 0, "#c9a56a r1"), hit(0.7, 0.42, 0.4, 0, 0, 0), b(0.7, 0.02, 0.4, 0, 0.4, 0, "#5d6460 r0.7 a0.6"), cyl(0.09, 0.02, -0.2, 0.05, 0.1, "#b23a2c r0.4"),
-         b(0.16, 0.09, 0.14, -0.22, 0.05, -0.1, "#a9763f r0.8"), b(0.05, 0.06, 0.01, -0.22, 0.05, -0.028, "#120d08 r1"), b(0.012, 0.14, 0.012, 0.17, 0.05, -0.05, STEEL)]
-    f += [b(0.69, 0.38, 0.004, 0, 0.02, z * 0.197, "#d5e6e0 r0.04 a0.1") for z in (-1, 1)] + [b(0.004, 0.38, 0.39, x * 0.347, 0.02, 0, "#d5e6e0 r0.04 a0.1") for x in (-1, 1)]
-    f += [b(0.012, 0.4, 0.012, x * 0.345, 0.01, z * 0.195, BLACK) for x in (-1, 1) for z in (-1, 1)]
-    return prop(f, script="school/habitat", merge=True)
-
-
-def easel():
-    f = [b(0.76, 0.98, 0.015, 0, 0.72, 0, "#c9975a r0.6"), b(0.8, 0.02, 0.12, 0, 0.7, 0.1, "maple")]
-    f += [b(0.035, 1.8, 0.03, x * 0.36, 0, -0.03, "maple") for x in (-1, 1)] + [b(0.035, 1.72, 0.03, 0, 0, -0.24, "maple", turn=[14, 0, 0]), hit(0.7, 1.6, 0.3, 0, 0, -0.16)]
-    f += [cyl(0.055, 0.07, -0.3 + i * 0.12, 0.72, 0.11, "#e9ebe6 r0.3") for i in range(6)] + [cyl(0.048, 0.004, -0.3 + i * 0.12, 0.788, 0.11, m + " r0.3") for i, m in enumerate(("#b8332a", "#e3b02e", "#2f5f9c", "#3f7f4a", "#26231f", "#f6f1e2"))]
-    return prop(f, merge=True)
-
-
-def ditto():
-    f = [s(0.34, 0.06, 0.4, 0, 0, 0, "#5d6b68 r0.4", r=0.015), b(0.05, 0.26, 0.03, 0, 0.04, -0.15, "#5d6b68 r0.4"), b(0.05, 0.26, 0.03, 0, 0.04, 0.145, "#5d6b68 r0.4"),
-         b(0.28, 0.012, 0.3, 0.33, 0.028, 0, STEEL), b(0.012, 0.05, 0.3, 0.47, 0.028, 0, STEEL), b(0.26, 0.012, 0.28, -0.3, 0.13, 0, STEEL, turn=[0, 0, -20]), b(0.21, 0.02, 0.26, -0.3, 0.145, 0, "#f4f1ea r0.9", turn=[0, 0, -20]),
-         b(0.08, 0.05, 0.26, -0.03, 0.05, 0, BLACK)]
-    return prop(f, script="school/ditto", merge=True)
-
-
-def stool():
-    f = [s(0.34, 0.035, 0.34, 0, 0.565, 0, "maple", r=0.012)]
-    for x in (-1, 1):
-        for z in (-1, 1): f.append(b(0.025, 0.57, 0.025, x * 0.13, 0, z * 0.13, STEEL))
-        f.append(b(0.02, 0.02, 0.26, x * 0.13, 0.2, 0, STEEL))
-    return prop(f, merge=True, seats=[{"at": [0, 0.6, 0], "size": [0.42, 0.75, 0.42]}])
+def board(): return whole("walls/board", script="board")
 
 
 def risers():
-    f, seats = [], []
-    for i in range(3):
-        f.append(s(6.4, 0.38 + 0.32 * i, 0.8, 0, 0, -0.8 * i, "maple"))
-        f.append(b(6.4, 0.03, 0.02, 0, 0.35 + 0.32 * i, 0.4 - 0.8 * i, TEAL))
-        for k in range(8): seats.append({"at": [-2.8 + k * 0.8, 0.38 + 0.32 * i, -0.8 * i + 0.1], "size": [0.76, 0.5 + 0.32 * i, 0.6]})
-    return prop(f, merge=True, seats=seats)
+    seats = [{"at": [-2.8 + k * 0.8, 0.38 + 0.32 * i, -0.8 * i + 0.1], "size": [0.76, 0.5 + 0.32 * i, 0.6]} for i in range(3) for k in range(8)]
+    return whole("furniture/risers", *[hit(6.4, 0.38 + 0.32 * i, 0.8, 0, 0, -0.8 * i) for i in range(3)], seats=seats)
 
 
-def volcano():
-    pts = [[0.24, 0], [0.225, 0.02], [0.13, 0.14], [0.07, 0.27], [0.055, 0.33], [0.035, 0.33], [0.03, 0.3], [0, 0.3]]
-    return prop([s(0.6, 0.02, 0.6, 0, 0, 0, "#7d9a5a r1"), lathe(pts, 0, 0.015, 0, "#6b4a32 r1", sides=11), lathe([[0.072, 0.262], [0.058, 0.333], [0.05, 0.335], [0.05, 0.26]], 0, 0.015, 0, "#a3352a r0.9", sides=11), hit(0.4, 0.3, 0.4, 0, 0, 0)] +
-                [sph(0.07, 0.06, 0.07, x, 0.02, z, "#4f7a3f r1", sides=8) for x, z in ((0.23, 0.2), (-0.24, 0.12), (0.18, -0.24))] +
-                [cyl(0.055, 0.12, -0.42, 0, 0.1, "#dfe9e4 r0.1 a0.5"), cyl(0.03, 0.02, -0.42, 0.12, 0.1, "#b23a2c r0.5"), b(0.09, 0.12, 0.05, -0.42, 0, -0.06, "#d8733a r0.7")], script="school/volcano", merge=True)
+def tabletop(name, w, d, h, *more, **k): return whole("desks/" + name, hit(w, 0.035, d, 0, h - 0.035, 0), *more, **k)
+
+
+def fountain(rim): return prop([hit(0.42, 0.34, 0.32, 0, rim - 0.36, 0.16), hit(0.46, 0.05, 0.38, 0, rim - 0.05, 0.19)], models=[still("walls/fountain", y=rim)], script="school/fountain")
 
 
 greenhouse = json.loads((R / "data/props").joinpath(next(p.name for p in (R / "data/props").glob("*.json") if '"greenhouse_microscope"' in p.read_text())).read_text())["props"]["greenhouse_microscope"]
@@ -175,53 +58,51 @@ scope = [{**m, "at": [0, 0, 0]} for m in greenhouse["models"]]
 
 PROPS = {
     "school_lockers": lockers(),
-    "school_window": window(1.7, 1.35),
-    "school_window_tall": window(2.0, 1.7, 3, 2),
-    "school_window_end": window(2.4, 1.9, 4, 3),
+    "school_window_tall": window("window_tall", 2.0, 1.7),
+    "school_window_end": window("window_end", 2.4, 1.9),
     "school_board": board(),
-    "school_shelves": case(1.6, [0.1, 0.45, 0.8], 1.18),
-    "school_shelves_tall": case(1.6, [0.1, 0.45, 0.8, 1.15, 1.5], 1.9),
+    "school_shelves": whole("furniture/bookcase", hit(1.66, 1.18, 0.36, 0, 0, 0), script="shelves"),
     "school_fountain": fountain(0.86),
     "school_fountain_low": fountain(0.62),
-    "school_cart": cart(),
-    "school_table": table(1.6, 0.8, 0.72, "#d9d3bd r0.4", "#7f4a2a r0.5"),
-    "school_table_low": table(1.3, 0.8, 0.56, "maple", TEAL),
-    "school_table_lab": table(2.4, 0.8, 0.88, "#1f2222 r0.35", None, "maple"),
-    "school_desk": desk(),
-    "school_counter": prop([s(3.0, 0.9, 0.5, 0, 0, 0, "maple"), s(3.1, 0.04, 0.6, 0, 0.9, 0, CREAM, r=0.01), b(3.0, 0.1, 0.02, 0, 0, 0.255, BLACK)], merge=True),
-    "school_cot": cot(),
-    "school_trophies": trophy_case(),
-    "school_milk": cooler(),
-    "school_overhead": overhead(),
-    "school_screen": prop([b(2.1, 1.9, 0.01, 0, 0, 0.012, "#efeee6 r0.9"), cyl(0.07, 2.2, 0, 0.88, 0.03, STEEL, turn=[0, 0, 90]), b(2.1, 0.03, 0.03, 0, -0.03, 0.015, BLACK)], merge=True),
-    "school_filmstrip": filmstrip(),
-    "school_habitat": habitat(),
-    "school_easel": easel(),
+    "school_cart": whole("furniture/cart", hit(0.62, 0.75, 0.5, 0, 0, 0)),
+    "school_table": tabletop("table", 1.6, 0.8, 0.72),
+    "school_table_low": tabletop("table_low", 1.3, 0.8, 0.56),
+    "school_table_lab": tabletop("table_lab", 2.4, 0.8, 0.88),
+    "school_desk": tabletop("teacher", 1.5, 0.75, 0.76, hit(0.4, 0.66, 0.66, 0.51, 0.09, 0), hit(0.03, 0.66, 0.66, -0.695, 0.09, 0), hit(1.0, 0.42, 0.02, -0.21, 0.28, 0.315), script="desk"),
+    "school_counter": whole("furniture/counter", hit(3.0, 0.9, 0.52, 0, 0, 0), hit(3.1, 0.04, 0.6, 0, 0.9, 0)),
+    "school_cot": whole("furniture/cot", hit(0.7, 0.43, 1.86, 0, 0, 0), script="cot"),
+    "school_trophies": whole("furniture/trophy_case", hit(2.4, 0.44, 0.46, 0, 0, 0), hit(2.4, 1.7, 0.3, 0, 0.4, -0.05), script="trophies"),
+    "school_milk": whole("furniture/cooler", hit(1.2, 0.69, 0.66, 0, 0, 0), *[hit(1.2, 0.2, 0.05, 0, 0.69, z * 0.305) for z in (-1, 1)], *[hit(0.05, 0.2, 0.56, x * 0.575, 0.69, 0) for x in (-1, 1)], script="milk"),
+    "school_overhead": whole("machines/overhead", hit(0.36, 0.25, 0.36, 0, 0, 0), script="overhead"),
+    "school_screen": whole("walls/screen"),
+    "school_filmstrip": whole("machines/film", hit(0.34, 0.09, 0.36, -0.27, 0, 0), hit(0.18, 0.2, 0.3, 0.19, 0, 0.02), script="filmstrip"),
+    "school_habitat": whole("machines/habitat", hit(0.7, 0.42, 0.4, 0, 0, 0), script="habitat"),
+    "school_easel": whole("furniture/easel", hit(0.7, 1.6, 0.3, 0, 0, -0.16)),
     "school_paint": prop(script="school/board"),
-    "school_ditto": ditto(),
-    "school_stool": stool(),
+    "school_ditto": whole("machines/ditto", hit(0.34, 0.27, 0.4, 0, 0, 0), script="ditto"),
+    "school_stool": whole("desks/stool", hit(0.34, 0.035, 0.34, 0, 0.565, 0), seats=[{"at": [0, 0.6, 0], "size": [0.42, 0.75, 0.42]}]),
     "school_risers": risers(),
-    "school_volcano": volcano(),
+    "school_volcano": whole("machines/volcano", hit(0.4, 0.3, 0.4, 0, 0, 0), script="volcano"),
     "school_microscope": prop([hit(0.2, 0.38, 0.24, 0, 0, 0)], models=scope, script="school/microscope"),
     "school_piano": prop(scene="res://game/music/upright_piano.tscn"),
-    "school_clock": prop([cyl(0.35, 0.045, 0, -0.0225, 0.0225, BLACK, turn=Q)], script="school/clock"),
-    "school_master": prop([b(0.92, 1.34, 0.12, 0, 0.8, 0.06, "maple", r=0.012), b(0.8, 0.36, 0.006, 0, 0.94, 0.12, "#1d2a25 r0.4"), b(0.96, 0.05, 0.15, 0, 2.12, 0.07, "maple"), cyl(0.5, 0.01, 0, 1.615, 0.119, "#b08a3c r0.3 m1", turn=Q)], script="school/school", merge=True),
-    "school_bell": prop([cyl(0.17, 0.05, 0, 0.135, 0.045, CHROME, turn=Q), b(0.1, 0.1, 0.04, 0, 0.0, 0.02, STEEL), b(0.3, 0.24, 0.09, 0, -0.27, 0.045, "maple")] + [b(0.24, 0.012, 0.004, 0, -0.24 + i * 0.026, 0.091, BLACK) for i in range(7)], script="school/bell", merge=True),
+    "school_clock": prop(script="school/clock"),
+    "school_master": whole("furniture/master", hit(0.92, 1.34, 0.12, 0, 0.8, 0.06), script="school"),
+    "school_bell": prop(script="school/bell"),
     "school_door": prop(script="school/door"),
     "school_desks": prop(script="school/desks"),
     "school_papers": prop(script="school/papers"),
-    "school_map": prop([b(1.9, 0.09, 0.09, 0, -0.045, 0.045, STEEL, r=0.02)], script="school/wall_map"),
-    "school_globe": prop([cyl(0.2, 0.02, 0, 0, 0, "maple"), cyl(0.03, 0.09, 0, 0.02, 0, "#b08a3c r0.3 m1"), tube([[0.0, 0.09, 0], [0.1, 0.12, 0], [0.175, 0.2, 0], [0.185, 0.29, 0], [0.14, 0.39, 0], [0.075, 0.44, 0]], 0.006, "#b08a3c r0.3 m1")], script="school/globe"),
+    "school_map": whole("walls/roller", script="wall_map"),
+    "school_globe": whole("machines/globe_stand", script="globe"),
     "school_roll_book": prop([b(0.24, 0.01, 0.32, 0, 0, 0, "#3a5a4e r0.7")], script="school/roll_book"),
     "school_xylophone": prop([b(0.03, 0.045, 0.5, 0, 0, 0.08, "maple", turn=[0, 82, 0]), b(0.03, 0.045, 0.5, 0, 0, -0.08, "maple", turn=[0, 98, 0])], script="school/xylophone"),
-    "school_metronome": prop([prism([[-0.06, 0], [0.06, 0], [0.028, 0.23], [-0.028, 0.23]], 0.09, 0, 0, 0, "#5b3420 r0.35")], script="school/metronome"),
+    "school_metronome": whole("machines/metronome", script="metronome"),
     "school_triangle": prop(script="school/triangle"),
     "school_recorders": prop([lathe([[0.075, 0], [0.09, 0.19], [0.084, 0.19], [0.07, 0.01], [0, 0.01]], 0, 0, 0, "#3a6f9c r0.4")], script="school/recorders"),
     "school_picture_book": prop(script="school/picture_book"),
     "school_checkout": prop(script="school/checkout"),
-    "school_pa": prop([cyl(0.15, 0.03, 0, 0, 0, STEEL), b(0.06, 0.03, 0.03, 0.06, 0.025, 0.05, BLACK), tube([[0, 0.02, 0], [0, 0.16, 0], [0, 0.24, 0.02], [0, 0.29, 0.06]], 0.007, CHROME), sph(0.06, 0.06, 0.075, 0, 0.27, 0.075, "#3a3d3c r0.6")], script="school/pa"),
+    "school_pa": whole("machines/microphone", script="pa"),
     "school_height": prop(script="school/height_chart"),
-    "school_lost_found": prop([s(0.6, 0.3, 0.02, 0, 0, z * 0.2, "#b88c52 r0.9") for z in (-1, 1)] + [s(0.02, 0.3, 0.42, x * 0.3, 0, 0, "#b88c52 r0.9") for x in (-1, 1)] + [b(0.6, 0.02, 0.4, 0, 0, 0, "#b88c52 r0.9"), b(0.58, 0.16, 0.38, 0, 0.14, 0, "#4a3f4a r1")], script="school/lost_found", merge=True),
+    "school_lost_found": prop([hit(0.6, 0.32, 0.42, 0, 0, 0)], script="school/lost_found"),
     "school_hall_pass": prop(script="school/hall_pass"),
     "school_planes": prop(script="school/planes"),
     "school_hopscotch": prop(script="school/hopscotch"),
@@ -231,12 +112,12 @@ PROPS = {
     "school_long_hall": prop(script="school/long_hall"),
     "school_tone": prop(script="school/tone"),
     "school_exit": prop(script="school/exit"),
-    "school_tube_off": prop([b(1.2, 0.03, 0.3, 0, -0.03, 0, "#a9ada3 r0.45")]),
-    "school_radiator": prop([s(2.2, 0.62, 0.26, 0, 0.04, 0.13, "#cfd1c4 r0.55", r=0.01), b(2.1, 0.04, 0.2, 0, 0, 0.12, BLACK)] + [b(1.9, 0.012, 0.004, 0, 0.12 + i * 0.03, 0.262, "#6f7570 r0.8") for i in range(5)] + [b(1.9, 0.004, 0.012, 0, 0.66, 0.07 + i * 0.03, "#6f7570 r0.8") for i in range(5)], merge=True),
-    "school_rug": prop([cyl(3.0, 0.012, 0, 0, 0, "#3f7f78 r1"), cyl(2.3, 0.013, 0, 0, 0, "#c79a3a r1"), cyl(1.5, 0.014, 0, 0, 0, "#a8452f r1"), cyl(0.7, 0.015, 0, 0, 0, "#e6dfc8 r1")]),
-    "school_cushion": prop([b(0.42, 0.09, 0.42, 0, 0.01, 0, "#3a6f9c r1", r=0.04)], seats=[{"at": [0, 0.1, 0], "size": [0.45, 0.3, 0.45]}]),
-    "school_music_stand": prop([cyl(0.3, 0.02, 0, 0, 0, BLACK), cyl(0.02, 1.0, 0, 0.02, 0, BLACK), b(0.44, 0.3, 0.012, 0, 0.98, 0.03, BLACK, turn=[-20, 0, 0]), b(0.44, 0.015, 0.06, 0, 0.98, 0.065, BLACK), hit(0.3, 1.2, 0.2, 0, 0, 0)], merge=True),
-    "school_bench_wall": prop([s(1.8, 0.04, 0.36, 0, 0.4, 0, "maple", r=0.012)] + [s(0.04, 0.4, 0.32, x * 0.75, 0, 0, STEEL) for x in (-1, 1)], seats=[{"at": [x * 0.6, 0.44, 0], "size": [0.58, 0.5, 0.4]} for x in (-1, 0, 1)]),
+    "school_tube_off": whole("walls/fixture"),
+    "school_radiator": whole("walls/radiator", hit(2.2, 0.66, 0.26, 0, 0, 0.13)),
+    "school_rug": whole("furniture/rug"),
+    "school_cushion": whole("things/cushion", seats=[{"at": [0, 0.1, 0], "size": [0.45, 0.3, 0.45]}]),
+    "school_music_stand": whole("furniture/music_stand", hit(0.14, 1.2, 0.14, 0, 0, 0)),
+    "school_bench_wall": whole("desks/bench", hit(1.8, 0.04, 0.36, 0, 0.4, 0), *[hit(0.04, 0.4, 0.32, x * 0.75, 0, 0) for x in (-1, 1)], seats=[{"at": [x * 0.6, 0.44, 0], "size": [0.58, 0.5, 0.4]} for x in (-1, 0, 1)]),
 }
 
 PROPS["school_piano"].pop("boxes")
@@ -342,7 +223,7 @@ props = [
     P("stair_window", "school_window_end", -6.3, -4.5, 0, 2.9), taped("stair_note", "note_wash", -3.7, -0.4, -90, 1.5, 0.42),
     P("stair_tone", "school_tone", -6.3, -2, 0, 2.5, volume=-24.0), P("stair_bench", "school_bench_wall", -6.3, -4.25, 0),
     # Cross hall
-    P("cross_window", "school_window_end", 5.4, WALL_N, 0, 0.8), P("fountain", "school_fountain", 3.7, -2.3, 90), P("fountain_low", "school_fountain_low", 3.7, -3.05, 90, spout=[-0.09, 0.66, 0.2]),
+    P("cross_window", "school_window_end", 5.4, WALL_N, 0, 0.8), P("fountain", "school_fountain", 3.7, -2.3, 90, spout=[-0.09, 0.9, 0.2]), P("fountain_low", "school_fountain_low", 3.7, -3.05, 90, spout=[-0.09, 0.66, 0.2]),
     P("hopscotch", "school_hopscotch", 5.4, -4.4), D("door_music", "MUSIC", 3.6, -9.5, 90), D("door_nurse", "NURSE", 7.2, -12, -90),
     papers("cross_board", ["note_field", "draw_boat", "note_days", "draw_family", "draw_rainbow", "note_stars", "draw_cake", "note_helpers"], 7.09, -4.2, -90, 1.55, columns=4, tall=0.34),
     P("exit_cross", "school_exit", 5.4, -13.2, 0, 3.3), P("bell_cross", "school_bell", 3.7, -7.2, 90, 2.5), P("clock_cross", "school_clock", 7.1, -8.6, -90, 2.5), P("tone_cross", "school_tone", 5.4, -9, 0, 3.0),
@@ -372,7 +253,7 @@ props = [
     P("office_bin", "waste_bin", 14.9, -2.1), taped("office_fire", "note_fire", 9.0, 1.19, 180, 1.55, 0.4),
     # Nurse
     P("cot", "school_cot", 12.8, -13.7, 0), papers("eye_chart", ["eye_chart"], 9.6, WALL_N, 0, 1.6, columns=1, tall=0.8, cork=False, eyes=0.75), P("height_chart", "school_height", 11.2, -6.11, 180),
-    P("nurse_desk", "school_desk", 9.4, -8.4, 0), P("nurse_chair", "chair", 9.4, -7.6, 180), doc("nurse_card", "nurse_card", 9.7, -8.45, 0.763, 0), taped("nurse_wash", "note_wash", 7.31, -9.6, 90, 1.5, 0.42),
+    P("nurse_desk", "school_desk", 9.4, -8.4, 180), P("nurse_chair", "chair", 9.4, -7.6, 180), doc("nurse_card", "nurse_card", 9.7, -8.45, 0.763, 0), taped("nurse_wash", "note_wash", 7.31, -9.6, 90, 1.5, 0.42),
     P("nurse_window", "school_window_tall", 12.1, WALL_N, 0, 1.45), P("nurse_scale_bench", "school_bench_wall", 13.3, -9.2, -90),
     # Principal
     P("principal_desk", "school_desk", 16.8, -11.2, 0), P("principal_chair", "office_chair", 16.8, -12.3, 180), P("microphone", "school_pa", 16.8, -11.25, 180, 0.76), doc("principal_letter", "principal", 17.3, -11.2, 0.763, 180),
@@ -407,7 +288,7 @@ props += on(1,
     D("door_26", "26", -14, 1.3, 0), D("door_20", "20", 11, 1.3, 0), D("door_21", "21", -11, 4.9, 180), D("door_22", "22", 0, 4.9, 180), D("door_23", "23", 11, 4.9, 180, class_inside=True), taped("knock", "note_knock", 9.95, 4.79, 180, 1.5, 0.34),
     P("stair_head_tone", "school_tone", -6.3, 0.5, 0, 3, volume=-24.0),
     # Cross hall and North Hall
-    P("up_cross_window", "school_window_end", 5.4, WALL_N, 0, 0.8), P("up_fountain", "school_fountain", 3.7, -2.3, 90), P("up_fountain_low", "school_fountain_low", 3.7, -3.05, 90, spout=[-0.09, 0.66, 0.2]),
+    P("up_cross_window", "school_window_end", 5.4, WALL_N, 0, 0.8), P("up_fountain", "school_fountain", 3.7, -2.3, 90, spout=[-0.09, 0.9, 0.2]), P("up_fountain_low", "school_fountain_low", 3.7, -3.05, 90, spout=[-0.09, 0.66, 0.2]),
     papers("up_cross_board", ["draw_rainbow", "draw_dream", "note_helpers", "draw_moon", "draw_beach", "draw_bus", "note_days", "draw_house"], 7.09, -4.0, -90, 1.55, columns=4, tall=0.34), D("door_lounge", "TEACHERS", 7.2, -10, -90),
     P("up_bell_cross", "school_bell", 3.7, -7.2, 90, 2.5), taped("north_rules", "note_rules", 3.71, -11.6, 90, 1.55, 0.5), P("up_exit_cross", "school_exit", 5.4, -7.6, 0, 3.3), P("up_clock_cross", "school_clock", 7.1, -7.0, -90, 2.5),
     *[P(f"north_{side}_{i + 1}", "school_lockers", x, z, yaw, nameless=True, first=901 if side == "a" else 907) for side, z, yaw in (("a", -14.65, 0), ("b", -12.49, 180)) for i, x in enumerate(NORTH)],
@@ -479,8 +360,8 @@ lights += on(1, Lt("stair_top", -6.3, 0.2, 3.5, (1.2, 0.3), 0.8, 6.0, TUBE))
 props.append({"id": "liminal_balloon", "kind": "liminal_balloon", "at": [0, 0], "set": {"spots": [[-19.3, 2.9, 0], [6.7, -14.3, 0], [19.2, 14.2, 0], [-8.4, 0.9, 1], [-19.3, -14.3, 1]]}})
 wfloor("school", 3.5, rooms, walls, props, lights, "#2b2f2c r0.6",
        wells=[well("stairwell", [-9, -4.6, -3.6, 0.6], 0, 1, CREAM)],
-       stairs=[stairs("stairs_lower", -7.62, 0.6, 0, 2.5, 2.0, 3.2, "#7c857e r0.42", rail=OAK), stairs("stairs_upper", -4.98, -2.6, 180, 2.5, 2.0, 3.2, "#7c857e r0.42", y=2.0, rail=OAK)],
-       landings=[landing("stair_landing", [-9, -4.6, -3.6, -2.6], 2.0, "#7c857e r0.42")],
+       stairs=[stairs("stairs_lower", -7.62, 0.6, 0, 2.5, 2.0, 3.2, "school_tread", rail=OAK), stairs("stairs_upper", -4.98, -2.6, 180, 2.5, 2.0, 3.2, "school_tread", y=2.0, rail=OAK)],
+       landings=[landing("stair_landing", [-9, -4.6, -3.6, -2.6], 2.0, "school_tread")],
        rails=on(1, rail("stair_rail", [-8.9, 0.62], [-6.24, 0.62], OAK)))
 stop(42, "Harrow Pond Elementary", "school")
 stop(43, "Harrow Pond, Upstairs", "school", 1)

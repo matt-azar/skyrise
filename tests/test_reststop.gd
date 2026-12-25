@@ -115,6 +115,29 @@ func test_reststop_fuel_and_car() -> void:
 	check(is_equal_approx(car.radio.dial, dial), "the dial moved")
 
 
+func test_reststop_walk_between_pumps() -> void:
+	await _start()
+	var player := game.player
+	var ground := _spot(0, 0, 0).y
+	player.place(_spot(2.2, 0.02, 4.2), PI, 0.0)
+	await physics_frames(3)
+	var high := [0.0]
+	await _walk(func() -> bool:
+		high[0] = maxf(high[0], player.global_position.y - ground)
+		return player.global_position.z > 7.1, "crossing the island")
+	check(high[0] > 0.12 and high[0] < 0.25, "stood %.2f high on the island" % high[0])
+	player.yaw = PI / 2.0
+	await _walk(func() -> bool: return player.global_position.x < 0.0, "getting past the car")
+	player.yaw = PI
+	await _walk(func() -> bool: return player.global_position.z > 10.0, "coming out behind the car")
+	check(absf(player.global_position.y - ground) < 0.05, "not back on the ground")
+	# And over the other low edges out here.
+	for from: Vector3 in [Vector3(-9.7, 0.02, 5.4), Vector3(-8.0, 0.02, 10.1)]:
+		player.place(_spot(from.x, from.y, from.z), 0.0, 0.0)
+		await physics_frames(3)
+		await _walk(func() -> bool: return player.global_position.z < _spot(0, 0, from.z - 2.0).z, "stepping over the edge at %s" % from)
+
+
 func test_reststop_hose_is_only_so_long() -> void:
 	await _start()
 	var pump := _prop("Pump1") as RestStopPump
@@ -389,9 +412,7 @@ func test_reststop_pool_light() -> void:
 
 func _start() -> void:
 	Engine.time_scale = 1.0
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	await settle()
 
 
@@ -410,6 +431,7 @@ func _prop(id: String) -> Node3D:
 
 ## Stands in front of a prop, `at` counted from its origin, on the ground there.
 func _stand_at(prop: Node3D, at: Vector3) -> void:
+	await wait_until(func() -> bool: return game.player.station == null and game.player._station_blend == 0.0, 2.0, "the camera to come back")
 	game.player.place(prop.to_global(at) + Vector3.UP * 0.02)
 	await physics_frames(4)
 

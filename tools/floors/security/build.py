@@ -14,7 +14,7 @@ for file in sorted(here.glob("room_*.py")):
     for key in m.PROPS: assert key not in props,key
     props.update(m.PROPS); places+=m.PLACES; lights+=getattr(m,"LIGHTS",[]); views+=getattr(m,"VIEWS",[])
 places.sort(key=lambda p:p["kind"]!="sec_net")  # Props come in one by one, and most ask for the net.
-k.wprops("security",props)
+k.wprops("security",props,apart=True)
 k.wfloor("security",base.H,base.ROOMS,base.WALLS,places,lights,wells=base.WELLS,stairs=base.STAIRS,decks=base.DECKS,rails=base.RAILS,light_detail=0.7,faint_light={"color": "#a9b0bf", "energy": 0.12})
 for i,name in enumerate(("Building security","Building security, second tier","Building security, the Eye","Building security, lamp deck")):
     k.stop(47+i,name,"security",i)

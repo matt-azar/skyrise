@@ -1,0 +1,83 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cmmg521c6go3o"
+path="res://.godot/imported/furniture.glb-d233c3f08768bdcbc12f43ec959baf42.scn"
+
+[deps]
+
+source_file="res://art/models/yellow_furniture/furniture.glb"
+dest_files=["res://.godot/imported/furniture.glb-d233c3f08768bdcbc12f43ec959baf42.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.05
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"yellow_black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/yellow_black.tres",
+"use_external/path": "res://art/materials/yellow_black.tres"
+},
+"yellow_cloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/yellow_cloth.tres",
+"use_external/path": "res://art/materials/yellow_cloth.tres"
+},
+"yellow_laminate": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/yellow_laminate.tres",
+"use_external/path": "res://art/materials/yellow_laminate.tres"
+},
+"yellow_oak": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/yellow_oak.tres",
+"use_external/path": "res://art/materials/yellow_oak.tres"
+},
+"yellow_paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/yellow_paper.tres",
+"use_external/path": "res://art/materials/yellow_paper.tres"
+},
+"yellow_rug": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/yellow_rug.tres",
+"use_external/path": "res://art/materials/yellow_rug.tres"
+},
+"yellow_steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/yellow_steel.tres",
+"use_external/path": "res://art/materials/yellow_steel.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=0

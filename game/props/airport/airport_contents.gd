@@ -34,6 +34,10 @@ func _process(delta: float) -> void:
 			_hands[i].rotation.z = -TAU * (beat % 120) / 120.0 - i * 0.4
 
 
+func _model(node: String, at: Vector3, parent: Node3D = self) -> MeshInstance3D:
+	return part(AirportKit.mesh("contents/contents", node), at, parent)
+
+
 ## Looking at a thing says a line.
 func _look(prompt: String, line: String, size: Vector3, at: Vector3, noise := "") -> Interactable:
 	return handle(prompt, size, at, func(_player: Player) -> void:
@@ -59,21 +63,14 @@ func _fill_grey() -> void:
 
 func _fill_tan() -> void:
 	first_words = "A shirt, a tie and a sandwich."
-	rounded(Vector3(0.3, 0.035, 0.26), 0.012, Vector3(-0.1, 0.02, -0.02), "#d5dce2 r0.95")
-	box(Vector3(0.09, 0.006, 0.05), Vector3(-0.1, 0.04, -0.12), "#c3ccd4 r0.95")
-	for i: int in 4:
-		cylinder(0.005, 0.003, Vector3(-0.1, 0.0395, -0.08 + i * 0.05), "#f2f0ea r0.4")
-	rounded(Vector3(0.055, 0.012, 0.3), 0.004, Vector3(-0.235, 0.045, 0.0), "#6d2f35 r0.7").rotation.y = 0.12
+	_model("shirt", Vector3(-0.1, 0, -0.02))
+	_model("tie", Vector3(-0.205, 0.033, 0.01)).rotation.y = 0.12
 	_look("Look at the shirt", "The laundry mark says Alder.", Vector3(0.3, 0.05, 0.26), Vector3(-0.1, 0.03, -0.02))
 	var paper := pivot(Vector3(0.17, 0.003, 0.0))
-	rounded(Vector3(0.19, 0.004, 0.19), 0.001, Vector3.ZERO, PAPER, paper).rotation.y = 0.2
+	_model("wrap", Vector3.ZERO, paper).rotation.y = 0.2
 	for side: float in [-1.0, 1.0]:
-		var half := pivot(Vector3(side * 0.03, 0.004, side * 0.026), paper)
+		var half := _model("sandwich", Vector3(side * 0.03, 0.004, side * 0.036), paper)
 		half.rotation.y = 0.2 + (PI if side > 0.0 else 0.0)
-		var wedge := PackedVector2Array([Vector2(-0.055, -0.03), Vector2(0.055, -0.03), Vector2(0.0, 0.03)])
-		for layer: Array in [["#d9b98a r0.9", 0.012, 0.006], ["#7f9a4c r0.8", 0.004, 0.014], ["#e8cf7a r0.6", 0.005, 0.018], ["#d9b98a r0.9", 0.012, 0.027]]:
-			var slice := part(Shapes.prism(wedge, layer[1], Blocks.material(layer[0])), Vector3(0, layer[2], 0), half)
-			slice.rotation.x = -PI / 2.0
 	var bite := handle("Take the sandwich", Vector3(0.19, 0.06, 0.18), Vector3(0.17, 0.035, 0.0), func(player: Player) -> void:
 		paper.hide()
 		Hands.of(player).take(AirportGoods.make("sandwich")))
@@ -102,8 +99,7 @@ func _fill_red() -> void:
 	flag.rotation.y = 0.4
 	var spade := pivot(Vector3(-0.12, 0.075, 0.06))
 	spade.rotation = Vector3(0.15, 0.7, 0)
-	rounded(Vector3(0.05, 0.006, 0.07), 0.002, Vector3(0, 0, -0.05), "#2f6f9a r0.4", spade)
-	cylinder(0.006, 0.1, Vector3(0, 0.004, 0.03), "#2f6f9a r0.4", spade).rotation.x = PI / 2.0
+	_model("spade", Vector3.ZERO, spade)
 	_look("Feel the sand", "The sand is dry on top and damp underneath.", Vector3(0.42, 0.05, 0.34), Vector3(-0.06, 0.055, 0.0), "airport_sand")
 	_look("Look at the flag", "A paper flag for a sandcastle.", Vector3(0.09, 0.12, 0.07), Vector3(0.155, 0.14, -0.06))
 
@@ -115,23 +111,14 @@ func _fill_nest() -> void:
 
 ## A suitcase in a suitcase, five deep.
 func _nested(parent: Node3D, scale_by: float, depth: int, at: Vector3) -> void:
-	var colors: Array[String] = ["#7c5a34 r0.5", "#3d5a63 r0.5", "#87322c r0.5", "#b4a06a r0.5", "#26282c r0.4"]
+	var colors: Array[Color] = [Color("7c5a34"), Color("3d5a63"), Color("87322c"), Color("b4a06a"), Color("34373c")]
 	var size := Vector3(0.7, 0.28, 0.46) * scale_by
 	var home := pivot(at, parent)
 	var shells: Array[Node3D] = [pivot(Vector3.ZERO, home), pivot(Vector3(0, size.y * 0.5, -size.z / 2.0), home)]
 	for half: int in 2:
-		var weld := Office80Weld.new()
-		var tall := size.y * 0.5
-		var middle := Vector3(0, 0, size.z / 2.0 if half == 1 else 0.0)
-		var wall := 0.02 * scale_by
-		weld.box(Vector3(size.x, wall, size.z), middle + Vector3(0, tall - wall / 2.0 if half == 1 else wall / 2.0, 0), colors[depth - 1])
-		for side: float in [-1.0, 1.0]:
-			weld.box(Vector3(wall, tall, size.z), middle + Vector3(side * (size.x - wall) / 2.0, tall / 2.0, 0), colors[depth - 1])
-			weld.box(Vector3(size.x, tall, wall), middle + Vector3(0, tall / 2.0, side * (size.z - wall) / 2.0), colors[depth - 1])
-			weld.box(Vector3(size.x * 0.06, tall * 0.3, wall), middle + Vector3(side * size.x * 0.3, tall * (0.12 if half == 1 else 0.86), size.z / 2.0 + wall * 0.3), "#c9a95c r0.3 m0.7")
-		if half == 0:
-			weld.box(Vector3(size.x * 0.24, tall * 0.12, wall * 1.6), Vector3(0, tall * 0.7, size.z / 2.0 + wall), "#1a1817 r0.6")
-		Blocks.add_mesh(shells[half], "Shell", weld.done(), Vector3.ZERO).gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		var shell := part(AirportKit.mesh("cases/cases", "sample_lid" if half == 1 else "sample_tray"), Vector3.ZERO, shells[half])
+		shell.scale = Vector3.ONE * scale_by
+		AirportKit.tint(shell, "airport_grain", colors[depth - 1])
 	var opener := Interactable.new()
 	opener.prompt = "Open the smaller suitcase" if depth < 5 else "Open the last one"
 	opener.position = Vector3(0, size.y + 0.01, 0)
@@ -152,16 +139,9 @@ func _fill_blue() -> void:
 	first_words = "Eleven glove samples, all for the left hand."
 	var colors: Array[String] = ["#7a2f36", "#26303a", "#c9a36a", "#4c6b57", "#8a8f94", "#191919", "#b8643a", "#5a4a78", "#d9d2bd", "#35586b", "#6b4a2c"]
 	for i: int in 11:
-		var glove := pivot(Vector3(-0.21 + (i % 6) * 0.084, 0.012 + (i / 6) * 0.018, -0.07 + (i / 6) * 0.13 + (i % 2) * 0.02))
+		var glove := pivot(Vector3(-0.21 + (i % 6) * 0.084, 0.004 + (i / 6) * 0.018 + (i % 2) * 0.004, -0.07 + (i / 6) * 0.11 + (i % 2) * 0.02))
 		glove.rotation = Vector3(0, (i * 1.7 - 3.0) * 0.12, 0)
-		var weld := Office80Weld.new()
-		var cloth := colors[i] + " r0.95"
-		weld.box(Vector3(0.062, 0.016, 0.075), Vector3(0, 0, 0.02), cloth, Vector3.ZERO, 0.007)
-		weld.box(Vector3(0.056, 0.018, 0.035), Vector3(0, 0, 0.07), cloth, Vector3.ZERO, 0.007)
-		for finger: int in 4:
-			weld.box(Vector3(0.0135, 0.013, [0.05, 0.06, 0.056, 0.042][finger]), Vector3(0.0225 - finger * 0.015, 0, -0.038), cloth, Vector3(0, (1.5 - finger) * -4.0, 0), 0.006)
-		weld.box(Vector3(0.015, 0.013, 0.05), Vector3(0.042, 0, 0.012), cloth, Vector3(0, -38, 0), 0.006) # The thumb of a left hand lying palm down.
-		part(weld.done(), Vector3.ZERO, glove)
+		AirportKit.tint(_model("glove", Vector3(0, -0.004, 0), glove), "airport_cloth", Color(colors[i]))
 	_look("Try one on", "The label says size 8.", Vector3(0.5, 0.06, 0.3), Vector3(0, 0.03, 0), "airport_cloth")
 
 
@@ -186,20 +166,16 @@ func _fill_green() -> void:
 		var clock := pivot(at)
 		clock.rotation = Vector3(-PI / 2.0 + 0.25, 0, (i * 37 % 11 - 5) * 0.03)
 		var color: String = ["#d9d2bd r0.4", "#a03a2f r0.4", "#5d8a86 r0.4", "#c0923c r0.4", "#26282c r0.4", "#d9d2bd r0.4"][i]
+		AirportKit.tint(_model("clock", Vector3.ZERO, clock), "finish_r35_m00", Color(color.left(7)))
 		var weld := Office80Weld.new()
-		weld.cylinder(0.058, 0.04, Vector3(0, 0, 0), color, Vector3(90, 0, 0))
-		weld.cylinder(0.05, 0.004, Vector3(0, 0, 0.0205), "#f0ebda r0.6 g0.1", Vector3(90, 0, 0))
-		for side: float in [-1.0, 1.0]:
-			weld.lathe([Vector2(0, 0.02), Vector2(0.012, 0.016), Vector2(0.021, 0.0), Vector2(0, 0.0)], Vector3(side * 0.03, 0.058, 0), "airport_aluminum", Vector3(0, 0, -side * 28.0), 14)
-			weld.cylinder(0.004, 0.02, Vector3(side * 0.03, -0.062, 0), "airport_aluminum", Vector3(0, 0, side * 20.0))
 		for hour: int in 12:
 			var a := TAU * hour / 12.0
-			weld.box(Vector3(0.002, 0.007, 0.001), Vector3(sin(a) * 0.043, cos(a) * 0.043, 0.0227), "#1c1c1c", Vector3(0, 0, -rad_to_deg(a)))
+			weld.box(Vector3(0.002, 0.007, 0.001), Vector3(sin(a) * 0.043, cos(a) * 0.043, 0.0205), "#1c1c1c", Vector3(0, 0, -rad_to_deg(a)))
 		# Twenty to four.
-		weld.box(Vector3(0.004, 0.028, 0.001), Vector3(sin(TAU * 3.667 / 12.0) * 0.012, cos(TAU * 3.667 / 12.0) * 0.012, 0.0232), "#1c1c1c", Vector3(0, 0, -110))
-		weld.box(Vector3(0.0028, 0.042, 0.001), Vector3(sin(TAU * 40 / 60.0) * 0.018, cos(TAU * 40 / 60.0) * 0.018, 0.0236), "#1c1c1c", Vector3(0, 0, -240))
+		weld.box(Vector3(0.004, 0.028, 0.001), Vector3(sin(TAU * 3.667 / 12.0) * 0.012, cos(TAU * 3.667 / 12.0) * 0.012, 0.0210), "#1c1c1c", Vector3(0, 0, -110))
+		weld.box(Vector3(0.0028, 0.042, 0.001), Vector3(sin(TAU * 40 / 60.0) * 0.018, cos(TAU * 40 / 60.0) * 0.018, 0.0214), "#1c1c1c", Vector3(0, 0, -240))
 		part(weld.done(), Vector3.ZERO, clock)
-		var hand := pivot(Vector3(0, 0, 0.0245), clock)
+		var hand := pivot(Vector3(0, 0, 0.0222), clock)
 		box(Vector3(0.0014, 0.05, 0.0008), Vector3(0, 0.017, 0), "#b8231c", hand)
 		_hands.append(hand)
 	_tick = loop("loop_airport_clocks", Vector3(0, 0.05, 0), -12.0, 7.0)
@@ -218,15 +194,12 @@ func _fill_green() -> void:
 
 func _fill_white() -> void:
 	first_words = "Unused boarding passes, in bundles."
-	var weld := Office80Weld.new()
 	for i: int in 9:
-		var at := Vector3(-0.19 + (i % 3) * 0.19, 0, -0.115 + (i / 3) * 0.115)
-		var tall := 0.04 + (i * 5 % 4) * 0.009
-		weld.box(Vector3(0.17, tall, 0.082), at + Vector3(0, tall / 2.0, 0), PAPER, Vector3(0, (i * 7 % 5 - 2) * 1.6, 0))
-		weld.box(Vector3(0.172, tall + 0.001, 0.007), at + Vector3(0, tall / 2.0, 0), "#b8643a r0.7", Vector3(0, (i * 7 % 5 - 2) * 1.6, 0))
-	part(weld.done(), Vector3.ZERO)
+		var stack := _model("bundle", Vector3(-0.19 + (i % 3) * 0.19, 0, -0.115 + (i / 3) * 0.115))
+		stack.scale.y = 0.04 + (i * 5 % 4) * 0.009
+		stack.rotation.y = deg_to_rad((i * 7 % 5 - 2) * 1.6)
 	for i: int in 9:
-		var at := Vector3(-0.19 + (i % 3) * 0.19, 0.0415 + (i * 5 % 4) * 0.009, -0.115 + (i / 3) * 0.115)
+		var at := Vector3(-0.19 + (i % 3) * 0.19, 0.041 + (i * 5 % 4) * 0.009, -0.115 + (i / 3) * 0.115)
 		var label := words("D4   %dA" % (i * 3 + 1), 0.022, at + Vector3(0, 0, 0.024), Color("23405c"), "sign")
 		label.rotation = Vector3(-PI / 2.0, deg_to_rad((i * 7 % 5 - 2) * 1.6), 0)
 	handle("Take a boarding pass", Vector3(0.56, 0.09, 0.36), Vector3(0, 0.04, 0), func(player: Player) -> void:
@@ -261,14 +234,9 @@ func _fill_box() -> void:
 func _fill_yours() -> void:
 	first_words = "A coat, a toothbrush and some papers."
 	# A coat, a toothbrush, an itinerary and a photograph.
-	rounded(Vector3(0.3, 0.05, 0.36), 0.02, Vector3(-0.14, 0.028, 0), "#3d4652 r0.95")
-	rounded(Vector3(0.07, 0.012, 0.34), 0.005, Vector3(-0.08, 0.058, 0), "#353d48 r0.95")
-	for i: int in 3:
-		cylinder(0.009, 0.004, Vector3(-0.045, 0.055, -0.1 + i * 0.1), "#16181b r0.3")
+	_model("coat", Vector3(-0.14, 0, 0))
 	_look("Feel the coat", "There is a baggage claim ticket in one pocket.", Vector3(0.29, 0.06, 0.36), Vector3(-0.145, 0.035, 0), "airport_cloth")
-	var brush := pivot(Vector3(0.06, 0.012, 0.0))
-	rounded(Vector3(0.011, 0.007, 0.17), 0.003, Vector3.ZERO, "#4f9aa0 r0.3", brush)
-	rounded(Vector3(0.01, 0.012, 0.026), 0.002, Vector3(0, 0.008, -0.068), "#f2f0ea r0.8", brush)
+	_model("brush", Vector3(0.06, 0, 0)).rotation.y = 0.08
 	_look("Look at the toothbrush", "The bristles are worn.", Vector3(0.04, 0.04, 0.19), Vector3(0.06, 0.015, 0))
 	var sheet := pivot(Vector3(0.18, 0.012, -0.075))
 	box(Vector3(0.17, 0.0012, 0.15), Vector3.ZERO, PAPER, sheet)

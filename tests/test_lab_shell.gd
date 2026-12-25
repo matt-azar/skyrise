@@ -3,8 +3,7 @@ extends LabSuite
 
 
 func test_lab_card_is_stamped_once_and_remembered() -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	var annex := lab()
 	check(annex != null, "no SecretLab on the floor")
 	check(annex.is_restored, "the lab is not ready")

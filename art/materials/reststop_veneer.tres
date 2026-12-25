@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/reststop_walnut/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/reststop_walnut/normal.jpg" id="2"]
+
+[resource]
+resource_name = "reststop_veneer"
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.9, 2.44, 3.18, 1)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("2")
+roughness = 0.45
+uv1_scale = Vector3(0.5556, 0.5556, 0.5556)

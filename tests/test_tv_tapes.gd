@@ -5,10 +5,7 @@ const PROPS := "Generated/Props/"
 
 
 func _go() -> void:
-	await start_game()
-	await game.floors.load_floor(46)
-	game.elevator.place_at(46)
-	await physics_frames(5)
+	await start_on(46)
 
 
 func _prop(id: String) -> Node:
