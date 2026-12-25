@@ -1,0 +1,47 @@
+[gd_scene format=4]
+; built from 893d191ddfe9a64efe439a38a5c4bad2 as 5c232affe6fcc71bdb717eb40f6651bd
+
+[ext_resource type="Script" path="res://game/props/secret_lab/hangar_extinguisher.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_6c4f6708dd"]
+resource_name = "#8c2a20 r0.6"
+albedo_color = Color(0.54901963, 0.16470589, 0.1254902, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
+resource_name = "#7f8486 r0.4 m0.8"
+albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(30, 34)
+_surfaces = [{
+"aabb": AABB(-0.099999994, 0.75, -0.0045, 0.19999999, 0.70000005, 0.02),
+"attribute_data": PackedByteArray("VVUVP0tLyz5VVRU/AACAPomIiDxLS8s+iYiIPAAAgD5VVRU/8fBwPFVVFT+mpSU+iYiIPPHwcDyJiIg8pqUlPomIiDzEwwM/iYiIPHh4+D5VVRU/xMMDP1VVFT94ePg+VVUVP1paGj9VVRU/4uEhP4mIiDxaWho/iYiIPOLhIT+8uzs+PDx8P4mIiDw8PHw/vLs7PrW0dD+JiIg8tbR0P7y7ez8eHl4/vLt7P3h4OD8zM3M/Hh5ePzMzcz94eDg/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": SubResource("paint_6c4f6708dd"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("zMzMvZqZuT+28308zMzMPZqZuT+28308zMzMvQAAQD+28308zMzMPQAAQD+28308zMzMPZqZuT+8dJO7zMzMvZqZuT+8dJO7zMzMPQAAQD+8dJO7zMzMvQAAQD+8dJO7zMzMPZqZuT+28308zMzMPZqZuT+8dJO7zMzMPQAAQD+28308zMzMPQAAQD+8dJO7zMzMvZqZuT+8dJO7zMzMvZqZuT+28308zMzMvQAAQD+8dJO7zMzMvQAAQD+28308zMzMPZqZuT+28308zMzMvZqZuT+28308zMzMPZqZuT+8dJO7zMzMvZqZuT+8dJO7zMzMvQAAQD+28308zMzMPQAAQD+28308zMzMvQAAQD+8dJO7zMzMPQAAQD+8dJO7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-0.099999994, 0.77, 0, 0.19999999, 0.37500012, 0.19999999),
+"attribute_data": PackedByteArray("vLt7P+LhIT+8u3s/eHj4PjMzcz/i4SE/MzNzP3h4+D68u3s/8fBwPLy7ez+mpSU+MzNzP/HwcDwzM3M/pqUlPpqZWT+XllY/7+4uP5eWVj+amVk/Hh5eP+/uLj8eHl4/vLt7PwAAgD68u3s/S0vLPjMzcz8AAIA+MzNzP0tLyz68uzs+Hh5eP4mIiDweHl4/vLs7Pnh4OD+JiIg8eHg4P5qZWT/i4SE/7+4uP+LhIT+amVk/eHj4Pu/uLj94ePg+mplZPwAAQD/v7i4/AABAP5qZWT94eDg/7+4uP3h4OD9mZuY+eHg4P2Zm5j4eHl4/VVXVPnh4OD9VVdU+Hh5ePxERkT4eHl4/ERGRPnh4OD8iIqI+Hh5ePyIioj54eDg/VVUVP3h4OD9VVRU/Hh5eP83MDD94eDg/zcwMPx4eXj+amVk/S0vLPu/uLj9LS8s+mplZPwAAgD7v7i4/AACAPpqZWT+mpSU+7+4uP6alJT6amVk/8fBwPO/uLj/x8HA8"),
+"format": 34359742503,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
+"material": SubResource("paint_608672b70f"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("61G4vczMTD/MzEw+61G4PczMTD/MzEw+61G4vbgeRT/MzEw+61G4PbgeRT/MzEw+61G4PczMTD8AAAAy61G4vczMTD8AAAAy61G4PbgeRT8AAAAy61G4vbgeRT8AAAAy61G4PczMTD/MzEw+61G4PczMTD8AAAAy61G4PbgeRT/MzEw+61G4PbgeRT8AAAAy61G4vczMTD8AAAAy61G4vczMTD/MzEw+61G4vbgeRT8AAAAy61G4vbgeRT/MzEw+61G4PczMTD/MzEw+61G4vczMTD/MzEw+61G4PczMTD8AAAAy61G4vczMTD8AAAAy61G4vbgeRT/MzEw+61G4PbgeRT/MzEw+61G4vbgeRT8AAAAy61G4PbgeRT8AAAAyzMzMvV2Pkj8K1yM+zMzMPV2Pkj8K1yM+zMzMvSlcjz8K1yM+zMzMPSlcjz8K1yM+zMzMPV2Pkj8AAAAAzMzMvV2Pkj8AAAAAzMzMPSlcjz8AAAAAzMzMvSlcjz8AAAAAzMzMPV2Pkj8K1yM+zMzMPV2Pkj8AAAAAzMzMPSlcjz8K1yM+zMzMPSlcjz8AAAAAzMzMvV2Pkj8AAAAAzMzMvV2Pkj8K1yM+zMzMvSlcjz8AAAAAzMzMvSlcjz8K1yM+zMzMPV2Pkj8K1yM+zMzMvV2Pkj8K1yM+zMzMPV2Pkj8AAAAAzMzMvV2Pkj8AAAAAzMzMvSlcjz8K1yM+zMzMPSlcjz8K1yM+zMzMvSlcjz8AAAAAzMzMPSlcjz8AAAAA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[node name="LabHangarExtinguisher" type="StaticBody3D" unique_id=947327731]
+script = ExtResource("ext_1")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")

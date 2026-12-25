@@ -1,0 +1,167 @@
+{
+ "country": [
+  {
+   "place": "Ridgeway, Nebraska",
+   "date": "Mar 1950",
+   "lon": -99.5,
+   "lat": 41.8,
+   "text": "Nine lights in a row, moving north. Identified as geese. See slide 1.",
+   "at": [
+    0.3194,
+    0.5939
+   ]
+  },
+  {
+   "place": "Dry Fork, Montana",
+   "date": "Nov 1948",
+   "lon": -109.5,
+   "lat": 47.0,
+   "text": "A light followed a school bus for six miles. Identified as the bus's own lamp, reflected on low cloud.",
+   "at": [
+    0.2234,
+    0.7625
+   ]
+  },
+  {
+   "place": "Halloran, Nevada",
+   "date": "Jun 1952",
+   "lon": -116.6,
+   "lat": 39.3,
+   "text": "Silver disc found in a wash. Identified as a hubcap. Returned to its finder.",
+   "at": [
+    0.13,
+    0.5689
+   ]
+  },
+  {
+   "place": "Pell Harbor, Maine",
+   "date": "Apr 1951",
+   "lon": -68.4,
+   "lat": 45.0,
+   "text": "Glass ball, 13 inches, found on a beach. Identified as a fishing-net float. See crate 49-104.",
+   "at": [
+    0.6354,
+    0.7671
+   ]
+  },
+  {
+   "place": "Lake Orrin, Minnesota",
+   "date": "Jan 1955",
+   "lon": -94.6,
+   "lat": 46.4,
+   "text": "Square hole in the ice, 4 feet by 4 feet. Cut by ice dealers.",
+   "at": [
+    0.371,
+    0.7264
+   ]
+  },
+  {
+   "place": "Cutler's Gap, Tennessee",
+   "date": "Aug 1957",
+   "lon": -86.4,
+   "lat": 35.8,
+   "text": "Hum heard at night by eleven households. Source not found. It stopped on August 19.",
+   "at": [
+    0.4685,
+    0.4283
+   ]
+  },
+  {
+   "place": "Cape Sorrow, Oregon",
+   "date": "Oct 1949",
+   "lon": -123.3,
+   "lat": 44.0,
+   "text": "Lighthouse keeper reported a second light five miles out. No ship was in the area.",
+   "at": [
+    0.0773,
+    0.7375
+   ]
+  },
+  {
+   "place": "Tallow, Texas",
+   "date": "May 1953",
+   "lon": -100.2,
+   "lat": 31.6,
+   "text": "Rancher reported lights over a stock pond. Identified as well flares.",
+   "at": [
+    0.3053,
+    0.2968
+   ]
+  },
+  {
+   "place": "Okeema, Florida",
+   "date": "Jul 1954",
+   "lon": -81.6,
+   "lat": 27.9,
+   "text": "Glow over a swamp, three nights. Identified as marsh gas. Sample taken.",
+   "at": [
+    0.5413,
+    0.2153
+   ]
+  },
+  {
+   "place": "Bristow, Ohio",
+   "date": "Dec 1952",
+   "lon": -82.8,
+   "lat": 40.4,
+   "text": "Tin saucer taken from a boy, age 9, as evidence. It is a toy. See crate 52-009.",
+   "at": [
+    0.5008,
+    0.5716
+   ]
+  },
+  {
+   "place": "Hollis, Vermont",
+   "date": "Sep 1958",
+   "lon": -72.7,
+   "lat": 44.1,
+   "text": "Bright light in the west for two weeks. Identified as Venus.",
+   "at": [
+    0.5961,
+    0.7185
+   ]
+  },
+  {
+   "place": "Dunmore, Kansas",
+   "date": "Jul 1947",
+   "lon": -98.3,
+   "lat": 38.4,
+   "text": "Pilot's compass turned 30 degrees for one minute. The compass was tested. No fault was found.",
+   "at": [
+    0.3311,
+    0.4938
+   ]
+  },
+  {
+   "place": "Place withheld",
+   "date": "Jul 1947",
+   "lon": -105.9,
+   "lat": 42.9,
+   "text": "Recovery site of the Article. The location shown on this map is not correct.",
+   "at": [
+    0.2527,
+    0.6355
+   ]
+  }
+ ],
+ "tower": {
+  "-9": "Water rose 4 inches in the lowest gallery and went down within the hour. The pumps were not running.",
+  "-7": "Night watchman heard a train at 2:10 a.m. No train was scheduled.",
+  "1": "Bright light seen above the front doors. Identified as a street lamp in fog.",
+  "6": "Compass on the seventh-floor landing points 12 degrees east of north. Steel beam in the wall.",
+  "13": "Workmen counted one more room than the plans show. The plans have been corrected.",
+  "22": "Guest reported a light outside a twenty-third-floor window. Identified as a window cleaner's lamp.",
+  "35": "Lights seen turning on the thirty-fifth floor at night. Electrical test by the contractor.",
+  "40": "Hum heard in the ceiling. Identified as a ventilation fan.",
+  "52": "Radio receiver played eleven seconds of music with the power off. The set was replaced.",
+  "58": "Greenhouse lamps seen from the street and reported as a fire.",
+  "69": "One set of footprints in snow on the terrace. The door had been locked since Friday.",
+  "75": "Red light above the roof, every night. This is the aircraft warning lamp."
+ },
+ "shaft": {
+  "x": 0.853,
+  "wide": 0.1082,
+  "low": 0.1188,
+  "high": 0.8717
+ }
+}

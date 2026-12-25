@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from e518c3e14173e526b6d194d31882e3f9 as acdebf25be86c9298729fd751e64a89d
+
+[ext_resource type="Script" path="res://game/props/secret_lab/hangar_tarp.gd" id="ext_1"]
+
+[node name="LabHangarTarp" type="StaticBody3D" unique_id=1152760907]
+script = ExtResource("ext_1")

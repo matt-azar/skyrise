@@ -1,0 +1,22 @@
+[gd_scene format=3]
+; built from 541cdd1c138d776658191a19bfe298ee as 31b02075eb3abee334d6cf2047168dd9
+
+[ext_resource type="Script" path="res://game/props/secret_lab/files_dimmer.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_93170472c1"]
+resource_name = "#e4dfcd r0.5"
+albedo_color = Color(0.89411765, 0.8745098, 0.8039216, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 10)
+material = SubResource("paint_93170472c1")
+add_uv2 = true
+size = Vector3(0.12, 0.17999999, 0.02)
+
+[node name="LabFilesDimmer" type="StaticBody3D" unique_id=794382836]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("box_1")

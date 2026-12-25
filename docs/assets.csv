@@ -4578,6 +4578,305 @@ art/theater_posters/zeppelin.webp (vintage poster zeppelin),"The Lost Zeppelin, 
 art/theater_posters/inhumaine.webp (vintage poster inhumaine),"L'Inhumaine, 1924",https://commons.wikimedia.org/wiki/File:L%27inhumaine_film1924.jpg,Georges Djo-Bourgeois,Public domain
 art/theater_posters/night_club.webp (vintage poster night_club),"The Night Club, 1926",https://commons.wikimedia.org/wiki/File:The_Night_Club_1926_Poster_-_Rohman.jpg,Eric Rohman,Public domain
 art/theater_posters/nibelungen.webp (vintage poster nibelungen),"Die Nibelungen, 1924","https://commons.wikimedia.org/wiki/File:Die_Nibelungen_1._und_2._Teil,_1924,_Filmplakat.jpg",Martin Lehmann-Steglitz,Public domain
+art/textures/lab_front/,"Signs, dials, charts and forms drawn by tools/assets/lab_front.py",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_blast.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_button.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_cabinet.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_chime.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_count.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_dial.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_feedback.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_flip.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_level.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_lever.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_lift.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_locker.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_measure.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_powder.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_punch.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_put.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_tick.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_weight.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_front_zip.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_breath.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_klaxon.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_line.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_music.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_front_shower.ogg,Made by tools/audio/lab_front.py,Made for Skyrise,Skyrise,Own work
+art/voices/lab_front/*.ogg,"The secret lab's announcements and telephone messages, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/textures/lab_hangar/consoles_a.png,Drawn by tools/assets/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_hangar/consoles_b.png,Drawn by tools/assets/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_hangar/hazard.png,Drawn by tools/assets/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_hangar/things.png,Drawn by tools/assets/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/materials/lab_hangar_hazard.tres,Magenta and yellow stripes,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_bend.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_breaker.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_chain.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_clank_0.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_clank_1.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_clank_2.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_cloth.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_coil.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_door_stop.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_doorbell.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_flip.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_honk.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_hook.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_horn.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_pry.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_quench.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_setdown.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_shear.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_splash.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_starter.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_swell.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_thump.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_hangar_trip.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_crane.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_doors.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_engine.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_field.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_hum.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_note.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_ours.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_plot.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_torch.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_hangar_wind.ogg,Made by tools/audio/lab_hangar.py,Made for Skyrise,Skyrise,Own work
+art/voices/lab_hangar/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/sounds/lab_saucer_answer.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_beam.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_beat.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_breath.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_bump.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_burst.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_chord.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_land.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_lift.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_melt.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_petal.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_press.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_seat.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_saucer_touch.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_beam.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_drive.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_hum.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_thread.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_saucer_wind.ogg,Made by tools/audio/lab_saucer.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_physics/,"The secret lab's physics dials, signs, chart, slide rule, periodic chart and chalk, drawn by tools/assets/lab_physics.py",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_brake.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_clink.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_count.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_found.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_gate.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_hiss.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_knob.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_lamp.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_miss.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_paper.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_release.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_slide.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_spark.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_spark_small.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_switch.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_tap.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_tape.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_thud.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_physics_tick.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_belt.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_breath.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_fan.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_field.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_motor.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_pump.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_wheel.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_physics_wind.ogg,Made by tools/audio/lab_physics.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/board.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/chart.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/globe.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/panels.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/photo.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/plates.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/poster.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_signals/strip.webp,Drawn by tools/assets/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_bell.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_button.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_card.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_detent.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_door.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_feed.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_foil.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_globe.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_key.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_phones.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_punch.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_reel_off.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_reel_on.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_sip.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_step.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_switch.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_tear.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_signals_tone.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_belt.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_count.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_drive.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_lamp.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_motor.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_printer.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_radio_late.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_radio_piano.ogg,"Satie, Gymnopedie No. 1 (public domain), made by tools/audio/lab_signals.py from the building's own piano roll",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_radio_waltz.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_seat.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_sky.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_tape.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_tick.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_signals_tower.ogg,Made by tools/audio/lab_signals.py,Made for Skyrise,Skyrise,Own work
+art/voices/lab_signals/,"Dictation belts, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/textures/lab_life/facts.webp,Drawn by tools/assets/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_life/films.webp,Drawn by tools/assets/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_life/labels.webp,Drawn by tools/assets/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_life/mural.webp,Drawn by tools/assets/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_life/skin.png,Drawn by tools/assets/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_life/slides.webp,Drawn by tools/assets/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_ball.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_beam.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_can.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_chain.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_chime.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_dig.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_drawer_in.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_drawer_out.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_film.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_glass_tap.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_ask.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_chirp.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_coo.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_eat.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_hello.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_hop.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_no.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_pat.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_sing.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_startle.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_nine_yawn.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_object_open.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_object_shut.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_packet.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_pencil.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_pour_dry.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_pour_wet.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_rod.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_rubber.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_soap.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_tape.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_towel.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_tray.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_life_tubes.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_life_incubator.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_life_nine_purr.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_life_nine_sleep.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_life_object.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_life_shower.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_life_simmer.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_life_tanks.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_life_tape.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_life_tubes.ogg,Made by tools/audio/lab_life.py,Made for Skyrise,Skyrise,Own work
+art/voices/lab_life/,"Dr. Okafor on tape, spoken by Kokoro-82M (Apache 2.0) through tools/audio/voices.py",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_pry.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_panel.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_shut.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_crowbar.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_gate.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_hum_tune.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_wind.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_balloon.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_gas.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_compasses.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_sash.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_spray.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_tin.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_motor.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_motor_off.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_thread.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_burn.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_pip.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_slide_change.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_dimmer.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_mic.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_feedback.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_flip.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_music.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_breath.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_dial.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_bolts.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_stuck.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_lamp.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_model_hum.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_last_drawer.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_stamp.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_files_globe.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_files_saucer.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_files_elsewhere.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_files_projector.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_files_tail.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_files/map.webp,Map drawn by tools/assets/lab_files.py from Natural Earth states and provinces,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
+art/textures/lab_files/globe.webp,Globe drawn by tools/assets/lab_files.py from Natural Earth land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
+art/textures/lab_files/stencils.png,Drawn by tools/assets/lab_files.py,Made for Skyrise,Skyrise,Own work
+art/voices/lab_files/,Spoken lines made by tools/audio/voices.py with Kokoro-82M (Apache 2.0),https://huggingface.co/hexgrad/Kokoro-82M,Skyrise,Own work
+art/textures/lab_talks/prints.webp,"Signs, labels, wrappers, cards and pictures for the secret lab's interview room, observation room and canteen, drawn by tools/assets/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/textures/lab_talks/acoustic.webp,"Perforated acoustic tile, drawn by tools/assets/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_talks_*.ogg,"Sounds of the secret lab's interview room, observation room and canteen, made by tools/audio/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_lab_talks_*.ogg,"Repeating sounds of the secret lab's interview room, observation room and canteen, made by tools/audio/lab_talks.py",Made for Skyrise,Skyrise,Own work
+art/textures/lab_prints/made.webp,"Dials, notices, calendar pages and safety signs drawn by tools/assets/lab_prints_made.py",Made for Skyrise,Skyrise,Own work
+art/sounds/lab_prints_tick.ogg,Made by tools/audio/lab_prints.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_prints_paper.ogg,Made by tools/audio/lab_prints.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_prints_tear.ogg,Made by tools/audio/lab_prints.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_prints_straighten.ogg,Made by tools/audio/lab_prints.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_prints_enamel.ogg,Made by tools/audio/lab_prints.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_prints_pin.ogg,Made by tools/audio/lab_prints.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_prints_unpin.ogg,Made by tools/audio/lab_prints.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_prints_clank.ogg,Made by tools/audio/lab_prints.py,Made for Skyrise,Skyrise,Own work
+art/sounds/lab_prints_spray.ogg,Made by tools/audio/lab_prints.py,Made for Skyrise,Skyrise,Own work
+art/textures/lab_prints/posters_1.webp (careless),Careless Talk Costs Lives (1941-43). Library of Congress,https://commons.wikimedia.org/wiki/File:Careless_talk_costs_lives_LCCN98517955.jpg,WPA War Services of Louisiana,Public domain (work of the US government)
+art/textures/lab_prints/posters_1.webp (buddy),"Keep It to Yourself, Buddy (1941-43). Library of Congress",https://commons.wikimedia.org/wiki/File:Keep_it_to_yourself_buddy_LCCN98518067.jpg,WPA War Services,Public domain (work of the US government)
+art/textures/lab_prints/posters_1.webp (censored),Let's Censor Our Conversation (1943). Library of Congress,https://commons.wikimedia.org/wiki/File:Censored_WPA_poster.jpg,WPA War Services of Louisiana,Public domain (work of the US government)
+art/textures/lab_prints/posters_1.webp (orderly),An Orderly Line Is a Safe Line! (1941-43). Library of Congress,https://commons.wikimedia.org/wiki/File:An_orderly_line_is_a_safe_line%21_LCCN98516617.jpg,"WPA War Services, New York",Public domain (work of the US government)
+art/textures/lab_prints/posters_1.webp (what_i_know),"What I Know, I Keep to Myself (1941-45). National Archives",https://commons.wikimedia.org/wiki/File:What_I_Know_-_I_Keep_to_Myself_-_DPLA_-_d141bd426021f81a40d3f94860e08db6.jpg,Office of War Information,Public domain (work of the US government)
+art/textures/lab_prints/posters_1.webp (unauthorized),To Unauthorized Persons (1942-45). National Archives,https://commons.wikimedia.org/wiki/File:TO_UNAUTHORIZED_PERSONS_WHO_MIGHT_LIKE_TO_KNOW_-_NARA_-_515848.jpg,Office of War Information,Public domain (work of the US government)
+art/textures/lab_prints/posters_2.webp (owl),A Wise Old Owl (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22Silence_means_security%22_-_NARA_-_513744.jpg,War Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_2.webp (finger),Silence Means Security (1943). National Archives,https://commons.wikimedia.org/wiki/File:SILENCE_MEANS_SECURITY_-_NARA_-_515420.jpg,War Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_2.webp (key),Lock Your Lips (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:A_Key_to_Victory_-_NARA_-_513592.jpg,"U.S. Army, VI Corps",Public domain (work of the US government)
+art/textures/lab_prints/posters_4.webp (serve),Serve in Silence (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:SERVE_IN_SILENCE_-_DO_NOT_REVEAL_MILITARY_INFORMATION_-_NARA_-_515374.jpg,War Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_1.webp (song),The Song Hasn't Changed (1947). National Archives,https://commons.wikimedia.org/wiki/File:Silence_means_security.jpg,Manhattan District and Atomic Energy Commission,Public domain (work of the US government)
+art/textures/lab_prints/posters_1.webp (warning),Warning (1951). Nevada Test Site Guide,https://commons.wikimedia.org/wiki/File:NTS_-_Warning_handbill.jpg,Atomic Energy Commission,Public domain (work of the US government)
+art/textures/lab_prints/posters_4.webp (survival),Survival Under Atomic Attack (1950). Wikimedia Commons,https://commons.wikimedia.org/wiki/File:SurvivalUnderAtomicAttack.jpg,Civil Defense Office,Public domain (work of the US government)
+art/textures/lab_prints/posters_4.webp (shelter),Fallout Shelter (1961). Hot Springs National Park,https://commons.wikimedia.org/wiki/File:Metal_Civil_Defense_sign%3B_Yellow_%26_black%3B_attachment_holes_in_corners%3B_adhesive_strips_on_back%3B_Triple-triangle_civil_defense_%28cee153dc-40fd-4090-9290-b0d526768a9f%29.jpg,Office of Civil Defense,Public domain (work of the US government)
+art/textures/lab_prints/posters_2.webp (guard),Keep Guard in Place (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22Keep_Guard_in_Place%22_-_NARA_-_514784.jpg,Navy Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_2.webp (eyes),Keep Your Eyes on Your Work (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22Keep_your_eyes_on_your_work%22_-_NARA_-_514824.jpg,Navy Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_2.webp (goggles),Wear Your Goggles (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22WEAR_YOUR_GOGGLES_OR_CHOOSE_YOUR_GLASS_EYES_WHILE_YOU_CAN_SEE_THEM%22_-_NARA_-_516091.jpg,Navy Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_3.webp (ventilation),Ventilation Saves Lives! (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22VENTILATION_SAVES_LIVES%22_-_NARA_-_515963.jpg,Navy Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_3.webp (switch),Locking the Switch (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22WHEN_NO_PROVISION_IS_MADE_FOR_LOCKING_THE_SWITCH%22_-_NARA_-_516142.jpg,Navy Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_3.webp (ground),Attach Ground First (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22Ground_all_Electric_Tools_for_Safety_to_Avoid_Electric_Shock%2C_Attach_Ground_First%22_-_NARA_-_516303.jpg,Navy Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_3.webp (running),Running Is Strictly Forbidden (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:RUNNING_IN_WORK_AREAS_IS_STRICTLY_FORBIDDEN_-_NARA_-_515317.jpg,Navy Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_3.webp (ladders),Make Ladders Secure (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22Make_ladders_secure%22_-_NARA_-_514957.jpg,Navy Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_3.webp (cylinders),Handle with Care! (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22Handle_with_Care%22_-_NARA_-_514435.jpg,Navy Department,Public domain (work of the US government)
+art/textures/lab_prints/posters_4.webp (tilted),The Floor Is for Walking (1941-43). National Archives,https://commons.wikimedia.org/wiki/File:THE_FLOOR_IS_FOR_WALKING_NOT_TO_BREAK_A_FALL_-_NARA_-_515595.jpg,U.S. Compensation Commission,Public domain (work of the US government)
+art/textures/lab_prints/posters_4.webp (pickup),Correct Pick-up (1941-45). National Archives,https://commons.wikimedia.org/wiki/File:%22Correct_Pick-up_Avoid_Hernia%22_-_NARA_-_514086.jpg,U.S. Public Health Service,Public domain (work of the US government)
+art/textures/lab_prints/photos_1.webp (avrocar_top),"Avrocar VZ-9, from Above (1960). NASA",https://images.nasa.gov/details/A-26418-007,NASA Ames,Public domain (work of the US government)
+art/textures/lab_prints/photos_1.webp (avrocar_tunnel),Avrocar VZ-9 in the Wind Tunnel (1960). NASA,https://images.nasa.gov/details/A-26418-023,NASA Ames,Public domain (work of the US government)
+art/textures/lab_prints/photos_1.webp (avrocar_shop),Avrocar VZ-9 in the Shop (1960). NASA,https://images.nasa.gov/details/A-26418-001,NASA Ames,Public domain (work of the US government)
+art/textures/lab_prints/photos_1.webp (v173),"Vought V-173, the Flying Pancake (1941). NASA",https://commons.wikimedia.org/wiki/File:Zimmerman_V-173_-_GPN-2000-001241.jpg,NACA Langley,Public domain (work of the US government)
+art/textures/lab_prints/photos_2.webp (telescope),Navy Radio Telescope (1951). National Archives,https://commons.wikimedia.org/wiki/File:330-PS-1101_%28USN_708096%29_%2819326569941%29.jpg,Naval Research Laboratory,Public domain (work of the US government)
+art/textures/lab_prints/photos_1.webp (eniac),ENIAC (1946). U.S. Army,https://commons.wikimedia.org/wiki/File:Classic_shot_of_the_ENIAC_%28full_resolution%29.jpg,U.S. Army,Public domain (work of the US government)
+art/textures/lab_prints/photos_1.webp (univac),ERA 1103 Computer (1955). NASA,https://images.nasa.gov/details/GRC-1955-C-39782,NACA Lewis,Public domain (work of the US government)
+art/textures/lab_prints/photos_1.webp (control),Central Control Room (1948). NASA,https://images.nasa.gov/details/GRC-1948-C-21873,NACA Lewis,Public domain (work of the US government)
+art/textures/lab_prints/photos_2.webp (rocket_control),Rocket Test Control Room (1957). NASA,https://images.nasa.gov/details/GRC-1957-C-45021,NACA Lewis,Public domain (work of the US government)
+art/textures/lab_prints/photos_2.webp (vanes),"Turning Vanes, Altitude Wind Tunnel (1944). NASA",https://images.nasa.gov/details/GRC-1944-C-03991,NACA Lewis,Public domain (work of the US government)
+art/textures/lab_prints/photos_2.webp (compressor),Wind Tunnel Compressor Blades (1955). NASA,https://images.nasa.gov/details/GRC-1955-C-39730,NACA Lewis,Public domain (work of the US government)
+art/textures/lab_prints/photos_2.webp (centrifuge),"Navy Centrifuge, Johnsville (1960). NASA",https://images.nasa.gov/details/g60-02461,NASA,Public domain (work of the US government)
+art/textures/lab_prints/photos_2.webp (gimbals),Gimbal Rig (1960). NASA,https://images.nasa.gov/details/GRC-1960-C-53137,NASA Lewis,Public domain (work of the US government)
+art/textures/lab_prints/photos_2.webp (launch),Bumper V-2 Launch (1950). NASA,https://images.nasa.gov/details/66p-0631,U.S. Army,Public domain (work of the US government)
+art/textures/lab_prints/photos_2.webp (manometers),Manometer Boards (1951). NASA,https://images.nasa.gov/details/GRC-1951-C-27175,NACA Lewis,Public domain (work of the US government)
+art/textures/lab_prints/photos_1.webp (reactor),"Reactor Control Room, Plum Brook (1961). NASA",https://images.nasa.gov/details/GRC-1961-C-55813,NASA Lewis,Public domain (work of the US government)
 art/textures/hospital_prints/front.webp (nurse_horseback),The Public Health Nurse; Library of Congress; trimmed by tools/hospital/prints.py,https://lccn.loc.gov/00652153,"Gordon Grant, about 1918",Public domain (published before 1931)
 art/textures/hospital_prints/front.webp (roll_call),Third Red Cross Roll Call; Library of Congress; trimmed by tools/hospital/prints.py,https://lccn.loc.gov/2002708943,"Haskell Coffin, 1918",Public domain (published before 1931)
 art/textures/hospital_prints/front.webp (become_nurse),Become a Nurse; National Library of Medicine; trimmed by tools/hospital/prints.py,http://resource.nlm.nih.gov/101450631,"U.S. Public Health Service, 1942",Public domain (the National Library of Medicine believes this item to be in the public domain)
@@ -5310,6 +5609,7 @@ art/textures/casino_posters/learn_swim.jpg,"Learn to Swim Campaign, poster, 1936
 art/textures/casino_posters/vaudeville.jpg,"10 Acts All Star Vaudeville, poster, 1938",https://www.loc.gov/item/98516896/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/varieties.jpg,"Federal Varieties, poster, 1937",https://www.loc.gov/item/98516887/,Library of Congress,Public domain (no known restrictions)
 art/textures/casino_posters/sing_supper.jpg,"Sing for Your Supper, poster, 1936",https://www.loc.gov/item/98516611/,Library of Congress,Public domain (no known restrictions)
+art/sounds/lab_files_float.ogg,Made by tools/audio/lab_files.py,Made for Skyrise,Skyrise,Own work
 art/grand_library/hall/sky.jpg,"The Reading Room's painted sky, cut from Allegory of the Planets and Continents (1752) by tools/assets/lib_hall_pictures.py",https://www.metmuseum.org/art/collection/search/437790,Giovanni Battista Tiepolo,CC0 1.0 (The Met Open Access)
 art/grand_library/hall/reader.jpg,"Young Girl Reading (about 1769), National Gallery of Art, Washington, resized by tools/assets/lib_hall_pictures.py","https://commons.wikimedia.org/wiki/File:Fragonard,_The_Reader.jpg",Jean-Honoré Fragonard,Public domain
 art/grand_library/hall/librarian.jpg,"The Librarian (about 1566), resized by tools/assets/lib_hall_pictures.py",https://commons.wikimedia.org/wiki/File:Bibliotekarien_konserverad_-_Skoklosters_slott_-_97136.tif,"Giuseppe Arcimboldo, Skokloster Castle",Public domain

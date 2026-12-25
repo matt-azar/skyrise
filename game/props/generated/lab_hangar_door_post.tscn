@@ -1,0 +1,39 @@
+[gd_scene format=3]
+; built from 87f9e686da9cb9a4377ac3d2690ac9eb as 876ba70f5a923e614c0b0f12019199c3
+
+[ext_resource type="Script" path="res://game/props/secret_lab/hangar_door_box.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_ef93fba3af"]
+resource_name = "#8d8b80 r0.55"
+albedo_color = Color(0.5529412, 0.54509807, 0.5019608, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 26)
+material = SubResource("paint_ef93fba3af")
+add_uv2 = true
+size = Vector3(0.099999994, 0.95, 0.099999994)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(10, 10)
+material = SubResource("paint_ef93fba3af")
+add_uv2 = true
+size = Vector3(0.34, 0.03, 0.29999998)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.4, 0.84, 0.3)
+
+[node name="LabHangarDoorPost" type="StaticBody3D" unique_id=1365601070]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("box_3")

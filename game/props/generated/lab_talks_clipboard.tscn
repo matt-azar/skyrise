@@ -1,0 +1,27 @@
+[gd_scene format=3]
+; built from 244811685978867df638cf35b142ee77 as 6bbf3d5f72c903b6622f060611fd4db3
+
+[ext_resource type="Material" path="res://art/materials/chrome.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/walnut.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(9, 9)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.24, 0.006, 0.32999998)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 7)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.099999994, 0.012, 0.03)
+
+[node name="LabTalksClipboard" type="StaticBody3D" unique_id=1334438226]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, -0.15)
+mesh = SubResource("box_2")

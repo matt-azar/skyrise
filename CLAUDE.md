@@ -96,6 +96,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Floors come in one prop at a time while the elevator moves. In `_ready`, don't look for props beside you; use `FloorManager.when_complete(action)`. A long `_ready` calls `await FloorManager.breathe(self)` between its parts, or does work that needs no scene tree in `prepare()`, which runs on the reading thread. Where the player walks from one floor to another, give `load_floor` its `underfoot`: it swaps what the player is shut in within one frame and brings the rest in behind it, so nothing may open or be seen through until `is_complete`.
 - On Medium and Low, `LampLight` (`game/core/lamp_light.gd`) lights whatever the bake left out from a grid, and the floor's baked lamps aren't drawn. If a script switches or dims lamps from the floor's data, add the floor to its `SWITCHED`. Make big loose things in patches of a few meters: one longer than `lamps_from` in `Settings.GRAPHICS` keeps every lamp near it.
 - Set a material up fully before giving it to a mesh, and read meshes with `Shapes.arrays_of()` or `Shapes.loose()`. Asking the card, or compiling a shader twice, holds up a frame. `scripts/bench --rides 22` measures the longest frame of a ride; run `scripts/bench --loads` when props load new things. Keep shaders in `.gdshader` files, as code inside a script can't be made ready ahead.
+- Give a sun or skylight of your own `sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY`. Otherwise it is part of the sky, and Godot draws the sky's light again for every room's reflection, which holds up a frame by about 50 ms on Intel graphics. `tests/test_data.gd` checks that `sky_mode` is set.
 - `game/start.gd` is the loading screen. It must not name the game's larger classes, or Godot reads them all before drawing it. Behind it the 3D view is off until `Game._look_around` draws the first view on every side. `scripts/bench --startup [LEVEL]` measures starting.
 - Close the game with `Game.quit()`, never `get_tree().quit()`. Godot can wait forever if shaders or files are still queued, so `quit` lets that work run out first.
 - `Lettering` names the fonts in `art/fonts/`. Use them for signs, not for the game's own interface.
@@ -325,6 +326,17 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `MoonBase.of(node)` holds `memory`, `news`, the suit, and the sky and gravity, which end when the player leaves. Physics of your own uses `MoonBase.GRAVITY`.
 - Props outdoors stand with `O(...)` and call `MoonBase.outdoors(self)`, or they stay dark. `MoonGround.height(at)` is the ground. The land is made by `tools/moon/terrain.py`.
 - `MoonSight` hides whatever the camera can't see, by room. A new opening between rooms has to be in the floor's data for it to be looked through.
+
+## Secret lab
+
+- Weights and Measures, level 51, floor `secret_lab`. Read `docs/secret_lab.md` before changing it: it has the story, the look, the plan, the areas and the news.
+- `python3 tools/floors/secret_lab.py` puts the floor together from `tools/floors/lab_<area>.py`: `front`, `hangar`, `saucer`, `physics`, `signals`, `life`, `files`, `talks` and `prints`. Edit those, not the JSON, then run the whole `scripts/generate`, because only scripts use some `lab_physics_*` props. It also writes the floor's views. Scripts are in `game/props/secret_lab/` and start with their area.
+- `SecretLab.of(node)` holds `memory`, `tell` and `news`, and `when_unseen`. `SecretLab.stamp(self, "field")` stamps the clearance card.
+- `signals_net` must stay the first prop of its area.
+- The saucer's shape is in `saucer_mesh.gd`, and its hatch is also cut in `saucer_hull.gdshader` and `saucer_cabin.gdshader`. It moves, so keep it out of the bake.
+- Specimen 9's home is laid out in both `lab_life.py` and `life_nine.gd`. The knobs of the signals desks are placed in both `tools/assets/lab_signals.py` and `tools/floors/lab_signals.py`.
+- The interview's words are in `data/secret_lab/talks_interview.json` and `data/voices/lab_talks.json`.
+- Posters are hung by the list `HUNG` in `lab_prints.py`. `tools/assets/lab_prints_made.py` draws the notices and signs.
 
 ## Cathedral
 
