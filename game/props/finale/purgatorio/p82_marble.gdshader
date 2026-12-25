@@ -23,8 +23,8 @@ uniform float bed = 1.7; // How thick the beds are. 0 has none, for floors and c
 uniform float joints = 1.0;
 uniform float weather = 1.0;
 uniform float growth = 0.5; // How much of the second texture creeps in beyond the paint.
-uniform vec3 warm : source_color = vec3(0.93, 0.80, 0.64);
-uniform vec3 cold : source_color = vec3(0.70, 0.71, 0.75);
+uniform vec3 warm : source_color = vec3(0.97, 0.90, 0.81);
+uniform vec3 cold : source_color = vec3(0.77, 0.79, 0.84);
 uniform float shine = 0.0; // Wet or polished: the keys glint on it.
 
 uniform float slabs = 0.0; // Flagstones on level ground.
