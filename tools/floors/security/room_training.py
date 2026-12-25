@@ -30,10 +30,7 @@ TCHAIR=[hit(.46,.45,.44,0,0,0),hit(.44,.5,.06,0,.45,-.22),b(.46,.05,.44,0,.42,0,
 HONOR=[b(1.2,1.03,.03,0,-.515,0,DWD,.01),b(1.26,.06,.06,0,.5,.01,WD,.01),b(1.26,.05,.05,0,-.54,.01,WD,.01),prism([[-.3,0],[.3,0],[.2,.09],[0,.15],[-.2,.09]],.03,0,.555,.01,WD)]
 VIG=[s(.6,.04,.5,0,.87,.04,WD,.008),*[s(.05,.87,.05,x,0,z,DWD) for x in (-.25,.25) for z in (-.16,.24)],s(.42,.6,.24,0,.91,0,"#5d7f8a r0.45",.02),b(.36,.22,.01,0,1.08,.122,"#141a18 r0.4",.008),disc(.11,.012,0,1.375,.122,BLK),b(.28,.045,.006,0,1.445,.121,"#e6dcbc r0.6"),b(.12,.02,.12,0,.91,.24,BLK,.006)]
 VIG=[q for q in VIG]
-HOOKS=[b(2.0,.12,.025,0,1.6,.012,WD,.006),*[tube([[0,0,0],[0,-.02,.05],[0,.03,.075]],.007,"brass",x,1.66,.025,sides=6) for x in (-.85,-.51,-.17,.17,.51,.85)],
- # two coats and a cap
- *[q for x,m in ((-.51,"#26352f r0.95"),(.17,"#2c3140 r0.95")) for q in (lathe([[.13,0],[.15,.02],[.12,.5],[.13,.72],[.06,.84],[.02,.87]],x,.76,.1,m,16),b(.09,.6,.08,x-.17,.86,.1,m,.03,turn=[0,0,-5]),b(.09,.6,.08,x+.17,.86,.1,m,.03,turn=[0,0,5]),*[sph(.014,.014,.008,x,1.0+.12*i,.225,"brass",8) for i in range(4)])],
- lathe([[.1,0],[.12,.01],[.125,.05],[.1,.075],[0,.08]],.85,1.68,.11,"#26352f r0.9",20),lathe([[.02,0],[.14,.004],[.14,.01],[.0,.012]],.85,1.675,.15,BLK,20)]
+HOOKS=[b(2.0,.12,.025,0,1.6,.012,WD,.006),*[tube([[0,0,0],[0,-.02,.05],[0,.03,.075]],.007,"brass",x,1.66,.025,sides=6) for x in (-.85,-.51,-.17,.17,.51,.85)]]
 CUPB=[s(1.1,1.9,.02,0,0,-.2,DWD),*[s(.03,1.9,.42,x,0,0,WD) for x in (-.55,.55)],*[b(1.08,.025,.4,0,y,-.01,DWD,solid=True) for y in (.06,.5,.95,1.4)],s(1.16,.04,.46,0,1.88,0,WD,.008),b(1.1,.06,.4,0,0,0,DWD),
  *[b(.055,.24+.02*(i%3),.2,-.45+i*.06,.975,-.04,m,.004) for i,m in enumerate(("#8c3526 r0.7","#3f6b5c r0.7","#c9b27a r0.7","#2d4d66 r0.7","#8c3526 r0.7","#6b4a30 r0.7","#3f6b5c r0.7"))],
  *[b(.3,.05,.24,.25,.525+.052*i,-.02,m,.004) for i,m in enumerate(("#e6dcbc r0.8","#c9b27a r0.8","#e6dcbc r0.8"))],b(.36,.24,.28,-.25,.525,-.02,CARD,.006),*[cyl(.07,.1,.05+i*.11,.975,-.02,m) for i,m in enumerate(("#e9ebe2 r0.9","#f0c860 r0.9","#ea9a86 r0.9","#e9ebe2 r0.9"))],
@@ -48,7 +45,7 @@ RAD=[hit(1.2,.72,.16,0,0,.02),*[b(.07,.62,.12,-.52+i*.095,.1,.02,CRM,.03) for i 
 PROPS={"sec_training_desk":prop(pupil(True),script=T+"desk",seats=SEATS),"sec_training_desk_plain":prop(pupil(False),seats=SEATS),"sec_training_screen":prop(SCREEN,script=T+"screen"),
  "sec_training_console":prop(CONSOLE,script=T+"console"),"sec_training_blackboard":prop(BOARD,script=T+"blackboard"),"sec_training_projector":prop(PROJ,script=T+"projector"),
  "sec_training_teacher":prop(TEACH,script=T+"teacher"),"sec_training_chair":prop(TCHAIR,seats=[{"at":[0,.475,.02],"yaw":0,"size":[.48,1.0,.48]}]),
- "sec_training_honors":prop(HONOR,script=T+"honors"),"sec_training_vigilance":prop(VIG,script=T+"vigilance"),"sec_training_hooks":prop(HOOKS),"sec_training_cupboard":prop(CUPB,script=T+"cupboard"),
+ "sec_training_honors":prop(HONOR,script=T+"honors"),"sec_training_vigilance":prop(VIG,script=T+"vigilance"),"sec_training_hooks":prop(HOOKS,[model("basement_coat_green",-.51,1.69,.09),model("basement_coat_navy",.17,1.69,.09),model("basement_guard_cap_green",.85,1.67,.12)]),"sec_training_cupboard":prop(CUPB,script=T+"cupboard"),
  "sec_training_stack":prop(STACK),"sec_training_eye":prop(MODEL,script=T+"eye_model"),"sec_training_radiator":prop(RAD),"sec_training_paper":prop([],script=T+"paper"),
  "sec_training_print":prop([],script="security/workshop/print"),"sec_training_sign":prop([],script="security/workshop/sign")}
 def out(i,along=0,off=.12):

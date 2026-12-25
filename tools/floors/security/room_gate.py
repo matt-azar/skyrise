@@ -19,7 +19,7 @@ BENCH=[s(1.5,.05,.38,0,.42,.0,W,.01),*[s(.05,.42,.34,x,0,0,"security_iron") for 
 HEATER=[s(.5,.05,.2,0,0,0,"security_iron"),s(.5,.42,.03,0,.05,-.07,"#7a8a80 r0.3 m0.5"),*[s(.03,.42,.16,x,.05,0,"security_iron") for x in (-.24,.24)],*[tube([[-.23,y,.07],[.23,y,.07]],.003,"chrome") for y in (.1,.18,.26,.34,.42)],b(.54,.02,.2,0,.47,0,"security_iron")]
 BELL=[b(.16,.34,.03,0,1.95,.015,DW,.01),tube([[0,2.22,.03],[0,2.26,.12],[0,2.24,.24]],.014,BR),b(.05,.05,.03,0,2.0,.03,BR)]
 MAT=[b(1.5,.012,.9,0,0,0,"#2c2a24 r1"),b(1.4,.014,.8,0,0,0,"#4a5a44 r1")]
-HOOKS=[b(.9,.1,.025,0,1.72,.012,DW,.006),*[tube([[x,1.76,.02],[x,1.75,.09],[x,1.8,.11]],.007,BR) for x in (-.33,-.11,.11,.33)],b(.34,.66,.12,-.33,1.08,.1,"#33415a r0.95",.045),b(.28,.2,.06,-.33,1.62,.1,"#3b4a66 r0.95",.03),lathe([[.09,.0],[.14,.01],[.09,.02],[.088,.08],[.05,.1],[0,.1]],.11,1.71,.13,"#22304a r0.85",20)]
+HOOKS=[b(.9,.1,.025,0,1.72,.012,DW,.006),*[tube([[x,1.76,.02],[x,1.75,.09],[x,1.8,.11]],.007,BR) for x in (-.33,-.11,.11,.33)]]
 SIDE=2*INSIDE*tan(pi/12)
 DADO=[b(SIDE,1.12,.008,0,0,.004,"#2f5446 r0.5"),b(SIDE,.03,.011,0,1.12,.0055,"#c99a3e r0.5"),b(SIDE,.1,.016,0,0,.008,"#1c2a26 r0.5")]
 BUCKETS=[b(1.0,.08,.03,0,1.3,.015,DW,.006),*[q for x in (-.3,0,.3) for q in (tube([[x,1.34,.02],[x,1.33,.1],[x,1.36,.12]],.007,"security_iron"),tube([[x-.1,1.12,.12],[x-.07,1.27,.12],[x,1.335,.12],[x+.07,1.27,.12],[x+.1,1.12,.12]],.004,"security_iron"),
@@ -32,7 +32,7 @@ SCALE=[s(.42,.07,.5,0,0,.05,"#d8d2c0 r0.35",.02),b(.3,.012,.34,0,.07,.1,"#1c1a18
 PROPS={"sec_gate_dado":prop(DADO),"sec_gate_buckets":prop(BUCKETS),"sec_gate_pigeonholes":prop(PIGEON),"sec_gate_scale":prop(SCALE,script=S1+"scale"),
  "sec_gate_counter":prop(COUNTER),"sec_gate_stool":prop(STOOL,seats=[{"at":[0,.67,0],"size":[.4,1.1,.4]}]),"sec_gate_book":prop([],script=S1+"book"),"sec_gate_intercom":prop([],script=S1+"intercom"),
  "sec_gate_keys":prop(RACK,script=S1+"keys"),"sec_gate_phone":prop(PHONE,script=S1+"phone"),"sec_gate_diagram":prop(DIAGRAM,script=S1+"diagram"),"sec_gate_bench":prop(BENCH,seats=[{"at":[x,.47,.02],"size":[.7,1.0,.4]} for x in (-.37,.37)]),
- "sec_gate_heater":prop(HEATER,script=S1+"heater"),"sec_gate_bell":prop(BELL,script=S1+"bell"),"sec_gate_mat":prop(MAT),"sec_gate_hooks":prop(HOOKS),
+ "sec_gate_heater":prop(HEATER,script=S1+"heater"),"sec_gate_bell":prop(BELL,script=S1+"bell"),"sec_gate_mat":prop(MAT),"sec_gate_hooks":prop(HOOKS,[model("basement_coat_navy",-.33,1.8,.09),model("basement_guard_cap_navy",.11,1.71,.13)]),
  "sec_gate_frame":prop([b(.7,.88,.02,0,-.44,.008,"security_iron",.006),*[cyl(.03,.012,x,y-.006,.02,BR,turn=[90,0,0]) for x in (-.325,.325) for y in (-.41,.41)]])}
 cx,cyaw=3.4,-90
 def top(id,kind,lx,lz,turn=0,y=1.085,**k): # On the counter: +x is the visitor's right, +z their side
