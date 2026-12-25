@@ -2,6 +2,7 @@ shader_type spatial;
 // Ice that broke and froze again: blue where it is clean, white along its edges, and snow on whatever is level.
 // Its light is painted in the points' colors, as in finale_rock.gdshader.
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic; // Snow.
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -16,14 +17,10 @@ void vertex() {
 	facing = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 void fragment() {
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(4.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 slide = refract(-view, n, 1.0 / 1.31);
 	vec3 c = three(cracks, place / 6.0, w);

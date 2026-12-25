@@ -4,6 +4,7 @@ shader_type spatial;
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "res://game/props/finale/inferno/b18_hair.gdshaderinc"
 #include "res://game/finale/figure_carving.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -35,10 +36,6 @@ varying vec3 facing;
 varying vec3 own;
 varying vec3 own_normal;
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 void vertex() {
 	own = VERTEX;
 	own_normal = NORMAL;
@@ -63,7 +60,7 @@ void fragment() {
 	}
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	vec3 p = place / meters;
 	vec3 stone = three(rock_color, p, w) * 0.65 + three(rock_color, p.zxy * 0.27 + 0.3, w.zxy) * 0.6;
 	float gray = dot(stone, vec3(0.333));

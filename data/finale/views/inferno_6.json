@@ -90,12 +90,29 @@
 		"level": -15,
 		"finale": true,
 		"at": [
-			-1.75,
+			-1.9,
 			1.67,
-			-8.25
+			-8.35
 		],
-		"yaw": 72,
-		"pitch": -28
+		"yaw": 84,
+		"pitch": -24
+	},
+	{
+		"name": "inferno_6_writing_read",
+		"level": -15,
+		"finale": true,
+		"at": [
+			-1.9,
+			1.67,
+			-8.35
+		],
+		"yaw": 84,
+		"pitch": -24,
+		"tell": [
+			"b15_writing",
+			"wipe"
+		],
+		"wait": 9.0
 	},
 	{
 		"name": "inferno_6_furies",

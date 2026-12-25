@@ -3,6 +3,7 @@ shader_type spatial;
 // inlaid in colored marble and brass. COLOR.a is 0 on the pavement, and 1 on the parapet.
 #include "res://game/finale/finale_light.gdshaderinc"
 #include "p83_light.gdshaderinc"
+#include "res://game/finale/finale_sides.gdshaderinc"
 
 uniform sampler2D rock_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -48,14 +49,10 @@ float key_pattern(vec2 p, float w) {
 	return float((rows[clamp(row, 0, 6)] >> (7 - column)) & 1);
 }
 
-vec3 three(sampler2D from, vec3 p, vec3 w) {
-	return texture(from, p.zy).rgb * w.x + texture(from, p.xz).rgb * w.y + texture(from, p.xy).rgb * w.z;
-}
-
 void fragment() {
 	vec3 n = normalize(facing);
 	vec3 w = pow(abs(n), vec3(5.0));
-	w /= w.x + w.y + w.z;
+	w = sides_that_count(w);
 	float r = length(at.xz);
 	float a = degrees(atan(-at.z, at.x));
 	a += a < 0.0 ? 360.0 : 0.0;
