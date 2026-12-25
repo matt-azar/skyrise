@@ -15,7 +15,7 @@ func _ready() -> void:
 	_hinge.sync_to_physics = false
 	_hinge.position.x = -width / 2.0
 	add_child(_hinge)
-	Blocks.add_mesh(_hinge, "Leaf", leaf(width, height), Vector3(width / 2.0, 0, 0))
+	Blocks.add_mesh(_hinge, "Leaf", leaf(), Vector3(width / 2.0, 0, 0))
 	Blocks.add_shape(_hinge, "LeafShape", Vector3(width - 0.01, height - 0.015, THICKNESS), Vector3(width / 2.0, height / 2.0, 0))
 	Blocks.light_from_probes(self)
 	_handle = Interactable.new()
@@ -25,18 +25,9 @@ func _ready() -> void:
 	_show()
 
 
-## The door's leaf standing at its hinge line, also used for one that never opens.
-static func leaf(wide: float, tall: float) -> ArrayMesh:
-	var weld := Office80Weld.new()
-	weld.box(Vector3(wide - 0.01, tall - 0.015, THICKNESS), Vector3(0, tall / 2.0, 0), "#8b9294 r0.5 m0.2")
-	for side: float in [-1.0, 1.0]:
-		weld.cylinder(0.17, 0.008, Vector3(0, 1.55, side * (THICKNESS / 2.0 + 0.002)), AirportKit.STEEL, Vector3(90, 0, 0))
-		weld.cylinder(0.14, 0.011, Vector3(0, 1.55, side * (THICKNESS / 2.0 + 0.002)), "#20303a r0.1 g0.35", Vector3(90, 0, 0))
-		weld.box(Vector3(wide - 0.2, 0.09, 0.012), Vector3(0, 1.0, side * (THICKNESS / 2.0 + 0.02)), AirportKit.STEEL, Vector3.ZERO, 0.005)
-		weld.box(Vector3(wide - 0.1, 0.24, 0.004), Vector3(0, 0.16, side * (THICKNESS / 2.0 + 0.001)), AirportKit.STEEL)
-		weld.box(Vector3(wide - 0.01, 0.07, 0.003), Vector3(0, 1.28, side * (THICKNESS / 2.0 + 0.001)), AirportKit.YELLOW)
-	return weld.done()
-
+## The door's leaf, 1.05 by 2.1, also used for one that never opens.
+static func leaf() -> Mesh:
+	return AirportKit.mesh("rooms/doors", "door")
 
 func _on_used(player: Player) -> void:
 	if not is_open and locked and to_local(player.global_position).z > 0.0:

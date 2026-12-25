@@ -94,7 +94,7 @@ func from(place: Transform3D) -> MobyHoldKit:
 
 
 func add(mesh_to_add: Mesh, look: String, at := Transform3D.IDENTITY, grain := 0) -> void:
-	var arrays := mesh_to_add.surface_get_arrays(0)
+	var arrays := Shapes.arrays_of(mesh_to_add)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	if arrays[Mesh.ARRAY_INDEX] != null:
@@ -117,6 +117,20 @@ func add(mesh_to_add: Mesh, look: String, at := Transform3D.IDENTITY, grain := 0
 		_colors.append(color)
 		_surface.append(Vector2(float(tint[1]), float(tint[2])))
 		_other.append(Vector2(float(tint[4]), grain))
+
+
+## A model from art/models, or one part of it. A look tints it, and "" keeps its own colors, as cloth.
+func model(id: String, part := "", at := Transform3D.IDENTITY, look := "") -> void:
+	var whole := (load("res://art/models/%s/%s.gltf" % [id, id]) as PackedScene).instantiate()
+	var shape := (whole if part.is_empty() else whole.get_node(part)) as MeshInstance3D
+	var first := _colors.size()
+	add(shape.mesh, look if look != "" else "#ffffff", at)
+	var arrays := Shapes.arrays_of(shape.mesh)
+	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	var order: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	for i: int in order.size():
+		_colors[first + i] *= Color(colors[order[i]], 1.0)
+	whole.free()
 
 
 ## `turn` is in degrees.

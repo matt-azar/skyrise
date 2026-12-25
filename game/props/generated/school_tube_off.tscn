@@ -1,19 +1,8 @@
 [gd_scene format=3]
-; built from d209cefbcefaba678acbd90a1bf3fc31 as e7bfd19c6e427c921fe1b63b05cb7c10
+; built from 490ba486bfc2a8fca1084a1fd163e9b1 as 278efd5900578211adcf2288c087c5a3
 
-[sub_resource type="StandardMaterial3D" id="paint_214fa4077d"]
-resource_name = "#a9ada3 r0.45"
-albedo_color = Color(0.6627451, 0.6784314, 0.6392157, 1)
-roughness = 0.45
-
-[sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(18, 18)
-material = SubResource("paint_214fa4077d")
-add_uv2 = true
-size = Vector3(1.1999999, 0.03, 0.29999998)
+[ext_resource type="PackedScene" path="res://art/models/school_walls/fixture.glb" id="ext_1"]
 
 [node name="SchoolTubeOff" type="StaticBody3D" unique_id=222609383]
 
-[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
-mesh = SubResource("box_1")
+[node name="Fixture0" parent="." unique_id=527438713 instance=ExtResource("ext_1")]

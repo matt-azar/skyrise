@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from d15920b6cdcac09caa86fd4339f0170c as 16491bf020904f2dd5cf587b0e5ff5ae
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p83_lap.gd" id="ext_1"]
+
+[node name="P83Lap" type="StaticBody3D" unique_id=1684019948]
+script = ExtResource("ext_1")

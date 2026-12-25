@@ -2,26 +2,20 @@
   "$schema": "../schema/floor.schema.json",
   "id": "inferno_5",
   "underground": true,
-  "height": 7.0,
+  "height": 40,
   "rooms": [
-    {"id": "hall", "rect": [-18, -12, 18, 12], "floor": "#3c3a39 r0.95", "ceiling": "#1c1b1b r1.0"}
   ],
   "walls": [
-    {"id": "north", "from": [-18, -12], "to": [18, -12], "material": "#4a4745 r0.95"},
-    {"id": "south", "from": [-18, 12], "to": [18, 12], "material": "#4a4745 r0.95"},
-    {"id": "west", "from": [-18, -12], "to": [-18, 12], "material": "#4a4745 r0.95"},
-    {"id": "east", "from": [18, -12], "to": [18, 12], "material": "#4a4745 r0.95"}
   ],
   "props": [
-    {"id": "act", "kind": "finale_stand_in", "at": [0, 7], "yaw": 180},
-    {"id": "back", "kind": "finale_gate", "at": [-16.4, 0], "yaw": 90, "set": {"leads_to": -13}},
-    {"id": "on", "kind": "finale_gate", "at": [16.4, 0], "yaw": -90, "set": {"leads_to": -15}}
+    {"id": "ground", "kind": "finale_ground", "at": [0, 0]},
+    {"id": "marsh", "kind": "b14_marsh", "at": [0, 0]},
+    {"id": "back", "kind": "finale_gate", "at": [0, 36], "y": 1, "yaw": 180, "set": {"leads_to": -13, "stone": "#4b4f4a"}},
+    {"id": "on", "kind": "finale_gate", "at": [0, -75.9], "y": 1, "set": {"leads_to": -15, "stone": "#2b211d"}},
+    {"id": "act", "kind": "b14_ferry", "at": [0, 0]},
+    {"id": "finds", "kind": "b14_finds", "at": [0, 0]},
+    {"id": "canto_8", "kind": "finale_canto", "at": [3.2, 29.6], "y": 0.95, "yaw": 335, "set": {"part": "inferno", "canto": 8, "stone": "#a0a698", "ink": "#f4f8e6"}}
   ],
   "lights": [
-    {"id": "light_0", "at": [-10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_1", "at": [10, -6], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_2", "at": [-10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_3", "at": [10, 7], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false},
-    {"id": "light_4", "at": [0, 8], "y": 6.6, "size": [0.4, 0.4], "energy": 2.2, "range": 14, "color": "#ff9a5c", "panel": false}
   ]
 }

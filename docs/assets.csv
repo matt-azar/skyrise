@@ -785,7 +785,8 @@ art/theater_decor/cards_bat_whispers.jpg,"Lobby cards with stills from The Bat W
 art/theater_decor/strip.jpg,"Twelve frames of The Bat Whispers (1930) on a light table, made by tools/theater/decor.py",https://archive.org/details/THEBATWHISPERSstanard35mmVersion,Roland West,"Public domain in the US since January 1, 2026 (published 1930, before 1931)"
 art/theater_decor/papers.jpg,"Usher rules, programs and tickets",Made by tools/theater/decor.py,Skyrise,Own work
 art/theater_decor/clock.jpg,Clock face,Made by tools/theater/decor.py,Skyrise,Own work
-art/textures/waiting_*/,"Vinyl tile, ceiling tile, laminate, carpet and light diffuser of the Bureau, drawn by tools/waiting/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/waiting_*/,"Vinyl tile, ceiling tile, laminate, carpet, painted plaster and light diffuser of the Bureau, drawn by tools/waiting/textures.py",Made for Skyrise,Skyrise,Own work
+art/models/waiting_*/,"Seats, counters, posts, telephones, cabinets, lost things and the other furniture of the Bureau, sculpted by tools/waiting/models/*.py",Made for Skyrise,Skyrise,Own work
 art/sounds/waiting_*.ogg,Sounds of the Bureau made by tools/audio/waiting.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_waiting_*.ogg,"Loops of the Bureau made by tools/audio/waiting.py, the hold music an original tune",Made for Skyrise,Skyrise,Own work
 art/mezzanine/globe.jpg,Globe map drawn from Natural Earth 1:110m land,https://www.naturalearthdata.com/,Natural Earth; drawn for Skyrise,Public domain
@@ -2153,9 +2154,28 @@ art/sounds/loop_deep_engine.ogg,"A beam engine, made by tools/audio/basement_dee
 art/sounds/loop_deep_pitch.ogg,"Pitch bubbling, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_deep_chamber.ogg,"The air of the last chamber, made by tools/audio/basement_deep.py",Made for Skyrise,Skyrise,Own work
 art/textures/deep_rock/,rock_face,https://polyhaven.com/a/rock_face,Greg Zaal and Dario Barresi,CC0
-art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling and stains drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/yellow/*.webp,"Wallpaper, carpet, ceiling, stains and a rug drawn by tools/assets/yellow_textures.py",Made for Skyrise,Skyrise,Own work
+art/models/yellow_furniture/*.glb,Made by tools/yellow/models/furniture.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_walls/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_doors/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_ceiling/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_phone/*.glb,Made by tools/yellow/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/models/yellow_desk/*.glb,Made by tools/yellow/models/desk.py,Made for Skyrise,Skyrise,Own work
+art/models/liminal_balloon/*.glb,Made by tools/yellow/models/balloon.py,Made for Skyrise,Skyrise,Own work
 art/sounds/yellow_*.ogg and loop_yellow_*.ogg,Sounds of the thirteenth floor made by tools/audio/yellow.py,Made for Skyrise,Skyrise,Own work
 art/textures/airport/,"Carpet, terrazzo, wall panels, board letters, signs and posters, drawn by tools/airport/art.py",Made for Skyrise,Skyrise,Own work
+art/textures/airport/ (grains),"Vinyl, laminate, cardboard, brushed metal and studded rubber, made by tools/airport/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/airport/oak.jpg,"oak_veneer_01 with most of its color taken out, by tools/airport/textures.py",https://polyhaven.com/a/oak_veneer_01,Jenelle van Heerden,CC0
+art/models/airport_seats/,"Rows of linked airport seats, made by tools/airport/models/seats.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_cases/,"Ten pieces of luggage, made by tools/airport/models/cases.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_contents/,"What is in the suitcases, made by tools/airport/models/contents.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_desks/,"Counters, desks, a terminal and a microphone, made by tools/airport/models/desks.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_walkway/,"A moving walkway, made by tools/airport/models/moving.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_carousel/,"A baggage carousel, made by tools/airport/models/moving.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_security/,"An X-ray machine, a metal detector and a rope, made by tools/airport/models/security.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_phones/,"A pay phone, its hood and a courtesy phone, made by tools/airport/models/machines.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_machines/,"A vending machine, drinking fountains, a bin, an ashtray and a viewer, made by tools/airport/models/machines.py",Made for Skyrise,Skyrise,Own work
+art/models/airport_rooms/,"Columns, doors, a jet bridge, shelves, lockers and furniture, made by tools/airport/models/rooms.py",Made for Skyrise,Skyrise,Own work
 art/sounds/airport_bite.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
 art/sounds/airport_button.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
 art/sounds/airport_buzzer.ogg,Made by tools/audio/airport.py,Made for Skyrise,Skyrise,Own work
@@ -2247,6 +2267,14 @@ art/sounds/school_triangle.ogg,Made by tools/audio/school.py,Made for Skyrise,Sk
 art/sounds/school_volcano.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
 art/sounds/school_wood_drawer.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
 art/sounds/school_xylophone.ogg,Made by tools/audio/school.py,Made for Skyrise,Skyrise,Own work
+art/models/school_desks/*.glb,Made by tools/school/models/desks.py,Made for Skyrise,Skyrise,Own work
+art/models/school_doors/*.glb,Made by tools/school/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/school_furniture/*.glb,Made by tools/school/models/furniture.py,Made for Skyrise,Skyrise,Own work
+art/models/school_lockers/*.glb,Made by tools/school/models/lockers.py,Made for Skyrise,Skyrise,Own work
+art/models/school_machines/*.glb,Made by tools/school/models/machines.py,Made for Skyrise,Skyrise,Own work
+art/models/school_things/*.glb,Made by tools/school/models/things.py,Made for Skyrise,Skyrise,Own work
+art/models/school_walls/*.glb,Made by tools/school/models/walls.py,Made for Skyrise,Skyrise,Own work
+art/textures/school_slate/,Drawn by tools/school/slate.py,Made for Skyrise,Skyrise,Own work
 art/textures/school_floor/,Drawn by tools/school/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/school_floor_room/,Drawn by tools/school/textures.py,Made for Skyrise,Skyrise,Own work
 art/textures/school_wall/,Drawn by tools/school/textures.py,Made for Skyrise,Skyrise,Own work
@@ -2271,7 +2299,59 @@ art/pictures/school/signs.webp,Drawn by tools/school/pictures.py,Made for Skyris
 art/pictures/school/slides.webp,Drawn by tools/school/pictures.py,Made for Skyrise,Skyrise,Own work
 art/textures/reststop_asphalt/,Asphalt012,https://ambientcg.com/view?id=Asphalt012,Lennart Demes,CC0
 art/textures/reststop_grass/,Ground037,https://ambientcg.com/view?id=Ground037,Lennart Demes,CC0
+art/textures/reststop/,Drawn by tools/reststop/art.py and labels.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_car/,Made by tools/reststop/models/car.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pump/,Made by tools/reststop/models/pump.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_nozzle/,Made by tools/reststop/models/pump.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_canopy/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_neon/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lamp_post/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_booth/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_payphone/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_mailbox/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_picnic_table/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_guardrail/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_wheel_stop/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_post/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_planter/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bollard/,Made by tools/reststop/models/forecourt.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_counter/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_coffee_counter/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_till/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_cctv/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_shelf/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_cooler/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_coffee/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_cup/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_roller/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_postcards/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_ledge/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_ice/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_vending/,Made by tools/reststop/models/store.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_dusk/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_aqua/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_marker/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_can_plain/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_chips/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_nuts/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pie/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_gum/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_dog/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_sausage/,Made by tools/reststop/models/goods.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pool/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_ring/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lounger/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lawn_chair/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_fence/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_telescope/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_vista_frame/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_string_lights/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_vent/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_antenna/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_parapet/,Made by tools/reststop/models/yard.py,Made for Skyrise,Skyrise,Own work
 art/textures/reststop/,Drawn by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
+art/textures/reststop_laundry/,Drawn by tools/reststop/laundry_art.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_laundry/*.glb,"Coin washer, dryer, clothes, folding table, bench and light, made by tools/reststop/models/laundry.py and clothes.py",Made for Skyrise,Skyrise,Own work
 art/sounds/*reststop_*.ogg,Made by tools/audio/reststop.py,Made for Skyrise,Skyrise,Own work
 art/textures/suburb_turf/,Grass001,https://ambientcg.com/view?id=Grass001,Lennart Demes,CC0
 art/textures/suburb_shingle/,"RoofingTiles014A, made grey",https://ambientcg.com/view?id=RoofingTiles014A,Lennart Demes,CC0
@@ -5595,6 +5675,7 @@ art/sounds/finale_b12_throw.ogg,Made by tools/audio/finale_b12.py,Made for Skyri
 art/sounds/finale_b12_wipe.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_finale_b12_growl.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
 art/sounds/loop_finale_b12_rain.ogg,Made by tools/audio/finale_b12.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b11*.glb,"The land and ruins of B11 and the things in it, made by tools/finale/land/b11.py and tools/finale/b11_things.py",Made for Skyrise,Skyrise,Own work
 art/sounds/finale_d95_circles.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
 art/sounds/finale_d95_city.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
 art/sounds/finale_d95_touch.ogg,Made by tools/audio/finale_d95.py,Made for Skyrise,Skyrise,Own work
@@ -5605,6 +5686,7 @@ art/models/finale_paradiso/tower.glb,"The building itself, small. Made by tools/
 art/models/finale_rock/p95*.glb,The empty seat and the leaf round the elevator on 95. Made by tools/finale/land/p95.py,Made for Skyrise,Skyrise,Own work
 art/textures/d95/host.png,"Pictures of the figures of 95 with their relief, by tools/finale/d95_sprites.py from art/models/finale_figures",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b12*.glb,The rock and the hound of B12. Made by tools/finale/land/b12.py and b12_hound.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b12*.glb,The rock and the hound of B12. Made by tools/finale/land/b12.py and b12_hound.py. Its feast by tools/finale/b12_feast.py,Made for Skyrise,Skyrise,Own work
 data/finale/b12_movers.json,"Poses of two figures by tools/finale/b12_movers.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
 art/sounds/finale_lamp.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
 art/sounds/finale_lamp_out.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
@@ -5616,6 +5698,358 @@ art/sounds/loop_finale_paradiso.ogg,Made by tools/audio/finale.py,Made for Skyri
 art/sounds/loop_finale_purgatorio.ogg,Made by tools/audio/finale.py,Made for Skyrise,Skyrise,Own work
 data/finale/poem.json,"The Divine Comedy, translated by Henry Wadsworth Longfellow (1867)",https://www.gutenberg.org/ebooks/1001,Dante Alighieri,Public domain
 data/finale/poem_book.json.gz,"The same poem set as a book by tools/finale/poem_book.py",https://www.gutenberg.org/ebooks/1001,Dante Alighieri,Public domain
+art/models/raven_scan/,Common raven,https://sketchfab.com/3d-models/ec9c0ac738fd4495af334ea2092e8d89,Virtual Museums of Małopolska,CC0
+art/models/barn_owl_scan/,Barn owl,https://sketchfab.com/3d-models/0e65de5934db4f0eae02835ba7227dcc,Virtual Museums of Małopolska,CC0
+art/models/dove_scan/,Голубь римский белый | Dove Roman white,https://sketchfab.com/3d-models/cc36e7c5445a4270b301f7ef938e671a,darwinmuseum.ru,CC0
+art/models/haunted_coats/,"Four coats hanging by the collar, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_sack/,"Sack of flour, tied at the neck, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_washing/,"Washing on a kitchen line, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_nursery_washing/,"A child's washing on a drying rack, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_rat/,"Brown rat, with a tail and legs that move, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_canary/,"Clockwork canary of painted tin, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_wreath/,"Mourning wreath of bay leaves with a crepe bow, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_bonnets/,"Three mourning bonnets with ribbons, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_boots/,"A pair of laced ankle boots, colored by the game, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_sheeted_chair/,"Armchair under a dust sheet, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_cushions/,"Velvet cushions with corded edges, and a bed pillow, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/haunted_trunk/,"Traveling trunk with a rounded lid, colored by the game, made by tools/assets/haunted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/food_ham/,"A cured ham on its hook, in a net, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_onion_braid/,"Onions hung on a string, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_potatoes/,"A heap of potatoes, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_loaf/,"A short thick loaf with slashes, along x, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_roll/,"A dinner roll, 0.08 across, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_slippers/,"A pair of velvet slippers, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_clothes/,"Clothes folded and rolled for a ship's shelves, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_biscuits/,"Ship's biscuit, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_oakum/,"A heap of picked oakum, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_sails/,"Two small sails, made up and tied, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_vertebra/,"Backbone of a whale, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_oilskins/,"Oilskin coats and a sou'wester, on pegs, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_nightcap/,"Striped nightcap with a tassel, on a peg, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_wing_chair/,"Buttoned leather wing chair, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_hats/,"Slouched, broad and tall hats and a knitted cap, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_flannel/,"Checked woolen shirt on a peg, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_herring/,"A smoked herring on a string, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_basket/,"Willow basket with pickles, flannel and quills, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_robe/,"Dressing gown hanging by its collar, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_slippers/,"Felt slippers, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/moby_shoes/,"Sailors' boots and shoes, made by tools/assets/moby_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_shoes/,"Shoes of one person at every age, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_linen/,"Towels, a scarf, a shawl and shirts in tissue, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_hats/,"A soft felt hat and a silk one, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/white_room_knits/,"Folded sweaters in five sizes, made by tools/assets/white_room_things.py",Made for Skyrise,Skyrise,Own work
+art/models/derby_shoe/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
+art/models/kitchen_food/,"Packets, tubs and food of the office kitchen, made by tools/assets/office_kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/office_finds/,"Small finds for the drawers of an office, made by tools/assets/office_finds.py",Made for Skyrise,Skyrise,Own work
+art/models/plant_kentia/,"Kentia palm without its pot, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/plant_aspidistra/,"A meter of aspidistra leaves without the planter, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_roses/,"Cut roses for a round vase, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_roses_tall/,"A tall bunch of cream roses, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_calla/,"Seven callas for a narrow vase, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_calla_bare/,"The callas when their flowers have dropped, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_calla_tired/,"The same callas a week too old, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/hotel_violin/,"Violin with its bow, made by tools/assets/hotel_strings.py",Made for Skyrise,Skyrise,Own work
+art/models/hotel_double_bass/,"Double bass with its bow, made by tools/assets/hotel_strings.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_bathrobe/,Bathrobe,https://www.blenderkit.com/asset-gallery-detail/22e748d6-6520-4e48-bbef-62868e390604/,Alexander Handjiev,CC0
+art/models/office80_pencil_cup/,"Cup of pencils and pens, made by tools/assets/office80_small.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_overcoat/,"Overcoat on a hanger, colored by the game, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_slippers/,"A pair of velvet slippers, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_overcoat_dark/,"A dark overcoat on a hanger and a scarf, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_costumes/,"Eight stage costumes on hangers, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_oxfords/,"A pair of polished black shoes, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_uniform/,"A pressed uniform on a hanger, its coat colored by the game, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/food_cake_slice/,"A slice of chocolate cake with a cherry, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/food_bread_slice/,"A slice of bread, toasted by the game, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/food_cut_loaf/,"A white loaf with three slices cut, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/firewood_stack/,"Six logs for the fire, made by tools/assets/hotel_small.py",Made for Skyrise,Skyrise,Own work
+art/models/office_chair/,"Leather desk chair on casters, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_task_chair/,"Swivel chairs of the 1980s in three cloths, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_boss_chair/,"Executive chair of the 1980s, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_side_chair/,"Cantilever chair of the 1980s, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_sofa/,"Sofa of the 1980s with loose cushions, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/office80_armchair/,"Armchair of the 1980s with loose cushions, made by tools/assets/office_seats.py",Made for Skyrise,Skyrise,Own work
+art/models/food_ham/,"A cured ham on its hook, in a net, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_sausages/,"Smoked sausages hung in links, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_garlic_braid/,"Garlic in a braid, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_onion_braid/,"Onions hung on a string, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_onion_braid_red/,"Red onions hung on a string, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_potatoes/,"A heap of potatoes, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_onions/,"A heap of yellow and red onions, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_apples/,"A heap of red and green apples, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_carrots/,"A bunch of carrots with their greens, along z, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_leeks/,"Five leeks side by side, along z, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_cabbages/,"Savoy and red cabbages in a heap, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_pumpkin/,"A ribbed orange pumpkin, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_mushrooms/,"Button mushrooms in a heap, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_eggs/,"Brown and white eggs in a heap, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_loaf/,"A short thick loaf with slashes, along x, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_loaves/,"Long loaves standing in a basket, 0.4 across, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_roll/,"A dinner roll, 0.08 across, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_flapjacks/,"Flapjacks with butter, 0.033 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_mash/,"Mashed potatoes with gravy, 0.04 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_mac/,"Macaroni and cheese, 0.03 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_slaw/,"Cabbage slaw, 0.025 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_steak/,"Salisbury steak in gravy, 0.025 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_chicken/,"Three fried drumsticks, 0.046 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_meatballs/,"Meatballs in tomato sauce, 0.036 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_corn/,"Two cobs of corn with butter, 0.036 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_cornbread/,"A square of cornbread, 0.043 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_rib/,"A slice of prime rib, 0.023 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_pie/,"A slice of cherry pie, its point toward -x, 0.04 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_ham_cut/,"A cured leg cut open, lying along x with its knuckle at +x, 0.45 long, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_fish/,"A salmon on its side, along x with its head at -x, 0.55 long, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_beans/,"Baked beans, 0.02 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_chili/,"Chili with beans and peppers, 0.02 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_grapes/,"Black grapes, hanging 0.15 from their stalk, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_fruit/,"Fruit for a footed bowl 0.32 across: oranges, pears, apples and grapes over the edge, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_joint/,"A roast joint of beef, cut at +x, 0.2 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_pie_berry/,"A slice of blackberry pie, its point toward -x, 0.04 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/food_pie_lemon/,"A slice of lemon meringue pie, its point toward -x, 0.04 high, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/table_cloth_90/,"A round table's two linen cloths, 0.9 m across, made by tools/assets/table_cloths.py",Made for Skyrise,Skyrise,Own work
+art/models/table_cloth_120/,"A round table's two linen cloths, 1.2 m across, made by tools/assets/table_cloths.py",Made for Skyrise,Skyrise,Own work
+art/models/flowers_roses/,"Cut roses for a round vase, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_slippers/,"A pair of velvet slippers, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_dial/,"A desk telephone with a dial, without its handset, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_keys/,"A desk telephone with push buttons, without its handset, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_plain/,"A telephone with neither dial nor keys, without its handset, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_office/,"An office telephone whose handset lies along its left side, without it, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/telephone_handset/,"A handset, along x with its cups below, 0.22 long, made by tools/assets/telephone_models.py",Made for Skyrise,Skyrise,Own work
+art/models/saguaro_tall/,"A saguaro with two arms and cream flowers, 1.75 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/saguaro_small/,"A saguaro with one arm and pink flowers, 0.8 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/saguaro/,"A saguaro with two arms and one coral flower, 1.12 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/saguaro_column/,"A young saguaro without arms, 0.5 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/barrel_cactus/,"A barrel cactus with a pink flower, 0.26 across, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/agave/,"An agave, 0.42 across, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/clothes_overcoat/,"Overcoat on a hanger, colored by the game, made by tools/assets/hotel_clothes.py",Made for Skyrise,Skyrise,Own work
+art/models/tumbleweed/,"A tumbleweed, 0.45 across, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/snake_plant/,"A clump of snake plant, 0.55 m tall, made by tools/assets/desert_plants.py",Made for Skyrise,Skyrise,Own work
+art/models/plant_kentia/,"Kentia palm without its pot, made by tools/assets/hotel_flowers.py",Made for Skyrise,Skyrise,Own work
+art/models/food_doughnut/,"A doughnut 9 cm across, whose glaze is white and rough by 0.31 for TintedModel to color, made by tools/assets/food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_wig_bob/,"A bobbed wig with a fringe, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_wig_wave/,"A wavy wig, parted at the side, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_wig_set/,"A set and curled wig, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_wig_fringe/,"A long straight wig with a straight fringe, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_wig_beehive/,"A beehive wig, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_wig_flip/,"A wig with a flip at its ends, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_wig_bubble/,"A round bubble wig, to color, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_head/,"A canvas head and neck for wigs, facing +Z. The origin is the middle of the head, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_pump_shoe/,"A heeled shoe, to color, 0.24 long with its toe at +Z, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_oxford/,"A laced leather shoe, to color, 0.27 long with its toe at +Z, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_rack_shoes/,"Eighteen pairs of heeled shoes on a rack's three shelves, 0.3 apart, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_cloth_table/,"A cocktail table's coral-banded cloth, 0.84 m across at the top, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/costume_cloth_booth/,"A banquette table's coral-banded cloth, 1.04 m across at the top, made by tools/assets/costume_models.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_black/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_navy/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_rust/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_green/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_tan/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_brown/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_suit_yellow/,"Protective suit with a hood, on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_suit_ochre/,"Protective suit with a hood, on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_fire_bucket/,"Fire bucket with sand, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_extinguisher/,"Fire extinguisher, 1950s, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_lantern_yellow/,"Storm lantern, without its glass, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_lantern_red/,"Storm lantern, without its glass, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_flashlight/,"Rubber flashlight, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_pan/,"Pan on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_oil_can_copper/,"Oil can with a long spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_wrench/,"Open wrench, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coal_shovel/,"Stoker's shovel, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_pickaxe/,"Pickaxe, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_spade/,"Digging spade, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_rope_coil/,"Coil of rope on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_guard_cap_navy/,"Guard's peaked cap, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_guard_cap_green/,"Guard's peaked cap, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_rowboat/,"Rowboat with its oars in, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_boulders/,"Boulders, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_rocking_horse/,"Rocking horse, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_canoe/,"Canoe on two blocks, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_kid/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_wool/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_chamois/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_child/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_glove_cotton/,"Lost left glove, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mug_white/,"Enamel mug, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mug_blue/,"Enamel mug, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mug_green/,"Enamel mug, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_plate/,"Enamel plate, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mess_tray/,"Mess tray with a meal ticked off, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_loaf/,"Loaf of bread on its board, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_cracker_tin/,"Tin of crackers, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_ration_kraft/,"Ration carton, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_ration_olive/,"Ration carton, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_candy_tin/,"Tin of hard candy, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_paper_cups/,"Stacks of paper cups, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_medicine_amber/,"Medicine bottle, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_medicine_green/,"Medicine bottle, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_medicine_white/,"Medicine bottle, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_medicine_red/,"Medicine bottle, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_crate_pine/,"Packing crate, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_crate_dark/,"Packing crate, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_can_red/,"Can with a spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_can_green/,"Can with a spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_can_iron/,"Can with a spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_can_ochre/,"Can with a spout, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_boots_black/,"Pair of rubber boots, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_top_hat_black/,"Top hat, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_money_bag_pale/,"Sack of coins, tied at the neck, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_money_bag_dark/,"Sack of coins, tied at the neck, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_bedding_olive/,"Bedding for a bunk: mattress, blanket and pillow, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_bedding_gray/,"Bedding for a bunk: mattress, blanket and pillow, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_bedding_rust/,"Bedding for a bunk: mattress, blanket and pillow, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_blanket_gray/,"Folded blanket, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_blanket_rust/,"Folded blanket, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_blanket_olive/,"Folded blanket, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_straw_bale/,"Bale of straw, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_toys/,"Toys from the shelter: blocks, a ball and a truck, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_washing/,"Washing on a line, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_tree/,"Evergreen with glass balls, in a stand, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_mannequin/,"Mannequin for a shop window, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_table_radio/,"Table radio, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_telephone/,"Desk telephone, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_fedora_gray/,"Fedora, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_flat_cap_brown/,"Flat cap, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_umbrella_black/,"Rolled umbrella, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_umbrella_red/,"Rolled umbrella, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_umbrella_green/,"Rolled umbrella, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_cello_case/,"Cello case, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_cello_case_brown/,"Cello case, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_thermos_red/,"Vacuum flask, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_trunk_brown/,"Trunk, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_trunk_green/,"Trunk, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_suitcase_tan/,"Suitcase, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_suitcase_blue/,"Suitcase, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coat_olive/,"Overcoat on a hook, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_coal_heap/,"Heap of coal, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/basement_barrel_oak/,"Barrel, made by tools/assets/basement_things.py",Made for Skyrise,Skyrise,Own work
+art/models/freight_finds/,"Things in the lost and found, made by tools/assets/freight_finds.py",Made for Skyrise,Skyrise,Own work
+art/models/freight_finds/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
+art/models/freight_finds/,Scan shoe11,https://www.blenderkit.com/asset-gallery-detail/56a82c29-d8fe-454d-b4d6-8eb44be3e38c/,Free poly,CC0
+art/models/freight_finds/,Vintage Crutches 01,https://polyhaven.com/a/vintage_crutches_01,James Ray Cock,CC0
+art/models/freight_finds/,Camera 01,https://polyhaven.com/a/Camera_01,Rajil Jose Macatangay,CC0
+art/models/freight_finds/,Vintage Binoculars,https://polyhaven.com/a/vintage_binocular,Luke,CC0
+art/models/freight_finds/,Poodle Skull,https://sketchfab.com/3d-models/07b6c2dc02154d09a38864587cbd5a5e,cineg,CC0
+art/models/freight_finds/,Shell lowpoly,https://www.blenderkit.com/asset-gallery-detail/e3537153-3e98-46ca-97d8-d17d39303292/,Zoltán Péter Fáth,CC0
+art/models/basement_shoes_brown/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
+art/models/basement_shoes_black/,Scan Shoe 03,https://www.blenderkit.com/asset-gallery-detail/eefb56b9-da2f-4e9f-ba3e-895ce761dca0/,Free poly,CC0
+art/textures/basement_things/,"Gray cloth, leather, wood and metal, made by tools/assets/freight_finds.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_plush/,"Six plush animals: bear, rabbit, penguin, yeti, octopus and pig, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_beanbag/,"Beanbags in four colors, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_small_chair/,"A child's painted chair in two colors, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_deckchair/,"A folding beach chair with a striped canvas sling, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_phone/,"Desk telephones: a pink one with a dial, and three with buttons, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_lucky_cat/,"A gold beckoning cat, with its arm apart, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_rocking_horse/,"A painted rocking horse with a mane, a saddle and a bridle, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_palm/,"A paper-mache palm in sand, with split fronds and coconuts, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_wreath/,"A fir wreath with baubles, cones and a red bow, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_linens/,"Folded blankets and pillows for the shelves of a bed shop, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_dog_biscuit/,"Bone-shaped dog biscuits: one, and a jarful, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_dog_toys/,"Squeaky dog toys: a duck, a bone, a ring and a hot dog, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_broom/,"A corn broom with a pink band, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_white_rabbit/,"A white rabbit sitting up, with its head and ears apart, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_sheep/,"A woolly sheep with a dark face, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_worktop_goods/,"A cutting board with a knife and vegetables, a pan, a ladle and tongs, for a kitchen worktop, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_crates/,"Two stacks of plastic crates with onions, greens and bottles in the top ones, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_stove_goods/,"Iron grates, knobs, a stockpot of broth, bamboo steamers and a wok, for the top of a stove, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_mop/,"A string mop standing in a yellow bucket with a wringer, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/theater_trick_stock/,"Crates, cases and hat boxes for the shelves and the bench of a trick film workshop, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/bowling_cartons/,"Taped cartons for the parts shelves of a bowling alley, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_food/,"Food court dishes in pieces: burger layers, noodle soup, fried rice, dumplings, pizza, fries, ice cream and cookies, made by tools/assets/mall_food_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_rack_goods/,"Boxes, tubs, sacks and tins for the three shelves of a storeroom rack, made by tools/assets/mall_goods_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_shelf_goods/,"Tins, bottles, jars, noodle packets and boxes for a kitchen wall shelf, made by tools/assets/mall_goods_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_under_goods/,"Boxes, tubs and a sack for the shelf under a kitchen worktop, made by tools/assets/mall_goods_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_bow/,"A ribbon bow for a present, white, to be colored by a script, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_gifts/,"Four wrapped presents with bows, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_band_shirts/,"Sixteen band shirts on hangers, round a circular rail, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_shell_chair/,"A molded plastic chair on steel legs, 0.46 m high at the seat, in four colors, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_boxing_gloves/,"Laced boxing gloves, left and right, pointing along -z: white leather to be colored, and the white trim, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_chair/,"A molded plastic chair on steel legs in the club's colors, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_ballet_shoes/,"A pair of pink ballet shoes hung up by their ribbons, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_taffy_heap/,"Heaps of wrapped taffy for the tops of three barrels, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_pet_toys/,"A heap of pet toys: balls, rope bones, rubber rings and mice, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_towels/,"Folded towels with stripes, one of each and a full shelf of them for four rooms, and rolled ones, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_coats/,"A yellow raincoat and a blue track top, hanging from hooks, and both folded, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_storeroom/,"A taped stack of cartons with tinsel and holly, a dog wash full of suds, and a cat's round bed, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/theater_foley_gear/,"Two halves of a coconut and a pair of black shoes, for making noises, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/pier_toys/,"Plush toys and prizes of Cloud Pier, made by tools/assets/soft_toys.py",Made for Skyrise,Skyrise,Own work
+art/models/aquarium_toys/,"Plush toys of the aquarium's shop, made by tools/assets/soft_toys.py",Made for Skyrise,Skyrise,Own work
+art/models/aquarium_sea_things/,"Fish food, shells and specimens of the aquarium, made by tools/assets/sea_things.py",Made for Skyrise,Skyrise,Own work
+art/models/pier_food_things/,"Fruit, buns, bottles and tins of Cloud Pier's stands, made by tools/assets/fair_food.py",Made for Skyrise,Skyrise,Own work
+art/models/hung_coats/,"Coats hanging from hooks and one folded, and a rubber boot, made by tools/assets/hung_coats.py",Made for Skyrise,Skyrise,Own work
+art/models/museum_lab_jackets/,"Three plaster field jackets on a pallet, made by tools/assets/plaster_jackets.py",Made for Skyrise,Skyrise,Own work
+art/models/arcade_things/,"A birthday cake, a stool, a set table and a mug of tools of the arcade, made by tools/assets/arcade_things.py",Made for Skyrise,Skyrise,Own work
+art/models/mossy_rocks/,"Two groups of rocks with moss, made by tools/assets/mossy_rocks.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_stucco/,white_stucco_02,https://polyhaven.com/a/white_stucco_02,Dimitrios Savva,CC0
+art/textures/reststop_plaster/,white_stucco,https://polyhaven.com/a/white_stucco,Amal Kumar,CC0
+art/textures/reststop_walnut/,walnut_veneer,https://polyhaven.com/a/walnut_veneer,Jenelle van Heerden,CC0
+art/textures/reststop_jacquard/,quatrefoil_jacquard_fabric,https://polyhaven.com/a/quatrefoil_jacquard_fabric,colormass and Rico Cilliers,CC0
+art/textures/reststop_block/,"Painted concrete block, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_tile/,"Glazed wall tile, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_coir/,"Coir matting, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_pile/,"Upholstery cloth, made by tools/reststop/textures.py",Made for Skyrise,Skyrise,Own work
+art/textures/reststop_paneling/,"Wall paneling, cut from walnut_veneer by tools/reststop/textures.py",https://polyhaven.com/a/walnut_veneer,Jenelle van Heerden and Skyrise,CC0
+art/textures/reststop/dusk.jpg,Made by tools/reststop/art.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_air/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bath/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bed/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bed_slept/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_bucket/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_chair/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_desk/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_doors/,Made by tools/reststop/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_drapes/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_dresser/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_fittings/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_front/,Made by tools/reststop/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_key/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_key_board/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_lamp/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_mat/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_mirror/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_picture/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_pigeonholes/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_plant/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_register/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_sofa/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_staff_door/,Made by tools/reststop/models/doors.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_stand/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_switches/,Made by tools/reststop/models/office.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_table/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_tv/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/reststop_wall_lamp/,Made by tools/reststop/models/rooms.py,Made for Skyrise,Skyrise,Own work
+art/models/suburb_bathroom/bathroom.glb,"A toilet, basin, bath, linen closet, medicine cabinet and faucets, made by tools/suburb/models/bathroom.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_bathroom/telephone.glb,"A wall telephone, made by tools/suburb/models/bathroom.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_doors/casing.glb,"Door casings, made by tools/suburb/models/doors.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_doors/front.glb,"A front door and a doorbell, made by tools/suburb/models/doors.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_doors/room.glb,"A room door, made by tools/suburb/models/doors.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/beds.glb,"Two beds, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/chests.glb,"Chests of drawers, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/seats.glb,"A sofa, an armchair and a chair, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/small.glb,"A television, a picture, a rug and light fittings, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/tables.glb,"Tables, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_furniture/wardrobe.glb,"A wardrobe with clothes, made by tools/suburb/models/furniture.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_kitchen/fronts.glb,"Cupboard doors, made by tools/suburb/models/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_kitchen/kitchen.glb,"A kitchen counter, stove and refrigerator, made by tools/suburb/models/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_kitchen/things.glb,"Things on a kitchen counter, made by tools/suburb/models/kitchen.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/fences.glb,"Fences and sandbags, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/garage.glb,"A garage door, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/shell.glb,"A house's porch, gutters and trim, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_outside/windows.glb,"Windows and shutters, made by tools/suburb/models/outside.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/lantern.glb,"Street lamps, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/lawn.glb,"A clothesline, a sprinkler, a lemonade stand and a sawhorse, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/lemonade.glb,"A pitcher, a jar and a paper cup, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/mailbox.glb,"A mailbox, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/mower.glb,"A lawn mower, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/signs.glb,"Sign boards, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/tree.glb,"A tree's trunk, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/tricycle.glb,"A tricycle, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_street/yard.glb,"Swings and a doghouse, made by tools/suburb/models/street.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/bench.glb,"A workbench and what is in its drawers, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/boxes.glb,"Moving boxes and an alarm clock, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/desk.glb,"A tape recorder and a radio, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/dinner.glb,"A dinner for four, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/model.glb,"A model of the street, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
+art/models/suburb_things/sky.glb,"A switch desk and a truck on a rail, made by tools/suburb/models/things.py",Made for Skyrise,Skyrise,Own work
 art/models/rome_pots/#jug_round,"Bilha Romana, Roman jug",https://sketchfab.com/3d-models/02bf25719a3848e2b04d87f16ad94012,"Morbase, Museu Virtual",CC0
 art/models/rome_pots/#pot_cooking,"Pote Romano, Roman pot",https://sketchfab.com/3d-models/a0ffb6b3da0648bc928361e8deec3093,"Morbase, Museu Virtual",CC0
 art/models/rome_pots/#lamp,"Lucerna Romana, Roman oil lamp",https://sketchfab.com/3d-models/3803580c3f6f41f4bba4dc3da63a8534,"Morbase, Museu Virtual",CC0
@@ -5913,6 +6347,163 @@ art/sounds/loop_b10_wind.ogg,"Wind in stone trees, made by tools/audio/finale_b1
 art/sounds/loop_b10_sighs.ogg,"Sighs of a crowd, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p85_grow.ogg,"A tree that grows in a minute, made by tools/audio/finale_p85.py",Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p85_bough.ogg,"A bough that bends, made by tools/audio/finale_p85.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p85_rise.ogg,"Water that rises, made by tools/audio/finale_p85.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p85_*.glb,"The terrace, cliff and mountain of 85, carved by tools/finale/land/p85.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_p85/*,"The trees, marble, fruit and birds of 85, and where its leaves are and the sun falls. Made by tools/finale/p85_*.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_p85_leaves/,Sprays of leaves drawn by tools/finale/p85_leaves.py,Made for Skyrise,Skyrise,Own work
+art/textures/p86_marble/,marble_cliff_04,https://polyhaven.com/a/marble_cliff_04,Amal Kumar,CC0
+art/textures/p86_smooth/,marble_rock_02,https://polyhaven.com/a/marble_rock_02,Amal Kumar,CC0
+art/textures/p86_pebbles/,ganges_river_pebbles,https://polyhaven.com/a/ganges_river_pebbles,Amal Kumar,CC0
+art/textures/p86_leaves/,"Leaves or flowers of island_tree_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/island_tree_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/p86_leaves/,"Leaves or flowers of searsia_lucida, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/searsia_lucida,James Ray Cock and Jenelle van Heerden,CC0
+art/textures/p86_leaves/,"Leaves or flowers of flower_gazania, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/flower_gazania,James Ray Cock and Jenelle van Heerden,CC0
+art/textures/p86_leaves/,"Leaves or flowers of dandelion_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/dandelion_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/p86_leaves/,"Leaves or flowers of celandine_01, laid together by tools/finale/p86_art.py",https://polyhaven.com/a/celandine_01,Rob Tuytel and Rico Cilliers,CC0
+art/textures/p86_leaves/,"Needles, blossom and most flower heads by tools/finale/p86_art.py, and ground.png by p86_garden.py",Made for Skyrise,Skyrise,Own work
+art/textures/p86_fire/,Flames from a fluid simulation in tools/finale/p86_fire.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p86*.glb,"The land, trees and things of 86, by tools/finale/land/p86.py, p86_garden.py and p86_things.py",Made for Skyrise,Skyrise,Own work
+data/finale/p86*,The plan and the plants of 86 by tools/finale/p86_garden.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_birds.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_deep.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_fire.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_glass.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_leaves.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p86_stream.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_blossom.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_dance.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_flower.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_sunrise.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p86_water.ogg,Made by tools/audio/finale_86.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p84_dust.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_p84_flame.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_adrian.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_catch.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_coin.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_crumble.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_gloria.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_gold.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_keys.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_out.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_pour.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_quake.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/sounds/p84_rise.ogg,Made by tools/audio/finale_p84.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p84*.glb,The terrace of 84. Made by tools/finale/land/p84.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p84_things.glb,"Reliefs, plants and small things of 84 by tools/finale/p84_things.py. The people in them are from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/textures/purgatorio_air/,Waves and clouds drawn by tools/finale/purgatorio_air.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p80_wash.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p80_air.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p80_song.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_reed.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_grow.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_dew.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_key.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_doors.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_cut.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_touch.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_lift.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_set.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_sun.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_breath_0.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_breath_1.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_breath_2.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p80_*.glb,"The land, wall, floor and loose things of 80, made by tools/finale/land/p80.py, p80_relief.py and p80_loose.py. The heads of the horses and oxen are from Poly Haven's horse_head, horse_statue_01 and bull_head",https://polyhaven.com,Poly Haven and Skyrise,CC0
+art/models/finale_rock/purgatorio_hand.glb,"A hand made by tools/finale/purgatorio_hand.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/textures/finale_p80/,Light and slopes of the carvings on 80. Made by tools/finale/p80_relief.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p81_*.ogg,Made by tools/audio/finale_p81.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p81_thread.ogg,Made by tools/audio/finale_p81.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p81*.glb,The terrace of 81 and its slabs. Made by tools/finale/land/p81.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p82_*.ogg,Made by tools/audio/finale_p82.py,Made for Skyrise,Skyrise,Own work
+art/textures/p82_smoke/,A block of noise made by tools/finale/p82_noise.py,Made for Skyrise,Skyrise,Own work
+art/models/p82_olive/,An olive tree grown by tools/finale/p82_olive.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p82*.glb,"The terrace, the mountain and its shore, carved by tools/finale/land/p82.py",Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_in_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_in_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_out_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_breath_out_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_drink.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_0.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_1.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_2.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_feet_3.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_leaves.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_ribbon.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p83_stone.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p83_shell.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p83_water.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p83_wind.ogg,Made by tools/audio/finale_p83.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_p83/,"Runners by tools/finale/p83_runners.py, from the base mesh of MakeHuman. Words by p83_words.py and the dial by p83_things.py",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/models/finale_rock/p83*.glb,"The track, mountain, pines and carved things of 83, by tools/finale/land/p83.py, p83_growth.py and p83_things.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_b14/,Drawn by tools/finale/land/b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_answer.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_bell.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_boat_slide.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_kindle.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_rise.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_sink.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b14_touch.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b14_city.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b14_marsh.ogg,Made by tools/audio/finale_b14.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_lid.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_lie.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_push.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_shut.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_sink.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b15_wipe.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_below.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_breath.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_fires.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b15_grind.ogg,Made by tools/audio/finale_b15.py,Made for Skyrise,Skyrise,Own work
+art/textures/finale_b15/,"Where the fires' light falls, and noise for the flames, made by tools/finale/land/b15.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale/b15_writing.png,Drawn by tools/finale/b15_writing.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b15*.glb,"The land, walls and tombs of B15, carved by tools/finale/land/b15.py and tools/finale/b15_things.py",Made for Skyrise,Skyrise,Own work
+art/models/finale_figures/b15_*.glb,Sculpted by tools/finale/figures/b15.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_catch.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_crack.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_land.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_leave.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_rise.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_sigh.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b16_throw.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b16_fall.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b16_fire.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b16_flight.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b16_river.ogg,Made by tools/audio/finale_b16.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b16*.glb,"The land, trees, harpies, centaurs, Minotaur and Geryon of B16, carved by tools/finale/land/b16.py and b16_beasts.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_fire.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_monks.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_pit.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b17_pitch.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b17_*.glb,"The land of B17 and the things in it, made by tools/finale/land/b17.py and tools/finale/b17_things.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b17_cloak_on.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_crash.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_creak_a.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_creak_b.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_flame_speaks.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_horn.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_leaf.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_plunge.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/b17_scrape.ogg,Made by tools/audio/finale_b17.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/b18_*.glb,"The land, the giants and Lucifer of B18, carved and sculpted by tools/finale/land/b18.py and tools/finale/b18_titans.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/textures/finale_ice/,"Ice, frost and bubbles drawn by tools/finale/b18_ice.py",Made for Skyrise,Skyrise,Own work
+art/pictures/finale/b18_stars.png,"The last line of the Inferno as depth, drawn by tools/finale/b18_words.py",Made for Skyrise,Skyrise,Own work
+data/finale/b18_stars.json,"The stars near the Southern Cross, typed in from their well-known places (J2000)",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_grip.ogg,"A fist in coarse hair, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_grip_ice.ogg,"A fist in hair and a boot on ice, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_horn.ogg,"A giant horn, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_chains.ogg,"Great chains strained, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_dawn.ogg,"A chord that opens, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_water.ogg,"A hand in a brook, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_ice_break.ogg,"A shell of ice broken, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/b18_wipe.ogg,"Snow wiped from ice, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b18_wind.ogg,"Wind over ice, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b18_shaft.ogg,"A gap in ice, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b18_brook.ogg,"A brook in a cave, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_b18_stars.ogg,"High open fifths, made by tools/audio/finale_b18.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_carving/tool.png,"Chisel and rasp marks, drawn by tools/finale/carving.py",Made for Skyrise,Skyrise,Own work
+art/textures/finale_carving/worn.png,"Pores, cracks and veins, drawn by tools/finale/carving.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/gate_paradiso.glb,The gate between the heavens. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/slab_paradiso.glb,The slab in it. Made by tools/finale/land/gates.py,Made for Skyrise,Skyrise,Own work
 art/sounds/d87_bead.ogg,Made by tools/audio/finale_d87.py,Made for Skyrise,Skyrise,Own work

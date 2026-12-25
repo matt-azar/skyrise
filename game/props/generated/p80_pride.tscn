@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from aab4a29923b86ad2f612fb19be74e922 as fa1adb1dcc883c1aebac5188be6ceb29
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p80_pride.gd" id="ext_1"]
+
+[node name="P80Pride" type="StaticBody3D" unique_id=1982115840]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2c5db00f17a6e5284facc177889b92fd as 7c81ece7ecdd34d94efc16fecd1a6632
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b11_cloth.gd" id="ext_1"]
+
+[node name="B11Cloth" type="StaticBody3D" unique_id=1897536978]
+script = ExtResource("ext_1")

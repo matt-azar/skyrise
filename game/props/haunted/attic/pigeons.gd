@@ -5,11 +5,14 @@ extends HauntedAtticProp
 
 const NESTS: Array[Vector3] = [Vector3(-0.5, 1.05, 0.14), Vector3(0.04, 1.49, 0.14), Vector3(0.5, 1.05, 0.14), Vector3(-0.44, 1.92, 0.14)]
 const FEED := 7.0
+const BIRD := "res://art/models/dove_scan/dove_scan.gltf"
+const COATS: Array[Color] = [Color("7a828e"), Color("b0a89c"), Color("666c7a"), Color("ffffff")]
 
 var letters := 0
 
 var _birds: Array[Node3D] = []
 var _heads: Array[Node3D] = []
+var _rest: Basis ## How the head sits on the neck.
 var _grain: Node3D
 var _post: Interactable
 var _feeding := 0.0
@@ -20,7 +23,7 @@ var _coo := 3.0
 func _ready() -> void:
 	remember()
 	for i: int in NESTS.size():
-		_birds.append(_bird(["#5a626c r0.8", "#8a857c r0.8", "#4a4f5a r0.8", "#c9c4b8 r0.8"][i], NESTS[i]))
+		_birds.append(_bird(COATS[i], NESTS[i]))
 	_grain = pivot(Vector3(0, 0.012, 0.85))
 	for i: int in 34:
 		ball(0.006, Vector3(sin(i * 2.4) * 0.03 * sqrt(i) * 2.2, 0, cos(i * 2.4) * 0.03 * sqrt(i)), "#c8a050 r0.8", _grain)
@@ -36,20 +39,23 @@ func _ready() -> void:
 				_ruffle())
 
 
-func _bird(coat: String, at: Vector3) -> Node3D:
+func _bird(coat: Color, at: Vector3) -> Node3D:
 	var bird := pivot(at)
-	part(HauntedShapes.sphere(Vector3(0.12, 0.12, 0.2), Blocks.material(coat), 14), Vector3(0, 0.1, 0), bird).rotation.x = -0.35
-	part(HauntedShapes.prism(PackedVector2Array([Vector2(-0.03, 0), Vector2(0.03, 0), Vector2(0.045, 0.13), Vector2(-0.045, 0.13)]), 0.012, Blocks.material(coat)), Vector3(0, 0.075, -0.07), bird).rotation.x = -1.75
-	for side: float in [-1.0, 1.0]:
-		part(HauntedShapes.sphere(Vector3(0.03, 0.09, 0.17), Blocks.material("#3a3e46 r0.8"), 10), Vector3(side * 0.055, 0.105, -0.015), bird).rotation.x = -0.4
-		cylinder(0.004, 0.05, Vector3(side * 0.025, 0.02, 0.01), "#a04a3a r0.7", bird)
-	var head := pivot(Vector3(0, 0.15, 0.07), bird)
-	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.042, -0.03), Vector2(0.03, 0.02), Vector2(0.02, 0.05)]), Blocks.material("#3f6a5e r0.35 m0.3"), 12), Vector3.ZERO, head)
-	ball(0.027, Vector3(0, 0.065, 0.006), coat, head)
-	part(HauntedShapes.lathe(PackedVector2Array([Vector2(0.008, 0), Vector2(0, 0.026)]), Blocks.material("#2a2622 r0.6"), 8), Vector3(0, 0.062, 0.029), head).rotation.x = PI / 2.0
-	for side: float in [-1.0, 1.0]:
-		ball(0.005, Vector3(side * 0.023, 0.07, 0.016), "#d86a2a r0.2 g0.3", head)
+	var model := (load(BIRD) as PackedScene).instantiate() as Node3D
+	var scan: Material = null
+	for mesh: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var shape := mesh as MeshInstance3D
+		if scan == null:
+			scan = shape.mesh.surface_get_material(0).duplicate() as Material
+			(scan as BaseMaterial3D).albedo_color = coat
+		shape.material_override = scan
+		shape.visibility_range_end = 14.0
+	model.position.y = -0.021
+	bird.add_child(model)
+	var head := model.get_node(^"Head") as Node3D
+	_rest = head.basis
 	_heads.append(head)
+	Blocks.light_from_probes(model)
 	return bird
 
 
@@ -118,8 +124,8 @@ func _process(delta: float) -> void:
 	var down := _feeding > 0.0
 	for i: int in _heads.size():
 		var beat := _clock * (3.1 if down else 0.5) + i * 1.9
-		_heads[i].rotation.x = maxf(sin(beat * 2.0), 0.0) * 1.5 if down else 0.0
-		_heads[i].rotation.y = 0.0 if down else floorf(sin(beat) * 2.5) * 0.4
+		var turn := Vector3(maxf(sin(beat * 2.0), 0.0) * 0.8, 0, 0) if down else Vector3(0, floorf(sin(beat) * 2.5) * 0.4, 0)
+		_heads[i].basis = _rest * Basis.from_euler(turn)
 	(_birds[3].get_node(^"Tag") as Node3D).visible = _post.enabled
 	if down:
 		_feeding -= delta

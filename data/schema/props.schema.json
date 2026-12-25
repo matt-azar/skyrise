@@ -148,6 +148,10 @@
             "type": "boolean",
             "description": "Gives a merged prop plainer versions for when it is far away. Use it for props of thousands of triangles."
           },
+          "moves": {
+            "type": "boolean",
+            "description": "Keeps the boxes out of the baked light. Use it for a prop whose script moves them or takes them apart."
+          },
           "script": {
             "type": "string",
             "description": "A script for the prop's root, which can add moving and usable parts."

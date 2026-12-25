@@ -2,25 +2,25 @@
   "$schema": "../schema/props.schema.json",
   "props": {
     "haunted_lab_dado": {"merge": true, "boxes": [
-      {"size": [3.12, 1.3, 0.008], "at": [-2.29, 0, -6.771], "material": "aq_tile_green", "solid": false},
+      {"size": [3.12, 1.3, 0.008], "at": [-2.29, 0, -6.7755], "material": "aq_tile_green", "solid": false},
       {"size": [3.12, 0.05, 0.03], "at": [-2.29, 1.3, -6.76], "material": "#16241f r0.25", "radius": 0.008, "solid": false},
       {"size": [3.12, 0.12, 0.02], "at": [-2.29, 0, -6.765], "material": "#16241f r0.25", "solid": false},
-      {"size": [3.195, 1.3, 0.008], "at": [2.3275, 0, -6.771], "material": "aq_tile_green", "solid": false},
+      {"size": [3.195, 1.3, 0.008], "at": [2.3275, 0, -6.7755], "material": "aq_tile_green", "solid": false},
       {"size": [3.195, 0.05, 0.03], "at": [2.3275, 1.3, -6.76], "material": "#16241f r0.25", "radius": 0.008, "solid": false},
       {"size": [3.195, 0.12, 0.02], "at": [2.3275, 0, -6.765], "material": "#16241f r0.25", "solid": false},
-      {"size": [7.775, 1.3, 0.008], "at": [0.0375, 0, 6.696], "material": "aq_tile_green", "solid": false},
+      {"size": [7.775, 1.3, 0.008], "at": [0.0375, 0, 6.7005], "material": "aq_tile_green", "solid": false},
       {"size": [7.775, 0.05, 0.03], "at": [0.0375, 1.3, 6.685], "material": "#16241f r0.25", "radius": 0.008, "solid": false},
       {"size": [7.775, 0.12, 0.02], "at": [0.0375, 0, 6.69], "material": "#16241f r0.25", "solid": false},
-      {"size": [0.008, 1.3, 13.475], "at": [-3.846, 0, -0.0375], "material": "aq_tile_green", "solid": false},
+      {"size": [0.008, 1.3, 13.475], "at": [-3.8505, 0, -0.0375], "material": "aq_tile_green", "solid": false},
       {"size": [0.03, 0.05, 13.475], "at": [-3.835, 1.3, -0.0375], "material": "#16241f r0.25", "radius": 0.008, "solid": false},
       {"size": [0.02, 0.12, 13.475], "at": [-3.84, 0, -0.0375], "material": "#16241f r0.25", "solid": false},
-      {"size": [0.008, 1.3, 2.345], "at": [3.921, 0, -5.6025], "material": "aq_tile_green", "solid": false},
+      {"size": [0.008, 1.3, 2.345], "at": [3.9255, 0, -5.6025], "material": "aq_tile_green", "solid": false},
       {"size": [0.03, 0.05, 2.345], "at": [3.91, 1.3, -5.6025], "material": "#16241f r0.25", "radius": 0.008, "solid": false},
       {"size": [0.02, 0.12, 2.345], "at": [3.915, 0, -5.6025], "material": "#16241f r0.25", "solid": false},
-      {"size": [0.008, 1.3, 7.72], "at": [3.921, 0, 0.79], "material": "aq_tile_green", "solid": false},
+      {"size": [0.008, 1.3, 7.72], "at": [3.9255, 0, 0.79], "material": "aq_tile_green", "solid": false},
       {"size": [0.03, 0.05, 7.72], "at": [3.91, 1.3, 0.79], "material": "#16241f r0.25", "radius": 0.008, "solid": false},
       {"size": [0.02, 0.12, 7.72], "at": [3.915, 0, 0.79], "material": "#16241f r0.25", "solid": false},
-      {"size": [0.008, 1.3, 0.85], "at": [3.921, 0, 6.275], "material": "aq_tile_green", "solid": false},
+      {"size": [0.008, 1.3, 0.85], "at": [3.9255, 0, 6.275], "material": "aq_tile_green", "solid": false},
       {"size": [0.03, 0.05, 0.85], "at": [3.91, 1.3, 6.275], "material": "#16241f r0.25", "radius": 0.008, "solid": false},
       {"size": [0.02, 0.12, 0.85], "at": [3.915, 0, 6.275], "material": "#16241f r0.25", "solid": false}
     ]},
@@ -596,21 +596,11 @@
       {"size": [0.2944, 0.5, 0.17], "at": [0, 0, 0], "material": "haunted_wood", "radius": 0.015, "solid": false, "shape": "tube", "points": [[-0.1472, 0, -0.085], [-0.0866, 0.5, -0.05]], "sides": 8},
       {"size": [0.29, 0.01, 0.29], "at": [0, 0.17, 0], "material": "haunted_wood", "radius": 0.007, "solid": false, "shape": "tube", "points": [[0, 0, 0.145], [0.0323, 0, 0.1414], [0.0629, 0, 0.1306], [0.0904, 0, 0.1134], [0.1134, 0, 0.0904], [0.1306, 0, 0.0629], [0.1414, 0, 0.0323], [0.145, 0, 0], [0.1414, 0, -0.0323], [0.1306, 0, -0.0629], [0.1134, 0, -0.0904], [0.0904, 0, -0.1134], [0.0629, 0, -0.1306], [0.0323, 0, -0.1414], [0, 0, -0.145], [-0.0323, 0, -0.1414], [-0.0629, 0, -0.1306], [-0.0904, 0, -0.1134], [-0.1134, 0, -0.0904], [-0.1306, 0, -0.0629], [-0.1414, 0, -0.0323], [-0.145, 0, 0], [-0.1414, 0, 0.0323], [-0.1306, 0, 0.0629], [-0.1134, 0, 0.0904], [-0.0904, 0, 0.1134], [-0.0629, 0, 0.1306], [-0.0323, 0, 0.1414], [0, 0, 0.145]], "sides": 8}
     ]},
-    "haunted_lab_coat": {"merge": true, "boxes": [
+    "haunted_lab_coat": {"merge": true, "models": [{"scene": "res://art/models/haunted_coats/haunted_coats.gltf", "at": [0, 1.77, 0.09], "only": ["Laboratory"]}], "boxes": [
       {"size": [0.7, 0.08, 0.02], "at": [0, 1.72, 0.01], "material": "haunted_wood", "radius": 0.006, "solid": false},
       {"size": [0.5, 1.78, 0.2], "at": [0, 0, 0], "material": "haunted_brass", "radius": 0.008, "solid": false, "shape": "tube", "points": [[-0.25, 1.75, 0.02], [-0.25, 1.74, 0.08], [-0.25, 1.78, 0.1]], "sides": 8},
       {"size": [0.01, 1.78, 0.2], "at": [0, 0, 0], "material": "haunted_brass", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0, 1.75, 0.02], [0, 1.74, 0.08], [0, 1.78, 0.1]], "sides": 8},
-      {"size": [0.5, 1.78, 0.2], "at": [0, 0, 0], "material": "haunted_brass", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.25, 1.75, 0.02], [0.25, 1.74, 0.08], [0.25, 1.78, 0.1]], "sides": 8},
-      {"size": [0.54, 0, 0.07], "at": [-0.12, 1.7, 0.07], "material": "#d8d0bc r0.95", "solid": false, "shape": "prism", "points": [[-0.08, 0], [0.08, 0], [0.19, -0.12], [0.23, -0.6], [0.27, -0.98], [-0.27, -0.98], [-0.23, -0.6], [-0.19, -0.12]]},
-      {"size": [0.46, 1.56, 0.1], "at": [-0.12, 0, 0.07], "material": "#d0c8b4 r0.95", "radius": 0.045, "solid": false, "shape": "tube", "points": [[-0.17, 1.56, 0], [-0.23, 1.2, 0.03], [-0.21, 0.96, 0.05]], "sides": 8},
-      {"size": [0.46, 1.56, 0.1], "at": [-0.12, 0, 0.07], "material": "#d0c8b4 r0.95", "radius": 0.045, "solid": false, "shape": "tube", "points": [[0.17, 1.56, 0], [0.23, 1.2, 0.03], [0.22, 0.96, 0.05]], "sides": 8},
-      {"size": [0.01, 1.68, 0.074], "at": [-0.12, 0, 0.07], "material": "#8a806c r1", "radius": 0.003, "solid": false, "shape": "tube", "points": [[0, 1.68, 0.037], [0, 0.74, 0.037]], "sides": 5},
-      {"size": [0.02, 0.006, 0.02], "at": [-0.1, 1.5, 0.11], "material": "#3a3026 r0.4", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.02, 0.006, 0.02], "at": [-0.1, 1.34, 0.11], "material": "#3a3026 r0.4", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.02, 0.006, 0.02], "at": [-0.1, 1.18, 0.11], "material": "#3a3026 r0.4", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.02, 0.006, 0.02], "at": [-0.1, 1.02, 0.11], "material": "#3a3026 r0.4", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
-      {"size": [0.09, 0.1, 0.008], "at": [-0.2, 1.08, 0.108], "material": "#c4bca8 r0.95", "radius": 0.003, "solid": false},
-      {"size": [0.06, 0.04, 0.004], "at": [-0.02, 1.42, 0.11], "material": "#5a3a24 r0.9 a0.7", "solid": false}
+      {"size": [0.5, 1.78, 0.2], "at": [0, 0, 0], "material": "haunted_brass", "radius": 0.008, "solid": false, "shape": "tube", "points": [[0.25, 1.75, 0.02], [0.25, 1.74, 0.08], [0.25, 1.78, 0.1]], "sides": 8}
     ]},
     "haunted_lab_rug": {"merge": true, "boxes": [
       {"size": [2, 0.012, 1.4], "at": [0, 0, 0], "material": "#3a1820 r1", "radius": 0.005, "solid": false},

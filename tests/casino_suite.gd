@@ -6,7 +6,7 @@ extends TestSuite
 ## Loads the casino once and returns the prop with this node name, such as "PitCraps".
 func enter(prop: String) -> Node3D:
 	if game == null:
-		await start_game()
+		await start_on(61)
 	if game.floors.level < 61 or game.floors.level > 64:
 		await game.floors.load_floor(61)
 		game.elevator.place_at(61)

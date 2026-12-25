@@ -129,7 +129,7 @@
       {"size": [0.05, 1.4, 0.05], "at": [0, 0, 0], "material": "none"}
     ]},
     "bowling_dance_floor": {"merge": true, "boxes": [
-      {"size": [3.5, 0.005, 3.5], "at": [0, 0, 0], "material": "bowling_walnut", "solid": false},
+      {"size": [3.5, 0.005, 3.5], "at": [-0.0045, 0, -0.0015], "material": "bowling_walnut", "solid": false},
       {"size": [1.42, 0.0471, 0.008], "at": [0.71, -0.0195, -0.0706], "material": "maple", "turn": [-90, 0, 0], "solid": false, "shape": "prism", "points": [[-0.71, -0.0471], [0.71, -0.0471], [-0.2365, 0.0471]]},
       {"size": [1.42, 0.0471, 0.008], "at": [0.71, -0.0195, 0.0235], "material": "#1d6b6e r0.42", "turn": [-90, 0, 0], "solid": false, "shape": "prism", "points": [[-0.71, 0.0471], [0.71, 0.0471], [-0.2365, -0.0471]]},
       {"size": [0.9446, 0.1956, 0.008], "at": [0.4723, -0.0938, 0.0978], "material": "maple", "turn": [-90, 0, 0], "solid": false, "shape": "prism", "points": [[-0.4723, 0.1956], [0.4723, -0.1956], [0.0012, 0.1014]]},

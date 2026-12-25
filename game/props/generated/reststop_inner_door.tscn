@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c692b8675e9b9f513f5c970d2b29861a as c83ec541c9025df5e52539adafc85ad1
+
+[ext_resource type="Script" path="res://game/props/reststop/inner_door.gd" id="ext_1"]
+
+[node name="ReststopInnerDoor" type="StaticBody3D" unique_id=1385099816]
+script = ExtResource("ext_1")

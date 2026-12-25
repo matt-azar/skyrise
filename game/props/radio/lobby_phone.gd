@@ -17,10 +17,9 @@ var _light: StandardMaterial3D
 func _ready() -> void:
 	add_to_group(&"lobby_phone")
 	remember()
-	_handset = pivot(Vector3(-0.075, 0.075, 0))
-	rounded(Vector3(0.045, 0.03, 0.2), 0.012, Vector3(0, 0.012, 0), "#e8dcc0 r0.35", _handset)
-	for end: float in [-1.0, 1.0]:
-		lathe([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.031, 0.008), Vector2(0.029, 0.03), Vector2(0, 0.034)], Vector3(0, -0.018, end * 0.082), "#e8dcc0 r0.35", _handset)
+	TelephoneParts.body(self, "office", "#e8dcc0")
+	_handset = pivot(TelephoneParts.OFFICE_REST.origin)
+	TelephoneParts.handset(_handset, "#e8dcc0", Transform3D(TelephoneParts.OFFICE_REST.basis))
 	_light = StandardMaterial3D.new()
 	_light.albedo_color = Color("4a1c16")
 	_light.emission_enabled = true
@@ -90,4 +89,4 @@ func _hang_up() -> void:
 	_handle.prompt = "Pick up the phone"
 	if is_inside_tree():
 		sound("radio_handset", Vector3.ZERO, -12.0, 0.9)
-		create_tween().tween_property(_handset, "position", Vector3(-0.075, 0.075, 0), 0.2).set_trans(Tween.TRANS_SINE)
+		create_tween().tween_property(_handset, "position", TelephoneParts.OFFICE_REST.origin, 0.2).set_trans(Tween.TRANS_SINE)

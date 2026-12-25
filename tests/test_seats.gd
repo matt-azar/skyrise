@@ -47,13 +47,11 @@ func parts(test: String) -> Array[String]:
 
 
 func test_every_seat_has_room(part: String) -> void:
-	await start_game()
+	var level := part.get_slice("_", 0).to_int()
+	await start_on(level)
 	var head := SphereShape3D.new()
 	head.radius = 0.12
 	var total := 0
-	var level := part.get_slice("_", 0).to_int()
-	await game.floors.load_floor(level)
-	await physics_frames(2)
 	for node: Node in game.floors.floor_root.find_children("*", "Seat", true, false):
 		var seat := node as Seat
 		total += 1

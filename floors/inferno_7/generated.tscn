@@ -1,195 +1,66 @@
 [gd_scene format=3]
-; built from a485e6f125c6f13409c8a6826d0bff5d as c55167986c7d2ef95142b3f500e7d709
+; built from 59a598b83283c6fe149c7a57c4be2669 as 9217b6826677b48342084cceea3d9ea9
 
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_1"]
-[ext_resource type="PackedScene" path="res://game/props/generated/finale_stand_in.tscn" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_1fcee91832"]
-resource_name = "#3c3a39 r0.95"
-albedo_color = Color(0.23529412, 0.22745098, 0.22352941, 1)
-roughness = 0.95
-
-[sub_resource type="BoxMesh" id="box_1"]
-lightmap_size_hint = Vector2i(604, 370)
-material = SubResource("paint_1fcee91832")
-add_uv2 = true
-size = Vector3(36, 0.19999999, 24)
-
-[sub_resource type="BoxShape3D" id="box_5"]
-size = Vector3(36, 0.19999999, 24)
-
-[sub_resource type="StandardMaterial3D" id="paint_2b9ad74f7a"]
-resource_name = "#1c1b1b r1.0"
-albedo_color = Color(0.10980392, 0.105882354, 0.105882354, 1)
-
-[sub_resource type="BoxMesh" id="box_2"]
-lightmap_size_hint = Vector2i(604, 370)
-material = SubResource("paint_2b9ad74f7a")
-add_uv2 = true
-size = Vector3(36, 0.19999999, 24)
-
-[sub_resource type="StandardMaterial3D" id="paint_3ff14abe7a"]
-resource_name = "#4a4745 r0.95"
-albedo_color = Color(0.2901961, 0.2784314, 0.27058825, 1)
-roughness = 0.95
-
-[sub_resource type="BoxMesh" id="box_3"]
-lightmap_size_hint = Vector2i(367, 507)
-material = SubResource("paint_3ff14abe7a")
-add_uv2 = true
-size = Vector3(36.196, 7, 0.19999999)
-
-[sub_resource type="BoxShape3D" id="box_6"]
-size = Vector3(36.196, 7, 0.19999999)
-
-[sub_resource type="BoxMesh" id="box_4"]
-lightmap_size_hint = Vector2i(247, 387)
-material = SubResource("paint_3ff14abe7a")
-add_uv2 = true
-size = Vector3(24.196, 7, 0.19999999)
-
-[sub_resource type="BoxShape3D" id="box_7"]
-size = Vector3(24.196, 7, 0.19999999)
+[ext_resource type="PackedScene" path="res://game/props/generated/b16_ledge.tscn" id="ext_1"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b16_scene.tscn" id="ext_2"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b16_scree.tscn" id="ext_3"]
+[ext_resource type="PackedScene" path="res://game/props/generated/b16_thorn.tscn" id="ext_4"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_canto.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_gate.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://game/props/generated/finale_ground.tscn" id="ext_7"]
 
 [node name="Inferno7" type="Node3D" unique_id=1016289692]
 
 [node name="Rooms" type="Node3D" parent="." unique_id=1281596338]
 
-[node name="Hall" type="StaticBody3D" parent="Rooms" unique_id=1238986053]
-
-[node name="Floor" type="MeshInstance3D" parent="Rooms/Hall" unique_id=1186715062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-mesh = SubResource("box_1")
-
-[node name="FloorShape" type="CollisionShape3D" parent="Rooms/Hall" unique_id=1024228391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-shape = SubResource("box_5")
-
-[node name="Ceiling" type="MeshInstance3D" parent="Rooms/Hall" unique_id=1834416303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 0)
-mesh = SubResource("box_2")
-
-[node name="CeilingShape" type="CollisionShape3D" parent="Rooms/Hall" unique_id=1354851008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 0)
-shape = SubResource("box_5")
-
 [node name="Walls" type="Node3D" parent="." unique_id=1287019525]
-
-[node name="North" type="StaticBody3D" parent="Walls" unique_id=503309250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -12)
-
-[node name="Part1" type="MeshInstance3D" parent="Walls/North" unique_id=239169529]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, 0)
-mesh = SubResource("box_3")
-
-[node name="Part1Shape" type="CollisionShape3D" parent="Walls/North" unique_id=1449916490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, 0)
-shape = SubResource("box_6")
-
-[node name="South" type="StaticBody3D" parent="Walls" unique_id=509242122]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 12)
-
-[node name="Part1" type="MeshInstance3D" parent="Walls/South" unique_id=109464897]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, 0)
-mesh = SubResource("box_3")
-
-[node name="Part1Shape" type="CollisionShape3D" parent="Walls/South" unique_id=1161192082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, 0)
-shape = SubResource("box_6")
-
-[node name="West" type="StaticBody3D" parent="Walls" unique_id=1837671706]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18, 0, -12)
-
-[node name="Part1" type="MeshInstance3D" parent="Walls/West" unique_id=26989393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, 0)
-mesh = SubResource("box_4")
-
-[node name="Part1Shape" type="CollisionShape3D" parent="Walls/West" unique_id=771895970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, 0)
-shape = SubResource("box_7")
-
-[node name="East" type="StaticBody3D" parent="Walls" unique_id=1837020484]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, -12)
-
-[node name="Part1" type="MeshInstance3D" parent="Walls/East" unique_id=1726733051]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, 0)
-mesh = SubResource("box_4")
-
-[node name="Part1Shape" type="CollisionShape3D" parent="Walls/East" unique_id=1174115468]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, 0)
-shape = SubResource("box_7")
 
 [node name="Props" type="Node3D" parent="." unique_id=1279332406]
 
-[node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_2")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 7)
+[node name="Ground" parent="Props" unique_id=812571767 instance=ExtResource("ext_7")]
 
-[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_1")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16.4, 0, 0)
+[node name="Scene" parent="Props" unique_id=1274734230 instance=ExtResource("ext_2")]
+
+[node name="Back" parent="Props" unique_id=103090393 instance=ExtResource("ext_6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 18, 60.4)
 leads_to = -15
+stone = "#5c4a40"
 
-[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_1")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.4, 0, 0)
+[node name="On" parent="Props" unique_id=583800485 instance=ExtResource("ext_6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, -128, -66)
 leads_to = -17
+stone = "#5c4a40"
+
+[node name="Act" parent="Props" unique_id=2085531328 instance=ExtResource("ext_1")]
+
+[node name="Thorn" parent="Props" unique_id=1276110867 instance=ExtResource("ext_4")]
+
+[node name="Scree" parent="Props" unique_id=1274748090 instance=ExtResource("ext_3")]
+
+[node name="Canto12" parent="Props" unique_id=1655119520 instance=ExtResource("ext_5")]
+transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9063078, 2.9, 18, 57.6)
+canto = 12
+
+[node name="Canto13" parent="Props" unique_id=1655119521 instance=ExtResource("ext_5")]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, -4.2, 0.1, 9.6)
+canto = 13
+
+[node name="Canto14" parent="Props" unique_id=1655119522 instance=ExtResource("ext_5")]
+transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, -1.7, -0.3, -12.4)
+canto = 14
+
+[node name="Canto15" parent="Props" unique_id=1655119523 instance=ExtResource("ext_5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.55, -0.33, -24)
+canto = 15
+
+[node name="Canto16" parent="Props" unique_id=1655119524 instance=ExtResource("ext_5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.75, -0.33, -47)
+canto = 16
+
+[node name="Canto17" parent="Props" unique_id=1655119525 instance=ExtResource("ext_5")]
+transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, -10.6, -128.05, -69.6)
+canto = 17
 
 [node name="Lights" type="Node3D" parent="." unique_id=1248269165]
 
-[node name="Light0" type="OmniLight3D" parent="Lights" unique_id=577811719]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6.6, -6)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
-[node name="Light1" type="OmniLight3D" parent="Lights" unique_id=577811720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 6.6, -6)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
-[node name="Light2" type="OmniLight3D" parent="Lights" unique_id=577811721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6.6, 7)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
-[node name="Light3" type="OmniLight3D" parent="Lights" unique_id=577811722]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 6.6, 7)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
-[node name="Light4" type="OmniLight3D" parent="Lights" unique_id=577811723]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 8)
-light_color = Color(1, 0.6039216, 0.36078432, 1)
-light_energy = 5.72
-light_size = 0.3
-light_specular = 0.0
-light_bake_mode = 1
-omni_range = 14.0
-omni_attenuation = 0.8
-
 [node name="Reflections" type="Node3D" parent="." unique_id=1611438272]
-
-[node name="Hall" type="ReflectionProbe" parent="Reflections" unique_id=1009729875]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
-blend_distance = 0.2
-max_distance = 60.0
-size = Vector3(36.3, 7.3, 24.3)
-box_projection = true
-ambient_mode = 0

@@ -22,12 +22,8 @@ func _ready() -> void:
 		add_child(RestStopThings.row(SORTS[i], places))
 		var door := pivot(Vector3(x - WIDE / 2.0 + 0.02, 1.05, 0.33))
 		_doors.append(door)
-		var pane := box(Vector3(WIDE - 0.12, 1.66, 0.012), Vector3(WIDE / 2.0 - 0.02, 0, 0), "glass", door)
-		pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		for side: float in [-1.0, 1.0]:
-			box(Vector3(0.05, 1.76, 0.035), Vector3(WIDE / 2.0 - 0.02 + side * (WIDE / 2.0 - 0.045), 0, 0), "#d0d6d6 r0.35 m0.6", door)
-			box(Vector3(WIDE - 0.05, 0.05, 0.035), Vector3(WIDE / 2.0 - 0.02, side * 0.855, 0), "#d0d6d6 r0.35 m0.6", door)
-		box(Vector3(0.02, 0.4, 0.03), Vector3(WIDE - 0.085, 0, 0.035), "#1c2022 r0.5", door)
+		part(RestStopParts.mesh("cooler", "Door"), Vector3.ZERO, door)
+		part(RestStopParts.mesh("cooler", "Pane"), Vector3.ZERO, door).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_handles.append(handle("Open the door", Vector3(WIDE - 0.04, 1.76, 0.07), Vector3(WIDE / 2.0 - 0.02, 0, 0), func(_player: Player) -> void: _swing(i), door))
 		var can := handle("Take a " + String(RestStopThings.KINDS[SORTS[i]].title).trim_prefix("Can of "), Vector3(WIDE - 0.1, 1.5, 0.1), Vector3(x, 1.0, 0.16), func(player: Player) -> void:
 			sound("reststop_can", Vector3(x, 1.1, 0.1), -8.0, randf_range(0.95, 1.1))

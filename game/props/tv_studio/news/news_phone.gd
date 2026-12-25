@@ -26,12 +26,11 @@ var _off := false
 
 
 func _ready() -> void:
-	_receiver = pivot(Vector3(0, 0.098, -0.045))
-	rounded(Vector3(0.2, 0.024, 0.032), 0.011, Vector3(0, 0.022, 0), shell, _receiver)
-	for side: float in [-1.0, 1.0]:
-		rounded(Vector3(0.052, 0.034, 0.05), 0.014, Vector3(side * 0.082, 0, 0), shell, _receiver)
-	tube([Vector3(-0.1, 0.09, -0.04), Vector3(-0.15, 0.03, -0.02), Vector3(-0.16, 0.008, 0.04), Vector3(-0.12, 0.012, 0.09), Vector3(-0.08, 0.02, 0.06)], 0.005, shell)
-	_lamp = box(Vector3(0.012, 0.004, 0.012), Vector3(0.075, 0.073, 0.05), "#4a1410 r0.3")
+	_receiver = pivot(TelephoneParts.REST.origin)
+	TelephoneParts.body(self, "keys", shell.get_slice(" ", 0))
+	TelephoneParts.handset(_receiver, shell.get_slice(" ", 0))
+	tube([Vector3(-0.088, 0.107, -0.04), Vector3(-0.15, 0.03, -0.02), Vector3(-0.16, 0.008, 0.04), Vector3(-0.12, 0.012, 0.09), Vector3(-0.08, 0.02, 0.06)], 0.005, shell)
+	_lamp = box(Vector3(0.012, 0.004, 0.012), Vector3(0.062, 0.079, 0.018), "#4a1410 r0.3")
 	_voice = Voice.add_to(self, Vector3(0, 0.25, 0), 1.0)
 	_voice.earshot = 4.0
 	_tone = loop("loop_tv_dial", Vector3(0, 0.2, 0), -20.0, 3.0)
@@ -91,7 +90,7 @@ func _stop_ringing() -> void:
 
 func _lift(up: bool) -> void:
 	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	tween.tween_property(_receiver, "position", Vector3(0.02, 0.24, 0.04) if up else Vector3(0, 0.098, -0.045), 0.25)
+	tween.tween_property(_receiver, "position", Vector3(0.02, 0.24, 0.04) if up else TelephoneParts.REST.origin, 0.25)
 	tween.tween_property(_receiver, "rotation", Vector3(0.5, 0.35, 0.5) if up else Vector3.ZERO, 0.25)
 
 

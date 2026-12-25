@@ -5,8 +5,8 @@ const LEVEL := 45
 
 
 func _studio() -> bool:
-	await start_game()
-	return await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
+	return game.floors.floor_root != null
 
 
 func _find(id: String) -> Node:

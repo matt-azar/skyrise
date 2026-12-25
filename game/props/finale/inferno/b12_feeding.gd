@@ -49,7 +49,8 @@ func _build() -> void:
 	hound.position = HOUND_AT
 	add_child(hound)
 	hound.set_up()
-	hound.has_lain_down.connect(_has_lain_down)
+	hound.has_lain_down.connect(finish)
+	hound.struck.connect(_struck)
 	_stand_guide()
 	_earth = _take_here()
 	for i: int in ICE.size():
@@ -170,10 +171,16 @@ func _fly(flight: Dictionary, delta: float) -> void:
 			B12Earth.splash(self, to_local(hit.position), 14, 2.2, 0.05)
 
 
-func _has_lain_down() -> void:
-	for at: Vector3 in [Vector3(-3, 0.3, 9.0), Vector3(3, 0.3, 8.8), Vector3(-5.4, 0.3, 5), Vector3(5.4, 0.3, 5)]:
-		B12Earth.splash(self, HOUND_AT + at, 40, 5.0, 0.09)
-	finish()
+## Mud leaps where a head or the trunk comes down, and the ground shakes.
+func _struck(at: Vector3, weight: float) -> void:
+	if weight < 1.0:
+		B12Earth.splash(self, HOUND_AT + at + Vector3(0, -0.6, 1.2), 46, 4.6, 0.08)
+	else:
+		for x: float in [-6.4, -4.2, -1.4, 1.4, 4.2, 6.4]:
+			B12Earth.splash(self, HOUND_AT + Vector3(x, 0.2, 9.8 - absf(x) * 0.6), 60, 7.0, 0.13)
+	var who := player()
+	who.rumble = 0.035 * weight * clampf(1.6 - player_at().distance_to(HOUND_AT + at) / 25.0, 0.2, 1.0)
+	create_tween().tween_property(who, "rumble", 0.0, 0.5 + 1.1 * weight)
 
 
 func _light() -> void:

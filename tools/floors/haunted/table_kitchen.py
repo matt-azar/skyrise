@@ -151,10 +151,6 @@ def shelves(w, rows, d=.3, mat=PINE):
     return out
 
 
-def sack(h=.6, r=.2):
-    return lathe([[0, 0], [r * .8, 0], [r * 1.02, .05], [r * 1.08, h * .35], [r * .95, h * .7], [r * .5, h * .86], [r * .28, h * .9], [r * .42, h * 1.0], [r * .3, h * .98], [0, h * .9]], 0, 0, 0, "#665a42 r1", sides=18)
-
-
 def seasoning_shelf():
     out = [s(1.0, .02, .13, 0, 0, .075, WOOD, r=.004), s(1.0, .02, .13, 0, .24, .075, WOOD, r=.004), b(1.0, .5, .012, 0, -.04, .008, WOOD)] + [b(.02, .5, .14, x, -.04, .075, WOOD, r=.004) for x in (-.5, .5)]
     out += [b(1.0, .02, .008, 0, y, .136, BRASS) for y in (.028, .268)]
@@ -180,26 +176,24 @@ PROPS = {
     "haunted_table_kitchen_settle": prop([b(1.2, .04, .4, 0, .43, .2, WOOD, r=.01), hit(1.2, .43, .4, 0, 0, .2), s(1.2, .7, .03, 0, .43, .02, WOOD)] + [q for x in (-.4, 0, .4) for q in panel(.38, .6, x, .5, .04)]
         + [b(.04, 1.13, .42, x, 0, .2, WOOD, r=.01) for x in (-.6, .6)] + [b(1.14, .4, .02, 0, .03, .38, WOOD)], merge=True, seats=[dict(at=[x, .47, .22], size=[.55, 1.1, .45]) for x in (-.3, .3)]),
     "haunted_table_kitchen_mat": prop([b(1.3, .012, .75, 0, 0, 0, "#3a2c2c r1", r=.005)] + [b(1.22 - i * .16, .0135, .67 - i * .16, 0, 0, 0, c, r=.005) for i, c in enumerate(("#6a4436 r1", "#3c4436 r1", "#7a6a48 r1", "#4a2c34 r1"))], merge=True),
-    "haunted_table_kitchen_crates": prop([hit(.8, .32, .42, 0, 0, 0), sack(.55, .19) | {"at": [-.62, 0, .05]}]
-        + [sph(.1, .08, .09, -.25 + .1 * (i % 6), .27 + .02 * (i % 2), -.09 + .1 * (i // 6), ("#7a5c3c r0.9", "#6a4c30 r0.9")[i % 2], sides=8) for i in range(18)], models=[model("wooden_crate_01", 0, 0, 0, only=["wooden_crate_01"])], merge=True),
+    "haunted_table_kitchen_crates": prop([hit(.8, .32, .42, 0, 0, 0), hit(.36, .5, .34, -.62, 0, .05)], models=[model("wooden_crate_01", 0, 0, 0, only=["wooden_crate_01"]), model("haunted_sack", -.62, 0, .05, 40, .68),
+        *[model("food_potatoes", x, .19, z, yaw) for x, z, yaw in ((-.21, .01, 20), (.02, -.02, 140), (.23, .01, 260))]], merge=True),
     "haunted_table_kitchen_churn": prop([lathe([[0, 0], [.17, 0], [.175, .02], [.135, .62], [.14, .64], [.1, .67], [0, .67]], 0, 0, 0, "haunted_boards", sides=18), hit(.3, .7, .3, 0, 0, 0), cyl(.03, .5, 0, .66, 0, "#7a5c3c r0.8")]
         + [lathe([[r - .012, 0], [r, 0], [r, .025], [r - .012, .025]], 0, y, 0, IRON, sides=18) for r, y in ((.176, .08), (.158, .34), (.142, .57))], merge=True),
     "haunted_table_kitchen_high_shelf": prop([b(1.5, .025, .22, 0, 0, .11, PINE), *[prism([[0, 0], [.18, .18], [0, .18]], .03, x, -.18, .0, PINE, turn=[0, -90, 0]) for x in (-.6, .6)]]
         + [lathe([[0, 0], [r * .7, 0], [r, h * .3], [r * .9, h * .7], [r * .5, h * .85], [r * .6, h], [r * .5, h], [0, h * .8]], x, .025, .11, m, sides=16) for x, r, h, m in ((-.6, .08, .22, "#a8987a r0.35"), (-.4, .06, .15, COPPER), (-.2, .09, .26, "#4a3a34 r0.3"), (.05, .07, .17, "#a8987a r0.35"), (.25, .06, .2, COPPER), (.5, .1, .18, "#7a6a54 r0.4"))], merge=True),
     "haunted_table_kitchen_broom": prop([tube([[0, .3, .02], [0, 1.45, -.2]], .013, "#7a5c3c r0.8")] + [tube([[0, .32, .02], [math.cos(k * 2.4) * .03 * k ** .4, 0, .05 + math.sin(k * 2.4) * .02 * k ** .4]], .006, "#9a8450 r1", sides=4) for k in range(20)], merge=True),
-    "haunted_table_kitchen_washing": prop([tube([[-1.6, .15, 0], [0, 0, 0], [1.6, .15, 0]], .004, "#8a7a58 r1", sides=4)]
-        + [q for x, w, h, c in ((-1.05, .42, .55, "#b8ac90 r1"), (-.45, .3, .4, "#7a4038 r1"), (.1, .46, .62, "#b8ac90 r1"), (.75, .34, .45, "#5a6a68 r1")) for q in
-            [b(w / 6 + .004, h - .03 * (i % 2), .006, x - w / 2 + (i + .5) * w / 6, .08 * abs(x) ** 1 - h + .03 * (i % 2), .008 * (-1) ** i, c, turn=[0, 14 * (-1) ** i, 0]) for i in range(6)]], merge=True),
+    "haunted_table_kitchen_washing": prop([tube([[-1.6, .15, 0], [0, 0, 0], [1.6, .15, 0]], .004, "#8a7a58 r1", sides=4)], models=[model("haunted_washing")], merge=True),
     # The pantry.
     "haunted_table_kitchen_jars": prop(shelves(2.3, [.45, .88, 1.3, 1.7]) , script="haunted/table/jars", merge=True),
-    "haunted_table_kitchen_sack": prop([hit(.4, .5, .4, 0, 0, 0)], script="haunted/table/sack"),
-    "haunted_table_kitchen_sacks": prop([sack(), {**sack(.5, .19), "at": [.42, 0, .08]}, {**sack(.45, .17), "at": [.16, 0, .4]}, hit(.8, .4, .5, .2, 0, .15)], merge=True),
+    "haunted_table_kitchen_sack": prop([hit(.4, .5, .4, 0, 0, 0)], models=[model("haunted_sack")], script="haunted/table/sack"),
+    "haunted_table_kitchen_sacks": prop([hit(.8, .4, .5, .2, 0, .15)], models=[model("haunted_sack", yaw=70, scale=.72), model("haunted_sack", .42, 0, .08, 200, .62), model("haunted_sack", .16, 0, .4, -40, .56)], merge=True),
     "haunted_table_kitchen_saucer": prop([lathe([[0, 0], [.05, 0], [.085, .016], [.086, .02], [.05, .006], [0, .006]], 0, 0, 0, CHINA, sides=20), lathe([[.076, .0145], [.086, .0185], [.086, .021], [.076, .0175]], 0, 0, 0, BAND, sides=20)], script="haunted/table/saucer"),
     "haunted_table_kitchen_trapdoor": prop([b(1.1, .035, .07, 0, 0, z, PINE, r=.006) for z in (-.515, .515)] + [b(.07, .035, 1.1, x, 0, 0, PINE, r=.006) for x in (-.515, .515)], script="haunted/table/trapdoor"),
     "haunted_table_kitchen_north": prop([*shelves(2.4, [.5, .95, 1.4, 1.8], .34)], script="haunted/table/cook_shelf", merge=True),
     "haunted_table_kitchen_barrels": prop([hit(.7, .9, .7, 0, 0, 0)], models=[model("wine_barrel_01")], merge=None),
-    "haunted_table_kitchen_hams": prop([tube([[-.9, 0, 0], [.9, 0, 0]], .012, IRON)] + [q for x, h in ((-.6, .3), (0, .36), (.55, .26)) for q in (tube([[x, 0, 0], [x, -.12, 0]], .004, "#8a7a58 r1", sides=4), lathe([[0, 0], [.05, .02], [.085, .1], [.07, .2], [.03, h - .04], [.02, h], [0, h]], x, -.12 - h, 0, "#4e2a20 r0.6", sides=14))]
-        + [q for k in range(6) for q in (sph(.055, .05, .055, -.3 + (k % 2) * .03, -.12 - k * .045, (k % 2) * .03, "#8a5a30 r0.4", sides=10),)], merge=True),
+    "haunted_table_kitchen_hams": prop([tube([[-.9, 0, 0], [.9, 0, 0]], .012, IRON)], merge=True,
+        models=[model("food_ham", -.6, .02, 0, 20, .85), model("food_ham", 0, .02, 0, 200), model("food_ham", .55, .02, 0, 100, .78), model("food_onion_braid", -.3, .01, 0, 0, .55)]),
 }
 
 PLACED = on(1,

@@ -37,7 +37,7 @@
       {"size": [0.09, 0.03, 0.9], "at": [-0.56, 0.05, -0.12], "material": "#f1ece0 r0.35", "radius": 0.012, "solid": false},
       {"size": [0.05, 0.03, 0.13], "at": [-0.56, 1.37, -0.41], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},
       {"size": [0.05, 0.08, 0.022], "at": [-0.56, 1.375, -0.35], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},
-      {"size": [0.05, 0.03, 0.82], "at": [-0.56, 0.62, -0.08], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.008, "solid": false},
+      {"size": [0.05, 0.03, 0.82], "at": [-0.56, 0.6215, -0.08], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.008, "solid": false},
       {"size": [0.05, 0.6, 0.05], "at": [-0.56, 0.05, 0.3], "material": "#f1ece0 r0.35", "radius": 0.01},
       {"size": [0.082, 0.16, 0.082], "at": [-0.56, 1.8, -0.5], "material": "#f2b632 r0.5", "radius": 0.014, "solid": false},
       {"size": [0.014, 0.003, 0.014], "at": [-0.56, 0.3, -0.4615], "material": "#1d1f24 r0.7", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
@@ -59,7 +59,7 @@
       {"size": [0.09, 0.03, 0.9], "at": [0.56, 0.05, -0.12], "material": "#f1ece0 r0.35", "radius": 0.012, "solid": false},
       {"size": [0.05, 0.03, 0.13], "at": [0.56, 1.37, -0.41], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},
       {"size": [0.05, 0.08, 0.022], "at": [0.56, 1.375, -0.35], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},
-      {"size": [0.05, 0.03, 0.82], "at": [0.56, 0.62, -0.08], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.008, "solid": false},
+      {"size": [0.05, 0.03, 0.82], "at": [0.56, 0.6215, -0.08], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.008, "solid": false},
       {"size": [0.05, 0.6, 0.05], "at": [0.56, 0.05, 0.3], "material": "#f1ece0 r0.35", "radius": 0.01},
       {"size": [0.082, 0.16, 0.082], "at": [0.56, 1.8, -0.5], "material": "#f2b632 r0.5", "radius": 0.014, "solid": false},
       {"size": [0.014, 0.003, 0.014], "at": [0.56, 0.3, -0.4615], "material": "#1d1f24 r0.7", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
@@ -220,7 +220,7 @@
       {"size": [4.5, 0.05, 0.03], "at": [0, 2.255, 0.015], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.008, "solid": false},
       {"size": [0.04, 1.85, 0.03], "at": [-2.23, 0.455, 0.015], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.008, "solid": false},
       {"size": [0.04, 1.85, 0.03], "at": [2.23, 0.455, 0.015], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.008, "solid": false},
-      {"size": [4.44, 1.8, 0.01], "at": [0, 0.48, 0.005], "material": "#2a2f36 r0.4", "solid": false}
+      {"size": [4.44, 1.8, 0.01], "at": [0, 0.48, 0.0035], "material": "#2a2f36 r0.4", "solid": false}
     ]},
     "gym_training_mat_yellow": {"boxes": [
       {"size": [1, 0.03, 2], "at": [0, 0, 0], "material": "#f2b632 r0.5", "radius": 0.014, "solid": false},
@@ -360,22 +360,12 @@
       {"size": [0.5, 0.12, 0.3], "at": [0, 0.06, 0.38], "material": "#f1ece0 r0.35", "radius": 0.02},
       {"size": [0.46, 0.006, 0.26], "at": [0, 0.18, 0.38], "material": "gym_rubber", "solid": false}
     ]},
-    "gym_training_towels": {"merge": true, "script": "res://game/props/gym/training_towels.gd", "boxes": [
+    "gym_training_towels": {"merge": true, "script": "res://game/props/gym/training_towels.gd", "models": [{"scene": "res://art/models/gym_towels/gym_towels.gltf", "at": [0, 0, 0], "only": ["Training"]}], "boxes": [
       {"size": [1, 0.04, 0.38], "at": [0, 0.88, 0], "material": "maple", "radius": 0.01},
       {"size": [1, 0.04, 0.38], "at": [0, 0.42, 0], "material": "maple", "radius": 0.01},
       {"size": [1, 0.03, 0.012], "at": [0, 0.885, 0.19], "material": "#f2b632 r0.5", "solid": false},
       {"size": [0.05, 0.88, 0.34], "at": [-0.46, 0, 0], "material": "#f1ece0 r0.35", "radius": 0.012, "solid": false},
       {"size": [0.05, 0.88, 0.34], "at": [0.46, 0, 0], "material": "#f1ece0 r0.35", "radius": 0.012, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.46, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.46, 0], "material": "#f2b632 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.512, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.512, 0], "material": "#e4572e r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.564, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.564, 0], "material": "#1f57b8 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.616, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.616, 0], "material": "#3f8f5f r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.34, 0.05, 0.26], "at": [-0.22, 0.668, 0], "material": "#f1ece0 r0.5", "radius": 0.02, "solid": false},
-      {"size": [0.035, 0.051, 0.262], "at": [-0.12, 0.668, 0], "material": "#7fb9e0 r0.5", "radius": 0.02, "solid": false},
       {"size": [0.32, 0.24, 0.32], "at": [0.24, 0.46, 0], "material": "#cfd2d6 r0.26 m0.5", "solid": false, "shape": "lathe", "points": [[0, 0], [0.13, 0], [0.16, 0.24], [0.15, 0.24], [0.12, 0.01], [0, 0.01]]},
       {"size": [1, 0.9, 0.38], "at": [0, 0, 0], "material": "none"}
     ]},
@@ -407,7 +397,7 @@
     "gym_training_radio": {"merge": true, "script": "res://game/props/gym/training_radio.gd", "boxes": [
       {"size": [0.36, 0.23, 0.12], "at": [0, 0, 0], "material": "#f2b632 r0.5", "radius": 0.03, "solid": false},
       {"size": [0.32, 0.19, 0.004], "at": [0, 0.02, 0.0592], "material": "#1c2b4a r0.6", "radius": 0.002, "solid": false},
-      {"size": [0.15, 0.034, 0.002], "at": [0.075, 0.168, 0.0605], "material": "#7a6a48 r0.4", "solid": false},
+      {"size": [0.15, 0.034, 0.002], "at": [0.075, 0.168, 0.062], "material": "#7a6a48 r0.4", "solid": false},
       {"size": [0.0055, 0.002, 0.0055], "at": [-0.133, 0.097, 0.0612], "material": "#8d8f95 r0.4 m1", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.0055, 0.002, 0.0055], "at": [-0.133, 0.109, 0.0612], "material": "#8d8f95 r0.4 m1", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
       {"size": [0.0055, 0.002, 0.0055], "at": [-0.133, 0.121, 0.0612], "material": "#8d8f95 r0.4 m1", "turn": [90, 0, 0], "solid": false, "shape": "cylinder"},
@@ -607,14 +597,14 @@
       {"size": [0.1, 0.014, 0.035], "at": [0, 0.004, -0.15], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.004, "solid": false}
     ]},
     "gym_training_frame_chart": {"merge": true, "boxes": [
-      {"size": [0.9, 0.7, 0.012], "at": [0, -0.35, 0.006], "material": "#f1ece0 r0.5", "solid": false},
+      {"size": [0.9, 0.7, 0.012], "at": [0, -0.35, 0.0045], "material": "#f1ece0 r0.5", "solid": false},
       {"size": [0.94, 0.022, 0.022], "at": [0, -0.361, 0.011], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},
       {"size": [0.94, 0.022, 0.022], "at": [0, 0.339, 0.011], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},
       {"size": [0.022, 0.74, 0.022], "at": [-0.459, -0.37, 0.011], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},
       {"size": [0.022, 0.74, 0.022], "at": [0.459, -0.37, 0.011], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false}
     ]},
     "gym_training_frame_poster": {"merge": true, "boxes": [
-      {"size": [0.62, 0.86, 0.012], "at": [0, -0.43, 0.006], "material": "#f1ece0 r0.5", "solid": false},
+      {"size": [0.62, 0.86, 0.012], "at": [0, -0.43, 0.0045], "material": "#f1ece0 r0.5", "solid": false},
       {"size": [0.66, 0.022, 0.022], "at": [0, -0.441, 0.011], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},
       {"size": [0.66, 0.022, 0.022], "at": [0, 0.419, 0.011], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},
       {"size": [0.022, 0.9, 0.022], "at": [-0.319, -0.45, 0.011], "material": "#cfd2d6 r0.26 m0.5", "radius": 0.006, "solid": false},

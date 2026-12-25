@@ -176,10 +176,7 @@ def judge_table():
 
 
 def chair():
-    parts = [b(0.44, 0.045, 0.42, 0, 0.42, 0, PAD, r=0.02), b(0.42, 0.24, 0.035, 0, 0.62, -0.21, PAD, r=0.016, turn=[-8, 0, 0]), hit(0.42, 0.45, 0.4, 0, 0, 0)]
-    for x in (-0.2, 0.2):
-        parts.append(tube([[x, 0.84, -0.235], [x, 0.44, -0.2], [x, 0.42, 0.18], [x, 0.4, 0.2], [x, 0.02, 0.21], [x, 0.012, 0.19], [x, 0.012, -0.2]], 0.011, CHROME))
-    return prop(parts, merge=True, seats=[{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.9, 0.5]}])
+    return prop([hit(0.42, 0.45, 0.4, 0, 0, 0)], models=[{"scene": "res://art/models/gym_chair/gym_chair.gltf", "at": [0, 0, 0], "only": ["Sky", "Legs"]}], seats=[{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.9, 0.5]}])
 
 
 def tape_trolley():
@@ -306,7 +303,7 @@ wprops("gym_hall", {
     "gym_hall_first_aid": first_aid(),
     "gym_hall_notice_board": notice_board(),
     "gym_hall_lamp": lamp(),
-})
+}, apart=True)
 
 LAMPS = [(x, z) for z in (-7.6, -11.6) for x in (-6.3, -1.0, 2.9, 6.4)]
 SOUTH, WEST, EAST = -5.1, -7.9, 7.9 # The faces of the walls.

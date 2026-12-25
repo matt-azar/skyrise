@@ -3,8 +3,7 @@ extends TestSuite
 
 
 func _room(level: int) -> void:
-	await start_game()
-	await ride_to(level)
+	await start_on(level)
 	var hotel := Hotel.of(game)
 	for number: String in Hotel.data().rooms: # Every key at once.
 		hotel.unlock(number)

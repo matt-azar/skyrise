@@ -156,10 +156,7 @@ func test_security_training_small_things() -> void:
 
 
 func _find(id: String) -> Prop:
-	await start_game()
-	await game.floors.load_floor(49)
-	game.elevator.place_at(49)
-	await physics_frames(2)
+	await start_on(49)
 	return _prop(id)
 
 

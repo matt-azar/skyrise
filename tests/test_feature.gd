@@ -143,8 +143,7 @@ func test_no_connection_is_explained() -> void:
 
 func test_the_locker_asks_once_and_hands_over_the_can() -> void:
 	_open_shop()
-	await start_game()
-	await ride_to(FLOOR)
+	await start_on(FLOOR)
 	var locker := _locker()
 	check(not locker._slot.enabled, "the empty locker opens")
 	check(locker._phone.prompt.begins_with("Order The Bat Whispers"), "the phone says " + locker._phone.prompt)
@@ -162,8 +161,7 @@ func test_the_locker_asks_once_and_hands_over_the_can() -> void:
 
 func test_the_feature_runs_with_sound_and_keeps_its_place() -> void:
 	_put_film_here()
-	await start_game()
-	await ride_to(FLOOR)
+	await start_on(FLOOR)
 	var theater := Theater.of(self)
 	theater.mount(FILM)
 	theater.thread()

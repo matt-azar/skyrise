@@ -187,8 +187,8 @@
       {"size": [1.64, 0.03, 0.46], "at": [0, 0.53, 0], "material": "museum_walnut", "solid": false},
       {"size": [1.64, 0.03, 0.46], "at": [0, 0.93, 0], "material": "museum_walnut", "solid": false},
       {"size": [1.64, 0.03, 0.46], "at": [0, 1.33, 0], "material": "museum_walnut", "solid": false},
-      {"size": [1.64, 0.03, 0.46], "at": [0, 1.92, 0], "material": "museum_walnut", "solid": false},
-      {"size": [1.6, 1.95, 0.02], "at": [0, 0, -0.22], "material": "#33463d r0.8", "solid": false},
+      {"size": [1.64, 0.03, 0.46], "at": [0, 1.9215, 0], "material": "museum_walnut", "solid": false},
+      {"size": [1.6, 1.95, 0.02], "at": [0, 0, -0.2245], "material": "#33463d r0.8", "solid": false},
       {"size": [1.64, 1.95, 0.46], "at": [0, 0, 0], "material": "none"},
       {"size": [0.27, 0.2, 0.36], "at": [-0.62, 0.13, 0], "material": "#a98f63 r0.9", "radius": 0.006, "solid": false},
       {"size": [0.12, 0.06, 0.004], "at": [-0.62, 0.2, 0.182], "material": "#efe8d6 r0.8", "solid": false},
@@ -433,14 +433,9 @@
       {"size": [0.6, 0.05, 0.3], "at": [0.95, 0.832, -0.2], "material": "#a98f63 r0.9", "radius": 0.004, "solid": false},
       {"size": [0.56, 0.03, 0.26], "at": [0.95, 0.86, -0.2], "material": "#6d5a3c r1", "solid": false}
     ]},
-    "museum_lab_jackets": {"merge": true, "boxes": [
-      {"size": [1.9, 0.12, 1], "at": [0, 0, 0], "material": "#a5814f r0.9"},
-      {"size": [1, 0.55, 0.7], "at": [-0.4, 0.1, 0.02], "material": "#d9d2c0 r0.95", "solid": false, "shape": "sphere", "sides": 18},
-      {"size": [0.75, 0.42, 0.6], "at": [0.5, 0.1, 0.12], "material": "#cfc7b2 r0.95", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [0.6, 0.36, 0.5], "at": [0.1, 0.52, -0.05], "material": "#ddd6c6 r0.95", "solid": false, "shape": "sphere", "sides": 16},
-      {"size": [1.7, 0.75, 0.85], "at": [0, 0.1, 0], "material": "none"},
-      {"size": [0.04, 0.56, 0.68], "at": [-0.55, 0.1, 0], "material": "#a8925e r0.95", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.02, 0, 0.34], [0, 0.4, 0.29], [0, 0.56, 0], [0, 0.4, -0.29]], "sides": 6},
-      {"size": [0.04, 0.56, 0.68], "at": [-0.2, 0.1, 0], "material": "#a8925e r0.95", "radius": 0.011, "solid": false, "shape": "tube", "points": [[-0.02, 0, 0.34], [0, 0.4, 0.29], [0, 0.56, 0], [0, 0.4, -0.29]], "sides": 6}
+    "museum_lab_jackets": {"models": [{"scene": "res://game/props/museum/lab/plaster_jackets.tscn", "at": [0, 0, 0]}], "boxes": [
+      {"size": [1.9, 0.12, 1], "at": [0, 0, 0], "material": "none"},
+      {"size": [1.7, 0.75, 0.85], "at": [0, 0.1, 0], "material": "none"}
     ]},
     "museum_lab_bench": {"merge": true, "boxes": [
       {"size": [1.7, 0.035, 0.62], "at": [0, 0.825, 0], "material": "#24272a r0.35", "radius": 0.008},

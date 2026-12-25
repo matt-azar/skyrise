@@ -31,8 +31,8 @@ func _ready() -> void:
 		cells.append([Blocks.box_mesh(Vector3(full.x + 0.1, full.y + 0.1, 0.02), "school_cork"), SchoolKit.at(0, 0, 0.01)])
 		cells.append([_scallops(full + Vector2.ONE * 0.1), SchoolKit.at(0, 0, 0.022)])
 		for side: float in [-1.0, 1.0]:
-			cells.append([Blocks.box_mesh(Vector3(full.x + 0.15, 0.03, 0.03), "maple"), SchoolKit.at(0, side * (full.y / 2.0 + 0.06), 0.015)])
-			cells.append([Blocks.box_mesh(Vector3(0.03, full.y + 0.15, 0.03), "maple"), SchoolKit.at(side * (full.x / 2.0 + 0.06), 0, 0.015)])
+			cells.append([Blocks.rounded_mesh(Vector3(full.x + 0.15, 0.032, 0.03), 0.007, "maple"), SchoolKit.at(0, side * (full.y / 2.0 + 0.06), 0.015)])
+			cells.append([Blocks.rounded_mesh(Vector3(0.032, full.y + 0.15, 0.028), 0.007, "maple"), SchoolKit.at(side * (full.x / 2.0 + 0.06), 0, 0.015)])
 	var z := 0.024 if cork else 0.004
 	for i: int in pictures.size():
 		var id := String(pictures[i])

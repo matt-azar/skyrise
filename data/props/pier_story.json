@@ -203,7 +203,7 @@
     ]},
     "pier_story_height_chart": {"script": "res://game/props/pier/story_height_chart.gd", "boxes": [
       {"size": [0.34, 1.95, 0.02], "at": [0, 0, 0.01], "material": "#cfc0a0 r0.8", "radius": 0.006, "solid": false},
-      {"size": [0.4, 0.05, 0.03], "at": [0, 1.94, 0.015], "material": "#5f4429 r0.8", "solid": false}
+      {"size": [0.4, 0.05, 0.03], "at": [0, 1.94, 0.0135], "material": "#5f4429 r0.8", "solid": false}
     ]},
     "pier_story_shelf": {"merge": true, "script": "res://game/props/pier/story_shelf.gd", "boxes": [
       {"size": [1.6, 0.03, 0.32], "at": [0, 0.06, 0.17], "material": "#5f4429 r0.8"},
@@ -213,7 +213,7 @@
       {"size": [0.03, 1.55, 0.33], "at": [-0.8, 0, 0.165], "material": "#5f4429 r0.8"},
       {"size": [0.03, 1.55, 0.33], "at": [0, 0, 0.165], "material": "#5f4429 r0.8"},
       {"size": [0.03, 1.55, 0.33], "at": [0.8, 0, 0.165], "material": "#5f4429 r0.8"},
-      {"size": [1.6, 1.5, 0.015], "at": [0, 0.05, 0.01], "material": "pier_wall_teal", "solid": false},
+      {"size": [1.6, 1.5, 0.015], "at": [0, 0.0515, 0.01], "material": "pier_wall_teal", "solid": false},
       {"size": [0.34, 0.16, 0.22], "at": [-0.55, 0.09, 0.17], "material": "#7b5a35 r0.95", "solid": false},
       {"size": [0.36, 0.03, 0.24], "at": [-0.55, 0.24, 0.17], "material": "#8b6a43 r0.95", "solid": false},
       {"size": [0.28, 0.012, 0.28], "at": [0.32, 0.906, 0.17], "material": "#1a1715 r0.95", "solid": false, "shape": "cylinder"},

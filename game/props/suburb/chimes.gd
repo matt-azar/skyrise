@@ -12,8 +12,8 @@ func _ready() -> void:
 	words("CHOOSE YOUR CHIME", 0.045, Vector3(0, 1.585, 0.032), Color("#f3e6c4"), "serif_bold")
 	for i: int in 4:
 		var x := (i - 1.5) * 0.21
-		rounded(Vector3(0.06, 0.12, 0.014), 0.005, Vector3(x, 1.42, 0.035), "brass")
-		cylinder(0.016, 0.014, Vector3(x, 1.42, 0.045), "#fff2d8 r0.3").rotation.x = PI / 2.0
+		part(SuburbKit.mesh("doors/front", "bell"), Vector3(x, 1.42, 0.03))
+		part(SuburbKit.mesh("doors/front", "button"), Vector3(x, 1.42, 0.03))
 		words(NAMES[i], 0.018, Vector3(x, 1.31, 0.032), Color("#f3e6c4"), "sign_light")
 		words("AS HEARD AT NO. " + NUMBERS[i], 0.013, Vector3(x, 1.285, 0.032), Color("#cdbb92"), "sign_light")
 		handle("Ring %s" % NAMES[i].capitalize(), Vector3(0.16, 0.24, 0.08), Vector3(x, 1.39, 0.05), func(_player: Player) -> void: press(i)).name = "Chime%d" % i

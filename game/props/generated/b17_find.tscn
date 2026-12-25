@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fc0b45ec9caffa1445e16288ccd7cead as 1df6d6b65535474bb537f9096a60a01d
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b17_finds.gd" id="ext_1"]
+
+[node name="B17Find" type="StaticBody3D" unique_id=715473759]
+script = ExtResource("ext_1")

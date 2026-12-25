@@ -1,6 +1,7 @@
 class_name GymPoolGear
 ## The small things by the pool that can be carried, thrown in and fished out.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const BOARD_COLORS: Array[String] = [GymClub.COBALT, GymClub.WHITE, GymClub.SKY]
 
 
@@ -80,14 +81,8 @@ static func buoy() -> Held:
 static func duck() -> Held:
 	var item := Held.new(&"rubber_duck", "Rubber duck", Vector3(0.09, 0.105, 0.11))
 	item.verb = "Squeeze"
-	var yellow := Blocks.material("#f2c21e r0.35")
-	_add(item, Shapes.sphere(Vector3(0.088, 0.066, 0.115), yellow), Vector3(0, 0.034, 0))
-	_add(item, Shapes.sphere(Vector3(0.062, 0.06, 0.06), yellow), Vector3(0, 0.08, 0.022))
-	_add(item, Shapes.sphere(Vector3(0.034, 0.03, 0.05), yellow), Vector3(0, 0.052, -0.05), Vector3(-35, 0, 0))
-	_add(item, Shapes.sphere(Vector3(0.032, 0.012, 0.034), Blocks.material(GymClub.ORANGE), 12), Vector3(0, 0.074, 0.055))
-	for side: float in [-1.0, 1.0]:
-		_add(item, Shapes.sphere(Vector3.ONE * 0.0085, Blocks.material("#14161a r0.2"), 8), Vector3(side * 0.02, 0.09, 0.045))
-		_add(item, Shapes.sphere(Vector3(0.012, 0.036, 0.062), yellow, 12), Vector3(side * 0.042, 0.04, -0.008))
+	var body := _add(item, Pieces.of("mall_dog_toys", "Duck"))
+	body.scale = Vector3.ONE * 0.6
 	item.on_use = func(player: Player) -> void:
 		Sounds.play(player, "gym_pool_quack", Vector3.ZERO, -6.0, randf_range(0.93, 1.1))
 	item.data["density"] = 0.42
@@ -122,9 +117,7 @@ static func ring_buoy() -> Held:
 
 static func towel() -> Held:
 	var item := Held.new(&"towel", "Towel", Vector3(0.3, 0.09, 0.32))
-	for i: int in 3:
-		_add(item, Blocks.rounded_mesh(Vector3(0.3, 0.032, 0.32), 0.014, "#f6f3ea r0.98"), Vector3(0, 0.016 + i * 0.028, 0))
-	_add(item, Blocks.box_mesh(Vector3(0.302, 0.03, 0.035), GymClub.COBALT), Vector3(0, 0.072, 0.09))
+	_add(item, Pieces.of("gym_towels", "Cobalt"))
 	item.verb = "Dry off"
 	item.on_use = func(player: Player) -> void:
 		var pool := GymPool.of(player)

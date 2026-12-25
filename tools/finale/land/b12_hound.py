@@ -611,53 +611,6 @@ def mane(look=False):
     c.model("mane", 16000, look=look)
 
 
-def feast(look=False):
-    """What is left of a table in the mud, all of one stone: a cracked slab with a ham, loaves, grapes, a fish and a jug."""
-    c = Clay((-1.35, -0.75, -0.95), (1.35, 0.75, 0.95), 0.0125)
-    where = tuple(slice(0, n) for n in c.count)
-    p = c.points(where)
-    x, y, z = p[..., 0], p[..., 1], p[..., 2]
-    flat = p.reshape(-1, 3)
-    torn = noise(flat, 0.35, 3, 3).reshape(x.shape) * 0.07
-    edge = np.maximum(np.abs(x) - 1.12 + torn, np.abs(z) - 0.62)
-    slab = np.maximum(np.maximum(edge, np.abs(y + 0.09) - 0.075), -(np.abs(x - 0.42 + z * 0.35 + torn * 1.4) - 0.012)) # Broken across.
-    c.put(slab, where, 0)
-    c.bar([(-1.1, 0.0, -0.62), (1.1, 0.0, -0.62), (1.1, 0, 0.62), (-1.1, 0, 0.62), (-1.1, 0, -0.62)], 0.022, 0.01)
-    for a, b in ((-0.75, -0.4), (0.8, 0.4), (-0.75, 0.4)): # Turned legs.
-        for t, r in ((-0.16, 0.09), (-0.26, 0.05), (-0.36, 0.085), (-0.5, 0.06), (-0.62, 0.08)):
-            c.egg(V(a, t, b), V(r, 0.07, r), 0.03)
-    # A platter with a ham, cut open.
-    c.egg(V(-0.42, 0.005, 0.02), V(0.42, 0.03, 0.31), 0.01)
-    c.egg(V(-0.42, 0.05, 0.02), V(0.36, 0.035, 0.25), 0.01, cut=True)
-    c.egg(V(-0.47, 0.12, 0.02), V(0.24, 0.13, 0.15), 0.03, (0, 14, 6))
-    c.bar([(-0.28, 0.12, 0.0), (-0.08, 0.13, -0.05)], (0.05, 0.03), 0.04)
-    c.egg(V(-0.05, 0.14, -0.035), 0.035, 0.01)
-    c.egg(V(-0.06, 0.14, -0.075), 0.033, 0.01)
-    for i in range(4):
-        c.groove([(-0.56 + i * 0.075, 0.24, -0.16), (-0.6 + i * 0.075, 0.28, 0.02), (-0.58 + i * 0.075, 0.2, 0.2)], 0.008, 0.012)
-    # Loaves, one broken.
-    for at, r, a in (((0.16, 0.05, 0.36), (0.17, 0.09, 0.12), 20), ((-0.9, 0.05, 0.34), (0.15, 0.085, 0.13), -30)):
-        c.egg(V(*at), V(*r), 0.01, (0, a, 0))
-        for k in (-0.06, 0.0, 0.06):
-            c.groove([V(at[0] + k - 0.03, at[1] + 0.09, at[2] - 0.08), V(at[0] + k + 0.03, at[1] + 0.095, at[2] + 0.08)], 0.011, 0.015)
-    # A fish, with scales.
-    c.bar([(-0.95, 0.03, -0.3), (-0.75, 0.05, -0.38), (-0.5, 0.045, -0.43), (-0.3, 0.02, -0.44)], (0.03, 0.06, 0.05, 0.015), 0.01)
-    c.bar([(-0.31, 0.02, -0.44), (-0.2, 0.025, -0.5)], (0.012, 0.04), 0.01, flat=0.35, side=(0, 1, 0))
-    c.bar([(-0.31, 0.02, -0.44), (-0.2, 0.025, -0.39)], (0.012, 0.04), 0.01, flat=0.35, side=(0, 1, 0))
-    c.push(lambda q: np.where((q[:, 2] < -0.25) & (q[:, 0] < -0.35) & (q[:, 1] > 0.01), 0.005 * np.sin(q[:, 0] * 130) * np.sin(q[:, 2] * 150 + np.round(q[:, 0] * 41) * 1.57), 0), 0.05)
-    # Grapes that hang over the edge.
-    dice = np.random.default_rng(3)
-    for i in range(46):
-        t = dice.uniform(0, 1)
-        c.egg(V(0.72 + dice.normal(0, 0.07) * (1.2 - t), 0.05 + 0.05 * dice.random() - max(0, t - 0.55) * 0.5, 0.3 + 0.42 * t + dice.normal(0, 0.03)), 0.036, 0.004)
-    # A jug on its side.
-    c.bar([(0.62, 0.115, -0.32), (0.82, 0.115, -0.36), (0.95, 0.1, -0.385), (1.02, 0.1, -0.4)], (0.11, 0.125, 0.06, 0.075), 0.03)
-    c.groove([(0.98, 0.1, -0.39), (1.12, 0.1, -0.42)], 0.055, 0.01)
-    c.bar([(0.7, 0.23, -0.35), (0.83, 0.29, -0.38), (0.96, 0.2, -0.4), (0.99, 0.15, -0.395)], 0.018, 0.02)
-    c.push(lambda q: 0.006 * noise(q, 0.2, 5, 3) + 0.0025 * noise(q, 0.05, 6, 2), 0.05)
-    c.model("feast", 12000, look=look)
-
-
 BREAST = V(0, 2.72, 0.35) # Also in b12_hound.gd.
 
 
@@ -684,7 +637,7 @@ def over(look=False):
     print("b12_over: heights along the middle", high[len(xs) // 2, ::6].round(1).tolist())
 
 
-MAKE = {"feast": feast, "body": body, "mane": mane, "leg": leg, "neck": neck, **{f"head_{i}": (lambda look, i=i: head(i, look)) for i in "abc"}, **{f"jaw_{i}": (lambda look, i=i: jaw(i, look)) for i in "abc"}, "over": over}
+MAKE = {"body": body, "mane": mane, "leg": leg, "neck": neck, **{f"head_{i}": (lambda look, i=i: head(i, look)) for i in "abc"}, **{f"jaw_{i}": (lambda look, i=i: jaw(i, look)) for i in "abc"}, "over": over}
 
 if __name__ == "__main__":
     names = [a for a in sys.argv[1:] if not a.startswith("--")] or list(MAKE)

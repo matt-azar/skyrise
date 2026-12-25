@@ -485,7 +485,7 @@
       {"size": [1.5, 0.035, 0.128], "at": [-1.6, 0.165, 1.33], "material": "pier_boards", "solid": false},
       {"size": [0.05, 0.165, 2.8], "at": [-2.33, 0, 0], "material": "pier_iron_coral", "solid": false},
       {"size": [0.05, 0.165, 2.8], "at": [-0.88, 0, 0], "material": "pier_iron_coral", "solid": false},
-      {"size": [0.03, 0.05, 2.8], "at": [-0.86, 0.15, 0], "material": "#c9a05a r0.8", "solid": false},
+      {"size": [0.03, 0.05, 2.8], "at": [-0.86, 0.1515, 0], "material": "#c9a05a r0.8", "solid": false},
       {"size": [0.028, 0.052, 0.2], "at": [-0.858, 0.15, -1.2], "material": "#1a1715 r0.95", "solid": false},
       {"size": [0.028, 0.052, 0.2], "at": [-0.858, 0.15, -0.8], "material": "#1a1715 r0.95", "solid": false},
       {"size": [0.028, 0.052, 0.2], "at": [-0.858, 0.15, -0.4], "material": "#1a1715 r0.95", "solid": false},

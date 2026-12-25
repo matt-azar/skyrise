@@ -1,0 +1,269 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "clothes_bathrobe"
+  }
+ ],
+ "materials": [
+  {
+   "name": "Hook",
+   "doubleSided": true,
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.6,
+     0.58,
+     0.54,
+     1
+    ],
+    "metallicFactor": 0.9,
+    "roughnessFactor": 0.35
+   }
+  },
+  {
+   "doubleSided": true,
+   "name": "Mesh_0_Baked",
+   "normalTexture": {
+    "index": 0,
+    "texCoord": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 1,
+     "texCoord": 1
+    },
+    "metallicRoughnessTexture": {
+     "index": 2,
+     "texCoord": 1
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Cylinder.002",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "TEXCOORD_1": 3
+     },
+     "indices": 4,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 5,
+      "NORMAL": 6,
+      "TEXCOORD_0": 7,
+      "TEXCOORD_1": 8
+     },
+     "indices": 9,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/jpeg",
+   "name": "Mesh_0_bake_n",
+   "uri": "Mesh_0_bake_n.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "Mesh_0_bake_clr",
+   "uri": "Mesh_0_bake_clr.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "Mesh_0_bake_orm",
+   "uri": "Mesh_0_bake_orm.jpg"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 367,
+   "max": [
+    0.020245667546987534,
+    1.1903388500213623,
+    -0.05546829476952553
+   ],
+   "min": [
+    -0.0140892518684268,
+    1.1571307182312012,
+    -0.08782348781824112
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 367,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 367,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 367,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5123,
+   "count": 543,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 2357,
+   "max": [
+    0.14840960502624512,
+    1.200448989868164,
+    0.08768454939126968
+   ],
+   "min": [
+    -0.14929039776325226,
+    0.0003039734438061714,
+    -0.08337974548339844
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 2357,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 2357,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 2357,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5123,
+   "count": 7251,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 4404,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4404,
+   "byteOffset": 4404,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2936,
+   "byteOffset": 8808,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2936,
+   "byteOffset": 11744,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1086,
+   "byteOffset": 14680,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 28284,
+   "byteOffset": 15768,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 28284,
+   "byteOffset": 44052,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 18856,
+   "byteOffset": 72336,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 18856,
+   "byteOffset": 91192,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 14502,
+   "byteOffset": 110048,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 124552,
+   "uri": "clothes_bathrobe.bin"
+  }
+ ]
+}

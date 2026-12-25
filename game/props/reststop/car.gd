@@ -5,10 +5,10 @@ extends Prop
 ##
 ## Its nose is at +Z and the driver sits on the +X side.
 
-const PAINT := "#a8481c r0.22 m0.25"
 const TRIM := "#cfd4d4 r0.2 m0.95"
 const INSIDE := "#2f6664 r0.75"
 const HINGE_Z := 0.78
+const GLOVE_SHUT := 0.2 # It leans with the dashboard.
 const DOOR_LONG := 1.28
 const SPLIT := Vector3(0.78, 0.0, 0.0)
 const LAYER := 1 << 8 # So a camera can fail to see it.
@@ -89,17 +89,9 @@ func _paint_layer(root: Node) -> void:
 func _make_door(side: float) -> void:
 	var door := pivot(Vector3(side * 0.9, 0, HINGE_Z))
 	var middle := -DOOR_LONG / 2.0
-	rounded(Vector3(0.07, 0.58, DOOR_LONG - 0.02), 0.02, Vector3(-side * 0.035, 0.56, middle), PAINT, door)
-	rounded(Vector3(0.03, 0.48, DOOR_LONG - 0.12), 0.012, Vector3(-side * 0.085, 0.57, middle), INSIDE, door)
-	rounded(Vector3(0.06, 0.05, 0.42), 0.02, Vector3(-side * 0.12, 0.62, middle), INSIDE, door)
-	box(Vector3(0.012, 0.02, DOOR_LONG - 0.02), Vector3(side * 0.004, 0.46, middle), TRIM, door)
-	rounded(Vector3(0.02, 0.025, 0.14), 0.008, Vector3(side * 0.012, 0.74, -DOOR_LONG + 0.18), TRIM, door)
-	# Glass in a thin frame, leaning in a little.
-	var pane := part(Shapes.prism(PackedVector2Array([Vector2(0.02, 0), Vector2(1.24, 0), Vector2(1.1, 0.40), Vector2(0.50, 0.40)]), 0.008, Blocks.material("#9cc0c0 r0.03 a0.14")), Vector3(-side * 0.05, 0.86, 0), door)
-	pane.rotation = Vector3(0, PI / 2.0, 0)
-	pane.rotation.z = 0.0
+	part(RestStopParts.mesh("car", "Door1" if side > 0.0 else "Door2"), Vector3.ZERO, door)
+	var pane := part(RestStopParts.mesh("car", "Pane1" if side > 0.0 else "Pane2"), Vector3.ZERO, door)
 	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	tube([Vector3(-side * 0.05, 0.86, -0.02), Vector3(-side * 0.09, 1.265, -0.50), Vector3(-side * 0.09, 1.265, -1.1), Vector3(-side * 0.05, 0.86, -1.24)], 0.012, TRIM, door)
 	var which := _doors.size()
 	_doors.append(door)
 	_door_handles.append(handle("Open the car door", Vector3(0.16, 1.0, DOOR_LONG), Vector3(-side * 0.04, 0.8, middle), func(_player: Player) -> void:
@@ -128,16 +120,7 @@ func _swing(which: int, instant := false) -> void:
 func _make_dash() -> void:
 	var wheel := pivot(Vector3(0.42, 0.80, 0.47))
 	wheel.rotation.x = -1.05
-	var rim := TorusMesh.new()
-	rim.inner_radius = 0.172
-	rim.outer_radius = 0.196
-	rim.rings = 32
-	rim.ring_segments = 8
-	rim.material = Blocks.material("#e4e0d2 r0.35")
-	part(rim, Vector3.ZERO, wheel)
-	for angle: float in [0.0, PI]:
-		box(Vector3(0.17, 0.01, 0.03), Vector3(cos(angle) * 0.09, -0.01, 0.02), TRIM, wheel)
-	cylinder(0.05, 0.03, Vector3(0, 0, 0), INSIDE, wheel)
+	part(RestStopParts.mesh("car", "Wheel"), Vector3.ZERO, wheel)
 	handle("Sound the horn", Vector3(0.13, 0.08, 0.13), Vector3.ZERO, func(_player: Player) -> void:
 		sound("reststop_horn", Vector3(0, 0.6, 2.3), 0.0), wheel)
 	# Dials behind the wheel.
@@ -183,12 +166,13 @@ func _make_dash() -> void:
 	_power = handle("Turn on the radio", Vector3(0.05, 0.06, 0.07), Vector3(0.15, 0.735, 0.685), func(_player: Player) -> void: _radio_on(not radio.on))
 	# The glove box, on the passenger's side.
 	_glove = pivot(Vector3(-0.42, 0.64, 0.715))
+	_glove.rotation.x = GLOVE_SHUT
 	rounded(Vector3(0.36, 0.15, 0.014), 0.006, Vector3(0, 0.075, 0), INSIDE, _glove)
 	box(Vector3(0.03, 0.012, 0.012), Vector3(0, 0.13, -0.01), TRIM, _glove)
 	handle("Open the glove box", Vector3(0.36, 0.15, 0.04), Vector3(0, 0.075, -0.01), func(_player: Player) -> void:
 		_glove_open = not _glove_open
 		sound("reststop_toggle", _glove.position, -8.0, 0.8)
-		create_tween().tween_property(_glove, "rotation:x", -1.45 if _glove_open else 0.0, 0.3)
+		create_tween().tween_property(_glove, "rotation:x", -1.45 if _glove_open else GLOVE_SHUT, 0.3)
 		_papers.enabled = _glove_open, _glove)
 	_papers = RestStopPaper.new()
 	_papers.text = "reststop/registration"
@@ -207,8 +191,7 @@ func _radio_on(now: bool) -> void:
 
 func _make_lights() -> void:
 	for x: float in [-0.66, 0.66]:
-		var lens := cylinder(0.085, 0.02, Vector3(x, 0.62, 2.425), "#dfe8e8 r0.1")
-		lens.rotation.x = PI / 2.0
+		var lens := part(RestStopParts.mesh("car", "Lens"), Vector3(x, 0.62, 2.372))
 		_lenses.append(lens)
 		_halos.append(RestStop.add_halo(self, Vector3(x, 0.62, 2.5), 1.3, Color(1.0, 0.9, 0.65, 0.6)))
 		var beam := SpotLight3D.new()
@@ -225,7 +208,7 @@ func _make_lights() -> void:
 
 func _make_filler() -> void:
 	_flap = pivot(FILLER + Vector3(0.004, 0, 0.075))
-	rounded(Vector3(0.01, 0.15, 0.15), 0.004, Vector3(0, 0, -0.075), PAINT, _flap)
+	part(RestStopParts.mesh("car", "Flap"), Vector3.ZERO, _flap)
 	_mouth = pivot(FILLER)
 	_mouth.rotation.y = PI / 2.0
 	_mouth.set_meta(&"car", self)

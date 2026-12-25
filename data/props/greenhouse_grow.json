@@ -371,13 +371,13 @@
     "greenhouse_vase": {"script": "res://game/props/greenhouse/vase.gd", "boxes": [
     ]},
     "greenhouse_ledger_board": {"merge": true, "script": "res://game/props/greenhouse/ledger_board.gd", "boxes": [
-      {"size": [1.44, 1.06, 0.022], "at": [0, 0.9, 0.011], "material": "#1f3d30 r0.5", "radius": 0.003},
+      {"size": [1.44, 1.06, 0.022], "at": [0, 0.9, 0.0095], "material": "#1f3d30 r0.5", "radius": 0.003},
       {"size": [1.5, 0.045, 0.045], "at": [0, 0.885, 0.0225], "material": "#4a3120 r0.6", "radius": 0.01, "solid": false},
       {"size": [1.5, 0.045, 0.045], "at": [0, 1.94, 0.0225], "material": "#4a3120 r0.6", "radius": 0.01, "solid": false},
       {"size": [0.045, 1.06, 0.045], "at": [-0.7275, 0.9, 0.0225], "material": "#4a3120 r0.6", "radius": 0.01, "solid": false},
       {"size": [0.045, 1.06, 0.045], "at": [0.7275, 0.9, 0.0225], "material": "#4a3120 r0.6", "radius": 0.01, "solid": false},
       {"size": [0.62, 0.075, 0.008], "at": [0, 1.835, 0.026], "material": "#22382f r0.5 m0.4", "radius": 0.003, "solid": false},
-      {"size": [0.63, 0.083, 0.004], "at": [0, 1.831, 0.024], "material": "#b8924a r0.3 m0.9", "radius": 0.002, "solid": false},
+      {"size": [0.63, 0.083, 0.004], "at": [0, 1.831, 0.0225], "material": "#b8924a r0.3 m0.9", "radius": 0.002, "solid": false},
       {"size": [1.36, 0.003, 0.002], "at": [0, 1.79, 0.0225], "material": "#b8924a r0.3 m0.9", "solid": false},
       {"size": [0.13, 0.178, 0.0015], "at": [-0.476, 1.611, 0.0225], "material": "#35564a r0.9", "solid": false},
       {"size": [0.122, 0.17, 0.0015], "at": [-0.476, 1.615, 0.0232], "material": "#29483c r0.95", "solid": false},
@@ -521,7 +521,7 @@
       {"size": [0.014, 0.014, 0.008], "at": [0, 0.627, 0.337], "material": "#b8924a r0.3 m0.9", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.014, 0.014, 0.008], "at": [0.35, 0.627, 0.337], "material": "#b8924a r0.3 m0.9", "solid": false, "shape": "sphere", "sides": 8},
       {"size": [0.3, 0.09, 0.006], "at": [0, 0.36, 0.333], "material": "#1f3d30 r0.5", "radius": 0.002, "solid": false},
-      {"size": [0.31, 0.1, 0.004], "at": [0, 0.355, 0.332], "material": "#b8924a r0.3 m0.9", "radius": 0.002, "solid": false},
+      {"size": [0.31, 0.1, 0.004], "at": [0, 0.355, 0.3305], "material": "#b8924a r0.3 m0.9", "radius": 0.002, "solid": false},
       {"size": [0.7, 0.3, 0.58], "at": [0, 0.05, 0], "material": "#2a1f18 r0.95", "solid": false}
     ]},
     "greenhouse_soil_bin": {"merge": true, "script": "res://game/props/greenhouse/soil_bin.gd", "boxes": [

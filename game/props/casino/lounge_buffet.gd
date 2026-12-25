@@ -101,12 +101,8 @@ func _build_plates() -> void:
 func _build_joint() -> void:
 	var at := Vector3(2.42, TOP, 0.0)
 	rounded(Vector3(0.46, 0.03, 0.5), 0.01, at + Vector3(0, 0.015, 0), "maple")
-	var beef := part(Shapes.sphere(Vector3(0.3, 0.2, 0.22), Blocks.material("#5a2c1a r0.6"), 20), at + Vector3(-0.03, 0.12, -0.05))
-	beef.visibility_range_end = 0.0
-	var face := cylinder(0.082, 0.006, at + Vector3(0.082, 0.12, -0.05), "#c06058 r0.4")
-	face.rotation.z = PI / 2.0
-	var fat := cylinder(0.092, 0.004, at + Vector3(0.08, 0.12, -0.05), "#efd8b0 r0.5")
-	fat.rotation.z = PI / 2.0
+	var beef := HotelFood.model(self, "food_joint", at + Vector3(-0.005, 0.029, -0.05))
+	beef.name = "Beef"
 	_knife = pivot(at + Vector3(0.12, 0.045, 0.16))
 	_knife.rotation = Vector3(PI / 2.0, 0.4, 0)
 	box(Vector3(0.004, 0.028, 0.24), Vector3(0, 0, -0.1), "chrome", _knife)

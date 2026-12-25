@@ -19,8 +19,7 @@ static func put(kit: MobyHoldKit, kind: String, at: Vector3, turn := 0.0, color 
 			kit.box(Vector3(0.018, 0.008, 0.06), Vector3(0.095, 0.036, 0), "war_wood", 0.003)
 			kit.ball(Vector3(0.006, 0.006, 0.044), Vector3(-0.03, 0.024, 0), "bone", 6)
 		"blanket", "cloth":
-			for i: int in 3:
-				kit.box(Vector3(0.23 - i * 0.008, 0.032, 0.3 - i * 0.012), Vector3(sin(i * 2.0) * 0.004, 0.016 + i * 0.03, 0), color if color != "" else "wool", 0.014, Vector3(0, i * 2.0 - 2.0, 0))
+			kit.model("moby_clothes", "Blanket", Transform3D.IDENTITY, color if color != "" else "wool")
 		"hoop":
 			_ring(kit, 0.036, 0.0045, Vector3(0, 0.005, 0), "gold")
 		"razor":
@@ -93,14 +92,7 @@ static func put(kit: MobyHoldKit, kind: String, at: Vector3, turn := 0.0, color 
 			for i: int in 7:
 				kit.box(Vector3(0.1, 0.001, 0.004), Vector3(0.0, 0.0105, -0.07 + i * 0.022), "ink", 0.0, Vector3(0, 12, 0))
 		"shoes", "shoes_new", "pumps":
-			var leather := "new_wood" if kind == "shoes" else "boot" if kind == "pumps" else "leather"
-			for side: float in [-1.0, 1.0]:
-				kit.box(Vector3(0.078, 0.014, 0.25), Vector3(side * 0.05, 0.007, 0), "pine" if kind == "shoes_new" else leather, 0.006)
-				kit.ball(Vector3(0.084, 0.085, 0.15), Vector3(side * 0.05, 0.032, 0.055), leather, 12)
-				kit.box(Vector3(0.074, 0.06, 0.11), Vector3(side * 0.05, 0.04, -0.06), leather, 0.02)
-				kit.box(Vector3(0.05, 0.004, 0.08), Vector3(side * 0.05, 0.0715, -0.06), "dark", 0.002)
-				if kind == "pumps":
-					kit.box(Vector3(0.03, 0.006, 0.022), Vector3(side * 0.05, 0.07, 0.05), "gold", 0.002, Vector3(20, 0, 0))
+			kit.model("moby_shoes", "Buckled" if kind == "pumps" else "Shoes", Transform3D.IDENTITY, "new_wood" if kind == "shoes" else "boot" if kind == "pumps" else "leather")
 		"bulb":
 			kit.box(Vector3(0.16, 0.04, 0.07), Vector3(-0.04, 0.02, 0), "linen", 0.018)
 			kit.turned([Vector2(0.006, 0), Vector2(0.022, 0.01), Vector2(0.026, 0.028), Vector2(0.008, 0.052), Vector2(0, 0.056)], Vector3(0.03, 0.028, 0), "#7a4a2a", Vector3(1, 0.5, 0), 12)
@@ -123,9 +115,7 @@ static func put(kit: MobyHoldKit, kind: String, at: Vector3, turn := 0.0, color 
 			kit.turned([Vector2(0.014, 0), Vector2(0.03, 0.05), Vector2(0.052, 0.18), Vector2(0, 0.17)], Vector3(0.11, 0.05, 0), "straw", Vector3(1, -0.05, 0), 9)
 			_ring_x(kit, 0.022, 0.005, Vector3(0.135, 0.05, 0), "#8a2f3a")
 		"cap":
-			kit.ball(Vector3(0.17, 0.08, 0.17), Vector3(0, 0.035, 0), "red", 12)
-			kit.rod([Vector3(0.04, 0.06, 0.02), Vector3(0.09, 0.03, 0.06)], 0.004, "ink", 5)
-			kit.ball(Vector3(0.022, 0.03, 0.022), Vector3(0.095, 0.018, 0.064), "ink", 7)
+			kit.model("moby_hats", "Plain", Transform3D(Basis.from_scale(Vector3(0.9, 0.7, 0.9)), Vector3.ZERO), "red")
 		"knight":
 			kit.box(Vector3(0.05, 0.03, 0.075), Vector3(0, 0.018, 0), "tin", 0.01)
 			kit.ball(Vector3(0.036, 0.036, 0.04), Vector3(0, 0.022, -0.056), "brass", 9)

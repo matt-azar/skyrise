@@ -89,12 +89,6 @@ def coat_stand():
         a = k * math.pi / 2 + 0.5
         c, d = math.cos(a), math.sin(a)
         parts += [tube([[0, 1.55, 0], [c * 0.1, 1.55, d * 0.1], [c * 0.18, 1.62, d * 0.18], [c * 0.21, 1.72, d * 0.21]], 0.011, BRASS), sph(0.035, 0.035, 0.035, c * 0.21, 1.705, d * 0.21, BRASS, sides=10)]
-    # A caped overcoat that nobody came back for.
-    c, d = math.cos(0.5 + math.pi), math.sin(0.5 + math.pi)
-    coat = [[0, 0], [0.2, 0.0], [0.19, 0.5], [0.15, 0.95], [0.17, 1.1], [0.12, 1.2], [0.045, 1.25], [0, 1.25]]
-    parts += [lathe(coat, c * 0.24, 0.42, d * 0.24, "#17171c r0.95", sides=16), lathe([[0, 0], [0.215, 0], [0.16, 0.22], [0.05, 0.31], [0, 0.31]], c * 0.24, 1.35, d * 0.24, "#1d1d23 r0.95", sides=16)]
-    for s_ in (-1, 1):
-        parts.append(tube([[c * 0.24 - d * s_ * 0.13, 1.52, d * 0.24 + c * s_ * 0.13], [c * 0.26 - d * s_ * 0.22, 1.25, d * 0.26 + c * s_ * 0.22], [c * 0.28 - d * s_ * 0.21, 0.9, d * 0.28 + c * s_ * 0.21]], 0.052, "#17171c r0.95"))
     return parts
 
 
@@ -111,18 +105,8 @@ def tray():
 
 
 def raven():
-    """The bird without its head, on a stand with a dome's base."""
-    black = "#0c0d12 r0.42"
-    parts = [lathe([[0, 0], [0.14, 0], [0.145, 0.03], [0.12, 0.05], [0.04, 0.07], [0.022, 0.12], [0.022, 0.2], [0, 0.2]], 0, 0, 0, WOOD), tube([[-0.13, 0.2, 0], [0, 0.205, 0], [0.13, 0.2, 0]], 0.014, "museum_bark")]
-    parts += [b(0.17, 0.034, 0.004, 0, 0.018, 0.143, BRASS)]
-    parts += [sph(0.13, 0.25, 0.17, 0, 0.215, -0.02, black), sph(0.1, 0.16, 0.12, 0, 0.32, 0.02, black)]
-    for s_ in (-1, 1):
-        parts.append(b(0.022, 0.23, 0.12, s_ * 0.062, 0.2, -0.05, black, r=0.01, turn=[24, 0, s_ * 6]))
-        parts += [b(0.016, 0.2, 0.04 - i * 0.006, s_ * (0.058 - i * 0.008), 0.1 + i * 0.012, -0.13 - i * 0.006, black, r=0.006, turn=[30, 0, 0]) for i in range(3)]
-        parts += [cyl(0.01, 0.045, s_ * 0.03, 0.205, 0.0, "#26221e r0.6")]
-        parts += [b(0.007, 0.007, 0.05, s_ * 0.03 + e * 0.011, 0.21, 0.012, "#26221e r0.6", turn=[0, e * 14, 0]) for e in (-1, 0, 1)]
-    parts += [b(0.085, 0.014, 0.17, 0, 0.13, -0.16, black, r=0.005, turn=[-52, 0, 0])]
-    return parts
+    """The stand. The bird is a scan, on its own branch, and front_raven.gd adds its head."""
+    return [lathe([[0, 0], [0.14, 0], [0.145, 0.03], [0.12, 0.05], [0.05, 0.062], [0.032, 0.075], [0, 0.075]], 0, 0, 0, WOOD), b(0.17, 0.034, 0.004, 0, 0.018, 0.143, BRASS)]
 
 
 def pedestal(h, w=0.34, mat=WOOD):
@@ -172,8 +156,8 @@ def window_seat():
     parts = [s(w, 0.36, 0.5, 0, 0, 0, WOOD), b(w + 0.04, 0.03, 0.54, 0, 0.36, 0, WOOD, r=0.008)]
     parts += [b(0.76, 0.24, 0.02, x, 0.07, -0.25, WOOD, r=0.008) for x in (-0.87, 0, 0.87)]
     parts += [b(0.88, 0.1, 0.48, x, 0.385, 0, PLUM, r=0.04) for x in (-0.89, 0, 0.89)]
-    parts += [b(0.36, 0.32, 0.13, s_ * 1.13, 0.47, 0.1, "haunted_velvet_green", r=0.055, turn=[-16, s_ * -18, s_ * 6]) for s_ in (-1, 1)]
-    return prop(parts, merge=True, seats=[{"at": [x, 0.49, 0], "yaw": 0, "size": [0.85, 0.9, 0.5]} for x in (-0.85, 0, 0.85)])
+    return prop(parts, merge=True, seats=[{"at": [x, 0.49, 0], "yaw": 0, "size": [0.85, 0.9, 0.5]} for x in (-0.85, 0, 0.85)],
+        models=[model("haunted_cushions", s_ * 1.1, 0.475, 0.12, only=["Green"], turn=[-16, 180 + s_ * 16, 0]) for s_ in (-1, 1)])
 
 
 def vase():
@@ -220,13 +204,14 @@ PROPS = {
     "haunted_front_hall_book": prop(lectern(), merge=True, script=F + "front_book"),
     "haunted_front_hall_service": prop(easel(), merge=True, script=F + "front_service"),
     "haunted_front_hall_settle": settle(),
-    "haunted_front_hall_coats": prop(coat_stand(), merge=True),
+    "haunted_front_hall_coats": prop(coat_stand(), merge=True, # And a caped overcoat that nobody came back for.
+        models=[model("haunted_coats", -.21 * math.cos(.5), 1.72, -.21 * math.sin(.5), -90 - math.degrees(.5), only=["Caped"])]),
     "haunted_front_hall_weeds": prop([], script=F + "front_weeds"),
     "haunted_front_hall_hat": prop([], script="hotel/ball_hat"),
     "haunted_front_hall_console": prop(console(), merge=True),
     "haunted_front_hall_tray": prop(tray(), merge=True),
     "haunted_front_hall_pedestal": prop(pedestal(0.98), merge=True),
-    "haunted_front_hall_raven": prop(raven(), merge=True, script=F + "front_raven"),
+    "haunted_front_hall_raven": prop(raven(), models=[model("raven_scan", 0, 0.055, 0, only=["Body"])], merge=True, script=F + "front_raven"),
     "haunted_front_hall_words": prop([], script=F + "front_words"),
     "haunted_front_hall_sideboard": prop(sideboard(), merge=True),
     "haunted_front_hall_urns": prop([], script=F + "front_urns"),

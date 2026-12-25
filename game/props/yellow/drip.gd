@@ -22,11 +22,8 @@ func _ready() -> void:
 static func _make(to: Node3D) -> Node3D:
 	var made := Node3D.new()
 	to.add_child(made)
-	var wall: Array[Vector2] = [Vector2(0, 0.004), Vector2(0.105, 0.004), Vector2(0.14, 0.27), Vector2(0.147, 0.275), Vector2(0.144, 0.268), Vector2(0.108, 0.0), Vector2(0, 0)]
-	wall.reverse()
-	Blocks.add_mesh(made, "Bucket", Shapes.lathe(PackedVector2Array(wall), Blocks.material("#97947f r0.4 m0.6")), Vector3.ZERO)
-	Blocks.add_mesh(made, "Water", Blocks.cylinder_mesh(Vector3(0.23, 0.004, 0.23), "#6e6a48 r0.05 m0.3"), Vector3(0, 0.10, 0))
-	Blocks.add_mesh(made, "Handle", Shapes.tube(PackedVector3Array([Vector3(-0.145, 0.265, 0), Vector3(-0.12, 0.21, 0.09), Vector3(0, 0.185, 0.155), Vector3(0.12, 0.21, 0.09), Vector3(0.145, 0.265, 0)]), 0.004, Blocks.material("#6b685a r0.4 m0.6")), Vector3.ZERO)
+	Blocks.add_mesh(made, "Bucket", YellowProp.shape("desk/bucket"), Vector3.ZERO)
+	Blocks.add_mesh(made, "Water", YellowProp.shape("desk/water"), Vector3.ZERO)
 	return made
 
 

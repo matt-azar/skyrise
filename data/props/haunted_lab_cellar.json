@@ -134,7 +134,7 @@
       {"size": [0.18, 2, 0.42], "at": [0.58, 0, 0.21], "material": "haunted_brick"},
       {"size": [1.34, 0.5, 0.42], "at": [0, 1.99, 0.21], "material": "haunted_brick", "solid": false},
       {"size": [1.44, 0.08, 0.5], "at": [0, 2.47, 0.23], "material": "stone_dark", "radius": 0.015, "solid": false},
-      {"size": [1, 2, 0.02], "at": [0, 0, 0.01], "material": "#060505 r1", "solid": false},
+      {"size": [1, 2, 0.02], "at": [0, 0, 0.0085], "material": "#060505 r1", "solid": false},
       {"size": [1, 2, 0.3], "at": [0, 0, 0.2], "material": "none"},
       {"size": [0.98, 2, 0.41], "at": [0, 0, 0.21], "material": "haunted_brick", "solid": false, "shape": "prism", "points": [[-0.49, 2], [-0.49, 1.78], [-0.466, 1.8449], [-0.3964, 1.9034], [-0.288, 1.9499], [-0.1514, 1.9797], [0, 1.99], [0.1514, 1.9797], [0.288, 1.9499], [0.3964, 1.9034], [0.466, 1.8449], [0.49, 1.78], [0.49, 2]]},
       {"size": [0.5, 1.35, 0.16], "at": [0, 0, 0], "material": "haunted_iron", "radius": 0.007, "solid": false, "shape": "tube", "points": [[-0.25, 1.35, 0.05], [-0.24, 1.1, 0.08], [-0.22, 0.9, 0.06]], "sides": 5},

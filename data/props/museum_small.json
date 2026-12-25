@@ -267,7 +267,7 @@
     ]},
     "museum_small_panel": {"boxes": [
       {"size": [4.8, 3.79, 0.016], "at": [0, 0, 0], "material": "museum_wall", "solid": false},
-      {"size": [4.8, 0.09, 0.04], "at": [0, 0, 0], "material": "museum_walnut", "solid": false}
+      {"size": [4.8, 0.09, 0.04], "at": [0.0015, 0, 0], "material": "museum_walnut", "solid": false}
     ]},
     "museum_small_lintel": {"boxes": [
       {"size": [2.4, 1.19, 0.016], "at": [0, 2.605, 0], "material": "museum_wall", "solid": false}

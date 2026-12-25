@@ -470,7 +470,7 @@ func _follow(delta: float) -> void:
 	if lead.playing: # Held to what is heard, unless the game's clock runs faster than sound, as it does in tests.
 		var heard := lead.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
 		if heard > 0.0 and absf(heard - clock) < 0.3:
-			clock += (heard - clock) * minf(delta * 4.0, 1.0)
+			clock += clampf((heard - clock) * minf(delta * 4.0, 1.0), -delta * 0.25, delta * 0.25)
 		if _checks < 3 and heard > 0.03:
 			_checks += 1
 			_line_up()

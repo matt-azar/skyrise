@@ -169,7 +169,8 @@ func test_moby_library_cetology() -> void:
 	equal(cabinet.shelf, 1, "shelf after moving up one")
 	await key(KEY_SPACE)
 	equal(cabinet.placed.size(), 0, "sperm whales among the octavos")
-	await get_tree().create_timer(1.3).timeout
+	# The cabinet counts real time while the book comes back out.
+	await wait_until(func() -> bool: return Time.get_ticks_msec() / 1000.0 >= cabinet._busy, 90.0, "the cabinet to be ready again")
 	await key(KEY_S)
 	await key(KEY_SPACE)
 	equal(cabinet.placed, [0] as Array[int], "whales after shelving the first")

@@ -24,8 +24,7 @@ func test_hotel_bar_mixes_drinks() -> void:
 
 
 func test_hotel_bar_serves_the_player() -> void:
-	await start_game()
-	await ride_to(22)
+	await start_on(22)
 	var player := game.player
 	var props := game.floors.floor_root.get_node(^"Generated/Props")
 	var bar := props.get_node(^"BarBack") as HotelBarMixer
@@ -74,8 +73,7 @@ func test_hotel_bar_serves_the_player() -> void:
 
 
 func test_hotel_bar_dinner_comes_unseen() -> void:
-	await start_game()
-	await ride_to(22)
+	await start_on(22)
 	var player := game.player
 	var table := game.floors.floor_root.get_node(^"Generated/Props/DiningReserved") as HotelReservedTable
 	player.place(table.to_global(Vector3(0.75, 0.02, -1.3)))

@@ -6,8 +6,7 @@ const LEVEL := 32
 
 
 func _enter(x: float, z: float) -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	_stand(x, z)
 	await physics_frames(20)
 

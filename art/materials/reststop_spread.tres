@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/reststop_jacquard/normal.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/reststop_jacquard/arm.jpg" id="2"]
+
+[resource]
+resource_name = "reststop_spread"
+vertex_color_use_as_albedo = true
+normal_enabled = true
+normal_scale = 1.2
+normal_texture = ExtResource("1")
+roughness_texture = ExtResource("2")
+roughness_texture_channel = 1
+uv1_scale = Vector3(3.5714, 3.5714, 3.5714)
+cull_mode = 2

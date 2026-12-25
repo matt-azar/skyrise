@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a58367a471839d8de74e5bfd14e4c901 as 1513a9a5e110bc4bc3ae8983fbe2c130
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b17_lantern.gd" id="ext_1"]
+
+[node name="B17Lantern" type="StaticBody3D" unique_id=1152722258]
+script = ExtResource("ext_1")

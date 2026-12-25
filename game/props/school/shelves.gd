@@ -9,17 +9,10 @@ const TITLES: Array[String] = ["The Long Hall", "Birds of the Pond", "How a Brid
 @export var levels: Array = [0.1, 0.45, 0.8]
 @export var deep := 0.16
 
-static var _book: ArrayMesh
-
 
 func _ready() -> void:
-	if _book == null:
-		_book = SchoolKit.join([[Blocks.box_mesh(Vector3.ONE, "#ffffff r0.7"), SchoolKit.at(0, 0.5, 0)]])
-	var many := MultiMesh.new()
-	many.transform_format = MultiMesh.TRANSFORM_3D
-	many.use_colors = true
-	many.mesh = _book
 	var places: Array[Transform3D] = []
+	var colors := PackedColorArray()
 	var random := RandomNumberGenerator.new()
 	random.seed = hash(name)
 	for level: Variant in levels:
@@ -32,20 +25,13 @@ func _ready() -> void:
 				continue
 			var lean := -0.16 if random.randf() < 0.05 else 0.0
 			places.append(Transform3D(Basis(Vector3.BACK, lean) * Basis.from_scale(Vector3(thick, tall, 0.17)), Vector3(x + thick / 2.0, float(level), deep - 0.085 - random.randf() * 0.012)))
+			colors.append(Color(COLORS[random.randi() % COLORS.size()]).lightened(random.randf_range(0.08, 0.24)))
 			x += thick + 0.002 + (0.04 if lean != 0.0 else 0.0)
-	many.instance_count = places.size()
-	for i: int in places.size():
-		many.set_instance_transform(i, places[i])
-		many.set_instance_color(i, Color(COLORS[random.randi() % COLORS.size()]).lightened(random.randf_range(-0.05, 0.12)))
-	var node := MultiMeshInstance3D.new()
-	node.multimesh = many
-	var paint := StandardMaterial3D.new()
-	paint.vertex_color_use_as_albedo = true
-	paint.vertex_color_is_srgb = true
-	paint.roughness = 0.7
-	node.material_override = paint
-	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-	add_child(node)
+	var covers := SchoolKit.crowd(self, SchoolKit.shape("furniture/small", "Cover"), places, colors)
+	var pages := SchoolKit.crowd(self, SchoolKit.shape("furniture/small", "Pages"), places)
+	pages.visibility_range_end = 9.0
+	covers.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pages.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var top := float(levels[-1])
 	handle("Take a book", Vector3(wide - 0.04, top + 0.25, 0.1), Vector3(0, (top + 0.35) / 2.0, deep), func(player: Player) -> void:
 		var hands := Hands.of(player)

@@ -420,8 +420,7 @@ func test_basement_deep_cornerstones_open_the_chamber() -> void:
 # ---- Helpers
 
 func _arrive(level := -8) -> void:
-	await start_game()
-	await ride_to(level)
+	await start_on(level)
 	_find()
 
 

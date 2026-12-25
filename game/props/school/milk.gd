@@ -8,9 +8,8 @@ var _open := false
 
 
 func _ready() -> void:
-	_lid = pivot(Vector3(-0.3, 0.92, 0))
-	rounded(Vector3(0.58, 0.03, 0.56), 0.008, Vector3.ZERO, SchoolKit.CHROME, _lid)
-	box(Vector3(0.12, 0.02, 0.03), Vector3(0.2, 0.024, 0), "#2b2924 r0.5", _lid)
+	_lid = pivot(Vector3(-0.29, 0.92, 0))
+	part(SchoolKit.shape("furniture/small", "Lid"), Vector3.ZERO, _lid)
 	var rows: Array[Transform3D] = []
 	for i: int in 20:
 		rows.append(SchoolKit.at(-0.5 + (i % 5) * 0.08, 0.72, -0.15 + (i / 5) * 0.09, Vector3(0, sin(i * 3.0) * 0.1, 0)))
@@ -24,7 +23,7 @@ func _ready() -> void:
 func slide(wide: bool) -> void:
 	_open = wide
 	sound("school_wood_drawer", Vector3(0, 0.92, 0), -10.0, 1.2)
-	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_lid, "position:x", 0.28 if wide else -0.3, 0.35)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_lid, "position:x", 0.27 if wide else -0.29, 0.35)
 
 
 func _carton() -> Held:

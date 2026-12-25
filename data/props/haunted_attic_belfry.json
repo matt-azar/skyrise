@@ -20,7 +20,7 @@
       {"size": [0.18, 0.22, 5.77], "at": [10, 3.38, 11.965], "material": "haunted_wood", "solid": false},
       {"size": [0.1, 0.1, 0.9], "at": [10, 3.02, 9.42], "material": "haunted_wood", "turn": [-45, 0, 0], "solid": false},
       {"size": [0.1, 0.1, 0.9], "at": [10, 3.02, 14.52], "material": "haunted_wood", "turn": [45, 0, 0], "solid": false},
-      {"size": [23.84, 0.18, 0.14], "at": [0, 3.42, 12], "material": "haunted_wood", "solid": false},
+      {"size": [23.84, 0.18, 0.14], "at": [0, 3.4215, 12], "material": "haunted_wood", "solid": false},
       {"size": [0.17, 3.6, 0.17], "at": [-9, 0, 10.4], "material": "haunted_wood"},
       {"size": [0.17, 3.6, 0.17], "at": [-9, 0, 13.6], "material": "haunted_wood"},
       {"size": [0.16, 0.2, 3.2], "at": [-9, 3.2, 12], "material": "haunted_wood", "solid": false},
