@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 6ce5520834ac3d9829be88e84828747a as 2e170dff562f901fb4a3b3ac92731b06
+; built from a4e80745a306e65a518e0f421e47c0d5 as db2eaab205ca774fb97f980f51d45763
 
 [sub_resource type="StandardMaterial3D" id="paint_a94803a57e"]
 resource_name = "#8fa392 r0.5"
@@ -47,7 +47,7 @@ size = Vector3(5.27, 0.089999996, 0.012)
 [node name="MoonSuitsDadoSouth" type="StaticBody3D" unique_id=1210448272]
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.003)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
 mesh = SubResource("box_1")
 
 [node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]

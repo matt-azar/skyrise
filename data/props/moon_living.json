@@ -352,7 +352,7 @@
       {"size": [0.04, 1.15, 0.96], "at": [-1.005, 0, -0.48], "material": "#e9ebe5 r0.45"},
       {"size": [0.04, 1.15, 0.96], "at": [1.005, 0, -0.48], "material": "#e9ebe5 r0.45"},
       {"size": [2.05, 0.03, 0.96], "at": [0, 1.12, -0.48], "material": "#e9ebe5 r0.45"},
-      {"size": [1.98, 1.15, 0.03], "at": [0, 0, -0.955], "material": "#8fa392 r0.5", "solid": false},
+      {"size": [1.98, 1.15, 0.03], "at": [0, 0.0015, -0.955], "material": "#8fa392 r0.5", "solid": false},
       {"size": [0.42, 0.055, 0.003], "at": [-0.62, 0.197, 0.0205], "material": "#d8dad2 r0.5", "solid": false},
       {"size": [1.86, 0.012, 0.012], "at": [0, 0.268, 0.022], "material": "#d2571e r0.5", "solid": false},
       {"size": [1.98, 0.4, 0.92], "at": [0, 0, -0.45], "material": "none"},
@@ -478,7 +478,7 @@
     "moon_living_medicine": {"merge": true, "script": "res://game/props/moon/living_medicine.gd", "boxes": [
       {"size": [0.5, 0.6, 0.015], "at": [0, -0.3, 0.008], "material": "#d8dad2 r0.5", "solid": false},
       {"size": [0.5, 0.015, 0.14], "at": [0, -0.3, 0.07], "material": "#e9ebe5 r0.45", "solid": false},
-      {"size": [0.5, 0.015, 0.14], "at": [0, 0.285, 0.07], "material": "#e9ebe5 r0.45", "solid": false},
+      {"size": [0.5, 0.015, 0.14], "at": [0, 0.2865, 0.07], "material": "#e9ebe5 r0.45", "solid": false},
       {"size": [0.5, 0.01, 0.12], "at": [0, 0.03, 0.065], "material": "#b4b9bb r0.38 m0.75", "solid": false},
       {"size": [0.5, 0.01, 0.12], "at": [0, -0.21, 0.065], "material": "#b4b9bb r0.38 m0.75", "solid": false},
       {"size": [0.015, 0.6, 0.14], "at": [-0.243, -0.3, 0.07], "material": "#e9ebe5 r0.45", "solid": false},

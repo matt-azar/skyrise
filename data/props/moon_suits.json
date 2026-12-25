@@ -8,27 +8,27 @@
       {"size": [0.02, 0.002, 5.3], "at": [0.79, 0.0008, 0], "material": "#4f6256 r0.55", "solid": false}
     ]},
     "moon_suits_dado_south": {"boxes": [
-      {"size": [5.27, 0.88, 0.006], "at": [0, 0, 0.003], "material": "#8fa392 r0.5", "solid": false},
+      {"size": [5.27, 0.88, 0.006], "at": [0, 0, 0.0], "material": "#8fa392 r0.5", "solid": false},
       {"size": [5.27, 0.035, 0.018], "at": [0, 0.88, 0.009], "material": "#b4b9bb r0.38 m0.75", "radius": 0.005, "solid": false},
       {"size": [5.27, 0.09, 0.012], "at": [0, 0, 0.006], "material": "#4f6256 r0.55", "solid": false}
     ]},
     "moon_suits_dado_west": {"boxes": [
-      {"size": [5.45, 0.88, 0.006], "at": [0, 0, 0.003], "material": "#8fa392 r0.5", "solid": false},
+      {"size": [5.45, 0.88, 0.006], "at": [0, 0, 0.0], "material": "#8fa392 r0.5", "solid": false},
       {"size": [5.45, 0.035, 0.018], "at": [0, 0.88, 0.009], "material": "#b4b9bb r0.38 m0.75", "radius": 0.005, "solid": false},
       {"size": [5.45, 0.09, 0.012], "at": [0, 0, 0.006], "material": "#4f6256 r0.55", "solid": false}
     ]},
     "moon_suits_dado_north": {"boxes": [
-      {"size": [3.65, 0.88, 0.006], "at": [0, 0, 0.003], "material": "#8fa392 r0.5", "solid": false},
+      {"size": [3.65, 0.88, 0.006], "at": [0, 0, 0.0], "material": "#8fa392 r0.5", "solid": false},
       {"size": [3.65, 0.035, 0.018], "at": [0, 0.88, 0.009], "material": "#b4b9bb r0.38 m0.75", "radius": 0.005, "solid": false},
       {"size": [3.65, 0.09, 0.012], "at": [0, 0, 0.006], "material": "#4f6256 r0.55", "solid": false}
     ]},
     "moon_suits_dado_works": {"boxes": [
-      {"size": [4.25, 0.88, 0.006], "at": [0, 0, 0.003], "material": "#8fa392 r0.5", "solid": false},
+      {"size": [4.25, 0.88, 0.006], "at": [0, 0, 0.0], "material": "#8fa392 r0.5", "solid": false},
       {"size": [4.25, 0.035, 0.018], "at": [0, 0.88, 0.009], "material": "#b4b9bb r0.38 m0.75", "radius": 0.005, "solid": false},
       {"size": [4.25, 0.09, 0.012], "at": [0, 0, 0.006], "material": "#4f6256 r0.55", "solid": false}
     ]},
     "moon_suits_dado_works_west": {"boxes": [
-      {"size": [7.9, 0.88, 0.006], "at": [0, 0, 0.003], "material": "#8fa392 r0.5", "solid": false},
+      {"size": [7.9, 0.88, 0.006], "at": [0, 0, 0.0], "material": "#8fa392 r0.5", "solid": false},
       {"size": [7.9, 0.035, 0.018], "at": [0, 0.88, 0.009], "material": "#b4b9bb r0.38 m0.75", "radius": 0.005, "solid": false},
       {"size": [7.9, 0.09, 0.012], "at": [0, 0, 0.006], "material": "#4f6256 r0.55", "solid": false}
     ]},
@@ -74,7 +74,7 @@
     ]},
     "moon_suits_rack": {"merge": true, "script": "res://game/props/moon/suits_rack.gd", "boxes": [
       {"size": [5.45, 0.1, 0.42], "at": [0, 0, 0.21], "material": "#4f6256 r0.55", "radius": 0.02},
-      {"size": [5.41, 1, 0.03], "at": [0, 0.1, 0.015], "material": "#8fa392 r0.5", "solid": false},
+      {"size": [5.41, 1, 0.03], "at": [0, 0.1, 0.0135], "material": "#8fa392 r0.5", "solid": false},
       {"size": [5.41, 0.98, 0.03], "at": [0, 1.1, 0.015], "material": "#e9ebe5 r0.5", "solid": false},
       {"size": [5.45, 0.035, 0.4], "at": [0, 2.08, 0.2], "material": "#e9ebe5 r0.5", "radius": 0.012},
       {"size": [5.45, 0.03, 0.012], "at": [0, 2.115, 0.394], "material": "#b4b9bb r0.38 m0.75", "solid": false},
@@ -382,7 +382,7 @@
       {"size": [0.09, 2.6, 0.12], "at": [-1.51, 0, -1.02], "material": "#b4b9bb r0.38 m0.75", "radius": 0.02, "solid": false},
       {"size": [0.09, 2.6, 0.12], "at": [-1.51, 0, 1.02], "material": "#b4b9bb r0.38 m0.75", "radius": 0.02, "solid": false},
       {"size": [0.012, 1, 3.1], "at": [-1.548, 0, 0], "material": "#8fa392 r0.5", "solid": false},
-      {"size": [0.02, 0.05, 3.1], "at": [-1.545, 1, 0], "material": "#d2571e r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.02, 0.05, 3.1], "at": [-1.5465, 1, 0], "material": "#d2571e r0.5", "radius": 0.006, "solid": false},
       {"size": [0.14, 0.92, 1.7], "at": [-1.55, 0, 0], "material": "#d2571e r0.5", "radius": 0.019, "solid": false, "shape": "tube", "points": [[0, 0.92, -0.85], [0.07, 0.92, -0.8], [0.07, 0.92, 0.8], [0, 0.92, 0.85]], "sides": 8},
       {"size": [0.05, 0.34, 0.3], "at": [-1.53, 1.25, -0.5], "material": "#e9ebe5 r0.5", "radius": 0.012, "solid": false},
       {"size": [0.05, 0.34, 0.3], "at": [-1.53, 1.25, 0.5], "material": "#e9ebe5 r0.5", "radius": 0.012, "solid": false},
@@ -391,7 +391,7 @@
       {"size": [0.09, 2.6, 0.12], "at": [1.51, 0, -1.02], "material": "#b4b9bb r0.38 m0.75", "radius": 0.02, "solid": false},
       {"size": [0.09, 2.6, 0.12], "at": [1.51, 0, 1.02], "material": "#b4b9bb r0.38 m0.75", "radius": 0.02, "solid": false},
       {"size": [0.012, 1, 3.1], "at": [1.548, 0, 0], "material": "#8fa392 r0.5", "solid": false},
-      {"size": [0.02, 0.05, 3.1], "at": [1.545, 1, 0], "material": "#d2571e r0.5", "radius": 0.006, "solid": false},
+      {"size": [0.02, 0.05, 3.1], "at": [1.5465, 1, 0], "material": "#d2571e r0.5", "radius": 0.006, "solid": false},
       {"size": [2.95, 0.12, 0.09], "at": [0, 2.48, -1.02], "material": "#b4b9bb r0.38 m0.75", "radius": 0.02, "solid": false},
       {"size": [2.95, 0.12, 0.09], "at": [0, 2.48, 1.02], "material": "#b4b9bb r0.38 m0.75", "radius": 0.02, "solid": false},
       {"size": [2.4, 2.45, 2.8], "at": [0, 0, 0], "material": "#8fa392 r0.5", "radius": 0.035, "solid": false, "shape": "tube", "points": [[-1.2, 2.45, -1.4], [-1.2, 2.45, 1.4]], "sides": 8},
@@ -403,7 +403,7 @@
     "moon_suits_helmet": {"script": "res://game/props/moon/suits_helmet.gd", "boxes": [
     ]},
     "moon_suits_porch": {"merge": true, "script": "res://game/props/moon/suits_porch.gd", "boxes": [
-      {"size": [2.3, 0.06, 1.55], "at": [0, -0.06, 0.775], "material": "#7d8587 r0.7 m0.3"},
+      {"size": [2.3, 0.06, 1.55], "at": [0, -0.06, 0.7765], "material": "#7d8587 r0.7 m0.3"},
       {"size": [2.2, 0.008, 0.012], "at": [0, 0, 0.06], "material": "#8b9194 r0.4 m0.7", "solid": false},
       {"size": [2.2, 0.008, 0.012], "at": [0, 0, 0.135], "material": "#8b9194 r0.4 m0.7", "solid": false},
       {"size": [2.2, 0.008, 0.012], "at": [0, 0, 0.21], "material": "#8b9194 r0.4 m0.7", "solid": false},

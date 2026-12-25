@@ -33,11 +33,13 @@ var _walls: Array[Array] = [] # [the wall, the place on one side, the place on t
 var _blinds: Dictionary[String, Array] = {}
 var _boxes: Dictionary[String, OccluderInstance3D] = {}
 var _count := 0
+var _all := false
 var _elevator: Elevator
 
 
 func _ready() -> void:
 	set_process(false)
+	add_to_group(CctvRecorder.SPARING)
 	for room: Dictionary in Building.read_json(MoonBase.FLOOR).rooms:
 		_make_box(room)
 	FloorManager.when_complete(_start)
@@ -90,6 +92,12 @@ func _exit_tree() -> void:
 	set_process(false)
 
 
+## For the security cameras, which see every room.
+func all_drawn(on: bool) -> void:
+	_all = on
+	look()
+
+
 func _process(_delta: float) -> void:
 	_count += 1
 	if _count % EVERY == 0:
@@ -104,22 +112,21 @@ func look() -> void:
 	var at := camera.global_position
 	var here := base.place_of(at)
 	var seen: Dictionary[String, bool] = {}
-	# While the doors move or are shut, the security cameras may be taking their pictures.
 	var eye := Vector2(at.x - MoonBase.middle.x, at.z - MoonBase.middle.z)
-	if here == CAB and (_elevator == null or not _elevator.is_open()):
+	if _all or here == CAB and (_elevator == null or not _elevator.is_open()):
 		for place: String in _props:
 			seen[place] = true
 	else:
 		seen[here] = true
 		_through(eye, here, 0.0, PI, seen, -1, 0, here == OUT)
 	for wall: Array in _walls:
-		(wall[0] as Node3D).visible = here != OUT or seen.has(wall[1] if wall[1] != OUT else wall[2]) or (wall[2] != OUT and seen.has(wall[2]))
+		(wall[0] as Node3D).visible = _all or here != OUT or seen.has(wall[1] if wall[1] != OUT else wall[2]) or (wall[2] != OUT and seen.has(wall[2]))
 	for place: String in _boxes:
 		_boxes[place].visible = not seen.has(place)
 	for place: String in _blinds:
 		for one: Array in _blinds[place]:
 			var blind: MeshInstance3D = one[0]
-			var hiding := 1.0 - smoothstep(WIDE, WIDE * CLEAR, _fills(eye, one[1], OUT)) if here == OUT else 0.0
+			var hiding := 1.0 - smoothstep(WIDE, WIDE * CLEAR, _fills(eye, one[1], OUT)) if here == OUT and not _all else 0.0
 			blind.visible = hiding > 0.0
 			((blind.mesh as QuadMesh).material as StandardMaterial3D).albedo_color.a = hiding
 	for place: String in _props:
