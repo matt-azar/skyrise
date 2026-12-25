@@ -82,12 +82,8 @@ def desk():
     return prop(p)
 
 
-def chair(color):
-    p = [s(0.44, 0.05, 0.42, 0, 0.42, 0.01, color, r=0.022), s(0.42, 0.3, 0.04, 0, 0.58, -0.225, color, r=0.018, turn=[-9, 0, 0]), hit(0.38, 0.42, 0.38, 0, 0, 0)]
-    for x in (-0.2, 0.2):
-        p.append(tube([[0, 0.012, 0.2], [0, 0.4, 0.17], [0, 0.415, 0.1], [0, 0.415, -0.17], [0, 0.44, -0.2], [0, 0.86, -0.255]], 0.011, CHROME, x))
-        p.append(tube([[0, 0.012, -0.23], [0, 0.415, -0.14]], 0.011, CHROME, x))
-    return prop(p, seats=[{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.95, 0.5]}])
+def chair():
+    return prop([hit(0.38, 0.42, 0.38, 0, 0, 0)], models=[{"scene": "res://art/models/gym_chair/gym_chair.gltf", "at": [0, 0, 0], "only": ["Orange", "Legs"]}], seats=[{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.95, 0.5]}])
 
 
 def speed_drum():
@@ -302,7 +298,7 @@ wprops("gym_ring", {
     "gym_ring_scale": scale(),
     "gym_ring_tape_board": tape_board(),
     "gym_ring_desk": desk(),
-    "gym_ring_chair": chair(ORANGE),
+    "gym_ring_chair": chair(),
     "gym_ring_jar": jar(),
     "gym_ring_stopwatch": prop([cyl(0.062, 0.014, 0, 0, 0, CHROME), cyl(0.056, 0.0152, 0, 0, 0, WHITE), cyl(0.01, 0.014, 0, 0.0, -0.037, CHROME, turn=[90, 0, 0])], script=S + "stopwatch", merge=True),
     "gym_ring_bench_boxing": bench(2.6, VINYL_ORANGE),
@@ -337,7 +333,7 @@ wprops("gym_ring", {
     "gym_ring_lights": prop([], script=S + "lights"),
     "gym_ring_corner_trim": prop([b(0.12, 3.75, 0.12, 0, 0, 0, "gym_wall")]),
     "gym_ring_dimmer": prop([b(0.13, 0.22, 0.012, 0, -0.1, 0.006, WHITE, r=0.005), b(0.136, 0.226, 0.006, 0, -0.103, 0.003, CHROME, r=0.003)], script=S + "dimmer", merge=True),
-})
+}, apart=True)
 
 rx, rz = RING
 UP = 0.518 # The canvas.

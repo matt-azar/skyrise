@@ -264,8 +264,7 @@ func test_the_shops_are_remembered() -> void:
 
 
 func _arrive() -> void:
-	await start_game()
-	await ride_to(LEVEL)
+	await start_on(LEVEL)
 
 
 func _prop(id: String) -> Prop:

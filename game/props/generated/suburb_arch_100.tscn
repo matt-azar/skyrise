@@ -1,0 +1,25 @@
+[gd_scene format=3]
+; built from 584ffd7b284a63b327a37d62fc4b9cf3 as 9a705c355db40a5d9617ca69acf8dc22
+
+[ext_resource type="PackedScene" path="res://art/models/suburb_doors/casing.glb" id="ext_1"]
+
+[node name="SuburbArch100" type="StaticBody3D" unique_id=1540928726]
+
+[node name="Casing0" parent="." unique_id=1353560263 instance=ExtResource("ext_1")]
+
+[node name="arch_95" parent="Casing0" index="0" unique_id=1697126692]
+visible = false
+
+[node name="arch_130" parent="Casing0" index="2" unique_id=170597258]
+visible = false
+
+[node name="arch_150" parent="Casing0" index="3" unique_id=170597324]
+visible = false
+
+[node name="casing" parent="Casing0" index="4" unique_id=1216394286]
+visible = false
+
+[node name="casing_blank" parent="Casing0" index="5" unique_id=1425209333]
+visible = false
+
+[editable path="Casing0"]

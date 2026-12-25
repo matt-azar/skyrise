@@ -127,7 +127,7 @@ for path in sorted(HERE.glob("pier_*.py")):
         parts.setdefault(key, []).extend(items)
     shots += [{**v, "name": f"pier_{area}_{v['name']}"} for v in getattr(module, "VIEWS", [])]
 for area, props in kits.items():
-    wprops(f"pier_{area}", props)
+    wprops(f"pier_{area}", props, apart=True)
 for n, name in enumerate(("Cloud Pier", "The Midway", "Topsy-Turvy Deck", "Starlight Deck")):
     stop(35 + n, name, FLOOR, n)
 wfloor(FLOOR, 3.75, parts.pop("rooms"), parts.pop("walls"), parts.pop("props"), parts.pop("lights"), wells=[well(id, r, 0, 3, RAIL) for id, r in WELLS.items()], faint_light={"color": "#a9b0bf", "energy": 0.15}, **parts)

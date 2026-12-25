@@ -1,0 +1,152 @@
+{
+	"models": [
+		{
+			"model": "p81",
+			"rock": "deep_rock",
+			"second": "reststop_grass",
+			"second_tint": "#59645a",
+			"second_meters": 2.2,
+			"second_depth": 0.4,
+			"meters": 3.4,
+			"depth": 0.9,
+			"bright": 1.0,
+			"shine": 0.05,
+			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
+		},
+		{
+			"model": "p81_low",
+			"rock": "deep_rock",
+			"second": "reststop_grass",
+			"second_tint": "#59645a",
+			"second_meters": 2.2,
+			"second_depth": 0.4,
+			"meters": 3.4,
+			"depth": 0.9,
+			"bright": 1.0,
+			"shine": 0.05,
+			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
+		},
+		{
+			"model": "p81_far",
+			"rock": "deep_rock",
+			"second": "reststop_grass",
+			"second_tint": "#59645a",
+			"second_meters": 7,
+			"second_depth": 0.4,
+			"meters": 9,
+			"depth": 0.7,
+			"bright": 1.0,
+			"shine": 0.05,
+			"shader": "res://game/props/finale/purgatorio/p81_stone.gdshader"
+		}
+	],
+	"above": [
+		"#aebbd0",
+		0.62
+	],
+	"below": [
+		"#7f879c",
+		0.3
+	],
+	"air": "#c4ccd8",
+	"glow": 0.6,
+	"exposure": 1.0,
+	"heavens": {
+		"sea": -60,
+		"high": "#66758d",
+		"middle": "#97a4b7",
+		"low": "#ccd3db",
+		"band": "#fff3e0",
+		"band_bright": 0.42,
+		"band_high": 0.22,
+		"bright": 0.92,
+		"sun_way": [
+			0.66,
+			0.42,
+			-0.62
+		],
+		"sun_color": "#fff4e4",
+		"sun_bright": 0.8,
+		"cirrus": 0.8,
+		"heaps": 0.55,
+		"heaps_high": 0.1,
+		"cloud_light": "#e8ebef",
+		"cloud_shade": "#76849b",
+		"drift": 1.5,
+		"water": "#33475a",
+		"steep": 0.8,
+		"glitter": 1.6,
+		"haze": 0.00045
+	},
+	"heavens_after": {
+		"sea": -60,
+		"high": "#2f64a8",
+		"middle": "#7fb0da",
+		"low": "#ffe2bd",
+		"band": "#ffb469",
+		"band_bright": 0.65,
+		"band_high": 0.16,
+		"bright": 1.0,
+		"sun_way": [
+			0.66,
+			0.42,
+			-0.62
+		],
+		"sun_color": "#ffe6b8",
+		"sun_bright": 1.0,
+		"cirrus": 0.42,
+		"heaps": 0.6,
+		"heaps_high": 0.1,
+		"cloud_light": "#fff2dc",
+		"cloud_shade": "#a393a8",
+		"drift": 1.5,
+		"water": "#0f4a66",
+		"steep": 0.8,
+		"glitter": 1.3,
+		"haze": 0.00022
+	},
+	"light_after": {
+		"key_a": [
+			"#ffd39a",
+			3.3
+		],
+		"key_b": [
+			"#e8b79a",
+			0.5
+		],
+		"above": [
+			"#8fb2e4",
+			0.66
+		],
+		"below": [
+			"#c79a80",
+			0.55
+		],
+		"fog": "#f0d9c0"
+	},
+	"key_a": {
+		"sun": true,
+		"at": [
+			0.66,
+			0.42,
+			-0.62
+		],
+		"color": "#f3f2ee",
+		"energy": 1.7
+	},
+	"key_b": {
+		"sun": true,
+		"at": [
+			0.55,
+			0.75,
+			0.75
+		],
+		"color": "#aab6cc",
+		"energy": 0.4
+	},
+	"fog": {
+		"color": "#c4ccd8",
+		"density": 0.0035,
+		"energy": 1.0
+	}
+}

@@ -24,6 +24,8 @@ const STAND_HEIGHT := 1.8
 const CROUCH_HEIGHT := 1.1
 const EYE_BELOW_TOP := 0.13
 const REACH := 2.2
+const BOWED_EYES := 0.55 # Lower by this, in meters.
+const BOWED_LOOK := -34.0 # The highest a bent back can look, in degrees.
 const MOUSE_RADIANS := 0.0022
 const STICK_RADIANS := 2.6
 const STATION_SECONDS := 0.45
@@ -59,6 +61,8 @@ var gravity := GRAVITY
 var hop := 0.0
 ## Walking speed compared to usual. The finale changes it.
 var pace := 1.0
+## How far a load bends the back, from 0 to 1. Bent, the eyes are lower and only see the ground.
+var bow := 0.0
 ## How soon walking gets up to speed and stops, on the ground and in the air.
 var grip := ACCELERATION
 var air_grip := ACCELERATION
@@ -336,14 +340,15 @@ func _climb_out(way: Vector3) -> bool:
 
 func _look(amount: Vector2) -> void:
 	yaw = wrapf(yaw + amount.x, -PI, PI)
-	pitch = clampf(pitch + amount.y, deg_to_rad(-88), deg_to_rad(88))
+	pitch = clampf(pitch + amount.y, deg_to_rad(-88), deg_to_rad(lerpf(88, BOWED_LOOK, bow)))
 
 
 func _update_camera(delta: float) -> void:
 	var between := _was.lerp(_now, Engine.get_physics_interpolation_fraction())
 	var height := lerpf(STAND_HEIGHT, CROUCH_HEIGHT, _crouch) - EYE_BELOW_TOP
+	height -= bow * BOWED_EYES
 	if Settings.head_bob:
-		height += sin(_bob * TAU / (2.0 * STEP_LENGTH)) * 0.012
+		height += sin(_bob * TAU / (2.0 * STEP_LENGTH)) * lerpf(0.012, 0.035, bow)
 	var eye := Transform3D(Basis.from_euler(Vector3(pitch, yaw, 0)), between + Vector3.UP * height)
 	if seat != null:
 		eye.origin = seat.eye()

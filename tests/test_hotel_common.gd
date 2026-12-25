@@ -3,8 +3,7 @@ extends TestSuite
 
 
 func test_hotel_common_letter_falls_to_the_box() -> void:
-	await start_game()
-	await ride_to(24)
+	await start_on(24)
 	var chute := _prop("Common2Chute")
 	game.player.place(chute.to_global(Vector3(0, 0.02, 1.3)), 0.0, 0.0)
 	await physics_frames(3)
@@ -21,8 +20,7 @@ func test_hotel_common_letter_falls_to_the_box() -> void:
 
 
 func test_hotel_common_shoes_and_false_door() -> void:
-	await start_game()
-	await ride_to(24)
+	await start_on(24)
 	var shoes := _prop("CommonShoes")
 	game.player.place(shoes.to_global(Vector3(0.1, 0.02, 1.1)), 0.0, 0.0)
 	await physics_frames(3)
@@ -39,8 +37,7 @@ func test_hotel_common_shoes_and_false_door() -> void:
 
 
 func test_hotel_common_things_run_and_remember() -> void:
-	await start_game()
-	await ride_to(24)
+	await start_on(24)
 	var vacuum := _prop("CommonVacuum")
 	_named(vacuum, "Switch on the vacuum cleaner").use(game.player)
 	check(vacuum.call(&"capture"), "the vacuum cleaner is not running")

@@ -1,3 +1,4 @@
+class_name HotelShoes
 extends Prop
 ## A pair of shoes left out to be polished. Once they are, their owner takes them
 ## in while nobody is looking and leaves a card.
@@ -69,6 +70,8 @@ func _put(player: Player) -> void:
 
 func _show() -> void:
 	_pair.visible = not taken and not collected
+	if thanked:
+		polish(_pair)
 	_handle.enabled = _pair.visible
 	_handle.collision_layer = Interactable.LAYER if _pair.visible else 0
 	_back.enabled = taken
@@ -85,16 +88,24 @@ func _show() -> void:
 func _make_pair(parent: Node3D) -> Node3D:
 	var pair := pivot(Vector3.ZERO, parent)
 	for side: float in [-1.0, 1.0]:
-		var shoe := pivot(Vector3(side * 0.065, 0, 0), pair)
-		shoe.rotation.y = side * 0.07
-		const HIDE := "#2a130c r0.22"
-		rounded(Vector3(0.082, 0.014, 0.17), 0.007, Vector3(0, 0.007, 0.045), "#0f0c0a r0.6", shoe)
-		rounded(Vector3(0.068, 0.026, 0.07), 0.007, Vector3(0, 0.013, -0.1), "#0f0c0a r0.6", shoe)
-		rounded(Vector3(0.05, 0.012, 0.1), 0.005, Vector3(0, 0.02, -0.04), "#0f0c0a r0.6", shoe)
-		part(Shapes.sphere(Vector3(0.082, 0.068, 0.17), Blocks.material(HIDE), 16), Vector3(0, 0.036, 0.06), shoe)
-		part(Shapes.sphere(Vector3(0.074, 0.1, 0.13), Blocks.material(HIDE), 16), Vector3(0, 0.058, -0.075), shoe)
-		part(Shapes.sphere(Vector3(0.066, 0.075, 0.18), Blocks.material(HIDE), 16), Vector3(0, 0.055, -0.01), shoe).rotation.x = 0.3
-		part(Shapes.sphere(Vector3(0.05, 0.02, 0.085), Blocks.material("#080605 r1"), 12), Vector3(0, 0.102, -0.08), shoe)
-		for lace: int in 3:
-			rounded(Vector3(0.04, 0.004, 0.005), 0.002, Vector3(0, 0.083 + lace * 0.007, 0.022 - lace * 0.02), "#8a6a44 r0.8", shoe)
+		var shoe := (load("res://art/models/derby_shoe/derby_shoe.gltf") as PackedScene).instantiate() as Node3D
+		shoe.position = Vector3(side * 0.068, 0, 0)
+		shoe.rotation.y = -PI / 2.0 + side * 0.07
+		shoe.scale = Vector3(1, 1, side) # One foot is the other's mirror image.
+		pair.add_child(shoe)
+	Blocks.light_from_probes(pair)
 	return pair
+
+
+## Takes the dust off, and leaves the leather dark and bright.
+static func polish(pair: Node3D) -> void:
+	for found: Node in pair.find_children("*", "MeshInstance3D", true, false):
+		var shoe := found as MeshInstance3D
+		for i: int in shoe.mesh.get_surface_count():
+			var leather := shoe.mesh.surface_get_material(i).duplicate() as StandardMaterial3D
+			leather.albedo_color = Color(0.42, 0.3, 0.26)
+			leather.roughness_texture = null
+			leather.metallic_texture = null
+			leather.metallic = 0.0
+			leather.roughness = 0.28
+			shoe.set_surface_override_material(i, leather)

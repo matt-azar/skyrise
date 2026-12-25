@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 8dd4ba6ffe6516d8c666d4f9951ef36a as c3975d5fd3975c397dc25c87aa754ee9
+; built from 08c8285b622c9c682cacb6dc5381fd2e as c3975d5fd3975c397dc25c87aa754ee9
 
 [ext_resource type="Script" path="res://game/props/haunted/table/trap.gd" id="ext_1"]
 

@@ -10,12 +10,7 @@ var _pair: Node3D
 
 func _ready() -> void:
 	_pair = pivot(Vector3.ZERO)
-	for side: float in [-1.0, 1.0]:
-		var one := pivot(Vector3(side * 0.07, 0, 0.01 * side), _pair)
-		one.rotation.y = side * 0.06
-		part(HauntedShapes.sphere(Vector3(0.095, 0.02, 0.26), Blocks.material("#3a2418 r0.9"), 14), Vector3(0, 0.01, 0), one)
-		part(HauntedShapes.sphere(Vector3(0.1, 0.085, 0.15), Blocks.material("haunted_velvet_green"), 16), Vector3(0, 0.032, 0.05), one)
-	fuse(_pair)
+	HauntedProp.bring("clothes_slippers", Vector3.ZERO, _pair)
 	handle("Try on the slippers", Vector3(0.3, 0.14, 0.32), Vector3(0, 0.07, 0), func(_player: Player) -> void:
 		sound("rustle", Vector3.ZERO, -16.0)
 		Captions.say(self, "They are a size too small."), _pair)

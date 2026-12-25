@@ -11,10 +11,7 @@ func _find(kind: String) -> Node:
 
 
 func _go_there() -> void:
-	await start_game()
-	game.elevator.place_at(23)
-	await game.floors.load_floor(23)
-	await physics_frames(3)
+	await start_on(23)
 
 
 func test_blackjack_pays_and_never_ends() -> void:

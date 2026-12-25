@@ -11,7 +11,7 @@ var _out: Dictionary[String, WeakRef] = {}
 
 static func make(room: String) -> Held:
 	var key := Held.new(StringName("reststop_key:" + room), "Key to room " + room, Vector3(0.05, 0.02, 0.15))
-	Blocks.add_mesh(key, "Fob", Shapes.prism(PackedVector2Array([Vector2(0, -0.045), Vector2(0.024, 0), Vector2(0, 0.045), Vector2(-0.024, 0)]), 0.006, Blocks.material("#12807e r0.25")), Vector3(0, 0.01, 0.03)).rotation.x = -PI / 2.0
+	Blocks.add_mesh(key, "Key", RestStopParts.mesh("key", "key"), Vector3.ZERO)
 	var number := Label3D.new()
 	number.text = room
 	number.font = Lettering.font("round")
@@ -21,8 +21,6 @@ static func make(room: String) -> Held:
 	number.position = Vector3(0, 0.0135, 0.03)
 	number.rotation.x = -PI / 2.0
 	key.add_child(number)
-	Blocks.add_mesh(key, "Shaft", Blocks.box_mesh(Vector3(0.006, 0.003, 0.04), "#c8b070 r0.3 m1"), Vector3(0, 0.01, -0.045))
-	Blocks.add_mesh(key, "Bit", Blocks.box_mesh(Vector3(0.012, 0.003, 0.012), "#c8b070 r0.3 m1"), Vector3(0.006, 0.01, -0.06))
 	key.pose = Transform3D(Basis.from_euler(Vector3(1.2, 0.25, 0.1)), Vector3(0.17, -0.17, -0.42))
 	return key
 
@@ -31,8 +29,7 @@ func _ready() -> void:
 	for i: int in ROOMS.size():
 		var room := ROOMS[i]
 		var at := Vector3((i % 4 - 1.5) * 0.15, 0.2 - (i / 4) * 0.24, 0.02)
-		words(room, 0.024, at + Vector3(0, 0.055, 0.002), Color(0.75, 0.8, 0.78), "sign")
-		cylinder(0.004, 0.03, at + Vector3(0, 0.03, 0.012), "chrome").rotation.x = PI / 2.0
+		words(room, 0.022, at + Vector3(0, 0.055, -0.006), Color(0.08, 0.2, 0.2), "sign")
 		_hooks[room] = handle("", Vector3(0.13, 0.19, 0.06), at + Vector3(0, 0, 0.02), _use.bind(room))
 		if room in IN:
 			_hang(room)
@@ -67,7 +64,8 @@ func _use(player: Player, room: String) -> void:
 
 func _hang(room: String) -> void:
 	var key := make(room)
-	key.transform = Transform3D(Basis(Vector3.RIGHT, PI / 2.0), _hooks[room].position + Vector3(0, -0.03, -0.01))
+	(key.get_node(^"Key") as MeshInstance3D).mesh = RestStopParts.mesh("key", "hung")
+	key.transform = Transform3D(Basis(Vector3.RIGHT, PI / 2.0), _hooks[room].position + Vector3(0, -0.006, -0.01))
 	key.rotation.z = 0.06 * sin(float(room.to_int()))
 	add_child(key)
 	_keys[room] = key

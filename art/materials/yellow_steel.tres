@@ -10,4 +10,5 @@ shader_parameter/stains = ExtResource("2")
 shader_parameter/color = Color(0.72, 0.705, 0.64, 1)
 shader_parameter/gloss = 0.65
 shader_parameter/grain = 0
-shader_parameter/dirt = 0.2
+shader_parameter/dirt = 0.06
+shader_parameter/brushed = 1.0

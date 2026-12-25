@@ -30,11 +30,15 @@ func _ready() -> void:
 	var hub := Vector3(size.x * 0.28, size.y - 0.62, -size.z / 2.0 + 0.08)
 	var weld := Office80Weld.new()
 	for side: float in [-1.0, 1.0]:
-		weld.box(Vector3(0.6, 0.06, 0.1), hub + Vector3(0, side * 0.27, 0), AirportKit.STEEL)
-		weld.box(Vector3(0.06, 0.6, 0.1), hub + Vector3(side * 0.27, 0, 0), AirportKit.STEEL)
+		weld.box(Vector3(0.6, 0.06, 0.1), hub + Vector3(0, side * 0.27, 0), AirportKit.STEEL, Vector3.ZERO, 0.012)
+		weld.box(Vector3(0.06, 0.6, 0.1), hub + Vector3(side * 0.27, 0, 0), AirportKit.STEEL, Vector3.ZERO, 0.012)
 	weld.box(Vector3(0.5, 0.5, 0.01), hub + Vector3(0, 0, -0.04), "#0a0b0c r1")
-	for i: int in 7:
-		weld.box(Vector3(0.5, 0.008, 0.008), hub + Vector3(0, -0.21 + i * 0.07, 0.05), AirportKit.STEEL)
+	for i: int in 5: # A wire guard: rings, spokes and a cap.
+		weld.add(Shapes.lathe(PackedVector2Array([Vector2(0.05 + i * 0.045, 0), Vector2(0.053 + i * 0.045, 0.004), Vector2(0.056 + i * 0.045, 0)]), Blocks.material(AirportKit.STEEL), 28), hub + Vector3(0, 0, 0.055 + 0.012 * (1.0 - i / 4.0)), Vector3(90, 0, 0))
+	for i: int in 8:
+		var way := Vector3(cos(TAU * i / 8.0), sin(TAU * i / 8.0), 0)
+		weld.tube(PackedVector3Array([hub + way * 0.03 + Vector3(0, 0, 0.066), hub + way * 0.245 + Vector3(0, 0, 0.052)]), 0.003, AirportKit.STEEL, 5)
+	weld.add(Shapes.lathe(PackedVector2Array([Vector2(0.04, 0), Vector2(0.038, 0.008), Vector2(0, 0.012)]), Blocks.material(AirportKit.STEEL), 20), hub + Vector3(0, 0, 0.064), Vector3(90, 0, 0))
 	part(weld.done(), Vector3.ZERO)
 	_blades = pivot(hub)
 	for i: int in 5:

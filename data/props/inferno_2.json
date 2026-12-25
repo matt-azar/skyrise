@@ -2,6 +2,14 @@
   "$schema": "../schema/props.schema.json",
   "props": {
     "b11_wind": {"script": "res://game/props/finale/inferno/b11_wind.gd", "boxes": [
+    ]},
+    "b11_lovers": {"script": "res://game/props/finale/inferno/b11_lovers.gd", "boxes": [
+    ]},
+    "b11_minos": {"script": "res://game/props/finale/inferno/b11_minos.gd", "boxes": [
+    ]},
+    "b11_book": {"script": "res://game/props/finale/inferno/b11_book.gd", "boxes": [
+    ]},
+    "b11_cloth": {"script": "res://game/props/finale/inferno/b11_cloth.gd", "boxes": [
     ]}
   }
 }

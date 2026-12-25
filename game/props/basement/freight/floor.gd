@@ -5,6 +5,7 @@ extends Prop
 
 const BUILD_NEAR := 27.5
 const PER_FRAME := 3
+const CLOSE := 5.0 # Shelves nearer than this are drawn in full.
 
 var _bays: Array[FreightShelf] = []
 var _player: Player
@@ -14,6 +15,10 @@ var _held: Held
 
 static func of(node: Node) -> FreightFloor:
 	return node.get_tree().get_first_node_in_group(&"freight_floor") as FreightFloor
+
+
+func prepare() -> void: # On the reading thread.
+	FreightThings.models()
 
 
 func _ready() -> void:
@@ -76,6 +81,19 @@ func _stock_near() -> void:
 	for bay: FreightShelf in near.slice(0, PER_FRAME):
 		bay.build()
 	_wait = 0.0 if near.size() > PER_FRAME else 0.5
+	# One in full each time, so that no frame is long.
+	var next: FreightShelf = null
+	var least := CLOSE * CLOSE
+	for bay: FreightShelf in _bays:
+		var far := bay.global_position.distance_squared_to(here)
+		if bay.is_close() and far > CLOSE * CLOSE * 2.0:
+			bay.come_close(false)
+		elif bay.is_built() and not bay.is_close() and far < least:
+			least = far
+			next = bay
+	if next != null:
+		next.come_close(true)
+		_wait = 0.0
 
 
 ## The tag of a thing hangs from it in the hand, and lies beside it on the floor.

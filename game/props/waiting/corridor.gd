@@ -67,6 +67,8 @@ func _look(part_of: int, tint := Color.WHITE) -> ShaderMaterial:
 	made.set_shader_parameter(&"part", part_of)
 	made.set_shader_parameter(&"tint", tint)
 	made.set_shader_parameter(&"base_y", _bases)
+	made.set_shader_parameter(&"plaster_picture", load("res://art/textures/waiting_plaster/color.jpg"))
+	made.set_shader_parameter(&"plaster_bumps", load("res://art/textures/waiting_plaster/normal.jpg"))
 	made.set_shader_parameter(&"floor_picture", load("res://art/textures/waiting_tile/color.jpg"))
 	made.set_shader_parameter(&"ceiling_picture", load("res://art/textures/waiting_ceiling/color.jpg"))
 	made.set_shader_parameter(&"wood_picture", load("res://art/textures/waiting_laminate/color.jpg"))
@@ -114,50 +116,26 @@ func _build_shell() -> void:
 	out.rotation.y = PI
 
 
-## One leaf, standing at x = 0 and facing +z, with its hinge at the left.
-func _leaf_mesh() -> ArrayMesh:
-	var wood := _look(3, Color("6e5135"))
-	var brass := _look(3, Color("b9a67c"))
-	var tool := SurfaceTool.new()
-	var parts: Array = []
-	for box_of: Array in [[Vector3(0.95, 1.06, 0.04), Vector3(0, 0.55, 0)], [Vector3(0.95, 0.12, 0.04), Vector3(0, 2.03, 0)], [Vector3(0.145, 0.9, 0.04), Vector3(-0.4025, 1.52, 0)], [Vector3(0.145, 0.9, 0.04), Vector3(0.4025, 1.52, 0)]]:
-		var mesh := BoxMesh.new()
-		mesh.size = box_of[0]
-		mesh.material = wood
-		parts.append([mesh, Transform3D(Basis.IDENTITY, box_of[1])])
-	for side: float in [-1.0, 1.0]:
-		var knob := SphereMesh.new()
-		knob.radius = 0.03
-		knob.height = 0.05
-		knob.radial_segments = 12
-		knob.rings = 6
-		knob.material = brass
-		parts.append([knob, Transform3D(Basis.IDENTITY, Vector3(0.38, 1.0, side * 0.06))])
-	tool.clear()
-	return WaitingKit.join(parts)
+## A model of the corridor's, in its own light. Each finish has a part of the shader.
+func _lit(mesh: Mesh) -> ArrayMesh:
+	var made := mesh.duplicate() as ArrayMesh
+	for surface: int in made.get_surface_count():
+		var finish := made.surface_get_material(surface).resource_name
+		made.surface_set_material(surface, _look(6 if finish == "waiting_laminate" else 7 if finish.ends_with("m80") else 3))
+	return made
 
 
 func _build_doors() -> void:
-	var leaf := _leaf_mesh()
+	var both := _lit(WaitingKit.model("door", "door"))
 	var pane := SurfaceTool.new()
 	pane.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_sheet(pane, Vector3(-0.33, 1.07, 0.004), Vector3(0.66, 0, 0), Vector3(0, 0.9, 0))
 	pane.set_material(_look(4))
 	var glass := pane.commit()
-	var both := ArrayMesh.new()
-	for source: ArrayMesh in [leaf, glass]:
-		for surface: int in source.get_surface_count():
-			both.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, source.surface_get_arrays(surface))
-			both.surface_set_material(both.get_surface_count() - 1, source.surface_get_material(surface))
-	var frame_parts: Array = []
-	var steel := _look(3, Color("8d897c"))
-	for box_of: Array in [[Vector3(0.07, 2.16, 0.06), Vector3(-0.515, 1.08, 0)], [Vector3(0.07, 2.16, 0.06), Vector3(0.515, 1.08, 0)], [Vector3(1.1, 0.07, 0.06), Vector3(0, 2.135, 0)]]:
-		var mesh := BoxMesh.new()
-		mesh.size = box_of[0]
-		mesh.material = steel
-		frame_parts.append([mesh, Transform3D(Basis.IDENTITY, box_of[1])])
+	both.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, glass.surface_get_arrays(0))
+	both.surface_set_material(both.get_surface_count() - 1, glass.surface_get_material(0))
 	_leaves = _many(both)
-	var frames := _many(WaitingKit.join(frame_parts))
+	var frames := _many(_lit(WaitingKit.model("door/frame", "door_frame")))
 	for bay: int in BAYS:
 		for north: int in 2:
 			var place := _door_place(bay, north)

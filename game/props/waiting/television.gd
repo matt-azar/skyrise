@@ -53,8 +53,7 @@ func _ready() -> void:
 	_music = loop("loop_waiting_hold", Vector3(0, 0.3, 0.4), -20.0, 10.0)
 	_light = lamp(Vector3(-0.08, 0.2, 0.8), Color("d9c9a0"), 0.25, 3.0)
 	# A cord hangs down to where people can reach.
-	cylinder(0.003, 0.42, Vector3(0.26, -0.18, 0.5), "#d9cfb6 r0.7")
-	ball(0.014, Vector3(0.26, -0.4, 0.5), "#c9743a r0.4")
+	part(WaitingKit.model("television/pull", "pull"), Vector3(0.26, 0.02, 0.48))
 	handle("Pull the cord", Vector3(0.6, 0.75, 0.55), Vector3(0, 0.08, 0.36), func(_player: Player) -> void:
 		_choose((channel + 1) % CHANNELS)
 		sound("click", Vector3(0.26, -0.3, 0.5), -8.0, 0.8))

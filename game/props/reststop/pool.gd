@@ -28,32 +28,13 @@ func _ready() -> void:
 	for x: float in [-2.0, 2.0]:
 		_lights.append(lamp(Vector3(x, 0.7, 0), Color("36e0dc"), 1.9, 5.6))
 	_ring = pivot(Vector3(1.2, 0.03, 0.4))
-	var tube_ := TorusMesh.new()
-	tube_.inner_radius = 0.24
-	tube_.outer_radius = 0.46
-	tube_.rings = 32
-	tube_.ring_segments = 14
-	tube_.material = Blocks.material("#e4e8e4 r0.3")
-	part(tube_, Vector3.ZERO, _ring)
-	for i: int in 4:
-		var band := TorusMesh.new()
-		band.inner_radius = 0.105
-		band.outer_radius = 0.118
-		band.rings = 14
-		band.ring_segments = 5
-		band.material = Blocks.material("#d8501c r0.35")
-		var strap := pivot(Vector3.ZERO, _ring)
-		strap.rotation.y = i * PI / 2.0
-		var loop_ := part(band, Vector3(0.35, 0, 0), strap)
-		loop_.rotation.x = PI / 2.0
-		loop_.scale = Vector3(1, 6, 1)
+	part(RestStopParts.mesh("ring", "Ring"), Vector3.ZERO, _ring)
 	_lap = loop("loop_reststop_pool", Vector3.ZERO, -17.0, 13.0)
 	_lap.play()
 	_handle = handle("", Vector3(0.24, 0.3, 0.14), Vector3(4.9, 1.1, 3.35), func(_player: Player) -> void:
 		on = not on
 		sound("reststop_toggle", Vector3(4.9, 1.1, 3.3), -6.0, 0.8)
 		_show())
-	rounded(Vector3(0.12, 0.17, 0.07), 0.01, Vector3(4.9, 1.1, 3.35), "#8a9496 r0.5 m0.6")
 	box(Vector3(0.02, 0.05, 0.03), Vector3(4.9, 1.1, 3.4), "#1a1d1e r0.5")
 	_show()
 

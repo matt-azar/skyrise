@@ -20,19 +20,11 @@ var _time := 0.0
 
 
 func _ready() -> void:
-	var weld := Office80Weld.new()
-	weld.lathe([Vector2(0.2, 0), Vector2(0.2, 0.03), Vector2(0.06, 0.07), Vector2(0.05, 0.3), Vector2(0.045, 1.2), Vector2(0.07, 1.24), Vector2(0, 1.26)], Vector3.ZERO, "#5f676b r0.45 m0.2")
-	part(weld.done(), Vector3.ZERO)
+	part(AirportKit.mesh("machines/machines", "scope_post"), Vector3.ZERO)
 	Blocks.add_shape(self, "Post", Vector3(0.24, 1.6, 0.24), Vector3(0, 0.8, 0))
 	_head = pivot(Vector3(0, 1.4, 0))
-	var top := Office80Weld.new()
-	for side: float in [-1.0, 1.0]:
-		top.lathe([Vector2(0, 0), Vector2(0.045, 0), Vector2(0.05, 0.05), Vector2(0.07, 0.3), Vector2(0.075, 0.38), Vector2(0.06, 0.38), Vector2(0.058, 0.35), Vector2(0, 0.35)], Vector3(side * 0.075, 0.05, 0.12), "#5f676b r0.4 m0.2", Vector3(-90, 0, 0))
-		top.cylinder(0.03, 0.05, Vector3(side * 0.045, 0.05, 0.14), "#141414 r0.7", Vector3(90, 0, 0))
-	top.box(Vector3(0.28, 0.17, 0.2), Vector3(0, 0.01, 0), "#5f676b r0.4 m0.2", Vector3.ZERO, 0.05)
-	top.box(Vector3(0.1, 0.05, 0.006), Vector3(0, -0.03, 0.101), AirportKit.YELLOW)
-	part(top.done(), Vector3.ZERO, _head)
-	words("PAID", 0.03, Vector3(0, -0.03, 0.105), Color("121212"), "sign", _head)
+	part(AirportKit.mesh("machines/machines", "scope_head"), Vector3.ZERO, _head)
+	words("PAID", 0.03, Vector3(0, -0.03, 0.1232), Color("121212"), "sign", _head)
 	_station = station("Look through the telescope", "[WASD]  Turn      [Space]  Closer, wider      [Esc]  Step away",
 			Vector3(0.4, 0.36, 0.5), Vector3(0, 1.43, 0.0), EYES, EYES + Vector3.FORWARD)
 	_station.began.connect(_begin)

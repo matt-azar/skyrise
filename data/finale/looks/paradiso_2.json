@@ -1,0 +1,58 @@
+{
+	"models": [
+		{
+			"model": "d88_shore",
+			"rock": "hotel_marble_white",
+			"shader": "res://game/props/finale/paradiso/d88_stone.gdshader",
+			"solid": true
+		},
+		{
+			"model": "d88_drum",
+			"rock": "hotel_marble_white",
+			"shader": "res://game/props/finale/paradiso/d88_stone.gdshader",
+			"solid": false
+		},
+		{
+			"model": "d88_kneel",
+			"rock": "hotel_marble_white",
+			"shader": "res://game/props/finale/paradiso/d88_stone.gdshader",
+			"solid": true
+		},
+		{
+			"model": "d88_island",
+			"rock": "hotel_marble_white",
+			"shader": "res://game/props/finale/paradiso/d88_stone.gdshader",
+			"solid": true
+		}
+	],
+	"above": [
+		"#9fb2d6",
+		0.36
+	],
+	"below": [
+		"#2c4488",
+		0.3
+	],
+	"air": "#0b1430",
+	"glow": 0.55,
+	"key_a": {
+		"at": [
+			0,
+			27,
+			0
+		],
+		"reach": 60,
+		"color": "#f4efe2",
+		"energy": 1.15
+	},
+	"key_b": {
+		"at": [
+			0,
+			2.4,
+			1.5
+		],
+		"reach": 24,
+		"color": "#ffc677",
+		"energy": 0.8
+	}
+}

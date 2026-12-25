@@ -4,16 +4,15 @@ extends Prop
 
 func _ready() -> void:
 	handle("Take a fortune cookie", Vector3(0.24, 0.26, 0.24), Vector3(0, 0.13, 0), _give)
-	for i: int in 9:
-		_cookie(self).position = Vector3(cos(i * 2.4) * 0.05, 0.03 + i * 0.012, sin(i * 2.4) * 0.05)
+	for i: int in 14:
+		var one := _cookie(self)
+		one.position = Vector3(cos(i * 2.4) * 0.052, 0.024 + i / 5 * 0.032, sin(i * 2.4) * 0.052) * (Vector3(0.3, 1, 0.3) if i % 5 == 4 else Vector3.ONE)
+		one.rotation = Vector3(sin(i * 1.7) * 0.7, i * 1.1, cos(i * 2.9) * 0.7)
 
 
 func _cookie(parent: Node3D) -> Node3D:
 	var root := pivot(Vector3.ZERO, parent)
-	root.rotation = Vector3(randf(), randf() * 6.0, randf())
-	for side: float in [-1.0, 1.0]:
-		var half := part(Shapes.sphere(Vector3(0.032, 0.024, 0.042), Blocks.material("#d8a050 r0.5"), 12), Vector3(side * 0.011, 0, 0), root)
-		half.rotation.z = side * 0.6
+	part(FoodCourt.piece("FortuneCookie"), Vector3.ZERO, root)
 	return root
 
 

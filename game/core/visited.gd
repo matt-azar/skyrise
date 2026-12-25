@@ -5,6 +5,8 @@ class_name Visited
 
 ## Stands in for a name beside the level's number.
 const UNKNOWN := "· · ·"
+## The fact that lists floors by id in the order the player first came to them.
+const ORDER := "floors_in_order"
 
 ## The level whose floor is loaded. It counts as visited before the doors open,
 ## because its own signs are built then.
@@ -18,6 +20,14 @@ static func has(level: int) -> bool:
 ## True once any storey of a floor has been visited.
 static func has_floor(floor_id: String) -> bool:
 	return Building.storeys(floor_id).any(func(stop: Dictionary) -> bool: return has(int(stop.level)))
+
+
+## Notes that the player is on a floor, before that counts as a visit. A save sorts its facts, so
+## only this list keeps the order. Floors visited before there was one are not in it.
+static func remember(floor_id: String) -> void:
+	var order: Array = Facts.value(ORDER, [])
+	if floor_id not in order and not has_floor(floor_id):
+		Facts.put(ORDER, order + [floor_id])
 
 
 ## A stop's name for a list that also shows its number.

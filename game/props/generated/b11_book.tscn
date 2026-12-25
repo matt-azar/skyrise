@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 95d575b0927a1698794184f354fb9668 as 4da725e042fadde1126557914cdcd459
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b11_book.gd" id="ext_1"]
+
+[node name="B11Book" type="StaticBody3D" unique_id=708221059]
+script = ExtResource("ext_1")

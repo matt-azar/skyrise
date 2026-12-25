@@ -95,9 +95,8 @@ func _fill(door: int, inside: Node3D) -> void:
 			var amber := Blocks.material("#a8641c r0.08 a0.8")
 			var clear := Blocks.material("#e4eef2 r0.03 a0.35")
 			OfficeItems.add(inside, Blocks.rounded_mesh(Vector3(0.4, 0.012, 0.24), 0.004, "chrome"), OfficeItems.at(0, 0.008, 0.06))
-			OfficeItems.add(inside, Shapes.lathe(PackedVector2Array([Vector2(0, 0.014), Vector2(0.05, 0.014), Vector2(0.05, 0.07), Vector2(0, 0.07)]), amber), OfficeItems.at(-0.11, 0.006, 0.05))
-			OfficeItems.add(inside, Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.056, 0), Vector2(0.056, 0.12), Vector2(0.02, 0.15), Vector2(0.02, 0.18), Vector2(0.026, 0.185)]), clear), OfficeItems.at(-0.11, 0.014, 0.05))
-			OfficeItems.add(inside, Shapes.sphere(Vector3(0.045, 0.05, 0.045), clear), OfficeItems.at(-0.11, 0.22, 0.05))
+			OfficeItems.add(inside, OfficeItems.model(OfficeItems.FINDS, "Whiskey"), OfficeItems.at(-0.11, 0.014, 0.05)).material_override = amber
+			OfficeItems.add(inside, OfficeItems.model(OfficeItems.FINDS, "Decanter"), OfficeItems.at(-0.11, 0.014, 0.05)).material_override = clear
 			for i: int in 2:
 				_item("whiskey_glass", "glass%d" % i, Vector3(0.03 + i * 0.1, 0.014, 0.07), inside)
 		3:

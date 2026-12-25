@@ -1,44 +1,37 @@
 extends Door
 ## A motel door: turquoise, numbered, and locked unless `room` is empty or the
-## key has been here. `glass` makes it a shop door.
+## key has been here. `glass` makes it a shop door. The leaf, its knob and the
+## frame are models, which tools/reststop/models/doors.py makes.
 
 @export var room := ""
 @export var glass := false
-@export var paint := "reststop_turquoise"
 
 var unlocked := false
 
 
 func _ready() -> void:
 	super()
-	var leaf := _hinge.get_node(^"Leaf") as MeshInstance3D
-	var size := (leaf.mesh as BoxMesh).size
+	var kind := "room"
 	if glass:
-		leaf.hide()
-		var middle := leaf.position
-		for x: float in [-1.0, 1.0]:
-			_bit(Vector3(0.07, size.y, 0.045), middle + Vector3(x * (size.x / 2.0 - 0.035), 0, 0), "#b8c2c4 r0.3 m0.8")
-		for y: float in [-1.0, 1.0]:
-			_bit(Vector3(size.x, 0.1, 0.045), middle + Vector3(0, y * (size.y / 2.0 - 0.05), 0), "#b8c2c4 r0.3 m0.8")
-		_bit(Vector3(size.x, 0.05, 0.05), middle + Vector3(0, -0.05, 0), "#b8c2c4 r0.3 m0.8")
-		_bit(Vector3(size.x - 0.14, size.y - 0.2, 0.012), middle, "glass")
-	else:
-		leaf.mesh = Blocks.box_mesh(size, paint)
-		if not room.is_empty():
-			var plate := Label3D.new()
-			plate.text = room
-			plate.font = Lettering.font("round")
-			plate.font_size = 64
-			plate.pixel_size = 0.13 / 64.0
-			plate.outline_size = 0
-			plate.modulate = Color(0.85, 0.88, 0.86)
-			plate.shaded = true
-			plate.position = Vector3(width / 2.0, 1.62, THICKNESS / 2.0 + 0.004)
-			plate.double_sided = false
-			_hinge.add_child(plate)
-			var bolt := _bit(Vector3(0.05, 0.05, 0.02), Vector3(width - 0.1, 1.17, THICKNESS / 2.0 + 0.01), "chrome")
-			bolt.name = "Lock"
-	Blocks.light_from_probes(_hinge)
+		kind = "shop" if width > 0.97 else "glass"
+		_dress(_hinge, kind + "_pane")
+	_dress(_hinge, kind)
+	_dress(self, kind + "_frame")
+	for plain: Node in _hinge.find_children("*", "MeshInstance3D", false, false):
+		if plain.name.begins_with("Leaf") or plain.name.begins_with("Handle") or (plain as MeshInstance3D).mesh is BoxMesh:
+			(plain as MeshInstance3D).hide()
+	if not glass and not room.is_empty():
+		var plate := Label3D.new()
+		plate.text = room
+		plate.font = Lettering.font("round")
+		plate.font_size = 64
+		plate.pixel_size = 0.11 / 64.0
+		plate.outline_size = 0
+		plate.modulate = Color(0.05, 0.22, 0.22)
+		plate.shaded = true
+		plate.position = Vector3(width / 2.0, 1.62, 0.0292)
+		plate.double_sided = false
+		_hinge.add_child(plate)
 	RestStop.of(self).changed.connect(func(key: StringName) -> void:
 		if key == &"quarters":
 			return
@@ -81,5 +74,6 @@ func _show() -> void:
 		_handle.prompt = "Room " + room
 
 
-func _bit(size: Vector3, at: Vector3, material: String) -> MeshInstance3D:
-	return Blocks.add_mesh(_hinge, "Bit", Blocks.box_mesh(size, material), at)
+func _dress(parent: Node3D, part: String) -> void:
+	var shown := Blocks.add_mesh(parent, part.to_pascal_case(), RestStopParts.mesh("doors", part), Vector3.ZERO)
+	shown.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC

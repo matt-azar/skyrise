@@ -53,6 +53,7 @@ func _process(delta: float) -> void:
 	var held := Hands.carried(self)
 	if held != null and held.id == &"shoes":
 		held.data["shined"] = true
+		HotelShoes.polish(held)
 		held.title = "Polished shoes"
 		Captions.say(self, "The shoes are polished.")
 		var player := get_tree().get_first_node_in_group(&"player") as Player

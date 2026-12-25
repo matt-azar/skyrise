@@ -97,7 +97,7 @@
     ]},
     "gym_ring_bag_rail": {"merge": true, "boxes": [
       {"size": [0.1, 0.09, 5.6], "at": [0, 3.655, 0], "material": "#1c2b4a r0.6", "solid": false},
-      {"size": [0.13, 0.014, 5.6], "at": [0, 3.645, 0], "material": "#e4572e r0.5", "solid": false},
+      {"size": [0.13, 0.014, 5.6], "at": [0, 3.645, 0.0015], "material": "#e4572e r0.5", "solid": false},
       {"size": [0.16, 0.03, 0.16], "at": [0, 3.625, -1.9], "material": "chrome", "radius": 0.008, "solid": false},
       {"size": [0.04, 0.03, 0.04], "at": [0, 3.6, -1.9], "material": "chrome", "solid": false, "shape": "cylinder"},
       {"size": [0.16, 0.03, 0.16], "at": [0, 3.625, 0], "material": "chrome", "radius": 0.008, "solid": false},
@@ -151,7 +151,7 @@
     ]},
     "gym_ring_tape_board": {"merge": true, "script": "res://game/props/gym/ring_tape.gd", "boxes": [
       {"size": [1, 1.3, 0.02], "at": [0, -0.65, 0], "material": "#f1ece0 r0.7", "radius": 0.008, "solid": false},
-      {"size": [1, 0.22, 0.026], "at": [0, 0.42, 0], "material": "#1c2b4a r0.6", "radius": 0.008, "solid": false},
+      {"size": [1, 0.22, 0.026], "at": [0.0015, 0.42, 0], "material": "#1c2b4a r0.6", "radius": 0.008, "solid": false},
       {"size": [1, 0.02, 0.026], "at": [0, 0.395, 0], "material": "#e4572e r0.5", "solid": false},
       {"size": [0.9, 0.003, 0.0225], "at": [0, 0.268, 0], "material": "#1c2b4a r0.6", "solid": false},
       {"size": [0.9, 0.003, 0.0225], "at": [0, 0.133, 0], "material": "#1c2b4a r0.6", "solid": false},
@@ -181,14 +181,8 @@
       {"size": [0.3, 0.03, 0.2], "at": [0.46, 0.735, -0.15], "material": "#f1ece0 r0.7", "radius": 0.012, "solid": false},
       {"size": [0.3, 0.03, 0.196], "at": [0.46, 0.762, -0.15], "material": "#e4572e r0.5", "radius": 0.012, "solid": false}
     ]},
-    "gym_ring_chair": {"merge": true, "seats": [{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.95, 0.5]}], "boxes": [
-      {"size": [0.44, 0.05, 0.42], "at": [0, 0.42, 0.01], "material": "#e4572e r0.5", "radius": 0.022},
-      {"size": [0.42, 0.3, 0.04], "at": [0, 0.58, -0.225], "material": "#e4572e r0.5", "radius": 0.018, "turn": [-9, 0, 0]},
-      {"size": [0.38, 0.42, 0.38], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.01, 0.86, 0.51], "at": [-0.2, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.012, 0.2], [0, 0.4, 0.17], [0, 0.415, 0.1], [0, 0.415, -0.17], [0, 0.44, -0.2], [0, 0.86, -0.255]], "sides": 8},
-      {"size": [0.01, 0.415, 0.46], "at": [-0.2, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.012, -0.23], [0, 0.415, -0.14]], "sides": 8},
-      {"size": [0.01, 0.86, 0.51], "at": [0.2, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.012, 0.2], [0, 0.4, 0.17], [0, 0.415, 0.1], [0, 0.415, -0.17], [0, 0.44, -0.2], [0, 0.86, -0.255]], "sides": 8},
-      {"size": [0.01, 0.415, 0.46], "at": [0.2, 0, 0], "material": "chrome", "radius": 0.011, "solid": false, "shape": "tube", "points": [[0, 0.012, -0.23], [0, 0.415, -0.14]], "sides": 8}
+    "gym_ring_chair": {"models": [{"scene": "res://art/models/gym_chair/gym_chair.gltf", "at": [0, 0, 0], "only": ["Orange", "Legs"]}], "seats": [{"at": [0, 0.47, 0.02], "yaw": 0, "size": [0.5, 0.95, 0.5]}], "boxes": [
+      {"size": [0.38, 0.42, 0.38], "at": [0, 0, 0], "material": "none"}
     ]},
     "gym_ring_jar": {"script": "res://game/props/gym/ring_jar.gd", "boxes": [
       {"size": [0.112, 0.17, 0.112], "at": [0, 0, 0], "material": "#cfe3ea r0.08 a0.28", "solid": false, "shape": "lathe", "points": [[0, 0], [0.052, 0], [0.056, 0.012], [0.056, 0.13], [0.046, 0.155], [0.046, 0.17]], "sides": 28},
@@ -438,7 +432,7 @@
     ]},
     "gym_ring_dimmer": {"merge": true, "script": "res://game/props/gym/ring_dimmer.gd", "boxes": [
       {"size": [0.13, 0.22, 0.012], "at": [0, -0.1, 0.006], "material": "#f1ece0 r0.7", "radius": 0.005, "solid": false},
-      {"size": [0.136, 0.226, 0.006], "at": [0, -0.103, 0.003], "material": "chrome", "radius": 0.003, "solid": false}
+      {"size": [0.136, 0.226, 0.006], "at": [0, -0.103, 0.0015], "material": "chrome", "radius": 0.003, "solid": false}
     ]}
   }
 }

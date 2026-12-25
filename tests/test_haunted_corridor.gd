@@ -255,8 +255,7 @@ func _x() -> float:
 
 
 func _go_to(id: String, spot: Vector3) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(67)
+	await start_on(67)
 	var prop := _prop(id)
 	if prop != null:
 		game.player.place(Vector3(prop.global_position.x, Building.elevation(67) + 0.02, prop.global_position.z) + prop.global_basis * spot, prop.global_rotation.y)

@@ -26,19 +26,8 @@ func _ready() -> void:
 		if picked >= 0 and picked < LOST.size():
 			report(picked))
 	# A pad of forms, a pen on a chain, a tray.
-	box(Vector3(0.22, 0.02, 0.29), Vector3(-0.2, 1.06, 0.05), "#ece6d2 r0.85")
-	for i: int in 6:
-		box(Vector3(0.17, 0.0006, 0.003), Vector3(-0.2, 1.0705, -0.03 + i * 0.03), "#5a6a78")
-	words("REPORT OF LOSS", 0.018, Vector3(-0.2, 1.0712, -0.065), Color("7a2f2a"), "sign").rotation.x = -PI / 2.0
-	var pen := cylinder(0.004, 0.13, Vector3(-0.05, 1.056, 0.08), "#16181b r0.3")
-	pen.rotation = Vector3(PI / 2.0, 0.4, 0)
-	tube([Vector3(-0.03, 1.056, 0.02), Vector3(0.02, 1.053, -0.05), Vector3(0.0, 1.053, -0.12)], 0.002, AirportKit.STEEL)
-	var weld := Office80Weld.new()
-	weld.box(Vector3(0.46, 0.012, 0.34), TRAY + Vector3(0, -0.004, 0), AirportKit.STEEL)
-	for side: float in [-1.0, 1.0]:
-		weld.box(Vector3(0.46, 0.04, 0.012), TRAY + Vector3(0, 0.014, side * 0.165), AirportKit.STEEL)
-		weld.box(Vector3(0.012, 0.04, 0.34), TRAY + Vector3(side * 0.225, 0.014, 0), AirportKit.STEEL)
-	part(weld.done(), Vector3.ZERO)
+	part(AirportKit.mesh("desks/desk_things", "lost"), Vector3.ZERO)
+	words("REPORT OF LOSS", 0.018, Vector3(-0.2, 1.0692, -0.062), Color("7a2f2a"), "sign").rotation.x = -PI / 2.0
 	_slip = pivot(TRAY + Vector3(0.12, 0.006, 0.1))
 	box(Vector3(0.1, 0.001, 0.06), Vector3.ZERO, "#f4b80c r0.8", _slip)
 	words("FOUND", 0.02, Vector3(0, 0.0012, 0), Color("121212"), "sign", _slip).rotation.x = -PI / 2.0

@@ -6,6 +6,7 @@ uniform vec3 color : source_color = vec3(0.4);
 uniform float bright = 1.0;
 uniform float thick = 0.5;
 uniform float seed = 0.0;
+uniform float wide = 9.0; // How many banks lie side by side in it.
 uniform sampler2D depths : hint_depth_texture, filter_linear;
 
 float grain(vec2 p) {
@@ -19,11 +20,12 @@ float cloud(vec2 p) {
 }
 
 void fragment() {
-	vec2 p = UV * vec2(9.0, 1.6) + seed;
+	vec2 p = UV * vec2(wide, 1.6) + seed;
 	float drift = TIME * 0.035;
 	float body = cloud(p + vec2(drift, 0.0) + cloud(p * 1.7 - drift) * 0.8) * 0.6 + cloud(p * 2.6 + vec2(-drift * 1.6, drift)) * 0.28 + cloud(p * 6.0 + drift * 2.0) * 0.12;
 	float side = smoothstep(0.0, 0.18, UV.x) * smoothstep(1.0, 0.82, UV.x);
-	float high = smoothstep(0.0, 0.6, UV.y) * smoothstep(1.0, 0.7, UV.y); // Thickest a little over the water.
+	float rises = UV.y + (cloud(p * vec2(1.3, 0.0) + drift) - 0.5) * 0.55 + (cloud(p * vec2(4.0, 1.5) - drift) - 0.5) * 0.3;
+	float high = smoothstep(0.1, 0.85, rises) * smoothstep(1.0, 0.7, UV.y); // Thickest a little over the water.
 	vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depths, SCREEN_UV).r, 1.0);
 	float room = -behind.z / behind.w + VERTEX.z;
 	ALBEDO = color * bright * (0.7 + 0.6 * body);

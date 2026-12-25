@@ -1,5 +1,17 @@
 {
   "$schema": "../schema/props.schema.json",
   "props": {
+    "d87_moon": {"script": "res://game/props/finale/paradiso/d87_moon.gd", "boxes": [
+    ]},
+    "d87_scene": {"script": "res://game/props/finale/paradiso/d87_scene.gd", "boxes": [
+    ]},
+    "d87_beads": {"script": "res://game/props/finale/paradiso/d87_beads.gd", "boxes": [
+    ]},
+    "d87_sisters": {"script": "res://game/props/finale/paradiso/d87_sisters.gd", "boxes": [
+    ]},
+    "d87_ribbon": {"script": "res://game/props/finale/paradiso/d87_ribbon.gd", "boxes": [
+    ]},
+    "d87_mirrors": {"script": "res://game/props/finale/paradiso/d87_mirrors.gd", "boxes": [
+    ]}
   }
 }

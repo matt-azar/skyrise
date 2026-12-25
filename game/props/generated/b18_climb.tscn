@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 675f5d676ae63368a835b88d0e073a80 as 6ad929ddb13effb7f2a4174a4004ac29
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b18_climb.gd" id="ext_1"]
+
+[node name="B18Climb" type="StaticBody3D" unique_id=23994310]
+script = ExtResource("ext_1")

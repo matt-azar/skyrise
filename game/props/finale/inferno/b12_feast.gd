@@ -1,10 +1,10 @@
 class_name B12Feast
 extends Prop
-## What is left of a table in the mud, carved of one stone. The cup is loose. Set upright, it
+## What is left of a table in the mud, carved of one stone with all that was on it (tools/finale/b12_feast.py). The cup is loose. Set upright, it
 ## fills with rain, slowly, and can be poured out again.
 
 const FILLS := 50.0 ## Seconds.
-const CUP := Vector3(0.3, -0.012, -0.12)
+const CUP := Vector3(-0.02, 0.0, 0.12)
 const DEEP := 0.085
 
 var full := 0.0
@@ -18,20 +18,23 @@ var _pouring := false
 
 func _ready() -> void:
 	var field := B12Field.of()
-	position.y += field.height(position.x, position.z) + 0.42
-	rotation += Vector3(0.07, 0, -0.13)
+	position.y += field.height(position.x, position.z) + 0.44
+	rotation += Vector3(0.09, 0, -0.05)
 	var scene := (load("res://art/models/finale_rock/b12_feast.glb") as PackedScene).instantiate()
 	var table := part((scene.get_node(^"part") as MeshInstance3D).mesh, Vector3.ZERO)
 	scene.free()
-	var stone := B12Weather.stone(Color("#8a7d68"), FloorManager.containing(self).global_position.y, 0.9)
+	var stone := B12Weather.stone(Color("#8f8163"), position.y + FloorManager.containing(self).global_position.y - 0.45, 0.5)
+	stone.set_shader_parameter(&"gloss", 1.5)
 	stone.set_shader_parameter(&"seen", Vector2(0.7, 0.9))
 	table.material_override = stone
-	var solid := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = Vector3(2.3, 0.8, 1.3)
-	solid.shape = shape
-	solid.position = Vector3(0, -0.38, 0)
-	add_child(solid)
+	for half: Array in [[Vector3(1.86, 0.8, 1.2), Vector3(-0.57, -0.4, 0), 0.0], [Vector3(1.14, 0.8, 1.2), Vector3(0.93, -0.46, 0), -0.115]]:
+		var solid := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = half[0]
+		solid.shape = shape
+		solid.position = half[1]
+		solid.rotation.z = half[2]
+		add_child(solid)
 	_cup = pivot(CUP)
 	var pewter := B12Weather.stone(Color("#77726a"), -100.0, 0.0)
 	pewter.set_shader_parameter(&"rim", 0.3)

@@ -5,10 +5,7 @@ const GROUND := 72.0
 
 
 func _enter(level := 19) -> GymPool:
-	await start_game()
-	await game.floors.load_floor(level)
-	game.elevator.place_at(level)
-	await physics_frames(3)
+	await start_on(level)
 	var pool := GymPool.of(game)
 	check(pool != null, "no pool")
 	return pool

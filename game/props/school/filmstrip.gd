@@ -5,7 +5,7 @@ extends Prop
 ## The origin is on top of the cart. It throws its picture toward -Z.
 
 const FRAMES: Array[String] = ["film_title", "film_tim", "film_leaving", "film_waits", "film_count", "film_bedtime", "film_door", "film_still", "film_coat", "film_later", "film_last", "film_talk", "film_tim_far", "film_end"]
-const PLATTER := Vector3(-0.27, 0.1, 0.02)
+const PLATTER := Vector3(-0.27, 0.09, 0.02)
 const KNOB := Vector3(0.31, 0.16, 0.06)
 
 @export var screen := Vector3(0, 0.9, -3.0)
@@ -41,16 +41,11 @@ func _ready() -> void:
 			if frame == 0:
 				_voice.line = "")
 	_platter = pivot(PLATTER)
-	cylinder(0.125, 0.012, Vector3(0, 0.006, 0), "#2a2b2c r0.5", _platter)
-	cylinder(0.12, 0.004, Vector3(0, 0.014, 0), "#121213 r0.25", _platter)
-	cylinder(0.042, 0.005, Vector3(0, 0.0145, 0), "#b8602e r0.6", _platter)
-	box(Vector3(0.03, 0.001, 0.008), Vector3(0.02, 0.0176, 0), "#efe3c4 r0.7", _platter)
+	part(SchoolKit.shape("machines/machines", "Platter"), Vector3.ZERO, _platter)
 	_arm = pivot(PLATTER + Vector3(0.155, 0.045, -0.1))
-	tube([Vector3.ZERO, Vector3(0, 0.004, 0.13), Vector3(-0.02, -0.012, 0.17)], 0.004, SchoolKit.CHROME, _arm)
-	cylinder(0.014, 0.04, Vector3(0, -0.015, 0), SchoolKit.STEEL, _arm)
+	part(SchoolKit.shape("machines/machines", "Arm"), Vector3.ZERO, _arm)
 	_knob = pivot(KNOB)
-	cylinder(0.026, 0.03, Vector3.ZERO, "#1a1b1c r0.4", _knob).rotation.z = PI / 2.0
-	box(Vector3(0.034, 0.008, 0.044), Vector3(0.004, 0, 0), "#d8d2c2 r0.4", _knob)
+	part(SchoolKit.shape("machines/machines", "Knob"), Vector3.ZERO, _knob)
 	_start = handle("Start the record", Vector3(0.36, 0.2, 0.36), PLATTER + Vector3(0, 0.03, 0), func(_player: Player) -> void: start(not running))
 	handle("Turn the knob", Vector3(0.12, 0.14, 0.16), KNOB, func(_player: Player) -> void: turn())
 	_show()

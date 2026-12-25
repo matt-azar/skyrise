@@ -82,19 +82,6 @@ def lilies(count, x, y, z, seed, spread=.2, tall=.42):
     return parts
 
 
-def wreath(r, seed=2, mat=LEAF):
-    """Flat against a wall, its middle at the origin."""
-    dice, parts = random.Random(seed), [tube([[r * math.cos(a), r * math.sin(a) + r, 0] for a in [math.tau * i / 20 for i in range(21)]], .03, "#2c3626 r0.9", 0, -r, .035, sides=6)]
-    for i in range(34):
-        a = math.tau * i / 34 + dice.uniform(-.06, .06)
-        out = r + dice.uniform(-.035, .045)
-        parts.append(sph(.034, .1, .02, out * math.cos(a), out * math.sin(a) - .05, .055 + dice.uniform(0, .025), mat, sides=6) | {"turn": [0, 0, rn(math.degrees(a) + dice.uniform(-50, 50))]})
-    for way in (-1, 1):
-        parts.append(prism([[0, .3], [way * .02, .3], [way * .1, .02], [way * .05, 0], [0, .25]], .006, 0, -r - .28, .08, BLACK))
-        parts.append(sph(.12, .07, .04, way * .06, -r - .02, .08, BLACK, sides=8))
-    return parts
-
-
 def cobweb(size=.5):
     """For a corner: the origin is where the two walls and the ceiling meet, and it spreads along +X and down."""
     thread, spokes, parts = "#c9c9c4 r1 a0.22", [], []
@@ -267,7 +254,7 @@ K = "haunted_trade_"
 PROPS = {
     K + "pew": pew(), K + "candelabrum": candelabrum(), K + "lilies": stand_of_lilies(3), K + "lilies_old": stand_of_lilies(11), K + "easel": easel(),
     K + "lectern": lectern(), K + "organ": organ(), K + "lancet": lancet(), K + "hymn_board": hymn_board(), K + "bell_rope": rope_corner(), K + "tablet": tablet(.8, .62),
-    K + "fans": fans(), K + "wax_flowers": wax_flowers(), K + "crepe": crepe(2.4), K + "cobweb": cobweb(), K + "wreath": prop(wreath(.24), merge=True),
+    K + "fans": fans(), K + "wax_flowers": wax_flowers(), K + "crepe": crepe(2.4), K + "cobweb": cobweb(), K + "wreath": prop([], models=[model("haunted_wreath", scale=.9)]),
     K + "curtains_black": curtains(BLACK, 1), K + "curtains_plum": curtains(PLUM, 4),
     K + "runner": rug(1.35, 6.4, PLUM, BLACK), K + "rug": rug(3.4, 2.2, "#3c2030 r0.95", BLACK),
     K + "chandelier": prop([cyl(.02, .1, 0, 3.6, 0, IRON), sph(.09, .16, .09, 0, 2.86, 0, "#ffb060 g3.0")], models=[model("lantern_chandelier_01", 0, 3.62, 0, scale=1.25)]),

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from bda0959a026568b6e76fed518f71336a as aab680c33cbcb979c07a5e68ba9682f0
+
+[ext_resource type="Script" path="res://game/props/finale/inferno/b15_pushed.gd" id="ext_1"]
+
+[node name="B15Pushed" type="StaticBody3D" unique_id=1732163141]
+script = ExtResource("ext_1")

@@ -121,7 +121,7 @@ FIGURES = {
     "b13_fortune": {"body": {"sex": "female", "height": 1.72, "weight": 0.1}, "hair": True, "pose": {"bend": (-3, 0, 4), "head": (12, 10, 4), "arm_l": ((0.95, 0.25, 0.1), (0.75, 0.75, 0.1)), "arm_r": ((-0.95, -0.15, 0.1), (-0.85, -0.45, 0.2)), "hand_l": (0.3, 1, 0.1), "hand_r": (-0.8, -0.2, 0.4), "curl_l": 0.3, "curl_r": 0.3,
                     "leg_l": ((0.12, -1, 0.22), (0.02, -1, -0.25)), "leg_r": ((-0.07, -1, 0), (0, -1, -0.05))}, "cloth": {"kind": "cloak", "length": 1.6, "collar": 0.1, "wind": (1.5, 0, 0)}, "add": [crown], "faces": 14000},
     # On the wheel. The one on top, enthroned.
-    "b13_king": {"body": {"old": 0.5, "weight": 0.2}, "hair": True, "pose": {"bend": (-2, 0, 0), "head": (4, 0, 0), "arm_l": ((0.45, -0.8, 0.4), (0.35, 0.35, 0.85)), "arm_r": ((-0.5, -0.7, 0.4), (-0.25, 0.75, 0.6)), "curl_r": 1.0, "curl_l": 0.4,
+    "b13_king": {"body": {"old": 0.5, "weight": 0.2}, "hair": "cropped", "pose": {"bend": (-2, 0, 0), "head": (4, 0, 0), "arm_l": ((0.45, -0.8, 0.4), (0.35, 0.35, 0.85)), "arm_r": ((-0.5, -0.7, 0.4), (-0.25, 0.75, 0.6)), "curl_r": 1.0, "curl_l": 0.4,
                  "leg_l": ((0.3, -0.12, 1), (0.05, -1, 0.05)), "leg_r": ((-0.3, -0.12, 1), (-0.05, -1, 0.1)), "foot_l": (0.2, -0.1, 1), "foot_r": (-0.2, -0.1, 1)}, "cloth": {"kind": "cloak", "length": 1.3, "open": 0.35}, "add": [crown, orb, seat], "faces": 8000},
     # Climbing: he faces the rim, and his head is the way it turns.
     "b13_climber": {"body": {"muscle": 0.5}, "hair": True, "stand": False, "pose": {"bend": (6, 0, 6), "head": (-28, 0, 0), "arm_l": ((0.35, 1, 0.35), (-0.05, 0.9, 0.6)), "arm_r": ((-0.4, 0.45, 0.85), (0.05, 0.75, 0.65)), "curl_l": 0.7, "curl_r": 0.7,

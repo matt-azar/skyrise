@@ -3,8 +3,7 @@ extends TestSuite
 
 
 func _enter() -> void:
-	await start_game()
-	await ride_to(18)
+	await start_on(18)
 
 
 func _thing(id: String) -> Prop:

@@ -111,8 +111,7 @@ func test_hall_things_answer() -> void:
 
 
 func _arrive(at: Vector3, yaw: float) -> void:
-	await start_game()
-	await game.floors.load_floor(HALL)
+	await start_on(HALL)
 	game.player.place(Vector3(at.x, _ground(), at.z), yaw, 0.0)
 	await physics_frames(5)
 

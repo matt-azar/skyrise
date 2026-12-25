@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from d2f197d2fe72988f8ec1847448979ada as 21c6b5bf3938799df0ca95e52e977153
+; built from 3b4d94224ff2f161304e916c2319b98f as 1aaafb370bd3d3258cf1cbbb6219af2f
 
 [ext_resource type="Material" path="res://art/materials/hotel_gold.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/hotel_kitchen_tile.tres" id="ext_2"]
@@ -12,7 +12,7 @@ roughness = 0.3
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(74, 58)
 _surfaces = [{
-"aabb": AABB(-0.28, 0, 0, 0.56, 3.5, 0.03),
+"aabb": AABB(-0.2785, 0, -0.0045, 0.56, 3.5, 0.03),
 "attribute_data": PackedByteArray("MEV+P/c0Aj8wRX4/uaeRPsln3Tv3NAI/yWfdO7mnkT4wRX4/yz0NPDBFfj9HWG4+yWfdO8s9DTzJZ907R1huPsln3Tux3BM/yWfdO8JyDz8wRX4/sdwTPzBFfj/Ccg8/MEV+P3waIT8wRX4/aoQlP8ln3Tt8GiE/yWfdO2qEJT+myOc+Cct9P33WjT4Jy30/psjnPhpheT991o0+GmF5P5HPOj4Jy30/yWfdOwnLfT+Rzzo+GmF5P8ln3TsaYXk/"),
 "format": 34359742503,
 "index_count": 36,
@@ -21,7 +21,7 @@ _surfaces = [{
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("KVyPvgAAYECPwvU8KVyPPgAAYECPwvU8KVyPvgAAAACPwvU8KVyPPgAAAACPwvU8KVyPPgAAYEAAAAAAKVyPvgAAYEAAAAAAKVyPPgAAAAAAAAAAKVyPvgAAAAAAAAAAKVyPPgAAYECPwvU8KVyPPgAAYEAAAAAAKVyPPgAAAACPwvU8KVyPPgAAAAAAAAAAKVyPvgAAYEAAAAAAKVyPvgAAYECPwvU8KVyPvgAAAAAAAAAAKVyPvgAAAACPwvU8KVyPPgAAYECPwvU8KVyPvgAAYECPwvU8KVyPPgAAYEAAAAAAKVyPvgAAYEAAAAAAKVyPvgAAAACPwvU8KVyPPgAAAACPwvU8KVyPvgAAAAAAAAAAKVyPPgAAAAAAAAAA/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+"vertex_data": PackedByteArray("jZeOvgAAYEBg5dA8xSCQPgAAYEBg5dA8jZeOvgAAAABg5dA8xSCQPgAAAABg5dA8xSCQPgAAYEC8dJO7jZeOvgAAYEC8dJO7xSCQPgAAAAC8dJO7jZeOvgAAAAC8dJO7xSCQPgAAYEBg5dA8xSCQPgAAYEC8dJO7xSCQPgAAAABg5dA8xSCQPgAAAAC8dJO7jZeOvgAAYEC8dJO7jZeOvgAAYEBg5dA8jZeOvgAAAAC8dJO7jZeOvgAAAABg5dA8xSCQPgAAYEBg5dA8jZeOvgAAYEBg5dA8xSCQPgAAYEC8dJO7jZeOvgAAYEC8dJO7jZeOvgAAAABg5dA8xSCQPgAAAABg5dA8jZeOvgAAAAC8dJO7xSCQPgAAAAC8dJO7/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }, {
 "aabb": AABB(-0.28, 0, 0, 0.56, 2.1799998, 0.036),
 "attribute_data": PackedByteArray("u8FUP93TSD+myCc/3dNIP7vBVD81wjI/psgnPzXCMj9o3eA+3dNIP8lnHT/d00g/aN3gPjXCMj/JZx0/NcIyPxX5bD/d00g/FflsP+5pRD8wRX4/3dNIPzBFfj/uaUQ/u8FUPxpheT+7wVQ/Cct9P591Qz8aYXk/n3VDPwnLfT8+60Y/TyNsPyryGT9PI2w/PutGP2G5Zz8q8hk/YblnPzBFfj9PI2w/HExRP08jbD8wRX4/YblnPxxMUT9huWc/rRvMPt3TSD8HU2Q+3dNIP60bzD41wjI/B1NkPjXCMj/JZ9073dNIP5HPOj7d00g/yWfdOzXCMj+Rzzo+NcIyPwdTZD5PI2w/B1NkPmG5Zz+7wZQ+TyNsP7vBlD5huWc/mCJfP5Z7Wj83mGI/lntaP5giXz/uaUQ/N5hiP+5pRD9MkQ8/TyNsP28wxT5PI2w/TJEPP2G5Zz9vMMU+YblnP5HPOj5PI2w/yWfdO08jbD+Rzzo+YblnP8ln3TthuWc/"),

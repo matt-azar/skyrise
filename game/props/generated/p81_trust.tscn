@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 5c8bed6b65578fd29b34ffd5893c2a61 as 80ee7abb109d11417a5d9b06ce43ad80
+
+[ext_resource type="Script" path="res://game/props/finale/purgatorio/p81_trust.gd" id="ext_1"]
+
+[node name="P81Trust" type="StaticBody3D" unique_id=2026008495]
+script = ExtResource("ext_1")

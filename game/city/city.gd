@@ -9,6 +9,11 @@ extends Node3D
 const OUTDOORS := 2
 const BLOCKS := "res://game/city/generated/blocks.scn"
 
+const EDGE := 14000.0 ## Farther than any building.
+
+## How far from the tower the windows have come on that the finale lights, in meters.
+var woken := 0.0
+
 var _buildings: Array = []
 var _boxes: Array[AABB] = []
 
@@ -20,6 +25,19 @@ func _ready() -> void:
 	for node: Node in find_children("*", "GeometryInstance3D", true, false):
 		(node as GeometryInstance3D).layers = OUTDOORS
 		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if node.name.begins_with("Buildings"):
+			node.add_to_group(&"city_walls")
+
+
+## Windows come on all over the city, as far as this from the tower. They do in the last
+## level of the finale, and stay on afterward. `hush` from 0 to 1 puts out the others.
+func wake(meters: float, hush := 0.0) -> void:
+	woken = meters
+	for node: Node in get_tree().get_nodes_in_group(&"city_walls"):
+		var walls := (node as MeshInstance3D).mesh.surface_get_material(0) as ShaderMaterial
+		walls.set_shader_parameter(&"woken", meters)
+		walls.set_shader_parameter(&"hush", hush)
+		break # All share one.
 
 
 func _add_ground() -> void:

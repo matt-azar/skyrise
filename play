@@ -2,12 +2,15 @@
 # Plays Skyrise. Options:
 #   --new          Ignore the save and start in the lobby
 #   --level=30     Start at an elevator stop
-#   --warm         Get every floor's shaders ready first, as the first start after an
-#                  update does by itself
+#   --warm         Get every floor's shaders ready first. After an update that can take
+#                  minutes, and the picture stands still for most of it
 #   --finale       Try the ending while it is being built, with a save of its own. In dev mode,
 #                  Page Down finishes a level and goes on, and Page Up goes back
 #   --release      Leave out dev mode (press N to write a note)
 set -euo pipefail
 source "$(dirname "$(readlink -f "$0")")/scripts/common.sh"
 import_project || [[ $? -eq 2 ]] || exit 1 # An error in one file is no reason not to play.
+# After an update, makes floors quicker to read. Late and with low priority, so that the
+# game starts first. Whatever it hasn't done yet is read as before.
+(sleep 30; exec nice -n 19 "$root/scripts/quicken") >/dev/null 2>&1 </dev/null &
 exec "$godot" --path "$root" -- "$@"

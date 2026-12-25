@@ -9,6 +9,8 @@ const LEAN := 0.75 # Radians at most.
 const CIRCLES := 9
 
 var is_going_out := false
+## How much air the flame has. An act can take it away for a while.
+var air := 1.0
 
 var _flame := Node3D.new()
 var _light := OmniLight3D.new()
@@ -63,7 +65,7 @@ func _process(delta: float) -> void:
 	_turn = _turn.slerp(turn, 1.0 - exp(-4.0 * delta))
 	_flame.global_basis = Basis(_turn).scaled(Vector3.ONE * maxf(_light.light_energy / 1.6, 0.01))
 	if not is_going_out:
-		_light.light_energy = _strength * (1.6 + sin(_time * 9.0) * 0.05 + sin(_time * 23.0) * 0.03)
+		_light.light_energy = air * _strength * (1.6 + sin(_time * 9.0) * 0.05 + sin(_time * 23.0) * 0.03)
 
 
 func _shine(strength: float) -> void:

@@ -49,8 +49,7 @@ func _ready() -> void:
 	add_child(_panel)
 	_pen = pivot(Vector3(0.24, 1.078, 0.14))
 	_pen.rotation = Vector3(0, 0.5, 0)
-	part(WaitingKit.join([[Blocks.cylinder_mesh(Vector3(0.009, 0.13, 0.009), "#2a2520 r0.4"), WaitingKit.at(0, 0, 0, Vector3(PI / 2, 0, 0))]]), Vector3.ZERO, _pen)
-	tube([Vector3(0.24, 1.08, 0.08), Vector3(0.16, 1.074, 0.0), Vector3(0.1, 1.074, 0.03), Vector3(0.02, 1.074, -0.08), Vector3(0.0, 1.1, -0.2)], 0.0022, "#a39d90 r0.3 m0.8")
+	part(WaitingKit.model("ledge/pen", "pen"), Vector3.ZERO, _pen)
 	handle("Try the pen", Vector3(0.5, 0.12, 0.34), Vector3(0.36, 1.1, 0.13), _on_used)
 
 
