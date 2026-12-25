@@ -1,0 +1,174 @@
+{
+ "marks": {
+  "name": "note on marks",
+  "style": "typed",
+  "size": [
+   0.21,
+   0.28
+  ],
+  "pages": [
+   [
+    {
+     "title": "How to Read a Mark"
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "A mark is a letter and a number. D is history, travel and biography, on the lower floor. E is science and reference, on the upper floor."
+    },
+    {
+     "text": "Books stand in number order from the left. The label at the end of each row gives its first and last marks."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "A. Pym, Cataloger"
+    }
+   ]
+  ]
+ },
+ "corrections": {
+  "name": "corrections",
+  "style": "typed",
+  "paper": "e0d2ac",
+  "size": [
+   0.2,
+   0.26
+  ],
+  "pages": [
+   [
+    {
+     "title": "Corrections to Cards"
+    },
+    {
+     "text": "\"Voyage, The\" is filed under T. Move it to V."
+    },
+    {
+     "text": "\"Titantic\" should read \"Titanic\" on two cards."
+    },
+    {
+     "text": "The card for Ivy has no surname or address. Ask her for both."
+    },
+    {
+     "gap": 10
+    },
+    {
+     "hand": "A. Pym"
+    }
+   ]
+  ]
+ },
+ "cart": {
+  "name": "note about the cart",
+  "style": "typed",
+  "size": [
+   0.18,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "Shelving"
+    },
+    {
+     "text": "Shelve these ten books by their marks."
+    },
+    {
+     "text": "A card with the same mark is under each empty place."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "hand": "A. Pym"
+    }
+   ]
+  ]
+ },
+ "lift": {
+  "name": "notice",
+  "style": "plaque",
+  "size": [
+   0.26,
+   0.34
+  ],
+  "paper": "e4d8b8",
+  "ink": "2a2018",
+  "accent": "24406e",
+  "pages": [
+   [
+    {
+     "title": "Book Lift",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Read the slip when the bell rings."
+    },
+    {
+     "text": "Put the book in the lift and pull the rope. It goes to the desk."
+    },
+    {
+     "text": "The lift is for books only."
+    }
+   ]
+  ]
+ },
+ "presses": {
+  "name": "notice",
+  "style": "plaque",
+  "size": [
+   0.26,
+   0.34
+  ],
+  "paper": "e4d8b8",
+  "ink": "2a2018",
+  "accent": "24406e",
+  "pages": [
+   [
+    {
+     "title": "Sliding Presses",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Turn a wheel to move a press and open the aisle beside it."
+    },
+    {
+     "text": "Check that the open aisle is empty before you turn a wheel."
+    }
+   ]
+  ]
+ },
+ "timers": {
+  "name": "notice",
+  "style": "plaque",
+  "size": [
+   0.24,
+   0.26
+  ],
+  "paper": "e4d8b8",
+  "ink": "2a2018",
+  "accent": "24406e",
+  "pages": [
+   [
+    {
+     "title": "Lights",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Each row has a timer. Wind it to light the aisle."
+    }
+   ]
+  ]
+ }
+}

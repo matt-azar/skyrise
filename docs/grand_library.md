@@ -77,7 +77,7 @@ Coordinates are `[x, z]`: +x east, +z south. The upper floor is 4.4 m above the 
 
 **Storey 1, level 29** (ceilings 4.2, the hall 5.6): `gallery`, a walk around the Reading Room: north strip z 1.3..4.1, west strip x -20..-17 and east strip x 17..20, open in the middle. `stacks_high`, `maps`, `rare` and `stair_top` lie over stacks, bindery, children and stair hall. The core has the same three rooms.
 
-Ways through, both storeys, in a loop: hall to stacks at x -14; hall to stair hall at x 14; stair hall to children / rare at x 9.6; children to bindery / rare to maps at z -8; bindery to stacks / maps to stacks at z -8. The great stair climbs west along the north wall of the stair hall, x 18.2 to 11.2, z -4.9 to -2.5. The stacks' iron stair is at x -9.2..-8.2 and climbs north from z 0.2 to -6.2. Hidden doors: from the hall at x 5 (28), from the lower stacks at z -2.4 (28), and to the gallery at x -5 (29). The hidden stair climbs west in the core, x 7.0 to 2.0, z -4.9 to -3.9.
+Ways through, both storeys, in a loop: hall to stacks at x -14; hall to stair hall at x 14; stair hall to children / rare at x 9.6; children to bindery / rare to maps at z -8; bindery to stacks / maps to stacks at z -8. The great stair climbs west along the north wall of the stair hall, x 18.2 to 11.2, z -4.9 to -2.5. The stacks' iron stair is at x -9.2..-8.2 and climbs north from z 0.2 to -6.2. Hidden doors: from the hall at x 5 (28), from the lower stacks at z -4.3 (28), and to the gallery at x -5 (29). The hidden stair climbs west in the core, x 7.0 to 2.0, z -4.9 to -3.9.
 
 Keep clear: 1.3 m in front of the elevator on both storeys (z 1.3..2.8), 1.1 m before every way through and at both ends of every stair, a walk 1.3 m wide along the gallery.
 
