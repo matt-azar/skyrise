@@ -14,7 +14,7 @@ float cloud(vec2 q) {
 	vec2 i = floor(q);
 	vec2 f = fract(q);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(chance(i), chance(i + vec2(1, 0)), f.x), mix(chance(i + vec2(0, 1)), chance(i + vec2(1, 1)), f.x), f.y);
+	return mix(mix(chance(i), chance(floor(i + vec2(1, 0) + 0.5)), f.x), mix(chance(floor(i + vec2(0, 1) + 0.5)), chance(floor(i + vec2(1, 1) + 0.5)), f.x), f.y);
 }
 
 void vertex() {

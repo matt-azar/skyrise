@@ -21,7 +21,7 @@ float lump(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1, 0), vec2(127.1, 311.7)), dot(i + vec2(0, 1), vec2(127.1, 311.7)), dot(i + vec2(1, 1), vec2(127.1, 311.7)))) * 43758.55);
+	vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(floor(i + vec2(1, 0) + 0.5), vec2(127.1, 311.7)), dot(floor(i + vec2(0, 1) + 0.5), vec2(127.1, 311.7)), dot(floor(i + vec2(1, 1) + 0.5), vec2(127.1, 311.7)))) * 43758.55);
 	return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
 }
 
