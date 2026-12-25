@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9bc7da1fff594674959871f015c20933 as 4215db1cb3fbb366a98e45c5c4177081
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d93_climb.gd" id="ext_1"]
+
+[node name="D93Climb" type="StaticBody3D" unique_id=907666539]
+script = ExtResource("ext_1")
