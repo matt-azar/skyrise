@@ -288,6 +288,10 @@
     "res://art/sounds/clock_tick.ogg"
   ],
   "aquarium": [
+    "res://game/core/sculpted.gdshader",
+    "res://art/models/aquarium_toys/aquarium_toys.glb",
+    "res://art/models/aquarium_sea_things/aquarium_sea_things.glb",
+    "res://art/models/hung_coats/hung_coats.glb",
     "res://game/props/aquarium/generated/ocean.res",
     "res://game/props/aquarium/generated/harbor.res",
     "res://game/props/aquarium/generated/reef.res",
@@ -359,6 +363,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "museum": [
+    "res://game/core/sculpted.gdshader",
+    "res://art/models/hung_coats/hung_coats.glb",
+    "res://art/models/museum_lab_jackets/museum_lab_jackets.glb",
     "res://art/sounds/loop_museum_coin_roll.ogg",
     "res://art/sounds/loop_water_tap.ogg",
     "res://art/textures/museum_prints/hall.webp",
@@ -745,6 +752,8 @@
     "res://art/theater_posters/nibelungen.webp"
   ],
   "arcade": [
+    "res://game/core/sculpted.gdshader",
+    "res://art/models/arcade_things/arcade_things.glb",
     "res://game/arcade/games/moth_hour.gd",
     "res://game/arcade/screen.gdshader",
     "res://game/arcade/games/night_watch.gd",
@@ -1579,6 +1588,9 @@
     "res://art/sounds/elevator_doors.ogg"
   ],
   "amusement_park": [
+    "res://game/core/sculpted.gdshader",
+    "res://art/models/pier_toys/pier_toys.glb",
+    "res://art/models/pier_food_things/pier_food_things.glb",
     "res://art/materials/metal.tres",
     "res://art/textures/pier_bumpers/numbers.png",
     "res://art/textures/pier_bumpers/wire.png",
