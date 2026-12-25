@@ -14,12 +14,22 @@ var _fruit: Array[Node3D] = []
 var _handles: Array[Interactable] = []
 
 
+## The fruit itself, standing on `at`.
+static func add(to: Node3D, of: String, at := Vector3.ZERO) -> MeshInstance3D:
+	var body := MeshInstance3D.new()
+	body.mesh = RomeFinds.mesh("pear_green" if of == "pear" else "apple_red")
+	body.position = at
+	body.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	to.add_child(body)
+	return body
+
+
 ## Puts one in the player's hands.
 static func give(player: Player, of: String) -> Held:
 	var held := Held.new(StringName(of), of.capitalize(), Vector3(0.075, 0.09, 0.075))
 	held.verb = "Eat"
 	held.pose = Transform3D(Basis.from_euler(Vector3(0.2, 0.4, -0.15)), Vector3(0.17, -0.2, -0.42))
-	var body := RomeBrutusModels.add(held, "fruit_" + of)
+	var body := add(held, of)
 	held.data["bites"] = 0
 	held.on_use = func(eater: Player) -> void:
 		held.data["bites"] = int(held.data["bites"]) + 1
@@ -40,7 +50,7 @@ func _ready() -> void:
 	for spot: Array in spots:
 		var at := Vector3(spot[0], spot[1], spot[2])
 		var one := pivot(at)
-		var body := RomeBrutusModels.add(one, "fruit_" + fruit)
+		var body := add(one, fruit)
 		body.rotation = Vector3(0, dice.randf() * TAU, 0)
 		if not upright:
 			body.position.y = 0.034

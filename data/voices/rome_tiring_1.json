@@ -24,6 +24,7 @@
 		"1_2_1": {
 			"voice": "am_onyx",
 			"text": "Beware the Ides of March.",
+			"say": "Beware the eyeds of March.",
 			"speed": 0.85
 		},
 		"1_2_2": {

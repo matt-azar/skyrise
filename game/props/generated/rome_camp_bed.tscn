@@ -1,12 +1,8 @@
 [gd_scene format=4]
-; built from fcd765dcbee690c6ec87b83a2220b272 as d6ab63f7725e539a25f7b7776f72c2b2
+; built from f602b0e57f7356743374d42d8a75b007 as a937a2c3cc0960c58985edd53dae96d1
 
-[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_1"]
-
-[sub_resource type="StandardMaterial3D" id="paint_8289e5566a"]
-resource_name = "#3b271a r0.7"
-albedo_color = Color(0.23137255, 0.15294118, 0.101960786, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_06f2325f25"]
 resource_name = "#8f836b r1"
@@ -24,8 +20,8 @@ _surfaces = [{
 "index_count": 420,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeAB6AHsAfAB9AH4AfAB+AH8AfQCAAIEAfQCBAH4AggCDAIQAgACFAIEAgwCGAIcAgwCHAIQAiACJAIoAiACKAIsAiQCMAI0AiQCNAIoAjgB4AHsAjgB7AI8AewB6AJAAewCQAJEAkgCTAJQAkgCUAJUAkwCWAJcAkwCXAJQAmACEAJkAmACZAJoAhACHAJsAhACbAJkAhwCcAJ0AhwCdAJsAngCPAJ8AngCfAKAAjwB7AJEAjwCRAJ8AkQCQAKEAkQChAKIAowCkAKUAowClAKYApACnAKgApACoAKUAmgCZAKkAmgCpAKoAmQCbAKsAmQCrAKkAmwCdAKwAmwCsAKsAoACfAK0AoACtAK4AnwCRAKIAnwCiAK0ArwCwALEAogCyALMAsAC0ALUAsAC1ALEAtAC2ALcAtAC3ALUAqgCpALgAqgC4ALkAqQCrALoAqQC6ALgAuwC8AL0AuwC9AL4AvAC/AMAAvADAAL0ArQCiALMArQCzAMEAwgDDAMQAwgDFAMMAwgDGAMUAwgDHAMYAwgDIAMcAwgDJAMgAwgDKAMkAwgDEAMoAywDMAM0AywDNAM4AywDOAM8AywDPANAAywDQANEAywDRANIAywDSANMAywDTAMwA"),
 "lods": [0.20445058, PackedByteArray("YABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAjgB5AHoAfACAAIEAfACBAH8AggCGAJwAggCcAJgAiACMAIoAjgB6AJ4AkgCWAJUAlgCXAJUAmACcAJ0AmACdAJoAngB6AJAAngCQAKAAowCnAKgAowCoAKYAmgCdAKwAmgCsAKoAoACQAKEAoAChAK4AsAC2ALcAsAC3ALEAqgCsALoAqgC6ALkAvADAAL4ArgChALIArgCyAMEAwwDIAMYAwwDKAMgAzQDPANEAzQDRANMA"), 0.49490473, PackedByteArray("YABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYA")],
-"material": SubResource("paint_8289e5566a"),
-"name": "#3b271a r0.7",
+"material": ExtResource("ext_1"),
+"name": "rome_oak",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 212,
@@ -95,7 +91,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.1,
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 size = Vector3(0.95, 0.12, 0.6)
 prompt = "Sit down"
 
@@ -104,6 +100,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.1,
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 size = Vector3(0.95, 0.12, 0.6)
 prompt = "Sit down"

@@ -46,6 +46,7 @@ Everything written or spoken is plain: what that person or company would have wr
 | 32 | The Lull, a jazz club | Sit in with the band on eight instruments, sing, mix drinks and serve the tables, hide the club from a raid, make gin, take and develop photographs, cut a record, write a riff, tap dance, cook chicken and waffles |
 | 33 | Hale Memorial Hospital (level 39) | Fill in the admission form and take ten tests, sort and dispense in the pharmacy, X-ray whatever fits on the table and develop the films, do the night round, work the switchboard, mend toys, operate on a wooden patient, and light the lantern in an operating theater of 1889 |
 | 34 | The Lanthorn Library (two stories) | Take down and read 123 real books, find them by card catalog and book lift, borrow and return them, ride rolling ladders, print and bind a book of your own, open a giant pop-up book, hear recorded poets, lay four centuries of city maps over each other, gild a letter, and find the way between the walls |
+| 35 | Weights and Measures (level 51) | Weigh things in a dull office, find the laboratory behind its filing cabinet, climb into a flying saucer and fly it over Manhattan. Ride a centrifuge, make things float in a test cell, find and answer a signal, run a computer with punched cards, feed Specimen 9, open crates, show the Annex's film, sit a polygraph and hear it back |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -84,6 +85,7 @@ Each floor has one look, and new things on it keep to that.
 | Cathedral | English Gothic of about 1390 inside the tower: pale limestone, dark oak, beeswax candles and jewel glass at blue dusk, with deep cobalt as the accent |
 | Hospital | A city hospital on a December night of 1951: cream tile with a cobalt band, marbled oxblood linoleum, birch, white enamel and opal globes. The old operating theater keeps its dark brick, oak and stained glass |
 | Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
+| Secret lab | A government laboratory of November 1962: sand and ivory enamel, brushed aluminum, waxed tile and concrete in even light, with magenta and yellow for warnings and a rare pale violet for the craft |
 
 ## How it fits together
 
@@ -145,6 +147,8 @@ Each floor has one look, and new things on it keep to that.
 **The cathedral.** Levels 75 to 79 are one Gothic church, 40 m long and 14 m to the vault, whose stones were shipped from an island and put up again indoors: a crypt, the nave, galleries with the organ loft, a roof walk under flying buttresses, and the belfry and attic. `Cathedral` keeps the verger's round of 24 duties and passes news between areas, so a note played on the organ moves the trackers in the next room. The Bible opens in the grand library's reader (`game/props/lib/`). The look, story and plan are in [cathedral.md](cathedral.md).
 
 **The hospital.** Level 39 is Hale Memorial at a few minutes after four in the morning, with nobody in sight and the night staff heard only over telephones and recordings. `Hospital` keeps the visitor's chart of ten tests, and the ten patients of the ward, who mean the same thing in every room. The operating theater was moved here brick by brick from the hospital's first building. docs/hospital.md has the plan and the rules.
+
+**Weights and Measures.** Level 51 is a small government office with a laboratory behind it that has kept a flying saucer since 1947. Its staff left it lit, stocked and unlocked on November 15, 1962. `SecretLab` keeps the visitor's clearance card, with one stamp for each of eight areas, and passes news between them. The craft flies out through the hangar doors over the real city model and comes back. The story, look and plan are in [secret_lab.md](secret_lab.md).
 
 **Memory.** `Save` writes one JSON file with the player's place, floor state, station state and facts. `Facts` stores tagged story facts and announces `floor_entered`, `item_read` and `device_used`.
 

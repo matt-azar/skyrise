@@ -29,10 +29,10 @@ func _ready() -> void:
 	_liquid = part(Shapes.lathe(PackedVector2Array([Vector2(1, -0.01), Vector2(1, 0), Vector2(0, 0.001)]), _paint, 32), Vector3.ZERO)
 	_stream_paint = StandardMaterial3D.new()
 	_stream_paint.roughness = 0.1
-	_stream = cylinder(0.009, 0.36, Vector3(0, 1.28, 0), "#4a0c14 r0.1")
+	_stream = cylinder(0.009, 0.56, Vector3(0, 1.14, 0), "#4a0c14 r0.1")
 	_stream.material_override = _stream_paint
 	_stream.visible = false
-	_ladle = pivot(Vector3(0.1, 1.13, 0.05))
+	_ladle = pivot(Vector3(0.1, 0.99, 0.05))
 	tube([Vector3(0, -0.12, 0), Vector3(0.05, 0.13, 0.0), Vector3(0.075, 0.13, 0)] as Array[Vector3], 0.006, "#7a5a30 r0.42 m0.85", _ladle)
 	remember()
 	_show()
@@ -122,15 +122,11 @@ func _fill() -> void:
 
 
 static func make_jug(of_wine: int, of_water: int, of_honey: int) -> Held:
-	var held := Held.new(&"wine_jug", "Jug of wine", Vector3(0.11, 0.18, 0.11))
+	var held := Held.new(&"wine_jug", "Jug of wine", Vector3(0.16, 0.185, 0.145))
 	var pot := MeshInstance3D.new()
-	pot.mesh = Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.04, 0), Vector2(0.07, 0.07), Vector2(0.066, 0.12), Vector2(0.028, 0.18), Vector2(0.03, 0.22), Vector2(0.04, 0.235), Vector2(0.03, 0.235), Vector2(0, 0.17)]), Blocks.material("#a5613c r0.85"), 20)
+	pot.mesh = RomeFinds.mesh("jug_clay")
+	pot.scale = Vector3.ONE * 0.66
 	held.add_child(pot)
-	var grip := MeshInstance3D.new()
-	grip.mesh = Shapes.tube(PackedVector3Array([Vector3(0.03, 0.21, 0), Vector3(0.085, 0.2, 0), Vector3(0.095, 0.13, 0), Vector3(0.066, 0.1, 0)]), 0.007, Blocks.material("#a5613c r0.85"))
-	held.add_child(grip)
-	for piece: MeshInstance3D in [pot, grip] as Array[MeshInstance3D]:
-		piece.scale = Vector3.ONE * 0.75
 	held.data = {"kind": kind(of_wine, of_water, of_honey), "wine": of_wine, "water": of_water, "cups": 4}
 	held.title = "Jug of wine, 4 cups"
 	return held
@@ -139,8 +135,8 @@ static func make_jug(of_wine: int, of_water: int, of_honey: int) -> Held:
 func _show(smoothly := false) -> void:
 	var full := float(parts()) / MOST
 	_liquid.visible = full > 0.0
-	var high := 0.885 + 0.2 * full
-	var wide := 0.1 + 0.115 * sqrt(full)
+	var high := 0.845 + 0.15 * full
+	var wide := 0.145 + 0.09 * pow(full, 0.4) # As wide as the bowl is there
 	var share := float(wine) / maxi(parts(), 1)
 	var tint := Color(0.3, 0.4, 0.42).lerp(Color("5c1420"), sqrt(share)).lerp(Color("2f0810"), maxf(share - 0.6, 0.0) * 2.0)
 	if honey > 0:

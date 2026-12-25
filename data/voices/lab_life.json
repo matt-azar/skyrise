@@ -1,0 +1,7 @@
+{
+  "lines": {
+    "evening_1": { "voice": "af_heart", "effect": "tape", "speed": 0.88, "text": "Evening tape for Specimen 9. The lake is two miles long and eleven hundred feet above the sea. There is a boathouse on the north shore, and a dock with one boat. In summer the light lasts until nine." },
+    "note_1": { "voice": "af_heart", "effect": "radio", "speed": 1.0, "text": "Monday, November twelfth. Weight, nineteen pounds, four ounces. Height at rest, twenty-two inches. It slept for nine hours and left its dish again." },
+    "note_2": { "voice": "af_heart", "effect": "radio", "speed": 1.0, "text": "Thursday, November fifteenth. The tests with single foods are finished. The next test is two foods in one dish, warm. The hot plate and the shelves are ready for it." }
+  }
+}

@@ -1,0 +1,42 @@
+[gd_scene format=3]
+; built from eb06c8fefaac12afc116eb64d0c671c8 as 963e2c2d18df6537a4ba89fc13071717
+
+[ext_resource type="Script" path="res://game/props/secret_lab/files_crowbar.gd" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="paint_841b3d37fc"]
+resource_name = "#b7a27c r0.45"
+albedo_color = Color(0.7176471, 0.63529414, 0.4862745, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 8)
+material = SubResource("paint_841b3d37fc")
+add_uv2 = true
+size = Vector3(0.16, 0.049999997, 0.015)
+
+[sub_resource type="StandardMaterial3D" id="paint_608672b70f"]
+resource_name = "#7f8486 r0.4 m0.8"
+albedo_color = Color(0.49803922, 0.5176471, 0.5254902, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(5, 7)
+material = SubResource("paint_608672b70f")
+add_uv2 = true
+size = Vector3(0.02, 0.02, 0.06)
+
+[node name="LabFilesCrowbar" type="StaticBody3D" unique_id=1655791526]
+script = ExtResource("ext_1")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.02, 0.03)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.02, 0.03)
+mesh = SubResource("box_2")

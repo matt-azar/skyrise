@@ -1,7 +1,8 @@
 [gd_scene format=4]
-; built from f212493ef537467e56fb38ec38e3cf68 as a05ff6568ef42167d4d29a48ef7d2a7c
+; built from 5552931348329a9f12425a3186d09543 as aa44dafcb1c61cef41f533a40f533a72
 
-[ext_resource type="Script" path="res://game/props/rome/brutus_look.gd" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/rome/brutus_look.gd" id="ext_2"]
 
 [sub_resource type="StandardMaterial3D" id="paint_0570824ead"]
 resource_name = "#c9b592 r0.95"
@@ -23,11 +24,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("zczMvXsUrr6mm8S6AAAAAOxRuL6mm8S6zczMPXsUrr6mm8S6exQuPrkehb6mm8S6pHA9PgvXI76mm8S6KVwPPtDMTL2mm8S6KVyPPQDXozymm8S6KVwPPQjXoz2mm8S6KVwPPexRuD6mm8S6KVwPvexRuD6mm8S6KVyPvQDXozymm8S6KVwPvtDMTL2mm8S6pHA9vgvXI76mm8S6exQuvrkehb6mm8S6KVwPvQjXoz2mm8S6zczMvXsUrr6mm8Q6zczMPXsUrr6mm8Q6AAAAAOxRuL6mm8Q6pHA9PgvXI76mm8Q6exQuPrkehb6mm8Q6KVyPPQDXozymm8Q6KVwPPtDMTL2mm8Q6KVwPPQjXoz2mm8Q6KVwPvexRuD6mm8Q6KVwPPexRuD6mm8Q6KVyPvQDXozymm8Q6pHA9vgvXI76mm8Q6KVwPvtDMTL2mm8Q6exQuvrkehb6mm8Q6KVwPvQjXoz2mm8Q6AAAAAOxRuL6mm8S6zczMPXsUrr6mm8Q6zczMPXsUrr6mm8S6AAAAAOxRuL6mm8Q6zczMPXsUrr6mm8S6exQuPrkehb6mm8Q6exQuPrkehb6mm8S6zczMPXsUrr6mm8Q6exQuPrkehb6mm8S6pHA9PgvXI76mm8Q6pHA9PgvXI76mm8S6exQuPrkehb6mm8Q6pHA9PgvXI76mm8S6KVwPPtDMTL2mm8Q6KVwPPtDMTL2mm8S6pHA9PgvXI76mm8Q6KVwPPtDMTL2mm8S6KVyPPQDXozymm8Q6KVyPPQDXozymm8S6KVwPPtDMTL2mm8Q6KVyPPQDXozymm8S6KVwPPQjXoz2mm8Q6KVwPPQjXoz2mm8S6KVyPPQDXozymm8Q6KVwPPQjXoz2mm8S6KVwPPexRuD6mm8Q6KVwPPexRuD6mm8S6KVwPPQjXoz2mm8Q6KVwPPexRuD6mm8S6KVwPvexRuD6mm8Q6KVwPvexRuD6mm8S6KVwPPexRuD6mm8Q6KVwPvexRuD6mm8S6KVwPvQjXoz2mm8Q6KVwPvQjXoz2mm8S6KVwPvexRuD6mm8Q6KVwPvQjXoz2mm8S6KVyPvQDXozymm8Q6KVyPvQDXozymm8S6KVwPvQjXoz2mm8Q6KVyPvQDXozymm8S6KVwPvtDMTL2mm8Q6KVwPvtDMTL2mm8S6KVyPvQDXozymm8Q6KVwPvtDMTL2mm8S6pHA9vgvXI76mm8Q6pHA9vgvXI76mm8S6KVwPvtDMTL2mm8Q6pHA9vgvXI76mm8S6exQuvrkehb6mm8Q6exQuvrkehb6mm8S6pHA9vgvXI76mm8Q6exQuvrkehb6mm8S6zczMvXsUrr6mm8Q6zczMvXsUrr6mm8S6exQuvrkehb6mm8Q6zczMvXsUrr6mm8S6AAAAAOxRuL6mm8Q6AAAAAOxRuL6mm8S6zczMvXsUrr6mm8Q6//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCAVJVUFcYYrLVUlVQVxhistVSVVBXGGKy1VJVUFcYYrLVDxENE4lrKqkPEQ0TiWsqqQ8RDROJayqpDxENE4lrKqkzvTW+Kfc+3TO9Nb4p9z7dM701vin3Pt0zvTW+Kfc+31doopWhymtDV2iilaHKa0NXaKKVocprQ1doopWhymtD/v/+/VFVU1f+//79UVVTV/7//v1RVVNX/v/+/VFVU1dbQJ69baWfT1tAnr1tpZ9PW0CevW2ln09bQJ69baWfT//8AgP9//7///wCA/3//v///AID/f/+///8AgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwAAAID/f/+/AAAAgP9//78AAACA/3//vwAAAID/f/+/Jy8nr1tplqwnLyevW2mWrCcvJ69baZasJy8nr1tplqz/P/+/VFWpqv8//79UVamq/z//v1RVqar/P/+/VFWpqiglKKVocmOvKCUopWhyY68oJSilaHJjryglKKVocmOvshBNb4p9L8iyEE1vin0vyLIQTW+KfS/IshBNb4p9L8i7O0NE4lo01bs7Q0TiWjTVuztDROJaNNW7O0NE4lo01apqVRXGGFHKqmpVFcYYUcqqalUVxhhRyqpqVRXGGFHK")
 }]
 
-[sub_resource type="StandardMaterial3D" id="paint_a66e77ef92"]
-resource_name = "#6b4a2f r0.75"
-albedo_color = Color(0.41960785, 0.2901961, 0.18431373, 1)
-roughness = 0.75
-
 [sub_resource type="ArrayMesh" id="box_2"]
 lightmap_size_hint = Vector2i(14, 10)
 _surfaces = [{
@@ -36,7 +32,7 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 96,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQABQAEAAYABQAGAAcACAAHAAkACAAJAAoACwAKAAwADQAOAA8ADQAQAA4ADwARABIADwAOABEAEwAUABUAEwAWABQAFQAXABgAFQAUABcAGQAaABsAGQAcABoAGwAdAB4AGwAaAB0AHwAgACEAHwAiACAAIQAjACQAIQAgACMAJQAmACcAJwAmACgAKAApACoAKgApACsAKwAsAC0ALQAsAC4ALgAvADAAMAAvADEA"),
-"material": SubResource("paint_a66e77ef92"),
+"material": ExtResource("ext_1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 50,
@@ -44,7 +40,7 @@ _surfaces = [{
 }]
 
 [node name="RomeBrutusLuteMark" type="StaticBody3D" unique_id=967895761]
-script = ExtResource("ext_1")
+script = ExtResource("ext_2")
 
 [node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01000002, 0.002)

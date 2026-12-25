@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 17fc010ad8992eb5dbcaf831157f50b3 as ca80e8eee8dcf406cd23587bcc16d0b5
+
+[ext_resource type="Script" path="res://game/props/secret_lab/talks_kitchen.gd" id="ext_1"]
+
+[node name="LabTalksKitchen" type="StaticBody3D" unique_id=1932037192]
+script = ExtResource("ext_1")

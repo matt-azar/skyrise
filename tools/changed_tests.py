@@ -31,6 +31,7 @@ OTHER_NAMES = {
     "tv_studio": ["tv"],
     "julius_caesar": ["rome"],
     "grand_library": ["lib"],
+    "secret_lab": ["lab"],
     "jazz_club": ["jazz"],
     "yellow": ["liminal"], # The balloon on all six liminal floors.
 }

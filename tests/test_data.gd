@@ -200,3 +200,23 @@ func test_baked_light_is_asked_for_by_an_id_it_has() -> void:
 			var path := line.get_slice("path=\"", 1).get_slice("\"", 0)
 			equal(ResourceUID.id_to_text(ResourceLoader.get_resource_uid(path)),
 					line.get_slice("uid=\"", 1).get_slice("\"", 0), "%s: the id of %s" % [id, path])
+
+
+## A sun that belongs to the sky has the sky's light drawn again for every reflection.
+func test_every_sun_says_whether_it_is_in_the_sky() -> void:
+	var folders: Array[String] = ["res://game", "res://floors"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		for inner: String in DirAccess.get_directories_at(folder):
+			if inner != "generated":
+				folders.append(folder.path_join(inner))
+		for file: String in DirAccess.get_files_at(folder):
+			var path := folder.path_join(file)
+			if file.get_extension() == "gd":
+				var text := FileAccess.get_file_as_string(path)
+				check(text.count("DirectionalLight3D.new()") <= text.count(".sky_mode = "),
+						"%s has a sun without a sky_mode" % path)
+			elif file.get_extension() == "tscn" and file != "generated.tscn":
+				for node: String in FileAccess.get_file_as_string(path).split("\n[node "):
+					check(not "type=\"DirectionalLight3D\"" in node.get_slice("\n", 0) or "\nsky_mode = " in node,
+							"%s has a sun without a sky_mode" % path)

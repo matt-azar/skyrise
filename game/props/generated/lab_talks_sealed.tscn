@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from a7f8ab7a3d50c8b819ca9511cfe85974 as 274a90b6e3128bd036b1d9e76ea0ccec
+
+[ext_resource type="Script" path="res://game/props/secret_lab/talks_sealed.gd" id="ext_1"]
+
+[node name="LabTalksSealed" type="StaticBody3D" unique_id=105911888]
+script = ExtResource("ext_1")

@@ -1,0 +1,28 @@
+[gd_scene format=4]
+; built from 20487f58d69028d28d00446645ff2677 as 6e412eb3e1efa71d2164af55824470ea
+
+[sub_resource type="StandardMaterial3D" id="paint_3c90b0d106"]
+resource_name = "#a81f6b r0.4"
+albedo_color = Color(0.65882355, 0.12156863, 0.41960785, 1)
+roughness = 0.4
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(10, 6)
+_surfaces = [{
+"aabb": AABB(-0.006, -0.006, -0.006, 0.012, 0.012, 0.012),
+"attribute_data": PackedByteArray("zcwMP6uqaj9mZuY+VVVVP83MDD9VVVU/ZmbmPquqaj9mZuY+AABAP83MDD8AAEA/mpkZPgAAQD/NzMw9q6pqP83MzD0AAEA/mpkZPquqaj/NzEw9q6pqP83MTD0AAEA/ZmbmPquqqj3NzAw/q6oqPmZm5j6rqio+zcwMP6uqqj3NzAw/AACAPmZm5j4AAIA+zcxMPQAAgD7NzMw9q6qqPc3MzD0AAIA+zcxMPauqqj2amRk+q6qqPZqZGT4AAIA+c3NvP6UBZz5mZmY/q6oqPjMzcz+rqio+c3NvP12n3D1mZmY/q6oqPmZmZj+rqqo9WlldP12n3D1mZmY/q6oqPpqZWT+rqio+WlldP6UBZz5mZmY/q6oqPmZmZj8AAIA+c3NvP6UBZz4="),
+"format": 34359742503,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgAEAAUAAgABAAQABgAHAAgABgAJAAcACAAKAAsACAAHAAoADAANAA4ADAAPAA0ADgAQABEADgANABAAEgATABQAEgAVABMAFAAWABcAFAATABYAGAAZABoAGgAZABsAGwAcAB0AHQAcAB4AHgAfACAAIAAfACEAIQAiACMAIwAiACQA"),
+"material": SubResource("paint_3c90b0d106"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 37,
+"vertex_data": PackedByteArray("AAAAAKabxLumm8Q72QWLO6abxDvZBYs72QWLO6abxLvZBYs7AAAAAKabxDumm8Q7ppvEO6abxDsF39ggppvEO6abxLsF39ggppvEO6abxLsF39gg2QWLO6abxDvZBYu72QWLO6abxLvZBYu7ppvEO6abxDsF39ggBd9YIaabxDumm8S7Bd9YIaabxLumm8S7Bd9YIaabxLumm8S72QWLu6abxDvZBYu72QWLu6abxLvZBYu7Bd9YIaabxDumm8S7ppvEu6abxDtDp6KhppvEu6abxLtDp6KhppvEu6abxLtDp6Kh2QWLu6abxDvZBYs72QWLu6abxLvZBYs7ppvEu6abxDtDp6KhBd/YoaabxDumm8Q7Bd/YoaabxLumm8Q7AAAAAKabxDumm8Q7AAAAAKabxDsAAAAA2QWLO6abxDvZBYs7ppvEO6abxDsF39ggAAAAAKabxDsAAACA2QWLO6abxDvZBYu7Bd9YIaabxDumm8S7AAAAgKabxDsAAACA2QWLu6abxDvZBYu7ppvEu6abxDtDp6KhAAAAgKabxDsAAAAA2QWLu6abxDvZBYs7Bd/YoaabxDumm8Q7/3//f/9/AID/v/9/VFWpqv+//39UVamq/3//f/9/AID//wCA/3//v///AID/f/+///8AgP9//7////+/qqqpqv///7+qqqmq//8AgP9//7///////38AgP//////fwCA//////9/AIAAAP+/VFWpqgAA/79UVamq//////9/AIAAAACA/3//vwAAAID/f/+/AAAAgP9//7//P/9/qqqpqv8//3+qqqmqAAAAgP9//7//f/9//38AgP9//3//fwCAAID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCA//8AAP+/AID//wAA/78=")
+}]
+
+[node name="LabSignalsPin" type="StaticBody3D" unique_id=968653595]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.006, 0.006)
+mesh = SubResource("box_1")
