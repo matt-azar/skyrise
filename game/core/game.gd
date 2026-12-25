@@ -29,6 +29,8 @@ func _ready() -> void:
 	floors.coming.connect(_on_floor_coming) # Before its props, which may change the sky.
 	elevator.arrived.connect(func(_level: int) -> void: store())
 	player.frozen = true
+	if Args.has("startup"):
+		_add_tool("startup")
 	await _start()
 	player.frozen = false
 	playing = true
@@ -136,7 +138,7 @@ func _physics_process(_delta: float) -> void:
 
 ## Writes the save. Automated runs that measure or photograph never do.
 func store() -> void:
-	if not playing or Args.has("shots") or Args.has("bench") or Args.has("parts") or Args.has("rides") or Args.has("cctv"):
+	if not playing or Args.has("startup") or Args.has("shots") or Args.has("bench") or Args.has("parts") or Args.has("rides") or Args.has("cctv"):
 		return
 	floors.capture()
 	var state := {}
