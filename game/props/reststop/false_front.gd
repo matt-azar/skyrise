@@ -15,9 +15,10 @@ var _hushed := 0.0
 
 
 func _ready() -> void:
-	words(room, 0.13, Vector3(-0.95, 1.62, 0.035), Color(0.85, 0.88, 0.86), "round").shaded = true
-	_pane = part(_quad(Vector2(1.44, 1.14)), Vector3(0.95, 1.5, 0.012))
-	_crack = box(Vector3(0.9, 0.008, 0.008), Vector3(-0.95, 0.012, 0.02), "#cfe4ff g0.9")
+	words(room, 0.11, Vector3(-0.95, 1.62, 0.0205), Color(0.05, 0.22, 0.22), "round").shaded = true
+	_pane = part(RestStopParts.mesh("front", "curtain"), Vector3.ZERO)
+	_pane.material_override = _cloth()
+	_crack = box(Vector3(0.9, 0.006, 0.006), Vector3(-0.95, 0.0145, 0.016), "#cfe4ff g0.9")
 	handle("Knock", Vector3(0.8, 1.3, 0.06), Vector3(-0.87, 1.3, 0.03), _knock)
 	handle("Try the door", Vector3(0.18, 0.3, 0.1), Vector3(-0.6, 1.0, 0.06), func(_player: Player) -> void:
 		sound("reststop_locked", Vector3(-0.6, 1.0, 0), -6.0))
@@ -47,7 +48,7 @@ func _process(delta: float) -> void:
 			_light(_wanted())
 	if lit:
 		var flicker := 0.55 + 0.25 * sin(_time * 1.9) * sin(_time * 0.7) + (0.25 if fmod(_time, 5.3) < 2.1 else 0.0)
-		(_pane.mesh.surface_get_material(0) as StandardMaterial3D).emission_energy_multiplier = flicker * 0.5
+		(_pane.material_override as StandardMaterial3D).emission_energy_multiplier = flicker * 0.5
 
 
 func _knock(_player: Player) -> void:
@@ -62,7 +63,7 @@ func _knock(_player: Player) -> void:
 func _light(now: bool) -> void:
 	lit = now
 	_crack.visible = now
-	var glass := _pane.mesh.surface_get_material(0) as StandardMaterial3D
+	var glass := _pane.material_override as StandardMaterial3D
 	glass.emission_enabled = now
 	if now:
 		_set.play()
@@ -70,9 +71,7 @@ func _light(now: bool) -> void:
 		_set.stop()
 
 
-func _quad(size: Vector2) -> QuadMesh:
-	var quad := QuadMesh.new()
-	quad.size = size
+func _cloth() -> StandardMaterial3D:
 	var cloth := StandardMaterial3D.new()
 	cloth.albedo_texture = load("res://art/textures/reststop/curtain.png") as Texture2D
 	cloth.albedo_color = Color(0.5, 0.62, 0.62)
@@ -80,5 +79,4 @@ func _quad(size: Vector2) -> QuadMesh:
 	cloth.emission = Color(0.55, 0.75, 1.0)
 	cloth.emission_texture = cloth.albedo_texture
 	cloth.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-	quad.material = cloth
-	return quad
+	return cloth

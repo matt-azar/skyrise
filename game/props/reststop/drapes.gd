@@ -12,17 +12,10 @@ func _ready() -> void:
 	remember()
 	for side: float in [-1.0, 1.0]:
 		var half := pivot(Vector3(side * (wide / 2.0 + 0.06), 0, 0))
-		var folds := PackedVector2Array()
-		var steps := 36
-		for i: int in steps + 1:
-			folds.append(Vector2(float(i) / steps, 0.03 * sin(i * 1.7)))
-		for i: int in steps + 1:
-			folds.append(Vector2(1.0 - float(i) / steps, 0.03 * sin((steps - i) * 1.7) - 0.006))
-		var cloth := part(Shapes.prism(folds, 1.62, Blocks.material("#1c6e6c r0.95")), Vector3.ZERO, half)
-		cloth.rotation.x = PI / 2.0
+		part(RestStopParts.mesh("drapes", "half"), Vector3.ZERO, half)
 		half.scale.x = -side
 		_halves.append(half)
-	tube([Vector3(-wide / 2.0 - 0.12, 0.84, 0), Vector3(wide / 2.0 + 0.12, 0.84, 0)], 0.012, "chrome")
+	part(RestStopParts.mesh("drapes", "rod"), Vector3.ZERO)
 	_handle = handle("", Vector3(wide * 0.9, 1.4, 0.12), Vector3.ZERO, func(_player: Player) -> void:
 		drawn = not drawn
 		sound("reststop_curtain", Vector3.ZERO, -8.0, 0.9)

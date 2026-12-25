@@ -22,13 +22,7 @@ func _ready() -> void:
 		drop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_hiss = loop("loop_reststop_shower", Vector3(-0.5, 1.2, 0), -9.0, 9.0)
 	_curtain = pivot(Vector3(0.75, 0, 0.36))
-	var folds := PackedVector2Array()
-	for i: int in 41:
-		folds.append(Vector2(-i / 40.0, 0.022 * sin(i * 1.6)))
-	for i: int in 41:
-		folds.append(Vector2(-1.0 + i / 40.0, 0.022 * sin((40 - i) * 1.6) - 0.004))
-	var cloth := part(Shapes.prism(folds, 1.6, Blocks.material("#2aa09c r0.6 a0.86")), Vector3(0, 1.12, 0), _curtain)
-	cloth.rotation.x = PI / 2.0
+	part(RestStopParts.mesh("bath", "curtain"), Vector3.ZERO, _curtain)
 	for i: int in 4:
 		_steam.append(RestStop.add_halo(self, Vector3(-0.4 + i * 0.3, 1.2 + 0.25 * i, 0.4), 1.6, Color(0.5, 0.55, 0.56, 0.0)))
 	_tap = handle("", Vector3(0.2, 0.3, 0.26), Vector3(-0.72, 0.95, 0), func(_player: Player) -> void:
