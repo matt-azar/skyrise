@@ -38,6 +38,7 @@ func _ready() -> void:
 	remember()
 	for material: ShaderMaterial in [_stone, _palm_stone]:
 		material.shader = PEOPLE
+		FinaleFigures.carve(material)
 		material.set_shader_parameter(&"rock_color", load(ROCK % "color"))
 		material.set_shader_parameter(&"rock_normal", load(ROCK % "normal"))
 		material.set_shader_parameter(&"bright", FinaleGround.of(self).look.models[0].bright)

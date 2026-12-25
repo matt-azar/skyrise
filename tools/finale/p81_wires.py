@@ -7,6 +7,7 @@ The wires fit the figures of the same name. The two palms have the same points i
 the game can bend one into the other. p81_reaches loses its own right hand. Run it after figures.py.
 """
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,7 @@ import trimesh
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import figure_file
 import figures
 from body import Body, _WEIGHTS, triangles
 
@@ -21,9 +23,12 @@ FIGURES = figures.figures()
 
 
 def posed(name, **more):
+    """The same body as figures.carve() makes, with the same face."""
     how = FIGURES[name]
-    body = Body(**how["body"])
-    points = body.pose({**how["pose"], **more})
+    who = how.get("seed", zlib.crc32(name.encode()) % 100000)
+    body = Body(seed=who, **how["body"])
+    face = how.get("face", str(figures.suits(how, np.random.default_rng(who + 1))))
+    points = body.pose({"face": face, **how["pose"], **more})
     ids = np.concatenate([triangles("body"), triangles("helper-l-eye", "helper-r-eye")])
     low = points[np.unique(ids), 1].min()
     points[:, 1] -= low
@@ -52,6 +57,17 @@ def rod(path, r, sides=5):
     return trimesh.Trimesh(np.concatenate(points), faces, process=False)
 
 
+def through(corners, x, y):
+    """The depths at which a line along z passes through triangles."""
+    a, b, c = corners[:, 0], corners[:, 1], corners[:, 2]
+    whole = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+    whole[np.abs(whole) < 1e-12] = np.inf
+    u = ((x - a[:, 0]) * (c[:, 1] - a[:, 1]) - (y - a[:, 1]) * (c[:, 0] - a[:, 0])) / whole
+    w = ((b[:, 0] - a[:, 0]) * (y - a[:, 1]) - (b[:, 1] - a[:, 1]) * (x - a[:, 0])) / whole
+    on = (u >= 0) & (w >= 0) & (u + w <= 1) & np.isfinite(whole)
+    return (a[:, 2] + u * (b[:, 2] - a[:, 2]) + w * (c[:, 2] - a[:, 2]))[on]
+
+
 def sew(name):
     body, points = posed(name)
     turn = body.turned["head"]
@@ -66,13 +82,21 @@ def sew(name):
     for _ in range(2):
         face = face.subdivide()
     v = face.vertices
+    # The figure itself, whose lids are thicker and more finely cut than the body's.
+    points, _, faces, _ = figure_file.read(name)
+    points = (points - middle) @ turn
+    lids = points[faces[(np.abs(points[faces]).max(1) < [0.07, 0.05, 0.08]).all(1)]]
     pieces = []
     for mark in ("eye.L", "eye.R"):
         eye = (body.at[mark] - middle) @ turn
         # Where the closed lids meet: the line of the lower lid's edge, a little below the middle of the eye.
         def on_face(x, y):
             d = np.hypot(v[:, 0] - x, v[:, 1] - y)
-            return np.array([x, y, v[d < 0.0032][:, 2].max() if (d < 0.0032).any() else v[d.argmin(), 2]])
+            z = v[d < 0.0032][:, 2].max() if (d < 0.0032).any() else v[d.argmin(), 2]
+            # Rays from in front, which meet neither the hood nor the back of the head that near to the skin.
+            hit = np.concatenate([through(lids, x + a, y + b) for a, b in ((0, 0), (0.0015, 0), (-0.0015, 0), (0, 0.0015), (0, -0.0015))])
+            hit = hit[np.abs(hit - z) < 0.011]
+            return np.array([x, y, hit.max() if len(hit) else z])
         own = np.random.default_rng(abs(hash_(name + mark)) % 1000)
         along = np.linspace(-0.0125, 0.0125, 7)
         seam = [on_face(eye[0] + x, eye[1] - 0.0052 + 0.0022 * (x / 0.0125) ** 2) for x in along]
@@ -118,16 +142,7 @@ def palms():
         figures.write("p81_palm_" + word, mesh, figures.shade(mesh, [around]))
         shapes[word] = mesh, body
     # The figure itself, without that hand.
-    import json, struct
-    path = figures.ROOT / "art/models/finale_figures/p81_reaches.glb"
-    data = path.read_bytes()
-    n = struct.unpack("<I", data[12:16])[0]
-    said = json.loads(data[20:20 + n])
-    blob = data[28 + n:]
-    def read(i, kind, wide):
-        a = said["accessors"][i]
-        return np.frombuffer(blob, kind, a["count"] * wide, said["bufferViews"][a["bufferView"]]["byteOffset"]).reshape(-1, wide)
-    v, c, f = read(0, "<f4", 3), read(2, "<f4", 4), read(3, "<u4", 1).reshape(-1, 3)
+    v, _, f, tone = figure_file.read("p81_reaches")
     body = shapes["open"][1]
     wrist, way = body.at["wrist.R"], body.at["finger3-1.R"] - body.at["wrist.R"]
     way /= np.linalg.norm(way)
@@ -135,7 +150,7 @@ def palms():
     gone = ((off @ way) > -0.035) & (np.linalg.norm(off, axis=1) < 0.26) & (cKDTree(shapes["open"][0].vertices).query(v)[0] < 0.012)
     f = f[~gone[f].any(1)]
     mesh = trimesh.Trimesh(v, f, process=False)
-    figures.write("p81_reaches", mesh, c[:, 0])
+    figures.write("p81_reaches", mesh, tone)
     middle = shapes["open"][0].vertices.mean(0)
     print("hand at", middle.round(3).tolist())
 

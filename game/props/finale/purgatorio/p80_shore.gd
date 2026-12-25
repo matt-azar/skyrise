@@ -65,6 +65,7 @@ static func rough(color: Color, meters: float) -> ShaderMaterial:
 	paint.set_shader_parameter(&"rock_normal", load("res://art/textures/hotel_marble_cream/normal.jpg"))
 	paint.set_shader_parameter(&"color", color)
 	paint.set_shader_parameter(&"meters", meters)
+	FinaleFigures.carve(paint)
 	return paint
 
 

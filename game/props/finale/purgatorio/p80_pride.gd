@@ -154,6 +154,10 @@ func _raise_frieze() -> void:
 	for kind: String in ["stone", "gold", "stir", "back"]:
 		var paint := ShaderMaterial.new()
 		paint.shader = RELIEF
+		FinaleFigures.carve(paint)
+		paint.set_shader_parameter(&"grime", 0.25)
+		paint.set_shader_parameter(&"marks", 0.45)
+		paint.set_shader_parameter(&"pits", 0.35)
 		paint.set_shader_parameter(&"marble", load(MARBLE))
 		paint.set_shader_parameter(&"center", center)
 		paint.set_shader_parameter(&"gilded", kind == "gold")

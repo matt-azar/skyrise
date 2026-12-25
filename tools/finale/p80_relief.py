@@ -11,8 +11,6 @@ flat toward the stone, more the farther back it is. What cannot be seen from the
 thrown away, and the light is worked out over the whole and kept in the points: red is how open a place
 is, green and blue how much of the sun and of the glow before it reach it.
 """
-import json
-import struct
 import sys
 from pathlib import Path
 
@@ -23,6 +21,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import p80_plan as plan
+from figure_file import read
 from p80_things import bar, block, boulder, eagle, feather, feathers, horse, ox, rearing, spin, unit
 from rock import ROOT, noise, write
 
@@ -33,15 +32,9 @@ STORE = {}
 def person(name):
     """A figure, with the gray of its points as `tone`."""
     if name not in STORE:
-        raw = (ROOT / f"art/models/finale_figures/{name}.glb").read_bytes()
-        size = struct.unpack("<I", raw[12:16])[0]
-        about = json.loads(raw[20:20 + size])
-        got = []
-        for accessor, kind, wide in zip(about["accessors"], ("<f4", "<f4", "<f4", "<u4"), (3, 3, 4, 3)):
-            view = about["bufferViews"][accessor["bufferView"]]
-            got.append(np.frombuffer(raw, kind, view["byteLength"] // 4, 28 + size + view["byteOffset"]).reshape(-1, wide))
-        STORE[name] = trimesh.Trimesh(got[0].astype(float), got[3].astype(int), process=False)
-        STORE[name].metadata["tone"] = got[2][:, 0].astype(float)
+        v, _, f, tone = read(name)
+        STORE[name] = trimesh.Trimesh(v, f, process=False)
+        STORE[name].metadata["tone"] = tone[:, 0]
     return STORE[name]
 
 

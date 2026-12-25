@@ -106,11 +106,11 @@ FIGURES = {
     "p82_first": {"body": {"old": 0.6}, "hair": True, "pose": {**STEP_L, "bend": (6, 0, 0), "head": (-6, 0, 0), "arm_l": ((0.12, -0.35, 1), (0.0, 0.25, 1)), "hand_l": (0, 0.8, 0.8), "curl_l": 0.05, "arm_r": ((-0.25, -0.9, 0.5), (0.1, -0.1, 1)), "curl_r": 0.1},
                   "cloth": {"kind": "cloak", "length": 1.4, "wind": (0, 0, -1.6)}, "faces": 10000},
     # Marco the Lombard, turned round to answer.
-    "p82_marco": {"body": {"old": 0.4, "muscle": 0.3, "height": 1.8}, "hair": True, "pose": {"leg_l": ((0.12, -1, 0.05), (0.03, -1, -0.08)), "leg_r": ((-0.12, -1, 0.22), (-0.02, -1, -0.1)), "bend": (3, -10, 0), "head": (-4, -14, 4), "mouth": 0.3,
+    "p82_marco": {"seed": 3, "body": {"old": 0.4, "muscle": 0.3, "height": 1.8}, "hair": True, "pose": {"leg_l": ((0.12, -1, 0.05), (0.03, -1, -0.08)), "leg_r": ((-0.12, -1, 0.22), (-0.02, -1, -0.1)), "bend": (3, -10, 0), "head": (-4, -14, 4), "mouth": 0.3,
                   "arm_r": ((-0.3, -0.8, 0.7), (-0.1, 0.25, 1)), "hand_r": (-0.2, 0.1, 1), "curl_r": 0.12, "arm_l": ((0.25, -1, 0.15), (-0.75, 0.25, 0.6)), "curl_l": 0.3}, "cloth": {"kind": "cloak", "length": 1.42}, "faces": 11000},
     # Canto 15: the mother in the door of the temple, and the boy.
-    "p82_mother": {"body": {"sex": "female", "height": 1.68}, "hair": True, "pose": {"leg_l": ((0.08, -1, 0.18), (0, -1, -0.12)), "leg_r": ((-0.1, -1, -0.02), (0, -1, -0.12)), "bend": (4, 0, 0), "head": (14, 0, 0), "arm_l": ((0.45, -0.8, 0.75), (0.15, 0.1, 1)), "arm_r": ((-0.45, -0.8, 0.75), (-0.15, 0.0, 1)),
-                   "hand_l": (0.2, 0.3, 1), "hand_r": (-0.2, 0.3, 1), "curl_l": 0.08, "curl_r": 0.08}, "cloth": {"kind": "shroud", "length": 1.66, "face": True}, "faces": 9000},
+    "p82_mother": {"body": {"sex": "female", "height": 1.68}, "hair": False, "pose": {"leg_l": ((0.08, -1, 0.18), (0, -1, -0.12)), "leg_r": ((-0.1, -1, -0.02), (0, -1, -0.12)), "bend": (4, 0, 0), "head": (14, 0, 0), "arm_l": ((0.45, -0.8, 0.75), (0.15, 0.1, 1)), "arm_r": ((-0.45, -0.8, 0.75), (-0.15, 0.0, 1)),
+                   "hand_l": (0.2, 0.3, 1), "hand_r": (-0.2, 0.3, 1), "curl_l": 0.08, "curl_r": 0.08}, "cloth": {"kind": "shroud", "length": 1.66, "face": (0.20, 0.082, 0.105), "follows": True}, "faces": 9000},
     "p82_boy": {"body": {"height": 1.28, "weight": -0.2}, "hair": True, "pose": {"leg_l": ((0.08, -1, 0.02), (0, -1, -0.04)), "leg_r": ((-0.08, -1, 0.12), (0, -1, -0.06)), "head": (-20, 0, 0), "arm_l": ((0.2, -1, 0.1), (-0.5, 0.2, 0.8)), "arm_r": ((-0.3, -0.7, 0.6), (-0.1, 0.7, 0.7)), "curl_r": 0.15},
                 "cloth": {"kind": "cloak", "length": 0.98, "collar": 0.06, "neck": 0.065}, "faces": 6000},
     # Pisistratus, mild, and his wife who wants revenge.
@@ -131,7 +131,7 @@ FIGURES = {
     # Haman, disdainful even so.
     "p82_haman": {"body": {"muscle": 0.7, "old": 0.3}, "hair": True, "stand": False, "pose": {"leg_l": ((0.06, -1, 0.3), (0.0, -1, -0.2)), "leg_r": ((-0.06, -1, 0.22), (0.03, -1, -0.14)), "foot_l": (0, -1, 0.5), "foot_r": (0, -1, 0.5), "bend": (4, 0, 8), "head": (12, 26, 6),
                   "arm_l": ((1, 0.32, 0.0), (1, 0.28, -0.1)), "arm_r": ((-1, 0.36, 0.0), (-1, 0.22, -0.1)), "curl_l": 0.55, "curl_r": 0.55}, "cloth": {"kind": "cloak", "length": 1.25, "open": 0.25, "floor": -9, "wind": (0.6, 0, -1.5)}, "add": [cross], "faces": 10000},
-    "p82_mordecai": {"body": {"old": 0.9}, "hair": True, "pose": {"leg_l": ((0.09, -1, 0.02), (0, -1, -0.05)), "leg_r": ((-0.1, -1, 0.14), (0, -1, -0.08)), "head": (-16, 0, 0), "arm_l": ((0.2, -1, 0.1), (-0.6, 0.0, 0.8)), "arm_r": ((-0.2, -1, 0.1), (0.6, 0.1, 0.8))}, "cloth": {"kind": "shroud", "length": 1.7, "face": True}, "faces": 6000},
+    "p82_mordecai": {"seed": 5, "body": {"old": 0.9}, "hair": False, "pose": {"leg_l": ((0.09, -1, 0.02), (0, -1, -0.05)), "leg_r": ((-0.1, -1, 0.14), (0, -1, -0.08)), "head": (-16, 0, 0), "arm_l": ((0.2, -1, 0.1), (-0.6, 0.0, 0.8)), "arm_r": ((-0.2, -1, 0.1), (0.6, 0.1, 0.8))}, "cloth": {"kind": "shroud", "length": 1.7, "face": (0.20, 0.082, 0.105), "follows": True}, "faces": 6000},
     # Lavinia, weeping for her mother.
     "p82_lavinia": {"body": {"sex": "female", "height": 1.66}, "hair": True, "pose": {**KNEEL, "bend": (26, 0, 0), "head": (30, 0, 0), "arm_l": ((0.15, -0.55, 0.85), (-0.5, 0.95, 0.12)), "arm_r": ((-0.15, -0.55, 0.85), (0.5, 0.95, 0.12)), "hand_l": (-0.4, 1, -0.2), "hand_r": (0.4, 1, -0.2), "curl_l": 0.2, "curl_r": 0.2},
                     "cloth": {"kind": "cloak", "length": 1.25}, "faces": 10000},

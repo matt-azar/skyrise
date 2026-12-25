@@ -3,6 +3,7 @@ shader_type spatial;
 // and when the sun comes up, gold runs along the whole wall.
 render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 
 uniform sampler2D marble : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D picture : filter_linear_mipmap, repeat_disable; // The light on the stone behind, for `behind`.
@@ -51,8 +52,15 @@ void fragment() {
 	vec3 w = pow(abs(n), vec3(4.0));
 	w /= w.x + w.y + w.z;
 	vec3 p = at * 0.45;
+	vec3 view = CAMERA_POSITION_WORLD - at;
+	float far = length(view);
+	view /= far;
 	vec3 veins = texture(marble, p.zy).rgb * w.x + texture(marble, p.xz).rgb * w.y + texture(marble, p.xy).rgb * w.z;
 	vec3 skin = mix(vec3(1.0), veins * 1.25, 0.55) * color;
+	// The marks of the chisel, which are only seen from near.
+	float gloss;
+	float metal = 0.0;
+	skin = figure_carving(skin, 0.0, open.r, 0.0, at - center, vec3(0.0, 1.0, 0.0), far, 0.0, n, gloss, metal);
 	// Dust and time in the hollows.
 	skin *= mix(vec3(0.50, 0.42, 0.36), vec3(1.0), smoothstep(0.17, 0.72, open.r));
 	if (behind) {
@@ -65,7 +73,6 @@ void fragment() {
 	float beat = TIME * 0.16 - s * 0.10;
 	vec3 way = normalize(along * -cos(beat) * 1.15 + vec3(0.0, 0.55 + 0.25 * sin(beat * 0.7), 0.0) + out_ * 0.55);
 	light += finale_sky.rgb * max(dot(n, way), 0.0) * open.r * open.r * mix(1.05, 0.5, here) * passing;
-	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec3 shown;
 	if (gilded) {
 		vec3 back = reflect(-view, n);
