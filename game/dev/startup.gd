@@ -4,6 +4,7 @@ extends Node
 ## long frames. Use through scripts/bench --startup.
 
 const LONG_MS := 50.0
+const STILL_MS := 500.0
 const TURN_SECONDS := 8.0
 const AFTER_SECONDS := 4.0
 
@@ -57,6 +58,12 @@ func _game() -> Game:
 	return get_tree().root.find_child("Game", true, false) as Game
 
 
+func _pipelines() -> String:
+	return "%d mesh, %d surface, %d draw and %d special pipelines so far" % [
+			Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_MESH), Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SURFACE),
+			Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_DRAW), Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SPECIALIZATION)]
+
+
 func _note(step: String) -> void:
 	if not _steps.has(step):
 		_steps[step] = Time.get_ticks_msec()
@@ -71,3 +78,7 @@ func _on_frame() -> void:
 		_times.append(took)
 	else:
 		_longest_wait = maxf(_longest_wait, took)
+		if took > STILL_MS:
+			var game := _game()
+			print("startup stood still for %.1f s until %.1f s, %s, %s" % [took / 1000.0, now / 1000000.0,
+					"%d%%, %s" % [game.progress * 100.0, game.floors.doing()] if game != null else "before the game", _pipelines()])

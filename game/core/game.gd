@@ -8,12 +8,13 @@ const AUTOSAVE_SECONDS := 30.0
 const LAST_FRAMES := 5 # Two more than Godot prepares ahead of the card.
 ## Ways the player's eye is turned behind the loading screen, once around.
 const WAYS := 4
-const FEWEST_FRAMES := 3 ## Drawn each way at least, and after the last new pipeline.
+const FEWEST_FRAMES := 3 ## Drawn once all of a view is in sight.
+const NEAREST := 1.0 ## How far the eye sees at first, in meters, and how much farther each frame.
+const FARTHER := 1.6
+const CREEP := 0.005 ## The part of the way that the bar goes in each frame while it isn't known how much is left.
 const FRAMES_FOR_A_REFLECTION := 2
-const LONGEST_LOOK := 4.0 # Seconds for all but the fewest frames, however slow the card is.
-## Counts every pipeline Godot has to wait for. The rest it makes in the background.
-const PIPELINES: Array[Performance.Monitor] = [Performance.PIPELINE_COMPILATIONS_MESH,
-		Performance.PIPELINE_COMPILATIONS_SURFACE, Performance.PIPELINE_COMPILATIONS_DRAW]
+const LONGEST_LOOK := 4.0 # Seconds for the reflections. The rest are drawn once the player sees them.
+const LONGEST_LOOK_LATER := 1.5 # On any other start.
 ## Says which shaders the last start had. It lies with Godot's own, so both go together.
 const PREPARED := "user://shader_cache/prepared.txt"
 const OPEN_AIR := preload("res://art/blue_hour.tres")
@@ -239,42 +240,71 @@ func _shaders_wanted() -> String:
 
 ## Draws what the player will see first, all the way around, while the loading screen
 ## still covers it. Otherwise pipelines and reflections would hold up the first frames.
-## Nothing moves meanwhile, so nothing notices being looked at.
+## On a first start it comes into sight a little at a time, as each frame waits for
+## whatever is new in it, and the bar should go on. Nothing moves meanwhile, so nothing notices being
+## looked at.
 func _look_around() -> void:
 	get_tree().paused = true
-	get_viewport().disable_3d = false
 	var camera := player.camera
 	var ahead := camera.global_transform
-	var reflections := floors.find_children("*", "ReflectionProbe", true, false).filter(
-			func(probe: ReflectionProbe) -> bool: return probe.global_position.distance_to(ahead.origin) < probe.size.length() + RoomReflections.REACH).size()
-	var frames := FEWEST_FRAMES + ceili(float(reflections * FRAMES_FOR_A_REFLECTION) / WAYS)
-	var began := Time.get_ticks_msec()
+	var sight := camera.cull_mask
+	var far := camera.far
+	var reflections: Array[Node] = floors.find_children("*", "ReflectionProbe", true, false).filter(
+			func(probe: ReflectionProbe) -> bool: return probe.visible)
+	for probe: ReflectionProbe in reflections:
+		probe.hide()
+	# With 3D on and nothing in sight, Godot starts on the pipelines of everything there
+	# is, and no frame has to wait for them.
+	camera.cull_mask = 0
+	await _work_off(0.91)
+	get_viewport().disable_3d = false
+	await _draw(FEWEST_FRAMES)
+	await _work_off(0.93)
+	# The first sight of baked light makes it start on other pipelines for everything,
+	# so it gets one glimpse, and then the time to make them.
+	camera.far = NEAREST
+	camera.cull_mask = sight
+	await _draw(1)
+	camera.cull_mask = 0
+	await _draw(FEWEST_FRAMES)
+	await _work_off(0.95)
+	camera.cull_mask = sight
+	if _is_closing:
+		return
 	for way: int in range(1, WAYS + 1): # The last is straight ahead again.
 		camera.global_transform = Transform3D(Basis(Vector3.UP, TAU * way / WAYS) * ahead.basis, ahead.origin)
-		var left := frames
-		var drawn := 0
-		var pipelines := _pipelines()
-		while left > 0 and (drawn < FEWEST_FRAMES or Time.get_ticks_msec() - began < LONGEST_LOOK * 1000.0 * way / WAYS):
-			await get_tree().process_frame
-			if _is_closing:
-				return
-			left -= 1
-			drawn += 1
-			if _pipelines() != pipelines:
-				pipelines = _pipelines()
-				left = maxi(left, FEWEST_FRAMES)
-		progress = lerpf(0.9, 1.0, float(way) / WAYS)
-	camera.global_transform = ahead
+		camera.far = NEAREST if is_first_start else far
+		while camera.far < far:
+			await _draw(1)
+			camera.far = minf(camera.far * FARTHER, far)
+		await _draw(FEWEST_FRAMES)
+		progress = lerpf(0.95, 0.98, float(way) / WAYS)
+	var began := Time.get_ticks_msec()
+	reflections.sort_custom(func(a: ReflectionProbe, b: ReflectionProbe) -> bool:
+		return a.global_position.distance_squared_to(ahead.origin) < b.global_position.distance_squared_to(ahead.origin))
+	for i: int in reflections.size(): # The nearest first, and as many as there is time for.
+		(reflections[i] as ReflectionProbe).show()
+		if Time.get_ticks_msec() - began < (LONGEST_LOOK if is_first_start else LONGEST_LOOK_LATER) * 1000.0:
+			await _draw(FRAMES_FOR_A_REFLECTION)
+			progress = lerpf(0.98, 1.0, float(i + 1) / reflections.size())
 	get_tree().paused = false
 	await get_tree().physics_frame # The floor is solid again after this.
 	await get_tree().physics_frame
 
 
-func _pipelines() -> int:
-	var count := 0
-	for monitor: Performance.Monitor in PIPELINES:
-		count += int(Performance.get_monitor(monitor))
-	return count
+func _draw(frames: int) -> void:
+	for i: int in frames:
+		await get_tree().process_frame
+
+
+## Waits for what Godot has queued in the background, while the bar creeps on.
+func _work_off(until: float) -> void:
+	var last := WorkerThreadPool.add_task(func() -> void: pass)
+	while not WorkerThreadPool.is_task_completed(last):
+		progress = lerpf(progress, until, CREEP)
+		await get_tree().process_frame
+	WorkerThreadPool.wait_for_task_completion(last)
+	progress = until
 
 
 ## Below the street there is no city to draw and no sky to light things.
