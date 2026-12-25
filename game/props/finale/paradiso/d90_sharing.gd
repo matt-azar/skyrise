@@ -56,6 +56,8 @@ func _build() -> void:
 	add_child(FinaleMotes.new())
 	loop("loop_finale_paradiso", Vector3(0, 6, 0), -14.0, 90.0).play()
 	_shine(0.0)
+	if OS.has_environment("D90"):
+		_peek.call_deferred(float(OS.get_environment("D90")))
 
 
 func _show_done() -> void:
@@ -304,7 +306,8 @@ func _stand_statue() -> void:
 	_fire.position = FLAME_AT - Vector3.UP * 0.04
 	_taper.add_child(_fire)
 	_halo = FinaleSouls.one(FLAME_AT + Vector3.UP * 0.06, Color("#ffb65c"), 1.3)
-	_halo.value(&"energy", 1.1)
+	_halo.value(&"energy", 1.3)
+	_halo.value(&"least", 0.045)
 	_halo.value(&"drift", 0.0)
 	_halo.value(&"ring", 0.3)
 	_taper.add_child(_halo)
@@ -355,3 +358,12 @@ func _hold_taper(delta: float) -> void:
 ## The flame, in the world.
 func flame_at() -> Vector3:
 	return _taper.to_global(FLAME_AT)
+
+
+func _peek(seconds: float) -> void:
+	carried = true
+	light(6)
+	carried = false
+	for k: int in int(seconds * 30.0):
+		_process(1.0 / 30.0)
+	set_process(false)

@@ -432,7 +432,7 @@ def bay(kind):
         for e in np.linspace(0.0, 1.0, 13):
             line = []
             for k, b in enumerate(q):
-                dip = 1 - 0.09 * abs(math.sin(b * flutes)) ** 0.6 * (0.2 + e)
+                dip = 1 - 0.09 * abs(math.sin(b * flutes)) ** 0.6 * 3.6 * e * (1 - e ** 3)
                 # From the shell's hinge at the back out to the arch.
                 x, y = math.cos(b) * e, math.sin(b) * e
                 z = -math.sqrt(max(0.0, 1 - e * e)) * 0.85
@@ -842,11 +842,11 @@ def face():
         t = back.reshape(-1, 3)
         q, d = p[used].copy(), shut[used] * k
         # Rounder than a head, and laid flat toward its edge, so that it grows out of the disc.
-        q[:, 0] *= 1.30
+        q[:, 0] *= 1.48
         deep = (q[:, 2] - (nose[2] - 0.075)) * k * 0.62
-        edge = np.clip((np.hypot(q[:, 0] / 1.12, q[:, 1]) / 0.115 - 0.7) / 0.3, 0, 1)
+        edge = np.clip((np.hypot(q[:, 0] / 1.25, q[:, 1]) / 0.115 - 0.7) / 0.3, 0, 1)
         flat = np.column_stack([q[:, 0] * k * 0.93, q[:, 1] * k * 0.93, 0.62 + np.maximum(deep, 0) * (1 - edge ** 2)])
-        d[:, 0] *= 1.2
+        d[:, 0] *= 1.4
         if material.startswith("white"):
             flat[:, 2] -= 0.02
         own = Mesh()

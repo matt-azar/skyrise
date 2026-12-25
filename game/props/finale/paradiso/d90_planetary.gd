@@ -19,6 +19,7 @@ func _ready() -> void:
 		var arm := hall.put("planet_%d" % i, paint, Vector3.ZERO, self)
 		arm.rotation.y = i * 2.1 + 0.6
 		_arms.append(arm)
+	scale = Vector3.ONE * 1.25
 	handle("Turn the planets", Vector3(1.6, 0.8, 1.6), Vector3(0, 1.3, 0), func(_player: Player) -> void:
 		speed = minf(speed + PUSH, MOST)
 		sound("d90_ratchet", Vector3(0, 1.2, 0), -8.0))

@@ -44,7 +44,7 @@ vec3 d90_lamps(vec3 at, vec3 n, vec3 mirrored, float tight, out vec3 shine) {
 	vec3 way = taper.xyz - at;
 	float far = length(way);
 	way /= max(far, 0.01);
-	light += CANDLE * taper.w * clamp(dot(n, way) * 0.7 + 0.3, 0.0, 1.0) * 13.0 / (7.0 + far * far);
+	light += CANDLE * taper.w * clamp(dot(n, way) * 0.7 + 0.3, 0.0, 1.0) * (13.0 / (7.0 + far * far) + 0.42 * smoothstep(8.0, 0.0, wave) / (1.0 + far * far / 110.0));
 	shine += CANDLE * taper.w * pow(max(dot(mirrored, way), 0.0), tight) * tight * 0.25 / (3.0 + far);
 	return light;
 }
@@ -78,6 +78,6 @@ vec3 d90_shade(vec3 at, vec3 n, vec3 view, vec3 color, float metal, float rough,
 	vec3 bright = around * 1.55 + vec3(0.07, 0.04, 0.02);
 	vec3 seen = mix(dim, bright, day) * mix(0.10, 1.0, open) + shine * open;
 	vec3 gold = color * (seen * 1.05 + light * 0.36);
-	vec3 plain = color * light + seen * (0.03 + edge * 0.35) * (1.0 - rough);
+	vec3 plain = color * light + seen * (0.03 + edge * 0.22) * (1.0 - rough);
 	return mix(plain, gold, metal);
 }

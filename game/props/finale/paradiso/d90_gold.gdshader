@@ -10,6 +10,7 @@ uniform float clock = 0.0; // How far the great wheel has turned.
 uniform bool turns = false; // Wheels: each copy's custom data are its turn at the start and its speed.
 uniform float turned = 0.0; // For a single one.
 uniform bool eyes = false; // The sun's face, whose lids move by its UV.
+uniform vec2 eye_at = vec2(0.88, 0.16); // The middle of the left one.
 uniform float shut : hint_range(0.0, 1.0) = 0.0;
 uniform float row = 4.0;
 uniform float glow = 0.0;
@@ -123,6 +124,14 @@ void fragment() {
 		metal = figure_metal;
 		rough = mix(0.5, 0.42, metal);
 	}
+	if (eyes) {
+		rough = 1.0;
+		if (kind == 2) { // The eyes look down into the hall.
+			vec2 iris = vec2(abs(place.x), place.y) - eye_at;
+			color = mix(color, vec3(0.03, 0.10, 0.42), smoothstep(0.19, 0.17, length(iris)));
+			color = mix(color, vec3(0.01), smoothstep(0.085, 0.07, length(iris)));
+		}
+	}
 	vec3 made = vec3(0.0);
 	if (ornament == 1) { // Wheels: turned on a lathe, with lines round them and notches between.
 		float r = length(place.xy);
@@ -209,9 +218,10 @@ void fragment() {
 	} else if (ornament == 6) { // A name.
 		float id = own.z - 1.0;
 		vec2 on = vec2((mod(id, 4.0) + UV.x) * 0.25, 0.75 + (floor(id / 4.0) + clamp(UV.y, 0.03, 0.97)) / 32.0);
-		if (texture(signs, on).r < 0.40) {
-			discard;
-		}
+		float e = length(fwidth(UV)) * 500.0;
+		ink = smoothstep(-0.12, 0.12, (texture(signs, on).r - 0.45) / max(1.0, e * 0.25));
+		filled = vec3(0.05, 0.03, 0.03);
+		color = vec3(0.90, 0.85, 0.75);
 	} else if (ornament == 7) { // Fine rays, pressed into the leaf.
 		float a = atan(place.y, place.x) / TAU * 96.0;
 		float r = length(place.xy);
