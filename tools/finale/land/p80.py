@@ -66,16 +66,25 @@ def sand(x, z):
 
 
 def crags(p, d, high, wide, seed, beds=1.7):
-    """Broken cliff: upright ribs, sloping beds and rubble."""
-    near = np.abs(d) < high * 3 + 1.5
+    """Broken cliff: beds of uneven thickness that stand out and draw back, upright breaks, and rubble."""
+    near = np.abs(d) < np.max(high) * 3 + 1.5
     if near.any():
+        high = high[near] if np.ndim(high) else high
         q = p[near]
-        rib = noise(q * [1, 0.28, 1], wide, seed, 4)
-        rib = rib * 0.4 + (0.5 - np.abs(noise(q * [1, 0.3, 1], wide * 0.55, seed + 3, 4))) * 1.0
-        layer = (q[:, 1] + q[:, 0] * 0.05 - q[:, 2] * 0.03 + noise(q, wide, seed + 5, 2) * 0.7) / beds
-        shelf = np.abs(layer - np.floor(layer) - 0.5) * 2
+        big = noise(q * [1, 0.6, 1], wide * 2.6, seed + 11, 2)
+        bent = q + np.column_stack([big, 0 * big, noise(q, wide * 2.2, seed + 13, 2)]) * wide * 0.5
+        rib = 0.5 - np.abs(noise(bent * [1, 0.24, 1], wide * 0.9, seed + 3, 4)) * 1.3
+        layer = (q[:, 1] + q[:, 0] * 0.05 - q[:, 2] * 0.03 + noise(q, wide * 1.6, seed + 5, 2) * 0.9) / beds
+        layer = layer + 0.33 * np.sin(layer * 1.9 + seed) + 0.17 * np.sin(layer * 4.3)
+        which = np.floor(layer)
+        into = layer - which
+        # Each bed breaks off at another depth, and not everywhere at the same one.
+        part = np.floor(noise(bent * [1, 0, 1] + np.column_stack([which * 3.7, 0 * which, which * 5.1]), wide * 0.7, seed + 7, 2) * 3.2) / 3.2
+        out = np.sin(which * 12.99 + seed) * 0.42 + part * 0.9
+        lip = np.minimum(into, 1 - into)
+        shelf = out * step(lip, 0.0, 0.09) - 0.55 * (1 - step(lip, 0.0, 0.05))
         d = d.copy()
-        d[near] += (rib + (step(shelf, 0.1, 0.8) - 0.5) * 0.38 + 0.16 * noise(q, wide * 0.16, seed + 8, 2)) * high
+        d[near] += ((rib - 0.15) * (0.75 + 0.5 * big) + shelf * 0.55 + big * 0.5 + 0.20 * noise(q, wide * 0.14, seed + 8, 3)) * -high
     return d
 
 
@@ -101,6 +110,7 @@ def terrace_slab(p):
     edge = plan.WIDE + 0.35 * np.sin(s * 0.7) + 0.2 * np.sin(s * 1.9 + 1) + 6.0 * step(s, 49.5, 53)
     below = np.maximum(HIGH - 0.6 - y, 0)
     side = out - edge - below * 0.10 - 0.8 * step(below, 0, 1.5)
+    side = np.maximum(side, z - 0.2 - 0.06 * below) # South of the gate lies the bay.
     return np.maximum(side, y - HIGH), s, out
 
 
@@ -223,8 +233,11 @@ def land(p):
     d = np.minimum(d, crags(p, west, 1.1, 5.0, 29))
     # The path, on a bank of broken rock.
     far, high = near_path(x, z, WAY)
-    bank = np.maximum((far - 1.55) * 0.75 - 0.42 * np.maximum(high - y, 0), y - high)
-    d = np.minimum(d, crags(p, bank, 0.42, 2.0, 31))
+    bank = np.full(len(p), 1e9)
+    for piece in zip(WAY[:-1], WAY[1:]):
+        beside, there = near_path(x, z, np.array(piece))
+        bank = np.minimum(bank, np.maximum((beside - 1.55) * 0.8 - 0.27 * np.maximum(there - y, 0), y - there))
+    d = np.minimum(d, crags(p, bank, np.clip((far - 1.2) * 0.7, 0.05, 0.85), 2.4, 31, beds=0.9))
     # Smooth stone round the gate, and the wall of the terrace.
     d = np.minimum(d, crags(p, portal_rock(p), 0.55, 2.8, 41))
     wall = np.maximum(np.maximum(out + 0.05, -0.3 - out - 1.5), np.maximum(np.maximum(s - 45.0, 1.8 - s), y - HIGH - 6.1))
@@ -393,7 +406,7 @@ def make_spots():
     result["reeds"] = reeds
     for kind in ("grass", "grass_long", "flowers_a", "flowers_b"):
         result[kind] = []
-    for name, count in (("p80_shore", 9000), ("p80_terrace", 9000)):
+    for name, count in (("p80_shore", 4600), ("p80_terrace", 3600)):
         v, n, c, f = read(name)
         corners = v[f]
         area = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1)

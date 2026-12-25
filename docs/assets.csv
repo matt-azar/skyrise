@@ -5905,3 +5905,22 @@ art/sounds/loop_b10_sighs.ogg,"Sighs of a crowd, made by tools/audio/finale_b10.
 art/sounds/loop_b10_company.ogg,"A soft chord of open fifths, made by tools/audio/finale_b10.py",Made for Skyrise,Skyrise,Own work
 art/models/finale_rock/b10_*.glb,"The land, castle and boat of B10, carved by tools/finale/land/b10.py",Made for Skyrise,Skyrise,Own work
 art/textures/purgatorio_air/,Waves and clouds drawn by tools/finale/purgatorio_air.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p80_wash.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p80_air.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_finale_p80_song.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_reed.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_grow.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_dew.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_key.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_doors.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_cut.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_touch.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_lift.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_set.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_sun.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_breath_0.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_breath_1.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/sounds/finale_p80_breath_2.ogg,Made by tools/audio/finale_p80.py,Made for Skyrise,Skyrise,Own work
+art/models/finale_rock/p80_*.glb,"The land, wall, floor and loose things of 80, made by tools/finale/land/p80.py, p80_relief.py and p80_loose.py. The heads of the horses and oxen are from Poly Haven's horse_head, horse_statue_01 and bull_head",https://polyhaven.com,Poly Haven and Skyrise,CC0
+art/models/finale_rock/purgatorio_hand.glb,"A hand made by tools/finale/purgatorio_hand.py, from the base mesh of MakeHuman",https://github.com/makehumancommunity/makehuman,MakeHuman Team and Skyrise,CC0
+art/textures/finale_p80/,Light and slopes of the carvings on 80. Made by tools/finale/p80_relief.py,Made for Skyrise,Skyrise,Own work
