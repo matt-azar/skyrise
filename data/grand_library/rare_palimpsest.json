@@ -1,0 +1,25 @@
+{
+ "title": "A leaf that was used twice",
+ "leaves": [
+  {
+   "ultraviolet": "These are the books of this house, written down by Anselm, who keeps them. There are forty-one.",
+   "infrared": "The prior wants the parchment for a prayer. I am to scrape off this list.",
+   "raking": "Written at Michaelmas, 1311."
+  },
+  {
+   "ultraviolet": "Sold this year: a book of stars, a book of songs and three books of sermons. The price was nine shillings.",
+   "infrared": "The boards went to the carpenter, and the leather to the shoemaker.",
+   "raking": "Thirty-six books are left."
+  },
+  {
+   "ultraviolet": "One book was not sold because no buyer asked for it. I have put it in the small room behind the shelves.",
+   "infrared": "The door is behind the books that nobody asks for.",
+   "raking": "The prior does not know this."
+  },
+  {
+   "ultraviolet": "I have scraped the list and written the prayer over it, as I was told. The last books are sold on Friday.",
+   "infrared": "This is the only record of the books. Please copy it.",
+   "raking": "Anselm, librarian of this house."
+  }
+ ]
+}

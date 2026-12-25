@@ -1,0 +1,68 @@
+{
+ "title": "The Hours of Jeanne d'Evreux",
+ "line": "Paris, about 1325. Painted by Jean Pucelle for Jeanne d'Evreux, Queen of France.",
+ "page": [
+  0.0615,
+  0.0925
+ ],
+ "cloth": "#6b4327",
+ "thick": 0.034,
+ "openings": [
+  {
+   "say": "The calendar page for January.",
+   "wide": "00"
+  },
+  {
+   "say": "The calendar page for May, with a man hawking.",
+   "wide": "01"
+  },
+  {
+   "say": "The calendar page for December. The goat with a shell is Capricorn.",
+   "wide": "02"
+  },
+  {
+   "say": "The arrest of Christ, and the Annunciation. The people below are playing Hot Cockles.",
+   "wide": "03"
+  },
+  {
+   "say": "The Visitation. Two men joust on a goat and a ram in the margin.",
+   "wide": "04"
+  },
+  {
+   "say": "The Nativity. Pucelle painted the figures in shades of gray.",
+   "wide": "05"
+  },
+  {
+   "say": "The angel appears to the shepherds.",
+   "wide": "06"
+  },
+  {
+   "say": "The figures on this page stand outside the frame.",
+   "wide": "07"
+  },
+  {
+   "say": "The Deposition from the Cross, and the Adoration of the Magi.",
+   "wide": "08"
+  },
+  {
+   "say": "The Flight into Egypt. The margin shows a legend about a field of wheat.",
+   "wide": "09"
+  },
+  {
+   "say": "The Coronation of the Virgin, with musicians.",
+   "wide": "10"
+  },
+  {
+   "say": "Saint Louis, King of France. He was the queen's great-grandfather.",
+   "wide": "11"
+  },
+  {
+   "say": "Text pages, with small figures in the margins.",
+   "wide": "12"
+  },
+  {
+   "say": "Text pages. The ends of the lines are filled with animals.",
+   "wide": "13"
+  }
+ ]
+}

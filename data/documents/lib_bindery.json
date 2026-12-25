@@ -1,0 +1,161 @@
+{
+ "rules": {
+  "name": "the rules of the shop",
+  "style": "plaque",
+  "size": [
+   0.34,
+   0.42
+  ],
+  "paper": "e4d9bd",
+  "ink": "1c1816",
+  "accent": "7a2a22",
+  "pages": [
+   [
+    {
+     "title": "Bindery Rules",
+     "center": true
+    },
+    {
+     "line": true
+    },
+    {
+     "text": "Wash your hands before you handle paper."
+    },
+    {
+     "text": "Return type to its case after use."
+    },
+    {
+     "text": "Keep the walk to the stacks clear."
+    },
+    {
+     "text": "The guillotine is for staff only."
+    },
+    {
+     "gap": 8
+    },
+    {
+     "small": "T. WREN, BINDER AND PRINTER",
+     "center": true
+    }
+   ]
+  ]
+ },
+ "desk": {
+  "name": "a note on the desk",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Visitors may write, print and bind their own books. The slate by the bookcase lists the steps."
+    },
+    {
+     "hand": "A book can be up to 20,000 characters long."
+    },
+    {
+     "hand": "T. Wren"
+    }
+   ]
+  ]
+ },
+ "frame": {
+  "name": "a card above the type",
+  "style": "letter",
+  "size": [
+   0.2,
+   0.2
+  ],
+  "pages": [
+   [
+    {
+     "title": "Setting Type",
+     "center": true
+    },
+    {
+     "text": "Set each line from left to right with the letters upside down."
+    },
+    {
+     "text": "The type reads backward. It prints the right way round."
+    }
+   ]
+  ]
+ },
+ "press": {
+  "name": "a note by the press",
+  "style": "note",
+  "size": [
+   0.15,
+   0.17
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Print the title page here. I will print the other pages and leave them under the cloth."
+    },
+    {
+     "hand": "T. Wren"
+    }
+   ]
+  ]
+ },
+ "marbling": {
+  "name": "a note by the tray",
+  "style": "note",
+  "size": [
+   0.16,
+   0.18
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Drop color on the tray, draw a comb through it, then lay a sheet of paper on top."
+    },
+    {
+     "hand": "Sheets dry on the rail. You can use them on your book."
+    }
+   ]
+  ]
+ },
+ "guillotine": {
+  "name": "a sign on the guillotine",
+  "style": "plain",
+  "size": [
+   0.24,
+   0.15
+  ],
+  "paper": "e4d9bd",
+  "accent": "7a2a22",
+  "pages": [
+   [
+    {
+     "title": "LOCKED",
+     "center": true
+    },
+    {
+     "text": "Ask Dr. Halloran for the key."
+    }
+   ]
+  ]
+ },
+ "cards": {
+  "name": "a note by the little press",
+  "style": "note",
+  "size": [
+   0.15,
+   0.16
+  ],
+  "pages": [
+   [
+    {
+     "hand": "Visitors may print cards and bookplates here."
+    },
+    {
+     "hand": "Hang them on the line to dry. The line holds eight."
+    }
+   ]
+  ]
+ }
+}

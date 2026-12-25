@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 828bb4a47a94d500615a7dcf44f31564 as ef261899a684c91a83a08313f9ea780a
+
+[ext_resource type="Script" path="res://game/props/lib/children_moons.gd" id="ext_1"]
+
+[node name="LibChildrenMoons" type="StaticBody3D" unique_id=1594666944]
+script = ExtResource("ext_1")

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from fda478f3234a8385476e9464eaeaf483 as 5a37a24e0c418fc6b0a4e6e1a307e67f
+
+[ext_resource type="Script" path="res://game/props/lib/walls_book.gd" id="ext_1"]
+
+[node name="LibWallsBook" type="StaticBody3D" unique_id=1606525625]
+script = ExtResource("ext_1")

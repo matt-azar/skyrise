@@ -1,0 +1,282 @@
+{
+ "title": "The Cipher Manuscript",
+ "line": "Central Europe, 1404 to 1438. The writing has not been deciphered.",
+ "page": [
+  0.16,
+  0.2177
+ ],
+ "cloth": "#b9a780",
+ "thick": 0.045,
+ "openings": [
+  {
+   "say": "The first page. An owner's name was here and has been washed off.",
+   "left": "",
+   "right": "p1r"
+  },
+  {
+   "say": "Leaves 1 and 2. The plants have not been identified.",
+   "left": "p1v",
+   "right": "p2r",
+   "leaf": "1"
+  },
+  {
+   "say": "",
+   "left": "p2v",
+   "right": "p3r",
+   "leaf": "2"
+  },
+  {
+   "say": "The writing has almost no corrections.",
+   "left": "p3v",
+   "right": "p4r",
+   "leaf": "3"
+  },
+  {
+   "say": "",
+   "left": "p4v",
+   "right": "p5r",
+   "leaf": "4"
+  },
+  {
+   "say": "",
+   "left": "p5v",
+   "right": "p6r",
+   "leaf": "5"
+  },
+  {
+   "say": "",
+   "left": "p6v",
+   "right": "p7r",
+   "leaf": "6"
+  },
+  {
+   "say": "",
+   "left": "p7v",
+   "right": "p8r",
+   "leaf": "7"
+  },
+  {
+   "say": "",
+   "left": "p8v",
+   "right": "p9r",
+   "leaf": "8"
+  },
+  {
+   "say": "This plant is often identified as a violet.",
+   "left": "p9v",
+   "right": "p10r",
+   "leaf": "9"
+  },
+  {
+   "say": "",
+   "left": "p10v",
+   "right": "p11r",
+   "leaf": "10"
+  },
+  {
+   "say": "",
+   "left": "p13v",
+   "right": "p14r",
+   "leaf": "13"
+  },
+  {
+   "say": "",
+   "left": "p14v",
+   "right": "p15r",
+   "leaf": "14"
+  },
+  {
+   "say": "",
+   "left": "p15v",
+   "right": "p16r",
+   "leaf": "15"
+  },
+  {
+   "say": "",
+   "left": "p33v",
+   "right": "p34r",
+   "leaf": "33"
+  },
+  {
+   "say": "",
+   "left": "p34v",
+   "right": "p35r",
+   "leaf": "34"
+  },
+  {
+   "say": "",
+   "left": "p35v",
+   "right": "p36r",
+   "leaf": "35"
+  },
+  {
+   "say": "",
+   "left": "p39v",
+   "right": "p40r",
+   "leaf": "39"
+  },
+  {
+   "say": "",
+   "left": "p40v",
+   "right": "p41r",
+   "leaf": "40"
+  },
+  {
+   "say": "",
+   "left": "p55v",
+   "right": "p56r",
+   "leaf": "55"
+  },
+  {
+   "say": "A circular diagram with four figures.",
+   "left": "p56v",
+   "right": "p57r",
+   "leaf": "56"
+  },
+  {
+   "say": "",
+   "left": "p65v",
+   "right": "p66r",
+   "leaf": "65"
+  },
+  {
+   "say": "A diagram with a sun or moon. This leaf folds out.",
+   "wide": "w67r"
+  },
+  {
+   "say": "Stars with labels.",
+   "wide": "w68r"
+  },
+  {
+   "say": "More diagrams of the sky.",
+   "wide": "w68v"
+  },
+  {
+   "say": "Pisces, surrounded by thirty women. The word “mars” was added later, in Latin letters.",
+   "wide": "w70vpart"
+  },
+  {
+   "say": "Bathers, and pipes that join the pools.",
+   "left": "p75v",
+   "right": "p76r",
+   "leaf": "75"
+  },
+  {
+   "say": "",
+   "left": "p76v",
+   "right": "p77r",
+   "leaf": "76"
+  },
+  {
+   "say": "",
+   "left": "p77v",
+   "right": "p78r",
+   "leaf": "77"
+  },
+  {
+   "say": "",
+   "left": "p78v",
+   "right": "p79r",
+   "leaf": "78"
+  },
+  {
+   "say": "",
+   "left": "p79v",
+   "right": "p80r",
+   "leaf": "79"
+  },
+  {
+   "say": "",
+   "left": "p80v",
+   "right": "p81r",
+   "leaf": "80"
+  },
+  {
+   "say": "",
+   "left": "p81v",
+   "right": "p82r",
+   "leaf": "81"
+  },
+  {
+   "say": "",
+   "left": "p82v",
+   "right": "p83r",
+   "leaf": "82"
+  },
+  {
+   "say": "",
+   "left": "p83v",
+   "right": "p84r",
+   "leaf": "83"
+  },
+  {
+   "say": "The largest leaf: nine circles joined by paths. The one at the top right has a castle.",
+   "wide": "w85vand86rfol"
+  },
+  {
+   "say": "Jars and plants. This section may be about medicine.",
+   "wide": "w88vand89r"
+  },
+  {
+   "say": "",
+   "wide": "w94vand95r"
+  },
+  {
+   "say": "",
+   "left": "p99v",
+   "right": "p100r",
+   "leaf": "99"
+  },
+  {
+   "say": "",
+   "wide": "w100vand101r"
+  },
+  {
+   "say": "The last section. Each paragraph has a star in the margin.",
+   "left": "p103v",
+   "right": "p104r",
+   "leaf": "103"
+  },
+  {
+   "say": "",
+   "left": "p104v",
+   "right": "p105r",
+   "leaf": "104"
+  },
+  {
+   "say": "",
+   "left": "p107v",
+   "right": "p108r",
+   "leaf": "107"
+  },
+  {
+   "say": "",
+   "left": "p111v",
+   "right": "p112r",
+   "leaf": "111"
+  },
+  {
+   "say": "",
+   "left": "p113v",
+   "right": "p114r",
+   "leaf": "113"
+  },
+  {
+   "say": "",
+   "left": "p114v",
+   "right": "p115r",
+   "leaf": "114"
+  },
+  {
+   "say": "",
+   "left": "p115v",
+   "right": "p116r",
+   "leaf": "115"
+  },
+  {
+   "say": "The last page. The three lines at the top mix German, Latin and the unknown script.",
+   "left": "p116v",
+   "right": ""
+  }
+ ]
+}

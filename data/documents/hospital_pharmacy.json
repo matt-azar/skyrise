@@ -1,0 +1,18 @@
+{
+  "system": {"name": "notice", "style": "typed", "size": [0.3, 0.4], "pages": [[
+    {"title": "Shelving Stock", "center": true}, {"line": true},
+    {"text": "1. The color of the glass shows the bay.\nAmber: throat and chest. Ruby: tonics. Violet: sleep. Cobalt: skin. Milk: stomach."},
+    {"text": "2. Each bay has three shelves.\nTop: oils. Middle: liquids. Bottom: dry goods."},
+    {"text": "3. Each shelf is in alphabetical order, left to right."},
+    {"line": true},
+    {"text": "The index cards on the table list every item."},
+    {"hand": "A. Lindqvist, Pharmacist"}]]},
+  "dispensing": {"name": "instructions", "style": "typed", "size": [0.2, 0.27], "pages": [[
+    {"title": "Filling a Prescription", "points": 42}, {"line": true},
+    {"text": "1. Pin the prescription up at the bench."},
+    {"text": "2. Take the dry parts from the drawers and the wet parts from the jars."},
+    {"text": "3. Make it up at the bench."},
+    {"text": "4. Type the label here."},
+    {"text": "5. Put it in the patient's pigeonhole by the hatch."},
+    {"hand": "A. Lindqvist"}]]}
+}

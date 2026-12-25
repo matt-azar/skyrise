@@ -1,0 +1,43 @@
+[gd_scene format=3]
+; built from 624ffe89f0de6d5d56bf847514398719 as f50f56c6970a4ed2d6d1ff26ba4c3833
+
+[ext_resource type="Material" path="res://art/materials/lib_oak.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/lib_oak_dark.tres" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(31, 34)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.16, 0.14, 2.62)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(32, 33)
+material = ExtResource("ext_2")
+add_uv2 = true
+size = Vector3(0.24, 0.049999997, 2.62)
+
+[sub_resource type="StandardMaterial3D" id="paint_a872944c4b"]
+resource_name = "#c39a4a r0.35 m0.85"
+albedo_color = Color(0.7647059, 0.6039216, 0.2901961, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="box_3"]
+lightmap_size_hint = Vector2i(29, 31)
+material = SubResource("paint_a872944c4b")
+add_uv2 = true
+size = Vector3(0.049999997, 0.02, 2.5)
+
+[node name="LibHallRib" type="StaticBody3D" unique_id=1666478473]
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0.0015)
+mesh = SubResource("box_2")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005, 0)
+mesh = SubResource("box_3")

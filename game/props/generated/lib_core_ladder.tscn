@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4eb4754b142641e44dd0cb952302b2be as ccba7cf6517c6353e56d914dc9ba60c9
+
+[ext_resource type="Script" path="res://game/props/lib/core_ladder.gd" id="ext_1"]
+
+[node name="LibCoreLadder" type="StaticBody3D" unique_id=2077603104]
+script = ExtResource("ext_1")

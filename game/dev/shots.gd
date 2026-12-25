@@ -24,6 +24,7 @@ func _ready() -> void:
 	await _frames(REFLECTION_FRAMES)
 	var failures := 0
 	var taken := 0
+	var used: ActivityStation
 	var views: Array = Building.read_json("res://data/views.json").shots
 	if Args.has("note"):
 		views = [_view_of_note(Args.value("note"))]
@@ -31,6 +32,11 @@ func _ready() -> void:
 		if Args.has("only") and not Array(Args.value("only").split(",")).any(func(part: String) -> bool: return String(view.name).contains(part)):
 			continue
 		taken += 1
+		if is_instance_valid(used): # Or what it puts on the screen shows in every later picture.
+			used.leave()
+			Captions.hush(game)
+			await get_tree().create_timer(Player.STATION_SECONDS + 0.5).timeout
+		used = null
 		var level := int(view.level)
 		if view.get("bare", false): # Only the city, from a level that may have no stop.
 			game.floors.unload_floor()
@@ -54,6 +60,7 @@ func _ready() -> void:
 			var station := game.floors.floor_root.get_node(NodePath(view.station)) as ActivityStation
 			if view.get("use", false):
 				station.use(game.player)
+				used = station
 				await get_tree().create_timer(1.5).timeout
 			if view.has("call"): # A method of the station's prop and its arguments, to go to a moment.
 				station.get_parent().callv(view.call[0], (view.call as Array).slice(1))
@@ -73,6 +80,9 @@ func _ready() -> void:
 			printerr("shots: %s: %s" % [path, error_string(error)])
 		else:
 			print("shot %s  %d draws, %d triangles" % [path, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
+		if game.player.station != null: # Or what it shows would cover the next view.
+			game.player.station.leave()
+			camera.make_current()
 	if taken == 0:
 		printerr("shots: no such view")
 	printerr("shots saved") # For the cloud skill's picture.sh.

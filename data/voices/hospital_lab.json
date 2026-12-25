@@ -1,0 +1,8 @@
+{
+  "lines": {
+    "rack_done": { "voice": "af_nicole", "effect": "speaker", "text": "Miss Greer, this is the laboratory. The blood types for the ward are ready." },
+    "dictation_1": { "voice": "af_nicole", "effect": "tape", "text": "December twenty-third. Throat culture, bed three. Streptococcus, forty-eight hours. Report to Doctor Farrow." },
+    "dictation_2": { "voice": "af_nicole", "effect": "tape", "text": "Swab from the ward sink. Serratia. Please ask the porter to scrub the drain again." },
+    "dictation_3": { "voice": "af_nicole", "effect": "tape", "text": "Blood count, bed six. Hemoglobin nine point two. Continue the iron tonic, and repeat the count on Friday." }
+  }
+}

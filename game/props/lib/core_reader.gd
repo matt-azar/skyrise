@@ -48,11 +48,13 @@ var _quiet := 0.0
 var _tilted := false
 var _resting := false
 var _reading := false
+var _is_finished := false # Read to the last page. The ticket is stamped once the book is shut, where it can be seen.
 var _began := 0
 
 
-## Opens a book at its ribbon. The reader closes itself on Esc.
-static func open(by: Player, id: String) -> LibReader:
+## Opens a book at its ribbon, or while it has none, at a place given. The reader closes
+## itself on Esc.
+static func open(by: Player, id: String, at: Dictionary = {}) -> LibReader:
 	if is_open(by):
 		_open_now.close()
 	var reader := LibReader.new()
@@ -60,7 +62,7 @@ static func open(by: Player, id: String) -> LibReader:
 	reader.book = LibPages.new(id, int(ribbon(id, by).get("size", _usual_size(by))), by)
 	_open_now = reader
 	by.get_parent().add_child(reader)
-	reader._begin()
+	reader._begin(ribbon(id, by) if _ribbons(by).has(id) or at.is_empty() else at)
 	return reader
 
 
@@ -139,6 +141,8 @@ func _ready() -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.add_theme_font_size_override("font_size", 17)
 	_hint.add_theme_color_override("font_color", Color("c9b892"))
+	_hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	_hint.add_theme_constant_override("outline_size", 6)
 	add_child(_hint)
 	for part: Control in [_back, _dim, _desk, _hint] as Array[Control]:
 		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -157,8 +161,7 @@ func _leaf(parent: Node, due: String) -> LibLeaf:
 
 
 ## Lies the book open at its ribbon, over a blurred picture of the room.
-func _begin() -> void:
-	var place_now := ribbon(book.id, player)
+func _begin(place_now: Dictionary) -> void:
 	_run = int(place_now.get("run", 0))
 	spread = book.page_of(place_now) / 2 * 2
 	var picture := get_viewport().get_texture().get_image() if DisplayServer.get_name() != "headless" else null
@@ -223,6 +226,8 @@ func _end() -> void:
 	_keep()
 	_reading = false
 	_rest(false)
+	if _is_finished and is_inside_tree():
+		Lanthorn.stamp(player, "reading")
 	# The station hands the keys back in this same moment, so tell others after it has.
 	closed.emit.call_deferred()
 	if not is_inside_tree() or is_queued_for_deletion():
@@ -394,7 +399,7 @@ func turn(way: int) -> void:
 	_run = _run + 1 if way > 0 else maxi(_run - 1, 0)
 	go_to_page(goal)
 	if way > 0 and goal == book.last_page() / 2 * 2 and _run >= mini(READ_THROUGH, book.last_page() / 2):
-		Lanthorn.stamp(player, "reading")
+		_is_finished = true
 
 
 ## Goes somewhere without reading what is between.

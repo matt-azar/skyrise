@@ -8,7 +8,7 @@ const MONTHS: Array[String] = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", 
 const INKS: Array[Color] = [Color("2a3350"), Color("231f1c"), Color("4a3a2c"), Color("33486e")]
 const STAMP := Color("5b3f78")
 const ROWS := 13
-const IVY_IN := 9 ## One slip in so many has her name.
+const IVY_IN := 30 ## One slip in so many has her name.
 
 
 static func draw(leaf: LibLeaf) -> void:
@@ -45,7 +45,7 @@ static func _bookplate(leaf: LibLeaf) -> void:
 	_lantern(leaf, Vector2(middle, 850.0), ink)
 	leaf.middle("The Lanthorn Library", 1160.0, "garamond_italic", 58, ink)
 	leaf.rule(1192.0, 200.0, ink)
-	leaf.middle("OPEN TO WHOEVER IS AWAKE", 1246.0, "garamond", 25, ink, 4.0)
+	leaf.middle("OPEN AT ALL HOURS", 1246.0, "garamond", 25, ink, 4.0)
 	var mark := String(leaf.book.entry.get("mark", ""))
 	if not mark.is_empty():
 		leaf.middle("No.", 1326.0, "garamond_italic", 28, ink)
@@ -227,7 +227,7 @@ static func loans(id: String, year: int, due := "") -> Array[Array]:
 
 
 static func has_ivy(id: String) -> bool:
-	return absi((id + "ivy").hash()) % IVY_IN == 0
+	return absi((id + "ivy10").hash()) % IVY_IN == 0
 
 
 ## "DEC 25 1911" for a moment, on the clock of this computer.
@@ -247,7 +247,7 @@ static func _slip(leaf: LibLeaf) -> void:
 	leaf.draw_rect(Rect2(0, 0, wide, tall), Color("efe3c2"))
 	leaf.draw_rect(Rect2(0, 0, wide, 26), Color("dccb9d")) # The gum.
 	var print_ink := Color("3a332b")
-	for row: Array in [["THE LANTHORN LIBRARY", "typed", 46, 110.0], ["This book is due on the last date stamped below.", "serif_italic", 32, 164.0], ["We will not send anyone.", "serif_italic", 32, 204.0]]:
+	for row: Array in [["THE LANTHORN LIBRARY", "typed", 46, 110.0], ["This book is due on the last date stamped below.", "serif_italic", 32, 164.0]]:
 		var words := leaf.line(row[0], row[1], int(row[2]))
 		leaf.put(words, Vector2((wide - words.get_size().x) / 2.0, float(row[3])), print_ink)
 	var top := 250.0
