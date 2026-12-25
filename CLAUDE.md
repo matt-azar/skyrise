@@ -205,7 +205,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 ## Penthouse
 
-- Levels 80 and 81. Edit `data/floors/penthouse.json` and `data/props/penthouse_<area>.json`. Scripts are in `game/props/penthouse/`, and the tests start with `enter("Prop")` from `tests/penthouse_suite.gd`.
+- Closed: the finale has its levels. Its props still furnish Limbo's castle (B10) and other floors, so its floor and tests stay in the repository. Edit `data/floors/penthouse.json` and `data/props/penthouse_<area>.json`. Scripts are in `game/props/penthouse/`, and the tests start with `enter("Prop")` from `tests/penthouse_suite.gd`.
 - Pictures are `salon_picture` with a `texture`, `title`, `width` and `height`. The museum pictures come from `tools/assets/penthouse_collection.py`, CC0 only.
 
 ## TV studio
@@ -366,7 +366,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 ## The Divine Comedy
 
 - The end of the game, 25 floors: `inferno_1` to `_9` (B10 to B18), `purgatorio_1` to `_7` (80 to 86) and `paradiso_1` to `_9` (87 to 95). Read `docs/divine_comedy.md` before changing it: it has the look, the rules for an act and what each level is.
-- Until it is finished it is only in the building with `./play --finale` (`Building.with_finale`), and the penthouse is on 80 and 81. Its levels are under `"finale"` in `data/building.json`, not `"stops"`.
+- The way opens when every other level has been visited. `./play --finale` tries it out at once, with a save of its own. Its levels are under `"finale"` in `data/building.json`, not `"stops"`. After a change to `game/finale/`, run `scripts/test finale_route`, which plays the whole way.
 - `python3 tools/floors/inferno.py`, `purgatorio.py` and `paradiso.py` write the floors, with `finale_kit.py` and a file for each level such as `inferno_b11.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/finale/<set>/`, and tests extend `FinaleSuite`.
 - `Finale.of(node)` is the route: what is done, the elevator, the lamp and the marks. `finish(level)` ends a level's act. An act extends `FinaleAct`, and a way between levels is a `FinaleGate`.
 - Here story does decide where the player can go. It is the only place.

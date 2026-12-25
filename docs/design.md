@@ -17,7 +17,7 @@ Everything written or spoken is plain: what that person or company would have wr
 | 3 | Arcade | Five original games with saved high scores, six public domain ones |
 | 4 | Movie theater | Projector and six public domain films, cutting room, foley room, player piano, photo booth, coat check. Upstairs: balcony, feature film, stop-motion stage, museum of moving pictures, manager's office |
 | 5 | Perpetua Galleria (four stories) | A food court around a fountain, and sixteen shops and rooms above it on escalators: nine holes of space golf, records, toys, tapes, magic, clocks, books and more |
-| 6 | Penthouse (two stories and a terrace) | Grand piano, telescope, record player, cooking and dinner, billiards, a safe, a dollhouse of the floor, painting, a bath |
+| 6 | The Divine Comedy (25 stories: B10 to B18 and 80 to 95) | The end of the game, open once every other floor was visited. One act on each level, down through the Inferno, up Mount Purgatory and through the heavens. The best rooms of the old penthouse stand in Limbo |
 | 7 | Natural history museum (two stories) | Audio guide, seven dioramas, fossil preparation, a skeleton to complete, microscope, great globe and star show |
 | 8 | Aquarium (two stories) | Diving bell, feeding and lighting eight tanks, touch pool, hydrophones, jellyfish that play notes, scraping Exhibit 9 clear, spotter's card |
 | 9 | 1980s office and archive (two stories) | Text adventure, pneumatic tubes, microfilm, case files |
@@ -115,7 +115,7 @@ Each floor has one look, and new things on it keep to that.
 
 **The TV studio.** Levels 45 and 46 are Vesper Television, Channel 45, whose slogan is "Stay with us." Two studios open through both storeys, with the control room and a lighting catwalk above. Its live feeds share one wiring, `TvNet`, so what the player films, lights and switches is what every set shows. The hour is just before Evening Edition. Cameras and mirrors do not show the player.
 
-**The penthouse.** Levels 80 and 81 are the home of A. Voss, furnished in 1931: walnut, brass, green velvet and warm lamps, around a two-story salon with a stair. Voss kept a nightly count of the city's lit windows. The model room is behind a bookcase in the library.
+**The Divine Comedy.** Levels B10 to B18, 80 to 86 and 87 to 95 are the end of the game, after Dante. It took the place of the penthouse, whose library, study, listening room and model room now stand in the castle in Limbo. The look, the acts and the rules are in [divine_comedy.md](divine_comedy.md).
 
 **The radio station.** Halflight 108.3 (level 52) sits just past the end of the dial: walnut, burnt orange, cream and teal, about 1975. `RadioAir` is the station's one signal, with five channels, a desk, a carrier and a monitor in every room, so a record, a caller, a radio play or a theremin all go out the same way. The host, Del Marrow, is only ever a recorded voice, and fills any silence longer than 50 seconds.
 
