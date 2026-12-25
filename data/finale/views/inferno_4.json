@@ -1,5 +1,57 @@
 [
 	{
+		"name": "inferno_4_by_waster",
+		"level": -13,
+		"finale": true,
+		"at": [
+			5.06,
+			1.7,
+			24.02
+		],
+		"yaw": -110,
+		"pitch": -12,
+		"fov": 52
+	},
+	{
+		"name": "inferno_4_by_clerk",
+		"level": -13,
+		"finale": true,
+		"at": [
+			-5.12,
+			1.65,
+			23.87
+		],
+		"yaw": 115,
+		"pitch": -10,
+		"fov": 52
+	},
+	{
+		"name": "inferno_4_by_pusher",
+		"level": -13,
+		"finale": true,
+		"at": [
+			10.01,
+			1.6,
+			21.27
+		],
+		"yaw": 143,
+		"pitch": -16,
+		"fov": 52
+	},
+	{
+		"name": "inferno_4_by_keeper",
+		"level": -13,
+		"finale": true,
+		"at": [
+			-6.74,
+			1.7,
+			11.36
+		],
+		"yaw": 45,
+		"pitch": -8,
+		"fov": 52
+	},
+	{
 		"name": "inferno_4_start",
 		"level": -13,
 		"finale": true,
