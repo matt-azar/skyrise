@@ -18,9 +18,10 @@ from rock import *
 
 LOW, MIDDLE, HALF, WIDE, OPENING = -32.0, 5.0, 37.0, 22.5, 40.5
 GALLERY, HOLE = 26.0, 11.0
-KEYS = [Key((0, 40, 25), 90, 0.12), Key((-7, 15, 13), 30, 0.1)]
+KEYS = [Key((0, 40, 25), 90, 0.12), Key((2.6, 8.5, 15.5), 24, 0.1)]
 STREAM = np.array([(2.55, 0.9), (2.75, 2.4), (2.1, 4.0), (2.3, 5.4), (3.0, 6.7), (3.75, 7.7), (4.3, 8.5)])
 TREE = np.array((-3.5, 0.1, 4.3))
+PATH = np.array([(0.0, 6.0), (-0.4, 8.6), (0.35, 11.0), (1.3, 13.0)]) # The tongue, winding out over the well.
 
 
 # The pearl.
@@ -150,8 +151,11 @@ def outline(p):
     body = (np.sqrt((x / 6.4) ** 2 + ((z - 2.4) / 6.0) ** 2) - 1) * 5.6
     flat = np.column_stack([x, 0 * x, z])
     body = body + noise(flat, 3.2, 5, 3) * 1.1
-    tongue, _ = flat_line(p, np.array([(0.0, 6.0), (0.25, 9.5), (0.9, 12.7)]), [2.0, 1.25, 0.75])
-    return join(body, tongue + noise(flat, 1.1, 8, 2) * 0.22, k=1.6)
+    # Two bays, so that the well shows on both sides of the tongue.
+    for bay_x, bay_z, r in ((-3.0, 8.4, 2.3), (2.0, 8.7, 1.35)):
+        body = np.maximum(body, r - np.hypot(x - bay_x, z - bay_z))
+    tongue, _ = flat_line(p, PATH, [1.7, 1.0, 0.82, 0.72])
+    return join(body, tongue + noise(flat, 1.1, 8, 2) * 0.16, k=0.8)
 
 
 def stream(p):
@@ -165,7 +169,7 @@ def top(p):
     way = np.minimum(np.abs(x) / 1.6, 1) ** 2 * step(1.0, 3.0, np.abs(x) + np.maximum(z - 9, 0)) # Level before the elevator and along the middle.
     swell = 0.22 + 0.3 * noise(flat, 3.6, 12, 2) + 0.3 * step(2.5, 5.5, np.abs(x))
     y = np.maximum(swell, 0.0) * way
-    y = y + 0.1 * step(7.5, 12.5, z) * step(3.0, 0.5, np.abs(x)) # The tongue lifts a little.
+    y = y + 0.5 * step(7.0, 13.0, z) * step(3.0, 1.5, np.abs(x - 0.4)) # The tongue lifts, so that it is seen from the doors.
     far, _ = stream(p)
     return y - 0.17 * np.exp(-(far / 0.3) ** 2)
 
@@ -257,7 +261,7 @@ def grow_vines(own):
     while len(edge) < 15:
         q = np.array([[own.uniform(-7, 7), 0.0, own.uniform(-4, 13)]])
         g = np.array([(outline(q + [[0.1, 0, 0]]) - outline(q - [[0.1, 0, 0]]))[0], 0, (outline(q + [[0, 0, 0.1]]) - outline(q - [[0, 0, 0.1]]))[0]]) / 0.2
-        if abs(outline(q)[0] + 0.25) < 0.1 and q[0, 2] > -1.5 and not (abs(q[0, 0] - 0.8) < 1.3 and q[0, 2] > 10):
+        if abs(outline(q)[0] + 0.25) < 0.1 and q[0, 2] > -1.5 and not (abs(q[0, 0]) < 3.0 and q[0, 2] > 5):
             edge.append((q[0] + [0, top(q)[0], 0], g / np.linalg.norm(g)))
     for p, out in edge:
         path, size = [], own.uniform(0.7, 1.9)
@@ -323,15 +327,17 @@ def scatter(own):
     ok = (d2 < -0.05) & (far > 0.24) & (core > 0.1) & (bank > 0) & ~((np.abs(p[:, 0]) < 0.75) & (p[:, 2] < 2.2))
     p, d2, far = p[ok], d2[ok], far[ok]
     p[:, 1] = top(p) - 0.02
-    path = np.abs(p[:, 0] - 0.05 * p[:, 2] - 0.35 * np.sin(p[:, 2] * 0.6)) / 1.0
-    size = np.clip(0.27 + 0.45 * step(0.45, 1.5, path) + 0.5 * step(-0.9, -0.1, d2) + 0.25 * noise(p, 1.3, 4, 2), 0.3, 1.5)
-    size = np.where(far < 0.6, size * 1.2, size) * (1 - 0.5 * step(8.3, 9.6, p[:, 2]))
-    take = own.random(len(p)) < 0.14 + 0.22 * step(0.3, 0.8, path) + 0.3 * step(-0.9, -0.1, d2)
+    path = np.abs(p[:, 0] - np.interp(p[:, 2], [2, *PATH[:, 1]], [0, *PATH[:, 0]]))
+    tongue = step(6.6, 7.8, p[:, 2]) * step(2.0, 1.5, path)
+    size = np.clip(0.27 + 0.45 * step(0.45, 1.5, path) - 0.12 * step(-1.4, -0.3, d2) + 0.25 * noise(p, 1.3, 4, 2), 0.3, 1.5)
+    size = np.where(far < 0.6, size * 1.2, size) * (1 - step(5.0, 7.0, p[:, 2]) * step(3.2, 2.0, path) * 0.35)
+    size = size * (1 - tongue) + (0.26 + 0.1 * step(0.3, 0.7, path)) * tongue
+    take = own.random(len(p)) < 0.14 + 0.24 * step(0.3, 0.8, path)
     grass = np.column_stack([p, size])[take][:6800]
     patch = noise(p, 1.7, 44, 2)
-    likely = np.clip(0.05 + 0.4 * step(0.0, 0.35, patch) + 0.35 * step(1.5, 0.8, path) + 0.3 * step(-0.8, -0.15, d2) + 0.35 * step(9.5, 12, p[:, 2]), 0, 1) * step(0.25, 0.8, path + step(9, 11, p[:, 2]))
+    likely = np.clip(0.05 + 0.4 * step(0.0, 0.35, patch) + 0.35 * step(1.5, 0.8, path) + 0.3 * step(-0.8, -0.15, d2) + 0.5 * tongue, 0, 1) * step(0.22, 0.6, path + 0.6 * step(12.0, 12.8, p[:, 2]))
     take = own.random(len(p)) < likely * 0.36
-    flowers = np.column_stack([p, size * 0.8 + 0.25, (noise(p, 2.3, 61, 1) + own.normal(0, 0.25, len(p)) > 0.1).astype(float)])[take]
+    flowers = np.column_stack([p, size * 0.8 + 0.25 - 0.06 * tongue, (noise(p, 2.3, 61, 1) + own.normal(0, 0.25, len(p)) > 0.1).astype(float)])[take]
     return grass, flowers
 
 

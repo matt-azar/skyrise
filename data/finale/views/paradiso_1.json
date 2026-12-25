@@ -8,8 +8,8 @@
 			1.67,
 			1.9
 		],
-		"yaw": 180,
-		"pitch": 12
+		"yaw": 184,
+		"pitch": 3
 	},
 	{
 		"name": "paradiso_1_arrive",
@@ -52,9 +52,9 @@
 		"level": 87,
 		"finale": true,
 		"at": [
-			0.9,
+			1.1,
 			2.3,
-			12.4
+			12.5
 		],
 		"yaw": 180,
 		"pitch": -62
@@ -65,8 +65,8 @@
 		"finale": true,
 		"at": [
 			1.2,
-			2.2,
-			12.0
+			2.3,
+			12.5
 		],
 		"yaw": 10,
 		"pitch": 3
@@ -287,6 +287,44 @@
 		],
 		"yaw": 142,
 		"pitch": -4
+	},
+	{
+		"name": "paradiso_1_sister_bright",
+		"level": 87,
+		"finale": true,
+		"at": [
+			-9.112,
+			27.67,
+			33.163
+		],
+		"yaw": 142,
+		"pitch": 2,
+		"as_player": true
+	},
+	{
+		"name": "paradiso_1_sister_gone",
+		"level": 87,
+		"finale": true,
+		"at": [
+			-10.589,
+			27.67,
+			35.054
+		],
+		"yaw": 142,
+		"pitch": 2,
+		"as_player": true
+	},
+	{
+		"name": "paradiso_1_ribbon",
+		"level": 87,
+		"finale": true,
+		"at": [
+			-7.4,
+			27.67,
+			30.6
+		],
+		"yaw": 144,
+		"pitch": 5
 	},
 	{
 		"name": "paradiso_1_mirrors",

@@ -71,3 +71,4 @@ func _process(delta: float) -> void:
 	_paint.set_shader_parameter(&"sunk", sunk)
 	_almond.set_shader_parameter(&"bright", maxf(smoothstep(0.0, 1.0, bright), sunk))
 	_her.position = _home - _out * smoothstep(0.0, 1.0, sunk) * 1.0 + Vector3.DOWN * sunk * 0.25
+	_her.visible = sunk < 0.98

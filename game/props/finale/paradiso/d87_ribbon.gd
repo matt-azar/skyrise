@@ -3,10 +3,10 @@ extends Prop
 ## in the air above, before the first of the veiled women.
 
 const SILK := preload("res://game/props/finale/paradiso/d87_ribbon.gdshader")
-const ABOVE := Vector3(-9.3, 27.2, 33.2)
 const SECONDS := 15.0
 
 var untied := false
+var above := D87Scene.shell(deg_to_rad(-45.5), 28.0).lerp(Vector3(0, 28.0, D87Scene.axis(28.0)), 0.045) ## Beside her, over everybody's head.
 var tied := Vector3.ZERO ## On the bough, from data/finale/d87.json.
 
 var _ribbon: MeshInstance3D
@@ -48,7 +48,7 @@ func untie() -> void:
 	_put_off()
 	sound("d87_bead", tied, -12.0, 0.5)
 	var way := Curve3D.new()
-	var points: Array[Vector3] = [tied, Vector3(-2.2, 4.5, 6.5), Vector3(0.5, 10, 14.5), Vector3(2.5, 17, 20), Vector3(-2, 25, 23), Vector3(-6, 28.6, 29), ABOVE]
+	var points: Array[Vector3] = [tied, Vector3(-2.2, 4.5, 6.5), Vector3(0.5, 10, 14.5), Vector3(2.5, 17, 20), Vector3(-2, 25, 23), Vector3(-6, 28.6, 29), above]
 	for i: int in points.size():
 		var along := (points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]) / 6.0
 		way.add_point(points[i], -along, along)
@@ -64,7 +64,7 @@ func restore(state: Dictionary) -> void:
 	untied = state.get("untied", false)
 	if untied:
 		_put_off()
-		_ribbon.position = ABOVE
+		_ribbon.position = above
 
 
 func _put_off() -> void:

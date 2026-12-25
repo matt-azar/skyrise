@@ -9,7 +9,7 @@ func test_paradiso_moon_letting_go() -> void:
 	var them := game.player
 	await wait_until(func() -> bool: return them.is_on_floor(), 4.0, "the turf")
 	check(not gate_to(88).is_open(), "the way on is open too early")
-	var out := moon.to_global(Vector3(0.9, 0, 14.0)) - them.global_position
+	var out := moon.to_global(Vector3(1.3, 0, 14.0)) - them.global_position
 	them.yaw = atan2(-out.x, -out.z)
 	Input.action_press(&"forward")
 	await wait_until(func() -> bool: return moon.state == D87Moon.FALLING, 12.0, "stepping off the tongue")
@@ -82,6 +82,30 @@ func test_paradiso_moon_things_to_find() -> void:
 	await wait_until(func() -> bool: return float(sisters.get("bright")) > 0.9, 5.0, "her light")
 	game.player.place(sisters.to_global((sisters.call("before_her") as Vector3).lerp(sisters.get("_home") as Vector3, 0.6)) + Vector3.UP * 0.1)
 	await wait_until(func() -> bool: return float(sisters.get("sunk")) > 0.9, 5.0, "her going")
+	await end_finale()
+
+
+## Saved in the air, or taken from it by a gate, nobody is lost.
+func test_paradiso_moon_left_in_mid_flight() -> void:
+	await start_finale(87)
+	for when: int in [D87Moon.FALLING, D87Moon.RESTING, D87Moon.RISING]:
+		var moon := act() as D87Moon
+		game.player.place(moon.to_global(Vector3(0, 0.5, 15.0)), PI)
+		await wait_until(func() -> bool: return moon.state == when, 30.0, "state %d" % when)
+		game.store()
+		await start_game(false)
+		equal(game.floors.level, 87, "the level after starting again")
+		var again := act() as D87Moon
+		await wait_until(func() -> bool: return again.state != D87Moon.WALKING, 4.0, "being carried again after state %d" % when)
+		await wait_until(func() -> bool: return again.state == D87Moon.WALKING and game.player.is_on_floor(), 60.0, "ground after state %d" % when)
+		check(not game.player.frozen, "the player isn't free")
+	var last := act() as D87Moon
+	game.player.place(last.to_global(Vector3(0, 0.5, 15.0)), PI)
+	await wait_until(func() -> bool: return last.state == D87Moon.RESTING, 30.0, "resting")
+	await go_to(88)
+	equal(game.floors.level, 88, "the level after a crossing in mid flight")
+	check(not game.player.frozen and game.player.collision_mask != 0 and game.player.grip == Player.ACCELERATION and game.player.gravity > 0.0, "the player is still floating on 88")
+	await wait_until(func() -> bool: return game.player.is_on_floor(), 5.0, "the ground of 88")
 	await end_finale()
 
 

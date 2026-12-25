@@ -4,6 +4,8 @@ render_mode unshaded, cull_disabled, shadows_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
 
 uniform float speed = 0.021;
+uniform float top = 39.0; // How far up they go.
+uniform float size = 1.3; // The least.
 
 varying vec3 at;
 varying float shown;
@@ -15,7 +17,7 @@ void vertex() {
 	vec3 floor_ = NODE_POSITION_WORLD;
 	float u = fract(TIME * speed * mix(0.8, 1.3, INSTANCE_CUSTOM.y) + INSTANCE_CUSTOM.x);
 	float rise = u * u * 0.55 + u * 0.45;
-	float y = mix(start.y, floor_.y + 39.0, rise);
+	float y = mix(start.y, floor_.y + top, rise);
 	float local = y - floor_.y;
 	vec3 middle = vec3(floor_.x, y, floor_.z + 15.0 + 0.25 * local);
 	vec3 off = start - vec3(middle.x, start.y, floor_.z + 15.0);
@@ -29,7 +31,7 @@ void vertex() {
 	v.xy = mat2(vec2(cos(spin), sin(spin)), vec2(-sin(spin), cos(spin))) * v.xy;
 	v.yz = mat2(vec2(cos(spin * 0.7), sin(spin * 0.7)), vec2(-sin(spin * 0.7), cos(spin * 0.7))) * v.yz;
 	float far = distance(at, CAMERA_POSITION_WORLD);
-	at += v * max(1.3, far * 0.11) * smoothstep(0.0, 0.03, u) * smoothstep(1.0, 0.9, u);
+	at += v * max(size, far * 0.11) * smoothstep(0.0, 0.03, u) * smoothstep(1.0, 0.9, u);
 	shown = 1.0;
 	tint = COLOR.rgb;
 	POSITION = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(at, 1.0));

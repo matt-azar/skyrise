@@ -51,7 +51,7 @@ func focus() -> Vector3:
 	var at := player_at()
 	if at.y > 20.0:
 		return to_global(GALLERY)
-	return to_global(Vector3(0.9, 1.4, 12.9) if at.z < 10.0 else Vector3(1.0, 1.6, 17.0))
+	return to_global(D87Scene.TIP + Vector3.UP * 0.7 if at.z < 10.0 else Vector3(1.0, 1.6, 17.0))
 
 
 func _build() -> void:

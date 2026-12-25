@@ -19,12 +19,13 @@ const GOLD := Color(0.95, 0.62, 0.13)
 const GALLERY := 26.0 ## Its height, and how wide the hole in it is.
 const HOLE := 11.0
 const CLOUD_HEIGHT := 17.0
-## The faces: which, how many degrees from south toward east, how high, how large, how clear.
+## The faces: which, how many degrees from south toward east, how high, how large, how clear, and how many degrees each leans.
 const WALL: Array[Array] = [
-	[0, 0.0, -13.2, 12.5, 1.0], [1, 46.0, -11.0, 9.5, 0.8], [2, -45.0, -12.0, 9.5, 0.8],
-	[1, 25.0, 6.8, 16.0, 0.9], [5, -21.0, 8.6, 17.0, 0.92], [3, 68.0, 8.6, 15.0, 0.85], [4, -66.0, 6.0, 15.5, 0.85],
-	[2, 108.0, 5.0, 14.0, 0.8], [0, -110.0, 8.0, 14.5, 0.8], [4, 150.0, 9.0, 14.0, 0.75], [3, -152.0, 7.0, 14.0, 0.75],
+	[0, 0.0, -13.4, 17.0, 0.9, 5.0], [1, 46.0, -10.6, 8.5, 0.6, -8.0], [2, -45.0, -12.6, 10.5, 0.6, 12.0],
+	[1, 31.0, 7.4, 19.0, 0.85, 7.0], [5, -17.0, 9.6, 11.0, 0.68, -11.0], [3, 72.0, 5.4, 11.5, 0.68, -7.0], [4, -60.0, 6.6, 15.0, 0.74, 9.0],
+	[2, 112.0, 8.0, 17.0, 0.74, -5.0], [0, -106.0, 5.6, 11.0, 0.68, 14.0], [4, 150.0, 9.0, 14.0, 0.68, -12.0], [3, -152.0, 7.0, 17.0, 0.68, 6.0],
 ]
+const TIP := Vector3(1.3, 0.72, 12.95) ## The end of the tongue.
 
 var speaker_face: ShaderMaterial ## Piccarda, before whom the player rests.
 
@@ -293,11 +294,16 @@ func _add_beads() -> void:
 	var ball_ := SphereMesh.new()
 	ball_.radius = 1.0
 	ball_.height = 2.0
-	ball_.radial_segments = 18
+	ball_.radial_segments = 20
 	ball_.rings = 10
+	var small := ball_.duplicate() as SphereMesh # Nobody sees the corners of these.
+	small.radial_segments = 8
+	small.rings = 4
 	var water := ShaderMaterial.new()
 	water.shader = BEAD
-	_many(ball_, spots, water, 13)
+	var is_large := func(spot: Transform3D) -> bool: return spot.basis.x.length() > 0.06
+	_many(ball_, spots.filter(is_large), water, 13)
+	_many(small, spots.filter(func(spot: Transform3D) -> bool: return not is_large.call(spot)), water, 14)
 
 
 # The shell.
@@ -314,6 +320,7 @@ func _add_faces() -> void:
 		paint.set_shader_parameter(&"depth", float(here[3]) * 0.17)
 		paint.set_shader_parameter(&"presence", here[4])
 		paint.set_shader_parameter(&"phase", float(i) * 1.7)
+		paint.set_shader_parameter(&"tilt", deg_to_rad(here[5]))
 		paint.render_priority = -10
 		piece.material_override = paint
 		piece.extra_cull_margin = 5.0
@@ -376,6 +383,7 @@ func _add_sky() -> void:
 	light.shader = SHAFT
 	shaft.material_override = light
 	shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_add_beam(light)
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 3
 	var puffs: Array[Transform3D] = []
@@ -392,16 +400,34 @@ func _add_sky() -> void:
 	_many(sheet, puffs, white, 7)
 
 
+## A narrow light that falls on the end of the tongue.
+func _add_beam(like: ShaderMaterial) -> void:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in 32:
+		for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)] as Array[Vector2i]:
+			var a := TAU * (i + corner.x) / 32.0
+			var way := Vector3(sin(a), 0, cos(a))
+			tool.set_uv(Vector2((i + corner.x) / 32.0, 0.93 * (1.0 - corner.y)))
+			tool.set_normal(way)
+			tool.add_vertex(TIP + way * lerpf(0.85, 1.5, corner.y) + Vector3(0, -0.1, 0).lerp(Vector3(0.5, 15.0, 3.4), corner.y))
+	var beam := part(tool.commit(), Vector3.ZERO)
+	var gold := like.duplicate() as ShaderMaterial
+	gold.set_shader_parameter(&"color", Color(1.0, 0.88, 0.62))
+	gold.set_shader_parameter(&"energy", 0.16)
+	beam.material_override = gold
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
 func _add_petals() -> void:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 21
 	var starts: Array[Transform3D] = []
-	for i: int in 420:
-		var along := dice.randf()
-		var at := Vector3(0.2 + along * 0.9 + dice.randfn(0, 0.45), 0.6, 9.4 + along * 3.8)
+	for i: int in 460: # Most from the end of the tongue, so that they mark it.
+		var at := TIP + Vector3(dice.randfn(0, 0.3), -0.05, dice.randfn(-0.1, 0.3))
 		if i % 4 == 0: # Some from all round the brink.
 			var a := dice.randf_range(-1.9, 1.9)
-			at = Vector3(sin(a) * 6.6, 0.4, 2.6 + cos(a) * 6.2)
+			at = Vector3(sin(a) * 6.0, 0.4, 2.4 + cos(a) * 5.4)
 		starts.append(Transform3D(Basis(), at))
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -410,6 +436,15 @@ func _add_petals() -> void:
 	paint.shader = PETAL
 	var many := _many(tool.commit(), starts, paint, 22)
 	many.custom_aabb = AABB(Vector3(-16, -2, -6), Vector3(32, 46, 44))
+	# A thicker stream of them just over the tongue.
+	starts.clear()
+	for i: int in 170:
+		starts.append(Transform3D(Basis(), TIP + Vector3(dice.randfn(0, 0.35), -0.05, dice.randfn(-0.25, 0.45))))
+	var quick := paint.duplicate() as ShaderMaterial
+	quick.set_shader_parameter(&"speed", 0.06)
+	quick.set_shader_parameter(&"top", 11.0)
+	quick.set_shader_parameter(&"size", 1.45)
+	_many(many.multimesh.mesh, starts, quick, 23).custom_aabb = AABB(Vector3(-12, -2, 2), Vector3(24, 16, 26))
 
 
 ## Specks that drift to where the player should turn, and a few of the blessed.
