@@ -251,8 +251,7 @@ func test_haunted_attic_everything_works() -> void:
 
 ## Loads the attic and stands the player in front of a prop.
 func _go_to(id: String, spot: Vector3) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	var prop := _prop(id)
 	check(prop != null, "no " + id + " in the attic")
 	if prop != null:

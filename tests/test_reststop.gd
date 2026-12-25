@@ -389,9 +389,7 @@ func test_reststop_pool_light() -> void:
 
 func _start() -> void:
 	Engine.time_scale = 1.0
-	await start_game()
-	await game.floors.load_floor(LEVEL)
-	game.elevator.place_at(LEVEL)
+	await start_on(LEVEL)
 	await settle()
 
 

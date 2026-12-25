@@ -139,9 +139,7 @@ func test_lib_reader_from_the_hand() -> void:
 
 
 func start_on_floor() -> void:
-	await start_game()
-	await game.floors.load_floor(28)
-	game.elevator.place_at(28)
+	await start_on(28)
 	await stand_on(0, 0.0, 4.3)
 	await settle()
 

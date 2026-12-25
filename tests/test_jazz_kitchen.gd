@@ -4,10 +4,7 @@ extends TestSuite
 
 func kitchen(prop: String) -> Prop:
 	if game == null:
-		await start_game()
-		await game.floors.load_floor(44)
-		game.elevator.place_at(44)
-		await physics_frames(3)
+		await start_on(44)
 	var found := game.floors.floor_root.get_node_or_null("Generated/Props/Kitchen" + prop) as Prop
 	check(found != null, "no kitchen prop called " + prop)
 	return found

@@ -36,8 +36,7 @@ func test_arcade_decor_television_remembers_and_refuses_old_cartridges() -> void
 
 ## With a player: sit down, take a cartridge, swap it and play.
 func test_arcade_decor_cartridges_go_from_rack_to_screen() -> void:
-	await start_game()
-	await ride_to(12)
+	await start_on(12)
 	var player := game.player
 	var set_up := _prop("MemoTv") as ArcadeStock
 	var cushion := _prop("MemoCushion")
@@ -75,8 +74,7 @@ func test_arcade_decor_cartridges_go_from_rack_to_screen() -> void:
 
 
 func test_arcade_decor_pocket_plays_in_the_hand() -> void:
-	await start_game()
-	await ride_to(12)
+	await start_on(12)
 	var player := game.player
 	var stand := _prop("MemoPocket")
 	stand.call(&"_use", player)
@@ -107,8 +105,7 @@ func test_arcade_decor_pocket_plays_in_the_hand() -> void:
 
 
 func test_arcade_decor_shelves_lend_everything() -> void:
-	await start_game()
-	await ride_to(12)
+	await start_on(12)
 	var player := game.player
 	for id: String in ["MemoGameShelves", "PrizeWall"]:
 		var shelf := _prop(id) as ArcadeStock
@@ -171,8 +168,7 @@ func test_arcade_decor_knows_every_game() -> void:
 			check(ModelKit.has_art(kind + id), "no art for " + kind + id)
 
 func test_arcade_decor_posters_hang_clear_of_each_other() -> void:
-	await start_game()
-	await ride_to(12)
+	await start_on(12)
 	var hung: Dictionary[String, bool] = {}
 	var seen: Array[Dictionary] = []
 	for prop: Dictionary in Building.read_json("res://data/floors/arcade.json").props:

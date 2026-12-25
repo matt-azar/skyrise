@@ -112,8 +112,7 @@ func test_radio_phone_on_air_and_line_four() -> void:
 
 
 func _go() -> RadioCallDesk:
-	await start_game()
-	await ride_to(52)
+	await start_on(52)
 	var desk := game.floors.floor_root.get_node(DESK) as RadioCallDesk
 	desk._ring.stop()
 	desk._ring.paused = true

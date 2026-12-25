@@ -3,9 +3,7 @@ extends TestSuite
 
 
 func _enter(from: Vector3, yaw := 0.0) -> void:
-	await start_game()
-	await game.floors.load_floor(18)
-	game.elevator.place_at(18)
+	await start_on(18)
 	game.player.place(from + Vector3.UP * (Building.elevation(18) + 0.02), yaw, 0.0)
 	await settle()
 

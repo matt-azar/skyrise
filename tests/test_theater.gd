@@ -8,8 +8,7 @@ var props: Node
 
 
 func _visit() -> void:
-	await start_game()
-	await ride_to(FLOOR)
+	await start_on(FLOOR)
 	props = game.floors.floor_root.get_node(^"Generated/Props")
 	theater = Theater.of(self)
 

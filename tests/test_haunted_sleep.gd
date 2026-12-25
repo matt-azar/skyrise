@@ -118,8 +118,7 @@ func test_haunted_sleep_the_thread_sews() -> void:
 
 ## Everything that can be used in these rooms is used once, to find what fails.
 func test_haunted_sleep_everything_can_be_used() -> void:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	var used := 0
 	for prop: Node in _props().get_children():
 		if not String(prop.name).begins_with("Sleep"):
@@ -154,8 +153,7 @@ func _first(prop: Node) -> Interactable:
 
 
 func _go_to(id: String, spot: Vector3) -> Node3D:
-	await start_game()
-	await game.floors.load_floor(LEVEL)
+	await start_on(LEVEL)
 	var prop := _props().get_node_or_null(NodePath(id)) as Node3D
 	check(prop != null, "no " + id + " on level %d" % LEVEL)
 	if prop != null:

@@ -9,10 +9,7 @@ func _prop(id: String) -> Node3D:
 
 
 func _arrive() -> void:
-	await start_game()
-	await game.floors.load_floor(45)
-	game.elevator.place_at(45)
-	await physics_frames(3)
+	await start_on(45)
 
 
 func test_puppets_speak_answer_and_remember() -> void:

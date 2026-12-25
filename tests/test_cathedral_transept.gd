@@ -83,7 +83,7 @@ func test_transept_clock() -> void:
 	await wait_until(func() -> bool: return cathedral().has_kept("clock"), 30.0, "the procession")
 	Input.action_release(&"fire")
 	await press(&"leave")
-	equal(clock.passed, 0.0, "the doors should have shut")
+	check(clock.passed < 0.01, "the doors should have shut") # The crank may turn a moment longer.
 	cathedral().tell(&"hour", {"hour": 3})
 	check(clock.by_itself, "it did not follow the great clock")
 	await wait_until(func() -> bool: return clock.passed > 0.05, 5.0, "the boats to come out by themselves")

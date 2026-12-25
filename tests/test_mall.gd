@@ -5,8 +5,7 @@ const LOWEST := 14
 
 
 func test_escalators_carry_people() -> void:
-	await start_game()
-	await ride_to(LOWEST)
+	await start_on(LOWEST)
 	var player := game.player
 	var low := Building.elevation(LOWEST)
 	for storey: int in 3:
@@ -22,8 +21,7 @@ func test_escalators_carry_people() -> void:
 
 
 func test_a_stopped_escalator_is_stairs() -> void:
-	await start_game()
-	await ride_to(LOWEST)
+	await start_on(LOWEST)
 	var player := game.player
 	var stairs := game.floors.floor_root.get_node(^"Generated/Props/S0EscalatorDown") as Prop
 	(stairs.find_children("*", "Interactable", true, false)[0] as Interactable).use(player)
@@ -61,8 +59,7 @@ func test_old_food_court_saves_move_along() -> void:
 
 
 func test_sunglasses_come_off_again() -> void:
-	await start_game()
-	await ride_to(LOWEST + 2)
+	await start_on(LOWEST + 2)
 	var cart := game.floors.floor_root.get_node(^"Generated/Props/SunglassesCart") as Prop
 	var handles := cart.find_children("*", "Interactable", true, false)
 	equal(handles.size(), 7, "handles on the cart")
@@ -78,8 +75,7 @@ func test_sunglasses_come_off_again() -> void:
 
 
 func test_directories_can_be_read() -> void:
-	await start_game()
-	await ride_to(LOWEST + 1)
+	await start_on(LOWEST + 1)
 	var board := game.floors.floor_root.get_node(^"Generated/Props/S1Directory") as Prop
 	var station := board.get_node(^"Station") as PropStation
 	station.use(game.player)
@@ -89,8 +85,7 @@ func test_directories_can_be_read() -> void:
 
 ## The generator can leave a script out without saying so.
 func test_every_prop_has_its_script() -> void:
-	await start_game()
-	await ride_to(LOWEST)
+	await start_on(LOWEST)
 	var kinds := {}
 	for file: String in DirAccess.get_files_at("res://data/props"):
 		kinds.merge(Building.read_json("res://data/props/" + file).props)

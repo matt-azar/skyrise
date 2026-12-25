@@ -5,8 +5,7 @@ const HERE := "Generated/Props/"
 
 
 func _enter(at: Vector3) -> void:
-	await start_game()
-	await game.floors.load_floor(21)
+	await start_on(21)
 	_stand(at)
 	await physics_frames(20)
 

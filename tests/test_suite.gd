@@ -23,6 +23,16 @@ func parts(_test: String) -> Array[String]:
 
 ## Starts the real main scene. With `fresh`, forgets any earlier save.
 func start_game(fresh := true) -> void:
+	await _open_game(fresh, 0)
+
+
+## Starts a new game with the player in the elevator at a level, its doors opening.
+## Much faster than starting in the lobby and then loading the floor.
+func start_on(level: int) -> void:
+	await _open_game(true, level)
+
+
+func _open_game(fresh: bool, level: int) -> void:
 	await clean_up()
 	DirAccess.make_dir_recursive_absolute(Save.directory)
 	if fresh:
@@ -31,10 +41,16 @@ func start_game(fresh := true) -> void:
 		for file: String in ["save.json", "save.json.bad"]:
 			if FileAccess.file_exists(Save.directory.path_join(file)):
 				DirAccess.remove_absolute(Save.directory.path_join(file))
+	if level != 0:
+		_keep(level)
+		Save.data["player"] = {"level": level, "in_elevator": true}
+		Save.write()
 	game = (load("res://game/main.tscn") as PackedScene).instantiate() as Game
 	game.get_node(^"Floors").connect(&"changed", _keep_floor)
 	add_child(game)
 	await game.ready_to_play
+	if level != 0: # Physics gets to know the floor, as it does during a ride.
+		await physics_frames(3)
 
 
 ## Lets the next test have this floor without loading it from disk again.

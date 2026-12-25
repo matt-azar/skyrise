@@ -33,8 +33,7 @@ func _held() -> Held:
 
 
 func test_wire_and_weather() -> void:
-	await start_game()
-	await ride_to(52)
+	await start_on(52)
 	await _stand(-10.5, -7.0)
 	var wire := _prop("NewsTeletypeCity")
 	_station("NewsTeletypeCity").use(game.player)
@@ -74,8 +73,7 @@ func test_wire_and_weather() -> void:
 
 
 func test_tape_bench() -> void:
-	await start_game()
-	await ride_to(52)
+	await start_on(52)
 	await _stand(-18.0, -10.0)
 	var bench := _prop("NewsBench")
 	_station("NewsBench").use(game.player)
@@ -120,8 +118,7 @@ func test_tape_bench() -> void:
 
 
 func test_scanner_clocks_and_desks() -> void:
-	await start_game()
-	await ride_to(52)
+	await start_on(52)
 	await _stand(-18.0, -12.4)
 	var scanner := _prop("NewsScanner")
 	_station("NewsScanner").use(game.player)

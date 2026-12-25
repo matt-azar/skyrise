@@ -10,6 +10,8 @@ extends Node
 
 ## Scenes kept in memory, so that the next test need not load them again.
 const KEEP := 3
+## How the tests of a floor start, where that isn't the first word of its id.
+const OTHER_WORDS: Dictionary[String, String] = {"amusement": "pier", "julius": "rome", "grand": "lib", "secret": "lab"}
 ## Real seconds one test may take beside others. Godot sometimes freezes for good.
 const PATIENCE := 120
 
@@ -17,6 +19,7 @@ var failures := 0
 var _current := ""
 var _suites: Dictionary[String, GDScript] = {}
 var _kept: Dictionary[String, PackedScene] = {}
+var _places: Dictionary[String, String] = {}
 var _real: Dictionary[String, bool] = {}
 var _began := 0
 var _watcher: Thread
@@ -155,6 +158,8 @@ func _run_queue(path: String) -> int:
 	_watcher.start(_watch)
 	while not waiting.is_empty():
 		var next := _choose(waiting, claims, place)
+		if waiting.is_empty():
+			break
 		var id: String = waiting.pop_at(next)
 		if DirAccess.make_dir_absolute(claims.path_join(id.validate_filename())) != OK:
 			continue
@@ -176,7 +181,8 @@ func _watch() -> void:
 		OS.delay_msec(100)
 
 
-## The next test on the same floor, or on one nobody has started, or any.
+## The next test on the same floor, or on one nobody has started, or else on the one
+## with the most still to do.
 func _choose(waiting: Array, claims: String, place: String) -> int:
 	for i: int in waiting.size():
 		if _place(waiting[i]) == place:
@@ -184,11 +190,40 @@ func _choose(waiting: Array, claims: String, place: String) -> int:
 	for i: int in waiting.size():
 		if not DirAccess.dir_exists_absolute(claims.path_join("at_" + _place(waiting[i]))):
 			return i
-	return 0
+	var taken: Dictionary[String, bool] = {}
+	for id: String in DirAccess.get_directories_at(claims):
+		taken[id] = true
+	var left: Dictionary[String, int] = {}
+	for i: int in range(waiting.size() - 1, -1, -1):
+		if taken.has(String(waiting[i]).validate_filename()):
+			waiting.remove_at(i)
+		else:
+			left[_place(waiting[i])] = left.get(_place(waiting[i]), 0) + 1
+	var best := 0
+	for i: int in waiting.size():
+		if left[_place(waiting[i])] > left[_place(waiting[best])]:
+			best = i
+	return best
 
 
 ## Tests of one floor share the first word of their file: "hotel", "tv".
 func _place(id: String) -> String:
-	if ":" in id: # Tests over the building have the floor's own name.
-		return id.get_slice(":", 1).get_slice("_", 1)
-	return id.trim_prefix("test_").get_slice(".", 0).get_slice("_", 0)
+	if not _places.has(id):
+		_places[id] = _find_place(id)
+	return _places[id]
+
+
+func _find_place(id: String) -> String:
+	var own := id.trim_prefix("test_").get_slice(".", 0).get_slice("_", 0)
+	if ":" not in id:
+		return own
+	var part := id.get_slice(":", 1) # A floor, its level, both, or something else.
+	var number := part.get_slice("_", 0)
+	if number.is_valid_int():
+		part = Building.stop_at(number.to_int()).get("floor", own)
+	elif part.begins_with("props_"): # The scripts of one area's props.
+		part = part.trim_prefix("props_")
+	elif not FileAccess.file_exists(Building.scene_path(part)):
+		return own
+	var word := part.get_slice("_", 0)
+	return OTHER_WORDS.get(word, word)
