@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 57531f9c99b0e00fb141adf5e834dcff as 7fcdd04745e22394ec541a8f7925ad29
+; built from 10700ee39ca625af595403c754ee97a3 as 7fcdd04745e22394ec541a8f7925ad29
 
 [ext_resource type="PackedScene" path="res://art/models/mall_taffy_heap/mall_taffy_heap.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east15/still.gd" id="ext_2"]

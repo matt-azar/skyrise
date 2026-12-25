@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a380009467c6cd4cb78d5c1bcc8b73b2 as 5c6459d0d4e3b31632141de12c8d019c
+; built from ccc5a98e6ff998a3a4e57ce65499d798 as 5c6459d0d4e3b31632141de12c8d019c
 
 [ext_resource type="PackedScene" path="res://art/models/mall_pet_toys/mall_pet_toys.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/mall/east16/toys.gd" id="ext_2"]

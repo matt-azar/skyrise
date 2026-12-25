@@ -4085,10 +4085,12 @@ art/models/mall_bow/,"A ribbon bow for a present, white, to be colored by a scri
 art/models/mall_gifts/,"Four wrapped presents with bows, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
 art/models/mall_band_shirts/,"Sixteen band shirts on hangers, round a circular rail, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
 art/models/mall_shell_chair/,"A molded plastic chair on steel legs, 0.46 m high at the seat, in four colors, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
-art/models/gym_towels/,"Folded towels with stripes, one of each and a full shelf of them for four rooms, and rolled ones, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
 art/models/gym_boxing_gloves/,"Laced boxing gloves, left and right, pointing along -z: white leather to be colored, and the white trim, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
 art/models/gym_chair/,"A molded plastic chair on steel legs in the club's colors, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
-art/models/gym_coats/,"A yellow raincoat and a blue track top, hanging from hooks, and both folded, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
 art/models/gym_ballet_shoes/,"A pair of pink ballet shoes hung up by their ribbons, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
 art/models/mall_taffy_heap/,"Heaps of wrapped taffy for the tops of three barrels, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
 art/models/mall_pet_toys/,"A heap of pet toys: balls, rope bones, rubber rings and mice, made by tools/assets/mall_toy_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_towels/,"Folded towels with stripes, one of each and a full shelf of them for four rooms, and rolled ones, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/gym_coats/,"A yellow raincoat and a blue track top, hanging from hooks, and both folded, made by tools/assets/gym_models.py",Made for Skyrise,Skyrise,Own work
+art/models/mall_storeroom/,"A taped stack of cartons with tinsel and holly, a dog wash full of suds, and a cat's round bed, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work
+art/models/theater_foley_gear/,"Two halves of a coconut and a pair of black shoes, for making noises, made by tools/assets/stock_models.py",Made for Skyrise,Skyrise,Own work

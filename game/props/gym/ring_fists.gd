@@ -7,6 +7,7 @@ extends Node3D
 
 signal landed(hand: int, power: float) ## 0 is the left. Power is from 0 to 1.
 
+const Pieces := preload("res://game/props/mall/pieces.gd")
 const REST: Array[Vector3] = [Vector3(-0.19, -0.23, -0.44), Vector3(0.21, -0.25, -0.38)]
 const BACK: Array[Vector3] = [Vector3(-0.27, -0.27, -0.2), Vector3(0.29, -0.28, -0.16)]
 const OUT_SECONDS := 0.075
@@ -155,31 +156,28 @@ func _pose(delta: float) -> void:
 
 ## A laced glove with a wrapped forearm, pointing along -Z. `side` is -1 for the left.
 func _glove(color: String, side: float) -> ArrayMesh:
-	var leather := Blocks.material(color)
+	var leather := Pieces.paint(Color(color.get_slice(" ", 0)), 0.34)
 	var white := Blocks.material("#f1ece0 r0.75")
 	var along := Basis(Vector3.RIGHT, PI / 2.0)
 	var parts: Array[Array] = [
-		[Shapes.sphere(Vector3(0.136, 0.13, 0.155), leather, 18), Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.03))],
-		[Shapes.sphere(Vector3(0.122, 0.088, 0.13), leather, 18), Transform3D(Basis.IDENTITY, Vector3(0, -0.022, 0.018))],
-		[Shapes.sphere(Vector3(0.118, 0.106, 0.19), leather, 18), Transform3D(Basis.IDENTITY, Vector3(0, 0.004, 0.045))],
-		[Shapes.sphere(Vector3(0.05, 0.056, 0.105), leather, 16), Transform3D(Basis.from_euler(Vector3(-0.25, side * 0.1, 0)), Vector3(-side * 0.055, 0.016, 0.006))],
-		[Shapes.lathe(PackedVector2Array([Vector2(0.046, 0), Vector2(0.052, 0.012), Vector2(0.05, 0.09), Vector2(0.044, 0.1)]), leather, 18), Transform3D(along, Vector3(0, 0, 0.1))],
-		[Shapes.lathe(PackedVector2Array([Vector2(0.053, 0), Vector2(0.0535, 0.034), Vector2(0.052, 0.035)]), white, 18), Transform3D(along, Vector3(0, 0, 0.142))],
 		[Shapes.lathe(PackedVector2Array([Vector2(0.036, 0), Vector2(0.041, 0.12), Vector2(0.047, 0.34)]), white, 14), Transform3D(along, Vector3(0, 0, 0.19))],
 	]
+	var hand := "Left" if side < 0.0 else "Right"
+	parts.append([Pieces.of("gym_boxing_gloves", hand), Transform3D.IDENTITY, leather])
+	parts.append([Pieces.of("gym_boxing_gloves", hand + "Trim"), Transform3D.IDENTITY])
 	for i: int in 5: # The wrap goes round and round.
 		parts.append([Shapes.lathe(PackedVector2Array([Vector2(0.037 + i * 0.0017, 0), Vector2(0.0395 + i * 0.0017, 0.003), Vector2(0.038 + i * 0.0017, 0.006)]), white, 14),
 				Transform3D(Basis(Vector3.RIGHT, PI / 2.0 + 0.16), Vector3(0, 0, 0.215 + i * 0.026))])
-	parts.append([Blocks.box_mesh(Vector3(0.05, 0.002, 0.018), "#1c2b4a r0.6"), Transform3D(Basis.IDENTITY, Vector3(0, 0.0535, 0.159))])
 	var tools: Dictionary[Material, SurfaceTool] = {}
 	for each: Array in parts:
 		var mesh := each[0] as Mesh
-		var paint := mesh.surface_get_material(0)
-		if not tools.has(paint):
-			tools[paint] = SurfaceTool.new()
-			tools[paint].begin(Mesh.PRIMITIVE_TRIANGLES)
-			tools[paint].set_material(paint)
-		tools[paint].append_from(mesh, 0, each[1])
+		for i: int in mesh.get_surface_count():
+			var paint: Material = each[2] if each.size() > 2 else mesh.surface_get_material(i)
+			if not tools.has(paint):
+				tools[paint] = SurfaceTool.new()
+				tools[paint].begin(Mesh.PRIMITIVE_TRIANGLES)
+				tools[paint].set_material(paint)
+			tools[paint].append_from(mesh, i, each[1])
 	var made := ArrayMesh.new()
 	for paint: Material in tools:
 		tools[paint].commit(made)
