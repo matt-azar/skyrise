@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b6a6b03e1fa57820142e787c3ea39ee0 as cba0eb43be066c9545bfd15e25007212
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d94_lights.gd" id="ext_1"]
+
+[node name="D94Lights" type="StaticBody3D" unique_id=1528276848]
+script = ExtResource("ext_1")

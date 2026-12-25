@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 2d0fdc1062b1f89499cc4e0f3974f580 as e07568977f7050f30544342c9bb40371
+
+[ext_resource type="Script" path="res://game/props/finale/paradiso/d94_globe.gd" id="ext_1"]
+
+[node name="D94Globe" type="StaticBody3D" unique_id=951551790]
+script = ExtResource("ext_1")

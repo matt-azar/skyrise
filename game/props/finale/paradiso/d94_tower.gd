@@ -26,7 +26,7 @@ const HEIGHTS := 512
 static var _places: Dictionary = {}
 
 ## Brightness of all windows together, and of the star on the mast.
-var strength := 1.15:
+var strength := 2.0:
 	set(to):
 		strength = to
 		material.set_shader_parameter(&"strength", to)
@@ -78,7 +78,7 @@ func _init() -> void:
 	_pace.resize(COUNT)
 	_colors.resize(COUNT)
 	for stop: Dictionary in Building.stops() + Building.finale():
-		_colors[int(stop.level) - LOW] = Color(String(places().colors.get(stop.floor, "#ffd080"))).lerp(Color("#ffc474"), 0.42)
+		_colors[int(stop.level) - LOW] = Color(String(places().colors.get(stop.floor, "#ffd080"))).lerp(Color("#ffb860"), 0.62)
 	material.shader = SHADER
 	material.set_shader_parameter(&"levels", _heights())
 	material.set_shader_parameter(&"reach", Vector2(FOOT, TOP))

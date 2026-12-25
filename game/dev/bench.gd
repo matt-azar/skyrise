@@ -68,6 +68,8 @@ func _fly(route: Dictionary, screen: RID) -> Dictionary:
 	if _game.floors.level != level or route.get("done", false):
 		if route.get("done", false):
 			Finale.of(self).finish(level)
+		if Args.has("finale"):
+			Finale.pretend(level)
 		_game.floors.unload_floor()
 		await _game.floors.load_floor(level)
 		_game.elevator.place_at(level)
