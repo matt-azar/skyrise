@@ -17,7 +17,7 @@ OUT = "art/models/reststop_laundry/"
 LOOK = next((a[7:] for a in sys.argv if a.startswith("--look=")), "")
 WHITE = "#e2e6e2 r0.32"
 AQUA = "#9fc8c4 r0.32"
-BRIGHT = "#d3d9da r0.24 m0.5"
+BRIGHT = "#e2e7e7 r0.24 m0.5"
 DULL = "#aab4b6 r0.24 m0.5"
 RUBBER = "#1d2022 r0.6"
 DARK = "#15191b r0.6"
@@ -166,7 +166,7 @@ def washer_door():
     """Turns on the origin, at its left edge. The middle of the glass is 0.24 to the right."""
     c = .24
     ring = lathe([(.196, -.004), (.236, -.004), (.243, .002), (.243, .012), (.236, .022), (.222, .029), (.207, .028), (.196, .02), (.190, .008), (.190, 0), (.196, -.004)], BRIGHT, (c, 0, 0), (90, 0, 0), 48, 50)
-    seal = lathe([(.191, .008), (.186, .012), (.182, .008), (.180, -.006), (.186, -.014), (.194, -.006)], RUBBER, (c, 0, 0), (90, 0, 0), 40)
+    seal = lathe([(.191, .008), (.186, .012), (.182, .008), (.180, -.006), (.186, -.014), (.194, -.006)], RUBBER, (c, 0, 0), (90, 0, 0), 48)
     x = c + .232
     pull = [box((.03, .07, .02), (x - .014, -.035, .016), BRIGHT, .006, steps=1), box((.024, .105, .014), (x + .006, -.0525, .042), BRIGHT, .006, steps=1), box((.02, .03, .03), (x - .002, -.015, .022), BRIGHT, .004, steps=1), lathe([(.006, 0), (.006, .003), (0, .004)], DARK, (x - .014, 0, .036), (90, 0, 0), 10)]
     hinge = [tube([(-.002, -.046, .014), (-.002, .046, .014)], .008, BRIGHT, sides=10), box((.04, .06, .012), (.012, -.03, .008), BRIGHT, .004, steps=1)]
@@ -229,10 +229,10 @@ def basket():
             j = (i + 1) % around
             faces.append([row * around + i, row * around + j, (row + 1) * around + j, (row + 1) * around + i])
     faces.append(list(range(around))[::-1])
-    mesh = bpy.data.meshes.new("basket")
+    mesh = bpy.data.meshes.new("wall")
     mesh.from_pydata(dots, [], faces)
     from kit import _add
-    wall = _add("basket", mesh, teal, (.3, .276, 0))
+    wall = _add("wall", mesh, teal, (.3, .276, 0))
     modify(wall, "SOLIDIFY", thickness=.004, offset=0)
     sharpen(wall, 40)
     rim = []

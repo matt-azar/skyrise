@@ -201,16 +201,13 @@ props["reststop_plant"] = prop([lathe([[.14, 0], [.18, .3], [.16, .3], [.15, .26
 
 # --- The laundry
 
-def machine(body):
-    return prop([
-        s(.68, 1.1, .54, 0, 0, -.05, body, r=.012), b(.68, .27, .12, 0, .83, .27, body), b(.68, .41, .12, 0, 0, .27, body), b(.13, .43, .12, -.275, .41, .27, body), b(.13, .43, .12, .275, .41, .27, body),
-        b(.45, .45, .01, 0, .395, .222, "#0c1012 r0.8"), lathe([[.205, 0], [.312, 0], [.312, .004], [.205, .004]], 0, .618, .332, body, turn=[90, 0, 0], sides=36),
-        b(.62, .14, .006, 0, .93, .329, STEEL), b(.09, .05, .012, .05, .97, .332, "chrome"), b(.03, .004, .014, .05, .995, .334, DARK), hit(.68, 1.1, .64, 0, 0, 0),
-    ], script=S + "washer")
-props["reststop_washer"] = machine(WHITE)
-props["reststop_dryer"] = machine("#9fc8c4 r0.45")
-props["reststop_folding_table"] = prop([s(1.4, .04, .7, 0, .86, 0, WHITE, r=.012), *[s(.05, .86, .05, x, 0, z, STEEL) for x in (-.64, .64) for z in (-.29, .29)], b(1.28, .03, .6, 0, .25, 0, STEEL), b(.3, .24, .36, .3, .28, 0, "#12807e r0.6", r=.03)], script=S + "folding_table")
-props["reststop_bench"] = prop([s(1.6, .06, .42, 0, .4, 0, "#c8561c r0.4", r=.02), *[s(.06, .4, .36, x, 0, 0, STEEL) for x in (-.6, .6)]], seats=[{"at": [x, .46, 0], "size": [.7, .8, .5]} for x in (-.4, .4)])
+# Sculpted by tools/reststop/models/laundry.py. The scripts add the doors, the drums and the clothes.
+LAUNDRY = lambda name: {"scene": f"res://art/models/reststop_laundry/{name}.glb", "at": [0, 0, 0]}
+for kind in ("washer", "dryer"):
+    props["reststop_" + kind] = prop([hit(.68, 1.1, .64, 0, 0, 0)], models=[LAUNDRY(kind)], script=S + "washer")
+props["reststop_folding_table"] = prop([hit(1.4, .04, .7, 0, .86, 0), hit(1.28, .03, .6, 0, .25, 0), hit(.3, .24, .36, .3, .28, 0), *[hit(.05, .86, .05, x, 0, z) for x in (-.64, .64) for z in (-.29, .29)]], models=[LAUNDRY("folding_table")], script=S + "folding_table")
+props["reststop_bench"] = prop([hit(1.6, .06, .42, 0, .4, 0), *[hit(.06, .4, .36, x, 0, 0) for x in (-.6, .6)]], models=[LAUNDRY("bench")], seats=[{"at": [x, .46, 0], "size": [.7, .8, .5]} for x in (-.4, .4)])
+props["reststop_laundry_light"] = prop([], models=[LAUNDRY("light")])
 
 # Ice and cans
 props["reststop_ice"] = prop([
@@ -335,7 +332,7 @@ placed = [
     P("ice_machine", "reststop_ice", -16.72, -.7, -90), P("vending", "reststop_vending", -16.72, -2.2, -90),
     # Laundry
     *[P(f"washer{i + 1}", "reststop_washer", -6.85 + i * .72, -4.55, number=i + 1, running=i == 1) for i in range(3)], *[P(f"dryer{i + 4}", "reststop_dryer", -4.35 + i * .72, -4.55, number=i + 4, dries=True, full=i == 1) for i in range(3)],
-    P("folding", "reststop_folding_table", -4.3, -1.9), P("laundry_bench", "reststop_bench", -7.02, -1.2, 90), P("laundry_magazine", "magazine_idle_hour", -7.02, -.55, 80, y=.46), P("laundry_note", "reststop_paper", -5.95, -4.875, y=1.45, text="reststop/notice", standing=True, fixed=True),
+    P("folding", "reststop_folding_table", -4.3, -1.9), P("laundry_light", "reststop_laundry_light", -4.8, -2.4, y=3.0), P("laundry_bench", "reststop_bench", -7.02, -1.2, 90), P("laundry_magazine", "magazine_idle_hour", -7.02, -.55, 80, y=.46), P("laundry_note", "reststop_paper", -5.95, -4.875, y=1.45, text="reststop/notice", standing=True, fixed=True),
     P("laundry_band", "reststop_band", -6.85, -4.885, y=2.0, rep=(5, 1, 1.02, 0)), P("laundry_band_east", "reststop_band", -2.315, -4.4, -90, y=2.0, rep=(1, 6, 0, 1.0)),
     sign("laundry_rules", -2.33, -1.8, -90, y=1.2, text="NOT RESPONSIBLE\nFOR ITEMS LEFT\nIN MACHINES", board=[1.3, .62], letters=.105, paint="#e4e8e2 r0.6", ink="#0f5a58", bright=1.0),
     # Office
@@ -370,7 +367,7 @@ lights = [
     Lt("canopy_west", -1.8, 6.3, 4.15, e=2.6, r=11, c=COLD, panel=False, spot=68, pitch=-90), Lt("canopy_east", 3.8, 6.3, 4.15, e=2.6, r=11, c=COLD, panel=False, spot=68, pitch=-90),
     Lt("sodium", -14.5, 8.3, 4.8, e=3.2, r=9, c=SODIUM, panel=False, spot=58, pitch=-90),
     Lt("store", 11.8, -3.6, 3.17, (.3, 2.2), .8, 6.5, FLUO, rep=(3, 2, 3.2, 3.8)),
-    Lt("laundry", -4.8, -2.4, 2.97, (2.4, .3), .95, 6, FLUO),
+    Lt("laundry", -4.8, -2.4, 2.62, e=.95, r=6, panel=False),
     Lt("office", 5.6, -.6, 2.5, e=.7, r=6, c=WARM, panel=False),
     Lt("walk_west", -11.55, 1.9, 2.1, e=.5, r=4, c=WARM, panel=False), Lt("walk_office", 2.55, 1.9, 2.1, e=.5, r=4, c=WARM, panel=False), Lt("walk_east", 8.4, 1.9, 2.1, e=.4, r=3.5, c=WARM, panel=False),
     Lt("breezeway", -18.1, -1.6, 3.72, (.3, 1.2), .8, 6, FLUO), Lt("bath101", -13.4, -4.9, 2.57, (.9, .3), .8, 4, FLUO),

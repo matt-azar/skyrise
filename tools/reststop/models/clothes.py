@@ -211,7 +211,7 @@ def scooped(outline, hexed, r, seed, grid_=(30, 30)):
     drape([piece], [ring, floor], 3.0, stiff=2.5, thick=.004)
     bpy.data.objects.remove(ring)
     bpy.data.objects.remove(floor)
-    modify(piece, "SMOOTH", factor=.5, iterations=4)
+    modify(piece, "SMOOTH", factor=.5, iterations=7)
     return piece
 
 
@@ -301,7 +301,7 @@ def piles():
     for name, pieces in dict(tumble_a=[(SHIRT, WHITE, 3)], tumble_b=[(TOWEL, TEAL, 7), (SHIRT, CREAM, 1)], tumble_c=[(SHIRT, ORANGE, 2), (TROUSERS, DARK, 9)]).items():
         nodes[name] = middle(heap(pieces, .1, .015))
     for name, things in nodes.items():
-        lighten(things, 950 if name.startswith("heap") else 800)
+        lighten(things, 1300 if name.startswith("tumble") else 1100)
     # What lies on a piece shades it too.
     shade([t for name in nodes if name.startswith("heap") for t in nodes[name]], .05, .5)
     for name, things in nodes.items():
