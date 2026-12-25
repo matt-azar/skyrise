@@ -58,6 +58,8 @@ func _ready() -> void:
 		var places := load(FOLDER + kind + "_places.png") as Texture2D
 		var normals := load(FOLDER + kind + "_normals.png") as Texture2D
 		stones.append(_material(RUNNER, about, places, normals))
+		FinaleFigures.carve(stones[-1])
+		stones[-1].set_shader_parameter(&"grime", 0.4)
 		var tiny := _mesh(about, "tiny")
 		var on_track := _material(SHADE, about, places, normals)
 		on_track.render_priority = 1

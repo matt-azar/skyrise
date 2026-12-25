@@ -2,6 +2,7 @@ shader_type spatial;
 // The runners in the wall: marble that moves. All of a stride is in two pictures, see tools/finale/p83_runners.py.
 render_mode cull_disabled;
 #include "res://game/finale/finale_light.gdshaderinc"
+#include "res://game/finale/figure_carving.gdshaderinc"
 #include "p83_light.gdshaderinc"
 #include "p83_runner.gdshaderinc"
 
@@ -12,6 +13,7 @@ uniform float roughness : hint_range(0.0, 1.0) = 0.5;
 varying vec3 at;
 varying vec3 facing;
 varying vec3 own;
+varying vec3 own_way; // Which way a place faces before it moves.
 varying float open;
 varying flat float inside;
 varying flat float tone;
@@ -39,6 +41,7 @@ void vertex() {
 	vec3 here = mix(p83_place(id, one), p83_place(id, two), share);
 	vec4 turned = mix(p83_normal(id, one), p83_normal(id, two), share);
 	own = p83_place(id, 0); // Veins stay with the body.
+	own_way = p83_normal(id, 0).xyz;
 	here.x *= INSTANCE_CUSTOM.y;
 	turned.x /= max(INSTANCE_CUSTOM.y, 0.05);
 	VERTEX = here;
@@ -57,7 +60,7 @@ void fragment() {
 		vec3 dx = dFdx(at);
 		vec3 dy = dFdy(at);
 		float u = cloth.x + 0.35 * sin(cloth.y * 5.0 + cloth.x * 1.3);
-		float height = (abs(fract(u) - 0.5) * 1.5 + abs(fract(u * 2.37 + 0.3) - 0.5) * 0.6) * smoothstep(0.0, 0.25, cloth.y);
+		float height = (0.5 - pow(abs(sin(u * PI)), 0.8) + 0.4 * sin(u * 2.37 * TAU + 1.9) * 0.5) * smoothstep(0.0, 0.25, cloth.y);
 		height *= 0.024 * (1.0 - smoothstep(0.18, 0.5, fwidth(cloth.x) * 2.4));
 		vec3 r1 = cross(dy, normal);
 		vec3 r2 = cross(normal, dx);
@@ -68,11 +71,22 @@ void fragment() {
 	float soft = cloud(own * 6.0 + tone * 20.0) * 0.6 + cloud(own * 23.0) * 0.4;
 	float vein = smoothstep(0.10, 0.0, abs(cloud(own * 1.7 + soft * 0.5 + tone * 9.0) - 0.5)) * 0.07;
 	vec3 stone = color * mix(0.86, 1.06, soft) * mix(vec3(0.97, 0.98, 1.02), vec3(1.03, 1.0, 0.95), tone) * (1.0 - vein);
-	float hollow = mix(0.60, 1.0, open);
+	// Chisel marks, pores and dirt stay with the body too. How they bend its surface is turned the way it has moved.
+	vec3 before = normalize(FRONT_FACING ? own_way : -own_way);
+	vec3 cut = before;
+	float gloss;
+	float metal = 0.0;
+	stone = figure_carving(stone, 0.0, mix(0.55, 1.0, open), 0.0, own, vec3(0.0, 1.0, 0.0), distance(CAMERA_POSITION_WORLD, at), tone, cut, gloss, metal);
+	vec3 axis = cross(before, normal);
+	float level = dot(before, normal);
+	if (level > -0.95) {
+		normal = normalize(cut * level + cross(axis, cut) + axis * dot(axis, cut) / (1.0 + level));
+	}
+	float hollow = mix(0.70, 1.0, open);
 	vec3 view = normalize(CAMERA_POSITION_WORLD - at);
 	vec2 out_ = normalize(at.xz); // The mountain hides what is behind it.
 	vec2 seen = vec2(p83_bars(at) * smoothstep(-0.3, 0.1, dot(out_, finale_key_a.xz)), smoothstep(-0.3, 0.1, dot(out_, finale_key_b.xz)));
-	vec3 light = finale_light(at, normal, mix(0.45, 1.0, open), seen, 0.22) + p83_bounce(at, normal) * mix(0.5, 1.0, open);
+	vec3 light = finale_light(at, normal, mix(0.4, 1.0, open), seen, 0.18) + p83_bounce(at, normal) * mix(0.5, 1.0, open);
 	light *= mix(0.55, 1.12, dot(normal, normalize(vec3(out_.x, 0.9, out_.y))) * 0.5 + 0.5); // The mountain is dark behind them.
 	// Thin marble lets a low light through from behind.
 	float through = pow(max(dot(-view, finale_key_a.xyz), 0.0), 3.0) * seen.x * 0.35 + 0.0;
@@ -86,5 +100,5 @@ void fragment() {
 	AO = open;
 	EMISSION = stone * hollow * (light + finale_key_a_color.rgb * through * edge)
 			+ (finale_key_a_color.rgb * spot * 0.22 + finale_key_b_color.rgb * moon * 0.25) * open
-			+ inner * inside * (0.03 + 1.15 * edge + 0.30 * soft * soft) * mix(0.25, 1.0, open);
+			+ inner * inside * (0.02 + 0.80 * edge + 0.20 * soft * soft) * mix(0.25, 1.0, open);
 }
