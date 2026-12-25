@@ -13,6 +13,10 @@ const LAND := "res://art/models/finale_rock/%s.glb"
 const ROCK := preload("res://game/finale/finale_rock.gdshader")
 const TEXTURES := "res://art/textures/%s/%s.jpg"
 const NOTHING := Vector4(0, 0, 0, 0.001)
+## Triangles in one piece of what the player stands on. FloorManager has the physics engine
+## prepare a piece at a time, and this many take it about 10 ms.
+const MOST := 10000
+const SLICES := 256
 
 var look: Dictionary = {}
 var air: Environment
@@ -20,20 +24,45 @@ var air: Environment
 var _world: WorldEnvironment
 var _before: Environment
 var _materials: Dictionary[String, ShaderMaterial] = {}
+var _solids: Dictionary[String, Array] = {} # The shapes to stand on, by model.
+var _read: Array[Resource] = [] # Kept from `prepare` for `_ready` to find.
 
 
 static func of(node: Node) -> FinaleGround:
 	return node.get_tree().get_first_node_in_group(&"finale_ground") as FinaleGround
 
 
+## On the reading thread, as the land is the largest thing on a floor to read.
+func prepare() -> void:
+	var floor_node: Node = self
+	while not floor_node.scene_file_path.begins_with("res://floors/"):
+		floor_node = floor_node.get_parent()
+	look = Building.read_json(LOOKS % floor_node.scene_file_path.get_base_dir().get_file())
+	if look.has("sky"):
+		_read.append(load(look.sky))
+	for entry: Dictionary in look.get("models", []):
+		if entry.has("shader"):
+			_read.append(load(entry.shader))
+		for path: String in _pictures(entry).values():
+			_read.append(load(path))
+		var scene := load(LAND % String(entry.model)) as PackedScene
+		_read.append(scene)
+		var land := scene.instantiate()
+		var solid := land.get_node_or_null(^"solid") as MeshInstance3D
+		if solid != null and entry.get("solid", true):
+			_solids[String(entry.model)] = _cut(solid.mesh)
+		land.free()
+
+
 func _ready() -> void:
 	add_to_group(&"finale_ground")
-	var level := FloorManager.containing(self).level
-	look = Building.read_json(LOOKS % String(Building.stop_at(level).floor))
 	_light()
 	_breathe_air()
 	for entry: Dictionary in look.get("models", []):
 		_add_land(entry)
+		await FloorManager.breathe(self)
+	_solids.clear()
+	_read.clear()
 
 
 func _exit_tree() -> void:
@@ -136,16 +165,60 @@ func _breathe_air() -> void:
 	_world.environment = air
 
 
+## The textures of a part of the land, by the shader's names for them.
+static func _pictures(entry: Dictionary) -> Dictionary[StringName, String]:
+	var rock := String(entry.get("rock", "basement_rock"))
+	var second := String(entry.get("second", rock))
+	var found: Dictionary[StringName, String] = {&"rock_color": TEXTURES % [rock, "color"], &"rock_normal": TEXTURES % [rock, "normal"],
+			&"second_color": TEXTURES % [second, "color"]}
+	if entry.has("shader"): # One of its own can also use the second normals.
+		found[&"second_normal"] = TEXTURES % [second, "normal"]
+	return found
+
+
+## Shapes to stand on, cut across the longer side into pieces of about MOST triangles. As parts
+## of one body they are as smooth to walk over as a whole one.
+static func _cut(mesh: Mesh) -> Array[ConcavePolygonShape3D]:
+	var faces := mesh.get_faces()
+	var bounds := mesh.get_aabb()
+	var axis := Vector3.AXIS_X if bounds.size.x > bounds.size.z else Vector3.AXIS_Z
+	var from := bounds.position[axis]
+	var scale_ := (SLICES - 1) / maxf(bounds.size[axis], 0.001)
+	var pieces: Array[PackedVector3Array] = [faces]
+	if faces.size() > MOST * 3:
+		var counts := PackedInt32Array()
+		counts.resize(SLICES)
+		for i: int in range(0, faces.size(), 3):
+			counts[clampi(int((faces[i][axis] - from) * scale_), 0, SLICES - 1)] += 1
+		var piece_of := PackedInt32Array()
+		pieces = [PackedVector3Array()]
+		var filled := 0
+		for count: int in counts:
+			if filled > 0 and filled + count > MOST:
+				pieces.append(PackedVector3Array())
+				filled = 0
+			filled += count
+			piece_of.append(pieces.size() - 1)
+		for i: int in range(0, faces.size(), 3):
+			var piece := piece_of[clampi(int((faces[i][axis] - from) * scale_), 0, SLICES - 1)]
+			pieces[piece].append(faces[i])
+			pieces[piece].append(faces[i + 1])
+			pieces[piece].append(faces[i + 2])
+	var shapes: Array[ConcavePolygonShape3D] = []
+	for piece: PackedVector3Array in pieces:
+		var shape := ConcavePolygonShape3D.new()
+		shape.set_faces(piece)
+		shapes.append(shape)
+	return shapes
+
+
 func _add_land(entry: Dictionary) -> void:
 	var land := (load(LAND % String(entry.model)) as PackedScene).instantiate() as Node3D
 	var material := ShaderMaterial.new()
 	material.shader = load(entry.shader) as Shader if entry.has("shader") else ROCK
-	var rock := String(entry.get("rock", "basement_rock"))
-	material.set_shader_parameter(&"rock_color", load(TEXTURES % [rock, "color"]))
-	material.set_shader_parameter(&"rock_normal", load(TEXTURES % [rock, "normal"]))
-	material.set_shader_parameter(&"second_color", load(TEXTURES % [String(entry.get("second", rock)), "color"]))
-	if entry.has("shader"): # One of its own can also use the second normals.
-		material.set_shader_parameter(&"second_normal", load(TEXTURES % [String(entry.get("second", rock)), "normal"]))
+	var pictures := _pictures(entry)
+	for id: StringName in pictures:
+		material.set_shader_parameter(id, load(pictures[id]))
 	for id: String in ["tint", "second_tint"]:
 		material.set_shader_parameter(id, Color(String(entry.get(id, "#ffffff"))))
 	for id: String in ["meters", "second_meters", "depth", "second_depth", "bright", "roughness", "second_roughness", "shine"]:
@@ -157,11 +230,12 @@ func _add_land(entry: Dictionary) -> void:
 		if piece == null:
 			continue
 		if String(piece.name) == "solid":
-			if entry.get("solid", true):
+			if _solids.has(String(entry.model)):
 				var body := StaticBody3D.new()
-				var shape := CollisionShape3D.new()
-				shape.shape = piece.mesh.create_trimesh_shape()
-				body.add_child(shape)
+				for form: ConcavePolygonShape3D in _solids[String(entry.model)]:
+					var shape := CollisionShape3D.new()
+					shape.shape = form
+					body.add_child(shape)
 				add_child(body)
 			piece.queue_free()
 			land.remove_child(piece)

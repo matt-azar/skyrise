@@ -70,7 +70,7 @@ func test_finale_gates_open_with_the_act(realm: String) -> void:
 		finale().finish(order[i])
 		check(gate.is_open(), "the way on from %d is shut after its act" % order[i])
 		await walk_through(gate)
-		check(game.player.is_on_floor(), "the player isn't standing on %d" % order[i + 1])
+		await wait_until(func() -> bool: return game.player.is_on_floor(), 1.0, "the player to stand on %d" % order[i + 1]) # The ground there can be a step lower.
 	await end_finale()
 
 
