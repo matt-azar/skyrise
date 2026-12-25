@@ -824,25 +824,6 @@ def pie_lemon():
     tint(wall, crust, 0.8)
 
 
-@food("A whole cherry pie, 0.3 across")
-def pie_whole():
-    _pie(0, math.tau, 0)
-
-
-@food("Two fried eggs, sunny side up")
-def fried_eggs():
-    for i in range(2):
-        def edge(a):
-            return 1 + 0.1 * math.sin(2 * a + i) + 0.07 * math.sin(3 * a + 2 * i) + 0.03 * math.sin(7 * a)
-        white = skin(6, 22, lambda j, k: (math.sin(math.tau * k) * (1 - j) * 0.05 * edge(math.tau * k), 0.0006 + 0.0032 * step(0, 0.16, j) + 0.003 * step(0.4, 0.8, j), math.cos(math.tau * k) * (1 - j) * 0.046 * edge(math.tau * k)))
-        rough_up(white, 0.0009, 0.012, i)
-        tint(white, lambda p, n: mix("#fbf7ea", "#b9793a", 0.85 * step(0.86, 1.0, math.hypot(p.x / 0.05, p.z / 0.046) / edge(math.atan2(p.x, p.z)))), 0.3)
-        yolk = ball([0.032, 0.02, 0.032], (0.003, 0.006, 0.002), 14, 8)
-        tint(yolk, lambda p, n: mix("#f2a516", "#f8bc34", step(0, 0.8, n.y)), 0.12)
-        for part in (white, yolk):
-            place(part, (0.047 * (i * 2 - 1), 0, 0.012 * i))
-
-
 # --- For the table
 
 def _grape_bunch(at, turn, n=40, long=0.15, dark=True, seed=0):
@@ -977,6 +958,24 @@ def make(name):
     start(sum(map(ord, name)))
     function()
     save("food_" + name, description, made_by="tools/assets/food_models.py")
+
+
+
+@food("A doughnut 9 cm across, whose glaze is white and rough by 0.31 for TintedModel to color")
+def doughnut():
+    def ring(low, high, out, edge=None):
+        def point(j, i):
+            a = math.tau * i
+            q = low + (high - low) * j
+            if edge:
+                q += edge(a) * (abs(j - 0.5) * 2) ** 6 * (1 if j > 0.5 else -1)
+            r = 0.0165 + out + 0.0004 * math.sin(5 * a)
+            return ((0.0285 + r * math.cos(q)) * math.sin(a), max(0.0, 0.0148 + 0.92 * r * math.sin(q)), (0.0285 + r * math.cos(q)) * math.cos(a))
+        return point
+    dough = skin(12, 26, ring(0, math.tau, 0))
+    tint(dough, lambda p, n: mix("#b8743a", "#e3b577", math.exp(-((p.y - 0.0148) / 0.0035) ** 2)), 0.7)
+    glaze = skin(6, 26, ring(0.35, math.pi - 0.35, 0.0011, lambda a: 0.16 * math.sin(5 * a + 1) + 0.1 * math.sin(9 * a)))
+    tint(glaze, "#ffffff", 0.31)
 
 
 if __name__ == "__main__":

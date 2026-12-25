@@ -34,10 +34,7 @@ func _ready() -> void:
 	for i: int in HEADS:
 		var stand := pivot(Vector3((i - (HEADS - 1) / 2.0) * GAP, 0, 0))
 		lathe([Vector2(0, 0), Vector2(0.085, 0), Vector2(0.085, 0.012), Vector2(0.03, 0.022), Vector2(0.014, 0.05), Vector2(0.02, 0.09), Vector2(0.013, 0.13), Vector2(0.013, 0.17)], Vector3.ZERO, "walnut", stand)
-		lathe([Vector2(0.045, 0), Vector2(0.05, 0.02), Vector2(0.044, 0.07)], Vector3(0, 0.145, -0.012), "#d9cfb8 r0.95", stand)
-		part(Shapes.sphere(Vector3(0.15, 0.225, 0.185), Blocks.material("#d9cfb8 r0.95")), Vector3(0, 0.285, 0), stand)
-		ball(0.011, Vector3(0, 0.27, 0.094), "#d9cfb8 r0.95", stand)
-		tube([Vector3(0, 0.175, 0.052), Vector3(0, 0.23, 0.0845), Vector3(0, 0.3, 0.0925), Vector3(0, 0.36, 0.071)], 0.0012, "#a79f8d r0.9", stand)
+		stand.add_child(_canvas_head())
 		var top := pivot(Vector3(0, 0.285, 0), stand)
 		_tops.append(top)
 		worn.append({})
@@ -158,30 +155,13 @@ func _physics_process(_delta: float) -> void:
 func build(id: String, on: Node3D) -> void:
 	match id:
 		"bob":
-			_hair(on, "#a14a22 r0.55", 0.115, 0.02)
-			for side: float in [-1.0, 1.0]:
-				_lock(on, Vector3(side * 0.085, -0.055, 0.005), Vector3(0.045, 0.2, 0.15), "#a14a22 r0.55")
+			TintedModel.add(on, "costume_wig_bob", "#b4552a r0.5")
 		"wave":
-			_hair(on, "#c79a55 r0.5", 0.118, 0.025)
-			for i: int in 5:
-				for side: float in [-1.0, 1.0]:
-					_lock(on, Vector3(side * (0.088 + 0.014 * sin(i * 1.7)), 0.03 - i * 0.047, -0.02 + 0.012 * cos(i * 2.1)), Vector3(0.062, 0.07, 0.11), "#c79a55 r0.5")
+			TintedModel.add(on, "costume_wig_wave", "#d8ab63 r0.5")
 		"set":
-			_hair(on, "#b9bcc2 r0.6", 0.112, 0.0)
-			for i: int in 22:
-				var angle := i * 2.4
-				var up := 1.0 - i / 24.0
-				var out := sqrt(1.0 - up * up * 0.9)
-				var at := Vector3(sin(angle) * out * 0.095, 0.02 + up * 0.105, cos(angle) * out * 0.1 - 0.018)
-				if at.z < 0.055 or at.y > 0.07:
-					part(Shapes.sphere(Vector3.ONE * 0.056, Blocks.material("#b9bcc2 r0.6"), 10), at, on)
+			TintedModel.add(on, "costume_wig_set", "#cdd0d6 r0.55")
 		"fringe":
-			_hair(on, "#1b1a1e r0.35", 0.112, 0.03)
-			var straight := rounded(Vector3(0.13, 0.05, 0.03), 0.014, Vector3(0, 0.06, 0.085), "#1b1a1e r0.35", on)
-			straight.rotation.x = -0.2
-			for side: float in [-1.0, 1.0]:
-				_lock(on, Vector3(side * 0.083, -0.09, -0.01), Vector3(0.04, 0.29, 0.13), "#1b1a1e r0.35")
-			_lock(on, Vector3(0, -0.1, -0.09), Vector3(0.17, 0.3, 0.05), "#1b1a1e r0.35")
+			TintedModel.add(on, "costume_wig_fringe", "#26242a r0.38")
 		"porter":
 			var cap := pivot(Vector3(0, 0.085, -0.01), on)
 			cap.rotation = Vector3(0.0, 0, 0.1)
@@ -210,13 +190,10 @@ func build(id: String, on: Node3D) -> void:
 			_frames(on, "#121316 r0.2", "#101a20 r0.05 a0.93", Vector2(0.06, 0.046))
 
 
-func _hair(on: Node3D, tint: String, wide: float, low: float) -> void:
-	part(Shapes.sphere(Vector3(wide * 1.68, 0.21, 0.215), Blocks.material(tint)), Vector3(0, 0.043, -0.018), on)
-	part(Shapes.sphere(Vector3(wide * 1.6, 0.24 + low * 2.0, 0.13), Blocks.material(tint)), Vector3(0, -0.02 - low, -0.055), on)
-
-
-func _lock(on: Node3D, at: Vector3, size: Vector3, tint: String) -> void:
-	part(Shapes.sphere(size, Blocks.material(tint), 16), at, on)
+func _canvas_head() -> Node3D:
+	var head := (load("res://art/models/costume_head/costume_head.gltf") as PackedScene).instantiate() as Node3D
+	head.position.y = 0.285
+	return head
 
 
 func _frames(on: Node3D, rim: String, pane: String, size: Vector2) -> void:

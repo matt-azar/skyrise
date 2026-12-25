@@ -652,15 +652,7 @@
       {"size": [0.054, 0.2, 0.17], "at": [0.176, 0, 0], "material": "#c79a3a r0.6", "solid": false},
       {"size": [0.03, 0.29, 0.17], "at": [0.228, 0, 0], "material": "#2f6f73 r0.6", "solid": false}
     ]},
-    "tv_ep_phone": {"merge": true, "boxes": [
-      {"size": [0.2, 0.05, 0.2], "at": [0, 0, 0], "material": "#d06a28 r0.25", "radius": 0.02, "solid": false},
-      {"size": [0.15, 0.03, 0.13], "at": [0, 0.045, 0.02], "material": "#d06a28 r0.25", "radius": 0.012, "solid": false},
-      {"size": [0.1, 0.01, 0.1], "at": [0, 0.07, 0.03], "material": "#e2d8c2 r0.3", "solid": false, "shape": "cylinder"},
-      {"size": [0.04, 0.013, 0.04], "at": [0, 0.07, 0.03], "material": "#d06a28 r0.25", "solid": false, "shape": "cylinder"},
-      {"size": [0.22, 0.03, 0.04], "at": [0, 0.09, -0.05], "material": "#d06a28 r0.25", "radius": 0.015, "solid": false},
-      {"size": [0.06, 0.045, 0.06], "at": [-0.1, 0.075, -0.05], "material": "#d06a28 r0.25", "solid": false, "shape": "sphere"},
-      {"size": [0.06, 0.045, 0.06], "at": [0.1, 0.075, -0.05], "material": "#d06a28 r0.25", "solid": false, "shape": "sphere"}
-    ]},
+    "tv_ep_phone": {"script": "res://game/props/telephone.gd", "boxes": []},
     "tv_poster_tapes": {"script": "res://game/props/tv_studio/tapes/poster.gd", "boxes": [
       {"size": [0.74, 1.02, 0.02], "at": [0, 0.01, 0.012], "material": "#b08a45 r0.3 m1", "radius": 0.004, "solid": false},
       {"size": [0.7, 0.98, 0.022], "at": [0, 0.03, 0.0125], "material": "#d9cfb8 r0.75", "solid": false}

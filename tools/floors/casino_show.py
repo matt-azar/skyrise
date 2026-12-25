@@ -116,8 +116,7 @@ def chair(x, z, yaw, mat):
 
 def table(mat, chairs):
     """A small round table with a cloth, and its chairs."""
-    parts = [cyl(0.8, 0.02, 0, 0.72, 0, CLOTH), lathe([[0.42, 0.5], [0.4, 0.74]], 0, 0, 0, CLOTH, 20), cyl(0.05, 0.7, 0, 0.02, 0, BRASS), lathe([[0.26, 0.0], [0.24, 0.02], [0.03, 0.06]], 0, 0, 0, BRASS, 20), hit(0.6, 0.74, 0.6, 0, 0, 0),
-             lathe([[0.421, 0.495], [0.418, 0.53]], 0, 0, 0, CORAL, 20)]
+    parts = [cyl(0.05, 0.7, 0, 0.02, 0, BRASS), lathe([[0.26, 0.0], [0.24, 0.02], [0.03, 0.06]], 0, 0, 0, BRASS, 20), hit(0.6, 0.74, 0.6, 0, 0, 0)]
     seats = []
     for x, z, yaw in chairs:
         p, q = chair(x, z, yaw, mat)
@@ -128,7 +127,7 @@ def table(mat, chairs):
 
 def booth():
     """A half-round banquette around a table, open toward the stage at -Z."""
-    parts, seats = [cyl(1.0, 0.025, 0, 0.715, 0, CLOTH), lathe([[0.52, 0.5], [0.5, 0.74]], 0, 0, 0, CLOTH, 24), cyl(0.07, 0.7, 0, 0.02, 0, BRASS), hit(0.8, 0.74, 0.8, 0, 0, 0), lathe([[0.3, 0.0], [0.28, 0.02], [0.04, 0.06]], 0, 0, 0, BRASS, 20)], []
+    parts, seats = [cyl(0.07, 0.7, 0, 0.02, 0, BRASS), hit(0.8, 0.74, 0.8, 0, 0, 0), lathe([[0.3, 0.0], [0.28, 0.02], [0.04, 0.06]], 0, 0, 0, BRASS, 20)], []
     for i in range(7):
         a = 180 * i / 6 # 0 is east, 90 south.
         x, z = math.cos(math.radians(a)), math.sin(math.radians(a))
@@ -222,18 +221,13 @@ def hat_stand():
 
 
 def shoe_rack():
-    """Heels in five colors, a row for each kind of number."""
+    """The shelves for heels in five colors, a row for each kind of number."""
     parts = [s(2.0, 0.03, 0.3, 0, y, 0, WALNUT) for y in (0.12, 0.42, 0.72)] + [s(0.04, 0.95, 0.3, x, 0, 0, WALNUT) for x in (-1.0, 1.0)]
-    side = [[-0.12, 0], [-0.02, 0], [0.06, 0.05], [0.09, 0.05], [0.1, 0], [0.12, 0], [0.12, 0.1], [0.06, 0.085], [-0.03, 0.03], [-0.11, 0.022]]
-    for row, y in enumerate((0.15, 0.45, 0.75)):
-        for i in range(8):
-            for k in (-0.042, 0.042):
-                parts.append(prism(side, 0.055, -0.84 + i * 0.24 + k, y, 0.0, ("#e8b04a r0.25 m0.7", "#c8203a r0.3", "#d5dbe2 r0.25 m0.7", "#2fa39b r0.3", "#1b1b26 r0.3")[(i + row * 2) % 5], turn=[0, 90, 0]))
     return parts
 
 
 def wig_head():
-    return [cyl(0.13, 0.03, 0, 0, 0, WALNUT), cyl(0.07, 0.12, 0, 0.03, 0, "#d9b98a r0.5"), sph(0.165, 0.23, 0.19, 0, 0.12, 0.01, "#d9b98a r0.5", 14)]
+    return [cyl(0.15, 0.03, 0, 0, 0, WALNUT), cyl(0.05, 0.07, 0, 0.03, 0, WALNUT)]
 
 
 def vanity():
@@ -242,10 +236,6 @@ def vanity():
     parts = [s(1.4, 0.72, 0.45, 0, 0, 0, "#e9a9a0 r0.5", 0.12), b(1.5, 0.03, 0.62, 0, 0.72, 0, "#ecdcb6 r0.25", 0.014), b(1.5, 0.05, 0.04, 0, 0.68, 0.29, GOLD, 0.01)]
     parts += [cyl(0.05, 0.68, -0.66 + i * 0.12, 0.0, 0.235, "#f0b8ae r0.45") for i in range(12)]
     parts += [lathe([[0.05, 0.0], [0.07, 0.08], [0.045, 0.2], [0.06, 0.24]], 0.62, 0.75, -0.16, TURQUOISE, 14)]
-    for i in range(7): # Roses
-        a, r = i * 2.4, 0.05 + 0.02 * (i % 3)
-        x, z, y = 0.62 + r * math.cos(a) * 1.6, -0.16 + r * math.sin(a) * 1.3, 1.1 + 0.04 * (i % 3)
-        parts += [tube([[0.62, 0.95, -0.16], [x, y, z]], 0.004, "#2c5a30 r0.7", sides=4), sph(0.075, 0.065, 0.075, x, y - 0.02, z, "#c8203a r0.6" if i % 4 else "#f6e9d2 r0.6", 8)]
     return parts
 
 
@@ -317,10 +307,10 @@ PROPS = {
     "casino_show_arch": prop(arch()),
     "casino_show_tiers": prop(tiers(), merge=True),
     "casino_show_fascia": prop(fascia()),
-    "casino_show_table": prop(T2, lods=True, script="casino/show_table", seats=S2),
-    "casino_show_table_teal": prop(TT, lods=True, script="casino/show_table", seats=ST),
-    "casino_show_reserved": prop(T1, script="casino/show_reserved", seats=S1),
-    "casino_show_booth": prop(BO, lods=True, script="casino/show_table", seats=SB),
+    "casino_show_table": prop(T2, models=[model("costume_cloth_table")], lods=True, script="casino/show_table", seats=S2),
+    "casino_show_table_teal": prop(TT, models=[model("costume_cloth_table")], lods=True, script="casino/show_table", seats=ST),
+    "casino_show_reserved": prop(T1, models=[model("costume_cloth_table")], script="casino/show_reserved", seats=S1),
+    "casino_show_booth": prop(BO, models=[model("costume_cloth_booth")], lods=True, script="casino/show_table", seats=SB),
     "casino_show_stand": prop(stand()),
     "casino_show_box": prop([b(0.14, 0.18, 0.03, 0, -0.09, 0.0, BRASS, 0.01), *[b(0.1, 0.006, 0.006, 0, -0.01 + i * 0.016, 0.016, INK) for i in range(5)], sph(0.03, 0.03, 0.02, 0, -0.065, 0.018, CORAL, 10)], script="casino/show_box"),
     "casino_show_waiter": prop(bar_back(), script="casino/show_champagne"),
@@ -334,8 +324,8 @@ PROPS = {
     "casino_show_toys": prop([], script="casino/show_toys"),
     "casino_show_hat_shelf": prop(hat_shelf()),
     "casino_show_hat": prop(hat_stand(), script="casino/show_hat", merge=True),
-    "casino_show_wig": prop(wig_head(), script="casino/show_wig", merge=True),
-    "casino_show_vanity": prop(vanity()),
+    "casino_show_wig": prop(wig_head(), models=[model("costume_head", 0, 0.235, 0.01)], script="casino/show_wig", merge=True),
+    "casino_show_vanity": prop(vanity(), models=[model("flowers_roses", 0.62, 0.84, -0.16)]),
     "casino_show_chaise": prop(chaise(), seats=[{"at": [-0.35, 0.48, 0.05], "size": [0.6, 0.9, 0.6]}, {"at": [0.3, 0.48, 0.05], "size": [0.6, 0.9, 0.6]}]),
     "casino_show_screen": prop(screen()),
     "casino_show_crates": prop(crates()),
@@ -382,7 +372,7 @@ def place():
     main += [P("show_tap", "casino_show_tap", -2.0, -11.9), P("show_rug_chorus", "casino_show_rug", -5.0, -12.2), P("show_rug_dinah", "casino_show_rug", 5.2, -12.2, 0, scale=0.75), P("show_shoes", "casino_show_shoes", -7.75, -12.4, 90)]
     PROPS["casino_show_tap"] = prop([b(1.5, 0.05, 1.1, 0, 0, 0, "wood", 0.01), b(1.4, 0.006, 1.0, 0, 0.05, 0, "#8a5a34 r0.35")], script="casino/show_tap")
     PROPS["casino_show_rug"] = prop([b(3.4, 0.012, 2.3, 0, 0, 0, CARPET_TEAL), b(3.5, 0.008, 2.4, 0, 0, 0, GOLD)])
-    PROPS["casino_show_shoes"] = prop(shoe_rack())
+    PROPS["casino_show_shoes"] = prop(shoe_rack(), models=[model("costume_rack_shoes", 0, 0.15, 0)])
     # Dinah Vale's room
     main += [P("show_star", "casino_show_star", 4.5, -9.6), P("show_vanity", "casino_show_vanity", 5.3, -14.5), P("show_mirror_dinah", "casino_show_mirror", 5.3, -14.76, 0, 1.36, wide=1.05, high=0.85, room=[2.4, 1.45, 4.4], scrawl=2),
              P("show_stool_dinah", "casino_show_stool", 5.3, -13.7, 180), P("show_makeup_dinah", "casino_show_makeup", 5.2, -14.4, 0, 0.752), P("show_form_dinah", "casino_show_form", 7.2, -13.9, -40, dinah=True),

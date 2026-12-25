@@ -236,7 +236,7 @@
     {"id": "tv_gr_pendant_2", "kind": "tv_gr_pendant", "at": [-15.15, -9.35], "y": 2.65},
     {"id": "tv_gr_pendant_3", "kind": "tv_gr_pendant", "at": [-15.95, -9.25], "y": 2.45},
     {"id": "tv_gr_unit", "kind": "tv_gr_unit", "at": [-17.75, -5.3], "yaw": 180},
-    {"id": "tv_gr_coats", "kind": "tv_gr_coats", "at": [-9.3, -5.5], "yaw": 120},
+    {"id": "tv_gr_coats", "kind": "tv_gr_coats", "at": [-9.3, -5.5], "yaw": 120, "set": {"color": "#8a7a5c", "angle": 73}},
     {"id": "tv_gr_magrack", "kind": "tv_gr_magrack", "at": [-14.45, -5.5], "yaw": 180},
     {"id": "tv_sd_star", "kind": "tv_sd_star", "at": [18.35, -4.86], "y": 1.55},
     {"id": "tv_sd_ropes", "kind": "tv_sd_ropes", "at": [12.75, 4.86], "y": 1.5, "yaw": 180},
