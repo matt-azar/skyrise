@@ -1,0 +1,43 @@
+[gd_scene format=3]
+; built from 7abf06e00064085e402b4867653df576 as 0760c5ce72b70cc767d2b09948881c8d
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/bay_window_left_335.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral/tracery_clere.glb" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.545, 1.15, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.26, 4.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.34, 4.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(3.35, 4.85, 0.5)
+
+[node name="CathedralBayWindowLeft335" type="StaticBody3D" unique_id=1910204918]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9025, 5.575, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.3, 0)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.505, 7.3, 0)
+shape = SubResource("box_3")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.505, 7.3, 0)
+shape = SubResource("box_3")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.825, 0)
+shape = SubResource("box_4")
+
+[node name="BayWindowLeft3355" parent="." unique_id=175843761 instance=ExtResource("ext_1")]
+
+[node name="TraceryClere6" parent="." unique_id=1902143069 instance=ExtResource("ext_2")]

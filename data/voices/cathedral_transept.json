@@ -1,0 +1,99 @@
+{
+  "lines": {
+    "psalm_23_1": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters."
+    },
+    "psalm_23_2": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake."
+    },
+    "psalm_23_3": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me."
+    },
+    "psalm_23_4": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over."
+    },
+    "psalm_23_5": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."
+    },
+    "psalm_107_1": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "They that go down to the sea in ships, that do business in great waters; These see the works of the LORD, and his wonders in the deep."
+    },
+    "psalm_107_2": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "For he commandeth, and raiseth the stormy wind, which lifteth up the waves thereof. They mount up to the heaven, they go down again to the depths: their soul is melted because of trouble."
+    },
+    "psalm_107_3": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "They reel to and fro, and stagger like a drunken man, and are at their wit’s end. Then they cry unto the LORD in their trouble, and he bringeth them out of their distresses."
+    },
+    "psalm_107_4": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "He maketh the storm a calm, so that the waves thereof are still. Then are they glad because they be quiet; so he bringeth them unto their desired haven."
+    },
+    "psalm_121_1": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth."
+    },
+    "psalm_121_2": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "He will not suffer thy foot to be moved: he that keepeth thee will not slumber. Behold, he that keepeth Israel shall neither slumber nor sleep."
+    },
+    "psalm_121_3": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "The LORD is thy keeper: the LORD is thy shade upon thy right hand. The sun shall not smite thee by day, nor the moon by night."
+    },
+    "psalm_121_4": {
+      "voice": "bm_lewis",
+      "speed": 0.86,
+      "text": "The LORD shall preserve thee from all evil: he shall preserve thy soul. The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore."
+    },
+    "lamp_1": {
+      "voice": "bf_emma",
+      "speed": 0.9,
+      "text": "Maren kept the harbor lamp on the island of Sund."
+    },
+    "lamp_2": {
+      "voice": "bf_emma",
+      "speed": 0.9,
+      "text": "One midwinter night the oil froze and the lamp went out. Twelve boats were still at sea."
+    },
+    "bell_1": {
+      "voice": "bf_emma",
+      "speed": 0.9,
+      "text": "Maren rang the harbor bell from dusk until morning, so that the boats could steer by the sound."
+    },
+    "bell_2": {
+      "voice": "bf_emma",
+      "speed": 0.9,
+      "text": "Eleven boats came home. The twelfth, the Homeward, was her brother's. It was not found."
+    },
+    "day_1": {
+      "voice": "bf_emma",
+      "speed": 0.9,
+      "text": "Saint Maren's day is December 13. Eleven lamps are lit in the morning, and the twelfth in the evening."
+    },
+    "day_2": {
+      "voice": "bf_emma",
+      "speed": 0.9,
+      "text": "The bell she rang is in the treasury, on the level below this one."
+    }
+  }
+}

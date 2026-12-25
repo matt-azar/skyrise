@@ -1,0 +1,315 @@
+{
+  "altar": {
+    "name": "card about the altar",
+    "style": "letter",
+    "size": [
+      0.2,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "To dress the high altar",
+          "points": 52
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "1.  The blue frontal, hung from the front edge.",
+          "points": 34
+        },
+        {
+          "text": "2.  The fair linen over it.",
+          "points": 34
+        },
+        {
+          "text": "3.  The two candles.",
+          "points": 34
+        },
+        {
+          "text": "4.  The flowers.",
+          "points": 34
+        },
+        {
+          "gap": 14
+        },
+        {
+          "small": "The cloths and candles are in the vestry chest. The flowers are on the stool. Carry one thing at a time. Wash your hands first at the basin to the right of the altar."
+        },
+        {
+          "gap": 14
+        },
+        {
+          "hand": "Tolliver",
+          "points": 50
+        }
+      ]
+    ]
+  },
+  "hale": {
+    "name": "Dr. Hale's notes",
+    "style": "letter",
+    "paper": "e6ddc6",
+    "size": [
+      0.2,
+      0.27
+    ],
+    "pages": [
+      [
+        {
+          "title": "Notes for conducting evensong",
+          "points": 46
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Raise a voice and it comes in on the next note.",
+          "points": 34
+        },
+        {
+          "text": "Each beat moves the choir on one step. The choir follows your speed.",
+          "points": 34
+        },
+        {
+          "text": "Hold the beat to hold a chord. Beat once more to end the last one.",
+          "points": 34
+        },
+        {
+          "gap": 12
+        },
+        {
+          "hand": "F. Hale",
+          "points": 48,
+          "color": "7a2a22"
+        }
+      ],
+      [
+        {
+          "title": "Places",
+          "points": 46
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "To your left: trebles on the bench, tenors behind.",
+          "points": 34
+        },
+        {
+          "text": "To your right: altos on the bench, basses behind.",
+          "points": 34
+        },
+        {
+          "gap": 14
+        },
+        {
+          "text": "The basses tend to come in early.",
+          "points": 34
+        },
+        {
+          "text": "Peppermints: one each, after the service.",
+          "points": 34
+        }
+      ]
+    ]
+  },
+  "seats": {
+    "name": "leaflet about the stalls",
+    "style": "letter",
+    "size": [
+      0.15,
+      0.21
+    ],
+    "pages": [
+      [
+        {
+          "title": "Misericords",
+          "points": 56
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "The choir stood through long services. Each seat tips up to show a small ledge, which a singer could lean on while standing.",
+          "points": 33
+        },
+        {
+          "text": "The ledge is called a misericord, from the Latin for mercy. The carvings under the seats date from about 1390.",
+          "points": 33
+        },
+        {
+          "gap": 8
+        },
+        {
+          "small": "There are sixteen. Please lower the seats gently."
+        }
+      ]
+    ]
+  },
+  "psalm": {
+    "name": "psalm",
+    "style": "letter",
+    "paper": "dccfae",
+    "size": [
+      0.19,
+      0.265
+    ],
+    "pages": [
+      [
+        {
+          "title": "Psalm 107",
+          "points": 50,
+          "center": true
+        },
+        {
+          "text": "They that go down to the sea in ships, that do business in great waters; These see the works of the LORD, and his wonders in the deep.",
+          "points": 33
+        },
+        {
+          "text": "For he commandeth, and raiseth the stormy wind, which lifteth up the waves thereof. They mount up to the heaven, they go down again to the depths: their soul is melted because of trouble.",
+          "points": 33
+        },
+        {
+          "text": "They reel to and fro, and stagger like a drunken man, and are at their wit’s end.",
+          "points": 33
+        }
+      ],
+      [
+        {
+          "text": "Then they cry unto the LORD in their trouble, and he bringeth them out of their distresses.",
+          "points": 33
+        },
+        {
+          "text": "He maketh the storm a calm, so that the waves thereof are still. Then are they glad because they be quiet; so he bringeth them unto their desired haven.",
+          "points": 33
+        },
+        {
+          "gap": 20
+        },
+        {
+          "small": "Verses 23 to 30. Read on December 13."
+        }
+      ],
+      [
+        {
+          "title": "Psalm 134",
+          "points": 50,
+          "center": true
+        },
+        {
+          "text": "Behold, bless ye the LORD, all ye servants of the LORD, which by night stand in the house of the LORD.",
+          "points": 35
+        },
+        {
+          "text": "Lift up your hands in the sanctuary, and bless the LORD. The LORD that made heaven and earth bless thee out of Zion.",
+          "points": 35
+        }
+      ]
+    ]
+  },
+  "words": {
+    "name": "sheet of words",
+    "style": "letter",
+    "size": [
+      0.17,
+      0.24
+    ],
+    "pages": [
+      [
+        {
+          "title": "Tallis’s Canon",
+          "points": 46
+        },
+        {
+          "text": "All praise to Thee, my God, this night,\nFor all the blessings of the light!\nKeep me, O keep me, King of kings,\nBeneath Thine own almighty wings.",
+          "points": 32
+        },
+        {
+          "small": "Thomas Ken"
+        },
+        {
+          "gap": 14
+        },
+        {
+          "title": "Song 13",
+          "points": 46
+        },
+        {
+          "text": "Holy Ghost, with light divine\nShine upon this heart of mine;\nChase the shades of night away,\nTurn the darkness into day.",
+          "points": 32
+        },
+        {
+          "small": "Andrew Reed"
+        }
+      ],
+      [
+        {
+          "title": "For those at sea",
+          "points": 46
+        },
+        {
+          "text": "Eternal Father, strong to save,\nWhose arm hath bound the restless wave,\nWho bidd’st the mighty ocean deep\nIts own appointed limits keep;\nOh, hear us when we cry to Thee,\nFor those in peril on the sea!",
+          "points": 32
+        },
+        {
+          "small": "William Whiting"
+        },
+        {
+          "gap": 14
+        },
+        {
+          "title": "Conditor alme siderum",
+          "points": 46
+        },
+        {
+          "text": "Creator of the stars of night,\nThy people’s everlasting light,\nJesu, Redeemer, save us all,\nAnd hear Thy servants when they call.",
+          "points": 32
+        },
+        {
+          "small": "7th century, translated by J. M. Neale"
+        }
+      ]
+    ]
+  },
+  "list": {
+    "name": "music list",
+    "style": "letter",
+    "size": [
+      0.2,
+      0.26
+    ],
+    "pages": [
+      [
+        {
+          "title": "Music in December",
+          "points": 50
+        },
+        {
+          "line": true
+        },
+        {
+          "text": "Weekdays: Tallis.",
+          "points": 33
+        },
+        {
+          "text": "Sundays: Gibbons.",
+          "points": 33
+        },
+        {
+          "text": "December 13, Saint Maren's Day: the hymn for those at sea. The bell is rung twelve times after the last verse.",
+          "points": 33
+        },
+        {
+          "gap": 10
+        },
+        {
+          "hand": "F. Hale",
+          "points": 46,
+          "color": "7a2a22"
+        }
+      ]
+    ]
+  }
+}

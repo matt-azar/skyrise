@@ -1,0 +1,14 @@
+[gd_scene format=3]
+; built from bc072fbfc00a7af2c95fa922a4bce3d9 as 5d08063d8eb622b596e505d324ab2c6b
+
+[ext_resource type="Script" path="res://game/props/cathedral/roof_beast.gd" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.34, 0.4, 0.22)
+
+[node name="CathedralRoofBeastCatfish" type="StaticBody3D" unique_id=397533795]
+script = ExtResource("ext_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("box_1")

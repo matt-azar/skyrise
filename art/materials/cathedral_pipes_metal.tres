@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/cathedral/pipes_metal.gdshader" id="1"]
+
+[resource]
+resource_name = "cathedral_pipes_metal"
+shader = ExtResource("1")
+shader_parameter/tint = Color(0.6, 0.62, 0.65, 1)
+shader_parameter/shine = 0.45
+shader_parameter/roughness = 0.42
+shader_parameter/spots = 0.0

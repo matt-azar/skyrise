@@ -1,7 +1,8 @@
 class_name ElevatorPanel
 extends Prop
 ## The buttons in the elevator, on both sides of its door, facing +Z. One panel
-## has a button for every stop. The other has a keypad and a display.
+## has a button for every stop. The other has a keypad, a display and a button
+## that picks a floor at random.
 ##
 ## Typing a floor's number on the keyboard works anywhere in the cab, and goes
 ## there after a moment, or at once with Enter.
@@ -129,6 +130,27 @@ func go() -> void:
 	chosen.emit(int(stop.level))
 
 
+## Rides to a floor picked at random.
+func go_anywhere() -> void:
+	_typed = "" # Or a number typed just before would still count.
+	set_process(false)
+	var stop := anywhere_but(_level)
+	show_level(_level)
+	show_ride(stop)
+	chosen.emit(int(stop.level))
+
+
+## A stop on some other floor than the one at `level`. Every floor is as likely
+## as the next, however many storeys it has.
+static func anywhere_but(level: int) -> Dictionary:
+	var here: String = Building.stop_at(level).get("floor", "")
+	var by_floor: Dictionary[String, Array] = {}
+	for stop: Dictionary in Building.stops():
+		if stop.floor != here:
+			by_floor.get_or_add(stop.floor, []).append(stop)
+	return by_floor[by_floor.keys().pick_random()].pick_random()
+
+
 ## The stop somebody means by what they typed, or an empty dictionary.
 static func find(typed: String) -> Dictionary:
 	for stop: Dictionary in Building.stops():
@@ -191,7 +213,7 @@ func _build_stops() -> void:
 
 func _build_keypad() -> void:
 	var x := -APART
-	_plate(Vector3(x, 1.462, 0), Vector2(0.36, 0.6))
+	_plate(Vector3(x, 1.42, 0), Vector2(0.36, 0.684))
 	_engrave("CHOOSE YOUR FLOOR", 0.017, Vector3(x, 1.725, 0.0075), "deco")
 	part(Blocks.rounded_mesh(Vector3(0.3, 0.13, 0.008), 0.003, BRASS), Vector3(x, 1.63, 0.008))
 	part(Blocks.box_mesh(Vector3(0.28, 0.11, 0.004), "#0b0908 r0.12"), Vector3(x, 1.63, 0.0115))
@@ -208,6 +230,23 @@ func _build_keypad() -> void:
 		key.name = "Key" + id
 		if id == "GO":
 			(key.get_node(^"Label") as Label3D).modulate = AMBER
+	_build_random(Vector3(x, 1.135, 0.006))
+
+
+## A wide button under the keypad.
+func _build_random(at: Vector3) -> void:
+	var button := handle("Random floor", Vector3(0.25, 0.055, 0.04), at, func(_player: Player) -> void:
+		sound("button", at, -14.0)
+		go_anywhere())
+	button.name = "RandomButton"
+	var cap := pivot(Vector3.ZERO, button)
+	cap.name = "Cap"
+	part(Blocks.rounded_mesh(Vector3(0.25, 0.052, 0.012), 0.005, BRASS), Vector3.ZERO, cap)
+	part(Blocks.rounded_mesh(Vector3(0.238, 0.04, 0.016), 0.005, ONYX), Vector3.ZERO, cap)
+	_press_in(button, cap)
+	var label := words("RANDOM FLOOR", 0.028, Vector3(0, 0, 0.0095), IVORY, "sign", cap)
+	label.name = "Label"
+	label.visibility_range_end = 4.0
 
 
 func _plate(at: Vector3, size: Vector2) -> void:
@@ -229,14 +268,19 @@ func _button(text: String, prompt: String, at: Vector3, size: float, action: Cal
 	cap.rotation.x = PI / 2.0
 	part(_ring, Vector3.ZERO, cap)
 	part(_face, Vector3.ZERO, cap)
-	button.used.connect(func(_player: Player) -> void: # Goes in a little.
-		var push := create_tween()
-		push.tween_property(cap, "position:z", -0.003, 0.05)
-		push.tween_property(cap, "position:z", 0.0, 0.12))
+	_press_in(button, cap)
 	var label := words(text, (0.03 if text.length() < 3 else 0.022) * size, Vector3(0, 0, 0.0105 * size), IVORY, "sign", button)
 	label.name = "Label"
 	label.visibility_range_end = 4.0
 	return button
+
+
+## The cap goes in a little when the button is used.
+func _press_in(button: Interactable, cap: Node3D) -> void:
+	button.used.connect(func(_player: Player) -> void:
+		var push := create_tween()
+		push.tween_property(cap, "position:z", -0.003, 0.05)
+		push.tween_property(cap, "position:z", 0.0, 0.12))
 
 
 ## Two triangles, pointing apart or together.

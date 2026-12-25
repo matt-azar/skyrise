@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from c881556762ad810505394d0c1e973b5e as 169776e84db5b60c1d452f55654aa8df
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/bay_shafts.glb" id="ext_1"]
+
+[node name="CathedralBayShafts" type="StaticBody3D" unique_id=537164097]
+
+[node name="BayShafts0" parent="." unique_id=1747981591 instance=ExtResource("ext_1")]

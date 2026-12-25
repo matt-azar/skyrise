@@ -72,7 +72,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 
 ## Elevator
 
-- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad and typed floor numbers. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
+- `game/core/elevator.gd` is the ride and the cab. `ElevatorPanel` makes a button for every stop, a keypad, typed floor numbers and a "Random floor" button. `ElevatorDirectory` draws the tower. All follow `data/building.json`, so a new stop needs nothing else. A floor is listed by its first stop's name, or by its entry under `directory`.
 - The player only learns a level's name by going there. Anything that shows the name of a stop takes it from `Visited` (`name_of`, `title_of` or `line_of`), never from `stop.name`. `Visited.whenever(node, show)` calls again when a level is entered. `tests/test_visited.gd` looks for names given away.
 - Number keys choose a floor while standing in the cab, unless `Captions` is offering numbered answers.
 
@@ -299,6 +299,17 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 - `Casino.of(node)` holds chips, stars, `book` and `news`. A new game needs a star in `Casino.STARS`.
 - `CasinoSign.fit(label, width)` keeps words inside their board. A label's own box is empty in the frame it is made.
 - Posters are real ones from the Library of Congress. `tools/casino/posters.py` fetches them.
+
+## Cathedral
+
+- Levels 75 to 79, floor `cathedral`. Read `docs/cathedral.md` before changing it: it has the look, story, plan, areas and the news between them.
+- `python3 tools/floors/cathedral.py` lays out the shell and puts in `tools/floors/cathedral_<area>.py`: `organ`, `pipes`, `nave`, `choir`, `transept`, `cloister`, `crypt`, `bells`, `glass`, `school`, `roof` and `bible`. Edit those, not the JSON, then run `scripts/generate`. It also writes the floor's views. Scripts are in `game/props/cathedral/` and start with their area.
+- `Cathedral.of(node)` holds `memory`, `tell` and `news`. `Cathedral.keep(self, "candle")` ticks a duty from `ROUND`, and lights a candle at the crossing.
+- The stonework is cut by `tools/cathedral/stone.py`, with `tools/cathedral/mesh.py`. `cathedral_*` materials are fixed to the world; anything that moves uses the one ending in `_loose`.
+- The organ's pipes are made by `tools/audio/cathedral_organ.py` (`--check` measures them), its pieces by `tools/cathedral/organ_music.py` and its printed book by `organ_pages.py`.
+- Windows are painted by `tools/cathedral/glass_windows.py`. Then run `glass_workshop.py light` and `tools/assets/compress.py art/pictures/cathedral_glass`, and set `shop/easel_kept.png.import` back to uncompressed without mipmaps.
+- The choir's stalls and desk are also listed in `PLACES` in `choir_desk.gd`.
+- The Bible's text comes from `tools/cathedral/bible_text.py`. It opens in the library's reader, `game/props/lib/`. When that sets pages differently, raise `LibPages.VERSION` and run `tools/cathedral/bible_pages.gd`.
 
 ## Security cameras
 

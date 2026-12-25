@@ -1,0 +1,32 @@
+[gd_scene format=3]
+; built from 3866d1b585a3044b31704cbf920fff48 as 3546a73243e2556e378d179b02bf760d
+
+[ext_resource type="Material" path="res://art/materials/cathedral_iron.tres" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/cathedral/crypt_leaf.gd" id="ext_2"]
+
+[sub_resource type="BoxMesh" id="box_1"]
+lightmap_size_hint = Vector2i(5, 58)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(0.06, 2.6, 0.099999994)
+
+[sub_resource type="BoxMesh" id="box_2"]
+lightmap_size_hint = Vector2i(23, 25)
+material = ExtResource("ext_1")
+add_uv2 = true
+size = Vector3(1.8, 0.06, 0.099999994)
+
+[node name="CathedralCryptGate" type="StaticBody3D" unique_id=156268111]
+script = ExtResource("ext_2")
+
+[node name="Box1" type="MeshInstance3D" parent="." unique_id=1990519356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 1.3, 0)
+mesh = SubResource("box_1")
+
+[node name="Box2" type="MeshInstance3D" parent="." unique_id=1990519357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 1.3, 0)
+mesh = SubResource("box_1")
+
+[node name="Box3" type="MeshInstance3D" parent="." unique_id=1990519358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.57, 0)
+mesh = SubResource("box_2")

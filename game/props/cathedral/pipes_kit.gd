@@ -1,0 +1,43 @@
+class_name CathedralPipesKit
+## What the props of the organ's works share: the parts pipes are made of, and the wind.
+
+const PARTS := preload("res://art/models/cathedral_pipes/parts.glb")
+const WIND := &"cathedral_pipes_wind"
+
+
+## The meshes in the model of parts, by name: "mouth", "tube", "wood", "wood_mouth", "stopper", "reed" and
+## "pipe" are explained in tools/cathedral/pipes_case.py. "mouth", "tube" and "pipe" also come "_spotted".
+static func meshes() -> Dictionary[String, Mesh]:
+	var made: Dictionary[String, Mesh] = {}
+	var scene := PARTS.instantiate()
+	for node: Node in scene.find_children("*", "MeshInstance3D", true, false):
+		made[String(node.name)] = (node as MeshInstance3D).mesh
+	scene.free()
+	return made
+
+
+## The wind, or null where there is none, such as in a test of one prop.
+static func wind(node: Node) -> CathedralPipesWind:
+	return node.get_tree().get_first_node_in_group(WIND) as CathedralPipesWind if node.is_inside_tree() else null
+
+
+## Many of one mesh, drawn together.
+static func many(parent: Node3D, mesh: Mesh, places: Array[Transform3D], reach := 18.0) -> MultiMeshInstance3D:
+	var all := MultiMesh.new()
+	all.transform_format = MultiMesh.TRANSFORM_3D
+	all.mesh = mesh
+	all.instance_count = places.size()
+	for i: int in places.size():
+		all.set_instance_transform(i, places[i])
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = all
+	node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	node.visibility_range_end = reach
+	parent.add_child(node)
+	return node
+
+
+## The player, if they are within `reach` of a node on the same storey.
+static func is_near(node: Node3D, reach: float) -> bool:
+	var player := node.get_tree().get_first_node_in_group(&"player") as Node3D
+	return player != null and player.global_position.distance_to(node.global_position) < reach

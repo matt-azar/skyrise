@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from e3c3f0f889302f6c3f8cfa4b83a317a6 as a7a25406c3e9fb2ba1510abc78317c5e
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/edge_half.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.4, 2, 0.76)
+
+[node name="CathedralCryptEdgeHalf" type="StaticBody3D" unique_id=2121410654]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.4)
+shape = SubResource("box_1")
+
+[node name="EdgeHalf1" parent="." unique_id=953811651 instance=ExtResource("ext_1")]

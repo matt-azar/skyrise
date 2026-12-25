@@ -1,0 +1,25 @@
+{
+ "lines": {
+  "echo_evening": {
+   "voice": "bm_lewis",
+   "text": "“...evening.”",
+   "say": "Evening.",
+   "effect": "far",
+   "speed": 0.9
+  },
+  "echo_there": {
+   "voice": "bf_emma",
+   "text": "“...there.”",
+   "say": "There.",
+   "effect": "far",
+   "speed": 0.85
+  },
+  "echo_eleven": {
+   "voice": "bm_lewis",
+   "text": "“...eleven.”",
+   "say": "Eleven.",
+   "effect": "far",
+   "speed": 0.85
+  }
+ }
+}
