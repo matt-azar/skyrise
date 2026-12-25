@@ -1,0 +1,16 @@
+{
+  "about": "Recorded landing callouts, read by Peg Sorrell and played in flight.",
+  "lines": {
+    "descent": {"voice": "af_sarah", "effect": "radio", "text": "Katydid, Stillwater. You are go for landing. The computer has control."},
+    "yours": {"voice": "af_sarah", "effect": "radio", "text": "You have manual control."},
+    "three_hundred": {"voice": "af_sarah", "effect": "radio", "text": "Three hundred feet."},
+    "hundred": {"voice": "af_sarah", "effect": "radio", "text": "One hundred feet."},
+    "sixty": {"voice": "af_sarah", "effect": "radio", "text": "Sixty feet, down two and a half."},
+    "thirty": {"voice": "af_sarah", "effect": "radio", "text": "Thirty feet. Picking up some dust."},
+    "contact": {"voice": "af_sarah", "effect": "radio", "text": "Contact light."},
+    "alarm": {"voice": "af_sarah", "effect": "radio", "text": "Program alarm, 1202. We are go on that alarm. Continue the landing.", "say": "Program alarm, twelve oh two. We are go on that alarm. Continue the landing."},
+    "low_fuel": {"voice": "af_sarah", "effect": "radio", "text": "Quantity light. Fifteen percent fuel remaining."},
+    "reserve": {"voice": "af_sarah", "effect": "radio", "text": "Main tank empty. Forty-five seconds of reserve fuel."},
+    "edge": {"voice": "af_sarah", "effect": "radio", "text": "You are at the edge of the landing area. Turn back."}
+  }
+}

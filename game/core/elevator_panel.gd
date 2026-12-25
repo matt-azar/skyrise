@@ -12,7 +12,6 @@ signal doors_wanted(open: bool)
 
 const COLUMNS := 4
 const APART := 0.86 ## From the middle of the door to the middle of a panel.
-const TARGET := 0.078 ## The part of a button that can be aimed at.
 const TYPING_SECONDS := 1.4
 const LONGEST := 3
 
@@ -201,7 +200,7 @@ func _build_stops() -> void:
 		var at := Vector3(APART + ((i % COLUMNS) - (COLUMNS - 1) / 2.0) * 0.092, foot + floori(i / float(COLUMNS)) * step, 0.006)
 		var button := _button(stop.label, "", at, small, func() -> void:
 			show_ride(stop)
-			chosen.emit(level), minf(TARGET, step))
+			chosen.emit(level), Vector3(0.078, minf(0.078, step), 0.02))
 		button.name = "Stop%d" % level
 		_numbers[level] = button.get_node(^"Label")
 	var open := _button("", "Open doors", Vector3(APART - 0.07, 0.86, 0.006), 1.1, func() -> void: doors_wanted.emit(true))
@@ -259,10 +258,9 @@ func _engrave(text: String, height: float, at: Vector3, font: String) -> void:
 	words(text, height, at, Color("#d9b06a"), font).visibility_range_end = 5.0
 
 
-## `tall` is how high the part that can be aimed at is. Rows closer together than
-## TARGET need less, or a button would cover part of the one below.
-func _button(text: String, prompt: String, at: Vector3, size: float, action: Callable, tall := TARGET) -> Interactable:
-	var button := handle(prompt, Vector3(TARGET, tall, 0.04), at, func(_player: Player) -> void:
+## `reach` is how large it is to the player's aim. Rows close together need it flat, or a row hides the one below.
+func _button(text: String, prompt: String, at: Vector3, size: float, action: Callable, reach := Vector3(0.078, 0.078, 0.04)) -> Interactable:
+	var button := handle(prompt, reach, at, func(_player: Player) -> void:
 		sound("button", at, -14.0)
 		action.call())
 	var cap := pivot(Vector3.ZERO, button)

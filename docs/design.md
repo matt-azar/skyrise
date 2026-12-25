@@ -43,6 +43,7 @@ Everything written or spoken is plain: what that person or company would have wr
 | 29 | The Lull, a jazz club | Sit in with the band on eight instruments, sing, mix drinks and serve the tables, hide the club from a raid, make gin, take and develop photographs, cut a record, write a riff, tap dance, cook chicken and waffles |
 | 29 | The Desert Comet, a casino (four stories) | Slots, blackjack, craps, roulette, baccarat, poker, keno and a mechanical horse derby, all with chips and no dealers. Open the vault, mix drinks, run the midnight show from the light booth, get married in eleven minutes, work the mermaid, swim, bend neon and light the old roadside sign |
 | 30 | Cathedral of Saint Maren (five stories) | Play a great pipe organ with three manuals, 41 stops and pedals, or let it play itself; tune, voice and cast its pipes. Conduct a choir, ring changes, wind the great clock, play a carillon, read the whole King James Bible at an eagle lectern, set a pendulum swinging, walk a labyrinth, design a stained glass window and carve a stone that are both put up |
+| 31 | Stillwater Station, 1969 (level 69) | Put on a suit and walk 600 meters of the Moon in a sixth of the gravity. Drive a rover, fly a lander down by hand, collect and cut rocks, play golf, listen to the real landing, point the telescope at New York, restart the power, eat supper and watch the Earth rise |
 | Later | Auditorium | Lighting desk, microphone, slides |
 
 ## Look
@@ -76,6 +77,7 @@ Each floor has one look, and new things on it keep to that.
 | Personne | A Paris restaurant of 1900: red-brown bent wood, gilt lilies, stained glass, plum carpet and white linen, with peacock blue-green as the accent. Behind the swing doors, white tile, copper and black iron |
 | The Lull | A supper club of 1947: midnight blue velvet, lacquer, cream and copper, with coral lampshades as the accent. In front of it a prim cream shop, behind it brick, green paint and bare bulbs |
 | The Desert Comet | Las Vegas in 1962, looked after ever since: turquoise star paper, deep red comet carpet, walnut and brass, coral enamel, chasing amber bulbs and a midnight ceiling. No clocks, and no windows but the suite's |
+| Stillwater Station | What the 1960s thought the future was, after three years of use: white enamel, sage green, bare aluminum and one orange, with walnut and mustard where the crew eats. Outside, gray dust under a black sky, and nothing blue but the Earth |
 | Cathedral | English Gothic of about 1390 inside the tower: pale limestone, dark oak, beeswax candles and jewel glass at blue dusk, with deep cobalt as the accent |
 | Building security | A watch house of the 1950s kept up ever since: pale green plaster, black iron bars, concrete, brass, small gray pictures, amber lamps |
 
@@ -127,6 +129,8 @@ Each floor has one look, and new things on it keep to that.
 **The basement.** Nine levels below the street, in six floors that get older on the way down: a parking garage, a freight and lost property hall, machine halls, a bank with a fallout shelter built round its vault, a subway station that never opened, and flooded waterworks over the first foundations. The elevator stops at each, and two stairs join each section to the next, which are swapped while the player is in a closed stairwell. What happens in one reaches the others: `Basement` keeps the power that the machine halls make. The look, story and plan are in [basement.md](basement.md).
 
 **Julius Caesar.** Levels 31 to 34 hold the Rome of the play with nobody in it: the Forum, a street and the Tiber, then the houses and the Capitol, then Sardis and Philippi. The scenes go on in voices, in Shakespeare's exact words, and the player does what each one leaves to be done. `Rome` keeps the scenes played, the weather and the news between areas. The top level is the loft over a playhouse stage, where that weather is made by hand. The look, plan and rules are in [julius_caesar.md](julius_caesar.md).
+
+**Stillwater Station.** Level 69 is an American base on the edge of the Moon's near side, on the evening of July 20, 1969. Its six people have gone up a hill to watch the Earth rise. `MoonBase` joins its areas and changes the world while the floor is loaded: gravity, the sky, and one sun for everything outdoors. `MoonSight` draws only the rooms and land that can be seen. docs/moon_base.md has the story, look and plan.
 
 **1957 diner and drive-in.** Level 57 is the Comet Diner and its movie lot on the night of October 4, 1957, under a painted sky. Turquoise, cream and cherry red, with neon outside and warm light inside. `Diner` passes orders between the cars, the grill, the fountain and the tables, and `DinerShow` runs the evening's films. docs/diner.md has the plan and the look.
 
